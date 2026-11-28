@@ -136,18 +136,15 @@ func _check_ladder() -> void:
 
 
 func _check_ending() -> void:
-	for suffix in ["", "_en", "_ja", "_zh-CN", "_zh-TW"]:
-		var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://content/endings%s.json" % suffix))
-		var found := false
-		for raw in (parsed if parsed is Array else []):
-			var e: Dictionary = raw
-			if e.get("id", "") != "crypto_ghost":
-				continue
-			found = true
-			var v: Dictionary = e.get("gamble_variant", {})
-			_expect(str(v.get("title", "")) != "" and str(v.get("subtitle", "")) != ""
-				and str(v.get("description", "")).contains("{name}"), "endings%s has no gambling ruin text" % suffix)
-		_expect(found, "endings%s has no crypto_ghost" % suffix)
+	var words: Dictionary = SET.ruin_text()
+	_expect(str(words.get("title", "")) != "" and str(words.get("subtitle", "")) != ""
+		and str(words.get("description", "")).contains("{name}"), "the gambling ruin text is missing")
+	for lang in ["ja", "zh-CN", "zh-TW"]:
+		var table: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://locale/ui_%s.json" % lang))
+		for key in ["title", "subtitle", "description"]:
+			# words are the KO source while the check runs in Korean.
+			_expect(LocaleManager.language != "ko" or (table is Dictionary and (table as Dictionary).has(str(words[key]))),
+				"the gambling ruin %s has no %s text" % [key, lang])
 	var mg: Node = load("res://scenes/MainGame.gd").new()
 	GameState.start_new_game()
 	GameState.flags = _receipts([-5000000, -3000000])

@@ -22169,13 +22169,11 @@ func _gamble_ending_display(ending: Dictionary) -> Dictionary:
 	if str(ending.get("id", "")) != "crypto_ghost" or not FULL_STORY_FLOW.is_full_run() \
 			or not GAMBLE_SETTLEMENT.is_gamble_run(GameState.flags):
 		return ending
-	var variant: Variant = ending.get("gamble_variant", null)
-	if not variant is Dictionary:
-		return ending
+	var words: Dictionary = GAMBLE_SETTLEMENT.ruin_text()
 	var shown: Dictionary = ending.duplicate(true)
-	shown["title"] = str((variant as Dictionary).get("title", shown.get("title", "")))
-	shown["description"] = str((variant as Dictionary).get("description", shown.get("description", "")))
-	shown["gamble_subtitle"] = str((variant as Dictionary).get("subtitle", ""))
+	shown["title"] = str(words["title"])
+	shown["description"] = str(words["description"])
+	shown["gamble_subtitle"] = str(words["subtitle"])
 	shown.erase("description_if_known")
 	return shown
 

@@ -96,3 +96,15 @@ static func aftermath(flags: Dictionary) -> Array:
 		lines.append(_tr("한 선생이 두고 간 종이에는 날짜만 있었다. 민준은 그 아래에 날짜를 몇 개 더 적었다.",
 			"The page Ms. Han left had only dates. Minjun has added a few more under them."))
 	return lines
+
+
+## The ruin ending (crypto_ghost) as a gambling run sees it. Same id, grade,
+## route and CG; only the words change.
+static func ruin_text() -> Dictionary:
+	return {
+		"title": _tr("다음 판", "The Next Hand"),
+		"subtitle": _tr("판이 하루가 되고, 하루가 판돈이 됐다. 결국 전부를 걸었다.",
+			"The tables became his days, and his days became the stake. In the end he bet everything."),
+		"description": _tr("다음 판에서 눈을 뗄 수 없게 됐다.\n\n밥상 앞에서도 손이 먼저 움직였다. 숟가락을 든 채로 오늘 밤 걸 돈을 가늠했다. 한 번만 더, 그러고 나면. 그 생각을 되풀이하는 사이 국은 식고 밥알은 굳어 갔다.\n\n잠자리에 누우면 천장에 초록 펠트가 깔렸다. 눈을 감아도 카드 넘어가는 소리와 출발 신호가 들렸다. 어느 순간부터 테이블이 집이 되고, 집은 다음 판을 기다리는 곳이 됐다.\n\n강남 아파트를 사려던 남자가, 첫차 시간과 출전표로 하루를 채우고 있었다.\n\n판은 끝나지 않았다. {name}이 자리에서 일어나지 않았기 때문이다.",
+			"He could no longer take his eyes off the next hand.\n\nEven at the dinner table his hands moved first. Spoon raised, he weighed what he would put down tonight. Just once more, and then. While the thought went round, the soup went cold and the rice hardened.\n\nWhen he lay down, green felt spread across the ceiling. With his eyes shut he still heard cards turning and the starting bell. At some point the table became home, and home became the place where he waited for the next hand.\n\nThe man who meant to buy a Gangnam apartment filled his days with first-train times and race cards.\n\nThe game never ended, because {name} never got up from his seat."),
+	}
