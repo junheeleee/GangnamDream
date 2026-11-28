@@ -96,6 +96,7 @@
 | 28 | [~] | ORDER-827 · 레거시 목록 | [827](queue_active/ORDER-827.md) | 목록·삭제0 |
 | 29 | [~] | ORDER-828 · 문서·큐·에셋 | [828](queue_active/ORDER-828.md) | 문서와 에셋 목록 |
 | 30 | [~] | ORDER-731 · 연속 대표 플레이 | [731](queue_active/ORDER-731.md) | M60 완료 · 사람 검수 별도 |
+| 31 | [~] | ORDER-842 · 정선 환전 창구 실내음 | [842](queue_active/ORDER-842.md) | Codex C2·C6, Claude 도박 구현과 분리 |
 
 
 
