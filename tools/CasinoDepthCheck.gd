@@ -46,6 +46,7 @@ func _visits(n: int) -> Dictionary:
 func _high_flags() -> Dictionary:
 	var flags := _visits(5)
 	flags["casino_club_introduced"] = true
+	flags["gamble_high_room_accepted"] = true
 	return flags
 
 

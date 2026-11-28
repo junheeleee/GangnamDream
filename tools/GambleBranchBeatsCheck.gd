@@ -104,7 +104,9 @@ func _check_json_round_trip() -> void:
 func _years_three_four() -> Dictionary:
 	var rows: Array = []
 	for raw in BEATS.ledger().get("beats", []):
-		if int((raw as Dictionary).get("min_week", 0)) >= 97:
+		# ORDER-840 G4 scenes (gamble_*) have their own GambleSettlementCheck.
+		if int((raw as Dictionary).get("min_week", 0)) >= 97 \
+				and not str((raw as Dictionary).get("event_id", "")).begins_with("gamble_"):
 			rows.append(raw)
 	return {"min_gap_weeks": 0, "beats": rows}
 

@@ -4790,6 +4790,31 @@
       ]
     },
     {
+      "tool": "tools/GambleSettlementCheck.tscn",
+      "godot": true,
+      "why": "840 G4 도박 5년 차: 3년 차 하이스테이크 엘리베이터 결정과 5년 차 결산 3장면(봉투·마지막 판·빈손의 정리) 5언어, 평생 도박 손익(활동 영수증)으로 장면 배정, 수락해야 큰 판이 열리고 거절하면 닫힘, 도박 런의 파멸 엔딩은 도박 제목·문단·부제로 보이고 id 유지, 후일담이 결산 선택과 홀덤 단골을 읽는다",
+      "paths": [
+        "systems/GambleSettlement.gd",
+        "systems/BranchBeats.gd",
+        "systems/GambleBranchBeats.gd",
+        "systems/HoldemRegulars.gd",
+        "content/meta/gamble_branch_ledger.json",
+        "content/meta/gamble_stake_ledger.json",
+        "content/events/gambling_narrative.json",
+        "content/events_en/gambling_narrative.json",
+        "content/events_ja/gambling_narrative.json",
+        "content/events_zh-CN/gambling_narrative.json",
+        "content/events_zh-TW/gambling_narrative.json",
+        "content/endings.json",
+        "content/endings_en.json",
+        "content/endings_ja.json",
+        "content/endings_zh-CN.json",
+        "content/endings_zh-TW.json",
+        "tools/GambleSettlementCheck.gd",
+        "tools/GambleSettlementCheck.tscn"
+      ]
+    },
+    {
       "tool": "tools/CasinoDepthCheck.tscn",
       "godot": true,
       "why": "840 G3 정선·경마 깊이: 정식판 블랙잭·바카라 판돈이 판의 단계를 따르고 큰 판에서 VIP(상한 1,000만), 곽 영감의 기본 전략 표(정선 3회 방문 뒤 한 번, 거절하면 닫힘)를 받아야 판단 보조가 켜지고 기대 손실 숫자 없음, 경마 정보상 패널은 신뢰도 숫자 대신 산 횟수·1등 횟수, 정식판 밖 고정 목록·옛 힌트 유지",

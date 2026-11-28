@@ -11,6 +11,7 @@ extends RefCounted
 ## "beats": [{event_id, min_week, max_week, requires: [flag], requires_any: [flag], forbids: [flag],
 ##            housing, has_job, after, portfolio: true | "loss",
 ##            min_addiction, max_addiction, market_cycle, pnl_ratio_below,
+##            gamble_net_min, gamble_net_max (ctx "gamble_net", ORDER-840 G4),
 ##            cast_stage: {person, in: [stage]}, route_lean: "orthodox" | "unorthodox"}].
 ## `ctx`: {turn, housing, has_job, portfolio, prices, addiction, market_cycle,
 ##         cast_stages: {person: stage}, route_lean}.
@@ -98,6 +99,11 @@ static func _beat_ready(beat: Dictionary, flags: Dictionary, ctx: Dictionary, us
 				str(stages.get(str((cast as Dictionary).get("person", "")), ""))):
 			return false
 	if beat.has("route_lean") and str(ctx.get("route_lean", "")) != str(beat["route_lean"]):
+		return false
+	# ORDER-840 G4: lifetime gambling net (whole won) from activity receipts.
+	if beat.has("gamble_net_min") and int(ctx.get("gamble_net", 0)) < int(beat["gamble_net_min"]):
+		return false
+	if beat.has("gamble_net_max") and int(ctx.get("gamble_net", 0)) > int(beat["gamble_net_max"]):
 		return false
 	return true
 

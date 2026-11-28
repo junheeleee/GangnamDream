@@ -43,6 +43,11 @@ func _check_tiers() -> void:
 		"four visits in year 2 do not open the regular tier")
 	var invited := _visits(4)
 	invited["casino_club_introduced"] = true
+	# ORDER-840 G4: the introduction alone no longer opens the room; the
+	# year-3 elevator scene's acceptance does.
+	_expect(LADDER.tier("holdem", invited, 100, 30_000_000.0).get("id", "") == "regular",
+		"the high-stakes room opens without the year-3 decision")
+	invited["gamble_high_room_accepted"] = true
 	_expect(LADDER.tier("holdem", invited, 100, 10_000_000.0).get("id", "") == "regular",
 		"the high-stakes room opens without the cash")
 	_expect(LADDER.tier("holdem", invited, 100, 30_000_000.0).get("id", "") == "high_stakes",
@@ -71,6 +76,7 @@ func _check_tables() -> void:
 	GameState.start_new_game()
 	GameState.flags[FLOW.STATE_KEY] = {"profile": FLOW.PROFILE_FULL}
 	GameState.flags["casino_club_introduced"] = true
+	GameState.flags["gamble_high_room_accepted"] = true
 	GameState.flags["branch_habit_state"] = {"visits": {"holdem": 5, "racetrack": 5}}
 	GameState.turn = 110
 	GameState.add_settled_cash(40_000_000.0 - float(GameState.money))

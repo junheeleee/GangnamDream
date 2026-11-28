@@ -13,6 +13,7 @@ const BODY_TIDE = preload("res://systems/BodyTide.gd")
 const RHYTHM_RECALL = preload("res://systems/RhythmRecall.gd")
 const INVEST_BRANCH_BEATS = preload("res://systems/InvestBranchBeats.gd")
 const GAMBLE_BRANCH_BEATS = preload("res://systems/GambleBranchBeats.gd")
+const GAMBLE_SETTLEMENT := preload("res://systems/GambleSettlement.gd")
 const BRANCH_HABIT = preload("res://systems/BranchHabit.gd")
 const EASTER_EGG_ROUTE = preload("res://systems/EasterEggRoute.gd")
 const ADDICTION_ARC = preload("res://systems/AddictionArc.gd")
@@ -7147,7 +7148,8 @@ func _full_story_gamble_beat_id() -> String:
 		not GameState.current_job.is_empty(),
 		_full_story_branch_event_open,
 		{},
-		{"addiction": int(GameState.addiction_tendency)})
+		{"addiction": int(GameState.addiction_tendency),
+			"gamble_net": GAMBLE_SETTLEMENT.gamble_net(GameState.flags)})
 
 
 func _full_story_addiction_scene_id() -> String:
@@ -21648,7 +21650,7 @@ func _show_ending(ending_id: String) -> void:
 				"turn": GameState.turn, "ending_id": ending_id,
 			}
 	_ending_id = ending_id
-	_ending_data = EndingSystem.get_ending(ending_id)
+	_ending_data = _gamble_ending_display(EndingSystem.get_ending(ending_id))
 	var ending_direction := DataRegistry.get_scene_direction_ending_contract(ending_id)
 	var reduce_motion := bool(SaveManager.get_setting("reduce_motion", false))
 	var ending_hold := 0.0 if reduce_motion else float(
@@ -22051,6 +22053,11 @@ func _ending_build_people_page() -> void:
 			"ending_finale_outbound_coda", str(outbound_coda.get("kind", "")))
 		page.add_child(outbound_card)
 	_ending_cast_epilogue(page, _ending_id, true)
+	if FULL_STORY_FLOW.is_full_run():
+		for line in GAMBLE_SETTLEMENT.aftermath(GameState.flags):
+			var gamble_card := _ending_epilogue_card(str(line))
+			gamble_card.set_meta("ending_gamble_aftermath", true)
+			page.add_child(gamble_card)
 	_ending_add_navigation(page, _tr("시간의 기록", "The Time Ledger"), _ending_show_page.bind(3), true)
 
 func _ending_build_ledger_page() -> void:
@@ -22154,6 +22161,23 @@ func _ending_add_unlocks(parent: VBoxContainer) -> void:
 ## 엔딩 화면을 닫는 순간 — 암전, 무음, 한 컷. 발동 전 UI 흔적 0(도감 힌트에도 없음).
 var _drawer_truth_shown := false
 var _drawer_truth_tween: Tween
+
+## ORDER-840 G4: a full run whose money went through the tables sees the ruin
+## ending (crypto_ghost) with its gambling title, text and subtitle. The id,
+## grade, route and CG stay the same.
+func _gamble_ending_display(ending: Dictionary) -> Dictionary:
+	if str(ending.get("id", "")) != "crypto_ghost" or not FULL_STORY_FLOW.is_full_run() \
+			or not GAMBLE_SETTLEMENT.is_gamble_run(GameState.flags):
+		return ending
+	var variant: Variant = ending.get("gamble_variant", null)
+	if not variant is Dictionary:
+		return ending
+	var shown: Dictionary = ending.duplicate(true)
+	shown["title"] = str((variant as Dictionary).get("title", shown.get("title", "")))
+	shown["description"] = str((variant as Dictionary).get("description", shown.get("description", "")))
+	shown["gamble_subtitle"] = str((variant as Dictionary).get("subtitle", ""))
+	shown.erase("description_if_known")
+	return shown
 
 func _resolved_ending_description(ending: Dictionary) -> String:
 	var ending_desc := str(ending.get("description", ""))
@@ -22951,6 +22975,8 @@ func _ending_run_summary(ending_id: String) -> String:
 		"startup_exit":
 			return _tr("작은 아이디어 하나가 첫 엑싯으로 이어졌다", "One small idea became his first startup exit.")
 		"crypto_ghost":
+			if _ending_data.has("gamble_subtitle"):
+				return str(_ending_data["gamble_subtitle"])
 			return _tr("차트가 현실이 되고, 현실이 배경이 됐다. 결국 전부를 가져갔다.", "The chart became reality, and reality became background. In the end it took everything.")
 		"debt_spiral":
 			return _tr("계산기를 뒤집었다. 빚은 그대로였다.", "He turned the calculator face-down. The debt remained.")

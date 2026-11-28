@@ -13,6 +13,9 @@ extends RefCounted
 
 const LEDGER_PATH := "res://content/meta/holdem_regulars_ledger.json"
 const STATE_FLAG := "holdem_regulars"
+## ORDER-840 G4: GambleSettlement reads these (aftermath, year-5 beats).
+const YOON_LENT_FLAG := "holdem_yoon_lent"
+const HAN_QUIT_FLAG := "holdem_han_quit"
 
 static var _ledger_cache: Dictionary = {}
 
@@ -120,6 +123,9 @@ static func settle_debt(flags: Dictionary, turn: int, lent: int) -> void:
 	(st["gone"] as Dictionary)[rid] = "debt"
 	(st["gone_turn"] as Dictionary)[rid] = turn
 	st["lent"] = lent
+	# ORDER-840 G4: a plain flag the year-5 settlement and the aftermath read.
+	if lent > 0:
+		flags[YOON_LENT_FLAG] = true
 
 
 static func debt_news_due(flags: Dictionary, turn: int) -> bool:
@@ -148,6 +154,7 @@ static func settle_quit(flags: Dictionary, turn: int) -> void:
 	var st := state(flags)
 	(st["gone"] as Dictionary)[rid] = "quit"
 	(st["gone_turn"] as Dictionary)[rid] = turn
+	flags[HAN_QUIT_FLAG] = true
 
 
 ## The behaviour seen at the table for one AI decision, or "".
