@@ -71,6 +71,23 @@ const GENERAL_CAFE_EVENTS: Array[String] = [
 	"arc_y5_final_week_general_people_outbound",
 ]
 const GENERAL_CHOICES: Array[int] = [1, 0, 1, 1, 1, 0]
+const PRE_W190_GALLERY_COUNT := 81
+# 86c7928^ collectible IDs, in order, joined with LF including a final LF.
+# This independent prefix must not be regenerated from the current registry.
+const PRE_W190_GALLERY_SHA256 := \
+	"6e3f9b8b03e5be7879f5fca84d23769f188a5745eb5ecd71fc4cbdb407dc9766"
+const W190_GALLERY_TAIL: Array[String] = [
+	"cg_father_belongings_cafe_w190",
+	"cg_father_belongings_desk_w190",
+]
+const GALLERY_TIMING_CG_IDS: Array[String] = [
+	"cg_final_week_phone_dark",
+	"cg_final_week_phone_green",
+	"cg_final_father_record_goshiwon_open",
+	"cg_final_father_record_goshiwon_closed",
+	"cg_final_father_record_general_open",
+	"cg_final_father_record_general_closed",
+]
 const AUDIO_MIX_DRAIN_MARGIN_SECONDS := 0.02
 const AUDIO_MIX_DRAIN_MAX_SECONDS := 0.25
 
@@ -3221,6 +3238,171 @@ func _check_w240_outbound_result_anchor(
 		context + " c1 lost its unique final source0 envelope-write endpoint")
 
 
+func _gallery_cg_inventory_matches(
+		registry_ids: Array, gallery_ids: Array, timing_ids: Array) -> bool:
+	if registry_ids.size() != 89 or gallery_ids.size() != 83 \
+			or timing_ids != GALLERY_TIMING_CG_IDS:
+		return false
+	var unique_registry_ids: Dictionary = {}
+	var registered_gallery_ids: Array = []
+	for raw_id: Variant in registry_ids:
+		if not raw_id is String or (raw_id as String).is_empty() \
+				or unique_registry_ids.has(raw_id):
+			return false
+		unique_registry_ids[raw_id] = true
+		if not timing_ids.has(raw_id):
+			registered_gallery_ids.append(raw_id)
+	for timing_id: String in GALLERY_TIMING_CG_IDS:
+		if not unique_registry_ids.has(timing_id):
+			return false
+	if gallery_ids != registered_gallery_ids:
+		return false
+	var prefix_lines := ""
+	for index in range(PRE_W190_GALLERY_COUNT):
+		prefix_lines += str(gallery_ids[index]) + "\n"
+	return prefix_lines.sha256_text() == PRE_W190_GALLERY_SHA256 \
+		and gallery_ids.slice(PRE_W190_GALLERY_COUNT) == W190_GALLERY_TAIL
+
+
+func _check_gallery_cg_inventory_negatives(
+		registry_ids: Array, gallery_ids: Array, timing_ids: Array) -> void:
+	var failures_before := _failures.size()
+	if not _gallery_cg_inventory_matches(registry_ids, gallery_ids, timing_ids):
+		_expect(false, "CG inventory negative corpus requires the exact valid baseline")
+		return
+	var gallery_mutants: Dictionary = {}
+	var changed: Array = gallery_ids.duplicate()
+	changed.remove_at(0)
+	gallery_mutants["old-missing"] = changed
+	changed = gallery_ids.duplicate()
+	changed[0] = "cg_unknown_inventory_test"
+	gallery_mutants["old-replaced"] = changed
+	changed = gallery_ids.duplicate()
+	changed[0] = gallery_ids[1]
+	changed[1] = gallery_ids[0]
+	gallery_mutants["old-order-swapped"] = changed
+	changed = gallery_ids.duplicate()
+	changed[1] = gallery_ids[0]
+	gallery_mutants["old-duplicated"] = changed
+	for tail_index in range(W190_GALLERY_TAIL.size()):
+		var new_id: String = W190_GALLERY_TAIL[tail_index]
+		changed = gallery_ids.duplicate()
+		changed.erase(new_id)
+		gallery_mutants["new-missing-%d" % tail_index] = changed
+		changed = gallery_ids.duplicate()
+		changed.append(new_id)
+		gallery_mutants["new-duplicated-%d" % tail_index] = changed
+		changed = gallery_ids.duplicate()
+		changed.erase(new_id)
+		changed.push_front(new_id)
+		gallery_mutants["new-prepended-%d" % tail_index] = changed
+	changed = gallery_ids.duplicate()
+	changed[81] = W190_GALLERY_TAIL[1]
+	changed[82] = W190_GALLERY_TAIL[0]
+	gallery_mutants["new-tail-swapped"] = changed
+	changed = gallery_ids.duplicate()
+	changed[0] = timing_ids[0]
+	gallery_mutants["timing-included"] = changed
+	changed = gallery_ids.duplicate()
+	changed[0] = 1
+	gallery_mutants["non-string-id"] = changed
+	changed = gallery_ids.duplicate()
+	changed.append("cg_unknown_inventory_test")
+	gallery_mutants["unknown-added"] = changed
+
+	var registry_mutants: Dictionary = {}
+	changed = registry_ids.duplicate()
+	changed.erase(gallery_ids[0])
+	registry_mutants["old-missing"] = changed
+	for tail_index in range(W190_GALLERY_TAIL.size()):
+		var new_id: String = W190_GALLERY_TAIL[tail_index]
+		changed = registry_ids.duplicate()
+		changed.erase(new_id)
+		registry_mutants["new-missing-%d" % tail_index] = changed
+		changed = registry_ids.duplicate()
+		changed.append(new_id)
+		registry_mutants["new-duplicated-%d" % tail_index] = changed
+	changed = registry_ids.duplicate()
+	changed[changed.find(gallery_ids[1])] = gallery_ids[0]
+	registry_mutants["old-duplicated-same-size"] = changed
+	changed = registry_ids.duplicate()
+	changed.append("cg_unknown_inventory_test")
+	registry_mutants["unknown-added"] = changed
+	changed = registry_ids.duplicate()
+	changed[changed.find(timing_ids[0])] = "cg_unknown_inventory_test"
+	registry_mutants["timing-replaced-by-unknown"] = changed
+	changed = registry_ids.duplicate()
+	changed[changed.find(gallery_ids[0])] = gallery_ids[1]
+	changed[registry_ids.find(gallery_ids[1])] = gallery_ids[0]
+	registry_mutants["old-order-swapped"] = changed
+	changed = registry_ids.duplicate()
+	changed[0] = 1
+	registry_mutants["non-string-id"] = changed
+
+	var timing_mutants: Dictionary = {}
+	for timing_index in range(GALLERY_TIMING_CG_IDS.size()):
+		changed = timing_ids.duplicate()
+		changed.remove_at(timing_index)
+		timing_mutants["missing-%d" % timing_index] = changed
+	changed = timing_ids.duplicate()
+	changed.append(timing_ids[0])
+	timing_mutants["duplicated"] = changed
+	changed = timing_ids.duplicate()
+	changed[0] = timing_ids[1]
+	changed[1] = timing_ids[0]
+	timing_mutants["order-swapped"] = changed
+	changed = timing_ids.duplicate()
+	changed[0] = "cg_unknown_inventory_test"
+	timing_mutants["unknown-replacement"] = changed
+	for tail_index in range(W190_GALLERY_TAIL.size()):
+		changed = timing_ids.duplicate()
+		changed.append(W190_GALLERY_TAIL[tail_index])
+		timing_mutants["new-collectible-excluded-%d" % tail_index] = changed
+
+	# Mutate both lists together: count/filter equality still hold, so only the
+	# independent old-prefix hash can reject the altered identity/order.
+	var paired_mutants: Dictionary = {}
+	var changed_registry: Array = registry_ids.duplicate()
+	changed = gallery_ids.duplicate()
+	changed_registry[changed_registry.find(gallery_ids[0])] = "cg_unknown_inventory_test"
+	changed[0] = "cg_unknown_inventory_test"
+	paired_mutants["old-replaced-in-both"] = {
+		"registry": changed_registry, "gallery": changed,
+	}
+	changed_registry = registry_ids.duplicate()
+	changed = gallery_ids.duplicate()
+	changed_registry[registry_ids.find(gallery_ids[0])] = gallery_ids[1]
+	changed_registry[registry_ids.find(gallery_ids[1])] = gallery_ids[0]
+	changed[0] = gallery_ids[1]
+	changed[1] = gallery_ids[0]
+	paired_mutants["old-order-swapped-in-both"] = {
+		"registry": changed_registry, "gallery": changed,
+	}
+
+	_expect(gallery_mutants.size() == 14 and registry_mutants.size() == 10 \
+		and timing_mutants.size() == 11 and paired_mutants.size() == 2,
+		"CG inventory negative corpus lost its exact 14/10/11/2 cases")
+	for label: String in gallery_mutants:
+		_expect(not _gallery_cg_inventory_matches(
+			registry_ids, gallery_mutants[label] as Array, timing_ids),
+			"CG gallery guard accepted " + label)
+	for label: String in registry_mutants:
+		_expect(not _gallery_cg_inventory_matches(
+			registry_mutants[label] as Array, gallery_ids, timing_ids),
+			"CG registry guard accepted " + label)
+	for label: String in timing_mutants:
+		_expect(not _gallery_cg_inventory_matches(
+			registry_ids, gallery_ids, timing_mutants[label] as Array),
+			"CG timing-exclusion guard accepted " + label)
+	for label: String in paired_mutants:
+		var paired: Dictionary = paired_mutants[label] as Dictionary
+		_expect(not _gallery_cg_inventory_matches(
+			paired["registry"] as Array, paired["gallery"] as Array, timing_ids),
+			"CG independent-prefix guard accepted " + label)
+	if _failures.size() == failures_before:
+		print("CHAPTER5_GALLERY_INVENTORY_GUARD_OK negatives=37 gallery=14 registry=10 timing=11 paired=2")
+
+
 func _check_w240_final_week_lights_alignment() -> void:
 	var original_language: String = LocaleManager.language
 	var story: Node = STORY_MODE.new()
@@ -3248,25 +3430,20 @@ func _check_w240_final_week_lights_alignment() -> void:
 		and str(W240_FINAL_WEEK_LIGHTS.get_meta("green_cg", "")) \
 			== "cg_final_week_phone_green",
 		"W240 final-week light asset changed its exact dark/green CG ids")
-	var narrative_only_cgs: Array = [
-		"cg_final_week_phone_dark",
-		"cg_final_week_phone_green",
-		"cg_final_father_record_goshiwon_open",
-		"cg_final_father_record_goshiwon_closed",
-		"cg_final_father_record_general_open",
-		"cg_final_father_record_general_closed",
-	]
-	var expected_gallery_cgs: Array = []
-	for raw_cg_id: Variant in ImageRegistry.CG.keys():
-		var cg_id := str(raw_cg_id)
-		if not narrative_only_cgs.has(cg_id):
-			expected_gallery_cgs.append(cg_id)
+	var narrative_only_cgs: Array = GALLERY_TIMING_CG_IDS.duplicate()
+	var registry_cg_ids: Array = ImageRegistry.CG.keys()
 	var actual_gallery_cgs: Array = ImageRegistry.get_gallery_cg_ids()
-	_expect(ImageRegistry.CG.size() == 87 \
-		and ImageRegistry.NARRATIVE_ONLY_CG_IDS == narrative_only_cgs \
-		and actual_gallery_cgs.size() == 81 \
-		and actual_gallery_cgs == expected_gallery_cgs,
-		"narrative inserts changed the ordered 81-card CG gallery")
+	_expect(_gallery_cg_inventory_matches(registry_cg_ids, actual_gallery_cgs,
+		ImageRegistry.NARRATIVE_ONLY_CG_IDS),
+		"CG gallery lost its ordered 81-card prefix, exact W190 two-card tail, or six timing exclusions")
+	_check_gallery_cg_inventory_negatives(
+		registry_cg_ids, actual_gallery_cgs, narrative_only_cgs)
+	for cg_id: String in registry_cg_ids:
+		var cg_path := ImageRegistry.get_cg(cg_id)
+		_expect(not cg_path.is_empty() \
+			and cg_path == str(ImageRegistry.CG.get(cg_id, "")) \
+			and FileAccess.file_exists(cg_path),
+			"registered CG lost exact runtime availability: " + cg_id)
 	for cg_id: String in narrative_only_cgs:
 		var cg_path := ImageRegistry.get_cg(cg_id)
 		_expect(not actual_gallery_cgs.has(cg_id) \

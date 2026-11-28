@@ -541,6 +541,8 @@ python3 tools/generate_mod_manifest.py --check
 | cg | `cg_romance_wedding_morning_jiyeon` | `cg/romance/wedding_morning_jiyeon_v1.png` | 1280x800 |
 | cg | `cg_seollal_sebae_family` | `cg/seollal_sebae_family_v1.png` | 1280x800 |
 | cg | `cg_start` | `cg/start.png` | 1280x720 |
+| cg | `cg_father_belongings_cafe_w190` | `cg/story/father_belongings_cafe_w190_v1.png` | 1280x800 |
+| cg | `cg_father_belongings_desk_w190` | `cg/story/father_belongings_desk_w190_v1.png` | 1280x800 |
 | cg | `cg_final_father_record_general_closed` | `cg/story/final_father_record_general_closed_v1.png` | 1280x800 |
 | cg | `cg_final_father_record_general_open` | `cg/story/final_father_record_general_open_v1.png` | 1280x800 |
 | cg | `cg_final_father_record_goshiwon_closed` | `cg/story/final_father_record_goshiwon_closed_v1.png` | 1280x800 |

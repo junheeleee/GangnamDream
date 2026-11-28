@@ -380,8 +380,6 @@ const FALLBACK_BG = "res://assets/backgrounds/goshiwon_room.png"
 
 # ── CG (감정적 클라이맥스 전체화면) ────────────────────────────
 const CG = {
-	"cg_father_belongings_cafe_w190": "res://assets/cg/story/father_belongings_cafe_w190_v1.png",
-	"cg_father_belongings_desk_w190": "res://assets/cg/story/father_belongings_desk_w190_v1.png",
 	"cg_start":          "res://assets/cg/start.png",
 	"cg_final_week_phone_dark": "res://assets/cg/story/final_week_phone_dark_v1.png",
 	"cg_final_week_phone_green": "res://assets/cg/story/final_week_phone_green_v1.png",
@@ -469,6 +467,9 @@ const CG = {
 	"cg_romance_first_snow_jiyeon": "res://assets/cg/romance/first_snow_jiyeon_v1.png",
 	"cg_romance_breakup_daeun": "res://assets/cg/romance/breakup_daeun_v1.png",
 	"cg_romance_breakup_jiyeon": "res://assets/cg/romance/breakup_jiyeon_v1.png",
+	# New whole-scene CGs append after the established 81 collectible pages.
+	"cg_father_belongings_cafe_w190": "res://assets/cg/story/father_belongings_cafe_w190_v1.png",
+	"cg_father_belongings_desk_w190": "res://assets/cg/story/father_belongings_desk_w190_v1.png",
 }
 
 # ── 유물 오브젝트 스틸 ────────────────────────────────────────
