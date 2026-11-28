@@ -280,12 +280,16 @@ func _drive_holdem(club: Node) -> void:
 	var played := int(club.get("_hands_played"))
 	var phase := int(club.get("_phase"))
 	if phase == HOLDEM_PHASE_SETUP:
+		if played < limit and float(GameState.money) >= 50000.0:
+			_gamble_pick_buyin(club)
 		await _send_key(KEY_ESCAPE if played >= limit or float(GameState.money) < 50000.0 else KEY_ENTER)
 	elif phase == HOLDEM_PHASE_RESULT:
 		await _send_key(KEY_ENTER)
 	elif phase == HOLDEM_PHASE_SHOWDOWN:
+		_gamble_lost_last = int(club.get("_player_stack")) < int(club.get("_hand_start_stack"))
 		await _send_key(KEY_ESCAPE if played >= limit else KEY_ENTER)
 	elif bool(club.call("_is_player_action_waiting")):
+		_gamble_pick_holdem_action(club)
 		await _send_key(KEY_ENTER)
 	await get_tree().create_timer(0.05).timeout
 
@@ -322,6 +326,7 @@ func _drive_racetrack(track: Node) -> void:
 		if completed >= limit or float(GameState.money) < min_stake:
 			await _send_key(KEY_ESCAPE)
 		else:
+			_gamble_pick_race_stake(track)
 			await _send_key(KEY_ENTER)
 	elif phase == RACE_PHASE_RESULT:
 		await _send_key(KEY_ESCAPE if completed >= limit else KEY_ENTER)
@@ -420,3 +425,100 @@ func _watchdog_buttons(scene: Node, node: Node, out: Array) -> void:
 		})
 	for child in node.get_children():
 		_watchdog_buttons(scene, child, out)
+
+
+
+# ── ORDER-840 G5: gambling strategies (profile `gamble_strategy`) ──────────
+# skilled: hold'em by hand strength and the regulars' visible tells, smallest
+#   stakes and buy-ins; random: uniform picks; chase: after a loss, bigger
+#   stakes and buy-ins, and calls down. Measurement only: the driver reads what
+#   the table shows (cards, the message line) and acts through pad input.
+const TH_POLICY := preload("res://systems/TexasHoldem.gd")
+const REGULARS_POLICY := preload("res://systems/HoldemRegulars.gd")
+var _gamble_lost_last := false
+
+
+func _gamble_strategy() -> String:
+	return str(_profile.get("gamble_strategy", ""))
+
+
+func _gamble_pick_buyin(club: Node) -> void:
+	var options: Array = club.get("_session_buyins")
+	var affordable: Array = options.filter(func(v): return float(GameState.money) >= float(v))
+	if affordable.is_empty():
+		return
+	match _gamble_strategy():
+		"skilled":
+			club.set("_buy_in", int(affordable[0]))
+		"random":
+			club.set("_buy_in", int(affordable[_policy_rng.randi_range(0, affordable.size() - 1)]))
+		"chase":
+			var net := float(GameState.money) - float(club.get("_entry_balance"))
+			club.set("_buy_in", int(affordable[affordable.size() - 1] if _gamble_lost_last or net < 0.0 else affordable[0]))
+
+
+func _gamble_pick_holdem_action(club: Node) -> void:
+	var strategy := _gamble_strategy()
+	if strategy.is_empty():
+		return
+	var actions: Array = club.call("_player_pad_actions")
+	if actions.is_empty():
+		return
+	var pick := 0
+	match strategy:
+		"random":
+			pick = _policy_rng.randi_range(0, actions.size() - 1)
+		"chase":
+			# Never folds; raises half pot after a losing hand.
+			pick = mini(1, actions.size() - 1)
+			if _gamble_lost_last and actions.size() > 3:
+				pick = 3
+		"skilled":
+			var strength := TH_POLICY.hand_strength(club.get("_hole"), club.get("_community"))
+			var msg := ""
+			var lbl: Variant = club.get("_msg_lbl")
+			if lbl is RichTextLabel and is_instance_valid(lbl):
+				msg = (lbl as RichTextLabel).text
+			var read := _gamble_read_tell(msg)
+			var to_call := int(club.get("_max_bet")) - int(club.get("_player_bet"))
+			var pot := maxi(1, int(club.get("_pot")))
+			var odds := float(to_call) / float(pot + to_call) if to_call > 0 else 0.0
+			if read == "strong":
+				strength -= 0.15
+			elif read == "bluff":
+				strength += 0.15
+			if strength >= 0.72 and actions.size() > 2:
+				pick = 2
+			elif to_call == 0 or strength >= odds + 0.25:
+				pick = 1
+			else:
+				pick = 0
+	club.set("_pad_action_idx", clampi(pick, 0, actions.size() - 1))
+
+
+## "bluff", "strong" or "" from the regulars' behaviour line on the table.
+## A skilled player reads only what the notebook already holds.
+func _gamble_read_tell(msg: String) -> String:
+	for rid in REGULARS_POLICY.ids():
+		var tells: Array = REGULARS_POLICY.regular(rid).get("tells", [])
+		for k in range(mini(tells.size(), REGULARS_POLICY.tells_known(GameState.flags, rid))):
+			if msg.contains(REGULARS_POLICY.tell_seen(rid, k)):
+				return str((tells[k] as Dictionary).get("kind", ""))
+	return ""
+
+
+func _gamble_pick_race_stake(track: Node) -> void:
+	var stakes: Array = track.get("_session_stakes")
+	if stakes.is_empty():
+		return
+	var top := stakes.size() - 1
+	while top > 0 and float(stakes[top]) > float(GameState.money):
+		top -= 1
+	match _gamble_strategy():
+		"skilled":
+			track.set("_pad_stake_idx", 0)
+		"random":
+			track.set("_pad_stake_idx", _policy_rng.randi_range(0, top))
+		"chase":
+			var cur := int(track.get("_pad_stake_idx"))
+			track.set("_pad_stake_idx", mini(top, cur + 1) if bool(track.get("_last_lost")) else 0)
