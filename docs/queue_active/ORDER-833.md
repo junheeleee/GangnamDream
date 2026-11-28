@@ -6,7 +6,7 @@
 
 3~5년 차 추가 인계: [830 완료 뒤 실행](../queue_backlog/ORDER-833-Y3-Y5-HANDOFF.md).
 
-[~] [W190 CI 후속](../queue_archive/ORDER-833-W190-CI.md): manifest·갤러리 순서 수리.
+[x] [W190 CI 후속](../queue_archive/ORDER-833-W190-CI.md): manifest·갤러리 수리, main CI 통과.
 
 ### [x] 2026-11-22 W188 P0 1단위 — 사망 통보·회수·W190 유품
 
