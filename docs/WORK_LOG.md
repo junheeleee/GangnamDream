@@ -2,6 +2,14 @@
 
 ## 2026-11-29
 
+- W190 CI 수리source `950fc42`/tree`7542fe1` [독립GO](agent_reviews/ORDER-833-W190-ci-20261129.json): 6경로/4제품·원자료42 결속. 기존81·mod327행·audio146·나머지종막 단언 역복원exact, 새2tail·부정37·4엔진최종통과. 원장 기존390행 보존+이단위1행만. main CI/PR45/사람·청취 판정은 아직이다.
+
+- W190 CI 두 실패 로컬 수리: generator로 CG2만 manifest16줄/표2줄 추가(기존327행·오디오146 불변), 새CG2를갤러리끝으로옮겨기존81순서/번호보존. exact89/83·타이밍6·역사SHA·부정37 검사 보강. 수리전stale/종막1실패 exit1 보존→전체종막·Compile78·ModLayer·Gallery20 최종exit0/엔진오류·누수0(모드의도경고27). 독립4경로검수 문제0, 실제main CI·PR45병합은아직. 증거 `w190-ci-20261129.BoNSRDZ4`; 생성명령 `python3 tools/generate_mod_manifest.py`, 검증기완화/G4/원고/실제저장/공개RC 변경0.
+
+- W190 CI 후속 착수: 실제 main3런 엔진 failure 확인. [선언](queue_archive/ORDER-833-W190-CI.md)에 생성2파일·갤러리89/83/기존81순서·정확4제품경로를 고정했다. Claude G4 보호. WORK_LOG 40KB 근접으로11-23이전 원문을 history에 무손실 이동하며 SHA 결속한다. 역할 문서의 context/queue/release/agent290·diff 통과, 제품 수리는 아직이다.
+
+- 사용자 병행 분담을 DECISIONS/CLAUDE에 반영: 그림·소리·효과·연출·로컬QA는 Codex 전담, Claude 기존 선언·833/세 활동 검수본 보존. PR45 G3 추가를 확인했으나 병합/제품 편집0. 원본 사용자 변경·저장·공개RC 불변.
+
 - W190 실제source`961ef0f`/tree`0ed120c` [재결속GO](agent_reviews/ORDER-833-W190-belongings-binding-20261129.json): archive완료기록은metadata예외가아니므로 원제품20blob/46원자료/40렌더·원86c판정을 다시 결속했다. 도구예외 확대·엔진재실행0, 이번wrapper는원장/보고/일지만.
 
 - W190 유품T1: CG2·조건부slow/zoom·실제종이절끝1회·옛음악이월 수리. 5언어60경로/종이30·주거6/기억6·cold14/reflow4, 공식renderer40컷·compile78/Gallery20/전체Manual exit0·엔진오류누수0(저장fault warning30). [독립GO](agent_reviews/ORDER-833-W190-belongings-20261129.json), 제품`86c7928`/tree`55651e3`. 초기카페가림·타입/cursor fixture실패와 editor import종료누수 보존. 원문/선택/효과/공개RC·기존327해상도행 불변, 새2 확대채무 유지. 증거 `w190-belongings-20261129.WeCjtD`. 청취·사람·native입력·833전체·이번CI 별도. 다음3~5년P0, 실제W112 변형은 이미 있어 producer와 재대조한다.
@@ -76,3 +84,4 @@
 
 [2026-11-24~10-31 절](history/WORK_LOG_2026-11-28_before_g2.md), [2026-10-31 캡슐 절](history/WORK_LOG_2026-11-19_before_43.md)과 [2026-10-31 체크포인트](history/WORK_LOG_2026-10-31_order737_checkpoint.md)에 이전 기커밋 원문을 보존한다.
 원문39765B/SHA256 bb196b32a5e51c387e20fcdf3e211ec5ce2015a7d9e93d9076bf8053d0c53f35.
+[2026-11-23 이전 원문·SHA 보관](history/WORK_LOG_2026-11-29_pre_w190_ci.md).

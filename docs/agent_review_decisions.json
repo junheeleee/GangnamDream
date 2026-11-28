@@ -16442,6 +16442,43 @@
         "path": "docs/agent_reviews/order826-cjk-month-cash-qa.json",
         "sha256": "7c6201c73b732774475cc2a382f5c8790f862194ce461a361f179b640faf925a"
       }
+    },
+    {
+      "id": "order833-w190-ci-20261129-source-go",
+      "delegation_id": "user-2026-09-09-codex-game-quality",
+      "decided_at": "2026-11-29",
+      "decided_by": "Codex /root/claude_review_readonly_1129",
+      "authority": "user_delegated_agent_final",
+      "scope": "work_unit",
+      "unit_id": "ORDER-833-W190-ci",
+      "subject": {
+        "kind": "source",
+        "commit": "950fc422e82ce57e9c4993f71bbd3490cdd0ad3b",
+        "tree": "7542fe1537aef6542e1fc513e992dd1bae26420b",
+        "manifest_sha256": null
+      },
+      "verdict": "GO",
+      "evidence": [
+        {
+          "kind": "source_review",
+          "path": "docs/agent_reviews/ORDER-833-W190-ci-20261129.json",
+          "sha256": "1cf60e7519547a9242c0c686e2de91b3e642dadc509d9701e056f49dae9259d3"
+        }
+      ],
+      "unobserved": [
+        "native_reader",
+        "human_playtest",
+        "physical_controller_feel",
+        "actual_continuous_listening",
+        "native_app_input",
+        "actual_main_ci_completion",
+        "PR45_integration",
+        "external_release"
+      ],
+      "record": {
+        "path": "docs/agent_reviews/ORDER-833-W190-ci-20261129.json",
+        "sha256": "1cf60e7519547a9242c0c686e2de91b3e642dadc509d9701e056f49dae9259d3"
+      }
     }
   ]
 }

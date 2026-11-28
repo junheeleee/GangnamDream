@@ -1801,6 +1801,22 @@
     {
       "kind": "cg",
       "ids": [
+        "cg_father_belongings_cafe_w190"
+      ],
+      "relative_path": "cg/story/father_belongings_cafe_w190_v1.png",
+      "resolution": "1280x800"
+    },
+    {
+      "kind": "cg",
+      "ids": [
+        "cg_father_belongings_desk_w190"
+      ],
+      "relative_path": "cg/story/father_belongings_desk_w190_v1.png",
+      "resolution": "1280x800"
+    },
+    {
+      "kind": "cg",
+      "ids": [
         "cg_final_father_record_general_closed"
       ],
       "relative_path": "cg/story/final_father_record_general_closed_v1.png",
