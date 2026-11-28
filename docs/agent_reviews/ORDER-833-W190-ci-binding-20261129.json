@@ -1,0 +1,176 @@
+{
+  "unit_id": "ORDER-833-W190-ci",
+  "decided_at": "2026-11-29",
+  "reviewer": "Codex /root/claude_review_readonly_1129 (independent clean closure-source and completed-CI binding review)",
+  "subject": {
+    "kind": "source",
+    "commit": "9d61b88f5ac2b8931543fa4c9d771628fb81b9b7",
+    "tree": "52a008d228409f2bb142e548889cc94c96459b2b",
+    "manifest_sha256": null
+  },
+  "verdict": "GO",
+  "scope": [
+    "autoloads/ImageRegistry.gd",
+    "tools/Chapter5FinaleRouteCheck.gd",
+    "assets/mod_asset_manifest.json",
+    "docs/MODDING.md",
+    "CLAUDE.md",
+    "docs/CODEX_QUEUE.md",
+    "docs/WORK_LOG.md",
+    "docs/queue_active/ORDER-833.md",
+    "docs/queue_archive/ORDER-833-W190-CI.md",
+    "docs/agent_review_decisions.json",
+    "docs/agent_reviews/ORDER-833-W190-ci-20261129.json"
+  ],
+  "source_sha256": {
+    "autoloads/ImageRegistry.gd": "d64c430326f0010a86eb563c1cb2d0d46e39b1b01a339f84fa22a4277edf4b16",
+    "tools/Chapter5FinaleRouteCheck.gd": "f7f41c72a3eecdc3a0d49a23adf9d4b62a48bb2e398666adbb0805e0a592dbe6",
+    "assets/mod_asset_manifest.json": "dd43478c440d2fffbbb2fa7662ba29f16d4a4aef07c813d6f45b3787065a35de",
+    "docs/MODDING.md": "27a4f881d45bb24cacbe6a512ea489f658a6df703f3f71a73f51b732eb5a9cf9",
+    "CLAUDE.md": "53088382e324930c1d1238b9fa5dceb0f48c216d1ae769db21ea18e40dadff54",
+    "docs/CODEX_QUEUE.md": "d65060af913c9528723538711452cf63f5f052bc60be7eb0747c3975c4ff6a7c",
+    "docs/WORK_LOG.md": "a346558ba25a3cd1cc548f2e29792bd6fd1ac4f97104e7a95c842d3c5de187e2",
+    "docs/queue_active/ORDER-833.md": "0b36c334ac7073c66f9ccdbdd6b15d68c5087b9df0b106eeddc16c5f7808f706",
+    "docs/queue_archive/ORDER-833-W190-CI.md": "7450dcaf8bfd22dbd4ada9b5968bf938f36ba734b2f9d6bfc2ddaa457d531f31",
+    "docs/agent_review_decisions.json": "034e3239a9e788ae300ede9de962022d9d001d14f00c65a432ce1760c955a2d4",
+    "docs/agent_reviews/ORDER-833-W190-ci-20261129.json": "1cf60e7519547a9242c0c686e2de91b3e642dadc509d9701e056f49dae9259d3"
+  },
+  "product_blob_ids": {
+    "autoloads/ImageRegistry.gd": "1d1e6e4267449fae2f6d7cd44ae24c59d921f639",
+    "tools/Chapter5FinaleRouteCheck.gd": "611958157591c64bcf95021108a706dd6b73c758",
+    "assets/mod_asset_manifest.json": "f6f69859701ba09efc4166705491a3e01cf0ce11",
+    "docs/MODDING.md": "6ebf95269f2a5da9bbd100dc2924f2a9a3ef6c42"
+  },
+  "population": {
+    "unchanged_product_paths": 4,
+    "closure_paths": 5,
+    "preserved_review_and_ledger_paths": 2,
+    "total_reviewed_paths": 11,
+    "retained_raw_artifacts": 42,
+    "unchanged_ledger_rows": 391
+  },
+  "method": [
+    "Read current CLAUDE and WORK_UNIT, then observed clean HEAD9d61b88 and its exact tree before report creation. Called the unchanged current_agent_source_subject resolver; it returned the closure commit9d61b88 rather than product950fc42 or CI head453e68f.",
+    "Read all five closure-file diffs from453e68f to9d61b88 and the complete owner-spec closure. Compared the complete seven-path diff from950fc42 to9d61b88; it contains only those observation/closure records plus the original independent report and ledger entry, with no runtime, source-prose, save, PNG or protected-Claude product changes.",
+    "Compared all four product files with950fc42 using both Git bytes and SHA-256 values from the original independent report. Recorded current Git blob IDs as an additional identity check; every product byte is unchanged.",
+    "Verified the original report SHA and every one of its42 raw artifact sizes and SHA values against the retained local evidence. Read the original findings and limitations instead of replacing their scope with the closure label.",
+    "Verified the ledger is byte-identical to453e68f and still contains391 rows; no prior decision or original report was edited. Verified tools/human_gates.py is unchanged from both950fc42 and453e68f.",
+    "Fetched the actual GitHub Actions run and latest-attempt jobs through read-only GitHub APIs. Independently observed main head453e68f, push event, run completed/success, both exact job IDs completed/success and every returned job step success. No workflow or job was rerun.",
+    "Ran only read-only Git/JSON/hash checks and the committed closure diff whitespace check. No Godot execution, image generation, renderer capture, player input, product edit or commit was performed by this reviewer. This JSON is the sole newly written file."
+  ],
+  "findings": [
+    "CLAUDE.md and the suffixed ORDER-833-W190-CI.md owner archive are outside the fixed automatic metadata exception, so9d61b88 is a new source subject. Rebinding is required; no resolver or metadata allowlist was broadened to reuse the earlier subject.",
+    "The five closure changes close only the W190 gallery/mod-manifest repair. The parent833 remains in progress; residual P0, saved activity QA, W190/830 hearing and human observations remain open. The newly diagnosed Holdem landing presentation is recorded as unrepaired, not smuggled into this GO.",
+    "The closure's completed-CI statement is supported by actual run46193304895 and is explicitly limited to its head453e68f. That run does not establish a green9d61b88 workflow, a later head, PR45 integration, ClaudeG4 completion or whole-game quality.",
+    "The unchanged four-file repair retains the previously reviewed exact89 registry/83 collectible/6 timing counts, historical81-card identity/order hash, exact two-CG tail and37 negative cases. Existing nongallery finale assertions,327 original generated visual rows and146 audio rows remain covered by the preserved source review.",
+    "No additional defect or false completion claim was found in the closure changes within this work unit. The prior narrow source GO can be bound to9d61b88 without new engine or render runs because all product and local-evidence bytes are unchanged."
+  ],
+  "original_review": {
+    "path": "docs/agent_reviews/ORDER-833-W190-ci-20261129.json",
+    "sha256": "1cf60e7519547a9242c0c686e2de91b3e642dadc509d9701e056f49dae9259d3",
+    "subject": {
+      "kind": "source",
+      "commit": "950fc422e82ce57e9c4993f71bbd3490cdd0ad3b",
+      "tree": "7542fe1537aef6542e1fc513e992dd1bae26420b",
+      "manifest_sha256": null
+    },
+    "verdict": "GO",
+    "limitations_preserved": true
+  },
+  "actual_ci_observation": {
+    "run_id": 46193304895,
+    "url": "https://github.com/junheeleee/GangnamDream/actions/runs/46193304895",
+    "run_api": "https://api.github.com/repos/junheeleee/GangnamDream/actions/runs/46193304895",
+    "jobs_api": "https://api.github.com/repos/junheeleee/GangnamDream/actions/runs/46193304895/jobs",
+    "head_branch": "main",
+    "head_sha": "453e68fe647b318c25db398396e03e44e2adc265",
+    "head_tree": "729f6fcbd603c04b5507d7fa795b5597c90655a4",
+    "event": "push",
+    "run_attempt": 1,
+    "status": "completed",
+    "conclusion": "success",
+    "updated_at": "2026-11-28T23:23:14Z",
+    "jobs": [
+      {
+        "id": 141128788076,
+        "name": "Godot 헤드리스 컴파일 + 경제 시뮬",
+        "status": "completed",
+        "conclusion": "success",
+        "returned_steps": 13,
+        "all_returned_steps_success": true
+      },
+      {
+        "id": 141128788270,
+        "name": "정적 감사 + 밸런스 회귀",
+        "status": "completed",
+        "conclusion": "success",
+        "returned_steps": 9,
+        "all_returned_steps_success": true
+      }
+    ],
+    "scope_boundary": "Observed run453e68f only; no later-head/closure-head/PR45 CI success or new raw CI-log review is claimed."
+  },
+  "checks": [
+    {
+      "name": "Clean candidate and unchanged actual resolver",
+      "result": "source9d61b88/tree52a008d",
+      "clean_before_report": true,
+      "validator_modified": false
+    },
+    {
+      "name": "Original product bytes and raw evidence",
+      "verified_product_paths": 4,
+      "verified_raw_files": 42,
+      "changed": 0
+    },
+    {
+      "name": "Five-path closure and original report/ledger preservation",
+      "closure_paths_read": 5,
+      "original_report_sha_exact": true,
+      "ledger_rows": 391,
+      "ledger_bytes_unchanged_from453e68f": true
+    },
+    {
+      "name": "Actual main workflow run and both job statuses",
+      "run": 46193304895,
+      "head": "453e68fe647b318c25db398396e03e44e2adc265",
+      "result": "completed/success; exact engine and static jobs completed/success"
+    },
+    {
+      "name": "Committed closure diff check",
+      "exit_code": 0
+    }
+  ],
+  "preserved_failures": [
+    "Both pre-repair failures remain retained separately: stale generated mod files and the old single gallery-inventory assertion failure. Neither is relabelled as success.",
+    "The original ModLayerCheck has15645 stderr bytes and27 intentional invalid-mod rejection warnings; it is not warning-free. The three pre-existing convenience-store raster dimension warnings remain unfixed and unwaived."
+  ],
+  "limitations": [
+    "GO is confined to the W190 gallery/mod-manifest source repair and its closure records. It is not parent833, PR45, ClaudeG4, three-route, whole-game, balance, AI-style elimination or release approval.",
+    "Actual main CI success was observed only for453e68f. No success is claimed for the new closure9d61b88 or any later source; no job rerun or new raw CI-log review was performed.",
+    "All original source-review limitations remain. No new W190 collection-unlock playthrough, native input, normal-speed branch traversal, actual continuous audio listening, human/native-reader judgement, physical controller observation, fresh package/export or4K master validation is supplied.",
+    "The original W190 art/frame/direction verdict is separate. This binding review neither repeats its forty-frame capture nor converts prepared renderer observations into natural campaign or actual hearing evidence.",
+    "Original player saves/settings, public demo, prose, gameplay/economic data, PNG assets, save-format code and protected Claude839~841/G4 files remain outside the closure diff. No external upload, store, spending, identity, legal or release authority is expanded."
+  ],
+  "unobserved": [
+    "native_reader",
+    "human_playtest",
+    "physical_controller_feel",
+    "actual_continuous_listening",
+    "native_app_input",
+    "closure_head_ci_completion",
+    "PR45_integration",
+    "external_release"
+  ],
+  "evidence_root": "/Users/junheelee/.codex/gangnam-evidence/w190-ci-20261129.BoNSRDZ4",
+  "run_results": {
+    "file": "run-results.json",
+    "sha256": "750e886bac15220123c076c2976c22d5ad1656420b1569db3b4ea46831a88f96"
+  },
+  "retained_artifact_reference": {
+    "manifest_owner": "docs/agent_reviews/ORDER-833-W190-ci-20261129.json",
+    "manifest_owner_sha256": "1cf60e7519547a9242c0c686e2de91b3e642dadc509d9701e056f49dae9259d3",
+    "verified_entries": 42,
+    "all_sizes_and_sha256_exact": true
+  }
+}
