@@ -2,6 +2,33 @@
 
 > [정본] 이 문서의 담당 범위에 한한다. 출시 결정·실행 우선순위는 [DECISIONS](DECISIONS.md)와 [실행 큐](CODEX_QUEUE.md).
 
+## 2026-11-28 (Claude·Codex 역할 분담과 공용 파일·빨간 main 규칙 — 사용자 결정)
+
+"너랑 코덱스 역할분담에 대해 스크립트를 짜줘" → "그래 DECISIONS에 올려줘". 2026-11-27 역할 결정을 넓히고, 이날 실제로 겪은 문서 충돌 두 번·작업 기록 크기 초과 두 번·W190 뒤 main 빨강을 막는 규칙을 더한다. `CLAUDE.md` 운영 절의 "Codex는 구현, Claude는 오더·판정" 문장은 이 항목과 11-27 항목이 대체한다(문장 갱신은 Codex).
+
+- **담당:**
+  - Codex: 이야기 원고(833)·CG·오디오·저장/텍스트 타이밍 검사, main 병합과 main CI 녹색 유지
+  - Claude: 투자(839)·도박(840)·연애 측정(841)의 설계·구현·검수·5언어·정책 실측
+  - 사용자: 최종 출시와 사람 플레이 판정. 두 에이전트 모두 대신하지 않는다.
+- **파일 소유:**
+  - Codex 전용: `StoryMode.gd`, `arc_drama.json`과 5언어 짝, W188·W190 자산·매니페스트, `ManualSaveCheck`, `Chapter5FinaleRouteCheck`
+  - Claude 전용: 매매·도박 화면과 시스템(`InvestmentSystem`, `TradingFloor`, `HoldemClub`, `RaceTrack`, `BlackjackTable`, `BaccaratTable`, `BranchHabit`, `GambleStakeLadder`, `HoldemRegulars`, `TexasHoldem`), 그 원장들, 정책 런 도구
+  - Claude가 오더 사양에 `[~] 착수 — 만지는 파일`을 선언하면, 그동안 Codex는 그 파일을 만지지 않는다.
+- **공용 파일**(`WORK_LOG`, `CODEX_QUEUE`, `CLAUDE.md`, `locale/ui_*.json`, `audit_scope.json`):
+  - 자기 줄만 추가하고 남의 줄을 고치지 않는다.
+  - `CLAUDE.md` 현재 상태 줄은 Codex만 고친다. Claude는 PR 본문과 `WORK_LOG`에 적는다.
+  - `WORK_LOG`가 40KB에 가까우면 먼저 본 쪽이 가장 오래된 절을 `docs/history/`로 원문 그대로 옮긴다.
+- **브랜치:**
+  - Codex는 main에서, Claude는 `claude/<주제>` 브랜치와 draft PR에서 일한다.
+  - main이 앞서면 Claude가 main을 브랜치로 합친다. rebase·force-push는 하지 않는다.
+  - Claude PR이 녹색이고 충돌이 없으면 Codex가 계보를 확인하고 `--no-ff`로 병합한다.
+- **빨간 main:**
+  - 빨강을 만든 커밋의 담당자가 고친다.
+  - 상대 담당 검사의 고정값·해시는 사용자 승인 없이 바꾸지 않는다. 재생성 도구가 만드는 파일은 예외이고, 커밋에 밝힌다.
+  - 상대 쪽 빨강 때문에 PR이 빨간색이면 PR에 원인을 한 번 적고, main 수리가 들어오면 브랜치로 합친다.
+  - 첫 적용: W190 그림 뒤 `MOD_MANIFEST_STALE`·`81-card CG gallery` 두 건은 Codex 몫이다(PR #45 댓글).
+- **인계 형식:** `[인계] 대상 · 상태 · 원인 / 필요한 것 · 근거(SHA·CI 링크)`.
+
 ## 2026-11-28 (정식판 시장 국면 효과 1.5배 · 도박에도 드문 30억 꼬리 — 사용자 결정)
 
 "그래" — 국면을 읽는 운용이 지수 적립을 이기도록 정식판 시장의 상승·하락장 기울기를 1.5배로 한다(체험판 시장은 그대로). 전략 12판에서 국면 읽기가 지수 적립보다 낫지 않았고(엔진 단독 +15%·월급 차이에 묻힘), 1.5배면 엔진 단독 +37%다. `MarketModelCheck`가 매달 저축하는 국면 독자가 지수 적립자보다 30% 이상 앞서는지 지킨다.
