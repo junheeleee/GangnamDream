@@ -252,12 +252,12 @@
     "scope": "current_worktree_full_and_legacy_profiles",
     "ko_event_files": 127,
     "en_event_files": 127,
-    "ko_events": 1822,
-    "en_events": 1822,
-    "event_ids_sha256": "750535cf4992749655f33a60862e1ef23603fd6c81b0ae56f13d21f84086f259",
-    "shipping_ko_events": 1711,
-    "shipping_en_events": 1711,
-    "shipping_event_ids_sha256": "51d0ac645bfcf5093675b98e1387342e93f178756595d3d438cc6d22f6110c9c",
+    "ko_events": 1826,
+    "en_events": 1826,
+    "event_ids_sha256": "f0afbff8e394e66effbc7d023e4e5a702b281dfd3d2a1e626065c6e1c9cc7907",
+    "shipping_ko_events": 1715,
+    "shipping_en_events": 1715,
+    "shipping_event_ids_sha256": "514740b0f68b76a73d80d7f421180ab0939d2796207028288845e0e6a4fd7787",
     "author_only_events": 111,
     "author_only_event_ids_sha256": "bc0cb2873cee16b9496d72bc660489e16312a571d73681dfcdd6d1ed5c9ae240",
     "ko_endings": 35,
@@ -478,10 +478,10 @@
         "tags": ["gambling", "addiction"],
         "tokens_ko": ["도박", "베팅", "카지노", "경마", "마권", "바카라", "블랙잭", "룰렛", "슬롯", "홀덤", "다이사이", "식보"],
         "tokens_en": ["gambl", "betting", "casino", "racetrack", "baccarat", "blackjack", "roulette", "slot machine", "hold'em", "sic bo"],
-        "expected_event_count": 142,
+        "expected_event_count": 146,
         "expected_file_count": 43,
-        "expected_ids_sha256": "c586d16205016ce3bf19610d83db467652f47678006f4fdedda52c3f71b3405b",
-        "expected_content_sha256": "ea0dae41ffa7ff51ece3e0b98749d562ee8f33f1ef647535b5188bf45c762858"
+        "expected_ids_sha256": "58b2cc7b48b7086c3238768688c1394eeadf394d1b2864d98ca03b4586f12434",
+        "expected_content_sha256": "2d0aa2f6f17dcfdcbef19225299d9a27159ae31cc662ada17e88ca0fa5b9e1bd"
       },
       "facts": [
         {

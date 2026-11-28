@@ -168,7 +168,7 @@ func _check_ending() -> void:
 	var source := FileAccess.get_file_as_string("res://scenes/MainGame.gd")
 	_expect(source.contains("_ending_data = _gamble_ending_display(EndingSystem.get_ending(ending_id))"),
 		"the ending screen does not use the gambling display")
-	_expect(source.contains("for line in GAMBLE_SETTLEMENT.aftermath(GameState.flags):"),
+	_expect(source.contains("lines.append_array(GAMBLE_SETTLEMENT.aftermath(GameState.flags))"),
 		"the aftermath page does not read the settlement")
 
 

@@ -246,11 +246,11 @@
     "choices": [
       {
         "text": "Print the statements and write it all down",
-        "result_text": "The convenience-store copier spat out more than thirty pages.\n\nHe marked every line with a ballpoint. Losing days, winning days, losing again. When he wrote the total under the last line, his hand stopped for a moment.\nHe read the number out loud. There was no one in the room but {name}, and he still needed to."
+        "result_text": "The convenience-store printer spat out more than thirty pages.\n\nHe marked every line with a ballpoint. Losing days, winning days, losing again. When he wrote the total under the last line, his hand stopped for a moment.\nHe read the number out loud. There was no one in the room but {name}, and he still needed to."
       },
       {
         "text": "Sweep it all into a bag and throw it out",
-        "result_text": "The trash bag full of paper was lighter than he expected.\n\nWalking back from the recycling area, one number stayed in his head. He could not tell which receipt it came from.\nBack in his room he turned off the light. The number stayed lit in the dark."
+        "result_text": "The trash bag full of paper was lighter than he expected.\n\nWalking back from the recycling area, one number stayed in his head. He could not tell which receipt it came from.\nBack in his room he switched off the lamp and lay down. The number stayed lit in the dark."
       }
     ]
   }

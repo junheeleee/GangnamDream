@@ -22053,11 +22053,6 @@ func _ending_build_people_page() -> void:
 			"ending_finale_outbound_coda", str(outbound_coda.get("kind", "")))
 		page.add_child(outbound_card)
 	_ending_cast_epilogue(page, _ending_id, true)
-	if FULL_STORY_FLOW.is_full_run():
-		for line in GAMBLE_SETTLEMENT.aftermath(GameState.flags):
-			var gamble_card := _ending_epilogue_card(str(line))
-			gamble_card.set_meta("ending_gamble_aftermath", true)
-			page.add_child(gamble_card)
 	_ending_add_navigation(page, _tr("시간의 기록", "The Time Ledger"), _ending_show_page.bind(3), true)
 
 func _ending_build_ledger_page() -> void:
@@ -23160,6 +23155,10 @@ func _ending_cast_epilogue(parent: Control, ending_id: String, compact: bool = f
 			lines.append(_tr("현수는 공무원이 됐다. 서로 잘 살고 있다. 그 이상도, 이하도 아니다.", "Hyunsu became a civil servant. We're both doing all right. No more, no less."))
 		else:
 			lines.append(_tr("현수는 회계법인에 자리를 잡았다. 서로 잘 살고 있다. 그 이상도, 이하도 아니다.", "Hyunsu landed a job at an accounting firm. We're both doing all right. No more, no less."))
+
+	# ORDER-840 G4: the year-5 gambling choices and the hold'em regulars.
+	if FULL_STORY_FLOW.is_full_run():
+		lines.append_array(GAMBLE_SETTLEMENT.aftermath(GameState.flags))
 
 	if compact:
 		var grid := GridContainer.new()

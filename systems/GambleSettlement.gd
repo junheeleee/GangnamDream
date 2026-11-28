@@ -76,25 +76,25 @@ static func aftermath(flags: Dictionary) -> Array:
 	var lines: Array = []
 	if bool(flags.get(STOPPED_AHEAD_FLAG, false)):
 		lines.append(_tr("그해 겨울에 넣은 봉투는 아직 은행에 있다. 꺼내러 간 적은 없다.",
-			"The envelope he deposited that winter is still at the bank. He has not gone back for it."))
+			"The envelope I deposited that winter is still at the bank. I've never gone back for it."))
 	elif bool(flags.get(LAST_TABLE_LEFT_FLAG, false)):
-		lines.append(_tr("마지막이라고 정한 밤, 민준은 칩을 바꾸고 일어섰다. 그 뒤로 그 계단을 다시 내려간 적은 없다.",
-			"On the night he called the last, Minjun cashed out and stood up. He has not gone down those stairs since."))
+		lines.append(_tr("마지막이라고 정한 밤, 칩을 바꾸고 일어섰다. 그 뒤로 그 계단을 다시 내려간 적은 없다.",
+			"On the night I called the last, I cashed out and stood up. I haven't gone down those stairs since."))
 	elif bool(flags.get(LAST_TABLE_SAT_FLAG, false)):
-		lines.append(_tr("마지막이라던 판은 마지막이 아니었다. 새벽 첫차 시간표를 민준은 아직 외운다.",
-			"The last table was not the last. Minjun still knows the first-train timetable by heart."))
+		lines.append(_tr("마지막이라던 판은 마지막이 아니었다. 새벽 첫차 시간표를 아직도 외운다.",
+			"The last table wasn't the last. I still know the first-train timetable by heart."))
 	if bool(flags.get(LEDGER_FACED_FLAG, false)):
 		lines.append(_tr("출력한 내역은 서랍 맨 아래에 있다. 줄마다 볼펜 자국이 남아 있다.",
 			"The printed statements sit at the bottom of a drawer, a pen mark on every line."))
 	elif bool(flags.get(LEDGER_BURIED_FLAG, false)):
 		lines.append(_tr("버린 영수증의 숫자는 가끔 꿈에 나온다. 깨고 나면 기억나지 않는다.",
-			"The numbers on the receipts he threw away come back in dreams. They are gone when he wakes."))
+			"The numbers on the receipts I threw away come back in dreams. They're gone when I wake."))
 	if bool(flags.get(YOON_LENT_FLAG, false)):
 		lines.append(_tr("수첩 맨 뒤의 300만원은 지우지 않았다. 윤 사장 번호는 여전히 없는 번호다.",
-			"He never crossed out the 3 million won on the notebook's last page. Boss Yoon's number is still out of service."))
+			"I never crossed out the 3 million won on the notebook's last page. Boss Yoon's number is still out of service."))
 	if bool(flags.get(HAN_QUIT_FLAG, false)):
-		lines.append(_tr("한 선생이 두고 간 종이에는 날짜만 있었다. 민준은 그 아래에 날짜를 몇 개 더 적었다.",
-			"The page Ms. Han left had only dates. Minjun has added a few more under them."))
+		lines.append(_tr("한 선생이 두고 간 종이에는 날짜만 있었다. 그 아래에 날짜를 몇 개 더 적었다.",
+			"The page Ms. Han left had only dates. I've added a few more under them."))
 	return lines
 
 
