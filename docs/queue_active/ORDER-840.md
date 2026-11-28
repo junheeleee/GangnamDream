@@ -1,6 +1,6 @@
 # ORDER-840 — 도박 깊이: 읽는 실력·판의 상승·5년 차 결산
 
-#### [~] ORDER-840 · C6 · 도박 깊이 — G1~G3 완료, 다음 G4(Claude, `claude/market-trading-depth`)
+#### [~] ORDER-840 · C6 · 도박 깊이 — G1~G3 완료, G4 착수(Claude, `claude/market-trading-depth`)
 
 2026-11-27 사용자 지시("도박 설계 진행해"). 완성 기준은 [SYSTEMS_DESIGN §2](../SYSTEMS_DESIGN.md)의 투자·도박 다섯 기준이 소유한다.
 설계: Claude(이 사양). 구현·연출·번역: Codex. **PR #44 병합 뒤 착수한다.** 수치는 모두 `[첫 실행 재조정]`이다. 834 B4(5년 차 결산)는 이 사양의 G4로 옮긴다.
@@ -104,7 +104,7 @@
   - 경마 정보상 패널: 정식판에서 신뢰도 %를 지우고 점 막대(느낌)만 남겼다. 그 아래에 지금까지 산 횟수와 그 말이 1등으로 들어온 횟수를 적는다(`racetrack_tipster_record`).
   - 정식판 밖(체험판·기존 판)은 고정 판돈 목록과 옛 힌트를 그대로 둔다.
   - 남음: 경마 VIP 관람석은 G1 판돈 단계(300만)로 갈음, 별도 화면 없음.
-- **G4** 5년 차 결산 3장면, 3~4년 차 신규 결정 2장면, 도박 파멸 엔딩 표시 정합, "멈춘 사람" 판정(838)
+- **G4 [~] 11-28 Claude** 5년 차 결산 3장면, 3~4년 차 신규 결정 2장면, 도박 파멸 엔딩 표시 정합, "멈춘 사람" 판정(838). 만지는 파일: 신규 `systems/GambleSettlement.gd`·`content/events/gamble_settlement_events.json`(+`events_en/ja/zh-CN/zh-TW` 짝), `content/meta/gamble_branch_ledger.json`, `systems/BranchBeats.gd`(도박 손익 조건), `systems/GambleBranchBeats.gd`, `systems/HoldemRegulars.gd`, `content/meta/gamble_stake_ledger.json`, `scenes/MainGame.gd`(`_full_story_gamble_beat_id`·엔딩 표시의 `crypto_ghost` 제목·부제·문단·후일담 카드만), `locale/ui_*.json`, 신규 `tools/GambleSettlementCheck`, `tools/GambleStakeLadderCheck.gd`, `tools/audit_scope.json`, 문서. 엔딩 id·`finish_run` 경로는 바꾸지 않는다.
 - **G5** 정책 전략 3종·밸런스 재조정, `ScreenshotQA`(KO/EN 1280×800, 패드), 사람 플레이
 
 ## 검증
