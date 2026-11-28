@@ -632,6 +632,13 @@ func _build_dealer_row(parent) -> void:
 		hint = _tr("  [color=#6a7080](안목이 낮아 진위를 가늠하기 어렵다)[/color]", "  [color=#6a7080](your read is too low to judge the tip)[/color]")
 	rt.text = _tr("[color=#6cc5ff]\"%s\"[/color]   신뢰도 %s [color=#9aa4b8]%d%%[/color]%s", "[color=#6cc5ff]\"%s\"[/color]   Trust %s [color=#9aa4b8]%d%%[/color]%s") % [
 		str(_tip.get("claim", "")), _cred_bar(cred), roundi(cred * 100.0), hint]
+	if FULL_STORY_FLOW.is_full_run():
+		# ORDER-840 G3: no hidden odds as a number; the tipster's record instead.
+		rt.text = _tr("[color=#6cc5ff]\"%s\"[/color]   느낌 %s%s", "[color=#6cc5ff]\"%s\"[/color]   Feel %s%s") % [
+			str(_tip.get("claim", "")), _cred_bar(cred), hint]
+		var record_line := _tip_record_line()
+		if record_line != "":
+			rt.text += "\n[color=#9aa4b8]%s[/color]" % record_line
 	parent.add_child(rt)
 
 func _consult_dealer() -> void:
@@ -1014,6 +1021,7 @@ func _finish_race() -> void:
 	_phase = Phase.RESULT
 	_pad_result_idx = 0
 	_completed_races += 1
+	_record_tip_outcome()
 	AudioManager.play("race_finish")
 	if is_instance_valid(_msg):
 		_msg.visible = false
@@ -1445,3 +1453,28 @@ func _mark_pad_button(btn: Button) -> void:
 	btn.add_theme_stylebox_override("pressed", st)
 	btn.add_theme_stylebox_override("focus", st)
 	btn.add_theme_stylebox_override("disabled", st)
+
+
+# ── ORDER-840 G3: the tipster's record ───────────────────────────
+## Full run only. Each race where Minjun bought the tip counts whether the
+## tipped horse won; the tip panel says how often he was right before.
+const TIP_RECORD_FLAG := "racetrack_tipster_record"
+
+func _record_tip_outcome() -> void:
+	if not FULL_STORY_FLOW.is_full_run() or not _tip_seen or _finish.is_empty():
+		return
+	var raw: Variant = GameState.flags.get(TIP_RECORD_FLAG, {})
+	var record: Dictionary = raw if raw is Dictionary else {}
+	record["asked"] = int(record.get("asked", 0)) + 1
+	if int(_finish[0]) == int(_tip.get("target", -1)):
+		record["right"] = int(record.get("right", 0)) + 1
+	GameState.flags[TIP_RECORD_FLAG] = record
+
+func _tip_record_line() -> String:
+	var raw: Variant = GameState.flags.get(TIP_RECORD_FLAG, {})
+	var record: Dictionary = raw if raw is Dictionary else {}
+	var asked := int(record.get("asked", 0))
+	if asked <= 0:
+		return _tr("이 정보상 말을 들어 본 적은 아직 없다.", "Minjun has never bought this tipster's word before.")
+	return _tr("지난번까지 이 정보상 말을 %d번 샀고, 그 말이 1등으로 들어온 건 %d번이다.",
+		"Minjun has bought this tipster's word %d times; his horse came in first %d times.") % [asked, int(record.get("right", 0))]

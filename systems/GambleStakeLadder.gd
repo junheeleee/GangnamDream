@@ -31,7 +31,7 @@ static func _visits(flags: Dictionary, activity_id: String) -> int:
 	return int((visits as Dictionary).get(activity_id, 0)) if visits is Dictionary else 0
 
 
-## The highest tier open for this activity ("racetrack" or "holdem").
+## The highest tier open for this activity ("racetrack", "holdem" or "jeongseon_casino").
 static func tier(activity_id: String, flags: Dictionary, turn: int, money: float,
 		data: Dictionary = {}) -> Dictionary:
 	var source: Dictionary = data if not data.is_empty() else ledger()
@@ -60,6 +60,15 @@ static func race_stakes(flags: Dictionary, turn: int, money: float) -> Array:
 
 static func holdem_buyins(flags: Dictionary, turn: int, money: float) -> Array:
 	return _ints(tier("holdem", flags, turn, money).get("holdem_buyins", []))
+
+
+## ORDER-840 G3: Jeongseon blackjack/baccarat bet sizes (habit activity "jeongseon_casino").
+static func casino_stakes(flags: Dictionary, turn: int, money: float) -> Array:
+	return _ints(tier("jeongseon_casino", flags, turn, money).get("casino_stakes", []))
+
+
+static func casino_vip(flags: Dictionary, turn: int, money: float) -> bool:
+	return HIGH_TIERS.has(str(tier("jeongseon_casino", flags, turn, money).get("id", "")))
 
 
 static func holdem_blind_scale(flags: Dictionary, turn: int, money: float) -> int:

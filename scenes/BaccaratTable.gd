@@ -41,6 +41,11 @@ var _bet_pp: int  = 0   # 플레이어 페어
 var _bet_bp: int  = 0   # 뱅커 페어
 
 var _active_stake: int = 100_000  # 클릭당 추가 금액
+const FULL_STORY_FLOW := preload("res://systems/FullStoryFlow.gd")
+const STAKE_LADDER := preload("res://systems/GambleStakeLadder.gd")
+## ORDER-840 G3: full-run bet units come from the stake ladder (VIP from year 3).
+var _session_stakes: Array = STAKE_OPTIONS.duplicate()
+var _vip := false
 var _commission: float = 0.0      # 누적 미납 커미션(뱅커 승)
 var _pad_cursor_idx: int = 0
 var _pad_navigation_active: bool = false
@@ -107,6 +112,7 @@ func open() -> void:
 	_pad_navigation_active = false
 	_reset_bets()
 	_phase = Phase.BETTING
+	_apply_casino_ladder()
 	visible = true
 	TutorialOverlay.maybe_show("baccarat", self)
 	set_process(false)
@@ -281,13 +287,13 @@ func _pad_cancel() -> bool:
 func _pad_cycle_stake(direction: int) -> bool:
 	if _phase != Phase.BETTING:
 		return true
-	var idx := STAKE_OPTIONS.find(_active_stake)
+	var idx := _session_stakes.find(_active_stake)
 	if idx < 0:
-		idx = 2
-	var next_idx := clampi(idx + direction, 0, STAKE_OPTIONS.size() - 1)
+		idx = mini(2, _session_stakes.size() - 1)
+	var next_idx := clampi(idx + direction, 0, _session_stakes.size() - 1)
 	if next_idx == idx:
 		return true
-	_set_stake(int(STAKE_OPTIONS[next_idx]))
+	_set_stake(int(_session_stakes[next_idx]))
 	_flash(_tr("베팅 단위: %s", "Stake: %s") % GameState.format_money(float(_active_stake)), "#d8dbe8")
 	return true
 
@@ -507,7 +513,7 @@ func _render_betting() -> void:
 	var vb := _make_vbox(12)
 
 	var title := Label.new()
-	title.text = _tr("바카라", "Baccarat")
+	title.text = _tr("VIP 바카라", "VIP Baccarat") if _vip else _tr("바카라", "Baccarat")
 	title.add_theme_font_size_override("font_size", 22)
 	title.add_theme_color_override("font_color", Color("#f0b429"))
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -557,7 +563,7 @@ func _render_betting() -> void:
 	var stake_row := HBoxContainer.new()
 	stake_row.add_theme_constant_override("separation", 6)
 	vb.add_child(stake_row)
-	for s in STAKE_OPTIONS:
+	for s in _session_stakes:
 		var sb := _make_btn(GameState.format_money(float(s)),
 			func(): _set_stake(s),
 			"#1a2a1a" if s == _active_stake else "#0e141a",
@@ -1406,3 +1412,17 @@ func _show_natural_banner(val: int) -> void:
 	tw.tween_interval(1.5)
 	tw.tween_property(panel, "modulate:a", 0.0, 0.2)
 	tw.tween_callback(panel.queue_free)
+
+
+# ── ORDER-840 G3: stakes ladder ──────────────────────────────────
+func _apply_casino_ladder() -> void:
+	_session_stakes = STAKE_OPTIONS.duplicate()
+	_vip = false
+	if FULL_STORY_FLOW.is_full_run():
+		var ladder := STAKE_LADDER.casino_stakes(GameState.flags, int(GameState.turn), float(GameState.money))
+		if not ladder.is_empty():
+			_session_stakes = ladder
+		_vip = STAKE_LADDER.casino_vip(GameState.flags, int(GameState.turn), float(GameState.money))
+		STAKE_LADDER.note_open("jeongseon_casino", GameState.flags, int(GameState.turn), float(GameState.money))
+	if not _session_stakes.has(_active_stake):
+		_active_stake = int(_session_stakes[mini(2, _session_stakes.size() - 1)])
