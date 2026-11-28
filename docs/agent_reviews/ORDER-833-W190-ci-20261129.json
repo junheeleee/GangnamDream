@@ -1,0 +1,428 @@
+{
+  "unit_id": "ORDER-833-W190-ci",
+  "decided_at": "2026-11-29",
+  "reviewer": "Codex /root/claude_review_readonly_1129 (independent six-path source, historical-prefix, generated-row and raw-log review)",
+  "subject": {
+    "kind": "source",
+    "commit": "950fc422e82ce57e9c4993f71bbd3490cdd0ad3b",
+    "tree": "7542fe1537aef6542e1fc513e992dd1bae26420b",
+    "manifest_sha256": null
+  },
+  "verdict": "GO",
+  "scope": [
+    "CLAUDE.md",
+    "assets/mod_asset_manifest.json",
+    "autoloads/ImageRegistry.gd",
+    "docs/MODDING.md",
+    "docs/WORK_LOG.md",
+    "tools/Chapter5FinaleRouteCheck.gd"
+  ],
+  "source_sha256": {
+    "CLAUDE.md": "832b52f7dd71af6f563b8af446bfeab4445e4504da1439d518f90744446fc3c5",
+    "assets/mod_asset_manifest.json": "dd43478c440d2fffbbb2fa7662ba29f16d4a4aef07c813d6f45b3787065a35de",
+    "autoloads/ImageRegistry.gd": "d64c430326f0010a86eb563c1cb2d0d46e39b1b01a339f84fa22a4277edf4b16",
+    "docs/MODDING.md": "27a4f881d45bb24cacbe6a512ea489f658a6df703f3f71a73f51b732eb5a9cf9",
+    "docs/WORK_LOG.md": "861f974f2059751c7d63f1fb4be079b4c069c178114e1e10f19a4fe9ce1547a9",
+    "tools/Chapter5FinaleRouteCheck.gd": "f7f41c72a3eecdc3a0d49a23adf9d4b62a48bb2e398666adbb0805e0a592dbe6"
+  },
+  "product_scope": [
+    "autoloads/ImageRegistry.gd",
+    "tools/Chapter5FinaleRouteCheck.gd",
+    "assets/mod_asset_manifest.json",
+    "docs/MODDING.md"
+  ],
+  "population": {
+    "committed_paths": 6,
+    "product_paths": 4,
+    "observation_record_paths": 2,
+    "registry_cgs": 89,
+    "collectible_cgs": 83,
+    "preserved_collectible_prefix": 81,
+    "timing_only_cgs": 6,
+    "new_collectible_tail": 2,
+    "negative_cases": 37,
+    "original_mod_visual_rows": 327,
+    "current_mod_visual_rows": 329,
+    "unchanged_mod_audio_rows": 146,
+    "retained_raw_artifacts": 42
+  },
+  "method": [
+    "Read current CLAUDE and the exact W190-CI declaration before reviewing. Observed clean HEAD950fc42/tree7542fe1 and called the unchanged current_agent_source_subject resolver before creating this report.",
+    "Read every committed hunk in the four product files and the two current-observation records; no checkout, product edit, commit or Godot invocation was performed by this reviewer.",
+    "Independently reconstructed the collectible sequence from pre-W190 source78239d8 and 86c7928^. Both historical81 lists are identical and hash to the declared newline-plus-final-LF SHA. Current output retains that exact81 prefix and only appends the two W190 IDs.",
+    "Compared the entire ImageRegistry mapping to the product parent. All89 ID/path pairs remain identical; removing the two moved rows and one new placement comment restores every nonowned registry byte exactly.",
+    "Removed the two generated visual rows in memory and compared the complete mod manifest to the product parent. All327 prior visual rows, all146 audio rows and policy metadata remain exact. Removing two new MODDING table rows restores the original document byte-for-byte.",
+    "Reverse-restored the added gallery constants, two gallery helper functions and the replaced gallery inventory block in Chapter5FinaleRouteCheck; the entire original test file is then byte-identical, including every nongallery finale, prose, receipt, economic and save assertion.",
+    "Read complete final engine stdout/stderr and scanned each stdout/stderr/Godot log for script/engine errors and shutdown leak diagnostics. Root-observed final exits and frozen product hashes are bound by run-results.json, not inferred from success markers alone.",
+    "Read both before-failure logs and all retained static output. Independently matched current four product SHA values to run-results.json and verified its exact SHA."
+  ],
+  "proofs": {
+    "base_78239d8_and_86c_parent_old81_equal": true,
+    "prefix_sha256": "6e3f9b8b03e5be7879f5fca84d23769f188a5745eb5ecd71fc4cbdb407dc9766",
+    "current_registry_gallery_timing": [
+      89,
+      83,
+      6
+    ],
+    "new_tail": [
+      "cg_father_belongings_cafe_w190",
+      "cg_father_belongings_desk_w190"
+    ],
+    "all_registry_paths_unchanged": true,
+    "registry_nonowned_bytes_exact": true,
+    "old_mod_visual_rows_exact": 327,
+    "mod_other_data_audio146_exact": true,
+    "modding_two_rows_only": true,
+    "all_nongallery_finale_test_bytes_exact": true
+  },
+  "findings": [
+    "W190 cafe and desk images are whole-scene T1 CGs, not the six timing-state inserts. Appending them to the collection is consistent with their scene role; excluding them merely to satisfy the old count would hide the new assets.",
+    "The previous gallery assertion hardcoded87 registered/81 collectible. The repair uses exact89/83, preserves the independent old81 identity/order hash, enforces the exact two-item tail and keeps the exact six timing-only IDs. No >= threshold or broad allowlist was added.",
+    "Thirty-seven negative cases cover gallery14, registry10, timing11 and paired2 mutations. The paired mutants alter registry and gallery together, so the historical hash rather than self-derived filter equality is what rejects old identity/order changes.",
+    "Every original nongallery assertion survives exactly. New runtime availability checks additionally require all89 registered CG paths to remain registered and present.",
+    "The generated mod mapping and documentation add only the two measured1280x800 W190 images. The generator, existing images, prose, gameplay effects, save format and Claude839~841/G4 files were not changed.",
+    "Both current-observation records correctly distinguish local targeted success from pending actual main CI and unmerged PR45. No new high-confidence defect was found within this narrow source repair."
+  ],
+  "checks": [
+    {
+      "name": "Mod manifest before repair",
+      "exit_code": 1,
+      "expected_failure": "MOD_MANIFEST_STALE assets/mod_asset_manifest.json, docs/MODDING.md",
+      "preserved": true
+    },
+    {
+      "name": "Chapter5FinaleRouteCheck before repair",
+      "exit_code": 1,
+      "expected_failure": "narrative inserts changed the ordered 81-card CG gallery",
+      "expected_failure_count": 1,
+      "other_errors": 0,
+      "preserved": true
+    },
+    {
+      "name": "Generator and generated-manifest check",
+      "exit_code": 0,
+      "visuals": 329,
+      "audio": 146,
+      "generator_modified": false
+    },
+    {
+      "name": "Mod layer source audit",
+      "exit_code": 0
+    },
+    {
+      "name": "Chapter5 safe/general static route audits",
+      "exit_code": 0
+    },
+    {
+      "name": "Event visual contract / release inventory / context / queue checks",
+      "exit_code": 0
+    },
+    {
+      "name": "Art AI source audit",
+      "exit_code": 0,
+      "existing_warnings": 3,
+      "warning_assets": [
+        "assets/backgrounds/convenience_store_afternoon_v1.png",
+        "assets/backgrounds/convenience_store_exterior_afternoon_v1.png",
+        "assets/backgrounds/convenience_store_night_dry_v1.png"
+      ]
+    },
+    {
+      "name": "CompileCheck",
+      "exit_code": 0,
+      "marker": "COMPILE_CHECK_OK total=78 stderr_verdict=required",
+      "scripts": 78,
+      "stderr_bytes": 0,
+      "script_engine_leak_errors": 0
+    },
+    {
+      "name": "ModLayerCheck",
+      "exit_code": 0,
+      "marker": "MOD_LAYER_CHECK_OK",
+      "stderr_bytes": 15645,
+      "expected_rejection_warnings": 27,
+      "script_engine_leak_errors": 0
+    },
+    {
+      "name": "GalleryReplaySnapshotCheck",
+      "exit_code": 0,
+      "marker": "GALLERY_REPLAY_SNAPSHOT_CHECK_OK roots=20",
+      "roots": 20,
+      "stderr_bytes": 0,
+      "script_engine_leak_errors": 0
+    },
+    {
+      "name": "Chapter5FinaleRouteCheck",
+      "exit_code": 0,
+      "marker": "CHAPTER5_FINALE_ROUTE_CHECK_OK",
+      "gallery_guard_marker": "CHAPTER5_GALLERY_INVENTORY_GUARD_OK negatives=37 gallery=14 registry=10 timing=11 paired=2",
+      "stderr_bytes": 0,
+      "script_engine_leak_errors": 0
+    },
+    {
+      "name": "Independent exact preservation proofs and diff check",
+      "exit_code": 0
+    }
+  ],
+  "final_log_scans": {
+    "compile": {
+      "errors_leaks": 0,
+      "stderr_bytes": 0,
+      "warnings": 0
+    },
+    "mod-runtime": {
+      "errors_leaks": 0,
+      "stderr_bytes": 15645,
+      "warnings": 27
+    },
+    "gallery-replay": {
+      "errors_leaks": 0,
+      "stderr_bytes": 0,
+      "warnings": 0
+    },
+    "chapter5-after": {
+      "errors_leaks": 0,
+      "stderr_bytes": 0,
+      "warnings": 0
+    }
+  },
+  "preserved_failures": [
+    "The two failing pre-repair commands are retained separately: stale generated files and one outdated gallery inventory assertion. They are not counted as successful checks.",
+    "ModLayerCheck has15645 stderr bytes and27 deliberate rejection warnings from invalid mod/schema/format fixtures. They were read in full; warning-free execution is not claimed.",
+    "Art audit keeps three pre-existing source-raster dimension warnings. This source repair does not waive or fix them."
+  ],
+  "limitations": [
+    "GO applies only to the four-file W190 gallery/mod-manifest source repair plus its two observation records. It is not whole-parent833, PR45, ClaudeG4, balance, full-game or release approval.",
+    "Four final engine exits were observed by root and independently checked against complete retained logs; this reviewer did not rerun Godot. These local targeted results are not actual main CI success.",
+    "The prior W190 independent raw-art/40-frame verdict remains separate. No new native screenshot, normal-speed playthrough, actual audio listening, W190-specific collection-unlock playthrough or physical-controller observation is claimed here.",
+    "Original player saves/settings, public demo bytes, prose, gameplay/economic data, existing PNGs and save-format code were outside the committed six-path diff. Original dirty-worktree preservation hashes in run-results.json are root observations, not new player-file access by this reviewer.",
+    "Nothing in this review expands external upload, store, spending, identity, legal or release authority."
+  ],
+  "unobserved": [
+    "native_reader",
+    "human_playtest",
+    "physical_controller_feel",
+    "actual_continuous_listening",
+    "native_app_input",
+    "actual_main_ci_completion",
+    "PR45_integration",
+    "external_release"
+  ],
+  "evidence_root": "/Users/junheelee/.codex/gangnam-evidence/w190-ci-20261129.BoNSRDZ4",
+  "run_results": {
+    "file": "run-results.json",
+    "sha256": "750e886bac15220123c076c2976c22d5ad1656420b1569db3b4ea46831a88f96"
+  },
+  "artifacts": [
+    {
+      "file": "art-ai.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "art-ai.stdout",
+      "bytes": 542,
+      "sha256": "1802ce9690695fbc323dffee0a3147732edc83ee1d9b7cc9479ac5b5610e89d4"
+    },
+    {
+      "file": "art-master.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "art-master.stdout",
+      "bytes": 53,
+      "sha256": "4f2e30b31f57ab9537618e54af15d58bbdf49ee4a6e8ac7990356e3e461cb635"
+    },
+    {
+      "file": "audit-static.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "audit-static.stdout",
+      "bytes": 260,
+      "sha256": "77c736f9473558c2b36c1a815e9660e2b9091441ae66822aafa10d9b7e415e6a"
+    },
+    {
+      "file": "chapter5-after.godot.log",
+      "bytes": 1585,
+      "sha256": "59eb755ae1eb53442f4955cc19ba7bf7a77ef3c35c145e6727226ee739b1177d"
+    },
+    {
+      "file": "chapter5-after.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "chapter5-after.stdout",
+      "bytes": 1585,
+      "sha256": "59eb755ae1eb53442f4955cc19ba7bf7a77ef3c35c145e6727226ee739b1177d"
+    },
+    {
+      "file": "chapter5-before.godot.log",
+      "bytes": 568,
+      "sha256": "ddaac8daef2bdd90440d280785caeada82be2060af94e8c69be649adb4345ed3"
+    },
+    {
+      "file": "chapter5-before.stderr",
+      "bytes": 349,
+      "sha256": "627cba6409502370b28af6eb4d6f2d1bb3b8845f48762777b661bbe69b1f59a7"
+    },
+    {
+      "file": "chapter5-before.stdout",
+      "bytes": 219,
+      "sha256": "0bb2d9309f0966c5c626eae43650907e1664aec799039ac74ff8e7efb39ed2a0"
+    },
+    {
+      "file": "chapter5-general-static.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "chapter5-general-static.stdout",
+      "bytes": 401,
+      "sha256": "3bbf61e1c1638509e53004a52af3dd12b0afc9dfac107e04914924e638fc143f"
+    },
+    {
+      "file": "chapter5-static.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "chapter5-static.stdout",
+      "bytes": 249,
+      "sha256": "82faefac10da15af8ddaa7996459958925b52136c8b2b271762b09e17eddcad0"
+    },
+    {
+      "file": "compile.godot.log",
+      "bytes": 313,
+      "sha256": "b24132f6d6bd8be0b2d6c219ae32a71a0941f4c6a6117930fa19e4742c68160c"
+    },
+    {
+      "file": "compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "compile.stdout",
+      "bytes": 313,
+      "sha256": "b24132f6d6bd8be0b2d6c219ae32a71a0941f4c6a6117930fa19e4742c68160c"
+    },
+    {
+      "file": "context.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "context.stdout",
+      "bytes": 131,
+      "sha256": "868ce57bf24ada11164409c32c5a813dd55e88fec0d93405dac75bad82a30a20"
+    },
+    {
+      "file": "gallery-replay.godot.log",
+      "bytes": 639,
+      "sha256": "03e31d626688442fc23f0f25c127eb9ae8fa191b4fec6e28fae5213752515cce"
+    },
+    {
+      "file": "gallery-replay.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "gallery-replay.stdout",
+      "bytes": 639,
+      "sha256": "03e31d626688442fc23f0f25c127eb9ae8fa191b4fec6e28fae5213752515cce"
+    },
+    {
+      "file": "mod-after.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "mod-after.stdout",
+      "bytes": 38,
+      "sha256": "3f9b091095dc472f462c0d784474ef3ddebb63c04048075b9987ac24c514de5c"
+    },
+    {
+      "file": "mod-audit.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "mod-audit.stdout",
+      "bytes": 146,
+      "sha256": "33a6248de25dec260fda0ebc270f0926474415fd441b3c3b5bf8f77036445037"
+    },
+    {
+      "file": "mod-before.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "mod-before.stdout",
+      "bytes": 67,
+      "sha256": "104c1d7c655165f8ee33db1b237b456e28eccd546b9301b1c3c8997c9d97dcea"
+    },
+    {
+      "file": "mod-generate.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "mod-generate.stdout",
+      "bytes": 57,
+      "sha256": "a044ce4875833d72636cbcaa56c027788f6d9a0c1a38d5fbd6ccbea29cc3e28d"
+    },
+    {
+      "file": "mod-runtime.godot.log",
+      "bytes": 15914,
+      "sha256": "a6bc9958476f9e2941c5cfbf39c4ab48063b6b5ec828306baa7911cd33236dce"
+    },
+    {
+      "file": "mod-runtime.stderr",
+      "bytes": 15645,
+      "sha256": "a8cbf565c2b9512129cdb6ddab2cde29b6aa7aa71bdae0c4c61a04bb04496753"
+    },
+    {
+      "file": "mod-runtime.stdout",
+      "bytes": 661,
+      "sha256": "5e69dadf934d5467404096f55f816ca42ed0ac3ae9364b1c5f21f229baf586fc"
+    },
+    {
+      "file": "queue.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "queue.stdout",
+      "bytes": 60,
+      "sha256": "77965b106b11a920e16786ee0c1359fdad2c535d7c1f0ddf3eb011138b48a755"
+    },
+    {
+      "file": "release.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "release.stdout",
+      "bytes": 181,
+      "sha256": "0461716d6366ae6b8d7317dbb8f6d83693398afb8ebcc9d089f1f1b32874f6d5"
+    },
+    {
+      "file": "run-results.json",
+      "bytes": 5321,
+      "sha256": "750e886bac15220123c076c2976c22d5ad1656420b1569db3b4ea46831a88f96"
+    },
+    {
+      "file": "visual-contract.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "visual-contract.stdout",
+      "bytes": 81,
+      "sha256": "36f99ad6d32532c1c865e4b06abc401a9dc20f7d7e9cb5a1bdc27227284691c4"
+    }
+  ]
+}

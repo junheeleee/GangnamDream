@@ -2,6 +2,8 @@
 
 ## 2026-11-29
 
+- W190 CI 수리source `950fc42`/tree`7542fe1` [독립GO](agent_reviews/ORDER-833-W190-ci-20261129.json): 6경로/4제품·원자료42 결속. 기존81·mod327행·audio146·나머지종막 단언 역복원exact, 새2tail·부정37·4엔진최종통과. 원장 기존390행 보존+이단위1행만. main CI/PR45/사람·청취 판정은 아직이다.
+
 - W190 CI 두 실패 로컬 수리: generator로 CG2만 manifest16줄/표2줄 추가(기존327행·오디오146 불변), 새CG2를갤러리끝으로옮겨기존81순서/번호보존. exact89/83·타이밍6·역사SHA·부정37 검사 보강. 수리전stale/종막1실패 exit1 보존→전체종막·Compile78·ModLayer·Gallery20 최종exit0/엔진오류·누수0(모드의도경고27). 독립4경로검수 문제0, 실제main CI·PR45병합은아직. 증거 `w190-ci-20261129.BoNSRDZ4`; 생성명령 `python3 tools/generate_mod_manifest.py`, 검증기완화/G4/원고/실제저장/공개RC 변경0.
 
 - W190 CI 후속 착수: 실제 main3런 엔진 failure 확인. [선언](queue_archive/ORDER-833-W190-CI.md)에 생성2파일·갤러리89/83/기존81순서·정확4제품경로를 고정했다. Claude G4 보호. WORK_LOG 40KB 근접으로11-23이전 원문을 history에 무손실 이동하며 SHA 결속한다. 역할 문서의 context/queue/release/agent290·diff 통과, 제품 수리는 아직이다.
