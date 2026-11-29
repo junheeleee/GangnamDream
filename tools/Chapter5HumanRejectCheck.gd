@@ -714,7 +714,6 @@ func _check_legacy_guarantee_window_runtime() -> void:
 
 	var decision: Dictionary = DataRegistry.find_event(
 		"arc_y5_jaehyuk_guarantee_decision_reference")
-	var finale: Dictionary = DataRegistry.find_event("arc_y5_remaining_jaehyuk_or_self")
 	var decision_choices: Array = decision.get("choices", [])
 	_expect(decision_choices.size() == 3,
 		"authored Jaehyuk guarantee lost its three-way decision")
@@ -728,9 +727,6 @@ func _check_legacy_guarantee_window_runtime() -> void:
 				and str(refusal.get("result_text", "")).contains(
 					"대화방은 닫히지 않았다"),
 			"authored Jaehyuk refusal lost its distinct open-channel receipt")
-	_expect(JSON.stringify(finale).contains(
-		"보증을 거절한 밤의 대화방은 열린 채 남아 있었다"),
-		"W238 no longer reads the authored Jaehyuk open channel")
 	_check_authored_jaehyuk_w238_runtime()
 	LocaleManager.language = original_language
 	DataRegistry.reload()
@@ -828,6 +824,12 @@ func _check_authored_jaehyuk_w238_runtime() -> void:
 			and int(nontransaction_source.get("index", -1)) == 0 \
 			and int(nontransaction_source.get("count", 0)) == 1,
 		"W238 did not read the no-executable-contract receipt")
+	var story := preload("res://scenes/StoryMode.gd").new()
+	var presented: Dictionary = story._chapter5_finale_event_with_reads(w238)
+	story.free()
+	var receipt := str(presented.get("description", "")).get_slice("\n\n", 0)
+	_expect(receipt.contains("서명란은 비어 있었다") and receipt.contains("같은 대화방으로 갈 터였다"),
+		"W238 refusal no longer presents the unsigned guarantee and open chat")
 
 
 func _check_wallet_meal_consent_runtime() -> void:

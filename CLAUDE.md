@@ -1,6 +1,6 @@
 # CLAUDE.md — 강남드림 (Gangnam Dream)
 
-> 이 파일은 모든 에이전트의 짧은 부팅 문서다. 긴 이력을 읽지 말고 3분 안에 현재 작업으로 복귀한다.
+> 현재 상태를 먼저 읽는다.
 > 작업별 정본 라우팅은 [`docs/CONTEXT_INDEX.md`](docs/CONTEXT_INDEX.md), 기계 판독 계약은
 > [`docs/context_manifest.json`](docs/context_manifest.json)이 소유한다.
 
@@ -19,7 +19,7 @@
 | 상점 | [832 대가 중심 A안](docs/queue_archive/ORDER-832.md) 5언어 로컬 초안. 실제 화면 6장·KO/EN 30/60초 영상 4개는 검토본. 최종 촬영·청취·사람 검수 별도, 업로드0. |
 | 자산 조달 | **외주 0원.** 인물 디자인·작곡·UI 아트·유료 서체를 사지 않고 Codex와 무료 라이선스(임베딩이 허용된 OFL·CC0 등)로만 만든다. 인력·구매를 전제한 계획을 세우지 않는다. 생성 자산의 결함은 품질이 아니라 평균성이므로 동일 후처리·고정 서명·채택률로 이긴다. 정본은 `docs/DECISIONS.md` 2026-07-30 항목이 소유한다. |
 | 추가 검증 | 저장·컴파일·EN 한글·번역 원장·서사 연속성·음악·공개 데모 제품 동작 검사는 유지한다. 과거 source/표적GO를 현재 main CI 녹색·대표 완주·사람 확인으로 확대하지 않는다. 외부 업로드/스토어 변경/지출/법률 인증은 별도 권한. |
-| 마지막 갱신 | 2026-11-29: 자정·지하철·접은 종이 5언어 검수. 전역 JA 감사 미통과. |
+| 갱신 | 2026-11-29: W238·월말 CI 검사 수리. 전역 JA 미통과. |
 
 사용자가 새 지시를 주면 그것이 위 순서보다 우선한다.
 
@@ -32,7 +32,7 @@
 5. 최근 작업이 필요하면 `docs/WORK_LOG.md` 앞부분만 읽는다. 부모 맥락이 필요할 때만 `docs/queue_backlog/`, 과거 근거가 필요할 때만 `docs/history/`, `docs/queue_archive/`, `docs/archive/`를 검색한다.
 6. 설계 결정은 `docs/DECISIONS.md` 전체를 읽지 말고 먼저 `rg -n "<주제>" docs/DECISIONS.md`로 관련 절만 찾는다.
 
-기본 컨텍스트에 `WORK_LOG` 보관본, `RELEASE_NOTES`, 큐 backlog/아카이브, 감사 보고서 전체를 넣지 않는다.
+부팅 시 일지 보관본·릴리스 노트·과거 큐·감사 보고서 전체를 읽지 않는다.
 
 ## 정본 판정
 
@@ -147,4 +147,4 @@ M01~M06 체험판은 전용 표적 차선만 쓰고 기존 24주·240주 검사�
 2. 구현 결과를 `docs/WORK_LOG.md`에 최신순으로 기록한다.
 3. 새 설계 결정만 `docs/DECISIONS.md`, 수치 변경만 `docs/BALANCE.md`, 사용자 체험 노트만 `docs/DEMO_FIXLOG.md`에 쓴다.
 4. 큐 상태와 활성 사양을 갱신한다.
-5. 관련 검사, `git diff --check`, 사용자 변경 제외를 확인한 뒤 의도한 파일만 커밋·푸시한다.
+5. 표적 검사·`git diff --check` 후 의도한 파일만 커밋. 매 푸시 전 해당 HEAD에서 `tools/`의 `chapter5_human_reject_audit.py`, `narrative_continuity_audit.py`, `context_manifest_check.py`를 각각 python3로 실행해 모두 통과해야 한다.

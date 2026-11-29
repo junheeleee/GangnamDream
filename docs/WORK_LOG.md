@@ -2,6 +2,8 @@
 
 ## 2026-11-29
 
+- [main CI](queue_archive/ORDER-833-CHAT-BOUNDARY.md): W238 보증 세 갈래·실제 거절 대화방, 영문 성씨 외 월말 함수 동일. Godot 표적 및 정적 반례 111개 통과. 매 푸시 전 3개 필수 검사 정본에 반영. W185 제품은 별도 보관.
+
 - [계산기](queue_archive/ORDER-833-W154-CALCULATOR.md) W154→193 전후 각 60경로·옛 저장 15개. [열차 비발신](queue_archive/ORDER-833-W174-CALL-BUTTON.md) W174 공식 30경로·옛 저장 70개. 5언어, CJK 기존 12건 갱신. [W188 회상](queue_backlog/ORDER-833-W188-KTX-RECALL.md)은 기존 승인 문구 고정 검사에서 5건 거절, 로컬안만 보존.
 
 - [자정 수첩](queue_archive/ORDER-833-W151-MIDNIGHT.md)·[지하철 손잡이](queue_archive/ORDER-833-W163-STRAP.md)·[접은 종이](queue_archive/ORDER-833-W169-FOLDED-PAPER.md): W62 선택→W151 회상 105경로, W151→몸 신호 45경로, W169 종이 큐 15경로를 5언어 독립 검수. 옛 슬롯 각 25·60·15개 복원. CJK 기존24건 수용, JA 해당 사건 ID 대조0/전체 위치 감사 3,426건 미해결. W169 종이 소리는 결과 마지막 문단 1회, 사람 청취 별도.

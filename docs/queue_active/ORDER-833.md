@@ -2,8 +2,6 @@
 
 #### [~] ORDER-833 · C2/C3
 
-2026-11-29 [~] main 우선 복구: W238 기존 거절·서명·차단의 발신처를 해당 선택에서 검사하고, 월말 함수 전체 지문은 영문 성씨 한 글자 교정 외 차이 없음 확인 뒤 교체한다. 대상: chapter5_human_reject_audit.py, Chapter5HumanRejectCheck.gd, CLAUDE.md 푸시 규칙·이 사양·일지. 게임 본문·경제·저장 변경 없음.
-
 11-14 통합(1·2년 차 지시 대체). 글·연속성 833, 그림·음향·연출 830. 체험판 사람 테스트·상점 A안·RC·저장·Steam 권한 불변. [초기 큐](../queue_archive/CODEX_QUEUE_2026-09.md#2026-07-07-초기-앵커-안내).
 
 [3~5년 차 인계](../queue_backlog/ORDER-833-Y3-Y5-HANDOFF.md).
