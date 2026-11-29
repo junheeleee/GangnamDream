@@ -13,6 +13,7 @@ const BODY_TIDE = preload("res://systems/BodyTide.gd")
 const RHYTHM_RECALL = preload("res://systems/RhythmRecall.gd")
 const INVEST_BRANCH_BEATS = preload("res://systems/InvestBranchBeats.gd")
 const GAMBLE_BRANCH_BEATS = preload("res://systems/GambleBranchBeats.gd")
+const GAMBLE_SETTLEMENT := preload("res://systems/GambleSettlement.gd")
 const BRANCH_HABIT = preload("res://systems/BranchHabit.gd")
 const EASTER_EGG_ROUTE = preload("res://systems/EasterEggRoute.gd")
 const ADDICTION_ARC = preload("res://systems/AddictionArc.gd")
@@ -305,6 +306,7 @@ var roulette_table     # 정선 카지노 룰렛 오버레이
 var big_wheel_game     # 정선 카지노 빅휠 오버레이
 var dai_sai_table      # 정선 카지노 다이사이 오버레이
 var jeongseon_casino     # 정선 카지노 허브 오버레이
+var trading_floor        # 투자 매매 화면 (정식판 계좌 습관 활동, ORDER-839 T1)
 # 상황 카드 시스템 — 매 턴 뽑은 상황들 + 이번 턴 처리한 상황 id
 var month_situations: Array = []
 var month_situations_turn: int = -1
@@ -389,6 +391,11 @@ func _ready():
 	jeongseon_casino.dai_sai_table    = dai_sai_table
 	add_child(jeongseon_casino)
 	jeongseon_casino.closed.connect(_on_jeongseon_casino_closed)
+	trading_floor = load("res://scenes/TradingFloor.gd").new()
+	trading_floor.setup(investment_system)
+	add_child(trading_floor)
+	trading_floor.closed.connect(_on_trading_floor_closed)
+	GameState.turn_advanced.connect(_on_turn_advanced_gamble_pace)
 	# A present owner, even damaged, must not become a new run merely because
 	# its display log is empty. Its existing fail-closed reader owns the save.
 	if GameState.action_log.is_empty() and not FULL_STORY_FLOW.owns_session():
@@ -1080,6 +1087,8 @@ func _full_story_after_activity_saved(phase: String) -> void:
 				_open_holdem()
 			"jeongseon_casino":
 				_open_jeongseon_casino()
+			"trading_floor":
+				_open_trading_floor()
 			_:
 				_open_racetrack()
 	elif bool(get_meta("_screenshot_qa_static_surface", false)):
@@ -7140,7 +7149,8 @@ func _full_story_gamble_beat_id() -> String:
 		not GameState.current_job.is_empty(),
 		_full_story_branch_event_open,
 		{},
-		{"addiction": int(GameState.addiction_tendency)})
+		{"addiction": int(GameState.addiction_tendency),
+			"gamble_net": GAMBLE_SETTLEMENT.gamble_net(GameState.flags)})
 
 
 func _full_story_addiction_scene_id() -> String:
@@ -9329,7 +9339,10 @@ func _apply_monthly_event(ev: Dictionary):
 			GameState.add_log(desc, "system")
 			AudioManager.play("money_gain")
 		"market_boom":
-			investment_system.apply_market_shock()  # opposite: boost
+			# The shock first took fear/greed 25 down, so a boom netted -5
+			# (ORDER-839 T0). The full run skips it; the approved demo keeps it.
+			if not FULL_STORY_FLOW.is_full_run():
+				investment_system.apply_market_shock()
 			GameState.market_context["fear_greed"] = min(90, int(GameState.market_context.get("fear_greed", 50)) + 20)
 			GameState.market_context["cycle"] = "bull"
 			GameState.market_context["crash_risk"] = 0.02
@@ -18592,6 +18605,38 @@ func _on_jeongseon_casino_closed():
 	_refresh_all()
 	_render_ap_actions()
 
+## ORDER-839 T1: the portfolio habit scene opened the trading board for this
+## week. Every order already settled through InvestmentSystem; closing only
+## receipts the session and returns to the same story week.
+## ORDER-840 G5: the full run's addiction pace (GambleSettlement).
+func _on_turn_advanced_gamble_pace(new_turn: int) -> void:
+	if not FULL_STORY_FLOW.is_full_run():
+		return
+	var kept := GAMBLE_SETTLEMENT.weekly_pace(GameState.flags, new_turn - 1, int(GameState.addiction_tendency))
+	if kept != int(GameState.addiction_tendency):
+		GameState.addiction_tendency = kept
+
+func _open_trading_floor():
+	if not FULL_STORY_FLOW.is_full_run() or not _full_story_activity_can_open("trading_floor"):
+		return
+	_enter_minigame_overlay(trading_floor)
+	trading_floor.open()
+
+func _on_trading_floor_closed():
+	if not FULL_STORY_FLOW.is_full_run() or not _minigame_overlay_active \
+			or FULL_STORY_FLOW.pending_activity_id() != "trading_floor":
+		return
+	var details := _gamble_session_details("trading", trading_floor)
+	if not FULL_STORY_FLOW.close_activity("trading_floor",
+			int(details["rounds"]), float(details["session_net"])):
+		push_error("Full story could not close its actual trading session")
+		return
+	_exit_minigame_overlay()
+	if int(details["rounds"]) > 0:
+		GameState.register_action_axis("money", "trading", "invest_trading")
+	if _full_story_save_activity(GameState.turn, "closed"):
+		_full_story_after_activity_saved("closed")
+
 # (구형 _open_baccarat/_open_blackjack + 핸들러 제거 — 정선 카지노 허브의
 #  _launch_*로 일원화됨. baccarat_table/blackjack_table 노드는 허브가 사용.)
 
@@ -18650,6 +18695,8 @@ func _activity_direction_id(overlay: Node) -> String:
 		return "scalping"
 	if overlay == jeongseon_casino:
 		return "casino"
+	if overlay == trading_floor:
+		return "trading"
 	if overlay == job_hunt_game:
 		return "job_hunt"
 	if overlay == aruba_game:
@@ -21618,7 +21665,7 @@ func _show_ending(ending_id: String) -> void:
 				"turn": GameState.turn, "ending_id": ending_id,
 			}
 	_ending_id = ending_id
-	_ending_data = EndingSystem.get_ending(ending_id)
+	_ending_data = _gamble_ending_display(EndingSystem.get_ending(ending_id))
 	var ending_direction := DataRegistry.get_scene_direction_ending_contract(ending_id)
 	var reduce_motion := bool(SaveManager.get_setting("reduce_motion", false))
 	var ending_hold := 0.0 if reduce_motion else float(
@@ -22124,6 +22171,21 @@ func _ending_add_unlocks(parent: VBoxContainer) -> void:
 ## 엔딩 화면을 닫는 순간 — 암전, 무음, 한 컷. 발동 전 UI 흔적 0(도감 힌트에도 없음).
 var _drawer_truth_shown := false
 var _drawer_truth_tween: Tween
+
+## ORDER-840 G4: a full run whose money went through the tables sees the ruin
+## ending (crypto_ghost) with its gambling title, text and subtitle. The id,
+## grade, route and CG stay the same.
+func _gamble_ending_display(ending: Dictionary) -> Dictionary:
+	if str(ending.get("id", "")) != "crypto_ghost" or not FULL_STORY_FLOW.is_full_run() \
+			or not GAMBLE_SETTLEMENT.is_gamble_run(GameState.flags):
+		return ending
+	var words: Dictionary = GAMBLE_SETTLEMENT.ruin_text()
+	var shown: Dictionary = ending.duplicate(true)
+	shown["title"] = str(words["title"])
+	shown["description"] = str(words["description"])
+	shown["gamble_subtitle"] = str(words["subtitle"])
+	shown.erase("description_if_known")
+	return shown
 
 func _resolved_ending_description(ending: Dictionary) -> String:
 	var ending_desc := str(ending.get("description", ""))
@@ -22921,6 +22983,8 @@ func _ending_run_summary(ending_id: String) -> String:
 		"startup_exit":
 			return _tr("작은 아이디어 하나가 첫 엑싯으로 이어졌다", "One small idea became his first startup exit.")
 		"crypto_ghost":
+			if _ending_data.has("gamble_subtitle"):
+				return str(_ending_data["gamble_subtitle"])
 			return _tr("차트가 현실이 되고, 현실이 배경이 됐다. 결국 전부를 가져갔다.", "The chart became reality, and reality became background. In the end it took everything.")
 		"debt_spiral":
 			return _tr("계산기를 뒤집었다. 빚은 그대로였다.", "He turned the calculator face-down. The debt remained.")
@@ -23106,6 +23170,10 @@ func _ending_cast_epilogue(parent: Control, ending_id: String, compact: bool = f
 			lines.append(_tr("현수는 공무원이 됐다. 서로 잘 살고 있다. 그 이상도, 이하도 아니다.", "Hyunsu became a civil servant. We're both doing all right. No more, no less."))
 		else:
 			lines.append(_tr("현수는 회계법인에 자리를 잡았다. 서로 잘 살고 있다. 그 이상도, 이하도 아니다.", "Hyunsu landed a job at an accounting firm. We're both doing all right. No more, no less."))
+
+	# ORDER-840 G4: the year-5 gambling choices and the hold'em regulars.
+	if FULL_STORY_FLOW.is_full_run():
+		lines.append_array(GAMBLE_SETTLEMENT.aftermath(GameState.flags))
 
 	if compact:
 		var grid := GridContainer.new()

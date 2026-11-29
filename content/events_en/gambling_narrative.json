@@ -193,5 +193,65 @@
         "result_text": "The clock in the Gohan station waiting room read two in the afternoon.\n\nHis hand shook a little as he bought the ticket to Seoul."
       }
     ]
+  },
+  {
+    "id": "gamble_high_room_invite",
+    "title": "The Elevator With No Floor Buttons",
+    "description": "The address Sangchul sent led to a building behind Gangnam-daero. The ground-floor lobby had an unmarked front desk and an elevator with no floor buttons.\n\nThe attendant tapped a card and the doors closed. As the numbers climbed, the mirror showed {name}'s shirt collar folded on one side only.\n\n\"Buy-ins here start at two hundred.\" On this floor, people left off the ten-thousands.\n\nWhen the doors opened there would be green felt. For now they stayed shut.",
+    "choices": [
+      {
+        "text": "Wait for the doors to open",
+        "result_text": "The doors opened.\n\nThe carpet swallowed footsteps. Three tables; at every seat the chips arrived before the people.\nThe attendant already knew {name}'s name. Sangchul must have called ahead.\n\nThe elevator back down had no floor buttons either."
+      },
+      {
+        "text": "Say he's going back down",
+        "result_text": "\"I'll go back down.\"\n\nThe attendant tapped the card again without expression. The numbers ran backward.\nOutside the lobby it was an ordinary Tuesday night. The bus-stop board said the next bus was four minutes away.\n\nA message from Sangchul: \"Sure. Still too early.\""
+      }
+    ]
+  },
+  {
+    "id": "gamble_y5_stop_ahead",
+    "title": "The Envelope",
+    "description": "He refreshed the banking app three times. The number did not go down.\n\nThe money he had won at the tables was still there. There had been losing nights, but all told he was ahead. Being ahead felt oddly heavy.\n\nHis hands were already doing the math. Roll it over just once more, and.\n\nThe bank counter opens at nine tomorrow. He had bought an envelope. He wrote nothing on it.",
+    "choices": [
+      {
+        "text": "Take the envelope to the bank in the morning",
+        "result_text": "The teller took the money out of the envelope and fed it to the machine. It whirred briefly.\n\n\"Would you like a fixed-term deposit?\" {name} said yes. Three years. He listened to the whole explanation of the penalty for breaking it early.\n\nOn his way out, a familiar notification lit up his phone. This weekend's schedule. {name} stood there a long time, looking for the setting that turns it off."
+      },
+      {
+        "text": "Keep going, just this year",
+        "result_text": "The envelope went into the drawer. Empty.\n\nWinners who stop are the real losers — a line he had heard somewhere rang in his own voice.\nHe opened the weekend schedule. The click of the pen cap was unusually loud in the room."
+      }
+    ]
+  },
+  {
+    "id": "gamble_y5_last_table",
+    "title": "The Last Table",
+    "description": "He had decided before coming in that this was the last time. It was not the first time he had decided that.\n\nThree a.m. Three people left at the table. Only the dealer's shuffle kept time.\nThe chips in front of {name} were a little fewer than when he arrived. A little was the problem. One hand could win it back.\n\nTwo hours until the first train.",
+    "choices": [
+      {
+        "text": "Sit for one more hand",
+        "result_text": "One hand became two. Later he could not count how many.\n\nWhen he came out the sky was gray. The first train was gone, and everyone waiting for the next one had a commuter's face.\n{name} stood among them, rolling one chip he never cashed between his fingers."
+      },
+      {
+        "text": "Cash out and stand up",
+        "result_text": "The cashier counted the chips and slid back cash. Less than he had come in with.\n\nAll the way up the stairs he could hear the shuffle behind him. He did not look back.\nThe first train was empty. {name} sat by the window and watched the sun come up from start to finish."
+      }
+    ]
+  },
+  {
+    "id": "gamble_y5_empty_hands",
+    "title": "Settling Up Empty-Handed",
+    "description": "Emptying one drawer took the whole evening.\n\nBetting slips, exchange receipts, card statements. Laid out by date, they ran out of floor. The first few he remembered — which table, who sat beside him. Further on, only the dates were left.\n\n{name} roughly knew what it all added up to. He had been living on roughly for months.",
+    "choices": [
+      {
+        "text": "Print the statements and write it all down",
+        "result_text": "The convenience-store printer spat out more than thirty pages.\n\nHe marked every line with a ballpoint. Losing days, winning days, losing again. When he wrote the total under the last line, his hand stopped for a moment.\nHe read the number out loud. There was no one in the room but {name}, and he still needed to."
+      },
+      {
+        "text": "Sweep it all into a bag and throw it out",
+        "result_text": "The trash bag full of paper was lighter than he expected.\n\nWalking back from the recycling area, one number stayed in his head. He could not tell which receipt it came from.\nBack in his room he switched off the lamp and lay down. The number stayed lit in the dark."
+      }
+    ]
   }
 ]

@@ -4777,6 +4777,120 @@
       ]
     },
     {
+      "tool": "tools/GambleStakeLadderCheck.tscn",
+      "godot": true,
+      "why": "840 G1 판의 단계: 정식판 경마 판돈·홀덤 바이인·블라인드가 연차·이력·습관 방문·현금으로 열리는 최고 단계를 따르고 열 때 고정, 정식판 밖은 고정 목록",
+      "paths": [
+        "systems/GambleStakeLadder.gd",
+        "content/meta/gamble_stake_ledger.json",
+        "scenes/RaceTrack.gd",
+        "scenes/HoldemClub.gd",
+        "tools/GambleStakeLadderCheck.gd",
+        "tools/GambleStakeLadderCheck.tscn"
+      ]
+    },
+    {
+      "tool": "tools/GambleSettlementCheck.tscn",
+      "godot": true,
+      "why": "840 G4 도박 5년 차: 3년 차 하이스테이크 엘리베이터 결정과 5년 차 결산 3장면(봉투·마지막 판·빈손의 정리) 5언어, 평생 도박 손익(활동 영수증)으로 장면 배정, 수락해야 큰 판이 열리고 거절하면 닫힘, 도박 런의 파멸 엔딩은 도박 제목·문단·부제로 보이고 id 유지, 후일담이 결산 선택과 홀덤 단골을 읽는다",
+      "paths": [
+        "systems/GambleSettlement.gd",
+        "systems/BranchBeats.gd",
+        "systems/GambleBranchBeats.gd",
+        "systems/HoldemRegulars.gd",
+        "content/meta/gamble_branch_ledger.json",
+        "content/meta/gamble_stake_ledger.json",
+        "content/events/gambling_narrative.json",
+        "content/events_en/gambling_narrative.json",
+        "content/events_ja/gambling_narrative.json",
+        "content/events_zh-CN/gambling_narrative.json",
+        "content/events_zh-TW/gambling_narrative.json",
+        "content/endings.json",
+        "content/endings_en.json",
+        "content/endings_ja.json",
+        "content/endings_zh-CN.json",
+        "content/endings_zh-TW.json",
+        "tools/GambleSettlementCheck.gd",
+        "tools/GambleSettlementCheck.tscn"
+      ]
+    },
+    {
+      "tool": "tools/CasinoDepthCheck.tscn",
+      "godot": true,
+      "why": "840 G3 정선·경마 깊이: 정식판 블랙잭·바카라 판돈이 판의 단계를 따르고 큰 판에서 VIP(상한 1,000만), 곽 영감의 기본 전략 표(정선 3회 방문 뒤 한 번, 거절하면 닫힘)를 받아야 판단 보조가 켜지고 기대 손실 숫자 없음, 경마 정보상 패널은 신뢰도 숫자 대신 산 횟수·1등 횟수, 정식판 밖 고정 목록·옛 힌트 유지",
+      "paths": [
+        "scenes/BlackjackTable.gd",
+        "scenes/BaccaratTable.gd",
+        "scenes/RaceTrack.gd",
+        "systems/GambleStakeLadder.gd",
+        "content/meta/gamble_stake_ledger.json",
+        "tools/CasinoDepthCheck.gd",
+        "tools/CasinoDepthCheck.tscn"
+      ]
+    },
+    {
+      "tool": "tools/HoldemRegularsCheck.tscn",
+      "godot": true,
+      "why": "840 G2 홀덤 단골: 정식판 단골 4명 중 주마다 고정된 2명, 버릇이 참일 때 주로·거짓일 때 가끔 보임, 두 번 방문마다 수첩 한 줄, 윤 사장 계단참 대출과 이탈, 한 선생 은퇴, 저장 왕복, 대출은 판 손익 밖, 정식판 밖 옛 상대와 ai_decide 기본 확률 유지",
+      "paths": [
+        "systems/HoldemRegulars.gd",
+        "content/meta/holdem_regulars_ledger.json",
+        "systems/TexasHoldem.gd",
+        "scenes/HoldemClub.gd",
+        "tools/HoldemRegularsCheck.gd",
+        "tools/HoldemRegularsCheck.tscn"
+      ]
+    },
+    {
+      "tool": "tools/RaceTrackHiddenStatCheck.tscn",
+      "godot": true,
+      "why": "840 G1 숨은 수치: 정식판 경마 HUD·결과 경고에 중독도 숫자·게이지가 없고 손의 문장으로만 보인다, 체험판 게이지 유지",
+      "paths": [
+        "scenes/RaceTrack.gd",
+        "tools/RaceTrackHiddenStatCheck.gd",
+        "tools/RaceTrackHiddenStatCheck.tscn"
+      ]
+    },
+    {
+      "tool": "tools/full_story_policy_run.py check",
+      "why": "838 D1·839 T4 정책 런 프로필: 커밋된 프로필이 생성기 출력과 같다(정책·매매 전략 추가 뒤 재생성 누락 방지). 측정 도구이며 제품 게이트가 아니다",
+      "paths": [
+        "tools/full_story_policy_run.py",
+        "tools/full_story_policy_profiles.json"
+      ]
+    },
+    {
+      "tool": "tools/TradingFloorFullStoryCheck.tscn",
+      "godot": true,
+      "why": "839 T1 정식판 매매 화면: 계좌 습관 첫 선택이 trading_floor 활동을 연다, 4주 간격, 세션 주문 3건·AP 미사용·현금/보유 비율·수수료·이력이 연 종목만(보유는 유지)·정신 수수료 상한·60개월 기록·세션 요약, 정식판 밖은 AP 유지, MainGame 열기·닫기·복귀",
+      "paths": [
+        "scenes/TradingFloor.gd",
+        "content/meta/trading_floor_ledger.json",
+        "content/meta/branch_habit_ledger.json",
+        "content/events/investment_events.json",
+        "systems/BranchHabit.gd",
+        "systems/FullStoryFlow.gd",
+        "systems/InvestmentSystem.gd",
+        "scenes/MainGame.gd",
+        "tools/TradingFloorFullStoryCheck.gd",
+        "tools/TradingFloorFullStoryCheck.tscn"
+      ]
+    },
+    {
+      "tool": "tools/MarketModelCheck.tscn",
+      "godot": true,
+      "why": "839 T0 정식판 시장: 공포·탐욕 평균 회귀·뉴스 기대값 0으로 5년 하락장 고착 없음(지수 중앙값·하락장 비중·ETF 5년 배율), 체험판 시장 24개월 가격 지문 고정, market_boom 정식판 충격 생략",
+      "paths": [
+        "systems/InvestmentSystem.gd",
+        "autoloads/NewsManager.gd",
+        "content/news_templates.json",
+        "content/assets.json",
+        "scenes/MainGame.gd",
+        "tools/MarketModelCheck.gd",
+        "tools/MarketModelCheck.tscn"
+      ]
+    },
+    {
       "tool": "tools/BodyTideCheck.tscn",
       "godot": true,
       "why": "836 B2 몸 기울기: 원장 선택 실재, 쉬기 6주 회복·버티기 6주 소모, 최신 선택 교체, 같은 주 1회, 월초 위기 → 다음 빈 주 몸 장면 1개(미사용 먼저·오래된 순), 저장 왕복, 정식 런 한정",

@@ -60,7 +60,9 @@ POLICIES: dict[str, dict] = {
         "keyword_weights": {"투자": 3.0, "매수": 3.0, "주식": 3.0, "ETF": 3.0, "부동산": 2.0,
                             "포트폴리오": 2.0, "코인": 1.5, "공부": 1.0, "invest": 2.0,
                             # 834 B1: a choice that really buys, or builds investor identity.
-                            "market_buy": 6.0, "tendency_invest": 1.0},
+                            "market_buy": 6.0, "tendency_invest": 1.0,
+                            # 839 T1: a choice that opens the trading board.
+                            "open_trading": 6.0},
     },
     "gamble": {
         "description": "도박: 834 B 결정 일관",
@@ -95,6 +97,38 @@ POLICIES: dict[str, dict] = {
     },
 }
 
+# ORDER-839 T4: trading-board strategies on the investment policy's choices.
+# The driver reads only what the board shows (cycle, unlocked assets, cash).
+TRADING_STRATEGIES = {
+    "trade_index": ("매매: 지수 적립", "index"),
+    "trade_cycle": ("매매: 국면을 읽는 운용", "cycle"),
+    "trade_lev": ("매매: 레버리지 추격", "leverage"),
+    "trade_coin": ("매매: 코인 집중", "coin"),
+}
+for _name, (_description, _strategy) in TRADING_STRATEGIES.items():
+    # A measurement run keeps its board: neither the policy nor its exploration
+    # picks "sell everything and delete the app".
+    POLICIES[_name] = dict(POLICIES["invest"], description=_description, trading_strategy=_strategy,
+                           never_choose_flags=["trading_app_deleted"])
+
+
+# ORDER-840 G5: gambling strategies on the gambling policy's choices.
+GAMBLE_STRATEGIES = {
+    "gamble_skilled": ("도박: 숙련(홀덤 버릇 읽기·최소 판돈)", "skilled"),
+    "gamble_random": ("도박: 무작위", "random"),
+    "gamble_chase": ("도박: 추격(잃으면 판을 키움)", "chase"),
+    "gamble_moderate": ("도박: 가끔(4주에 한 번 이하·최소 판돈)", "skilled"),
+}
+for _name, (_description, _strategy) in GAMBLE_STRATEGIES.items():
+    POLICIES[_name] = dict(POLICIES["gamble"], description=_description, gamble_strategy=_strategy)
+# The skilled player asks for help at rock bottom; random and chase may take
+# "one more hand" (ruin), so ruin and recovery are both observed.
+POLICIES["gamble_skilled"]["never_choose_flags"] = ["chose_deeper"]
+# The occasional player passes the table invitation for four weeks after a
+# visit; it is the run expected to reach the year-5 settlement.
+POLICIES["gamble_moderate"]["never_choose_flags"] = ["chose_deeper"]
+POLICIES["gamble_moderate"]["gamble_visit_gap_weeks"] = 4
+
 
 def build_profiles(seeds: int, explore: float) -> dict:
     rows = []
@@ -114,7 +148,11 @@ def build_profiles(seeds: int, explore: float) -> dict:
                     "keyword_weights": spec["keyword_weights"],
                 },
                 "modal_policy": {"study_type": 0},
-                "race_bets_per_visit": 3 if name == "gamble" else 1,
+                "race_bets_per_visit": 3 if name == "gamble" or name in GAMBLE_STRATEGIES else 1,
+                **({"gamble_strategy": spec["gamble_strategy"]} if "gamble_strategy" in spec else {}),
+                **({"gamble_visit_gap_weeks": spec["gamble_visit_gap_weeks"]} if "gamble_visit_gap_weeks" in spec else {}),
+                **({"trading_strategy": spec["trading_strategy"]} if "trading_strategy" in spec else {}),
+                **({"never_choose_flags": spec["never_choose_flags"]} if "never_choose_flags" in spec else {}),
                 "main_action_priority": actions,
                 "main_function_priority": [ACTION_FUNCS[a] for a in actions],
                 "survival_policy": None if name == "overreach" else {
@@ -330,7 +368,16 @@ def main() -> int:
     r.add_argument("--timeout", type=int, default=6000)
     s = sub.add_parser("summary")
     s.add_argument("--out", type=Path, required=True)
+    sub.add_parser("check", help="the committed profiles equal a fresh `profiles` build")
     args = ap.parse_args()
+    if args.cmd == "check":
+        expected = json.dumps(build_profiles(3, 0.15), ensure_ascii=False, indent=2) + "\n"
+        if PROFILES.read_text(encoding="utf-8") != expected:
+            print("FULL_STORY_POLICY_PROFILES_STALE: run `profiles` and commit", file=sys.stderr)
+            return 1
+        count = len(json.loads(expected)["profiles"])
+        print(f"FULL_STORY_POLICY_PROFILES_OK profiles={count}")
+        return 0
     if args.cmd == "profiles":
         PROFILES.write_text(json.dumps(build_profiles(args.seeds, args.explore), ensure_ascii=False,
                                        indent=2) + "\n", encoding="utf-8")

@@ -589,5 +589,204 @@
         "follow_up_event": ""
       }
     ]
+  },
+  {
+    "id": "gamble_high_room_invite",
+    "title": "층 버튼 없는 엘리베이터",
+    "description": "상철이 보낸 주소는 강남대로 뒤편 빌딩이었다. 1층 로비에는 이름 없는 안내 데스크와, 층 버튼이 없는 엘리베이터가 있었다.\n\n직원이 카드를 대자 문이 닫혔다. 숫자가 올라가는 동안 거울 속 {name}의 셔츠 깃이 한쪽만 접혀 있었다.\n\n\"여기는 바이인이 200부터예요.\" 만 원 단위를 빼고 말하는 게 이 층의 말투였다.\n\n문이 열리면 초록 펠트가 보일 것이다. 아직 문은 닫혀 있었다.",
+    "category": "gambling",
+    "rarity": "rare",
+    "weight": 0,
+    "background": "gangnam_night",
+    "portrait": "player_normal",
+    "conditions": {
+      "flag": "casino_club_introduced",
+      "min_turn": 97,
+      "no_flag": [
+        "gamble_high_room_accepted",
+        "gamble_high_room_declined"
+      ]
+    },
+    "tags": [
+      "gambling",
+      "holdem",
+      "casino"
+    ],
+    "cooldown": 20,
+    "choices": [
+      {
+        "text": "문이 열리길 기다린다",
+        "effects": {
+          "gambling_tendency": 8,
+          "addiction_tendency": 4
+        },
+        "flags": [
+          "gamble_high_room_accepted"
+        ],
+        "result_text": "문이 열렸다.\n\n카펫이 발소리를 먹었다. 테이블은 셋, 의자마다 사람보다 칩이 먼저 앉아 있었다.\n직원은 {name}의 이름을 이미 알고 있었다. 상철이 미리 말해 둔 모양이었다.\n\n돌아가는 엘리베이터에도 층 버튼은 없었다.",
+        "follow_up_event": ""
+      },
+      {
+        "text": "내려가겠다고 말한다",
+        "effects": {
+          "mental": 6
+        },
+        "flags": [
+          "gamble_high_room_declined"
+        ],
+        "result_text": "\"내려갈게요.\"\n\n직원은 표정 없이 카드를 한 번 더 댔다. 숫자가 거꾸로 내려갔다.\n로비 밖은 평범한 화요일 밤이었다. 버스 정류장 전광판에 다음 차가 4분 남았다고 떠 있었다.\n\n상철에게서 메시지가 왔다. \"그래, 아직은 이르지.\"",
+        "follow_up_event": ""
+      }
+    ]
+  },
+  {
+    "id": "gamble_y5_stop_ahead",
+    "title": "봉투",
+    "description": "통장 앱을 세 번 새로고침했다. 숫자는 줄지 않았다.\n\n테이블에서 딴 돈이 아직 남아 있었다. 잃은 날도 있었지만, 다 합치면 플러스였다. 그 플러스가 이상하게 무거웠다.\n\n계산은 이미 손이 하고 있었다. 이 돈을 한 번만 더 굴리면, 하고.\n\n은행 창구는 내일 아침 아홉 시에 연다. 봉투를 하나 사 두었다. 겉면에는 아무것도 쓰지 않았다.",
+    "category": "gambling",
+    "rarity": "rare",
+    "weight": 0,
+    "background": "late_night",
+    "portrait": "player_normal",
+    "conditions": {
+      "flag": "racetrack_visited",
+      "min_turn": 193,
+      "no_flag": [
+        "gamble_stopped_ahead",
+        "gamble_kept_going"
+      ]
+    },
+    "tags": [
+      "gambling",
+      "settlement"
+    ],
+    "cooldown": 20,
+    "choices": [
+      {
+        "text": "내일 아침 봉투를 은행에 넣는다",
+        "effects": {
+          "mental": 8,
+          "addiction_tendency": -10
+        },
+        "flags": [
+          "gamble_stopped_ahead"
+        ],
+        "result_text": "창구 직원은 봉투에서 돈을 꺼내 기계에 넣었다. 기계가 짧게 돌았다.\n\n\"정기예금으로 하시겠어요?\" {name}은 그렇다고 했다. 3년짜리. 중간에 깨면 손해라는 설명을 끝까지 들었다.\n\n은행을 나서는데 휴대폰에 익숙한 알림이 떴다. 이번 주말 일정. {name}은 알림을 끄는 메뉴를 찾느라 한참 서 있었다.",
+        "follow_up_event": ""
+      },
+      {
+        "text": "올해만 더 간다",
+        "effects": {
+          "gambling_tendency": 6,
+          "addiction_tendency": 6
+        },
+        "flags": [
+          "gamble_kept_going"
+        ],
+        "result_text": "봉투는 서랍에 들어갔다. 비어 있는 채로.\n\n이긴 사람이 멈추면 지는 거라는, 어디서 들은 말이 자기 목소리처럼 울렸다.\n주말 일정을 펼쳤다. 펜 뚜껑을 여는 소리가 방 안에서 유난히 크게 들렸다.",
+        "follow_up_event": ""
+      }
+    ]
+  },
+  {
+    "id": "gamble_y5_last_table",
+    "title": "마지막 판",
+    "description": "이번이 마지막이라고, 들어오기 전에 정했다. 정한 건 처음이 아니었다.\n\n새벽 세 시. 테이블에 남은 사람은 셋이었다. 딜러가 카드를 섞는 소리만 일정했다.\n{name} 앞의 칩은 들어올 때보다 조금 적었다. 조금이라는 게 문제였다. 한 판이면 되돌릴 수 있는 만큼이었다.\n\n첫차까지 두 시간이 남아 있었다.",
+    "category": "gambling",
+    "rarity": "rare",
+    "weight": 0,
+    "background": "casino",
+    "portrait": "player_normal",
+    "conditions": {
+      "flag": "racetrack_visited",
+      "min_turn": 205,
+      "no_flag": [
+        "gamble_stopped_ahead",
+        "gamble_last_table_sat",
+        "gamble_last_table_left"
+      ]
+    },
+    "tags": [
+      "gambling",
+      "settlement"
+    ],
+    "cooldown": 20,
+    "choices": [
+      {
+        "text": "한 판만 더 앉는다",
+        "effects": {
+          "addiction_tendency": 8,
+          "mental": -6,
+          "health": -3
+        },
+        "flags": [
+          "gamble_last_table_sat"
+        ],
+        "result_text": "한 판은 두 판이 됐다. 몇 판이었는지는 나중에 세지 못했다.\n\n밖으로 나왔을 때 하늘이 회색이었다. 첫차는 이미 떠났고, 다음 차를 기다리는 사람들은 모두 출근하는 얼굴이었다.\n{name}은 그 사이에 서서, 주머니 속 칩 하나를 바꾸지 않은 채 손가락으로 굴렸다.",
+        "follow_up_event": ""
+      },
+      {
+        "text": "칩을 바꾸고 일어선다",
+        "effects": {
+          "mental": 8,
+          "addiction_tendency": -8
+        },
+        "flags": [
+          "gamble_last_table_left"
+        ],
+        "result_text": "환전 창구 직원이 칩을 세어 현금으로 밀어 주었다. 들어올 때보다 적은 돈이었다.\n\n계단을 올라가는 동안 뒤에서 카드 섞는 소리가 계속 들렸다. 돌아보지 않았다.\n첫차는 텅 비어 있었다. {name}은 창가에 앉아 해가 뜨는 걸 처음부터 끝까지 봤다.",
+        "follow_up_event": ""
+      }
+    ]
+  },
+  {
+    "id": "gamble_y5_empty_hands",
+    "title": "빈손의 정리",
+    "description": "서랍 하나를 비우는 데 저녁이 다 갔다.\n\n마권, 환전 영수증, 카드 명세서. 날짜순으로 늘어놓으니 방바닥이 모자랐다. 처음 몇 장은 기억이 났다. 어느 판이었는지, 누구와 앉았는지. 뒤로 갈수록 날짜만 남았다.\n\n다 더하면 얼마인지, {name}은 대충 알고 있었다. 대충 아는 채로 지낸 게 몇 달째였다.",
+    "category": "gambling",
+    "rarity": "rare",
+    "weight": 0,
+    "background": "convenience_night",
+    "portrait": "player_normal",
+    "conditions": {
+      "flag": "racetrack_visited",
+      "min_turn": 200,
+      "no_flag": [
+        "gamble_ledger_faced",
+        "gamble_ledger_buried"
+      ]
+    },
+    "tags": [
+      "gambling",
+      "settlement"
+    ],
+    "cooldown": 20,
+    "choices": [
+      {
+        "text": "통장 내역을 출력해 처음부터 다 적는다",
+        "effects": {
+          "mental": -6,
+          "intelligence": 2,
+          "addiction_tendency": -10
+        },
+        "flags": [
+          "gamble_ledger_faced"
+        ],
+        "result_text": "편의점 프린터가 종이를 서른 장 넘게 뱉었다.\n\n줄마다 볼펜으로 표시했다. 잃은 날, 딴 날, 다시 잃은 날. 마지막 줄 아래에 합계를 적자 손이 잠깐 멈췄다.\n그 숫자를 소리 내어 읽었다. 방에는 {name}밖에 없었는데도, 그게 필요했다.",
+        "follow_up_event": ""
+      },
+      {
+        "text": "봉투에 쓸어 담아 버린다",
+        "effects": {
+          "mental": 4,
+          "addiction_tendency": 4
+        },
+        "flags": [
+          "gamble_ledger_buried"
+        ],
+        "result_text": "종이를 쓸어 담은 쓰레기봉투는 생각보다 가벼웠다.\n\n분리수거장에 내려놓고 돌아오는 길, 숫자 하나가 머릿속에 남아 있었다. 어느 영수증의 것인지 알 수 없는 숫자였다.\n방에 돌아와 불을 끄고 누웠다. 어둠 속에서도 그 숫자는 꺼지지 않았다.",
+        "follow_up_event": ""
+      }
+    ]
   }
 ]

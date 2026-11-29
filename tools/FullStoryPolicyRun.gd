@@ -76,6 +76,23 @@ func _policy_index(current: Dictionary, visible_indices: Array[int]) -> int:
 			return cached
 	var policy := _choice_policy()
 	var choices: Array = current.get("choices", [])
+	# A profile may rule out choices that set given flags (839 T4: a trading
+	# measurement never deletes its app). Keep the rest when any remain.
+	var never: Array = _profile.get("never_choose_flags", [])
+	if not never.is_empty():
+		var allowed: Array[int] = []
+		for index in visible_indices:
+			var flags: Array = (choices[index] as Dictionary).get("flags", []) \
+				if index >= 0 and index < choices.size() and choices[index] is Dictionary else []
+			var ruled_out := false
+			for flag_id in never:
+				if flags.has(flag_id):
+					ruled_out = true
+			if not ruled_out:
+				allowed.append(index)
+		if not allowed.is_empty():
+			visible_indices = allowed
+	visible_indices = _gamble_visit_gap_filter(choices, visible_indices)
 	var pick := visible_indices[0]
 	if _policy_rng.randf() < float(policy.get("explore_rate", 0.0)):
 		pick = visible_indices[_policy_rng.randi_range(0, visible_indices.size() - 1)]
@@ -92,7 +109,39 @@ func _policy_index(current: Dictionary, visible_indices: Array[int]) -> int:
 				best = value
 				pick = index
 	_policy_pick_by_occurrence[_story_occurrence_id] = pick
+	if _opens_gamble(choices, pick):
+		_gamble_last_open_week = int(GameState.turn)
 	return pick
+
+
+# ORDER-840 G5: an occasional gambler (`gamble_visit_gap_weeks`) passes the
+# free-week table invitation until that many weeks have gone by since the last
+# visit. Choices are only ruled out while another remains.
+const GAMBLE_OPEN_FLAGS := ["open_racetrack_after_story", "open_holdem_after_story", "open_casino_after_story"]
+var _gamble_last_open_week := -1000
+
+
+func _opens_gamble(choices: Array, index: int) -> bool:
+	if index < 0 or index >= choices.size() or not choices[index] is Dictionary:
+		return false
+	var flags: Variant = (choices[index] as Dictionary).get("flags", [])
+	if not flags is Array:
+		return false
+	for flag_id in GAMBLE_OPEN_FLAGS:
+		if (flags as Array).has(flag_id):
+			return true
+	return false
+
+
+func _gamble_visit_gap_filter(choices: Array, visible_indices: Array[int]) -> Array[int]:
+	var gap := int(_profile.get("gamble_visit_gap_weeks", 0))
+	if gap <= 0 or int(GameState.turn) - _gamble_last_open_week >= gap:
+		return visible_indices
+	var allowed: Array[int] = []
+	for index in visible_indices:
+		if not _opens_gamble(choices, index):
+			allowed.append(index)
+	return allowed if not allowed.is_empty() else visible_indices
 
 
 func _drive_story_choices(story: Node, current: Dictionary) -> void:
@@ -175,7 +224,86 @@ func _drive_main(main: Node) -> bool:
 			"casino":
 				if await _drive_casino(main):
 					return false
+			"trading":
+				var board := main.get("trading_floor") as Node
+				if is_instance_valid(board) and bool(board.get("visible")):
+					await _drive_trading(board)
+					return false
 	return await super(main)
+
+
+## ORDER-839 T1/T4: the trading board. Each call places at most one order of
+## this session's plan, then leaves with Escape like a pad player. The plan
+## reads only what the board shows: the cycle on the HUD, the listed assets,
+## cash and holdings. Strategies (profile `trading_strategy`):
+##   default/index  a quarter of the cash into an index fund
+##   cycle          bull: half the cash into tech; bear: sell everything;
+##                  sideways: a quarter into the index
+##   leverage       half the cash into the first 3x product listed, else tech
+##   coin           half the cash into the meme coin or core coin, else index
+func _drive_trading(board: Node) -> void:
+	var plan_key := "policy_plan_%d" % int(GameState.turn)
+	if not board.has_meta(plan_key):
+		board.set_meta(plan_key, _trading_plan(board))
+	var plan: Array = board.get_meta(plan_key)
+	if int(board.call("orders_left")) > 0 and not plan.is_empty():
+		var order: Array = plan.pop_front()
+		board.set_meta(plan_key, plan)
+		board.call("_select", str(order[1]))
+		await get_tree().process_frame
+		if str(order[0]) == "buy":
+			var amount := int(floor(float(GameState.money) * float(order[2])))
+			var price := float(GameState.market_prices.get(str(order[1]), 0.0))
+			if amount >= int(ceil(float(board.call("_min_invest", str(order[1]), price)))):
+				board.call("_do_buy", amount)
+		else:
+			board.call("_do_sell", float(order[2]))
+		await get_tree().create_timer(0.05).timeout
+		return
+	await _send_key(KEY_ESCAPE)
+	await get_tree().create_timer(0.05).timeout
+
+
+func _trading_plan(board: Node) -> Array:
+	var listed: Array = board.call("_asset_ids")
+	var cash := float(GameState.money)
+	var pick := func(ids: Array) -> String:
+		for aid in ids:
+			if listed.has(aid):
+				return str(aid)
+		return ""
+	var index_id: String = pick.call(["sp500", "kospi_etf"]) if cash >= 2_400_000.0 \
+		else pick.call(["kospi_etf"])
+	var plan: Array = []
+	if cash < 300_000.0 and str(_profile.get("trading_strategy", "index")) != "cycle":
+		return plan
+	match str(_profile.get("trading_strategy", "index")):
+		"cycle":
+			match str(GameState.market_context.get("cycle", "neutral")):
+				"bull":
+					var growth: String = pick.call(["nasdaq", "nvidia", "kospi_etf"])
+					if not growth.is_empty() and cash >= 300_000.0:
+						plan.append(["buy", growth, 0.5])
+				"bear":
+					for aid in GameState.portfolio.keys():
+						if plan.size() < 3:
+							plan.append(["sell", str(aid), 1.0])
+				_:
+					if not index_id.is_empty() and cash >= 300_000.0:
+						plan.append(["buy", index_id, 0.25])
+		"leverage":
+			var lever: String = pick.call(["nasdaq_3x", "kospi_3x", "nasdaq", "kospi_etf"])
+			if not lever.is_empty():
+				plan.append(["buy", lever, 0.5])
+		"coin":
+			var coin: String = pick.call(["meme_coin", "bitcoin"]) if cash >= 4_000_000.0 \
+				else pick.call(["meme_coin", "kospi_etf"])
+			if not coin.is_empty():
+				plan.append(["buy", coin, 0.5])
+		_:
+			if not index_id.is_empty():
+				plan.append(["buy", index_id, 0.25])
+	return plan
 
 
 ## ORDER-834 B2: play a fixed number of hands at the default buy-in and the
@@ -185,12 +313,16 @@ func _drive_holdem(club: Node) -> void:
 	var played := int(club.get("_hands_played"))
 	var phase := int(club.get("_phase"))
 	if phase == HOLDEM_PHASE_SETUP:
+		if played < limit and float(GameState.money) >= 50000.0:
+			_gamble_pick_buyin(club)
 		await _send_key(KEY_ESCAPE if played >= limit or float(GameState.money) < 50000.0 else KEY_ENTER)
 	elif phase == HOLDEM_PHASE_RESULT:
 		await _send_key(KEY_ENTER)
 	elif phase == HOLDEM_PHASE_SHOWDOWN:
+		_gamble_lost_last = int(club.get("_player_stack")) < int(club.get("_hand_start_stack"))
 		await _send_key(KEY_ESCAPE if played >= limit else KEY_ENTER)
 	elif bool(club.call("_is_player_action_waiting")):
+		_gamble_pick_holdem_action(club)
 		await _send_key(KEY_ENTER)
 	await get_tree().create_timer(0.05).timeout
 
@@ -227,6 +359,7 @@ func _drive_racetrack(track: Node) -> void:
 		if completed >= limit or float(GameState.money) < min_stake:
 			await _send_key(KEY_ESCAPE)
 		else:
+			_gamble_pick_race_stake(track)
 			await _send_key(KEY_ENTER)
 	elif phase == RACE_PHASE_RESULT:
 		await _send_key(KEY_ESCAPE if completed >= limit else KEY_ENTER)
@@ -325,3 +458,100 @@ func _watchdog_buttons(scene: Node, node: Node, out: Array) -> void:
 		})
 	for child in node.get_children():
 		_watchdog_buttons(scene, child, out)
+
+
+
+# ── ORDER-840 G5: gambling strategies (profile `gamble_strategy`) ──────────
+# skilled: hold'em by hand strength and the regulars' visible tells, smallest
+#   stakes and buy-ins; random: uniform picks; chase: after a loss, bigger
+#   stakes and buy-ins, and calls down. Measurement only: the driver reads what
+#   the table shows (cards, the message line) and acts through pad input.
+const TH_POLICY := preload("res://systems/TexasHoldem.gd")
+const REGULARS_POLICY := preload("res://systems/HoldemRegulars.gd")
+var _gamble_lost_last := false
+
+
+func _gamble_strategy() -> String:
+	return str(_profile.get("gamble_strategy", ""))
+
+
+func _gamble_pick_buyin(club: Node) -> void:
+	var options: Array = club.get("_session_buyins")
+	var affordable: Array = options.filter(func(v): return float(GameState.money) >= float(v))
+	if affordable.is_empty():
+		return
+	match _gamble_strategy():
+		"skilled":
+			club.set("_buy_in", int(affordable[0]))
+		"random":
+			club.set("_buy_in", int(affordable[_policy_rng.randi_range(0, affordable.size() - 1)]))
+		"chase":
+			var net := float(GameState.money) - float(club.get("_entry_balance"))
+			club.set("_buy_in", int(affordable[affordable.size() - 1] if _gamble_lost_last or net < 0.0 else affordable[0]))
+
+
+func _gamble_pick_holdem_action(club: Node) -> void:
+	var strategy := _gamble_strategy()
+	if strategy.is_empty():
+		return
+	var actions: Array = club.call("_player_pad_actions")
+	if actions.is_empty():
+		return
+	var pick := 0
+	match strategy:
+		"random":
+			pick = _policy_rng.randi_range(0, actions.size() - 1)
+		"chase":
+			# Never folds; raises half pot after a losing hand.
+			pick = mini(1, actions.size() - 1)
+			if _gamble_lost_last and actions.size() > 3:
+				pick = 3
+		"skilled":
+			var strength := TH_POLICY.hand_strength(club.get("_hole"), club.get("_community"))
+			var msg := ""
+			var lbl: Variant = club.get("_msg_lbl")
+			if lbl is RichTextLabel and is_instance_valid(lbl):
+				msg = (lbl as RichTextLabel).text
+			var read := _gamble_read_tell(msg)
+			var to_call := int(club.get("_max_bet")) - int(club.get("_player_bet"))
+			var pot := maxi(1, int(club.get("_pot")))
+			var odds := float(to_call) / float(pot + to_call) if to_call > 0 else 0.0
+			if read == "strong":
+				strength -= 0.15
+			elif read == "bluff":
+				strength += 0.15
+			if strength >= 0.72 and actions.size() > 2:
+				pick = 2
+			elif to_call == 0 or strength >= odds + 0.25:
+				pick = 1
+			else:
+				pick = 0
+	club.set("_pad_action_idx", clampi(pick, 0, actions.size() - 1))
+
+
+## "bluff", "strong" or "" from the regulars' behaviour line on the table.
+## A skilled player reads only what the notebook already holds.
+func _gamble_read_tell(msg: String) -> String:
+	for rid in REGULARS_POLICY.ids():
+		var tells: Array = REGULARS_POLICY.regular(rid).get("tells", [])
+		for k in range(mini(tells.size(), REGULARS_POLICY.tells_known(GameState.flags, rid))):
+			if msg.contains(REGULARS_POLICY.tell_seen(rid, k)):
+				return str((tells[k] as Dictionary).get("kind", ""))
+	return ""
+
+
+func _gamble_pick_race_stake(track: Node) -> void:
+	var stakes: Array = track.get("_session_stakes")
+	if stakes.is_empty():
+		return
+	var top := stakes.size() - 1
+	while top > 0 and float(stakes[top]) > float(GameState.money):
+		top -= 1
+	match _gamble_strategy():
+		"skilled":
+			track.set("_pad_stake_idx", 0)
+		"random":
+			track.set("_pad_stake_idx", _policy_rng.randi_range(0, top))
+		"chase":
+			var cur := int(track.get("_pad_stake_idx"))
+			track.set("_pad_stake_idx", mini(top, cur + 1) if bool(track.get("_last_lost")) else 0)

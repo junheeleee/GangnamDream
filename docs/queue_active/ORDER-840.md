@@ -1,6 +1,6 @@
 # ORDER-840 — 도박 깊이: 읽는 실력·판의 상승·5년 차 결산
 
-#### [ ] ORDER-840 · C6 · 도박 깊이
+#### [~] ORDER-840 · C6 · 도박 깊이 — G1~G4 완료, 다음 G5 측정(Claude, `claude/market-trading-depth`)
 
 2026-11-27 사용자 지시("도박 설계 진행해"). 완성 기준은 [SYSTEMS_DESIGN §2](../SYSTEMS_DESIGN.md)의 투자·도박 다섯 기준이 소유한다.
 설계: Claude(이 사양). 구현·연출·번역: Codex. **PR #44 병합 뒤 착수한다.** 수치는 모두 `[첫 실행 재조정]`이다. 834 B4(5년 차 결산)는 이 사양의 G4로 옮긴다.
@@ -42,7 +42,7 @@
 | 큰 판(3년 차~) | 강남 하이스테이크 룸, 블라인드 5만/10만, 바이인 200만~1,000만 | VIP 관람석, 판돈 상한 300만 | VIP 바카라, 판돈 상한 1,000만 | 상철 카지노 초대 수락 또는 재혁 이력, 현금 2,000만 이상 |
 | 프라이빗(4년 차~) | 프라이빗 게임, 블라인드 20만/40만, 입장 5,000만 이상 | 같음 | 숙박 제안(기존)과 연결 | 큰 판에서 순이익 또는 빚을 진 이력 |
 
-큰 판부터 파산이 가능하다. 카지노 외상과 사채는 [835](ORDER-835.md)의 빚의 결과와 같은 원장을 쓴다. 30억은 첫해 히든 엔딩의 꼬리 밖에서는 닿지 않게 한다.
+큰 판부터 파산이 가능하다. 카지노 외상과 사채는 [835](ORDER-835.md)의 빚의 결과와 같은 원장을 쓴다. 30억은 프라이빗 판에서만 드문 꼬리로 열린다(사용자 결정 2026-11-28).
 
 ## 3. 해마다 새 결정 (기준 2)
 
@@ -91,11 +91,24 @@
 
 ## 배치 (각 선언 커밋 선행)
 
-- **G1** 숨은 수치 노출 수리 + 판의 단계 원장(활동별 판돈·바이인 상한을 이력·연차·자금으로 여는 원장과 검사)
-- **G2** 홀덤 단골 4명(성향·버릇 수첩·두 명의 이야기)
-- **G3** 블랙잭 기본 전략 장면·판단 보조, 정선 VIP, 경마 VIP·정보상 이력
-- **G4** 5년 차 결산 3장면, 3~4년 차 신규 결정 2장면, 도박 파멸 엔딩 표시 정합, "멈춘 사람" 판정(838)
-- **G5** 정책 전략 3종·밸런스 재조정, `ScreenshotQA`(KO/EN 1280×800, 패드), 사람 플레이
+- **G1 [x]** 숨은 수치 노출 수리 + 판의 단계 원장(활동별 판돈·바이인 상한을 이력·연차·자금으로 여는 원장과 검사)
+- **G2 [x] 11-28** 홀덤 단골 4명(성향·버릇 수첩·두 명의 이야기). 파일: `systems/HoldemRegulars.gd`, `content/meta/holdem_regulars_ledger.json`, `scenes/HoldemClub.gd`, `systems/TexasHoldem.gd`(`ai_decide`에 `bluff_rate` 기본 인자와 `bluff`·`strength` 반환, 기본 확률·난수 소비 동일), `locale/ui_{ja,zh-CN,zh-TW}.json` 38줄, `tools/HoldemRegularsCheck`.
+  - 박 기사(버팀)·윤 사장(판 키움)·도 실장(허세)·한 선생(계산). 주마다 고정된 2명이 앉는다.
+  - 버릇은 늘 테이블에 보인다(참이면 80%, 아니면 12% `[첫 실행 재조정]`). 3핸드 이상 친 방문 두 번마다 그 뜻이 수첩에 한 줄씩 적힌다.
+  - 윤 사장: 3년 차(W97+) 4번째 방문 뒤 계단참에서 300만원을 부탁하고(빌려준다/거절) 더는 오지 않는다. 8주 뒤 번호가 바뀌었다는 소식. 한 선생: 5번째 방문 끝에 그만둔다.
+  - 상태는 `holdem_regulars` 플래그(`gone`·`lent`)에 남는다. G4 결산 장면이 읽을 자리다. 대출은 판 손익(영수증)에서 뺀다.
+  - 미측정: 버릇을 읽으면 기대값이 실제로 오르는지는 G5 정책 전략으로 잰다.
+- **G3 [x] 11-28 Claude** 블랙잭 기본 전략 장면·판단 보조, 정선 VIP, 경마 정보상 이력(정식판만). 파일: `scenes/BlackjackTable.gd`, `scenes/BaccaratTable.gd`, `scenes/RaceTrack.gd`, `systems/GambleStakeLadder.gd`, `content/meta/gamble_stake_ledger.json`(`casino_stakes`), `locale/ui_{ja,zh-CN,zh-TW}.json` 12줄, `tools/CasinoDepthCheck`.
+  - 정선 블랙잭·바카라 베팅 단위가 판의 단계를 따른다. 큰 판(3년 차·상철 소개·현금 2천만)에서 VIP 테이블, 상한 1,000만. 프라이빗도 같은 상한(사양: 숙박 제안과 연결).
+  - 블랙잭 판단 보조는 곽 영감(사북 탄광 출신 단골)의 표를 받아야 켜진다. 정선 3회 방문 뒤 한 번 제안, 거절하면 닫힌다. 정식판 힌트는 "곽 영감의 표: 스탠드"뿐이고 기대 손실 숫자(~0.5%)는 지웠다. 하우스 우위는 규칙을 바꾸지 않고 플레이어가 표대로 칠 때만 줄어든다.
+  - 경마 정보상 패널: 정식판에서 신뢰도 %를 지우고 점 막대(느낌)만 남겼다. 그 아래에 지금까지 산 횟수와 그 말이 1등으로 들어온 횟수를 적는다(`racetrack_tipster_record`).
+  - 정식판 밖(체험판·기존 판)은 고정 판돈 목록과 옛 힌트를 그대로 둔다.
+  - 남음: 경마 VIP 관람석은 G1 판돈 단계(300만)로 갈음, 별도 화면 없음.
+- **G4 [x] 11-28 Claude** 3년 차 엘리베이터 결정, 5년 차 결산 3장면, 도박 파멸 엔딩 표시, 후일담(정식판만). 파일: 신규 `systems/GambleSettlement.gd`, `content/events*/gambling_narrative.json`×5(장면 4), `content/meta/gamble_branch_ledger.json`, `systems/BranchBeats.gd`(`gamble_net_min/max`), `content/meta/gamble_stake_ledger.json`(큰 판은 `gamble_high_room_accepted` 필요), `systems/HoldemRegulars.gd`(`holdem_yoon_lent`·`holdem_han_quit`), `content/endings*.json`×5(`crypto_ghost.gamble_variant`), `scenes/MainGame.gd`(`_gamble_ending_display`·부제·후일담 카드·비트 ctx), `locale/ui_*` 7줄, `tools/GambleSettlementCheck`.
+  - 결정과 독자: 엘리베이터 수락/거절 → 판돈 단계(근거리), 큰 판·프라이빗(장기). 봉투 넣기/계속 → 마지막 판 배정(근거리), 후일담(장기). 마지막 판 앉기/일어서기·내역 적기/버리기 → 후일담.
+  - 4년 차 "단골의 몰락"은 G2 윤 사장 계단참으로 갈음했다.
+  - 남음: "멈춘 사람" 엔딩(838·사용자 판정 — `gamble_stopped_ahead`가 독자 후보), 파멸 엔딩 CG의 도박판(현재 코인 CG 공유, Codex 자산).
+- **G5 [~] 11-28 Claude** 정책 전략 3종(`gamble_skilled/random/chase`) 구현·첫 측정 완료. 중독 속도는 사용자 판정(11-29 늦춘다)으로 두 번 조정. 3차 측정: 바닥 4년 차(W156~W166), 파멸 W170~W183, 회복 완주 1판. 3~4년 차 내용(엘리베이터·단골 빚·한 선생) 도달. 5년 차 결산은 매주 가는 런이 4년 차에 끝나 0 → 4주 간격 전략 `gamble_moderate` 4차 측정에서 3장면 모두 도달(2/3판). 측정 완료. 추격 2~3년 차 목표는 열린 차이. 나머지: 밸런스 재조정, `ScreenshotQA`(KO/EN 1280×800, 패드), 사람 플레이
 
 ## 검증
 

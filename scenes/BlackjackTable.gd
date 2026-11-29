@@ -24,6 +24,13 @@ const PUSH_RETURN  := 1.0   # 타이: 베팅 반환
 const SHOE_CUT     := 0.25
 
 const STAKE_OPTIONS := [10_000, 50_000, 100_000, 500_000, 1_000_000]
+const FULL_STORY_FLOW := preload("res://systems/FullStoryFlow.gd")
+const STAKE_LADDER := preload("res://systems/GambleStakeLadder.gd")
+## ORDER-840 G3: Old Kwak's basic-strategy sheet. Learned once in a full run
+## after three Jeongseon visits; it turns on the table's judgement aid.
+const STRATEGY_LEARNED_FLAG := "blackjack_strategy_learned"
+const STRATEGY_DECLINED_FLAG := "blackjack_strategy_declined"
+const STRATEGY_LESSON_VISITS := 3
 const PAD_ACTION_HIT := "hit"
 const PAD_ACTION_STAND := "stand"
 const PAD_ACTION_DOUBLE := "double"
@@ -37,6 +44,11 @@ var _player: Array  = []   # 플레이어 메인 핸드
 var _split: Array   = []   # 스플릿 핸드 (비어있으면 스플릿 없음)
 var _split_active: bool = false  # 현재 스플릿 핸드를 플레이 중
 var _stake: int     = 100_000
+var _session_stakes: Array = STAKE_OPTIONS.duplicate()
+var _vip := false
+var _lesson_open := false
+var _lesson_choice_idx := 0
+var _lesson_after := ""
 var _dbl_down: bool = false
 var _split_stake: int = 0  # 분할 패에 실제로 낸 총 원금 (더블 추가분 포함)
 
@@ -90,9 +102,13 @@ func open() -> void:
 	_phase = Phase.BETTING
 	_pad_navigation_active = false
 	_pad_action_idx = 0
+	_apply_casino_ladder()
 	visible = true
 	TutorialOverlay.maybe_show("blackjack", self)
-	_render()
+	if _lesson_due():
+		_show_lesson()
+	else:
+		_render()
 	AudioManager.play("card_shuffle")
 
 func _on_exit() -> void:
@@ -129,6 +145,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	if pad_navigation_event:
 		_pad_navigation_active = true
 
+	if _lesson_open:
+		if _lesson_input(event, major_direction):
+			get_viewport().set_input_as_handled()
+		return
 	var handled := false
 	if major_direction != 0:
 		if _phase == Phase.BETTING:
@@ -175,7 +195,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _pad_cycle_stake(direction: int) -> bool:
 	var affordable: Array[int] = []
-	for s in STAKE_OPTIONS:
+	for s in _session_stakes:
 		if GameState.money >= float(s):
 			affordable.append(int(s))
 	if affordable.is_empty():
@@ -541,6 +561,13 @@ func _render_betting() -> void:
 	_f(rules); rules.add_theme_font_size_override("normal_font_size", 12)
 	rules.add_theme_color_override("default_color", Color("#4a5a6a"))
 	rules.text = _tr("블랙잭 3:2  ·  딜러 소프트17 히트  ·  더블·스플릿 가능  ·  6덱  ·  기본전략 힌트 제공", "Blackjack pays 3:2  ·  Dealer hits soft 17  ·  Double/Split allowed  ·  6 decks  ·  Basic strategy hint")
+	if FULL_STORY_FLOW.is_full_run():
+		rules.text = _tr("블랙잭 3:2  ·  딜러 소프트17 히트  ·  더블·스플릿 가능  ·  6덱", "Blackjack pays 3:2  ·  Dealer hits soft 17  ·  Double/Split allowed  ·  6 decks")
+		if _vip:
+			rules.text += _tr("  ·  VIP 테이블", "  ·  VIP table")
+		if _lesson_after != "":
+			rules.text = "[color=#c9a227]%s[/color]\n%s" % [_lesson_after, rules.text]
+			_lesson_after = ""
 	vb.add_child(rules)
 
 	_add_blackjack_betting_mat(vb)
@@ -569,7 +596,7 @@ func _render_betting() -> void:
 	stake_row.add_theme_constant_override("separation", 8)
 	stake_row.alignment = BoxContainer.ALIGNMENT_CENTER
 	vb.add_child(stake_row)
-	for s in STAKE_OPTIONS:
+	for s in _session_stakes:
 		var can: bool = GameState.money >= float(s)
 		var sb := _make_btn(GameState.format_money(float(s)), func(): _set_stake_and_deal(s),
 			"#1a2a1a" if s == _stake else "#0e141a",
@@ -625,8 +652,8 @@ func _render_game() -> void:
 
 	_add_blackjack_table_display(vb, _phase != Phase.PLAYER_TURN)
 
-	# 기본전략 힌트
-	if _phase == Phase.PLAYER_TURN and _dealer.size() >= 1:
+	# 기본전략 힌트 (정식판: 곽 영감의 표를 받은 뒤에만, 숫자 없이)
+	if _phase == Phase.PLAYER_TURN and _dealer.size() >= 1 and _strategy_aid_on():
 		var hint_action := BJ.basic_strategy(cur_hand, _dealer[0])
 		var hint_ko := {
 			"H": _tr("히트", "Hit"),
@@ -641,6 +668,8 @@ func _render_game() -> void:
 		hint_rt.bbcode_enabled = true; hint_rt.fit_content = true; hint_rt.scroll_active = false
 		_f(hint_rt); hint_rt.add_theme_font_size_override("normal_font_size", 13)
 		hint_rt.text = _tr("기본전략: [color=%s][b]%s[/b][/color]  [color=#3a4a5a](이 힌트를 매번 따르면 기댓값 손실 ~0.5%%)[/color]", "Basic strategy: [color=%s][b]%s[/b][/color]  [color=#3a4a5a](Following this keeps expected loss near ~0.5%%)[/color]") % [hc, hs]
+		if FULL_STORY_FLOW.is_full_run():
+			hint_rt.text = _tr("곽 영감의 표: [color=%s][b]%s[/b][/color]", "Old Kwak's sheet: [color=%s][b]%s[/b][/color]") % [hc, hs]
 		vb.add_child(hint_rt)
 
 	vb.add_child(_sep())
@@ -1380,3 +1409,80 @@ func _floating_chip(stake: int, chip_size: float) -> Control:
 	st.set_corner_radius_all(99)
 	panel.add_theme_stylebox_override("panel", st)
 	return panel
+
+
+# ── ORDER-840 G3: stakes ladder and Old Kwak's sheet ─────────────
+func _apply_casino_ladder() -> void:
+	_session_stakes = STAKE_OPTIONS.duplicate()
+	_vip = false
+	_lesson_open = false
+	_lesson_after = ""
+	if FULL_STORY_FLOW.is_full_run():
+		var ladder := STAKE_LADDER.casino_stakes(GameState.flags, int(GameState.turn), float(GameState.money))
+		if not ladder.is_empty():
+			_session_stakes = ladder
+		_vip = STAKE_LADDER.casino_vip(GameState.flags, int(GameState.turn), float(GameState.money))
+		STAKE_LADDER.note_open("jeongseon_casino", GameState.flags, int(GameState.turn), float(GameState.money))
+	if not _session_stakes.has(_stake):
+		_stake = int(_session_stakes[0])
+
+## Outside a full run the hint is always on, as before.
+func _strategy_aid_on() -> bool:
+	return not FULL_STORY_FLOW.is_full_run() or bool(GameState.flags.get(STRATEGY_LEARNED_FLAG, false))
+
+func _lesson_due() -> bool:
+	if not FULL_STORY_FLOW.is_full_run():
+		return false
+	if bool(GameState.flags.get(STRATEGY_LEARNED_FLAG, false)) or bool(GameState.flags.get(STRATEGY_DECLINED_FLAG, false)):
+		return false
+	return STAKE_LADDER._visits(GameState.flags, "jeongseon_casino") >= STRATEGY_LESSON_VISITS
+
+func _show_lesson() -> void:
+	_lesson_open = true
+	_clear_content()
+	var vb := _make_vbox(12)
+	var prose := RichTextLabel.new()
+	prose.bbcode_enabled = true; prose.fit_content = true; prose.scroll_active = false
+	_f(prose); prose.add_theme_font_size_override("normal_font_size", 14)
+	prose.text = "[color=#c0c8d0]%s[/color]" % _tr(
+		"블랙잭 테이블 끝자리에 늘 앉아 있던 곽 영감이 칩 대신 접은 종이를 내밀었다.\n\"사북에서 탄 캐던 손으로 이것만 외웠어. 이대로 치면 덜 잃어. 따는 게 아니라, 덜 잃는 거야.\"\n칸마다 숫자와 글자가 빽빽했다. 모서리가 손때로 까맸다.",
+		"Old Kwak, who always takes the end seat at the blackjack table, holds out a folded sheet instead of chips.\n\"Hands that dug coal in Sabuk learned only this. Play it and you lose less. Not win. Lose less.\"\nEvery box is crowded with numbers and letters. The corners are black with handling.")
+	vb.add_child(prose)
+	vb.add_child(_sep())
+	var learn := _make_btn(_tr("받아서 외운다", "Take it and learn it"), func(): _resolve_lesson(true), "#1a2a1a", "#5de89c")
+	var decline := _make_btn(_tr("됐다고 돌려준다", "Hand it back"), func(): _resolve_lesson(false), "#1a0e0e", "#5a2a2a")
+	learn.custom_minimum_size = Vector2(0, 40)
+	decline.custom_minimum_size = Vector2(0, 40)
+	if _should_show_pad_cursor():
+		_mark_pad_button(learn if _lesson_choice_idx == 0 else decline)
+	vb.add_child(learn)
+	vb.add_child(decline)
+
+func _lesson_input(event: InputEvent, major_direction: int) -> bool:
+	if event.is_action_pressed("ui_cancel"):
+		_resolve_lesson(false)
+		return true
+	if event.is_action_pressed("ui_accept"):
+		_resolve_lesson(_lesson_choice_idx == 0)
+		return true
+	if major_direction != 0 or event.is_action_pressed("ui_left") or event.is_action_pressed("ui_right") \
+			or event.is_action_pressed("ui_up") or event.is_action_pressed("ui_down"):
+		_lesson_choice_idx = 1 - _lesson_choice_idx
+		_show_lesson()
+		return true
+	return false
+
+func _resolve_lesson(learn: bool) -> void:
+	if not _lesson_open:
+		return
+	_lesson_open = false
+	if learn:
+		GameState.flags[STRATEGY_LEARNED_FLAG] = true
+		_lesson_after = _tr("곽 영감은 고개를 끄덕이고 자기 칩을 셌다. 오늘도 덜 잃는 중이었다.",
+			"Old Kwak nods and counts his own chips. Tonight, too, he is losing less.")
+	else:
+		GameState.flags[STRATEGY_DECLINED_FLAG] = true
+		_lesson_after = _tr("\"그래, 그것도 방법이지.\" 곽 영감은 종이를 다시 접어 주머니에 넣었다.",
+			"\"Sure. That's a way too.\" Old Kwak folds the sheet and puts it back in his pocket.")
+	AudioManager.play("click")
+	_render()

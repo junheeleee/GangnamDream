@@ -47,8 +47,11 @@ func _log(event_id: String, turn: int, choice_index: int) -> Dictionary:
 
 func _check_ledger_and_sources() -> void:
 	var ledger_ids: Array = []
+	# ORDER-839 T1: the portfolio habit's go choice opens the trading board
+	# (FullStoryFlow activity trading_floor) instead of trading in the scene.
 	var open_flags := {"racetrack": "open_racetrack_after_story", "holdem": "open_holdem_after_story",
-		"jeongseon_casino": "open_casino_after_story"}
+		"jeongseon_casino": "open_casino_after_story", "portfolio": "open_trading_after_story"}
+	var flow_activity := {"portfolio": "trading_floor"}
 	for raw in HABIT.ledger().get("activities", []):
 		var activity: Dictionary = raw
 		var activity_id := str(activity.get("id", ""))
@@ -75,13 +78,12 @@ func _check_ledger_and_sources() -> void:
 					_expect((choice.get("flags", []) as Array).has(open_flags[activity_id]),
 						"habit go choice does not open its minigame: " + event_id)
 					var listed := false
-					for pair in FLOW.ACTIVITY_SOURCES.get(activity_id, []):
+					for pair in FLOW.ACTIVITY_SOURCES.get(str(flow_activity.get(activity_id, activity_id)), []):
 						if str(pair[0]) == event_id and int(pair[1]) == int(index):
 							listed = true
 					_expect(listed, "habit go choice is not a valid activity source: " + event_id)
 				else:
-					_expect(choice.has("market_buy") or choice.has("market_sell"),
-						"portfolio go choice makes no real trade: " + event_id)
+					_expect(false, "habit activity without an opening flag: " + activity_id)
 	var sorted_ledger := ledger_ids.duplicate()
 	sorted_ledger.sort()
 	var sorted_allowed: Array = HABIT.HABIT_EVENT_IDS.duplicate()
@@ -152,7 +154,9 @@ func _check_rotation() -> void:
 
 
 func _check_streak_cap() -> void:
-	var flags := {"investment_lesson_1": true}
+	# The shared two-in-a-row cap. (The portfolio habit waits four weeks after a
+	# visit since ORDER-839 T1; TradingFloorFullStoryCheck owns that gap.)
+	var flags := {"racetrack_visited": true}
 	var log: Array = []
 	var seen: Array = []
 	for turn in range(136, 144):
