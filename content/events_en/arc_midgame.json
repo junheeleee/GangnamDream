@@ -1034,6 +1034,9 @@
     "id": "arc_35_alone",
     "title": "Saturday Morning",
     "description": "On Saturday morning, the second coffee went cold because {name} had no reason to leave the café. The chair opposite was empty. At the next table, three people laughed while settling on dates for a trip.\n\nHe had lived in Seoul for more than two years. As he scrolled through his contacts, the laughter beside him grew louder. {name} stopped scrolling. While he searched for words to ask someone to sit with him for a while, his thumb left a damp mark on the glass.\n\n{name} set the phone back on the table. Outside, everyone seemed to be walking toward an appointment. His face wavered faintly on the cold coffee.",
+    "description_memory_if_known": {
+      "arc_daeun_first_night_seen": "As he set down his coffee, he caught sight of the back of his hand. He remembered how Daeun’s fingertips had trembled against it that night."
+    },
     "choices": [
       {
         "text": "He reached out first. To anyone.",

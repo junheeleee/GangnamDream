@@ -54014,6 +54014,116 @@
           }
         }
       }
+    },
+    {
+      "order": "ORDER-833-W119-CAFE-20261129",
+      "group": "events",
+      "kind": "source_bound_correction_and_continuation",
+      "roots": [
+        "arc_35_alone"
+      ],
+      "source_leaves": 1,
+      "source_review": "Only the two completed rainy-night outcomes share the memory of Daeun touching his hand.",
+      "machine_validation": "PASS",
+      "rendered_review": "OPEN",
+      "native_review": "OPEN",
+      "target_leaves_by_locale": {
+        "ja": 1,
+        "zh-CN": 1,
+        "zh-TW": 1
+      },
+      "new_coverage_by_locale": {
+        "ja": 1,
+        "zh-CN": 1,
+        "zh-TW": 1
+      },
+      "official_receipt_headers_by_locale": {
+        "ja": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "ja",
+          "source_revision": "2a24cfa7b1a441b5306bb822888f43cec69b7833",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "64d967129df8b502095731247c49acc839c24e9db12545f3cfffe92d79f69872",
+          "selection_sha256": "04ffb6afa772e3eddceae696fece6a0d2eb5a02fb52615dc7acc8179e66189f6",
+          "count": 1,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "7dd155065a9ebaf270202302721b167ee1dc38ed608b37c3a82c7748d8b13881"
+        },
+        "zh-CN": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "zh-CN",
+          "source_revision": "2a24cfa7b1a441b5306bb822888f43cec69b7833",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "64d967129df8b502095731247c49acc839c24e9db12545f3cfffe92d79f69872",
+          "selection_sha256": "011f18bc071b946bdd245ba82bb34ec621fda5adb6591b276385b968018cd5a2",
+          "count": 1,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "f0be3e7c929c80d24cbe8ead487d981c0738975038b9c16a513c59409836b907"
+        },
+        "zh-TW": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "zh-TW",
+          "source_revision": "2a24cfa7b1a441b5306bb822888f43cec69b7833",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "64d967129df8b502095731247c49acc839c24e9db12545f3cfffe92d79f69872",
+          "selection_sha256": "7b0083fa14567fa2699fb4af2ec2c73de38c598c11c1b99a3992223be141b773",
+          "count": 1,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "92e3f5115e3ed0aa186ebbdb2cadaaf85f78bcabe0d390e410c3a979644fe35e"
+        }
+      },
+      "receipt_sha256_by_locale": {
+        "ja": "f649e2b7f497ac442d0aa46e4d740edcf9317623ce452070054dbeb5b1b26795",
+        "zh-CN": "de985619d0b79ac818b5656b416fb16f659ad380d9cfbd5d401c090c1e1aabf6",
+        "zh-TW": "3d6a9b2631330a101bb06edc0b12e56d42e0b50b144e1fe61235dc133b4b8168"
+      },
+      "response_file_sha256_by_locale": {
+        "ja": "43a0291df193baa2d5f741e78bc36c7e602b007297b90a426d2a708c0396bbfe",
+        "zh-CN": "fc276bf1e57c58699d35643e5689a8b13ac5c6361498913b275152e30bd6d25d",
+        "zh-TW": "320b55e203cf8b0f9e4a71070fe6e730a28b8380c0e7ff9da47146fd4870ba17"
+      },
+      "previous_target_sha256_by_locale": {
+        "ja": {
+          "events:arc_35_alone:/description_memory_if_known/arc_daeun_first_night_seen": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        "zh-CN": {
+          "events:arc_35_alone:/description_memory_if_known/arc_daeun_first_night_seen": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        "zh-TW": {
+          "events:arc_35_alone:/description_memory_if_known/arc_daeun_first_night_seen": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        }
+      },
+      "superseded_acceptance_by_locale": {
+        "ja": {},
+        "zh-CN": {},
+        "zh-TW": {}
+      },
+      "acceptance_by_locale": {
+        "ja": {
+          "events:arc_35_alone:/description_memory_if_known/arc_daeun_first_night_seen": {
+            "source_sha256": "584c09247ca26f57dd5f37d10dd37a4b38077b4cb11be5111413f7b3f553cb48",
+            "target_sha256": "03343168caee928b1b06da85225c1c6e8030cd484d928dfec532d9d557e688e4"
+          }
+        },
+        "zh-CN": {
+          "events:arc_35_alone:/description_memory_if_known/arc_daeun_first_night_seen": {
+            "source_sha256": "584c09247ca26f57dd5f37d10dd37a4b38077b4cb11be5111413f7b3f553cb48",
+            "target_sha256": "8b1647df38b23b9e27c24def9dfd066485b1c33f179652825498725eb1020980"
+          }
+        },
+        "zh-TW": {
+          "events:arc_35_alone:/description_memory_if_known/arc_daeun_first_night_seen": {
+            "source_sha256": "584c09247ca26f57dd5f37d10dd37a4b38077b4cb11be5111413f7b3f553cb48",
+            "target_sha256": "c375583979aaf2863cccb6a1ce244ea3dfc4816d04535ff2af292c8b828d714a"
+          }
+        }
+      }
     }
   ],
   "accepted": {
@@ -107277,6 +107387,10 @@
       "events:arc_y4_father_final_contact_missed:/choices/3/text": {
         "source_sha256": "7d767edaf33f920c0e8a404fd7139cf117c040d6bc512615a0df39571e4bdec3",
         "target_sha256": "7c9c881945efb7db7309fffec70d19e1fe79b9825352068c55ea46f114ac487a"
+      },
+      "events:arc_35_alone:/description_memory_if_known/arc_daeun_first_night_seen": {
+        "source_sha256": "584c09247ca26f57dd5f37d10dd37a4b38077b4cb11be5111413f7b3f553cb48",
+        "target_sha256": "03343168caee928b1b06da85225c1c6e8030cd484d928dfec532d9d557e688e4"
       }
     },
     "zh-CN": {
@@ -167323,6 +167437,10 @@
       "events:arc_y4_father_final_contact_missed:/choices/3/text": {
         "source_sha256": "7d767edaf33f920c0e8a404fd7139cf117c040d6bc512615a0df39571e4bdec3",
         "target_sha256": "26b88ea7d3d9c376d2e58456f9a8f83bc1dfe2324c7af81821ed1503d551ddfa"
+      },
+      "events:arc_35_alone:/description_memory_if_known/arc_daeun_first_night_seen": {
+        "source_sha256": "584c09247ca26f57dd5f37d10dd37a4b38077b4cb11be5111413f7b3f553cb48",
+        "target_sha256": "8b1647df38b23b9e27c24def9dfd066485b1c33f179652825498725eb1020980"
       }
     },
     "zh-TW": {
@@ -227369,10 +227487,14 @@
       "events:arc_y4_father_final_contact_missed:/choices/3/text": {
         "source_sha256": "7d767edaf33f920c0e8a404fd7139cf117c040d6bc512615a0df39571e4bdec3",
         "target_sha256": "2c6defe712541c022d42ce1e937139d7c1013edf25f13a42a65d3cea4f2ac490"
+      },
+      "events:arc_35_alone:/description_memory_if_known/arc_daeun_first_night_seen": {
+        "source_sha256": "584c09247ca26f57dd5f37d10dd37a4b38077b4cb11be5111413f7b3f553cb48",
+        "target_sha256": "c375583979aaf2863cccb6a1ce244ea3dfc4816d04535ff2af292c8b828d714a"
       }
     }
   },
-  "accepted_sha256": "5593c5c1419fa652ba23a9d41baf203a3f6b9e8ecc84c983ae25a44bb265a64e",
+  "accepted_sha256": "65f2de3eb907183f3ed92102b8067454847505e0256ff2e893e3901869b629b6",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {

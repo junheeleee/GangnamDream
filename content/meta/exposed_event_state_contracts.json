@@ -127,7 +127,8 @@
     ],
     "arc_35_alone": [
       "employment",
-      "location"
+      "location",
+      "relationship"
     ],
     "arc_35_birthday": [
       "father_life",
