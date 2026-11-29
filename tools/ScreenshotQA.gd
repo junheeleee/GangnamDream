@@ -25441,7 +25441,7 @@ func _seed_info_panel_state(lang: String = "ko") -> void:
 	if lang == "en":
 		GameState.relationships = [
 			{"id": "father", "name": "Father", "type": "family", "affection": 62, "trust": 58},
-			{"id": "sangchul", "name": "Lim Sangchul", "type": "mentor", "affection": 56, "trust": 45},
+			{"id": "sangchul", "name": "Im Sangchul", "type": "mentor", "affection": 56, "trust": 45},
 			{"id": "daeun", "name": "Kim Daeun", "type": "friends", "affection": 48, "trust": 36},
 		]
 	else:

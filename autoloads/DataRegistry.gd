@@ -253,7 +253,7 @@ const ASSET_TEXT_EN := {
 }
 
 const ITEM_TEXT_EN := {
-	"artifact_sangchul_card": {"name": "Lim Sangchul's Business Card", "description": "He handed it over the first day you met.\nA private number was written on the back.\nOnly later did you understand what that meant."},
+	"artifact_sangchul_card": {"name": "Im Sangchul's Business Card", "description": "He handed it over the first day you met.\nA private number was written on the back.\nOnly later did you understand what that meant."},
 	"artifact_daeun_note": {"name": "Daeun's Post-it Note", "description": "She left it on the fridge before going out.\n'Eat properly.' A short note."},
 	"artifact_father_call": {"name": "23-Second Call", "description": "Saved as a screenshot of the call log.\nExplaining why it was saved is difficult."},
 	"artifact_jiyeon_text": {"name": "That Morning's Text", "description": "It was the first text she sent.\n'Am I kind of strange?'\nYou answered that she was not."},
@@ -1411,6 +1411,9 @@ func _capture_inventory_display_snapshot(lang: String) -> void:
 		var source_id: Variant = (raw_row as Dictionary).get("id")
 		if source_id is String and not source_id.is_empty():
 			_inventory_display_aliases[source_id] = {}
+	# Older saves carry this exact English default. It is an input alias, never a display label.
+	if _inventory_display_aliases.has("artifact_sangchul_card"):
+		_inventory_display_aliases["artifact_sangchul_card"]["Lim Sangchul's Business Card"] = true
 	for alias_language in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
 		var defaults: Array = source_rows.duplicate(true)
 		if alias_language != "ko":
