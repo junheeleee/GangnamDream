@@ -194,18 +194,22 @@ func _check_pace() -> void:
 	# Year 1: a +20 week becomes +10; a quiet week every two lowers by one.
 	var flags := _receipts([])
 	_expect(SET.weekly_pace(flags, 10, 30) == 30, "the first call does not just remember the start")
-	# W11 is the first quiet week (no decay yet), W12 the second (-1).
+	# Quiet weeks lower addiction by one every `decay_every_weeks` of them.
+	var every := maxi(1, int(SET.pace().get("decay_every_weeks", 1)))
 	var raised := SET.weekly_pace(flags, 11, 50)
-	_expect(raised == 30 + ceili(20.0 * float(factors[0])), "a year-1 week is not scaled (%d)" % raised)
-	_expect(SET.weekly_pace(flags, 12, raised) == raised - 1, "two quiet weeks do not lower addiction")
-	_expect(SET.weekly_pace(flags, 13, raised - 1) == raised - 1, "a single quiet week already decays")
+	var expect := 30 + ceili(20.0 * float(factors[0])) - (1 if every == 1 else 0)
+	_expect(raised == expect, "a year-1 week is not scaled (%d, want %d)" % [raised, expect])
+	var value := raised
+	for i in range(every):
+		value = SET.weekly_pace(flags, 12 + i, value)
+	_expect(value == raised - 1, "quiet weeks do not lower addiction (%d)" % value)
 	# A week with a session does not decay; year 4 is not discounted.
 	var late := _receipts([-100000])
 	(late[FLOW.STATE_KEY]["activity_receipts"] as Dictionary)["160"] = {"turn": 160, "activity_id": "racetrack", "status": "closed", "net": -50000}
 	SET.weekly_pace(late, 159, 40)
 	_expect(SET.weekly_pace(late, 160, 52) == 52, "a year-4 gambling week is still discounted or decays")
 	var round_trip: Dictionary = JSON.parse_string(JSON.stringify(late))
-	_expect(SET.weekly_pace(round_trip, 161, 52) == 52, "the pace does not survive a save")
+	_expect(SET.weekly_pace(round_trip, 161, 52) == 52 - (1 if every == 1 else 0), "the pace does not survive a save")
 	var source := FileAccess.get_file_as_string("res://scenes/MainGame.gd")
 	_expect(source.contains("GameState.turn_advanced.connect(_on_turn_advanced_gamble_pace)")
 		and source.contains("if not FULL_STORY_FLOW.is_full_run():\n\t\treturn\n\tvar kept := GAMBLE_SETTLEMENT.weekly_pace("),

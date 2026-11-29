@@ -107,12 +107,12 @@
   "addiction_pace": {
     "_doc": "ORDER-840 G5 (user decision 2026-11-29: rock bottom in years 3-4, not year 1). Full run only. At each week's close the week's addiction rise from every source is multiplied by bet_factor_by_year (year 1 first) and rounded up; a week with no closed gambling session lowers addiction by 1 every decay_every_weeks such weeks. Values are [첫 실행 재조정].",
     "bet_factor_by_year": [
+      0.35,
       0.5,
       0.75,
       1.0,
-      1.0,
       1.0
     ],
-    "decay_every_weeks": 2
+    "decay_every_weeks": 1
   }
 }
