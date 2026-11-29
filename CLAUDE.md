@@ -1,6 +1,6 @@
 # CLAUDE.md — 강남드림 (Gangnam Dream)
 
-> 이 파일은 모든 에이전트의 짧은 부팅 문서다. 긴 이력을 읽지 말고 3분 안에 현재 작업으로 복귀한다.
+> 현재 상태를 먼저 읽는다.
 > 작업별 정본 라우팅은 [`docs/CONTEXT_INDEX.md`](docs/CONTEXT_INDEX.md), 기계 판독 계약은
 > [`docs/context_manifest.json`](docs/context_manifest.json)이 소유한다.
 
@@ -13,13 +13,13 @@
 | 현재 범위 | 1턴=1주, 240주·60개월(5년). 출시 데모는 M01~M06에서 끝난다. 기존 승인 `story_demo_rc` BUILD `2026.08.31.1`은 보존하고 829 수리는 별도 RC로 검증한다. 본편은 M01~M60 전체의 장면·선택·회수·정점 상승을 한 작품으로 관리한다. 저장 호환 AP 데이터·엔진 삭제 GO는 아니다. |
 | 품질 게이트 | 기존 출시 조건에 [이야기·사람/도박/투자 세 갈래](docs/DECISIONS.md#2026-11-15-정식판-세-갈래-필수--사용자-결정)와 [시스템 기준](docs/SYSTEMS_DESIGN.md) 추가. 12월 목표 철회, 새 날짜는 사용자. |
 | 최근 검증 | [연속 대표 플레이](docs/queue_active/ORDER-731.md): 31.3 slot1 W192c1 P2 정상 Load → W200 결과 보존 수리 → 31.4 같은 런 M60 엔딩 3쪽과 크레디트. 사람 플레이 승인과는 별도. |
-| 바로 다음 | [833](docs/queue_active/ORDER-833.md) 주말 카페의 다은 회상. PR45 초안 해제·계보·녹색 뒤 통합, 홀덤 계단참·세 활동 저장 검수. G4 보호. W190·830 청취/사람OPEN, [831](docs/queue_archive/ORDER-831.md) 사람1명1시간 별도. 새 번역·AI 재평가 보류. |
+| 바로 다음 | [833](docs/queue_active/ORDER-833.md) 병실에서 전화하는 아버지의 호칭. W188 KTX 회상 원문 고정·수정 보류. PR45 초안 해제·계보·녹색 뒤 통합, 홀덤 계단참·세 활동 저장 검수. G4 보호. W190·830 청취/사람OPEN, [831](docs/queue_archive/ORDER-831.md) 사람1명1시간 별도. 새 번역·AI 재평가 보류. |
 | 최근 수리 | W188 한 번 결정·직접진행 보존. W190 유품CG2·문장끝종이1회·이전음악 이월 수리, 5언어60경로/렌더40컷·저장 회귀·독립GO. 원문·기존 선택/효과 보존. 전역JA·청취·출시·사람 판정 별도. |
 | 열려 있는 사람 게이트 | [`human_gates.json`](docs/human_gates.json)의 공개 GO1·역사 OPEN45와 [`agent_review_decisions.json`](docs/agent_review_decisions.json)의 내부 판정을 보존한다. OPEN45 전부 닫기는 현재 출시 조건이 아니다. 사람 1명 2~3시간 플레이·최종 출시 판정은 사용자이며 아직 발급하지 않았다. |
 | 상점 | [832 대가 중심 A안](docs/queue_archive/ORDER-832.md) 5언어 로컬 초안. 실제 화면 6장·KO/EN 30/60초 영상 4개는 검토본. 최종 촬영·청취·사람 검수 별도, 업로드0. |
 | 자산 조달 | **외주 0원.** 인물 디자인·작곡·UI 아트·유료 서체를 사지 않고 Codex와 무료 라이선스(임베딩이 허용된 OFL·CC0 등)로만 만든다. 인력·구매를 전제한 계획을 세우지 않는다. 생성 자산의 결함은 품질이 아니라 평균성이므로 동일 후처리·고정 서명·채택률로 이긴다. 정본은 `docs/DECISIONS.md` 2026-07-30 항목이 소유한다. |
 | 추가 검증 | 저장·컴파일·EN 한글·번역 원장·서사 연속성·음악·공개 데모 제품 동작 검사는 유지한다. 과거 source/표적GO를 현재 main CI 녹색·대표 완주·사람 확인으로 확대하지 않는다. 외부 업로드/스토어 변경/지출/법률 인증은 별도 권한. |
-| 마지막 갱신 | 2026-11-29: 일요일 전화의 발신·취소와 아버지 호칭 5언어, 이전 저장 15개 복원 확인. |
+| 갱신 | 2026-11-29: W238·월말 CI 검사 수리. 전역 JA 미통과. |
 
 사용자가 새 지시를 주면 그것이 위 순서보다 우선한다.
 
@@ -32,7 +32,7 @@
 5. 최근 작업이 필요하면 `docs/WORK_LOG.md` 앞부분만 읽는다. 부모 맥락이 필요할 때만 `docs/queue_backlog/`, 과거 근거가 필요할 때만 `docs/history/`, `docs/queue_archive/`, `docs/archive/`를 검색한다.
 6. 설계 결정은 `docs/DECISIONS.md` 전체를 읽지 말고 먼저 `rg -n "<주제>" docs/DECISIONS.md`로 관련 절만 찾는다.
 
-기본 컨텍스트에 `WORK_LOG` 보관본, `RELEASE_NOTES`, 큐 backlog/아카이브, 감사 보고서 전체를 넣지 않는다.
+부팅 시 일지 보관본·릴리스 노트·과거 큐·감사 보고서 전체를 읽지 않는다.
 
 ## 정본 판정
 
@@ -147,4 +147,4 @@ M01~M06 체험판은 전용 표적 차선만 쓰고 기존 24주·240주 검사�
 2. 구현 결과를 `docs/WORK_LOG.md`에 최신순으로 기록한다.
 3. 새 설계 결정만 `docs/DECISIONS.md`, 수치 변경만 `docs/BALANCE.md`, 사용자 체험 노트만 `docs/DEMO_FIXLOG.md`에 쓴다.
 4. 큐 상태와 활성 사양을 갱신한다.
-5. 관련 검사, `git diff --check`, 사용자 변경 제외를 확인한 뒤 의도한 파일만 커밋·푸시한다.
+5. 표적 검사·`git diff --check` 후 의도한 파일만 커밋. 매 푸시 전 해당 HEAD에서 `tools/`의 `chapter5_human_reject_audit.py`, `narrative_continuity_audit.py`, `context_manifest_check.py`를 각각 python3로 실행해 모두 통과해야 한다.

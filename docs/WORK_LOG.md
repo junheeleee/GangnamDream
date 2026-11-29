@@ -4,6 +4,16 @@
 
 - 역할 분담 보강(사용자 결정, [DECISIONS](DECISIONS.md) 11-29): 푸시 전 `context_manifest_check`·`narrative_continuity_audit`·`chapter5_human_reject_audit` 통과 필수, 빨간 main 위에 원고 커밋을 쌓지 않음, 녹색 Claude PR은 당일 병합·단계별 작은 PR. 근거: 이날 main 빨강 2구간(완료 CI 28개 연속 실패), PR #45 main 충돌 4회.
 
+- [main CI](queue_archive/ORDER-833-CHAT-BOUNDARY.md): W238 보증 세 갈래·실제 거절 대화방, 영문 성씨 외 월말 함수 동일. Godot 표적 및 정적 반례 111개 통과. 매 푸시 전 3개 필수 검사 정본에 반영. W185 제품은 별도 보관.
+
+- [계산기](queue_archive/ORDER-833-W154-CALCULATOR.md) W154→193 전후 각 60경로·옛 저장 15개. [열차 비발신](queue_archive/ORDER-833-W174-CALL-BUTTON.md) W174 공식 30경로·옛 저장 70개. 5언어, CJK 기존 12건 갱신. [W188 회상](queue_backlog/ORDER-833-W188-KTX-RECALL.md)은 기존 승인 문구 고정 검사에서 5건 거절, 로컬안만 보존.
+
+- [자정 수첩](queue_archive/ORDER-833-W151-MIDNIGHT.md)·[지하철 손잡이](queue_archive/ORDER-833-W163-STRAP.md)·[접은 종이](queue_archive/ORDER-833-W169-FOLDED-PAPER.md): W62 선택→W151 회상 105경로, W151→몸 신호 45경로, W169 종이 큐 15경로를 5언어 독립 검수. 옛 슬롯 각 25·60·15개 복원. CJK 기존24건 수용, JA 해당 사건 ID 대조0/전체 위치 감사 3,426건 미해결. W169 종이 소리는 결과 마지막 문단 1회, 사람 청취 별도.
+
+- [일요일·연말의 다은](queue_archive/ORDER-833-Y3-DAEUN-RECALL.md)과 [비 오는 밤 호칭](queue_archive/ORDER-833-W116-ADDRESS.md): 독립 전후 각각 95경로·옛 슬롯 35개, 호칭/갤러리 최종 40경로·920쪽. [159주차 횡단보도](queue_archive/ORDER-833-W159-CROSSWALK.md)는 60경로와 옛 저장 15개로 193주차 회수를 검수. 다섯 언어 해당 사건 ID 대조 오류0, 전체 일본어 감사 3,425건 잔여. 자동 후보 지문만 재생성, 사람/출시 판정이나 공개 RC 변경 없음.
+
+- [주말 카페의 손등](queue_archive/ORDER-833-W119-CAFE.md): 비 오는 밤을 겪은 두 갈래에서만 다은의 손끝을 기억한다. 실제 카페에 온 사람이나 전화로 바뀌지 않는다. 독립 원판/최종 각각 15경로, 원판 저장 15개 복원. 연말·일요일 통화의 관계 회상은 별도.
+
 - [먼저 거는 전화](queue_archive/ORDER-833-W130-SUNDAY.md)·[아버지 첫마디](queue_archive/ORDER-833-W130-DAD.md): 다섯 언어에서 도입·미발신의 해설을 줄이고 고정 이름을 없앴다. 독립 실제 버튼 15경로, 기본/개명 10건, 수정 전 저장 15개 복원. 발신자별 후속 보존. 전체 일본어 감사와 사람 검수는 별도.
 
 - [내 진료를 받으러 가는 선택](queue_archive/ORDER-833-W181-OWN-INTAKE.md): 181주차 ‘자기 몸을 접수한다’를 고쳤다. 두 출시 갈래×5언어×현금 경계에서 진료의 표시 번호만 01/02로 달라지고 실제 선택·후속 미송금은 일치했다.

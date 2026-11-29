@@ -560,6 +560,9 @@
   },
   {
     "id": "arc_minjun_first_call",
+    "description_memory_if_known": {
+      "arc_daeun_first_night_seen": "휴대폰을 쥐자 비 오던 밤 다은이 문 앞에서 건넨 첫마디가 생각났다. “이 시간에 미안해요.”"
+    },
     "title": "먼저 거는 전화",
     "background": "current_housing",
     "portrait": "player_normal",

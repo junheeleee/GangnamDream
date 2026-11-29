@@ -96,6 +96,9 @@
   },
   {
     "id": "arc_minjun_first_call",
+    "description_memory_if_known": {
+      "arc_daeun_first_night_seen": "手機握在手裡，他想起那個雨夜，Daeun 站在門口先說的那句話：「這麼晚，不好意思。」"
+    },
     "title": "主動撥出的電話",
     "description": "星期天上午，{name}拿起手機，想想沒什麼話要說，又放了回去。\n\n平常他大概就這麼算了。今天卻想聽聽別人的聲音，於是又伸手拿起手機。",
     "choices": [

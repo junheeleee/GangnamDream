@@ -177,6 +177,9 @@
   },
   {
     "id": "arc_minjun_first_call",
+    "description_memory_if_known": {
+      "arc_daeun_first_night_seen": "With the phone in his hand, he remembered what Daeun had said at his door that rainy night: “Sorry it’s so late.”"
+    },
     "title": "Making the Call First",
     "description": "On Sunday morning, {name} picked up his phone. He had nothing in particular to say, so he put it down.\n\nMost days he’d have left it there. Today he wanted to hear someone’s voice. He reached for the phone again.",
     "choices": [

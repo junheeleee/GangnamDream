@@ -840,15 +840,15 @@
   {
     "id": "arc_year_three_crossroads",
     "title": "The Crossroads at 36",
-    "description": "Three years had passed. One afternoon at thirty-six, {name} waited at a Gangnam crosswalk. People poured between glass buildings and crossed without hesitation each time the light turned green.\n\nLess than two years remained. He could finally glimpse where the road behind him was likely to end, which made the question harder: was this the right path, or did he need to believe it was right because he had spent three years on it?\n\nThe signal changed once while {name} stood still. A question avoided does not disappear. It only returns at the next crossroads as heavier luggage.",
+    "description": "Three years after arriving in Seoul, {name} was thirty-six. That afternoon he stopped at a crosswalk in Gangnam. Across the street, people poured out through the glass doors.\n\nLess than two years left. Did he still want to keep going this way, or did he just hate to give up after coming this far? The people beside him had all crossed. {name} was still at the curb.",
     "choices": [
       {
         "text": "His feet moved first.",
-        "result_text": "When the light turned green again, his feet moved before he had finished thinking. He reached the other side of the crosswalk before he had an answer.\n\n{name} decided to leave the plan as it was for now. He looked back across the street once, then turned away.\n\nBut momentum never checks the destination. Even after the signal went dark, the speed lingering in his soles quietly reminded him."
+        "result_text": "When the light turned green again, {name} crossed with the crowd. He’d stick to the plan he’d written down.\n\nHe looked back. The light was already red."
       },
       {
-        "text": "He would change direction. Not cowardice. Reality.",
-        "result_text": "{name} erased part of the plan and wrote in a steadier route. The old sentence remained faint beneath the new ink. He decided not to name it surrender or growth.\n\nHe wanted less volatility in the days ahead. He did not yet know what that would mean for his sleep or his assets. He left a question mark beside the revised plan.\n\nSaving the revised plan brought relief and grief together. His body was learning that changing direction did not mean he had stopped walking."
+        "text": "Scale back the parts of the plan that ask too much.",
+        "result_text": "He rubbed out the part of the plan that asked too much of him. In its place he wrote something he could manage.\n\n{name} left a question mark at the end of the line. He could still make out the old words beneath the new ones."
       },
       {
         "text": "Started by listing what he had now.",
@@ -936,7 +936,7 @@
     "choices": [
       {
         "text": "Fold the notes into the front of the notebook",
-        "result_text": "From the records that remained, {name} copied the times he had finished and the dates he had missed. He did not soften what the records said about his body or family. Twice, his pen stopped over a blank. Each time, he crossed out the sentence he had been about to write.\n\nHe wrote no total beneath the three lines. Combining time spent on a person, time borrowed from his body, and time closed off for money into one score would erase the difference that mattered most.\n\n{name} folded the paper lengthwise and slipped it into the notebook's first page. One white corner remained outside to mark where it should open again. After he cleared the records from the floor, that corner was still visible."
+        "result_text": "He copied only the times he could read for things he’d finished and the dates he’d missed. Where there was a gap, he left it blank.\n\nThere was still room below the three lines. {name} put down his pen without writing a total.\n\nHe folded the paper lengthwise and slipped it inside the first page of his notebook. When he’d cleared the floor, a white corner still showed past the closed cover."
       }
     ],
     "description_if_known": {
@@ -1034,6 +1034,9 @@
     "id": "arc_35_alone",
     "title": "Saturday Morning",
     "description": "On Saturday morning, the second coffee went cold because {name} had no reason to leave the café. The chair opposite was empty. At the next table, three people laughed while settling on dates for a trip.\n\nHe had lived in Seoul for more than two years. As he scrolled through his contacts, the laughter beside him grew louder. {name} stopped scrolling. While he searched for words to ask someone to sit with him for a while, his thumb left a damp mark on the glass.\n\n{name} set the phone back on the table. Outside, everyone seemed to be walking toward an appointment. His face wavered faintly on the cold coffee.",
+    "description_memory_if_known": {
+      "arc_daeun_first_night_seen": "As he set down his coffee, he caught sight of the back of his hand. He remembered how Daeun’s fingertips had trembled against it that night."
+    },
     "choices": [
       {
         "text": "He reached out first. To anyone.",
@@ -1052,11 +1055,11 @@
   {
     "id": "arc_35_habit_check",
     "title": "This Is My Routine",
-    "description": "Midnight.\n\nIn his notebook, he wrote down how he had spent today. One line for each task and time he could remember from morning to night; the gaps stayed blank.\n\nWhat had he repeated, and what had he changed? He tried to separate the things he had chosen from the things his body had done first, but the boundary wasn't clear.\n\nGood or bad — hard to say. This is just {name} now.",
+    "description": "At midnight, {name} opened his notebook and wrote down what he’d done that day, starting with the morning. What had he done after dinner? He sat for a while with the pen in his hand.\n\nHe wrote down what he could remember and turned to tomorrow’s page.",
     "choices": [
       {
-        "text": "Rewrote tomorrow's schedule. This is who I am.",
-        "result_text": "Consistency is the result. Wobbling means losing. {name} rewrote tomorrow's schedule."
+        "text": "Do the same things in the same order tomorrow",
+        "result_text": "{name} copied the day’s tasks onto tomorrow’s page. By the last line, his fingers felt stiff around the pen."
       },
       {
         "text": "Left one hour free in tomorrow's schedule.",
@@ -1068,9 +1071,9 @@
       }
     ],
     "description_if_known": {
-      "kept_routine": "Midnight.\n\nIn his notebook, he wrote down how he had spent today. One line for each task and time he could remember from morning to night; the gaps stayed blank.\n\nWhat had he repeated, and what had he changed? He tried to separate the things he had chosen from the things his body had done first, but the boundary wasn't clear.\n\nGood or bad — hard to say. This is just {name} now.\n\nOnce, he had chosen to keep the routine.\nHow that choice had carried into today was something he had to check against the day he had just written down.",
-      "broke_routine": "Midnight.\n\nIn his notebook, he wrote down how he had spent today. One line for each task and time he could remember from morning to night; the gaps stayed blank.\n\nWhat had he repeated, and what had he changed? He tried to separate the things he had chosen from the things his body had done first, but the boundary wasn't clear.\n\nGood or bad — hard to say. This is just {name} now.\n\nOnce, he had chosen to change the routine.\nThe days after that had not rearranged themselves. He went back through the repetitions that remained, one line at a time.",
-      "godsaeng_paradox_seen": "Midnight.\n\nIn his notebook, he wrote down how he had spent today. One line for each task and time he could remember from morning to night; the gaps stayed blank.\n\nWhat had he repeated, and what had he changed? He tried to separate the things he had chosen from the things his body had done first, but the boundary wasn't clear.\n\nGood or bad — hard to say. This is just {name} now.\n\nHe'd seen the godsaeng paradox: people whose routines live their lives for them.\n{name} drew a question mark beside the blank in the notebook."
+      "kept_routine": "At midnight, {name} opened his notebook and wrote down what he’d done that day, starting with the morning. What had he done after dinner? He sat for a while with the pen in his hand.\n\nOnce he’d taken something off a Thursday evening to make time to eat. He’d even sent someone the time he would call. Next to tonight’s dinner there was still a blank line.",
+      "broke_routine": "At midnight, {name} opened his notebook and wrote down what he’d done that day, starting with the morning. What had he done after dinner? He sat for a while with the pen in his hand.\n\nHe’d once crossed out something that would have kept him up late. In its place he’d written down a bedtime and who he still owed a reply to.",
+      "godsaeng_paradox_seen": "At midnight, {name} opened his notebook and wrote down what he’d done that day, starting with the morning. What had he done after dinner? He sat for a while with the pen in his hand.\n\nHe remembered looking up ways to improve himself even on his breaks. He was about to write “rest” when he lifted his pen."
     }
   },
   {
@@ -1083,8 +1086,8 @@
         "result_text": "Fear was there. But fear means there's still something to lose. {name} rebuilt the plan. Bigger."
       },
       {
-        "text": "Closed the calculator. Rushing leads to mistakes.",
-        "result_text": "Impatient people make the first mistakes. If the direction is right, time handles the rest. {name} closed the calculator."
+        "text": "Put the calculator away for today",
+        "result_text": "{name} drew his hand back before he could key the figures in again. When he shut the calculator, his eye fell on the line he’d drawn across the middle of the note."
       },
       {
         "text": "Couldn't revise the plan for a while.",
@@ -1112,7 +1115,7 @@
     ],
     "description_if_known": {
       "changed_routine": "His breathing had not settled even after the subway doors closed.\n\nTwo stops had passed since the transfer stairs, and the palm gripping the strap was still wet.\n\nHe tried to count back through meals and sleep, but his breath caught. {name} parted his lips and waited for the next breath. Each sway of the train made his wet palm slip on the strap.\n\nHis reflection kept trying to catch its breath. The body was saying something.\n\nHe had left an hour free in the following day's notebook entry and decided not to add another task. {name} wiped his palm on his trousers. Until the announcement came, he kept his fingers open instead of reaching for the strap again.",
-      "maintained_routine": "His breathing had not settled even after the subway doors closed.\n\nTwo stops had passed since the transfer stairs, and the palm gripping the strap was still wet.\n\nHe tried to count back through meals and sleep, but his breath caught. {name} parted his lips and waited for the next breath. Each sway of the train made his wet palm slip on the strap.\n\nHis reflection kept trying to catch its breath. The body was saying something.\n\nThere had been a day when he rewrote the following day's schedule to keep himself from wavering. Between that resolve and his wet palm now, {name} opened a note on his phone and entered only today's date and \"two stops, breath.\"",
+      "maintained_routine": "His breathing had not settled even after the subway doors closed.\n\nTwo stops had passed since the transfer stairs, and the palm gripping the strap was still wet.\n\nHe tried to count back through meals and sleep, but his breath caught. {name} parted his lips and waited for the next breath. Each sway of the train made his wet palm slip on the strap.\n\nHis reflection kept trying to catch its breath. The body was saying something.\n\nHe remembered copying the day’s tasks into his notebook so he could do them in the same order the next day. {name} let go of the strap and opened a note on his phone. Beside today’s date he wrote, “Two stops. Still out of breath.”",
       "restarted_exercise": "His breathing had not settled even after the subway doors closed.\n\nTwo stops had passed since the transfer stairs, and the palm gripping the strap was still wet.\n\nHe tried to count back through meals and sleep, but his breath caught. {name} parted his lips and waited for the next breath. Each sway of the train made his wet palm slip on the strap.\n\nHis reflection kept trying to catch its breath. The body was saying something.\n\nHe had been out of breath after taking out his running shoes and running three kilometers, too. Now he was standing with one hand on a strap. {name} uncurled his fingers one by one, then closed them again. Between station announcements, he heard his own breathing."
     }
   },
@@ -1162,7 +1165,7 @@
     "description_if_known": {
       "year3_doubled_down": "Late one night at thirty-seven, {name} laid a calculator beside the notebook from four years ago. The ink around 500,000 won and 3 billion won had bled on the first page. His current assets shone in cold, new digits.\n\nLast year, at the calculator, he had redrawn the plan on a larger scale. Tonight, his pen touched the paper to write another figure. {name} stopped before the final stroke. Ink spread from the tip in a small dot.\n\nWarmth lingered in the palm holding the calculator. Asking whether he still wanted this goal or only pretended because he could not stop, {name} waited for the ink to dry.",
       "year3_questioned_path": "Late one night at thirty-seven, {name} laid a calculator beside the notebook from four years ago. The ink around 500,000 won and 3 billion won had bled on the first page. His current assets shone in cold, new digits.\n\nLast year, he had finally asked whether this road was right. The question never left; it sat beside him each time he opened the plan. He no longer believed anxiety had to disappear before he could move.\n\nHe wrote down the distance and the time remaining. At the bottom of the notebook, {name} wrote the same question once more.",
-      "year3_steady_path": "Late one night at thirty-seven, {name} laid a calculator beside the notebook from four years ago. The ink around 500,000 won and 3 billion won had bled on the first page. His current assets shone in cold, new digits.\n\nLast year, he had closed the calculator, thinking that haste led to mistakes. Now he slowly lifted his palm from the lit calculator. The keys had left marks on his skin. With that hand, {name} wrote today's figure.\n\nHe followed the ledger's rows with one finger. His hand stopped beside what he meant to protect in the final year. Before moving to the next row, he read that entry once more.",
+      "year3_steady_path": "Late one night at thirty-seven, {name} laid a calculator beside the notebook from four years ago. The ink around 500,000 won and 3 billion won had bled on the first page. His current assets shone in cold, new digits.\n\nLast year, when he closed the calculator, he noticed the line he’d drawn on his note. This time he lifted his palm and saw the marks the keys had left. With that hand, {name} wrote down today’s figure.\n\nHe followed the ledger's rows with one finger. His hand stopped beside what he meant to protect in the final year. Before moving to the next row, he read that entry once more.",
       "vision_revised": "Late one night at thirty-seven, {name} laid a calculator beside the notebook from four years ago. The ink around 500,000 won and 3 billion won had bled on the first page. His current assets shone in cold, new digits.\n\nSomewhere along the way, he had revised how he would reach the goal. The old line remained faint beneath the erased plan. {name} did not erase that line.\n\nHe wrote down the distance and the time remaining. In the final year, remembering why he changed course mattered more than preserving the straight line he first drew."
     }
   },

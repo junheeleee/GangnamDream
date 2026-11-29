@@ -167,8 +167,10 @@ ECONOMIC_HOUSING_FUNCTION_SHA256 = {
         "aee407cdab629a3d4a69f547ac09b18cbc5379b781e5e57be2dc35345de37a5b",
     "upgrade_housing":
         "a2a08afd118260a100f8e5a98a5004769341987248c5ebbc18e8ee017f08b55a",
+    # 5ff4e0c2: only the English log spelling "Lim Sangchul" -> "Im Sangchul".
+    # The entire function, including every economic calculation, stays pinned.
     "apply_monthly_pressure":
-        "4b2039750f03a405ab9aa20c806849abb8ae826dc1af3978120b7b03354033c1",
+        "5fdc7e7ce8082fa5efde8181c6fc03520b9d4973685f011a42b54eead682d889",
 }
 
 EXPECTED_INSTANT_LEGEND_SHA256 = (
@@ -615,15 +617,23 @@ def _guarantee_window_errors(model: AuditModel) -> list[str]:
         )
     finale = _event(model.ko, "arc_y5_remaining_jaehyuk_or_self", "KO", errors)
     finale_text = _event_text(finale)
-    _require_tokens(
-        "W238 authored Jaehyuk receipt",
-        finale_text,
-        (
-            "arc_y5_jaehyuk_guarantee_decision_reference",
-            "보증을 거절한 밤의 대화방은 열린 채 남아 있었다",
-        ),
-        errors,
-    )
+    reads = finale.get("chapter5_finale_reads")
+    sources = reads.get("sources") if isinstance(reads, dict) else None
+    rows = reads.get("texts") if isinstance(reads, dict) else None
+    if not isinstance(sources, list) or not sources or sources[0] != {
+        "kind": "causal_event", "id": "arc_y5_jaehyuk_guarantee_decision_reference"
+    }:
+        errors.append("W238 first receipt must read the authored Jaehyuk decision")
+    if not isinstance(rows, list) or not rows or not isinstance(rows[0], list) or len(rows[0]) != 3:
+        errors.append("W238 must distinguish refusal, signature, and block")
+    else:
+        for index, markers in enumerate((
+            ("서명란은 비어 있었다", "같은 대화방으로 갈 터였다"),
+            ("전자서명한 이름과 인증 시각", "그 대화방으로 보내는 거였다"),
+            ("통화 버튼을 누를 수도 없었다", "자기 원장의 ‘차단으로 미전달’ 칸뿐이었다"),
+        )):
+            text = rows[0][index]
+            _require_tokens(f"W238 Jaehyuk choice {index}", text if isinstance(text, str) else "", markers, errors)
     authored_text = _event_text(decision) + "\n" + finale_text
     for legacy_flag in (
         "guarantee_refused", "guarantee_signed", "guarantee_compromise"
@@ -2254,6 +2264,10 @@ def run_self_test() -> int:
             bool(_guarantee_window_errors(early_ceiling)),
             f"{guarantee_id} W192 eligibility loss accepted",
         )
+    swapped = copy.deepcopy(guarantee_fixture)
+    receipts = swapped.ko["arc_y5_remaining_jaehyuk_or_self"]["chapter5_finale_reads"]["texts"][0]
+    receipts[0], receipts[1] = receipts[1], receipts[0]
+    check(bool(_guarantee_window_errors(swapped)), "W238 swapped refusal and signature accepted")
     overlay_mutation = copy.deepcopy(guarantee_fixture)
     overlay_mutation.en["amb_guarantee_00"]["conditions"] = {"max_turn": 192}
     check(

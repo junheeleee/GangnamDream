@@ -96,6 +96,9 @@
   },
   {
     "id": "arc_minjun_first_call",
+    "description_memory_if_known": {
+      "arc_daeun_first_night_seen": "スマホを握ると、あの雨の夜、玄関先でダウンが最初に口にした言葉を思い出した。「こんな時間に、ごめんなさい」"
+    },
     "title": "こちらからかける電話",
     "description": "日曜の午前、{name}はスマホを手に取った。特に話すこともなくて、いったん置いた。\n\nいつもならそれきりだった。今日は誰かの声が聞きたかった。もう一度スマホに手を伸ばした。",
     "choices": [
