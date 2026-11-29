@@ -17,7 +17,7 @@
   {
     "id": "arc_daeun_first_night_silence",
     "title": "What He Did Not Ask",
-    "description": "Even after her hair was dry, Daeun kept the towel folded across her knees. The refrigerator motor and rain against the window took turns filling the silence.\n\n\"Minjun, sometimes you wait too long for me.\"\n\"Do you hate it?\"\n\"No. That's why I end up saying more.\"\n\nIn fragments, Daeun told him about the convenience store: the things a drunk customer had knocked over, another shift change, the words she had swallowed with an untroubled face. None of it was a major incident. That was why it had accumulated for so long.\n\nWhen her last sentence ended and {name} was still beside her, Daeun let her hands relax on the folded towel.",
+    "description": "Even after her hair was dry, Daeun kept the towel folded across her knees. The refrigerator motor and rain against the window took turns filling the silence.\n\n\"{name}, sometimes you wait too long for me.\"\n\"Do you hate it?\"\n\"No. That's why I end up saying more.\"\n\nIn fragments, Daeun told him about the convenience store: the things a drunk customer had knocked over, another shift change, the words she had swallowed with an untroubled face. None of it was a major incident. That was why it had accumulated for so long.\n\nWhen her last sentence ended and {name} was still beside her, Daeun let her hands relax on the folded towel.",
     "choices": [
       {
         "text": "Stay beside her until she is ready to look up.",
@@ -28,7 +28,7 @@
   {
     "id": "arc_daeun_first_night_truth",
     "title": "A Place Where She Could Be Not Fine",
-    "description": "\"It was nothing serious.\"\n\nThat was how Daeun began. The words a drunk had thrown at her, the manager changing next week's shifts again, having to smile at home so no one would worry. One by one, the things she called nothing serious came to rest on the table.\n\n\"Maybe I'm allowed to say I'm not fine sometimes. When I'm with you.\"\n\"You don't have to be fine tonight.\"\n\nDaeun pressed her lips together and nodded once. Her eyes were wet, but she did not cry. Light blurred by the rain moved slowly across her face.",
+    "description": "\"It was nothing serious.\"\n\nThat was how Daeun began. The words a drunk had thrown at her, the manager changing next week's shifts again, having to smile at home so no one would worry. One by one, the things she called nothing serious came to rest on the table.\n\n\"Maybe I'm allowed to say I'm not fine sometimes. When I'm with you, {name}.\"\n\"You don't have to be fine tonight.\"\n\nDaeun pressed her lips together and nodded once. Her eyes were wet, but she did not cry. Light blurred by the rain moved slowly across her face.",
     "choices": [
       {
         "text": "Clear the glasses away and move a little closer instead of answering.",
@@ -39,7 +39,7 @@
   {
     "id": "arc_daeun_first_night_decision",
     "title": "Before the Light Went Out",
-    "description": "Under the low light, the soju glasses went back and forth a couple of times. They laughed, then talked less, until only the rain beyond the window remained.\n\nDaeun looked at {name} for a long moment. She did not put on a smile first or turn her eyes away. Neither did he.\n\nBetween two people past thirty, there was a distance that no longer needed explaining. It closed one handspan at a time.\n\nDaeun's fingertips touched the back of his hand. He had expected them to be cold. They were warm, and trembling just slightly.\n\n\"...Minjun.\"\n\nDaeun rested her hand on the light switch and waited.",
+    "description": "Under the low light, the soju glasses went back and forth a couple of times. They laughed, then talked less, until only the rain beyond the window remained.\n\nDaeun looked at {name} for a long moment. She did not put on a smile first or turn her eyes away. Neither did he.\n\nBetween two people past thirty, there was a distance that no longer needed explaining. It closed one handspan at a time.\n\nDaeun's fingertips touched the back of his hand. He had expected them to be cold. They were warm, and trembling just slightly.\n\n\"...{name}.\"\n\nDaeun rested her hand on the light switch and waited.",
     "choices": [
       {
         "text": "Take that trembling hand in his.",
@@ -47,7 +47,7 @@
       },
       {
         "text": "\"...Just stay next to me tonight.\" (Falls asleep holding her)",
-        "result_text": "{name} held her hand, then pulled the blanket up over her damp shoulders.\n\"...Let's just stay like this tonight.\"\nDaeun looked startled for a second, then smiled quietly. \"...You really are tender in the strangest places, Minjun.\"\n\nThey lay side by side and listened to the rain against the window. Daeun's breathing slowed until she fell asleep against {name}'s shoulder. {name} counted her breaths until the rain eased, and fell asleep."
+        "result_text": "{name} held her hand, then pulled the blanket up over her damp shoulders.\n\"...Let's just stay like this tonight.\"\nDaeun looked startled for a second, then smiled quietly. \"...You really are tender in the strangest places, {name}.\"\n\nThey lay side by side and listened to the rain against the window. Daeun's breathing slowed until she fell asleep against {name}'s shoulder. {name} counted her breaths until the rain eased, and fell asleep."
       }
     ]
   },
