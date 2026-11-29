@@ -96,6 +96,9 @@
   },
   {
     "id": "arc_minjun_first_call",
+    "description_memory_if_known": {
+      "arc_daeun_first_night_seen": "握着手机，他想起那个雨夜，Daeun 站在他门口说的第一句话：“这么晚来，对不起。”"
+    },
     "title": "主动拨出的电话",
     "description": "星期天上午，{name}拿起手机。想想也没什么要说的，又放下了。\n\n换作平时，这事也就过去了。可今天他想听听谁的声音，就又拿起了手机。",
     "choices": [

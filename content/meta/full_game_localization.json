@@ -54124,6 +54124,132 @@
           }
         }
       }
+    },
+    {
+      "order": "ORDER-833-Y3-DAEUN-RECALL-20261129",
+      "group": "events",
+      "kind": "source_bound_correction_and_continuation",
+      "roots": [
+        "arc_minjun_first_call",
+        "arc_year3_close"
+      ],
+      "source_leaves": 2,
+      "source_review": "The Sunday memory recalls her visit, and the year-end memory recalls the reply to the actual dating choice.",
+      "machine_validation": "PASS",
+      "rendered_review": "OPEN",
+      "native_review": "OPEN",
+      "target_leaves_by_locale": {
+        "ja": 2,
+        "zh-CN": 2,
+        "zh-TW": 2
+      },
+      "new_coverage_by_locale": {
+        "ja": 2,
+        "zh-CN": 2,
+        "zh-TW": 2
+      },
+      "official_receipt_headers_by_locale": {
+        "ja": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "ja",
+          "source_revision": "cdc2ef42a3712d4ae82bcd456bd83e788daa4c05",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "cc872b14b06eaf43ee0173c957920da3a30b032daf5f3ad2a69b2440330dc90a",
+          "selection_sha256": "793cfa663ba5172af8c460bda68762621a845f293e2cbff6fc70fb699c5fe736",
+          "count": 2,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "227beabd14b0e5fbaef1bc6d8cb87b15adc7e6da319c5c6f29aad716284a48e4"
+        },
+        "zh-CN": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "zh-CN",
+          "source_revision": "cdc2ef42a3712d4ae82bcd456bd83e788daa4c05",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "cc872b14b06eaf43ee0173c957920da3a30b032daf5f3ad2a69b2440330dc90a",
+          "selection_sha256": "fae8ce04cf03aef03abed9ebf18c1faf95db963ab01ebece65f060129dd8bc7e",
+          "count": 2,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "3de1d0c0527d9bd7a6f460aba5de10ed59f21041d93b40d10ae727dbb6ef0d5b"
+        },
+        "zh-TW": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "zh-TW",
+          "source_revision": "cdc2ef42a3712d4ae82bcd456bd83e788daa4c05",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "cc872b14b06eaf43ee0173c957920da3a30b032daf5f3ad2a69b2440330dc90a",
+          "selection_sha256": "f6c115a0e3945cf17b96d758d83c2059592d87876add3cb5c71c9db71cfe1cce",
+          "count": 2,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "c051cc1b8d8ebb8f18ba9b6609b0e4d791e22591900cf0a9d7b131a303028120"
+        }
+      },
+      "receipt_sha256_by_locale": {
+        "ja": "53e3e5a33e4fa9288844d1310c3ed4de5811d0737acac2e4b19c81f892c5eb8b",
+        "zh-CN": "60ecdcfafda4a91c8723d8f648c67bd4e6d24bbc6d9f881e2c57946cf23fb63b",
+        "zh-TW": "7214a135d70d32ed279346e6afac9d91220024af34767a3b32c70db009835731"
+      },
+      "response_file_sha256_by_locale": {
+        "ja": "a94e5881d4efdf3bda648397d7859f57b291b9a48d8f5f27e3794ee67f5a1017",
+        "zh-CN": "df7ba8d86434043b674372d7fbc0950526cc2867011c13624025849791b1c41b",
+        "zh-TW": "5aaa888f4e5cc2e50825dea82f164b39d209979a4fe61bb546fe81ac6b6188c3"
+      },
+      "previous_target_sha256_by_locale": {
+        "ja": {
+          "events:arc_minjun_first_call:/description_memory_if_known/arc_daeun_first_night_seen": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "events:arc_year3_close:/description_memory_if_known/arc_daeun_04b_seen&daeun_romance_started": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        "zh-CN": {
+          "events:arc_minjun_first_call:/description_memory_if_known/arc_daeun_first_night_seen": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "events:arc_year3_close:/description_memory_if_known/arc_daeun_04b_seen&daeun_romance_started": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        "zh-TW": {
+          "events:arc_minjun_first_call:/description_memory_if_known/arc_daeun_first_night_seen": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "events:arc_year3_close:/description_memory_if_known/arc_daeun_04b_seen&daeun_romance_started": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        }
+      },
+      "superseded_acceptance_by_locale": {
+        "ja": {},
+        "zh-CN": {},
+        "zh-TW": {}
+      },
+      "acceptance_by_locale": {
+        "ja": {
+          "events:arc_minjun_first_call:/description_memory_if_known/arc_daeun_first_night_seen": {
+            "source_sha256": "1506b8a3b216bb1a328a1b67612829c2dc374fc636a1be5808efb3b3a8fbb4e2",
+            "target_sha256": "b103c4d44761fe8c99c67a5df0da41fce9adf9fb9a25a9fb062bc8f70d86c087"
+          },
+          "events:arc_year3_close:/description_memory_if_known/arc_daeun_04b_seen&daeun_romance_started": {
+            "source_sha256": "fd1591effe76d5eab22ae8f9b1cabd6307dc2584130aac863a28c5be59e7bce2",
+            "target_sha256": "fa2bd7b176088678b55daba2e7302dfe176eab8eb379634e9f1191a0472ce791"
+          }
+        },
+        "zh-CN": {
+          "events:arc_minjun_first_call:/description_memory_if_known/arc_daeun_first_night_seen": {
+            "source_sha256": "1506b8a3b216bb1a328a1b67612829c2dc374fc636a1be5808efb3b3a8fbb4e2",
+            "target_sha256": "7f65f41f12dd65a66d3f7463e7248ecf8b58da7f721e52d38e7180799ee02d67"
+          },
+          "events:arc_year3_close:/description_memory_if_known/arc_daeun_04b_seen&daeun_romance_started": {
+            "source_sha256": "fd1591effe76d5eab22ae8f9b1cabd6307dc2584130aac863a28c5be59e7bce2",
+            "target_sha256": "9c1b0613935873f525dbed253075874f6941909e860ea4a9bbb46d6be1128b0d"
+          }
+        },
+        "zh-TW": {
+          "events:arc_minjun_first_call:/description_memory_if_known/arc_daeun_first_night_seen": {
+            "source_sha256": "1506b8a3b216bb1a328a1b67612829c2dc374fc636a1be5808efb3b3a8fbb4e2",
+            "target_sha256": "f1a67fed449cb26f1ceda6d384af334cbadb9f4d10f7130173315b62f4457bdd"
+          },
+          "events:arc_year3_close:/description_memory_if_known/arc_daeun_04b_seen&daeun_romance_started": {
+            "source_sha256": "fd1591effe76d5eab22ae8f9b1cabd6307dc2584130aac863a28c5be59e7bce2",
+            "target_sha256": "05c4bd840e24f881dfdcb31f9b8f535bc410f67f8e99a19f27785191edef8d34"
+          }
+        }
+      }
     }
   ],
   "accepted": {
@@ -107391,6 +107517,14 @@
       "events:arc_35_alone:/description_memory_if_known/arc_daeun_first_night_seen": {
         "source_sha256": "584c09247ca26f57dd5f37d10dd37a4b38077b4cb11be5111413f7b3f553cb48",
         "target_sha256": "03343168caee928b1b06da85225c1c6e8030cd484d928dfec532d9d557e688e4"
+      },
+      "events:arc_minjun_first_call:/description_memory_if_known/arc_daeun_first_night_seen": {
+        "source_sha256": "1506b8a3b216bb1a328a1b67612829c2dc374fc636a1be5808efb3b3a8fbb4e2",
+        "target_sha256": "b103c4d44761fe8c99c67a5df0da41fce9adf9fb9a25a9fb062bc8f70d86c087"
+      },
+      "events:arc_year3_close:/description_memory_if_known/arc_daeun_04b_seen&daeun_romance_started": {
+        "source_sha256": "fd1591effe76d5eab22ae8f9b1cabd6307dc2584130aac863a28c5be59e7bce2",
+        "target_sha256": "fa2bd7b176088678b55daba2e7302dfe176eab8eb379634e9f1191a0472ce791"
       }
     },
     "zh-CN": {
@@ -167441,6 +167575,14 @@
       "events:arc_35_alone:/description_memory_if_known/arc_daeun_first_night_seen": {
         "source_sha256": "584c09247ca26f57dd5f37d10dd37a4b38077b4cb11be5111413f7b3f553cb48",
         "target_sha256": "8b1647df38b23b9e27c24def9dfd066485b1c33f179652825498725eb1020980"
+      },
+      "events:arc_minjun_first_call:/description_memory_if_known/arc_daeun_first_night_seen": {
+        "source_sha256": "1506b8a3b216bb1a328a1b67612829c2dc374fc636a1be5808efb3b3a8fbb4e2",
+        "target_sha256": "7f65f41f12dd65a66d3f7463e7248ecf8b58da7f721e52d38e7180799ee02d67"
+      },
+      "events:arc_year3_close:/description_memory_if_known/arc_daeun_04b_seen&daeun_romance_started": {
+        "source_sha256": "fd1591effe76d5eab22ae8f9b1cabd6307dc2584130aac863a28c5be59e7bce2",
+        "target_sha256": "9c1b0613935873f525dbed253075874f6941909e860ea4a9bbb46d6be1128b0d"
       }
     },
     "zh-TW": {
@@ -227491,10 +227633,18 @@
       "events:arc_35_alone:/description_memory_if_known/arc_daeun_first_night_seen": {
         "source_sha256": "584c09247ca26f57dd5f37d10dd37a4b38077b4cb11be5111413f7b3f553cb48",
         "target_sha256": "c375583979aaf2863cccb6a1ce244ea3dfc4816d04535ff2af292c8b828d714a"
+      },
+      "events:arc_minjun_first_call:/description_memory_if_known/arc_daeun_first_night_seen": {
+        "source_sha256": "1506b8a3b216bb1a328a1b67612829c2dc374fc636a1be5808efb3b3a8fbb4e2",
+        "target_sha256": "f1a67fed449cb26f1ceda6d384af334cbadb9f4d10f7130173315b62f4457bdd"
+      },
+      "events:arc_year3_close:/description_memory_if_known/arc_daeun_04b_seen&daeun_romance_started": {
+        "source_sha256": "fd1591effe76d5eab22ae8f9b1cabd6307dc2584130aac863a28c5be59e7bce2",
+        "target_sha256": "05c4bd840e24f881dfdcb31f9b8f535bc410f67f8e99a19f27785191edef8d34"
       }
     }
   },
-  "accepted_sha256": "65f2de3eb907183f3ed92102b8067454847505e0256ff2e893e3901869b629b6",
+  "accepted_sha256": "4f0070238e8b4a4c65a0934c874e7cb76c8b3142bb770231fc019aac87103e6c",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {
