@@ -11,6 +11,7 @@ novel cannot silently collapse back into disconnected cards.
 from __future__ import annotations
 
 import argparse
+import ast
 import copy
 import json
 import re
@@ -19,6 +20,7 @@ import sys
 from collections import Counter
 from dataclasses import asdict, dataclass
 from pathlib import Path
+from textwrap import dedent
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from human_gates import print_pending  # noqa: E402
@@ -249,6 +251,110 @@ def dialogue_count(value: Any) -> int:
         + len(re.findall(r"“[^”\n]+”", text))
         + len(re.findall(r"「[^」\n]+」", text))
     )
+
+
+def promise_receipt_links(events: dict[str, dict[str, Any]]) -> set[tuple[str, str]]:
+    """Match W153's two forgone appointments to W157's two repair actions.
+
+    This is not a same-scene follow-up. The weekly router is independently
+    checked by validate_distributed_relationship_bill before using these edges.
+    """
+    from chapter4_causal_route_audit import GROUPS
+
+    promises = ("father", "person", "deal")
+    by_pair = {}
+    for event_id, pair in (
+        ("arc_36_unexpected_hand", ("father", "person")),
+        ("arc_36_unexpected_hand_father_deal", ("father", "deal")),
+        ("arc_36_unexpected_hand_person_deal", ("person", "deal")),
+    ):
+        choices = events.get(event_id, {}).get("choices", [])
+        repaired = []
+        for choice in choices:
+            flags = set(choice.get("flags", []))
+            targets = {f.removeprefix("arc_y4_missed_cost_repaired_") for f in flags
+                       if f.startswith("arc_y4_missed_cost_repaired_")}
+            if len(targets) != 1 or not {
+                "arc_36_unexpected_hand_seen", "arc_y4_missed_cost_seen",
+            }.issubset(flags):
+                raise ValueError(f"W157 repair receipt missing or ambiguous: {event_id}")
+            repaired.extend(targets)
+        if sorted(repaired) != sorted(pair):
+            raise ValueError(f"W157 offers the wrong repairs: {event_id}")
+        by_pair[frozenset(pair)] = event_id
+
+    links = set()
+    for event_id in GROUPS["m39"]:
+        choices = events.get(event_id, {}).get("choices", [])
+        if len(choices) != len(promises):
+            raise ValueError(f"W153 missing promise decision: {event_id}")
+        for protected, choice in zip(promises, choices):
+            flags = set(choice.get("flags", []))
+            missed = frozenset(f.removeprefix("arc_y4_three_promises_missed_") for f in flags
+                               if f.startswith("arc_y4_three_promises_missed_"))
+            kept = {f.removeprefix("arc_y4_three_promises_protected_") for f in flags
+                    if f.startswith("arc_y4_three_promises_protected_")}
+            if (kept != {protected} or missed != set(promises) - kept
+                    or "arc_y4_three_promises_seen" not in flags or missed not in by_pair
+                    or "arc_36_unexpected_hand_seen" in flags):
+                raise ValueError(f"W153 inconsistent kept/missed receipts: {event_id}/{protected}")
+            links.add((event_id, by_pair[missed]))
+    return links
+
+
+def verify_promise_router_parity(runtime: str, model: str) -> None:
+    """Compare the actual two week branches, including nesting and return order.
+
+    Only these Python-shaped GDScript branches are normalized; never execute
+    source or infer other weeks from this comparison.
+    """
+    from chapter4_causal_route_audit import source_function_block
+
+    caller = source_function_block(runtime, "_next_arc_id(")
+    if not re.search(
+        r'(?m)^\tvar chapter_four_causal_id := _chapter_four_causal_arc_id\(\s*'
+        r't, f, father_is_passed\)\s*\n\tif not chapter_four_causal_id\.is_empty\(\):'
+        r'\s*\n\t\treturn chapter_four_causal_id\s*$', caller,
+    ):
+        raise ValueError("W153/W157 product scheduler does not return the selected event")
+
+    gd = source_function_block(runtime, "_chapter_four_causal_arc_id")
+    gd = gd.partition("-> String:")[2].partition("\n\tif t == 161")[0]
+    gd = re.sub(r"\bvar (\w+) :=", r"\1 =", gd)
+    gd = gd.replace(", false)", ")").replace("father_is_passed", "father_death_is_monotonic(S)")
+    gd = gd.replace("_chapter_four_relationship_event_id(", "chapter_four_relationship_event(S,")
+    gd = gd.replace("int(missed_father) + int(missed_person) + int(missed_deal)",
+                    "sum((missed_father, missed_person, missed_deal))")
+    try:
+        runtime_branches = ast.parse(dedent(gd.expandtabs(4))).body
+        definitions = {fn.name: fn for fn in ast.parse(model).body if isinstance(fn, ast.FunctionDef)}
+        router = definitions["chapter_four_causal_event"]
+        scheduler = {ast.dump(n) for n in ast.walk(definitions["run"]) if isinstance(n, ast.If)}
+        for clause in (
+            "if not chosen:\n chosen = chapter_four_causal_event(S)\n protected_chapter_four_action = bool(chosen)",
+            "if protected_chapter_four_action and root_id == chosen:\n apply_immediate_choice_state(S, root_id, choice_indices)",
+        ):
+            if ast.dump(ast.parse(clause).body[0]) not in scheduler:
+                raise ValueError("W153/W157 model scheduler lost its event or choice receipt")
+        # The model obtains t/f from S before the first conditional. No other
+        # executable preamble may intercept the two product branches.
+        prefix = router.body[int(ast.get_docstring(router) is not None):]
+        state_reads = ast.parse("t = S.t\nf = S.flags").body
+        if [ast.dump(n) for n in prefix[:2]] != [ast.dump(n) for n in state_reads]:
+            raise ValueError("W153/W157 model entry changed")
+    except (SyntaxError, KeyError) as exc:
+        raise ValueError("W153/W157 receipt router cannot be verified") from exc
+    if (len(runtime_branches) != 2 or not all(isinstance(n, ast.If) for n in runtime_branches)
+            or [ast.dump(n) for n in runtime_branches] != [ast.dump(n) for n in prefix[2:4]]):
+        raise ValueError("W153/W157 runtime and simulated receipt branches differ")
+    # Agreement between two selectors is not evidence that they read the
+    # right bits. Both representative runs choose the same pair.
+    bindings = [ast.dump(node) for node in runtime_branches[1].body if isinstance(node, ast.Assign)]
+    expected = [ast.dump(ast.parse(
+        f'missed_{who} = bool(f.get("arc_y4_three_promises_missed_{who}"))'
+    ).body[0]) for who in ("father", "person", "deal")]
+    if sorted(bindings) != sorted(expected):
+        raise ValueError("W157 miss flags are not bound to their own appointments")
 
 
 def prose_char_count(value: Any) -> int:
@@ -638,6 +744,58 @@ def next(): pass
         raise AssertionError("receipt proof weakened unrelated micro-scene detection")
 
 
+def promise_link_self_test() -> int:
+    """Mutate real choice receipts and router wiring in memory, never on disk."""
+    events = load_events()
+    runtime = (ROOT / "scenes" / "MainGame.gd").read_text(encoding="utf-8")
+    model = (ROOT / "tools" / "arc_flow_sim.py").read_text(encoding="utf-8")
+    links = promise_receipt_links(events)
+    if len(links) != 6:
+        raise AssertionError("expected two W153 sources with three distinct consequences each")
+    verify_promise_router_parity(runtime, model)
+
+    def must_reject(check, *args):
+        try:
+            check(*args)
+        except ValueError:
+            return
+        raise AssertionError(f"{check.__name__} accepted a broken promise link")
+
+    cases = 0
+    for root, flag in (
+        ("arc_y4_three_promises", "arc_y4_three_promises_missed_person"),
+        ("arc_y4_three_promises_deal_only", "arc_y4_three_promises_protected_father"),
+        ("arc_36_unexpected_hand_person_deal", "arc_36_unexpected_hand_seen"),
+        ("arc_36_unexpected_hand_father_deal", "arc_y4_missed_cost_repaired_father"),
+        ("arc_36_unexpected_hand", "arc_y4_missed_cost_seen"),
+    ):
+        event = copy.deepcopy(events[root])
+        event["choices"][0]["flags"].remove(flag)
+        must_reject(promise_receipt_links, {**events, root: event})
+        cases += 1
+    for source, old, new in (
+        ("product", "return chapter_four_causal_id", 'return ""'),
+        ("product", 'var missed_person := bool(', 'var missed_deal := bool('),
+        ("model", 'return "arc_36_unexpected_hand_father_deal"', 'return "arc_36_unexpected_hand"'),
+        ("model", 'if t == 157 and f.get(', 'if t == 158 and f.get('),
+        ("model", 'if protected_chapter_four_action and root_id == chosen:',
+         'if False and root_id == chosen:'),
+    ):
+        original = runtime if source == "product" else model
+        if original.count(old) != 1:
+            raise AssertionError(f"ambiguous promise mutation anchor: {old}")
+        altered = original.replace(old, new)
+        must_reject(verify_promise_router_parity,
+                    altered if source == "product" else runtime,
+                    altered if source == "model" else model)
+        cases += 1
+    def swap_receipts(source):
+        left, right = ('"arc_y4_three_promises_missed_person"', '"arc_y4_three_promises_missed_deal"')
+        return source.replace(left, '"TEMP"').replace(right, left).replace('"TEMP"', right)
+    must_reject(verify_promise_router_parity, swap_receipts(runtime), swap_receipts(model))
+    return cases + 1
+
+
 def build_report() -> dict[str, Any]:
     events = load_events()
     memo: dict[str, SceneMetric] = {}
@@ -679,10 +837,18 @@ def build_report() -> dict[str, Any]:
             "missing Chapter 5 general selector roots: "
             f"{sorted(missing_general_selectors)}")
     chain_members.update(CHAPTER5_GENERAL_SELECTOR_ROOTS)
-    body_chain = chapter4_body_chain_members(
-        events, (ROOT / "scenes" / "MainGame.gd").read_text(encoding="utf-8"),
-        (ROOT / "tools" / "arc_flow_sim.py").read_text(encoding="utf-8"))
+    runtime = (ROOT / "scenes" / "MainGame.gd").read_text(encoding="utf-8")
+    model = (ROOT / "tools" / "arc_flow_sim.py").read_text(encoding="utf-8")
+    body_chain = chapter4_body_chain_members(events, runtime, model)
     chain_members.update(body_chain)
+    from peak_scene_chain_audit import (
+        EVENTS_EN, load_events as load_overlays, validate_distributed_relationship_bill,
+    )
+    validate_distributed_relationship_bill(events, load_overlays(EVENTS_EN))
+    verify_promise_router_parity(runtime, model)
+    promise_links = promise_receipt_links(events)
+    promise_members = {event_id for edge in promise_links for event_id in edge}
+    chain_members.update(promise_members)
     temporal_sources = {
         event_id for event_id, event in events.items() if deferred_followups(event)
     }
@@ -726,6 +892,8 @@ def build_report() -> dict[str, Any]:
     paths = run_arc_paths()
     path_reports: list[dict[str, Any]] = []
     for path_name, firelog in paths.items():
+        if (firelog.get(153), firelog.get(157)) not in promise_links:
+            raise ValueError(f"{path_name}: representative weeks 153/157 lost the promise link")
         chapter_rows: list[dict[str, Any]] = []
         path_micro: list[dict[str, Any]] = []
         path_substantial_single: list[dict[str, Any]] = []
@@ -876,6 +1044,7 @@ def build_report() -> dict[str, Any]:
             "temporal_edges": temporal_edge_count,
             "chain_members": len(chain_members),
             "runtime_body_receipt_members": len(body_chain),
+            "runtime_promise_receipt_edges": len(promise_links),
             "temporal_members": len(temporal_members),
             "peak_members": len(peaks),
             "standalone": len(standalone),
@@ -940,13 +1109,15 @@ def main() -> int:
     if args.self_test:
         try:
             run_self_test()
+            promise_mutations = promise_link_self_test()
         except (AssertionError, ValueError) as exc:
             print(f"NARRATIVE_CONTINUITY_SELF_TEST_FAIL {exc}", file=sys.stderr)
             return 1
         print(
             "NARRATIVE_CONTINUITY_SELF_TEST_OK "
-            "cases=20 boundary=420/421 mixed=420-421 "
-            "runtime_receipt=positive+13_mutations unrelated_micro=preserved"
+            f"cases={20 + promise_mutations + 1} boundary=420/421 mixed=420-421 "
+            "runtime_receipt=positive+13_mutations unrelated_micro=preserved "
+            f"promise_links=6 promise_mutations={promise_mutations}"
         )
         return 0
     try:
