@@ -700,7 +700,7 @@
   {
     "id": "arc_y4_father_call_missed_on_ktx",
     "title": "The Number He Did Not Dial",
-    "description": "The Seoul-bound KTX emerged from its first tunnel after leaving Changwon Jungang Station. {name} kept Father's contact open and moved his hand away from the call button. No new outgoing call appeared. No missed call had come in from Father either.\n\nThe train app showed the Changwon departure and expected Seoul arrival. His notes held half a sentence to Father. None could turn the call he had not made into a conversation.\n\n{name} chose to leave one exact sentence about what he had and had not done, so he could not improve the story later.",
+    "description": "The Seoul-bound KTX came out of a tunnel beyond Changwon Jungang Station. {name} still had his phone in his hand. He checked his call log. No call out just now. No missed call from Dad, either.\n\nDaylight washed his reflection off the glass. I can call when I get to Seoul. He mouthed the words.\n\nHis thumb found Dad’s name again. He opened his hand without tapping it.",
     "choices": [
       {
         "text": "Save Father's contact screen and the Seoul-bound train number at the same time",
@@ -713,6 +713,10 @@
       {
         "text": "Finish the line to Father, but do not send it",
         "result_text": "{name} completed the line: \"Dad, I'm on a train from Changwon to Seoul. I opened your number and did not call.\" He added the time, then kept the send window closed.\n\nThe sentence was complete but did not reach Father. The original remained, preventing him from later claiming that he had sent it."
+      },
+      {
+        "text": "Look out the window",
+        "result_text": "He rested the phone on his knee. Low rooftops slipped past the window one after another.\n\n“Dad,” {name} said, so softly the wheels all but drowned him out."
       }
     ]
   },
@@ -789,7 +793,7 @@
   {
     "id": "arc_y4_father_final_contact_missed",
     "title": "The Time He Postponed Contact",
-    "description": "The phone held the time the ward first contacted {name} and the separate time he replied, \"I can't today.\" There was no outgoing call to Father and no missed call from him. {name} had neither left for Changwon nor asked the ward for a connection.\n\nThe ward's next message said, \"The patient is not available for calls at present.\" Nothing beyond that sentence had been confirmed. In the notes app, a line beginning \"Dad\" stopped halfway through a word.\n\n{name} possessed the ward's contact time, the time he postponed it, and one sentence never sent. He would copy one into his notebook so a better excuse could not replace it later.",
+    "description": "Below the time of the ward’s first message sat the reply {name} had sent: “I can’t come to Changwon or call today.” His reply had its own time beside it.\n\nUnderneath was a message from the ward. “The patient can’t take calls at the moment.” He had no missed call from Dad. {name} hadn’t called him, either.\n\n“Today.” He read the word he’d typed out loud. Alone in the room, he startled himself with the sound of it.",
     "choices": [
       {
         "text": "Copy only the dates and times of the ward contact and his reply",
@@ -802,6 +806,10 @@
       {
         "text": "Finish the unsent sentence, but do not send it",
         "result_text": "{name} finished the line: \"Dad, I received the contact today and still chose to postpone it myself.\" He added the time and moved his hand away from send.\n\nThe sentence was complete but did not reach Father. What {name} had meant to say remained. The place for a response from the person who might hear it was blank for now."
+      },
+      {
+        "text": "Put the phone down",
+        "result_text": "His hands were empty now, but he sat just as he had before. Beside him the screen went dark.\n\n{name} touched the screen to wake it. He wanted to know if Dad was asleep. The short message from the ward didn’t say."
       }
     ]
   },

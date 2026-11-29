@@ -125,6 +125,10 @@ const W185_FATHER_CRISIS := "arc_y4_father_crisis_contact"
 const W185_DEPARTURE_CUT := preload("res://assets/w185_father_departure_cut.tres")
 const W188_PLATFORM := "arc_father_passing_platform"
 const W188_DEAL_ROOM := "arc_father_passing_deal_room"
+const MISSED_CONTACT_AFTERMATHS := [
+	"arc_y4_father_call_missed_on_ktx", "arc_y4_father_final_contact_missed",
+]
+const MISSED_CONTACT_CONTINUE := 3  # 0–2 belong to historical results and frozen replays.
 const W188_NIGHT_KTX := "ktx_changwon_winter_night_w188"
 const W190_BELONGINGS_IDS := ["arc_y4_year_close_daeun", "arc_y4_year_close_unattached"]
 const W190_BELONGINGS_PAPER := preload("res://assets/w190_belongings_paper.tres")
@@ -4254,6 +4258,8 @@ func _direct_continue_choice_index() -> int:
 		return -1
 	var choices: Array = _current.get("choices", [])
 	var event_id := str(_current.get("id", ""))
+	if event_id in MISSED_CONTACT_AFTERMATHS:
+		return MISSED_CONTACT_CONTINUE if _missed_contact_has_direct_surface(_current) else -1
 	if event_id == W188_PLATFORM or event_id == W188_DEAL_ROOM:
 		# New play continues the root decision at its real authored index.
 		# Frozen galleries keep their historical visible 0/1 snapshot instead.
@@ -4263,6 +4269,22 @@ func _direct_continue_choice_index() -> int:
 			choices[0] as Dictionary, 0):
 		return -1
 	return 0
+
+func _missed_contact_can_continue(event: Dictionary) -> bool:
+	if str(event.get("id", "")) not in MISSED_CONTACT_AFTERMATHS:
+		return false
+	var choices: Array = event.get("choices", [])
+	if choices.size() != MISSED_CONTACT_CONTINUE + 1 or not choices[MISSED_CONTACT_CONTINUE] is Dictionary:
+		return false
+	var choice: Dictionary = choices[MISSED_CONTACT_CONTINUE]
+	var keys := choice.keys()
+	keys.sort()
+	return keys == ["choice_kind", "result_text", "text"] and choice.get("choice_kind") == "expression" \
+			and choice.get("text") is String and not str(choice.text).strip_edges().is_empty() \
+			and choice.get("result_text") is String and not str(choice.result_text).strip_edges().is_empty()
+
+func _missed_contact_has_direct_surface(event: Dictionary) -> bool:
+	return _missed_contact_can_continue(event) and _visible_choice_indices(event) == [MISSED_CONTACT_CONTINUE]
 
 func _w188_direct_choice_is_valid(event: Dictionary = {}) -> bool:
 	var source := _current if event.is_empty() else event
@@ -4632,6 +4654,9 @@ func _live_gallery_visible_choice_indices(event: Dictionary) -> Array[int]:
 	var choices: Array = event.get("choices", [])
 	var event_id := str(event.get("id", ""))
 	for choice_index in range(choices.size()):
+		if event_id in MISSED_CONTACT_AFTERMATHS \
+				and (choice_index != MISSED_CONTACT_CONTINUE or not _missed_contact_can_continue(event)):
+			continue
 		if (event_id == W188_PLATFORM or event_id == W188_DEAL_ROOM) \
 				and (choice_index != 2 or not _w188_direct_choice_is_valid(event)):
 			continue
@@ -9220,7 +9245,8 @@ func _show_choices():
 	_reset_advance_hold()
 	_stop_story_choice_countdown()
 	_clear_result_record_card()
-	if _w188_direct_choice_is_valid() and _visible_choice_indices(_current) == [2]:
+	if (_w188_direct_choice_is_valid() and _visible_choice_indices(_current) == [2]) \
+			or _missed_contact_has_direct_surface(_current):
 		# A legacy save can stop at the old two-button rail. Restore a hint,
 		# not a second decision or an automatically committed continuation.
 		if _showing_choices:
@@ -9391,6 +9417,9 @@ func _choice_visible(ch: Dictionary, choice_index: int = -1) -> bool:
 		return _gallery_choice_was_visible(
 			str(_current.get("id", "")), choice_index)
 	var event_id := str(_current.get("id", ""))
+	if event_id in MISSED_CONTACT_AFTERMATHS \
+			and (choice_index != MISSED_CONTACT_CONTINUE or not _missed_contact_can_continue(_current)):
+		return false
 	if (event_id == W188_PLATFORM or event_id == W188_DEAL_ROOM) \
 			and (choice_index != 2 or not _w188_direct_choice_is_valid()):
 		# Legacy choices remain data for old results/receipts, never a new

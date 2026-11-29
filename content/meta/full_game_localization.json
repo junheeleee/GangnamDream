@@ -51582,6 +51582,280 @@
           }
         }
       }
+    },
+    {
+      "order": "ORDER-833-MISSED-CONTACT-20261129",
+      "group": "events",
+      "kind": "source_bound_correction_and_continuation",
+      "roots": [
+        "arc_y4_father_call_missed_on_ktx",
+        "arc_y4_father_final_contact_missed"
+      ],
+      "source_leaves": 6,
+      "source_review": "Direct from Korean: W174 does not place a call; W185 replies only to the ward. Live continuation is expression index 3. Frozen choices 0–2 remain unchanged.",
+      "machine_validation": "PASS",
+      "rendered_review": "OPEN",
+      "native_review": "OPEN",
+      "target_leaves_by_locale": {
+        "ja": 6,
+        "zh-CN": 6,
+        "zh-TW": 6
+      },
+      "new_coverage_by_locale": {
+        "ja": 4,
+        "zh-CN": 4,
+        "zh-TW": 4
+      },
+      "official_receipt_headers_by_locale": {
+        "ja": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "ja",
+          "source_revision": "c99e7f7dd0c592cf6ac77cc5f0433225e6f63bb1",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "6c6110eadc5e89f05f4ee00879081aebe4bd09353d479cdae38c4265399b27be",
+          "selection_sha256": "c7101b597a24eed099d3cfcc4e6ba0893336cb860773f2972f0584bf686ebf8b",
+          "count": 6,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "e2587461d85108dab2863781fa7f637b8a36d475a661dd890210c93df11716df"
+        },
+        "zh-CN": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "zh-CN",
+          "source_revision": "c99e7f7dd0c592cf6ac77cc5f0433225e6f63bb1",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "6c6110eadc5e89f05f4ee00879081aebe4bd09353d479cdae38c4265399b27be",
+          "selection_sha256": "2b075253732501bd561e8f0555546e44b12921c00ed97cc431fd1ad675c744bc",
+          "count": 6,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "549a8e43d20fcf633713e19f41a3bbb1bb8586de9fc19e1e70144579174bf184"
+        },
+        "zh-TW": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "zh-TW",
+          "source_revision": "c99e7f7dd0c592cf6ac77cc5f0433225e6f63bb1",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "6c6110eadc5e89f05f4ee00879081aebe4bd09353d479cdae38c4265399b27be",
+          "selection_sha256": "413f02366d0511d2610c04abccce4a6ddfa46a3c1eff2d1fe84d96db6c386e32",
+          "count": 6,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "3df0a4756139b4d9e2342d4b45a5ed717f7554781546ef67ba8fe4a2a94aa70d"
+        }
+      },
+      "receipt_sha256_by_locale": {
+        "ja": "6479816721e53a4abe402853bd07ea4ca3c16bbde1295d03f5362db012284da9",
+        "zh-CN": "687699e32ceaaaba9924061186378c4b5a55da3f08c323d8cbbb987eeed89249",
+        "zh-TW": "65f9b78f47020f19c920c7579be97b2eb1d82fe771d834507e79bce209090eab"
+      },
+      "response_file_sha256_by_locale": {
+        "ja": "b26ca22447e0978838f923a4f57b9b5c3fb84d6b64d4b24ef375c0d4dbed7299",
+        "zh-CN": "4f63523ad459af52e928f1360062fdde65352560f008b00a7b5d59fd50c70a59",
+        "zh-TW": "68ad9792b26a826bb4f1854bb088e12f9da4dd77abdab1f6399a7ce29e914d0f"
+      },
+      "previous_target_sha256_by_locale": {
+        "ja": {
+          "events:arc_y4_father_call_missed_on_ktx:/choices/3/result_text": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "events:arc_y4_father_call_missed_on_ktx:/choices/3/text": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "events:arc_y4_father_call_missed_on_ktx:/description": "41c4ab16e349ca4c7fbdb3ad2cfb1aed91acd33480f4262f9fbd50e14c8072ee",
+          "events:arc_y4_father_final_contact_missed:/choices/3/result_text": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "events:arc_y4_father_final_contact_missed:/choices/3/text": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "events:arc_y4_father_final_contact_missed:/description": "35a59bdd520335b333244cbc030e82d6e6c73ce04c6977bd6014dff4f29cbfac"
+        },
+        "zh-CN": {
+          "events:arc_y4_father_call_missed_on_ktx:/choices/3/result_text": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "events:arc_y4_father_call_missed_on_ktx:/choices/3/text": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "events:arc_y4_father_call_missed_on_ktx:/description": "c70f0b86e4ed98a69b79309b687afe6d0ace258c9fbff12aa83cf2b4e865db0c",
+          "events:arc_y4_father_final_contact_missed:/choices/3/result_text": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "events:arc_y4_father_final_contact_missed:/choices/3/text": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "events:arc_y4_father_final_contact_missed:/description": "ec151d4fcf3f6fc79bc4601bac547ae25a4530cc2d48758f678d59e85a830343"
+        },
+        "zh-TW": {
+          "events:arc_y4_father_call_missed_on_ktx:/choices/3/result_text": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "events:arc_y4_father_call_missed_on_ktx:/choices/3/text": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "events:arc_y4_father_call_missed_on_ktx:/description": "e18d1ee9d068aa5f02f0f031df1fbee2eaa6f71fea04aa5fa554caa94b1c03ee",
+          "events:arc_y4_father_final_contact_missed:/choices/3/result_text": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "events:arc_y4_father_final_contact_missed:/choices/3/text": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "events:arc_y4_father_final_contact_missed:/description": "183d81d8eb360d4180f1a77144aa2beddc75f4e0578fd36cba92703425b80664"
+        }
+      },
+      "superseded_acceptance_by_locale": {
+        "ja": {
+          "events:arc_y4_father_call_missed_on_ktx:/description": {
+            "source_sha256": "df2a6cf3b6bfc48deda2213d0b0b47a783ee805de9c2fe609076001ffa55ca62",
+            "target_sha256": "41c4ab16e349ca4c7fbdb3ad2cfb1aed91acd33480f4262f9fbd50e14c8072ee"
+          },
+          "events:arc_y4_father_final_contact_missed:/description": {
+            "source_sha256": "9031c47715c3c61b5d0cf7f378b05a8cfdbba4fda38ad6a64ca2cac349813026",
+            "target_sha256": "35a59bdd520335b333244cbc030e82d6e6c73ce04c6977bd6014dff4f29cbfac"
+          }
+        },
+        "zh-CN": {
+          "events:arc_y4_father_call_missed_on_ktx:/description": {
+            "source_sha256": "df2a6cf3b6bfc48deda2213d0b0b47a783ee805de9c2fe609076001ffa55ca62",
+            "target_sha256": "c70f0b86e4ed98a69b79309b687afe6d0ace258c9fbff12aa83cf2b4e865db0c"
+          },
+          "events:arc_y4_father_final_contact_missed:/description": {
+            "source_sha256": "9031c47715c3c61b5d0cf7f378b05a8cfdbba4fda38ad6a64ca2cac349813026",
+            "target_sha256": "ec151d4fcf3f6fc79bc4601bac547ae25a4530cc2d48758f678d59e85a830343"
+          }
+        },
+        "zh-TW": {
+          "events:arc_y4_father_call_missed_on_ktx:/description": {
+            "source_sha256": "df2a6cf3b6bfc48deda2213d0b0b47a783ee805de9c2fe609076001ffa55ca62",
+            "target_sha256": "e18d1ee9d068aa5f02f0f031df1fbee2eaa6f71fea04aa5fa554caa94b1c03ee"
+          },
+          "events:arc_y4_father_final_contact_missed:/description": {
+            "source_sha256": "9031c47715c3c61b5d0cf7f378b05a8cfdbba4fda38ad6a64ca2cac349813026",
+            "target_sha256": "183d81d8eb360d4180f1a77144aa2beddc75f4e0578fd36cba92703425b80664"
+          }
+        }
+      },
+      "acceptance_by_locale": {
+        "ja": {
+          "events:arc_y4_father_call_missed_on_ktx:/choices/3/result_text": {
+            "source_sha256": "7fb43c3bfaa56354a70cc3f8e5dc653c8e8c7b65dc05a7ea9a30833c43f35717",
+            "target_sha256": "1d11a9afde087384ca4473c23e5c12c0b0cc4bca45f1fa14cba80063d6ac0592"
+          },
+          "events:arc_y4_father_call_missed_on_ktx:/choices/3/text": {
+            "source_sha256": "b09f8acfdc3a569aab219f8cadcb774fba9226f6b3a244560e1fdbf576bb94ad",
+            "target_sha256": "0da6c9e3a2d39fc08acb3c8524054073af5e06197dd796e001ac957f809b69e0"
+          },
+          "events:arc_y4_father_call_missed_on_ktx:/description": {
+            "source_sha256": "c129fa84badf87f4eae3315e6cd9f3964f1bcf3c219e70ea62d63318fa7fcf28",
+            "target_sha256": "d7123d24ca3663fa3032172a19a62ff49955c161857221b33b8e785103f6c32f"
+          },
+          "events:arc_y4_father_final_contact_missed:/choices/3/result_text": {
+            "source_sha256": "132d453ad35f6e4693b48ab6c724fd35794c2ff71940ff07e04707fcbbe11465",
+            "target_sha256": "500866f052e1709a1af95eaf405914c7aef51af696504fe1264534da535f73ad"
+          },
+          "events:arc_y4_father_final_contact_missed:/choices/3/text": {
+            "source_sha256": "7d767edaf33f920c0e8a404fd7139cf117c040d6bc512615a0df39571e4bdec3",
+            "target_sha256": "7c9c881945efb7db7309fffec70d19e1fe79b9825352068c55ea46f114ac487a"
+          },
+          "events:arc_y4_father_final_contact_missed:/description": {
+            "source_sha256": "a4f69f6dd86af24239389b750715a2e6ba01a7e9e3343e7d59527c81f7a19134",
+            "target_sha256": "ab9042502323ea22062812136883e09b69ef24c22f17534b9a28f55a35ff8335"
+          }
+        },
+        "zh-CN": {
+          "events:arc_y4_father_call_missed_on_ktx:/choices/3/result_text": {
+            "source_sha256": "7fb43c3bfaa56354a70cc3f8e5dc653c8e8c7b65dc05a7ea9a30833c43f35717",
+            "target_sha256": "bec1580d05b81a3e40d12d831386fc7f314ae008dd8e4f96dbbc5674c904e606"
+          },
+          "events:arc_y4_father_call_missed_on_ktx:/choices/3/text": {
+            "source_sha256": "b09f8acfdc3a569aab219f8cadcb774fba9226f6b3a244560e1fdbf576bb94ad",
+            "target_sha256": "662ee46b5046decf615dbaff69b2f99d1910565f848360daa8478c3ffa0239af"
+          },
+          "events:arc_y4_father_call_missed_on_ktx:/description": {
+            "source_sha256": "c129fa84badf87f4eae3315e6cd9f3964f1bcf3c219e70ea62d63318fa7fcf28",
+            "target_sha256": "d13652866459e87583730d62015eab19481cbe8d3484ea63bf7f841b300f8805"
+          },
+          "events:arc_y4_father_final_contact_missed:/choices/3/result_text": {
+            "source_sha256": "132d453ad35f6e4693b48ab6c724fd35794c2ff71940ff07e04707fcbbe11465",
+            "target_sha256": "34b07239403059125ab8dc737b4c02e8e88d0c960018f9dfb7b5b72036792648"
+          },
+          "events:arc_y4_father_final_contact_missed:/choices/3/text": {
+            "source_sha256": "7d767edaf33f920c0e8a404fd7139cf117c040d6bc512615a0df39571e4bdec3",
+            "target_sha256": "26b88ea7d3d9c376d2e58456f9a8f83bc1dfe2324c7af81821ed1503d551ddfa"
+          },
+          "events:arc_y4_father_final_contact_missed:/description": {
+            "source_sha256": "a4f69f6dd86af24239389b750715a2e6ba01a7e9e3343e7d59527c81f7a19134",
+            "target_sha256": "58c289cfb73873f8fbee12bdab2c1053cc9700f7746d58ed97f990a60f48f253"
+          }
+        },
+        "zh-TW": {
+          "events:arc_y4_father_call_missed_on_ktx:/choices/3/result_text": {
+            "source_sha256": "7fb43c3bfaa56354a70cc3f8e5dc653c8e8c7b65dc05a7ea9a30833c43f35717",
+            "target_sha256": "b092921a19ecd0ce5212ca03c110bb9d518a14eaaf018351ce5a4b3cc134cf0a"
+          },
+          "events:arc_y4_father_call_missed_on_ktx:/choices/3/text": {
+            "source_sha256": "b09f8acfdc3a569aab219f8cadcb774fba9226f6b3a244560e1fdbf576bb94ad",
+            "target_sha256": "1f1bf3a41a3aae307f31be3d9f2ab28369008843dda7740f2f943917eb169f89"
+          },
+          "events:arc_y4_father_call_missed_on_ktx:/description": {
+            "source_sha256": "c129fa84badf87f4eae3315e6cd9f3964f1bcf3c219e70ea62d63318fa7fcf28",
+            "target_sha256": "7c4fe563c95471071fe49fa32d42f4a61d8b8dddf1729c962f82fcd4c6b5c136"
+          },
+          "events:arc_y4_father_final_contact_missed:/choices/3/result_text": {
+            "source_sha256": "132d453ad35f6e4693b48ab6c724fd35794c2ff71940ff07e04707fcbbe11465",
+            "target_sha256": "078656116aa0e781468879ae6c9a60c5391c71bf5132d0b232f781cf13858dbe"
+          },
+          "events:arc_y4_father_final_contact_missed:/choices/3/text": {
+            "source_sha256": "7d767edaf33f920c0e8a404fd7139cf117c040d6bc512615a0df39571e4bdec3",
+            "target_sha256": "2c6defe712541c022d42ce1e937139d7c1013edf25f13a42a65d3cea4f2ac490"
+          },
+          "events:arc_y4_father_final_contact_missed:/description": {
+            "source_sha256": "a4f69f6dd86af24239389b750715a2e6ba01a7e9e3343e7d59527c81f7a19134",
+            "target_sha256": "ccb96200e03b7761f300631a65b6dd6cde9c8d4ed6f5fd703f47f33ba9f97de0"
+          }
+        }
+      }
+    },
+    {
+      "order": "ORDER-833-MISSED-CONTACT-CN-REVIEW-20261129",
+      "group": "events",
+      "kind": "source_bound_correction",
+      "roots": [
+        "arc_y4_father_final_contact_missed"
+      ],
+      "source_leaves": 1,
+      "source_review": "Limit the absence of an outgoing call to this contact with the ward; a prior conversation is possible.",
+      "machine_validation": "PASS",
+      "rendered_review": "OPEN",
+      "native_review": "OPEN",
+      "target_leaves_by_locale": {
+        "zh-CN": 1
+      },
+      "new_coverage_by_locale": {
+        "zh-CN": 0
+      },
+      "official_receipt_headers_by_locale": {
+        "zh-CN": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "zh-CN",
+          "source_revision": "c99e7f7dd0c592cf6ac77cc5f0433225e6f63bb1",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "6c6110eadc5e89f05f4ee00879081aebe4bd09353d479cdae38c4265399b27be",
+          "selection_sha256": "adaef18f344a23db44625ce6d4b2184d25c6eccb1644082f9cfa8d801c3fce1c",
+          "count": 1,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "3fb46a946a1a7406ad9c0b33ec216ef250dec73c62d16e9332da74d77cebdc75"
+        }
+      },
+      "receipt_sha256_by_locale": {
+        "zh-CN": "0f2a0dcad3e5ac6dbe422155d43e7d84e84631c3dd31b0a0d6cc835af51f737d"
+      },
+      "response_file_sha256_by_locale": {
+        "zh-CN": "b195bcc67830f3fcbe85658bde573b9fcf2e73922f5c59a8eae372b3eb9cb591"
+      },
+      "previous_target_sha256_by_locale": {
+        "zh-CN": {
+          "events:arc_y4_father_final_contact_missed:/description": "58c289cfb73873f8fbee12bdab2c1053cc9700f7746d58ed97f990a60f48f253"
+        }
+      },
+      "superseded_acceptance_by_locale": {
+        "zh-CN": {
+          "events:arc_y4_father_final_contact_missed:/description": {
+            "source_sha256": "a4f69f6dd86af24239389b750715a2e6ba01a7e9e3343e7d59527c81f7a19134",
+            "target_sha256": "58c289cfb73873f8fbee12bdab2c1053cc9700f7746d58ed97f990a60f48f253"
+          }
+        }
+      },
+      "acceptance_by_locale": {
+        "zh-CN": {
+          "events:arc_y4_father_final_contact_missed:/description": {
+            "source_sha256": "a4f69f6dd86af24239389b750715a2e6ba01a7e9e3343e7d59527c81f7a19134",
+            "target_sha256": "9c7b68c6ef1264ff984495add1e10d03cd8b3a20122b4224610fbebace6b3bb9"
+          }
+        }
+      }
     }
   ],
   "accepted": {
@@ -60199,8 +60473,8 @@
         "target_sha256": "f7aa36ce6370a68129107988b9d6cca9dadbcc5ce83f66b17cfb07a677b2e0b7"
       },
       "events:arc_y4_father_call_missed_on_ktx:/description": {
-        "source_sha256": "df2a6cf3b6bfc48deda2213d0b0b47a783ee805de9c2fe609076001ffa55ca62",
-        "target_sha256": "41c4ab16e349ca4c7fbdb3ad2cfb1aed91acd33480f4262f9fbd50e14c8072ee"
+        "source_sha256": "c129fa84badf87f4eae3315e6cd9f3964f1bcf3c219e70ea62d63318fa7fcf28",
+        "target_sha256": "d7123d24ca3663fa3032172a19a62ff49955c161857221b33b8e785103f6c32f"
       },
       "events:arc_y4_father_call_missed_on_ktx:/title": {
         "source_sha256": "2a89990d9f602fe75dcf761c34015af5d1e26801a35b50f884b7a97dc1ed97c8",
@@ -60363,8 +60637,8 @@
         "target_sha256": "7468f20892e565bc8d66c759082c34e6c91073bba222d1b94702787da0391db6"
       },
       "events:arc_y4_father_final_contact_missed:/description": {
-        "source_sha256": "9031c47715c3c61b5d0cf7f378b05a8cfdbba4fda38ad6a64ca2cac349813026",
-        "target_sha256": "35a59bdd520335b333244cbc030e82d6e6c73ce04c6977bd6014dff4f29cbfac"
+        "source_sha256": "a4f69f6dd86af24239389b750715a2e6ba01a7e9e3343e7d59527c81f7a19134",
+        "target_sha256": "ab9042502323ea22062812136883e09b69ef24c22f17534b9a28f55a35ff8335"
       },
       "events:arc_y4_father_final_contact_missed:/title": {
         "source_sha256": "e2027363dd81efaafd0dd38ae5cfde7e1eb8548799a638d95b7a90e7b5a0e852",
@@ -104829,6 +105103,22 @@
       "ui:마지막 연락 · 저녁 초대\n다음 주 일요일 저녁 일곱 시, 처음 만난 편의점 근처에서 같이 밥 먹자고 보냈다. 메시지 아래에는 보낸 시각만 떴다. 다은의 답은 아직 없었다.:/마지막 연락 · 저녁 초대\n다음 주 일요일 저녁 일곱 시, 처음 만난 편의점 근처에서 같이 밥 먹자고 보냈다. 메시지 아래에는 보낸 시각만 떴다. 다은의 답은 아직 없었다.": {
         "source_sha256": "ac82aa739d5a810b972fe61146ff4dd7c39d6432831a6a35894b99311f3ebd97",
         "target_sha256": "580b6c8799f5134eebdb9cb4afbc417aa21674799e5651da10d3e0b25a46178b"
+      },
+      "events:arc_y4_father_call_missed_on_ktx:/choices/3/result_text": {
+        "source_sha256": "7fb43c3bfaa56354a70cc3f8e5dc653c8e8c7b65dc05a7ea9a30833c43f35717",
+        "target_sha256": "1d11a9afde087384ca4473c23e5c12c0b0cc4bca45f1fa14cba80063d6ac0592"
+      },
+      "events:arc_y4_father_call_missed_on_ktx:/choices/3/text": {
+        "source_sha256": "b09f8acfdc3a569aab219f8cadcb774fba9226f6b3a244560e1fdbf576bb94ad",
+        "target_sha256": "0da6c9e3a2d39fc08acb3c8524054073af5e06197dd796e001ac957f809b69e0"
+      },
+      "events:arc_y4_father_final_contact_missed:/choices/3/result_text": {
+        "source_sha256": "132d453ad35f6e4693b48ab6c724fd35794c2ff71940ff07e04707fcbbe11465",
+        "target_sha256": "500866f052e1709a1af95eaf405914c7aef51af696504fe1264534da535f73ad"
+      },
+      "events:arc_y4_father_final_contact_missed:/choices/3/text": {
+        "source_sha256": "7d767edaf33f920c0e8a404fd7139cf117c040d6bc512615a0df39571e4bdec3",
+        "target_sha256": "7c9c881945efb7db7309fffec70d19e1fe79b9825352068c55ea46f114ac487a"
       }
     },
     "zh-CN": {
@@ -113445,8 +113735,8 @@
         "target_sha256": "dc8d727b4510feff50bd41c9ca2f1078d54db7399e488c061a0bc68350467d58"
       },
       "events:arc_y4_father_call_missed_on_ktx:/description": {
-        "source_sha256": "df2a6cf3b6bfc48deda2213d0b0b47a783ee805de9c2fe609076001ffa55ca62",
-        "target_sha256": "c70f0b86e4ed98a69b79309b687afe6d0ace258c9fbff12aa83cf2b4e865db0c"
+        "source_sha256": "c129fa84badf87f4eae3315e6cd9f3964f1bcf3c219e70ea62d63318fa7fcf28",
+        "target_sha256": "d13652866459e87583730d62015eab19481cbe8d3484ea63bf7f841b300f8805"
       },
       "events:arc_y4_father_call_missed_on_ktx:/title": {
         "source_sha256": "2a89990d9f602fe75dcf761c34015af5d1e26801a35b50f884b7a97dc1ed97c8",
@@ -113609,8 +113899,8 @@
         "target_sha256": "f2b4b4d219f5bfd5796b6d0c8b671c3b45e121b9773b1e2b70fa373b21d8b50b"
       },
       "events:arc_y4_father_final_contact_missed:/description": {
-        "source_sha256": "9031c47715c3c61b5d0cf7f378b05a8cfdbba4fda38ad6a64ca2cac349813026",
-        "target_sha256": "ec151d4fcf3f6fc79bc4601bac547ae25a4530cc2d48758f678d59e85a830343"
+        "source_sha256": "a4f69f6dd86af24239389b750715a2e6ba01a7e9e3343e7d59527c81f7a19134",
+        "target_sha256": "9c7b68c6ef1264ff984495add1e10d03cd8b3a20122b4224610fbebace6b3bb9"
       },
       "events:arc_y4_father_final_contact_missed:/title": {
         "source_sha256": "e2027363dd81efaafd0dd38ae5cfde7e1eb8548799a638d95b7a90e7b5a0e852",
@@ -164859,6 +165149,22 @@
       "ui:마지막 연락 · 저녁 초대\n다음 주 일요일 저녁 일곱 시, 처음 만난 편의점 근처에서 같이 밥 먹자고 보냈다. 메시지 아래에는 보낸 시각만 떴다. 다은의 답은 아직 없었다.:/마지막 연락 · 저녁 초대\n다음 주 일요일 저녁 일곱 시, 처음 만난 편의점 근처에서 같이 밥 먹자고 보냈다. 메시지 아래에는 보낸 시각만 떴다. 다은의 답은 아직 없었다.": {
         "source_sha256": "ac82aa739d5a810b972fe61146ff4dd7c39d6432831a6a35894b99311f3ebd97",
         "target_sha256": "ff16c249f793aed8c365e13bfc4b9442ec4281081e7e21f0d07a30ca0582f7e0"
+      },
+      "events:arc_y4_father_call_missed_on_ktx:/choices/3/result_text": {
+        "source_sha256": "7fb43c3bfaa56354a70cc3f8e5dc653c8e8c7b65dc05a7ea9a30833c43f35717",
+        "target_sha256": "bec1580d05b81a3e40d12d831386fc7f314ae008dd8e4f96dbbc5674c904e606"
+      },
+      "events:arc_y4_father_call_missed_on_ktx:/choices/3/text": {
+        "source_sha256": "b09f8acfdc3a569aab219f8cadcb774fba9226f6b3a244560e1fdbf576bb94ad",
+        "target_sha256": "662ee46b5046decf615dbaff69b2f99d1910565f848360daa8478c3ffa0239af"
+      },
+      "events:arc_y4_father_final_contact_missed:/choices/3/result_text": {
+        "source_sha256": "132d453ad35f6e4693b48ab6c724fd35794c2ff71940ff07e04707fcbbe11465",
+        "target_sha256": "34b07239403059125ab8dc737b4c02e8e88d0c960018f9dfb7b5b72036792648"
+      },
+      "events:arc_y4_father_final_contact_missed:/choices/3/text": {
+        "source_sha256": "7d767edaf33f920c0e8a404fd7139cf117c040d6bc512615a0df39571e4bdec3",
+        "target_sha256": "26b88ea7d3d9c376d2e58456f9a8f83bc1dfe2324c7af81821ed1503d551ddfa"
       }
     },
     "zh-TW": {
@@ -173475,8 +173781,8 @@
         "target_sha256": "c22fd315c07df133d259cb9853a96dbdb6a410b67b142976a7856d466dae4fc2"
       },
       "events:arc_y4_father_call_missed_on_ktx:/description": {
-        "source_sha256": "df2a6cf3b6bfc48deda2213d0b0b47a783ee805de9c2fe609076001ffa55ca62",
-        "target_sha256": "e18d1ee9d068aa5f02f0f031df1fbee2eaa6f71fea04aa5fa554caa94b1c03ee"
+        "source_sha256": "c129fa84badf87f4eae3315e6cd9f3964f1bcf3c219e70ea62d63318fa7fcf28",
+        "target_sha256": "7c4fe563c95471071fe49fa32d42f4a61d8b8dddf1729c962f82fcd4c6b5c136"
       },
       "events:arc_y4_father_call_missed_on_ktx:/title": {
         "source_sha256": "2a89990d9f602fe75dcf761c34015af5d1e26801a35b50f884b7a97dc1ed97c8",
@@ -173639,8 +173945,8 @@
         "target_sha256": "7decd9b5f6517cbabe5837f9136cc650772b184e2a677b98b61cd93b2f79932f"
       },
       "events:arc_y4_father_final_contact_missed:/description": {
-        "source_sha256": "9031c47715c3c61b5d0cf7f378b05a8cfdbba4fda38ad6a64ca2cac349813026",
-        "target_sha256": "183d81d8eb360d4180f1a77144aa2beddc75f4e0578fd36cba92703425b80664"
+        "source_sha256": "a4f69f6dd86af24239389b750715a2e6ba01a7e9e3343e7d59527c81f7a19134",
+        "target_sha256": "ccb96200e03b7761f300631a65b6dd6cde9c8d4ed6f5fd703f47f33ba9f97de0"
       },
       "events:arc_y4_father_final_contact_missed:/title": {
         "source_sha256": "e2027363dd81efaafd0dd38ae5cfde7e1eb8548799a638d95b7a90e7b5a0e852",
@@ -224889,10 +225195,26 @@
       "ui:마지막 연락 · 저녁 초대\n다음 주 일요일 저녁 일곱 시, 처음 만난 편의점 근처에서 같이 밥 먹자고 보냈다. 메시지 아래에는 보낸 시각만 떴다. 다은의 답은 아직 없었다.:/마지막 연락 · 저녁 초대\n다음 주 일요일 저녁 일곱 시, 처음 만난 편의점 근처에서 같이 밥 먹자고 보냈다. 메시지 아래에는 보낸 시각만 떴다. 다은의 답은 아직 없었다.": {
         "source_sha256": "ac82aa739d5a810b972fe61146ff4dd7c39d6432831a6a35894b99311f3ebd97",
         "target_sha256": "ae512abdf2f95c26674e8604c3fd5924dd35add21179b8ce8a02d98df18791d7"
+      },
+      "events:arc_y4_father_call_missed_on_ktx:/choices/3/result_text": {
+        "source_sha256": "7fb43c3bfaa56354a70cc3f8e5dc653c8e8c7b65dc05a7ea9a30833c43f35717",
+        "target_sha256": "b092921a19ecd0ce5212ca03c110bb9d518a14eaaf018351ce5a4b3cc134cf0a"
+      },
+      "events:arc_y4_father_call_missed_on_ktx:/choices/3/text": {
+        "source_sha256": "b09f8acfdc3a569aab219f8cadcb774fba9226f6b3a244560e1fdbf576bb94ad",
+        "target_sha256": "1f1bf3a41a3aae307f31be3d9f2ab28369008843dda7740f2f943917eb169f89"
+      },
+      "events:arc_y4_father_final_contact_missed:/choices/3/result_text": {
+        "source_sha256": "132d453ad35f6e4693b48ab6c724fd35794c2ff71940ff07e04707fcbbe11465",
+        "target_sha256": "078656116aa0e781468879ae6c9a60c5391c71bf5132d0b232f781cf13858dbe"
+      },
+      "events:arc_y4_father_final_contact_missed:/choices/3/text": {
+        "source_sha256": "7d767edaf33f920c0e8a404fd7139cf117c040d6bc512615a0df39571e4bdec3",
+        "target_sha256": "2c6defe712541c022d42ce1e937139d7c1013edf25f13a42a65d3cea4f2ac490"
       }
     }
   },
-  "accepted_sha256": "3376a87eff80551c9e3293fe1a1f40e315a4bf97f84f14f8480e2de22504d7eb",
+  "accepted_sha256": "b1c571ee58e7b8dd29f72ce5e002de3d997054c788d634c4f51b065997943a85",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {
