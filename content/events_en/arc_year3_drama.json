@@ -182,7 +182,7 @@
     "choices": [
       {
         "text": "Called his father. No reason.",
-        "result_text": "Father picked up.\n\"Oh, Minjun?\" His voice was warm with surprise.\n\nNothing special was said. Weather talk, \"Have you eaten?\" talk.\nAfter hanging up, {name} kept looking at 'Dad' in the call log for a while."
+        "result_text": "His father picked up.\n“Hey, son.” He sounded glad to hear from him.\n\nThey talked a little about the weather. His father asked if he’d eaten.\nAfter they hung up, {name} kept looking at “Dad” in his call history."
       },
       {
         "text": "Called Hyunsu. Haven't heard from him in a while.",
