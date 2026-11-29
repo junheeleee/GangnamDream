@@ -7097,8 +7097,8 @@ func _full_story_body_band_scene_id() -> String:
 func _full_story_overdue_body_tail(root_id: String) -> Array:
 	if not FULL_STORY_FLOW.is_full_run() or GameState.turn <= 1:
 		return []
-	if root_id.begins_with("arc_year") or root_id.begins_with("chapter_card") \
-			or root_id.begins_with("arc_father_04_visit"):
+	if root_id in ["arc_year1_close", "arc_year2_close", "arc_year3_close", "arc_year4_close",
+			"arc_father_04_visit"] or root_id.begins_with("chapter_card"):
 		return []
 	var body_id := BODY_BAND_SCENES.overdue_scene(
 		GameState.flags,
