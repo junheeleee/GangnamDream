@@ -2,15 +2,15 @@
   {
     "id": "callback_father_confession_echo",
     "title": "What You Know Now",
-    "description": "Sangchul poured tea.\n\nSame as any other day. Charts, market, next month's strategy.\n\n{name} took the cup and thought:\nThis man was the one who introduced the scammer to Dad.\n\nSitting here knowing that.",
+    "description": "Sangchul handed him a cup of tea, spread a chart in front of {name} and started talking about the market.\n\nUsually he'd look straight at the chart. Today he looked at Sangchul first. This was the man who'd introduced his father to Park Sangjin.",
     "choices": [
       {
-        "text": "Learn everything this person can teach — then decide",
-        "result_text": "Took notes. Watched the charts.\n\nA man's knowledge and his crime can be separated. At least for now. At least while it's useful.\n\nApologized to Dad in some private part of the mind. Kept going."
+        "text": "Take notes as Sangchul explains the chart",
+        "result_text": "He made a note each time Sangchul pointed something out.\n\nHe wouldn't want Dad to see this notebook. Still, when Sangchul pointed to the next line, he picked up his pen again."
       },
       {
-        "text": "This situation feels wrong and it won't let go",
-        "result_text": "Hand paused mid-cup.\n\nSitting with the man who brought the ruin into his father's life. Calling it a lesson.\nWhether this is survival or compromise — left early today."
+        "text": "Put the cup down and leave early",
+        "result_text": "He put his tea down unfinished. Sangchul was still looking at the chart.\n\n“I think I'll head out early today.”\n\nSangchul looked up at the scrape of {name}'s chair."
       }
     ]
   },

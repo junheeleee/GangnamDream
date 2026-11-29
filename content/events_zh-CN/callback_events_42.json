@@ -2,15 +2,15 @@
   {
     "id": "callback_father_confession_echo",
     "title": "那一天的重量",
-    "description": "Im Sangchul 递来茶。\n\n和平时没什么两样。行情图，市场。\n\n{name}接过来，心里想。\n这个人，就是当年把父亲领进那笔债里的中间人。\n\n明知如此，自己还坐在这里。",
+    "description": "Im Sangchul 递来茶，在 {name} 面前摊开走势图，聊起了最近的行情。\n\n平时总是先低头看图，今天却先看了看 Im Sangchul 的脸。当年把 Park Sangjin 介绍给父亲的，就是眼前这个人。",
     "choices": [
       {
-        "text": "决定把能从他那里学的，全都学到手",
-        "result_text": "看行情图。做笔记。\n\n这个人的知识，和这个人的罪，可以分开。\n至少眼下，决定这样相信。\n\n觉得对不起父亲。然后继续学。"
+        "text": "对着走势图，把 Im Sangchul 讲的记下来",
+        "result_text": "Im Sangchul 指到哪儿，就跟着记到哪儿。\n\n这本笔记不想让爸看见。可 Im Sangchul 的手指移到下一行时，还是又拿起了笔。"
       },
       {
-        "text": "始终觉得，自己坐在这里很不对劲",
-        "result_text": "喝茶时，手停了下来。\n\n正和害父亲垮掉的人喝茶。\n是这个处境不正常，还是生活本来就这样。\n\n今天，{name}先离开了。"
+        "text": "放下茶杯，先告辞",
+        "result_text": "茶没喝完就放下了。Im Sangchul 还在看图。\n\n“我今天先走了。”\n\n听见 {name} 拉开椅子的声音，Im Sangchul 抬起了头。"
       }
     ]
   },
