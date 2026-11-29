@@ -137,11 +137,11 @@
   {
     "id": "callback_told_daeun_everything_echo",
     "title": "Telling Her Everything",
-    "description": "The day {name} decided to tell Daeun everything — the 3 billion won goal, starting with 500,000 won, all of it.\n\nToday Daeun brought it up again.\n\n'When you told me everything that day, I was surprised. But I was grateful too. You trusted me.'",
+    "description": "He'd told Daeun everything that day: he wanted to save 3 billion won, and he'd started with just 500,000 won in the bank.\n\nToday she brought it up herself.\n\n“Honestly, {name}, I was surprised. But I was glad you told me. You trusted me enough to tell me all of it.”",
     "choices": [
       {
         "text": "\"I didn't want to hide anything from you.\"",
-      "result_text": "Daeun turned her cup between her hands.\n\n'That's why I wanted to go with you. Even that reckless goal is something I know about now.'\n\n{name} smiled, but the confession had not made everything lighter. From now on, the losses would have to be told honestly too."
+      "result_text": "Daeun turned her cup between her hands.\n\n“That's why I wanted to go with you, {name}. I know what you're hoping for now. Even if it is a wild dream.”\n\nHe smiled. If he ever lost money, he'd have to tell her about that too."
       },
       {
         "text": "\"You were the only one I had who'd believe it.\"",
