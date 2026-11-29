@@ -117,12 +117,17 @@ GAMBLE_STRATEGIES = {
     "gamble_skilled": ("도박: 숙련(홀덤 버릇 읽기·최소 판돈)", "skilled"),
     "gamble_random": ("도박: 무작위", "random"),
     "gamble_chase": ("도박: 추격(잃으면 판을 키움)", "chase"),
+    "gamble_moderate": ("도박: 가끔(4주에 한 번 이하·최소 판돈)", "skilled"),
 }
 for _name, (_description, _strategy) in GAMBLE_STRATEGIES.items():
     POLICIES[_name] = dict(POLICIES["gamble"], description=_description, gamble_strategy=_strategy)
 # The skilled player asks for help at rock bottom; random and chase may take
 # "one more hand" (ruin), so ruin and recovery are both observed.
 POLICIES["gamble_skilled"]["never_choose_flags"] = ["chose_deeper"]
+# The occasional player passes the table invitation for four weeks after a
+# visit; it is the run expected to reach the year-5 settlement.
+POLICIES["gamble_moderate"]["never_choose_flags"] = ["chose_deeper"]
+POLICIES["gamble_moderate"]["gamble_visit_gap_weeks"] = 4
 
 
 def build_profiles(seeds: int, explore: float) -> dict:
@@ -145,6 +150,7 @@ def build_profiles(seeds: int, explore: float) -> dict:
                 "modal_policy": {"study_type": 0},
                 "race_bets_per_visit": 3 if name == "gamble" or name in GAMBLE_STRATEGIES else 1,
                 **({"gamble_strategy": spec["gamble_strategy"]} if "gamble_strategy" in spec else {}),
+                **({"gamble_visit_gap_weeks": spec["gamble_visit_gap_weeks"]} if "gamble_visit_gap_weeks" in spec else {}),
                 **({"trading_strategy": spec["trading_strategy"]} if "trading_strategy" in spec else {}),
                 **({"never_choose_flags": spec["never_choose_flags"]} if "never_choose_flags" in spec else {}),
                 "main_action_priority": actions,

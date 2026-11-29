@@ -92,6 +92,7 @@ func _policy_index(current: Dictionary, visible_indices: Array[int]) -> int:
 				allowed.append(index)
 		if not allowed.is_empty():
 			visible_indices = allowed
+	visible_indices = _gamble_visit_gap_filter(choices, visible_indices)
 	var pick := visible_indices[0]
 	if _policy_rng.randf() < float(policy.get("explore_rate", 0.0)):
 		pick = visible_indices[_policy_rng.randi_range(0, visible_indices.size() - 1)]
@@ -108,7 +109,39 @@ func _policy_index(current: Dictionary, visible_indices: Array[int]) -> int:
 				best = value
 				pick = index
 	_policy_pick_by_occurrence[_story_occurrence_id] = pick
+	if _opens_gamble(choices, pick):
+		_gamble_last_open_week = int(GameState.turn)
 	return pick
+
+
+# ORDER-840 G5: an occasional gambler (`gamble_visit_gap_weeks`) passes the
+# free-week table invitation until that many weeks have gone by since the last
+# visit. Choices are only ruled out while another remains.
+const GAMBLE_OPEN_FLAGS := ["open_racetrack_after_story", "open_holdem_after_story", "open_casino_after_story"]
+var _gamble_last_open_week := -1000
+
+
+func _opens_gamble(choices: Array, index: int) -> bool:
+	if index < 0 or index >= choices.size() or not choices[index] is Dictionary:
+		return false
+	var flags: Variant = (choices[index] as Dictionary).get("flags", [])
+	if not flags is Array:
+		return false
+	for flag_id in GAMBLE_OPEN_FLAGS:
+		if (flags as Array).has(flag_id):
+			return true
+	return false
+
+
+func _gamble_visit_gap_filter(choices: Array, visible_indices: Array[int]) -> Array[int]:
+	var gap := int(_profile.get("gamble_visit_gap_weeks", 0))
+	if gap <= 0 or int(GameState.turn) - _gamble_last_open_week >= gap:
+		return visible_indices
+	var allowed: Array[int] = []
+	for index in visible_indices:
+		if not _opens_gamble(choices, index):
+			allowed.append(index)
+	return allowed if not allowed.is_empty() else visible_indices
 
 
 func _drive_story_choices(story: Node, current: Dictionary) -> void:

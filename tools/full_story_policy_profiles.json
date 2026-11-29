@@ -3354,6 +3354,276 @@
         "required_ending_ids": [],
         "forbidden_ending_ids": []
       }
+    },
+    {
+      "id": "gamble_moderate_s01",
+      "description": "도박: 가끔(4주에 한 번 이하·최소 판돈)",
+      "seed": 2026125400,
+      "locale": "ko",
+      "input_mode": "keyboard",
+      "default_choice": {
+        "index": 0,
+        "selection_mode": "policy"
+      },
+      "choice_policy": {
+        "explore_rate": 0.15,
+        "effect_weights": {
+          "addiction_tendency": 1.0,
+          "gambling_tendency": 2.0,
+          "luck": 0.5,
+          "money": 0.3
+        },
+        "keyword_weights": {
+          "베팅": 3.0,
+          "경마": 3.0,
+          "카지노": 3.0,
+          "홀덤": 3.0,
+          "칩": 2.0,
+          "한 판": 2.0,
+          "한 번만": 2.0,
+          "race": 2.0,
+          "casino": 2.0,
+          "gambl": 2.0,
+          "_after_story": 6.0
+        }
+      },
+      "modal_policy": {
+        "study_type": 0
+      },
+      "race_bets_per_visit": 3,
+      "gamble_strategy": "skilled",
+      "gamble_visit_gap_weeks": 4,
+      "never_choose_flags": [
+        "chose_deeper"
+      ],
+      "main_action_priority": [
+        "side_shift",
+        "invest",
+        "contact",
+        "rest",
+        "apply",
+        "resume",
+        "study",
+        "save"
+      ],
+      "main_function_priority": [
+        "_ap_side_job",
+        "_ap_invest",
+        "_ap_contact_person",
+        "_ap_free_time",
+        "_ap_job_hunt",
+        "_ap_write_resume",
+        "_ap_study",
+        "_ap_save_money"
+      ],
+      "survival_policy": {
+        "enter_health_at_or_below": 30,
+        "enter_mental_at_or_below": 30,
+        "resume_health_at_or_above": 45,
+        "resume_mental_at_or_above": 45,
+        "action_priority": [
+          "rest",
+          "contact"
+        ],
+        "function_priority": [
+          "_ap_free_time",
+          "_ap_contact_person"
+        ]
+      },
+      "asset_band_policy": null,
+      "required_event_sequence": [],
+      "required_edges": [],
+      "required_event_occurrences": {},
+      "target": {
+        "minimum_week": 1,
+        "ending_page_count": 6,
+        "minimum_total_assets": null,
+        "maximum_total_assets": null,
+        "required_flags_true": [],
+        "required_flags_false": [],
+        "required_ending_ids": [],
+        "forbidden_ending_ids": []
+      }
+    },
+    {
+      "id": "gamble_moderate_s02",
+      "description": "도박: 가끔(4주에 한 번 이하·최소 판돈)",
+      "seed": 2026125401,
+      "locale": "ko",
+      "input_mode": "keyboard",
+      "default_choice": {
+        "index": 0,
+        "selection_mode": "policy"
+      },
+      "choice_policy": {
+        "explore_rate": 0.15,
+        "effect_weights": {
+          "addiction_tendency": 1.0,
+          "gambling_tendency": 2.0,
+          "luck": 0.5,
+          "money": 0.3
+        },
+        "keyword_weights": {
+          "베팅": 3.0,
+          "경마": 3.0,
+          "카지노": 3.0,
+          "홀덤": 3.0,
+          "칩": 2.0,
+          "한 판": 2.0,
+          "한 번만": 2.0,
+          "race": 2.0,
+          "casino": 2.0,
+          "gambl": 2.0,
+          "_after_story": 6.0
+        }
+      },
+      "modal_policy": {
+        "study_type": 0
+      },
+      "race_bets_per_visit": 3,
+      "gamble_strategy": "skilled",
+      "gamble_visit_gap_weeks": 4,
+      "never_choose_flags": [
+        "chose_deeper"
+      ],
+      "main_action_priority": [
+        "side_shift",
+        "invest",
+        "contact",
+        "rest",
+        "apply",
+        "resume",
+        "study",
+        "save"
+      ],
+      "main_function_priority": [
+        "_ap_side_job",
+        "_ap_invest",
+        "_ap_contact_person",
+        "_ap_free_time",
+        "_ap_job_hunt",
+        "_ap_write_resume",
+        "_ap_study",
+        "_ap_save_money"
+      ],
+      "survival_policy": {
+        "enter_health_at_or_below": 30,
+        "enter_mental_at_or_below": 30,
+        "resume_health_at_or_above": 45,
+        "resume_mental_at_or_above": 45,
+        "action_priority": [
+          "rest",
+          "contact"
+        ],
+        "function_priority": [
+          "_ap_free_time",
+          "_ap_contact_person"
+        ]
+      },
+      "asset_band_policy": null,
+      "required_event_sequence": [],
+      "required_edges": [],
+      "required_event_occurrences": {},
+      "target": {
+        "minimum_week": 1,
+        "ending_page_count": 6,
+        "minimum_total_assets": null,
+        "maximum_total_assets": null,
+        "required_flags_true": [],
+        "required_flags_false": [],
+        "required_ending_ids": [],
+        "forbidden_ending_ids": []
+      }
+    },
+    {
+      "id": "gamble_moderate_s03",
+      "description": "도박: 가끔(4주에 한 번 이하·최소 판돈)",
+      "seed": 2026125402,
+      "locale": "ko",
+      "input_mode": "keyboard",
+      "default_choice": {
+        "index": 0,
+        "selection_mode": "policy"
+      },
+      "choice_policy": {
+        "explore_rate": 0.15,
+        "effect_weights": {
+          "addiction_tendency": 1.0,
+          "gambling_tendency": 2.0,
+          "luck": 0.5,
+          "money": 0.3
+        },
+        "keyword_weights": {
+          "베팅": 3.0,
+          "경마": 3.0,
+          "카지노": 3.0,
+          "홀덤": 3.0,
+          "칩": 2.0,
+          "한 판": 2.0,
+          "한 번만": 2.0,
+          "race": 2.0,
+          "casino": 2.0,
+          "gambl": 2.0,
+          "_after_story": 6.0
+        }
+      },
+      "modal_policy": {
+        "study_type": 0
+      },
+      "race_bets_per_visit": 3,
+      "gamble_strategy": "skilled",
+      "gamble_visit_gap_weeks": 4,
+      "never_choose_flags": [
+        "chose_deeper"
+      ],
+      "main_action_priority": [
+        "side_shift",
+        "invest",
+        "contact",
+        "rest",
+        "apply",
+        "resume",
+        "study",
+        "save"
+      ],
+      "main_function_priority": [
+        "_ap_side_job",
+        "_ap_invest",
+        "_ap_contact_person",
+        "_ap_free_time",
+        "_ap_job_hunt",
+        "_ap_write_resume",
+        "_ap_study",
+        "_ap_save_money"
+      ],
+      "survival_policy": {
+        "enter_health_at_or_below": 30,
+        "enter_mental_at_or_below": 30,
+        "resume_health_at_or_above": 45,
+        "resume_mental_at_or_above": 45,
+        "action_priority": [
+          "rest",
+          "contact"
+        ],
+        "function_priority": [
+          "_ap_free_time",
+          "_ap_contact_person"
+        ]
+      },
+      "asset_band_policy": null,
+      "required_event_sequence": [],
+      "required_edges": [],
+      "required_event_occurrences": {},
+      "target": {
+        "minimum_week": 1,
+        "ending_page_count": 6,
+        "minimum_total_assets": null,
+        "maximum_total_assets": null,
+        "required_flags_true": [],
+        "required_flags_false": [],
+        "required_ending_ids": [],
+        "forbidden_ending_ids": []
+      }
     }
   ]
 }
