@@ -32,15 +32,15 @@
   {
     "id": "arc_daeun_the_test",
     "title": "The Shortcut",
-    "description": "The deadline was close. One step short of Gangnam.\n\nSangchul pushed a coffee across the table.\n\"There is one way. Take out a loan on Daeun's side, hold the property under Daeun's name — and you skip the taxes, the regulations, all of it.\"\n\n\"Daeun doesn't even need to know. Just get her stamp on the papers.\"\n\nUsing Daeun as a name on a document. And Gangnam would be in reach.\nSangchul smiled. It was a smile he'd seen somewhere before.",
+    "description": "Sangchul hadn't touched his coffee.\n\nSangchul pushed a coffee across the table.\n\"There is one way. Take out a loan on Daeun's side, hold the property under Daeun's name — and you skip the taxes, the regulations, all of it.\"\n\n\"Daeun doesn't even need to know. Just get her stamp on the papers.\"\n\nIt wasn't Sangchul's name that would go on the papers. It wasn't his own, either.\nSangchul smiled. It was a smile he'd seen somewhere before.",
     "choices": [
       {
         "text": "\"Forget it. Daeun isn't a document.\"",
-        "result_text": "Sangchul shrugged. \"Well. Your call.\"\n\nThe road home was long. Gangnam drifted a step further away.\n\n{name} understood now why that smile was familiar. That year, someone had smiled just like that while introducing a man to his father."
+        "result_text": "Sangchul shrugged. \"Well. Your call.\"\n\nEven outside the café, he could still hear the way Sangchul had said “just.”\n\nAs he walked, {name} wondered what his father would have said to that."
       },
       {
         "text": "\"...Just her stamp, right.\" (Borrows Daeun's name)",
-        "result_text": "Daeun turned the first page and stopped. \"You said it was fine.\" She stamped the papers without reading the rest.\n\nOn the subway home, {name}'s face showed in the window. The corners of his mouth were turned up. It was a smile he'd seen somewhere before.\n\nGangnam came a step closer. And something, soundlessly, cracked."
+        "result_text": "Daeun turned the first page and stopped. \"You said it was fine.\" She stamped the papers without reading the rest.\n\nOn the subway home, {name}'s face showed in the window. The corners of his mouth were turned up. It was a smile he'd seen somewhere before.\n\nHe looked away from the window and heard Daeun's words again. You said it was fine."
       }
     ]
   },

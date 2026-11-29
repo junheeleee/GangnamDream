@@ -28,7 +28,7 @@ root 결정 한 번→middle index2. 5언어·새2/옛4·구저장14·배경30�
 
 [x] [W152 현수·W159 달력](../queue_archive/ORDER-833-W152.md).
 [x] [W170](../queue_archive/ORDER-833-W170.md).
-[~] [W182](../queue_backlog/ORDER-833-W182.md).
+[x] [W182](../queue_archive/ORDER-833-W182.md).
 
 [~] 1년 차 목록·D 실측(31.x·보관 저장/기록)은 읽기 전용. 사건·키·경로·검사를 묶음별 선언하고 해마다 검수·기록·인계한다. 2–5년 차는 하위 오더로 나누며 부분 교열은 연차 전체 GO가 아니다.
 
