@@ -47,7 +47,7 @@
   {
     "id": "callback_rushed_to_father_echo",
     "title": "You Came",
-    "description": "A late call.\n\nDad paused before speaking.\n\n'Minjun-ah. That time — you took the train from Seoul in the middle of the night.'\n\n{name} held their breath.",
+    "description": "A late call.\n\nDad paused before speaking.\n\n'Minjun-ah. Remember when you took the first train down from Seoul to see me?'\n\n{name} held his breath.",
     "choices": [
       {
         "text": "\"Of course, Dad.\"",

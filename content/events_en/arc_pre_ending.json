@@ -473,7 +473,7 @@
   {
     "id": "arc_y5_name_on_line_daeun_routed",
     "title": "Daeun Beside the Blue Pen",
-    "description": "A blue pen was tethered to the filing counter by a short metal chain. Daeun separated the pages bearing her name from those without it.\n\nThe clerk laid out four physical outcomes: a red withdrawal mark, a limited filing at the lower amount, a provisional hold with its completion time blank, and self-filing number 227 with every Daeun document removed. Looking at the blue pen, Daeun said, “Before using my name, ask what I'm willing to agree to today.” The number chimed again. One of those four states had to remain on paper today.",
+    "description": "A blue pen was tethered to the filing counter by a short metal chain. Daeun separated the pages bearing her name from those without it.\n\nThe clerk set the application beside the pen. Daeun looked at the blue pen. “Before you put my name down, ask me what I’m willing to agree to today.” The chime sounded again. The form still lay between her and the clerk.",
     "chapter5_finale_reads": {
       "texts": [
         [
@@ -501,7 +501,7 @@
         "result_text": "{name} requested verification with the unverified name field left as it was. Instead of a final stamp, the clerk marked CURRENT CONSENT VERIFICATION HOLD and issued a provisional number.\n\nThe completion time beneath the number stayed blank, and Daeun did not take the pen. The clerk placed the page in the hold tray."
       },
       {
-        "text": "Remove every Daeun document and file number 227 under his name alone",
+        "text": "Set Daeun’s papers aside and apply in my name only",
         "result_text": "{name} removed every Daeun document from the submission stack and wrote NOT APPLICABLE in the consenting-party field. Only his name remained on the application signature line.\n\nThe clerk stamped number 227 and the date. Without taking a copy, Daeun said, “Not using my name isn't the same as not using my time.”"
       }
     ]
@@ -528,7 +528,7 @@
   {
     "id": "arc_y5_people_verdict_daeun_exact",
     "title": "Daeun's Time, Minseo's Procedure",
-    "description": "Minseo sat down. Daeun counted on her fingers the evenings she'd given up to read these papers, and Minseo touched the place in the file where its latest status was recorded.\n\n“Whatever state today's paper ended in, that doesn't erase the nights I gave up because of it,” Daeun said. Minseo stopped at the final notation. “This still shows how far the paper got.” {name} had to decide whose words would enter the notebook first.",
+    "description": "Minseo sat down. Daeun counted on her fingers. “There was the evening of the meeting. Oh, and the night I spent just reading all this.”\n\nMinseo pointed to the last mark on the paperwork from the counter. “That’s the last thing I can verify from this.” {name} opened his notebook and looked at them both.",
     "chapter5_finale_reads": {
       "texts": [
         [

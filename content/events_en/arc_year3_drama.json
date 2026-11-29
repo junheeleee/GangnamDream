@@ -303,11 +303,11 @@
   {
     "id": "arc_y3_relationship_departure_unattached",
     "title": "The Empty Platform",
-    "description": "At 9:12 p.m., {name} stood alone at the far end of a transfer platform in Seoul Station. Eleven minutes remained until the next train. He had come to see no one off, and no one was waiting for him. Then Father called from Changwon.\n\n\"Minjun. About that debt. There was a man named Park Sang-jin. A real-estate man named Lim in Gangnam introduced him and said he could be trusted.\"\n\nFather paused behind the unfinished name. A platform announcement reported the approaching train; a television murmured through the phone from Changwon. On a night with no departing lover to claim this stretch of time, a family sentence ten years late arrived instead. The question was no longer whom to call, but how much to hear from the person already connected.",
+    "description": "At 9:12 p.m., {name} stood alone at the far end of a transfer platform in Seoul Station. Eleven minutes remained until the next train. He had come to see no one off, and no one was waiting for him. Then Father called from Changwon.\n\n\"Minjun. About that debt. There was a man named Park Sang-jin. A real-estate man named Im in Gangnam introduced him and said he could be trusted.\"\n\nFather paused behind the unfinished name. A platform announcement reported the approaching train; a television murmured through the phone from Changwon. On a night with no departing lover to claim this stretch of time, a family sentence ten years late arrived instead. The question was no longer whom to call, but how much to hear from the person already connected.",
     "choices": [
       {
         "text": "\"Do you remember any more of that man's name?\" — let the train go and ask",
-        "result_text": "Over the sound of opening doors, Father answered. \"It was Lim. I'm sure of the family name, but I can't remember the rest now.\"\n\n{name} did not move from the boarding line. The doors closed, leaving only the train's wind. The next connection was forty minutes away, and the blank in the name remained. What he could write down exactly was the limit of Father's memory: the surname Lim."
+        "result_text": "Over the sound of opening doors, Father answered. \"It was Im. I'm sure of the family name, but I can't remember the rest now.\"\n\n{name} did not move from the boarding line. The doors closed, leaving only the train's wind. The next connection was forty minutes away, and the blank in the name remained. What he could write down exactly was the limit of Father's memory: the surname Im."
       },
       {
         "text": "\"Why are you telling me only now?\" — hear the rest",
@@ -344,18 +344,18 @@
   {
     "id": "arc_y3_cost_after_leveraged",
     "title": "The Priority Badge with an Introducer",
-    "description": "The printer at the financial counseling desk pushed out a badge and a fee sheet in succession. Beneath {name}'s name, the white badge said PRIORITY in heavy type and, in smaller letters, \"Introducer: Lim Sangchul.\" Beside it, the standard fee sheet listed the ordinary cost and waiting order for the same consultation.\n\nThe clerk fitted the badge into a clear clip. \"They will check this in the front line. Keep the fee sheet with you.\" People in the general queue held the same sheet folded around their numbered tickets. The faster place and lower fee {name} had already gained had become a mark worn on his chest. Sangchul's name was smaller than the benefit, but it remained directly under his own.",
+    "description": "The printer at the financial counseling desk pushed out a badge and a fee sheet in succession. Beneath {name}'s name, the white badge said PRIORITY in heavy type and, in smaller letters, \"Introducer: Im Sangchul.\" Beside it, the standard fee sheet listed the ordinary cost and waiting order for the same consultation.\n\nThe clerk fitted the badge into a clear clip. \"They will check this in the front line. Keep the fee sheet with you.\" People in the general queue held the same sheet folded around their numbered tickets. The faster place and lower fee {name} had already gained had become a mark worn on his chest. Sangchul's name was smaller than the benefit, but it remained directly under his own.",
     "choices": [
       {
         "text": "Clip on the priority badge and enter the front line with the fee sheet open",
-        "result_text": "{name} clipped the badge to his shirt. Its plastic corner scratched his chest once; the standard amount stayed visible beneath his palm on the open sheet.\n\nWhen the clerk pointed to the priority line, several numbered tickets shifted behind him. {name} stepped inside the front marker without folding the prices out of sight. His pager sounded first, and the small words \"Introducer: Lim Sangchul\" moved forward with his body."
+        "result_text": "{name} clipped the badge to his shirt. Its plastic corner scratched his chest once; the standard amount stayed visible beneath his palm on the open sheet.\n\nWhen the clerk pointed to the priority line, several numbered tickets shifted behind him. {name} stepped inside the front marker without folding the prices out of sight. His pager sounded first, and the small words \"Introducer: Im Sangchul\" moved forward with his body."
       }
     ]
   },
   {
     "id": "arc_y3_cost_after_repaid",
     "title": "The Dates on Two Sheets",
-    "description": "The transaction history came from the bank kiosk carrying the heat of fresh toner. One line read \"Sender: Lim Sangchul\" beside the returned amount. {name} took Father's old paid-in-full certificate from the inner pocket of his wallet. The red stamp had cracked along every fold, and repeated handling had rounded the corners.\n\nUnder the kiosk's white lamp, the amounts overlapped when he held the pages together; the dates remained far apart. The statement printed today showed exactly when the money had arrived. The old certificate held the time his son had already finished paying. A prompt sounded for the next customer. In {name}'s hands were two matching numbers and two dates that no column could combine.",
+    "description": "The transaction history came from the bank kiosk carrying the heat of fresh toner. One line read \"Sender: Im Sangchul\" beside the returned amount. {name} took Father's old paid-in-full certificate from the inner pocket of his wallet. The red stamp had cracked along every fold, and repeated handling had rounded the corners.\n\nUnder the kiosk's white lamp, the amounts overlapped when he held the pages together; the dates remained far apart. The statement printed today showed exactly when the money had arrived. The old certificate held the time his son had already finished paying. A prompt sounded for the next customer. In {name}'s hands were two matching numbers and two dates that no column could combine.",
     "choices": [
       {
         "text": "Align the transaction record and certificate beneath the kiosk light",
@@ -366,7 +366,7 @@
   {
     "id": "arc_y3_cost_after_buried",
     "title": "A New Seat Outside the List",
-    "description": "At the entrance to a small redevelopment briefing, registered guests collected QR badges. {name}'s name was absent from the reception tablet. While the clerk searched again, an usher emerged from a side door and handed him a seat slip marked B-17 in pen and a white introduction card. It had no issue number or stamp, only the words \"Introduced by Lim Sangchul.\"\n\n\"Your name stays off the list. We only held the seat.\" The usher pointed to the closed side door, not the registration desk. The silence in which {name} had agreed to ask no more about the truth had been used first as permission for an unrecorded favor. Chairs scraped inside. Among guests wearing printed badges, B-17 waited with only a paper seat slip.",
+    "description": "At the entrance to a small redevelopment briefing, registered guests collected QR badges. {name}'s name was absent from the reception tablet. While the clerk searched again, an usher emerged from a side door and handed him a seat slip marked B-17 in pen and a white introduction card. It had no issue number or stamp, only the words \"Introduced by Im Sangchul.\"\n\n\"Your name stays off the list. We only held the seat.\" The usher pointed to the closed side door, not the registration desk. The silence in which {name} had agreed to ask no more about the truth had been used first as permission for an unrecorded favor. Chairs scraped inside. Among guests wearing printed badges, B-17 waited with only a paper seat slip.",
     "choices": [
       {
         "text": "Place the introduction card under the program and sit in B-17",
@@ -377,7 +377,7 @@
   {
     "id": "arc_y3_cost_after_distanced",
     "title": "The Unmarked Envelope at the Management Office",
-    "description": "A yellow document envelope waited on the storage rack in the management office of {name}'s current building. Only his name and unit appeared on the front; there was no sender, postal stamp, or tracking number. The manager opened the handover ledger. \"Someone from Lim Sangchul's Sinchon office left it in person. They only asked us to confirm the resident.\"\n\nThe current address {name} had kept outside their contact after cutting ties was written carefully across the envelope. The corner of a rectangular document pressed through the thin paper, but no title showed. The elevator home stood beside the management-office door. The relationship he had ended was waiting neither by phone nor at Sangchul's office, but in the storage slot beside the entrance he crossed every day.",
+    "description": "A yellow document envelope waited on the storage rack in the management office of {name}'s current building. Only his name and unit appeared on the front; there was no sender, postal stamp, or tracking number. The manager opened the handover ledger. \"Someone from Im Sangchul's Sinchon office left it in person. They only asked us to confirm the resident.\"\n\nThe current address {name} had kept outside their contact after cutting ties was written carefully across the envelope. The corner of a rectangular document pressed through the thin paper, but no title showed. The elevator home stood beside the management-office door. The relationship he had ended was waiting neither by phone nor at Sangchul's office, but in the storage slot beside the entrance he crossed every day.",
     "choices": [
       {
         "text": "Sign the management ledger and take the envelope with its seal intact",
@@ -407,7 +407,7 @@
   {
     "id": "arc_y3_truth_heard_by_hyunsu",
     "title": "The Copies Hyunsu Opened",
-    "description": "At a corner table in the café, Hyunsu aligned the copies {name} had handed him from the first page: the case number on the paid-in-full certificate, Park Sang-jin in the article, and Lim Sangchul in the closed registry. {name} had already told him what Sangchul said in the café and what answer he gave. The facts now lay before Hyunsu and could not be redirected to someone else.\n\nHyunsu stared at the papers before speaking. \"Hyung, so that man knew who you were from the beginning?\" When {name} nodded, Hyunsu's fingertips stopped. \"This isn't something that ends because the numbers match.\"\n\nIt was neither comfort nor a verdict. Copies and cooling coffee remained between them. He now had to decide how much of the burden to place in Hyunsu's hands.",
+    "description": "At a corner table in the café, Hyunsu aligned the copies {name} had handed him from the first page: the case number on the paid-in-full certificate, Park Sang-jin in the article, and Im Sangchul in the closed registry. {name} had already told him what Sangchul said in the café and what answer he gave. The facts now lay before Hyunsu and could not be redirected to someone else.\n\nHyunsu stared at the papers before speaking. \"Hyung, so that man knew who you were from the beginning?\" When {name} nodded, Hyunsu's fingertips stopped. \"This isn't something that ends because the numbers match.\"\n\nIt was neither comfort nor a verdict. Copies and cooling coffee remained between them. He now had to decide how much of the burden to place in Hyunsu's hands.",
     "choices": [
       {
         "text": "Add nothing and let him review every number and original line",
