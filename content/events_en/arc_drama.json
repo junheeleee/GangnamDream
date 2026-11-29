@@ -774,7 +774,7 @@
   {
     "id": "arc_y4_father_final_contact_called",
     "title": "One Connected Sentence",
-    "description": "His father was still on the line. {name} stood at the window, holding his phone in both hands. He heard the wheels of a hospital cart, then his father's short breaths. The seconds ticked up on the screen. Changwon was no closer.\n\n\"Minjun.\"\n\"Yes, Dad.\"\n\n{name} thought of bringing up how he'd decided on his own whether to visit that day or put it off. He could say he couldn't get to Changwon today. Or he could let his father speak first. He didn't want to do all the talking again.\n\nHis father caught his breath. {name} didn't rush to speak.",
+    "description": "His father was still on the line. {name} stood at the window, holding his phone in both hands. He heard the wheels of a hospital cart, then his father's short breaths. The seconds ticked up on the screen. Changwon was no closer.\n\n\"Son.\"\n\"Yes, Dad.\"\n\n{name} thought of bringing up how he'd decided on his own whether to visit that day or put it off. He could say he couldn't get to Changwon today. Or he could let his father speak first. He didn't want to do all the talking again.\n\nHis father caught his breath. {name} didn't rush to speak.",
     "choices": [
       {
         "text": "Admit that he decided alone whether to make or postpone the hospital visit",
