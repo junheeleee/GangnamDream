@@ -15308,6 +15308,7 @@ func _check_w185_father_departure() -> bool:
 	var paths := 0
 	var restores := 0
 	var memory_hits := {}
+	var direct_missed := 0
 	for bill_flag: String in W185_BILL_FLAGS:
 		for call_flag: String in W185_CALL_FLAGS:
 			memory_hits["%s&%s" % [bill_flag, call_flag]] = 0
@@ -15378,7 +15379,8 @@ func _check_w185_father_departure() -> bool:
 						return false
 					_story.call("_on_advance")
 					await _wait_stable()
-				if not bool(_story.get("_showing_choices")):
+				if not bool(_story.get("_showing_choices")) \
+						or _story.call("_visible_choice_indices", current) != [0, 1, 2]:
 					_fail("W185 did not reach its three authored choices")
 					return false
 				if not _expect_w185_communication(-1, -1, false, "W185 choices"):
@@ -15467,14 +15469,20 @@ func _check_w185_father_departure() -> bool:
 						or MetaProgression.data != before_meta:
 					_fail("W185 cut skipped the aftermath or changed applied state/gallery data")
 					return false
+				if choice == 2:
+					_story.call("_on_advance")
+					await _wait_stable()
+					if not await _missed_contact_direct(W185_FOLLOW_UPS[2], home):
+						return false
+					direct_missed += 1
 				paths += 1
 	for memory_key: String in memory_hits:
 		if int(memory_hits[memory_key]) != 5:
 			_fail("W185 combined memory coverage drifted for %s" % memory_key)
 			return false
-	print("W185_FATHER_DEPARTURE_OK paths=%d v4=%d memories=%d" % [
-		paths, restores, memory_hits.size()])
-	return paths == 30 and restores == 30 and memory_hits.size() == 6
+	print("W185_FATHER_DEPARTURE_OK paths=%d v4=%d memories=%d direct_missed=%d" % [
+		paths, restores, memory_hits.size(), direct_missed])
+	return paths == 30 and restores == 30 and memory_hits.size() == 6 and direct_missed == 10
 
 func _expect_w185_surface(home: String, departed: bool, label: String) -> bool:
 	var portrait := _story.get("_portrait_frame") as Control
@@ -15979,11 +15987,15 @@ func _check_w174_father_call() -> bool:
 				else:
 					missed += 1
 				var ending_id := W174_ANSWERED if decision == 0 else W174_MISSED
-				if not await _w174_read_to_choices(ending_id):
-					return false
-				var ending_choice := (language_index + route_index + decision) % 3
-				if not await _w174_expression_result(ending_choice):
-					return false
+				if ending_id == W174_MISSED:
+					if not await _missed_contact_direct(ending_id):
+						return false
+				else:
+					if not await _w174_read_to_choices(ending_id):
+						return false
+					var ending_choice := (language_index + route_index + decision) % 3
+					if not await _w174_expression_result(ending_choice):
+						return false
 				ending_choices += 1
 				paths += 1
 	await _remove_story()
@@ -15995,6 +16007,67 @@ func _check_w174_father_call() -> bool:
 	return paths == 30 and remembered == 10 and direct == 20 \
 		and connected == 15 and missed == 15 and choice_v4 == 5 \
 		and result_v4 == 5 and ending_choices == 30
+
+func _missed_contact_direct(event_id: String, home: String = "") -> bool:
+	var event: Dictionary = _story.get("_current")
+	var choices: Array = event.get("choices", [])
+	var before := _w174_public_state()
+	var is_ktx := event_id == W174_MISSED
+	if str(event.get("id", "")) != event_id or choices.size() != 4 \
+			or _story.call("_visible_choice_indices", event) != [3]:
+		_fail("%s must retain three historical results and offer only index 3" % event_id)
+		return false
+	# The product falls back to Korean when an overlay is missing. Comparing
+	# rendered pages only to the already-merged event would bless that fallback.
+	var language: String = LocaleManager.language
+	var directory := "events" if language == "ko" else "events_" + language
+	var authored_rows: Variant = JSON.parse_string(FileAccess.get_file_as_string(
+		"res://content/%s/arc_drama.json" % directory))
+	var localized: Dictionary = {}
+	if authored_rows is Array:
+		for source_row: Dictionary in authored_rows:
+			if source_row.get("id") == event_id:
+				localized = source_row
+				break
+	var localized_choices: Array = localized.get("choices", [])
+	if localized_choices.size() != 4 or event.get("description") != localized.get("description"):
+		_fail("%s lacks its complete %s authored surface" % [event_id, language])
+		return false
+	var old_counts: Array = W174_RESULT_COUNTS[W174_MISSED] if is_ktx else [2, 3, 2]
+	for index in range(4):
+		var row: Dictionary = choices[index]
+		var source_row: Dictionary = localized_choices[index]
+		var paragraphs := str(row.get("result_text", "")).split("\n\n", false).size()
+		if row.get("choice_kind") != "expression" or str(row.get("text", "")).strip_edges().is_empty() \
+				or source_row.get("text") != row.get("text") or source_row.get("result_text") != row.get("result_text") \
+				or paragraphs != (2 if index == 3 else int(old_counts[index])):
+			_fail("%s result at original index %d changed shape" % [event_id, index])
+			return false
+	for result in [false, true]:
+		var expected: String = str(choices[3]["result_text"]) if result \
+			else str(_story.call("_resolved_story_description", event))
+		var pages: Array = (_story.get("_paragraphs") as Array).duplicate()
+		if pages.is_empty() or not _m23_same_prose(pages, str(_story.call("_fmt", expected))) \
+				or int(_story.call("_story_source_paragraph_count")) != (2 if result else 3) \
+				or bool(_story.get("_pending_after_result")) != result \
+				or (result and int(_story.get("_pending_result_choice_index")) != 3):
+			_fail("%s lost the authored %s or directly applied a different result" % [event_id, "result" if result else "intro"])
+			return false
+		for page in range(pages.size()):
+			await _finish_page()
+			if _w174_public_state() != before or bool(_story.get("_showing_choices")) \
+					or (_story.get("_choice_box") as Control).visible or int(_story.get("_para_index")) != page:
+				_fail("%s direct reading changed state, skipped text or opened a choice dock" % event_id)
+				return false
+			if is_ktx:
+				if not _w174_surface(event_id, false, "W174 missed"):
+					return false
+			elif not _expect_surface(home, "oneroom", "W185 missed"):
+				return false
+			if not result or page + 1 < pages.size():
+				_story.call("_on_advance")
+				await _wait_stable()
+	return true
 
 func _w174_selector(artifact: bool) -> bool:
 	var expected := W174_ROOT if artifact else W174_NUMBER
