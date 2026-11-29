@@ -71,7 +71,7 @@
       },
       {
         "text": "Take the addendum to Daeun first.",
-        "result_text": "Beside the cafe's closing checklist, {name} placed the papers before Daeun with the signature field still blank. He first told her that, as he left the meeting room, Sangchul had said the deadline was that day.\n\nDaeun opened the page bearing her name before the page of figures. Her finger stopped on WEEKENDS AND NIGHTS.\n\"Tell me what I'm lending you first, Minjun. Is it my name or all the time after it? I decide after that.\""
+        "result_text": "Beside the cafe's closing checklist, {name} placed the papers before Daeun with the signature field still blank. He first told her that, as he left the meeting room, Sangchul had said the deadline was that day.\n\nDaeun opened the page bearing her name before the page of figures. Her finger stopped on WEEKENDS AND NIGHTS.\n\"Tell me what I'm lending you first, {name}. Is it my name or all the time after it? I decide after that.\""
       }
     ]
   },

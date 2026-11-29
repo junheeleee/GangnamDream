@@ -56948,6 +56948,159 @@
           }
         }
       }
+    },
+    {
+      "order": "ORDER-833-W204-207-DAEUN-ADDRESS-20261129",
+      "group": "events",
+      "kind": "source_bound_correction",
+      "roots": [
+        "arc_y5_after_goal_daeun",
+        "arc_y5_final_offer"
+      ],
+      "source_leaves": 2,
+      "source_review": "Daeun addresses the named player, without changing the reserved time, the relative cost of a decision or the unsigned proposal.",
+      "machine_validation": "PASS",
+      "rendered_review": "OPEN",
+      "native_review": "OPEN",
+      "target_leaves_by_locale": {
+        "ja": 2,
+        "zh-CN": 2,
+        "zh-TW": 2
+      },
+      "new_coverage_by_locale": {
+        "ja": 0,
+        "zh-CN": 0,
+        "zh-TW": 0
+      },
+      "official_receipt_headers_by_locale": {
+        "ja": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "ja",
+          "source_revision": "4b185e340fd15fd2fb9452fb2478b2c34412c377",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "c6b33539b2727127fb85782cd7fd8fb5ffcac13eda6f21ba2ffe05963b13d9f1",
+          "selection_sha256": "815b6d9226999c27feabcce8a58d9c151cd29a44caa8ad9da488a87982da5b3d",
+          "count": 2,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "4d0fdcd29f57ed3fbe3746c415e732b65d859aaad8461db9360550aff99d16e6"
+        },
+        "zh-CN": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "zh-CN",
+          "source_revision": "4b185e340fd15fd2fb9452fb2478b2c34412c377",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "c6b33539b2727127fb85782cd7fd8fb5ffcac13eda6f21ba2ffe05963b13d9f1",
+          "selection_sha256": "0650e763cd19f5bd7f579849a8e3839f3dd61ed0f42bb92aaaa788f2b4de413f",
+          "count": 2,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "851b01dd15dfbeb9c88e7b2e5a042992a5b7a5d3f10533db3dcde45cebfe74e3"
+        },
+        "zh-TW": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "zh-TW",
+          "source_revision": "4b185e340fd15fd2fb9452fb2478b2c34412c377",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "c6b33539b2727127fb85782cd7fd8fb5ffcac13eda6f21ba2ffe05963b13d9f1",
+          "selection_sha256": "4047b47734f237b2611b25837ed6634aadb455ef2d99a3cfa051e4d74a4452c4",
+          "count": 2,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "b7a10f244f8bceb25afad7981c1aee39ca93ae8d302a62b9752f097f09e8320e"
+        }
+      },
+      "receipt_sha256_by_locale": {
+        "ja": "141d4d7c369487868c1c2ba6276e9b8fc5da3b8877338fcda27d4351ebdc8258",
+        "zh-CN": "4694576f74539bf6bac927f6723c484f168415a98ef0a1fc3287e512034c231e",
+        "zh-TW": "fe2426286e664ac9e66b28be3328281d13950b908a7a9fef494527f6f2c7d6a6"
+      },
+      "response_file_sha256_by_locale": {
+        "ja": "0adf7ab64f442a7c44b8ab76d0b88dd45983a5ced05693a0a1600a97a4369667",
+        "zh-CN": "4b3fc386c1a619bfec4aceb8531a6799dddd52b60b978addf449b1fd4f2f2fa9",
+        "zh-TW": "206e0ae235ebed89a83666f2318678febfe3e31cbe5661a43b71126f4aa982ee"
+      },
+      "previous_target_sha256_by_locale": {
+        "ja": {
+          "events:arc_y5_after_goal_daeun:/description": "2b3541481eb6c161cfe39466cb5aa3acc37982cdb24d693b87eee78ddd707756",
+          "events:arc_y5_final_offer:/choices/2/result_text": "6fde680f5a311cf2338b6f0a2b421434686125a277174ff4665d4aac76ef09d3"
+        },
+        "zh-CN": {
+          "events:arc_y5_after_goal_daeun:/description": "05ab11073f9f8aca2c4e02c78d98f989108a1d585eae40f635d5fa0236d698c2",
+          "events:arc_y5_final_offer:/choices/2/result_text": "d4db67f1762f9b51cba8a178f095e388e7d4c6886f8dcb7c1ada132723c64313"
+        },
+        "zh-TW": {
+          "events:arc_y5_after_goal_daeun:/description": "087b003757e83ce5f32d6bbba84efa0a984df0c2a6ef0642f6a220cf55a68662",
+          "events:arc_y5_final_offer:/choices/2/result_text": "36ec60d868e487f44b236a814ee99dd6daa71547a4dcaee348500ab1b4a36996"
+        }
+      },
+      "superseded_acceptance_by_locale": {
+        "ja": {
+          "events:arc_y5_after_goal_daeun:/description": {
+            "source_sha256": "4b211849b2c59b27719798a7f61e42e8ca8c8d51a8dc4fe72887cd0a52ad685f",
+            "target_sha256": "2b3541481eb6c161cfe39466cb5aa3acc37982cdb24d693b87eee78ddd707756"
+          },
+          "events:arc_y5_final_offer:/choices/2/result_text": {
+            "source_sha256": "c25a4d36b9b20211b39e6c8106139fff4ddf7744c75b707b5a4a29c961999dad",
+            "target_sha256": "6fde680f5a311cf2338b6f0a2b421434686125a277174ff4665d4aac76ef09d3"
+          }
+        },
+        "zh-CN": {
+          "events:arc_y5_after_goal_daeun:/description": {
+            "source_sha256": "4b211849b2c59b27719798a7f61e42e8ca8c8d51a8dc4fe72887cd0a52ad685f",
+            "target_sha256": "05ab11073f9f8aca2c4e02c78d98f989108a1d585eae40f635d5fa0236d698c2"
+          },
+          "events:arc_y5_final_offer:/choices/2/result_text": {
+            "source_sha256": "c25a4d36b9b20211b39e6c8106139fff4ddf7744c75b707b5a4a29c961999dad",
+            "target_sha256": "d4db67f1762f9b51cba8a178f095e388e7d4c6886f8dcb7c1ada132723c64313"
+          }
+        },
+        "zh-TW": {
+          "events:arc_y5_after_goal_daeun:/description": {
+            "source_sha256": "4b211849b2c59b27719798a7f61e42e8ca8c8d51a8dc4fe72887cd0a52ad685f",
+            "target_sha256": "087b003757e83ce5f32d6bbba84efa0a984df0c2a6ef0642f6a220cf55a68662"
+          },
+          "events:arc_y5_final_offer:/choices/2/result_text": {
+            "source_sha256": "c25a4d36b9b20211b39e6c8106139fff4ddf7744c75b707b5a4a29c961999dad",
+            "target_sha256": "36ec60d868e487f44b236a814ee99dd6daa71547a4dcaee348500ab1b4a36996"
+          }
+        }
+      },
+      "acceptance_by_locale": {
+        "ja": {
+          "events:arc_y5_after_goal_daeun:/description": {
+            "source_sha256": "292862a7a35d910bfd5c8ac0be8ff4745763a09e28a7c85b6990a03ca45f8cdb",
+            "target_sha256": "865310eafbb03673aff57ab4eb6d697dffb5a20aa37a61d370902d25132ce07d"
+          },
+          "events:arc_y5_final_offer:/choices/2/result_text": {
+            "source_sha256": "c3bf2cfc28abbcb9c8bab4a2ba23bdd10644abb151ca3bcbdd8f727617ef02ca",
+            "target_sha256": "bd8856cb0c9173d6dffcbd1da8a5acfe8c34c6f6f88109d4d35783dbbb0292aa"
+          }
+        },
+        "zh-CN": {
+          "events:arc_y5_after_goal_daeun:/description": {
+            "source_sha256": "292862a7a35d910bfd5c8ac0be8ff4745763a09e28a7c85b6990a03ca45f8cdb",
+            "target_sha256": "b9374a54b9ad1ea5ec954c40bdd7ee2b670cea2f5fe4fa8218a4b83298f609f1"
+          },
+          "events:arc_y5_final_offer:/choices/2/result_text": {
+            "source_sha256": "c3bf2cfc28abbcb9c8bab4a2ba23bdd10644abb151ca3bcbdd8f727617ef02ca",
+            "target_sha256": "e4205a71fa4b38bfa1b1602b42d6c2e7cb0d50e0305cae367447e61c64c25ec5"
+          }
+        },
+        "zh-TW": {
+          "events:arc_y5_after_goal_daeun:/description": {
+            "source_sha256": "292862a7a35d910bfd5c8ac0be8ff4745763a09e28a7c85b6990a03ca45f8cdb",
+            "target_sha256": "975f797dbfdf621c0894c1d27604b18daf118920926c62075d0ff55f96196c59"
+          },
+          "events:arc_y5_final_offer:/choices/2/result_text": {
+            "source_sha256": "c3bf2cfc28abbcb9c8bab4a2ba23bdd10644abb151ca3bcbdd8f727617ef02ca",
+            "target_sha256": "3adfecadc6ad30c90b7aa14337f5e4741c775522ebe9771398e9b32528801c30"
+          }
+        }
+      }
     }
   ],
   "accepted": {
@@ -66153,8 +66306,8 @@
         "target_sha256": "732b0d509822c2410ff18c17fd56cb32e19a3f27c349d0a2ea163c873c2a80ac"
       },
       "events:arc_y5_after_goal_daeun:/description": {
-        "source_sha256": "4b211849b2c59b27719798a7f61e42e8ca8c8d51a8dc4fe72887cd0a52ad685f",
-        "target_sha256": "2b3541481eb6c161cfe39466cb5aa3acc37982cdb24d693b87eee78ddd707756"
+        "source_sha256": "292862a7a35d910bfd5c8ac0be8ff4745763a09e28a7c85b6990a03ca45f8cdb",
+        "target_sha256": "865310eafbb03673aff57ab4eb6d697dffb5a20aa37a61d370902d25132ce07d"
       },
       "events:arc_y5_after_goal_daeun:/title": {
         "source_sha256": "56f374dc84b91ad70fa13cd70c4c45c883688f93bd2e0b0d7f238344a87f93bc",
@@ -66309,8 +66462,8 @@
         "target_sha256": "1ad7c54afa2d82848420dd2b651d9ae5d72c49029933e9ccf561da25e3920b24"
       },
       "events:arc_y5_final_offer:/choices/2/result_text": {
-        "source_sha256": "c25a4d36b9b20211b39e6c8106139fff4ddf7744c75b707b5a4a29c961999dad",
-        "target_sha256": "6fde680f5a311cf2338b6f0a2b421434686125a277174ff4665d4aac76ef09d3"
+        "source_sha256": "c3bf2cfc28abbcb9c8bab4a2ba23bdd10644abb151ca3bcbdd8f727617ef02ca",
+        "target_sha256": "bd8856cb0c9173d6dffcbd1da8a5acfe8c34c6f6f88109d4d35783dbbb0292aa"
       },
       "events:arc_y5_final_offer:/choices/2/text": {
         "source_sha256": "bd7c88658b6d645e812fd593b6b85076b6921098f8c689bfd2ec8e15b5f49318",
@@ -119427,8 +119580,8 @@
         "target_sha256": "09ad1057b0324452f5a09bc095d87fc2792c4eda61d0714baeaa091f5cde5d6e"
       },
       "events:arc_y5_after_goal_daeun:/description": {
-        "source_sha256": "4b211849b2c59b27719798a7f61e42e8ca8c8d51a8dc4fe72887cd0a52ad685f",
-        "target_sha256": "05ab11073f9f8aca2c4e02c78d98f989108a1d585eae40f635d5fa0236d698c2"
+        "source_sha256": "292862a7a35d910bfd5c8ac0be8ff4745763a09e28a7c85b6990a03ca45f8cdb",
+        "target_sha256": "b9374a54b9ad1ea5ec954c40bdd7ee2b670cea2f5fe4fa8218a4b83298f609f1"
       },
       "events:arc_y5_after_goal_daeun:/title": {
         "source_sha256": "56f374dc84b91ad70fa13cd70c4c45c883688f93bd2e0b0d7f238344a87f93bc",
@@ -119583,8 +119736,8 @@
         "target_sha256": "f28f1e0b786f856e91366e9bfe63381965f76d2358e569ec43db440661cd0c49"
       },
       "events:arc_y5_final_offer:/choices/2/result_text": {
-        "source_sha256": "c25a4d36b9b20211b39e6c8106139fff4ddf7744c75b707b5a4a29c961999dad",
-        "target_sha256": "d4db67f1762f9b51cba8a178f095e388e7d4c6886f8dcb7c1ada132723c64313"
+        "source_sha256": "c3bf2cfc28abbcb9c8bab4a2ba23bdd10644abb151ca3bcbdd8f727617ef02ca",
+        "target_sha256": "e4205a71fa4b38bfa1b1602b42d6c2e7cb0d50e0305cae367447e61c64c25ec5"
       },
       "events:arc_y5_final_offer:/choices/2/text": {
         "source_sha256": "bd7c88658b6d645e812fd593b6b85076b6921098f8c689bfd2ec8e15b5f49318",
@@ -179485,8 +179638,8 @@
         "target_sha256": "d0e52a436c20f2557a08f799e15d2a8047caba3331db83c8ec31150528b2eea3"
       },
       "events:arc_y5_after_goal_daeun:/description": {
-        "source_sha256": "4b211849b2c59b27719798a7f61e42e8ca8c8d51a8dc4fe72887cd0a52ad685f",
-        "target_sha256": "087b003757e83ce5f32d6bbba84efa0a984df0c2a6ef0642f6a220cf55a68662"
+        "source_sha256": "292862a7a35d910bfd5c8ac0be8ff4745763a09e28a7c85b6990a03ca45f8cdb",
+        "target_sha256": "975f797dbfdf621c0894c1d27604b18daf118920926c62075d0ff55f96196c59"
       },
       "events:arc_y5_after_goal_daeun:/title": {
         "source_sha256": "56f374dc84b91ad70fa13cd70c4c45c883688f93bd2e0b0d7f238344a87f93bc",
@@ -179641,8 +179794,8 @@
         "target_sha256": "27d1527f714b67938460a6acfba043d21a509aa3cb4376a3c0ec3e60d2afc5a6"
       },
       "events:arc_y5_final_offer:/choices/2/result_text": {
-        "source_sha256": "c25a4d36b9b20211b39e6c8106139fff4ddf7744c75b707b5a4a29c961999dad",
-        "target_sha256": "36ec60d868e487f44b236a814ee99dd6daa71547a4dcaee348500ab1b4a36996"
+        "source_sha256": "c3bf2cfc28abbcb9c8bab4a2ba23bdd10644abb151ca3bcbdd8f727617ef02ca",
+        "target_sha256": "3adfecadc6ad30c90b7aa14337f5e4741c775522ebe9771398e9b32528801c30"
       },
       "events:arc_y5_final_offer:/choices/2/text": {
         "source_sha256": "bd7c88658b6d645e812fd593b6b85076b6921098f8c689bfd2ec8e15b5f49318",
@@ -230342,7 +230495,7 @@
       }
     }
   },
-  "accepted_sha256": "f652194d7aed71ef9e69e6515e6dca5bf3322e787a05e839c013370aa8348dfb",
+  "accepted_sha256": "44d962f22de9ad3f4b926d353e8aa8b3fa5cdcf36ea1a21e9876542892caf0cf",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {
