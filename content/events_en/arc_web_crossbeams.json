@@ -2,7 +2,10 @@
   {
     "id": "arc_jaehyuk_sangchul_echo",
     "title": "The Same Kind of Man",
-    "description": "Jaehyuk came up somehow.\nA friend who talks about investments, a buddy from his army days.\n\nSangchul set down his coffee and smiled for a second.\n\n\"That friend of yours — he got taken first, I'd bet.\"\n\nMinjun froze. It was word for word what Jaehyuk had said at the pojangmacha, eyes glassy: 'honestly, I got taken too.'\n\n\"And then someone told him he'd be good at it. Told him to try running it himself.\"\nSangchul looked out the window.\n\"That's how everyone crosses over. From victim — to the next thing.\"\n\nMinjun couldn't tell whether the man was talking about Jaehyuk, or about himself.",
+    "description": "“I had an army buddy called Jaehyuk. He talked to me about investing once.”\n\nSangchul gave a small smile as he set down his cup.\n\n“I bet somebody took him for a ride first.”\n\n{name} stopped with his cup halfway to his mouth. At the tent bar, Jaehyuk had said, ‘I got burned too, back then.’\n\n“Then somebody must've said, ‘You'd be good at this. Why don't you run it yourself?’” Sangchul looked out the window. “First it's your own money you put in. Next thing you know, you're asking somebody else for theirs.”\n\n{name} had been about to say something else about Jaehyuk. Sangchul was still looking out the window.",
+    "description_if_known": {
+      "arc_jaehyuk_aftermath_seen": "“I read about a group that got caught running an investment scam. I knew one of the names. Choi Jaehyuk. We served together.”\n\nSangchul gave a small smile as he set down his cup.\n\n“I bet somebody took him for a ride first.”\n\n{name} stopped with his cup halfway to his mouth. At the tent bar, Jaehyuk had said, ‘I got burned too, back then.’\n\n“Then somebody must've said, ‘You'd be good at this. Why don't you run it yourself?’” Sangchul looked out the window. “First it's your own money you put in. Next thing you know, you're asking somebody else for theirs.”\n\n{name} had been about to say something else about Jaehyuk. Sangchul was still looking out the window."
+    },
     "choices": [
       {
         "text": "\"Did that happen to you too, Sangchul?\"",

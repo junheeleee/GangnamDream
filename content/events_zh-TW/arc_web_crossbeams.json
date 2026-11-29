@@ -2,7 +2,7 @@
   {
     "id": "arc_jaehyuk_sangchul_echo",
     "title": "同一種人",
-    "description": "不知怎麼，聊到了 Jaehyuk。\n說有個朋友會聊投資的事，以前是軍中的同梯。\n\nIm Sangchul 放下咖啡，短短笑了一下。\n\n「那個朋友，一開始應該也是受害者吧。」\n\nMinjun 愣了一下。Jaehyuk 曾在韓國路邊攤，眼神混濁地說過「其實，我也被騙過」，一模一樣。\n\n「然後，大概有人對他說，你很會這個，自己做做看吧。」\nIm Sangchul 看向窗外。\n「大家都是這樣跨過去的。從受害者——走到另一邊。」\n\nMinjun 不知道，眼前這個人究竟是在說 Jaehyuk，還是在說自己。",
+    "description": "「我有個當兵的同梯，叫 Jaehyuk。以前他跟我提過投資的事。」\n\nSangchul 嘴角微微揚起，放下咖啡杯。\n\n「你那個同梯，一開始大概也被騙過吧。」\n\n{name}杯子端到一半，手停了下來。Jaehyuk 在韓國路邊攤說過這句話：「其實一開始，我也是被騙的。」\n\n「後來應該有人跟他說，你很適合做這個，自己試試看啊。」\nSangchul 望向窗外。\n「一開始是自己拿錢出來投，不知不覺，換他開口叫別人投錢了。」\n\n{name}還想再說點 Jaehyuk 的事，話到嘴邊又停了。Sangchul 仍看著窗外。",
     "choices": [
       {
         "text": "「Sangchul 以前也這樣嗎？」",
@@ -12,7 +12,10 @@
         "text": "「我不會那樣。」",
         "result_text": "Im Sangchul 這次真的笑了。\n「大家都這麼說。」\n\n那句話像威脅，也像警告，又像只是疲憊的事實。\nMinjun 無法甩掉一個念頭：Jaehyuk 應該也曾在某個時候，說過同樣的「我不會那樣」。"
       }
-    ]
+    ],
+    "description_if_known": {
+      "arc_jaehyuk_aftermath_seen": "「我看到一篇新聞，說有個投資詐騙集團被抓了。裡面有我一個同梯的名字。Choi Jaehyuk。」\n\nSangchul 嘴角微微揚起，放下咖啡杯。\n\n「你那個同梯，一開始大概也被騙過吧。」\n\n{name}杯子端到一半，手停了下來。Jaehyuk 在韓國路邊攤說過這句話：「其實一開始，我也是被騙的。」\n\n「後來應該有人跟他說，你很適合做這個，自己試試看啊。」\nSangchul 望向窗外。\n「一開始是自己拿錢出來投，不知不覺，換他開口叫別人投錢了。」\n\n{name}還想再說點 Jaehyuk 的事，話到嘴邊又停了。Sangchul 仍看著窗外。"
+    }
   },
   {
     "id": "arc_jiyeon_father_records",

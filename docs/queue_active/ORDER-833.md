@@ -6,7 +6,7 @@
 
 3~5년 차 추가 인계: [830 완료 뒤 실행](../queue_backlog/ORDER-833-Y3-Y5-HANDOFF.md).
 
-[x] [W190 CI](../queue_archive/ORDER-833-W190-CI.md) · [W112](../queue_archive/ORDER-833-W112.md) · [W133](../queue_archive/ORDER-833-W133.md) · [W134·143](../queue_archive/ORDER-833-SANGCHUL-NEWS.md)
+[x] [W190 CI](../queue_archive/ORDER-833-W190-CI.md) · [W112](../queue_archive/ORDER-833-W112.md) · [W125](../queue_archive/ORDER-833-W125.md) · [W133](../queue_archive/ORDER-833-W133.md) · [W134·143](../queue_archive/ORDER-833-SANGCHUL-NEWS.md)
 
 ### [x] 2026-11-22 W188 P0 1단위 — 사망 통보·회수·W190 유품
 

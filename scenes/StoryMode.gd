@@ -62,6 +62,7 @@ const W57_CHANGWON_GATE := "changwon_station_arrival_gate"
 const W57_MEDICATION_TABLE := "changwon_home_medication_table"
 const W57_MEDICATION_CUTS := preload("res://assets/w57_medication_result_cuts.tres")
 const W117_JAEHYUK_COUNTER := "arc_jaehyuk_04b_counter"
+const W125_CAFE_ECHO := "arc_jaehyuk_sangchul_echo"
 const W117_POLICE_RECEPTION := "police_evidence_reception"
 const W117_COUNTER_CUTS := preload("res://assets/w117_jaehyuk_counter_cuts.tres")
 const M27_JAEHYUK_PITCH := "arc_jaehyuk_03_pitch"
@@ -4206,6 +4207,8 @@ func _refresh_story_speaker_language() -> void:
 	_update_communication_badge(
 		str(_current_presentation.get("channel", "in_person")),
 		str(_current_presentation.get("state", "")))
+	if _sync_w125_cafe_nameplate():
+		return
 	if _story_nameplate_hidden() or (_showing_choices and str(_current.get("id", "")) in \
 			[W112_FATHER_CALL, W117_JAEHYUK_COUNTER]):
 		if is_instance_valid(_name_panel):
@@ -7531,6 +7534,25 @@ func _remote_name_suffix() -> String:
 func _story_nameplate_hidden() -> bool:
 	return str(_current_presentation.get("nameplate_role", "auto")) == "hidden"
 
+## Sangchul stays across the table even while the player speaks. Use the
+## authored paragraph, not translated words or the number of wrapped pages.
+func _sync_w125_cafe_nameplate() -> bool:
+	if str(_current.get("id", "")) != W125_CAFE_ECHO \
+			or not is_instance_valid(_name_panel) or not is_instance_valid(_name_tag):
+		return false
+	var source := _story_source_paragraph_index(_para_index)
+	var speaker := ""
+	if not _showing_choices:
+		if not _pending_after_result and source == 0:
+			speaker = LocaleManager.localize_player_name(_story_player_display_name())
+		elif (not _pending_after_result and source in [2, 4]) \
+				or (_pending_after_result and ((_pending_result_choice_index == 0 and source == 1) \
+				or (_pending_result_choice_index == 1 and source == 0))):
+			speaker = str(ImageRegistry.get_person_info("sangchul_normal").get("name", ""))
+	_name_tag.text = speaker
+	_name_panel.visible = not speaker.is_empty()
+	return true
+
 func _show_portrait(portrait_id: String, bg_only: bool = false):
 	# The umbrella is wider than the regular portrait frame. Keep its canopy
 	# intact rather than filling the frame by trimming both sides.
@@ -7581,6 +7603,7 @@ func _show_portrait(portrait_id: String, bg_only: bool = false):
 	else:
 		if _name_panel:
 			_name_panel.visible = false
+	_sync_w125_cafe_nameplate()
 	if is_instance_valid(_name_panel):
 		if _story_scene_transition_active and _name_panel.visible:
 			_name_panel.modulate = Color(1, 1, 1, 0)
@@ -8750,6 +8773,7 @@ func _maybe_play_physical_cue(event_id: String) -> void:
 	AudioManager.play(sound_id, float(contract.get("volume_db", -5.0)))
 
 func _start_typing(full_text: String, live_advance: bool = false):
+	_sync_w125_cafe_nameplate()
 	_type_full = full_text
 	_w208_scan_reveal_at = -1
 	_w190_paper_reveal_at = -1
@@ -9163,6 +9187,7 @@ func _show_choices():
 		return
 	_apply_story_surface_palette(_current_uses_cg)
 	_showing_choices = true
+	_sync_w125_cafe_nameplate()
 	_sync_w239_empty_chair()
 	if str(_current.get("id", "")) == M23_PARENTS:
 		_apply_m23_parents_surface()

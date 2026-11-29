@@ -48818,6 +48818,146 @@
           }
         }
       }
+    },
+    {
+      "order": "ORDER-833-W125-JAEHYUK-PAST-PITCH-20261129",
+      "group": "events",
+      "kind": "source_bound_addition_and_correction",
+      "roots": [
+        "arc_jaehyuk_sangchul_echo"
+      ],
+      "source_leaves": 2,
+      "source_review": "Korean direct comparison. Distinguish old pitch from known arrest article. Reuse the original military friend’s words in the food stall; Sangchul guesses, the player remembers.",
+      "machine_validation": "PASS",
+      "rendered_review": "OPEN",
+      "native_review": "OPEN",
+      "target_leaves_by_locale": {
+        "ja": 2,
+        "zh-CN": 2,
+        "zh-TW": 2
+      },
+      "new_coverage_by_locale": {
+        "ja": 1,
+        "zh-CN": 1,
+        "zh-TW": 1
+      },
+      "official_receipt_headers_by_locale": {
+        "ja": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "ja",
+          "source_revision": "a9a152760cb16823de174db52c17561c54478ac4",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "2a24d126915ca1d0ffedc61d835b01ae53959e51eae194917f96d34ab42aec3a",
+          "selection_sha256": "025d0db1a2e8c3d1642a863911ce231203076bd8e153670b524ef7ea1619f96f",
+          "count": 2,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "46caf874177828220092e5b044635f68dc57016795844720d8e529e2c171fe9e"
+        },
+        "zh-CN": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "zh-CN",
+          "source_revision": "a9a152760cb16823de174db52c17561c54478ac4",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "2a24d126915ca1d0ffedc61d835b01ae53959e51eae194917f96d34ab42aec3a",
+          "selection_sha256": "b095918c8dbc010cc811f5b5ff60ed8c4fd872abb434ae411bd38f5242e801c1",
+          "count": 2,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "3c63ca909ad89f011a4a1be1b2dcf24b50f4f02aa28b54d81160d802e496de85"
+        },
+        "zh-TW": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "zh-TW",
+          "source_revision": "a9a152760cb16823de174db52c17561c54478ac4",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "2a24d126915ca1d0ffedc61d835b01ae53959e51eae194917f96d34ab42aec3a",
+          "selection_sha256": "e49782b300337e4929ebad625946b46508baf5ff37bed5201a16ffea4e236de7",
+          "count": 2,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "544ec3ba43f4db9c03111b29b8209f85642b5bdb40f976c206f4cf9524b24d66"
+        }
+      },
+      "receipt_sha256_by_locale": {
+        "ja": "076e14dbee6b235811e984475885ece4146e8fdfd9ebda1a892911c233f8bd5b",
+        "zh-CN": "2a9705f10fa427f24340f026259d098048e716e81921d9fb376d63b7d6c45ec9",
+        "zh-TW": "dc609dd62ee085eb6f04404b9f9f021c34bb89fcb059d9a66361e5869d684011"
+      },
+      "response_file_sha256_by_locale": {
+        "ja": "ab46a76302f70b3d48e6404c1a89a5854176d254508624db9ccde73900ae83a7",
+        "zh-CN": "37c5e767dc8cf4314b1916240d821b3aa0fb5a536fb86de37b7a46a436ff8d55",
+        "zh-TW": "589f713e4c21834c4d76596b14b2ac5c91853c4ea3ab309cca5fb4edeebdc829"
+      },
+      "previous_target_sha256_by_locale": {
+        "ja": {
+          "events:arc_jaehyuk_sangchul_echo:/description": "6365980bf82aaf901119352e1470def56f0c835b8e8545de9925807671a00537",
+          "events:arc_jaehyuk_sangchul_echo:/description_if_known/arc_jaehyuk_aftermath_seen": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        "zh-CN": {
+          "events:arc_jaehyuk_sangchul_echo:/description": "d2577837a2672df5f72d514511acfdb987683a70cf3e9f73852261d7189bb2e1",
+          "events:arc_jaehyuk_sangchul_echo:/description_if_known/arc_jaehyuk_aftermath_seen": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        "zh-TW": {
+          "events:arc_jaehyuk_sangchul_echo:/description": "5d82779d5bd410e18f714acbc36b322e198b20496bc7f8845d35e7458856ccca",
+          "events:arc_jaehyuk_sangchul_echo:/description_if_known/arc_jaehyuk_aftermath_seen": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        }
+      },
+      "superseded_acceptance_by_locale": {
+        "ja": {
+          "events:arc_jaehyuk_sangchul_echo:/description": {
+            "source_sha256": "fa125c2d149d683c7f43f1c7049605528163991d6dffc6f9f9fb2aa43b9f611c",
+            "target_sha256": "6365980bf82aaf901119352e1470def56f0c835b8e8545de9925807671a00537"
+          }
+        },
+        "zh-CN": {
+          "events:arc_jaehyuk_sangchul_echo:/description": {
+            "source_sha256": "fa125c2d149d683c7f43f1c7049605528163991d6dffc6f9f9fb2aa43b9f611c",
+            "target_sha256": "d2577837a2672df5f72d514511acfdb987683a70cf3e9f73852261d7189bb2e1"
+          }
+        },
+        "zh-TW": {
+          "events:arc_jaehyuk_sangchul_echo:/description": {
+            "source_sha256": "fa125c2d149d683c7f43f1c7049605528163991d6dffc6f9f9fb2aa43b9f611c",
+            "target_sha256": "5d82779d5bd410e18f714acbc36b322e198b20496bc7f8845d35e7458856ccca"
+          }
+        }
+      },
+      "acceptance_by_locale": {
+        "ja": {
+          "events:arc_jaehyuk_sangchul_echo:/description": {
+            "source_sha256": "fec7e12b9af7104c08cc7659532f79cff1f76ef9b69904a16b1fe747fdb68c26",
+            "target_sha256": "fefdd1a105e4ed397dda64e961c626942b01064b324da09e9c80d3312fd09c08"
+          },
+          "events:arc_jaehyuk_sangchul_echo:/description_if_known/arc_jaehyuk_aftermath_seen": {
+            "source_sha256": "b93142f8acf7b7df20fc49ee6e4ddecf06cd8677fa7272dc6a32bdb51531e0d5",
+            "target_sha256": "e9b8dd9f7c697fcb6a32e315870c79e39296ab4b5dbe5c82a3a9830c6b66a073"
+          }
+        },
+        "zh-CN": {
+          "events:arc_jaehyuk_sangchul_echo:/description": {
+            "source_sha256": "fec7e12b9af7104c08cc7659532f79cff1f76ef9b69904a16b1fe747fdb68c26",
+            "target_sha256": "4474144b92d4e8c77e3c21eded89b1c846ededd6f80fb33cebc01ce807047c76"
+          },
+          "events:arc_jaehyuk_sangchul_echo:/description_if_known/arc_jaehyuk_aftermath_seen": {
+            "source_sha256": "b93142f8acf7b7df20fc49ee6e4ddecf06cd8677fa7272dc6a32bdb51531e0d5",
+            "target_sha256": "a417371accf87d863f2390c59e9bb6aae3d2ed4d8d140828c40c62c88697614c"
+          }
+        },
+        "zh-TW": {
+          "events:arc_jaehyuk_sangchul_echo:/description": {
+            "source_sha256": "fec7e12b9af7104c08cc7659532f79cff1f76ef9b69904a16b1fe747fdb68c26",
+            "target_sha256": "74a93eec971625dbc40ef5b30a9f19572ec4d016a805a31cc6e82f896edd834d"
+          },
+          "events:arc_jaehyuk_sangchul_echo:/description_if_known/arc_jaehyuk_aftermath_seen": {
+            "source_sha256": "b93142f8acf7b7df20fc49ee6e4ddecf06cd8677fa7272dc6a32bdb51531e0d5",
+            "target_sha256": "cbd77a1709356895bdcf47f40d3e05eb83eb6af4f4a03a1b01b0d07c1bebecce"
+          }
+        }
+      }
     }
   ],
   "accepted": {
@@ -94523,8 +94663,8 @@
         "target_sha256": "c0dd08a310253a400bf70db88802f60becb3803441e3cc0029b92fc5e8287dba"
       },
       "events:arc_jaehyuk_sangchul_echo:/description": {
-        "source_sha256": "fa125c2d149d683c7f43f1c7049605528163991d6dffc6f9f9fb2aa43b9f611c",
-        "target_sha256": "6365980bf82aaf901119352e1470def56f0c835b8e8545de9925807671a00537"
+        "source_sha256": "fec7e12b9af7104c08cc7659532f79cff1f76ef9b69904a16b1fe747fdb68c26",
+        "target_sha256": "fefdd1a105e4ed397dda64e961c626942b01064b324da09e9c80d3312fd09c08"
       },
       "events:arc_jaehyuk_sangchul_echo:/title": {
         "source_sha256": "dda2e5b531aa89a3665e703cdd5d184375803bdcb08e99fdf6ce396d21b0250b",
@@ -102037,6 +102177,10 @@
       "events:arc_sangchul_year3_father_passed:/description_if_known/arc_sangchul_reckoning_seen&sangchul_reported": {
         "source_sha256": "e5782985497851284fa55845f3e46d41559a8551746f29608837a9d385935cc8",
         "target_sha256": "ce01f230034fb1260f6c90b774b9ba34cd3cf74af45b240382ba14c69201f2ac"
+      },
+      "events:arc_jaehyuk_sangchul_echo:/description_if_known/arc_jaehyuk_aftermath_seen": {
+        "source_sha256": "b93142f8acf7b7df20fc49ee6e4ddecf06cd8677fa7272dc6a32bdb51531e0d5",
+        "target_sha256": "e9b8dd9f7c697fcb6a32e315870c79e39296ab4b5dbe5c82a3a9830c6b66a073"
       }
     },
     "zh-CN": {
@@ -147741,8 +147885,8 @@
         "target_sha256": "d44fd4ceeb56c7f0ddfff963ab3bc0b4c841ce39f028b606c71c24896056b90a"
       },
       "events:arc_jaehyuk_sangchul_echo:/description": {
-        "source_sha256": "fa125c2d149d683c7f43f1c7049605528163991d6dffc6f9f9fb2aa43b9f611c",
-        "target_sha256": "d2577837a2672df5f72d514511acfdb987683a70cf3e9f73852261d7189bb2e1"
+        "source_sha256": "fec7e12b9af7104c08cc7659532f79cff1f76ef9b69904a16b1fe747fdb68c26",
+        "target_sha256": "4474144b92d4e8c77e3c21eded89b1c846ededd6f80fb33cebc01ce807047c76"
       },
       "events:arc_jaehyuk_sangchul_echo:/title": {
         "source_sha256": "dda2e5b531aa89a3665e703cdd5d184375803bdcb08e99fdf6ce396d21b0250b",
@@ -162039,6 +162183,10 @@
       "events:arc_sangchul_year3_father_passed:/description_if_known/arc_sangchul_reckoning_seen&sangchul_reported": {
         "source_sha256": "e5782985497851284fa55845f3e46d41559a8551746f29608837a9d385935cc8",
         "target_sha256": "f6e53fe8550eca10f2e25c6c3d99dcaf60f301323cc66530d4acb8df9e4457f1"
+      },
+      "events:arc_jaehyuk_sangchul_echo:/description_if_known/arc_jaehyuk_aftermath_seen": {
+        "source_sha256": "b93142f8acf7b7df20fc49ee6e4ddecf06cd8677fa7272dc6a32bdb51531e0d5",
+        "target_sha256": "a417371accf87d863f2390c59e9bb6aae3d2ed4d8d140828c40c62c88697614c"
       }
     },
     "zh-TW": {
@@ -207743,8 +207891,8 @@
         "target_sha256": "a5c66cbf6d37e12c5a58cabdd775a10a7a5fa80e3d4c15c1ff9a6e14e2f31053"
       },
       "events:arc_jaehyuk_sangchul_echo:/description": {
-        "source_sha256": "fa125c2d149d683c7f43f1c7049605528163991d6dffc6f9f9fb2aa43b9f611c",
-        "target_sha256": "5d82779d5bd410e18f714acbc36b322e198b20496bc7f8845d35e7458856ccca"
+        "source_sha256": "fec7e12b9af7104c08cc7659532f79cff1f76ef9b69904a16b1fe747fdb68c26",
+        "target_sha256": "74a93eec971625dbc40ef5b30a9f19572ec4d016a805a31cc6e82f896edd834d"
       },
       "events:arc_jaehyuk_sangchul_echo:/title": {
         "source_sha256": "dda2e5b531aa89a3665e703cdd5d184375803bdcb08e99fdf6ce396d21b0250b",
@@ -222041,10 +222189,14 @@
       "events:arc_sangchul_year3_father_passed:/description_if_known/arc_sangchul_reckoning_seen&sangchul_reported": {
         "source_sha256": "e5782985497851284fa55845f3e46d41559a8551746f29608837a9d385935cc8",
         "target_sha256": "52b361d7774b260efaaea0844620f72901c8defffada7e6f8d09125764ac6783"
+      },
+      "events:arc_jaehyuk_sangchul_echo:/description_if_known/arc_jaehyuk_aftermath_seen": {
+        "source_sha256": "b93142f8acf7b7df20fc49ee6e4ddecf06cd8677fa7272dc6a32bdb51531e0d5",
+        "target_sha256": "cbd77a1709356895bdcf47f40d3e05eb83eb6af4f4a03a1b01b0d07c1bebecce"
       }
     }
   },
-  "accepted_sha256": "8c6afe3842a528ca4aee8aea30bf67d5d23ce78cfb865dc0726a8f9b74bf9f51",
+  "accepted_sha256": "cd2381246e1fa0c4e085a42c1312ad050d7ac0bc9d82e371066dd1cc03bd744a",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {
