@@ -1,8 +1,8 @@
 # ORDER-833 — 본편 원고의 구조와 연속성
 
-#### [~] ORDER-833 · C2/C3 · 전 구간 원고
+#### [~] ORDER-833 · C2/C3
 
-2026-11-14 통합 지시(기존 1·2년 차 평가 대체). 글·연속성은 833, 그림·소리·연출은 830. 체험판 사람 테스트·상점 A안·기존 RC·저장·Steam 권한 불변. [초기 큐](../queue_archive/CODEX_QUEUE_2026-09.md#2026-07-07-초기-앵커-안내).
+11-14 통합(1·2년 차 지시 대체). 글·연속성 833, 그림·음향·연출 830. 체험판 사람 테스트·상점 A안·RC·저장·Steam 권한 불변. [초기 큐](../queue_archive/CODEX_QUEUE_2026-09.md#2026-07-07-초기-앵커-안내).
 
 [3~5년 차 인계](../queue_backlog/ORDER-833-Y3-Y5-HANDOFF.md).
 
@@ -27,7 +27,7 @@ root 결정 한 번→middle index2. 5언어·새2/옛4·구저장14·배경30�
 [x] [W146](../queue_archive/ORDER-833-W146.md). [x] [W150a](../queue_archive/ORDER-833-W150A.md).
 
 [x] [W152 현수·W159 달력](../queue_archive/ORDER-833-W152.md).
-[x] [170](../queue_archive/ORDER-833-W170.md)·[182](../queue_archive/ORDER-833-W182.md).
+[x] [167](../queue_archive/ORDER-833-W167.md)·[170](../queue_archive/ORDER-833-W170.md)·[182](../queue_archive/ORDER-833-W182.md).
 
 [x] [157](../queue_archive/ORDER-833-W157.md)·[235/240](../queue_archive/ORDER-833-W235-W240.md)·[228](../queue_archive/ORDER-833-W228.md)·[식사](../queue_archive/ORDER-833-W240-MEAL.md).
 
