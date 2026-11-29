@@ -49144,6 +49144,185 @@
           }
         }
       }
+    },
+    {
+      "order": "ORDER-833-W146-MINSEO-SEMINAR-20261129",
+      "group": "events",
+      "kind": "source_bound_correction",
+      "roots": [
+        "arc_minseo_01_meet"
+      ],
+      "source_leaves": 3,
+      "source_review": "Korean direct comparison of Minseo’s own timeline against the player’s deadline and leaving the seminar without an introduction; preserve actual choice and objects.",
+      "machine_validation": "PASS",
+      "rendered_review": "OPEN",
+      "native_review": "OPEN",
+      "target_leaves_by_locale": {
+        "ja": 3,
+        "zh-CN": 3,
+        "zh-TW": 3
+      },
+      "new_coverage_by_locale": {
+        "ja": 0,
+        "zh-CN": 0,
+        "zh-TW": 0
+      },
+      "official_receipt_headers_by_locale": {
+        "ja": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "ja",
+          "source_revision": "5a02796ddd54288c505059477d9e6e8ff39bcdca",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "b23a290cd660d801cd066778724786b56d900d841d318c84a3f30d7bef79e26c",
+          "selection_sha256": "91605afa701150561f1c423a3b4dd8a24fff867209fee1a1a25929deab3e3aef",
+          "count": 3,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "fa25f495cd3b579eb1ff2aaabc4886713e822a33bddac601c06983620d2c16de"
+        },
+        "zh-CN": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "zh-CN",
+          "source_revision": "5a02796ddd54288c505059477d9e6e8ff39bcdca",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "b23a290cd660d801cd066778724786b56d900d841d318c84a3f30d7bef79e26c",
+          "selection_sha256": "87d97c718ddf4622d97fe61c07ad2ae1a9a2333cc0d24a51df9db4449cc427d7",
+          "count": 3,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "ec493f49fa294c17e0734be3c4295eb1bcf618bcc553971fbeec490e80d544a0"
+        },
+        "zh-TW": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "zh-TW",
+          "source_revision": "5a02796ddd54288c505059477d9e6e8ff39bcdca",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "b23a290cd660d801cd066778724786b56d900d841d318c84a3f30d7bef79e26c",
+          "selection_sha256": "b7e3ac47147fb866b90e4220f94a488f856590171d6fecdcfe4cb7818ff62702",
+          "count": 3,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "5fd462e5600dfea2f75bb338abdb1fa808db412eec7b07f54193ed4995c85a8e"
+        }
+      },
+      "receipt_sha256_by_locale": {
+        "ja": "0816652e75f5050209c64dfe8deda4f3c0d1e6ebe4e7db1611fec24ff7928692",
+        "zh-CN": "ac59257c1602754198862d117cb9d14bed4eee28e2c609185c9cb91bc0e53285",
+        "zh-TW": "88cc79597fa3605ad8686954f9f603fa19582f37025a1d733347c1e788fd5ab8"
+      },
+      "response_file_sha256_by_locale": {
+        "ja": "eecc107b0689d391c70cb60353f872555592c0065348103126a967abb6833ac9",
+        "zh-CN": "41a9378ce329a35d58201597b4ba3e0a2021d5350e3075c789f2c9897ebe443d",
+        "zh-TW": "4ff86dbc282b51ea2bf2ced71325d68ae0fdd76808c2237caa0a15cc24c4bd27"
+      },
+      "previous_target_sha256_by_locale": {
+        "ja": {
+          "events:arc_minseo_01_meet:/choices/0/result_text": "4551a10b02ef49e19ae6a78b5bf82739d5bef9faa4f836f34689ef355869dae1",
+          "events:arc_minseo_01_meet:/choices/1/result_text": "017708c3048a95b372552c115401b76c616c57ea8bc86c8bc0481244cd1ededb",
+          "events:arc_minseo_01_meet:/description": "f185730d9c7984871d7d473fc7d7eae052ac12ab694c8c79f452769be9bc9824"
+        },
+        "zh-CN": {
+          "events:arc_minseo_01_meet:/choices/0/result_text": "90824f30b7e2bfb785b8ba452e1a771bedd1fbcba3a5fd0d39c22637ce28e380",
+          "events:arc_minseo_01_meet:/choices/1/result_text": "ef8b13b35c57ca9a4b2c6c775cc77c925d6a024a2d4343d8e272e8727f8ad0aa",
+          "events:arc_minseo_01_meet:/description": "bce21753423816e4156b056c49c3c82452168613782cff51b5de1c0fa2ab3325"
+        },
+        "zh-TW": {
+          "events:arc_minseo_01_meet:/choices/0/result_text": "89612891d45ed205f61a0b8c0444c3ffc53f2a6d47295245d2997f71e9dee6e6",
+          "events:arc_minseo_01_meet:/choices/1/result_text": "79aed851f61fcf7195c6182e025f14e8c7f1fd6ee199869ef385d74b65ee5be1",
+          "events:arc_minseo_01_meet:/description": "0ea01efb46ed7e7d4a706a6c1d4bc3af2069c9f1ff0378c51852546872a5ef1e"
+        }
+      },
+      "superseded_acceptance_by_locale": {
+        "ja": {
+          "events:arc_minseo_01_meet:/choices/0/result_text": {
+            "source_sha256": "65aebe5727cd6873fdc4f6998a501a33559dc4a8d53245524339f018c657725b",
+            "target_sha256": "4551a10b02ef49e19ae6a78b5bf82739d5bef9faa4f836f34689ef355869dae1"
+          },
+          "events:arc_minseo_01_meet:/choices/1/result_text": {
+            "source_sha256": "07d3ee9f49a0c28cd215cc37510ea1e4e1d2f4ec5d39eef89e65129647f0fc2e",
+            "target_sha256": "017708c3048a95b372552c115401b76c616c57ea8bc86c8bc0481244cd1ededb"
+          },
+          "events:arc_minseo_01_meet:/description": {
+            "source_sha256": "06f03d8ae92d34dd41b198e08c7ccebe608c96abb57b19aa1186d19358fb1773",
+            "target_sha256": "f185730d9c7984871d7d473fc7d7eae052ac12ab694c8c79f452769be9bc9824"
+          }
+        },
+        "zh-CN": {
+          "events:arc_minseo_01_meet:/choices/0/result_text": {
+            "source_sha256": "65aebe5727cd6873fdc4f6998a501a33559dc4a8d53245524339f018c657725b",
+            "target_sha256": "90824f30b7e2bfb785b8ba452e1a771bedd1fbcba3a5fd0d39c22637ce28e380"
+          },
+          "events:arc_minseo_01_meet:/choices/1/result_text": {
+            "source_sha256": "07d3ee9f49a0c28cd215cc37510ea1e4e1d2f4ec5d39eef89e65129647f0fc2e",
+            "target_sha256": "ef8b13b35c57ca9a4b2c6c775cc77c925d6a024a2d4343d8e272e8727f8ad0aa"
+          },
+          "events:arc_minseo_01_meet:/description": {
+            "source_sha256": "06f03d8ae92d34dd41b198e08c7ccebe608c96abb57b19aa1186d19358fb1773",
+            "target_sha256": "bce21753423816e4156b056c49c3c82452168613782cff51b5de1c0fa2ab3325"
+          }
+        },
+        "zh-TW": {
+          "events:arc_minseo_01_meet:/choices/0/result_text": {
+            "source_sha256": "65aebe5727cd6873fdc4f6998a501a33559dc4a8d53245524339f018c657725b",
+            "target_sha256": "89612891d45ed205f61a0b8c0444c3ffc53f2a6d47295245d2997f71e9dee6e6"
+          },
+          "events:arc_minseo_01_meet:/choices/1/result_text": {
+            "source_sha256": "07d3ee9f49a0c28cd215cc37510ea1e4e1d2f4ec5d39eef89e65129647f0fc2e",
+            "target_sha256": "79aed851f61fcf7195c6182e025f14e8c7f1fd6ee199869ef385d74b65ee5be1"
+          },
+          "events:arc_minseo_01_meet:/description": {
+            "source_sha256": "06f03d8ae92d34dd41b198e08c7ccebe608c96abb57b19aa1186d19358fb1773",
+            "target_sha256": "0ea01efb46ed7e7d4a706a6c1d4bc3af2069c9f1ff0378c51852546872a5ef1e"
+          }
+        }
+      },
+      "acceptance_by_locale": {
+        "ja": {
+          "events:arc_minseo_01_meet:/choices/0/result_text": {
+            "source_sha256": "434d4c1bc76a838598565831dfb38cf5ae763872f775a1bd7060880573b803d0",
+            "target_sha256": "ef01ee26184380b545eb9938b80e13314c0a241093598663a0ac5693c222e2e7"
+          },
+          "events:arc_minseo_01_meet:/choices/1/result_text": {
+            "source_sha256": "6813586c23d902661436e161ac9bd859727adbf9d78f344b3dde18ca5eb9528f",
+            "target_sha256": "ef055de576a314f5983623442647e11f979688f3b8ce0abeb3c7fb5b0baf094f"
+          },
+          "events:arc_minseo_01_meet:/description": {
+            "source_sha256": "5a9a9f7b04a705d51ec1ff8b13ed84e2da9de4f48b0f556e3c8aff3ea8ab02c2",
+            "target_sha256": "56d85d8e769dd2db599d69988b389f6521c3805431ef516fef4664b4067fe65e"
+          }
+        },
+        "zh-CN": {
+          "events:arc_minseo_01_meet:/choices/0/result_text": {
+            "source_sha256": "434d4c1bc76a838598565831dfb38cf5ae763872f775a1bd7060880573b803d0",
+            "target_sha256": "75932fe8b2fc048d1eb4f49e5eeb165f10525d66e71a511939552c642b00d4a3"
+          },
+          "events:arc_minseo_01_meet:/choices/1/result_text": {
+            "source_sha256": "6813586c23d902661436e161ac9bd859727adbf9d78f344b3dde18ca5eb9528f",
+            "target_sha256": "04c6fe8977f0be38161c458271137412ec517c923dc0ae48af1bd60858d13989"
+          },
+          "events:arc_minseo_01_meet:/description": {
+            "source_sha256": "5a9a9f7b04a705d51ec1ff8b13ed84e2da9de4f48b0f556e3c8aff3ea8ab02c2",
+            "target_sha256": "bf34ef4ca7afb95690a00991b7ba108153bbd2da881c80c2ab96e5b7d636ff9e"
+          }
+        },
+        "zh-TW": {
+          "events:arc_minseo_01_meet:/choices/0/result_text": {
+            "source_sha256": "434d4c1bc76a838598565831dfb38cf5ae763872f775a1bd7060880573b803d0",
+            "target_sha256": "b095e95aec2d6457536df011bd9e3390ac61accd0f53d5031ee5e736c69df7ac"
+          },
+          "events:arc_minseo_01_meet:/choices/1/result_text": {
+            "source_sha256": "6813586c23d902661436e161ac9bd859727adbf9d78f344b3dde18ca5eb9528f",
+            "target_sha256": "84b5aeaa4ce9d962db9c63cc7a4d55f9416104a87846fc40290776d84df6d2eb"
+          },
+          "events:arc_minseo_01_meet:/description": {
+            "source_sha256": "5a9a9f7b04a705d51ec1ff8b13ed84e2da9de4f48b0f556e3c8aff3ea8ab02c2",
+            "target_sha256": "ec22fe372ec62da63b84919015554367e59d16047b830f6389e826757077961b"
+          }
+        }
+      }
     }
   ],
   "accepted": {
@@ -56441,24 +56620,24 @@
         "target_sha256": "6b9eed679bb2154cf71a9c756aef04d23ebce61dbe96328f341a97fa580fe94f"
       },
       "events:arc_minseo_01_meet:/choices/0/result_text": {
-        "source_sha256": "65aebe5727cd6873fdc4f6998a501a33559dc4a8d53245524339f018c657725b",
-        "target_sha256": "4551a10b02ef49e19ae6a78b5bf82739d5bef9faa4f836f34689ef355869dae1"
+        "source_sha256": "434d4c1bc76a838598565831dfb38cf5ae763872f775a1bd7060880573b803d0",
+        "target_sha256": "ef01ee26184380b545eb9938b80e13314c0a241093598663a0ac5693c222e2e7"
       },
       "events:arc_minseo_01_meet:/choices/0/text": {
         "source_sha256": "62f887018451f34f19404f7c7760d4403391ec67d061146e2b1ee2ecbc13ad4d",
         "target_sha256": "99d2328802826803481f68764c215166c1b8af7f76a609ff1fdf4092ecbfa456"
       },
       "events:arc_minseo_01_meet:/choices/1/result_text": {
-        "source_sha256": "07d3ee9f49a0c28cd215cc37510ea1e4e1d2f4ec5d39eef89e65129647f0fc2e",
-        "target_sha256": "017708c3048a95b372552c115401b76c616c57ea8bc86c8bc0481244cd1ededb"
+        "source_sha256": "6813586c23d902661436e161ac9bd859727adbf9d78f344b3dde18ca5eb9528f",
+        "target_sha256": "ef055de576a314f5983623442647e11f979688f3b8ce0abeb3c7fb5b0baf094f"
       },
       "events:arc_minseo_01_meet:/choices/1/text": {
         "source_sha256": "2911c1cbe02be8b22efcf63933b251a542ecae8d5ad7acc0207e5b1942e1d97b",
         "target_sha256": "0958d235051f844810112fa711a1a1b83f183f520e35a0f6a52848b9e1e64ebe"
       },
       "events:arc_minseo_01_meet:/description": {
-        "source_sha256": "06f03d8ae92d34dd41b198e08c7ccebe608c96abb57b19aa1186d19358fb1773",
-        "target_sha256": "f185730d9c7984871d7d473fc7d7eae052ac12ab694c8c79f452769be9bc9824"
+        "source_sha256": "5a9a9f7b04a705d51ec1ff8b13ed84e2da9de4f48b0f556e3c8aff3ea8ab02c2",
+        "target_sha256": "56d85d8e769dd2db599d69988b389f6521c3805431ef516fef4664b4067fe65e"
       },
       "events:arc_minseo_01_meet:/title": {
         "source_sha256": "714043bee3842dd6f210f594a3acc68fd33ec5ce5d7992426b959c38fbaadea3",
@@ -109679,24 +109858,24 @@
         "target_sha256": "f2ca23192ee2383ed3b550cbf5242aba30d8117f37aeb42d197b151c799d40bf"
       },
       "events:arc_minseo_01_meet:/choices/0/result_text": {
-        "source_sha256": "65aebe5727cd6873fdc4f6998a501a33559dc4a8d53245524339f018c657725b",
-        "target_sha256": "90824f30b7e2bfb785b8ba452e1a771bedd1fbcba3a5fd0d39c22637ce28e380"
+        "source_sha256": "434d4c1bc76a838598565831dfb38cf5ae763872f775a1bd7060880573b803d0",
+        "target_sha256": "75932fe8b2fc048d1eb4f49e5eeb165f10525d66e71a511939552c642b00d4a3"
       },
       "events:arc_minseo_01_meet:/choices/0/text": {
         "source_sha256": "62f887018451f34f19404f7c7760d4403391ec67d061146e2b1ee2ecbc13ad4d",
         "target_sha256": "f2c7f2637628e0503c79cbd35fae2a8756add559387a69477637c0c5156a4b6c"
       },
       "events:arc_minseo_01_meet:/choices/1/result_text": {
-        "source_sha256": "07d3ee9f49a0c28cd215cc37510ea1e4e1d2f4ec5d39eef89e65129647f0fc2e",
-        "target_sha256": "ef8b13b35c57ca9a4b2c6c775cc77c925d6a024a2d4343d8e272e8727f8ad0aa"
+        "source_sha256": "6813586c23d902661436e161ac9bd859727adbf9d78f344b3dde18ca5eb9528f",
+        "target_sha256": "04c6fe8977f0be38161c458271137412ec517c923dc0ae48af1bd60858d13989"
       },
       "events:arc_minseo_01_meet:/choices/1/text": {
         "source_sha256": "2911c1cbe02be8b22efcf63933b251a542ecae8d5ad7acc0207e5b1942e1d97b",
         "target_sha256": "9fadda9440f82d302db1a09c252a7bf45ced1c3580349ea11e3ecd4f4c65045e"
       },
       "events:arc_minseo_01_meet:/description": {
-        "source_sha256": "06f03d8ae92d34dd41b198e08c7ccebe608c96abb57b19aa1186d19358fb1773",
-        "target_sha256": "bce21753423816e4156b056c49c3c82452168613782cff51b5de1c0fa2ab3325"
+        "source_sha256": "5a9a9f7b04a705d51ec1ff8b13ed84e2da9de4f48b0f556e3c8aff3ea8ab02c2",
+        "target_sha256": "bf34ef4ca7afb95690a00991b7ba108153bbd2da881c80c2ab96e5b7d636ff9e"
       },
       "events:arc_minseo_01_meet:/title": {
         "source_sha256": "714043bee3842dd6f210f594a3acc68fd33ec5ce5d7992426b959c38fbaadea3",
@@ -169701,24 +169880,24 @@
         "target_sha256": "d9b5b1fd7c9360ea8b0695dc1821b32cf760638a6cb19e31afde487eb64f9a33"
       },
       "events:arc_minseo_01_meet:/choices/0/result_text": {
-        "source_sha256": "65aebe5727cd6873fdc4f6998a501a33559dc4a8d53245524339f018c657725b",
-        "target_sha256": "89612891d45ed205f61a0b8c0444c3ffc53f2a6d47295245d2997f71e9dee6e6"
+        "source_sha256": "434d4c1bc76a838598565831dfb38cf5ae763872f775a1bd7060880573b803d0",
+        "target_sha256": "b095e95aec2d6457536df011bd9e3390ac61accd0f53d5031ee5e736c69df7ac"
       },
       "events:arc_minseo_01_meet:/choices/0/text": {
         "source_sha256": "62f887018451f34f19404f7c7760d4403391ec67d061146e2b1ee2ecbc13ad4d",
         "target_sha256": "ca99fc9105a24d26e2c1a962a3f00325f7028e36d5afd5591286e765812a00e0"
       },
       "events:arc_minseo_01_meet:/choices/1/result_text": {
-        "source_sha256": "07d3ee9f49a0c28cd215cc37510ea1e4e1d2f4ec5d39eef89e65129647f0fc2e",
-        "target_sha256": "79aed851f61fcf7195c6182e025f14e8c7f1fd6ee199869ef385d74b65ee5be1"
+        "source_sha256": "6813586c23d902661436e161ac9bd859727adbf9d78f344b3dde18ca5eb9528f",
+        "target_sha256": "84b5aeaa4ce9d962db9c63cc7a4d55f9416104a87846fc40290776d84df6d2eb"
       },
       "events:arc_minseo_01_meet:/choices/1/text": {
         "source_sha256": "2911c1cbe02be8b22efcf63933b251a542ecae8d5ad7acc0207e5b1942e1d97b",
         "target_sha256": "10163cf13971f199860311efba2bbaf89237ead65c523e95f74845166ff49fd4"
       },
       "events:arc_minseo_01_meet:/description": {
-        "source_sha256": "06f03d8ae92d34dd41b198e08c7ccebe608c96abb57b19aa1186d19358fb1773",
-        "target_sha256": "0ea01efb46ed7e7d4a706a6c1d4bc3af2069c9f1ff0378c51852546872a5ef1e"
+        "source_sha256": "5a9a9f7b04a705d51ec1ff8b13ed84e2da9de4f48b0f556e3c8aff3ea8ab02c2",
+        "target_sha256": "ec22fe372ec62da63b84919015554367e59d16047b830f6389e826757077961b"
       },
       "events:arc_minseo_01_meet:/title": {
         "source_sha256": "714043bee3842dd6f210f594a3acc68fd33ec5ce5d7992426b959c38fbaadea3",
@@ -222430,7 +222609,7 @@
       }
     }
   },
-  "accepted_sha256": "38c55abf39bd0839b27155e10779903e820d5afa0546b92538c08493ce17bee0",
+  "accepted_sha256": "76385bfa99fe26486d9c373c163faca5f3aa21b911ce0cd86894c9db66ffdf12",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {
