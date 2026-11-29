@@ -288,8 +288,8 @@ const ACHIEVEMENT_TEXT_EN := {
 }
 
 const CLUE_TEXT_EN := {
-	"clue_hanpd_name": {"title": "Han PD Construction", "text": "At the Gangnam network meeting, someone mentioned 'Han PD Construction.' Lim Sangchul changed the subject without moving a muscle. It is a name he wants to avoid."},
-	"clue_father_broker": {"title": "The Lim Who Introduced the Debt", "text": "Behind Father's guarantee debt was an introducer. A real estate man in Gangnam, a 'Lim,' who vouched that Park Sangjin could be trusted."},
+	"clue_hanpd_name": {"title": "Han PD Construction", "text": "At the Gangnam network meeting, someone mentioned 'Han PD Construction.' Im Sangchul changed the subject without moving a muscle. It is a name he wants to avoid."},
+	"clue_father_broker": {"title": "The Broker Named Im", "text": "Before Father guaranteed the debt, a real estate broker in Gangnam introduced him to Park Sangjin and said Park could be trusted. The broker's surname was Im."},
 	"clue_sangchul_past": {"title": "Sangchul's Road Up", "text": "A dock worker's son from a coastal town in Chungcheong. Night college, then Gangnam. On the way from poverty to the top, he opened doors for some and stepped on others."},
 }
 
@@ -297,7 +297,7 @@ const THOUGHT_TEXT_EN := {
 	"thought_whole_picture": {
 		"title": "The Whole Picture",
 		"description": "The pieces keep gathering in the same place in your head. Han PD Construction. The introducer who ruined Father. Sangchul's road up.\n\nIf you sit with them long enough, they may become one picture.",
-		"conclusion": "Three nights. You matched registry records, old articles, and memory.\n\nThe name that avoided Han PD Construction. The 'Lim' who introduced Park Sangjin to Father. The man who came up from Chungcheong by stepping over people.\n\nThey were one person. Lim Sangchul.\n\nNo one told Minjun. He built a person from fragments himself.\nThat made it heavier.",
+		"conclusion": "Three nights. You matched registry records, old articles, and memory.\n\nThe name that avoided Han PD Construction. The broker named Im who introduced Park Sangjin to Father. The man who came up from Chungcheong by stepping over people.\n\nThey were one person. Im Sangchul.\n\nNo one told Minjun. He built a person from fragments himself.\nThat made it heavier.",
 	},
 }
 

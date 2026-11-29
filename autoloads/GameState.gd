@@ -1729,7 +1729,7 @@ func apply_monthly_pressure():
 			add_log(LocaleManager.ui("💬 잠들기 전 주고받은 메시지 몇 줄이 하루를 닫아준다.", "💬 A few messages before sleep help close the day."), "relationship")
 	if get_cast_stage("sangchul") in ["trusted", "mentoring", "guardian"] and turn % 4 == 0:
 		modify_stat("investment_skill", 1)
-		add_log(LocaleManager.ui("🏢 임상철의 지나가는 말들이 어느새 감각이 되고 있다.", "🏢 Lim Sangchul's offhand comments are slowly becoming instinct."), "relationship")
+		add_log(LocaleManager.ui("🏢 임상철의 지나가는 말들이 어느새 감각이 되고 있다.", "🏢 Im Sangchul's offhand comments are slowly becoming instinct."), "relationship")
 
 	# ── 칭호 조건 플래그 자동 추적 ───────────────────────────────
 	if money < 0:
