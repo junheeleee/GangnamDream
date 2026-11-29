@@ -1055,11 +1055,11 @@
   {
     "id": "arc_35_habit_check",
     "title": "This Is My Routine",
-    "description": "Midnight.\n\nIn his notebook, he wrote down how he had spent today. One line for each task and time he could remember from morning to night; the gaps stayed blank.\n\nWhat had he repeated, and what had he changed? He tried to separate the things he had chosen from the things his body had done first, but the boundary wasn't clear.\n\nGood or bad — hard to say. This is just {name} now.",
+    "description": "At midnight, {name} opened his notebook and wrote down what he’d done that day, starting with the morning. What had he done after dinner? He sat for a while with the pen in his hand.\n\nHe wrote down what he could remember and turned to tomorrow’s page.",
     "choices": [
       {
-        "text": "Rewrote tomorrow's schedule. This is who I am.",
-        "result_text": "Consistency is the result. Wobbling means losing. {name} rewrote tomorrow's schedule."
+        "text": "Do the same things in the same order tomorrow",
+        "result_text": "{name} copied the day’s tasks onto tomorrow’s page. By the last line, his fingers felt stiff around the pen."
       },
       {
         "text": "Left one hour free in tomorrow's schedule.",
@@ -1071,9 +1071,9 @@
       }
     ],
     "description_if_known": {
-      "kept_routine": "Midnight.\n\nIn his notebook, he wrote down how he had spent today. One line for each task and time he could remember from morning to night; the gaps stayed blank.\n\nWhat had he repeated, and what had he changed? He tried to separate the things he had chosen from the things his body had done first, but the boundary wasn't clear.\n\nGood or bad — hard to say. This is just {name} now.\n\nOnce, he had chosen to keep the routine.\nHow that choice had carried into today was something he had to check against the day he had just written down.",
-      "broke_routine": "Midnight.\n\nIn his notebook, he wrote down how he had spent today. One line for each task and time he could remember from morning to night; the gaps stayed blank.\n\nWhat had he repeated, and what had he changed? He tried to separate the things he had chosen from the things his body had done first, but the boundary wasn't clear.\n\nGood or bad — hard to say. This is just {name} now.\n\nOnce, he had chosen to change the routine.\nThe days after that had not rearranged themselves. He went back through the repetitions that remained, one line at a time.",
-      "godsaeng_paradox_seen": "Midnight.\n\nIn his notebook, he wrote down how he had spent today. One line for each task and time he could remember from morning to night; the gaps stayed blank.\n\nWhat had he repeated, and what had he changed? He tried to separate the things he had chosen from the things his body had done first, but the boundary wasn't clear.\n\nGood or bad — hard to say. This is just {name} now.\n\nHe'd seen the godsaeng paradox: people whose routines live their lives for them.\n{name} drew a question mark beside the blank in the notebook."
+      "kept_routine": "At midnight, {name} opened his notebook and wrote down what he’d done that day, starting with the morning. What had he done after dinner? He sat for a while with the pen in his hand.\n\nOnce he’d taken something off a Thursday evening to make time to eat. He’d even sent someone the time he would call. Next to tonight’s dinner there was still a blank line.",
+      "broke_routine": "At midnight, {name} opened his notebook and wrote down what he’d done that day, starting with the morning. What had he done after dinner? He sat for a while with the pen in his hand.\n\nHe’d once crossed out something that would have kept him up late. In its place he’d written down a bedtime and who he still owed a reply to.",
+      "godsaeng_paradox_seen": "At midnight, {name} opened his notebook and wrote down what he’d done that day, starting with the morning. What had he done after dinner? He sat for a while with the pen in his hand.\n\nHe remembered looking up ways to improve himself even on his breaks. He was about to write “rest” when he lifted his pen."
     }
   },
   {
