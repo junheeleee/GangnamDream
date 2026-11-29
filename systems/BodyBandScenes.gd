@@ -14,7 +14,14 @@ extends RefCounted
 ##
 ## State lives in one flag, read and written only here:
 ##   flags["body_band_state"] = {"last": {"health": int, "mental": int},
-##                               "fired": ["health:2:3", "health:3:3", ...], "used": [event_id]}
+##                               "fired": ["health:2:3", "health:3:3", ...], "used": [event_id],
+##                               "last_turn": int, "danger_since": int}
+##
+## ORDER-836 B3: free weeks are rare in story-dense stretches (G5 2026-11-29:
+## 22, 31 and 58 weeks in danger without a body scene, then burnout). When a
+## stat sits in danger or collapse and OVERDUE_WEEKS have passed since the last
+## body scene (or since it entered danger), overdue_scene() returns one danger
+## scene that MainGame plays after the week's arc or milestone, in the same queue.
 
 const STATE_FLAG := "body_band_state"
 const STATS: Array[String] = ["health", "mental"]
@@ -22,6 +29,9 @@ const BAND_STABLE := 0
 const BAND_CAUTION := 1
 const BAND_DANGER := 2
 const BAND_COLLAPSE := 3
+## Weeks a danger/collapse stat may go without a body scene before one is
+## added to a story week. `[첫 실행 재조정]`
+const OVERDUE_WEEKS := 8
 
 # Existing shipped scenes in five languages. Order is preference.
 const SCENES := {
@@ -64,7 +74,28 @@ static func _state(flags: Dictionary) -> Dictionary:
 		state["fired"] = []
 	if not state.get("used", null) is Array:
 		state["used"] = []
+	if not (state.get("last_turn", null) is int or state.get("last_turn", null) is float):
+		state["last_turn"] = 0
+	if not (state.get("danger_since", null) is int or state.get("danger_since", null) is float):
+		state["danger_since"] = 0
 	return state
+
+
+static func _worst_band(values: Dictionary) -> int:
+	var worst := BAND_STABLE
+	for stat: String in STATS:
+		worst = maxi(worst, band_of(values.get(stat, 100)))
+	return worst
+
+
+## Remembers when the worse stat first entered danger, and forgets it once
+## both stats are back above danger.
+static func _track_danger(state: Dictionary, values: Dictionary, turn: int) -> void:
+	if _worst_band(values) >= BAND_DANGER:
+		if int(state.get("danger_since", 0)) <= 0:
+			state["danger_since"] = turn
+	else:
+		state["danger_since"] = 0
 
 
 static func _pick(stat: String, band: int, used: Array, has_job: bool) -> String:
@@ -134,5 +165,37 @@ static func take_scene(flags: Dictionary, values: Dictionary, turn: int,
 	state["last"] = last
 	state["fired"] = fired
 	state["used"] = used
+	_track_danger(state, values, turn)
+	if not chosen.is_empty():
+		state["last_turn"] = turn
+	flags[STATE_FLAG] = state
+	return chosen
+
+
+## ORDER-836 B3. A danger scene for a story week, or "". Only when the worse
+## stat is in danger/collapse and OVERDUE_WEEKS have passed since the last body
+## scene and since it entered danger. Records the scene like take_scene() does.
+static func overdue_scene(flags: Dictionary, values: Dictionary, turn: int,
+		has_job: bool, event_exists: Callable) -> String:
+	var state := _state(flags)
+	_track_danger(state, values, turn)
+	var chosen := ""
+	var since := maxi(int(state.get("last_turn", 0)), int(state.get("danger_since", 0)))
+	if _worst_band(values) >= BAND_DANGER and since > 0 and turn - since >= OVERDUE_WEEKS:
+		# The worse stat speaks; health before mental on a tie.
+		var stat := "health"
+		if band_of(values.get("mental", 100)) > band_of(values.get("health", 100)):
+			stat = "mental"
+		var used: Array = state["used"]
+		var event_id := _pick(stat, BAND_DANGER, used, has_job)
+		if not event_id.is_empty() and bool(event_exists.call(event_id)):
+			chosen = event_id
+			used.erase(event_id)
+			used.append(event_id)
+			state["used"] = used
+			state["last_turn"] = turn
+			var last: Dictionary = state["last"]
+			last[stat] = band_of(values.get(stat, 100))
+			state["last"] = last
 	flags[STATE_FLAG] = state
 	return chosen

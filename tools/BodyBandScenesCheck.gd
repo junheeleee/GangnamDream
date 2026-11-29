@@ -16,13 +16,14 @@ func _ready() -> void:
 	_check_json_round_trip()
 	_check_slide_warns_before_collapse()
 	_check_collapse_and_sustained()
+	_check_overdue_story_weeks()
 	_check_events_resolve()
 	if not _failures.is_empty():
 		for failure in _failures:
 			push_error("BODY_BAND_SCENES_CHECK_FAIL " + failure)
 		get_tree().quit(1)
 		return
-	print("BODY_BAND_SCENES_CHECK_OK bands=4 transitions=8 job=7 json=1 slides=2 collapse=4 events=9")
+	print("BODY_BAND_SCENES_CHECK_OK bands=4 transitions=8 job=7 json=1 slides=2 collapse=4 overdue=6 events=9")
 	get_tree().quit(0)
 
 
@@ -134,6 +135,44 @@ func _check_collapse_and_sustained() -> void:
 			spoke_in_collapse[BODY.chapter_of(week)] = true
 	_expect(spoke_in_collapse.has(1) and spoke_in_collapse.has(2),
 		"a slide through collapse across two chapters was silent in one of them: %s" % str(spoke_in_collapse))
+
+
+func _overdue(flags: Dictionary, health: float, mental: float, turn: int,
+		has_job: bool = false) -> String:
+	return BODY.overdue_scene(flags, {"health": health, "mental": mental}, turn,
+		has_job, _exists)
+
+
+## ORDER-836 B3. Story weeks (no free week) still warn a stat left in danger.
+func _check_overdue_story_weeks() -> void:
+	# Stable or caution never adds a scene to a story week.
+	var calm := {}
+	for week in range(2, 40):
+		_expect(_overdue(calm, 70, 45, week) == "", "a caution stat added a body scene to a story week")
+	# Entering danger in a story-only stretch: quiet for OVERDUE_WEEKS, then one.
+	var dense := {}
+	_expect(_overdue(dense, 35, 80, 10) == "", "overdue fired on the week danger began")
+	_expect(_overdue(dense, 34, 80, 10 + BODY.OVERDUE_WEEKS - 1) == "", "overdue fired early")
+	_expect(_overdue(dense, 33, 80, 10 + BODY.OVERDUE_WEEKS) != "", "a danger stat went OVERDUE_WEEKS without a body scene")
+	# A free-week scene resets the clock.
+	var mixed := {}
+	_take(mixed, 65, 80, 2)
+	_expect(_take(mixed, 35, 80, 20) != "", "free-week danger scene missing")
+	_expect(_overdue(mixed, 34, 80, 20 + BODY.OVERDUE_WEEKS - 1) == "", "overdue ignored a recent free-week scene")
+	# G5 2026-11-29 gamble_random_s03: health 12 -> 0 over W109-W140, every week
+	# owned by a story. The longest stretch without a body scene stays bounded.
+	var slide := {}
+	var last := 109
+	var longest := 0
+	_take(slide, 25, 90, 100)
+	_take(slide, 15, 90, 109)
+	for week in range(110, 141):
+		var health := 15.0 - 15.0 * float(week - 110) / 30.0
+		if not _overdue(slide, health, 90, week).is_empty():
+			longest = maxi(longest, week - last)
+			last = week
+	longest = maxi(longest, 140 - last)
+	_expect(longest <= BODY.OVERDUE_WEEKS, "story weeks left a collapse stat silent for %d weeks" % longest)
 
 
 func _check_events_resolve() -> void:

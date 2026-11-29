@@ -6922,12 +6922,12 @@ func _begin_month_story_and_render():
 	if not _foreground_story_consumed_this_week():
 		var arc_id = _next_arc_id(-1, false, true)
 		if arc_id != "":
-			_go_story_mode([arc_id])
+			_go_story_mode([arc_id] + _full_story_overdue_body_tail(str(arc_id)))
 			return
 		# 마일스톤 이벤트 (스토리) → StoryMode
 		var ms_id = _next_milestone_id()
 		if ms_id != "":
-			_go_story_mode([ms_id])
+			_go_story_mode([ms_id] + _full_story_overdue_body_tail(str(ms_id)))
 			return
 		# 중독 70에 닿은 런의 바닥 장면, 도움을 청한 런의 회복 아크(834 B2.6).
 		var addiction_id := _full_story_addiction_scene_id()
@@ -7085,6 +7085,26 @@ func _full_story_body_band_scene_id() -> String:
 		not GameState.current_job.is_empty(),
 		func(event_id: String) -> bool:
 			return not DataRegistry.find_event(event_id).is_empty())
+
+
+## ORDER-836 B3: a story week whose stat has sat in danger without a body
+## scene for BodyBandScenes.OVERDUE_WEEKS plays one danger scene after its
+## arc or milestone, in the same queue. Roots that _go_story_mode extends
+## by their own rule (year closings, the W96/W193 reservations) stay alone.
+func _full_story_overdue_body_tail(root_id: String) -> Array:
+	if not FULL_STORY_FLOW.is_full_run() or GameState.turn <= 1:
+		return []
+	if root_id.begins_with("arc_year") or root_id.begins_with("chapter_card") \
+			or root_id.begins_with("arc_father_04_visit"):
+		return []
+	var body_id := BODY_BAND_SCENES.overdue_scene(
+		GameState.flags,
+		{"health": GameState.health, "mental": GameState.mental},
+		int(GameState.turn),
+		not GameState.current_job.is_empty(),
+		func(event_id: String) -> bool:
+			return not DataRegistry.find_event(event_id).is_empty())
+	return [] if body_id.is_empty() or body_id == root_id else [body_id]
 
 
 func _full_story_body_crisis_scene_id() -> String:
