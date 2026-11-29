@@ -47,11 +47,11 @@
   {
     "id": "callback_told_daeun_investing_echo",
     "title": "Saying Just a Little",
-  "description": "The day {name} spoke to Daeun about money, then stopped after saying only a little.\n\nToday Daeun asked, lightly.\n\n'You mentioned money back then. How's it going now? ...Never mind, you don't have to say if you don't want to.'",
+  "description": "All he'd told Daeun that day was that money had been on his mind. He hadn't said how much he had or what he'd spent it on.\n\nToday she brought it up gently.\n\n“{name}, I remember you saying you were worried about money. How have things been? You don't have to tell me if you'd rather not.”",
     "choices": [
       {
         "text": "Be a little more honest this time",
-      "result_text": "He showed her his bank balance and recent spending.\n\nDaeun studied the screen and said, 'Thank you for telling me. I like being able to see a little more of your world.'\nAfter she handed the phone back, the figures on the screen looked sharper than before."
+      "result_text": "He showed her his bank balance and his recent spending. Daeun looked at the screen for a while.\n\n“Thanks for showing me, {name}. I think I understand a little better now what was worrying you.”\n\nWhen she handed the phone back, his eyes kept going back to the figures he'd shown her."
       },
       {
       "text": "Draw a line and say you do not want to talk about it yet",
