@@ -54458,6 +54458,212 @@
           }
         }
       }
+    },
+    {
+      "order": "ORDER-833-W159-CROSSWALK-20261129",
+      "group": "events",
+      "kind": "source_bound_correction",
+      "roots": [
+        "arc_year_three_crossroads"
+      ],
+      "source_leaves": 4,
+      "source_review": "A missed crossing, keeping the plan, or reducing the burden. No future outcome is declared.",
+      "machine_validation": "PASS",
+      "rendered_review": "OPEN",
+      "native_review": "OPEN",
+      "target_leaves_by_locale": {
+        "ja": 4,
+        "zh-CN": 4,
+        "zh-TW": 4
+      },
+      "new_coverage_by_locale": {
+        "ja": 0,
+        "zh-CN": 0,
+        "zh-TW": 0
+      },
+      "official_receipt_headers_by_locale": {
+        "ja": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "ja",
+          "source_revision": "5aabdcbb6ccd733a242cbcb09d74a83df0ab712c",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "2cd52e75be90d533244676132797732180854322359fba2ad815315d8a5aecba",
+          "selection_sha256": "f15ab31b79e456b3c6976e302eb4bd50c7c79544156029ac0010f47670ce476e",
+          "count": 4,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "0adebc7d2249a7988d3a477b201ae48077dd272c277c2b875cf0154937e21670"
+        },
+        "zh-CN": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "zh-CN",
+          "source_revision": "5aabdcbb6ccd733a242cbcb09d74a83df0ab712c",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "2cd52e75be90d533244676132797732180854322359fba2ad815315d8a5aecba",
+          "selection_sha256": "42cc79094a51758fcc3e4a7efb004f6823917358fdeef22a66fdd92da924490d",
+          "count": 4,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "8429d99461a7b8e35dce79bfd7dbac89e47278835ea223a46b482909eef2d5be"
+        },
+        "zh-TW": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "zh-TW",
+          "source_revision": "5aabdcbb6ccd733a242cbcb09d74a83df0ab712c",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "2cd52e75be90d533244676132797732180854322359fba2ad815315d8a5aecba",
+          "selection_sha256": "d73ed2bad8f0f3bf0203dba629e7d7530846dd328b9596729d9643aa8cdc4d9d",
+          "count": 4,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "71df9ead4b8fdf1acca56ccaccded7bc258d9fdddf01f98efe7b115652834bd6"
+        }
+      },
+      "receipt_sha256_by_locale": {
+        "ja": "45df1255f9a3d49ecaa4b1fa9125b91a614785338f89a8b8990fdbcb15a17dab",
+        "zh-CN": "e0fb628c3986473135b08eb5151c7951fbdd35dfd0f57c78c7c3f75ec1606af8",
+        "zh-TW": "9e84137ca2df72b1b9a36f980c7fbbbfc845934da73e609ee4749689b76e6bfc"
+      },
+      "response_file_sha256_by_locale": {
+        "ja": "e052d585130403ebce039d98c805a37f574c84e403575eddf3776861eb8c1104",
+        "zh-CN": "8bcf806d11c0a60094ed23ab62ec3a2397fa07bcfa1da4f295c909f061cbfa4f",
+        "zh-TW": "d7f9782af067904f5a2fca879a2e191f098dcec2442d71350c87a4b0fc18117f"
+      },
+      "previous_target_sha256_by_locale": {
+        "ja": {
+          "events:arc_year_three_crossroads:/choices/0/result_text": "347a318e1f8ad2f755a146e100c1109a43b6d61e78ea15a656cddccf00d90ae7",
+          "events:arc_year_three_crossroads:/choices/1/result_text": "51cdb5e1313bcbea1c95bd6dad80af7b3f18af5abeeaaa347413d2b5123091b1",
+          "events:arc_year_three_crossroads:/choices/1/text": "98bafb6cd31b628579915951e0d137846dbbe01f39f0e7a8991d9a0bfa295912",
+          "events:arc_year_three_crossroads:/description": "74fa9048d659856d66bb0b6ccc2bc2d223f1f96fc6bca668710c0e32f03a8cbc"
+        },
+        "zh-CN": {
+          "events:arc_year_three_crossroads:/choices/0/result_text": "9854d8e748f4eca86f493a1032afdcc3e71d95d39e05e1e7fedd5c4886efaf31",
+          "events:arc_year_three_crossroads:/choices/1/result_text": "b9d90d9313a078ee2b41a07b0b8c59028c5889e34a0ad0a0ada16a3b29821cec",
+          "events:arc_year_three_crossroads:/choices/1/text": "ea05e6140e35811dc929b511742741f6bd52162ad6da98d463b8f3fe53ca1432",
+          "events:arc_year_three_crossroads:/description": "b3fa94432b329cf71e2e690e2f4b896329320a580481c2a8e97f23ca6baf8a5a"
+        },
+        "zh-TW": {
+          "events:arc_year_three_crossroads:/choices/0/result_text": "5eba76a9616a0e4a1d1cea6956ed65e9f0e80de944fd67300bcb146f6134f0c0",
+          "events:arc_year_three_crossroads:/choices/1/result_text": "e9cc8e2585f136b1c871d3abb05dc5f0bcc5dd44ceab749ad4ce7f94b6b45cfb",
+          "events:arc_year_three_crossroads:/choices/1/text": "8089d2d721cf78e36a579801663727b928f6321f9e59ca17af2efbfcbf90c1cd",
+          "events:arc_year_three_crossroads:/description": "59d2b1b4fb7265a050728d019c7afe3d3d6ee3f68456eabb7baa511f1ddc0303"
+        }
+      },
+      "superseded_acceptance_by_locale": {
+        "ja": {
+          "events:arc_year_three_crossroads:/choices/0/result_text": {
+            "source_sha256": "59c86ef7d5a173ee0a02b7a146bf6ca1fc6fe72f77850a561697495805ddf4a9",
+            "target_sha256": "347a318e1f8ad2f755a146e100c1109a43b6d61e78ea15a656cddccf00d90ae7"
+          },
+          "events:arc_year_three_crossroads:/choices/1/result_text": {
+            "source_sha256": "c8a5175fca8a1cfce637afd41d20be1b2b9e8b0c44bc72711481433041d29a59",
+            "target_sha256": "51cdb5e1313bcbea1c95bd6dad80af7b3f18af5abeeaaa347413d2b5123091b1"
+          },
+          "events:arc_year_three_crossroads:/choices/1/text": {
+            "source_sha256": "7a4cf96a9f3a6c682ad00f42db9b1ba58de5847a7bf12c78c8bb6d8a387df7a6",
+            "target_sha256": "98bafb6cd31b628579915951e0d137846dbbe01f39f0e7a8991d9a0bfa295912"
+          },
+          "events:arc_year_three_crossroads:/description": {
+            "source_sha256": "2a719101fca3ec11eadffb27308f568fa2e8fdc8e266bfe5ff7efcdf97b95cf2",
+            "target_sha256": "74fa9048d659856d66bb0b6ccc2bc2d223f1f96fc6bca668710c0e32f03a8cbc"
+          }
+        },
+        "zh-CN": {
+          "events:arc_year_three_crossroads:/choices/0/result_text": {
+            "source_sha256": "59c86ef7d5a173ee0a02b7a146bf6ca1fc6fe72f77850a561697495805ddf4a9",
+            "target_sha256": "9854d8e748f4eca86f493a1032afdcc3e71d95d39e05e1e7fedd5c4886efaf31"
+          },
+          "events:arc_year_three_crossroads:/choices/1/result_text": {
+            "source_sha256": "c8a5175fca8a1cfce637afd41d20be1b2b9e8b0c44bc72711481433041d29a59",
+            "target_sha256": "b9d90d9313a078ee2b41a07b0b8c59028c5889e34a0ad0a0ada16a3b29821cec"
+          },
+          "events:arc_year_three_crossroads:/choices/1/text": {
+            "source_sha256": "7a4cf96a9f3a6c682ad00f42db9b1ba58de5847a7bf12c78c8bb6d8a387df7a6",
+            "target_sha256": "ea05e6140e35811dc929b511742741f6bd52162ad6da98d463b8f3fe53ca1432"
+          },
+          "events:arc_year_three_crossroads:/description": {
+            "source_sha256": "2a719101fca3ec11eadffb27308f568fa2e8fdc8e266bfe5ff7efcdf97b95cf2",
+            "target_sha256": "b3fa94432b329cf71e2e690e2f4b896329320a580481c2a8e97f23ca6baf8a5a"
+          }
+        },
+        "zh-TW": {
+          "events:arc_year_three_crossroads:/choices/0/result_text": {
+            "source_sha256": "59c86ef7d5a173ee0a02b7a146bf6ca1fc6fe72f77850a561697495805ddf4a9",
+            "target_sha256": "5eba76a9616a0e4a1d1cea6956ed65e9f0e80de944fd67300bcb146f6134f0c0"
+          },
+          "events:arc_year_three_crossroads:/choices/1/result_text": {
+            "source_sha256": "c8a5175fca8a1cfce637afd41d20be1b2b9e8b0c44bc72711481433041d29a59",
+            "target_sha256": "e9cc8e2585f136b1c871d3abb05dc5f0bcc5dd44ceab749ad4ce7f94b6b45cfb"
+          },
+          "events:arc_year_three_crossroads:/choices/1/text": {
+            "source_sha256": "7a4cf96a9f3a6c682ad00f42db9b1ba58de5847a7bf12c78c8bb6d8a387df7a6",
+            "target_sha256": "8089d2d721cf78e36a579801663727b928f6321f9e59ca17af2efbfcbf90c1cd"
+          },
+          "events:arc_year_three_crossroads:/description": {
+            "source_sha256": "2a719101fca3ec11eadffb27308f568fa2e8fdc8e266bfe5ff7efcdf97b95cf2",
+            "target_sha256": "59d2b1b4fb7265a050728d019c7afe3d3d6ee3f68456eabb7baa511f1ddc0303"
+          }
+        }
+      },
+      "acceptance_by_locale": {
+        "ja": {
+          "events:arc_year_three_crossroads:/choices/0/result_text": {
+            "source_sha256": "53281514884c5dee8a38b58b86b573d398afeece2d7d981313e73b4b4fc7b253",
+            "target_sha256": "7cfef2c641676b8b2f41557f2124c50524857814e62cfabc4ee30a7dea5dbde6"
+          },
+          "events:arc_year_three_crossroads:/choices/1/result_text": {
+            "source_sha256": "6d5e345c56bc77d525a479576feea4a739fade2da9e668d0a894b4b110f8f528",
+            "target_sha256": "4239f7d2a7f38de585955d6aa00d44d1873e86c473912e3862d5e8cb11a2131b"
+          },
+          "events:arc_year_three_crossroads:/choices/1/text": {
+            "source_sha256": "cd5ed7ea88be7ff683f5dd4287696d6fcd70c19750fce26f322631ffa993f347",
+            "target_sha256": "eb74e16769677872ae46ef9d54a15c134eb186c80f19c269e6e5456f67aebca5"
+          },
+          "events:arc_year_three_crossroads:/description": {
+            "source_sha256": "a5df2ed786ed1ca32ed8abc61d9f51152921a55ee54f77eaa9ddf63c8d449e0d",
+            "target_sha256": "4a508295d01d744f535cb462f7bdb1168aa80a62c0f95dacbca433262fa4e50e"
+          }
+        },
+        "zh-CN": {
+          "events:arc_year_three_crossroads:/choices/0/result_text": {
+            "source_sha256": "53281514884c5dee8a38b58b86b573d398afeece2d7d981313e73b4b4fc7b253",
+            "target_sha256": "cc9c588c34a79bb8144f6645b46af246e2a88a43caeed54aabe13f662e3f0c0d"
+          },
+          "events:arc_year_three_crossroads:/choices/1/result_text": {
+            "source_sha256": "6d5e345c56bc77d525a479576feea4a739fade2da9e668d0a894b4b110f8f528",
+            "target_sha256": "868c1b98bd1b9f880f3c943900c7b8ad885900259f173d3b417cda8ca44cd769"
+          },
+          "events:arc_year_three_crossroads:/choices/1/text": {
+            "source_sha256": "cd5ed7ea88be7ff683f5dd4287696d6fcd70c19750fce26f322631ffa993f347",
+            "target_sha256": "eb6b9e67b95b8cbadb600d62990ae2a8073bf629ad3820547e5b79505b1e9f89"
+          },
+          "events:arc_year_three_crossroads:/description": {
+            "source_sha256": "a5df2ed786ed1ca32ed8abc61d9f51152921a55ee54f77eaa9ddf63c8d449e0d",
+            "target_sha256": "7983684863cc6d329ecf470ef513723f93efd572609a5ab59f1ba26b9af17c09"
+          }
+        },
+        "zh-TW": {
+          "events:arc_year_three_crossroads:/choices/0/result_text": {
+            "source_sha256": "53281514884c5dee8a38b58b86b573d398afeece2d7d981313e73b4b4fc7b253",
+            "target_sha256": "8788f1d58c4547a6ac10ed315df362c3762883a2827db3b0d8bbb4dee6028aa4"
+          },
+          "events:arc_year_three_crossroads:/choices/1/result_text": {
+            "source_sha256": "6d5e345c56bc77d525a479576feea4a739fade2da9e668d0a894b4b110f8f528",
+            "target_sha256": "c4cb570753ee44d981b4b1e8e690d008785f8d19e8dfe44450b10ddb2100061e"
+          },
+          "events:arc_year_three_crossroads:/choices/1/text": {
+            "source_sha256": "cd5ed7ea88be7ff683f5dd4287696d6fcd70c19750fce26f322631ffa993f347",
+            "target_sha256": "59e3edf39f1baf598c360e68608863549367e1f570e273d5342bc6d5b3a9c6a8"
+          },
+          "events:arc_year_three_crossroads:/description": {
+            "source_sha256": "a5df2ed786ed1ca32ed8abc61d9f51152921a55ee54f77eaa9ddf63c8d449e0d",
+            "target_sha256": "c074baf97e842c157358fabea7ea8577f241b4d3cbcc88d1d99089612ecad64f"
+          }
+        }
+      }
     }
   ],
   "accepted": {
@@ -62499,20 +62705,20 @@
         "target_sha256": "21dbbc5ca7903cbc246c1d02ef4880c98a7f299fea0d7d3003c6fc8536578b22"
       },
       "events:arc_year_three_crossroads:/choices/0/result_text": {
-        "source_sha256": "59c86ef7d5a173ee0a02b7a146bf6ca1fc6fe72f77850a561697495805ddf4a9",
-        "target_sha256": "347a318e1f8ad2f755a146e100c1109a43b6d61e78ea15a656cddccf00d90ae7"
+        "source_sha256": "53281514884c5dee8a38b58b86b573d398afeece2d7d981313e73b4b4fc7b253",
+        "target_sha256": "7cfef2c641676b8b2f41557f2124c50524857814e62cfabc4ee30a7dea5dbde6"
       },
       "events:arc_year_three_crossroads:/choices/0/text": {
         "source_sha256": "97990cf29f299cdd2aedab5090ee7f087b35cecb6c954cd7db1521640ba0373d",
         "target_sha256": "7164e10bb6b8c3a52ea8261860557bdbe7f0e10fef98349fde7e2607d2042a2c"
       },
       "events:arc_year_three_crossroads:/choices/1/result_text": {
-        "source_sha256": "c8a5175fca8a1cfce637afd41d20be1b2b9e8b0c44bc72711481433041d29a59",
-        "target_sha256": "51cdb5e1313bcbea1c95bd6dad80af7b3f18af5abeeaaa347413d2b5123091b1"
+        "source_sha256": "6d5e345c56bc77d525a479576feea4a739fade2da9e668d0a894b4b110f8f528",
+        "target_sha256": "4239f7d2a7f38de585955d6aa00d44d1873e86c473912e3862d5e8cb11a2131b"
       },
       "events:arc_year_three_crossroads:/choices/1/text": {
-        "source_sha256": "7a4cf96a9f3a6c682ad00f42db9b1ba58de5847a7bf12c78c8bb6d8a387df7a6",
-        "target_sha256": "98bafb6cd31b628579915951e0d137846dbbe01f39f0e7a8991d9a0bfa295912"
+        "source_sha256": "cd5ed7ea88be7ff683f5dd4287696d6fcd70c19750fce26f322631ffa993f347",
+        "target_sha256": "eb74e16769677872ae46ef9d54a15c134eb186c80f19c269e6e5456f67aebca5"
       },
       "events:arc_year_three_crossroads:/choices/2/result_text": {
         "source_sha256": "37aa82f40f820d1d7cc62d4f7fe5fd24e521d599e46198a72a889a6f2947eba1",
@@ -62523,8 +62729,8 @@
         "target_sha256": "8877ebd28613a829909dd1614c3fbe8737cc2214c61d2a68d3e3c8c76b0fa944"
       },
       "events:arc_year_three_crossroads:/description": {
-        "source_sha256": "2a719101fca3ec11eadffb27308f568fa2e8fdc8e266bfe5ff7efcdf97b95cf2",
-        "target_sha256": "74fa9048d659856d66bb0b6ccc2bc2d223f1f96fc6bca668710c0e32f03a8cbc"
+        "source_sha256": "a5df2ed786ed1ca32ed8abc61d9f51152921a55ee54f77eaa9ddf63c8d449e0d",
+        "target_sha256": "4a508295d01d744f535cb462f7bdb1168aa80a62c0f95dacbca433262fa4e50e"
       },
       "events:arc_year_three_crossroads:/description_if_known/envy_released": {
         "source_sha256": "7ec0340f132608db2c8ba8ae02c9b820d5c85536417042cf8601732488255687",
@@ -115773,20 +115979,20 @@
         "target_sha256": "03cfc0564f63fde1e7a07775db0abe191a2b3002cff73a61bf04bb28f4db03a6"
       },
       "events:arc_year_three_crossroads:/choices/0/result_text": {
-        "source_sha256": "59c86ef7d5a173ee0a02b7a146bf6ca1fc6fe72f77850a561697495805ddf4a9",
-        "target_sha256": "9854d8e748f4eca86f493a1032afdcc3e71d95d39e05e1e7fedd5c4886efaf31"
+        "source_sha256": "53281514884c5dee8a38b58b86b573d398afeece2d7d981313e73b4b4fc7b253",
+        "target_sha256": "cc9c588c34a79bb8144f6645b46af246e2a88a43caeed54aabe13f662e3f0c0d"
       },
       "events:arc_year_three_crossroads:/choices/0/text": {
         "source_sha256": "97990cf29f299cdd2aedab5090ee7f087b35cecb6c954cd7db1521640ba0373d",
         "target_sha256": "6fd74bae96451a0f737647f2c7e4f76e31e259a1f6a01cc6a76949b04763b3ee"
       },
       "events:arc_year_three_crossroads:/choices/1/result_text": {
-        "source_sha256": "c8a5175fca8a1cfce637afd41d20be1b2b9e8b0c44bc72711481433041d29a59",
-        "target_sha256": "b9d90d9313a078ee2b41a07b0b8c59028c5889e34a0ad0a0ada16a3b29821cec"
+        "source_sha256": "6d5e345c56bc77d525a479576feea4a739fade2da9e668d0a894b4b110f8f528",
+        "target_sha256": "868c1b98bd1b9f880f3c943900c7b8ad885900259f173d3b417cda8ca44cd769"
       },
       "events:arc_year_three_crossroads:/choices/1/text": {
-        "source_sha256": "7a4cf96a9f3a6c682ad00f42db9b1ba58de5847a7bf12c78c8bb6d8a387df7a6",
-        "target_sha256": "ea05e6140e35811dc929b511742741f6bd52162ad6da98d463b8f3fe53ca1432"
+        "source_sha256": "cd5ed7ea88be7ff683f5dd4287696d6fcd70c19750fce26f322631ffa993f347",
+        "target_sha256": "eb6b9e67b95b8cbadb600d62990ae2a8073bf629ad3820547e5b79505b1e9f89"
       },
       "events:arc_year_three_crossroads:/choices/2/result_text": {
         "source_sha256": "37aa82f40f820d1d7cc62d4f7fe5fd24e521d599e46198a72a889a6f2947eba1",
@@ -115797,8 +116003,8 @@
         "target_sha256": "ee76ae52e8abb3f9edbe74a67ed87a9d0fa1ca5ae21bb01e6779e4aa443a5966"
       },
       "events:arc_year_three_crossroads:/description": {
-        "source_sha256": "2a719101fca3ec11eadffb27308f568fa2e8fdc8e266bfe5ff7efcdf97b95cf2",
-        "target_sha256": "b3fa94432b329cf71e2e690e2f4b896329320a580481c2a8e97f23ca6baf8a5a"
+        "source_sha256": "a5df2ed786ed1ca32ed8abc61d9f51152921a55ee54f77eaa9ddf63c8d449e0d",
+        "target_sha256": "7983684863cc6d329ecf470ef513723f93efd572609a5ab59f1ba26b9af17c09"
       },
       "events:arc_year_three_crossroads:/description_if_known/envy_released": {
         "source_sha256": "7ec0340f132608db2c8ba8ae02c9b820d5c85536417042cf8601732488255687",
@@ -175831,20 +176037,20 @@
         "target_sha256": "74072bda20c1af065fdbcb581134e48ce8e82582868abf386e8d5de001b5b0d6"
       },
       "events:arc_year_three_crossroads:/choices/0/result_text": {
-        "source_sha256": "59c86ef7d5a173ee0a02b7a146bf6ca1fc6fe72f77850a561697495805ddf4a9",
-        "target_sha256": "5eba76a9616a0e4a1d1cea6956ed65e9f0e80de944fd67300bcb146f6134f0c0"
+        "source_sha256": "53281514884c5dee8a38b58b86b573d398afeece2d7d981313e73b4b4fc7b253",
+        "target_sha256": "8788f1d58c4547a6ac10ed315df362c3762883a2827db3b0d8bbb4dee6028aa4"
       },
       "events:arc_year_three_crossroads:/choices/0/text": {
         "source_sha256": "97990cf29f299cdd2aedab5090ee7f087b35cecb6c954cd7db1521640ba0373d",
         "target_sha256": "dbe0a0fecf17b5b6a49de2d4b54d9d459aa7d0d44a3750121c4f3f6941db3690"
       },
       "events:arc_year_three_crossroads:/choices/1/result_text": {
-        "source_sha256": "c8a5175fca8a1cfce637afd41d20be1b2b9e8b0c44bc72711481433041d29a59",
-        "target_sha256": "e9cc8e2585f136b1c871d3abb05dc5f0bcc5dd44ceab749ad4ce7f94b6b45cfb"
+        "source_sha256": "6d5e345c56bc77d525a479576feea4a739fade2da9e668d0a894b4b110f8f528",
+        "target_sha256": "c4cb570753ee44d981b4b1e8e690d008785f8d19e8dfe44450b10ddb2100061e"
       },
       "events:arc_year_three_crossroads:/choices/1/text": {
-        "source_sha256": "7a4cf96a9f3a6c682ad00f42db9b1ba58de5847a7bf12c78c8bb6d8a387df7a6",
-        "target_sha256": "8089d2d721cf78e36a579801663727b928f6321f9e59ca17af2efbfcbf90c1cd"
+        "source_sha256": "cd5ed7ea88be7ff683f5dd4287696d6fcd70c19750fce26f322631ffa993f347",
+        "target_sha256": "59e3edf39f1baf598c360e68608863549367e1f570e273d5342bc6d5b3a9c6a8"
       },
       "events:arc_year_three_crossroads:/choices/2/result_text": {
         "source_sha256": "37aa82f40f820d1d7cc62d4f7fe5fd24e521d599e46198a72a889a6f2947eba1",
@@ -175855,8 +176061,8 @@
         "target_sha256": "3813fe185b13b60703872e04310e9cd9745fbedbb5dac5bc33368a6e6fd85727"
       },
       "events:arc_year_three_crossroads:/description": {
-        "source_sha256": "2a719101fca3ec11eadffb27308f568fa2e8fdc8e266bfe5ff7efcdf97b95cf2",
-        "target_sha256": "59d2b1b4fb7265a050728d019c7afe3d3d6ee3f68456eabb7baa511f1ddc0303"
+        "source_sha256": "a5df2ed786ed1ca32ed8abc61d9f51152921a55ee54f77eaa9ddf63c8d449e0d",
+        "target_sha256": "c074baf97e842c157358fabea7ea8577f241b4d3cbcc88d1d99089612ecad64f"
       },
       "events:arc_year_three_crossroads:/description_if_known/envy_released": {
         "source_sha256": "7ec0340f132608db2c8ba8ae02c9b820d5c85536417042cf8601732488255687",
@@ -227852,7 +228058,7 @@
       }
     }
   },
-  "accepted_sha256": "d775b0cd2d0877b8226234404d9096079dfd6da5f5a60c505c9be3503f851056",
+  "accepted_sha256": "e4fe21a889c7c87dc33a96eef97c30b8deb371c38efca27feda8af5b541e5fb3",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {

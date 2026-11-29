@@ -840,15 +840,15 @@
   {
     "id": "arc_year_three_crossroads",
     "title": "The Crossroads at 36",
-    "description": "Three years had passed. One afternoon at thirty-six, {name} waited at a Gangnam crosswalk. People poured between glass buildings and crossed without hesitation each time the light turned green.\n\nLess than two years remained. He could finally glimpse where the road behind him was likely to end, which made the question harder: was this the right path, or did he need to believe it was right because he had spent three years on it?\n\nThe signal changed once while {name} stood still. A question avoided does not disappear. It only returns at the next crossroads as heavier luggage.",
+    "description": "Three years after arriving in Seoul, {name} was thirty-six. That afternoon he stopped at a crosswalk in Gangnam. Across the street, people poured out through the glass doors.\n\nLess than two years left. Did he still want to keep going this way, or did he just hate to give up after coming this far? The people beside him had all crossed. {name} was still at the curb.",
     "choices": [
       {
         "text": "His feet moved first.",
-        "result_text": "When the light turned green again, his feet moved before he had finished thinking. He reached the other side of the crosswalk before he had an answer.\n\n{name} decided to leave the plan as it was for now. He looked back across the street once, then turned away.\n\nBut momentum never checks the destination. Even after the signal went dark, the speed lingering in his soles quietly reminded him."
+        "result_text": "When the light turned green again, {name} crossed with the crowd. He’d stick to the plan he’d written down.\n\nHe looked back. The light was already red."
       },
       {
-        "text": "He would change direction. Not cowardice. Reality.",
-        "result_text": "{name} erased part of the plan and wrote in a steadier route. The old sentence remained faint beneath the new ink. He decided not to name it surrender or growth.\n\nHe wanted less volatility in the days ahead. He did not yet know what that would mean for his sleep or his assets. He left a question mark beside the revised plan.\n\nSaving the revised plan brought relief and grief together. His body was learning that changing direction did not mean he had stopped walking."
+        "text": "Scale back the parts of the plan that ask too much.",
+        "result_text": "He rubbed out the part of the plan that asked too much of him. In its place he wrote something he could manage.\n\n{name} left a question mark at the end of the line. He could still make out the old words beneath the new ones."
       },
       {
         "text": "Started by listing what he had now.",
