@@ -52258,6 +52258,212 @@
           }
         }
       }
+    },
+    {
+      "order": "ORDER-833-W238-CHAT-BOUNDARY-20261129",
+      "group": "events",
+      "kind": "source_bound_correction",
+      "roots": [
+        "arc_y5_remaining_jaehyuk_or_self"
+      ],
+      "source_leaves": 4,
+      "source_review": "Only the selected guarantee and message access are visible before deciding; the private ledger is possible in all three paths.",
+      "machine_validation": "PASS",
+      "rendered_review": "OPEN",
+      "native_review": "OPEN",
+      "target_leaves_by_locale": {
+        "ja": 4,
+        "zh-CN": 4,
+        "zh-TW": 4
+      },
+      "new_coverage_by_locale": {
+        "ja": 0,
+        "zh-CN": 0,
+        "zh-TW": 0
+      },
+      "official_receipt_headers_by_locale": {
+        "ja": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "ja",
+          "source_revision": "5c7b991f472ad8b6d4e3b5b63621c811c9a21a7e",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "0e4eb21f6a75a8634454ad7ba5548dd5e234c49b95a2ded5d9b35a6d20a0231f",
+          "selection_sha256": "882ac84f5c419f6d7e1772b1b638c31dd7d0be62bbfacd989d5a5170f29ff8e8",
+          "count": 4,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "e6079be014de29e8a4942830c0c7271e6adcc8985634f35b95861a04e7a1b94f"
+        },
+        "zh-CN": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "zh-CN",
+          "source_revision": "5c7b991f472ad8b6d4e3b5b63621c811c9a21a7e",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "0e4eb21f6a75a8634454ad7ba5548dd5e234c49b95a2ded5d9b35a6d20a0231f",
+          "selection_sha256": "c5667f4b9a7c5470e14afb7c1a22a3a3dd09cd29ffd3c38742efd8592fcc29bc",
+          "count": 4,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "d70f98939c57eff6a5b3a28f7dd0c76244b1bacfc996d4fd10952edb80f47f1a"
+        },
+        "zh-TW": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "zh-TW",
+          "source_revision": "5c7b991f472ad8b6d4e3b5b63621c811c9a21a7e",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "0e4eb21f6a75a8634454ad7ba5548dd5e234c49b95a2ded5d9b35a6d20a0231f",
+          "selection_sha256": "085ea84206f249912608b94befd76b8b37c10060ff50ee6f561a714b38e877ef",
+          "count": 4,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "190641fca0240e56e497b99c907a1141cb9767469c56475a49a17539a7619ff4"
+        }
+      },
+      "receipt_sha256_by_locale": {
+        "ja": "85dad69902c2a166d822946f422d4910da172a01f6770546a7f54751dc0d66c2",
+        "zh-CN": "45c1a0b79f6a93e27b991dc1f5b0638234da00f4b7b2d9d6bed2b262696f4af8",
+        "zh-TW": "1451c853d04a1af398545d1431e33e826c469242cecf6450538304240ce09f31"
+      },
+      "response_file_sha256_by_locale": {
+        "ja": "99fdcda2e7a72e2dbffd0ae014047a38737cb624543fd1ad8523c8aa5512830e",
+        "zh-CN": "8d75575f2a5dc3b8303eb3de95839d60290cd4982157398e7da2b93e912b309b",
+        "zh-TW": "6a61ce41094d9ab6465db0e256fdfaad485b764f6ae9c0c6f71297be884db0e8"
+      },
+      "previous_target_sha256_by_locale": {
+        "ja": {
+          "events:arc_y5_remaining_jaehyuk_or_self:/chapter5_finale_reads/texts/0/0": "fe58ca788b47489ec41c55bd926f5716514540ff1ed87bf2a3144ac928e9c1cc",
+          "events:arc_y5_remaining_jaehyuk_or_self:/chapter5_finale_reads/texts/0/1": "305bc3fedcba0a18a8740468010099c70fe4b3a7859949fbf228d6e727cdb077",
+          "events:arc_y5_remaining_jaehyuk_or_self:/chapter5_finale_reads/texts/0/2": "e80897a18476deb47304d8a615ed064f2f5f266390c592d101369de5e6448e33",
+          "events:arc_y5_remaining_jaehyuk_or_self:/description": "7c38f49fc538635a3de01f0cc9031ba2a07eddb3ad51e9b259939b4b11570b9d"
+        },
+        "zh-CN": {
+          "events:arc_y5_remaining_jaehyuk_or_self:/chapter5_finale_reads/texts/0/0": "178c17f6000825dfd6b72465423874d0a7794c7d22a5e06fa3422d89dda340f3",
+          "events:arc_y5_remaining_jaehyuk_or_self:/chapter5_finale_reads/texts/0/1": "fa2f907f3f08ccc967485112f773713d5775e2331ad7024f8e252018218ff5c8",
+          "events:arc_y5_remaining_jaehyuk_or_self:/chapter5_finale_reads/texts/0/2": "3060dd7fa2d2c157e31f42fb611feb790ed3767624d31f0aec9f76eff2d66820",
+          "events:arc_y5_remaining_jaehyuk_or_self:/description": "84b7630ac5f2c7435c271614725d39ff14cdfcd59af7b75f96fa5cfb404089d5"
+        },
+        "zh-TW": {
+          "events:arc_y5_remaining_jaehyuk_or_self:/chapter5_finale_reads/texts/0/0": "dff01457fa6e2cb15a86b16ccd1955caa97bbf0e134e1a59b7f77a86bd6d075f",
+          "events:arc_y5_remaining_jaehyuk_or_self:/chapter5_finale_reads/texts/0/1": "183811f4225bd48e2be2eab9472cea669f691f9bf2a1b8fd5a3b8e15782218dd",
+          "events:arc_y5_remaining_jaehyuk_or_self:/chapter5_finale_reads/texts/0/2": "f771d1ea8bc2f7470dd39a0161bf4cfa007a806ad0e655617d406f67b730a3d3",
+          "events:arc_y5_remaining_jaehyuk_or_self:/description": "2d55c955dc38bf4d562d896d2ec11cc8f84b6aa243a90c511d6c68a88282f376"
+        }
+      },
+      "superseded_acceptance_by_locale": {
+        "ja": {
+          "events:arc_y5_remaining_jaehyuk_or_self:/chapter5_finale_reads/texts/0/0": {
+            "source_sha256": "1bc7e4090003f64a3944f04e9f5f8e57a7711361cbb6b1ac0053c811f74c1552",
+            "target_sha256": "fe58ca788b47489ec41c55bd926f5716514540ff1ed87bf2a3144ac928e9c1cc"
+          },
+          "events:arc_y5_remaining_jaehyuk_or_self:/chapter5_finale_reads/texts/0/1": {
+            "source_sha256": "720d4cf9a57536acb41573bb9605ae5dadc89ccea2883b42ca3ebdcb9c5aaf4e",
+            "target_sha256": "305bc3fedcba0a18a8740468010099c70fe4b3a7859949fbf228d6e727cdb077"
+          },
+          "events:arc_y5_remaining_jaehyuk_or_self:/chapter5_finale_reads/texts/0/2": {
+            "source_sha256": "4ad3feb93e4ab3a340255bb6e30d4d819a788321c196f6e253951d8c677090fa",
+            "target_sha256": "e80897a18476deb47304d8a615ed064f2f5f266390c592d101369de5e6448e33"
+          },
+          "events:arc_y5_remaining_jaehyuk_or_self:/description": {
+            "source_sha256": "553c2030850f66701dbae5bc0c674fc1f27be519d36152a52260241414a8af66",
+            "target_sha256": "7c38f49fc538635a3de01f0cc9031ba2a07eddb3ad51e9b259939b4b11570b9d"
+          }
+        },
+        "zh-CN": {
+          "events:arc_y5_remaining_jaehyuk_or_self:/chapter5_finale_reads/texts/0/0": {
+            "source_sha256": "1bc7e4090003f64a3944f04e9f5f8e57a7711361cbb6b1ac0053c811f74c1552",
+            "target_sha256": "178c17f6000825dfd6b72465423874d0a7794c7d22a5e06fa3422d89dda340f3"
+          },
+          "events:arc_y5_remaining_jaehyuk_or_self:/chapter5_finale_reads/texts/0/1": {
+            "source_sha256": "720d4cf9a57536acb41573bb9605ae5dadc89ccea2883b42ca3ebdcb9c5aaf4e",
+            "target_sha256": "fa2f907f3f08ccc967485112f773713d5775e2331ad7024f8e252018218ff5c8"
+          },
+          "events:arc_y5_remaining_jaehyuk_or_self:/chapter5_finale_reads/texts/0/2": {
+            "source_sha256": "4ad3feb93e4ab3a340255bb6e30d4d819a788321c196f6e253951d8c677090fa",
+            "target_sha256": "3060dd7fa2d2c157e31f42fb611feb790ed3767624d31f0aec9f76eff2d66820"
+          },
+          "events:arc_y5_remaining_jaehyuk_or_self:/description": {
+            "source_sha256": "553c2030850f66701dbae5bc0c674fc1f27be519d36152a52260241414a8af66",
+            "target_sha256": "84b7630ac5f2c7435c271614725d39ff14cdfcd59af7b75f96fa5cfb404089d5"
+          }
+        },
+        "zh-TW": {
+          "events:arc_y5_remaining_jaehyuk_or_self:/chapter5_finale_reads/texts/0/0": {
+            "source_sha256": "1bc7e4090003f64a3944f04e9f5f8e57a7711361cbb6b1ac0053c811f74c1552",
+            "target_sha256": "dff01457fa6e2cb15a86b16ccd1955caa97bbf0e134e1a59b7f77a86bd6d075f"
+          },
+          "events:arc_y5_remaining_jaehyuk_or_self:/chapter5_finale_reads/texts/0/1": {
+            "source_sha256": "720d4cf9a57536acb41573bb9605ae5dadc89ccea2883b42ca3ebdcb9c5aaf4e",
+            "target_sha256": "183811f4225bd48e2be2eab9472cea669f691f9bf2a1b8fd5a3b8e15782218dd"
+          },
+          "events:arc_y5_remaining_jaehyuk_or_self:/chapter5_finale_reads/texts/0/2": {
+            "source_sha256": "4ad3feb93e4ab3a340255bb6e30d4d819a788321c196f6e253951d8c677090fa",
+            "target_sha256": "f771d1ea8bc2f7470dd39a0161bf4cfa007a806ad0e655617d406f67b730a3d3"
+          },
+          "events:arc_y5_remaining_jaehyuk_or_self:/description": {
+            "source_sha256": "553c2030850f66701dbae5bc0c674fc1f27be519d36152a52260241414a8af66",
+            "target_sha256": "2d55c955dc38bf4d562d896d2ec11cc8f84b6aa243a90c511d6c68a88282f376"
+          }
+        }
+      },
+      "acceptance_by_locale": {
+        "ja": {
+          "events:arc_y5_remaining_jaehyuk_or_self:/chapter5_finale_reads/texts/0/0": {
+            "source_sha256": "74c9aa22b084d1ca0acb3b2d0126ac4c9b927c7180895e183951952915c197cd",
+            "target_sha256": "679096c9b50a40957c1ab48652b9a11575c957eb1e2c113a96e97f9fff3a2058"
+          },
+          "events:arc_y5_remaining_jaehyuk_or_self:/chapter5_finale_reads/texts/0/1": {
+            "source_sha256": "2254d93b4a9696f347e55a1f8ef31b2fbe9698b2b8ae62446df5b2923af6bad6",
+            "target_sha256": "7d39f86e35c8abe07f9d918be38ac2da69ddc7ef199d6959123c0dfea5d00fbe"
+          },
+          "events:arc_y5_remaining_jaehyuk_or_self:/chapter5_finale_reads/texts/0/2": {
+            "source_sha256": "f84e12c063aec019e3e5be98192e292b224bc7c35ad7a50bee76205b40ac3a27",
+            "target_sha256": "53579df9a31543897a06be42f23187eb6865ee7ae1548891751341fd42ca65af"
+          },
+          "events:arc_y5_remaining_jaehyuk_or_self:/description": {
+            "source_sha256": "b627c6698a6fcd8f4198d6e6730eea5b193655d57d4d79a9e431d9e09cf1214b",
+            "target_sha256": "3f010e9493bf9905a32a3eb2d73468a67652b6dec1ec2fa2d19d48292c9835d2"
+          }
+        },
+        "zh-CN": {
+          "events:arc_y5_remaining_jaehyuk_or_self:/chapter5_finale_reads/texts/0/0": {
+            "source_sha256": "74c9aa22b084d1ca0acb3b2d0126ac4c9b927c7180895e183951952915c197cd",
+            "target_sha256": "7ea3160937f1994872fa05946038e88edd977d708d2de12544c523359d3ce76d"
+          },
+          "events:arc_y5_remaining_jaehyuk_or_self:/chapter5_finale_reads/texts/0/1": {
+            "source_sha256": "2254d93b4a9696f347e55a1f8ef31b2fbe9698b2b8ae62446df5b2923af6bad6",
+            "target_sha256": "ea934e3f4716e11414303d742a402cd138886cd8b544608792061383486734a3"
+          },
+          "events:arc_y5_remaining_jaehyuk_or_self:/chapter5_finale_reads/texts/0/2": {
+            "source_sha256": "f84e12c063aec019e3e5be98192e292b224bc7c35ad7a50bee76205b40ac3a27",
+            "target_sha256": "d9a31cda1dcb91a6a782c047047c251ec2bba97ef57b526adac2de0725ac33b7"
+          },
+          "events:arc_y5_remaining_jaehyuk_or_self:/description": {
+            "source_sha256": "b627c6698a6fcd8f4198d6e6730eea5b193655d57d4d79a9e431d9e09cf1214b",
+            "target_sha256": "c40a5f79a9a3222960f0ecc34ced68187de3250a5c831b2a1ec06641ee6c54c8"
+          }
+        },
+        "zh-TW": {
+          "events:arc_y5_remaining_jaehyuk_or_self:/chapter5_finale_reads/texts/0/0": {
+            "source_sha256": "74c9aa22b084d1ca0acb3b2d0126ac4c9b927c7180895e183951952915c197cd",
+            "target_sha256": "06aa693eb7b1a80a13bc920cbf7765c6f4b2a0387d0fb0a7904d5a192d395771"
+          },
+          "events:arc_y5_remaining_jaehyuk_or_self:/chapter5_finale_reads/texts/0/1": {
+            "source_sha256": "2254d93b4a9696f347e55a1f8ef31b2fbe9698b2b8ae62446df5b2923af6bad6",
+            "target_sha256": "a8c02cf73a99668b7cc1515e1eb41d33d355dffc6743117cd075a341837b6953"
+          },
+          "events:arc_y5_remaining_jaehyuk_or_self:/chapter5_finale_reads/texts/0/2": {
+            "source_sha256": "f84e12c063aec019e3e5be98192e292b224bc7c35ad7a50bee76205b40ac3a27",
+            "target_sha256": "ce3a98bbb5d847bd79e68662002c68c627c8ffe7d368a08a4be401e6f84d23eb"
+          },
+          "events:arc_y5_remaining_jaehyuk_or_self:/description": {
+            "source_sha256": "b627c6698a6fcd8f4198d6e6730eea5b193655d57d4d79a9e431d9e09cf1214b",
+            "target_sha256": "130189438528daf578e10ef0679f48cbd313a561a6da16b08c8fa6de448ee976"
+          }
+        }
+      }
     }
   ],
   "accepted": {
@@ -63495,16 +63701,16 @@
         "target_sha256": "f2f0aa792895b84e1464b6810097395d9d9185da70ee21aef3fc73f97f626c8e"
       },
       "events:arc_y5_remaining_jaehyuk_or_self:/chapter5_finale_reads/texts/0/0": {
-        "source_sha256": "1bc7e4090003f64a3944f04e9f5f8e57a7711361cbb6b1ac0053c811f74c1552",
-        "target_sha256": "fe58ca788b47489ec41c55bd926f5716514540ff1ed87bf2a3144ac928e9c1cc"
+        "source_sha256": "74c9aa22b084d1ca0acb3b2d0126ac4c9b927c7180895e183951952915c197cd",
+        "target_sha256": "679096c9b50a40957c1ab48652b9a11575c957eb1e2c113a96e97f9fff3a2058"
       },
       "events:arc_y5_remaining_jaehyuk_or_self:/chapter5_finale_reads/texts/0/1": {
-        "source_sha256": "720d4cf9a57536acb41573bb9605ae5dadc89ccea2883b42ca3ebdcb9c5aaf4e",
-        "target_sha256": "305bc3fedcba0a18a8740468010099c70fe4b3a7859949fbf228d6e727cdb077"
+        "source_sha256": "2254d93b4a9696f347e55a1f8ef31b2fbe9698b2b8ae62446df5b2923af6bad6",
+        "target_sha256": "7d39f86e35c8abe07f9d918be38ac2da69ddc7ef199d6959123c0dfea5d00fbe"
       },
       "events:arc_y5_remaining_jaehyuk_or_self:/chapter5_finale_reads/texts/0/2": {
-        "source_sha256": "4ad3feb93e4ab3a340255bb6e30d4d819a788321c196f6e253951d8c677090fa",
-        "target_sha256": "e80897a18476deb47304d8a615ed064f2f5f266390c592d101369de5e6448e33"
+        "source_sha256": "f84e12c063aec019e3e5be98192e292b224bc7c35ad7a50bee76205b40ac3a27",
+        "target_sha256": "53579df9a31543897a06be42f23187eb6865ee7ae1548891751341fd42ca65af"
       },
       "events:arc_y5_remaining_jaehyuk_or_self:/chapter5_finale_reads/texts/1/0": {
         "source_sha256": "5ecdb3fca52220af1858d8b92377b322c10260ce85bd52481a2171da24f2dd48",
@@ -63527,8 +63733,8 @@
         "target_sha256": "788d42c15ef92303660afb1331926891e4d95e538ae0449e9b180b0931bb4342"
       },
       "events:arc_y5_remaining_jaehyuk_or_self:/description": {
-        "source_sha256": "553c2030850f66701dbae5bc0c674fc1f27be519d36152a52260241414a8af66",
-        "target_sha256": "7c38f49fc538635a3de01f0cc9031ba2a07eddb3ad51e9b259939b4b11570b9d"
+        "source_sha256": "b627c6698a6fcd8f4198d6e6730eea5b193655d57d4d79a9e431d9e09cf1214b",
+        "target_sha256": "3f010e9493bf9905a32a3eb2d73468a67652b6dec1ec2fa2d19d48292c9835d2"
       },
       "events:arc_y5_remaining_jaehyuk_or_self:/title": {
         "source_sha256": "e96cb34f2ab47671161109f42e62db5eff533b774cf3f4973070a494581a95b4",
@@ -116757,16 +116963,16 @@
         "target_sha256": "1dba46988f6cfb63a1f9c67a5b7e5e57d01de3190ca096d555a03ab99e3369d3"
       },
       "events:arc_y5_remaining_jaehyuk_or_self:/chapter5_finale_reads/texts/0/0": {
-        "source_sha256": "1bc7e4090003f64a3944f04e9f5f8e57a7711361cbb6b1ac0053c811f74c1552",
-        "target_sha256": "178c17f6000825dfd6b72465423874d0a7794c7d22a5e06fa3422d89dda340f3"
+        "source_sha256": "74c9aa22b084d1ca0acb3b2d0126ac4c9b927c7180895e183951952915c197cd",
+        "target_sha256": "7ea3160937f1994872fa05946038e88edd977d708d2de12544c523359d3ce76d"
       },
       "events:arc_y5_remaining_jaehyuk_or_self:/chapter5_finale_reads/texts/0/1": {
-        "source_sha256": "720d4cf9a57536acb41573bb9605ae5dadc89ccea2883b42ca3ebdcb9c5aaf4e",
-        "target_sha256": "fa2f907f3f08ccc967485112f773713d5775e2331ad7024f8e252018218ff5c8"
+        "source_sha256": "2254d93b4a9696f347e55a1f8ef31b2fbe9698b2b8ae62446df5b2923af6bad6",
+        "target_sha256": "ea934e3f4716e11414303d742a402cd138886cd8b544608792061383486734a3"
       },
       "events:arc_y5_remaining_jaehyuk_or_self:/chapter5_finale_reads/texts/0/2": {
-        "source_sha256": "4ad3feb93e4ab3a340255bb6e30d4d819a788321c196f6e253951d8c677090fa",
-        "target_sha256": "3060dd7fa2d2c157e31f42fb611feb790ed3767624d31f0aec9f76eff2d66820"
+        "source_sha256": "f84e12c063aec019e3e5be98192e292b224bc7c35ad7a50bee76205b40ac3a27",
+        "target_sha256": "d9a31cda1dcb91a6a782c047047c251ec2bba97ef57b526adac2de0725ac33b7"
       },
       "events:arc_y5_remaining_jaehyuk_or_self:/chapter5_finale_reads/texts/1/0": {
         "source_sha256": "5ecdb3fca52220af1858d8b92377b322c10260ce85bd52481a2171da24f2dd48",
@@ -116789,8 +116995,8 @@
         "target_sha256": "adf9333f81c880c9ecf0fbb9b925674f3943d047701f2bf04c574a5aafbe493f"
       },
       "events:arc_y5_remaining_jaehyuk_or_self:/description": {
-        "source_sha256": "553c2030850f66701dbae5bc0c674fc1f27be519d36152a52260241414a8af66",
-        "target_sha256": "84b7630ac5f2c7435c271614725d39ff14cdfcd59af7b75f96fa5cfb404089d5"
+        "source_sha256": "b627c6698a6fcd8f4198d6e6730eea5b193655d57d4d79a9e431d9e09cf1214b",
+        "target_sha256": "c40a5f79a9a3222960f0ecc34ced68187de3250a5c831b2a1ec06641ee6c54c8"
       },
       "events:arc_y5_remaining_jaehyuk_or_self:/title": {
         "source_sha256": "e96cb34f2ab47671161109f42e62db5eff533b774cf3f4973070a494581a95b4",
@@ -176803,16 +177009,16 @@
         "target_sha256": "95c2a46469cfbe732af29d25776443dcac16c995b1c5b5070b3c303bed12d344"
       },
       "events:arc_y5_remaining_jaehyuk_or_self:/chapter5_finale_reads/texts/0/0": {
-        "source_sha256": "1bc7e4090003f64a3944f04e9f5f8e57a7711361cbb6b1ac0053c811f74c1552",
-        "target_sha256": "dff01457fa6e2cb15a86b16ccd1955caa97bbf0e134e1a59b7f77a86bd6d075f"
+        "source_sha256": "74c9aa22b084d1ca0acb3b2d0126ac4c9b927c7180895e183951952915c197cd",
+        "target_sha256": "06aa693eb7b1a80a13bc920cbf7765c6f4b2a0387d0fb0a7904d5a192d395771"
       },
       "events:arc_y5_remaining_jaehyuk_or_self:/chapter5_finale_reads/texts/0/1": {
-        "source_sha256": "720d4cf9a57536acb41573bb9605ae5dadc89ccea2883b42ca3ebdcb9c5aaf4e",
-        "target_sha256": "183811f4225bd48e2be2eab9472cea669f691f9bf2a1b8fd5a3b8e15782218dd"
+        "source_sha256": "2254d93b4a9696f347e55a1f8ef31b2fbe9698b2b8ae62446df5b2923af6bad6",
+        "target_sha256": "a8c02cf73a99668b7cc1515e1eb41d33d355dffc6743117cd075a341837b6953"
       },
       "events:arc_y5_remaining_jaehyuk_or_self:/chapter5_finale_reads/texts/0/2": {
-        "source_sha256": "4ad3feb93e4ab3a340255bb6e30d4d819a788321c196f6e253951d8c677090fa",
-        "target_sha256": "f771d1ea8bc2f7470dd39a0161bf4cfa007a806ad0e655617d406f67b730a3d3"
+        "source_sha256": "f84e12c063aec019e3e5be98192e292b224bc7c35ad7a50bee76205b40ac3a27",
+        "target_sha256": "ce3a98bbb5d847bd79e68662002c68c627c8ffe7d368a08a4be401e6f84d23eb"
       },
       "events:arc_y5_remaining_jaehyuk_or_self:/chapter5_finale_reads/texts/1/0": {
         "source_sha256": "5ecdb3fca52220af1858d8b92377b322c10260ce85bd52481a2171da24f2dd48",
@@ -176835,8 +177041,8 @@
         "target_sha256": "71f7ae8d42db7551dc7991d33ee89b2456307dbca02aed852b9c8702411f5788"
       },
       "events:arc_y5_remaining_jaehyuk_or_self:/description": {
-        "source_sha256": "553c2030850f66701dbae5bc0c674fc1f27be519d36152a52260241414a8af66",
-        "target_sha256": "2d55c955dc38bf4d562d896d2ec11cc8f84b6aa243a90c511d6c68a88282f376"
+        "source_sha256": "b627c6698a6fcd8f4198d6e6730eea5b193655d57d4d79a9e431d9e09cf1214b",
+        "target_sha256": "130189438528daf578e10ef0679f48cbd313a561a6da16b08c8fa6de448ee976"
       },
       "events:arc_y5_remaining_jaehyuk_or_self:/title": {
         "source_sha256": "e96cb34f2ab47671161109f42e62db5eff533b774cf3f4973070a494581a95b4",
@@ -225616,7 +225822,7 @@
       }
     }
   },
-  "accepted_sha256": "389788b47568cbc7cdf6e959f6e385d7e38743dd9dcd3f2ef725afe25cee38ba",
+  "accepted_sha256": "c155d16d01678b9bff0a0eee7c329c63296d63c7234ebb0e4b3c2072b6a840e9",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {
