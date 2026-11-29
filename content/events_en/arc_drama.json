@@ -647,7 +647,7 @@
   {
     "id": "arc_father_call_on_ktx_number",
     "title": "Call",
-    "description": "Father's name sat at the center of the contact screen. Beneath it, the green call button trembled with the train.\n\n{name} tried the first words silently. \"Dad, it's me.\" Obvious words, yet no second sentence came. Had he slept at all since going back into hospital? Why hadn't {name} gotten off in Changwon? What, exactly, did he believe he had accomplished in Seoul? Starting anywhere felt like avoiding everything else.\n\nThe train entered a tunnel. Hand, face, and call button appeared together in the black window. Saying he would think again after reaching Seoul was not yet a promise made to anyone. Whether to call was an action he could choose only here.",
+    "description": "Father's name sat at the center of the contact screen. Beneath it, the green call button trembled with the train.\n\n{name} tried the first words silently. \"Dad, it's me.\" Obvious words, yet no second sentence came. He wanted to ask if Dad had slept much since he was readmitted. Then how would {name} tell him he'd boarded the train to Seoul at Changwon Jungang without stopping by the hospital? What had he done in Seoul that was so important, anyway? Starting anywhere felt like avoiding everything else.\n\nThe train entered a tunnel. Hand, face, and call button appeared together in the black window. Saying he would think again after reaching Seoul was not yet a promise made to anyone. Whether to call was an action he could choose only here.",
     "choices": [
       {
         "text": "Call him",
@@ -681,15 +681,15 @@
   {
     "id": "arc_y4_father_call_answered_on_ktx",
     "title": "Twenty-Three Seconds Toward Seoul",
-    "description": "The Seoul-bound KTX had emerged from its first tunnel after leaving Changwon Jungang Station. The water bottle on the tray trembled at every rail joint. Father's call had been connected for twenty-three seconds.\n\n\"You on the train?\"\n\"Yes. I'm heading up to Seoul.\"\n\nA carriage announcement filled the pause. From Father's end came cloth shifting and a short breath. The fact that {name} had passed a station fifteen minutes by taxi from the hospital and taken his assigned seat for Seoul did not disappear because the call connected.\n\n\"Say it if you have something to say,\" Father said. \"I'm listening.\" The call kept running, but {name} could give only one thing the whole of his attention.",
+    "description": "The Seoul-bound KTX had emerged from its first tunnel after leaving Changwon Jungang Station. The water bottle on the tray trembled at every rail joint. Father's call had been connected for twenty-three seconds.\n\n\"You on the train?\"\n\"Yes. I'm heading up to Seoul.\"\n\nA carriage announcement filled the pause. From Father's end came cloth shifting and a short breath. The hospital was a fifteen-minute taxi ride from the station. {name} had taken the train to Seoul instead.\n\n\"Say it if you have something to say,\" Father said. \"I'm listening.\" The call kept running, but {name} could give only one thing the whole of his attention.",
     "choices": [
       {
         "text": "Ask how Father's body feels now, and do not interrupt before the answer ends",
         "result_text": "\"What hurts most right now?\"\n\nFather did not answer at once. As the next tunnel came into view, he said, \"A little short of breath today.\" {name} did not say it was fine or tell him what to do.\n\nListening to one answer left no room for the explanation {name} had prepared. In return, he heard exactly where Father's breathing shortened."
       },
       {
-        "text": "Admit that he took the Seoul train without getting off near the hospital",
-        "result_text": "\"I knew the hospital was close and still didn't get off. I stayed on the train to Seoul.\"\n\nSomething rang softly against Father's bed rail. After a long pause, he said only, \"All right.\" Forgiveness or acknowledgment—{name} could not tell.\n\n{name} did not explain how important the errand in South Gyeongsang had been. The Seoul arrival time did not change, but the face he could have saved until then was already gone."
+        "text": "Tell Dad he took the train to Seoul without visiting him",
+        "result_text": "\"I knew how close the hospital was to the station, Dad. I got on the train to Seoul without coming to see you.\"\n\nSomething rang softly against Father's bed rail. After a long pause, he said only, \"All right.\" Forgiveness or acknowledgment—{name} could not tell.\n\n{name} did not explain how important the errand in South Gyeongsang had been. The Seoul arrival time did not change, but the face he could have saved until then was already gone."
       },
       {
         "text": "Give the Seoul arrival time to the exact minute and do not hide where he is",
