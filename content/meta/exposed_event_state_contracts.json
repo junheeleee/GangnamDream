@@ -178,7 +178,8 @@
     "arc_36_unexpected_hand": [
       "father_life",
       "housing",
-      "location"
+      "location",
+      "relationship"
     ],
     "arc_36_unexpected_hand_father_deal": [
       "father_life",
