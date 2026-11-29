@@ -415,15 +415,15 @@
     "description": "A message from Father: he's coming to Seoul.\n\n\"I'm not trying to bother you. Just want to see your face for a bit. This weekend.\"\n\nThat weekend. A critical investment timing — a decision that had to be made within days.\n\n{name} set down the phone.\n\nTime to see Father: if he wanted to make it, he could. The question was whether he wanted to.",
     "choices": [
       {
-        "text": "Made the time. Ate together.",
-        "result_text": "They had a meal. Sat for a long time.\n\nThe investment timing passed. No gains that week.\nInstead — Father said \"Well done, Minjun\" on his way out.\n\nThat stayed with {name} all week."
+        "text": "Make time for a meal with Dad.",
+        "result_text": "They ate together and lingered at the table.\n\nThe investment opportunity passed. He made nothing on it that week.\nOn his way home, Dad said, \"It was good to have a meal with you.\"\n\nThose words stayed with him all week."
       },
       {
-        "text": "Said let's meet next time. The timing isn't right.",
+        "text": "Focus on the investment this weekend. Ask Dad to meet another time.",
         "result_text": "The investment worked out. Money came in.\n\nFather said \"Alright, let's meet later.\"\n\nThat voice lingered for a moment after the call ended.\n{name} just opened the next chart."
       },
       {
-        "text": "Met briefly at the station. Just an hour.",
+        "text": "Meet Dad at Seoul Station for just an hour.",
         "result_text": "Coffee in Seoul Station's waiting area.\nOne hour.\n\nFather said \"You must be busy.\" {name} said \"No, not really.\"\n\nWatched him get on the subway. Wished they'd stayed a little longer."
       }
     ],

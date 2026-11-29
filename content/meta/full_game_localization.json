@@ -57459,6 +57459,212 @@
           }
         }
       }
+    },
+    {
+      "order": "ORDER-833-FATHER-VISIT-WEEKEND-20261129",
+      "group": "events",
+      "kind": "source_bound_correction",
+      "roots": [
+        "arc_36_father_comes_to_seoul"
+      ],
+      "source_leaves": 4,
+      "source_review": "The player can make time for a meal, postpone until after the investment decision, or meet for one hour at Seoul Station. The father values the meal, not a monetary result. No investment amount, meeting, name or hospital history was added.",
+      "machine_validation": "PASS",
+      "rendered_review": "OPEN",
+      "native_review": "OPEN",
+      "target_leaves_by_locale": {
+        "ja": 4,
+        "zh-CN": 4,
+        "zh-TW": 4
+      },
+      "new_coverage_by_locale": {
+        "ja": 0,
+        "zh-CN": 0,
+        "zh-TW": 0
+      },
+      "official_receipt_headers_by_locale": {
+        "ja": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "ja",
+          "source_revision": "6fceb85f8670ea2e404e6ed819d44300d95f73b0",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "0538c9e297d1d9c9d496d582243973731a31e72324307573a1ffebd43c59a504",
+          "selection_sha256": "cb9efb8736b757d21167ca58cd6a549343616500452c201591aa1af5dcd183b1",
+          "count": 4,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "00911a271dc5e5ecda25afc4ca3d4e1fce6b7d22465666e9ca69baf9430832de"
+        },
+        "zh-CN": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "zh-CN",
+          "source_revision": "6fceb85f8670ea2e404e6ed819d44300d95f73b0",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "0538c9e297d1d9c9d496d582243973731a31e72324307573a1ffebd43c59a504",
+          "selection_sha256": "b7f28441e3851d5508bc914b679f6b500cd97bd4947a8da2cdeb46249312806c",
+          "count": 4,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "ce4f4994222cc1b722de241c7ddb678c5af5740d451e47bc002e1a86312e8bc1"
+        },
+        "zh-TW": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "zh-TW",
+          "source_revision": "6fceb85f8670ea2e404e6ed819d44300d95f73b0",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "0538c9e297d1d9c9d496d582243973731a31e72324307573a1ffebd43c59a504",
+          "selection_sha256": "71fa19a057bb8a4052a10426a91cac293248b0ce4b66fa5c466e2b7c95538fd2",
+          "count": 4,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "f9cb5c2bd8a218e281a33220518f017d96bad7cd7f2f98d91fb989c596baee49"
+        }
+      },
+      "receipt_sha256_by_locale": {
+        "ja": "f9341e24c401da0688446b7f9f9208aa2f449ed092f4c6c57dd7f9dd11a1b4be",
+        "zh-CN": "e1df55fa0e6875c4b3caafd3daa69e8a44af07f0fddf1d25d6c5bed5d7d8ebd7",
+        "zh-TW": "621b6ed31ef5eb9bf2f761058418e73c4beb72c9cd06db1187a88028ec57eacb"
+      },
+      "response_file_sha256_by_locale": {
+        "ja": "6418f908a904134733afe4a698391e79be20b211aac712e8cb139b53ef8f9f18",
+        "zh-CN": "a82546675cc0973ccce2e32aed1bd71383e223bde6c28b1cf164ae034dd19efe",
+        "zh-TW": "1a2e0dfcbfe3fbb580e150dc9f756ad271f88ecf010286910529c43fbe264879"
+      },
+      "previous_target_sha256_by_locale": {
+        "ja": {
+          "events:arc_36_father_comes_to_seoul:/choices/0/result_text": "0c2a96c9966e9399385d05b8153ffa8f13485ab59c9404cfa7be3413250466e5",
+          "events:arc_36_father_comes_to_seoul:/choices/0/text": "65f458cca5b86580066c47ff318f32c447ec847eced3b5a1903f740153ddcd2f",
+          "events:arc_36_father_comes_to_seoul:/choices/1/text": "7ae5b536960b32a5072189fadaff32c61862417f53de2d48b52372a734e34a29",
+          "events:arc_36_father_comes_to_seoul:/choices/2/text": "d63e406c7b032161694e657ad83da0452c6e2efb567d4f9f72d6ac82a28b2401"
+        },
+        "zh-CN": {
+          "events:arc_36_father_comes_to_seoul:/choices/0/result_text": "e7c0db6ca1c37c6502321c659f0e052c3993966596dfc1513186f20d4f9526e8",
+          "events:arc_36_father_comes_to_seoul:/choices/0/text": "e5ad752589b3fbea1fc2cb86ad6e099105fdecd01cf18aab12bb2698ea06ce84",
+          "events:arc_36_father_comes_to_seoul:/choices/1/text": "5d3d6981f37f9a52a1ef0a0c619b5be49fad0e5d17e4fff74bfeb1472b13b0ca",
+          "events:arc_36_father_comes_to_seoul:/choices/2/text": "94cdf60d1528164ad53714036486d1f9d97468d46f48f113c53b42bc889316c6"
+        },
+        "zh-TW": {
+          "events:arc_36_father_comes_to_seoul:/choices/0/result_text": "bbba0781f092f0f1dbe49b949b2716c11f797f676b59aee0d071f181e6d3eada",
+          "events:arc_36_father_comes_to_seoul:/choices/0/text": "b2035d1d61e7696ddf389a206000e099241ddf5d4c51b13990ca42610d421588",
+          "events:arc_36_father_comes_to_seoul:/choices/1/text": "b11f3ef8f7da858d9482b8bc4e61dacc023d9c4dcffdc81e30905391a21257ea",
+          "events:arc_36_father_comes_to_seoul:/choices/2/text": "e2f611e00f6ca41f9f5d6e3024b191d7d9641180164066d1d3f7f1310ea1c84f"
+        }
+      },
+      "superseded_acceptance_by_locale": {
+        "ja": {
+          "events:arc_36_father_comes_to_seoul:/choices/0/result_text": {
+            "source_sha256": "16d8ae07bab819b8fbf2b791e1ed632e891a4ede790eed87c3a80f492d30caef",
+            "target_sha256": "0c2a96c9966e9399385d05b8153ffa8f13485ab59c9404cfa7be3413250466e5"
+          },
+          "events:arc_36_father_comes_to_seoul:/choices/0/text": {
+            "source_sha256": "c91d6f0ceaf854356baf76b224a25223f4096d39ae84fad63d7916e3f7ea9133",
+            "target_sha256": "65f458cca5b86580066c47ff318f32c447ec847eced3b5a1903f740153ddcd2f"
+          },
+          "events:arc_36_father_comes_to_seoul:/choices/1/text": {
+            "source_sha256": "0446c05305b2ab38beb421ef47606dc4028bb58756396fe4360440fcd265d11a",
+            "target_sha256": "7ae5b536960b32a5072189fadaff32c61862417f53de2d48b52372a734e34a29"
+          },
+          "events:arc_36_father_comes_to_seoul:/choices/2/text": {
+            "source_sha256": "aba7207a94adb5c78b84f87914f6bf7934179c5679d205727d1398e58d917405",
+            "target_sha256": "d63e406c7b032161694e657ad83da0452c6e2efb567d4f9f72d6ac82a28b2401"
+          }
+        },
+        "zh-CN": {
+          "events:arc_36_father_comes_to_seoul:/choices/0/result_text": {
+            "source_sha256": "16d8ae07bab819b8fbf2b791e1ed632e891a4ede790eed87c3a80f492d30caef",
+            "target_sha256": "e7c0db6ca1c37c6502321c659f0e052c3993966596dfc1513186f20d4f9526e8"
+          },
+          "events:arc_36_father_comes_to_seoul:/choices/0/text": {
+            "source_sha256": "c91d6f0ceaf854356baf76b224a25223f4096d39ae84fad63d7916e3f7ea9133",
+            "target_sha256": "e5ad752589b3fbea1fc2cb86ad6e099105fdecd01cf18aab12bb2698ea06ce84"
+          },
+          "events:arc_36_father_comes_to_seoul:/choices/1/text": {
+            "source_sha256": "0446c05305b2ab38beb421ef47606dc4028bb58756396fe4360440fcd265d11a",
+            "target_sha256": "5d3d6981f37f9a52a1ef0a0c619b5be49fad0e5d17e4fff74bfeb1472b13b0ca"
+          },
+          "events:arc_36_father_comes_to_seoul:/choices/2/text": {
+            "source_sha256": "aba7207a94adb5c78b84f87914f6bf7934179c5679d205727d1398e58d917405",
+            "target_sha256": "94cdf60d1528164ad53714036486d1f9d97468d46f48f113c53b42bc889316c6"
+          }
+        },
+        "zh-TW": {
+          "events:arc_36_father_comes_to_seoul:/choices/0/result_text": {
+            "source_sha256": "16d8ae07bab819b8fbf2b791e1ed632e891a4ede790eed87c3a80f492d30caef",
+            "target_sha256": "bbba0781f092f0f1dbe49b949b2716c11f797f676b59aee0d071f181e6d3eada"
+          },
+          "events:arc_36_father_comes_to_seoul:/choices/0/text": {
+            "source_sha256": "c91d6f0ceaf854356baf76b224a25223f4096d39ae84fad63d7916e3f7ea9133",
+            "target_sha256": "b2035d1d61e7696ddf389a206000e099241ddf5d4c51b13990ca42610d421588"
+          },
+          "events:arc_36_father_comes_to_seoul:/choices/1/text": {
+            "source_sha256": "0446c05305b2ab38beb421ef47606dc4028bb58756396fe4360440fcd265d11a",
+            "target_sha256": "b11f3ef8f7da858d9482b8bc4e61dacc023d9c4dcffdc81e30905391a21257ea"
+          },
+          "events:arc_36_father_comes_to_seoul:/choices/2/text": {
+            "source_sha256": "aba7207a94adb5c78b84f87914f6bf7934179c5679d205727d1398e58d917405",
+            "target_sha256": "e2f611e00f6ca41f9f5d6e3024b191d7d9641180164066d1d3f7f1310ea1c84f"
+          }
+        }
+      },
+      "acceptance_by_locale": {
+        "ja": {
+          "events:arc_36_father_comes_to_seoul:/choices/0/result_text": {
+            "source_sha256": "f801dad6c6dde7377af143a82f7e627cab490fa0609c845d6f4fce6bbb2d91dd",
+            "target_sha256": "b718e684a1f5225c1da8ca064f5986a13aadba60d6fb67bac871fda2c376ab23"
+          },
+          "events:arc_36_father_comes_to_seoul:/choices/0/text": {
+            "source_sha256": "e8661a45f1d9dcfb478ad84c264ab722ae259212e29a22b886b3a245e446ef40",
+            "target_sha256": "539f8c2cf63ea9b0b1d0d6c8873d096ab5304384b4fb95d323a13f8b5cbffb21"
+          },
+          "events:arc_36_father_comes_to_seoul:/choices/1/text": {
+            "source_sha256": "fe43daef281f8f083e6ce09d751c5a358b98bffaf919e4f8b11828bfbb69bfa6",
+            "target_sha256": "be001ac5d62051056937f2c86fb7ec5ecd865355a750dd9958f52254c91ce43f"
+          },
+          "events:arc_36_father_comes_to_seoul:/choices/2/text": {
+            "source_sha256": "8a1a99a3f0e55c7d92c213ea0b6443610c27183a3c6130e2a5c1241d9faf0f31",
+            "target_sha256": "bdb4056667024829608e49f52737e6d76470d064c55cb786d808c327034475df"
+          }
+        },
+        "zh-CN": {
+          "events:arc_36_father_comes_to_seoul:/choices/0/result_text": {
+            "source_sha256": "f801dad6c6dde7377af143a82f7e627cab490fa0609c845d6f4fce6bbb2d91dd",
+            "target_sha256": "8ce826e249810bb1f70ee4c42b865eab15ff55b0f46c4960417764a31704e36e"
+          },
+          "events:arc_36_father_comes_to_seoul:/choices/0/text": {
+            "source_sha256": "e8661a45f1d9dcfb478ad84c264ab722ae259212e29a22b886b3a245e446ef40",
+            "target_sha256": "a83dbf9a33a74341c8e7e472b9c6265b1f02a0fb4bb803b8e071b128af458617"
+          },
+          "events:arc_36_father_comes_to_seoul:/choices/1/text": {
+            "source_sha256": "fe43daef281f8f083e6ce09d751c5a358b98bffaf919e4f8b11828bfbb69bfa6",
+            "target_sha256": "a30b433819966864cd8744c1571a32608e90c4fb9d62d0aab9a3134b714cf378"
+          },
+          "events:arc_36_father_comes_to_seoul:/choices/2/text": {
+            "source_sha256": "8a1a99a3f0e55c7d92c213ea0b6443610c27183a3c6130e2a5c1241d9faf0f31",
+            "target_sha256": "531f5f7562deded2e25e074df3be48dd6eeb30d47e6a2a45d2c125f9d59bbfb1"
+          }
+        },
+        "zh-TW": {
+          "events:arc_36_father_comes_to_seoul:/choices/0/result_text": {
+            "source_sha256": "f801dad6c6dde7377af143a82f7e627cab490fa0609c845d6f4fce6bbb2d91dd",
+            "target_sha256": "1616eb1901433edc38a9fb7ec6755fbff45fe9648ede23d8adfb77b8c9f335ca"
+          },
+          "events:arc_36_father_comes_to_seoul:/choices/0/text": {
+            "source_sha256": "e8661a45f1d9dcfb478ad84c264ab722ae259212e29a22b886b3a245e446ef40",
+            "target_sha256": "57cd06ee0d949a5f4bcc16859a820397580e09eaa3b6c1bdf57c333631ca3673"
+          },
+          "events:arc_36_father_comes_to_seoul:/choices/1/text": {
+            "source_sha256": "fe43daef281f8f083e6ce09d751c5a358b98bffaf919e4f8b11828bfbb69bfa6",
+            "target_sha256": "7f304301312407cfe56a49573dcfdbb0e2c179cd0ed36dc2aef6e7c935c09c09"
+          },
+          "events:arc_36_father_comes_to_seoul:/choices/2/text": {
+            "source_sha256": "8a1a99a3f0e55c7d92c213ea0b6443610c27183a3c6130e2a5c1241d9faf0f31",
+            "target_sha256": "29372ab9c8f8a4806b74012824e926caba0f73c5b2313040e49eaa84cb4d9918"
+          }
+        }
+      }
     }
   ],
   "accepted": {
@@ -105008,28 +105214,28 @@
         "target_sha256": "a2b2723402970ddb6012fd43c10922b7c95774e2349df92426419ef47e151b49"
       },
       "events:arc_36_father_comes_to_seoul:/choices/0/result_text": {
-        "source_sha256": "16d8ae07bab819b8fbf2b791e1ed632e891a4ede790eed87c3a80f492d30caef",
-        "target_sha256": "0c2a96c9966e9399385d05b8153ffa8f13485ab59c9404cfa7be3413250466e5"
+        "source_sha256": "f801dad6c6dde7377af143a82f7e627cab490fa0609c845d6f4fce6bbb2d91dd",
+        "target_sha256": "b718e684a1f5225c1da8ca064f5986a13aadba60d6fb67bac871fda2c376ab23"
       },
       "events:arc_36_father_comes_to_seoul:/choices/0/text": {
-        "source_sha256": "c91d6f0ceaf854356baf76b224a25223f4096d39ae84fad63d7916e3f7ea9133",
-        "target_sha256": "65f458cca5b86580066c47ff318f32c447ec847eced3b5a1903f740153ddcd2f"
+        "source_sha256": "e8661a45f1d9dcfb478ad84c264ab722ae259212e29a22b886b3a245e446ef40",
+        "target_sha256": "539f8c2cf63ea9b0b1d0d6c8873d096ab5304384b4fb95d323a13f8b5cbffb21"
       },
       "events:arc_36_father_comes_to_seoul:/choices/1/result_text": {
         "source_sha256": "abc32e873fcd2afcb160b4ec81f61bc1f02486f45cc485f4464dc2b4b1c3b382",
         "target_sha256": "e13a6bf2efd012aab4e33f8c1b597f8f8e55eb6d461846af085a8e3a4ddc2fee"
       },
       "events:arc_36_father_comes_to_seoul:/choices/1/text": {
-        "source_sha256": "0446c05305b2ab38beb421ef47606dc4028bb58756396fe4360440fcd265d11a",
-        "target_sha256": "7ae5b536960b32a5072189fadaff32c61862417f53de2d48b52372a734e34a29"
+        "source_sha256": "fe43daef281f8f083e6ce09d751c5a358b98bffaf919e4f8b11828bfbb69bfa6",
+        "target_sha256": "be001ac5d62051056937f2c86fb7ec5ecd865355a750dd9958f52254c91ce43f"
       },
       "events:arc_36_father_comes_to_seoul:/choices/2/result_text": {
         "source_sha256": "b39a60a8c14af9b2314a48f5b351262b55f91d521f14a1f4c333aee618adcb03",
         "target_sha256": "e9ca46d9ea0b9d26329243573c25efbf759be6430ae953aed065bba21352334d"
       },
       "events:arc_36_father_comes_to_seoul:/choices/2/text": {
-        "source_sha256": "aba7207a94adb5c78b84f87914f6bf7934179c5679d205727d1398e58d917405",
-        "target_sha256": "d63e406c7b032161694e657ad83da0452c6e2efb567d4f9f72d6ac82a28b2401"
+        "source_sha256": "8a1a99a3f0e55c7d92c213ea0b6443610c27183a3c6130e2a5c1241d9faf0f31",
+        "target_sha256": "bdb4056667024829608e49f52737e6d76470d064c55cb786d808c327034475df"
       },
       "events:arc_36_father_comes_to_seoul:/description": {
         "source_sha256": "8d3b24a9aa501b36d3b4e165ad966fc0f77888847b7bb7226f560f9d595f0cdf",
@@ -158282,28 +158488,28 @@
         "target_sha256": "301d2d656b2a86f3680d6d4302c5f96489fc163f02fd04b1015be2bee87196db"
       },
       "events:arc_36_father_comes_to_seoul:/choices/0/result_text": {
-        "source_sha256": "16d8ae07bab819b8fbf2b791e1ed632e891a4ede790eed87c3a80f492d30caef",
-        "target_sha256": "e7c0db6ca1c37c6502321c659f0e052c3993966596dfc1513186f20d4f9526e8"
+        "source_sha256": "f801dad6c6dde7377af143a82f7e627cab490fa0609c845d6f4fce6bbb2d91dd",
+        "target_sha256": "8ce826e249810bb1f70ee4c42b865eab15ff55b0f46c4960417764a31704e36e"
       },
       "events:arc_36_father_comes_to_seoul:/choices/0/text": {
-        "source_sha256": "c91d6f0ceaf854356baf76b224a25223f4096d39ae84fad63d7916e3f7ea9133",
-        "target_sha256": "e5ad752589b3fbea1fc2cb86ad6e099105fdecd01cf18aab12bb2698ea06ce84"
+        "source_sha256": "e8661a45f1d9dcfb478ad84c264ab722ae259212e29a22b886b3a245e446ef40",
+        "target_sha256": "a83dbf9a33a74341c8e7e472b9c6265b1f02a0fb4bb803b8e071b128af458617"
       },
       "events:arc_36_father_comes_to_seoul:/choices/1/result_text": {
         "source_sha256": "abc32e873fcd2afcb160b4ec81f61bc1f02486f45cc485f4464dc2b4b1c3b382",
         "target_sha256": "b27c68672241d0e02c749524650327c6f11bfe33233573239f610db88a31148f"
       },
       "events:arc_36_father_comes_to_seoul:/choices/1/text": {
-        "source_sha256": "0446c05305b2ab38beb421ef47606dc4028bb58756396fe4360440fcd265d11a",
-        "target_sha256": "5d3d6981f37f9a52a1ef0a0c619b5be49fad0e5d17e4fff74bfeb1472b13b0ca"
+        "source_sha256": "fe43daef281f8f083e6ce09d751c5a358b98bffaf919e4f8b11828bfbb69bfa6",
+        "target_sha256": "a30b433819966864cd8744c1571a32608e90c4fb9d62d0aab9a3134b714cf378"
       },
       "events:arc_36_father_comes_to_seoul:/choices/2/result_text": {
         "source_sha256": "b39a60a8c14af9b2314a48f5b351262b55f91d521f14a1f4c333aee618adcb03",
         "target_sha256": "bd0fd65c996c61f5505e94a29422591dd04de23fa63e3aa0bcf1255d47572955"
       },
       "events:arc_36_father_comes_to_seoul:/choices/2/text": {
-        "source_sha256": "aba7207a94adb5c78b84f87914f6bf7934179c5679d205727d1398e58d917405",
-        "target_sha256": "94cdf60d1528164ad53714036486d1f9d97468d46f48f113c53b42bc889316c6"
+        "source_sha256": "8a1a99a3f0e55c7d92c213ea0b6443610c27183a3c6130e2a5c1241d9faf0f31",
+        "target_sha256": "531f5f7562deded2e25e074df3be48dd6eeb30d47e6a2a45d2c125f9d59bbfb1"
       },
       "events:arc_36_father_comes_to_seoul:/description": {
         "source_sha256": "8d3b24a9aa501b36d3b4e165ad966fc0f77888847b7bb7226f560f9d595f0cdf",
@@ -218340,28 +218546,28 @@
         "target_sha256": "3b6570d1ec312500f1959cc942694a1d2cd4c7136ff487ed5576e8fc4095e2eb"
       },
       "events:arc_36_father_comes_to_seoul:/choices/0/result_text": {
-        "source_sha256": "16d8ae07bab819b8fbf2b791e1ed632e891a4ede790eed87c3a80f492d30caef",
-        "target_sha256": "bbba0781f092f0f1dbe49b949b2716c11f797f676b59aee0d071f181e6d3eada"
+        "source_sha256": "f801dad6c6dde7377af143a82f7e627cab490fa0609c845d6f4fce6bbb2d91dd",
+        "target_sha256": "1616eb1901433edc38a9fb7ec6755fbff45fe9648ede23d8adfb77b8c9f335ca"
       },
       "events:arc_36_father_comes_to_seoul:/choices/0/text": {
-        "source_sha256": "c91d6f0ceaf854356baf76b224a25223f4096d39ae84fad63d7916e3f7ea9133",
-        "target_sha256": "b2035d1d61e7696ddf389a206000e099241ddf5d4c51b13990ca42610d421588"
+        "source_sha256": "e8661a45f1d9dcfb478ad84c264ab722ae259212e29a22b886b3a245e446ef40",
+        "target_sha256": "57cd06ee0d949a5f4bcc16859a820397580e09eaa3b6c1bdf57c333631ca3673"
       },
       "events:arc_36_father_comes_to_seoul:/choices/1/result_text": {
         "source_sha256": "abc32e873fcd2afcb160b4ec81f61bc1f02486f45cc485f4464dc2b4b1c3b382",
         "target_sha256": "56856e9f350742c0c8517c44c6e3dd920fb2ade6dbdc6b64c64c714db7a83d43"
       },
       "events:arc_36_father_comes_to_seoul:/choices/1/text": {
-        "source_sha256": "0446c05305b2ab38beb421ef47606dc4028bb58756396fe4360440fcd265d11a",
-        "target_sha256": "b11f3ef8f7da858d9482b8bc4e61dacc023d9c4dcffdc81e30905391a21257ea"
+        "source_sha256": "fe43daef281f8f083e6ce09d751c5a358b98bffaf919e4f8b11828bfbb69bfa6",
+        "target_sha256": "7f304301312407cfe56a49573dcfdbb0e2c179cd0ed36dc2aef6e7c935c09c09"
       },
       "events:arc_36_father_comes_to_seoul:/choices/2/result_text": {
         "source_sha256": "b39a60a8c14af9b2314a48f5b351262b55f91d521f14a1f4c333aee618adcb03",
         "target_sha256": "c1c61d37b7aaf298942ea27c9b9a59a1c57004e5ff18bb48b7968bb8498f9aaa"
       },
       "events:arc_36_father_comes_to_seoul:/choices/2/text": {
-        "source_sha256": "aba7207a94adb5c78b84f87914f6bf7934179c5679d205727d1398e58d917405",
-        "target_sha256": "e2f611e00f6ca41f9f5d6e3024b191d7d9641180164066d1d3f7f1310ea1c84f"
+        "source_sha256": "8a1a99a3f0e55c7d92c213ea0b6443610c27183a3c6130e2a5c1241d9faf0f31",
+        "target_sha256": "29372ab9c8f8a4806b74012824e926caba0f73c5b2313040e49eaa84cb4d9918"
       },
       "events:arc_36_father_comes_to_seoul:/description": {
         "source_sha256": "8d3b24a9aa501b36d3b4e165ad966fc0f77888847b7bb7226f560f9d595f0cdf",
@@ -230853,7 +231059,7 @@
       }
     }
   },
-  "accepted_sha256": "a09e3ce8ad7c867e8c33217c4992fa31ebbed247541d42be88bcdf432e12a541",
+  "accepted_sha256": "0cd43cc9999fe53ec8873fb2e49b9ddd7a6817ebefbc011943a2e32e5a869d89",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {
