@@ -178,11 +178,11 @@
   {
     "id": "arc_minjun_first_call",
     "title": "Making the Call First",
-    "description": "Sunday morning.\n\nNo reason. Nothing he needs to do.\n{name} picks up the phone. Puts it down. Picks it up again.\n\nThinking back, he has almost never called first for no particular reason.\nWithout anything particular to say, {name} would often put the call off.\n\nToday, he decides to call first. No reason at all.",
+    "description": "On Sunday morning, {name} picked up his phone. He had nothing in particular to say, so he put it down.\n\nMost days he’d have left it there. Today he wanted to hear someone’s voice. He reached for the phone again.",
     "choices": [
       {
         "text": "Called his father. No reason.",
-        "result_text": "Father picked up.\n\"Oh, Minjun?\" His voice was warm with surprise.\n\nNothing special was said. Weather talk, \"Have you eaten?\" talk.\nAfter hanging up, {name} kept looking at 'Dad' in the call log for a while."
+        "result_text": "His father picked up.\n“Hey, son.” He sounded glad to hear from him.\n\nThey talked a little about the weather. His father asked if he’d eaten.\nAfter they hung up, {name} kept looking at “Dad” in his call history."
       },
       {
         "text": "Called Hyunsu. Haven't heard from him in a while.",
@@ -190,7 +190,7 @@
       },
       {
         "text": "Pressed the call button. Then hung up. Not yet.",
-        "result_text": "Hung up before it could ring.\n\n{name} wasn't sure why.\nTurned the phone face-down on the desk and looked out the window.\n\nCalling first turned out to be harder than expected."
+        "result_text": "He hung up before it rang. Even {name} wasn’t sure why he’d done it.\n\nHe set the phone face down on the desk and looked out the window."
       }
     ]
   },

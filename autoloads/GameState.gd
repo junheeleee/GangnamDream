@@ -1107,6 +1107,9 @@ func start_new_game(chosen_name: String = "김민준", chosen_background: String
 	relationships = []
 	cast = _default_cast()
 	inventory = []
+	clues = []
+	active_thought = {}
+	thoughts_done = []
 	news_log = []
 	event_log = []
 	action_log = []
@@ -5001,12 +5004,12 @@ func load_from_dict(data):
 	# 구버전 세이브 호환 — deferred_events 없으면 빈 배열
 	if typeof(deferred_events) != TYPE_ARRAY:
 		deferred_events = []
-	# 구버전 세이브 호환 — 발견 레이어 필드
-	if typeof(clues) != TYPE_ARRAY:
+	# The generic loader only assigns present keys; never inherit a previous slot's discovery.
+	if not data.has("clues") or typeof(clues) != TYPE_ARRAY:
 		clues = []
-	if typeof(thoughts_done) != TYPE_ARRAY:
+	if not data.has("thoughts_done") or typeof(thoughts_done) != TYPE_ARRAY:
 		thoughts_done = []
-	if typeof(active_thought) != TYPE_DICTIONARY:
+	if not data.has("active_thought") or typeof(active_thought) != TYPE_DICTIONARY:
 		active_thought = {}
 	# All legacy migrations, including the retired-phone refund above, must
 	# finish before cash is normalized. Saving and loading the result again is

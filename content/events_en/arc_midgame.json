@@ -917,15 +917,15 @@
   {
     "id": "arc_year_two_half",
     "title": "Between the Figures",
-    "description": "He reopened the figures he had written at the midpoint. Beside that calculation, he wrote today's balance.\n\nThings he had not written down lay between the figures: the pressure of paper on the fingers supporting the notebook, the faint light from the phone screen, the brief knock against the desk as he set the phone down.\n\n{name} pictured himself when he first arrived in Seoul. What would that person say about this page? His wrist ached as he poised the pen to write an answer. He had not turned the page yet.",
+    "description": "He wrote today’s balance beside his last calculation. His wrist ached as he gripped the pen. {name} took his hand off the notebook and rubbed his wrist for a moment.",
     "choices": [
       {
-        "text": "What would Minjun from his first days in Seoul say if he saw this?",
-        "result_text": "The Minjun who first arrived in Seoul, looking at this room, this account, these numbers now, would probably say it's enough."
+        "text": "Think back to arriving in Seoul",
+        "result_text": "What if he could show his younger self this room and tell him how much was in his account? Back then, he might have said it was enough."
       },
       {
-        "text": "Admitted the exhaustion. It was time to stop for a moment.",
-        "result_text": "Told himself that admitting exhaustion is also honesty. Decisions made while exhausted tend to go wrong. Need to rest a little."
+        "text": "I’m tired. I need a break.",
+        "result_text": "He left the notebook open and nudged the pen away. The next line could wait until he’d had a rest."
       }
     ]
   },
@@ -1223,9 +1223,9 @@
   {
     "id": "arc_34_routine_trap",
     "title": "The Routine Trap",
-    "description": "On Monday night, {name} overlays the next four weeks on one calendar. The blocks that produce income are already set to repeat. Travel, meals, and sleep have been pushed into the white space between them. One promised call has been marked “later” three times in a row.\n\nThe alarm is set for 6:40 a.m. The last block ends at 11:10 p.m. Copying the schedule unchanged will let it take his body and other people's time first for another month.\n\nHe has two ways to make room. Leave his routine as it is and keep one evening free, or take the latest-finishing task off next week's list.",
-    "description_orthodox": "On Monday night, {name} opens the next four weeks. Eleven minutes to the first trip, one lap of the stairs after lunch, income at the same hours. The checks are precise, but meals and sleep fit only where something else leaves room. A promised call has been marked “later” three times in a row.\n\nThe alarm is set for 6:40 a.m. The last block ends at 11:10 p.m. The precise grid is taking his body and other people's time first.\n\nWith another month coming, he has to decide: keep one evening free, or take the latest-finishing task off next week's list.",
-    "description_unorthodox": "On Monday night, {name} overlays four weeks of mismatched colors. The places and jobs change, but every open square attracts another income block. Meals and sleep move last. A chat he meant to answer holds the same “Running late today” three times in a row.\n\nA routine has formed without fixed work. The earliest alarm and latest block take his body and other people's time first.\n\nWith another month coming, he has to decide: keep one evening free, or take the latest-finishing task off next week's list.",
+    "description": "On Monday night, {name} looked through his calendar for the next four weeks. The work that paid fell on the same days each week. He’d promised to call. Three times now he’d put it off.\n\nHis alarm was set for 6:40 a.m. The last thing he had to do ended at 11:10 p.m. Once he counted the time it took to get from place to place, when was he supposed to eat? Or sleep?\n\nIf he kept Thursday evening free, he could have dinner and make that call. Or he could drop whichever commitment would keep him out latest next week.",
+    "description_orthodox": "On Monday night, {name} looked over the next four weeks. He’d allowed eleven minutes before he had to leave, even pencilled in a lap of the stairs after lunch. Paid work always started at the same time. Only the call kept getting put off. Three times now.\n\nHis alarm was set for 6:40 a.m. By the time he finished the last job, it would be 11:10 p.m. When was he going to eat dinner? Even if he went straight to bed when he got back, he wouldn’t get much sleep.\n\nBefore the new month began, he had to decide whether to leave an evening free or drop the one thing next week that would keep him busy latest into the night.",
+    "description_unorthodox": "On Monday night, {name} went through the next four weeks, matching each job to a place. Both kept changing. Whenever he had time, he took on more paid work. He looked at what he’d sent the person still waiting for a reply. “Running late today.” Three times in a row.\n\nOn his latest nights he barely had time to eat before bed. On his earliest mornings he had to start getting ready to leave as soon as the alarm rang.\n\nBefore the new month began, he had to decide whether to leave an evening free or drop the one thing next week that would keep him busy latest into the night.",
     "choices": [
       {
         "text": "Leave everything else as it is and set aside Thursday evening for dinner and the call",
@@ -1237,7 +1237,7 @@
       }
     ],
     "description_if_known": {
-      "set_morning_routine": "On Monday night, {name} opens the next four weeks beside last year's notebook. Small lines crowd the space beside “7 AM tomorrow,” one for every day he kept it. Meals and sleep have still been pushed into leftover squares, and a promised call has been marked “later” three times.\n\nThe alarm remains set for 6:40 a.m. The last repeating block ends at 11:10 p.m. A calendar full of proof that he kept going is taking his body and other people's time first.\n\nWith another month coming, he has to decide: keep one evening free, or take the latest-finishing task off next week's list."
+      "set_morning_routine": "On Monday night, {name} was looking over the next four weeks when he took out his notebook from a year ago. “7 tomorrow morning.” He’d made a short stroke beside it each day he got up on time. The marks were packed close together.\n\nHis alarm was still set for 6:40 a.m. The last job would keep him busy until 11:10 p.m. When he ate and when he slept depended on when he finished. He’d promised to call, too. Three times now he’d put it off.\n\nBefore the new month began, he had to decide whether to leave an evening free or drop the one thing next week that would keep him busy latest into the night."
     }
   },
   {
