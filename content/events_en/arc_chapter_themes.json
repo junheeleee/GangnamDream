@@ -231,7 +231,7 @@
   {
     "id": "arc_y2_sangchul_chosen_door",
     "title": "The Name Behind the Card",
-    "description": "A temporary site office occupied the second floor of a shopping block marked for demolition. Redevelopment plans covered the walls; zone passes and hard hats lay across folding tables. Before the attendees, Sangchul rested a hand lightly on {name}'s shoulder.\n\n\"I brought this man.\"\n\nThe introducer column already read ‘Lim Sangchul’ beside {name}'s name. Nothing stated what the visit would demand later or whether the next seat carried a charge. The site coordinator said the elevator would leave soon with a small group for one zone. Sangchul fanned three passes in one hand.\n\n\"Questions come after you get inside.\"\n\n{name} had to decide whether to demand terms first, narrow the visit, or stop at an unwritten condition.",
+    "description": "A temporary site office occupied the second floor of a shopping block marked for demolition. Redevelopment plans covered the walls; zone passes and hard hats lay across folding tables. Before the attendees, Sangchul rested a hand lightly on {name}'s shoulder.\n\n\"I brought this man.\"\n\nThe introducer column already read ‘Im Sangchul’ beside {name}'s name. Nothing stated what the visit would demand later or whether the next seat carried a charge. The site coordinator said the elevator would leave soon with a small group for one zone. Sangchul fanned three passes in one hand.\n\n\"Questions come after you get inside.\"\n\n{name} had to decide whether to demand terms first, narrow the visit, or stop at an unwritten condition.",
     "choices": [
       {
         "text": "Ask about the introducer and costs in front of everyone",
@@ -269,7 +269,7 @@
   {
     "id": "arc_y2_casino_chosen_door",
     "title": "At the Casino Door",
-    "description": "At the Jeongseon casino entrance, the shuttle attendant opened the reservation list. Beside {name}'s name was ‘Lim Sangchul's party,’ but Sangchul had gone in ahead and did not answer his phone. The attendant handed over a temporary pass and pointed to a table number inside.\n\n\"Your group has already exchanged its cash. They're starting soon.\"\n\nBeyond the glass, people addressed one another by industry and title. Entering without asking who shared the table could settle the relationship before the money moved. Across the lobby stood the cashier and the lockers. The last shuttle to Seoul would leave in thirty minutes. {name} could not keep the pass, all the cash he brought, and the ride home at once.",
+    "description": "At the Jeongseon casino entrance, the shuttle attendant opened the reservation list. Beside {name}'s name was ‘Im Sangchul's party,’ but Sangchul had gone in ahead and did not answer his phone. The attendant handed over a temporary pass and pointed to a table number inside.\n\n\"Your group has already exchanged its cash. They're starting soon.\"\n\nBeyond the glass, people addressed one another by industry and title. Entering without asking who shared the table could settle the relationship before the money moved. Across the lobby stood the cashier and the lockers. The last shuttle to Seoul would leave in thirty minutes. {name} could not keep the pass, all the cash he brought, and the ride home at once.",
     "choices": [
       {
         "text": "Ask for the names and relationships at the table before entering",

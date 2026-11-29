@@ -481,7 +481,7 @@
         "expected_event_count": 142,
         "expected_file_count": 43,
         "expected_ids_sha256": "c586d16205016ce3bf19610d83db467652f47678006f4fdedda52c3f71b3405b",
-        "expected_content_sha256": "ea0dae41ffa7ff51ece3e0b98749d562ee8f33f1ef647535b5188bf45c762858"
+        "expected_content_sha256": "c4f8f223a269b9ab30ee88aef10114b6f77981eed7037b4d97f3cbf8b7fc3e69"
       },
       "facts": [
         {
@@ -768,7 +768,7 @@
         "tokens_ko": ["소주", "맥주", "와인", "위스키", "막걸리", "술집", "술잔", "술자리", "술을", "취했", "숙취", "담배", "흡연", "마약", "수면제", "진통제", "처방약", "복용"],
         "tokens_en": ["soju", "beer", "wine", "whiskey", "drinking", "drunk", "hangover", "cigarette", "smoking", "narcotic", "sleeping pill", "painkiller", "prescription"],
         "reviewed_search_noise_ids": ["arc_36_body_signal", "arc_year3_close"],
-        "expected_event_count": 82, "expected_file_count": 39, "expected_ids_sha256": "013ad6f381cb8de1d7ef367449a7a5561669899a5fdefe17621928669318765b", "expected_content_sha256": "4ecf37a24d7acf1c943c2104b3c50972c7bbd7dc62362bddb1cb6ff82d206302"
+        "expected_event_count": 82, "expected_file_count": 39, "expected_ids_sha256": "013ad6f381cb8de1d7ef367449a7a5561669899a5fdefe17621928669318765b", "expected_content_sha256": "f6b12ead19aef3e9b8e6b9c3cbe8c223944ceabd953b23381c8e0cc32e659ae6"
       },
       "facts": [
         {

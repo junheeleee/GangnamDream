@@ -131,13 +131,13 @@ PCK의 디렉터리·전 payload MD5·JSON·raster/audio import target과 ZIP의
 
 | 축 | 후보 사건/파일 | ID SHA-256 | KO/EN 본문 SHA-256 | 최고 사실 강도 |
 |---|---:|---|---|---|
-| 사행성·도박 | 142 / 43 | `c586d16205016ce3bf19610d83db467652f47678006f4fdedda52c3f71b3405b` | `ea0dae41ffa7ff51ece3e0b98749d562ee8f33f1ef647535b5188bf45c762858` | strong, moderate |
+| 사행성·도박 | 142 / 43 | `c586d16205016ce3bf19610d83db467652f47678006f4fdedda52c3f71b3405b` | `c4f8f223a269b9ab30ee88aef10114b6f77981eed7037b4d97f3cbf8b7fc3e69` | strong, moderate |
 | 선정성·성적 내용 | 125 / 26 | `6620181787758c130fa15cd2ca04d300880407944cbdba3f8018e8a082fe604a` | `2adf49e5d8925b069acc17a634097766580a23b6eb68bee6adc1de9dd7ed51ac` | moderate, mild |
 | 폭력성 | 16 / 13 | `fd37228bc8f4bfdc6c0eccc9b3a3d8aa084f52c3d2373d9a45b24eddbeab0c91` | `f9815cb043c331efa9f519f8a3753b65e967731369cae7faddc09972292139b5` | mild |
 | 공포 | 138 / 49 | `9ffff543ebda31858fbe6d6670b5b5af86b5903903449f54e80d2325ef68f50f` | `8482b7df4a9960ef2e0a5591e1c8cfe00dc104e25eb7d7fecbe48051499e8276` | moderate |
 | 언어 | 2 / 2 | `09cf036c8dac9dcefd776b9cf27b96efa7ed0ee396e74264bea545b480c8eca1` | `be50b2ba03122749cc57367baca4b92984e9be6aea535ab91fa9a39279bbe5ae` | mild |
 | 범죄 | 75 / 41 | `f7fd38c59a595c6afab487115e58bf08a286f47d8773ea554c8ce8d64880095e` | `b547a8154b00e8998873653b6de61c2882bfec5e817fed9a28f5dad84dcff08f` | moderate, strong |
-| 음주·흡연·약물 | 82 / 39 | `013ad6f381cb8de1d7ef367449a7a5561669899a5fdefe17621928669318765b` | `4ecf37a24d7acf1c943c2104b3c50972c7bbd7dc62362bddb1cb6ff82d206302` | moderate, mild |
+| 음주·흡연·약물 | 82 / 39 | `013ad6f381cb8de1d7ef367449a7a5561669899a5fdefe17621928669318765b` | `f6b12ead19aef3e9b8e6b9c3cbe8c223944ceabd953b23381c8e0cc32e659ae6` | moderate, mild |
 | 생성형 AI | 기술 축 | — | — | disclosure_required, none |
 | 온라인 기능 | 기술 축 | — | — | none, external_link_only |
 

@@ -215,7 +215,7 @@
   {
     "id": "arc_sangchul_reckoning",
     "title": "I'm Sorry",
-    "description": "After a long pause, Lim Sangchul spoke.\n\"Your father. I knew you were his son from the start.\"\n\n{name} didn't answer. He only looked at his coffee cup. The steam had long gone cold.\n\n\"You're the one who introduced Park Sang-jin to him, weren't you?\"\n\nSangchul nodded. \"I told him Park could be trusted. I vouched for him. I thought I was doing one favor. I didn't know it would become this.\" It didn't sound like an excuse. That made it harder to bear.\n\nSilence again. Then Sangchul said, \"I'm sorry.\"\n\nThose words, carried across nearly a decade, were laid on the table. {name} couldn't pick them up right away.",
+    "description": "After a long pause, Im Sangchul spoke.\n\"Your father. I knew you were his son from the start.\"\n\n{name} didn't answer. He only looked at his coffee cup. The steam had long gone cold.\n\n\"You're the one who introduced Park Sang-jin to him, weren't you?\"\n\nSangchul nodded. \"I told him Park could be trusted. I vouched for him. I thought I was doing one favor. I didn't know it would become this.\" It didn't sound like an excuse. That made it harder to bear.\n\nSilence again. Then Sangchul said, \"I'm sorry.\"\n\nThose words, carried across nearly a decade, were laid on the table. {name} couldn't pick them up right away.",
     "choices": [
       {
         "text": "\"I'm going to report you.\"",
