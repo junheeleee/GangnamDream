@@ -48958,6 +48958,192 @@
           }
         }
       }
+    },
+    {
+      "order": "ORDER-833-W117-W118-ARREST-REPORT-20261129",
+      "group": "events",
+      "kind": "source_bound_addition_and_correction",
+      "roots": [
+        "arc_jaehyuk_04b_counter",
+        "arc_jaehyuk_aftermath"
+      ],
+      "source_leaves": 5,
+      "source_review": "The envelope and police custody stay in the original saved paragraph. Sangchul is not a witness to the arrest. The article distinguishes reported losses from an individual transfer for silence or partnership. Legacy reporters recall only the shared approval.",
+      "machine_validation": "PASS",
+      "rendered_review": "OPEN",
+      "native_review": "OPEN",
+      "target_leaves_by_locale": {
+        "ja": 5,
+        "zh-CN": 5,
+        "zh-TW": 5
+      },
+      "new_coverage_by_locale": {
+        "ja": 4,
+        "zh-CN": 4,
+        "zh-TW": 4
+      },
+      "official_receipt_headers_by_locale": {
+        "ja": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "ja",
+          "source_revision": "91e8e61f782b16ea6bd9de3cc581bc093c73959e",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "bbfd68e3ce8b907331482cfb9179334eb22a9f3b96c0801f8621d1ba891c2e6a",
+          "selection_sha256": "428c50321061b050e3ff2afc71b6a17fa815a1a2c3549f74867da7feb0bc9efd",
+          "count": 5,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "25ac7966d926cca9cb24dcd9ccdc2548a7a7aab2eb780386d7e0c42347a1e771"
+        },
+        "zh-CN": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "zh-CN",
+          "source_revision": "91e8e61f782b16ea6bd9de3cc581bc093c73959e",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "bbfd68e3ce8b907331482cfb9179334eb22a9f3b96c0801f8621d1ba891c2e6a",
+          "selection_sha256": "f3ebeaf66cd482e9914ce659587ab96a807c752545cc8fc57ae79cce915b097d",
+          "count": 5,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "fd3e29ef0bf67dcb08ce1855721948d908181036732b654ef8c9cf590aff784a"
+        },
+        "zh-TW": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "zh-TW",
+          "source_revision": "91e8e61f782b16ea6bd9de3cc581bc093c73959e",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "bbfd68e3ce8b907331482cfb9179334eb22a9f3b96c0801f8621d1ba891c2e6a",
+          "selection_sha256": "286832ead63c50bd197467e3b9ef7a902db8204414117aef03d6c51b6c530ecd",
+          "count": 5,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "370220248d4bfe07a5dc6c7345432a9ca3024c7efc1bafaa112a4528cbcd1a1d"
+        }
+      },
+      "receipt_sha256_by_locale": {
+        "ja": "3ea165860c9ba7be38ba3ce409ba4c29cc93661fb71935cadc2661098f95ed11",
+        "zh-CN": "293c5e592b3fae8debe2aef54e5697bb06ac78af0bb63ed53d23d65774c301a4",
+        "zh-TW": "9aa6fae671004e2e1b9be7bac58007fcd92758a10d8c824505b41884c62ec8f7"
+      },
+      "response_file_sha256_by_locale": {
+        "ja": "3685811eab2e28c29223ace1b8b0d231780cd304f76fc06a0d5847aa18abc5de",
+        "zh-CN": "ff17ee12018fdde7837c0262263d5dfbdd3ade2b2af8e2505dece3018a2937d2",
+        "zh-TW": "8978448dca8d4c34f74a36fa13dc2337952c39a1aba068a08408b48f45bc3bec"
+      },
+      "previous_target_sha256_by_locale": {
+        "ja": {
+          "events:arc_jaehyuk_04b_counter:/choices/0/result_text": "7ab04c28cb633f70169e517347a8312893e2e2e6cf42d96262faa355dc41bf8e",
+          "events:arc_jaehyuk_aftermath:/description_if_known/arc_jaehyuk_counter_seen&jaehyuk_partnered": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "events:arc_jaehyuk_aftermath:/description_if_known/arc_jaehyuk_counter_seen&jaehyuk_reported&sangchul_truth_known": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "events:arc_jaehyuk_aftermath:/description_if_known/arc_jaehyuk_counter_seen&took_high_road": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "events:arc_jaehyuk_aftermath:/description_if_known/jaehyuk_exploited&arc_jaehyuk_counter_seen": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        "zh-CN": {
+          "events:arc_jaehyuk_04b_counter:/choices/0/result_text": "4e915b652da47b5dd3353867153462a216be3938031f0149d336ad47320974b3",
+          "events:arc_jaehyuk_aftermath:/description_if_known/arc_jaehyuk_counter_seen&jaehyuk_partnered": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "events:arc_jaehyuk_aftermath:/description_if_known/arc_jaehyuk_counter_seen&jaehyuk_reported&sangchul_truth_known": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "events:arc_jaehyuk_aftermath:/description_if_known/arc_jaehyuk_counter_seen&took_high_road": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "events:arc_jaehyuk_aftermath:/description_if_known/jaehyuk_exploited&arc_jaehyuk_counter_seen": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        "zh-TW": {
+          "events:arc_jaehyuk_04b_counter:/choices/0/result_text": "2ff679fbd5b910cd76cca3c3f427f06895f500a4ee1ced8d4c8e99e0b3e203e6",
+          "events:arc_jaehyuk_aftermath:/description_if_known/arc_jaehyuk_counter_seen&jaehyuk_partnered": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "events:arc_jaehyuk_aftermath:/description_if_known/arc_jaehyuk_counter_seen&jaehyuk_reported&sangchul_truth_known": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "events:arc_jaehyuk_aftermath:/description_if_known/arc_jaehyuk_counter_seen&took_high_road": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "events:arc_jaehyuk_aftermath:/description_if_known/jaehyuk_exploited&arc_jaehyuk_counter_seen": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        }
+      },
+      "superseded_acceptance_by_locale": {
+        "ja": {
+          "events:arc_jaehyuk_04b_counter:/choices/0/result_text": {
+            "source_sha256": "ff2080a9db24b74d113dd74457f7dd519f58b7b26db97935908dbed09e927fbb",
+            "target_sha256": "7ab04c28cb633f70169e517347a8312893e2e2e6cf42d96262faa355dc41bf8e"
+          }
+        },
+        "zh-CN": {
+          "events:arc_jaehyuk_04b_counter:/choices/0/result_text": {
+            "source_sha256": "ff2080a9db24b74d113dd74457f7dd519f58b7b26db97935908dbed09e927fbb",
+            "target_sha256": "4e915b652da47b5dd3353867153462a216be3938031f0149d336ad47320974b3"
+          }
+        },
+        "zh-TW": {
+          "events:arc_jaehyuk_04b_counter:/choices/0/result_text": {
+            "source_sha256": "ff2080a9db24b74d113dd74457f7dd519f58b7b26db97935908dbed09e927fbb",
+            "target_sha256": "2ff679fbd5b910cd76cca3c3f427f06895f500a4ee1ced8d4c8e99e0b3e203e6"
+          }
+        }
+      },
+      "acceptance_by_locale": {
+        "ja": {
+          "events:arc_jaehyuk_04b_counter:/choices/0/result_text": {
+            "source_sha256": "63407217889cac0418f479be6ccd62c0f918217654eaf4b6d0f6a8ea83bd606b",
+            "target_sha256": "b7fbb5acee87f44ee8d05291cebf49fd36e14f51666c18ecd799155069ddd060"
+          },
+          "events:arc_jaehyuk_aftermath:/description_if_known/arc_jaehyuk_counter_seen&jaehyuk_partnered": {
+            "source_sha256": "0a1253555a97a8ae254a42747da31a8dfdd4649f9310bdc751d62fa589df4573",
+            "target_sha256": "742edeb579d278ee07970840a266e1c257f26c92fdee71a0ea1eeccffc995a54"
+          },
+          "events:arc_jaehyuk_aftermath:/description_if_known/arc_jaehyuk_counter_seen&jaehyuk_reported&sangchul_truth_known": {
+            "source_sha256": "e9cebee5329ad2ddc0a878ed45d0095b8d438c43b3aa7f9d1ccc3b5fb9afe194",
+            "target_sha256": "8e0823034347bc92aab0c1136bbafa305c7b9916c9287639183bf7edc152b63b"
+          },
+          "events:arc_jaehyuk_aftermath:/description_if_known/arc_jaehyuk_counter_seen&took_high_road": {
+            "source_sha256": "1484872438f78f3b140aea702dd689993729a8ee52d9f5af61793dc99a50a5f3",
+            "target_sha256": "04e174ab0af40c14399c6fed222f1183042b636c213df4dc1141b6452dcefcda"
+          },
+          "events:arc_jaehyuk_aftermath:/description_if_known/jaehyuk_exploited&arc_jaehyuk_counter_seen": {
+            "source_sha256": "47959bcedc2dc5948e48b536d9ed04f6c04b4367402ef8b60f8add9968589678",
+            "target_sha256": "d293e17a25804970de20b6be24f22e2a6bd5d95d952a75e5d7987993ad941e14"
+          }
+        },
+        "zh-CN": {
+          "events:arc_jaehyuk_04b_counter:/choices/0/result_text": {
+            "source_sha256": "63407217889cac0418f479be6ccd62c0f918217654eaf4b6d0f6a8ea83bd606b",
+            "target_sha256": "3b42a5d53ac96491c1735ba1f6b2fd1293380f3b9218db8595cc47b51a2d61c4"
+          },
+          "events:arc_jaehyuk_aftermath:/description_if_known/arc_jaehyuk_counter_seen&jaehyuk_partnered": {
+            "source_sha256": "0a1253555a97a8ae254a42747da31a8dfdd4649f9310bdc751d62fa589df4573",
+            "target_sha256": "5ded86e9abc1c41de32ba505db3a661a1bcad177a82eb1c34bca561af06574e6"
+          },
+          "events:arc_jaehyuk_aftermath:/description_if_known/arc_jaehyuk_counter_seen&jaehyuk_reported&sangchul_truth_known": {
+            "source_sha256": "e9cebee5329ad2ddc0a878ed45d0095b8d438c43b3aa7f9d1ccc3b5fb9afe194",
+            "target_sha256": "308a544c08537cac46dd94ac2d7dab5593b3e2b91caad9ca9886c20a8eaa1a78"
+          },
+          "events:arc_jaehyuk_aftermath:/description_if_known/arc_jaehyuk_counter_seen&took_high_road": {
+            "source_sha256": "1484872438f78f3b140aea702dd689993729a8ee52d9f5af61793dc99a50a5f3",
+            "target_sha256": "5cb169076ed0ce64ddb44325d4c5350dc5af59b3bb65273f78aa04a527e1a30e"
+          },
+          "events:arc_jaehyuk_aftermath:/description_if_known/jaehyuk_exploited&arc_jaehyuk_counter_seen": {
+            "source_sha256": "47959bcedc2dc5948e48b536d9ed04f6c04b4367402ef8b60f8add9968589678",
+            "target_sha256": "26835be7c2d0b8896b2f5514cfec9ac7022de80a4c193177f72b7eec44371d3f"
+          }
+        },
+        "zh-TW": {
+          "events:arc_jaehyuk_04b_counter:/choices/0/result_text": {
+            "source_sha256": "63407217889cac0418f479be6ccd62c0f918217654eaf4b6d0f6a8ea83bd606b",
+            "target_sha256": "2d865312c950d999b3b6651bb964fe72d66e3fb353182de04456c4ef0bed184a"
+          },
+          "events:arc_jaehyuk_aftermath:/description_if_known/arc_jaehyuk_counter_seen&jaehyuk_partnered": {
+            "source_sha256": "0a1253555a97a8ae254a42747da31a8dfdd4649f9310bdc751d62fa589df4573",
+            "target_sha256": "f42b5d2d43139a7b5685568e6cedc14b77fce1abb767c107c577853df25dd470"
+          },
+          "events:arc_jaehyuk_aftermath:/description_if_known/arc_jaehyuk_counter_seen&jaehyuk_reported&sangchul_truth_known": {
+            "source_sha256": "e9cebee5329ad2ddc0a878ed45d0095b8d438c43b3aa7f9d1ccc3b5fb9afe194",
+            "target_sha256": "20d120a4e359b1db2fd202f494df593d8049d9ae21fb618bce14c4aa91a6c356"
+          },
+          "events:arc_jaehyuk_aftermath:/description_if_known/arc_jaehyuk_counter_seen&took_high_road": {
+            "source_sha256": "1484872438f78f3b140aea702dd689993729a8ee52d9f5af61793dc99a50a5f3",
+            "target_sha256": "b8808db593eccd4314a11dd7afe6e023dec1dc2a4717ac641bb3410199c8c586"
+          },
+          "events:arc_jaehyuk_aftermath:/description_if_known/jaehyuk_exploited&arc_jaehyuk_counter_seen": {
+            "source_sha256": "47959bcedc2dc5948e48b536d9ed04f6c04b4367402ef8b60f8add9968589678",
+            "target_sha256": "2a444cf57160aece1bcc342838eaaadc5c6f2cea4c9cb9df2b106181e5230ea0"
+          }
+        }
+      }
     }
   ],
   "accepted": {
@@ -54939,8 +55125,8 @@
         "target_sha256": "d259da6c3cd06c96947963551b63edaa9f5f165bf0dde9888d660cc964a2d8c2"
       },
       "events:arc_jaehyuk_04b_counter:/choices/0/result_text": {
-        "source_sha256": "ff2080a9db24b74d113dd74457f7dd519f58b7b26db97935908dbed09e927fbb",
-        "target_sha256": "7ab04c28cb633f70169e517347a8312893e2e2e6cf42d96262faa355dc41bf8e"
+        "source_sha256": "63407217889cac0418f479be6ccd62c0f918217654eaf4b6d0f6a8ea83bd606b",
+        "target_sha256": "b7fbb5acee87f44ee8d05291cebf49fd36e14f51666c18ecd799155069ddd060"
       },
       "events:arc_jaehyuk_04b_counter:/choices/0/text": {
         "source_sha256": "a5f9a37d29461c344df2d581723fdf2a926ab4254db9e7d2b6f749e5d8f1f26a",
@@ -102181,6 +102367,22 @@
       "events:arc_jaehyuk_sangchul_echo:/description_if_known/arc_jaehyuk_aftermath_seen": {
         "source_sha256": "b93142f8acf7b7df20fc49ee6e4ddecf06cd8677fa7272dc6a32bdb51531e0d5",
         "target_sha256": "e9b8dd9f7c697fcb6a32e315870c79e39296ab4b5dbe5c82a3a9830c6b66a073"
+      },
+      "events:arc_jaehyuk_aftermath:/description_if_known/arc_jaehyuk_counter_seen&jaehyuk_partnered": {
+        "source_sha256": "0a1253555a97a8ae254a42747da31a8dfdd4649f9310bdc751d62fa589df4573",
+        "target_sha256": "742edeb579d278ee07970840a266e1c257f26c92fdee71a0ea1eeccffc995a54"
+      },
+      "events:arc_jaehyuk_aftermath:/description_if_known/arc_jaehyuk_counter_seen&jaehyuk_reported&sangchul_truth_known": {
+        "source_sha256": "e9cebee5329ad2ddc0a878ed45d0095b8d438c43b3aa7f9d1ccc3b5fb9afe194",
+        "target_sha256": "8e0823034347bc92aab0c1136bbafa305c7b9916c9287639183bf7edc152b63b"
+      },
+      "events:arc_jaehyuk_aftermath:/description_if_known/arc_jaehyuk_counter_seen&took_high_road": {
+        "source_sha256": "1484872438f78f3b140aea702dd689993729a8ee52d9f5af61793dc99a50a5f3",
+        "target_sha256": "04e174ab0af40c14399c6fed222f1183042b636c213df4dc1141b6452dcefcda"
+      },
+      "events:arc_jaehyuk_aftermath:/description_if_known/jaehyuk_exploited&arc_jaehyuk_counter_seen": {
+        "source_sha256": "47959bcedc2dc5948e48b536d9ed04f6c04b4367402ef8b60f8add9968589678",
+        "target_sha256": "d293e17a25804970de20b6be24f22e2a6bd5d95d952a75e5d7987993ad941e14"
       }
     },
     "zh-CN": {
@@ -108161,8 +108363,8 @@
         "target_sha256": "d9bccdb3a70e7f5e614c31dc71e7dfac9363f0069d9b635f099b0baad11a1742"
       },
       "events:arc_jaehyuk_04b_counter:/choices/0/result_text": {
-        "source_sha256": "ff2080a9db24b74d113dd74457f7dd519f58b7b26db97935908dbed09e927fbb",
-        "target_sha256": "4e915b652da47b5dd3353867153462a216be3938031f0149d336ad47320974b3"
+        "source_sha256": "63407217889cac0418f479be6ccd62c0f918217654eaf4b6d0f6a8ea83bd606b",
+        "target_sha256": "3b42a5d53ac96491c1735ba1f6b2fd1293380f3b9218db8595cc47b51a2d61c4"
       },
       "events:arc_jaehyuk_04b_counter:/choices/0/text": {
         "source_sha256": "a5f9a37d29461c344df2d581723fdf2a926ab4254db9e7d2b6f749e5d8f1f26a",
@@ -162187,6 +162389,22 @@
       "events:arc_jaehyuk_sangchul_echo:/description_if_known/arc_jaehyuk_aftermath_seen": {
         "source_sha256": "b93142f8acf7b7df20fc49ee6e4ddecf06cd8677fa7272dc6a32bdb51531e0d5",
         "target_sha256": "a417371accf87d863f2390c59e9bb6aae3d2ed4d8d140828c40c62c88697614c"
+      },
+      "events:arc_jaehyuk_aftermath:/description_if_known/arc_jaehyuk_counter_seen&jaehyuk_partnered": {
+        "source_sha256": "0a1253555a97a8ae254a42747da31a8dfdd4649f9310bdc751d62fa589df4573",
+        "target_sha256": "5ded86e9abc1c41de32ba505db3a661a1bcad177a82eb1c34bca561af06574e6"
+      },
+      "events:arc_jaehyuk_aftermath:/description_if_known/arc_jaehyuk_counter_seen&jaehyuk_reported&sangchul_truth_known": {
+        "source_sha256": "e9cebee5329ad2ddc0a878ed45d0095b8d438c43b3aa7f9d1ccc3b5fb9afe194",
+        "target_sha256": "308a544c08537cac46dd94ac2d7dab5593b3e2b91caad9ca9886c20a8eaa1a78"
+      },
+      "events:arc_jaehyuk_aftermath:/description_if_known/arc_jaehyuk_counter_seen&took_high_road": {
+        "source_sha256": "1484872438f78f3b140aea702dd689993729a8ee52d9f5af61793dc99a50a5f3",
+        "target_sha256": "5cb169076ed0ce64ddb44325d4c5350dc5af59b3bb65273f78aa04a527e1a30e"
+      },
+      "events:arc_jaehyuk_aftermath:/description_if_known/jaehyuk_exploited&arc_jaehyuk_counter_seen": {
+        "source_sha256": "47959bcedc2dc5948e48b536d9ed04f6c04b4367402ef8b60f8add9968589678",
+        "target_sha256": "26835be7c2d0b8896b2f5514cfec9ac7022de80a4c193177f72b7eec44371d3f"
       }
     },
     "zh-TW": {
@@ -168167,8 +168385,8 @@
         "target_sha256": "4f79263bd58ddd60a6ddf8f7ece3572e2e695a71664fb43dd78c55f729ef6a20"
       },
       "events:arc_jaehyuk_04b_counter:/choices/0/result_text": {
-        "source_sha256": "ff2080a9db24b74d113dd74457f7dd519f58b7b26db97935908dbed09e927fbb",
-        "target_sha256": "2ff679fbd5b910cd76cca3c3f427f06895f500a4ee1ced8d4c8e99e0b3e203e6"
+        "source_sha256": "63407217889cac0418f479be6ccd62c0f918217654eaf4b6d0f6a8ea83bd606b",
+        "target_sha256": "2d865312c950d999b3b6651bb964fe72d66e3fb353182de04456c4ef0bed184a"
       },
       "events:arc_jaehyuk_04b_counter:/choices/0/text": {
         "source_sha256": "a5f9a37d29461c344df2d581723fdf2a926ab4254db9e7d2b6f749e5d8f1f26a",
@@ -222193,10 +222411,26 @@
       "events:arc_jaehyuk_sangchul_echo:/description_if_known/arc_jaehyuk_aftermath_seen": {
         "source_sha256": "b93142f8acf7b7df20fc49ee6e4ddecf06cd8677fa7272dc6a32bdb51531e0d5",
         "target_sha256": "cbd77a1709356895bdcf47f40d3e05eb83eb6af4f4a03a1b01b0d07c1bebecce"
+      },
+      "events:arc_jaehyuk_aftermath:/description_if_known/arc_jaehyuk_counter_seen&jaehyuk_partnered": {
+        "source_sha256": "0a1253555a97a8ae254a42747da31a8dfdd4649f9310bdc751d62fa589df4573",
+        "target_sha256": "f42b5d2d43139a7b5685568e6cedc14b77fce1abb767c107c577853df25dd470"
+      },
+      "events:arc_jaehyuk_aftermath:/description_if_known/arc_jaehyuk_counter_seen&jaehyuk_reported&sangchul_truth_known": {
+        "source_sha256": "e9cebee5329ad2ddc0a878ed45d0095b8d438c43b3aa7f9d1ccc3b5fb9afe194",
+        "target_sha256": "20d120a4e359b1db2fd202f494df593d8049d9ae21fb618bce14c4aa91a6c356"
+      },
+      "events:arc_jaehyuk_aftermath:/description_if_known/arc_jaehyuk_counter_seen&took_high_road": {
+        "source_sha256": "1484872438f78f3b140aea702dd689993729a8ee52d9f5af61793dc99a50a5f3",
+        "target_sha256": "b8808db593eccd4314a11dd7afe6e023dec1dc2a4717ac641bb3410199c8c586"
+      },
+      "events:arc_jaehyuk_aftermath:/description_if_known/jaehyuk_exploited&arc_jaehyuk_counter_seen": {
+        "source_sha256": "47959bcedc2dc5948e48b536d9ed04f6c04b4367402ef8b60f8add9968589678",
+        "target_sha256": "2a444cf57160aece1bcc342838eaaadc5c6f2cea4c9cb9df2b106181e5230ea0"
       }
     }
   },
-  "accepted_sha256": "cd2381246e1fa0c4e085a42c1312ad050d7ac0bc9d82e371066dd1cc03bd744a",
+  "accepted_sha256": "38c55abf39bd0839b27155e10779903e820d5afa0546b92538c08493ce17bee0",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {

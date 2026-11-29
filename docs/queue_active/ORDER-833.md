@@ -4,9 +4,9 @@
 
 2026-11-14 통합 지시(기존 1·2년 차 평가 대체). 글·연속성은 833, 그림·소리·연출은 830. 체험판 사람 테스트·상점 A안·기존 RC·저장·Steam 권한 불변. [초기 큐](../queue_archive/CODEX_QUEUE_2026-09.md#2026-07-07-초기-앵커-안내).
 
-3~5년 차 추가 인계: [830 완료 뒤 실행](../queue_backlog/ORDER-833-Y3-Y5-HANDOFF.md).
+[3~5년 차 인계](../queue_backlog/ORDER-833-Y3-Y5-HANDOFF.md).
 
-[x] [W190 CI](../queue_archive/ORDER-833-W190-CI.md) · [W112](../queue_archive/ORDER-833-W112.md) · [W125](../queue_archive/ORDER-833-W125.md) · [W133](../queue_archive/ORDER-833-W133.md) · [W134·143](../queue_archive/ORDER-833-SANGCHUL-NEWS.md)
+[x] [W190 CI](../queue_archive/ORDER-833-W190-CI.md) · [W112](../queue_archive/ORDER-833-W112.md) · [W117·118](../queue_archive/ORDER-833-W117-118.md) · [W125](../queue_archive/ORDER-833-W125.md) · [W133](../queue_archive/ORDER-833-W133.md) · [W134·143](../queue_archive/ORDER-833-SANGCHUL-NEWS.md)
 
 ### [x] 2026-11-22 W188 P0 1단위 — 사망 통보·회수·W190 유품
 

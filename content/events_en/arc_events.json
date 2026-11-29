@@ -471,7 +471,7 @@
     "choices": [
       {
         "text": "Turn him in — do the right thing.",
-        "result_text": "He handed the evidence to the police, along with the victims' statements.\nJaehyuk was arrested. {name} put copies of the papers he had submitted\nin an envelope and took them with him.\n\nIm Sangchul said, 'Good. You protected something more important than money.'\n{name} folded the envelope closed. A corner of the paper pressed into his palm."
+        "result_text": "He handed the evidence to the police, along with the victims' statements.\nJaehyuk was arrested. {name} put copies of the papers he had submitted\nin an envelope and took them with him.\n\n“You did the right thing,” Sangchul said.\n{name} stopped folding the envelope shut. “Would you have handed it in? Even with the name of someone you knew in there?”\n“Keep that envelope safe.” That was all Sangchul said."
       },
       {
         "text": "\"I won't report you. Send me eight million won instead.\"",
@@ -941,6 +941,12 @@
     "id": "arc_jaehyuk_aftermath",
     "title": "What Came After",
     "description": "He saw the name in the news.\nChoi Jaehyuk.\n\nHeadline: \"Pyramid investment fraud ring arrested, 2.3 billion won in damages.\"\n\n{name} read the headline again.\nThis time, the amount of the losses caught his eye.\n\nHis finger hovered over the screen.\nThe article was short, with more headlines below it.\n{name} did not scroll any further.\n\nA car passed outside the window.",
+    "description_if_known": {
+      "arc_jaehyuk_counter_seen&jaehyuk_reported&sangchul_truth_known": "He saw the name in the news.\nChoi Jaehyuk.\n\nHeadline: \"Pyramid investment fraud ring arrested, 2.3 billion won in damages.\"\n\n{name} stopped scrolling at Jaehyuk’s name. It was there in the papers he’d handed over to the police, too.\n\nWhenever he thought of his father signing the guarantee, he thought of Sangchul. Sangchul had told him he’d done the right thing. Would he have said that if his own name had been in those papers?\n\nA car passed outside the window.",
+      "arc_jaehyuk_counter_seen&took_high_road": "He saw the name in the news.\nChoi Jaehyuk.\n\nHeadline: \"Pyramid investment fraud ring arrested, 2.3 billion won in damages.\"\n\nHe stopped at the word “ring.” The papers he’d handed over to the police bore the name of his old army buddy.\n\n{name} scrolled back up to Jaehyuk’s name. He could still see him across the table, looking down at the papers without a word.\n\nA car passed outside the window.",
+      "arc_jaehyuk_counter_seen&jaehyuk_partnered": "He saw the name in the news.\nChoi Jaehyuk.\n\nHeadline: \"Pyramid investment fraud ring arrested, 2.3 billion won in damages.\"\n\nIt was {name} who’d offered to work together. He could still feel the papers slide across the table toward Jaehyuk.\n\nThe deposit notice on his phone that day had been for 5 million won. The figure on his screen now was what people had lost.\n\nA car passed outside the window.",
+      "jaehyuk_exploited&arc_jaehyuk_counter_seen": "He saw the name in the news.\nChoi Jaehyuk.\n\nHeadline: \"Pyramid investment fraud ring arrested, 2.3 billion won in damages.\"\n\nJaehyuk had paid him 8 million won not to go to the police. That day, the first thing {name} had checked was whether the money had come in.\n\nNow he couldn’t take his eyes off the losses in the article. His fingers had gone numb around his phone. He switched hands.\n\nA car passed outside the window."
+    },
     "choices": [
       {
         "text": "Remember the evidence I handed to the police",

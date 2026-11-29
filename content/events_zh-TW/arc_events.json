@@ -228,7 +228,7 @@
     "choices": [
       {
         "text": "帶上證據，走向警察局",
-        "result_text": "將證據連同受害者的證詞交給警方。\nJaehyuk 遭到羈押。{name}把提交資料的影本\n裝進信封帶了回來。\n\nIm Sangchul 說：「做得好。你守住了比錢更重要的東西。」\n{name}摺起信封口。紙角碰到掌心。"
+        "result_text": "將證據連同受害者的證詞交給警方。\nJaehyuk 遭到羈押。{name}把提交資料的影本\n裝進信封帶了回來。\n\nIm Sangchul 說：「做得好。」\n{name}摺信封口的手停了下來。「換作是您呢？資料裡有認識的人的名字，您也會交給警方嗎？」\n「那個信封，你收好。」Sangchul 就只回了這麼一句。"
       },
       {
         "text": "「我不報警。但你得匯800萬韓元給我。」",
@@ -244,6 +244,12 @@
     "id": "arc_jaehyuk_aftermath",
     "title": "那之後的事",
     "description": "在新聞裡看到了那個名字。\nChoi Jaehyuk。\n\n報導標題：「多層次投資詐騙集團遭逮捕，損失金額23億韓元。」\n\n{name}又讀了一遍標題。\n這一回，他的目光停在損失金額上。\n\n手指停在螢幕上方。\n報導很短，下方還有別的標題。\n{name}沒有繼續往下滑。\n\n窗外傳來車輛經過的聲音。",
+    "description_if_known": {
+      "arc_jaehyuk_counter_seen&jaehyuk_reported&sangchul_truth_known": "在新聞裡看到了那個名字。\nChoi Jaehyuk。\n\n報導標題：「多層次投資詐騙集團遭逮捕，損失金額23億韓元。」\n\n{name}的手指停在 Jaehyuk 的名字上。交給警方的資料裡，也有這個名字。\n\n一想起父親當年怎麼會替人作保，Im Sangchul 的名字也跟著浮現。Sangchul 說他報警報得好。要是交給警方的資料上寫著 Im Sangchul 的名字，他還會這麼說嗎？\n\n窗外傳來車輛經過的聲音。",
+      "arc_jaehyuk_counter_seen&took_high_road": "在新聞裡看到了那個名字。\nChoi Jaehyuk。\n\n報導標題：「多層次投資詐騙集團遭逮捕，損失金額23億韓元。」\n\n手指停在「集團」這個詞上。他交給警方的資料裡，寫著自己當兵時那個同梯的名字。\n\n{name}往回滑了一點，又看了一眼 Jaehyuk 的名字。他想起桌子對面那張臉，Jaehyuk 當時一聲不吭，低著頭看資料。\n\n窗外傳來車輛經過的聲音。",
+      "arc_jaehyuk_counter_seen&jaehyuk_partnered": "在新聞裡看到了那個名字。\nChoi Jaehyuk。\n\n報導標題：「多層次投資詐騙集團遭逮捕，損失金額23億韓元。」\n\n「我們一起做。」把資料推到 Jaehyuk 面前，先說出這句話的是{name}。\n\n那天手機跳出的入帳通知，金額是500萬韓元。眼前螢幕上這筆錢，卻是那些人損失的錢。\n\n窗外傳來車輛經過的聲音。",
+      "jaehyuk_exploited&arc_jaehyuk_counter_seen": "在新聞裡看到了那個名字。\nChoi Jaehyuk。\n\n報導標題：「多層次投資詐騙集團遭逮捕，損失金額23億韓元。」\n\n他答應 Jaehyuk 不報警，拿到的是800萬韓元。那天{name}做的第一件事，就是確認入帳紀錄。\n\n這回他盯著報導裡的損失金額，怎麼也移不開目光。握手機的手有點麻了，他便換到另一手。\n\n窗外傳來車輛經過的聲音。"
+    },
     "choices": [
       {
         "text": "想起交給警方的證據",
