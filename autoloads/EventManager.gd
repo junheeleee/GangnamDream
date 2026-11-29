@@ -12,6 +12,8 @@ var director_rules: Dictionary = {}
 var _follow_up_target_ids: Dictionary = {}
 
 const EVENT_DIRECTOR_PATH := "res://content/meta/event_director.json"
+const SANGCHUL_CONSULTANT_CALLBACK := "callback_used_sangchul_after_echo"
+const RHYTHM_RECALL := preload("res://systems/RhythmRecall.gd")
 const DEMO_CORE_LOOP_V2 := preload("res://systems/DemoCoreLoopV2.gd")
 const FATHER_PASSED_EVENT_VARIANTS := {
 	"arc_first_real_win": "arc_first_real_win_father_passed",
@@ -859,8 +861,58 @@ func deferred_event_is_eligible(event_id: String) -> bool:
 	if event.is_empty():
 		push_error("Deferred event missing: %s" % event_id)
 		return false
+	if event_id == SANGCHUL_CONSULTANT_CALLBACK and not _consultant_callback_unspent():
+		return false
 	return _event_passes_hard_state_contracts(event) \
 			and _check_conditions(event.get("conditions", {}))
+
+func _consultant_callback_unspent() -> bool:
+	var rhythm: Variant = GameState.flags.get(RHYTHM_RECALL.STATE_FLAG, {})
+	var signed_deal: Variant = GameState.flags.get("used_sangchul_network_after", false)
+	var ended: Variant = GameState.flags.get("sangchul_network_finally_cut", false)
+	if not signed_deal is bool or not signed_deal or not ended is bool or ended \
+			or not rhythm is Dictionary or not rhythm.get("used", []) is Array \
+			or rhythm.get("used", []).has(SANGCHUL_CONSULTANT_CALLBACK):
+		return false
+	for row in GameState.event_log:
+		if row is Dictionary and row.get("event_id") == SANGCHUL_CONSULTANT_CALLBACK:
+			return false
+	return true
+
+## W133 pays for this contact now and reserves it ten weeks ahead. W145 is the
+## minimum for an unscheduled recall, not for delivery of the signed proposal.
+func reserved_foreground_event_is_eligible(entry: Dictionary) -> bool:
+	var event_id := str(entry.get("event_id", "")).strip_edges()
+	if event_id != SANGCHUL_CONSULTANT_CALLBACK or GameState.turn >= 145:
+		return deferred_event_is_eligible(event_id)
+	var due: Variant = entry.get("trigger_turn")
+	if typeof(due) not in [TYPE_INT, TYPE_FLOAT] or (due != 143 and due != 144) \
+			or GameState.turn < due or not _consultant_callback_unspent():
+		return false
+	var reserved := false
+	for row in GameState.deferred_events:
+		if row is Dictionary and row.get("event_id") == event_id \
+				and typeof(row.get("trigger_turn")) in [TYPE_INT, TYPE_FLOAT] \
+				and row.get("trigger_turn") == due:
+			reserved = true
+			break
+	if not reserved:
+		return false
+	# Older saves can lack an indexed log. The durable choice flag has one
+	# producer; if its receipt survives, it must agree with the queued due week.
+	for row in GameState.event_log:
+		if not row is Dictionary or row.get("event_id") != "arc_y3_cost_of_knowing":
+			continue
+		if typeof(row.get("turn")) not in [TYPE_INT, TYPE_FLOAT] or row.get("turn") != due - 10 \
+				or (row.has("choice_index") and (typeof(row["choice_index"]) not in [TYPE_INT, TYPE_FLOAT] \
+				or row["choice_index"] != 0)):
+			return false
+	var event: Dictionary = DataRegistry.find_event(event_id)
+	var conditions: Dictionary = event.get("conditions", {}).duplicate()
+	if conditions.get("min_turn") != 145 or conditions.get("flag") != "used_sangchul_network_after":
+		return false
+	conditions["min_turn"] = due
+	return _event_passes_hard_state_contracts(event) and _check_conditions(conditions)
 
 func trigger_deferred_event_by_id(event_id: String) -> bool:
 	if not deferred_event_is_eligible(event_id):

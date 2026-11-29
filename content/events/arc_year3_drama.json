@@ -1,6 +1,9 @@
 [
   {
     "id": "arc_sangchul_year3",
+    "description_if_known": {
+      "arc_sangchul_reckoning_seen&sangchul_reported": "포털에 상철의 사진이 떴다. ‘부동산 브로커 임씨, 투자자 다수 기망 혐의로 입건.’\n\n경찰은 피해자 가족의 신고를 받고 수사에 나섰다고 했다. {name}은 ‘피해자 가족’에서 손을 멈췄다. 신고할 때는 자기 이름을 댔는데, 기사에는 그렇게만 나왔다.\n\n조금 더 내리자 다른 피해자들의 사연이 이어졌다. 카페에서 신고하겠다는 말을 듣고 상철이 가만히 고개를 끄덕이던 모습이 떠올랐다."
+    },
     "title": "신문 기사",
     "background": "street",
     "portrait": "player_normal",
@@ -1613,6 +1616,9 @@
   },
   {
     "id": "arc_sangchul_year3_father_passed",
+    "description_if_known": {
+      "arc_sangchul_reckoning_seen&sangchul_reported": "포털에 상철의 사진이 떴다. ‘부동산 브로커 임씨, 투자자 다수 기망 혐의로 입건.’\n\n경찰은 피해자 가족의 신고를 받고 수사에 나섰다고 했다. {name}은 ‘피해자 가족’에서 손을 멈췄다. 신고할 때는 자기 이름을 댔는데, 기사에는 그렇게만 나왔다.\n\n조금 더 내리자 다른 피해자들의 사연이 이어졌다. 카페에서 신고하겠다는 말을 듣고 상철이 가만히 고개를 끄덕이던 모습이 떠올랐다."
+    },
     "title": "신문 기사",
     "background": "street",
     "portrait": "player_normal",

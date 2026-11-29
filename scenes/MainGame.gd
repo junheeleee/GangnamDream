@@ -7472,7 +7472,7 @@ func _deferred_foreground_event_id(
 				and (GameState.turn < 209 \
 					or not GameState.chapter5_causal_entry_snapshot().is_empty()):
 			continue
-		if not EventManager.deferred_event_is_eligible(event_id):
+		if not EventManager.reserved_foreground_event_is_eligible(entry):
 			# Display and montage guards are observational. Only the actual
 			# foreground router may discard a stale reservation.
 			if resolve_reservation:
@@ -7484,6 +7484,12 @@ func _deferred_foreground_event_id(
 		var claim := GameState.claim_deferred_event(
 			event_id, trigger_turn)
 		if not claim.is_empty():
+			if event_id == EventManager.SANGCHUL_CONSULTANT_CALLBACK:
+				# Even if the result log later rolls off, a quiet-week recall must
+				# not pay the same offer again. Other recalls and last_turn stay put.
+				var rhythm := RHYTHM_RECALL._state(GameState.flags)
+				rhythm["used"].append(event_id)
+				GameState.flags[RHYTHM_RECALL.STATE_FLAG] = rhythm
 			return event_id
 	return ""
 

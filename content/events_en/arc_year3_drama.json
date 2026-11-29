@@ -1,6 +1,9 @@
 [
   {
     "id": "arc_sangchul_year3",
+    "description_if_known": {
+      "arc_sangchul_reckoning_seen&sangchul_reported": "Sangchul’s picture came up in the news. “Property broker Im under investigation over alleged fraud against investors.”\n\nPolice had begun investigating after a report from a victim’s family member. {name} stopped scrolling at “family member.” He’d given the police his name. The article didn’t use it.\n\nFurther down were accounts from other victims. He thought of the café. “I’m going to report you,” he’d said, and Sangchul had nodded."
+    },
     "title": "News Article",
     "description": "Saw the name in a portal news headline.\n\n\"Real estate broker Im under investigation over suspected fraud against multiple investors\"\n\nThere was a photo. Definitely Im Sangchul.\n\nBeneath the article, other victims' stories ran on and on. Father's case wasn't the only one.\n\nClosed the article and looked up. Learned a lot from that man. That man destroyed his father. Both things are true at once.",
     "choices": [
@@ -634,6 +637,9 @@
   },
   {
     "id": "arc_sangchul_year3_father_passed",
+    "description_if_known": {
+      "arc_sangchul_reckoning_seen&sangchul_reported": "Sangchul’s picture came up in the news. “Property broker Im under investigation over alleged fraud against investors.”\n\nPolice had begun investigating after a report from a victim’s family member. {name} stopped scrolling at “family member.” He’d given the police his name. The article didn’t use it.\n\nFurther down were accounts from other victims. He thought of the café. “I’m going to report you,” he’d said, and Sangchul had nodded."
+    },
     "title": "News Article",
     "description": "Saw the name in a portal news headline.\n\n\"Real estate broker Im under investigation over suspected fraud against multiple investors\"\n\nThere was a photo. Definitely Im Sangchul.\n\nBeneath the article, other victims' stories ran on and on. Father's case wasn't the only one.\n\nClosed the article and looked up. Learned a lot from that man. That man destroyed his father. Both things are true at once.",
     "choices": [

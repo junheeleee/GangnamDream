@@ -2,11 +2,11 @@
 
 #### [~] ORDER-833 · C2/C3 · 1년 차 원고·전 구간 확인 조정
 
-2026-11-14 사용자 통합 지시. 이전 1·2년 차 평가 지시를 대체한다. 830과 충돌하는 텍스트·연속성은 이 오더, 그림·소리·연출은 830이 소유한다. 사람 체험판 테스트, 상점 A안, 기존 RC·저장과 Steam 권한은 그대로다. 과거 큐의 초기 전략은 [보존본](../queue_archive/CODEX_QUEUE_2026-09.md#2026-07-07-초기-앵커-안내).
+2026-11-14 통합 지시(기존 1·2년 차 평가 대체). 글·연속성은 833, 그림·소리·연출은 830. 체험판 사람 테스트·상점 A안·기존 RC·저장·Steam 권한 불변. [초기 큐](../queue_archive/CODEX_QUEUE_2026-09.md#2026-07-07-초기-앵커-안내).
 
 3~5년 차 추가 인계: [830 완료 뒤 실행](../queue_backlog/ORDER-833-Y3-Y5-HANDOFF.md).
 
-[x] [W190 CI](../queue_archive/ORDER-833-W190-CI.md) · [W112](../queue_archive/ORDER-833-W112.md) · [W133](../queue_archive/ORDER-833-W133.md)
+[x] [W190 CI](../queue_archive/ORDER-833-W190-CI.md) · [W112](../queue_archive/ORDER-833-W112.md) · [W133](../queue_archive/ORDER-833-W133.md) · [W134·143](../queue_archive/ORDER-833-SANGCHUL-NEWS.md)
 
 ### [x] 2026-11-22 W188 P0 1단위 — 사망 통보·회수·W190 유품
 

@@ -35,7 +35,10 @@
         "text": "竟然覺得惋惜，真奇怪",
         "result_text": "如果沒有那個人，或許就沒有今天的{name}。可是，父親也是因為那個人才垮掉。\n\n兩件事，同時都是事實。"
       }
-    ]
+    ],
+    "description_if_known": {
+      "arc_sangchul_reckoning_seen&sangchul_reported": "入口網站的新聞登出了 Sangchul 的照片。「一名姓 Im 的不動產掮客涉嫌詐騙多名投資人，警方立案調查。」\n\n報導說，警方接獲被害人家屬報案後展開調查。{name}讀到「被害人家屬」，手指停了下來。報案時明明報了自己的名字，新聞裡卻只寫了這幾個字。\n\n再往下滑，接著是其他被害人的遭遇。他想起在咖啡館裡，自己說要報警時，Sangchul 只是靜靜地點了點頭。"
+    }
   },
   {
     "id": "arc_sangchul_year3_father_passed",
@@ -54,7 +57,10 @@
         "text": "竟然覺得惋惜，真奇怪",
         "result_text": "如果沒有那個人，或許就沒有今天的{name}。可是，父親也是因為那個人才垮掉。\n\n兩件事，同時都是事實。"
       }
-    ]
+    ],
+    "description_if_known": {
+      "arc_sangchul_reckoning_seen&sangchul_reported": "入口網站的新聞登出了 Sangchul 的照片。「一名姓 Im 的不動產掮客涉嫌詐騙多名投資人，警方立案調查。」\n\n報導說，警方接獲被害人家屬報案後展開調查。{name}讀到「被害人家屬」，手指停了下來。報案時明明報了自己的名字，新聞裡卻只寫了這幾個字。\n\n再往下滑，接著是其他被害人的遭遇。他想起在咖啡館裡，自己說要報警時，Sangchul 只是靜靜地點了點頭。"
+    }
   },
   {
     "id": "arc_y3_cost_of_knowing",
