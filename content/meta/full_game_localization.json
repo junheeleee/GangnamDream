@@ -52589,6 +52589,159 @@
           }
         }
       }
+    },
+    {
+      "order": "ORDER-833-W195-W200-CONTRACT-COPIES-20261129",
+      "group": "events",
+      "kind": "source_bound_correction",
+      "roots": [
+        "arc_y5_contract_cover_investment",
+        "arc_y5_protection_boundary_daeun"
+      ],
+      "source_leaves": 2,
+      "source_review": "Identify the received property purchase agreement and the revised copy; a proposed joint party is not a signature.",
+      "machine_validation": "PASS",
+      "rendered_review": "OPEN",
+      "native_review": "OPEN",
+      "target_leaves_by_locale": {
+        "ja": 2,
+        "zh-CN": 2,
+        "zh-TW": 2
+      },
+      "new_coverage_by_locale": {
+        "ja": 0,
+        "zh-CN": 0,
+        "zh-TW": 0
+      },
+      "official_receipt_headers_by_locale": {
+        "ja": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "ja",
+          "source_revision": "d81e4e8ee5f18c7f7f918fc8edf157d5e8fe104f",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "a103bb756ebe49a1e35956b4d71b26ddd2a9a02bec91e23d9fe11f347d49f5fc",
+          "selection_sha256": "7a39c07165ee9191d8aea5bd5240838afcbcc291b9977b540185992948d93c1e",
+          "count": 2,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "a813c6a809720804ba62cfd248c9ba256420a6fd42f6798c91f3dcf7f11edfc4"
+        },
+        "zh-CN": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "zh-CN",
+          "source_revision": "d81e4e8ee5f18c7f7f918fc8edf157d5e8fe104f",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "a103bb756ebe49a1e35956b4d71b26ddd2a9a02bec91e23d9fe11f347d49f5fc",
+          "selection_sha256": "ec3802a8698ac2e458b83298efa054a1b585b43994441ee1040049452c52dd19",
+          "count": 2,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "60e9789abb5ef8c42713bd25ca2548e64364115e8b373b2bf02ab8fc41abee25"
+        },
+        "zh-TW": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "zh-TW",
+          "source_revision": "d81e4e8ee5f18c7f7f918fc8edf157d5e8fe104f",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "a103bb756ebe49a1e35956b4d71b26ddd2a9a02bec91e23d9fe11f347d49f5fc",
+          "selection_sha256": "7a9a42858a961b4eeec443242ff940fe6426437fde51436a2cc11dcbd087fe62",
+          "count": 2,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "731270e66883479cf78a6709c50a6b95c2c8d7fa40ccd7012b9dcc5a0cc2fa27"
+        }
+      },
+      "receipt_sha256_by_locale": {
+        "ja": "ab20aff69c923c3fba74c83462aaa06150a6f970a6aeacb818bf77cb660e2c16",
+        "zh-CN": "799325475616ec536207a1c9455e76e41ac43b1f60a79932e16304e97c1858fb",
+        "zh-TW": "e57fc5741a998a1ffec5245e1fc21c3ddd611431187f042ca0694cd5843d75ae"
+      },
+      "response_file_sha256_by_locale": {
+        "ja": "c0534dfa45ece6c62d5b966b448d60bfe20b07cb61c15cc9ffa308c38c96b038",
+        "zh-CN": "35e8724e067502d3553b28c6a30152b90ed166fadae918e525c7c445c716802d",
+        "zh-TW": "39515b8dac53d1ae88b309191c5295fd6a7c73559aaa2aef53630dd403e00a0a"
+      },
+      "previous_target_sha256_by_locale": {
+        "ja": {
+          "events:arc_y5_contract_cover_investment:/description": "8385530ed3ff347d343fc4ab4fa5accb52a045d52874e9876726824e38719c3b",
+          "events:arc_y5_protection_boundary_daeun:/description": "50d58877d84600dd0104576304d40106424bce1cd450f9c0fc7b503cde6c2d4b"
+        },
+        "zh-CN": {
+          "events:arc_y5_contract_cover_investment:/description": "b908d9809552afd6cff982bfbecb1a0793037ee9c35ece8e7081767e323e9e37",
+          "events:arc_y5_protection_boundary_daeun:/description": "eb9bd9c39c761af33f460d31d62fc324b35530447342889f8f2aadcd44d35b70"
+        },
+        "zh-TW": {
+          "events:arc_y5_contract_cover_investment:/description": "f389c95c5f4b429c7f416fabe7e119544f13e8ac7971f855c48af0b500f98c1a",
+          "events:arc_y5_protection_boundary_daeun:/description": "e0e7e55e2aecfff1a24f7e11d70e44cc06a3bbe0732970aa05d65e697282082f"
+        }
+      },
+      "superseded_acceptance_by_locale": {
+        "ja": {
+          "events:arc_y5_contract_cover_investment:/description": {
+            "source_sha256": "a070d391e57151918c0a670368ab40be709b54c3bb7f2f4a77e46f2e49a2c347",
+            "target_sha256": "8385530ed3ff347d343fc4ab4fa5accb52a045d52874e9876726824e38719c3b"
+          },
+          "events:arc_y5_protection_boundary_daeun:/description": {
+            "source_sha256": "7664d8b204448be343bf20bda68c16d1886d11341162490cc3984a8a2dc9576b",
+            "target_sha256": "50d58877d84600dd0104576304d40106424bce1cd450f9c0fc7b503cde6c2d4b"
+          }
+        },
+        "zh-CN": {
+          "events:arc_y5_contract_cover_investment:/description": {
+            "source_sha256": "a070d391e57151918c0a670368ab40be709b54c3bb7f2f4a77e46f2e49a2c347",
+            "target_sha256": "b908d9809552afd6cff982bfbecb1a0793037ee9c35ece8e7081767e323e9e37"
+          },
+          "events:arc_y5_protection_boundary_daeun:/description": {
+            "source_sha256": "7664d8b204448be343bf20bda68c16d1886d11341162490cc3984a8a2dc9576b",
+            "target_sha256": "eb9bd9c39c761af33f460d31d62fc324b35530447342889f8f2aadcd44d35b70"
+          }
+        },
+        "zh-TW": {
+          "events:arc_y5_contract_cover_investment:/description": {
+            "source_sha256": "a070d391e57151918c0a670368ab40be709b54c3bb7f2f4a77e46f2e49a2c347",
+            "target_sha256": "f389c95c5f4b429c7f416fabe7e119544f13e8ac7971f855c48af0b500f98c1a"
+          },
+          "events:arc_y5_protection_boundary_daeun:/description": {
+            "source_sha256": "7664d8b204448be343bf20bda68c16d1886d11341162490cc3984a8a2dc9576b",
+            "target_sha256": "e0e7e55e2aecfff1a24f7e11d70e44cc06a3bbe0732970aa05d65e697282082f"
+          }
+        }
+      },
+      "acceptance_by_locale": {
+        "ja": {
+          "events:arc_y5_contract_cover_investment:/description": {
+            "source_sha256": "23f71eb010590e3b562c2fb8cf5ebd91af1ec70e0da5db401392ac9afe64c669",
+            "target_sha256": "f174bc0676fc6052eb031f685e2b3c57b499042f4fea38f31d06b3cf579d17ad"
+          },
+          "events:arc_y5_protection_boundary_daeun:/description": {
+            "source_sha256": "0421a8780cfeb68170cd823dc63402cf23e19083f835c4e67d71dde4721cadee",
+            "target_sha256": "18d8ce7d26abc044a8bd486831e04555edbbb7fb38ed6bbde1d708ba3803cd8a"
+          }
+        },
+        "zh-CN": {
+          "events:arc_y5_contract_cover_investment:/description": {
+            "source_sha256": "23f71eb010590e3b562c2fb8cf5ebd91af1ec70e0da5db401392ac9afe64c669",
+            "target_sha256": "76b1e06200aa71fa106b5105dacfd999fa5bd0a91bc55455589b78b0f7b491fc"
+          },
+          "events:arc_y5_protection_boundary_daeun:/description": {
+            "source_sha256": "0421a8780cfeb68170cd823dc63402cf23e19083f835c4e67d71dde4721cadee",
+            "target_sha256": "6a9c78f7fc7d6fe3bcf0549f3292367ae0a4f15ab41efe10a29b8141ae035529"
+          }
+        },
+        "zh-TW": {
+          "events:arc_y5_contract_cover_investment:/description": {
+            "source_sha256": "23f71eb010590e3b562c2fb8cf5ebd91af1ec70e0da5db401392ac9afe64c669",
+            "target_sha256": "a769c441b6f9a2320aa05e2906757b7ea3c0b936296dd279a1da44308f5afcfb"
+          },
+          "events:arc_y5_protection_boundary_daeun:/description": {
+            "source_sha256": "0421a8780cfeb68170cd823dc63402cf23e19083f835c4e67d71dde4721cadee",
+            "target_sha256": "33bdb1c1f34cd9c06b34ab9924a60495a7873d745f164a13c8e9e541e09b744f"
+          }
+        }
+      }
     }
   ],
   "accepted": {
@@ -61870,8 +62023,8 @@
         "target_sha256": "f509acc69136d6bc9ddf4aa13924fed4a81d4573135f3bd04bbee34f6e35d99b"
       },
       "events:arc_y5_contract_cover_investment:/description": {
-        "source_sha256": "a070d391e57151918c0a670368ab40be709b54c3bb7f2f4a77e46f2e49a2c347",
-        "target_sha256": "8385530ed3ff347d343fc4ab4fa5accb52a045d52874e9876726824e38719c3b"
+        "source_sha256": "23f71eb010590e3b562c2fb8cf5ebd91af1ec70e0da5db401392ac9afe64c669",
+        "target_sha256": "f174bc0676fc6052eb031f685e2b3c57b499042f4fea38f31d06b3cf579d17ad"
       },
       "events:arc_y5_contract_cover_investment:/title": {
         "source_sha256": "70bda6fdfb91c87123a68332f1d30a984fe0d90678c9a39704af61ac25ffb901",
@@ -62346,8 +62499,8 @@
         "target_sha256": "23024c9b217b7d44e4d077d3dcfea891451bb794c2dc78d7b03fc57d7291d7f6"
       },
       "events:arc_y5_protection_boundary_daeun:/description": {
-        "source_sha256": "7664d8b204448be343bf20bda68c16d1886d11341162490cc3984a8a2dc9576b",
-        "target_sha256": "50d58877d84600dd0104576304d40106424bce1cd450f9c0fc7b503cde6c2d4b"
+        "source_sha256": "0421a8780cfeb68170cd823dc63402cf23e19083f835c4e67d71dde4721cadee",
+        "target_sha256": "18d8ce7d26abc044a8bd486831e04555edbbb7fb38ed6bbde1d708ba3803cd8a"
       },
       "events:arc_y5_protection_boundary_daeun:/title": {
         "source_sha256": "c4aa088ea100485d866f4e4549dfcffc827875214646c74caad1daba0fded2df",
@@ -115132,8 +115285,8 @@
         "target_sha256": "190cd3c6750798499cfb9c6b2ef02f72f1aac101ccbdef43e1df067882a0684b"
       },
       "events:arc_y5_contract_cover_investment:/description": {
-        "source_sha256": "a070d391e57151918c0a670368ab40be709b54c3bb7f2f4a77e46f2e49a2c347",
-        "target_sha256": "b908d9809552afd6cff982bfbecb1a0793037ee9c35ece8e7081767e323e9e37"
+        "source_sha256": "23f71eb010590e3b562c2fb8cf5ebd91af1ec70e0da5db401392ac9afe64c669",
+        "target_sha256": "76b1e06200aa71fa106b5105dacfd999fa5bd0a91bc55455589b78b0f7b491fc"
       },
       "events:arc_y5_contract_cover_investment:/title": {
         "source_sha256": "70bda6fdfb91c87123a68332f1d30a984fe0d90678c9a39704af61ac25ffb901",
@@ -115608,8 +115761,8 @@
         "target_sha256": "ee15300f8d1d56422c7295fd511730c75856054213497b74c0a398897b37e80d"
       },
       "events:arc_y5_protection_boundary_daeun:/description": {
-        "source_sha256": "7664d8b204448be343bf20bda68c16d1886d11341162490cc3984a8a2dc9576b",
-        "target_sha256": "eb9bd9c39c761af33f460d31d62fc324b35530447342889f8f2aadcd44d35b70"
+        "source_sha256": "0421a8780cfeb68170cd823dc63402cf23e19083f835c4e67d71dde4721cadee",
+        "target_sha256": "6a9c78f7fc7d6fe3bcf0549f3292367ae0a4f15ab41efe10a29b8141ae035529"
       },
       "events:arc_y5_protection_boundary_daeun:/title": {
         "source_sha256": "c4aa088ea100485d866f4e4549dfcffc827875214646c74caad1daba0fded2df",
@@ -175178,8 +175331,8 @@
         "target_sha256": "dd67abd7c135b57c0ae028a4b28740c656081b0ca792bec4c9bbbea46a299f97"
       },
       "events:arc_y5_contract_cover_investment:/description": {
-        "source_sha256": "a070d391e57151918c0a670368ab40be709b54c3bb7f2f4a77e46f2e49a2c347",
-        "target_sha256": "f389c95c5f4b429c7f416fabe7e119544f13e8ac7971f855c48af0b500f98c1a"
+        "source_sha256": "23f71eb010590e3b562c2fb8cf5ebd91af1ec70e0da5db401392ac9afe64c669",
+        "target_sha256": "a769c441b6f9a2320aa05e2906757b7ea3c0b936296dd279a1da44308f5afcfb"
       },
       "events:arc_y5_contract_cover_investment:/title": {
         "source_sha256": "70bda6fdfb91c87123a68332f1d30a984fe0d90678c9a39704af61ac25ffb901",
@@ -175654,8 +175807,8 @@
         "target_sha256": "105a37b575f570016ea12c66a22ee11b37f2b49f082685d492a31033f18f4961"
       },
       "events:arc_y5_protection_boundary_daeun:/description": {
-        "source_sha256": "7664d8b204448be343bf20bda68c16d1886d11341162490cc3984a8a2dc9576b",
-        "target_sha256": "e0e7e55e2aecfff1a24f7e11d70e44cc06a3bbe0732970aa05d65e697282082f"
+        "source_sha256": "0421a8780cfeb68170cd823dc63402cf23e19083f835c4e67d71dde4721cadee",
+        "target_sha256": "33bdb1c1f34cd9c06b34ab9924a60495a7873d745f164a13c8e9e541e09b744f"
       },
       "events:arc_y5_protection_boundary_daeun:/title": {
         "source_sha256": "c4aa088ea100485d866f4e4549dfcffc827875214646c74caad1daba0fded2df",
@@ -225947,7 +226100,7 @@
       }
     }
   },
-  "accepted_sha256": "fea6340f91bc8eb15afa38a5d87a6632f91051c54a34a3d5b80e4091b79b7a30",
+  "accepted_sha256": "dc498b670a12d5db85c936fa1bdadaed65e57d3d99be49470c4947bd9ddbc361",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {
