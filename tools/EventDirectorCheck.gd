@@ -107,6 +107,7 @@ func _ready() -> void:
 	_check_once_and_repeat_policy()
 	_check_authored_bypass()
 	_check_delayed_payoff_wiring()
+	_check_consultant_delivery()
 	_check_seed_harvest_chains()
 	_check_demo_pacing()
 	_check_full_run_pacing()
@@ -119,6 +120,78 @@ func _ready() -> void:
 	for failure in _failures:
 		push_error("EVENT_DIRECTOR_CHECK_FAIL: %s" % failure)
 	get_tree().quit(1)
+
+func _check_consultant_delivery() -> void:
+	var before := _failures.size()
+	var game: Node = load("res://scenes/MainGame.gd").new()
+	var target := EventManager.SANGCHUL_CONSULTANT_CALLBACK
+	var source: Dictionary = DataRegistry.find_event("arc_y3_cost_of_knowing")
+	for due in [143, 144]:
+		GameState.start_new_game()
+		GameState.turn = due - 10
+		_expect(GameState.apply_choice(source, source["choices"][0]), "W133 offer actually signed")
+		GameState.flags["rhythm_recall_state"] = {"used": ["prior_recall"], "last_turn": 110}
+		GameState.turn = due - 1
+		_expect(game.call("_deferred_foreground_event_id", true) == ""
+			and GameState.has_deferred_event(target), "early routing ate consultant reservation")
+		GameState.turn = due
+		var snapshot: Dictionary = GameState.serialize().duplicate(true)
+		_expect(not EventManager.deferred_event_is_eligible(target)
+			and not EventManager.trigger_deferred_event_by_id(target),
+			"unreserved W%d consultant ignored normal W145 minimum" % due)
+		_expect(game.call("_deferred_foreground_event_id", false) == target
+			and GameState.serialize() == snapshot, "W%d consultant inspection mutated state" % due)
+		_expect(game.call("_deferred_foreground_event_id", true) == target
+			and game.call("_deferred_foreground_event_id", true) == ""
+			and not GameState.has_deferred_event(target), "W%d consultant delivery not exactly once" % due)
+		_expect(GameState.flags["rhythm_recall_state"] == {
+			"used": ["prior_recall", target], "last_turn": 110}, "claim changed another recall")
+		GameState.event_log.clear()
+		GameState.turn = 145
+		GameState.deferred_events = [{"event_id": target, "trigger_turn": due}]
+		_expect(not EventManager.deferred_event_is_eligible(target)
+			and game.call("_deferred_foreground_event_id", true) == "",
+			"trimmed log reopened the W145 consultant recall")
+	GameState.start_new_game()
+	GameState.turn = 144
+	var pending := {"event_id": target, "trigger_turn": 143}
+	GameState.deferred_events = [pending]
+	_expect(game.call("_deferred_foreground_event_id", false) == "", "unearned early consultant")
+	GameState.flags["used_sangchul_network_after"] = true
+	GameState.event_log = [{"event_id": source["id"], "turn": 133}]
+	_expect(game.call("_deferred_foreground_event_id", false) == target,
+		"old unindexed earned reservation lost when due week passed")
+	for receipt in [{"event_id": source["id"], "turn": 133, "choice_index": 1},
+			{"event_id": source["id"], "turn": 134, "choice_index": 0},
+			{"event_id": target, "turn": 143, "choice_index": 0}]:
+		GameState.event_log = [receipt]
+		_expect(game.call("_deferred_foreground_event_id", false) == "",
+			"conflicting source or consumed callback reopened")
+	GameState.event_log = []
+	GameState.flags["sangchul_network_finally_cut"] = true
+	_expect(game.call("_deferred_foreground_event_id", false) == "", "final refusal reopened")
+	GameState.flags.erase("sangchul_network_finally_cut")
+	for wrong_due in [142, 143.5, "143"]:
+		GameState.deferred_events = [{"event_id": target, "trigger_turn": wrong_due}]
+		_expect(game.call("_deferred_foreground_event_id", false) == "",
+			"noncanonical early week bypassed the consultant minimum: %s" % str(wrong_due))
+	for control in [
+			["callback_cut_sangchul_network_echo", "cut_sangchul_network", true],
+			["callback_minseo_card_echo", "got_minseo_card", false]]:
+		var other: String = control[0]
+		GameState.flags[control[1]] = true
+		GameState.deferred_events = [{"event_id": other, "trigger_turn": 143}]
+		_expect(EventManager.deferred_event_is_eligible(other) == control[2]
+			and game.call("_deferred_foreground_event_id", false) == (other if control[2] else "")
+			and GameState.has_deferred_event(other), "%s changed normal eligibility" % other)
+	GameState.deferred_events = []
+	_expect(not EventManager.reserved_foreground_event_is_eligible(pending),
+		"unauthored reservation bypassed the minimum")
+	GameState.turn = 145
+	_expect(EventManager.deferred_event_is_eligible(target), "unconsumed W145 recall lost")
+	game.free()
+	if _failures.size() == before:
+		print("W143_CONSULTANT_RESERVATION_OK due=143,144 fallback=145 claim=once")
 
 func _check_father_life_contracts() -> void:
 	var required_tagged_living_only_ids := [

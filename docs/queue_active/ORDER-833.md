@@ -2,13 +2,11 @@
 
 #### [~] ORDER-833 · C2/C3 · 1년 차 원고·전 구간 확인 조정
 
-2026-11-14 사용자 통합 지시. 이전 1·2년 차 평가 지시를 대체한다. 830과 충돌하는 텍스트·연속성은 이 오더, 그림·소리·연출은 830이 소유한다. 사람 체험판 테스트, 상점 A안, 기존 RC·저장과 Steam 권한은 그대로다. 과거 큐의 초기 전략은 [보존본](../queue_archive/CODEX_QUEUE_2026-09.md#2026-07-07-초기-앵커-안내).
+2026-11-14 통합 지시(기존 1·2년 차 평가 대체). 글·연속성은 833, 그림·소리·연출은 830. 체험판 사람 테스트·상점 A안·기존 RC·저장·Steam 권한 불변. [초기 큐](../queue_archive/CODEX_QUEUE_2026-09.md#2026-07-07-초기-앵커-안내).
 
-3~5년 차 추가 인계: [830 완료 뒤 실행](../queue_backlog/ORDER-833-Y3-Y5-HANDOFF.md).
+[3~5년 차 인계](../queue_backlog/ORDER-833-Y3-Y5-HANDOFF.md).
 
-[x] [W190 CI 후속](../queue_archive/ORDER-833-W190-CI.md): manifest·갤러리 수리, main CI 통과.
-
-[x] [W112](../queue_archive/ORDER-833-W112.md).
+[x] [W190 CI](../queue_archive/ORDER-833-W190-CI.md) · [W112](../queue_archive/ORDER-833-W112.md) · [W117·118](../queue_archive/ORDER-833-W117-118.md) · [W125](../queue_archive/ORDER-833-W125.md) · [W133](../queue_archive/ORDER-833-W133.md) · [W134·143](../queue_archive/ORDER-833-SANGCHUL-NEWS.md)
 
 ### [x] 2026-11-22 W188 P0 1단위 — 사망 통보·회수·W190 유품
 
@@ -26,7 +24,7 @@
 root 결정 한 번→middle index2. 5언어·새2/옛4·구저장14·배경30경로/45복원·
 전체Manual/Gallery20 검증, 기존 효과·500만원·결과/edge 보존. 전역JA·P0전체 미완.
 
-11-29 재개 당시 WIP 파일0. 현행 실물에서 다시 구현했으며 세 활동 검수본은 로컬·미반영이다.
+[x] [W146](../queue_archive/ORDER-833-W146.md). [x] [W150a](../queue_archive/ORDER-833-W150A.md).
 
 [~] 착수 — 이 사양·큐, 1년 차 읽기 전용 목록과 D 실측(기존 31.x 및 보관 비교 저장/실제 기록). 변경에 들어갈 사건·키·경로·검사를 묶음별로 먼저 고정한다. 해마다 별도 해 단위 확정·검수·일지·인계. 2–5년 차는 작은 후속 오더로 이어 붙인다. 본 오더에 미확인 어순을 연차 전체 GO로 기입하지 않는다.
 

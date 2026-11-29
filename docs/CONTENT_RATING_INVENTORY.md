@@ -132,11 +132,11 @@ PCK의 디렉터리·전 payload MD5·JSON·raster/audio import target과 ZIP의
 | 축 | 후보 사건/파일 | ID SHA-256 | KO/EN 본문 SHA-256 | 최고 사실 강도 |
 |---|---:|---|---|---|
 | 사행성·도박 | 146 / 43 | `58b2cc7b48b7086c3238768688c1394eeadf394d1b2864d98ca03b4586f12434` | `2d0aa2f6f17dcfdcbef19225299d9a27159ae31cc662ada17e88ca0fa5b9e1bd` | strong, moderate |
-| 선정성·성적 내용 | 125 / 26 | `6620181787758c130fa15cd2ca04d300880407944cbdba3f8018e8a082fe604a` | `51349dac99938e8df21414b7b79ba3f56c992751ab9680961824f73af727ba6b` | moderate, mild |
+| 선정성·성적 내용 | 125 / 26 | `6620181787758c130fa15cd2ca04d300880407944cbdba3f8018e8a082fe604a` | `2adf49e5d8925b069acc17a634097766580a23b6eb68bee6adc1de9dd7ed51ac` | moderate, mild |
 | 폭력성 | 16 / 13 | `fd37228bc8f4bfdc6c0eccc9b3a3d8aa084f52c3d2373d9a45b24eddbeab0c91` | `f9815cb043c331efa9f519f8a3753b65e967731369cae7faddc09972292139b5` | mild |
-| 공포 | 138 / 49 | `9ffff543ebda31858fbe6d6670b5b5af86b5903903449f54e80d2325ef68f50f` | `4c47d3c7f1f774411da6182f14dbe4e311b12579a5fdd9784088c8f31c473ae1` | moderate |
-| 언어 | 2 / 2 | `09cf036c8dac9dcefd776b9cf27b96efa7ed0ee396e74264bea545b480c8eca1` | `9483360716d35eb3f28c7d93baf091c6c8f2cd377d37a9e3a4b75252a5cfb64f` | mild |
-| 범죄 | 74 / 41 | `078def701a69641b48f1ca1f8a05f05c34a0da6f5ec675ac948650d15b28be1a` | `43d93b52cb6cebc3d086fb4c676e8453fc5de8f74bff4470af328c7903447a5c` | moderate, strong |
+| 공포 | 138 / 49 | `9ffff543ebda31858fbe6d6670b5b5af86b5903903449f54e80d2325ef68f50f` | `9edf13d1a05f933445e59eaa7eb86fffbdc449f6da3f143ebd79cbe9be74b4ec` | moderate |
+| 언어 | 2 / 2 | `09cf036c8dac9dcefd776b9cf27b96efa7ed0ee396e74264bea545b480c8eca1` | `be50b2ba03122749cc57367baca4b92984e9be6aea535ab91fa9a39279bbe5ae` | mild |
+| 범죄 | 75 / 41 | `f7fd38c59a595c6afab487115e58bf08a286f47d8773ea554c8ce8d64880095e` | `15afee05ab91965d7323189554e902959dca8f2603b088d83dbee7855af80737` | moderate, strong |
 | 음주·흡연·약물 | 82 / 39 | `013ad6f381cb8de1d7ef367449a7a5561669899a5fdefe17621928669318765b` | `4ecf37a24d7acf1c943c2104b3c50972c7bbd7dc62362bddb1cb6ff82d206302` | moderate, mild |
 | 생성형 AI | 기술 축 | — | — | disclosure_required, none |
 | 온라인 기능 | 기술 축 | — | — | none, external_link_only |

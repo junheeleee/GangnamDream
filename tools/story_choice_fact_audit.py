@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Closed two-scene choice facts, shared by the Python schema and simulations.
+"""Source-owned choice facts, shared by the Python schema and simulations.
 
 Godot remains the runtime authority. This module has no import-time disk reads
 or project imports; its oracle and schema are also exercised by a real fixture.
@@ -22,6 +22,10 @@ STORY_FACT_SLOTS = {
         "jaehyuk_reported", "jaehyuk_used", "jaehyuk_victim", "jaehyuk_unknown",
     ),
     "arc_daeun_later_echo": ("daeun_together", ""),
+    "arc_y3_cost_of_knowing": (
+        "sangchul_referral_open", "sangchul_referral_open", "sangchul_referral_open",
+        "sangchul_referral_closed", "sangchul_referral_closed",
+    ),
 }
 JAEHYUK_FLAGS = (
     "jaehyuk_reported", "took_high_road", "jaehyuk_exploited",
@@ -32,6 +36,12 @@ DAEUN_SEPARATION_FLAGS = (
     "daeun_let_drift", "daeun_asked_finally", "daeun_romance_blocked",
     "daeun_divorced", "arc_daeun_year3_apart_seen", "arc_daeun_ghost_seen",
     "arc_daeun_year5_apart_seen",
+)
+SANGCHUL_REFERRAL_CLOSURE_FLAGS = (
+    "sangchul_reported", "sangchul_cut_ties", "sangchul_quietly_distanced",
+)
+SANGCHUL_REFERRAL_PROSE_KEYS = (
+    "arc_sangchul_reckoning_seen&sangchul_reported", "sangchul_quietly_distanced", "sangchul_cut_ties",
 )
 MARKER = "requires_story_fact"
 
@@ -76,6 +86,11 @@ def story_fact_available(flags: dict[str, Any], event: Any, choice: Any) -> bool
     marker = choice.get(MARKER, "")
     if not marker:
         return True
+    if marker in ("sangchul_referral_open", "sangchul_referral_closed"):
+        closure = [flags.get(flag, False) for flag in SANGCHUL_REFERRAL_CLOSURE_FLAGS]
+        if any(type(value) is not bool for value in closure):
+            return False
+        return any(closure) == (marker == "sangchul_referral_closed")
     relevant = ("daeun_romance_started", *DAEUN_SEPARATION_FLAGS) \
         if marker == "daeun_together" else JAEHYUK_FLAGS
     if any(type(flags.get(flag, False)) is not bool for flag in relevant):
@@ -100,7 +115,7 @@ def legacy_aftermath_override(base: dict, choices: Any) -> bool:
 
 
 def representative_story_fact_index(flags: dict, event: dict, requested: int) -> int:
-    """Arc traces choose a legal representative only for these two scenes."""
+    """Arc traces choose a legal representative only for source-owned slots."""
     if event.get("id") not in STORY_FACT_SLOTS:
         return requested
     available = [index for index, choice in enumerate(event.get("choices", []))
@@ -116,6 +131,7 @@ def _gd_array(source: str, name: str) -> tuple[str, ...]:
 def audit(root: Path = ROOT) -> list[str]:
     errors = []
     owned = {}
+    owned_files = {}
     for path in sorted((root / "content/events").glob("*.json")):
         rows = json.loads(path.read_text(encoding="utf-8"))
         for event in rows if isinstance(rows, list) else []:
@@ -127,6 +143,7 @@ def audit(root: Path = ROOT) -> list[str]:
                 if event["id"] in owned:
                     errors.append(f"duplicate owned event: {event['id']}")
                 owned[event["id"]] = event
+                owned_files[event["id"]] = path.name
     if set(owned) != set(STORY_FACT_SLOTS):
         errors.append("missing owned story fact events")
     aftermath = owned.get("arc_jaehyuk_aftermath", {})
@@ -140,21 +157,60 @@ def audit(root: Path = ROOT) -> list[str]:
             "deferred_follow_up": "arc_jaehyuk_mirror", "deferred_delay": 1,
         }:
             errors.append("neutral choice must only record seen and schedule mirror at +1")
+    referral = owned.get("arc_y3_cost_of_knowing", {})
+    referral_prose = referral.get("description_if_known", {})
+    # The report writes two flags; StoryMode picks the first matching key in
+    # Korean insertion order (translated overlays only replace the values).
+    if tuple(referral_prose) != SANGCHUL_REFERRAL_PROSE_KEYS or any(
+            not isinstance(referral_prose.get(key), str) or not referral_prose[key].strip()
+            for key in SANGCHUL_REFERRAL_PROSE_KEYS):
+        errors.append("Sangchul referral prose missing or report hidden behind generic cut")
+    # Old saved results use these indices. The first three share a gate, not a
+    # transaction: their receipts, payouts and deferred edges cannot swap.
+    for index, (outcome, amount, callback, delay) in enumerate((
+        ("used_sangchul_network_after", 2_000_000, "callback_used_sangchul_after_echo", 10),
+        ("cut_sangchul_network", 0, None, None),
+        ("sangchul_network_final_use", 1_000_000, None, None),
+    )):
+        choices = referral.get("choices", [])
+        if len(choices) <= index:
+            continue  # The closed-layout check above reports a missing slot.
+        choice = choices[index]
+        if choice.get("flags") != ["arc_y3_cost_of_knowing_seen", outcome] \
+                or choice.get("effects", {}).get("money", 0) != amount \
+                or choice.get("deferred_follow_up") != callback or choice.get("deferred_delay") != delay:
+            errors.append(f"Sangchul original choice {index} changed transaction or callback")
+    for choice in referral.get("choices", [])[3:]:
+        if set(choice) != {"text", "result_text", MARKER, "flags"} \
+                or choice.get("flags") != ["arc_y3_cost_of_knowing_seen"]:
+            errors.append("closed Sangchul aftermath must only record the common seen flag")
     for language in ("en", "ja", "zh-CN", "zh-TW"):
-        path = root / f"content/events_{language}/arc_events.json"
-        translated = {row["id"]: row for row in json.loads(path.read_text(encoding="utf-8"))}
         for event_id, slots in STORY_FACT_SLOTS.items():
-            choices = translated.get(event_id, {}).get("choices", [])
+            path = root / f"content/events_{language}" / owned_files.get(event_id, "")
+            rows = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else []
+            translated = next((row for row in rows if row["id"] == event_id), {})
+            choices = translated.get("choices", [])
             if len(choices) != len(slots):
                 errors.append(f"{language}/{event_id}: translated choice count drift")
             if any(MARKER in choice for choice in choices):
                 errors.append(f"{language}/{event_id}: gameplay marker leaked into overlay")
+            if event_id == "arc_y3_cost_of_knowing":
+                variants = translated.get("description_if_known", {})
+                for key in SANGCHUL_REFERRAL_PROSE_KEYS:
+                    if not isinstance(variants.get(key), str) or not variants[key].strip():
+                        errors.append(f"{language}/{event_id}: missing referral prose for {key}")
+                for index, choice in enumerate(choices[3:], 3):
+                    for field in ("text", "result_text"):
+                        if not isinstance(choice.get(field), str) or not choice[field].strip():
+                            errors.append(f"{language}/{event_id}: missing choice {index} {field}")
     game = (root / "autoloads/GameState.gd").read_text(encoding="utf-8")
     registry = (root / "autoloads/DataRegistry.gd").read_text(encoding="utf-8")
     if _gd_array(game, "JAEHYUK_CHOICE_FACT_FLAGS") != JAEHYUK_FLAGS:
         errors.append("runtime Jaehyuk facts differ from Python contract")
     if _gd_array(game, "DAEUN_CHOICE_SEPARATION_FLAGS") != DAEUN_SEPARATION_FLAGS:
         errors.append("runtime Daeun separation facts differ from Python contract")
+    if _gd_array(game, "SANGCHUL_REFERRAL_CLOSURE_FLAGS") != SANGCHUL_REFERRAL_CLOSURE_FLAGS:
+        errors.append("runtime Sangchul referral closure facts differ from Python contract")
     slots_match = re.search(r"const STORY_FACT_SLOTS := (\{.*?\n\})", registry, re.S)
     try:
         gd_slots = json.loads(re.sub(r",\s*([\]}])", r"\1", slots_match[1])) \
@@ -203,6 +259,22 @@ def self_test() -> int:
         check(visible({flag: True}, daeun) == [1], f"unapproved Daeun positive {flag}")
     check(visible({"daeun_romance_started": True, "daeun_ended": True}, daeun) == [0, 1],
           "shared ended flag was treated as a breakup")
+    referral = events["arc_y3_cost_of_knowing"]
+    for mask in range(8):
+        flags = {flag: bool(mask & (1 << index))
+                 for index, flag in enumerate(SANGCHUL_REFERRAL_CLOSURE_FLAGS)}
+        expected = [3, 4] if mask else [0, 1, 2]
+        check(visible(flags, referral) == expected, f"Sangchul referral mask {mask}")
+        for index in range(5):
+            mapped = representative_story_fact_index(flags, referral, index)
+            check(mapped == (index if index in expected else expected[0]),
+                  f"Sangchul referral representative {mask}/{index}")
+    for flag in SANGCHUL_REFERRAL_CLOSURE_FLAGS:
+        for bad in (None, 0, 1, "true", [], {}):
+            check(visible({flag: bad}, referral) == [], f"malformed Sangchul {flag} {bad!r}")
+    for flag in ("sangchul_truth_buried", "sangchul_forgiven", "sangchul_leveraged",
+                 "cleared_father_debt_from_sangchul"):
+        check(visible({flag: True}, referral) == [0, 1, 2], f"false closure {flag}")
     for bad in (None, True, 3, "", "unknown", "jaehyuk_used"):
         mutated = copy.deepcopy(event)
         mutated["choices"][0][MARKER] = bad
@@ -226,7 +298,7 @@ def self_test() -> int:
     from mod_pack_validator import Report, validate_choice, validate_event_file
     with tempfile.TemporaryDirectory(prefix="gangnam-story-fact-") as temporary:
         path = Path(temporary) / "facts.json"
-        for base in (event, daeun):
+        for base in (event, daeun, referral):
             for length in range(1, 6):
                 source = {"id": base["id"], "override": True, "choices": [
                     {"text": str(index), "result_text": str(index)} for index in range(length)]}
@@ -269,6 +341,12 @@ def self_test() -> int:
         actual = [index for index, choice in enumerate(event["choices"])
                   if _choice_available(state, event, choice)]
         check(actual == visible({flag: True for flag in state.flags}), f"convergence mask {mask}")
+    for mask in range(8):
+        state.flags = {flag for index, flag in enumerate(SANGCHUL_REFERRAL_CLOSURE_FLAGS)
+                       if mask & (1 << index)}
+        actual = [index for index, choice in enumerate(referral["choices"])
+                  if _choice_available(state, referral, choice)]
+        check(actual == ([3, 4] if mask else [0, 1, 2]), f"convergence referral mask {mask}")
     risk = {"text": "risk", "opportunity": {"cost": 50}}
     fallback = {"text": "leave", "opportunity_unavailable_fallback": True}
     opportunity_event = {"id": "unrelated", "choices": [risk, fallback]}
@@ -305,6 +383,23 @@ def self_test() -> int:
           == [("arc_jaehyuk_mirror", 1)], "arc neutral mirror")
     namespace["apply_immediate_choice_state"](state, arc_event["id"], {arc_event["id"]: 3})
     check(state.flags == {"arc_jaehyuk_aftermath_seen": True}, "arc neutral state")
+    actual_referral = next(row for row in json.loads(
+        (ROOT / "content/events/arc_year3_drama.json").read_text(encoding="utf-8"))
+        if row["id"] == referral["id"])
+    referral_id = actual_referral["id"]
+    namespace["events"][referral_id] = actual_referral
+    for flags in ({}, {"sangchul_reported": True}, {"sangchul_quietly_distanced": True},
+                  {"sangchul_cut_ties": True}):
+        closed = bool(flags)
+        for index, choice in enumerate(actual_referral["choices"]):
+            state = SimpleNamespace(flags=dict(flags), cast={})
+            namespace["apply_immediate_choice_state"](state, referral_id, {referral_id: index})
+            allowed = (index >= 3) == closed
+            expected_receipts = {flag: True for flag in choice["flags"]} if allowed else {}
+            check(state.flags == {**flags, **expected_receipts}, f"arc referral receipts {flags}/{index}")
+            links = namespace["canonical_deferred_links"](referral_id, {referral_id: index}, flags=flags)
+            check(links == ([("callback_used_sangchul_after_echo", 10)] if allowed and index == 0
+                            else []), f"arc referral callback {flags}/{index}")
     return count
 
 
@@ -319,7 +414,8 @@ def main() -> int:
         print("STORY_CHOICE_FACT_AUDIT_FAIL " + error)
     if errors:
         return 1
-    print("STORY_CHOICE_FACT_AUDIT_OK events=2 gated_slots=5 locales=5")
+    gated = sum(bool(slot) for slots in STORY_FACT_SLOTS.values() for slot in slots)
+    print(f"STORY_CHOICE_FACT_AUDIT_OK events={len(STORY_FACT_SLOTS)} gated_slots={gated} locales=5")
     return 0
 
 

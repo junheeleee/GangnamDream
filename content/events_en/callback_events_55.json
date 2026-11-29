@@ -62,15 +62,15 @@
   {
     "id": "callback_used_sangchul_after_echo",
     "title": "Still Using It",
-    "description": "Another similar message. From that network.\n\n{name} has taken it now three times. Called it my network. Said the source doesn't matter.\n\nBut sometimes, after hanging up, there's a pause.",
+    "description": "It was the consultant who’d sent the last proposal. “Would you take a look at this one too?” There was a file attached.\n\nNo mention of Sangchul this time. {name} scrolled up. There it was in their first exchange: Sangchul.",
     "choices": [
       {
-        "text": "Keep using it. This is fine.",
-        "result_text": "Deal done. Money came in.\n\nChecking the balance, {name} thought: this is fine.\nEveryone lives like this.\n\nWho was in that 'everyone', he chose not to think about."
+        "text": "Read the proposal and take the deal.",
+        "result_text": "The deposit notification came through. “Got it, thanks,” {name} wrote back. A quick scroll would bring up Sangchul’s name. This time he just sent the reply and locked his phone."
       },
       {
-        "text": "Turned it down this time. Felt like it had to stop here.",
-        "result_text": "First refusal.\n\nIt was a loss. Good terms.\nBut declining it, {name} fell asleep easily for the first time in a while."
+        "text": "Decline and ask the consultant not to send any more proposals.",
+        "result_text": "“I’ll pass on this one.” Before he hit send, {name} added a line: “Please don’t send me any more proposals.”\n\nHe sent it and closed the attachment. That night he went to bed without going over the terms again."
       }
     ]
   }

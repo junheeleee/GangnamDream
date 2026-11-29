@@ -199,6 +199,10 @@ const STORY_FACT_SLOTS := {
 		"jaehyuk_reported", "jaehyuk_used", "jaehyuk_victim", "jaehyuk_unknown",
 	],
 	"arc_daeun_later_echo": ["daeun_together", ""],
+	"arc_y3_cost_of_knowing": [
+		"sangchul_referral_open", "sangchul_referral_open", "sangchul_referral_open",
+		"sangchul_referral_closed", "sangchul_referral_closed",
+	],
 }
 const MOD_EXPRESSION_STATEFUL_KEYS := [
 	"effects", "flags", "cast_effects", "relationship_effects",

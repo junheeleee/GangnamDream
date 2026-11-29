@@ -374,6 +374,35 @@ func _check_father_care_time(story: Node) -> void:
 	_restore_game(baseline)
 
 
+func _check_w133_cold_result() -> void:
+	var event_id := "arc_y3_cost_of_knowing"
+	var event: Dictionary = DataRegistry.find_event(event_id)
+	var valid := DataRegistry.story_choice_fact_layout_valid(event)
+	_expect(valid, "W133 localized source layout")
+	if not valid:
+		return
+	var old_flags: Dictionary = GameState.flags
+	var story: Node = STORY.new()
+	_visible(story, event, {}, [0, 1, 2], "W133 consultant")
+	_visible(story, event, {"sangchul_quietly_distanced": true}, [3, 4], "W133 public listing")
+	for index in range(5):
+		# Contradict today's availability: a restored result belongs to its original choice.
+		GameState.flags = {"sangchul_cut_ties": true} if index < 3 else {}
+		var context: Dictionary = JSON.parse_string(JSON.stringify({
+			"event_id": event_id, "phase": "result", "pending_result_choice_index": index}))
+		_expect(typeof(context["pending_result_choice_index"]) == TYPE_FLOAT, "W133 JSON number")
+		story.set("_pending_restore_context", context)
+		var p: Dictionary = story.call("_initial_story_presentation", event)
+		_expect(p.get("channel") == "message" and p.get("state") == "received"
+				and p.get("remote_actor") == "real_estate_consultant"
+				and p.get("remote_location") == "real_estate_network_offscreen" if index < 3 else
+				p.get("channel") == "narration" and not p.has("state")
+				and not p.has("remote_actor") and not p.has("remote_location"),
+				"W133 cold result %d" % index)
+	story.free()
+	GameState.flags = old_flags
+
+
 func _run() -> void:
 	var qa_namespace470 := OS.get_environment("STORY_NAMEPLATE_QA_NAMESPACE")
 	if not qa_namespace470.begins_with("GangnamDream_StoryNameplateQA_") \
@@ -407,6 +436,7 @@ func _run() -> void:
 		_check_legacy_availability(story)
 		_check_hospital_payment(story)
 		_check_father_care_time(story)
+		_check_w133_cold_result()
 		print("STORY_CHOICE_FACT_LOCALE=" + language + " assertions=" + str(cases))
 	story.free()
 	LocaleManager.language = old_language
