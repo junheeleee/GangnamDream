@@ -1299,7 +1299,7 @@ if [ -x "$GODOT" ]; then
   cleanup_isolated_home "$STORY_AUDIO_HOME"
   echo "$STORY_AUDIO_RAW" | grep -E "STORY_AUDIO_SETTINGS_CHECK_(OK|FAIL)|ERROR:|SCRIPT ERROR|Parse Error|Compile Error" | sed 's/^/  /'
   if godot_check_passed "$STORY_AUDIO_RAW" "$STORY_AUDIO_STATUS" \
-      "STORY_AUDIO_SETTINGS_CHECK_OK"; then
+      "STORY_AUDIO_SETTINGS_CHECK_OK" teardown_strict; then
     STORY_AUDIO_EXIT=0
   else
     STORY_AUDIO_EXIT=1
