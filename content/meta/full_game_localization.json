@@ -50980,6 +50980,276 @@
           }
         }
       }
+    },
+    {
+      "order": "ORDER-833-W240-MEAL-EVENTS-20261129",
+      "group": "events",
+      "kind": "source_bound_correction",
+      "roots": [
+        "arc_y5_final_week_daeun_outbound"
+      ],
+      "source_leaves": 1,
+      "source_review": "Both first-meeting choices share the convenience store, not a name exchange. Only an invitation for dinner next Sunday at seven.",
+      "machine_validation": "PASS",
+      "rendered_review": "OPEN",
+      "native_review": "OPEN",
+      "target_leaves_by_locale": {
+        "ja": 1,
+        "zh-CN": 1,
+        "zh-TW": 1
+      },
+      "new_coverage_by_locale": {
+        "ja": 0,
+        "zh-CN": 0,
+        "zh-TW": 0
+      },
+      "official_receipt_headers_by_locale": {
+        "ja": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "ja",
+          "source_revision": "ba714a85186c4018fc4931c6477857a1f0572370",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "589fa3ac54031edc11a82613a8f91f24eb81f753d80ad6929da22769a1e8636f",
+          "selection_sha256": "77b74db579fe8910355f10f0fed0c6b54e08bd008443190faa37cd1b087d002d",
+          "count": 1,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "e392cbc279c4e58a67ce12888fc17745fdc9a04ade1b1b0eb2c1760d590ebc81"
+        },
+        "zh-CN": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "zh-CN",
+          "source_revision": "ba714a85186c4018fc4931c6477857a1f0572370",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "589fa3ac54031edc11a82613a8f91f24eb81f753d80ad6929da22769a1e8636f",
+          "selection_sha256": "9e8a1dcdcbcced79ca5abc5cd739aac9ccc4e17f65024c082243b419ac3760ba",
+          "count": 1,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "5812848bd4953f06151903593a8c6fa3bcf8f0700c398354c1606edc0e6249d0"
+        },
+        "zh-TW": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "zh-TW",
+          "source_revision": "ba714a85186c4018fc4931c6477857a1f0572370",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "589fa3ac54031edc11a82613a8f91f24eb81f753d80ad6929da22769a1e8636f",
+          "selection_sha256": "ae57d56063dab948d12956658dddfed69ab0502d2d8c02fc4a6cf1ac933fc8b0",
+          "count": 1,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "9df97bbb9bc7d94a89ff5754d9e69280016478d45e3d175bf8c1518bbc466e35"
+        }
+      },
+      "receipt_sha256_by_locale": {
+        "ja": "cf26b1409b83b5061152d72260779326a37ea66bf6d7d6df70c5b2d161a85b6d",
+        "zh-CN": "1bc5f45efdc9866eea9531a5015d090a0e5d18e3238cb700dccdafb8ef6a333d",
+        "zh-TW": "3060c2c981bcf8b0190058485f4089ee0148380c3c3ae84038f92c41eb14d14d"
+      },
+      "response_file_sha256_by_locale": {
+        "ja": "0c42f0d57362ed9244f5291fe19ce880696d859fc509a050d21b28fd30064671",
+        "zh-CN": "a2c34946a936e2a8a2c3717da5cbc48b021e3afe723573ad5e4fcf2c5c7aa774",
+        "zh-TW": "48deb74ba1f0a9f4d6dd91d447bc5bb60c1c6aedbb0f7bad2a469b47d4564eb6"
+      },
+      "previous_target_sha256_by_locale": {
+        "ja": {
+          "events:arc_y5_final_week_daeun_outbound:/choices/0/result_text": "2b3917ddcdaac1fb412aa02a22273f56453b2dcc722d3b0b1379e5ece26feb3e"
+        },
+        "zh-CN": {
+          "events:arc_y5_final_week_daeun_outbound:/choices/0/result_text": "b8546d8965d1f8a1f0712c0a3afe8a5689b9b6d11faa83b22df9a327d1aa8222"
+        },
+        "zh-TW": {
+          "events:arc_y5_final_week_daeun_outbound:/choices/0/result_text": "f0bb4d9a9676671a90de6275c76820392342ac5fea447d9aab9cfb17bf1e435b"
+        }
+      },
+      "superseded_acceptance_by_locale": {
+        "ja": {
+          "events:arc_y5_final_week_daeun_outbound:/choices/0/result_text": {
+            "source_sha256": "b1e22a0996b10ca7af0ca3d67f1fe9e2d470096e8c2c32b77f879bf8140bdfa1",
+            "target_sha256": "2b3917ddcdaac1fb412aa02a22273f56453b2dcc722d3b0b1379e5ece26feb3e"
+          }
+        },
+        "zh-CN": {
+          "events:arc_y5_final_week_daeun_outbound:/choices/0/result_text": {
+            "source_sha256": "b1e22a0996b10ca7af0ca3d67f1fe9e2d470096e8c2c32b77f879bf8140bdfa1",
+            "target_sha256": "b8546d8965d1f8a1f0712c0a3afe8a5689b9b6d11faa83b22df9a327d1aa8222"
+          }
+        },
+        "zh-TW": {
+          "events:arc_y5_final_week_daeun_outbound:/choices/0/result_text": {
+            "source_sha256": "b1e22a0996b10ca7af0ca3d67f1fe9e2d470096e8c2c32b77f879bf8140bdfa1",
+            "target_sha256": "f0bb4d9a9676671a90de6275c76820392342ac5fea447d9aab9cfb17bf1e435b"
+          }
+        }
+      },
+      "acceptance_by_locale": {
+        "ja": {
+          "events:arc_y5_final_week_daeun_outbound:/choices/0/result_text": {
+            "source_sha256": "22e42c096dce3abc726c5fc521184b8dc625b738b6f8efb10a973e7bc3509449",
+            "target_sha256": "84ebd7eb47ecbe38eed2d265193f4f6291eccab438f468e809adcd8c69f78cf5"
+          }
+        },
+        "zh-CN": {
+          "events:arc_y5_final_week_daeun_outbound:/choices/0/result_text": {
+            "source_sha256": "22e42c096dce3abc726c5fc521184b8dc625b738b6f8efb10a973e7bc3509449",
+            "target_sha256": "48b6b91ddb49b85491ca441f2f90e6eebe2a78042a10a838e8780865d9438d76"
+          }
+        },
+        "zh-TW": {
+          "events:arc_y5_final_week_daeun_outbound:/choices/0/result_text": {
+            "source_sha256": "22e42c096dce3abc726c5fc521184b8dc625b738b6f8efb10a973e7bc3509449",
+            "target_sha256": "7ff935a002d503dfaea81fb885d6f84493a122742133371f65aafe1219c938ce"
+          }
+        }
+      }
+    },
+    {
+      "order": "ORDER-833-W240-MEAL-UI-20261129",
+      "group": "ui",
+      "kind": "source_bound_key_replacement",
+      "roots": [
+        "CHAPTER5_FINALE_OUTBOUND_CODA_BY_CHOICE.meal"
+      ],
+      "source_leaves": 1,
+      "source_review": "Both first-meeting choices share the convenience store, not a name exchange. Only an invitation for dinner next Sunday at seven.",
+      "machine_validation": "PASS",
+      "rendered_review": "OPEN",
+      "native_review": "OPEN",
+      "target_leaves_by_locale": {
+        "ja": 1,
+        "zh-CN": 1,
+        "zh-TW": 1
+      },
+      "new_coverage_by_locale": {
+        "ja": 0,
+        "zh-CN": 0,
+        "zh-TW": 0
+      },
+      "official_receipt_headers_by_locale": {
+        "ja": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "ja",
+          "source_revision": "ba714a85186c4018fc4931c6477857a1f0572370",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "589fa3ac54031edc11a82613a8f91f24eb81f753d80ad6929da22769a1e8636f",
+          "selection_sha256": "113d60a8c1ec986933eaa88693a40a2a06b33124237775395650eda355adb475",
+          "count": 1,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "5542d839ab8c4cafbdf11c172efdc749a04996f1ec6d21c266be4bf0e1e3d22b"
+        },
+        "zh-CN": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "zh-CN",
+          "source_revision": "ba714a85186c4018fc4931c6477857a1f0572370",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "589fa3ac54031edc11a82613a8f91f24eb81f753d80ad6929da22769a1e8636f",
+          "selection_sha256": "9b81a69cb5a08cbd47878bd9adca834074f24602dd3106c71d2dc6cce833a642",
+          "count": 1,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "c82c3e8aa4cffdf7cec9587825bc622ced22f2c01e8ceb9a1f954e76839ed2b8"
+        },
+        "zh-TW": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "zh-TW",
+          "source_revision": "ba714a85186c4018fc4931c6477857a1f0572370",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "589fa3ac54031edc11a82613a8f91f24eb81f753d80ad6929da22769a1e8636f",
+          "selection_sha256": "2755b6769a427e699845a688ba8d09cedd83a92bcfaa9cce84f6f3c61a5277f2",
+          "count": 1,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "c6caa7cb6f99b90afa90b15efcc2b9e8a2b2dbd8c51600266eee2b3dbd4e968f"
+        }
+      },
+      "receipt_sha256_by_locale": {
+        "ja": "15494ee9dd6a8a9f62f8c48ea980ed43e4ca97bf332ca31fe5f0658d4427cc0d",
+        "zh-CN": "ff93b64c96a1ce335fd832d67807c0f0c829bff9cad98d7704e7ee1a87438f9c",
+        "zh-TW": "3474166bc389bffc8d6621c6dce154561af42b68cb82c39fc6c3f010925afef7"
+      },
+      "response_file_sha256_by_locale": {
+        "ja": "b9deeed3c7268511af1fd234aea318fadc1d26559aba571195da3684ee706418",
+        "zh-CN": "7935bcf4471f452675694cc372f3fd87726f5827ad7c29578ac7c3c517ec9e1b",
+        "zh-TW": "bd37bb63ba1c6898985b02c3af7872f52022491d4b881e7f57bda9500b1a7ae3"
+      },
+      "previous_target_sha256_by_locale": {
+        "ja": {
+          "ui:마지막 연락 · 저녁 초대\n다음 주 일요일 저녁 일곱 시, 처음 만난 편의점 근처에서 같이 밥 먹자고 보냈다. 메시지 아래에는 보낸 시각만 떴다. 다은의 답은 아직 없었다.:/마지막 연락 · 저녁 초대\n다음 주 일요일 저녁 일곱 시, 처음 만난 편의점 근처에서 같이 밥 먹자고 보냈다. 메시지 아래에는 보낸 시각만 떴다. 다은의 답은 아직 없었다.": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        "zh-CN": {
+          "ui:마지막 연락 · 저녁 초대\n다음 주 일요일 저녁 일곱 시, 처음 만난 편의점 근처에서 같이 밥 먹자고 보냈다. 메시지 아래에는 보낸 시각만 떴다. 다은의 답은 아직 없었다.:/마지막 연락 · 저녁 초대\n다음 주 일요일 저녁 일곱 시, 처음 만난 편의점 근처에서 같이 밥 먹자고 보냈다. 메시지 아래에는 보낸 시각만 떴다. 다은의 답은 아직 없었다.": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        },
+        "zh-TW": {
+          "ui:마지막 연락 · 저녁 초대\n다음 주 일요일 저녁 일곱 시, 처음 만난 편의점 근처에서 같이 밥 먹자고 보냈다. 메시지 아래에는 보낸 시각만 떴다. 다은의 답은 아직 없었다.:/마지막 연락 · 저녁 초대\n다음 주 일요일 저녁 일곱 시, 처음 만난 편의점 근처에서 같이 밥 먹자고 보냈다. 메시지 아래에는 보낸 시각만 떴다. 다은의 답은 아직 없었다.": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+        }
+      },
+      "superseded_acceptance_by_locale": {
+        "ja": {
+          "ui:마지막 연락 · 밥을 묻다\n그는 처음 이름을 주고받은 편의점 근처에서 다음 일요일 일곱 시에 밥을 먹자고 먼저 보냈다. 화면에 남은 것은 전송 시각뿐이었다. 다은의 답과 실제 식사는 아직 그녀 쪽의 일이었다.:/마지막 연락 · 밥을 묻다\n그는 처음 이름을 주고받은 편의점 근처에서 다음 일요일 일곱 시에 밥을 먹자고 먼저 보냈다. 화면에 남은 것은 전송 시각뿐이었다. 다은의 답과 실제 식사는 아직 그녀 쪽의 일이었다.": {
+            "source_sha256": "1e6b0322e0cbcb166770bc4de044281c5a51c4c28aebf96fdd383299266f562a",
+            "target_sha256": "7ad5a8dab682ea5aac661a7ba979743b7873a1e06c4e96db60c71ec19ea0e825"
+          }
+        },
+        "zh-CN": {
+          "ui:마지막 연락 · 밥을 묻다\n그는 처음 이름을 주고받은 편의점 근처에서 다음 일요일 일곱 시에 밥을 먹자고 먼저 보냈다. 화면에 남은 것은 전송 시각뿐이었다. 다은의 답과 실제 식사는 아직 그녀 쪽의 일이었다.:/마지막 연락 · 밥을 묻다\n그는 처음 이름을 주고받은 편의점 근처에서 다음 일요일 일곱 시에 밥을 먹자고 먼저 보냈다. 화면에 남은 것은 전송 시각뿐이었다. 다은의 답과 실제 식사는 아직 그녀 쪽의 일이었다.": {
+            "source_sha256": "1e6b0322e0cbcb166770bc4de044281c5a51c4c28aebf96fdd383299266f562a",
+            "target_sha256": "9100635cbda786176411e879ebcac89529464759305238327007f7654dbf24b2"
+          }
+        },
+        "zh-TW": {
+          "ui:마지막 연락 · 밥을 묻다\n그는 처음 이름을 주고받은 편의점 근처에서 다음 일요일 일곱 시에 밥을 먹자고 먼저 보냈다. 화면에 남은 것은 전송 시각뿐이었다. 다은의 답과 실제 식사는 아직 그녀 쪽의 일이었다.:/마지막 연락 · 밥을 묻다\n그는 처음 이름을 주고받은 편의점 근처에서 다음 일요일 일곱 시에 밥을 먹자고 먼저 보냈다. 화면에 남은 것은 전송 시각뿐이었다. 다은의 답과 실제 식사는 아직 그녀 쪽의 일이었다.": {
+            "source_sha256": "1e6b0322e0cbcb166770bc4de044281c5a51c4c28aebf96fdd383299266f562a",
+            "target_sha256": "277ef5bebe57e2bd1faa83090f698779a4c78c428568f041321bb5a59d3563b4"
+          }
+        }
+      },
+      "acceptance_by_locale": {
+        "ja": {
+          "ui:마지막 연락 · 저녁 초대\n다음 주 일요일 저녁 일곱 시, 처음 만난 편의점 근처에서 같이 밥 먹자고 보냈다. 메시지 아래에는 보낸 시각만 떴다. 다은의 답은 아직 없었다.:/마지막 연락 · 저녁 초대\n다음 주 일요일 저녁 일곱 시, 처음 만난 편의점 근처에서 같이 밥 먹자고 보냈다. 메시지 아래에는 보낸 시각만 떴다. 다은의 답은 아직 없었다.": {
+            "source_sha256": "ac82aa739d5a810b972fe61146ff4dd7c39d6432831a6a35894b99311f3ebd97",
+            "target_sha256": "580b6c8799f5134eebdb9cb4afbc417aa21674799e5651da10d3e0b25a46178b"
+          }
+        },
+        "zh-CN": {
+          "ui:마지막 연락 · 저녁 초대\n다음 주 일요일 저녁 일곱 시, 처음 만난 편의점 근처에서 같이 밥 먹자고 보냈다. 메시지 아래에는 보낸 시각만 떴다. 다은의 답은 아직 없었다.:/마지막 연락 · 저녁 초대\n다음 주 일요일 저녁 일곱 시, 처음 만난 편의점 근처에서 같이 밥 먹자고 보냈다. 메시지 아래에는 보낸 시각만 떴다. 다은의 답은 아직 없었다.": {
+            "source_sha256": "ac82aa739d5a810b972fe61146ff4dd7c39d6432831a6a35894b99311f3ebd97",
+            "target_sha256": "ff16c249f793aed8c365e13bfc4b9442ec4281081e7e21f0d07a30ca0582f7e0"
+          }
+        },
+        "zh-TW": {
+          "ui:마지막 연락 · 저녁 초대\n다음 주 일요일 저녁 일곱 시, 처음 만난 편의점 근처에서 같이 밥 먹자고 보냈다. 메시지 아래에는 보낸 시각만 떴다. 다은의 답은 아직 없었다.:/마지막 연락 · 저녁 초대\n다음 주 일요일 저녁 일곱 시, 처음 만난 편의점 근처에서 같이 밥 먹자고 보냈다. 메시지 아래에는 보낸 시각만 떴다. 다은의 답은 아직 없었다.": {
+            "source_sha256": "ac82aa739d5a810b972fe61146ff4dd7c39d6432831a6a35894b99311f3ebd97",
+            "target_sha256": "ae512abdf2f95c26674e8604c3fd5924dd35add21179b8ce8a02d98df18791d7"
+          }
+        }
+      },
+      "retired_key_by_locale": {
+        "ja": {
+          "old_id": "ui:마지막 연락 · 밥을 묻다\n그는 처음 이름을 주고받은 편의점 근처에서 다음 일요일 일곱 시에 밥을 먹자고 먼저 보냈다. 화면에 남은 것은 전송 시각뿐이었다. 다은의 답과 실제 식사는 아직 그녀 쪽의 일이었다.:/마지막 연락 · 밥을 묻다\n그는 처음 이름을 주고받은 편의점 근처에서 다음 일요일 일곱 시에 밥을 먹자고 먼저 보냈다. 화면에 남은 것은 전송 시각뿐이었다. 다은의 답과 실제 식사는 아직 그녀 쪽의 일이었다.",
+          "new_id": "ui:마지막 연락 · 저녁 초대\n다음 주 일요일 저녁 일곱 시, 처음 만난 편의점 근처에서 같이 밥 먹자고 보냈다. 메시지 아래에는 보낸 시각만 떴다. 다은의 답은 아직 없었다.:/마지막 연락 · 저녁 초대\n다음 주 일요일 저녁 일곱 시, 처음 만난 편의점 근처에서 같이 밥 먹자고 보냈다. 메시지 아래에는 보낸 시각만 떴다. 다은의 답은 아직 없었다.",
+          "previous_translation": "最後の連絡 · 食事に誘う\n彼は、初めて名乗り合ったコンビニの近くで、次の日曜日の七時に一緒に食事をしようと、自分からメッセージを送った。画面に残ったのは送信時刻だけだった。ダウンの返事も、実際に食事をすることも、まだ彼女の側に委ねられていた。",
+          "previous_target_sha256": "7ad5a8dab682ea5aac661a7ba979743b7873a1e06c4e96db60c71ec19ea0e825"
+        },
+        "zh-CN": {
+          "old_id": "ui:마지막 연락 · 밥을 묻다\n그는 처음 이름을 주고받은 편의점 근처에서 다음 일요일 일곱 시에 밥을 먹자고 먼저 보냈다. 화면에 남은 것은 전송 시각뿐이었다. 다은의 답과 실제 식사는 아직 그녀 쪽의 일이었다.:/마지막 연락 · 밥을 묻다\n그는 처음 이름을 주고받은 편의점 근처에서 다음 일요일 일곱 시에 밥을 먹자고 먼저 보냈다. 화면에 남은 것은 전송 시각뿐이었다. 다은의 답과 실제 식사는 아직 그녀 쪽의 일이었다.",
+          "new_id": "ui:마지막 연락 · 저녁 초대\n다음 주 일요일 저녁 일곱 시, 처음 만난 편의점 근처에서 같이 밥 먹자고 보냈다. 메시지 아래에는 보낸 시각만 떴다. 다은의 답은 아직 없었다.:/마지막 연락 · 저녁 초대\n다음 주 일요일 저녁 일곱 시, 처음 만난 편의점 근처에서 같이 밥 먹자고 보냈다. 메시지 아래에는 보낸 시각만 떴다. 다은의 답은 아직 없었다.",
+          "previous_translation": "最后的联系 · 约一顿饭\n他先发去消息，约她下个星期日七点，在最初互通姓名的那家便利店附近吃饭。屏幕上留下的只有发送时间。Daeun 的回答，以及这顿饭是否真的吃得成，仍是她那边的事。",
+          "previous_target_sha256": "9100635cbda786176411e879ebcac89529464759305238327007f7654dbf24b2"
+        },
+        "zh-TW": {
+          "old_id": "ui:마지막 연락 · 밥을 묻다\n그는 처음 이름을 주고받은 편의점 근처에서 다음 일요일 일곱 시에 밥을 먹자고 먼저 보냈다. 화면에 남은 것은 전송 시각뿐이었다. 다은의 답과 실제 식사는 아직 그녀 쪽의 일이었다.:/마지막 연락 · 밥을 묻다\n그는 처음 이름을 주고받은 편의점 근처에서 다음 일요일 일곱 시에 밥을 먹자고 먼저 보냈다. 화면에 남은 것은 전송 시각뿐이었다. 다은의 답과 실제 식사는 아직 그녀 쪽의 일이었다.",
+          "new_id": "ui:마지막 연락 · 저녁 초대\n다음 주 일요일 저녁 일곱 시, 처음 만난 편의점 근처에서 같이 밥 먹자고 보냈다. 메시지 아래에는 보낸 시각만 떴다. 다은의 답은 아직 없었다.:/마지막 연락 · 저녁 초대\n다음 주 일요일 저녁 일곱 시, 처음 만난 편의점 근처에서 같이 밥 먹자고 보냈다. 메시지 아래에는 보낸 시각만 떴다. 다은의 답은 아직 없었다.",
+          "previous_translation": "最後的聯絡 · 問要不要吃頓飯\n他先傳了訊息，約她下個星期日七點，在第一次互通姓名的那間便利商店附近吃飯。螢幕上留下的只有傳送時間。Daeun 的回覆與那頓飯是否成行，仍留待她決定。",
+          "previous_target_sha256": "277ef5bebe57e2bd1faa83090f698779a4c78c428568f041321bb5a59d3563b4"
+        }
+      }
     }
   ],
   "accepted": {
@@ -61943,10 +62213,6 @@
       "events:arc_y5_final_week_daeun_outbound:/chapter5_finale_reads/texts/1/2": {
         "source_sha256": "512baa10336f881ddba4191844afe2816eeb0f6c403cbadbe4100b417b880a11",
         "target_sha256": "b3801f255fba21518b430ee7af8eca7d6e99d91a616e8e3639c8da956902abec"
-      },
-      "events:arc_y5_final_week_daeun_outbound:/choices/0/result_text": {
-        "source_sha256": "b1e22a0996b10ca7af0ca3d67f1fe9e2d470096e8c2c32b77f879bf8140bdfa1",
-        "target_sha256": "2b3917ddcdaac1fb412aa02a22273f56453b2dcc722d3b0b1379e5ece26feb3e"
       },
       "events:arc_y5_final_week_daeun_outbound:/choices/0/text": {
         "source_sha256": "5a8d49b62dac68d07f1f81787e11dd992084ac3be971f0b8a974866d8f7dde8f",
@@ -103628,10 +103894,6 @@
         "source_sha256": "e8be5a42aafd9dc04e1ad5bc31a70f6e2219cd60d04da15e41a8386bb13b6746",
         "target_sha256": "83e6d0d1102b5ee53d41102e02e2990394bce5e26b31dfe11705618c84b02847"
       },
-      "ui:마지막 연락 · 밥을 묻다\n그는 처음 이름을 주고받은 편의점 근처에서 다음 일요일 일곱 시에 밥을 먹자고 먼저 보냈다. 화면에 남은 것은 전송 시각뿐이었다. 다은의 답과 실제 식사는 아직 그녀 쪽의 일이었다.:/마지막 연락 · 밥을 묻다\n그는 처음 이름을 주고받은 편의점 근처에서 다음 일요일 일곱 시에 밥을 먹자고 먼저 보냈다. 화면에 남은 것은 전송 시각뿐이었다. 다은의 답과 실제 식사는 아직 그녀 쪽의 일이었다.": {
-        "source_sha256": "1e6b0322e0cbcb166770bc4de044281c5a51c4c28aebf96fdd383299266f562a",
-        "target_sha256": "7ad5a8dab682ea5aac661a7ba979743b7873a1e06c4e96db60c71ec19ea0e825"
-      },
       "ui:마지막 연락 · 사과를 보내다\n그는 다은의 답을 기다리기 전에 그녀의 이름이 들어갈 자리부터 계산한 일을 사과했다. 사과는 답을 요구하지 않았고, 화면에는 용서나 화해 대신 전송 시각만 남았다.:/마지막 연락 · 사과를 보내다\n그는 다은의 답을 기다리기 전에 그녀의 이름이 들어갈 자리부터 계산한 일을 사과했다. 사과는 답을 요구하지 않았고, 화면에는 용서나 화해 대신 전송 시각만 남았다.": {
         "source_sha256": "c8a1153207f861c8234f452369eba8834d824cc3e97a5b2f6877b17af5f7a748",
         "target_sha256": "e33cae6e37d9180a9c638da7bff7f0277b0af9209cce454ae5a1427e06374873"
@@ -104227,6 +104489,14 @@
       "events:arc_36_unexpected_hand:/description_if_known/arc_y4_three_promises_protected_deal&daeun_romance_started": {
         "source_sha256": "ccd3b1f58a8069eb106d7ce01f36db34e6c8928ba6ff1bc5dd2857f4698bad14",
         "target_sha256": "187a657b618543d0e8c92ebb267c18ec68dc872a1e2b49ecc6e7cc5a7b6e2a4a"
+      },
+      "events:arc_y5_final_week_daeun_outbound:/choices/0/result_text": {
+        "source_sha256": "22e42c096dce3abc726c5fc521184b8dc625b738b6f8efb10a973e7bc3509449",
+        "target_sha256": "84ebd7eb47ecbe38eed2d265193f4f6291eccab438f468e809adcd8c69f78cf5"
+      },
+      "ui:마지막 연락 · 저녁 초대\n다음 주 일요일 저녁 일곱 시, 처음 만난 편의점 근처에서 같이 밥 먹자고 보냈다. 메시지 아래에는 보낸 시각만 떴다. 다은의 답은 아직 없었다.:/마지막 연락 · 저녁 초대\n다음 주 일요일 저녁 일곱 시, 처음 만난 편의점 근처에서 같이 밥 먹자고 보냈다. 메시지 아래에는 보낸 시각만 떴다. 다은의 답은 아직 없었다.": {
+        "source_sha256": "ac82aa739d5a810b972fe61146ff4dd7c39d6432831a6a35894b99311f3ebd97",
+        "target_sha256": "580b6c8799f5134eebdb9cb4afbc417aa21674799e5651da10d3e0b25a46178b"
       }
     },
     "zh-CN": {
@@ -115189,10 +115459,6 @@
       "events:arc_y5_final_week_daeun_outbound:/chapter5_finale_reads/texts/1/2": {
         "source_sha256": "512baa10336f881ddba4191844afe2816eeb0f6c403cbadbe4100b417b880a11",
         "target_sha256": "3ad07167d322d589604d45b910af3a66260d02e9ab43ed454b881c66fe637311"
-      },
-      "events:arc_y5_final_week_daeun_outbound:/choices/0/result_text": {
-        "source_sha256": "b1e22a0996b10ca7af0ca3d67f1fe9e2d470096e8c2c32b77f879bf8140bdfa1",
-        "target_sha256": "b8546d8965d1f8a1f0712c0a3afe8a5689b9b6d11faa83b22df9a327d1aa8222"
       },
       "events:arc_y5_final_week_daeun_outbound:/choices/0/text": {
         "source_sha256": "5a8d49b62dac68d07f1f81787e11dd992084ac3be971f0b8a974866d8f7dde8f",
@@ -163046,10 +163312,6 @@
         "source_sha256": "e8be5a42aafd9dc04e1ad5bc31a70f6e2219cd60d04da15e41a8386bb13b6746",
         "target_sha256": "4518355f6f41f922aef347894fed625f703e1b8024ad21ea82c8500d04a583d9"
       },
-      "ui:마지막 연락 · 밥을 묻다\n그는 처음 이름을 주고받은 편의점 근처에서 다음 일요일 일곱 시에 밥을 먹자고 먼저 보냈다. 화면에 남은 것은 전송 시각뿐이었다. 다은의 답과 실제 식사는 아직 그녀 쪽의 일이었다.:/마지막 연락 · 밥을 묻다\n그는 처음 이름을 주고받은 편의점 근처에서 다음 일요일 일곱 시에 밥을 먹자고 먼저 보냈다. 화면에 남은 것은 전송 시각뿐이었다. 다은의 답과 실제 식사는 아직 그녀 쪽의 일이었다.": {
-        "source_sha256": "1e6b0322e0cbcb166770bc4de044281c5a51c4c28aebf96fdd383299266f562a",
-        "target_sha256": "9100635cbda786176411e879ebcac89529464759305238327007f7654dbf24b2"
-      },
       "ui:마지막 연락 · 사과를 보내다\n그는 다은의 답을 기다리기 전에 그녀의 이름이 들어갈 자리부터 계산한 일을 사과했다. 사과는 답을 요구하지 않았고, 화면에는 용서나 화해 대신 전송 시각만 남았다.:/마지막 연락 · 사과를 보내다\n그는 다은의 답을 기다리기 전에 그녀의 이름이 들어갈 자리부터 계산한 일을 사과했다. 사과는 답을 요구하지 않았고, 화면에는 용서나 화해 대신 전송 시각만 남았다.": {
         "source_sha256": "c8a1153207f861c8234f452369eba8834d824cc3e97a5b2f6877b17af5f7a748",
         "target_sha256": "ad2900a207a432381989378170f3eb927cd806d9aa1e70c3442bccaf2b9076e3"
@@ -164257,6 +164519,14 @@
       "events:arc_36_unexpected_hand:/description_if_known/arc_y4_three_promises_protected_deal&daeun_romance_started": {
         "source_sha256": "ccd3b1f58a8069eb106d7ce01f36db34e6c8928ba6ff1bc5dd2857f4698bad14",
         "target_sha256": "002b1bb0b3838f63dcb60e7d2d886cc52d3584943c41f7f1f6c74ae77cee3d3e"
+      },
+      "events:arc_y5_final_week_daeun_outbound:/choices/0/result_text": {
+        "source_sha256": "22e42c096dce3abc726c5fc521184b8dc625b738b6f8efb10a973e7bc3509449",
+        "target_sha256": "48b6b91ddb49b85491ca441f2f90e6eebe2a78042a10a838e8780865d9438d76"
+      },
+      "ui:마지막 연락 · 저녁 초대\n다음 주 일요일 저녁 일곱 시, 처음 만난 편의점 근처에서 같이 밥 먹자고 보냈다. 메시지 아래에는 보낸 시각만 떴다. 다은의 답은 아직 없었다.:/마지막 연락 · 저녁 초대\n다음 주 일요일 저녁 일곱 시, 처음 만난 편의점 근처에서 같이 밥 먹자고 보냈다. 메시지 아래에는 보낸 시각만 떴다. 다은의 답은 아직 없었다.": {
+        "source_sha256": "ac82aa739d5a810b972fe61146ff4dd7c39d6432831a6a35894b99311f3ebd97",
+        "target_sha256": "ff16c249f793aed8c365e13bfc4b9442ec4281081e7e21f0d07a30ca0582f7e0"
       }
     },
     "zh-TW": {
@@ -175219,10 +175489,6 @@
       "events:arc_y5_final_week_daeun_outbound:/chapter5_finale_reads/texts/1/2": {
         "source_sha256": "512baa10336f881ddba4191844afe2816eeb0f6c403cbadbe4100b417b880a11",
         "target_sha256": "465a4b5ee844447551c36eea5c2b9c227d696733cc0554aa3b81a6a5aebbfe43"
-      },
-      "events:arc_y5_final_week_daeun_outbound:/choices/0/result_text": {
-        "source_sha256": "b1e22a0996b10ca7af0ca3d67f1fe9e2d470096e8c2c32b77f879bf8140bdfa1",
-        "target_sha256": "f0bb4d9a9676671a90de6275c76820392342ac5fea447d9aab9cfb17bf1e435b"
       },
       "events:arc_y5_final_week_daeun_outbound:/choices/0/text": {
         "source_sha256": "5a8d49b62dac68d07f1f81787e11dd992084ac3be971f0b8a974866d8f7dde8f",
@@ -223076,10 +223342,6 @@
         "source_sha256": "e8be5a42aafd9dc04e1ad5bc31a70f6e2219cd60d04da15e41a8386bb13b6746",
         "target_sha256": "ceb04b38324064bc929ba0c0817d75e702d59c3efd1f7782b0f5496662b90330"
       },
-      "ui:마지막 연락 · 밥을 묻다\n그는 처음 이름을 주고받은 편의점 근처에서 다음 일요일 일곱 시에 밥을 먹자고 먼저 보냈다. 화면에 남은 것은 전송 시각뿐이었다. 다은의 답과 실제 식사는 아직 그녀 쪽의 일이었다.:/마지막 연락 · 밥을 묻다\n그는 처음 이름을 주고받은 편의점 근처에서 다음 일요일 일곱 시에 밥을 먹자고 먼저 보냈다. 화면에 남은 것은 전송 시각뿐이었다. 다은의 답과 실제 식사는 아직 그녀 쪽의 일이었다.": {
-        "source_sha256": "1e6b0322e0cbcb166770bc4de044281c5a51c4c28aebf96fdd383299266f562a",
-        "target_sha256": "277ef5bebe57e2bd1faa83090f698779a4c78c428568f041321bb5a59d3563b4"
-      },
       "ui:마지막 연락 · 사과를 보내다\n그는 다은의 답을 기다리기 전에 그녀의 이름이 들어갈 자리부터 계산한 일을 사과했다. 사과는 답을 요구하지 않았고, 화면에는 용서나 화해 대신 전송 시각만 남았다.:/마지막 연락 · 사과를 보내다\n그는 다은의 답을 기다리기 전에 그녀의 이름이 들어갈 자리부터 계산한 일을 사과했다. 사과는 답을 요구하지 않았고, 화면에는 용서나 화해 대신 전송 시각만 남았다.": {
         "source_sha256": "c8a1153207f861c8234f452369eba8834d824cc3e97a5b2f6877b17af5f7a748",
         "target_sha256": "963726ef56c0df11519ef7cf86f6df603b1341abee3b8e7e85b25f835eac525d"
@@ -224287,10 +224549,18 @@
       "events:arc_36_unexpected_hand:/description_if_known/arc_y4_three_promises_protected_deal&daeun_romance_started": {
         "source_sha256": "ccd3b1f58a8069eb106d7ce01f36db34e6c8928ba6ff1bc5dd2857f4698bad14",
         "target_sha256": "1a7098dc9c90d5529b9cab6074e4a0979a26124c4f7a48475a27140979f15478"
+      },
+      "events:arc_y5_final_week_daeun_outbound:/choices/0/result_text": {
+        "source_sha256": "22e42c096dce3abc726c5fc521184b8dc625b738b6f8efb10a973e7bc3509449",
+        "target_sha256": "7ff935a002d503dfaea81fb885d6f84493a122742133371f65aafe1219c938ce"
+      },
+      "ui:마지막 연락 · 저녁 초대\n다음 주 일요일 저녁 일곱 시, 처음 만난 편의점 근처에서 같이 밥 먹자고 보냈다. 메시지 아래에는 보낸 시각만 떴다. 다은의 답은 아직 없었다.:/마지막 연락 · 저녁 초대\n다음 주 일요일 저녁 일곱 시, 처음 만난 편의점 근처에서 같이 밥 먹자고 보냈다. 메시지 아래에는 보낸 시각만 떴다. 다은의 답은 아직 없었다.": {
+        "source_sha256": "ac82aa739d5a810b972fe61146ff4dd7c39d6432831a6a35894b99311f3ebd97",
+        "target_sha256": "ae512abdf2f95c26674e8604c3fd5924dd35add21179b8ce8a02d98df18791d7"
       }
     }
   },
-  "accepted_sha256": "112c16e95189975a7d3ef349d2c7d5cd49c0fb00f39a347e4010bf000abae285",
+  "accepted_sha256": "26d91dd9bc1da224739a188c21d6ecc96ba72225b8b8de80b66489115ba1de93",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {

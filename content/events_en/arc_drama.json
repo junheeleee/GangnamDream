@@ -963,7 +963,7 @@
     "choices": [
       {
         "text": "Propose a date and place for a meal next week",
-        "result_text": "{name} sent her a message. “How about next Sunday at seven in the evening? We could get dinner near the convenience store where we first asked each other’s names. Another day’s fine too.”\n\nAll he could see was his message and the time he’d sent it."
+        "result_text": "{name} sent her a message. “How about next Sunday at seven in the evening? We could get dinner near the convenience store where we first met. Another day’s fine too.”\n\nAll he could see was his message and the time he’d sent it."
       },
       {
         "text": "Apologize for calculating with Daeun's name before waiting for her answer",

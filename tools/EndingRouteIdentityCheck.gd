@@ -31,8 +31,8 @@ const FINAL_SIGNATURE_CASES := {
 const EXPECTED_FINALE_OUTBOUND_CODAS := [
 	{
 		"kind": "meal",
-		"text": "마지막 연락 · 밥을 묻다\n그는 처음 이름을 주고받은 편의점 근처에서 다음 일요일 일곱 시에 밥을 먹자고 먼저 보냈다. 화면에 남은 것은 전송 시각뿐이었다. 다은의 답과 실제 식사는 아직 그녀 쪽의 일이었다.",
-		"text_en": "THE LAST MESSAGE · ASKING ABOUT A MEAL\nHe proposed a meal next Sunday at seven, near the convenience store where they first exchanged names. Only the sent time remained on screen. Daeun's answer and the meal itself were still hers to decide.",
+		"text": "마지막 연락 · 저녁 초대\n다음 주 일요일 저녁 일곱 시, 처음 만난 편의점 근처에서 같이 밥 먹자고 보냈다. 메시지 아래에는 보낸 시각만 떴다. 다은의 답은 아직 없었다.",
+		"text_en": "THE LAST MESSAGE · A DINNER INVITATION\nHe asked Daeun to dinner next Sunday at seven in the evening, near the convenience store where they first met. Beneath the message was the time he’d sent it. She hadn’t replied yet.",
 	},
 	{
 		"kind": "apology",
