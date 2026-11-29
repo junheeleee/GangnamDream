@@ -490,7 +490,7 @@
     "choices": [
       {
         "text": "Withdraw today's application and leave only the withdrawal mark",
-        "result_text": "{name} did not press Submit. He turned the application back toward the clerk, who stamped WITHDRAWN in red and wrote the time the window closed.\n\nThe queue ticket and copy receipt remained. Watching the stamp dry, Daeun said, “Not filing was your choice too. It doesn't give us back the time we spent today.”"
+        "result_text": "{name} did not press Submit. He turned the application back toward the clerk, who stamped WITHDRAWN in red and wrote the time the window closed.\n\nThe queue ticket and the receipt for the copies were still there. Daeun looked at the dry ink of the stamp. “I know you decided not to file it. But we both waited here today.”"
       },
       {
         "text": "File only a lower limit under his own responsibility",
