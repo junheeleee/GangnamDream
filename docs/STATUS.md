@@ -7,7 +7,7 @@
 > 전 구간 선택 그래프를 대화형으로 보려면:
 > `python3 tools/project_dashboard.py` → `build/project_dashboard.html`
 >
-> 생성 시각 · 커밋: `2026-10-10 05:39 UTC · f2b67792`
+> 생성 시각 · 커밋: `2026-11-29 22:04 UTC · 0bd87f54`
 
 **개발용이다.** 아래는 `tint`·`route_*`와 정확한 수치를 그대로 적는다.
 플레이어에게 노출하지 않는 값이므로 이 문서를 플레이어 대상 자료로 쓰지 않는다.
@@ -16,13 +16,13 @@
 
 에이전트 최종 판정: HOLD · 검수자 미기록
 
-판정 근거: 현재 후보 신원 미확정 또는 작업 트리 변경 중
+판정 근거: 에이전트 판정 원장 계약 오류
 
 인간 증거 상태: open=45 done=1 · 별도 human_gates.json의 실제 기록만 유효
 
 미관찰 한계: human_playtest, native_reader, physical_controller_feel
 
-개발·품질·내부 판정은 사용자 재서명 대기 없이 계속한다. 외부 출시 권한은 별도다.
+원장 계약 오류를 수리해야 한다. 오류를 제품 GO로 처리하지 않는다.
 
 
 판정권·독립 검수·연속 실행의 정본은 [`WORK_UNIT.md`](WORK_UNIT.md)다.
@@ -85,22 +85,18 @@
 
 ## 후속 판단할 제안
 
-에이전트가 작업 중 부딪혀 올린 제안이다. 규칙·상한은
-[`PROPOSALS.md`](PROPOSALS.md)가 소유하며, 21일이 지나면 감사가 실패한다.
-
-| | 제안 | 안 하면 계속 내는 것 | 권고 | 열림 |
-|---|---|---|---|---|
-| `P-19` | 해시 고정 역사 self-test 3개를 CI 필수 게이트에서 내리고 기록으로 보관한다 | 과거 오더의 바이트 단위 재현 보증을 잃는다. 과거 판정 기록 자체는 | **한다. 대안인 successor 등록은 이번 3건을 닫지만 다음 수정에서 같은** | 2026-09-24 |
+열린 제안이 없다. 에이전트가 작업 중 부딪힌 것을
+[`PROPOSALS.md`](PROPOSALS.md)에 올리면 여기 실린다.
 
 ## 한눈에
 
 | 지표 | 값 | 뜻 |
 |---|---:|---|
-| 사건 | 1,813 | KR 이벤트 전체 |
-| 선택 2+ 사건 | 1,672 | 판정 대상 |
-| 체인(장면) | 72 | 2링크 이상 |
+| 사건 | 1,826 | KR 이벤트 전체 |
+| 선택 2+ 사건 | 1,685 | 판정 대상 |
+| 체인(장면) | 71 | 2링크 이상 |
 | 연출 보유 사건 | 172 | 전체의 9% |
-| 정답 선택 | 418 | 선택 2+ 사건의 25% |
+| 정답 선택 | 418 | 선택 2+ 사건의 24% |
 | 테마 우회 | 2,116 | UIStyle 밖 override |
 | 수동 스타일 | 260 | StyleBoxFlat 직접 생성 |
 | 테마 리소스 | 0 | 늘어야 하는 지표 |
@@ -115,84 +111,36 @@
 
 | ID | 제목 | 상태 | 현재 게이트 |
 |---|---|---|---|
-| `ORDER-149` | 프롤로그 세 비트의 강조·리듬 | 진행 | 실제창 autoplay4·OS skip2 PASS/표본관찰 · 옛캡처 FAIL·전프레임 HOLD · L3 OPEN |
-| `ORDER-533` | 현황판 신선도 CI 비차단 | 진행 | STATUS만 참고경고 · 생성오류/제품검사 차단 유지 |
-| `ORDER-302` | 체험판 대본 사실·영어 정합 수리 | 진행 | 수리7항목 source GO · 실제 저장·재개·월 복귀 GO/나머지 HOLD |
-| `ORDER-352` | 본편 5장 대본 이름·시간·회수 정합 | 미착수 | 5장 HOLD 수리 닫힌 뒤 착수 · 미실행 |
-| `ORDER-212` | 선택의 나비효과·친절의 연쇄 번역 | 진행 | 432번역 L1/L2 · L3 OPEN |
-| `ORDER-211` | 카페·만남·SNS 생활 번역 | 진행 | 660번역 L1/L2 · L3 OPEN |
-| `ORDER-210` | 도시 휴식·도박·우정 번역 | 진행 | 714번역 L1/L2 · L3 OPEN |
-| `ORDER-209` | 계절·동네·취미 번역 | 진행 | 726번역 L1/L2 · L3 OPEN |
-| `ORDER-208` | 투자 연쇄·한국 생활 번역 | 진행 | 828번역 L1/L2 · L3 OPEN |
-| `ORDER-207` | 투자·직장·불안·자기 기준 번역 | 진행 | 822번역 L1/L2 · L3 OPEN |
-| `ORDER-206` | 도움·경계·가족·인맥 후속 번역 | 진행 | 288번역 L1/L2 · L3 OPEN |
-| `ORDER-205` | 비교·돌봄·관계·재기 후속 번역 | 진행 | 720번역 L1/L2 · L3 OPEN |
-| `ORDER-204` | 소비·습관·도박·인연 후속 번역 | 진행 | 756번역 L1/L2 · L3 OPEN |
-| `ORDER-203` | 직장·투자·이별 후속 번역 | 진행 | 720번역 L1/L2 · L3 OPEN |
-| `ORDER-202` | 현수·가족·건강·목표 후속 번역 | 진행 | 738번역 L1/L2 · L3 OPEN |
-| `ORDER-201` | 아버지·관계·목표 후속 번역 | 진행 | 270번역 L1/L2 · L3 OPEN |
-| `ORDER-200` | 친구·직장·살림 후속 번역 | 진행 | 276번역 L1/L2 · L3 OPEN |
-| `ORDER-199` | 어머니·일·살림 중간 회수 번역 | 진행 | 348번역 L1/L2 · L3 OPEN |
-| `ORDER-198` | 생활 인연·마지막 전략 후속 번역 | 진행 | 342번역 L1/L2 · L3 OPEN |
-| `ORDER-197` | 일·신뢰·되돌림 후속 번역 | 진행 | 774번역 L1/L2 · L3 OPEN |
-| `ORDER-196` | 거절·재기·연락 후속 번역 | 진행 | 804번역 L1/L2 · L3 OPEN |
-| `ORDER-195` | 절제·신뢰·생활 후속 번역 | 진행 | 762번역 L1/L2 · L3 OPEN |
-| `ORDER-194` | 가족·회복·관계 후속 번역 | 진행 | 714번역 L1/L2 · L3 OPEN |
-| `ORDER-193` | 투자·사람 후속 결과 번역 | 진행 | 576번역 L1/L2 · L3 OPEN |
-| `ORDER-192` | 관계의 다음 말·책임 번역 | 진행 | 360번역 L1/L2 · L3 OPEN |
-| `ORDER-191` | 판단의 비용·작은 회신 번역 | 진행 | 444번역 L1/L2 · L3 OPEN |
-| `ORDER-190` | 투자·인연 후속 번역 | 진행 | 582번역 L1/L2 · L3 OPEN |
-| `ORDER-189` | 마지막 질주·선택의 대가 번역 | 진행 | 642번역 L1/L2 · L3 OPEN |
-| `ORDER-188` | 관계·투자 후속 번역 | 진행 | 600번역 L1/L2 · L3 OPEN |
-| `ORDER-187` | 소비·독립 생활 번역 | 진행 | 312번역 L1/L2 · L3 OPEN |
-| `ORDER-186` | 가족·일상 번역 | 진행 | 312번역 L1/L2 · L3 OPEN |
-| `ORDER-185` | 창업·크리에이터·회복 번역 | 진행 | 438번역 L1/L2 · L3 OPEN |
-| `ORDER-184` | 후반 이정표와 돈·직장 갈림길 번역 | 진행 | 567번역 L1/L2 · L3 OPEN |
-| `ORDER-183` | 회상·첫 생활과 사별 변형 번역 | 진행 | 474번역 L1/L2 · L3 OPEN |
-| `ORDER-182` | 생활·숨은 사건 번역 | 진행 | 594번역 L1/L2 · L3 OPEN |
-| `ORDER-181` | 창업·정치·정선과 생활 전환 번역 | 진행 | 534번역 L1/L2 · L3 OPEN |
-| `ORDER-180` | 아버지·인연·연애 번역 | 진행 | 516번역 L1/L2 · L3 OPEN |
-| `ORDER-179` | 생활비·소비·주거 불안 번역 | 진행 | 558번역 L1/L2 · L3 OPEN |
-| `ORDER-178` | 직장·구직·자기계발 번역 | 진행 | 582번역 L1/L2 · L3 OPEN |
-| `ORDER-177` | 고시원·출퇴근·건강 번역 | 진행 | 528번역 L1/L2 · L3 OPEN |
-| `ORDER-176` | 월세·첫 월급·가족 기억 번역 | 진행 | 555번역 L1/L2 · L3 OPEN |
-| `ORDER-174` | 다은 일본어 존대 복구 | 진행 | 기존2문구 L1/L2 · L3 OPEN |
-| `ORDER-173` | 남은 관계·부모 대화 번역 | 진행 | 282번역 L1/L2 · L3 OPEN |
-| `ORDER-172` | 가족·직장·친구 번역 | 진행 | L1/L2 PASS · L3 OPEN |
-| `ORDER-171` | 데이트·계절 장면 번역 | 진행 | L1/L2 PASS · L3 OPEN |
-| `ORDER-170` | 결혼·가족 장면 번역 | 진행 | L1/L2 PASS · L3 OPEN |
-| `ORDER-169` | 일본어 원화 단위 정밀화 | 진행 | L1/L2 PASS · L3 OPEN |
-| `ORDER-168` | 다은 관계·통화 번역 | 진행 | L1/L2 PASS · L3 OPEN |
-| `ORDER-167` | 종막 서명·선발신 번역 | 진행 | L1/L2 PASS · L3 OPEN |
-| `ORDER-166` | 마지막 해 번역 | 진행 | L1/L2 PASS · L3 OPEN |
-| `ORDER-165` | 데모 간체 수량 정밀화 | 진행 | L1/L2 PASS · L3 OPEN |
-| `ORDER-164` | 4년차와 아버지 경과 번역 | 진행 | L1/L2 PASS · L3 OPEN |
-| `ORDER-163` | 3년차와 장기 후속 번역 | 진행 | L1/L2 PASS · L3 OPEN |
-| `ORDER-162` | M07~M24 연결 사건 번역 | 진행 | L1/L2 PASS · L3 OPEN |
-| `ORDER-161` | catalog 전체 번역 | 진행 | L1/L2 PASS · L3 OPEN |
-| `ORDER-160` | 남은 결말18종 번역 | 진행 | L1/L2 PASS · L3 OPEN |
-| `ORDER-159` | 일상·회복 결말 14종 번역 | 진행 | L1/L2 PASS · L3 OPEN |
-| `ORDER-158` | 본편 8장면 번역 | 진행 | L1/L2 PASS · 원어민 OPEN |
-| `ORDER-157` | 본편 일본어·중국어 전체 번역 | 진행 | 전체 INCOMPLETE · 원어민 OPEN |
-| `ORDER-156` | Ch5 생활 routine 실제 배경 | 진행 | 입력 QA 잔여 · 사람 OPEN·HOLD |
-| `ORDER-151` | Ch5 장소·기간·카지노 맥락 | 진행 | 후속 156 · 사람 OPEN·HOLD |
-| `ORDER-150` | Ch5 human REJECT 수리 | 진행 | 후속 151 exact 재플레이 대기 · 두 사람 gate OPEN · HOLD |
-| `ORDER-148` | 5장 종막의 부정 종결 습관을 푼다(사실은 유지) | 미착수 | ORDER-150 exact 제품 뒤 재계측 · 금지 사실은 한 건도 삭제 금지 · 선행 대기 |
-| `ORDER-147` | runtime identity | 진행 | human REJECT |
-| `ORDER-146` | ledger | 진행 | 후속 151 새 exact 후보 · 두 replay OPEN |
-| `ORDER-145` | 후보 | 진행 | HOLD |
-| `ORDER-143` | graph | 진행 | M01~M06 보호 · HOLD |
-| `ORDER-144` | trace | 진행 | PENDING · human OPEN |
-| `ORDER-142` | volume | 진행 | M01~M60 · HOLD |
-| `ORDER-138` | finale | 진행 | human REJECT · HOLD |
-| `ORDER-137` | Ch5 수리 | 진행 | human REJECT · HOLD |
-| `ORDER-135` | 일반 경로 | 진행 | human REJECT · HOLD |
-| `ORDER-119` | 표면 언어 | 진행 | 사용자 GO OPEN |
-| `ORDER-118` | startup | 진행 | 사용자 GO OPEN · R1b HOLD |
-| `ORDER-117` | career | 진행 | 사용자 GO OPEN · R1b HOLD |
-| `ORDER-99` | SAVE-P0 | 진행 | 사용자 확인 대기 |
-| `ORDER-97` | LOC-0.5 | 진행 | L3 대기 |
-| `ORDER-98` | PAD-1 | 진행 | 물리 패드 L3 OPEN |
+| `ORDER-833` | 원고 | 진행 |  |
+| `ORDER-834` | 투자·도박 갈래 챕터 연결 | 진행 | C6 · Claude B1 투자 1~2년 차·B2 도박 1~2년 차 착수(사용자 지시 2026-11-26) |
+| `ORDER-835` | 경제 순환 | 미착수 | 834 B1 뒤 · SYSTEMS_DESIGN §1 |
+| `ORDER-836` | 몸·마음 독자 | 진행 | 833 뒤 · SYSTEMS_DESIGN §3 · Claude B3 이야기 주 몸 경고 |
+| `ORDER-837` | 공백 주 리듬 | 진행 | 834·835 뒤 · SYSTEMS_DESIGN §4 · Claude B1 회수 스케줄러 착수 |
+| `ORDER-838` | 엔딩 도달·재플레이 | 미착수 | 834~837 뒤 · SYSTEMS_DESIGN §5 |
+| `ORDER-839` | 투자 매매 | 진행 | Claude · T1 매매 화면 |
+| `ORDER-840` | 도박 | 진행 | Claude G2 / |
+| `ORDER-841` | 연애 | 미착수 | 839·840 뒤 · 기준 초안 |
+| `ORDER-829` | 체험판 M01~M06 품질 | 진행 | 830 뒤 체험판 사람 1명 1시간 |
+| `ORDER-157` | 본편 일본어·중국어 전체 번역 | 진행 | 새 번역 일시 중지 · #41/#42 병합 |
+| `ORDER-149` | 프롤로그 세 비트의 강조·리듬 | 진행 | 출시 후 보류 · 잔여 의무는 5조건 밖 |
+| `ORDER-302` | 체험판 대본 사실·영어 정합 수리 | 진행 | 출시 후 보류 · 잔여 의무는 5조건 밖 |
+| `ORDER-156` | Ch5 생활 routine 실제 배경 | 진행 | 출시 후 보류 · 잔여 의무는 5조건 밖 |
+| `ORDER-151` | Ch5 장소·기간·카지노 맥락 | 진행 | 출시 후 보류 · 잔여 의무는 5조건 밖 |
+| `ORDER-150` | Ch5 human REJECT 수리 | 진행 | 출시 후 보류 · 잔여 의무는 5조건 밖 |
+| `ORDER-148` | 5장 종막의 부정 종결 습관을 푼다(사실은 유지) | 미착수 | 출시 후 보류 · 잔여 의무는 5조건 밖 |
+| `ORDER-135` | 일반 경로 | 진행 | 출시 후 보류 · 잔여 의무는 5조건 밖 |
+| `ORDER-119` | 표면 언어 | 진행 | 출시 후 보류 · 잔여 의무는 5조건 밖 |
+| `ORDER-118` | startup | 진행 | 출시 후 보류 · 잔여 의무는 5조건 밖 |
+| `ORDER-117` | career | 진행 | 출시 후 보류 · 잔여 의무는 5조건 밖 |
+| `ORDER-99` | SAVE-P0 | 진행 | 출시 후 보류 · 잔여 의무는 5조건 밖 |
+| `ORDER-97` | LOC-0.5 | 진행 | 출시 후 보류 · 잔여 의무는 5조건 밖 |
+| `ORDER-98` | PAD-1 | 진행 | 출시 후 보류 · 실기기 표본 · L3 OPEN |
+| `ORDER-188` | 관계·투자 후속 번역 | 진행 | 출시 후 보류 · 600번역 L1/L2 · L3 OPEN |
+| `ORDER-184` | 후반 이정표와 돈·직장 갈림길 번역 | 진행 | 출시 후 보류 · 567번역 L1/L2 · L3 OPEN |
+| `ORDER-166` | 마지막 해 번역 | 진행 | 출시 후 보류 · L1/L2 PASS · L3 OPEN |
+| `ORDER-827` | 레거시 목록 | 진행 | 목록·삭제0 |
+| `ORDER-828` | 문서·큐·에셋 | 진행 | 문서와 에셋 목록 |
+| `ORDER-731` | 연속 대표 플레이 | 진행 | M60 완료 · 사람 검수 별도 |
 
 ## 다섯 장 — 무엇을 열고 무엇을 닫는가
 
@@ -560,7 +508,7 @@ flowchart TD
 flowchart TD
   v2_demo_first_bill_opening["첫 청구서"]
   v2_demo_first_bill["첫 청구서"]
-  v2_demo_first_bill_ledger["첫 청구서"]
+  v2_demo_first_bill_ledger["다음 빈칸"]
   v2_demo_first_bill_opening -->|"아버지의 마지막 문자를 다시 읽는다"| v2_demo_first_bill
   v2_demo_first_bill_opening -->|"잔액에서 이번 달 고정비를 빼 본다"| v2_demo_first_bill
   v2_demo_first_bill_opening -->|"손목과 허리 상태를 확인한다"| v2_demo_first_bill
@@ -569,7 +517,7 @@ flowchart TD
   v2_demo_first_bill -->|"도시시설운영단 작업표를 제출한다"| v2_demo_first_bill_ledger
   v2_demo_first_bill -->|"다은이 일하는 편의점에 가서 식사를 묻는다"| v2_demo_first_bill_ledger
   v2_demo_first_bill -->|"재혁에게 먼저 이번 주 안부를 보낸다"| v2_demo_first_bill_ledger
-  v2_demo_first_bill -->|"상철이 준 빈 메모지에 이번 달 지출을 맞춘다"| v2_demo_first_bill_ledger
+  v2_demo_first_bill -->|"상철의 질문을 떠올리며 이번 달 지출을 맞춘다"| v2_demo_first_bill_ledger
   v2_demo_first_bill -->|"오늘 밤 급한 유급 일을 잡는다"| v2_demo_first_bill_ledger
   v2_demo_first_bill -->|"알람만 맞추고 침대에 눕는다"| v2_demo_first_bill_ledger
 ```
