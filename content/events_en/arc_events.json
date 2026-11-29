@@ -1141,15 +1141,15 @@
   {
     "id": "arc_father_05_after_visit",
     "title": "After That",
-    "description": "After coming back from Changwon, the calls with Dad changed.\n\nStill not many words.\nBut now there was something more after \"did you eat.\"\n\nToday Dad called first.\nNot Sunday evening. Wednesday afternoon.\n\n\"Minjun. How's the weather in Seoul?\"",
+    "description": "Even after the visit to Changwon, Dad opened every call the same way.\n\n“Have you eaten?” That used to be the whole conversation.\n\nThis time it wasn’t Sunday evening. It was Wednesday afternoon, and Dad called first.\n\n“How’s the weather in Seoul?”",
     "choices": [
       {
         "text": "\"Cold here. Cold there too, right?\" — just talk about small things",
-        "result_text": "Fifteen minutes of weather, the neighborhood, nothing in particular.\n\nAfter hanging up, {name} was smiling.\n\nNot a word about Gangnam.\nAt the top of the call log was the call Dad had made first."
+        "result_text": "They talked for fifteen minutes about the weather and what was going on in the neighborhood.\n\n{name} was still smiling after he hung up.\n\nNeither of them had mentioned Gangnam.\nRight at the top of the call log was the call from Dad."
       },
       {
         "text": "\"I'm doing well lately, Dad. Don't worry.\"",
-        "result_text": "Dad's voice sounded warm.\n\n\"You take care too, Dad. Don't worry.\"\nA brief silence.\n\"...Yeah. You too.\"\n\nThat was all. Even after hanging up, {name} didn't put the phone down for a while."
+        "result_text": "Dad sounded brighter.\n\n“Take care of yourself too, Dad. Don’t worry about me.”\nAfter a pause, Dad answered.\n“…All right. I will. You too.”\n\nEven after the call ended, {name} held on to the phone for a while."
       }
     ]
   },
