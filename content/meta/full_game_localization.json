@@ -52464,6 +52464,131 @@
           }
         }
       }
+    },
+    {
+      "order": "ORDER-833-W204-NAPKIN-20261129",
+      "group": "events",
+      "kind": "source_bound_correction",
+      "roots": [
+        "arc_y5_after_goal_daeun"
+      ],
+      "source_leaves": 1,
+      "source_review": "Only the selected napkin trace is recalled; the fourth revision bears only the player name.",
+      "machine_validation": "PASS",
+      "rendered_review": "OPEN",
+      "native_review": "OPEN",
+      "target_leaves_by_locale": {
+        "ja": 1,
+        "zh-CN": 1,
+        "zh-TW": 1
+      },
+      "new_coverage_by_locale": {
+        "ja": 0,
+        "zh-CN": 0,
+        "zh-TW": 0
+      },
+      "official_receipt_headers_by_locale": {
+        "ja": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "ja",
+          "source_revision": "81de78a73601d89673019d665509a66dd95027a6",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "7cb99678425a46fa45d32de83cca09c59e0a439a29896fc41b80faab21766c68",
+          "selection_sha256": "3e0b9840d7824284a5a2b6990be53264f4199b1fc9ac332d0c6f55e3a3ff05f4",
+          "count": 1,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "25fc4d4bf763041690eb83f4bae4ecf92f139aa5331ccc6ba7a082763282bba5"
+        },
+        "zh-CN": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "zh-CN",
+          "source_revision": "81de78a73601d89673019d665509a66dd95027a6",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "7cb99678425a46fa45d32de83cca09c59e0a439a29896fc41b80faab21766c68",
+          "selection_sha256": "e6db2fcffba6284154a1d56221ecc10497233c8b336c738ef536260694f02f8b",
+          "count": 1,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "a7025949bbe957845fdc38bd9a2f7969eac556a7af7a05d678d75a4cf8e6690f"
+        },
+        "zh-TW": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "zh-TW",
+          "source_revision": "81de78a73601d89673019d665509a66dd95027a6",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "7cb99678425a46fa45d32de83cca09c59e0a439a29896fc41b80faab21766c68",
+          "selection_sha256": "b6d10568dc60c83bddce9bfb2184b2bd3c1f965011dc19cf31465635f1e99248",
+          "count": 1,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "540d7e9a1400a3ee9fe981fdfc14110447308ba3531f0b22dd65e07009dbe2e0"
+        }
+      },
+      "receipt_sha256_by_locale": {
+        "ja": "a75c0957cb4f062a813c05e4447389f6bcbaa1723e812ff172eb97ab6176c812",
+        "zh-CN": "aa226fee381be6e33fd47e376f62b883f2ebeb76924a0f9928edbba580419fcb",
+        "zh-TW": "fef2f6a192c397c574ec2515aad164482918efd35c0f65a14d755f5368633506"
+      },
+      "response_file_sha256_by_locale": {
+        "ja": "88a85c79e19ba66a296287f3f55e653eae7e04f87794dac46231fb18dfd1e2aa",
+        "zh-CN": "b72e58b3fb77d0fed325ad25218d3cefdcaca3fbe5c25f7226703eed747af7e7",
+        "zh-TW": "d3528496fa71d1507091613cd70240208078c547f7117f1d84acb24cd4a184e4"
+      },
+      "previous_target_sha256_by_locale": {
+        "ja": {
+          "events:arc_y5_after_goal_daeun:/description": "1a3d74e22fd72f927b696461bde1606cd507f1ff523c29797bfc319abdda5acc"
+        },
+        "zh-CN": {
+          "events:arc_y5_after_goal_daeun:/description": "7f417cbd270f9c795cef848d5c57233cd0d602138e7ce5b7b2fd0d6472616c18"
+        },
+        "zh-TW": {
+          "events:arc_y5_after_goal_daeun:/description": "33df1255eb774d320671a876803981c9966d1121e8e9db14e57ef34422920e37"
+        }
+      },
+      "superseded_acceptance_by_locale": {
+        "ja": {
+          "events:arc_y5_after_goal_daeun:/description": {
+            "source_sha256": "344f5942fa8ee968af87e7f5b8b53b577479539f0162e9e7cee7e82cf85864f1",
+            "target_sha256": "1a3d74e22fd72f927b696461bde1606cd507f1ff523c29797bfc319abdda5acc"
+          }
+        },
+        "zh-CN": {
+          "events:arc_y5_after_goal_daeun:/description": {
+            "source_sha256": "344f5942fa8ee968af87e7f5b8b53b577479539f0162e9e7cee7e82cf85864f1",
+            "target_sha256": "7f417cbd270f9c795cef848d5c57233cd0d602138e7ce5b7b2fd0d6472616c18"
+          }
+        },
+        "zh-TW": {
+          "events:arc_y5_after_goal_daeun:/description": {
+            "source_sha256": "344f5942fa8ee968af87e7f5b8b53b577479539f0162e9e7cee7e82cf85864f1",
+            "target_sha256": "33df1255eb774d320671a876803981c9966d1121e8e9db14e57ef34422920e37"
+          }
+        }
+      },
+      "acceptance_by_locale": {
+        "ja": {
+          "events:arc_y5_after_goal_daeun:/description": {
+            "source_sha256": "4b211849b2c59b27719798a7f61e42e8ca8c8d51a8dc4fe72887cd0a52ad685f",
+            "target_sha256": "2b3541481eb6c161cfe39466cb5aa3acc37982cdb24d693b87eee78ddd707756"
+          }
+        },
+        "zh-CN": {
+          "events:arc_y5_after_goal_daeun:/description": {
+            "source_sha256": "4b211849b2c59b27719798a7f61e42e8ca8c8d51a8dc4fe72887cd0a52ad685f",
+            "target_sha256": "05ab11073f9f8aca2c4e02c78d98f989108a1d585eae40f635d5fa0236d698c2"
+          }
+        },
+        "zh-TW": {
+          "events:arc_y5_after_goal_daeun:/description": {
+            "source_sha256": "4b211849b2c59b27719798a7f61e42e8ca8c8d51a8dc4fe72887cd0a52ad685f",
+            "target_sha256": "087b003757e83ce5f32d6bbba84efa0a984df0c2a6ef0642f6a220cf55a68662"
+          }
+        }
+      }
     }
   ],
   "accepted": {
@@ -61669,8 +61794,8 @@
         "target_sha256": "732b0d509822c2410ff18c17fd56cb32e19a3f27c349d0a2ea163c873c2a80ac"
       },
       "events:arc_y5_after_goal_daeun:/description": {
-        "source_sha256": "344f5942fa8ee968af87e7f5b8b53b577479539f0162e9e7cee7e82cf85864f1",
-        "target_sha256": "1a3d74e22fd72f927b696461bde1606cd507f1ff523c29797bfc319abdda5acc"
+        "source_sha256": "4b211849b2c59b27719798a7f61e42e8ca8c8d51a8dc4fe72887cd0a52ad685f",
+        "target_sha256": "2b3541481eb6c161cfe39466cb5aa3acc37982cdb24d693b87eee78ddd707756"
       },
       "events:arc_y5_after_goal_daeun:/title": {
         "source_sha256": "56f374dc84b91ad70fa13cd70c4c45c883688f93bd2e0b0d7f238344a87f93bc",
@@ -114931,8 +115056,8 @@
         "target_sha256": "09ad1057b0324452f5a09bc095d87fc2792c4eda61d0714baeaa091f5cde5d6e"
       },
       "events:arc_y5_after_goal_daeun:/description": {
-        "source_sha256": "344f5942fa8ee968af87e7f5b8b53b577479539f0162e9e7cee7e82cf85864f1",
-        "target_sha256": "7f417cbd270f9c795cef848d5c57233cd0d602138e7ce5b7b2fd0d6472616c18"
+        "source_sha256": "4b211849b2c59b27719798a7f61e42e8ca8c8d51a8dc4fe72887cd0a52ad685f",
+        "target_sha256": "05ab11073f9f8aca2c4e02c78d98f989108a1d585eae40f635d5fa0236d698c2"
       },
       "events:arc_y5_after_goal_daeun:/title": {
         "source_sha256": "56f374dc84b91ad70fa13cd70c4c45c883688f93bd2e0b0d7f238344a87f93bc",
@@ -174977,8 +175102,8 @@
         "target_sha256": "d0e52a436c20f2557a08f799e15d2a8047caba3331db83c8ec31150528b2eea3"
       },
       "events:arc_y5_after_goal_daeun:/description": {
-        "source_sha256": "344f5942fa8ee968af87e7f5b8b53b577479539f0162e9e7cee7e82cf85864f1",
-        "target_sha256": "33df1255eb774d320671a876803981c9966d1121e8e9db14e57ef34422920e37"
+        "source_sha256": "4b211849b2c59b27719798a7f61e42e8ca8c8d51a8dc4fe72887cd0a52ad685f",
+        "target_sha256": "087b003757e83ce5f32d6bbba84efa0a984df0c2a6ef0642f6a220cf55a68662"
       },
       "events:arc_y5_after_goal_daeun:/title": {
         "source_sha256": "56f374dc84b91ad70fa13cd70c4c45c883688f93bd2e0b0d7f238344a87f93bc",
@@ -225822,7 +225947,7 @@
       }
     }
   },
-  "accepted_sha256": "c155d16d01678b9bff0a0eee7c329c63296d63c7234ebb0e4b3c2072b6a840e9",
+  "accepted_sha256": "fea6340f91bc8eb15afa38a5d87a6632f91051c54a34a3d5b80e4091b79b7a30",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {
