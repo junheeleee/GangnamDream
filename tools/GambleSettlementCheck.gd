@@ -29,13 +29,14 @@ func _ready() -> void:
 	_check_ladder()
 	_check_ending()
 	_check_aftermath()
+	_check_pace()
 	GameState.flags.erase(FLOW.STATE_KEY)
 	if not _failures.is_empty():
 		for failure in _failures:
 			push_error("GAMBLE_SETTLEMENT_CHECK_FAIL " + failure)
 		get_tree().quit(1)
 		return
-	print("GAMBLE_SETTLEMENT_CHECK_OK scenes=%d langs=5 beats=1 ladder=1 ending=1 aftermath=1" % SCENES.size())
+	print("GAMBLE_SETTLEMENT_CHECK_OK scenes=%d langs=5 beats=1 ladder=1 ending=1 aftermath=1 pace=1" % SCENES.size())
 	get_tree().quit(0)
 
 
@@ -184,3 +185,28 @@ func _check_aftermath() -> void:
 	var refused := {}
 	REG.settle_debt(refused, 120, 0)
 	_expect(not refused.has(SET.YOON_LENT_FLAG), "refusing the loan reads as lending")
+
+
+
+func _check_pace() -> void:
+	var factors: Array = SET.pace().get("bet_factor_by_year", [])
+	_expect(factors.size() == 5 and float(factors[0]) < float(factors[2]), "the pace ledger has no early discount")
+	# Year 1: a +20 week becomes +10; a quiet week every two lowers by one.
+	var flags := _receipts([])
+	_expect(SET.weekly_pace(flags, 10, 30) == 30, "the first call does not just remember the start")
+	# W11 is the first quiet week (no decay yet), W12 the second (-1).
+	var raised := SET.weekly_pace(flags, 11, 50)
+	_expect(raised == 30 + ceili(20.0 * float(factors[0])), "a year-1 week is not scaled (%d)" % raised)
+	_expect(SET.weekly_pace(flags, 12, raised) == raised - 1, "two quiet weeks do not lower addiction")
+	_expect(SET.weekly_pace(flags, 13, raised - 1) == raised - 1, "a single quiet week already decays")
+	# A week with a session does not decay; year 4 is not discounted.
+	var late := _receipts([-100000])
+	(late[FLOW.STATE_KEY]["activity_receipts"] as Dictionary)["160"] = {"turn": 160, "activity_id": "racetrack", "status": "closed", "net": -50000}
+	SET.weekly_pace(late, 159, 40)
+	_expect(SET.weekly_pace(late, 160, 52) == 52, "a year-4 gambling week is still discounted or decays")
+	var round_trip: Dictionary = JSON.parse_string(JSON.stringify(late))
+	_expect(SET.weekly_pace(round_trip, 161, 52) == 52, "the pace does not survive a save")
+	var source := FileAccess.get_file_as_string("res://scenes/MainGame.gd")
+	_expect(source.contains("GameState.turn_advanced.connect(_on_turn_advanced_gamble_pace)")
+		and source.contains("if not FULL_STORY_FLOW.is_full_run():\n\t\treturn\n\tvar kept := GAMBLE_SETTLEMENT.weekly_pace("),
+		"the week close does not apply the full-run pace")

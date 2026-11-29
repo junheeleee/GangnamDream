@@ -2609,6 +2609,9 @@
       },
       "race_bets_per_visit": 3,
       "gamble_strategy": "skilled",
+      "never_choose_flags": [
+        "chose_deeper"
+      ],
       "main_action_priority": [
         "side_shift",
         "invest",
@@ -2695,6 +2698,9 @@
       },
       "race_bets_per_visit": 3,
       "gamble_strategy": "skilled",
+      "never_choose_flags": [
+        "chose_deeper"
+      ],
       "main_action_priority": [
         "side_shift",
         "invest",
@@ -2781,6 +2787,9 @@
       },
       "race_bets_per_visit": 3,
       "gamble_strategy": "skilled",
+      "never_choose_flags": [
+        "chose_deeper"
+      ],
       "main_action_priority": [
         "side_shift",
         "invest",

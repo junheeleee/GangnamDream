@@ -120,6 +120,9 @@ GAMBLE_STRATEGIES = {
 }
 for _name, (_description, _strategy) in GAMBLE_STRATEGIES.items():
     POLICIES[_name] = dict(POLICIES["gamble"], description=_description, gamble_strategy=_strategy)
+# The skilled player asks for help at rock bottom; random and chase may take
+# "one more hand" (ruin), so ruin and recovery are both observed.
+POLICIES["gamble_skilled"]["never_choose_flags"] = ["chose_deeper"]
 
 
 def build_profiles(seeds: int, explore: float) -> dict:

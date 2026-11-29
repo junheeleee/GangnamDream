@@ -395,6 +395,7 @@ func _ready():
 	trading_floor.setup(investment_system)
 	add_child(trading_floor)
 	trading_floor.closed.connect(_on_trading_floor_closed)
+	GameState.turn_advanced.connect(_on_turn_advanced_gamble_pace)
 	# A present owner, even damaged, must not become a new run merely because
 	# its display log is empty. Its existing fail-closed reader owns the save.
 	if GameState.action_log.is_empty() and not FULL_STORY_FLOW.owns_session():
@@ -18601,6 +18602,14 @@ func _on_jeongseon_casino_closed():
 ## ORDER-839 T1: the portfolio habit scene opened the trading board for this
 ## week. Every order already settled through InvestmentSystem; closing only
 ## receipts the session and returns to the same story week.
+## ORDER-840 G5: the full run's addiction pace (GambleSettlement).
+func _on_turn_advanced_gamble_pace(new_turn: int) -> void:
+	if not FULL_STORY_FLOW.is_full_run():
+		return
+	var kept := GAMBLE_SETTLEMENT.weekly_pace(GameState.flags, new_turn - 1, int(GameState.addiction_tendency))
+	if kept != int(GameState.addiction_tendency):
+		GameState.addiction_tendency = kept
+
 func _open_trading_floor():
 	if not FULL_STORY_FLOW.is_full_run() or not _full_story_activity_can_open("trading_floor"):
 		return
