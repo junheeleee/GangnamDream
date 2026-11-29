@@ -8,7 +8,7 @@
 
 [x] [W190 CI 후속](../queue_archive/ORDER-833-W190-CI.md): manifest·갤러리 수리, main CI 통과.
 
-[~] 2026-11-29 W104→W112: 두 조사 경로에서 이미 본 기사·등록부와 노트북을 닫은 판단을 W112 아버지 통화가 정확히 회수한다. 제품은 `content/events{,_en,_ja,_zh-CN,_zh-TW}/arc_drama.json`의 `arc_father_06_confession.description_if_known.sangchul_clue_noted` 한 값씩 및 `content/meta/full_game_localization.json` 공식 CJK 수용 3건만. 두 경로×두 판단·미조사·부친 친밀 우선순위를 기존 런타임으로 검증. 큐/이 사양/WORK_LOG/CLAUDE 현재행만 기록. 선택·효과·타이밍·Claude 갈래 파일 불변.
+[x] [W112](../queue_archive/ORDER-833-W112.md).
 
 ### [x] 2026-11-22 W188 P0 1단위 — 사망 통보·회수·W190 유품
 
