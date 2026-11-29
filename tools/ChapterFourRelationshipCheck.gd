@@ -151,12 +151,45 @@ func _check_person_deal(game: Node, story: Node, event: Dictionary,
 		"state_unchanged": state_unchanged, "passed": passed,
 	}))
 
+# The W153 event ID identifies who/what was waiting even when today's
+# relationship flags tell a different story. Old saves may have only the pair.
+func _check_missed_saturday(story: Node, language: String) -> void:
+	var old_log: Array = GameState.event_log
+	var old_flags: Dictionary = GameState.flags
+	const REVIEW = "arc_36_unexpected_hand"
+	const PAIR = "arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_person"
+	for review: bool in [false, true]:
+		var event: Dictionary = DataRegistry.find_event(REVIEW if review else PERSON_DEAL_ID)
+		for store: bool in [false, true]:
+			GameState.flags = {"arc_y4_three_promises_missed_father": true,
+				"arc_y4_three_promises_missed_person": true,
+				"arc_y4_three_promises_protected_deal": review,
+				"daeun_romance_started": true, "daeun_divorced": store}
+			GameState.event_log = [{"turn": 153, "choice_index": 2 if review else 0,
+				"event_id": "arc_y4_three_promises" if store else "arc_y4_three_promises_deal_only"}]
+			var key := "daeun_romance_started" if store else ""
+			if review:
+				key = "arc_y4_three_promises_protected_deal"
+				if store:
+					key += "&daeun_romance_started"
+			var expected := str(event.description_if_known.get(key, "")) if key != "" else str(event.description)
+			if expected.is_empty() or story.call("_resolved_story_description", event) != story.call("_fmt", expected):
+				failures.append("%s: W157 used today's relationship instead of the Saturday receipt (%s/%s)" % [language, review, store])
+			if review:
+				GameState.event_log = []
+				expected = str(event.description_if_known[PAIR])
+				if story.call("_resolved_story_description", event) != story.call("_fmt", expected):
+					failures.append("%s: W157 legacy pair invented a particular appointment" % language)
+	GameState.flags = old_flags
+	GameState.event_log = old_log
+
 func _check_person_deal_locales(game: Node, story: Node) -> void:
 	var relationships: Array = RELATIONSHIPS.duplicate(true)
 	relationships.append_array(PERSON_DEAL_EXTRA_RELATIONSHIPS)
 	for language: String in PERSON_DEAL_LOCALES:
 		LocaleManager.language = language
 		DataRegistry.reload()
+		_check_missed_saturday(story, language)
 		var event: Dictionary = DataRegistry.find_event(PERSON_DEAL_ID)
 		var known: Dictionary = {}
 		if event.get("description_if_known") is Dictionary:

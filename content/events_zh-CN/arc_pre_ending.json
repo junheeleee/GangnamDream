@@ -371,7 +371,7 @@
   },
   {
     "id": "arc_y5_property_not_executed_notice",
-    "title": "告知没有可执行的合同",
+    "title": "我没转账",
     "description": "发出未转账通知的那天，{name}把窗口拿到的纸和Daeun、Minseo的笔记集中到同一个屏幕上。封面和编号还在，却没有买卖金额、付款条件和完整的原件。仅凭这些纸，无法拟出一份交给银行的转账指令。\n\n发给Sangchul的输入框还是空的。{name}可以先告诉他，文件停在了哪一步。窗口关闭的时间、两人拿出的夜晚，以及交出去或保管着的对照副本，在通知之后也都会原样留下。",
     "chapter5_finale_reads": {
       "texts": [

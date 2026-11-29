@@ -946,7 +946,7 @@
   {
     "id": "arc_y5_final_week_daeun_outbound",
     "title": "Reaching Out to Daeun First",
-    "description": "A few minutes after the last signature, {name} closed the notebook and opened his conversation with Daeun. The input box was empty.\n\nInstead of sending a number—3 billion won—or a photo of a key, he had to decide what to say first. He could suggest a time and place to eat next week, or apologize for working out where to put her name before hearing her answer. He could also say that he needed some time alone today and tell her when he would reach out again.",
+    "description": "A few minutes after the last signature, {name} looked at his own name at the bottom of the page. He closed the notebook and opened his chat with Daeun. The message box was empty.\n\nHe didn’t want to send her a figure like 3 billion won, or a photo of a key. This time he wanted to say something to her first.",
     "chapter5_finale_reads": {
       "texts": [
         [
@@ -963,15 +963,15 @@
     "choices": [
       {
         "text": "Propose a date and place for a meal next week",
-        "result_text": "{name} wrote, ‘Next Sunday at seven, I'd like to eat with you near the convenience store where we first exchanged names. Tell me later if another day is better.’\n\nThe screen remained empty below the sent time. Inside his own bubble, a date and place had taken the shape of an invitation."
+        "result_text": "{name} sent her a message. “How about next Sunday at seven in the evening? We could get dinner near the convenience store where we first asked each other’s names. Another day’s fine too.”\n\nAll he could see was his message and the time he’d sent it."
       },
       {
         "text": "Apologize for calculating with Daeun's name before waiting for her answer",
-        "result_text": "{name} wrote, ‘I calculated the place your name could occupy before I waited for your answer. I'm sorry. I won't press you for a reply.’ He sent the sentence without shortening it, and a sent time appeared beneath the apology."
+        "result_text": "{name} wrote, “I was already thinking about where to put your name on the papers. I hadn’t even asked how you felt. I’m sorry. Take your time getting back to me.” He read it once and hit send."
       },
       {
         "text": "Send the distance he needs tonight and the time he will contact her again",
-        "result_text": "{name} sent, ‘I want to close the papers and be alone tonight. I'll contact you first tomorrow at eight.’ He placed the next act and time after the request for distance.\n\nBefore he turned the phone over, only the sent time sat beneath his bubble. The duty to return at eight remained on this side of the screen."
+        "result_text": "{name} wrote, “I’d like to put the papers away and have tonight to myself. I’ll text you tomorrow at eight in the evening.” He sent it.\n\nHe checked the time under his message and laid the phone face down."
       }
     ]
   },

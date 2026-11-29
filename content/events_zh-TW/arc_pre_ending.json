@@ -385,7 +385,7 @@
   },
   {
     "id": "arc_y5_property_not_executed_notice",
-    "title": "沒有可執行合約的通知",
+    "title": "我沒有轉帳",
     "description": "發出未轉帳通知的那天，{name}把櫃檯拿到的紙張，以及 Daeun、Minseo 的筆記，集中在同一個畫面。封面與號碼還在，卻沒有買賣金額、付款條件與完整原件。只憑這些紙，做不出能交給銀行的轉帳指示。\n\n要傳給 Sangchul 的輸入欄還空著。{name}可以先告知，文件停在哪一步。櫃檯關閉的時間、兩人付出的晚上，以及交出或留存的比對本，在通知之後，都還會原樣留下。",
     "chapter5_finale_reads": {
       "texts": [

@@ -4543,14 +4543,49 @@ func _append_gallery_selector(matches: Array[String], selector_id: String) -> vo
 	if not normalized.is_empty() and not matches.has(normalized):
 		matches.append(normalized)
 
+# W157 remembers the appointment on the Saturday in W153, not today's partner.
+const W157_REVIEW := "arc_36_unexpected_hand"
+const W157_WARD := "arc_36_unexpected_hand_person_deal"
+const W157_REVIEW_STORE := "arc_y4_three_promises_protected_deal&daeun_romance_started"
+const W157_REVIEW_CLINIC := "arc_y4_three_promises_protected_deal"
+
+func _w157_recorded_selector(id: String) -> String:
+	if id != W157_REVIEW and id != W157_WARD:
+		return ""
+	var expected_choice := 2 if id == W157_REVIEW else 0
+	var selected := ""
+	for item in GameState.event_log:
+		if not item is Dictionary:
+			continue
+		var producer := str(item.get("event_id", ""))
+		if producer not in ["arc_y4_three_promises", "arc_y4_three_promises_deal_only"]:
+			continue
+		if not selected.is_empty() or item.get("turn") != 153 or item.get("choice_index") != expected_choice:
+			return ""
+		var store := producer == "arc_y4_three_promises"
+		if id == W157_REVIEW:
+			selected = W157_REVIEW_STORE if store else W157_REVIEW_CLINIC
+		else:
+			selected = "daeun_romance_started" if store else "description"  # No relationship flag for the clinic.
+	return selected
+
 func _live_gallery_selector_matches(event: Dictionary) -> Array[String]:
 	var matches: Array[String] = []
+	var id := str(event.get("id", ""))
+	var recorded := _w157_recorded_selector(id)
 	for map_key in ["portrait_if_known", "cg_if_known", "description_if_known"]:
 		var raw_map: Variant = event.get(map_key, {})
 		if not raw_map is Dictionary:
 			continue
 		for raw_selector in (raw_map as Dictionary).keys():
 			var selector_id := str(raw_selector)
+			if map_key == "description_if_known" and (id == W157_WARD or id == W157_REVIEW):
+				if not recorded.is_empty():
+					if selector_id == recorded:
+						_append_gallery_selector(matches, selector_id)
+					continue
+				if id == W157_REVIEW and selector_id in [W157_REVIEW_STORE, W157_REVIEW_CLINIC]:
+					continue  # An older log proves only the missed pair.
 			if _live_known_flag_condition_matches(selector_id):
 				_append_gallery_selector(matches, selector_id)
 	var held_map: Variant = event.get("description_if_held", {})
@@ -5368,6 +5403,21 @@ func _resolved_story_description(event: Dictionary) -> String:
 			if _known_flag_condition_matches(str(condition_key)):
 				know_variant = str(know_map[condition_key])
 				break
+		if event_id in [W157_REVIEW, W157_WARD]:
+			var recorded := ""
+			if _read_only_replay:
+				var candidates := [W157_REVIEW_STORE, W157_REVIEW_CLINIC] if event_id == W157_REVIEW else ["daeun_divorced", "daeun_romance_started"]
+				for key in candidates:
+					if _gallery_selector_matches(event_id, key):
+						recorded = key
+						break
+			else:
+				recorded = _w157_recorded_selector(event_id)
+			if not recorded.is_empty():
+				know_variant = str(know_map.get(recorded, ""))
+			elif event_id == W157_REVIEW:
+				var pair := "arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_person"
+				know_variant = str(know_map.get(pair, "")) if _known_flag_condition_matches(pair) else ""
 		# A legacy interrupted queue may carry the report without the café
 		# receipt. Show the public listing, not a conversation we cannot attest.
 		if know_variant.is_empty() and event_id == W133_LISTING and _w133_listing_is_public(event):

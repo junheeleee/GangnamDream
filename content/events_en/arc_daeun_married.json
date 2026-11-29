@@ -32,40 +32,40 @@
   {
     "id": "arc_daeun_the_test",
     "title": "The Shortcut",
-    "description": "The deadline was close. One step short of Gangnam.\n\nSangchul pushed a coffee across the table.\n\"There is one way. Take out a loan on Daeun's side, hold the property under Daeun's name — and you skip the taxes, the regulations, all of it.\"\n\n\"Daeun doesn't even need to know. Just get her stamp on the papers.\"\n\nUsing Daeun as a name on a document. And Gangnam would be in reach.\nSangchul smiled. It was a smile he'd seen somewhere before.",
+    "description": "Sangchul hadn't touched his coffee.\n\nSangchul pushed a coffee across the table.\n\"There is one way. Take out a loan on Daeun's side, hold the property under Daeun's name — and you skip the taxes, the regulations, all of it.\"\n\n\"Daeun doesn't even need to know. Just get her stamp on the papers.\"\n\nIt wasn't Sangchul's name that would go on the papers. It wasn't his own, either.\nSangchul smiled. It was a smile he'd seen somewhere before.",
     "choices": [
       {
         "text": "\"Forget it. Daeun isn't a document.\"",
-        "result_text": "Sangchul shrugged. \"Well. Your call.\"\n\nThe road home was long. Gangnam drifted a step further away.\n\n{name} understood now why that smile was familiar. That year, someone had smiled just like that while introducing a man to his father."
+        "result_text": "Sangchul shrugged. \"Well. Your call.\"\n\nEven outside the café, he could still hear the way Sangchul had said “just.”\n\nAs he walked, {name} wondered what his father would have said to that."
       },
       {
         "text": "\"...Just her stamp, right.\" (Borrows Daeun's name)",
-        "result_text": "Daeun turned the first page and stopped. \"You said it was fine.\" She stamped the papers without reading the rest.\n\nOn the subway home, {name}'s face showed in the window. The corners of his mouth were turned up. It was a smile he'd seen somewhere before.\n\nGangnam came a step closer. And something, soundlessly, cracked."
+        "result_text": "Daeun turned the first page and stopped. \"You said it was fine.\" She stamped the papers without reading the rest.\n\nOn the subway home, {name}'s face showed in the window. The corners of his mouth were turned up. It was a smile he'd seen somewhere before.\n\nHe looked away from the window and heard Daeun's words again. You said it was fine."
       }
     ]
   },
   {
     "id": "arc_daeun_final_choice",
     "title": "The Last Step",
-    "description": "One document remained, looking like the last shortcut to Gangnam.\n\n{name} had put the property under Daeun's name. If he turned the trust he borrowed then into permission to sell today, there would be no going back.\n\nThe contract lay before him. From the kitchen came the sound of a knife touching the cutting board.\n\"Minjun, is it okay if I put scallions in the rolled omelet?\"\n\nDaeun was asking about one small preference at dinner.",
+    "description": "Sangchul had called it a way to get a place in Gangnam.\n\nDaeun’s name was on the paper she’d stamped back then. It was on the contract in front of him now, too. He hadn’t asked if he could sign this one.\n\nThe contract lay before him. From the kitchen came the sound of a knife touching the cutting board.\n\"Minjun, is it okay if I put scallions in the rolled omelet?\"\n\nDaeun was asking about one small preference at dinner.",
     "choices": [
       {
         "text": "Count the knife beats from the kitchen instead of reading the contract.",
         "result_text": "The knife touched the board. One, two. The rhythm of an ordinary evening gathered over the signature line."
       },
       {
-        "text": "Trace the name 'Kim Daeun' in the ownership field.",
-        "result_text": "Her name took one short line. The debt, collateral, and numbers beneath it ran much longer."
+        "text": "Run a fingertip over ‘Kim Daeun’ on the contract.",
+        "result_text": "He moved his finger off her name. Kim Daeun. The lines about debt and collateral began just below it."
       }
     ],
     "description_if_known": {
-      "namsan_lock_daeun": "One document remained, looking like the last shortcut to Gangnam.\n\n{name} had put the property under Daeun's name. If he turned the trust he borrowed then into permission to sell today, there would be no going back.\n\nAs he reached for the pen, the lock on the Namsan railing came back to him. The night they had said they would find it in ten years. That lock would still be there.\n\nFrom the kitchen came the sound of a knife on a cutting board.\n\"Minjun, is it okay if I put scallions in the rolled omelet?\"\n\nDaeun was asking about one small preference at dinner."
+      "namsan_lock_daeun": "Sangchul had called it a way to get a place in Gangnam.\n\nDaeun’s name was on the paper she’d stamped back then. It was on the contract in front of him now, too. He hadn’t asked if he could sign this one.\n\nAs he reached for the pen, the lock on the Namsan railing came back to him. The night they had said they would find it in ten years. That lock would still be there.\n\nFrom the kitchen came the sound of a knife on a cutting board.\n\"Minjun, is it okay if I put scallions in the rolled omelet?\"\n\nDaeun was asking about one small preference at dinner."
     }
   },
   {
     "id": "arc_daeun_final_choice_kitchen",
     "title": "The Kitchen Rhythm",
-    "description": "Daeun had asked whether to add scallions because even a preference that small was not hers to decide for the person beside her.\n\nBack then, she had handed over her seal without asking why. She trusted {name}. That trust was not permission for today.\n\n\"Minjun?\"\n\"Yeah. Put them in.\"\n\nThat answer was easy. Only the answer at the contract remained.",
+    "description": "Daeun had asked about the scallions. She was waiting for an answer.\n\n{name} remembered her hand coming to a stop on the first page. She’d stamped it without turning to the rest. The sheet in front of him now was a different one.\n\n\"Minjun?\"\n\"Yeah. Put them in.\"\n\nThat answer was easy. Only the answer at the contract remained.",
     "choices": [
       {
         "text": "Go back to the contract waiting on the table.",
@@ -76,7 +76,7 @@
   {
     "id": "arc_daeun_final_choice_name",
     "title": "Her Name",
-    "description": "Kim Daeun. One short name held a dawn convenience store, rolled omelet, years of waiting, and the seal she had handed him in trust.\n\nThe document reduced all of that to a single ownership field. {name} had been reading people that way for a long time.\n\n\"Daeun.\"\n\"Yes?\"\n\"...Nothing.\"\n\nHer humming stopped for half a beat, then continued in the kitchen.",
+    "description": "Kim Daeun. Looking at her name, he could picture her behind the convenience store counter before dawn.\n\n{name} rested a fingertip just below her name. Halfway through the lines about debt and collateral, he turned toward the kitchen.\n\n\"Daeun.\"\n\"Yes?\"\n\"...Nothing.\"\n\nHer humming stopped for half a beat, then continued in the kitchen.",
     "choices": [
       {
         "text": "Lift his finger from her name and pick up the pen.",
@@ -95,11 +95,11 @@
       },
       {
         "text": "Sign it. Trust the numbers one more time.",
-        "result_text": "He signed. When he set the pen down, the page slowly settled flat against the desk.\n\nIt did not take Daeun long to learn the truth. A few days later, she spread a copy of the contract across the dining table. Dinner sat untouched and cold.\n\n\"...When did you start seeing me as paperwork?\"\n\n{name} opened his mouth, then closed it. He tried to choose a date, but first came all the nights he had postponed an answer and all the mornings he had calculated alone.\n\nDaeun watched his face for a long time. Still, she did not cry. She looked like someone who had been crying in pieces for years, never enough at once for him to notice.\n\nShe took the seal she had reclaimed that day from the drawer and pressed it onto the last page of the agreement ending their life together.\n\nThe sound was short and dry. Softer than the knife stopping in the kitchen, and clear enough that nothing could be taken back."
+        "result_text": "He signed. When he set the pen down, the page slowly settled flat against the desk.\n\nIt did not take Daeun long to learn the truth. A few days later, she spread a copy of the contract across the dining table. Dinner sat untouched and cold.\n\n\"...When did you start seeing me as paperwork?\"\n\n{name} opened his mouth, then closed it. He tried to choose a date, but first came all the nights he had postponed an answer and all the mornings he had calculated alone.\n\nDaeun watched his face for a long time. Still, she did not cry. She looked like someone who had been crying in pieces for years, never enough at once for him to notice.\n\nShe took her seal from the drawer and pressed it onto the last page of the agreement ending their life together.\n\nThe sound was short and dry. Softer than the knife stopping in the kitchen, and clear enough that nothing could be taken back."
       },
       {
         "text": "(Pen in hand — that post-it in the drawer came to mind.)",
-        "result_text": "Pen still in hand, {name} opened the desk drawer.\nOne old post-it note. Years had passed since he peeled it off the fridge and put it here.\n'Eat properly.' Written carefully, in rounded letters.\n\nThe person who wrote those words was in the kitchen making rolled omelet. Selling off everything she had with one secret signature, and those words, could not exist in the same world.\n\n{name} stuck the post-it onto the contract, and put the pen down.\n\"Daeun. Let's just... go a little late.\"\nThe humming in the kitchen paused a moment, then went on. Knowing nothing. That was good."
+        "result_text": "Pen still in hand, {name} opened the desk drawer.\nOne old post-it note. Years had passed since he peeled it off the fridge and put it here.\n'Eat properly.' Written carefully, in rounded letters.\n\nThe woman who’d written that note was making a rolled omelet in the kitchen. He smoothed a curled corner with his thumb.\n\n{name} stuck the post-it onto the contract, and put the pen down.\n\"Daeun. Let's just... go a little late.\"\nThe humming from the kitchen stopped for a moment, then started again. The signature line under the note was still blank."
       }
     ]
   },

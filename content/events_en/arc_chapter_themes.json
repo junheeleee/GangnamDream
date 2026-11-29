@@ -78,29 +78,31 @@
   {
     "id": "arc_36_unexpected_hand",
     "title": "The Cost of Two Empty Places",
-    "description": "Monday morning, the ward call with Father and the other plan {name} had missed over the weekend both turned gray. The hospital's rescheduling fee and the fare for going back showed up as separate lines on his card statement. Both conversations still held messages he hadn't answered.\n\n{name} opened and closed the two contact windows in turn. There weren't many slots he could clear on this week's calendar.",
+    "description": "On Monday morning, {name} folded the pages he’d marked in the review room. He’d meant to call the ward about his father’s medication that day. He hadn’t made the call or got to his next appointment.\n\nHe ran a finger down this week’s calendar. He could make time for one of them.",
     "description_if_known": {
-      "arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_person": "Monday morning, Father’s appointment and the other plan {name} had missed that day both turned gray. The hospital's rescheduling fee and the fare for going back showed up as separate lines on his card statement. Both conversations still held messages he hadn't answered.\n\n{name} opened and closed the two contact windows in turn. There weren't many slots he could clear on this week's calendar."
+      "arc_y4_three_promises_missed_father&arc_y4_three_promises_missed_person": "{name} recognized his underlining. The review room was where he’d gone at half past four that day. He hadn’t checked his father’s medication. By the time he looked up from the papers, he’d missed his next appointment too.\n\nOn Monday morning he pulled up the ward number and opened his calendar. He had time to reschedule one appointment this week.",
+      "arc_y4_three_promises_protected_deal&daeun_romance_started": "{name} recognized the lines he’d marked on the contract. By the time he closed the last page that day, no one was picking up at the ward. Daeun had texted to say she was leaving the convenience store.\n\nOn Monday morning he found her text and the ward number again. He could clear one day this week.",
+      "arc_y4_three_promises_protected_deal": "On the contract {name} had brought back from the review room, he’d marked the issuer and the extra fees. He’d left the guarantor line blank. He hadn’t called the ward that day, and the clinic had closed before he could have his shaking hand seen to.\n\nOn Monday morning he wrote the clinic’s check-in time beside the time to call the ward. This week he could make one appointment."
     },
     "choices": [
       {
         "text": "Call the ward again and confirm a time to review Father's medication",
-        "result_text": "{name} called the ward and began with the medication check he had missed over the weekend. The nurse gave him the next available call, Tuesday at 4:10, and he saved the time beside the ward number.\n\nHe did not hear Father's voice. Only the ward number stood out, bold, in Tuesday's square."
+        "result_text": "{name} called the ward and began with the medication check he’d missed that Saturday. The nurse gave him the next available call, Tuesday at 4:10, and he saved the time beside the ward number.\n\nHe did not hear Father's voice. Only the ward number stood out, bold, in Tuesday's square."
       },
       {
         "text": "Set aside a time this week for the visit he missed that day",
-        "result_text": "{name} opened the other contact window he had missed alongside the ward. He deleted 'any time,' sent two times he could clear this week plus travel time, and locked only the confirmed slot into the calendar.\n\nThat one slot was the darkest square on this week's calendar."
+        "result_text": "{name} got back in touch about the appointment he’d missed. He started to write ‘any time,’ then deleted it. He sent two times he could manage this week and allowed for the journey.\n\nHe had the appointment back. He couldn’t make time for the ward call this week."
       }
     ]
   },
   {
     "id": "arc_36_unexpected_hand_father_deal",
     "title": "Between the Ward and the Review Room",
-    "description": "Monday morning, the missed ward call with Father and the canceled contract-review seat remained on one screen. One side showed the next window for reviewing his medication; the other showed the deadline for paying for another source-document review.\n\nOnly one of them could be rebooked this week.\n\nThe canceled deposit was not coming back. The ward had only one more call window that week.",
+    "description": "On Monday morning the ward number still had the time of the missed medication check beside it. The last text from the contract contact was the cancellation of that day’s seat.\n\nThere was time to reschedule one appointment this week.\n\nBeside the ward’s call time he pencilled in the trip to the review room and back. He wouldn’t be back in time for the call.",
     "choices": [
       {
         "text": "Call the ward again and confirm a time to review Father's medication",
-        "result_text": "{name} called the ward and began with the medication check he had missed over the weekend. The nurse gave him the next available call, Tuesday at 4:10, and he saved the time beside the ward number.\n\nThe review seat closed. The only square that reopened on this week's calendar was the ward."
+        "result_text": "{name} called the ward and began with the medication check he’d missed that Saturday. The nurse gave him the next available call, Tuesday at 4:10, and he saved the time beside the ward number.\n\nThe review seat closed. The only square that reopened on this week's calendar was the ward."
       },
       {
         "text": "Confirm a new time to read the source contract in the review room",
@@ -111,15 +113,15 @@
   {
     "id": "arc_36_unexpected_hand_person_deal",
     "title": "The Waiting Place and the Review Room",
-    "description": "On Monday morning, {name} reopened the instructions for the evening clinic he had missed that day. Saturday, 5:10 p.m.: registration closed. He read the line requiring him to arrive in person and show his ID, then switched to the cancellation notice for the contract-review seat. His thumb stopped below the word \"nonrefundable.\" As he took a sip of cold coffee, buses stopped outside the window twice, then pulled away.\n\nThe forfeited deposit was not coming back. The next available times at both places ran out this week. When he put them in his calendar, the time blocks needed for the two visits overlapped. His hand stopped before he could tap either one.",
+    "description": "On Monday morning, {name} opened the notice for the Saturday evening clinic he’d missed. It had asked him to bring ID by 5:10 p.m. Below it was the notice cancelling his seat in the review room that same day.\n\nHe wrote down this week’s clinic check-in time and worked out the trip to the review room. Going to either would make him late for the other.",
     "description_if_known": {
-      "daeun_divorced": "On Monday morning, {name} reopened the instructions for the evening clinic he had missed that day. Saturday, 5:10 p.m.: registration closed. He read the line requiring him to arrive in person and show his ID, then switched to the cancellation notice for the contract-review seat. His thumb stopped below the word \"nonrefundable.\" As he took a sip of cold coffee, buses stopped outside the window twice, then pulled away.\n\nThe forfeited deposit was not coming back. The next available times at both places ran out this week. When he put them in his calendar, the time blocks needed for the two visits overlapped. His hand stopped before he could tap either one.",
-      "daeun_romance_started": "On Monday morning, {name} reopened the photo of the convenience-store refrigerator Daeun had sent. Saturday, 5 o'clock: they had arranged to meet outside the store where they first met. Beside the photo was the cancellation notice for the contract-review seat. His thumb stopped below the word \"nonrefundable.\" As he took a sip of cold coffee, buses stopped outside the window twice, then pulled away.\n\nThe forfeited deposit was not coming back. The next available times at both places ran out this week. When he put them in his calendar, the time blocks needed for the two visits overlapped. His hand stopped before he could tap either one."
+      "daeun_divorced": "On Monday morning, {name} opened the notice for the Saturday evening clinic he’d missed. It had asked him to bring ID by 5:10 p.m. Below it was the notice cancelling his seat in the review room that same day.\n\nHe wrote down this week’s clinic check-in time and worked out the trip to the review room. Going to either would make him late for the other.",
+      "daeun_romance_started": "On Monday morning, {name} opened the photo Daeun had sent. It showed the glow of the fridge in the convenience store where they’d met. They’d arranged to meet outside that Saturday at five. He took a sip of cold coffee before he closed the photo. The review room had also texted to cancel his seat.\n\nHe wrote down how long it would take to get to the store and back this week. He’d need that time if he went back to the review room."
     },
     "choices": [
       {
         "text": "Set aside a time this week for the visit he missed that day",
-        "result_text": "{name} checked the visit he had missed that day first. He looked for a time he could go this week and marked it in his calendar, leaving plenty of time for the journey.\n\nThis week's contract-review seat closed. An arrival time remained in his calendar, beside an earlier time to leave."
+        "result_text": "{name} sent two times he could make up the visit he’d missed. Once a time was settled, he put it in his calendar along with the time he’d need to leave home.\n\nHe let this week’s review slot go. His departure and arrival times stood side by side."
       },
       {
         "text": "Confirm a new time to read the source contract in the review room",
