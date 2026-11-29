@@ -180,7 +180,7 @@ static func overdue_scene(flags: Dictionary, values: Dictionary, turn: int,
 	var state := _state(flags)
 	_track_danger(state, values, turn)
 	var chosen := ""
-	var since := maxi(int(state.get("last_turn", 0)), int(state.get("danger_since", 0)))
+	var since: int = maxi(int(state.get("last_turn", 0)), int(state.get("danger_since", 0)))
 	if _worst_band(values) >= BAND_DANGER and since > 0 and turn - since >= OVERDUE_WEEKS:
 		# The worse stat speaks; health before mental on a tie.
 		var stat := "health"
