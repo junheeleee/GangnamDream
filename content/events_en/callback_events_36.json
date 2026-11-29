@@ -47,11 +47,11 @@
   {
     "id": "callback_rushed_to_father_echo",
     "title": "You Came",
-    "description": "A late call.\n\nDad paused before speaking.\n\n'Minjun-ah. Remember when you took the first train down from Seoul to see me?'\n\n{name} held his breath.",
+    "description": "A late call.\n\nDad said his son's name, then paused.\n\n“Remember when you took the first train down from Seoul to see me?”\n\n{name} held his breath.",
     "choices": [
       {
         "text": "\"Of course, Dad.\"",
-        "result_text": "'...A father knows what that means.'\n\nA short silence.\n\n'Thank you, Minjun-ah.'\n\nThe words stayed. That predawn KTX turned out to have meant something — confirmed for the first time."
+        "result_text": "“I haven't forgotten that.”\n\nFor a moment the line was quiet.\n\n“Thank you.”\n\nHe remembered how tightly he'd clasped his hands in his lap on that early KTX to Changwon."
       },
       {
         "text": "\"I ran because it was you, Dad.\"",
