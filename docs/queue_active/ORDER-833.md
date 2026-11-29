@@ -29,7 +29,7 @@ root 결정 한 번→middle index2. 5언어·새2/옛4·구저장14·배경30�
 [x] [W152 현수·W159 달력](../queue_archive/ORDER-833-W152.md).
 [x] [170](../queue_archive/ORDER-833-W170.md)·[182](../queue_archive/ORDER-833-W182.md).
 
-[x] [157](../queue_archive/ORDER-833-W157.md)·[235/240](../queue_archive/ORDER-833-W235-W240.md).
+[x] [157](../queue_archive/ORDER-833-W157.md)·[235/240](../queue_archive/ORDER-833-W235-W240.md)·[228](../queue_archive/ORDER-833-W228.md).
 
 [~] 1년 차 목록·D 실측은 읽기 전용. 해마다 하위 범위 선언·검수·기록·인계. 부분 교열은 연차 전체 GO가 아니다.
 
