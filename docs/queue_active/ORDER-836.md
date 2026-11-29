@@ -2,6 +2,8 @@
 
 #### [~] ORDER-836 · C1 · 몸·마음 독자
 
+> **[~] 2026-11-29 Claude B3 이야기 주의 몸 경고 보장 착수(사용자 결정 "1번").** 만지는 파일: `systems/BodyBandScenes.gd`(`overdue_scene`·`take_scene`의 마지막 장면 주 기록), `scenes/MainGame.gd`의 아크·마일스톤 두 호출 자리와 신규 `_full_story_overdue_body_tail`(그 외 `_go_story_mode` 본문은 손대지 않음), `tools/BodyBandScenesCheck.gd`, 이 사양·`WORK_LOG`. 근거: G5 측정에서 위험 구간 몸 장면 없이 22·31·58주가 흘러 번아웃(빈 주가 없는 이야기 밀집기). 규칙: 건강·정신 중 하나가 위험(<40) 이하이고 마지막 몸 장면(또는 위험 진입) 뒤 8주 `[첫 실행 재조정]`가 지나면, 그 주 아크·마일스톤 뒤 같은 큐에 몸 장면 하나를 붙인다. 정식판만, 수치 변경 0.
+
 > 2026-11-25 Claude 착수(사용자 지시, Codex 부재) — **B1의 M1 경고 보장만**. 만지는 파일: `systems/BodyBandScenes.gd`(신규), `scenes/MainGame.gd`의 주간 라우팅 한 곳(`_full_story_body_band_scene_id`·preload), `tools/BodyBandScenesCheck.*`(신규), `tools/audit_scope.json`, 이 사양·큐·WORK_LOG. M2 선택 조건 키(엔진, `StoryMode`)와 B2는 Codex 몫으로 남긴다(W188 `StoryMode.gd` 충돌 회피).
 
 > **[x] 2026-11-27 Claude B2 몸 기울기 완료(사용자 승인, Codex 부재, 결과 아래).** 쉬는 선택은 몇 주간 회복, 버티는 선택은 몇 주간 소모(정식 런 주간), 월초 건강 위기는 토스트 대신 다음 빈 주의 몸 장면. 만지는 파일: `systems/BodyTide.gd`(신규), `content/meta/body_tide_ledger.json`(신규), `scenes/MainGame.gd`(주 진행 한 곳·월초 위기 정식 런 분기·빈 주 라우팅 한 곳·preload), `tools/BodyTideCheck.*`(신규), `tools/audit_scope.json`, 이 사양·큐·WORK_LOG·BALANCE·DECISIONS. 체험판 루틴 수치·`FullStoryFlow` 영수증·`StoryMode`는 손대지 않는다.
