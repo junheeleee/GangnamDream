@@ -511,7 +511,7 @@
   {
     "id": "arc_y4_family_partner_collision",
     "title": "A Future at the Same Table",
-    "description": "At three on Saturday afternoon, Father had come to Seoul for the first time since leaving hospital. His restaurant reservation was for six. Daeun said she could open the door with {name} if she received the address by 5:30. At the same time, a notice offered {name} paid on-site work from five to ten.\n\nThe restaurant address sat copied on {name}'s phone, not yet sent to anyone.",
+    "description": "It was three on Saturday afternoon. His father had booked a table in Seoul for six that evening. Daeun said that if he sent her the address by five thirty, they could meet at the door and go in together. There was paid work on offer, too: a shift on site from five until ten that night.\n\n{name} had copied the restaurant address on his phone. He hadn’t sent it to anyone yet.",
     "choices": [
       {
         "text": "Send Daeun the address and open the restaurant door together",
