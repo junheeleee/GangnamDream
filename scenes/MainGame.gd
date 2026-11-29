@@ -7078,13 +7078,16 @@ func _full_story_body_band_scene_id() -> String:
 	# Full run only: the demo and AP surfaces keep their bytes and pools.
 	if not FULL_STORY_FLOW.is_full_run() or GameState.turn <= 1:
 		return ""
-	return BODY_BAND_SCENES.take_scene(
-		GameState.flags,
-		{"health": GameState.health, "mental": GameState.mental},
-		int(GameState.turn),
-		not GameState.current_job.is_empty(),
-		func(event_id: String) -> bool:
-			return not DataRegistry.find_event(event_id).is_empty())
+	var values := {"health": GameState.health, "mental": GameState.mental}
+	var has_job := not GameState.current_job.is_empty()
+	var exists := func(event_id: String) -> bool:
+		return not DataRegistry.find_event(event_id).is_empty()
+	var body_id := BODY_BAND_SCENES.take_scene(GameState.flags, values, int(GameState.turn), has_job, exists)
+	# 836 B3: a free week that habit or branch beats would fill still answers a
+	# stat left in danger past OVERDUE_WEEKS.
+	if body_id.is_empty():
+		body_id = BODY_BAND_SCENES.overdue_scene(GameState.flags, values, int(GameState.turn), has_job, exists)
+	return body_id
 
 
 ## ORDER-836 B3: a story week whose stat has sat in danger without a body
