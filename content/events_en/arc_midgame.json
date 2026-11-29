@@ -917,15 +917,15 @@
   {
     "id": "arc_year_two_half",
     "title": "Between the Figures",
-    "description": "He reopened the figures he had written at the midpoint. Beside that calculation, he wrote today's balance.\n\nThings he had not written down lay between the figures: the pressure of paper on the fingers supporting the notebook, the faint light from the phone screen, the brief knock against the desk as he set the phone down.\n\n{name} pictured himself when he first arrived in Seoul. What would that person say about this page? His wrist ached as he poised the pen to write an answer. He had not turned the page yet.",
+    "description": "He wrote today’s balance beside his last calculation. His wrist ached as he gripped the pen. {name} took his hand off the notebook and rubbed his wrist for a moment.",
     "choices": [
       {
-        "text": "What would Minjun from his first days in Seoul say if he saw this?",
-        "result_text": "The Minjun who first arrived in Seoul, looking at this room, this account, these numbers now, would probably say it's enough."
+        "text": "Think back to arriving in Seoul",
+        "result_text": "What if he could show his younger self this room and tell him how much was in his account? Back then, he might have said it was enough."
       },
       {
-        "text": "Admitted the exhaustion. It was time to stop for a moment.",
-        "result_text": "Told himself that admitting exhaustion is also honesty. Decisions made while exhausted tend to go wrong. Need to rest a little."
+        "text": "I’m tired. I need a break.",
+        "result_text": "He left the notebook open and nudged the pen away. The next line could wait until he’d had a rest."
       }
     ]
   },
