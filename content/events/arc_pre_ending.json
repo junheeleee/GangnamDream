@@ -1546,7 +1546,7 @@
   },
   {
     "id": "arc_y5_property_not_executed_notice",
-    "title": "실행할 계약이 없다는 통지",
+    "title": "돈은 보내지 않았습니다",
     "category": "story",
     "rarity": "story",
     "weight": 0,
