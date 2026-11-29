@@ -2,6 +2,8 @@
 
 ## 2026-11-29
 
+- [병실 통화](queue_archive/ORDER-833-W185-ADDRESS.md): 개명 시 아버지만 옛 이름을 부르던 대목을 5언어 교정. 기존 경로 50개·옛 저장 50개·대화 기록 390건 확인. W188 보류안 미포함.
+
 - [main CI](queue_archive/ORDER-833-CHAT-BOUNDARY.md): W238 보증 세 갈래·실제 거절 대화방, 영문 성씨 외 월말 함수 동일. Godot 표적 및 정적 반례 111개 통과. 매 푸시 전 3개 필수 검사 정본에 반영. W185 제품은 별도 보관.
 
 - [계산기](queue_archive/ORDER-833-W154-CALCULATOR.md) W154→193 전후 각 60경로·옛 저장 15개. [열차 비발신](queue_archive/ORDER-833-W174-CALL-BUTTON.md) W174 공식 30경로·옛 저장 70개. 5언어, CJK 기존 12건 갱신. [W188 회상](queue_backlog/ORDER-833-W188-KTX-RECALL.md)은 기존 승인 문구 고정 검사에서 5건 거절, 로컬안만 보존.
