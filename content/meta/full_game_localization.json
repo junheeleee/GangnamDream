@@ -55354,6 +55354,131 @@
           }
         }
       }
+    },
+    {
+      "order": "ORDER-833-W174-CALL-BUTTON-20261129",
+      "group": "events",
+      "kind": "source_bound_correction",
+      "roots": [
+        "arc_father_call_on_ktx_number"
+      ],
+      "source_leaves": 1,
+      "source_review": "On the train the thumb moves away without pressing. The dark screen, reflection and departure remain. Only the next beat checks the call history.",
+      "machine_validation": "PASS",
+      "rendered_review": "OPEN",
+      "native_review": "OPEN",
+      "target_leaves_by_locale": {
+        "ja": 1,
+        "zh-CN": 1,
+        "zh-TW": 1
+      },
+      "new_coverage_by_locale": {
+        "ja": 0,
+        "zh-CN": 0,
+        "zh-TW": 0
+      },
+      "official_receipt_headers_by_locale": {
+        "ja": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "ja",
+          "source_revision": "74ab5242dd0820096fd45875a5379e51e81a750d",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "9f1bdf46e5938b09b2724628f410438a7aec785390469554c375ab9e536a5b6f",
+          "selection_sha256": "a230314dc06aab29c2a8e6835f23567e558d03e8fbe1b07dca5f36380d38fa5d",
+          "count": 1,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "619464a532fe3201ec41778b5c69c5768fe31ab8e8672d7c288b4baa1cf9163d"
+        },
+        "zh-CN": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "zh-CN",
+          "source_revision": "74ab5242dd0820096fd45875a5379e51e81a750d",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "9f1bdf46e5938b09b2724628f410438a7aec785390469554c375ab9e536a5b6f",
+          "selection_sha256": "3983895cc0af418ce08f027fa6b3440679fb7591857b7d82d89540347a7d3878",
+          "count": 1,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "da319d27bbc2342de3b24eff32ed993ed04a3ccfe34c365b6edf476542327afe"
+        },
+        "zh-TW": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "zh-TW",
+          "source_revision": "74ab5242dd0820096fd45875a5379e51e81a750d",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "9f1bdf46e5938b09b2724628f410438a7aec785390469554c375ab9e536a5b6f",
+          "selection_sha256": "f20e984635a306038e48ce518ca5ddae3f206577da30718d25d8420a69b32983",
+          "count": 1,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "ce18c34d68b78dc23d95f7b6df7842e4891ee4521b2cb7fd3e8cd2a7a19ce1ce"
+        }
+      },
+      "receipt_sha256_by_locale": {
+        "ja": "796bbbbd5ee11cb8ca3353a0d633a0ff21ed27f5a098e661e37bbf81299cf91f",
+        "zh-CN": "fba19f9b8f536984dd9ccae963324c8a497477e24869fea2b4905e37eae99470",
+        "zh-TW": "5875340caecc6560bef29ae6aaaa0303d6e28e30300270c9daa4e9c17059ea1f"
+      },
+      "response_file_sha256_by_locale": {
+        "ja": "605ddb0f307a5145e1a7f5ad0aecb9b6a79f9e3465a1bda0b78b236c7b4b8e96",
+        "zh-CN": "0660deddadd841b868340dfe22d8a4285e69329cb1a1c2bb1d47c4056a5002bf",
+        "zh-TW": "b90ed8d40b58158c83c7cdbfda9b4966fc9256fcea368cab15f5abdc6fa15fff"
+      },
+      "previous_target_sha256_by_locale": {
+        "ja": {
+          "events:arc_father_call_on_ktx_number:/choices/1/result_text": "b9e68dd60820bc56dc9e892691691d5cbc8136954d6723094ac84c7da287a25b"
+        },
+        "zh-CN": {
+          "events:arc_father_call_on_ktx_number:/choices/1/result_text": "b484b531ca4fbfbb6b0c211392a5b65cc989c823478f874d3be0adcd9ca4cc2f"
+        },
+        "zh-TW": {
+          "events:arc_father_call_on_ktx_number:/choices/1/result_text": "943cab10d3d44f015cb62e67bb6ed19665f8d41e92659fcf505f78a339517d42"
+        }
+      },
+      "superseded_acceptance_by_locale": {
+        "ja": {
+          "events:arc_father_call_on_ktx_number:/choices/1/result_text": {
+            "source_sha256": "5cd13d75407993009efea294bc1feb0aba27434abae62ccae849b4dc0498c773",
+            "target_sha256": "b9e68dd60820bc56dc9e892691691d5cbc8136954d6723094ac84c7da287a25b"
+          }
+        },
+        "zh-CN": {
+          "events:arc_father_call_on_ktx_number:/choices/1/result_text": {
+            "source_sha256": "5cd13d75407993009efea294bc1feb0aba27434abae62ccae849b4dc0498c773",
+            "target_sha256": "b484b531ca4fbfbb6b0c211392a5b65cc989c823478f874d3be0adcd9ca4cc2f"
+          }
+        },
+        "zh-TW": {
+          "events:arc_father_call_on_ktx_number:/choices/1/result_text": {
+            "source_sha256": "5cd13d75407993009efea294bc1feb0aba27434abae62ccae849b4dc0498c773",
+            "target_sha256": "943cab10d3d44f015cb62e67bb6ed19665f8d41e92659fcf505f78a339517d42"
+          }
+        }
+      },
+      "acceptance_by_locale": {
+        "ja": {
+          "events:arc_father_call_on_ktx_number:/choices/1/result_text": {
+            "source_sha256": "903ae12659867e49dee237ab909e0a90e7dfa3be62b75a7efeee92df8be5906e",
+            "target_sha256": "5c48f5644649024af3458888e419527a4c07b21e88e2b3199ea9822053e8c7e8"
+          }
+        },
+        "zh-CN": {
+          "events:arc_father_call_on_ktx_number:/choices/1/result_text": {
+            "source_sha256": "903ae12659867e49dee237ab909e0a90e7dfa3be62b75a7efeee92df8be5906e",
+            "target_sha256": "db9d2b076b8b62a45b9c5246258227fc5f5c613f77ca3e648f63abac2e07ffd3"
+          }
+        },
+        "zh-TW": {
+          "events:arc_father_call_on_ktx_number:/choices/1/result_text": {
+            "source_sha256": "903ae12659867e49dee237ab909e0a90e7dfa3be62b75a7efeee92df8be5906e",
+            "target_sha256": "716b5470c81595d2fd67d76e947e6a64fc6e76b2ffabcc56b920e587613e7381"
+          }
+        }
+      }
     }
   ],
   "accepted": {
@@ -63667,8 +63792,8 @@
         "target_sha256": "356c315743ce222bf309344b97f3911a246028c0f9d25ae68177890217167d1c"
       },
       "events:arc_father_call_on_ktx_number:/choices/1/result_text": {
-        "source_sha256": "5cd13d75407993009efea294bc1feb0aba27434abae62ccae849b4dc0498c773",
-        "target_sha256": "b9e68dd60820bc56dc9e892691691d5cbc8136954d6723094ac84c7da287a25b"
+        "source_sha256": "903ae12659867e49dee237ab909e0a90e7dfa3be62b75a7efeee92df8be5906e",
+        "target_sha256": "5c48f5644649024af3458888e419527a4c07b21e88e2b3199ea9822053e8c7e8"
       },
       "events:arc_father_call_on_ktx_number:/choices/1/text": {
         "source_sha256": "413a3fc01d001a8595bd00cc261dc982d193e9f0e1af74d20649f66dda733680",
@@ -116941,8 +117066,8 @@
         "target_sha256": "1322ff0946fff9fd0202b604385f7927969c83c0dc950323ba3e219cfcccf960"
       },
       "events:arc_father_call_on_ktx_number:/choices/1/result_text": {
-        "source_sha256": "5cd13d75407993009efea294bc1feb0aba27434abae62ccae849b4dc0498c773",
-        "target_sha256": "b484b531ca4fbfbb6b0c211392a5b65cc989c823478f874d3be0adcd9ca4cc2f"
+        "source_sha256": "903ae12659867e49dee237ab909e0a90e7dfa3be62b75a7efeee92df8be5906e",
+        "target_sha256": "db9d2b076b8b62a45b9c5246258227fc5f5c613f77ca3e648f63abac2e07ffd3"
       },
       "events:arc_father_call_on_ktx_number:/choices/1/text": {
         "source_sha256": "413a3fc01d001a8595bd00cc261dc982d193e9f0e1af74d20649f66dda733680",
@@ -176999,8 +177124,8 @@
         "target_sha256": "f2166d872100ba0c97496893e7d3bb1ede8e4b02ee331b5c79316fa19a8ed25f"
       },
       "events:arc_father_call_on_ktx_number:/choices/1/result_text": {
-        "source_sha256": "5cd13d75407993009efea294bc1feb0aba27434abae62ccae849b4dc0498c773",
-        "target_sha256": "943cab10d3d44f015cb62e67bb6ed19665f8d41e92659fcf505f78a339517d42"
+        "source_sha256": "903ae12659867e49dee237ab909e0a90e7dfa3be62b75a7efeee92df8be5906e",
+        "target_sha256": "716b5470c81595d2fd67d76e947e6a64fc6e76b2ffabcc56b920e587613e7381"
       },
       "events:arc_father_call_on_ktx_number:/choices/1/text": {
         "source_sha256": "413a3fc01d001a8595bd00cc261dc982d193e9f0e1af74d20649f66dda733680",
@@ -228748,7 +228873,7 @@
       }
     }
   },
-  "accepted_sha256": "e12ebe2d0a4f6becdaa8fe52d536399c9a1b56f4ad7e18aaa38037728ab7d380",
+  "accepted_sha256": "c142a110c32abad85c66127f0caf2346b43451dbb65a017aef390e48434c638a",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {
