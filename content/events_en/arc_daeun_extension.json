@@ -92,14 +92,14 @@
   {
     "id": "arc_daeun_year4_quiet",
     "title": "Today's Seoul",
-    "description": "Daeun had been commuting to her Gangnam office for two months. The alley photographs she sent at lunch now contained shops {name} recognized. That day, a window seat in a café arrived with a message.\n\n\"When are you coming to Gangnam, Minjun? I found a café near work.\"\n\nThey were well into the fourth of the five years, and the goal remained some distance away. Once, her words would have touched urgency first.\n\nInstead, {name} smiled at the empty chair across from the camera. Knowing someone had gone ahead and saved a place made Seoul feel less far away today.",
+    "description": "A photo from Daeun came in at lunchtime. It was a café near her office in Gangnam. There was a coffee on the table by the window. The chair across from it was empty.\n\n\"Next time you're over this way, want to have coffee here with me?\"\n\n{name} spread two fingers on the photo to get a closer look.\n\nJust beside the handle of the cup, he could see the tips of her fingers.",
     "description_if_known": {
-      "jiyeon_respectfully_distanced": "Daeun had been commuting to her Gangnam office for two months. That day, a photograph of a café window seat arrived with a message. \"When are you coming to Gangnam, Minjun? I found a café near work.\"\n\n{name} paused before replying. When Jiyeon visited Seoul the month before, he had told her there was someone in his life. Daeun knew nothing about that difficult conversation.\n\nThe chair across from the camera was empty. For the first time, he could see the shape of the choice he had never described. He sent Daeun a smile and wrote the promise without hesitation."
+      "jiyeon_respectfully_distanced": "At lunchtime Daeun sent a photo of a window seat at a café near work. \"Next time you're over this way, want to have coffee here with me?\"\n\n{name} remembered telling Jiyeon, on her visit to Seoul, that he was seeing someone. He'd never told Daeun about that conversation.\n\n{name} took another look at the empty chair and tapped the reply box."
     },
     "choices": [
       {
-        "text": "\"Of course. The moment I get there.\" — affirm the promise",
-        "result_text": "\"Of course. The day I get there, we go.\"\n\nDaeun sent another photograph, pointing at the chair across from her cup. \"Then I'll save this seat.\" Both knew a café chair could not be held that long, yet the sentence felt natural.\n\n{name} pocketed the phone and walked on. Somewhere he had not reached, it felt as though one chair already belonged to him."
+        "text": "\"I'll let you know when I'm in the area. Let's go together.\"",
+        "result_text": "\"I'll let you know when I'm in the area. Let's go together.\"\n\nDaeun sent another photo. She was pointing to the empty chair beside her cup. \"Then I'll save you this seat.\"\n\n{name} grinned at the photo, pocketed his phone and walked on."
       },
       {
         "text": "\"Let's talk about it then. It's still far away.\" — answer honestly",
