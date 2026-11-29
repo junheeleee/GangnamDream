@@ -1086,8 +1086,8 @@
         "result_text": "Fear was there. But fear means there's still something to lose. {name} rebuilt the plan. Bigger."
       },
       {
-        "text": "Closed the calculator. Rushing leads to mistakes.",
-        "result_text": "Impatient people make the first mistakes. If the direction is right, time handles the rest. {name} closed the calculator."
+        "text": "Put the calculator away for today",
+        "result_text": "{name} drew his hand back before he could key the figures in again. When he shut the calculator, his eye fell on the line he’d drawn across the middle of the note."
       },
       {
         "text": "Couldn't revise the plan for a while.",
@@ -1165,7 +1165,7 @@
     "description_if_known": {
       "year3_doubled_down": "Late one night at thirty-seven, {name} laid a calculator beside the notebook from four years ago. The ink around 500,000 won and 3 billion won had bled on the first page. His current assets shone in cold, new digits.\n\nLast year, at the calculator, he had redrawn the plan on a larger scale. Tonight, his pen touched the paper to write another figure. {name} stopped before the final stroke. Ink spread from the tip in a small dot.\n\nWarmth lingered in the palm holding the calculator. Asking whether he still wanted this goal or only pretended because he could not stop, {name} waited for the ink to dry.",
       "year3_questioned_path": "Late one night at thirty-seven, {name} laid a calculator beside the notebook from four years ago. The ink around 500,000 won and 3 billion won had bled on the first page. His current assets shone in cold, new digits.\n\nLast year, he had finally asked whether this road was right. The question never left; it sat beside him each time he opened the plan. He no longer believed anxiety had to disappear before he could move.\n\nHe wrote down the distance and the time remaining. At the bottom of the notebook, {name} wrote the same question once more.",
-      "year3_steady_path": "Late one night at thirty-seven, {name} laid a calculator beside the notebook from four years ago. The ink around 500,000 won and 3 billion won had bled on the first page. His current assets shone in cold, new digits.\n\nLast year, he had closed the calculator, thinking that haste led to mistakes. Now he slowly lifted his palm from the lit calculator. The keys had left marks on his skin. With that hand, {name} wrote today's figure.\n\nHe followed the ledger's rows with one finger. His hand stopped beside what he meant to protect in the final year. Before moving to the next row, he read that entry once more.",
+      "year3_steady_path": "Late one night at thirty-seven, {name} laid a calculator beside the notebook from four years ago. The ink around 500,000 won and 3 billion won had bled on the first page. His current assets shone in cold, new digits.\n\nLast year, when he closed the calculator, he noticed the line he’d drawn on his note. This time he lifted his palm and saw the marks the keys had left. With that hand, {name} wrote down today’s figure.\n\nHe followed the ledger's rows with one finger. His hand stopped beside what he meant to protect in the final year. Before moving to the next row, he read that entry once more.",
       "vision_revised": "Late one night at thirty-seven, {name} laid a calculator beside the notebook from four years ago. The ink around 500,000 won and 3 billion won had bled on the first page. His current assets shone in cold, new digits.\n\nSomewhere along the way, he had revised how he would reach the goal. The old line remained faint beneath the erased plan. {name} did not erase that line.\n\nHe wrote down the distance and the time remaining. In the final year, remembering why he changed course mattered more than preserving the straight line he first drew."
     }
   },
