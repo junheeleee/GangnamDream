@@ -984,6 +984,13 @@ def main() -> int:
     acting = load_json(ACTING_PATH)
     events = load_events()
     errors.extend(validate_w190_belongings_audio(events, manifest))
+    cashier = "casino_chip_exchange"
+    cashier_ambience = manifest.get("events", {}).get(cashier, {})
+    if (cashier not in manifest.get("event_intents", {}).get("event_contract", [])
+            or cashier_ambience.get("ambience") != "casino"
+            or cashier_ambience.get("suppress_human_ambience") is not True
+            or cashier_ambience.get("suppress_season_ambience") is not True):
+        errors.append(f"{cashier}: use the indoor casino recording without a street crowd or seasonal layer")
     check_w227_write_anchors(errors)
     check_w230_write_anchors(errors)
     check_w235_return_anchors(errors)

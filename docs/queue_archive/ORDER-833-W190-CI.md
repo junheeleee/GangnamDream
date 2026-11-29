@@ -1,6 +1,8 @@
 # ORDER-833 — W190 CG 후속 main CI 수리
 
-## [~] 2026-11-29 착수 — 한 단위·일회성
+## [x] 2026-11-29 완료 — W190 CI 수리 한 단위·일회성
+
+main `453e68f`의 [전체 CI](https://github.com/junheeleee/GangnamDream/actions/runs/46193304895) 종료 확인: 정적 141128788270·엔진 141128788076 모두 success. 기존 수집 81장 순서 보존·W190 두 장 추가와 생성 목록 수리는 [제품 독립 검수](../agent_reviews/ORDER-833-W190-ci-20261129.json)에 결속한다. 이 기록 이후 커밋이나 PR #45의 CI를 뜻하지 않는다.
 
 근거: 사용자 Claude 인계의 main CI 수리 지시. 출발 source `09bff2a5de54873212e449d346bb5eb19b2495c5`.
 실제 run46184392902/46184934541/46185152548은 정적 success·엔진 전체감사 failure다.
