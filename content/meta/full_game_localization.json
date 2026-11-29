@@ -56671,6 +56671,158 @@
           }
         }
       }
+    },
+    {
+      "order": "ORDER-833-W202-BRIDAL-ADDRESS-20261129",
+      "group": "events",
+      "kind": "source_bound_correction",
+      "roots": [
+        "arc_daeun_wedding_walk"
+      ],
+      "source_leaves": 2,
+      "source_review": "Only the name Daeun mouths changes to the actual player name. The silent address, Namsan memory, original music cues and follow-up are preserved.",
+      "machine_validation": "PASS",
+      "rendered_review": "OPEN",
+      "native_review": "OPEN",
+      "target_leaves_by_locale": {
+        "ja": 2,
+        "zh-CN": 2,
+        "zh-TW": 2
+      },
+      "new_coverage_by_locale": {
+        "ja": 0,
+        "zh-CN": 0,
+        "zh-TW": 0
+      },
+      "official_receipt_headers_by_locale": {
+        "ja": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "ja",
+          "source_revision": "aab0f7b5388f41aeaf1c0d101a237caaf7088a42",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "699af25f71bbcd91bfd1978086182cf4c688faea0699abc4f57e3d72a425b979",
+          "selection_sha256": "339459ae37ff8aaf2117cb84b30cb5254e0390d718dbb661a4b1ddaaacb81ac1",
+          "count": 2,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "14b831226f216396ea86c3ed5014aca949017dc759e819fd443f30e2da449553"
+        },
+        "zh-CN": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "zh-CN",
+          "source_revision": "aab0f7b5388f41aeaf1c0d101a237caaf7088a42",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "699af25f71bbcd91bfd1978086182cf4c688faea0699abc4f57e3d72a425b979",
+          "selection_sha256": "b79ea718d742f4d26db36eff9b297e598dbda62f53f736960a3bc52744703605",
+          "count": 2,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "963336ec1e928190c1d907e1b34ab43227fb41a52052683dcac057a77d1e113b"
+        },
+        "zh-TW": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "zh-TW",
+          "source_revision": "aab0f7b5388f41aeaf1c0d101a237caaf7088a42",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "699af25f71bbcd91bfd1978086182cf4c688faea0699abc4f57e3d72a425b979",
+          "selection_sha256": "060faf201029d7a9fa3412b1f3652236f99433aa2ab7788fb60bbe89d950de24",
+          "count": 2,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "8b18d370178dc0f3db91ae2a009422a1a4641e6ec0f820b7e05afb64313ac126"
+        }
+      },
+      "receipt_sha256_by_locale": {
+        "ja": "a005f5ed73e5394074ef26c2889a854785f653cdd641eda11985e5eb4c0f4413",
+        "zh-CN": "f81e4ec5e1b730ed85b251b26c45136a900949c23eb6326694ba85ac0555bc6d",
+        "zh-TW": "1cb46aa1e7ffbbfac98d45beba945aef215b0b9b859247210f38516fb9c1dce3"
+      },
+      "response_file_sha256_by_locale": {
+        "ja": "02540bd76abec47f66ab11c02ed95d7cca2188c75540814910e5ee6b16960dc1",
+        "zh-CN": "0e4e993eb2e08582cd7ed472d9c578ba2cffd37efcffa6f61390e1ed49d5ddf4",
+        "zh-TW": "cfdbc4c39de23dd2287c82944ba8036c7a7e03535108c3a72da73f9cec265072"
+      },
+      "previous_target_sha256_by_locale": {
+        "ja": {
+          "events:arc_daeun_wedding_walk:/description": "8fccb34191b184ee75766c9d789f232a4e3fb4f137e35f6693d47d35e619501b",
+          "events:arc_daeun_wedding_walk:/description_if_known/namsan_lock_daeun": "5e3f15b376998ed380aa52bde98e2be33e3b76552414044153415f448abdd92a"
+        },
+        "zh-CN": {
+          "events:arc_daeun_wedding_walk:/description": "f8eb7d22078ee74846456f864ce4db2faae387f1e68df666d803439ba897150c",
+          "events:arc_daeun_wedding_walk:/description_if_known/namsan_lock_daeun": "f74da432421f7eade5ca9c9e865c860f923f5baedf7cb4012320dd385e644dc3"
+        },
+        "zh-TW": {
+          "events:arc_daeun_wedding_walk:/description": "6122f979cba38cc00d9f42b3aabad367487d08efbfacf6b1bddbe8ed9062cc9f",
+          "events:arc_daeun_wedding_walk:/description_if_known/namsan_lock_daeun": "25c59901a6350d8de21cba13d74a9288348be8028d6d8d302357fa62cff3afe5"
+        }
+      },
+      "superseded_acceptance_by_locale": {
+        "ja": {
+          "events:arc_daeun_wedding_walk:/description": {
+            "source_sha256": "87aeb6e617ac06354403a763f53750cb71480e2f04c145e1a4782d0ef616d810",
+            "target_sha256": "8fccb34191b184ee75766c9d789f232a4e3fb4f137e35f6693d47d35e619501b"
+          },
+          "events:arc_daeun_wedding_walk:/description_if_known/namsan_lock_daeun": {
+            "source_sha256": "a169ea6a48a04ec588acb2c9c3e06b88f11be5d97d9103f02b50fff0172db9f7",
+            "target_sha256": "5e3f15b376998ed380aa52bde98e2be33e3b76552414044153415f448abdd92a"
+          }
+        },
+        "zh-CN": {
+          "events:arc_daeun_wedding_walk:/description": {
+            "source_sha256": "87aeb6e617ac06354403a763f53750cb71480e2f04c145e1a4782d0ef616d810",
+            "target_sha256": "f8eb7d22078ee74846456f864ce4db2faae387f1e68df666d803439ba897150c"
+          },
+          "events:arc_daeun_wedding_walk:/description_if_known/namsan_lock_daeun": {
+            "source_sha256": "a169ea6a48a04ec588acb2c9c3e06b88f11be5d97d9103f02b50fff0172db9f7",
+            "target_sha256": "f74da432421f7eade5ca9c9e865c860f923f5baedf7cb4012320dd385e644dc3"
+          }
+        },
+        "zh-TW": {
+          "events:arc_daeun_wedding_walk:/description": {
+            "source_sha256": "87aeb6e617ac06354403a763f53750cb71480e2f04c145e1a4782d0ef616d810",
+            "target_sha256": "6122f979cba38cc00d9f42b3aabad367487d08efbfacf6b1bddbe8ed9062cc9f"
+          },
+          "events:arc_daeun_wedding_walk:/description_if_known/namsan_lock_daeun": {
+            "source_sha256": "a169ea6a48a04ec588acb2c9c3e06b88f11be5d97d9103f02b50fff0172db9f7",
+            "target_sha256": "25c59901a6350d8de21cba13d74a9288348be8028d6d8d302357fa62cff3afe5"
+          }
+        }
+      },
+      "acceptance_by_locale": {
+        "ja": {
+          "events:arc_daeun_wedding_walk:/description": {
+            "source_sha256": "4ad9ad233eea04829b34498473f853f7fe2b7ce526ae911092f8eccf3e4f5347",
+            "target_sha256": "e26e201af59c8384c5e34ffaf1a521d1b812d742f146b71eaea0cc06cd46b1d1"
+          },
+          "events:arc_daeun_wedding_walk:/description_if_known/namsan_lock_daeun": {
+            "source_sha256": "c0044324508a70fffe55689de3641a2901e44474b00e9b62f2b88787615e9e17",
+            "target_sha256": "34da01e29c28bd7bcff012b8013fd6d9b45c734e2415669a1ab45f3ef87e8e8f"
+          }
+        },
+        "zh-CN": {
+          "events:arc_daeun_wedding_walk:/description": {
+            "source_sha256": "4ad9ad233eea04829b34498473f853f7fe2b7ce526ae911092f8eccf3e4f5347",
+            "target_sha256": "1f9c68a986a9bab3106b2534751836af316e1bf7866645a2063fe2ca22a26493"
+          },
+          "events:arc_daeun_wedding_walk:/description_if_known/namsan_lock_daeun": {
+            "source_sha256": "c0044324508a70fffe55689de3641a2901e44474b00e9b62f2b88787615e9e17",
+            "target_sha256": "d637d41821813c82c335134b7c59e10b5ecd553d998249c1c4fb38c870a51c47"
+          }
+        },
+        "zh-TW": {
+          "events:arc_daeun_wedding_walk:/description": {
+            "source_sha256": "4ad9ad233eea04829b34498473f853f7fe2b7ce526ae911092f8eccf3e4f5347",
+            "target_sha256": "ab1ab703b6cad2e73a068d888b2ba909f1d97bee1523df7033ebcb5cb6d50d34"
+          },
+          "events:arc_daeun_wedding_walk:/description_if_known/namsan_lock_daeun": {
+            "source_sha256": "c0044324508a70fffe55689de3641a2901e44474b00e9b62f2b88787615e9e17",
+            "target_sha256": "e77bfc3b04076fb41a99428894750831fa8284f0b464509a3bcd1e4aab4b4d8d"
+          }
+        }
+      }
     }
   ],
   "accepted": {
@@ -68980,12 +69132,12 @@
         "target_sha256": "9cfad6e6fa26a202fdf29abf09e9518c1a77df8cffe2da2d6a4c4591ffd41c7d"
       },
       "events:arc_daeun_wedding_walk:/description": {
-        "source_sha256": "87aeb6e617ac06354403a763f53750cb71480e2f04c145e1a4782d0ef616d810",
-        "target_sha256": "8fccb34191b184ee75766c9d789f232a4e3fb4f137e35f6693d47d35e619501b"
+        "source_sha256": "4ad9ad233eea04829b34498473f853f7fe2b7ce526ae911092f8eccf3e4f5347",
+        "target_sha256": "e26e201af59c8384c5e34ffaf1a521d1b812d742f146b71eaea0cc06cd46b1d1"
       },
       "events:arc_daeun_wedding_walk:/description_if_known/namsan_lock_daeun": {
-        "source_sha256": "a169ea6a48a04ec588acb2c9c3e06b88f11be5d97d9103f02b50fff0172db9f7",
-        "target_sha256": "5e3f15b376998ed380aa52bde98e2be33e3b76552414044153415f448abdd92a"
+        "source_sha256": "c0044324508a70fffe55689de3641a2901e44474b00e9b62f2b88787615e9e17",
+        "target_sha256": "34da01e29c28bd7bcff012b8013fd6d9b45c734e2415669a1ab45f3ef87e8e8f"
       },
       "events:arc_daeun_wedding_walk:/title": {
         "source_sha256": "f4ca044a1a6aa7e66f2ab91954fc6e446ec71bbb71cf3fbb6e679b8b1274d12e",
@@ -122254,12 +122406,12 @@
         "target_sha256": "149cd0ce4217dab706bc25b3d79d705e5bd20f0a6f04c24e42d26f08b36d8bab"
       },
       "events:arc_daeun_wedding_walk:/description": {
-        "source_sha256": "87aeb6e617ac06354403a763f53750cb71480e2f04c145e1a4782d0ef616d810",
-        "target_sha256": "f8eb7d22078ee74846456f864ce4db2faae387f1e68df666d803439ba897150c"
+        "source_sha256": "4ad9ad233eea04829b34498473f853f7fe2b7ce526ae911092f8eccf3e4f5347",
+        "target_sha256": "1f9c68a986a9bab3106b2534751836af316e1bf7866645a2063fe2ca22a26493"
       },
       "events:arc_daeun_wedding_walk:/description_if_known/namsan_lock_daeun": {
-        "source_sha256": "a169ea6a48a04ec588acb2c9c3e06b88f11be5d97d9103f02b50fff0172db9f7",
-        "target_sha256": "f74da432421f7eade5ca9c9e865c860f923f5baedf7cb4012320dd385e644dc3"
+        "source_sha256": "c0044324508a70fffe55689de3641a2901e44474b00e9b62f2b88787615e9e17",
+        "target_sha256": "d637d41821813c82c335134b7c59e10b5ecd553d998249c1c4fb38c870a51c47"
       },
       "events:arc_daeun_wedding_walk:/title": {
         "source_sha256": "f4ca044a1a6aa7e66f2ab91954fc6e446ec71bbb71cf3fbb6e679b8b1274d12e",
@@ -182312,12 +182464,12 @@
         "target_sha256": "2028e2aca99e006546eb44689e311b21cb13350dd2fcf2fba7f3f183ece4adf9"
       },
       "events:arc_daeun_wedding_walk:/description": {
-        "source_sha256": "87aeb6e617ac06354403a763f53750cb71480e2f04c145e1a4782d0ef616d810",
-        "target_sha256": "6122f979cba38cc00d9f42b3aabad367487d08efbfacf6b1bddbe8ed9062cc9f"
+        "source_sha256": "4ad9ad233eea04829b34498473f853f7fe2b7ce526ae911092f8eccf3e4f5347",
+        "target_sha256": "ab1ab703b6cad2e73a068d888b2ba909f1d97bee1523df7033ebcb5cb6d50d34"
       },
       "events:arc_daeun_wedding_walk:/description_if_known/namsan_lock_daeun": {
-        "source_sha256": "a169ea6a48a04ec588acb2c9c3e06b88f11be5d97d9103f02b50fff0172db9f7",
-        "target_sha256": "25c59901a6350d8de21cba13d74a9288348be8028d6d8d302357fa62cff3afe5"
+        "source_sha256": "c0044324508a70fffe55689de3641a2901e44474b00e9b62f2b88787615e9e17",
+        "target_sha256": "e77bfc3b04076fb41a99428894750831fa8284f0b464509a3bcd1e4aab4b4d8d"
       },
       "events:arc_daeun_wedding_walk:/title": {
         "source_sha256": "f4ca044a1a6aa7e66f2ab91954fc6e446ec71bbb71cf3fbb6e679b8b1274d12e",
@@ -230065,7 +230217,7 @@
       }
     }
   },
-  "accepted_sha256": "57362e0206c23463e61ce7a8925225afd62f1c65834cd9528f373de8837c3051",
+  "accepted_sha256": "f9a97c4bea2416a3820235e9cec248b2919eab8ddee3c24d301f97031e4703c8",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {
