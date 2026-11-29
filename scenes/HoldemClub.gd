@@ -1241,16 +1241,27 @@ func _do_showdown() -> void:
 	# 승자 결정
 	var winner_idx := -1   # -1=플레이어 1등, 0,1=AI index
 	var best_hand: Array = []
+	# Everyone else folded: the last seat takes the pot without a hand
+	# evaluation (pre-flop there are only two cards to evaluate).
+	var contenders: Array = []
 	if not _player_folded:
-		best_hand = TH.best_hand(_hole + _community)
-		winner_idx = -1
-
+		contenders.append(-1)
 	for i in range(2):
 		if not _opp[i]["folded"]:
-			var opp_hand := TH.best_hand(_opp[i]["hole"] + _community)
-			if best_hand.is_empty() or opp_hand > best_hand:
-				best_hand = opp_hand
-				winner_idx = i
+			contenders.append(i)
+	var uncontested := contenders.size() == 1
+	if uncontested:
+		winner_idx = int(contenders[0])
+	else:
+		if not _player_folded:
+			best_hand = TH.best_hand(_hole + _community)
+			winner_idx = -1
+		for i in range(2):
+			if not _opp[i]["folded"]:
+				var opp_hand := TH.best_hand(_opp[i]["hole"] + _community)
+				if best_hand.is_empty() or opp_hand > best_hand:
+					best_hand = opp_hand
+					winner_idx = i
 	_last_winner_idx = winner_idx
 
 	# 팟 분배
@@ -1263,7 +1274,10 @@ func _do_showdown() -> void:
 		hand_net = _player_stack - _hand_start_stack
 		_net_session += _pot - _buy_in if _hands_played == 1 else _pot
 		_session_won += 1
-		msg_parts.append(_victory_template(_tr("%s으로 승리! +%s", "Won with %s! +%s")) % [TH.rank_name(best_hand[0]), _fmt(hand_net)])
+		if uncontested:
+			msg_parts.append(_tr("모두 폴드했다. 팟을 가져간다. +%s", "Everyone folded. The pot is yours. +%s") % _fmt(hand_net))
+		else:
+			msg_parts.append(_victory_template(_tr("%s으로 승리! +%s", "Won with %s! +%s")) % [TH.rank_name(best_hand[0]), _fmt(hand_net)])
 		GameState.modify_hidden_stat("gambling_tendency", 3)
 		AudioManager.play("chip_collect")
 		AudioManager.play_casino_result(float(_pot), maxf(float(_buy_in), 1.0), _pot >= 1_000_000)
@@ -1274,7 +1288,10 @@ func _do_showdown() -> void:
 		hand_net = _player_stack - _hand_start_stack
 		_net_session -= _pot if _hands_played == 1 else 0
 		_session_lost += 1
-		msg_parts.append(_tr("%s가 이겼습니다 (%s)", "%s wins (%s)") % [_opp_name(winner_idx), TH.rank_name(best_hand[0])])
+		if uncontested:
+			msg_parts.append(_tr("%s가 팟을 가져갑니다 (모두 폴드)", "%s takes the pot (everyone folded)") % _opp_name(winner_idx))
+		else:
+			msg_parts.append(_tr("%s가 이겼습니다 (%s)", "%s wins (%s)") % [_opp_name(winner_idx), TH.rank_name(best_hand[0])])
 		GameState.modify_hidden_stat("addiction_tendency", 2)
 		AudioManager.play_casino_result(-float(_pot), maxf(float(_buy_in), 1.0))
 		_screen_flash(Color("#d73a49"), 0.22, 0.38)

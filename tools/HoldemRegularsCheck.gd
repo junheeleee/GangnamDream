@@ -203,3 +203,36 @@ func _check_club() -> void:
 		"outside a full run the old strangers are gone")
 	legacy.queue_free()
 	await get_tree().process_frame
+	await _check_uncontested_showdown()
+
+
+## Pre-flop, the player folds and one regular folds: the last seat takes the
+## pot without evaluating a two-card hand (G5 policy runs crashed here).
+func _check_uncontested_showdown() -> void:
+	GameState.start_new_game()
+	GameState.flags[FLOW.STATE_KEY] = {"profile": FLOW.PROFILE_FULL}
+	var club: Control = CLUB.new()
+	add_child(club)
+	await get_tree().process_frame
+	club.open()
+	await get_tree().process_frame
+	club.set("_hands_played", 1)
+	club.set("_buy_in", 100000)
+	club.set("_player_stack", 95000)
+	club.set("_hand_start_stack", 100000)
+	club.set("_pot", 15000)
+	club.set("_community", [])
+	club.set("_hole", [{"value": 2, "suit": 0}, {"value": 7, "suit": 1}])
+	club.set("_player_folded", true)
+	var opp: Array = club.get("_opp")
+	opp[0]["folded"] = true
+	opp[1]["folded"] = false
+	# A pocket pair: a two-card _eval5 reads a second group that is not there.
+	opp[1]["hole"] = [{"value": 10, "suit": 2}, {"value": 10, "suit": 3}]
+	opp[1]["stack"] = 90000
+	club.set("_phase", 1)  # PREFLOP
+	club.call("_do_showdown")
+	_expect(int(club.get("_last_winner_idx")) == 1 and int((club.get("_opp") as Array)[1]["stack"]) == 105000,
+		"an uncontested pre-flop pot does not go to the last seat")
+	club.queue_free()
+	await get_tree().process_frame
