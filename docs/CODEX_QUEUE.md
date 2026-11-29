@@ -42,7 +42,7 @@
 
 | 기준 | 현재 실행 범위·남은 일 |
 |---|---|
-| C3 CI | W190 수리 포함 main `453e68f` CI 성공. PR45·후속 head 별도. |
+| C3 CI | W238·GameState 수리 포함 main `3a66c77c` 두 작업 성공. #45 병합 `08561e7`과 후속 main은 별도 확인. |
 | C1 대표 완주 | 같은 런 31.3→31.4로 M60 엔딩·크레디트. [실제 증거](queue_active/ORDER-731.md). 사람 판정 별도. |
 | C2 치명 결함 | W192/W200 결과 닫기 뒤 정상 재개. [830](queue_archive/ORDER-830.md) 구현 마감·청취/사람OPEN 보존, 다음 W188 임종 수리. |
 | C4 사람·고지 | [696](queue_archive/ORDER-696.md) 16.2 인계·[728](queue_archive/ORDER-728.md) 본편 빈 기록지 준비·사람2~3h 미완료. [720](queue_archive/ORDER-720.md) 고지 준비렌더15·CJKshipping0. |
@@ -67,7 +67,7 @@
 
 | 순서 | 상태 | 항목 | 실행 사양 | 현재 게이트 |
 |---:|:---:|---|---|---|
-| 1 | [~] | ORDER-833 ·원고 | [833](queue_active/ORDER-833.md) | [고백 뒤 세 가지 대답](queue_backlog/ORDER-833-W112-CALL-ANSWERS.md) |
+| 1 | [~] | ORDER-833 ·원고 | [833](queue_active/ORDER-833.md) | [아버지와 보낼 주말](queue_backlog/ORDER-833-FATHER-VISIT-WEEKEND.md) |
 | 2 | [~] | ORDER-834 · 투자·도박 갈래 챕터 연결 | [834](queue_active/ORDER-834.md) | C6 · Claude B1 투자 1~2년 차·B2 도박 1~2년 차 착수(사용자 지시 2026-11-26) |
 | 3 | [ ] | ORDER-835 · 경제 순환 | [835](queue_active/ORDER-835.md) | 834 B1 뒤 · SYSTEMS_DESIGN §1 |
 | 4 | [~] | ORDER-836 · 몸·마음 독자 | [836](queue_active/ORDER-836.md) | 833 뒤 · SYSTEMS_DESIGN §3 · Claude B1-M1·B2 몸 기울기 착수 |
