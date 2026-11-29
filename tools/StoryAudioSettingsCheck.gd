@@ -8,8 +8,34 @@ var _original_reduce_motion: bool
 var _original_text_size: String
 var _original_text_speed: String
 var _original_language: String
+var _success_summary: String
 
 func _ready() -> void:
+	await _check_settings()
+	if is_instance_valid(_story):
+		_story.queue_free()
+		await get_tree().process_frame
+		await get_tree().process_frame
+	_restore_settings()
+	# StoryMode restores ambience on exit; stop it after the scene has gone.
+	BGMPlayer.stop()
+	await AudioManager.drain_pending_timers_for_exit()
+	for node in get_tree().root.find_children("*", "AudioStreamPlayer", true, false):
+		var player := node as AudioStreamPlayer
+		player.stop()
+		player.stream = null
+	# The audio thread releases stopped playbacks on its own mix boundary.
+	var since_mix := maxf(0.0, AudioServer.get_time_since_last_mix())
+	var next_mix := maxf(0.0, AudioServer.get_time_to_next_mix())
+	await get_tree().create_timer(clampf(since_mix + 2.0 * next_mix + 0.025, 0.025, 0.25)).timeout
+	await get_tree().process_frame
+	if _success_summary.is_empty() or get_tree().root.get_meta("story_settings_failed", false):
+		get_tree().quit(1)
+		return
+	print(_success_summary)
+	get_tree().quit(0)
+
+func _check_settings() -> void:
 	_original_bgm = AudioManager.bgm_volume
 	_original_sfx = AudioManager.master_volume
 	_original_reduce_motion = bool(SaveManager.get_setting("reduce_motion", false))
@@ -370,10 +396,8 @@ func _ready() -> void:
 	_story.call("_close_audio_settings")
 	await get_tree().process_frame
 
-	_restore_settings()
-	print("STORY_AUDIO_SETTINGS_CHECK_OK text=3 speed=3 locale=ko/en timer_pause=%d result_replay=0 music_pos=%.3f ambience_pos=%.3f" % [
-		paused_remaining, music_pos, ambience_pos])
-	get_tree().quit(0)
+	_success_summary = "STORY_AUDIO_SETTINGS_CHECK_OK text=3 speed=3 locale=ko/en timer_pause=%d result_replay=0 music_pos=%.3f ambience_pos=%.3f" % [
+		paused_remaining, music_pos, ambience_pos]
 
 func _assert_audio_continuity(
 		music_stream: AudioStream,
@@ -426,6 +450,4 @@ func _restore_settings() -> void:
 
 func _fail(message: String) -> void:
 	get_tree().root.set_meta("story_settings_failed", true)
-	_restore_settings()
 	push_error("STORY_AUDIO_SETTINGS_CHECK_FAIL: %s" % message)
-	get_tree().quit(1)

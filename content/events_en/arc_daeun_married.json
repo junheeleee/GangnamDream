@@ -173,7 +173,7 @@
   {
     "id": "arc_daeun_wedding_walk",
     "title": "At Daeun's Pace",
-    "description": "The music changed. \"Please welcome the bride.\"\n\nThe rear doors opened and Daeun appeared. On her first step, the hem of her dress swept the aisle. On the second, a flash went off. On the third, applause and music folded into each other.\n\nEven through the noise, he saw Daeun's lips move.\n\n\"Minjun.\"\n\nShe was too far away for him to hear her, but he could recognize his own name. Daeun did not hurry. As she had for five years, she was coming toward {name} at her own pace.\n\nThe distance between them shortened one step at a time.",
+    "description": "The music changed. \"Please welcome the bride.\"\n\nThe rear doors opened and Daeun appeared. On her first step, the hem of her dress swept the aisle. On the second, a flash went off. On the third, applause and music folded into each other.\n\nEven through the noise, he saw Daeun's lips move.\n\n\"{name}.\"\n\nShe was too far away for him to hear her, but he could recognize his own name. Daeun did not hurry. As she had for five years, she was coming toward {name} at her own pace.\n\nThe distance between them shortened one step at a time.",
     "choices": [
       {
         "text": "As if he heard his name, loosen his rigid shoulders and meet Daeun's eyes.",
@@ -181,7 +181,7 @@
       }
     ],
     "description_if_known": {
-      "namsan_lock_daeun": "The music changed. \"Please welcome the bride.\"\n\nThe rear doors opened and Daeun appeared. On her first step, the hem of her dress swept the aisle. On the second, a flash went off.\n\nBeyond the path she was walking, he remembered the padlock they had fastened together on the Namsan railing. \"Come find it in ten years.\" The promise from that night was now coming toward {name} down the aisle.\n\nThrough the noise, Daeun's lips moved. \"Minjun.\" Even at that distance, he knew his own name. Daeun walked at her own pace, and the space between them shortened one step at a time."
+      "namsan_lock_daeun": "The music changed. \"Please welcome the bride.\"\n\nThe rear doors opened and Daeun appeared. On her first step, the hem of her dress swept the aisle. On the second, a flash went off.\n\nBeyond the path she was walking, he remembered the padlock they had fastened together on the Namsan railing. \"Come find it in ten years.\" The promise from that night was now coming toward {name} down the aisle.\n\nThrough the noise, Daeun's lips moved. \"{name}.\" Even at that distance, he knew his own name. Daeun walked at her own pace, and the space between them shortened one step at a time."
     }
   },
   {

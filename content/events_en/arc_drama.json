@@ -774,7 +774,7 @@
   {
     "id": "arc_y4_father_final_contact_called",
     "title": "One Connected Sentence",
-    "description": "His father was still on the line. {name} stood at the window, holding his phone in both hands. He heard the wheels of a hospital cart, then his father's short breaths. The seconds ticked up on the screen. Changwon was no closer.\n\n\"Minjun.\"\n\"Yes, Dad.\"\n\n{name} thought of bringing up how he'd decided on his own whether to visit that day or put it off. He could say he couldn't get to Changwon today. Or he could let his father speak first. He didn't want to do all the talking again.\n\nHis father caught his breath. {name} didn't rush to speak.",
+    "description": "His father was still on the line. {name} stood at the window, holding his phone in both hands. He heard the wheels of a hospital cart, then his father's short breaths. The seconds ticked up on the screen. Changwon was no closer.\n\n\"Son.\"\n\"Yes, Dad.\"\n\n{name} thought of bringing up how he'd decided on his own whether to visit that day or put it off. He could say he couldn't get to Changwon today. Or he could let his father speak first. He didn't want to do all the talking again.\n\nHis father caught his breath. {name} didn't rush to speak.",
     "choices": [
       {
         "text": "Admit that he decided alone whether to make or postpone the hospital visit",
@@ -842,7 +842,7 @@
   {
     "id": "arc_y5_jaehyuk_guarantee_request_reference",
     "title": "The Night the Guarantee PDF Arrived",
-    "description": "Jaehyuk's long-silent chat rose to the top with one file notification. Its preview held the title GUARANTEE REQUEST, a debtor field, and an empty guarantor signature line on the same screen. A short message sat beneath the file.\n\n“Minjun, look at this before we talk. I'll tell you all of why I came back to you now.”\n\n{name} did not open the signing screen. He wrote no refusal either. The immediate task was not to answer the request, but to preserve the words and time in which it had arrived. Sangchul's seven-page offer and the identical copy sent to Daeun already sat beside each other in Downloads. This PDF needed its own locked folder, merged with neither. The message box remained empty while the attachment icon stayed blue.",
+    "description": "A file notification brought the long-quiet chat with Jaehyuk back to the top. The PDF preview showed a debtor field under the heading GUARANTEE REQUEST. Beside it, the guarantor’s signature line was blank. Jaehyuk had left a short message below the file.\n\n“{name}, look at this before we talk. I’ll tell you why I’m asking you after all this time.”\n\nSangchul’s seven-page offer and the identical copy sent to Daeun sat side by side in Downloads. The new PDF was separate from both. He left the signing screen unopened. The reply box beneath Jaehyuk’s message was empty.",
     "chapter5_causal_reads": {
       "texts": [
         [
@@ -874,7 +874,7 @@
   {
     "id": "arc_y5_jaehyuk_father_document_reference",
     "title": "The Same Fields on Two Documents",
-    "description": "Jaehyuk's PDF remained open after the call. {name} took the copy of Father's old guarantee document from his private files. One was a gray scan of paper long kept folded; the other was a white PDF received earlier.\n\nTheir eras and typefaces differed. Yet both placed a guarantor's name after the debtor and pushed the fine print defining liability onto the next page. Father's document carried a signature that had long since set. The line waiting for him on Jaehyuk's file was still empty.\n\n{name} did not merge the files. An old failure would not decide today's request for him. Instead, he would align only the name fields and liability clauses so that what matched—and what remained blank—could be seen at once.",
+    "description": "Jaehyuk's PDF remained open after the call. {name} took the copy of Father's old guarantee document from his private files. One was a gray scan of paper long kept folded; the other was a white PDF received earlier.\n\nTheir eras and typefaces differed. Yet both placed a guarantor's name after the debtor and pushed the fine print defining liability onto the next page. Father's document carried a signature that had long since set. The line waiting for him on Jaehyuk's file was still empty.\n\nHis father’s name stayed in view on one side of the screen. {name} turned to the next page in Jaehyuk’s PDF and took his time reading the fine print.",
     "chapter5_causal_reads": {
       "texts": [
         [
@@ -891,7 +891,7 @@
   {
     "id": "arc_y5_guarantee_protected_show_daeun",
     "title": "The Guarantee Request Before Daeun",
-    "description": "Across the laptop, Daeun read Jaehyuk's original request, the verified guarantee scope, and the comparison with Father's document. None of the files carried {name}'s signature yet.\n\n“Minjun, you didn't call me just to leave proof that you showed me, did you?”\n\n{name} kept all three screens open. He still had to choose what to move forward first. Starting with money pushed aside who had made the request and why. Starting with names exposed Jaehyuk's and Father's circumstances to Daeun. Starting with the arrival time meant accounting for the hours he had held the file alone before discussing the paper.\n\nDaeun did not choose for him. She withdrew her hand from the laptop. “Show me what you most want to hide first. Then I can read the rest with my own eyes.”",
+    "description": "Across the laptop, Daeun read Jaehyuk's original request, the verified guarantee scope, and the comparison with Father's document. None of the files carried {name}'s signature yet.\n\n“{name}, you didn’t ask me here just so you could say you showed me, did you?”\n\n{name} kept all three screens open. He still had to choose what to move forward first. Starting with money pushed aside who had made the request and why. Starting with names exposed Jaehyuk's and Father's circumstances to Daeun. Starting with the arrival time meant accounting for the hours he had held the file alone before discussing the paper.\n\nDaeun did not choose for him. She withdrew her hand from the laptop. “Show me what you most want to hide first. Then I can read the rest with my own eyes.”",
     "chapter5_causal_reads": {
       "texts": [
         [
@@ -900,20 +900,20 @@
       ]
     },
     "choices": [
-      {"text": "Open with the total and guarantee scope, showing the size of the money first", "result_text": "{name} enlarged the total and the line where guarantee liability ended. Daeun read both figures, then placed one finger in the gap between them.\n\n“Did Jaehyuk tell you this difference, or did it appear only after you asked?”\n\n{name} distinguished what Jaehyuk had volunteered from the line verified directly in the PDF. The shape of the money was clear. The reason for choosing a friend's name and the time he had kept the file alone remained on the screens behind it. Daeun did not look away from the figures."},
-      {"text": "Open with Jaehyuk's and Father's name fields and show the repeated structure", "result_text": "{name} brought the comparison forward. Daeun looked from Father's name on the left to the empty field on the right, then read the original request in which Jaehyuk had called him by name.\n\n“If you stop at saying they look alike, the people become fields again. Your name is still blank, correct?”\n\n{name} showed her the blank. Two men's circumstances were now exposed; the numerical difference and the hours he had held the file remained behind them."},
+      {"text": "Open with the total and guarantee scope, showing the size of the money first", "result_text": "{name} enlarged the total and the line where guarantee liability ended. Daeun read both figures, then placed one finger in the gap between them.\n\n“Did Jaehyuk point out the difference himself, or did you have to ask?”\n\n{name} distinguished what Jaehyuk had volunteered from the line verified directly in the PDF. The shape of the money was clear. The reason for choosing a friend's name and the time he had kept the file alone remained on the screens behind it. Daeun did not look away from the figures."},
+      {"text": "Open with Jaehyuk's and Father's name fields and show the repeated structure", "result_text": "{name} brought the comparison forward. Daeun looked from Father's name on the left to the empty field on the right, then read the original request in which Jaehyuk had called him by name.\n\n“I see how the two boxes look alike. But they’re not for the same person to sign. You haven’t signed here, have you?”\n\n{name} showed her the blank. Two men's circumstances were now exposed; the numerical difference and the hours he had held the file remained behind them."},
       {"text": "Disclose first the time between the file's arrival and showing it to Daeun", "result_text": "{name} read the received time, the call time, and the time he opened the file before Daeun. He stated without defense why he had held it alone between those moments.\n\nDaeun did not immediately say it was all right. “Was my name beside this request during those hours too?”\n\n{name} reopened all three screens. The withheld time was exposed, but judgment over the amount and names had not been handed to Daeun. Three timestamps and one empty signature line remained in the room."}
     ]
   },
   {
     "id": "arc_y5_jaehyuk_guarantee_decision_reference",
     "title": "The Act Left in the Guarantee Field",
-    "description": "Three actions remained open: Jaehyuk's message box, the e-signature button on the guarantee PDF, and Block in the contact menu. The time Daeun saw the request and the comparison with Father's document stayed beside them.\n\nJaehyuk's last sentence on the call was brief. “Minjun, decide. Just don't pretend you never saw it.”\n\nRefusal would leave the signature blank and the channel open. Signing would put his name and authentication time in the empty field—and immediately record that he had crossed Father's line. Blocking would send a boundary against further contact about this request, then close the channel. None determined Jaehyuk's response or the guarantee's future. What could move now was a sentence, a signature, or the block control.",
+    "description": "The message box in Jaehyuk’s chat was open. In the next window he could still see when he’d shown Daeun the document, along with the copy he’d made to compare it with his father’s papers.\n\nHe remembered Jaehyuk’s voice on the phone. “It’s up to you. Just don’t pretend you never saw it.”\n\nHis father’s signature was there on the comparison copy. The line on the guarantee Jaehyuk had sent was still blank. Beside it was a button to sign electronically. He could still call from the chat. The contact menu read “Block.”",
     "chapter5_causal_reads": {
       "texts": [
         [
           "Daeun had placed one finger between the total and guarantee scope, asking whether their difference came from Jaehyuk or only after {name}'s question. Before touching e-signature, {name} reread the record where he separated those two sources.",
-          "After seeing Father's settled name beside Jaehyuk's empty field, Daeun had asked whether {name}'s name was still blank. E-signature would answer her with irreversible black letters.",
+          "Looking at his father’s signature and the empty line on Jaehyuk’s PDF, Daeun had asked, “You haven’t signed here, have you?” The line was still blank. If he signed it electronically, he wouldn’t be able to take his name off it.",
           "When {name} read the received time, call time, and disclosure time, Daeun asked whether her name had sat beside the request during those hours. Those three times and her question would remain even if he pressed Block."
         ]
       ]

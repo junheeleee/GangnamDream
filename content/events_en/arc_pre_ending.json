@@ -71,7 +71,7 @@
       },
       {
         "text": "Take the addendum to Daeun first.",
-        "result_text": "Beside the cafe's closing checklist, {name} placed the papers before Daeun with the signature field still blank. He first told her that, as he left the meeting room, Sangchul had said the deadline was that day.\n\nDaeun opened the page bearing her name before the page of figures. Her finger stopped on WEEKENDS AND NIGHTS.\n\"Tell me what I'm lending you first, Minjun. Is it my name or all the time after it? I decide after that.\""
+        "result_text": "Beside the cafe's closing checklist, {name} placed the papers before Daeun with the signature field still blank. He first told her that, as he left the meeting room, Sangchul had said the deadline was that day.\n\nDaeun opened the page bearing her name before the page of figures. Her finger stopped on WEEKENDS AND NIGHTS.\n\"Tell me what I'm lending you first, {name}. Is it my name or all the time after it? I decide after that.\""
       }
     ]
   },
@@ -106,7 +106,7 @@
   {
     "id": "arc_y5_three_in_room",
     "title": "Four at the Table",
-    "description": "Four people sat inside the glass meeting room. Sangchul had the offer he had brought and a red pen. Jaehyuk had his own guarantee PDF. Daeun had a copy opened to the field for her name. Only {name} had a calculator in front of him.\n\nSangchul opened the returns table. \"Lock it today and these are the terms. But don't call it safe just because I reviewed the deal I brought.\" He left the red pen down. Jaehyuk's knee bounced as he cut in. \"Minjun, I know what you left in the guarantee field. But here, at this table, let's read all the way through what my document binds.\"\n\nDaeun peeled the sleeve from a paper cup gone cold and laid it across the name field. \"You two finished the whole conversation with my name before I even answered.\"\n\nSangchul looked at Jaehyuk. Jaehyuk looked at {name}. Daeun let neither man choose where she looked. The wall clock cut the time left before the transfer deadline into small pieces.",
+    "description": "Four people sat inside the glass meeting room. Sangchul had the offer he had brought and a red pen. Jaehyuk had his own guarantee PDF. Daeun had a copy opened to the field for her name. Only {name} had a calculator in front of him.\n\nSangchul opened the returns table. \"Lock it today and these are the terms. But don't call it safe just because I reviewed the deal I brought.\" He left the red pen down. Jaehyuk's knee bounced as he cut in. \"I know what you left in the guarantee field. But here, at this table, let's read all the way through what my document binds.\"\n\nDaeun peeled the sleeve from a paper cup gone cold and laid it across the name field. \"You two finished the whole conversation with my name before I even answered.\"\n\nSangchul looked at Jaehyuk. Jaehyuk looked at {name}. Daeun let neither man choose where she looked. The wall clock cut the time left before the transfer deadline into small pieces.",
     "chapter5_causal_reads": {
       "texts": [
         [
@@ -135,14 +135,14 @@
       },
       {
         "text": "Hand the contract to Daeun first.",
-        "result_text": "Daeun read from the last page backward: the field for her name, the term of liability, the date she could withdraw.\n\n\"Minjun, which parts do I actually get to choose? Does not using my name count?\"\n\nBefore {name} could answer, Jaehyuk put down the pen. Sangchul took out a blank sheet and placed it before Daeun. \"Of course it does. Write every term in your own hand.\" The first record of the meeting was Daeun's question, not the projected return."
+        "result_text": "Daeun read from the last page backward: the field for her name, the term of liability, the date she could withdraw.\n\n\"Which parts do I actually get to choose? Does not using my name count?\"\n\nBefore {name} could answer, Jaehyuk put down the pen. Sangchul took out a blank sheet and placed it before Daeun. \"Of course it does. Write every term in your own hand.\" The first record of the meeting was Daeun's question, not the projected return."
       }
     ]
   },
   {
     "id": "arc_y5_three_in_room_decision",
     "title": "Who Owns the Line",
-    "description": "9:47 p.m. The corners of the papers before the four of them had worn in different directions.\n\nSangchul spoke first. \"The limit drops without Daeun's name. Those are the terms I brought. But a red line from me doesn't make them safe.\" Jaehyuk pressed his guarantee PDF flat with one palm. \"Minjun, my name is on the line too. You aren't the only one using somebody else's.\"\n\nDaeun ignored the figure and looked at {name}. \"I'm not asking how much you make. I'm asking how far you meant to use my name and my time before you asked me.\"\n\n{name} opened the transfer-lock screen. Thirteen minutes remained. Sangchul put down the red pen. For the first time, Jaehyuk took his hand off the calculator. There was one blank on the page and three people waiting for an answer.",
+    "description": "9:47 p.m. The corners of the papers before the four of them had worn in different directions.\n\nSangchul spoke first. \"The limit drops without Daeun's name. Those are the terms I brought. But a red line from me doesn't make them safe.\" Jaehyuk pressed his guarantee PDF flat with one palm. \"My name is on the line too. You aren't the only one using somebody else's.\"\n\nDaeun ignored the figure and looked at {name}. \"I'm not asking how much you make. I'm asking how far you meant to use my name and my time before you asked me.\"\n\n{name} opened the transfer-lock screen. Thirteen minutes remained. Sangchul put down the red pen. For the first time, Jaehyuk took his hand off the calculator. There was one blank on the page and three people waiting for an answer.",
     "chapter5_causal_reads": {
       "texts": [
         [
@@ -462,7 +462,7 @@
   {
     "id": "arc_y5_room_consent_receipt",
     "title": "The Clear Clip",
-    "description": "Even after the meeting ended, Daeun's handwritten sheet was not attached to the contract. In black ink it held the permitted scope, its end date, and the sentence, 'I do not consent beyond this range.' Sangchul's unverified clauses appeared below in a different hand. Jaehyuk's guarantee PDF lay in a separate stack.\n\nDaeun picked up a clear clip. \"Don't merge them, Minjun. This isn't part of the contract. It records exactly how far I spoke.\"\n\n{name} matched the page counts on the four copies. One original remained at the center of the table, the rounded back of the clip catching the ceiling light.",
+    "description": "Even after the meeting ended, Daeun's handwritten sheet was not attached to the contract. In black ink it held the permitted scope, its end date, and the sentence, 'I do not consent beyond this range.' Sangchul's unverified clauses appeared below in a different hand. Jaehyuk's guarantee PDF lay in a separate stack.\n\nDaeun picked up a clear clip. \"Keep this separate from the contract. I wrote down what you can use my name for. The end date is on there, too.\"\n\n{name} matched the page counts on the four copies. One original remained at the center of the table, the rounded back of the clip catching the ceiling light.",
     "choices": [
       {
         "text": "Keep the handwritten original separate from the contract, preserved by its own clip and capture time.",
@@ -490,7 +490,7 @@
     "choices": [
       {
         "text": "Withdraw today's application and leave only the withdrawal mark",
-        "result_text": "{name} did not press Submit. He turned the application back toward the clerk, who stamped WITHDRAWN in red and wrote the time the window closed.\n\nThe queue ticket and copy receipt remained. Watching the stamp dry, Daeun said, “Not filing was your choice too. It doesn't give us back the time we spent today.”"
+        "result_text": "{name} did not press Submit. He turned the application back toward the clerk, who stamped WITHDRAWN in red and wrote the time the window closed.\n\nThe queue ticket and the receipt for the copies were still there. Daeun looked at the dry ink of the stamp. “I know you decided not to file it. But we both waited here today.”"
       },
       {
         "text": "File only a lower limit under his own responsibility",

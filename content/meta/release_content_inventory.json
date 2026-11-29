@@ -710,7 +710,7 @@
         "tokens_ko": ["대포통장", "보이스피싱", "사기", "횡령", "절도", "내부자거래", "폰지", "공범", "돈세탁", "검거"],
         "tokens_en": ["money mule", "voice phishing", "fraud", "embezz", "theft", "insider trading", "ponzi", "accomplice", "money laundering", "arrested"],
         "reviewed_search_noise_ids": ["arc_y4_family_partner_collision_jiyeon", "callback_tried_to_go_father_echo"],
-        "expected_event_count": 75, "expected_file_count": 41, "expected_ids_sha256": "f7fd38c59a595c6afab487115e58bf08a286f47d8773ea554c8ce8d64880095e", "expected_content_sha256": "b547a8154b00e8998873653b6de61c2882bfec5e817fed9a28f5dad84dcff08f"
+        "expected_event_count": 75, "expected_file_count": 41, "expected_ids_sha256": "f7fd38c59a595c6afab487115e58bf08a286f47d8773ea554c8ce8d64880095e", "expected_content_sha256": "ddf27c3a716cb5c596639a7260ba9bbf8745657540597ab53bbd4779d0623841"
       },
       "facts": [
         {
