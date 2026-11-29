@@ -458,7 +458,7 @@
   {
     "id": "arc_y5_father_trace_passed_exact",
     "title": "Two Records Beside the Medicine Bag",
-    "description": "On the night he took out Father's guarantee again, {name} set the folded medicine bag and the paper left by the four-person meeting on the desk. The old guarantor signature faced the meeting's name field. Father had died, and only the refrigerator's hum moved through the room.\n\nTonight's decision was not what Father had meant, but what to do with the record: write the difference between the two name fields on a separate sheet, fold an unasked question beside their final contact, or seal the medicine bag and both records in date order.",
+    "description": "A folded corner of his father’s medicine bag lifted off the desk. {name} pressed it flat with his thumb. When he took his hand away, the corner curled up again.\n\nHis father’s signature was still there on the copy of the guarantee. He laid the paper from the meeting of the four of them beside it. There was still something he wanted to ask his father about that signature. All he could hear was the refrigerator running.",
     "chapter5_finale_reads": {
       "texts": [
         [
@@ -475,7 +475,7 @@
       ]
     },
     "choices": [
-      {"text": "Write only the verified difference between the two name fields", "result_text": "{name} did not write on Father's guarantee. On a separate comparison sheet he wrote one line: ‘Father's name settled in the guarantor field; the four-person meeting's name field remains in the state chosen that night.’\n\nHe added neither praise nor reproach. The sheet lay between the originals, leaving a finger-width gap before the page's edge."},
+      {"text": "Write only the verified difference between the two name fields", "result_text": "{name} took out a sheet of paper. He wrote “Guarantor” and copied his father’s name beside it. On the same line he copied the name field from the meeting papers exactly as it appeared.\n\nHe hadn’t added a mark to either document. He laid his sheet between them, leaving a finger’s width on each side so the pages didn’t overlap."},
       {"text": "Fold one unasked question beside the final-contact record", "result_text": "On a small sheet, {name} wrote, ‘What did you trust when you put down your name?’ Beneath it he added only the act he had chosen at the four-person meeting and its date. He folded the sheet behind the final-contact record, hiding the question while leaving the date in view."},
       {"text": "Seal the medicine bag, contact record, and meeting copy in date order", "result_text": "{name} wrote down the capture times of the medicine-bag photo, final-contact record, and meeting copy. He placed a divider between each item and closed the clear file. Only the oldest date and today's date remained side by side on its cover."}
     ]
