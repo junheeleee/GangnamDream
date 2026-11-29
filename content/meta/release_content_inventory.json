@@ -640,7 +640,7 @@
         "categories": ["anxiety"], "tags": ["anxiety"],
         "tokens_ko": ["공포", "두려", "무서", "겁이", "협박", "위협", "불안", "공황", "악몽", "위독", "돌아가셨", "사망", "임종", "애도"],
         "tokens_en": ["terror", "afraid", "fear", "threat", "anxiety", "panic", "nightmare", "critically ill", "passed away", "death", "grief"],
-        "expected_event_count": 138, "expected_file_count": 49, "expected_ids_sha256": "9ffff543ebda31858fbe6d6670b5b5af86b5903903449f54e80d2325ef68f50f", "expected_content_sha256": "ba79b799989e7df1c582dee6e9aa244de34c22f0e8be9cd294099414bf7651fa"
+        "expected_event_count": 138, "expected_file_count": 49, "expected_ids_sha256": "9ffff543ebda31858fbe6d6670b5b5af86b5903903449f54e80d2325ef68f50f", "expected_content_sha256": "8482b7df4a9960ef2e0a5591e1c8cfe00dc104e25eb7d7fecbe48051499e8276"
       },
       "facts": [
         {
@@ -710,7 +710,7 @@
         "tokens_ko": ["대포통장", "보이스피싱", "사기", "횡령", "절도", "내부자거래", "폰지", "공범", "돈세탁", "검거"],
         "tokens_en": ["money mule", "voice phishing", "fraud", "embezz", "theft", "insider trading", "ponzi", "accomplice", "money laundering", "arrested"],
         "reviewed_search_noise_ids": ["arc_y4_family_partner_collision_jiyeon", "callback_tried_to_go_father_echo"],
-        "expected_event_count": 75, "expected_file_count": 41, "expected_ids_sha256": "f7fd38c59a595c6afab487115e58bf08a286f47d8773ea554c8ce8d64880095e", "expected_content_sha256": "15afee05ab91965d7323189554e902959dca8f2603b088d83dbee7855af80737"
+        "expected_event_count": 75, "expected_file_count": 41, "expected_ids_sha256": "f7fd38c59a595c6afab487115e58bf08a286f47d8773ea554c8ce8d64880095e", "expected_content_sha256": "b547a8154b00e8998873653b6de61c2882bfec5e817fed9a28f5dad84dcff08f"
       },
       "facts": [
         {
