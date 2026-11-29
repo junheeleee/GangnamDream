@@ -53404,6 +53404,159 @@
           }
         }
       }
+    },
+    {
+      "order": "ORDER-833-Y4-DAEUN-ADDRESS-20261129",
+      "group": "events",
+      "kind": "source_bound_correction",
+      "roots": [
+        "arc_y4_body_witness",
+        "arc_y4_bill_night"
+      ],
+      "source_leaves": 2,
+      "source_review": "Daeun addresses the actual protagonist in the two playable scenes; all deadlines and care choices remain the same.",
+      "machine_validation": "PASS",
+      "rendered_review": "OPEN",
+      "native_review": "OPEN",
+      "target_leaves_by_locale": {
+        "ja": 2,
+        "zh-CN": 2,
+        "zh-TW": 2
+      },
+      "new_coverage_by_locale": {
+        "ja": 0,
+        "zh-CN": 0,
+        "zh-TW": 0
+      },
+      "official_receipt_headers_by_locale": {
+        "ja": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "ja",
+          "source_revision": "2e04a1a5308d1daa28b04c389bbc1439601a243f",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "9aa2384f55f813e9485a0a8d6f5120d8c1b955b07fe6c7253816ab7cca8aea1f",
+          "selection_sha256": "f412b8afd7ebb62747a8c7964520a97c53ac24ea11bd89463d8972393d48d545",
+          "count": 2,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "3fc8582a8290c10e35bf7f14585941b829f3737e3a61830c31f7995d3d4392cf"
+        },
+        "zh-CN": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "zh-CN",
+          "source_revision": "2e04a1a5308d1daa28b04c389bbc1439601a243f",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "9aa2384f55f813e9485a0a8d6f5120d8c1b955b07fe6c7253816ab7cca8aea1f",
+          "selection_sha256": "5b662a54ac23bdd4204062ac0a93f086d5d2819aa483647e5ba4e66a9d2d70d1",
+          "count": 2,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "a33b52b4540b2d00e57d91148f99e7c75c548171f5f18d77509817552aab3b15"
+        },
+        "zh-TW": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "zh-TW",
+          "source_revision": "2e04a1a5308d1daa28b04c389bbc1439601a243f",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "9aa2384f55f813e9485a0a8d6f5120d8c1b955b07fe6c7253816ab7cca8aea1f",
+          "selection_sha256": "9e9f5bbc8dd51ca4b62d58dbc176062245c68c3e3f653bfd52556bebfba6168f",
+          "count": 2,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "bc299ad627c2152c0204bafc9e028ecbea2a984e99774b01f7ef22f30c6a8fa9"
+        }
+      },
+      "receipt_sha256_by_locale": {
+        "ja": "62827514b0ef33297e744f759b375683fffbc7f46bbc46595296c8bfd693abf0",
+        "zh-CN": "d07ffa27c08e10912c6821cbbadabb67dd7a02d8f5ae29202b040d97a8c6e675",
+        "zh-TW": "8cbbd18c7e20ee4c204fe28a0c85cea961dfc1e69cfcae07bc883ccfc41391fa"
+      },
+      "response_file_sha256_by_locale": {
+        "ja": "fbff33f700ceac04089d1ff0aec25c20d2fc206e77c2affbd25f8edfbf7a074e",
+        "zh-CN": "eeb65c5f1c80cfaafaf729296375f21c053478ad042fcb6343efcfb5bb16668a",
+        "zh-TW": "63543a69e83915f6064d383acaac82b939b8918444a54465e1377aa3a1cab8f9"
+      },
+      "previous_target_sha256_by_locale": {
+        "ja": {
+          "events:arc_y4_bill_night:/description": "293152b6c8374bc41d3e629303c10d160b76e984d308b0e2bf4f11d636bae4b0",
+          "events:arc_y4_body_witness:/description": "c6964c144310ebce705a8a52de7fec2bd66d69933092284725508d18b7d8264c"
+        },
+        "zh-CN": {
+          "events:arc_y4_bill_night:/description": "3f47501f1bd63db5cdfe16784e8131caf550c7b97e7a6af48b3ad2f5831cd282",
+          "events:arc_y4_body_witness:/description": "98c9da7aa820389a8ecdd029d39eba48e0f6f0873e01bbce2bf98823aeaee4c7"
+        },
+        "zh-TW": {
+          "events:arc_y4_bill_night:/description": "57da10aae69a1d5469d14faa09a690d82e4d23f30e873a733f9275da17ba0477",
+          "events:arc_y4_body_witness:/description": "320e35b1e34ff360d587a5db82a4db5d054c3e13f4e90cd2a918cb1bbc631d7d"
+        }
+      },
+      "superseded_acceptance_by_locale": {
+        "ja": {
+          "events:arc_y4_bill_night:/description": {
+            "source_sha256": "3474c81240bfef6fcb344b623b718cf858646773584c2060e977c93595b37e33",
+            "target_sha256": "293152b6c8374bc41d3e629303c10d160b76e984d308b0e2bf4f11d636bae4b0"
+          },
+          "events:arc_y4_body_witness:/description": {
+            "source_sha256": "d1d5254236e4fe58fb6c49e0a14ccc366cc310de3bf081da9d1d43cf9c77c7ed",
+            "target_sha256": "c6964c144310ebce705a8a52de7fec2bd66d69933092284725508d18b7d8264c"
+          }
+        },
+        "zh-CN": {
+          "events:arc_y4_bill_night:/description": {
+            "source_sha256": "3474c81240bfef6fcb344b623b718cf858646773584c2060e977c93595b37e33",
+            "target_sha256": "3f47501f1bd63db5cdfe16784e8131caf550c7b97e7a6af48b3ad2f5831cd282"
+          },
+          "events:arc_y4_body_witness:/description": {
+            "source_sha256": "d1d5254236e4fe58fb6c49e0a14ccc366cc310de3bf081da9d1d43cf9c77c7ed",
+            "target_sha256": "98c9da7aa820389a8ecdd029d39eba48e0f6f0873e01bbce2bf98823aeaee4c7"
+          }
+        },
+        "zh-TW": {
+          "events:arc_y4_bill_night:/description": {
+            "source_sha256": "3474c81240bfef6fcb344b623b718cf858646773584c2060e977c93595b37e33",
+            "target_sha256": "57da10aae69a1d5469d14faa09a690d82e4d23f30e873a733f9275da17ba0477"
+          },
+          "events:arc_y4_body_witness:/description": {
+            "source_sha256": "d1d5254236e4fe58fb6c49e0a14ccc366cc310de3bf081da9d1d43cf9c77c7ed",
+            "target_sha256": "320e35b1e34ff360d587a5db82a4db5d054c3e13f4e90cd2a918cb1bbc631d7d"
+          }
+        }
+      },
+      "acceptance_by_locale": {
+        "ja": {
+          "events:arc_y4_bill_night:/description": {
+            "source_sha256": "3d8ed4347e64065fa049b386887b4b0b53104dae7af3717d6a8385f45ad49152",
+            "target_sha256": "533192fd512c261121858f5b39adf8745cd2109d5264b05133a2ce3b15340f23"
+          },
+          "events:arc_y4_body_witness:/description": {
+            "source_sha256": "c853676ebec338fc4ee411d2509680d33d152e8c8604fa85355d7fefb28e54d2",
+            "target_sha256": "90d2736ecc38e2bd1ca577b1c25ed482ea1f68e0bb755c4871035dd70b673792"
+          }
+        },
+        "zh-CN": {
+          "events:arc_y4_bill_night:/description": {
+            "source_sha256": "3d8ed4347e64065fa049b386887b4b0b53104dae7af3717d6a8385f45ad49152",
+            "target_sha256": "f4f82c5d8b229f6651ac9f80c94d8dc4127b5de955c441b948e137e4c62232a3"
+          },
+          "events:arc_y4_body_witness:/description": {
+            "source_sha256": "c853676ebec338fc4ee411d2509680d33d152e8c8604fa85355d7fefb28e54d2",
+            "target_sha256": "4059b25753c521b488d037b47acc022fb74021df225190bb11c2b717c37b3584"
+          }
+        },
+        "zh-TW": {
+          "events:arc_y4_bill_night:/description": {
+            "source_sha256": "3d8ed4347e64065fa049b386887b4b0b53104dae7af3717d6a8385f45ad49152",
+            "target_sha256": "d7a699059e6cdae5d58b94b9b74fc248e893ed7bb16f1a7c4c51217643bea9fa"
+          },
+          "events:arc_y4_body_witness:/description": {
+            "source_sha256": "c853676ebec338fc4ee411d2509680d33d152e8c8604fa85355d7fefb28e54d2",
+            "target_sha256": "a4b78c0ad929a81b01a43ed467aefb27274ff4cacf45842ae4c139d3dec43d36"
+          }
+        }
+      }
     }
   ],
   "accepted": {
@@ -60773,8 +60926,8 @@
         "target_sha256": "64dc2114bb9eaff5be078cc93b5d4a06576301f2c41a19d74eb60525743d1b0e"
       },
       "events:arc_y4_bill_night:/description": {
-        "source_sha256": "3474c81240bfef6fcb344b623b718cf858646773584c2060e977c93595b37e33",
-        "target_sha256": "293152b6c8374bc41d3e629303c10d160b76e984d308b0e2bf4f11d636bae4b0"
+        "source_sha256": "3d8ed4347e64065fa049b386887b4b0b53104dae7af3717d6a8385f45ad49152",
+        "target_sha256": "533192fd512c261121858f5b39adf8745cd2109d5264b05133a2ce3b15340f23"
       },
       "events:arc_y4_bill_night:/description_memory_if_known/arc_y4_borrowed_name_own_name_counteroffer": {
         "source_sha256": "65de6b6409d409e9fb6535ef8ef3995adeface911800ce32fe105ff6663997b1",
@@ -60929,8 +61082,8 @@
         "target_sha256": "31894bbe275fa8832a6baeb2ba28b718e82019f026ba27346e8b559967240179"
       },
       "events:arc_y4_body_witness:/description": {
-        "source_sha256": "d1d5254236e4fe58fb6c49e0a14ccc366cc310de3bf081da9d1d43cf9c77c7ed",
-        "target_sha256": "c6964c144310ebce705a8a52de7fec2bd66d69933092284725508d18b7d8264c"
+        "source_sha256": "c853676ebec338fc4ee411d2509680d33d152e8c8604fa85355d7fefb28e54d2",
+        "target_sha256": "90d2736ecc38e2bd1ca577b1c25ed482ea1f68e0bb755c4871035dd70b673792"
       },
       "events:arc_y4_body_witness:/description_memory_if_known/arc_y4_missed_cost_seen&arc_y4_missed_cost_repaired_deal": {
         "source_sha256": "b6c36fb8d301312b3d43731490221d2f7058daf7d0046dbc5696d1dbc15d9149",
@@ -114035,8 +114188,8 @@
         "target_sha256": "3a22375007bb07e385d87e5300bcfc7a9b1c3693c2d919ea5f97909ce402640f"
       },
       "events:arc_y4_bill_night:/description": {
-        "source_sha256": "3474c81240bfef6fcb344b623b718cf858646773584c2060e977c93595b37e33",
-        "target_sha256": "3f47501f1bd63db5cdfe16784e8131caf550c7b97e7a6af48b3ad2f5831cd282"
+        "source_sha256": "3d8ed4347e64065fa049b386887b4b0b53104dae7af3717d6a8385f45ad49152",
+        "target_sha256": "f4f82c5d8b229f6651ac9f80c94d8dc4127b5de955c441b948e137e4c62232a3"
       },
       "events:arc_y4_bill_night:/description_memory_if_known/arc_y4_borrowed_name_own_name_counteroffer": {
         "source_sha256": "65de6b6409d409e9fb6535ef8ef3995adeface911800ce32fe105ff6663997b1",
@@ -114191,8 +114344,8 @@
         "target_sha256": "7d1b71156511dabdf63053f1cdca466e19bca5d868ed8329e112d4fe6cf298f9"
       },
       "events:arc_y4_body_witness:/description": {
-        "source_sha256": "d1d5254236e4fe58fb6c49e0a14ccc366cc310de3bf081da9d1d43cf9c77c7ed",
-        "target_sha256": "98c9da7aa820389a8ecdd029d39eba48e0f6f0873e01bbce2bf98823aeaee4c7"
+        "source_sha256": "c853676ebec338fc4ee411d2509680d33d152e8c8604fa85355d7fefb28e54d2",
+        "target_sha256": "4059b25753c521b488d037b47acc022fb74021df225190bb11c2b717c37b3584"
       },
       "events:arc_y4_body_witness:/description_memory_if_known/arc_y4_missed_cost_seen&arc_y4_missed_cost_repaired_deal": {
         "source_sha256": "b6c36fb8d301312b3d43731490221d2f7058daf7d0046dbc5696d1dbc15d9149",
@@ -174081,8 +174234,8 @@
         "target_sha256": "3a3ecf3848fc45dd7a52786575c2829b1931f7bd16c991a7659211b85cd234e7"
       },
       "events:arc_y4_bill_night:/description": {
-        "source_sha256": "3474c81240bfef6fcb344b623b718cf858646773584c2060e977c93595b37e33",
-        "target_sha256": "57da10aae69a1d5469d14faa09a690d82e4d23f30e873a733f9275da17ba0477"
+        "source_sha256": "3d8ed4347e64065fa049b386887b4b0b53104dae7af3717d6a8385f45ad49152",
+        "target_sha256": "d7a699059e6cdae5d58b94b9b74fc248e893ed7bb16f1a7c4c51217643bea9fa"
       },
       "events:arc_y4_bill_night:/description_memory_if_known/arc_y4_borrowed_name_own_name_counteroffer": {
         "source_sha256": "65de6b6409d409e9fb6535ef8ef3995adeface911800ce32fe105ff6663997b1",
@@ -174237,8 +174390,8 @@
         "target_sha256": "ee1acb0b728d0a1daf334d6e980d7b511280e6355acb1dde9cdd759e70a99f96"
       },
       "events:arc_y4_body_witness:/description": {
-        "source_sha256": "d1d5254236e4fe58fb6c49e0a14ccc366cc310de3bf081da9d1d43cf9c77c7ed",
-        "target_sha256": "320e35b1e34ff360d587a5db82a4db5d054c3e13f4e90cd2a918cb1bbc631d7d"
+        "source_sha256": "c853676ebec338fc4ee411d2509680d33d152e8c8604fa85355d7fefb28e54d2",
+        "target_sha256": "a4b78c0ad929a81b01a43ed467aefb27274ff4cacf45842ae4c139d3dec43d36"
       },
       "events:arc_y4_body_witness:/description_memory_if_known/arc_y4_missed_cost_seen&arc_y4_missed_cost_repaired_deal": {
         "source_sha256": "b6c36fb8d301312b3d43731490221d2f7058daf7d0046dbc5696d1dbc15d9149",
@@ -226762,7 +226915,7 @@
       }
     }
   },
-  "accepted_sha256": "92eaaabceee27202fbca6e612d50e6909bbe11ac4989e2a38f74b7057fab80d2",
+  "accepted_sha256": "aa5f6efb5d84cfa8a74daecb9524b59f35888c03a7fb587067c0e22c44df4e95",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {
