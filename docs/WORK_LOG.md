@@ -2,6 +2,8 @@
 
 ## 2026-11-29
 
+- 역할 분담 보강(사용자 결정, [DECISIONS](DECISIONS.md) 11-29): 푸시 전 `context_manifest_check`·`narrative_continuity_audit`·`chapter5_human_reject_audit` 통과 필수, 빨간 main 위에 원고 커밋을 쌓지 않음, 녹색 Claude PR은 당일 병합·단계별 작은 PR. 근거: 이날 main 빨강 2구간(완료 CI 28개 연속 실패), PR #45 main 충돌 4회.
+
 - [먼저 거는 전화](queue_archive/ORDER-833-W130-SUNDAY.md)·[아버지 첫마디](queue_archive/ORDER-833-W130-DAD.md): 다섯 언어에서 도입·미발신의 해설을 줄이고 고정 이름을 없앴다. 독립 실제 버튼 15경로, 기본/개명 10건, 수정 전 저장 15개 복원. 발신자별 후속 보존. 전체 일본어 감사와 사람 검수는 별도.
 
 - [내 진료를 받으러 가는 선택](queue_archive/ORDER-833-W181-OWN-INTAKE.md): 181주차 ‘자기 몸을 접수한다’를 고쳤다. 두 출시 갈래×5언어×현금 경계에서 진료의 표시 번호만 01/02로 달라지고 실제 선택·후속 미송금은 일치했다.
