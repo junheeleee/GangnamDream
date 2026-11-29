@@ -174,6 +174,7 @@ func _run() -> void:
 		await _check_monthly_economy_resume()
 		await _finish()
 		return
+	_check_discovery_new_run_and_load()
 	GameState.start_new_game()
 	_check_chapter5_causal_disk_save_contract()
 	GameState.start_new_game()
@@ -518,6 +519,38 @@ func _general_source_log_is_exact() -> bool:
 			return false
 		expected.erase(event_id)
 	return expected.is_empty()
+
+func _check_discovery_new_run_and_load() -> void:
+	const THOUGHT := "thought_whole_picture"
+	const REQUIRED := ["clue_father_broker", "clue_hanpd_name", "clue_sangchul_past"]
+	GameState.start_new_game()
+	for clue in REQUIRED:
+		_expect(GameState.add_clue(clue), "fresh run already knew " + clue)
+	_expect(GameState.start_thought(THOUGHT), "could not start the deduction")
+	GameState._tick_active_thought()
+	for completed in [false, true]:
+		if completed:
+			GameState._tick_active_thought()
+			GameState._tick_active_thought()
+		_expect(SaveManager.save_game(CONTRACT_SLOT), "could not save deduction state")
+		var path := SaveManager.slot_path(CONTRACT_SLOT)
+		var saved_hash := FileAccess.get_sha256(path)
+		GameState.start_new_game()
+		_expect(GameState.clues.is_empty() and GameState.active_thought.is_empty()
+				and GameState.thoughts_done.is_empty() and not GameState.start_thought(THOUGHT),
+				"starting a new story retained the previous run's deduction")
+		_expect(SaveManager.load_game(CONTRACT_SLOT), "could not reload deduction state")
+		_expect(GameState.clues == REQUIRED and GameState.is_thought_done(THOUGHT) == completed
+				and bool(GameState.flags.get("sangchul_truth_known", false)) == completed,
+				"load lost clues or restored the wrong deduction outcome")
+		if completed:
+			_expect(GameState.active_thought.is_empty(), "completed deduction restarted on load")
+		else:
+			_expect(GameState.active_thought.get("id") == THOUGHT
+					and int(GameState.active_thought.get("turns_left", -1)) == 2,
+					"load did not preserve the two remaining deduction turns")
+		_expect(not saved_hash.is_empty() and FileAccess.get_sha256(path) == saved_hash,
+				"new story or normal load rewrote the saved deduction")
 
 func _check_slot_and_legacy_contract() -> void:
 	_expect(SaveManager.SLOT_COUNT == 10, "manual slot count is not 10")
