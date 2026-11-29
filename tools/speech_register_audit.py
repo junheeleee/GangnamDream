@@ -255,8 +255,9 @@ CONTRACTS: dict[str, dict[str, Any]] = {
     "callback_told_daeun_investing_echo": {
         "file": "callback_events_44.json",
         "required": [
-            "민준씨, 그때 돈 얘기 했었잖아요.",
-            "말해줘서 고마워요. 민준씨 세계가 조금 보여서 좋아요.",
+            # 6b174219: Daeun addresses the player's chosen name, still polite.
+            "{name} 씨, 그때 돈 얘기 했잖아요.",
+            "보여 줘서 고마워요. {name} 씨가 뭘 걱정했는지 이제 조금 알 것 같아요.",
             "네, 천천히 말해도 돼요.",
         ],
         "forbidden": [
