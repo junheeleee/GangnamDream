@@ -689,8 +689,8 @@
         "result_text": "{name} completed identity and item verification and sent 487,300 won at 11:58. A receipt number from Changwon Sungsim Hospital appeared.\n\nMeanwhile the 11:50 text from the ward went unanswered, and the night clinic's window passed. Daeun looked at the payment screen without a word, then rested her hand briefly on {name}'s trembling one."
       },
       {
-        "text": "Leave for after-hours intake and register his own symptoms",
-        "result_text": "{name} asked Daeun to hold below the elbow and entered a taxi. At 11:59, he told them himself when the trembling had started and when his vision had doubled.\n\nThe payment deadline and the ward's text passed in the meantime. On the bench outside the exam room, {name} kept his phone face down on his knee."
+        "text": "Go to the after-hours clinic in Seoul and check in",
+        "result_text": "“My fingertips have been shaking since this evening.” It was 11:59. At the front desk, {name} told them himself when he’d started seeing double, too. Getting into the taxi, he’d asked Daeun to support his arm just below the elbow.\n\nBy the time he sat down outside the exam room, it was too late to call the ward nurse at the time she’d suggested or to make the payment on time. {name} laid his phone face down on his knee."
       },
       {
         "text": "Confirm medications, transfer referral, and guardian contacts with the ward",
@@ -741,7 +741,7 @@
         "result_text": "{name} verified the bill items and issuer and sent 487,300 won at 11:58. A receipt number from Changwon Sungsim Hospital remained on-screen.\n\nMeanwhile the 11:50 text from the ward went unanswered, and the night clinic's window passed. Below the receipt number, his trembling finger left smudges on the screen."
       },
       {
-        "text": "Go to the Seoul clinic and register his own symptoms",
+        "text": "Go to the after-hours clinic in Seoul and check in",
         "result_text": "{name} entered a taxi and reached after-hours intake at 11:59. He presented identification and told them himself when the trembling had started and when his vision had doubled.\n\nThe payment deadline and the ward's text passed in the meantime. On the bench outside the exam room, {name} kept his phone face down on his knee."
       },
       {
