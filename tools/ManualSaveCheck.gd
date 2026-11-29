@@ -8,6 +8,8 @@ const MAIN_GAME_SCENE := preload("res://scenes/MainGame.tscn")
 const STORY_MODE_SCRIPT := preload("res://scenes/StoryMode.gd")
 const INVESTMENT_SYSTEM_SCRIPT := preload("res://systems/InvestmentSystem.gd")
 const FULL_STORY_FLOW := preload("res://systems/FullStoryFlow.gd")
+const ACTIVITY_HOLDEM := preload("res://scenes/HoldemClub.gd")
+const ACTIVITY_BACCARAT := preload("res://scenes/BaccaratTable.gd")
 const STORY_DEMO_CONTROLLER := preload("res://playtests/order124/StoryChoiceM1M6Playtest.gd")
 const TEST_SLOT := 1
 const LEGACY_SLOT := 9
@@ -89,6 +91,9 @@ var _father_direct_only := false
 var _father_direct_cases := 0
 var _father_direct_cold := 0
 var _father_direct_replays := 0
+var _activity_sessions_only := false
+var _activity_sessions_checked := false
+var _activity_session_cases := 0
 
 func _ready() -> void:
 	call_deferred("_run")
@@ -101,6 +106,13 @@ func _run() -> void:
 	if _father_direct_only:
 		await _check_father_direct_progress()
 		await _check_father_passing_terminal_result_resume()
+		await _finish()
+		return
+	_activity_sessions_only = OS.get_cmdline_user_args().has("--activity-sessions-only")
+	if _activity_sessions_only:
+		await _check_full_story_production()
+		_expect(_activity_session_cases == 6,
+			"activity session lane did not complete all six actual overlay cases")
 		await _finish()
 		return
 	_prose_resume_only = OS.get_cmdline_user_args().has("--prose-resume-only")
@@ -2867,18 +2879,23 @@ func _check_full_story_production() -> void:
 			checkpoint = GameState.serialize().duplicate(true)
 		await _free_monthly_economy_main(main_game)
 	if not checkpoint.is_empty():
-		await _check_production_hyunsu_result(checkpoint, study_checkpoint)
-		await _check_production_activity(checkpoint)
-		_check_production_event_log_tail(checkpoint)
-		_check_production_calendar_values()
-		await _check_production_causal_handoff(checkpoint)
-		await _check_production_year_and_terminal(checkpoint)
+		# The focused lane retains the exact W1-W28 production prefix above.
+		# Default/full production still runs every existing unit below as well.
+		if not _activity_sessions_only:
+			await _check_production_hyunsu_result(checkpoint, study_checkpoint)
+			await _check_production_activity(checkpoint)
+			_check_production_event_log_tail(checkpoint)
+			_check_production_calendar_values()
+			await _check_production_causal_handoff(checkpoint)
+			await _check_production_year_and_terminal(checkpoint)
+		await _check_activity_sessions(checkpoint)
 	GameState.start_new_game()
 	for key in events_before:
 		EventManager.set(key, events_before[key].duplicate(true))
 	SaveManager.clear_loaded_resume_context()
 	LocaleManager.set_language(previous_language)
-	_full_story_production_checked = _failures.size() == failures_before
+	_full_story_production_checked = not _activity_sessions_only \
+		and _failures.size() == failures_before
 
 
 func _check_full_story_cash_summary() -> void:
@@ -3403,6 +3420,416 @@ func _check_production_activity(checkpoint: Dictionary) -> void:
 		await _free_monthly_economy_main(main_game)
 	GameState.call("_restore_serialized_snapshot_exact", checkpoint)
 	print("MANUAL_SAVE_FULL_STORY_ACTIVITY_CHECK_OK root=actual-choice1 modes=cancel/tip-cancel/round-win/round-loss checkpoint=pending-cold/closed-cold fault=entry/closed-write-only duplicate=receipt/callback payout=whole-won/AP-preserved prepared-W29-root=1 natural=0")
+
+
+func _check_activity_sessions(checkpoint: Dictionary) -> void:
+	# Genuine W1-W28 prefix; the extra W29 roots are prepared method fixtures.
+	# No natural visit eligibility, native input or in-flight overlay save claim.
+	var failures_before: int = _failures.size()
+	for fixture in [
+		{"id": "holdem", "event": "holdem_regular", "node": "holdem_club", "exit": "_leave", "callback": "_on_holdem_closed"},
+		{"id": "jeongseon_casino", "event": "casino_chip_exchange", "node": "jeongseon_casino", "exit": "_close", "callback": "_on_jeongseon_casino_closed"},
+		{"id": "trading_floor", "event": "habit_portfolio_check", "node": "trading_floor", "exit": "_on_close", "callback": "_on_trading_floor_closed"},
+	]:
+		for played in [false, true]:
+			if await _check_activity_session_case(checkpoint, fixture, played):
+				_activity_session_cases += 1
+	GameState.call("_restore_serialized_snapshot_exact", checkpoint)
+	SaveManager.clear_loaded_resume_context()
+	_activity_sessions_checked = _activity_session_cases == 6 \
+		and _failures.size() == failures_before
+
+
+func _check_activity_session_case(checkpoint: Dictionary, fixture: Dictionary,
+		played: bool) -> bool:
+	var activity_id: String = fixture["id"]
+	var event_id: String = fixture["event"]
+	var label := "%s/%s" % [activity_id, "settled" if played else "cancelled"]
+	var failures_before: int = _failures.size()
+	GameState.call("_restore_serialized_snapshot_exact", checkpoint)
+	SaveManager.clear_loaded_resume_context()
+	var main_game: Control = await _spawn_monthly_economy_main()
+	var roots: Array[String] = [event_id]
+	var choices := {event_id: 0}
+	if activity_id == "trading_floor":
+		# Produce actual trading eligibility through an authored choice, rather
+		# than manufacturing a lesson flag or unlocking a catalog item by hand.
+		roots.push_front("arc_invest_guidance")
+		choices["arc_invest_guidance"] = 2
+	main_game.call("_go_story_mode", roots)
+	if not await _spawn_full_story_fixture():
+		await _free_monthly_economy_main(main_game)
+		return false
+	var reads: Array[String] = []
+	await _read_production_story(main_game, choices, reads)
+	await _free_story()
+	GameState.returning_from_story = false
+	var valid: bool = reads == roots and FULL_STORY_FLOW.valid_session() \
+		and FULL_STORY_FLOW.pending_activity_id() == activity_id \
+		and not FULL_STORY_FLOW.ready_to_advance()
+	_expect(valid, "activity actual root/choice did not seal its owner: " + label)
+	if not valid:
+		await _free_monthly_economy_main(main_game)
+		return false
+	var at_turn: int = GameState.turn
+	var stored_ap: int = GameState.action_points
+	var money_before: float = GameState.money
+	var portfolio_before: Dictionary = GameState.portfolio.duplicate(true)
+	_expect(SaveManager.autosave(), "activity pre-entry disk failed: " + label)
+	var prior_disk: PackedByteArray = FileAccess.get_file_as_bytes(
+		SaveManager.slot_path(SaveManager.AUTOSAVE_SLOT))
+	if not played:
+		SaveManager.set_meta("_qa_fail_next_primary_replacement", true)
+		main_game.call("_full_story_continue_activity", at_turn, "entry")
+		_expect(bool(main_game.call("_full_story_pending_activity_save_is_valid")) \
+			and not bool(main_game.get("_minigame_overlay_active")) \
+			and GameState.money == money_before and GameState.portfolio == portfolio_before \
+			and GameState.action_points == stored_ap \
+			and FileAccess.get_file_as_bytes(SaveManager.slot_path(SaveManager.AUTOSAVE_SLOT)) == prior_disk,
+			"activity failed entry opened/spent/replaced successful disk: " + label)
+		var failed: Dictionary = GameState.serialize().duplicate(true)
+		_expect(not bool(main_game.call("_full_story_advance_week", at_turn)) \
+			and GameState.serialize() == failed,
+			"activity failed entry allowed progression: " + label)
+		_check_activity_retry_identity(main_game, activity_id, label, "entry")
+		_expect(SaveManager.load_game(SaveManager.AUTOSAVE_SLOT) \
+			and not GameState.flags.has("full_story_activity_save_pending") \
+			and FULL_STORY_FLOW.pending_activity_id() == activity_id,
+			"activity entry failure lost last successful cold checkpoint: " + label)
+		GameState.call("_restore_serialized_snapshot_exact", failed)
+	main_game.call("_full_story_continue_activity", at_turn, "entry")
+	var pending_receipt: Dictionary = _activity_session_receipt(at_turn)
+	valid = bool(main_game.get("_minigame_overlay_active")) \
+		and not GameState.flags.has("full_story_activity_save_pending") \
+		and pending_receipt == {"turn": at_turn, "activity_id": activity_id,
+			"source_event_id": event_id, "choice_index": 0,
+			"status": "pending", "rounds": 0, "net": 0} \
+		and GameState.money == money_before and GameState.portfolio == portfolio_before \
+		and GameState.action_points == stored_ap
+	_expect(valid, "activity actual entry/receipt changed money/AP/portfolio: " + label)
+	if not valid:
+		await _free_monthly_economy_main(main_game)
+		return false
+	# Cold load is the saved pre-overlay checkpoint, not an in-flight table.
+	await _free_monthly_economy_main(main_game)
+	GameState.start_new_game()
+	valid = SaveManager.load_game(SaveManager.AUTOSAVE_SLOT) \
+		and FULL_STORY_FLOW.valid_session() \
+		and FULL_STORY_FLOW.pending_activity_id() == activity_id \
+		and _json_round_trip_dictionary(_activity_session_receipt(at_turn)) \
+			== _json_round_trip_dictionary(pending_receipt)
+	_expect(valid, "activity pending cold load lost source/choice/receipt: " + label)
+	if not valid:
+		return false
+	main_game = await _spawn_monthly_economy_main()
+	var pending: Dictionary = GameState.serialize().duplicate(true)
+	main_game.call("_begin_month")
+	_expect(GameState.serialize() == pending \
+		and not bool(main_game.get("_minigame_overlay_active")) \
+		and not bool(main_game.call("_full_story_advance_week", at_turn)),
+		"activity pending cold Main bypassed its owner: " + label)
+	main_game.call("_full_story_continue_activity", at_turn, "entry")
+	var overlay: Control = main_game.get(str(fixture["node"])) as Control
+	valid = is_instance_valid(overlay) and overlay.visible \
+		and bool(main_game.get("_minigame_overlay_active"))
+	_expect(valid, "activity pending cold Main did not reopen actual overlay: " + label)
+	if not valid:
+		await _free_monthly_economy_main(main_game)
+		return false
+	var opened: Dictionary = GameState.serialize().duplicate(true)
+	main_game.call("_full_story_continue_activity", at_turn, "entry")
+	_expect(GameState.serialize() == opened,
+		"activity duplicate entry changed the opened session: " + label)
+	money_before = GameState.money
+	portfolio_before = GameState.portfolio.duplicate(true)
+	if played:
+		valid = await _drive_activity_session_round(activity_id, main_game)
+		if not valid:
+			await _free_monthly_economy_main(main_game)
+			return false
+	var summary: Dictionary = overlay.call("get_session_summary")
+	var rounds: int = int(summary.get("rounds", -1))
+	var net: float = float(summary.get("net", INF))
+	var cash_after: float = GameState.money
+	var portfolio_after: Dictionary = GameState.portfolio.duplicate(true)
+	valid = rounds == (2 if activity_id == "trading_floor" and played else (1 if played else 0)) \
+		and is_finite(net) and net == floor(net) \
+		and net == cash_after - money_before and GameState.action_points == stored_ap
+	if not played:
+		valid = valid and net == 0.0 and portfolio_after == portfolio_before
+	_expect(valid, "activity actual summary/cash/AP mismatch: " + label)
+	if not valid:
+		await _free_monthly_economy_main(main_game)
+		return false
+	SaveManager.set_meta("_qa_fail_next_primary_replacement", true)
+	overlay.call(str(fixture["exit"]))
+	valid = GameState.turn == at_turn and GameState.money == cash_after \
+		and GameState.portfolio == portfolio_after and GameState.action_points == stored_ap \
+		and FULL_STORY_FLOW.pending_activity_id().is_empty() \
+		and not bool(main_game.get("_minigame_overlay_active")) \
+		and bool(main_game.call("_full_story_pending_activity_save_is_valid")) \
+		and not bool(main_game.call("_full_story_advance_week", at_turn))
+	_expect(valid, "activity actual close replayed/advanced or lost failed-write owner: " + label)
+	if not valid:
+		await _free_monthly_economy_main(main_game)
+		return false
+	var failed_closed: Dictionary = GameState.serialize().duplicate(true)
+	_check_activity_retry_identity(main_game, activity_id, label, "closed")
+	var expected: Dictionary = failed_closed.duplicate(true)
+	(expected["flags"] as Dictionary).erase("full_story_activity_save_pending")
+	seed(833_029)
+	var next_random: int = randi()
+	seed(833_029)
+	main_game.call("_full_story_continue_activity", at_turn, "closed")
+	_expect(GameState.serialize() == expected and randi() == next_random,
+		"activity closed write-only retry changed state/RNG: " + label)
+	var closed: Dictionary = GameState.serialize().duplicate(true)
+	var expected_receipt := {"turn": at_turn,
+		"activity_id": activity_id, "source_event_id": event_id, "choice_index": 0,
+		"status": "closed" if played else "cancelled", "rounds": rounds, "net": net}
+	# Cold JSON turns integral numeric leaves into floats. Compare all seven
+	# fields under the same disk representation, without dropping a field.
+	_expect(_json_round_trip_dictionary(_activity_session_receipt(at_turn)) \
+		== _json_round_trip_dictionary(expected_receipt),
+		"activity actual closed receipt does not bind the exact session: " + label)
+	var accepts_wrong_close: bool = FULL_STORY_FLOW.close_activity("racetrack", rounds, net)
+	print("MANUAL_SAVE_ACTIVITY_CLOSE_ID_PROOF " + JSON.stringify({
+		"activity": activity_id, "injected_id": "racetrack", "accepted": accepts_wrong_close,
+		"state_unchanged": GameState.serialize() == closed}))
+	_expect(not accepts_wrong_close and GameState.serialize() == closed,
+		"activity settled receipt accepted another valid activity ID: " + label)
+	_expect(FULL_STORY_FLOW.close_activity(activity_id, rounds, net) \
+		and not FULL_STORY_FLOW.close_activity(activity_id, rounds + 1, net) \
+		and not FULL_STORY_FLOW.close_activity(activity_id, rounds, net + 1.0) \
+		and not FULL_STORY_FLOW.begin_activity(activity_id) \
+		and GameState.serialize() == closed,
+		"activity duplicate/conflicting settled receipt mutated its state: " + label)
+	main_game.call(str(fixture["callback"]))
+	_expect(GameState.serialize() == closed,
+		"activity duplicate actual closed callback reapplied effects: " + label)
+	# Read the actual successful closed-retry autosave. A new manual save of
+	# RAM would hide a broken autosave payload; advancing the old Main would
+	# splice two independent probes into a false cold-resume claim.
+	var closed_disk: PackedByteArray = FileAccess.get_file_as_bytes(
+		SaveManager.slot_path(SaveManager.AUTOSAVE_SLOT))
+	await _free_monthly_economy_main(main_game)
+	GameState.start_new_game()
+	valid = SaveManager.load_game(SaveManager.AUTOSAVE_SLOT) \
+		and SaveManager.peek_loaded_resume_context().is_empty() \
+		and FULL_STORY_FLOW.valid_session() \
+		and _json_round_trip_dictionary(GameState.serialize()) == _json_round_trip_dictionary(closed) \
+		and _json_round_trip_dictionary(_activity_session_receipt(at_turn)) \
+			== _json_round_trip_dictionary(expected_receipt)
+	_expect(valid, "activity actual closed autosave lost state/receipt or retained Story resume: " + label)
+	if not valid:
+		return false
+	var loaded: Dictionary = GameState.serialize().duplicate(true)
+	main_game = await _spawn_monthly_economy_main()
+	var expected_reentry: Dictionary = _full_story_expected_main_reentry(loaded, main_game)
+	_report_full_story_state_diff(expected_reentry, "activity-session-closed-new-main-" + label)
+	valid = FULL_STORY_FLOW.valid_session() and GameState.serialize() == expected_reentry \
+		and not bool(main_game.get("_minigame_overlay_active")) \
+		and int(main_game.get("_full_story_opening_prices_turn")) == -1 \
+		and FileAccess.get_file_as_bytes(SaveManager.slot_path(SaveManager.AUTOSAVE_SLOT)) == closed_disk
+	_expect(valid, "activity closed new Main changed saved state/disk or reopened overlay: " + label)
+	if not valid:
+		await _free_monthly_economy_main(main_game)
+		return false
+	main_game.call(str(fixture["callback"]))
+	_expect(GameState.serialize() == expected_reentry,
+		"activity closed new Main duplicate callback replayed session: " + label)
+	main_game.call("_continue_after_story")
+	_expect(FULL_STORY_FLOW.ready_to_advance() \
+		and FileAccess.get_file_as_bytes(SaveManager.slot_path(SaveManager.AUTOSAVE_SLOT)) == closed_disk,
+		"activity settled cold owner did not release the week: " + label)
+	_expect(bool(main_game.call("_full_story_advance_week", at_turn)) \
+		and GameState.turn == at_turn + 1 and GameState.action_points == stored_ap,
+		"activity settled owner did not advance exactly once without AP: " + label)
+	var advanced: Dictionary = GameState.serialize().duplicate(true)
+	_expect(not bool(main_game.call("_full_story_advance_week", at_turn)) \
+		and GameState.serialize() == advanced,
+		"activity stale duplicate calendar advance mutated state: " + label)
+	print("MANUAL_SAVE_ACTIVITY_SESSION_CASE " + JSON.stringify({"activity": activity_id,
+		"played": played, "rounds": rounds, "net": net, "turn": at_turn,
+		"prepared_W29": true, "natural": false, "source": event_id,
+		"closed_cold": "actual-autosave-new-Main-advance",
+		"failures": _failures.size() - failures_before}))
+	await _free_monthly_economy_main(main_game)
+	return true
+
+
+func _activity_session_receipt(at_turn: int) -> Dictionary:
+	var receipts: Dictionary = FULL_STORY_FLOW.snapshot().get("activity_receipts", {})
+	return (receipts.get(str(at_turn), {}) as Dictionary).duplicate(true)
+
+
+func _check_activity_retry_identity(main_game: Control, activity_id: String,
+		label: String, phase: String) -> void:
+	var pristine: Dictionary = GameState.serialize().duplicate(true)
+	(GameState.flags["full_story_activity_save_pending"] as Dictionary)["activity_id"] = "racetrack"
+	var damaged: Dictionary = GameState.serialize().duplicate(true)
+	var accepts_wrong_id: bool = bool(main_game.call("_full_story_pending_activity_save_is_valid"))
+	print("MANUAL_SAVE_ACTIVITY_RETRY_ID_PROOF " + JSON.stringify({
+		"activity": activity_id, "phase": phase, "injected_id": "racetrack",
+		"accepted": accepts_wrong_id, "state_unchanged": GameState.serialize() == damaged}))
+	_expect(not accepts_wrong_id and GameState.serialize() == damaged,
+		"activity %s retry accepted another valid activity ID: %s" % [phase, label])
+	GameState.call("_restore_serialized_snapshot_exact", pristine)
+
+
+func _drive_activity_session_round(activity_id: String, main_game: Control) -> bool:
+	match activity_id:
+		"holdem":
+			return await _drive_activity_holdem(main_game)
+		"jeongseon_casino":
+			return _drive_activity_casino(main_game)
+		"trading_floor":
+			return _drive_activity_trading(main_game)
+	_expect(false, "unknown activity round driver: " + activity_id)
+	return false
+
+
+func _drive_activity_holdem(main_game: Control) -> bool:
+	var club: Control = main_game.get("holdem_club") as Control
+	var cash_before: float = GameState.money
+	var valid: bool = club.visible and int(club.get("_phase")) == ACTIVITY_HOLDEM.Phase.SETUP \
+		and int(club.get("_hands_played")) == 0 \
+		and int(club.call("_small_blind")) == 5_000 \
+		and int(club.call("_big_blind")) == 10_000 \
+		and cash_before >= float(club.get("_buy_in"))
+	_expect(valid, "holdem prepared W29 setup/blinds/cash invalid")
+	if not valid:
+		return false
+	var rng: RandomNumberGenerator = club.get("_rng")
+	rng.seed = 8_330_029
+	club.call("_pad_start_buyin")
+	var deadline: int = Time.get_ticks_msec() + 20_000
+	var actions := 0
+	var ticks := 0
+	while club.visible and int(club.get("_phase")) != ACTIVITY_HOLDEM.Phase.SHOWDOWN \
+			and ticks < 1_000 and Time.get_ticks_msec() < deadline:
+		if bool(club.call("_is_player_action_waiting")):
+			var options: Array = club.call("_player_pad_actions")
+			var action_id := "call"
+			for option in options:
+				if str((option as Dictionary).get("id", "")) == "check":
+					action_id = "check"
+			club.call("_player_action", action_id, 0)
+			actions += 1
+		await get_tree().create_timer(0.02).timeout
+		ticks += 1
+	valid = club.visible and actions > 0 \
+		and int(club.get("_phase")) == ACTIVITY_HOLDEM.Phase.SHOWDOWN \
+		and int(club.get("_hands_played")) == 1 \
+		and not bool(club.get("_player_folded")) and GameState.money == cash_before
+	_expect(valid, "holdem actual one-hand check/call/AI/model flow stalled or settled early")
+	if not valid:
+		return false
+	club.call("_leave_mid")
+	print("MANUAL_SAVE_HOLDEM_MODEL_PROOF " + JSON.stringify({
+		"seed": 8_330_029, "actions": actions, "cash_before": cash_before,
+		"cash_after": GameState.money, "buy_in": club.get("_buy_in"),
+		"stack": club.get("_player_stack"), "community": club.get("_community"),
+		"summary": club.call("get_session_summary")}))
+	valid = int(club.get("_phase")) == ACTIVITY_HOLDEM.Phase.RESULT \
+		and actions == 4 and (club.get("_community") as Array).size() == 5 \
+		and int(club.get("_buy_in")) == 100_000 and int(club.get("_player_stack")) == 110_000 \
+		and GameState.money == cash_before + 10_000.0 \
+		and club.call("get_session_summary") == {"game_id": "holdem", "rounds": 1, "net": 10_000.0}
+	_expect(valid, "holdem seeded actual check/call result differs from its literal oracle")
+	var settled: Dictionary = GameState.serialize().duplicate(true)
+	club.call("_leave_mid")
+	_expect(GameState.serialize() == settled, "holdem result transition settled twice")
+	return valid and GameState.serialize() == settled
+
+
+func _drive_activity_casino(main_game: Control) -> bool:
+	var hub: Control = main_game.get("jeongseon_casino") as Control
+	var table: Control = main_game.get("baccarat_table") as Control
+	var cash_before: float = GameState.money
+	var valid: bool = hub.visible and cash_before >= 100_000.0
+	_expect(valid, "casino actual hub/cash precondition invalid")
+	if not valid:
+		return false
+	hub.call("_launch_baccarat")
+	valid = table.visible and not hub.visible \
+		and int(table.get("_phase")) == ACTIVITY_BACCARAT.Phase.BETTING
+	_expect(valid, "casino hub did not launch actual baccarat")
+	if not valid:
+		return false
+	table.call("_set_stake", 100_000)
+	table.call("_add_bet", "B")
+	# BaccaratAccountingCheck's prepared shoe input, not a result/payout injection.
+	# P=[3,2] -> 7, B=[4,3] -> 9; enough cards to avoid the real 78-card cut.
+	var shoe: Array = [3, 2, 4, 3]
+	while shoe.size() < 100:
+		shoe.append(1)
+	table.set("_shoe", shoe)
+	table.call("_deal")
+	table.set_process(false)
+	valid = int(table.get("_phase")) == ACTIVITY_BACCARAT.Phase.DEALING \
+		and GameState.money == cash_before - 100_000.0
+	_expect(valid, "baccarat actual deal did not debit one stake")
+	if not valid:
+		return false
+	var frames := 0
+	while int(table.get("_phase")) == ACTIVITY_BACCARAT.Phase.DEALING and frames < 8:
+		table.call("_process", 1.0)
+		frames += 1
+	valid = int(table.get("_phase")) == ACTIVITY_BACCARAT.Phase.RESULT \
+		and int(table.get("_rounds")) == 1 and float(table.get("_commission")) == 5_000.0 \
+		and GameState.money == cash_before + 100_000.0 \
+		and table.call("get_session_summary") == {"game_id": "baccarat", "rounds": 1, "net": 95_000.0}
+	_expect(valid, "baccarat actual reveal/result/commission contract failed")
+	if not valid:
+		return false
+	var settled: Dictionary = GameState.serialize().duplicate(true)
+	table.call("_process", 1.0)
+	_expect(GameState.serialize() == settled and int(table.get("_rounds")) == 1,
+		"baccarat completed process settled twice")
+	table.call("_on_exit")
+	valid = hub.visible and not table.visible and GameState.money == cash_before + 95_000.0 \
+		and hub.call("get_session_summary") == {"game_id": "casino", "rounds": 1,
+			"net": 95_000.0, "games": ["baccarat"]}
+	_expect(valid, "casino actual subgame return lost round/cash/commission")
+	return valid
+
+
+func _drive_activity_trading(main_game: Control) -> bool:
+	var board: Control = main_game.get("trading_floor") as Control
+	var aid := "kospi_etf"
+	var cash_before: float = GameState.money
+	var listed: Array = board.call("_asset_ids")
+	var price: float = float(GameState.market_prices.get(aid, 0.0))
+	var amount: int = int(floor(cash_before * 0.25))
+	var minimum: float = float(board.call("_min_invest", aid, price))
+	var valid: bool = board.visible and listed.has(aid) and price > 0.0 \
+		and amount >= int(ceil(minimum)) and int(board.call("orders_left")) == 3
+	_expect(valid, "trading actual asset/price/minimum/order precondition invalid")
+	if not valid:
+		return false
+	board.call("_select", aid)
+	var old_holding: Dictionary = GameState.portfolio.get(aid, {})
+	var qty_before: float = float(old_holding.get("quantity", 0.0))
+	board.call("_do_buy", amount)
+	var bought_holding: Dictionary = GameState.portfolio.get(aid, {})
+	var qty_after_buy: float = float(bought_holding.get("quantity", 0.0))
+	valid = GameState.money == cash_before - float(amount) and qty_after_buy > qty_before \
+		and int(board.call("orders_left")) == 2 and int(board.get("_session_trades")) == 1
+	_expect(valid, "trading actual buy failed")
+	if not valid:
+		return false
+	var cash_after_buy: float = GameState.money
+	board.call("_do_sell", 0.5)
+	var sold_holding: Dictionary = GameState.portfolio.get(aid, {})
+	var qty_after_sell: float = float(sold_holding.get("quantity", 0.0))
+	valid = GameState.money > cash_after_buy \
+		and is_equal_approx(qty_after_sell, qty_after_buy * 0.5) \
+		and int(board.call("orders_left")) == 1 \
+		and board.call("get_session_summary") == {"game_id": "trading", "rounds": 2,
+			"trades": 2, "net": float(round(GameState.money - cash_before))}
+	_expect(valid, "trading actual sell/session summary failed")
+	return valid
 
 
 func _check_production_calendar_values() -> void:
@@ -8897,6 +9324,11 @@ func _finish() -> void:
 		if not _full_story_date_exclusion.is_empty():
 			print("MANUAL_SAVE_FULL_STORY_DATE_EXCLUSION_CHECK_OK profile=%s variants=15 rendered=unchanged synthetic_owner=1" % _full_story_date_exclusion)
 		if _full_story_date_only:
+			get_tree().quit(0)
+			return
+		if _activity_sessions_checked:
+			print("MANUAL_SAVE_ACTIVITY_SESSIONS_CHECK_OK cases=%d activities=holdem/jeongseon/trading modes=cancelled/actual-settlement root=actual-Story-choice pending=entry-fault/v4-cold/new-Main closed=write-fault/retry/v4-cold/new-Main identity=wrong-valid-ID-rejected duplicate=entry/result/receipt/callback/calendar cash/AP/portfolio=once prepared-W29-root=1 genuine-prefix=W1-W28 natural=0 new_OS_process=0" % _activity_session_cases)
+		if _activity_sessions_only:
 			get_tree().quit(0)
 			return
 		if _full_story_production_checked:

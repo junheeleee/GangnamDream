@@ -189,12 +189,15 @@ static func close_activity(activity_id: String, rounds: int, net: float) -> bool
 	if not receipts.has(turn_key):
 		return false
 	var receipt: Dictionary = receipts[turn_key]
+	# The exact activity owns idempotence too, not only its first close.
+	if receipt.get("activity_id", null) != activity_id:
+		return false
 	var status := "closed" if rounds > 0 else "cancelled"
 	if receipt["status"] != "pending":
 		return receipt["status"] == status \
 			and _integer_equals(receipt["rounds"], rounds) \
 			and float(receipt["net"]) == net
-	if pending_activity_id() != activity_id or receipt.get("activity_id", null) != activity_id:
+	if pending_activity_id() != activity_id:
 		return false
 	receipt["status"] = status
 	receipt["rounds"] = rounds

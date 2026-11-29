@@ -1048,6 +1048,7 @@ func _full_story_pending_activity_save_is_valid() -> bool:
 	return pending is Dictionary and pending.size() == 3 \
 		and _economy_integer_matches(pending.get("turn", null), GameState.turn) \
 		and FULL_STORY_FLOW.ACTIVITY_SOURCES.has(str(pending.get("activity_id", ""))) \
+		and pending.get("activity_id", null) == _full_story_turn_activity_id() \
 		and pending.get("phase", null) is String \
 		and _full_story_activity_phase_is_valid(str(pending["phase"]))
 
