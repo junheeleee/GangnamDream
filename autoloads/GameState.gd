@@ -1863,6 +1863,9 @@ const DAEUN_CHOICE_SEPARATION_FLAGS := [
 	"daeun_divorced", "arc_daeun_year3_apart_seen", "arc_daeun_ghost_seen",
 	"arc_daeun_year5_apart_seen",
 ]
+const SANGCHUL_REFERRAL_CLOSURE_FLAGS := [
+	"sangchul_reported", "sangchul_cut_ties", "sangchul_quietly_distanced",
+]
 
 
 func _story_choice_fact_available(event: Dictionary, choice: Dictionary) -> bool:
@@ -1873,6 +1876,15 @@ func _story_choice_fact_available(event: Dictionary, choice: Dictionary) -> bool
 	var marker: String = choice.get("requires_story_fact", "")
 	if marker.is_empty():
 		return true
+	if marker in ["sangchul_referral_open", "sangchul_referral_closed"]:
+		var referral_closed := false
+		for flag_id: String in SANGCHUL_REFERRAL_CLOSURE_FLAGS:
+			var value: Variant = flags.get(flag_id, false)
+			if not value is bool:
+				return false
+			if value:
+				referral_closed = true
+		return referral_closed if marker == "sangchul_referral_closed" else not referral_closed
 	if marker == "daeun_together":
 		if not flags.get("daeun_romance_started", false) is bool:
 			return false

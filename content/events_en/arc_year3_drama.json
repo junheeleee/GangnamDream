@@ -104,6 +104,11 @@
   },
   {
     "id": "arc_y3_cost_of_knowing",
+    "description_if_known": {
+      "arc_sangchul_reckoning_seen&sangchul_reported": "After he told Sangchul at the café that he would report him, the listings stopped coming. {name} was walking past an estate agent’s window when a photo of a shop caught his eye.\n\n“Text for details.” He copied the number into his phone. He used to ask Sangchul about a spot like this. Today he’d have to cross the street himself to see how much of the entrance was visible.",
+      "sangchul_quietly_distanced": "He hadn’t called Sangchul since he walked out of the café. At the corner, {name} doubled back to look at a shop photo in an estate agent’s window.\n\n“Text for details.” He didn’t recognize the number underneath. He started a message, then leaned closer to read the address in the corner of the photo. He’d have to tell them which shop he meant.",
+      "sangchul_cut_ties": "Nobody picked out listings for him anymore. {name} lingered outside the estate agent’s on the corner. A photo of a shop hung crooked in the window. He had to shade the glass with his hand to see it.\n\n“Text for details.” He copied the number from the photo into his phone. To find out the terms, he’d have to start a conversation with a stranger."
+    },
     "title": "The Cost of Knowing",
     "description": "After {name}'s café meeting with Sangchul, a real-estate consultant sent a message and a proposal, saying Sangchul had passed on the contact details. The review deadline was 6 p.m.\n\nSangchul's name appeared nowhere in the attachment. {name} returned to the conversation and touched the introducer's name. Reopening the proposal put the return terms beside the e-signature field. Declining this contact would close it for good.\n\nAt the roadside, {name} supported the notebook in his palm and wrote the contact's source. Im Sangchul. The pen caught on the last stroke, deepening a black dot. The phone read 5:12 p.m. The e-signature field was still empty.",
     "choices": [
@@ -118,6 +123,14 @@
       {
         "text": "Do the deal — but this is the last one. The line gets drawn here.",
         "result_text": "After sending the signature for this deal, {name} wrote that no later proposal would be accepted. The return, sent time, and refusal remained in the same conversation.\n\nCalling it the last one in silence would have proved nothing. This time another person could read the boundary. The duty to keep it arrived with the next message."
+      },
+      {
+        "text": "Text to ask if the shop is still available to view.",
+        "result_text": "{name} typed the address first, then added, “Could I still come and see it?” He sent the text and crossed the street. From there he could see that a tree hid half the entrance."
+      },
+      {
+        "text": "Put the phone away and cross the street.",
+        "result_text": "{name} slipped his phone into his pocket. From the other side of the street, a tree hid half the shop entrance. It wasn’t in the photo. He turned and walked on."
       }
     ]
   },

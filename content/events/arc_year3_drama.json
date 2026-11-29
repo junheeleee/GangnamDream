@@ -322,6 +322,11 @@
   },
   {
     "id": "arc_y3_cost_of_knowing",
+    "description_if_known": {
+      "arc_sangchul_reckoning_seen&sangchul_reported": "카페에서 상철에게 신고하겠다고 말한 뒤, 매물 소식이 뚝 끊겼다. 길을 걷던 {name}은 부동산 유리창에 붙은 상가 사진 앞에 멈춰 섰다.\n\n사진 밑에는 ‘문의는 문자로’라고 적혀 있었다. 휴대폰에 번호를 옮겼다. 예전 같으면 상철에게 이 자리가 어떤지부터 물었을 텐데, 오늘은 길 건너에서 가게 입구가 보이는지도 직접 봐야 했다.",
+      "sangchul_quietly_distanced": "카페 문을 닫고 나온 뒤로 상철에게 먼저 연락한 적은 없었다. 길모퉁이 부동산 앞에서 {name}은 발길을 돌려 유리창에 붙은 상가 사진을 다시 봤다.\n\n‘문의는 문자로.’ 아래 적힌 번호는 처음 보는 번호였다. 문자를 쓰려다 어느 가게를 말하는지부터 알려 줘야 한다는 생각에 사진 한 귀퉁이의 주소를 들여다봤다.",
+      "sangchul_cut_ties": "요즘은 누가 매물을 골라 보내 주지 않았다. {name}은 길모퉁이 부동산 유리창 앞에서 한참 서성였다. 안쪽에 비스듬히 붙은 상가 사진은 햇빛을 손으로 가려야 보였다.\n\n‘문의는 문자로.’ 사진 아래 적힌 번호를 휴대폰에 옮겼다. 이 자리의 조건을 알려면 이제 모르는 사람에게 첫마디부터 건네야 했다."
+    },
     "title": "알면서 사는 값",
     "background": "street",
     "portrait": "player_normal",
@@ -342,6 +347,7 @@
     "choices": [
       {
         "text": "써야 한다. 내가 쌓은 인맥이다. 그 사람의 죄가 나한테 전가되진 않는다.",
+        "requires_story_fact": "sangchul_referral_open",
         "effects": {
           "money": 2000000,
           "investment_skill": 2,
@@ -357,6 +363,7 @@
       },
       {
         "text": "이 거래는 안 한다. 거기서 나온 인연이면 다 끊어야 한다.",
+        "requires_story_fact": "sangchul_referral_open",
         "effects": {
           "mental": 8,
           "tint": 4
@@ -369,6 +376,7 @@
       },
       {
         "text": "거래는 하되, 이걸 마지막으로 한다. 선은 여기서 긋는다.",
+        "requires_story_fact": "sangchul_referral_open",
         "effects": {
           "money": 1000000,
           "mental": 3,
@@ -379,6 +387,22 @@
           "sangchul_network_final_use"
         ],
       "result_text": "{name}은 이번 건의 전자서명을 보낸 뒤 컨설턴트에게 다음 제안은 받지 않겠다고 적었다. 수익과 발신 시각, 거절 문장이 같은 대화창에 남았다.\n\n마지막이라는 말은 속으로만 하면 증거가 되지 않았다. 이번에는 상대가 읽을 수 있는 문장으로 남겼다. 다음 연락이 오면 그 문장을 지킬 책임도 함께 생겼다."
+      },
+      {
+        "text": "사진 속 가게를 아직 볼 수 있는지 문자로 묻는다.",
+        "requires_story_fact": "sangchul_referral_closed",
+        "flags": [
+          "arc_y3_cost_of_knowing_seen"
+        ],
+        "result_text": "{name}은 주소부터 쓰고 ‘아직 볼 수 있을까요?’라고 덧붙였다. 문자를 보내고 길을 건넜다. 맞은편에 서니 가로수에 가려 가게 입구가 반밖에 보이지 않았다."
+      },
+      {
+        "text": "문자를 보내지 않고 길을 건넌다.",
+        "requires_story_fact": "sangchul_referral_closed",
+        "flags": [
+          "arc_y3_cost_of_knowing_seen"
+        ],
+        "result_text": "{name}은 휴대폰을 주머니에 넣었다. 맞은편에서 보니 가게 입구가 가로수 뒤에 반쯤 가렸다. 사진에는 나무가 나오지 않았다. 그는 거기서 발길을 돌렸다."
       }
     ]
   },

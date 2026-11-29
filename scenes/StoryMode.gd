@@ -155,6 +155,7 @@ const W167_LATE_TABLE := "arc_y4_family_table_missed"
 const W167_RESTAURANT := "family_soup_restaurant_w167"
 const W167_TABLE_CUTS := preload("res://assets/w167_family_table_cuts.tres")
 const W132_RECKONING := "arc_sangchul_reckoning"
+const W133_LISTING := "arc_y3_cost_of_knowing"
 const W132_CAFE_STAIRS := "sangchul_cafe_stairs"
 const W132_RECKONING_CUT := preload("res://assets/w132_reckoning_result_cut.tres")
 const W82_TERMINAL := "seoul_bus_terminal_night"
@@ -3575,7 +3576,7 @@ func _set_story_language(raw_language: String) -> void:
 	if not localized.is_empty():
 		_current = localized
 		EventManager.current_event = _current
-		_current_presentation = DataRegistry.get_story_presentation(event_id)
+		_current_presentation = _initial_story_presentation(_current)
 		_title_lbl.text = "— %s —" % _fmt(str(_current.get("title", "")))
 		var localized_page_data: Dictionary
 		if _pending_after_result and _pending_result_choice_index >= 0:
@@ -5364,6 +5365,10 @@ func _resolved_story_description(event: Dictionary) -> String:
 			if _known_flag_condition_matches(str(condition_key)):
 				know_variant = str(know_map[condition_key])
 				break
+		# A legacy interrupted queue may carry the report without the café
+		# receipt. Show the public listing, not a conversation we cannot attest.
+		if know_variant.is_empty() and event_id == W133_LISTING and _w133_listing_is_public(event):
+			know_variant = str(know_map.get("sangchul_cut_ties", ""))
 	if know_variant.is_empty():
 		var held_map = event.get("description_if_held", null)
 		if held_map is Dictionary:
@@ -6154,7 +6159,7 @@ func _render_current():
 			if bp != "" and ImageRegistry.has_texture(bp):
 				_bg_img.texture = ImageRegistry.load_texture(bp)
 				_event_background_id = bg_id
-	_current_presentation = DataRegistry.get_story_presentation(str(_current.get("id", "")))
+	_current_presentation = _initial_story_presentation(_current)
 	if str(_current.get("id", "")) == W112_FATHER_CALL:
 		_current_presentation = _w112_call_presentation(0, false)
 	_apply_story_surface_palette(_current_uses_cg)
@@ -7295,6 +7300,33 @@ func _configure_portrait_presentation() -> void:
 		frame_style.set_content_margin_all(0)
 	_portrait_frame.add_theme_stylebox_override("panel", frame_style)
 	_update_communication_badge(channel, str(_current_presentation.get("state", "")))
+
+func _w133_listing_is_public(event: Dictionary) -> bool:
+	# Interrupted results and gallery visits belong to the route originally
+	# shown, even if an old build paid for a referral on a now-closed route.
+	if _pending_after_result and _pending_result_choice_index >= 0:
+		return _pending_result_choice_index in [3, 4]
+	if not _read_only_replay and _pending_restore_context.get("event_id") == W133_LISTING \
+			and _pending_restore_context.get("phase") == "result":
+		# JSON numbers come back as floats; compare values, not Array[int]
+		# membership. Don't truncate a malformed fractional index to a real one.
+		var saved: Variant = _pending_restore_context.get("pending_result_choice_index", -1)
+		return typeof(saved) in [TYPE_INT, TYPE_FLOAT] and (saved == 3 or saved == 4)
+	if _read_only_replay:
+		return _gallery_choice_was_visible(W133_LISTING, 3)
+	var choices: Array = event.get("choices", [])
+	return choices.size() == 5 and GameState.choice_available(event, choices[3])
+
+func _initial_story_presentation(event: Dictionary) -> Dictionary:
+	var event_id := str(event.get("id", ""))
+	var presentation := DataRegistry.get_story_presentation(event_id)
+	if event_id != W133_LISTING or not _w133_listing_is_public(event):
+		return presentation
+	var local := presentation.duplicate(true)
+	local["channel"] = "narration"
+	for key in ["remote_actor", "remote_location", "state"]:
+		local.erase(key)
+	return local
 
 func _w112_call_presentation(source_paragraph_index: int, result_phase: bool) -> Dictionary:
 	var presentation := DataRegistry.get_story_presentation(W112_FATHER_CALL).duplicate(true)
