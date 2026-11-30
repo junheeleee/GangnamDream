@@ -36,6 +36,8 @@
 
 ## 배치 3 — D8 UI 재질 (사용자 결정 2026-12-01)
 
+[~] 착수 — Claude(Codex 휴지 주간, DECISIONS 2026-12-01). 만지는 파일: `autoloads/UIStyle.gd`, `assets/ui/material/`(질감·출처), `assets/shaders/`(필요 시 UI 재질), `scenes/StartMenu.gd`·`scenes/StoryMode.gd`·`scenes/MainGame.gd`·`scenes/TradingFloor.gd`·카지노 테이블 장면의 스타일 생성부, `tools/audit.py`(직접 생성 검사), 해당 ScreenshotQA·검사.
+
 사용자: "결산창, 환경설정 버튼 등 각 버튼등의 ui가 웹모달형태인것도 싼티의 주 요인", "버튼도 질감이 필요하다". 정본은 [UI 재질 원칙](../UI_ART_DIRECTION.md#재질-원칙), 결정은 DECISIONS 2026-12-01.
 
 실측: 배경은 종이 입자·잉크 셰이더를 입는데 UI는 `StyleBoxFlat` 245개(23파일), 질감 박스 0개다. 가장 많은 곳은 `MainGame.gd` 94, `StartMenu.gd` 22, `StoryMode.gd` 16, 미니게임 각 12~14다.
