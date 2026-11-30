@@ -494,18 +494,17 @@ func _press_joy(button_index: JoyButton) -> void:
 
 
 func _restore_state() -> void:
-	# Menu open/close sounds can still own playback resources when the short
-	# headless route quits. Stop only the shared QA SFX pool before teardown so
-	# the strict audit cannot hide a late resource error behind the OK marker.
-	for player: AudioStreamPlayer in AudioManager._pool:
-		player.stop()
-		player.stream = null
 	AudioManager.set_vibration_intensity(_original_vibration_intensity)
 	AudioManager.set_vibration_enabled(_original_vibration_enabled)
 	GameState.load_from_dict(_game_state_snapshot)
 	GameState.pending_story_queue = _pending_story_snapshot.duplicate(true)
 	GameState.story_return_scene = _story_return_snapshot
-	BGMPlayer.update_idle_ambience()
+	# The last menu can leave the notebook theme and queued sounds playing.
+	AudioManager.begin_story_audio_event("controller_check_shutdown")
+	for player: AudioStreamPlayer in AudioManager._pool:
+		player.stop()
+		player.stream = null
+	BGMPlayer.stop()
 	await get_tree().create_timer(0.20).timeout
 
 
