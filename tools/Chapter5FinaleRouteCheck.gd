@@ -81,7 +81,8 @@ const GALLERY_ADDITIONS: Array[String] = [
 	"cg_father_belongings_desk_w190",
 	"cg_notebook_first_line",
 ]
-const GALLERY_TIMING_CG_IDS: Array[String] = [
+const GALLERY_NONCOLLECTIBLE_CG_IDS: Array[String] = [
+	"cg_ending_next_hand",
 	"cg_final_week_phone_dark",
 	"cg_final_week_phone_green",
 	"cg_final_father_record_goshiwon_open",
@@ -3241,8 +3242,8 @@ func _check_w240_outbound_result_anchor(
 
 func _gallery_cg_inventory_matches(
 		registry_ids: Array, gallery_ids: Array, timing_ids: Array) -> bool:
-	if registry_ids.size() != 91 or gallery_ids.size() != 84 \
-			or timing_ids != GALLERY_TIMING_CG_IDS:
+	if registry_ids.size() != 92 or gallery_ids.size() != 84 \
+			or timing_ids != GALLERY_NONCOLLECTIBLE_CG_IDS:
 		return false
 	var unique_registry_ids: Dictionary = {}
 	var registered_gallery_ids: Array = []
@@ -3255,7 +3256,7 @@ func _gallery_cg_inventory_matches(
 			registered_gallery_ids.append(raw_id)
 	if not unique_registry_ids.has("yoon_landing"):
 		return false
-	for timing_id: String in GALLERY_TIMING_CG_IDS:
+	for timing_id: String in GALLERY_NONCOLLECTIBLE_CG_IDS:
 		if not unique_registry_ids.has(timing_id):
 			return false
 	if gallery_ids != registered_gallery_ids:
@@ -3349,7 +3350,7 @@ func _check_gallery_cg_inventory_negatives(
 	registry_mutants["non-string-id"] = changed
 
 	var timing_mutants: Dictionary = {}
-	for timing_index in range(GALLERY_TIMING_CG_IDS.size()):
+	for timing_index in range(GALLERY_NONCOLLECTIBLE_CG_IDS.size()):
 		changed = timing_ids.duplicate()
 		changed.remove_at(timing_index)
 		timing_mutants["missing-%d" % timing_index] = changed
@@ -3389,8 +3390,8 @@ func _check_gallery_cg_inventory_negatives(
 	}
 
 	_expect(gallery_mutants.size() == 18 and registry_mutants.size() == 13 \
-		and timing_mutants.size() == 12 and paired_mutants.size() == 2,
-		"CG inventory negative corpus lost its exact 18/13/12/2 cases")
+		and timing_mutants.size() == 13 and paired_mutants.size() == 2,
+		"CG inventory negative corpus lost its exact 18/13/13/2 cases")
 	for label: String in gallery_mutants:
 		_expect(not _gallery_cg_inventory_matches(
 			registry_ids, gallery_mutants[label] as Array, timing_ids),
@@ -3439,12 +3440,12 @@ func _check_w240_final_week_lights_alignment() -> void:
 		and str(W240_FINAL_WEEK_LIGHTS.get_meta("green_cg", "")) \
 			== "cg_final_week_phone_green",
 		"W240 final-week light asset changed its exact dark/green CG ids")
-	var narrative_only_cgs: Array = GALLERY_TIMING_CG_IDS.duplicate()
+	var narrative_only_cgs: Array = GALLERY_NONCOLLECTIBLE_CG_IDS.duplicate()
 	var registry_cg_ids: Array = ImageRegistry.CG.keys()
 	var actual_gallery_cgs: Array = ImageRegistry.get_gallery_cg_ids()
 	_expect(_gallery_cg_inventory_matches(registry_cg_ids, actual_gallery_cgs,
 		ImageRegistry.NARRATIVE_ONLY_CG_IDS),
-		"CG gallery lost its ordered 81-card prefix, W190 and notebook additions, or timing/hold’em exclusions")
+		"CG gallery lost its ordered 81-card prefix, W190 and notebook additions, or in-scene/ending-only exclusions")
 	_check_gallery_cg_inventory_negatives(
 		registry_cg_ids, actual_gallery_cgs, narrative_only_cgs)
 	for cg_id: String in registry_cg_ids:
