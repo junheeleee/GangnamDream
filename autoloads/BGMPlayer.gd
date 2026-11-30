@@ -672,7 +672,7 @@ func update_event_ambience(
 		set_season_ambience(_event_season_key(ambience_key))
 
 func restore_sequence_music(ev: Dictionary, cg_id: String) -> void:
-	var contract := scene_audio_contract(str(ev.get("id", "")), cg_id)
+	var contract: Dictionary = scene_audio_contract(str(ev.get("id", "")), cg_id)
 	if contract.has("music"):
 		play_scene_paragraph_music(ev, cg_id, int(contract["music"].get("start_paragraph", 0)))
 	else:

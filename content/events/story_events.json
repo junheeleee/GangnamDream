@@ -369,7 +369,6 @@
     "id": "story_pressure",
     "title": "더는 못 미룬다",
     "background": "convenience_night",
-    "direction": {"pace": "normal"},
     "portrait": "player_tired",
     "description": "주머니가 울렸다. 고등학교 단톡방에 청첩장 사진. {name}은 ‘축하해’라고 쓰고 대화창을 닫았다. 바로 옆에 구인 앱이 있었다.",
     "category": "story",
