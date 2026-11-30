@@ -62,30 +62,30 @@
   {
     "id": "callback_showed_room_parents_echo",
     "title": "Showing Them the Room",
-    "description": "The day {name}'s parents came to Seoul, {name} showed them the tiny room as it was. Nothing to hide.\n\nToday Dad brought up that day.\n\n'That room of yours — small, but clean. That's what hurt you more, actually.'",
+    "description": "At home in Changwon, his father took a sip of tea and turned to {name}.\n\n“Remember the three paper cups on your desk in Seoul? Couldn't tell you what the tea tasted like. Had my eye on the time the whole visit, didn't I?”",
     "choices": [
       {
-        "text": "\"I wasn't ashamed. That's where I started.\"",
-        "result_text": "Dad was quiet for a long time.\n\n'...Right. Nothing to be ashamed of.'\n\nDad said he still hadn't deleted the photo of that narrow room from his phone."
+        "text": "“I liked having you both there in my room.”",
+        "result_text": "“Me too. Now when I think of you at your desk, I know where you're sitting.”\n\nHis father finished his tea."
       },
       {
-        "text": "\"I've moved somewhere better now. Come see it.\"",
-        "result_text": "'Yeah? ...you'll have to go see it.'\n\nA faint pride mixed into Dad's voice."
+        "text": "“Next time you come, stay long enough to finish your tea.”",
+        "result_text": "“Let's do that. I'll book a later train back.”\n\nHis father put down his cup. “You're making the tea that day.”"
       }
     ]
   },
   {
     "id": "callback_hid_room_parents_echo",
     "title": "Not Showing Them the Room",
-    "description": "The day {name}'s parents came up, {name} only bought them a meal at a place nearby and didn't show them the room.\n\nToday Mom mentioned it quietly.\n\n'Minjun-ah, I wanted to see your room back then. I knew everything but pretended not to.'",
+    "description": "When his parents came to Seoul, {name} ordered another stew at the restaurant near Seoul Station. The three of them finished dinner and walked back to the station.\n\nHis mother brought up that evening.\n\n“I wanted to see your room, too. You didn't bring it up over dinner, so I didn't ask again.”",
     "choices": [
       {
         "text": "\"I couldn't show it then... I'm sorry.\"",
-        "result_text": "'Nothing to be sorry for. I understood.'\n\nWhat {name} wanted to hide wasn't the room, but a self who'd achieved nothing yet.\n{name} could admit that now."
+        "result_text": "“What are you sorry for? We had a good dinner together.”\n\n{name} remembered turning his phone face down on the table. He hadn't told her why: he didn't want the conversation to come back to his room."
       },
       {
-        "text": "\"I can show you now. I've moved somewhere better.\"",
-        "result_text": "'...Yeah. I'd like to see it.'\n\nIn place of the room never shown, there was now a space to be proud of."
+        "text": "“Next time you come, stop by my place for tea.”",
+        "result_text": "“I'd like that. You can make the tea next time.”\n\nHis mother cupped her teacup in both hands."
       }
     ]
   },
