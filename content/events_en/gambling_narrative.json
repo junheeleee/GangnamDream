@@ -137,11 +137,11 @@
   {
     "id": "habit_holdem_night",
     "title": "The Stairs on Friday Night",
-    "description": "On Friday night his steps slowed at the top of the stairs going underground. The click of chips leaked through the steel door.\n\nThere was a message on his phone. \"One seat open tonight.\"\n\nHis wallet held this week's living money.",
+    "description": "His steps slowed at the top of the basement stairs that Friday night. He could hear chips clicking beyond the steel door.\n\nThere was a message on his phone. “One seat open tonight.”\n\nHe typed “On my way.” The door below swung open and shut. His thumb was still resting beside Send.",
     "choices": [
       {
         "text": "Go down and take the open seat",
-        "result_text": "The dealer only nodded. A row of chips slid across to him."
+        "result_text": "The dealer gave him a nod. He pulled out the chair and sat down. The chips he’d heard from the stairs were clicking at his elbow now."
       },
       {
         "text": "Walk past without replying",

@@ -61874,6 +61874,158 @@
           }
         }
       }
+    },
+    {
+      "order": "ORDER-837-HOLDEM-INVITE-20261130",
+      "group": "events",
+      "kind": "source_bound_correction",
+      "roots": [
+        "habit_holdem_night"
+      ],
+      "source_leaves": 2,
+      "source_review": "The invitation needs no cash. Sitting opens the buy-in screen before chips are issued.",
+      "machine_validation": "PASS",
+      "rendered_review": "OPEN",
+      "native_review": "OPEN",
+      "target_leaves_by_locale": {
+        "ja": 2,
+        "zh-CN": 2,
+        "zh-TW": 2
+      },
+      "new_coverage_by_locale": {
+        "ja": 0,
+        "zh-CN": 0,
+        "zh-TW": 0
+      },
+      "receipt_sha256_by_locale": {
+        "ja": "89c8fbf71831a145efa9983cedf1e06e56e82ccdf98a01f7f64d64297bfcbb79",
+        "zh-CN": "d3f61a18830f7c145084874beb8059be00d6b306bd074206cccd842a2ad8888d",
+        "zh-TW": "6633d85183cac9d328554a506227a437f19cc3ea864dba9a2db44fa9777f06a4"
+      },
+      "response_file_sha256_by_locale": {
+        "ja": "a5ef108e86bbd9e891e18b15057c8dfcfedcc56809c2c2b1e0acab308f55250a",
+        "zh-CN": "ab4778525b5f80d1e133a391870ddd0dc8d33a152c0fcf7c8b5557f06e4c23f9",
+        "zh-TW": "7481e60b9820e7689c1ac1b7a2970ed7b802881eed56510662e5ee07d256669d"
+      },
+      "previous_target_sha256_by_locale": {
+        "ja": {
+          "events:habit_holdem_night:/choices/0/result_text": "ea0964e9b1df3b4fd054a8ee177125d19e07db0932ced2dd21f1690718efc6cd",
+          "events:habit_holdem_night:/description": "290851da54fa65e57c104d06202739a09f1995fa090faa17ee1ff961daa14286"
+        },
+        "zh-CN": {
+          "events:habit_holdem_night:/choices/0/result_text": "1f5c9a5e4692105efdcdd0ccac81939e0304c23fbe995eb4f016455ee5c0d36d",
+          "events:habit_holdem_night:/description": "ab4bb9084fd00c30e7b542c943116d625fce7ef034ffaef922e85945141e11b7"
+        },
+        "zh-TW": {
+          "events:habit_holdem_night:/choices/0/result_text": "340c8678a2f319c96a780189778dbc87d18ca450db3e5de29acdcaccf46b8421",
+          "events:habit_holdem_night:/description": "6f214495906ce9cb4c4dcc2f30b60484dfa2386cef6bb4bc219f7bb1541d54e6"
+        }
+      },
+      "superseded_acceptance_by_locale": {
+        "ja": {
+          "events:habit_holdem_night:/choices/0/result_text": {
+            "source_sha256": "6d6705ded87f11571f09eedd5ae8d815f183a6cb364ee364f91335a8d6d68646",
+            "target_sha256": "ea0964e9b1df3b4fd054a8ee177125d19e07db0932ced2dd21f1690718efc6cd"
+          },
+          "events:habit_holdem_night:/description": {
+            "source_sha256": "ee6c97bd2d77e51c897b53d1ca9dadbdf5724755c32a757d4735f75c437a3ba8",
+            "target_sha256": "290851da54fa65e57c104d06202739a09f1995fa090faa17ee1ff961daa14286"
+          }
+        },
+        "zh-CN": {
+          "events:habit_holdem_night:/choices/0/result_text": {
+            "source_sha256": "6d6705ded87f11571f09eedd5ae8d815f183a6cb364ee364f91335a8d6d68646",
+            "target_sha256": "1f5c9a5e4692105efdcdd0ccac81939e0304c23fbe995eb4f016455ee5c0d36d"
+          },
+          "events:habit_holdem_night:/description": {
+            "source_sha256": "ee6c97bd2d77e51c897b53d1ca9dadbdf5724755c32a757d4735f75c437a3ba8",
+            "target_sha256": "ab4bb9084fd00c30e7b542c943116d625fce7ef034ffaef922e85945141e11b7"
+          }
+        },
+        "zh-TW": {
+          "events:habit_holdem_night:/choices/0/result_text": {
+            "source_sha256": "6d6705ded87f11571f09eedd5ae8d815f183a6cb364ee364f91335a8d6d68646",
+            "target_sha256": "340c8678a2f319c96a780189778dbc87d18ca450db3e5de29acdcaccf46b8421"
+          },
+          "events:habit_holdem_night:/description": {
+            "source_sha256": "ee6c97bd2d77e51c897b53d1ca9dadbdf5724755c32a757d4735f75c437a3ba8",
+            "target_sha256": "6f214495906ce9cb4c4dcc2f30b60484dfa2386cef6bb4bc219f7bb1541d54e6"
+          }
+        }
+      },
+      "official_receipt_headers_by_locale": {
+        "ja": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "ja",
+          "source_revision": "93fd997ecb83ec71d8795e53a1f1fcda2d58b8dc",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "dec05e1862c8f882906dc93ad0aa7f26796bf42ebb217abe6482ba3e47b83147",
+          "selection_sha256": "5b4f62c153b27c30371ba840810719f8941f0414e933c58f1678bf53ea87c9a6",
+          "count": 2,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "9fc35bfc9773be444811b3a5ecedeac08f99223c0202b832f6a8fdd4d12bb2f7"
+        },
+        "zh-CN": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "zh-CN",
+          "source_revision": "93fd997ecb83ec71d8795e53a1f1fcda2d58b8dc",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "dec05e1862c8f882906dc93ad0aa7f26796bf42ebb217abe6482ba3e47b83147",
+          "selection_sha256": "dc772615642e680a4b50c6709babc9cb2f5eb4ed7ac975bc2bbff12aff24a420",
+          "count": 2,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "08d115a3c2320067671697574d55f9dd7d1ab386dfb24ad96241291fa7204c06"
+        },
+        "zh-TW": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "zh-TW",
+          "source_revision": "93fd997ecb83ec71d8795e53a1f1fcda2d58b8dc",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "dec05e1862c8f882906dc93ad0aa7f26796bf42ebb217abe6482ba3e47b83147",
+          "selection_sha256": "f735323e2882c3d1cf6f7d8e7fb9042d01b15f393c7ef5d1ddcc4be069535095",
+          "count": 2,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "ff28e6f3b19af041ae21c6849216e7baf679c7b7cf20e695ae7616610692353b"
+        }
+      },
+      "acceptance_by_locale": {
+        "ja": {
+          "events:habit_holdem_night:/choices/0/result_text": {
+            "source_sha256": "7658de31b4163bec2d22f347e0b1a74f6436a72ab639a75e94d8132329af404b",
+            "target_sha256": "44d1615f2e644741ef139e8e8bebab806f4005112e0ffc99e01450a4b7a8cf36"
+          },
+          "events:habit_holdem_night:/description": {
+            "source_sha256": "24e1c029918d803788652821bb2bead49aac8bbebcef51e566be44d4dcfa4682",
+            "target_sha256": "6566d90ccd6982debc56dbb90aaec38cec8b7f188189a305a6d3a91a030295c4"
+          }
+        },
+        "zh-CN": {
+          "events:habit_holdem_night:/choices/0/result_text": {
+            "source_sha256": "7658de31b4163bec2d22f347e0b1a74f6436a72ab639a75e94d8132329af404b",
+            "target_sha256": "9c68254a90743a56896933830782cbf60da71f748f6db4379998bee05c988eac"
+          },
+          "events:habit_holdem_night:/description": {
+            "source_sha256": "24e1c029918d803788652821bb2bead49aac8bbebcef51e566be44d4dcfa4682",
+            "target_sha256": "7ff0265fb7fd997624a82828700ad907768743253d5cf0e08e99e0399cf6f3c8"
+          }
+        },
+        "zh-TW": {
+          "events:habit_holdem_night:/choices/0/result_text": {
+            "source_sha256": "7658de31b4163bec2d22f347e0b1a74f6436a72ab639a75e94d8132329af404b",
+            "target_sha256": "ff77481167527c953acf50acee7792bcdf4510f4cdb25a1507b305b040f0f1c1"
+          },
+          "events:habit_holdem_night:/description": {
+            "source_sha256": "24e1c029918d803788652821bb2bead49aac8bbebcef51e566be44d4dcfa4682",
+            "target_sha256": "87539e1c6911a5f55a05896d4eda7a73de5c962d4cd49c150ffad36b9aec81bf"
+          }
+        }
+      }
     }
   ],
   "accepted": {
@@ -114823,8 +114975,8 @@
         "target_sha256": "cf7af4d27de65d0e731a5ecd611c522746aed51951d615e6eb1ddb980b38dde4"
       },
       "events:habit_holdem_night:/choices/0/result_text": {
-        "source_sha256": "6d6705ded87f11571f09eedd5ae8d815f183a6cb364ee364f91335a8d6d68646",
-        "target_sha256": "ea0964e9b1df3b4fd054a8ee177125d19e07db0932ced2dd21f1690718efc6cd"
+        "source_sha256": "7658de31b4163bec2d22f347e0b1a74f6436a72ab639a75e94d8132329af404b",
+        "target_sha256": "44d1615f2e644741ef139e8e8bebab806f4005112e0ffc99e01450a4b7a8cf36"
       },
       "events:habit_holdem_night:/choices/0/text": {
         "source_sha256": "bf97133a52747a6c400358e5847cff3637accc5418486c45984b45fe331a03f1",
@@ -114839,8 +114991,8 @@
         "target_sha256": "1bbf322b0087e8e2585e2b5f88b9f86c628eed80564d6830e5f21ac7539da994"
       },
       "events:habit_holdem_night:/description": {
-        "source_sha256": "ee6c97bd2d77e51c897b53d1ca9dadbdf5724755c32a757d4735f75c437a3ba8",
-        "target_sha256": "290851da54fa65e57c104d06202739a09f1995fa090faa17ee1ff961daa14286"
+        "source_sha256": "24e1c029918d803788652821bb2bead49aac8bbebcef51e566be44d4dcfa4682",
+        "target_sha256": "6566d90ccd6982debc56dbb90aaec38cec8b7f188189a305a6d3a91a030295c4"
       },
       "events:habit_holdem_night:/title": {
         "source_sha256": "7038070ba12dd48a9bef04d7d3e180ef58e77227f7e3d6e2ad465e88b50aa3e9",
@@ -174889,8 +175041,8 @@
         "target_sha256": "42084fc8cd5c47ee0e582cea2bb8da104c865ee638585b8ae8401486f97c6282"
       },
       "events:habit_holdem_night:/choices/0/result_text": {
-        "source_sha256": "6d6705ded87f11571f09eedd5ae8d815f183a6cb364ee364f91335a8d6d68646",
-        "target_sha256": "1f5c9a5e4692105efdcdd0ccac81939e0304c23fbe995eb4f016455ee5c0d36d"
+        "source_sha256": "7658de31b4163bec2d22f347e0b1a74f6436a72ab639a75e94d8132329af404b",
+        "target_sha256": "9c68254a90743a56896933830782cbf60da71f748f6db4379998bee05c988eac"
       },
       "events:habit_holdem_night:/choices/0/text": {
         "source_sha256": "bf97133a52747a6c400358e5847cff3637accc5418486c45984b45fe331a03f1",
@@ -174905,8 +175057,8 @@
         "target_sha256": "5debc4da271b4b71777c50e45c29d4e8fdb9278151a2422254c8b331472c2ca3"
       },
       "events:habit_holdem_night:/description": {
-        "source_sha256": "ee6c97bd2d77e51c897b53d1ca9dadbdf5724755c32a757d4735f75c437a3ba8",
-        "target_sha256": "ab4bb9084fd00c30e7b542c943116d625fce7ef034ffaef922e85945141e11b7"
+        "source_sha256": "24e1c029918d803788652821bb2bead49aac8bbebcef51e566be44d4dcfa4682",
+        "target_sha256": "7ff0265fb7fd997624a82828700ad907768743253d5cf0e08e99e0399cf6f3c8"
       },
       "events:habit_holdem_night:/title": {
         "source_sha256": "7038070ba12dd48a9bef04d7d3e180ef58e77227f7e3d6e2ad465e88b50aa3e9",
@@ -234955,8 +235107,8 @@
         "target_sha256": "2b1c31c63b1ab0c8084b7a05777b707f3365821dc794cf0beddc5e6948caa82c"
       },
       "events:habit_holdem_night:/choices/0/result_text": {
-        "source_sha256": "6d6705ded87f11571f09eedd5ae8d815f183a6cb364ee364f91335a8d6d68646",
-        "target_sha256": "340c8678a2f319c96a780189778dbc87d18ca450db3e5de29acdcaccf46b8421"
+        "source_sha256": "7658de31b4163bec2d22f347e0b1a74f6436a72ab639a75e94d8132329af404b",
+        "target_sha256": "ff77481167527c953acf50acee7792bcdf4510f4cdb25a1507b305b040f0f1c1"
       },
       "events:habit_holdem_night:/choices/0/text": {
         "source_sha256": "bf97133a52747a6c400358e5847cff3637accc5418486c45984b45fe331a03f1",
@@ -234971,8 +235123,8 @@
         "target_sha256": "ba38beb42575ea49797693f36966b72912109d56faa9d1d923a45b9135edc636"
       },
       "events:habit_holdem_night:/description": {
-        "source_sha256": "ee6c97bd2d77e51c897b53d1ca9dadbdf5724755c32a757d4735f75c437a3ba8",
-        "target_sha256": "6f214495906ce9cb4c4dcc2f30b60484dfa2386cef6bb4bc219f7bb1541d54e6"
+        "source_sha256": "24e1c029918d803788652821bb2bead49aac8bbebcef51e566be44d4dcfa4682",
+        "target_sha256": "87539e1c6911a5f55a05896d4eda7a73de5c962d4cd49c150ffad36b9aec81bf"
       },
       "events:habit_holdem_night:/title": {
         "source_sha256": "7038070ba12dd48a9bef04d7d3e180ef58e77227f7e3d6e2ad465e88b50aa3e9",
@@ -235292,7 +235444,7 @@
       }
     }
   },
-  "accepted_sha256": "1534ccacd53a9c7bd974656cdc4544decc35bc7e348aabacbf6dccf22cae7b7c",
+  "accepted_sha256": "1f8e95451dc2251d486f43a1da9fe02a49a5fc4e30c6e99e66a024a5c978c49c",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {
