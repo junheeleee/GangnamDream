@@ -61749,6 +61749,131 @@
           }
         }
       }
+    },
+    {
+      "order": "ORDER-837-HOLDEM-SEAT-20261130",
+      "group": "events",
+      "kind": "source_bound_correction",
+      "roots": [
+        "habit_holdem_regular"
+      ],
+      "source_leaves": 1,
+      "source_review": "Eligibility remembers four attendance choices, and carries no last river card or last-hand outcome into this scene.",
+      "machine_validation": "PASS",
+      "rendered_review": "OPEN",
+      "native_review": "OPEN",
+      "target_leaves_by_locale": {
+        "ja": 1,
+        "zh-CN": 1,
+        "zh-TW": 1
+      },
+      "new_coverage_by_locale": {
+        "ja": 0,
+        "zh-CN": 0,
+        "zh-TW": 0
+      },
+      "receipt_sha256_by_locale": {
+        "ja": "916936250536499ac750a148c19921da28d720f3ed1df6253600234a68769530",
+        "zh-CN": "c29b5878ef8566215dd18f3a81d4afe0a861676120b87a6ff5ea54c135a9f7f9",
+        "zh-TW": "655d5846acbe36074b6d6e2d08dcb157b0056275a724e2b6e66703d1492f9c5f"
+      },
+      "response_file_sha256_by_locale": {
+        "ja": "f668bddb4774c1895efc820ad18b7bb8218f09858c47319d56b9c4ab3442e3d5",
+        "zh-CN": "13521299556928fed53736c6bb0ef2c454bda303ee2ceca01ee6a244fb5c3c72",
+        "zh-TW": "cc5d5bace7651b30d537d419b5e2921f6fbd4f2540e0606a2de85f7eee17a2c0"
+      },
+      "previous_target_sha256_by_locale": {
+        "ja": {
+          "events:habit_holdem_regular:/description": "b2991d2152d3316a3b5cfaf1f0203d93abd0123d7fcc68919948ff68f8d64b05"
+        },
+        "zh-CN": {
+          "events:habit_holdem_regular:/description": "9f1311c4fcec9237542d3329e82c0026686765cf3e8c06b4ae9746e905b92163"
+        },
+        "zh-TW": {
+          "events:habit_holdem_regular:/description": "a21c27d0434fd0470c31e445395d759b3207dd053f86624db3e11086ed2fe981"
+        }
+      },
+      "superseded_acceptance_by_locale": {
+        "ja": {
+          "events:habit_holdem_regular:/description": {
+            "source_sha256": "d7445a3f0b75d595823fe878bb76b0d76196ce1f31e570da1a73bfaf3a57cb3e",
+            "target_sha256": "b2991d2152d3316a3b5cfaf1f0203d93abd0123d7fcc68919948ff68f8d64b05"
+          }
+        },
+        "zh-CN": {
+          "events:habit_holdem_regular:/description": {
+            "source_sha256": "d7445a3f0b75d595823fe878bb76b0d76196ce1f31e570da1a73bfaf3a57cb3e",
+            "target_sha256": "9f1311c4fcec9237542d3329e82c0026686765cf3e8c06b4ae9746e905b92163"
+          }
+        },
+        "zh-TW": {
+          "events:habit_holdem_regular:/description": {
+            "source_sha256": "d7445a3f0b75d595823fe878bb76b0d76196ce1f31e570da1a73bfaf3a57cb3e",
+            "target_sha256": "a21c27d0434fd0470c31e445395d759b3207dd053f86624db3e11086ed2fe981"
+          }
+        }
+      },
+      "official_receipt_headers_by_locale": {
+        "ja": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "ja",
+          "source_revision": "5dc22bca381a2e3b6addad859349f22b4026f9c6",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "6aac6106583698203a2a8490234cf82e175bfcc9b27b1ab057c8fff8fc5a6ea1",
+          "selection_sha256": "9170914a74bbd4fd292e62dd9ff594dbdceeca5672185ff9bf0180b7f95ed376",
+          "count": 1,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "0eb1ee560665729cc3f8fcb85645ba9af87c0f175243b68c43b6ae318cee4e7c"
+        },
+        "zh-CN": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "zh-CN",
+          "source_revision": "5dc22bca381a2e3b6addad859349f22b4026f9c6",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "6aac6106583698203a2a8490234cf82e175bfcc9b27b1ab057c8fff8fc5a6ea1",
+          "selection_sha256": "f9f03be065450838cd2736ed2b239a9dc4c1123440b243d71427c9733e7e6345",
+          "count": 1,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "b0a6dc3b218533fe854d58ff94e14253cc8398b39e3f07b536aa3398b77a7573"
+        },
+        "zh-TW": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "zh-TW",
+          "source_revision": "5dc22bca381a2e3b6addad859349f22b4026f9c6",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "6aac6106583698203a2a8490234cf82e175bfcc9b27b1ab057c8fff8fc5a6ea1",
+          "selection_sha256": "2c2808d5de83fd063538d7eee8171bbd67091a18c843514aeb70fdde270ec733",
+          "count": 1,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "a45490fc58c959783d6aae838fc0938ef24b2c13b5fe35de672cc3d0448008fa"
+        }
+      },
+      "acceptance_by_locale": {
+        "ja": {
+          "events:habit_holdem_regular:/description": {
+            "source_sha256": "684dd105df6a5e5ab79068482a038c7faa606e70fc0559a8578a8fe3535cc158",
+            "target_sha256": "aa86be79ea881accdfc1d1e3a753dbcd62bc2f922b78c906ffb087a712511eb8"
+          }
+        },
+        "zh-CN": {
+          "events:habit_holdem_regular:/description": {
+            "source_sha256": "684dd105df6a5e5ab79068482a038c7faa606e70fc0559a8578a8fe3535cc158",
+            "target_sha256": "22e2137d55f646e1052d4a0fbfff4e61635ad2e9b7f5afb8930d777673ab3e9e"
+          }
+        },
+        "zh-TW": {
+          "events:habit_holdem_regular:/description": {
+            "source_sha256": "684dd105df6a5e5ab79068482a038c7faa606e70fc0559a8578a8fe3535cc158",
+            "target_sha256": "2eb395d6e3d2ad38743f76858112b4c6b73f0834e965652851f9bd648775997c"
+          }
+        }
+      }
     }
   ],
   "accepted": {
@@ -114738,8 +114863,8 @@
         "target_sha256": "18b0924aa9b0ef63b2408428500006f6d54bf05670a1e278a2bcd204ec19c242"
       },
       "events:habit_holdem_regular:/description": {
-        "source_sha256": "d7445a3f0b75d595823fe878bb76b0d76196ce1f31e570da1a73bfaf3a57cb3e",
-        "target_sha256": "b2991d2152d3316a3b5cfaf1f0203d93abd0123d7fcc68919948ff68f8d64b05"
+        "source_sha256": "684dd105df6a5e5ab79068482a038c7faa606e70fc0559a8578a8fe3535cc158",
+        "target_sha256": "aa86be79ea881accdfc1d1e3a753dbcd62bc2f922b78c906ffb087a712511eb8"
       },
       "events:habit_holdem_regular:/title": {
         "source_sha256": "6204a2161a265e611db2b542321bcb181fd7f54cbdf457ba0a69d0c077a9d4d2",
@@ -174804,8 +174929,8 @@
         "target_sha256": "c53779096e3ff30f0fb40f58b415bce5e0b8c777a5e2516d60228a2475642472"
       },
       "events:habit_holdem_regular:/description": {
-        "source_sha256": "d7445a3f0b75d595823fe878bb76b0d76196ce1f31e570da1a73bfaf3a57cb3e",
-        "target_sha256": "9f1311c4fcec9237542d3329e82c0026686765cf3e8c06b4ae9746e905b92163"
+        "source_sha256": "684dd105df6a5e5ab79068482a038c7faa606e70fc0559a8578a8fe3535cc158",
+        "target_sha256": "22e2137d55f646e1052d4a0fbfff4e61635ad2e9b7f5afb8930d777673ab3e9e"
       },
       "events:habit_holdem_regular:/title": {
         "source_sha256": "6204a2161a265e611db2b542321bcb181fd7f54cbdf457ba0a69d0c077a9d4d2",
@@ -234870,8 +234995,8 @@
         "target_sha256": "b054fdda5369579364a9d8000167d23602a34e14bd0f7459d964f3a660b7c3cf"
       },
       "events:habit_holdem_regular:/description": {
-        "source_sha256": "d7445a3f0b75d595823fe878bb76b0d76196ce1f31e570da1a73bfaf3a57cb3e",
-        "target_sha256": "a21c27d0434fd0470c31e445395d759b3207dd053f86624db3e11086ed2fe981"
+        "source_sha256": "684dd105df6a5e5ab79068482a038c7faa606e70fc0559a8578a8fe3535cc158",
+        "target_sha256": "2eb395d6e3d2ad38743f76858112b4c6b73f0834e965652851f9bd648775997c"
       },
       "events:habit_holdem_regular:/title": {
         "source_sha256": "6204a2161a265e611db2b542321bcb181fd7f54cbdf457ba0a69d0c077a9d4d2",
@@ -235167,7 +235292,7 @@
       }
     }
   },
-  "accepted_sha256": "3e7e2e8a0710d0b424f374b9a492f8ca297aa9ea8d0a12db9a974f271b8922f0",
+  "accepted_sha256": "1534ccacd53a9c7bd974656cdc4544decc35bc7e348aabacbf6dccf22cae7b7c",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {

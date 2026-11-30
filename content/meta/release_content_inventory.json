@@ -481,7 +481,7 @@
         "expected_event_count": 146,
         "expected_file_count": 43,
         "expected_ids_sha256": "58b2cc7b48b7086c3238768688c1394eeadf394d1b2864d98ca03b4586f12434",
-        "expected_content_sha256": "c757ba87d5cda2bb601cf0d268aa995b11df0d56940af3c63fa61e198f12ef90"
+        "expected_content_sha256": "e340c9994b6392a05b32be3b9d87efb11707a1bb2763a2f80eed2223eae695b0"
       },
       "facts": [
         {

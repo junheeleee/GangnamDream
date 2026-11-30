@@ -152,7 +152,7 @@
   {
     "id": "habit_holdem_regular",
     "title": "The Usual Seat",
-    "description": "Third seat to the dealer's left. At some point, whenever it sat empty, it had started to feel like {name}'s.\n\nThe hand he lost last time was still replaying in his head. The seven of hearts on the river.\n\nTonight his first thought was to buy in for twice as much.",
+    "description": "The third chair to the dealer’s left was empty. As {name} squeezed behind the other players, he kept his eyes on that seat.\n\nAt the top of the chair back, a patch the size of his palm had worn smooth. He laid his hand on it. His thumb came to rest right at the edge.\n\nA stack this high would do. He measured it between his thumb and forefinger. After a moment he raised his forefinger a little higher.",
     "choices": [
       {
         "text": "Sit there and buy in",
