@@ -167,15 +167,15 @@
   {
     "id": "callback_kept_job_as_base_echo",
     "title": "Using the Job as a Base",
-    "description": "Feeling the career ceiling, {name} decided 'you'll keep the job' and use it as a base of stability.\n\nThe result of that choice is the present.\n\nToday they look back on that judgment.",
+    "description": "An old pay slip is still on his phone. {name} opens the file from the month he decided to keep the job.\n\nTake-home pay, on the bottom line. Seeing the amount brings back a little of where the money went.",
     "choices": [
       {
-        "text": "Keep the foundations of daily life secure, even now",
-        "result_text": "He wrote down his current income and expenses side by side on his phone.\n\nWhat he had wanted to protect was not a job title, but the room to make his next choice without rushing.\n{name} took stock again of what he could keep secure in his present circumstances."
+        "text": "Write down this month’s bills",
+        "result_text": "{name} lists the bills in a note on the phone. He adds next month’s date underneath and pins the note to the top."
       },
       {
-        "text": "Now I look past the job — to the next stage",
-        "result_text": "Even a job used as a base must one day be graduated from.\n\n{name} didn't forget the job was a tool, not a purpose."
+        "text": "Look at other jobs",
+        "result_text": "{name} saves a job listing. The pay field is blank. He jots down a question for the contact. “Before tax?” He crosses it out and writes “What’s the range?”"
       }
     ]
   },

@@ -481,7 +481,7 @@
         "expected_event_count": 144,
         "expected_file_count": 42,
         "expected_ids_sha256": "7e5edb99f2cabc5eb0aa88427171145cc1e42feccc5ca7c27130afb0e4465117",
-        "expected_content_sha256": "802b397b71c4a054f9860a8bf0b8c57f41a1eb91828330956c49d25212114eed"
+        "expected_content_sha256": "d5ff636039d5f952a0ee4563152eb1c4ee14521bff34192dc3c9318301d1b5c2"
       },
       "facts": [
         {
@@ -640,7 +640,7 @@
         "categories": ["anxiety"], "tags": ["anxiety"],
         "tokens_ko": ["공포", "두려", "무서", "겁이", "협박", "위협", "불안", "공황", "악몽", "위독", "돌아가셨", "사망", "임종", "애도"],
         "tokens_en": ["terror", "afraid", "fear", "threat", "anxiety", "panic", "nightmare", "critically ill", "passed away", "death", "grief"],
-        "expected_event_count": 134, "expected_file_count": 49, "expected_ids_sha256": "4e39b6ef8ed852dc057f0f6cdffa9d059a2a3af1f26c54d2d0134c922b6ba19e", "expected_content_sha256": "1abc9e7eb6a9d992375ce3c0b17069f910d22c9fd1a34268b9acee6e0f908e22"
+        "expected_event_count": 134, "expected_file_count": 49, "expected_ids_sha256": "4e39b6ef8ed852dc057f0f6cdffa9d059a2a3af1f26c54d2d0134c922b6ba19e", "expected_content_sha256": "3e161cd06127306add9eb5bf3dd0f220daaaace13d9ed6075bdf8e5fb84ead4a"
       },
       "facts": [
         {
@@ -768,7 +768,7 @@
         "tokens_ko": ["소주", "맥주", "와인", "위스키", "막걸리", "술집", "술잔", "술자리", "술을", "취했", "숙취", "담배", "흡연", "마약", "수면제", "진통제", "처방약", "복용"],
         "tokens_en": ["soju", "beer", "wine", "whiskey", "drinking", "drunk", "hangover", "cigarette", "smoking", "narcotic", "sleeping pill", "painkiller", "prescription"],
         "reviewed_search_noise_ids": ["arc_36_body_signal", "arc_year3_close"],
-        "expected_event_count": 82, "expected_file_count": 39, "expected_ids_sha256": "013ad6f381cb8de1d7ef367449a7a5561669899a5fdefe17621928669318765b", "expected_content_sha256": "7bd2f84bbcc3300cf8202fd63a254a72b6f01c091de44dfbbfffeb72e20cfcf5"
+        "expected_event_count": 82, "expected_file_count": 39, "expected_ids_sha256": "013ad6f381cb8de1d7ef367449a7a5561669899a5fdefe17621928669318765b", "expected_content_sha256": "bc47ac33ce1ff01f3b9e88e6a14331f31e91a4afb787ab3a27dd25e9edbf1045"
       },
       "facts": [
         {

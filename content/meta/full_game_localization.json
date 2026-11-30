@@ -97128,24 +97128,24 @@
         "target_sha256": "e98f34e3986122777939b19ff42f8c7bc4c02fb484ef78a5329c3c2ddc7a1e8f"
       },
       "events:callback_kept_job_as_base_echo:/choices/0/result_text": {
-        "source_sha256": "b783b5d361540c0b89ee468417fc220ca4dba86b8a017565fabf30582fec4b34",
-        "target_sha256": "41b112a93ec037a48c8f6b6053a42bbcf262aac7487a6ae7b6acc581bf9ee519"
+        "source_sha256": "ce856d21ac3f50c97c438dc89f68d95f74ef0ce31db5b738b6510fb00176caeb",
+        "target_sha256": "973dd911f77205efc077c4ce3679bc67ec6dfa5f0120a8d4efb5cf9a85009ced"
       },
       "events:callback_kept_job_as_base_echo:/choices/0/text": {
-        "source_sha256": "bc077d5a5711afcf9d8fe345c07fe498e74a8f51aa4a2bb5f7232f14833173f6",
-        "target_sha256": "5f83db9fc739645ffec91de9612026228e75b2f8985e3d2f602ad4d633d3bfc0"
+        "source_sha256": "07ee31be8ac56579b33733952e77f23d6b28e36bd73078e0a63cb249284fd1f9",
+        "target_sha256": "11329c0d745bd9ae291407bd598c1da7b16f185c93b5ca0959d580752b7da8e7"
       },
       "events:callback_kept_job_as_base_echo:/choices/1/result_text": {
-        "source_sha256": "faa7617c3aab5dde3cd336620130bfeb3bdee5bb6247d1051875ab5f6bb2abdf",
-        "target_sha256": "9006fd58f2a35235fc5f5b45776c4d863bf7a7d282e56623408177a70666ac81"
+        "source_sha256": "947e0fa716165448224161dc658421f8a9171af3ed7e71418024429b1980521d",
+        "target_sha256": "0bc2b4292fd58193d839ff9646538774df24d220e522d212b4f4b133ebcc8169"
       },
       "events:callback_kept_job_as_base_echo:/choices/1/text": {
-        "source_sha256": "9d3cf29acfcef6eca23d90e5b33db56d53277010ada400dc6936f89aea7f0129",
-        "target_sha256": "dd14c5dc6168afdd45c6d9459f69ad527a1c91e0a65544d7746d1c9102a4ecfd"
+        "source_sha256": "0644bbb7881353732fa769fccfd05bc39d0cf351b69bc9c15fcce487caa8ab9e",
+        "target_sha256": "667ea83bc8bd928f93bdf4818ad92740814a4b6fd733e4b2b1526fe17c95d74c"
       },
       "events:callback_kept_job_as_base_echo:/description": {
-        "source_sha256": "d79d21826b48e9935d12fcbc8d414e3db6d64543a445d6dccec3948112a5fb6a",
-        "target_sha256": "d2d5a71e3346d2ab1981ac19bd44b555e985a681a87ed31d0565dc5f16537106"
+        "source_sha256": "e5699e0ad593a4dc3577fb433a5b02f2d77c90c4b3604b68cbb1362b8e189410",
+        "target_sha256": "56b043d04fc8abed6b724e5a28746e673fd272fbaadffaffea31569efb3a29eb"
       },
       "events:callback_kept_job_as_base_echo:/title": {
         "source_sha256": "2eb6c1f66a3bf6b0e7033b31a16ed107b7183255665a7484390f9238f1f6ce2a",
@@ -101520,40 +101520,40 @@
         "target_sha256": "cc92885f3d1ed81dd403688a841f0ba3bc733130abd3691827971429c132f138"
       },
       "events:gambling_020:/choices/0/result_text": {
-        "source_sha256": "a38a8b6df6753201f20082e6dfca21bf10788b645ab6daf5b60c2c575c991fca",
-        "target_sha256": "cb121a331983a84cccf0f5ddf58e2ed0880233264af0f1d5c4befb58ed001138"
+        "source_sha256": "df8e25b1fc9adf72010f6eb06b3ce563c8207615bd05eb2a6789b71dde197d80",
+        "target_sha256": "dbe396856ade80143a835781dd5870505e0c8e6d5497e426f0f1eb54dbdcfbb7"
       },
       "events:gambling_020:/choices/0/text": {
-        "source_sha256": "bdd6bc3afe7eb245c245950afba56a501d9da5496f8c7d47525ce9331aa4710b",
-        "target_sha256": "6e7919c71d93bb8bf92349eb0821e0980e957568aff8d160a5025b9c56a100c3"
+        "source_sha256": "10cdb8a24a115e04eaaca9b237ea295eee667ead996a03cb4e75aafb25473265",
+        "target_sha256": "95c0d2c294774d3b0bd7f568f7ddcbae90a5294405e178598551de9ddc4d6165"
       },
       "events:gambling_020:/choices/1/result_text": {
-        "source_sha256": "b97d33299a5e20d1666e5cf73106f2b7965a10180a71b848d3149165b0c9a088",
-        "target_sha256": "52ac91647b6f01b35e29896a8b41e8b30b5ee6878b8ec18f963537f785170e19"
+        "source_sha256": "9a27f732f0ca5046840ab972e4db8248ac40c7f58ffb51f9bd389e9ee09cb4ff",
+        "target_sha256": "dfe353bfade5d588f2de27cf0d5cb4bede764d0332ec3bfd83ccea22c214bb10"
       },
       "events:gambling_020:/choices/1/text": {
-        "source_sha256": "9444d146f7a3fb5b5d498ec789e97e0db6cf4b80fad31e4ba7dbffce5f0fe6c9",
-        "target_sha256": "dd53ef85830aea11c6b8883744113f81d9b3db74ceee94701622e060879ffd3f"
+        "source_sha256": "e51dd9800c5f53734fa0b2f4a2fb4d82deb6997f7daba97b6dae044fc1030d62",
+        "target_sha256": "8698df256cacd59054a9fe47c0d03822a24d7ebacb6ece413463dccebeaf89f8"
       },
       "events:gambling_020:/choices/2/result_text": {
-        "source_sha256": "fe5273021102568591fb73ece3e6288bf34160e1890f8e05480dd96f7f6e3dea",
-        "target_sha256": "9dc4626f1e23595699f99d90a808000b7b9b30a68eccec68ded93143e2cc8d0f"
+        "source_sha256": "1e5e196267267c9d71782151c8c80c905ff8d5aa7fc15d42b47e768db9c2460e",
+        "target_sha256": "cc90e680a84a4282857ebcf4c71a27d38defe0fb2f8b5384d4ea6f3f8a8a321b"
       },
       "events:gambling_020:/choices/2/text": {
-        "source_sha256": "bd3842c66377e08b7234e137262269ac3987133610ddc813a7f59da15266054f",
-        "target_sha256": "1fd9c9d05e8f5a69c85aa3b1d56c1551eec1d92c01852e817451ded5f55ad387"
+        "source_sha256": "6ef1a18ab2f4a09bb4a397a2c54f2418c523ae2c5f59402b8a18ea764cdb0c7f",
+        "target_sha256": "4942023492a8da04b6ec63b0d886bae7fcf85aa0ccc57fc7a636db51938c4780"
       },
       "events:gambling_020:/choices/3/result_text": {
-        "source_sha256": "c87b8d898a480aeafd930efa8c7bd3c2f5a3faa699416aa0150641247364ece8",
-        "target_sha256": "0093a10efc0164f0279e4fdec5e9a52f2c2c1216d6f89a2a5df13ce249cf2a45"
+        "source_sha256": "5972592f0c89fef0a50419486b3b608b47528900e23cf91a352c803408973f34",
+        "target_sha256": "ef82cf4ed6759f4310cc3be6ad7126a2e294694c88cba75791552419fb57acbe"
       },
       "events:gambling_020:/choices/3/text": {
-        "source_sha256": "0adad176b5668235345abca97bd4e3d7eca83872979e5a510a69220dd09e74b8",
-        "target_sha256": "2cd58c20977d9f8f89a2ebf907d31b5283695ef0d54594b4e97d9029c86b4247"
+        "source_sha256": "1780fae6559d4fdbf6338a07625ebca3f0401c65758d1408ad3c984aaa1d9677",
+        "target_sha256": "59e5b23739b482b1cb6b8b3a706d16685b8b546c14eef195df00e1f134b6b960"
       },
       "events:gambling_020:/description": {
-        "source_sha256": "89efc0ec3d06aa29d5a95187184f7a46e6e33c13ff508da82c7c3e806c59a4e8",
-        "target_sha256": "5b5039f5022f56a669761f8428a8b293c9c16712eaf041bc28b2b1f447647e41"
+        "source_sha256": "8e51dbdd9f8c7f5c20e836ad3fa51c4a44b50143979db5e3299ceadbd0b218a7",
+        "target_sha256": "fb543137d76db0b4d96ce9318b6fe5f35aad6c2df06e246a4d5f466d654d33c6"
       },
       "events:gambling_020:/title": {
         "source_sha256": "dc32d3c977df06e204e097e6fae5c52f2589c0017890df85880b0c570f0a3d81",
@@ -150642,24 +150642,24 @@
         "target_sha256": "1fdd16a351a5a53ce0e18f89b5f293a14e194588727228e974601204ef5b58a0"
       },
       "events:callback_kept_job_as_base_echo:/choices/0/result_text": {
-        "source_sha256": "b783b5d361540c0b89ee468417fc220ca4dba86b8a017565fabf30582fec4b34",
-        "target_sha256": "f58dd02543d5852b6532e86f39aa5bc1a5750d766904da6c338ab0ffef426115"
+        "source_sha256": "ce856d21ac3f50c97c438dc89f68d95f74ef0ce31db5b738b6510fb00176caeb",
+        "target_sha256": "16acbb467899b27720b95b7b37856d44477217911ab50ee386848c0d8cb7098e"
       },
       "events:callback_kept_job_as_base_echo:/choices/0/text": {
-        "source_sha256": "bc077d5a5711afcf9d8fe345c07fe498e74a8f51aa4a2bb5f7232f14833173f6",
-        "target_sha256": "fce8d99ee9747dd5ec84eb30212633ccc11c55e9b5c5d18ddc5fa7905ea19a05"
+        "source_sha256": "07ee31be8ac56579b33733952e77f23d6b28e36bd73078e0a63cb249284fd1f9",
+        "target_sha256": "2e2c217de5541fcb99e50d0bab74a822adcc62bd4789e26db0ea606895ce84f2"
       },
       "events:callback_kept_job_as_base_echo:/choices/1/result_text": {
-        "source_sha256": "faa7617c3aab5dde3cd336620130bfeb3bdee5bb6247d1051875ab5f6bb2abdf",
-        "target_sha256": "49a69718930b373949ff3539d64d46c20bbb16a385d7796abdba795772da1b74"
+        "source_sha256": "947e0fa716165448224161dc658421f8a9171af3ed7e71418024429b1980521d",
+        "target_sha256": "eca5575b4c3636e4e2b58ecc030670abdc52660a21a65c6c01d6fadd9cff8f93"
       },
       "events:callback_kept_job_as_base_echo:/choices/1/text": {
-        "source_sha256": "9d3cf29acfcef6eca23d90e5b33db56d53277010ada400dc6936f89aea7f0129",
-        "target_sha256": "dd06134ccfafcc099810380e7f807677e7c2ab109eacccaa73c45d50dde6b5bf"
+        "source_sha256": "0644bbb7881353732fa769fccfd05bc39d0cf351b69bc9c15fcce487caa8ab9e",
+        "target_sha256": "930f19768f03690a807518b99b3b4500d3082e637569707b580f354bebcfa98c"
       },
       "events:callback_kept_job_as_base_echo:/description": {
-        "source_sha256": "d79d21826b48e9935d12fcbc8d414e3db6d64543a445d6dccec3948112a5fb6a",
-        "target_sha256": "f0bceae67accad094a8195f4c3ad366237524b6798dcdc5b5b61849b52c18515"
+        "source_sha256": "e5699e0ad593a4dc3577fb433a5b02f2d77c90c4b3604b68cbb1362b8e189410",
+        "target_sha256": "fbad75ac3389798c95cde9e7aaea23b8867a761c8ebc94af43e2cc4ecb63166c"
       },
       "events:callback_kept_job_as_base_echo:/title": {
         "source_sha256": "2eb6c1f66a3bf6b0e7033b31a16ed107b7183255665a7484390f9238f1f6ce2a",
@@ -155034,40 +155034,40 @@
         "target_sha256": "3ab91cebab3084b2822ac12920003333f9e1e63a6d475a01bde8bcb22659c48f"
       },
       "events:gambling_020:/choices/0/result_text": {
-        "source_sha256": "a38a8b6df6753201f20082e6dfca21bf10788b645ab6daf5b60c2c575c991fca",
-        "target_sha256": "a3d85dd93c08e67b6884a412a0ebfc99a3ddea487216356e24c03ac37bc5013b"
+        "source_sha256": "df8e25b1fc9adf72010f6eb06b3ce563c8207615bd05eb2a6789b71dde197d80",
+        "target_sha256": "9de9716d3fb34e941db694f4289f14e02b25cd29ce1735ef3b55b11614b4cf7a"
       },
       "events:gambling_020:/choices/0/text": {
-        "source_sha256": "bdd6bc3afe7eb245c245950afba56a501d9da5496f8c7d47525ce9331aa4710b",
-        "target_sha256": "fed09971c601c8a56e01c0198ff1bbe5804a127bcccacf33c10f7f7ac52e8f6f"
+        "source_sha256": "10cdb8a24a115e04eaaca9b237ea295eee667ead996a03cb4e75aafb25473265",
+        "target_sha256": "7ca96ea0cb01c7af897a0c8a869a5cd8d5a941165016b46897886550be4c6288"
       },
       "events:gambling_020:/choices/1/result_text": {
-        "source_sha256": "b97d33299a5e20d1666e5cf73106f2b7965a10180a71b848d3149165b0c9a088",
-        "target_sha256": "fd5d0336202be4f2a89120ec31c403cc70d8d9ab99e432a2c7fee42a3a60dd51"
+        "source_sha256": "9a27f732f0ca5046840ab972e4db8248ac40c7f58ffb51f9bd389e9ee09cb4ff",
+        "target_sha256": "25b04c54b5b6a8c93e28b445b3caae0f24fb360f13ea7604f038dfda5d4a0279"
       },
       "events:gambling_020:/choices/1/text": {
-        "source_sha256": "9444d146f7a3fb5b5d498ec789e97e0db6cf4b80fad31e4ba7dbffce5f0fe6c9",
-        "target_sha256": "6febd9d07bd80519597258cf12094aa760c0c52224a5dad9b45372b5c552596f"
+        "source_sha256": "e51dd9800c5f53734fa0b2f4a2fb4d82deb6997f7daba97b6dae044fc1030d62",
+        "target_sha256": "5bb16fdd8d7426a3b26bbf5fd0d9d4ecf00bcda176b5fc75528fb052c95de82a"
       },
       "events:gambling_020:/choices/2/result_text": {
-        "source_sha256": "fe5273021102568591fb73ece3e6288bf34160e1890f8e05480dd96f7f6e3dea",
-        "target_sha256": "1de19fa4cd7dc337923e9953aa781e68587f673b6c5a61c6f975b932e2b7cabc"
+        "source_sha256": "1e5e196267267c9d71782151c8c80c905ff8d5aa7fc15d42b47e768db9c2460e",
+        "target_sha256": "89482199743563a597582ca41b0b81fd71353620b94efb1bc897d198b1d58745"
       },
       "events:gambling_020:/choices/2/text": {
-        "source_sha256": "bd3842c66377e08b7234e137262269ac3987133610ddc813a7f59da15266054f",
-        "target_sha256": "39537947703631346183e497350c40d2f5ea42eea8e7115383e1b3cb6c8dee72"
+        "source_sha256": "6ef1a18ab2f4a09bb4a397a2c54f2418c523ae2c5f59402b8a18ea764cdb0c7f",
+        "target_sha256": "3608f5aaf6343a301f51c8a9ecc9f532688608c9b73ff8a7b2ca74442a7c087a"
       },
       "events:gambling_020:/choices/3/result_text": {
-        "source_sha256": "c87b8d898a480aeafd930efa8c7bd3c2f5a3faa699416aa0150641247364ece8",
-        "target_sha256": "a93040c73663a990efcd7e290cf985f6884b738f447a751d389ca0595b1dffae"
+        "source_sha256": "5972592f0c89fef0a50419486b3b608b47528900e23cf91a352c803408973f34",
+        "target_sha256": "b8711ae56150b4095af0b08b9542544eb32b57b3c56470985cc997397766338e"
       },
       "events:gambling_020:/choices/3/text": {
-        "source_sha256": "0adad176b5668235345abca97bd4e3d7eca83872979e5a510a69220dd09e74b8",
-        "target_sha256": "c1826ec8317c3beb269456d88479147fc13546aeb7c443b935f55cc70b594872"
+        "source_sha256": "1780fae6559d4fdbf6338a07625ebca3f0401c65758d1408ad3c984aaa1d9677",
+        "target_sha256": "50ba49fe644873d3da86397bbee6eb15b0f1b36102f4196e27dbd43534b335f4"
       },
       "events:gambling_020:/description": {
-        "source_sha256": "89efc0ec3d06aa29d5a95187184f7a46e6e33c13ff508da82c7c3e806c59a4e8",
-        "target_sha256": "121134a4b9c7e18dcdd4357d9fa235686acfe5192a35da826df75f4bcfed262f"
+        "source_sha256": "8e51dbdd9f8c7f5c20e836ad3fa51c4a44b50143979db5e3299ceadbd0b218a7",
+        "target_sha256": "7e5e75e3b7fb906a7df0955ede38f23ab7d4a7f23ea2cd3425700b10fc1602e7"
       },
       "events:gambling_020:/title": {
         "source_sha256": "dc32d3c977df06e204e097e6fae5c52f2589c0017890df85880b0c570f0a3d81",
@@ -210812,24 +210812,24 @@
         "target_sha256": "6c72396a7d9b5a709ee2609f40da54918a4939058ab51eb6af052febb0418dec"
       },
       "events:callback_kept_job_as_base_echo:/choices/0/result_text": {
-        "source_sha256": "b783b5d361540c0b89ee468417fc220ca4dba86b8a017565fabf30582fec4b34",
-        "target_sha256": "f037755599446d83fb22802af9ef076f186900131608cc53f65dd36acca3ab12"
+        "source_sha256": "ce856d21ac3f50c97c438dc89f68d95f74ef0ce31db5b738b6510fb00176caeb",
+        "target_sha256": "016296dcd2fa824bf4cc14d71d21f22a1f920ec43b3dd4c58d1b2d6cd1580531"
       },
       "events:callback_kept_job_as_base_echo:/choices/0/text": {
-        "source_sha256": "bc077d5a5711afcf9d8fe345c07fe498e74a8f51aa4a2bb5f7232f14833173f6",
-        "target_sha256": "90ad4b0095e82db431df119b44ab311faeb795ea370ed83e8012838f984028f0"
+        "source_sha256": "07ee31be8ac56579b33733952e77f23d6b28e36bd73078e0a63cb249284fd1f9",
+        "target_sha256": "a542bde9ebeb4223ef0d8cc51e92be9ebe01b75b100649a2ca0ba8ebcfff9715"
       },
       "events:callback_kept_job_as_base_echo:/choices/1/result_text": {
-        "source_sha256": "faa7617c3aab5dde3cd336620130bfeb3bdee5bb6247d1051875ab5f6bb2abdf",
-        "target_sha256": "b5e28cfae711c92afef78d95fd5a17de2f0d67cf310437930cb3e3b7e65a751b"
+        "source_sha256": "947e0fa716165448224161dc658421f8a9171af3ed7e71418024429b1980521d",
+        "target_sha256": "8793573cc04ebcaf5924249e1199a6cc95c9e9caa56c16f71ec41f0976543a03"
       },
       "events:callback_kept_job_as_base_echo:/choices/1/text": {
-        "source_sha256": "9d3cf29acfcef6eca23d90e5b33db56d53277010ada400dc6936f89aea7f0129",
-        "target_sha256": "9c7c8e89a0fbb753c098f9c80834af9f6855bcbc1fd66688e9332d869cf7b16a"
+        "source_sha256": "0644bbb7881353732fa769fccfd05bc39d0cf351b69bc9c15fcce487caa8ab9e",
+        "target_sha256": "a97175ea935b18a812dc0b34356def74a62c4d1c6f23fa0f52ee7ba786511c34"
       },
       "events:callback_kept_job_as_base_echo:/description": {
-        "source_sha256": "d79d21826b48e9935d12fcbc8d414e3db6d64543a445d6dccec3948112a5fb6a",
-        "target_sha256": "1b74b0d6be31a95f9b0e6fb379196cf547646d4f32363bcfcbcf711e3538e7cb"
+        "source_sha256": "e5699e0ad593a4dc3577fb433a5b02f2d77c90c4b3604b68cbb1362b8e189410",
+        "target_sha256": "c43c54feae01d5f929b588c926b1feedf1676e3cc8baa93bca1bc3e278155aca"
       },
       "events:callback_kept_job_as_base_echo:/title": {
         "source_sha256": "2eb6c1f66a3bf6b0e7033b31a16ed107b7183255665a7484390f9238f1f6ce2a",
@@ -215204,40 +215204,40 @@
         "target_sha256": "74c5099c95f86ca7f3404b5542ce7b87175c676ccda11e7fcdfc3a0059f4d5b0"
       },
       "events:gambling_020:/choices/0/result_text": {
-        "source_sha256": "a38a8b6df6753201f20082e6dfca21bf10788b645ab6daf5b60c2c575c991fca",
-        "target_sha256": "3bc2024845e1ebd120ba25a0b621cd8361ca5dd3fceda2aefea4a3aac5eface5"
+        "source_sha256": "df8e25b1fc9adf72010f6eb06b3ce563c8207615bd05eb2a6789b71dde197d80",
+        "target_sha256": "7aba202aed17f9aedf07a25c14cdab14a4b7c6c96ea5392da4369f5226b81704"
       },
       "events:gambling_020:/choices/0/text": {
-        "source_sha256": "bdd6bc3afe7eb245c245950afba56a501d9da5496f8c7d47525ce9331aa4710b",
-        "target_sha256": "9d7a6939b1a71a3ed46c6ae19adf83cb6e6ff5d2fd25f588358b66454ab09d69"
+        "source_sha256": "10cdb8a24a115e04eaaca9b237ea295eee667ead996a03cb4e75aafb25473265",
+        "target_sha256": "6fb6f720584ef18aa0d5bb0b142eeb7e48e8770ce35db2738d256ae99bd1f6b7"
       },
       "events:gambling_020:/choices/1/result_text": {
-        "source_sha256": "b97d33299a5e20d1666e5cf73106f2b7965a10180a71b848d3149165b0c9a088",
-        "target_sha256": "089aae726c65cf70e832ff68f1089a025ed886e791637a8ebd8469130c271645"
+        "source_sha256": "9a27f732f0ca5046840ab972e4db8248ac40c7f58ffb51f9bd389e9ee09cb4ff",
+        "target_sha256": "050317152cfa55f7869f8f0dedc7380c0f7c5ea2b57cb49d960f04db982d5280"
       },
       "events:gambling_020:/choices/1/text": {
-        "source_sha256": "9444d146f7a3fb5b5d498ec789e97e0db6cf4b80fad31e4ba7dbffce5f0fe6c9",
-        "target_sha256": "6bd194a1c7aab6e7b929f5364479d343c8f4eeb00d427444a97cc0b7c98515eb"
+        "source_sha256": "e51dd9800c5f53734fa0b2f4a2fb4d82deb6997f7daba97b6dae044fc1030d62",
+        "target_sha256": "2a8c9a75396b3ebc03ca892b12a79e6ef5c90ae4e3acab8ab178671c16564d09"
       },
       "events:gambling_020:/choices/2/result_text": {
-        "source_sha256": "fe5273021102568591fb73ece3e6288bf34160e1890f8e05480dd96f7f6e3dea",
-        "target_sha256": "5f5dd4dfa8f4538bd461321f5f2fed168d47d513bcebd4365f6bf37fae7e654b"
+        "source_sha256": "1e5e196267267c9d71782151c8c80c905ff8d5aa7fc15d42b47e768db9c2460e",
+        "target_sha256": "e7c1ff5a3f0cfbf61875eb907a07579acd7d6702ea7cd688ea06a19f1173cbbd"
       },
       "events:gambling_020:/choices/2/text": {
-        "source_sha256": "bd3842c66377e08b7234e137262269ac3987133610ddc813a7f59da15266054f",
-        "target_sha256": "faf0a7c822420ba540d82a86106cff7cdaa71ba5bfa8536c797bfd6506c94f51"
+        "source_sha256": "6ef1a18ab2f4a09bb4a397a2c54f2418c523ae2c5f59402b8a18ea764cdb0c7f",
+        "target_sha256": "703eb4df84bfe26c05e30b7b13f3c71e7f5fbac91f73092e5f689bcba9e2daea"
       },
       "events:gambling_020:/choices/3/result_text": {
-        "source_sha256": "c87b8d898a480aeafd930efa8c7bd3c2f5a3faa699416aa0150641247364ece8",
-        "target_sha256": "de97c1ce0c5c468d5455ad3b9752329c4a3da6524f27c016355dcb0205e7e954"
+        "source_sha256": "5972592f0c89fef0a50419486b3b608b47528900e23cf91a352c803408973f34",
+        "target_sha256": "445cf97c5543a1feef258a070bbd6c9e1a5d9de2178065b1dfe758a50dad70ef"
       },
       "events:gambling_020:/choices/3/text": {
-        "source_sha256": "0adad176b5668235345abca97bd4e3d7eca83872979e5a510a69220dd09e74b8",
-        "target_sha256": "1b8e96f56a8f382e0856412832f3dd36c9d7ccaf776c5ae8fec707d5538d79a4"
+        "source_sha256": "1780fae6559d4fdbf6338a07625ebca3f0401c65758d1408ad3c984aaa1d9677",
+        "target_sha256": "3c498bc9c23cbc93a5640ce8fefe1947f4f5f644bb3828b3be1508231fe5cd1b"
       },
       "events:gambling_020:/description": {
-        "source_sha256": "89efc0ec3d06aa29d5a95187184f7a46e6e33c13ff508da82c7c3e806c59a4e8",
-        "target_sha256": "e23d0dece199af5f14f186935b63aa71f9c209e5114fe8d04668c7296529cd15"
+        "source_sha256": "8e51dbdd9f8c7f5c20e836ad3fa51c4a44b50143979db5e3299ceadbd0b218a7",
+        "target_sha256": "e0036ecf44ed782224fdd930643b492430ed16dee7c58c2a6e520ce155b977bf"
       },
       "events:gambling_020:/title": {
         "source_sha256": "dc32d3c977df06e204e097e6fae5c52f2589c0017890df85880b0c570f0a3d81",
@@ -236189,7 +236189,7 @@
       }
     }
   },
-  "accepted_sha256": "c29398cdc110860ae73ea1f3dd43a12cb23a01def7a80398081f226a5c5f6e50",
+  "accepted_sha256": "2d584abe5259abd11cdca4daaa75fd8c152109d8589bcde0c62838418c50e12b",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {

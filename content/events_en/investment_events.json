@@ -219,23 +219,23 @@
   {
     "id": "gambling_020",
     "title": "\"One Shot Is All It Takes\"",
-    "description": "A senior at work said it over drinks. 'I made 100 million won on crypto last year. You just need the right timing.'\n{name} couldn't shake it even back home.\n\nChecked the balance in the banking app. What if all of it went in right now?\nRationality says no. Emotion whispers maybe.\n{name} has to make an important decision tonight.",
+    "description": "Over drinks, an old acquaintance sets his glass down. “Made a hundred million won on crypto last year.” Before anyone can ask what he started with, someone refills his glass.\n\nBack home, {name} opens the banking app. In the group chat, his screenshot cuts off just above the amount.",
     "choices": [
       {
-        "text": "Hear it — then coldly run the numbers.",
-        "result_text": "Calculated the actual odds of a one-shot win. Numbers don't lie."
+        "text": "Send my share of the drinks and ask what he put in",
+        "result_text": "He sends ten thousand won for his share of the drinks. He opens the calculator and texts back to ask what the man started with. The number after the division sign can wait for his reply."
       },
       {
-        "text": "Get shaken. Start comparing to others.",
-        "result_text": "Got swept up in other people's success stories. Comparing is the most dangerous investment psychology."
+        "text": "Read the other replies",
+        "result_text": "Every message congratulating him has a thumbs-up. He taps each one to see the names."
       },
       {
-        "text": "Put everything on one bet.",
-        "result_text": "Believed in the one shot. Whatever happens — this choice will be remembered for a long time."
+        "text": "Send “I’m putting in everything I’ve got.”",
+        "result_text": "His message sits just below the screenshot. Someone asks how much that is in won. He opens the reply box, then closes it."
       },
       {
-        "text": "Cover your ears and leave.",
-        "result_text": "Chose not to listen. Walking away from temptation takes courage too."
+        "text": "Leave the phone and get a glass of water",
+        "result_text": "The phone pings in the other room just as the glass fills. He turns off the tap and stands there drinking."
       }
     ]
   },
