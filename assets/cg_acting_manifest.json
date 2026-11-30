@@ -1,8 +1,16 @@
 {
-  "version": 9,
-  "updated": "2026-11-14",
+  "version": 10,
+  "updated": "2026-11-30",
   "rule": "Every active CG owns an explicit camera role and every visible named actor owns a gaze target plus a supporting body action. Lens gaze is legal only for player_pov.",
   "cg": {
+    "yoon_landing": {
+      "path": "assets/cg/story/yoon_landing.png",
+      "camera_role": "player_pov",
+      "story_action": "On the hold'em club stair landing, Boss Yoon waits with an unlit cigarette and asks Minjun for a loan. His bare left wrist is visible above the stairs before Minjun answers.",
+      "actors": [
+        {"id": "yoon_boss", "gaze_target": "Minjun approaching the landing", "pose_support": "He turns his head toward Minjun while his forearms rest across the railing and his fingers hang over it."}
+      ]
+    },
     "cg_father_belongings_cafe_w190": {
       "path": "assets/cg/story/father_belongings_cafe_w190_v1.png",
       "camera_role": "observational_two_shot",
