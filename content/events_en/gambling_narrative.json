@@ -107,10 +107,10 @@
   {
     "id": "habit_race_saturday",
     "title": "Saturday at the Track",
-    "description": "Saturday afternoon in Gwacheon. The line at the ticket windows ran all the way down the stairs.\n\nThe odds for the first race went up on the board. Last week's winner was paying less this time.\n\nThe wallet in {name}'s pocket felt heavier than usual. He hadn't bought a ticket yet.",
+    "description": "Saturday afternoon in Gwacheon. The queue for the betting windows stretched to the foot of the stairs.\n\nThe board showed the names of today’s runners beside their odds to win. He was reading one of the names when the brim of a cap cut off the last letter.\n\nHe rose onto his toes to read the rest. Even after he’d made it out, he stayed on his toes a little longer.",
     "choices": [
       {
-        "text": "Buy a ticket and watch today's races",
+        "text": "Go to the betting windows and look over the racecard",
         "result_text": "He joined the end of the line. The man ahead of him held a racing form, its margin crowded with ballpoint circles."
       },
       {

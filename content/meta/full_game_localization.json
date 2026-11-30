@@ -62026,6 +62026,158 @@
           }
         }
       }
+    },
+    {
+      "order": "ORDER-837-RACETRACK-BOARD-20261130",
+      "group": "events",
+      "kind": "source_bound_correction",
+      "roots": [
+        "habit_race_saturday"
+      ],
+      "source_leaves": 2,
+      "source_review": "The board shows the current field and win odds. Visiting the window opens race selection before a separate wager.",
+      "machine_validation": "PASS",
+      "rendered_review": "OPEN",
+      "native_review": "OPEN",
+      "target_leaves_by_locale": {
+        "ja": 2,
+        "zh-CN": 2,
+        "zh-TW": 2
+      },
+      "new_coverage_by_locale": {
+        "ja": 0,
+        "zh-CN": 0,
+        "zh-TW": 0
+      },
+      "receipt_sha256_by_locale": {
+        "ja": "112258f1601f6879b831201d3ac3ac9967d56dbef26076ebcee62e079f0b22cd",
+        "zh-CN": "ff8c62cd5c3b8d327f60915ccd84050a2795555146a5abfd729e74cd15f66442",
+        "zh-TW": "362466ada445230788616cd89e50de642ef6a26c66d1d0b7a5729224d2363477"
+      },
+      "response_file_sha256_by_locale": {
+        "ja": "c94937136e5e73a9680c3077ae9c4af323ec37e900eeaf06eb64d7c1807a1ef5",
+        "zh-CN": "12cb41b068cfba2ecc8747e13b99cee3514d79f34635c7d5190c1a94781a6f68",
+        "zh-TW": "613af870ebad472684dd7ae4533497c49c0186b3d9fd9b7c0ced09efe8f37ff8"
+      },
+      "previous_target_sha256_by_locale": {
+        "ja": {
+          "events:habit_race_saturday:/choices/0/text": "cd5df440ca54d5ec3adc9cffbb586a733a5d377fe2d9de6936ce5d349a8a7821",
+          "events:habit_race_saturday:/description": "9ebc88813b77393bb2626e6a5506afd5a580b4fbd815c51221c8f77ed15e3ed1"
+        },
+        "zh-CN": {
+          "events:habit_race_saturday:/choices/0/text": "3c2ae24ac04aef93dee8c193666cca8cb68d0c67662a87d92d2dfb416e73fe48",
+          "events:habit_race_saturday:/description": "61a24fe807991f2a8a361644eed8d567e37a9e8f8df9dc31b455cfb867440f1e"
+        },
+        "zh-TW": {
+          "events:habit_race_saturday:/choices/0/text": "e1cf203851e8c530ade1ae38d52826fd70b376db2e8181c0469eb34ca3ba4314",
+          "events:habit_race_saturday:/description": "2a2fe46219172126ba64c45d586da0049a780047f48ea8361b93207527e6098a"
+        }
+      },
+      "superseded_acceptance_by_locale": {
+        "ja": {
+          "events:habit_race_saturday:/choices/0/text": {
+            "source_sha256": "85508c46c10760d07c467de4eac2ae806eff3b01fd5493163fe1d42c955508c7",
+            "target_sha256": "cd5df440ca54d5ec3adc9cffbb586a733a5d377fe2d9de6936ce5d349a8a7821"
+          },
+          "events:habit_race_saturday:/description": {
+            "source_sha256": "8ac4a045098ca484e8742b386c6a990d0a43209cfc12c608b426ac17490771b6",
+            "target_sha256": "9ebc88813b77393bb2626e6a5506afd5a580b4fbd815c51221c8f77ed15e3ed1"
+          }
+        },
+        "zh-CN": {
+          "events:habit_race_saturday:/choices/0/text": {
+            "source_sha256": "85508c46c10760d07c467de4eac2ae806eff3b01fd5493163fe1d42c955508c7",
+            "target_sha256": "3c2ae24ac04aef93dee8c193666cca8cb68d0c67662a87d92d2dfb416e73fe48"
+          },
+          "events:habit_race_saturday:/description": {
+            "source_sha256": "8ac4a045098ca484e8742b386c6a990d0a43209cfc12c608b426ac17490771b6",
+            "target_sha256": "61a24fe807991f2a8a361644eed8d567e37a9e8f8df9dc31b455cfb867440f1e"
+          }
+        },
+        "zh-TW": {
+          "events:habit_race_saturday:/choices/0/text": {
+            "source_sha256": "85508c46c10760d07c467de4eac2ae806eff3b01fd5493163fe1d42c955508c7",
+            "target_sha256": "e1cf203851e8c530ade1ae38d52826fd70b376db2e8181c0469eb34ca3ba4314"
+          },
+          "events:habit_race_saturday:/description": {
+            "source_sha256": "8ac4a045098ca484e8742b386c6a990d0a43209cfc12c608b426ac17490771b6",
+            "target_sha256": "2a2fe46219172126ba64c45d586da0049a780047f48ea8361b93207527e6098a"
+          }
+        }
+      },
+      "official_receipt_headers_by_locale": {
+        "ja": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "ja",
+          "source_revision": "06259a4a30c6014376d8abf9c13fdb6190293d2d",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "2dd6da95ce3741ac359bc843bd69372dd67d294fdea1c90b168592d4059f5d2a",
+          "selection_sha256": "805e8abbf08b4bc38461a70a24719d8ddb334fc8eb9dce0f5671719b088f3e76",
+          "count": 2,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "2747077ad04b9e4027effb1a2f10a231a5e0b42e16b98d51288faff8b45439aa"
+        },
+        "zh-CN": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "zh-CN",
+          "source_revision": "06259a4a30c6014376d8abf9c13fdb6190293d2d",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "2dd6da95ce3741ac359bc843bd69372dd67d294fdea1c90b168592d4059f5d2a",
+          "selection_sha256": "7ab916310480ef2921431bf00459aed7cc87019aeacbc2152a7b34abfbe286cb",
+          "count": 2,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "3fb47af4328f1de3887c865d3f44562721dfc1a2f22845edee5085bce562081f"
+        },
+        "zh-TW": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "zh-TW",
+          "source_revision": "06259a4a30c6014376d8abf9c13fdb6190293d2d",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "2dd6da95ce3741ac359bc843bd69372dd67d294fdea1c90b168592d4059f5d2a",
+          "selection_sha256": "1a4d62025c5068a2e8ebd61d357ad499eac2eae81bd9ff575cc71fd2dfe82b9a",
+          "count": 2,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "5255b5b7c20cd6094320314a3ef9614bd3e8ddea24ee4b3583f4c1f7db07d9c4"
+        }
+      },
+      "acceptance_by_locale": {
+        "ja": {
+          "events:habit_race_saturday:/choices/0/text": {
+            "source_sha256": "673da0cee30dbe61470bd0a20d33952ff6cf5975683d297e1b4a95062c2c23ad",
+            "target_sha256": "f3fe66413d94a4afeb600e7a8d313ab29d3c509da3dc991e2ac8f5f764214acb"
+          },
+          "events:habit_race_saturday:/description": {
+            "source_sha256": "a6c1b99e7a142597f935ccf5e6ad47232b4ed93068919d90470a688bdd251231",
+            "target_sha256": "8063dbc79ba2832d7d7780e67e8432b98b0cc80eec20154170f2795a4e6cb835"
+          }
+        },
+        "zh-CN": {
+          "events:habit_race_saturday:/choices/0/text": {
+            "source_sha256": "673da0cee30dbe61470bd0a20d33952ff6cf5975683d297e1b4a95062c2c23ad",
+            "target_sha256": "6492028c6220691ff347c2284af0fb63b8522798dfcd963ccff13d729dc9763f"
+          },
+          "events:habit_race_saturday:/description": {
+            "source_sha256": "a6c1b99e7a142597f935ccf5e6ad47232b4ed93068919d90470a688bdd251231",
+            "target_sha256": "f5a60da1b87b3b957308d0835a2d6d22266f0f056807d08e50c80a2c54f31302"
+          }
+        },
+        "zh-TW": {
+          "events:habit_race_saturday:/choices/0/text": {
+            "source_sha256": "673da0cee30dbe61470bd0a20d33952ff6cf5975683d297e1b4a95062c2c23ad",
+            "target_sha256": "fe3d4079eccced189fb037d49e3676e34e2acd2e88cfde53fb97c59cf7cc9492"
+          },
+          "events:habit_race_saturday:/description": {
+            "source_sha256": "a6c1b99e7a142597f935ccf5e6ad47232b4ed93068919d90470a688bdd251231",
+            "target_sha256": "e43ece0a8b7d965d76426061d05e948aebc0f57bf47ccdf9f90efebc523ce916"
+          }
+        }
+      }
     }
   ],
   "accepted": {
@@ -115115,8 +115267,8 @@
         "target_sha256": "b5e49b46b59637c35c5d05ce5773dcf9741cdf6836e2117d2c490fbfff6a8389"
       },
       "events:habit_race_saturday:/choices/0/text": {
-        "source_sha256": "85508c46c10760d07c467de4eac2ae806eff3b01fd5493163fe1d42c955508c7",
-        "target_sha256": "cd5df440ca54d5ec3adc9cffbb586a733a5d377fe2d9de6936ce5d349a8a7821"
+        "source_sha256": "673da0cee30dbe61470bd0a20d33952ff6cf5975683d297e1b4a95062c2c23ad",
+        "target_sha256": "f3fe66413d94a4afeb600e7a8d313ab29d3c509da3dc991e2ac8f5f764214acb"
       },
       "events:habit_race_saturday:/choices/1/result_text": {
         "source_sha256": "89bac7c5ed96a1004f6589ab697bbffd98bf71bc87f5baf127702be239ad5c7e",
@@ -115127,8 +115279,8 @@
         "target_sha256": "6199c3bc0e56e10965fdfb5c63e38561a2ed562c74f6277cd13c6c98d5dbcd61"
       },
       "events:habit_race_saturday:/description": {
-        "source_sha256": "8ac4a045098ca484e8742b386c6a990d0a43209cfc12c608b426ac17490771b6",
-        "target_sha256": "9ebc88813b77393bb2626e6a5506afd5a580b4fbd815c51221c8f77ed15e3ed1"
+        "source_sha256": "a6c1b99e7a142597f935ccf5e6ad47232b4ed93068919d90470a688bdd251231",
+        "target_sha256": "8063dbc79ba2832d7d7780e67e8432b98b0cc80eec20154170f2795a4e6cb835"
       },
       "events:habit_race_saturday:/title": {
         "source_sha256": "eb1ab7cbb4a65de0b94d69029e7e5dec48da7d2786ab0349f624b5210ebb634f",
@@ -175181,8 +175333,8 @@
         "target_sha256": "5f6d51c3360927380332892f38822ba50bb4a6a81c80511aefdff9dced811be2"
       },
       "events:habit_race_saturday:/choices/0/text": {
-        "source_sha256": "85508c46c10760d07c467de4eac2ae806eff3b01fd5493163fe1d42c955508c7",
-        "target_sha256": "3c2ae24ac04aef93dee8c193666cca8cb68d0c67662a87d92d2dfb416e73fe48"
+        "source_sha256": "673da0cee30dbe61470bd0a20d33952ff6cf5975683d297e1b4a95062c2c23ad",
+        "target_sha256": "6492028c6220691ff347c2284af0fb63b8522798dfcd963ccff13d729dc9763f"
       },
       "events:habit_race_saturday:/choices/1/result_text": {
         "source_sha256": "89bac7c5ed96a1004f6589ab697bbffd98bf71bc87f5baf127702be239ad5c7e",
@@ -175193,8 +175345,8 @@
         "target_sha256": "ea347afb652822d9e9ada518b75779be191ce4f519c791038b15a80bc4eed53f"
       },
       "events:habit_race_saturday:/description": {
-        "source_sha256": "8ac4a045098ca484e8742b386c6a990d0a43209cfc12c608b426ac17490771b6",
-        "target_sha256": "61a24fe807991f2a8a361644eed8d567e37a9e8f8df9dc31b455cfb867440f1e"
+        "source_sha256": "a6c1b99e7a142597f935ccf5e6ad47232b4ed93068919d90470a688bdd251231",
+        "target_sha256": "f5a60da1b87b3b957308d0835a2d6d22266f0f056807d08e50c80a2c54f31302"
       },
       "events:habit_race_saturday:/title": {
         "source_sha256": "eb1ab7cbb4a65de0b94d69029e7e5dec48da7d2786ab0349f624b5210ebb634f",
@@ -235247,8 +235399,8 @@
         "target_sha256": "88dd472e69ece8a4d7a2f7f7ec28f13b48c4130f5e04e0b32164dc5b2b046ac3"
       },
       "events:habit_race_saturday:/choices/0/text": {
-        "source_sha256": "85508c46c10760d07c467de4eac2ae806eff3b01fd5493163fe1d42c955508c7",
-        "target_sha256": "e1cf203851e8c530ade1ae38d52826fd70b376db2e8181c0469eb34ca3ba4314"
+        "source_sha256": "673da0cee30dbe61470bd0a20d33952ff6cf5975683d297e1b4a95062c2c23ad",
+        "target_sha256": "fe3d4079eccced189fb037d49e3676e34e2acd2e88cfde53fb97c59cf7cc9492"
       },
       "events:habit_race_saturday:/choices/1/result_text": {
         "source_sha256": "89bac7c5ed96a1004f6589ab697bbffd98bf71bc87f5baf127702be239ad5c7e",
@@ -235259,8 +235411,8 @@
         "target_sha256": "085fac234a7e818683d7a56961e7d6fb5b0bf5069b0f7e3e11150c7785df49d2"
       },
       "events:habit_race_saturday:/description": {
-        "source_sha256": "8ac4a045098ca484e8742b386c6a990d0a43209cfc12c608b426ac17490771b6",
-        "target_sha256": "2a2fe46219172126ba64c45d586da0049a780047f48ea8361b93207527e6098a"
+        "source_sha256": "a6c1b99e7a142597f935ccf5e6ad47232b4ed93068919d90470a688bdd251231",
+        "target_sha256": "e43ece0a8b7d965d76426061d05e948aebc0f57bf47ccdf9f90efebc523ce916"
       },
       "events:habit_race_saturday:/title": {
         "source_sha256": "eb1ab7cbb4a65de0b94d69029e7e5dec48da7d2786ab0349f624b5210ebb634f",
@@ -235444,7 +235596,7 @@
       }
     }
   },
-  "accepted_sha256": "1f8e95451dc2251d486f43a1da9fe02a49a5fc4e30c6e99e66a024a5c978c49c",
+  "accepted_sha256": "723a52bf15b75330b54e7261b2da872080fa5211ff7f877e68d4d0637d23d525",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {
