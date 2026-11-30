@@ -5,6 +5,7 @@ Subcommands:
   profiles            write tools/full_story_policy_profiles.json (6 policies × seeds)
   run                 run FullStoryPolicyRun.tscn headless for selected profiles,
                       each in its own user-data directory, N in parallel
+  replay-romance      restore one captured slot, choose an offered index and record three scenes
   summary             summarize traces into ending distribution, M24/M48/M60
                       total assets, story gaps and decision-free months
 
@@ -231,7 +232,8 @@ def git(*args: str) -> str:
                           check=True).stdout.strip()
 
 
-def run_one(profile_id: str, out_dir: Path, timeout: int) -> tuple[str, int, str]:
+def run_one(profile_id: str, out_dir: Path, timeout: int,
+            capture_romance: bool = False) -> tuple[str, int, str]:
     godot = os.environ.get("GODOT", "godot")
     out_dir = out_dir.resolve()
     trace = out_dir / f"{profile_id}.jsonl"
@@ -244,8 +246,15 @@ def run_one(profile_id: str, out_dir: Path, timeout: int) -> tuple[str, int, str
         old.unlink(missing_ok=True)
     namespace = "GangnamDream_StoryNameplateQA_" + secrets.token_hex(16)
     env = dict(os.environ, STORY_NAMEPLATE_QA_NAMESPACE=namespace)
-    cmd = [godot, "--headless", "--path", str(ROOT), "--log-file", str(engine_log),
-           "--script", "res://tools/StoryNameplateBootstrap.gd", "--scene", SCENE, "--",
+    scene = SCENE
+    if capture_romance:
+        slot_dir = out_dir / "romance_slots" / profile_id / namespace.removeprefix("GangnamDream_StoryNameplateQA_")
+        slot_dir.mkdir(parents=True)
+        env["GANGNAM_ROMANCE_SAVES"] = str(slot_dir)
+        scene = "res://tools/RomanceChoiceCapture.tscn"
+    timing = ["--fixed-fps", "60"] if capture_romance else []
+    cmd = [godot, "--headless", *timing, "--path", str(ROOT), "--log-file", str(engine_log),
+           "--script", "res://tools/StoryNameplateBootstrap.gd", "--scene", scene, "--",
            f"--profile={profile_id}", f"--profiles={PROFILES}",
            f"--trace-output={trace}", f"--candidate-commit={git('rev-parse', 'HEAD')}",
            f"--candidate-tree={git('rev-parse', 'HEAD^{tree}')}", "--candidate-dirty=false",
@@ -560,13 +569,34 @@ def main() -> int:
     p.add_argument("--explore", type=float, default=0.15)
     r = sub.add_parser("run")
     r.add_argument("--out", type=Path, required=True)
+    r.add_argument("--capture-romance", action="store_true",
+                   help="Save each first reachable heroine choice to an isolated replay directory.")
     r.add_argument("--only", default="", help="comma-separated profile ids or policy names")
     r.add_argument("--jobs", type=int, default=3)
     r.add_argument("--timeout", type=int, default=6000)
     s = sub.add_parser("summary")
     s.add_argument("--out", type=Path, required=True)
     sub.add_parser("check", help="the committed profiles equal a fresh `profiles` build")
+    replay = sub.add_parser("replay-romance", help="replay one choice-phase slot from --capture-romance")
+    replay.add_argument("--profile", required=True)
+    replay.add_argument("--save", type=Path, required=True)
+    replay.add_argument("--pick", type=int, required=True, help="Zero-based ordinal among visible choices")
+    replay.add_argument("--locale", default="ko", choices=["ko", "en", "ja", "zh-CN", "zh-TW"])
+    replay.add_argument("--out", type=Path, required=True, help="New JSON receipt file")
     args = ap.parse_args()
+    if args.cmd == "replay-romance":
+        if not args.save.is_file() or args.pick < 0 or args.out.exists():
+            ap.error("replay needs an existing save, a nonnegative pick and a new receipt path")
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        namespace = "GangnamDream_StoryNameplateQA_" + secrets.token_hex(16)
+        env = dict(os.environ, STORY_NAMEPLATE_QA_NAMESPACE=namespace,
+                   ROMANCE_SOURCE_SAVE=str(args.save.resolve()), ROMANCE_PROFILE=args.profile,
+                   ROMANCE_PICK=str(args.pick), ROMANCE_PAIR_OUT=str(args.out.resolve()),
+                   ROMANCE_LANGUAGE=args.locale)
+        command = [os.environ.get("GODOT", "godot"), "--headless", "--fixed-fps", "60",
+                   "--path", str(ROOT), "--script", "res://tools/StoryNameplateBootstrap.gd",
+                   "--scene", "res://tools/RomanceChoiceReplay.tscn"]
+        return subprocess.run(command, cwd=ROOT, env=env).returncode
     if args.cmd == "check":
         expected = json.dumps(build_profiles(3, 0.15), ensure_ascii=False, indent=2) + "\n"
         if PROFILES.read_text(encoding="utf-8") != expected:
@@ -593,7 +623,7 @@ def main() -> int:
             ap.error("no matching policy profiles")
         failed = False
         with concurrent.futures.ThreadPoolExecutor(max_workers=args.jobs) as pool:
-            for pid, code, tail in pool.map(lambda i: run_one(i, args.out, args.timeout), ids):
+            for pid, code, tail in pool.map(lambda i: run_one(i, args.out, args.timeout, args.capture_romance), ids):
                 print(f"{pid} exit={code} {tail}", flush=True)
                 failed |= code != 0
         return int(failed)
