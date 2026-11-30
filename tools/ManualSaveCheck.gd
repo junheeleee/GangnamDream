@@ -95,6 +95,8 @@ var _father_direct_replays := 0
 var _activity_sessions_only := false
 var _activity_sessions_checked := false
 var _activity_session_cases := 0
+const CASINO_SESSION_FIXTURE := {"id": "jeongseon_casino", "event": "casino_chip_exchange",
+	"node": "jeongseon_casino", "exit": "_close", "callback": "_on_jeongseon_casino_closed"}
 
 func _ready() -> void:
 	call_deferred("_run")
@@ -2938,11 +2940,11 @@ func _check_full_story_production() -> void:
 		# Default/full production still runs every existing unit below as well.
 		if not _activity_sessions_only:
 			await _check_production_hyunsu_result(checkpoint, study_checkpoint)
-			await _check_production_activity(checkpoint)
 			_check_production_event_log_tail(checkpoint)
 			_check_production_calendar_values()
 			await _check_production_causal_handoff(checkpoint)
 			await _check_production_year_and_terminal(checkpoint)
+		await _check_production_activity(checkpoint)
 		await _check_activity_sessions(checkpoint)
 	GameState.start_new_game()
 	for key in events_before:
@@ -3473,6 +3475,15 @@ func _check_production_activity(checkpoint: Dictionary) -> void:
 				and GameState.turn == at_turn + 1 and GameState.action_points == stored_ap,
 			"closed activity did not advance once without AP")
 		await _free_monthly_economy_main(main_game)
+		if mode == "round-loss":
+			var race_receipt := _json_round_trip_dictionary(_activity_session_receipt(at_turn))
+			_expect(race_receipt.get("status") == "closed" and race_receipt.get("activity_id") == "racetrack",
+				"cross-week fixture lacked its settled race")
+			var next_week: Dictionary = GameState.serialize().duplicate(true)
+			var passed := await _check_activity_session_case(next_week, CASINO_SESSION_FIXTURE, false, race_receipt)
+			_expect(passed, "previous race receipt blocked the following casino visit")
+			if passed:
+				print("CROSS_WEEK_ACTIVITY_SAVE_OK race=%d casino=%d" % [at_turn, at_turn + 1])
 	GameState.call("_restore_serialized_snapshot_exact", checkpoint)
 	print("MANUAL_SAVE_FULL_STORY_ACTIVITY_CHECK_OK root=actual-choice1 modes=cancel/tip-cancel/round-win/round-loss checkpoint=pending-cold/closed-cold fault=entry/closed-write-only duplicate=receipt/callback payout=whole-won/AP-preserved prepared-W29-root=1 natural=0")
 
@@ -3483,7 +3494,7 @@ func _check_activity_sessions(checkpoint: Dictionary) -> void:
 	var failures_before: int = _failures.size()
 	for fixture in [
 		{"id": "holdem", "event": "holdem_regular", "node": "holdem_club", "exit": "_leave", "callback": "_on_holdem_closed"},
-		{"id": "jeongseon_casino", "event": "casino_chip_exchange", "node": "jeongseon_casino", "exit": "_close", "callback": "_on_jeongseon_casino_closed"},
+		CASINO_SESSION_FIXTURE,
 		{"id": "trading_floor", "event": "habit_portfolio_check", "node": "trading_floor", "exit": "_on_close", "callback": "_on_trading_floor_closed"},
 	]:
 		for played in [false, true]:
@@ -3496,7 +3507,7 @@ func _check_activity_sessions(checkpoint: Dictionary) -> void:
 
 
 func _check_activity_session_case(checkpoint: Dictionary, fixture: Dictionary,
-		played: bool) -> bool:
+		played: bool, prior_receipt: Dictionary = {}) -> bool:
 	var activity_id: String = fixture["id"]
 	var event_id: String = fixture["event"]
 	var label := "%s/%s" % [activity_id, "settled" if played else "cancelled"]
@@ -3576,6 +3587,11 @@ func _check_activity_session_case(checkpoint: Dictionary, fixture: Dictionary,
 	_expect(valid, "activity pending cold load lost source/choice/receipt: " + label)
 	if not valid:
 		return false
+	if not prior_receipt.is_empty():
+		var saved_prior := _json_round_trip_dictionary(_activity_session_receipt(at_turn - 1))
+		if saved_prior != prior_receipt:
+			_expect(false, "casino pending autosave changed the previous week’s race settlement")
+			return false
 	main_game = await _spawn_monthly_economy_main()
 	var pending: Dictionary = GameState.serialize().duplicate(true)
 	main_game.call("_begin_month")
@@ -3706,7 +3722,7 @@ func _check_activity_session_case(checkpoint: Dictionary, fixture: Dictionary,
 		"activity stale duplicate calendar advance mutated state: " + label)
 	print("MANUAL_SAVE_ACTIVITY_SESSION_CASE " + JSON.stringify({"activity": activity_id,
 		"played": played, "rounds": rounds, "net": net, "turn": at_turn,
-		"prepared_W29": true, "natural": false, "source": event_id,
+		"prepared_W29": at_turn == 29, "natural": false, "source": event_id,
 		"closed_cold": "actual-autosave-new-Main-advance",
 		"failures": _failures.size() - failures_before}))
 	await _free_monthly_economy_main(main_game)
