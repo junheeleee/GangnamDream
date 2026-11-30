@@ -63,6 +63,15 @@ class PolicyRhythmTest(unittest.TestCase):
         next(r for r in self.rows if r["record_type"] == "week_open")["payload"]["state"].pop("market")
         self.assertIsNone(self.measure()["market"])
 
+    def test_terminal_stamp_preserves_legacy_closed_week_metrics(self):
+        legacy = self.measure()
+        self.assertEqual(self.rows[-1]["record_type"], "run_end")
+        self.rows[-1]["week"] = 9
+        current = self.measure()
+        self.assertNotEqual(current.pop("trace_sha256"), legacy.pop("trace_sha256"))
+        self.assertEqual(current, legacy)
+        self.assertEqual(legacy["last_week"], 8)
+
     def test_closed_weeks_and_real_decisions(self):
         result = self.measure()
         self.assertTrue(result["rhythm_trace_complete"])

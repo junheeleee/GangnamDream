@@ -377,8 +377,7 @@ def read_trace(path: Path | None) -> dict:
             if kind == "week_close":
                 if week not in opened or week in closed_weeks:
                     errors.append(f"unexpected week_close W{week}")
-                # An early ending (burnout at W68, say) still stamps run_end
-                # with W240; only closed weeks count as played.
+                # Historical traces stamped early endings W240. Count the actual closes.
                 closed_weeks.add(week)
                 last_week = max(last_week, week)
             payload = row.get("payload", {}) or {}
@@ -447,7 +446,7 @@ def read_trace(path: Path | None) -> dict:
         return assets_by_week[max(keys)] if keys and last_week >= week else None
     played = set(range(1, last_week + 1))
     # A game over may open the next week without closing it. Only closed
-    # weeks contribute to any metric, even when run_end is stamped W240.
+    # weeks contribute, including for historical W240 terminal records.
     source_known = bool(identity and all(identity))
     complete = bool(played) and end_status == "pass" and source_known and not errors and closed_weeks == played
     gaps = streak_lengths(played - weeks_story)

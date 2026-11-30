@@ -1122,6 +1122,8 @@ func _finish_run(success: bool) -> void:
 	if _shutdown_started:
 		return
 	_shutdown_started = true
+	# The finale can advance the calendar to W241 after closing the last playable week.
+	var terminal_week := clampi(int(GameState.turn), 1, 240)
 	if _trace_file != null:
 		if not success and _errors.is_empty():
 			_fail("runtime trace ended without success")
@@ -1140,13 +1142,13 @@ func _finish_run(success: bool) -> void:
 				"flags": GameState.flags.duplicate(true),
 				"ending_id": _ending_id,
 			},
-		}, _scene_script_path(get_tree().current_scene), 240)
+		}, _scene_script_path(get_tree().current_scene), terminal_week)
 		_trace_file.flush()
 		_trace_file.close()
 		_trace_file = null
 	if success and _errors.is_empty():
-		print("FULL_GAME_RUNTIME_TRACE_RUN_OK profile=%s weeks=240 story_occurrences=%d ending=%s product_go=HOLD human_density_gate=OPEN" % [
-			_profile_id, _story_occurrences.size(), _ending_id])
+		print("FULL_GAME_RUNTIME_TRACE_RUN_OK profile=%s weeks=%d story_occurrences=%d ending=%s product_go=HOLD human_density_gate=OPEN terminal_week=%d" % [
+			_profile_id, _week_closed.size(), _story_occurrences.size(), _ending_id, terminal_week])
 		call_deferred("_graceful_shutdown", 0)
 	else:
 		print("FULL_GAME_RUNTIME_TRACE_RUN_FAIL profile=%s errors=%s product_go=HOLD human_density_gate=OPEN" % [
