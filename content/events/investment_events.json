@@ -2399,6 +2399,8 @@
     "cooldown": 15,
     "choices": [
       {
+        "conditions": {"min_mental": 40},
+        "body_blocked_cue": "market",
         "text": "공포를 이용한다. 분할 매수 기회다",
         "effects": {
           "investment_skill": 3,
@@ -2504,6 +2506,8 @@
         "result_text": "노트북을 닫았다.\n새벽 감정으로 내린 결정은 항상 후회했다."
       },
       {
+        "conditions": {"min_mental": 40},
+        "body_blocked_cue": "overnight_order",
         "text": "매수한다 — 하락한 채로 아침을 맞을 수 없다",
         "effects": {
           "investment_skill": 1,

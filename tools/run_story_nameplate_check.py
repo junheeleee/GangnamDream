@@ -259,9 +259,13 @@ def main() -> int:
     parser.add_argument("--godot", default=os.environ.get("GODOT"))
     parser.add_argument("--single-choice", action="store_true",
                         help="Run the single-choice continuation matrix in the same isolated bootstrap")
+    parser.add_argument("--body-choice", action="store_true", help="Run the body-gated story choices in an isolated save directory")
     args = parser.parse_args()
     scene = "SingleChoiceContinuationCheck" if args.single_choice else "StoryNameplateCheck"
     success = re.compile(r"(?m)^SINGLE_CHOICE_CONTINUATION_OK(?:\s|$)") if args.single_choice else SUCCESS
+    if args.body_choice:
+        scene = "BodyChoiceGateCheck"
+        success = re.compile(r"(?m)^BODY_CHOICE_GATE_OK(?:\s|$)")
     godot = args.godot or shutil.which("godot") or shutil.which("godot4")
     if not godot:
         parser.error("Godot is required; set GODOT or --godot")

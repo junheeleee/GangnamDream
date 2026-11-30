@@ -481,7 +481,7 @@
         "expected_event_count": 145,
         "expected_file_count": 42,
         "expected_ids_sha256": "a0c7ae1abfb1e196977616efd7ba6ece712ecb8e8e49c836694976a1a0e097b5",
-        "expected_content_sha256": "2ce05a32332e07a4ce837d22bfc8d6854344660f32ea6ca7292a31bf16ca548c"
+        "expected_content_sha256": "43d983b83a5eed3a456f277508caf6a4eb4d2ee4babf6924224b263850329a2b"
       },
       "facts": [
         {
@@ -554,7 +554,7 @@
         "tokens_ko": ["키스", "입을 맞", "첫날밤", "첫밤", "침대 위", "밤의 나머지", "불을 껐", "서로를 원"],
         "tokens_en": ["kiss", "first night", "on the bed", "rest of the night", "turned off the light", "wanted each other"],
         "reviewed_search_noise_ids": ["callback_cut_sns_echo", "arc_y4_father_final_contact_present", "arc_final_week"],
-        "expected_event_count": 126, "expected_file_count": 26, "expected_ids_sha256": "5069babef32da6cdd92f52e6eb9acfcba54bda9980c098e9f0fdc405900b8bc5", "expected_content_sha256": "f82fa29f73ae3502118e3ac27baf4dca7000332d9d1790afc59881da5a641e0b"
+        "expected_event_count": 126, "expected_file_count": 26, "expected_ids_sha256": "5069babef32da6cdd92f52e6eb9acfcba54bda9980c098e9f0fdc405900b8bc5", "expected_content_sha256": "b67eb3531b75f3c9abd7d466cf2a9ba6345791ec7143f2ac9867f12509a3240e"
       },
       "facts": [
         {
@@ -640,7 +640,7 @@
         "categories": ["anxiety"], "tags": ["anxiety"],
         "tokens_ko": ["공포", "두려", "무서", "겁이", "협박", "위협", "불안", "공황", "악몽", "위독", "돌아가셨", "사망", "임종", "애도"],
         "tokens_en": ["terror", "afraid", "fear", "threat", "anxiety", "panic", "nightmare", "critically ill", "passed away", "death", "grief"],
-        "expected_event_count": 134, "expected_file_count": 49, "expected_ids_sha256": "4e39b6ef8ed852dc057f0f6cdffa9d059a2a3af1f26c54d2d0134c922b6ba19e", "expected_content_sha256": "2a27ce3ac8a2fd768c386a9fbc92b0c6b44c5daaeae205df69f07989ed62845d"
+        "expected_event_count": 134, "expected_file_count": 49, "expected_ids_sha256": "4e39b6ef8ed852dc057f0f6cdffa9d059a2a3af1f26c54d2d0134c922b6ba19e", "expected_content_sha256": "0a0d5abda7befc5b9c09d9741af59eb0dbda5623f6981bd36a41e1f51f6f522d"
       },
       "facts": [
         {
@@ -710,7 +710,7 @@
         "tokens_ko": ["대포통장", "보이스피싱", "사기", "횡령", "절도", "내부자거래", "폰지", "공범", "돈세탁", "검거"],
         "tokens_en": ["money mule", "voice phishing", "fraud", "embezz", "theft", "insider trading", "ponzi", "accomplice", "money laundering", "arrested"],
         "reviewed_search_noise_ids": ["arc_y4_family_partner_collision_jiyeon", "callback_tried_to_go_father_echo"],
-        "expected_event_count": 74, "expected_file_count": 41, "expected_ids_sha256": "7c435ee075a9716d6fda2b9ea26307224b2e7aedccbf003fdcd8743f62b7fd8d", "expected_content_sha256": "4abed680b66f27a1e58763bcf712f21ae7ffa563ea67f4f8ed7168edf69f451e"
+        "expected_event_count": 74, "expected_file_count": 41, "expected_ids_sha256": "7c435ee075a9716d6fda2b9ea26307224b2e7aedccbf003fdcd8743f62b7fd8d", "expected_content_sha256": "ff7aada5bcaa895513be0a4ca3a0c999d0b6f6f3a46a67935f39607c14db51d1"
       },
       "facts": [
         {
@@ -768,7 +768,7 @@
         "tokens_ko": ["소주", "맥주", "와인", "위스키", "막걸리", "술집", "술잔", "술자리", "술을", "취했", "숙취", "담배", "흡연", "마약", "수면제", "진통제", "처방약", "복용"],
         "tokens_en": ["soju", "beer", "wine", "whiskey", "drinking", "drunk", "hangover", "cigarette", "smoking", "narcotic", "sleeping pill", "painkiller", "prescription"],
         "reviewed_search_noise_ids": ["arc_36_body_signal", "arc_year3_close"],
-        "expected_event_count": 82, "expected_file_count": 39, "expected_ids_sha256": "013ad6f381cb8de1d7ef367449a7a5561669899a5fdefe17621928669318765b", "expected_content_sha256": "2270ae7edd924963d0130137b27484c2993bbe9c92c8a5aa8ceab2c93187a2cf"
+        "expected_event_count": 82, "expected_file_count": 39, "expected_ids_sha256": "013ad6f381cb8de1d7ef367449a7a5561669899a5fdefe17621928669318765b", "expected_content_sha256": "fcf6d26569e78c11521ccfd59b294146a674ad2d91a714516aa68723ad892141"
       },
       "facts": [
         {

@@ -4248,6 +4248,11 @@ func _refresh_story_choice_language() -> void:
 		return
 	var choices: Array = _current.get("choices", [])
 	for group in _choice_box.get_children():
+		if group is Label and group.has_meta("blocked_choice_index"):
+			var index := int(group.get_meta("blocked_choice_index"))
+			if index >= 0 and index < choices.size():
+				group.text = _blocked_choice_text(choices[index])
+			continue
 		for child in group.get_children():
 			if not child is Button or not child.has_meta("choice_index"):
 				continue
@@ -9504,6 +9509,11 @@ func _choice_effect_preview(choice: Dictionary) -> String:
 			break
 	return "  ".join(parts)
 
+func _blocked_choice_text(choice: Dictionary) -> String:
+	var cue := str(choice.get("body_blocked_cue", ""))
+	var line := preload("res://systems/BodyBandScenes.gd").blocked_choice_line(cue)
+	return "%s  ·  %s" % [_fmt(str(choice.get("text", ""))), line]
+
 func _show_choices():
 	_reset_advance_hold()
 	_stop_story_choice_countdown()
@@ -9557,6 +9567,20 @@ func _show_choices():
 		var perceived_text: String = _moral_perception_text(ch.get("text_if_moral", {}), base_text)
 		var btn = _make_choice_button(_fmt(perceived_text), i, display_n)
 		group.add_child(btn)
+	if not _read_only_replay:
+		for i in choices.size():
+			var ch: Dictionary = choices[i]
+			if not GameState.body_choice_blocked(ch):
+				continue
+			var reason := Label.new()
+			reason.name = "BodyBlockedChoice"
+			reason.set_meta("blocked_choice_index", i)
+			reason.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			reason.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			_register_story_font(reason, "font_size", 16)
+			reason.add_theme_color_override("font_color", Color("#c9bdad"))
+			reason.text = _blocked_choice_text(ch)
+			_choice_box.add_child(reason)
 	var tw := create_tween()
 	tw.tween_property(_choice_box, "modulate:a", 1.0, 0.12)
 	for i in range(_choice_box.get_child_count()):

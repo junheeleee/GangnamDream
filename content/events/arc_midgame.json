@@ -3388,6 +3388,8 @@
         "follow_up_event": "arc_final_year_start"
       },
       {
+        "conditions": {"min_mental": 40},
+        "body_blocked_cue": "notebook_sum",
         "text": "예상 수익률을 낮추고 실제 지출로 계획을 다시 짠다",
         "effects": {
           "intelligence": 2,
@@ -3443,6 +3445,8 @@
     "description": "요즘 집중은 잘됐다. 너무 잘돼서 문제였다. 커피가 식는 것도, 배가 고픈 것도 잊은 채 화면 한가운데만 오래 봤다. 누가 보낸 메시지를 읽고도 답하지 않았고, 같은 문장을 세 번 고친 뒤 무엇이 달라졌는지 기억하지 못했다.\n\n끝이 가까워져서 모든 것이 선명해진 것 같다가도, 선명한 것이 목표 하나뿐이라는 사실이 마음에 걸렸다. 두려움은 줄었고 몸의 신호도 멀어졌다. 확신과 무감각은 안쪽에서 비슷한 온도를 가졌다.\n\n{name}은 식은 컵을 들었다. 지금 남은 것이 마지막 불씨인지, 이미 다 타고 남은 열인지 아직 알 수 없었다.",
     "choices": [
       {
+        "conditions": {"min_health": 40},
+        "body_blocked_cue": "sleep",
         "text": "잠을 줄였다. 이 기간만 버티면 된다",
         "effects": {
           "investment_skill": 2,

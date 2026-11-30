@@ -3702,6 +3702,23 @@
       ]
     },
     {
+      "tool": "tools/run_story_nameplate_check.py --body-choice",
+      "godot": true,
+      "why": "본편 몸·정신 선택 5개 장의 임계값·5언어 안내·원래 선택 번호·저장과 입력",
+      "paths": [
+        "scenes/StoryMode.gd",
+        "autoloads/GameState.gd",
+        "autoloads/EventManager.gd",
+        "systems/BodyBandScenes.gd",
+        "content/events/**",
+        "locale/ui_*.json",
+        "tools/BodyChoiceGateCheck.*",
+        "tools/ManualSaveCheck.gd",
+        "tools/StoryNameplateBootstrap.gd",
+        "tools/run_story_nameplate_check.py"
+      ]
+    },
+    {
       "tool": "tools/run_story_nameplate_check.py --single-choice",
       "godot": true,
       "why": "단일 선택의 확인 입력·구 저장 복원·효과와 후속 사건 전수 대조",

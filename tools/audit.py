@@ -682,7 +682,7 @@ DIRECTION_VALUES = {
 LIVING_SCENE_KEYS = {"effect", "intensity", "blur_px", "memory"}
 LIVING_SCENE_EFFECTS = {"none", "rain", "snow", "memory", "city_light", "fireworks"}
 # apply_choice()가 실제로 처리하는 선택지 키 + 주석용 키
-CHOICE_KEYS = {"text", "text_if_moral", "effects", "flags", "follow_up_event",
+CHOICE_KEYS = {"text", "text_if_moral", "conditions", "body_blocked_cue", "effects", "flags", "follow_up_event",
                "follow_up_requires_flags", "result_text",
                "result_cg", "result_cg_reveal_paragraph", "result_background", "result_ambience",
                "result_portrait",
@@ -1014,6 +1014,17 @@ def check_event_keys():
                 for k in ch.keys():
                     if k not in CHOICE_KEYS:
                         warn('%s  [%s] 선택지%d 모르는 키 "%s"' % (rel(p), eid, ci, k))
+                if "conditions" in ch or "body_blocked_cue" in ch:
+                    conditions = ch.get("conditions")
+                    if (not isinstance(conditions, dict) or len(conditions) != 1
+                            or not set(conditions) <= {"min_health", "min_mental"}
+                            or not all(type(value) is int and 1 <= value <= 100
+                                       for value in conditions.values())
+                            or not isinstance(ch.get("body_blocked_cue"), str)
+                            or not ch["body_blocked_cue"].strip()
+                            or not any(isinstance(other, dict) and not other.get("conditions")
+                                       for other in event_choices)):
+                        err(f"{rel(p)} [{eid}] choice {ci} has an invalid body gate or no alternative")
                 if "choice_kind" in ch:
                     choice_kind = ch.get("choice_kind")
                     if choice_kind not in CHOICE_KINDS:

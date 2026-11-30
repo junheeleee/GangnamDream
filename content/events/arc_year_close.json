@@ -52,6 +52,8 @@
     },
     "choices": [
       {
+        "conditions": {"min_health": 40},
+        "body_blocked_cue": "notebook",
         "text": "수첩을 끝까지 쓴다 — 잠을 미뤄도 지킨 것과 미룬 것을 함께 적는다",
         "effects": {
           "mental": 2
@@ -636,6 +638,8 @@
     },
     "choices": [
       {
+        "conditions": {"min_health": 40},
+        "body_blocked_cue": "notebook",
         "text": "수첩을 끝까지 쓴다 — 잠을 미뤄도 지킨 것과 미룬 것을 함께 적는다",
         "effects": {
           "mental": 2

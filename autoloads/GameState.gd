@@ -1949,6 +1949,14 @@ func _chapter4_bill_payment_available(event: Dictionary, choice: Dictionary) -> 
 	return is_finite(cash) and floor(cash) == cash and cash >= 487300.0
 
 
+## Story body gates reuse the same inclusive thresholds as event routing.
+func body_choice_blocked(choice: Dictionary) -> bool:
+	if not choice.has("conditions") or not _full_story_run():
+		return false
+	var conditions: Variant = choice.get("conditions")
+	return not conditions is Dictionary or not EventManager._check_conditions(conditions)
+
+
 ## Single pure availability contract for authored choice exposure and commit.
 ## The fallback marker belongs to a separate, state-free choice and appears
 ## only when every opportunity sibling is unfunded. This preserves original
@@ -1957,6 +1965,8 @@ func choice_available(event: Variant, choice: Variant) -> bool:
 	if not event is Dictionary or not choice is Dictionary:
 		return false
 	var authored: Dictionary = choice
+	if body_choice_blocked(authored):
+		return false
 	if not _chapter4_bill_payment_available(event, authored):
 		return false
 	if not _story_choice_fact_available(event, authored):
