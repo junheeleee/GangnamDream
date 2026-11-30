@@ -234,7 +234,7 @@ static func take_scene(flags: Dictionary, turn: int, last_story_turn: int,
 		if not bool(eligible.call(event_id)):
 			continue
 		if not previous_cast.is_empty():
-			var cast := _scene_cast(EventManager.live_event_variant_id(event_id), row.get("person", ""))
+			var cast: Dictionary = _scene_cast(EventManager.live_event_variant_id(event_id), row.get("person", ""))
 			if cast.keys().any(func(actor: String) -> bool: return previous_cast.has(actor)):
 				continue
 		if needs_decision and not _recall_offers_decision(event_id):

@@ -19,17 +19,27 @@ import gzip
 import hashlib
 import json
 import os
-import shutil
+import re
+import secrets
 import statistics
 import subprocess
 import sys
 from collections import Counter, defaultdict
+from contextlib import nullcontext
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 PROFILES = ROOT / "tools" / "full_story_policy_profiles.json"
 SCENE = "res://tools/FullStoryPolicyRun.tscn"
 BASE_SEED = 2026112400
+
+# The eight warning scenes in the 836 B3 comparison. Count what the player
+# saw even when a monthly crisis or another story branch opened the same scene.
+BODY_WARNING_EVENTS = {
+    "health_sleep_debt", "health_checkup_reminder", "health_insomnia",
+    "work_burnout_monday", "drama_burnout_warning", "health_checkup_00",
+    "health_burnout_signal", "health_mental_burnout_signal",
+}
 
 ACTION_FUNCS = {
     "contact": "_ap_contact_person",
@@ -196,36 +206,96 @@ def git(*args: str) -> str:
 
 def run_one(profile_id: str, out_dir: Path, timeout: int) -> tuple[str, int, str]:
     godot = os.environ.get("GODOT", "godot")
-    home = out_dir / "home" / profile_id
-    shutil.rmtree(home, ignore_errors=True)  # a fresh title needs fresh user data
-    home.mkdir(parents=True, exist_ok=True)
+    out_dir = out_dir.resolve()
     trace = out_dir / f"{profile_id}.jsonl"
-    if trace.exists():
-        trace.unlink()
-    env = dict(os.environ, HOME=str(home), XDG_DATA_HOME=str(home / "data"),
-               XDG_CONFIG_HOME=str(home / "config"), XDG_CACHE_HOME=str(home / "cache"))
-    cmd = [godot, "--headless", "--path", str(ROOT), SCENE, "--",
+    summary_path = out_dir / f"{profile_id}.summary.json"
+    engine_log = out_dir / f"{profile_id}.engine.log"
+    console_log = out_dir / f"{profile_id}.log"
+    # This profile is being replaced. A failed boot must not leave a previous
+    # successful trace/summary visible to either report.
+    for old in (trace, trace.with_suffix(".jsonl.gz"), summary_path, engine_log):
+        old.unlink(missing_ok=True)
+    namespace = "GangnamDream_StoryNameplateQA_" + secrets.token_hex(16)
+    env = dict(os.environ, STORY_NAMEPLATE_QA_NAMESPACE=namespace)
+    cmd = [godot, "--headless", "--path", str(ROOT), "--log-file", str(engine_log),
+           "--script", "res://tools/StoryNameplateBootstrap.gd", "--scene", SCENE, "--",
            f"--profile={profile_id}", f"--profiles={PROFILES}",
            f"--trace-output={trace}", f"--candidate-commit={git('rev-parse', 'HEAD')}",
            f"--candidate-tree={git('rev-parse', 'HEAD^{tree}')}", "--candidate-dirty=false",
            f"--profile-hash={profile_hash(profile_id)}"]
-    try:
-        proc = subprocess.run(cmd, cwd=ROOT, env=env, capture_output=True, text=True, timeout=timeout)
-        tail = "\n".join((proc.stdout + proc.stderr).strip().splitlines()[-2:])
-    except subprocess.TimeoutExpired:
-        tail, proc = "timeout", None
-    if trace.exists():
-        # Traces grow with the event log; keep a compact summary and a gzip copy.
-        result = {"id": profile_id, **read_trace(trace)}
-        (out_dir / f"{profile_id}.summary.json").write_text(
-            json.dumps(result, ensure_ascii=False), encoding="utf-8")
-        subprocess.run(["gzip", "-f", str(trace)], check=False)
-    return profile_id, (proc.returncode if proc else -9), tail
+    code = 1
+    problem = None
+    with console_log.open("w", encoding="utf-8") as output:
+        try:
+            proc = subprocess.run(cmd, cwd=ROOT, env=env, stdout=output,
+                                  stderr=subprocess.STDOUT, timeout=timeout)
+            code = proc.returncode
+        except subprocess.TimeoutExpired:
+            problem = f"policy run timed out after {timeout}s"
+            output.write(problem + "\n")
+        except OSError as exc:
+            problem = str(exc)
+            output.write(problem + "\n")
+    result = read_trace(trace if trace.is_file() else None)
+    problem = problem or engine_failure(out_dir, profile_id, namespace)
+    if not result["rhythm_trace_complete"] or result["profile_id"] != profile_id:
+        problem = problem or "incomplete or mismatched policy trace"
+    result["engine_verified"] = code == 0 and problem is None
+    if not result["engine_verified"]:
+        result["errors"].append(problem or f"engine exit {code}")
+    summary_path.write_text(json.dumps({"id": profile_id, **result}, ensure_ascii=False),
+                            encoding="utf-8")
+    if trace.is_file():
+        subprocess.run(["gzip", "-f", str(trace)], check=True)
+    return profile_id, code or int(problem is not None), problem or f"engine exit {code}"
 
 
-def read_trace(path: Path) -> dict:
+def engine_failure(out_dir: Path, profile_id: str, namespace: str) -> str | None:
+    for suffix in (".log", ".engine.log"):
+        path = out_dir / (profile_id + suffix)
+        if not path.is_file():
+            return f"missing {path.name}"
+        lines = path.read_text(encoding="utf-8", errors="replace").splitlines()
+        for line in lines:
+            if re.search(r"SCRIPT ERROR|Parse Error|Compile Error|\bERROR:|ObjectDB instances leaked"
+                         r"|resources still in use", line, re.IGNORECASE):
+                return line.strip()
+        marker = f"FULL_GAME_RUNTIME_TRACE_RUN_OK profile={profile_id} "
+        storage = "STORY_NAMEPLATE_PRE_AUTOLOAD_USER_DIR="
+        dirs = [line[len(storage):] for line in lines if line.startswith(storage)]
+        if len(dirs) != 1 or Path(dirs[0]).name != namespace or not Path(dirs[0]).is_absolute():
+            return f"missing or mismatched isolated storage in {path.name}"
+        if sum(line.startswith(marker) for line in lines) != 1:
+            return f"missing or duplicate completion marker in {path.name}"
+    return None
+
+
+def streak_lengths(weeks: set[int]) -> list[int]:
+    lengths = []
+    previous = -1
+    for week in sorted(weeks):
+        if lengths and week == previous + 1:
+            lengths[-1] += 1
+        else:
+            lengths.append(1)
+        previous = week
+    return lengths
+
+
+def read_trace(path: Path | None) -> dict:
     weeks_story: set[int] = set()
-    weeks_choice: set[int] = set()
+    closed_weeks: set[int] = set()
+    multi_offers: set[tuple[int, str]] = set()
+    unmarked: set[tuple[int, str]] = set()
+    decisions: set[int] = set()
+    receipt_weeks: set[int] = set()
+    saw_offer_marker = False
+    danger: dict[int, bool] = {}
+    warnings: set[int] = set()
+    identity = None
+    opened: set[int] = set()
+    end_status = None
+    previous_sequence = 0
     assets_by_week: dict[int, float] = {}
     money_by_week: dict[int, float] = {}
     ending = ""
@@ -235,28 +305,66 @@ def read_trace(path: Path) -> dict:
     final: dict = {}
     last_body: dict = {}
     low = {"health": None, "mental": None, "money": None}
-    opener = gzip.open if path.suffix == ".gz" else open
-    with opener(path, "rt", encoding="utf-8") as fh:
+    digest = hashlib.sha256()
+    opener = gzip.open if path and path.suffix == ".gz" else open
+    with opener(path, "rb") if path else nullcontext(()) as fh:
         for line in fh:
+            digest.update(line)
             try:
                 row = json.loads(line)
-            except json.JSONDecodeError:
+            except (UnicodeDecodeError, json.JSONDecodeError):
+                errors.append("malformed trace record")
                 continue
             week = int(row.get("week", 0) or 0)
             kind = row.get("record_type")
+            source = (row.get("candidate_commit"), row.get("candidate_tree"), row.get("profile_id"))
+            if kind == "run_start" and previous_sequence == 0:
+                identity = source
+            elif kind == "run_start":
+                errors.append("duplicate trace start")
+            if (source != identity or row.get("sequence") != previous_sequence + 1
+                    or row.get("candidate_dirty") is not False or end_status is not None):
+                if "inconsistent trace identity or sequence" not in errors:
+                    errors.append("inconsistent trace identity or sequence")
+            previous_sequence += 1
+            if kind == "week_open":
+                if week in opened or week != len(opened) + 1 or len(opened) != len(closed_weeks):
+                    errors.append(f"unexpected week_open W{week}")
+                opened.add(week)
             if kind == "week_close":
+                if week not in opened or week in closed_weeks:
+                    errors.append(f"unexpected week_close W{week}")
                 # An early ending (burnout at W68, say) still stamps run_end
                 # with W240; only closed weeks count as played.
+                closed_weeks.add(week)
                 last_week = max(last_week, week)
             payload = row.get("payload", {}) or {}
             if kind == "story_enter":
+                event_id = str(payload.get("event_id", ""))
                 weeks_story.add(week)
-                events[str(payload.get("event_id", ""))] += 1
+                events[event_id] += 1
+                if event_id in BODY_WARNING_EVENTS:
+                    warnings.add(week)
             elif kind == "choice_offer":
                 if len(payload.get("choices") or []) >= 2:
-                    weeks_choice.add(week)
+                    multi_offers.add((week, payload.get("event_id", "")))
             elif kind in ("week_open", "week_close"):
                 state = payload.get("state") or payload.get("state_after") or payload.get("state_before") or {}
+                if kind == "week_open" and all(isinstance(state.get(k), (int, float))
+                                               for k in ("health", "mental")):
+                    danger[week] = min(state["health"], state["mental"]) < 40
+                if kind == "week_close" and isinstance(state.get("event_log"), list):
+                    receipt_weeks.add(week)
+                    for receipt in state["event_log"]:
+                        if receipt.get("turn") != week:
+                            continue
+                        offered = receipt.get("offered_decision")
+                        if isinstance(offered, bool):
+                            saw_offer_marker = True
+                            if offered:
+                                decisions.add(week)
+                        else:
+                            unmarked.add((week, receipt.get("event_id", "")))
                 if isinstance(state, dict) and "total_assets" in state:
                     assets_by_week[week] = float(state["total_assets"])
                     money_by_week[week] = float(state.get("money", 0))
@@ -269,6 +377,7 @@ def read_trace(path: Path) -> dict:
             elif kind == "ending_open":
                 ending = str(payload.get("ending_id", "")) or ending
             elif kind == "run_end":
+                end_status = payload.get("status", "unknown")
                 fs = payload.get("final_state") or {}
                 if isinstance(fs, dict):
                     final = {k: fs.get(k) for k in ("total_assets", "player_route", "tendency",
@@ -279,23 +388,31 @@ def read_trace(path: Path) -> dict:
     def at(week: int) -> float | None:
         keys = [w for w in assets_by_week if w <= week]
         return assets_by_week[max(keys)] if keys and last_week >= week else None
-    gaps, run = [], 0
-    for w in range(1, last_week + 1):
-        if w in weeks_story:
-            if run >= 4:
-                gaps.append(run)
-            run = 0
-        else:
-            run += 1
-    if run >= 4:
-        gaps.append(run)
-    months_no_decision = sum(
-        1 for m in range(1, last_week // 4 + 1)
-        if not any(w in weeks_choice for w in range(4 * m - 3, 4 * m + 1)))
+    played = set(range(1, last_week + 1))
+    # A game over may open the next week without closing it. Only closed
+    # weeks contribute to any metric, even when run_end is stamped W240.
+    source_known = bool(identity and all(identity))
+    complete = bool(played) and end_status == "pass" and source_known and not errors and closed_weeks == played
+    gaps = streak_lengths(played - weeks_story)
+    months = set(range(1, last_week // 4 + 1))  # exclude the unfinished terminal month
+    decided_months = {(w + 3) // 4 for w in decisions}
+    ambiguous_months = {(w + 3) // 4 for w, _ in multi_offers & unmarked}
+    missing = None
+    if (months and saw_offer_marker and receipt_weeks == played
+            and not ((months - decided_months) & ambiguous_months)):
+        missing = sorted(months - decided_months)
+    danger_gap = None
+    if played and played.issubset(danger):
+        silent = {w for w in played if danger[w] and w not in warnings}
+        danger_gap = max(streak_lengths(silent), default=0)
     return {"ending": ending or ("(none)" if last_week >= 240 else f"(stopped W{last_week})"),
             "last_week": last_week, "m24": at(96), "m48": at(192), "m60": at(240),
-            "gaps_ge4": gaps, "longest_gap": max(gaps) if gaps else 0,
-            "months_no_decision": months_no_decision, "story_events": sum(events.values()),
+            "trace_sha256": digest.hexdigest() if path else None,
+            "candidate_commit": identity[0] if source_known else None,
+            "profile_id": identity[2] if source_known else None, "rhythm_trace_complete": complete,
+            "gaps_ge4": [gap for gap in gaps if gap >= 4], "longest_gap": max(gaps, default=0),
+            "decision_free_months": missing, "months_no_decision": len(missing) if missing is not None else None,
+            "longest_body_warning_gap": danger_gap, "story_events": sum(events.values()),
             "health_min": low["health"], "mental_min": low["mental"], "cash_min": low["money"],
             "final": {**final, **last_body}, "errors": errors[:2]}
 
@@ -318,35 +435,55 @@ def summary(out_dir: Path) -> str:
         if run_id in seen:
             continue
         seen.add(run_id)
-        by_policy[run_id.rsplit("_s", 1)[0]].append({"id": run_id, **read_trace(path)})
+        result = read_trace(path)
+        saved = out_dir / f"{run_id}.summary.json"
+        if saved.is_file():
+            prior = json.loads(saved.read_text(encoding="utf-8"))
+            if (prior.get("trace_sha256") == result["trace_sha256"]
+                    and prior.get("candidate_commit") == result["candidate_commit"]
+                    and prior.get("profile_id") == result["profile_id"]):
+                result["engine_verified"] = prior.get("engine_verified")
+                if result["engine_verified"] is False:
+                    result["errors"].extend(e for e in prior.get("errors", []) if e not in result["errors"])
+        by_policy[run_id.rsplit("_s", 1)[0]].append({"id": run_id, **result})
     for path in sorted(out_dir.glob("*.summary.json")):
         row = json.loads(path.read_text(encoding="utf-8"))
         if row["id"] not in seen:
             by_policy[row["id"].rsplit("_s", 1)[0]].append(row)
-    lines = ["| 정책 | 런 | 엔딩 분포 | M24 중앙 | M48 중앙 | M60 중앙 | 4주+ 공백(평균 개수/최장) | 결정 없는 달(평균) | 체력/정신 최저(중앙) | 현금 최저(중앙) |",
+    lines = ["| 정책 | 런 | 엔딩 분포 | M24 중앙 | M48 중앙 | M60 중앙 | 4주+ 공백 평균 개수/전체 최장 주 | 결정 없는 달(평균) | 체력/정신 최저(중앙) | 현금 최저(중앙) |",
              "|---|---:|---|---:|---:|---:|---:|---:|---:|---:|"]
-    detail = ["", "| 런 | 마지막 주 | 엔딩 | M24 | M48 | M60 | 최장 공백 | 결정 없는 달 | 체력/정신 최저 | 현금 최저 | 오류 |",
-              "|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---|"]
+    detail = ["", "| 런 | 측정 커밋 | 마지막 주 | 엔딩 | M24 | M48 | M60 | 최장 공백 | 결정 없는 달 | 몸 경고 공백(주) | 체력/정신 최저 | 현금 최저 | 엔진 종료 | 오류 |",
+              "|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|"]
     for name, rows in sorted(by_policy.items()):
         endings = Counter(r["ending"] for r in rows)
         def med(key: str) -> str:
             vals = [r[key] for r in rows if r[key] is not None]
             return fmt_won(statistics.median(vals)) if vals else "—"
-        gap_n = statistics.mean(len(r["gaps_ge4"]) for r in rows)
-        gap_max = max(r["longest_gap"] for r in rows)
-        nodec = statistics.mean(r["months_no_decision"] for r in rows)
+        measured = all(r.get("rhythm_trace_complete") for r in rows)
+        gap_n = f"{statistics.mean(len(r['gaps_ge4']) for r in rows):.1f}" if measured else "—"
+        gap_max = max(r["longest_gap"] for r in rows) if measured else "—"
+        nodec = "—"
+        if measured and all(r.get("decision_free_months") is not None for r in rows):
+            nodec = f"{statistics.mean(r['months_no_decision'] for r in rows):.1f}"
         dist = ", ".join(f"{k} {v}" for k, v in endings.most_common())
         def med_num(key: str) -> str:
             vals = [r[key] for r in rows if r.get(key) is not None]
             return f"{statistics.median(vals):.0f}" if vals else "—"
         lines.append(f"| {name} | {len(rows)} | {dist} | {med('m24')} | {med('m48')} | {med('m60')} | "
-                     f"{gap_n:.1f}/{gap_max} | {nodec:.1f} | {med_num('health_min')}/{med_num('mental_min')} | "
+                     f"{gap_n}/{gap_max} | {nodec} | {med_num('health_min')}/{med_num('mental_min')} | "
                      f"{med('cash_min') if any(r.get('cash_min') is not None for r in rows) else '—'} |")
         for r in rows:
-            detail.append(f"| {r['id']} | {r['last_week']} | {r['ending']} | {fmt_won(r['m24'])} | "
-                          f"{fmt_won(r['m48'])} | {fmt_won(r['m60'])} | {r['longest_gap']} | "
-                          f"{r['months_no_decision']} | {r.get('health_min')}/{r.get('mental_min')} | "
-                          f"{fmt_won(r.get('cash_min'))} | {'; '.join(r['errors'])} |")
+            complete = r.get("rhythm_trace_complete")
+            gap = r["longest_gap"] if complete else "—"
+            missing = r.get("decision_free_months") if complete else None
+            nodec_count = len(missing) if missing is not None else "—"
+            warning = r.get("longest_body_warning_gap") if complete else None
+            commit = (r.get("candidate_commit") or "")[:8] or "—"
+            engine = {True: "통과", False: "오류"}.get(r.get("engine_verified"), "미확인")
+            detail.append(f"| {r['id']} | {commit} | {r['last_week']} | {r['ending']} | {fmt_won(r['m24'])} | "
+                          f"{fmt_won(r['m48'])} | {fmt_won(r['m60'])} | {gap} | "
+                          f"{nodec_count} | {warning if warning is not None else '—'} | {r.get('health_min')}/{r.get('mental_min')} | "
+                          f"{fmt_won(r.get('cash_min'))} | {engine} | {'; '.join(r['errors'])} |")
     total = Counter(r["ending"] for rows in by_policy.values() for r in rows)
     n = sum(total.values()) or 1
     top = total.most_common(1)[0] if total else ("—", 0)
@@ -392,10 +529,14 @@ def main() -> int:
             wanted = [w.strip() for w in args.only.split(",") if w.strip()]
             ids = [i for i in ids if i in wanted or i.rsplit("_s", 1)[0] in wanted]
         args.out.mkdir(parents=True, exist_ok=True)
+        if not ids:
+            ap.error("no matching policy profiles")
+        failed = False
         with concurrent.futures.ThreadPoolExecutor(max_workers=args.jobs) as pool:
             for pid, code, tail in pool.map(lambda i: run_one(i, args.out, args.timeout), ids):
                 print(f"{pid} exit={code} {tail}", flush=True)
-        return 0
+                failed |= code != 0
+        return int(failed)
     print(summary(args.out))
     return 0
 
