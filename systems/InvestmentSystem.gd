@@ -338,8 +338,8 @@ func _gangnam_boom_month() -> void:
 			boom["ended_now"] = true
 			boom["cool"] = GANGNAM_BOOM_COOL_MONTHS
 			GameState.add_log(LocaleManager.ui(
-				"정부가 강남 대출 규제를 발표했다 · 호가가 멈췄다",
-				"The government announces Gangnam lending rules · asking prices freeze"), "market")
+				"정부, 강남 주택대출 규제 발표…오르던 호가 제자리",
+				"Gangnam asking prices stall after government announces mortgage curbs"), "market")
 	elif int(boom.get("cool", 0)) > 0:
 		boom["cool"] = int(boom["cool"]) - 1
 	elif randf() < GANGNAM_BOOM_START_CHANCE:
@@ -348,8 +348,8 @@ func _gangnam_boom_month() -> void:
 		boom["months"] = 0
 		boom["count"] = int(boom.get("count", 0)) + 1
 		GameState.add_log(LocaleManager.ui(
-			"강남 아파트 호가가 한 달 새 또 올랐다 — 매물이 사라졌다",
-			"Gangnam asking prices rose again this month — listings are vanishing"), "market")
+			"강남 아파트 호가 다시 올라…집주인들 매물 거둬",
+			"Gangnam apartment asking prices rise again as owners pull listings"), "market")
 	GameState.market_context["gangnam_boom"] = boom
 
 
@@ -366,8 +366,8 @@ func _crypto_bubble_month() -> void:
 			mania["started_now"] = true
 			mania["count"] = int(mania.get("count", 0)) + 1
 			GameState.add_log(LocaleManager.ui(
-				"코인 열풍 — 밈코인이 모든 뉴스 첫 화면에 올랐다",
-				"Crypto mania — the meme coin is on every front page"), "market")
+				"밈코인 열풍, 경제면 넘어 종합 뉴스 첫머리로",
+				"Meme coin frenzy spills off the business pages and into the lead story"), "market")
 	if bool(mania.get("active", false)):
 		var fear_greed: int = mini(100, int(GameState.market_context.get("fear_greed", 50)) + CRYPTO_BUBBLE_GREED_PUSH)
 		GameState.market_context["fear_greed"] = fear_greed
@@ -379,8 +379,8 @@ func _crypto_bubble_month() -> void:
 			mania["burst_now"] = true
 			GameState.market_context["fear_greed"] = maxi(0, fear_greed - CRYPTO_BUBBLE_PANIC)
 			GameState.add_log(LocaleManager.ui(
-				"거래소가 밈코인 상장폐지를 공지했다 · 코인 시장 급락",
-				"An exchange delists the meme coin · crypto crashes"), "market")
+				"거래소, 밈코인 상장폐지 발표…코인 시장 급락",
+				"Crypto market tumbles as exchange announces meme coin delisting"), "market")
 	GameState.market_context["crypto_bubble"] = mania
 
 

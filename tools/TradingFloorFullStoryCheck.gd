@@ -81,6 +81,16 @@ func _check_overheard_and_headlines() -> void:
 	var fresh: Array = BOARD.latest_headlines(1)
 	_expect(fresh.size() == 1 and not str(fresh[0]).contains("STALE"),
 		"a logged headline keeps the language it was drawn in")
+	# A disk load parses numeric dates as floats. It must not pick a new topic
+	# or split the month's list when a fresh integer-dated item is appended.
+	var row := {"id": "news_month_probe", "year": 2026, "month": 6,
+		"headline": "{topic}", "topics": ["a", "b", "c", "d", "e", "f", "g"]}
+	GameState.news_log = [row]
+	var original: Array = BOARD.latest_headlines(1)
+	GameState.news_log = JSON.parse_string(JSON.stringify(GameState.news_log))
+	GameState.news_log.append(row)
+	_expect(BOARD.latest_headlines(2) == original + original,
+		"slot reload changed the topic or split headlines from the same month")
 	GameState.market_context = saved_market
 	GameState.news_log = saved_news
 

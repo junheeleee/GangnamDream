@@ -209,9 +209,9 @@ func _build_ui() -> void:
 	var list_head := Label.new()
 	list_head.text = _tr("──  종목  ──  (눌러서 선택)", "──  Assets  ──  (click to select)")
 	_font_for(list_head)
-	list_head.add_theme_font_size_override("font_size", 12)
+	list_head.add_theme_font_size_override("font_size", 14)
 	list_head.add_theme_color_override("font_color", Color("#9aa4b8"))
-	list_head.clip_text = true
+	list_head.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	orders.add_child(list_head)
 	_list_head = list_head
 
@@ -635,16 +635,16 @@ func _refresh_headlines() -> void:
 	if _list_head == null:
 		return
 	var head := _tr("──  종목  ──", "──  Assets  ──")
-	var lines: PackedStringArray = []
 	var talk := overheard_line()
-	for item in latest_headlines(1 if not talk.is_empty() else 2):
-		lines.append(str(item))
-	if not talk.is_empty():
-		lines.append(_tr("들은 말: ", "Overheard: ") + talk)
-	if lines.is_empty():
+	var headlines := latest_headlines(1 if not talk.is_empty() else 2)
+	if headlines.is_empty() and talk.is_empty():
 		_list_head.text = head + _tr("  (눌러서 선택)", "  (click to select)")
-	else:
-		_list_head.text = head + _tr("    뉴스: ", "    News: ") + "  /  ".join(lines)
+		return
+	if not headlines.is_empty():
+		head += _tr("    뉴스: ", "    News: ") + "  /  ".join(headlines)
+	if not talk.is_empty():
+		head += "\n" + _tr("들은 말: ", "Overheard: ") + talk
+	_list_head.text = head
 
 
 ## ORDER-835 E5: what people around Minjun say while a crypto mania runs. It
@@ -653,19 +653,27 @@ func _refresh_headlines() -> void:
 static func overheard_line() -> String:
 	var mania: Dictionary = GameState.market_context.get("crypto_bubble", {})
 	if bool(mania.get("burst_now", false)):
-		return LocaleManager.ui("코인 얘기로 시끄럽던 단톡방이 하루 종일 조용하다.",
-			"The group chat that would not stop talking about coins has gone quiet all day.")
+		return LocaleManager.ui("밤에 단톡방을 열었다. 어제 올라온 코인 얘기가 아직 맨 아래다.",
+			"I open the group chat that night. Yesterday’s message about the coin is still the last one.")
 	if not bool(mania.get("active", false)):
 		return ""
 	var greed := int(GameState.market_context.get("fear_greed", 50))
 	if greed >= 85:
-		return LocaleManager.ui("택시 기사가 백미러로 묻는다. 손님은 코인 안 하세요? 다들 번다던데.",
-			"The taxi driver asks through the mirror: you're not in coins? Everyone's making money.")
+		return LocaleManager.ui("택시 기사와 백미러로 눈이 마주친다. “손님도 그 코인 하시죠?”",
+			"The cabby catches my eye in the mirror. “You’re in on that coin too, right?”")
 	if greed >= 70:
-		return LocaleManager.ui("편의점 아르바이트생이 계산대 너머로 밈코인 시세를 보고 있다.",
-			"Behind the convenience-store counter, the part-timer is watching the meme coin's price.")
-	return LocaleManager.ui("회사 단톡방에 누가 코인 수익 화면을 올렸다. 아무도 묻지 않았는데.",
-		"Someone posted a screenshot of their crypto gains in the work chat. Nobody asked.")
+		return LocaleManager.ui("편의점 알바생이 바코드를 찍고는 다시 밈코인 시세를 본다.",
+			"The convenience store clerk scans a barcode, then looks back at the meme coin price.")
+	return LocaleManager.ui("점심 메뉴를 고르던 회사 단톡방에 코인 수익 캡처가 올라왔다.",
+		"The work chat was picking a lunch spot when someone posted a screenshot of their crypto gains.")
+
+
+# JSON slot loads can turn 2026 and 6 into 2026.0 and 6.0. The month also
+# seeds the headline topic, so it must have the same spelling after a load.
+static func _headline_month_key(row: Dictionary) -> String:
+	var year: Variant = row.get("year", "")
+	var month: Variant = row.get("month", "")
+	return "%s-%s" % [int(year) if year is float else year, int(month) if month is float else month]
 
 
 ## The newest month's headlines in the news log, topic filled without RNG.
@@ -676,14 +684,14 @@ static func latest_headlines(limit: int) -> Array:
 	var last: Variant = news[news.size() - 1]
 	if not last is Dictionary:
 		return []
-	var month_key: String = "%s-%s" % [str((last as Dictionary).get("year", "")), str((last as Dictionary).get("month", ""))]
+	var month_key := _headline_month_key(last)
 	var out: Array = []
 	for i in range(news.size() - 1, -1, -1):
 		var item: Variant = news[i]
 		if not item is Dictionary:
 			continue
 		var row: Dictionary = item
-		if "%s-%s" % [str(row.get("year", "")), str(row.get("month", ""))] != month_key:
+		if _headline_month_key(row) != month_key:
 			break
 		# The log keeps the language it was drawn in; show the current one
 		# (Codex QA 2026-11-30: KO news stayed Korean after switching to EN).
@@ -713,7 +721,7 @@ static func _current_template(news_id: String) -> Dictionary:
 func _build_full_story_trade_controls(cash: float, qty: float, price: float) -> void:
 	var can_trade := _orders_left > 0
 	var note := _tr("남은 주문 %d건  ·  매수 수수료 0.3%%  ·  매도 수수료 0.5%%  ·  가격은 한 달에 한 번 움직인다",
-		"%d orders left  ·  Buy fee 0.3%%  ·  Sell fee 0.5%%  ·  Prices move once a month") % _orders_left
+		"Orders left: %d  ·  Buy fee 0.3%%  ·  Sell fee 0.5%%  ·  Prices move once a month") % _orders_left
 	if not can_trade:
 		note = _tr("이번에 넣을 주문은 다 넣었다. 닫고 돌아간다.",
 			"Every order for this session is in. Close the app and go back.")
@@ -870,8 +878,8 @@ func _do_buy(krw: int) -> void:
 	AudioManager.play("buy")
 	if not full_run:
 		inv.buy_asset(_selected, float(krw))
-	_flash(_tr("📈 [b]%s[/b] 매수  %s", "📈 Bought [b]%s[/b]  %s") % [_name_of(_selected), GameState.format_money(float(krw))], "#00c896")
-	_trade_burst("BUY", Color("#00c896"))
+	_flash(_tr("📈 %s 매수  %s", "📈 Bought %s  %s") % [_name_of(_selected), GameState.format_money(float(krw))], "#00c896")
+	_trade_burst(_tr("매수 완료", "Purchase complete"), Color("#00c896"))
 	_screen_flash(Color("#00c896"), 0.10, 0.22)
 	_pulse_node(_chart, 1.018, 0.20)
 	GameState.stats_changed.emit()
@@ -883,40 +891,35 @@ func _do_sell(ratio: float) -> void:
 	var owned: Dictionary = GameState.portfolio.get(_selected, {})
 	if float(owned.get("quantity", 0.0)) <= 0:
 		_flash(_tr("보유 수량이 없다", "No holdings to sell"), "#ff5252"); return
-	var price: float = float(GameState.market_prices.get(_selected, 0.0))
-	var qty: float = float(owned.get("quantity", 0.0))
-	var avg: float = float(owned.get("avg_price", 0.0))
-	var pl_pct: float = (price - avg) / avg * 100.0 if avg > 0 else 0.0
-	var sell_val: float = qty * ratio * price
-	var est_pnl: float = sell_val * ((price - avg) / maxf(avg, 0.01)) if avg > 0.0 else 0.0
-	if FULL_STORY_FLOW.is_full_run():
+	var full_run := FULL_STORY_FLOW.is_full_run()
+	if full_run:
 		if _orders_left <= 0:
 			return
-		var owed_home := float(GameState.loans.get("mortgage", 0.0))
-		var sold: Dictionary = inv.sell_asset(_selected, ratio)
-		if not bool(sold.get("success", false)):
-			_flash(str(sold.get("message", "")), "#ff5252"); return
+	elif not GameState.spend_ap():
+		return
+	var owed_home := float(GameState.loans.get("mortgage", 0.0))
+	var sold: Dictionary = inv.sell_asset(_selected, ratio)
+	if not bool(sold.get("success", false)):
+		_flash(str(sold.get("message", "")), "#ff5252")
+		return
+	if full_run:
 		# ORDER-835 E5 3: selling the Gangnam share pays its mortgage down by
 		# the same share, from the proceeds.
 		if _selected == "gangnam_share" and owed_home > 0.0:
 			GameState.repay("mortgage", ceilf(owed_home * clampf(ratio, 0.0, 1.0)))
 		_orders_left -= 1
 		_session_trades += 1
-	elif not GameState.spend_ap():
-		return
-	else:
-		inv.sell_asset(_selected, ratio)
-	AudioManager.play("money_gain" if est_pnl >= 0.0 else "money_loss")
-	if pl_pct >= 0:
-		_screen_flash(Color("#00c896"), 0.12, 0.24)
-		_flash(_tr("📉 %s 매도  +%s  (%+.1f%%)", "📉 Sold %s  +%s  (%+.1f%%)") % [_name_of(_selected),
-			GameState.format_money(sell_val), pl_pct], "#00c896")
-	else:
-		_screen_flash(Color("#ff5252"), 0.12, 0.24)
-		_flash(_tr("📉 %s 매도  %s  (%+.1f%%)", "📉 Sold %s  %s  (%+.1f%%)") % [_name_of(_selected),
-			GameState.format_money(sell_val), pl_pct], "#ff6b6b")
-	_trade_burst(("TAKE PROFIT" if est_pnl >= 0.0 else "CUT LOSS"), Color("#00c896") if est_pnl >= 0.0 else Color("#ff5252"))
-	if est_pnl < 0.0:
+	var proceeds := float(sold["proceeds"])
+	var profit := float(sold["profit"])
+	var cost := proceeds - profit
+	var return_pct := profit / cost * 100.0 if cost > 0.0 else 0.0
+	var result_color := Color("#ff5252") if profit < 0.0 else Color("#00c896")
+	AudioManager.play("money_loss" if profit < 0.0 else "money_gain")
+	_screen_flash(result_color, 0.12, 0.24)
+	_flash(_tr("📉 %s 매도  %s  (%+.1f%%)", "📉 Sold %s  %s  (%+.1f%%)") % [
+		_name_of(_selected), GameState.format_money(proceeds), return_pct], result_color.to_html(false))
+	_trade_burst(str(sold["message"]), result_color)
+	if profit < 0.0:
 		_shake_node(_chart, 5.0, 0.18)
 	else:
 		_pulse_node(_chart, 1.018, 0.20)
