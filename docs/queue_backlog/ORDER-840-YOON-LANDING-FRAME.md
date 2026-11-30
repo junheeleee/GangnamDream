@@ -26,3 +26,5 @@ Godot 4.6.2에서 동일 원화 SHA-256 `5f72e0a6…`와 격리 StoryMode를 사
 만지는 파일: scenes/{StoryMode,StartMenu,MainGame,TutorialOverlay,HoldemClub}.gd, autoloads/ImageRegistry.gd, assets/cg/story/yoon_landing.png 및 import, tools/art_resolution_baseline.json, locale/ui_{ja,zh-CN,zh-TW}.json, 관련 HUD·입력 검증, 현재 상태·작업일지·이 사양. 순자산/현금·컨디션 위계, 시작 명령과 재열람 도움말, 설정과 선택 포커스, 윤 사장 계단참 실제 진입/양갈래와 테이블 복귀를 검증한다.
 
 체험판 독립 시작 경로 확인. 추가 선언 파일은 playtests/order124/StoryChoiceM1M6Playtest.gd의 홈과 월간 자산 표시다.
+
+시작 전 글자·속도·음량을 본편/체험판이 공유하도록 scenes/ui/LaunchPreferences.gd 및 uid를 추가 선언한다.
