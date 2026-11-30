@@ -4,6 +4,8 @@
 
 833 원고·연속성, 830 연출. [x] W126 이후 생일 회상 두 갈래([검수](../WORK_LOG.md#2026-11-30)). 다음은 W144 이후 먼저 건 전화·한강 산책 회상을 `arc_35_alone`의 세 선택과 대조한다.
 
+[~] 착수 — 만지는 파일: `content/events{,_en,_ja,_zh-CN,_zh-TW}/callback_events_44.json`의 `callback_{reached_out,walked_alone}_35_echo` 도입·선택·결과 10곳, `content/meta/full_game_localization.json` 해당 수용, CLAUDE.md·WORK_LOG·큐·이 사양. 기존 카페·강변 배경, 단독 초상, 통화·4시간 산책·연락하지 않은 세 경로와 옛 저장을 대조한다.
+
 [3~5년 차 인계](../queue_backlog/ORDER-833-Y3-Y5-HANDOFF.md).
 
 [x] [W190 CI](../queue_archive/ORDER-833-W190-CI.md) · [W112](../queue_archive/ORDER-833-W112.md) · [W117·118](../queue_archive/ORDER-833-W117-118.md) · [W125](../queue_archive/ORDER-833-W125.md) · [W133](../queue_archive/ORDER-833-W133.md) · [W134·143](../queue_archive/ORDER-833-SANGCHUL-NEWS.md)
