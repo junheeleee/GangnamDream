@@ -197,15 +197,15 @@
   {
     "id": "callback_cut_sns_echo",
     "title": "Cutting SNS Off",
-    "description": "In the second year in Seoul, shaken by news of friends doing well, {name} decided: 'Cut SNS. Comparison is poison for focus.'\n\nHe hadn't looked at the feed since.\n\nToday he happened to hear someone's update — the kind of news that once would have rattled him.",
+    "description": "The day his old high school friend’s wedding invitation came, someone posted apartment photos in the group chat. After scrolling through them, {name} deleted the app. He remembers his finger reaching for the spot where the icon used to be.\n\nTonight he hears some good news about someone he knows. Wondering what pictures they might have posted, he reaches for his phone.",
     "choices": [
       {
-        "text": "No longer shaken. I have my own pace",
-        "result_text": "Not watching others' speed, he could see his own.\n\n{name} took in the news and finished what he'd been doing."
+        "text": "Finish the line I was writing",
+        "result_text": "{name} picks up the pen beside his phone. He puts a period at the end of the sentence he’d left unfinished and starts a new line."
       },
       {
-        "text": "Sometimes I'm curious. But I still don't look",
-        "result_text": "There was curiosity. But {name} knows its cost too.\n\nAfter a brief hesitation, he set the phone down."
+        "text": "Let myself wonder and go to bed",
+        "result_text": "If he looked at the pictures, he’d want to read the comments too.\n\n{name} puts his phone down without waking the screen. He reaches over and turns out the light."
       }
     ]
   }

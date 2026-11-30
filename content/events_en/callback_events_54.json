@@ -182,15 +182,15 @@
   {
     "id": "callback_congratulated_friend_echo",
     "title": "Congratulating Sincerely",
-    "description": "At a thriving friend's news, {name} said, 'Sincere congratulations. I'm on my own path.'\n\nThat mature heart comes back sometimes.\n\nToday he hears another's good news.",
+    "description": "When his old high school friend sent a wedding invitation, {name} texted him to say congratulations. His friend wrote back almost at once.\n\nLate tonight, he opens the chat with the person who shared some good news with him today. The message box is empty.",
     "choices": [
       {
-        "text": "I can now rejoice at others' success without envy",
-        "result_text": "{name} sent a congratulations message and went back to what he'd been doing."
+        "text": "Send my congratulations now",
+        "result_text": "“So glad to hear your news. Congratulations!” {name} taps send.\n\nHe reads the message once more and puts his phone down. His notebook is open. He finds the line where he left off."
       },
       {
-        "text": "My path too, I walk it quietly",
-        "result_text": "He congratulated them sincerely, and his pace didn't change.\n\n{name} walked his own road without being swayed by others' speed."
+        "text": "Go back to my notebook for tonight",
+        "result_text": "He closes the chat. What he’d wanted to say to his friend that day was there in the text he sent.\n\n{name} pulls his notebook closer and writes down what he has to do tomorrow."
       }
     ]
   }
