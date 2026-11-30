@@ -30,6 +30,7 @@
     },
     {
       "event_id": "leverage_temptation",
+      "forbids": ["consecutive_cash_arrears"],
       "min_week": 40,
       "max_week": 84,
       "portfolio": true

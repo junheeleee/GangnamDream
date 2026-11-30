@@ -1750,6 +1750,8 @@ func apply_monthly_pressure():
 	# ── 칭호 조건 플래그 자동 추적 ───────────────────────────────
 	if money < 0:
 		flags["was_broke_once"] = true
+	if turn % 4 == 0 and _full_story_run():
+		_record_month_end_credit()
 	if mental <= 15:
 		flags["reached_max_stress"] = true
 	if monthly_income == 0:
@@ -4337,9 +4339,26 @@ func get_credit_score() -> int:
 	s += clampf(float(reputation) * 0.1, 0.0, 5.0)           # 평판 (최대 +5)
 	return clampi(int(s), 1, 100)
 
+# Store the last observed negative closing, never infer missed months on load.
+func _record_month_end_credit() -> void:
+	if money >= 0:
+		flags.erase("negative_cash_closed_turn")
+		flags.erase("consecutive_cash_arrears")
+		return
+	var prior := int(flags.get("negative_cash_closed_turn", -1))
+	if prior == turn:
+		return
+	if prior == turn - 4:
+		flags["consecutive_cash_arrears"] = true
+	else:
+		flags.erase("consecutive_cash_arrears")
+	flags["negative_cash_closed_turn"] = turn
+
+
 ## 1(우량)~10(위험) 등급. 1~3 우량 / 4~6 보통 / 7~8 주의 / 9~10 위험.
 func get_credit_grade() -> int:
-	return clampi(10 - (get_credit_score() - 5) / 10, 1, 10)
+	var grade := clampi(10 - (get_credit_score() - 5) / 10, 1, 10)
+	return mini(grade + 1, 10) if flags.get("consecutive_cash_arrears", false) else grade
 
 func get_credit_grade_label() -> String:
 	var g := get_credit_grade()
