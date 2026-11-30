@@ -79,8 +79,15 @@ func _on_ui_node_added(node: Node) -> void:
 	var control := node as Control
 	if not control.has_meta("ui_material_watch"):
 		control.set_meta("ui_material_watch", true)
-		control.theme_changed.connect(_normalize_ui_corners.bind(control))
-	call_deferred("_apply_ui_material", control)
+		control.theme_changed.connect(_normalize_ui_corners_by_id.bind(control.get_instance_id()))
+	# Pass the id: a node freed before the deferred call must not reach a typed
+	# Control parameter (Godot reports that as an error on stderr).
+	call_deferred("_apply_ui_material_by_id", control.get_instance_id())
+
+func _apply_ui_material_by_id(instance_id: int) -> void:
+	var object := instance_from_id(instance_id)
+	if object is Control:
+		_apply_ui_material(object as Control)
 
 func _apply_ui_material(control: Control) -> void:
 	if not is_instance_valid(control) or control.has_meta("ui_material_skip"):
@@ -89,6 +96,11 @@ func _apply_ui_material(control: Control) -> void:
 		control.material = _activity_material if _in_activity_scene() else _paper_material
 		control.set_meta("ui_material_family", "activity" if _in_activity_scene() else "paper")
 	_normalize_ui_corners(control)
+
+func _normalize_ui_corners_by_id(instance_id: int) -> void:
+	var object := instance_from_id(instance_id)
+	if object is Control:
+		_normalize_ui_corners(object as Control)
 
 func _normalize_ui_corners(control: Control) -> void:
 	if not is_instance_valid(control) or control.has_meta("ui_material_skip"):
