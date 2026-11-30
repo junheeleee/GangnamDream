@@ -1,0 +1,38 @@
+{
+  "unit_id": "ORDER-835-market-copy-and-input",
+  "decided_at": "2026-11-30",
+  "reviewer": "Codex /root/metric_review",
+  "subject": {
+    "kind": "source",
+    "commit": "0be98be5fc7234a3eff614f057addc0135dda431",
+    "tree": "70c0fe23d76c8102fb91d92071159d3eabf9c900",
+    "manifest_sha256": null
+  },
+  "scope": [
+    "본편 매매 화면 한국어·영어 1280×800, 5언어 들은 말·시장 속보와 거래 알림, 담보대출 및 슬롯 저장"
+  ],
+  "verdict": "GO",
+  "method": [
+    "병합본 817d7fb에서 재현하고 badb814의 격리 Godot에서 입력·저장·화면을 재검수했다.",
+    "0be98be에서 제품은 badb814와 같다. Steam Deck 해상도와 원시 패드 이벤트를 사용했다."
+  ],
+  "observations": [
+    "8줄 × 5언어 실제 출력, 한영 스크린샷 33장. 뉴스와 들은 말 두 줄, 마지막 종목·B 닫기.",
+    "뉴스 주제와 영향 저장 왕복, 수수료 손실 –0.5%·이익 +9.4% 매도 표시. 대출 3,000만원 중 750만원 상환, 잔액 2,250만원 보존.",
+    "영향 검사 48/49. 중국어 새 게임 로그 42개 실패는 변경 전과 일치. 기존 일반 뉴스 news_077의 영문 공통 문구는 별도 원고 검토 대상."
+  ],
+  "evidence": {
+    "build/qa/pr51-review/badb814-final/headline-crops.jpg": "f5a887028929603e7fc83d19ff41ac6521e8fadcb7e663012d3e7eb33d335860",
+    "build/qa/pr51-review/badb814-final/impact-audit.json": "0c00502622612c57996f3190df19e4441c454abd1b266bcad10c58ded27dad4a",
+    "build/qa/pr51-review/badb814-final/measurement.json": "95f11e510395539e0ed1f48d63a91f0e3a1669d32517e165f8aad6c197ec9091",
+    "build/qa/pr51-review/badb814-final/mortgage.jpg": "196245691c8a24b8cf634eff5d0db15eb8a008b8a941abed15797d9b48d523ce",
+    "build/qa/pr51-review/copy-badb814/console.log": "925d95e123951588547eecaa96ddfdfbebc35f083380ce2d27f0cfc20acf66bf",
+    "build/qa/pr51-review/copy-badb814/engine.log": "925d95e123951588547eecaa96ddfdfbebc35f083380ce2d27f0cfc20acf66bf",
+    "build/qa/pr51-review/copy-badb814/expected.json": "abf176f89e71ef75077869add6ced74af39d9e71f3c3672916ef98d546e6b48b"
+  },
+  "unobserved": [
+    "native_reader",
+    "human_playtest",
+    "physical_controller_feel"
+  ]
+}

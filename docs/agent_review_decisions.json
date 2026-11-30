@@ -21,6 +21,70 @@
   },
   "decisions": [
     {
+      "id": "trading-copy-input-0be98be-agent-final",
+      "delegation_id": "user-2026-09-09-codex-game-quality",
+      "decided_at": "2026-11-30",
+      "decided_by": "Codex /root/metric_review",
+      "authority": "user_delegated_agent_final",
+      "scope": "work_unit",
+      "unit_id": "ORDER-835-market-copy-and-input",
+      "subject": {
+        "kind": "source",
+        "commit": "0be98be5fc7234a3eff614f057addc0135dda431",
+        "tree": "70c0fe23d76c8102fb91d92071159d3eabf9c900",
+        "manifest_sha256": null
+      },
+      "verdict": "GO",
+      "evidence": [
+        {
+          "kind": "source_review",
+          "path": "docs/agent_reviews/trading-copy-input-20261130.json",
+          "sha256": "70dd55aaa222504dbdaa2f72bc3a0c5682a04bccee7b8f5bbb5cb368d62731b6"
+        }
+      ],
+      "unobserved": [
+        "native_reader",
+        "human_playtest",
+        "physical_controller_feel"
+      ],
+      "record": {
+        "path": "docs/agent_reviews/trading-copy-input-20261130.json",
+        "sha256": "70dd55aaa222504dbdaa2f72bc3a0c5682a04bccee7b8f5bbb5cb368d62731b6"
+      }
+    },
+    {
+      "id": "yoon-landing-contracts-7237499-agent-final",
+      "delegation_id": "user-2026-09-09-codex-game-quality",
+      "decided_at": "2026-11-30",
+      "decided_by": "Codex /root/landing_review",
+      "authority": "user_delegated_agent_final",
+      "scope": "work_unit",
+      "unit_id": "ORDER-840-yoon-landing-contracts",
+      "subject": {
+        "kind": "source",
+        "commit": "72374990d3035647bc8275856574ce0aa141a14c",
+        "tree": "494113de20c85b5fddda453bca54890283c29f30",
+        "manifest_sha256": null
+      },
+      "verdict": "GO",
+      "evidence": [
+        {
+          "kind": "source_review",
+          "path": "docs/agent_reviews/yoon-landing-contracts-20261130.json",
+          "sha256": "8e5651f0e3cfb834e6927fef81eb288404a370c44b0743e8298fa246d689c7a6"
+        }
+      ],
+      "unobserved": [
+        "native_reader",
+        "human_playtest",
+        "physical_controller_feel"
+      ],
+      "record": {
+        "path": "docs/agent_reviews/yoon-landing-contracts-20261130.json",
+        "sha256": "8e5651f0e3cfb834e6927fef81eb288404a370c44b0743e8298fa246d689c7a6"
+      }
+    },
+    {
       "id": "sabuk-shuttle-89f9524-agent-final",
       "delegation_id": "user-2026-09-09-codex-game-quality",
       "decided_at": "2026-11-30",

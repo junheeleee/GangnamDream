@@ -1,0 +1,39 @@
+{
+  "unit_id": "ORDER-840-yoon-landing-contracts",
+  "decided_at": "2026-11-30",
+  "reviewer": "Codex /root/landing_review",
+  "subject": {
+    "kind": "source",
+    "commit": "72374990d3035647bc8275856574ce0aa141a14c",
+    "tree": "494113de20c85b5fddda453bca54890283c29f30",
+    "manifest_sha256": null
+  },
+  "scope": [
+    "윤 사장의 조연 등급과 계단참 무음·테이블 복귀"
+  ],
+  "verdict": "GO",
+  "method": [
+    "CG와 기존 마스터 녹음 네 건 독립 검토, 등급·무음 계약 변조 검사, 고정 커밋에서 별도 전체 감사."
+  ],
+  "observations": [
+    "미등록·C등급과 소리·레이어·소유자 변조 9종 거부. 대여와 거절 뒤 카지노 소리 복귀.",
+    "Godot 4.6.2 전체 감사 종료 0, 예외 0, CompileCheck 82개."
+  ],
+  "evidence": {
+    "build/qa/yoon-landing-full-audit-20261130/audit.log": "3a6840cdb443da217bd8818f6694837942930dd8f02a32c8cba4553b1139da9a",
+    "build/qa/yoon-landing-full-audit-20261130/before-audio.log": "f1940f3aa4d11f1b4cada24283873c56f9b39581ad3945189244e6a4f7b552f7",
+    "build/qa/yoon-landing-full-audit-20261130/before-cast.log": "6ebb7c6380523bb45e1cae6efd6b6406df052b053139a2701969c65a487d7bd4",
+    "build/qa/yoon-landing-full-audit-20261130/exit-code.txt": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa",
+    "build/qa/yoon-landing-full-audit-20261130/finished-utc.txt": "0a3c10753b1cfdbf8073ce0ee653c1086c5626e36b8a5c95e301cf78aa4ca5e2",
+    "build/qa/yoon-landing-full-audit-20261130/godot-version.txt": "8b570452076a3beaada3b29f37a58f1a3e3b17c728ddaee783cfad998c508768",
+    "build/qa/yoon-landing-full-audit-20261130/source-commit.txt": "4d68eb5d8abd6c17fa5902838d2f43aa151cb4b0c27233339054983cd94bc7cc",
+    "build/qa/yoon-landing-full-audit-20261130/started-utc.txt": "22bdf4f774b32b463ea2a543f233395a832dabe2e9079d8194b3d52568aea7c9",
+    "build/qa/yoon-landing-full-audit-20261130/translation-additional.log": "098d1d57519007c8d2d4ee9e12ce1045b89975ebacb1dedcaf2d45de3e139ba9",
+    "build/qa/yoon-landing-full-audit-20261130/volume-additional.log": "a3330c8e338a14fc69b6a75916a1f872689dd3ccc72086be9868c59202f5513e"
+  },
+  "unobserved": [
+    "native_reader",
+    "human_playtest",
+    "physical_controller_feel"
+  ]
+}
