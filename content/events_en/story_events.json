@@ -359,19 +359,19 @@
   {
     "id": "story_one_half_year",
     "title": "A Year and a Half",
-    "description": "Eighteen months.\n\nSeoul isn't strange to you anymore.\nThe familiar streets, the convenience store you frequent, the diner where you have lunch.\nIt's all familiar now.\n\nBut you're not sure being familiar is a good thing.\nAre the things {name} wants still here?\nOr is this just becoming the way you live?\n\nYou were browsing job listings, then closed the window.",
+    "description": "Eighteen months.\n\n{name} knew his way around Seoul now. He had his usual streets, his usual convenience store, the diner where he ate lunch.\n\nWas that a good thing? Was what he wanted still here, or had he just got used to living this way?\n\nHe scrolled through the job listings for a while, then closed the window.",
     "choices": [
       {
         "text": "Now's the time. Prepare to look for a new job.",
         "result_text": "{name} pulled out the resume again.\nHe listed what he had learned and done so far.\nIt still felt too early, but he pressed Apply."
       },
       {
-        "text": "Hold on a bit longer. Keep my life as it is.",
-        "result_text": "Looking for a new job could wait.\nThis is a time that needs depth more than haste.\n{name} went through another familiar day."
+        "text": "Give it a little longer. Keep the same routine.",
+        "result_text": "He could look for another job later. He wanted to give this life a little more time. {name} went about his day as usual."
       },
       {
         "text": "Decide not to think about it now. Just live today.",
-        "result_text": "You closed the window and ate.\nSome things just don't have an answer right now.\n{name} is slowly learning to accept that."
+        "result_text": "He closed the window and ate. He still didn’t have an answer. {name} was getting a little better at letting that be."
       }
     ]
   },
@@ -433,12 +433,12 @@
     "description": "Thirty-five. {name} scrolled back through the calendar on his phone to the month he'd come up to Seoul. He swiped again as each date came up.\n\nHe'd given himself 5 years to get to Gangnam. He was nearing the middle of that time.\n\nHe brought the calendar back to today. Past months went by with a swipe. What he had to do today would still be there when he shut the screen.",
     "choices": [
       {
-        "text": "This is the most important turning point of my life. Go all in.",
+        "text": "If there’s a time to go all in, it’s now.",
         "result_text": "The skills have stacked up now. The timing is there too.\n{name} touched the 35 on the calendar once and opened the application file."
       },
       {
         "text": "Stay unshaken. Protect my foundation.",
-        "result_text": "Whatever anyone says, {name} has {name}'s own pace.\nNot collapsing comes first.\nFrom a solid foundation, aim for Gangnam."
+        "result_text": "Whatever anyone said, {name} could take his time. First he had to get on solid ground. Gangnam could come after that."
       }
     ]
   },

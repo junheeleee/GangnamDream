@@ -156,7 +156,8 @@
     "choices": [
       {
         "text": "Waited for Sangchul's reaction",
-        "result_text": "Sangchul's hand stopped.\n\nHe did not deny it or perform surprise. He let go of the cup handle and leaned back.\n\n\"...How did you find out?\"\n\nMinjun did not answer. This time, he would not fill the silence first. Sangchul took one sip of cold coffee, then set the cup precisely in the center of its empty saucer."
+        "result_text": "Sangchul's hand stopped.\n\nHe did not deny it or perform surprise. He let go of the cup handle and leaned back.\n\n\"...How did you find out?\"\n\nMinjun did not answer. This time, he would not fill the silence first. Sangchul took one sip of cold coffee, then set the cup precisely in the center of its empty saucer.",
+        "foreshadow": "The ceiling light trembled on the surface of the cold coffee. Neither of them moved a cup."
       },
       {
         "text": "\"Forget it.\" (He took it back)",
@@ -289,7 +290,8 @@
       },
       {
         "text": "\"What's the amount?\" (Hear him out.)",
-        "result_text": "\"What's the amount?\" {name} decided to hear him out.\nJaehyuk explained. The unease never left. Was he hiding something again, or was this one really sound? {name} could not tell.\n\nIn the end, {name} signed. Refusing to trust an old friend felt like its own kind of wrong.\nFather's face crossed his mind as he wrote his name. Father must have held out his hand just like this. Wanting to believe."
+        "result_text": "\"What's the amount?\" {name} decided to hear him out.\nJaehyuk explained. The unease never left. Was he hiding something again, or was this one really sound? {name} could not tell.\n\nIn the end, {name} signed. Refusing to trust an old friend felt like its own kind of wrong.\nFather's face crossed his mind as he wrote his name. Father must have held out his hand just like this. Wanting to believe.",
+        "foreshadow": "Maybe Jaehyuk wasn’t so wrong. Gangnam needed people like him, he told himself."
       },
       {
         "text": "(Close the message and pretend not to have read it.)",
@@ -919,7 +921,7 @@
       ]
     },
     "choices": [
-      {"text": "Send Jaehyuk a refusal to guarantee while leaving the contact channel open", "result_text": "{name} wrote, ‘I will not sign this guarantee. Do not put my name on this document,’ and sent it. The signature line remained blank, and the conversation stayed open.\n\nOnly a sent time appeared beneath his bubble. The place for Jaehyuk's response remained as it was, but the refusal could no longer be mistaken for silence. The call button remained at one edge of the screen; the signature button went untouched."},
+      {"text": "Tell Jaehyuk he won’t guarantee the loan. Keep the conversation open.", "result_text": "{name} wrote, ‘I will not sign this guarantee. Do not put my name on this document,’ and sent it. The signature line remained blank, and the conversation stayed open.\n\nOnly a sent time appeared beneath his bubble. The place for Jaehyuk's response remained as it was, but the refusal could no longer be mistaken for silence. The call button remained at one edge of the screen; the signature button went untouched."},
       {"text": "Enter his name in the electronic-signature field and complete authentication", "result_text": "{name} read the guarantee scope once more from top to bottom, then entered his name in the electronic-signature field. When authentication finished, black letters filled the blank and the signing time appeared automatically.\n\nHe sent no new sentence in Jaehyuk's chat. The screen held only the completed-authentication mark, the liability scope, and his name. The field that had let light through before Daeun no longer did."},
       {"text": "Tell Jaehyuk not to contact him again about this guarantee, then block him", "result_text": "{name} wrote, ‘Do not contact me again about this document or guarantee request.’ After the sent time appeared, he selected Block in the contact menu.\n\nThe chat preserved every earlier word while closing its input. The PDF signature line stayed blank, and the call button disappeared. A short block notice appeared at the bottom; Jaehyuk's familiar voice and request remained above it."}
     ]

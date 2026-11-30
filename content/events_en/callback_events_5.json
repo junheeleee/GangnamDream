@@ -205,11 +205,11 @@
     "choices": [
       {
         "text": "Tell them everything honestly",
-        "result_text": "You explained that you had returned the 1.5 million won remaining from the 2 million won payment, closed the account, and blocked every number involved.\nThe investigator said: 'So you removed yourself voluntarily.'\nThe questioning was long. You could've been charged as the account holder.\nA month later, 'No grounds for prosecution' came through.\nGetting out that day was right."
+        "result_text": "He told the investigator he'd returned the 1.5 million won left from the 2 million, closed the account and blocked the numbers.\n“So you pulled out on your own,” the investigator said.\nThe questioning dragged on. The account was in his name. He could still face charges.\nA month later, notice came that he wouldn’t be charged. He was glad he'd walked away that day."
       },
       {
         "text": "Hire a lawyer first",
-        "result_text": "Two million won for a lawyer.\nThey said 'It's a good thing you stepped away early. You can get leniency.'\nIt ended with a suspended indictment.\nExpensive. It could've been more."
+        "result_text": "The lawyer cost two million won.\n“It’s a good thing you got out early,” the lawyer said. “They may go easy on you.”\nThe prosecutor deferred the indictment. Expensive, he thought. It could have cost him more."
       }
     ]
   },

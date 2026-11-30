@@ -156,7 +156,7 @@
     "choices": [
       {
         "text": "Reply: \"Me too. Don't worry\"",
-        "result_text": "A short text exchange. Nothing important. Around 4 A.M. she fell asleep first.\n{name} opened the laptop again. Wanted to win — for this person too."
+        "result_text": "They texted for a little while about nothing in particular. Around four in the morning she fell asleep. {name} opened his laptop again. He wanted to make it for her sake, too."
       },
       {
         "text": "Send \"Sleep well\" — then open the laptop",
@@ -171,15 +171,15 @@
     "choices": [
       {
         "text": "\"Even there, I won't forget the person who's here. Let's hold on together.\" — that was all",
-        "result_text": "She nodded without a word.\nThe words fell short — but they got through.\nWhatever he still couldn't say, maybe he'd say it someday, in Gangnam."
+        "result_text": "She nodded without a word.\nHe hadn't said enough, but she'd understood him.\nWhatever he still couldn't say, maybe he'd say it someday, in Gangnam."
       },
       {
         "text": "\"When I get to Gangnam I'll treat you better. Bear with it for now.\"",
-        "result_text": "She smiled — but that smile was a little sad. {name} knew it too."
+        "result_text": "She smiled. {name} could see the sadness in it."
       },
       {
         "text": "\"Honestly I don't know. I need to think about that too.\"",
-        "result_text": "Couldn't answer. That silence stayed with him a long time."
+        "result_text": "He couldn’t answer. He remembered that silence for a long time."
       },
       {
       "text": "\"Forget Gangnam — I need you here, now. Let's be together.\"",

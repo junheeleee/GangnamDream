@@ -36,11 +36,11 @@
     "choices": [
       {
         "text": "Ask Jiyeon to explain each cost",
-        "result_text": "Jiyeon set the contract beside the statement.\n'The interest changes with the schedule, and this escrow is reconciled at closing.'\nYou wrote the payment date and refund condition beside every item. Without asking, all of it would have looked like a loss."
+        "result_text": "Jiyeon laid the contract next to the statement.\n“The interest depends on the payment schedule. They settle this deposit at closing.”\nBeside each item, {name} noted when it was due and what it would take to get it back. If he hadn’t asked, he would have counted the whole lot as a loss."
       },
       {
         "text": "Read the contract carefully again",
-        "result_text": "You read the contract three times.\nThe costs were scattered across different clauses; together, they required a separate reserve.\nFrom now on, you would calculate total carrying costs before signing."
+        "result_text": "He read the contract three times. The costs were scattered from one clause to the next. Added up, they meant he’d need money set aside just to hold the property.\nNext time, {name} decided, he’d draw up the full list of costs before signing."
       }
     ]
   },

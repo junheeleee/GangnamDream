@@ -25,7 +25,7 @@
     "choices": [
       {
         "text": "This is my way. Stop and you lose.",
-        "result_text": "Getting this far came from not stopping. {name} chose to believe that. Looked at the chart again. Decided the shaking hands were just the caffeine."
+        "result_text": "Getting this far came from not stopping. {name} chose to believe that. He looked at the chart again. His hands were shaking. Just the caffeine, he told himself."
       },
       {
         "text": "Decided to set limits. Won't bet it all.",
@@ -56,7 +56,7 @@
       },
       {
         "text": "Stared at the bill a long time. No answer came",
-        "result_text": "Couldn't tell if it was right or wrong. Only that pretending not to know was no longer an option. That's usually how awareness starts. Uncomfortably."
+        "result_text": "He still couldn’t tell whether he’d been right. He wished he could go on pretending he didn’t know what it had cost."
       }
     ]
   },

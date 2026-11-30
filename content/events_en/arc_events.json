@@ -70,7 +70,7 @@
   {
     "id": "arc_intro_04_hyunsu",
     "title": "Next Door",
-    "description": "Hallway outside the goshiwon shared kitchen. 1 AM.\n\nA narrow corridor with only one fluorescent tube working. {name} is carrying cup ramyeon back to the room when the door next to his opens.\n\nThe neighbor from next door. They have crossed paths before, but this is their first greeting.\n\"...You're having ramyeon too, hyung?\" He said it the way you might call someone an older brother.\n\nThere are dark hollows under his eyes. A worn Grade 9 civil-service exam book is tucked under his arm.\n\nThe man brushes a palm over its cover. \"I'm Kang Hyunsu, from the room next door. We should've said hello sooner. I've been studying for the civil-service exam for four years.\"\n{name} gives his name too. Hyunsu asks, \"What do you do?\"",
+    "description": "Hallway outside the goshiwon shared kitchen. 1 AM.\n\nA narrow corridor with only one fluorescent tube working. {name} is carrying cup ramyeon back to the room when the door next to his opens.\n\nThe neighbor from next door. They have crossed paths before, but this is their first greeting.\n\"...You're having ramyeon too, hyung?\"\n\nThere are dark hollows under his eyes. A worn Grade 9 civil-service exam book is tucked under his arm.\n\nThe man brushes a palm over its cover. \"I'm Kang Hyunsu, from the room next door. We should've said hello sooner. I've been studying for the civil-service exam for four years.\"\n{name} gives his name too. Hyunsu asks, \"What do you do?\"",
     "choices": [
       {
         "text": "'I don't really know yet. I'm still figuring it out.'",
@@ -81,8 +81,8 @@
         "result_text": "Hyunsu stops mid-ramyeon and looks at {name}.\n{name} expects a laugh. None comes.\n'...You mean it, don't you, hyung.'\n\nAfter a short silence, Hyunsu speaks quietly.\n'I don't know why, but I think you'll actually make it.'"
       }
     ],
-    "description_orthodox": "Hallway outside the goshiwon shared kitchen. 1 AM.\n\nAs {name} turns to head back with his cup ramyeon, the man next door comes out.\n\n\"You're having ramyeon too, hyung?\" He said it the way you might call someone an older brother.\n\nA Grade 9 civil-service exam book. Worn cover. A book held for a long time.\n\n\"I'm Kang Hyunsu, from the room next door. We should've said hello sooner. I've been studying for the civil-service exam for four years.\" {name} gives his name too. Hyunsu asks, \"What do you do?\"\n\nThis path is a path too. The sure, slow one.\n{name} briefly measures the road he has chosen against Hyunsu's.",
-    "description_unorthodox": "Hallway outside the goshiwon shared kitchen. 1 AM.\n\nThe man next door comes out.\n\n\"You're having ramyeon too, hyung?\" He said it the way you might call someone an older brother.\n\nA worn Grade 9 civil-service exam book is tucked under his arm.\n\n\"I'm Kang Hyunsu, from the room next door. We should've said hello sooner. I've been studying for the civil-service exam for four years.\" {name} gives his name too. Hyunsu asks, \"What do you do?\"\n\n{name} wonders what Hyunsu sees, studying that every single day.\nIf he passes, where does he go? On 2.2 million won a month, can he even get out of this goshiwon?\nHe does not ask. Everyone has their own math."
+    "description_orthodox": "Hallway outside the goshiwon shared kitchen. 1 AM.\n\nAs {name} turns to head back with his cup ramyeon, the man next door comes out.\n\n\"You're having ramyeon too, hyung?\"\n\nA Grade 9 civil-service exam book. Worn cover. A book held for a long time.\n\n\"I'm Kang Hyunsu, from the room next door. We should've said hello sooner. I've been studying for the civil-service exam for four years.\" {name} gives his name too. Hyunsu asks, \"What do you do?\"\n\nThis path is a path too. The sure, slow one.\n{name} briefly measures the road he has chosen against Hyunsu's.",
+    "description_unorthodox": "Hallway outside the goshiwon shared kitchen. 1 AM.\n\nThe man next door comes out.\n\n\"You're having ramyeon too, hyung?\"\n\nA worn Grade 9 civil-service exam book is tucked under his arm.\n\n\"I'm Kang Hyunsu, from the room next door. We should've said hello sooner. I've been studying for the civil-service exam for four years.\" {name} gives his name too. Hyunsu asks, \"What do you do?\"\n\n{name} wonders what Hyunsu sees, studying that every single day.\nIf he passes, where does he go? On 2.2 million won a month, can he even get out of this goshiwon?\nHe does not ask. Everyone has their own math."
   },
   {
     "id": "arc_chapter1_close",
@@ -537,7 +537,7 @@
       },
       {
         "text": "Turn it down — I want to get there under my own power",
-        "result_text": "\"Thank you. But I want to do this on my own.\"\nJiyeon's expression hardened, subtly.\n\"...You really are a strange one, oppa. You're turning this down?\"\n\nShe didn't understand. But {name} —\nhe liked the version of himself that owed her nothing.\nGangnam slipped further away, but he could hold his head up."
+        "result_text": "\"Thank you. But I want to do this on my own.\"\nJiyeon’s expression tightened.\n\"...You really are a strange one, oppa. You're turning this down?\"\n\nShe didn't understand. Still, {name} was glad he didn't owe her anything.\nGangnam slipped further away, but he could hold his head up."
       }
     ]
   },
@@ -548,11 +548,13 @@
     "choices": [
       {
         "text": "Block the number",
-        "result_text": "He blocked the number and called the foreman. “Let me know if you've got a spot tomorrow morning.” A long pause. “Be here by four twenty.”\n\n{name} set his alarm for well before 04:20."
+        "result_text": "He blocked the number and called the foreman. “Let me know if you've got a spot tomorrow morning.” A long pause. “Be here by four twenty.”\n\n{name} set his alarm for well before 04:20.",
+        "foreshadow": "The screen went dark. The rent was still due on the same day."
       },
       {
         "text": "Hand over the bankbook and card",
-        "result_text": "His reply brought a subway-locker number. {name} sealed the account paperwork and debit card in an envelope and sent the PIN. The answer came at once: \"Do not open the account from now on.\"\n\nHe opened the locker again an hour later and found two million won in cash. Back in the room, {name} circled the rent reminder. He entered the amount in his notebook, then stopped with the pen at the source column."
+        "result_text": "His reply brought a subway-locker number. {name} sealed the account paperwork and debit card in an envelope and sent the PIN. The answer came at once: \"Don’t check the account again.\"\n\nHe opened the locker again an hour later and found two million won in cash. Back in the room, {name} circled the rent reminder. He entered the amount in his notebook, then stopped with the pen at the source column.",
+        "foreshadow": "Banknotes rustled in the room as he counted them. The tip of his pen stayed still."
       }
     ]
   },
@@ -1077,7 +1079,7 @@
       },
       {
         "text": "Call to check — can't be that serious",
-        "result_text": "Called again. He answered this time.\n\"I'm fine. Just a regular check-up. Nothing major.\"\nFirm. {name} didn't press further.\nWanted to believe he was fine.\nThe difference between believing and wanting to believe — couldn't tell them apart yet."
+        "result_text": "He called again. This time his father picked up.\n“I'm fine. Just a routine checkup. Nothing serious.”\nHis father sounded so sure that {name} let it drop. He wanted to believe him. He couldn't tell yet whether he did."
       },
       {
         "text": "Can't afford to go down right now — once things settle",
@@ -1156,7 +1158,7 @@
   {
     "id": "arc_jaehyuk_01b_real_face",
     "title": "Hey, Actually Me Too...",
-    "description": "The second meeting at the pojangmacha went late.\n\nJaehyuk poured another round of soju.\nHis eyes were hazier than usual.\n\n\"Hey {name}. I... actually, I got burned too, back then.\"\n\n{name} put down the chopsticks.\n\n\"A senior I knew talked to me about an investment. Said it was a great opportunity. You know how rough things were for me at the time. So I put money in. And then...\"\n\nJaehyuk trails off.\n\n\"The strange thing is, later that senior asked if I wanted to become one of the operators. Said I'd be good at it. Looking back, it's funny.\"\n\nHe laughs bitterly.\n\nSeems like he's about to say more — takes a sip instead. That's all for tonight.",
+    "description": "The second meeting at the pojangmacha went late.\n\nJaehyuk poured another round of soju.\nHis eyes were hazier than usual.\n\n\"Hey {name}. I... actually, I got burned too, back then.\"\n\n{name} put down the chopsticks.\n\n\"A senior I knew talked to me about an investment. Said it was a great opportunity. You know how rough things were for me at the time. So I put money in. And then...\"\n\nJaehyuk trailed off.\n\n\"The strange thing is, later that senior asked if I wanted to become one of the operators. Said I'd be good at it. Looking back, it's funny.\"\n\nHe gave a bitter laugh.\n\nHe looked ready to say more. Instead he took a drink. That was all he said that night.",
     "choices": [
       {
         "text": "\"So what happened?\" — listen comfortably",
@@ -1179,14 +1181,14 @@
       },
       {
         "text": "\"Jaehyuk, honestly — why are you so good to me?\" — probe the motive",
-        "result_text": "A flash of hurt crossed Jaehyuk's face.\n'...You think I'm doing this for something? That hurts.'\n{name} hovered somewhere between guilt and suspicion.\nTook the card. Never called."
+        "result_text": "A flash of hurt crossed Jaehyuk's face.\n'...You think I'm doing this for something? That hurts.'\n{name} hovered somewhere between guilt and suspicion.\nHe took the card. He never called."
       }
     ]
   },
   {
     "id": "arc_jaehyuk_04c_stand_up",
     "title": "Back from Zero",
-    "description": "The word 'scam' would not leave his head.\n\nSat and calculated the amount lost.\nCalculated it again. The number didn't change.\n\n{name} took out a notebook.\n\nWhat was in the account when first coming to this city?\nAlmost nothing, back then too. And somehow it worked out.\n\nThe difference between now and then:\nMeeting someone like Choi Jaehyuk.\nAnd now knowing why those words sounded so sweet.\n\n{name} started writing.",
+    "description": "The word “scam” wouldn’t leave his head.\n\nHe added up what he’d lost, then did it again. The number didn’t change.\n\n{name} took out his notebook.\n\nWhat had he had in the bank when he first came to this city? Next to nothing. He’d got by somehow.\n\nBack then he hadn’t known anyone like Choi Jaehyuk. Now he’d met one, and he knew why the offer had sounded so good.\n\n{name} began to write.",
     "choices": [
       {
         "text": "Copied Jaehyuk's words into the notebook.",
@@ -1194,11 +1196,11 @@
       },
       {
         "text": "Set the alarm for 6 a.m. Start there.",
-        "result_text": "Set the alarm for 6 a.m.\nNo grand plan. Just: get up in the morning, eat, do something.\nThat was all. That was where it started.\nThought of Jaehyuk for a moment — then opened the notebook."
+        "result_text": "He set the alarm for six. No grand plan. Get up, eat something, do something. He could start there.\n\nHe thought of Jaehyuk for a moment, then opened his notebook."
       }
     ],
     "description_if_known": {
-      "jaehyuk_night_was_real": "The word 'scam' would not leave his head.\n\nThe number hadn't changed.\n\nBut {name} didn't delete the photo.\nThe two of them in front of the pojangmacha.\nThat night was that night.\n\n{name} took out the notebook. Decided to write only what came after that night.",
+      "jaehyuk_night_was_real": "The word 'scam' would not leave his head.\n\nThe number hadn't changed.\n\nBut {name} didn't delete the photo.\nThe two of them in front of the pojangmacha.\nThat night was that night.\n\n{name} took out his notebook. He would start with what happened after that night.",
       "deleted_jaehyuk_photo": "The word 'scam' would not leave his head.\n\nThe number hadn't changed.\n\n{name} deleted the photo.\nThe pojangmacha, the army stories, the laughter of that night.\nerased all of it together.\n\n{name} took out the notebook. Started over from the beginning."
     }
   },

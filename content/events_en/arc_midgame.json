@@ -33,29 +33,29 @@
       },
       {
         "text": "Took out a blank page and started over.",
-        "result_text": "Better to be right than fast — that was the lesson.\n\nHe went back through each decision he'd made. There were things that needed adjustment. They started to become visible."
+        "result_text": "He’d learned what it cost to rush.\n\nHe went back over his decisions one by one. This time he could see a few he’d change."
       }
     ]
   },
   {
     "id": "arc_sangchul_offguard",
     "title": "Sangchul Off Guard",
-    "description": "{name} had stayed late with Sangchul at the agency to go over some contracts.\n\nSangchul stepped away to take a call. Ten minutes. Fifteen.\n\nWhen he returned, he didn't look like himself. He opened the papers without a word — then suddenly said it.\n\n\"That was my son. He wants to drop out of university.\"\n\nHe said it without being asked. \"I can't tell if he doesn't want to study, or if he just hates everything right now. Honestly, I don't know.\"\n\nHe'd never said anything like this before.",
+    "description": "{name} had stayed late with Sangchul at the agency to go over some contracts.\n\nSangchul stepped away to take a call. Ten minutes. Fifteen.\n\nWhen he returned, he didn't look like himself. He spread the papers out without a word. Then he looked up.\n\n\"That was my son. He wants to drop out of university.\"\n\nHe said it without being asked. \"I can't tell if he doesn't want to study, or if he just hates everything right now. Honestly, I don't know.\"\n\nHe'd never said anything like this before.",
     "description_if_known": {
       "sangchul_truth_known": "Sangchul came back from the call looking different.\n\n\"That was my son. He wants to drop out.\"\n\nMinjun listened.\nHe used to think bad people only did bad things.\nSangchul wasn't like that.\nThe worry was real. After the call ended, his thumb stayed on his son's name for a long while."
     },
     "choices": [
       {
-        "text": "\"That must be hard.\" — quiet empathy",
+        "text": "“That must be hard.”",
         "result_text": "Sangchul paused, then opened the documents again. \"What can you do. It's just life.\"\n\nAfter that, {name} saw him a little differently. Even under thirty years of experience, there were things like this."
       },
       {
-        "text": "\"What did you do, back then?\" — curious",
+        "text": "“What did you do when he told you?”",
         "result_text": "\"Me? I just kept going.\" He said it looking out the window. \"You see something when you keep going. Easy to say now, looking back.\"\n\nA brief silence fell. Thirty years seemed to live inside it."
       },
       {
-        "text": "\"What does your son want to do?\" — steering toward the son",
-        "result_text": "\"That's the problem — he doesn't know.\" Sangchul said.\n\nIt sounded like something that applied to {name} too, and he couldn't find a word to say."
+        "text": "“What does your son want to do?”",
+        "result_text": "“That's the trouble. He doesn't know,” Sangchul said.\n\n{name} wondered if the same was true of him. He couldn’t answer."
       }
     ]
   },
@@ -272,19 +272,19 @@
   {
     "id": "arc_gangnam_visit_alone",
     "title": "First Time in Gangnam Alone",
-    "description": "Came to Gangnam for the first time with no one else.\n\nThe first glimpse of Gangnam had been a bus-stop ad on the day he arrived in Seoul.\n[A city where your place is waiting.]\nToday he had taken the subway alone all the way to that sentence.\n\nWalked into a café. The Americano was 9,000 won. Just ordered it.\n\nSat by the window and looked outside. Well-dressed people walking fast, not looking at each other.\n\n{name} took a sip of coffee.\nIs this the goal? Or is the goal to blend in here?",
+    "description": "It was his first solo trip to Gangnam.\n\nHis first glimpse of Gangnam had been a bus-stop ad the day he arrived in Seoul.\n[A city where your place is waiting.]\nToday he'd taken the subway here on his own.\n\nAt a café he saw the price of an Americano. 9,000 won. He ordered one anyway.\n\nThrough the window he watched people in good clothes hurry past without looking at one another.\n\n{name} took a sip. Was getting here the point? Or did he want to be one of the people outside?",
     "choices": [
       {
         "text": "\"I will be back here.\" — a silent promise",
-        "result_text": "Finished the coffee and left. On the subway home, changed the lock screen to a photo of the Gangnam street.\n\nTo see it every day."
+        "result_text": "He finished his coffee and left. On the subway home he set a photo of the Gangnam street as his lock screen.\n\nNow he'd see it every day."
       },
       {
-        "text": "\"I'm not even sure this is what I really want.\" — being honest",
-        "result_text": "The coffee went cold. It wasn't that he disliked Gangnam.\nIs this what he actually wants, or is he just refusing to lose? {name} didn't get up until he had finished the cold coffee."
+        "text": "“I’m not even sure I want this.”",
+        "result_text": "The coffee went cold. He liked Gangnam well enough. Did he actually want this, or did he just hate losing? {name} stayed at the table until he’d finished his coffee."
       },
       {
         "text": "Keep the 9,000-won receipt. Plan to look at it again later.",
-        "result_text": "Came home and put the receipt in the desk drawer. Gangnam café. 9,000 won.\n\nFeels like something was confirmed today — just not sure what exactly."
+        "result_text": "At home he put the receipt in his desk drawer. A café in Gangnam. 9,000 won.\n\nHe felt sure he'd found something out today. He couldn't quite say what."
       }
     ]
   },
@@ -397,15 +397,15 @@
     "description": "His net worth had reached 100 million won. The figure was {assets}. {cash_position}. Outstanding loans: {debt}. {name} read the figures again, closed the statement, and opened his contacts.\n\nHe wanted to tell someone. His parents would first ask whether he had done anything dangerous. With a friend, he would probably lower the amount before saying it, afraid it might sound like boasting. Yet he could not immediately think how many friends were still close enough to worry about.\n\nHis thumb drifted over the names. He pressed none of them and turned off the screen. In the black glass, the number vanished and left only his face.",
     "choices": [
       {
-        "text": "Called his father — just to hear his voice.",
+        "text": "Call his father, just to hear his voice.",
         "result_text": "{name} called his father and never mentioned the money.\n\n\"Minjun.\" The pleasure in his father's voice came first. They talked about the weather, meals, and his mother's knee. Nothing important was said; {name} laughed quietly in the right places.\n\nAfter the call, 100 million won was still a number he had shared with no one. But another person's voice had occupied the room a moment ago. That alone made it easier to breathe."
       },
       {
-        "text": "Told no one — decided to keep it to himself.",
+        "text": "Keep the news to himself.",
         "result_text": "The number was his. It needed neither explanation nor witness. {name} closed his contacts and reopened the spreadsheet.\n\nHe marked the 100-million-won cell and entered the next target. The cursor moved right without hesitation. He had begun alone; celebrating alone should be natural too.\n\nAs the night deepened, that sentence grew smoother. No one's name remained in it."
       },
       {
-        "text": "Bought a can of beer alone at the convenience store — a private toast.",
+        "text": "Have a can of beer at the convenience store. A toast to himself.",
         "result_text": "{name} sat in a plastic chair outside the convenience store and opened a beer. Foam flecked the back of his hand. He raised his can a little toward the net-worth figure on his phone.\n\nPeople passed with umbrellas and grocery bags. None of them knew someone here had reached 100 million won today. The beer was warmer than he expected.\n\nWhen the can was empty, he turned off the screen. The celebration was over, but the crush of aluminum sounded unusually loud."
       }
     ]
@@ -458,7 +458,7 @@
     "choices": [
       {
         "text": "Need to keep going — drew up a new plan.",
-        "result_text": "Couldn't sleep. Rebuilt the plan. Acceleration is needed now. This is the phase where money makes money. Can't miss it."
+        "result_text": "He couldn’t sleep. He went over the plan again. Now he had money to put to work, and he didn't want to let the chance pass."
       },
       {
         "text": "Taking today off.",
@@ -466,7 +466,7 @@
       },
       {
         "text": "3 billion looked even further away.",
-        "result_text": "Thought hitting 1 billion would feel freer. Instead, 3 billion came into sharper focus. Just that much more. And that \"much\" was a mountain."
+        "result_text": "He’d expected to feel freer once he reached a billion won. Instead he could see the three-billion target more clearly than ever. Only a little farther, he thought. That little bit looked like a mountain."
       }
     ],
     "description_if_known": {
@@ -530,7 +530,7 @@
       },
       {
         "text": "\"Money has been on my mind a lot lately.\" — said just a little.",
-        "result_text": "\"What kind of thoughts?\" Daeun asked. {name} said \"What I should do from here.\" That was enough. Felt like something was shared even without the numbers."
+        "result_text": "“What’s been on your mind?” Daeun asked.\n“What I’m going to do next,” {name} said.\nThey left it there. He hadn’t given her a single figure, but it felt like he’d told her something."
       },
       {
         "text": "Decided to tell everything — this person can be trusted.",
@@ -604,7 +604,7 @@
   {
     "id": "arc_after_scam",
     "title": "What the Scam Left Behind",
-    "description": "Jaehyuk went dark.\n\nOpened the account and reread the record of the transfer to Jaehyuk. The number was unchanged. Sat alone in the room.\n\nShould be angry, but just felt numb. How could he have trusted him. How did he let this happen.",
+    "description": "Jaehyuk stopped answering.\n\nAlone in his room, he opened his account and checked the transfer to Jaehyuk again. The amount hadn’t changed.\n\nHe thought he ought to be angry. All he felt was numb. How had he trusted that man? How had he…",
     "choices": [
       {
         "text": "Started putting together a new plan.",
@@ -680,11 +680,11 @@
   {
     "id": "arc_night_routine",
     "title": "Late Night Routine",
-    "description": "It was 1 AM.\n\nHyunsu was listening to a lecture; {name} was studying charts. In the same space at the same time, running hard toward completely different things.\n\nWhich direction is the right one — still don't know. Then again, maybe neither of us knows.",
+    "description": "At one in the morning Hyunsu was still listening to an online lecture and {name} was studying charts. They were in the same room, putting the same late hour toward entirely different ends.\n\nWhich of them was going the right way? Maybe neither of them knew.",
     "choices": [
       {
       "text": "Studied until 2 AM.",
-      "result_text": "Eyes were dry and tired. But there was one thing learned today. Felt like it could be put to use tomorrow.",
+      "result_text": "His eyes felt dry and gritty. Still, he’d learned one thing today that he thought he could use tomorrow.",
       "bridge_summary": "Beside the sound of Hyunsu's lecture, he held on to charts and study until two in the morning."
       },
       {
@@ -695,7 +695,7 @@
       {
       "text": "Opened a can of beer instead of the charts.",
       "result_text": "Sometimes this is allowed. Not every night has to be productive. {name} finished the can and closed his eyes.",
-      "bridge_summary": "He opened a beer instead of the charts. Not every night would be converted into output."
+      "bridge_summary": "He opened a beer and left the charts alone. He could have one night to himself."
       }
     ]
   },
@@ -1137,20 +1137,20 @@
     "description": "3 a.m. Sleep would not come. Without turning on the light in his current room, {name} let the calculator screen glow by itself. He entered the distance to his goal, erased it, and left three billion won as the only sharp object in the room.\n\nThere had been a clear reason at first: Father's guarantee fraud, the day he knelt, and the six years spent repaying the debt. On the morning it was finally gone and nothing of his own remained, {name} had decided to build a life no longer shaped by someone else's debt. Three billion won was the form that sentence took.\n\nHe entered his current balance and the time remaining again. The answer was correct, but the longer he looked, the less clear it became what the calculation was proving. There was a distance between reaching Gangnam and believing that he had to reach it. No figure marked it.\n\nThe last taxi passed outside. The small sounds of the room returned. In daylight, the next task and next deadline pushed the question aside. Here, with no one to answer, it stayed until the end.\n\nDid Gangnam have to happen? Spoken aloud, the question sounded like surrender. Read silently, it sounded like the first time he had placed his own goal back in his own hands.\n\nHe could not tell fatigue from maturity or fear. But before closing the calculator tonight, he had to choose which sentence would remain.",
     "choices": [
       {
-        "text": "Pulled out the original reason. Not to forget.",
+        "text": "Go back to the reason I started.",
         "result_text": "{name} pulled the notebook from beneath the calculator and opened its first page. The sentence written after the final repayment was more crooked than the figures, and the corners of the paper had worn smooth under years of handling.\n\nFather. Six years. A guarantee that put someone else's debt under Father's own name. Reading the three again did not tell him whether he felt anger or resolve. So instead of naming the feeling, he wrote down one calculation to verify tomorrow and one block of time to clear for his body.\n\nBeneath three billion won, {name} wrote, \"Do not forget why this began,\" then drew a line to make sure that sentence could not excuse the people he had missed.\n\nWhen he switched off the calculator, the room went dark. Certainty had not returned. But he knew what he would carry when he stood again."
       },
       {
-        "text": "Don't know. Decided to think about it tomorrow.",
+        "text": "Leave the question for tomorrow.",
         "result_text": "{name} wrote no answer. Instead, he captured the screen with the calculation and question visible together, then set the phone facedown.\n\nHe left the notebook open beside the calculator. If the question vanished when he saw the same figures in daylight, it had been exhaustion. If it remained, it belonged to the day as well.\n\nHe set the alarm later and drank a glass of water. The figures stayed against the back of his eyelids for a while, but this time he did not build a new plan to push sleep away.\n\nThe notebook lay open beside the calculator. {name} fell asleep like that."
       },
       {
-        "text": "For the first time, opened the door to: maybe three billion isn't required.",
+        "text": "Consider, for the first time, stopping short of three billion won.",
         "result_text": "{name} drew a vertical line in the notebook. On the left he wrote THREE BILLION WON. On the right: WHAT MUST STILL REMAIN AFTERWARD. As he began filling the second column, time withheld from his body and promises that had closed came first.\n\nThe thought was less frightening than he had expected.\n\n{name} crossed out the word MUST and left three billion won untouched. The goal became slightly smaller. The shape of the person who might reach it became more concrete.\n\nHe closed the calculator before the sky outside grew light. He left the notebook open."
       }
     ],
     "description_if_known": {
-      "daytime_conviction": "3 AM. Couldn't sleep.\n\nA strange thought surfaced. Does Gangnam actually have to happen?\n\nIn the beginning, there was a clear reason. Father's guarantee fraud. Six years. After paying off that debt, he needed to build something of his own. Three billion was the symbol of that.\n\nBut sometimes, three billion looks like just a number now. Whether this is fatigue, maturity, or surrender, he couldn't tell.\n\nOnce before, he had carried a 3 a.m. Conviction into daylight to test it.\nIt held in daylight too.\n{name} opened the note he had written that day. The handwriting was as steady as daylight."
+      "daytime_conviction": "Three in the morning. He still couldn’t sleep.\n\nA strange thought surfaced. Does Gangnam actually have to happen?\n\nIn the beginning, there was a clear reason. Father's guarantee fraud. Six years. After paying off that debt, he needed to build something of his own. Three billion was the symbol of that.\n\nBut sometimes, three billion looks like just a number now. Whether this is fatigue, maturity, or surrender, he couldn't tell.\n\nOnce before, he had carried a three-in-the-morning conviction into daylight to test it.\nIt held in daylight too.\n{name} opened the note he had written that day. His handwriting was as steady as if he’d written it by daylight."
     },
     "description_memory_if_known": {
       "arc_y4_midpoint_receipt_seen": "He unfolded the long sheet he'd tucked inside the front of the notebook and laid it beside the calculator. The display showed how far he still had to go. The paper held the times he'd finished things and the dates he'd missed."
@@ -1225,7 +1225,7 @@
       }
     ],
     "description_if_known": {
-      "gangnam_reason_prove": "Walking down Gangnam-daero.\n\nHe had seen those apartment buildings here in his first year in Seoul.\n\nNow the end was close. Whether or not he reached three billion won, the end of this road was in sight. Strangely, it was not frightening.\n\nOne night, someone had asked: why Gangnam, in the beginning?\nTo prove something. That had been his answer.\nAsked again on this road, the names along the way came to mind before that answer did.",
+      "gangnam_reason_prove": "Walking down Gangnam-daero.\n\nHe had seen those apartment buildings here in his first year in Seoul.\n\nNow the end was close. Whether or not he reached three billion won, the end of this road was in sight. Strangely, it was not frightening.\n\nOne night, someone had asked: why Gangnam, in the beginning?\nTo prove something. That had been his answer.\nHere on Gangnam-daero he asked himself the question again. This time he thought of the people he’d met before he thought of what he’d wanted to prove.",
       "gangnam_reason_uncertain": "Walking down Gangnam-daero.\n\nHe had seen those apartment buildings here in his first year in Seoul.\n\nNow the end was close. Whether or not he reached three billion won, the end of this road was in sight. Strangely, it was not frightening.\n\nOne night, asked why Gangnam, he had answered: I don't know.\nWith the end close, he still did not know.\nBut he did not hate the road he had walked without knowing.",
       "happy_consistent": "Walking down Gangnam-daero.\n\nHe had seen those apartment buildings here in his first year in Seoul.\n\nNow the end was close. Whether or not he reached three billion won, the end of this road was in sight. Strangely, it was not frightening.\n\nOnce, he had asked himself whether he was happy and answered yes.\nThe answer had not changed, regardless of the number.",
       "happy_faded": "Walking down Gangnam-daero.\n\nHe had seen those apartment buildings here in his first year in Seoul.\n\nNow the end was close. Whether or not he reached three billion won, the end of this road was in sight. Strangely, it was not frightening.\n\nThere had been a time when he answered yes to being happy. Somewhere along the way the answer blurred.\nAt the crosswalk, {name} let one light go by.",
@@ -1594,11 +1594,11 @@
         "result_text": "Telling anyone would mean explaining only the number. {name} pocketed his phone and went down to the convenience store. He chose the 15,000-won ice cream he usually passed over.\n\nBack home, cold mist clung to his fingers as he opened it. The first bite was too sweet. From the second, it tasted like ordinary ice cream.\n\nHe liked that no one knew what he was celebrating. Long after it was gone, the wooden stick remained in his hand."
       },
       {
-        "text": "Dial Father's number — knowing it will not connect.",
+        "text": "Dial his father’s number even though the call won’t go through.",
         "result_text": "{name} tapped the name saved as Father. He even prepared a sentence for the amount. After a short signal, however, a recording said the number could not be reached.\n\nHe knew the recording and did not need to hear it through. When he ended the call, the outgoing log held one new timestamp. This was not an unanswered call. There was no one left who could answer.\n\nThe value on the screen hadn't changed. The sentence he had prepared never left his mouth."
       },
       {
-        "text": "Set the next target immediately — 500 million.",
+        "text": "Set a new target. 500 million won.",
         "result_text": "On paper, {name} wrote 500,000 won, 50 million won, then 500 million won. The next box held 3 billion won. Arrows between them made a staircase.\n\nInstead of marking 50 million as a victory, he underlined it and began calculating the next step. The pleasure had nowhere to linger.\n\nAn impossible wall had divided into several ledges. The 3 billion won on the top step pressed against the edge of the paper."
       }
     ]
@@ -1647,15 +1647,15 @@
     "description": "3 AM. Sleep would not come.\n\nA folded medicine packet lay at one side of the desk. Father was younger in the photograph than he had sounded on their last call. Minjun kept his eyes on the calculator so he would not look at the empty chair.\n\nThere had been a clear reason at first. Father's guarantee fraud. Six years. After paying off that debt, he needed to build something of his own. Three billion won had been the symbol.\n\nBut if he was still chasing the same number now that Father was gone, who was he trying to show it to? Exhaustion, grief, or forgetting how to stop. At 3 AM he could not tell them apart.",
     "choices": [
       {
-        "text": "Pulled out the original reason. Not to forget.",
+        "text": "Go back to the reason I started.",
         "result_text": "{name} pulled the notebook from beneath the calculator and opened its first page. The sentence written after the final repayment was more crooked than the figures, and the corners of the paper had worn smooth under years of handling.\n\nFather. Six years. A guarantee that put someone else's debt under Father's own name. Reading the three again did not tell him whether he felt anger or resolve. So instead of naming the feeling, he wrote down one calculation to verify tomorrow and one block of time to clear for his body.\n\nBeneath three billion won, {name} wrote, \"Do not forget why this began,\" then drew a line to make sure that sentence could not excuse the people he had missed.\n\nWhen he switched off the calculator, the room went dark. Certainty had not returned. But he knew what he would carry when he stood again."
       },
       {
-        "text": "Don't know. Decided to think about it tomorrow.",
+        "text": "Leave the question for tomorrow.",
         "result_text": "{name} wrote no answer. Instead, he captured the screen with the calculation and question visible together, then set the phone facedown.\n\nHe left the notebook open beside the calculator. If the question vanished when he saw the same figures in daylight, it had been exhaustion. If it remained, it belonged to the day as well.\n\nHe set the alarm later and drank a glass of water. The figures stayed against the back of his eyelids for a while, but this time he did not build a new plan to push sleep away.\n\nThe notebook lay open beside the calculator. {name} fell asleep like that."
       },
       {
-        "text": "For the first time, opened the door to: maybe three billion isn't required.",
+        "text": "Consider, for the first time, stopping short of three billion won.",
         "result_text": "{name} drew a vertical line in the notebook. On the left he wrote THREE BILLION WON. On the right: WHAT MUST STILL REMAIN AFTERWARD. As he began filling the second column, time withheld from his body and promises that had closed came first.\n\nThe thought was less frightening than he had expected.\n\n{name} crossed out the word MUST and left three billion won untouched. The goal became slightly smaller. The shape of the person who might reach it became more concrete.\n\nHe closed the calculator before the sky outside grew light. He left the notebook open."
       }
     ],
