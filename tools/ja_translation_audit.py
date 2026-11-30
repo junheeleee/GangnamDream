@@ -140,11 +140,48 @@ def check_scope(
     rows, blueprint = collector()
     entries = {entry.key: entry for entry in rows}
     before = len(errors)
+    if name == "events":
+        blueprint = index_event_files(blueprint, "source", errors)
+        actual = index_event_files(actual, "ja", errors)
+        for filename in sorted(blueprint.keys() & actual.keys()):
+            expected = blueprint[filename]
+            translated = actual[filename]
+            shared = expected.keys() & translated.keys()
+            if [event_id for event_id in expected if event_id in shared] != [
+                event_id for event_id in translated if event_id in shared
+            ]:
+                errors.append(f"events.{filename}: shared event IDs are out of order")
     walk_blueprint(name, blueprint, actual, entries, errors)
     print(
         f"JA_AUDIT_SCOPE name={name} strings={len(rows)} errors={len(errors)-before}"
     )
     return len(rows)
+
+
+def index_event_files(
+    files: dict[str, Any], language: str, errors: list[str],
+) -> dict[str, dict[str, Any]]:
+    # DataRegistry merges events by ID but merges an event's choices by position.
+    indexed = {}
+    seen: dict[str, str] = {}
+    for filename, rows in files.items():
+        records = {}
+        indexed[filename] = records
+        if not isinstance(rows, list):
+            errors.append(f"events.{filename} ({language}): expected event array")
+            continue
+        for index, row in enumerate(rows):
+            event_id = row.get("id") if isinstance(row, dict) else None
+            if not isinstance(event_id, str) or not event_id:
+                errors.append(f"events.{filename}[{index}] ({language}): missing event ID")
+                continue
+            if event_id in seen:
+                errors.append(
+                    f"events.{filename}[{index}] ({language}): duplicate {event_id} in {seen[event_id]}"
+                )
+            seen[event_id] = filename
+            records[event_id] = row
+    return indexed
 
 
 def _demo_runtime(errors: list[str]) -> tuple[dict[str, Any], dict[str, Any]]:

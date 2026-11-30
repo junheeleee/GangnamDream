@@ -14,6 +14,33 @@ import full_game_localization as tool
 
 
 class ExchangeTests(unittest.TestCase):
+    def test_japanese_event_comparison_tracks_ids_but_preserves_choice_order(self):
+        import ja_translation_audit as ja
+
+        def event(key):
+            return {"id": key, "choices": [{"result": "left"}, {"result": "right"}]}
+
+        def check(rows):
+            errors = []
+            with patch("builtins.print"):
+                ja.check_scope("events", lambda: ([], {"test.json": [event(k) for k in "abc"]}),
+                               {"test.json": rows}, errors)
+            return errors
+
+        self.assertEqual(check([event("a"), event("c")]),
+                         ["events.test.json: key mismatch missing=['b'] extra=[]"])
+        self.assertEqual(check([event("c"), event("b"), event("a")]),
+                         ["events.test.json: shared event IDs are out of order"])
+        changed = event("c")
+        changed["choices"].reverse()
+        changed_errors = check([event("a"), event("b"), changed])
+        self.assertEqual(len(changed_errors), 2)
+        self.assertTrue(all("test.json.c.choices[" in message for message in changed_errors))
+        malformed = check([event("a"), event("a"), {}, event("d")])
+        self.assertTrue(any("duplicate a" in message for message in malformed))
+        self.assertTrue(any("missing event ID" in message for message in malformed))
+        self.assertTrue(any("missing=['b', 'c'] extra=['d']" in message for message in malformed))
+
     def _current_mingi_invitation(self, locale):
         source = ("고등학교 동창 민기에게서 청첩장이 왔다.\n\n"
                   "아파트 사진도 단톡방에 올라온다. '드디어 내 집 마련!' 좋아요를 누르다가 멈췄다. "
