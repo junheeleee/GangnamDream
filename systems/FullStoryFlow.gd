@@ -17,6 +17,8 @@ const MAX_TURN := 8
 const THIRD_MONTH_MAX_TURN := 12
 # SaveManager.save_game retains this many event-log entries, not the full run.
 const SAVED_EVENT_LOG_LIMIT := 100
+const INSTALLMENT := {"money": 75000, "health": -1, "mental": -1}
+const COMMISSION_CLIENT := "callback_freelance_second_client"
 const ROUTINE_SOURCE := "automatic_livelihood_recovery"
 const APPROVED_UNEMPLOYED := {"money": 70000, "health": -1, "mental": 1}
 const APPROVED_EMPLOYED := {"work_performance": 1, "mental": 1}
@@ -524,8 +526,12 @@ static func apply_background_for_turn(expected_turn: int) -> bool:
 	# receipt fails closed; it never licenses a second application.
 	receipts[turn_key] = receipt.duplicate(true)
 	_store(state)
+	var scheduled := ["livelihood", "recovery"]
+	if _installment_due(state, expected_turn):
+		scheduled.append("side_work")
+		effects["side_work"] = INSTALLMENT
 	var total: Dictionary = {}
-	for kind in ["livelihood", "recovery"]:
+	for kind in scheduled:
 		var requested: Dictionary = effects[kind]
 		var before := _background_stat_snapshot()
 		GameState.apply_effects(requested)
@@ -548,6 +554,39 @@ static func apply_background_for_turn(expected_turn: int) -> bool:
 	(state["routine_receipts"] as Dictionary)[turn_key] = receipt
 	_store(state)
 	return true
+
+
+static func _commission_week_free(state: Dictionary, week: int) -> bool:
+	if week in range(188, 193) or week >= 238:
+		return false
+	for entry in state["read_receipts"].get(str(week), []):
+		var id := str(entry["event_id"])
+		if id.begins_with("arc_date_") or id.begins_with("arc_season_") or "first_kiss" in id \
+				or "wedding_night" in id or "wedding_day" in id \
+				or id.begins_with("arc_father_passing") or "hospital" in id:
+			return false
+	return true
+
+
+static func _commission_accepted_week(state: Dictionary) -> int:
+	for key in state["read_receipts"]:
+		var decision := _read_record(state, int(key), COMMISSION_CLIENT)
+		if int(decision.get("choice_index", -1)) == 2:
+			return int(key)
+	return 0
+
+
+static func _installment_due(state: Dictionary, week: int) -> bool:
+	if state.get("profile") != PROFILE_FULL or not GameState.flags.get("freelance_installments", false):
+		return false
+	var accepted := _commission_accepted_week(state)
+	if accepted == 0 or week <= accepted or not _commission_week_free(state, week):
+		return false
+	var delivered := 0
+	for receipt in state["routine_receipts"].values():
+		if receipt["units"].size() == 3:
+			delivered += 1
+	return delivered < 4
 
 
 static func complete_turn(expected_turn: int) -> bool:
@@ -916,19 +955,21 @@ static func _valid_routine_receipt(receipt: Dictionary, at_turn: int) -> bool:
 			or receipt.get("status", null) != "applied" \
 			or not receipt.get("effects", null) is Dictionary \
 			or not receipt.get("units", null) is Array \
-			or (receipt["units"] as Array).size() != 2:
+			or (receipt["units"] as Array).size() not in [2, 3]:
 		return false
 	var approved: Dictionary = APPROVED_UNEMPLOYED \
 		if str(receipt["job_id"]).is_empty() else APPROVED_EMPLOYED
 	var total: Dictionary = {}
 	var previous_after: Dictionary = {}
-	for unit_index in range(2):
+	var kinds := ["livelihood", "recovery", "side_work"]
+	var approved_units := [approved, APPROVED_RECOVERY, INSTALLMENT]
+	for unit_index in (receipt["units"] as Array).size():
 		var raw_unit: Variant = (receipt["units"] as Array)[unit_index]
 		if not raw_unit is Dictionary:
 			return false
 		var unit: Dictionary = raw_unit
-		var kind := "livelihood" if unit_index == 0 else "recovery"
-		var requested: Dictionary = approved if unit_index == 0 else APPROVED_RECOVERY
+		var kind: String = kinds[unit_index]
+		var requested: Dictionary = approved_units[unit_index]
 		if unit.get("kind", null) != kind \
 				or not _effect_values_match(unit.get("requested_effects", null), requested) \
 				or not unit.get("effects", null) is Dictionary \
@@ -1000,6 +1041,7 @@ static func _valid_state(state: Dictionary) -> bool:
 				or not _integer_equals((raw as Dictionary).get("next_turn", null), at_turn + 1) \
 				or not routines.has(str(at_turn)):
 			return false
+	var delivery_weeks: Array[int] = []
 	for raw_key in routines:
 		if not raw_key is String or not str(raw_key).is_valid_int():
 			return false
@@ -1012,6 +1054,8 @@ static func _valid_state(state: Dictionary) -> bool:
 			return false
 		if not _valid_routine_receipt(raw as Dictionary, at_turn):
 			return false
+		if raw["units"].size() == 3:
+			delivery_weeks.append(at_turn)
 	var reads: Dictionary = state["read_receipts"]
 	var applied_sequences: Dictionary = {}
 	for raw_key in reads:
@@ -1037,6 +1081,13 @@ static func _valid_state(state: Dictionary) -> bool:
 				if applied_sequences.has(sequence):
 					return false
 				applied_sequences[sequence] = true
+	if not delivery_weeks.is_empty():
+		var accepted := _commission_accepted_week(state)
+		if state.get("profile") != PROFILE_FULL or accepted == 0 or delivery_weeks.size() > 4:
+			return false
+		for week in delivery_weeks:
+			if week <= accepted or not _commission_week_free(state, week):
+				return false
 	for at_turn in range(1, last + 1):
 		if not _required_reads_closed(state, at_turn):
 			return false

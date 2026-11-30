@@ -805,6 +805,7 @@ func _full_story_record_month_cash_closing(snap: Dictionary) -> void:
 	var baseline: float = float(opening["money"]) if complete_month else float(snap["money_before"])
 	var baseline_turn: int = first_turn if complete_month else GameState.turn
 	var routine_cash: float = 0.0
+	var installment_cash: float = 0.0
 	var receipts: Dictionary = FULL_STORY_FLOW.snapshot()["routine_receipts"]
 	var found_partial_start := complete_month
 	for routine_turn in range(first_turn, GameState.turn + 1):
@@ -821,6 +822,11 @@ func _full_story_record_month_cash_closing(snap: Dictionary) -> void:
 				found_partial_start = true
 		if found_partial_start:
 			routine_cash += float((receipt.get("effects", {}) as Dictionary).get("money", 0.0))
+			for unit in units:
+				if unit.get("kind") == "side_work":
+					var delivered := float(unit["effects"]["money"])
+					installment_cash += delivered
+					routine_cash -= delivered
 	var housing: float = float(snap["housing_expense"])
 	var interest: float = float(snap["loan_interest"])
 	# Match the existing owner's single settlement of income minus housing;
@@ -839,7 +845,7 @@ func _full_story_record_month_cash_closing(snap: Dictionary) -> void:
 	var first_activity_turn := first_turn if complete_month else baseline_turn + 1
 	var activity_receipts: Dictionary = FULL_STORY_FLOW.snapshot().get("activity_receipts", {})
 	view["pending"]["activity_cash"] = _month_activity_cash(activity_receipts, first_activity_turn, GameState.turn)
-	var side_cash := 0.0
+	var side_cash := installment_cash
 	var first_side_payment := 0
 	var family_medical_cash := 0.0
 	for entry in GameState.event_log:
