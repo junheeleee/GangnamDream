@@ -20,6 +20,7 @@ Do not load full logs, release notes, archives, or unrelated active orders by de
 
 ## Work
 
+- Work in batches (`DECISIONS` 2026-11-30): declare 5–10 small fixes in one commit, record them once at the end, and run the push checks once. Read big files (`MainGame.gd`, `StoryMode.gd`, event JSON) by `rg -n` and line range, not whole.
 - For substantial work, mark the queue item `[~] 착수 — 만지는 파일: ...`, commit, and push before implementation.
 - Search `docs/DECISIONS.md` by topic instead of reading it whole.
 - Treat runtime as evidence. If it conflicts with a domain owner, determine whether the code or document is stale and align both deliberately.
@@ -33,7 +34,7 @@ Do not load full logs, release notes, archives, or unrelated active orders by de
 
 Read `docs/WORK_UNIT.md` for the current delegated decision authority before applying any user-approval wait below. Keep authority separate from actual human/native/physical observation; delegated in-scope decisions need evidence and scoped declarations, not repeated user signatures.
 
-`docs/PROPOSALS.md` owns the rules. Read it before your first proposal, not this skill — a copy here would go stale.
+`docs/PROPOSALS.md` owns the rules. Before your first proposal read its rules and format (down to `## 열린 제안`), not this skill — a copy here would go stale. The closed history below that is not needed.
 
 Three ways to handle what you find while working. **Most findings are the first kind.**
 
@@ -49,7 +50,7 @@ Every proposal carries a recommendation. Listing options without choosing hands 
 
 ## Verify
 
-**Let the repository choose the checks. Do not run the full audit while iterating** — it takes about ten minutes, and `audit_select` resolves a docs-only change in under a second.
+**Let the repository choose the checks. Do not run the full audit while iterating** — it takes 1–1.7 hours in CI, and `audit_select` resolves a docs-only change in under a second.
 
 ```bash
 python3 tools/audit_select.py --base main   # 변경이 요구하는 검사만 고른다
@@ -61,14 +62,18 @@ Use `audit_select.py --list -- <paths...>` to inspect the selection only; omitti
 
 When approved prose replaces a fact-guard phrase, check the affected required/forbidden literals and real-object negative tests together; preserve the fact boundary without requiring the deleted wording.
 
-Before completion:
+Before each push (once per batch, `DECISIONS` 2026-11-29·11-30):
 
 ```bash
+python3 tools/chapter5_human_reject_audit.py
+python3 tools/narrative_continuity_audit.py
 python3 tools/context_manifest_check.py
-GODOT=/usr/local/bin/godot ./tools/audit.sh
-python3 tools/en_coverage_check.py
+python3 tools/audit_select.py --base main
+python3 tools/en_coverage_check.py   # Korean/English surface changed
 git diff --check
 ```
+
+Run the full `tools/audit.sh` only where `CLAUDE.md` 검증 says so (active order names a shared schema/scheduler/ending change, chapter approval, demo/full RC). CI runs it on every push anyway.
 
 `docs/STATUS.md` is generated, never hand-edited. CI reports staleness as an advisory warning; generator errors still block. Regenerate when an updated view is needed, optionally alongside substantive work, never as a required STATUS-only follow-up commit. Strict `--check` remains available for an explicit freshness check:
 
@@ -99,3 +104,4 @@ Even `--check-only` can touch the real recovery lock and cannot validate autoloa
 3. Update only the owner ledger required by the change.
 4. Mark the queue item complete or state its real remaining gate.
 5. Stage only intended files, commit, and push the current branch.
+6. Write the next starting point in the queue/active order and end the session; the next batch starts fresh from `CLAUDE.md`.
