@@ -1,0 +1,705 @@
+source_path	source_bytes	import_or_uid	reference_class	example_reference	literal_source_files
+assets/AMUSEMENT_PARK_VISUAL_BIBLE.md	4453		documentation_or_license		0
+assets/ASSET_INDEX.md	78341		documentation_or_license	content/meta/release_content_inventory.json	3
+assets/BREAKUP_VISUAL_BIBLE.md	3546		documentation_or_license		0
+assets/CAST_TIME_VISUAL_BIBLE.md	7603		documentation_or_license		0
+assets/CHAPTER5_LOCATION_VISUAL_BIBLE.md	39295		documentation_or_license		0
+assets/CHAPTER5_MEETING_VISUAL_BIBLE.md	4360		documentation_or_license		0
+assets/CHARACTER_VISUAL_BIBLE.md	36777		documentation_or_license	tools/audit_scope.json	1
+assets/CODEX_IMAGE_REQUEST.md	11217		documentation_or_license		0
+assets/COMMITMENT_VISUAL_BIBLE.md	9763		documentation_or_license		0
+assets/CONVENIENCE_STORE_VISUAL_BIBLE.md	7263		documentation_or_license		0
+assets/ENDING_COMPLETE_VISUAL_BIBLE.md	7639		documentation_or_license	tools/ending_distinctness_audit.py	1
+assets/ENDING_P0_VISUAL_BIBLE.md	9681		documentation_or_license		0
+assets/ENDING_P1_VISUAL_BIBLE.md	21729		documentation_or_license		0
+assets/FATHER_BELONGINGS_VISUAL_BIBLE.md	15037		documentation_or_license		0
+assets/FIRST_BILL_VISUAL_BIBLE.md	4990		documentation_or_license		0
+assets/FIRST_MORNING_VISUAL_BIBLE.md	4723		documentation_or_license		0
+assets/FIRST_SNOW_VISUAL_BIBLE.md	2410		documentation_or_license		0
+assets/GOSHIWON_VISUAL_BIBLE.md	6518		documentation_or_license		0
+assets/HOMETOWN_VISUAL_BIBLE.md	3392		documentation_or_license		0
+assets/IMAGE_GENERATION_TASK.md	4093		documentation_or_license		0
+assets/IMAGE_PROMPTS.md	142987		documentation_or_license	content/meta/release_content_inventory.json	2
+assets/NAMSAN_VISUAL_BIBLE.md	4404		documentation_or_license		0
+assets/OFFICE_INTERVIEW_VISUAL_BIBLE.md	2683		documentation_or_license		0
+assets/ROUTINE_VIGNETTE_VISUAL_BIBLE.md	8374		documentation_or_license		0
+assets/VEHICLE_VISUAL_BIBLE.md	3382		documentation_or_license		0
+assets/VISUAL_AUDIO_UPGRADE_BRIEF.md	28393		documentation_or_license		0
+assets/WARDROBE_SEASON_AUDIT.md	6826		documentation_or_license		0
+assets/audio/AUDIO_PROMPTS.md	5524		documentation_or_license		0
+assets/audio/AUDIO_SOURCE_LEDGER.md	5339		documentation_or_license	content/meta/release_content_inventory.json	1
+assets/audio/AUDIO_SOURCE_MANIFEST.json	183314		data_literal	content/meta/release_content_inventory.json	4
+assets/audio/AUDIO_THIRD_PARTY_NOTICES.md	4494		documentation_or_license	content/meta/third_party_notices.json	2
+assets/audio/amb_amusement_park.wav	1997772	import	engine_literal	autoloads/BGMPlayer.gd	3
+assets/audio/amb_apartment_room.wav	1997772	import	engine_literal	autoloads/BGMPlayer.gd	4
+assets/audio/amb_cafe_room.wav	1997772	import	engine_literal	autoloads/BGMPlayer.gd	2
+assets/audio/amb_car_interior.wav	1997772	import	engine_literal	autoloads/BGMPlayer.gd	2
+assets/audio/amb_casino_floor.wav	1997772	import	engine_literal	autoloads/BGMPlayer.gd	2
+assets/audio/amb_cherry_blossom.wav	1997772	import	engine_literal	autoloads/BGMPlayer.gd	2
+assets/audio/amb_company_dinner.wav	1997772	import	engine_literal	autoloads/BGMPlayer.gd	2
+assets/audio/amb_convenience_store.wav	1997772	import	engine_literal	autoloads/BGMPlayer.gd	2
+assets/audio/amb_family_home.wav	1997772	import	engine_literal	autoloads/BGMPlayer.gd	2
+assets/audio/amb_fine_dust_city.wav	1997772	import	engine_literal	autoloads/BGMPlayer.gd	2
+assets/audio/amb_goshiwon_hallway.wav	1997772	import	engine_literal	autoloads/BGMPlayer.gd	2
+assets/audio/amb_goshiwon_room.wav	1997772	import	engine_literal	autoloads/BGMPlayer.gd	2
+assets/audio/amb_gym_room.wav	1997772	import	engine_literal	autoloads/BGMPlayer.gd	2
+assets/audio/amb_hagwon_street.wav	1997772	import	engine_literal	autoloads/BGMPlayer.gd	2
+assets/audio/amb_hangang_riverside.wav	1997772	import	engine_literal	autoloads/BGMPlayer.gd	2
+assets/audio/amb_heatwave_city.wav	1997772	import	engine_literal	autoloads/BGMPlayer.gd	2
+assets/audio/amb_highway_traffic.wav	1997772	import	engine_literal	autoloads/BGMPlayer.gd	2
+assets/audio/amb_hospital_room.wav	1997772	import	engine_literal	autoloads/BGMPlayer.gd	2
+assets/audio/amb_human_cafe.wav	1587644	import	engine_literal	autoloads/BGMPlayer.gd	3
+assets/audio/amb_human_casino.wav	1587644	import	engine_literal	autoloads/BGMPlayer.gd	3
+assets/audio/amb_human_convenience.wav	1587644	import	engine_literal	autoloads/BGMPlayer.gd	3
+assets/audio/amb_human_leisure.wav	1587644	import	engine_literal	autoloads/BGMPlayer.gd	3
+assets/audio/amb_human_public_interior.wav	1587644	import	engine_literal	autoloads/BGMPlayer.gd	3
+assets/audio/amb_human_racetrack.wav	1587644	import	engine_literal	autoloads/BGMPlayer.gd	3
+assets/audio/amb_human_street.wav	1587644	import	engine_literal	autoloads/BGMPlayer.gd	3
+assets/audio/amb_human_thin_wall.wav	1587644	import	engine_literal	autoloads/BGMPlayer.gd	3
+assets/audio/amb_human_transit.wav	1587644	import	engine_literal	autoloads/BGMPlayer.gd	3
+assets/audio/amb_human_wedding.wav	1587644	import	engine_literal	autoloads/BGMPlayer.gd	3
+assets/audio/amb_jjimjilbang.wav	1997772	import	engine_literal	autoloads/BGMPlayer.gd	2
+assets/audio/amb_ktx_rail.wav	1940444	import	engine_literal	autoloads/BGMPlayer.gd	2
+assets/audio/amb_library_room.wav	1997772	import	engine_literal	autoloads/BGMPlayer.gd	2
+assets/audio/amb_military_gate.wav	1997772	import	engine_literal	autoloads/BGMPlayer.gd	2
+assets/audio/amb_night_bus.wav	1997772	import	engine_literal	autoloads/BGMPlayer.gd	2
+assets/audio/amb_office_room.wav	1997772	import	engine_literal	autoloads/BGMPlayer.gd	2
+assets/audio/amb_oneroom_room.wav	1997772	import	engine_literal	autoloads/BGMPlayer.gd	2
+assets/audio/amb_open_chat_room.wav	1997772	import	engine_literal	autoloads/BGMPlayer.gd	2
+assets/audio/amb_pc_bang.wav	1997772	import	engine_literal	autoloads/BGMPlayer.gd	2
+assets/audio/amb_public_office.wav	1997772	import	engine_literal	autoloads/BGMPlayer.gd	2
+assets/audio/amb_racetrack_crowd.wav	1997772	import	engine_literal	autoloads/BGMPlayer.gd	2
+assets/audio/amb_rain_room.wav	1997772	import	engine_literal	autoloads/BGMPlayer.gd	2
+assets/audio/amb_saju_cafe.wav	1997772	import	engine_literal	autoloads/BGMPlayer.gd	2
+assets/audio/amb_school_hall.wav	1997772	import	engine_literal	autoloads/BGMPlayer.gd	2
+assets/audio/amb_seaside.wav	1997772	import	engine_literal	autoloads/BGMPlayer.gd	2
+assets/audio/amb_seoul_rain.wav	1997772	import	engine_literal	autoloads/BGMPlayer.gd	2
+assets/audio/amb_seoul_street.wav	1997772	import	engine_literal	autoloads/BGMPlayer.gd	2
+assets/audio/amb_seoul_subway_onboard.wav	396944	import	engine_literal	autoloads/BGMPlayer.gd	3
+assets/audio/amb_subway_platform.wav	1997772	import	engine_literal	autoloads/BGMPlayer.gd	2
+assets/audio/amb_summer_night.wav	1997772	import	engine_literal	autoloads/BGMPlayer.gd	2
+assets/audio/amb_train_interior.wav	1997772	import	engine_literal	autoloads/BGMPlayer.gd	2
+assets/audio/amb_wedding_hall.wav	1997772	import	engine_literal	autoloads/BGMPlayer.gd	2
+assets/audio/amb_winter_wind.wav	1997772	import	engine_literal	autoloads/BGMPlayer.gd	2
+assets/audio/bgm_ambition.ogg	966903	import	engine_literal	autoloads/BGMPlayer.gd	3
+assets/audio/bgm_apartment.ogg	890239	import	engine_literal	autoloads/BGMPlayer.gd	2
+assets/audio/bgm_casino_floor.ogg	551924	import	engine_literal	autoloads/BGMPlayer.gd	3
+assets/audio/bgm_casino_table.ogg	704520	import	engine_literal	autoloads/BGMPlayer.gd	3
+assets/audio/bgm_crisis.ogg	1092485	import	engine_literal	autoloads/BGMPlayer.gd	2
+assets/audio/bgm_daeun.ogg	1171823	import	engine_literal	autoloads/BGMPlayer.gd	3
+assets/audio/bgm_ending.ogg	1080765	import	engine_literal	autoloads/BGMPlayer.gd	2
+assets/audio/bgm_family.ogg	1207667	import	engine_literal	autoloads/BGMPlayer.gd	3
+assets/audio/bgm_first_kiss.ogg	1644470	import	engine_literal	autoloads/BGMPlayer.gd	1
+assets/audio/bgm_gosiwon.ogg	1056877	import	engine_literal	autoloads/BGMPlayer.gd	2
+assets/audio/bgm_grief.ogg	1242119	import	engine_literal	autoloads/BGMPlayer.gd	2
+assets/audio/bgm_hyunsu.ogg	1103061	import	engine_literal	autoloads/BGMPlayer.gd	3
+assets/audio/bgm_intimate.ogg	1174531	import	engine_literal	autoloads/BGMPlayer.gd	2
+assets/audio/bgm_jiyeon.ogg	1121506	import	engine_literal	autoloads/BGMPlayer.gd	3
+assets/audio/bgm_main.ogg	833925	import	engine_literal	autoloads/BGMPlayer.gd	3
+assets/audio/bgm_menu.ogg	1014696	import	engine_literal	autoloads/BGMPlayer.gd	2
+assets/audio/bgm_notebook.ogg	2068314	import	engine_literal	autoloads/BGMPlayer.gd	2
+assets/audio/bgm_notebook_memory.ogg	272437	import	engine_literal	autoloads/BGMPlayer.gd	2
+assets/audio/bgm_reckoning.ogg	1036589	import	engine_literal	autoloads/BGMPlayer.gd	4
+assets/audio/bgm_survival.ogg	1000893	import	engine_literal	autoloads/BGMPlayer.gd	3
+assets/audio/bgm_victory.ogg	1048699	import	engine_literal	autoloads/BGMPlayer.gd	4
+assets/audio/bgm_wedding_processional.ogg	1021858	import	engine_literal	autoloads/BGMPlayer.gd	2
+assets/audio/bgm_wonder.ogg	1067635	import	engine_literal	autoloads/BGMPlayer.gd	2
+assets/audio/convert_bgm.sh	2345		production_tool		0
+assets/audio/sfx_bicycle_impact.wav	84018	import	engine_literal	autoloads/AudioManager.gd	3
+assets/audio/sfx_big_wheel_tick.wav	14942	import	engine_literal	autoloads/AudioManager.gd	3
+assets/audio/sfx_bus_arrival.wav	130352	import	engine_literal	autoloads/AudioManager.gd	3
+assets/audio/sfx_buy.wav	17234	import	engine_literal	autoloads/AudioManager.gd	2
+assets/audio/sfx_card_deal.wav	26480	import	engine_literal	autoloads/AudioManager.gd	3
+assets/audio/sfx_card_flip.wav	37088	import	engine_literal	autoloads/AudioManager.gd	3
+assets/audio/sfx_card_shuffle.wav	110294	import	engine_literal	autoloads/AudioManager.gd	3
+assets/audio/sfx_casino_bet.wav	17234	import	engine_literal	autoloads/AudioManager.gd	2
+assets/audio/sfx_casino_card.wav	21226	import	engine_literal	autoloads/AudioManager.gd	2
+assets/audio/sfx_casino_coin.wav	31796	import	engine_literal	autoloads/AudioManager.gd	2
+assets/audio/sfx_casino_jackpot.wav	19218	import	engine_literal	autoloads/AudioManager.gd	2
+assets/audio/sfx_casino_lose.wav	19018	import	engine_literal	autoloads/AudioManager.gd	2
+assets/audio/sfx_casino_reel.wav	33560	import	engine_literal	autoloads/AudioManager.gd	2
+assets/audio/sfx_casino_spin.wav	66194	import	engine_literal	autoloads/AudioManager.gd	3
+assets/audio/sfx_casino_win.wav	16144	import	engine_literal	autoloads/AudioManager.gd	2
+assets/audio/sfx_chip_collect.wav	20074	import	engine_literal	autoloads/AudioManager.gd	3
+assets/audio/sfx_chip_place.wav	17234	import	engine_literal	autoloads/AudioManager.gd	3
+assets/audio/sfx_choice_made.wav	15920	import	engine_literal	autoloads/AudioManager.gd	3
+assets/audio/sfx_civil_defense_siren.wav	264644	import	engine_literal	autoloads/AudioManager.gd	2
+assets/audio/sfx_click.wav	13288	import	engine_literal	autoloads/AudioManager.gd	5
+assets/audio/sfx_close.wav	16016	import	engine_literal	autoloads/AudioManager.gd	3
+assets/audio/sfx_cloth_shift.wav	56498	import	engine_literal	autoloads/AudioManager.gd	2
+assets/audio/sfx_cup_set.wav	16300	import	engine_literal	autoloads/AudioManager.gd	3
+assets/audio/sfx_dice_cup_shake.wav	94532	import	engine_literal	autoloads/AudioManager.gd	3
+assets/audio/sfx_dice_roll.wav	32142	import	engine_literal	autoloads/AudioManager.gd	3
+assets/audio/sfx_distant_fireworks.wav	345930	import	engine_literal	autoloads/AudioManager.gd	2
+assets/audio/sfx_document_scan.wav	127086	import	engine_literal	autoloads/AudioManager.gd	4
+assets/audio/sfx_document_stamp.wav	19618	import	engine_literal	autoloads/AudioManager.gd	4
+assets/audio/sfx_door_latch.wav	90960	import	engine_literal	autoloads/AudioManager.gd	3
+assets/audio/sfx_ending_stinger_bad.wav	238184	import	engine_literal	autoloads/AudioManager.gd	3
+assets/audio/sfx_ending_stinger_good.wav	211724	import	engine_literal	autoloads/AudioManager.gd	4
+assets/audio/sfx_ending_stinger_legend.wav	264644	import	engine_literal	autoloads/AudioManager.gd	2
+assets/audio/sfx_event_new.wav	40616	import	engine_literal	autoloads/AudioManager.gd	3
+assets/audio/sfx_footsteps_hall.wav	27420	import	engine_literal	autoloads/AudioManager.gd	3
+assets/audio/sfx_game_over.wav	78870	import	engine_literal	autoloads/AudioManager.gd	2
+assets/audio/sfx_horse_gallop.wav	201572	import	engine_literal	autoloads/AudioManager.gd	3
+assets/audio/sfx_housing_up.wav	95370	import	engine_literal	autoloads/AudioManager.gd	2
+assets/audio/sfx_ink_close.wav	19448	import	engine_literal	autoloads/AudioManager.gd	2
+assets/audio/sfx_ink_confirm.wav	14156	import	engine_literal	autoloads/AudioManager.gd	2
+assets/audio/sfx_ink_decision.wav	31796	import	engine_literal	autoloads/AudioManager.gd	2
+assets/audio/sfx_ink_move.wav	8424	import	engine_literal	autoloads/AudioManager.gd	2
+assets/audio/sfx_kettle_pour.wav	156420	import	engine_literal	autoloads/AudioManager.gd	3
+assets/audio/sfx_keyboard_phone.wav	101472	import	engine_literal	autoloads/AudioManager.gd	4
+assets/audio/sfx_keyboard_short.wav	101472	import	engine_literal	autoloads/AudioManager.gd	3
+assets/audio/sfx_money_big.wav	16144	import	engine_literal	autoloads/AudioManager.gd	2
+assets/audio/sfx_money_gain.wav	43536	import	engine_literal	autoloads/AudioManager.gd	2
+assets/audio/sfx_money_loss.wav	19018	import	engine_literal	autoloads/AudioManager.gd	2
+assets/audio/sfx_monsoon_rain.wav	264644	import	engine_literal	autoloads/AudioManager.gd	2
+assets/audio/sfx_month.wav	28718	import	engine_literal	autoloads/AudioManager.gd	3
+assets/audio/sfx_open_modal.wav	30032	import	engine_literal	autoloads/AudioManager.gd	4
+assets/audio/sfx_page_turn.wav	72252	import	engine_literal	autoloads/AudioManager.gd	2
+assets/audio/sfx_paper_handle.wav	68990	import	engine_literal	autoloads/AudioManager.gd	4
+assets/audio/sfx_pen_ballpoint.wav	88278	import	engine_literal	autoloads/AudioManager.gd	5
+assets/audio/sfx_pen_write.wav	72368	import	engine_literal	autoloads/AudioManager.gd	3
+assets/audio/sfx_phone_notification.wav	41524	import	engine_literal	autoloads/AudioManager.gd	3
+assets/audio/sfx_phone_vibrate.wav	95368	import	engine_literal	autoloads/AudioManager.gd	3
+assets/audio/sfx_publisher_sting.wav	273464	import	engine_literal	autoloads/AudioManager.gd	2
+assets/audio/sfx_queue_chime.wav	207314	import	engine_literal	autoloads/AudioManager.gd	3
+assets/audio/sfx_race_crowd_rise.wav	247002	import	engine_literal	autoloads/AudioManager.gd	3
+assets/audio/sfx_race_finish.wav	264644	import	engine_literal	autoloads/AudioManager.gd	3
+assets/audio/sfx_race_gate.wav	63548	import	engine_literal	autoloads/AudioManager.gd	3
+assets/audio/sfx_register_scan.wav	38852	import	engine_literal	autoloads/AudioManager.gd	3
+assets/audio/sfx_result_human.wav	30882	import	engine_literal	autoloads/AudioManager.gd	2
+assets/audio/sfx_result_ledger.wav	23904	import	engine_literal	autoloads/AudioManager.gd	2
+assets/audio/sfx_roulette_ball.wav	26194	import	engine_literal	autoloads/AudioManager.gd	3
+assets/audio/sfx_roulette_land.wav	17234	import	engine_literal	autoloads/AudioManager.gd	3
+assets/audio/sfx_roulette_wheel.wav	101472	import	engine_literal	autoloads/AudioManager.gd	3
+assets/audio/sfx_sell.wav	28268	import	engine_literal	autoloads/AudioManager.gd	2
+assets/audio/sfx_slot_reel_stop.wav	16016	import	engine_literal	autoloads/AudioManager.gd	3
+assets/audio/sfx_slot_start.wav	65104	import	engine_literal	autoloads/AudioManager.gd	3
+assets/audio/sfx_stat_down.wav	28604	import	engine_literal	autoloads/AudioManager.gd	2
+assets/audio/sfx_stat_up.wav	23700	import	engine_literal	autoloads/AudioManager.gd	2
+assets/audio/sfx_sting_cold.wav	81188	import	engine_literal	autoloads/AudioManager.gd	2
+assets/audio/sfx_sting_loss.wav	247004	import	engine_literal	autoloads/AudioManager.gd	2
+assets/audio/sfx_sting_reveal.wav	127934	import	engine_literal	autoloads/AudioManager.gd	2
+assets/audio/sfx_success.wav	20074	import	engine_literal	autoloads/AudioManager.gd	2
+assets/audio/sfx_tab_open.wav	19448	import	engine_literal	autoloads/AudioManager.gd	2
+assets/audio/sfx_traffic_pass.wav	229364	import	engine_literal	autoloads/AudioManager.gd	3
+assets/audio/sfx_wedding_applause.wav	264644	import	engine_literal	autoloads/AudioManager.gd	2
+assets/audio/sfx_wedding_cheer.wav	264644	import	engine_literal	autoloads/AudioManager.gd	2
+assets/backgrounds/amusement_park_parade_day.png	1694919	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/backgrounds/amusement_photo_booth_evening.png	1486327	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/backgrounds/amusement_roller_coaster_day.png	1720078	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/backgrounds/aruba_delivery_street.png	1613929	import	engine_literal	autoloads/ImageRegistry.gd	6
+assets/backgrounds/baekban_closing_empty_w161_v1.png	2169458	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/backgrounds/baekban_closing_meal_w161_v1.png	2217758	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/backgrounds/bank_exterior_wet_day.png	1822261	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/backgrounds/bank_loan_counter_day.png	1494294	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/backgrounds/bank_loan_exit_day.png	1794494	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/backgrounds/bank_service_counter_rainy_day.png	1511951	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/backgrounds/burnout_hospital_room.png	1409146	import	engine_literal	autoloads/ImageRegistry.gd	4
+assets/backgrounds/cafe_seoul.png	1652672	import	engine_literal	autoloads/ImageRegistry.gd	10
+assets/backgrounds/casino_interior.png	1999913	import	engine_literal	autoloads/ImageRegistry.gd	10
+assets/backgrounds/changwon_family_stairwell_v1.png	1902198	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/backgrounds/changwon_home_medication_table_v1.png	2344917	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/backgrounds/changwon_hospital_room_empty.png	1333937	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/backgrounds/changwon_station_arrival_gate_v1.png	2560616	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/backgrounds/cherry_blossom_path.png	3017642	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/backgrounds/chuseok_highway.png	2172779	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/backgrounds/community_center.png	2547790	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/backgrounds/company_dinner_restaurant.png	2057243	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/backgrounds/concert_hall_night.png	1358061	import	engine_literal	autoloads/ImageRegistry.gd	6
+assets/backgrounds/convenience_rear_comparison_v1.png	2305376	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/backgrounds/convenience_rear_table_clear_v1.png	2102145	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/backgrounds/convenience_store_afternoon_v1.png	2964856	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/backgrounds/convenience_store_exterior_afternoon_v1.png	2923997	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/backgrounds/convenience_store_exterior_first_snow.png	1727677	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/backgrounds/convenience_store_night.png	1670799	import	engine_literal	scenes/MainGame.gd	4
+assets/backgrounds/convenience_store_night_dry_v1.png	2374172	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/backgrounds/convenience_store_night_steps_v1.png	2590844	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/backgrounds/convenience_store_night_v2.png	1575827	import	engine_literal	autoloads/ImageRegistry.gd	11
+assets/backgrounds/daeun_mother_home_dining_summer.png	1497701	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/backgrounds/daeun_newlywed_home_night.png	1290555	import	engine_literal	autoloads/ImageRegistry.gd	6
+assets/backgrounds/family_living_room.png	1319390	import	engine_literal	autoloads/ImageRegistry.gd	5
+assets/backgrounds/family_soup_restaurant_w167_v1.png	2056892	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/backgrounds/finale_cafe_rear_papers_v1.png	2225767	import	engine_literal	autoloads/ImageRegistry.gd	4
+assets/backgrounds/finale_intake_blue_pen_v1.png	2123558	import	engine_literal	autoloads/ImageRegistry.gd	4
+assets/backgrounds/finale_notice_desk_v1.png	2108607	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/backgrounds/fine_dust_sky.png	2372224	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/backgrounds/first_savings_bank_overview_v1.png	2039118	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/backgrounds/gangnam_apartment.png	1383048	import	engine_literal	autoloads/ImageRegistry.gd	8
+assets/backgrounds/gangnam_boulevard_final_notebook_v1.png	2213306	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/backgrounds/gangnam_boulevard_winter_dusk.png	1790473	import	engine_literal	autoloads/ImageRegistry.gd	4
+assets/backgrounds/gangnam_day.png	1554233	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/backgrounds/gangnam_night_street.png	1735116	import	engine_literal	autoloads/ImageRegistry.gd	8
+assets/backgrounds/gangnam_station_exit.png	1756466	import	engine_literal	autoloads/ImageRegistry.gd	5
+assets/backgrounds/goshiwon_hallway.png	13684628	import	engine_literal	autoloads/ImageRegistry.gd	6
+assets/backgrounds/goshiwon_moveout_wet_street_v1.png	2623486	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/backgrounds/goshiwon_room.png	1440872	import	engine_literal	autoloads/ImageRegistry.gd	10
+assets/backgrounds/goshiwon_shared_kitchen.png	1435660	import	engine_literal	autoloads/ImageRegistry.gd	8
+assets/backgrounds/goshiwon_shared_washbasin_v1.png	2291514	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/backgrounds/gukbap_restaurant_night.png	1534112	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/backgrounds/gym_interior.png	1580079	import	engine_literal	autoloads/ImageRegistry.gd	4
+assets/backgrounds/hagwon_street.png	2496202	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/backgrounds/hangang_riverside_walk.png	1488176	import	engine_literal	autoloads/ImageRegistry.gd	7
+assets/backgrounds/hanjeongsik_restaurant_day.png	1782838	import	engine_literal	autoloads/ImageRegistry.gd	6
+assets/backgrounds/heatwave_city.png	2750707	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/backgrounds/holdem_club_interior.png	1385041	import	engine_literal	autoloads/ImageRegistry.gd	6
+assets/backgrounds/hometown_train_station.png	1531359	import	engine_literal	autoloads/ImageRegistry.gd	5
+assets/backgrounds/hospital_clinic.png	1311100	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/backgrounds/hospital_clinic_day.png	1525769	import	engine_literal	autoloads/ImageRegistry.gd	6
+assets/backgrounds/hospital_corridor.png	1360484	import	engine_literal	autoloads/ImageRegistry.gd	5
+assets/backgrounds/hospital_night_intake_w164_v1.png	1984899	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/backgrounds/hospital_outpatient_cashier_w161_v1.png	2337007	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/backgrounds/hyunsu_exam_room_v1.png	2024550	import	data_literal	content/meta/release_content_inventory.json	1
+assets/backgrounds/hyunsu_exam_room_v2.png	2058709	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/backgrounds/investment_meeting.png	1341661	import	engine_literal	autoloads/ImageRegistry.gd	5
+assets/backgrounds/investment_phone.png	1372781	import	engine_literal	autoloads/ImageRegistry.gd	5
+assets/backgrounds/jeongseon_casino_entrance.png	1659200	import	engine_literal	autoloads/ImageRegistry.gd	4
+assets/backgrounds/jeongseon_casino_exterior.png	1801939	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/backgrounds/jiyeon_newlywed_home_night.png	1375195	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/backgrounds/jiyeon_sedan_first_snow_interior.png	1406553	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/backgrounds/jiyeon_sedan_night_interior.png	1334122	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/backgrounds/jjimjilbang.png	2061606	import	engine_literal	autoloads/ImageRegistry.gd	4
+assets/backgrounds/ktx_changwon_first_train_predawn.png	1448602	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/backgrounds/ktx_changwon_winter_night_w188_v1.png	2083829	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/backgrounds/ktx_tunnel_window_overlay_w174.svg	1413	import	engine_literal	scenes/StoryMode.gd	2
+assets/backgrounds/late_night_room.png	1077121	import	engine_literal	autoloads/ImageRegistry.gd	5
+assets/backgrounds/library.png	1394770	import	engine_literal	autoloads/ImageRegistry.gd	5
+assets/backgrounds/military_base_gate.png	2635893	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/backgrounds/military_training_ground.png	1734128	import	engine_literal	autoloads/ImageRegistry.gd	4
+assets/backgrounds/moving_truck_loading_dusk.png	1494431	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/backgrounds/namsan_cable_car_night.png	1379501	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/backgrounds/namsan_observation_deck_night.png	1440126	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/backgrounds/namsan_tonkatsu_restaurant_night.png	1404122	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/backgrounds/namsan_tower_view.png	1461688	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/backgrounds/office_desk.png	1352053	import	engine_literal	autoloads/ImageRegistry.gd	8
+assets/backgrounds/office_interview_day.png	1536313	import	engine_literal	autoloads/ImageRegistry.gd	4
+assets/backgrounds/oneroom_apartment.png	1383056	import	engine_literal	autoloads/ImageRegistry.gd	8
+assets/backgrounds/open_chat_screen.png	1904266	import	engine_literal	autoloads/ImageRegistry.gd	4
+assets/backgrounds/parents_visit_food_bag_in_transit.png	1352751	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/backgrounds/park_bench_day.png	1827610	import	engine_literal	autoloads/ImageRegistry.gd	7
+assets/backgrounds/pc_bang_interior.png	1371449	import	engine_literal	autoloads/ImageRegistry.gd	4
+assets/backgrounds/penthouse_view.png	1425574	import	engine_literal	autoloads/ImageRegistry.gd	4
+assets/backgrounds/pojangmacha.png	1707556	import	engine_literal	autoloads/ImageRegistry.gd	6
+assets/backgrounds/police_evidence_reception.png	1493610	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/backgrounds/racetrack_betting_hall.png	1549918	import	engine_literal	autoloads/ImageRegistry.gd	5
+assets/backgrounds/racetrack_track_view.png	1628348	import	engine_literal	autoloads/ImageRegistry.gd	6
+assets/backgrounds/realestate_office.png	1488402	import	engine_literal	autoloads/ImageRegistry.gd	5
+assets/backgrounds/regional_train_window_summer.png	1593151	import	engine_literal	autoloads/ImageRegistry.gd	5
+assets/backgrounds/restaurant_korean.png	1445526	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/backgrounds/rooftop_daytime.png	1576071	import	engine_literal	autoloads/ImageRegistry.gd	4
+assets/backgrounds/rooftop_night.png	1366131	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/backgrounds/saju_cafe.png	2094728	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/backgrounds/sangchul_cafe_stairs_v1.png	2184815	import	data_literal	content/meta/release_content_inventory.json	1
+assets/backgrounds/sangchul_cafe_stairs_v2.png	2007916	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/backgrounds/sangchul_old_office_landing_w216_v1.png	2354541	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/backgrounds/sangchul_private_dining.png	1410674	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/backgrounds/scalping_trading_room.png	1297865	import	engine_literal	autoloads/ImageRegistry.gd	5
+assets/backgrounds/seoul_bus_stop_wallet.png	1594335	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/backgrounds/seoul_bus_terminal_departure_v1.png	2067820	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/backgrounds/seoul_bus_terminal_night.png	1427602	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/backgrounds/seoul_cold_snap_street.png	1807974	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/backgrounds/seoul_rainy_street.png	1675742	import	engine_literal	autoloads/ImageRegistry.gd	7
+assets/backgrounds/seoul_station_convenience_w161_v1.png	2164349	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/backgrounds/seoul_station_first_ktx_predawn.png	1484086	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/backgrounds/seoul_station_ktx_platform_winter.png	1527543	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/backgrounds/seoul_station_parents_concourse.png	1714732	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/backgrounds/seoul_station_parents_ticket_gate.png	1523452	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/backgrounds/seoul_station_visitor_sticker.png	1503198	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/backgrounds/seoul_subway.png	1524343	import	engine_literal	autoloads/ImageRegistry.gd	6
+assets/backgrounds/seoul_subway_commuters_w57_v1.png	2374886	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/backgrounds/seoul_subway_platform_bench_w161_v1.png	2113425	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/backgrounds/seoul_subway_stopped_w161_v1.png	2082958	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/backgrounds/seoul_subway_transfer_passage_v1.png	2731662	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/backgrounds/sinchon_bus_stop_after_rain_night.png	1618541	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/backgrounds/sinchon_bus_stop_distant_bus_night.png	1646451	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/backgrounds/sinchon_bus_stop_sedan_night.png	1514742	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/backgrounds/sinchon_crash_approach_rain_dusk.png	1672794	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/backgrounds/sinchon_crash_exit_rain_dusk.png	1764328	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/backgrounds/sinchon_crash_impact_rain_dusk.png	1608655	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/backgrounds/sinchon_main_road_bus_stop_rain_overcast.png	1761733	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/backgrounds/sinchon_offer_cafe_two_coffees.png	1585661	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/backgrounds/sinchon_offer_sedan_rain.png	1696834	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/backgrounds/sinchon_offer_station_approach_rain.png	1735821	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/backgrounds/street_seoul_day.png	1610725	import	engine_literal	autoloads/ImageRegistry.gd	6
+assets/backgrounds/subway_station_coin_lockers.png	1737419	import	engine_literal	autoloads/ImageRegistry.gd	4
+assets/backgrounds/subway_station_lost_found.png	1594771	import	engine_literal	autoloads/ImageRegistry.gd	6
+assets/backgrounds/subway_station_stairs.png	1913989	import	engine_literal	autoloads/ImageRegistry.gd	6
+assets/backgrounds/suneung_test_hall.png	2114951	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/backgrounds/trading_screen_night.png	1365969	import	engine_literal	autoloads/ImageRegistry.gd	5
+assets/backgrounds/v2_first_bill_desk_closeup.png	1418070	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/backgrounds/villa_renovation_day.png	1612016	import	engine_literal	autoloads/ImageRegistry.gd	6
+assets/backgrounds/warehouse_inventory_night.png	1426050	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/backgrounds/winter_bungeoppang_stall.png	1607037	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/backgrounds/withdrawal_corridor_w177_v1.png	1985429	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/backgrounds/year2_winter_last_night.png	1651776	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/backgrounds/year3_hangang_winter_night.png	1622149	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/backgrounds/year4_rooftop_door_inside_w192_v1.png	1957240	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/backgrounds/year4_winter_rooftop.png	1555936	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cast_detail_manifest.json	3380		qa_literal	tools/audit_scope.json	1
+assets/cg/demo/daeun_first_kindness_v2.png	1453602	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/demo/father_first_call_v1.png	1208996	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/demo/first_interview_v1.png	1528800	import	engine_literal	autoloads/ImageRegistry.gd	4
+assets/cg/ending_balanced_life_v1.png	1406502	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/ending_bankruptcy_v1.png	1441406	import	data_literal	content/meta/release_content_inventory.json	1
+assets/cg/ending_bankruptcy_v2.png	1500517	import	engine_literal	autoloads/ImageRegistry.gd	4
+assets/cg/ending_burnout_v1.png	1360125	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/ending_career_burnout_v1.png	1574166	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/ending_career_climber_v1.png	1393955	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/ending_creator_success_v1.png	1450003	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/ending_crypto_ghost.png	1450998	import	engine_literal	autoloads/ImageRegistry.gd	4
+assets/cg/ending_debt_spiral_v1.png	1382530	import	data_literal	content/meta/release_content_inventory.json	1
+assets/cg/ending_debt_spiral_v2.png	1481792	import	engine_literal	autoloads/ImageRegistry.gd	4
+assets/cg/ending_early_retirement_v1.png	1331771	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/ending_empty_house.png	1261824	import	engine_literal	autoloads/ImageRegistry.gd	4
+assets/cg/ending_father.png	1299282	import	engine_literal	autoloads/ImageRegistry.gd	5
+assets/cg/ending_full_circle_v1.png	1467737	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/ending_gambling_recovery_v1.png	1436770	import	data_literal	content/meta/release_content_inventory.json	1
+assets/cg/ending_gambling_recovery_v2.png	1528079	import	engine_literal	autoloads/ImageRegistry.gd	4
+assets/cg/ending_gangnam_dream.png	1467800	import	engine_literal	autoloads/ImageRegistry.gd	4
+assets/cg/ending_gangnam_dream_white_v1.png	1599559	import	data_literal	content/meta/release_content_inventory.json	1
+assets/cg/ending_gangnam_dream_white_v2.png	1562301	import	engine_literal	autoloads/ImageRegistry.gd	4
+assets/cg/ending_guardian_v1.png	1499175	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/ending_healthy_retirement_v1.png	1691994	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/ending_instant_legend_v1.png	1350812	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/ending_investment_master_v1.png	1395615	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/ending_jaehyuk_way_v1.png	1423664	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/ending_jiyeon_man_v2.png	1406238	import	engine_literal	autoloads/ImageRegistry.gd	4
+assets/cg/ending_late_call_v1.png	1471415	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/ending_lonely_rich_v1.png	1392209	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/ending_mental_break_v1.png	1349058	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/ending_ordinary_life_v1.png	1331685	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/ending_orthodox_hollow_v1.png	1358626	import	data_literal	content/meta/release_content_inventory.json	1
+assets/cg/ending_orthodox_hollow_v2.png	1350304	import	engine_literal	autoloads/ImageRegistry.gd	4
+assets/cg/ending_orthodox_pinnacle_v1.png	1461278	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/ending_political_fix_v1.png	1394895	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/ending_reputation_legend_v1.png	1313976	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/ending_sangchul_reckoning_v1.png	1437363	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/ending_second_love_v1.png	1536244	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/ending_stable_success_v1.png	1396244	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/ending_startup_exit_v1.png	1378205	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/ending_unorthodox_legend_v1.png	1564685	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/ending_with_daeun_v1.png	1450486	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/ending_writer_v1.png	1457855	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/jaehyuk_reveal.png	1292248	import	engine_literal	autoloads/ImageRegistry.gd	5
+assets/cg/jiyeon_crash.png	1702660	import	data_literal	content/meta/release_content_inventory.json	2
+assets/cg/jiyeon_crash_day_v3.png	1834224	import	engine_literal	autoloads/ImageRegistry.gd	4
+assets/cg/romance/amusement_lost_child_daeun_v1.png	1636428	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/romance/amusement_photo_strip_jiyeon_v1.png	1412174	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/romance/breakup_daeun_v1.png	1316214	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/romance/breakup_jiyeon_v1.png	1323590	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/romance/cherry_daeun.png	1781423	import	engine_literal	autoloads/ImageRegistry.gd	4
+assets/cg/romance/cherry_jiyeon.png	1574049	import	engine_literal	autoloads/ImageRegistry.gd	4
+assets/cg/romance/daeun_regular_bunsik_v1.png	1598935	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/romance/daeun_regular_night_wait_v1.png	1508938	import	data_literal	content/meta/release_content_inventory.json	1
+assets/cg/romance/daeun_regular_night_wait_v2.png	1438241	import	engine_literal	autoloads/ImageRegistry.gd	4
+assets/cg/romance/daeun_regular_walk_v1.png	1870565	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/romance/fireworks_daeun.png	1428145	import	engine_literal	autoloads/ImageRegistry.gd	4
+assets/cg/romance/fireworks_jiyeon.png	1475833	import	engine_literal	autoloads/ImageRegistry.gd	4
+assets/cg/romance/first_kiss_daeun.png	1389979	import	engine_literal	autoloads/ImageRegistry.gd	4
+assets/cg/romance/first_kiss_jiyeon.png	1426292	import	engine_literal	autoloads/ImageRegistry.gd	4
+assets/cg/romance/first_snow_daeun_v1.png	1565922	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/romance/first_snow_jiyeon_v1.png	1401029	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/romance/hometown_night_bus_daeun_v1.png	1414930	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/romance/namsan_lock_daeun_v1.png	1566563	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/romance/namsan_lock_jiyeon_v1.png	1594835	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/romance/narrow_room_jiyeon_v1.png	1269786	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/romance/proposal_daeun_v1.png	1483636	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/romance/sea_daeun.png	1635371	import	data_literal	content/meta/release_content_inventory.json	2
+assets/cg/romance/sea_daeun_v3.png	1482794	import	engine_literal	autoloads/ImageRegistry.gd	4
+assets/cg/romance/sea_jiyeon.png	1466848	import	data_literal	content/meta/release_content_inventory.json	2
+assets/cg/romance/sea_jiyeon_v2.png	1325487	import	engine_literal	autoloads/ImageRegistry.gd	4
+assets/cg/romance/wedding_daeun_father_reaction_hyunsu_v1.png	1507057	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/romance/wedding_daeun_father_reaction_passed_hyunsu_v1.png	1551991	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/romance/wedding_daeun_father_reaction_passed_v1.png	1518373	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/romance/wedding_daeun_father_reaction_v1.png	1578715	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/romance/wedding_daeun_full_close_v1.png	1549408	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/romance/wedding_daeun_full_v1.png	1598522	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/romance/wedding_daeun_mother_reaction_v1.png	1470985	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/romance/wedding_daeun_small_close_v1.png	1441992	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/romance/wedding_daeun_small_v1.png	1422746	import	data_literal	content/meta/release_content_inventory.json	1
+assets/cg/romance/wedding_daeun_small_v2.png	2240020	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/romance/wedding_gap_jiyeon_v1.png	1505473	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/romance/wedding_morning_daeun_v1.png	1380626	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/romance/wedding_morning_jiyeon_v1.png	1393817	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/seollal_sebae_family_v1.png	1489118	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/start.png	1310765	import	engine_literal	autoloads/ImageRegistry.gd	4
+assets/cg/story/father_belongings_cafe_w190_v1.png	1494892	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/story/father_belongings_desk_w190_v1.png	1519491	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/story/final_father_record_general_closed_v1.png	1170924	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/story/final_father_record_general_open_v1.png	1290093	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/story/final_father_record_goshiwon_closed_v1.png	1422249	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/story/final_father_record_goshiwon_open_v1.png	1452170	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/story/final_week_phone_dark_v1.png	1095243	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/story/final_week_phone_green_v1.png	1151676	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/story/knee_help_v1.png	1852918	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/story/knee_palm_v1.png	1763395	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/story/knee_witness_v1.png	1766459	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/story/notebook_first_line_v1.png	2647213	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/story/yoon_landing.png	1794821	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg/y5_three_in_room_v1.png	1449580	import	data_literal	content/meta/release_content_inventory.json	1
+assets/cg/y5_three_in_room_v2.png	1376224	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/cg_acting_manifest.json	59726		qa_literal	tools/audit_scope.json	2
+assets/characters/jiyeon_offer_umbrella.png	923183	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/main_character_30s.png	541680	import	data_literal	content/meta/release_content_inventory.json	2
+assets/characters/main_character_50s.png	580252	import	data_literal	content/meta/release_content_inventory.json	2
+assets/characters/main_character_cold_snap.png	457969	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/main_character_corporate.png	283558	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/characters/main_character_corporate_y3.png	1120136	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/main_character_corporate_y5.png	1128962	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/main_character_determined.png	366955	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/characters/main_character_first_bill_decision.png	419737	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/main_character_happy.png	349819	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/characters/main_character_heatwave.png	417308	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/main_character_monsoon.png	463888	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/main_character_neutral_goshiwon.png	368915	import	engine_literal	autoloads/ImageRegistry.gd	4
+assets/characters/main_character_office.png	297902	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/main_character_office_y3.png	1047568	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/main_character_office_y5.png	1082182	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/main_character_part_time.png	314700	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/main_character_part_time_y3.png	1067981	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/main_character_part_time_y5.png	1092778	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/main_character_shocked.png	357010	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/characters/main_character_tired.png	398968	import	engine_literal	autoloads/ImageRegistry.gd	4
+assets/characters/main_character_unemployed.png	277118	import	engine_literal	autoloads/ImageRegistry.gd	4
+assets/characters/main_character_unemployed_y3.png	1118016	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/main_character_unemployed_y5.png	1138703	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_boss.png	412320	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/characters/npc_cafe_broker_kim.png	441929	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_cafe_investor.png	314616	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_close_friend.png	418750	import	engine_literal	autoloads/ImageRegistry.gd	4
+assets/characters/npc_coworker.png	538147	import	data_literal	content/meta/release_content_inventory.json	1
+assets/characters/npc_daeun_amusement.png	365212	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_daeun_cherry.png	456788	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_daeun_fireworks.png	377652	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_daeun_first_snow.png	330998	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_daeun_hometown_warm.png	390044	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_daeun_hometown_worried.png	396789	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_daeun_namsan.png	375075	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_daeun_normal_y3.png	1529779	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_daeun_normal_y5.png	1573819	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_daeun_proposal.png	431858	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_daeun_regular_offduty_v1.png	2086400	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_daeun_sad.png	425955	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_daeun_sad_y3.png	1375720	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_daeun_sad_y5.png	1616584	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_daeun_sea.png	423635	import	data_literal	content/meta/release_content_inventory.json	1
+assets/characters/npc_daeun_sea_v2.png	387221	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/characters/npc_daeun_smile.png	426267	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_daeun_smile_y3.png	1547735	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_daeun_smile_y5.png	1546641	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_daeun_wedding_night.png	388029	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_father.png	423550	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/characters/npc_father_home.png	473231	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_father_home_weak.png	459400	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_father_home_y3.png	1837708	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_father_home_y5.png	1774259	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_father_hospitalized.png	462054	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_father_past.png	456982	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_father_weak.png	428166	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_goshiwon_owner.png	395573	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_housing_counselor.png	1121340	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_hyunsu_accounting.png	445474	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_hyunsu_civil_service.png	424886	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_hyunsu_normal_y3.png	1578780	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_hyunsu_normal_y5.png	1657544	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_jaehyuk.png	341559	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_jaehyuk_normal_y3.png	1259021	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_jaehyuk_normal_y5.png	1198819	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_jaehyuk_shadow.png	338051	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_jaehyuk_shadow_y3.png	1206486	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_jaehyuk_shadow_y5.png	1512215	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_jiyeon_amusement.png	335182	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_jiyeon_cherry.png	456550	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_jiyeon_cold.png	437680	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/characters/npc_jiyeon_cold_y3.png	1436940	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_jiyeon_cold_y5.png	1354708	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_jiyeon_fireworks.png	435506	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_jiyeon_first_snow.png	389355	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_jiyeon_namsan.png	330639	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_jiyeon_narrow_door.png	379001	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_jiyeon_narrow_room.png	377007	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_jiyeon_normal_y3.png	1499945	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_jiyeon_normal_y5.png	1383040	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_jiyeon_sea.png	446249	import	data_literal	content/meta/release_content_inventory.json	1
+assets/characters/npc_jiyeon_sea_v2.png	395792	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/characters/npc_jiyeon_warm.png	435325	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_jiyeon_warm_y3.png	1486458	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_jiyeon_warm_y5.png	1350127	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_jiyeon_wedding_night.png	393988	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_mentor.png	437074	import	engine_literal	autoloads/ImageRegistry.gd	4
+assets/characters/npc_minseo.png	392843	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/characters/npc_mother.png	412908	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_romantic_interest.png	426213	import	engine_literal	autoloads/ImageRegistry.gd	4
+assets/characters/npc_sangchul_normal_y3.png	1569969	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_sangchul_normal_y5.png	1552267	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_sangchul_serious.png	411687	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_sangchul_serious_y3.png	1526794	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_sangchul_serious_y5.png	1585036	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_seongjun.png	383406	import	engine_literal	autoloads/ImageRegistry.gd	2
+assets/characters/npc_team_lead.png	423300	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/characters/npc_tip_seller.png	380964	import	engine_literal	autoloads/ImageRegistry.gd	3
+assets/event_visual_contracts.json	46888		qa_literal	tools/audit_scope.json	2
+assets/fonts/FONT_LICENSE_LEDGER.md	5999		documentation_or_license	content/meta/third_party_notices.json	6
+assets/fonts/NotoColorEmoji.ttf	10673480	import	engine_literal	autoloads/FontKit.gd	3
+assets/fonts/NotoSansJP-Variable.ttf	9589900	import	engine_literal	autoloads/FontKit.gd	3
+assets/fonts/NotoSansSC-Variable.ttf	17772300	import	engine_literal	autoloads/FontKit.gd	7
+assets/fonts/NotoSansTC-Variable.ttf	11941968	import	engine_literal	autoloads/FontKit.gd	7
+assets/fonts/OFL-NotoColorEmoji.txt	4329		documentation_or_license	content/meta/third_party_notices.json	1
+assets/fonts/OFL-NotoSansJP.txt	4387		documentation_or_license	content/meta/third_party_notices.json	1
+assets/fonts/OFL-NotoSansSC.txt	4388		documentation_or_license	content/meta/third_party_notices.json	5
+assets/fonts/OFL-NotoSansTC.txt	4388		documentation_or_license	content/meta/third_party_notices.json	5
+assets/fonts/OFL-Pretendard.txt	4334		documentation_or_license	content/meta/third_party_notices.json	2
+assets/fonts/Pretendard-Bold.ttf	2661752	import	engine_literal	autoloads/FontKit.gd	3
+assets/fonts/Pretendard-Medium.ttf	2701192	import	data_literal	content/meta/third_party_notices.json	1
+assets/fonts/Pretendard-Regular.ttf	2725828	import	engine_literal	autoloads/FontKit.gd	5
+assets/fonts/Pretendard-SemiBold.ttf	2671468	import	engine_literal	autoloads/FontKit.gd	3
+assets/game_audio_manifest.json	8975		qa_literal	tools/GameAudioContractCheck.gd	2
+assets/items/artifacts/artifact_daeun_note.svg	1555	import	engine_literal	autoloads/ImageRegistry.gd	1
+assets/items/artifacts/artifact_father_call.svg	1525	import	engine_literal	autoloads/ImageRegistry.gd	1
+assets/items/artifacts/artifact_hyunsu_card.svg	1591	import	engine_literal	autoloads/ImageRegistry.gd	1
+assets/items/artifacts/artifact_jaehyuk_photo.svg	1427	import	engine_literal	autoloads/ImageRegistry.gd	1
+assets/items/artifacts/artifact_jiyeon_text.svg	1643	import	engine_literal	autoloads/ImageRegistry.gd	1
+assets/items/artifacts/artifact_sangchul_card.svg	2025	import	engine_literal	autoloads/ImageRegistry.gd	1
+assets/keyart/gangnam_dream_keyart_cast_v1.png	2602480	import	engine_literal	scenes/SplashScreen.gd	8
+assets/keyart/gangnam_dream_keyart_rooftop.png	2661659	import	data_literal	content/meta/release_content_inventory.json	1
+assets/keyart/steam_capsule_main.png	369169	import	data_literal	content/meta/release_content_inventory.json	1
+assets/keyart/steam_capsule_main_v2.png	369169	import	data_literal	content/meta/release_content_inventory.json	2
+assets/keyart/steam_capsule_small.png	40221	import	data_literal	content/meta/release_content_inventory.json	1
+assets/keyart/steam_capsule_small_v2.png	40221	import	data_literal	content/meta/release_content_inventory.json	2
+assets/keyart/steam_header.png	179217	import	data_literal	content/meta/release_content_inventory.json	1
+assets/keyart/steam_header_v2.png	179217	import	data_literal	content/meta/release_content_inventory.json	2
+assets/logos/gangnam_dream_logo_concept.png	1170983	import	engine_literal	project.godot	3
+assets/logos/junpac_games_logo_v2.png	1351486	import	engine_literal	scenes/SplashScreen.gd	4
+assets/m03_jiyeon_crash_result_cuts.tres	357		engine_literal	scenes/StoryMode.gd	1
+assets/m07_hyunsu_washbasin_cut.tres	403		engine_literal	scenes/StoryMode.gd	1
+assets/m23_first_ktx_result_cuts.tres	367		engine_literal	scenes/StoryMode.gd	1
+assets/m23_parents_visit_cuts.tres	474		engine_literal	scenes/StoryMode.gd	1
+assets/m27_jaehyuk_pitch_cuts.tres	317		engine_literal	scenes/StoryMode.gd	1
+assets/mod_asset_manifest.json	83937		qa_literal	tools/audit_scope.json	1
+assets/romance_visual_manifest.json	14642		qa_literal	tools/CGRuntimeCheck.gd	2
+assets/scene_audio_manifest.json	124357		engine_literal	autoloads/BGMPlayer.gd	5
+assets/scene_direction_manifest.json	150564		engine_literal	autoloads/DataRegistry.gd	2
+assets/shaders/background_grade.gdshader	3551	uid	engine_literal	scenes/MainGame.gd	6
+assets/shaders/ending_caption_scrim.gdshader	242	uid	engine_literal	scenes/MainGame.gd	1
+assets/shaders/living_scene_fx.gdshader	6261	uid	engine_literal	scenes/ui/LivingSceneLayer.gd	2
+assets/shaders/moral_surface.gdshader	1851	uid	engine_literal	scenes/MainGame.gd	2
+assets/shaders/vignette.gdshader	1724	uid	engine_literal	scenes/MainGame.gd	3
+assets/store/screenshots/.gdignore	80		store_material	content/meta/release_content_inventory.json	1
+assets/store/screenshots/01_cold_open.png	899678		store_material	content/meta/release_content_inventory.json	1
+assets/store/screenshots/02_money_mule_timer.png	805258		store_material	content/meta/release_content_inventory.json	1
+assets/store/screenshots/03_montage_card.png	137229		store_material	content/meta/release_content_inventory.json	1
+assets/store/screenshots/04_time_ledger.png	127757		store_material	content/meta/release_content_inventory.json	1
+assets/store/screenshots/05_moral_bright.png	1148806		store_material	content/meta/release_content_inventory.json	1
+assets/store/screenshots/06_moral_dark.png	1150432		store_material	content/meta/release_content_inventory.json	1
+assets/store/screenshots/07_season_date_cg.png	1509079		store_material	content/meta/release_content_inventory.json	1
+assets/store/screenshots/08_ending_recap.png	122249		store_material	content/meta/release_content_inventory.json	1
+assets/third_party/GODOT_ENGINE_COPYRIGHT.txt	99790		documentation_or_license	assets/third_party/THIRD_PARTY_COMPONENTS.json	3
+assets/third_party/GODOT_ENGINE_LICENSE.txt	1149		documentation_or_license	assets/third_party/THIRD_PARTY_COMPONENTS.json	3
+assets/third_party/THIRD_PARTY_COMPONENTS.json	948		data_literal	content/meta/third_party_notices.json	2
+assets/ui/action_tiles/README.md	3278		documentation_or_license		0
+assets/ui/action_tiles/action_advanced_atlas.png	1608327	import	data_literal	content/meta/release_content_inventory.json	1
+assets/ui/action_tiles/action_ap.svg	371	import	engine_literal	scenes/MainGame.gd	1
+assets/ui/action_tiles/action_career_money_atlas.png	1620445	import	data_literal	content/meta/release_content_inventory.json	1
+assets/ui/action_tiles/action_casino.svg	589	import	engine_literal	scenes/MainGame.gd	1
+assets/ui/action_tiles/action_core_atlas.png	1631089	import	data_literal	content/meta/release_content_inventory.json	1
+assets/ui/action_tiles/action_gambling_atlas.png	1593768	import	data_literal	content/meta/release_content_inventory.json	1
+assets/ui/action_tiles/action_holdem.svg	493	import	engine_literal	scenes/MainGame.gd	1
+assets/ui/action_tiles/action_invest.svg	504	import	engine_literal	scenes/MainGame.gd	1
+assets/ui/action_tiles/action_job.svg	435	import	engine_literal	scenes/MainGame.gd	1
+assets/ui/action_tiles/action_life.svg	493	import	engine_literal	scenes/MainGame.gd	1
+assets/ui/action_tiles/action_market.svg	566	import	engine_literal	scenes/MainGame.gd	1
+assets/ui/action_tiles/action_money.svg	448	import	engine_literal	scenes/MainGame.gd	1
+assets/ui/action_tiles/action_people.svg	532	import	engine_literal	scenes/MainGame.gd	1
+assets/ui/action_tiles/action_racetrack.svg	521	import	engine_literal	scenes/MainGame.gd	1
+assets/ui/action_tiles/action_rest.svg	393	import	engine_literal	scenes/MainGame.gd	1
+assets/ui/action_tiles/action_routine.svg	547	import	engine_literal	scenes/MainGame.gd	1
+assets/ui/action_tiles/action_scalping.svg	356	import	engine_literal	scenes/MainGame.gd	1
+assets/ui/action_tiles/action_social_risk_atlas.png	1560729	import	data_literal	content/meta/release_content_inventory.json	1
+assets/ui/action_tiles/action_study.svg	536	import	engine_literal	scenes/MainGame.gd	1
+assets/ui/action_tiles/action_study_atlas.png	1636085	import	data_literal	content/meta/release_content_inventory.json	1
+assets/ui/card_back.png	17378	import	engine_literal	scenes/BaccaratTable.gd	6
+assets/ui/card_front_base.svg	1748	import	engine_literal	scenes/BaccaratTable.gd	3
+assets/ui/chips/chip_100k.svg	1746	import	engine_literal	scenes/BaccaratTable.gd	6
+assets/ui/chips/chip_10k.svg	1745	import	engine_literal	scenes/BaccaratTable.gd	9
+assets/ui/chips/chip_1k.svg	1744	import	engine_literal	scenes/SlotMachineGame.gd	1
+assets/ui/chips/chip_1m.svg	1744	import	engine_literal	scenes/BaccaratTable.gd	5
+assets/ui/chips/chip_500k.svg	1746	import	engine_literal	scenes/BaccaratTable.gd	5
+assets/ui/chips/chip_50k.svg	1745	import	engine_literal	scenes/BaccaratTable.gd	6
+assets/ui/chips/chip_5k.svg	1744	import	engine_literal	scenes/SlotMachineGame.gd	1
+assets/ui/horse_silhouette.png	28515	import	engine_literal	scenes/RaceTrack.gd	3
+assets/ui/icons/README.md	399		documentation_or_license		0
+assets/ui/icons/icon_ap.svg	208	import	engine_literal	scenes/MainGame.gd	2
+assets/ui/icons/icon_aruba.svg	298	import	engine_literal	scenes/CoreLoopPlanner.gd	1
+assets/ui/icons/icon_goal.svg	289	import	engine_literal	scenes/CoreLoopPlanner.gd	4
+assets/ui/icons/icon_health.svg	305	import	engine_literal	scenes/MainGame.gd	3
+assets/ui/icons/icon_holdem.svg	330	import	engine_literal	scenes/MainGame.gd	1
+assets/ui/icons/icon_housing.svg	249	import	engine_literal	scenes/MainGame.gd	2
+assets/ui/icons/icon_info.svg	244	import	engine_literal	scenes/MainGame.gd	2
+assets/ui/icons/icon_invest.svg	242	import	engine_literal	scenes/MainGame.gd	3
+assets/ui/icons/icon_job.svg	319	import	engine_literal	scenes/CoreLoopPlanner.gd	2
+assets/ui/icons/icon_leverage.svg	311	import	engine_literal	scenes/MainGame.gd	1
+assets/ui/icons/icon_mental.svg	357	import	engine_literal	scenes/MainGame.gd	2
+assets/ui/icons/icon_menu.svg	231	import	engine_literal	scenes/MainGame.gd	2
+assets/ui/icons/icon_money.svg	298	import	engine_literal	scenes/MainGame.gd	2
+assets/ui/icons/icon_next_month.svg	333	import	engine_literal	scenes/MainGame.gd	1
+assets/ui/icons/icon_racetrack.svg	314	import	engine_literal	scenes/MainGame.gd	2
+assets/ui/icons/icon_relationship.svg	319	import	engine_literal	scenes/CoreLoopPlanner.gd	4
+assets/ui/icons/icon_rest.svg	271	import	engine_literal	scenes/CoreLoopPlanner.gd	5
+assets/ui/icons/icon_save.svg	247	import	engine_literal	scenes/MainGame.gd	1
+assets/ui/icons/icon_scalping.svg	476	import	engine_literal	scenes/MainGame.gd	2
+assets/ui/icons/icon_shop.svg	250	import	engine_literal	scenes/MainGame.gd	1
+assets/ui/icons/icon_stress.svg	239	import	engine_literal	scenes/StartMenu.gd	1
+assets/ui/icons/icon_study.svg	294	import	engine_literal	scenes/CoreLoopPlanner.gd	2
+assets/ui/icons/icon_title.svg	335	import	engine_literal	scenes/StartMenu.gd	1
+assets/ui/job_hunt/mock_interview_strip.png	594480	import	engine_literal	scenes/JobHuntMiniGame.gd	2
+assets/ui/job_hunt/resume_writing_strip.png	602312	import	engine_literal	scenes/JobHuntMiniGame.gd	4
+assets/ui/m1m6_promises/account_risk.png	1362157	import	data_literal	content/meta/release_content_inventory.json	3
+assets/ui/m1m6_promises/family_signal.png	1134622	import	data_literal	content/meta/release_content_inventory.json	3
+assets/ui/m1m6_promises/father_call.png	1131043	import	data_literal	content/meta/release_content_inventory.json	3
+assets/ui/m1m6_promises/job_result_notice.png	1152631	import	data_literal	content/meta/release_content_inventory.json	3
+assets/ui/m1m6_promises/livelihood_next.png	2466634	import	data_literal	content/meta/release_content_inventory.json	3
+assets/ui/m1m6_promises/room_viewing.png	2705873	import	data_literal	content/meta/release_content_inventory.json	3
+assets/ui/m1m6_promises/sangchul_field_door.png	2922768	import	data_literal	content/meta/release_content_inventory.json	3
+assets/ui/m1m6_promises/survival_shift.png	1246270	import	data_literal	content/meta/release_content_inventory.json	3
+assets/ui/m1m6_promises/work_deadline.png	2586712	import	data_literal	content/meta/release_content_inventory.json	3
+assets/ui/phone/README.md	11518		documentation_or_license	content/meta/release_content_inventory.json	1
+assets/ui/phone/icon_calendar.svg	312	import	dynamic_or_unconfirmed		0
+assets/ui/phone/icon_device.svg	246	import	dynamic_or_unconfirmed		0
+assets/ui/phone/icon_games.svg	357	import	dynamic_or_unconfirmed		0
+assets/ui/phone/icon_messages.svg	318	import	dynamic_or_unconfirmed		0
+assets/ui/phone/phone_frame_flagship.png	114985	import	engine_literal	scenes/CommunicationPhone.gd	6
+assets/ui/phone/phone_frame_refurbished.png	144538	import	data_literal	content/meta/release_content_inventory.json	1
+assets/ui/phone/phone_frame_starter.png	929881	import	data_literal	content/meta/release_content_inventory.json	1
+assets/ui/poker_chip_icon.png	25184	import	data_literal	content/meta/release_content_inventory.json	2
+assets/w117_jaehyuk_counter_cuts.tres	271		engine_literal	scenes/StoryMode.gd	1
+assets/w132_reckoning_result_cut.tres	320		engine_literal	scenes/StoryMode.gd	1
+assets/w164_daeun_intake_cut.tres	204		engine_literal	scenes/StoryMode.gd	1
+assets/w167_family_table_cuts.tres	1168		engine_literal	scenes/StoryMode.gd	1
+assets/w181_bill_night_cuts.tres	466		engine_literal	scenes/StoryMode.gd	1
+assets/w185_father_departure_cut.tres	296		engine_literal	scenes/StoryMode.gd	2
+assets/w190_belongings_paper.tres	777		engine_literal	scenes/StoryMode.gd	1
+assets/w192_year4_close_wind_cut.tres	692		engine_literal	scenes/StoryMode.gd	2
+assets/w196_friday_notice_cut.tres	540		engine_literal	scenes/StoryMode.gd	2
+assets/w197_folder_cut.tres	470		engine_literal	scenes/StoryMode.gd	1
+assets/w19_jaehyuk_reunion_cuts.tres	752		engine_literal	scenes/StoryMode.gd	1
+assets/w200_daeun_pencil_cut.tres	949		engine_literal	scenes/StoryMode.gd	2
+assets/w207_daeun_page_turn.tres	486		engine_literal	scenes/StoryMode.gd	2
+assets/w208_document_scan.tres	406		engine_literal	scenes/StoryMode.gd	2
+assets/w220_debt_memory_cafe_cut.tres	378		engine_literal	scenes/StoryMode.gd	1
+assets/w224_custody_result_cut.tres	287		engine_literal	scenes/StoryMode.gd	1
+assets/w227_ballpoint_write.tres	542		engine_literal	scenes/StoryMode.gd	4
+assets/w230_cafe_write.tres	1950		engine_literal	scenes/StoryMode.gd	3
+assets/w234_summit_result_cuts.tres	245		engine_literal	scenes/StoryMode.gd	2
+assets/w235_notice_return.tres	527		engine_literal	scenes/StoryMode.gd	4
+assets/w237_record_page_turn.tres	406		engine_literal	scenes/StoryMode.gd	4
+assets/w239_alive_name_write.tres	363		engine_literal	scenes/StoryMode.gd	4
+assets/w239_passed_empty_chair.tres	894		engine_literal	scenes/StoryMode.gd	3
+assets/w239_passed_paper_actions.tres	837		engine_literal	scenes/StoryMode.gd	4
+assets/w240_final_week_lights.tres	851		engine_literal	scenes/StoryMode.gd	3
+assets/w240_general_outbound_write.tres	413		engine_literal	scenes/StoryMode.gd	4
+assets/w240_general_sacrifice_write.tres	1037		engine_literal	scenes/StoryMode.gd	4
+assets/w4_temptation_result_cuts.tres	220		engine_literal	scenes/StoryMode.gd	2
+assets/w57_medication_result_cuts.tres	452		engine_literal	scenes/StoryMode.gd	1
+assets/w82_night_bus_result_cuts.tres	413		engine_literal	scenes/StoryMode.gd	1
+assets/w8_fallout_result_cuts.tres	322		engine_literal	scenes/StoryMode.gd	2
+assets/w96_father_visit_return_cut.tres	236		engine_literal	scenes/StoryMode.gd	1
