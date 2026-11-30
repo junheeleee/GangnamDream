@@ -1,0 +1,220 @@
+{
+  "order": 837,
+  "date": "2026-12-01",
+  "source_event": "arc_first_job_week_convenience",
+  "recall_event": "callback_accepted_job_grind_echo",
+  "complete_historical_traces": {
+    "diligent_s01": {
+      "source_commit": "c04447c3d775816306f55a8391db006cb7cd318d",
+      "raw_sha256": "18ca7ce868117aee11984d9dc0bbf92079018b67dd59b057b10d798e6d379ec2",
+      "receipt_decisions_in_first_12_months": [
+        6,
+        3,
+        5,
+        4,
+        4,
+        5,
+        4,
+        3,
+        4,
+        1,
+        1,
+        4
+      ],
+      "quiet_weeks_in_first_year": [
+        2,
+        3,
+        7,
+        32,
+        38,
+        39,
+        40,
+        42,
+        43,
+        44,
+        47
+      ],
+      "longest_quiet_stretch_in_first_year": 3,
+      "last_completed_week": 240,
+      "decision_free_months_whole_run": [],
+      "echo_observed_week_and_choice": [
+        [
+          33,
+          0
+        ]
+      ]
+    },
+    "recovery_s01": {
+      "source_commit": "caf1c6f66a686909e5beac99d3a3008e582605ae",
+      "raw_sha256": "52c7a81e37380176566db98d99040fb25f7b690586d835846d7462a54b112022",
+      "receipt_decisions_in_first_12_months": [
+        6,
+        2,
+        5,
+        4,
+        4,
+        5,
+        4,
+        3,
+        4,
+        2,
+        3,
+        5
+      ],
+      "quiet_weeks_in_first_year": [
+        2,
+        3,
+        7,
+        32,
+        39,
+        40,
+        44
+      ],
+      "longest_quiet_stretch_in_first_year": 2,
+      "last_completed_week": 240,
+      "decision_free_months_whole_run": [],
+      "echo_observed_week_and_choice": [
+        [
+          81,
+          0
+        ]
+      ]
+    },
+    "gamble_chase_s03": {
+      "source_commit": "c04447c3d775816306f55a8391db006cb7cd318d",
+      "raw_sha256": "83286c25a2dae4d7710706b636473607d9fa90baeb4deb23021d8a7c18e02ed1",
+      "receipt_decisions_in_first_12_months": [
+        6,
+        5,
+        5,
+        5,
+        4,
+        5,
+        4,
+        4,
+        4,
+        4,
+        4,
+        6
+      ],
+      "quiet_weeks_in_first_year": [
+        2,
+        3
+      ],
+      "longest_quiet_stretch_in_first_year": 2,
+      "last_completed_week": 83,
+      "decision_free_months_whole_run": [],
+      "echo_observed_week_and_choice": []
+    }
+  },
+  "runtime_check": {
+    "languages": {
+      "ko": {
+        "decisions_applied": 4,
+        "branches": [
+          0,
+          1
+        ],
+        "natural_route_weeks_reconstructed": [
+          33,
+          81
+        ],
+        "roomtone": "convenience"
+      },
+      "en": {
+        "decisions_applied": 4,
+        "branches": [
+          0,
+          1
+        ],
+        "natural_route_weeks_reconstructed": [
+          33,
+          81
+        ],
+        "roomtone": "convenience"
+      },
+      "ja": {
+        "decisions_applied": 4,
+        "branches": [
+          0,
+          1
+        ],
+        "natural_route_weeks_reconstructed": [
+          33,
+          81
+        ],
+        "roomtone": "convenience"
+      },
+      "zh-CN": {
+        "decisions_applied": 4,
+        "branches": [
+          0,
+          1
+        ],
+        "natural_route_weeks_reconstructed": [
+          33,
+          81
+        ],
+        "roomtone": "convenience"
+      },
+      "zh-TW": {
+        "decisions_applied": 4,
+        "branches": [
+          0,
+          1
+        ],
+        "natural_route_weeks_reconstructed": [
+          33,
+          81
+        ],
+        "roomtone": "convenience"
+      }
+    },
+    "eligible_source_option": 0,
+    "ineligible_source_options": [
+      1,
+      2
+    ],
+    "scene_background": "convenience_night",
+    "outcome_delta_labels": [
+      "mental",
+      "social_skill",
+      "investment_skill",
+      "money"
+    ],
+    "outcome_deltas": {
+      "0": [
+        5,
+        1,
+        0,
+        0
+      ],
+      "1": [
+        4,
+        0,
+        1,
+        0
+      ]
+    },
+    "blocked_read_twice": true,
+    "real_disk_reload_reference": "MANUAL_SAVE_MONTHLY_RECALL_CHECK_OK offered=1/2 same-refusal=1 disk-reloads=4",
+    "isolated_engine_directory": "build/qa/837-year-one/",
+    "prepared_rest_boundaries": {
+      "mourning_when_father_passed": [
+        189,
+        190,
+        191,
+        192
+      ],
+      "finale": [
+        239,
+        240
+      ],
+      "recovery_chosen_W59": {
+        "rest": 60,
+        "eligible_again": 61
+      }
+    }
+  },
+  "coverage": "First-year counts use effect-distinct offers retained by naturally played source traces. The five-language check reconstructs each eligibility branch and applies both actual choices. It does not simulate five new 240-week playthroughs."
+}

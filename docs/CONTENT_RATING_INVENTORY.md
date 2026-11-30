@@ -121,7 +121,7 @@ PCK의 디렉터리·전 payload MD5·JSON·raster/audio import target과 ZIP의
 - KO/EN 엔딩: 각각 35건
 - 활성 스토리 이미지: 331장 · source raster: 391장
 - 게임 pack 대상 raster: 383장 · ImageRegistry 외부 pack 대상: 52장
-- `.gdignore` source-only 상점 스크린샷: 8장 · 출처 원장 오디오: 153개
+- `.gdignore` source-only 상점 스크린샷: 8장 · 출처 원장 오디오: 154개
 - 사건 ID SHA-256: `f0afbff8e394e66effbc7d023e4e5a702b281dfd3d2a1e626065c6e1c9cc7907`
 - KO/EN 엔딩 본문 SHA-256: `94784d44dcab10943183368ddbdf84bb1d8d5656fc296f75379bdf93119357ea`
 
@@ -131,7 +131,7 @@ PCK의 디렉터리·전 payload MD5·JSON·raster/audio import target과 ZIP의
 
 | 축 | 후보 사건/파일 | ID SHA-256 | KO/EN 본문 SHA-256 | 최고 사실 강도 |
 |---|---:|---|---|---|
-| 사행성·도박 | 146 / 43 | `58b2cc7b48b7086c3238768688c1394eeadf394d1b2864d98ca03b4586f12434` | `05cfe1ad3f42da4f586355bb341d3c50c498d305f000ad1c1b90760d0aa524a9` | strong, moderate |
+| 사행성·도박 | 146 / 43 | `58b2cc7b48b7086c3238768688c1394eeadf394d1b2864d98ca03b4586f12434` | `3cbc20c33f814381c67044de9e255fc6c0e1ca00a69705048c89f3b3778b03f5` | strong, moderate |
 | 선정성·성적 내용 | 126 / 26 | `5069babef32da6cdd92f52e6eb9acfcba54bda9980c098e9f0fdc405900b8bc5` | `f82fa29f73ae3502118e3ac27baf4dca7000332d9d1790afc59881da5a641e0b` | moderate, mild |
 | 폭력성 | 15 / 13 | `ee24e917905ad2edccae29a33e7f0c0dedf1814732a6ab6b73379d19e3778a86` | `4f928dffb75f440578a481a571151883eb1b13048698744cfbb108f3fbb2fabb` | mild |
 | 공포 | 137 / 49 | `059891f5c400a90992897a705360b25f310cbc76199a03f269630d43f42b028f` | `4f4775873edd9763958ceccb4ac4284df931118b3b5fc19029955975d2aae7b3` | moderate |

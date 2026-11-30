@@ -1,8 +1,8 @@
 [
   {
     "id": "callback_accepted_job_grind_echo",
-    "title": "그래도 버텼던 첫 주",
-    "background": "office",
+    "title": "맨 아래 칸",
+    "background": "convenience_night",
     "portrait": "player_normal",
     "category": "jobs",
     "rarity": "uncommon",
@@ -18,27 +18,27 @@
       "story"
     ],
     "cooldown": 999,
-    "description": "첫 출근 주, {name}은 '그래도 이게 지금 최선이다'라며 버텼었다.\n\n그 첫 주가 까마득하다.\n\n오늘 비슷하게 힘든 하루 끝에, 그때의 자신이 떠올랐다.",
+    "description": "첫 야간 근무를 섰던 편의점이었다. 냉장고 맨 아래 칸에 캔 하나가 누워 있었다. {name}은 손을 뻗다가 멈췄다.\n\n첫 주에도 새벽 두 시쯤 저 칸 앞에 쭈그리고 앉아 있었다. 교대까지 세 시간. 캔 하나를 앞으로 당기면 뒤에서 또 하나가 굴러왔다.",
     "choices": [
       {
-        "text": "그때 버틴 게 지금의 기반이 됐다",
+        "text": "캔을 꺼내 직원에게 건넨다",
         "effects": {
           "mental": 5,
           "social_skill": 1
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "첫 주 출근 기록이 아직 휴대폰 캘린더에 남아 있었다. 지각 없이 채워진 칸들.\n\n{name}은 그 화면을 잠깐 보다가, 내일 알람을 다시 확인했다."
+        "result_text": "직원이 빈 상자를 내려놓고 두 손을 내밀었다. “그거 맨날 저쪽으로 빠져요.”\n\n“아직도요?” 직원이 고개를 들었다. {name}은 예전에 여기서 야간을 섰다고 했다."
       },
       {
-        "text": "이젠 '버티는 것' 이상을 한다",
+        "text": "그때 세 시간 치 시급을 적어 본다",
         "effects": {
           "mental": 4,
           "investment_skill": 1
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "버티는 단계는 지났다.\n\n{name}은 이제 단순히 견디는 게 아니라, 다음을 설계한다."
+        "result_text": "휴대폰 계산기에 그때 시급을 넣고 3을 곱했다. {name}은 금액을 메모에 옮겨 적었다.\n\n숫자 옆에 ‘새벽 두 시부터 다섯 시’라고 썼다."
       }
     ]
   },

@@ -1,16 +1,16 @@
 [
   {
     "id": "callback_accepted_job_grind_echo",
-    "title": "The First Week I Endured",
-    "description": "During the first week on the job, {name} held on — 'this is the best option right now.'\n\nThat first week feels distant.\n\nAt the end of a similarly hard day today, that earlier self came to mind.",
+    "title": "The Bottom Shelf",
+    "description": "It was the store where {name} had first worked nights. A can lay on its side at the bottom of the drinks case. His hand went out, then stopped.\n\nThat first week, he’d crouched in front of this shelf at two in the morning. Three hours till the next shift. He’d pull one can forward and another would roll up behind it.",
     "choices": [
       {
-        "text": "Enduring then became the foundation now",
-        "result_text": "The first week's check-ins were still in the phone calendar, every box filled without a late mark.\n\n{name} looked at the screen a moment, then checked tomorrow's alarm again."
+        "text": "Hand the can to the clerk",
+        "result_text": "The clerk put down an empty box and held out both hands. “They always end up back there.”\n\n“Still?” The clerk looked up. {name} said he used to work nights here."
       },
       {
-        "text": "Now I do more than just endure",
-        "result_text": "The enduring phase is past.\n\n{name} no longer merely holds on — they design what's next."
+        "text": "Work out what those three hours paid",
+        "result_text": "He keyed his old hourly rate into his phone and multiplied it by three. {name} copied the figure into a note.\n\nBeside it he wrote, “2 a.m. to 5 a.m.”"
       }
     ]
   },
