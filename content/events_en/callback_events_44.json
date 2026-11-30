@@ -122,30 +122,30 @@
   {
     "id": "callback_reached_out_35_echo",
     "title": "Reaching Out First",
-    "description": "At 35, in that piercingly lonely stretch, {name} reached out first to anyone at all.\n\nThat courage comes to mind sometimes.\n\nToday, on another similarly hollow day, he picked up the phone.",
+    "description": "That Saturday in the café, he called someone he hadn’t spoken to in a while. Three rings before they picked up. They said they should get together sometime. Neither suggested a date.\n\nToday there’s an empty chair across from {name} again. He picks up his phone and opens his messages.",
     "choices": [
       {
-        "text": "Like that time, extend a hand first",
-        "result_text": "That small courage to reach out first had saved {name} more than once.\nToday too, he checked in on someone. When a reply came, the room felt less cold."
+        "text": "Ask how they’re doing",
+        "result_text": "“Hey, how’ve you been?” Only after he hits send does {name} pick up his cup.\n\nA reply comes while he’s taking a sip. “Good. You?” He sets the cup down and types with both hands."
       },
       {
-        "text": "This time alone is fine. I've grown sturdier",
-        "result_text": "Back then, anyone would do. Now, alone is bearable.\n\nThe strength to endure loneliness had grown a little."
+        "text": "Finish my coffee",
+        "result_text": "He sets his phone face down without writing a message.\n\nAs he lifts his cup, he hears someone at the table across from him tear open a sugar packet."
       }
     ]
   },
   {
     "id": "callback_walked_alone_35_echo",
     "title": "Walking Alone",
-    "description": "At 35, in that lonely stretch, {name} didn't call anyone and walked alone to the Han River.\n\nThey learned to walk alone then.\n\nToday, mood sinking again, they stood at the same riverside.",
+    "description": "That Saturday, he walked for four hours after leaving the café before the Han River came into view. Even sitting on the bench, he could feel the soles of his feet burning.\n\nToday {name} is back by the river. A bicycle bell rings behind him. He steps to the edge of the path.",
     "choices": [
       {
-        "text": "Time walking alone fills me too",
-        "result_text": "Being alone isn't always loneliness.\n\nTime spent walking with oneself made {name} clearer.\nIn the river wind, they quietly made peace with today's self."
+        "text": "Walk a little farther along the river",
+        "result_text": "Once the bike has passed, {name} starts walking again.\n\nHe slows down. As the sound of the wheels fades, he can hear the water."
       },
       {
-        "text": "Now I think of someone to walk with",
-        "result_text": "Grown used to walking alone, but sometimes wished someone were beside them.\n\nWatching the river, {name} briefly pictured who they'd walk this path with once it was over."
+        "text": "Think about who I’d like to walk with next time",
+        "result_text": "Where would the two of them stop for a rest? {name} pauses at a bench he was about to pass.\n\nHe sits looking out at the river, with room for one more beside him."
       }
     ]
   },
