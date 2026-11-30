@@ -170,7 +170,8 @@ ECONOMIC_HOUSING_FUNCTION_SHA256 = {
     # 5ff4e0c2: only the English log spelling "Lim Sangchul" -> "Im Sangchul".
     # The entire function, including every economic calculation, stays pinned.
     "apply_monthly_pressure":
-        "5fdc7e7ce8082fa5efde8181c6fc03520b9d4973685f011a42b54eead682d889",
+        # 51006d2 also observes the settled cash for the next month’s credit grade.
+        "801060a7c5f37c4c6596d5c079ee265bfa132019c265089bb250c54368a660db",
 }
 
 EXPECTED_INSTANT_LEGEND_SHA256 = (
