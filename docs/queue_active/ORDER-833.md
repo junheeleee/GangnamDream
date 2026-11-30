@@ -2,7 +2,9 @@
 
 #### [~] ORDER-833 · C2/C3
 
-[~] 착수 — 만지는 파일: 5언어 `callback_events_46.json`의 `callback_hyunsu_drift_ignored_echo` 제목·도입·선택·결과 6곳, KO 배경·초상, `content/meta/story_rules.json`의 현재 거처·민준 독백, 기존 CJK 수용 원장·CLAUDE.md·WORK_LOG·큐·이 사양. 전화를 고른 결과에서만 통화한다.
+[x] 전화·산책, 몸의 신호, 청첩장, 현수의 새벽 문자 세 갈래([검수](../WORK_LOG.md#2026-11-30)).
+
+**다음 시작점 — 837 편성 경계.** `callback_cut_sns_echo`의 하한은 W130. W106 앱 삭제를 재생하면 W183까지 리듬 차단, W184 최초 허용. `f70c297`은 옛 ‘서울살이 2년째’를 선택 뒤 104주로 해석했다. 현 원고와 선행 선택에는 그런 경과가 없다. 837에서 `rhythm_recall_ledger.json`의 이 한 행을 재검토하고 W129/130·W183/184 및 다른 두 선택을 비교할 것. 833의 원고·저장 검수는 마쳤고 편성은 미변경.
 
 [3~5년 차 인계](../queue_backlog/ORDER-833-Y3-Y5-HANDOFF.md).
 

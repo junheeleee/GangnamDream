@@ -46,16 +46,16 @@
   },
   {
     "id": "callback_hyunsu_drift_ignored_echo",
-    "title": "Just Walking Past",
-    "description": "While Hyun-su was drifting, {name} was too busy with his own affairs and just walked past.\n\nToday he heard about Hyun-su by chance. He'd more or less landed on his feet.\n\nWalking past that time nags sometimes.",
+    "title": "The Reply He Erased",
+    "description": "He hears that Hyunsu’s been doing well. Back home, he scrolls up through their messages and finds the one Hyunsu sent before dawn. What was he supposed to do now that he no longer had a timetable?\n\n{name} wrote several lines that morning and erased them all. He can barely remember what he meant to say. He does remember turning off the screen.",
     "choices": [
       {
-        "text": "Reach out now, even late",
-        "result_text": "Late, but he reached out.\n\nHyun-su was unexpectedly glad. 'Hyung, long time.'\nThe call ran longer than he expected."
+        "text": "Call and ask how he’s doing now",
+        "result_text": "Hyunsu sounds glad to hear from him. “Been a while, hyung!” “It has. Just wanted to hear your voice.”\n\nHe only meant to ask how Hyunsu was, but they talk until the phone feels warm against his ear."
       },
       {
-        "text": "I had no room then either. Accept it",
-        "result_text": "{name} could barely keep himself afloat then too."
+        "text": "Leave that message as it is",
+        "result_text": "He’d written a few lines that morning and still couldn’t find anything he could send.\n\n{name} closes the chat. He lets the words he couldn’t find that morning stay unwritten."
       }
     ]
   },

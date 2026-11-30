@@ -3648,6 +3648,14 @@
         "portrait_role": "remote"
       }
     },
+    "callback_hyunsu_drift_ignored_echo": {
+      "presentation": {
+        "channel": "internal",
+        "scene_location": "current_housing",
+        "participants": ["player"],
+        "portrait_role": "local"
+      }
+    },
     "callback_hyunsu_drift_talked_echo": {
       "presentation": {
         "channel": "message",
