@@ -7563,9 +7563,9 @@ func _draw_shuttle_window() -> void:
 		Vector2(window_size.x * 0.77, 0), Vector2(window_size.x * 0.80, 0),
 		Vector2(window_size.x * 0.91, window_size.y), Vector2(window_size.x * 0.87, window_size.y)])
 	_shuttle_window.draw_rect(Rect2(Vector2.ZERO, window_size), Color(0.06, 0.14, 0.17, 0.20))
-	_shuttle_window.draw_colored_polygon(pillar, Color("#15191c"))
-	_shuttle_window.draw_line(pillar[1], pillar[2], Color("#637171"), 2.0, true)
-	_shuttle_window.draw_rect(Rect2(0, 0, window_size.x, window_size.y * 0.055), Color("#191a1b"))
+	_shuttle_window.draw_colored_polygon(pillar, Color("#15181e"))
+	_shuttle_window.draw_line(pillar[1], pillar[2], Color("#68717a"), 2.0, true)
+	_shuttle_window.draw_rect(Rect2(0, 0, window_size.x, window_size.y * 0.055), Color("#1a1a1a"))
 
 
 func _sync_shuttle_window(source_paragraph_index: int) -> void:

@@ -1151,26 +1151,26 @@ func _render_result() -> void:
 	var ticket_title := Label.new()
 	_f(ticket_title, true); ticket_title.add_theme_font_size_override("font_size", 16)
 	ticket_title.text = _tr("마권", "Race ticket")
-	ticket_title.add_theme_color_override("font_color", Color("#393125"))
+	ticket_title.add_theme_color_override("font_color", Color("#3a3a2a"))
 	ticket.add_child(ticket_title)
 
 	var pick_lbl := Label.new()
 	_f(pick_lbl); pick_lbl.add_theme_font_size_override("font_size", 13)
 	pick_lbl.text = _pick_summary_text()
 	pick_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	pick_lbl.add_theme_color_override("font_color", Color("#433e36"))
+	pick_lbl.add_theme_color_override("font_color", Color("#343a40"))
 	ticket.add_child(pick_lbl)
 
 	var stake_lbl := Label.new()
 	_f(stake_lbl); stake_lbl.add_theme_font_size_override("font_size", 13)
 	stake_lbl.text = _tr("베팅금  %s   ·   배당금  %s", "Stake  %s   ·   Payout  %s") % [GameState.format_money(_bet_stake), GameState.format_money(_payout_amt)]
-	stake_lbl.add_theme_color_override("font_color", Color("#50493d"))
+	stake_lbl.add_theme_color_override("font_color", Color("#444b53"))
 	ticket.add_child(stake_lbl)
 
 	var net_lbl := Label.new()
 	_f(net_lbl, true); net_lbl.add_theme_font_size_override("font_size", 26)
 	net_lbl.text = _tr("손익  %s", "P/L  %s") % _signed_money(net)
-	net_lbl.add_theme_color_override("font_color", Color("#214e40") if net >= 0 else Color("#813b32"))
+	net_lbl.add_theme_color_override("font_color", Color("#2a3a2a") if net >= 0 else Color("#6f3a3a"))
 	ticket.add_child(net_lbl)
 	_pulse_node(net_lbl, 1.10, 0.34)
 

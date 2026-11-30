@@ -1374,7 +1374,7 @@ func _show_result_screen() -> void:
 	var title := Label.new()
 	title.text = _tr("칩 교환 영수증", "Cash-out receipt")
 	title.add_theme_font_size_override("font_size", 20)
-	title.add_theme_color_override("font_color", Color("#38342c"))
+	title.add_theme_color_override("font_color", Color("#3a3a2a"))
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_f(title, true)
 	slip.add_child(title)
@@ -1382,7 +1382,7 @@ func _show_result_screen() -> void:
 	var played_lbl := Label.new()
 	played_lbl.text = _tr("%d핸드 플레이", "%d hands played") % _hands_played
 	played_lbl.add_theme_font_size_override("font_size", 13)
-	played_lbl.add_theme_color_override("font_color", Color("#544e44"))
+	played_lbl.add_theme_color_override("font_color", Color("#444b53"))
 	played_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_f(played_lbl)
 	slip.add_child(played_lbl)
@@ -1390,7 +1390,7 @@ func _show_result_screen() -> void:
 	var exchange := Label.new()
 	exchange.text = _tr("바이인  %s  ·  환전  %s", "Buy-in  %s  ·  Cash-out  %s") % [_fmt(_buy_in), _fmt(_player_stack)]
 	exchange.add_theme_font_size_override("font_size", 15)
-	exchange.add_theme_color_override("font_color", Color("#38342c"))
+	exchange.add_theme_color_override("font_color", Color("#3a3a2a"))
 	exchange.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_f(exchange)
 	slip.add_child(exchange)
@@ -1399,7 +1399,7 @@ func _show_result_screen() -> void:
 	var net_lbl := Label.new()
 	net_lbl.text = _signed_fmt(net)
 	net_lbl.add_theme_font_size_override("font_size", 22)
-	net_lbl.add_theme_color_override("font_color", Color("#214e40") if net >= 0 else Color("#813b32"))
+	net_lbl.add_theme_color_override("font_color", Color("#2a3a2a") if net >= 0 else Color("#6f3a3a"))
 	net_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_f(net_lbl, true)
 	slip.add_child(net_lbl)

@@ -4,7 +4,7 @@
   "generated_from": [
     {
       "path": "res://assets/audio/AUDIO_SOURCE_MANIFEST.json",
-      "sha256": "8dc301a94dbd3a23eeb3dd2854ffba32f7156f0547b3325384594ba4e90da083"
+      "sha256": "13bdaf0c691c5a8586fbbfedb5bac6134a899379e98ccc278681cafcac765d8b"
     },
     {
       "path": "res://assets/fonts/FONT_LICENSE_LEDGER.md",
@@ -116,9 +116,9 @@
     "font_families": 5,
     "font_files": 8,
     "audio_sources": 25,
-    "audio_assets": 153,
+    "audio_assets": 154,
     "attribution_required_audio_sources": 1,
-    "audio_source_assignments": 172
+    "audio_source_assignments": 175
   },
   "sections": [
     {
@@ -267,7 +267,7 @@
           "source_type": "real_instrument_sample",
           "source_collection": "Salamander Grand Piano V3 (Yamaha C5)",
           "notice_status": "attribution_required",
-          "shipping_asset_count": 28,
+          "shipping_asset_count": 29,
           "shipping_assets": [
             "res://assets/audio/bgm_ambition.ogg",
             "res://assets/audio/bgm_apartment.ogg",
@@ -277,6 +277,7 @@
             "res://assets/audio/bgm_daeun.ogg",
             "res://assets/audio/bgm_ending.ogg",
             "res://assets/audio/bgm_family.ogg",
+            "res://assets/audio/bgm_first_kiss.ogg",
             "res://assets/audio/bgm_gosiwon.ogg",
             "res://assets/audio/bgm_grief.ogg",
             "res://assets/audio/bgm_hyunsu.ogg",
@@ -779,8 +780,10 @@
           "source_type": "real_instrument_sample",
           "source_collection": "VS Chamber Orchestra Community Edition, cello section (sample cutting by Elan Hickler/Soundemote)",
           "notice_status": "voluntary_credit",
-          "shipping_asset_count": 3,
+          "shipping_asset_count": 5,
           "shipping_assets": [
+            "res://assets/audio/bgm_casino_floor.ogg",
+            "res://assets/audio/bgm_first_kiss.ogg",
             "res://assets/audio/bgm_notebook.ogg",
             "res://assets/audio/bgm_notebook_memory.ogg",
             "res://assets/audio/sfx_sting_loss.wav"

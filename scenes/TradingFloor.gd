@@ -229,8 +229,8 @@ func _build_ui() -> void:
 	_toast.z_index = 60
 	add_child(_toast)
 	var notice := StyleBoxFlat.new()
-	notice.bg_color = Color("#121c25")
-	notice.border_color = Color("#547381")
+	notice.bg_color = Color("#111a22")
+	notice.border_color = Color("#5a7080")
 	notice.border_width_top = 1
 	_toast.add_theme_stylebox_override("normal", notice)
 	_notice_timer = Timer.new()

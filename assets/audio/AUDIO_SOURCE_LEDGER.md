@@ -11,7 +11,7 @@ Oscillators, generated noise, code-built waveforms, and runtime synthesized
 fallbacks are prohibited.
 
 The per-file source of truth is
-`assets/audio/AUDIO_SOURCE_MANIFEST.json`. It records all 153 output paths,
+`assets/audio/AUDIO_SOURCE_MANIFEST.json`. It records all 154 output paths,
 source pack and original filename, source SHA-256, output SHA-256, license, and
 edit history. Raw third-party libraries remain outside the repository.
 
@@ -65,7 +65,7 @@ cue silent; they never synthesize a substitute.
 Expected audit result:
 
 ```text
-AUDIO_SOURCE_AUDIT_OK assets=153 bgm=22 ambience=51 sfx=80 source_libraries=25 recordings_or_samples=153 procedural=0
+AUDIO_SOURCE_AUDIT_OK assets=154 bgm=23 ambience=51 sfx=80 source_libraries=25 recordings_or_samples=154 procedural=0
 ```
 
 The builder normalizes every Ogg page to a filename-derived stream serial and
