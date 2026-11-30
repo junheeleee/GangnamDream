@@ -2,6 +2,10 @@
 
 ## 2026-11-30
 
+- [체험판 사람 테스트](queue_active/ORDER-829.md). 시작 설정·도움말·패드 복귀가 바뀌어 main a707e10에서 macOS RC 2026.11.30.1 발급. 실제 앱 5언어·120주·30정산과 수동 저장 재개 통과.
+
+- [경마 단골·새벽 호가창](queue_active/ORDER-837.md). 전주 손실과 신규 배지 단정을 현재 장면으로 교체. 고한행은 거절 뒤 W79→83, 입장 뒤 W135→149에 재방문 확인.
+
 - [HUD·계단참 CI 4건 수리](queue_backlog/ORDER-840-YOON-LANDING-FRAME.md). 갤러리 83장·변조 39건 검수.
 
 - [습관 반복 검수](agent_reviews/habit-repetition-20261130.json). 3판 50회 중 본문 재노출 41회, 선택·결과까지 동일 35회.
@@ -191,11 +195,6 @@
 - 現source `2a6dbe9`/tree `7ff9c2eb` [재결속 검수](agent_reviews/ORDER-833-father-direct-progress-binding-20261129.json)도 W188 단위 한정GO. 앞 wrapper의 archive3줄은 metadata예외가 아니므로 실제 resolver 신원으로 다시 전수 대조했다. 코드14blob은 동일, 과거01c 판정·43증거/386기록 보존. 도구 예외 확대·엔진 재실행 주장은0이며 이번 wrapper는 허용된 보고/원장/WORK_LOG뿐이다.
 
 - W188 제품 `01c3043`/tree `863937c3`의 [독립 최종 검수](agent_reviews/ORDER-833-father-direct-progress-20261129.json)는 해당 source 단위만 GO. 19경로·70leaf·실제 원로그를 전수 확인했고 남은 JA전역/사람/W190/CI 한계를 보존했다. 아래 자동 통과는 재미·깊이·원어민·사람 GO가 아니다.
-
-- W188 직접진행 단위 마감: root에서 병동/거래를 한 번 고르고 두 middle은 실제index2로 계속한다. root 해설·white 의도와 구6라벨을5언어 행동형으로 맞췄고, 옛0/1 결과·edge·kind/terminal·의료2-of-3·500만원은 보존했다. 원고70leaf 독립 전수와 CJK42 공식수용(새계속12/기존문30), JSON5역복원·기존484batch/비소유수용 보존 검증. live/gallery[2]·구choices 힌트/non-auto·구0/1 cold결과와 KTX source컷을 분리했다. compile78·배경30경로/v4복원45/재배치2·집중Manual6경로/복원14/frozen소비자6·전체Manual·Gallery20 exit0/엔진오류·누수0. 부정270/47/30·audit ERROR0/WARN0·EN/서사/보호demo/정본큐 통과. 증거 `w188-direct-20261129.wYBwd8`; 전체Manual stdout SHA `1c7c761f47c5a1df5a0cc4f37b311c5d4743f7e1d3c47ad5cadc662f25bf2625`.
-- 실패도 보존: 첫BG검사 타입2오류는 TERM143, 첫Manual은2초hold를프레임수로대신해exit1→검사만수리. StoryMode 보강뒤 초기교환3개 stale-source 거절→새동결교환 수용. 일본어 전역 positional 감사는 이전/현재3406오류, 메시지9이동 비교assert도실패여서 clean/신규0 주장은하지않는다. 공식JA14 표적과 전역채무는별도. 영향111목록전수·자연240주·새OS cold·실화면/청취·원어민/사람은미관측. W190 T1그림/연출·833전체·이번main CI는별도이며 PR45 세활동검수본도아직로컬이다. 원본244변경/diff SHA `ad91ab6e5fe62134230f6a7f9e5cc359002f6d575ed4ba68e25f22c8ed0dbb86` 불변.
-
-- W188 직접진행 재개: 기존19경로와 root 해설/구6선택 leaf의 행동형 예외를 정확히 선언했다. 새 middle2만 live 진행·옛0/1 결과/receipt/replay 보존을 함께 검증한다. 최신 PR45 CI는 모두 success이나 draft·main 충돌·해금 재잠김 수리 OPEN이라 병합하지 않았으며, Claude 보호파일은 수정하지 않는다. 새 원고·수용·실행 완료는 아직 아니다.
 
 [PR44 병합·직접진행 재개·저장 검사 원문](history/WORK_LOG_2026-11-29_recent_tail.md).
 

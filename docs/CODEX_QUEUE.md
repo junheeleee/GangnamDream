@@ -71,12 +71,12 @@
 | 2 | [~] | ORDER-834 · 투자·도박 갈래 챕터 연결 | [834](queue_active/ORDER-834.md) | C6 · Claude B1 투자 1~2년 차·B2 도박 1~2년 차 착수(사용자 지시 2026-11-26) |
 | 3 | [~] | ORDER-835 · 경제 순환 | [835](queue_active/ORDER-835.md) | Claude E5 · #51 병합 후 화면 검수 |
 | 4 | [~] | ORDER-836 · 몸·마음 독자 | [836](queue_active/ORDER-836.md) | 833 뒤 · SYSTEMS_DESIGN §3 · Claude B3 이야기 주 몸 경고 |
-| 5 | [~] | ORDER-837 · 공백 주 리듬 | [837](queue_active/ORDER-837.md) | 경마 단골·호가창 도입 수리 착수 |
+| 5 | [~] | ORDER-837 · 공백 주 리듬 | [837](queue_active/ORDER-837.md) | 경마·호가창 수리 · 셔틀 재방문 |
 | 6 | [ ] | ORDER-838 · 엔딩 도달·재플레이 | [838](queue_active/ORDER-838.md) | 834~837 뒤 · SYSTEMS_DESIGN §5 |
 | 7 | [~] | ORDER-839 · 투자 매매 | [839](queue_active/ORDER-839.md) | Claude · T1 매매 화면 |
 | 8 | [~] | ORDER-840 · 도박 | [840](queue_active/ORDER-840.md) | Claude G2 / [패드·계단참 QA](queue_backlog/ORDER-840-YOON-LANDING-FRAME.md) |
 | 9 | [~] | ORDER-841 · 연애 | [841](queue_active/ORDER-841.md) | 기준 확정 · Claude M1 측정 |
-| 10 | [~] | ORDER-829 · 체험판 M01~M06 품질 | [829](queue_active/ORDER-829.md) | 830 뒤 체험판 사람 1명 1시간 |
+| 10 | [~] | ORDER-829 · 체험판 M01~M06 품질 | [829](queue_active/ORDER-829.md) | 11.30.1 RC · 사람 1시간 |
 | 11 | [~] | ORDER-157 · 본편 일본어·중국어 전체 번역 | [157](queue_active/ORDER-157.md) | 새 번역 일시 중지 · #41/#42 병합 |
 | 12 | [~] | ORDER-149 · 프롤로그 세 비트의 강조·리듬 | [149](queue_active/ORDER-149.md) | 출시 후 보류 · 잔여 의무는 5조건 밖 |
 | 13 | [~] | ORDER-302 · 체험판 대본 사실·영어 정합 수리 | [302](queue_active/ORDER-302.md) | 출시 후 보류 · 잔여 의무는 5조건 밖 |
