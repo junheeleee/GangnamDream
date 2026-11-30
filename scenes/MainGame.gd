@@ -835,6 +835,13 @@ func _full_story_record_month_cash_closing(snap: Dictionary) -> void:
 	var first_activity_turn := first_turn if complete_month else baseline_turn + 1
 	var activity_receipts: Dictionary = FULL_STORY_FLOW.snapshot().get("activity_receipts", {})
 	view["pending"]["activity_cash"] = _month_activity_cash(activity_receipts, first_activity_turn, GameState.turn)
+	var side_cash := 0.0
+	for entry in GameState.event_log:
+		var week := int(entry.get("turn", 0))
+		if week >= first_activity_turn and week <= GameState.turn:
+			side_cash += float(entry.get("side_payment", 0))
+	if side_cash > 0.0:
+		view["pending"]["side_cash"] = side_cash
 	GameState.flags["full_story_month_cash_view"] = view
 
 
@@ -879,6 +886,8 @@ func _full_story_pending_month_cash() -> Dictionary:
 			or float(pending["routine_cash"]) + float(pending["monthly_income"]) \
 				- float(pending["housing_expense"]) - float(pending["loan_interest"]) \
 				+ float(pending["other_cash"]) != float(pending["cash_change"]):
+		return {}
+	if not _full_story_cash_number(pending.get("side_cash", 0)) or float(pending.get("side_cash", 0)) < 0.0:
 		return {}
 	var activity_cash: Variant = pending.get("activity_cash", {})
 	if not activity_cash is Dictionary:
@@ -6971,6 +6980,9 @@ func _begin_month_story_and_render():
 		if crisis_id != "":
 			_go_story_mode([crisis_id])
 			return
+		if _full_story_first_commission_due():
+			_go_story_mode(["amb_freelance_first"])
+			return
 		# 상철의 첫 수업에서 투자를 고른 런의 1~2년 차 투자 장면 하나(834 B1).
 		var invest_id := _full_story_invest_beat_id()
 		if invest_id != "":
@@ -7224,6 +7236,19 @@ func _full_story_easter_egg_id() -> String:
 			return EventManager.deferred_event_is_eligible(event_id),
 		func(event_id: String) -> bool:
 			return not _full_story_branch_event_open(event_id))
+
+
+func _full_story_first_commission_due() -> bool:
+	if GameState.turn < 25 or GameState.turn > 48 or GameState.money > 3000000 \
+			or not FULL_STORY_FLOW.is_full_run() or GameState.flags.get("freelance_started", false):
+		return false
+	# Declining also closes the offer, including after a save or a language change.
+	var reads: Dictionary = FULL_STORY_FLOW.snapshot()["read_receipts"]
+	for turn_reads in reads.values():
+		for receipt in turn_reads:
+			if receipt.get("event_id") == "amb_freelance_first":
+				return false
+	return EventManager.deferred_event_is_eligible("amb_freelance_first")
 
 
 func _full_story_habit_id() -> String:
@@ -23557,6 +23582,10 @@ func _show_full_story_month_cash(snap: Dictionary) -> void:
 	cause_rows.add_child(_full_story_cash_line(_tr("대출 이자", "Loan interest"), -float(snap["loan_interest"])))
 	var activity_cash: Dictionary = snap.get("activity_cash", {})
 	var other_cash := float(snap["other_cash"])
+	var side_cash := float(snap.get("side_cash", 0))
+	if side_cash > 0.0:
+		cause_rows.add_child(_full_story_cash_line(_tr("부업 수입", "Side income"), side_cash))
+		other_cash -= side_cash
 	if activity_cash.has("trading"):
 		var trading := float(activity_cash["trading"])
 		cause_rows.add_child(_full_story_cash_line(_tr("매매 계좌 입출금", "Trading cash flow"), trading))

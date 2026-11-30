@@ -2045,7 +2045,11 @@ func apply_choice(event, authored_choice) -> bool:
 		events_seen += 1
 		EventManager.register_directed_event(event)
 	var effect_payload: Dictionary = choice.get("effects", {}) as Dictionary
+	var cash_before_effects: float = money
 	apply_effects(effect_payload)
+	var side_payment := 0.0
+	if event.get("id") in ["amb_freelance_first", "callback_freelance_second_client"]:
+		side_payment = money - cash_before_effects
 	# Choice JSON historically owns item grants at the choice root. Keep support
 	# for the older effects.give_items form without granting a duplicate when a
 	# migrated choice happens to declare the same item in both places.
@@ -2152,13 +2156,16 @@ func apply_choice(event, authored_choice) -> bool:
 		add_deferred_event(
 			str(deferred.get("event_id", "")),
 			int(deferred.get("delay", 6)))
-	event_log.append({
+	var event_entry := {
 		"turn": turn,
 		"event_id": event.get("id", ""),
 		"choice_index": receipt_choice_index,
 		"choice": format_event_text(str(choice.get("text", ""))),
 		"result": format_event_text(str(choice.get("result_text", ""))),
-	})
+	}
+	if side_payment > 0.0:
+		event_entry["side_payment"] = side_payment
+	event_log.append(event_entry)
 	add_log("%s: %s" % [
 		format_event_text(str(event.get("title", LocaleManager.ui("이벤트", "Event")))),
 		format_event_text(str(choice.get("result_text", choice.get("text", "")))),
