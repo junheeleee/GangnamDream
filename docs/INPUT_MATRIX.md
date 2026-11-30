@@ -1,6 +1,6 @@
 # Input and Display Matrix
 
-Updated: 2026-09-01
+Updated: 2026-11-30
 
 ## Release Position
 
@@ -23,7 +23,8 @@ time.
 | Surface | Keyboard | Mouse | Xbox / Steam Deck | DualSense | Switch Pro | Evidence |
 |---|---|---|---|---|---|---|
 | Legacy `demo_rc` title to W24 CTA | PASS | PASS | Contract only | Contract only | Contract only | Real W1-W24 V2 keyboard and mouse regression routes; not current public-candidate identity |
-| Title load/archive pages | PageUp/PageDown, Q/E | Direct click | LT/RT pages, LB/RB archive tabs | L2/R2 pages, L1/R1 archive tabs | ZL/ZR pages, L/R archive tabs | Raw trigger edge and modal-capture gate |
+| Splash and story guide | Any key to start, Enter/Esc in guide | Click prompts | A starts, LT/RT pages, B returns | Cross starts, L2/R2 pages, Circle returns | B starts, ZL/ZR pages, A returns | [1280×800 software-device input and focus review](agent_reviews/controller-ui-20261130.json) |
+| Title load/archive pages | PageUp/PageDown, Q/E | Direct click | LT/RT pages, LB/RB archive tabs | L2/R2 pages, L1/R1 archive tabs | ZL/ZR pages, L/R archive tabs | Raw trigger edge and modal capture. Shoulders change tabs, R3 retains the separate legacy time command |
 | VN choices | Arrows + Enter/Esc | Direct click | D-pad + South/East | D-pad + Cross/Circle | D-pad + B/A | StoryMode route and brand screenshots |
 | Legacy/internal AP decision | Arrows + Enter | Direct click | D-pad + A/B | D-pad + Cross/Circle | D-pad + B/A | Preserved one-screen regression board, no scroll; not a public `story_demo_rc` layer |
 | Fresh Seoul Cycle | Arrows, Enter/Esc | Direct click | D-pad, A/B | D-pad, Cross/Circle | D-pad, B/A | Four local nodes; no fake trigger action |

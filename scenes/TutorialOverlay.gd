@@ -414,6 +414,18 @@ static func _get_slides(game_id: String) -> Array:
 					+ "[color=#aaffaa]💡 Strong form does not guarantee a win. Safer bets focus on top contenders.[/color]"
 				)
 			)]
+		"story_guide":
+			return [
+				_localized_slide("ap", "장면에서 선택하기", "Choosing in a scene",
+					"대사가 나오면 확인 버튼을 한 번 눌러 문장을 끝까지 펼치세요. 다시 누르면 다음 대사로 넘어갑니다.\n\n선택지가 나타나면 방향키나 방향 패드로 답을 고르고 확인하세요. 지난 대사는 상단의 대화 기록에서 다시 읽을 수 있습니다.",
+					"Press confirm once to reveal the rest of a line, then again to advance.\n\nWhen choices appear, use the arrows or D-pad to highlight an answer and confirm it. Open Dialogue History at the top to reread an earlier line."),
+				_localized_slide("invest", "순자산과 현금", "Net worth and cash",
+					"순자산은 현금과 투자 평가액을 더하고 대출을 뺀 금액입니다. 강남의 목표액은 30억 원입니다.\n\n현금은 지금 쓸 수 있는 돈입니다. 투자한 돈은 순자산에 포함되며, 그만큼을 당장 쓸 수 있는 것은 아닙니다.",
+					"Net worth is your cash plus the current value of your investments, less your loans. The Gangnam goal is 3 billion won.\n\nCash is the money you can spend now. Your investments count toward net worth until you sell them for cash."),
+				_localized_slide("health", "건강과 정신력", "Health and mental state",
+					"건강은 민준의 몸 상태, 정신력은 마음의 여력을 보여 줍니다. 시간이 흐르거나 선택의 대가를 치르면 수치가 달라집니다.\n\n장면 설정에서 글자 크기와 출력 속도를 조절할 수 있습니다.",
+					"Health shows how Minjun is doing physically. Mental state shows how much strain he can bear. Both can change as time passes and choices take their toll.\n\nOpen Scene Settings to adjust text size and reading speed."),
+			]
 		"core_loop_v2":
 			return [
 				_localized_slide(
@@ -583,6 +595,8 @@ var _slide_idx: int = 0
 var _font: Font
 var _font_bold: Font
 var _body_lbl: RichTextLabel
+var _guide_close: Button
+var _previous_btn: Button
 var _page_lbl: Label
 var _next_btn: Button
 var _icon_tex: TextureRect
@@ -601,6 +615,8 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	z_index = 200
 	_build_ui()
+	if _game_id == "story_guide":
+		ControllerHints.input_mode_changed.connect(_refresh_guide_shortcuts.unbind(2))
 	_show_slide(0)
 	_arm_fresh_input_gate()
 	var owner := get_viewport().gui_get_focus_owner()
@@ -620,18 +636,39 @@ func _process(_delta: float) -> void:
 	var owner := get_viewport().gui_get_focus_owner()
 	if owner == _next_btn or (owner != null and is_ancestor_of(owner)):
 		return
-	if owner is Control:
+	if owner is Control and _game_id != "story_guide":
 		_previous_focus = owner as Control
 	_next_btn.grab_focus()
 
 func _input(event: InputEvent) -> void:
+	ControllerHints.track_input_source(event)
+	# Focused guide buttons own confirm. Dispatch once on press, including
+	# Previous and Close, before the generic tutorial advance can see it.
+	if _game_id == "story_guide" and event.is_action("ui_accept"):
+		if event.is_action_pressed("ui_accept") and not _fresh_input_required:
+			var focused := get_viewport().gui_get_focus_owner() as Button
+			if is_instance_valid(focused) and is_ancestor_of(focused) and not focused.disabled:
+				focused.pressed.emit()
+			else:
+				_on_next()
+		get_viewport().set_input_as_handled()
+		return
+	if _game_id == "story_guide" and event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		_dismiss(false)
+		return
 	# The tutorial owns the whole first-entry surface, not only its focused Next
 	# button. Consume tab and major navigation in the early input phase so the
 	# surface behind this overlay cannot switch tabs/pages or change a stake.
 	# Still pass trigger press/release through ControllerHints so its hysteresis
 	# latch cannot emerge from the modal in a stale held state.
 	if _is_major_input_event(event):
-		ControllerHints.major_direction(event)
+		var direction := ControllerHints.major_direction(event)
+		if _game_id == "story_guide" and direction != 0 and not _fresh_input_required:
+			var page := clampi(_slide_idx + direction, 0, _slides.size() - 1)
+			if page != _slide_idx:
+				_slide_idx = page
+				_show_slide(page)
 		get_viewport().set_input_as_handled()
 		return
 	if event.is_action("gd_tab_prev") or event.is_action("gd_tab_next"):
@@ -717,8 +754,8 @@ func _build_ui() -> void:
 	card.set_anchors_preset(Control.PRESET_CENTER)
 	card.offset_left   = -320
 	card.offset_right  = 320
-	card.offset_top    = -280
-	card.offset_bottom = 280
+	card.offset_top    = -192 if _game_id == "story_guide" else -258
+	card.offset_bottom = 192 if _game_id == "story_guide" else 258
 	var card_sb := StyleBoxFlat.new()
 	card_sb.bg_color             = Color("#090b0f")
 	card_sb.border_color         = Color("#4b5562")
@@ -736,31 +773,29 @@ func _build_ui() -> void:
 	vbox.add_theme_constant_override("separation", 12)
 	card.add_child(vbox)
 
-	# 아이콘 — 플랫폼 이모지 대신 통일된 UI texture 사용
-	var icon_frame := PanelContainer.new()
-	icon_frame.custom_minimum_size = Vector2(0, 58)
-	var icon_frame_st := StyleBoxFlat.new()
-	icon_frame_st.bg_color = Color(0, 0, 0, 0.0)
-	icon_frame_st.content_margin_top = 0
-	icon_frame_st.content_margin_bottom = 0
-	icon_frame.add_theme_stylebox_override("panel", icon_frame_st)
-	vbox.add_child(icon_frame)
-	var icon_center := CenterContainer.new()
-	icon_frame.add_child(icon_center)
+	var header := HBoxContainer.new()
+	header.add_theme_constant_override("separation", 14)
+	vbox.add_child(header)
 	_icon_tex = TextureRect.new()
-	_icon_tex.custom_minimum_size = Vector2(52, 52)
+	_icon_tex.custom_minimum_size = Vector2(36, 36)
 	_icon_tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_icon_tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	_icon_tex.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	icon_center.add_child(_icon_tex)
-
-	# 제목
+	header.add_child(_icon_tex)
 	_title_lbl = Label.new()
-	_title_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_title_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_title_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_title_lbl.add_theme_font_size_override("font_size", 22)
 	_title_lbl.add_theme_color_override("font_color", Color("#f0f3f6"))
 	_f(_title_lbl, true)
-	vbox.add_child(_title_lbl)
+	header.add_child(_title_lbl)
+	if _game_id == "story_guide":
+		var close := Button.new()
+		_guide_close = close
+		close.text = LocaleManager.ui("닫기", "Close")
+		close.custom_minimum_size = Vector2(70, 40)
+		close.pressed.connect(_dismiss.bind(false))
+		header.add_child(close)
 
 	# 구분선
 	var sep := ColorRect.new()
@@ -771,9 +806,11 @@ func _build_ui() -> void:
 	# 본문
 	_body_lbl = RichTextLabel.new()
 	_body_lbl.bbcode_enabled = true
-	_body_lbl.scroll_active = false
+	_body_lbl.scroll_active = true
 	_body_lbl.fit_content = false
-	_body_lbl.custom_minimum_size = Vector2(0, 310)
+	_body_lbl.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_body_lbl.custom_minimum_size = Vector2(0, 80)
+	_body_lbl.add_theme_constant_override("line_separation", 4)
 	_body_lbl.add_theme_font_size_override("normal_font_size", 16)
 	_body_lbl.add_theme_color_override("default_color", Color("#c8d0da"))
 	_f(_body_lbl)
@@ -790,6 +827,17 @@ func _build_ui() -> void:
 	_page_lbl.add_theme_color_override("font_color", Color("#7d8794"))
 	_f(_page_lbl)
 	bottom_row.add_child(_page_lbl)
+	if _game_id == "story_guide":
+		_previous_btn = Button.new()
+		_previous_btn.text = LocaleManager.ui("이전", "Previous")
+		_previous_btn.custom_minimum_size = Vector2(92, 44)
+		_previous_btn.pressed.connect(func():
+			if _slide_idx > 0:
+				_slide_idx -= 1
+				_show_slide(_slide_idx)
+				if _slide_idx == 0:
+					_next_btn.grab_focus())
+		bottom_row.add_child(_previous_btn)
 
 	_next_btn = Button.new()
 	_next_btn.custom_minimum_size = Vector2(180, 44)
@@ -823,6 +871,9 @@ func _show_slide(idx: int) -> void:
 	if idx >= _slides.size():
 		_dismiss()
 		return
+	if is_instance_valid(_previous_btn):
+		_previous_btn.disabled = idx == 0
+	_body_lbl.scroll_to_line(0)
 	var slide: Dictionary = _slides[idx]
 	_set_slide_icon(slide)
 	_title_lbl.text = str(slide.get("title", ""))
@@ -838,6 +889,36 @@ func _show_slide(idx: int) -> void:
 		_next_btn.text = LocaleManager.ui("다음 ›", "Next ›")
 	else:
 		_next_btn.text = LocaleManager.ui("이해했어요", "Got it")
+	if _game_id == "story_guide":
+		_refresh_guide_shortcuts()
+		# Keep all four edges inside the modal; automatic geometric search can
+		# otherwise land on a title command visible behind the dimmed panel.
+		for button: Button in [_guide_close, _previous_btn, _next_btn]:
+			var here := button.get_path_to(button)
+			button.focus_neighbor_left = here
+			button.focus_neighbor_right = here
+			button.focus_neighbor_top = here
+			button.focus_neighbor_bottom = here
+		var first := _next_btn if _previous_btn.disabled else _previous_btn
+		_guide_close.focus_neighbor_bottom = _guide_close.get_path_to(first)
+		_guide_close.focus_next = _guide_close.focus_neighbor_bottom
+		_guide_close.focus_previous = _guide_close.get_path_to(_next_btn)
+		_next_btn.focus_neighbor_top = _next_btn.get_path_to(_guide_close)
+		_next_btn.focus_neighbor_left = _next_btn.get_path_to(first)
+		_next_btn.focus_next = _next_btn.focus_neighbor_top
+		_next_btn.focus_previous = _next_btn.get_path_to(_guide_close if _previous_btn.disabled else _previous_btn)
+		_previous_btn.focus_neighbor_top = _previous_btn.get_path_to(_guide_close)
+		_previous_btn.focus_previous = _previous_btn.focus_neighbor_top
+		_previous_btn.focus_neighbor_right = _previous_btn.get_path_to(_next_btn)
+		_previous_btn.focus_next = _previous_btn.focus_neighbor_right
+
+func _refresh_guide_shortcuts() -> void:
+	_page_lbl.text = "%d / %d" % [_slide_idx + 1, _slides.size()]
+	_guide_close.text = LocaleManager.ui("닫기", "Close")
+	if ControllerHints.is_pad_active():
+		_page_lbl.text = "[%s]  %s  [%s]" % [
+			ControllerHints.trigger_l(), _page_lbl.text, ControllerHints.trigger_r()]
+		_guide_close.text += "  [%s]" % ControllerHints.east()
 
 func _set_slide_icon(slide: Dictionary) -> void:
 	if not is_instance_valid(_icon_tex):
@@ -866,7 +947,7 @@ func _icon_id_for_slide(slide: Dictionary) -> String:
 		"trading", "invest":
 			return "invest"
 	var icon := str(slide.get("icon", ""))
-	if _game_id == "core_loop_v2" and UI_ICON_PATHS.has(icon):
+	if _game_id in ["core_loop_v2", "story_guide"] and UI_ICON_PATHS.has(icon):
 		return icon
 	if _game_id == "main_game" and icon == "📊":
 		return "health"

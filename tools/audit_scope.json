@@ -4852,6 +4852,17 @@
       ]
     },
     {
+      "tool": "tools/full_story_policy_metrics_self_test.py",
+      "why": "837 월별 결정 영수증, 연속 공백, 경고 장면, 옛 기록과 실행 실패의 판정 회귀",
+      "paths": [
+        "tools/full_story_policy_run.py",
+        "tools/release_gate_board.py",
+        "tools/full_story_policy_metrics_self_test.py",
+        "systems/RhythmRecall.gd",
+        "systems/BodyBandScenes.gd"
+      ]
+    },
+    {
       "tool": "tools/full_story_policy_run.py check",
       "why": "838 D1·839 T4 정책 런 프로필: 커밋된 프로필이 생성기 출력과 같다(정책·매매 전략 추가 뒤 재생성 누락 방지). 측정 도구이며 제품 게이트가 아니다",
       "paths": [

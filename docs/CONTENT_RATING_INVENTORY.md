@@ -119,8 +119,8 @@ PCK의 디렉터리·전 payload MD5·JSON·raster/audio import target과 ZIP의
 - KO/EN 사건: 각각 127파일 · 1826건, ID 일치
 - 패키지 사건: 1826건 · 현재 shipping 사건: 1715건 · author-only reference 원고: 111건
 - KO/EN 엔딩: 각각 35건
-- 활성 스토리 이미지: 329장 · source raster: 389장
-- 게임 pack 대상 raster: 381장 · ImageRegistry 외부 pack 대상: 52장
+- 활성 스토리 이미지: 330장 · source raster: 390장
+- 게임 pack 대상 raster: 382장 · ImageRegistry 외부 pack 대상: 52장
 - `.gdignore` source-only 상점 스크린샷: 8장 · 출처 원장 오디오: 143개
 - 사건 ID SHA-256: `f0afbff8e394e66effbc7d023e4e5a702b281dfd3d2a1e626065c6e1c9cc7907`
 - KO/EN 엔딩 본문 SHA-256: `94784d44dcab10943183368ddbdf84bb1d8d5656fc296f75379bdf93119357ea`
@@ -132,7 +132,7 @@ PCK의 디렉터리·전 payload MD5·JSON·raster/audio import target과 ZIP의
 | 축 | 후보 사건/파일 | ID SHA-256 | KO/EN 본문 SHA-256 | 최고 사실 강도 |
 |---|---:|---|---|---|
 | 사행성·도박 | 146 / 43 | `58b2cc7b48b7086c3238768688c1394eeadf394d1b2864d98ca03b4586f12434` | `99054924e42c60d3bd08082c2d38d985e5d8429e5ef3cc9bbf51c52500a2c408` | strong, moderate |
-| 선정성·성적 내용 | 125 / 26 | `6620181787758c130fa15cd2ca04d300880407944cbdba3f8018e8a082fe604a` | `61b3ad5a04f9ca9140edc8c0a3d52494d4f210c9dce759a7ef03d18564740dad` | moderate, mild |
+| 선정성·성적 내용 | 126 / 26 | `5069babef32da6cdd92f52e6eb9acfcba54bda9980c098e9f0fdc405900b8bc5` | `a1cda02c793c3768f2c156c336cf1dd7384aa4efe2d03506db7c62e11ca5e1d9` | moderate, mild |
 | 폭력성 | 16 / 13 | `fd37228bc8f4bfdc6c0eccc9b3a3d8aa084f52c3d2373d9a45b24eddbeab0c91` | `f9815cb043c331efa9f519f8a3753b65e967731369cae7faddc09972292139b5` | mild |
 | 공포 | 137 / 49 | `059891f5c400a90992897a705360b25f310cbc76199a03f269630d43f42b028f` | `0e95f9767a0f2b62a3903be8edd61ad897f87b8951dbdfc89d489c43535996a3` | moderate |
 | 언어 | 2 / 2 | `09cf036c8dac9dcefd776b9cf27b96efa7ed0ee396e74264bea545b480c8eca1` | `be50b2ba03122749cc57367baca4b92984e9be6aea535ab91fa9a39279bbe5ae` | mild |
@@ -142,7 +142,7 @@ PCK의 디렉터리·전 payload MD5·JSON·raster/audio import target과 ZIP의
 | 온라인 기능 | 기술 축 | — | — | none, external_link_only |
 
 명시 검토한 검색 오탐(후보 해시에는 남겨 검색 규칙 변화도 드러낸다):
-- 선정성·성적 내용: `arc_y4_father_final_contact_present`, `arc_final_week`
+- 선정성·성적 내용: `callback_cut_sns_echo`, `arc_y4_father_final_contact_present`, `arc_final_week`
 - 폭력성: `amb_coin_00`, `arc_daeun_first_night`, `arc_sangchul_confrontation`, `cafe_bluff_caught`, `callback_ignored_hyunsu_warning_echo`, `callback_recommitted_to_job_echo`, `inv_portfolio_review`, `job_colleague_conflict`, `kx_coin_noraebang`, `startup_team_conflict`, `story_knee_choice`, `story_knee_witness`
 - 범죄: `arc_y4_family_partner_collision_jiyeon`, `callback_tried_to_go_father_echo`
 - 음주·흡연·약물: `arc_36_body_signal`, `arc_year3_close`

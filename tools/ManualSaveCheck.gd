@@ -102,6 +102,10 @@ func _run() -> void:
 	_backup_settings_file()
 	_backup_meta_progression()
 	_backup_test_slots()
+	if OS.get_cmdline_user_args().has("--monthly-recall-only"):
+		await _check_monthly_recall_save()
+		await _finish()
+		return
 	_father_direct_only = OS.get_cmdline_user_args().has("--father-direct-progress-only")
 	if _father_direct_only:
 		await _check_father_direct_progress()
@@ -205,6 +209,7 @@ func _run() -> void:
 	await _check_full_story_flow()
 	await _check_paycheck_window()
 	await _check_full_story_production()
+	await _check_monthly_recall_save()
 	await _check_full_story_cash_summary()
 	await _check_full_story_meeting_date()
 	await _check_full_story_purchase()
@@ -2283,6 +2288,55 @@ func _purchase_prepared_reader(fresh: Dictionary) -> void:
 	GameState.flags["hyunsu_failed"] = true
 	GameState.deferred_events.clear()
 	_expect(FULL_STORY_FLOW.valid_session(), "prepared W31 purchase reader owner is not valid")
+
+
+func _check_monthly_recall_save() -> void:
+	GameState.start_new_game()
+	if not FULL_STORY_FLOW.initialize_fresh_run():
+		_expect(not OS.get_cmdline_user_args().has("--monthly-recall-only"),
+			"monthly recall save lane requires a full-story process")
+		return
+	_purchase_prepared_reader(GameState.serialize().duplicate(true))
+	var checkpoint: Dictionary = GameState.serialize().duplicate(true)
+	var probe: Control = MAIN_GAME_SCENE.instantiate()
+	var offer := "callback_coin_jackpot_trap"
+	var recall := "callback_hyunsu_drift_talked_echo"
+	var used := []
+	for row in preload("res://systems/RhythmRecall.gd").ledger():
+		if row["event_id"] != recall:
+			used.append(row["event_id"])
+	for funded in [false, true]:
+		_production_prepared_owner(checkpoint, 59)
+		GameState.flags["coin_jackpot"] = true
+		GameState.flags["hyunsu_drift_talked"] = true
+		GameState.flags["rhythm_recall_state"] = {"used": used.duplicate(), "last_turn": 47}
+		GameState.flags["foreground_story_turn"] = 59
+		GameState.money = 17002.0 if funded else 0.0
+		_expect(FULL_STORY_FLOW.begin_chain([offer]), "W59 month fixture could not open the offer")
+		if not await _spawn_story(offer):
+			break
+		_show_current_story_choices()
+		var visible: Array = _story.call("_visible_choice_indices", _story.get("_current"))
+		_expect(visible == ([0, 1] if funded else [0]), "wrong choices shown before the W59 refusal")
+		_story.call("_on_choice", 0)
+		_expect(GameState.event_log.back().get("offered_decision") == funded,
+			"the same refusal lost the alternatives visible at selection")
+		await _free_story()
+		_expect(FULL_STORY_FLOW.close_result(offer, 0) and FULL_STORY_FLOW.close_chain()
+				and FULL_STORY_FLOW.apply_background_for_turn(59), "could not settle W59 offer")
+		GameState.advance_calendar()
+		_expect(FULL_STORY_FLOW.complete_turn(59), "could not advance to W60")
+		GameState.pending_story_queue.clear()
+		GameState.money = 0.0 if funded else 17002.0
+		_expect(SaveManager.save_game(TEST_SLOT), "W60 offer fixture did not reach disk")
+		for retry in range(2):
+			_expect(SaveManager.load_game(TEST_SLOT) and FULL_STORY_FLOW.valid_session(),
+				"W60 offer fixture failed to load on attempt %d" % retry)
+			var chosen: String = probe.call("_full_story_rhythm_recall_id")
+			_expect(chosen == ("" if funded else recall), "monthly recall reconsidered W59 at W60 prices")
+	probe.free()
+	if _failures.is_empty():
+		print("MANUAL_SAVE_MONTHLY_RECALL_CHECK_OK offered=1/2 same-refusal=1 disk-reloads=4")
 
 
 func _check_purchase_deferred_reader(fresh: Dictionary) -> void:
@@ -9275,6 +9329,9 @@ func _finish() -> void:
 	_stop_test_audio()
 	await get_tree().create_timer(0.10).timeout
 	if _failures.is_empty():
+		if OS.get_cmdline_user_args().has("--monthly-recall-only"):
+			get_tree().quit(0)
+			return
 		if _father_direct_cases == 6:
 			print("MANUAL_SAVE_FATHER_DIRECT_CHECK_OK routes=6 live_enter2=2 historical_applied0/1=4 v4_cold=14 read_close=exact-tuple/edge/duplicate-reject log_cap=100 replay=6 frozen_old_rail/new_direct effects=once prepared_W188=1 natural=0 new_OS_process=0")
 		if _father_direct_only:

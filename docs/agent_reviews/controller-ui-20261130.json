@@ -1,0 +1,1418 @@
+{
+  "unit_id": "ORDER-840-controller-ui",
+  "decided_at": "2026-11-30",
+  "reviewer": "Codex /root/metric_review (independent Godot input and focus review)",
+  "subject": {
+    "kind": "source",
+    "commit": "1e65fed2dd9e3bde23f98f25f4c4f2659aac0861",
+    "tree": "0385c59cd0ed90ee75e4835cc76bed0a6266540d",
+    "manifest_sha256": null
+  },
+  "verdict": "GO",
+  "scope": [
+    "본편 시작 화면·자료실·도움말·장면 설정과 이야기 선택지",
+    "체험판 홈·설정·장면 전환 안내",
+    "기존 월간 진행과 자료실 탭의 입력 분리"
+  ],
+  "method": [
+    "격리 Godot 4.6.2, 1280×800. 엔진에 DualSense와 Switch Pro 시험 기기를 등록한 뒤 원시 버튼·축을 전송했다.",
+    "독립 입력 관찰 81건·PNG 10장. 작업 전 East 누락과 범퍼 충돌을 재현했고, 최종 소스 5개와 화면 원본의 SHA-256을 확인했다."
+  ],
+  "observations": [
+    "스플래시는 방향패드·스틱·East·Start를 받아도 유지된다. South 한 번으로 진입한다.",
+    "도움말에서 LT/RT 한 번에 한 쪽, 양 끝과 길게 누르기에서 페이지와 포커스 유지. East로 타이틀과 설정에서 각 진입 버튼 복귀.",
+    "선택지 둘째 답에서 기록과 장면 설정을 닫았을 때 같은 답이 유지된다. East 단독 무선택, South 입력 후 결과 표시.",
+    "활성 패드 전환 즉시 열린 도움말의 확인/취소/트리거 글리프가 교체된다. 스틱 0.40 흔들림과 마우스 버튼 해제는 장치를 전환하지 않는다.",
+    "기존 MainGame에서 AP 0일 때 RB/LB로 탭 왕복 후 대기 결과 유지, R3로만 해당 시간 진행 명령 실행."
+  ],
+  "verification": [
+    "InputMatrixCheck, StoryAudioSettingsCheck, StoryHeaderSafeAreaCheck (KO 960×600, EN 1280×800)",
+    "체험판 5언어 5경로·30개월·120주. UI 한영·일본어·중국어 간체/번체 검사 및 로컬 출시 내용 원장.",
+    "메뉴·가이드·설정 입력 전환에 맞춘 번역 호출 위치와 공유 툴팁 한 곳을 현재 소스와 대조."
+  ],
+  "sources": {
+    "autoloads/ControllerHints.gd": "e52b8dcab80e4ce01ceea1a111a935aef328397095e34f732c7a15ce85ea416b",
+    "scenes/StartMenu.gd": "7b32f7efb7defb977cee62c229e0beee9c01ba335bf6042f8a717959478c9532",
+    "scenes/StoryMode.gd": "8daf618d7cb8e71aacf431f88822f2f98317d1f35e16ffb1c6badb3f46000efa",
+    "scenes/TutorialOverlay.gd": "390575fbb286a23662bf32e9ecdeda82b2c90ee8b36838eb8c3661742b8c3a2e",
+    "playtests/order124/StoryChoiceM1M6Playtest.gd": "00613a52a790301fd197ce7da98cd22d41472f0a9df81d592476ae8674b5d723"
+  },
+  "raw_action_trace": [
+    {
+      "archive": -1,
+      "focus": "New Story#-",
+      "guide": -1,
+      "hints": [
+        "↔ ↕    [✕] Select",
+        "[✕]  START"
+      ],
+      "label": "splash",
+      "mode": "gamepad",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕",
+      "splash": true
+    },
+    {
+      "archive": -1,
+      "focus": "New Story#-",
+      "guide": -1,
+      "hints": [
+        "↔ ↕    [✕] Select",
+        "[✕]  START"
+      ],
+      "label": "splash.dpad_down",
+      "mode": "gamepad",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕",
+      "splash": true
+    },
+    {
+      "archive": -1,
+      "focus": "New Story#-",
+      "guide": -1,
+      "hints": [
+        "↔ ↕    [✕] Select",
+        "[✕]  START"
+      ],
+      "label": "splash.east",
+      "mode": "gamepad",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕",
+      "splash": true
+    },
+    {
+      "archive": -1,
+      "focus": "New Story#-",
+      "guide": -1,
+      "hints": [
+        "↔ ↕    [✕] Select",
+        "[✕]  START"
+      ],
+      "label": "splash.start",
+      "mode": "gamepad",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕",
+      "splash": true
+    },
+    {
+      "archive": -1,
+      "focus": "New Story#-",
+      "guide": -1,
+      "hints": [
+        "↔ ↕    [✕] Select",
+        "[✕]  START"
+      ],
+      "label": "splash.axis",
+      "mode": "gamepad",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕",
+      "splash": true
+    },
+    {
+      "archive": -1,
+      "focus": "New Story#-",
+      "guide": -1,
+      "hints": [
+        "↔ ↕    [B] Select",
+        "[B]  START"
+      ],
+      "label": "splash.nintendo",
+      "mode": "gamepad",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "B",
+      "splash": true
+    },
+    {
+      "archive": -1,
+      "focus": "New Story#-",
+      "guide": -1,
+      "hints": [
+        "↔ ↕    [B] Select",
+        "[B]  START"
+      ],
+      "label": "splash.neutral",
+      "mode": "gamepad",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "B",
+      "splash": true
+    },
+    {
+      "archive": -1,
+      "focus": "New Story#-",
+      "guide": -1,
+      "hints": [
+        "↔ ↕    [✕] Select"
+      ],
+      "label": "splash.A",
+      "mode": "gamepad",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕",
+      "splash": false
+    },
+    {
+      "archive": -1,
+      "focus": "New Story#-",
+      "guide": -1,
+      "hints": [
+        "↔ ↕    [✕] Select"
+      ],
+      "label": "title",
+      "mode": "gamepad",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕",
+      "splash": false
+    },
+    {
+      "archive": -1,
+      "focus": "New Story#-",
+      "guide": -1,
+      "hints": [
+        "↔ ↕    [✕] Select"
+      ],
+      "label": "title.drift",
+      "mode": "gamepad",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕",
+      "splash": false
+    },
+    {
+      "archive": -1,
+      "focus": "Core Loop V2  ·  24-Week Test#-",
+      "guide": -1,
+      "hints": [
+        "↔ ↕    [✕] Select"
+      ],
+      "label": "title.axis_down",
+      "mode": "gamepad",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕",
+      "splash": false
+    },
+    {
+      "archive": -1,
+      "focus": "Load Game#-",
+      "guide": -1,
+      "hints": [
+        "↔ ↕    [✕] Select"
+      ],
+      "label": "title.dpad_down",
+      "mode": "gamepad",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕",
+      "splash": false
+    },
+    {
+      "archive": -1,
+      "focus": "Archive#-",
+      "guide": -1,
+      "hints": [
+        "↔ ↕    [✕] Select"
+      ],
+      "label": "title.dpad_right",
+      "mode": "gamepad",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕",
+      "splash": false
+    },
+    {
+      "archive": -1,
+      "focus": "How to Play#-",
+      "guide": -1,
+      "hints": [
+        "↔ ↕    [✕] Select"
+      ],
+      "label": "title.dpad_down2",
+      "mode": "gamepad",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕",
+      "splash": false
+    },
+    {
+      "archive": -1,
+      "focus": "How to Play#-",
+      "guide": -1,
+      "hints": [
+        "↔ ↕    [✕] Select"
+      ],
+      "label": "fixture.focus.How to Play",
+      "mode": "gamepad",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕",
+      "splash": false
+    },
+    {
+      "archive": -1,
+      "focus": "Next ›#-",
+      "guide": 0,
+      "hints": [
+        "↔ ↕    [✕] Select",
+        "Close  [○]",
+        "[L2]  1 / 3  [R2]"
+      ],
+      "label": "guide.open_A",
+      "mode": "gamepad",
+      "opener": "How to Play",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕",
+      "splash": false
+    },
+    {
+      "archive": -1,
+      "focus": "Next ›#-",
+      "guide": 0,
+      "hints": [
+        "↔ ↕    [✕] Select",
+        "Close  [○]",
+        "[L2]  1 / 3  [R2]"
+      ],
+      "label": "guide.LT.bound",
+      "mode": "gamepad",
+      "opener": "How to Play",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕",
+      "splash": false
+    },
+    {
+      "archive": -1,
+      "focus": "Next ›#-",
+      "guide": 0,
+      "hints": [
+        "↔ ↕    [✕] Select",
+        "Close  [○]",
+        "[L2]  1 / 3  [R2]"
+      ],
+      "label": "guide.LT.up",
+      "mode": "gamepad",
+      "opener": "How to Play",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕",
+      "splash": false
+    },
+    {
+      "archive": -1,
+      "focus": "Next ›#-",
+      "guide": 1,
+      "hints": [
+        "↔ ↕    [✕] Select",
+        "Close  [○]",
+        "[L2]  2 / 3  [R2]"
+      ],
+      "label": "guide.RT.edge",
+      "mode": "gamepad",
+      "opener": "How to Play",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕",
+      "splash": false
+    },
+    {
+      "archive": -1,
+      "focus": "Next ›#-",
+      "guide": 1,
+      "hints": [
+        "↔ ↕    [✕] Select",
+        "Close  [○]",
+        "[L2]  2 / 3  [R2]"
+      ],
+      "label": "guide.RT.held",
+      "mode": "gamepad",
+      "opener": "How to Play",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕",
+      "splash": false
+    },
+    {
+      "archive": -1,
+      "focus": "Next ›#-",
+      "guide": 1,
+      "hints": [
+        "↔ ↕    [✕] Select",
+        "Close  [○]",
+        "[L2]  2 / 3  [R2]"
+      ],
+      "label": "guide.RT.up",
+      "mode": "gamepad",
+      "opener": "How to Play",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕",
+      "splash": false
+    },
+    {
+      "archive": -1,
+      "focus": "Got it#-",
+      "guide": 2,
+      "hints": [
+        "↔ ↕    [✕] Select",
+        "Close  [○]",
+        "[L2]  3 / 3  [R2]"
+      ],
+      "label": "guide.RT.last",
+      "mode": "gamepad",
+      "opener": "How to Play",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕",
+      "splash": false
+    },
+    {
+      "archive": -1,
+      "focus": "Got it#-",
+      "guide": 2,
+      "hints": [
+        "↔ ↕    [✕] Select",
+        "Close  [○]",
+        "[L2]  3 / 3  [R2]"
+      ],
+      "label": "guide.RT.bound",
+      "mode": "gamepad",
+      "opener": "How to Play",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕",
+      "splash": false
+    },
+    {
+      "archive": -1,
+      "focus": "Next ›#-",
+      "guide": 1,
+      "hints": [
+        "↔ ↕    [✕] Select",
+        "Close  [○]",
+        "[L2]  2 / 3  [R2]"
+      ],
+      "label": "guide.LT.back",
+      "mode": "gamepad",
+      "opener": "How to Play",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕",
+      "splash": false
+    },
+    {
+      "archive": -1,
+      "focus": "Close  [○]#-",
+      "guide": 1,
+      "hints": [
+        "↔ ↕    [✕] Select",
+        "Close  [○]",
+        "[L2]  2 / 3  [R2]"
+      ],
+      "label": "guide.focus.close",
+      "mode": "gamepad",
+      "opener": "How to Play",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕",
+      "splash": false
+    },
+    {
+      "archive": -1,
+      "focus": "Previous#-",
+      "guide": 1,
+      "hints": [
+        "↔ ↕    [✕] Select",
+        "Close  [○]",
+        "[L2]  2 / 3  [R2]"
+      ],
+      "label": "guide.focus.prev",
+      "mode": "gamepad",
+      "opener": "How to Play",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕",
+      "splash": false
+    },
+    {
+      "archive": -1,
+      "focus": "Next ›#-",
+      "guide": 0,
+      "hints": [
+        "↔ ↕    [✕] Select",
+        "Close  [○]",
+        "[L2]  1 / 3  [R2]"
+      ],
+      "label": "guide.focused.prev_A",
+      "mode": "gamepad",
+      "opener": "How to Play",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕",
+      "splash": false
+    },
+    {
+      "archive": -1,
+      "focus": "Next ›#-",
+      "guide": 1,
+      "hints": [
+        "↔ ↕    [✕] Select",
+        "Close  [○]",
+        "[L2]  2 / 3  [R2]"
+      ],
+      "label": "guide.next_A",
+      "mode": "gamepad",
+      "opener": "How to Play",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕",
+      "splash": false
+    },
+    {
+      "archive": -1,
+      "focus": "Previous#-",
+      "guide": 1,
+      "hints": [
+        "↔ ↕    [✕] Select",
+        "Close  [○]",
+        "[L2]  2 / 3  [R2]"
+      ],
+      "label": "guide.axis_left",
+      "mode": "gamepad",
+      "opener": "How to Play",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕",
+      "splash": false
+    },
+    {
+      "archive": -1,
+      "focus": "Previous#-",
+      "guide": 1,
+      "hints": [
+        "↔ ↕    [✕] Select",
+        "Close  [○]",
+        "[L2]  2 / 3  [R2]"
+      ],
+      "label": "guide.dpad_left",
+      "mode": "gamepad",
+      "opener": "How to Play",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕",
+      "splash": false
+    },
+    {
+      "archive": -1,
+      "focus": "Next ›#-",
+      "guide": 1,
+      "hints": [
+        "↔ ↕    [✕] Select",
+        "Close  [○]",
+        "[L2]  2 / 3  [R2]"
+      ],
+      "label": "guide.right",
+      "mode": "gamepad",
+      "opener": "How to Play",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕",
+      "splash": false
+    },
+    {
+      "archive": -1,
+      "focus": "Next ›#-",
+      "guide": 1,
+      "hints": [
+        "↔ ↕    [✕] Select",
+        "Close  [○]",
+        "[L2]  2 / 3  [R2]"
+      ],
+      "label": "guide.right_edge",
+      "mode": "gamepad",
+      "opener": "How to Play",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕",
+      "splash": false
+    },
+    {
+      "archive": -1,
+      "focus": "Got it#-",
+      "guide": 2,
+      "hints": [
+        "↔ ↕    [✕] Select",
+        "Close  [○]",
+        "[L2]  3 / 3  [R2]"
+      ],
+      "label": "guide.focused_A",
+      "mode": "gamepad",
+      "opener": "How to Play",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕",
+      "splash": false
+    },
+    {
+      "archive": -1,
+      "focus": "Got it#-",
+      "guide": 2,
+      "hints": [
+        "Arrow keys move  ·  Enter selects  ·  Esc goes back"
+      ],
+      "label": "guide.keyboard",
+      "mode": "keyboard_mouse",
+      "opener": "How to Play",
+      "raw_mode": 0,
+      "settings": false,
+      "south": "Enter",
+      "splash": false
+    },
+    {
+      "archive": -1,
+      "focus": "Got it#-",
+      "guide": 2,
+      "hints": [
+        "↔ ↕    [B] Select",
+        "Close  [A]",
+        "[ZL]  3 / 3  [ZR]"
+      ],
+      "label": "guide.switch_nintendo",
+      "mode": "gamepad",
+      "opener": "How to Play",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "B",
+      "splash": false
+    },
+    {
+      "archive": -1,
+      "focus": "Got it#-",
+      "guide": 2,
+      "hints": [
+        "↔ ↕    [B] Select",
+        "Close  [A]",
+        "[ZL]  3 / 3  [ZR]"
+      ],
+      "label": "guide.neutral_nintendo",
+      "mode": "gamepad",
+      "opener": "How to Play",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "B",
+      "splash": false
+    },
+    {
+      "archive": -1,
+      "focus": "How to Play#-",
+      "guide": -1,
+      "hints": [
+        "↔ ↕    [✕] Select"
+      ],
+      "label": "guide.B",
+      "mode": "gamepad",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕",
+      "splash": false
+    },
+    {
+      "archive": -1,
+      "focus": "Archive#-",
+      "guide": -1,
+      "hints": [
+        "↔ ↕    [✕] Select"
+      ],
+      "label": "fixture.focus.Archive",
+      "mode": "gamepad",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕",
+      "splash": false
+    },
+    {
+      "archive": 0,
+      "focus": "CG#-",
+      "guide": -1,
+      "hints": [
+        "↔ ↕    [✕] Select",
+        "[L1/R1] Change tab  ·  [L2/R2] Page",
+        "[L2] Previous",
+        "Next [R2]"
+      ],
+      "label": "archive.open",
+      "mode": "gamepad",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕",
+      "splash": false
+    },
+    {
+      "archive": 1,
+      "focus": "SCENE REPLAY#-",
+      "guide": -1,
+      "hints": [
+        "↔ ↕    [✕] Select",
+        "[L1/R1] Change tab  ·  [L2/R2] Page",
+        "[L2] Previous",
+        "Next [R2]"
+      ],
+      "label": "archive.RB",
+      "mode": "gamepad",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕",
+      "splash": false
+    },
+    {
+      "archive": 0,
+      "focus": "CG#-",
+      "guide": -1,
+      "hints": [
+        "↔ ↕    [✕] Select",
+        "[L1/R1] Change tab  ·  [L2/R2] Page",
+        "[L2] Previous",
+        "Next [R2]"
+      ],
+      "label": "archive.LB",
+      "mode": "gamepad",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕",
+      "splash": false
+    },
+    {
+      "archive": 0,
+      "focus": "CG#-",
+      "guide": -1,
+      "hints": [
+        "↔ ↕    [✕] Select",
+        "[L1/R1] Change tab  ·  [L2/R2] Page",
+        "[L2] Previous",
+        "Next [R2]"
+      ],
+      "label": "archive.R3",
+      "mode": "gamepad",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕",
+      "splash": false
+    },
+    {
+      "archive": -1,
+      "focus": "Archive#-",
+      "guide": -1,
+      "hints": [
+        "↔ ↕    [✕] Select"
+      ],
+      "label": "archive.B",
+      "mode": "gamepad",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕",
+      "splash": false
+    },
+    {
+      "archive": -1,
+      "focus": "Options#-",
+      "guide": -1,
+      "hints": [
+        "↔ ↕    [✕] Select"
+      ],
+      "label": "fixture.focus.Options",
+      "mode": "gamepad",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕",
+      "splash": false
+    },
+    {
+      "archive": -1,
+      "focus": "HSlider@0.25",
+      "guide": -1,
+      "hints": [
+        "↔ ↕    [✕] Select"
+      ],
+      "label": "options.open_A",
+      "mode": "gamepad",
+      "raw_mode": 1,
+      "settings": true,
+      "south": "✕",
+      "splash": false
+    },
+    {
+      "archive": -1,
+      "focus": "HSlider@0.8",
+      "guide": -1,
+      "hints": [
+        "↔ ↕    [✕] Select"
+      ],
+      "label": "options.axis_down",
+      "mode": "gamepad",
+      "raw_mode": 1,
+      "settings": true,
+      "south": "✕",
+      "splash": false
+    },
+    {
+      "archive": -1,
+      "focus": "Default#-",
+      "guide": -1,
+      "hints": [
+        "↔ ↕    [✕] Select"
+      ],
+      "label": "options.dpad_down",
+      "mode": "gamepad",
+      "raw_mode": 1,
+      "settings": true,
+      "south": "✕",
+      "splash": false
+    },
+    {
+      "archive": -1,
+      "focus": "Options#-",
+      "guide": -1,
+      "hints": [
+        "↔ ↕    [✕] Select"
+      ],
+      "label": "options.B",
+      "mode": "gamepad",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕",
+      "splash": false
+    },
+    {
+      "archive": -1,
+      "focus": "Options#-",
+      "guide": -1,
+      "hints": [
+        "Arrow keys move  ·  Enter selects  ·  Esc goes back"
+      ],
+      "label": "title.keyboard",
+      "mode": "keyboard_mouse",
+      "raw_mode": 0,
+      "settings": false,
+      "south": "Enter",
+      "splash": false
+    },
+    {
+      "archive": -1,
+      "focus": "Options#-",
+      "guide": -1,
+      "hints": [
+        "Arrow keys move  ·  Enter selects  ·  Esc goes back"
+      ],
+      "label": "title.keyboard.drift",
+      "mode": "keyboard_mouse",
+      "raw_mode": 0,
+      "settings": false,
+      "south": "Enter",
+      "splash": false
+    },
+    {
+      "archive": -1,
+      "focus": "Options#-",
+      "guide": -1,
+      "hints": [
+        "Arrow keys move  ·  Enter selects  ·  Esc goes back"
+      ],
+      "label": "title.keyboard.neutral",
+      "mode": "keyboard_mouse",
+      "raw_mode": 0,
+      "settings": false,
+      "south": "Enter",
+      "splash": false
+    },
+    {
+      "archive": -1,
+      "focus": "Load Game#-",
+      "guide": -1,
+      "hints": [
+        "↔ ↕    [✕] Select"
+      ],
+      "label": "title.back_to_pad",
+      "mode": "gamepad",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕",
+      "splash": false
+    },
+    {
+      "archive": -1,
+      "focus": "Load Game#-",
+      "guide": -1,
+      "hints": [
+        "↔ ↕    [✕] Select"
+      ],
+      "label": "title.pad.mouse_release",
+      "mode": "gamepad",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕",
+      "splash": false
+    },
+    {
+      "_auto_mode": false,
+      "_para_index": 0,
+      "_pending_after_result": false,
+      "_showing_choices": false,
+      "_typing": true,
+      "focus": "<none>",
+      "hints": [
+        "AUTO  [△]",
+        "Dialogue History  [□]",
+        "Settings  [Options]"
+      ],
+      "label": "story.open",
+      "log": false,
+      "mode": "gamepad",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕"
+    },
+    {
+      "_auto_mode": false,
+      "_para_index": 0,
+      "_pending_after_result": false,
+      "_showing_choices": false,
+      "_typing": true,
+      "focus": "<none>",
+      "hints": [
+        "AUTO  [△]",
+        "Dialogue History  [□]",
+        "Settings  [Options]"
+      ],
+      "label": "story.B",
+      "log": false,
+      "mode": "gamepad",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕"
+    },
+    {
+      "_auto_mode": false,
+      "_para_index": 0,
+      "_pending_after_result": false,
+      "_showing_choices": false,
+      "_typing": true,
+      "focus": "DialogueLogScroll",
+      "hints": [
+        "AUTO  [△]",
+        "Dialogue History  [□]",
+        "Settings  [Options]",
+        "↑↓ Scroll · [○] Close"
+      ],
+      "label": "story.log_X",
+      "log": true,
+      "mode": "gamepad",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕"
+    },
+    {
+      "_auto_mode": false,
+      "_para_index": 0,
+      "_pending_after_result": false,
+      "_showing_choices": false,
+      "_typing": true,
+      "focus": "<none>",
+      "hints": [
+        "AUTO  [△]",
+        "Dialogue History  [□]",
+        "Settings  [Options]"
+      ],
+      "label": "story.log_B",
+      "log": false,
+      "mode": "gamepad",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕"
+    },
+    {
+      "_auto_mode": false,
+      "_para_index": 0,
+      "_pending_after_result": false,
+      "_showing_choices": false,
+      "_typing": true,
+      "focus": "Default#-",
+      "hints": [
+        "AUTO  [△]",
+        "Dialogue History  [□]",
+        "Settings  [Options]"
+      ],
+      "label": "story.settings_start",
+      "log": false,
+      "mode": "gamepad",
+      "raw_mode": 1,
+      "settings": true,
+      "south": "✕"
+    },
+    {
+      "_auto_mode": false,
+      "_para_index": 0,
+      "_pending_after_result": false,
+      "_showing_choices": false,
+      "_typing": true,
+      "focus": "Next ›#-",
+      "hints": [
+        "AUTO  [△]",
+        "Dialogue History  [□]",
+        "Settings  [Options]",
+        "Close  [○]",
+        "[L2]  1 / 3  [R2]"
+      ],
+      "label": "story.guide_A",
+      "log": false,
+      "mode": "gamepad",
+      "raw_mode": 1,
+      "settings": true,
+      "south": "✕"
+    },
+    {
+      "_auto_mode": false,
+      "_para_index": 0,
+      "_pending_after_result": false,
+      "_showing_choices": false,
+      "_typing": true,
+      "focus": "How to Play#-",
+      "hints": [
+        "AUTO  [△]",
+        "Dialogue History  [□]",
+        "Settings  [Options]"
+      ],
+      "label": "story.guide_B",
+      "log": false,
+      "mode": "gamepad",
+      "raw_mode": 1,
+      "settings": true,
+      "south": "✕"
+    },
+    {
+      "_auto_mode": false,
+      "_para_index": 0,
+      "_pending_after_result": false,
+      "_showing_choices": false,
+      "_typing": true,
+      "focus": "<none>",
+      "hints": [
+        "AUTO  [△]",
+        "Dialogue History  [□]",
+        "Settings  [Options]"
+      ],
+      "label": "story.settings_B",
+      "log": false,
+      "mode": "gamepad",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕"
+    },
+    {
+      "_auto_mode": false,
+      "_para_index": 0,
+      "_pending_after_result": false,
+      "_showing_choices": false,
+      "_typing": true,
+      "focus": "<none>",
+      "hints": [
+        "AUTO  [A]",
+        "Dialogue History  [X]"
+      ],
+      "label": "story.keyboard",
+      "log": false,
+      "mode": "keyboard_mouse",
+      "raw_mode": 0,
+      "settings": false,
+      "south": "Enter"
+    },
+    {
+      "_auto_mode": false,
+      "_para_index": 0,
+      "_pending_after_result": false,
+      "_showing_choices": false,
+      "_typing": true,
+      "focus": "<none>",
+      "hints": [
+        "AUTO  [△]",
+        "Dialogue History  [□]",
+        "Settings  [Options]"
+      ],
+      "label": "story.RB",
+      "log": false,
+      "mode": "gamepad",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕"
+    },
+    {
+      "_auto_mode": false,
+      "_para_index": 0,
+      "_pending_after_result": false,
+      "_showing_choices": false,
+      "_typing": false,
+      "focus": "<none>",
+      "hints": [
+        "[✕] Advance · Hold to read",
+        "AUTO  [△]",
+        "Dialogue History  [□]",
+        "Settings  [Options]"
+      ],
+      "label": "story.LB",
+      "log": false,
+      "mode": "gamepad",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕"
+    },
+    {
+      "_auto_mode": false,
+      "_para_index": 0,
+      "_pending_after_result": false,
+      "_showing_choices": false,
+      "_typing": false,
+      "focus": "<none>",
+      "hints": [
+        "[✕] Advance · Hold to read",
+        "AUTO  [△]",
+        "Dialogue History  [□]",
+        "Settings  [Options]"
+      ],
+      "label": "story.R3",
+      "log": false,
+      "mode": "gamepad",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕"
+    },
+    {
+      "_auto_mode": false,
+      "_para_index": 1,
+      "_pending_after_result": false,
+      "_showing_choices": false,
+      "_typing": true,
+      "focus": "<none>",
+      "hints": [
+        "AUTO  [△]",
+        "Dialogue History  [□]",
+        "Settings  [Options]"
+      ],
+      "label": "story.advance0",
+      "log": false,
+      "mode": "gamepad",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕"
+    },
+    {
+      "_auto_mode": false,
+      "_para_index": 1,
+      "_pending_after_result": false,
+      "_showing_choices": false,
+      "_typing": true,
+      "focus": "<none>",
+      "hints": [
+        "AUTO  [△]",
+        "Dialogue History  [□]",
+        "Settings  [Options]"
+      ],
+      "label": "story.advance1",
+      "log": false,
+      "mode": "gamepad",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕"
+    },
+    {
+      "_auto_mode": false,
+      "_para_index": 1,
+      "_pending_after_result": false,
+      "_showing_choices": false,
+      "_typing": true,
+      "focus": "<none>",
+      "hints": [
+        "AUTO  [△]",
+        "Dialogue History  [□]",
+        "Settings  [Options]"
+      ],
+      "label": "story.advance2",
+      "log": false,
+      "mode": "gamepad",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕"
+    },
+    {
+      "_auto_mode": false,
+      "_para_index": 1,
+      "_pending_after_result": false,
+      "_showing_choices": false,
+      "_typing": true,
+      "focus": "<none>",
+      "hints": [
+        "AUTO  [△]",
+        "Dialogue History  [□]",
+        "Settings  [Options]"
+      ],
+      "label": "story.advance3",
+      "log": false,
+      "mode": "gamepad",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕"
+    },
+    {
+      "_auto_mode": false,
+      "_para_index": 1,
+      "_pending_after_result": false,
+      "_showing_choices": false,
+      "_typing": false,
+      "focus": "<none>",
+      "hints": [
+        "[✕] Advance",
+        "AUTO  [△]",
+        "Dialogue History  [□]",
+        "Settings  [Options]"
+      ],
+      "label": "story.advance4",
+      "log": false,
+      "mode": "gamepad",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕"
+    },
+    {
+      "_auto_mode": false,
+      "_para_index": 2,
+      "_pending_after_result": false,
+      "_showing_choices": true,
+      "_typing": false,
+      "focus": "  01  \"I remember. It was this same coffee.\"#0",
+      "hints": [
+        "Dialogue History  [□]",
+        "Settings  [Options]"
+      ],
+      "label": "story.advance5",
+      "log": false,
+      "mode": "gamepad",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕"
+    },
+    {
+      "_auto_mode": false,
+      "_para_index": 2,
+      "_pending_after_result": false,
+      "_showing_choices": true,
+      "_typing": false,
+      "focus": "  02  Say nothing — tap the cans together, like a toast.#1",
+      "hints": [
+        "Dialogue History  [□]",
+        "Settings  [Options]"
+      ],
+      "label": "choices.axis_down",
+      "log": false,
+      "mode": "gamepad",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕"
+    },
+    {
+      "_auto_mode": false,
+      "_para_index": 2,
+      "_pending_after_result": false,
+      "_showing_choices": true,
+      "_typing": false,
+      "focus": "  02  Say nothing — tap the cans together, like a toast.#1",
+      "hints": [
+        "Dialogue History  [□]",
+        "Settings  [Options]"
+      ],
+      "label": "choices.dpad_down",
+      "log": false,
+      "mode": "gamepad",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕"
+    },
+    {
+      "_auto_mode": false,
+      "_para_index": 2,
+      "_pending_after_result": false,
+      "_showing_choices": true,
+      "_typing": false,
+      "focus": "  01  \"I remember. It was this same coffee.\"#0",
+      "hints": [
+        "Dialogue History  [□]",
+        "Settings  [Options]"
+      ],
+      "label": "choices.dpad_up",
+      "log": false,
+      "mode": "gamepad",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕"
+    },
+    {
+      "_auto_mode": false,
+      "_para_index": 2,
+      "_pending_after_result": false,
+      "_showing_choices": true,
+      "_typing": false,
+      "focus": "  02  Say nothing — tap the cans together, like a toast.#1",
+      "hints": [
+        "Dialogue History  [□]",
+        "Settings  [Options]"
+      ],
+      "label": "choices.dpad_restore",
+      "log": false,
+      "mode": "gamepad",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕"
+    },
+    {
+      "_auto_mode": false,
+      "_para_index": 2,
+      "_pending_after_result": false,
+      "_showing_choices": true,
+      "_typing": false,
+      "focus": "DialogueLogScroll",
+      "hints": [
+        "Dialogue History  [□]",
+        "Settings  [Options]",
+        "↑↓ Scroll · [○] Close"
+      ],
+      "label": "choices.X_log",
+      "log": true,
+      "mode": "gamepad",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕"
+    },
+    {
+      "_auto_mode": false,
+      "_para_index": 2,
+      "_pending_after_result": false,
+      "_showing_choices": true,
+      "_typing": false,
+      "focus": "  02  Say nothing — tap the cans together, like a toast.#1",
+      "hints": [
+        "Dialogue History  [□]",
+        "Settings  [Options]"
+      ],
+      "label": "choices.log_B",
+      "log": false,
+      "mode": "gamepad",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕"
+    },
+    {
+      "_auto_mode": false,
+      "_para_index": 2,
+      "_pending_after_result": false,
+      "_showing_choices": true,
+      "_typing": false,
+      "focus": "Default#-",
+      "hints": [
+        "Dialogue History  [□]",
+        "Settings  [Options]"
+      ],
+      "label": "choices.start_settings",
+      "log": false,
+      "mode": "gamepad",
+      "raw_mode": 1,
+      "settings": true,
+      "south": "✕"
+    },
+    {
+      "_auto_mode": false,
+      "_para_index": 2,
+      "_pending_after_result": false,
+      "_showing_choices": true,
+      "_typing": false,
+      "focus": "  02  Say nothing — tap the cans together, like a toast.#1",
+      "hints": [
+        "Dialogue History  [□]",
+        "Settings  [Options]"
+      ],
+      "label": "choices.settings_B",
+      "log": false,
+      "mode": "gamepad",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕"
+    },
+    {
+      "_auto_mode": false,
+      "_para_index": 2,
+      "_pending_after_result": false,
+      "_showing_choices": true,
+      "_typing": false,
+      "focus": "  02  Say nothing — tap the cans together, like a toast.#1",
+      "hints": [
+        "Dialogue History  [□]",
+        "Settings  [Options]"
+      ],
+      "label": "choices.B",
+      "log": false,
+      "mode": "gamepad",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕"
+    },
+    {
+      "_auto_mode": false,
+      "_para_index": 0,
+      "_pending_after_result": true,
+      "_showing_choices": false,
+      "_typing": true,
+      "focus": "<none>",
+      "hints": [
+        "AUTO  [△]",
+        "Dialogue History  [□]",
+        "Settings  [Options]"
+      ],
+      "label": "choices.confirm",
+      "log": false,
+      "mode": "gamepad",
+      "raw_mode": 1,
+      "settings": false,
+      "south": "✕"
+    }
+  ],
+  "evidence": {
+    "build/qa/gamepad-ux-1130/choices.png": "1c5018441be810100f016333f536b1e546ffcc17d8e5edabf8ec103f2f39ecb9",
+    "build/qa/gamepad-ux-1130/console.log": "cec8307cf916e83170fbf2ce93ec7adfff1012075994ce4c4b476e5436e91aec",
+    "build/qa/gamepad-ux-1130/contact.jpg": "808f089b947c88281f8bb0806c17d36f03bd13a3328aaa2b2a18089e4a9848b7",
+    "build/qa/gamepad-ux-1130/engine.log": "f07508ceb342c142c8272837b97bf54ba56f23e23074088b5191bf7e1a3a535f",
+    "build/qa/gamepad-ux-1130/guide.png": "26641e2b36b07174f87f22d0dd983a8329c9728cd02cff197add7305eb989e07",
+    "build/qa/gamepad-ux-1130/guide_keyboard.png": "653933ae2c204483c55327130409d54ce93537835c99a673c112988bdeac2930",
+    "build/qa/gamepad-ux-1130/guide_nintendo.png": "18f16499d3a20ede7069a70d15512a2ed1cb34d6c79294f19ecb60a110146c05",
+    "build/qa/gamepad-ux-1130/independent.json": "ff676003db28919afc8cca1669f5333f117070231504648f8ca57ad2a9ed02b1",
+    "build/qa/gamepad-ux-1130/options.png": "0e1189570bbc8470b19159d05720a20a47e2953274fb8b8eaaafdda39d1f18c8",
+    "build/qa/gamepad-ux-1130/pad_return.png": "708e71cc74351511239f8ab1f21245c60ede63f3312aeb884ecf4d6579af8fcb",
+    "build/qa/gamepad-ux-1130/splash_nintendo.png": "1537c886d4ac4fa8d112c2df9e75c90f402da08441cadf04a67f2cc08a23f6cd",
+    "build/qa/gamepad-ux-1130/splash_pad.png": "b630b969822e0fa6f24d3ab186efc400bdf6c55d9947eca11d5498c0990d8726",
+    "build/qa/gamepad-ux-1130/story.png": "71096bb13eb5c5fca3a5251bd46033a37b8ac0e9d6ab43252711586b1d8e797b",
+    "build/qa/gamepad-ux-1130/title.png": "a26f2589f0315ccb815916392f2c9c024468f35fea71379797aa6f5eff4a8eb9"
+  },
+  "unobserved": [
+    "native_reader",
+    "physical_controller_feel",
+    "physical_steam_deck",
+    "hardware_rumble",
+    "suspend_resume",
+    "steam_overlay",
+    "human_playtest",
+    "external_release"
+  ]
+}

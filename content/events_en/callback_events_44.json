@@ -122,90 +122,90 @@
   {
     "id": "callback_reached_out_35_echo",
     "title": "Reaching Out First",
-    "description": "At 35, in that piercingly lonely stretch, {name} reached out first to anyone at all.\n\nThat courage comes to mind sometimes.\n\nToday, on another similarly hollow day, he picked up the phone.",
+    "description": "That Saturday in the café, he called someone he hadn’t spoken to in a while. Three rings before they picked up. They said they should get together sometime. Neither suggested a date.\n\nToday there’s an empty chair across from {name} again. He picks up his phone and opens his messages.",
     "choices": [
       {
-        "text": "Like that time, extend a hand first",
-        "result_text": "That small courage to reach out first had saved {name} more than once.\nToday too, he checked in on someone. When a reply came, the room felt less cold."
+        "text": "Ask how they’re doing",
+        "result_text": "“Hey, how’ve you been?” Only after he hits send does {name} pick up his cup.\n\nA reply comes while he’s taking a sip. “Good. You?” He sets the cup down and types with both hands."
       },
       {
-        "text": "This time alone is fine. I've grown sturdier",
-        "result_text": "Back then, anyone would do. Now, alone is bearable.\n\nThe strength to endure loneliness had grown a little."
+        "text": "Finish my coffee",
+        "result_text": "He sets his phone face down without writing a message.\n\nAs he lifts his cup, he hears someone at the table across from him tear open a sugar packet."
       }
     ]
   },
   {
     "id": "callback_walked_alone_35_echo",
     "title": "Walking Alone",
-    "description": "At 35, in that lonely stretch, {name} didn't call anyone and walked alone to the Han River.\n\nThey learned to walk alone then.\n\nToday, mood sinking again, they stood at the same riverside.",
+    "description": "That Saturday, he walked for four hours after leaving the café before the Han River came into view. Even sitting on the bench, he could feel the soles of his feet burning.\n\nToday {name} is back by the river. A bicycle bell rings behind him. He steps to the edge of the path.",
     "choices": [
       {
-        "text": "Time walking alone fills me too",
-        "result_text": "Being alone isn't always loneliness.\n\nTime spent walking with oneself made {name} clearer.\nIn the river wind, they quietly made peace with today's self."
+        "text": "Walk a little farther along the river",
+        "result_text": "Once the bike has passed, {name} starts walking again.\n\nHe slows down. As the sound of the wheels fades, he can hear the water."
       },
       {
-        "text": "Now I think of someone to walk with",
-        "result_text": "Grown used to walking alone, but sometimes wished someone were beside them.\n\nWatching the river, {name} briefly pictured who they'd walk this path with once it was over."
+        "text": "Think about who I’d like to walk with next time",
+        "result_text": "Where would the two of them stop for a rest? {name} pauses at a bench he was about to pass.\n\nHe sits looking out at the river, with room for one more beside him."
       }
     ]
   },
   {
     "id": "callback_went_hospital_echo",
     "title": "Going to the Hospital",
-    "description": "At 36, when the body sent signals, {name} put work aside and went to the hospital. Had to know.\n\nHe thinks it was the right call.\n\nToday the body is heavy again. This is the final stretch.",
+    "description": "Sitting in the hospital waiting room brings back the day he couldn’t catch his breath on the subway. The doctor had asked {name} how much sleep he got and what his meals were like.\n\nHe feels sluggish again today. Looking over at the reception desk, he quietly tries out the words he wants to say first.",
     "choices": [
       {
-        "text": "Like that time, body first",
-        "result_text": "As going to the hospital had protected {name} then, he chose the body first today too."
+        "text": "Start with how I feel today",
+        "result_text": "{name} tells the receptionist he’s been feeling sluggish today.\n\nThe receptionist points out where he can wait. He rests his bag on his knees and slips the strap off his shoulder."
       },
       {
-        "text": "Trust the test results, pace it, no overreach",
-        "result_text": "Thanks to that checkup, {name} knows his own condition.\n\nInstead of running blindly, he found a sustainable speed."
+        "text": "Set a bedtime for tonight",
+        "result_text": "{name} opens his planner and moves the work he meant to do this evening to tomorrow.\n\nIn the space he’s cleared, he writes down the time he wants to go to bed."
       }
     ]
   },
   {
     "id": "callback_ignored_body_echo",
     "title": "Putting the Body Off",
-    "description": "At 36, when the body sent signals, {name} brushed it off — 'can't stop now, you'll rest later.'\n\nThat 'later' is now.\n\nThe body is signaling again, louder this time.",
+    "description": "He takes shelter from the rain under an awning. “Rest,” it says on his phone. He remembers leaning against the wall by the subway door, waiting for his breath to settle. When a new deadline came in that day, rest was the first thing {name} put off.\n\nHis hand trembles a little around the handle of his umbrella.",
     "choices": [
       {
-        "text": "Not putting it off this time — go to the hospital",
-        "result_text": "The price of putting it off came back as a bigger signal.\n\nThis time {name} didn't delay.\nTook the afternoon off and pulled a waiting-number ticket at the clinic."
+        "text": "Go to the hospital now",
+        "result_text": "{name} looks up a nearby hospital on his phone and opens his umbrella.\n\nOnce he’s checked in and taken a seat, a drop of rain falls from his cuff onto the corner of his queue ticket."
       },
       {
-        "text": "Just a little more — rest properly when it's over",
-        "result_text": "Put it off again. Because the finish line is in sight.\n\nBut it was 'just a little more' that time too."
+        "text": "Finish what I’m doing, then rest",
+        "result_text": "He opens his phone and moves “Rest” to tomorrow again.\n\nHe wipes a raindrop off the screen with his sleeve. Underneath it is today’s deadline."
       }
     ]
   },
   {
     "id": "callback_hyunsu_drift_talked_echo",
     "title": "For Asking",
-    "description": "While Hyun-su was drifting, {name} didn't just pass by — they asked, 'What are you up to these days?'\n\nToday Hyun-su reached out.\n\n'Hyung, I was really at rock bottom then. You asking — it made me feel like someone was watching out for me.'",
+    "description": "A text comes in from Hyunsu. The calculator emoji reminds {name} of an earlier reply. He’d asked Hyunsu what he’d been up to, and Hyunsu told him he spent his evenings sorting receipts.\n\n“Remember when you asked me what I’d been doing, hyung? It felt good that someone wanted to know.”",
     "choices": [
       {
-        "text": "\"It was nothing. You held on well.\"",
-        "result_text": "'It was all thanks to you, really.'\n\nA nothing word becomes a rope for someone.\n{name} was glad they hadn't just walked past that time."
+        "text": "“I still remember that calculator.”",
+        "result_text": "“You remember that?”\n\nWhen {name} texts back “Yeah,” Hyunsu sends the calculator emoji again."
       },
       {
-        "text": "\"I wished someone would've asked me back then too.\"",
-        "result_text": "'...So you went through that too, hyung.'\n\nThere are people who give what they never received."
+        "text": "“I’d have liked someone to ask me that too.”",
+        "result_text": "It takes a while for a reply to come.\n\n“Then it’s my turn to ask. What did you do today, hyung?”"
       }
     ]
   },
   {
     "id": "callback_cut_sns_echo",
     "title": "Cutting SNS Off",
-    "description": "In the second year in Seoul, shaken by news of friends doing well, {name} decided: 'Cut SNS. Comparison is poison for focus.'\n\nHe hadn't looked at the feed since.\n\nToday he happened to hear someone's update — the kind of news that once would have rattled him.",
+    "description": "The day his old high school friend’s wedding invitation came, someone posted apartment photos in the group chat. After scrolling through them, {name} deleted the app. He remembers his finger reaching for the spot where the icon used to be.\n\nTonight he hears some good news about someone he knows. Wondering what pictures they might have posted, he reaches for his phone.",
     "choices": [
       {
-        "text": "No longer shaken. I have my own pace",
-        "result_text": "Not watching others' speed, he could see his own.\n\n{name} took in the news and finished what he'd been doing."
+        "text": "Finish the line I was writing",
+        "result_text": "{name} picks up the pen beside his phone. He puts a period at the end of the sentence he’d left unfinished and starts a new line."
       },
       {
-        "text": "Sometimes I'm curious. But I still don't look",
-        "result_text": "There was curiosity. But {name} knows its cost too.\n\nAfter a brief hesitation, he set the phone down."
+        "text": "Let myself wonder and go to bed",
+        "result_text": "If he looked at the pictures, he’d want to read the comments too.\n\n{name} puts his phone down without waking the screen. He reaches over and turns out the light."
       }
     ]
   }

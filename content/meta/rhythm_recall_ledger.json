@@ -1141,8 +1141,7 @@
     "arc_year_two_pressure"
    ],
    "person": "",
-   "order_week": 106,
-   "elapsed_weeks": 104
+   "order_week": 106
   },
   {
    "event_id": "callback_contacted_jaehyuk_early_echo",

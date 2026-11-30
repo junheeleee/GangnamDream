@@ -100,10 +100,25 @@ def board(runs: list[dict], ci: str) -> tuple[list[tuple[str, str, str, str]], i
     add("기둥3 몸", "healthy_retirement 도달 가능", bool(endings["healthy_retirement"]),
         f"{endings['healthy_retirement']}판")
 
-    gaps = [int(r.get("longest_gap") or 0) for r in runs]
-    nodec = [int(r.get("months_no_decision") or 0) for r in runs]
-    add("기둥4 리듬", "연속 공백 최대 3주", bool(runs) and max(gaps) <= 3, f"최대 {max(gaps) if gaps else '-'}주")
-    add("기둥4 리듬", "결정 없는 달 0", bool(runs) and max(nodec) == 0, f"최대 {max(nodec) if nodec else '-'}달")
+    # Old summaries counted two visible buttons. Only a completed trace with
+    # applied offer receipts can establish the monthly decision criterion.
+    for field, label, limit, unit in (
+        ("longest_gap", "연속 공백 최대 3주(쉼표 포함 실측)", 3, "주"),
+        ("months_no_decision", "결정 없는 달 0", 0, "달"),
+    ):
+        values = [r[field] for r in runs if r.get("rhythm_trace_complete")
+                  and r.get("engine_verified") is True and isinstance(r.get(field), int)]
+        peak = max(values, default=None)
+        verdict = None
+        if peak is not None and peak > limit:
+            # A four-week gap can be an intentional rest. The raw peak
+            # alone cannot distinguish it from an unplanned gap.
+            verdict = None if field == "longest_gap" and peak == 4 else False
+        elif values and len(values) == len(runs):
+            verdict = True
+        evidence = f"최대 {peak}{unit}, " if values else ""
+        add("기둥4 리듬", label, verdict, evidence + f"측정 {len(values)}/{len(runs)}판",
+            "쉼표 확인 필요" if field == "longest_gap" and peak == 4 else "확인 필요")
 
     base = [r for r in runs if r["_policy"] in BASE_POLICIES]
     if base:

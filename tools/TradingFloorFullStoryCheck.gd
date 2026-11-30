@@ -29,13 +29,24 @@ func _ready() -> void:
 	_check_main_game_routes()
 	_check_overheard_and_headlines()
 	_check_mortgage()
+	BGMPlayer.stop()
+	await AudioManager.drain_pending_timers_for_exit()
+	for node in get_tree().root.find_children("*", "AudioStreamPlayer", true, false):
+		var player := node as AudioStreamPlayer
+		player.stop()
+		player.stream = null
+	# The audio thread releases stopped playbacks on its own mix boundary.
+	var since_mix := maxf(0.0, AudioServer.get_time_since_last_mix())
+	var next_mix := maxf(0.0, AudioServer.get_time_to_next_mix())
+	await get_tree().create_timer(clampf(since_mix + 2.0 * next_mix + 0.025, 0.025, 0.25)).timeout
+	await get_tree().process_frame
 	GameState.flags.erase(FLOW.STATE_KEY)
 	if not _failures.is_empty():
 		for failure in _failures:
 			push_error("TRADING_FLOOR_CHECK_FAIL " + failure)
 		get_tree().quit(1)
 		return
-	print("TRADING_FLOOR_CHECK_OK tiers=%d ledger=1 source=1 unlock=6 session=1 legacy=1 routes=1 overheard=5 headlines=1 mortgage=5" % [
+	print("TRADING_FLOOR_CHECK_OK tiers=%d ledger=1 source=1 unlock=6 session=1 legacy=1 routes=1 overheard=5 headlines=2 mortgage=5" % [
 		(BOARD.ledger().get("tiers", []) as Array).size()])
 	get_tree().quit(0)
 
@@ -63,6 +74,13 @@ func _check_overheard_and_headlines() -> void:
 	]
 	var heads: Array = BOARD.latest_headlines(3)
 	_expect(heads == ["two c", "one b"], "headlines are not the newest month's: %s" % str(heads))
+	# A logged item shows in the current language, not the one it was drawn in.
+	var template: Dictionary = DataRegistry.news_templates[0]
+	GameState.news_log = [{"id": str(template.get("id", "")), "year": 2026, "month": 3,
+		"headline": "STALE {topic}", "topics": ["stale"]}]
+	var fresh: Array = BOARD.latest_headlines(1)
+	_expect(fresh.size() == 1 and not str(fresh[0]).contains("STALE"),
+		"a logged headline keeps the language it was drawn in")
 	GameState.market_context = saved_market
 	GameState.news_log = saved_news
 
@@ -208,6 +226,16 @@ func _check_full_run_session() -> void:
 	_expect(board.visible and int(board.call("orders_left")) == 3, "a session does not open with three orders")
 	_expect(bool(GameState.flags.get("trading_board_opened", false)), "opening the board is not recorded")
 	_expect(not (board.call("_asset_ids") as Array).has("bitcoin"), "a locked asset is listed")
+	# The fee warning gains a second line below 70 mental.
+	GameState.mental = 52
+	board.call("_refresh")
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var note: Label = board.get("_trade_label")
+	var buy: HBoxContainer = board.get("_buy_row")
+	_expect(note.get_global_rect().end.y <= buy.global_position.y,
+		"the fee warning overlaps the buy buttons")
+	GameState.mental = 80
 	board.call("_select", "kospi_etf")
 	var cash := float(GameState.money)
 	board.call("_do_buy", int(floor(cash * 0.25)))

@@ -1,0 +1,45 @@
+{
+  "unit_id": "ORDER-837-B2-recall-receipts",
+  "decided_at": "2026-11-30",
+  "reviewer": "Codex /root/metric_review (independent Godot save, scheduling and time-window review)",
+  "subject": {
+    "kind": "source",
+    "commit": "51fcf1312a04a4678c727eb4b87c936af0bf4bd3",
+    "tree": "8570a9342ec95deb0c047aa3fc7f272275e4e1fd",
+    "manifest_sha256": null
+  },
+  "verdict": "GO",
+  "scope": [
+    "본편 월별 회수의 예약·영구 읽기 기록·선택 시점과 저장 호환"
+  ],
+  "method": [
+    "격리 Godot 4.6.2 전후 재현. 최종 커밋에서 독립 37건, 회수 원장 141개·기간 58개·5언어 정본 회귀, 별도 월별 가용 선택 저장 네 번 재진입."
+  ],
+  "observations": [
+    "이전 소스에서 W132 배웅 후 W148에 읽은 부산 엽서가 W153 슬롯을 두 번 열 때 모두 재편성됐다. 표적 세 판에서 같은 회수 ID의 중복 진입은 없었고 저장 경로에서 별도 재현했다.",
+    "수리 뒤 두 번 불러오기, 선택 로그 100개 절단, 읽기 영수증만 남은 저장에서 모두 중복 0. 후순위 적격 재혁 장면은 열렸다. W135 배웅의 엽서는 W148에 가로채지 않고 W151 예약에서만 열렸다.",
+    "아버지 생전과 별세판 중 어느 쪽을 읽어도 원본 회수는 재사용되지 않았다. 처음 보는 별세판은 정상 선택됐다.",
+    "재혁 거래의 W117 선택1만 씨앗을 만든다. W119 선택0 거절 및 표현 영수증은 날짜를 바꾸지 않았다. W123~129 허용, W130~131 제외."
+  ],
+  "evidence": {
+    "build/qa/b2-recall-receipts-1130/after-engine.log": "c90de2d247214fb9a8a75ad06d69287e881ec13c8fb9b72cfd81db0eae7a13d7",
+    "build/qa/b2-recall-receipts-1130/after-native.log": "c90de2d247214fb9a8a75ad06d69287e881ec13c8fb9b72cfd81db0eae7a13d7",
+    "build/qa/b2-recall-receipts-1130/after-regression-console.log": "7a6e8583aa6ca58869025e1751760a0347d52cc503ad6394a47f924321b0baf3",
+    "build/qa/b2-recall-receipts-1130/after-regression-engine.log": "7a6e8583aa6ca58869025e1751760a0347d52cc503ad6394a47f924321b0baf3",
+    "build/qa/b2-recall-receipts-1130/after-tested-commit.txt": "158e39528187f805125146cc0d14aedaeb0b161ecf5eb4fb77747df22b7202b5",
+    "build/qa/b2-recall-receipts-1130/after-tested-sha256.txt": "f544b7d8e373d2b97a463be3875c5732058355594a35c99a1933c9aa5680eb12",
+    "build/qa/b2-recall-receipts-1130/before-engine.log": "db4e46cc2cae98ff218e3a16b5149cbce82a05bede41fc98f7b29a569bb48c7b",
+    "build/qa/b2-recall-receipts-1130/before-native.log": "db4e46cc2cae98ff218e3a16b5149cbce82a05bede41fc98f7b29a569bb48c7b",
+    "build/qa/b2-recall-receipts-1130/before-scan.log": "d19c6f4552a13a3516b2b7829de49a574280bbe80a1f01af5cc189c53ea0984a",
+    "build/qa/b2-recall-receipts-1130/before-sources.log": "41d83f4cfb7558b18f5e6b13bfae7f7f4ed7670ffb98a56d237354bec6df0d90",
+    "build/qa/b2-recall-receipts-1130/slot-ManualSaveCheck.engine.log": "f77cf5b5df8dc764ce06a34c62387fc17329b13701fa032fe9014e264aecdee1",
+    "build/qa/b2-recall-receipts-1130/slot-ManualSaveCheck.log": "f77cf5b5df8dc764ce06a34c62387fc17329b13701fa032fe9014e264aecdee1"
+  },
+  "unobserved": [
+    "native_reader",
+    "human_playtest",
+    "physical_controller_feel",
+    "all_18_current_full_runs",
+    "post_merge_pr51_capture"
+  ]
+}

@@ -12,6 +12,7 @@ import sys
 from typing import Any
 
 from ja_translation_pipeline import (
+    RETIRED_FINANCE_HUD_UI_KEYS,
     ROOT,
     Entry,
     RELATIONSHIP_PANEL_SOURCE_REPLACEMENTS,
@@ -181,6 +182,7 @@ def retired_relationship_ui_entries(
         "행동력이 없습니다. 이번 달 거래 불가",
         "🔥 자산 20억 돌파 — 강남이 손에 잡힐 듯하다. 남은 건 10억.",
         "💰 자산 10억 돌파 — 30억의 3분의 1. 이제부터 가속이 붙는다.",
+        *RETIRED_FINANCE_HUD_UI_KEYS,
         *(row[1] for row in RELATIONSHIP_PANEL_SOURCE_REPLACEMENTS),
     }
     live = set(inventory.blueprint) | {call.korean for call in inventory.calls}

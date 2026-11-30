@@ -137,9 +137,9 @@
   },
   {
     "id": "callback_hyunsu_drift_ignored_echo",
-    "title": "그냥 지나쳤던 것",
-    "background": "goshiwon_hallway",
-    "portrait": "hyunsu",
+    "title": "쓰다 지운 답장",
+    "background": "current_housing",
+    "portrait": "player_normal",
     "category": "relationship",
     "rarity": "uncommon",
     "weight": 0.9,
@@ -150,10 +150,10 @@
     },
     "tags": ["callback", "hyunsu", "story"],
     "cooldown": 999,
-    "description": "현수가 방황하던 시기, {name}은 자기 앞가림에 바빠 그냥 지나쳤었다.\n\n오늘 우연히 현수 소식을 들었다. 그럭저럭 자리를 잡았다고.\n\n그때 그냥 지나친 게 가끔 마음에 걸린다.",
+    "description": "현수가 요즘 잘 지낸다는 말을 전해 들었다. 집에 와서 대화창을 올리다 보니, 시간표가 없어지면 뭘 해야 되느냐던 새벽 문자가 보였다.\n\n{name}은 그날 답을 몇 줄이나 쓰고도 다 지웠다. 무슨 말을 쓰려 했는지는 가물가물했다. 화면을 끄던 건 기억났다.",
     "choices": [
       {
-        "text": "이제라도 안부를 묻는다",
+        "text": "지금은 어떤지 전화로 물어보자",
         "effects": {
           "mental": 5,
           "social_skill": 2
@@ -165,24 +165,24 @@
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "늦었지만 연락했다.\n\n현수는 의외로 반갑게 받았다. \"형, 오랜만이에요.\"\n통화는 생각보다 길어졌다."
+        "result_text": "현수가 반색하며 전화를 받았다. “형, 오랜만이에요.” “그러게. 네 목소리 좀 들으려고.”\n\n잠깐 안부만 물으려 했는데, 귀에 댄 휴대폰이 따뜻해질 때까지 통화가 이어졌다."
       },
       {
-        "text": "그땐 나도 여유가 없었다. 받아들인다",
+        "text": "그날 답은 쓰지 않은 채 두자",
         "effects": {
           "mental": 4,
           "intelligence": 1
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "그때 {name}도 자기 하나 건사하기 벅찼다."
+        "result_text": "그때는 몇 줄을 써도 보낼 말이 되지 않았다.\n\n{name}은 지금 와서 그 새벽에 할 말을 채워 넣지 않고 대화창을 닫았다."
       }
     ]
   },
   {
     "id": "callback_hyunsu_drift_ramen_echo",
-    "title": "문 앞에 둔 라면 한 그릇",
-    "background": "goshiwon_hallway",
+    "title": "새벽에 보낸 라면 쿠폰",
+    "background": "current_housing",
     "portrait": "hyunsu",
     "category": "relationship",
     "rarity": "uncommon",
@@ -194,10 +194,10 @@
     },
     "tags": ["callback", "hyunsu", "story"],
     "cooldown": 999,
-    "description": "현수가 방황하던 시기, {name}은 말 대신 라면 하나 끓여 현수 방 앞에 뒀었다.\n\n오늘 현수에게서 연락이 왔다.\n\n\"형, 그때 문 앞에 라면 둔 거 형이죠. 말은 안 했지만 — 그거 먹고 좀 울었어요.\"",
+    "description": "현수가 옛 문자에 답장을 달았다. 라면 쿠폰과 함께 {name}이 보냈던 말이 그 위에 붙어 있었다. ‘먹고 자.’\n\n‘형, 그 새벽에 이거 보고 좀 울었어요. 그때는 형도 그러시라고만 했잖아요.’",
     "choices": [
       {
-        "text": "\"별거 아니었는데. 잘 버텼다.\"",
+        "text": "‘그날 네 답장도 좋았어.’",
         "effects": {
           "mental": 7,
           "social_skill": 1
@@ -209,10 +209,10 @@
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "\"그 라면 평생 못 잊을 거예요.\"\n\n말없이 둔 라면 한 그릇이, 어떤 위로의 말보다 깊이 닿았다.\n{name}은 그게 자기가 받았던 새벽 라면의 빚을 갚은 거란 걸 알았다."
+        "result_text": "‘형도 주무셨으면 했거든요.’\n\n{name}은 대화를 거슬러 올라갔다. 쿠폰 아래 현수가 보낸 ‘형도요’가 남아 있었다."
       },
       {
-        "text": "\"나도 그런 라면 받아본 적 있거든.\"",
+        "text": "‘그 시간엔 밥 챙기라는 말이 반갑더라.’",
         "effects": {
           "mental": 6
         },
@@ -223,7 +223,7 @@
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "\"...그래서 형이 그랬구나.\"\n\n받은 온기를 다른 사람에게 흘려보내는 것."
+        "result_text": "‘우리 공용 주방에서도 그 얘기 했잖아요.’\n\n그 뒤에 ‘오늘도요’가 왔다. 답장 칸에 ‘너도’라고 썼다."
       }
     ]
   },

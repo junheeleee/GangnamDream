@@ -13,6 +13,7 @@ extends Control
 
 # ── 노출 색상 ─────────────────────────────────────────────────
 const DEMO_CORE_LOOP_V2 := preload("res://systems/DemoCoreLoopV2.gd")
+const RHYTHM_RECALL := preload("res://systems/RhythmRecall.gd")
 const FULL_STORY_FLOW := preload("res://systems/FullStoryFlow.gd")
 const CHAPTER5_CAUSAL_ROUTE := preload("res://systems/Chapter5CausalRoute.gd")
 const CHAPTER5_FINALE_ROUTE := preload("res://systems/Chapter5FinaleRoute.gd")
@@ -287,7 +288,14 @@ var _text_rule: ColorRect
 var _choice_box: VBoxContainer
 var _toast_layer: VBoxContainer
 var _hud_panel: Panel      # 챕터 카드 시 전체 HUD 바를 숨기기 위한 상단 패널 참조
-var _hud_label: Label   # 얇은 상단 HUD — 자산/돈/컨디션/시간
+var _hud_metrics: HBoxContainer
+var _hud_asset_caption: Label
+var _hud_assets: Label
+var _hud_cash_caption: Label
+var _hud_cash: Label
+var _hud_condition: Label
+var _hud_label: Label  # 남은 시간
+
 var _text_panel: Panel           # 하단 텍스트 박스 (챕터 카드 시 숨김)
 var _result_record_card: Control = null
 var _chapter_overlay: Control = null  # 챕터 카드 전용 오버레이
@@ -393,6 +401,7 @@ const REMOTE_PORTRAIT_CHOICE_SHIFT_X := 34
 static var _auto_enabled_session: bool = false
 
 func _ready():
+	ControllerHints.input_mode_changed.connect(_refresh_story_input_hints.unbind(2))
 	SceneTransition.set_playtest_marker_context(
 		SceneTransition.PLAYTEST_MARKER_CONTEXT_STORY)
 	_read_only_replay = GameState.story_replay_mode
@@ -706,6 +715,11 @@ func _apply_story_surface_palette(has_cg: bool = false, immediate: bool = false)
 		_name_tag.add_theme_color_override("font_color", focus_col)
 		UIStyle.apply_ink_text_depth(_name_tag, "nameplate")
 	if is_instance_valid(_hud_label):
+		for line in [_hud_asset_caption, _hud_cash_caption]:
+			line.add_theme_color_override("font_color", dim_col)
+		_hud_assets.add_theme_color_override("font_color", focus_col)
+		_hud_cash.add_theme_color_override("font_color", text_col)
+		_hud_condition.add_theme_color_override("font_color", text_col)
 		_hud_label.add_theme_color_override("font_color", dim_col)
 		UIStyle.clear_ink_text_depth(_hud_label)
 
@@ -1172,16 +1186,21 @@ func _build_ui():
 	hud_style.border_width_bottom = 1
 	hud_panel.add_theme_stylebox_override("panel", hud_style)
 	add_child(hud_panel)
-	_hud_label = Label.new()
-	_hud_label.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_hud_metrics = HBoxContainer.new()
+	_hud_metrics.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_hud_metrics.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	hud_panel.add_child(_hud_metrics)
+	var wealth := _hud_column()
+	_hud_asset_caption = _hud_line(wealth, 13)
+	_hud_assets = _hud_line(wealth, 24, true)
+	var wallet := _hud_column()
+	_hud_cash_caption = _hud_line(wallet, 13)
+	_hud_cash = _hud_line(wallet, 18, true)
+	var condition := _hud_column()
+	_hud_condition = _hud_line(condition, 15)
+	_hud_label = _hud_line(condition, 14)
 	_hud_label.clip_text = true
 	_hud_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	_hud_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_register_story_font(_hud_label, "font_size", 14)
-	_hud_label.add_theme_color_override("font_color", Color("#aeb6c8"))
-	_hud_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_apply_font(_hud_label)
-	hud_panel.add_child(_hud_label)
 	_build_dialogue_log_button()
 	_build_story_audio_settings_button()
 	resized.connect(_on_story_header_resized)
@@ -1190,6 +1209,28 @@ func _build_ui():
 	_layout_story_header()
 	_apply_story_surface_palette(false, true)
 	_build_story_ink_transition_layer()
+
+func _hud_column() -> VBoxContainer:
+	if _hud_metrics.get_child_count() > 0:
+		var rule := VSeparator.new()
+		rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_hud_metrics.add_child(rule)
+	var column := VBoxContainer.new()
+	column.alignment = BoxContainer.ALIGNMENT_CENTER
+	column.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	column.add_theme_constant_override("separation", 0)
+	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_hud_metrics.add_child(column)
+	return column
+
+func _hud_line(column: VBoxContainer, font_size: int, bold: bool = false) -> Label:
+	var line := Label.new()
+	line.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_register_story_font(line, "font_size", font_size)
+	_apply_font(line, bold)
+	column.add_child(line)
+	return line
 
 func _on_story_header_resized() -> void:
 	_layout_story_header()
@@ -1206,7 +1247,7 @@ func _layout_story_header() -> void:
 	var safe_y := ceilf(viewport_size.y * 0.025)
 	var settings_width := maxf(94.0, _audio_settings_button.get_combined_minimum_size().x)
 	var log_width := maxf(162.0, _dialogue_log_button.get_combined_minimum_size().x)
-	var header_height := maxf(40.0, maxf(
+	var header_height := maxf(_hud_metrics.get_combined_minimum_size().y, maxf(
 		_audio_settings_button.get_combined_minimum_size().y,
 		_dialogue_log_button.get_combined_minimum_size().y))
 	_audio_settings_button.offset_left = -safe_x - settings_width
@@ -1217,11 +1258,12 @@ func _layout_story_header() -> void:
 		button.offset_top = safe_y
 		button.offset_bottom = safe_y + header_height
 	# The legacy-only badge still docks at x18..118; keep its HUD reservation.
-	_hud_label.offset_left = maxf(safe_x, 128.0) \
+	_hud_metrics.offset_left = maxf(safe_x, 128.0) \
 		if BUILD_FLAVOR.is_core_loop_v2_playtest_build() else safe_x
-	_hud_label.offset_right = _dialogue_log_button.offset_left - 14.0
-	_hud_label.offset_top = safe_y
-	_hud_label.offset_bottom = -4.0
+	_hud_metrics.offset_right = _dialogue_log_button.offset_left - 14.0
+	_hud_metrics.offset_top = safe_y
+	_hud_metrics.offset_bottom = -4.0
+	_hud_metrics.add_theme_constant_override("separation", 10 if viewport_size.x < 1100 else 18)
 	_hud_panel.offset_bottom = safe_y + header_height + 4.0
 	_toast_layer.offset_top = _hud_panel.offset_bottom + 10.0
 
@@ -1248,13 +1290,25 @@ func _build_dialogue_log_button() -> void:
 	add_child(_dialogue_log_button)
 	_refresh_dialogue_log_button(true)
 
-func _build_story_audio_settings_button() -> void:
-	_audio_settings_button = Button.new()
-	_audio_settings_button.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+func _refresh_story_input_hints() -> void:
+	_refresh_continue_hint_text()
+	_refresh_auto_button()
+	_refresh_dialogue_log_button()
+	if is_instance_valid(_audio_settings_button):
+		_refresh_settings_shortcut()
+
+func _refresh_settings_shortcut() -> void:
 	_audio_settings_button.text = _tr("설정", "Settings")
+	if ControllerHints.is_pad_active():
+		_audio_settings_button.text += "  [%s]" % ControllerHints.start_btn()
 	_audio_settings_button.tooltip_text = LocaleManager.ui_format(
 		"장면 설정 (%s)", "Scene settings (%s)",
 		ControllerHints.start_btn(), ControllerHints.start_btn())
+
+func _build_story_audio_settings_button() -> void:
+	_audio_settings_button = Button.new()
+	_audio_settings_button.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	_refresh_settings_shortcut()
 	_audio_settings_button.focus_mode = Control.FOCUS_NONE
 	_audio_settings_button.z_index = 74
 	_register_story_font(_audio_settings_button, "font_size", 14)
@@ -1317,7 +1371,16 @@ func _create_story_settings_popup(focus_key: String, play_open_sound: bool) -> v
 	title.add_theme_color_override("font_color", palette["focus"])
 	if _font_bold:
 		title.add_theme_font_override("font", _font_bold)
-	column.add_child(title)
+	var heading := HBoxContainer.new()
+	column.add_child(heading)
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	heading.add_child(title)
+	var guide := Button.new()
+	guide.text = _tr("도움말", "How to Play")
+	guide.custom_minimum_size = Vector2(100, 36)
+	guide.name = "PlayerGuide"
+	guide.pressed.connect(func(): TutorialOverlay.force_show("story_guide", overlay))
+	heading.add_child(guide)
 
 	var separator := HSeparator.new()
 	separator.modulate = palette["line"]
@@ -1419,6 +1482,11 @@ func _create_story_settings_popup(focus_key: String, play_open_sound: bool) -> v
 	column.add_child(close_button)
 
 	_wire_story_settings_focus(save_load_button, close_button, focus_key)
+	guide.focus_neighbor_top = close_button.get_path()
+	guide.focus_neighbor_bottom = (_story_text_size_buttons.values()[0] as Button).get_path()
+	close_button.focus_neighbor_bottom = guide.get_path()
+	for size_button: Button in _story_text_size_buttons.values():
+		size_button.focus_neighbor_top = guide.get_path()
 	if play_open_sound:
 		AudioManager.play_ui_open(-12.0)
 
@@ -3363,56 +3431,26 @@ func _refresh_hud():
 		return
 	var core_loop_v2_active := DEMO_CORE_LOOP_V2.is_active()
 	var assets: float = GameState.get_total_asset_value()
-	# V2's negative money is an unpaid-cost ledger, not cash below zero. Keep
-	# goal progress at its zero floor while the separate cash-position label
-	# names the exact arrears, matching the phone and First Bill surfaces.
-	if core_loop_v2_active and GameState.get_arrears() > 0.0:
-		assets = maxf(0.0, assets)
-	var pct: int = clampi(int(assets / 3_000_000_000.0 * 100.0), 0, 100)
-	var months_left: int = max(0, (38 - GameState.age) * 12 - GameState.month + 1)
-	# Some runtime audits keep a constructed StoryMode alive briefly after it is
-	# detached. Querying CanvasItem viewport geometry in that state emits an
-	# engine error, so the detached fixture uses the wide copy until reattached.
-	var compact_hud := is_inside_tree() \
-		and get_viewport_rect().size.x < 1100.0
+	var pct := clampi(int(assets / GameState.GANGNAM_TARGET * 100.0), 0, 100)
+	var months_left := maxi(0, (38 - GameState.age) * 12 - GameState.month + 1)
+	_hud_asset_caption.text = _tr("순자산 · 목표 30억", "Net worth · 3B won goal")
+	_hud_assets.text = GameState.format_money(assets)
+	_hud_assets.mouse_filter = Control.MOUSE_FILTER_PASS
+	_hud_assets.tooltip_text = "%s  ·  %s  (%d%%)" % [
+		LocaleManager.format_whole_won(roundi(assets)), _tr("목표 30억원", "Goal: 3 billion won"), pct]
+	var cash := float(GameState.money)
+	var arrears := core_loop_v2_active and GameState.get_arrears() > 0.0
 	if core_loop_v2_active:
-		if compact_hud:
-			_hud_label.text = _tr(
-				"자산 %s (%d%%) · %s · 건 %d 정 %d · %d개월",
-				"ASSET %s (%d%%) · %s · HP %d M %d · %d MO"
-			) % [
-				GameState.format_money_compact(assets), pct,
-				_compact_cash_position_label(), GameState.health,
-				GameState.mental, months_left]
-		else:
-			_hud_label.text = _tr(
-				"자산 %s / 30억 (%d%%)      %s      건강 %d  정신 %d      남은 %d개월",
-				"Assets %s / 3 billion won (%d%%)      %s      Health %d  Mental %d      %d mo left"
-			) % [
-				_story_money(assets), pct, GameState.cash_position_label(),
-				GameState.health, GameState.mental, months_left]
-	else:
-		if compact_hud:
-			_hud_label.text = _tr(
-				"자산 %s (%d%%) · 현금 %s · 건 %d 정 %d · %d개월",
-				"ASSET %s (%d%%) · CASH %s · HP %d M %d · %d MO"
-			) % [
-				GameState.format_money_compact(assets), pct,
-				GameState.format_money_compact(GameState.money),
-				GameState.health, GameState.mental, months_left]
-		else:
-			_hud_label.text = _tr("자산 %s / 30억 (%d%%)      현금 %s      건강 %d  정신 %d      남은 %d개월", "Assets %s / 3 billion won (%d%%)      Cash %s      Health %d  Mental %d      %d mo left") % [
-				_story_money(assets), pct,
-				_story_money(GameState.money),
-				GameState.health, GameState.mental, months_left]
-
-func _compact_cash_position_label() -> String:
-	var arrears := GameState.get_arrears()
-	if arrears > 0.0:
-		return _tr("체납 %s", "ARREARS %s") \
-			% GameState.format_money_compact(arrears)
-	return _tr("잔액 %s", "BAL %s") \
-		% GameState.format_money_compact(GameState.get_available_cash())
+		cash = GameState.get_arrears() if arrears else GameState.get_available_cash()
+	_hud_cash_caption.text = _tr("체납", "Arrears") if arrears else _tr("현금", "Cash")
+	_hud_cash.text = GameState.format_money(cash)
+	_hud_cash.mouse_filter = Control.MOUSE_FILTER_PASS
+	_hud_cash.tooltip_text = LocaleManager.format_whole_won(roundi(cash))
+	_hud_condition.text = _tr("건강 %d  ·  정신력 %d", "Health %d  ·  Mental %d") % [
+		GameState.health, GameState.mental]
+	_hud_label.text = _tr("남은 %d개월", "%d mo left") % months_left
+	if is_inside_tree():
+		_layout_story_header()
 
 func _story_money(amount: float) -> String:
 	if not LocaleManager.is_exact_english():
@@ -3615,14 +3653,8 @@ func _set_story_language(raw_language: String) -> void:
 			_refresh_chapter_card_language()
 
 	_refresh_hud()
-	_refresh_continue_hint_text()
+	_refresh_story_input_hints()
 	_refresh_auto_button(true)
-	if is_instance_valid(_audio_settings_button):
-		_audio_settings_button.text = _tr("설정", "Settings")
-		_audio_settings_button.tooltip_text = LocaleManager.ui_format(
-			"장면 설정 (%s)", "Scene settings (%s)",
-			ControllerHints.start_btn(), ControllerHints.start_btn())
-	_refresh_dialogue_log_button(true)
 	_settings_focus_key = "language:%s" % language
 	call_deferred("_rebuild_story_settings_popup", _settings_focus_key)
 
@@ -9508,8 +9540,8 @@ func _make_choice_button(text: String, idx: int, display_num: int = -1) -> Butto
 	var focus = normal.duplicate()
 	focus.bg_color = choice_hover.lightened(0.05)
 	focus.border_color = focus_col
-	focus.border_width_left = 4
 	focus.set_border_width_all(2)
+	focus.border_width_left = 5
 	var pressed = normal.duplicate()
 	pressed.bg_color = choice_bg.darkened(0.14)
 	pressed.border_color = focus_col.darkened(0.12)
@@ -9530,6 +9562,7 @@ func _make_choice_button(text: String, idx: int, display_num: int = -1) -> Butto
 	if _font:
 		btn.add_theme_font_override("font", _font)
 	UIStyle.apply_ink_text_depth(btn, "choice")
+	btn.mouse_entered.connect(btn.grab_focus)
 	btn.pressed.connect(_on_choice.bind(idx))
 	_bind_story_tactile_button(btn, 1.0)
 	return btn
@@ -9736,6 +9769,10 @@ func _on_choice(idx: int):
 		for pid in choice.get("cast_effects", {}):
 			cast_before[str(pid)] = GameState.get_cast_affinity(str(pid))
 	if not _read_only_replay:
+		# Capture the offer before the chosen effects change cash, items or gates.
+		var record_offer := not expression_choice and FULL_STORY_FLOW.is_full_run()
+		var offered_decision := record_offer and RHYTHM_RECALL.offers_decision(
+			choices, _visible_choice_indices(_current))
 		if not GameState.choice_available(_current, choice) \
 				or not GameState.apply_choice(_current, choice):
 			if v2_choice_transaction:
@@ -9750,6 +9787,8 @@ func _on_choice(idx: int):
 					"_restore_serialized_snapshot_exact",
 					chapter5_finale_choice_snapshot)
 			return
+		if record_offer:
+			GameState.event_log.back()["offered_decision"] = offered_decision
 		if v2_choice_transaction:
 			var story_recorded := DEMO_CORE_LOOP_V2.note_story_choice(
 				current_event_id, idx, _queue)

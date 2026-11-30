@@ -21,6 +21,112 @@
   },
   "decisions": [
     {
+      "id": "monthly-recall-receipts-51fcf13-agent-final",
+      "delegation_id": "user-2026-09-09-codex-game-quality",
+      "decided_at": "2026-11-30",
+      "decided_by": "Codex /root/metric_review (independent Godot save, scheduling and time-window review)",
+      "authority": "user_delegated_agent_final",
+      "scope": "work_unit",
+      "unit_id": "ORDER-837-B2-recall-receipts",
+      "subject": {
+        "kind": "source",
+        "commit": "51fcf1312a04a4678c727eb4b87c936af0bf4bd3",
+        "tree": "8570a9342ec95deb0c047aa3fc7f272275e4e1fd",
+        "manifest_sha256": null
+      },
+      "verdict": "GO",
+      "evidence": [
+        {
+          "kind": "source_review",
+          "path": "docs/agent_reviews/monthly-recall-receipts-20261130.json",
+          "sha256": "537481c47107ba28dddebcf3a129daca2d4d4b964e61db2076aacb86a0c3702e"
+        }
+      ],
+      "unobserved": [
+        "native_reader",
+        "human_playtest",
+        "physical_controller_feel",
+        "all_18_current_full_runs",
+        "post_merge_pr51_capture"
+      ],
+      "record": {
+        "path": "docs/agent_reviews/monthly-recall-receipts-20261130.json",
+        "sha256": "537481c47107ba28dddebcf3a129daca2d4d4b964e61db2076aacb86a0c3702e"
+      }
+    },
+    {
+      "id": "controller-ui-1e65fed-agent-final",
+      "delegation_id": "user-2026-09-09-codex-game-quality",
+      "decided_at": "2026-11-30",
+      "decided_by": "Codex /root/metric_review (independent Godot input and focus review)",
+      "authority": "user_delegated_agent_final",
+      "scope": "work_unit",
+      "unit_id": "ORDER-840-controller-ui",
+      "subject": {
+        "kind": "source",
+        "commit": "1e65fed2dd9e3bde23f98f25f4c4f2659aac0861",
+        "tree": "0385c59cd0ed90ee75e4835cc76bed0a6266540d",
+        "manifest_sha256": null
+      },
+      "verdict": "GO",
+      "evidence": [
+        {
+          "kind": "source_review",
+          "path": "docs/agent_reviews/controller-ui-20261130.json",
+          "sha256": "266e806555f478d9a10ae004f69f5e3ee1a1cdaa504212ad5c76c8358ce8566a"
+        }
+      ],
+      "unobserved": [
+        "native_reader",
+        "physical_controller_feel",
+        "physical_steam_deck",
+        "hardware_rumble",
+        "suspend_resume",
+        "steam_overlay",
+        "human_playtest",
+        "external_release"
+      ],
+      "record": {
+        "path": "docs/agent_reviews/controller-ui-20261130.json",
+        "sha256": "266e806555f478d9a10ae004f69f5e3ee1a1cdaa504212ad5c76c8358ce8566a"
+      }
+    },
+    {
+      "id": "game-ui-landing-4628117-agent-final",
+      "delegation_id": "user-2026-09-09-codex-game-quality",
+      "decided_at": "2026-11-30",
+      "decided_by": "Codex /root/metric_review and /root/landing_review (independent runtime and visual review)",
+      "authority": "user_delegated_agent_final",
+      "scope": "work_unit",
+      "unit_id": "ORDER-840-player-ui-landing",
+      "subject": {
+        "kind": "source",
+        "commit": "462811790427710c0624e9a9dd17e79f8448d625",
+        "tree": "ac11edff5c4dab41c38d6a86281d57a1e70e49a4",
+        "manifest_sha256": null
+      },
+      "verdict": "GO",
+      "evidence": [
+        {
+          "kind": "source_review",
+          "path": "docs/agent_reviews/game-ui-landing-20261130.json",
+          "sha256": "605896c29f3340a01f8f6c4b7e8a71900c058039d1bfc4b51fb0b89285107f14"
+        }
+      ],
+      "unobserved": [
+        "physical_controller_feel",
+        "human_playtest",
+        "actual_continuous_listening",
+        "native_reader",
+        "external_release",
+        "all_individual_game_screens"
+      ],
+      "record": {
+        "path": "docs/agent_reviews/game-ui-landing-20261130.json",
+        "sha256": "605896c29f3340a01f8f6c4b7e8a71900c058039d1bfc4b51fb0b89285107f14"
+      }
+    },
+    {
       "id": "order-833-w190-belongings-961ef0f-agent-final",
       "delegation_id": "user-2026-09-09-codex-game-quality",
       "decided_at": "2026-11-29",

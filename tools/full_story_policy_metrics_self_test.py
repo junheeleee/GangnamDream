@@ -1,0 +1,106 @@
+#!/usr/bin/env python3
+"""Regression examples for the ORDER-837 policy trace and release-board metrics."""
+import gzip
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+import full_story_policy_run as policy
+import release_gate_board as gates
+
+
+class PolicyRhythmTest(unittest.TestCase):
+    def setUp(self):
+        temp = tempfile.TemporaryDirectory()
+        self.addCleanup(temp.cleanup)
+        self.folder = Path(temp.name)
+        self.trace = self.folder / "diligent_s01.jsonl"
+        self.rows = []
+        self.add(1, "run_start", {})
+        # Two complete months and an open terminal week. Both offer several
+        # buttons. Only W4 contains a decision with distinct consequences.
+        for week in range(1, 10):
+            self.add(week, "week_open", {"state": {"health": 39, "mental": 60}})
+            if week == 9:
+                break
+            if week in (3, 5, 8):
+                event = "health_checkup_00" if week == 5 else "callback"
+                self.add(week, "story_enter", {"event_id": event})
+            self.add(week, "choice_offer", {"event_id": "offer", "choices": [{}, {}]})
+            receipt = {"turn": week, "event_id": "offer", "offered_decision": week == 4}
+            self.add(week, "week_close", {"state_after": {"event_log": [receipt]}})
+        self.add(240, "run_end", {"status": "pass", "final_state": {"ending_id": "burnout"}})
+
+    def add(self, week, kind, payload):
+        self.rows.append(dict(sequence=len(self.rows) + 1, week=week,
+                              record_type=kind, payload=payload, candidate_dirty=False,
+                              candidate_commit="a" * 40, candidate_tree="b" * 40,
+                              profile_id="diligent_s01"))
+
+    def measure(self):
+        self.trace.write_bytes(b"".join(json.dumps(r).encode() + b"\n" for r in self.rows))
+        return policy.read_trace(self.trace)
+
+    def test_closed_weeks_and_real_decisions(self):
+        result = self.measure()
+        self.assertTrue(result["rhythm_trace_complete"])
+        self.assertEqual((result["last_week"], result["longest_gap"], result["gaps_ge4"]), (8, 2, []))
+        self.assertEqual(result["decision_free_months"], [2])
+        self.assertEqual(result["longest_body_warning_gap"], 4)
+        for row in self.rows:
+            if row["record_type"] == "week_close":
+                del row["payload"]["state_after"]["event_log"][0]["offered_decision"]
+        self.assertIsNone(self.measure()["months_no_decision"])
+
+    def test_verified_summary_binds_to_uncompressed_trace(self):
+        result = self.measure()
+        saved = {"id": "diligent_s01", **result, "engine_verified": True}
+        (self.folder / "diligent_s01.summary.json").write_text(json.dumps(saved))
+        zipped = self.trace.with_suffix(".jsonl.gz")
+        zipped.write_bytes(gzip.compress(self.trace.read_bytes()))
+        self.trace.unlink()
+        self.assertEqual(policy.read_trace(zipped)["trace_sha256"], result["trace_sha256"])
+        self.assertIn("| 통과 |", policy.summary(self.folder))
+        self.rows[-1]["payload"]["final_state"]["ending_id"] = "mental_break"
+        self.measure()
+        self.assertIn("| 미확인 |", policy.summary(self.folder))
+        del self.rows[1]
+        self.assertFalse(self.measure()["rhythm_trace_complete"])
+
+    @patch.object(gates, "check", return_value=True)
+    def test_release_board_distinguishes_unknown_from_zero(self, _check):
+        known = {"id": "diligent_s01", "_policy": "diligent", **self.measure(),
+                 "engine_verified": True}
+        for peak, verdict in [(3, "통과"), (4, "쉼표 확인 필요"), (5, "미통과")]:
+            rows = gates.board([{**known, "longest_gap": peak}], "unknown")[0]
+            self.assertEqual(next(r[2] for r in rows if r[1].startswith("연속 공백")), verdict)
+        for extra in ({"engine_verified": False}, {"rhythm_trace_complete": False}):
+            rows = gates.board([{**known, "months_no_decision": 0, **extra}], "unknown")[0]
+            self.assertEqual(next(r[2] for r in rows if r[1] == "결정 없는 달 0"), "확인 필요")
+
+    def test_engine_error_after_success_marker(self):
+        namespace = "GangnamDream_StoryNameplateQA_" + "0" * 32
+        output = (f"STORY_NAMEPLATE_PRE_AUTOLOAD_USER_DIR={self.folder / namespace}\n"
+                  "FULL_GAME_RUNTIME_TRACE_RUN_OK profile=diligent_s01 weeks=240\n")
+        console = self.folder / "diligent_s01.log"
+        engine = self.folder / "diligent_s01.engine.log"
+        console.write_text(output)
+        engine.write_text(output)
+        self.assertIsNone(policy.engine_failure(self.folder, "diligent_s01", namespace))
+        engine.write_text(output + "ERROR: 3 resources still in use at exit\n")
+        self.assertIn("resources still in use", policy.engine_failure(
+            self.folder, "diligent_s01", namespace))
+
+    def test_boot_failure_keeps_a_summary(self):
+        with patch.dict("os.environ", {"GODOT": str(self.folder / "missing-godot")}):
+            _, code, _ = policy.run_one("diligent_s01", self.folder, 1)
+        self.assertNotEqual(code, 0)
+        saved, = gates.load_runs([self.folder])
+        self.assertFalse(saved["engine_verified"])
+        self.assertTrue(saved["errors"])
+
+
+if __name__ == "__main__":
+    unittest.main()

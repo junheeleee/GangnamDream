@@ -532,5 +532,6 @@
 |---|---|---|---|---|---|---|---|
 | CG | `assets/cg/story/father_belongings_cafe_w190_v1.png` | `cg_father_belongings_cafe_w190` | 1280x800 | no | `e8ceacf13c27` | PASS-B | 두 y3 얼굴·겨울 외투·빈 약봉지·A5. 초기 UI 가림 수리 후 두 크기/5언어 전수 확인. |
 | CG | `assets/cg/story/father_belongings_desk_w190_v1.png` | `cg_father_belongings_desk_w190` | 1280x800 | no | `4fec57c6739f` | PASS-B | 검은 소매·정상 비율·현재 거처 구조 비발명. 두 크기/5언어 원문·3선택 확인. |
+| CG | `assets/cg/story/yoon_landing.png` | `yoon_landing` | 1586x992 | no | `5f72e0a6c071` | PASS-B | 독립 제품 렌더 검수. 960 맨손목·손끝·하행 계단, 1280 맨손목·난간. |
 
-Inventory: 89 CG / 94 portraits / 146 backgrounds / 329 total.
+Inventory: 90 CG / 94 portraits / 146 backgrounds / 330 total.

@@ -115,6 +115,14 @@ UI_CONTEXT_PAIR = re.compile(
 RAW_UI_CONTEXT_CALL = re.compile(r"LocaleManager\.ui_context\s*\(")
 RAW_UI_FORMAT_CALL = re.compile(r"LocaleManager\.ui_format\s*\(")
 RAW_WHOLE_WON_CALL = re.compile(r"LocaleManager\.format_whole_won\s*\(")
+RETIRED_FINANCE_HUD_UI_KEYS = frozenset((
+    "BGM", "체납 %s", "잔액 %s",
+    "자산 %s (%d%%) · %s · 건 %d 정 %d · %d개월",
+    "자산 %s (%d%%) · 현금 %s · 건 %d 정 %d · %d개월",
+    "자산 %s / 30억 (%d%%)      %s      건강 %d  정신 %d      남은 %d개월",
+    "자산 %s / 30억 (%d%%)      현금 %s      건강 %d  정신 %d      남은 %d개월",
+    "현금 %s  |  자산 %s",
+))
 MONTH_CASH_MONEY_OWNERS = (
     ("scenes/MainGame.gd", "_full_story_cash_signed"),
     ("scenes/MainGame.gd", "_show_full_story_month_cash"),
@@ -2084,6 +2092,11 @@ def validate_ui_parameterized_contract(
         errors.append("source: Holdem whole-won formatter owner differs")
     # These later decision-surface consumers are supplemental, not new entries
     # in the frozen raw-56 migration census or its two historical money owners.
+    for owner in (("scenes/MainGame.gd", "_refresh_legacy_money_label"),
+                  ("scenes/StoryMode.gd", "_refresh_hud")):
+        money_owners.add(owner)
+        if money_migrated_counts.get(owner, 0) != 2:
+            errors.append(f"source: exact net worth and cash tooltip owner differs: {owner!r}")
     money_owners.update(MONTH_CASH_MONEY_OWNERS)
     errors.extend(_month_cash_money_errors(
         (ROOT / "scenes/MainGame.gd").read_text(encoding="utf-8"),

@@ -32,6 +32,7 @@ if str(TOOLS) not in sys.path:
 import demo_localization_scope as demo_scope  # noqa: E402
 from ja_translation_pipeline import (  # noqa: E402
     UiInventory,
+    RETIRED_FINANCE_HUD_UI_KEYS,
     collect_ui_inventory,
     duplicate_json_object_keys,
     duplicate_json_object_keys_from_text,
@@ -39,7 +40,8 @@ from ja_translation_pipeline import (  # noqa: E402
 
 
 LANGUAGES = ("zh-CN", "zh-TW")
-EXPECTED_STORY_DEMO_EXCLUSIVE_UI_KEYS = 39
+EXPECTED_STORY_DEMO_EXCLUSIVE_UI_KEYS = 45
+STORY_GUIDE_UI_SHA256 = "013be1443db0a2b7d8d66d5f2692a85647e6642d369a6ff17166f740ace12696"
 CURRENT_STORY_DEMO_BASE_UI_KEYS = 37
 # Exact current 37-row base after the ORDER-829 and ORDER-831 successors.
 CURRENT_STORY_DEMO_BASE_UI_SHA256 = (
@@ -10448,9 +10450,15 @@ def _story_demo_exclusive_ui_contract_errors(exclusive: dict[str, Any]) -> list[
             f"story-demo exclusive UI source count {len(exclusive)} != "
             f"{EXPECTED_STORY_DEMO_EXCLUSIVE_UI_KEYS}"
         )
+    guides = {source: pair for source, pair in exclusive.items()
+              if pair.owner.startswith("story_guide[")}
+    guide_rows = sorted(source + "\0" + pair.english for source, pair in guides.items())
+    guide_digest = hashlib.sha256("\n".join(guide_rows).encode()).hexdigest()
+    if len(guide_rows) != 6 or guide_digest != STORY_GUIDE_UI_SHA256:
+        errors.append("story guide title/body pairs changed")
     base = {
         source: pair for source, pair in exclusive.items()
-        if source not in APPROVED_STORY_DEMO_UI_ADDITIONS
+        if source not in APPROVED_STORY_DEMO_UI_ADDITIONS and source not in guides
     }
     rows = [
         f"{source}\0{pair.english}\0{int(pair.format_template)}"
@@ -10647,7 +10655,7 @@ def static_ui_coverage(
         expected_legacy | expected_context | dynamic_keys
         | story_demo_exclusive_keys | set(notice_entries) | set(tutorial_entries) | set(coda_entries)
     )
-    unknown = sorted(set(actual) - allowed)
+    unknown = sorted(set(actual) - allowed - RETIRED_FINANCE_HUD_UI_KEYS)
     if unknown:
         errors.append(
             f"{lang}:ui: unknown source keys count={len(unknown)} "

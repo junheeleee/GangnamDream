@@ -790,7 +790,7 @@ def compare_contract(expected: Any, observed: Any, path: str = "source_contract"
     return errors
 
 
-CURRENT_CONTRACT_MANIFEST_SHA256 = "d9dc34e6aee4b0a7c87cdb933df22d1c5e77b973390f07755aa19920c1d42840"
+CURRENT_CONTRACT_MANIFEST_SHA256 = "4d1bb0c842f6b75d5b8a196147ea1316c277837232187db78af6192db209b49b"
 # These are the approved current demo surfaces, not a seal on unrelated runtime,
 # UI dictionaries, translation receipts, or validator implementation bytes.
 CURRENT_CONTRACT_KO_PATH = "content/events/arc_events.json"
