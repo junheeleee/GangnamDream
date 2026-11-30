@@ -1,6 +1,6 @@
 # ORDER-842 — 전체 연출 확산
 
-#### [ ] ORDER-842 · 전체 연출 확산
+#### [~] ORDER-842 · 전체 연출 확산
 
 사용자 지시 2026-11-30 "코덱스 작업지시 쭉 시켜". C1·C6 기여: 대표 플레이의 몰입과 세 갈래의 장면 품질.
 부모 계획 D0~D7: [ORDER-842-DIRECTION-ROLLOUT](../queue_backlog/ORDER-842-DIRECTION-ROLLOUT.md). 근거: [연출 진단과 첫 배치 설계](../queue_backlog/CLAUDE-DIRECTION-DESIGN-2026-11-30.md) §10·§12.
@@ -11,7 +11,11 @@
 
 Codex가 `8b12816f`(정적 감사 2건)와 `1fbb55ee`(도박 기록 기준·JA/ZH 원장)로 수리했다. main `4af9ad4c`의 정적 감사는 녹색이다. Godot job이 녹색이면 이 배치를 닫고, 빨가면 그 실패부터 고친다.
 
+D0 확인. 제품 소스 `f95a34a`에서 정적·Godot 전체 작업과 24주 양쪽 입력이 [통과했다](https://github.com/junheeleee/GangnamDream/actions/runs/46462997947).
+
 ## 배치 2 — D1 공통 렌더러 기본값
+
+[~] 착수 — StoryMode, MainGame, 공개 데모 컨트롤러, SceneTransition, AudioManager, BGMPlayer 및 관련 장면 음향 계약과 재생·장면·음악 검사. 3e174fc를 녹화 원본으로 보존한다.
 
 첫 배치에서 검증한 문법을 배치 밖 모든 이야기 장면의 기본값으로 건다. 지금은 2월 SNS부터 옛 문법(HUD·회색 글상자·회색 플래시·옛 확정음·곡 재시작)으로 돌아가서 낙차가 크다.
 
