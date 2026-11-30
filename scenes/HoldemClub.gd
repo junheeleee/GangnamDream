@@ -1357,33 +1357,54 @@ func _show_result_screen() -> void:
 	_clear_content()
 	var vb := _content_vbox()
 
+	vb.alignment = BoxContainer.ALIGNMENT_CENTER
+	var receipt := PanelContainer.new()
+	receipt.custom_minimum_size.x = 360
+	receipt.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	var paper := _holdem_panel_style("#ded3bc", "#a9997c", 1.0, 1, 2)
+	paper.content_margin_left = 24
+	paper.content_margin_right = 24
+	paper.content_margin_top = 14
+	paper.content_margin_bottom = 14
+	receipt.add_theme_stylebox_override("panel", paper)
+	vb.add_child(receipt)
+	var slip := VBoxContainer.new()
+	slip.add_theme_constant_override("separation", 8)
+	receipt.add_child(slip)
 	var title := Label.new()
-	title.text = _tr("세션 종료", "Session Ended")
+	title.text = _tr("칩 교환 영수증", "Cash-out receipt")
 	title.add_theme_font_size_override("font_size", 20)
-	title.add_theme_color_override("font_color", Color("#f0b429"))
+	title.add_theme_color_override("font_color", Color("#38342c"))
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_f(title, true)
-	vb.add_child(title)
+	slip.add_child(title)
 
 	var played_lbl := Label.new()
 	played_lbl.text = _tr("%d핸드 플레이", "%d hands played") % _hands_played
 	played_lbl.add_theme_font_size_override("font_size", 13)
-	played_lbl.add_theme_color_override("font_color", Color("#8a9ab0"))
+	played_lbl.add_theme_color_override("font_color", Color("#544e44"))
 	played_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_f(played_lbl)
-	vb.add_child(played_lbl)
+	slip.add_child(played_lbl)
+
+	var exchange := Label.new()
+	exchange.text = _tr("바이인  %s  ·  환전  %s", "Buy-in  %s  ·  Cash-out  %s") % [_fmt(_buy_in), _fmt(_player_stack)]
+	exchange.add_theme_font_size_override("font_size", 15)
+	exchange.add_theme_color_override("font_color", Color("#38342c"))
+	exchange.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_f(exchange)
+	slip.add_child(exchange)
 
 	var net := _player_stack - _buy_in
 	var net_lbl := Label.new()
-	net_lbl.text = ("WIN  +%s" % _fmt(net)) if net >= 0 else ("LOSS  %s" % _fmt(net))
+	net_lbl.text = _signed_fmt(net)
 	net_lbl.add_theme_font_size_override("font_size", 22)
-	net_lbl.add_theme_color_override("font_color", Color("#5de89c") if net >= 0 else Color("#e85d5d"))
+	net_lbl.add_theme_color_override("font_color", Color("#214e40") if net >= 0 else Color("#813b32"))
 	net_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_f(net_lbl, true)
-	vb.add_child(net_lbl)
+	slip.add_child(net_lbl)
 	_pulse_node(net_lbl, 1.12, 0.34)
 
-	vb.add_child(_sep())
 
 	# GameState 반영
 	GameState.add_money(float(_player_stack - _buy_in))
@@ -1402,7 +1423,8 @@ func _show_result_screen() -> void:
 	_record_regulars_visit(vb)
 
 	var close_btn := _make_btn(_tr("돌아가기", "Return"), _leave, "#1a2a3a")
-	close_btn.custom_minimum_size = Vector2(0, 44)
+	close_btn.custom_minimum_size = Vector2(240, 44)
+	close_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	if _should_show_pad_cursor():
 		_mark_pad_button(close_btn)
 	vb.add_child(close_btn)
@@ -1419,9 +1441,9 @@ func _close_session() -> void:
 		_debt_scene_open = false
 		_clear_landing()
 		BGMPlayer.update_idle_ambience()
-	BGMPlayer.leave_activity_ambience("casino")
+	BGMPlayer.leave_activity_ambience("casino", true)
 	visible = false
-	AudioManager.play("click")
+	AudioManager.play_ui_close()
 	closed.emit()
 
 func get_session_summary() -> Dictionary:
@@ -1470,6 +1492,7 @@ func _build_ui() -> void:
 
 	_content_root = Control.new()
 	_content_root.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_content_root.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_content_root.set_anchors_preset(Control.PRESET_FULL_RECT)
 	scroll.add_child(_content_root)
 

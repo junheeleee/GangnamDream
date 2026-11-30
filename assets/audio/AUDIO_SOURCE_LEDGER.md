@@ -19,10 +19,10 @@ edit history. Raw third-party libraries remain outside the repository.
 
 | Class | Count | Source palette |
 |---|---:|---|
-| BGM | 22 | Original scores rendered from recorded Yamaha C5 and cello section samples |
+| BGM | 23 | Original scores rendered from recorded Yamaha C5 and cello section samples |
 | Ambience | 51 | Field-recorded rooms, weather, transport, city, water, crowds, and machinery |
 | SFX | 80 | Recorded paper, cloth, doors, controls, phone, keyboard, cards, chips, dice, vehicles, crowds, and acoustic stingers |
-| **Total** | **153** | **153 recording/sample-backed assets; 0 synthesized assets** |
+| **Total** | **154** | **154 recording/sample-backed assets; 0 synthesized assets** |
 
 ## Libraries
 
@@ -80,3 +80,14 @@ wheels. This proves provenance, inventory, hashes, basic duration/loudness,
 semantic source identity, and absence of known synthesis code. It does not
 approve musical taste, fatigue, or final mix quality. Those remain human
 listening gates.
+
+### Story cue placement
+
+| Cue | Player action or scene | Entry and exit |
+|---|---|---|
+| Casino floor | Enter the Jeongseon floor | Bowed bass and syncopated piano share the table track’s four chords and 16-bar loop at 92 BPM. |
+| First kiss | Daeun or Jiyeon's first kiss and its follow-up | Both share the 6/8 cello and piano phrase. An authored silence still closes the cue. |
+| Notebook | Opening notebook, bedside recollection | The opening runs into the notebook coda. The four-bar bedside reprise ends in room tone. |
+| Cold, reveal, loss | First authored dramatic accent of a run month | Each meaning uses its own recording. The spent month follows the save. Gallery replay uses a local debounce. |
+
+The casino and first-kiss performances use the pinned VSCO cello and Salamander Yamaha takes listed per output in the manifest. Rebuild both from the same source checkouts with `tools/build_opening_audio.py --branch-scores --sources <directory>`.

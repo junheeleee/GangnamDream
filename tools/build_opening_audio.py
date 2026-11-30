@@ -47,7 +47,7 @@ def envelope(audio, attack, release):
 def midi(note):
     pitch, octave = note[:-1], int(note[-1])
     return (octave + 1) * 12 + {'C': 0, 'D': 2, 'D#': 3, 'E': 4, 'F': 5, 'F#': 6,
-                                 'G': 7, 'A': 9, 'B': 11}[pitch]
+                                 'Eb': 3, 'G': 7, 'Ab': 8, 'A': 9, 'Bb': 10, 'B': 11}[pitch]
 
 
 class Render:
@@ -190,6 +190,48 @@ class Render:
                    'First four bars of the same performance, 1.4s release; non-looping.',
                    -24)
 
+    def branch_scores(self):
+        # Floor and table can crossfade on any beat. Keep their four chords,
+        # tempo and loop length aligned, with 3+3+2 accents on the floor.
+        beat = 60 / 92
+        casino = np.zeros((round(beat * 64 * RATE), 2), dtype='float32')
+        roots = ['Eb2', 'Ab2', 'F2', 'Bb2']
+        fifths = ['Bb2', 'Eb3', 'C3', 'F3']
+        answers = ['G4', 'C4', 'A3', 'D4']
+        for bar in range(16):
+            chord = bar % 4
+            start = 4 * bar * beat
+            self.note(casino, 'cello', roots[chord], start, beat * 2.7, .66)
+            if bar not in (3, 11, 15):
+                self.note(casino, 'piano', fifths[chord], start + beat * 1.5, beat * .72, .55, 3)
+            if 4 <= bar < 15:
+                self.note(casino, 'piano', answers[chord], start + beat * 3, beat * .86, .44, 6)
+            if 8 <= bar < 12:
+                self.note(casino, 'cello', fifths[chord], start + beat * 2, beat * 1.8, .38)
+        self.write('bgm_casino_floor.ogg', casino, self.instrument_rows(),
+                   'Original 16-bar floor entrance in 4/4 at 92 bpm. Bowed bass and '
+                   '3+3+2 piano accents share chord changes and loop points with the table.', -27.25)
+
+        # One melody for the two first-kiss paths. The cello picks up the
+        # piano's answer late, then both leave the last beat empty.
+        bar_seconds = 3.6
+        duet = np.zeros((round(32 * bar_seconds * RATE), 2), dtype='float32')
+        line = ['E4', 'G4', 'D4', 'E4', 'C4', 'A3', 'D4', 'G3']
+        roots = ['C3', 'E3', 'B2', 'G2', 'A2', 'F2', 'D2', 'G2']
+        for bar in range(32):
+            phrase = bar % 8
+            start = bar * bar_seconds
+            self.note(duet, 'cello', roots[phrase], start + .12, 2.9, .46)
+            if bar not in (7, 15, 31):
+                self.note(duet, 'piano', line[phrase], start + .61, 1.65, .68, 3)
+            if phrase in (1, 4, 6):
+                self.note(duet, 'piano', line[(phrase + 2) % 8], start + 2.31, 1.12, .42, 3)
+            if 9 <= bar < 24 and phrase % 2:
+                self.note(duet, 'cello', roots[(phrase + 2) % 8], start + 1.84, 1.50, .35)
+        self.write('bgm_first_kiss.ogg', duet, self.instrument_rows(),
+                   'Original 32-bar duet in 6/8. A six-beat phrase passed between bowed cello '
+                   'and felt-soft Yamaha attacks, with the answer withdrawn in the last refrain.', -26)
+
     def save(self):
         self.manifest['assets'] = dict(sorted(self.manifest['assets'].items()))
         (self.output/'AUDIO_SOURCE_MANIFEST.json').write_text(json.dumps(self.manifest,indent=2,ensure_ascii=False)+'\n')
@@ -198,11 +240,15 @@ class Render:
 if __name__ == '__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--sources',type=Path,required=True)
-    parser.add_argument('--score',action='store_true')
+    scores=parser.add_mutually_exclusive_group()
+    scores.add_argument('--score',action='store_true')
+    scores.add_argument('--branch-scores',action='store_true')
     parser.add_argument('--output-root', type=Path, default=AUDIO)
     args=parser.parse_args()
     r=Render(args.sources,args.output_root)
-    if args.score:
+    if args.branch_scores:
+        r.branch_scores()
+    elif args.score:
         r.score()
     else:
         r.foley()

@@ -263,6 +263,7 @@ var _first_bill_live_prechoice_snapshot: Dictionary = {}
 var _first_bill_post_ledger_resume_context: Dictionary = {}
 
 # ── 노드 ──────────────────────────────────────────────────────
+var _shuttle_window: Control
 var _bg_img: TextureRect
 var _w239_empty_chair_backing: ColorRect
 var _bg_dim: ColorRect
@@ -901,6 +902,7 @@ func _build_ui():
 	_bg_img.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_bg_img)
 
+
 	# 2. 어두운 오버레이 (텍스트 가독성)
 	_bg_dim = ColorRect.new()
 	_bg_dim.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -930,6 +932,13 @@ func _build_ui():
 	_living_scene.name = "LivingScene"
 	_living_scene.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_living_scene)
+	_shuttle_window = Control.new()
+	_shuttle_window.name = "ShuttleWindow"
+	_shuttle_window.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_shuttle_window.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_shuttle_window.hide()
+	_shuttle_window.draw.connect(_draw_shuttle_window)
+	add_child(_shuttle_window)
 	_build_story_scene_transition_snapshots()
 
 	# 5. 클릭 받는 전체 버튼 (타이핑 스킵/다음)
@@ -6232,6 +6241,7 @@ func _story_restore_position_for_source_progress(
 	return {"page_index": int(source_pages[-1]), "type_ratio": 1.0}
 
 func _render_current():
+	_sync_shuttle_window(0)
 	_ward_home_return = not _read_only_replay and SceneTransition.is_ward_home_return(_current)
 	_ward_home_first_page = _ward_home_return
 	_layout_story_text_panel()
@@ -6417,7 +6427,7 @@ func _render_current():
 		# continues the signature's same-location players and playback positions.
 		BGMPlayer.enter_ambient_bed(0.0)
 		BGMPlayer.update_event_ambience(_current, _event_cg_id, _event_background_id)
-	AudioManager.begin_story_audio_event(str(_current.get("id", "")))
+	AudioManager.begin_story_audio_event(str(_current.get("id", "")), not _read_only_replay)
 	AudioManager.play_event_cue(_current)
 	_configure_living_scene()
 	_apply_scene_direction_entry()
@@ -7542,9 +7552,29 @@ func _w205_minseo_hung_up(source: int) -> bool:
 	return str(_current.get("id", "")) == W205_MINSEO_CALL and _pending_after_result \
 		and _pending_result_choice_index == 0 and source >= 1
 
+func _draw_shuttle_window() -> void:
+	var window_size := _shuttle_window.size
+	var pillar := PackedVector2Array([
+		Vector2(window_size.x * 0.77, 0), Vector2(window_size.x * 0.80, 0),
+		Vector2(window_size.x * 0.91, window_size.y), Vector2(window_size.x * 0.87, window_size.y)])
+	_shuttle_window.draw_rect(Rect2(Vector2.ZERO, window_size), Color(0.06, 0.14, 0.17, 0.20))
+	_shuttle_window.draw_colored_polygon(pillar, Color("#15191c"))
+	_shuttle_window.draw_line(pillar[1], pillar[2], Color("#637171"), 2.0, true)
+	_shuttle_window.draw_rect(Rect2(0, 0, window_size.x, window_size.y * 0.055), Color("#191a1b"))
+
+
+func _sync_shuttle_window(source_paragraph_index: int) -> void:
+	var event_id := str(_current.get("id", ""))
+	if is_instance_valid(_shuttle_window):
+		var door_paragraph := 2 if event_id == "habit_casino_regular" else 1
+		_shuttle_window.visible = event_id in ["habit_casino_trip", "habit_casino_regular"] \
+				and not _pending_after_result and source_paragraph_index < door_paragraph
+
+
 func _refresh_story_paragraph_presentation(
 		source_paragraph_index: int, force_refresh: bool = false) -> void:
 	var event_id := str(_current.get("id", ""))
+	_sync_shuttle_window(source_paragraph_index)
 	var call_end_source_index := -1
 	match event_id:
 		W132_RECKONING:
@@ -8014,7 +8044,7 @@ func _apply_scene_direction_entry() -> void:
 	var sting: String = str(_direction.get("sting", ""))
 	if not sting.is_empty() and _pending_restore_context.is_empty() \
 			and str(_current.get("id", "")) != "arc_father_passing_hospital_room":
-		AudioManager.play_direction_sting(sting, str(_current.get("id", "")))
+		AudioManager.play_direction_sting(sting, str(_current.get("id", "")), not _read_only_replay)
 	var camera: String = str(_direction.get("camera", ""))
 	if not camera.is_empty() and not _living_reduced_motion():
 		_start_scene_direction_camera(camera)
@@ -9792,6 +9822,7 @@ func _choice_result_background_id(choice: Dictionary) -> String:
 	return ""
 
 func _apply_choice_result_visual(choice: Dictionary) -> void:
+	_shuttle_window.hide()
 	# This visit changes location within results, not upon selecting a button.
 	# The prose/result page (also on restore) owns the first visible cut.
 	if str(_current.get("id", "")) in [M23_PARENTS, M27_JAEHYUK_PITCH] \

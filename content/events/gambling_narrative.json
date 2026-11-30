@@ -536,6 +536,8 @@
         "flags": [
           "open_casino_after_story"
         ],
+        "result_background": "casino",
+        "result_ambience": "casino",
         "result_text": "보안 검색대를 지나자 기계음이 귀를 덮었다.",
         "follow_up_event": ""
       },
@@ -545,6 +547,8 @@
           "mental": 1,
           "money": -30000
         },
+        "result_background": "jeongseon_casino_exterior",
+        "result_ambience": "street",
         "result_text": "다음 셔틀까지 사십 분. 매점에서 산 캔커피가 다 식을 때까지 벤치에 앉아 있었다.",
         "follow_up_event": ""
       }
@@ -579,6 +583,8 @@
         "flags": [
           "open_casino_after_story"
         ],
+        "result_background": "casino",
+        "result_ambience": "casino",
         "result_text": "회전문을 지나며 휴대폰을 무음으로 돌렸다.",
         "follow_up_event": ""
       },
@@ -589,6 +595,8 @@
           "money": -30000,
           "addiction_tendency": -2
         },
+        "result_background": "jeongseon_casino_exterior",
+        "result_ambience": "street",
         "result_text": "고한역 대합실 시계가 오후 두 시를 가리켰다.\n\n주머니에서 서울행 표를 꺼냈다. 접힌 모서리를 펴는 손이 조금 떨렸다.",
         "follow_up_event": ""
       }

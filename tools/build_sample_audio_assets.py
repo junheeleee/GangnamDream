@@ -1504,7 +1504,7 @@ def main(argv: list[str] | None = None) -> int:
     opening_root = args.opening_source_root or source_root / "opening"
     opening_sources = {"salamander_piano": "piano", "vsco_cello": "cello"}
     reference = json.loads((AUDIO_DIR / "AUDIO_SOURCE_MANIFEST.json").read_text())
-    for name in ("bgm_notebook.ogg", "sfx_sting_loss.wav", "sfx_sting_cold.wav", "sfx_sting_reveal.wav"):
+    for name in ("bgm_notebook.ogg", "bgm_casino_floor.ogg", "bgm_first_kiss.ogg", "sfx_sting_loss.wav", "sfx_sting_cold.wav", "sfx_sting_reveal.wav"):
         for row in reference["assets"][name]["sources"]:
             source = opening_root / opening_sources[row["pack"]] / row["original_file"]
             if not source.is_file() or sha256(source) != row["sha256"]:
@@ -1521,8 +1521,9 @@ def main(argv: list[str] | None = None) -> int:
         + 1  # exact public ballpoint-on-paper recording edit
         + 10  # opening score and reprise, three stings, four controls, rail bed
     )
-    if expected_count != 153:
-        raise RuntimeError(f"release audio inventory must remain 153 assets, got {expected_count}")
+    expected_count += 1  # first-kiss duet; the new casino entrance replaces an existing track
+    if expected_count != 154:
+        raise RuntimeError(f"release audio inventory must remain 154 assets, got {expected_count}")
     if args.validate_only:
         print(
             "SAMPLE_AUDIO_SOURCES_OK "
@@ -1565,6 +1566,7 @@ def main(argv: list[str] | None = None) -> int:
     opening = Render(opening_root, args.output_root.resolve())
     opening.foley()
     opening.score()
+    opening.branch_scores()
     opening.save()
     expected = set(opening.manifest["assets"])
     actual = sorted(path.name for path in args.output_root.iterdir() if path.suffix.lower() in {".wav", ".ogg"})

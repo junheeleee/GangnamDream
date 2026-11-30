@@ -23,7 +23,6 @@ var _orders_left: int = 0
 var _session_trades: int = 0
 var _entry_balance: float = 0.0
 var _focus_key: String = ""
-var _presentation_rng := RandomNumberGenerator.new()
 
 var inv                              # InvestmentSystem (MainGame 주입)
 var _selected: String = ""
@@ -49,7 +48,7 @@ var _trade_label: Label
 var _buy_row: HBoxContainer
 var _sell_row: HBoxContainer
 var _toast: Label
-var _flash_rect: ColorRect
+var _notice_timer: Timer
 
 # 차트 내부 상태 (드로우 시 사용)
 var _chart_candles: Array = []   # [{o,h,l,c}]
@@ -88,7 +87,6 @@ func _font_for(lbl: Object, bold: bool = false) -> void:
 
 # ── 구성 ──────────────────────────────────────────────────────
 func _ready() -> void:
-	_presentation_rng.randomize()
 	_load_fonts()
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_build_ui()
@@ -100,14 +98,6 @@ func _build_ui() -> void:
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	bg.color = Color("#070a10")
 	add_child(bg)
-
-	# 플래시 레이어 (매매 타격감)
-	_flash_rect = ColorRect.new()
-	_flash_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_flash_rect.color = Color(0, 0, 0, 0)
-	_flash_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_flash_rect.z_index = 50
-	add_child(_flash_rect)
 
 	# 상단 HUD
 	var hud_panel := Panel.new()
@@ -238,11 +228,23 @@ func _build_ui() -> void:
 	_toast.visible = false
 	_toast.z_index = 60
 	add_child(_toast)
+	var notice := StyleBoxFlat.new()
+	notice.bg_color = Color("#121c25")
+	notice.border_color = Color("#547381")
+	notice.border_width_top = 1
+	_toast.add_theme_stylebox_override("normal", notice)
+	_notice_timer = Timer.new()
+	_notice_timer.one_shot = true
+	_notice_timer.wait_time = 2.4
+	_notice_timer.timeout.connect(_toast.hide)
+	add_child(_notice_timer)
 
 # ── 진입/종료 ─────────────────────────────────────────────────
 func open() -> void:
 	if visible:
 		return
+	_notice_timer.stop()
+	_toast.hide()
 	_entry_balance = float(GameState.money)
 	_session_trades = 0
 	_orders_left = int(ledger().get("orders_per_session", 3))
@@ -272,7 +274,7 @@ func _pick_default() -> String:
 func _on_close() -> void:
 	if not visible:
 		return
-	BGMPlayer.leave_activity_ambience("office")
+	BGMPlayer.leave_activity_ambience("office", true)
 	visible = false
 	closed.emit()
 
@@ -878,13 +880,8 @@ func _do_buy(krw: int) -> void:
 	AudioManager.play("buy")
 	if not full_run:
 		inv.buy_asset(_selected, float(krw))
-	# The accepted translations include bold markup, but the toast is a plain Label.
-	var buy_text := _tr("📈 [b]%s[/b] 매수  %s", "📈 Bought [b]%s[/b]  %s")
-	_flash(buy_text.replace("[b]", "").replace("[/b]", "") % [
-		_name_of(_selected), GameState.format_money(float(krw))], "#00c896")
-	_trade_burst(_tr("매수 완료", "Purchase complete"), Color("#00c896"))
-	_screen_flash(Color("#00c896"), 0.10, 0.22)
-	_pulse_node(_chart, 1.018, 0.20)
+	_flash(_tr("매수 체결 · %s  %s", "Buy filled · %s  %s") % [
+		_name_of(_selected), GameState.format_money(float(krw))], "#97ddcb")
 	GameState.stats_changed.emit()
 	_refresh()
 
@@ -915,18 +912,9 @@ func _do_sell(ratio: float) -> void:
 	var proceeds := float(sold["proceeds"])
 	var profit := float(sold["profit"])
 	var cost := proceeds - profit
-	var return_pct := profit / cost * 100.0 if cost > 0.0 else 0.0
-	var result_color := Color("#ff5252") if profit < 0.0 else Color("#00c896")
-	AudioManager.play("money_loss" if profit < 0.0 else "money_gain")
-	_screen_flash(result_color, 0.12, 0.24)
-	var sale_text := _tr("📉 %s 매도  +%s  (%+.1f%%)", "📉 Sold %s  +%s  (%+.1f%%)") if profit >= 0.0 else _tr(
-		"📉 %s 매도  %s  (%+.1f%%)", "📉 Sold %s  %s  (%+.1f%%)")
-	_flash(sale_text % [_name_of(_selected), GameState.format_money(proceeds), return_pct], result_color.to_html(false))
-	_trade_burst(str(sold["message"]), result_color)
-	if profit < 0.0:
-		_shake_node(_chart, 5.0, 0.18)
-	else:
-		_pulse_node(_chart, 1.018, 0.20)
+	var return_percent := 100.0 * profit / cost if cost > 0.0 else 0.0
+	_flash(_tr("매도 체결 · %s  %s (%+.1f%%)", "Sell filled · %s  %s (%+.1f%%)") % [
+		_name_of(_selected), GameState.format_money(proceeds), return_percent], "#97ddcb" if profit >= 0 else "#efada6")
 	GameState.stats_changed.emit()
 	_refresh()
 
@@ -936,20 +924,8 @@ func _flash(msg: String, color: String) -> void:
 	_toast.text = msg
 	_toast.add_theme_color_override("font_color", Color(color))
 	_toast.visible = true
-	get_tree().create_timer(2.0).timeout.connect(func():
-		if is_instance_valid(_toast):
-			_toast.visible = false
-	)
+	_notice_timer.start()
 
-func _screen_flash(col: Color, alpha: float = 0.16, duration: float = 0.3) -> void:
-	if not is_instance_valid(_flash_rect):
-		return
-	_flash_rect.color = Color(col.r, col.g, col.b, 0.0)
-	var tw := create_tween()
-	tw.tween_property(_flash_rect, "color:a", alpha, duration * 0.22)
-	tw.tween_property(_flash_rect, "color:a", 0.0, duration * 0.78)
-
-# ── 차트 그리기 ───────────────────────────────────────────────
 func _draw_chart() -> void:
 	var sz: Vector2 = _chart.size
 	if sz.x < 40.0 or sz.y < 40.0:
@@ -1139,56 +1115,10 @@ func _style_btn(b: Button, bg: String, border: String) -> void:
 	_font_for(b)
 	b.focus_mode = Control.FOCUS_NONE
 
-func _trade_burst(text: String, color: Color) -> void:
-	var root_size := size
-	if root_size.x <= 1.0 or root_size.y <= 1.0:
-		root_size = get_viewport_rect().size
-	var panel := PanelContainer.new()
-	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	panel.z_index = 75
-	panel.size = Vector2(minf(360.0, root_size.x - 48.0), 48.0)
-	panel.position = Vector2((root_size.x - panel.size.x) * 0.5, 140.0)
-	panel.modulate = Color(1, 1, 1, 0.0)
-	var st := StyleBoxFlat.new()
-	st.bg_color = Color(0.02, 0.03, 0.05, 0.86)
-	st.border_color = color
-	st.set_border_width_all(2)
-	st.set_corner_radius_all(8)
-	panel.add_theme_stylebox_override("panel", st)
-	add_child(panel)
-
-	var lbl := Label.new()
-	lbl.text = text
-	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	lbl.add_theme_font_size_override("font_size", 17)
-	lbl.add_theme_color_override("font_color", color)
-	_font_for(lbl, true)
-	lbl.set_anchors_preset(Control.PRESET_FULL_RECT)
-	panel.add_child(lbl)
-
-	var tw := create_tween()
-	tw.tween_property(panel, "modulate:a", 1.0, 0.08)
-	tw.tween_interval(0.44)
-	tw.tween_property(panel, "modulate:a", 0.0, 0.16)
-	tw.tween_callback(panel.queue_free)
-
 func _signed_money(amount: float) -> String:
 	if amount > 0.0:
 		return "+%s" % GameState.format_money(amount)
 	return GameState.format_money(amount)
-
-func _shake_node(node: Node, amount: float = 6.0, duration: float = 0.25) -> void:
-	if not is_instance_valid(node) or not (node is Control):
-		return
-	var ctrl := node as Control
-	var base := ctrl.position
-	var tw := create_tween()
-	for _i in range(6):
-		var offset := Vector2(_presentation_rng.randf_range(-amount, amount),
-			_presentation_rng.randf_range(-amount * 0.45, amount * 0.45))
-		tw.tween_property(ctrl, "position", base + offset, duration / 6.0)
-	tw.tween_property(ctrl, "position", base, 0.04)
 
 func _pulse_node(node: Node, scale_to: float = 1.08, duration: float = 0.28) -> void:
 	if not is_instance_valid(node) or not (node is Control):

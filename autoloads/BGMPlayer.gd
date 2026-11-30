@@ -4,6 +4,7 @@ extends Node
 
 # ── 트랙 정의 ─────────────────────────────────────────────────
 const TRACKS = {
+	"first_kiss": "res://assets/audio/bgm_first_kiss.ogg",
 	"notebook": "res://assets/audio/bgm_notebook.ogg",
 	"notebook_memory": "res://assets/audio/bgm_notebook_memory.ogg",
 	"menu":        "res://assets/audio/bgm_menu.ogg",
@@ -161,6 +162,8 @@ var _current_ambience_key: String = ""
 var _current_season_key: String = ""
 var _current_human_ambience_key: String = ""
 var _activity_ambience_key: String = ""
+var _awaiting_activity_return: bool = false
+var _activity_return_event: String = ""
 var _ambience_duck_db: float = 0.0
 var _moral_filter: AudioEffectLowPassFilter
 var _human_filter: AudioEffectLowPassFilter
@@ -434,6 +437,8 @@ func _active_calendar_month() -> int:
 	return posmod(floori(float(frozen_turn - 1) / 4.0), 12) + 1
 
 func _reset_story_score() -> void:
+	_awaiting_activity_return = false
+	_activity_return_event = ""
 	if _music_mode == "punctuation":
 		enter_ambient_bed(0.0)
 
@@ -457,6 +462,8 @@ func start():
 	update_idle_ambience()
 
 func start_menu():
+	_awaiting_activity_return = false
+	_activity_return_event = ""
 	volume = AudioManager.bgm_volume
 	_is_ending = false
 	_activity_ambience_key = ""
@@ -470,6 +477,8 @@ func start_menu():
 	set_ambience("rain", false)
 
 func stop():
+	_awaiting_activity_return = false
+	_activity_return_event = ""
 	_story_score_year = 0
 	_gallery_replay_context.clear()
 	if _fade_tween and _fade_tween.is_running():
@@ -577,8 +586,15 @@ func play_punctuation(key: String = "") -> void:
 	_play_or_keep(target)
 
 func begin_story_event(ev: Dictionary, cg_id: String = "") -> void:
-	var contract: Dictionary = scene_audio_contract(str(ev.get("id", "")), cg_id)
+	var event_id := str(ev.get("id", ""))
+	var contract: Dictionary = scene_audio_contract(event_id, cg_id)
 	_notebook_memory_played = false
+	if _awaiting_activity_return:
+		_awaiting_activity_return = false
+		_activity_return_event = event_id
+		enter_ambient_bed(0.0)
+	elif _activity_return_event != event_id:
+		_activity_return_event = ""
 	if bool(contract.get("suppress_music", false)):
 		enter_ambient_bed(0.4)
 		return
@@ -630,9 +646,13 @@ func enter_activity_ambience(key: String) -> void:
 	set_ambience(key)
 	set_season_ambience("")
 
-func leave_activity_ambience(key: String = "") -> void:
+func leave_activity_ambience(key: String = "", quiet_return: bool = false) -> void:
 	if not key.is_empty() and _activity_ambience_key != key:
 		return
+	if quiet_return:
+		_awaiting_activity_return = true
+		_activity_return_event = ""
+		enter_ambient_bed(0.0)
 	_activity_ambience_key = ""
 	update_idle_ambience()
 
@@ -706,7 +726,10 @@ func play_scene_paragraph_music(ev: Dictionary, cg_id: String, paragraph_index: 
 	var authored_music: Variant = contract.get("music", null)
 	if not (authored_music is Dictionary):
 		return
-	if maxi(0, int(authored_music.get("start_paragraph", 0))) != paragraph_index:
+	var first_scored_paragraph: int = maxi(0, int(authored_music.get("start_paragraph", 0)))
+	if not _activity_return_event.is_empty() and _activity_return_event == event_id:
+		first_scored_paragraph = maxi(1, first_scored_paragraph)
+	if first_scored_paragraph != paragraph_index:
 		return
 	var key: String = str(authored_music.get("key", ""))
 	if key.is_empty() or not TRACKS.has(key):

@@ -22,12 +22,12 @@ The sound must belong to the same work as the `Gangnam Ink` visual direction.
 
 | Class | Count | Runtime owner |
 |---|---:|---|
-| BGM | 22 | `autoloads/BGMPlayer.gd` |
+| BGM | 23 | `autoloads/BGMPlayer.gd` |
 | Ambience | 51 | `autoloads/BGMPlayer.gd` (41 inert/place + 10 human-presence layers) |
 | SFX | 80 | `autoloads/AudioManager.gd` |
-| **Total** | **153** | one provenance-tracked recording/sample master each |
+| **Total** | **154** | one provenance-tracked recording/sample master each |
 
-The 153 current masters include 22 scores (piano and bowed cello), 51 field-recorded ambience beds and 80 recorded physical, UI and gameplay effects. `assets/audio/AUDIO_SOURCE_MANIFEST.json` records the exact source and transform for every file, and `tools/audio_source_audit.py` rejects synthesized provenance, code, and known source-to-scene substitutions.
+The 154 current masters include 23 scores (piano and bowed cello), 51 field-recorded ambience beds and 80 recorded physical, UI and gameplay effects. `assets/audio/AUDIO_SOURCE_MANIFEST.json` records the exact source and transform for every file, and `tools/audio_source_audit.py` rejects synthesized provenance, code, and known source-to-scene substitutions.
 
 ## Father's Belongings After the Funeral
 

@@ -178,6 +178,8 @@ func _ready() -> void:
 		_fail("unscored arc inferred generic lo-fi from its story category")
 		return
 
+	if not _check_sting_calendar():
+		return
 	if not await _check_shared_story_score():
 		return
 
@@ -1331,6 +1333,36 @@ func _check_mother_table_audio() -> bool:
 	return true
 
 
+func _check_sting_calendar() -> bool:
+	var old_turn: int = int(GameState.turn)
+	GameState.turn = 4
+	AudioManager.play_direction_sting("cold", "qa_first")
+	AudioManager.play_direction_sting("reveal", "qa_second")
+	var suppressed := AudioManager._last_direction_sting_token == "qa_first:cold"
+	GameState.turn = 5
+	var bedside := "arc_father_passing_hospital_room"
+	AudioManager.begin_story_audio_event(bedside, false)
+	AudioManager.play_scene_paragraph_cues(bedside, "", 1)
+	var gallery_isolated := int(GameState.flags.get("last_story_sting_month", -1)) == 0
+	AudioManager.begin_story_audio_event(bedside)
+	AudioManager.play_scene_paragraph_cues(bedside, "", 1)
+	AudioManager.play_direction_sting("cold", "qa_after_bedside")
+	var next_month := (AudioManager._last_direction_sting_token == bedside + ":loss"
+			and int(GameState.flags.get("last_story_sting_month", -1)) == 1)
+	GameState.turn = old_turn
+	GameState.flags.erase("last_story_sting_month")
+	if not (suppressed and gallery_isolated and next_month):
+		_fail("direction sting replay or calendar budget drifted")
+		return false
+	for actor in ["daeun", "jiyeon"]:
+		var event: Dictionary = DataRegistry.find_event("arc_%s_first_kiss" % actor)
+		var music: Dictionary = BGMPlayer.scene_audio_contract(str(event.get("id", ""))).get("music", {})
+		if music.get("key") != "first_kiss":
+			_fail("first-kiss motif missing for " + actor)
+			return false
+	return true
+
+
 func _check_shared_story_score() -> bool:
 	var sns: Dictionary = DataRegistry.find_event("arc_intro_03_sns")
 	var cafe: Dictionary = DataRegistry.find_event("cafe_00")
@@ -1382,6 +1414,28 @@ func _check_shared_story_score() -> bool:
 	if not BGMPlayer._current_key.is_empty() or BGMPlayer._player_a.playing or BGMPlayer._player_b.playing:
 		_fail("the next chapter inherited music without its own cue")
 		return false
+
+	var return_scene: Dictionary = DataRegistry.find_event("arc_daeun_wedding_night")
+	BGMPlayer.enter_activity_ambience("office")
+	BGMPlayer.leave_activity_ambience("office", true)
+	BGMPlayer.begin_story_event(return_scene)
+	BGMPlayer.update_event_ambience(return_scene, "", "apartment")
+	BGMPlayer.play_scene_paragraph_music(return_scene, "", 0)
+	if BGMPlayer._player_a.playing or BGMPlayer._player_b.playing or BGMPlayer._current_ambience_key.is_empty():
+		_fail("first story paragraph after an activity lost its room tone or started the score early")
+		return false
+	BGMPlayer.play_scene_paragraph_music(return_scene, "", 1)
+	if BGMPlayer._current_key != "intimate" or not BGMPlayer._player_a.playing:
+		_fail("the return from an activity lost the delayed authored cue")
+		return false
+	BGMPlayer.enter_ambient_bed(0.0)
+	BGMPlayer.begin_story_event(uncued)
+	BGMPlayer.begin_story_event(return_scene)
+	BGMPlayer.play_scene_paragraph_music(return_scene, "", 0)
+	if BGMPlayer._current_key != "intimate":
+		_fail("a later independent visit inherited the activity-return delay")
+		return false
+	BGMPlayer.enter_ambient_bed(0.0)
 	return true
 
 

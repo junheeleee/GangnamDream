@@ -3053,7 +3053,7 @@
         "casino_floor"
       ],
       "relative_path": "audio/bgm_casino_floor.ogg",
-      "bytes": 702393
+      "bytes": 551924
     },
     {
       "ids": [
@@ -3089,6 +3089,13 @@
       ],
       "relative_path": "audio/bgm_family.ogg",
       "bytes": 1207667
+    },
+    {
+      "ids": [
+        "first_kiss"
+      ],
+      "relative_path": "audio/bgm_first_kiss.ogg",
+      "bytes": 1644470
     },
     {
       "ids": [

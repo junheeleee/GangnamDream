@@ -701,6 +701,14 @@
     "cg_ending_writer": {"ambience": "room"}
   },
   "events": {
+    "habit_casino_trip": {
+      "ambience": "street",
+      "paragraph_cues": {"0": [{"sfx": "bus_arrival", "volume_db": -8.0}], "1": [{"sfx": "door_latch", "volume_db": -7.0}]}
+    },
+    "habit_casino_regular": {
+      "ambience": "street",
+      "paragraph_cues": {"0": [{"sfx": "bus_arrival", "volume_db": -9.0}], "2": [{"sfx": "door_latch", "volume_db": -7.0}]}
+    },
     "age_39_final": {"ambience": "current_housing"},
     "casino_chip_exchange": {"ambience": "casino", "suppress_human_ambience": true, "suppress_season_ambience": true},
     "casino_comp_offer": {"ambience": "current_housing"},
@@ -1640,14 +1648,14 @@
     "arc_jiyeon_wedding_night_window": {"ambience": "apartment", "music": {"key": "intimate", "start_paragraph": 0}},
     "arc_jiyeon_wedding_night_glass": {"ambience": "apartment", "music": {"key": "intimate", "start_paragraph": 0}},
     "arc_jiyeon_wedding_night_choice": {"ambience": "apartment", "music": {"key": "intimate", "start_paragraph": 0}},
-    "arc_daeun_first_kiss": {"ambience": "street", "music": {"key": "intimate", "start_paragraph": 0}},
-    "arc_daeun_first_kiss_wait": {"ambience": "street", "music": {"key": "intimate", "start_paragraph": 0}},
-    "arc_daeun_first_kiss_ask": {"ambience": "street", "music": {"key": "intimate", "start_paragraph": 0}},
-    "arc_daeun_first_kiss_choice": {"ambience": "street", "music": {"key": "intimate", "start_paragraph": 0}},
-    "arc_jiyeon_first_kiss": {"ambience": "car", "music": {"key": "intimate", "start_paragraph": 0}},
-    "arc_jiyeon_first_kiss_silence": {"ambience": "car", "music": {"key": "intimate", "start_paragraph": 0}},
-    "arc_jiyeon_first_kiss_speak": {"ambience": "car", "music": {"key": "intimate", "start_paragraph": 0}},
-    "arc_jiyeon_first_kiss_choice": {"ambience": "car", "music": {"key": "intimate", "start_paragraph": 0}},
+    "arc_daeun_first_kiss": {"ambience": "street", "music": {"key": "first_kiss", "start_paragraph": 0}},
+    "arc_daeun_first_kiss_wait": {"ambience": "street", "music": {"key": "first_kiss", "start_paragraph": 0}},
+    "arc_daeun_first_kiss_ask": {"ambience": "street", "music": {"key": "first_kiss", "start_paragraph": 0}},
+    "arc_daeun_first_kiss_choice": {"ambience": "street", "music": {"key": "first_kiss", "start_paragraph": 0}},
+    "arc_jiyeon_first_kiss": {"ambience": "car", "music": {"key": "first_kiss", "start_paragraph": 0}},
+    "arc_jiyeon_first_kiss_silence": {"ambience": "car", "music": {"key": "first_kiss", "start_paragraph": 0}},
+    "arc_jiyeon_first_kiss_speak": {"ambience": "car", "music": {"key": "first_kiss", "start_paragraph": 0}},
+    "arc_jiyeon_first_kiss_choice": {"ambience": "car", "music": {"key": "first_kiss", "start_paragraph": 0}},
     "arc_daeun_hometown_2": {"ambience": "family_home", "suppress_season_ambience": true, "music": {"key": "intimate", "start_paragraph": 3}},
     "arc_daeun_hometown_2_father_passed": {"ambience": "family_home", "suppress_season_ambience": true, "music": {"key": "intimate", "start_paragraph": 3}},
     "arc_daeun_hometown_table_hands": {"ambience": "family_home", "suppress_season_ambience": true, "music": {"key": "intimate", "start_paragraph": 0}},

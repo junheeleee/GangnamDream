@@ -73,19 +73,12 @@ func open() -> void:
 	modulate.a = 0.0
 	var tw := create_tween()
 	tw.tween_property(self, "modulate:a", 1.0, 0.25).set_trans(Tween.TRANS_SINE)
-	AudioManager.play("open_modal")
+	AudioManager.play_ui_open()
 	_entry_balance = GameState.money
 	_session_rounds = 0
 	_session_games = []
 	_active_game_id = ""
 	_active_game = null
-	# 환영 메시지는 보여 주되, 첫 방문은 실제 한 판 이후에만 기록한다.
-	if not GameState.flags.get("jeongseon_first_visit", false):
-		if _msg_lbl:
-			_msg_lbl.text = _tr(
-				"처음 왔군요.\n화려한 조명과 기계음이 섞인 공간 — 이곳이 정선 카지노입니다.",
-				"First time here.\nLights, machine noise, and felt tables — this is Jeongseon Casino."
-			)
 	_refresh_balance()
 	_refresh_pad_cursor()
 
@@ -178,7 +171,7 @@ func _close() -> void:
 			GameState.flags["jeongseon_session_win"] = true
 		GameState.modify_hidden_stat("addiction_tendency", 3)
 	BGMPlayer.leave_casino_music()
-	BGMPlayer.leave_activity_ambience("casino")
+	BGMPlayer.leave_activity_ambience("casino", true)
 	visible = false
 	emit_signal("closed")
 

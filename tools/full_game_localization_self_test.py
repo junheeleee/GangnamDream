@@ -154,6 +154,24 @@ class ExchangeTests(unittest.TestCase):
             new_anchors, set(), sources=changed_heading, allow_partial_static=True), leaves)
         self.assertEqual(tool.ending_coda_ui_leaves(
             anchors, set(), sources=changed_heading, allow_partial_static=True), [])
+        # An optional subtitle belongs to UI chrome. It must neither hide
+        # the eight coda rows nor accept a computed translation key.
+        heading_block = re.compile(r'^\t_ending_add_page_heading\(.*?(?=\n\t\S)', re.M | re.S)
+        start = sources[main][:page_start]
+        page_source = sources[main][page_start:]
+        for subtitle, accepted in (('', True), (', _tr("덧말", "Subtitle")', True),
+                                   (', _tr(variable, "Subtitle")', False)):
+            call = '\t_ending_add_page_heading(page, _tr("제목", "Title"), _tr("이름", "Name")' + subtitle + ')'
+            changed, count = heading_block.subn(lambda _: call, page_source, count=1)
+            self.assertEqual(count, 1)
+            with self.subTest(subtitle=subtitle):
+                alternate = {**sources, main: start + changed}
+                if accepted:
+                    self.assertEqual(tool.ending_coda_ui_leaves(
+                        {"제목", "이름"}, set(), sources=alternate, allow_partial_static=True), leaves)
+                else:
+                    with self.assertRaises(tool.ContractError):
+                        tool.ending_coda_ui_leaves(set(), set(), sources=alternate)
         card_start = sources[main].index("func _ending_epilogue_card(")
         card_end = sources[main].index("\nfunc ", card_start)
         styled_source = sources[main][:card_start] + re.sub(

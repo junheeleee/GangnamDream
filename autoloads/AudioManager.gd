@@ -15,6 +15,7 @@ var _last_event_cue_ms: int = 0
 var _last_direction_sting_token: String = ""
 var _last_direction_sting_ms: int = 0
 var _story_audio_generation: int = 0
+var _story_audio_live := true
 var _story_audio_seen: Dictionary = {}
 var _pending_audio_timers: Dictionary = {}
 var _pending_audio_timer_serial: int = 0
@@ -386,11 +387,18 @@ func stop_sound(sound_id: String) -> void:
 func sfx_mix_trim_db(sound_id: String) -> float:
 	return float(_SFX_MIX_TRIM_DB.get(sound_id, 0.0))
 
-func play_direction_sting(kind: String, event_id: String = "") -> void:
-	var token: String = "%s:%s" % [event_id, kind]
-	var now: int = Time.get_ticks_msec()
-	if token == _last_direction_sting_token and now - _last_direction_sting_ms < 3500:
+func play_direction_sting(kind: String, event_id: String = "", live_story: bool = true) -> void:
+	if kind not in ["reveal", "loss", "cold"]:
 		return
+	var month := floori(float(maxi(1, GameState.turn) - 1) / 4.0)
+	if live_story and int(GameState.flags.get("last_story_sting_month", -1)) == month:
+		return
+	var token := "%s:%s" % [event_id, kind]
+	var now := Time.get_ticks_msec()
+	if not live_story and token == _last_direction_sting_token and now - _last_direction_sting_ms < 3500:
+		return
+	if live_story:
+		GameState.flags["last_story_sting_month"] = month
 	_last_direction_sting_token = token
 	_last_direction_sting_ms = now
 	match kind:
@@ -427,7 +435,8 @@ func play_event_cue(ev: Dictionary) -> void:
 		_:
 			play(cue_key)
 
-func begin_story_audio_event(_event_id: String) -> void:
+func begin_story_audio_event(_event_id: String, live_story: bool = true) -> void:
+	_story_audio_live = live_story
 	_story_audio_generation += 1
 	_story_audio_seen.clear()
 
@@ -477,15 +486,17 @@ func _play_story_cue_list(
 		_story_audio_seen[cue_token] = true
 		var delay: float = maxf(0.0, float(raw_cue.get("delay", 0.0)))
 		var volume_mod: float = float(raw_cue.get("volume_db", 0.0))
-		_play_story_cue(sound_id, delay, volume_mod, _story_audio_generation)
+		_play_story_cue(sound_id, delay, volume_mod, _story_audio_generation, event_id)
 
-func _play_story_cue(sound_id: String, delay: float, volume_mod: float, generation: int) -> void:
-	if delay <= 0.0:
+func _play_story_cue(sound_id: String, delay: float, volume_mod: float, generation: int, event_id: String) -> void:
+	if delay > 0.0:
+		_schedule_audio_timer(delay, func():
+			if generation == _story_audio_generation:
+				_play_story_cue(sound_id, 0.0, volume_mod, generation, event_id))
+	elif sound_id.begins_with("sting_"):
+		play_direction_sting(sound_id.trim_prefix("sting_"), event_id, _story_audio_live)
+	else:
 		play(sound_id, volume_mod)
-		return
-	_schedule_audio_timer(delay, func():
-		if generation == _story_audio_generation:
-			play(sound_id, volume_mod))
 
 func _event_cue_key(ev: Dictionary) -> String:
 	var event_id := str(ev.get("id", "")).to_lower()

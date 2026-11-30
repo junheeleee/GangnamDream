@@ -376,7 +376,7 @@ func _on_exit() -> void:
 	if _completed_races > 0:
 		MetaProgression.record_minigame_play("racetrack")
 	set_process(false)
-	BGMPlayer.leave_activity_ambience("racetrack")
+	BGMPlayer.leave_activity_ambience("racetrack", true)
 	visible = false
 	closed.emit()
 
@@ -1134,7 +1134,7 @@ func _render_result() -> void:
 
 	var ticket_panel := PanelContainer.new()
 	ticket_panel.custom_minimum_size = Vector2(330, 0)
-	ticket_panel.add_theme_stylebox_override("panel", _result_style("#12100b", "#d8ad4d", 0.92, 1, 6))
+	ticket_panel.add_theme_stylebox_override("panel", _result_style("#e3d8bd", "#9a8d70", 1.0, 1, 2))
 	body.add_child(ticket_panel)
 
 	var ticket_margin := MarginContainer.new()
@@ -1150,27 +1150,27 @@ func _render_result() -> void:
 
 	var ticket_title := Label.new()
 	_f(ticket_title, true); ticket_title.add_theme_font_size_override("font_size", 16)
-	ticket_title.text = _tr("내 베팅 정산표", "Bet Settlement")
-	ticket_title.add_theme_color_override("font_color", Color("#f7e6b2"))
+	ticket_title.text = _tr("마권", "Race ticket")
+	ticket_title.add_theme_color_override("font_color", Color("#393125"))
 	ticket.add_child(ticket_title)
 
 	var pick_lbl := Label.new()
 	_f(pick_lbl); pick_lbl.add_theme_font_size_override("font_size", 13)
 	pick_lbl.text = _pick_summary_text()
 	pick_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	pick_lbl.add_theme_color_override("font_color", Color("#cfd8e6"))
+	pick_lbl.add_theme_color_override("font_color", Color("#433e36"))
 	ticket.add_child(pick_lbl)
 
 	var stake_lbl := Label.new()
 	_f(stake_lbl); stake_lbl.add_theme_font_size_override("font_size", 13)
 	stake_lbl.text = _tr("베팅금  %s   ·   배당금  %s", "Stake  %s   ·   Payout  %s") % [GameState.format_money(_bet_stake), GameState.format_money(_payout_amt)]
-	stake_lbl.add_theme_color_override("font_color", Color("#9aa4b8"))
+	stake_lbl.add_theme_color_override("font_color", Color("#50493d"))
 	ticket.add_child(stake_lbl)
 
 	var net_lbl := Label.new()
 	_f(net_lbl, true); net_lbl.add_theme_font_size_override("font_size", 26)
 	net_lbl.text = _tr("손익  %s", "P/L  %s") % _signed_money(net)
-	net_lbl.add_theme_color_override("font_color", result_col)
+	net_lbl.add_theme_color_override("font_color", Color("#214e40") if net >= 0 else Color("#813b32"))
 	ticket.add_child(net_lbl)
 	_pulse_node(net_lbl, 1.10, 0.34)
 

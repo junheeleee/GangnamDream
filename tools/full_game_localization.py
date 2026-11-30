@@ -415,7 +415,7 @@ def ending_coda_ui_leaves(
         raise ContractError("ending coda people-page heading missing/ambiguous")
     try:
         heading = ast.parse(" ".join(heading_rows[0]), mode="eval").body
-        if not isinstance(heading, ast.Call) or heading.keywords or len(heading.args) != 4 \
+        if not isinstance(heading, ast.Call) or heading.keywords or len(heading.args) not in (3, 4) \
                 or not isinstance(heading.args[0], ast.Name) or heading.args[0].id != "page":
             raise ValueError("unsupported heading arguments")
         heading_keys = []

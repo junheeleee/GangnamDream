@@ -17271,6 +17271,16 @@ func _open_notebook() -> void:
 	father_box.add_child(_wrap_label(_notebook_father_state_line(), 13, "#a0a8b8"))
 	state_row.add_child(father_card)
 
+	var last_montage: Variant = GameState.flags.get("last_routine_montage")
+	if last_montage is Dictionary and last_montage.has_all([
+			"weeks", "assets", "health", "mental", "money_weeks", "human_weeks", "reason", "cap"]):
+		var details := _button(_tr("자세히", "Details"), "#20242b")
+		details.pressed.connect(func():
+			_open_montage_record(int(last_montage.weeks), int(last_montage.assets),
+				int(last_montage.health), int(last_montage.mental), int(last_montage.money_weeks),
+				int(last_montage.human_weeks), str(last_montage.reason), int(last_montage.cap)))
+		modal_body.add_child(details)
+
 	var close_btn := _button(_tr("덮는다", "Close It"), "#20242b")
 	close_btn.custom_minimum_size = Vector2(0, 42)
 	close_btn.pressed.connect(_close_modal)
@@ -17577,6 +17587,8 @@ func _montage_advance() -> void:
 		# (c/d) 주 전진 — 랜덤 사건 draw 없음, 경제만
 		if GameState.week_of_month == 4:
 			# 월말: 기존 월말 파이프라인이 결산 모달까지 띄우고 종료된다
+			_record_routine_montage(weeks + 1, assets_before, health_before, mental_before,
+				money_wk, human_wk, "month", week_cap)
 			_run_month_end_transition()
 			return
 		GameState.advance_calendar()
@@ -17602,9 +17614,21 @@ func _montage_advance() -> void:
 		if _next_arc_id() != "":
 			reason = "arc"
 			break
+	_record_routine_montage(weeks, assets_before, health_before, mental_before, money_wk, human_wk, reason, week_cap)
 	SaveManager.autosave()
 	_refresh_all()
-	_show_montage_card(weeks, assets_before, health_before, mental_before, money_wk, human_wk, reason, week_cap)
+	if not GameState.is_game_over:
+		_begin_month_story_and_render()
+
+func _record_routine_montage(weeks: int, assets_before: float, health_before: int, mental_before: int,
+		money_wk: int, human_wk: int, reason: String, week_cap: int) -> void:
+	if weeks == 0:
+		return
+	GameState.flags["last_routine_montage"] = {
+		"weeks": weeks, "assets": int(round(GameState.get_total_asset_value() - assets_before)),
+		"health": GameState.health - health_before, "mental": GameState.mental - mental_before,
+		"money_weeks": money_wk, "human_weeks": human_wk, "reason": reason, "cap": week_cap,
+	}
 
 func _montage_axis_line(money_wk: int, human_wk: int) -> String:
 	if money_wk == 0 and human_wk == 0:
@@ -17722,6 +17746,11 @@ func _montage_record_card(weeks: int, asset_d: int, health_d: int, mental_d: int
 
 func _show_montage_card(weeks: int, assets_before: float, health_before: int, mental_before: int,
 		money_wk: int, human_wk: int, reason: String, week_cap: int = 4) -> void:
+	_open_montage_record(weeks, int(round(GameState.get_total_asset_value() - assets_before)),
+		GameState.health - health_before, GameState.mental - mental_before, money_wk, human_wk, reason, week_cap)
+
+func _open_montage_record(weeks: int, asset_d: int, health_d: int, mental_d: int,
+		money_wk: int, human_wk: int, reason: String, week_cap: int) -> void:
 	_open_modal(_tr("시간이 흘렀다", "Time Passed"), true, "routine_result")
 	if modal_scroll:
 		modal_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_SHOW_NEVER
@@ -17732,16 +17761,11 @@ func _show_montage_card(weeks: int, assets_before: float, health_before: int, me
 		modal_panel.offset_right = 380
 		modal_panel.offset_top = -220
 		modal_panel.offset_bottom = 220
-	var asset_d: int = int(round(GameState.get_total_asset_value() - assets_before))
-	var health_d: int = GameState.health - health_before
-	var mental_d: int = GameState.mental - mental_before
 	modal_body.add_child(_montage_record_card(
 		weeks, asset_d, health_d, mental_d, money_wk, human_wk, reason, week_cap))
 	var ok := _button(_tr("확인", "Confirm"), "#1f6feb")
 	ok.custom_minimum_size = Vector2(0, 42)
-	ok.pressed.connect(func():
-		_close_modal()
-		_begin_month_story_and_render())
+	ok.pressed.connect(_open_notebook)
 	modal_body.add_child(ok)
 
 # ════════════════════════════════════════════════════════════════
@@ -21802,11 +21826,17 @@ func _ending_add_navigation(
 	next_btn.set_meta("ending_nav", true)
 	next_btn.pressed.connect(next_action)
 	row.add_child(next_btn)
-	next_btn.call_deferred("grab_focus")
+	if _ending_page_index == 2:
+		var menu_btn := _button(_tr("메인 메뉴", "Main Menu"), "#17222b")
+		menu_btn.custom_minimum_size = Vector2(150, 46)
+		menu_btn.pressed.connect(func(): _after_ending_exit(_go_to_menu))
+		row.add_child(menu_btn)
+		menu_btn.call_deferred("grab_focus")
+	else:
+		next_btn.call_deferred("grab_focus")
 
 func _ending_build_finale_page() -> void:
 	var page := _ending_page_root("ending_finale")
-	page.add_child(_label(_tr("마지막 장면", "FINAL SCENE"), 10, "#707987"))
 	_ending_add_finale_stage(page)
 	var beat_count := maxi(1, _ending_finale_beats.size())
 	var is_last_beat := _ending_finale_beat_index >= beat_count - 1
@@ -21875,17 +21905,12 @@ func _ending_change_major(delta: int) -> void:
 		_ending_show_page(_ending_page_index + 1)
 
 func _ending_add_finale_stage(parent: VBoxContainer) -> void:
-	var palette := _moral_ui_palette()
-	var accent := _moral_gray_accent(Color("#d6dde8"), palette, 0.05)
 	var frame := PanelContainer.new()
 	frame.custom_minimum_size = Vector2(0, 600)
 	frame.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	frame.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	var frame_style := StyleBoxFlat.new()
 	frame_style.bg_color = Color("#050608")
-	frame_style.border_color = Color(accent.r, accent.g, accent.b, 0.56)
-	frame_style.set_border_width_all(1)
-	frame_style.set_corner_radius_all(6)
 	frame.add_theme_stylebox_override("panel", frame_style)
 	parent.add_child(frame)
 
@@ -21910,9 +21935,9 @@ func _ending_add_finale_stage(parent: VBoxContainer) -> void:
 	canvas.add_child(shade)
 
 	var caption := MarginContainer.new()
-	caption.anchor_left = 0.06
-	caption.anchor_top = 0.56
-	caption.anchor_right = 0.61
+	caption.anchor_left = 0.035
+	caption.anchor_top = 0.69
+	caption.anchor_right = 0.965
 	caption.anchor_bottom = 1.0
 	caption.add_theme_constant_override("margin_left", 22)
 	caption.add_theme_constant_override("margin_right", 22)
@@ -21928,13 +21953,10 @@ func _ending_add_finale_stage(parent: VBoxContainer) -> void:
 	if _font_bold:
 		title_label.add_theme_font_override("font", _font_bold)
 	text_box.add_child(title_label)
-	text_box.add_child(_wrap_label(
-			_quote_ui(_ending_run_summary(_ending_id)), 14,
-			_moral_hex(_moral_text_accent(Color("#c8d0d8"), 0.04))))
 	var beat_text := _ending_finale_beats[_ending_finale_beat_index] \
 			if not _ending_finale_beats.is_empty() else ""
 	text_box.add_child(_wrap_label(
-			beat_text, 13,
+			beat_text, 17,
 			_moral_hex(_moral_text_accent(Color("#a5aeb9"), 0.01))))
 
 func _ending_caption_scrim_material() -> ShaderMaterial:
@@ -22059,9 +22081,7 @@ func _ending_build_people_page() -> void:
 	var page := _ending_page_root("ending_people")
 	_ending_add_page_heading(
 		page, _tr("후일담", "AFTERMATH"),
-		_tr("그 사람들은", "As for Them"),
-		_tr("같은 결말도 곁에 누가 남았는지에 따라 다른 표정을 갖는다.",
-			"The same ending wears a different face depending on who remained."))
+		_tr("그 사람들은", "As for Them"))
 	var signature_coda: Dictionary = EndingSystem.chapter5_general_sacrifice_coda(
 		_ending_id, GameState.chapter5_finale_state)
 	if signature_coda.is_empty():
@@ -22084,15 +22104,13 @@ func _ending_build_people_page() -> void:
 			"ending_finale_outbound_coda", str(outbound_coda.get("kind", "")))
 		page.add_child(outbound_card)
 	_ending_cast_epilogue(page, _ending_id, true)
-	_ending_add_navigation(page, _tr("시간의 기록", "The Time Ledger"), _ending_show_page.bind(3), true)
+	_ending_add_navigation(page, _tr("자세히", "Details"), _ending_show_page.bind(3), true)
 
 func _ending_build_ledger_page() -> void:
 	var page := _ending_page_root("ending_ledger")
 	_ending_add_page_heading(
 		page, _tr("기록 I", "RECORD I"),
-		_tr("시간의 기록", "The Time Ledger"),
-		_tr("평가 대신, 이 5년이 어디에 남았는지만 적는다.",
-			"No verdict. Only where these five years left their marks."))
+		_tr("시간의 기록", "The Time Ledger"))
 	_ending_time_ledger(page, _ending_id, _ending_data)
 	_ending_add_navigation(page, _tr("마지막 장", "The Last Page"), _ending_show_page.bind(4), true)
 
@@ -22102,6 +22120,9 @@ func _ending_build_record_page() -> void:
 		page, _tr("기록 II · 마지막 장", "RECORD II · LAST PAGE"),
 		_fmt(str(_ending_data.get("title", _ending_id))),
 		_ending_record_observation())
+	page.add_child(_wrap_label(
+			_quote_ui(_ending_run_summary(_ending_id)), 14,
+			_moral_hex(_moral_text_accent(Color("#c8d0d8"), 0.04))))
 	_ending_stat_grid(page)
 	_ending_milestones(page)
 	_ending_playstyle(page)

@@ -1334,101 +1334,89 @@
       "output_sha256": "49ae0a363dbd3475e67c2e7098fb3f3e13f3b13b657a4826f171e266411da1a1"
     },
     "bgm_casino_floor.ogg": {
-      "provenance": "real_instrument_sample",
+      "provenance": "sample_derived_mix",
       "sources": [
         {
-          "pack": "salamander_piano",
-          "original_file": "A2v6.wav",
-          "sha256": "e27fefa61af3f973782cf88a32e85161e71a54d0bdfa37f2bdecab535d28c3aa",
+          "pack": "vsco_cello",
+          "original_file": "Strings/Cello Section/susvib/susvib_A2_v1_1.wav",
+          "sha256": "c97a003184fdcb153d6b6c0bae8d82a90592a1b04b06bd7caaeda8b9776d5284",
+          "source_type": "real_instrument_sample"
+        },
+        {
+          "pack": "vsco_cello",
+          "original_file": "Strings/Cello Section/susvib/susvib_C3_v1_1.wav",
+          "sha256": "a614ee7ca821b44660236e47b89620cf914ec6ad27a99bc0d9764f47dbe512e1",
+          "source_type": "real_instrument_sample"
+        },
+        {
+          "pack": "vsco_cello",
+          "original_file": "Strings/Cello Section/susvib/susvib_D2_v1_1.wav",
+          "sha256": "e8640dec9febc6e39fcf06b19d2c95a85d5ff8c38f13c9879e69f551eaf38ab8",
+          "source_type": "real_instrument_sample"
+        },
+        {
+          "pack": "vsco_cello",
+          "original_file": "Strings/Cello Section/susvib/susvib_E3_v1_1.wav",
+          "sha256": "d2f961e30bf64021cf4acbd88e0e7a1fd1840943ae78c62a711bcce3d109216e",
+          "source_type": "real_instrument_sample"
+        },
+        {
+          "pack": "vsco_cello",
+          "original_file": "Strings/Cello Section/susvib/susvib_F2_v1_1.wav",
+          "sha256": "162054eab4ba118924f8f8986cf1b17ccfd65211d1945743ffbae30b4953f901",
           "source_type": "real_instrument_sample"
         },
         {
           "pack": "salamander_piano",
-          "original_file": "A3v7.wav",
-          "sha256": "6accf61b4f9b4a36e370bd255581f633d611b8febab94594b623c0445e0821ba",
+          "original_file": "Samples/A2v3.flac",
+          "sha256": "9b65b973981c5e65923d335485686672e0547f9ca9e9c635c5749d6b0a581c2a",
           "source_type": "real_instrument_sample"
         },
         {
           "pack": "salamander_piano",
-          "original_file": "A4v6.wav",
-          "sha256": "471f3c3e09ad15047f71cf56955256d5ce2a09810b3eac578a509e37c52fb8ff",
+          "original_file": "Samples/A3v6.flac",
+          "sha256": "dd193a700831d5f70bedbbee5b5dc444e7cc8bc591da7afd39435988b7d86041",
           "source_type": "real_instrument_sample"
         },
         {
           "pack": "salamander_piano",
-          "original_file": "C3v6.wav",
-          "sha256": "1b234c209c8fc7909aca08f110ef4a534f032a63953b66d3f0f047a615b0f3ae",
+          "original_file": "Samples/C3v3.flac",
+          "sha256": "4a0fd7ec75a9d9b6bf3cc03a0ec18dcfc2901a96ffd94fa573ecae41b419e124",
           "source_type": "real_instrument_sample"
         },
         {
           "pack": "salamander_piano",
-          "original_file": "C4v7.wav",
-          "sha256": "2aaedcf9ea997f2ac2e9f4c9b3186d82726e74ad60ae83b673b3f4942e2ec27c",
+          "original_file": "Samples/C4v6.flac",
+          "sha256": "34483e5fc6aff00789419747af639bca5ac0e2d0740dd320ca009e0fb7795c31",
           "source_type": "real_instrument_sample"
         },
         {
           "pack": "salamander_piano",
-          "original_file": "C5v6.wav",
-          "sha256": "099cc2ca1d1955de4901a430ff1ff92c0ff82056d75816447936dc4f80d60865",
+          "original_file": "Samples/D#3v3.flac",
+          "sha256": "25ff52c8f24059d5d96ecc271cdf76d865b3b57d7fc9ffec0113b7d1d82201ec",
           "source_type": "real_instrument_sample"
         },
         {
           "pack": "salamander_piano",
-          "original_file": "D#2v6.wav",
-          "sha256": "e46851f7285c87349fc5a5b5330c6b1af5d98a488c6f85b09a92730a89972d90",
+          "original_file": "Samples/D#4v6.flac",
+          "sha256": "ce4e5efbc6a9c4901d671f1ac8157428b17759167fd90120a479d1483d2f9891",
           "source_type": "real_instrument_sample"
         },
         {
           "pack": "salamander_piano",
-          "original_file": "D#3v6.wav",
-          "sha256": "ec442c536c4429305fd41d74c3ca5e2b7513328685278d4e6af3c146c8ec7f34",
+          "original_file": "Samples/F#3v3.flac",
+          "sha256": "af3a5e903335da49303d4accad92b6d22be77516248b406d478b8d712e4a2d03",
           "source_type": "real_instrument_sample"
         },
         {
           "pack": "salamander_piano",
-          "original_file": "D#3v7.wav",
-          "sha256": "f1b52e18fbd7f3e361e7cf16361eb0dd11ca405291811819897bb4d037de7d2c",
-          "source_type": "real_instrument_sample"
-        },
-        {
-          "pack": "salamander_piano",
-          "original_file": "D#4v7.wav",
-          "sha256": "4c99d2d1ceb9f52fdebf664c3ac65280dc9c6f2047a66496bccdca29e64f888f",
-          "source_type": "real_instrument_sample"
-        },
-        {
-          "pack": "salamander_piano",
-          "original_file": "F#2v6.wav",
-          "sha256": "aaec041587b099af59c4bf058ff4cfaf8d9c79b1e7a57dbac855d5013ed1498e",
-          "source_type": "real_instrument_sample"
-        },
-        {
-          "pack": "salamander_piano",
-          "original_file": "F#3v6.wav",
-          "sha256": "9462b72c760fea7bf539eae3c91683e68326c4c3f1d276c9f2f1c9735508ec95",
-          "source_type": "real_instrument_sample"
-        },
-        {
-          "pack": "salamander_piano",
-          "original_file": "F#3v7.wav",
-          "sha256": "09d9d92501cc0fedcee5c0feffe820dc0ddc751649a23e01de758b57ae5c8716",
-          "source_type": "real_instrument_sample"
-        },
-        {
-          "pack": "salamander_piano",
-          "original_file": "F#4v6.wav",
-          "sha256": "9bc512fe8a9351fd9ae5555e82279eac5ebbad052e5d1651c93d0dbe7cb7765d",
-          "source_type": "real_instrument_sample"
-        },
-        {
-          "pack": "salamander_piano",
-          "original_file": "F#4v7.wav",
-          "sha256": "24e4b46c82ff5fa0462412cbd061e0f7abf0c51a7a9d8330b3c550fef47109fd",
+          "original_file": "Samples/F#4v6.flac",
+          "sha256": "c46b4f43f2dc73671c8636c3aafd6ec9c3a23411afd03d968511bd0e3b58e62c",
           "source_type": "real_instrument_sample"
         }
       ],
-      "transform": "original score rendered only from recorded Yamaha C5 samples; 92 BPM; 16 bars; seamless loop; humanized timing and dynamics; Ogg Vorbis q5; filename-derived deterministic stream serial and page CRC",
-      "output_sha256": "6fc29e15b8d79f107ed59e4aa241e0335c0288a307cd4560fe8649fd75ad399e"
+      "transform": "Original 16-bar floor entrance in 4/4 at 92 bpm. Bowed bass and 3+3+2 piano accents share chord changes and loop points with the table.",
+      "output_sha256": "401b62f10df47fc8a1b278492163788ca8b48cf63b8a9f0c1b230e2f3eabed52"
     },
     "bgm_casino_table.ogg": {
       "provenance": "real_instrument_sample",
@@ -1866,6 +1854,73 @@
       ],
       "transform": "original score rendered only from recorded Yamaha C5 samples; 58 BPM; 16 bars; one-shot; humanized timing and dynamics; Ogg Vorbis q5; filename-derived deterministic stream serial and page CRC",
       "output_sha256": "a464c8d84b752360547064a7e37de738c67c9e4ac273e79e75660c340f3aa241"
+    },
+    "bgm_first_kiss.ogg": {
+      "provenance": "sample_derived_mix",
+      "sources": [
+        {
+          "pack": "vsco_cello",
+          "original_file": "Strings/Cello Section/susvib/susvib_A2_v1_1.wav",
+          "sha256": "c97a003184fdcb153d6b6c0bae8d82a90592a1b04b06bd7caaeda8b9776d5284",
+          "source_type": "real_instrument_sample"
+        },
+        {
+          "pack": "vsco_cello",
+          "original_file": "Strings/Cello Section/susvib/susvib_C3_v1_1.wav",
+          "sha256": "a614ee7ca821b44660236e47b89620cf914ec6ad27a99bc0d9764f47dbe512e1",
+          "source_type": "real_instrument_sample"
+        },
+        {
+          "pack": "vsco_cello",
+          "original_file": "Strings/Cello Section/susvib/susvib_D2_v1_1.wav",
+          "sha256": "e8640dec9febc6e39fcf06b19d2c95a85d5ff8c38f13c9879e69f551eaf38ab8",
+          "source_type": "real_instrument_sample"
+        },
+        {
+          "pack": "vsco_cello",
+          "original_file": "Strings/Cello Section/susvib/susvib_E3_v1_1.wav",
+          "sha256": "d2f961e30bf64021cf4acbd88e0e7a1fd1840943ae78c62a711bcce3d109216e",
+          "source_type": "real_instrument_sample"
+        },
+        {
+          "pack": "vsco_cello",
+          "original_file": "Strings/Cello Section/susvib/susvib_F2_v1_1.wav",
+          "sha256": "162054eab4ba118924f8f8986cf1b17ccfd65211d1945743ffbae30b4953f901",
+          "source_type": "real_instrument_sample"
+        },
+        {
+          "pack": "salamander_piano",
+          "original_file": "Samples/A3v3.flac",
+          "sha256": "8c5608fb5b9963f07e9d65fe59bbe2a84a9160f922bb96a71ed235485e93a0ce",
+          "source_type": "real_instrument_sample"
+        },
+        {
+          "pack": "salamander_piano",
+          "original_file": "Samples/C4v3.flac",
+          "sha256": "c3cb4ce2d16885ab6dfd8250e0d447b56d51a187546f96e2ee2f95a4c93669fb",
+          "source_type": "real_instrument_sample"
+        },
+        {
+          "pack": "salamander_piano",
+          "original_file": "Samples/D#4v3.flac",
+          "sha256": "f85d124728e8bd345848fe14d67957bbabaf16fe04609f9dbc2e76b39f49c647",
+          "source_type": "real_instrument_sample"
+        },
+        {
+          "pack": "salamander_piano",
+          "original_file": "Samples/F#3v3.flac",
+          "sha256": "af3a5e903335da49303d4accad92b6d22be77516248b406d478b8d712e4a2d03",
+          "source_type": "real_instrument_sample"
+        },
+        {
+          "pack": "salamander_piano",
+          "original_file": "Samples/F#4v3.flac",
+          "sha256": "e6a4c96e16191062502c11f4041c2fb0e46693da614371aee09b632ac8f7de3c",
+          "source_type": "real_instrument_sample"
+        }
+      ],
+      "transform": "Original 32-bar duet in 6/8. A six-beat phrase passed between bowed cello and felt-soft Yamaha attacks, with the answer withdrawn in the last refrain.",
+      "output_sha256": "828f04507cfc72fb3db0de013481ea91aeb266df262f131bf32ddd6f6a5fc0c5"
     },
     "bgm_gosiwon.ogg": {
       "provenance": "real_instrument_sample",
