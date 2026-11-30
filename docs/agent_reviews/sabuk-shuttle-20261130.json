@@ -1,0 +1,42 @@
+{
+  "unit_id": "ORDER-837-B2-sabuk-shuttle",
+  "decided_at": "2026-11-30",
+  "reviewer": "Codex /root/metric_review",
+  "subject": {
+    "kind": "source",
+    "commit": "89f952451dc0135af5030be135ee38d06a2c66a9",
+    "tree": "41af1e15c5d83d50e8766b3a1d9742c62fb04db0",
+    "manifest_sha256": null
+  },
+  "scope": [
+    "habit_casino_regular 도입 5언어, 입장·귀가의 비용과 활동 연결, 한영 W205 본문 세 문단"
+  ],
+  "verdict": "GO",
+  "method": [
+    "240주 성실·회복·추격 기록에서 사북 단골을 전수 추출하고 수정 전후를 격리 Godot에서 대조했다."
+  ],
+  "observations": [
+    "성실 경로 W205·209·214는 귀가, W218은 카지노 입장이다. 회복과 추격 경로에서는 나오지 않았다. 네 번 모두 실제 차감은 3만원이었다.",
+    "이전 한국어 W205에는 오만원권 석 장이 방세라고 나왔다. 새 본문은 승차권과 차비·식비 3만원을 보여 준다.",
+    "5언어에서 실제 선택 적용 10건을 대조했다. 양쪽에서 3만원이 차감됐고 입장 선택에서만 카지노 활동이 시작됐다. 한영 각 세 문단을 1280×800에서 검수했다."
+  ],
+  "evidence": {
+    "build/qa/sabuk-revisit-20261130/independent/commit-verification.json": "489f83f1a8b19ac522078ab87428039217ac578bc9337fd8abf4cd911d10b8a3",
+    "build/qa/sabuk-revisit-20261130/independent/console.log": "a145fc64272d18df07c598ecaf01539ca5279c81ffcce7a85bb8698addb3a47c",
+    "build/qa/sabuk-revisit-20261130/independent/en-W205-p1.png": "9443c54cb60caa8934a25c27c0f5dc64dd97d2c4ed984cf566c47cb4deaf7eae",
+    "build/qa/sabuk-revisit-20261130/independent/en-W205-p2.png": "74942c685aaae35d8e267b195bbc2adae36d14b69647de0d348db3e398162938",
+    "build/qa/sabuk-revisit-20261130/independent/en-W205-p3.png": "ee1fc7bf69ca505c5394c600b81a9274d59d10ced88f78c1608a5bec1833e423",
+    "build/qa/sabuk-revisit-20261130/independent/engine.log": "a145fc64272d18df07c598ecaf01539ca5279c81ffcce7a85bb8698addb3a47c",
+    "build/qa/sabuk-revisit-20261130/independent/ko-W205-p1.png": "a4b21b7a07f19f0b356e021fe892f988bde950fda197018031590f8f31c07c3e",
+    "build/qa/sabuk-revisit-20261130/independent/ko-W205-p2.png": "519bfc7b4b0ad03a49e217afda7480fc34d152d02c279f910b68e55517bd4784",
+    "build/qa/sabuk-revisit-20261130/independent/ko-W205-p3.png": "3bd48ae3f450680ff2ef5a04a4fd8ecff39f803ef87d6bbc7b4abe4dcdf31611",
+    "build/qa/sabuk-revisit-20261130/independent/original-ko-p2.png": "66b6dbfc472518b0e3fce1cc180c961bac9e589a11e48e8fc7750fe1751fb9be",
+    "build/qa/sabuk-revisit-20261130/independent/policy-trace.json": "77e3b64b8d4883a52e8c0e9e3a63a4eaac05ff12fddcc34f1e543dda931903c6",
+    "build/qa/sabuk-revisit-20261130/independent/product-hashes.json": "243d438241c984ffb16fc3fb6691314cfe47bf068052d7fb939012d00abd5aa6"
+  },
+  "unobserved": [
+    "native_reader",
+    "human_playtest",
+    "physical_controller_feel"
+  ]
+}
