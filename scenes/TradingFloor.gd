@@ -43,6 +43,7 @@ var _hud: RichTextLabel
 var _chart: Control
 var _chart_head: RichTextLabel
 var _list_box: VBoxContainer
+var _close_button: Button
 var _trade_label: Label
 var _buy_row: HBoxContainer
 var _sell_row: HBoxContainer
@@ -143,6 +144,7 @@ func _build_ui() -> void:
 	add_child(help_btn)
 
 	var close_btn := Button.new()
+	_close_button = close_btn
 	close_btn.text = _tr("✕  닫기", "✕  Close")
 	close_btn.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 	close_btn.offset_left = -150
@@ -179,51 +181,42 @@ func _build_ui() -> void:
 	add_child(_chart)
 
 	# ── 거래 컨트롤 ──
+	var orders := VBoxContainer.new()
+	orders.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	orders.offset_left = 24
+	orders.offset_top = 322
+	orders.offset_right = -24
+	orders.offset_bottom = -48
+	add_child(orders)
+
 	_trade_label = Label.new()
-	_trade_label.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	_trade_label.offset_left = 24
-	_trade_label.offset_top = 322
-	_trade_label.offset_right = -24
+	_trade_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_font_for(_trade_label)
 	_trade_label.add_theme_font_size_override("font_size", 12)
 	_trade_label.add_theme_color_override("font_color", Color("#9aa4b8"))
-	add_child(_trade_label)
+	orders.add_child(_trade_label)
 
 	_buy_row = HBoxContainer.new()
-	_buy_row.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	_buy_row.offset_left = 24
-	_buy_row.offset_top = 346
-	_buy_row.offset_right = -24
 	_buy_row.add_theme_constant_override("separation", 6)
-	add_child(_buy_row)
+	orders.add_child(_buy_row)
 
 	_sell_row = HBoxContainer.new()
-	_sell_row.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	_sell_row.offset_left = 24
-	_sell_row.offset_top = 388
-	_sell_row.offset_right = -24
 	_sell_row.add_theme_constant_override("separation", 6)
-	add_child(_sell_row)
+	orders.add_child(_sell_row)
 
 	# ── 자산 목록 (스크롤) ──
 	var list_head := Label.new()
 	list_head.text = _tr("──  종목  ──  (눌러서 선택)", "──  Assets  ──  (click to select)")
-	list_head.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	list_head.offset_left = 24
-	list_head.offset_top = 436
 	_font_for(list_head)
 	list_head.add_theme_font_size_override("font_size", 12)
-	list_head.add_theme_color_override("font_color", Color("#5a6478"))
-	add_child(list_head)
+	list_head.add_theme_color_override("font_color", Color("#9aa4b8"))
+	orders.add_child(list_head)
 
 	var scroll := ScrollContainer.new()
-	scroll.set_anchors_preset(Control.PRESET_FULL_RECT)
-	scroll.offset_left = 18
-	scroll.offset_top = 458
-	scroll.offset_right = -18
-	scroll.offset_bottom = -48
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.follow_focus = true
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	add_child(scroll)
+	orders.add_child(scroll)
 	_list_box = VBoxContainer.new()
 	_list_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_list_box.add_theme_constant_override("separation", 4)
@@ -348,6 +341,38 @@ func _make_focusable(control: Control, key: String) -> void:
 			control.grab_focus())
 	control.focus_entered.connect(func(): _focus_key = key)
 
+func _enabled_order_buttons(row: HBoxContainer) -> Array[Button]:
+	var buttons: Array[Button] = []
+	for child in row.get_children():
+		if child is Button and not child.disabled:
+			buttons.append(child)
+	return buttons
+
+func _wire_order_focus(first_asset: Button) -> void:
+	var buys := _enabled_order_buttons(_buy_row)
+	var sells := _enabled_order_buttons(_sell_row)
+	var first_order: Button = first_asset
+	var last_order: Button = _close_button
+	for row in [buys, sells]:
+		for i in range(row.size()):
+			var button: Button = row[i]
+			if first_order == first_asset:
+				first_order = button
+			if i == 0:
+				last_order = button
+			button.focus_neighbor_left = button.get_path_to(row[maxi(0, i - 1)])
+			button.focus_neighbor_right = button.get_path_to(row[mini(row.size() - 1, i + 1)])
+	for i in range(buys.size()):
+		var down: Button = first_asset if sells.is_empty() else sells[mini(i, sells.size() - 1)]
+		buys[i].focus_neighbor_top = buys[i].get_path_to(_close_button)
+		buys[i].focus_neighbor_bottom = buys[i].get_path_to(down)
+	for i in range(sells.size()):
+		var up: Button = _close_button if buys.is_empty() else buys[mini(i, buys.size() - 1)]
+		sells[i].focus_neighbor_top = sells[i].get_path_to(up)
+		sells[i].focus_neighbor_bottom = sells[i].get_path_to(first_asset)
+	_close_button.focus_neighbor_bottom = _close_button.get_path_to(first_order)
+	first_asset.focus_neighbor_top = first_asset.get_path_to(last_order)
+
 func _restore_focus() -> void:
 	if not visible:
 		return
@@ -361,11 +386,19 @@ func _restore_focus() -> void:
 			continue
 		if str(control.get_meta("trading_focus_key")) == _focus_key:
 			control.grab_focus()
+			call_deferred("_reveal_focused_asset")
 			return
 		if fallback == null and str(control.get_meta("trading_focus_key")).begins_with("asset:"):
 			fallback = control
 	if fallback != null:
 		fallback.grab_focus()
+		call_deferred("_reveal_focused_asset")
+
+func _reveal_focused_asset() -> void:
+	var focused := get_viewport().gui_get_focus_owner()
+	if focused != null and focused.get_parent() == _list_box:
+		var scroll := _list_box.get_parent() as ScrollContainer
+		scroll.ensure_control_visible(focused)
 
 # ── 갱신 ──────────────────────────────────────────────────────
 func _asset_ids() -> Array:
@@ -449,9 +482,18 @@ func _refresh() -> void:
 
 	# 자산 목록
 	for c in _list_box.get_children():
+		_list_box.remove_child(c)
 		c.queue_free()
+	var previous_row: Button = null
 	for aid in _asset_ids():
-		_list_box.add_child(_make_asset_row(str(aid)))
+		var row := _make_asset_row(str(aid))
+		_list_box.add_child(row)
+		if previous_row != null:
+			previous_row.focus_neighbor_bottom = previous_row.get_path_to(row)
+			row.focus_neighbor_top = row.get_path_to(previous_row)
+		previous_row = row
+	if full_run and _list_box.get_child_count() > 0:
+		_wire_order_focus(_list_box.get_child(0) as Button)
 	call_deferred("_restore_focus")
 
 func _prepare_chart_data() -> void:
@@ -506,8 +548,10 @@ func _calc_ma(prices: Array, period: int) -> Array:
 
 func _build_trade_controls(cash: float, qty: float, price: float, ap: int) -> void:
 	for c in _buy_row.get_children():
+		_buy_row.remove_child(c)
 		c.queue_free()
 	for c in _sell_row.get_children():
+		_sell_row.remove_child(c)
 		c.queue_free()
 	if FULL_STORY_FLOW.is_full_run():
 		_build_full_story_trade_controls(cash, qty, price)

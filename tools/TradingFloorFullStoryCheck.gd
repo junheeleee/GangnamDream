@@ -27,6 +27,17 @@ func _ready() -> void:
 	await _check_full_run_session()
 	await _check_legacy_session()
 	_check_main_game_routes()
+	BGMPlayer.stop()
+	await AudioManager.drain_pending_timers_for_exit()
+	for node in get_tree().root.find_children("*", "AudioStreamPlayer", true, false):
+		var player := node as AudioStreamPlayer
+		player.stop()
+		player.stream = null
+	# The audio thread releases stopped playbacks on its own mix boundary.
+	var since_mix := maxf(0.0, AudioServer.get_time_since_last_mix())
+	var next_mix := maxf(0.0, AudioServer.get_time_to_next_mix())
+	await get_tree().create_timer(clampf(since_mix + 2.0 * next_mix + 0.025, 0.025, 0.25)).timeout
+	await get_tree().process_frame
 	GameState.flags.erase(FLOW.STATE_KEY)
 	if not _failures.is_empty():
 		for failure in _failures:
@@ -156,6 +167,16 @@ func _check_full_run_session() -> void:
 	_expect(board.visible and int(board.call("orders_left")) == 3, "a session does not open with three orders")
 	_expect(bool(GameState.flags.get("trading_board_opened", false)), "opening the board is not recorded")
 	_expect(not (board.call("_asset_ids") as Array).has("bitcoin"), "a locked asset is listed")
+	# The fee warning gains a second line below 70 mental.
+	GameState.mental = 52
+	board.call("_refresh")
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var note: Label = board.get("_trade_label")
+	var buy: HBoxContainer = board.get("_buy_row")
+	_expect(note.get_global_rect().end.y <= buy.global_position.y,
+		"the fee warning overlaps the buy buttons")
+	GameState.mental = 80
 	board.call("_select", "kospi_etf")
 	var cash := float(GameState.money)
 	board.call("_do_buy", int(floor(cash * 0.25)))
