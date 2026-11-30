@@ -21,31 +21,31 @@
 ```text
 | 순서 | 상태 | 항목 | 실행 사양 | 현재 게이트 |
 |---:|:---:|---|---|---|
-| 1 | [~] | ORDER-172 · 가족·직장·친구 번역 | [172](queue_active/ORDER-172.md) | 1,140번역 L1/L2 · L3 OPEN |
-| 2 | [~] | ORDER-171 · 데이트·계절 장면 번역 | [171](queue_active/ORDER-171.md) | 627번역 L1/L2 · L3 OPEN |
-| 3 | [~] | ORDER-170 · 결혼·가족 장면 번역 | [170](queue_active/ORDER-170.md) | 618번역 L1/L2 · L3 OPEN |
-| 4 | [~] | ORDER-169 · 일본어 원화 단위 정밀화 | [169](queue_active/ORDER-169.md) | 기존2문구 L1/L2 · L3 OPEN |
-| 5 | [~] | ORDER-168 · 다은 관계·통화 번역 | [168](queue_active/ORDER-168.md) | 492번역 L1/L2 · L3 OPEN |
-| 6 | [~] | ORDER-167 · 종막 서명·선발신 번역 | [167](queue_active/ORDER-167.md) | 591번역 L1/L2 · L3 OPEN |
-| 7 | [~] | ORDER-166 · 마지막 해 번역 | [166](queue_active/ORDER-166.md) | 1,074번역 L1/L2 · reader78/언어 · L3 OPEN |
-| 8 | [~] | ORDER-165 · 데모 간체 수량 정밀화 | [165](queue_active/ORDER-165.md) | 한 문장 수리 L1/L2 · L3 OPEN |
-| 9 | [~] | ORDER-164 · 4년차와 아버지 경과 번역 | [164](queue_active/ORDER-164.md) | 1,380번역 L1/L2 · 조건128/언어 · L3 OPEN |
-| 10 | [~] | ORDER-163 · 3년차와 장기 후속 번역 | [163](queue_active/ORDER-163.md) | 1,089번역 L1/L2 · foreshadow4/언어 · L3 OPEN |
-| 11 | [~] | ORDER-162 · M07~M24 연결 사건 번역 | [162](queue_active/ORDER-162.md) | 837번역 L1/L2 · 조건변형28 보존 · L3 OPEN |
-| 12 | [~] | ORDER-161 · catalog 전체 번역 | [161](queue_active/ORDER-161.md) | 2,502문구 L1/L2 · 신규2,485·기존수리1 · L3 OPEN |
-| 13 | [~] | ORDER-160 · 남은 결말18종 번역 | [160](queue_active/ORDER-160.md) | 387번역 L1/L2 · 엔딩35종 본문 채움 · L3 OPEN |
-| 14 | [~] | ORDER-159 · 일상·회복 결말 14종 번역 | [159](queue_active/ORDER-159.md) | 249번역 L1/L2 · 비표시 메타 제외 · L3 OPEN |
+| 1 | [~] | ORDER-172 · 가족·직장·친구 번역 | [172](queue_backlog/ORDER-172.md) | 1,140번역 L1/L2 · L3 OPEN |
+| 2 | [~] | ORDER-171 · 데이트·계절 장면 번역 | [171](queue_backlog/ORDER-171.md) | 627번역 L1/L2 · L3 OPEN |
+| 3 | [~] | ORDER-170 · 결혼·가족 장면 번역 | [170](queue_backlog/ORDER-170.md) | 618번역 L1/L2 · L3 OPEN |
+| 4 | [~] | ORDER-169 · 일본어 원화 단위 정밀화 | [169](queue_backlog/ORDER-169.md) | 기존2문구 L1/L2 · L3 OPEN |
+| 5 | [~] | ORDER-168 · 다은 관계·통화 번역 | [168](queue_backlog/ORDER-168.md) | 492번역 L1/L2 · L3 OPEN |
+| 6 | [~] | ORDER-167 · 종막 서명·선발신 번역 | [167](queue_backlog/ORDER-167.md) | 591번역 L1/L2 · L3 OPEN |
+| 7 | [~] | ORDER-166 · 마지막 해 번역 | [166](queue_backlog/ORDER-166.md) | 1,074번역 L1/L2 · reader78/언어 · L3 OPEN |
+| 8 | [~] | ORDER-165 · 데모 간체 수량 정밀화 | [165](queue_backlog/ORDER-165.md) | 한 문장 수리 L1/L2 · L3 OPEN |
+| 9 | [~] | ORDER-164 · 4년차와 아버지 경과 번역 | [164](queue_backlog/ORDER-164.md) | 1,380번역 L1/L2 · 조건128/언어 · L3 OPEN |
+| 10 | [~] | ORDER-163 · 3년차와 장기 후속 번역 | [163](queue_backlog/ORDER-163.md) | 1,089번역 L1/L2 · foreshadow4/언어 · L3 OPEN |
+| 11 | [~] | ORDER-162 · M07~M24 연결 사건 번역 | [162](queue_backlog/ORDER-162.md) | 837번역 L1/L2 · 조건변형28 보존 · L3 OPEN |
+| 12 | [~] | ORDER-161 · catalog 전체 번역 | [161](queue_backlog/ORDER-161.md) | 2,502문구 L1/L2 · 신규2,485·기존수리1 · L3 OPEN |
+| 13 | [~] | ORDER-160 · 남은 결말18종 번역 | [160](queue_backlog/ORDER-160.md) | 387번역 L1/L2 · 엔딩35종 본문 채움 · L3 OPEN |
+| 14 | [~] | ORDER-159 · 일상·회복 결말 14종 번역 | [159](queue_backlog/ORDER-159.md) | 249번역 L1/L2 · 비표시 메타 제외 · L3 OPEN |
 ```
 
 추가 보관: 저작·제품·기계·Codex 관찰 근거의 이전5행이다. 입력 QA·후속156·
 원어민/사람 OPEN·HOLD/REJECT와 활성 의무는 현재 큐에 그대로 남는다.
 
 ```text
-| 16 | [~] | ORDER-158 · 본편 8장면 번역 | [158](queue_active/ORDER-158.md) | KO 직접 20단위 · 세 언어 독립 · 원어민 OPEN |
+| 16 | [~] | ORDER-158 · 본편 8장면 번역 | [158](queue_backlog/ORDER-158.md) | KO 직접 20단위 · 세 언어 독립 · 원어민 OPEN |
 | 17 | [~] | ORDER-157 · 본편 일본어·중국어 전체 번역 | [157](queue_active/ORDER-157.md) | 전체 분모·증분 배치 · 엔딩 75문구 검사 · 원어민 OPEN |
-| 18 | [~] | ORDER-156 · Ch5 생활 routine 실제 배경 | [156](queue_active/ORDER-156.md) | 제품 53493fe · 입력 QA 잔여 · 사람 OPEN·HOLD |
-| 19 | [~] | ORDER-151 · Ch5 장소·기간·카지노 맥락 | [151](queue_active/ORDER-151.md) | 두 경로 Codex 6/6 · 배경 수리 후속 156 · 사람 OPEN·HOLD |
-| 23 | [~] | ORDER-147 · runtime identity | [147](queue_active/ORDER-147.md) | matrix GREEN · human REJECT |
+| 18 | [~] | ORDER-156 · Ch5 생활 routine 실제 배경 | [156](queue_backlog/ORDER-156.md) | 제품 53493fe · 입력 QA 잔여 · 사람 OPEN·HOLD |
+| 19 | [~] | ORDER-151 · Ch5 장소·기간·카지노 맥락 | [151](queue_backlog/ORDER-151.md) | 두 경로 Codex 6/6 · 배경 수리 후속 156 · 사람 OPEN·HOLD |
+| 23 | [~] | ORDER-147 · runtime identity | [147](queue_backlog/ORDER-147.md) | matrix GREEN · human REJECT |
 ```
 
 # CODEX_QUEUE 2026-09 이동 보존

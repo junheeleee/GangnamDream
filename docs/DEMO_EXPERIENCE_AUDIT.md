@@ -1,5 +1,7 @@
 # Demo Experience Audit
 
+> [legacy·저장호환 참고] 내부 AP/V2·기존 저장·회귀 참고. 현재 출시 범위는 [DECISIONS](DECISIONS.md), 진입 추적은 [정리 원장](CLEANUP_LEDGER.md).
+
 > 상태: 2026-07-23 ORDER-43 KO/EN 24주 장소음 의미·오디오 드라마투르기 계약 통과. 사용자 Demo Round 2 NO-GO와 사람 청취 게이트는 유지한다.
 
 ## 목적

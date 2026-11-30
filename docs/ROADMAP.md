@@ -1,5 +1,7 @@
 # Gangnam Dream — 개발 로드맵
 
+> [역사] 과거 개발 계획. 오늘 우선순위와 출시 조건은 [실행 큐](CODEX_QUEUE.md) 및 [DECISIONS](DECISIONS.md).
+
 > **세션 시작 시 `CLAUDE.md` 현재 상태 블록 → 이 파일 순으로 읽는다.**
 > 완료: `[x]` / 진행 중: `[~]` / 미착수: `[ ]`
 

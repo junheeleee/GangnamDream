@@ -1,5 +1,7 @@
 # Active Art Resolution Readiness
 
+> [역사] 해당 시점의 계획·계측·판정 기록이며 현재 착수·출시 근거가 아니다.
+
 > Generated from `autoloads/ImageRegistry.gd`. Dimension readiness is not a human art verdict.
 
 Runtime exposure for the two First Bill assets comes from the dedicated Core Loop V2 ScreenshotQA at KO 960×600 and EN 1280×800: opening, decision, and ledger are counted once per locale (six hits per asset). This is not a completed 24-week `demo-experience` pass; that separate automation currently stalls at the Week 1 V2 planner and remains an open gate.

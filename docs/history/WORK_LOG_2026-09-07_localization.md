@@ -205,7 +205,7 @@
 - 아버지 실제동석/수신과 과거선발신, 신고 의사·미래입주·공유플래그의 출처를 구분했다.
   KO/EN·runtime·공개·fonts·save·human_gates 변경0, 원본 checkout 쓰기0.
   전체 INCOMPLETE·HOLD·L3/원어민/화면 OPEN·출시 데모 GO 유지.
-  [수용·검사 상세](queue_active/ORDER-206.md)에 지문과 경계를 남긴다.
+  [수용·검사 상세](queue_backlog/ORDER-206.md)에 지문과 경계를 남긴다.
 
 ## 2026-09-08 (Codex — 비교·돌봄·관계·재기의 후속 번역)
 
@@ -221,7 +221,7 @@
 - 과거 돌봄·실제 연락과 회고/현재 미답장을 구분하고 원문 부채6그룹을 남겼다.
   KO/EN·runtime·공개·fonts·save·human_gates 변경0, 원본 checkout 쓰기0.
   전체 INCOMPLETE·HOLD·L3/원어민/화면 OPEN·출시 데모 GO 유지.
-  [수용·검사 상세](queue_active/ORDER-205.md)에 지문과 경계를 남긴다.
+  [수용·검사 상세](queue_backlog/ORDER-205.md)에 지문과 경계를 남긴다.
 
 ## 2026-09-08 (Codex — 소비·습관·도박·인연의 후속 번역)
 
@@ -236,7 +236,7 @@
 - 실제 소비/방문과 회고·미정초대·무료라는 생각을 구분하고 원문 부채6그룹을 남겼다.
   KO/EN·runtime·공개·fonts·save·human_gates 변경0, 원본 checkout 쓰기0.
   전체 INCOMPLETE·HOLD·L3/원어민/화면 OPEN·출시 데모 GO 유지.
-  [수용·검사 상세](queue_active/ORDER-204.md)에 지문과 경계를 남긴다.
+  [수용·검사 상세](queue_backlog/ORDER-204.md)에 지문과 경계를 남긴다.
 
 ## 2026-09-08 (Codex — 직장·투자·이별의 후속 번역)
 
@@ -251,7 +251,7 @@
 - 실제 연락/회신/사직/대면과 회고·미정응답을 구분하고 원문 부채8그룹을 남겼다.
   KO/EN·runtime·공개·fonts·save·human_gates 변경0, 원본 checkout 쓰기0.
   전체 INCOMPLETE·HOLD·L3/원어민/화면 OPEN·출시 데모 GO 유지.
-  [수용·검사 상세](queue_active/ORDER-203.md)에 지문과 경계를 남긴다.
+  [수용·검사 상세](queue_backlog/ORDER-203.md)에 지문과 경계를 남긴다.
 
 ## 2026-09-08 (Codex — 현수·가족·건강·목표의 후속 번역)
 
@@ -266,7 +266,7 @@
 - 원문의 실제답장/검사/방문과 미정초대·사별 반사실을 구분하고 원문 부채7을 남겼다.
   KO/EN·runtime·공개·fonts·save·human_gates 변경0, 원본 checkout 쓰기0.
   전체 INCOMPLETE·HOLD·L3/원어민/화면 OPEN·출시 데모 GO 유지.
-  [수용·검사 상세](queue_active/ORDER-202.md)에 지문과 경계를 남긴다.
+  [수용·검사 상세](queue_backlog/ORDER-202.md)에 지문과 경계를 남긴다.
 
 ## 2026-09-08 (Codex — 아버지·관계·목표의 후속 번역)
 
@@ -281,7 +281,7 @@
 - 실제통화/회신/방문과 회상·미정만남의 경계를 유지하고 원문 부채를 고치지 않았다.
   KO/EN·runtime·공개·fonts·save·human_gates 변경0, 원본 checkout 쓰기0.
   전체 INCOMPLETE·HOLD·L3/원어민/화면 OPEN·출시 데모 GO 유지.
-  [수용·검사 상세](queue_active/ORDER-201.md)에 지문과 경계를 남긴다.
+  [수용·검사 상세](queue_backlog/ORDER-201.md)에 지문과 경계를 남긴다.
 
 ## 2026-09-08 (Codex — 친구·직장·살림의 후속 번역)
 
@@ -296,7 +296,7 @@
 - 실제답장/만남·용서≠화해·마음속다짐·계좌개설≠매수의 사실 경계를 유지했다.
   KO/EN·runtime·공개·fonts·save·human_gates 변경0, 원본 checkout 쓰기0.
   전체 INCOMPLETE·HOLD·L3/원어민/화면 OPEN·출시 데모 GO 유지.
-  [수용·검사 상세](queue_active/ORDER-200.md)에 지문과 경계를 남긴다.
+  [수용·검사 상세](queue_backlog/ORDER-200.md)에 지문과 경계를 남긴다.
 
 ## 2026-09-08 (Codex — 어머니·일·살림의 중간 회수 번역)
 
@@ -311,7 +311,7 @@
 - 통화/방문·계획/이직·요구액70%·미래양육/현재자녀의 사실 경계를 유지했다.
   KO/EN·runtime·공개·fonts·save·human_gates 변경0, 원본 checkout 쓰기0.
   전체 INCOMPLETE·HOLD·L3/원어민/화면 OPEN·출시 데모 GO 유지.
-  [수용·검사 상세](queue_active/ORDER-199.md)에 지문과 경계를 남긴다.
+  [수용·검사 상세](queue_backlog/ORDER-199.md)에 지문과 경계를 남긴다.
 
 ## 2026-09-08 (Codex — 생활 인연·마지막 전략의 후속 번역)
 
@@ -326,7 +326,7 @@
 - 상환결심/완납·취업기회/채용·미래판단/실제확인의 사실 경계를 유지했다.
   KO/EN·runtime·공개·fonts·save·human_gates 변경0, 원본 checkout 쓰기0.
   전체 INCOMPLETE·HOLD·L3/원어민/화면 OPEN·출시 데모 GO 유지.
-  [수용·검사 상세](queue_active/ORDER-198.md)에 지문과 경계를 남긴다.
+  [수용·검사 상세](queue_backlog/ORDER-198.md)에 지문과 경계를 남긴다.
 
 ## 2026-09-08 (Codex — 일·신뢰·되돌림의 후속 번역)
 
@@ -341,7 +341,7 @@
 - 실제 계약·응답·반환·수리와 계획·방법찾기를 구분하고 원문 부채는 남겼다.
   KO/EN·runtime·공개·fonts·save·human_gates 변경0, 원본 checkout 쓰기0.
   전체 INCOMPLETE·HOLD·L3/원어민/화면 OPEN·출시 데모 GO 유지.
-  [수용·검사 상세](queue_active/ORDER-197.md)에 지문과 경계를 남긴다.
+  [수용·검사 상세](queue_backlog/ORDER-197.md)에 지문과 경계를 남긴다.
 
 ## 2026-09-08 (Codex — 거절·재기·연락의 후속 번역)
 
@@ -356,7 +356,7 @@
 - 실제 수신·발신·읽음·회신·만남과 검토·계획을 구분하고 원문 부채는 남겼다.
   KO/EN·runtime·공개·fonts·save·human_gates 변경0, 원본 checkout 쓰기0.
   전체 INCOMPLETE·HOLD·L3/원어민/화면 OPEN·출시 데모 GO 유지.
-  [수용·검사 상세](queue_active/ORDER-196.md)에 지문과 경계를 남긴다.
+  [수용·검사 상세](queue_backlog/ORDER-196.md)에 지문과 경계를 남긴다.
 
 ## 2026-09-08 (Codex — 절제·신뢰·생활의 후속 번역)
 
@@ -371,7 +371,7 @@
 - 실제 회신·행동과 계획·검토·회복시도를 구분하고 원문 부채는 남겼다.
   KO/EN·runtime·공개·fonts·save·human_gates 변경0, 원본 checkout 쓰기0.
   전체 INCOMPLETE·HOLD·L3/원어민/화면 OPEN·출시 데모 GO 유지.
-  [수용·검사 상세](queue_active/ORDER-195.md)에 지문과 경계를 남긴다.
+  [수용·검사 상세](queue_backlog/ORDER-195.md)에 지문과 경계를 남긴다.
 
 ## 2026-09-08 (Codex — 가족·회복·관계의 후속 번역)
 
@@ -386,7 +386,7 @@
 - 실제 회신·상환·진료와 조사중·제안·회복노력을 구분하고 원문 부채는 남겼다.
   KO/EN·runtime·공개·fonts·save·human_gates 변경0, 원본 checkout 쓰기0.
   전체 INCOMPLETE·HOLD·L3/원어민/화면 OPEN·출시 데모 GO 유지.
-  [수용·검사 상세](queue_active/ORDER-194.md)에 지문과 경계를 남긴다.
+  [수용·검사 상세](queue_backlog/ORDER-194.md)에 지문과 경계를 남긴다.
 
 ## 2026-09-08 (Codex — 투자와 사람에게 남은 결과 번역)
 
@@ -401,7 +401,7 @@
 - 실제 손익·회신·반환과 제안·예정·추정을 구분하고 원문 부채는 남겼다.
   KO/EN·runtime·공개·fonts·save·human_gates 변경0, 원본 checkout 쓰기0.
   전체 INCOMPLETE·HOLD·L3/원어민/화면 OPEN·출시 데모 GO 유지.
-  [수용·검사 상세](queue_active/ORDER-193.md)에 지문과 경계를 남긴다.
+  [수용·검사 상세](queue_backlog/ORDER-193.md)에 지문과 경계를 남긴다.
 
 ## 2026-09-08 (Codex — 관계의 다음 말과 책임 번역)
 
@@ -416,7 +416,7 @@
 - 사별·검진 예약·실제 회신·제때 방문·상환의 경계를 보존하고 원문 부채는 남겼다.
   KO/EN·runtime·공개·fonts·save·human_gates 변경0, 원본 checkout 쓰기0.
   전체 INCOMPLETE·HOLD·L3/원어민/화면 OPEN·출시 데모 GO 유지.
-  [수용·검사 상세](queue_active/ORDER-192.md)에 지문과 경계를 남긴다.
+  [수용·검사 상세](queue_backlog/ORDER-192.md)에 지문과 경계를 남긴다.
 
 ## 2026-09-08 (Codex — 판단의 비용과 작은 회신 번역)
 
@@ -431,7 +431,7 @@
 - 실제 송금·답변과 방문/채용·식사초대·예정을 구분하고 원문 부채는 남겼다.
   KO/EN·runtime·공개·fonts·save·human_gates 변경0, 원본 checkout 쓰기0.
   전체 INCOMPLETE·HOLD·L3/원어민/화면 OPEN·출시 데모 GO 유지.
-  [수용·검사 상세](queue_active/ORDER-191.md)에 지문과 경계를 남긴다.
+  [수용·검사 상세](queue_backlog/ORDER-191.md)에 지문과 경계를 남긴다.
 
 ## 2026-09-08 (Codex — 투자와 인연의 후속 번역)
 
@@ -446,7 +446,7 @@
 - 실제 회신·방문·수리와 제안·예정·추정을 구분하고 원문 부채는 남겼다.
   KO/EN·runtime·공개·fonts·save·human_gates 변경0, 원본 checkout 쓰기0.
   전체 INCOMPLETE·HOLD·L3/원어민/화면 OPEN·출시 데모 GO 유지.
-  [수용·검사 상세](queue_active/ORDER-190.md)에 지문과 경계를 남긴다.
+  [수용·검사 상세](queue_backlog/ORDER-190.md)에 지문과 경계를 남긴다.
 
 ## 2026-09-08 (Codex — 마지막 질주와 선택의 대가 번역)
 
@@ -461,7 +461,7 @@
 - 실제 회신·이체·동석과 미래/추정/미실행을 구분하고 원문 부채는 남겼다.
   KO/EN·runtime·공개·fonts·save·human_gates 변경0, 원본 checkout 쓰기0.
   전체 INCOMPLETE·HOLD·L3/원어민/화면 OPEN·출시 데모 GO 유지.
-  [수용·검사 상세](queue_active/ORDER-189.md)에 지문과 경계를 남긴다.
+  [수용·검사 상세](queue_backlog/ORDER-189.md)에 지문과 경계를 남긴다.
 
 ## 2026-09-08 (Codex — 관계와 투자 선택의 후속 번역)
 
@@ -476,7 +476,7 @@
 - 실제 통화·이체·동석과 미독·무응답·제안·기회를 구분하고 원문 부채는 남겼다.
   KO/EN·runtime·공개·fonts·save·human_gates 변경0, 원본 checkout 쓰기0.
   전체 INCOMPLETE·HOLD·L3/원어민/화면 OPEN·출시 데모 GO 유지.
-  [수용·검사 상세](queue_active/ORDER-188.md)에 지문과 경계를 남긴다.
+  [수용·검사 상세](queue_backlog/ORDER-188.md)에 지문과 경계를 남긴다.
 
 ## 2026-09-08 (Codex — 소비의 대가와 독립 생활 번역)
 
@@ -492,7 +492,7 @@
 - 예정입금/실제결제·초대/실제참석·가정비용/실제수익을 구분하고 원문 부채는 남겼다.
   KO/EN·runtime·공개·fonts·save·human_gates 변경0, 원본 checkout 쓰기0.
   전체 INCOMPLETE·HOLD·L3/원어민/화면 OPEN·출시 데모 GO 유지.
-  [수용·검사 상세](queue_active/ORDER-187.md)에 지문과 경계를 남긴다.
+  [수용·검사 상세](queue_backlog/ORDER-187.md)에 지문과 경계를 남긴다.
 
 ## 2026-09-08 (Codex — 가족의 시선과 일상 번역)
 
@@ -508,7 +508,7 @@
 - 실제 통화·방문/답장과 추정/미연락을 구분하고 원문 부채는 남겼다.
   KO/EN·runtime·공개·fonts·save·human_gates 변경0, 원본 checkout 쓰기0.
   전체 INCOMPLETE·HOLD·L3/원어민/화면 OPEN·출시 데모 GO 유지.
-  [수용·검사 상세](queue_active/ORDER-186.md)에 지문과 경계를 남긴다.
+  [수용·검사 상세](queue_backlog/ORDER-186.md)에 지문과 경계를 남긴다.
 
 ## 2026-09-08 (Codex — 창업·크리에이터와 회복 번역)
 
@@ -523,7 +523,7 @@
 - 실제 송금·인수/만남과 예상 수입·회복 시작을 구분했고 원문 부채는 남겼다.
   KO/EN·runtime·공개·fonts·save·human_gates 변경0, 원본 checkout 쓰기0.
   전체 INCOMPLETE·HOLD·L3/원어민/화면 OPEN·출시 데모 GO 유지.
-  [수용·검사 상세](queue_active/ORDER-185.md)에 지문과 경계를 남긴다.
+  [수용·검사 상세](queue_backlog/ORDER-185.md)에 지문과 경계를 남긴다.
 
 ## 2026-09-08 (Codex — 후반 이정표와 돈·직장 갈림길 번역)
 
@@ -539,7 +539,7 @@
 - 설립기간·연봉/수익절반·실제 송금/계약과 초대만·미주문을 구분했고 원문 부채는 남겼다.
   KO/EN·runtime·공개·fonts·save·human_gates 변경0, 원본 checkout 쓰기0.
   전체 INCOMPLETE·HOLD·L3/원어민/화면 OPEN·출시 데모 GO 유지.
-  [수용·검사 상세](queue_active/ORDER-184.md)에 지문과 경계를 남긴다.
+  [수용·검사 상세](queue_backlog/ORDER-184.md)에 지문과 경계를 남긴다.
 
 ## 2026-09-08 (Codex — 회상·첫 생활과 사별 변형 번역)
 
@@ -554,7 +554,7 @@
 - 실제 상환·답장·저축과 미제출/미확정·사별을 구분하며 원문 부채는 남겼다.
   KO/EN·runtime·공개·fonts·save·human_gates 변경0, 원본 checkout 쓰기0.
   전체 INCOMPLETE·HOLD·L3/원어민/화면 OPEN·출시 데모 GO 유지.
-  [수용·검사 상세](queue_active/ORDER-183.md)에 지문과 경계를 남긴다.
+  [수용·검사 상세](queue_backlog/ORDER-183.md)에 지문과 경계를 남긴다.
 
 ## 2026-09-08 (Codex — 생활·숨은 사건 번역)
 
@@ -570,7 +570,7 @@
 - 실제 읽음/회신/이체와 미성사 초대·예약일/효과/명함의 원문 부채를 보존했다.
   KO/EN·runtime·공개·fonts·save·human_gates 변경0, 원본 checkout 쓰기0.
   전체 INCOMPLETE·full/main/product HOLD·L3/원어민/화면 OPEN·출시 데모 GO 유지.
-  [수용·검사 상세](queue_active/ORDER-182.md)에 지문과 사실 경계를 남긴다.
+  [수용·검사 상세](queue_backlog/ORDER-182.md)에 지문과 사실 경계를 남긴다.
 
 ## 2026-09-08 (Codex — 창업·정치·정선과 생활 전환 번역)
 
@@ -587,7 +587,7 @@
   검수행은 같은 활성 이어보기의 [~]·L3 OPEN으로 남는다.
 - KO/EN·runtime·공개·fonts·save·human_gates 변경0, 원본 checkout 쓰기0.
   전체 INCOMPLETE·full/main/product HOLD·원어민/화면 OPEN·출시 데모 GO 유지.
-  [수용·검사 상세](queue_active/ORDER-181.md)에 사실 경계와 지문을 남긴다.
+  [수용·검사 상세](queue_backlog/ORDER-181.md)에 사실 경계와 지문을 남긴다.
 
 ## 2026-09-08 (Codex — 아버지·인연·연애 번역)
 
@@ -603,7 +603,7 @@
   검수행은 동일 활성 이어보기의 [~]·L3 OPEN으로 남는다.
 - KO/EN·runtime·공개·fonts·save·human_gates 변경0, 원본 checkout 쓰기0.
   전체 INCOMPLETE·full/main/product HOLD·원어민/화면 OPEN·출시 데모 GO 유지.
-  [수용·검사 상세](queue_active/ORDER-180.md)에 사실 경계와 지문을 남긴다.
+  [수용·검사 상세](queue_backlog/ORDER-180.md)에 사실 경계와 지문을 남긴다.
 
 ## 2026-09-08 (Codex — 생활비·소비·주거 불안 번역)
 
@@ -618,7 +618,7 @@
   검수행은 동일 활성 이어보기의 [~]·L3 OPEN으로 남는다.
 - KO/EN·runtime·공개·fonts·save·human_gates 변경0, 원본 checkout 쓰기0.
   전체 INCOMPLETE·full/main/product HOLD·원어민/화면 OPEN·출시 데모 GO 유지.
-  [수용·검사 상세](queue_active/ORDER-179.md)에 사실 경계와 지문을 남긴다.
+  [수용·검사 상세](queue_backlog/ORDER-179.md)에 사실 경계와 지문을 남긴다.
 
 ## 2026-09-08 (Codex — 직장·구직·자기계발 번역)
 
@@ -633,7 +633,7 @@
   검수행은 동일 활성 이어보기의 [~]·L3 OPEN으로 남는다.
 - KO/EN·runtime·공개·fonts·save·human_gates 변경0, 원본 checkout 쓰기0.
   전체 INCOMPLETE·full/main/product HOLD·원어민/화면 OPEN·출시 데모 GO 유지.
-  [수용·검사 상세](queue_active/ORDER-178.md)에 사실 경계와 지문을 남긴다.
+  [수용·검사 상세](queue_backlog/ORDER-178.md)에 사실 경계와 지문을 남긴다.
 
 ## 2026-09-08 (Codex — 고시원·출퇴근·건강 번역)
 
@@ -648,7 +648,7 @@
   검수행은 동일 활성 이어보기의 [~]·L3 OPEN으로 남는다.
 - KO/EN·runtime·공개·fonts·save·human_gates 변경0, 원본 checkout 쓰기0.
   전체 INCOMPLETE·full/main/product HOLD·원어민/화면 OPEN·출시 데모 GO 유지.
-  [수용·검사 상세](queue_active/ORDER-177.md)에 사실 경계와 지문을 남긴다.
+  [수용·검사 상세](queue_backlog/ORDER-177.md)에 사실 경계와 지문을 남긴다.
 - 최종 표적12개·별도 EN·diff PASS, portable12,699 source/hash/L1 오류0.
   실제 차선 stdout은 git-private order177-final-checks.log에 보존했다.
 
@@ -667,7 +667,7 @@
   활성 검수행은 같은 큐 이어보기로 이동했으며 상태는 [~]·L3 OPEN이다.
 - KO/EN·runtime·공개·fonts·save·human_gates 변경0, 원본 checkout 쓰기0.
   전체 INCOMPLETE·full/main/product HOLD·원어민/화면 OPEN·출시 데모 GO 유지.
-  [수용·검사 상세](queue_active/ORDER-176.md)에 사실 경계와 지문을 남긴다.
+  [수용·검사 상세](queue_backlog/ORDER-176.md)에 사실 경계와 지문을 남긴다.
 - 최종 표적12개·별도 EN·diff PASS, portable12,171 source/hash/L1 오류0.
   실제 차선 stdout은 git-private order176-final-checks.log에 보존했다.
 
@@ -692,7 +692,7 @@
 - 최초 source2 보존, 최종 source/response/receipt check/import PASS·변경0,
   target hash2를 갱신했다. checksum `52f09844…3d0f74`이며 원문·사실은 불변이다.
   완료171절1,555bytes 원문 이동, 큐5행의 이전 검토 근거도 보관했지만 입력 QA·
-  원어민/사람 OPEN·HOLD/REJECT와 활성 의무는 그대로다. [사양](queue_active/ORDER-174.md).
+  원어민/사람 OPEN·HOLD/REJECT와 활성 의무는 그대로다. [사양](queue_backlog/ORDER-174.md).
   KO/EN·CN/TW·runtime·공개·폰트·저장·human_gates 변경0, 원본 checkout 쓰기0.
   전체 INCOMPLETE·full/main/product HOLD·L3 OPEN·출시 데모 GO를 유지한다.
 
@@ -712,7 +712,7 @@
 - 완료170절1,331bytes를 기존 history 앞으로 원문 이동했다. 선언 때 완료
   L1/L2 수량의 이전 큐14행도 원문 보관했고, 모든 활성 행·이름·[~]·L3 OPEN은
   유지했다. KO/EN·runtime·공개·폰트·저장·human_gates 변경0, 원본 checkout
-  쓰기0이다. [사양](queue_active/ORDER-173.md)에 지문·경계를 남겼다.
+  쓰기0이다. [사양](queue_backlog/ORDER-173.md)에 지문·경계를 남겼다.
   L3·원어민·화면 OPEN, 전체 INCOMPLETE·full/main/product HOLD·출시 데모 GO.
 - 최종12개 표적 차선·EN·diff PASS, portable11,616 source/hash/L1 오류0이다.
   차선 실제 stdout을 git-private `order173-final-checks.log`에 보존했다.
@@ -730,7 +730,7 @@
   기존 후행 단위/의미 검사 한계와 strict 출시 조건25 OPEN은 회귀와 분리했다.
 - 완료169절892bytes를 기존 history 앞으로 원문 이동하고 이전16,159bytes와
   끝 개행을 보존했다. KO/EN·runtime·공개·폰트·저장·human_gates 변경0,
-  원본 checkout 쓰기0이다. [사양](queue_active/ORDER-172.md)에 정확 지문과
+  원본 checkout 쓰기0이다. [사양](queue_backlog/ORDER-172.md)에 정확 지문과
   경계를 남겼다. L3·원어민·화면 OPEN, 전체 INCOMPLETE·full/main/product HOLD,
   출시 데모 GO 유지. 다음 남은 가족·관계 배치를 이어간다.
 - 최종12개 표적 차선·EN·diff PASS, portable11,334 source/hash/L1 오류0이다.
@@ -750,7 +750,7 @@
 - 완료168절1,431bytes를 기존 현지화 history 앞으로 원문 이동하고 이전14,728
   bytes와 끝 개행을 보존했다. 큐 이유 문단도 선언 때 원문 보관·링크로 유지했다.
   KO/EN·runtime·공개·폰트·저장·human_gates 변경0, 원본 checkout 쓰기0이다.
-  자세한 결속은 [사양](queue_active/ORDER-171.md). L3·원어민·화면 OPEN,
+  자세한 결속은 [사양](queue_backlog/ORDER-171.md). L3·원어민·화면 OPEN,
   전체 INCOMPLETE·full/main/product HOLD·출시 데모 GO. 다음 관계·가족 배치 준비.
 - 최종12개 표적 차선·EN·diff PASS, portable10,194 source/hash/L1 오류0이다.
   차선 실제 stdout을 git-private `order171-final-checks.log`에 보존했다.
@@ -767,7 +767,7 @@
   독립 수량508/본문33/Unicode19/원화34 변조를 정상 대조와 함께 재검증했다.
 - 완료167절1,402bytes를 기존 현지화 history 앞으로 원문 이동하고 기존13,326
   bytes와 끝 개행까지 보존했다. KO/EN·runtime·공개·폰트·저장·human_gates
-  변경0, 사용자 원본 checkout 쓰기0이다. 자세한 결속은 [사양](queue_active/ORDER-170.md).
+  변경0, 사용자 원본 checkout 쓰기0이다. 자세한 결속은 [사양](queue_backlog/ORDER-170.md).
   L3·원어민·화면 OPEN, 전체 INCOMPLETE·full/main/product HOLD·출시 데모 GO.
 
 - 최종12개 표적 차선·EN·diff PASS, portable9,567 source/hash/L1 오류0이다.
@@ -776,7 +776,7 @@
 ## 2026-09-07 (Codex — 일본어 두 장면의 원화 단위 정밀화)
 
 - 아버지 기일과 상철의 최종 제안에서30億→30億ウォン을 각1회 명시했다.
-  별도 [수리 사양](queue_active/ORDER-169.md) 선언 뒤 exact2 target/수용 hash만
+  별도 [수리 사양](queue_backlog/ORDER-169.md) 선언 뒤 exact2 target/수용 hash만
   갱신했다. 원문·금액·관계·생사·계약 변경0, 신규 수용 증가0·총8,949 유지다.
 - 최초 source2 보존, 최종2 source/response/receipt check/import PASS,
   changed_files0. checksum `46778f02…93bd51`, 나머지8,947/meta9 보존.
@@ -800,7 +800,7 @@
   별도다. KO/EN·runtime·공개 데모·폰트·human_gates 변경0이다.
 - 원문 연수·글자·첫 만남·빚 발화 부채를 분리했고 이전 JA 원화2문구는
   다음 정밀화 범위로 남겼다. 완료166절1,518bytes 및 legacy 큐336bytes를
-  원문 이동 보존했다. 상세 결속과 한계는 [사양](queue_active/ORDER-168.md).
+  원문 이동 보존했다. 상세 결속과 한계는 [사양](queue_backlog/ORDER-168.md).
   L3·원어민·화면 OPEN·전체 INCOMPLETE·full/main/product HOLD·출시 데모 GO 유지.
 - 최종12개 표적 차선·EN·diff PASS. self131·ZH935·공개14/100·UI121을
   확인했고 실제 stdout은 git-private `order168-final-checks.log`에 보존했다.
@@ -817,7 +817,7 @@
   정상/변조 짝으로 보강했다. self121과 독립87 fixture에서 신규 누출0,
   기존 장부→帳戶資料 의미 한계1건은 별도다.
 - 원문 경로 노출·날짜 지시 부채를 backlog에 기록했다. 완료164절2,618bytes를
-  history에 원문 보존했다. 상세 해시와 경계는 [사양](queue_active/ORDER-167.md).
+  history에 원문 보존했다. 상세 해시와 경계는 [사양](queue_backlog/ORDER-167.md).
   L3·원어민·화면 OPEN, 전체 INCOMPLETE·full/main/product HOLD·배포 데모 GO 유지.
   다음은 남은 관계·생활 사건이다.
 - 최종12개 표적 차선·EN·diff PASS. self121·ZH935·공개14/100·UI121을
@@ -836,7 +836,7 @@
   새 회귀0을 확인했다. 기존 분류기 한계14사례와 자동/사람 판정은 구분한다.
 - 원문 날짜·회수·글자 수·속말/입밖 확인점은 별도 backlog에 보존했다.
   완료163절을 history로 원문 바이트 그대로 옮겼다. 상세 해시·경계는
-  [현재 사양](queue_active/ORDER-166.md)에 있다. L3·원어민·실제 화면 OPEN,
+  [현재 사양](queue_backlog/ORDER-166.md)에 있다. L3·원어민·실제 화면 OPEN,
   전체 INCOMPLETE·full/main/product HOLD·배포 데모 GO 유지. 다음은 종막15종이다.
 - 최종12개 표적 차선·EN·diff와 실제7,866문구 검사 PASS. 실제 차선 stdout은
   git-private `full-game-localization/order166-final-checks.log`에 보존했다.

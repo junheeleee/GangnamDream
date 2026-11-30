@@ -1,5 +1,7 @@
 # 강남드림 전체 재구성 계획
 
+> [legacy·저장호환 참고] 내부 AP/V2·기존 저장·회귀 참고. 현재 출시 범위는 [DECISIONS](DECISIONS.md), 진입 추적은 [정리 원장](CLEANUP_LEDGER.md).
+
 > **2026-08-12 Chapter 1 경계 · 이전 측정 보존:** W1~48의 화면 편성과
 > 플레이어 주도권은
 > [`CORE_LOOP_V2.md`](CORE_LOOP_V2.md)와

@@ -1,5 +1,7 @@
 # Core Loop V2 — 내가 고른 첫해
 
+> [legacy·저장호환 참고] 내부 AP/V2·기존 저장·회귀 참고. 현재 출시 범위는 [DECISIONS](DECISIONS.md), 진입 추적은 [정리 원장](CLEANUP_LEDGER.md).
+
 > **현재 분류(2026-09-01): legacy/internal 호환·회귀 기준선.** 공개 출시 데모는
 > 이 문서의 V2 `demo_rc`가 아니라 active `story_demo_rc` BUILD `2026.08.31.1`의
 > **M01~M06**이며 사용자 GO다. M01~M06은 한 달 네 주라 내부적으로 24주·정산

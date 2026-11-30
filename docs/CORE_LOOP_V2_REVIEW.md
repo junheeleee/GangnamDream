@@ -1,5 +1,7 @@
 # Core Loop V2 검토 — Codex 설계와 Claude 워크숍의 대조
 
+> [legacy·저장호환 참고] 내부 AP/V2·기존 저장·회귀 참고. 현재 출시 범위는 [DECISIONS](DECISIONS.md), 진입 추적은 [정리 원장](CLEANUP_LEDGER.md).
+
 > **성격: 논의 문서. 큐 오더가 아니다.** 사용자가 "큐에 넣지 말고 정리만"을 지시했다.
 > 작성 2026-07-27 (Claude). 근거: `docs/CORE_LOOP_V2.md`(Codex 설계) + Claude 재설계 워크숍
 > (현재 시스템 전수 계측 → 4기둥 병렬 설계 → 통합).

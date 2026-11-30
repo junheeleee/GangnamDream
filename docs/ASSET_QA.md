@@ -1,5 +1,7 @@
 # Gangnam Dream Asset QA
 
+> [정본] 이 문서의 담당 범위에 한한다. 출시 결정·실행 우선순위는 [DECISIONS](DECISIONS.md)와 [실행 큐](CODEX_QUEUE.md).
+
 Updated: 2026-09-05
 
 Production gate: new and regenerated visual assets must also satisfy `docs/PRODUCTION_ASSET_PIPELINE.md` before they are treated as Steam-demo-ready assets. This QA file records current asset status; the production pipeline defines the acceptance process.

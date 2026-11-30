@@ -1,5 +1,7 @@
 # Gangnam Dream Master Release Audit
 
+> [정본] 품질 목표·증거 모음의 정본. 출시 조건은 [DECISIONS](DECISIONS.md)가 소유.
+
 Quality-reference baseline: 2026-09-01; launch-policy routing updated: 2026-10-15
 
 ## Mission

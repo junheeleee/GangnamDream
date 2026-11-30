@@ -1,5 +1,7 @@
 # AP 행동 전면 재설계 (A+B+C) — legacy/internal 설계 바이블
 
+> [legacy·저장호환 참고] 내부 AP/V2·기존 저장·회귀 참고. 현재 출시 범위는 [DECISIONS](DECISIONS.md), 진입 추적은 [정리 원장](CLEANUP_LEDGER.md).
+
 > **현재 분류(2026-09-01): 저장 호환·회귀·역사 증거.** 공개 출시 데모는
 > active `story_demo_rc` BUILD `2026.08.31.1`의 **M01~M06**이며 사용자 GO다.
 > 한 달 네 주라 내부적으로 24주인 것과 옛 W1~W24 V2 `demo_rc`는 서로 다른

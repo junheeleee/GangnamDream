@@ -1,5 +1,7 @@
 # Gangnam Dream Release Notes
 
+> [역사] 해당 시점의 계획·계측·판정 기록이며 현재 착수·출시 근거가 아니다.
+
 - Unified every runtime cash settlement on whole won without rounding asset quantities,
   rates, or probabilities. Exact half-won transactions now round away from zero once at
   the final cash boundary; old fractional saves normalize after the retired-phone refund

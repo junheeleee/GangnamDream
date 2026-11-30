@@ -1,5 +1,7 @@
 # 엔딩 35종 감사
 
+> [역사] 해당 시점의 계획·계측·판정 기록이며 현재 착수·출시 근거가 아니다.
+
 Updated: 2026-07-26
 Scope: `content/endings.json`, `content/endings_en.json`, 35개 전용 CG,
 `ImageRegistry`, 실제 엔딩 UI, KO/EN 1280x800

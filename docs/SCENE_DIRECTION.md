@@ -1,5 +1,7 @@
 # SCENE_DIRECTION.md — 씬 연출 디렉션 키 (스키마 + 연출 대본)
 
+> [정본] 이 문서의 담당 범위에 한한다. 출시 결정·실행 우선순위는 [DECISIONS](DECISIONS.md)와 [실행 큐](CODEX_QUEUE.md).
+
 > 정본 결정(2026-07-07, 유저 승인): **애니메이션 제작 없이, Godot 네이티브 기능만으로 연출을 완성한다.**
 > 연출 = 타이밍·소리·정적·정지화면의 카메라. 준거: Disco Elysium/Kentucky Route Zero. 반례: 감정 강요 QTE("Press F").
 > 분담: 스키마·연출 대본(이 문서)=Claude / StoryMode 렌더러 구현·사운드 소스 선택=Codex (`docs/CODEX_QUEUE.md` 5.5).

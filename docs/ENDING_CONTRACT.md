@@ -1,5 +1,7 @@
 # ENDING_CONTRACT.md — 엔딩 계층과 라우팅 정본
 
+> [정본] 이 문서의 담당 범위에 한한다. 출시 결정·실행 우선순위는 [DECISIONS](DECISIONS.md)와 [실행 큐](CODEX_QUEUE.md).
+
 > 이 문서가 **엔딩이 무엇을 묻고 무엇이 그것을 결정하는지**를 소유한다. 엔딩
 > 데이터는 `content/endings.json`, 도덕 축은 [`MORAL_TINT.md`](MORAL_TINT.md),
 > 관계 단계는 [`ROMANCE_SYSTEM.md`](ROMANCE_SYSTEM.md), 장별 구조는

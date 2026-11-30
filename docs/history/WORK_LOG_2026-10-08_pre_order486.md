@@ -8,7 +8,7 @@
 
 ## 2026-10-08 — Mac 해제 뒤 프롤로그 실제 창·OS 입력 (149, 한정 검수)
 
-- [149 선언·증거](queue_active/ORDER-149.md)의 실제창 autoplay4/OS Return skip2 engine·wrapper0, 재생10.808591~10.835987초·전환1·반복입력중복0·3252tracked/342보호/8입력 보존이다. CUA gameplay12표본은 전프레임/인간·물리패드 증거가 아니다. live1 parseFAIL/옛captureFAIL·L3OPEN을 보존한다. 스킬의 표적/격리/관찰 분리를 적용, 제품/저장/공개 변경0. 485 현재33/수용후17·정식L2 위치만 교정했다.
+- [149 선언·증거](queue_backlog/ORDER-149.md)의 실제창 autoplay4/OS Return skip2 engine·wrapper0, 재생10.808591~10.835987초·전환1·반복입력중복0·3252tracked/342보호/8입력 보존이다. CUA gameplay12표본은 전프레임/인간·물리패드 증거가 아니다. live1 parseFAIL/옛captureFAIL·L3OPEN을 보존한다. 스킬의 표적/격리/관찰 분리를 적용, 제품/저장/공개 변경0. 485 현재33/수용후17·정식L2 위치만 교정했다.
 
 ## 2026-10-08 — 카지노 중국어 수량 오탐3문맥을 닫았다 (485, 한정 GO)
 

@@ -1,5 +1,7 @@
 # ROMANCE_SYSTEM.md — 로맨스/결혼 정본
 
+> [정본] 이 문서의 담당 범위에 한한다. 출시 결정·실행 우선순위는 [DECISIONS](DECISIONS.md)와 [실행 큐](CODEX_QUEUE.md).
+
 > 두 히로인은 **반전된 거울**이다. 로맨스는 보상이 아니라 Question A("오르면서 같은 사람이 되지 않을 수 있는가")의 시험대다.
 > 관련: `CLAUDE.md` 정본 규칙 · `docs/STORY_BIBLE.md` · 선택의 세 층은
 > [`CHOICE_CONSEQUENCE_SYSTEM.md`](CHOICE_CONSEQUENCE_SYSTEM.md) · 엔딩 라우팅

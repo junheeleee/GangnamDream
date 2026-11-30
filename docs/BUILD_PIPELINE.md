@@ -1,5 +1,7 @@
 # Gangnam Dream Build Pipeline
 
+> [정본] 이 문서의 담당 범위에 한한다. 출시 결정·실행 우선순위는 [DECISIONS](DECISIONS.md)와 [실행 큐](CODEX_QUEUE.md).
+
 > 기준 엔진: Godot 4.6.2 stable. 공개 빌드는 깨끗한 exact source commit에서만
 > 만든다. 현재 공개 출시 데모는 `story_demo_rc` BUILD `2026.08.31.1`
 > M01~M06이다. 사용자 GO를 보존하며 공개, Next Fest, 기본 외부 테스트는

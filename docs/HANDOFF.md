@@ -1,6 +1,6 @@
 # HANDOFF.md — 세션 인수인계
 
-> **6,000바이트 상한.** 상태는 `CLAUDE.md`, 실행 순서·상태는
+> [정본] 상태는 `CLAUDE.md`, 실행 순서·상태는
 > [`CODEX_QUEUE.md`](CODEX_QUEUE.md), 자동으로 만들 수 없는 판정은
 > [`human_gates.json`](human_gates.json)이 각각 한 번만 소유한다. 이 파일은
 > 세션 경계에서 꼭 알아야 할 위험만 적고 순서를 복사하지 않는다.

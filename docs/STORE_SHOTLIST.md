@@ -1,5 +1,7 @@
 # Steam Store Screenshot Shotlist
 
+> [정본] 이 문서의 담당 범위에 한한다. 출시 결정·실행 우선순위는 [DECISIONS](DECISIONS.md)와 [실행 큐](CODEX_QUEUE.md).
+
 > 보존된 기존 세트: `assets/store/screenshots/`의 영문 1280x720 PNG 8장.
 > 모든 이미지는 실제 Godot 인게임 렌더다. 외부 카피, 합성 HUD, 콘셉트 목업을 섞지 않는다.
 > 새 Steam 제출용은 실제 1920x1200 원본→1920x1080 PNG 8장으로 별도 발급한다.

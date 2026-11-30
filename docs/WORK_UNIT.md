@@ -1,5 +1,7 @@
 # WORK_UNIT.md — 작업 단위와 판정 정본
 
+> [정본] 이 문서의 담당 범위에 한한다. 출시 결정·실행 우선순위는 [DECISIONS](DECISIONS.md)와 [실행 큐](CODEX_QUEUE.md).
+
 > 이 문서가 **작업을 얼마나 작게 자르고, 무엇을 증거로 삼고, 누가 판정하는지**를
 > 소유한다. 큐 운영 절차는 [`CODEX_QUEUE.md`](CODEX_QUEUE.md)가, 장면 계층은
 > [`SCENE_TIER.md`](SCENE_TIER.md)가 계속 소유한다.

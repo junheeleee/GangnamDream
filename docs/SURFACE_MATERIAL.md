@@ -1,5 +1,7 @@
 # SURFACE_MATERIAL.md — 표면 물성 정본
 
+> [정본] 이 문서의 담당 범위에 한한다. 출시 결정·실행 우선순위는 [DECISIONS](DECISIONS.md)와 [실행 큐](CODEX_QUEUE.md).
+
 > **이 문서는 새 방향을 만들지 않는다.** 이미 선 원천에서 화면의 물성이 어떻게
 > 파생되는지만 정한다. 아트 방향은 [`GANGNAM_INK_ART_DIRECTION.md`](GANGNAM_INK_ART_DIRECTION.md),
 > IP 상징은 [`IP_VISUAL_IDENTITY.md`](IP_VISUAL_IDENTITY.md), 도덕 축은

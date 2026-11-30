@@ -1,5 +1,7 @@
 # Gangnam Dream Balance
 
+> [정본] 이 문서의 담당 범위에 한한다. 출시 결정·실행 우선순위는 [DECISIONS](DECISIONS.md)와 [실행 큐](CODEX_QUEUE.md).
+
 Track economy, stress, relationship, event, and progression tuning here.
 
 ## 2026-10-15 — 입원 안정 경과의 근거 없는 취소수입 차감 제거

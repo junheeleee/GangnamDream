@@ -1,5 +1,7 @@
 # Gangnam Dream External Playtest Kit
 
+> [정본] 이 문서의 담당 범위에 한한다. 출시 결정·실행 우선순위는 [DECISIONS](DECISIONS.md)와 [실행 큐](CODEX_QUEUE.md).
+
 > 본편 출시 C4 사람 확인은 아래 **본편 2~3시간 사람 확인** 절을 쓴다.
 > 공개 데모 테스트의 기본 대상은 여전히 `story_demo_rc` BUILD `2026.08.31.1`
 > M01~M06이며 사용자 GO를 보존한다. 공개 데모 절과 뒤의 legacy V2 규약은

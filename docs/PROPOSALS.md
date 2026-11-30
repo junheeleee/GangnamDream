@@ -1,5 +1,7 @@
 # PROPOSALS.md — 에이전트가 사용자에게 올리는 제안
 
+> [정본] 이 문서의 담당 범위에 한한다. 출시 결정·실행 우선순위는 [DECISIONS](DECISIONS.md)와 [실행 큐](CODEX_QUEUE.md).
+
 > **열린 제안 5건 상한, 결정 없이 21일이면 만료.** `context_manifest_check.py`가
 > 강제한다. 열린 제안은 [`STATUS.md`](STATUS.md)에 자동으로 실려 사용자가 이미
 > 보는 화면에 나타난다 — **읽히지 않는 제안 목록을 하나 더 만들지 않기 위해서다.**

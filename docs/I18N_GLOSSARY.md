@@ -1,5 +1,7 @@
 # 강남드림 영어 번역 용어집 (i18n glossary)
 
+> [정본] 이 문서의 담당 범위에 한한다. 출시 결정·실행 우선순위는 [DECISIONS](DECISIONS.md)와 [실행 큐](CODEX_QUEUE.md).
+
 > UI 문자열 번역 일관성 기준. `LocaleManager.ui(ko, en)` 또는 씬의 `_tr(ko, en)` 헬퍼로 감싼다.
 >
 > **출시 범위:** 현재 공개 출시 데모는 `story_demo_rc` M01~M06이며 내부 시간으로

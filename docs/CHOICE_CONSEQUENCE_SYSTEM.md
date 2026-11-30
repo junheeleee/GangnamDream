@@ -1,5 +1,7 @@
 # CHOICE_CONSEQUENCE_SYSTEM.md — 표현·기억·결정과 5장 인과 원장
 
+> [정본] 이 문서의 담당 범위에 한한다. 출시 결정·실행 우선순위는 [DECISIONS](DECISIONS.md)와 [실행 큐](CODEX_QUEUE.md).
+
 > 이 문서가 **선택의 종류, 선택이 저장되는 방식, 다섯 챕터를 건너 결과를
 > 회수하는 규칙**을 소유한다. 장면의 길이와 연출 등급은
 > [`SCENE_TIER.md`](SCENE_TIER.md), 인물·세계 사실은

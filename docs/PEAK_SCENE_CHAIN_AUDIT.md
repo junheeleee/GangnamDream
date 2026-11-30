@@ -1,5 +1,7 @@
 # Tier-1 정점 체인 감사
 
+> [역사] 해당 시점의 계획·계측·판정 기록이며 현재 착수·출시 근거가 아니다.
+
 > 기준일: 2026-07-18 · 정본: `docs/ROMANCE_SYSTEM.md` §8 · 재현: `python3 tools/peak_scene_chain_audit.py --markdown`
 
 > **2026-08-03 주의:** 아래 `2~4링크·대사 2`와 `32/32 PASS`는 과거

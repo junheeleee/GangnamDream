@@ -1,5 +1,7 @@
 # P0 Art Master Production
 
+> [역사] 해당 시점의 계획·계측·판정 기록이며 현재 착수·출시 근거가 아니다.
+
 > Status: 1 of 52 P0 active rasters promoted. A promoted file is not permission to batch-process anatomy, lettering, reflections, or recurring props.
 
 ## Pilot Result

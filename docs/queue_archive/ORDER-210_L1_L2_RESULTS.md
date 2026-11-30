@@ -27,7 +27,7 @@ M07~M60 exact ID 교집합0은 일반 사건의 비도달이나 플레이 완료
 카지노 문의/발신/미회신, 경마 관전/조사/실제 베팅/반사실 환급,
 친구와의 실제 통화/미래 제안·회사 투자금의 소유를 구분했다.
 조건·효과 금액·시점·승식·콜백 회고의 원문 부채는
-[활성 사양](../queue_active/ORDER-210.md)의 원문별 경계를 유지한다.
+[활성 사양](../queue_backlog/ORDER-210.md)의 원문별 경계를 유지한다.
 KO/EN·gameplay·runtime·save·font·public·human_gates 변경0.
 
 ## 독립 L2와 최종 본문

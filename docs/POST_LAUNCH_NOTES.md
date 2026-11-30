@@ -1,5 +1,7 @@
 # POST_LAUNCH_NOTES — v1.x/DLC/차기작 백로그 (동결 후 아이디어는 전부 여기)
 
+> [정본] 이 문서의 담당 범위에 한한다. 출시 결정·실행 우선순위는 [DECISIONS](DECISIONS.md)와 [실행 큐](CODEX_QUEUE.md).
+
 ## 대화 밖 조작 계층 1개 — 출시 후 후보 (2026-10-16)
 
 [DECISIONS 2026-10-16](DECISIONS.md)에서 사용자가 A(서사 게임으로 출시)를 골랐고, B는 여기로 넘어왔다.

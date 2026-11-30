@@ -1,5 +1,7 @@
 # Reference System Verdicts — 무엇을 가져오고 무엇을 버리는가
 
+> [정본] 이 문서의 담당 범위에 한한다. 출시 결정·실행 우선순위는 [DECISIONS](DECISIONS.md)와 [실행 큐](CODEX_QUEUE.md).
+
 Updated: 2026-08-11
 
 ## 목적과 경계
