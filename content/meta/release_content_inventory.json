@@ -478,10 +478,10 @@
         "tags": ["gambling", "addiction"],
         "tokens_ko": ["도박", "베팅", "카지노", "경마", "마권", "바카라", "블랙잭", "룰렛", "슬롯", "홀덤", "다이사이", "식보"],
         "tokens_en": ["gambl", "betting", "casino", "racetrack", "baccarat", "blackjack", "roulette", "slot machine", "hold'em", "sic bo"],
-        "expected_event_count": 145,
+        "expected_event_count": 144,
         "expected_file_count": 42,
-        "expected_ids_sha256": "a0c7ae1abfb1e196977616efd7ba6ece712ecb8e8e49c836694976a1a0e097b5",
-        "expected_content_sha256": "99343321111bb1012491a319496ea8920998a0acbb8e93531c0ee539806c693b"
+        "expected_ids_sha256": "7e5edb99f2cabc5eb0aa88427171145cc1e42feccc5ca7c27130afb0e4465117",
+        "expected_content_sha256": "0ad25406a0ff9f0f3dc84f08db221a10f4ceaad97eb8a21cd04247c3a5c8e8b7"
       },
       "facts": [
         {
@@ -640,7 +640,7 @@
         "categories": ["anxiety"], "tags": ["anxiety"],
         "tokens_ko": ["공포", "두려", "무서", "겁이", "협박", "위협", "불안", "공황", "악몽", "위독", "돌아가셨", "사망", "임종", "애도"],
         "tokens_en": ["terror", "afraid", "fear", "threat", "anxiety", "panic", "nightmare", "critically ill", "passed away", "death", "grief"],
-        "expected_event_count": 134, "expected_file_count": 49, "expected_ids_sha256": "4e39b6ef8ed852dc057f0f6cdffa9d059a2a3af1f26c54d2d0134c922b6ba19e", "expected_content_sha256": "6ee8b43b71fa85a2f558aaae269ef4b7e588d8546b5736281e841d3b185e6626"
+        "expected_event_count": 134, "expected_file_count": 49, "expected_ids_sha256": "4e39b6ef8ed852dc057f0f6cdffa9d059a2a3af1f26c54d2d0134c922b6ba19e", "expected_content_sha256": "1abc9e7eb6a9d992375ce3c0b17069f910d22c9fd1a34268b9acee6e0f908e22"
       },
       "facts": [
         {

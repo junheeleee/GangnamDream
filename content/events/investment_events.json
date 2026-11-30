@@ -1248,7 +1248,7 @@
   {
     "id": "inv_crypto_mania",
     "title": "코인 광풍",
-    "description": "SNS 피드가 코인 얘기로 도배됐다. 고등학교 동창이 코어코인으로 3000만 원 벌었다는 다온 상태 메시지를 올렸다. 직장 후배는 점심 때마다 코인 얘기만 한다. 나만 모르는 건가, 나만 뒤처진 건가. {name}은 처음으로 업비트 앱을 깔아봤다.",
+    "description": "고등학교 동창이 다온 프로필에 코어코인으로 3천만원을 벌었다고 써 놨다. 점심을 먹는 동안 그 캡처가 단톡방에 또 올라왔다.\n\n{name}은 김칫국물이 묻은 엄지를 냅킨에 닦고 코어코인 시세를 열었다.",
     "category": "gambling",
     "rarity": "common",
     "weight": 3.5,
@@ -1266,7 +1266,7 @@
     "cooldown": 16,
     "choices": [
       {
-        "text": "소액만 참여해본다 — FOMO를 달랜다",
+        "text": "최대 50만원어치 매수를 신청한다",
         "effects": {
           "gambling_tendency": 8,
           "addiction_tendency": 10,
@@ -1274,26 +1274,26 @@
           "tint": -2
         },
         "market_buy": {"asset_id": "bitcoin", "amount": 500000},
-        "result_text": "50만 원을 넣었다. 처음엔 두 배가 됐다.\n그리고 반 토막. 다시 조금 올라와서 -30%에 멈췄다.\n팔아야 하는데, 손에 안 잡혔다.\n코인의 마력은 그거였다. 손절이 불가능하다.",
+        "result_text": "매수 금액을 보고 버튼을 눌렀다. 식판을 반납하러 일어설 때도 폰은 손에 들고 있었다.",
         "route": "unorthodox"
       },
       {
-        "text": "관망한다 — 광풍은 언제나 끝이 있다",
+        "text": "시세 창을 닫는다",
         "effects": {
           "investment_skill": 4,
           "mental": 9
         },
-        "result_text": "두 달 뒤 코인 시장이 42% 빠졌을 때 동창의 다온 상태 메시지가 조용해졌다.\n{name}은 아무 말도 안 했다.\n때로 가장 좋은 투자는 안 하는 것이다.",
+        "result_text": "폰을 뒤집어 놓고 남은 밥을 긁어 먹었다. 식판 밑으로 단톡방 진동이 한 번 더 울렸다.",
         "route": "orthodox"
       },
       {
-        "text": "FOMO를 끊고 제대로 공부한다",
+        "text": "백서를 찾아 읽는다",
         "effects": {
           "investment_skill": 5,
           "mental": 4,
           "intelligence": 4
         },
-        "result_text": "블록체인 백서를 읽었다. 기술은 흥미로웠다.\n{name}은 수첩 첫 장에 한 줄을 적었다. '이해 못 하면 넣지 않는다.'\n밑줄은 두 번 그었다."
+        "result_text": "백서에서 모르는 단어를 길게 눌렀다. 뜻을 읽어도 그 위 문장이 풀리지 않아 첫 줄부터 다시 읽었다."
       }
     ]
   },
@@ -2358,7 +2358,7 @@
     "cooldown": 12,
     "choices": [
       {
-        "text": "일부만 레버리지로 — 30% 정도는 괜찮겠지",
+        "text": "3배 레버리지 매수 주문을 넣는다",
         "effects": {
           "investment_skill": 2,
           "luck": -1,
@@ -2366,7 +2366,7 @@
         },
         "market_buy": {"asset_id": "kospi_3x", "cash_ratio": 0.3, "min": 15000, "max": 10000000},
         "tendency": {"invest": 4},
-        "result_text": "30%를 3배 레버리지에 넣었다.\n그건 사실상 전체 포트의 90%를 한 방향에 거는 것과 같았다."
+        "result_text": "매수를 눌렀다. 화면 한쪽에는 아직 그 영상이 떠 있었다. 소리를 끄자 손가락으로 책상을 두드리는 소리가 들렸다."
       },
       {
         "text": "안 한다 — 댓글에 손실 얘기는 없다",
@@ -2401,13 +2401,13 @@
       {
         "conditions": {"min_mental": 40},
         "body_blocked_cue": "market",
-        "text": "공포를 이용한다. 분할 매수 기회다",
+        "text": "국내 지수 ETF에 매수 주문을 넣는다",
         "effects": {
           "investment_skill": 3,
           "intelligence": 2,
           "mental": -8
         },
-        "result_text": "공포 속에서 분할 매수 주문을 넣었다.\n체결 알림이 세 번 울렸다. 화면의 숫자는 여전히 빨갰다.",
+        "result_text": "국내 지수 ETF 주문창에서 매수를 눌렀다. 단톡방 메시지가 화면 위를 가로질렀다. 엄지로 밀어 버리고 호가창을 다시 봤다.",
         "market_buy": {
           "asset_id": "kospi_etf",
           "cash_ratio": 0.3,
@@ -2481,7 +2481,7 @@
   {
     "id": "goshiwon_invest_night",
     "title": "고시원 밤의 투자",
-    "description": "새벽 2시.\n\n2평짜리 고시원 방에서 노트북을 켰다.\n\n미국 장이 열리는 시간이었다.\n위에서는 누군가의 코 고는 소리.\n옆방에서는 키보드 소리.\n\n{name}은 호가창을 봤다.",
+    "description": "새벽 두 시. 고시원 방에 노트북을 펼쳤다. 벽 너머 키보드 소리가 뚝 그쳤다.\n\n미국 장은 아직 열려 있었다. {name}이 호가창을 보는데 옆방에서 콘센트 뽑는 소리가 났다.",
     "category": "investment",
     "rarity": "common",
     "weight": 8,
@@ -2498,17 +2498,17 @@
     "cooldown": 10,
     "choices": [
       {
-        "text": "오늘 밤 매매하지 않는다 — 감정적 결정은 독",
+        "text": "노트북을 닫는다",
         "effects": {
           "mental": 5,
           "intelligence": 1
         },
-        "result_text": "노트북을 닫았다.\n새벽 감정으로 내린 결정은 항상 후회했다."
+        "result_text": "덮개를 내리자 방이 깜깜해졌다. 이불 밖으로 뻗은 손에 충전선이 걸렸다."
       },
       {
         "conditions": {"min_mental": 40},
         "body_blocked_cue": "overnight_order",
-        "text": "매수한다 — 하락한 채로 아침을 맞을 수 없다",
+        "text": "나스닥 매수 주문을 넣는다",
         "effects": {
           "investment_skill": 1,
           "health": -3,
@@ -2516,7 +2516,7 @@
         },
         "market_buy": {"asset_id": "nasdaq", "cash_ratio": 0.1, "min": 50000, "max": 1000000},
         "tendency": {"invest": 4},
-        "result_text": "샀다. 그리고 새벽 4시에 잠들었다.\n다음날 -3%. 피로와 손실이 함께 쌓였다."
+        "result_text": "매수 버튼을 누르고도 노트북을 덮지 못했다. 새벽 네 시에야 화면을 끄고 누웠다. 벽 너머는 오래전부터 조용했다."
       }
     ]
   },

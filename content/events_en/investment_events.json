@@ -499,19 +499,19 @@
   {
     "id": "inv_crypto_mania",
     "title": "Crypto Mania",
-    "description": "The whole social feed is crypto. High school classmate posted a KakaoTalk status about making 30 million won on Corecoin. A junior at work talks about nothing but coins at lunch. Am you the only one who doesn't know? Am you falling behind? {name} downloaded the Upbit app for the first time.",
+    "description": "An old classmate had put his Corecoin winnings on his Daon profile. Thirty million won, he claimed. Over lunch the same screenshot came round the group chat again.\n\n{name} wiped kimchi juice off his thumb and opened the Corecoin quote.",
     "choices": [
       {
-        "text": "Get in a little — quiet the FOMO.",
-        "result_text": "Put in 500,000 won. First it doubled.\nThen halved. Crept back up to -30%.\nShould sell — hand wouldn't move.\nThat was the pull of crypto. The stop-loss becomes impossible."
+        "text": "Place a buy order for up to ₩500,000",
+        "result_text": "He checked the amount and tapped Buy. When he got up to return his tray, the phone was still in his hand."
       },
       {
-        "text": "Watch. Every mania has an ending.",
-        "result_text": "Two months later, when the crypto market fell 42%, the classmate's KakaoTalk status went quiet.\n{name} said nothing.\nSometimes the best investment is not investing."
+        "text": "Close the quote",
+        "result_text": "He set the phone face down and scraped up the rest of his rice. Another buzz from the group chat rattled his tray."
       },
       {
-        "text": "Cut the FOMO and actually study it.",
-        "result_text": "Read a blockchain whitepaper. The technology was interesting.\n{name} wrote one line on the notebook's first page: 'If I don't understand it, I don't put money in.'\nUnderlined it twice."
+        "text": "Look up the white paper",
+        "result_text": "He pressed and held a word he didn’t know. Even with the definition, the sentence above it made no sense. He went back to the first line."
       }
     ]
   },
@@ -827,8 +827,8 @@
     "description": "The YouTube algorithm served it up.\n'3x Leveraged ETF, 280% Return in One Year'\n\nThe comments were ecstatic; several wrote 'I did it too.'\n\n{name} pulled out the calculator.\nMultiply what you have now by three.",
     "choices": [
       {
-        "text": "Just a portion in leverage — 30% should be fine",
-        "result_text": "You put 30% into a 3x leveraged fund.\nThat was effectively betting 90% of the whole portfolio on one direction."
+        "text": "Place a buy order for the 3× ETF",
+        "result_text": "He pressed Buy. The video was still playing in the corner of the screen. When he muted it, he could hear his fingers tapping the desk."
       },
       {
         "text": "Skip it — the comments never mention the losses",
@@ -842,8 +842,8 @@
     "description": "The market was collapsing.\n\nShock from U.S. jobs data. Circuit breakers triggered.\n\nSocial media was flooded with 'I sold everything' and 'It's already too late.'\n{name}'s portfolio was a wall of bright red numbers too.",
     "choices": [
       {
-        "text": "Use the fear. A chance to buy in tranches",
-        "result_text": "He placed split buy orders into the fear.\nThe fill alert chimed three times. The numbers on the screen were still red."
+        "text": "Place a buy order for the Korean index ETF",
+        "result_text": "He pressed Buy on the Korean index ETF. A group chat message slid across the top of the screen. He swiped it away and went back to the quotes."
       },
       {
         "text": "Sell everything. Protect the principal",
@@ -873,15 +873,15 @@
   {
     "id": "goshiwon_invest_night",
     "title": "An Investing Night in the Goshiwon",
-    "description": "2 a.m.\n\nIn a two-pyeong goshiwon room, you turned on the laptop.\n\nIt was the hour the U.S. Market opened.\nUpstairs, someone snoring.\nNext door, the clatter of a keyboard.\n\n{name} watched the order book.",
+    "description": "Two in the morning. He opened his laptop in the goshiwon. On the other side of the wall, the typing stopped.\n\nThe US market was still open. As {name} watched the quotes, someone next door pulled a plug from the wall.",
     "choices": [
       {
-        "text": "Don't trade tonight — emotional decisions are poison",
-        "result_text": "You closed the laptop.\nDecisions made on late-night emotion always ended in regret."
+        "text": "Close the laptop",
+        "result_text": "The lid came down and the room went dark. He reached out from under the duvet and caught his hand on the charging cable."
       },
       {
-        "text": "Buy — I can't face morning while it's still down",
-        "result_text": "You bought. And fell asleep at 4 a.m.\nThe next day, -3%. Exhaustion and losses piled up together."
+        "text": "Place a Nasdaq buy order",
+        "result_text": "After pressing Buy, he left the laptop open. It was four before he switched off the screen and lay down. Next door had been quiet for hours."
       }
     ]
   },
