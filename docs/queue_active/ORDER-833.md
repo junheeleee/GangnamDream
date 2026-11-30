@@ -2,7 +2,7 @@
 
 #### [~] ORDER-833 · C2/C3
 
-833 원고·연속성, 830 연출. [x] W144 이후 카페 전화·한강 산책 회상([검수](../WORK_LOG.md#2026-11-30)). 다음은 W186 이후 진료·휴식 연기 회상을 지하철에서 내린 세 갈래와 대조한다.
+[~] 착수 — 만지는 파일: 5언어 `callback_events_44.json`의 `callback_went_hospital_echo`·`callback_ignored_body_echo` 도입·선택·결과 10곳, `content/meta/full_game_localization.json` 해당 수용, CLAUDE.md·WORK_LOG·큐·이 사양. W186과 앞선 진료·식사·연기 세 갈래를 검증한다.
 
 [3~5년 차 인계](../queue_backlog/ORDER-833-Y3-Y5-HANDOFF.md).
 
@@ -10,12 +10,7 @@
 
 ### [x] 2026-11-22 W188 P0 1단위 — 사망 통보·회수·W190 유품
 
-830 구현 마감 `43ff314` 뒤 착수. 정확한34경로·문구·검사·분업은
-[선언/증거](../queue_archive/ORDER-833-FATHER-P0-EVIDENCE.md)가 소유한다.
-5언어의 사망시각 모순과 엔딩UI·콜백을 먼저 정합하고, W190 기존 두 root에
-사망 전용 유품 장면1개를 같은 장소/3선택으로 넣는다. 의료2-of-3·terminal writer·
-500만원·효과/저장/기존 선택종류/후속edge는 이 단위에서 보존한다. 중복 딜레마 제거는
-구 pending 두 경로·read_receipt·KTX컷 호환을 고정한 다음 단위이며 P0 전체완료가 아니다.
+W188 원문·선택·효과·저장 경계는 [선언/증거](../queue_archive/ORDER-833-FATHER-P0-EVIDENCE.md)에 보존.
 
 사망시각·콜백·엔딩은5언어 정합, 공식51target 수용·독립 전수 대조·컴파일69와
 의료/생사 격리 검사 통과. [유품T1](../queue_archive/ORDER-833-W190-BELONGINGS.md)도 그림2·조건부연출/종이·5언어60경로/렌더40컷 독립GO. 청취/사람OPEN, 다음3~5년잔여P0.
