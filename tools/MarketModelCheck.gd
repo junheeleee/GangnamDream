@@ -9,8 +9,9 @@ extends Node
 ## engine's own cycles and drift. The approved demo market is pinned: the same
 ## seed must give the same 24 months of prices as before the repair.
 ## `market_boom` in a full run raises fear/greed instead of netting -5. A
-## monthly saver who reads the cycle ends at least 30% above one who only
-## buys the index (cycle strength 1.5x in a full run).
+## monthly saver with the engine's true phase as an oracle ends at least
+## 30% above the index at the median (1.5x phase bias in the full run).
+## --paired-market-orders separately measures real fills from visible charts.
 ## ORDER-835 E5: 30억 needs reading, not nerve. With 125만 saved a month and
 ## the crypto board open from M14, a saver who puts everything into the meme
 ## coin and never sells reaches 30억 in about 1% of seeds and ends below the
@@ -169,6 +170,8 @@ func _compare_visible_orders() -> void:
 		pairs.append(row)
 	board.free()
 	driver.free()
+	_expect(better * 2 > SEEDS and better_than_shifted * 2 > SEEDS,
+			"visible timing must beat index saving and shifted decisions on a majority of paired markets")
 	var medians := {}
 	for strategy in market_medians:
 		var values: Array = market_medians[strategy]

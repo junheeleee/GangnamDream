@@ -4918,6 +4918,7 @@
         "systems/FullStoryFlow.gd",
         "systems/InvestmentSystem.gd",
         "scenes/MainGame.gd",
+        "tools/FullStoryPolicyRun.gd",
         "tools/TradingFloorFullStoryCheck.gd",
         "tools/TradingFloorFullStoryCheck.tscn"
       ]
@@ -4925,7 +4926,7 @@
     {
       "tool": "tools/MarketModelCheck.tscn",
       "godot": true,
-      "why": "839 T0 정식판 시장: 공포·탐욕 평균 회귀·뉴스 기대값 0으로 5년 하락장 고착 없음(지수 중앙값·하락장 비중·ETF 5년 배율), 체험판 시장 24개월 가격 지문 고정, market_boom 정식판 충격 생략",
+      "why": "839 정식판 시장 회귀, 같은 시드의 상승·중립·하락 시세 차이와 국면 성분 1.5배, 체험판 시장 24개월 가격 지문, market_boom 충격 생략",
       "paths": [
         "systems/InvestmentSystem.gd",
         "autoloads/NewsManager.gd",
