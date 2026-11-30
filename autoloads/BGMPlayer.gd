@@ -772,8 +772,8 @@ func play_scene_paragraph_music(ev: Dictionary, cg_id: String, paragraph_index: 
 
 ## 842 리뷰(곡 교체 줄이기): 일상 장면의 분위기 큐는 장면마다 새 곡으로 갈아타지
 ## 않는다. 이미 곡이 흐르면 그 곡을 잇고, 곡이 없으면 한 달에 두 번까지만
-## 들어온다. 인물·연애·상실·결혼·수첩 큐는 의미가 있어 항상 들어온다.
-const MOOD_CUE_KEYS: Array[String] = ["survival", "ambition", "crisis", "family", "reckoning", "wonder"]
+## 들어온다. 인물·연애·상실·결혼·수첩과 결정의 reckoning·경이의 wonder 큐는 항상 들어온다.
+const MOOD_CUE_KEYS: Array[String] = ["survival", "ambition", "crisis", "family"]
 const MOOD_CUE_STARTS_PER_MONTH := 2
 var _mood_cue_month: int = -1
 var _mood_cue_starts: int = 0
