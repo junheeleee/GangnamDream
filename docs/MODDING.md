@@ -491,6 +491,7 @@ python3 tools/generate_mod_manifest.py --check
 | cg | `cg_ending_late_call` | `cg/ending_late_call_v1.png` | 1280x800 |
 | cg | `cg_ending_lonely_rich` | `cg/ending_lonely_rich_v1.png` | 1280x800 |
 | cg | `cg_ending_mental_break` | `cg/ending_mental_break_v1.png` | 1280x800 |
+| cg | `cg_ending_next_hand` | `cg/ending_next_hand.png` | 1280x800 |
 | cg | `cg_ending_ordinary_life` | `cg/ending_ordinary_life_v1.png` | 1280x800 |
 | cg | `cg_ending_orthodox_hollow` | `cg/ending_orthodox_hollow_v2.png` | 1280x800 |
 | cg | `cg_ending_orthodox_pinnacle` | `cg/ending_orthodox_pinnacle_v1.png` | 1280x800 |

@@ -6,8 +6,9 @@ extends Node
 ## 이렇게 하면 이미지가 한 장도 없어도 게임이 정상 동작한다.
 
 const CAST_VISUAL_YEARS_PATH := "res://content/meta/cast_visual_years.json"
-# These ordered prop inserts are scene timing states, not collectible CG pages.
+# In-scene inserts and alternate ending frames are excluded from gallery totals.
 const NARRATIVE_ONLY_CG_IDS := [
+	"cg_ending_next_hand",
 	"cg_final_week_phone_dark", "cg_final_week_phone_green",
 	"cg_final_father_record_goshiwon_open", "cg_final_father_record_goshiwon_closed",
 	"cg_final_father_record_general_open", "cg_final_father_record_general_closed",
@@ -402,6 +403,7 @@ const CG = {
 	"cg_ending_gangnam_dream": "res://assets/cg/ending_gangnam_dream.png",
 	"cg_ending_empty_house":   "res://assets/cg/ending_empty_house.png",
 	"cg_ending_crypto_ghost":  "res://assets/cg/ending_crypto_ghost.png",
+	"cg_ending_next_hand": "res://assets/cg/ending_next_hand.png",
 	"cg_ending_full_circle": "res://assets/cg/ending_full_circle_v1.png",
 	"cg_ending_gangnam_dream_white": "res://assets/cg/ending_gangnam_dream_white_v2.png",
 	"cg_ending_with_daeun": "res://assets/cg/ending_with_daeun_v1.png",

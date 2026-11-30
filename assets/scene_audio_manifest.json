@@ -635,6 +635,7 @@
     "cg_ending_father": {"ambience": "hospital"},
     "cg_ending_gangnam_dream": {"ambience": "apartment"},
     "cg_ending_empty_house": {"ambience": "apartment"},
+    "cg_ending_next_hand": {"ambience": "room"},
     "cg_ending_crypto_ghost": {"ambience": "room"},
     "cg_romance_sea_daeun": {"ambience": "seaside"},
     "cg_romance_sea_jiyeon": {"ambience": "seaside"},

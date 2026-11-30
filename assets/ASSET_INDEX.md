@@ -807,6 +807,10 @@ weather, romance, and historical portraits remain fixed.
   - Empty House ending CG: the same Gangnam success space, but with Minjun alone, a dark table, unused second cup, and cold city light.
   - Use only for `empty_house`; it should read as success without anyone left to show it to.
 
+- `assets/cg/ending_next_hand.png`
+  - Gambling ruin, “The Next Hand”. A raised spoon and a coin on the race form share the middle of the frame. The rice and soup sit untouched in Minjun’s room.
+  - Generated for this game against its existing crypto and recovery frames, 1280×800. The gambling variant of `crypto_ghost` selects it.
+
 - `assets/cg/ending_crypto_ghost.png`
   - Crypto Ghost ending CG: cramped late-night trading den, abstract chart light, phone in hand, cluttered desk, and exhausted Minjun.
   - Use only for `crypto_ghost`; charts must stay abstract with no readable exchange text or real crypto logos.

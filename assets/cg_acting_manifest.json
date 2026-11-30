@@ -222,6 +222,14 @@
         {"id": "minjun", "gaze_target": "His hands and the unoccupied room", "pose_support": "Head, shoulders, and seated torso collapse inward."}
       ]
     },
+    "cg_ending_next_hand": {
+      "path": "assets/cg/ending_next_hand.png",
+      "camera_role": "table_height_three_quarter",
+      "story_action": "Minjun leaves his spoon suspended over cold soup and slides a coin across a race form.",
+      "actors": [
+        {"id": "minjun", "gaze_target": "The coin under his fingertips", "pose_support": "One hand holds the spoon while the other presses a single coin against the paper."}
+      ]
+    },
     "cg_ending_crypto_ghost": {
       "path": "assets/cg/ending_crypto_ghost.png",
       "camera_role": "distant_observer",

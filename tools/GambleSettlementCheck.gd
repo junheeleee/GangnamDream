@@ -155,6 +155,10 @@ func _check_ending() -> void:
 	_expect(str(shown.get("id", "")) == "crypto_ghost" and str(shown.get("title", "")) != str(base.get("title", ""))
 		and shown.has("gamble_subtitle") and not shown.has("description_if_known"),
 		"a gambling run's ruin ending keeps the crypto text")
+	_expect(mg.call("_get_ending_cg_path", shown) == "res://assets/cg/ending_next_hand.png"
+		and ResourceLoader.exists("res://assets/cg/ending_next_hand.png")
+		and mg.call("_get_ending_cg_path", base) == "res://assets/cg/ending_crypto_ghost.png",
+		"the gambling and trading ruin must retain distinct authored frames")
 	var trader := _receipts([-100000])
 	trader["racetrack_visited"] = true
 	for i in range(3):

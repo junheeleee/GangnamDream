@@ -22237,7 +22237,7 @@ var _drawer_truth_tween: Tween
 
 ## ORDER-840 G4: a full run whose money went through the tables sees the ruin
 ## ending (crypto_ghost) with its gambling title, text and subtitle. The id,
-## grade, route and CG stay the same.
+## grade and route stay the same.
 func _gamble_ending_display(ending: Dictionary) -> Dictionary:
 	if str(ending.get("id", "")) != "crypto_ghost" or not FULL_STORY_FLOW.is_full_run() \
 			or not GAMBLE_SETTLEMENT.is_gamble_run(GameState.flags):
@@ -22247,6 +22247,7 @@ func _gamble_ending_display(ending: Dictionary) -> Dictionary:
 	shown["title"] = str(words["title"])
 	shown["description"] = str(words["description"])
 	shown["gamble_subtitle"] = str(words["subtitle"])
+	shown["cg"] = "cg_ending_next_hand"
 	shown.erase("description_if_known")
 	return shown
 

@@ -1401,6 +1401,14 @@
     {
       "kind": "cg",
       "ids": [
+        "cg_ending_next_hand"
+      ],
+      "relative_path": "cg/ending_next_hand.png",
+      "resolution": "1280x800"
+    },
+    {
+      "kind": "cg",
+      "ids": [
         "cg_ending_ordinary_life"
       ],
       "relative_path": "cg/ending_ordinary_life_v1.png",

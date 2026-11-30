@@ -39,7 +39,7 @@ Updated: 2026-07-24
 | `burnout` | 즉시 실패, 응급 관찰 침상. 링거 손과 닿지 않는 휴대폰만 1인칭으로 보인다. | `assets/cg/ending_burnout_v1.png` |
 | `mental_break` | 38세, 정신건강의학과. 깍지 낀 손을 내려다보며 처음 도움을 청한다. | `assets/cg/ending_mental_break_v1.png` |
 | `bankruptcy` | 즉시 실패, 정본 고시원. 계산을 멈추고 추심 전화를 거절한다. | `assets/cg/ending_bankruptcy_v2.png` |
-| `crypto_ghost` | 즉시 실패, 정본 고시원. 휴대폰과 낡은 노트북이 현실을 대신한다. | `assets/cg/ending_crypto_ghost.png` |
+| `crypto_ghost` | 즉시 실패, 정본 고시원. 코인 손실은 휴대폰과 노트북, 도박 이력의 ‘다음 판’은 식은 밥과 숟가락, 출전표 위 동전이다. | `assets/cg/ending_crypto_ghost.png` · `assets/cg/ending_next_hand.png` |
 | `startup_exit` | 38세, 작은 창업 회의실. 인수 계약 서명 뒤 펜을 놓고 숨을 고른다. | `assets/cg/ending_startup_exit_v1.png` |
 | `political_fix` | 38세, 의원회관 사무실. 서류철을 들고 복도와 서울을 함께 본다. | `assets/cg/ending_political_fix_v1.png` |
 | `lonely_rich` | 38세, 강남 네 자리 식탁. 1인분과 세 빈 의자 앞에 휴대폰을 뒤집는다. | `assets/cg/ending_lonely_rich_v1.png` |
