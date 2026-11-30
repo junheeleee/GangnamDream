@@ -119,15 +119,15 @@ def check_month_cash_collectors(check, contract, inventory):
     if not feature_functions:
         check(not inventory.errors and
               inventory.stats.get("parameter_supplemental_month_cash_money_calls") == 0 and
-              inventory.stats.get("parameter_raw_candidates") == 56 and
+              inventory.stats.get("parameter_raw_candidates") == 55 and
               inventory.stats.get("parameter_money_formatter_migrations") == 2,
               "actual collector supports current whole-feature absence")
         return
     check(not inventory.errors and
           inventory.stats.get("parameter_supplemental_month_cash_money_calls") == 2 and
-          inventory.stats.get("parameter_raw_candidates") == 56 and
+          inventory.stats.get("parameter_raw_candidates") == 55 and
           inventory.stats.get("parameter_money_formatter_migrations") == 2,
-          "actual collector registers two later money calls without rewriting raw-56")
+          "actual collector registers two later money calls outside the shared UI expression registry")
 
     def collect(changed):
         with month_cash_source_view(changed):

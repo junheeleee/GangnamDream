@@ -123,6 +123,22 @@ func _check_input_actions() -> void:
 		"gd_major_prev", "gd_major_next", "gd_secondary", "gd_details",
 	]:
 		_expect(InputMap.has_action(action), "InputMap action missing: %s" % action)
+	# Probe real JoypadButton indices, including the negative cases. A shoulder
+	# must never match both tab navigation and a simulation advance.
+	var button_contract := {
+		JOY_BUTTON_A: "ui_accept", JOY_BUTTON_B: "ui_cancel",
+		JOY_BUTTON_LEFT_SHOULDER: "gd_tab_prev", JOY_BUTTON_RIGHT_SHOULDER: "gd_tab_next",
+		JOY_BUTTON_RIGHT_STICK: "gd_next_month", JOY_BUTTON_START: "gd_menu",
+		JOY_BUTTON_BACK: "", JOY_BUTTON_GUIDE: "",
+	}
+	for index: int in button_contract:
+		var press := InputEventJoypadButton.new()
+		press.device = 1
+		press.button_index = index as JoyButton
+		press.pressed = true
+		for action in ["ui_accept", "ui_cancel", "gd_tab_prev", "gd_tab_next", "gd_next_month", "gd_menu"]:
+			_expect(press.is_action_pressed(action) == (button_contract[index] == action),
+				"raw pad button %d has incorrect binding for %s" % [index, action])
 	var keyboard_contract := {
 		"gd_tab_prev": KEY_Q,
 		"gd_tab_next": KEY_E,
@@ -253,8 +269,36 @@ func _check_settings_surface() -> void:
 		var focused := get_viewport().gui_get_focus_owner()
 		_expect(focused != null and overlay.is_ancestor_of(focused),
 			"settings overlay did not assign controller/keyboard focus")
-	menu.call("_close_settings_popup")
-	await get_tree().process_frame
+	await _press_joy(JOY_BUTTON_B)
+	_expect(not is_instance_valid(menu.get("_settings_overlay")),
+		"East did not close title settings")
+	var guide_button: Button = menu.find_child("PlayerGuide", true, false)
+	if is_instance_valid(guide_button):
+		guide_button.grab_focus()
+		await _press_joy(JOY_BUTTON_A)
+		await get_tree().process_frame
+		await get_tree().process_frame
+		var guide := menu.get("_guide") as TutorialOverlay
+		_expect(is_instance_valid(guide), "South did not open the player guide")
+		if is_instance_valid(guide):
+			await _major_axis_value(JOY_AXIS_TRIGGER_RIGHT, 0.7)
+			await _major_axis_value(JOY_AXIS_TRIGGER_RIGHT, 0.95)
+			_expect(guide._slide_idx == 1, "a held trigger must turn exactly one guide page")
+			await _major_axis_value(JOY_AXIS_TRIGGER_RIGHT, 0.0)
+			await _major_axis_value(JOY_AXIS_TRIGGER_RIGHT, 0.7)
+			await _major_axis_value(JOY_AXIS_TRIGGER_RIGHT, 0.0)
+			await _major_axis_value(JOY_AXIS_TRIGGER_RIGHT, 0.7)
+			_expect(guide._slide_idx == 2 and is_instance_valid(menu.get("_guide")),
+				"paging past the last guide page closed it")
+			await _major_axis_value(JOY_AXIS_TRIGGER_RIGHT, 0.0)
+			await _major_axis_value(JOY_AXIS_TRIGGER_LEFT, 0.7)
+			await _major_axis_value(JOY_AXIS_TRIGGER_LEFT, 0.0)
+			_expect(guide._slide_idx == 1, "left trigger did not go back one page")
+			await _press_joy(JOY_BUTTON_B)
+			await get_tree().process_frame
+			_expect(not is_instance_valid(menu.get("_guide"))
+				and get_viewport().gui_get_focus_owner() == guide_button,
+				"East must return from the guide to its original title command")
 	menu.queue_free()
 	await get_tree().process_frame
 

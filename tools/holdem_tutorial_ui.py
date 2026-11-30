@@ -29,9 +29,9 @@ READER_FUNCTIONS = {
         "_show": "e1d0f1b3dd60476039b1e3160c65870bfcc61f89d796dffbe942f6da2c8df798",
         "_localized_slide": "641fb1af660cb01ea5f1589034329f3dbbd49bc43d4a79f6459bb0c038f2fb72",
         "_clean_body_for_surface": "37e850ef1dfe28ac9a22bc988ef7e7a7a108c04743f3af279d92a8653b3903ab",
-        "_ready": "62fd941da2a891dccf02d3a176b612ecca1954ec73fc299f57ad48f533f4e627",
-        "_build_ui": "ece1618ccbd5570be190871a62ffe76a7d4661754298712bb7a097bfe34fa259",
-        "_show_slide": "882f6514bc612358544d73a02f2fe6055c2b22ec86d946785372455db43d098a",
+        "_ready": "35f06d88fc2a89e0ea52d96e19c8bdb815b07257d5ca2e6001457bdab844fdbe",
+        "_build_ui": "fcb76cf117c5bc7a59fd127d4dfe22fc9a9bd4b0f2b63c286b572678bcb0121b",
+        "_show_slide": "a82e972f416360c8cb115d6c4f6dd2f44acb8b2f28cc85a6e01d11f3e1839195",
         "_on_next": "2f89695449028bf18625b42e9afab2ad08d53bd4a439e67eb08f73a2230e31cd",
     },
     LOCALE_PATH: {

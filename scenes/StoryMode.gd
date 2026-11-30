@@ -401,6 +401,7 @@ const REMOTE_PORTRAIT_CHOICE_SHIFT_X := 34
 static var _auto_enabled_session: bool = false
 
 func _ready():
+	ControllerHints.input_mode_changed.connect(_refresh_story_input_hints.unbind(2))
 	SceneTransition.set_playtest_marker_context(
 		SceneTransition.PLAYTEST_MARKER_CONTEXT_STORY)
 	_read_only_replay = GameState.story_replay_mode
@@ -1289,13 +1290,25 @@ func _build_dialogue_log_button() -> void:
 	add_child(_dialogue_log_button)
 	_refresh_dialogue_log_button(true)
 
-func _build_story_audio_settings_button() -> void:
-	_audio_settings_button = Button.new()
-	_audio_settings_button.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+func _refresh_story_input_hints() -> void:
+	_refresh_continue_hint_text()
+	_refresh_auto_button()
+	_refresh_dialogue_log_button()
+	if is_instance_valid(_audio_settings_button):
+		_refresh_settings_shortcut()
+
+func _refresh_settings_shortcut() -> void:
 	_audio_settings_button.text = _tr("설정", "Settings")
+	if ControllerHints.is_pad_active():
+		_audio_settings_button.text += "  [%s]" % ControllerHints.start_btn()
 	_audio_settings_button.tooltip_text = LocaleManager.ui_format(
 		"장면 설정 (%s)", "Scene settings (%s)",
 		ControllerHints.start_btn(), ControllerHints.start_btn())
+
+func _build_story_audio_settings_button() -> void:
+	_audio_settings_button = Button.new()
+	_audio_settings_button.set_anchors_preset(Control.PRESET_TOP_RIGHT)
+	_refresh_settings_shortcut()
 	_audio_settings_button.focus_mode = Control.FOCUS_NONE
 	_audio_settings_button.z_index = 74
 	_register_story_font(_audio_settings_button, "font_size", 14)
@@ -3640,14 +3653,8 @@ func _set_story_language(raw_language: String) -> void:
 			_refresh_chapter_card_language()
 
 	_refresh_hud()
-	_refresh_continue_hint_text()
+	_refresh_story_input_hints()
 	_refresh_auto_button(true)
-	if is_instance_valid(_audio_settings_button):
-		_audio_settings_button.text = _tr("설정", "Settings")
-		_audio_settings_button.tooltip_text = LocaleManager.ui_format(
-			"장면 설정 (%s)", "Scene settings (%s)",
-			ControllerHints.start_btn(), ControllerHints.start_btn())
-	_refresh_dialogue_log_button(true)
 	_settings_focus_key = "language:%s" % language
 	call_deferred("_rebuild_story_settings_popup", _settings_focus_key)
 

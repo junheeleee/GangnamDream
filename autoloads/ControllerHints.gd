@@ -8,6 +8,8 @@ enum InputMode { KEYBOARD_MOUSE, GAMEPAD }
 signal input_mode_changed(mode: InputMode, brand: Brand)
 
 var _brand: Brand = Brand.GENERIC
+var _last_pad_device := -1
+var _published_brand: Brand = Brand.GENERIC
 var _input_mode: InputMode = InputMode.KEYBOARD_MOUSE
 var _qa_brand_override: int = -1
 var _major_trigger_down: Dictionary = {}
@@ -44,6 +46,7 @@ const _MAJOR_TRIGGER_AXES: Dictionary = {
 
 func _ready() -> void:
 	_ensure_keyboard_actions()
+	_ensure_pad_buttons()
 	_ensure_major_trigger_actions()
 	Input.joy_connection_changed.connect(_on_joy_changed)
 	_detect()
@@ -66,6 +69,9 @@ func _on_joy_changed(device: int, connected: bool) -> void:
 		_set_input_mode(InputMode.GAMEPAD)
 	elif Input.get_connected_joypads().is_empty():
 		_set_input_mode(InputMode.KEYBOARD_MOUSE)
+		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
+	else:
+		_set_input_mode(_input_mode)
 
 func _seed_major_trigger_connection_state(
 		device: int, left_value: float, right_value: float) -> void:
@@ -75,10 +81,14 @@ func _seed_major_trigger_connection_state(
 		right_value > MAJOR_TRIGGER_RELEASE_THRESHOLD
 
 func _detect() -> void:
-	_brand = Brand.GENERIC
-	for i in Input.get_connected_joypads():
-		_brand = brand_from_device_name(Input.get_joy_name(i))
+	var connected := Input.get_connected_joypads()
+	if connected.is_empty():
+		_last_pad_device = -1
+		_brand = Brand.GENERIC
 		return
+	if not connected.has(_last_pad_device):
+		_last_pad_device = connected[0]
+	_brand = brand_from_device_name(Input.get_joy_name(_last_pad_device))
 
 static func brand_from_device_name(device_name: String) -> Brand:
 	var name := device_name.to_lower()
@@ -93,7 +103,7 @@ static func brand_from_device_name(device_name: String) -> Brand:
 func is_pad_active() -> bool:
 	if _qa_brand_override >= 0:
 		return true
-	return _input_mode == InputMode.GAMEPAD and not Input.get_connected_joypads().is_empty()
+	return _input_mode == InputMode.GAMEPAD
 
 func input_mode_name() -> String:
 	return "gamepad" if is_pad_active() else "keyboard_mouse"
@@ -133,6 +143,31 @@ func _ensure_keyboard_actions() -> void:
 			var key_event := InputEventKey.new()
 			key_event.physical_keycode = physical_key
 			InputMap.action_add_event(action_name, key_event)
+
+func _ensure_pad_buttons() -> void:
+	# Earlier input presets used the Back/Guide buttons for tabs and RB for
+	# advancing time. Replace only those old bindings, keeping keyboard inputs.
+	var defaults := {
+		"ui_cancel": [JOY_BUTTON_B, -1],
+		"gd_tab_prev": [JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_BACK],
+		"gd_tab_next": [JOY_BUTTON_RIGHT_SHOULDER, JOY_BUTTON_GUIDE],
+		"gd_next_month": [JOY_BUTTON_RIGHT_STICK, JOY_BUTTON_RIGHT_SHOULDER],
+	}
+	for action: String in defaults:
+		var expected: JoyButton = defaults[action][0]
+		var legacy: int = defaults[action][1]
+		var mapped := false
+		for event in InputMap.action_get_events(action):
+			if event is InputEventJoypadButton and event.device == -1:
+				if event.button_index == legacy:
+					InputMap.action_erase_event(action, event)
+				elif event.button_index == expected:
+					mapped = true
+		if not mapped:
+			var binding := InputEventJoypadButton.new()
+			binding.device = -1
+			binding.button_index = expected
+			InputMap.action_add_event(action, binding)
 
 func _ensure_major_trigger_actions() -> void:
 	for action_name in _MAJOR_TRIGGER_AXES:
@@ -255,6 +290,12 @@ func trigger_r() -> String: return _active_labels()[8]
 ## 오른쪽 스틱 클릭 (R3 — 모든 패드 동일)
 func r3()        -> String: return "R3" if is_pad_active() else "N"
 
+func navigation_hint(include_back: bool = false) -> String:
+	var hint := "↔ ↕    [%s] %s" % [south(), LocaleManager.ui("선택", "Select")]
+	if include_back:
+		hint += "    [%s] %s" % [east(), LocaleManager.ui("뒤로", "Back")]
+	return hint
+
 ## 현재 브랜드 이름 (UI 디버그용)
 func brand_name() -> String:
 	match _active_brand():
@@ -266,11 +307,17 @@ func brand_name() -> String:
 ## 패드 조작 시 마우스 커서 자동 숨김 / 마우스 이동 시 다시 표시
 func _input(event: InputEvent) -> void:
 	_process_major_event(event)
-	if event is InputEventJoypadButton or \
-			(event is InputEventJoypadMotion and abs(event.axis_value) > 0.3):
+	track_input_source(event)
+
+func track_input_source(event: InputEvent) -> void:
+	if (event is InputEventJoypadButton and event.pressed) or \
+			(event is InputEventJoypadMotion and absf(event.axis_value) >= 0.5):
+		if event.device != _last_pad_device and Input.get_connected_joypads().has(event.device):
+			_last_pad_device = event.device
+			_brand = brand_from_device_name(Input.get_joy_name(event.device))
 		_set_input_mode(InputMode.GAMEPAD)
 		Input.set_mouse_mode(Input.MOUSE_MODE_HIDDEN)
-	elif event is InputEventMouseButton or \
+	elif (event is InputEventMouseButton and event.pressed) or \
 			(event is InputEventMouseMotion and event.relative.length_squared() > 4.0):
 		_set_input_mode(InputMode.KEYBOARD_MOUSE)
 		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
@@ -279,7 +326,9 @@ func _input(event: InputEvent) -> void:
 		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 
 func _set_input_mode(mode: InputMode) -> void:
-	if _input_mode == mode:
+	var brand := _active_brand()
+	if _input_mode == mode and _published_brand == brand:
 		return
 	_input_mode = mode
-	input_mode_changed.emit(_input_mode, _active_brand())
+	_published_brand = brand
+	input_mode_changed.emit(mode, brand)

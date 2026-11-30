@@ -2053,6 +2053,7 @@ func _state_summary() -> Dictionary:
 
 
 func _build_shell() -> void:
+	ControllerHints.input_mode_changed.connect(_refresh_navigation_hint.unbind(2))
 	var background := ColorRect.new()
 	background.color = C_BG
 	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -2241,16 +2242,30 @@ func _show_home(notice: String = "") -> void:
 	guide.name = "PlayerGuide"
 	guide.pressed.connect(func(): TutorialOverlay.force_show("story_guide", self))
 	actions.add_child(guide)
-	_footer.text = _t("방향키 / D패드 · 이동    Enter / 남쪽 버튼 · 확인", "Arrows / D-pad · Move    Enter / South button · Confirm")
+	_refresh_navigation_hint()
 	_focus_later(continue_button if not continue_button.disabled else start_button)
 
+
+func _refresh_navigation_hint() -> void:
+	if not is_instance_valid(_footer):
+		return
+	match _screen:
+		"home":
+			_footer.text = ControllerHints.navigation_hint() if ControllerHints.is_pad_active() else _t("방향키 / D패드 · 이동    Enter / 남쪽 버튼 · 확인", "Arrows / D-pad · Move    Enter / South button · Confirm")
+		"preferences":
+			_footer.text = ControllerHints.navigation_hint(true)
+		"transition":
+			_footer.text = "[%s] %s" % [ControllerHints.south(), _t("다음 장면", "Enter the next scene")] \
+				if ControllerHints.is_pad_active() else _t(
+					"잠시 후 자동 이동 · Enter / 남쪽 버튼으로 바로 시작",
+					"Continues automatically · Enter / South button to start now")
 
 func _show_preferences() -> void:
 	_set_screen("preferences")
 	_clear_body()
 	_title.text = _t("설정", "Settings")
 	_subtitle.text = ""
-	_footer.text = ""
+	_refresh_navigation_hint()
 	_home_button.visible = false
 	_language_button.visible = false
 	var center := CenterContainer.new()
@@ -2337,9 +2352,7 @@ func _show_transition(notice: String = "") -> void:
 	var enter_button := _button(_t("다음 장면", "Enter the next scene"), true)
 	enter_button.pressed.connect(_launch_story)
 	column.add_child(enter_button)
-	_footer.text = _t(
-		"잠시 후 자동 이동 · Enter / 남쪽 버튼으로 바로 시작",
-		"Continues automatically · Enter / South button to start now")
+	_refresh_navigation_hint()
 	_focus_later(enter_button)
 	_schedule_transition_auto_launch()
 

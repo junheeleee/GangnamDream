@@ -595,6 +595,7 @@ var _slide_idx: int = 0
 var _font: Font
 var _font_bold: Font
 var _body_lbl: RichTextLabel
+var _guide_close: Button
 var _previous_btn: Button
 var _page_lbl: Label
 var _next_btn: Button
@@ -614,6 +615,8 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	z_index = 200
 	_build_ui()
+	if _game_id == "story_guide":
+		ControllerHints.input_mode_changed.connect(_refresh_guide_shortcuts.unbind(2))
 	_show_slide(0)
 	_arm_fresh_input_gate()
 	var owner := get_viewport().gui_get_focus_owner()
@@ -633,11 +636,12 @@ func _process(_delta: float) -> void:
 	var owner := get_viewport().gui_get_focus_owner()
 	if owner == _next_btn or (owner != null and is_ancestor_of(owner)):
 		return
-	if owner is Control:
+	if owner is Control and _game_id != "story_guide":
 		_previous_focus = owner as Control
 	_next_btn.grab_focus()
 
 func _input(event: InputEvent) -> void:
+	ControllerHints.track_input_source(event)
 	# Focused guide buttons own confirm. Dispatch once on press, including
 	# Previous and Close, before the generic tutorial advance can see it.
 	if _game_id == "story_guide" and event.is_action("ui_accept"):
@@ -659,7 +663,12 @@ func _input(event: InputEvent) -> void:
 	# Still pass trigger press/release through ControllerHints so its hysteresis
 	# latch cannot emerge from the modal in a stale held state.
 	if _is_major_input_event(event):
-		ControllerHints.major_direction(event)
+		var direction := ControllerHints.major_direction(event)
+		if _game_id == "story_guide" and direction != 0 and not _fresh_input_required:
+			var page := clampi(_slide_idx + direction, 0, _slides.size() - 1)
+			if page != _slide_idx:
+				_slide_idx = page
+				_show_slide(page)
 		get_viewport().set_input_as_handled()
 		return
 	if event.is_action("gd_tab_prev") or event.is_action("gd_tab_next"):
@@ -782,6 +791,7 @@ func _build_ui() -> void:
 	header.add_child(_title_lbl)
 	if _game_id == "story_guide":
 		var close := Button.new()
+		_guide_close = close
 		close.text = LocaleManager.ui("닫기", "Close")
 		close.custom_minimum_size = Vector2(70, 40)
 		close.pressed.connect(_dismiss.bind(false))
@@ -879,6 +889,36 @@ func _show_slide(idx: int) -> void:
 		_next_btn.text = LocaleManager.ui("다음 ›", "Next ›")
 	else:
 		_next_btn.text = LocaleManager.ui("이해했어요", "Got it")
+	if _game_id == "story_guide":
+		_refresh_guide_shortcuts()
+		# Keep all four edges inside the modal; automatic geometric search can
+		# otherwise land on a title command visible behind the dimmed panel.
+		for button: Button in [_guide_close, _previous_btn, _next_btn]:
+			var here := button.get_path_to(button)
+			button.focus_neighbor_left = here
+			button.focus_neighbor_right = here
+			button.focus_neighbor_top = here
+			button.focus_neighbor_bottom = here
+		var first := _next_btn if _previous_btn.disabled else _previous_btn
+		_guide_close.focus_neighbor_bottom = _guide_close.get_path_to(first)
+		_guide_close.focus_next = _guide_close.focus_neighbor_bottom
+		_guide_close.focus_previous = _guide_close.get_path_to(_next_btn)
+		_next_btn.focus_neighbor_top = _next_btn.get_path_to(_guide_close)
+		_next_btn.focus_neighbor_left = _next_btn.get_path_to(first)
+		_next_btn.focus_next = _next_btn.focus_neighbor_top
+		_next_btn.focus_previous = _next_btn.get_path_to(_guide_close if _previous_btn.disabled else _previous_btn)
+		_previous_btn.focus_neighbor_top = _previous_btn.get_path_to(_guide_close)
+		_previous_btn.focus_previous = _previous_btn.focus_neighbor_top
+		_previous_btn.focus_neighbor_right = _previous_btn.get_path_to(_next_btn)
+		_previous_btn.focus_next = _previous_btn.focus_neighbor_right
+
+func _refresh_guide_shortcuts() -> void:
+	_page_lbl.text = "%d / %d" % [_slide_idx + 1, _slides.size()]
+	_guide_close.text = LocaleManager.ui("닫기", "Close")
+	if ControllerHints.is_pad_active():
+		_page_lbl.text = "[%s]  %s  [%s]" % [
+			ControllerHints.trigger_l(), _page_lbl.text, ControllerHints.trigger_r()]
+		_guide_close.text += "  [%s]" % ControllerHints.east()
 
 func _set_slide_icon(slide: Dictionary) -> void:
 	if not is_instance_valid(_icon_tex):

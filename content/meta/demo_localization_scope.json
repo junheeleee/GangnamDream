@@ -962,7 +962,7 @@
         "callsites": [
           {
             "path": "scenes/StartMenu.gd",
-            "function": "_open_archive_overlay",
+            "function": "_refresh_input_hints",
             "en": "Previous",
             "count": 1
           }
@@ -991,8 +991,8 @@
     "status": "resolved",
     "order": "ORDER-97",
     "alias": "LOC-0.5",
-    "raw_candidate_expressions": 56,
-    "migrate_lookup_before_format_calls": 48,
+    "raw_candidate_expressions": 55,
+    "migrate_lookup_before_format_calls": 47,
     "dynamic_pair_readers": 4,
     "branch_selected_literals": 2,
     "locale_money_formatters": 2,
@@ -1010,9 +1010,9 @@
       "scenes/MainGame.gd": 1,
       "scenes/SeoulCycleBoard.gd": 2,
       "scenes/StartMenu.gd": 16,
-      "scenes/StoryMode.gd": 8
+      "scenes/StoryMode.gd": 7
     },
-    "candidate_registry_sha256": "a702e605d890613202bd3b5267ae742f9f3fed5d56996b4a0a3cf24c33e45170",
+    "candidate_registry_sha256": "e245d14d5394896b999310918feb40b86b8457bf71d8f8c75f8ceb2308c135ef",
     "candidate_registry": [
       {
         "disposition": "migrate",
@@ -2014,7 +2014,7 @@
         "disposition": "migrate",
         "batch": "A",
         "path": "scenes/StoryMode.gd",
-        "function": "_build_story_audio_settings_button",
+        "function": "_refresh_settings_shortcut",
         "ko": "장면 설정 (%s)",
         "en": "Scene settings (%s)",
         "ko_signature": [
@@ -2079,24 +2079,6 @@
         ],
         "en_signature": [
           "%d",
-          "%s"
-        ],
-        "ko_newlines": 0,
-        "en_newlines": 0,
-        "baseline_legacy_key": false,
-        "count": 1
-      },
-      {
-        "disposition": "migrate",
-        "batch": "A",
-        "path": "scenes/StoryMode.gd",
-        "function": "_set_story_language",
-        "ko": "장면 설정 (%s)",
-        "en": "Scene settings (%s)",
-        "ko_signature": [
-          "%s"
-        ],
-        "en_signature": [
           "%s"
         ],
         "ko_newlines": 0,
@@ -2245,7 +2227,7 @@
         "count": 1
       }
     ],
-    "note": "The exact registry is the complete current 56-expression disposition set. Its two preserved branch calls expand to six stable legacy translation variants; the migrated STEP 3 selector exposes two stable literals; and the locked-week suffix is one separately registered localized argument. The Aruba status parent and GameState year-choice quote were already lookup-before-format, so their target/English argument splits are separate baseline-key provenance migrations. Only whole baseline, Batch A, Batch B, or final source phases are valid; missing, extra, stale, or selector-partial rows fail before translation inventory can pass.",
+    "note": "The exact registry is the complete current 55-expression disposition set. The original 56 included two scene-settings tooltip lookups now served by one device- and language-aware reader. The source_inventory_phases retain the original migration measurements. Its two preserved branch calls expand to six stable legacy translation variants; the migrated STEP 3 selector exposes two stable literals; and the locked-week suffix is one separately registered localized argument. The Aruba status parent and GameState year-choice quote were already lookup-before-format, so their target/English argument splits are separate baseline-key provenance migrations. Only whole baseline, Batch A, Batch B, or final source phases are valid; missing, extra, stale, or selector-partial rows fail before translation inventory can pass.",
     "branch_legacy_variant_keys": 6,
     "branch_legacy_variant_occurrences": 6,
     "localized_argument_calls": 1,

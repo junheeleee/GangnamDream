@@ -51,6 +51,9 @@ var _playtest_release_entry_ready_reported := false
 
 var _splash_layer: Control
 var _splash_active: bool = true
+var _title_hint: Label
+var _splash_prompt: Label
+var _archive_hint: Label
 var _splash_prompt_tween: Tween = null
 
 # ── 내부 시작 기본값 ─────────────────────────────────────────────
@@ -188,6 +191,7 @@ static func release_v2_entry_count(playtest_build: bool) -> int:
 	return 1 if playtest_build else 0
 
 func _ready():
+	ControllerHints.input_mode_changed.connect(_refresh_input_hints.unbind(2))
 	SceneTransition.set_playtest_marker_context(
 		SceneTransition.PLAYTEST_MARKER_CONTEXT_DEFAULT)
 	var playtest_build := BuildFlavorScript.is_core_loop_v2_playtest_build()
@@ -300,8 +304,8 @@ func _build_splash():
 	column.add_child(rule)
 
 	var press_lbl := Label.new()
-	press_lbl.text = ("[%s]  " % ControllerHints.south() + _tr("시작", "START")) \
-		if ControllerHints.is_pad_active() else _tr("아무 키나 누르세요", "PRESS ANY KEY")
+	_splash_prompt = press_lbl
+	_refresh_input_hints()
 	press_lbl.add_theme_font_size_override("font_size", 15)
 	press_lbl.add_theme_color_override("font_color", Color("#d8dee8"))
 	press_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -414,6 +418,7 @@ func _title_wordmark(font_size: int = 66) -> VBoxContainer:
 	return GangnamWordmarkScript.new(font_size, subtitle)
 
 func _input(event):
+	ControllerHints.track_input_source(event)
 	if is_instance_valid(_guide):
 		return
 	if _splash_active:
@@ -422,10 +427,11 @@ func _input(event):
 			dismiss = true
 		elif event is InputEventMouseButton and event.pressed:
 			dismiss = true
-		elif event is InputEventJoypadButton and event.pressed:
-			dismiss = true
-		if dismiss:
+		elif event is InputEventJoypadButton:
+			dismiss = event.is_action_pressed("ui_accept")
+		if dismiss or event is InputEventJoypadButton or event is InputEventJoypadMotion:
 			get_viewport().set_input_as_handled()
+		if dismiss:
 			_dismiss_splash()
 		return
 	var major_direction := ControllerHints.major_direction(event)
@@ -653,10 +659,8 @@ func _build_ui():
 	menu.add_child(quit_btn)
 
 	var hint := Label.new()
-	hint.text = ("[%s] %s" % [ControllerHints.south(), _tr("선택", "Select")]) \
-		if ControllerHints.is_pad_active() else _tr(
-			"방향키 이동  ·  Enter 선택  ·  Esc 뒤로",
-			"Arrow keys move  ·  Enter selects  ·  Esc goes back")
+	_title_hint = hint
+	_refresh_input_hints()
 	hint.add_theme_font_size_override("font_size", 13)
 	hint.add_theme_color_override("font_color", Color("#a4adb9"))
 	hint.custom_minimum_size = Vector2(0, 18)
@@ -667,6 +671,26 @@ func _build_ui():
 		continue_btn.call_deferred("grab_focus")
 	else:
 		new_btn.call_deferred("grab_focus")
+
+func _refresh_input_hints() -> void:
+	if is_instance_valid(_splash_prompt):
+		_splash_prompt.text = ("[%s]  " % ControllerHints.south() + _tr("시작", "START")) \
+			if ControllerHints.is_pad_active() else _tr("아무 키나 누르세요", "PRESS ANY KEY")
+	if is_instance_valid(_title_hint):
+		_title_hint.text = ControllerHints.navigation_hint() \
+			if ControllerHints.is_pad_active() else _tr(
+				"방향키 이동  ·  Enter 선택  ·  Esc 뒤로",
+				"Arrow keys move  ·  Enter selects  ·  Esc goes back")
+	if is_instance_valid(_load_prev_button) and is_instance_valid(_load_next_button):
+		_load_prev_button.text = "[%s]  %s" % [ControllerHints.trigger_l(), _tr("‹  슬롯 1–5", "‹  Slots 1–5")]
+		_load_next_button.text = "%s  [%s]" % [_tr("슬롯 6–10  ›", "Slots 6–10  ›"), ControllerHints.trigger_r()]
+	if is_instance_valid(_archive_hint) and is_instance_valid(_archive_next_button):
+		_archive_hint.text = "[%s/%s] %s  ·  [%s/%s] %s" % [
+			ControllerHints.shoulder_l(), ControllerHints.shoulder_r(), _tr("탭 이동", "Change tab"),
+			ControllerHints.trigger_l(), ControllerHints.trigger_r(), _tr("페이지", "Page")]
+		_archive_prev_button.text = "[%s] %s" % [ControllerHints.trigger_l(),
+			LocaleManager.ui_context("ui.archive.previous_page", "이전", "Previous")]
+		_archive_next_button.text = "%s [%s]" % [_tr("다음", "Next"), ControllerHints.trigger_r()]
 
 func _wire_title_command_focus() -> void:
 	# Dynamic title buttons do not always receive a stable geometric neighbour
@@ -908,8 +932,7 @@ func _open_load_overlay() -> void:
 	pager.custom_minimum_size = Vector2(0, 36)
 	pager.add_theme_constant_override("separation", 8)
 	body.add_child(pager)
-	_load_prev_button = _title_command_button(
-		"[%s]  %s" % [ControllerHints.trigger_l(), _tr("‹  슬롯 1–5", "‹  Slots 1–5")], true)
+	_load_prev_button = _title_command_button("", true)
 	_title_command_buttons.erase(_load_prev_button)
 	_load_prev_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_load_prev_button.custom_minimum_size = Vector2(0, 36)
@@ -922,13 +945,13 @@ func _open_load_overlay() -> void:
 	_load_page_label.add_theme_font_size_override("font_size", 12)
 	_load_page_label.add_theme_color_override("font_color", Color(MENU_TEXT_DIM))
 	pager.add_child(_load_page_label)
-	_load_next_button = _title_command_button(
-		"%s  [%s]" % [_tr("슬롯 6–10  ›", "Slots 6–10  ›"), ControllerHints.trigger_r()], true)
+	_load_next_button = _title_command_button("", true)
 	_title_command_buttons.erase(_load_next_button)
 	_load_next_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_load_next_button.custom_minimum_size = Vector2(0, 36)
 	_load_next_button.pressed.connect(_set_load_slot_page.bind(1))
 	pager.add_child(_load_next_button)
+	_refresh_input_hints()
 
 	slot_container = VBoxContainer.new()
 	slot_container.add_theme_constant_override("separation", 6)
@@ -1073,27 +1096,19 @@ func _open_archive_overlay() -> void:
 	footer.custom_minimum_size = Vector2(0, 50)
 	footer.add_theme_constant_override("separation", 10)
 	body.add_child(footer)
-	var pad_hint := _label(
-		"[%s/%s] %s  ·  [%s/%s] %s" % [
-			ControllerHints.shoulder_l(), ControllerHints.shoulder_r(),
-			_tr("탭 이동", "Change tab"),
-			ControllerHints.trigger_l(), ControllerHints.trigger_r(),
-			_tr("페이지", "Page")],
-		11, "#66707b", HORIZONTAL_ALIGNMENT_LEFT)
-	pad_hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	pad_hint.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	footer.add_child(pad_hint)
-	_archive_prev_button = _archive_nav_button("[%s] %s" % [
-		ControllerHints.trigger_l(), LocaleManager.ui_context(
-			"ui.archive.previous_page", "이전", "Previous")], 128)
+	_archive_hint = _label("", 13, "#a4adb9", HORIZONTAL_ALIGNMENT_LEFT)
+	_archive_hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_archive_hint.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	footer.add_child(_archive_hint)
+	_archive_prev_button = _archive_nav_button("", 128)
 	_archive_prev_button.pressed.connect(_change_archive_page.bind(-1))
 	footer.add_child(_archive_prev_button)
 	_archive_page_label = _label("", 12, "#b9c1ca", HORIZONTAL_ALIGNMENT_CENTER)
 	_archive_page_label.custom_minimum_size = Vector2(82, 0)
 	_archive_page_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	footer.add_child(_archive_page_label)
-	_archive_next_button = _archive_nav_button(
-		"%s [%s]" % [_tr("다음", "Next"), ControllerHints.trigger_r()], 128)
+	_archive_next_button = _archive_nav_button("", 128)
+	_refresh_input_hints()
 	_archive_next_button.pressed.connect(_change_archive_page.bind(1))
 	footer.add_child(_archive_next_button)
 
