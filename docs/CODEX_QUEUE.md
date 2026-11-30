@@ -42,7 +42,7 @@
 
 | 기준 | 현재 실행 범위·남은 일 |
 |---|---|
-| C3 CI | main `09aa72e7`의 HUD·계단참·갤러리·모드 실패 4건 [로컬 수리 검증](queue_backlog/ORDER-840-YOON-LANDING-FRAME.md). |
+| C3 CI | [계단참 윤 사장·무음 계약 수리](queue_backlog/ORDER-840-YOON-LANDING-FRAME.md)와 로컬 Godot 전체 감사 진행 중. |
 | C1 대표 완주 | 같은 런 31.3→31.4로 M60 엔딩·크레디트. [실제 증거](queue_active/ORDER-731.md). 사람 판정 별도. |
 | C2 치명 결함 | W192/W200 결과 닫기 뒤 정상 재개. [830](queue_archive/ORDER-830.md) 구현 마감·청취/사람OPEN 보존, 다음 W188 임종 수리. |
 | C4 사람·고지 | [696](queue_archive/ORDER-696.md) 16.2 인계·[728](queue_archive/ORDER-728.md) 본편 빈 기록지 준비·사람2~3h 미완료. [720](queue_archive/ORDER-720.md) 고지 준비렌더15·CJKshipping0. |
