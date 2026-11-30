@@ -441,8 +441,8 @@ func _quote_change(aid: String) -> String:
 	var arrow := "▲" if change > 0 else "▼"
 	return "[color=%s]%s %+.1f%%[/color]" % [color, arrow, change]
 
-func _quote_price(price: float) -> String:
-	return LocaleManager.format_whole_won(roundi(price))
+func _quote_price(amount: float) -> String:
+	return LocaleManager.format_whole_won(roundi(amount))
 
 func _refresh() -> void:
 	if not visible:
@@ -451,7 +451,6 @@ func _refresh() -> void:
 	# HUD
 	var cash: float = GameState.money
 	var assets: float = GameState.get_total_asset_value()
-	var pct: int = clampi(int(assets / 3_000_000_000.0 * 100.0), 0, 100)
 	var fg: int = int(GameState.market_context.get("fear_greed", 50))
 	var cyc: String = str(GameState.market_context.get("cycle", "neutral"))
 	var cyc_label: String = {
@@ -466,15 +465,18 @@ func _refresh() -> void:
 		cyc_label = ""
 		_refresh_headlines()
 	var ap: int = _orders_left if full_run else GameState.action_points
+	var target_text := _tr("30억", GameState.format_money(GameState.GANGNAM_TARGET))
 	var ap_col: String = "#4adfaa" if ap > 0 else "#ff6060"
-	var target_text := _tr("30억", GameState.format_money(3_000_000_000.0))
 	if full_run:
+		_hud.offset_top = 7
 		_hud.text = _tr(
-			"[b]💰 현금 %s[/b]    📊 총자산 [b]%s[/b] / %s [color=#aaa](%d%%)[/color]    %s  공포·탐욕 %d    [color=%s]남은 주문 %d/%d[/color]",
-			"[b]💰 Cash %s[/b]    📊 Net Worth [b]%s[/b] / %s [color=#aaa](%d%%)[/color]    %s  Fear/Greed %d    [color=%s]Orders left %d/%d[/color]"
-		) % [GameState.format_money(cash), GameState.format_money(assets), target_text, pct, cyc_label, fg,
-			ap_col, ap, int(ledger().get("orders_per_session", 3))]
+			"순자산  [font_size=22][b]%s[/b][/font_size] [color=#94a0b4]/ %s[/color]    현금  [b]%s[/b]    [color=#b1bed0]공포·탐욕 %d[/color]    [color=%s]남은 주문 %d/%d[/color]",
+			"Net worth  [font_size=22][b]%s[/b][/font_size] [color=#94a0b4]/ %s[/color]    Cash  [b]%s[/b]    [color=#b1bed0]Fear/Greed %d[/color]    [color=%s]Orders left %d/%d[/color]"
+		) % [_quote_price(assets), target_text, _quote_price(cash),
+			fg, ap_col, ap, int(ledger().get("orders_per_session", 3))]
 	else:
+		_hud.offset_top = 12
+		var pct := clampi(int(assets / GameState.GANGNAM_TARGET * 100.0), 0, 100)
 		_hud.text = _tr(
 			"[b]💰 현금 %s[/b]    📊 총자산 [b]%s[/b] / %s [color=#aaa](%d%%)[/color]    %s  공포·탐욕 %d    [color=%s]⚡%d[/color]",
 			"[b]💰 Cash %s[/b]    📊 Net Worth [b]%s[/b] / %s [color=#aaa](%d%%)[/color]    %s  Fear/Greed %d    [color=%s]⚡%d[/color]"

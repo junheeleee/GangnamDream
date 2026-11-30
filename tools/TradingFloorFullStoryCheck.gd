@@ -378,6 +378,16 @@ func _check_full_run_session() -> void:
 	_expect(absf(float(GameState.money) - cash * 0.75) <= 1.0, "a 25% buy did not take a quarter of the cash")
 	_expect(value > cash * 0.25 * 0.99 and value < cash * 0.25, "the buy fee is not about 0.3%")
 	_expect(int(GameState.action_points) == ap_before, "a full-run order spent action points")
+	var loans := GameState.loans.duplicate(true)
+	GameState.loans["mortgage"] = 12_000_000.0
+	board.call("_refresh")
+	var hud: RichTextLabel = board.get("_hud")
+	var balance_text := hud.get_parsed_text()
+	var net_amount := LocaleManager.format_whole_won(roundi(GameState.money + value - GameState.get_loan_total()))
+	var cash_amount := LocaleManager.format_whole_won(roundi(GameState.money))
+	_expect(balance_text.contains(net_amount) and balance_text.find(cash_amount) > balance_text.find(net_amount),
+		"the board lost the loan, holding, or exact spendable cash")
+	GameState.loans = loans
 	board.call("_do_sell", 0.5)
 	board.call("_do_buy", int(floor(float(GameState.money) * 0.1)))
 	_expect(int(board.call("orders_left")) == 0, "three orders did not use the session")
