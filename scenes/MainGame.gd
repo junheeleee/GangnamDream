@@ -10463,7 +10463,7 @@ func _refresh_vitals():
 	else:
 		hp_color = Color("#c8cdd4")
 	var hp_lbl = top_labels["vital_health"]
-	hp_lbl.text = "%s %d" % [_tr("건강", "Health"), hp]
+	hp_lbl.text = _tr("건강 %d", "Health %d") % hp
 	hp_lbl.add_theme_color_override("font_color", hp_color)
 	if hp <= 15:
 		_pulse_vital_critical(hp_lbl)
@@ -10479,7 +10479,7 @@ func _refresh_vitals():
 	else:
 		mp_color = Color("#c8cdd4")
 	var mp_lbl = top_labels["vital_mental"]
-	mp_lbl.text = "%s %d" % [_tr("정신력", "Mental"), mp]
+	mp_lbl.text = _tr("정신력 %d", "Mental %d") % mp
 	mp_lbl.add_theme_color_override("font_color", mp_color)
 	if mp <= 15:
 		_pulse_vital_critical(mp_lbl)

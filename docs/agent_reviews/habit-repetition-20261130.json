@@ -1,0 +1,158 @@
+{
+  "unit_id": "ORDER-837-habit-repetition",
+  "date": "2026-11-30",
+  "reviewer": "Codex /root/review",
+  "verdict": "REWORK",
+  "scope": "세 한국어 전략 기록에서 실제 제시된 습관 원고의 반복과 선택 이력 정합",
+  "source_compared": "09aa72e7144842bb3a77ea892d660cfd39f83575",
+  "method": "압축을 푼 JSONL SHA-256과 종료 검수 요약을 대조했다. occurrence_id별 story_enter → choice_offer → story_choice → story_result를 연결했다. 본문·선택 결과의 source/runtime SHA-256, 버튼 두 개의 표시 순서·문구, 적용 영수증의 선택·결과를 현행 한국어 원고와 대조했다. 각 장면의 두 목록은 원고 선택 0과 1을 실제로 고른 주다.",
+  "runs": [
+    {
+      "profile": "diligent_s01",
+      "source_commit": "c04447c3d775816306f55a8391db006cb7cd318d",
+      "trace": "build/qa/monthly-rhythm-20261130/candidate/diligent_s01.jsonl.gz",
+      "uncompressed_sha256": "18ca7ce868117aee11984d9dc0bbf92079018b67dd59b057b10d798e6d379ec2",
+      "occurrences": 21,
+      "repeat_entries_in_run": 19,
+      "weeks_by_authored_choice": {
+        "habit_casino_trip": [
+          [
+            135,
+            163,
+            165,
+            199
+          ],
+          [
+            79,
+            83,
+            91,
+            103,
+            109,
+            114,
+            127,
+            131,
+            149,
+            159,
+            168,
+            172,
+            195
+          ]
+        ],
+        "habit_casino_regular": [
+          [
+            218
+          ],
+          [
+            205,
+            209,
+            214
+          ]
+        ]
+      },
+      "repeat_entries_with_same_choice_and_result": 17
+    },
+    {
+      "profile": "recovery_s01",
+      "source_commit": "caf1c6f66a686909e5beac99d3a3008e582605ae",
+      "trace": "build/qa/monthly-rhythm-20261130/sample/recovery_s01.jsonl.gz",
+      "uncompressed_sha256": "52c7a81e37380176566db98d99040fb25f7b690586d835846d7462a54b112022",
+      "occurrences": 12,
+      "repeat_entries_in_run": 9,
+      "weeks_by_authored_choice": {
+        "habit_portfolio_check": [
+          [
+            31,
+            43,
+            59,
+            67
+          ],
+          [
+            38,
+            47,
+            51,
+            55,
+            63
+          ]
+        ],
+        "habit_holdem_night": [
+          [
+            66
+          ],
+          [
+            61
+          ]
+        ],
+        "habit_portfolio_regular": [
+          [],
+          [
+            78
+          ]
+        ]
+      },
+      "repeat_entries_with_same_choice_and_result": 7
+    },
+    {
+      "profile": "gamble_chase_s03",
+      "source_commit": "c04447c3d775816306f55a8391db006cb7cd318d",
+      "trace": "build/qa/monthly-rhythm-20261130/candidate/gamble_chase_s03.jsonl.gz",
+      "uncompressed_sha256": "83286c25a2dae4d7710706b636473607d9fa90baeb4deb23021d8a7c18e02ed1",
+      "occurrences": 17,
+      "repeat_entries_in_run": 13,
+      "weeks_by_authored_choice": {
+        "habit_race_saturday": [
+          [
+            32,
+            38,
+            44,
+            52
+          ],
+          []
+        ],
+        "habit_portfolio_check": [
+          [
+            33,
+            43,
+            47,
+            60
+          ],
+          [
+            55
+          ]
+        ],
+        "habit_race_regular": [
+          [
+            58,
+            63,
+            65,
+            74,
+            78
+          ],
+          []
+        ],
+        "habit_portfolio_regular": [
+          [
+            64,
+            72
+          ],
+          [
+            76
+          ]
+        ]
+      },
+      "repeat_entries_with_same_choice_and_result": 11
+    }
+  ],
+  "observations": [
+    "세 판 합계 50회. 같은 판·같은 장면의 첫 진입을 제외하면 본문과 선택지가 동일한 재진입은 41회다. 장면 8종 중 7종을 관찰했다. 그중 선택과 결과문까지 반복된 경우는 35회다.",
+    "성실 경로의 고한행 셔틀은 17회로 가장 많았다. 13번은 돌아가는 셔틀을 기다렸고 4번은 입장했다. 둘 다 차비·밥값 3만원을 쓰지만, 입구에서 기다릴 때와 안으로 들어갈 때의 결과문은 달랐다.",
+    "추격 경로의 경마 단골 장면은 직전 경마 습관 방문에서 6·5·2·9·4주 뒤에 열렸다. 다섯 번 모두 지난주에 본 얼굴과 지난주에 잃은 금액을 말한다. 편성 조건이 확인하는 것은 방문 횟수이며 전주 방문·손실이 아니다.",
+    "추격 W64·72·76의 호가창은 매번 레버리지 배지가 새로 붙었다고 쓴다. 두 차례 호가창을 열고 세 번째에는 앱을 지웠다.",
+    "다음 갈래 원고 수리의 첫 재현은 추격 W52→58이다. 경마의 직전 방문·손실과 호가창의 첫 알림을 이력에 맞추고, 가장 자주 나온 정선 셔틀은 입장·거절 뒤 재방문을 비교한다."
+  ],
+  "unobserved": [
+    "habit_holdem_regular",
+    "다른 언어·화면 캡처·사람 플레이",
+    "최근 main에서 새로 실행한 세 판과 18판 전체",
+    "미니게임의 개별 판돈·승패"
+  ]
+}

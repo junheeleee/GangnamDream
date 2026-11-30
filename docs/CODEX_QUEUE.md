@@ -42,7 +42,7 @@
 
 | 기준 | 현재 실행 범위·남은 일 |
 |---|---|
-| C3 CI | W238·GameState 수리 포함 main `3a66c77c` 두 작업 성공. #45 병합 `08561e7`과 후속 main은 별도 확인. |
+| C3 CI | main `09aa72e7`의 HUD·계단참·갤러리·모드 실패 4건 [로컬 수리 검증](queue_backlog/ORDER-840-YOON-LANDING-FRAME.md). |
 | C1 대표 완주 | 같은 런 31.3→31.4로 M60 엔딩·크레디트. [실제 증거](queue_active/ORDER-731.md). 사람 판정 별도. |
 | C2 치명 결함 | W192/W200 결과 닫기 뒤 정상 재개. [830](queue_archive/ORDER-830.md) 구현 마감·청취/사람OPEN 보존, 다음 W188 임종 수리. |
 | C4 사람·고지 | [696](queue_archive/ORDER-696.md) 16.2 인계·[728](queue_archive/ORDER-728.md) 본편 빈 기록지 준비·사람2~3h 미완료. [720](queue_archive/ORDER-720.md) 고지 준비렌더15·CJKshipping0. |
@@ -71,7 +71,7 @@
 | 2 | [~] | ORDER-834 · 투자·도박 갈래 챕터 연결 | [834](queue_active/ORDER-834.md) | C6 · Claude B1 투자 1~2년 차·B2 도박 1~2년 차 착수(사용자 지시 2026-11-26) |
 | 3 | [~] | ORDER-835 · 경제 순환 | [835](queue_active/ORDER-835.md) | Claude E5 · #51 병합 후 화면 검수 |
 | 4 | [~] | ORDER-836 · 몸·마음 독자 | [836](queue_active/ORDER-836.md) | 833 뒤 · SYSTEMS_DESIGN §3 · Claude B3 이야기 주 몸 경고 |
-| 5 | [~] | ORDER-837 · 공백 주 리듬 | [837](queue_active/ORDER-837.md) | B2 엽서·재혁 수리 · 습관 반복 검수 |
+| 5 | [~] | ORDER-837 · 공백 주 리듬 | [837](queue_active/ORDER-837.md) | 습관 3판 검수 완료 · 경마 시점 수리 |
 | 6 | [ ] | ORDER-838 · 엔딩 도달·재플레이 | [838](queue_active/ORDER-838.md) | 834~837 뒤 · SYSTEMS_DESIGN §5 |
 | 7 | [~] | ORDER-839 · 투자 매매 | [839](queue_active/ORDER-839.md) | Claude · T1 매매 화면 |
 | 8 | [~] | ORDER-840 · 도박 | [840](queue_active/ORDER-840.md) | Claude G2 / [패드·계단참 QA](queue_backlog/ORDER-840-YOON-LANDING-FRAME.md) |
@@ -96,30 +96,6 @@
 | 28 | [~] | ORDER-827 · 레거시 목록 | [827](queue_active/ORDER-827.md) | 목록·삭제0 |
 | 29 | [~] | ORDER-828 · 문서·큐·에셋 | [828](queue_active/ORDER-828.md) | 문서와 에셋 목록 |
 | 30 | [~] | ORDER-731 · 연속 대표 플레이 | [731](queue_active/ORDER-731.md) | M60 완료 · 사람 검수 별도 |
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
 
 

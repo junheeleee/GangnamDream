@@ -947,9 +947,11 @@ func _has_any(text: String, needles: Array) -> bool:
 			return true
 	return false
 
-## Preserve collectible order without exposing non-collectible narrative timing inserts.
+## Gallery pages are unlocked by story or ending playback.
 func get_gallery_cg_ids() -> Array:
 	var ids: Array = CG.keys()
+	# This image belongs to the hold’em debt encounter and has no gallery unlock.
+	ids.erase("yoon_landing")
 	for cg_id in NARRATIVE_ONLY_CG_IDS:
 		ids.erase(cg_id)
 	return ids

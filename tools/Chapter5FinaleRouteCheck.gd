@@ -3240,7 +3240,7 @@ func _check_w240_outbound_result_anchor(
 
 func _gallery_cg_inventory_matches(
 		registry_ids: Array, gallery_ids: Array, timing_ids: Array) -> bool:
-	if registry_ids.size() != 89 or gallery_ids.size() != 83 \
+	if registry_ids.size() != 90 or gallery_ids.size() != 83 \
 			or timing_ids != GALLERY_TIMING_CG_IDS:
 		return false
 	var unique_registry_ids: Dictionary = {}
@@ -3250,8 +3250,10 @@ func _gallery_cg_inventory_matches(
 				or unique_registry_ids.has(raw_id):
 			return false
 		unique_registry_ids[raw_id] = true
-		if not timing_ids.has(raw_id):
+		if raw_id != "yoon_landing" and not timing_ids.has(raw_id):
 			registered_gallery_ids.append(raw_id)
+	if not unique_registry_ids.has("yoon_landing"):
+		return false
 	for timing_id: String in GALLERY_TIMING_CG_IDS:
 		if not unique_registry_ids.has(timing_id):
 			return false
@@ -3304,6 +3306,9 @@ func _check_gallery_cg_inventory_negatives(
 	changed[0] = timing_ids[0]
 	gallery_mutants["timing-included"] = changed
 	changed = gallery_ids.duplicate()
+	changed[0] = "yoon_landing"
+	gallery_mutants["holdem-art-included"] = changed
+	changed = gallery_ids.duplicate()
 	changed[0] = 1
 	gallery_mutants["non-string-id"] = changed
 	changed = gallery_ids.duplicate()
@@ -3314,6 +3319,9 @@ func _check_gallery_cg_inventory_negatives(
 	changed = registry_ids.duplicate()
 	changed.erase(gallery_ids[0])
 	registry_mutants["old-missing"] = changed
+	changed = registry_ids.duplicate()
+	changed[changed.find("yoon_landing")] = "cg_unknown_inventory_test"
+	registry_mutants["holdem-art-replaced"] = changed
 	for tail_index in range(W190_GALLERY_TAIL.size()):
 		var new_id: String = W190_GALLERY_TAIL[tail_index]
 		changed = registry_ids.duplicate()
@@ -3379,9 +3387,9 @@ func _check_gallery_cg_inventory_negatives(
 		"registry": changed_registry, "gallery": changed,
 	}
 
-	_expect(gallery_mutants.size() == 14 and registry_mutants.size() == 10 \
+	_expect(gallery_mutants.size() == 15 and registry_mutants.size() == 11 \
 		and timing_mutants.size() == 11 and paired_mutants.size() == 2,
-		"CG inventory negative corpus lost its exact 14/10/11/2 cases")
+		"CG inventory negative corpus lost its exact 15/11/11/2 cases")
 	for label: String in gallery_mutants:
 		_expect(not _gallery_cg_inventory_matches(
 			registry_ids, gallery_mutants[label] as Array, timing_ids),
@@ -3400,7 +3408,7 @@ func _check_gallery_cg_inventory_negatives(
 			paired["registry"] as Array, paired["gallery"] as Array, timing_ids),
 			"CG independent-prefix guard accepted " + label)
 	if _failures.size() == failures_before:
-		print("CHAPTER5_GALLERY_INVENTORY_GUARD_OK negatives=37 gallery=14 registry=10 timing=11 paired=2")
+		print("CHAPTER5_GALLERY_INVENTORY_GUARD_OK negatives=39 gallery=15 registry=11 timing=11 paired=2")
 
 
 func _check_w240_final_week_lights_alignment() -> void:
@@ -3435,7 +3443,7 @@ func _check_w240_final_week_lights_alignment() -> void:
 	var actual_gallery_cgs: Array = ImageRegistry.get_gallery_cg_ids()
 	_expect(_gallery_cg_inventory_matches(registry_cg_ids, actual_gallery_cgs,
 		ImageRegistry.NARRATIVE_ONLY_CG_IDS),
-		"CG gallery lost its ordered 81-card prefix, exact W190 two-card tail, or six timing exclusions")
+		"CG gallery lost its ordered 81-card prefix, exact W190 two-card tail, or timing/hold’em exclusions")
 	_check_gallery_cg_inventory_negatives(
 		registry_cg_ids, actual_gallery_cgs, narrative_only_cgs)
 	for cg_id: String in registry_cg_ids:

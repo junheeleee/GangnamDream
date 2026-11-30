@@ -1889,6 +1889,14 @@
     {
       "kind": "cg",
       "ids": [
+        "yoon_landing"
+      ],
+      "relative_path": "cg/story/yoon_landing.png",
+      "resolution": "1586x992"
+    },
+    {
+      "kind": "cg",
+      "ids": [
         "cg_y5_three_in_room"
       ],
       "relative_path": "cg/y5_three_in_room_v2.png",
