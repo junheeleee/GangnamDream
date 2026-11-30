@@ -61284,6 +61284,110 @@
           }
         }
       }
+    },
+    {
+      "order": "ORDER-837-SHUTTLE-REVISIT-20261130",
+      "group": "events",
+      "roots": [
+        "habit_casino_trip"
+      ],
+      "source_leaves": 2,
+      "source_review": "The same shuttle remembers the previous entrance or the wait at the bench. Neither branch infers a wager or changes today’s fare.",
+      "native_review": "OPEN",
+      "machine_validation": "PASS",
+      "target_leaves_by_locale": {
+        "ja": 2,
+        "zh-CN": 2,
+        "zh-TW": 2
+      },
+      "new_coverage_by_locale": {
+        "ja": 2,
+        "zh-CN": 2,
+        "zh-TW": 2
+      },
+      "receipt_sha256_by_locale": {
+        "ja": "433911ae2f7886a89ce2270ee750941a7ff28366b4d87b5f56c2a4cf7a79db05",
+        "zh-CN": "5a97bee5294a670ae9759812cc81fa4a782613907cc6d1e85374d826f421c37a",
+        "zh-TW": "17f52dac260b37e16d0a7b8809554c195cec87f2f7dcf0373f2aa8495d323719"
+      },
+      "response_file_sha256_by_locale": {
+        "ja": "a22694256d2b325a2450c0ecd88a2e744ec1c8f237d019e1f2c29e4c8fe62417",
+        "zh-CN": "17369c62a2fdf4498aa9a34c307476a6faff35f598c1496d736097d1da544161",
+        "zh-TW": "47cc41f331d995a4c227fe62a1b9546999847eaf24bcaa7fefb16df18a385705"
+      },
+      "official_receipt_headers_by_locale": {
+        "ja": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "ja",
+          "source_revision": "97432f2feb9a235c9881447daeed30d23b9bba54",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "16d54c28d56330b9604c77f6d43875eed2c8e971b724219fb606c948db5788fc",
+          "selection_sha256": "9003c8d70344ac68eddacc0ee72a4ffc81744c9c9496290672182243103f369e",
+          "count": 2,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "fa507893303125cae4e36ec3daae45e3f2c8e30491d0a4fbec10485c2dbee2fc"
+        },
+        "zh-CN": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "zh-CN",
+          "source_revision": "97432f2feb9a235c9881447daeed30d23b9bba54",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "16d54c28d56330b9604c77f6d43875eed2c8e971b724219fb606c948db5788fc",
+          "selection_sha256": "2441c09d7f0fc95c0f908db0108e3ed876f1792ec988039abe3ca786f1701ab8",
+          "count": 2,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "63c2951c3357d320be7588984de791f7243b2c8c9221a31cbde2fd4fee197d06"
+        },
+        "zh-TW": {
+          "kind": "full_game_localization_batch",
+          "schema_version": 1,
+          "locale": "zh-TW",
+          "source_revision": "97432f2feb9a235c9881447daeed30d23b9bba54",
+          "prompt_version": "full-ko-direct-2026-09-07.1",
+          "source_manifest_sha256": "16d54c28d56330b9604c77f6d43875eed2c8e971b724219fb606c948db5788fc",
+          "selection_sha256": "ac6bbc7cb7dcd75a995ea5ee5e83eb3c103585e9db8ecad275d73446d4b77f3d",
+          "count": 2,
+          "source_language": "ko",
+          "native_review": "OPEN",
+          "batch_id": "f07316725c3bbc1456b1deb3597d89107e6f0bbc332359e1801de948fce09ec1"
+        }
+      },
+      "acceptance_by_locale": {
+        "ja": {
+          "events:habit_casino_trip:/description_if_known/shuttle_last_entered": {
+            "source_sha256": "746f5176ab0bed3db5aa3d47af3bd097c5345e7d46ec72d2ec32fae403dc5943",
+            "target_sha256": "f387103c1f3c10972e1de02432cef9aae9d282066a61d9258b65d645b965c6d3"
+          },
+          "events:habit_casino_trip:/description_if_known/shuttle_last_waited": {
+            "source_sha256": "425fc9d2acbaf8dfec030be909e34fad18bbfee481e08fd345cbf16803aa8315",
+            "target_sha256": "a93740eecf8c487b0d392149089b6da661359dd27e5e54a8f2b21133bd714ee3"
+          }
+        },
+        "zh-CN": {
+          "events:habit_casino_trip:/description_if_known/shuttle_last_entered": {
+            "source_sha256": "746f5176ab0bed3db5aa3d47af3bd097c5345e7d46ec72d2ec32fae403dc5943",
+            "target_sha256": "beb6727bed082c3561bcb65360147d3dd4d18e9faa6c3c971eceeae779f2f65d"
+          },
+          "events:habit_casino_trip:/description_if_known/shuttle_last_waited": {
+            "source_sha256": "425fc9d2acbaf8dfec030be909e34fad18bbfee481e08fd345cbf16803aa8315",
+            "target_sha256": "3bcce6059686647458a8366bf24cabb8566e321fa7b9a15321027613b737bcf1"
+          }
+        },
+        "zh-TW": {
+          "events:habit_casino_trip:/description_if_known/shuttle_last_entered": {
+            "source_sha256": "746f5176ab0bed3db5aa3d47af3bd097c5345e7d46ec72d2ec32fae403dc5943",
+            "target_sha256": "6f205c88978d6e0f27d18ea9865d4bcfe0615bc8eeb4278dc538dfd071663d2c"
+          },
+          "events:habit_casino_trip:/description_if_known/shuttle_last_waited": {
+            "source_sha256": "425fc9d2acbaf8dfec030be909e34fad18bbfee481e08fd345cbf16803aa8315",
+            "target_sha256": "3c6d733e26fe718b7c44c3ad36c2f3729f13709c8136eb3e1bbee22932a739a6"
+          }
+        }
+      }
     }
   ],
   "accepted": {
@@ -114559,6 +114663,14 @@
       "events:arc_year3_close:/description_memory_if_known/arc_daeun_04b_seen&daeun_romance_started": {
         "source_sha256": "fd1591effe76d5eab22ae8f9b1cabd6307dc2584130aac863a28c5be59e7bce2",
         "target_sha256": "fa2bd7b176088678b55daba2e7302dfe176eab8eb379634e9f1191a0472ce791"
+      },
+      "events:habit_casino_trip:/description_if_known/shuttle_last_entered": {
+        "source_sha256": "746f5176ab0bed3db5aa3d47af3bd097c5345e7d46ec72d2ec32fae403dc5943",
+        "target_sha256": "f387103c1f3c10972e1de02432cef9aae9d282066a61d9258b65d645b965c6d3"
+      },
+      "events:habit_casino_trip:/description_if_known/shuttle_last_waited": {
+        "source_sha256": "425fc9d2acbaf8dfec030be909e34fad18bbfee481e08fd345cbf16803aa8315",
+        "target_sha256": "a93740eecf8c487b0d392149089b6da661359dd27e5e54a8f2b21133bd714ee3"
       }
     },
     "zh-CN": {
@@ -174617,6 +174729,14 @@
       "events:arc_year3_close:/description_memory_if_known/arc_daeun_04b_seen&daeun_romance_started": {
         "source_sha256": "fd1591effe76d5eab22ae8f9b1cabd6307dc2584130aac863a28c5be59e7bce2",
         "target_sha256": "9c1b0613935873f525dbed253075874f6941909e860ea4a9bbb46d6be1128b0d"
+      },
+      "events:habit_casino_trip:/description_if_known/shuttle_last_entered": {
+        "source_sha256": "746f5176ab0bed3db5aa3d47af3bd097c5345e7d46ec72d2ec32fae403dc5943",
+        "target_sha256": "beb6727bed082c3561bcb65360147d3dd4d18e9faa6c3c971eceeae779f2f65d"
+      },
+      "events:habit_casino_trip:/description_if_known/shuttle_last_waited": {
+        "source_sha256": "425fc9d2acbaf8dfec030be909e34fad18bbfee481e08fd345cbf16803aa8315",
+        "target_sha256": "3bcce6059686647458a8366bf24cabb8566e321fa7b9a15321027613b737bcf1"
       }
     },
     "zh-TW": {
@@ -234675,10 +234795,18 @@
       "events:arc_year3_close:/description_memory_if_known/arc_daeun_04b_seen&daeun_romance_started": {
         "source_sha256": "fd1591effe76d5eab22ae8f9b1cabd6307dc2584130aac863a28c5be59e7bce2",
         "target_sha256": "05c4bd840e24f881dfdcb31f9b8f535bc410f67f8e99a19f27785191edef8d34"
+      },
+      "events:habit_casino_trip:/description_if_known/shuttle_last_entered": {
+        "source_sha256": "746f5176ab0bed3db5aa3d47af3bd097c5345e7d46ec72d2ec32fae403dc5943",
+        "target_sha256": "6f205c88978d6e0f27d18ea9865d4bcfe0615bc8eeb4278dc538dfd071663d2c"
+      },
+      "events:habit_casino_trip:/description_if_known/shuttle_last_waited": {
+        "source_sha256": "425fc9d2acbaf8dfec030be909e34fad18bbfee481e08fd345cbf16803aa8315",
+        "target_sha256": "3c6d733e26fe718b7c44c3ad36c2f3729f13709c8136eb3e1bbee22932a739a6"
       }
     }
   },
-  "accepted_sha256": "ab2bd17cdf5360edfb2666a9104fca3859a3deb0e9bcf60bead5941f976c0d11",
+  "accepted_sha256": "6a0529bae971c490e62c36d37b02c24a55531bd1f2b4b4f5f4b27f9a32c9162b",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {

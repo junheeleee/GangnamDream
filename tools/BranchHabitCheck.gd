@@ -17,6 +17,7 @@ func _ready() -> void:
 	_check_ledger_and_sources()
 	_check_entry_and_cadence()
 	_check_habitual_variant()
+	_check_shuttle_revisit()
 	_check_rest_quit_and_holding()
 	_check_rotation()
 	_check_streak_cap()
@@ -130,6 +131,69 @@ func _check_habitual_variant() -> void:
 		"the first hold'em visits did not use the first variant: %s" % str(seen))
 	_expect(seen[4] == "habit_holdem_regular" and seen[5] == "habit_holdem_regular",
 		"four visits did not turn the call habitual: %s" % str(seen))
+
+
+func _check_shuttle_revisit() -> void:
+	var story := preload("res://scenes/StoryMode.gd").new()
+	var previous_log := GameState.event_log
+	var previous_turn: int = GameState.turn
+	var previous_language := LocaleManager.language
+	var shuttle := "habit_casino_trip"
+	var entered := _log(shuttle, 135, 0)
+	var waited := _log(shuttle, 79, 1)
+	GameState.turn = 149
+	for locale in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
+		LocaleManager.set_language(locale)
+		var event: Dictionary = DataRegistry.find_event(shuttle)
+		var variants: Dictionary = event.get("description_if_known", {})
+		story._current = event
+		for case in [
+			[[], ""],
+			[[_log("habit_casino_regular", 145, 0)], ""],
+			[[waited, _log(shuttle, 149, 0)], "shuttle_last_waited"],
+			[[entered, waited], "shuttle_last_entered"],
+			[[entered, _log(shuttle, 148, 1)], "shuttle_last_waited"],
+			[[entered, {"event_id": shuttle, "turn": 148}], ""],
+			[[entered, _log(shuttle, 135, 1)], ""],
+		]:
+			# Round-trip through the JSON form used by disk saves.
+			GameState.event_log = JSON.parse_string(JSON.stringify(case[0]))
+			var key: String = case[1]
+			var expected: String = event["description"] if key.is_empty() else variants.get(key, "")
+			_expect(not expected.is_empty() and story._resolved_story_description(event) == expected,
+				"shuttle introduction did not match the prior receipt: %s %s %s" % [locale, case[0], key])
+	GameState.event_log = [waited]
+	var record: Dictionary = DataRegistry.find_event(shuttle)
+	var matches: Array = story._live_gallery_selector_matches(record)
+	_expect(matches.has("shuttle_last_waited") and not matches.has("shuttle_last_entered"),
+		"snapshot did not capture the previous shuttle choice")
+	story._gallery_replay_snapshot = {"selector_matches": {shuttle: matches}}
+	story._read_only_replay = true
+	GameState.event_log = [entered]
+	_expect(story._resolved_story_description(record) == record.description_if_known.shuttle_last_waited,
+		"replay changed its shuttle memory with the live run")
+	story._read_only_replay = false
+	# A disk save may keep 100 newer, unrelated rows. Only a verified
+	# applied tuple outside that retained suffix can recover the old choice.
+	var previous_flags: Dictionary = GameState.flags
+	var previous_count: int = GameState.events_seen
+	GameState.event_log = []
+	for index in range(FLOW.SAVED_EVENT_LOG_LIMIT):
+		GameState.event_log.append(_log("habit_race_saturday", 140, 0))
+	GameState.events_seen = GameState.event_log.size() + 1
+	var receipt := entered.duplicate()
+	receipt.merge({"expression": false, "applied_sequence": 1, "applied_tuple": entered.duplicate()})
+	GameState.flags = {FLOW.STATE_KEY: {"profile": FLOW.PROFILE_FULL, "last_completed_turn": 148,
+		"read_receipts": {"135": [receipt]}}}
+	_expect(story._last_shuttle_selector() == "shuttle_last_entered", "lost the verified pre-save shuttle choice")
+	receipt["applied_tuple"]["choice_index"] = 1
+	_expect(story._last_shuttle_selector().is_empty(), "accepted a conflicting pre-save shuttle choice")
+	GameState.flags = previous_flags
+	GameState.events_seen = previous_count
+	LocaleManager.set_language(previous_language)
+	GameState.event_log = previous_log
+	GameState.turn = previous_turn
+	story.free()
 
 
 func _check_rest_quit_and_holding() -> void:

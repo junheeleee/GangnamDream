@@ -168,6 +168,10 @@
     "id": "habit_casino_trip",
     "title": "The Shuttle to Gohan",
     "description": "When the shuttle doors opened, cold air came in. Between the mountains, the casino's lights showed first.\n\nThe round-trip fare and a rest-stop meal had already cost 30,000 won.\n\nThe sign by the revolving door had no clock. Only the date.",
+    "description_if_known": {
+      "shuttle_last_entered": "Stepping off the shuttle, he could see the security checkpoint through the revolving door. He remembered crossing it and the machine noise that filled his ears on the other side.\n\nThe round-trip fare and a meal at the rest stop had cost him another 30,000 won.\n\nThe door went around. Through the glass the checkpoint came into view, then slipped out of sight.",
+      "shuttle_last_waited": "As he stepped off the shuttle, his eye went straight to the bench by the shop. He had sat there waiting for the bus back. Forty minutes, long enough for the canned coffee in his hand to go cold.\n\nThe round-trip fare and a meal at the rest stop had cost him another 30,000 won.\n\nIt was only a few steps from the bench to the entrance. An empty section of the revolving door swept past."
+    },
     "choices": [
       {
         "text": "Push through the revolving door",
