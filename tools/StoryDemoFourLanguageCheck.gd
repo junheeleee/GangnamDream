@@ -246,7 +246,7 @@ func _check_transition_timer_lifetime() -> void:
 			expiry["queued"] = expired.is_queued_for_deletion(), CONNECT_ONE_SHOT)
 	# Keep the real timeout cleanup, but do not leave this fixture through the
 	# global scene transition. This is lifetime evidence, not a played scene.
-	_expect(not bool(controller.get("_auto_launch_enabled")), "month transition advanced by default")
+	controller.set("_auto_launch_enabled", false)
 	expired.start(0.02)
 	await get_tree().create_timer(0.08).timeout
 	await get_tree().process_frame
@@ -1231,7 +1231,7 @@ func _new_controller() -> Node:
 		_failures.append("public controller QA surface is missing")
 		controller.queue_free()
 		return null
-	controller.call("qa_set_auto_launch", false)
+	_expect(not bool(controller.get("_auto_launch_enabled")), "month transition advanced by default")
 	return controller
 
 

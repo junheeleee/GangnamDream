@@ -14503,12 +14503,6 @@ func _weekly_commitment_chosen_label(record: Dictionary) -> String:
 		str(record.get("choice_id", "")), str(record.get("person_id", "")))
 
 func _weekly_commitment_later_text(record: Dictionary) -> String:
-	if GameState.is_story_weekly_commitment_record(record):
-		if str(record.get("consequence_timing", "immediate")) == "delayed":
-			return _tr("아직 아무 일도 일어나지 않았다.", "Nothing has happened yet.")
-		return _tr(
-			"그날의 대답은 이미 되돌릴 수 없는 말이 되었다.",
-			"That day's answer had already become something he could not take back.")
 	var details: Dictionary = record.get("details", {})
 	var trade := str(details.get("trade", ""))
 	var asset_id := str(details.get("asset_id", ""))
@@ -14527,12 +14521,7 @@ func _weekly_commitment_later_text(record: Dictionary) -> String:
 					"다음 장에서도 원금보다 큰 포지션과 강제청산 위험이 남는다.",
 					"At the next close, the position is still larger than its cash and still carries liquidation risk."
 				)
-	if int(details.get("rounds", 0)) > 0 and details.has("session_net"):
-		return _tr(
-			"그곳에 남긴 돈과 시간은 다음 주에도 통장과 몸에서 함께 보인다.",
-			"The money and time left there remain visible in both the account and the body next week."
-		)
-	return _tr("그 선택의 흔적은 다음 주에도 자리를 차지한다.", "The trace of that choice still takes up space next week.")
+	return ""
 
 func _weekly_commitment_action_only(text: String) -> String:
 	var cleaned := " ".join(text.replace("\n", " ").split(" ", false)).strip_edges()
@@ -23566,7 +23555,7 @@ func _show_month_summary(snap: Dictionary):
 	var rung: Dictionary = GameState.get_financial_rung()
 	var rung_progress: float = clampf(float(rung.get("progress", 0.0)), 0.0, 1.0)
 
-	# ── 이달 판정 / 재정 결과 — 월말 리듬의 첫 인상 ─────────────
+	# ── 월간 순이익과 재정 목표 ──────────────────────
 	modal_body.add_child(_month_summary_result_card(net, net_color, rung))
 
 	var metric_grid := GridContainer.new()
