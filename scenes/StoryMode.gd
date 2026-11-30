@@ -4678,6 +4678,10 @@ func _live_gallery_selector_matches(event: Dictionary) -> Array[String]:
 					continue
 				if id == W157_REVIEW and selector_id in [W157_REVIEW_STORE, W157_REVIEW_CLINIC]:
 					continue  # An older log proves only the missed pair.
+			if id in PORTFOLIO_HABITS and selector_id in FULL_STORY_FLOW.TRADING_SESSION.SELECTORS:
+				if selector_id == _previous_portfolio_selector():
+					_append_gallery_selector(matches, selector_id)
+				continue
 			if id == "habit_casino_trip" and selector_id in SHUTTLE_SELECTORS:
 				if selector_id == _last_shuttle_selector():
 					_append_gallery_selector(matches, selector_id)
@@ -5366,9 +5370,19 @@ func _known_flag_condition_matches(condition_key: String) -> bool:
 	if _read_only_replay:
 		return _gallery_selector_matches(
 			str(_current.get("id", "")), condition_key)
+	if _current.get("id") in PORTFOLIO_HABITS and condition_key in FULL_STORY_FLOW.TRADING_SESSION.SELECTORS:
+		return condition_key == _previous_portfolio_selector()
 	if _current.get("id") == "habit_casino_trip" and condition_key in SHUTTLE_SELECTORS:
 		return condition_key == _last_shuttle_selector()
 	return _live_known_flag_condition_matches(condition_key)
+
+const PORTFOLIO_HABITS := ["habit_portfolio_check", "habit_portfolio_regular"]
+
+func _previous_portfolio_selector() -> String:
+	if not FULL_STORY_FLOW.is_full_run():
+		return ""
+	return FULL_STORY_FLOW.TRADING_SESSION.previous_selector(
+		FULL_STORY_FLOW.snapshot().get("activity_receipts", {}), GameState.turn)
 
 const SHUTTLE_SELECTORS := ["shuttle_last_entered", "shuttle_last_waited"]
 

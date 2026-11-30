@@ -1,0 +1,90 @@
+extends RefCounted
+## Settled fills and closing positions for the next visit to the brokerage app.
+const SELECTORS := ["last_board_gain", "last_board_loss", "last_board_concentrated"]
+
+static func fill(asset_id: String, side: String, result: Dictionary) -> Dictionary:
+	var order := {
+		"asset_id": asset_id, "side": side, "price": result["price"],
+		"quantity": result["quantity"],
+	}
+	if side == "buy":
+		order["cash"] = -result["cash_committed"]
+		order["fee"] = result["fee"]
+	else:
+		order["cash"] = result["proceeds"]
+		order["fee"] = float(result["gross"]) * 0.005
+		order["profit"] = result["profit"]
+	return order
+
+
+static func closing(orders: Array, portfolio: Dictionary, prices: Dictionary) -> Dictionary:
+	var holdings := {}
+	for asset in portfolio:
+		var quantity := float(portfolio[asset].get("quantity", 0))
+		var price := float(prices.get(asset, 0))
+		if quantity > 0 and price <= 0:
+			# Keep the fills. An unpriced position prevents a concentration claim.
+			holdings.clear()
+			break
+		if quantity > 0:
+			holdings[asset] = quantity * price
+	return {"orders": orders.duplicate(true), "holdings": holdings}
+
+
+static func _number(value: Variant) -> bool:
+	return (value is int or value is float) and is_finite(value)
+
+
+static func valid(book: Variant, rounds: int) -> bool:
+	if not book is Dictionary or not book.get("orders") is Array or not book.get("holdings") is Dictionary:
+		return false
+	if book["orders"].size() != rounds:
+		return false
+	for row in book["orders"]:
+		if not row is Dictionary or not row.get("asset_id") is String or row["asset_id"].is_empty() \
+				or row.get("side") not in ["buy", "sell"]:
+			return false
+		for key in ["price", "quantity", "cash", "fee"]:
+			if not _number(row.get(key)):
+				return false
+		if row["price"] <= 0 or row["quantity"] <= 0 or row["fee"] < 0:
+			return false
+		var gross := float(row["quantity"]) * float(row["price"])
+		if row["side"] == "sell":
+			if row["cash"] <= 0 or not _number(row.get("profit")) or row["profit"] > row["cash"] \
+					or roundf(gross - float(row["fee"])) != float(row["cash"]):
+				return false
+		elif row["cash"] >= 0 or row.has("profit") or not is_equal_approx(gross + float(row["fee"]), -float(row["cash"])):
+			return false
+	for asset in book["holdings"]:
+		var value: Variant = book["holdings"][asset]
+		if not asset is String or asset.is_empty() or not _number(value) or value <= 0:
+			return false
+	return true
+
+
+static func previous_selector(receipts: Dictionary, before_week: int) -> String:
+	var latest := 0
+	var session: Dictionary = {}
+	for item in receipts.values():
+		if not item is Dictionary:
+			continue
+		var week := int(item.get("turn", 0))
+		if item.get("activity_id") == "trading_floor" and week > latest and week < before_week:
+			latest = week
+			session = item
+	var book: Variant = session.get("trade_book")
+	if session.get("status") != "closed" or not valid(book, int(session.get("rounds", 0))):
+		return ""
+	var profit := 0.0
+	for order in book["orders"]:
+		profit += float(order.get("profit", 0))
+	var won := roundi(profit)
+	if won != 0:
+		return "last_board_gain" if won > 0 else "last_board_loss"
+	var total := 0.0
+	var largest := 0.0
+	for value in book["holdings"].values():
+		total += float(value)
+		largest = maxf(largest, float(value))
+	return "last_board_concentrated" if total > 0 and largest / total >= 0.7 else ""

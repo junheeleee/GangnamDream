@@ -19,6 +19,7 @@ const THIRD_MONTH_MAX_TURN := 12
 const SAVED_EVENT_LOG_LIMIT := 100
 const INSTALLMENT := {"money": 75000, "health": -1, "mental": -1}
 const COMMISSION_CLIENT := "callback_freelance_second_client"
+const TRADING_SESSION := preload("res://systems/TradingSession.gd")
 const ROUTINE_SOURCE := "automatic_livelihood_recovery"
 const APPROVED_UNEMPLOYED := {"money": 70000, "health": -1, "mental": 1}
 const APPROVED_EMPLOYED := {"work_performance": 1, "mental": 1}
@@ -177,7 +178,9 @@ static func begin_activity(activity_id: String) -> bool:
 	return true
 
 
-static func close_activity(activity_id: String, rounds: int, net: float) -> bool:
+static func close_activity(activity_id: String, rounds: int, net: float, trade_book: Dictionary = {}) -> bool:
+	if not trade_book.is_empty() and (activity_id != "trading_floor" or not TRADING_SESSION.valid(trade_book, rounds)):
+		return false
 	# Racetrack already owns every wager and payout. This only closes its handoff.
 	# Zero completed races can still include the existing tipster's real expense.
 	if not is_full_run() or not valid_session() or not ACTIVITY_SOURCES.has(activity_id) \
@@ -198,10 +201,13 @@ static func close_activity(activity_id: String, rounds: int, net: float) -> bool
 	if receipt["status"] != "pending":
 		return receipt["status"] == status \
 			and _integer_equals(receipt["rounds"], rounds) \
-			and float(receipt["net"]) == net
+			and float(receipt["net"]) == net \
+			and (trade_book.is_empty() or receipt.get("trade_book") == trade_book)
 	if pending_activity_id() != activity_id:
 		return false
 	receipt["status"] = status
+	if not trade_book.is_empty():
+		receipt["trade_book"] = trade_book.duplicate(true)
 	receipt["rounds"] = rounds
 	receipt["net"] = net
 	receipts[turn_key] = receipt
@@ -845,6 +851,9 @@ static func _valid_activity_receipts(state: Dictionary, last: int) -> bool:
 		if not listed or not _source_read_valid(state, at_turn, source_event, int(source_choice)) \
 				or not _integer_equals(receipt.get("turn", null), at_turn) \
 				or not _bounded_integer(receipt.get("rounds", null), 0, 2147483647):
+			return false
+		if receipt.has("trade_book") and (activity_id != "trading_floor" or receipt.get("status") == "pending" \
+				or not TRADING_SESSION.valid(receipt["trade_book"], int(receipt["rounds"]))):
 			return false
 		var net: Variant = receipt.get("net", null)
 		if not (net is int or net is float) or not is_finite(float(net)) \

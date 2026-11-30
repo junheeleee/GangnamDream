@@ -115662,6 +115662,30 @@
       "events:story_month_cash_note:/title": {
         "source_sha256": "f4d930e1c603f17baca031271bd4924ab7edab507f201117051d40f2acb1aaed",
         "target_sha256": "2284e8abeba5f1f59ce2bbf72473e4a79de9a5399c6ca410c29deedcda819f25"
+      },
+      "events:habit_portfolio_check:/description_if_known/last_board_gain": {
+        "source_sha256": "4a1400e18c083e05b4aea4b6aa50d2416ca7b8ce449508808ae88406a8771f2f",
+        "target_sha256": "d83168fa6676e994f2dc0da39150c3fa6f68ed83ea85f5adaa475362f6d36f39"
+      },
+      "events:habit_portfolio_check:/description_if_known/last_board_loss": {
+        "source_sha256": "5ba0babbf84b17bbb7a76f41e00a1bcdf6858908d85e896914b71c35e078ace8",
+        "target_sha256": "5b9b159621c71d16fcd85d4c66f826acd1f795a706f40fa82e9d5b13ddcff0b8"
+      },
+      "events:habit_portfolio_check:/description_if_known/last_board_concentrated": {
+        "source_sha256": "ba35979747dd51ca62bcfd2d00a2376d39e86e992ca414785ea3826359183deb",
+        "target_sha256": "a68147d0055d58e245cfd5d9b082f0d44dd83e5955cb5ae56da6321eb89b81d9"
+      },
+      "events:habit_portfolio_regular:/description_if_known/last_board_gain": {
+        "source_sha256": "d22f4120954fd2e92fed990d968e2c47066f50052498f210c9c5d3645a1bf802",
+        "target_sha256": "7182813a1c8bc83e2330459f5cd5ee6921d6ed07e7318bb51e8bc414e2b1ca6c"
+      },
+      "events:habit_portfolio_regular:/description_if_known/last_board_loss": {
+        "source_sha256": "247492e784c6ee5f7c814b20691b89d4501a1308da9f084b9b8453679bed11f3",
+        "target_sha256": "774aede469c955c177d5a958e5cc950dacc4ace4083053e21562b5b806eaa3ab"
+      },
+      "events:habit_portfolio_regular:/description_if_known/last_board_concentrated": {
+        "source_sha256": "6dc51fa380163d2b047487e49a6816a5270b668a42a339eea10b225e9d8c2aa0",
+        "target_sha256": "29168983787316ce010053751461ce91f937bbebb4c7daf2d57baa5268799359"
       }
     },
     "zh-CN": {
@@ -175776,6 +175800,30 @@
       "events:story_month_cash_note:/title": {
         "source_sha256": "f4d930e1c603f17baca031271bd4924ab7edab507f201117051d40f2acb1aaed",
         "target_sha256": "ba533cf1cc8dc714a6cc5415f25e84fe79383c1aa7c3bf7557c87b04a1a1d2b8"
+      },
+      "events:habit_portfolio_check:/description_if_known/last_board_gain": {
+        "source_sha256": "4a1400e18c083e05b4aea4b6aa50d2416ca7b8ce449508808ae88406a8771f2f",
+        "target_sha256": "3f7cfb40e082f3282531a5293d97913662c72908741fa8c07f51d301c015439f"
+      },
+      "events:habit_portfolio_check:/description_if_known/last_board_loss": {
+        "source_sha256": "5ba0babbf84b17bbb7a76f41e00a1bcdf6858908d85e896914b71c35e078ace8",
+        "target_sha256": "ab6d93d424b87e0d1c9404d894504631d7ca617218cf6382e9dfdfb81b415907"
+      },
+      "events:habit_portfolio_check:/description_if_known/last_board_concentrated": {
+        "source_sha256": "ba35979747dd51ca62bcfd2d00a2376d39e86e992ca414785ea3826359183deb",
+        "target_sha256": "95c49e9e54c7f29fb0804991a93aa8da51bf1afcbd1e03ed6b1448641f4facfb"
+      },
+      "events:habit_portfolio_regular:/description_if_known/last_board_gain": {
+        "source_sha256": "d22f4120954fd2e92fed990d968e2c47066f50052498f210c9c5d3645a1bf802",
+        "target_sha256": "c76378c1212c88dcf70399b9cb369e0f151e577a884926287b23e79963f2ba68"
+      },
+      "events:habit_portfolio_regular:/description_if_known/last_board_loss": {
+        "source_sha256": "247492e784c6ee5f7c814b20691b89d4501a1308da9f084b9b8453679bed11f3",
+        "target_sha256": "9d37a534c84a4e6b2eac7f8210f875b16f266a17db9b9ae6fbf110f41b276db9"
+      },
+      "events:habit_portfolio_regular:/description_if_known/last_board_concentrated": {
+        "source_sha256": "6dc51fa380163d2b047487e49a6816a5270b668a42a339eea10b225e9d8c2aa0",
+        "target_sha256": "c91da3e5a8e037eefcfa4648a4134f3dac22dee12817307569af797fb0bd0084"
       }
     },
     "zh-TW": {
@@ -235890,10 +235938,34 @@
       "events:story_month_cash_note:/title": {
         "source_sha256": "f4d930e1c603f17baca031271bd4924ab7edab507f201117051d40f2acb1aaed",
         "target_sha256": "34739a0f8161f5055b6445b74924cd3843eb235c3ecfe955fb882aef05cc453f"
+      },
+      "events:habit_portfolio_check:/description_if_known/last_board_gain": {
+        "source_sha256": "4a1400e18c083e05b4aea4b6aa50d2416ca7b8ce449508808ae88406a8771f2f",
+        "target_sha256": "52834eca8e7eddef2561949109028f1ca53d4ab968b717542cf090d927ce7af0"
+      },
+      "events:habit_portfolio_check:/description_if_known/last_board_loss": {
+        "source_sha256": "5ba0babbf84b17bbb7a76f41e00a1bcdf6858908d85e896914b71c35e078ace8",
+        "target_sha256": "c2890370e85bb3ebc9a011605cac4631dc75aec823c797943e66d9c561e94d64"
+      },
+      "events:habit_portfolio_check:/description_if_known/last_board_concentrated": {
+        "source_sha256": "ba35979747dd51ca62bcfd2d00a2376d39e86e992ca414785ea3826359183deb",
+        "target_sha256": "18449e9f65b38e18bae65075424e68999d91d820677000dcc487a0a7bb516280"
+      },
+      "events:habit_portfolio_regular:/description_if_known/last_board_gain": {
+        "source_sha256": "d22f4120954fd2e92fed990d968e2c47066f50052498f210c9c5d3645a1bf802",
+        "target_sha256": "6e011009bd90784c4e90a25eaf22997fc5bffb5e5ff978a5a48de9a60771f194"
+      },
+      "events:habit_portfolio_regular:/description_if_known/last_board_loss": {
+        "source_sha256": "247492e784c6ee5f7c814b20691b89d4501a1308da9f084b9b8453679bed11f3",
+        "target_sha256": "bccb6450cdb2a3fe54cbf4b0b094d8475e9bac3e13838fc60e7cfc32b357e144"
+      },
+      "events:habit_portfolio_regular:/description_if_known/last_board_concentrated": {
+        "source_sha256": "6dc51fa380163d2b047487e49a6816a5270b668a42a339eea10b225e9d8c2aa0",
+        "target_sha256": "669e7340b7e8bfb0398350c53a237db0bbb3be9fc9ab72a1c3d08d99cf20c9ed"
       }
     }
   },
-  "accepted_sha256": "e4163c2ec8094d36c5d1ce2ba5188d22eb50245a795ba6c7f4a438e8d7b2e8b9",
+  "accepted_sha256": "b59d5dc6e96310c858fc6bc1f03741316ab6d246bc56a9b97a9388afc8a5405f",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {

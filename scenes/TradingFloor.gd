@@ -20,7 +20,7 @@ const SELL_RATIOS := [0.25, 0.50, 1.0]
 static var _ledger_cache: Dictionary = {}
 
 var _orders_left: int = 0
-var _session_trades: int = 0
+var _session_orders: Array[Dictionary] = []
 var _entry_balance: float = 0.0
 var _focus_key: String = ""
 
@@ -246,7 +246,7 @@ func open() -> void:
 	_notice_timer.stop()
 	_toast.hide()
 	_entry_balance = float(GameState.money)
-	_session_trades = 0
+	_session_orders.clear()
 	_orders_left = int(ledger().get("orders_per_session", 3))
 	var ids := _asset_ids()
 	if _selected == "" or not ids.has(_selected):
@@ -283,8 +283,9 @@ func _on_close() -> void:
 func get_session_summary() -> Dictionary:
 	return {
 		"game_id": "trading",
-		"rounds": _session_trades,
-		"trades": _session_trades,
+		"rounds": _session_orders.size(),
+		"trades": _session_orders.size(),
+		"trade_book": FULL_STORY_FLOW.TRADING_SESSION.closing(_session_orders, GameState.portfolio, GameState.market_prices),
 		"net": float(round(float(GameState.money) - _entry_balance)),
 	}
 
@@ -874,7 +875,7 @@ func _do_buy(krw: int) -> void:
 		if not bool(bought.get("success", false)):
 			_flash(str(bought.get("message", "")), "#ff5252"); return
 		_orders_left -= 1
-		_session_trades += 1
+		_session_orders.append(FULL_STORY_FLOW.TRADING_SESSION.fill(_selected, "buy", bought))
 	elif not GameState.spend_ap():
 		return
 	AudioManager.play("buy")
@@ -908,7 +909,7 @@ func _do_sell(ratio: float) -> void:
 		if _selected == "gangnam_share" and owed_home > 0.0:
 			GameState.repay("mortgage", ceilf(owed_home * clampf(ratio, 0.0, 1.0)))
 		_orders_left -= 1
-		_session_trades += 1
+		_session_orders.append(FULL_STORY_FLOW.TRADING_SESSION.fill(_selected, "sell", sold))
 	var proceeds := float(sold["proceeds"])
 	var profit := float(sold["profit"])
 	var cost := proceeds - profit

@@ -260,6 +260,38 @@ func _fresh(full_run: bool) -> Array:
 	return [inv, board]
 
 
+func _check_settled_fills(summary: Dictionary) -> void:
+	var book: Dictionary = summary["trade_book"]
+	_expect(FLOW.TRADING_SESSION.valid(book, 3), "a filled book did not have three valid orders")
+	var orders: Array = book["orders"]
+	_expect(orders[0]["side"] == "buy" and orders[1]["side"] == "sell" and orders[2]["side"] == "buy"
+		and orders[0]["asset_id"] == "kospi_etf" and orders[0]["cash"] == -2500000
+		and orders[0]["fee"] == 7500 and orders[1]["profit"] < 0,
+		"the actual ETF fills, fee, or sale result were lost")
+	var receipt := {"turn": 40, "activity_id": "trading_floor", "status": "closed", "rounds": 3, "trade_book": book}
+	var history := {"40": receipt}
+	_expect(FLOW.TRADING_SESSION.previous_selector(history, 41) == "last_board_loss", "sale fees disappeared")
+	_expect(FLOW.TRADING_SESSION.previous_selector(history, 40).is_empty(), "a visit recalled itself")
+	var restored: Dictionary = JSON.parse_string(JSON.stringify(history))
+	_expect(FLOW.TRADING_SESSION.previous_selector(restored, 41) == "last_board_loss", "saved orders lost their sign")
+	restored["40"]["trade_book"]["orders"][1]["profit"] = 12000
+	_expect(FLOW.TRADING_SESSION.previous_selector(restored, 41) == "last_board_gain", "a sale gain disappeared")
+	restored["40"]["trade_book"]["orders"].remove_at(1)
+	_expect(FLOW.TRADING_SESSION.previous_selector(restored, 41).is_empty(), "a torn order book was trusted")
+	restored["40"]["rounds"] = 2
+	_expect(FLOW.TRADING_SESSION.previous_selector(restored, 41) == "last_board_concentrated",
+		"a purchase was called a loss or its concentrated holding was missed")
+	restored["40"]["trade_book"]["holdings"] = {"one": 69, "two": 31}
+	_expect(FLOW.TRADING_SESSION.previous_selector(restored, 41).is_empty(), "balanced holdings looked concentrated")
+	restored["40"]["trade_book"]["holdings"] = {"one": 70, "two": 30}
+	_expect(FLOW.TRADING_SESSION.previous_selector(restored, 41) == "last_board_concentrated", "70% boundary")
+	history["41"] = {"turn": 41, "activity_id": "trading_floor", "status": "cancelled", "rounds": 0}
+	_expect(FLOW.TRADING_SESSION.previous_selector(history, 42).is_empty(), "an empty visit inherited an older sale")
+	history["41"]["status"] = "closed"
+	history["41"]["rounds"] = 1
+	_expect(FLOW.TRADING_SESSION.previous_selector(history, 42).is_empty(), "an older save invented an order")
+
+
 func _check_full_run_session() -> void:
 	var pair := _fresh(true)
 	var inv: Node = pair[0]
@@ -300,6 +332,7 @@ func _check_full_run_session() -> void:
 	_expect(int(summary.get("rounds", -1)) == 3, "the summary does not count three orders")
 	_expect(float(summary.get("net", 0.5)) == floor(float(summary.get("net", 0.5))),
 		"the session net is not whole won")
+	_check_settled_fills(summary)
 	# A tired mind pays at most the capped hidden fee.
 	GameState.mental = 0
 	var fee: Dictionary = inv.buy_asset("sp500", 1_000_000.0)

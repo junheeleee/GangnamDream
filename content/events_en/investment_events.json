@@ -904,6 +904,11 @@
     "id": "habit_portfolio_check",
     "title": "Opening the Account",
     "description": "On Sunday night he opened the brokerage app.\n\nHe rested his thumb on a name in his watchlist. It covered the last digit of the price.\n\nHe moved his thumb a little to the side.",
+    "description_if_known": {
+      "last_board_gain": "Sunday night. He opened the account.\n\nHe remembered the plus sign that had flashed up when he sold last time. He scrolled slowly to the name he had seen that day.",
+      "last_board_loss": "Sunday night. He opened the account.\n\nHe remembered seeing a little minus sign after a sale on his last visit. He closed the screen once, then opened it again.",
+      "last_board_concentrated": "Sunday night. He opened the account.\n\nMost of what he held last time was in one asset. Its name caught his eye before any of the others."
+    },
     "choices": [
       {
         "text": "Open the order screen",
@@ -919,6 +924,11 @@
     "id": "habit_portfolio_regular",
     "title": "The Order Book at Dawn",
     "description": "Three in the morning. The screen cast a square of light on the ceiling.\n\nHis eyes hurt. He turned the brightness down a notch. He could read the names on his watchlist, but he had to bring the phone closer to make out the little numbers beside them.\n\nHis thumb hovered over the order book. The hand sticking out from under the covers was cold.",
+    "description_if_known": {
+      "last_board_gain": "Last time, when a plus sign flashed up after a sale, he had written the name in the corner of a piece of paper.\n\nHe unfolded the corner and looked for today’s price.",
+      "last_board_loss": "A minus sign had flashed up after a sale last time.\n\nToday his thumb stopped at the same name. He let it rest there.",
+      "last_board_concentrated": "One name had stayed with him after he closed the account last time. Most of what he held was in it.\n\nToday he looked for it first."
+    },
     "choices": [
       {
         "text": "Scroll the order book all the way down",

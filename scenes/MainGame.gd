@@ -18595,6 +18595,8 @@ func _gamble_session_details(game_id: String, game: Node) -> Dictionary:
 		"rounds": maxi(0, int(summary.get("rounds", 0))),
 		"session_net": float(summary.get("net", 0.0)),
 	}
+	if summary.has("trade_book"):
+		details["trade_book"] = summary["trade_book"]
 	if summary.has("trades"):
 		details["trades"] = maxi(0, int(summary.get("trades", 0)))
 	if summary.get("games", []) is Array:
@@ -18781,8 +18783,8 @@ func _on_trading_floor_closed():
 			or FULL_STORY_FLOW.pending_activity_id() != "trading_floor":
 		return
 	var details := _gamble_session_details("trading", trading_floor)
-	if not FULL_STORY_FLOW.close_activity("trading_floor",
-			int(details["rounds"]), float(details["session_net"])):
+	if not FULL_STORY_FLOW.close_activity("trading_floor", int(details["rounds"]),
+			float(details["session_net"]), details.get("trade_book", {})):
 		push_error("Full story could not close its actual trading session")
 		return
 	_exit_minigame_overlay()

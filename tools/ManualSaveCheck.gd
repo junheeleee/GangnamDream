@@ -3896,7 +3896,7 @@ func _drive_activity_trading(main_game: Control) -> bool:
 	var bought_holding: Dictionary = GameState.portfolio.get(aid, {})
 	var qty_after_buy: float = float(bought_holding.get("quantity", 0.0))
 	valid = GameState.money == cash_before - float(amount) and qty_after_buy > qty_before \
-		and int(board.call("orders_left")) == 2 and int(board.get("_session_trades")) == 1
+		and int(board.call("orders_left")) == 2 and int(board.call("get_session_summary")["rounds"]) == 1
 	_expect(valid, "trading actual buy failed")
 	if not valid:
 		return false

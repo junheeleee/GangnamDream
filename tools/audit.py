@@ -518,6 +518,12 @@ def _walk_event_flags(ev, game_sets, game_reads_json, cast_sets, cast_reads_json
             # StoryMode derives these two shuttle introductions from the previous choice receipt.
             if ev.get("id") == "habit_casino_trip" and condition_key in ("shuttle_last_entered", "shuttle_last_waited"):
                 continue
+            # These two readers use the last settled brokerage receipt. A fresh
+            # or legacy save has no selector until it contains verified orders.
+            if ev.get("id") in ("habit_portfolio_check", "habit_portfolio_regular") and condition_key in (
+                "last_board_gain", "last_board_loss", "last_board_concentrated"
+            ):
+                continue
             for fl in _known_condition_flags(condition_key):
                 game_reads_json.setdefault(fl, []).append(where)
     memory_dik = ev.get("description_memory_if_known", {})
