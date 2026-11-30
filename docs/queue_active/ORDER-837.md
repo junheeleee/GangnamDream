@@ -51,22 +51,11 @@
 
 [세 판의 주차별 선택과 독립 검수](../agent_reviews/habit-repetition-20261130.json). 습관 8종 중 7종이 50번 열렸다. 같은 판에서 첫 노출을 빼면 같은 본문·선택지가 41번, 선택과 결과문까지 같았던 경우가 35번이었다. 성실 경로에서 고한행 셔틀은 17회(입장 4·돌아감 13) 같은 도입을 썼다. 추격 경로의 경마 단골은 직전 경마 습관 방문과 2~9주 떨어져도 다섯 번 모두 지난주 손실을 말했고, 호가창은 같은 배지가 세 번 새로 붙었다고 썼다.
 
-## 넓은 재측정 18판
+### [~] 경마 단골과 새벽 호가창
 
-[x] [PR #51의 18판](https://github.com/junheeleee/GangnamDream/pull/51/commits/1b730203673bb3487ace19afcd90d2ddb9bd0330) 대조. 보고 원본은 `46beebfd`에서 대표 여섯 전략의 시드 01~03을 측정했다. 이 커밋은 본편의 월별 결정 편성·가용 선택 영수증 추가(`caf1c6f`) 전이다. 다음은 PR 표와 당시 프로필 이름을 대응한 엔딩이다.
+착수 — 만지는 파일: 5언어 `content/events*/gambling_narrative.json`과 `investment_events.json`의 `habit_race_regular`·`habit_portfolio_regular` 도입, `content/meta/full_game_localization.json`의 해당 기존 번역 수용, 이 사양·큐·상태·일지. 과천행 열차에서 전주 방문이나 패배를 가정하지 않고, 같은 계좌를 다시 열어도 새 배지가 생겼다고 하지 않는다. 고한행 셔틀은 기존 입장·거절 뒤 재방문과 양쪽 차비를 읽기 대조한다.
 
-| 런 ID 접두사 | s01 | s02 | s03 |
-|---|---|---|---|
-| diligent | with_daeun | healthy_retirement | healthy_retirement |
-| people | late_call | late_call | with_daeun |
-| recovery | with_daeun | with_daeun | with_daeun |
-| invest | healthy_retirement | with_daeun | late_call |
-| gamble | W171 crypto_ghost | writer | healthy_retirement |
-| overreach | W71 burnout | W189 burnout | W42 burnout |
-
-- PR 보고는 18판 모두 4주 이상 연속 공백 0건, 선택지가 둘 이상 제시되지 않은 달 0개였다. 이전 집계기 `longest_gap`은 1~3주 공백도 0을 반환했다. 현행 집계기는 실제 최장 길이를 돌려준다. 종료에서도 이전 판정은 엔딩과 trace 오류를 읽었고, 현재 판정은 콘솔·엔진 종료와 원본 SHA까지 확인한다.
-- 같은 원시 파일 세 개에 PR 집계기와 현재 집계기를 적용했다. 성실·회복·추격의 최장 공백은 각각 **0→3, 0→3, 0→2주**였다. 이 세 판은 양쪽 모두 결정 없는 달 0이었다. 과거 검사는 선택 버튼 수를, 현행 검사는 서로 다른 효과가 실제로 가능했다고 표시한 영수증을 센다. 위의 18판 표와 이 세 파일의 모집단은 다르다.
-- PR의 몸 경고 간격은 18판 최대 8주, `gamble_s02`와 `overreach_s01~03`이 8주다. PR에는 18판 개별 원시 추적·종료 로그가 실리지 않았다. 현행 정의의 공백 최장·월별 결정·위험 경고 수치는 이 18판에서 재산출할 수 없었다. 위 표적 세 판은 별도로 보존한다. 이번 작업은 일회성 측정 대조다.
+[18판 집계 대조와 원본 범위](../queue_archive/ORDER-837-18-RUN-COMPARISON.md)
 
 > 2026-11-25 Claude 착수(사용자 지시 "스스로 할 일", Codex 부재) — **B1의 회수 원장·스케줄러만**. 834·835보다 먼저인 이유: 같은 빈 주 라우팅 자리에 836 M1(`BodyBandScenes`)을 이미 두어 소유 충돌이 가장 적다. 만지는 파일: `content/meta/rhythm_recall_ledger.json`(신규), `systems/RhythmRecall.gd`(신규), `scenes/MainGame.gd`의 빈 주 라우팅 한 곳, `tools/RhythmRecallCheck.*`(신규), `tools/audit_scope.json`, 이 사양·큐·WORK_LOG. 콜백 산문 문체 손질·월별 결정 보장(B2)은 별도.
 
