@@ -101,13 +101,13 @@ W188_ACCEPTED_KTX_KNOWN_SHA256 = {
     "zh-CN": "4ff3dd33d264e42c5104d29be8776e192f026bf0b190293c34e65d13716b3714",
     "zh-TW": "30b476b5aae11b36a27ccc1177453a78df9a99d8b07a3b6f8eb396fd1f58149c",
 }
-# Approved five-locale death-notice default after the official CJK import.
+# Five-locale ward call from the staged hospital journey in ab7fc27.
 W188_ROOT_DEFAULT_SHA256 = {
-    "ko": "007c3f36d4ca2b63b52cec6ecd1ccf408adbbd1253f0a3adb36eddc96b9224f7",
-    "en": "a331039af81144ea23c951877cdeb605e87843e85ccbb35be1a87a69e8132f59",
-    "ja": "d4fb1755539418248a15e33b23c5e608135f5a45f3b403d1ddd23d59de2520cb",
-    "zh-CN": "d8dae57fac3815146a1b00c651d455c56da8a3774b92ebe9c31334645776b478",
-    "zh-TW": "05b1e8051d56d1d4ee7cd02fc74fe7bf0fd1fe0eaa9251c9a96702ad5e83c5ef",
+    "ko": "d0721f24247705ed93dfa3d22cd1701298ed64f34b6bb7e00fde4f4fdbd747e3",
+    "en": "4604ccc5c6f4a9cb3d6c0613393432a3dfeb189cbb5d44ab19d2f4f0688afd8a",
+    "ja": "6910e0350e631f58c2aae35961c2ef153c9e5f64902164730d99632882d4acbf",
+    "zh-CN": "3d400905fe758f9bc2b86f8765e9e226019d232dd04f5ddaa7751829f7de91a3",
+    "zh-TW": "ee23f8789eb548dd2fe2d1d79b2a579c95b40259b63a54ec73302b4066bf29e7",
 }
 W188_DIRECT_EDGES = {
     "arc_father_passing_platform": "arc_father_passing_hospital_room",

@@ -19542,8 +19542,8 @@ func _play_w4_case(language: String, choice_index: int, demo: bool) -> void:
 	var initial_cash := float(GameState.money)
 	var records := GameState.event_log.size()
 	var score_token := int(BGMPlayer.get("_punctuation_token"))
-	if str(BGMPlayer.get("_current_key")) != "crisis":
-		_fail("W4 intro did not retain its existing crisis score")
+	if not str(BGMPlayer.get("_current_key")).is_empty():
+		_fail("W4 played music over the phone and room ambience")
 		return
 	_story.call("_on_choice", choice_index)
 	await _wait_stable()
@@ -19576,9 +19576,9 @@ func _play_w4_case(language: String, choice_index: int, demo: bool) -> void:
 			return
 		var source := int(_story.call("_story_source_paragraph_index", page_index))
 		var locker := choice_index == 1 and source == 1 and page_index < cut
-		if not _w4_surface(locker) or (not restored and (
-				int(BGMPlayer.get("_punctuation_token")) != score_token or BGMPlayer.get("_current_key") != "crisis")):
-			_fail("W4 location or live score changed outside the authored cut")
+		if not _w4_surface(locker) or not str(BGMPlayer.get("_current_key")).is_empty() \
+				or (not restored and int(BGMPlayer.get("_punctuation_token")) != score_token):
+			_fail("W4 location, music silence or punctuation changed outside the authored cut")
 			return
 		if language == "ko" and not demo and choice_index == 1 \
 				and (page_index == cut - 1 or page_index == cut):
