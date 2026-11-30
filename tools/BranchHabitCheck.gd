@@ -208,6 +208,17 @@ func _check_rest_quit_and_holding() -> void:
 	_expect(HABIT.take_scene(invest, 40, true, [], _always) == "habit_portfolio_check",
 		"the account did not call with a holding")
 
+	var book_reader := {"investment_lesson_1": true, "arc_ch1_invest_chart_seen": true}
+	_expect(HABIT.take_scene(book_reader.duplicate(), 40, false, [], _always) == "habit_portfolio_check",
+		"the first chart did not let a book-first learner open the account without a holding")
+	_expect(HABIT.take_scene({"arc_ch1_invest_chart_seen": true}, 40, false, [], _always).is_empty(),
+		"the chart opened a portfolio habit without an investment route")
+	book_reader[HABIT.TRADING_APP_DELETED_FLAG] = true
+	book_reader["trading_board_opened"] = true
+	_expect(HABIT.take_scene(book_reader.duplicate(), 40, false, [], _always).is_empty()
+			and HABIT.take_scene(book_reader, 40, true, [], _always).is_empty(),
+		"reading the chart overrode deleting the trading app")
+
 
 func _check_rotation() -> void:
 	var flags := {"racetrack_visited": true, "holdem_visited": true}
