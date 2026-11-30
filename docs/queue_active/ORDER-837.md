@@ -14,7 +14,7 @@
 
 **다음 시작점**은 Claude PR의 18판 런 ID·측정 커밋·지표 정의를 아래 표와 대조하는 일이다. 기존 정책 집계는 선택지 두 개가 보인 달을 세므로 PR에서 결정의 효과 차이도 구분했는지 기록한다. 표적 검증과 전 구간 달성 여부는 각각 기록한다.
 
-[~] 착수 — 18판 표의 지표 검수. 만지는 파일: `tools/full_story_policy_run.py`, 이 사양, `docs/CODEX_QUEUE.md`, `docs/WORK_LOG.md`, `CLAUDE.md`. 실제 선택 영수증·공백 주·몸 경고 집계를 표적 기록에서 대조한다.
+[~] 착수 — 18판 표의 지표 검수. 만지는 파일: `tools/full_story_policy_run.py`, 그 요약을 읽는 `tools/release_gate_board.py`, 이 사양, `docs/CODEX_QUEUE.md`, `docs/WORK_LOG.md`, `CLAUDE.md`. 실제 선택 영수증·공백 주·몸 경고 집계를 표적 기록에서 대조한다.
 
 ## 넓은 재측정 18판
 
