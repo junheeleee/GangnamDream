@@ -62,7 +62,7 @@
   {
     "id": "callback_showed_room_parents_echo",
     "title": "Showing Them the Room",
-    "description": "At home in Changwon, his father took a sip of tea and turned to {name}.\n\n“Remember the three paper cups on your desk in Seoul? Couldn't tell you what the tea tasted like. Had my eye on the time the whole visit, didn't I?”",
+    "description": "{name} went home to Changwon that weekend to see his father. His father took a sip of tea, then asked him a question.\n\n“Remember the three paper cups on your desk in Seoul? Couldn't tell you what the tea tasted like. Had my eye on the time the whole visit, didn't I?”",
     "choices": [
       {
         "text": "“I liked having you both there in my room.”",
@@ -77,10 +77,10 @@
   {
     "id": "callback_hid_room_parents_echo",
     "title": "Not Showing Them the Room",
-    "description": "When his parents came to Seoul, {name} ordered another stew at the restaurant near Seoul Station. The three of them finished dinner and walked back to the station.\n\nHis mother brought up that evening.\n\n“I wanted to see your room, too. You didn't bring it up over dinner, so I didn't ask again.”",
+    "description": "That weekend {name} went home to Changwon for dinner with his mother. As they stacked the bowls, she mentioned the stew they’d had near Seoul Station.\n\nIt was the day his parents came to Seoul. He’d ordered another stew, and the three of them had finished dinner and walked back to the station.\n\n“I wanted to see your room, too. You didn't bring it up over dinner, so I didn't ask again.”",
     "choices": [
       {
-        "text": "\"I couldn't show it then... I'm sorry.\"",
+        "text": "“I couldn’t show it to you then… I’m sorry.”",
         "result_text": "“What are you sorry for? We had a good dinner together.”\n\n{name} remembered turning his phone face down on the table. He hadn't told her why: he didn't want the conversation to come back to his room."
       },
       {

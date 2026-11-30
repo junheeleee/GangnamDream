@@ -564,8 +564,7 @@
       {
         "text": "오늘은 내 수첩으로 돌아가자",
         "effects": {
-          "mental": 6,
-          "investment_skill": 1
+          "mental": 8
         },
         "flags": [],
         "follow_up_event": "",
