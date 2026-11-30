@@ -7012,8 +7012,9 @@ func _begin_month_story_and_render():
 		if _full_story_first_commission_due():
 			_go_story_mode(["amb_freelance_first"])
 			return
-		if _full_story_founder_offer_due():
-			_go_story_mode(["startup_opportunity"])
+		var startup_id := _full_story_startup_offer_id()
+		if not startup_id.is_empty():
+			_go_story_mode([startup_id])
 			return
 		# 상철의 첫 수업에서 투자를 고른 런의 1~2년 차 투자 장면 하나(834 B1).
 		var invest_id := _full_story_invest_beat_id()
@@ -7287,26 +7288,39 @@ func _full_story_easter_egg_id() -> String:
 			return not _full_story_branch_event_open(event_id))
 
 
-func _full_story_founder_offer_due() -> bool:
+func _full_story_startup_offer_id() -> String:
 	if not FULL_STORY_FLOW.is_full_run() or GameState.turn < 97 or GameState.turn > 144:
-		return false
+		return ""
 	if not GameState.flags.get("arc_ch1_startup_idea_seen", false) \
 			or not GameState.flags.get("pending_spec_found_done", false) \
-			or not EventManager.deferred_event_is_eligible("startup_opportunity"):
-		return false
+			or GameState.flags.get("startup_founded", false) \
+			or GameState.flags.get("joined_startup", false):
+		return ""
 	var idea_read := false
 	var specialization_read := false
+	var capital_week := 0
 	var reads: Dictionary = FULL_STORY_FLOW.snapshot().get("read_receipts", {})
-	for week_reads in reads.values():
-		for entry in week_reads:
+	for week in reads:
+		for entry in reads[week]:
 			match entry.get("event_id"):
+				"drama_startup_offer":
+					return ""
 				"startup_opportunity":
-					return false
+					if entry.get("choice_index") != 1:
+						return ""
+					capital_week = int(week)
 				"arc_ch1_startup_first_idea":
 					idea_read = true
 				"arc_spec_found":
 					specialization_read = true
-	return idea_read and specialization_read
+	if not (idea_read and specialization_read):
+		return ""
+	if capital_week == 0 and EventManager.deferred_event_is_eligible("startup_opportunity"):
+		return "startup_opportunity"
+	if not GameState.current_job.is_empty() and GameState.turn >= capital_week + 4 \
+			and EventManager.deferred_event_is_eligible("drama_startup_offer"):
+		return "drama_startup_offer"
+	return ""
 
 
 func _full_story_first_commission_due() -> bool:

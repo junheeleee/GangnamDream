@@ -58,17 +58,7 @@ func apply_for_job(job_id):
 	return {"success": true, "message": LocaleManager.ui("취업 완료", "Hired")}
 
 func quit_job(voluntary):
-	if GameState.current_job.is_empty():
-		return
-	var eff := float(GameState.current_job.get("effective_salary",
-		GameState.current_job.get("base_salary", 0.0)))
-	GameState.monthly_income -= eff
-	GameState.add_log(LocaleManager.ui("%s 퇴사", "Quit %s") % GameState.get_job_display_name(), "job")
-	GameState.current_job = {}
-	GameState.job_tenure = 0
-	GameState.flags.erase("has_job")
-	if voluntary:
-		GameState.flags["just_quit_job"] = true
+	if GameState.leave_current_job(voluntary) and voluntary:
 		job_changed.emit({})
 
 func process_monthly_job():

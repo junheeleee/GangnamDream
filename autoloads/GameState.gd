@@ -1282,6 +1282,21 @@ func get_loan_name(product: String) -> String:
 		str(info.get("name_en", info.get("name", product)))
 	)
 
+func leave_current_job(voluntary: bool) -> bool:
+	if current_job.is_empty():
+		return false
+	var eff := float(current_job.get("effective_salary",
+		current_job.get("base_salary", 0.0)))
+	monthly_income -= eff
+	add_log(LocaleManager.ui("%s 퇴사", "Quit %s") % get_job_display_name(), "job")
+	current_job = {}
+	job_tenure = 0
+	flags.erase("has_job")
+	if voluntary:
+		flags["just_quit_job"] = true
+	return true
+
+
 func get_job_display_name(job: Dictionary = {}) -> String:
 	var source: Dictionary = current_job if job.is_empty() else job
 	if source.is_empty():
@@ -1979,6 +1994,9 @@ func choice_available(event: Variant, choice: Variant) -> bool:
 	if not event is Dictionary or not choice is Dictionary:
 		return false
 	var authored: Dictionary = choice
+	if event.get("id") == "drama_startup_offer" and "joined_startup" in authored.get("flags", []) \
+			and _full_story_run() and (current_job.is_empty() or flags.get("joined_startup", false)):
+		return false
 	if story_choice_condition_blocked(authored):
 		return false
 	if not _chapter4_bill_payment_available(event, authored):
@@ -2059,6 +2077,11 @@ func apply_choice(event, authored_choice) -> bool:
 		events_seen += 1
 		EventManager.register_directed_event(event)
 	var effect_payload: Dictionary = choice.get("effects", {}) as Dictionary
+	if event.get("id") == "drama_startup_offer" and receipt_choice_index == 0 and _full_story_run():
+		# This role pays in options. Only the salary of the job actually left stops.
+		effect_payload = effect_payload.duplicate()
+		effect_payload.erase("monthly_income")
+		leave_current_job(true)
 	var cash_before_effects: float = money
 	apply_effects(effect_payload)
 	var cash_paid: float = money - cash_before_effects
