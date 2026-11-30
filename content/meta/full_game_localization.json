@@ -84896,28 +84896,28 @@
         "target_sha256": "7369eb8822319d91aa2b736174407baba9b78a3ad888074e725777e09d1120a4"
       },
       "events:startup_first_user_traction:/choices/0/result_text": {
-        "source_sha256": "b9ae0388192b6fb25af7dfd026888a6f3ff4540b8905c8ca3e622aa0945e3ee6",
-        "target_sha256": "44c529697d7b829024539ab34c7b6059360550db460b6af82461ba466c451825"
+        "source_sha256": "0366c99e18ef46a69f35f50687a9483f14ed97dfce6d572cd1054be8e1891e4b",
+        "target_sha256": "c27ec57afb8fb45935785af016908b17bfb46302112d0fed1520e79cc3691b01"
       },
       "events:startup_first_user_traction:/choices/0/text": {
-        "source_sha256": "291031c1f0c0a19ed6fd67b971388e0e5905de5c94a7603c344177e4826ad783",
-        "target_sha256": "dc014ef688f0faec02d9884ac05ff37c63753fc557e1bf2fda62d963345e20c4"
+        "source_sha256": "620f95d3783f2ba2a68564ef08ca2bf28c1e21e5585e330a41c41c84f96ea0a7",
+        "target_sha256": "927d4df86e3fe751b8045114b1b810f8692945cd0ebb20414a1adcfd3584ee8e"
       },
       "events:startup_first_user_traction:/choices/1/result_text": {
-        "source_sha256": "defb0296af9e17a6f1fedd8ad106cd6d4327d80a3f5ba5ff4743c52a6fe3c535",
-        "target_sha256": "65b5517b443a80f8d70b1a036fa13b4a27621e47ebb642a9341e15242494f391"
+        "source_sha256": "bf31f250d0f6d8c23902e26dcfc972d249d63f908230bd7d89cdc40bc69df0e6",
+        "target_sha256": "a4762d22fa8d3babfa88277528cd6118713eca99b8310f2db98e1f73588f522f"
       },
       "events:startup_first_user_traction:/choices/1/text": {
-        "source_sha256": "7f821c27529bd770f466d11540ec6a173cdd0e6265c4cf7c036cb1f90f8dd861",
-        "target_sha256": "29cf1ea66d8327bf5bcb1077a44f05b02fd317221f3250ee11b6bad6c1b26971"
+        "source_sha256": "277fea77868b948063ded228973c688267b03e02fd325b3f1c2394d0fd18cbbb",
+        "target_sha256": "d93d65be66c6e040a15e6eebe18b8251cd98a18129162abe3f528e680aff52e0"
       },
       "events:startup_first_user_traction:/description": {
-        "source_sha256": "e8fc2f476af7ed9111096a6abcc76fd0c1d23dbcadb090eb7fb6477a0ec5e06a",
-        "target_sha256": "842dc63109baaa578f654c6b7819416a0c6335375905154a68848fff2ab65890"
+        "source_sha256": "4598828c4d1a498a5e12f0e1a3ad0796f244e16edcd8f8b9fd36ee8137d4fbab",
+        "target_sha256": "214da466ba5168a3ad359c8644ff2685b2f26c2c21309884adf373ee30ad8c60"
       },
       "events:startup_first_user_traction:/title": {
-        "source_sha256": "5a1a68854bb31eca82914daa17cd416cb2de5149bd2b35dff20402983ad9cb40",
-        "target_sha256": "ffa6a39983a4582d348c8c585191eeb3a90d308fabc277ed4c7d6dca9c3b20f9"
+        "source_sha256": "823c76eaaadbe2dbcb53310271ebd505dc9461b848e4d2899b84f2e626552d4b",
+        "target_sha256": "9721e4358515aae815ea57ef83bdb9c1789871dd86bff282fd52783bd3d4576d"
       },
       "events:startup_team_conflict:/choices/0/result_text": {
         "source_sha256": "8452f8b32adde816ddacd959cf312b3e95a24d5f7acafbf3cb2cbb6f7dd6e4cb",
@@ -138250,28 +138250,28 @@
         "target_sha256": "55108d344bd5b04fff51c59f944ac17d7fb4d7a31a80bd347806816bf02cf21d"
       },
       "events:startup_first_user_traction:/choices/0/result_text": {
-        "source_sha256": "b9ae0388192b6fb25af7dfd026888a6f3ff4540b8905c8ca3e622aa0945e3ee6",
-        "target_sha256": "c48d350b0ad70a0b19a9a468dba642515bdcd746993bf3d4d759cb9d1f2a1bbb"
+        "source_sha256": "0366c99e18ef46a69f35f50687a9483f14ed97dfce6d572cd1054be8e1891e4b",
+        "target_sha256": "93de72b337009b61b14f7046c2f6ac7cb7eca037d79e0a64de7f2670998ab147"
       },
       "events:startup_first_user_traction:/choices/0/text": {
-        "source_sha256": "291031c1f0c0a19ed6fd67b971388e0e5905de5c94a7603c344177e4826ad783",
-        "target_sha256": "cfbd57124b84acbdd7e7df8b5a05cef2098f14db2b8e812f89577e6b02a94958"
+        "source_sha256": "620f95d3783f2ba2a68564ef08ca2bf28c1e21e5585e330a41c41c84f96ea0a7",
+        "target_sha256": "0c8f3bc865ae36ba5df9510d6b92b4fe81779e4927d106b0716d688f4d535511"
       },
       "events:startup_first_user_traction:/choices/1/result_text": {
-        "source_sha256": "defb0296af9e17a6f1fedd8ad106cd6d4327d80a3f5ba5ff4743c52a6fe3c535",
-        "target_sha256": "48c1678fd91bd70071123f683bb66fcd1f092c264fbde61425fd62701d6c1eea"
+        "source_sha256": "bf31f250d0f6d8c23902e26dcfc972d249d63f908230bd7d89cdc40bc69df0e6",
+        "target_sha256": "d0838aa027737da5b03c4a822779cda3b4ee6aae7b90832eb44793cf01fba8e9"
       },
       "events:startup_first_user_traction:/choices/1/text": {
-        "source_sha256": "7f821c27529bd770f466d11540ec6a173cdd0e6265c4cf7c036cb1f90f8dd861",
-        "target_sha256": "04e1dd1d2003748c4ed7b4df7f592cb7f5532f2d98f80fdc8a3a4604daaa1a49"
+        "source_sha256": "277fea77868b948063ded228973c688267b03e02fd325b3f1c2394d0fd18cbbb",
+        "target_sha256": "1b1fd378f7c060519c2a7fffe525f1eecd9c3c6b255960a68bb73df1b8d43f4a"
       },
       "events:startup_first_user_traction:/description": {
-        "source_sha256": "e8fc2f476af7ed9111096a6abcc76fd0c1d23dbcadb090eb7fb6477a0ec5e06a",
-        "target_sha256": "413e09fbb03afad0976a8e51f8f5faa5db305ecf8bb142b4a2352976d25ddbaa"
+        "source_sha256": "4598828c4d1a498a5e12f0e1a3ad0796f244e16edcd8f8b9fd36ee8137d4fbab",
+        "target_sha256": "a64ac767f27aa344ec5a75c4724ce51013f3b1a52ffc140ad6fc493b7f5feabc"
       },
       "events:startup_first_user_traction:/title": {
-        "source_sha256": "5a1a68854bb31eca82914daa17cd416cb2de5149bd2b35dff20402983ad9cb40",
-        "target_sha256": "b6ad4a33c619353d2884a5fcc50371e8081eefa15d11bbb9c333b15c175d379d"
+        "source_sha256": "823c76eaaadbe2dbcb53310271ebd505dc9461b848e4d2899b84f2e626552d4b",
+        "target_sha256": "0981212f6b8e4f93a7d7cb4b04a38ea152079694d6a70afa6bf101aa202b3857"
       },
       "events:startup_team_conflict:/choices/0/result_text": {
         "source_sha256": "8452f8b32adde816ddacd959cf312b3e95a24d5f7acafbf3cb2cbb6f7dd6e4cb",
@@ -174961,10 +174961,6 @@
         "source_sha256": "23d488b46d08084f7caf8e324aa203b23fec36def132df40359f645c2d131766",
         "target_sha256": "4e745795f98912e4d9a297b5b1a717393e888c6a934ca6805c507d807dfd3970"
       },
-      "ui:거래가 쌓이면 캔들 차트가 그려집니다:/거래가 쌓이면 캔들 차트가 그려집니다": {
-        "source_sha256": "21fd99bc560f14aad97dd019a62446997a02913d98da259b4b64b330496c4074",
-        "target_sha256": "314f622b1cc98f1b9b48d6c69a2cc740972735ff0a7bd334df7715bcb3a18842"
-      },
       "ui:매수/매도 시 시간(⚡) 1 소비  |  캔들 MA5=5개월 MA20=20개월 평균:/매수~1매도 시 시간(⚡) 1 소비  |  캔들 MA5=5개월 MA20=20개월 평균": {
         "source_sha256": "927ff27b9cabd25c94a1a3a8f69603e719747de5bcaa4c27ecf6bcd1dbb5f8d7",
         "target_sha256": "9f993cb35c592fe2edaa44b3cc13ea04f1fff8762bdc1817eeaa23373f48e8a6"
@@ -198388,28 +198384,28 @@
         "target_sha256": "42530ceb85f7e695d0a99e9a670d7d131be523f3fc8672af6159c0ce0c68269b"
       },
       "events:startup_first_user_traction:/choices/0/result_text": {
-        "source_sha256": "b9ae0388192b6fb25af7dfd026888a6f3ff4540b8905c8ca3e622aa0945e3ee6",
-        "target_sha256": "e16d9183924ef48e421faf34ac8edc70e20767a1c40c86b6ee106b618b982c1a"
+        "source_sha256": "0366c99e18ef46a69f35f50687a9483f14ed97dfce6d572cd1054be8e1891e4b",
+        "target_sha256": "b64cd4f67b0d7af395957ee4bc5eaa151d85f6065f61b3a282b04a6980c5eb53"
       },
       "events:startup_first_user_traction:/choices/0/text": {
-        "source_sha256": "291031c1f0c0a19ed6fd67b971388e0e5905de5c94a7603c344177e4826ad783",
-        "target_sha256": "9660b99721456d42180402cb5a341467e5be968a2cd8d56cd11711e4864cde6b"
+        "source_sha256": "620f95d3783f2ba2a68564ef08ca2bf28c1e21e5585e330a41c41c84f96ea0a7",
+        "target_sha256": "e6b7bd3d74d3ca32f6f041978aa444f7601e98dbb08a10182286b9a35cd26e68"
       },
       "events:startup_first_user_traction:/choices/1/result_text": {
-        "source_sha256": "defb0296af9e17a6f1fedd8ad106cd6d4327d80a3f5ba5ff4743c52a6fe3c535",
-        "target_sha256": "ea95353b66f1f162c30b80160368661abc4e6a97eabf2968f2b9f93f16cafee2"
+        "source_sha256": "bf31f250d0f6d8c23902e26dcfc972d249d63f908230bd7d89cdc40bc69df0e6",
+        "target_sha256": "752014d9a806e2e55f2336d58af97e7c0775646a42b60a09bf5a30f7ea2f996d"
       },
       "events:startup_first_user_traction:/choices/1/text": {
-        "source_sha256": "7f821c27529bd770f466d11540ec6a173cdd0e6265c4cf7c036cb1f90f8dd861",
-        "target_sha256": "a51974e227908aa25ed4e2f23ed51a3f4a9a0eb0af66cc656aa5c84b56e42fd8"
+        "source_sha256": "277fea77868b948063ded228973c688267b03e02fd325b3f1c2394d0fd18cbbb",
+        "target_sha256": "4c7ab19c7503f1da33e056883da86ba9d533ab61e95e2bba25cb29db6674e5fa"
       },
       "events:startup_first_user_traction:/description": {
-        "source_sha256": "e8fc2f476af7ed9111096a6abcc76fd0c1d23dbcadb090eb7fb6477a0ec5e06a",
-        "target_sha256": "a3a95ef189a0d7716f59a45465f32db74981e30c06db1c3ea52358179dae15a4"
+        "source_sha256": "4598828c4d1a498a5e12f0e1a3ad0796f244e16edcd8f8b9fd36ee8137d4fbab",
+        "target_sha256": "8b28deccd49cea0a5cf5802300939b432fe61e66c6f6566e6b7a09403fc22fed"
       },
       "events:startup_first_user_traction:/title": {
-        "source_sha256": "5a1a68854bb31eca82914daa17cd416cb2de5149bd2b35dff20402983ad9cb40",
-        "target_sha256": "42b71fe4948710c86f563445836d2d63f1663a5a7f30bd7e585226ebab03acd4"
+        "source_sha256": "823c76eaaadbe2dbcb53310271ebd505dc9461b848e4d2899b84f2e626552d4b",
+        "target_sha256": "0981212f6b8e4f93a7d7cb4b04a38ea152079694d6a70afa6bf101aa202b3857"
       },
       "events:startup_team_conflict:/choices/0/result_text": {
         "source_sha256": "8452f8b32adde816ddacd959cf312b3e95a24d5f7acafbf3cb2cbb6f7dd6e4cb",
@@ -235099,10 +235095,6 @@
         "source_sha256": "23d488b46d08084f7caf8e324aa203b23fec36def132df40359f645c2d131766",
         "target_sha256": "fb768f1df8daac2b13bf0bc73f49177ee8bd3408e59edfad63bca8cae21595c8"
       },
-      "ui:거래가 쌓이면 캔들 차트가 그려집니다:/거래가 쌓이면 캔들 차트가 그려집니다": {
-        "source_sha256": "21fd99bc560f14aad97dd019a62446997a02913d98da259b4b64b330496c4074",
-        "target_sha256": "092fd0a7fe768fe7e5310318b16dde237566a8bc7300b69ebb03e77ca353c722"
-      },
       "ui:매수/매도 시 시간(⚡) 1 소비  |  캔들 MA5=5개월 MA20=20개월 평균:/매수~1매도 시 시간(⚡) 1 소비  |  캔들 MA5=5개월 MA20=20개월 평균": {
         "source_sha256": "927ff27b9cabd25c94a1a3a8f69603e719747de5bcaa4c27ecf6bcd1dbb5f8d7",
         "target_sha256": "9a4f3197d3ab6a633899498e79e420dd379479a7e1d84e8837538f6b9a111abb"
@@ -235965,7 +235957,7 @@
       }
     }
   },
-  "accepted_sha256": "389be7917e86692ec5fba0ca1a1ca41895011a5e3e083ae86d7e2cc50772fee7",
+  "accepted_sha256": "4b3bbeeae5f5443e88f8d49daa35f8dfce3dc6bb1ff301ddb7607361de691931",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {

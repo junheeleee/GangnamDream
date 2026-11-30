@@ -122,6 +122,7 @@ RETIRED_FINANCE_HUD_UI_KEYS = frozenset((
     "자산 %s / 30억 (%d%%)      %s      건강 %d  정신 %d      남은 %d개월",
     "자산 %s / 30억 (%d%%)      현금 %s      건강 %d  정신 %d      남은 %d개월",
     "현금 %s  |  자산 %s",
+    "거래가 쌓이면 캔들 차트가 그려집니다",
 ))
 # Retained translations from removed lookup sites. Each group identifies the
 # release change that removed those calls. Live source collectors still own
@@ -2147,9 +2148,10 @@ def validate_ui_parameterized_contract(
         for row in raw_registry if isinstance(row, dict)
         and row.get("disposition") == "locale_money_formatter"
     }
-    money_owners.add(("scenes/HoldemClub.gd", "_fmt"))
-    if money_migrated_counts.get(("scenes/HoldemClub.gd", "_fmt"), 0) != 1:
-        errors.append("source: Holdem whole-won formatter owner differs")
+    for owner in (("scenes/HoldemClub.gd", "_fmt"), ("scenes/TradingFloor.gd", "_draw_chart")):
+        money_owners.add(owner)
+        if money_migrated_counts.get(owner, 0) != 1:
+            errors.append(f"source: whole-won formatter owner differs: {owner!r}")
     # These later decision-surface consumers are supplemental, not new entries
     # in the frozen raw-56 migration census or its two historical money owners.
     for owner in (("scenes/MainGame.gd", "_refresh_legacy_money_label"),
@@ -3628,7 +3630,10 @@ def main() -> int:
         failures: list[str] = []
         cases = 6
         manifest = read_json(ROOT / "content/meta/demo_localization_scope.json")
-        contract = manifest.get("source_contract", {})
+        import demo_localization_scope as demo_scope
+        observed, runtime, scope_errors = demo_scope.build_scope()
+        contract, view_errors = demo_scope.current_source_contract(manifest, observed, runtime)
+        failures.extend(scope_errors + view_errors)
         parameter_contract = manifest.get("ui_parameterized_template_plan", {})
         expected_entries = (
             int(contract.get("event_text_count", -1))
@@ -3636,7 +3641,7 @@ def main() -> int:
             + len(contract.get("catalog_asset_name_ids", []))
         )
         if len(entries) != expected_entries:
-            failures.append(f"demo collector returned {len(entries)} entries")
+            failures.append(f"demo collector returned {len(entries)} entries, expected {expected_entries}")
         merged = merge_event_rows(
             [{"id": "outside", "title": "keep"}, {"id": "inside", "title": "old"}],
             [{"id": "inside", "title": "new"}, {"id": "added", "title": "new"}],

@@ -35,7 +35,6 @@ const FEATURED := ["samsung", "kospi_etf", "sp500", "nvidia", "ai_chip",
 
 const MA_FAST := 5
 const MA_SLOW := 20
-const CANDLE_GROUP := 1   # 월 가격 1개 → 캔들 1개 (기록 60개월, ORDER-839 T1)
 
 # 노드
 var _hud: RichTextLabel
@@ -343,8 +342,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		_on_close()
 
 func _make_focusable(control: Control, key: String) -> void:
-	control.focus_mode = Control.FOCUS_ALL
 	control.set_meta("trading_focus_key", key)
+	if control is BaseButton and control.disabled:
+		control.focus_mode = Control.FOCUS_NONE
+		return
+	control.focus_mode = Control.FOCUS_ALL
 	# Hover and pad focus point at the same control.
 	control.mouse_entered.connect(func():
 		if is_instance_valid(control) and control.is_visible_in_tree() \
@@ -427,11 +429,16 @@ func _name_of(aid: String) -> String:
 			return str(a.get("name", aid))
 	return aid
 
-func _change_pct(aid: String) -> float:
+func _quote_change(aid: String) -> String:
 	var hist: Array = GameState.price_history.get(aid, [])
 	if hist.size() < 2:
-		return 0.0
-	return (float(hist[-1]) - float(hist[-2])) / max(float(hist[-2]), 0.01) * 100.0
+		return "[color=#94a0b4]—[/color]"
+	var change := (float(hist[-1]) - float(hist[-2])) / maxf(float(hist[-2]), 0.01) * 100.0
+	if roundi(change * 10.0) == 0:
+		return "[color=#94a0b4]0.0%[/color]"
+	var color := "#00c896" if change > 0 else "#ff5252"
+	var arrow := "▲" if change > 0 else "▼"
+	return "[color=%s]%s %+.1f%%[/color]" % [color, arrow, change]
 
 func _refresh() -> void:
 	if not visible:
@@ -471,9 +478,6 @@ func _refresh() -> void:
 
 	# 차트 헤더 — 현재가 + 변동 + 포지션 P&L
 	var price: float = float(GameState.market_prices.get(_selected, 0.0))
-	var ch: float = _change_pct(_selected)
-	var ch_col: String = "#00c896" if ch >= 0 else "#ff5252"
-	var ch_arrow: String = "▲" if ch >= 0 else "▼"
 	var owned: Dictionary = GameState.portfolio.get(_selected, {})
 	var qty: float = float(owned.get("quantity", 0.0))
 	var hold_val: float = qty * price
@@ -484,10 +488,14 @@ func _refresh() -> void:
 		var pl_abs: float = (price - avg) * qty
 		var pl_col: String = "#00c896" if pl >= 0 else "#ff5252"
 		var pl_arrow: String = "▲" if pl >= 0 else "▼"
-		pl_str = _tr("   [color=#c8a050]보유 %s[/color]  [color=%s]%s %+.1f%%  %s[/color]", "   [color=#c8a050]Holding %s[/color]  [color=%s]%s %+.1f%%  %s[/color]") % [
-			GameState.format_money(hold_val), pl_col, pl_arrow, pl, _signed_money(pl_abs)]
-	_chart_head.text = "[b]%s[/b]   [b]%s[/b]   [color=%s]%s %+.1f%%[/color]%s" % [
-		_name_of(_selected), GameState.format_money(price), ch_col, ch_arrow, ch, pl_str]
+		if roundi(pl * 10) == 0:
+			pl_str = "   [color=#c8a050]%s %s[/color]  [color=#94a0b4]0.0%%  %s[/color]" % [
+				_tr("보유", "Holdings"), GameState.format_money(hold_val), _signed_money(pl_abs)]
+		else:
+			pl_str = _tr("   [color=#c8a050]보유 %s[/color]  [color=%s]%s %+.1f%%  %s[/color]", "   [color=#c8a050]Holding %s[/color]  [color=%s]%s %+.1f%%  %s[/color]") % [
+				GameState.format_money(hold_val), pl_col, pl_arrow, pl, _signed_money(pl_abs)]
+	_chart_head.text = "[b]%s[/b]   [b]%s[/b]   %s%s" % [
+		_name_of(_selected), GameState.format_money(price), _quote_change(_selected), pl_str]
 
 	# 캔들 & MA 데이터 계산
 	_prepare_chart_data()
@@ -520,35 +528,15 @@ func _prepare_chart_data() -> void:
 	if hist.size() < 2:
 		return
 
-	# 캔들 생성: CANDLE_GROUP 가격씩 묶어 OHLC 시뮬레이션
-	var i := 0
-	while i < hist.size():
-		var group_end: int = min(i + CANDLE_GROUP, hist.size())
-		var slice: Array = hist.slice(i, group_end)
-		var o: float = float(slice[0])
-		var c: float = float(slice[-1])
-		var h: float = o
-		var l: float = o
-		for p in slice:
-			h = max(h, float(p))
-			l = min(l, float(p))
-		# 캔들 위크 시뮬레이션: 실제 범위 ±1.5%
-		var body_size: float = abs(c - o)
-		var wick_ext: float = body_size * 0.6 + (h - l) * 0.2
-		h = max(h, max(o, c) + wick_ext * 0.5)
-		l = min(l, min(o, c) - wick_ext * 0.5)
-		if l < 1.0:
-			l = 1.0
-		_chart_candles.append({"o": o, "h": h, "l": l, "c": c})
-		i += CANDLE_GROUP
-
-	# MA 계산 (캔들 close 기준)
-	var closes: Array = []
-	for candle in _chart_candles:
-		closes.append(float(candle["c"]))
-
-	_chart_ma_fast = _calc_ma(closes, MA_FAST)
-	_chart_ma_slow = _calc_ma(closes, MA_SLOW)
+	# Only monthly closes are recorded. Show each change from the preceding
+	# close without inventing intramonth extremes or a trading volume.
+	for i in range(hist.size()):
+		var closing := float(hist[i])
+		var opening := float(hist[maxi(0, i - 1)])
+		_chart_candles.append({"o": opening, "h": maxf(opening, closing),
+			"l": minf(opening, closing), "c": closing})
+	_chart_ma_fast = _calc_ma(hist, MA_FAST)
+	_chart_ma_slow = _calc_ma(hist, MA_SLOW)
 
 func _calc_ma(prices: Array, period: int) -> Array:
 	var result: Array = []
@@ -629,6 +617,9 @@ func _build_trade_controls(cash: float, qty: float, price: float, ap: int) -> vo
 		var pl_color: String = "#00c896" if pl_pct >= 0 else "#ff5252"
 		var pl_lbl := Label.new()
 		pl_lbl.text = "  (%+.1f%%)" % pl_pct
+		if roundi(pl_pct * 10) == 0:
+			pl_color = "#94a0b4"
+			pl_lbl.text = "  (0.0%)"
 		pl_lbl.add_theme_font_size_override("font_size", 14)
 		pl_lbl.add_theme_color_override("font_color", Color(pl_color))
 		_font_for(pl_lbl, true)
@@ -784,9 +775,6 @@ func _min_invest(aid: String, price: float) -> float:
 
 func _make_asset_row(aid: String) -> Button:
 	var price: float = float(GameState.market_prices.get(aid, 0.0))
-	var ch: float = _change_pct(aid)
-	var ch_col: String = "#00c896" if ch >= 0 else "#ff5252"
-	var ch_arrow: String = "▲" if ch >= 0 else "▼"
 	var owned: Dictionary = GameState.portfolio.get(aid, {})
 	var qty: float = float(owned.get("quantity", 0.0))
 	var avg: float = float(owned.get("avg_price", 0.0))
@@ -796,6 +784,8 @@ func _make_asset_row(aid: String) -> Button:
 		var pl_col: String = "#00c896" if pl_pct >= 0 else "#ff5252"
 		hold_str = "  [color=#c8a050]● %s[/color]  [color=%s]%+.1f%%[/color]" % [
 			GameState.format_money(qty * price), pl_col, pl_pct]
+		if roundi(pl_pct * 10) == 0:
+			hold_str = "  [color=#c8a050]● %s[/color]  [color=#94a0b4]0.0%%[/color]" % GameState.format_money(qty * price)
 	var rt := RichTextLabel.new()
 	rt.bbcode_enabled = true
 	rt.fit_content = true
@@ -805,8 +795,8 @@ func _make_asset_row(aid: String) -> Button:
 	_font_for(rt)
 	rt.add_theme_font_size_override("normal_font_size", 13)
 	var mark: String = "▸ " if aid == _selected else "   "
-	rt.text = "%s[b]%s[/b]   %s   [color=%s]%s %+.1f%%[/color]%s" % [
-		mark, _name_of(aid), GameState.format_money(price), ch_col, ch_arrow, ch, hold_str]
+	rt.text = "%s[b]%s[/b]   %s   %s%s" % [
+		mark, _name_of(aid), GameState.format_money(price), _quote_change(aid), hold_str]
 	var btn := Button.new()
 	btn.custom_minimum_size = Vector2(0, 36)
 	btn.flat = true
@@ -939,12 +929,12 @@ func _draw_chart() -> void:
 	var pad_l: float = 64.0   # Y축 레이블 공간
 	var pad_r: float = 12.0
 	var pad_t: float = 12.0
-	var pad_b: float = 28.0   # 볼륨 바 공간
+	var pad_b: float = 12.0
 
 	if _chart_candles.is_empty():
 		_chart.draw_string(_font if _font else ThemeDB.fallback_font,
 			Vector2(pad_l + 8.0, sz.y * 0.5),
-			_tr("거래가 쌓이면 캔들 차트가 그려집니다", "A candlestick chart appears as trades accumulate"),
+			_tr("가격 기록 축적 중", "Price history building"),
 			HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color("#5a6478"))
 		return
 
@@ -969,9 +959,14 @@ func _draw_chart() -> void:
 	lo -= margin
 	hi += margin
 
+	var axis_font: Font = _font if _font else ThemeDB.fallback_font
+	var axis_labels := PackedStringArray()
+	for tick in range(5):
+		var tick_label := LocaleManager.format_whole_won(roundi(lerpf(lo, hi, tick / 4.0)))
+		axis_labels.append(tick_label)
+		pad_l = maxf(pad_l, ceilf(axis_font.get_string_size(tick_label, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x) + 10.0)
 	var chart_w: float = sz.x - pad_l - pad_r
 	var chart_h: float = sz.y - pad_t - pad_b
-	var vol_h: float = pad_b - 4.0
 
 	var n: int = _chart_candles.size()
 
@@ -987,38 +982,23 @@ func _draw_chart() -> void:
 		var gy: float = _dc_px(price_at)
 		_chart.draw_line(Vector2(pad_l, gy), Vector2(sz.x - pad_r, gy),
 			Color(1, 1, 1, 0.04), 1.0)
-		var price_str: String = GameState.format_money(price_at)
-		_chart.draw_string(_font if _font else ThemeDB.fallback_font,
-			Vector2(2.0, gy + 4.0), price_str,
-			HORIZONTAL_ALIGNMENT_LEFT, pad_l - 4.0, 10, Color("#5a7080"))
+		_chart.draw_string(axis_font, Vector2(2.0, gy + 4.0), axis_labels[gi],
+			HORIZONTAL_ALIGNMENT_RIGHT, pad_l - 8.0, 12, Color("#98a8bc"))
 
-	# ── 볼륨 배경 ──
-	_chart.draw_rect(Rect2(pad_l, sz.y - pad_b, chart_w, vol_h), Color(1, 1, 1, 0.02))
-
-	# ── 캔들 ──
-	var candle_w: float = max(chart_w / float(n) * 0.7, 2.0)
-	var max_vol_proxy: float = 1.0
-	for candle in _chart_candles:
-		max_vol_proxy = max(max_vol_proxy, abs(float(candle["c"]) - float(candle["o"])) + 1.0)
+	var candle_w: float = maxf(chart_w / float(n) * 0.7, 2.0)
 
 	for i in range(n):
 		var candle: Dictionary = _chart_candles[i]
 		var o: float = float(candle["o"])
-		var h: float = float(candle["h"])
-		var l: float = float(candle["l"])
 		var c: float = float(candle["c"])
-		var is_bull: bool = c >= o
-		var body_col: Color = Color("#00c896") if is_bull else Color("#ff5252")
-		var wick_col: Color = Color(body_col.r, body_col.g, body_col.b, 0.7)
-
+		var body_col := Color("#94a0b4")
+		if c > o:
+			body_col = Color("#00c896")
+		elif c < o:
+			body_col = Color("#ff5252")
 		var cx: float = _dc_cx(i)
 		var oy: float = _dc_px(o)
 		var cy: float = _dc_px(c)
-		var hy: float = _dc_px(h)
-		var ly: float = _dc_px(l)
-
-		# 위크
-		_chart.draw_line(Vector2(cx, hy), Vector2(cx, ly), wick_col, 1.0)
 		# 몸통
 		var body_top: float = min(oy, cy)
 		var body_bot: float = max(oy, cy)
@@ -1026,15 +1006,6 @@ func _draw_chart() -> void:
 		_chart.draw_rect(
 			Rect2(cx - candle_w * 0.5, body_top, candle_w, body_height),
 			body_col
-		)
-
-		# 볼륨 바 (몸통 크기 기반 시뮬레이션)
-		var vol_proxy: float = abs(c - o) / max_vol_proxy
-		var bar_h: float = vol_h * vol_proxy * 0.9
-		var bar_col: Color = Color(body_col.r, body_col.g, body_col.b, 0.35)
-		_chart.draw_rect(
-			Rect2(cx - candle_w * 0.5, sz.y - pad_b + (vol_h - bar_h), candle_w, bar_h),
-			bar_col
 		)
 
 	# ── MA 선 ──

@@ -363,6 +363,27 @@ func _check_visible_cycle_orders() -> void:
 	GameState.flags["arc_invest_first_loss_seen"] = true
 	board.open()
 	await get_tree().process_frame
+	var sells := (board.get("_sell_row") as HBoxContainer).find_children("*", "Button", false, false)
+	_expect(not sells.is_empty() and (sells[0] as Button).disabled
+			and (sells[0] as Button).focus_mode == Control.FOCUS_NONE,
+			"an unactionable sell can steal pointer or keyboard focus")
+	GameState.price_history["nasdaq"] = [100]
+	_expect("—" in str(board.call("_quote_change", "nasdaq")), "the first quote claimed a price movement")
+	GameState.price_history["nasdaq"] = [100, 100]
+	_expect("0.0%" in str(board.call("_quote_change", "nasdaq"))
+			and "▲" not in str(board.call("_quote_change", "nasdaq")), "a flat quote was marked up")
+	GameState.price_history["nasdaq"] = [100, 110]
+	_expect("▲ +10.0%" in str(board.call("_quote_change", "nasdaq")), "an actual rise is missing")
+	GameState.price_history["nasdaq"] = [100, 95]
+	_expect("▼ -5.0%" in str(board.call("_quote_change", "nasdaq")), "an actual fall is missing")
+	GameState.price_history["nasdaq"] = [100, 110, 95, 95]
+	board.call("_select", "nasdaq")
+	_expect(board.get("_chart_candles") == [
+		{"o": 100.0, "h": 100.0, "l": 100.0, "c": 100.0},
+		{"o": 100.0, "h": 110.0, "l": 100.0, "c": 110.0},
+		{"o": 110.0, "h": 110.0, "l": 95.0, "c": 95.0},
+		{"o": 95.0, "h": 95.0, "l": 95.0, "c": 95.0},
+	], "the chart must preserve rising, falling and flat monthly closes")
 	for id in ["kospi_etf", "sp500"]:
 		GameState.price_history[id] = [100, 101, 110]
 	GameState.market_context["cycle"] = "bear"
