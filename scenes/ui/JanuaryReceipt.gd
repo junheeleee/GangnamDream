@@ -3,7 +3,11 @@ extends Control
 signal continued
 signal details_requested
 
+## 월말 표면(UI 재질 원칙): 회계표 대신 책상 위 영수증 한 컷과 '자세히'.
+## 1월은 작성된 캡션을 쓰고, 다른 달은 캡션 없이 달 이름만 둔다(캡션 원고는 Codex).
+
 var continue_button: Button
+var month_number: int = 1
 
 func _ready() -> void:
 	name = "JanuaryReceipt"
@@ -38,7 +42,7 @@ func _ready() -> void:
 	column.add_theme_constant_override("separation", 14)
 	add_child(column)
 	var title := Label.new()
-	title.text = LocaleManager.ui("1월 말", "End of January")
+	title.text = _month_title(clampi(month_number, 1, 12))
 	title.add_theme_font_override("font", FontKit.ui_bold())
 	title.add_theme_font_size_override("font_size", 32)
 	column.add_child(title)
@@ -46,6 +50,7 @@ func _ready() -> void:
 	caption.text = LocaleManager.ui("월세 메모가 영수증 밑으로 밀려 나와 있었다.", "The rent note poked out from under the receipts.")
 	caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	caption.add_theme_font_size_override("font_size", 20)
+	caption.visible = month_number == 1
 	column.add_child(caption)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 16)
@@ -63,3 +68,20 @@ func _ready() -> void:
 	row.add_child(details)
 	continue_button.focus_neighbor_right = continue_button.get_path_to(details)
 	details.focus_neighbor_left = details.get_path_to(continue_button)
+
+
+## Literal calls keep each month visible to the translation inventory.
+func _month_title(month: int) -> String:
+	match month:
+		2: return LocaleManager.ui("2월 말", "End of February")
+		3: return LocaleManager.ui("3월 말", "End of March")
+		4: return LocaleManager.ui("4월 말", "End of April")
+		5: return LocaleManager.ui("5월 말", "End of May")
+		6: return LocaleManager.ui("6월 말", "End of June")
+		7: return LocaleManager.ui("7월 말", "End of July")
+		8: return LocaleManager.ui("8월 말", "End of August")
+		9: return LocaleManager.ui("9월 말", "End of September")
+		10: return LocaleManager.ui("10월 말", "End of October")
+		11: return LocaleManager.ui("11월 말", "End of November")
+		12: return LocaleManager.ui("12월 말", "End of December")
+	return LocaleManager.ui("1월 말", "End of January")

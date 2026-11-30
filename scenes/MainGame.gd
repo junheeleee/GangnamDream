@@ -23704,23 +23704,26 @@ func _show_full_story_month_cash(snap: Dictionary) -> void:
 	confirm.set_meta("full_story_month_cash_confirm", int(snap["closing_turn"]))
 	confirm.pressed.connect(_confirm_full_story_month_cash.bind(int(snap["closing_turn"])))
 	modal_body.add_child(confirm)
-	if int(snap["closing_turn"]) == 4 and not _full_story_month_cash_ack_failed:
-		_show_january_receipt(confirm)
+	if not _full_story_month_cash_ack_failed:
+		_show_january_receipt(confirm, int(snap["closing_turn"]), int(snap["month"]))
 	else:
 		_arm_full_story_month_confirm(confirm)
 	SceneTransition.fade_in()
 
 
-func _show_january_receipt(confirm: Button) -> void:
+## Every month closes on the desk receipt; the table stays one press away.
+## The node keeps its historical name so cleanup and save paths stay shared.
+func _show_january_receipt(confirm: Button, closing_turn: int = 4, month: int = 1) -> void:
 	var old := modal_layer.get_node_or_null("JanuaryReceipt")
 	if is_instance_valid(old):
 		modal_layer.remove_child(old)
 		old.queue_free()
 	var receipt := preload("res://scenes/ui/JanuaryReceipt.gd").new()
+	receipt.month_number = month
 	modal_layer.add_child(receipt)
 	modal_panel.hide()
-	receipt.continue_button.set_meta("full_story_month_cash_confirm", 4)
-	receipt.continued.connect(_confirm_full_story_month_cash.bind(4))
+	receipt.continue_button.set_meta("full_story_month_cash_confirm", closing_turn)
+	receipt.continued.connect(_confirm_full_story_month_cash.bind(closing_turn))
 	receipt.details_requested.connect(func():
 		receipt.queue_free()
 		modal_panel.show()
