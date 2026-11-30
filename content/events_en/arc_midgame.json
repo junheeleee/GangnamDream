@@ -21,7 +21,7 @@
   {
     "id": "arc_midpoint_reckoning",
     "title": "The Halfway Mark",
-    "description": "He had reached the middle line of the five-year calendar. {name} traced today's date and counted the squares still ahead, one by one.\n\nWhy had he come this far? He wrote the question in the margin of his notebook, then his current balance beneath it. He started to add an answer after the number, but the pen stopped.\n\nHe entered three billion won and his current assets into the phone calculator. He set the difference on the screen beside the weeks left. When the display began to dim, he touched it and the figures brightened again.\n\nAt the beginning, three billion won had been too abstract to feel heavy. Now the question and the balance shared a page. {name} lifted the hand that had held the notebook flat. The page rose a little along its crease.\n\nHis finger stopped above the screen, about to clear the result. One tap would take him to another window. There was room to set the phone down right in front of him. His hand stayed still across that small distance.",
+    "description": "{name} folded the calendar in half. The crease ran through today's date. Half of the five years he'd given himself when he came to Seoul had gone by.\n\nIn his notebook he wrote, “What did I come all this way for?” Underneath he put his balance. On his phone he divided the gap to three billion won by the weeks he had left. That much, every week.\n\nHe wanted to add something after the balance. The pen in his hand cast a shadow across the page.",
     "choices": [
       {
         "text": "Closed the calculator, opened another tab.",
@@ -1088,7 +1088,7 @@
   {
     "id": "arc_36_reality_check",
     "title": "Three Years, Calculated",
-    "description": "Three years had passed.\n\nHe took out the calculator. Current assets. The goal. Time remaining.\n\n{name} copied the three figures onto a sheet of paper and underlined the middle row with his pen. He pressed hard enough to tear the edge a little.\n\nThe figures on the screen stayed the same. {name} pressed the torn edge flat with his thumb and opened next week's calendar.",
+    "description": "He took out the plan he'd made three years ago. On a slip of paper he wrote his current net worth, then his target on the line below. Before he could put the weeks left on the last line, he counted them on the calendar again.\n\n{name} underlined the second figure. The tip of the ballpoint caught and made a small hole in the paper.",
     "choices": [
       {
         "text": "Rebuilt the plan. Bigger.",
@@ -1439,7 +1439,7 @@
   {
     "id": "arc_y5_protection_boundary_daeun",
     "title": "Where Her Name Was Removed",
-    "description": "At 8:10 Saturday night, {name} opened a clear folder at the last window table in a cafe. On the last page of the agreement he’d first received (R3), the name under ‘Proposed jointly liable party’ was ‘Kim Daeun.’ He laid the fourth revision (R4-SELF) beside it. Only his own name remained in that version; the space for the other person was blank. The financing ceiling had changed from 1.18 billion won to 760 million won. The 420 million won difference lay at the center of the table.\n\nDaeun looked first at her unsigned name, then at the blank. She set a blue mechanical pencil between the two documents.\n\n“Minjun, am I supposed to say it's all right now that my name is gone? Why didn't you tell me when it went in?”\n\n{name} could not answer with the word protection. Only the order in which he would show the blank name field and the changed figure remained.",
+    "description": "At 8:10 on Saturday night, at a café table by the window, {name} opened the clear folder. R3 was stamped on the cover of the contract. On its last page, Kim Daeun was listed as a prospective co-obligor. The next cover read R4-SELF. The fourth version carried only his name. The same field was blank. The financing ceiling on the first document was 1.18 billion won. On the second it was 760 million.\n\nDaeun looked first at her unsigned name, then at the blank. She set a blue mechanical pencil between the two documents.\n\n“Minjun, am I supposed to say it's all right now that my name is gone? Why didn't you tell me when it went in?”\n\n{name} turned both documents toward Daeun. From under the clear folder the difference came into view. 420 million won.",
     "chapter5_causal_reads": {
       "texts": [
         [

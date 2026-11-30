@@ -942,12 +942,12 @@
     },
     "choices": [
       {
-        "text": "Leave one sentence about the non-transfer result in the place the earlier decision left open",
-        "result_text": "In the one place left by that earlier decision, {name} wrote, ‘There was no contract to execute on the property side, so no money moved. My decision on your guarantee remains unchanged,’ and kept the time. He neither reopened a closed channel nor changed the signature field, whether blank or filled."
+        "text": "Leave a line saying the property payment never went out",
+        "result_text": "In the space left for the guarantee, {name} wrote, “There was no contract to sign, so no money went out for the property. What I told you about your guarantee still stands.” He added the time."
       },
       {
-        "text": "Touch no Jaehyuk channel and keep both outcomes only in his own ledger",
-        "result_text": "{name} placed the actual guarantee state and the sent time of the non-transfer notice on separate lines. Between them he wrote, ONE OUTCOME DOES NOT ERASE THE OTHER.\n\nHe did not open Jaehyuk's conversation. Only today's time was added to the personal ledger; no sentence aimed at Jaehyuk remained."
+        "text": "Set aside what he might say to Jaehyuk and update his own ledger",
+        "result_text": "In his ledger {name} made an entry for Jaehyuk’s guarantee. On the line below he copied the time he’d sent the text to Sangchul.\n\nHe moved to the next line, then capped his pen."
       }
     ]
   },
