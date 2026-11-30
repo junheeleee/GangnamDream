@@ -47,3 +47,12 @@
 W62 끝 문단 4×5 적용(15e2cc3), 앞 두 문단·효과·시각 보존. 앞의 계획표 어휘는 후속. [~] 10억과 같은 묶음에서 `endings`의 `stable_success.called_at_1b_milestone`·`lonely_rich.felt_1b_loneliness` 회상만 5언어 동기화한다. 실제 통화와 혼자 꺼낸 말을 분리하며 엔딩 조건·다른 갈래는 그대로.
 
 적용: 10억 장면 8곳·엔딩 2곳×5언어. 순자산·현금/체납·대출은 실제 값, 통화와 사진/혼자 한 말은 각 선택의 사실만 회수. 원문/이전 목표 지문 30건·외부 정점 10파일 무관 변경0. 엔딩 5언어 엔진 격리·공개 RC 문구 검사 통과(실화면·사람 미검). W+4 예약은 실제 라우터가 항상 보장하지 않아 문장과 분리, 예약/저장 변경0. 다음 W62 앞부분·A7 및 다른 자산 이정표.
+
+## 2년 차 작업 선언 — C의 확인 오류
+
+[~] 5언어 `content/events{,_en,_ja,_zh-CN,_zh-TW}/{arc_chapter_themes,arc_daeun,arc_drama,arc_events,arc_hyunsu,arc_midgame,story_events}.json`:
+
+- `arc_34_money_attracts_money` 도입의 출력지, `arc_sangchul_human` 도입·known 1갈래의 말투 맥락, `arc_34_two_years_in` 두 번째 선택 문구/결과, `arc_father_03_hospital` 기본 도입 기간, `hyunsu_reunion_later` 두 번째 결과와 `hyunsu_reunion_memory` 기본·known 회수(사흘).
+- `arc_sangchul_mirror` 기본·known 2·첫 선택 결과의 실제 포장마차 경계, `arc_daeun_ghost` 첫 결과의 좋아요 주체, `arc_daeun_regret_draft` 설명의 대면 인사. 본래 대화 핵심 및 실제 입력·효과 보존.
+- `story_two_year` 제목 및 5개 본문/선택 문구·결과의 서울 반복 제거, 기존 `arc_father_03_seen`으로 병동 연락을 이미 받은 경로에만 떠올리는 도입 1개 추가. 살아 있는지 단정하지 않고 실제로 받은 병동 소식만, 해당 플래그가 없다면 일반 도입. W93/M24 실제 재생, W95를 고정하지 않는다. 8만원/방문 선택 결과 보존.
+- 영어만 `arc_sangchul_offguard` 설명 인칭, 다은의 마트 명칭과 주거 서류 표기. 실제 ID·선택·비용·효과·플래그·배경, 보호 체험판·저장, 830 에셋 변경0. CJK hash 및 본문에 해당하는 내용 지문만 수용. 동적 조건 실제 소비자와 5언어 전수·서사·영향 검사를 확인한다. A2/A3 등 별도 전수 목록은 적용하지 않는다.
