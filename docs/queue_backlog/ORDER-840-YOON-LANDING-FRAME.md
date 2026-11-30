@@ -28,3 +28,5 @@ Godot 4.6.2에서 동일 원화 SHA-256 `5f72e0a6…`와 격리 StoryMode를 사
 체험판 독립 시작 경로 확인. 추가 선언 파일은 playtests/order124/StoryChoiceM1M6Playtest.gd의 홈과 월간 자산 표시다.
 
 시작 전 글자·속도·음량을 본편/체험판이 공유하도록 scenes/ui/LaunchPreferences.gd 및 uid를 추가 선언한다.
+
+표면 추가에 따른 검사 소유 파일: docs/ART_AI_AUDIT.md, tools/{story_demo_localization_audit,holdem_tutorial_ui,ja_translation_pipeline,zh_translation_audit}.py, 화면 지표 기준선과 출시 콘텐츠 원장, 독립 검수 보고·판정 원장. 기존 번역/자산은 그대로 두고 추가된 실측 행과 이동한 호출자를 대조한다.
