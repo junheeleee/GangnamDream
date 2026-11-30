@@ -45,8 +45,8 @@ func _run() -> void:
 		"single authored action left choice controls on screen")
 	var continue_hint: Label = story.get("_continue_hint")
 	var direct_action := str(story.call("_direct_continue_action_text"))
-	_expect(direct_action == "아버지가 다시 입을 여는 걸 본다",
-		"direct action lost its authored Korean copy")
+	_expect(direct_action == "계속",
+		"the single-action knee scene lost its Korean Continue hint")
 	_expect(continue_hint != null and continue_hint.visible \
 		and continue_hint.text.contains(direct_action),
 		"direct action was not visible before commitment")
@@ -57,7 +57,7 @@ func _run() -> void:
 	await get_tree().process_frame
 	_expect(GameState.mental == mental_before - 2, "direct action did not apply its mental cost once")
 	_expect(bool(story.get("_pending_after_result")), "direct-action result text did not begin")
-	_expect(str(story.get("_type_full")).contains("아버지의 손바닥"),
+	_expect(str(story.get("_type_full")) == "아버지가 손바닥으로 바닥을 짚었다. “꼭 갚겠습니다.” 종이 넘어가는 소리가 났다.",
 		"direct-action result paragraph was hidden or replaced")
 	_expect_knee_cg(story, "cg_story_knee_palm")
 	_expect(not _tree_contains_text(story, "능력치와 자원"),

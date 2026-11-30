@@ -44,6 +44,15 @@ func _run() -> void:
 
 	LocaleManager.language = _original_language
 	DataRegistry.reload()
+	await AudioManager.drain_pending_timers_for_exit()
+	BGMPlayer.stop()
+	for owner in [AudioManager, BGMPlayer]:
+		for child in owner.get_children():
+			if child is AudioStreamPlayer:
+				(child as AudioStreamPlayer).stop()
+				(child as AudioStreamPlayer).stream = null
+	for _frame in range(4):
+		await get_tree().process_frame
 	print("STORY_PRESENCE_CHECK_OK father_memory=narrated phone=remote message=local casino_invite=remote casino_reply=internal casino_arrival=full hyunsu_message=remote hyunsu_meet=full memory=inset ktx=memory in_person=full en=clean")
 	get_tree().quit(0)
 
@@ -99,8 +108,16 @@ func _check_remote_phone_ko() -> bool:
 		return _fail("remote father inset geometry is not compact")
 	if not is_instance_valid(badge) or not badge.visible or badge_label.text != "통화 중":
 		return _fail("Korean voice-call badge is missing")
-	if "전화 너머" not in name_label.text:
-		return _fail("remote father name tag lacks channel context")
+	var name_panel := _story.get("_name_panel") as Control
+	if name_panel.visible or not name_label.text.is_empty():
+		return _fail("the mixed opening lines of the call were attributed to one speaker")
+	_story.call("_set_auto_mode", false, false, false)
+	_story.call("_complete_typing")
+	_story.call("_on_advance")
+	await get_tree().process_frame
+	if int(_story.get("_para_index")) != 1 or not name_panel.visible or name_label.text != "아버지" \
+			or not frame.visible or not badge.visible or badge_label.text != "통화 중":
+		return _fail("Father's question lost its speaker, remote inset, or connected-call badge")
 	await _remove_story()
 	return true
 
@@ -141,9 +158,12 @@ func _check_sangchul_casino_message_ko() -> bool:
 	if not is_instance_valid(background) or background.texture == null \
 			or background.texture.resource_path != expected_background:
 		return _fail("Sangchul casino invitation left the player's current home")
-	if BGMPlayer._current_ambience_key != "oneroom" \
-			or BGMPlayer._player_a.playing or BGMPlayer._player_b.playing:
+	if BGMPlayer._current_ambience_key != "oneroom" or BGMPlayer._music_mode != "ambient":
 		return _fail("Sangchul casino invitation exposed the wrong ambience or directive music")
+	# The preceding phone scene may still be completing its 0.4 s fade.
+	await get_tree().create_timer(0.45).timeout
+	if BGMPlayer._player_a.playing or BGMPlayer._player_b.playing:
+		return _fail("the preceding cue continued over Sangchul's silent invitation")
 	await _remove_story()
 	return true
 

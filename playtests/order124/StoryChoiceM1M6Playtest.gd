@@ -522,9 +522,8 @@ func qa_set_auto_launch(enabled: bool) -> bool:
 
 func qa_cleanup_transient_story_runtime() -> void:
 	# Focused checks instantiate StoryMode inside this controller scene instead
-	# of leaving through SceneTransition. Release the autoload-owned streams and
-	# let their timers settle before that temporary tree is torn down.
-	await _stop_smoke_audio()
+	# of leaving through SceneTransition. Later scenes reuse these autoload players.
+	await _stop_smoke_audio(false)
 
 
 func _start_new_run() -> bool:
@@ -2949,7 +2948,7 @@ func _run_real_flow_smoke() -> void:
 			for failure in failures:
 				push_error("STORY_DEMO_REAL_FLOW_SMOKE: %s" % failure)
 			tree.remove_meta(verify_key)
-			await _stop_smoke_audio()
+			await _stop_smoke_audio(true)
 			get_tree().quit(1)
 			return
 		if choices.size() == expected_records.size():
@@ -2967,7 +2966,7 @@ func _run_real_flow_smoke() -> void:
 			print("STORY_DEMO_REAL_FLOW_SMOKE_OK build=%s language=%s route=%s m02=%s months=6 weeks=24 settlements=6 receipts=%d story=real manual_save=1 cold_restart=1 exact_resume=1 overlay=clear input=clear ap_ledger=0" % [
 				_active_build_id(), LocaleManager.language, requested_route,
 				expected_m02_route, expected_records.size()])
-			await _stop_smoke_audio()
+			await _stop_smoke_audio(true)
 			get_tree().quit(0)
 			return
 		flow_state["choice"] = _real_flow_choice_for_month(
@@ -3113,19 +3112,19 @@ func _run_return_smoke() -> void:
 		if passed:
 			print("%s_OK build=%s screen=transition month=2 overlay=clear input=clear choices=1 settlements=1" % [
 				return_prefix, _active_build_id()])
-			await _stop_smoke_audio()
+			await _stop_smoke_audio(true)
 			get_tree().quit(0)
 			return
 		push_error("%s: return contract failed screen=%s month=%d snapshot=%s overlay=%s" % [return_prefix,
 			qa_screen(), qa_current_month(), snapshot, overlay])
-		await _stop_smoke_audio()
+		await _stop_smoke_audio(true)
 		get_tree().quit(1)
 		return
 
 	if not qa_start_new_run() or not qa_prepare_story_return(0):
 		push_error("%s: could not prepare M01 story return" % [
 			"STORY_DEMO_RETURN_SMOKE" if _public_demo else "ORDER124_RETURN_SMOKE"])
-		await _stop_smoke_audio()
+		await _stop_smoke_audio(true)
 		get_tree().quit(1)
 		return
 	get_tree().set_meta("order124_return_smoke_verify", true)
@@ -3174,12 +3173,12 @@ func _run_resume_smoke() -> void:
 		print("%s_OK build=%s month=%d weeks=%d settlements=%d choices=%d phase=%s screen=%s overlay=clear input=clear" % [
 			resume_prefix, _active_build_id(), month, weeks, settlement_count, choices.size(),
 			saved_phase, qa_screen()])
-		await _stop_smoke_audio()
+		await _stop_smoke_audio(true)
 		get_tree().quit(0)
 		return
 	for failure in failures:
 		push_error("%s: %s" % [resume_prefix, failure])
-	await _stop_smoke_audio()
+	await _stop_smoke_audio(true)
 	get_tree().quit(1)
 
 
@@ -3210,7 +3209,7 @@ func _run_smoke() -> void:
 		print("%s language=%s size=%dx%d start=1 save=1 continue=1 month=m02 weeks=4 settlement=1" % [
 			"STORY_DEMO_WRAPPER_SMOKE_OK" if _public_demo else "ORDER124_WRAPPER_SMOKE_OK",
 			LocaleManager.language, size.x, size.y])
-		await _stop_smoke_audio()
+		await _stop_smoke_audio(true)
 		await get_tree().process_frame
 		await get_tree().process_frame
 		get_tree().quit(0)
@@ -3219,13 +3218,13 @@ func _run_smoke() -> void:
 		push_error("%s: %s" % [
 			"STORY_DEMO_WRAPPER_SMOKE" if _public_demo else "ORDER124_WRAPPER_SMOKE",
 			failure])
-	await _stop_smoke_audio()
+	await _stop_smoke_audio(true)
 	await get_tree().process_frame
 	await get_tree().process_frame
 	get_tree().quit(1)
 
 
-func _stop_smoke_audio() -> void:
+func _stop_smoke_audio(final_shutdown: bool) -> void:
 	# The graphical release runner owns a real CoreAudio mixer. Stop every
 	# autoload player, sever its stream references, and give the mixer one
 	# interval to release playback objects before quitting. Merely stopping the
@@ -3240,10 +3239,12 @@ func _stop_smoke_audio() -> void:
 				var player := player_variant as AudioStreamPlayer
 				player.stop()
 				player.stream = null
-				player.queue_free()
-		(players as Array).clear()
+				if final_shutdown:
+					player.queue_free()
+		if final_shutdown:
+			(players as Array).clear()
 	var sounds: Variant = AudioManager.get("_sounds")
-	if sounds is Dictionary:
+	if final_shutdown and sounds is Dictionary:
 		(sounds as Dictionary).clear()
 	BGMPlayer.stop()
 	for tween_key in [
@@ -3264,8 +3265,9 @@ func _stop_smoke_audio() -> void:
 			var player := player_value as AudioStreamPlayer
 			player.stop()
 			player.stream = null
-			player.queue_free()
-			BGMPlayer.set(player_key, null)
+			if final_shutdown:
+				player.queue_free()
+				BGMPlayer.set(player_key, null)
 	await get_tree().process_frame
 	await get_tree().process_frame
 	var settle_timer := get_tree().create_timer(0.35)

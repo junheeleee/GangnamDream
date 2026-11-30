@@ -21,7 +21,7 @@ func _ready() -> void:
 	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	text.add_theme_font_override("font", FontKit.ui_regular())
-	text.add_theme_font_size_override("font_size", 21)
+	text.add_theme_font_size_override("font_size", 20)
 	layout.add_child(text)
 	var confirm := Button.new()
 	confirm.name = "NoticeContinue"

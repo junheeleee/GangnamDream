@@ -46,29 +46,55 @@ EXPECTED_FIRST_BILL_EN_SENTENCE = (
     "He had to pick one thing to do now. The rest would have to wait. "
     "Anything due tonight would be lost."
 )
-EXPECTED_TEMPTATION_KO_ARITHMETIC = (
+ARCHIVED_TEMPTATION_KO_ARITHMETIC = (
     "200만원에서 월세 65만원씩 석 달치 195만원을 빼면 5만원이 남는다. "
     "밀린 공과금까지 막기에는 모자랐다."
 )
-EXPECTED_TEMPTATION_EN_ARITHMETIC = (
+ARCHIVED_TEMPTATION_EN_ARITHMETIC = (
     "Three months of 650,000-won rent came to 1.95 million won. "
     "From the two million, 50,000 won would remain—not enough for the overdue utilities."
 )
-EXPECTED_TEMPTATION_KO_REJECT_TEXT = (
-    "번호를 차단한다 — 월세와 내일의 노동을 감수한다"
-)
-EXPECTED_TEMPTATION_KO_REJECT_RESULT_PREFIX = (
-    "차단 버튼을 누르자 대화창이 사라졌다."
-)
-EXPECTED_TEMPTATION_KO_ACCEPT_TEXT = (
-    "통장·카드·비밀번호를 넘긴다 — 오늘 현금 200만원을 받는다"
-)
-EXPECTED_TEMPTATION_EN_REJECT_TEXT = (
-    "Block the number — accept the rent bill and tomorrow's labor"
-)
-EXPECTED_TEMPTATION_EN_REJECT_RESULT_PREFIX = (
-    "The chat vanished when {name} tapped Block."
-)
+# Direction §8 presents the offer and the rent bill as separate pieces of evidence.
+TEMPTATION_COPY = {
+    "Korean": {
+        "description": (
+            "야간 상하차가 취소됐다는 문자", "월세 65만원 자동이체",
+            "통장이랑 체크카드 한 달만 빌려주시면 200만원", "오늘 안에 드립니다.",
+            "비밀번호도 같이요.", "대화는 지우세요.",
+        ),
+        "choices": (
+            ("번호를 차단한다", (
+                "번호를 차단하고 반장에게 전화를 걸었다.", "4시 20분까지 와.",
+                "알람을 04:20보다 일찍 맞췄다.",
+            )),
+            ("통장과 카드를 넘긴다", (
+                "지하철 보관함 번호가 왔다.", "통장과 체크카드를 봉투에 넣고 비밀번호를 전송했다.",
+                "한 시간 뒤 같은 보관함에는 현금 200만원이 있었다.", "출처 앞에서 펜을 멈췄다.",
+            )),
+        ),
+        "archived_math": ARCHIVED_TEMPTATION_KO_ARITHMETIC,
+        "unverified_claims": ("석 달치", "공과금", "만원이 남는다"),
+    },
+    "English": {
+        "description": (
+            "canceling his night loading shift", "automatic rent payment: 650,000 won",
+            "bankbook and debit card for a month. Two million won.", "We can pay today.",
+            "need the PIN too.", "Delete the chat.",
+        ),
+        "choices": (
+            ("Block the number", (
+                "blocked the number and called the foreman.", "Be here by four twenty.",
+                "set his alarm for well before 04:20.",
+            )),
+            ("Hand over the bankbook and card", (
+                "subway-locker number.", "sealed the account paperwork and debit card in an envelope and sent the PIN.",
+                "an hour later and found two million won in cash.", "stopped with the pen at the source column.",
+            )),
+        ),
+        "archived_math": ARCHIVED_TEMPTATION_EN_ARITHMETIC,
+        "unverified_claims": ("three months", "utilities", "won would remain"),
+    },
+}
 
 EXPECTED_PLANNER_WORKFLOW_STEPS = ["schedule", "routines", "review"]
 EXPECTED_PLANNER_INFO_ACTIONS = ["status", "people"]
@@ -8878,45 +8904,49 @@ def order122_first_bill_copy_errors(
     return errors
 
 
-def order122_temptation_copy_errors(
-    ko_description: str,
-    en_description: str,
-    ko_reject_text: str,
-    ko_reject_result: str,
-    en_reject_text: str,
-    en_reject_result: str,
-) -> list[str]:
+def order122_temptation_copy_errors(language: str, event: dict[str, Any]) -> list[str]:
     errors: list[str] = []
-    if EXPECTED_TEMPTATION_KO_ARITHMETIC not in ko_description:
-        errors.append(
-            "Korean temptation must state 2000000-650000*3=50000 and insufficient overdue utilities"
-        )
-    if EXPECTED_TEMPTATION_EN_ARITHMETIC not in en_description:
-        errors.append(
-            "English temptation must state 2000000-650000*3=50000 and insufficient overdue utilities"
-        )
-    if (
-        "200만원이면 월세 석 달과 밀린 공과금을 막을 수 있다."
-        in ko_description
-        or "Two million won would cover three months of rent and the overdue utilities."
-        in en_description
-    ):
-        errors.append(
-            "temptation copy cannot claim that the two million also covers overdue utilities"
-        )
-    if ko_reject_text != EXPECTED_TEMPTATION_KO_REJECT_TEXT:
-        errors.append("Korean Week-4 refusal action drifted")
-    if not ko_reject_result.startswith(
-        EXPECTED_TEMPTATION_KO_REJECT_RESULT_PREFIX
-    ):
-        errors.append("Korean Week-4 refusal result prefix drifted")
-    if en_reject_text != EXPECTED_TEMPTATION_EN_REJECT_TEXT:
-        errors.append("English Week-4 refusal action drifted")
-    if not en_reject_result.startswith(
-        EXPECTED_TEMPTATION_EN_REJECT_RESULT_PREFIX
-    ):
-        errors.append("English Week-4 refusal result prefix drifted")
+    contract = TEMPTATION_COPY[language]
+    description = str(event.get("description", ""))
+    if description.count("{v2_month_one_episode_echo}") != 1:
+        errors.append(f"{language} Week-4 temptation must own exactly one Month-One echo token")
+    for fact in contract["description"]:
+        if fact not in description:
+            errors.append(f"{language} Week-4 offer is missing {fact!r}")
+    # The older calculation is optional. If restored, it cannot misstate
+    # the cost of three rents, the remainder, or coverage of overdue utilities.
+    remaining = description.replace(contract["archived_math"], "", 1).lower()
+    if any(claim in remaining for claim in contract["unverified_claims"]):
+        errors.append(f"{language} Week-4 rent or utilities calculation changed")
+    choices = require_list(event.get("choices"), f"{language} temptation choices", errors)
+    if len(choices) != 2:
+        errors.append(f"{language} Week-4 temptation must have refusal followed by handover")
+    for i, (label, facts) in enumerate(contract["choices"]):
+        choice = require_dict(choices[i] if i < len(choices) else None, label, errors)
+        if choice.get("text") != label:
+            errors.append(f"{language} Week-4 choice {i} must be {label!r}")
+        result = str(choice.get("result_text", ""))
+        for fact in facts:
+            if fact not in result:
+                errors.append(f"{language} Week-4 choice {i} result is missing {fact!r}")
+        other_facts = contract["choices"][1 - i][1]
+        if any(fact in result for fact in other_facts):
+            errors.append(f"{language} Week-4 choice {i} contains the other branch's outcome")
     return errors
+
+
+def order122_temptation_economy_errors(housing_source: str, payout: Any) -> list[str]:
+    housing = re.search(r"(?ms)^const HOUSING_DATA\s*=\s*\{(.*?)^\}", housing_source)
+    rent = re.search(
+        r'"gosiwon"\s*:\s*\{[^{}]*?"expense"\s*:\s*(\d[\d_]*(?:\.\d+)?)\s*[,}]',
+        housing.group(1) if housing else "",
+    )
+    if not rent or type(payout) is not int:
+        return ["Week-4 temptation must use the gosiwon rent and cash handover effect"]
+    monthly_rent = float(rent.group(1).replace("_", ""))
+    if monthly_rent != 650_000 or payout != 2_000_000 or payout - 3 * monthly_rent != 50_000:
+        return ["Week-4 cash handover must leave KRW 50,000 after three gosiwon rents"]
+    return []
 
 
 def run_order122_copy_self_test() -> list[str]:
@@ -8944,62 +8974,57 @@ def run_order122_copy_self_test() -> list[str]:
         if not order122_first_bill_copy_errors(**candidate):
             failures.append(f"First Bill mutation passed: {field}")
 
-    temptation = {
-        "ko_description": EXPECTED_TEMPTATION_KO_ARITHMETIC,
-        "en_description": EXPECTED_TEMPTATION_EN_ARITHMETIC,
-        "ko_reject_text": EXPECTED_TEMPTATION_KO_REJECT_TEXT,
-        "ko_reject_result": EXPECTED_TEMPTATION_KO_REJECT_RESULT_PREFIX,
-        "en_reject_text": EXPECTED_TEMPTATION_EN_REJECT_TEXT,
-        "en_reject_result": EXPECTED_TEMPTATION_EN_REJECT_RESULT_PREFIX,
-    }
-    cases += 1
-    if order122_temptation_copy_errors(**temptation):
-        failures.append("valid Week-4 temptation copy fixture was rejected")
-    for field, mutation in (
-        (
-            "ko_description",
-            EXPECTED_TEMPTATION_KO_ARITHMETIC.replace("195만원", "165만원"),
-        ),
-        (
-            "ko_description",
-            EXPECTED_TEMPTATION_KO_ARITHMETIC.replace(
-                "빼면 5만원", "빼면 50만원"
-            ),
-        ),
-        (
-            "ko_description",
-            EXPECTED_TEMPTATION_KO_ARITHMETIC.replace("모자랐다", "충분했다"),
-        ),
-        (
-            "en_description",
-            EXPECTED_TEMPTATION_EN_ARITHMETIC.replace("1.95", "1.85"),
-        ),
-        (
-            "en_description",
-            EXPECTED_TEMPTATION_EN_ARITHMETIC.replace(
-                "two million, 50,000", "two million, 500,000"
-            ),
-        ),
-        (
-            "en_description",
-            EXPECTED_TEMPTATION_EN_ARITHMETIC.replace("not enough", "enough"),
-        ),
-        ("ko_reject_text", "번호를 차단하고 휴대폰을 엎어놨다"),
-        (
-            "ko_reject_result",
-            "{name}은 번호를 차단하고 휴대폰을 엎어놨다.",
-        ),
-        ("en_reject_text", "Block the number and put the phone face down"),
-        (
-            "en_reject_result",
-            "{name} blocks the number and flips the phone face-down.",
-        ),
+    for language, folder in (("Korean", "events"), ("English", "events_en")):
+        events = json.loads((ROOT / "content" / folder / "arc_events.json").read_text(encoding="utf-8"))
+        event = next((row for row in events if row.get("id") == "arc_temptation_01"), {})
+        cases += 1
+        if order122_temptation_copy_errors(language, event):
+            failures.append(f"valid {language} Week-4 temptation copy was rejected")
+            continue
+        contract = TEMPTATION_COPY[language]
+        for fact in contract["description"]:
+            cases += 1
+            changed = {**event, "description": event["description"].replace(fact, "?")}
+            if not order122_temptation_copy_errors(language, changed):
+                failures.append(f"{language} Week-4 offer mutation passed: {fact}")
+        archived = contract["archived_math"]
+        with_math = event["description"] + "\n\n" + archived
+        cases += 1
+        if order122_temptation_copy_errors(language, {**event, "description": with_math}):
+            failures.append(f"valid historical {language} Week-4 rent calculation was rejected")
+        old_mutations = (
+            (("195만원", "165만원"), ("빼면 5만원", "빼면 50만원"), ("모자랐다", "충분했다"))
+            if language == "Korean" else
+            (("1.95", "1.85"), ("50,000 won would", "500,000 won would"), ("not enough", "enough"))
+        )
+        for old, new in old_mutations:
+            cases += 1
+            changed = {**event, "description": with_math.replace(old, new)}
+            if not order122_temptation_copy_errors(language, changed):
+                failures.append(f"{language} Week-4 arithmetic mutation passed: {new}")
+        for i, (label, facts) in enumerate(contract["choices"]):
+            cases += 1
+            crossed = [dict(choice) for choice in event["choices"]]
+            crossed[i]["result_text"] += " " + crossed[1 - i]["result_text"]
+            if not order122_temptation_copy_errors(language, {**event, "choices": crossed}):
+                failures.append(f"{language} Week-4 choice {i} received both outcomes")
+            fields = [("text", label)] + [("result_text", fact) for fact in facts]
+            for field, fact in fields:
+                cases += 1
+                changed_choices = [dict(choice) for choice in event["choices"]]
+                value = changed_choices[i][field]
+                changed_choices[i][field] = value.replace(fact, "?")
+                if not order122_temptation_copy_errors(language, {**event, "choices": changed_choices}):
+                    failures.append(f"{language} Week-4 choice {i} mutation passed: {fact}")
+    housing = 'const HOUSING_DATA = {\n"gosiwon": {"expense": 650_000.0},\n}'
+    for source, cash, valid in (
+        (housing, 2_000_000, True), (housing, 200_000, False),
+        (housing.replace("650_000", "600_000"), 2_000_000, False),
+        (housing.replace("gosiwon", "oneroom"), 2_000_000, False),
     ):
         cases += 1
-        candidate = dict(temptation)
-        candidate[field] = mutation
-        if not order122_temptation_copy_errors(**candidate):
-            failures.append(f"Week-4 temptation mutation passed: {field}={mutation!r}")
+        if bool(order122_temptation_economy_errors(source, cash)) == valid:
+            failures.append("Week-4 rent and cash effect arithmetic fixture failed")
 
     if not failures:
         print(f"CORE_LOOP_V2_ORDER122_SELF_TEST_OK cases={cases}")
@@ -12746,31 +12771,18 @@ def main() -> int:
         "arc_temptation_01 accept choice",
         errors,
     )
-    temptation_description = str(temptation_event.get("description", ""))
-    if EXPECTED_TEMPTATION_KO_ARITHMETIC not in temptation_description:
-        fail(
-            "The Korean KRW 2,000,000 temptation must lock three KRW "
-            "650,000 rents, KRW 50,000 remaining, and insufficient utilities",
-            errors,
-        )
-    if temptation_description.count("{v2_month_one_episode_echo}") != 1:
-        fail(
-            "the Korean Week-4 temptation must own exactly one Month-One echo token",
-            errors,
-        )
+    for message in order122_temptation_copy_errors("Korean", temptation_event):
+        fail(message, errors)
+    housing_source = (ROOT / "autoloads/GameState.gd").read_text(encoding="utf-8")
+    accept_effects = require_dict(temptation_accept.get("effects"), "temptation handover effects", errors)
+    for message in order122_temptation_economy_errors(housing_source, accept_effects.get("money")):
+        fail(message, errors)
     if (
         len(temptation_choices) != 2
-        or temptation_reject.get("text")
-        != EXPECTED_TEMPTATION_KO_REJECT_TEXT
         or temptation_reject.get("effects") != {"mental": -8, "tint": 5}
         or set(temptation_reject.get("flags", []))
         != {"arc_temptation_seen", "kept_clean_hands"}
         or temptation_reject.get("route") != "orthodox"
-        or not str(temptation_reject.get("result_text", "")).startswith(
-            EXPECTED_TEMPTATION_KO_REJECT_RESULT_PREFIX
-        )
-        or temptation_accept.get("text")
-        != EXPECTED_TEMPTATION_KO_ACCEPT_TEXT
         or temptation_accept.get("effects")
         != {"money": 2_000_000, "mental": -16, "tint": -10}
         or set(temptation_accept.get("flags", []))
@@ -12957,51 +12969,7 @@ def main() -> int:
         "English arc_temptation_01",
         errors,
     )
-    english_temptation_description = str(
-        english_temptation.get("description", "")
-    )
-    if EXPECTED_TEMPTATION_EN_ARITHMETIC not in english_temptation_description:
-        fail(
-            "English temptation copy must lock three KRW 650,000 rents, "
-            "KRW 50,000 remaining, and insufficient utilities",
-            errors,
-        )
-    if english_temptation_description.count("{v2_month_one_episode_echo}") != 1:
-        fail(
-            "the English Week-4 temptation must mirror the Month-One echo token",
-            errors,
-        )
-    english_temptation_choices = require_list(
-        english_temptation.get("choices"),
-        "English arc_temptation_01.choices",
-        errors,
-    )
-    english_temptation_reject = require_dict(
-        english_temptation_choices[0] if english_temptation_choices else {},
-        "English arc_temptation_01 reject choice",
-        errors,
-    )
-    if (
-        len(english_temptation_choices) != len(temptation_choices)
-        or english_temptation_reject.get("text")
-        != EXPECTED_TEMPTATION_EN_REJECT_TEXT
-        or not str(english_temptation_reject.get("result_text", "")).startswith(
-            EXPECTED_TEMPTATION_EN_REJECT_RESULT_PREFIX
-        )
-    ):
-        fail(
-            "English Week-4 temptation refusal must match the observable KR "
-            "action without judging the other choice",
-            errors,
-        )
-    for message in order122_temptation_copy_errors(
-        temptation_description,
-        english_temptation_description,
-        str(temptation_reject.get("text", "")),
-        str(temptation_reject.get("result_text", "")),
-        str(english_temptation_reject.get("text", "")),
-        str(english_temptation_reject.get("result_text", "")),
-    ):
+    for message in order122_temptation_copy_errors("English", english_temptation):
         fail(message, errors)
     english_fallout = require_dict(
         english_events.get("arc_temptation_fallout"),
