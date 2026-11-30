@@ -1756,7 +1756,7 @@
     {
       "id": "trade_cycle_s01",
       "description": "매매: 국면을 읽는 운용",
-      "seed": 2026119400,
+      "seed": 2026118400,
       "locale": "ko",
       "input_mode": "keyboard",
       "default_choice": {
@@ -1847,7 +1847,7 @@
     {
       "id": "trade_cycle_s02",
       "description": "매매: 국면을 읽는 운용",
-      "seed": 2026119401,
+      "seed": 2026118401,
       "locale": "ko",
       "input_mode": "keyboard",
       "default_choice": {
@@ -1938,7 +1938,7 @@
     {
       "id": "trade_cycle_s03",
       "description": "매매: 국면을 읽는 운용",
-      "seed": 2026119402,
+      "seed": 2026118402,
       "locale": "ko",
       "input_mode": "keyboard",
       "default_choice": {

@@ -264,10 +264,10 @@ func _drive_main(main: Node) -> bool:
 
 ## ORDER-839 T1/T4: the trading board. Each call places at most one order of
 ## this session's plan, then leaves with Escape like a pad player. The plan
-## uses the listed assets, cash, holdings and internal market signals. Strategies (profile `trading_strategy`):
+## uses the listed assets, cash, holdings and market signals. Strategies (profile `trading_strategy`):
 ##   default/index  a quarter of the cash into an index fund
-##   cycle          bull: half the cash into tech; bear: sell everything;
-##                  sideways: a quarter into the index
+##   cycle          when both listed benchmark ETFs rose across the last two
+##                  months, buy growth; when both fell, sell; otherwise buy index
 ##   leverage       half the cash into the first 3x product listed, else tech
 ##   coin           half the cash into the meme coin or core coin, else index
 ##   meme_allin     835 E5: every order half the remaining cash into the meme
@@ -331,7 +331,7 @@ func _trading_plan(board: Node) -> Array:
 		return plan
 	match str(_profile.get("trading_strategy", "index")):
 		"cycle":
-			match str(GameState.market_context.get("cycle", "neutral")):
+			match _visible_market_direction(listed):
 				"bull":
 					var growth: String = pick.call(["nasdaq", "nvidia", "kospi_etf"])
 					if not growth.is_empty() and cash >= 300_000.0:
@@ -395,6 +395,20 @@ func _trading_plan(board: Node) -> Array:
 			if not index_id.is_empty():
 				plan.append(["buy", index_id, 0.25])
 	return plan
+
+
+## Both endpoints of each observation are on a listed instrument's month chart.
+## The full board never shows the engine's cycle label.
+func _visible_market_direction(listed: Array) -> String:
+	var moves: Array[int] = []
+	for asset_id in ["kospi_etf", "sp500"]:
+		var history: Array = GameState.price_history.get(asset_id, [])
+		if not listed.has(asset_id) or history.size() < 3:
+			return "neutral"
+		moves.append(signi(roundi(float(history[-1])) - roundi(float(history[-3]))))
+	if moves[0] == moves[1] and moves[0] != 0:
+		return "bull" if moves[0] > 0 else "bear"
+	return "neutral"
 
 
 ## Choose a liquid holding from the reader's fallback purchases. Its quoted

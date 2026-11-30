@@ -25,6 +25,7 @@ func _ready() -> void:
 	_check_activity_source()
 	_check_unlocks()
 	await _check_full_run_session()
+	await _check_visible_cycle_orders()
 	await _check_reader_funding()
 	await _check_legacy_session()
 	_check_main_game_routes()
@@ -349,6 +350,44 @@ func _check_full_run_session() -> void:
 	_expect(not board.visible and _closed == 1, "Escape does not close the board once")
 	board.queue_free()
 	inv.queue_free()
+	await get_tree().process_frame
+
+
+func _check_visible_cycle_orders() -> void:
+	var pair := _fresh(true)
+	var board: Control = pair[1]
+	var driver := preload("res://tools/FullStoryPolicyRun.gd").new()
+	driver.set("_profile", {"trading_strategy": "cycle"})
+	GameState.money = 10_000_000.0
+	GameState.mental = 80
+	GameState.flags["arc_invest_first_loss_seen"] = true
+	board.open()
+	await get_tree().process_frame
+	for id in ["kospi_etf", "sp500"]:
+		GameState.price_history[id] = [100, 101, 110]
+	GameState.market_context["cycle"] = "bear"
+	_expect(driver.call("_trading_plan", board) == [["buy", "nasdaq", 0.5]],
+			"rising visible benchmarks must win over a hidden bear label")
+	board.call("_select", "nasdaq")
+	board.call("_do_buy", 5_000_000)
+	GameState.price_history["sp500"] = [110, 105, 100]
+	_expect(driver.call("_trading_plan", board) == [["buy", "sp500", 0.25]],
+			"mixed benchmarks must give the neutral index order")
+	GameState.price_history["kospi_etf"] = [110, 105, 100]
+	GameState.market_context["cycle"] = "bull"
+	_expect(driver.call("_trading_plan", board) == [["sell", "nasdaq", 1.0]],
+			"falling visible benchmarks must win over a hidden bull label")
+	board.call("_do_sell", 1.0)
+	var summary: Dictionary = board.call("get_session_summary")
+	_expect(summary["rounds"] == 2 and GameState.money < 10_000_000.0
+			and not GameState.portfolio.has("nasdaq"), "cycle round trip must fill and pay fees")
+	GameState.price_history.clear()
+	_expect(driver.call("_trading_plan", board) == [["buy", "sp500", 0.25]],
+			"an empty chart was treated as a trend")
+	board.call("_on_close")
+	driver.free()
+	board.queue_free()
+	pair[0].queue_free()
 	await get_tree().process_frame
 
 

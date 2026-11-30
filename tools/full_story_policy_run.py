@@ -109,7 +109,7 @@ POLICIES: dict[str, dict] = {
 }
 
 # ORDER-839 T4: trading-board strategies on the investment policy's choices.
-# The driver uses actual unlocked assets, available cash and internal market signals.
+# The index and cycle profiles trade on the same starting seeds.
 TRADING_STRATEGIES = {
     "trade_index": ("매매: 지수 적립", "index"),
     "trade_cycle": ("매매: 국면을 읽는 운용", "cycle"),
@@ -170,12 +170,13 @@ POLICIES.update(ROMANCE_POLICIES)
 def build_profiles(seeds: int, explore: float) -> dict:
     rows = []
     for name, spec in POLICIES.items():
+        seed_group = "trade_index" if name == "trade_cycle" else name
         for i in range(seeds):
             actions = spec["actions"]
             rows.append({
                 "id": f"{name}_s{i + 1:02d}",
                 "description": spec["description"],
-                "seed": BASE_SEED + 1000 * list(POLICIES).index(name) + i,
+                "seed": BASE_SEED + 1000 * list(POLICIES).index(seed_group) + i,
                 "locale": "ko",
                 "input_mode": "keyboard",
                 "default_choice": {"index": 0, "selection_mode": "policy"},
