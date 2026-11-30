@@ -3702,6 +3702,23 @@
       ]
     },
     {
+      "tool": "tools/run_story_nameplate_check.py --single-choice",
+      "godot": true,
+      "why": "단일 선택의 확인 입력·구 저장 복원·효과와 후속 사건 전수 대조",
+      "paths": [
+        "scenes/StoryMode.gd",
+        "autoloads/GameState.gd",
+        "autoloads/ControllerHints.gd",
+        "content/events/**",
+        "tools/SingleChoiceContinuationCheck.*",
+        "tools/StoryPlaybackCheck.gd",
+        "tools/Chapter5CausalRouteCheck.gd",
+        "tools/Chapter5FinaleRouteCheck.gd",
+        "tools/StoryNameplateBootstrap.gd",
+        "tools/run_story_nameplate_check.py"
+      ]
+    },
+    {
       "tool": "tools/run_story_nameplate_check.py",
       "godot": true,
       "why": "혼합 대화 이름표·숨김 계약·결혼 체인·비교본 보관·언어 및 선택 경계",

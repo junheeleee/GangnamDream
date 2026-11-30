@@ -210,12 +210,13 @@ def failure_reason(
     combined_output: str,
     marker_output: str,
     expected_path: Path,
+    success: re.Pattern[str] = SUCCESS,
 ) -> str | None:
     if status != 0:
         return f"engine exit {status}"
     if FATAL.search(combined_output):
         return "engine/test error in output"
-    if not SUCCESS.search(combined_output):
+    if not success.search(combined_output):
         return "missing success marker"
     _qa_path, validation_error = validated_qa_storage(marker_output, expected_path)
     return validation_error
@@ -256,7 +257,11 @@ def ignore_termination_handlers(previous: dict[int, object]) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--godot", default=os.environ.get("GODOT"))
+    parser.add_argument("--single-choice", action="store_true",
+                        help="Run the single-choice continuation matrix in the same isolated bootstrap")
     args = parser.parse_args()
+    scene = "SingleChoiceContinuationCheck" if args.single_choice else "StoryNameplateCheck"
+    success = re.compile(r"(?m)^SINGLE_CHOICE_CONTINUATION_OK(?:\s|$)") if args.single_choice else SUCCESS
     godot = args.godot or shutil.which("godot") or shutil.which("godot4")
     if not godot:
         parser.error("Godot is required; set GODOT or --godot")
@@ -276,7 +281,7 @@ def main() -> int:
         "--resolution", "1280x800", "--quit-after", "3600",
         "--log-file", str(engine_log),
         "--script", "res://tools/StoryNameplateBootstrap.gd",
-        "--scene", "res://tools/StoryNameplateCheck.tscn",
+        "--scene", f"res://tools/{scene}.tscn",
     ]
     print(f"STORY_NAMEPLATE_EVIDENCE={evidence}", flush=True)
     result: dict[str, object] = {
@@ -411,7 +416,7 @@ def main() -> int:
         return 1
     combined = stdout + "\n" + stderr + "\n" + engine_log.read_text(
         encoding="utf-8", errors="replace")
-    reason = failure_reason(proc.returncode, combined, stdout, expected_path)
+    reason = failure_reason(proc.returncode, combined, stdout, expected_path, success)
     if reason:
         result.update(status="test_error", reason=reason,
                       storage_cleanup="retained_after_test_error")

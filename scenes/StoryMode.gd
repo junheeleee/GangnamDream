@@ -4287,9 +4287,9 @@ func _refresh_story_speaker_language() -> void:
 func _refresh_continue_hint_text() -> void:
 	if not is_instance_valid(_continue_hint):
 		return
-	var direct_action := _direct_continue_action_text()
+	var has_more_prose := _para_index >= 0 and _para_index < _paragraphs.size() - 1
+	var direct_action := "" if has_more_prose else _direct_continue_action_text()
 	if ControllerHints.is_pad_active():
-		var has_more_prose := _para_index >= 0 and _para_index < _paragraphs.size() - 1
 		if has_more_prose:
 			_continue_hint.text = _tr("[%s] 진행 · 길게 읽기", "[%s] Advance · Hold to read") \
 					% ControllerHints.south()
@@ -4304,7 +4304,7 @@ func _refresh_continue_hint_text() -> void:
 		_continue_hint.text = _tr("▼  Enter 또는 클릭", "▼  Enter or click")
 
 func _direct_continue_choice_index() -> int:
-	if _pending_after_result or _showing_choices or _is_chapter_card \
+	if _pending_after_result or _is_chapter_card \
 			or bool(_current.get("timed", false)):
 		return -1
 	var choices: Array = _current.get("choices", [])
@@ -9478,10 +9478,9 @@ func _show_choices():
 	_reset_advance_hold()
 	_stop_story_choice_countdown()
 	_clear_result_record_card()
-	if (_w188_direct_choice_is_valid() and _visible_choice_indices(_current) == [2]) \
-			or _missed_contact_has_direct_surface(_current):
-		# A legacy save can stop at the old two-button rail. Restore a hint,
-		# not a second decision or an automatically committed continuation.
+	if _direct_continue_choice_index() >= 0:
+		# Old saves can resume on the former choice rail. Wait for the same
+		# confirmation a fresh play would receive on its final page.
 		if _showing_choices:
 			_set_choice_dock_active(false)
 		_showing_choices = false

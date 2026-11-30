@@ -53,11 +53,11 @@ TARGET_LANGUAGES = ("ja", "zh-CN", "zh-TW")
 PROTECTED_REUSE_EVENT_ID = "arc_jaehyuk_01_reunion"
 
 # This public M01-M06 source also appears in the M07-M60 static closure.
-# Pin all eight current source leaves after the ORDER-829 reunion repair so
+# Pin all eight current source leaves after the ORDER-842 reunion edit so
 # later batches cannot silently pair changed Korean prose with old targets.
 # The original public package keeps its separate historical identity.
 PROTECTED_REUSE_SOURCE_LEAVES_SHA256 = (
-    "16842368dcd008a397d4f79aaddcf53462a9aefc0ecbb384606a7100b737f462"
+    "9bdde4b9d2ba2950e27e58cb03a5b09b5ed09dbfeccb055d9ff7600a7d087a48"
 )
 
 # The public demo keeps its fourteen roots and one hundred translated leaves;
@@ -78,9 +78,9 @@ PROTECTED_REUSE_LEAF_COUNT = 8
 # not a recreation of a closed full-body inventory's old 100/108-leaf text.
 # This eight-leaf reuse still has its own genuine semantic seal.
 PROTECTED_REUSE_TARGET_LEAVES_SHA256 = {
-    "ja": "92ee870fcc46132fdc9a978f50186df233d269812a945d66286fcca7453dbda9",
-    "zh-CN": "dc908694722152c0747f94627adf9196fbc17d0c7842ab39ae8e0d9840503657",
-    "zh-TW": "df6e029ef75097b70eeec9a894226da270ec60af184c61fe3a9c7c870c65e38a",
+    "ja": "3c0502f2c9637a0952db5df264672f88fbab37a811a704223697911b2a55cf61",
+    "zh-CN": "9ad2711fd53adbe573eeda4c9862814c8a18127a915ace4e173a078f681e5fe4",
+    "zh-TW": "3441bd84c438fe26f803aceca6db9b3a09765080fd23fca91b15e0906d954429",
 }
 ACCEPTANCE_LEDGER_PATH = Path("content/meta/full_game_localization.json")
 

@@ -801,6 +801,7 @@ CURRENT_CONTRACT_TEXT_PINS = (
     (41603, "55c4c06837c492bee6c900989895d777cf724cd1a2bdd82ebd7ccb75d357cc4f"),
     (39207, "c6049cf60ecf983e504ce66457982c0b7015098cd49b6e38316de7f41b607281"),
     (39204, "ecf855f3cb75f6bd854391fcd94aa46c1c7cb50936bc4828f05f294b47a1b446"),
+    (38640, 'a13adfff6371f6505a27b7b3e1143da8af7339b4e13ce60be8eba9c8bf2554d4'),
 )
 CURRENT_CONTRACT_EVENT_SEMANTICS_SHA256 = "4fc2e77e2bcf93327d9848dd37dfaafd676ac213530518edd40a6cee80105c0c"
 # Keep the pre-829 presentation transitions explicit instead of blessing an
@@ -818,6 +819,7 @@ CURRENT_CONTRACT_EVENT_SEMANTICS_PINS = (
     ("ORDER-830 Jiyeon presentation", "58599da0dd097a7d38c289910779876d241d74801157565c2549152b7ac87f8f"),
     ("ORDER-829 opening direction", "cc5e4a6d92735ff55f422a554a89345f28e3aeea8f48d2976a30448de76489d0"),
     ("ORDER-829 clock notation", "903cea82f5b46b57fb6363bc660c70e8ad1a669e621710225ff654f7af0a727c"),
+    ('ORDER-842 demo manuscript', '933a02125d2ac06c855b59546955ff1cdb33099cd74ce5f525592d4e1bbd299c'),
 )
 CURRENT_CONTRACT_PAIR_PINS = (
     (
@@ -838,6 +840,7 @@ CURRENT_CONTRACT_PAIR_PINS = (
         "6a5260dc7bbab322f290aaee2d344f7df214696a41158da5dfcb23c4d7a187f9",
         "4e4c1d504cfae881165c1b2ea7d15a3a3648d49ac5190177b102f72321863bb6",
     ),
+    ('ORDER-842 June desk', '722087bb45dc0dfb6c7b43ef745d1744c44f9bdface4b93788cbe239f4ce4bda', '6a5260dc7bbab322f290aaee2d344f7df214696a41158da5dfcb23c4d7a187f9', '4e4c1d504cfae881165c1b2ea7d15a3a3648d49ac5190177b102f72321863bb6'),
 )
 CURRENT_CONTRACT_SOURCE_FIELDS = (
     "event_text_ko_chars",
@@ -1482,9 +1485,9 @@ def current_source_contract_self_test() -> tuple[list[str], int]:
           == set(CURRENT_CONTRACT_SOURCE_FIELDS), "only approved source expectation fields")
     check(len(compare_contract(manifest["source_contract"], observed)) == 5,
           "generic comparator stays exact")
-    check(len(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS) == 8
-          and len(CURRENT_CONTRACT_TEXT_PINS) == 6
-          and len(CURRENT_CONTRACT_PAIR_PINS) == 3,
+    check(len(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS) == 9
+          and len(CURRENT_CONTRACT_TEXT_PINS) == 7
+          and len(CURRENT_CONTRACT_PAIR_PINS) == 4,
           "reviewed pin histories stay explicit")
 
     def rejects(m=manifest, o=observed, r=runtime, p=proof):
@@ -1574,8 +1577,8 @@ def current_source_contract_self_test() -> tuple[list[str], int]:
         f"{json.dumps(previous_events[event_id], ensure_ascii=False, allow_nan=False, separators=(',', ':'))}"
         for event_id in runtime["event_ids"]
     )
-    check(previous_semantics == "65e91089263792b421682dbfcdd490b45aa381a9824bf86c7d35fa92c7959dab",
-          "undoing the reviewed Jiyeon presentation and clock notation reproduces the prior opening")
+    check(previous_semantics == "0448eeb4678e8e2f3e33a4e24f5bba00add9691dc4bd18c5963cad6644b28d40",
+          "undoing the reviewed Jiyeon presentation and clock notation preserves the independently verified pre-presentation layout with the D3 manuscript")
 
     for label, event_id, change in (
         ("crash background", crash_id, lambda row: row.update(background="street_rainy")),

@@ -1510,7 +1510,7 @@ def validate_sangchul_first_meeting_contract(events: dict[str, dict[str, Any]]) 
             "give_items": ["artifact_sangchul_card"],
         },
         {
-            "text": '"지는 게 싫어서요. 이 도시한테." (솔직하게 꺼냈다)',
+            "text": '"지는 게 싫어서요. 이 도시한테."',
             "effects": {"mental": 7, "intelligence": 2, "tint": 3},
             "cast_effects": {
                 "sangchul": {"met": True, "affinity": 12, "stage": "interested"}

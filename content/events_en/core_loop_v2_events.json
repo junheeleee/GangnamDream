@@ -366,7 +366,7 @@
   {
     "id": "v2_dirty_trace_initial_call",
     "title": "An Initial Verification Call",
-    "description": "On Wednesday morning, June 24, an unknown number rang. {name} pushed his rice bowl aside and answered.\n\n“This is the police cybercrime unit. I'm calling about an account in your name. Do you remember when you handed it over?”\n\nIn January he'd received 2 million won. At the end of February, he'd returned 1.5 million won at the bank's request to return the victim's money. He had closed the account and blocked the recruiter's number. On the back of the closure receipt, {name} wrote down the 500,000 won he still hadn't returned.\n\nAt the rustle of paper, the voice at the other end paused. “Take your time. I'll wait.”",
+    "description": "On Wednesday morning, June 24, an unknown number rang. {name} pushed his rice bowl aside and answered.\n\n“This is the police cybercrime unit. I'm calling about an account in your name. Do you remember when you handed it over?”\n\n{name} unfolded the account closure receipt to find the date. He could feel the words he had written on the back through the paper: “Still to return: 500,000 won.”\n\nAt the rustle of paper, the voice at the other end paused. “Take your time. I'll wait.”",
     "choices": [
       {
         "text": "Give only the facts in the order you remember them",
@@ -381,7 +381,7 @@
   {
     "id": "v2_dirty_recruiter_week24",
     "title": "Another Text from the Recruiter",
-    "description": "On Wednesday morning, June 24, the phone vibrated next to {name}'s hand as he scooped up some rice. He didn't recognize the number.\n\n“Can you get three, same as last time? Answer by tonight. If I don't hear back, we can start with the money that went through your account the first time.”\n\nThree sets of account paperwork and debit cards. He'd put them in a subway locker in late February. {name} found the old text and reread the other name and account number that had reached his phone afterward.\n\nHis spoon lay on the desk. He could turn the phone over, but it wouldn't undo whose names he'd left in the locker. He tapped the reply field and the cursor began to blink.",
+    "description": "On Wednesday morning, June 24, the phone vibrated next to {name}'s hand as he scooped up some rice. He didn't recognize the number.\n\n“Can you get three, same as last time? Answer by tonight. If I don't hear back, we can start with the money that went through your account the first time.”\n\nThree sets of account paperwork and debit cards. He'd put them in a subway locker in late February. {name} found the old text and reread the other name and account number that had reached his phone afterward.\n\nThe spoon was still on the desk. He tapped the reply field. The cursor blinked.",
     "choices": [
       {
         "text": "Do not answer; block the number",
@@ -389,7 +389,7 @@
       },
       {
         "text": "Capture the screen and preserve it with the date",
-        "result_text": "{name} took a screenshot with the sender's number and the time visible. He kept the original and opened the image to make sure the last digit hadn't been cut off.\n\nHe spent all the time he'd set aside for breakfast going back and forth between the screenshot and the February texts. He reread the names and the account number. Now he had a record, but it still tied his name to theirs."
+        "result_text": "{name} took a screenshot with the sender's number and the time visible. He kept the original and opened the image to make sure the last digit hadn't been cut off.\n\nHe opened the February messages. By the time he had finished comparing the numbers with the one in the screenshot, his breakfast was cold."
       }
     ]
   },
@@ -528,11 +528,11 @@
       },
       {
         "text": "Message Jaehyuk first and ask about his week",
-        "result_text": "{name}: \"I'm done for today. How was your week?\"\n\nJaehyuk said he was still out. At first, all he sent was \"Same as always.\" When {name} went first with one thing he'd finished and one thing he'd put off, Jaehyuk wrote a long message about something he got wrong on the way home.\n\nTheir replies came in fits and starts between train transfers and dinner. {name} typed a joke, deleted it, and said what he'd put off. Neither of them brought up investments or money.\n\nAfter ten, Jaehyuk wrote again.\n\n\"Next time, let's each say one thing we did right too.\""
+        "result_text": "{name}: \"I'm done for today. How was your week?\"\n\nJaehyuk said he was still out. At first, all he sent was \"Same as always.\" When {name} went first with one thing he'd finished and one thing he'd put off, Jaehyuk wrote a long message about something he got wrong on the way home.\n\nTheir replies came in fits and starts between train transfers and dinner. {name} typed a joke, deleted it, and said what he'd put off.\n\nAfter ten, Jaehyuk wrote again.\n\n\"Next time, let's each say one thing we did right too.\""
       },
       {
         "text": "Reconcile this month's spending",
-        "result_text": "{name} took a blank sheet and listed rent, food, transit, and phone payments by date. In April, Sangchul had asked why it had to be Gangnam. To answer that, he first needed to know exactly how much he had.\n\nThe first total didn't match his card history. He added two meals paid in cash and a transit-card top-up. The figures finally matched on the third try. Every reason for the smaller balance was there in his own handwriting.\n\nAfter nine, {name} drew two lines beneath the total. On one he wrote what would come due again next month. On the other he listed the calls and deadlines he'd missed while doing the accounts."
+        "result_text": "{name} took a blank sheet and listed rent, food, transit, and phone payments by date. In April, Sangchul had asked why it had to be Gangnam. To answer that, he first needed to know exactly how much he had.\n\nThe first total didn't match his card history. He added two meals paid in cash and a transit-card top-up. The figures finally matched on the third try.\n\nAfter nine, {name} drew two lines beneath the total. On one he wrote what would come due again next month. On the other he listed the calls and deadlines he'd missed while doing the accounts."
       },
       {
         "text": "Take urgent paid work tonight",

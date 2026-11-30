@@ -45,7 +45,32 @@ EXPECTED_STORY_DEMO_EXCLUSIVE_UI_KEYS = 31
 STORY_GUIDE_UI_SHA256 = "013be1443db0a2b7d8d66d5f2692a85647e6642d369a6ff17166f740ace12696"
 CURRENT_STORY_DEMO_BASE_UI_KEYS = 23
 CURRENT_STORY_DEMO_BASE_UI_SHA256 = (
-    "be8777bd62afdf1cbdde12f14bf3de20027ab18a785a629175514c693667c8dd"
+    "20e2f1863b21ef5b64a46a6de5fe871cf196e8bffee94a39cf941296607023af"
+)
+# The three June desk strings changed in D3. Restore only their edited endings
+# when verifying the packaged predecessor. The live rows have their own fingerprint.
+D3_UI_REVISIONS = (
+    (
+        "6월 마지막 금요일 저녁. 민준은",
+        "민준은 잔액을 적고 그 밑에 오늘 할 일을 썼다. 다섯 줄. 펜 끝이 첫 줄 위에 머물렀다.",
+        "그 아래에 잔액과 오늘 할 일들을 적었다. 몸은 벌써 쉬고 싶었다. 지금 할 일 하나를 골라야 했다. 나머지는 오늘 못 한다. 오늘이 마감인 건 놓친다.",
+        "Minjun wrote down his balance and, underneath it, five things he could do tonight. His pen hung over the first line.",
+        "Underneath, he listed his balance and what he could do tonight. He was already tired. He had to pick one thing to do now. The rest would have to wait. Anything due tonight would be lost.",
+    ),
+    (
+        "{name}은 곧바로 방을 나섰다",
+        "",
+        "\n\n이름을 묻지 않았던 지난번처럼, 오늘도 둘은 이름을 부르지 않았다. 하지만 이번에는 {name}이 먼저 돌아왔다.",
+        "",
+        "\n\nLike last time, when he did not ask her name, neither of them used a name that night. But this time, {name} came back first.",
+    ),
+    (
+        "동그라미 친 일을 마친 뒤였다.\n",
+        "",
+        "\n\n민준은 한 일과 놓친 일을 같은 페이지에서 확인했다.",
+        "",
+        "\n\nMinjun read the finished entry, then the ones he'd left open.",
+    ),
 )
 # Packaged demo 2026.11.30.1 (a707e10), after ORDER-829 and ORDER-831.
 PREVIOUS_STORY_DEMO_BASE_UI_SHA256 = (
@@ -10530,6 +10555,19 @@ def _story_demo_exclusive_ui_contract_errors(exclusive: dict[str, Any]) -> list[
         )
     # Restore the predecessor from its 22 surviving pairs and 15 retired pairs.
     previous = dict(rows)
+    for prefix, ko_after, ko_before, en_after, en_before in D3_UI_REVISIONS:
+        matching = [key for key in previous if key.startswith(prefix)]
+        if len(matching) != 1:
+            errors.append("June manuscript lookup site missing or ambiguous")
+            continue
+        key = matching[0]
+        _, english, is_template = previous.pop(key).split("\0")
+        if not key.endswith(ko_after) or not english.endswith(en_after):
+            errors.append("June manuscript suffix changed")
+            continue
+        old_key = key.removesuffix(ko_after) + ko_before
+        old_english = english.removesuffix(en_after) + en_before
+        previous[old_key] = f"{old_key}\0{old_english}\0{is_template}"
     if previous.pop("30억 원까지 %s", None) is None:
         errors.append("current story-demo target gap template missing")
     if previous.keys() & RETIRED_STORY_DEMO_BASE_ROWS.keys() or not (

@@ -87,7 +87,7 @@
         "result_text": "The clerk looked up. “Someone's waiting.” A hand holding the next ticket reached past him to the counter."
       },
       {
-        "text": "Smile, as if to say: just wait.",
+        "text": "Meet the teller’s eyes and smile",
         "result_text": "“I'll tell him.” The clerk had turned to the next customer. In the glass {name} watched his smile drop."
       }
     ]
@@ -106,11 +106,11 @@
   {
     "id": "story_prologue_dad",
     "title": "A Call",
-    "description": "“Son. Where are you?” “Bus stop.” A television was playing at the other end. His father turned it down.\n\n“Have you eaten?”",
+    "description": "“Son. Where are you?”\n“Bus stop.” A television was playing at the other end. His father turned it down.\n\n“Have you eaten?”",
     "choices": [
       {
         "text": "\"Yeah, I ate. Don't skip meals, Dad.\"",
-        "result_text": "“I ate. Don't skip dinner, Dad.” “All right. …I'm sorry, son.” A bus pulled up in a spray of water. {name} switched ears. “Dad, it's okay.”"
+        "result_text": "“I ate. Don't skip dinner, Dad.”\n“All right. …I'm sorry, son.” A bus pulled up in a spray of water. {name} switched ears.\n“Dad, it's okay.”"
       },
       {
         "text": "\"I'm busy. I'll call you back.\" Click.",
@@ -158,7 +158,7 @@
     "description": "His pocket buzzed. A wedding invitation in the old school group chat. {name} typed “Congratulations” and closed it. The jobs app was right beside it.",
     "choices": [
       {
-        "text": "Open a job app. Survival comes first.",
+        "text": "Open the jobs app",
         "result_text": "His thumb came to rest on Apply on the first listing."
       }
     ]

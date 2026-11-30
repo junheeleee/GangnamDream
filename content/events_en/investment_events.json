@@ -903,11 +903,11 @@
   {
     "id": "habit_portfolio_check",
     "title": "Opening the Account",
-    "description": "On Sunday night he opened the brokerage app. The numbers beside his watchlist flickered between red and blue.\n\nAt the bottom of the balance screen sat 'Available to order.' The money in his bank account had moved there unchanged.\n\nHis finger rested on the buy button for a moment.",
+    "description": "On Sunday night he opened the brokerage app.\n\nHe rested his thumb on a name in his watchlist. It covered the last digit of the price.\n\nHe moved his thumb a little to the side.",
     "choices": [
       {
         "text": "Open the order screen",
-        "result_text": "The chart settled into place, one candle at a time. He told himself three orders this month, no more."
+        "result_text": "The order screen opened. When he lifted his hand, he could see a small fingerprint on the glass."
       },
       {
         "text": "Close the app and leave it",

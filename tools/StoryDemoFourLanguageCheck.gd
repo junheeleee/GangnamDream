@@ -361,6 +361,7 @@ func _run_locale(
 		"%s has an invalid QA route: %s" % [language, route])
 	_expect(bool(controller.call("qa_set_language", language)),
 		"%s could not be selected" % language)
+	_check_june_phone_facts(language)
 	controller.call("_show_home")
 	_check_visible_surface(controller, language, "home")
 	await _check_story_surface(controller, language)
@@ -1207,6 +1208,30 @@ func _check_sangchul_direct_dialogue(language: String) -> void:
 	GameState.story_return_scene = return_before
 	GameState.story_replay_mode = replay_before
 	GameState.returning_from_story = returning_before
+
+
+# These two June calls read different February outcomes. The receipt is a
+# handwritten outstanding repayment, and a screenshot retains evidence of the
+# sender and time. Check these facts on the localized runtime events.
+func _check_june_phone_facts(language: String) -> void:
+	var anchors: Dictionary = {
+		"ko": [["접수증", "돌려줄", "50만원"], ["캡처", "번호", "시간", "원본"]],
+		"en": [["receipt", "to return", "500,000 won"], ["screenshot", "number", "time", "original"]],
+		"ja": [["解約の控え", "返す", "50万ウォン"], ["スクリーンショット", "番号", "時刻", "元の"]],
+		"zh-CN": [["回执", "还要退", "50万韩元"], ["截", "号码", "时间", "原短信"]],
+		"zh-TW": [["收據", "還要退", "50萬韓元"], ["截", "號碼", "時間", "原始簡訊"]],
+	}
+	var receipt: Dictionary = DataRegistry.find_event(M6_RESTITUTION_EVENT_ID)
+	var recruiter: Dictionary = DataRegistry.find_event(M6_ESCALATION_EVENT_ID)
+	var choices: Array = recruiter.get("choices", [])
+	_expect(choices.size() == 2, "%s lost the recruiter reply split" % language)
+	if choices.size() != 2 or not anchors.has(language):
+		return
+	var copies := [str(receipt.get("description", "")).to_lower(),
+		str(choices[1].get("result_text", "")).to_lower()]
+	for i in range(copies.size()):
+		for fact in anchors[language][i]:
+			_expect(copies[i].contains(fact), "%s June call %s lost %s" % [language, i, fact])
 
 
 func _check_story_language_contract() -> void:

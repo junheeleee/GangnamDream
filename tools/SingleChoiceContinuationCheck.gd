@@ -1,0 +1,162 @@
+extends "res://tools/StoryPlaybackCheck.gd"
+
+const CausalFixture := preload("res://tools/Chapter5CausalRouteCheck.gd")
+const FinaleFixture := preload("res://tools/Chapter5FinaleRouteCheck.gd")
+
+# Exercise the same index through the original button callback and through the
+# last page's advance action, including a save stranded on the old choice rail.
+func _ready() -> void:
+	var qa_namespace := OS.get_environment("STORY_NAMEPLATE_QA_NAMESPACE")
+	var pattern := RegEx.new()
+	pattern.compile("^GangnamDream_StoryNameplateQA_[0-9a-f]{32}$")
+	if pattern.search(qa_namespace) == null or OS.get_user_data_dir().get_file() != qa_namespace:
+		_fail("Single-choice comparison requires an isolated CI user directory")
+		return
+	print("STORY_NAMEPLATE_QA_USER_DIR=", OS.get_user_data_dir())
+	await get_tree().process_frame
+	AudioManager.sfx_enabled = false
+	LocaleManager.set_language("ko")
+	GameState.start_new_game()
+	var initial: Dictionary = GameState.serialize().duplicate(true)
+	var event_ids := PackedStringArray()
+	for event in DataRegistry.get_all_events():
+		if event.get("choices", []).size() == 1:
+			event_ids.append(str(event.id))
+	event_ids.sort()
+	var applied := 0
+	var chapter_cards := 0
+	for id in event_ids:
+		var observations: Array[Dictionary] = []
+		GameState.call("_restore_serialized_snapshot_exact", initial, false)
+		var start := _prepare_choice_state(id)
+		for mode in ["button", "advance", "saved"]:
+			GameState.call("_restore_serialized_snapshot_exact", start, false)
+			seed(842)
+			if not await _spawn_story_fixture(id if id.begins_with("chapter_card_") else "story_pressure"):
+				return
+			var event: Dictionary = DataRegistry.find_event(id)
+			if not id.begins_with("chapter_card_"):
+				_story.set("_current", event)
+				_story.set("_direction", event.get("direction", {}))
+				_story.call("_render_current")
+			if bool(_story.get("_is_chapter_card")):
+				# Chapter cards have always committed with a single confirm.
+				# Their own handler applies the same authored choice then exits.
+				_story.set("_queue", ["story_pressure"])
+				if mode == "button":
+					_story.call("_chapter_card_advance")
+				else:
+					_story.call("_on_advance")
+				observations.append({"state": GameState.serialize().duplicate(true)})
+			else:
+				var pages: Array = _story.get("_paragraphs")
+				_story.set("_para_index", pages.size() - 1)
+				_story.set("_typing", false)
+				_story.set("_direction_hold_active", false)
+				_story.set("_direction_beat_waiting", false)
+				if int(_story.call("_direct_continue_choice_index")) != 0:
+					_fail("No direct authored choice for " + id)
+					return
+				if mode == "saved":
+					# Save the shape actually written by the old button rail.
+					_story.set("_showing_choices", true)
+					var context: Dictionary = _story.call("build_save_resume_context")
+					if context.get("phase") != "choices" or context.get("event_id") != id:
+						_fail("Could not save the legacy choice context for " + id)
+						return
+					_story.set("_showing_choices", false)
+					_story.call("_apply_story_resume_context", context)
+					if bool(_story.get("_showing_choices")) or not (_story.get("_continue_hint") as Label).visible:
+						_fail("Legacy single-choice save reopened the rail for " + id)
+						return
+					if start.get("events_seen") != GameState.events_seen:
+						_fail("Restore committed an unread choice for " + id)
+						return
+				if mode == "button":
+					_story.call("_on_choice", 0)
+				else:
+					_story.call("_on_advance")
+				observations.append({
+					"state": GameState.serialize().duplicate(true),
+					"choice": _story.get("_pending_result_choice_index"),
+					"follow_up": _story.get("_pending_follow_up"),
+					"result": _story.get("_pending_after_result"),
+					"pages": (_story.get("_paragraphs") as Array).duplicate(),
+					"queue": (_story.get("_queue") as Array).duplicate(),
+				})
+			await _free_story_fixture()
+		if observations[0] != observations[1] or observations[0] != observations[2]:
+			_fail("Button, direct or saved choice differs for " + id)
+			return
+		if id.begins_with("chapter_card_"):
+			chapter_cards += 1
+		elif observations[0].result:
+			applied += 1
+		else:
+			_fail("Choice did not commit its authored result for " + id)
+			return
+	if event_ids.size() < 141:
+		_fail("Lost single-choice cases: %d" % event_ids.size())
+		return
+	if not await _check_hint_and_timer():
+		return
+	await AudioManager.drain_pending_timers_for_exit()
+	await _stop_test_audio()
+	# The audio thread retires streamed Ogg playback on its own mix clock.
+	await get_tree().create_timer(0.3).timeout
+	print("SINGLE_CHOICE_CONTINUATION_OK cases=%d applied=%d chapter_cards=%d legacy_save=1 hints=ko_en_keyboard_pad timer=1" % [event_ids.size(), applied, chapter_cards])
+	get_tree().quit()
+
+func _check_hint_and_timer() -> bool:
+	for language in ["ko", "en"]:
+		LocaleManager.set_language(language)
+		if not await _spawn_story_fixture("story_arrival"):
+			return false
+		var hint := _story.get("_continue_hint") as Label
+		for pad in [false, true]:
+			if pad:
+				ControllerHints.force_brand_for_qa(ControllerHints.Brand.XBOX)
+			else:
+				ControllerHints.clear_qa_override()
+				ControllerHints.call("_set_input_mode", ControllerHints.InputMode.KEYBOARD_MOUSE)
+			_story.set("_paragraphs", ["first", "last"])
+			_story.set("_para_index", 0)
+			_story.call("_refresh_continue_hint_text")
+			var middle := hint.text
+			var action := str(_story.call("_direct_continue_action_text"))
+			_story.set("_para_index", 1)
+			_story.call("_refresh_continue_hint_text")
+			if action.is_empty() or middle.contains(action) or not hint.text.contains(action):
+				_fail("Premature or missing last-page action for %s/pad=%s" % [language, pad])
+				return false
+		await _free_story_fixture()
+	ControllerHints.clear_qa_override()
+	if not await _spawn_story_fixture("arc_temptation_01"):
+		return false
+	_story.call("_show_choices")
+	if not bool(_story.get("_showing_choices")) or int(_story.get("_choice_countdown_deadline_msec")) <= 0:
+		_fail("Timed decision must still open choices with its countdown")
+		return false
+	await _free_story_fixture()
+	return true
+
+func _prepare_choice_state(id: String) -> Dictionary:
+	var causal_index := CausalFixture.ROOT_IDS.find(id)
+	if causal_index >= 0:
+		var fixture := CausalFixture.new()
+		fixture._prepare_chapter5_product_path()
+		var decisions := {}
+		for i in range(CausalFixture.ROOT_IDS.size()):
+			decisions[CausalFixture.ROOT_IDS[i]] = CausalFixture.HAPPY_CHOICES[i]
+		GameState.chapter5_causal_state = fixture._state_before_target(causal_index, decisions)
+		GameState.turn = CausalFixture.ROOT_TURNS[causal_index]
+		fixture.free()
+	elif id == FinaleFixture.W235_NOTICE:
+		var fixture := FinaleFixture.new()
+		fixture._seed_father_trace_entry(fixture._father_trace_source_state(1), "alive", "called")
+		for i in range(4):
+			GameState.turn = [221, 224, 227, 230][i]
+			GameState.record_chapter5_finale_choice(FinaleFixture.ALIVE_EVENTS[i], FinaleFixture.PATH_CHOICES[i])
+		GameState.turn = 235
+		fixture.free()
+	return GameState.serialize().duplicate(true)

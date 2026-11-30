@@ -199,7 +199,7 @@
         "result_text": "직원이 고개를 들었다. “다음 분 기다립니다.” 뒤에서 번호표를 쥔 손이 창구 턱에 올라왔다."
       },
       {
-        "text": "웃어 보인다. 두고 보자는 듯이",
+        "text": "창구 직원과 눈을 맞추고 웃는다",
         "effects": {"mental": 1, "tint": -2, "route_unorthodox": 1},
         "flags": ["last_payment_smiled"],
         "follow_up_event": "story_last_payment_exit",
@@ -235,7 +235,7 @@
     "title": "전화",
     "background": "street_rainy_bus_stop_wallet",
     "portrait": "father_home",
-    "description": "“어, 아들. 어디냐.” “정류장이요.” 수화기 너머로 텔레비전 소리가 났다. 아버지가 볼륨을 줄였다.\n\n“…밥은 먹었고?”",
+    "description": "“어, 아들. 어디냐.”\n“정류장이요.” 수화기 너머로 텔레비전 소리가 났다. 아버지가 볼륨을 줄였다.\n\n“…밥은 먹었고?”",
     "category": "story",
     "rarity": "story",
     "weight": 0,
@@ -263,7 +263,7 @@
           }
         },
         "follow_up_event": "story_prologue_goal",
-      "result_text": "“먹었어요. 아버지도 끼니 거르지 마세요.” “그래. …아빠가 미안하다.” 버스가 물을 튀기며 멈췄다. {name}은 전화기를 반대쪽 귀에 댔다. “미안하긴요.”"
+      "result_text": "“먹었어요. 아버지도 끼니 거르지 마세요.”\n“그래. …아빠가 미안하다.” 버스가 물을 튀기며 멈췄다. {name}은 전화기를 반대쪽 귀에 댔다.\n“미안하긴요.”"
       },
       {
         "text": "\"바빠요. 나중에 통화해요.\" 짧게 끊는다",
@@ -386,7 +386,7 @@
     "cooldown": 9999,
     "choices": [
       {
-        "text": "구인 앱을 켠다. 살아남는 게 먼저다",
+        "text": "구인 앱을 켠다",
         "effects": {
           "intelligence": 2
         },

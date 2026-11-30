@@ -123,7 +123,7 @@
     "choices": [
       {
         "text": "\"Then how far do you think I can go?\"",
-        "result_text": "\"Then how far do you think I can go?\" {name} asked.\nSangchul's faint smile vanished.\n\n\"That isn't mine to decide.\"\n\nHe turned the memo sheet blank side up. This time he wasn't sizing {name} up. He was waiting for an answer. {name} did the math in his head: 10 million won for the deposit, 700,000 for rent. Just the first month would take 10.7 million won, before maintenance fees. He needed to see what he could save this month before picking a move-in date."
+        "result_text": "\"Then how far do you think I can go?\" {name} asked.\nSangchul's faint smile vanished.\n\n\"That isn't mine to decide.\"\n\nSangchul turned the slip over, uncovering the calculator. 10.7 million won for the first month, before maintenance fees. On the last day of the month in his phone calendar, {name} wrote “Check what’s left.” He left the move undated."
       }
     ]
   },
@@ -134,7 +134,7 @@
     "choices": [
       {
         "text": "\"That one I can answer.\"",
-        "result_text": "\"That one I can answer.\" {name} broke the silence.\nSangchul lined up a blank memo sheet with the edge of the stack of contracts. No price. No address.\n\n\"Good. Then we can talk about rooms afterward.\"\n\nFor the first time, his voice lost its practiced sales tone. {name} ran the numbers again: 10 million won for the deposit, 700,000 for rent. Just the first month would take 10.7 million won, before maintenance fees. He needed to see what he could save this month before picking a move-in date."
+        "result_text": "\"That one I can answer.\" {name} broke the silence.\nSangchul lined up a blank memo sheet with the edge of the stack of contracts. No price. No address.\n\n\"Good. Then we can talk about rooms afterward.\"\n\n{name} lifted his cup and looked at the listing on the glass door again. “First month from 10.7 million won. Maintenance extra.” His finger hovered over a moving date in his phone calendar, then slid to the last day of the month. He’d check his balance first."
       }
     ]
   },
@@ -153,7 +153,7 @@
       },
       {
         "text": "\"Because I refuse to lose. To this city.\"",
-        "result_text": "Im Sangchul set down his paper cup.\n\"...I said the same thing thirty years ago, when I came up from Chungcheong.\"\n\"That stubbornness got me this far. Two buildings. But I also lost a lot.\"\nHe looked up from the desk at {name}. His voice dropped, as if he were talking to his younger self.\n\"Don't lose what matters on the way. If you're going, get there whole.\""
+        "result_text": "Im Sangchul set down his paper cup.\n\"...I said the same thing thirty years ago, when I came up from Chungcheong.\"\n\"That stubbornness got me this far. Two buildings. But I also lost a lot.\"\nSangchul looked up. He leaned a little closer to {name} to say the last part.\n\"Don't lose what matters on the way. If you're going, get there whole.\""
       }
     ]
   },
@@ -163,7 +163,7 @@
     "description": "At dusk in spring rain, on a back road in Sinchon. {name} was riding a secondhand bicycle to save on transit fares.\n\nA black sedan swung around the corner and clipped the front wheel. {name} fell onto the rain-slick road.\n\nA woman who looked to be in her early thirties stepped out. Her long black hair and tailored suit were getting soaked.\n\n\"Oh no—are you okay? I'm so sorry. You should see a doctor—\"\n\n{name} checked the bicycle. The front wheel was bent, and his knee was bleeding a little.\nHe still had things to finish before the day was over. He couldn't spend much longer standing in the road.",
     "choices": [
       {
-        "text": "\"I'm fine.\" — Just leave.",
+        "text": "“I’m fine.” Walk the bike away.",
         "result_text": "{name} took neither compensation nor contact details. He turned and pushed the bike away. On every turn, the bent front wheel brushed the brake. He listened to it all the way down the alley. “I'm not fine,” he said, too quietly for her to hear."
       },
       {
@@ -171,8 +171,8 @@
         "result_text": "She took one 50,000 won note and three 10,000 won notes from her wallet without hesitating.\n\"Is that enough? If not—\"\n\"It's fine.\"\n\n{name} folded the 80,000 won and pushed it into his pocket. The notes stuck to his wet fingers. When he let go, the wheel was still bent. His next stop would be a bike shop, not a hospital."
       },
       {
-        "text": "Confront the driver — \"You need to watch where you're driving.\"",
-        "result_text": "The words he'd been holding back came out. She lowered her head.\n\"...I'm really sorry.\"\n\nHe couldn't think of what to say next. She lifted her head but didn't go back to the car. {name} took hold of the handlebars again. Even after he left, his own voice stayed louder in his head than the rain."
+        "text": "“You need to watch where you’re driving.”",
+        "result_text": "The words he'd been holding back came out. She lowered her head.\n\"...I'm really sorry.\"\n\nShe was still standing in the rain. As {name} straightened the handlebars, the bent wheel rubbed against the fork."
       }
     ],
     "description_orthodox": "At dusk in spring rain, on a back road in Sinchon. {name} was riding a secondhand bicycle to save on transit fares.\n\nA black sedan came around the corner and clipped the front wheel. {name} fell onto the rain-slick road. His knee bled, and the front wheel was bent.\n\nThe car door opened. A visibly shaken woman in her early thirties stepped out into the rain.\n\"You should really see a doctor—\"\n\n{name} worked out the repair cost, the time a hospital visit would take, and what still had to get done that day. He couldn't afford to spend much longer in the road.",
@@ -277,12 +277,12 @@
     "description": "A message came through on KakaoTalk.\n\"Hey, {name}! It's Jaehyuk. Choi Jaehyuk from the army. Remember? I'm in Seoul. Let's meet up.\"\n\nJaehyuk stood in front of an imported luxury car in his profile picture. They'd first shared a barracks room eleven years earlier, when Minjun was twenty-two. They'd stuck together throughout their service, then gone ten years without a word after discharge.\n\nAt the pojangmacha, a tented street bar, Jaehyuk wore good clothes and an expensive watch. Even the way he spoke seemed more assured. Before he poured a drink, he slid a glass of water over to Minjun. He used to do that without a word whenever Minjun coughed in the barracks.\n\n\"You haven't changed at all! Let's have a drink.\"",
     "choices": [
       {
-        "text": "Glad to see him — an old friend after a long time.",
-        "result_text": "Old army stories stretched into the night.\nFirst time laughing out loud in a while. A welcome face in a hard stretch.\n\"Let's meet up often, {name}. I'll be in touch.\"\nJaehyuk seemed genuine. At least that night."
+        "text": "Hold out the glass and bring up their old barracks",
+        "result_text": "“Brought you water that time you had a cough, remember?” Jaehyuk pointed at the glass. Halfway through a sip, {name} started laughing.\n\n“Let’s do this again, {name}. I’ll call you.” Jaehyuk topped up the empty glass."
       },
       {
-        "text": "Glad, but keeping some distance.",
-        "result_text": "He smiled and clinked glasses. What had happened in the ten years since discharge to change the way Jaehyuk spoke?\nWhy had he looked for him now, of all times?\n{name} took a sip of water. The hand that had passed him the glass was familiar. That much he knew."
+        "text": "Give his glass a light tap",
+        "result_text": "The rims barely touched. Jaehyuk reached for the water and his cuff rode up. The bulb over their table shone on his watchband.\n\n{name} opened his mouth, then picked up his water instead. The glass was still half full."
       }
     ],
     "description_orthodox": "Choi Jaehyuk's name came up on KakaoTalk.\n\nThey'd first shared a barracks room eleven years earlier, when Minjun was twenty-two. They'd gone ten years without a word after discharge.\n\nAn imported luxury car in the profile picture. An expensive watch on Jaehyuk's wrist at the pojangmacha, a tented street bar. The way he talked had changed as much as his clothes. But before pouring a drink, he slid the water over, just as he'd done when Minjun coughed in the barracks.\n\n{name} smiled. A photo couldn't tell him how Jaehyuk had lived since discharge or why he was here now.",
@@ -562,10 +562,10 @@
     "choices": [
       {
       "text": "Check the signed-in devices and transfer limit, then take the remaining night shifts",
-        "result_text": "{name} changed his password and lowered the daily transfer limit. The device list showed only the phone in his hand, and the recruiter's number was still sitting at the bottom of the block list.\n\nWhen he called the foreman, only the Thursday and Saturday predawn slots remained that week. {name} took both. After the call, he wrote the new shift times beside the rent reminder. The two million won he had refused had become two more mornings of labor and a balance that was still short."
+        "result_text": "{name} changed his password and lowered the daily transfer limit. The device list showed only the phone in his hand, and the recruiter's number was still sitting at the bottom of the block list.\n\nWhen he called the foreman, only the Thursday and Saturday predawn slots remained that week. {name} took both. After the call, he wrote the new shift times beside the rent reminder."
       }
     ],
-  "description": "Several weeks after turning down the offer, {name} came back to his room from a loading shift that had started at 4:20 a.m. When he took off his gloves, the blister in his palm had split. His banking app showed the rent transfer due in three days and the shortfall right beneath it. He didn't dismiss the security alert below it.\n\nA news chyron reported the arrest of a mule-account recruitment ring. Keeping his account in his own hands hadn't paid the rent. The two million won had never arrived. What remained were two open night shifts that week and a transfer limit he needed to reset. Then the foreman texted: \"Another spot opened tonight.\""
+  "description": "Several weeks after turning down the offer, {name} came back to his room from a loading shift that had started at 4:20 a.m. When he took off his gloves, the blister in his palm had split. His banking app showed the rent transfer due in three days and the shortfall right beneath it. He didn't dismiss the security alert below it.\n\nA news ticker reported the arrest of someone who recruited people to lend out bank accounts. His phone lit up with a text from the foreman. “Another spot opened tonight.”"
   },
   {
     "id": "arc_temptation_fallout",

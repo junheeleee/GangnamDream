@@ -1140,8 +1140,8 @@ static func _install_story_demo_m6_event(session: Dictionary = {}) -> Dictionary
 	var history_texts := _selected_history_texts_from_session(session)
 	if history_texts.size() == 5:
 		var intro_template := LocaleManager.ui(
-			"6월 마지막 금요일 저녁. 민준은 고시원 책상 위에 지난 석 달의 선택을 먼저 펼쳤다.\n\n3월, 편의점에서 — %s\n3월, 빗길에서 — %s\n4월, 부동산에서 — %s / %s\n5월, 재혁 앞에서 — %s\n\n그 아래에 잔액과 오늘 할 일들을 적었다. 몸은 벌써 쉬고 싶었다. 지금 할 일 하나를 골라야 했다. 나머지는 오늘 못 한다. 오늘이 마감인 건 놓친다.",
-			"On the last Friday in June, Minjun spread the choices he'd made over the past three months across his goshiwon desk.\n\nMarch, at the convenience store — %s\nMarch, on the rain-soaked street — %s\nApril, at the real-estate office — %s / %s\nMay, in front of Jaehyuk — %s\n\nUnderneath, he listed his balance and what he could do tonight. He was already tired. He had to pick one thing to do now. The rest would have to wait. Anything due tonight would be lost.")
+			"6월 마지막 금요일 저녁. 민준은 고시원 책상 위에 지난 석 달의 선택을 먼저 펼쳤다.\n\n3월, 편의점에서 — %s\n3월, 빗길에서 — %s\n4월, 부동산에서 — %s / %s\n5월, 재혁 앞에서 — %s\n\n민준은 잔액을 적고 그 밑에 오늘 할 일을 썼다. 다섯 줄. 펜 끝이 첫 줄 위에 머물렀다.",
+			"On the last Friday in June, Minjun spread the choices he'd made over the past three months across his goshiwon desk.\n\nMarch, at the convenience store — %s\nMarch, on the rain-soaked street — %s\nApril, at the real-estate office — %s / %s\nMay, in front of Jaehyuk — %s\n\nMinjun wrote down his balance and, underneath it, five things he could do tonight. His pen hung over the first line.")
 		event["description"] = intro_template % history_texts
 	if has_new_context and _m6_clean_shift_completed(session):
 		var clean_note := LocaleManager.ui(
@@ -1175,8 +1175,8 @@ static func _install_story_demo_m6_event(session: Dictionary = {}) -> Dictionary
 			"전에 갔던 편의점에 가서 야간 직원에게 식사를 묻는다",
 			"Go back to the convenience store and ask the night-shift clerk whether she ate")
 		unknown_choice["result_text"] = LocaleManager.ui(
-			"{name}은 곧바로 방을 나섰다. 지하철을 갈아타고, 전에 알게 된 야간 근무 시간에 맞춰 편의점 문을 열었다.\n\n{name}: “오늘은 제가 먼저 물을게요. 저녁 먹었어요?”\n야간 직원: “교대 전에 김밥 하나 먹었어요. 그쪽은요?”\n\n{name}이 아직이라고 답하려는데 손님이 들어왔다. 계산과 택배 접수가 끝난 뒤 그 직원이 삼각김밥 진열대를 턱으로 가리켰다.\n\n야간 직원: “남 챙기러 왔으면 본인 것도 하나는 챙겨요.”\n{name}: “그럼 먹었다는 말부터 믿을게요.”\n야간 직원: “반만 믿어요. 저도 반쯤 먹었으니까.”\n\n{name}은 삼각김밥 하나를 사서 카운터가 보이는 창가에서 먹었다. 다음 손님이 올 때마다 대화는 멈췄다가 다시 이어졌다. 막차 시간표를 확인하고 일어서자 그 직원이 계산대 너머에서 손을 흔들었다.\n\n이름을 묻지 않았던 지난번처럼, 오늘도 둘은 이름을 부르지 않았다. 하지만 이번에는 {name}이 먼저 돌아왔다.",
-			"{name} left his room at once. After changing subway lines, he reached the store during the night shift he'd heard about.\n\n{name}: \"My turn to ask first. Did you eat?\"\nNight-shift clerk: \"I had a gimbap before the shift change. What about you?\"\n\nBefore {name} could say not yet, a customer walked in. Once the sale and a parcel drop-off were done, the clerk nodded toward the triangle-gimbap shelf.\n\nNight-shift clerk: \"If you came to make sure someone else ate, get something for yourself too.\"\n{name}: \"Then I'll believe you ate.\"\nNight-shift clerk: \"Only halfway. I only ate half.\"\n\n{name} bought one and ate by the window, where he could still see the counter. Their conversation stopped whenever another customer came in, then picked up again. He checked the last train and stood to leave. The clerk waved from behind the register.\n\nLike last time, when he did not ask her name, neither of them used a name that night. But this time, {name} came back first.")
+			"{name}은 곧바로 방을 나섰다. 지하철을 갈아타고, 전에 알게 된 야간 근무 시간에 맞춰 편의점 문을 열었다.\n\n{name}: “오늘은 제가 먼저 물을게요. 저녁 먹었어요?”\n야간 직원: “교대 전에 김밥 하나 먹었어요. 그쪽은요?”\n\n{name}이 아직이라고 답하려는데 손님이 들어왔다. 계산과 택배 접수가 끝난 뒤 그 직원이 삼각김밥 진열대를 턱으로 가리켰다.\n\n야간 직원: “남 챙기러 왔으면 본인 것도 하나는 챙겨요.”\n{name}: “그럼 먹었다는 말부터 믿을게요.”\n야간 직원: “반만 믿어요. 저도 반쯤 먹었으니까.”\n\n{name}은 삼각김밥 하나를 사서 카운터가 보이는 창가에서 먹었다. 다음 손님이 올 때마다 대화는 멈췄다가 다시 이어졌다. 막차 시간표를 확인하고 일어서자 그 직원이 계산대 너머에서 손을 흔들었다.",
+			"{name} left his room at once. After changing subway lines, he reached the store during the night shift he'd heard about.\n\n{name}: \"My turn to ask first. Did you eat?\"\nNight-shift clerk: \"I had a gimbap before the shift change. What about you?\"\n\nBefore {name} could say not yet, a customer walked in. Once the sale and a parcel drop-off were done, the clerk nodded toward the triangle-gimbap shelf.\n\nNight-shift clerk: \"If you came to make sure someone else ate, get something for yourself too.\"\n{name}: \"Then I'll believe you ate.\"\nNight-shift clerk: \"Only halfway. I only ate half.\"\n\n{name} bought one and ate by the window, where he could still see the counter. Their conversation stopped whenever another customer came in, then picked up again. He checked the last train and stood to leave. The clerk waved from behind the register.")
 		choices[0] = unknown_choice
 	event["choices"] = choices
 	DataRegistry.events_by_id[M6_EVENT_ID] = event
@@ -1192,8 +1192,8 @@ static func _install_story_demo_ledger_event(m6_event: Dictionary) -> Dictionary
 	if choices is Array and (choices as Array).size() == M6_SOURCE_CHOICES.size():
 		var ledger_variants := {}
 		var template := LocaleManager.ui(
-			"동그라미 친 일을 마친 뒤였다.\n\n오늘 끝낸 한 줄\n%s\n\n오늘 끝내지 못한 네 줄\n%s\n\n민준은 한 일과 놓친 일을 같은 페이지에서 확인했다.",
-			"He had finished the one thing he'd circled.\n\nThe one line finished tonight\n%s\n\nThe four lines left unfinished tonight\n%s\n\nMinjun read the finished entry, then the ones he'd left open.")
+			"동그라미 친 일을 마친 뒤였다.\n\n오늘 끝낸 한 줄\n%s\n\n오늘 끝내지 못한 네 줄\n%s",
+			"He had finished the one thing he'd circled.\n\nThe one line finished tonight\n%s\n\nThe four lines left unfinished tonight\n%s")
 		event["description"] = template % ["—", "—"]
 		for selected_index in range((choices as Array).size()):
 			var selected_choice: Dictionary = (choices as Array)[selected_index]
