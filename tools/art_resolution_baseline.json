@@ -37,12 +37,12 @@
     "heavy": 3.0,
     "severe": null
   },
-  "inventory_count": 331,
+  "inventory_count": 332,
   "counts": {
     "1080p": {
       "CG": {
         "native": 0,
-        "light": 91,
+        "light": 92,
         "medium": 0,
         "heavy": 0,
         "severe": 0
@@ -67,7 +67,7 @@
         "native": 0,
         "light": 0,
         "medium": 0,
-        "heavy": 91,
+        "heavy": 92,
         "severe": 0
       },
       "Portrait": {
@@ -3026,6 +3026,23 @@
       "kind": "CG",
       "ids": [
         "cg_ending_mental_break"
+      ],
+      "width": 1280,
+      "height": 800,
+      "alpha": false,
+      "scale": {
+        "1080p": 1.5,
+        "4k": 3.0
+      },
+      "band": {
+        "1080p": "light",
+        "4k": "heavy"
+      }
+    },
+    "assets/cg/ending_next_hand.png": {
+      "kind": "CG",
+      "ids": [
+        "cg_ending_next_hand"
       ],
       "width": 1280,
       "height": 800,
