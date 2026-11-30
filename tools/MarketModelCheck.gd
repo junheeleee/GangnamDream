@@ -41,6 +41,8 @@ func _ready() -> void:
 	_expect(legacy == LEGACY_PIN, "demo market changed: %s" % legacy)
 	var stats := _full_run_stats()
 	var e5 := _crypto_road_stats()
+	var reading := _reading_edges()
+	print("MARKET_E5_READING chart_edge=%.2f news_edge=%.2f" % [reading["chart"], reading["news"]])
 	print("MARKET_E5_ROAD allin_30=%.3f reader_30=%.3f allin_med=%.2f reader_med=%.2f index_med=%.2f reader_5=%.2f" % [
 		e5["allin_30"], e5["reader_30"], e5["allin_med"] / 1e8, e5["reader_med"] / 1e8, e5["index_med"] / 1e8,
 		e5["reader_5"]])
@@ -208,6 +210,85 @@ func _crypto_road_stats() -> Dictionary:
 	_expect(e5["allin_med"] < e5["index_med"], "meme all-in median %.0f not below index %.0f" % [e5["allin_med"], e5["index_med"]])
 	_expect(e5["reader_med"] >= e5["index_med"], "mania reader median %.0f below index %.0f" % [e5["reader_med"], e5["index_med"]])
 	return e5
+
+
+## ORDER-835 E5 2: with the phase hidden, a saver who reads only the chart
+## (5- vs 20-month average of the US large-cap ETF: tech when the short line is
+## above, cash below) or only the headlines (next month in the sector this
+## month's headlines lean toward, by their visible tone) against a saver who
+## only buys the index. Rumours are not marked; the news reader is fooled by them.
+func _reading_edges() -> Dictionary:
+	var sector_asset := {"korean_stock": "kospi_etf", "us_stock": "nasdaq", "crypto": "bitcoin",
+		"real_estate": "reits"}
+	var chart_end: Array = []
+	var news_end: Array = []
+	var index_end: Array = []
+	for s in range(SEEDS):
+		seed(7000 + s)
+		var inv := _fresh_market(true)
+		var index_units := 0.0
+		var chart := {"cash": 0.0, "units": 0.0, "asset": ""}
+		var reader := {"cash": 0.0, "units": 0.0, "asset": ""}
+		for m in range(MONTHS):
+			var sp := float(GameState.market_prices.get("sp500", 1.0))
+			index_units += 1_000_000.0 * 0.997 / sp
+			var hist: Array = GameState.price_history.get("sp500", [])
+			var want_chart := "sp500"
+			if hist.size() >= 20:
+				want_chart = "nasdaq" if _mean_tail(hist, 5) > _mean_tail(hist, 20) else ""
+			_rebalance(chart, want_chart)
+			var lean := {}
+			for item in NewsManager.last_news:
+				var effect: Dictionary = (item as Dictionary).get("market_effect", {})
+				var category := str(effect.get("category", ""))
+				lean[category] = float(lean.get(category, 0.0)) + signf(float(effect.get("power", 0.0)))
+			var want_news := "sp500"
+			var best := 0.5
+			for category in lean:
+				if sector_asset.has(category) and float(lean[category]) > best:
+					best = float(lean[category])
+					want_news = str(sector_asset[category])
+			_rebalance(reader, want_news)
+			inv.process_month(NewsManager.generate_monthly_news())
+		index_end.append(index_units * float(GameState.market_prices.get("sp500", 0.0)))
+		chart_end.append(_holding_value(chart))
+		news_end.append(_holding_value(reader))
+		inv.queue_free()
+	GameState.flags.erase(FLOW.STATE_KEY)
+	var index_med := maxf(_median(index_end), 1.0)
+	var edges := {"chart": _median(chart_end) / index_med, "news": _median(news_end) / index_med}
+	# Headlines lead prices by a month in a full run: reading them must pay.
+	# The chart edge is recorded only (measured 1.00 on 2026-11-30).
+	_expect(edges["news"] >= 1.20, "reading the headlines beats the index by only %.2fx" % edges["news"])
+	return edges
+
+
+func _mean_tail(values: Array, count: int) -> float:
+	var total := 0.0
+	for i in range(values.size() - count, values.size()):
+		total += float(values[i])
+	return total / float(count)
+
+
+## Saves 100만 this month, then holds only `want` ("" = cash).
+func _rebalance(book: Dictionary, want: String) -> void:
+	book["cash"] = float(book["cash"]) + 1_000_000.0
+	if str(book["asset"]) != want and str(book["asset"]) != "":
+		book["cash"] = float(book["cash"]) + float(book["units"]) \
+			* float(GameState.market_prices.get(str(book["asset"]), 0.0)) * 0.995
+		book["units"] = 0.0
+	book["asset"] = want
+	if want != "":
+		book["units"] = float(book["units"]) + float(book["cash"]) * 0.997 \
+			/ float(GameState.market_prices.get(want, 1.0))
+		book["cash"] = 0.0
+
+
+func _holding_value(book: Dictionary) -> float:
+	var held := 0.0
+	if str(book["asset"]) != "":
+		held = float(book["units"]) * float(GameState.market_prices.get(str(book["asset"]), 0.0))
+	return float(book["cash"]) + held
 
 
 func _check_main_game_boom() -> void:

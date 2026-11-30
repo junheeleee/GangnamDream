@@ -93,8 +93,15 @@ func process_month(news_items):
 		_roll_cycle()
 	else:
 		GameState.market_context["cycle_timer"] = cycle_timer
+	# ORDER-835 E5: in a full run this month's headlines move next month's
+	# prices, so reading them before trading pays. A misleading item moves its
+	# sector the other way, at a third of the strength (as fear/greed does).
+	var price_news: Array = news_items
+	if FULL_STORY_FLOW.is_full_run():
+		price_news = GameState.market_context.get("news_lead", [])
+		GameState.market_context["news_lead"] = _lead_items(news_items)
 	for asset in DataRegistry.assets:
-		_update_asset(asset, news_items)
+		_update_asset(asset, price_news)
 	_record_price_history()
 	_apply_dividends()
 	_check_margin_calls()
@@ -286,6 +293,20 @@ func _news_bias_for_asset(asset, news_items):
 		bias -= float(_news_expectations()["power"].get(str(asset.get("category", "")), 0.0)) \
 			* float(news_items.size())
 	return bias
+
+
+## ORDER-835 E5: the part of this month's news that moves next month's prices.
+static func _lead_items(news_items: Array) -> Array:
+	var out: Array = []
+	for raw in news_items:
+		if not raw is Dictionary:
+			continue
+		var effect: Dictionary = (raw as Dictionary).get("market_effect", (raw as Dictionary).get("market_effects", {}))
+		var power := float(effect.get("power", 0.0))
+		if bool((raw as Dictionary).get("misleading", false)):
+			power *= -0.35
+		out.append({"market_effect": {"category": str(effect.get("category", "")), "power": power}})
+	return out
 
 
 ## ORDER-835 E5: start, feed or break this month's crypto mania. Runs after the

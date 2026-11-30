@@ -40,6 +40,7 @@ const CANDLE_GROUP := 1   # 월 가격 1개 → 캔들 1개 (기록 60개월, OR
 
 # 노드
 var _hud: RichTextLabel
+var _list_head: Label
 var _chart: Control
 var _chart_head: RichTextLabel
 var _list_box: VBoxContainer
@@ -214,7 +215,9 @@ func _build_ui() -> void:
 	_font_for(list_head)
 	list_head.add_theme_font_size_override("font_size", 12)
 	list_head.add_theme_color_override("font_color", Color("#5a6478"))
+	list_head.clip_text = true
 	add_child(list_head)
+	_list_head = list_head
 
 	var scroll := ScrollContainer.new()
 	scroll.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -409,6 +412,7 @@ func _refresh() -> void:
 		# ORDER-835 E5: the full run does not name the phase. The chart's
 		# moving averages, the headlines and people's talk are what a reader reads.
 		cyc_label = ""
+		_refresh_headlines()
 	var ap: int = _orders_left if full_run else GameState.action_points
 	var ap_col: String = "#4adfaa" if ap > 0 else "#ff6060"
 	var target_text := _tr("30억", GameState.format_money(3_000_000_000.0))
@@ -577,6 +581,49 @@ func _build_trade_controls(cash: float, qty: float, price: float, ap: int) -> vo
 		pl_lbl.add_theme_color_override("font_color", Color(pl_color))
 		_font_for(pl_lbl, true)
 		_sell_row.add_child(pl_lbl)
+
+## ORDER-835 E5: this month's headlines on the asset list header. They move
+## next month's prices; some are wrong and move them the other way. No impact
+## number or rumour tag: reading them is the skill.
+func _refresh_headlines() -> void:
+	if _list_head == null:
+		return
+	var head := _tr("──  종목  ──", "──  Assets  ──")
+	var lines: PackedStringArray = []
+	for item in latest_headlines(2):
+		lines.append(str(item))
+	if lines.is_empty():
+		_list_head.text = head + _tr("  (눌러서 선택)", "  (click to select)")
+	else:
+		_list_head.text = head + _tr("    뉴스: ", "    News: ") + "  /  ".join(lines)
+
+
+## The newest month's headlines in the news log, topic filled without RNG.
+static func latest_headlines(limit: int) -> Array:
+	var news: Array = GameState.news_log
+	if news.is_empty():
+		return []
+	var last: Variant = news[news.size() - 1]
+	if not last is Dictionary:
+		return []
+	var month_key: String = "%s-%s" % [str((last as Dictionary).get("year", "")), str((last as Dictionary).get("month", ""))]
+	var out: Array = []
+	for i in range(news.size() - 1, -1, -1):
+		var item: Variant = news[i]
+		if not item is Dictionary:
+			continue
+		var row: Dictionary = item
+		if "%s-%s" % [str(row.get("year", "")), str(row.get("month", ""))] != month_key:
+			break
+		var topics: Array = row.get("topics", [])
+		var topic := ""
+		if not topics.is_empty():
+			topic = str(topics[absi(hash(str(row.get("id", "")) + month_key)) % topics.size()])
+		out.append(str(row.get("headline", "")).format({"topic": topic}))
+		if out.size() >= limit:
+			break
+	return out
+
 
 ## Full story: ratio buttons only, spent against this session's orders.
 func _build_full_story_trade_controls(cash: float, qty: float, price: float) -> void:
