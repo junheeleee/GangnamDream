@@ -57,6 +57,10 @@
 
 경마는 열차가 다음 역에 닿을 때까지 오늘 날짜 아래 비어 있는 줄을, 호가창은 눈부셔 밝기를 내리고 작은 숫자를 읽는 손을 따라간다. 5언어 2개 도입, 기존 번역 수용 6건. 셔틀은 W79 거절→83, W135 입장→149에 같은 도입으로 돌아왔다. 두 선택 모두 차비·식비 3만원이 든다. 선택·효과와 편성은 보존했다. 영향 검사에서 본편 번역·분량·윤 사장 계단참 환경음 계약은 기준 커밋과 같은 오류를 냈다. 다음은 셔틀 재방문에서 직전 선택의 기억을 살리는 원고.
 
+### [~] 고한행 셔틀 재방문
+
+착수 — 만지는 파일: 5언어 `gambling_narrative.json` 셔틀 도입 두 갈래, `scenes/StoryMode.gd`의 선택 기록 판독, `tools/BranchHabitCheck.gd`의 회귀, 번역·내용 원장과 생성 보고서, 큐·상태·일지. 지난 탑승에서 들어간 경우와 돌아간 경우를 실제 선택 번호로 읽는다. 첫 도착과 근거가 없는 옛 저장은 기본 도입.
+
 [18판 집계 대조와 원본 범위](../queue_archive/ORDER-837-18-RUN-COMPARISON.md)
 
 > 2026-11-25 Claude 착수(사용자 지시 "스스로 할 일", Codex 부재) — **B1의 회수 원장·스케줄러만**. 834·835보다 먼저인 이유: 같은 빈 주 라우팅 자리에 836 M1(`BodyBandScenes`)을 이미 두어 소유 충돌이 가장 적다. 만지는 파일: `content/meta/rhythm_recall_ledger.json`(신규), `systems/RhythmRecall.gd`(신규), `scenes/MainGame.gd`의 빈 주 라우팅 한 곳, `tools/RhythmRecallCheck.*`(신규), `tools/audit_scope.json`, 이 사양·큐·WORK_LOG. 콜백 산문 문체 손질·월별 결정 보장(B2)은 별도.
