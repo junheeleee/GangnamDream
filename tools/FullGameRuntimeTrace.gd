@@ -1324,28 +1324,6 @@ func _state_snapshot() -> Dictionary:
 		"weekly_commitments": GameState.weekly_commitments.duplicate(true),
 		"chapter5_causal": GameState.chapter5_causal_state.duplicate(true),
 		"chapter5_finale": GameState.chapter5_finale_state.duplicate(true),
-		"market": _market_snapshot(),
-	}
-
-
-## 835 측정: 열풍·강남 상승기·대출이 실제로 있었는지 런 기록만으로 확인한다.
-func _market_snapshot() -> Dictionary:
-	var ctx: Dictionary = GameState.market_context if GameState.market_context is Dictionary else {}
-	var bubble: Variant = ctx.get("crypto_bubble", {})
-	var boom: Variant = ctx.get("gangnam_boom", {})
-	var holdings := {}
-	var portfolio: Dictionary = GameState.portfolio.duplicate(true)
-	for asset_id in portfolio:
-		var holding: Variant = portfolio[asset_id]
-		if holding is Dictionary and float((holding as Dictionary).get("quantity", 0.0)) > 0.0:
-			holdings[str(asset_id)] = float((holding as Dictionary).get("quantity", 0.0))
-	return {
-		"fear_greed": int(ctx.get("fear_greed", 0)),
-		"bubble": bool((bubble as Dictionary).get("active", false)) if bubble is Dictionary else false,
-		"boom": bool((boom as Dictionary).get("active", false)) if boom is Dictionary else false,
-		"boom_cool": int((boom as Dictionary).get("cool", 0)) if boom is Dictionary else 0,
-		"holdings": holdings,
-		"loans": GameState.loans.duplicate(true),
 	}
 
 
