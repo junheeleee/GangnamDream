@@ -25,3 +25,5 @@
 | 그림 PNG / SVG / 음원 WAV / OGG | 391 / 56 / 131 / 22 |
 
 import 설정 600개 모두 원본이 있다. 설정이 없는 PNG 8개는 `assets/store/screenshots`의 상점용 이미지였다. 두 수치는 Git이 추적하는 파일 기준이며 실제 출시 패키지 용량은 별도다. 삭제 0건. 두 새 곡을 반영한 현재 음원 목록은 [음원 출처 원장](../../assets/audio/AUDIO_SOURCE_LEDGER.md)이 소유한다.
+
+[~] 남은 자산 참조·크기 대조는 기준 커밋의 추적 원본을 대상으로 한다. 경로별 바이트·import 짝·직접 참조 원본·배포용/제작용/미확정 구분을 `docs/queue_archive/ORDER-828-ASSET-REFERENCES.tsv`에 기록한다. 정본 분류·대체 기록과 겹치는 현재 문서도 함께 확인한다.
