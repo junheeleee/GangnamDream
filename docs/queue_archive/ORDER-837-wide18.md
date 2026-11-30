@@ -1,6 +1,6 @@
 # ORDER-837 넓은 재측정 18판 보관 (2026-11-30)
 
-[활성 사양](../queue_active/ORDER-837.md)에서 크기 한도로 옮긴 원문.
+[활성 사양](../queue_archive/ORDER-837.md)에서 크기 한도로 옮긴 원문.
 
 ## 넓은 재측정 18판 — 2026-11-30 (Claude, main `46beebfd`)
 
