@@ -13,7 +13,7 @@
 | 현재 범위 | 1턴=1주, 240주·60개월(5년). 출시 데모는 M01~M06에서 끝난다. 기존 승인 `story_demo_rc` BUILD `2026.08.31.1`은 보존하고 829 수리는 별도 RC로 검증한다. 본편은 M01~M60 전체의 장면·선택·회수·정점 상승을 한 작품으로 관리한다. 저장 호환 AP 데이터·엔진 삭제 GO는 아니다. |
 | 품질 게이트 | 기존 출시 조건에 [이야기·사람/도박/투자 세 갈래](docs/DECISIONS.md#2026-11-15-정식판-세-갈래-필수--사용자-결정)와 [시스템 기준](docs/SYSTEMS_DESIGN.md) 추가. 12월 목표 철회, 새 날짜는 사용자. |
 | 최근 검증 | [연속 대표 플레이](docs/queue_active/ORDER-731.md): 31.3 slot1 W192c1 P2 정상 Load → W200 결과 보존 수리 → 31.4 같은 런 M60 엔딩 3쪽과 크레디트. 사람 플레이 승인과는 별도. |
-| 바로 다음 | [837 B2](docs/queue_active/ORDER-837.md) 고한행 재방문 수리. 다음 사북 단골의 방세. [835](docs/queue_active/ORDER-835.md) #51 병합 뒤 main 매매 화면 한영 1280×800 검수. W188·224 원문 고정, W190·830 청취, [체험판 11.30.1](docs/queue_active/ORDER-829.md) 사람 1시간 대기. |
+| 바로 다음 | [837 B2](docs/queue_active/ORDER-837.md) 사북 단골 방세 수리. 다음 홀덤 단골의 지난 패. [835](docs/queue_active/ORDER-835.md) #51 병합 뒤 main 매매 화면 한영 1280×800 검수. W188·224 원문 고정, W190·830 청취, [체험판 11.30.1](docs/queue_active/ORDER-829.md) 사람 1시간 대기. |
 | 최근 수리 | HUD·계단참 CI 4건 수리. 시작·도움말·설정 연결. 960/1280·5언어 확인. 패드 뒤로·범퍼 탭·도움말 포커스 복귀 검수. 실기 대기. |
 | 열려 있는 사람 게이트 | [`human_gates.json`](docs/human_gates.json)의 공개 GO1·역사 OPEN45와 [`agent_review_decisions.json`](docs/agent_review_decisions.json)의 내부 판정을 보존한다. OPEN45 전부 닫기는 현재 출시 조건이 아니다. 사람 1명 2~3시간 플레이·최종 출시 판정은 사용자이며 아직 발급하지 않았다. |
 | 상점 | [832 대가 중심 A안](docs/queue_archive/ORDER-832.md) 5언어 로컬 초안. 실제 화면 6장·KO/EN 30/60초 영상 4개는 검토본. 최종 촬영·청취·사람 검수 별도, 업로드0. |
