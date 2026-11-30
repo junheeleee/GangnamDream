@@ -2,7 +2,7 @@
 
 #### [~] ORDER-833 · C2/C3
 
-[x] 민기의 청첩장·앱 삭제 회상([검수](../WORK_LOG.md#2026-11-30)). 다음은 현수의 문자에 물어본 안부와 라면 쿠폰을 W56 이후 회상의 배경·통신 채널과 대조.
+[~] 착수 — 만지는 파일: 5언어 `callback_events_{44,46}.json`의 `callback_hyunsu_drift_{talked,ramen}_echo` 도입·선택·결과와 쿠폰 제목, KO 두 배경, `content/meta/story_rules.json` 두 수신 문자, 기존 CJK 수용 원장·CLAUDE.md·WORK_LOG·큐·이 사양. W56+ 연락을 현 거처에서 읽는다. 선행 아크·무응답 갈래 별도.
 
 [3~5년 차 인계](../queue_backlog/ORDER-833-Y3-Y5-HANDOFF.md).
 
