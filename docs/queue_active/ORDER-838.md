@@ -183,3 +183,7 @@ R1로 `late_call` 0→4, `healthy_retirement` 8→2. `with_daeun` 7런은 모두
 ### Codex 의견 (2026-12-01) · D1 실제 종료 주차
 
 [x] 같은 새 게임 선택 21번으로 W8 정신 붕괴를 두 번 재현했다. 두 판 모두 몸 41·마음 0이었다. 종료 기록은 240주에서 실제 8주로, 마친 주는 7주로 고쳤다. 구·신 원장의 지표 호환 검사 7건 통과. 근거 `build/qa/836-fresh-endings/mental_cost-new/`.
+
+### Codex 의견 · D2
+
+18판 8종, 최다 5/18. [정책별 판정](../queue_archive/ORDER-835-POLICY-EVIDENCE-20261201.md).
