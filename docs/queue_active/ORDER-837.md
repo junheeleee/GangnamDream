@@ -42,6 +42,10 @@ W205·206·209·210에 네 번 자리에 갔다가 바이인 전에 나오면 �
 
 회복 경로에서 W61에는 초대를 거절했고 W66에는 앉아 세 판을 쳤다. 현금 0원과 6,356,605원으로 재현하면 어느 쪽도 자리에 앉는 순간에는 돈이나 칩이 오가지 않는다. 다섯 언어에서 지갑 속 생활비 대신 보내기 직전의 답장을 보여 주고, 참석 결과는 칩 소리가 가까워지는 데서 닫았다. [독립 검수](../agent_reviews/holdem-invite-20261130.json)에서 5개 언어·선택 40회, 한영 1280×800 화면 20장을 확인했다.
 
+### [~] 과천 매표소의 전광판
+
+착수 — 5언어 `gambling_narrative.json`의 `habit_race_saturday` 도입·참석 선택 문구, 번역 수용·심의 지문과 생성 보고서, 상태·큐·일지·독립 검수 원장. 지난주 우승·배당 변동의 근거와 매표소 진입·실제 베팅 시점을 대조한다.
+
 [18판 집계 대조와 원본 범위](../queue_archive/ORDER-837-18-RUN-COMPARISON.md)
 
 > 2026-11-25 Claude 착수(사용자 지시 "스스로 할 일", Codex 부재) — **B1의 회수 원장·스케줄러만**. 834·835보다 먼저인 이유: 같은 빈 주 라우팅 자리에 836 M1(`BodyBandScenes`)을 이미 두어 소유 충돌이 가장 적다. 만지는 파일: `content/meta/rhythm_recall_ledger.json`(신규), `systems/RhythmRecall.gd`(신규), `scenes/MainGame.gd`의 빈 주 라우팅 한 곳, `tools/RhythmRecallCheck.*`(신규), `tools/audit_scope.json`, 이 사양·큐·WORK_LOG. 콜백 산문 문체 손질·월별 결정 보장(B2)은 별도.
