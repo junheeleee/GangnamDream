@@ -538,7 +538,7 @@
   {
     "id": "callback_hyunsu_drift_talked_echo",
     "title": "그때 물어봐준 것",
-    "background": "goshiwon_hallway",
+    "background": "current_housing",
     "portrait": "hyunsu",
     "category": "relationship",
     "rarity": "uncommon",
@@ -554,10 +554,10 @@
       "story"
     ],
     "cooldown": 999,
-    "description": "현수가 방황하던 시기, {name}은 그냥 지나치지 않고 \"요즘 뭐 해?\"라고 물어봤었다.\n\n오늘 현수에게서 연락이 왔다.\n\n\"형, 그때 나 진짜 바닥이었는데. 형이 물어봐줘서 — 누가 날 보고 있구나 싶었어요.\"",
+    "description": "현수에게서 문자가 왔다. 계산기 이모지를 보고 {name}은 전에 받은 답장을 떠올렸다. 요즘 어디서 뭘 하느냐고 물었더니 저녁에 영수증을 정리한다고 했었다.\n\n‘형, 그때 저한테 뭐 하고 지내냐고 물으셨잖아요. 그날은 제가 뭐 하는지 궁금해하는 사람이 있다는 게 좋았어요.’",
     "choices": [
       {
-        "text": "\"별거 아니었는데. 잘 버텼다, 너.\"",
+        "text": "‘그 계산기 아직 기억나.’",
         "effects": {
           "mental": 6,
           "social_skill": 2
@@ -569,10 +569,10 @@
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "\"형 덕분이에요, 진짜.\"\n\n별거 아닌 한마디가 누군가에겐 밧줄이 된다.\n{name}은 그때 그냥 지나치지 않은 자신이 다행이었다."
+        "result_text": "‘그걸 기억하세요?’\n\n{name}이 ‘응’ 하고 보내자 현수한테서 계산기 이모지가 또 왔다."
       },
       {
-        "text": "\"나도 그때 누가 물어봐줬으면 했거든.\"",
+        "text": "‘나도 누가 그렇게 물어봐 주면 좋겠더라.’",
         "effects": {
           "mental": 5
         },
@@ -583,7 +583,7 @@
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "\"...형도 그랬구나.\"\n\n받지 못한 걸 남에게 주는 사람들이 있다."
+        "result_text": "한참 만에 답이 왔다.\n\n‘그럼 오늘은 제가 물어볼게요. 형, 오늘 뭐 하셨어요?’"
       }
     ]
   },

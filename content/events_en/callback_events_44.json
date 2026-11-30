@@ -182,15 +182,15 @@
   {
     "id": "callback_hyunsu_drift_talked_echo",
     "title": "For Asking",
-    "description": "While Hyun-su was drifting, {name} didn't just pass by — they asked, 'What are you up to these days?'\n\nToday Hyun-su reached out.\n\n'Hyung, I was really at rock bottom then. You asking — it made me feel like someone was watching out for me.'",
+    "description": "A text comes in from Hyunsu. The calculator emoji reminds {name} of an earlier reply. He’d asked Hyunsu what he’d been up to, and Hyunsu told him he spent his evenings sorting receipts.\n\n“Remember when you asked me what I’d been doing, hyung? It felt good that someone wanted to know.”",
     "choices": [
       {
-        "text": "\"It was nothing. You held on well.\"",
-        "result_text": "'It was all thanks to you, really.'\n\nA nothing word becomes a rope for someone.\n{name} was glad they hadn't just walked past that time."
+        "text": "“I still remember that calculator.”",
+        "result_text": "“You remember that?”\n\nWhen {name} texts back “Yeah,” Hyunsu sends the calculator emoji again."
       },
       {
-        "text": "\"I wished someone would've asked me back then too.\"",
-        "result_text": "'...So you went through that too, hyung.'\n\nThere are people who give what they never received."
+        "text": "“I’d have liked someone to ask me that too.”",
+        "result_text": "It takes a while for a reply to come.\n\n“Then it’s my turn to ask. What did you do today, hyung?”"
       }
     ]
   },
