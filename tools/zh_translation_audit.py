@@ -940,6 +940,7 @@ SOURCE_XRAY_TERM = re.compile(r"(?<![가-힣])엑스레이(?=$|[\s.,!?…]|[의�
 # https://oapi.saramin.co.kr/  https://www.python.org/
 WORK_SOURCE_BRANDS = (
     (re.compile(r"(?<=나머지 두 명엔 )카카오뱅크(?=로 각 )"), "KakaoBank"),
+    (re.compile(r"^카카오뱅크(?= 알림이 울렸다\.\n\n\{job\}에서 월 급여가 입금되었습니다\.)"), "KakaoBank"),
     (re.compile(r"(?<![가-힣])인크루트(?= 앱을 다시 설치했다(?:$|[.\s]))"), "Incruit"),
     (re.compile(r"(?<![가-힣])잡코리아와 사람인을 번갈아 새로고침하고 있다\."), "JobKorea"),
     (re.compile(r"(?<![가-힣])잡코리아와 사람인을 번갈아 새로고침하고 있다\."), "Saramin"),
