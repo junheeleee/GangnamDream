@@ -7012,6 +7012,9 @@ func _begin_month_story_and_render():
 		if _full_story_first_commission_due():
 			_go_story_mode(["amb_freelance_first"])
 			return
+		if _full_story_founder_offer_due():
+			_go_story_mode(["startup_opportunity"])
+			return
 		# 상철의 첫 수업에서 투자를 고른 런의 1~2년 차 투자 장면 하나(834 B1).
 		var invest_id := _full_story_invest_beat_id()
 		if invest_id != "":
@@ -7282,6 +7285,28 @@ func _full_story_easter_egg_id() -> String:
 			return EventManager.deferred_event_is_eligible(event_id),
 		func(event_id: String) -> bool:
 			return not _full_story_branch_event_open(event_id))
+
+
+func _full_story_founder_offer_due() -> bool:
+	if not FULL_STORY_FLOW.is_full_run() or GameState.turn < 97 or GameState.turn > 144:
+		return false
+	if not GameState.flags.get("arc_ch1_startup_idea_seen", false) \
+			or not GameState.flags.get("pending_spec_found_done", false) \
+			or not EventManager.deferred_event_is_eligible("startup_opportunity"):
+		return false
+	var idea_read := false
+	var specialization_read := false
+	var reads: Dictionary = FULL_STORY_FLOW.snapshot().get("read_receipts", {})
+	for week_reads in reads.values():
+		for entry in week_reads:
+			match entry.get("event_id"):
+				"startup_opportunity":
+					return false
+				"arc_ch1_startup_first_idea":
+					idea_read = true
+				"arc_spec_found":
+					specialization_read = true
+	return idea_read and specialization_read
 
 
 func _full_story_first_commission_due() -> bool:
