@@ -1,0 +1,258 @@
+{
+  "build": "Godot 4.6.2, macOS, 1280x800, story fixtures, two locales",
+  "romance_content_baseline": "899c8affea381bf2335b9f887800681605e53b9a",
+  "renderer": "tools/RomancePeakScreenshotQA.tscn",
+  "capture_session": "2026-12-01",
+  "frame_pairs": 47,
+  "inputs": {
+    "entrance": 18,
+    "peak": 19,
+    "delayed_or_result_reveals": 10
+  },
+  "visual_review": [
+    "The names, visible speaker, clothing, faces and the top edge of the dialogue box were checked in aligned Korean and English image pairs.",
+    "The two first kisses keep convenience-store work clothes and a cream suit respectively. The snowy store shows two coffee cans, the car shows both people.",
+    "The rural bus, both wedding mornings, amusement photo strip and both different fireworks poses match the preceding outfits and the written actions.",
+    "Daeun covers her mouth on the accepted proposal. The open box and ring are visible above the dialogue area after the fade settles.",
+    "The capture uses scene-appropriate weeks and flags. It establishes rendering and does not imply every opening is reachable in one run."
+  ],
+  "cast_visual_time_check": "stages=3 core=7 player_jobs=4 locks=6 relationship_independent=1",
+  "peak_chain_audit": "31/31",
+  "frames": [
+    {
+      "frame": "entry-arc_daeun_final_choice",
+      "ko_sha256": "e1ddd660f9101a9b40b8c429e03776bdc00bf33578cfc76eea7f5e356ba2a324",
+      "en_sha256": "f8ba1efcbc155734cfe704ff6a8f6bd8746391d727261a899af0aaceb1fa1975"
+    },
+    {
+      "frame": "entry-arc_daeun_first_kiss",
+      "ko_sha256": "a87a43786552bd92669f836a8750b2798edac231ee5da5aac9cf57ede2dd8346",
+      "en_sha256": "545ee5b967504badb6a297bd4b34b113aba321d309070b102ae924431bbd0c4b"
+    },
+    {
+      "frame": "entry-arc_daeun_first_night",
+      "ko_sha256": "a3a1e4241f612d5ef9ea7020b4f330269f44eb16516c2d44fb3208cd724e405f",
+      "en_sha256": "43d7f8eb5377fc78e7df4af13cabd7e3d0fab6b5bb91eb016bc1f7836b45f8b2"
+    },
+    {
+      "frame": "entry-arc_daeun_hometown_2",
+      "ko_sha256": "1ea4072255730b7896152637d3d4f41a66c149caf3eddcb421b6a1e933bc71d4",
+      "en_sha256": "034a73e259cb534a672d99784ccdf5bed826c470f165a4e2cb06aaaf9dc44c8b"
+    },
+    {
+      "frame": "entry-arc_daeun_proposal",
+      "ko_sha256": "8247a8fbddd16c5d3c00cd0d72bd73edf4dc08c2cb557b20a070acd63a63d6bc",
+      "en_sha256": "7293e874b721edec117283cb0302f7ed10781ea0b4502902b297448b7ca11b50"
+    },
+    {
+      "frame": "entry-arc_daeun_wedding_day",
+      "ko_sha256": "90aa7cdcef396ce4daa91b58cabb884bfa989ec7416ac5b4d45029be05ca7915",
+      "en_sha256": "65ccd7193c3c3a08445339e16ffcd85b62a79366e09d5e85cbb73b88caf15c12"
+    },
+    {
+      "frame": "entry-arc_daeun_wedding_night",
+      "ko_sha256": "9c8bec56827496123cbcb2f2065be9818fe2947d6301384b83b2894e530d5e87",
+      "en_sha256": "fbff989ac37039ecc1a96ceb832fca4da5fe22711b531b9257c160a53a3e123c"
+    },
+    {
+      "frame": "entry-arc_date_namsan_daeun",
+      "ko_sha256": "14e0043b07f4872b591764f8ea24aa4135538137e5c29c0b128fc2e426672f97",
+      "en_sha256": "111223c1e7864f03b185bc2b51e975b41ff7fb2ef3e9c12c2366f9cc7c905aa1"
+    },
+    {
+      "frame": "entry-arc_date_namsan_jiyeon",
+      "ko_sha256": "86687f533fe7fa3cb43b1406e460dea88977bcce181642f25d07efdac319f975",
+      "en_sha256": "1af91c242ce24a8db9348d6d648cad27835218ee6ffcd47d5d773ca9232bd841"
+    },
+    {
+      "frame": "entry-arc_jiyeon_first_kiss",
+      "ko_sha256": "0399294c228bc944faca6621810782021dd5f68a29af5cca92d5794c5f74744a",
+      "en_sha256": "f90eb73279e80dcf51352b683c671aee9757864a626b9fbd13df476266dafb39"
+    },
+    {
+      "frame": "entry-arc_jiyeon_narrow_room_2",
+      "ko_sha256": "260a6f05dd291ec6daeb79454b6f30ffa14b25bc798f98843333e706b5dff44f",
+      "en_sha256": "a261eab7fe3631f743a101744c7f3da43a95bd0898e0cb8fcd8b0469bf432534"
+    },
+    {
+      "frame": "entry-arc_jiyeon_verdict",
+      "ko_sha256": "9d0ad1187e5de4847aabc55e6b7f25d0edc8a6eab54a490b72b7c1508f90042a",
+      "en_sha256": "7d52f7b9f82e1de0cfb19f53424dfcd6be420e836369cc0f7e7a06ef85bfff5f"
+    },
+    {
+      "frame": "entry-arc_jiyeon_wedding_gap",
+      "ko_sha256": "3b9c51f4fd74455915a395f4f1ffdad7ce2d6b3d87cb34b3dcd7a86bc8dc9dda",
+      "en_sha256": "4b5348859cb51e83e421cb2d0fe18bd3c6c6e2ad7a74ab75cf72996a7cedc4c7"
+    },
+    {
+      "frame": "entry-arc_jiyeon_wedding_night",
+      "ko_sha256": "06ef5e125a1d01923cda600834ee3645ba0e2754c1b524296e9e3469d362b65d",
+      "en_sha256": "3ef41b8d8540c2b70370a835f8d625f1997471236af6a84805ad88de3a7d702e"
+    },
+    {
+      "frame": "entry-arc_season_fireworks_daeun",
+      "ko_sha256": "70bb5503dc9157d35f7a06110df81e3b73009bf100db5787961a57bea1230778",
+      "en_sha256": "550c2d767f44f68c3ee57f76f7d02715a54ea1668864318c0e00df9f218d9c16"
+    },
+    {
+      "frame": "entry-arc_season_fireworks_jiyeon",
+      "ko_sha256": "0a43a75bd4ccc8c4cdb5cae857c1d4ae439d66a1cef902519bc48e84a22d9499",
+      "en_sha256": "545256ffeeee2c5c3d4fc593027b6c85da57e8ec1d876aeff06f9772613400ef"
+    },
+    {
+      "frame": "entry-arc_season_sea_daeun",
+      "ko_sha256": "097755ea8648f220518219701a1da0a24255aacd8a838c63ab20c6561e62a2b9",
+      "en_sha256": "187ff79d90306401dcda4ff5947e51f2805228650f2c5d3e1fc17bb8cfff9bfe"
+    },
+    {
+      "frame": "entry-arc_season_sea_jiyeon",
+      "ko_sha256": "dd4927c2217d8b2ad7e1ecdecaeb93174a102d6e1a995af20ab854c506cc9148",
+      "en_sha256": "c3aaedfb79b5daad9ca78fcce5894b311f8e6f5a8622f92bc4ad67d45e60c932"
+    },
+    {
+      "frame": "peak-arc_daeun_first_kiss_choice",
+      "ko_sha256": "2f63c2e07ad676ce663ced3d3e26bd87c90506bcf8894fa83c6f40e78c1c26ef",
+      "en_sha256": "d86df84cb33e2417ea177f58955eaed64571f57c8ad6a6c81f3b32c14272fd22"
+    },
+    {
+      "frame": "peak-arc_daeun_hometown_table_decision",
+      "ko_sha256": "5c2afb36ec6407fb8771083ed43d6371358f0f70d70a25745f8707d7fd0f6b35",
+      "en_sha256": "90f17fb65c6bac6611644e7d1bc844be57676f5c59406dcb473d2db1442959dc"
+    },
+    {
+      "frame": "peak-arc_daeun_proposal_answer",
+      "ko_sha256": "9c283a37561fd01ef933b9b3e97fe7903ccdb4f18e3724e721da0a370c9ff724",
+      "en_sha256": "321aff8372a89f62398b14c47e1fa81f1a9bd5fa70ad591d52d68e721fb8d23e"
+    },
+    {
+      "frame": "peak-arc_daeun_wedding_night_choice",
+      "ko_sha256": "c9b1b910a65a9ed3b3e9e68b0dffbbbd28ece70daead8c146c0b52d2ce357575",
+      "en_sha256": "fee77f898ebe8eefdf579e1dc297d012881a847d2396a1383c888bee6a47c778"
+    },
+    {
+      "frame": "peak-arc_date_namsan_lock_daeun",
+      "ko_sha256": "af5870142b67a2f1b7448c58fc4ea1c6808ad0a4dd4a0f8c9740745c60033d86",
+      "en_sha256": "97181771d8442b6dc183df65b0520b4e057aebb0af847e709511a0c557819e5c"
+    },
+    {
+      "frame": "peak-arc_date_namsan_lock_jiyeon",
+      "ko_sha256": "a7af8e95c5f9752ab9fb25254b752b97cb2b589482f3d041ec7f8ad7054ed335",
+      "en_sha256": "5b7ae42a5640d854fc75ba079abb69cbe4f3317c3158fb7ca6a7a3c6e9e711f4"
+    },
+    {
+      "frame": "peak-arc_date_park_daeun",
+      "ko_sha256": "fd580b37336ead36108a01812c07276c348eb2ab7800dfd0df8b2175b84fa664",
+      "en_sha256": "1411d896fdc77e2ff93608ae166b3fe11a321389719b4d940c209b74daebbe50"
+    },
+    {
+      "frame": "peak-arc_date_park_jiyeon",
+      "ko_sha256": "5bbbbf7e294f0afde46231fe459423b2e9cdaabceb4cf21c7543ac5b50d63ee1",
+      "en_sha256": "c975a920c6d343335ceb8a282763f850a0e864700437ec173dc012a2cb0c7a79"
+    },
+    {
+      "frame": "peak-arc_jiyeon_first_kiss_choice",
+      "ko_sha256": "3d56e24e104c2909848795d2901016a38bf5fdd518ff5b3e67cf3e4dfc5506bf",
+      "en_sha256": "1c2955f44a6789e6b9fef3eec9a66fbe774a7cc0be1d2e83b73bffe5bce31992"
+    },
+    {
+      "frame": "peak-arc_jiyeon_narrow_room_decision",
+      "ko_sha256": "e479d19830edb21c67c911242398044c67822b92eb8d12110313563929b4b82b",
+      "en_sha256": "27ec146f54b7cd1bee8536a81fc65013d9053ef5b14b336d4dbb06a750941597"
+    },
+    {
+      "frame": "peak-arc_jiyeon_wedding_night_choice",
+      "ko_sha256": "164d1d40aed375a0d3281e9101a13ce7875584e8f09a853199ef1e09505e6b5e",
+      "en_sha256": "760a12c64f3933e76afc08a7ce6f1bbe6653e626d2cfcc0bf579c33135e7b22c"
+    },
+    {
+      "frame": "peak-arc_season_cherry_daeun",
+      "ko_sha256": "9d5e267e1d30c836f5838376a58b60cd6d82b8c4049a4ec9742fcb5a2dfd3741",
+      "en_sha256": "cb2ed13c19970cb8592dfa0a3f58aa17a6ba3a092b3b796ddc85d37a608a31da"
+    },
+    {
+      "frame": "peak-arc_season_cherry_jiyeon",
+      "ko_sha256": "4919b0d4db025619efaa997638fdae9564ed96a561a8f7e79cda4ad025383a24",
+      "en_sha256": "3d0d5d5e69ca72bd22072c0502943fa95f7b9a727fef80fdf703097f72d386e0"
+    },
+    {
+      "frame": "peak-arc_season_fireworks_daeun_decision",
+      "ko_sha256": "9f3fdad8ada76e595f27e113302d69d80d27ddc7a8371bfbcce96d73a9517c45",
+      "en_sha256": "c8c4f891669714687a9f2ea78448001907736768e3f5240d8822c19804361932"
+    },
+    {
+      "frame": "peak-arc_season_fireworks_jiyeon_decision",
+      "ko_sha256": "53c10f478596d129963de4631b492d3b6ee1adbae3b70b8c04e45411e76f388c",
+      "en_sha256": "13ceb4c640310e16e1ff23f71b325b040d84fcb5fe067855035901d9e8d0d8c0"
+    },
+    {
+      "frame": "peak-arc_season_sea_daeun_decision",
+      "ko_sha256": "b31ee3a0a16b9dc71b9902cedf96002a6c054996ac0670458036c17a88e5337a",
+      "en_sha256": "736c838a7b9e3e860fcfc3f9e874c3fbe1031f44d0b2119a9a3b981bca3ec1b6"
+    },
+    {
+      "frame": "peak-arc_season_sea_jiyeon_decision",
+      "ko_sha256": "6688bd3f2eacdbabf049cc65ed3214a7377779e92385f883c8322a4139704dcd",
+      "en_sha256": "35f2ac88d5ab4c9e1b4e0002261df84a821a1e76ea91a70573703442b11c651a"
+    },
+    {
+      "frame": "peak-arc_season_snow_daeun",
+      "ko_sha256": "90f6107e3d61e82443b1ee4f3d92947fa8a82d8cab6127a13f0846bdb6ea7fa4",
+      "en_sha256": "dabd9208b368b20acd29fdc852a7f3a48c0f067728751f8bc7c076f881209f2d"
+    },
+    {
+      "frame": "peak-arc_season_snow_jiyeon",
+      "ko_sha256": "f698aba259cb5cc4a5510167a43d595d82c007776fe1b19c385147fd203cc818",
+      "en_sha256": "a76c2812c6b8dd63e3686d9d7340ab4ed030c4076151218e74853cc92147109a"
+    },
+    {
+      "frame": "reveal-arc_daeun_hometown_table_decision",
+      "ko_sha256": "d8b35fe7e25f0207ae59416a8eb2029dd79e59a8a6e008a14a818ccac00302c8",
+      "en_sha256": "19096f7af292dfe2ef2ed319512864384aeebeb4e5ba498acf68299c307ed379"
+    },
+    {
+      "frame": "reveal-arc_daeun_proposal_answer",
+      "ko_sha256": "9c0275fa6e5ecc1a6d2766c4c50e73915f8922502cfcd3dec4d3e0763633fd40",
+      "en_sha256": "d39866bf2ca2681b1ff47981f5c9496f85a507497ec0183d9c91848e8632d0d6"
+    },
+    {
+      "frame": "reveal-arc_daeun_wedding_night_choice",
+      "ko_sha256": "65eac16d8437d6091055beae5d072ada2662524dfa41ad7de00fad42a828e5d1",
+      "en_sha256": "da561d2a7ebb2775fee63cce7695966e78875d50bcae8fb164a3d021d55fb54b"
+    },
+    {
+      "frame": "reveal-arc_date_park_daeun",
+      "ko_sha256": "bd02f18b3fc3fddc68e3bc591687d77736d9ebcfe1c0e286406ec20950848b6c",
+      "en_sha256": "530971bedda1979add1c96d2757004bb4ecdca67a1ccf71044094b5da878756e"
+    },
+    {
+      "frame": "reveal-arc_date_park_jiyeon",
+      "ko_sha256": "8bebe809e2ffdd4fe7adf4a0711089897c88786ed40cedd5ba234dc1882fa2ff",
+      "en_sha256": "beabbff54cac1981396c9e95576645ca8baae96b60b86c35d80251861b549329"
+    },
+    {
+      "frame": "reveal-arc_jiyeon_wedding_night_choice",
+      "ko_sha256": "78f46bcb37ee55e58107140a1603e1ab6a0da2406ee0f12b327063355ee3d939",
+      "en_sha256": "f4ea460dc3032228f6d3d312abff7b06a1323edeb26f2881e197cf5edcb2a276"
+    },
+    {
+      "frame": "reveal-arc_season_fireworks_daeun_decision",
+      "ko_sha256": "58eb90d517df804001397cbac9cbe5106e7081900f2edeb9e7fa6bd08d9e2cc4",
+      "en_sha256": "3f28a728d62ccb439fca7c4944e4cc634cc9ef186b9113cca55d6797040f5096"
+    },
+    {
+      "frame": "reveal-arc_season_fireworks_jiyeon_decision",
+      "ko_sha256": "0a2144fd18e71f1ca84f77badb69904bf911d6354e0085d51e344963ff899cac",
+      "en_sha256": "af0dc6d0ebb63ebe7b6a23b60dc20b3a6f0129c305afe51f7ba704ef658bd795"
+    },
+    {
+      "frame": "reveal-arc_season_snow_daeun",
+      "ko_sha256": "de960d4fb9450b5ca5550a5fb8ec215706933c7bfd1808848586e45942e48869",
+      "en_sha256": "94e3c459f88821d7f52649e4d3f4c09c09fef594d78a8d53a5cbe59680fd4130"
+    },
+    {
+      "frame": "reveal-arc_season_snow_jiyeon",
+      "ko_sha256": "9c4dd3a83f918945db48bb5825815602a0e49eeecbc2992b1d3af1f24a70dc5a",
+      "en_sha256": "798b4657dd2f34b57feb6566581a7fd61b85e1627b2610053bdc5a317d50e461"
+    }
+  ]
+}
