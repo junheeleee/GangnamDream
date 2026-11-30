@@ -497,7 +497,7 @@
   {
     "id": "arc_final_stretch",
     "title": "The End Is in Sight",
-    "description": "Walking down Gangnam-daero.\n\nIn his first year in Seoul, he looked up at those apartments from here. \"Could I live there?\" — a thought made almost as a joke.\n\nEven after total assets first crossed two billion won, the figure kept moving each week. The top of the screen read {assets} today. The distance to three billion was not a fixed one billion; the next choice could widen it again or narrow it.\n\nThe finger counting the calendar's remaining squares reached the end faster than before.",
+    "description": "Walking down Gangnam-daero.\n\nA light came on in a fifth-floor apartment across the street. One window stood out against the rest.\n\nBeside the two billion in his notebook he wrote down his net assets that day, {assets}. He turned back to the three billion on the first page. The lit window was reflected over the last digit on his phone.\n\nThe finger counting the calendar's remaining squares reached the end faster than before.",
     "choices": [
       {
         "text": "Looked up at that apartment again.",
@@ -696,7 +696,7 @@
   {
     "id": "arc_gangnam_real_estate",
     "title": "Gangnam Property Prices",
-    "description": "Opened the real estate app.\n\nGangnam-gu apartments. The cheapest one at 1.7 billion. Then 2 billion, 2.5 billion, 3.5 billion.\n\nThe day his assets passed two billion won, he had only looked up at lit windows from the street. Today's total at the top of the screen was {assets}. But a figure larger than a listing price did not by itself mean he could—or should—buy that home.\n\nAcquisition tax, brokerage fees, and monthly maintenance sat below the photographs in smaller type. Liquidating investments had a cost, and life after the purchase still had to be funded.\n\nOnly now did he begin to calculate the difference between entering Gangnam and merely tapping one of those prices.",
+    "description": "Opened the real estate app.\n\nGangnam-gu apartments. The cheapest one at 1.7 billion. Then 2 billion, 2.5 billion, 3.5 billion.\n\nHe found the apartment building he remembered from Gangnam-daero on the map. His net assets today stood at {assets}. He swiped back and forth between the photographs and the prices.\n\nAcquisition tax, brokerage fees, and monthly maintenance sat below the photographs in smaller type. Liquidating investments had a cost, and life after the purchase still had to be funded.\n\nOnly now did he begin to calculate the difference between entering Gangnam and merely tapping one of those prices.",
     "choices": [
       {
         "text": "Bookmarked the 1.7 billion one — this is the target.",
@@ -704,7 +704,7 @@
       },
       {
         "text": "Closed the app — not reality yet.",
-        "result_text": "Looking too closely made it frightening. Reach 3 billion first. Think afterward. He closed the app.\n\nHis face appeared in the black screen. He had spent almost five years chasing the number without once picturing a day lived with it.\n\nHe set the phone face down. The listing's address remained in his head."
+        "result_text": "He stopped halfway through the photos and closed the app.\n\nHis face showed in the dark screen. He could picture the living room down to the last detail, but couldn’t place himself in a chair there.\n\nHe set the phone face down. He could still recite the address."
       },
       {
         "text": "Looked at the 2.5 billion one — if going once, go right.",
@@ -995,7 +995,7 @@
   {
     "id": "arc_35_birthday",
     "title": "Thirty-Five",
-    "description": "Thirty-five.\n\nHe started at thirty-three. That means two years have passed.\n\nIn Korea, thirty-five carries weight: an age by which things are supposed to have settled. Employment, marriage, a home. A thirty-five-year-old without those three things gets a certain label.\n\nA text from Dad: \"Don't push yourself to come down. Have you eaten?\"\n\n{name} holds the phone for a moment.",
+    "description": "Thirty-five.\n\nOn the first page of the notebook was his handwriting at thirty-three. He could feel the dents on the page behind it.\n\nHis hand was still resting there when his phone buzzed.\n\nA text from Dad: \"Don't push yourself to come down. Have you eaten?\"\n\n{name} holds the phone for a moment.",
     "choices": [
       {
         "text": "Replied \"Thank you\" and opened the planner",
@@ -1083,7 +1083,7 @@
     "choices": [
       {
         "text": "Rebuilt the plan. Bigger.",
-        "result_text": "Fear was there. But fear means there's still something to lose. {name} rebuilt the plan. Bigger."
+        "result_text": "{name} rubbed out his target for the month and wrote in a bigger figure. He divided it by the weeks left. That much, every week. He put the pen down. His other hand still gripped the calculator."
       },
       {
         "text": "Put the calculator away for today",
@@ -1091,7 +1091,7 @@
       },
       {
         "text": "Couldn't revise the plan for a while.",
-        "result_text": "Being shaken might not be bad. Self-awareness can redirect. The confusion lasted a while. Took a few days before sitting back down."
+        "result_text": "He held the pen to the spot he meant to change. The dot beside the figure grew darker. When he unfolded the note a few days later, the dot was the first thing he saw."
       }
     ]
   },
@@ -1613,7 +1613,7 @@
   {
     "id": "arc_gangnam_real_estate_father_passed",
     "title": "Gangnam Property Prices",
-    "description": "Opened the real estate app.\n\nGangnam-gu apartments. The cheapest one at 1.7 billion. Then 2 billion, 2.5 billion, 3.5 billion.\n\nThe day his assets passed two billion won, he had only looked up at lit windows from the street. Today's total at the top of the screen was {assets}. But a figure larger than a listing price did not by itself mean he could—or should—buy that home.\n\nAcquisition tax, brokerage fees, and monthly maintenance sat below the photographs in smaller type. Liquidating investments had a cost, and life after the purchase still had to be funded.\n\nOnly now did he begin to calculate the difference between entering Gangnam and merely tapping one of those prices.",
+    "description": "Opened the real estate app.\n\nGangnam-gu apartments. The cheapest one at 1.7 billion. Then 2 billion, 2.5 billion, 3.5 billion.\n\nHe found the apartment building he remembered from Gangnam-daero on the map. His net assets today stood at {assets}. He swiped back and forth between the photographs and the prices.\n\nAcquisition tax, brokerage fees, and monthly maintenance sat below the photographs in smaller type. Liquidating investments had a cost, and life after the purchase still had to be funded.\n\nOnly now did he begin to calculate the difference between entering Gangnam and merely tapping one of those prices.",
     "choices": [
       {
         "text": "Bookmarked the 1.7 billion one — this is the target.",
@@ -1621,7 +1621,7 @@
       },
       {
         "text": "Closed the app — not reality yet.",
-        "result_text": "Looking too closely made it frightening. Reach 3 billion first. Think afterward. He closed the app.\n\nHis face appeared in the black screen. He had spent almost five years chasing the number without once picturing a day lived with it.\n\nHe set the phone face down. The listing's address remained in his head."
+        "result_text": "He stopped halfway through the photos and closed the app.\n\nHis face showed in the dark screen. He could picture the living room down to the last detail, but couldn’t place himself in a chair there.\n\nHe set the phone face down. He could still recite the address."
       },
       {
         "text": "Looked at the 2.5 billion one — if going once, go right.",

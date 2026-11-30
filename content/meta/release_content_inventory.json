@@ -478,10 +478,10 @@
         "tags": ["gambling", "addiction"],
         "tokens_ko": ["도박", "베팅", "카지노", "경마", "마권", "바카라", "블랙잭", "룰렛", "슬롯", "홀덤", "다이사이", "식보"],
         "tokens_en": ["gambl", "betting", "casino", "racetrack", "baccarat", "blackjack", "roulette", "slot machine", "hold'em", "sic bo"],
-        "expected_event_count": 146,
-        "expected_file_count": 43,
-        "expected_ids_sha256": "58b2cc7b48b7086c3238768688c1394eeadf394d1b2864d98ca03b4586f12434",
-        "expected_content_sha256": "3cbc20c33f814381c67044de9e255fc6c0e1ca00a69705048c89f3b3778b03f5"
+        "expected_event_count": 145,
+        "expected_file_count": 42,
+        "expected_ids_sha256": "a0c7ae1abfb1e196977616efd7ba6ece712ecb8e8e49c836694976a1a0e097b5",
+        "expected_content_sha256": "2ce05a32332e07a4ce837d22bfc8d6854344660f32ea6ca7292a31bf16ca548c"
       },
       "facts": [
         {
@@ -640,7 +640,7 @@
         "categories": ["anxiety"], "tags": ["anxiety"],
         "tokens_ko": ["공포", "두려", "무서", "겁이", "협박", "위협", "불안", "공황", "악몽", "위독", "돌아가셨", "사망", "임종", "애도"],
         "tokens_en": ["terror", "afraid", "fear", "threat", "anxiety", "panic", "nightmare", "critically ill", "passed away", "death", "grief"],
-        "expected_event_count": 137, "expected_file_count": 49, "expected_ids_sha256": "059891f5c400a90992897a705360b25f310cbc76199a03f269630d43f42b028f", "expected_content_sha256": "4f4775873edd9763958ceccb4ac4284df931118b3b5fc19029955975d2aae7b3"
+        "expected_event_count": 134, "expected_file_count": 49, "expected_ids_sha256": "4e39b6ef8ed852dc057f0f6cdffa9d059a2a3af1f26c54d2d0134c922b6ba19e", "expected_content_sha256": "2a27ce3ac8a2fd768c386a9fbc92b0c6b44c5daaeae205df69f07989ed62845d"
       },
       "facts": [
         {
@@ -768,7 +768,7 @@
         "tokens_ko": ["소주", "맥주", "와인", "위스키", "막걸리", "술집", "술잔", "술자리", "술을", "취했", "숙취", "담배", "흡연", "마약", "수면제", "진통제", "처방약", "복용"],
         "tokens_en": ["soju", "beer", "wine", "whiskey", "drinking", "drunk", "hangover", "cigarette", "smoking", "narcotic", "sleeping pill", "painkiller", "prescription"],
         "reviewed_search_noise_ids": ["arc_36_body_signal", "arc_year3_close"],
-        "expected_event_count": 82, "expected_file_count": 39, "expected_ids_sha256": "013ad6f381cb8de1d7ef367449a7a5561669899a5fdefe17621928669318765b", "expected_content_sha256": "1b7bb41c1e75fe5da4cc3cb614c24631e5e32fb9164e374a43441610ac41e4de"
+        "expected_event_count": 82, "expected_file_count": 39, "expected_ids_sha256": "013ad6f381cb8de1d7ef367449a7a5561669899a5fdefe17621928669318765b", "expected_content_sha256": "2270ae7edd924963d0130137b27484c2993bbe9c92c8a5aa8ceab2c93187a2cf"
       },
       "facts": [
         {

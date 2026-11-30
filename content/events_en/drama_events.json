@@ -229,7 +229,7 @@
   {
     "id": "drama_rooftop_oneroom",
     "title": "Signing the Rooftop Lease",
-    "description": "Rooftop one-room: 500,000 won deposit, 450,000 won/month rent. Already knows it'll be a furnace in summer and a freezer in winter. But there'll finally be a space that's just {name}'s.",
+    "description": "Rooftop one-room: 5 million won deposit, 450,000 won/month rent. Already knows it'll be a furnace in summer and a freezer in winter. But there'll finally be a space that's just {name}'s.",
     "choices": [
       {
         "text": "Sign. Finally my own space.",
@@ -381,7 +381,7 @@
   {
     "id": "drama_apartment_lottery_win",
     "title": "Apartment Lottery Win",
-    "description": "Entered an apartment pre-sale in the outer Seoul suburbs on a whim. Got selected. Sale price: 380 million won. Impossible without a loan.",
+    "description": "Entered an apartment pre-sale in the outer Seoul suburbs on a whim. Got selected. Sale price: 680 million won. Impossible without a loan.",
     "choices": [
       {
         "text": "Take a loan and sign",
@@ -635,7 +635,7 @@
     "choices": [
       {
         "text": "Triple this number next month",
-        "result_text": "A 23,400 won goal exists now.\nStill nothing yet.\nBut if it starts at 23,000 won — next could be 230,000 won, then 2.3 million won.\n{name} decided to believe in that possibility."
+        "result_text": "That first payout gave {name} a figure to beat.\nIt didn’t amount to much yet.\nBut 20,000 won could turn into 200,000. And after that, maybe 2 million.\nHe wanted to give it a try."
       },
       {
         "text": "This is enough. Keep it as a hobby.",

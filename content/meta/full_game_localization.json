@@ -68124,8 +68124,8 @@
         "target_sha256": "8f73c4ea1a3664ba516adfb5701cad46f34b610cf7250019aa4c46d957541015"
       },
       "events:arc_35_birthday:/description": {
-        "source_sha256": "9483daa64199b720be3ea60031919b161c76bdecf3c6991a8840211d1db3c977",
-        "target_sha256": "49b2c1301d1411b8ede740955a5b579db6a5570c136590cd18e2c22a1600355f"
+        "source_sha256": "2046f68aa316fb601fe116e7bced1a5e0dbda1f41c30a909293b5754370c1579",
+        "target_sha256": "aa815346317fdcaa762713d601e808e96b25fde394466629ca5828417f4820e9"
       },
       "events:arc_35_birthday:/title": {
         "source_sha256": "bab6a1564d25c14733d870aadcb1e8efe50ab89aadf64ff4421f700019166fe0",
@@ -78184,8 +78184,8 @@
         "target_sha256": "08000f73281f5929d9af5eb38f7f7a925c369089fb19b3caeae0a3753e2f76f3"
       },
       "events:landlord_rent_up:/choices/1/result_text": {
-        "source_sha256": "98dce2192aea28ffb5cac0c42e9c6927fef85d8b9ffea9c9d8730431180bf995",
-        "target_sha256": "b30c4ade87d521b2a00a24de7c2e7d4929b154f2e1106e2985fccf9545c992c6"
+        "source_sha256": "09aa5cb940e6d07b6cc22a917b58b395d8881e15beb0c9f305f8dd57c97e4dd2",
+        "target_sha256": "3c16078d7d821fe439434647ed0e1fd1a913b7869e7fd7c93583e93cb143b9b3"
       },
       "events:landlord_rent_up:/choices/1/text": {
         "source_sha256": "f3055b60124985e359daca3fe58585388081036293d4bb0d50374fc0b37f9103",
@@ -84252,16 +84252,16 @@
         "target_sha256": "a0a1036e44b967beca4127fe855425c6531060e0d7f86c8f667ccdf089279661"
       },
       "events:story_four_year:/choices/0/result_text": {
-        "source_sha256": "374fe99996d05a6aea48d97ace571265f01e6012b614d9df86b333e9765e47d0",
-        "target_sha256": "07d033d601d069a712c4f64c2ab26289013b6d1093d0442f7838d45b31afea54"
+        "source_sha256": "83eda44c471e643467dcfda6c0c45b0d9334f8c478693940e7fbf9fd1664a5ae",
+        "target_sha256": "a90f5dd18e7a48d48088da131fbddaeb38b5d0b7bfb19fe66547b73dae41feb4"
       },
       "events:story_four_year:/choices/0/text": {
         "source_sha256": "ebe73b54628c7df66a4f7bf475cd5f045e226a15c2b8406957e208d02da26f79",
         "target_sha256": "c16a59a3336654369a9331351a041d1c81092ca494fcffeda564341abea14556"
       },
       "events:story_four_year:/choices/1/result_text": {
-        "source_sha256": "6978cdefbdb619991740af5f606e28254f14bf018a316d281cf8b064a6a5036a",
-        "target_sha256": "d195c4d9ab42dc82ca77546ff5e11f1c80d74cb9722f51a40e42d23dbbfc396b"
+        "source_sha256": "d474fac9f03c7a2fe43f50f9d70f863fce7a4d1d11b2991c6477a9452cf0f7d5",
+        "target_sha256": "195498fc64f8dd0ac4634395c1d92b453b319b7de64628e749b7a4c0aa3a1ddd"
       },
       "events:story_four_year:/choices/1/text": {
         "source_sha256": "f32f520efb9b0d72198ffed343008b4d66ee8249fda4fb27a82f1004f849ca41",
@@ -85392,8 +85392,8 @@
         "target_sha256": "10f119777761829f910d43d479d54a71ceaab84f6b5749520f0c90d591094487"
       },
       "events:bihon_economics_cold:/description": {
-        "source_sha256": "d5191d81cb9d11e446cfc0078c1955ce73d0317cf96e49491937f77c2cb7bf06",
-        "target_sha256": "7b6b95511d8dd654fb7dd135905b5899375d81f4653d9229ae9eca500639f6bf"
+        "source_sha256": "3d0cf10a5475b9a6b404332985adf6a69701ec877f4f27a346585aee10e53e0d",
+        "target_sha256": "ffa8479d13d135c4e912100354ab972459b640bbdfe355aecf6c7bf6f0482816"
       },
       "events:bihon_economics_cold:/title": {
         "source_sha256": "b817145a9351b4a1f44017953fb3fd883c5d1fbaa3afd9ecf85a6dd846179937",
@@ -110632,8 +110632,8 @@
         "target_sha256": "d19e40cf803b1e28b2b2ac000c4ae7ecf9941cb98536078b2a6e60aad108dd2b"
       },
       "events:arc_gangnam_real_estate:/choices/1/result_text": {
-        "source_sha256": "2d78a49038d67b2636a8d4be9ede4b7cdc7d2e1e54d8a7be6122d6cda69a6101",
-        "target_sha256": "200267788301db5b85976ddfeec813f4ab6ff6674b05bbbf25a1a2c7c8be6fda"
+        "source_sha256": "c02935cee728d8df3145158f3c7aa0544fbcbcfe9eb6b0450e7690c4c94ea027",
+        "target_sha256": "ebe2e6287c20f528f03fec75d56fabffcb6767cff17bf428060f482c8e6a9008"
       },
       "events:arc_gangnam_real_estate:/choices/1/text": {
         "source_sha256": "df9effdd6ea6483086b49a8e9c8e8645e6c4cbc6873e5c1a6d547d26d9aacb41",
@@ -110648,8 +110648,8 @@
         "target_sha256": "7bdb3321b7058beeb3181214ebdadd77dba2916b20660a5d88153ee42baa649a"
       },
       "events:arc_gangnam_real_estate:/description": {
-        "source_sha256": "cabd675a9d37adfa2d0382b79f4d573e2e8a5639361a11390d2e4bae7c6bbd81",
-        "target_sha256": "838338639bb8d68913a970a94e15fe1d89b187f815a74a32880f76fdc6bd3b95"
+        "source_sha256": "bc3578b99844c34f26aec02edfc9b6e92f8ec9a6902e8f9d549b2da8b25f4ba4",
+        "target_sha256": "8ed4c0d689e92594741f23f11f49f7223a3b986315edfb2ca13a7eceeb5b8d19"
       },
       "events:arc_gangnam_real_estate:/title": {
         "source_sha256": "f1d251d38ecf4d378496d041469f81990e0cf0add4e64d8fe7c8ef04410fa272",
@@ -110664,8 +110664,8 @@
         "target_sha256": "d19e40cf803b1e28b2b2ac000c4ae7ecf9941cb98536078b2a6e60aad108dd2b"
       },
       "events:arc_gangnam_real_estate_father_passed:/choices/1/result_text": {
-        "source_sha256": "2d78a49038d67b2636a8d4be9ede4b7cdc7d2e1e54d8a7be6122d6cda69a6101",
-        "target_sha256": "200267788301db5b85976ddfeec813f4ab6ff6674b05bbbf25a1a2c7c8be6fda"
+        "source_sha256": "c02935cee728d8df3145158f3c7aa0544fbcbcfe9eb6b0450e7690c4c94ea027",
+        "target_sha256": "ebe2e6287c20f528f03fec75d56fabffcb6767cff17bf428060f482c8e6a9008"
       },
       "events:arc_gangnam_real_estate_father_passed:/choices/1/text": {
         "source_sha256": "df9effdd6ea6483086b49a8e9c8e8645e6c4cbc6873e5c1a6d547d26d9aacb41",
@@ -110680,8 +110680,8 @@
         "target_sha256": "7bdb3321b7058beeb3181214ebdadd77dba2916b20660a5d88153ee42baa649a"
       },
       "events:arc_gangnam_real_estate_father_passed:/description": {
-        "source_sha256": "cabd675a9d37adfa2d0382b79f4d573e2e8a5639361a11390d2e4bae7c6bbd81",
-        "target_sha256": "838338639bb8d68913a970a94e15fe1d89b187f815a74a32880f76fdc6bd3b95"
+        "source_sha256": "bc3578b99844c34f26aec02edfc9b6e92f8ec9a6902e8f9d549b2da8b25f4ba4",
+        "target_sha256": "8ed4c0d689e92594741f23f11f49f7223a3b986315edfb2ca13a7eceeb5b8d19"
       },
       "events:arc_gangnam_real_estate_father_passed:/title": {
         "source_sha256": "f1d251d38ecf4d378496d041469f81990e0cf0add4e64d8fe7c8ef04410fa272",
@@ -111264,8 +111264,8 @@
         "target_sha256": "5319e76a4ac8e8502cce8a2e14089bff832c1785c274b0cfb9ef756ea9d797a0"
       },
       "events:arc_36_reality_check:/choices/0/result_text": {
-        "source_sha256": "7ab4f992edd858a5f3a041d2a620c4fd374f9b14fc8b29ddbae208eedd0305a0",
-        "target_sha256": "436068080083e91f82890f8f14dc38c1ae62eabb3c266bcda36ad0dd2f4c06d7"
+        "source_sha256": "eb8de3c6cb59100c33b3e764b5b0ed2ffc6d42c5e7b876a18a8df62fc920376e",
+        "target_sha256": "d183127163c2e00d75db139a5a1dd75fb9a8ac0e57d411e5fa2875350116a8e1"
       },
       "events:arc_36_reality_check:/choices/0/text": {
         "source_sha256": "80cffcff702a9a89d9f825000404610ab9ca48702542df2461bf1457aaa3498a",
@@ -111280,8 +111280,8 @@
         "target_sha256": "939086fabefb24245862cffd2e54bf055ddb53a776c6cbfbe0e0ecd1040b2b0d"
       },
       "events:arc_36_reality_check:/choices/2/result_text": {
-        "source_sha256": "646af21c172df894a5b94ef048b2f2dbebf83bd87e70f709768df2e545232edc",
-        "target_sha256": "b10ce21ac0f105ac31007aa2718b086ae957dafa6a86be0f5b7f5310f05f9bdb"
+        "source_sha256": "de1ef130150928187f321a89b5075f62169ea6bd0b7f8402236bb000572c88a5",
+        "target_sha256": "df7b1698199a2c030af73919d643dae97326519362f7e0726ede09f961968e8c"
       },
       "events:arc_36_reality_check:/choices/2/text": {
         "source_sha256": "03f79de60799bfb0336b87b712d6dc0434a9162852d42caac94742f986c91dcf",
@@ -111664,8 +111664,8 @@
         "target_sha256": "030a08b51abc5febe8455a0af1a2e0045edbf44f157ba6a98f52cdc65dd83252"
       },
       "events:arc_final_stretch:/description": {
-        "source_sha256": "2826150e0ed720e6030a1e7320b09f40fd3c9651c08e826063aa2b8ace8bd2ea",
-        "target_sha256": "a187a167905077895b332047908dbbcab482ac15ed6a7e124e2ae285dcf7f5b3"
+        "source_sha256": "3c2f7233947f931c67f5e24b6951aac9e3cfab72ff19857f0d616e2b29d0f0e1",
+        "target_sha256": "799d4ec9e52748b257402cfcaa4434b85d4a44a40792d52ecdc9c156b5960c59"
       },
       "events:arc_final_stretch:/title": {
         "source_sha256": "f34a30c2288b537d351581cd2b38010b43863fceb75063d09c018d84901368b9",
@@ -121406,8 +121406,8 @@
         "target_sha256": "0b105f6474a8d1b170b1f384553213f898e4bdc17d8cdeaaa052cbc199fce50f"
       },
       "events:arc_35_birthday:/description": {
-        "source_sha256": "9483daa64199b720be3ea60031919b161c76bdecf3c6991a8840211d1db3c977",
-        "target_sha256": "86a80280d29eed56b6c4313897deba7562adfa732ea4c6cf761f2dc0622f5839"
+        "source_sha256": "2046f68aa316fb601fe116e7bced1a5e0dbda1f41c30a909293b5754370c1579",
+        "target_sha256": "512d8c54b9c9a76d9bf19b5ec3f251dcff431ddc054acd15f481f5b94d5863e8"
       },
       "events:arc_35_birthday:/title": {
         "source_sha256": "bab6a1564d25c14733d870aadcb1e8efe50ab89aadf64ff4421f700019166fe0",
@@ -131466,8 +131466,8 @@
         "target_sha256": "e3420ed7874f8e526b31320b695e81f238faef72eedce04d1a9c8ea3edc6d408"
       },
       "events:landlord_rent_up:/choices/1/result_text": {
-        "source_sha256": "98dce2192aea28ffb5cac0c42e9c6927fef85d8b9ffea9c9d8730431180bf995",
-        "target_sha256": "34b66bed827f618c39bc5047b8db43c953698fc2e4394c19aa1658e25d44f7e5"
+        "source_sha256": "09aa5cb940e6d07b6cc22a917b58b395d8881e15beb0c9f305f8dd57c97e4dd2",
+        "target_sha256": "b9f24359849c77917a8e460603d82dc95ecd254a7929201a3537aa3172a8884e"
       },
       "events:landlord_rent_up:/choices/1/text": {
         "source_sha256": "f3055b60124985e359daca3fe58585388081036293d4bb0d50374fc0b37f9103",
@@ -137534,16 +137534,16 @@
         "target_sha256": "fe0c2b689f651172436bdbc8ae21cce5e237032d8066ab195abf7c02ef77be70"
       },
       "events:story_four_year:/choices/0/result_text": {
-        "source_sha256": "374fe99996d05a6aea48d97ace571265f01e6012b614d9df86b333e9765e47d0",
-        "target_sha256": "b371648d76b7a6482516944715a4afbda278dda0c80fa2705074cf30471761d7"
+        "source_sha256": "83eda44c471e643467dcfda6c0c45b0d9334f8c478693940e7fbf9fd1664a5ae",
+        "target_sha256": "9d19c5763aef73f4d54cb5d89c263171e4aff70d2c5757316c2c8268b9042bf0"
       },
       "events:story_four_year:/choices/0/text": {
         "source_sha256": "ebe73b54628c7df66a4f7bf475cd5f045e226a15c2b8406957e208d02da26f79",
         "target_sha256": "ddb6e82044514be42a024ebdc791328e5dee180ad9d3fb8fb720af7194583170"
       },
       "events:story_four_year:/choices/1/result_text": {
-        "source_sha256": "6978cdefbdb619991740af5f606e28254f14bf018a316d281cf8b064a6a5036a",
-        "target_sha256": "364504ade723d667e25d7924772a9b58f6ec39dee538ed88d628af69544de15c"
+        "source_sha256": "d474fac9f03c7a2fe43f50f9d70f863fce7a4d1d11b2991c6477a9452cf0f7d5",
+        "target_sha256": "e6d0fd7b655b69f6a994b82ff437af82ff9f25f76035064b43f90d9172ec7b5b"
       },
       "events:story_four_year:/choices/1/text": {
         "source_sha256": "f32f520efb9b0d72198ffed343008b4d66ee8249fda4fb27a82f1004f849ca41",
@@ -138674,8 +138674,8 @@
         "target_sha256": "18dd26674f67ccb6fb5bd7529b10e93d3082872b93193ea6efa1c3f26d93e9e0"
       },
       "events:bihon_economics_cold:/description": {
-        "source_sha256": "d5191d81cb9d11e446cfc0078c1955ce73d0317cf96e49491937f77c2cb7bf06",
-        "target_sha256": "612025716e7785e460e41c82af89fa05c6f9d9a846408bbf5756d1308d95a910"
+        "source_sha256": "3d0cf10a5475b9a6b404332985adf6a69701ec877f4f27a346585aee10e53e0d",
+        "target_sha256": "af2b2751c19783f0d70f6dfa6317eee3cc15ec371c31ae0c4b8752d109e8291b"
       },
       "events:bihon_economics_cold:/title": {
         "source_sha256": "b817145a9351b4a1f44017953fb3fd883c5d1fbaa3afd9ecf85a6dd846179937",
@@ -163922,8 +163922,8 @@
         "target_sha256": "eda7c27ab1ba427fe469696474259cceadcdea8d5304c6a5258252f0018bac1f"
       },
       "events:arc_gangnam_real_estate:/choices/1/result_text": {
-        "source_sha256": "2d78a49038d67b2636a8d4be9ede4b7cdc7d2e1e54d8a7be6122d6cda69a6101",
-        "target_sha256": "1541d1b69bdacee8ebb574b6edf9479588b8f2ec4fd9f03389b2060ffa126f10"
+        "source_sha256": "c02935cee728d8df3145158f3c7aa0544fbcbcfe9eb6b0450e7690c4c94ea027",
+        "target_sha256": "1d64ae4f9581b7907e240ff802eacd7a37b12b6a1dcd43b4878c98889cec7f90"
       },
       "events:arc_gangnam_real_estate:/choices/1/text": {
         "source_sha256": "df9effdd6ea6483086b49a8e9c8e8645e6c4cbc6873e5c1a6d547d26d9aacb41",
@@ -163938,8 +163938,8 @@
         "target_sha256": "4f4bc026624bf933e9f17ee340f8c83bd1a9e694da70a3c0c4d0810c16acd099"
       },
       "events:arc_gangnam_real_estate:/description": {
-        "source_sha256": "cabd675a9d37adfa2d0382b79f4d573e2e8a5639361a11390d2e4bae7c6bbd81",
-        "target_sha256": "4cf0dc9970f8bc897596e6b9a553dee57c788e1a46909a33c149df42d684f9b6"
+        "source_sha256": "bc3578b99844c34f26aec02edfc9b6e92f8ec9a6902e8f9d549b2da8b25f4ba4",
+        "target_sha256": "bc629026e090f282987b62145ad5c52360a7fe98fcebf710ba39ce20698f5fe0"
       },
       "events:arc_gangnam_real_estate:/title": {
         "source_sha256": "f1d251d38ecf4d378496d041469f81990e0cf0add4e64d8fe7c8ef04410fa272",
@@ -163954,8 +163954,8 @@
         "target_sha256": "eda7c27ab1ba427fe469696474259cceadcdea8d5304c6a5258252f0018bac1f"
       },
       "events:arc_gangnam_real_estate_father_passed:/choices/1/result_text": {
-        "source_sha256": "2d78a49038d67b2636a8d4be9ede4b7cdc7d2e1e54d8a7be6122d6cda69a6101",
-        "target_sha256": "1541d1b69bdacee8ebb574b6edf9479588b8f2ec4fd9f03389b2060ffa126f10"
+        "source_sha256": "c02935cee728d8df3145158f3c7aa0544fbcbcfe9eb6b0450e7690c4c94ea027",
+        "target_sha256": "1d64ae4f9581b7907e240ff802eacd7a37b12b6a1dcd43b4878c98889cec7f90"
       },
       "events:arc_gangnam_real_estate_father_passed:/choices/1/text": {
         "source_sha256": "df9effdd6ea6483086b49a8e9c8e8645e6c4cbc6873e5c1a6d547d26d9aacb41",
@@ -163970,8 +163970,8 @@
         "target_sha256": "4f4bc026624bf933e9f17ee340f8c83bd1a9e694da70a3c0c4d0810c16acd099"
       },
       "events:arc_gangnam_real_estate_father_passed:/description": {
-        "source_sha256": "cabd675a9d37adfa2d0382b79f4d573e2e8a5639361a11390d2e4bae7c6bbd81",
-        "target_sha256": "4cf0dc9970f8bc897596e6b9a553dee57c788e1a46909a33c149df42d684f9b6"
+        "source_sha256": "bc3578b99844c34f26aec02edfc9b6e92f8ec9a6902e8f9d549b2da8b25f4ba4",
+        "target_sha256": "bc629026e090f282987b62145ad5c52360a7fe98fcebf710ba39ce20698f5fe0"
       },
       "events:arc_gangnam_real_estate_father_passed:/title": {
         "source_sha256": "f1d251d38ecf4d378496d041469f81990e0cf0add4e64d8fe7c8ef04410fa272",
@@ -164554,8 +164554,8 @@
         "target_sha256": "d5b9a3d096b5af6adfe6cf5cc4d1139c86226889795fca94f3dfdddd0024245e"
       },
       "events:arc_36_reality_check:/choices/0/result_text": {
-        "source_sha256": "7ab4f992edd858a5f3a041d2a620c4fd374f9b14fc8b29ddbae208eedd0305a0",
-        "target_sha256": "d280f7dd9b86760edd0698934550f9ae8c39f14bdfa9356b95845305b9035827"
+        "source_sha256": "eb8de3c6cb59100c33b3e764b5b0ed2ffc6d42c5e7b876a18a8df62fc920376e",
+        "target_sha256": "9060393658aa7fd37fdd8e9320cb02e0b84a1f8ee6ccc9b7964c98b200cfc53e"
       },
       "events:arc_36_reality_check:/choices/0/text": {
         "source_sha256": "80cffcff702a9a89d9f825000404610ab9ca48702542df2461bf1457aaa3498a",
@@ -164570,8 +164570,8 @@
         "target_sha256": "40123d9e8898ff324b88b7e3bb269a68ecd8b69aac488e6c6b94b22dce1d9755"
       },
       "events:arc_36_reality_check:/choices/2/result_text": {
-        "source_sha256": "646af21c172df894a5b94ef048b2f2dbebf83bd87e70f709768df2e545232edc",
-        "target_sha256": "485f086dabc46528f60c8485c0a419ad65b2ce11566b7d4ad448c31956f562cf"
+        "source_sha256": "de1ef130150928187f321a89b5075f62169ea6bd0b7f8402236bb000572c88a5",
+        "target_sha256": "77ea1f37bb453a2e08999939fb12463337b9f25cbad3e465116cb908f48d4495"
       },
       "events:arc_36_reality_check:/choices/2/text": {
         "source_sha256": "03f79de60799bfb0336b87b712d6dc0434a9162852d42caac94742f986c91dcf",
@@ -164954,8 +164954,8 @@
         "target_sha256": "daaf01c3d18d7fc4454ceb5fe789c60fd16324e2b04c582b7014c2fb1a95a70a"
       },
       "events:arc_final_stretch:/description": {
-        "source_sha256": "2826150e0ed720e6030a1e7320b09f40fd3c9651c08e826063aa2b8ace8bd2ea",
-        "target_sha256": "55208255a032153af40073685cc1b25f4b43f45149bb1d922bba3f2d6a5f24f6"
+        "source_sha256": "3c2f7233947f931c67f5e24b6951aac9e3cfab72ff19857f0d616e2b29d0f0e1",
+        "target_sha256": "278963d88821b5258f51e9b3979c4bf768d3ba9a6478dc0825d90e2eae99610a"
       },
       "events:arc_final_stretch:/title": {
         "source_sha256": "f34a30c2288b537d351581cd2b38010b43863fceb75063d09c018d84901368b9",
@@ -181472,8 +181472,8 @@
         "target_sha256": "0b081e1abaf9420a354c5e911140cbacc245da56412787e568ee5d5714623d13"
       },
       "events:arc_35_birthday:/description": {
-        "source_sha256": "9483daa64199b720be3ea60031919b161c76bdecf3c6991a8840211d1db3c977",
-        "target_sha256": "8693faafa707ad66d05c3dbf89978a89ed729017b4480568d4538f3be400a250"
+        "source_sha256": "2046f68aa316fb601fe116e7bced1a5e0dbda1f41c30a909293b5754370c1579",
+        "target_sha256": "1fac6edfbb776c5e5d6a1ef29198aa8411469918fd13dbb396c62693fd25d0f2"
       },
       "events:arc_35_birthday:/title": {
         "source_sha256": "bab6a1564d25c14733d870aadcb1e8efe50ab89aadf64ff4421f700019166fe0",
@@ -191532,8 +191532,8 @@
         "target_sha256": "567256581cd0332e01236379ceceaa609442a83c93973ed27e138c54074b5676"
       },
       "events:landlord_rent_up:/choices/1/result_text": {
-        "source_sha256": "98dce2192aea28ffb5cac0c42e9c6927fef85d8b9ffea9c9d8730431180bf995",
-        "target_sha256": "ad385d317bffb455f7edd31e996f20f877bde15732020b5a1c9aad27d6b9d4ac"
+        "source_sha256": "09aa5cb940e6d07b6cc22a917b58b395d8881e15beb0c9f305f8dd57c97e4dd2",
+        "target_sha256": "d5afb53a90a96a998c4bc85d48f03644d46fd29b8ec8b41aabbda29d4986a495"
       },
       "events:landlord_rent_up:/choices/1/text": {
         "source_sha256": "f3055b60124985e359daca3fe58585388081036293d4bb0d50374fc0b37f9103",
@@ -197600,16 +197600,16 @@
         "target_sha256": "9467a0c295aab096209a8fdb23cfaf8b9d7e272dfbc667307880625afb67d758"
       },
       "events:story_four_year:/choices/0/result_text": {
-        "source_sha256": "374fe99996d05a6aea48d97ace571265f01e6012b614d9df86b333e9765e47d0",
-        "target_sha256": "30c1f3ccaec5601d166078bb99e8b278989b5eb220d045fd90b697b8a7afa9f0"
+        "source_sha256": "83eda44c471e643467dcfda6c0c45b0d9334f8c478693940e7fbf9fd1664a5ae",
+        "target_sha256": "f850160657b17634af94a5dcad52c0c8692df56ac4f1af4dcc106e548f72cb0a"
       },
       "events:story_four_year:/choices/0/text": {
         "source_sha256": "ebe73b54628c7df66a4f7bf475cd5f045e226a15c2b8406957e208d02da26f79",
         "target_sha256": "3f474d08335ff59eee6f501ae96b1f4ea3ba5dfac19e50a3ca5956b1ee628d74"
       },
       "events:story_four_year:/choices/1/result_text": {
-        "source_sha256": "6978cdefbdb619991740af5f606e28254f14bf018a316d281cf8b064a6a5036a",
-        "target_sha256": "07e7fa3037c6afcf881947fd6e6673a0a6095ee70334371be3c91f1373ba4acc"
+        "source_sha256": "d474fac9f03c7a2fe43f50f9d70f863fce7a4d1d11b2991c6477a9452cf0f7d5",
+        "target_sha256": "6b60018edf6a2fa7c85d33374d05def9eb63fe12a130c21260566cef8c1a0a7a"
       },
       "events:story_four_year:/choices/1/text": {
         "source_sha256": "f32f520efb9b0d72198ffed343008b4d66ee8249fda4fb27a82f1004f849ca41",
@@ -198740,8 +198740,8 @@
         "target_sha256": "522dcb5b2db55dde8fe46262bbcc7423107245b556fc568fa1dcef6eaa30a5f5"
       },
       "events:bihon_economics_cold:/description": {
-        "source_sha256": "d5191d81cb9d11e446cfc0078c1955ce73d0317cf96e49491937f77c2cb7bf06",
-        "target_sha256": "9a6d84f82026972370aa624e1e4b7aa27af5b49d95160138f54257221e342ff5"
+        "source_sha256": "3d0cf10a5475b9a6b404332985adf6a69701ec877f4f27a346585aee10e53e0d",
+        "target_sha256": "b20a50765fa4aa722e6cc23f5cfa982b2ec5100aa86115f717853d552b1922ec"
       },
       "events:bihon_economics_cold:/title": {
         "source_sha256": "b817145a9351b4a1f44017953fb3fd883c5d1fbaa3afd9ecf85a6dd846179937",
@@ -223988,8 +223988,8 @@
         "target_sha256": "75ac4a6f5e016769c6ddbf07b4014b42251ffa13121aef196716879b367753ba"
       },
       "events:arc_gangnam_real_estate:/choices/1/result_text": {
-        "source_sha256": "2d78a49038d67b2636a8d4be9ede4b7cdc7d2e1e54d8a7be6122d6cda69a6101",
-        "target_sha256": "01d9e8bf8c53f8485cc3ef9420e0330f92992bd7617f7bd15698d9adef98e0e4"
+        "source_sha256": "c02935cee728d8df3145158f3c7aa0544fbcbcfe9eb6b0450e7690c4c94ea027",
+        "target_sha256": "fd04777d5506950576f41ed0fdff33b6a2b4f342d744f53cfcf190b76eab7372"
       },
       "events:arc_gangnam_real_estate:/choices/1/text": {
         "source_sha256": "df9effdd6ea6483086b49a8e9c8e8645e6c4cbc6873e5c1a6d547d26d9aacb41",
@@ -224004,8 +224004,8 @@
         "target_sha256": "0d8821682e925fd01e4e356555dfebfa81fcbaca3f6624d95c4de18b0b4f9032"
       },
       "events:arc_gangnam_real_estate:/description": {
-        "source_sha256": "cabd675a9d37adfa2d0382b79f4d573e2e8a5639361a11390d2e4bae7c6bbd81",
-        "target_sha256": "a17660fac14fb315dda26634e453b5d90d27a919d7dcdbd0b608e4e0c1632791"
+        "source_sha256": "bc3578b99844c34f26aec02edfc9b6e92f8ec9a6902e8f9d549b2da8b25f4ba4",
+        "target_sha256": "00ac8b0995312611788cba80a47621460e633bdd154321c28330e2ee055b975c"
       },
       "events:arc_gangnam_real_estate:/title": {
         "source_sha256": "f1d251d38ecf4d378496d041469f81990e0cf0add4e64d8fe7c8ef04410fa272",
@@ -224020,8 +224020,8 @@
         "target_sha256": "75ac4a6f5e016769c6ddbf07b4014b42251ffa13121aef196716879b367753ba"
       },
       "events:arc_gangnam_real_estate_father_passed:/choices/1/result_text": {
-        "source_sha256": "2d78a49038d67b2636a8d4be9ede4b7cdc7d2e1e54d8a7be6122d6cda69a6101",
-        "target_sha256": "01d9e8bf8c53f8485cc3ef9420e0330f92992bd7617f7bd15698d9adef98e0e4"
+        "source_sha256": "c02935cee728d8df3145158f3c7aa0544fbcbcfe9eb6b0450e7690c4c94ea027",
+        "target_sha256": "fd04777d5506950576f41ed0fdff33b6a2b4f342d744f53cfcf190b76eab7372"
       },
       "events:arc_gangnam_real_estate_father_passed:/choices/1/text": {
         "source_sha256": "df9effdd6ea6483086b49a8e9c8e8645e6c4cbc6873e5c1a6d547d26d9aacb41",
@@ -224036,8 +224036,8 @@
         "target_sha256": "0d8821682e925fd01e4e356555dfebfa81fcbaca3f6624d95c4de18b0b4f9032"
       },
       "events:arc_gangnam_real_estate_father_passed:/description": {
-        "source_sha256": "cabd675a9d37adfa2d0382b79f4d573e2e8a5639361a11390d2e4bae7c6bbd81",
-        "target_sha256": "a17660fac14fb315dda26634e453b5d90d27a919d7dcdbd0b608e4e0c1632791"
+        "source_sha256": "bc3578b99844c34f26aec02edfc9b6e92f8ec9a6902e8f9d549b2da8b25f4ba4",
+        "target_sha256": "00ac8b0995312611788cba80a47621460e633bdd154321c28330e2ee055b975c"
       },
       "events:arc_gangnam_real_estate_father_passed:/title": {
         "source_sha256": "f1d251d38ecf4d378496d041469f81990e0cf0add4e64d8fe7c8ef04410fa272",
@@ -224620,8 +224620,8 @@
         "target_sha256": "ce5d6065431d83d2be353e53ee232ad4236cdd9b3480bfd893a79812b453ef23"
       },
       "events:arc_36_reality_check:/choices/0/result_text": {
-        "source_sha256": "7ab4f992edd858a5f3a041d2a620c4fd374f9b14fc8b29ddbae208eedd0305a0",
-        "target_sha256": "d4bb4519ee88b02ea5390f83a4381878be4294b8815b32755d02581c670d0d6f"
+        "source_sha256": "eb8de3c6cb59100c33b3e764b5b0ed2ffc6d42c5e7b876a18a8df62fc920376e",
+        "target_sha256": "6df3786b02f4b16797102278e1e19eb87d8841542177cfeecef651708584388f"
       },
       "events:arc_36_reality_check:/choices/0/text": {
         "source_sha256": "80cffcff702a9a89d9f825000404610ab9ca48702542df2461bf1457aaa3498a",
@@ -224636,8 +224636,8 @@
         "target_sha256": "7e7b0468f759ce11a3a9bd946bb249e5097739c1938a8c2b242a18b0eb01f484"
       },
       "events:arc_36_reality_check:/choices/2/result_text": {
-        "source_sha256": "646af21c172df894a5b94ef048b2f2dbebf83bd87e70f709768df2e545232edc",
-        "target_sha256": "e1fdff22f552d6f0bf53ea8e5803b62a729ed20d6ca7bce932526db15426fca3"
+        "source_sha256": "de1ef130150928187f321a89b5075f62169ea6bd0b7f8402236bb000572c88a5",
+        "target_sha256": "e9830edcb84d7e63b73752e35ea2513b2ed3a6150a7be6442a9dbe2342b0a6ca"
       },
       "events:arc_36_reality_check:/choices/2/text": {
         "source_sha256": "03f79de60799bfb0336b87b712d6dc0434a9162852d42caac94742f986c91dcf",
@@ -225020,8 +225020,8 @@
         "target_sha256": "935a86f6f54aca1b72daa6d60ca48ef459d3c7d57b95ba6c5d8f0ffb010dea28"
       },
       "events:arc_final_stretch:/description": {
-        "source_sha256": "2826150e0ed720e6030a1e7320b09f40fd3c9651c08e826063aa2b8ace8bd2ea",
-        "target_sha256": "db66c3097fab7f695d2b74586b9ede6c60de65c998acb312d4616bf859694dde"
+        "source_sha256": "3c2f7233947f931c67f5e24b6951aac9e3cfab72ff19857f0d616e2b29d0f0e1",
+        "target_sha256": "e49876bd647a72ffe6da92bf38c40b694a599660ec46ae7b2eba2e308d6ae95c"
       },
       "events:arc_final_stretch:/title": {
         "source_sha256": "f34a30c2288b537d351581cd2b38010b43863fceb75063d09c018d84901368b9",
@@ -235749,7 +235749,7 @@
       }
     }
   },
-  "accepted_sha256": "a26a2aa179229987974e4e7e447d81d80e0fd3d87b53550a503e0525185b8084",
+  "accepted_sha256": "1c089e67703dd6a292a530798fb55cad336e3c8fabe59071e69c68ab1c269fb2",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {
