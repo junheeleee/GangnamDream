@@ -527,5 +527,20 @@
         "result_text": "He cleared the message field. On the next blank line, {name} wrote today’s date."
       }
     ]
+  },
+  {
+    "id": "story_startup_bank_offer",
+    "title": "Two signatures",
+    "description": "On the left side of the bank counter, Minjun laid the cofounder agreement his acquaintance had sent him. Beside it he opened a loan application in his own name. The signature lines were still blank.\n\nAmount requested: three million won. At his current credit grade, a month’s interest came to {startup_credit_interest}. The rate would be set again each month. He turned the cofounder agreement face down and drew the application closer.",
+    "choices": [
+      {
+        "text": "Borrow three million won in my name",
+        "result_text": "The bank stamped the page. Three million won appeared in his account, with a new loan account beside it. He turned the cofounder agreement face up again."
+      },
+      {
+        "text": "Hand back the application and leave",
+        "result_text": "The signature line stayed blank. He folded the cofounder agreement and put it in his pocket."
+      }
+    ]
   }
 ]

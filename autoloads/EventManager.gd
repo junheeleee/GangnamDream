@@ -121,6 +121,7 @@ func _load_director_rules() -> void:
 
 func _rebuild_follow_up_targets() -> void:
 	_follow_up_target_ids.clear()
+	var independent: Dictionary = director_rules.get("scope", {}).get("independent_choice_targets", {})
 	for event in DataRegistry.events:
 		var event_follow_up := str(event.get("follow_up_event", ""))
 		if not event_follow_up.is_empty():
@@ -128,7 +129,8 @@ func _rebuild_follow_up_targets() -> void:
 		for choice_value in event.get("choices", []):
 			var choice: Dictionary = choice_value
 			var immediate_target := str(choice.get("follow_up_event", ""))
-			if not immediate_target.is_empty():
+			# An optional introduction can also lead to an independently drawn event.
+			if not immediate_target.is_empty() and independent.get(event.get("id")) != immediate_target:
 				_follow_up_target_ids[immediate_target] = true
 			for deferred_value in DataRegistry.deferred_follow_ups(choice):
 				var target := str((deferred_value as Dictionary).get("event_id", ""))

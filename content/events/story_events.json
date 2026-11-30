@@ -1356,5 +1356,46 @@
         "effects": {}
       }
     ]
+  },
+  {
+    "id": "story_startup_bank_offer",
+    "title": "서명 두 곳",
+    "description": "은행 창구 왼쪽에 지인이 보낸 공동창업 계약서 사본을 놓았다. 그 옆에 민준 이름으로 뽑은 대출 신청서를 폈다. 서명 칸에는 아직 잉크 자국이 없었다.\n\n신청 금액 300만원. 이번 달 신용등급으로 계산한 한 달 이자는 {startup_credit_interest}. 금리는 매달 다시 정해진다. 민준은 공동창업 계약서를 뒤집고 오른쪽 종이를 당겼다.",
+    "choices": [
+      {
+        "text": "내 이름으로 300만원을 빌린다",
+        "result_text": "은행 도장이 먼저 찍혔다. 통장에 들어온 300만원 옆에 대출 계좌가 하나 생겼다. 민준은 뒤집어 둔 계약서를 다시 폈다.",
+        "effects": {},
+        "flags": [
+          "startup_credit_reviewed"
+        ],
+        "follow_up_event": "startup_opportunity"
+      },
+      {
+        "text": "신청서를 돌려주고 나온다",
+        "result_text": "서명 칸은 하얗게 남았다. 민준은 지인의 계약서만 접어 주머니에 넣었다.",
+        "effects": {},
+        "flags": [
+          "startup_credit_reviewed"
+        ]
+      }
+    ],
+    "background": "bank_loan_counter_day",
+    "portrait": "player_normal",
+    "direction": {
+      "pace": "beat"
+    },
+    "category": "story",
+    "rarity": "story",
+    "weight": 0,
+    "hidden": true,
+    "conditions": {
+      "min_turn": 9999
+    },
+    "tags": [
+      "story",
+      "finance"
+    ],
+    "cooldown": 0
   }
 ]

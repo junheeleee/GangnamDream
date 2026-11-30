@@ -7291,33 +7291,30 @@ func _full_story_easter_egg_id() -> String:
 func _full_story_startup_offer_id() -> String:
 	if not FULL_STORY_FLOW.is_full_run() or GameState.turn < 97 or GameState.turn > 144:
 		return ""
-	if not GameState.flags.get("arc_ch1_startup_idea_seen", false) \
-			or not GameState.flags.get("pending_spec_found_done", false) \
+	if not GameState.startup_preparation_read() \
+			or GameState.flags.get("startup_joined", false) \
 			or GameState.flags.get("startup_founded", false) \
 			or GameState.flags.get("joined_startup", false):
 		return ""
-	var idea_read := false
-	var specialization_read := false
 	var capital_week := 0
+	var credit_week := 0
 	var reads: Dictionary = FULL_STORY_FLOW.snapshot().get("read_receipts", {})
 	for week in reads:
 		for entry in reads[week]:
 			match entry.get("event_id"):
 				"drama_startup_offer":
 					return ""
+				"story_startup_bank_offer":
+					credit_week = int(week)
 				"startup_opportunity":
 					if entry.get("choice_index") != 1:
 						return ""
 					capital_week = int(week)
-				"arc_ch1_startup_first_idea":
-					idea_read = true
-				"arc_spec_found":
-					specialization_read = true
-	if not (idea_read and specialization_read):
-		return ""
 	if capital_week == 0 and EventManager.deferred_event_is_eligible("startup_opportunity"):
 		return "startup_opportunity"
-	if not GameState.current_job.is_empty() and GameState.turn >= capital_week + 4 \
+	if capital_week == 0 and credit_week == 0 and GameState.can_finance_startup():
+		return "story_startup_bank_offer"
+	if not GameState.current_job.is_empty() and GameState.turn >= maxi(capital_week, credit_week) + 4 \
 			and EventManager.deferred_event_is_eligible("drama_startup_offer"):
 		return "drama_startup_offer"
 	return ""

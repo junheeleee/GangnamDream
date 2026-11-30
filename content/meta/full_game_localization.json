@@ -84912,7 +84912,7 @@
         "target_sha256": "d93d65be66c6e040a15e6eebe18b8251cd98a18129162abe3f528e680aff52e0"
       },
       "events:startup_first_user_traction:/description": {
-        "source_sha256": "4598828c4d1a498a5e12f0e1a3ad0796f244e16edcd8f8b9fd36ee8137d4fbab",
+        "source_sha256": "79fff4efb29b0543ca8650a13741774513e2b10e306b4248be260ef33a0a4085",
         "target_sha256": "214da466ba5168a3ad359c8644ff2685b2f26c2c21309884adf373ee30ad8c60"
       },
       "events:startup_first_user_traction:/title": {
@@ -115642,6 +115642,30 @@
       "events:habit_portfolio_regular:/description_if_known/last_board_concentrated": {
         "source_sha256": "6dc51fa380163d2b047487e49a6816a5270b668a42a339eea10b225e9d8c2aa0",
         "target_sha256": "29168983787316ce010053751461ce91f937bbebb4c7daf2d57baa5268799359"
+      },
+      "events:story_startup_bank_offer:/title": {
+        "source_sha256": "599e6bb33129a5f71a7cfa116bcba26b31eec370b8b9a688372cfe0669522131",
+        "target_sha256": "5492109b6d67eebc977ccf88974c83b73948d7d8fa89a0accb9a00798b20f4ec"
+      },
+      "events:story_startup_bank_offer:/description": {
+        "source_sha256": "51e887e5548f017d783bfcf6b41690f237fece67b3d012671d0dde506ec58b3c",
+        "target_sha256": "c27e4a773ae21bb6c90eb7607d944bb1bee808845cd9e57ea27e84462127f2e2"
+      },
+      "events:story_startup_bank_offer:/choices/0/text": {
+        "source_sha256": "099496338863099d9c646fbc375e96cae570b9592614a3957494bc9386150e81",
+        "target_sha256": "46c5f9932e180ba22f2e0a89fe3aa2f07b52f67ceaae14668e159e2b21150d4c"
+      },
+      "events:story_startup_bank_offer:/choices/0/result_text": {
+        "source_sha256": "2fc7ed6ba4e9df9cb06a4aead5469e20f5ae631677c9344cfe08b8f0de82acc6",
+        "target_sha256": "f9d88ec67032e99a25fa4f4e87ab61edd840fbcffdefe045e5e6bec616308c32"
+      },
+      "events:story_startup_bank_offer:/choices/1/text": {
+        "source_sha256": "71ca8d3ca22734658d3ade0e070b4394582ceb23441ae0e719ea8f90c5896950",
+        "target_sha256": "6672b9936664e8eb10d410f470697685be374761fa729a780367a1aa11310949"
+      },
+      "events:story_startup_bank_offer:/choices/1/result_text": {
+        "source_sha256": "e3ea2f8f2048758284ed55681fb4bed4a5b7825e20cd50d1d92dbb6c4d9acbc8",
+        "target_sha256": "6a676a0270b35529bdaad4c5a65e4f60e6ce07961ac7aeffcc5009227d71b59f"
       }
     },
     "zh-CN": {
@@ -138222,8 +138246,8 @@
         "target_sha256": "1b1fd378f7c060519c2a7fffe525f1eecd9c3c6b255960a68bb73df1b8d43f4a"
       },
       "events:startup_first_user_traction:/description": {
-        "source_sha256": "4598828c4d1a498a5e12f0e1a3ad0796f244e16edcd8f8b9fd36ee8137d4fbab",
-        "target_sha256": "a64ac767f27aa344ec5a75c4724ce51013f3b1a52ffc140ad6fc493b7f5feabc"
+        "source_sha256": "79fff4efb29b0543ca8650a13741774513e2b10e306b4248be260ef33a0a4085",
+        "target_sha256": "3361418cf2c1e93cd946fb5b250debfcb5217db3801bda74b222b4743dfb7091"
       },
       "events:startup_first_user_traction:/title": {
         "source_sha256": "823c76eaaadbe2dbcb53310271ebd505dc9461b848e4d2899b84f2e626552d4b",
@@ -175620,6 +175644,30 @@
       "events:habit_portfolio_regular:/description_if_known/last_board_concentrated": {
         "source_sha256": "6dc51fa380163d2b047487e49a6816a5270b668a42a339eea10b225e9d8c2aa0",
         "target_sha256": "c91da3e5a8e037eefcfa4648a4134f3dac22dee12817307569af797fb0bd0084"
+      },
+      "events:story_startup_bank_offer:/title": {
+        "source_sha256": "599e6bb33129a5f71a7cfa116bcba26b31eec370b8b9a688372cfe0669522131",
+        "target_sha256": "bfcf602db1f0e0822423fcef2268a189e5456ffc7f1fd9296a6d36876f8a7ed7"
+      },
+      "events:story_startup_bank_offer:/description": {
+        "source_sha256": "51e887e5548f017d783bfcf6b41690f237fece67b3d012671d0dde506ec58b3c",
+        "target_sha256": "e1e253c0407130ff7fb799e4894598929817fe5416d20e705ab2739303c53e01"
+      },
+      "events:story_startup_bank_offer:/choices/0/text": {
+        "source_sha256": "099496338863099d9c646fbc375e96cae570b9592614a3957494bc9386150e81",
+        "target_sha256": "d7cb2b95cbd93f21287bf5d0dbb1c5bdc2c70bc40e0a8e41aba92c744aff374a"
+      },
+      "events:story_startup_bank_offer:/choices/0/result_text": {
+        "source_sha256": "2fc7ed6ba4e9df9cb06a4aead5469e20f5ae631677c9344cfe08b8f0de82acc6",
+        "target_sha256": "cb58bc64172159aeba46c7d2449b0ad7a27efae8cabf27cc8647a465d5092d79"
+      },
+      "events:story_startup_bank_offer:/choices/1/text": {
+        "source_sha256": "71ca8d3ca22734658d3ade0e070b4394582ceb23441ae0e719ea8f90c5896950",
+        "target_sha256": "bd083740a8c1e27aee8a8a4e1e46c55abc55a38d4b93f33b49d961f7872278ed"
+      },
+      "events:story_startup_bank_offer:/choices/1/result_text": {
+        "source_sha256": "e3ea2f8f2048758284ed55681fb4bed4a5b7825e20cd50d1d92dbb6c4d9acbc8",
+        "target_sha256": "c58c80342f4f68e749791ae168f4f42a548c68326ff9902cae765d96666fd220"
       }
     },
     "zh-TW": {
@@ -198200,8 +198248,8 @@
         "target_sha256": "4c7ab19c7503f1da33e056883da86ba9d533ab61e95e2bba25cb29db6674e5fa"
       },
       "events:startup_first_user_traction:/description": {
-        "source_sha256": "4598828c4d1a498a5e12f0e1a3ad0796f244e16edcd8f8b9fd36ee8137d4fbab",
-        "target_sha256": "8b28deccd49cea0a5cf5802300939b432fe61e66c6f6566e6b7a09403fc22fed"
+        "source_sha256": "79fff4efb29b0543ca8650a13741774513e2b10e306b4248be260ef33a0a4085",
+        "target_sha256": "aa9ead98ed69d8c05993545eea81155254f7bd60d5a562410f89400d6c7dab77"
       },
       "events:startup_first_user_traction:/title": {
         "source_sha256": "823c76eaaadbe2dbcb53310271ebd505dc9461b848e4d2899b84f2e626552d4b",
@@ -235598,10 +235646,34 @@
       "events:habit_portfolio_regular:/description_if_known/last_board_concentrated": {
         "source_sha256": "6dc51fa380163d2b047487e49a6816a5270b668a42a339eea10b225e9d8c2aa0",
         "target_sha256": "669e7340b7e8bfb0398350c53a237db0bbb3be9fc9ab72a1c3d08d99cf20c9ed"
+      },
+      "events:story_startup_bank_offer:/title": {
+        "source_sha256": "599e6bb33129a5f71a7cfa116bcba26b31eec370b8b9a688372cfe0669522131",
+        "target_sha256": "a1d024cea9fc6239cb1ace4691ccf5f9c565d5bb80270219f60fb211bf640f39"
+      },
+      "events:story_startup_bank_offer:/description": {
+        "source_sha256": "51e887e5548f017d783bfcf6b41690f237fece67b3d012671d0dde506ec58b3c",
+        "target_sha256": "f90cc5c6937623da1fc1c516f656f1b07f00966b355a64ea8042f8e5dc695c76"
+      },
+      "events:story_startup_bank_offer:/choices/0/text": {
+        "source_sha256": "099496338863099d9c646fbc375e96cae570b9592614a3957494bc9386150e81",
+        "target_sha256": "dce606e754bc1495c06774588e73cd43f7bac681a5e42192d2c787c26f980d45"
+      },
+      "events:story_startup_bank_offer:/choices/0/result_text": {
+        "source_sha256": "2fc7ed6ba4e9df9cb06a4aead5469e20f5ae631677c9344cfe08b8f0de82acc6",
+        "target_sha256": "b8007d32000ee7a7fc4b4e1fe74effea12bf4ab81a35fdfd70058e58f0cdc367"
+      },
+      "events:story_startup_bank_offer:/choices/1/text": {
+        "source_sha256": "71ca8d3ca22734658d3ade0e070b4394582ceb23441ae0e719ea8f90c5896950",
+        "target_sha256": "2ea13a4c5b78a391c7d881848b643ed99874dbc3d3cdaf5045d2ea513fa0a6c9"
+      },
+      "events:story_startup_bank_offer:/choices/1/result_text": {
+        "source_sha256": "e3ea2f8f2048758284ed55681fb4bed4a5b7825e20cd50d1d92dbb6c4d9acbc8",
+        "target_sha256": "29d20d7d0e9879762a3d3fa1f4fdc27fd3f709d9125606072329df4e8805726c"
       }
     }
   },
-  "accepted_sha256": "7a0e7656f7c40edf5706d7a711686ac17a4f544bcc2188134d2b806d4b965bc3",
+  "accepted_sha256": "348d77fc563dfd21e1b3bffeaa8f6ddd938504af2da3ab5fc79a708d9adec9f5",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {

@@ -28,8 +28,9 @@ EXPECTED_BRIDGE_RANDOM = 19
 # Core V2's authored hidden beats include the First Bill fragments plus the
 # fresh-only application Send and pre-plan calculation. They are reached by
 # runtime substitution or bundle/story links, never by the random director.
-EXPECTED_REGISTERED_EVENTS = 1717
+EXPECTED_REGISTERED_EVENTS = 1718
 EXPECTED_DIRECT_ONLY_EVENTS = {
+    "story_startup_bank_offer",
     "story_month_cash_note",
     "story_month_cash_help",
     "arc_y3_father_avoidance_document",
@@ -239,6 +240,7 @@ def is_catalog_random(event: dict[str, Any]) -> bool:
 
 
 def follow_up_targets(events: list[dict[str, Any]]) -> set[str]:
+    independent = json.loads(MANIFEST.read_text(encoding="utf-8"))["scope"].get("independent_choice_targets", {})
     targets: set[str] = set()
     for event in events:
         direct = str(event.get("follow_up_event", ""))
@@ -248,7 +250,7 @@ def follow_up_targets(events: list[dict[str, Any]]) -> set[str]:
             if not isinstance(choice, dict):
                 continue
             target = str(choice.get("follow_up_event", ""))
-            if target:
+            if target and independent.get(event.get("id")) != target:
                 targets.add(target)
             targets.update(deferred_target_ids(choice))
     return targets

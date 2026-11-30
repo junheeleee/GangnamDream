@@ -33,6 +33,7 @@ func _ready() -> void:
 	_check_item_gated_opportunity_fallback()
 	_check_investment_cash_receipts()
 	_check_loan_cash_conservation()
+	_check_startup_credit_choices()
 	_check_legacy_save_and_reload()
 	_check_atomic_rollback()
 
@@ -549,6 +550,56 @@ func _check_investment_cash_receipts() -> void:
 		"margin call did not credit rounded liquidation proceeds and erase position")
 	_expect_whole_serialized("margin-call liquidation")
 	investment.free()
+
+
+func _check_startup_credit_choices() -> void:
+	var flow = preload("res://systems/FullStoryFlow.gd")
+	var credit: Dictionary = DataRegistry.find_event("story_startup_bank_offer")
+	var contract: Dictionary = DataRegistry.find_event("startup_opportunity")
+	var menu = MAIN_GAME_SCRIPT.new()
+	for sign_contract in [false, true]:
+		_fresh()
+		GameState.turn = 99
+		GameState.monthly_income = 2_240_000
+		GameState.investment_skill = 35
+		GameState.reputation = 30
+		GameState.flags[flow.STATE_KEY] = {"profile": flow.PROFILE_FULL, "read_receipts": {
+			"30": [{"event_id": "arc_ch1_startup_first_idea", "choice_index": 0}],
+			"82": [{"event_id": "arc_spec_found", "choice_index": 0}]}}
+		GameState.flags["arc_ch1_startup_idea_seen"] = true
+		GameState.flags["pending_spec_found_done"] = true
+		GameState.money = 1_999_999
+		_expect(not GameState.choice_available(credit, credit.choices[0]),
+			"loan qualified without the two million balance required to reach the original offer")
+		GameState.money = 2_000_000
+		GameState.loans["bank"] = GameState.get_loan_limit("bank")
+		_expect(not GameState.apply_choice(credit, credit.choices[0]) and GameState.money == 2_000_000,
+			"a capped bank account borrowed a second principal")
+		GameState.loans.erase("bank")
+		_expect(menu._full_story_startup_offer_id() == credit.id,
+			"eligible founder could not reach the bank from a quiet week")
+		var before_assets: float = GameState.get_total_asset_value()
+		_expect(GameState.apply_choice(credit, credit.choices[0]), "bank refused funded application")
+		_expect(GameState.money == 5_000_000 and GameState.loans.get("bank") == 3_000_000
+			and GameState.get_total_asset_value() == before_assets
+			and not GameState.flags.get("startup_founded", false),
+			"borrowing changed net worth or signed for equity")
+		_expect(not GameState.apply_choice(credit, credit.choices[0]),
+			"resume duplicated the loan")
+		_expect(EventManager.deferred_event_is_eligible(contract.id)
+			and GameState.apply_choice(contract, contract.choices[0 if sign_contract else 1]),
+			"original cofounder decision was not independently usable after borrowing")
+		var balance: float = 2_000_000 if sign_contract else 5_000_000
+		_expect(GameState.money == balance and GameState.flags.get("startup_founded", false) == sign_contract,
+			"contract signature and three million payment diverged")
+		var interest := GameState.get_monthly_loan_interest()
+		var living_cost: float = GameState.get_housing_expense()
+		var income: float = GameState.get_monthly_payable_income()
+		GameState.apply_monthly_pressure()
+		_expect(interest > 0 and GameState.money == balance + income - living_cost - interest
+			and GameState.loans.get("bank") == 3_000_000,
+			"first monthly statement did not charge the loan independently of equity")
+	menu.free()
 
 
 func _check_loan_cash_conservation() -> void:

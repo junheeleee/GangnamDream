@@ -1282,6 +1282,40 @@ func get_loan_name(product: String) -> String:
 		str(info.get("name_en", info.get("name", product)))
 	)
 
+const STARTUP_BANK_PRINCIPAL := 3_000_000.0
+
+
+func startup_preparation_read() -> bool:
+	if not flags.get("arc_ch1_startup_idea_seen", false) or not flags.get("pending_spec_found_done", false):
+		return false
+	var flow = load("res://systems/FullStoryFlow.gd")
+	var reads: Dictionary = flow.snapshot().get("read_receipts", {})
+	var idea := false
+	var specialization := false
+	for week_reads in reads.values():
+		for entry in week_reads:
+			match entry.get("event_id"):
+				"arc_ch1_startup_first_idea":
+					idea = true
+				"arc_spec_found":
+					specialization = true
+	return idea and specialization
+
+
+func can_finance_startup() -> bool:
+	if not _full_story_run() or turn < 97 or turn > 144 \
+			or flags.get("startup_credit_reviewed", false) or flags.get("joined_startup", false) \
+			or flags.get("startup_joined", false) or not startup_preparation_read():
+		return false
+	var terms: Dictionary = DataRegistry.find_event("startup_opportunity").get("conditions", {}).duplicate()
+	var reserve_gate: float = float(terms.get("min_money", INF))
+	terms.erase("min_money")
+	var bank_balance := float(loans.get("bank", 0.0))
+	return money < reserve_gate and money + STARTUP_BANK_PRINCIPAL >= reserve_gate \
+			and bank_balance + STARTUP_BANK_PRINCIPAL <= get_loan_limit("bank") \
+			and EventManager._check_conditions(terms)
+
+
 func leave_current_job(voluntary: bool) -> bool:
 	if current_job.is_empty():
 		return false
@@ -1994,6 +2028,8 @@ func choice_available(event: Variant, choice: Variant) -> bool:
 	if not event is Dictionary or not choice is Dictionary:
 		return false
 	var authored: Dictionary = choice
+	if event.get("id") == "story_startup_bank_offer" and authored.get("follow_up_event") == "startup_opportunity":
+		return can_finance_startup()
 	if event.get("id") == "drama_startup_offer" and "joined_startup" in authored.get("flags", []) \
 			and _full_story_run() and (current_job.is_empty() or flags.get("joined_startup", false)):
 		return false
@@ -2073,6 +2109,9 @@ func apply_choice(event, authored_choice) -> bool:
 	# logs, deferred callbacks, flags, and every stat/relationship surface.
 	if is_expression_choice(choice):
 		return true
+	if event.get("id") == "story_startup_bank_offer" and receipt_choice_index == 0:
+		if not borrow("bank", STARTUP_BANK_PRINCIPAL):
+			return false
 	if not event.is_empty() and event.has("id"):
 		events_seen += 1
 		EventManager.register_directed_event(event)
@@ -4224,6 +4263,9 @@ func notebook_motive_sentence() -> String:
 	return LocaleManager.ui("30억. 5년 안에.", "Three billion won. Five years.")
 
 func format_event_text(text: String, include_player_name: bool = true) -> String:
+	if text.contains("{startup_credit_interest}"):
+		var interest := settle_cash(STARTUP_BANK_PRINCIPAL * get_loan_rate("bank"))
+		text = text.replace("{startup_credit_interest}", LocaleManager.format_whole_won(int(interest)))
 	if text.contains("{month_cash_entry}"):
 		var view: Dictionary = flags.get("full_story_month_cash_view", {})
 		text = text.replace("{month_cash_entry}", MONTH_CASH_RECALL.entry_text(view.get("followup", {})))

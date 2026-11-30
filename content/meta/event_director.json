@@ -4,7 +4,8 @@
     "excluded_id_prefixes": [
       "arc_"
     ],
-    "exclude_follow_up_targets": true
+    "exclude_follow_up_targets": true,
+    "independent_choice_targets": {"story_startup_bank_offer": "startup_opportunity"}
   },
   "default_policy": {
     "once_per_run": true,

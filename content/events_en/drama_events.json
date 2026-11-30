@@ -491,7 +491,7 @@
   {
     "id": "startup_first_user_traction",
     "title": "One reply",
-    "description": "It was past closing time. At his desk, Minjun had the monthly user count open on one side of the screen. Four hundred. In the next tab, an email had come in.\n\n“The table I deleted last Friday opens again. I can take it to Monday’s meeting. Thank you.”\n\nHalf a renewal invoice showed beneath the email.",
+    "description": "It was past closing time. At his desk, Minjun had the monthly user count open on one side of the screen. 400 users. In the next tab, an email had come in.\n\n“The table I deleted last Friday opens again. I can take it to Monday’s meeting. Thank you.”\n\nHalf a renewal invoice showed beneath the email.",
     "choices": [
       {
         "text": "Send the email to the team chat",
