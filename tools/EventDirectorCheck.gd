@@ -108,18 +108,57 @@ func _ready() -> void:
 	_check_authored_bypass()
 	_check_delayed_payoff_wiring()
 	_check_consultant_delivery()
+	_check_reserved_midpoint_chain()
 	_check_seed_harvest_chains()
 	_check_demo_pacing()
 	_check_full_run_pacing()
 	_check_rhythm_save_migration()
 	_check_father_life_contracts()
 	if _failures.is_empty():
-		print("EVENT_DIRECTOR_CHECK_OK directed=999 foreground=63 bridge=19 bridge_roots=6 causal_roots=7 auto_multi=0 once=996 repeatable=3 callbacks=37/32 chains=14/12 chapters=5 asset_bands=5 demo=9/2/4/3 authored=7 generic=2 full=77/6/19/21 save=legacy+demo+deferred")
+		print("EVENT_DIRECTOR_CHECK_OK directed=998 foreground=64 bridge=19 bridge_roots=6 causal_roots=7 auto_multi=0 once=995 repeatable=3 callbacks=37/32 chains=14/12 chapters=5 asset_bands=5 demo=9/2/4/3 authored=7 generic=2 full=77/6/19/21 save=legacy+demo+deferred")
 		get_tree().quit(0)
 		return
 	for failure in _failures:
 		push_error("EVENT_DIRECTOR_CHECK_FAIL: %s" % failure)
 	get_tree().quit(1)
+
+func _check_reserved_midpoint_chain() -> void:
+	var game: Node = load("res://scenes/MainGame.gd").new()
+	var roots := ["arc_why_gangnam_real", "arc_midpoint_reckoning", "arc_year_two_half",
+		"arc_goal_vertigo", "arc_35_path_cost", "arc_35_habit_check"]
+	for branch: String in ["arc_35_orthodox_weight", "arc_35_unorthodox_weight"]:
+		GameState.start_new_game()
+		GameState.turn = 109 if branch == "arc_35_orthodox_weight" else 108
+		var source: Dictionary = DataRegistry.find_event(branch)
+		_expect(GameState.apply_choice(source, source["choices"][0]), "midpoint source choice " + branch)
+		for i in range(roots.size()):
+			var target: String = roots[i]
+			var due: int = [115, 121, 122, 126, 148, 151][i]
+			GameState.turn = due - 1
+			_expect(game.call("_deferred_foreground_event_id", true) == "", target + " ran early")
+			GameState.turn = due
+			_expect(not EventManager.deferred_event_is_eligible(target), target + " became unscheduled")
+			_expect(game.call("_deferred_foreground_event_id", false) == target
+				and GameState.has_deferred_event(target), target + " lost its reserved preview")
+			_expect(game.call("_deferred_foreground_event_id", true) == target
+				and not GameState.has_deferred_event(target), target + " failed to claim once")
+			var event: Dictionary = DataRegistry.find_event(target)
+			_expect(GameState.apply_choice(event, event["choices"][0]), target + " failed to advance")
+		GameState.add_deferred_event(roots.back(), 0)
+		_expect(game.call("_deferred_foreground_event_id", true) == "", "replayed the recorded routine")
+	GameState.start_new_game()
+	GameState.turn = 121
+	GameState.add_deferred_event("arc_midpoint_reckoning", 0)
+	_expect(game.call("_deferred_foreground_event_id", true) == "", "midpoint without a source")
+	GameState.flags["arc_why_gangnam_real_seen"] = true
+	GameState.event_log.clear()
+	GameState.add_deferred_event("arc_midpoint_reckoning", 0)
+	_expect(game.call("_deferred_foreground_event_id", true) == "arc_midpoint_reckoning",
+		"older save lost its earned reservation after the event log rolled off")
+	_expect(not EventManager.reserved_foreground_event_is_eligible({
+		"event_id": "arc_midpoint_reckoning", "trigger_turn": 121}), "unbooked midpoint appeared")
+	game.free()
+
 
 func _check_consultant_delivery() -> void:
 	var before := _failures.size()
@@ -525,7 +564,7 @@ func _check_catalog_and_ranges() -> void:
 		var event: Dictionary = event_value
 		if EventManager.is_directed_random_event(event):
 			directed_count += 1
-	_expect(directed_count == 999, "runtime directed pool is %d, expected 999" % directed_count)
+	_expect(directed_count == 998, "runtime directed pool is %d, expected 998" % directed_count)
 	var chapter_ids: Array[String] = []
 	for turn_value in [1, 49, 97, 145, 193]:
 		chapter_ids.append(EventManager.director_chapter_id(turn_value))
@@ -549,8 +588,8 @@ func _check_content_diet() -> void:
 			_expect((event.get("choices", []) as Array).size() == 1,
 				"multi-choice event entered the automatic bridge pool: %s" \
 				% str(event.get("id", "")))
-	_expect(foreground_count == 63,
-		"curated foreground pool is %d, expected 63" % foreground_count)
+	_expect(foreground_count == 64,
+		"curated foreground pool is %d, expected 64" % foreground_count)
 	_expect(bridge_count == 19,
 		"safe one-choice bridge pool is %d, expected 19" % bridge_count)
 	for root_id in CAUSAL_PRODUCER_ROOT_IDS:

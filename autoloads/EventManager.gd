@@ -12,6 +12,16 @@ var director_rules: Dictionary = {}
 var _follow_up_target_ids: Dictionary = {}
 
 const EVENT_DIRECTOR_PATH := "res://content/meta/event_director.json"
+# The foreground schedules these six internal story beats through authored choices.
+# Their turn-9999 condition keeps every unscheduled consumer out.
+const RESERVED_MIDPOINT_SOURCES := {
+	"arc_why_gangnam_real": ["arc_35_orthodox_weight_seen", "arc_35_unorthodox_weight_seen"],
+	"arc_midpoint_reckoning": ["arc_why_gangnam_real_seen"],
+	"arc_year_two_half": ["arc_midpoint_reckoning_seen"],
+	"arc_goal_vertigo": ["arc_year_two_half_seen"],
+	"arc_35_path_cost": ["arc_goal_vertigo_seen"],
+	"arc_35_habit_check": ["arc_35_path_cost_seen"],
+}
 const SANGCHUL_CONSULTANT_CALLBACK := "callback_used_sangchul_after_echo"
 const RHYTHM_RECALL := preload("res://systems/RhythmRecall.gd")
 const DEMO_CORE_LOOP_V2 := preload("res://systems/DemoCoreLoopV2.gd")
@@ -883,6 +893,29 @@ func _consultant_callback_unspent() -> bool:
 ## minimum for an unscheduled recall, not for delivery of the signed proposal.
 func reserved_foreground_event_is_eligible(entry: Dictionary) -> bool:
 	var event_id := str(entry.get("event_id", "")).strip_edges()
+	if RESERVED_MIDPOINT_SOURCES.has(event_id):
+		var trigger: Variant = entry.get("trigger_turn")
+		if typeof(trigger) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(trigger)) \
+				or trigger != int(trigger) or trigger < 1 or trigger > GameState.turn \
+				or GameState.flags.get(event_id + "_seen", false):
+			return false
+		var has_source := false
+		for source_flag in RESERVED_MIDPOINT_SOURCES[event_id]:
+			if GameState.flags.get(source_flag, false) == true:
+				has_source = true
+				break
+		if not has_source:
+			return false
+		for row in GameState.deferred_events:
+			if row is Dictionary and row.get("event_id") == event_id and row.get("trigger_turn") == trigger:
+				var live: Dictionary = DataRegistry.find_event(live_event_variant_id(event_id))
+				if live.is_empty() or not _event_passes_hard_state_contracts(live):
+					return false
+				var conditions: Dictionary = live.get("conditions", {}).duplicate()
+				if conditions.get("min_turn") == 9999:
+					conditions.erase("min_turn")
+				return _check_conditions(conditions)
+		return false
 	if event_id != SANGCHUL_CONSULTANT_CALLBACK or GameState.turn >= 145:
 		return deferred_event_is_eligible(event_id)
 	var due: Variant = entry.get("trigger_turn")
