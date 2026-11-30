@@ -69,7 +69,7 @@
 |---:|:---:|---|---|---|
 | 1 | [~] | ORDER-833 ·원고 | [833](queue_active/ORDER-833.md) | 회상 9편 검수 · 837 앱 삭제 편성 검수 완료 |
 | 2 | [~] | ORDER-834 · 투자·도박 갈래 챕터 연결 | [834](queue_active/ORDER-834.md) | C6 · Claude B1 투자 1~2년 차·B2 도박 1~2년 차 착수(사용자 지시 2026-11-26) |
-| 3 | [ ] | ORDER-835 · 경제 순환 | [835](queue_active/ORDER-835.md) | 834 B1 뒤 · SYSTEMS_DESIGN §1 |
+| 3 | [~] | ORDER-835 · 경제 순환 | [835](queue_active/ORDER-835.md) | #51 매매 화면 검수 착수 |
 | 4 | [~] | ORDER-836 · 몸·마음 독자 | [836](queue_active/ORDER-836.md) | 833 뒤 · SYSTEMS_DESIGN §3 · Claude B3 이야기 주 몸 경고 |
 | 5 | [~] | ORDER-837 · 공백 주 리듬 | [837](queue_active/ORDER-837.md) | B2 표적 세 전략 · Claude 18판 대기 |
 | 6 | [ ] | ORDER-838 · 엔딩 도달·재플레이 | [838](queue_active/ORDER-838.md) | 834~837 뒤 · SYSTEMS_DESIGN §5 |
