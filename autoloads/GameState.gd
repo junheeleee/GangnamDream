@@ -16,6 +16,7 @@ signal moral_tint_changed(norm: float, stage: int)
 
 const INITIAL_SETTLEMENT_SUBSIDY := 300_000.0
 const STAT_THRESHOLDS: Array = [30, 50, 70]
+const MONTH_CASH_RECALL := preload("res://systems/MonthCashRecall.gd")
 const PHONE_SYSTEM := preload("res://systems/PhoneSystem.gd")
 const CHAPTER5_CAUSAL_ROUTE := preload("res://systems/Chapter5CausalRoute.gd")
 const CHAPTER5_FINALE_ROUTE := preload("res://systems/Chapter5FinaleRoute.gd")
@@ -2060,9 +2061,10 @@ func apply_choice(event, authored_choice) -> bool:
 	var effect_payload: Dictionary = choice.get("effects", {}) as Dictionary
 	var cash_before_effects: float = money
 	apply_effects(effect_payload)
+	var cash_paid: float = money - cash_before_effects
 	var side_payment := 0.0
 	if event.get("id") in ["amb_freelance_first", "callback_freelance_second_client"]:
-		side_payment = money - cash_before_effects
+		side_payment = cash_paid
 	# Choice JSON historically owns item grants at the choice root. Keep support
 	# for the older effects.give_items form without granting a duplicate when a
 	# migrated choice happens to declare the same item in both places.
@@ -2178,7 +2180,16 @@ func apply_choice(event, authored_choice) -> bool:
 	}
 	if side_payment > 0.0:
 		event_entry["side_payment"] = side_payment
+		if event.get("id") == "amb_freelance_first":
+			event_entry["first_side_payment"] = side_payment
+	if choice.get("cash_purpose") == "family_medical" and cash_paid < 0.0:
+		event_entry["family_medical_cash"] = cash_paid
 	event_log.append(event_entry)
+	var cash_event := str(event.get("id", ""))
+	if cash_event in [MONTH_CASH_RECALL.NOTE, MONTH_CASH_RECALL.HELP] and MONTH_CASH_RECALL.due_id(flags, turn) == cash_event:
+		if flags[MONTH_CASH_RECALL.VIEW]["followup"].has("overdrawn"):
+			modify_stat("mental", -2)
+		MONTH_CASH_RECALL.complete(flags, cash_event, turn)
 	add_log("%s: %s" % [
 		format_event_text(str(event.get("title", LocaleManager.ui("이벤트", "Event")))),
 		format_event_text(str(choice.get("result_text", choice.get("text", "")))),
@@ -4189,6 +4200,9 @@ func notebook_motive_sentence() -> String:
 	return LocaleManager.ui("30억. 5년 안에.", "Three billion won. Five years.")
 
 func format_event_text(text: String, include_player_name: bool = true) -> String:
+	if text.contains("{month_cash_entry}"):
+		var view: Dictionary = flags.get("full_story_month_cash_view", {})
+		text = text.replace("{month_cash_entry}", MONTH_CASH_RECALL.entry_text(view.get("followup", {})))
 	var job_name: String = get_job_display_name()
 	var total_assets: float = get_total_asset_value()
 	var loan_total: float = get_loan_total()
@@ -4343,11 +4357,14 @@ func get_credit_score() -> int:
 func _record_month_end_credit() -> void:
 	if money >= 0:
 		flags.erase("negative_cash_closed_turn")
+		flags.erase("negative_cash_months")
 		flags.erase("consecutive_cash_arrears")
 		return
 	var prior := int(flags.get("negative_cash_closed_turn", -1))
 	if prior == turn:
 		return
+	var previous_months := int(flags.get("negative_cash_months", 2 if flags.get("consecutive_cash_arrears", false) else 1))
+	flags["negative_cash_months"] = mini(3, previous_months + 1) if prior == turn - 4 else 1
 	if prior == turn - 4:
 		flags["consecutive_cash_arrears"] = true
 	else:

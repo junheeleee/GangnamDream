@@ -1800,6 +1800,7 @@
     },
     "choices": [
       {
+        "cash_purpose": "family_medical",
         "text": "가장 빠른 창원행 표를 사고, 비울 일을 취소한 뒤 병실로 간다",
         "choice_kind": "decision",
         "effects": {"money": -58000, "mental": -5},

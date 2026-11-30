@@ -686,7 +686,7 @@ CHOICE_KEYS = {"text", "text_if_moral", "conditions", "body_blocked_cue", "skill
                "follow_up_requires_flags", "result_text",
                "result_cg", "result_cg_reveal_paragraph", "result_background", "result_ambience",
                "result_portrait",
-               "opportunity", "cast_effects", "relationship_effects",
+               "opportunity", "cast_effects", "relationship_effects", "cash_purpose",
                "investment_effects", "market_buy", "market_sell", "tendency", "route", "grant_job",
                "grant_job_display", "first_paycheck_ratio", "replace_current_job",
                "conditions_note", "deferred_follow_up", "deferred_delay",
@@ -1014,6 +1014,10 @@ def check_event_keys():
                 for k in ch.keys():
                     if k not in CHOICE_KEYS:
                         warn('%s  [%s] 선택지%d 모르는 키 "%s"' % (rel(p), eid, ci, k))
+                if "cash_purpose" in ch:
+                    charge = ch.get("effects", {}).get("money") if isinstance(ch.get("effects"), dict) else None
+                    if ch["cash_purpose"] != "family_medical" or type(charge) not in (int, float) or charge >= 0:
+                        err('%s  [%s] 선택지%d 가족·의료 영수증에 실제 음수 금액이 필요함' % (rel(p), eid, ci))
                 if "conditions" in ch or "body_blocked_cue" in ch or "skill_blocked_cue" in ch:
                     skill_gate = "skill_blocked_cue" in ch
                     allowed = ({"min_intelligence", "min_social_skill", "min_reputation", "min_investment_skill"}

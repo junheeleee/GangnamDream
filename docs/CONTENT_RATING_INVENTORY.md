@@ -116,13 +116,13 @@ PCK의 디렉터리·전 payload MD5·JSON·raster/audio import target과 ZIP의
 
 ## 현재 개발 소스 코퍼스 (공개 후보 아님)
 
-- KO/EN 사건: 각각 127파일 · 1826건, ID 일치
-- 패키지 사건: 1826건 · 현재 shipping 사건: 1715건 · author-only reference 원고: 111건
+- KO/EN 사건: 각각 127파일 · 1828건, ID 일치
+- 패키지 사건: 1828건 · 현재 shipping 사건: 1717건 · author-only reference 원고: 111건
 - KO/EN 엔딩: 각각 35건
 - 활성 스토리 이미지: 332장 · source raster: 392장
 - 게임 pack 대상 raster: 384장 · ImageRegistry 외부 pack 대상: 52장
 - `.gdignore` source-only 상점 스크린샷: 8장 · 출처 원장 오디오: 154개
-- 사건 ID SHA-256: `f0afbff8e394e66effbc7d023e4e5a702b281dfd3d2a1e626065c6e1c9cc7907`
+- 사건 ID SHA-256: `4b890f82f76318ae82fa62b6c763e32e330c70129e17bcf23a51c992ea6c626c`
 - KO/EN 엔딩 본문 SHA-256: `94784d44dcab10943183368ddbdf84bb1d8d5656fc296f75379bdf93119357ea`
 
 아래 current-source fingerprint는 표현의 최종 등급이 아니라 개발 코퍼스가 조용히 바뀌는 것을
@@ -131,13 +131,13 @@ PCK의 디렉터리·전 payload MD5·JSON·raster/audio import target과 ZIP의
 
 | 축 | 후보 사건/파일 | ID SHA-256 | KO/EN 본문 SHA-256 | 최고 사실 강도 |
 |---|---:|---|---|---|
-| 사행성·도박 | 145 / 42 | `a0c7ae1abfb1e196977616efd7ba6ece712ecb8e8e49c836694976a1a0e097b5` | `43d983b83a5eed3a456f277508caf6a4eb4d2ee4babf6924224b263850329a2b` | strong, moderate |
+| 사행성·도박 | 145 / 42 | `a0c7ae1abfb1e196977616efd7ba6ece712ecb8e8e49c836694976a1a0e097b5` | `5b4a9a2d4cc38574c55df1126f03683418b8ae8abf464e4b77a142722310b66d` | strong, moderate |
 | 선정성·성적 내용 | 126 / 26 | `5069babef32da6cdd92f52e6eb9acfcba54bda9980c098e9f0fdc405900b8bc5` | `b67eb3531b75f3c9abd7d466cf2a9ba6345791ec7143f2ac9867f12509a3240e` | moderate, mild |
 | 폭력성 | 15 / 13 | `ee24e917905ad2edccae29a33e7f0c0dedf1814732a6ab6b73379d19e3778a86` | `4f928dffb75f440578a481a571151883eb1b13048698744cfbb108f3fbb2fabb` | mild |
-| 공포 | 134 / 49 | `4e39b6ef8ed852dc057f0f6cdffa9d059a2a3af1f26c54d2d0134c922b6ba19e` | `534f8e47e63a3edfc97a4e63037b20ee0c1c8861aa49584567015a5236058e10` | moderate |
+| 공포 | 134 / 49 | `4e39b6ef8ed852dc057f0f6cdffa9d059a2a3af1f26c54d2d0134c922b6ba19e` | `9ac560d75fdc97a43365a6118e638bf0a5f27ddf87eae2d035040f35eed3c541` | moderate |
 | 언어 | 2 / 2 | `09cf036c8dac9dcefd776b9cf27b96efa7ed0ee396e74264bea545b480c8eca1` | `be50b2ba03122749cc57367baca4b92984e9be6aea535ab91fa9a39279bbe5ae` | mild |
-| 범죄 | 74 / 41 | `7c435ee075a9716d6fda2b9ea26307224b2e7aedccbf003fdcd8743f62b7fd8d` | `ff7aada5bcaa895513be0a4ca3a0c999d0b6f6f3a46a67935f39607c14db51d1` | moderate, strong |
-| 음주·흡연·약물 | 82 / 39 | `013ad6f381cb8de1d7ef367449a7a5561669899a5fdefe17621928669318765b` | `469aaab0e637993b2f8c975acb6df58646fe7aab0992a6825c7a2d1fc0d9ed8e` | moderate, mild |
+| 범죄 | 74 / 41 | `7c435ee075a9716d6fda2b9ea26307224b2e7aedccbf003fdcd8743f62b7fd8d` | `11d560e6e84efe5f327809936049bd5ca418b27213b4f557ea07c0dc5cd75afc` | moderate, strong |
+| 음주·흡연·약물 | 82 / 39 | `013ad6f381cb8de1d7ef367449a7a5561669899a5fdefe17621928669318765b` | `fe04cdd64680d2f81e13b9e1bc15202f81d4ae0d4b877cceab65ca83cb8ffcc8` | moderate, mild |
 | 생성형 AI | 기술 축 | — | — | disclosure_required, none |
 | 온라인 기능 | 기술 축 | — | — | none, external_link_only |
 

@@ -115614,6 +115614,46 @@
       "events:habit_casino_trip:/description_if_known/shuttle_last_waited": {
         "source_sha256": "425fc9d2acbaf8dfec030be909e34fad18bbfee481e08fd345cbf16803aa8315",
         "target_sha256": "a93740eecf8c487b0d392149089b6da661359dd27e5e54a8f2b21133bd714ee3"
+      },
+      "events:story_month_cash_help:/choices/0/result_text": {
+        "source_sha256": "c45fdf6717dcefbb76a97288abb78df343aa3eb82a2ccc33cca54611b32920ef",
+        "target_sha256": "de9e73a38678a232c37c79c412f19cef9065bd4e3f07b018c10c6d6bfcf8f666"
+      },
+      "events:story_month_cash_help:/choices/0/text": {
+        "source_sha256": "23d04e4c8900bf7f79e96a0be183018906852eb8e76480da9686fe1384f830d6",
+        "target_sha256": "a0cb057307aeadd6cf0abcacc125c5dddf9e894878b66ddd840aa910e4f7263b"
+      },
+      "events:story_month_cash_help:/choices/1/result_text": {
+        "source_sha256": "3f3558f518569377b2ba5a39503f64af0fd950d134065c8a17cb6175ee2eec32",
+        "target_sha256": "a4fd611595b0195d506dfca45e7958e3894f2ff2670e9c312fa877d9e8235f8f"
+      },
+      "events:story_month_cash_help:/choices/1/text": {
+        "source_sha256": "8434750ca93f4ae29369d881f506ec00dfbfe29c357c2738f7004e994325eadc",
+        "target_sha256": "21049015ff558cdd580cc52d3e9d1a5c04571e82e081d435777326a490ba0f44"
+      },
+      "events:story_month_cash_help:/description": {
+        "source_sha256": "ade062e1fd21753f8a06afe6d654a6fe30c492c8ed9e3e212cf6c9f78e46b711",
+        "target_sha256": "e79ee262b18924c28af217e5d805555b0f6d6099880fabf2674953cd7fd5e8ec"
+      },
+      "events:story_month_cash_help:/title": {
+        "source_sha256": "0ad45dc4a83f3637ba1ea5a1542b10e47f10dfa0e420363e538b7479323737bb",
+        "target_sha256": "55e75010c6fc551732ecde4763f7f3b3bcbc1edf93f847490a8512c714e307fa"
+      },
+      "events:story_month_cash_note:/choices/0/result_text": {
+        "source_sha256": "a432aac8b44176de76673bda238dbecbdb669dbd29462a4d6f92c0cdc48cf318",
+        "target_sha256": "b7a3c31c699a52b407df42deda55b24b601ce533320eea9eeb5e30bfa1fccd89"
+      },
+      "events:story_month_cash_note:/choices/0/text": {
+        "source_sha256": "65b6fc3bfbbcdaedf1c025e9804b95ce94e8c03514354d7f127b0142636bd838",
+        "target_sha256": "cf2a01510018fd33e52ed9605e06b16f1b7eaad3b854f455d6f4b21fb90e0cec"
+      },
+      "events:story_month_cash_note:/description": {
+        "source_sha256": "e79c657fe8419142cfe73a251b81229b470ee7108beb72706d97721098ef4cde",
+        "target_sha256": "917ba935cc3914a64ead97f6048cc8d8f9e70bd67f16eabd292f1423cbe2c64b"
+      },
+      "events:story_month_cash_note:/title": {
+        "source_sha256": "f4d930e1c603f17baca031271bd4924ab7edab507f201117051d40f2acb1aaed",
+        "target_sha256": "2284e8abeba5f1f59ce2bbf72473e4a79de9a5399c6ca410c29deedcda819f25"
       }
     },
     "zh-CN": {
@@ -175680,6 +175720,46 @@
       "events:habit_casino_trip:/description_if_known/shuttle_last_waited": {
         "source_sha256": "425fc9d2acbaf8dfec030be909e34fad18bbfee481e08fd345cbf16803aa8315",
         "target_sha256": "3bcce6059686647458a8366bf24cabb8566e321fa7b9a15321027613b737bcf1"
+      },
+      "events:story_month_cash_help:/choices/0/result_text": {
+        "source_sha256": "c45fdf6717dcefbb76a97288abb78df343aa3eb82a2ccc33cca54611b32920ef",
+        "target_sha256": "dbd408b049ea37e4932f0ff40fb15e03d4eee7f1ee6c41e1254fc301ed0545ad"
+      },
+      "events:story_month_cash_help:/choices/0/text": {
+        "source_sha256": "23d04e4c8900bf7f79e96a0be183018906852eb8e76480da9686fe1384f830d6",
+        "target_sha256": "80adbc098dbdd72949df6e70ddbf3f02ed535b8f5c11d2291c5bab275bd8c3aa"
+      },
+      "events:story_month_cash_help:/choices/1/result_text": {
+        "source_sha256": "3f3558f518569377b2ba5a39503f64af0fd950d134065c8a17cb6175ee2eec32",
+        "target_sha256": "1f54af9392450a65e9758a6e5c87576bfe1896b3214edf61f439637358299b32"
+      },
+      "events:story_month_cash_help:/choices/1/text": {
+        "source_sha256": "8434750ca93f4ae29369d881f506ec00dfbfe29c357c2738f7004e994325eadc",
+        "target_sha256": "0a2a1141e3d56d160c2bdc7e06b13ef82fba7864a9fd829db27d8968f0d55b68"
+      },
+      "events:story_month_cash_help:/description": {
+        "source_sha256": "ade062e1fd21753f8a06afe6d654a6fe30c492c8ed9e3e212cf6c9f78e46b711",
+        "target_sha256": "8a2973abcee73dfd39138f70220dce2074e7943b5b1e06bba89a1a321b3c500e"
+      },
+      "events:story_month_cash_help:/title": {
+        "source_sha256": "0ad45dc4a83f3637ba1ea5a1542b10e47f10dfa0e420363e538b7479323737bb",
+        "target_sha256": "5c7bbf405bc9805200a39836389d5ef0fe81fe18b49dad5976aa4948783a95d9"
+      },
+      "events:story_month_cash_note:/choices/0/result_text": {
+        "source_sha256": "a432aac8b44176de76673bda238dbecbdb669dbd29462a4d6f92c0cdc48cf318",
+        "target_sha256": "17ac66ed8ab0d669387881751d5f1c70c7ce430bd8da683db7dd96e44f385a6c"
+      },
+      "events:story_month_cash_note:/choices/0/text": {
+        "source_sha256": "65b6fc3bfbbcdaedf1c025e9804b95ce94e8c03514354d7f127b0142636bd838",
+        "target_sha256": "dda2e573215ec3a32746c9df792d89b235d4935533fa98628b3449d5911254e5"
+      },
+      "events:story_month_cash_note:/description": {
+        "source_sha256": "e79c657fe8419142cfe73a251b81229b470ee7108beb72706d97721098ef4cde",
+        "target_sha256": "2127a5714eab6f1b7d1cd12a25eb3ba2d710165e97cf4bdf5810cf22f0b05ee6"
+      },
+      "events:story_month_cash_note:/title": {
+        "source_sha256": "f4d930e1c603f17baca031271bd4924ab7edab507f201117051d40f2acb1aaed",
+        "target_sha256": "ba533cf1cc8dc714a6cc5415f25e84fe79383c1aa7c3bf7557c87b04a1a1d2b8"
       }
     },
     "zh-TW": {
@@ -235746,10 +235826,50 @@
       "events:habit_casino_trip:/description_if_known/shuttle_last_waited": {
         "source_sha256": "425fc9d2acbaf8dfec030be909e34fad18bbfee481e08fd345cbf16803aa8315",
         "target_sha256": "3c6d733e26fe718b7c44c3ad36c2f3729f13709c8136eb3e1bbee22932a739a6"
+      },
+      "events:story_month_cash_help:/choices/0/result_text": {
+        "source_sha256": "c45fdf6717dcefbb76a97288abb78df343aa3eb82a2ccc33cca54611b32920ef",
+        "target_sha256": "788e51beb0a6070a3dfe4f10990eb4f53eb800e53334797bdbc8fd51450c2ea2"
+      },
+      "events:story_month_cash_help:/choices/0/text": {
+        "source_sha256": "23d04e4c8900bf7f79e96a0be183018906852eb8e76480da9686fe1384f830d6",
+        "target_sha256": "b71c497460ad5bfe761399bd4520dc0aa427f2a7ecffde78672d33142437f179"
+      },
+      "events:story_month_cash_help:/choices/1/result_text": {
+        "source_sha256": "3f3558f518569377b2ba5a39503f64af0fd950d134065c8a17cb6175ee2eec32",
+        "target_sha256": "4f44d9568ffcce8c09e6ffb74376221485564b45a23978238686eabc2f9854b1"
+      },
+      "events:story_month_cash_help:/choices/1/text": {
+        "source_sha256": "8434750ca93f4ae29369d881f506ec00dfbfe29c357c2738f7004e994325eadc",
+        "target_sha256": "aa4f4a3a52b2c1060449cdf7a419d070d3fa98879568d66c8ed6f409d3f468f4"
+      },
+      "events:story_month_cash_help:/description": {
+        "source_sha256": "ade062e1fd21753f8a06afe6d654a6fe30c492c8ed9e3e212cf6c9f78e46b711",
+        "target_sha256": "2015413a94c1bcf6c258f87532e6cb374b98749fc2e9690305142f8604db1f6f"
+      },
+      "events:story_month_cash_help:/title": {
+        "source_sha256": "0ad45dc4a83f3637ba1ea5a1542b10e47f10dfa0e420363e538b7479323737bb",
+        "target_sha256": "5c7bbf405bc9805200a39836389d5ef0fe81fe18b49dad5976aa4948783a95d9"
+      },
+      "events:story_month_cash_note:/choices/0/result_text": {
+        "source_sha256": "a432aac8b44176de76673bda238dbecbdb669dbd29462a4d6f92c0cdc48cf318",
+        "target_sha256": "2dcd251c65391ee121f9274d1edf4e07a662bbbd06b521204858b661ddb23f8b"
+      },
+      "events:story_month_cash_note:/choices/0/text": {
+        "source_sha256": "65b6fc3bfbbcdaedf1c025e9804b95ce94e8c03514354d7f127b0142636bd838",
+        "target_sha256": "b1d5f48ae910f974a8de1ea53ec48fe5841a0272d43cfc04c7c5bc882f571302"
+      },
+      "events:story_month_cash_note:/description": {
+        "source_sha256": "e79c657fe8419142cfe73a251b81229b470ee7108beb72706d97721098ef4cde",
+        "target_sha256": "54f16e1d5c0054c30df66c83511f174ca5bc42e97fd069cc618696a2dc72e4bb"
+      },
+      "events:story_month_cash_note:/title": {
+        "source_sha256": "f4d930e1c603f17baca031271bd4924ab7edab507f201117051d40f2acb1aaed",
+        "target_sha256": "34739a0f8161f5055b6445b74924cd3843eb235c3ecfe955fb882aef05cc453f"
       }
     }
   },
-  "accepted_sha256": "8d1109948e650ef504efaf07ba612e184d29a73662895b37a9de4c1717096138",
+  "accepted_sha256": "5589b25403b7041463051abdf2b9ff8ef4966aeca9cd95e1ab86eb15c49aafa5",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {

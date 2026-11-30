@@ -60,6 +60,7 @@
         "result_text": "두 시간 동안 청소했다.\n\n거의 말이 없었다.\n\n끝나고 어머니가 뭔가를 남겨두고 갔다.\n반찬이었다. 냉장고에 넣으라고.\n\n{name}은 한참 그 반찬통을 봤다."
       },
       {
+        "cash_purpose": "family_medical",
         "text": "밥 먹으러 나가자고 했다",
         "effects": {
           "mental": 3,

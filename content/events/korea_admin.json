@@ -21,6 +21,7 @@
     "description": "며칠째 목이 아프다.\n동네 이비인후과. 접수하고 10분 기다렸다.\n\n진료 3분, 처방전 받고 바로 옆 약국.\n한국 의료는 빠르다. 그리고 싸다.",
     "choices": [
       {
+        "cash_purpose": "family_medical",
         "text": "처방약 타고 약국에서 추가 비타민도 산다",
         "effects": {
           "money": -18000,
@@ -29,6 +30,7 @@
         "result_text": "약값 4,800원. 진료비 4,500원. 비타민 8,000원.\n\n외국 친구가 들으면 믿지 않을 가격이다.\n건강보험이 이걸 가능하게 한다. 당연한 것처럼 쓰고 있지만."
       },
       {
+        "cash_purpose": "family_medical",
         "text": "약만 타서 나온다 — 비용 최소화",
         "effects": {
           "money": -9300,
@@ -102,6 +104,7 @@
     "description": "카카오페이 알림: 건강보험료 고지서 도착.\n지역가입자. 소득도 없는데 매월 빠져나간다.\n\n직장 다닐 때는 회사가 절반 냈는데,\n백수가 되니 전부 내가 낸다.",
     "choices": [
       {
+        "cash_purpose": "family_medical",
         "text": "납부 기한 내에 낸다",
         "effects": {
           "money": -89000,

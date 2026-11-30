@@ -200,6 +200,7 @@
     "cooldown": 999,
     "choices": [
       {
+        "cash_purpose": "family_medical",
         "text": "이번엔 정밀검사까지 다 받는다",
         "effects": {
           "money": -1200000,

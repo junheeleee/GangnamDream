@@ -161,6 +161,7 @@
     "cooldown": 9999,
     "choices": [
       {
+        "cash_purpose": "family_medical",
         "text": "내려간다. 이번 주 투자는 다음 달에 한다.",
         "effects": {
           "money": -60000,
@@ -632,6 +633,7 @@
     "cooldown": 20,
     "choices": [
       {
+        "cash_purpose": "family_medical",
         "text": "형편껏 보낼 수 있는 금액을 정한다",
         "effects": {
         "money": -310000,
@@ -3629,6 +3631,7 @@
     "cooldown": 9999,
     "choices": [
       {
+        "cash_purpose": "family_medical",
         "text": "내려간다. 이번엔 간다.",
         "effects": {
           "money": -80000,

@@ -653,6 +653,7 @@
     "cooldown": 999,
     "choices": [
       {
+        "cash_purpose": "family_medical",
         "text": "식비라도 드리고 온다",
         "effects": {
           "money": -200000,

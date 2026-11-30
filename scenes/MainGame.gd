@@ -10,6 +10,7 @@ const DEMO_CORE_LOOP_V2 = preload("res://systems/DemoCoreLoopV2.gd")
 const FULL_STORY_FLOW = preload("res://systems/FullStoryFlow.gd")
 const BODY_BAND_SCENES = preload("res://systems/BodyBandScenes.gd")
 const BODY_TIDE = preload("res://systems/BodyTide.gd")
+const MONTH_CASH_RECALL := preload("res://systems/MonthCashRecall.gd")
 const RHYTHM_RECALL = preload("res://systems/RhythmRecall.gd")
 const INVEST_BRANCH_BEATS = preload("res://systems/InvestBranchBeats.gd")
 const GAMBLE_BRANCH_BEATS = preload("res://systems/GambleBranchBeats.gd")
@@ -786,7 +787,10 @@ func _full_story_record_month_cash_opening() -> void:
 	var view: Dictionary = GameState.flags.get("full_story_month_cash_view", {}).duplicate(true)
 	# Called only before a genuinely unprocessed opening, never on an old-save
 	# latch/re-entry. Keep one opening and one frozen pending month, not a ledger.
-	view["opening"] = {"turn": GameState.turn, "money": GameState.money}
+	view["opening"] = {
+		"turn": GameState.turn, "money": GameState.money,
+		"assets": GameState.settle_cash(GameState.get_total_asset_value()),
+	}
 	view["pending"] = view.get("pending", {})
 	view["acknowledged_turn"] = view.get("acknowledged_turn", 0)
 	GameState.flags["full_story_month_cash_view"] = view
@@ -836,12 +840,24 @@ func _full_story_record_month_cash_closing(snap: Dictionary) -> void:
 	var activity_receipts: Dictionary = FULL_STORY_FLOW.snapshot().get("activity_receipts", {})
 	view["pending"]["activity_cash"] = _month_activity_cash(activity_receipts, first_activity_turn, GameState.turn)
 	var side_cash := 0.0
+	var first_side_payment := 0
+	var family_medical_cash := 0.0
 	for entry in GameState.event_log:
 		var week := int(entry.get("turn", 0))
 		if week >= first_activity_turn and week <= GameState.turn:
 			side_cash += float(entry.get("side_payment", 0))
+			if first_side_payment == 0:
+				# Older first-commission receipts already prove this one payment.
+				var old_first := int(entry.get("side_payment", 0)) if entry.get("event_id") == "amb_freelance_first" else 0
+				first_side_payment = int(entry.get("first_side_payment", old_first))
+			family_medical_cash += float(entry.get("family_medical_cash", 0))
+	if family_medical_cash < 0.0:
+		view["pending"]["family_medical_cash"] = family_medical_cash
 	if side_cash > 0.0:
 		view["pending"]["side_cash"] = side_cash
+	MONTH_CASH_RECALL.record_closing(view, view["pending"], first_side_payment,
+		int(GameState.settle_cash(GameState.get_total_asset_value())),
+		int(GameState.flags.get("negative_cash_months", 0)))
 	GameState.flags["full_story_month_cash_view"] = view
 
 
@@ -888,6 +904,13 @@ func _full_story_pending_month_cash() -> Dictionary:
 				+ float(pending["other_cash"]) != float(pending["cash_change"]):
 		return {}
 	if not _full_story_cash_number(pending.get("side_cash", 0)) or float(pending.get("side_cash", 0)) < 0.0:
+		return {}
+	if not _full_story_cash_number(pending.get("family_medical_cash", 0)) or float(pending.get("family_medical_cash", 0)) > 0.0:
+		return {}
+	for key in ["net_loss", "first_side"]:
+		if pending.has(key) and (not _full_story_cash_number(pending[key]) or float(pending[key]) <= 0.0):
+			return {}
+	if float(pending.get("first_side", 0)) > float(pending.get("side_cash", 0)):
 		return {}
 	var activity_cash: Variant = pending.get("activity_cash", {})
 	if not activity_cash is Dictionary:
@@ -7006,7 +7029,12 @@ func _begin_month_story_and_render():
 		# 그달의 첫 결정 또는 네 번째 빈 주의 회수 장면. 앞선 몸 경고·갈래가 우선한다.
 		var recall_id := _full_story_rhythm_recall_id()
 		if recall_id != "":
-			_go_story_mode([recall_id])
+			var shared_cash_id := _full_story_due_cash_scene()
+			_go_story_mode([recall_id, shared_cash_id] if not shared_cash_id.is_empty() else [recall_id])
+			return
+		var cash_id := _full_story_due_cash_scene()
+		if not cash_id.is_empty():
+			_go_story_mode([cash_id])
 			return
 	if _full_story_route_week():
 		return
@@ -7073,6 +7101,11 @@ func _go_story_mode(event_ids: Array, keep_cover: bool = false):
 			var curation_id := _year_scene_curation_id(year_index)
 			if not curation_id.is_empty():
 				story_queue.append(curation_id)
+	if FULL_STORY_FLOW.is_full_run() and not first_event_id.is_empty() and GameState.turn % 4 == 2 \
+			and first_event_id not in [MONTH_CASH_RECALL.NOTE, MONTH_CASH_RECALL.HELP]:
+		var cash_id := _full_story_due_cash_scene()
+		if not cash_id.is_empty() and not story_queue.has(cash_id):
+			story_queue.append(cash_id)
 	# The Year 4 closing reserves the reckoning for the first week of Chapter 5.
 	# The age card has foreground priority on W193, so claim that exact reservation
 	# into the same StoryMode queue instead of pushing the consequence to W194.
@@ -7112,6 +7145,12 @@ func _go_story_mode(event_ids: Array, keep_cover: bool = false):
 		SceneTransition.go_covered("res://scenes/StoryMode.tscn")
 	else:
 		SceneTransition.go("res://scenes/StoryMode.tscn")
+
+func _full_story_due_cash_scene() -> String:
+	if not FULL_STORY_FLOW.is_full_run() or RHYTHM_RECALL.is_rest_week(GameState.turn, GameState.flags, GameState.event_log):
+		return ""
+	return MONTH_CASH_RECALL.due_id(GameState.flags, GameState.turn)
+
 
 func _full_story_body_band_scene_id() -> String:
 	# Full run only: the demo and AP surfaces keep their bytes and pools.
@@ -23583,10 +23622,16 @@ func _show_full_story_month_cash(snap: Dictionary) -> void:
 	cause_rows.add_child(_full_story_cash_line(_tr("대출 이자", "Loan interest"), -float(snap["loan_interest"])))
 	var activity_cash: Dictionary = snap.get("activity_cash", {})
 	var other_cash := float(snap["other_cash"])
+	var family_cash := float(snap.get("family_medical_cash", 0.0))
+	if family_cash < 0.0:
+		cause_rows.add_child(_full_story_cash_line(_tr("가족·의료 지출", "Family and medical expenses"), family_cash))
+		other_cash -= family_cash
 	var side_cash := float(snap.get("side_cash", 0))
 	if side_cash > 0.0:
 		cause_rows.add_child(_full_story_cash_line(_tr("부업 수입", "Side income"), side_cash))
 		other_cash -= side_cash
+	if snap.has("first_side") and float(snap["first_side"]) != side_cash:
+		cause_rows.add_child(_full_story_cash_line(_tr("그중 첫 의뢰 입금", "Of which, first commission"), float(snap["first_side"])))
 	if activity_cash.has("trading"):
 		var trading := float(activity_cash["trading"])
 		cause_rows.add_child(_full_story_cash_line(_tr("매매 계좌 입출금", "Trading cash flow"), trading))
@@ -23597,6 +23642,8 @@ func _show_full_story_month_cash(snap: Dictionary) -> void:
 		other_cash -= gambling
 	cause_rows.add_child(_full_story_cash_line(_tr("기타 현금 변화", "Other cash changes"), other_cash))
 	modal_body.add_child(causes)
+	if snap.has("net_loss"):
+		modal_body.add_child(_full_story_cash_line(_tr("순자산 감소", "Net worth decrease"), -float(snap["net_loss"])))
 	if not complete_month:
 		modal_body.add_child(_wrap_label(_tr(
 			"월초 기록이 없어, 남아 있는 첫 현금 기록부터의 변화만 표시합니다.",

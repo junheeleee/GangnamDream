@@ -2,6 +2,7 @@ extends Node
 ## ORDER-84: whole-won cash, funded opportunity choices, and legacy migration.
 
 const INVESTMENT_SYSTEM := preload("res://systems/InvestmentSystem.gd")
+const MONTH_CASH_RECALL := preload("res://systems/MonthCashRecall.gd")
 const MAIN_GAME_SCRIPT := preload("res://scenes/MainGame.gd")
 const STORY_MODE_SCRIPT := preload("res://scenes/StoryMode.gd")
 
@@ -23,6 +24,7 @@ var _failures: Array[String] = []
 func _ready() -> void:
 	_check_rounding_boundaries()
 	_check_monthly_settlement()
+	_check_month_cash_followup()
 	_check_opportunity_inventory_and_visibility()
 	_check_zero_stake_is_inert()
 	_check_fomo_predebit_gate()
@@ -54,6 +56,33 @@ func _ready() -> void:
 	for failure in _failures:
 		push_error("MONEY_INTEGRITY_CHECK_FAIL: %s" % failure)
 	get_tree().quit(1)
+
+
+func _check_month_cash_followup() -> void:
+	var receipt := {"closing_turn": 48, "housing_expense": 650000, "loan_interest": 0,
+		"closing_money": -85000, "complete_month": true}
+	var view := {"acknowledged_turn": 48, "opening": {"assets": 500000}}
+	MONTH_CASH_RECALL.record_closing(view, receipt, 0, 175001, 0)
+	_expect(not view.has("followup"), "loss below half the actual monthly expense made a recall")
+	MONTH_CASH_RECALL.record_closing(view, receipt, 300000, 175000, 1)
+	_expect(receipt["net_loss"] == 325000 and receipt["first_side"] == 300000,
+		"the statement and recall lost a first payment or exact half-expense loss")
+	var state := {MONTH_CASH_RECALL.VIEW: view}
+	_expect(MONTH_CASH_RECALL.due_id(state, 49) == MONTH_CASH_RECALL.NOTE
+		and MONTH_CASH_RECALL.due_id(state, 51).is_empty(), "cash recall month boundary changed")
+	MONTH_CASH_RECALL.complete(state, MONTH_CASH_RECALL.NOTE, 49)
+	_expect(MONTH_CASH_RECALL.due_id(state, 50).is_empty(), "completed account note repeated")
+	receipt["complete_month"] = false
+	view = {"acknowledged_turn": 48}
+	MONTH_CASH_RECALL.record_closing(view, receipt, 0, 1000, 0)
+	_expect(not view.has("followup"), "a previous save without an opening acquired a loss")
+	MONTH_CASH_RECALL.record_closing(view, receipt, 0, 1000, 3)
+	state[MONTH_CASH_RECALL.VIEW] = view
+	_expect(MONTH_CASH_RECALL.due_id(state, 49) == MONTH_CASH_RECALL.HELP,
+		"three observed negative closings did not offer a request")
+	MONTH_CASH_RECALL.complete(state, MONTH_CASH_RECALL.HELP, 49)
+	MONTH_CASH_RECALL.record_closing(view, receipt, 0, 1000, 3)
+	_expect(not view.has("followup"), "family request repeated during the same shortfall")
 
 
 func _check_rounding_boundaries() -> void:

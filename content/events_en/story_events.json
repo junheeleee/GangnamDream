@@ -501,5 +501,31 @@
         "result_text": "{name} did not buy a ticket. He only called. \"Work came up this year.\" His mother went quiet, then told him not to skip meals. Television laughter traveled through the phone.\n\nOn the holiday morning, the goshiwon hallway was quieter than usual. Most of the delivery apps still read NOT OPEN.\n\n{name} poured hot water into instant soup. He had thought staying would be the easier choice. The smell of the empty corridor lasted longer than he expected."
       }
     ]
+  },
+  {
+    "id": "story_month_cash_note",
+    "title": "The notebook by the bank statement",
+    "description": "{name} opened his notebook to the last day of the previous month.\n\n{month_cash_entry}",
+    "choices": [
+      {
+        "text": "Close the notebook",
+        "result_text": "He tucked the pen inside and slipped the elastic over the cover."
+      }
+    ]
+  },
+  {
+    "id": "story_month_cash_help",
+    "title": "To Mom",
+    "description": "{name} opened his conversation with his mother, last month’s books in front of him.\n\n{month_cash_entry}",
+    "choices": [
+      {
+        "text": "“Mom, I’m short on money this month. Can we talk for a minute?”",
+        "result_text": "The time appeared beneath the message. {name} turned the sound on and put the phone down."
+      },
+      {
+        "text": "Leave the message unsent and open the notebook again",
+        "result_text": "He cleared the message field. On the next blank line, {name} wrote today’s date."
+      }
+    ]
   }
 ]

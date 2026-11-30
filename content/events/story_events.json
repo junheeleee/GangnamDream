@@ -586,6 +586,7 @@
     "cooldown": 9999,
     "choices": [
       {
+        "cash_purpose": "family_medical",
         "text": "부모님께 첫 월급으로 뭔가 사드린다",
         "effects": {
           "money": -100000,
@@ -825,6 +826,7 @@
     "cooldown": 12,
     "choices": [
       {
+        "cash_purpose": "family_medical",
         "text": "그래도 내려간다. 부모님이 보고 싶다.",
         "effects": {
           "mental": 15,
@@ -1223,6 +1225,7 @@
     "cooldown": 9999,
     "choices": [
       {
+        "cash_purpose": "family_medical",
         "text": "어머니께 첫 월급으로 뭔가 사드린다",
         "effects": {
           "money": -100000,
@@ -1277,6 +1280,7 @@
     "cooldown": 12,
     "choices": [
       {
+        "cash_purpose": "family_medical",
         "text": "그래도 내려간다. 어머니를 혼자 두고 싶지 않다.",
         "effects": {
           "mental": 15,
@@ -1290,6 +1294,66 @@
           "mental": 2
         },
         "result_text": "표를 끊지 않고 전화만 했다. \"이번엔 일이 좀 있어서요.\" 어머니는 잠깐 조용하다가 밥은 꼭 챙겨 먹으라고 했다. 텔레비전 웃음소리가 수화기 너머로 들렸다.\n\n명절 아침, 고시원 복도는 평소보다 조용했다. 배달 앱도 대부분 준비 중이었다.\n\n{name}은 컵국에 뜨거운 물을 부었다. 쉬운 선택이라고 생각했는데, 빈 복도의 냄새는 예상보다 오래 남았다."
+      }
+    ]
+  },
+  {
+    "id": "story_month_cash_note",
+    "title": "통장 옆 수첩",
+    "background": "current_housing",
+    "category": "story",
+    "rarity": "story",
+    "weight": 0,
+    "hidden": true,
+    "conditions": {
+      "min_turn": 9999
+    },
+    "tags": [
+      "story",
+      "finance"
+    ],
+    "cooldown": 0,
+    "one_time": false,
+    "description": "{name}은 수첩을 지난달 마지막 날로 펼쳤다.\n\n{month_cash_entry}",
+    "choices": [
+      {
+        "text": "수첩을 덮는다",
+        "result_text": "펜을 끼운 채 고무줄을 걸었다.",
+        "effects": {}
+      }
+    ]
+  },
+  {
+    "id": "story_month_cash_help",
+    "title": "받는 사람",
+    "background": "current_housing",
+    "category": "story",
+    "rarity": "story",
+    "weight": 0,
+    "hidden": true,
+    "conditions": {
+      "min_turn": 9999
+    },
+    "tags": [
+      "story",
+      "finance"
+    ],
+    "cooldown": 0,
+    "one_time": false,
+    "description": "{name}은 지난달 장부를 펼쳐 놓고 어머니와의 대화창을 열었다.\n\n{month_cash_entry}",
+    "choices": [
+      {
+        "text": "“엄마, 이번 달 돈이 좀 모자라요. 잠깐 통화할 수 있어요?”",
+        "result_text": "전송 시각이 말풍선 밑에 찍혔다. {name}은 소리를 켜 놓고 휴대폰을 내려놓았다.",
+        "effects": {},
+        "flags": [
+          "asked_mother_about_cash_shortfall"
+        ]
+      },
+      {
+        "text": "문자를 보내지 않고 장부를 다시 편다",
+        "result_text": "입력칸을 비웠다. {name}은 아직 쓰지 않은 다음 줄에 오늘 날짜를 적었다.",
+        "effects": {}
       }
     ]
   }

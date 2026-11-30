@@ -155,6 +155,7 @@
     "cooldown": 3,
     "choices": [
       {
+        "cash_purpose": "family_medical",
         "text": "참석해서 체면을 지킨다",
         "effects": {
           "money": -80000,
@@ -950,6 +951,7 @@
         "result_text": "고시원 근처를 함께 걸으며 솔직하게 말씀드렸다. 부모님이 한참 말이 없으셨다. 그러다 아버지가 조용히 '고생하네'라고 하셨다. 그 말 한마디에 눈물이 날 것 같았다."
       },
       {
+        "cash_purpose": "family_medical",
         "text": "좋은 모습만 보인다",
         "effects": {
           "money": -50000,
@@ -1649,6 +1651,7 @@
         "result_text": "걱정시키기 싫었다. 그것도 하나의 배려다."
       },
       {
+        "cash_purpose": "family_medical",
         "text": "명절에 내려가겠다고 약속한다",
         "effects": {
           "mental": 8,
@@ -2766,6 +2769,7 @@
         "result_text": "고시원 근처를 함께 걸으며 솔직하게 말씀드렸다. 어머니는 한참 말이 없었다. 그러다 방 창문과 복도를 차례로 보고 조용히 말했다. '혼자서 고생했네.' 그 한마디에 눈물이 날 것 같았다."
       },
       {
+        "cash_purpose": "family_medical",
         "text": "좋은 모습만 보인다",
         "effects": {
           "money": -50000,
