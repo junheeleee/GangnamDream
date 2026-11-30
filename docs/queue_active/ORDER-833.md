@@ -2,7 +2,7 @@
 
 #### [~] ORDER-833 · C2/C3
 
-[x] 현수에게 물어본 안부와 새벽 라면 쿠폰 회상([검수](../WORK_LOG.md#2026-11-30)). 다음은 답장을 쓰다 지운 세 번째 갈래의 W56 이후 전화·혼자 남는 선택.
+[~] 착수 — 만지는 파일: 5언어 `callback_events_46.json`의 `callback_hyunsu_drift_ignored_echo` 제목·도입·선택·결과 6곳, KO 배경·초상, `content/meta/story_rules.json`의 현재 거처·민준 독백, 기존 CJK 수용 원장·CLAUDE.md·WORK_LOG·큐·이 사양. 전화를 고른 결과에서만 통화한다.
 
 [3~5년 차 인계](../queue_backlog/ORDER-833-Y3-Y5-HANDOFF.md).
 
