@@ -2,7 +2,7 @@
 
 #### [~] ORDER-833 · C2/C3
 
-[~] 착수 — 만지는 파일: 5언어 `callback_events_{44,46}.json`의 `callback_hyunsu_drift_{talked,ramen}_echo` 도입·선택·결과와 쿠폰 제목, KO 두 배경, `content/meta/story_rules.json` 두 수신 문자, 기존 CJK 수용 원장·CLAUDE.md·WORK_LOG·큐·이 사양. W56+ 연락을 현 거처에서 읽는다. 선행 아크·무응답 갈래 별도.
+[~] 착수 — 만지는 파일: 5언어 `callback_events_{44,46}.json`의 `callback_hyunsu_drift_{talked,ramen}_echo` 도입·선택·결과와 쿠폰 제목, KO 두 배경, `content/meta/story_rules.json` 두 수신 문자, 기존 CJK 수용 원장·CLAUDE.md·WORK_LOG·큐·이 사양. W56+ 연락을 현 거처에서 읽는다. 선행 아크·무응답 갈래 별도. 동창 회상에서 혼자 불을 끄는 문장이 잡혀 `content/meta/release_content_inventory.json` 검색 잡음·지문 및 생성 `docs/CONTENT_RATING_INVENTORY.md`까지 대조한다.
 
 [3~5년 차 인계](../queue_backlog/ORDER-833-Y3-Y5-HANDOFF.md).
 
