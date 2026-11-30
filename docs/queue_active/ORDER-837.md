@@ -16,6 +16,8 @@
 
 [~] 착수 — 측정기·기준판과 검수 기록. 표적 감사에서 기존 `systems/RhythmRecall.gd`의 `_scene_cast` 반환값을 Variant로 오인한 한 줄도 반환형 Dictionary로 명시한다.
 
+경계 회귀 파일은 `tools/full_story_policy_metrics_self_test.py`와 `tools/audit_scope.json`의 해당 검사 한 행이다.
+
 ### 18판 표의 집계 검수
 
 `tools/full_story_policy_run.py summary --out <런 폴더>`는 다음 기준으로 각 판의 원시 기록을 다시 읽는다.
