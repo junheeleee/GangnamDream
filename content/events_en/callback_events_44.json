@@ -152,30 +152,30 @@
   {
     "id": "callback_went_hospital_echo",
     "title": "Going to the Hospital",
-    "description": "At 36, when the body sent signals, {name} put work aside and went to the hospital. Had to know.\n\nHe thinks it was the right call.\n\nToday the body is heavy again. This is the final stretch.",
+    "description": "Sitting in the hospital waiting room brings back the day he couldn’t catch his breath on the subway. The doctor had asked {name} how much sleep he got and what his meals were like.\n\nHe feels sluggish again today. Looking over at the reception desk, he quietly tries out the words he wants to say first.",
     "choices": [
       {
-        "text": "Like that time, body first",
-        "result_text": "As going to the hospital had protected {name} then, he chose the body first today too."
+        "text": "Start with how I feel today",
+        "result_text": "{name} tells the receptionist he’s been feeling sluggish today.\n\nThe receptionist points out where he can wait. He rests his bag on his knees and slips the strap off his shoulder."
       },
       {
-        "text": "Trust the test results, pace it, no overreach",
-        "result_text": "Thanks to that checkup, {name} knows his own condition.\n\nInstead of running blindly, he found a sustainable speed."
+        "text": "Set a bedtime for tonight",
+        "result_text": "{name} opens his planner and moves the work he meant to do this evening to tomorrow.\n\nIn the space he’s cleared, he writes down the time he wants to go to bed."
       }
     ]
   },
   {
     "id": "callback_ignored_body_echo",
     "title": "Putting the Body Off",
-    "description": "At 36, when the body sent signals, {name} brushed it off — 'can't stop now, you'll rest later.'\n\nThat 'later' is now.\n\nThe body is signaling again, louder this time.",
+    "description": "He takes shelter from the rain under an awning. “Rest,” it says on his phone. He remembers leaning against the wall by the subway door, waiting for his breath to settle. When a new deadline came in that day, rest was the first thing {name} put off.\n\nHis hand trembles a little around the handle of his umbrella.",
     "choices": [
       {
-        "text": "Not putting it off this time — go to the hospital",
-        "result_text": "The price of putting it off came back as a bigger signal.\n\nThis time {name} didn't delay.\nTook the afternoon off and pulled a waiting-number ticket at the clinic."
+        "text": "Go to the hospital now",
+        "result_text": "{name} looks up a nearby hospital on his phone and opens his umbrella.\n\nOnce he’s checked in and taken a seat, a drop of rain falls from his cuff onto the corner of his queue ticket."
       },
       {
-        "text": "Just a little more — rest properly when it's over",
-        "result_text": "Put it off again. Because the finish line is in sight.\n\nBut it was 'just a little more' that time too."
+        "text": "Finish what I’m doing, then rest",
+        "result_text": "He opens his phone and moves “Rest” to tomorrow again.\n\nHe wipes a raindrop off the screen with his sleeve. Underneath it is today’s deadline."
       }
     ]
   },

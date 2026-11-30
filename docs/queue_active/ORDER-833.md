@@ -2,7 +2,7 @@
 
 #### [~] ORDER-833 · C2/C3
 
-[~] 착수 — 만지는 파일: 5언어 `callback_events_44.json`의 `callback_went_hospital_echo`·`callback_ignored_body_echo` 도입·선택·결과 10곳, `content/meta/full_game_localization.json` 해당 수용, CLAUDE.md·WORK_LOG·큐·이 사양. W186과 앞선 진료·식사·연기 세 갈래를 검증한다.
+[x] 카페 전화·한강 산책, W186 이후 진료·휴식 연기 회상([검수](../WORK_LOG.md#2026-11-30)). 다음은 민기의 청첩장에 보낸 축하 문자(W120 이후)·앱을 지운 밤(W130 이후)의 실제 회수.
 
 [3~5년 차 인계](../queue_backlog/ORDER-833-Y3-Y5-HANDOFF.md).
 
