@@ -1502,7 +1502,7 @@
     "conditions": {"min_turn": 9999},
     "tags": ["story", "arc", "year5", "father", "requires_living_father", "chapter5", "finale"],
     "cooldown": 9999,
-    "description": "마지막 서명 전날 밤, {name}은 아버지 연락처와 상철에게 보낸 무이체 통지의 발송 시각을 같은 화면에 열었다. 십 년이 넘은 보증인 칸과 오늘 멈춘 문서 사이에는 이제 자기 쪽에서 건널 한 문장만 남아 있었다.\n\n{name}은 지금 책임 문장을 보내거나, 다음 통화에서 피하지 않을 첫 질문을 저장하거나, 연락처를 닫고 두 문서 사이에 오늘의 이름만 남겨야 했다.",
+    "description": "마지막 서명을 앞둔 밤, {name}은 상철에게 보낸 문자에서 발송 시각을 확인했다. 보증 사본을 펴자 아버지 이름 끝의 받침 하나가 희미했다. 십 년도 더 된 종이였다.\n\n{name}은 휴대폰에서 아버지 연락처를 열었다. 화면이 어두워지자 엄지로 빈 곳을 한 번 짚었다. 다시 환해졌다.",
     "chapter5_finale_reads": {
       "sources": [
         {"kind": "finale_stage", "id": "father_trace"},
@@ -1547,7 +1547,7 @@
     "conditions": {"min_turn": 9999},
     "tags": ["story", "arc", "year5", "father", "memory", "chapter5", "finale"],
     "cooldown": 9999,
-    "description": "마지막 서명 전날 밤, 접힌 약봉지와 아버지의 옛 보증 사본, 상철에게 보낸 무이체 통지가 수첩 둘레에 놓였다. 맞은편 의자는 비어 있었다.\n\n{name}은 아버지에게 남길 문장을 봉투 안에 넣거나, 빈 의자 앞에서 자기 목소리로 읽거나, 말 대신 두 문서를 같은 기록 파일에 보관해야 했다.",
+    "description": "마지막 서명을 앞둔 밤, {name}은 수첩 옆에 아버지의 보증 사본과 상철에게 보낸 통지를 놓았다. 접힌 약봉지가 사본의 한 귀퉁이를 덮었다. 맞은편 의자는 비어 있었다.\n\n약봉지를 조금 밀자 아버지 이름이 끝까지 보였다.",
     "chapter5_finale_reads": {
       "sources": [
         {"kind": "finale_stage", "id": "father_trace"},
