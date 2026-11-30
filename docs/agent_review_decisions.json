@@ -21,6 +21,39 @@
   },
   "decisions": [
     {
+      "id": "parents-habits-review-a0fd3ac-agent-final",
+      "delegation_id": "user-2026-09-09-codex-game-quality",
+      "decided_at": "2026-11-30",
+      "decided_by": "Codex /root/metric_review",
+      "authority": "user_delegated_agent_final",
+      "scope": "work_unit",
+      "unit_id": "ORDER-833-parents-habits-review",
+      "subject": {
+        "kind": "source",
+        "commit": "a0fd3ac13663587e091e89f3cb46a14d044a6a9c",
+        "tree": "915fb8307ee7dac548f3845382d28dbc59f9f21b",
+        "manifest_sha256": null
+      },
+      "verdict": "GO",
+      "evidence": [
+        {
+          "kind": "source_review",
+          "path": "docs/agent_reviews/parents-habits-review-20261130.json",
+          "sha256": "c1c817f3b6cde7a00e9fa842cf0cd93e44414df3f1fab4389db245f4b883024b"
+        }
+      ],
+      "unobserved": [
+        "native_reader",
+        "human_playtest",
+        "physical_controller_feel",
+        "natural_full_run"
+      ],
+      "record": {
+        "path": "docs/agent_reviews/parents-habits-review-20261130.json",
+        "sha256": "c1c817f3b6cde7a00e9fa842cf0cd93e44414df3f1fab4389db245f4b883024b"
+      }
+    },
+    {
       "id": "trading-copy-input-0be98be-agent-final",
       "delegation_id": "user-2026-09-09-codex-game-quality",
       "decided_at": "2026-11-30",

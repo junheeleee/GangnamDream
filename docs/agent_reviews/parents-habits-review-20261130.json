@@ -1,0 +1,56 @@
+{
+  "unit_id": "ORDER-833-parents-habits-review",
+  "decided_at": "2026-11-30",
+  "reviewer": "Codex /root/metric_review",
+  "scope": [
+    "부모님 회상 두 갈래, 수첩 두 선택 보상, 사과 대사의 인용 부호, 사북 방문의 교통·차비, 새벽 호가창의 선택 결과"
+  ],
+  "verdict": "GO",
+  "method": [
+    "격리 Godot 4.6.2에서 205주 상태와 선행 선택을 구성했다. 실제 StoryMode에서 7개 사건의 선택과 결과를 언어당 16회 실행하고, 한영 1280×800 화면 6장을 확인했다."
+  ],
+  "observations": [
+    "아버지 장면은 생전과 방을 보여 준 선행 선택에서만 열렸다. 어머니는 아버지 생사와 관계없이 혼자 나왔다. 한영 화면에서 주말 창원 방문을 첫 문단에서 읽을 수 있고 사과 대사의 인용 부호가 맞는다.",
+    "생일 계획을 쓰면 정신력 +6, 동창 대화창을 닫고 수첩으로 돌아가면 정신력 +8이며 두 경우 모두 투자 감각 변화는 0이다.",
+    "단골의 귀가 결과에서 이미 가진 서울행 표를 다시 꺼낸다. 단골의 양쪽 선택에서 각각 3만원이 차감됐다. 일반 방문의 휴게소와 단골 방문의 고한역은 각각 해당 장면에 남았다.",
+    "새벽 호가창에서 거래 선택은 거래 활동 진입이 승인됐고 다른 선택은 앱을 지웠다. 주문 횟수는 결과문에 나오지 않는다.",
+    "5개 실행의 엔진과 콘솔 로그 10개에서 오류·경고 0건."
+  ],
+  "unobserved": [
+    "native_reader",
+    "human_playtest",
+    "physical_controller_feel",
+    "natural_full_run"
+  ],
+  "subject": {
+    "kind": "source",
+    "commit": "a0fd3ac13663587e091e89f3cb46a14d044a6a9c",
+    "tree": "915fb8307ee7dac548f3845382d28dbc59f9f21b",
+    "manifest_sha256": null
+  },
+  "evidence": {
+    "build/qa/833-review-six-20261130/a0fd3ac/en/console.log": "6c0823eebef12bcf98c48060269022294d5b86daf33e2fbd27a9a3b8f302267a",
+    "build/qa/833-review-six-20261130/a0fd3ac/en/en-callback_hid_room_parents_echo-0-false.png": "69d72cdbec071cf098aa6e1cb5e01b009d867be086e6612f3452a3729ae392b9",
+    "build/qa/833-review-six-20261130/a0fd3ac/en/en-callback_hid_room_parents_echo-0-true.png": "13fec608c9c31356a5d03f86cf2df608da65a43c1cd14207532f139d798a9973",
+    "build/qa/833-review-six-20261130/a0fd3ac/en/en-callback_showed_room_parents_echo-0-false.png": "6743aed226bc5694a947ef1c70f6a6d0df4866b6f6344bca8e3e92cc6d84aff6",
+    "build/qa/833-review-six-20261130/a0fd3ac/en/engine.log": "6c0823eebef12bcf98c48060269022294d5b86daf33e2fbd27a9a3b8f302267a",
+    "build/qa/833-review-six-20261130/a0fd3ac/en/trace-en.json": "bfb1df6894012373d8f1b49441f278067be9776a005ae93251d8d3eff2f0d264",
+    "build/qa/833-review-six-20261130/a0fd3ac/ja/console.log": "f3cda4bb2b5b423c4af6b15e27275149bcf0111f8fc4fee4b4f368a1248401b7",
+    "build/qa/833-review-six-20261130/a0fd3ac/ja/engine.log": "f3cda4bb2b5b423c4af6b15e27275149bcf0111f8fc4fee4b4f368a1248401b7",
+    "build/qa/833-review-six-20261130/a0fd3ac/ja/trace-ja.json": "0856516718e3a15bc4a18981e83bf742e9475c97f1057d0dba687e10e63c2cda",
+    "build/qa/833-review-six-20261130/a0fd3ac/ko/console.log": "252bfa39ee87a25c8299c0f74d7416ae44f635880002c15e31152ec26a8e06bf",
+    "build/qa/833-review-six-20261130/a0fd3ac/ko/engine.log": "252bfa39ee87a25c8299c0f74d7416ae44f635880002c15e31152ec26a8e06bf",
+    "build/qa/833-review-six-20261130/a0fd3ac/ko/ko-callback_hid_room_parents_echo-0-false.png": "3ecc967f8d6ae77159b3d73e99ce6bed6645815f44487d3491ae6c0202e203c4",
+    "build/qa/833-review-six-20261130/a0fd3ac/ko/ko-callback_hid_room_parents_echo-0-true.png": "3ecc967f8d6ae77159b3d73e99ce6bed6645815f44487d3491ae6c0202e203c4",
+    "build/qa/833-review-six-20261130/a0fd3ac/ko/ko-callback_showed_room_parents_echo-0-false.png": "4f23e983c83be566a265a9d5411d7ae675971e1569462b10e5e6bf75629aa3eb",
+    "build/qa/833-review-six-20261130/a0fd3ac/ko/trace-ko.json": "f0ac33d89f73e2755cc10d2e2dc955cd93f15c4f6b3cc389dde965737e262239",
+    "build/qa/833-review-six-20261130/a0fd3ac/measurement.json": "b123ab9d1f9cecc631493db617359f5b6df069cd20f8212c9b209e3aedf4d550",
+    "build/qa/833-review-six-20261130/a0fd3ac/parent-scenes.jpg": "74abec4e5100188f5cc85b36c10eb5e77775a1c05b1c6e5f7eefbbeb9731dec6",
+    "build/qa/833-review-six-20261130/a0fd3ac/zh-CN/console.log": "a6ad25a1d0d0d61221714604c73d4b0d2a3509ac3b56bcdf8cc4871692d98b39",
+    "build/qa/833-review-six-20261130/a0fd3ac/zh-CN/engine.log": "a6ad25a1d0d0d61221714604c73d4b0d2a3509ac3b56bcdf8cc4871692d98b39",
+    "build/qa/833-review-six-20261130/a0fd3ac/zh-CN/trace-zh-CN.json": "50817e453413f8f869a26f4299cc03c0073f8f94edb5b9ebefe57d188ed1f81a",
+    "build/qa/833-review-six-20261130/a0fd3ac/zh-TW/console.log": "87a134d2b831380ec655a27279bf28a868a5b04a5944bc10d07182a82ab9498e",
+    "build/qa/833-review-six-20261130/a0fd3ac/zh-TW/engine.log": "87a134d2b831380ec655a27279bf28a868a5b04a5944bc10d07182a82ab9498e",
+    "build/qa/833-review-six-20261130/a0fd3ac/zh-TW/trace-zh-TW.json": "4e3995820f1f6d48f9aff82b344353d30641b779586084b2eae0a78adb6bc06e"
+  }
+}
