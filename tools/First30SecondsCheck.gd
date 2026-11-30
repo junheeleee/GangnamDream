@@ -157,8 +157,13 @@ func _check_third_party_notices(menu: Control) -> void:
 	_expect(int(overlay.get_meta("font_families", 0)) == 5
 			and int(overlay.get_meta("font_files", 0)) == 8,
 		"Notice overlay font counts drifted from the generated ledger.")
-	_expect(int(overlay.get_meta("audio_sources", 0)) == 25
-			and int(overlay.get_meta("audio_assets", 0)) == 153
+	var audio_manifest: Dictionary = JSON.parse_string(
+		FileAccess.get_file_as_string("res://assets/audio/AUDIO_SOURCE_MANIFEST.json"))
+	var audio_sources: Dictionary = audio_manifest["libraries"]
+	var audio_assets: Dictionary = audio_manifest["assets"]
+	_expect(not audio_sources.is_empty() and not audio_assets.is_empty()
+			and int(overlay.get_meta("audio_sources", 0)) == audio_sources.size()
+			and int(overlay.get_meta("audio_assets", 0)) == audio_assets.size()
 			and int(overlay.get_meta(
 				"attribution_required_audio_sources", 0)) == 1,
 		"Notice overlay audio counts drifted from the generated ledger.")
