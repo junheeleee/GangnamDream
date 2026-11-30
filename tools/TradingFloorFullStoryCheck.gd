@@ -367,6 +367,8 @@ func _check_visible_cycle_orders() -> void:
 	_expect(not sells.is_empty() and (sells[0] as Button).disabled
 			and (sells[0] as Button).focus_mode == Control.FOCUS_NONE,
 			"an unactionable sell can steal pointer or keyboard focus")
+	var quote := LocaleManager.format_whole_won(35_001)
+	_expect(board.call("_quote_price", 35_001.4) == quote, "chart quotes must retain whole-won precision")
 	GameState.price_history["nasdaq"] = [100]
 	_expect("—" in str(board.call("_quote_change", "nasdaq")), "the first quote claimed a price movement")
 	GameState.price_history["nasdaq"] = [100, 100]

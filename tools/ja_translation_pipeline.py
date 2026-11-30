@@ -2148,7 +2148,7 @@ def validate_ui_parameterized_contract(
         for row in raw_registry if isinstance(row, dict)
         and row.get("disposition") == "locale_money_formatter"
     }
-    for owner in (("scenes/HoldemClub.gd", "_fmt"), ("scenes/TradingFloor.gd", "_draw_chart")):
+    for owner in (("scenes/HoldemClub.gd", "_fmt"), ("scenes/TradingFloor.gd", "_quote_price")):
         money_owners.add(owner)
         if money_migrated_counts.get(owner, 0) != 1:
             errors.append(f"source: whole-won formatter owner differs: {owner!r}")

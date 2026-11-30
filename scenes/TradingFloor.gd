@@ -440,6 +440,9 @@ func _quote_change(aid: String) -> String:
 	var arrow := "▲" if change > 0 else "▼"
 	return "[color=%s]%s %+.1f%%[/color]" % [color, arrow, change]
 
+func _quote_price(price: float) -> String:
+	return LocaleManager.format_whole_won(roundi(price))
+
 func _refresh() -> void:
 	if not visible:
 		return
@@ -495,7 +498,7 @@ func _refresh() -> void:
 			pl_str = _tr("   [color=#c8a050]보유 %s[/color]  [color=%s]%s %+.1f%%  %s[/color]", "   [color=#c8a050]Holding %s[/color]  [color=%s]%s %+.1f%%  %s[/color]") % [
 				GameState.format_money(hold_val), pl_col, pl_arrow, pl, _signed_money(pl_abs)]
 	_chart_head.text = "[b]%s[/b]   [b]%s[/b]   %s%s" % [
-		_name_of(_selected), GameState.format_money(price), _quote_change(_selected), pl_str]
+		_name_of(_selected), _quote_price(price), _quote_change(_selected), pl_str]
 
 	# 캔들 & MA 데이터 계산
 	_prepare_chart_data()
@@ -796,7 +799,7 @@ func _make_asset_row(aid: String) -> Button:
 	rt.add_theme_font_size_override("normal_font_size", 13)
 	var mark: String = "▸ " if aid == _selected else "   "
 	rt.text = "%s[b]%s[/b]   %s   %s%s" % [
-		mark, _name_of(aid), GameState.format_money(price), _quote_change(aid), hold_str]
+		mark, _name_of(aid), _quote_price(price), _quote_change(aid), hold_str]
 	var btn := Button.new()
 	btn.custom_minimum_size = Vector2(0, 36)
 	btn.flat = true
@@ -962,7 +965,7 @@ func _draw_chart() -> void:
 	var axis_font: Font = _font if _font else ThemeDB.fallback_font
 	var axis_labels := PackedStringArray()
 	for tick in range(5):
-		var tick_label := LocaleManager.format_whole_won(roundi(lerpf(lo, hi, tick / 4.0)))
+		var tick_label := _quote_price(lerpf(lo, hi, tick / 4.0))
 		axis_labels.append(tick_label)
 		pad_l = maxf(pad_l, ceilf(axis_font.get_string_size(tick_label, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x) + 10.0)
 	var chart_w: float = sz.x - pad_l - pad_r
@@ -1040,7 +1043,7 @@ func _draw_chart() -> void:
 			Color("#f0b429", 0.7), 1.0, 6.0)
 		_chart.draw_string(_font if _font else ThemeDB.fallback_font,
 			Vector2(pad_l + 4.0, avg_y - 4.0),
-			_tr("평단 ", "Avg ") + GameState.format_money(avg),
+			_tr("평단 ", "Avg ") + _quote_price(avg),
 			HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("#f0b429"))
 
 func _dc_px(v: float) -> float:
