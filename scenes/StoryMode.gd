@@ -277,6 +277,8 @@ var _portrait_frame: PanelContainer
 var _name_panel: PanelContainer
 var _name_tag: Label
 var _communication_badge: PanelContainer
+var _ward_home_return := false
+var _ward_home_first_page := false
 var _story_handset: Control
 var _story_handset_text: Label
 var _communication_label: Label
@@ -454,7 +456,9 @@ func _ready():
 		if not _prepare_gallery_replay():
 			_fail_closed_gallery_replay()
 			return
-	SceneTransition.fade_in(not _queue.is_empty() and SceneTransition.uses_dialogue_band(str(_queue.front())))
+	var opening_id := "" if _queue.is_empty() else str(_queue.front())
+	SceneTransition.fade_in(SceneTransition.uses_dialogue_band(opening_id) \
+		or (not opening_id.is_empty() and SceneTransition.is_ward_home_return(DataRegistry.find_event(opening_id))))
 	if _queue.is_empty():
 		_finish_all()
 		return
@@ -3046,6 +3050,7 @@ func _restore_story_paragraph(context: Dictionary, result_phase: bool) -> void:
 		# It can't prove this one-shot was still ahead in the saved translation.
 		_w208_scan_consumed = true
 	_refresh_story_paragraph_presentation(source_paragraph_index)
+	_sync_ward_home_page()
 	_sync_dialogue_band_speaker()
 	_apply_authored_result_location()
 	_maybe_change_event_background(source_paragraph_index)
@@ -3446,7 +3451,20 @@ func _draw_story_ink_transition() -> void:
 		_story_ink_transition_layer.draw_rect(Rect2(Vector2.ZERO, size), Color("#ffffff", pulse * white * 0.026), true)
 
 func _uses_dialogue_band() -> bool:
-	return SceneTransition.uses_dialogue_band(str(_current.get("id", "")))
+	return _ward_home_first_page or SceneTransition.uses_dialogue_band(str(_current.get("id", "")))
+
+func _sync_ward_home_page() -> void:
+	if not _ward_home_return:
+		return
+	var first_page := _para_index == 0 and not _pending_after_result and not _showing_choices
+	if _ward_home_first_page == first_page:
+		return
+	_ward_home_first_page = first_page
+	_layout_story_text_panel()
+	_apply_story_surface_palette(_current_uses_cg, true)
+	_hud_panel.visible = not _uses_dialogue_band() and not _current_uses_cg and not _story_visual_override_active
+	_refresh_hud()
+	_show_portrait(_resolved_story_surface_portrait_id(), bool(_current.get("bg_focus", false)) or _current_uses_cg)
 
 func _refresh_hud():
 	if _hud_label == null:
@@ -4212,6 +4230,7 @@ func _restore_localized_story_text(
 	_refresh_story_paragraph_presentation(
 		_story_source_paragraph_index(_para_index), true)
 	_apply_authored_result_location()
+	_sync_ward_home_page()
 	_sync_dialogue_band_speaker()
 	if beat_was_waiting:
 		_direction_pending_text = str(_paragraphs[_para_index])
@@ -6249,6 +6268,8 @@ func _story_restore_position_for_source_progress(
 	return {"page_index": int(source_pages[-1]), "type_ratio": 1.0}
 
 func _render_current():
+	_ward_home_return = not _read_only_replay and SceneTransition.is_ward_home_return(_current)
+	_ward_home_first_page = _ward_home_return
 	_layout_story_text_panel()
 	_reset_advance_hold()
 	var w53_network := _is_w53_network_scene()
@@ -7753,6 +7774,19 @@ func _build_story_handset() -> void:
 	rim.rotation = PI * 0.5
 	_story_handset.add_child(rim)
 
+func _ward_call_is_connected(source: int) -> bool:
+	if _pending_after_result or source > 1:
+		return false
+	if source == 0:
+		return true
+	# Both KTX memories and the black-route calculation leave the present
+	# call after source 0. Other histories carry the nurse's report into 1.
+	var known: Dictionary = _current.get("description_if_known", {})
+	for condition in known:
+		if _known_flag_condition_matches(str(condition)):
+			return str(condition) not in ["called_father_on_ktx", "did_not_call_father_on_ktx"]
+	return "black" not in _moral_perception_keys()
+
 func _sync_dialogue_band_speaker() -> bool:
 	if not is_instance_valid(_story_handset):
 		return false
@@ -7777,7 +7811,7 @@ func _sync_dialogue_band_speaker() -> bool:
 				if father_on_line and source == 1:
 					name_text = _tr("아버지", "Father")
 			"arc_father_passing":
-				if not _pending_after_result and source in [0, 1]:
+				if _ward_call_is_connected(source):
 					handset_text = _tr("통화 중", "VOICE CALL")
 			"arc_father_passing_hospital_room":
 				if _pending_after_result and _pending_result_choice_index == 0 and source == 0:
@@ -9071,6 +9105,7 @@ func _maybe_play_physical_cue(event_id: String) -> void:
 	AudioManager.play(sound_id, float(contract.get("volume_db", -5.0)))
 
 func _start_typing(full_text: String, live_advance: bool = false):
+	_sync_ward_home_page()
 	_sync_dialogue_band_speaker()
 	_sync_w125_cafe_nameplate()
 	_type_full = full_text
@@ -9487,6 +9522,7 @@ func _show_choices():
 		return
 	_apply_story_surface_palette(_current_uses_cg)
 	_showing_choices = true
+	_sync_ward_home_page()
 	_sync_dialogue_band_speaker()
 	_sync_w125_cafe_nameplate()
 	_sync_w239_empty_chair()

@@ -36,9 +36,21 @@ const PLAYTEST_MARKER_CONTEXT_PLANNER := "planner"
 func uses_dialogue_band(event_id: String) -> bool:
 	return event_id in DIALOGUE_BAND_EVENTS
 
+func is_ward_home_return(event: Dictionary) -> bool:
+	if GameState.story_replay_mode or GameState.event_log.is_empty():
+		return false
+	var receipt: Variant = GameState.event_log.back()
+	if not receipt is Dictionary or receipt.get("event_id") != "arc_father_passing_hospital_room" \
+			or receipt.get("choice_index") != 0 or receipt.get("turn") != GameState.turn - 1:
+		return false
+	var background: String = str(event.get("background", ""))
+	return ImageRegistry.resolve_contextual_background_id(background) == "goshiwon_room"
+
 func _opening_story_cut(scene_path: String) -> bool:
-	return scene_path == "res://scenes/StoryMode.tscn" and not GameState.pending_story_queue.is_empty() \
-		and uses_dialogue_band(str(GameState.pending_story_queue.front()))
+	if scene_path != "res://scenes/StoryMode.tscn" or GameState.pending_story_queue.is_empty():
+		return false
+	var event_id := str(GameState.pending_story_queue.front())
+	return uses_dialogue_band(event_id) or is_ward_home_return(DataRegistry.find_event(event_id))
 
 func _ready():
 	layer = 128  # 최상단 (모달 등 위)
