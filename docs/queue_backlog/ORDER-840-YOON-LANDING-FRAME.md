@@ -33,6 +33,8 @@ Godot 4.6.2에서 동일 원화 SHA-256 `5f72e0a6…`와 격리 StoryMode를 사
 
 2026-11-30 본편 홀덤장에 원화·대사·양 선택을 연결했다. 960 물리/논리 창에서는 중앙 69% 구도, 1280에서는 전면 구도를 사용한다. 대여 300만원, 거절 시 잔액 보존, 양쪽 판수·손익 0과 W+8 후속 자격 확인. 연속 마스터 녹음 4건에서 계단 양 채널은 2.96~3.15초 무음이고 테이블 소리가 돌아왔다. 시작·설정·도움말·순자산 HUD와 [독립 검수](../agent_reviews/game-ui-landing-20261130.json)를 완료했다. 다음은 837의 Claude 18판 대조. 사람 플레이·물리 패드·청취는 별도다.
 
-### [~] 사용자 요청 · Steam Deck과 컨트롤러
+### [x] 사용자 요청 · Steam Deck과 컨트롤러
 
 착수 — 만지는 파일: autoloads/ControllerHints.gd, scenes/{StartMenu,StoryMode,TutorialOverlay}.gd, playtests/order124/StoryChoiceM1M6Playtest.gd, tools/InputMatrixCheck.gd 및 해당 표면 검사, docs/INPUT_MATRIX.md·큐·검수 기록. 실제 엔진의 East 취소, LB/RB 탭과 R3 시간 진행, 기종 전환 안내·포커스 복원과 1280×800 입력 경로를 검증한다.
+
+본편과 체험판에서 사용 중인 장치로 안내를 갱신한다. 가이드 양 끝에서 입력을 차단하고 닫으면 원래 버튼·선택지를 복원한다. East 취소와 LB/RB 자료실 탭, R3 시간 진행을 분리했다. 1280×800 격리 실행에서 소프트웨어 패드 두 대, 원시 버튼·축 관찰 81건과 화면 10장 [검수 완료](../agent_reviews/controller-ui-20261130.json). 물리 Steam Deck, 진동, 절전 복귀와 Steam 오버레이는 실기 확인 대기.

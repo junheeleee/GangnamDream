@@ -21,6 +21,43 @@
   },
   "decisions": [
     {
+      "id": "controller-ui-1e65fed-agent-final",
+      "delegation_id": "user-2026-09-09-codex-game-quality",
+      "decided_at": "2026-11-30",
+      "decided_by": "Codex /root/metric_review (independent Godot input and focus review)",
+      "authority": "user_delegated_agent_final",
+      "scope": "work_unit",
+      "unit_id": "ORDER-840-controller-ui",
+      "subject": {
+        "kind": "source",
+        "commit": "1e65fed2dd9e3bde23f98f25f4c4f2659aac0861",
+        "tree": "0385c59cd0ed90ee75e4835cc76bed0a6266540d",
+        "manifest_sha256": null
+      },
+      "verdict": "GO",
+      "evidence": [
+        {
+          "kind": "source_review",
+          "path": "docs/agent_reviews/controller-ui-20261130.json",
+          "sha256": "266e806555f478d9a10ae004f69f5e3ee1a1cdaa504212ad5c76c8358ce8566a"
+        }
+      ],
+      "unobserved": [
+        "native_reader",
+        "physical_controller_feel",
+        "physical_steam_deck",
+        "hardware_rumble",
+        "suspend_resume",
+        "steam_overlay",
+        "human_playtest",
+        "external_release"
+      ],
+      "record": {
+        "path": "docs/agent_reviews/controller-ui-20261130.json",
+        "sha256": "266e806555f478d9a10ae004f69f5e3ee1a1cdaa504212ad5c76c8358ce8566a"
+      }
+    },
+    {
       "id": "game-ui-landing-4628117-agent-final",
       "delegation_id": "user-2026-09-09-codex-game-quality",
       "decided_at": "2026-11-30",
