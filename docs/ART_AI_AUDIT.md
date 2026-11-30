@@ -205,6 +205,7 @@
 | CG | `assets/cg/ending_career_climber_v1.png` | `cg_ending_career_climber` | 1280x800 | no | `ea4ee81ecc56` | PASS-A | 기업 로비, 전화와 제안 봉투 손, 유리면 자기 시선이라는 카메라 근거, 타인 실루엣·개찰 동선을 확인했다. |
 | CG | `assets/cg/ending_creator_success_v1.png` | `cg_ending_creator_success` | 1280x800 | no | `988720cbdcfe` | PASS-A | 촬영 카메라 전원 손, 실재 카메라 렌즈를 향한 동기 있는 시선, 편집 화면·방음재·택배 소품의 무문자 상태를 확인했다. |
 | CG | `assets/cg/ending_crypto_ghost.png` | `cg_ending_crypto_ghost` | 1280x800 | no | `31e42005c154` | REPAIRED-A | 모니터 벽 제거. 정본 고시원·휴대폰 1대·노트북 1대·민준 손/시선 확인. |
+| CG | `assets/cg/ending_next_hand.png` | `cg_ending_next_hand` | 1280x800 | no | `d2ad11c10063` | PASS-A | 고시원 밥상·멈춘 숟가락·출전표를 같은 컷에서 확인. 한영 엔딩의 하단 문장과 손·표가 겹치지 않는다. |
 | CG | `assets/cg/ending_debt_spiral_v2.png` | `cg_ending_debt_spiral` | 1280x800 | no | `21ed7e971945` | REPAIRED-A | 정본 고시원 바닥에 주저앉은 자세, 무릎을 감싼 두 손, 테이블 위 추심 서류·닫힌 기기와 자해 없는 연출을 확인했다. |
 | CG | `assets/cg/ending_early_retirement_v1.png` | `cg_ending_early_retirement` | 1280x800 | no | `3c027e77dc83` | PASS-A | 알람 없는 아침, 물줄기·드리퍼·서버가 연결된 양손 동작, 접은 출근 셔츠와 잠든 휴대폰을 확인했다. |
 | CG | `assets/cg/ending_empty_house.png` | `cg_ending_empty_house` | 1280x800 | no | `d21de2b8eb78` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
@@ -536,4 +537,4 @@
 | CG | `assets/cg/story/yoon_landing.png` | `yoon_landing` | 1586x992 | no | `5f72e0a6c071` | PASS-B | 독립 제품 렌더 검수. 960 맨손목·손끝·하행 계단, 1280 맨손목·난간. |
 
 
-Inventory: 91 CG / 94 portraits / 146 backgrounds / 331 total.
+Inventory: 92 CG / 94 portraits / 146 backgrounds / 332 total.
