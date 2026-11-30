@@ -15,9 +15,11 @@ in AUDIO_SOURCE_MANIFEST.json.
 - License: CC BY 3.0
 - Source: https://sfzlab.github.io/sfz-website/instruments/alexander-holm/salamander-grand-piano/
 - License text: https://creativecommons.org/licenses/by/3.0/
-- Shipping outputs: 24
+- Shipping outputs: 28
 
 ## Voluntary Credits
+
+- Versilian Studios / Sam Gossner and Simon Dalzell — VS Chamber Orchestra Community Edition, cello section (sample cutting by Elan Hickler/Soundemote) — CC0 1.0 — https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e — https://creativecommons.org/publicdomain/zero/1.0/
 
 - 15GPanskaZacekSamuel — 10_Writing.wav — CC0 1.0 — https://freesound.org/s/461806/ — https://creativecommons.org/publicdomain/zero/1.0/
 - LG — 20231229 - Duisburg station announcement ding dong — CC0 1.0 — https://freesound.org/s/718032/ — https://creativecommons.org/publicdomain/zero/1.0/

@@ -534,4 +534,6 @@
 | CG | `assets/cg/story/father_belongings_desk_w190_v1.png` | `cg_father_belongings_desk_w190` | 1280x800 | no | `4fec57c6739f` | PASS-B | 검은 소매·정상 비율·현재 거처 구조 비발명. 두 크기/5언어 원문·3선택 확인. |
 | CG | `assets/cg/story/yoon_landing.png` | `yoon_landing` | 1586x992 | no | `5f72e0a6c071` | PASS-B | 독립 제품 렌더 검수. 960 맨손목·손끝·하행 계단, 1280 맨손목·난간. |
 
-Inventory: 90 CG / 94 portraits / 146 backgrounds / 330 total.
+| CG | `assets/cg/story/notebook_first_line_v1.png` | `cg_notebook_first_line` | 1586x992 | no | `45c9b97c848f` | PASS-B | 고시원 책상 수첩, 첫 줄 위에 멈춘 펜촉과 오른손. |
+
+Inventory: 91 CG / 94 portraits / 146 backgrounds / 331 total.

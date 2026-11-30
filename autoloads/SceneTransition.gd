@@ -7,6 +7,15 @@ extends CanvasLayer
 
 const BuildFlavorScript := preload("res://systems/BuildFlavor.gd")
 
+const DIALOGUE_BAND_EVENTS := [
+	"story_flashforward", "story_arrival", "story_knee_door", "story_knee_witness",
+	"story_knee_choice", "story_last_payment_wait", "story_last_payment_word",
+	"story_last_payment_exit", "story_prologue_dad", "story_prologue_goal",
+	"story_prologue_meal", "story_pressure", "chapter_card_33", "arc_temptation_01",
+	"arc_father_passing", "arc_father_passing_platform", "arc_father_passing_deal_room",
+	"arc_father_passing_hospital_room", "arc_father_passing_deal_morning",
+]
+
 var _overlay: ColorRect
 var _texture_layer: Control
 var _playtest_marker: PanelContainer
@@ -14,11 +23,22 @@ var _playtest_marker_text: Label
 var _playtest_marker_context := "default"
 var _tween: Tween
 var _transition_alpha: float = 0.0
+var _black_cut := false
+
 const FADE_TIME := 0.35
 const PLAYTEST_MARKER_CONTEXT_DEFAULT := "default"
 const PLAYTEST_MARKER_CONTEXT_STORY := "story"
 const PLAYTEST_MARKER_CONTEXT_NOTICE := "notice"
 const PLAYTEST_MARKER_CONTEXT_PLANNER := "planner"
+
+## These opening and ward scenes keep the same visual treatment in the demo,
+## full story, and a resumed or replayed scene.
+func uses_dialogue_band(event_id: String) -> bool:
+	return event_id in DIALOGUE_BAND_EVENTS
+
+func _opening_story_cut(scene_path: String) -> bool:
+	return scene_path == "res://scenes/StoryMode.tscn" and not GameState.pending_story_queue.is_empty() \
+		and uses_dialogue_band(str(GameState.pending_story_queue.front()))
 
 func _ready():
 	layer = 128  # 최상단 (모달 등 위)
@@ -140,13 +160,15 @@ func _refresh_playtest_marker() -> void:
 		)
 
 # 씬 전환: 페이드아웃 → 씬 변경
-func go(scene_path: String):
+func go(scene_path: String, black_cut: bool = false, fade_seconds: float = -1.0):
+	_black_cut = black_cut or _opening_story_cut(scene_path)
 	if _tween:
 		_tween.kill()
 	AudioManager.play_ui_close(-12.0)
 	_overlay.mouse_filter = Control.MOUSE_FILTER_STOP
 	_tween = create_tween()
-	_tween.tween_method(_set_transition_alpha, _transition_alpha, 1.0, _fade_time_for_state())
+	_tween.tween_method(_set_transition_alpha, _transition_alpha, 1.0,
+		fade_seconds if fade_seconds >= 0.0 else _fade_time_for_state())
 	_tween.tween_callback(func():
 		get_tree().change_scene_to_file(scene_path)
 	)
@@ -154,6 +176,7 @@ func go(scene_path: String):
 ## 이미 화면이 완전히 덮인 상태에서 중간 씬을 노출하지 않고 다음 씬으로 넘긴다.
 ## 연속 StoryMode 큐가 MainGame/AP 화면을 한 프레임 비추는 것을 막는 용도다.
 func go_covered(scene_path: String) -> void:
+	_black_cut = _black_cut or _opening_story_cut(scene_path)
 	if _tween:
 		_tween.kill()
 		_tween = null
@@ -162,7 +185,8 @@ func go_covered(scene_path: String) -> void:
 	get_tree().call_deferred("change_scene_to_file", scene_path)
 
 # 새 씬 로드 후 페이드인 — 각 씬의 _ready() 마지막에 호출
-func fade_in():
+func fade_in(black_cut: bool = false):
+	_black_cut = _black_cut or black_cut
 	if _tween:
 		_tween.kill()
 	_set_transition_alpha(1.0)
@@ -171,17 +195,20 @@ func fade_in():
 	_tween.tween_method(_set_transition_alpha, 1.0, 0.0, _fade_time_for_state())
 	_tween.tween_callback(func():
 		_texture_layer.visible = false
+		_black_cut = false
 	)
 
 func _set_transition_alpha(alpha: float) -> void:
 	_transition_alpha = clampf(alpha, 0.0, 1.0)
 	_overlay.color = _transition_color(_transition_alpha)
 	if _texture_layer:
-		_texture_layer.visible = _transition_alpha > 0.01
+		_texture_layer.visible = not _black_cut and _transition_alpha > 0.01
 		_texture_layer.modulate.a = _transition_alpha
 		_texture_layer.queue_redraw()
 
 func _transition_color(alpha: float) -> Color:
+	if _black_cut:
+		return Color(0, 0, 0, clampf(alpha, 0.0, 1.0))
 	var stage: int = GameState.moral_stage()
 	var base := Color("#050609")
 	if stage <= -2:

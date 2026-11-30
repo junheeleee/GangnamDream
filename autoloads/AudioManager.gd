@@ -221,6 +221,13 @@ const _SFX_FILES = {
 	"kettle_pour": "res://assets/audio/sfx_kettle_pour.wav",
 	"bus_arrival": "res://assets/audio/sfx_bus_arrival.wav",
 	"queue_chime": "res://assets/audio/sfx_queue_chime.wav",
+	"ink_move": "res://assets/audio/sfx_ink_move.wav",
+	"ink_confirm": "res://assets/audio/sfx_ink_confirm.wav",
+	"ink_close": "res://assets/audio/sfx_ink_close.wav",
+	"ink_decision": "res://assets/audio/sfx_ink_decision.wav",
+	"sting_loss": "res://assets/audio/sfx_sting_loss.wav",
+	"sting_cold": "res://assets/audio/sfx_sting_cold.wav",
+	"sting_reveal": "res://assets/audio/sfx_sting_reveal.wav",
 }
 
 const _ENDING_AUDIO_LEGEND = [
@@ -388,22 +395,19 @@ func play_direction_sting(kind: String, event_id: String = "") -> void:
 	_last_direction_sting_ms = now
 	match kind:
 		"reveal":
-			_play_shaped("ending_stinger_good", -11.0, 0.78)
+			play("sting_reveal", -6.0)
 		"loss":
-			_play_shaped("ending_stinger_bad", -4.0, 0.90)
+			play("sting_loss", -4.0)
 		"cold":
-			_play_shaped("ending_stinger_bad", -10.0, 1.12)
+			play("sting_cold", -7.0)
 
-func _play_shaped(sound_id: String, volume_mod: float, pitch: float) -> void:
-	if not sfx_enabled or not _sounds.has(sound_id):
-		return
-	for p in _pool:
-		if not p.playing:
-			p.stream = _sounds[sound_id]
-			p.volume_db = _vol_db() + volume_mod
-			p.pitch_scale = clampf(pitch, 0.5, 2.0)
-			p.play()
+func play_paper_focus() -> void:
+	# Opening a screen often focuses its first command programmatically.
+	for action in ["ui_up", "ui_down", "ui_left", "ui_right", "ui_focus_next", "ui_focus_prev"]:
+		if Input.is_action_pressed(action):
+			play("ink_move", -5.0)
 			return
+
 
 func play_event_cue(ev: Dictionary) -> void:
 	var cue_key := _event_cue_key(ev)

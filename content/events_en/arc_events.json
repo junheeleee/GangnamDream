@@ -544,14 +544,14 @@
   {
     "id": "arc_temptation_01",
     "title": "Easy Money",
-    "description": "2 a.m. in his goshiwon, a boarding house with rooms barely wider than a bed. At the top of the phone was a text canceling this week's overnight loading shift. On the desk lay a reminder for next week's 650,000-won rent transfer. Next week's rent alone was more than he had. {name} checked his balance and sighed. It wouldn't cover the rent.{v2_month_one_episode_echo}\n\nAn unknown number texted.\n\"Lend us your bank account and debit card. Two million on the spot. You do nothing. One month, zero risk.\"\n\nWhen {name} did not answer, another line arrived.\n\"Decide tonight and you'll have it within an hour. Delete this chat.\"\n\nHe knew the job: a mule account. Doing nothing meant lending out his name and account while other people's money moved through it.\n\nThree months of 650,000-won rent came to 1.95 million won. From the two million, 50,000 won would remain—not enough for the overdue utilities. Beneath the rent reminder, the final receipt for paying off his father's debt still showed at the edge. The cursor blinked in the reply box.",
+    "description": "Two in the morning in the goshiwon. A new text appeared below the one canceling his night loading shift. On the desk was a note about the automatic rent payment: 650,000 won.{v2_month_one_episode_echo}\n\n“Lend us your bankbook and debit card for a month. Two million won. We can pay today.”\n\nAnother buzz. “We'll need the PIN too. Delete the chat.” Half the red seal on his final repayment receipt showed beneath the rent note.",
     "choices": [
       {
-        "text": "Block the number — accept the rent bill and tomorrow's labor",
-        "result_text": "The chat vanished when {name} tapped Block. The two million won did not arrive, and rent day did not move.\n\nHe called the foreman who had canceled the shift. \"If a spot opens tomorrow morning, call me.\" After a pause, the foreman told him to be there at 4:20.\n\nWith the phone facedown, the repayment receipt and rent reminder came back into view. {name} set the alarm for 4:20 a.m."
+        "text": "Block the number",
+        "result_text": "He blocked the number and called the foreman. “Let me know if you've got a spot tomorrow morning.” A long pause. “Be here by four twenty.”\n\n{name} set his alarm for well before 04:20."
       },
       {
-        "text": "Hand over the bank account, card, and PIN — take 2,000,000 won tonight",
+        "text": "Hand over the bankbook and card",
         "result_text": "His reply brought a subway-locker number. {name} sealed the account paperwork and debit card in an envelope and sent the PIN. The answer came at once: \"Do not open the account from now on.\"\n\nHe opened the locker again an hour later and found two million won in cash. Back in the room, {name} circled the rent reminder. He entered the amount in his notebook, then stopped with the pen at the source column."
       }
     ]

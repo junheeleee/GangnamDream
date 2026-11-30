@@ -218,6 +218,15 @@
       "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "source_url": "https://freesound.org/s/461806/",
       "attribution_required": false
+    },
+    "vsco_cello": {
+      "provider": "Versilian Studios / Sam Gossner and Simon Dalzell",
+      "title": "VS Chamber Orchestra Community Edition, cello section",
+      "source_type": "real_instrument_sample",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e",
+      "attribution_required": false
     }
   },
   "assets": {
@@ -718,6 +727,29 @@
       "transform": "recording mix; 22.65s seamless crossfade; 22.05kHz stereo; RMS -29 dBFS",
       "output_sha256": "36f2b43cd70f6276548ec398db04d2b0d7db398cb56ac2a56b6eea8908ae3a78"
     },
+    "amb_ktx_rail.wav": {
+      "provenance": "sample_derived_mix",
+      "sources": [
+        {
+          "pack": "sonniss_gdc_2026",
+          "original_file": "InMotionAudio - The Commute/AMBTran_TrainInterior09_InMotionAudio_UKTrainInteriorAmbience.wav",
+          "sha256": "938575ae7a26accfebf7a7726fcbbac37b17138de125911c294664d416d10bec",
+          "source_type": "field_recording"
+        },
+        {
+          "pack": "sonniss_gdc_2026",
+          "original_file": "InMotionAudio - The Commute/AMBTran_TrainInterior12_InMotionAudio_UKTrainInteriorAmbience.wav",
+          "sha256": "13a0913ecb735c044abc73d16049836f082dfa5f5707db3ceb6920fc354da3d4",
+          "source_type": "field_recording"
+        }
+      ],
+      "transform": "amb_train_interior.wav 0s + 22s; highpass=f=36,lowpass=f=240; fades 0.17/0.25s",
+      "output_sha256": "8a9d6a6863f8cad37c7fee91b617ff5bbabca3a571d9f95f0e5e76e573148d25",
+      "derived_from": {
+        "file": "amb_train_interior.wav",
+        "sha256": "f1882d0c9c20f826a3c92795d61b66c3a020bf8dcae98ffd54dfce04425b70de"
+      }
+    },
     "amb_library_room.wav": {
       "provenance": "sample_derived_mix",
       "sources": [
@@ -954,19 +986,6 @@
       "transform": "recording mix; 22.65s seamless crossfade; 22.05kHz stereo; RMS -29 dBFS",
       "output_sha256": "caa867b61afba34377e69d43352e8476895e6339954cf7bbb53a78333f313ca2"
     },
-    "amb_seoul_subway_onboard.wav": {
-      "provenance": "sample_derived_mix",
-      "sources": [
-        {
-          "pack": "freesound_seoul_subway_cc0",
-          "original_file": "727111_5804333-hq.mp3",
-          "sha256": "a84c41e1f0adac450274798ea920a6e4c1b54f508922d727b1c886be06d8c6e7",
-          "source_type": "field_recording"
-        }
-      ],
-      "transform": "public HQ player stream 87.10–92.50s; HP 58Hz/LP 740Hz; 4.50s stereo PCM16/22.05kHz with 0.90s circular crossfade; RMS -32 dBFS, peak cap -12 dBFS; no added layers",
-      "output_sha256": "fbe8e23697f42210c3985fd1d39eacf5f41980e414b384da3b9d4540fd92dde6"
-    },
     "amb_seaside.wav": {
       "provenance": "sample_derived_mix",
       "sources": [
@@ -1023,6 +1042,19 @@
       ],
       "transform": "recording mix; 22.65s seamless crossfade; 22.05kHz stereo; RMS -29 dBFS",
       "output_sha256": "a9d66687d40f0054116f98430d979b0781ac62dcdafc0c8f3eca51a27049ad4e"
+    },
+    "amb_seoul_subway_onboard.wav": {
+      "provenance": "sample_derived_mix",
+      "sources": [
+        {
+          "pack": "freesound_seoul_subway_cc0",
+          "original_file": "727111_5804333-hq.mp3",
+          "sha256": "a84c41e1f0adac450274798ea920a6e4c1b54f508922d727b1c886be06d8c6e7",
+          "source_type": "field_recording"
+        }
+      ],
+      "transform": "public HQ player stream 87.10–92.50s; HP 58Hz/LP 740Hz; 4.50s stereo PCM16/22.05kHz with 0.90s circular crossfade; RMS -32 dBFS, peak cap -12 dBFS; no added layers",
+      "output_sha256": "fbe8e23697f42210c3985fd1d39eacf5f41980e414b384da3b9d4540fd92dde6"
     },
     "amb_subway_platform.wav": {
       "provenance": "sample_derived_mix",
@@ -2454,6 +2486,188 @@
       "transform": "original score rendered only from recorded Yamaha C5 samples; 66 BPM; 16 bars; seamless loop; humanized timing and dynamics; Ogg Vorbis q5; filename-derived deterministic stream serial and page CRC",
       "output_sha256": "85b327dd1b1fb165276702760db69ccd7a8def0062d1aaf1383abf791ac5a378"
     },
+    "bgm_notebook.ogg": {
+      "provenance": "sample_derived_mix",
+      "sources": [
+        {
+          "pack": "vsco_cello",
+          "original_file": "Strings/Cello Section/susvib/susvib_A2_v1_1.wav",
+          "sha256": "c97a003184fdcb153d6b6c0bae8d82a90592a1b04b06bd7caaeda8b9776d5284",
+          "source_type": "real_instrument_sample"
+        },
+        {
+          "pack": "vsco_cello",
+          "original_file": "Strings/Cello Section/susvib/susvib_D2_v1_1.wav",
+          "sha256": "e8640dec9febc6e39fcf06b19d2c95a85d5ff8c38f13c9879e69f551eaf38ab8",
+          "source_type": "real_instrument_sample"
+        },
+        {
+          "pack": "vsco_cello",
+          "original_file": "Strings/Cello Section/susvib/susvib_F2_v1_1.wav",
+          "sha256": "162054eab4ba118924f8f8986cf1b17ccfd65211d1945743ffbae30b4953f901",
+          "source_type": "real_instrument_sample"
+        },
+        {
+          "pack": "salamander_piano",
+          "original_file": "Samples/A3v3.flac",
+          "sha256": "8c5608fb5b9963f07e9d65fe59bbe2a84a9160f922bb96a71ed235485e93a0ce",
+          "source_type": "real_instrument_sample"
+        },
+        {
+          "pack": "salamander_piano",
+          "original_file": "Samples/A3v6.flac",
+          "sha256": "dd193a700831d5f70bedbbee5b5dc444e7cc8bc591da7afd39435988b7d86041",
+          "source_type": "real_instrument_sample"
+        },
+        {
+          "pack": "salamander_piano",
+          "original_file": "Samples/C4v3.flac",
+          "sha256": "c3cb4ce2d16885ab6dfd8250e0d447b56d51a187546f96e2ee2f95a4c93669fb",
+          "source_type": "real_instrument_sample"
+        },
+        {
+          "pack": "salamander_piano",
+          "original_file": "Samples/C4v6.flac",
+          "sha256": "34483e5fc6aff00789419747af639bca5ac0e2d0740dd320ca009e0fb7795c31",
+          "source_type": "real_instrument_sample"
+        },
+        {
+          "pack": "salamander_piano",
+          "original_file": "Samples/D#3v3.flac",
+          "sha256": "25ff52c8f24059d5d96ecc271cdf76d865b3b57d7fc9ffec0113b7d1d82201ec",
+          "source_type": "real_instrument_sample"
+        },
+        {
+          "pack": "salamander_piano",
+          "original_file": "Samples/D#4v3.flac",
+          "sha256": "f85d124728e8bd345848fe14d67957bbabaf16fe04609f9dbc2e76b39f49c647",
+          "source_type": "real_instrument_sample"
+        },
+        {
+          "pack": "salamander_piano",
+          "original_file": "Samples/D#4v6.flac",
+          "sha256": "ce4e5efbc6a9c4901d671f1ac8157428b17759167fd90120a479d1483d2f9891",
+          "source_type": "real_instrument_sample"
+        },
+        {
+          "pack": "salamander_piano",
+          "original_file": "Samples/F#3v3.flac",
+          "sha256": "af3a5e903335da49303d4accad92b6d22be77516248b406d478b8d712e4a2d03",
+          "source_type": "real_instrument_sample"
+        },
+        {
+          "pack": "salamander_piano",
+          "original_file": "Samples/F#3v6.flac",
+          "sha256": "74450756324f4bd405dcb576c483349af159cf0f9e4696d75b1c0a5e222f107c",
+          "source_type": "real_instrument_sample"
+        },
+        {
+          "pack": "salamander_piano",
+          "original_file": "Samples/F#4v3.flac",
+          "sha256": "e6a4c96e16191062502c11f4041c2fb0e46693da614371aee09b632ac8f7de3c",
+          "source_type": "real_instrument_sample"
+        },
+        {
+          "pack": "salamander_piano",
+          "original_file": "Samples/F#4v6.flac",
+          "sha256": "c46b4f43f2dc73671c8636c3aafd6ec9c3a23411afd03d968511bd0e3b58e62c",
+          "source_type": "real_instrument_sample"
+        }
+      ],
+      "transform": "An original 32-bar score by Codex. Recorded Yamaha and bowed cello, 3/4, 40 BPM. Middle hold from 126s back to 72s; notebook coda at 126s. Source checkouts https://github.com/sfzinstruments/SalamanderGrandPiano/tree/3382bf9496bba2486f5ab0de55a264d1dfc38404 and https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e.",
+      "output_sha256": "f1e5fd0a4686b5ab8c9d784e346a382e65377678251d7d392d7d8e1b24406c9f"
+    },
+    "bgm_notebook_memory.ogg": {
+      "provenance": "sample_derived_mix",
+      "sources": [
+        {
+          "pack": "vsco_cello",
+          "original_file": "Strings/Cello Section/susvib/susvib_A2_v1_1.wav",
+          "sha256": "c97a003184fdcb153d6b6c0bae8d82a90592a1b04b06bd7caaeda8b9776d5284",
+          "source_type": "real_instrument_sample"
+        },
+        {
+          "pack": "vsco_cello",
+          "original_file": "Strings/Cello Section/susvib/susvib_D2_v1_1.wav",
+          "sha256": "e8640dec9febc6e39fcf06b19d2c95a85d5ff8c38f13c9879e69f551eaf38ab8",
+          "source_type": "real_instrument_sample"
+        },
+        {
+          "pack": "vsco_cello",
+          "original_file": "Strings/Cello Section/susvib/susvib_F2_v1_1.wav",
+          "sha256": "162054eab4ba118924f8f8986cf1b17ccfd65211d1945743ffbae30b4953f901",
+          "source_type": "real_instrument_sample"
+        },
+        {
+          "pack": "salamander_piano",
+          "original_file": "Samples/A3v3.flac",
+          "sha256": "8c5608fb5b9963f07e9d65fe59bbe2a84a9160f922bb96a71ed235485e93a0ce",
+          "source_type": "real_instrument_sample"
+        },
+        {
+          "pack": "salamander_piano",
+          "original_file": "Samples/A3v6.flac",
+          "sha256": "dd193a700831d5f70bedbbee5b5dc444e7cc8bc591da7afd39435988b7d86041",
+          "source_type": "real_instrument_sample"
+        },
+        {
+          "pack": "salamander_piano",
+          "original_file": "Samples/C4v3.flac",
+          "sha256": "c3cb4ce2d16885ab6dfd8250e0d447b56d51a187546f96e2ee2f95a4c93669fb",
+          "source_type": "real_instrument_sample"
+        },
+        {
+          "pack": "salamander_piano",
+          "original_file": "Samples/C4v6.flac",
+          "sha256": "34483e5fc6aff00789419747af639bca5ac0e2d0740dd320ca009e0fb7795c31",
+          "source_type": "real_instrument_sample"
+        },
+        {
+          "pack": "salamander_piano",
+          "original_file": "Samples/D#3v3.flac",
+          "sha256": "25ff52c8f24059d5d96ecc271cdf76d865b3b57d7fc9ffec0113b7d1d82201ec",
+          "source_type": "real_instrument_sample"
+        },
+        {
+          "pack": "salamander_piano",
+          "original_file": "Samples/D#4v3.flac",
+          "sha256": "f85d124728e8bd345848fe14d67957bbabaf16fe04609f9dbc2e76b39f49c647",
+          "source_type": "real_instrument_sample"
+        },
+        {
+          "pack": "salamander_piano",
+          "original_file": "Samples/D#4v6.flac",
+          "sha256": "ce4e5efbc6a9c4901d671f1ac8157428b17759167fd90120a479d1483d2f9891",
+          "source_type": "real_instrument_sample"
+        },
+        {
+          "pack": "salamander_piano",
+          "original_file": "Samples/F#3v3.flac",
+          "sha256": "af3a5e903335da49303d4accad92b6d22be77516248b406d478b8d712e4a2d03",
+          "source_type": "real_instrument_sample"
+        },
+        {
+          "pack": "salamander_piano",
+          "original_file": "Samples/F#3v6.flac",
+          "sha256": "74450756324f4bd405dcb576c483349af159cf0f9e4696d75b1c0a5e222f107c",
+          "source_type": "real_instrument_sample"
+        },
+        {
+          "pack": "salamander_piano",
+          "original_file": "Samples/F#4v3.flac",
+          "sha256": "e6a4c96e16191062502c11f4041c2fb0e46693da614371aee09b632ac8f7de3c",
+          "source_type": "real_instrument_sample"
+        },
+        {
+          "pack": "salamander_piano",
+          "original_file": "Samples/F#4v6.flac",
+          "sha256": "c46b4f43f2dc73671c8636c3aafd6ec9c3a23411afd03d968511bd0e3b58e62c",
+          "source_type": "real_instrument_sample"
+        }
+      ],
+      "transform": "First four bars of the same performance, 1.4s release; non-looping.",
+      "output_sha256": "c5b049198a558e355bc33e9c76c3f9f574de0ab72173f11591aa37678864e426"
+    },
     "bgm_reckoning.ogg": {
       "provenance": "real_instrument_sample",
       "sources": [
@@ -3446,6 +3660,74 @@
       "transform": "recorded one-shot edit; mono 44.1kHz; max 1.15s; RMS -21.0 dBFS",
       "output_sha256": "25e6f6677183482f7d29d7e03fde70346ec9efc202e85345e87a92fb67640650"
     },
+    "sfx_ink_close.wav": {
+      "provenance": "sample_derived_mix",
+      "sources": [
+        {
+          "pack": "sonniss_gdc_2026",
+          "original_file": "Cinematic Sound Design - Paper Foley/A4 Printing Paper Rattle Page Turn Tail.wav",
+          "sha256": "53d11746d55b55a2629ad7148828ed899b12b58aeb4a5957826b3106c9894425",
+          "source_type": "field_recording"
+        }
+      ],
+      "transform": "sfx_paper_handle.wav 0.18s + 0.22s; highpass=f=170,lowpass=f=3500; fades 0.009/0.08s",
+      "output_sha256": "036f13864b0aba41f66b6c4c332033509e5e1f706581a2b29319800fc56e1f9c",
+      "derived_from": {
+        "file": "sfx_paper_handle.wav",
+        "sha256": "f52ca59977b20bc159a346922304e72c8f0338bd8a84268068f8aeba70094024"
+      }
+    },
+    "sfx_ink_confirm.wav": {
+      "provenance": "sample_derived_mix",
+      "sources": [
+        {
+          "pack": "freesound_ballpoint_cc0",
+          "original_file": "461806_9681705-hq.mp3",
+          "sha256": "3db7418e0f61e629d38adf55e3c6b92e3892c0fd4df864cab2debfcbd43ec465",
+          "source_type": "object_recording"
+        }
+      ],
+      "transform": "sfx_pen_ballpoint.wav 0.15s + 0.16s; highpass=f=220,lowpass=f=4800; fades 0.005/0.05s",
+      "output_sha256": "1555ef5300df83eb53332e101a29f8351cbb0d8f6dec239864e035090a71d89b",
+      "derived_from": {
+        "file": "sfx_pen_ballpoint.wav",
+        "sha256": "88459bea210f28e0b5faf0685b5eb91caf0e356492df047b79646320ee188994"
+      }
+    },
+    "sfx_ink_decision.wav": {
+      "provenance": "sample_derived_mix",
+      "sources": [
+        {
+          "pack": "owlish_cc0",
+          "original_file": "Paper/pencil-scratch-1.wav",
+          "sha256": "391d6c6bd63d4b0de754278993eca2bf0b2ece366c10d22cdcb22480b2ea2ad4",
+          "source_type": "field_recording"
+        }
+      ],
+      "transform": "sfx_pen_write.wav 0.08s + 0.36s; highpass=f=140,lowpass=f=4000; fades 0.007/0.11s",
+      "output_sha256": "8bd99f60f0db3699cfebc2a2d95ef7d49ff042d583adae1e32f1ae32c780eccf",
+      "derived_from": {
+        "file": "sfx_pen_write.wav",
+        "sha256": "38fec358706e186036de1fa2b81826d96c6ada047d79bb334c99cd1b74d33061"
+      }
+    },
+    "sfx_ink_move.wav": {
+      "provenance": "sample_derived_mix",
+      "sources": [
+        {
+          "pack": "owlish_cc0",
+          "original_file": "Paper/pageturn2.wav",
+          "sha256": "0a1d9047a54158b43df61a20effa262f44b1639be62a419081f31f14cfca7a1f",
+          "source_type": "field_recording"
+        }
+      ],
+      "transform": "sfx_page_turn.wav 0.16s + 0.095s; highpass=f=480,lowpass=f=3800; fades 0.007/0.034s",
+      "output_sha256": "1973da26d0176710bde620ff518227d2a06ad8fe4de46ee7c85f9491951b4219",
+      "derived_from": {
+        "file": "sfx_page_turn.wav",
+        "sha256": "cb524d4626a8699d8f4afd317f752034e8a6c44a7c2c9d08daa6d79a2f57c81d"
+      }
+    },
     "sfx_kettle_pour.wav": {
       "provenance": "field_recording",
       "sources": [
@@ -3864,6 +4146,51 @@
       ],
       "transform": "recorded one-shot edit; mono 44.1kHz; max 0.30s; RMS -25.0 dBFS",
       "output_sha256": "bede072ad89433cc06e2dec66283446a6ea06a718b9e2f7ef5aa617653bbf948"
+    },
+    "sfx_sting_cold.wav": {
+      "provenance": "sample_derived_mix",
+      "sources": [
+        {
+          "pack": "salamander_piano",
+          "original_file": "Samples/F#4v3.flac",
+          "sha256": "e6a4c96e16191062502c11f4041c2fb0e46693da614371aee09b632ac8f7de3c",
+          "source_type": "real_instrument_sample"
+        }
+      ],
+      "transform": "New acoustic punctuation; independent performed sample takes and edited tails. ('piano', 'F#4', 0.0, 0.83, 0.7, 3), ('piano', 'G4', 0.115, 0.8, 0.29, 3)",
+      "output_sha256": "3e46f5cbbe39cb937f1086a69049ad3304b04ad8190fc5589022a24e6aed6d9c"
+    },
+    "sfx_sting_loss.wav": {
+      "provenance": "sample_derived_mix",
+      "sources": [
+        {
+          "pack": "vsco_cello",
+          "original_file": "Strings/Cello Section/susvib/susvib_D2_v1_1.wav",
+          "sha256": "e8640dec9febc6e39fcf06b19d2c95a85d5ff8c38f13c9879e69f551eaf38ab8",
+          "source_type": "real_instrument_sample"
+        }
+      ],
+      "transform": "New acoustic punctuation; independent performed sample takes and edited tails. ('cello', 'D2', 0.0, 2.8, 0.63, 3)",
+      "output_sha256": "2a985d4b77aa5d16180133eb24249715415d243cb774757e4957a268496ffd2e"
+    },
+    "sfx_sting_reveal.wav": {
+      "provenance": "sample_derived_mix",
+      "sources": [
+        {
+          "pack": "salamander_piano",
+          "original_file": "Samples/A3v9.flac",
+          "sha256": "75f4fb04dd54e416b93863203377aaf95dab2a980cf2261037b178d180a96514",
+          "source_type": "real_instrument_sample"
+        },
+        {
+          "pack": "salamander_piano",
+          "original_file": "Samples/D#4v6.flac",
+          "sha256": "ce4e5efbc6a9c4901d671f1ac8157428b17759167fd90120a479d1483d2f9891",
+          "source_type": "real_instrument_sample"
+        }
+      ],
+      "transform": "New acoustic punctuation; independent performed sample takes and edited tails. ('piano', 'A3', 0.0, 1.45, 0.76, 9), ('piano', 'E4', 0.19, 1.25, 0.34, 6)",
+      "output_sha256": "0a2dbb9a034eb323d693d1cddcb05297bd8afe4e295d82d1ee714455550c8ef6"
     },
     "sfx_success.wav": {
       "provenance": "object_recording",

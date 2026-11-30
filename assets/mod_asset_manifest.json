@@ -1881,6 +1881,14 @@
     {
       "kind": "cg",
       "ids": [
+        "cg_notebook_first_line"
+      ],
+      "relative_path": "cg/story/notebook_first_line_v1.png",
+      "resolution": "1586x992"
+    },
+    {
+      "kind": "cg",
+      "ids": [
         "cg_story_knee_witness"
       ],
       "relative_path": "cg/story/knee_witness_v1.png",

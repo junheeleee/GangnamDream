@@ -10,7 +10,7 @@ const BuildFlavorScript := preload("res://systems/BuildFlavor.gd")
 const THIRD_PARTY_NOTICE_PATH := "res://content/meta/third_party_notices.json"
 
 const LAUNCH_REQUIRED_INPUT_GATES := 1
-const NEW_STORY_SCENE := "res://scenes/OpeningCinematic.tscn"
+const NEW_STORY_SCENE := "res://scenes/MainGame.tscn"
 
 # 드라마 모드: 루트/특성 선택 없이 김민준 33세 백수로 고정 시작.
 # 성향(직장/투자/창업)은 플레이 중 선택 누적으로 자연스럽게 결정된다.
@@ -205,7 +205,8 @@ func _ready():
 	BuildInfoScript.apply_window_title(get_window(), false, not LocaleManager.is_korean())
 	_build_ui()
 	_build_splash()
-	BGMPlayer.start_menu()
+	BGMPlayer.enter_ambient_bed(0)
+	BGMPlayer.set_ambience("rain")
 	SceneTransition.fade_in()
 
 func _tr(ko_text: String, en_text: String) -> String:
@@ -405,7 +406,7 @@ func _title_wordmark(font_size: int = 66) -> VBoxContainer:
 
 func _input(event):
 	ControllerHints.track_input_source(event)
-	if is_instance_valid(_guide):
+	if is_instance_valid(_guide) or has_node("ContentNotice"):
 		return
 	if _splash_active:
 		var dismiss := false
@@ -480,7 +481,7 @@ func _dismiss_splash():
 	if _splash_prompt_tween and _splash_prompt_tween.is_running():
 		_splash_prompt_tween.kill()
 	_splash_prompt_tween = null
-	AudioManager.play("click")
+	AudioManager.play("ink_confirm", -7.0)
 	var tween = create_tween()
 	tween.tween_property(_splash_layer, "modulate:a", 0.0, 0.25)
 	tween.tween_callback(_splash_layer.queue_free)
@@ -768,6 +769,7 @@ func _title_command_button(text: String, quiet: bool = false, primary: bool = fa
 	button.add_theme_stylebox_override("pressed", pressed)
 	button.add_theme_stylebox_override("focus", focus)
 	button.add_theme_stylebox_override("disabled", disabled)
+	button.focus_entered.connect(AudioManager.play_paper_focus)
 	_title_command_buttons.append(button)
 	return button
 
@@ -1921,7 +1923,7 @@ func _build_theme_cards() -> void:
 
 func _select_theme(tid: String) -> void:
 	_selected_theme = tid
-	AudioManager.play("click")
+	AudioManager.play("ink_confirm", -7.0)
 	_build_theme_cards()
 
 # ── 난이도 카드 (테마 카드와 같은 패턴) ─────────────────────────
@@ -1985,7 +1987,7 @@ func _build_diff_cards() -> void:
 
 func _select_diff(did: String) -> void:
 	_selected_diff = did
-	AudioManager.play("click")
+	AudioManager.play("ink_confirm", -7.0)
 	_build_diff_cards()
 
 func _update_diff_desc() -> void:
@@ -2020,116 +2022,21 @@ func _request_new_run(core_loop_v2_test: bool) -> void:
 	_do_start_run()
 
 func _show_content_warning():
-	var overlay = ColorRect.new()
-	overlay.color = Color(0, 0, 0, 0.82)
-	overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
-	overlay.mouse_filter = Control.MOUSE_FILTER_STOP
-	add_child(overlay)
-
-	var center = CenterContainer.new()
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
-	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	overlay.add_child(center)
-
-	var panel = PanelContainer.new()
-	panel.custom_minimum_size = Vector2(460, 0)
-	var panel_st = StyleBoxFlat.new()
-	panel_st.bg_color = Color("#0d1016", 0.98)
-	panel_st.border_color = Color("#7b8591", 0.82)
-	panel_st.set_border_width_all(1)
-	panel_st.border_width_left = 4
-	panel_st.set_corner_radius_all(4)
-	panel_st.content_margin_left = 28
-	panel_st.content_margin_right = 28
-	panel_st.content_margin_top = 28
-	panel_st.content_margin_bottom = 28
-	panel.add_theme_stylebox_override("panel", panel_st)
-	center.add_child(panel)
-
-	var vbox = VBoxContainer.new()
-	vbox.add_theme_constant_override("separation", 14)
-	panel.add_child(vbox)
-
-	var title_lbl = Label.new()
-	title_lbl.text = _tr("콘텐츠 안내", "Content Notice")
-	title_lbl.add_theme_font_size_override("font_size", 17)
-	title_lbl.add_theme_color_override("font_color", Color(MENU_ACCENT_BRIGHT))
-	title_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	vbox.add_child(title_lbl)
-
-	var sep0 = HSeparator.new()
-	sep0.add_theme_color_override("color", Color("#252535"))
-	vbox.add_child(sep0)
-
-	var body_lbl = Label.new()
-	body_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	body_lbl.custom_minimum_size = Vector2(400, 0)
-	body_lbl.text = _tr(
-			"이 게임에는 다음과 같은 내용이 포함됩니다:\n\n• 재정적 어려움과 부채\n• 가족·사회적 압박과 비교\n• 직장 스트레스와 번아웃\n• 정신건강 관련 묘사\n\n강남드림은 현실적인 삶을 다룹니다. 어려운 상황들은 이야기의 일부이며, 권장하는 내용이 아닙니다.",
-			"This game contains depictions of:\n\n• Financial hardship and debt\n• Family pressure and social comparison\n• Workplace stress and burnout\n• Mental health struggles\n\nGangnam Dream is a realistic portrayal of life. Difficult situations are part of the story — not endorsements.")
-	body_lbl.add_theme_font_size_override("font_size", 15)
-	body_lbl.add_theme_color_override("font_color", Color("#aeb6c0"))
-	vbox.add_child(body_lbl)
-
-	var sep1 = HSeparator.new()
-	sep1.add_theme_color_override("color", Color("#252535"))
-	vbox.add_child(sep1)
-
-	var btn_row = HBoxContainer.new()
-	btn_row.add_theme_constant_override("separation", 10)
-	vbox.add_child(btn_row)
-
-	var back_btn = Button.new()
-	back_btn.text = _tr("뒤로", "Back")
-	back_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	back_btn.custom_minimum_size = Vector2(0, 44)
-	var back_st = StyleBoxFlat.new()
-	back_st.bg_color = Color("#1e1e2a")
-	back_st.set_corner_radius_all(6)
-	back_btn.add_theme_stylebox_override("normal", back_st)
-	back_btn.add_theme_color_override("font_color", Color("#8892a4"))
-	back_btn.add_theme_font_size_override("font_size", 14)
-	back_btn.pressed.connect(overlay.queue_free)
-	btn_row.add_child(back_btn)
-
-	var ok_btn = Button.new()
-	ok_btn.text = _tr("이해했습니다 ›", "Understood ›")
-	ok_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	ok_btn.custom_minimum_size = Vector2(0, 44)
-	var ok_st = StyleBoxFlat.new()
-	ok_st.bg_color = Color("#111820", 0.98)
-	ok_st.border_color = Color(MENU_ACCENT_BRIGHT, 0.78)
-	ok_st.set_border_width_all(1)
-	ok_st.border_width_left = 4
-	ok_st.set_corner_radius_all(6)
-	var ok_hover = ok_st.duplicate()
-	ok_hover.bg_color = Color("#172331", 0.98)
-	ok_hover.border_color = Color("#ffffff", 0.9)
-	var ok_pressed = ok_st.duplicate()
-	ok_pressed.bg_color = Color("#0b1018", 0.98)
-	var ok_focus = ok_st.duplicate()
-	ok_focus.border_color = Color("#ffffff")
-	ok_focus.set_border_width_all(2)
-	ok_focus.border_width_left = 5
-	ok_btn.add_theme_stylebox_override("normal", ok_st)
-	ok_btn.add_theme_stylebox_override("hover", ok_hover)
-	ok_btn.add_theme_stylebox_override("pressed", ok_pressed)
-	ok_btn.add_theme_stylebox_override("focus", ok_focus)
-	ok_btn.add_theme_color_override("font_color", Color("#eef3f8"))
-	ok_btn.add_theme_color_override("font_hover_color", Color("#ffffff"))
-	ok_btn.add_theme_color_override("font_pressed_color", Color("#dce6ee"))
-	ok_btn.add_theme_color_override("font_focus_color", Color("#ffffff"))
-	ok_btn.add_theme_font_size_override("font_size", 14)
-	ok_btn.pressed.connect(func():
+	if has_node("ContentNotice"):
+		return
+	var origin := get_viewport().gui_get_focus_owner()
+	var notice := preload("res://scenes/ui/OpeningContentNotice.gd").new()
+	notice.accepted.connect(func():
 		MetaProgression.data["content_warning_seen"] = true
 		MetaProgression.save_meta()
-		overlay.queue_free()
-		_do_start_run()
-	)
-	btn_row.add_child(ok_btn)
-	back_btn.focus_neighbor_right = ok_btn.get_path()
-	ok_btn.focus_neighbor_left = back_btn.get_path()
-	ok_btn.call_deferred("grab_focus")
+		notice.queue_free()
+		_do_start_run())
+	notice.dismissed.connect(func():
+		notice.queue_free()
+		BGMPlayer.set_ambience("rain")
+		if is_instance_valid(origin):
+			origin.call_deferred("grab_focus"))
+	add_child(notice)
 
 func _do_start_run():
 	# 이름·루트 선택 없이 고정 시작 (드라마 모드)

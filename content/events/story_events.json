@@ -4,8 +4,8 @@
     "title": "2031년",
     "background": "penthouse",
     "portrait": "player_suit",
-    "direction": {"pace":"slow","amb":"cut","sting":"cold","camera":"slow_zoom","hold":1.5,"visual":"black_future"},
-    "description": "새벽의 강남. 높은 층의 창.\n\n좋은 정장을 입은 남자가, 불 꺼진 거실에 혼자 서 있다.\n창밖으로 도시가 깨어나기 전의 푸른빛이 번진다.\n\n탁자 위에 전화기. 부재중 몇 개. 남자는 그것을 잠깐 내려다본다.\n그리고 다시, 창밖으로 눈을 돌린다.\n\n얼굴은 보이지 않는다.\n\n이게 누구인지는, 당신이 정한다.",
+    "direction": {"pace": "slow", "camera": "slow_zoom", "hold": 1.5, "visual": "black_future"},
+    "description": "새벽의 강남. 불 꺼진 거실에 선 남자의 소맷단에 창문이 푸르게 비친다.\n\n탁자 위에서 휴대폰이 울린다. 남자가 고개를 돌릴 때쯤 진동이 멎는다. 화면에 부재중 전화가 하나 더 쌓인다.",
     "category": "story",
     "rarity": "story",
     "weight": 0,
@@ -27,7 +27,7 @@
           "story_flashforward_seen"
         ],
         "follow_up_event": "story_arrival",
-        "result_text": "5년 전.\n모든 것이 시작되기 전."
+        "result_text": "5년 전, 서울."
       }
     ]
   },
@@ -37,7 +37,7 @@
     "title": "2026년 1월, 서울",
     "background": "goshiwon_room",
     "portrait": "player_normal",
-    "description": "어둠 속에서 눈을 뜬다.\n\n천장까지 손이 닿는 방. 1평 반. 창문 밖은 옆 건물 벽으로 막혀 있다. 신촌의 고시원. {name}의 방.\n\n{name}. 서른셋.\n어제, 여섯 해의 마지막 빚을 갚았다.\n\n얇은 책상 위에 상환 완료 문자가 켜진 채로 남아 있다. 화면의 날짜를 보자, 오래 덮어 두었던 한 장면이 먼저 올라왔다.",
+    "description": "눈을 뜨고 팔을 뻗자 손등이 천장에 닿았다. 신촌 고시원. 서른셋의 {name}은 이불 안으로 손을 도로 넣었다.\n\n책상 위 휴대폰에 어제 받은 문자가 떠 있었다. 상환 완료. 여섯 해 만이었다.",
     "category": "story",
     "rarity": "story",
     "weight": 0,
@@ -55,7 +55,7 @@
         "text": "눈을 감는다. 여섯 해 전으로 돌아간다",
         "effects": {},
         "follow_up_event": "story_knee_door",
-        "result_text": "겨울 아침 빛이 눈꺼풀 안에서 사라졌다.\n대신 창원 집의 차가운 현관 바닥이 발밑에 다시 생겼다."
+        "result_text": "눈을 감았다. 발바닥에 창원 집 현관의 찬 장판이 닿았다."
       }
     ]
   },
@@ -64,7 +64,7 @@
     "title": "문틈",
     "background": "dad_house",
     "direction": {"pace":"slow","amb":"cut","camera":"drift"},
-    "description": "스물일곱의 겨울. 창원 집 현관.\n\n낯선 구두 세 켤레가 아버지의 작업화 옆을 차지하고 있었다. 거실문은 손바닥 폭만큼 덜 닫혀 있었다.\n\n양말 밑으로 장판의 냉기가 올라왔다. 문 안에서 남자의 낮은 목소리가 들렸다.\n\n\"이러셔도 없는 돈이 생기는 건 아니잖아요.\"",
+    "description": "스물일곱의 겨울이었다. 창원 집 현관에 낯선 구두 세 켤레가 아버지 작업화를 밀어 놓고 있었다. 덜 닫힌 거실문 안에서 남자의 목소리가 났다.\n\n“이러셔도 없는 돈이 생기는 건 아니잖아요.”",
     "category": "story",
     "rarity": "story",
     "weight": 0,
@@ -77,7 +77,7 @@
         "text": "문틈에 손을 댄다",
         "effects": {},
         "follow_up_event": "story_knee_witness",
-        "result_text": "{name}은 문을 열지 못한 채, 틈을 한 뼘 더 벌렸다.\n거실 바닥과 탁자 끝, 그리고 아버지의 뒷모습이 시야 안으로 들어왔다."
+        "result_text": "문을 조금 밀었다. 탁자 모서리 너머로 아버지의 등이 보였다."
       }
     ]
   },
@@ -88,7 +88,7 @@
     "portrait": "father_past",
     "cg": "cg_story_knee_witness",
     "direction": {"pace":"slow","amb":"duck","hold":1.2},
-    "description": "탁자 위에 보증 서류가 펼쳐져 있었다. 도장 자리만 유난히 붉었다.\n\n아버지는 장판 위에 무릎을 꿇고 있었다. 검은 머리 사이로 희끗함이 번지기 시작한 뒤통수가 낮게 숙여졌다. 두 손은 허벅지 위에 엉거주춤 올라가 있었다.\n\n\"미안합니다. 갚겠습니다.\"\n\n건너편 남자는 화내지 않았다. 휴대폰 시계를 보고, 한숨을 쉬었다.\n\n\"그 말, 아까도 들었습니다.\"",
+    "description": "탁자 위 보증 서류에 붉은 도장이 찍혀 있었다. 아버지는 두 손을 허벅지에 얹고 장판에 무릎을 꿇고 있었다.\n\n“미안합니다. 갚겠습니다.” 건너편 남자가 휴대폰 시계를 봤다. “그 말, 아까도 들었습니다.”",
     "category": "story",
     "rarity": "story",
     "weight": 0,
@@ -102,7 +102,7 @@
         "effects": {"mental": -2},
         "follow_up_event": "story_knee_choice",
         "result_cg": "cg_story_knee_palm",
-        "result_text": "아버지의 손바닥이 장판에 닿았다.\n\n\"미안합니다. 꼭 갚겠습니다.\"\n\n같은 문장이 한 번 더 방 안에 놓였다. 채권자는 종이를 넘겼다.\n문 뒤의 {name}은 손톱이 손바닥을 파고들 때까지 주먹을 쥐었다."
+        "result_text": "아버지가 손바닥으로 바닥을 짚었다. “꼭 갚겠습니다.” 종이 넘어가는 소리가 났다."
       }
     ]
   },
@@ -113,7 +113,7 @@
     "portrait": "father_past",
     "cg": "cg_story_knee_palm",
     "direction": {"pace":"slow","amb":"duck","hold":1.5},
-    "description": "아무도 {name}이 문 뒤에 있는 걸 모른다.\n\n아버지의 무릎과 보증 서류 사이에 한 걸음을 놓을 자리가 있다. 하지만 스물일곱의 {name}에겐 그 자리에 놓을 돈이 없었다.\n\n문고리는 바로 앞에 있었다.",
+    "description": "문고리가 손에 들어왔다. 아버지 옆에 한 사람이 서면 꼭 맞을 만큼 장판이 비어 있었다.",
     "category": "story",
     "rarity": "story",
     "weight": 0,
@@ -128,23 +128,23 @@
         "flags": ["knee_day_faced"],
         "follow_up_event": "story_last_payment_wait",
         "result_cg": "cg_story_knee_help",
-        "result_text": "{name}은 문을 열고 들어갔다. 아버지의 팔꿈치를 붙잡았다.\n\n\"일어나세요.\"\n\n아버지가 고개를 들었다. 그날 {name}은 그 눈을 정면으로 봤다. 갚아줄 돈은 없었지만, 없는 사람처럼 숨지는 않았다."
+        "result_text": "“일어나세요.” {name}은 아버지의 팔꿈치를 받쳤다. 소매 안쪽이 손에 축축했다. 아버지는 아들의 팔에 체중을 조금씩 실었다."
       },
       {
-        "text": "문 뒤에서 주먹만 쥔다. 나설 돈이 없다",
+        "text": "문 뒤에 남는다",
         "effects": {"mental": -4},
         "flags": ["knee_day_froze"],
         "follow_up_event": "story_last_payment_wait",
-        "result_text": "{name}은 문 뒤에 남았다.\n\n주먹을 폈을 때 손바닥에 반달 모양 자국이 여럿 남아 있었다. 거실에 나가도 자기가 할 수 있는 일은 없었다.\n\n그날 {name}이 제일 미워한 사람은, 문 안의 누구도 아니었다."
+        "result_text": "문은 그대로 두었다. 주먹을 폈다. 손바닥에 손톱 자국이 반달 네 개로 남았다."
       },
       {
-        "text": "등을 돌린다. 차마 볼 수 없다",
+        "text": "현관으로 돌아선다",
         "effects": {"mental": -2, "tint": -2, "route_unorthodox": 1},
         "flags": ["knee_day_turned"],
         "follow_up_event": "story_last_payment_wait",
         "result_background": "changwon_family_stairwell",
         "result_ambience": "apartment",
-        "result_text": "{name}은 소리 나지 않게 현관문을 열고 나왔다.\n\n계단을 두 칸씩 내려갔다. 뒤에서 아버지의 사과가 또 들렸지만, 이번엔 돌아보지 않았다.\n\n그날은 기억에서 지우려 할수록 더 선명해졌다."
+        "result_text": "계단을 두 칸씩 내려갔다. 아래층까지 “미안합니다”가 따라왔다. 방화문이 닫히고서야 구두 소리만 들렸다."
       }
     ]
   },
@@ -153,7 +153,7 @@
     "title": "번호표 147",
     "background": "community_center",
     "direction": {"pace":"slow","amb":"duck","camera":"slow_zoom"},
-    "description": "어제. 여섯 해 뒤.\n\n전광판에 146이 떠 있었다. {name}의 손에는 147번 번호표와 마지막 상환 서류가 있었다. 형광등은 정확히 같은 높이에서 줄지어 울렸다.\n\n은행 앱의 이체 완료 화면을 또 열어 봤다. 이것으로 끝. 여섯 해의 마지막 돈.\n\n잔고는 500,000원이었다.",
+    "description": "어제 오후, 전광판 숫자가 146에서 멈춰 있었다. {name}은 147번 번호표로 상환 서류 귀퉁이를 문질렀다. 마지막 이체를 하고 남은 잔고는 50만원이었다.",
     "category": "story",
     "rarity": "story",
     "weight": 0,
@@ -166,7 +166,7 @@
         "text": "번호가 불릴 때까지 서류 모서리를 누른다",
         "effects": {},
         "follow_up_event": "story_last_payment_word",
-        "result_text": "전광판이 짧게 울렸다.\n\n[147번 고객님, 4번 창구로 오십시오.]\n\n{name}은 종이 모서리에 접힌 자국을 펴지 못한 채 자리에서 일어났다."
+        "result_text": "“147번 고객님, 4번 창구로 오십시오.” 일어나니 무릎 위에 두었던 종이가 한 장 미끄러졌다."
       }
     ]
   },
@@ -175,7 +175,7 @@
     "title": "마지막 상환",
     "background": "community_center",
     "direction": {"pace":"slow","amb":"duck","hold":1.3},
-    "description": "창구의 남자는 이체 내역과 서류를 두 번 대조했다. 도장을 찍고, 상환 완료 확인서를 {name} 쪽으로 밀었다.\n\n\"입금 확인됐습니다. 이걸로 끝입니다.\"\n\n남자는 벌써 다음 번호표를 보고 있었다. 반듯하게 서류를 정리하며, 지나가듯 말했다.\n\n\"아버님께 전하세요. 보증은 아무나 서는 게 아니라고.\"\n\n고개는 들지 않았다. 조언조차 아니었다. 오래 반복해 입에 붙은 문장이었다.",
+    "description": "창구 직원이 확인서에 도장을 찍었다. “입금됐습니다. 이걸로 끝입니다.”\n\n다음 번호를 누르면서 그가 덧붙였다. “아버님께 전하세요. 보증은 아무나 서는 게 아니라고.”",
     "category": "story",
     "rarity": "story",
     "weight": 0,
@@ -189,21 +189,21 @@
         "effects": {"mental": -2},
         "flags": ["last_payment_endured"],
         "follow_up_event": "story_last_payment_exit",
-        "result_text": "\"네.\"\n\n여섯 해 동안 배운 방법이었다. 해야 할 말을 삼키고, 종이를 받고, 다음 문까지 걸어가는 것.\n\n{name}은 확인서를 두 번 접어 안주머니에 넣었다."
+        "result_text": "“네.” {name}은 확인서를 두 번 접었다. 안주머니에 넣고도 접힌 모서리를 한 번 더 눌렀다."
       },
       {
         "text": "\"말씀이 지나치시네요.\"",
         "effects": {"tint": 2, "route_orthodox": 1},
         "flags": ["last_payment_spoke"],
         "follow_up_event": "story_last_payment_exit",
-        "result_text": "남자가 그제야 고개를 들었다.\n\n\"상환은 끝났습니다. 다음 분 기다립니다.\"\n\n사과도 없었고, 무엇도 달라지지 않았다. 그래도 {name}은 자기 목소리로 한 문장을 남겨 두고 돌아섰다."
+        "result_text": "직원이 고개를 들었다. “다음 분 기다립니다.” 뒤에서 번호표를 쥔 손이 창구 턱에 올라왔다."
       },
       {
         "text": "웃어 보인다. 두고 보자는 듯이",
         "effects": {"mental": 1, "tint": -2, "route_unorthodox": 1},
         "flags": ["last_payment_smiled"],
         "follow_up_event": "story_last_payment_exit",
-        "result_text": "{name}은 입꼬리를 올렸다.\n\n\"네. 잘 전하죠.\"\n\n유리에 비친 얼굴은 웃고 있지 않았다. 여섯 해를 다 갚은 사람이 어떤 얼굴이 되는지, 이 남자는 나중에 보게 될 것이라 생각했다."
+        "result_text": "“네. 잘 전하죠.” 직원은 벌써 다음 사람을 보고 있었다. {name}은 창구 유리에 비친 자기 입꼬리를 내렸다."
       }
     ]
   },
@@ -212,7 +212,7 @@
     "title": "밖으로",
     "background": "street_rainy_bus_stop_wallet",
     "direction": {"pace":"slow","amb":"duck","camera":"drift"},
-    "description": "밖에는 겨울비가 내리고 있었다. 정류장 유리에 물줄기가 길게 흐르고, 차도의 헤드라이트가 그 위를 지나갔다.\n\n정류장 광고판이 바뀌었다. 조명 밝은 거실 뒤로 강남의 야경이 펼쳐져 있었다. [당신의 자리가 되는 도시.]\n\n{name}은 은행 앱을 열었다.\n\n잔고 500,000원.\n\n그때 전화가 울렸다. 화면에는 '아버지'.",
+    "description": "정류장 유리로 겨울비가 길게 흘러내렸다. 지나가는 버스의 불빛이 외투 주머니를 스쳤다.\n\n주머니 속에서 휴대폰이 울렸다. 아버지.",
     "category": "story",
     "rarity": "story",
     "weight": 0,
@@ -225,7 +225,7 @@
         "text": "전화를 받는다",
         "effects": {},
         "follow_up_event": "story_prologue_dad",
-        "result_text": "여섯 해 전의 거실과 방금의 창구가 겹쳐 보였다.\n{name}은 한 번 숨을 고르고 통화 버튼을 눌렀다."
+        "result_text": "젖은 엄지를 외투에 문지르고 전화를 받았다."
       }
     ]
   },
@@ -235,7 +235,7 @@
     "title": "전화",
     "background": "street_rainy_bus_stop_wallet",
     "portrait": "father_home",
-    "description": "정류장 지붕을 겨울비가 두드렸다. {name}은 젖은 손바닥으로 통화 버튼을 눌렀다. 화면에는 '아버지'.\n\n\"어, 아들. 어디냐.\"\n\"정류장이요.\"\n\n수화기 너머로 텔레비전 소리가 작게 새어 왔다. 아버지는 늘 본론보다 침묵을 먼저 보냈다.\n\n\"...밥은 먹었고?\"\n\n취직도, 돈도, 서울 생활도 묻지 않았다. 그런데 그 한마디 안에 여섯 해가 전부 들어 있었다. 미안함과 부끄러움, 서로 먼저 꺼내지 못한 말들. 대답하기도 전에 빈속이 들킨 것 같았다.",
+    "description": "“어, 아들. 어디냐.” “정류장이요.” 수화기 너머로 텔레비전 소리가 났다. 아버지가 볼륨을 줄였다.\n\n“…밥은 먹었고?”",
     "category": "story",
     "rarity": "story",
     "weight": 0,
@@ -263,7 +263,7 @@
           }
         },
         "follow_up_event": "story_prologue_goal",
-      "result_text": "거짓말이었다. 오늘 저녁이라고 부를 만한 건 아직 없었다.\n\n\"먹었어요. 아버지도 끼니 거르지 마세요.\"\n수화기 너머 숨이 조금 놓이는 게 들렸다.\n\"그래... 아빠가 미안하다.\"\n\"미안하긴요.\"\n\n전화를 끊자 버스가 들어왔다. {name}은 젖은 화면을 소매로 닦고 올라탔다. 서로를 안심시키려고 한 거짓말 두 개가 집까지 따라왔다."
+      "result_text": "“먹었어요. 아버지도 끼니 거르지 마세요.” “그래. …아빠가 미안하다.” 버스가 물을 튀기며 멈췄다. {name}은 전화기를 반대쪽 귀에 댔다. “미안하긴요.”"
       },
       {
         "text": "\"바빠요. 나중에 통화해요.\" 짧게 끊는다",
@@ -277,7 +277,7 @@
           }
         },
         "follow_up_event": "story_prologue_goal",
-      "result_text": "\"바빠요. 나중에 통화해요.\"\n\n말을 겹쳐 전화를 끊었다. 길어지면 침묵이 생기고, 침묵 뒤에는 묻지 못한 것들이 나온다. 그게 싫었다.\n\n꺼진 화면 위로 정류장 불빛과 자기 얼굴이 겹쳤다. 아버지가 마지막에 \"그래\"라고 하기 전, 아주 잠깐 숨을 멈춘 게 자꾸 들렸다. 버스가 도착하자 {name}은 대답 대신 올라탔다."
+      "result_text": "“나중에 전화할게요.” 버스 앞문이 열리는 소리에 아버지의 마지막 한마디가 묻혔다. {name}은 통화를 끊고 발판에 올랐다."
       }
     ]
   },
@@ -286,8 +286,9 @@
     "direction": {"pace": "beat", "camera": "slow_zoom", "hold": 0.8},
     "title": "수첩",
     "background": "goshiwon_room",
+    "cg": "cg_notebook_first_line",
     "portrait": "player_normal",
-    "description": "고시원에 돌아온 뒤, {name}은 젖은 외투를 걸고 낡은 수첩을 편다.\n\n아버지가 평생 모은 돈으로 사려던 집. 사기로 날아간 강남 아파트. 아버지는 다시는 그 얘기를 꺼내지 않았다.\n\n의사는 무리하지 말라고 했지만, 남은 시간은 말해주지 않았다. 그래서 {name}이 스스로 기한을 정했다.\n\n5년. 30억.\n\n펜을 든 손이 숫자 앞에서 멈췄다. 무엇을 위한 돈인지, 그 문장은 직접 써야 했다.",
+    "description": "고시원 책상에 낡은 수첩을 폈다. 아버지가 평생 모은 돈으로 사려다 사기로 잃은 강남 집. 그날부터 집 얘기를 먼저 꺼낸 사람은 없었다.\n\n{name}은 첫 줄을 비워 두고 그 아래에 썼다. 5년. 30억. 펜을 다시 첫 줄로 옮겼다.",
     "category": "story",
     "rarity": "story",
     "weight": 0,
@@ -306,21 +307,21 @@
         "effects": {"mental": 5},
         "flags": ["notebook_motive_family"],
         "follow_up_event": "story_prologue_meal",
-        "result_text": "{name}은 첫 줄에 적었다.\n\n아버지에게 다시 집을 마련해 드린다.\n\n그 아래에 30억, 그리고 5년. 방법은 아직 없었다. 다만 그 돈을 벌려는 이유만큼은 분명해졌다."
+        "result_text": "‘아버지 집.’ 두 글자 더 쓸 자리가 남았는데, 마침표를 찍었다."
       },
       {
         "text": "우리를 무너뜨린 세계에 내 이름으로 선다",
         "effects": {"mental": 3},
         "flags": ["notebook_motive_proof"],
         "follow_up_event": "story_prologue_meal",
-        "result_text": "{name}은 첫 줄에 적었다.\n\n우리를 무너뜨린 세계에 내 이름으로 선다.\n\n그 아래에 30억, 그리고 5년. 서류 끝에 쓰이던 이름이 아니라, 문 앞에 선 자기 이름을 남기고 싶었다."
+        "result_text": "분양 서류의 매수인 칸을 떠올리며 자기 이름 석 자를 썼다. 마지막 획이 줄을 조금 넘었다."
       },
       {
         "text": "다시는 돈 앞에 무릎 꿇지 않는다",
         "effects": {"mental": 4},
         "flags": ["notebook_motive_survival"],
         "follow_up_event": "story_prologue_meal",
-        "result_text": "{name}은 첫 줄에 적었다.\n\n다시는 돈 앞에 무릎 꿇지 않는다.\n\n그 아래에 30억, 그리고 5년. 문틈으로 본 장판의 냉기가 아직 발밑에 남아 있었다."
+        "result_text": "‘무릎 꿇지 않는다.’ 마지막 글자를 쓸 때 펜촉이 종이를 긁었다. 다음 장까지 자국이 났다."
       }
     ]
   },
@@ -330,7 +331,7 @@
     "title": "첫 끼니",
     "background": "convenience_night",
     "portrait": "player_normal",
-    "description": "고시원을 나와 편의점에 들른다.\n\n통장 잔고를 떠올린다. 50만원.\n다음 달 고시원비가 65만원. 이미 적자다.\n\n진열대 앞에서 {name}은 계산한다.\n삼각김밥 하나 1,200원. 이것도 아껴야 하나.\n\n하루에 쓸 수 있는 돈은 1만원도 안 됐다. {name}은 삼각김밥을 든 채 계산대와 출입문을 번갈아 봤다.",
+    "description": "편의점 냉장고가 웅웅거렸다. 맨 앞줄에 남은 참치마요 하나. {name}은 포장지를 뒤집어 가격을 봤다. 1,200원.",
     "category": "story",
     "rarity": "story",
     "weight": 0,
@@ -345,31 +346,32 @@
     "cooldown": 9999,
     "choices": [
       {
-        "text": "삼각김밥을 산다 (-1,200원)",
+        "text": "삼각김밥을 산다",
         "effects": {
           "money": -1200,
           "health": 3
         },
         "follow_up_event": "story_pressure",
-        "result_text": "참치마요 하나를 집어 계산한다.\n영수증 아래 잔액이 1,200원 줄었다."
+        "result_text": "바코드가 한 번에 읽혔다. {name}은 문을 어깨로 밀며 포장지의 ①을 당겼다."
       },
       {
-        "text": "오늘은 굶는다. 한 푼이라도 아낀다",
+        "text": "진열대에 돌려놓는다",
         "effects": {
           "health": -5,
           "mental": -6
         },
         "follow_up_event": "story_pressure",
-        "result_text": "빈손으로 편의점을 나선다.\n배에서 소리가 났다. 편의점 불빛이 등 뒤로 멀어졌다."
+        "result_text": "포장지 끝이 말려 있었다. {name}은 그것을 한 번 펴 주고 빈손으로 나왔다."
       }
     ]
   },
   {
     "id": "story_pressure",
     "title": "더는 못 미룬다",
-    "background": "goshiwon_room",
+    "background": "convenience_night",
+    "direction": {"pace": "normal"},
     "portrait": "player_tired",
-    "description": "보름이 지났다.\n\n통장은 이미 줄고 있다. 수입은 0원.\n이대로면 한 달도 못 버틴다.\n\n고등학교 단톡방에 또 결혼 소식이 올라온다.\n{name}은 '축하해'를 치고 폰을 뒤집는다.\n\n잠시 뒤 폰을 다시 들었다. 홈 화면의 구인 앱 아이콘 위에서 손가락이 멈췄다.",
+    "description": "주머니가 울렸다. 고등학교 단톡방에 청첩장 사진. {name}은 ‘축하해’라고 쓰고 대화창을 닫았다. 바로 옆에 구인 앱이 있었다.",
     "category": "story",
     "rarity": "story",
     "weight": 0,
@@ -392,7 +394,7 @@
         "flags": [
           "story_job_unlocked"
         ],
-        "result_text": "편의점, 배달, 카페, 중소기업 사무직...\n{name}은 첫 공고의 지원 버튼 위에 손을 올렸다."
+        "result_text": "첫 공고의 ‘지원’ 버튼에 엄지를 댔다."
       }
     ]
   },

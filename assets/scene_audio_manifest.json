@@ -608,6 +608,7 @@
     "intentional_silence": []
   },
   "cg": {
+    "cg_notebook_first_line": {"ambience": "room"},
     "yoon_landing": {"ambience": "intentional_silence", "suppress_music": true, "suppress_human_ambience": true, "suppress_season_ambience": true},
     "cg_father_belongings_cafe_w190": {"ambience": "intentional_silence", "suppress_music": true, "suppress_human_ambience": true, "suppress_season_ambience": true},
     "cg_father_belongings_desk_w190": {"ambience": "apartment", "suppress_music": true, "suppress_human_ambience": true, "suppress_season_ambience": true},
@@ -971,96 +972,74 @@
     "arc_after_scam": {"ambience": "current_housing"},
     "story_flashforward": {
       "ambience": "apartment",
-      "music": {"key": "ambition", "start_paragraph": 1},
-      "paragraph_cues": {"1": [{"sfx": "traffic_pass", "volume_db": -8.0}]}
+      "paragraph_cues": {"1": [{"sfx": "phone_vibrate", "volume_db": -7}]},
+      "suppress_music": true,
+      "sequence_mix": true
     },
     "story_arrival": {
       "ambience": "room",
-      "suppress_music": true,
-      "paragraph_cues": {
-        "0": [{"sfx": "cloth_shift", "volume_db": -7.0}],
-        "3": [{"sfx": "phone_notification", "volume_db": -5.0}]
-      }
+      "paragraph_cues": {"0": [{"sfx": "cloth_shift", "volume_db": -8}], "1": [{"sfx": "phone_notification", "volume_db": -8}]},
+      "music": {"key": "notebook", "start_paragraph": 0},
+      "sequence_mix": true
     },
     "story_knee_door": {
       "ambience": "family_home",
-      "music": {"key": "family", "start_paragraph": 2},
-      "paragraph_cues": {"0": [{"sfx": "door_latch", "volume_db": -8.0}]}
+      "music": {"key": "notebook", "start_paragraph": 0},
+      "paragraph_cues": {"0": [{"sfx": "door_latch", "volume_db": -8.0}]},
+      "sequence_mix": true
     },
     "story_knee_witness": {
       "ambience": "family_home",
-      "music": {"key": "family", "start_paragraph": 1},
-      "paragraph_cues": {
-        "0": [{"sfx": "paper_handle", "volume_db": -4.0}],
-        "1": [{"sfx": "cloth_shift", "volume_db": -10.0}]
-      },
-      "result_paragraph_cues": {
-        "0": {
-          "0": [{"sfx": "cloth_shift", "volume_db": -10.0}],
-          "2": [{"sfx": "paper_handle", "volume_db": -7.0}]
-        }
-      }
+      "music": {"key": "notebook", "start_paragraph": 0},
+      "paragraph_cues": {"0": [{"sfx": "paper_handle", "volume_db": -4.0}], "1": [{"sfx": "cloth_shift", "volume_db": -10.0}]},
+      "sequence_mix": true
     },
     "story_knee_choice": {
       "ambience": "family_home",
-      "music": {"key": "family", "start_paragraph": 1},
-      "result_paragraph_cues": {
-        "0": {"0": [{"sfx": "cloth_shift", "volume_db": -8.0}]},
-        "2": {
-          "0": [{"sfx": "door_latch", "volume_db": -14.0}],
-          "1": [{"sfx": "footsteps_hall", "volume_db": -6.0}]
-        }
-      }
+      "music": {"key": "notebook", "start_paragraph": 0},
+      "result_paragraph_cues": {"0": {"0": [{"sfx": "cloth_shift", "volume_db": -10}]}, "2": {"0": [{"sfx": "door_latch", "volume_db": -12}]}},
+      "sequence_mix": true
     },
     "story_last_payment_wait": {
       "ambience": "public_office",
-      "music": {"key": "grief", "start_paragraph": 1},
-      "result_paragraph_cues": {
-        "0": {
-          "0": [{"sfx": "queue_chime", "delay": 0.22, "volume_db": -1.0}]
-        }
-      }
+      "music": {"key": "notebook", "start_paragraph": 0},
+      "result_paragraph_cues": {"0": {"0": [{"sfx": "queue_chime", "delay": 0.22, "volume_db": -1.0}]}},
+      "sequence_mix": true
     },
     "story_last_payment_word": {
       "ambience": "public_office",
-      "music": {"key": "grief", "start_paragraph": 2},
-      "paragraph_cues": {
-        "0": [
-          {"sfx": "paper_handle", "volume_db": -5.0},
-          {"sfx": "document_stamp", "delay": 0.42, "volume_db": -4.0}
-        ]
-      }
+      "music": {"key": "notebook", "start_paragraph": 0},
+      "paragraph_cues": {"0": [{"sfx": "paper_handle", "volume_db": -5.0}, {"sfx": "document_stamp", "delay": 0.42, "volume_db": -4.0}]},
+      "sequence_mix": true
     },
     "story_last_payment_exit": {
       "ambience": "rain",
-      "music": {"key": "grief", "start_paragraph": 1},
-      "paragraph_cues": {
-        "0": [{"sfx": "traffic_pass", "volume_db": -5.0}],
-        "4": [{"sfx": "phone_vibrate", "volume_db": -3.0}]
-      }
+      "music": {"key": "notebook", "start_paragraph": 0},
+      "paragraph_cues": {"0": [{"sfx": "traffic_pass", "volume_db": -9}], "1": [{"sfx": "phone_vibrate", "volume_db": -5}]},
+      "sequence_mix": true
     },
     "story_prologue_dad": {
       "ambience": "rain",
-      "music": {"key": "family", "start_paragraph": 1},
-      "paragraph_cues": {"0": [{"sfx": "phone_vibrate", "volume_db": -5.0}]}
+      "music": {"key": "notebook", "start_paragraph": 0},
+      "sequence_mix": true
     },
     "story_prologue_goal": {
       "ambience": "room",
-      "music": {"key": "family", "start_paragraph": 1},
-      "paragraph_cues": {
-        "0": [{"sfx": "page_turn", "volume_db": -6.0}],
-        "4": [{"sfx": "pen_write", "volume_db": -5.0}]
-      }
+      "music": {"key": "notebook", "start_paragraph": 0},
+      "paragraph_cues": {"0": [{"sfx": "page_turn", "volume_db": -7}], "1": [{"sfx": "pen_write", "volume_db": -5}]},
+      "sequence_mix": true
     },
     "story_prologue_meal": {
       "ambience": "convenience",
-      "music": {"key": "survival", "start_paragraph": 1},
-      "paragraph_cues": {"2": [{"sfx": "register_scan", "volume_db": -5.0}]}
+      "suppress_music": true,
+      "sequence_mix": true,
+      "result_paragraph_cues": {"0": {"0": [{"sfx": "register_scan", "volume_db": -8}]}}
     },
     "story_pressure": {
       "ambience": "room",
-      "music": {"key": "survival", "start_paragraph": 1},
-      "paragraph_cues": {"2": [{"sfx": "phone_notification", "volume_db": -6.0}]}
+      "paragraph_cues": {"0": [{"sfx": "phone_notification", "volume_db": -6}]},
+      "suppress_music": true,
+      "sequence_mix": true
     },
     "v2_opening_application_send": {
       "ambience": "room",
@@ -1098,8 +1077,9 @@
     },
     "arc_temptation_01": {
       "ambience": "room",
-      "music": {"key": "crisis", "start_paragraph": 2},
-      "paragraph_cues": {"1": [{"sfx": "phone_vibrate", "volume_db": -3.0}]}
+      "paragraph_cues": {"1": [{"sfx": "phone_vibrate", "volume_db": -3.0}]},
+      "suppress_music": true,
+      "sequence_mix": true
     },
     "arc_intro_03_sns": {
       "ambience": "room",
@@ -1784,11 +1764,43 @@
     "arc_sangchul_casino_arrival": {"ambience": "street", "suppress_music": true},
     "father_hospital_wait": {"ambience": "hospital", "music": {"key": "grief", "start_paragraph": 2}},
     "father_hospital_results": {"ambience": "hospital", "music": {"key": "grief", "start_paragraph": 0}},
-    "arc_father_passing": {"ambience": "current_housing", "music": {"key": "grief", "start_paragraph": 0}},
-    "arc_father_passing_platform": {"ambience": "intentional_silence", "music": {"key": "grief", "start_paragraph": 0}},
-    "arc_father_passing_deal_room": {"ambience": "office", "music": {"key": "grief", "start_paragraph": 0}},
-    "arc_father_passing_hospital_room": {"ambience": "hospital", "music": {"key": "grief", "start_paragraph": 0}},
-    "arc_father_passing_deal_morning": {"ambience": "office", "music": {"key": "grief", "start_paragraph": 0}},
+    "arc_father_passing": {
+      "ambience": "hospital",
+      "suppress_music": true,
+      "sequence_mix": true,
+      "paragraph_cues": {"0": [{"sfx": "phone_vibrate", "volume_db": -8}]},
+      "suppress_season_ambience": true,
+      "suppress_human_ambience": true
+    },
+    "arc_father_passing_platform": {
+      "ambience": "subway",
+      "suppress_music": true,
+      "sequence_mix": true,
+      "suppress_season_ambience": true,
+      "suppress_human_ambience": true
+    },
+    "arc_father_passing_deal_room": {
+      "ambience": "office",
+      "suppress_music": true,
+      "sequence_mix": true,
+      "suppress_season_ambience": true,
+      "suppress_human_ambience": true
+    },
+    "arc_father_passing_hospital_room": {
+      "paragraph_cues": {"1": [{"sfx": "sting_loss", "volume_db": -4.0}]},
+      "ambience": "hospital",
+      "suppress_music": true,
+      "sequence_mix": true,
+      "suppress_season_ambience": true,
+      "suppress_human_ambience": true
+    },
+    "arc_father_passing_deal_morning": {
+      "ambience": "office",
+      "suppress_music": true,
+      "sequence_mix": true,
+      "suppress_season_ambience": true,
+      "suppress_human_ambience": true
+    },
     "arc_father_call_on_ktx": {"ambience": "train", "music": {"key": "grief", "start_paragraph": 2}},
     "arc_father_call_on_ktx_memory": {"ambience": "train", "music": {"key": "grief", "start_paragraph": 0}},
     "arc_father_call_on_ktx_number": {"ambience": "train", "music": {"key": "grief", "start_paragraph": 0}},

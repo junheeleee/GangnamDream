@@ -18,7 +18,7 @@ AUDIO = ROOT / "assets" / "audio"
 MANIFEST = AUDIO / "AUDIO_SOURCE_MANIFEST.json"
 NOTICES = AUDIO / "AUDIO_THIRD_PARTY_NOTICES.md"
 
-EXPECTED_COUNTS = {"bgm": 20, "ambience": 50, "sfx": 73}
+EXPECTED_COUNTS = {"bgm": 22, "ambience": 51, "sfx": 80}
 ALLOWED_PROVENANCE = {
     "field_recording",
     "object_recording",

@@ -277,6 +277,8 @@ var _portrait_frame: PanelContainer
 var _name_panel: PanelContainer
 var _name_tag: Label
 var _communication_badge: PanelContainer
+var _story_handset: Control
+var _story_handset_text: Label
 var _communication_label: Label
 var _current_presentation: Dictionary = {}
 var _portrait_remote_inset: bool = false
@@ -419,7 +421,6 @@ func _ready():
 	GameState.stats_changed.connect(_refresh_hud)
 	if not GameState.moral_tint_changed.is_connected(_on_story_moral_tint_changed):
 		GameState.moral_tint_changed.connect(_on_story_moral_tint_changed)
-	SceneTransition.fade_in()
 	var resume_context := SaveManager.consume_loaded_resume_context()
 	if str(resume_context.get("kind", "")) == "story":
 		resume_context = DEMO_CORE_LOOP_V2 \
@@ -453,6 +454,7 @@ func _ready():
 		if not _prepare_gallery_replay():
 			_fail_closed_gallery_replay()
 			return
+	SceneTransition.fade_in(not _queue.is_empty() and SceneTransition.uses_dialogue_band(str(_queue.front())))
 	if _queue.is_empty():
 		_finish_all()
 		return
@@ -690,7 +692,12 @@ func _apply_story_surface_palette(has_cg: bool = false, immediate: bool = false)
 		_story_surface_material.set_shader_parameter("seed", float(_story_visual_turn() % 97) + absf(_story_moral_norm) * 10.0)
 	_apply_story_portrait_surface()
 	if is_instance_valid(_text_panel):
-		_text_panel.add_theme_stylebox_override("panel", _story_panel_style(panel_bg, panel_border, 8))
+		if _uses_dialogue_band():
+			var band := StyleBoxFlat.new()
+			band.bg_color = Color("#101319e8")
+			_text_panel.add_theme_stylebox_override("panel", band)
+		else:
+			_text_panel.add_theme_stylebox_override("panel", _story_panel_style(panel_bg, panel_border, 8))
 	if is_instance_valid(_name_panel):
 		_name_panel.add_theme_stylebox_override("panel", _story_panel_style(palette["choice_bg"], panel_border, 6, 18, 5, 3))
 	if is_instance_valid(_hud_panel):
@@ -1018,6 +1025,7 @@ func _build_ui():
 	_communication_label.add_theme_color_override("font_color", Color("#c4cfde"))
 	_apply_font(_communication_label, true)
 	_communication_badge.add_child(_communication_label)
+	_build_story_handset()
 
 	# 6. 이름표 — 텍스트 박스(상단 -250) 위에 완전히 올림
 	var name_panel = PanelContainer.new()
@@ -1305,6 +1313,13 @@ func _refresh_settings_shortcut() -> void:
 		"장면 설정 (%s)", "Scene settings (%s)",
 		ControllerHints.start_btn(), ControllerHints.start_btn())
 
+func _play_story_control(action: String, gain: float) -> void:
+	if bool(BGMPlayer.scene_audio_contract(str(_current.get("id", "")), _event_cg_id).get("sequence_mix", false)):
+		AudioManager.play("ink_close" if action == "close" else "ink_confirm", gain)
+	else:
+		AudioManager.play(action, gain)
+
+
 func _build_story_audio_settings_button() -> void:
 	_audio_settings_button = Button.new()
 	_audio_settings_button.set_anchors_preset(Control.PRESET_TOP_RIGHT)
@@ -1488,7 +1503,7 @@ func _create_story_settings_popup(focus_key: String, play_open_sound: bool) -> v
 	for size_button: Button in _story_text_size_buttons.values():
 		size_button.focus_neighbor_top = guide.get_path()
 	if play_open_sound:
-		AudioManager.play_ui_open(-12.0)
+		_play_story_control("open_modal", -12.0)
 
 	var close_from_backdrop := func(event: InputEvent):
 		if event is InputEventMouseButton:
@@ -1756,7 +1771,7 @@ func _close_audio_settings() -> void:
 	_story_language_buttons.clear()
 	popup.queue_free()
 	_resume_story_countdown_after_settings()
-	AudioManager.play_ui_close(-14.0)
+	_play_story_control("close", -14.0)
 	if is_instance_valid(_audio_settings_previous_focus):
 		_audio_settings_previous_focus.call_deferred("grab_focus")
 	_audio_settings_previous_focus = null
@@ -1780,7 +1795,7 @@ func _open_dialogue_log() -> void:
 	if is_instance_valid(_dialogue_log_popup) \
 			or is_instance_valid(_audio_settings_popup) \
 			or _transitioning or _story_scene_transition_active \
-			or _is_chapter_card or _current.is_empty():
+			or (_is_chapter_card and not _uses_dialogue_band()) or _current.is_empty():
 		return
 	_reset_advance_hold()
 	_dialogue_log_previous_focus = get_viewport().gui_get_focus_owner()
@@ -2111,7 +2126,7 @@ func _close_dialogue_log() -> void:
 	_dialogue_log_close_button = null
 	popup.queue_free()
 	_resume_story_countdown_after_settings()
-	AudioManager.play_ui_close(-14.0)
+	_play_story_control("close", -14.0)
 	if is_instance_valid(_dialogue_log_previous_focus):
 		_dialogue_log_previous_focus.call_deferred("grab_focus")
 	_dialogue_log_previous_focus = null
@@ -2434,7 +2449,7 @@ func _set_story_save_page(page: int) -> void:
 		return
 	_story_save_page = clamped
 	_story_save_notice = ""
-	AudioManager.play("click")
+	_play_story_control("click", -8.0)
 	_replace_story_popup_with_save_page()
 
 func _save_story_to_slot(slot: int) -> void:
@@ -3031,11 +3046,18 @@ func _restore_story_paragraph(context: Dictionary, result_phase: bool) -> void:
 		# It can't prove this one-shot was still ahead in the saved translation.
 		_w208_scan_consumed = true
 	_refresh_story_paragraph_presentation(source_paragraph_index)
+	_sync_dialogue_band_speaker()
 	_apply_authored_result_location()
 	_maybe_change_event_background(source_paragraph_index)
 	_maybe_reveal_event_portrait(source_paragraph_index)
 	_maybe_reveal_event_cg(source_paragraph_index)
-	if str(_current.get("id", "")) == SINCHON_REUNION:
+	if bool(BGMPlayer.scene_audio_contract(str(_current.get("id", "")), _event_cg_id).get("sequence_mix", false)):
+		BGMPlayer.restore_sequence_music(_current, _event_cg_id)
+		if result_phase and str(_current.get("id", "")) == "arc_father_passing_hospital_room":
+			BGMPlayer.clear_ambience_immediate()
+		if str(_current.get("id", "")) == "arc_father_passing" and (result_phase or phase == "choices" or source_paragraph_index >= 2):
+			BGMPlayer.clear_ambience_immediate()
+	elif str(_current.get("id", "")) == SINCHON_REUNION:
 		# Restore the sustained theme, not the already-occurred car one-shot.
 		if result_phase or source_paragraph_index >= 2 or phase == "choices":
 			BGMPlayer.play_scene_paragraph_music(_current, "", 2)
@@ -3408,6 +3430,8 @@ func _draw_story_ink_transition() -> void:
 		"explicit_move":
 			base = Color("#090b0e").lerp(Color("#020303"), black * 0.42)
 			overlay_alpha = pulse * 0.24
+	if _uses_dialogue_band():
+		base = Color.BLACK
 	_story_ink_transition_layer.draw_rect(
 		Rect2(Vector2.ZERO, size),
 		Color(base.r, base.g, base.b, overlay_alpha), true)
@@ -3418,13 +3442,16 @@ func _draw_story_ink_transition() -> void:
 		var burn := Color("#000000", pulse * (0.065 + black * 0.11))
 		_story_ink_transition_layer.draw_rect(Rect2(Vector2.ZERO, Vector2(size.x, 18.0 + black * 16.0)), burn, true)
 		_story_ink_transition_layer.draw_rect(Rect2(Vector2(0.0, size.y - 18.0 - black * 16.0), Vector2(size.x, 18.0 + black * 16.0)), burn, true)
-	if white > 0.01 and not is_scene_handoff:
+	if white > 0.01 and not is_scene_handoff and not _uses_dialogue_band():
 		_story_ink_transition_layer.draw_rect(Rect2(Vector2.ZERO, size), Color("#ffffff", pulse * white * 0.026), true)
+
+func _uses_dialogue_band() -> bool:
+	return SceneTransition.uses_dialogue_band(str(_current.get("id", "")))
 
 func _refresh_hud():
 	if _hud_label == null:
 		return
-	if _read_only_replay:
+	if _read_only_replay or _uses_dialogue_band():
 		_hud_label.text = ""
 		if is_instance_valid(_hud_panel):
 			_hud_panel.visible = false
@@ -3502,16 +3529,29 @@ func _apply_story_text_size() -> void:
 	if not is_inside_tree():
 		return
 	_apply_story_text_size_to_tree(self)
-	var extra_height := 22.0 if _story_text_size == "large" else 0.0
-	if is_instance_valid(_text_panel):
-		_text_panel.offset_top = -250.0 - extra_height
-	if is_instance_valid(_name_panel):
-		_name_panel.offset_top = -294.0 - extra_height
-		_name_panel.offset_bottom = -256.0 - extra_height
+	_layout_story_text_panel()
 	for level in _story_text_size_buttons:
 		var button := _story_text_size_buttons[level] as Button
 		if is_instance_valid(button):
 			button.button_pressed = str(level) == _story_text_size
+
+func _layout_story_text_panel() -> void:
+	if not is_instance_valid(_text_panel):
+		return
+	var band := _uses_dialogue_band()
+	var extra_height := 22.0 if _story_text_size == "large" else 0.0
+	_text_panel.offset_top = (-168.0 if band else -250.0) - extra_height
+	_text_panel.offset_bottom = 0.0 if band else -40.0
+	_text_panel.offset_left = 0.0 if band else 50.0
+	_text_panel.offset_right = -_text_panel.offset_left
+	_body_lbl.offset_top = 18.0 if band else 44.0
+	_body_lbl.offset_left = 52.0 if band else 36.0
+	_body_lbl.offset_right = -_body_lbl.offset_left
+	_body_lbl.offset_bottom = -41.0 if band else -34.0
+	_name_panel.offset_top = _text_panel.offset_top - 44.0
+	_name_panel.offset_bottom = _text_panel.offset_top - 6.0
+	_title_lbl.visible = not band
+	_text_rule.visible = not band
 
 func _set_story_text_size(level: String) -> void:
 	var normalized := _normalized_story_text_size(level)
@@ -4172,6 +4212,7 @@ func _restore_localized_story_text(
 	_refresh_story_paragraph_presentation(
 		_story_source_paragraph_index(_para_index), true)
 	_apply_authored_result_location()
+	_sync_dialogue_band_speaker()
 	if beat_was_waiting:
 		_direction_pending_text = str(_paragraphs[_para_index])
 		var previous_index := maxi(0, _para_index - 1)
@@ -4243,7 +4284,7 @@ func _refresh_story_speaker_language() -> void:
 	_update_communication_badge(
 		str(_current_presentation.get("channel", "in_person")),
 		str(_current_presentation.get("state", "")))
-	if _sync_w125_cafe_nameplate():
+	if _sync_dialogue_band_speaker() or _sync_w125_cafe_nameplate():
 		return
 	if _story_nameplate_hidden() or (_showing_choices and str(_current.get("id", "")) in \
 			[W112_FATHER_CALL, W117_JAEHYUK_COUNTER]):
@@ -4344,6 +4385,11 @@ func _direct_continue_action_text() -> String:
 	var choice_index := _direct_continue_choice_index()
 	if choice_index < 0:
 		return ""
+	if str(_current.get("id", "")) in [
+			"story_flashforward", "story_arrival", "story_knee_door", "story_knee_witness",
+			"story_last_payment_wait", "story_last_payment_exit", "story_pressure",
+			"arc_father_passing_hospital_room", "arc_father_passing_deal_morning"]:
+		return _tr("계속", "Continue")
 	var choices: Array = _current.get("choices", [])
 	var choice: Dictionary = choices[choice_index]
 	var base_text := str(choice.get("text", _tr("계속", "Continue")))
@@ -5688,6 +5734,9 @@ func _story_page_fits(text: String) -> bool:
 	var viewport_width := get_viewport_rect().size.x
 	var body_width := maxf(420.0, viewport_width - 172.0)
 	var body_height := 132.0 + (22.0 if _story_text_size == "large" else 0.0)
+	if _uses_dialogue_band():
+		body_width = maxf(1.0, viewport_width + _body_lbl.offset_right - _body_lbl.offset_left)
+		body_height = -_text_panel.offset_top + _body_lbl.offset_bottom - _body_lbl.offset_top
 	var measured := _font.get_multiline_string_size(
 		_story_visible_text(text), HORIZONTAL_ALIGNMENT_LEFT, body_width,
 		_story_font_size(20))
@@ -6200,6 +6249,7 @@ func _story_restore_position_for_source_progress(
 	return {"page_index": int(source_pages[-1]), "type_ratio": 1.0}
 
 func _render_current():
+	_layout_story_text_panel()
 	_reset_advance_hold()
 	var w53_network := _is_w53_network_scene()
 	var w205_minseo_call := str(_current.get("id", "")) == W205_MINSEO_CALL
@@ -6258,13 +6308,15 @@ func _render_current():
 	if _text_panel != null:
 		_text_panel.visible = true
 	if _hud_panel != null and is_instance_valid(_hud_panel):
-		_hud_panel.visible = not _read_only_replay
+		_hud_panel.visible = not _read_only_replay and not _uses_dialogue_band()
+		_refresh_hud()
 
+	_story_handset.hide()
 	# 챕터 카드 전용 시네마틱 연출
 	if str(_current.get("id", "")).begins_with("chapter_card_"):
 		_is_chapter_card = true
 		if is_instance_valid(_dialogue_log_button):
-			_dialogue_log_button.visible = false
+			_dialogue_log_button.visible = _uses_dialogue_band()
 		_render_chapter_card_cinematic()
 		return
 	if _story_visual_override_active and _hud_panel != null:
@@ -6437,13 +6489,15 @@ func _render_current():
 	if str(_current.get("id", "")) == W117_JAEHYUK_COUNTER:
 		_apply_w117_counter_surface(false, true)
 	if _pending_restore_context.is_empty() \
-			or (not _full_w19_reunion \
+			or (not bool(audio_contract.get("sequence_mix", false)) and not _full_w19_reunion \
 				and str(_current.get("id", "")) not in [W57_FATHER_MEDICATION, W216_REVIEW, W220_CONSENT_RECEIPT, W227_FILING, W230_CAFE, W235_NOTICE, W237_RECORD, W238_REMAINING, W239_FATHER_ALIVE, W239_FATHER_PASSED, W240_GENERAL_SACRIFICE, W240_GENERAL_OUTBOUND]):
 		_play_current_paragraph_audio(_story_source_paragraph_index(_para_index))
 	_start_typing(_paragraphs[0])
 
 func _play_current_paragraph_audio(paragraph_index: int) -> void:
 	var event_id := str(_current.get("id", ""))
+	if event_id == "arc_father_passing" and paragraph_index >= 2:
+		BGMPlayer.clear_ambience_immediate()
 	BGMPlayer.play_scene_paragraph_music(_current, _event_cg_id, paragraph_index)
 	AudioManager.play_scene_paragraph_cues(event_id, _event_cg_id, paragraph_index)
 
@@ -6727,7 +6781,7 @@ func _apply_authored_result_location(play_cut_cue: bool = false) -> void:
 		_event_cg_reveal_paragraph = 0
 		_show_portrait("", true)
 		if is_instance_valid(_hud_panel):
-			_hud_panel.visible = not (_read_only_replay or _story_visual_override_active)
+			_hud_panel.visible = not (_read_only_replay or _story_visual_override_active or _uses_dialogue_band())
 	elif event_id == W177_SELF_REVIEW:
 		_show_portrait(_resolved_story_surface_portrait_id(), bool(_current.get("bg_focus", false)))
 	_apply_story_surface_palette(false)
@@ -6782,9 +6836,8 @@ func _apply_w188_ktx_result(event_id: String, live_advance: bool) -> void:
 		if not onboard and str(_direction.get("amb", "")) != "cut":
 			BGMPlayer.update_event_ambience(_current, "", destination)
 	if onboard:
-		# The meeting's exact event audio overrides any background fallback.
-		# Drop only its space bed (and outdoor layers), never the grief score.
-		BGMPlayer.clear_ambience_immediate()
+		BGMPlayer.set_ambience("ktx_rail", false)
+		BGMPlayer.set_season_ambience("")
 
 func _apply_w192_rooftop_door(is_inside: bool, live_advance: bool) -> void:
 	# Writing the date is still outdoors. The closing sentence is seen and
@@ -7657,6 +7710,91 @@ func _refresh_story_paragraph_presentation(
 	_show_portrait(_resolved_story_surface_portrait_id(),
 		bool(_current.get("bg_focus", false)) or _current_uses_cg)
 
+## The same physical phone shell as the contact drawer, with no interactive controls.
+func _build_story_handset() -> void:
+	_story_handset = Control.new()
+	_story_handset.name = "StoryPhone"
+	add_child(_story_handset)
+	_story_handset.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	_story_handset.offset_left = -82
+	_story_handset.offset_right = 82
+	_story_handset.offset_top = -228
+	_story_handset.offset_bottom = 116
+	_story_handset.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_story_handset.hide()
+
+	var glass := Panel.new()
+	var fill := StyleBoxFlat.new()
+	fill.bg_color = Color("#111a22")
+	fill.set_corner_radius_all(21)
+	glass.add_theme_stylebox_override("panel", fill)
+	glass.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	glass.position = Vector2(6, 4)
+	glass.size = Vector2(152, 335)
+	_story_handset.add_child(glass)
+	_story_handset_text = Label.new()
+	_story_handset_text.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_story_handset_text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_story_handset_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_register_story_font(_story_handset_text, "font_size", 16)
+	_story_handset_text.add_theme_color_override("font_color", Color("#e0e4e9"))
+	_apply_font(_story_handset_text)
+	glass.add_child(_story_handset_text)
+	_story_handset_text.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_story_handset_text.offset_left = 9
+	_story_handset_text.offset_right = -9
+
+	var rim := TextureRect.new()
+	rim.texture = preload("res://assets/ui/phone/phone_frame_flagship.png")
+	rim.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	rim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rim.size = Vector2(344, 164)
+	rim.position = Vector2(164, 0)
+	rim.rotation = PI * 0.5
+	_story_handset.add_child(rim)
+
+func _sync_dialogue_band_speaker() -> bool:
+	if not is_instance_valid(_story_handset):
+		return false
+	_story_handset.hide()
+	if not _uses_dialogue_band():
+		return false
+	var event_id := str(_current.get("id", ""))
+	var source := _story_source_paragraph_index(_para_index)
+	var name_text := ""
+	var handset_text := ""
+	var father_on_line := false
+	if not _showing_choices:
+		match event_id:
+			"story_flashforward":
+				if not _pending_after_result and source == 1:
+					handset_text = _tr("부재중 전화", "MISSED CALL")
+			"story_last_payment_word":
+				if _pending_after_result and _pending_result_choice_index in [0, 2] and source == 0:
+					name_text = LocaleManager.localize_player_name(_story_player_display_name())
+			"story_prologue_dad":
+				father_on_line = not _pending_after_result and source in [0, 1]
+				if father_on_line and source == 1:
+					name_text = _tr("아버지", "Father")
+			"arc_father_passing":
+				if not _pending_after_result and source in [0, 1]:
+					handset_text = _tr("통화 중", "VOICE CALL")
+			"arc_father_passing_hospital_room":
+				if _pending_after_result and _pending_result_choice_index == 0 and source == 0:
+					handset_text = _tr("아버지", "Father")
+			"arc_father_passing_platform", "arc_father_passing_deal_room":
+				if _pending_after_result and _pending_result_choice_index == 1 and source == 0:
+					name_text = LocaleManager.localize_player_name(_story_player_display_name())
+	# The scene portrait often denotes the viewpoint. A silent viewpoint does
+	# not speak the narration, and a mixed two-person paragraph has no sole name.
+	_portrait_frame.visible = father_on_line and _portrait.texture != null
+	_name_tag.text = "" if _story_nameplate_hidden() else name_text
+	_name_panel.visible = not _name_tag.text.is_empty()
+	_communication_badge.visible = father_on_line
+	_story_handset_text.text = handset_text
+	_story_handset.visible = not handset_text.is_empty()
+	return true
+
 func _update_communication_badge(channel: String, state: String) -> void:
 	if not is_instance_valid(_communication_badge) or not is_instance_valid(_communication_label):
 		return
@@ -7759,6 +7897,7 @@ func _show_portrait(portrait_id: String, bg_only: bool = false):
 	else:
 		if _name_panel:
 			_name_panel.visible = false
+	_sync_dialogue_band_speaker()
 	_sync_w125_cafe_nameplate()
 	if is_instance_valid(_name_panel):
 		if _story_scene_transition_active and _name_panel.visible:
@@ -7861,7 +8000,8 @@ func _apply_scene_direction_entry() -> void:
 	elif ambience_mode == "duck":
 		BGMPlayer.duck_ambience(-8.0, 0.45)
 	var sting: String = str(_direction.get("sting", ""))
-	if not sting.is_empty():
+	if not sting.is_empty() and _pending_restore_context.is_empty() \
+			and str(_current.get("id", "")) != "arc_father_passing_hospital_room":
 		AudioManager.play_direction_sting(sting, str(_current.get("id", "")))
 	var camera: String = str(_direction.get("camera", ""))
 	if not camera.is_empty() and not _living_reduced_motion():
@@ -7944,6 +8084,8 @@ func _start_portrait_idle_motion() -> void:
 	).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 
 func _start_scene_direction_camera(mode: String) -> void:
+	if str(_current.get("id", "")) == "arc_father_passing_hospital_room":
+		return
 	if not is_instance_valid(_bg_img) or _bg_img.texture == null:
 		return
 	if _living_reduced_motion():
@@ -8929,6 +9071,7 @@ func _maybe_play_physical_cue(event_id: String) -> void:
 	AudioManager.play(sound_id, float(contract.get("volume_db", -5.0)))
 
 func _start_typing(full_text: String, live_advance: bool = false):
+	_sync_dialogue_band_speaker()
 	_sync_w125_cafe_nameplate()
 	_type_full = full_text
 	_w208_scan_reveal_at = -1
@@ -9344,6 +9487,7 @@ func _show_choices():
 		return
 	_apply_story_surface_palette(_current_uses_cg)
 	_showing_choices = true
+	_sync_dialogue_band_speaker()
 	_sync_w125_cafe_nameplate()
 	_sync_w239_empty_chair()
 	if str(_current.get("id", "")) == M23_PARENTS:
@@ -9571,6 +9715,8 @@ func _choice_follow_up_id(
 
 func _make_choice_button(text: String, idx: int, display_num: int = -1) -> Button:
 	var btn = Button.new()
+	if bool(BGMPlayer.scene_audio_contract(str(_current.get("id", "")), _event_cg_id).get("sequence_mix", false)):
+		btn.focus_entered.connect(AudioManager.play_paper_focus)
 	var shown := display_num if display_num > 0 else idx + 1
 	btn.text = "  %02d  %s" % [shown, text]
 	btn.custom_minimum_size = Vector2(0, 60)
@@ -9719,7 +9865,7 @@ func _apply_choice_result_visual(choice: Dictionary) -> void:
 		BGMPlayer.update_event_ambience(result_event, "", result_background_id)
 	if _hud_panel != null and is_instance_valid(_hud_panel):
 		_hud_panel.visible = not _story_visual_override_active \
-			and not _read_only_replay
+			and not _read_only_replay and not _uses_dialogue_band()
 
 func _on_choice(idx: int):
 	if _transitioning or _story_scene_transition_active \
@@ -9797,7 +9943,13 @@ func _on_choice(idx: int):
 		commitment_person_id) if owns_weekly_commitment else {}
 	_pending_result_choice_index = idx
 	_record_dialogue_choice(choice, idx)
-	AudioManager.play("choice_made")
+	var audio_contract := BGMPlayer.scene_audio_contract(current_event_id, _event_cg_id)
+	if bool(audio_contract.get("sequence_mix", false)):
+		if (_current.get("choices", []) as Array).size() > 1:
+			var major := current_event_id in ["story_knee_choice", "arc_temptation_01", "arc_father_passing"]
+			AudioManager.play("ink_decision" if major else "ink_confirm", -6.0)
+	else:
+		AudioManager.play("choice_made")
 	AudioManager.play_haptic(&"commit_choice")
 	_play_story_ink_transition("choice", 0.65)
 	_pulse_story_choice_commit()
@@ -9920,6 +10072,8 @@ func _on_choice(idx: int):
 		_refresh_story_paragraph_presentation(
 			_story_source_paragraph_index(_para_index))
 		_apply_authored_result_location(true)
+		if current_event_id == "arc_father_passing_hospital_room":
+			BGMPlayer.play_bedside_memory()
 		AudioManager.play_scene_result_paragraph_cues(
 			current_event_id, _event_cg_id, idx,
 			_story_source_paragraph_index(_para_index))
@@ -10506,7 +10660,11 @@ func _finish_all():
 	# exercise the real closure above without replacing the QA scene itself.
 	if bool(get_meta("_screenshot_qa_static_surface", false)):
 		return
-	SceneTransition.go(ret)
+	if _uses_dialogue_band():
+		var ward_exit := str(_current.get("id", "")) == "arc_father_passing_hospital_room" and not _read_only_replay
+		SceneTransition.go(ret, true, 2.0 if ward_exit and not _living_reduced_motion() else -1.0)
+	else:
+		SceneTransition.go(ret)
 
 func _exit_tree() -> void:
 	_stop_story_choice_countdown()

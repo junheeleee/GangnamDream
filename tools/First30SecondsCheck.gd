@@ -95,8 +95,8 @@ func _check_title_menu() -> void:
 	await get_tree().process_frame
 	_expect(int(menu.get_meta("launch_required_input_gates", -1)) == 1,
 		"Title must own the launch flow's only required input gate.")
-	_expect(str(menu.get_meta("new_story_scene", "")) == "res://scenes/OpeningCinematic.tscn",
-		"New Story bypasses the authored motion-comic opening.")
+	_expect(str(menu.get_meta("new_story_scene", "")) == "res://scenes/MainGame.tscn",
+		"New Story did not enter the playable prologue directly.")
 	var visible_text := _collect_text(menu)
 	_expect("PRESS ANY KEY" in visible_text, "English title gate is missing its start prompt.")
 	_expect(BuildInfoScript.identity_label(false) in visible_text,

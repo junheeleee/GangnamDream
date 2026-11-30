@@ -21330,6 +21330,11 @@ func _go_to_menu():
 	SceneTransition.go("res://scenes/StartMenu.tscn")
 
 func _open_modal(title, cancelable: bool = false, kind: String = ""):
+	var receipt := modal_layer.get_node_or_null("JanuaryReceipt")
+	if is_instance_valid(receipt):
+		modal_layer.remove_child(receipt)
+		receipt.queue_free()
+	modal_panel.show()
 	_clear_box(modal_body)
 	if is_instance_valid(modal_footer):
 		_clear_box(modal_footer)
@@ -23520,8 +23525,29 @@ func _show_full_story_month_cash(snap: Dictionary) -> void:
 	confirm.set_meta("full_story_month_cash_confirm", int(snap["closing_turn"]))
 	confirm.pressed.connect(_confirm_full_story_month_cash.bind(int(snap["closing_turn"])))
 	modal_body.add_child(confirm)
-	_arm_full_story_month_confirm(confirm)
+	if int(snap["closing_turn"]) == 4 and not _full_story_month_cash_ack_failed:
+		_show_january_receipt(confirm)
+	else:
+		_arm_full_story_month_confirm(confirm)
 	SceneTransition.fade_in()
+
+
+func _show_january_receipt(confirm: Button) -> void:
+	var old := modal_layer.get_node_or_null("JanuaryReceipt")
+	if is_instance_valid(old):
+		modal_layer.remove_child(old)
+		old.queue_free()
+	var receipt := preload("res://scenes/ui/JanuaryReceipt.gd").new()
+	modal_layer.add_child(receipt)
+	modal_panel.hide()
+	receipt.continue_button.set_meta("full_story_month_cash_confirm", 4)
+	receipt.continued.connect(_confirm_full_story_month_cash.bind(4))
+	receipt.details_requested.connect(func():
+		receipt.queue_free()
+		modal_panel.show()
+		_arm_full_story_month_confirm(confirm))
+	_arm_full_story_month_confirm(receipt.continue_button)
+	AudioManager.play("paper_handle", -8.0)
 
 
 func _show_month_summary(snap: Dictionary):

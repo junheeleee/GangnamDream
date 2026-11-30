@@ -300,7 +300,7 @@
   {
     "id": "arc_father_passing",
     "title": "The Call from the Ward",
-    "description": "The ward called.\nThe nurse said his father had taken a sudden turn for the worse before dawn. The medical team had kept trying, but he had died.\n\"Please come to the ward when you can.\"\n\nThe voice on the phone did not hurry. When {name} asked what time it had happened, the nurse read out the same time again. He opened his mouth to answer, then closed it.\n\nA reminder that the deal was starting appeared over the call screen. He swiped it away, but the meeting-room address was still in his calendar. He stood still for a long time, holding his phone.",
+    "description": "The ward called. His father had taken a sudden turn before dawn, the nurse said. They had kept treating him, but he had died.\n\n{name} asked what time. The nurse repeated it slowly. “Come to the ward when you can.”\n\nThe call ended. As the screen dimmed, a meeting reminder lit it up again.",
     "description_if_moral": {
       "black": "The ward called.\nThe nurse gave the acute-deterioration time, the treatment window, and the time Father died. A reminder for the deal about to start appeared over the call. The ward number and the calendar alert were rectangles of the same size.\n\nNo train could arrive before the confirmed time. He might still reach the meeting room. The fact that this calculation finished so quickly was another thing Minjun could not erase.",
       "white": "The ward called.\nThe nurse said Father had suffered an acute deterioration before dawn. The staff had continued treatment, but his father had died. The word father reached {name} before the time of death.\n\n\"Please come to the ward when you are able.\"\n\nNo train could arrive before that time. But where he went from here was still his to choose."
@@ -316,15 +316,15 @@
     },
     "choices": [
       {
-        "text": "Buy the ticket first. Go to Seoul Station.",
+        "text": "Buy a ticket to Changwon",
         "text_if_moral": {
           "black": "Buy the ticket first. Calculate the loss on the platform.",
           "white": "Buy the ticket first. Even if it is late, get ready to go."
         },
-        "result_text": "\"Please come to the ward when you are able.\"\n\nEven after the nurse's words ended, Minjun could not lower the phone from his ear. With his other hand he bought the fastest ticket to Changwon. Its arrival was later than the confirmed time of death. He still grabbed his coat and left."
+        "result_text": "He tapped the first train to Changwon. Ticket still on screen, he shoved his arms into his coat. One cuff came out inside out."
       },
       {
-        "text": "Open the deal alert layered over the call. Go to the meeting room.",
+        "text": "Open the meeting address",
         "text_if_moral": {
           "black": "Open the deal alert. This chance also disappears if he waits.",
           "white": "Open the deal reminder. Call the ward after the deal."
@@ -336,7 +336,7 @@
   {
     "id": "arc_father_passing_platform",
     "title": "Before Departure",
-    "description": "It was a winter night on the platform at Seoul Station. Dry, heated air escaped through the open train doors. {name} looked for the carriage number printed on his ticket.\n\n\"The train will depart shortly. All passengers, please board.\"\n\nHis phone buzzed in his pocket. Below the meeting-room address was a reminder that the meeting was starting. He dismissed it and returned to the screen from his call with the ward.\n\nAt the doorway, cold air from outside and heat from the carriage brushed his face in turn. He adjusted his grip on the bag strap. The step under his feet was narrow.",
+    "description": "On the platform at Seoul Station, {name} found his car number and stopped. Warm air came through the open door.\n\n“Departing shortly.” He dismissed the meeting alert. The ward number was on his screen again.",
     "choices": [
       {
         "text": "Board the KTX. Head to Changwon, even now.",
@@ -390,11 +390,11 @@
   {
     "id": "arc_father_passing_hospital_room",
     "title": "The Empty Hospital Room",
-    "description": "When {name} arrived at the ward in Changwon, the nurse confirmed the time of death he had been given in Seoul. He nodded instead of answering.\n\nThe door to the room stood open. The sheet had been pulled tight again and the bedside cabinet was bare. The room showed clearer signs of being tidied than of anyone having stayed there.",
+    "description": "In the Changwon ward a nurse confirmed the time of death. It was the time he'd heard on the phone. {name} nodded.\n\nThe door was open. The sheet was pulled tight, the bedside cabinet bare. Even the towel on the bed rail was gone.",
     "choices": [
       {
         "text": "Sit beside the empty bed.",
-        "result_text": "{name} sat beside the empty hospital bed. He stayed there a long time. The room smelled of antiseptic.\nHe took his phone from his pocket. In his contacts, the name 'Father' was still there. He held the phone without tapping it until the screen went dark."
+        "result_text": "{name} sat by the empty bed and took out his phone. He found Dad in his contacts and moved his thumb to the edge. The name stayed there until the screen went dark."
       }
     ]
   },

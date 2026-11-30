@@ -67,12 +67,12 @@ W188_HOSPITAL_MEMORY_AUDIO = {
     "suppress_season_ambience": True,
 }
 W188_PLATFORM_AUDIO = {
-    "ambience": "intentional_silence",
-    "music": {"key": "grief", "start_paragraph": 0},
+    "ambience": "subway", "suppress_music": True, "sequence_mix": True,
+    "suppress_season_ambience": True, "suppress_human_ambience": True,
 }
 W188_DEAL_ROOM_AUDIO = {
-    "ambience": "office",
-    "music": {"key": "grief", "start_paragraph": 0},
+    "ambience": "office", "suppress_music": True, "sequence_mix": True,
+    "suppress_season_ambience": True, "suppress_human_ambience": True,
 }
 W195_W196_ELECTRONIC_EVENTS = (
     "arc_y5_contract_cover_investment",
@@ -476,10 +476,10 @@ story_first_savings_milestone hyunsu_exam_day
 """.split())
 DEMO_MOTIF_KEYS = {"family", "survival", "hyunsu", "ambition", "daeun", "jiyeon"}
 DEMO_SCORE_ANCHORS = {
-    "story_knee_door": "family",
-    "story_last_payment_wait": "grief",
+    "story_knee_door": "notebook",
+    "story_last_payment_wait": "notebook",
     "v2_opening_application_send": "survival",
-    "arc_temptation_01": "crisis",
+    "arc_temptation_01": "",
     "arc_intro_03_sns": "ambition",
     "arc_intro_04_hyunsu": "hyunsu",
     "arc_daeun_01_meet": "daeun",
@@ -1056,10 +1056,10 @@ def main() -> int:
                 )
         elif owner == W188_PLATFORM_EVENT:
             if contract != W188_PLATFORM_AUDIO:
-                errors.append(f"{owner}: retain the grief score without subway, cabin or added platform cues")
+                errors.append(f"{owner}: keep the station bed alone until the exact boarding cut")
         elif owner == W188_DEAL_ROOM_EVENT:
             if contract != W188_DEAL_ROOM_AUDIO:
-                errors.append(f"{owner}: retain the grief score and meeting-room bed until the exact boarding cut")
+                errors.append(f"{owner}: retain the meeting-room bed alone until the exact boarding cut")
         elif owner == W216_LANDING_EVENT:
             if contract != W216_LANDING_AUDIO:
                 errors.append(f"{owner}: only the score and actual paper handling belong on the empty landing")
@@ -1697,8 +1697,8 @@ def main() -> int:
         contract = demo_contracts.get(event_id, {})
         if contract.get("ambience") != "family_home":
             errors.append(f"{event_id}: prologue memory must use family_home ambience")
-        if str(contract.get("music", {}).get("key", "")) != "family":
-            errors.append(f"{event_id}: prologue memory must preserve family motif")
+        if contract.get("music") != {"key": "notebook", "start_paragraph": 0}:
+            errors.append(f"{event_id}: keep the same opening score throughout the memory")
 
     queue_contract = demo_contracts.get("story_last_payment_wait", {})
     if queue_contract.get("ambience") != "public_office":

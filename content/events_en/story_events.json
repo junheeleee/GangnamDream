@@ -2,164 +2,164 @@
   {
     "id": "story_flashforward",
     "title": "2031",
-    "description": "Dawn over Gangnam. A window on a high floor.\n\nA man in a good suit stands alone in an unlit living room.\nBeyond the glass, the city bleeds the blue of the hour before it wakes.\n\nA phone on the table. A few missed calls. The man looks down at them for a moment.\nThen he turns his eyes back to the window.\n\nHis face cannot be seen.\n\nWho this man is — that part is yours to decide.",
+    "description": "Before dawn in Gangnam, blue window light catches the cuff of a man standing in an unlit living room.\n\nA phone buzzes on the table. By the time he turns, it has stopped. One more missed call.",
     "choices": [
       {
         "text": "Go back five years",
-        "result_text": "Five years earlier.\nBefore any of it."
+        "result_text": "Five years earlier. Seoul."
       }
     ]
   },
   {
     "id": "story_arrival",
     "title": "January 2026, Seoul",
-    "description": "Eyes open in the dark.\n\nA room where you can touch the ceiling. Four-and-a-half square meters. The window faces the wall of the next building. A goshiwon — a micro-studio — in Sinchon. {name}'s room.\n\n{name}. Thirty-three.\nYesterday, he made the last payment on six years of debt.\n\nThe confirmation message still glows on the thin desk. The date on the screen pulls up a scene he has spent years trying to bury.",
+    "description": "He opened his eyes and stretched. His knuckles brushed the ceiling. Shinchon, a rented room. At thirty-three, {name} tucked his hand back under the covers.\n\nYesterday's message was still open on the phone on his desk. Paid in full. Six years.",
     "choices": [
       {
         "text": "Close your eyes. Go back six years.",
-        "result_text": "The winter light disappears behind his eyelids.\nIn its place: the cold floor of his father's entryway in Changwon."
+        "result_text": "He shut his eyes. Cold vinyl under his feet, in the doorway back home in Changwon."
       }
     ]
   },
   {
     "id": "story_knee_door",
     "title": "The Gap",
-    "description": "Winter, age twenty-seven. The entryway of his father's home in Changwon.\n\nThree unfamiliar pairs of dress shoes sit beside Dad's work boots. The living-room door is open by the width of a palm.\n\nCold vinyl seeps through {name}'s socks. A man's low voice carries from the other side.\n\n\"This isn't going to produce money you don't have.\"",
+    "description": "The winter he was twenty-seven. Three unfamiliar pairs of shoes had crowded his father's work boots to one side of the door. A man's voice came through the gap in the living-room door.\n\n“This won't make the money appear, sir.”",
     "choices": [
       {
         "text": "Put a hand against the door",
-        "result_text": "{name} cannot make himself open it. He widens the gap by an inch.\nThe floor, the edge of the table, and the back of his father's head enter his view."
+        "result_text": "He edged the door open. Beyond the corner of the table he could see his father's back."
       }
     ]
   },
   {
     "id": "story_knee_witness",
     "title": "On His Knees",
-    "description": "Guarantee papers lie open on the table. The stamp mark is the only bright red in the room.\n\nDad is on his knees on the vinyl floor. Gray has begun to spread across the bowed back of his head. His hands rest awkwardly on his thighs.\n\n\"I'm sorry. I'll repay it.\"\n\nThe man across from him does not raise his voice. He checks the time on his phone and sighs.\n\n\"You said that already.\"",
+    "description": "A red seal on the guarantee papers. His father knelt on the vinyl floor, hands on his thighs.\n\n“I'm sorry. I'll pay you back.” The man across the table checked his phone for the time. “You said that already.”",
     "choices": [
       {
         "text": "Watch Dad open his mouth again",
-        "result_text": "Dad's palms touch the floor.\n\n\"I'm sorry. I promise I'll repay it.\"\n\nThe same sentence is placed in the room one more time. The creditor turns a page.\nBehind the door, {name} closes his fist until his nails cut into his palm."
+        "result_text": "His father put a palm to the floor. “I'll pay every won.” A sheet of paper turned."
       }
     ]
   },
   {
     "id": "story_knee_choice",
     "title": "Who I Was That Day",
-    "description": "No one knows {name} is behind the door.\n\nThere is room for one step between his father's knees and those guarantee papers. But twenty-seven-year-old {name} has no money to place there.\n\nThe doorknob is right in front of him.",
+    "description": "His hand closed around the door handle. There was just room on the floor beside his father for someone to stand.",
     "choices": [
       {
         "text": "Rush in and pull Dad to his feet",
-        "result_text": "{name} opens the door and takes hold of his father's elbows.\n\n\"Please. Get up.\"\n\nDad raises his head. That day, {name} looks him straight in the eye. He has no money to repay them, but he refuses to disappear."
+        "result_text": "“Get up, Dad.” {name} held him by the elbow. His sleeve was damp underneath. Little by little his father let his weight settle on his son's arm."
       },
       {
-        "text": "Clench your fist behind the door. You have no money to step in.",
-        "result_text": "{name} stays behind the door.\n\nWhen he opens his fist, half-moon marks cover his palm. Walking into the room would change nothing. There is nothing he can do.\n\nThe person {name} hates most that day is not anyone inside."
+        "text": "Stay behind the door",
+        "result_text": "He left the door as it was. When he opened his fist there were four little crescents in his palm."
       },
       {
-        "text": "Turn away. You cannot bear to watch.",
-        "result_text": "{name} opens the front door without a sound and leaves.\n\nHe takes the stairs two at a time. Another apology carries from behind him. This time, he does not turn.\n\nThe harder he tries to erase that day, the sharper it becomes."
+        "text": "Turn back to the front door",
+        "result_text": "He took the stairs two at a time. He could still hear “I'm sorry” a floor below. The fire door shut. After that, just his shoes."
       }
     ]
   },
   {
     "id": "story_last_payment_wait",
     "title": "Ticket 147",
-    "description": "Yesterday. Six years later.\n\nThe display reads 146. {name} holds ticket 147 and the final repayment papers. Fluorescent lights hum in a perfectly even row.\n\nHe opens the transfer confirmation again. This is the end of it. The last payment of six years.\n\nBalance: 500,000 won.",
+    "description": "Yesterday afternoon the display had stuck at 146. {name} rubbed ticket 147 against a corner of the repayment form. After the last transfer he had 500,000 won left.",
     "choices": [
       {
         "text": "Press down the corner of the papers and wait",
-        "result_text": "The display sounds a short tone.\n\n[Customer 147, please proceed to Window 4.]\n\n{name} stands without managing to smooth the crease he has pressed into the papers."
+        "result_text": "“Number 147, counter four.” As he stood, a sheet slipped off his knee."
       }
     ]
   },
   {
     "id": "story_last_payment_word",
     "title": "The Last Payment",
-    "description": "The man behind the window checks the transfer against the papers twice. He stamps the release and slides it toward {name}.\n\n\"Payment confirmed. That settles it.\"\n\nHe is already looking at the next number. Aligning the papers in front of him, he adds without looking up:\n\n\"Tell your father you don't co-sign a loan for just anyone.\"\n\nIt is not advice. Just a sentence worn smooth from repetition.",
+    "description": "The clerk stamped the receipt. “The transfer's in. That's the last of it.”\n\nHis finger was on the button for the next number. “Tell your father to be more careful whose debt he guarantees.”",
     "choices": [
       {
         "text": "Bow your head and take the papers",
-        "result_text": "\"Okay.\"\n\nIt is a skill six years have taught him: swallow the sentence, take the paper, walk to the next door.\n\n{name} folds the release twice and slips it inside his coat."
+        "result_text": "“Yes.” {name} folded the receipt twice. Even after it was in his inside pocket, he pressed down the crease once more."
       },
       {
         "text": "\"That was out of line.\"",
-        "result_text": "The man finally looks up.\n\n\"The account is settled. Someone else is waiting.\"\n\nThere is no apology. Nothing changes. Still, {name} leaves one sentence behind in his own voice before he turns away."
+        "result_text": "The clerk looked up. “Someone's waiting.” A hand holding the next ticket reached past him to the counter."
       },
       {
         "text": "Smile, as if to say: just wait.",
-        "result_text": "{name} raises the corners of his mouth.\n\n\"Sure. I'll tell him.\"\n\nHis reflection in the glass is not smiling. Someday, he thinks, this man will see what six years of repayment made."
+        "result_text": "“I'll tell him.” The clerk had turned to the next customer. In the glass {name} watched his smile drop."
       }
     ]
   },
   {
     "id": "story_last_payment_exit",
     "title": "Outside",
-    "description": "Winter rain falls outside. Water runs down the bus-shelter glass, catching the headlights from the road.\n\nThe ad panel changes: a bright living room suspended over Gangnam at night. [A city where your place is waiting.]\n\n{name} opens the banking app.\n\nBalance: 500,000 won.\n\nThen the phone rings. DAD.",
+    "description": "Winter rain ran down the bus shelter glass. A passing bus swept light across his coat pocket.\n\nHis phone buzzed in that pocket. Dad.",
     "choices": [
       {
         "text": "Answer",
-        "result_text": "The living room from six years ago overlaps with the window he just left.\n{name} takes one breath and accepts the call."
+        "result_text": "He wiped his wet thumb on his coat and answered."
       }
     ]
   },
   {
     "id": "story_prologue_dad",
     "title": "A Call",
-    "description": "Winter rain taps against the bus-shelter roof. {name} presses Answer with a wet palm. The screen reads DAD.\n\n\"Hey, son. Where are you?\"\n\"At the bus stop.\"\n\nA television murmurs somewhere behind his father's voice. Dad always sends silence ahead of whatever he means to say.\n\n\"...You eat yet?\"\n\nHe does not ask about work, money, or Seoul. Yet the whole of the last six years sits inside that one question: guilt, shame, everything neither of them can bring up first.\n\nBefore {name} answers, it feels as though his empty stomach has already given him away.",
+    "description": "“Son. Where are you?” “Bus stop.” A television was playing at the other end. His father turned it down.\n\n“Have you eaten?”",
     "choices": [
       {
         "text": "\"Yeah, I ate. Don't skip meals, Dad.\"",
-        "result_text": "It is a lie. He has eaten nothing he could call dinner.\n\n\"Yeah, I ate. Don't skip meals, Dad.\"\nOn the other end, his breathing eases.\n\"Good... I'm sorry, son.\"\n\"Nothing to be sorry for.\"\n\nAs the call ends, a bus pulls in. {name} wipes the wet screen on his sleeve and climbs aboard. Two lies, each meant to put the other man at ease, follow him home."
+        "result_text": "“I ate. Don't skip dinner, Dad.” “All right. …I'm sorry, son.” A bus pulled up in a spray of water. {name} switched ears. “Dad, it's okay.”"
       },
       {
         "text": "\"I'm busy. I'll call you back.\" Click.",
-        "result_text": "\"I'm busy. I'll call you later.\"\n\n{name} speaks over him and ends the call. Longer calls leave room for silence, and silence makes space for questions neither of them can answer. He wants none of it.\n\nThe bus-shelter light and his face overlap in the dead screen. Just before Dad says \"Okay,\" he stops breathing for half a beat. When the bus arrives, {name} climbs aboard instead of answering that pause."
+        "result_text": "“I'll call later.” The front doors hissed open over his father's last word. {name} ended the call and stepped aboard."
       }
     ]
   },
   {
     "id": "story_prologue_goal",
     "title": "The Notebook",
-    "description": "Back at the goshiwon, {name} hangs up his wet coat and opens a worn notebook.\n\nThe Gangnam apartment his father spent a lifetime saving for. The one the fraud took. Dad has never spoken of it since.\n\nThe doctor said not to overwork, but gave no number for the time left. So {name} sets the deadline himself.\n\nFive years. Three billion won.\n\nThe pen stops before the numbers. What this money is for — that sentence has to be his.",
+    "description": "He opened the worn notebook on his desk. A home in Gangnam, the place his father had lost his life's savings trying to buy. Nobody had brought it up since.\n\n{name} left the first line blank. On the next he wrote: Five years. Three billion won. He moved his pen back up.",
     "choices": [
       {
         "text": "I will give my father a home again.",
-        "result_text": "{name} writes the first line.\n\nI will give my father a home again.\n\nUnder it: three billion won, five years. There is no plan yet. But the reason for earning it is finally clear."
+        "result_text": "“Dad's house.” There was room for another word. He put a period there."
       },
       {
         "text": "I will stand in my own name inside the world that broke us.",
-        "result_text": "{name} writes the first line.\n\nI will stand in my own name inside the world that broke us.\n\nUnder it: three billion won, five years. He wants his name at the door, not at the bottom of somebody else's papers."
+        "result_text": "Thinking of the buyer's line on a contract, he wrote his own name. The last stroke slipped below the line."
       },
       {
         "text": "I will never kneel before money again.",
-        "result_text": "{name} writes the first line.\n\nI will never kneel before money again.\n\nUnder it: three billion won, five years. The cold of the vinyl floor beyond that door still lingers beneath his feet."
+        "result_text": "“I won't kneel.” On the last letter his pen scratched the paper. The mark went through to the next page."
       }
     ]
   },
   {
     "id": "story_prologue_meal",
     "title": "First Meal",
-    "description": "Out of the goshiwon, into the convenience store.\n\nYou think about the bank balance. 500,000 won.\nNext month's goshiwon rent is 650,000 won. Already in the red.\n\nStanding in front of the shelves, {name} does the math.\nOne triangle kimbap: 1,200 won. Should you even buy it?\n\nLess than ten thousand won to spend each day. Holding the triangle kimbap, {name} looks from the register to the exit.",
+    "description": "The convenience-store fridge hummed. One tuna-mayo rice ball left at the front. {name} turned it over. 1,200 won.",
     "choices": [
       {
-        "text": "Buy a triangle kimbap (-1,200 won)",
-        "result_text": "You grab a tuna-mayo and pay.\nThe balance printed at the bottom of the receipt is 1,200 won lower."
+        "text": "Buy the rice ball",
+        "result_text": "The barcode scanned on the first pass. Pushing the door with his shoulder, {name} pulled the tab marked ①."
       },
       {
-        "text": "Skip it. Save every won.",
-        "result_text": "You walk out empty-handed.\nYour stomach growls. The convenience-store light recedes behind you."
+        "text": "Put it back",
+        "result_text": "A corner of the wrapper had curled up. {name} smoothed it flat and left empty-handed."
       }
     ]
   },
   {
     "id": "story_pressure",
     "title": "Can't Wait Any Longer",
-    "description": "Two weeks in.\n\nThe balance is already shrinking. Income: 0 won.\nAt this rate you won't last a month.\n\nAnother wedding announcement in the old high school group chat.\n{name} types 'Congrats' and flips the phone face-down.\n\nA moment later, {name} picks it up again. His finger stops over the job app on the home screen.",
+    "description": "His pocket buzzed. A wedding invitation in the old school group chat. {name} typed “Congratulations” and closed it. The jobs app was right beside it.",
     "choices": [
       {
         "text": "Open a job app. Survival comes first.",
-        "result_text": "Convenience store. Delivery. Café. Office temp...\n{name} rests his finger over the first Apply button."
+        "result_text": "His thumb came to rest on Apply on the first listing."
       }
     ]
   },

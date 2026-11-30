@@ -1631,6 +1631,7 @@
       "story_knee_choice",
       "story_knee_witness",
       "story_last_payment_word",
+      "story_pressure",
       "v2_demo_first_bill"
     ],
     "time_cut": [
@@ -2827,7 +2828,6 @@
       "story_knee_door",
       "story_last_payment_exit",
       "story_last_payment_wait",
-      "story_pressure",
       "story_prologue_goal",
       "story_prologue_meal",
       "story_rainy_night",
@@ -4238,8 +4238,8 @@
       "audio_policy": "duck",
       "reduced_motion": "static_fade",
       "from_surface": "goshiwon_room",
-      "arrival_cue_ko": "스물일곱의 겨울. 창원 집 현관",
-      "arrival_cue_en": "Winter, age twenty-seven. The entryway of his father's home in Changwon"
+      "arrival_cue_ko": "스물일곱의 겨울이었다",
+      "arrival_cue_en": "The winter he was twenty-seven"
     },
     "story_flashforward->story_arrival": {
       "mode": "time_cut",
@@ -4247,8 +4247,8 @@
       "audio_policy": "crossfade",
       "reduced_motion": "static_fade",
       "from_surface": "penthouse",
-      "arrival_cue_ko": "어둠 속에서 눈을 뜬다",
-      "arrival_cue_en": "Eyes open in the dark"
+      "arrival_cue_ko": "눈을 뜨고 팔을 뻗자 손등이 천장에 닿았다",
+      "arrival_cue_en": "He opened his eyes and stretched"
     },
     "story_knee_choice->story_last_payment_wait": {
       "mode": "time_cut",
@@ -4256,8 +4256,8 @@
       "audio_policy": "crossfade",
       "reduced_motion": "static_fade",
       "from_surface": "dad_house",
-      "arrival_cue_ko": "어제. 여섯 해 뒤",
-      "arrival_cue_en": "Yesterday. Six years later"
+      "arrival_cue_ko": "어제 오후, 전광판 숫자가 146에서 멈춰 있었다",
+      "arrival_cue_en": "Yesterday afternoon the display had stuck at 146"
     },
     "story_knee_door->story_knee_witness": {
       "mode": "same_location",
@@ -4293,8 +4293,8 @@
       "audio_policy": "crossfade",
       "reduced_motion": "static_fade",
       "from_surface": "community_center",
-      "arrival_cue_ko": "밖에는 겨울비가 내리고 있었다",
-      "arrival_cue_en": "Winter rain falls outside"
+      "arrival_cue_ko": "정류장 유리로 겨울비가 길게 흘러내렸다",
+      "arrival_cue_en": "Winter rain ran down the bus shelter glass"
     },
     "story_prologue_dad->story_prologue_goal": {
       "mode": "explicit_move",
@@ -4302,8 +4302,8 @@
       "audio_policy": "crossfade",
       "reduced_motion": "static_fade",
       "from_surface": "street_rainy_bus_stop_wallet",
-      "arrival_cue_ko": "고시원에 돌아온 뒤",
-      "arrival_cue_en": "Back at the goshiwon"
+      "arrival_cue_ko": "고시원 책상에 낡은 수첩을 폈다",
+      "arrival_cue_en": "He opened the worn notebook on his desk"
     },
     "story_prologue_goal->story_prologue_meal": {
       "mode": "explicit_move",
@@ -4311,17 +4311,15 @@
       "audio_policy": "crossfade",
       "reduced_motion": "static_fade",
       "from_surface": "goshiwon_room",
-      "arrival_cue_ko": "고시원을 나와 편의점에 들른다",
-      "arrival_cue_en": "Out of the goshiwon, into the convenience store"
+      "arrival_cue_ko": "편의점 냉장고가 웅웅거렸다",
+      "arrival_cue_en": "The convenience-store fridge hummed"
     },
     "story_prologue_meal->story_pressure": {
-      "mode": "time_cut",
-      "to_surface": "goshiwon_room",
-      "audio_policy": "crossfade",
-      "reduced_motion": "static_fade",
-      "from_surface": "convenience_night",
-      "arrival_cue_ko": "보름이 지났다",
-      "arrival_cue_en": "Two weeks in"
+      "mode": "same_location",
+      "to_surface": "convenience_night",
+      "audio_policy": "continue",
+      "reduced_motion": "static_update",
+      "from_surface": "convenience_night"
     },
     "story_prologue_meal->v2_opening_application_send": {
       "mode": "time_cut",

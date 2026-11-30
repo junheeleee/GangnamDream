@@ -4,6 +4,8 @@ extends Node
 
 # ── 트랙 정의 ─────────────────────────────────────────────────
 const TRACKS = {
+	"notebook": "res://assets/audio/bgm_notebook.ogg",
+	"notebook_memory": "res://assets/audio/bgm_notebook_memory.ogg",
 	"menu":        "res://assets/audio/bgm_menu.ogg",
 	"early":       "res://assets/audio/bgm_gosiwon.ogg",
 	"hustle":      "res://assets/audio/bgm_main.ogg",
@@ -80,6 +82,7 @@ const AMBIENCE_TRACKS = {
 	"car":         "res://assets/audio/amb_car_interior.wav",
 	"night_bus":   "res://assets/audio/amb_night_bus.wav",
 	"train":       "res://assets/audio/amb_train_interior.wav",
+	"ktx_rail": "res://assets/audio/amb_ktx_rail.wav",
 	"seoul_subway_onboard": "res://assets/audio/amb_seoul_subway_onboard.wav",
 }
 
@@ -151,6 +154,9 @@ var _season_tween: Tween
 var _human_ambience_tween: Tween
 var _moral_human_tween: Tween
 var _moral_filter_tween: Tween
+var _notebook_coda := false
+var _notebook_trim_db := 0.0
+var _notebook_memory_played := false
 var _current_ambience_key: String = ""
 var _current_season_key: String = ""
 var _current_human_ambience_key: String = ""
@@ -442,8 +448,9 @@ func start_menu():
 	_punctuation_token += 1
 	_last_moral_stage = 0
 	_apply_moral_stage(0, true)
-	_play_or_keep("menu")
-	clear_ambience()
+	enter_ambient_bed(0.0)
+	_stop_season_ambience_immediate()
+	set_ambience("rain", false)
 
 func stop():
 	_gallery_replay_context.clear()
@@ -489,6 +496,7 @@ func apply_volume(v: float):
 			_stop_human_ambience_immediate()
 	elif _human_ambience_player and _human_ambience_player.playing:
 		_human_ambience_player.volume_db = _human_ambience_target_db()
+	_apply_notebook_gain()
 
 # ── 매월 상태 체크 ─────────────────────────────────────────────
 func update_context():
@@ -500,6 +508,8 @@ func update_context():
 	update_idle_ambience()
 
 func enter_ambient_bed(fade_seconds: float = 0.8) -> void:
+	_notebook_coda = false
+	_notebook_trim_db = 0.0
 	_is_ending = false
 	_music_mode = "ambient"
 	_punctuation_token += 1
@@ -541,6 +551,7 @@ func play_punctuation(key: String = "") -> void:
 
 func begin_story_event(ev: Dictionary, cg_id: String = "") -> void:
 	var contract: Dictionary = scene_audio_contract(str(ev.get("id", "")), cg_id)
+	_notebook_memory_played = false
 	if bool(contract.get("suppress_music", false)):
 		enter_ambient_bed(0.4)
 		return
@@ -660,6 +671,14 @@ func update_event_ambience(
 	else:
 		set_season_ambience(_event_season_key(ambience_key))
 
+func restore_sequence_music(ev: Dictionary, cg_id: String) -> void:
+	var contract := scene_audio_contract(str(ev.get("id", "")), cg_id)
+	if contract.has("music"):
+		play_scene_paragraph_music(ev, cg_id, int(contract["music"].get("start_paragraph", 0)))
+	else:
+		enter_ambient_bed(0.0)
+
+
 func play_scene_paragraph_music(ev: Dictionary, cg_id: String, paragraph_index: int) -> void:
 	var event_id := str(ev.get("id", ""))
 	var contract: Dictionary = scene_audio_contract(event_id, cg_id)
@@ -679,7 +698,49 @@ func play_scene_paragraph_music(ev: Dictionary, cg_id: String, paragraph_index: 
 				or (_player_b.playing and _player_b.stream == processional)):
 			if _current_key != key:
 				enter_ambient_bed(0.0)
+	if key != "notebook":
+		play_punctuation(key)
+		return
+	# The coda and its four-bar bedside reprise end in silence even if the
+	# reader stays on their page. A UI rebind must not restart either.
+	if event_id == "story_prologue_goal" and _notebook_coda:
+		return
+	match event_id:
+		"story_knee_door", "story_knee_witness", "story_knee_choice":
+			_notebook_trim_db = -11.0
+		"story_last_payment_wait", "story_last_payment_word", "story_last_payment_exit":
+			_notebook_trim_db = -7.0
+		"story_prologue_dad":
+			_notebook_trim_db = -80.0
+		_:
+			_notebook_trim_db = 0.0
 	play_punctuation(key)
+	if event_id == "story_prologue_goal":
+		_notebook_coda = true
+		var lead := _player_b if _fade_target_key == key else _player_a
+		lead.seek(126.0)
+	_apply_notebook_gain()
+
+
+func _apply_notebook_gain() -> void:
+	if _current_key == "notebook":
+		var lead := _player_b if _fade_target_key == _current_key else _player_a
+		lead.volume_db = maxf(-80.0, _db(volume) + _notebook_trim_db)
+
+
+func _process(_delta: float) -> void:
+	if _current_key == "notebook" and not _notebook_coda and _player_a.playing \
+			and _active_key == "notebook" and _player_a.get_playback_position() >= 126.0:
+		_player_a.seek(72.0)
+
+
+func play_bedside_memory() -> void:
+	if _notebook_memory_played:
+		return
+	_notebook_memory_played = true
+	clear_ambience_immediate()
+	play_punctuation("notebook_memory")
+
 
 func apply_ending_cg_ambience(cg_id: String) -> void:
 	var contract: Dictionary = scene_audio_contract("", cg_id)
@@ -1096,7 +1157,7 @@ func _swap_players():
 func _load_track(key: String) -> AudioStream:
 	var path: String = str(MORAL_THEME_TRACKS.get(key, TRACKS.get(key, "")))
 	if path != "" and ModLoader.audio_exists(path):
-		var stream := ModLoader.load_audio(path, true)
+		var stream := ModLoader.load_audio(path, key not in ["notebook", "notebook_memory"])
 		if stream != null:
 			return stream
 	push_error("Missing recorded/sample-based BGM for key '%s': %s" % [key, path])

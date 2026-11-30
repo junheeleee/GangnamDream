@@ -70,7 +70,7 @@ def main() -> int:
                 failures.append(f"{asset_id}: {exc}")
             else:
                 # The hold'em landing keeps its reviewed native frame on both HUD sizes.
-                allowed_sizes = {(1586, 992)} if asset_id == "yoon_landing" else ALLOWED_SIZES
+                allowed_sizes = {(1586, 992)} if asset_id in {"yoon_landing", "cg_notebook_first_line"} else ALLOWED_SIZES
                 if size not in allowed_sizes:
                     failures.append(
                         f"{asset_id}: unsupported CG size {size}; expected one of {sorted(allowed_sizes)}"

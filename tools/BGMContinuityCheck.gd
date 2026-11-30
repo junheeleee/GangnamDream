@@ -190,22 +190,17 @@ func _ready() -> void:
 	BGMPlayer.begin_story_event(knee_door)
 	BGMPlayer.play_scene_paragraph_music(knee_door, "", 0)
 	await get_tree().process_frame
-	if BGMPlayer._current_ambience_key != "family_home" \
-			or BGMPlayer._player_a.playing or BGMPlayer._player_b.playing:
-		_fail("prologue knee scene did not establish family-home silence first")
+	if BGMPlayer._current_ambience_key != "family_home" or BGMPlayer._current_key != "notebook":
+		_fail("doorway lost its family room or opening score")
 		return
-	BGMPlayer.play_scene_paragraph_music(knee_door, "", 2)
 	await get_tree().create_timer(0.18).timeout
-	if BGMPlayer._current_key != "family" or not BGMPlayer._player_a.playing:
-		_fail("family motif did not enter behind the prologue doorway")
-		return
 	var family_pos := BGMPlayer._player_a.get_playback_position()
 	for knee_link in [knee_witness, knee_choice]:
 		BGMPlayer.update_event_ambience(knee_link)
 		BGMPlayer.begin_story_event(knee_link)
 		BGMPlayer.play_scene_paragraph_music(knee_link, "", 1)
 		await get_tree().process_frame
-		if BGMPlayer._current_key != "family" \
+		if BGMPlayer._current_key != "notebook" \
 				or BGMPlayer._player_a.get_playback_position() + 0.05 < family_pos:
 			_fail("family motif restarted across the prologue memory chain")
 			return
@@ -713,11 +708,9 @@ func _ready() -> void:
 	BGMPlayer.start_menu()
 	await get_tree().create_timer(0.15).timeout
 	BGMPlayer.start_menu()
-	if BGMPlayer._current_key != "menu" or BGMPlayer._music_mode != "menu":
-		_fail("expected menu track after start_menu, got %s" % BGMPlayer._current_key)
-		return
-	if not (BGMPlayer._player_a.playing or BGMPlayer._player_b.playing):
-		_fail("menu BGM stopped during repeated start_menu")
+	if BGMPlayer._current_key != "" or BGMPlayer._current_ambience_key != "rain" \
+			or not BGMPlayer._ambience_player.playing:
+		_fail("title must keep the street rain without a menu score")
 		return
 	if BGMPlayer._last_moral_stage != 0 or not is_equal_approx(BGMPlayer._moral_target_cutoff_hz, 20500.0):
 		_fail("menu did not restore neutral BGM texture")

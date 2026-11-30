@@ -689,6 +689,7 @@ func _launch_story() -> void:
 		_close_month(month)
 		return
 	if _owes_opening() and queue.front() == "arc_temptation_01":
+		queue.push_front("chapter_card_33")
 		queue.push_front("story_flashforward")
 	_session.erase("story_resume_slot")
 	_session["phase"] = "story"
@@ -1571,7 +1572,7 @@ static func reconcile_story_demo_session_with_live_receipts(
 			and session.has("m6_route_context") \
 			and prefix_count == scheduled.size()
 		var opening_resume: bool = month == 1 and session.get("play_opening", false) == true \
-			and prefix_count == 0 and resume_event_id in OPENING_BEATS
+			and prefix_count == 0 and (resume_event_id in OPENING_BEATS or resume_event_id == "chapter_card_33")
 		var opening_follow := ""
 		if opening_resume:
 			if resume_phase == "result":
@@ -1613,6 +1614,9 @@ static func reconcile_story_demo_session_with_live_receipts(
 		var expected_queue: Array[String] = []
 		if opening_resume:
 			expected_queue = ["arc_temptation_01"]
+			# Older prologue slots resume without the newly shown chapter card.
+			if resume_event_id != "chapter_card_33" and queue.has("chapter_card_33"):
+				expected_queue.push_front("chapter_card_33")
 		elif month == 3 and resume_event_id == "arc_daeun_01_meet":
 			expected_queue = ["arc_jiyeon_01_crash"]
 		elif month == 6 and not ledger_resume and resume_index >= 0:
@@ -2180,11 +2184,15 @@ func _select_language(language: String) -> void:
 
 
 func _show_home(notice: String = "") -> void:
+	BGMPlayer.start_menu()
 	# Rebuilding the home view replaces the confirmation button, including on a
 	# compact-layout resize. A newly rendered button must never inherit an arm.
 	_restart_armed = false
 	_cancel_transition_auto_launch()
 	_set_screen("home")
+	if _public_demo:
+		BGMPlayer.enter_ambient_bed(0)
+		BGMPlayer.set_ambience("rain")
 	_clear_body()
 	var art := TextureRect.new()
 	art.texture = preload("res://assets/keyart/gangnam_dream_keyart_cast_v1.png")
@@ -2254,6 +2262,8 @@ func _show_home(notice: String = "") -> void:
 
 func _title_action(caption: String) -> Button:
 	var action := _button(caption, false)
+	action.focus_entered.connect(AudioManager.play_paper_focus)
+	action.pressed.connect(AudioManager.play.bind("ink_confirm", -7.0))
 	action.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	action.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	action.custom_minimum_size = Vector2(218 if _compact else 252, 42 if _compact else 50)
@@ -2405,6 +2415,19 @@ func _show_transition(notice: String = "") -> void:
 	content.add_child(enter)
 	_refresh_navigation_hint()
 	_focus_later(enter)
+	if _public_demo and month == 2 and notice.is_empty() and not _last_settlement().is_empty():
+		var receipt := preload("res://scenes/ui/JanuaryReceipt.gd").new()
+		_body.add_child(receipt)
+		for part in [art, scrim, content]:
+			part.hide()
+		receipt.continued.connect(_launch_story, CONNECT_ONE_SHOT)
+		receipt.details_requested.connect(func():
+			receipt.queue_free()
+			for part in [art, scrim, content]:
+				part.show()
+			_focus_later(enter))
+		AudioManager.play("paper_handle", -8.0)
+		_focus_later(receipt.continue_button)
 	if _auto_launch_enabled:
 		_schedule_transition_auto_launch()
 
@@ -2548,6 +2571,23 @@ func _on_start_pressed(button: Button) -> void:
 		_restart_armed = true
 		button.text = _t("한 번 더 누르면 새로 시작", "Press again to start over")
 		return
+	if _public_demo and not SaveManager.get_setting("opening_content_notice_seen", false):
+		if has_node("ContentNotice"):
+			return
+		var notice := preload("res://scenes/ui/OpeningContentNotice.gd").new()
+		notice.dismissed.connect(func():
+			notice.queue_free()
+			_show_home())
+		notice.accepted.connect(func():
+			SaveManager.set_setting("opening_content_notice_seen", true)
+			notice.queue_free()
+			_begin_selected_story())
+		add_child(notice)
+		return
+	_begin_selected_story()
+
+
+func _begin_selected_story() -> void:
 	if _start_new_run() and _owes_opening():
 		_launch_story()
 

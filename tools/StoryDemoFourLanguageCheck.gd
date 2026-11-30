@@ -1079,6 +1079,14 @@ func _check_visible_surface(controller: Node, language: String, context: String)
 
 
 func _check_asset_progress(controller: Node, language: String, month: int) -> void:
+	if month == 1:
+		var details := controller.find_child("ReceiptDetails", true, false) as Button
+		_expect(is_instance_valid(details) and details.is_visible_in_tree(),
+			"%s January receipt lacks its details action" % language)
+		if is_instance_valid(details):
+			_expect(LocaleManager.format_whole_won(roundi(GameState.get_total_asset_value())) not in str(controller.call("qa_visible_text")),
+				"%s January receipt exposed the ledger before input" % language)
+			details.pressed.emit()
 	var templates := {
 		"ko": "순자산 %s · 목표 30억 원까지 %s 남음",
 		"en": "Net worth %s · %s to the 3 billion won goal",
