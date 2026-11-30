@@ -13,6 +13,7 @@ extends Control
 
 signal closed
 
+const MARKET := preload("res://systems/InvestmentSystem.gd")
 const FULL_STORY_FLOW := preload("res://systems/FullStoryFlow.gd")
 const LEDGER_PATH := "res://content/meta/trading_floor_ledger.json"
 const BUY_RATIOS := [0.10, 0.25, 0.50]
@@ -676,16 +677,23 @@ static func _headline_month_key(row: Dictionary) -> String:
 	return "%s-%s" % [int(year) if year is float else year, int(month) if month is float else month]
 
 
-## The newest month's headlines in the news log, topic filled without RNG.
+## Show this month's real market bulletins first, then fill the remaining room
+## with regular news. Both resolve in the current language after a load.
 static func latest_headlines(limit: int) -> Array:
-	var news: Array = GameState.news_log
-	if news.is_empty():
-		return []
-	var last: Variant = news[news.size() - 1]
-	if not last is Dictionary:
-		return []
-	var month_key := _headline_month_key(last)
 	var out: Array = []
+	if limit <= 0:
+		return out
+	var context: Dictionary = GameState.market_context
+	for headline in [MARKET.gangnam_bulletin(context.get("gangnam_boom")),
+			MARKET.crypto_bulletin(context.get("crypto_bubble"))]:
+		if not str(headline).is_empty():
+			out.append(headline)
+			if out.size() == limit:
+				return out
+	var news: Array = GameState.news_log
+	if news.is_empty() or not news.back() is Dictionary:
+		return out
+	var month_key := _headline_month_key(news.back())
 	for i in range(news.size() - 1, -1, -1):
 		var item: Variant = news[i]
 		if not item is Dictionary:

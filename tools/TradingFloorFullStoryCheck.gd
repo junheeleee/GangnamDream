@@ -32,6 +32,7 @@ func _ready() -> void:
 	_check_overheard_and_headlines()
 	_check_saved_market_news_translation()
 	_check_mortgage()
+	_check_market_bulletins()
 	BGMPlayer.stop()
 	await AudioManager.drain_pending_timers_for_exit()
 	for node in get_tree().root.find_children("*", "AudioStreamPlayer", true, false):
@@ -67,6 +68,7 @@ func _check_overheard_and_headlines() -> void:
 		_expect(not str(lines[stage]).is_empty(), "no overheard line at the %s stage" % stage)
 	_expect(lines["early"] != lines["mid"] and lines["mid"] != lines["top"] and lines["top"] != lines["broke"],
 		"the overheard line does not change with the mania's stage")
+	GameState.market_context = {}
 	GameState.news_log = [
 		{"id": "old", "year": 2026, "month": 1, "headline": "old {topic}", "topics": ["a"]},
 		{"id": "n1", "year": 2026, "month": 2, "headline": "one {topic}", "topics": ["b"]},
@@ -130,6 +132,59 @@ func _check_saved_market_news_translation() -> void:
 	_expect(BOARD.latest_headlines(1) == original, "the original subject changed on return to Korean")
 	LocaleManager.set_language(language)
 	GameState.news_log = saved
+
+
+## Capture the actual month of each market announcement, then reopen that
+## market snapshot in every locale without replaying the monthly simulation.
+func _check_market_bulletins() -> void:
+	var saved_context: Dictionary = GameState.market_context.duplicate(true)
+	var saved_log: Array = GameState.action_log.duplicate(true)
+	var saved_news: Array = GameState.news_log.duplicate(true)
+	var language := LocaleManager.language
+	var examples := {}
+	var market := INV.new()
+	GameState.market_context = {"cycle": "bull", "fear_greed": 50}
+	GameState.news_log = []
+	seed(835)
+	for _month_index in range(480):
+		for pair in [["gangnam_boom", "_gangnam_boom_month", "ended_now"],
+				["crypto_bubble", "_crypto_bubble_month", "burst_now"]]:
+			market.call(pair[1])
+			var state: Dictionary = GameState.market_context[pair[0]]
+			for flag in ["started_now", pair[2]]:
+				if bool(state.get(flag, false)):
+					var id := "%s/%s" % [pair[0], flag]
+					var snapshot: Dictionary = {str(pair[0]): state.duplicate(true)}
+					examples[id] = snapshot
+					var headline := INV.gangnam_bulletin(state) if pair[0] == "gangnam_boom" else INV.crypto_bulletin(state)
+					_expect(GameState.action_log.back().message == headline, "monthly log differs: " + id)
+		if examples.size() == 4:
+			break
+	market.free()
+	_expect(examples.size() == 4, "the market did not publish all four bulletins")
+	var texts := {}
+	for locale_id in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
+		LocaleManager.set_language(locale_id)
+		for id in examples:
+			GameState.market_context = JSON.parse_string(JSON.stringify(examples[id]))
+			var headlines := BOARD.latest_headlines(1)
+			_expect(headlines.size() == 1, "saved market bulletin missing: " + str(id))
+			if headlines.size() == 1:
+				texts[headlines[0]] = true
+		GameState.market_context = {"gangnam_boom": {"started_now": true}, "crypto_bubble": {"started_now": true, "active": true}}
+		var both := BOARD.latest_headlines(2)
+		_expect(both == [INV.gangnam_bulletin(GameState.market_context.gangnam_boom),
+			INV.crypto_bulletin(GameState.market_context.crypto_bubble)]
+			and BOARD.latest_headlines(1) == both.slice(0, 1) and not BOARD.overheard_line().is_empty(),
+			"simultaneous headlines hid the housing signal or coin talk")
+	GameState.market_context = {"gangnam_boom": {"active": true, "months": 2}, "crypto_bubble": null}
+	_expect(BOARD.latest_headlines(2).is_empty() and BOARD.latest_headlines(0).is_empty(),
+		"a quiet month repeated an earlier bulletin")
+	_expect(texts.size() == 20, "four bulletins did not resolve independently in five languages")
+	LocaleManager.set_language(language)
+	GameState.market_context = saved_context
+	GameState.action_log = saved_log
+	GameState.news_log = saved_news
 
 
 ## ORDER-835 E5 3: a Gangnam share bought with a mortgage — two parts loan to

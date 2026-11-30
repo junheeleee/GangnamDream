@@ -326,6 +326,34 @@ static func _lead_items(news_items: Array) -> Array:
 	return out
 
 
+static func gangnam_bulletin(state: Variant) -> String:
+	if not state is Dictionary:
+		return ""
+	if bool(state.get("ended_now", false)):
+		return LocaleManager.ui(
+			"정부, 강남 주택대출 규제 발표…오르던 호가 제자리",
+			"Gangnam asking prices stall after government announces mortgage curbs")
+	if bool(state.get("started_now", false)):
+		return LocaleManager.ui(
+			"강남 아파트 호가 다시 올라…집주인들 매물 거둬",
+			"Gangnam apartment asking prices rise again as owners pull listings")
+	return ""
+
+
+static func crypto_bulletin(state: Variant) -> String:
+	if not state is Dictionary:
+		return ""
+	if bool(state.get("burst_now", false)):
+		return LocaleManager.ui(
+			"거래소, 밈코인 상장폐지 발표…코인 시장 급락",
+			"Crypto market tumbles as exchange announces meme coin delisting")
+	if bool(state.get("started_now", false)):
+		return LocaleManager.ui(
+			"밈코인 열풍, 경제면 넘어 종합 뉴스 첫머리로",
+			"Meme coin frenzy spills off the business pages and into the lead story")
+	return ""
+
+
 ## ORDER-835 E5 3: start, run, end or cool this month's Gangnam boom.
 func _gangnam_boom_month() -> void:
 	var boom: Dictionary = GameState.market_context.get("gangnam_boom", {}).duplicate()
@@ -337,9 +365,7 @@ func _gangnam_boom_month() -> void:
 			boom["active"] = false
 			boom["ended_now"] = true
 			boom["cool"] = GANGNAM_BOOM_COOL_MONTHS
-			GameState.add_log(LocaleManager.ui(
-				"정부, 강남 주택대출 규제 발표…오르던 호가 제자리",
-				"Gangnam asking prices stall after government announces mortgage curbs"), "market")
+			GameState.add_log(gangnam_bulletin(boom), "market")
 	elif int(boom.get("cool", 0)) > 0:
 		boom["cool"] = int(boom["cool"]) - 1
 	elif randf() < GANGNAM_BOOM_START_CHANCE:
@@ -347,9 +373,7 @@ func _gangnam_boom_month() -> void:
 		boom["started_now"] = true
 		boom["months"] = 0
 		boom["count"] = int(boom.get("count", 0)) + 1
-		GameState.add_log(LocaleManager.ui(
-			"강남 아파트 호가 다시 올라…집주인들 매물 거둬",
-			"Gangnam apartment asking prices rise again as owners pull listings"), "market")
+		GameState.add_log(gangnam_bulletin(boom), "market")
 	GameState.market_context["gangnam_boom"] = boom
 
 
@@ -365,9 +389,7 @@ func _crypto_bubble_month() -> void:
 			mania["active"] = true
 			mania["started_now"] = true
 			mania["count"] = int(mania.get("count", 0)) + 1
-			GameState.add_log(LocaleManager.ui(
-				"밈코인 열풍, 경제면 넘어 종합 뉴스 첫머리로",
-				"Meme coin frenzy spills off the business pages and into the lead story"), "market")
+			GameState.add_log(crypto_bulletin(mania), "market")
 	if bool(mania.get("active", false)):
 		var fear_greed: int = mini(100, int(GameState.market_context.get("fear_greed", 50)) + CRYPTO_BUBBLE_GREED_PUSH)
 		GameState.market_context["fear_greed"] = fear_greed
@@ -378,9 +400,7 @@ func _crypto_bubble_month() -> void:
 			mania["active"] = false
 			mania["burst_now"] = true
 			GameState.market_context["fear_greed"] = maxi(0, fear_greed - CRYPTO_BUBBLE_PANIC)
-			GameState.add_log(LocaleManager.ui(
-				"거래소, 밈코인 상장폐지 발표…코인 시장 급락",
-				"Crypto market tumbles as exchange announces meme coin delisting"), "market")
+			GameState.add_log(crypto_bulletin(mania), "market")
 	GameState.market_context["crypto_bubble"] = mania
 
 
