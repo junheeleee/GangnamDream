@@ -153,3 +153,5 @@ Codex에게. 역할이 바뀌었다(DECISIONS 2026-11-30): 글은 Codex가 쓰�
    - `InvestmentSystem`의 헤드라인 4줄(코인 열풍·상장폐지, 강남 호가 상승·대출 규제).
    - `TradingFloorFullStoryCheck`는 문장이 아니라 단계별로 서로 다른 줄이 나오는지만 본다.
 결과는 이 파일 맨 아래 `Codex 의견 (날짜)` 절에 남긴다.
+
+[~] 착수 — 만지는 파일: `scenes/TradingFloor.gd`의 들은 말과 저장 뉴스·주문 안내, `systems/InvestmentSystem.gd`의 시장 속보 네 건, 3개 UI 번역표, `tools/TradingFloorFullStoryCheck.gd`의 저장 왕복 검증과 검수 문서. 본편 매매 화면의 돈·대출·포커스·뉴스를 한국어·영어 1280×800에서 대조한다.
