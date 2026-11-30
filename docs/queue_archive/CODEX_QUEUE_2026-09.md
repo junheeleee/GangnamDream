@@ -103,3 +103,8 @@ M01~M06 GO의 대체 후보로 다시 발급하지 않는다.
 AP 노출 수리 소유: capsule_pipeline `scenes/MainGame.gd`,
 `autoloads/SceneTransition.gd`, `tools/SceneDirectionCheck.gd`만.
 root는 일일 기록/현황. 수치/종료조건/기존저장/고정앱 변경0·새월별작업0.
+
+
+## 2026-11-30 큐에서 내린 낡은 머리줄
+
+2026-11-13: 착수 전 열린 Claude PR 번호/범위 확인. C1 뒤 CJK ScreenshotQA.
