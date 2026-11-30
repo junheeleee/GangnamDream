@@ -71612,8 +71612,8 @@
         "target_sha256": "f509acc69136d6bc9ddf4aa13924fed4a81d4573135f3bd04bbee34f6e35d99b"
       },
       "events:arc_y5_contract_cover_investment:/description": {
-        "source_sha256": "23f71eb010590e3b562c2fb8cf5ebd91af1ec70e0da5db401392ac9afe64c669",
-        "target_sha256": "f174bc0676fc6052eb031f685e2b3c57b499042f4fea38f31d06b3cf579d17ad"
+        "source_sha256": "559bd9930c5dcb6be361ae9efb7e0e3cdf02d17a9815d3555bfc03401b749c67",
+        "target_sha256": "2090cd00655e67381314e3edd6fefb6f475bda3ce4a44a86ae128bf9c535b781"
       },
       "events:arc_y5_contract_cover_investment:/title": {
         "source_sha256": "70bda6fdfb91c87123a68332f1d30a984fe0d90678c9a39704af61ac25ffb901",
@@ -71656,8 +71656,8 @@
         "target_sha256": "2ec20f0d133b52e1799854a45bc9c5ef585a66edb414adcc3bee20ee003f6645"
       },
       "events:arc_y5_contract_reviewer_delivery_sangchul:/description": {
-        "source_sha256": "1d4b95ff13329093df0361d511c20175a84b1c53824ee1a24e50391215e283b2",
-        "target_sha256": "e85a213aa0e46cef155a5faef183e02830e82acd9467f2ac9bf89b902b1d67aa"
+        "source_sha256": "8841acda0108c714c2d90c885f4529f1d9bc7165d023e00522ae92bf989c1bc9",
+        "target_sha256": "ab073e23d5aab6d65a3dc63e1af81eed5f5cb76a12ca316347c4f837996a3134"
       },
       "events:arc_y5_contract_reviewer_delivery_sangchul:/title": {
         "source_sha256": "f00210f2b7f2ba5662827ad0fe6be4cc1dc3e77af25124704256c3916d66443c",
@@ -124894,8 +124894,8 @@
         "target_sha256": "190cd3c6750798499cfb9c6b2ef02f72f1aac101ccbdef43e1df067882a0684b"
       },
       "events:arc_y5_contract_cover_investment:/description": {
-        "source_sha256": "23f71eb010590e3b562c2fb8cf5ebd91af1ec70e0da5db401392ac9afe64c669",
-        "target_sha256": "76b1e06200aa71fa106b5105dacfd999fa5bd0a91bc55455589b78b0f7b491fc"
+        "source_sha256": "559bd9930c5dcb6be361ae9efb7e0e3cdf02d17a9815d3555bfc03401b749c67",
+        "target_sha256": "79a6058027afc15afec0f692ecd19cf77d058ace99e13868fd95178f4a1bf9ca"
       },
       "events:arc_y5_contract_cover_investment:/title": {
         "source_sha256": "70bda6fdfb91c87123a68332f1d30a984fe0d90678c9a39704af61ac25ffb901",
@@ -124938,8 +124938,8 @@
         "target_sha256": "16995609eac5b6b7dc9366fe048bb4a06a6f1bdc44c12dd60f317e51b12481c6"
       },
       "events:arc_y5_contract_reviewer_delivery_sangchul:/description": {
-        "source_sha256": "1d4b95ff13329093df0361d511c20175a84b1c53824ee1a24e50391215e283b2",
-        "target_sha256": "afa4a158717783e9fcedbe4d37a52edcadbbcd730db6f5bb58a6c91a27cbeabf"
+        "source_sha256": "8841acda0108c714c2d90c885f4529f1d9bc7165d023e00522ae92bf989c1bc9",
+        "target_sha256": "be724d1c17af25727352305e321d88395274c6dc813d08b24a21868fbc020abf"
       },
       "events:arc_y5_contract_reviewer_delivery_sangchul:/title": {
         "source_sha256": "f00210f2b7f2ba5662827ad0fe6be4cc1dc3e77af25124704256c3916d66443c",
@@ -184960,8 +184960,8 @@
         "target_sha256": "dd67abd7c135b57c0ae028a4b28740c656081b0ca792bec4c9bbbea46a299f97"
       },
       "events:arc_y5_contract_cover_investment:/description": {
-        "source_sha256": "23f71eb010590e3b562c2fb8cf5ebd91af1ec70e0da5db401392ac9afe64c669",
-        "target_sha256": "a769c441b6f9a2320aa05e2906757b7ea3c0b936296dd279a1da44308f5afcfb"
+        "source_sha256": "559bd9930c5dcb6be361ae9efb7e0e3cdf02d17a9815d3555bfc03401b749c67",
+        "target_sha256": "42d1395ca826d662524de8bbbd6eb077a6c8084216794631546030867922ae2c"
       },
       "events:arc_y5_contract_cover_investment:/title": {
         "source_sha256": "70bda6fdfb91c87123a68332f1d30a984fe0d90678c9a39704af61ac25ffb901",
@@ -185004,8 +185004,8 @@
         "target_sha256": "a8bbb914e7db8a03ccc5241f48c53effb91a43f9e4780bdb240dfef57b7d4b4a"
       },
       "events:arc_y5_contract_reviewer_delivery_sangchul:/description": {
-        "source_sha256": "1d4b95ff13329093df0361d511c20175a84b1c53824ee1a24e50391215e283b2",
-        "target_sha256": "8d898246c89c789d55d65271419d55818db6386c6271f3aaef3506d8b31aa962"
+        "source_sha256": "8841acda0108c714c2d90c885f4529f1d9bc7165d023e00522ae92bf989c1bc9",
+        "target_sha256": "7e1f4482033bb6366911b2c91f13c2f38ca2dd37ab71fa5c08bfa6a4a61de744"
       },
       "events:arc_y5_contract_reviewer_delivery_sangchul:/title": {
         "source_sha256": "f00210f2b7f2ba5662827ad0fe6be4cc1dc3e77af25124704256c3916d66443c",
@@ -235749,7 +235749,7 @@
       }
     }
   },
-  "accepted_sha256": "770c2d5815ef6d9546173a98a5302901682d2ecc660b466d7d3e2acdc06d21c6",
+  "accepted_sha256": "8d1109948e650ef504efaf07ba612e184d29a73662895b37a9de4c1717096138",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {

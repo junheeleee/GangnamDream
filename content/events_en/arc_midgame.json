@@ -1355,7 +1355,7 @@
   {
     "id": "arc_y5_contract_cover_investment",
     "title": "A Name on Page Eighteen",
-    "description": "At 8:42 Monday morning, a property purchase agreement arrived in the contract inbox. The file was called GD-P25-R3. {name} downloaded all eighteen pages. The first listed a purchase price of 2.58 billion won and a 258 million won deposit. Page eleven set a 320 million won equity-loss cap, followed in small type by costs excluded from that cap.\n\nOn the last page, the proposed jointly liable party field already read Kim Daeun. There was no signature. The deposit deadline was Friday at 3 p.m. Beneath it, R3's funding table listed 70 million won still to be secured after capital reserved for existing obligations. This was the document's funding assumption, not the live cash balance at the top of the screen. {name} reduced the zoom until the purchase price, deposit, additional funding, and one name fit together. Only warm glass lay beneath his fingers.",
+    "description": "At 8:42 Monday morning, a property purchase agreement arrived in the contract inbox. The file was called GD-P25-R3. {name} downloaded all eighteen pages. The first listed a purchase price of 2.58 billion won and a 258 million won deposit. Page eleven set a 320 million won equity-loss cap, followed in small type by costs excluded from that cap.\n\nKim Daeun's name was already on the last page under proposed joint liability. The signature box beside it was empty. The deposit was due Friday at 3 p.m. The R3 funding table set aside the money already spoken for. That left 70 million won to find by Friday. {name} zoomed out until he could see the amount and Daeun's name together.",
     "choices": [
       {
         "text": "Copy the purchase price, deposit, and R3 additional-funding figure onto one line",
@@ -1374,7 +1374,7 @@
   {
     "id": "arc_y5_contract_reviewer_delivery_sangchul",
     "title": "The Uncut File",
-    "description": "At 9:16 Wednesday night, {name} staged the GD-P25-R3 original in his chat with Sangchul: eighteen pages, 6.4 megabytes. He attached no summary and no cropped image hiding the name field. The preview included the purchase price, loss cap, and the final page bearing Daeun's name.\n\nOnly one line remained blank beneath the send button. Leading with R3's 70 million won additional-funding figure would expose the document's weakness. Leading with joint liability would expose a name he had not yet discussed with Daeun. Leading with Friday at 3 p.m. would tell Sangchul who was desperate. Once the file could no longer be reduced, {name} chose which fact would become the first sentence.",
+    "description": "At 9:16 Wednesday night, {name} staged the GD-P25-R3 original in his chat with Sangchul: eighteen pages, 6.4 megabytes. He attached no summary and no cropped image hiding the name field. The preview included the purchase price, loss cap, and the final page bearing Daeun's name.\n\nUnder the attachment, {name} typed “It's due Friday at 3 p.m.” Then he erased it. He tapped the preview. There was the 70 million won in the R3 funding table again, and Daeun's name on the last page. Back in the chat, the cursor blinked on an empty line.",
     "chapter5_causal_reads": {
       "texts": [
         [
