@@ -4,8 +4,16 @@ name: CI
 
 on:
   push:
-    branches: ["**"]
+    branches: ["main"]
   pull_request:
+
+# DECISIONS 2026-11-30: a PR branch runs once (as a PR), and a newer commit on
+# the same PR cancels the older run. Each main commit has its own group and
+# runs to the end: cancelling or queueing there would let a busy day pass
+# without one finished full audit.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 env:
   GODOT_VERSION: "4.6.2"
