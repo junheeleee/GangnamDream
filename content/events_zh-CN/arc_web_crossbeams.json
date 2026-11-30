@@ -21,6 +21,9 @@
     "id": "arc_jiyeon_father_records",
     "title": "记录里的名字",
     "description": "和Han Jiyeon相对而坐。\n说起了她父亲的公司。HanPD 建设。\n\nMinjun早就知道这个名字。压垮父亲的担保诈骗——当年报道最下方，关联企业名单里的名字。\nJiyeon从小到大住的家，那份安逸的根基之下，就有这个名字。\n\nJiyeon什么也不知道。她只是把它当成爸爸的公司。\n\n可以说出来。也可以，咽下去。",
+    "description_if_known": {
+      "warned_about_jiyeon": "和Han Jiyeon相对而坐。\n说起了她父亲的公司。HanPD 建设。\n他问 Sangchul 有什么问题时，对方说到这个名字，停了一下。Jiyeon 却说得很自然。\n\nMinjun早就知道这个名字。压垮父亲的担保诈骗——当年报道最下方，关联企业名单里的名字。\nJiyeon从小到大住的家，那份安逸的根基之下，就有这个名字。\n\nJiyeon什么也不知道。她只是把它当成爸爸的公司。\n\n可以说出来。也可以，咽下去。"
+    },
     "choices": [
       {
         "text": "“你父亲的公司……和我父亲的事有牵连。”（说了出来）",

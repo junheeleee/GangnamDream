@@ -2736,6 +2736,9 @@
     "title": "그때 말 못 한 것들",
     "background": "cafe",
     "portrait": "jiyeon_warm",
+    "portrait_if_known": {
+      "jiyeon_deflected_business": "jiyeon_normal"
+    },
     "category": "story",
     "rarity": "story",
     "weight": 0,

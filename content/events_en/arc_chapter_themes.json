@@ -41,6 +41,10 @@
     "id": "arc_35_path_cost",
     "title": "A Three-Year Receipt",
     "description": "Out of nowhere, {name} added up the last three years.\n\nNot just the money. The losses had stacked up too, like receipts.\n\nWhere had his weekends gone? When had he spoken with his parents, and for how long? What dates remained in his checkup records? His face in the mirror, too. He went through the items that never appeared on a bank statement, one by one.\n\nComing this far toward the goal was real. But the road had a price tag, and {name} was only now reading the bill.",
+    "description_if_known": {
+      "daeun_shared_first_work_cafe": "Out of nowhere, {name} added up the last three years.\n\nNot just the money. The losses had stacked up too, like receipts.\nHe’d kept the date he had coffee with Daeun on his calendar. The card statement told him what it cost. It didn’t say who sat across from him.\n\nWhere had his weekends gone? When had he spoken with his parents, and for how long? What dates remained in his checkup records? His face in the mirror, too. He went through the items that never appeared on a bank statement, one by one.\n\nComing this far toward the goal was real. But the road had a price tag, and {name} was only now reading the bill.",
+      "jiyeon_year4_wants_more": "Out of nowhere, {name} added up the last three years.\n\nNot just the money. The losses had stacked up too, like receipts.\nThe call from Busan took up one line in his call history. It didn’t show how many months it had taken him to say he missed her.\n\nWhere had his weekends gone? When had he spoken with his parents, and for how long? What dates remained in his checkup records? His face in the mirror, too. He went through the items that never appeared on a bank statement, one by one.\n\nComing this far toward the goal was real. But the road had a price tag, and {name} was only now reading the bill."
+    },
     "choices": [
       {
         "text": "Knew the cost going in. See it through.",
@@ -569,6 +573,9 @@
     "id": "arc_y4_family_table_missed",
     "title": "The Table Never Set",
     "description": "At 7:20 on Saturday evening, {name} still had not left for the restaurant. The family reservation closed at eight. His phone held one line: ‘Are you coming today?’\n\nA taxi could still get him there alone before the last order. He could call and set a new date the other side confirmed.\n\nForty minutes remained.",
+    "description_if_known": {
+      "jiyeon_lovers_acknowledged": "At 7:20 on Saturday evening, {name} still had not left for the restaurant. The family reservation closed at eight. His phone held one line: ‘Are you coming today?’\nHe started asking Jiyeon when she’d be up from Busan again, then erased it. He was the one who’d asked her to come more often.\n\nA taxi could still get him there alone before the last order. He could call and set a new date the other side confirmed.\n\nForty minutes remained."
+    },
     "choices": [
       {
         "text": "Take a taxi and arrive alone before the last order",

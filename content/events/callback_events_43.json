@@ -420,7 +420,9 @@
             "affinity": 5
           }
         },
-        "flags": [],
+        "flags": [
+          "daeun_asked_for_both_numbers"
+        ],
         "follow_up_event": "",
       "result_text": "\"그 말, 책임져요. 좋은 숫자만 말하지 말고요.\"\n\n다은 씨는 농담처럼 말했지만 눈은 진지했다. {name}은 다음 달에도 같은 말을 할 수 있을지 생각했다."
       }

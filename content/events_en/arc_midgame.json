@@ -1005,6 +1005,9 @@
     "id": "arc_35_birthday",
     "title": "Thirty-Five",
     "description": "Thirty-five.\n\nOn the first page of the notebook was his handwriting at thirty-three. He could feel the dents on the page behind it.\n\nHis hand was still resting there when his phone buzzed.\n\nA text from Dad: \"Don't push yourself to come down. Have you eaten?\"\n\n{name} holds the phone for a moment.",
+    "description_if_known": {
+      "daeun_daily_life": "Thirty-five.\nTwo rice bowls sat stacked in the cupboard. Ever since he and Daeun had cooked together, his hand kept reaching for the second one.\n\nOn the first page of the notebook was his handwriting at thirty-three. He could feel the dents on the page behind it.\n\nHis hand was still resting there when his phone buzzed.\n\nA text from Dad: \"Don't push yourself to come down. Have you eaten?\"\n\n{name} holds the phone for a moment."
+    },
     "choices": [
       {
         "text": "Replied \"Thank you\" and opened the planner",

@@ -105,6 +105,9 @@
     "title": "짜도 괜찮아",
     "background": "current_housing",
     "portrait": "daeun_smile",
+    "portrait_if_known": {
+      "daeun_asked_for_both_numbers": "daeun_normal"
+    },
     "category": "story",
     "rarity": "uncommon",
     "weight": 1.0,

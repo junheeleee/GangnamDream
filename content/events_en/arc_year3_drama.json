@@ -25,6 +25,9 @@
     "id": "arc_jiyeon_year3",
     "title": "Asking Again",
     "description": "Han Jiyeon's name appeared in a KakaoTalk alert. A new message sat below their earlier exchanges. It was a brief, polite inquiry.\n\n\"How have you been lately?\"\n\n{name} swiped up on the screen once, then returned to the new message. His thumb stopped at \"How.\" Saying he was doing well would take only a few words. Choosing the days to put behind those words took longer.\n\nTapping the reply field raised a keyboard that covered their earlier exchanges. {name} shifted the phone into both hands. Jiyeon's single line of inquiry remained above the keys.",
+    "description_if_known": {
+      "jiyeon_referral_met": "Han Jiyeon's name appeared in a KakaoTalk alert. A new message sat below their earlier exchanges. It was a brief, polite inquiry.\nA little higher up was her reply from the day he’d seen the tax accountant. Next time, she’d said, bring the paperwork first.\n\n\"How have you been lately?\"\n\n{name} swiped up on the screen once, then returned to the new message. His thumb stopped at \"How.\" Saying he was doing well would take only a few words. Choosing the days to put behind those words took longer.\n\nTapping the reply field raised a keyboard that covered their earlier exchanges. {name} shifted the phone into both hands. Jiyeon's single line of inquiry remained above the keys."
+    },
     "choices": [
       {
         "text": "\"I'm doing okay. Nice to hear from you.\" — straightforward",

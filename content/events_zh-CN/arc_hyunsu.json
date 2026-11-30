@@ -129,6 +129,8 @@
     "title": "安顿下来的人",
     "description": "隔了好一阵，Hyunsu发来消息。\n\n一张照片。Hyunsu在聚餐席上笑着。西装。同事们。\n\n“哥，最近好吗？我现在算是站稳一点了。”\n\n{name}看了那张照片很久。\n\n手机屏幕的光照到指尖。Hyunsu找到了自己的位置。{name}还在跑着。",
     "description_if_known": {
+      "hyunsu_passed&daeun_gangnam_first": "隔了好一阵，Hyunsu发来消息。\n\n一张照片。在郡政府门前。戴着工牌的Hyunsu笑得有些不自然。\n\n“哥，我现在是主务官了。都适应了。”\nDaeun 约他第一天下班后一起去的那家咖啡店，地址还留在聊天记录里。他来回看了看两人发来的照片。\n\n{name}看了那张照片很久。\n\n手机屏幕的光照到指尖。Hyunsu先跨过了起跑线。{name}还在跑着。",
+      "daeun_gangnam_first": "隔了好一阵，Hyunsu发来消息。\n\n一张照片。Hyunsu在聚餐席上笑着。西装。同事们。\n\n“哥，最近好吗？我现在算是站稳一点了。”\nDaeun 约他第一天下班后一起去的那家咖啡店，地址还留在聊天记录里。他来回看了看两人发来的照片。\n\n{name}看了那张照片很久。\n\n手机屏幕的光照到指尖。Hyunsu找到了自己的位置。{name}还在跑着。",
       "hyunsu_passed": "隔了好一阵，Hyunsu发来消息。\n\n一张照片。在郡政府门前。戴着工牌的Hyunsu笑得有些不自然。\n\n“哥，我现在是主务官了。都适应了。”\n\n{name}看了那张照片很久。\n\n手机屏幕的光照到指尖。Hyunsu先跨过了起跑线。{name}还在跑着。"
     },
     "choices": [

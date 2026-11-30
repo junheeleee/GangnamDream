@@ -21,6 +21,9 @@
     "id": "arc_jiyeon_father_records",
     "title": "紀錄裡的名字",
     "description": "與 Han Jiyeon 相對而坐。\n聊起了她父親的公司。HanPD 建設。\n\nMinjun 早就知道這個名字。讓父親垮掉的保證詐騙——當年的新聞最下方，相關企業名單裡就有它。\nJiyeon 住了一輩子的家，那份安穩的底下，有著這個名字。\n\nJiyeon 什麼都不知道。只覺得，那是爸爸的公司。\n\n可以說出來。也可以，吞回去。",
+    "description_if_known": {
+      "warned_about_jiyeon": "與 Han Jiyeon 相對而坐。\n聊起了她父親的公司。HanPD 建設。\n他問 Sangchul 有什麼問題時，對方說到這個名字，停了一下。Jiyeon 卻說得很自然。\n\nMinjun 早就知道這個名字。讓父親垮掉的保證詐騙——當年的新聞最下方，相關企業名單裡就有它。\nJiyeon 住了一輩子的家，那份安穩的底下，有著這個名字。\n\nJiyeon 什麼都不知道。只覺得，那是爸爸的公司。\n\n可以說出來。也可以，吞回去。"
+    },
     "choices": [
       {
         "text": "「你父親的公司……和我父親的事有牽連。」（說了出來）",
