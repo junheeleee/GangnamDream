@@ -1,0 +1,76 @@
+{
+  "unit_id": "ORDER-837-B2-holdem-invite",
+  "decided_at": "2026-11-30",
+  "reviewer": "Codex /root/metric_review",
+  "subject": {
+    "kind": "source",
+    "commit": "8eb1979a3da8ec66f1e030050b8be32dacea15dd",
+    "tree": "1c7bc4fb996a63a807f1dc8a134a421b91e39454",
+    "manifest_sha256": null
+  },
+  "verdict": "GO",
+  "scope": [
+    "일반 홀덤 초대의 첫 방문·재초대, 현금 상태별 수락과 거절, 바이인 화면 연결."
+  ],
+  "method": [
+    "이전 세 전략의 주차별 사건과 홀덤 영수증을 대조했다. W61 초기 상태와 홀덤 방문 표식을 구성하고 0원과 6,356,605원에서 실제 편성·버튼·바이인 화면을 5개 언어로 실행했다. W65는 다른 장면에 배정했다."
+  ],
+  "observations": [
+    "회복 경로의 W61에서는 거절했고 W66에서는 수락 후 세 판에 순손익 +72,400원을 기록했다. 그 주의 금액 변화는 실제 플레이 이후에 발생했다.",
+    "수정 전에는 현금 0원에서도 생활비와 지급된 칩을 묘사했다. 수정 후 한영 1280×800 화면 20장과 5언어에서 보류한 답장, 자리에 앉아 가까워진 칩 소리, 거절 결과를 확인했다.",
+    "총 40회 선택 중 수락 20회 모두 바이인 화면이 열렸고 시작 전 칩·판수·현금 차감은 0이었다. 잔액 0원은 네 금액 모두 비활성, 6,356,605원에서는 모두 선택할 수 있었다. 거절 20회는 활동을 열지 않았다.",
+    "W61 수락 뒤 W62 재초대는 방문 1회, W61 거절 뒤 W66 재초대는 방문 0회였다. 최종 5개 실행 정상 종료, 엔진과 콘솔 로그 10개에서 오류·경고 0건."
+  ],
+  "evidence": {
+    "build/qa/holdem-night-20261130/8eb1979/cashiers.jpg": "f1aeff04c3408257eff34340322f2c4e1e637e1c77c5fcb437b41444f8623f22",
+    "build/qa/holdem-night-20261130/8eb1979/choices.jpg": "e8355c25fad6bb3c89637fa85bbc617e66950d409a5b112b8a6a9ace10a853ad",
+    "build/qa/holdem-night-20261130/8eb1979/en/console.log": "2d6d41157604b34f3b3d973ed1845f7d4f13c91f2a0b66078589fe280ba42d71",
+    "build/qa/holdem-night-20261130/8eb1979/en/en-W61-0-buyin.png": "a65381e74cddeaf8a31ef7bb5605e8418fed36aeb532bec275c24f63e8fa099a",
+    "build/qa/holdem-night-20261130/8eb1979/en/en-W61-0-intro-1.png": "baf9f8440d61ac2972637db6b739696ad3338c48b01d943f8c722cecc5b9fca7",
+    "build/qa/holdem-night-20261130/8eb1979/en/en-W61-0-intro-2.png": "854ffd8ecb66b1cba78d4ad37a59032a5f794750099ccad5e5006343a959c6bc",
+    "build/qa/holdem-night-20261130/8eb1979/en/en-W61-0-intro-3.png": "57536439fdcf1b8dbc7cf1614b9597724a0dd62667b3c7b91e4343409a57b7bc",
+    "build/qa/holdem-night-20261130/8eb1979/en/en-W61-0-result-0.png": "de9c591867f38cf2c7791daa87c7ffc7601f3afad1a45c2f4e436fba5f6fe4a9",
+    "build/qa/holdem-night-20261130/8eb1979/en/en-W61-0-result-1-p2.png": "bab4ce867e7f3bf9d157e00e76584e0d41189a6762534abfea2367cf2f114bce",
+    "build/qa/holdem-night-20261130/8eb1979/en/en-W61-0-result-1.png": "9f2bb590345f8a8c15691597e3ef4e1699fcdef7509df323f417eac32e10d84f",
+    "build/qa/holdem-night-20261130/8eb1979/en/en-W66-6356605-buyin.png": "729ae3fbee5c66cc4c0029c57682f1a8c30df747cd086cafc5b5ee2bccfd9e43",
+    "build/qa/holdem-night-20261130/8eb1979/en/en-W66-6356605-intro-3.png": "8ba95a86c3de916f099c3123629cbad78c23e271fb01a76a2950b9b78a2c614b",
+    "build/qa/holdem-night-20261130/8eb1979/en/en-W66-6356605-result-0.png": "010e9b22ae5a9480ef17d26e37285f8ecc4ea01556e669eab8b0df97388fa0d3",
+    "build/qa/holdem-night-20261130/8eb1979/en/engine.log": "2d6d41157604b34f3b3d973ed1845f7d4f13c91f2a0b66078589fe280ba42d71",
+    "build/qa/holdem-night-20261130/8eb1979/en/trace-en.json": "1e1a55b1ea8746aec6e9f35ffe5733eb36863ecd99472b36a68f9dd403c87402",
+    "build/qa/holdem-night-20261130/8eb1979/historical.json": "87eea2c53c80d714acba85ac62ddb5fb3d68cb72bef0a93ba596e1152fdd82ba",
+    "build/qa/holdem-night-20261130/8eb1979/ja/console.log": "102b11284b0ea05498d13c3c61b1f005b5c108dc0b0b5050e2c051235a6d4cec",
+    "build/qa/holdem-night-20261130/8eb1979/ja/engine.log": "102b11284b0ea05498d13c3c61b1f005b5c108dc0b0b5050e2c051235a6d4cec",
+    "build/qa/holdem-night-20261130/8eb1979/ja/trace-ja.json": "d0e465fb55a3dae5c2747b23c90e4d80538bff6dba557ec1e9350cb3f626d968",
+    "build/qa/holdem-night-20261130/8eb1979/ko/console.log": "0b6b3f56dba597950d333727d356126ae01d6850b0f5be6217f781118e5557f2",
+    "build/qa/holdem-night-20261130/8eb1979/ko/engine.log": "0b6b3f56dba597950d333727d356126ae01d6850b0f5be6217f781118e5557f2",
+    "build/qa/holdem-night-20261130/8eb1979/ko/ko-W61-0-buyin.png": "d70f3ea3d73911795d9e98257979a6e4bbc121f8d6c08f12861c8daf1957c68f",
+    "build/qa/holdem-night-20261130/8eb1979/ko/ko-W61-0-intro-1.png": "ec84e17dfd002f2ead8ec714455fa391fbd8333229e54c1e9896904604477955",
+    "build/qa/holdem-night-20261130/8eb1979/ko/ko-W61-0-intro-2.png": "75df91daee14be87f64ec770b942632a5dc0795b6ca049045ad5c243d3d844e8",
+    "build/qa/holdem-night-20261130/8eb1979/ko/ko-W61-0-intro-3.png": "e4d94c160513498197c4a6b9372a22915a33da48247f501a7850a357d3520724",
+    "build/qa/holdem-night-20261130/8eb1979/ko/ko-W61-0-result-0.png": "66bb254a7a2c3f2571bd863749b2f2ae35bb50131748600ee1bd219ae3c93e97",
+    "build/qa/holdem-night-20261130/8eb1979/ko/ko-W61-0-result-1-p2.png": "6cbbb6b9dc6351cc806bb8ae6c2cf826daca018030e041c15758f046cfda8be0",
+    "build/qa/holdem-night-20261130/8eb1979/ko/ko-W61-0-result-1.png": "32324d26b6fcf7041c1dd7edaa65ce3e9e989e440c325d081361bbef9d2a35b1",
+    "build/qa/holdem-night-20261130/8eb1979/ko/ko-W66-6356605-buyin.png": "408f7bbf1f846aa366b42a7b0f98e256d514c33b08a55c6292413404673b373e",
+    "build/qa/holdem-night-20261130/8eb1979/ko/ko-W66-6356605-intro-3.png": "dc695ffc613b4880dcaf262c1fdb9823ec461cf7e79649217e1bbfbd7be6a198",
+    "build/qa/holdem-night-20261130/8eb1979/ko/ko-W66-6356605-result-0.png": "bffb6cd8d4612e9da9ddb6682354618a986b61e1c9292ffd1b671b448ee6066f",
+    "build/qa/holdem-night-20261130/8eb1979/ko/trace-ko.json": "e7522026b75fb2776beac723048557451d1d7c27635fe589cedfbf213e1da450",
+    "build/qa/holdem-night-20261130/8eb1979/measurement.json": "2ef2d4508cf86f09992edb097aba0f0ec1929023a01f68164bddc3e828eb4b9c",
+    "build/qa/holdem-night-20261130/8eb1979/opening.jpg": "dcbded88104318d061514386b89320b94835323caf28a1284e77335b14424196",
+    "build/qa/holdem-night-20261130/8eb1979/reproduction-84b73b5/console.log": "09b2d5b97f7ca2431d6663ea895a3e787868c7027673391fb5e8821120eac834",
+    "build/qa/holdem-night-20261130/8eb1979/reproduction-84b73b5/engine.log": "09b2d5b97f7ca2431d6663ea895a3e787868c7027673391fb5e8821120eac834",
+    "build/qa/holdem-night-20261130/8eb1979/reproduction-84b73b5/ko-W61-0-intro-3.png": "b681997d4337b286ddec745dfa0e1f777c84004937ab514874d381e95fa0c1ff",
+    "build/qa/holdem-night-20261130/8eb1979/reproduction-84b73b5/ko-W61-0-result-0.png": "bd051e30c036e6ae57f056c4fd985e5599bb047f02aaff44478cda57d6f547c8",
+    "build/qa/holdem-night-20261130/8eb1979/reproduction-84b73b5/trace-ko.json": "b668c3709db556dbfeb16d2d848fa67126d54eae3444ed8387b5541fec36bf4c",
+    "build/qa/holdem-night-20261130/8eb1979/zh-CN/console.log": "f120fa52904ba98be018c91c6d016f5709ae70e9a9f1061054f772fefeab7a27",
+    "build/qa/holdem-night-20261130/8eb1979/zh-CN/engine.log": "f120fa52904ba98be018c91c6d016f5709ae70e9a9f1061054f772fefeab7a27",
+    "build/qa/holdem-night-20261130/8eb1979/zh-CN/trace-zh-CN.json": "8c94c5d371bd68d5cfde4c973d470001ef7833ea3d269bbced414a146bcb8ffb",
+    "build/qa/holdem-night-20261130/8eb1979/zh-TW/console.log": "9f390696771b7ecc60f15a87d82e50d5682fdf444c2143f948c6d0f5458c70a4",
+    "build/qa/holdem-night-20261130/8eb1979/zh-TW/engine.log": "9f390696771b7ecc60f15a87d82e50d5682fdf444c2143f948c6d0f5458c70a4",
+    "build/qa/holdem-night-20261130/8eb1979/zh-TW/trace-zh-TW.json": "8ffbe5233415eb60a33a6c9890b8c0b438ca63de016576fbc8c8cf5c496169d6"
+  },
+  "unobserved": [
+    "native_reader",
+    "human_playtest",
+    "physical_controller_feel"
+  ]
+}

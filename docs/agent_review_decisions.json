@@ -21,6 +21,38 @@
   },
   "decisions": [
     {
+      "id": "holdem-invite-8eb1979-agent-final",
+      "delegation_id": "user-2026-09-09-codex-game-quality",
+      "decided_at": "2026-11-30",
+      "decided_by": "Codex /root/metric_review",
+      "authority": "user_delegated_agent_final",
+      "scope": "work_unit",
+      "unit_id": "ORDER-837-B2-holdem-invite",
+      "subject": {
+        "kind": "source",
+        "commit": "8eb1979a3da8ec66f1e030050b8be32dacea15dd",
+        "tree": "1c7bc4fb996a63a807f1dc8a134a421b91e39454",
+        "manifest_sha256": null
+      },
+      "verdict": "GO",
+      "evidence": [
+        {
+          "kind": "source_review",
+          "path": "docs/agent_reviews/holdem-invite-20261130.json",
+          "sha256": "c74e958278e03937dfa92aaf4676f35fdf5d7a044c5ddb49c29615e3871b8d4e"
+        }
+      ],
+      "unobserved": [
+        "native_reader",
+        "human_playtest",
+        "physical_controller_feel"
+      ],
+      "record": {
+        "path": "docs/agent_reviews/holdem-invite-20261130.json",
+        "sha256": "c74e958278e03937dfa92aaf4676f35fdf5d7a044c5ddb49c29615e3871b8d4e"
+      }
+    },
+    {
       "id": "holdem-seat-a7b2319-agent-final",
       "delegation_id": "user-2026-09-09-codex-game-quality",
       "decided_at": "2026-11-30",
