@@ -66,7 +66,7 @@
 | 순서 | 상태 | 항목 | 실행 사양 | 현재 게이트 |
 |---:|:---:|---|---|---|
 | 1 | [~] | ORDER-842 · 전체 연출 확산 | [842](queue_active/ORDER-842.md) | D2 완료 · D3~6 |
-| 2 | [~] | ORDER-833 ·원고 | [833](queue_active/ORDER-833.md) | Claude 검토 6건 반영 · 5건 수정·1건 유지 |
+| 2 | [~] | ORDER-833 ·원고 | [833](queue_active/ORDER-833.md) | W62 편의점 도입 4갈래 |
 | 3 | [~] | ORDER-834 · 투자·도박 갈래 챕터 연결 | [834](queue_active/ORDER-834.md) | C6 · Claude B1 투자 1~2년 차·B2 도박 1~2년 차 착수(사용자 지시 2026-11-26) |
 | 4 | [~] | ORDER-835 · 경제 순환 | [835](queue_active/ORDER-835.md) | 매매판 8줄 · 한영 화면·패드 검수 |
 | 5 | [~] | ORDER-836 · 몸·마음 독자 | [836](queue_active/ORDER-836.md) | 833 뒤 · SYSTEMS_DESIGN §3 · Claude B3 이야기 주 몸 경고 |
@@ -93,7 +93,7 @@
 [활성 L3 검수 대기 행 이어보기](CODEX_QUEUE_L3_PENDING.md) <!-- queue-index-include -->
 
 | 29 | [~] | ORDER-827 · 레거시 목록 | [827](queue_active/ORDER-827.md) | 목록·삭제0 |
-| 30 | [~] | ORDER-828 · 문서·큐·에셋 | [828](queue_active/ORDER-828.md) | 문서와 에셋 목록 |
+| 30 | [~] | ORDER-828 · 문서·큐·에셋 | [828](queue_active/ORDER-828.md) | 현재 추적 문서·에셋 대조 |
 | 31 | [~] | ORDER-731 · 연속 대표 플레이 | [731](queue_active/ORDER-731.md) | M60 완료 · 사람 검수 별도 |
 
 ### legacy V2 보존선과 본편 M07~M60 관리선
