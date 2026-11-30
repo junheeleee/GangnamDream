@@ -71,3 +71,5 @@ D6 플로어와 테이블은 92 BPM·16마디(41.739초)를 공유하고 입장�
 [x] 시작 화면의 실제 고지에서 154개 음원·출처 25곳을 원본 음원 목록과 대조했다. 설정으로 패드 포커스 복귀, 모션 줄이기와 오프닝 검사도 통과했다. `build/qa/local-source-check/first30.log`.
 
 [~] 월말 수첩·어머니에게 보내는 문자·창업 은행 창구의 소리와 장면 전환을 전역 연출 원장에 반영한다. assets/scene_audio_manifest.json, assets/scene_direction_manifest.json과 세 가지 기존 감사, 별세 장면 전환의 보존이 범위다.
+
+[x] 세 장면이 실제 배경의 소리를 쓰도록 등록했다. 은행 창구에서 출자 계약을 열면 은행 실내음이 다음 장소로 넘어간다. 원래 소리 의도를 다른 곳으로 옮긴 장면은 0건이다. 한국어·영어의 사건 1,718개, 전환 194개, 배경 157개와 960주 연출 검사 통과. 별세 체인의 두 선택 뒤 전환도 기존 경계대로 확인했다. `build/qa/833-investment-orders/{audio-repair,direction-repair,full-direction-repair}.log`.
