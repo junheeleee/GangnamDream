@@ -70,7 +70,7 @@
 | 3 | [~] | ORDER-834 · 투자·도박 갈래 챕터 연결 | [834](queue_active/ORDER-834.md) | B1~3 완료 · 주간 저장·갈래별 B5 완주 |
 | 4 | [~] | ORDER-835 · 경제 순환 | [835](queue_active/ORDER-835.md) | 월말 가족비·후속 장면 · E5 완주 중 |
 | 5 | [~] | ORDER-836 · 몸·마음 독자 | [836](queue_active/ORDER-836.md) | 833 뒤 · SYSTEMS_DESIGN §3 · M2·M3 능력 행동과 M4 결말 검수 · 835 E1·사람 판단 |
-| 6 | [ ] | ORDER-838 · 엔딩 도달·재플레이 | [838](queue_active/ORDER-838.md) | 834~837 뒤 · SYSTEMS_DESIGN §5 |
+| 6 | [~] | ORDER-838 · 엔딩 도달·재플레이 | [838](queue_active/ORDER-838.md) | D1 실제 종료 주차 검수 · D2~4는 834~837 뒤 |
 | 7 | [~] | ORDER-839 · 투자 매매 | [839](queue_active/ORDER-839.md) | 7단계 매매판 · 영어 뉴스 79건 검수 |
 | 8 | [~] | ORDER-840 · 도박 | [840](queue_active/ORDER-840.md) | 파멸 CG 완료 / [패드·계단참 QA](queue_backlog/ORDER-840-YOON-LANDING-FRAME.md) |
 | 9 | [~] | ORDER-841 · 연애 | [841](queue_active/ORDER-841.md) | M3 선택 20곳·M4 명장면 47쌍 확인. M5 사람 플레이 대기 |
