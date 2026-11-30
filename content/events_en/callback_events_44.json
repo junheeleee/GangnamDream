@@ -92,30 +92,30 @@
   {
     "id": "callback_birthday_rest_echo",
     "title": "The Birthday I Rested",
-    "description": "On {name}'s 35th birthday, he closed the plan for that one day and just spent it as a birthday.\n\nHe thinks of that day sometimes.\n\nResting didn't break anything. If anything, the next day was lighter.",
+    "description": "On his thirty-fifth birthday, {name} closed his planner and took the day off.\n\nLate tonight, halfway through writing down tomorrow’s tasks, he lays his pen flat. The pen rolls a little way across the paper. It was this quiet when he closed the planner that day.",
     "choices": [
       {
-        "text": "That choice was right. Rest is a strategy too",
-        "result_text": "He had rested that birthday, and the next week's plan still rolled on.\n\n{name} left this year's birthday square on the calendar blank too."
+        "text": "Save my next birthday for a bowl of noodles",
+        "result_text": "He flips through the calendar to his next birthday. All {name} does is circle the date.\n\nHe can decide how to spend the day over his noodles."
       },
       {
-        "text": "I know now I need to rest more often",
-        "result_text": "That day was recovery, not guilt.\n\n{name} decided not to push so hard."
+        "text": "Call it a night",
+        "result_text": "He slips his pen between the pages at the line he left unfinished.\n\n{name} turns out the light and lies down. Tomorrow he can open the planner right there."
       }
     ]
   },
   {
     "id": "callback_birthday_work_echo",
-    "title": "The Birthday I Worked",
-    "description": "On {name}'s 35th birthday, he replied briefly to the messages and pulled the plan back out.\n\nThe day he didn't stop, even on a birthday.\n\nIt came to mind today. Had he needed to go that far, or was that why he was here now?",
+    "title": "The List He Rewrote on His Birthday",
+    "description": "On his thirty-fifth birthday, {name} texted his father back to say thanks and rewrote his list for the next day.\n\nTonight he opens his planner again. He writes “Tomorrow” at the top, and the last words of his father’s text come back to him. Have you eaten?",
     "choices": [
       {
-        "text": "That's why I'm here. No regrets",
-        "result_text": "The days he went one step further while others rested.\n\nThat accumulated into the current gap.\n{name} quietly thanked the self of that birthday."
+        "text": "Write down the first thing to do tomorrow",
+        "result_text": "He writes one line so he’ll know where to start in the morning.\n\n{name} moves his pen down to the next line, then puts the cap back on."
       },
       {
-        "text": "Next birthday, a day off is allowed",
-        "result_text": "That day's desperation was necessary. But not every time.\n\n{name} left next year's birthday square blank."
+        "text": "Leave my next birthday blank",
+        "result_text": "He turns the calendar pages and puts a finger on his next birthday.\n\n{name} leaves the square empty and turns back to today."
       }
     ]
   },

@@ -2,9 +2,7 @@
 
 #### [~] ORDER-833 · C2/C3
 
-833 원고·연속성, 830 연출. W126 이후 서른다섯 생일 회상 묶음 착수.
-
-[~] 착수 — 만지는 파일: `content/events{,_en,_ja,_zh-CN,_zh-TW}/callback_events_44.json`의 `callback_birthday_{rest,work}_echo` 도입·답·결과 및 일한 것으로 쓰인 제목, `content/meta/full_game_localization.json`의 해당 수용 기록, CLAUDE.md·WORK_LOG·큐·이 사양·생성 STATUS. W100~112의 휴식·할 일 목록과 부친 전화 선택을 대조한다. 기존 T3 두 비트의 늦은 밤 배경·플레이어 초상·효과·저장 경로를 유지한다.
+833 원고·연속성, 830 연출. [x] W126 이후 생일 회상 두 갈래([검수](../WORK_LOG.md#2026-11-30)). 다음은 W144 이후 먼저 건 전화·한강 산책 회상을 `arc_35_alone`의 세 선택과 대조한다.
 
 [3~5년 차 인계](../queue_backlog/ORDER-833-Y3-Y5-HANDOFF.md).
 
