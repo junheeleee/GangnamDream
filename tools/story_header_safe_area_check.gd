@@ -114,7 +114,7 @@ func _run() -> void:
 	await _finish()
 
 func _language_surface() -> void:
-	var language_button: Control = _controller.get("_language_button")
+	var language_button: Control = _controller.find_child("MenuLanguage", true, false)
 	await _focus_by_tab(language_button)
 	await _tap(KEY_ENTER, "open shell language selector")
 	_expect(str(_controller.call("qa_screen")) == "language", "language selector did not open")
@@ -126,7 +126,7 @@ func _language_surface() -> void:
 		and LocaleManager.language == _lang, "language selector did not return unchanged")
 
 func _resize_shell() -> void:
-	var old_title: Control = _controller.get("_title")
+	var old_title: Control = _controller.find_child("GameTitle", true, false)
 	var old_focus := get_viewport().gui_get_focus_owner()
 	var old_compact := bool(_controller.get("_compact"))
 	var before := old_title.get_global_rect()
@@ -134,7 +134,7 @@ func _resize_shell() -> void:
 	DisplayServer.window_set_size(wider)
 	await _capture("home_resized", wider)
 	var after := old_title.get_global_rect()
-	var preserved: bool = _controller.get("_title") == old_title \
+	var preserved: bool = _controller.find_child("GameTitle", true, false) == old_title \
 		and get_viewport().gui_get_focus_owner() == old_focus \
 		and bool(_controller.get("_compact")) == old_compact
 	_expect(preserved, "same-compact horizontal resize rebuilt title/focus/state")
@@ -146,7 +146,7 @@ func _resize_shell() -> void:
 	DisplayServer.window_set_size(_size)
 	await _frames(40)
 	_audit_header("home_resize_restored")
-	_expect(_controller.get("_title") == old_title \
+	_expect(_controller.find_child("GameTitle", true, false) == old_title \
 		and get_viewport().gui_get_focus_owner() == old_focus,
 		"restoring width rebuilt title or changed focus")
 
@@ -292,11 +292,14 @@ func _audit_header(context: String) -> void:
 	var fields: Array[String] = ["_title", "_subtitle", "_home_button", "_language_button"]
 	if active.scene_file_path == STORY_PATH:
 		fields = ["_hud_asset_caption", "_hud_assets", "_hud_cash_caption", "_hud_cash", "_hud_condition", "_hud_label", "_dialogue_log_button", "_audio_settings_button"]
+	var at_home := context.begins_with("home")
+	if at_home:
+		fields = ["GameTitle", "PlayerSettings", "PlayerGuide", "MenuLanguage"]
 	var controls: Array[Control] = []
 	var visible_fields: Array[String] = []
 	var items: Array[Dictionary] = []
 	for field in fields:
-		var control: Control = active.get(field)
+		var control: Control = active.find_child(field, true, false) if at_home else active.get(field)
 		if not is_instance_valid(control):
 			_fail("header field absent: %s" % field)
 			continue

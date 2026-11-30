@@ -59,9 +59,9 @@ LOCALIZED_DICTIONARY_FIELDS = frozenset((
 CONTROLLER_PATH = ROOT / "playtests/order124/StoryChoiceM1M6Playtest.gd"
 STORY_MODE_PATH = ROOT / "scenes/StoryMode.gd"
 EXPECTED_EVENT_LEAVES = 100
-EXPECTED_CONTROLLER_UI_KEYS = 46
+EXPECTED_CONTROLLER_UI_KEYS = 37
 EXPECTED_STORY_UI_KEYS = 84
-EXPECTED_TARGET_UI_KEYS = 133
+EXPECTED_TARGET_UI_KEYS = 123
 HANGUL = re.compile(r"[\u1100-\u11ff\u3130-\u318f\uac00-\ud7a3]")
 ASCII_WORD = re.compile(r"[A-Za-z]{3,}")
 CHINESE_EXACT_NAMES = {
@@ -534,6 +534,21 @@ def source_contract() -> tuple[
     )
     if leaf_count != EXPECTED_EVENT_LEAVES:
         errors.append(f"source event leaves {leaf_count} != {EXPECTED_EVENT_LEAVES}")
+    opening_match = re.search(r"const OPENING_BEATS := (\[.*?\])", CONTROLLER_PATH.read_text(), re.S)
+    opening_ids = re.findall(r'"(story_[a-z_]+)"', opening_match[1]) if opening_match else []
+    if not opening_ids or opening_ids[0] != "story_flashforward" or opening_ids[-1] != "story_pressure":
+        errors.append("missing public demo prologue")
+    for language in ("en", *LANGUAGES):
+        overlay = read_json(ROOT / f"content/events_{language}/story_events.json")
+        prologue = {row["id"]: row for row in overlay}
+        for event_id in opening_ids:
+            source_text = localized_leaves(source.get(event_id, {}))
+            target_text = localized_leaves(prologue.get(event_id, {}))
+            if not source_text or source_text.keys() != target_text.keys():
+                errors.append(f"{language}:{event_id}: opening text fields differ")
+            for key, text in target_text.items():
+                if not text.strip() or HANGUL.search(text):
+                    errors.append(f"{language}:{event_id}:{key}: missing opening translation")
     pairs, pair_errors, counts = ui_pairs()
     errors.extend(pair_errors)
     return source, english, pairs, errors, counts

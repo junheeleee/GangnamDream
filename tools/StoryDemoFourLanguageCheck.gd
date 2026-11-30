@@ -246,7 +246,7 @@ func _check_transition_timer_lifetime() -> void:
 			expiry["queued"] = expired.is_queued_for_deletion(), CONNECT_ONE_SHOT)
 	# Keep the real timeout cleanup, but do not leave this fixture through the
 	# global scene transition. This is lifetime evidence, not a played scene.
-	controller.set("_auto_launch_enabled", false)
+	_expect(not bool(controller.get("_auto_launch_enabled")), "month transition advanced by default")
 	expired.start(0.02)
 	await get_tree().create_timer(0.08).timeout
 	await get_tree().process_frame
@@ -1092,6 +1092,16 @@ func _check_asset_progress(controller: Node, language: String, month: int) -> vo
 		LocaleManager.format_whole_won(roundi(maxf(0.0, 3_000_000_000.0 - assets))),
 	]
 	var visible := str(controller.call("qa_visible_text"))
+	if str(controller.call("qa_screen")) == "transition":
+		var goal_templates := {
+			"ko": "30억 원까지 %s", "en": "%s to ₩3 billion", "ja": "30億ウォンまであと%s",
+			"zh-CN": "距30亿韩元还差%s", "zh-TW": "距離30億韓元還差%s",
+		}
+		expected = str(goal_templates[language]) % LocaleManager.format_whole_won(
+			roundi(maxf(0.0, 3_000_000_000.0 - assets)))
+		if month > 0:
+			_expect(LocaleManager.format_whole_won(roundi(assets)) in visible.split("\n"),
+				"%s M%02d missing net worth amount" % [language, month])
 	var occurrences := visible.split("\n").count(expected)
 	_expect(occurrences == (0 if month == 0 else 1),
 		"%s M%02d asset progress row count=%d expected=%s" % [

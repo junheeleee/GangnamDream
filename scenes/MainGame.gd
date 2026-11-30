@@ -23567,8 +23567,7 @@ func _show_month_summary(snap: Dictionary):
 	var rung_progress: float = clampf(float(rung.get("progress", 0.0)), 0.0, 1.0)
 
 	# ── 이달 판정 / 재정 결과 — 월말 리듬의 첫 인상 ─────────────
-	var grade = _calc_month_grade(snap)
-	modal_body.add_child(_month_summary_result_card(grade, net, net_color, rung))
+	modal_body.add_child(_month_summary_result_card(net, net_color, rung))
 
 	var metric_grid := GridContainer.new()
 	metric_grid.columns = 4
@@ -23579,7 +23578,7 @@ func _show_month_summary(snap: Dictionary):
 	metric_grid.add_child(_month_summary_metric_card(
 		_tr("수입", "Income"),
 		GameState.format_money(income),
-		_tr("이번 달 들어온 돈", "Money in this month"),
+		"",
 		"#00c896"))
 	metric_grid.add_child(_month_summary_metric_card(
 		_tr("지출", "Expense"),
@@ -23594,7 +23593,7 @@ func _show_month_summary(snap: Dictionary):
 	metric_grid.add_child(_month_summary_metric_card(
 		_tr("총자산", "Total Assets"),
 		GameState.format_money(assets_now),
-		_tr("현재 위치", "Current position"),
+		"",
 		"#8892a4"))
 	if bool(snap.get("subsidy", false)):
 		modal_body.add_child(_wrap_label(
@@ -23697,54 +23696,11 @@ func _show_month_summary(snap: Dictionary):
 		confirm_btn.call_deferred("grab_focus")
 		# 월 결산 닫기 후 _begin_month 호출은 _pending_month_summary 플래그로 처리됨
 
-func _month_summary_result_card(grade: Dictionary, net: float, net_color: String, rung: Dictionary) -> Control:
-	var grade_color: String = str(grade.get("color", "#8892a4"))
-	var grade_badge_text: String = str(grade.get("badge", "LOG"))
-	var grade_title_text: String = str(grade.get("title", ""))
-	var grade_msg_text: String = str(grade.get("msg", ""))
-	var card: PanelContainer = _info_card(grade_color, "#0b0d12")
+func _month_summary_result_card(net: float, net_color: String, rung: Dictionary) -> Control:
+	var card := _info_card("#8892a4", "#0b0d12")
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 14)
 	card.add_child(row)
-
-	var badge := PanelContainer.new()
-	badge.custom_minimum_size = Vector2(52, 52)
-	badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var badge_style := StyleBoxFlat.new()
-	badge_style.bg_color = Color("#050608", 0.96)
-	badge_style.border_color = _moral_signal_color(Color(grade_color), 0.22)
-	badge_style.set_border_width_all(1)
-	badge_style.set_corner_radius_all(7)
-	badge_style.content_margin_left = 6
-	badge_style.content_margin_right = 6
-	badge_style.content_margin_top = 6
-	badge_style.content_margin_bottom = 6
-	badge.add_theme_stylebox_override("panel", badge_style)
-	row.add_child(badge)
-
-	var badge_lbl := Label.new()
-	badge_lbl.text = grade_badge_text
-	badge_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	badge_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	badge_lbl.add_theme_font_size_override("font_size", 14)
-	badge_lbl.add_theme_color_override("font_color", _moral_signal_color(Color(grade_color), 0.24))
-	if _font_bold:
-		badge_lbl.add_theme_font_override("font", _font_bold)
-	badge.add_child(badge_lbl)
-
-	var copy_col := VBoxContainer.new()
-	copy_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	copy_col.add_theme_constant_override("separation", 3)
-	row.add_child(copy_col)
-	var overline := _label(_tr("이번 달 판정", "This Month"), 10, "#5f6878")
-	copy_col.add_child(overline)
-	var grade_title: Label = _label(grade_title_text, 17, _moral_hex(_moral_text_accent(Color(grade_color), 0.03)))
-	if _font_bold:
-		grade_title.add_theme_font_override("font", _font_bold)
-	UIStyle.apply_ink_text_depth(grade_title, "state")
-	copy_col.add_child(grade_title)
-	copy_col.add_child(_wrap_label(grade_msg_text, 12, "#8f98aa"))
-
 	var result_col := VBoxContainer.new()
 	result_col.custom_minimum_size = Vector2(190, 0)
 	result_col.add_theme_constant_override("separation", 3)
@@ -23759,18 +23715,21 @@ func _month_summary_result_card(grade: Dictionary, net: float, net_color: String
 		net_value.add_theme_font_override("font", _font_bold)
 	UIStyle.apply_ink_text_depth(net_value, "money")
 	result_col.add_child(net_value)
+	var goal_col := VBoxContainer.new()
+	goal_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(goal_col)
 	var rung_hint: Label = _label(_tr("다음 · %s", "Next · %s") % str(rung.get("label", "")), 11, "#7f8798")
 	rung_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	rung_hint.clip_text = true
 	rung_hint.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	rung_hint.tooltip_text = _financial_rung_tooltip(rung)
-	result_col.add_child(rung_hint)
+	goal_col.add_child(rung_hint)
 	var remaining_hint := _label(
 		_tr("%s 남음", "%s left") % GameState.format_money(float(rung.get("remaining", 0.0))),
 		10, "#5f6878")
 	remaining_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	remaining_hint.tooltip_text = _financial_rung_tooltip(rung)
-	result_col.add_child(remaining_hint)
+	goal_col.add_child(remaining_hint)
 	return card
 
 func _month_summary_metric_card(
@@ -23793,7 +23752,8 @@ func _month_summary_metric_card(
 		value_lbl.add_theme_font_override("font", _font_bold)
 	UIStyle.apply_ink_text_depth(value_lbl, "state")
 	box.add_child(value_lbl)
-	box.add_child(_wrap_label(hint, 10, "#6f7888"))
+	if not hint.is_empty():
+		box.add_child(_wrap_label(hint, 10, "#6f7888"))
 	return card
 
 func _month_summary_action_card(actions: Array) -> Control:
@@ -24558,46 +24518,6 @@ func _months_to_goal_estimate() -> String:
 	else:
 		return _tr("[color=#b9bec7]현재 수입만으로  %d개월 필요 → 남은 시간 %d개월, 투자가 필수![/color]", "[color=#b9bec7]At current income: %d months needed → %d months left. Investing is essential.[/color]") % [months_needed, turns_left]
 
-# ── 월 등급 계산 ─────────────────────────────────────
-func _calc_month_grade(snap: Dictionary) -> Dictionary:
-	var net = float(snap["monthly_income"]) - float(snap["fixed_expense"])
-	var asset_delta = GameState.get_total_asset_value() - float(snap["assets_before"])
-	var total = GameState.get_total_asset_value()
-	var t = GameState.turn
-	if asset_delta >= 10_000_000.0:
-		var big_msgs = [
-			_tr("자산이 %s 늘었습니다. 이 흐름을 유지하세요.", "Assets grew by %s. Keep this momentum.") % GameState.format_money(asset_delta),
-			_tr("투자가 빛을 발하고 있습니다. 포지션을 점검하세요.", "Your investments are paying off. Review your positions."),
-			_tr("이런 달이 쌓이면 강남드림이 가까워집니다.", "Enough months like this will bring Gangnam within reach."),
-		]
-		return {"badge": "TOP", "title": _tr("대박 달!", "Breakout Month!"), "msg": big_msgs[t % big_msgs.size()], "color": "#fbbf24"}
-	elif asset_delta >= 2_000_000.0 and net >= 0.0:
-		var good_msgs = [
-			_tr("흑자에 자산 성장까지. 좋은 한 달이었습니다.", "Positive cash flow and asset growth. A good month."),
-			_tr("수입과 투자 모두 순조롭습니다.", "Income and investments are both moving well."),
-			_tr("꾸준히 이 방향으로 가면 됩니다.", "Keep moving steadily in this direction."),
-		]
-		return {"badge": "OK", "title": _tr("잘 했습니다", "Well Done"), "msg": good_msgs[t % good_msgs.size()], "color": "#00c896"}
-	elif net >= 0.0:
-		if total < 5_000_000.0:
-			return {"badge": "LOG", "title": _tr("버티는 달", "Survival Month"), "msg": _tr("아직 초반입니다. 취업과 저축이 최우선입니다.", "It is still early. Jobs and savings come first."), "color": "#8892a4"}
-		return {"badge": "LOG", "title": _tr("평범한 달", "Ordinary Month"), "msg": _tr("흑자 유지 중. 투자로 자산을 늘릴 타이밍을 찾아보세요.", "You stayed positive. Look for the right time to grow assets through investing."), "color": "#8892a4"}
-	elif GameState.health > 55 and GameState.mental > 55:
-		var tough_msgs = [
-			_tr("재정은 적자지만 건강하게 버텼습니다. 곧 나아질 거예요.", "Finances were negative, but you stayed healthy. Things can improve soon."),
-			_tr("어려운 달이었지만 쓰러지지 않았습니다.", "It was a hard month, but you did not collapse."),
-			_tr("이 경험이 더 단단하게 만들어줄 겁니다.", "This experience will make you harder to break."),
-		]
-		return {"badge": "HOLD", "title": _tr("힘든 달", "Hard Month"), "msg": tough_msgs[t % tough_msgs.size()], "color": "#f0b429"}
-	else:
-		var crisis_msgs = [
-			_tr("재정과 체력 모두 위험합니다. 전략을 바꾸세요.", "Both finances and stamina are in danger. Change strategy."),
-			_tr("지금 방향을 바꾸지 않으면 무너집니다.", "If you do not change course now, you will break."),
-			_tr("운동이나 명상으로 정신력부터 회복하세요.", "Recover Mental first through exercise or meditation."),
-		]
-		return {"badge": "RISK", "title": _tr("위기 상황", "Crisis"), "msg": crisis_msgs[t % crisis_msgs.size()], "color": "#ff4444"}
-
-# ── 다음 달 조언 ─────────────────────────────────────
 func _update_event_bg():
 	if not event_bg:
 		return

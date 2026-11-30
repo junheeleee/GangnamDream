@@ -41,6 +41,12 @@ const START_HEALTH_FLOOR := 70
 const START_MENTAL_FLOOR := 72
 const MONTHLY_RECOVERY_HEALTH := 1
 const MONTHLY_RECOVERY_MENTAL := 2
+const OPENING_BEATS := [
+	"story_flashforward", "story_arrival", "story_knee_door", "story_knee_witness",
+	"story_knee_choice", "story_last_payment_wait", "story_last_payment_word",
+	"story_last_payment_exit", "story_prologue_dad", "story_prologue_goal",
+	"story_prologue_meal", "story_pressure",
+]
 const MONTH_EVENTS := {
 	1: ["arc_temptation_01"],
 	3: ["arc_daeun_01_meet", "arc_jiyeon_01_crash"],
@@ -112,7 +118,7 @@ var _story_return_pending := false
 var _screenshot_path := ""
 var _screenshot_screen := "home"
 var _screenshot_exit := false
-var _auto_launch_enabled := true
+var _auto_launch_enabled := false
 var _transition_serial := 0
 var _transition_auto_timer: Timer = null
 var _public_demo := false
@@ -120,6 +126,8 @@ var _language_gate_required := false
 var _story_screenshot_instance: Node = null
 var _qa_m6_route_save_fault := false
 
+var _header: HBoxContainer
+var _header_rule: HSeparator
 var _page: MarginContainer
 var _title: Label
 var _subtitle: Label
@@ -168,8 +176,6 @@ func _ready() -> void:
 		var native_probe := FileAccess.open(native_probe_path, FileAccess.WRITE)
 		if native_probe != null:
 			native_probe.store_line(marker)
-	_auto_launch_enabled = not args.has(
-		"--story-demo-smoke" if _public_demo else "--order124-smoke")
 	_screenshot_path = _argument_value(args,
 		"--story-demo-screenshot=" if _public_demo else "--order124-screenshot=")
 	_screenshot_screen = _argument_value(
@@ -550,6 +556,8 @@ func _start_new_run() -> bool:
 		"start_contract": qa_start_contract(),
 		"game_state": GameState.serialize().duplicate(true),
 	}
+	if _public_demo:
+		_session["play_opening"] = true
 	_restart_armed = false
 	if not _save_session():
 		return false
@@ -651,6 +659,11 @@ func _recover_failed_story_return(result: Dictionary) -> void:
 				"The month could not advance after the scene. The saved record was kept."))
 
 
+func _owes_opening() -> bool:
+	return qa_current_month() == 1 and _session.get("play_opening", false) == true \
+		and not bool(GameState.flags.get("story_job_unlocked", false))
+
+
 func _launch_story() -> void:
 	_cancel_transition_auto_launch()
 	var month := qa_current_month()
@@ -675,6 +688,8 @@ func _launch_story() -> void:
 	if queue.is_empty():
 		_close_month(month)
 		return
+	if _owes_opening() and queue.front() == "arc_temptation_01":
+		queue.push_front("story_flashforward")
 	_session.erase("story_resume_slot")
 	_session["phase"] = "story"
 	_session["game_state"] = GameState.serialize().duplicate(true)
@@ -1555,7 +1570,19 @@ static func reconcile_story_demo_session_with_live_receipts(
 			and resume_event_id == M6_LEDGER_EVENT_ID \
 			and session.has("m6_route_context") \
 			and prefix_count == scheduled.size()
-		if ledger_resume:
+		var opening_resume: bool = month == 1 and session.get("play_opening", false) == true \
+			and prefix_count == 0 and resume_event_id in OPENING_BEATS
+		var opening_follow := ""
+		if opening_resume:
+			if resume_phase == "result":
+				var options: Array = DataRegistry.find_event(resume_event_id).get("choices", [])
+				var chosen := int(resume_context.get("pending_result_choice_index", -1))
+				if chosen < 0 or chosen >= options.size():
+					return {}
+				opening_follow = str(options[chosen].get("follow_up_event", ""))
+			elif resume_phase not in ["chapter", "prose", "choices"]:
+				return {}
+		elif ledger_resume:
 			if resume_phase == "result":
 				if int(resume_context.get(
 						"pending_result_choice_index", -1)) != 0:
@@ -1584,14 +1611,16 @@ static func reconcile_story_demo_session_with_live_receipts(
 				return {}
 			queue.append(str(queued_event_id))
 		var expected_queue: Array[String] = []
-		if month == 3 and resume_event_id == "arc_daeun_01_meet":
+		if opening_resume:
+			expected_queue = ["arc_temptation_01"]
+		elif month == 3 and resume_event_id == "arc_daeun_01_meet":
 			expected_queue = ["arc_jiyeon_01_crash"]
 		elif month == 6 and not ledger_resume and resume_index >= 0:
 			for index in range(resume_index + 1, scheduled.size()):
 				expected_queue.append(scheduled[index])
 		if queue != expected_queue:
 			return {}
-		var expected_follow_up := ""
+		var expected_follow_up := opening_follow
 		if resume_phase == "result":
 			if resume_event_id == M4_ROOT_EVENT_ID and scheduled.size() >= 2:
 				expected_follow_up = scheduled[1]
@@ -2068,14 +2097,14 @@ func _build_shell() -> void:
 	column.add_theme_constant_override("separation", 10 if _compact else 14)
 	_page.add_child(column)
 
-	var header := HBoxContainer.new()
-	header.custom_minimum_size.y = 42 if _compact else 52
-	header.add_theme_constant_override("separation", 8)
-	column.add_child(header)
+	_header = HBoxContainer.new()
+	_header.custom_minimum_size.y = 42 if _compact else 52
+	_header.add_theme_constant_override("separation", 8)
+	column.add_child(_header)
 	var heading := VBoxContainer.new()
 	heading.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	heading.add_theme_constant_override("separation", 0)
-	header.add_child(heading)
+	_header.add_child(heading)
 	_title = _label("", 20 if _compact else 24, C_TEXT, true)
 	heading.add_child(_title)
 	_subtitle = _label("", 12 if _compact else 14, C_DIM)
@@ -2083,13 +2112,13 @@ func _build_shell() -> void:
 	_home_button = _button(_t("처음 화면", "Home"), false)
 	_home_button.visible = false
 	_home_button.pressed.connect(_show_home)
-	header.add_child(_home_button)
+	_header.add_child(_home_button)
 	_language_button = _button("", false)
 	_language_button.pressed.connect(_on_language_button_pressed)
-	header.add_child(_language_button)
-	var rule := HSeparator.new()
-	rule.modulate = C_BORDER
-	column.add_child(rule)
+	_header.add_child(_language_button)
+	_header_rule = HSeparator.new()
+	_header_rule.modulate = C_BORDER
+	column.add_child(_header_rule)
 	_body = Control.new()
 	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -2104,7 +2133,7 @@ func _show_language_gate() -> void:
 	_set_screen("language")
 	_clear_body()
 	_title.text = "언어 · Language · 言語 · 语言 · 語言"
-	_subtitle.text = "나중에 변경 가능 · Change later · 後で変更可 · 稍后可改 · 稍後可改"
+	_subtitle.text = ""
 	_home_button.visible = not _language_gate_required
 	_home_button.text = _t("돌아가기", "Back")
 	_language_button.visible = false
@@ -2112,7 +2141,7 @@ func _show_language_gate() -> void:
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_body.add_child(center)
 	var panel := PanelContainer.new()
-	panel.custom_minimum_size = Vector2(600 if _compact else 700, 350 if _compact else 410)
+	panel.custom_minimum_size = Vector2(600 if _compact else 700, 220 if _compact else 258)
 	panel.add_theme_stylebox_override("panel", _panel_style(C_PANEL, C_BORDER))
 	center.add_child(panel)
 	var margin := MarginContainer.new()
@@ -2122,11 +2151,6 @@ func _show_language_gate() -> void:
 	var column := VBoxContainer.new()
 	column.add_theme_constant_override("separation", 14 if _compact else 18)
 	margin.add_child(column)
-	var prompt := _label(
-		"플레이할 언어를 선택하세요\nChoose your language\nプレイする言語を選んでください\n请选择游戏语言\n請選擇遊戲語言",
-		18 if _compact else 22, C_TEXT, true)
-	prompt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	column.add_child(prompt)
 	var grid := GridContainer.new()
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation", 10)
@@ -2144,7 +2168,7 @@ func _show_language_gate() -> void:
 		grid.add_child(language_button)
 		if first_button == null:
 			first_button = language_button
-	_footer.text = "한국어 · English · 日本語 · 简体中文 · 繁體中文"
+	_footer.text = ""
 	_focus_later(first_button)
 
 
@@ -2162,12 +2186,6 @@ func _show_home(notice: String = "") -> void:
 	_cancel_transition_auto_launch()
 	_set_screen("home")
 	_clear_body()
-	_title.text = _t("여섯 달의 선택", "Six Months of Choices")
-	_subtitle.text = _t("장면에서 고르고, 다음 달에 그 대가를 삽니다.", "Choose in the scene. Live with it next month.")
-	_home_button.visible = false
-	_language_button.visible = true
-	_language_button.text = "Language / 言語 / 语言 / 語言" if _public_demo \
-		else ("ENGLISH" if LocaleManager.language == "ko" else "한국어")
 	var art := TextureRect.new()
 	art.texture = preload("res://assets/keyart/gangnam_dream_keyart_cast_v1.png")
 	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -2175,90 +2193,96 @@ func _show_home(notice: String = "") -> void:
 	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_body.add_child(art)
-	var inset := MarginContainer.new()
-	inset.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	inset.add_theme_constant_override("margin_left", 18 if _compact else 30)
-	inset.add_theme_constant_override("margin_right", 18 if _compact else 30)
-	_body.add_child(inset)
-	var panel := PanelContainer.new()
-	panel.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	panel.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	panel.custom_minimum_size.x = 538 if _compact else 630
-	panel.add_theme_stylebox_override("panel", _panel_style(Color("#10141bef"), C_BORDER, 3))
-	inset.add_child(panel)
-	var margin := MarginContainer.new()
-	for side in ["left", "right", "top", "bottom"]:
-		margin.add_theme_constant_override("margin_%s" % side, 18 if _compact else 26)
-	panel.add_child(margin)
+	var tint := Gradient.new()
+	tint.offsets = PackedFloat32Array([0.0, 0.36, 0.74, 1.0])
+	tint.colors = PackedColorArray([Color("#080c12ef"), Color("#101722a0"), Color("#0a101518"), Color.TRANSPARENT])
+	var wash := GradientTexture2D.new()
+	wash.gradient = tint
+	wash.fill_from = Vector2(0, 0.5)
+	wash.fill_to = Vector2(1, 0.5)
+	var shade := TextureRect.new()
+	shade.texture = wash
+	shade.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_body.add_child(shade)
 	var column := VBoxContainer.new()
-	column.add_theme_constant_override("separation", 12 if _compact else 16)
-	margin.add_child(column)
-	column.add_child(_label(
-		_t("공개 데모 · 1월—6월", "Public demo · January—June") if _public_demo \
-		else _t("독립 체험판 · 1월—6월", "Isolated playtest · January—June"),
-		13, C_ACCENT, true))
-	var hero := _label(_t("누구에게 시간을 쓰고, 무엇을 놓칠 것인가.", "Who gets your time—and what will you let go?"), 24 if _compact else 29, C_TEXT, true)
-	hero.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	column.add_child(hero)
-	var copy := _label(_t(
-		"선택은 모두 실제 이야기 장면 안에서 이루어집니다. 장면이 끝나면 네 주의 생활비와 몸·마음의 압박이 자동으로 흐르고, 다음 장면이 남은 상태를 이어받습니다.",
-		"Every choice happens inside an actual story scene. When it ends, four weeks of living costs and physical and mental pressure pass automatically, and the next scene inherits what remains."), 14 if _compact else 16, C_TEXT)
-	copy.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	copy.custom_minimum_size.y = 62 if _compact else 76
-	column.add_child(copy)
-	var baseline_text := _t(
-		"야간 단기 일 수입과 장면 사이의 잠·식사는 자동으로 이어집니다. 당신은 민준이 누구에게 다가가고, 무엇을 포기할지만 결정합니다.",
-		"Night-shift income, sleep, and meals continue automatically between scenes. You decide whom Minjun approaches—and what he gives up.") if _public_demo else _t(
-		"이 표본에서는 편의점 야간 수입과 장면 사이 최소한의 잠·식사를 자동 전제로 둡니다. 어떤 선택을 해도 여섯 번째 장면까지 확인하기 위한 체험 조건입니다.",
-		"This sample assumes night-shift income and a minimum of sleep and meals between scenes. It is a playtest condition so every choice path can reach the sixth scene.")
-	var baseline := _label(baseline_text, 12 if _compact else 13, C_DIM)
-	baseline.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	baseline.custom_minimum_size.y = 42 if _compact else 50
-	column.add_child(baseline)
+	column.anchor_left = 0.075
+	column.anchor_right = 0.075
+	column.anchor_top = 0.52
+	column.anchor_bottom = 0.52
+	column.grow_vertical = Control.GROW_DIRECTION_BOTH
+	column.offset_right = 350 if _compact else 430
+	column.add_theme_constant_override("separation", 4 if _compact else 8)
+	_body.add_child(column)
+	var logo := _label(_t("강남드림", "Gangnam Dream"), 46 if _compact else 62, Color("#fff3dd"), true)
+	logo.name = "GameTitle"
+	column.add_child(logo)
+	var space := Control.new()
+	space.custom_minimum_size.y = 12 if _compact else 20
+	column.add_child(space)
 	if not notice.is_empty():
 		var notice_label := _label(notice, 13, C_WARN, true)
 		notice_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		column.add_child(notice_label)
-	var actions := HBoxContainer.new()
-	actions.add_theme_constant_override("separation", 10)
-	column.add_child(actions)
 	var has_session := not _read_session().is_empty()
-	var continue_button := _button(_t("이어하기", "Continue"), has_session)
+	var continue_button := _title_action(_t("이어하기", "Continue"))
 	continue_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	continue_button.disabled = not has_session
 	continue_button.visible = has_session
 	continue_button.focus_mode = Control.FOCUS_NONE if continue_button.disabled else Control.FOCUS_ALL
 	continue_button.pressed.connect(_continue_run)
-	actions.add_child(continue_button)
-	var start_button := _button(_t("처음부터", "Start new"), not has_session)
+	column.add_child(continue_button)
+	var start_button := _title_action(_t("처음부터", "Start new"))
 	start_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	start_button.pressed.connect(_on_start_pressed.bind(start_button))
-	actions.add_child(start_button)
-	var options := _button(_t("설정", "Settings"), false)
+	column.add_child(start_button)
+	var options := _title_action(_t("설정", "Settings"))
 	options.name = "PlayerSettings"
 	options.pressed.connect(_show_preferences)
-	actions.add_child(options)
-	var guide := _button(_t("도움말", "How to Play"), false)
+	column.add_child(options)
+	var guide := _title_action(_t("도움말", "How to Play"))
 	guide.name = "PlayerGuide"
 	guide.pressed.connect(func(): TutorialOverlay.force_show("story_guide", self))
-	actions.add_child(guide)
-	_refresh_navigation_hint()
+	column.add_child(guide)
+	var language := _title_action(LocaleManager.get_language_display_name(LocaleManager.language) + "  /  Language")
+	language.name = "MenuLanguage"
+	language.pressed.connect(_on_language_button_pressed)
+	column.add_child(language)
 	_focus_later(continue_button if not continue_button.disabled else start_button)
+
+
+func _title_action(caption: String) -> Button:
+	var action := _button(caption, false)
+	action.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	action.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	action.custom_minimum_size = Vector2(218 if _compact else 252, 42 if _compact else 50)
+	action.add_theme_font_size_override("font_size", 18 if _compact else 21)
+	var normal := _panel_style(Color.TRANSPARENT, Color.TRANSPARENT, 0)
+	var selected := normal.duplicate() as StyleBoxFlat
+	selected.bg_color = Color("#161b23d4")
+	selected.border_color = Color("#e6c58e")
+	selected.border_width_left = 3
+	selected.border_width_top = 0
+	selected.border_width_bottom = 0
+	selected.border_width_right = 0
+	action.add_theme_stylebox_override("normal", normal)
+	for state in ["hover", "focus", "pressed"]:
+		action.add_theme_stylebox_override(state, selected)
+	return action
 
 
 func _refresh_navigation_hint() -> void:
 	if not is_instance_valid(_footer):
 		return
 	match _screen:
-		"home":
-			_footer.text = ControllerHints.navigation_hint() if ControllerHints.is_pad_active() else _t("방향키 / D패드 · 이동    Enter / 남쪽 버튼 · 확인", "Arrows / D-pad · Move    Enter / South button · Confirm")
 		"preferences":
 			_footer.text = ControllerHints.navigation_hint(true)
 		"transition":
-			_footer.text = "[%s] %s" % [ControllerHints.south(), _t("다음 장면", "Enter the next scene")] \
-				if ControllerHints.is_pad_active() else _t(
-					"잠시 후 자동 이동 · Enter / 남쪽 버튼으로 바로 시작",
-					"Continues automatically · Enter / South button to start now")
+			var enter := _body.find_child("EnterMonth", true, false) as Button
+			if is_instance_valid(enter):
+				var caption := _t("다음 장면", "Enter the next scene")
+				enter.text = "[%s]  %s" % [ControllerHints.south(), caption] if ControllerHints.is_pad_active() else caption
 
 func _show_preferences() -> void:
 	_set_screen("preferences")
@@ -2303,58 +2327,95 @@ func _show_transition(notice: String = "") -> void:
 	_set_screen("transition")
 	_clear_body()
 	var month := qa_current_month()
-	_title.text = _tf("%d월", "Month %d", month, month)
-	_subtitle.text = _next_scene_title(month)
-	_home_button.visible = false
-	_language_button.visible = false
-	var center := CenterContainer.new()
-	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_body.add_child(center)
-	var panel := PanelContainer.new()
-	panel.custom_minimum_size = Vector2(650 if _compact else 760, 350 if _compact else 410)
-	panel.add_theme_stylebox_override("panel", _panel_style(C_PANEL, C_BORDER))
-	center.add_child(panel)
-	var margin := MarginContainer.new()
-	for side in ["left", "right", "top", "bottom"]:
-		margin.add_theme_constant_override("margin_%s" % side, 18 if _compact else 28)
-	panel.add_child(margin)
-	var column := VBoxContainer.new()
-	column.add_theme_constant_override("separation", 12 if _compact else 16)
-	margin.add_child(column)
-	column.add_child(_label(_t("시간은 멈추지 않는다", "Time does not stop"), 13, C_ACCENT, true))
-	var scene_title := _label(_next_scene_title(month), 25 if _compact else 31, C_TEXT, true)
-	scene_title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	column.add_child(scene_title)
-	var previous: Dictionary = _last_settlement()
-	if not previous.is_empty():
-		_add_asset_progress(column)
-	var transition_copy := _t(
-		"첫 장면이 기다리고 있습니다. 선택은 장면 안에서만 합니다.",
-		"The first scene is waiting. Choices happen only inside it.")
-	if not previous.is_empty():
-		transition_copy = _t(
-			"지난 장면 뒤 네 주가 흘렀습니다. 현금 %s, 몸 %d, 마음 %d. 다음 장면은 이 상태에서 시작합니다.",
-			"Four weeks passed after the last scene. Cash %s, body %d, mind %d. The next scene begins from here.") % [
-			GameState.format_money(float(previous.get("cash_after", GameState.money))),
-			int(previous.get("health_after", GameState.health)),
-			int(previous.get("mental_after", GameState.mental))]
-	var copy := _label(transition_copy, 15 if _compact else 17, C_TEXT)
-	copy.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	copy.custom_minimum_size.y = 76
-	column.add_child(copy)
+	_home_button.hide()
+	_language_button.hide()
+	var roots := _event_ids_for_month(month)
+	if _owes_opening():
+		roots = ["story_flashforward"]
+	var event: Dictionary = DataRegistry.find_event(str(roots.front())) if not roots.is_empty() else {}
+	var backdrop_id := str(event.get("background", ""))
+	if backdrop_id.is_empty():
+		backdrop_id = ImageRegistry.infer_background_id(event, GameState.housing)
+	var art := TextureRect.new()
+	art.name = "MonthPlace"
+	art.texture = ImageRegistry.load_texture(ImageRegistry.get_background(backdrop_id))
+	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_body.add_child(art)
+
+	var gradient := Gradient.new()
+	gradient.offsets = PackedFloat32Array([0.0, 0.35, 0.68, 1.0])
+	gradient.colors = PackedColorArray([Color("#0c101514"), Color("#10161d28"), Color("#0c111bd9"), Color("#090d13fa")])
+	var fade := GradientTexture2D.new()
+	fade.gradient = gradient
+	fade.fill_from = Vector2(0.5, 0.0)
+	fade.fill_to = Vector2(0.5, 1.0)
+	var scrim := TextureRect.new()
+	scrim.texture = fade
+	scrim.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	scrim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	scrim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_body.add_child(scrim)
+
+	var content := VBoxContainer.new()
+	content.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	content.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	content.offset_left = 38 if _compact else 60
+	content.offset_right = -content.offset_left
+	content.offset_bottom = -26 if _compact else -44
+	content.offset_top = content.offset_bottom
+	content.add_theme_constant_override("separation", 7 if _compact else 10)
+	_body.add_child(content)
+	var gold := Color("#ebc694")
+	content.add_child(_label(_tf("%d월", "Month %d", month, month), 21 if _compact else 25, gold, true))
+	var heading := _label(str(event.get("title", "")) if _owes_opening() else _next_scene_title(month),
+			36 if _compact else 48, Color("#fff6e7"), true)
+	heading.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	content.add_child(heading)
+	var rule := ColorRect.new()
+	rule.color = Color("#ccae7970")
+	rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rule.custom_minimum_size.y = 1
+	content.add_child(rule)
+	if not _last_settlement().is_empty():
+		var metrics := HBoxContainer.new()
+		metrics.add_theme_constant_override("separation", 26 if _compact else 44)
+		content.add_child(metrics)
+		_add_month_metric(metrics, _t("순자산", "Net worth"), LocaleManager.format_whole_won(roundi(GameState.get_total_asset_value())), true)
+		_add_month_metric(metrics, _t("현금", "Cash"), GameState.format_money(GameState.money), false)
+		_add_month_metric(metrics, _t("건강", "Health"), str(GameState.health), false)
+		_add_month_metric(metrics, _t("정신력", "Mental"), str(GameState.mental), false)
+		var remaining := maxi(0, roundi(GameState.GANGNAM_TARGET - GameState.get_total_asset_value()))
+		var goal := _label(_tf("30억 원까지 %s", "%s to ₩3 billion",
+				LocaleManager.format_whole_won(remaining), LocaleManager.format_whole_won(remaining)),
+				15 if _compact else 17, C_TEXT)
+		content.add_child(goal)
+		_add_near_goal(content)
 	if not notice.is_empty():
-		var notice_label := _label(notice, 13, C_WARN, true)
-		notice_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		column.add_child(notice_label)
-	var waiting := _label(_t("잠시 후 다음 장면으로 이어집니다.", "The next scene will begin in a moment."), 14 if _compact else 16, C_ACCENT, true)
-	waiting.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	column.add_child(waiting)
-	var enter_button := _button(_t("다음 장면", "Enter the next scene"), true)
-	enter_button.pressed.connect(_launch_story)
-	column.add_child(enter_button)
+		var message := _label(notice, 16, C_WARN)
+		message.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		content.add_child(message)
+	var enter := _button(_t("다음 장면", "Enter the next scene"), false)
+	enter.name = "EnterMonth"
+	enter.size_flags_horizontal = Control.SIZE_SHRINK_END
+	enter.custom_minimum_size = Vector2(176 if _compact else 212, 46 if _compact else 52)
+	enter.pressed.connect(_launch_story, CONNECT_ONE_SHOT)
+	content.add_child(enter)
 	_refresh_navigation_hint()
-	_focus_later(enter_button)
-	_schedule_transition_auto_launch()
+	_focus_later(enter)
+	if _auto_launch_enabled:
+		_schedule_transition_auto_launch()
+
+
+func _add_month_metric(row: HBoxContainer, caption: String, value: String, lead: bool) -> void:
+	var cell := VBoxContainer.new()
+	cell.add_theme_constant_override("separation", 0)
+	row.add_child(cell)
+	cell.add_child(_label(caption, 15 if _compact else 17, Color("#e4d6c2")))
+	var size := (31 if _compact else 38) if lead else (22 if _compact else 26)
+	cell.add_child(_label(value, size, Color("#fff6e7"), true))
 
 
 func _show_recap() -> void:
@@ -2362,7 +2423,7 @@ func _show_recap() -> void:
 	_set_screen("recap")
 	_clear_body()
 	_title.text = _t("여섯 달의 흔적", "What Six Months Left")
-	_subtitle.text = _t("실제로 고른 장면과 남은 상태", "The scenes you chose and the state that remains")
+	_subtitle.text = ""
 	_home_button.visible = true
 	_home_button.text = _t("처음 화면", "Home")
 	_language_button.visible = true
@@ -2422,6 +2483,10 @@ func _show_recap() -> void:
 
 func _add_asset_progress(column: VBoxContainer) -> void:
 	column.add_child(_asset_progress_label())
+	_add_near_goal(column)
+
+
+func _add_near_goal(column: VBoxContainer) -> void:
 	if not _public_demo:
 		return
 	var rung := GameState.get_financial_rung()
@@ -2483,7 +2548,8 @@ func _on_start_pressed(button: Button) -> void:
 		_restart_armed = true
 		button.text = _t("한 번 더 누르면 새로 시작", "Press again to start over")
 		return
-	_start_new_run()
+	if _start_new_run() and _owes_opening():
+		_launch_story()
 
 
 func _on_language_button_pressed() -> void:
@@ -2558,6 +2624,10 @@ func _set_screen(value: String) -> void:
 		# and button that presented it. Navigating away always cancels the arm.
 		_restart_armed = false
 	_screen = value
+	_header.visible = value not in ["home", "transition"]
+	_header_rule.visible = _header.visible
+	_footer.visible = _header.visible
+	_apply_margins()
 	set_meta("order124_screen", value)
 	screen_changed.emit(value)
 
@@ -2628,8 +2698,8 @@ func _apply_margins() -> void:
 	var margin := 12 if _compact else 20
 	# Viewport coordinates already include canvas stretch; window pixels do not.
 	var viewport_size := get_viewport_rect().size
-	var horizontal_margin := maxi(margin, ceili(viewport_size.x * 0.025))
-	var vertical_margin := maxi(margin, ceili(viewport_size.y * 0.025))
+	var horizontal_margin := maxi(margin, ceili(viewport_size.x * 0.025)) if _screen not in ["home", "transition"] else 0
+	var vertical_margin := maxi(margin, ceili(viewport_size.y * 0.025)) if _screen not in ["home", "transition"] else 0
 	for side in ["left", "right"]:
 		_page.add_theme_constant_override("margin_%s" % side, horizontal_margin)
 	for side in ["top", "bottom"]:

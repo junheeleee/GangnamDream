@@ -291,13 +291,6 @@ func _build_splash():
 
 	column.add_child(_title_wordmark(74))
 
-	var premise := Label.new()
-	premise.text = _tr("통장 50만원. 남은 시간 5년.", "KRW 500K. Five years left.")
-	premise.add_theme_font_size_override("font_size", 17)
-	premise.add_theme_color_override("font_color", Color("#aab1ba"))
-	premise.autowrap_mode = TextServer.AUTOWRAP_OFF
-	column.add_child(premise)
-
 	var rule := HSeparator.new()
 	rule.custom_minimum_size = Vector2(320, 1)
 	rule.add_theme_color_override("color", Color("#d8dee8", 0.34))
@@ -408,14 +401,7 @@ func _horizontal_scrim_texture() -> GradientTexture2D:
 	return texture
 
 func _title_wordmark(font_size: int = 66) -> VBoxContainer:
-	var subtitle := LocaleManager.ui(
-		"GANGNAM DREAM", "A KOREAN SOCIAL-REALITY DRAMA")
-	# Keep both demo paths and the historical KO/EN title unchanged.
-	if LocaleManager.language in ["ja", "zh-CN", "zh-TW"] \
-			and BuildFlavorScript.build_flavor_id() == "full" \
-			and ProjectSettings.get_setting("application/run/main_scene", "") != "res://playtests/order124/StoryChoiceM1M6Playtest.tscn":
-		subtitle = _tr("한국 사회의 현실을 그린 드라마", "A KOREAN SOCIAL-REALITY DRAMA")
-	return GangnamWordmarkScript.new(font_size, subtitle)
+	return GangnamWordmarkScript.new(font_size)
 
 func _input(event):
 	ControllerHints.track_input_source(event)
@@ -536,24 +522,6 @@ func _build_ui():
 	fit_title.call()
 	margin.resized.connect(fit_title)
 
-	var premise := Label.new()
-	premise.text = _tr(
-		"김민준, 33세. 통장 50만원. 남은 시간 5년.",
-		"Kim Minjun, 33. KRW 500K. Five years left.")
-	premise.add_theme_font_size_override("font_size", 15)
-	premise.add_theme_color_override("font_color", Color("#b3bac4"))
-	premise.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	premise.custom_minimum_size = Vector2(370, 0)
-	column.add_child(premise)
-
-	var subpremise := Label.new()
-	subpremise.text = _tr(
-		"어떤 사람이 되어 도착할지는, 아직 모른다.",
-		"Who he becomes along the way is still unwritten.")
-	subpremise.add_theme_font_size_override("font_size", 12)
-	subpremise.add_theme_color_override("font_color", Color("#707985"))
-	subpremise.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	column.add_child(subpremise)
 	_add_mod_status_label(column)
 
 	var spacer := Control.new()
@@ -909,12 +877,6 @@ func _open_load_overlay() -> void:
 	title.add_theme_font_size_override("font_size", 24)
 	title.add_theme_color_override("font_color", Color("#eef1f4"))
 	titles.add_child(title)
-	var note := Label.new()
-	note.text = _tr("이어갈 시간을 선택하세요.", "Choose the life you want to continue.")
-	note.add_theme_font_size_override("font_size", 12)
-	note.add_theme_color_override("font_color", Color("#7b8490"))
-	titles.add_child(note)
-
 	var close_btn := Button.new()
 	close_btn.text = "×"
 	close_btn.tooltip_text = _tr("닫기", "Close")

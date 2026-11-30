@@ -10335,7 +10335,7 @@ func _run_story_demo_real_flow_smoke() -> void:
 				get_tree().quit(1)
 				return
 			_on_choice(choice_index)
-			if _pending_after_result \
+			if _pending_after_result and event_id == "arc_temptation_01" \
 					and not bool(flow_state.get(
 						"result_checkpoint_saved", false)):
 				if not _story_demo_result_cold_restart_checkpoint_smoke(
