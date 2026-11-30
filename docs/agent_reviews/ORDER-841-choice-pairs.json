@@ -1898,5 +1898,45 @@
         }
       ]
     }
+  ],
+  "fresh_profile_source_runs": [
+    {
+      "profile_id": "romance_daeun_s01",
+      "candidate_commit": "899c8affea381bf2335b9f887800681605e53b9a",
+      "trace_sha256": "ab75b0932c585553f56a740fee1f6abda85837d07f3a1d4276e8b174ae95a754",
+      "ending": "with_daeun",
+      "last_week": 240,
+      "rhythm_trace_complete": true,
+      "story_events": 254,
+      "errors": [],
+      "captured_landmarks_reached": {
+        "arc_daeun_first_night": 195,
+        "arc_daeun_proposal": 196,
+        "arc_daeun_proposal_answer": 196,
+        "arc_daeun_wedding_day": 200,
+        "arc_daeun_wedding_night": 200,
+        "arc_daeun_wedding_night_choice": 200,
+        "arc_daeun_hometown_2": 214,
+        "arc_daeun_hometown_table_decision": 214
+      }
+    },
+    {
+      "profile_id": "romance_jiyeon_s02",
+      "candidate_commit": "899c8affea381bf2335b9f887800681605e53b9a",
+      "trace_sha256": "e80a1aabed30aa829fed62c16961ed83943721ff617c0a5490e51d96d71bb71e",
+      "ending": "jiyeon_man",
+      "last_week": 240,
+      "rhythm_trace_complete": true,
+      "story_events": 250,
+      "errors": [],
+      "captured_landmarks_reached": {
+        "arc_jiyeon_narrow_room_2": 196,
+        "arc_jiyeon_narrow_room_decision": 196,
+        "arc_jiyeon_wedding_gap": 205,
+        "arc_jiyeon_wedding_night": 206,
+        "arc_jiyeon_wedding_night_choice": 206,
+        "arc_jiyeon_verdict": 228
+      }
+    }
   ]
 }
