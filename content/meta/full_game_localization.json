@@ -112983,10 +112983,6 @@
         "source_sha256": "59fbe182edf7e58f0db649bda6351804ab1574bd408e10a37412dc1bb6cb9058",
         "target_sha256": "09e8e70230c80847dd292799c79c8b9a3d8fda3157d285be10c73a5655cc9b45"
       },
-      "ui:이어갈 시간을 선택하세요.:/이어갈 시간을 선택하세요.": {
-        "source_sha256": "2dd69195d65da64bc212f2282bc77bcb6ce988b9f20e790822e7d67f120262a3",
-        "target_sha256": "29b08f9bd64b820257d97483ba249f54d8c5c4913d73502ec91a14fbf8f95f2e"
-      },
       "ui:이전 버전:/이전 버전": {
         "source_sha256": "63ca564b9e162ff7c8b82f91ce5e36ac77ee0294a7aa34bf8e34b7de65009824",
         "target_sha256": "3c8640493fc42131d15946a7f976e47519ffbebcecbacc8045589486938cdf6f"
@@ -113131,10 +113127,6 @@
         "source_sha256": "b2f377e80f108a2e0ec7488ac18b1a84d2dd63e768febaf717a322566fdc9299",
         "target_sha256": "cc1020bf8c0ecd51025ea7dc763cc2f6bbe20e7069cc467a66f23df7141220ab"
       },
-      "ui:BGM:/BGM": {
-        "source_sha256": "b574eca9320677b4330da87eab4a2d27b6c5b283e9ffbf0dc0d1a77b5bab916a",
-        "target_sha256": "2427b41526043e7ed506de1ba30dadbae17c21383ed8133077745c417946bd23"
-      },
       "ui:게임 엔진·서체·음원의 출처와 라이선스를 확인합니다.:/게임 엔진·서체·음원의 출처와 라이선스를 확인합니다.": {
         "source_sha256": "d9a268258429e833b9b0e57a2b80b4fbb94324d6463808545d9cf20686d4f39a",
         "target_sha256": "b9c8b66fb943efedc13a713271ce5be3cee57cc4b4dfc2021ef758a0e07bb8ba"
@@ -113243,10 +113235,6 @@
         "source_sha256": "ef5166234ff7059c9c35737ef67a592d1d00d4e7f7504e1306b7d2ba1107f15f",
         "target_sha256": "e7a1d04bde42411044b8deb81885df5a3cfe8afc03fd9500a6782c6f62bdd17b"
       },
-      "ui:같은 결말도 곁에 누가 남았는지에 따라 다른 표정을 갖는다.:/같은 결말도 곁에 누가 남았는지에 따라 다른 표정을 갖는다.": {
-        "source_sha256": "1e11d74b4739ea5bc84520bbf1575056c60f414d65a3ed25c43beb2c1f202076",
-        "target_sha256": "333829b1b97f91bd31f770836741ac42465ce1aa492c2d22e47e3de1e1ba73ea"
-      },
       "ui:그 사람들은:/그 사람들은": {
         "source_sha256": "1c8d9e91db8f82b9093113ad63b3d53e849290d93199098189aa0253c4560ef7",
         "target_sha256": "41f138cd3b7fe7457867ff1733bc0c89763a521882e10efe048aa6244a282d7e"
@@ -113314,10 +113302,6 @@
       "ui:마지막 장:/마지막 장": {
         "source_sha256": "95a3b33683033dee3376e5548e6608e1cfb2d7e8c9fa706aa6159122cf09a1ff",
         "target_sha256": "37e444f68d4b1b35dc93c494e08d3c1c5057a3975dc347d2c7a79ddd1865237e"
-      },
-      "ui:마지막 장면:/마지막 장면": {
-        "source_sha256": "0df7bb156651990d245549739cede4b5c6dcc48c4503dc7e63383c52cf81a3bc",
-        "target_sha256": "73472759eb4c07faf254844e0cd0c2aa8654201d7bf3577c425fe9994dc134ef"
       },
       "ui:먼저 연락한 횟수  {n}회:/먼저 연락한 횟수  {n}회": {
         "source_sha256": "040b9b602893f004042c2dad952e2ec6d6a25ed4f5deb21bb524f08fe7987d51",
@@ -113410,10 +113394,6 @@
       "ui:크레딧으로:/크레딧으로": {
         "source_sha256": "5bd30cfe7320e083944b3b420f31aa0adc424236794f738d5f1ecc3a8b8c2137",
         "target_sha256": "93dd04b43dc76437e7c07fcf6b809f0fc140c3a40871498af9ccd5b5357ee264"
-      },
-      "ui:평가 대신, 이 5년이 어디에 남았는지만 적는다.:/평가 대신, 이 5년이 어디에 남았는지만 적는다.": {
-        "source_sha256": "51fea73e5c54709c1e545eec843848f21a774dfddf14accd49b0f57355f794a6",
-        "target_sha256": "ee603a847efc533b87c617203521416205ec9caecb19b3cb8941eb1f75746a6f"
       },
       "ui:후일담:/후일담": {
         "source_sha256": "4ca32f1d934ec6891b5ced200d73c536e41ed14c7d2dca4085ab33ba02054542",
@@ -114727,10 +114707,6 @@
         "source_sha256": "8b10cafa98c31e4e0983827cbbe05e246df0256b51b56269dce420a091824ebe",
         "target_sha256": "3d46c1837e42f130fb48cbaf22c791e758e7eeab43c940b2ea06f3f6a65ce411"
       },
-      "ui:이 게임에는 다음과 같은 내용이 포함됩니다:\n\n• 재정적 어려움과 부채\n• 가족·사회적 압박과 비교\n• 직장 스트레스와 번아웃\n• 정신건강 관련 묘사\n\n강남드림은 현실적인 삶을 다룹니다. 어려운 상황들은 이야기의 일부이며, 권장하는 내용이 아닙니다.:/이 게임에는 다음과 같은 내용이 포함됩니다:\n\n• 재정적 어려움과 부채\n• 가족·사회적 압박과 비교\n• 직장 스트레스와 번아웃\n• 정신건강 관련 묘사\n\n강남드림은 현실적인 삶을 다룹니다. 어려운 상황들은 이야기의 일부이며, 권장하는 내용이 아닙니다.": {
-        "source_sha256": "644bdab252fab1c992288ac1bd881f1caeff4c8c44c9632d6124d29cdbc05ae6",
-        "target_sha256": "a774827cc0f580982dbe148aa53752e50d8e53755fb7c2fcb845d8fde8265b3b"
-      },
       "ui:[color=#4a4a6a]— 꽝 —[/color]:/[color=#4a4a6a]— 꽝 —[~1color]": {
         "source_sha256": "63617f0519fdd1923a7d0fc3ab0e206deaa3ac9618879e92a96034b81ceb3b7b",
         "target_sha256": "e059fa89c50049f9163c72a7dd5ef2e2e1018bb411f20e34810e9b0f38dadec3"
@@ -115219,10 +115195,6 @@
         "source_sha256": "66580701cc66cd978b38354f6a31191f24e6fc2c2a82245c2809a20940362438",
         "target_sha256": "98d474ed651be34a3afb39b1c152a6d629649b48275362dd45dbc6dddcb1b98e"
       },
-      "ui:한국 사회의 현실을 그린 드라마:/한국 사회의 현실을 그린 드라마": {
-        "source_sha256": "a67317d30901b8e8591d9ea0cbbd68c1bff1cd514fc54d45704089fec8eab0d4",
-        "target_sha256": "086de55b387f2e73a4821137345c57767215b490e8cde6fc71d8cfaa3d50b173"
-      },
       "events:arc_y4_year_close_daeun:/description_if_known/father_passed": {
         "source_sha256": "7ebf254ed185b814609dbf11331996642d0e83c467a3bcef5e909863158039c2",
         "target_sha256": "a48dd61ea463b03e47b16faa4c452ec0662f9399890d54c6a44385d2e26fe792"
@@ -115351,14 +115323,6 @@
         "source_sha256": "e3c65322348daf5a73eee3c2ff677f849c585ae9bb87efcf4d18a16a11fc5f3f",
         "target_sha256": "1b15cfa138e49cf146f62639974e54cc05310013ef682fadc5d63b08908bcd07"
       },
-      "events:habit_portfolio_check:/choices/2/result_text": {
-        "source_sha256": "dda999d2350ee6ee8b4d0b81cdd4f5e5c770bb00d9136d4ff3c9fa716de33fdb",
-        "target_sha256": "73fed612b5529c185f1287a6b9951e6320c876d13ab3378f6c3aef094231e4fc"
-      },
-      "events:habit_portfolio_check:/choices/2/text": {
-        "source_sha256": "f34c722ce538b0ed336ab1b9516bdc1896d6b7f20370f730180f2fefdbe68d8a",
-        "target_sha256": "24851d5e4aa9322f9e5c5d1dc603536ecc5b94b43dfe99043bad02f78279c29d"
-      },
       "events:habit_portfolio_check:/description": {
         "source_sha256": "752bce5a7fa9dc68c726b90d0835b85de8a96f08acbe62d71a03e44d976abe99",
         "target_sha256": "1d2f17bb755397b796e97d25b89f0f891788313add5b55e3c7ab5b3d167fe9b5"
@@ -115382,14 +115346,6 @@
       "events:habit_portfolio_regular:/choices/1/text": {
         "source_sha256": "6ee13c5f1d88341b21e369fc816f762304d4bf8e4918247404c49aea5367dd54",
         "target_sha256": "10ea0f97c99c4c200591edb4344cc29f5c02ac15b8bd3e4c60d3042cd08635c0"
-      },
-      "events:habit_portfolio_regular:/choices/2/result_text": {
-        "source_sha256": "391dfaa76ee19bd67edb23f4af8e66c5db36127e8fcbe58544acac80d3087a4c",
-        "target_sha256": "6976633f5fd71ce24b4b5c5c3b4857d8b539e31fe22fe05852aabbc03ff08f41"
-      },
-      "events:habit_portfolio_regular:/choices/2/text": {
-        "source_sha256": "71f08601b3cbc6c7d0a83cecf6c3131d96e0ba40c2e114d6a1b1793024da5448",
-        "target_sha256": "0e39da6481cd1080dfda3f1ab37215b3664fa957e7c8e8a2d7f32f205d8e5c0f"
       },
       "events:habit_portfolio_regular:/description": {
         "source_sha256": "616fc9689ef34f00ac74ffb87f09d78c2c0af3cca82c24f28746b946f90bf368",
@@ -166345,10 +166301,6 @@
         "source_sha256": "59fbe182edf7e58f0db649bda6351804ab1574bd408e10a37412dc1bb6cb9058",
         "target_sha256": "c785aade9816719ca1022389cc4f33980373e38425f05fe7961645b0363491bd"
       },
-      "ui:이어갈 시간을 선택하세요.:/이어갈 시간을 선택하세요.": {
-        "source_sha256": "2dd69195d65da64bc212f2282bc77bcb6ce988b9f20e790822e7d67f120262a3",
-        "target_sha256": "1ac5ce56a74271ac9c936a1f675bc27242980c670a276642e1a6aca9435290c0"
-      },
       "ui:이전 버전:/이전 버전": {
         "source_sha256": "63ca564b9e162ff7c8b82f91ce5e36ac77ee0294a7aa34bf8e34b7de65009824",
         "target_sha256": "0677f6ee23cf988ee4015bfbf482e7be8e97627f3dbb72736570c2f2e6ead895"
@@ -166493,10 +166445,6 @@
         "source_sha256": "b2f377e80f108a2e0ec7488ac18b1a84d2dd63e768febaf717a322566fdc9299",
         "target_sha256": "da23624413918077ebb6950e447d924fb0eef8bf91ff5931db8c6e0838019e89"
       },
-      "ui:BGM:/BGM": {
-        "source_sha256": "b574eca9320677b4330da87eab4a2d27b6c5b283e9ffbf0dc0d1a77b5bab916a",
-        "target_sha256": "8dbdd7e2e12dfc5ded864e65611c8f11616d12ac64416e437c1cc62e8bc0680d"
-      },
       "ui:게임 엔진·서체·음원의 출처와 라이선스를 확인합니다.:/게임 엔진·서체·음원의 출처와 라이선스를 확인합니다.": {
         "source_sha256": "d9a268258429e833b9b0e57a2b80b4fbb94324d6463808545d9cf20686d4f39a",
         "target_sha256": "a8fb3091a1376f4318359b68f3cb69725ecc45dab8d4647ce94467bc958c7047"
@@ -166605,10 +166553,6 @@
         "source_sha256": "ef5166234ff7059c9c35737ef67a592d1d00d4e7f7504e1306b7d2ba1107f15f",
         "target_sha256": "1387e4b32d2f6c9968244e51bd1e4cd9f39fd2ba1ddabd843a4f1dc7f19a1e53"
       },
-      "ui:같은 결말도 곁에 누가 남았는지에 따라 다른 표정을 갖는다.:/같은 결말도 곁에 누가 남았는지에 따라 다른 표정을 갖는다.": {
-        "source_sha256": "1e11d74b4739ea5bc84520bbf1575056c60f414d65a3ed25c43beb2c1f202076",
-        "target_sha256": "d0c88743d9bd141fcb599219c8fd866be9032e5d55416b80dcf1ff80f469d822"
-      },
       "ui:그 사람들은:/그 사람들은": {
         "source_sha256": "1c8d9e91db8f82b9093113ad63b3d53e849290d93199098189aa0253c4560ef7",
         "target_sha256": "588821bc84e35092005908b4b937a72ab9223abb04a1f42d4385a36d97effb7a"
@@ -166676,10 +166620,6 @@
       "ui:마지막 장:/마지막 장": {
         "source_sha256": "95a3b33683033dee3376e5548e6608e1cfb2d7e8c9fa706aa6159122cf09a1ff",
         "target_sha256": "6da1240cbb78d00ea76735fd0e1ee6159ca192430594b21d4fedf9b8f32679fa"
-      },
-      "ui:마지막 장면:/마지막 장면": {
-        "source_sha256": "0df7bb156651990d245549739cede4b5c6dcc48c4503dc7e63383c52cf81a3bc",
-        "target_sha256": "c5f89443016652528cfdf414d3d9285e9d66d8fdc7962a0e89d3f74841c9c120"
       },
       "ui:먼저 연락한 횟수  {n}회:/먼저 연락한 횟수  {n}회": {
         "source_sha256": "040b9b602893f004042c2dad952e2ec6d6a25ed4f5deb21bb524f08fe7987d51",
@@ -166772,10 +166712,6 @@
       "ui:크레딧으로:/크레딧으로": {
         "source_sha256": "5bd30cfe7320e083944b3b420f31aa0adc424236794f738d5f1ecc3a8b8c2137",
         "target_sha256": "e88787552b4628990027013439b260bc2bb15f7dd6620b371e2b46180c06f7ed"
-      },
-      "ui:평가 대신, 이 5년이 어디에 남았는지만 적는다.:/평가 대신, 이 5년이 어디에 남았는지만 적는다.": {
-        "source_sha256": "51fea73e5c54709c1e545eec843848f21a774dfddf14accd49b0f57355f794a6",
-        "target_sha256": "cd8efc643d953b549f9b1d3ff402c8a4c4ee936f6c56eb03407271b5665651e9"
       },
       "ui:후일담:/후일담": {
         "source_sha256": "4ca32f1d934ec6891b5ced200d73c536e41ed14c7d2dca4085ab33ba02054542",
@@ -168381,14 +168317,6 @@
         "source_sha256": "5578b43a10dfec829709d67543175ad441700b5fbcb8b638380da6094a00a1b7",
         "target_sha256": "0ef43121ac9b1286c3f5f361e68668bb475a4d0e5a56283a480c48bf89fd41c2"
       },
-      "ui:김민준, 33세. 통장 50만원. 남은 시간 5년.:/김민준, 33세. 통장 50만원. 남은 시간 5년.": {
-        "source_sha256": "2d954abbdb5c715cfbd01554e2c6ec9b1dda5461cbb9d015e7dee733e4378094",
-        "target_sha256": "6528349f12e72a37af93ce27e0b3d8ecec5b52c23d2d1533aa7aaf1efb682056"
-      },
-      "ui:어떤 사람이 되어 도착할지는, 아직 모른다.:/어떤 사람이 되어 도착할지는, 아직 모른다.": {
-        "source_sha256": "3204a384f9f6b1e9780c47b9e71f6fd7a81d60d190796a9e70ec8b19fba4e76d",
-        "target_sha256": "b23735a08962e29b9982332ff2a4f4f98e20a776137c71845d82f221fcd51032"
-      },
       "ui:최근 기록  ·  %d년 %d월  ·  %s:/최근 기록  ·  %d년 %d월  ·  %s": {
         "source_sha256": "ab5190c5a6de26a82c3851fb2a65d769b0b6c354049bf1a41bd701e07ac2042c",
         "target_sha256": "b65a9bd0b20ee25f6bb39585d66001b44e6e8a9c990f3b01f96e5dc140188e8c"
@@ -168484,10 +168412,6 @@
       "ui:착순 보드:/착순 보드": {
         "source_sha256": "5496224fd7da8041c1feea0726592e7f5ec028cfe3db0b8cb3aea141cb579292",
         "target_sha256": "9a0ce8b8a7a23468052eaaffa661b66e6f5292384940695c92888ca22f6438b6"
-      },
-      "ui:내 베팅 정산표:/내 베팅 정산표": {
-        "source_sha256": "e1df5141facc8c241840f74f1fc4654d9c5b515a9031681ae235c2d4a16aa65e",
-        "target_sha256": "2117dfdd5804656aff8a791e5648695bfa10761b56e00303fb144eb6f806eef4"
       },
       "ui:베팅금  %s   ·   배당금  %s:/베팅금  %s   ·   배당금  %s": {
         "source_sha256": "13eaa664fdb1b2668f482b9b0f4cf64dbe19f946d6c302025c59c5bea0a9ee3f",
@@ -168732,14 +168656,6 @@
       "ui:이해했어요:/이해했어요": {
         "source_sha256": "2c3f3d246d1fa769b9089f72c50c7b7f2396721f804f7f4414fed4725207e10b",
         "target_sha256": "6684eba84298c6c82228979a75c2d82e788b9fd738f1258c9a05947203d3d561"
-      },
-      "ui:콘텐츠 안내:/콘텐츠 안내": {
-        "source_sha256": "11b7ee48b8acfcb9a1fb693d738b9c140597f719bbfffba9686bae7c8ca9ef86",
-        "target_sha256": "4f0e4d4c9d1cbedf83a6a683999e3ed117871223bc8b7f4d64249d7ee3d6e85f"
-      },
-      "ui:이해했습니다 ›:/이해했습니다 ›": {
-        "source_sha256": "f7881846166425219bc185cd4dea8332d7812f5d60cf39bb355570a6b58b1f74",
-        "target_sha256": "3e036fecf069053d7eed96444782ef7ba7d081ba4b0819869bf803c5855c3d08"
       },
       "ui:엔진 %d · 서체 %d패밀리/%d파일 · 오디오 출처 %d개/%d파일:/엔진 %d · 서체 %d패밀리~1%d파일 · 오디오 출처 %d개~1%d파일": {
         "source_sha256": "c617cda4dfeccba4ca26d7809bf463816bec9916b667ca26f462ff9aacd6f208",
@@ -169045,10 +168961,6 @@
         "source_sha256": "501817b0b258035f259c0c8eb7b3f1d04609f88b99e26ffa905e2f3534ef40ad",
         "target_sha256": "695791fcd8e979b073b0c6a8876443579a74b48e0024a74c3768405c880de727"
       },
-      "ui:이번 달 들어온 돈:/이번 달 들어온 돈": {
-        "source_sha256": "a4787a14bf1deee74565b2c95e1207fccee85befade73da2482f1164af3d2106",
-        "target_sha256": "22194a1b2130745a2022f15119a892a762e264897d98b9a4eb8c7f7d03bd33eb"
-      },
       "ui:지출:/지출": {
         "source_sha256": "66b64ea87848aeb3dd1d2b59473f6a2f32e982aed6b7269658f7f962940d2ba6",
         "target_sha256": "e1de98a987805220b65a3d6b2980e4935108f97487cb54c8fdf4ef515b3fafdc"
@@ -169065,10 +168977,6 @@
         "source_sha256": "d08a2c9df25f0d72f7714574c1dd93f45790fa67f08496a957ead1dcdbd13878",
         "target_sha256": "554a05c28924924574fd98e6d431d84742af0e8edc960146d01b7fa0b4faa32f"
       },
-      "ui:현재 위치:/현재 위치": {
-        "source_sha256": "308c3bf9e28311c8d08024feda37387b849284968d8acb308c573c3f69a065b4",
-        "target_sha256": "3c5b7f7b14c5239b411d043fd39e939c1d040811c6112a8dd3998631ba966fd6"
-      },
       "ui:정착 지원금 +30만원이 이번 달 생존을 잠시 밀어줬다.:/정착 지원금 +30만원이 이번 달 생존을 잠시 밀어줬다.": {
         "source_sha256": "8cc22350a7c27b3fd7ad9c2c29e3bee26db7df3e70958a4bc1fcb8b1139df222",
         "target_sha256": "aa0424028b8a7de5e03f14339945b641f19ff96526a1b9920e02c6f842c4dbd9"
@@ -169076,10 +168984,6 @@
       "ui:%s 남음:/%s 남음": {
         "source_sha256": "b55e5aeb1fa4e460a0842dbc7a52750c064575a416f38cfb9d1bc313ef37f1ab",
         "target_sha256": "e4006faf73650d3ad86b3138c49089586deb7fbdba4ad89daee665d6644ec12e"
-      },
-      "ui:이번 달 판정:/이번 달 판정": {
-        "source_sha256": "b953dadc954d0be77fce2a30cea4d38bb48f6e14cb78bc91b8e9b6fbfc9b66a7",
-        "target_sha256": "0a99e44a47a7e93bb31f2a95dafe54e2f751b0fa155bc7494e0d7563c0bd5db9"
       },
       "ui:순이익:/순이익": {
         "source_sha256": "481b99d21ace35f4c7bcb10b44ee8d1fe94a795fe6b7f20a8bc10ac42a983561",
@@ -169112,66 +169016,6 @@
       "ui:이번 달 선택:/이번 달 선택": {
         "source_sha256": "7eee5019c61c9f5ce03a8596c9c03e65263da5470d54a93e23e48d7996453c59",
         "target_sha256": "1aaa3ec7d09a803f899d25a0a49c3fea768f0e2a883d62d65c80609aab6eeb2a"
-      },
-      "ui:투자가 빛을 발하고 있습니다. 포지션을 점검하세요.:/투자가 빛을 발하고 있습니다. 포지션을 점검하세요.": {
-        "source_sha256": "b5ba297bc55624d0218e0c81a647867d69e6d23f2e9197d621bf6f165ed68f98",
-        "target_sha256": "2a86dd1187fbadf2c5b637bd7de10d4ec6cdd4bbdf61aeb205b680137a96f797"
-      },
-      "ui:이런 달이 쌓이면 강남드림이 가까워집니다.:/이런 달이 쌓이면 강남드림이 가까워집니다.": {
-        "source_sha256": "f1083b9ba4037aaca048b175b0630a7b9624cdc59b4ac3391d40549411c0dbf8",
-        "target_sha256": "ae19177939b98790baca947f8622acc768cf46b29af41c053af5712c38ab71fd"
-      },
-      "ui:대박 달!:/대박 달!": {
-        "source_sha256": "87b4a5899e7cf4113c83423c056ad73bed73138afb74152cfb4499ba89a2a107",
-        "target_sha256": "df9d169e5163b069949766aa64cce87304ab2bfa48dc27c6f626dc170a407734"
-      },
-      "ui:수입과 투자 모두 순조롭습니다.:/수입과 투자 모두 순조롭습니다.": {
-        "source_sha256": "b76f37ff8171694d0e520207f662a443a13879ebc3a3906c8950d5fb0f4b2709",
-        "target_sha256": "4628b17889005d8af29411bd81f4dae7e7ca1aab5f16a71c0359fc3cbdb7eea4"
-      },
-      "ui:꾸준히 이 방향으로 가면 됩니다.:/꾸준히 이 방향으로 가면 됩니다.": {
-        "source_sha256": "e2a5efd59ee4c2256e03f8364b87f026c023970c3f4a740561a63454ab8dd043",
-        "target_sha256": "f4528f2300c382719ea86d690982ebe2230e79f6c2fc0f1e76f6321de41d853d"
-      },
-      "ui:잘 했습니다:/잘 했습니다": {
-        "source_sha256": "431bedca3b5df413f5c5a5a146a45d297bc0b3b4a0d311be7f6a07bc15ca8691",
-        "target_sha256": "003d3627f1e9a391e7049e042ad305d8fbc58dfe858f08e62c808a6fbf77a6b9"
-      },
-      "ui:버티는 달:/버티는 달": {
-        "source_sha256": "0513ccb21db4f9adcdf07cd68a4cfd2212b803a7b075040c8598a8a6aa620169",
-        "target_sha256": "e39a88f0ee50974dfd516b4f5bc930a215b42c4fc32ccdf5a82f14810ccd9d4a"
-      },
-      "ui:아직 초반입니다. 취업과 저축이 최우선입니다.:/아직 초반입니다. 취업과 저축이 최우선입니다.": {
-        "source_sha256": "2aa6ecbf07314ae2610f96bd7dbc6eb2172866fd88e4db35533029271fb38114",
-        "target_sha256": "a1908be553dca0a6d06e9649235481dfbec864a717786047644654bb1b0f9eda"
-      },
-      "ui:평범한 달:/평범한 달": {
-        "source_sha256": "41ab57e9f06aa98393a13d1bb6560ad7c0c4741c3987a707a13965f2e4d73d78",
-        "target_sha256": "db7fa758b009fd00c13856c44b3d4c5c2c0e165451c5d26c19eeb32e8f8eb938"
-      },
-      "ui:흑자 유지 중. 투자로 자산을 늘릴 타이밍을 찾아보세요.:/흑자 유지 중. 투자로 자산을 늘릴 타이밍을 찾아보세요.": {
-        "source_sha256": "f5559c953ef1d6b4250979ab85fef92d6388b91a32f0e8f8381fd1f27c9f769d",
-        "target_sha256": "a7c85e08889dcf67c2f04c138fba59d186cc9e33c7fa95ce8a59c5ae39d827da"
-      },
-      "ui:어려운 달이었지만 쓰러지지 않았습니다.:/어려운 달이었지만 쓰러지지 않았습니다.": {
-        "source_sha256": "d88a64c5234fdf6a0e7417b6e8c84839b3b352eac5e462515e3b977031d10d92",
-        "target_sha256": "8b3743be6964e1916739d2145145e84931ec699d99634ecd78f516f6fbd7bcdf"
-      },
-      "ui:이 경험이 더 단단하게 만들어줄 겁니다.:/이 경험이 더 단단하게 만들어줄 겁니다.": {
-        "source_sha256": "16917f9e28a82bb581536bad590906121918217f6523208bb5e5c35dec25d3a7",
-        "target_sha256": "f72d203c183951818a345477f0b880b1441dd42eb5c930ac7ec9c0d4ac8237fc"
-      },
-      "ui:힘든 달:/힘든 달": {
-        "source_sha256": "b2da16709dd5934ac963f4d3f31b04899d6457f59e3f449ed3bcac55d832f8e2",
-        "target_sha256": "17ff883170e68c995e1d458780ec84b0f6174e86d80d57b4d38daee78051c8ea"
-      },
-      "ui:지금 방향을 바꾸지 않으면 무너집니다.:/지금 방향을 바꾸지 않으면 무너집니다.": {
-        "source_sha256": "9e546e02e41d1b4e0e97f907e7c9e084e33a36884ed25bb016a939eec2dd44b7",
-        "target_sha256": "00e4f7ce1a89b46ef94c33a720a09f0270a8b0dbfa22995a3e0f95bc03832a66"
-      },
-      "ui:위기 상황:/위기 상황": {
-        "source_sha256": "9189128e42b4a90bee156ba58b9bcd47bfa51f3c126a267231e4a57e75dea6d9",
-        "target_sha256": "37776d921fa13299e2d4db2c0e46a51ef6e5ed825dc5cc874bd1e246a757937f"
       },
       "ui:경고:/경고": {
         "source_sha256": "ad0742e4a56b9d56bb3b15d0c2e03f3a529d50cb01fde5244fc275ce9630d05b",
@@ -169289,10 +169133,6 @@
         "source_sha256": "f8d872499759dc5d76884d8c38db3835d9a9ac2cbae6b7faaf7ae0b831429f37",
         "target_sha256": "febfd4ef2ce44f05bc846c100e7c8378b5d2776c4f436c00839d964607b3e65a"
       },
-      "ui:이 게임에는 다음과 같은 내용이 포함됩니다:\n\n• 재정적 어려움과 부채\n• 가족·사회적 압박과 비교\n• 직장 스트레스와 번아웃\n• 정신건강 관련 묘사\n\n강남드림은 현실적인 삶을 다룹니다. 어려운 상황들은 이야기의 일부이며, 권장하는 내용이 아닙니다.:/이 게임에는 다음과 같은 내용이 포함됩니다:\n\n• 재정적 어려움과 부채\n• 가족·사회적 압박과 비교\n• 직장 스트레스와 번아웃\n• 정신건강 관련 묘사\n\n강남드림은 현실적인 삶을 다룹니다. 어려운 상황들은 이야기의 일부이며, 권장하는 내용이 아닙니다.": {
-        "source_sha256": "644bdab252fab1c992288ac1bd881f1caeff4c8c44c9632d6124d29cdbc05ae6",
-        "target_sha256": "9855ea87a458857fc3a60909b064608c75006c20f372f1b221292c52596bd307"
-      },
       "ui:다은과 사는 신혼집:/다은과 사는 신혼집": {
         "source_sha256": "904d931b58f9562e11a04804f8914c76f698c6a2551621690c51c84015dfbf97",
         "target_sha256": "d9912cd299526e1032e5223183400f3d791cbc1ff7b7e93a12ff81d0184cb539"
@@ -169320,10 +169160,6 @@
       "ui:라이선스 전문을 불러오지 못했습니다.:/라이선스 전문을 불러오지 못했습니다.": {
         "source_sha256": "fecb4fe7244716d10b135a65f0b3a45440964afb08f737a0e918c974eaae70d7",
         "target_sha256": "096717fb08530a2d98d8618853871530f937ac81cd9e5c45fc2fa86135aed962"
-      },
-      "ui:자산이 %s 늘었습니다. 이 흐름을 유지하세요.:/자산이 %s 늘었습니다. 이 흐름을 유지하세요.": {
-        "source_sha256": "470b29bac90c6926ff9b6d5cf660c4aadbdfb9a406d1afe55d762ed2923ebd13",
-        "target_sha256": "b9dcbb1762c9bd8f5d44718f44c918a763f4ded82629965c34e91c0b170181b5"
       },
       "ui:  [color=#6a7080](안목이 낮아 진위를 가늠하기 어렵다)[/color]:/  [color=#6a7080](안목이 낮아 진위를 가늠하기 어렵다)[~1color]": {
         "source_sha256": "619ce65c0ad0108b1e826779a2696ed98e73994f19d89ef821a0125cce79bf2a",
@@ -172953,10 +172789,6 @@
         "source_sha256": "359fbbfe9b7db1b63c8ea4b1defb8ff4cd8f629026da5611e918c7b1c85ee60f",
         "target_sha256": "9ea32aa0b352bb7cb407220f9fa0fff4ebb2c790867daeba1200c66a67bf4d1e"
       },
-      "ui:처음 왔군요.\n화려한 조명과 기계음이 섞인 공간 — 이곳이 정선 카지노입니다.:/처음 왔군요.\n화려한 조명과 기계음이 섞인 공간 — 이곳이 정선 카지노입니다.": {
-        "source_sha256": "b019aa29d4eb8d73b0d92b4cd0d0b73b128f64857190fa026ccabd1f3b17396a",
-        "target_sha256": "7eba84610cf6ae93fdaa74da74e3f9d494d3e3849a8ed6ff0037aa5f794040e0"
-      },
       "ui:가격 기록 축적 중입니다.:/가격 기록 축적 중입니다.": {
         "source_sha256": "4e6583e389a8d41acd020fc0e7d9dba754f7598960bd4d6a9c9839520fcc930f",
         "target_sha256": "1eafbedc9029adfb7824e287d4a3b590fd6d90aa90dac21c1c00c2bc10d58d9a"
@@ -174973,18 +174805,6 @@
         "source_sha256": "7e4fc99c8212b7a9ab8f31f8a169cec50e58e58cfeefdc594874ee8a84448d50",
         "target_sha256": "593c35061235d6a86f69d28a120b3c078075cc1208cf380b213439d1cb63da8b"
       },
-      "ui:📈 [b]%s[/b] 매수  %s:/📈 [b]%s[~1b] 매수  %s": {
-        "source_sha256": "15a0fad0440704055ed6e312ecfaa466f845a04a13b19830a65ac1da20351057",
-        "target_sha256": "d9f6a0a0f18cc243ae86128128c6312623f299bc9c626f06c2a199d40ef8c4a5"
-      },
-      "ui:📉 %s 매도  %s  (%+.1f%%):/📉 %s 매도  %s  (%+.1f%%)": {
-        "source_sha256": "b5f0573b890d2377c3eb9ba266fce84b6433288dce49aefbbf31c668ba5689f2",
-        "target_sha256": "142853515da31e40c4a726a6ca857aef4c4ca8141a0a506fd50baa4bc033afa7"
-      },
-      "ui:📉 %s 매도  +%s  (%+.1f%%):/📉 %s 매도  +%s  (%+.1f%%)": {
-        "source_sha256": "c9648c6535c725026618ec8b97cc97d41a76a683b812e2b3a39b13641649bb93",
-        "target_sha256": "cf1703e6efe21d6ecac27c47ad05145da0200fbd5aeffd51b51f4afaca8e7f12"
-      },
       "ui:🔴 하락장:/🔴 하락장": {
         "source_sha256": "3bb2be4b7863da71b268bf18df375888d2aa799c5458686b58128ea258d20b26",
         "target_sha256": "38189f52c037da559deb00ec51e539d7aea06cabdbcf1aaa71a458674ace74bc"
@@ -175353,10 +175173,6 @@
         "source_sha256": "66580701cc66cd978b38354f6a31191f24e6fc2c2a82245c2809a20940362438",
         "target_sha256": "9918c53614f78b2edc6b27a8a42f3fe312e9440329602b300998f6bfc005a4f9"
       },
-      "ui:한국 사회의 현실을 그린 드라마:/한국 사회의 현실을 그린 드라마": {
-        "source_sha256": "a67317d30901b8e8591d9ea0cbbd68c1bff1cd514fc54d45704089fec8eab0d4",
-        "target_sha256": "678dfdcfdc16d20da20965ee1c5e83fe791bd5a32ff0cee2f654db4fa58750b8"
-      },
       "events:arc_y4_year_close_daeun:/description_if_known/father_passed": {
         "source_sha256": "7ebf254ed185b814609dbf11331996642d0e83c467a3bcef5e909863158039c2",
         "target_sha256": "7aeac98733e8b92e140c5c2093d51042679a46e8821ec0946e09c97693dfa84b"
@@ -175485,14 +175301,6 @@
         "source_sha256": "e3c65322348daf5a73eee3c2ff677f849c585ae9bb87efcf4d18a16a11fc5f3f",
         "target_sha256": "a6e6b24c1de843945fcf68237ff0d986a2052d398be893602da0dbe5aa098130"
       },
-      "events:habit_portfolio_check:/choices/2/result_text": {
-        "source_sha256": "dda999d2350ee6ee8b4d0b81cdd4f5e5c770bb00d9136d4ff3c9fa716de33fdb",
-        "target_sha256": "b1d216b247b75636be7161baa5c1d320859c98a903045130e4a7d772c377b85c"
-      },
-      "events:habit_portfolio_check:/choices/2/text": {
-        "source_sha256": "f34c722ce538b0ed336ab1b9516bdc1896d6b7f20370f730180f2fefdbe68d8a",
-        "target_sha256": "45bdd041c9571d4c1dd2b004f3b80f230b61e995cce233b4cd6efdd0d67ad3c3"
-      },
       "events:habit_portfolio_check:/description": {
         "source_sha256": "752bce5a7fa9dc68c726b90d0835b85de8a96f08acbe62d71a03e44d976abe99",
         "target_sha256": "6dd59aab292ff510f188a380e660992431d740569c7eca0f1a620a4fe22f03b3"
@@ -175516,14 +175324,6 @@
       "events:habit_portfolio_regular:/choices/1/text": {
         "source_sha256": "6ee13c5f1d88341b21e369fc816f762304d4bf8e4918247404c49aea5367dd54",
         "target_sha256": "d8a38f3cd48ea5586042534755124d59cf847e9b7a27fda3ae4c552f70adc761"
-      },
-      "events:habit_portfolio_regular:/choices/2/result_text": {
-        "source_sha256": "391dfaa76ee19bd67edb23f4af8e66c5db36127e8fcbe58544acac80d3087a4c",
-        "target_sha256": "090e7c28a8e7f85ee9145eb02843feb6d393b1b07a6138043ef01448d5e67475"
-      },
-      "events:habit_portfolio_regular:/choices/2/text": {
-        "source_sha256": "71f08601b3cbc6c7d0a83cecf6c3131d96e0ba40c2e114d6a1b1793024da5448",
-        "target_sha256": "754dcff2283e337609204350b2977132254207d469139a7ba24d9fa6efe611a6"
       },
       "events:habit_portfolio_regular:/description": {
         "source_sha256": "616fc9689ef34f00ac74ffb87f09d78c2c0af3cca82c24f28746b946f90bf368",
@@ -226479,10 +226279,6 @@
         "source_sha256": "59fbe182edf7e58f0db649bda6351804ab1574bd408e10a37412dc1bb6cb9058",
         "target_sha256": "9e922d5e8b1ec37124cb95185f56b25b32f8ac5f49c833aeae0a68be35c10f6f"
       },
-      "ui:이어갈 시간을 선택하세요.:/이어갈 시간을 선택하세요.": {
-        "source_sha256": "2dd69195d65da64bc212f2282bc77bcb6ce988b9f20e790822e7d67f120262a3",
-        "target_sha256": "a5c501798ff08a0943a325dd2caae4778d3f7861b9ff40d3d0ed39ee5a572bc7"
-      },
       "ui:이전 버전:/이전 버전": {
         "source_sha256": "63ca564b9e162ff7c8b82f91ce5e36ac77ee0294a7aa34bf8e34b7de65009824",
         "target_sha256": "6472d83b425a1834904db9d12977f274c86bdf8cda78ed85d471bb3af54facae"
@@ -226627,10 +226423,6 @@
         "source_sha256": "b2f377e80f108a2e0ec7488ac18b1a84d2dd63e768febaf717a322566fdc9299",
         "target_sha256": "cc1020bf8c0ecd51025ea7dc763cc2f6bbe20e7069cc467a66f23df7141220ab"
       },
-      "ui:BGM:/BGM": {
-        "source_sha256": "b574eca9320677b4330da87eab4a2d27b6c5b283e9ffbf0dc0d1a77b5bab916a",
-        "target_sha256": "2427b41526043e7ed506de1ba30dadbae17c21383ed8133077745c417946bd23"
-      },
       "ui:게임 엔진·서체·음원의 출처와 라이선스를 확인합니다.:/게임 엔진·서체·음원의 출처와 라이선스를 확인합니다.": {
         "source_sha256": "d9a268258429e833b9b0e57a2b80b4fbb94324d6463808545d9cf20686d4f39a",
         "target_sha256": "2b910e599df65444a20393b6a2ab2b8a1400ee7bc21ab996ea159f3d5b1fb775"
@@ -226739,10 +226531,6 @@
         "source_sha256": "ef5166234ff7059c9c35737ef67a592d1d00d4e7f7504e1306b7d2ba1107f15f",
         "target_sha256": "762afdb4473ec66c5149276d8c371a241e7bfb48296f58677cc3ad0a83675c48"
       },
-      "ui:같은 결말도 곁에 누가 남았는지에 따라 다른 표정을 갖는다.:/같은 결말도 곁에 누가 남았는지에 따라 다른 표정을 갖는다.": {
-        "source_sha256": "1e11d74b4739ea5bc84520bbf1575056c60f414d65a3ed25c43beb2c1f202076",
-        "target_sha256": "5d65b262dd24c5b8b8a7fea473569e248dcc0bc0503d5c5552c7c1edd0629275"
-      },
       "ui:그 사람들은:/그 사람들은": {
         "source_sha256": "1c8d9e91db8f82b9093113ad63b3d53e849290d93199098189aa0253c4560ef7",
         "target_sha256": "588821bc84e35092005908b4b937a72ab9223abb04a1f42d4385a36d97effb7a"
@@ -226810,10 +226598,6 @@
       "ui:마지막 장:/마지막 장": {
         "source_sha256": "95a3b33683033dee3376e5548e6608e1cfb2d7e8c9fa706aa6159122cf09a1ff",
         "target_sha256": "eabc631fba7ea863607af346a596699acfabb9d0514d6f4be1a4c927ff81b643"
-      },
-      "ui:마지막 장면:/마지막 장면": {
-        "source_sha256": "0df7bb156651990d245549739cede4b5c6dcc48c4503dc7e63383c52cf81a3bc",
-        "target_sha256": "d2935e0becc59e930b9c8c27d5e6034b348f1a1d19622a8e8ee69aed96477153"
       },
       "ui:먼저 연락한 횟수  {n}회:/먼저 연락한 횟수  {n}회": {
         "source_sha256": "040b9b602893f004042c2dad952e2ec6d6a25ed4f5deb21bb524f08fe7987d51",
@@ -226906,10 +226690,6 @@
       "ui:크레딧으로:/크레딧으로": {
         "source_sha256": "5bd30cfe7320e083944b3b420f31aa0adc424236794f738d5f1ecc3a8b8c2137",
         "target_sha256": "1a8fe093d7d1a7e6e7358a8b0cd3c08c22771e82fc317154cda1e643851609a1"
-      },
-      "ui:평가 대신, 이 5년이 어디에 남았는지만 적는다.:/평가 대신, 이 5년이 어디에 남았는지만 적는다.": {
-        "source_sha256": "51fea73e5c54709c1e545eec843848f21a774dfddf14accd49b0f57355f794a6",
-        "target_sha256": "e6ea4ae62a4afc2c6b70977c2202638bc60875922093a4bd03401412b2822af4"
       },
       "ui:후일담:/후일담": {
         "source_sha256": "4ca32f1d934ec6891b5ced200d73c536e41ed14c7d2dca4085ab33ba02054542",
@@ -228515,14 +228295,6 @@
         "source_sha256": "5578b43a10dfec829709d67543175ad441700b5fbcb8b638380da6094a00a1b7",
         "target_sha256": "f1cfbd72c7049deec2e8c8476506d6bc173641071626ccf2063132a09c83c9f4"
       },
-      "ui:김민준, 33세. 통장 50만원. 남은 시간 5년.:/김민준, 33세. 통장 50만원. 남은 시간 5년.": {
-        "source_sha256": "2d954abbdb5c715cfbd01554e2c6ec9b1dda5461cbb9d015e7dee733e4378094",
-        "target_sha256": "bdfe6dd896ac8a89de44127b67d0f9e89fdf1786548226fede3bcf6dc14b96b9"
-      },
-      "ui:어떤 사람이 되어 도착할지는, 아직 모른다.:/어떤 사람이 되어 도착할지는, 아직 모른다.": {
-        "source_sha256": "3204a384f9f6b1e9780c47b9e71f6fd7a81d60d190796a9e70ec8b19fba4e76d",
-        "target_sha256": "80cdd36fe3722680b4f4028670672d19b0eecd83890ea9a8a54f61e6c0f02ca5"
-      },
       "ui:최근 기록  ·  %d년 %d월  ·  %s:/최근 기록  ·  %d년 %d월  ·  %s": {
         "source_sha256": "ab5190c5a6de26a82c3851fb2a65d769b0b6c354049bf1a41bd701e07ac2042c",
         "target_sha256": "904c7ce1d3022329d9bbbcc6bf3571148cf7df05c225905c377d4d03442bf6b7"
@@ -228618,10 +228390,6 @@
       "ui:착순 보드:/착순 보드": {
         "source_sha256": "5496224fd7da8041c1feea0726592e7f5ec028cfe3db0b8cb3aea141cb579292",
         "target_sha256": "bc8d8ae7c78a2ce7170bc0bcbe395548b320dfd7de12d72113ba0b4870fcc677"
-      },
-      "ui:내 베팅 정산표:/내 베팅 정산표": {
-        "source_sha256": "e1df5141facc8c241840f74f1fc4654d9c5b515a9031681ae235c2d4a16aa65e",
-        "target_sha256": "e30493c5ee7ce71e7035d7c4fe4f9041c80916977f2b541eaf74661508d3092b"
       },
       "ui:베팅금  %s   ·   배당금  %s:/베팅금  %s   ·   배당금  %s": {
         "source_sha256": "13eaa664fdb1b2668f482b9b0f4cf64dbe19f946d6c302025c59c5bea0a9ee3f",
@@ -228866,14 +228634,6 @@
       "ui:이해했어요:/이해했어요": {
         "source_sha256": "2c3f3d246d1fa769b9089f72c50c7b7f2396721f804f7f4414fed4725207e10b",
         "target_sha256": "8b38351fdc17070c2dc2a00180d75a2df5101a361f1a9c7aa13ef989addb7201"
-      },
-      "ui:콘텐츠 안내:/콘텐츠 안내": {
-        "source_sha256": "11b7ee48b8acfcb9a1fb693d738b9c140597f719bbfffba9686bae7c8ca9ef86",
-        "target_sha256": "b4e7acf8cf7c601eadc5fa672b1218ddc49c37466edeb7c3eb5b6d3596492162"
-      },
-      "ui:이해했습니다 ›:/이해했습니다 ›": {
-        "source_sha256": "f7881846166425219bc185cd4dea8332d7812f5d60cf39bb355570a6b58b1f74",
-        "target_sha256": "84327191b4018326c297eddb5882855a980aeca406145c778c02149fcaa4cd11"
       },
       "ui:엔진 %d · 서체 %d패밀리/%d파일 · 오디오 출처 %d개/%d파일:/엔진 %d · 서체 %d패밀리~1%d파일 · 오디오 출처 %d개~1%d파일": {
         "source_sha256": "c617cda4dfeccba4ca26d7809bf463816bec9916b667ca26f462ff9aacd6f208",
@@ -229179,10 +228939,6 @@
         "source_sha256": "501817b0b258035f259c0c8eb7b3f1d04609f88b99e26ffa905e2f3534ef40ad",
         "target_sha256": "695791fcd8e979b073b0c6a8876443579a74b48e0024a74c3768405c880de727"
       },
-      "ui:이번 달 들어온 돈:/이번 달 들어온 돈": {
-        "source_sha256": "a4787a14bf1deee74565b2c95e1207fccee85befade73da2482f1164af3d2106",
-        "target_sha256": "e07eb67ac973bdfe98748605c23deb818a288732ff163e304963204fc9752c42"
-      },
       "ui:지출:/지출": {
         "source_sha256": "66b64ea87848aeb3dd1d2b59473f6a2f32e982aed6b7269658f7f962940d2ba6",
         "target_sha256": "e1de98a987805220b65a3d6b2980e4935108f97487cb54c8fdf4ef515b3fafdc"
@@ -229199,10 +228955,6 @@
         "source_sha256": "d08a2c9df25f0d72f7714574c1dd93f45790fa67f08496a957ead1dcdbd13878",
         "target_sha256": "1c9c18658e0083bfbf129e3fa05001dad5a2a370ed131b4a884bae6bfa6b4feb"
       },
-      "ui:현재 위치:/현재 위치": {
-        "source_sha256": "308c3bf9e28311c8d08024feda37387b849284968d8acb308c573c3f69a065b4",
-        "target_sha256": "2510c204e2d5d810bac4d03a4ce2828ad8a5dec94344404c4cda4465cf6c187b"
-      },
       "ui:정착 지원금 +30만원이 이번 달 생존을 잠시 밀어줬다.:/정착 지원금 +30만원이 이번 달 생존을 잠시 밀어줬다.": {
         "source_sha256": "8cc22350a7c27b3fd7ad9c2c29e3bee26db7df3e70958a4bc1fcb8b1139df222",
         "target_sha256": "94cfcc5dde905d3dcce907fdc7c9febfce24d816bb5d5b6bd9f421d9b548b395"
@@ -229210,10 +228962,6 @@
       "ui:%s 남음:/%s 남음": {
         "source_sha256": "b55e5aeb1fa4e460a0842dbc7a52750c064575a416f38cfb9d1bc313ef37f1ab",
         "target_sha256": "798cce6fde95b6864c1e5743beda20dd3e4ea17c1da4b2a5a4840bf690339832"
-      },
-      "ui:이번 달 판정:/이번 달 판정": {
-        "source_sha256": "b953dadc954d0be77fce2a30cea4d38bb48f6e14cb78bc91b8e9b6fbfc9b66a7",
-        "target_sha256": "6d91a91350dfb8d5a9966b612b8c360ab346277a1943ae56eba6c5c91d09a8aa"
       },
       "ui:순이익:/순이익": {
         "source_sha256": "481b99d21ace35f4c7bcb10b44ee8d1fe94a795fe6b7f20a8bc10ac42a983561",
@@ -229246,66 +228994,6 @@
       "ui:이번 달 선택:/이번 달 선택": {
         "source_sha256": "7eee5019c61c9f5ce03a8596c9c03e65263da5470d54a93e23e48d7996453c59",
         "target_sha256": "c45d473572f413d02a387fcc337a2d56a9deb24cc8f8425176d355d2bd664682"
-      },
-      "ui:투자가 빛을 발하고 있습니다. 포지션을 점검하세요.:/투자가 빛을 발하고 있습니다. 포지션을 점검하세요.": {
-        "source_sha256": "b5ba297bc55624d0218e0c81a647867d69e6d23f2e9197d621bf6f165ed68f98",
-        "target_sha256": "944f97920fd2fc5fdb00c0583d4e928a4975581ac14b42445cba5fb59b5026a7"
-      },
-      "ui:이런 달이 쌓이면 강남드림이 가까워집니다.:/이런 달이 쌓이면 강남드림이 가까워집니다.": {
-        "source_sha256": "f1083b9ba4037aaca048b175b0630a7b9624cdc59b4ac3391d40549411c0dbf8",
-        "target_sha256": "4066af121bfb1acd0529ab17e84593119c9cdf5a220b31c86fcd0838fdd35bb0"
-      },
-      "ui:대박 달!:/대박 달!": {
-        "source_sha256": "87b4a5899e7cf4113c83423c056ad73bed73138afb74152cfb4499ba89a2a107",
-        "target_sha256": "c54fbc2522e6cc435a10962d9d11c9b12ab12d625753bd83cd909a54bd187d41"
-      },
-      "ui:수입과 투자 모두 순조롭습니다.:/수입과 투자 모두 순조롭습니다.": {
-        "source_sha256": "b76f37ff8171694d0e520207f662a443a13879ebc3a3906c8950d5fb0f4b2709",
-        "target_sha256": "2ee359c04f4d605e174d9e8e81286d3c92fc6984cf4a534704855ed1adc7cb51"
-      },
-      "ui:꾸준히 이 방향으로 가면 됩니다.:/꾸준히 이 방향으로 가면 됩니다.": {
-        "source_sha256": "e2a5efd59ee4c2256e03f8364b87f026c023970c3f4a740561a63454ab8dd043",
-        "target_sha256": "31787288de5509f8e24bf2252f86202b55ec1ccb91967b63fc74f27bb134c7d1"
-      },
-      "ui:잘 했습니다:/잘 했습니다": {
-        "source_sha256": "431bedca3b5df413f5c5a5a146a45d297bc0b3b4a0d311be7f6a07bc15ca8691",
-        "target_sha256": "8c6995e3ae1141d5b00a82ba5576cb35ef2ec46b095685d73ac5dbafe2534f61"
-      },
-      "ui:버티는 달:/버티는 달": {
-        "source_sha256": "0513ccb21db4f9adcdf07cd68a4cfd2212b803a7b075040c8598a8a6aa620169",
-        "target_sha256": "1e5f37af97858ce67daa013f506cf7562d13af3e20335f73e4b693e48f9c1551"
-      },
-      "ui:아직 초반입니다. 취업과 저축이 최우선입니다.:/아직 초반입니다. 취업과 저축이 최우선입니다.": {
-        "source_sha256": "2aa6ecbf07314ae2610f96bd7dbc6eb2172866fd88e4db35533029271fb38114",
-        "target_sha256": "8eef3ecc9d3f09d7968800c06c5bd4c8d94e543de4e64c0fa73d58c7e515bac5"
-      },
-      "ui:평범한 달:/평범한 달": {
-        "source_sha256": "41ab57e9f06aa98393a13d1bb6560ad7c0c4741c3987a707a13965f2e4d73d78",
-        "target_sha256": "b39f8e39e0578e6de89dfb3c089e26db6bc06d1b4ad051f3b3efa333d1f45ff3"
-      },
-      "ui:흑자 유지 중. 투자로 자산을 늘릴 타이밍을 찾아보세요.:/흑자 유지 중. 투자로 자산을 늘릴 타이밍을 찾아보세요.": {
-        "source_sha256": "f5559c953ef1d6b4250979ab85fef92d6388b91a32f0e8f8381fd1f27c9f769d",
-        "target_sha256": "33cea674c155ff6aad9aba8cd169bf21e221b368cf1674597af9aaaf762d8a70"
-      },
-      "ui:어려운 달이었지만 쓰러지지 않았습니다.:/어려운 달이었지만 쓰러지지 않았습니다.": {
-        "source_sha256": "d88a64c5234fdf6a0e7417b6e8c84839b3b352eac5e462515e3b977031d10d92",
-        "target_sha256": "a3abe42810a417536a344e97a87571369139790a95596485e19a64138c2575b9"
-      },
-      "ui:이 경험이 더 단단하게 만들어줄 겁니다.:/이 경험이 더 단단하게 만들어줄 겁니다.": {
-        "source_sha256": "16917f9e28a82bb581536bad590906121918217f6523208bb5e5c35dec25d3a7",
-        "target_sha256": "bf830b09474f2d538a62aaaffa140b905de8f298950217c4008b3bdc57e9f871"
-      },
-      "ui:힘든 달:/힘든 달": {
-        "source_sha256": "b2da16709dd5934ac963f4d3f31b04899d6457f59e3f449ed3bcac55d832f8e2",
-        "target_sha256": "fe47dc89393834e2e22d09d34073fb125f6a1f632cb894b79707a16115ab62cc"
-      },
-      "ui:지금 방향을 바꾸지 않으면 무너집니다.:/지금 방향을 바꾸지 않으면 무너집니다.": {
-        "source_sha256": "9e546e02e41d1b4e0e97f907e7c9e084e33a36884ed25bb016a939eec2dd44b7",
-        "target_sha256": "294fe245513e37c7a8595ef40a1f48ce385bbc7b3350fc4e4daf8a2260550e79"
-      },
-      "ui:위기 상황:/위기 상황": {
-        "source_sha256": "9189128e42b4a90bee156ba58b9bcd47bfa51f3c126a267231e4a57e75dea6d9",
-        "target_sha256": "df6b6b2c22f1ee83c08a38ea9340110d74721fedacbbec72216df8fb31203489"
       },
       "ui:경고:/경고": {
         "source_sha256": "ad0742e4a56b9d56bb3b15d0c2e03f3a529d50cb01fde5244fc275ce9630d05b",
@@ -229423,10 +229111,6 @@
         "source_sha256": "f8d872499759dc5d76884d8c38db3835d9a9ac2cbae6b7faaf7ae0b831429f37",
         "target_sha256": "279faca75198ba2ddd7a56b46200c4b61d8e8223e97af7b7dc82320b5aa33d7a"
       },
-      "ui:이 게임에는 다음과 같은 내용이 포함됩니다:\n\n• 재정적 어려움과 부채\n• 가족·사회적 압박과 비교\n• 직장 스트레스와 번아웃\n• 정신건강 관련 묘사\n\n강남드림은 현실적인 삶을 다룹니다. 어려운 상황들은 이야기의 일부이며, 권장하는 내용이 아닙니다.:/이 게임에는 다음과 같은 내용이 포함됩니다:\n\n• 재정적 어려움과 부채\n• 가족·사회적 압박과 비교\n• 직장 스트레스와 번아웃\n• 정신건강 관련 묘사\n\n강남드림은 현실적인 삶을 다룹니다. 어려운 상황들은 이야기의 일부이며, 권장하는 내용이 아닙니다.": {
-        "source_sha256": "644bdab252fab1c992288ac1bd881f1caeff4c8c44c9632d6124d29cdbc05ae6",
-        "target_sha256": "6165c5a88f9d094b20d5a76c5cd7bd5f83bb24bb81f043f1304f5ef614959166"
-      },
       "ui:다은과 사는 신혼집:/다은과 사는 신혼집": {
         "source_sha256": "904d931b58f9562e11a04804f8914c76f698c6a2551621690c51c84015dfbf97",
         "target_sha256": "27442c3aaa0eb7edcb2bfe106438d623a81d3ee88fb1b35ed059994625cef52c"
@@ -229454,10 +229138,6 @@
       "ui:라이선스 전문을 불러오지 못했습니다.:/라이선스 전문을 불러오지 못했습니다.": {
         "source_sha256": "fecb4fe7244716d10b135a65f0b3a45440964afb08f737a0e918c974eaae70d7",
         "target_sha256": "1909d6061a6c978c43f10288f35d74b2b8b33ad675c00dc0f2dec1fa2f2b17a9"
-      },
-      "ui:자산이 %s 늘었습니다. 이 흐름을 유지하세요.:/자산이 %s 늘었습니다. 이 흐름을 유지하세요.": {
-        "source_sha256": "470b29bac90c6926ff9b6d5cf660c4aadbdfb9a406d1afe55d762ed2923ebd13",
-        "target_sha256": "dc023331f20630ef65bfc7f6deba75dcfbf5451234c8f42dd5ce0c6666358fcc"
       },
       "ui:  [color=#6a7080](안목이 낮아 진위를 가늠하기 어렵다)[/color]:/  [color=#6a7080](안목이 낮아 진위를 가늠하기 어렵다)[~1color]": {
         "source_sha256": "619ce65c0ad0108b1e826779a2696ed98e73994f19d89ef821a0125cce79bf2a",
@@ -233087,10 +232767,6 @@
         "source_sha256": "359fbbfe9b7db1b63c8ea4b1defb8ff4cd8f629026da5611e918c7b1c85ee60f",
         "target_sha256": "37704940ec6d01c657af31bb4a0718c84f39ac3ea0c0e10a663e82373aae4494"
       },
-      "ui:처음 왔군요.\n화려한 조명과 기계음이 섞인 공간 — 이곳이 정선 카지노입니다.:/처음 왔군요.\n화려한 조명과 기계음이 섞인 공간 — 이곳이 정선 카지노입니다.": {
-        "source_sha256": "b019aa29d4eb8d73b0d92b4cd0d0b73b128f64857190fa026ccabd1f3b17396a",
-        "target_sha256": "d7f331c9ae1ae05ee9f7e0978cbdc55a9e1f6c1cefbb80a316e8ed560e798ce1"
-      },
       "ui:가격 기록 축적 중입니다.:/가격 기록 축적 중입니다.": {
         "source_sha256": "4e6583e389a8d41acd020fc0e7d9dba754f7598960bd4d6a9c9839520fcc930f",
         "target_sha256": "fd9a2d740a6436fb2758ae27cdc2e000a2e4d2038751ffa8ec608e48f9a32b0f"
@@ -235107,18 +234783,6 @@
         "source_sha256": "7e4fc99c8212b7a9ab8f31f8a169cec50e58e58cfeefdc594874ee8a84448d50",
         "target_sha256": "876244c23adc12c3466b2691aab939069d72b99cb8f589fb860fae25d95b0ddc"
       },
-      "ui:📈 [b]%s[/b] 매수  %s:/📈 [b]%s[~1b] 매수  %s": {
-        "source_sha256": "15a0fad0440704055ed6e312ecfaa466f845a04a13b19830a65ac1da20351057",
-        "target_sha256": "4669f409031b78d3a12ca0510c04da3ec366e6ed76792d3430b2ba32dbf3aeb2"
-      },
-      "ui:📉 %s 매도  %s  (%+.1f%%):/📉 %s 매도  %s  (%+.1f%%)": {
-        "source_sha256": "b5f0573b890d2377c3eb9ba266fce84b6433288dce49aefbbf31c668ba5689f2",
-        "target_sha256": "b973f585aec8382e7f3ae34da83d7f37ec6774ff8a867c5c9bfcd72354dc5c47"
-      },
-      "ui:📉 %s 매도  +%s  (%+.1f%%):/📉 %s 매도  +%s  (%+.1f%%)": {
-        "source_sha256": "c9648c6535c725026618ec8b97cc97d41a76a683b812e2b3a39b13641649bb93",
-        "target_sha256": "561951d8a68943d2c280635a063e48cdd195bdb418118418b1f3bf770069d443"
-      },
       "ui:🔴 하락장:/🔴 하락장": {
         "source_sha256": "3bb2be4b7863da71b268bf18df375888d2aa799c5458686b58128ea258d20b26",
         "target_sha256": "6af31eba1d2e0eb2ebc07dc0a53427dc242bd18e81fa84df0a064732d89d1d84"
@@ -235487,10 +235151,6 @@
         "source_sha256": "66580701cc66cd978b38354f6a31191f24e6fc2c2a82245c2809a20940362438",
         "target_sha256": "46abfcc339b53d4a1bae2b7f692bfd3f29d8ea38495046fd61e40db0fccfddc7"
       },
-      "ui:한국 사회의 현실을 그린 드라마:/한국 사회의 현실을 그린 드라마": {
-        "source_sha256": "a67317d30901b8e8591d9ea0cbbd68c1bff1cd514fc54d45704089fec8eab0d4",
-        "target_sha256": "6468579ec06a20832f475c0e5501ad2cebd1ee2a26d8a569bdfc1f4a554f6040"
-      },
       "events:arc_y4_year_close_daeun:/description_if_known/father_passed": {
         "source_sha256": "7ebf254ed185b814609dbf11331996642d0e83c467a3bcef5e909863158039c2",
         "target_sha256": "1c7889585423c22903aae65ede330575ab18d46f3922213cda960578c44a4950"
@@ -235619,14 +235279,6 @@
         "source_sha256": "e3c65322348daf5a73eee3c2ff677f849c585ae9bb87efcf4d18a16a11fc5f3f",
         "target_sha256": "78ead2472da9449fa8a65a151cb86b592a4e68c7e24e3c234d27cabaf00b630a"
       },
-      "events:habit_portfolio_check:/choices/2/result_text": {
-        "source_sha256": "dda999d2350ee6ee8b4d0b81cdd4f5e5c770bb00d9136d4ff3c9fa716de33fdb",
-        "target_sha256": "67e81bca630059494135f9b35f2cade2d6632257655ae938b8619429faf409a9"
-      },
-      "events:habit_portfolio_check:/choices/2/text": {
-        "source_sha256": "f34c722ce538b0ed336ab1b9516bdc1896d6b7f20370f730180f2fefdbe68d8a",
-        "target_sha256": "3fe7ddb908b7474ac1138de465caa9385f7f99eeb2d6f6a1ba47ba3fc29f4cfc"
-      },
       "events:habit_portfolio_check:/description": {
         "source_sha256": "752bce5a7fa9dc68c726b90d0835b85de8a96f08acbe62d71a03e44d976abe99",
         "target_sha256": "7ffbcf5010e6fe5c6d25aae36974d6f41632e8c3e71253b27ffbc9aea54c2e4c"
@@ -235650,14 +235302,6 @@
       "events:habit_portfolio_regular:/choices/1/text": {
         "source_sha256": "6ee13c5f1d88341b21e369fc816f762304d4bf8e4918247404c49aea5367dd54",
         "target_sha256": "fc4c898087b6f5a0cbe9089459b4047c4799d9f9f3984e2c4a29bf8106d04991"
-      },
-      "events:habit_portfolio_regular:/choices/2/result_text": {
-        "source_sha256": "391dfaa76ee19bd67edb23f4af8e66c5db36127e8fcbe58544acac80d3087a4c",
-        "target_sha256": "f04079863f95ddc3882045384440f84a62e8de3f75474b22bb0dc45c2de865d1"
-      },
-      "events:habit_portfolio_regular:/choices/2/text": {
-        "source_sha256": "71f08601b3cbc6c7d0a83cecf6c3131d96e0ba40c2e114d6a1b1793024da5448",
-        "target_sha256": "930914afba57ea89ee1f8cbccbf84c78dda3d633d92fae8449657a54d137515c"
       },
       "events:habit_portfolio_regular:/description": {
         "source_sha256": "616fc9689ef34f00ac74ffb87f09d78c2c0af3cca82c24f28746b946f90bf368",
@@ -235957,7 +235601,7 @@
       }
     }
   },
-  "accepted_sha256": "4b3bbeeae5f5443e88f8d49daa35f8dfce3dc6bb1ff301ddb7607361de691931",
+  "accepted_sha256": "7a0e7656f7c40edf5706d7a711686ac17a4f544bcc2188134d2b806d4b965bc3",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {
