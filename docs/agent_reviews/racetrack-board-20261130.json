@@ -1,0 +1,81 @@
+{
+  "unit_id": "ORDER-837-B2-racetrack-board",
+  "decided_at": "2026-11-30",
+  "reviewer": "Codex /root/metric_review",
+  "subject": {
+    "kind": "source",
+    "commit": "ac2e0277b9a796c903199bff06b38f0963623d4a",
+    "tree": "4105eb3b908db4db1afcb2abeeb7c9c1dfbdde5b",
+    "manifest_sha256": null
+  },
+  "verdict": "GO",
+  "scope": [
+    "토요일 일반 경마 방문 도입, 매표소 진입 선택과 귀가, 실제 베팅 시점."
+  ],
+  "method": [
+    "성실·회복·추격 세 판의 자연 노출과 경주 영수증을 대조했다. 수정 전후 격리 Godot에서 현금 −164,332원·0원·2,451,873원을 설정하고, 첫 방문과 재방문의 선택을 5언어에서 실행했다."
+  ],
+  "observations": [
+    "추격 경로에서만 일반 장면 4회(W32·38·44·52)와 단골 장면 5회가 나왔다. 일반 장면 네 번 모두 직전 주 우승 기록이 없었다. W44와 W52에는 경마판에 들어갔다가 마권 구매 없이 돌아왔다.",
+    "최종 선택 60회 중 매표소 진입은 30회로 모두 진입 시 지출 0원이었다. 25회는 미구매, 5회는 별도로 1만원을 베팅한 뒤 실제 경주와 정산까지 진행했다. 귀가 30회는 경마판을 열지 않았다.",
+    "실제 출주표에는 현재 뛰는 말 5~7마리의 이름과 단승 배당이 표시됐다. 한영 1280×800 화면 각 12장에서 원고·선택·결과를 확인했다. 엔진과 콘솔 로그 10개에서 오류·경고 0건."
+  ],
+  "evidence": {
+    "build/qa/race-saturday-20261130/ac2e027/branches.jpg": "cabc45da4916acbd4f588584904a00f318711997e68d8986414536ad8fec7d99",
+    "build/qa/race-saturday-20261130/ac2e027/en/console.log": "0a3fcc5798849c36e76350742062bc5517395946c89a5f45f8edf98fbd0d2d7b",
+    "build/qa/race-saturday-20261130/ac2e027/en/en-W32-0-card-before-wager.png": "602f585566da189afa93f3837538921a2b7fe55f7d00cfdcde41c81d8c74fbb5",
+    "build/qa/race-saturday-20261130/ac2e027/en/en-W32-0-choices.png": "68aa18fe53b46e624923693d9e2c4692bdbf099e7d2994b2a97d58af67d7318b",
+    "build/qa/race-saturday-20261130/ac2e027/en/en-W32-0-intro-1.png": "63770f4b9cb7ef12423096130cdf376646d80bf534aa9abc3966d25ca8da7825",
+    "build/qa/race-saturday-20261130/ac2e027/en/en-W32-0-intro-2.png": "9edc80b97081188c04277ed67b8ad19fa689f857781a02e30d00c8c2bf79ea00",
+    "build/qa/race-saturday-20261130/ac2e027/en/en-W32-0-intro-3.png": "e60517fb412c70662f7a17898550f7d2569161b05130bf4096b6197f55338014",
+    "build/qa/race-saturday-20261130/ac2e027/en/en-W32-0-result-0.png": "c4a431f1fdb9bf3419b851e28e048c8ffd33ec9e9dc2a8c91ee2f3e78aa1080c",
+    "build/qa/race-saturday-20261130/ac2e027/en/en-W32-0-result-1-p2.png": "7461eb32e26b751b70402b91f9396f59388ac384bd7460c2092cbf0f2edeaad5",
+    "build/qa/race-saturday-20261130/ac2e027/en/en-W32-0-result-1.png": "1058dd5b6435a26293ab8c244554b066d2d15371e856051c14db0253dbcd1e23",
+    "build/qa/race-saturday-20261130/ac2e027/en/en-W38-2451873-card-before-wager.png": "a383c8876513c99af407473e4cb7b10db4497d6605ff41025bd5cceb5026a469",
+    "build/qa/race-saturday-20261130/ac2e027/en/en-W38-2451873-intro-3.png": "ddeef90a21761665101ffe91eca2ae60f45ccd2b412d1fcaa7f5390468d09652",
+    "build/qa/race-saturday-20261130/ac2e027/en/en-W38-2451873-race-result.png": "a3cc7e080fe1d28d75bc151eff5365c4cbc3f4e3a0549ed093462e289db67727",
+    "build/qa/race-saturday-20261130/ac2e027/en/en-W38-2451873-result-0.png": "994e9e9b357afebb1f3babee0561a7d83b6dbc10a3db9b5c09fa9073fa0ec6ef",
+    "build/qa/race-saturday-20261130/ac2e027/en/engine.log": "0a3fcc5798849c36e76350742062bc5517395946c89a5f45f8edf98fbd0d2d7b",
+    "build/qa/race-saturday-20261130/ac2e027/en/trace-en.json": "78392915eab17a320ef3abe490e1e99aab189838ebaa724704cb987ce24c1a98",
+    "build/qa/race-saturday-20261130/ac2e027/historical.json": "259643fda1bfda9737289927b4a7916b288b6fee6d3b99c421bcff78534771a5",
+    "build/qa/race-saturday-20261130/ac2e027/ja/console.log": "d9f4fc4f0c03d63c51d0b624ac531d51fb9c64a6096ff795378cd83b50d9834d",
+    "build/qa/race-saturday-20261130/ac2e027/ja/engine.log": "d9f4fc4f0c03d63c51d0b624ac531d51fb9c64a6096ff795378cd83b50d9834d",
+    "build/qa/race-saturday-20261130/ac2e027/ja/trace-ja.json": "607d5ba15b1d7a0f702bf9e885ea2a4249176a9dfaf6032044056ad765cba8e5",
+    "build/qa/race-saturday-20261130/ac2e027/ko/console.log": "fe6c3301bcf652214a701a984690b9cef582ff9678b61144543cefb457d77b9b",
+    "build/qa/race-saturday-20261130/ac2e027/ko/engine.log": "fe6c3301bcf652214a701a984690b9cef582ff9678b61144543cefb457d77b9b",
+    "build/qa/race-saturday-20261130/ac2e027/ko/ko-W32-0-card-before-wager.png": "a5c6629cd6c81e1087ebbf4597eef829adced0e92c27b84008beffeeba6ce633",
+    "build/qa/race-saturday-20261130/ac2e027/ko/ko-W32-0-choices.png": "89246a77f527622ffed64ceaec5aa6209737f6cb66b49a3a462773f234539a17",
+    "build/qa/race-saturday-20261130/ac2e027/ko/ko-W32-0-intro-1.png": "16934a334b2e51e222706cd70a6c85b0105b6f13105fdeedd4900a0077645fd7",
+    "build/qa/race-saturday-20261130/ac2e027/ko/ko-W32-0-intro-2.png": "49b29217d2c96ed8ba347c29b4b410ff83e2bf7092e0ec7e49a514a2d1f15159",
+    "build/qa/race-saturday-20261130/ac2e027/ko/ko-W32-0-intro-3.png": "bae118ddad87aaba60271b08d327a2c268714ff977854afd465e3fa9f22836c9",
+    "build/qa/race-saturday-20261130/ac2e027/ko/ko-W32-0-result-0.png": "3188efa41b03ee83afb0b2c13ce35ea2d2d10e7ef8bf1b840699feb7514a95b0",
+    "build/qa/race-saturday-20261130/ac2e027/ko/ko-W32-0-result-1-p2.png": "2b50910bd15ef7dfbc87830231ad1506fe1c5161b9f6dfaca8c2e2d3ebe991ae",
+    "build/qa/race-saturday-20261130/ac2e027/ko/ko-W32-0-result-1.png": "053242d431f86d8c4f2764c57034cbe91d7920b4d38c32382514af6bb684a9b4",
+    "build/qa/race-saturday-20261130/ac2e027/ko/ko-W38-2451873-card-before-wager.png": "b746ca391e407ea0269f654981a5f65ad6931780300f044b3f041859fe19aa45",
+    "build/qa/race-saturday-20261130/ac2e027/ko/ko-W38-2451873-intro-3.png": "b7e523d1c5f840168bb6e819e2e538d7198f44e1dcfa2ba49c86584183873a40",
+    "build/qa/race-saturday-20261130/ac2e027/ko/ko-W38-2451873-race-result.png": "f17e8f96c4e5a9c89de5765c57f7f8b60bbe6dfb79f55411c2f5f0dc61d0691c",
+    "build/qa/race-saturday-20261130/ac2e027/ko/ko-W38-2451873-result-0.png": "513cb578efffef9b6161f82f0347155a8c9f175f3ed45b5324a1da42174a19a7",
+    "build/qa/race-saturday-20261130/ac2e027/ko/trace-ko.json": "4121d71dc3ef8b3e32056ef021af5e5bab26463cbb74043097c453cf9cc4f8d0",
+    "build/qa/race-saturday-20261130/ac2e027/measurement.json": "ff1e7d969c38c208328f069d1e1067e861d3dc6e581419c70ca9c35bf1199be5",
+    "build/qa/race-saturday-20261130/ac2e027/opening.jpg": "cae9f58ad0cf5b7b500b4c0fde92e5f4fe606165db7eb08523009c3191a5df06",
+    "build/qa/race-saturday-20261130/ac2e027/racecard.jpg": "450b19f0b15cc57bfe17049b67c6ea714c59373903f23edabf36a1127ea03409",
+    "build/qa/race-saturday-20261130/ac2e027/reproduction-06259a4/console.log": "1bd4c971d333b2dca5a519c561a5b9f5c624a75f4bc923af8f5dff853499d11e",
+    "build/qa/race-saturday-20261130/ac2e027/reproduction-06259a4/engine.log": "1bd4c971d333b2dca5a519c561a5b9f5c624a75f4bc923af8f5dff853499d11e",
+    "build/qa/race-saturday-20261130/ac2e027/reproduction-06259a4/ko-W32-0-card-before-wager.png": "00faaa5424a24ca52805e7bf375456dd93b7f075e5362a605abc10bc49c220c1",
+    "build/qa/race-saturday-20261130/ac2e027/reproduction-06259a4/ko-W32-0-choices.png": "ec4461a07a8d070f107c80410d9c6b1797196c3e8395ec99b423bf182a3c79cb",
+    "build/qa/race-saturday-20261130/ac2e027/reproduction-06259a4/ko-W32-0-intro-2.png": "f563574d75778a137d18437c87d9c644f185dc601743356f240ca645adb7dc0c",
+    "build/qa/race-saturday-20261130/ac2e027/reproduction-06259a4/ko-W32-0-intro-3.png": "dfcad7d20fee4d0d06ae6d865a670294229830ea226e01a4e807f476cbce97d8",
+    "build/qa/race-saturday-20261130/ac2e027/reproduction-06259a4/trace-ko.json": "c73e34e533cb5403899cdeb81cfdc29458d70b121890073ccef80d4c806d2aa4",
+    "build/qa/race-saturday-20261130/ac2e027/zh-CN/console.log": "3b1ebc20d6a352d0932aeefe19e3b5be89333a634b9019e98f96058be03a9214",
+    "build/qa/race-saturday-20261130/ac2e027/zh-CN/engine.log": "3b1ebc20d6a352d0932aeefe19e3b5be89333a634b9019e98f96058be03a9214",
+    "build/qa/race-saturday-20261130/ac2e027/zh-CN/trace-zh-CN.json": "384ae6bcab90263ec09c1fa5477c6584ccbbee10312365b4ecc4b19e36aae81e",
+    "build/qa/race-saturday-20261130/ac2e027/zh-TW/console.log": "7f9c1866f8ff04735b4d393e32752d8593a99ccdde6196098418070d2b10614d",
+    "build/qa/race-saturday-20261130/ac2e027/zh-TW/engine.log": "7f9c1866f8ff04735b4d393e32752d8593a99ccdde6196098418070d2b10614d",
+    "build/qa/race-saturday-20261130/ac2e027/zh-TW/trace-zh-TW.json": "c46656d8cd740dce992e8a67af33b1da86c932670758c4ad4a782b31e26d5417"
+  },
+  "unobserved": [
+    "native_reader",
+    "human_playtest",
+    "physical_controller_feel"
+  ]
+}

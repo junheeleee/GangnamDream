@@ -21,6 +21,38 @@
   },
   "decisions": [
     {
+      "id": "racetrack-board-ac2e027-agent-final",
+      "delegation_id": "user-2026-09-09-codex-game-quality",
+      "decided_at": "2026-11-30",
+      "decided_by": "Codex /root/metric_review",
+      "authority": "user_delegated_agent_final",
+      "scope": "work_unit",
+      "unit_id": "ORDER-837-B2-racetrack-board",
+      "subject": {
+        "kind": "source",
+        "commit": "ac2e0277b9a796c903199bff06b38f0963623d4a",
+        "tree": "4105eb3b908db4db1afcb2abeeb7c9c1dfbdde5b",
+        "manifest_sha256": null
+      },
+      "verdict": "GO",
+      "evidence": [
+        {
+          "kind": "source_review",
+          "path": "docs/agent_reviews/racetrack-board-20261130.json",
+          "sha256": "7fc129de41394c732f10730616f12b280d15fc5b8e1196587afe77bacb9935b6"
+        }
+      ],
+      "unobserved": [
+        "native_reader",
+        "human_playtest",
+        "physical_controller_feel"
+      ],
+      "record": {
+        "path": "docs/agent_reviews/racetrack-board-20261130.json",
+        "sha256": "7fc129de41394c732f10730616f12b280d15fc5b8e1196587afe77bacb9935b6"
+      }
+    },
+    {
       "id": "holdem-invite-8eb1979-agent-final",
       "delegation_id": "user-2026-09-09-codex-game-quality",
       "decided_at": "2026-11-30",
