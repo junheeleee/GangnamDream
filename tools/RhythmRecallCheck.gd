@@ -20,6 +20,7 @@ func _ready() -> void:
 	_check_ledger()
 	_check_gap_and_rest()
 	_check_order_and_reuse()
+	_check_prior_receipts()
 	_check_elapsed_window()
 	_check_app_deletion_recall()
 	_check_monthly_decision()
@@ -109,22 +110,22 @@ func _check_order_and_reuse() -> void:
 
 
 func _check_elapsed_window() -> void:
-	var rows := [{"event_id": "callback_two_months", "requires_flags": ["seed"],
-		"decision_events": ["decision_x"], "elapsed_weeks": 8}]
-	var log := [{"turn": 20, "event_id": "decision_x", "choice_index": 0}]
-	_expect(RECALL.take_scene({"seed": true}, 25, 10, log, _always, rows) == "",
+	var rows := [{"event_id": "callback_two_months", "requires_flags": ["jaehyuk_exploited"],
+		"decision_events": ["arc_jaehyuk_04b_counter"], "elapsed_weeks": 8}]
+	var log := [{"turn": 20, "event_id": "arc_jaehyuk_04b_counter", "choice_index": 1}]
+	_expect(RECALL.take_scene({"jaehyuk_exploited": true}, 25, 10, log, _always, rows) == "",
 		"'two months ago' spoke five weeks after the decision")
-	_expect(RECALL.take_scene({"seed": true}, 28, 10, log, _always, rows) == "callback_two_months",
+	_expect(RECALL.take_scene({"jaehyuk_exploited": true}, 28, 10, log, _always, rows) == "callback_two_months",
 		"'two months ago' missed its window")
-	_expect(RECALL.take_scene({"seed": true}, 33, 10, log, _always, rows) == "",
+	_expect(RECALL.take_scene({"jaehyuk_exploited": true}, 33, 10, log, _always, rows) == "",
 		"'two months ago' spoke thirteen weeks after the decision")
-	_expect(RECALL.take_scene({"seed": true}, 28, 10, [], _always, rows) == "",
+	_expect(RECALL.take_scene({"jaehyuk_exploited": true}, 28, 10, [], _always, rows) == "",
 		"time-anchored recall spoke without its decision in the log")
-	var vague := [{"event_id": "callback_some_months", "requires_flags": ["seed"],
-		"decision_events": ["decision_x"], "elapsed_weeks": 16, "elapsed_vague": true}]
-	_expect(RECALL.take_scene({"seed": true}, 29, 10, log, _always, vague) == "callback_some_months"
-			and RECALL.take_scene({"seed": true}, 27, 10, log, _always, vague) == ""
-			and RECALL.take_scene({"seed": true}, 53, 10, log, _always, vague) == "",
+	var vague := [{"event_id": "callback_some_months", "requires_flags": ["jaehyuk_exploited"],
+		"decision_events": ["arc_jaehyuk_04b_counter"], "elapsed_weeks": 16, "elapsed_vague": true}]
+	_expect(RECALL.take_scene({"jaehyuk_exploited": true}, 29, 10, log, _always, vague) == "callback_some_months"
+			and RECALL.take_scene({"jaehyuk_exploited": true}, 27, 10, log, _always, vague) == ""
+			and RECALL.take_scene({"jaehyuk_exploited": true}, 53, 10, log, _always, vague) == "",
 		"'some months ago' ignored its wide window")
 	# Every recall whose prose says "...지 두 달" or "석 달 전" carries a window.
 	for raw in _rows:
@@ -181,6 +182,43 @@ func _check_monthly_decision() -> void:
 		"a previous week's remote speaker was counted as a different character")
 	_expect(RECALL.take_scene(flags, 60, 56, [], _always, [rows[0]]) == "callback_child_cost_grind",
 		"an ordinary fourth silent week dropped its one-choice recall")
+
+
+func _check_prior_receipts() -> void:
+	var postcard := "callback_jiyeon_busan_postcard"
+	var next := "callback_hyunsu_comforted_echo"
+	var rows := [{"event_id": postcard}, {"event_id": next}]
+	var seen := {"event_id": postcard, "turn": 148, "choice_index": 1}
+	var other_owner := {RECALL.FULL_STORY_FLOW.STATE_KEY: {"read_receipts": {"148": [seen]}}}
+	_expect(RECALL.take_scene({}, 153, 148, [seen], _always, rows) == next
+			and RECALL.take_scene(other_owner, 153, 148, [], _always, rows) == next,
+		"a prior choice or durable read receipt replayed the Busan postcard")
+	var reservation := [{"event_id": postcard, "trigger_turn": 156}]
+	var pending := {}
+	_expect(RECALL.take_scene(pending, 153, 148, [], _always, rows, reservation) == next
+			and pending[RECALL.STATE_FLAG]["used"] == [next],
+		"a reserved postcard was spent by the monthly scheduler")
+	var parent := "callback_borrowed_parents_repay_moment"
+	var alternate := {"event_id": parent + "_father_passed", "turn": 140, "choice_index": 0}
+	_expect(RECALL.take_scene({}, 153, 148, [alternate], _always, [{"event_id": parent}]) == "",
+		"a read father-state variant was spent again under its source ID")
+	var timed: Dictionary = {}
+	for row in _rows:
+		if row["event_id"] == "callback_jaehyuk_exploited_echo":
+			timed = row
+			break
+	var grant := {"event_id": "arc_jaehyuk_04b_counter", "turn": 117, "choice_index": 1}
+	var refusal := {"event_id": "arc_jaehyuk_mirror_decision", "turn": 119, "choice_index": 0}
+	_expect(not timed.is_empty() and RECALL.in_elapsed_window(timed, 123, [grant, refusal])
+			and RECALL.in_elapsed_window(timed, 129, [grant, refusal])
+			and not RECALL.in_elapsed_window(timed, 130, [grant, refusal])
+			and not RECALL.in_elapsed_window(timed, 125, [refusal]),
+		"refusing Jaehyuk reset or invented the week of his earlier deal")
+	var old_save := {"jaehyuk_exploited": true}
+	old_save[RECALL.FULL_STORY_FLOW.STATE_KEY] = {"read_receipts": {"117": [grant]}}
+	_expect(RECALL.take_scene(old_save, 123, 116, [refusal], _always, [timed]) == timed["event_id"],
+		"a retained read receipt lost the window after the short choice log rolled off")
+
 
 
 func _check_json_round_trip() -> void:

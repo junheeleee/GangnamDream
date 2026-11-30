@@ -7220,7 +7220,7 @@ func _full_story_rhythm_recall_id() -> String:
 		int(GameState.turn),
 		int(GameState.flags.get("foreground_story_turn", -1)),
 		GameState.event_log,
-		EventManager.deferred_event_is_eligible)
+		EventManager.deferred_event_is_eligible, [], GameState.deferred_events)
 
 
 func _foreground_story_consumed_this_week() -> bool:

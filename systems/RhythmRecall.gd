@@ -45,11 +45,22 @@ static func is_rest_week(turn: int, flags: Dictionary, event_log: Array = []) ->
 	return BODY_TIDE.follows_rest_choice(flags, turn, event_log)
 
 
-static func decision_turn(decision_events: Array, event_log: Array) -> int:
+static func decision_turn(row: Dictionary, history: Array) -> int:
 	var latest := -1
-	for raw in event_log:
-		if raw is Dictionary and decision_events.has(str((raw as Dictionary).get("event_id", ""))):
-			latest = maxi(latest, int((raw as Dictionary).get("turn", -1)))
+	var producers: Array = row.get("decision_events", [])
+	var required: Array = row.get("requires_flags", [])
+	for receipt in history:
+		if not receipt is Dictionary or receipt.get("expression", false) \
+				or not producers.has(receipt.get("event_id", "")):
+			continue
+		var picked := int(receipt.get("choice_index", -1))
+		var event: Dictionary = DataRegistry.find_event(str(receipt["event_id"]))
+		var choices: Array = event.get("choices", [])
+		if picked < 0 or picked >= choices.size():
+			continue
+		var granted: Array = choices[picked].get("flags", [])
+		if required.any(func(flag): return granted.has(flag)):
+			latest = maxi(latest, int(receipt.get("turn", -1)))
 	return latest
 
 
@@ -57,7 +68,7 @@ static func in_elapsed_window(row: Dictionary, turn: int, event_log: Array) -> b
 	if not row.has("elapsed_weeks"):
 		return true
 	var elapsed := int(row["elapsed_weeks"])
-	var decided: int = decision_turn(row.get("decision_events", []), event_log)
+	var decided: int = decision_turn(row, event_log)
 	if decided < 0:
 		return false
 	var since := turn - decided
@@ -203,7 +214,7 @@ static func _previous_week_cast(flags: Dictionary, turn: int, event_log: Array, 
 
 ## Returns the recall to play this free week ("" for none) and records it.
 static func take_scene(flags: Dictionary, turn: int, last_story_turn: int,
-		event_log: Array, eligible: Callable, rows: Array = []) -> String:
+		event_log: Array, eligible: Callable, rows: Array = [], reservations: Array = []) -> String:
 	if turn < FIRST_TURN or last_story_turn >= turn or is_rest_week(turn, flags, event_log):
 		return ""
 	var gap := gap_due(turn, last_story_turn)
@@ -213,6 +224,19 @@ static func take_scene(flags: Dictionary, turn: int, last_story_turn: int,
 	var state := _state(flags)
 	if int(state.get("last_turn", -1)) == turn:
 		return ""
+	# The short choice log can roll off. Read receipts survive a save and
+	# include callbacks shown by a reservation instead of this scheduler.
+	var history := event_log.duplicate()
+	var flow: Dictionary = flags.get(FULL_STORY_FLOW.STATE_KEY, {})
+	var reads: Dictionary = flow.get("read_receipts", {})
+	for week_reads in reads.values():
+		if week_reads is Array:
+			history.append_array(week_reads)
+	var unavailable := {}
+	for receipt in history + reservations:
+		if receipt is Dictionary:
+			var source_id: String = EventManager.state_variant_source_event_id(str(receipt.get("event_id", "")))
+			unavailable[source_id] = true
 	var used: Array = state["used"]
 	var candidates := ledger() if rows.is_empty() else rows
 	var previous_cast := _previous_week_cast(flags, turn, event_log, candidates)
@@ -222,14 +246,14 @@ static func take_scene(flags: Dictionary, turn: int, last_story_turn: int,
 			continue
 		var row: Dictionary = raw_row
 		var event_id := str(row.get("event_id", ""))
-		if event_id.is_empty() or used.has(event_id):
+		if event_id.is_empty() or used.has(event_id) or unavailable.has(event_id):
 			continue
 		var ready := true
 		for flag_id in row.get("requires_flags", []):
 			if not bool(flags.get(str(flag_id), false)):
 				ready = false
 				break
-		if not ready or not in_elapsed_window(row, turn, event_log):
+		if not ready or not in_elapsed_window(row, turn, history):
 			continue
 		if not bool(eligible.call(event_id)):
 			continue
