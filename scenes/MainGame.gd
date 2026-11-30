@@ -6196,8 +6196,8 @@ func _build_info_panel():
 	_info_pad_hint_label.size_flags_horizontal = Control.SIZE_SHRINK_END
 	panel_header.add_child(_info_pad_hint_label)
 
-	var panel_close = _small_button("X", "#2a2a3a")
-	panel_close.custom_minimum_size = Vector2(42, 34)
+	var panel_close = _small_button(_tr("닫기", "Close"), "#2a2a3a")
+	panel_close.custom_minimum_size = Vector2(64, 34)
 	panel_close.size_flags_horizontal = Control.SIZE_SHRINK_END
 	panel_close.pressed.connect(_toggle_info_panel)
 	panel_header.add_child(panel_close)
@@ -6756,8 +6756,8 @@ func _build_modal():
 	modal_pad_hint_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	modal_pad_hint_label.size_flags_horizontal = Control.SIZE_SHRINK_END
 	modal_header.add_child(modal_pad_hint_label)
-	modal_close_button = _small_button("×", "#242433")
-	modal_close_button.custom_minimum_size = Vector2(44, 42)
+	modal_close_button = _small_button(_tr("닫기", "Close"), "#242433")
+	modal_close_button.custom_minimum_size = Vector2(64, 42)
 	modal_close_button.size_flags_horizontal = Control.SIZE_SHRINK_END
 	modal_close_button.pressed.connect(_cancel_modal)
 	modal_header.add_child(modal_close_button)
@@ -23696,7 +23696,7 @@ func _show_full_story_month_cash(snap: Dictionary) -> void:
 		modal_body.add_child(_wrap_label(_tr(
 			"확인을 저장하지 못했습니다. 다시 확인해 주세요. 결산은 다시 적용되지 않습니다.",
 			"Could not save confirmation. Please try again. The settlement will not be applied again."), 13, "#ffb86b"))
-	var confirm := _primary_cta_button(_tr("다음 달 시작  ▶", "Start Next Month  ▶"))
+	var confirm := _primary_cta_button(_tr("다음 달 시작", "Start Next Month"))
 	# Keep the existing tactile focus/hover animation inside this panel's
 	# clipped scroll area. The common CTA and other modal paths stay untouched.
 	confirm.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
@@ -23886,7 +23886,7 @@ func _show_month_summary(snap: Dictionary):
 		demo_btn.call_deferred("grab_focus")
 		modal_body.add_child(demo_btn)
 	else:
-		var confirm_btn = _button(_tr("다음 달 시작  ▶", "Start Next Month  ▶"), "#0e2a3a")
+		var confirm_btn = _button(_tr("다음 달 시작", "Start Next Month"), "#0e2a3a")
 		confirm_btn.set_meta("month_summary_confirm", true)
 		confirm_btn.pressed.connect(_close_modal)
 		modal_body.add_child(confirm_btn)

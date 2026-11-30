@@ -880,10 +880,9 @@ func _open_load_overlay() -> void:
 	title.add_theme_color_override("font_color", Color("#eef1f4"))
 	titles.add_child(title)
 	var close_btn := Button.new()
-	close_btn.text = "×"
-	close_btn.tooltip_text = _tr("닫기", "Close")
-	close_btn.custom_minimum_size = Vector2(44, 44)
-	close_btn.add_theme_font_size_override("font_size", 22)
+	close_btn.text = _tr("닫기", "Close")
+	close_btn.custom_minimum_size = Vector2(72, 44)
+	close_btn.add_theme_font_size_override("font_size", 16)
 	close_btn.flat = true
 	close_btn.pressed.connect(_close_load_overlay)
 	header.add_child(close_btn)
