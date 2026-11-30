@@ -69,3 +69,5 @@ D6 플로어와 테이블은 92 BPM·16마디(41.739초)를 공유하고 입장�
 [x] 셔틀 창문 효과가 없는 결과에서도 다음 화자의 얼굴·이름이 갱신된다. CI의 초상 실패를 로컬에서 재현하고, 같은 검사에서 배경 교체 없는 초상·저장 후 언어 재적용을 확인했다. `build/qa/core-choice-final/repaired.log`.
 
 [x] 시작 화면의 실제 고지에서 154개 음원·출처 25곳을 원본 음원 목록과 대조했다. 설정으로 패드 포커스 복귀, 모션 줄이기와 오프닝 검사도 통과했다. `build/qa/local-source-check/first30.log`.
+
+[~] 월말 수첩·어머니에게 보내는 문자·창업 은행 창구의 소리와 장면 전환을 전역 연출 원장에 반영한다. assets/scene_audio_manifest.json, assets/scene_direction_manifest.json과 세 가지 기존 감사, 별세 장면 전환의 보존이 범위다.
