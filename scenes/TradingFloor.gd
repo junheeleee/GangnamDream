@@ -590,12 +590,36 @@ func _refresh_headlines() -> void:
 		return
 	var head := _tr("──  종목  ──", "──  Assets  ──")
 	var lines: PackedStringArray = []
-	for item in latest_headlines(2):
+	var talk := overheard_line()
+	for item in latest_headlines(1 if not talk.is_empty() else 2):
 		lines.append(str(item))
+	if not talk.is_empty():
+		lines.append(_tr("들은 말: ", "Overheard: ") + talk)
 	if lines.is_empty():
 		_list_head.text = head + _tr("  (눌러서 선택)", "  (click to select)")
 	else:
 		_list_head.text = head + _tr("    뉴스: ", "    News: ") + "  /  ".join(lines)
+
+
+## ORDER-835 E5: what people around Minjun say while a crypto mania runs. It
+## turns as greed climbs; the last stage is the top a reader sells into.
+## After the break the room goes quiet. No number, no advice.
+static func overheard_line() -> String:
+	var mania: Dictionary = GameState.market_context.get("crypto_bubble", {})
+	if bool(mania.get("burst_now", false)):
+		return LocaleManager.ui("코인 얘기로 시끄럽던 단톡방이 하루 종일 조용하다.",
+			"The group chat that would not stop talking about coins has gone quiet all day.")
+	if not bool(mania.get("active", false)):
+		return ""
+	var greed := int(GameState.market_context.get("fear_greed", 50))
+	if greed >= 85:
+		return LocaleManager.ui("택시 기사가 백미러로 묻는다. 손님은 코인 안 하세요? 다들 번다던데.",
+			"The taxi driver asks through the mirror: you're not in coins? Everyone's making money.")
+	if greed >= 70:
+		return LocaleManager.ui("편의점 아르바이트생이 계산대 너머로 밈코인 시세를 보고 있다.",
+			"Behind the convenience-store counter, the part-timer is watching the meme coin's price.")
+	return LocaleManager.ui("회사 단톡방에 누가 코인 수익 화면을 올렸다. 아무도 묻지 않았는데.",
+		"Someone posted a screenshot of their crypto gains in the work chat. Nobody asked.")
 
 
 ## The newest month's headlines in the news log, topic filled without RNG.

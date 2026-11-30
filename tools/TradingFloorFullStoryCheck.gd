@@ -27,15 +27,43 @@ func _ready() -> void:
 	await _check_full_run_session()
 	await _check_legacy_session()
 	_check_main_game_routes()
+	_check_overheard_and_headlines()
 	GameState.flags.erase(FLOW.STATE_KEY)
 	if not _failures.is_empty():
 		for failure in _failures:
 			push_error("TRADING_FLOOR_CHECK_FAIL " + failure)
 		get_tree().quit(1)
 		return
-	print("TRADING_FLOOR_CHECK_OK tiers=%d ledger=1 source=1 unlock=6 session=1 legacy=1 routes=1" % [
+	print("TRADING_FLOOR_CHECK_OK tiers=%d ledger=1 source=1 unlock=6 session=1 legacy=1 routes=1 overheard=5 headlines=1" % [
 		(BOARD.ledger().get("tiers", []) as Array).size()])
 	get_tree().quit(0)
+
+
+## ORDER-835 E5: the overheard line follows the mania's stage and is silent
+## outside it; headlines come from the newest month only, without RNG.
+func _check_overheard_and_headlines() -> void:
+	var saved_market: Dictionary = GameState.market_context.duplicate(true)
+	var saved_news: Array = GameState.news_log.duplicate(true)
+	var lines := {}
+	for case in [["calm", {}, 50], ["early", {"active": true}, 60], ["mid", {"active": true}, 75],
+			["top", {"active": true}, 90], ["broke", {"burst_now": true}, 30]]:
+		GameState.market_context["crypto_bubble"] = case[1]
+		GameState.market_context["fear_greed"] = case[2]
+		lines[case[0]] = BOARD.overheard_line()
+	_expect(str(lines["calm"]).is_empty(), "an overheard line shows with no mania")
+	for stage in ["early", "mid", "top", "broke"]:
+		_expect(not str(lines[stage]).is_empty(), "no overheard line at the %s stage" % stage)
+	_expect(lines["early"] != lines["mid"] and lines["mid"] != lines["top"] and lines["top"] != lines["broke"],
+		"the overheard line does not change with the mania's stage")
+	GameState.news_log = [
+		{"id": "old", "year": 2026, "month": 1, "headline": "old {topic}", "topics": ["a"]},
+		{"id": "n1", "year": 2026, "month": 2, "headline": "one {topic}", "topics": ["b"]},
+		{"id": "n2", "year": 2026, "month": 2, "headline": "two {topic}", "topics": ["c"]},
+	]
+	var heads: Array = BOARD.latest_headlines(3)
+	_expect(heads == ["two c", "one b"], "headlines are not the newest month's: %s" % str(heads))
+	GameState.market_context = saved_market
+	GameState.news_log = saved_news
 
 
 func _expect(condition: bool, message: String) -> void:
