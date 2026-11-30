@@ -44,3 +44,7 @@ Godot 4.6.2에서 동일 원화 SHA-256 `5f72e0a6…`와 격리 StoryMode를 사
 착수 — 만지는 파일: `scenes/MainGame.gd`, `locale/ui_{ja,zh-CN,zh-TW}.json`, `autoloads/ImageRegistry.gd`, `assets/cg_acting_manifest.json`, `tools/{cg_acting_contract_check.py,Chapter5FinaleRouteCheck.gd}`, `assets/mod_asset_manifest.json`, `docs/MODDING.md`, 이 사양·큐·현재 상태·일지. 바이탈 현재값의 현지화, 계단참의 연기·해상도와 갤러리 순서, 모드 목록을 확인한다.
 
 [PR #51의 네 실패](https://github.com/junheeleee/GangnamDream/pull/51#issuecomment-7273341177)를 로컬에서 재현했다. 바이탈 현재값은 건강·정신력의 번역 서식으로 표시한다. 홀덤 전용 계단참은 맨 왼손목·시선·난간 자세와 검수 원화 1586×992를 등록하고 모드 목록도 재생성했다. 자료실은 기존 81장과 W190 두 장의 순서를 되찾았다. 별도 타이밍 CG 여섯 장과 홀덤 그림의 제외를 검수했다. 격리 Godot 종막 검사·갤러리 변조 39건, 표면 언어 자가검사 97건, 연기·해상도·모드 검사를 통과했다. 독립 대조에서 CJK 세 언어의 바이탈 두 값·경곗값 다섯 개 표기가 이전과 일치했다. 일회성 main 통합 수리.
+
+### [~] 계단참 인물·환경음 계약
+
+착수 — 만지는 파일: `assets/cast_detail_manifest.json`의 윤 사장 조연 등급, `assets/scene_audio_manifest.json`의 계단참 무음과 `tools/scene_audio_contract_check.py`의 해당 CG 전용 검증, 이 사양과 큐·상태·일지. 두 실패를 각각 재현하고 제품 수정 뒤 Godot으로 전체 감사를 실행한다.

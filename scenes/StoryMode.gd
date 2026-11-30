@@ -4640,6 +4640,10 @@ func _live_gallery_selector_matches(event: Dictionary) -> Array[String]:
 					continue
 				if id == W157_REVIEW and selector_id in [W157_REVIEW_STORE, W157_REVIEW_CLINIC]:
 					continue  # An older log proves only the missed pair.
+			if id == "habit_casino_trip" and selector_id in SHUTTLE_SELECTORS:
+				if selector_id == _last_shuttle_selector():
+					_append_gallery_selector(matches, selector_id)
+				continue
 			if _live_known_flag_condition_matches(selector_id):
 				_append_gallery_selector(matches, selector_id)
 	var held_map: Variant = event.get("description_if_held", {})
@@ -5319,7 +5323,52 @@ func _known_flag_condition_matches(condition_key: String) -> bool:
 	if _read_only_replay:
 		return _gallery_selector_matches(
 			str(_current.get("id", "")), condition_key)
+	if _current.get("id") == "habit_casino_trip" and condition_key in SHUTTLE_SELECTORS:
+		return condition_key == _last_shuttle_selector()
 	return _live_known_flag_condition_matches(condition_key)
+
+const SHUTTLE_SELECTORS := ["shuttle_last_entered", "shuttle_last_waited"]
+
+# Both shuttle introductions read the previous completed choice. A visit count
+# includes no information about waiting outside, and this week's choice may
+# already be in the log when a player reloads the result page.
+func _last_shuttle_selector() -> String:
+	var last_turn := 0
+	var selector := ""
+	for entry in GameState.event_log:
+		if not entry is Dictionary or entry.get("event_id") != "habit_casino_trip":
+			continue
+		var week: Variant = entry.get("turn")
+		if not (week is int or week is float) or week <= 0 or week != int(week):
+			return ""
+		if week >= GameState.turn or week < last_turn:
+			continue
+		if week == last_turn:
+			selector = ""
+			continue
+		last_turn = int(week)
+		match entry.get("choice_index"):
+			0, 0.0: selector = "shuttle_last_entered"
+			1, 1.0: selector = "shuttle_last_waited"
+			_: selector = ""
+	# Normal saves retain only the last 100 log rows. An older shuttle choice
+	# can still be proved by the full run's permanent applied-choice receipt.
+	if last_turn == 0 and GameState.event_log.size() >= FULL_STORY_FLOW.SAVED_EVENT_LOG_LIMIT:
+		var flow: Variant = GameState.flags.get(FULL_STORY_FLOW.STATE_KEY)
+		if not flow is Dictionary or not flow.get("read_receipts") is Dictionary:
+			return ""
+		for week in range(GameState.turn - 1, 0, -1):
+			if not flow.read_receipts.has(str(week)):
+				continue
+			if not flow.read_receipts[str(week)] is Array:
+				return ""
+			var read := FULL_STORY_FLOW._read_record(flow, week, "habit_casino_trip")
+			if not read.is_empty():
+				for choice in [0, 1]:
+					if FULL_STORY_FLOW._source_read_valid(flow, week, "habit_casino_trip", choice):
+						return SHUTTLE_SELECTORS[choice]
+				return ""
+	return selector
 
 func _live_known_flag_condition_matches(condition_key: String) -> bool:
 	for raw_flag_id in condition_key.split("&", false):
