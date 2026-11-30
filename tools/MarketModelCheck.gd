@@ -38,8 +38,16 @@ var _failures: Array[String] = []
 
 func _ready() -> void:
 	await get_tree().process_frame
+	if "--paired-market-orders" in OS.get_cmdline_user_args():
+		_check_cycle_price_effect()
+		_compare_visible_orders()
+		for failure in _failures:
+			push_error("MARKET_PAIRED_ORDERS_FAIL " + failure)
+		get_tree().quit(int(not _failures.is_empty()))
+		return
 	var legacy := _legacy_fingerprint()
 	_expect(legacy == LEGACY_PIN, "demo market changed: %s" % legacy)
+	_check_cycle_price_effect()
 	var stats := _full_run_stats()
 	var e5 := _crypto_road_stats()
 	var reading := _reading_edges()
@@ -64,6 +72,122 @@ func _ready() -> void:
 func _expect(condition: bool, message: String) -> void:
 	if not condition:
 		_failures.append(message)
+
+
+func _check_cycle_price_effect() -> void:
+	var asset: Dictionary = DataRegistry.get_asset("nasdaq")
+	for full_run in [false, true]:
+		var inv := _fresh_market(full_run)
+		var quotes := {}
+		for phase in ["bull", "neutral", "bear"]:
+			GameState.market_context = {"cycle": phase, "fear_greed": 50, "crash_risk": 0}
+			GameState.market_prices["nasdaq"] = 100_000.0
+			seed(839)
+			inv.call("_update_asset", asset, [])
+			quotes[phase] = GameState.market_prices["nasdaq"]
+		var exposure := 100_000.0 * float(asset["volatility"]) * (1.5 if full_run else 1.0)
+		_expect(is_equal_approx(quotes["bull"] - quotes["neutral"], exposure * 0.25)
+				and is_equal_approx(quotes["neutral"] - quotes["bear"], exposure * 0.28),
+				"same-seed NASDAQ phase spread changed: %s" % quotes)
+		print("MARKET_PHASE_PRICE full_run=%s same_quote=100000 %s" % [full_run, quotes])
+		inv.free()
+
+
+## An equal-deposit counterfactual. Both desks use identical month-by-month
+## prices, the ordinary order planner and actual engine fills including fees.
+## The salary, expenses and months a player can open the board are measured
+## independently by the 240-week full-story profiles.
+func _compare_visible_orders() -> void:
+	var driver := preload("res://tools/FullStoryPolicyRun.gd").new()
+	var board := preload("res://scenes/TradingFloor.gd").new()
+	var pairs: Array = []
+	var market_medians := {"index": [], "cycle": [], "shifted": []}
+	var better := 0
+	var better_than_shifted := 0
+	for sample in range(SEEDS):
+		var row := {}
+		var paired_market_hash := ""
+		var observations: Array = []
+		for strategy in ["index", "cycle", "shifted"]:
+			driver.set("_profile", {"trading_strategy": "index" if strategy == "index" else "cycle"})
+			seed(10000 + sample)
+			var inv := _fresh_market(true)
+			GameState.money = 0.0
+			GameState.mental = 80
+			GameState.flags["investment_lesson_1"] = true
+			var bought := 0
+			var sold := 0
+			var fees := 0.0
+			var market: PackedStringArray = []
+			for month in range(MONTHS):
+				GameState.add_settled_cash(1_000_000.0)
+				if month == 12:
+					GameState.flags["arc_invest_first_loss_seen"] = true
+				var live_history := GameState.price_history
+				if strategy == "index":
+					var sample_charts := {}
+					for id in ["kospi_etf", "sp500"]:
+						var prices: Array = live_history.get(id, [])
+						sample_charts[id] = prices.slice(-3)
+					observations.append(sample_charts)
+				elif strategy == "shifted":
+					# Negative control: exactly the same stock of signals, buy
+					# sizes and sell rules, paired with the wrong trading month.
+					GameState.price_history = observations[(month + 24) % MONTHS]
+				var plan: Array = driver.call("_trading_plan", board)
+				GameState.price_history = live_history
+				_expect(plan.size() <= 3, "planner exceeded the monthly order allowance")
+				for order: Array in plan:
+					var id := str(order[1])
+					var fill: Dictionary
+					if order[0] == "buy":
+						fill = inv.buy_asset(id, floor(GameState.money * float(order[2])))
+						bought += int(fill.get("success", false))
+					else:
+						fill = inv.sell_asset(id, float(order[2]))
+						sold += int(fill.get("success", false))
+					if fill.get("success", false):
+						fees += float(FLOW.TRADING_SESSION.fill(id, order[0], fill)["fee"])
+				# Fills roll for investment skill. Keep that RNG off the next
+				# month's news/price trajectory for a fair paired comparison.
+				seed(1000000 + sample * MONTHS + month)
+				inv.process_month(NewsManager.generate_monthly_news())
+				market.append(JSON.stringify(GameState.market_prices))
+			var digest := "|".join(market).sha256_text()
+			if strategy == "index":
+				paired_market_hash = digest
+			else:
+				_expect(digest == paired_market_hash, "different price path at paired seed %d" % sample)
+			var wealth := roundi(GameState.get_total_asset_value())
+			row[strategy] = {"wealth": wealth, "buys": bought, "sales": sold, "fees": roundi(fees)}
+			market_medians[strategy].append(wealth)
+			inv.free()
+		better += int(row["cycle"]["wealth"] > row["index"]["wealth"])
+		better_than_shifted += int(row["cycle"]["wealth"] > row["shifted"]["wealth"])
+		row["seed"] = 10000 + sample
+		row["market_sha256"] = paired_market_hash
+		pairs.append(row)
+	board.free()
+	driver.free()
+	var medians := {}
+	for strategy in market_medians:
+		var values: Array = market_medians[strategy]
+		values.sort()
+		medians[strategy] = (float(values[(values.size() - 1) >> 1]) + float(values[values.size() >> 1])) * 0.5
+	var med_index: float = medians["index"]
+	var med_cycle: float = medians["cycle"]
+	var med_shifted: float = medians["shifted"]
+	var report := {"pairs": pairs, "outperformed": better, "index_median": med_index,
+		"cycle_median": med_cycle, "shifted_median": med_shifted,
+		"outperformed_shifted": better_than_shifted, "ratio": med_cycle / med_index}
+	var path := OS.get_environment("MARKET_PAIR_REPORT")
+	if not path.is_empty():
+		var file := FileAccess.open(path, FileAccess.WRITE)
+		_expect(file != null, "cannot open paired market report")
+		if file:
+			file.store_string(JSON.stringify(report, "  ") + "\n")
+	print("MARKET_PAIRED_ORDERS pairs=%d better=%d index=%.0f cycle=%.0f shifted=%.0f beat_shifted=%d ratio=%.3f" %
+			[SEEDS, better, med_index, med_cycle, med_shifted, better_than_shifted, med_cycle / med_index])
 
 
 func _fresh_market(full_run: bool) -> Node:
