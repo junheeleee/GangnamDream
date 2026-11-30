@@ -388,7 +388,6 @@ const CG = {
 	"cg_final_father_record_goshiwon_closed": "res://assets/cg/story/final_father_record_goshiwon_closed_v1.png",
 	"cg_final_father_record_general_open": "res://assets/cg/story/final_father_record_general_open_v1.png",
 	"cg_final_father_record_general_closed": "res://assets/cg/story/final_father_record_general_closed_v1.png",
-	"cg_notebook_first_line": "res://assets/cg/story/notebook_first_line_v1.png",
 	"cg_story_knee_witness": "res://assets/cg/story/knee_witness_v1.png",
 	"cg_story_knee_palm": "res://assets/cg/story/knee_palm_v1.png",
 	"cg_story_knee_help": "res://assets/cg/story/knee_help_v1.png",
@@ -472,6 +471,7 @@ const CG = {
 	# New whole-scene CGs append after the established 81 collectible pages.
 	"cg_father_belongings_cafe_w190": "res://assets/cg/story/father_belongings_cafe_w190_v1.png",
 	"cg_father_belongings_desk_w190": "res://assets/cg/story/father_belongings_desk_w190_v1.png",
+	"cg_notebook_first_line": "res://assets/cg/story/notebook_first_line_v1.png",
 }
 
 # ── 유물 오브젝트 스틸 ────────────────────────────────────────
