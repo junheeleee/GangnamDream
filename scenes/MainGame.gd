@@ -832,7 +832,27 @@ func _full_story_record_month_cash_closing(snap: Dictionary) -> void:
 		"monthly_income": income, "housing_expense": housing, "loan_interest": interest,
 		"other_cash": change - routine_cash - income + housing + interest,
 	}
+	var first_activity_turn := first_turn if complete_month else baseline_turn + 1
+	var activity_receipts: Dictionary = FULL_STORY_FLOW.snapshot().get("activity_receipts", {})
+	view["pending"]["activity_cash"] = _month_activity_cash(activity_receipts, first_activity_turn, GameState.turn)
 	GameState.flags["full_story_month_cash_view"] = view
+
+
+# Activity net is the cash that crossed the counter. A stock purchase exchanges
+# cash for shares, so a negative trading amount is not an investment loss.
+func _month_activity_cash(receipts: Dictionary, first_turn: int, last_turn: int) -> Dictionary:
+	var totals := {}
+	for week in range(first_turn, last_turn + 1):
+		var receipt: Dictionary = receipts.get(str(week), {})
+		if receipt.get("status") != "closed":
+			continue
+		var kind := str(receipt.get("activity_id", ""))
+		match kind:
+			"trading_floor":
+				totals["trading"] = float(totals.get("trading", 0.0)) + float(receipt["net"])
+			"racetrack", "holdem", "jeongseon_casino":
+				totals["gambling"] = float(totals.get("gambling", 0.0)) + float(receipt["net"])
+	return totals
 
 
 func _full_story_pending_month_cash() -> Dictionary:
@@ -860,6 +880,12 @@ func _full_story_pending_month_cash() -> Dictionary:
 				- float(pending["housing_expense"]) - float(pending["loan_interest"]) \
 				+ float(pending["other_cash"]) != float(pending["cash_change"]):
 		return {}
+	var activity_cash: Variant = pending.get("activity_cash", {})
+	if not activity_cash is Dictionary:
+		return {}
+	for key in activity_cash:
+		if key not in ["trading", "gambling"] or not _full_story_cash_number(activity_cash[key]):
+			return {}
 	return pending.duplicate(true)
 
 
@@ -23528,7 +23554,17 @@ func _show_full_story_month_cash(snap: Dictionary) -> void:
 	cause_rows.add_child(_full_story_cash_line(_tr("월 수입", "Monthly income"), float(snap["monthly_income"])))
 	cause_rows.add_child(_full_story_cash_line(_tr("월세", "Rent"), -float(snap["housing_expense"])))
 	cause_rows.add_child(_full_story_cash_line(_tr("대출 이자", "Loan interest"), -float(snap["loan_interest"])))
-	cause_rows.add_child(_full_story_cash_line(_tr("기타 현금 변화", "Other cash changes"), float(snap["other_cash"])))
+	var activity_cash: Dictionary = snap.get("activity_cash", {})
+	var other_cash := float(snap["other_cash"])
+	if activity_cash.has("trading"):
+		var trading := float(activity_cash["trading"])
+		cause_rows.add_child(_full_story_cash_line(_tr("매매 계좌 입출금", "Trading cash flow"), trading))
+		other_cash -= trading
+	if activity_cash.has("gambling"):
+		var gambling := float(activity_cash["gambling"])
+		cause_rows.add_child(_full_story_cash_line(_tr("도박 순손익", "Net gambling result"), gambling))
+		other_cash -= gambling
+	cause_rows.add_child(_full_story_cash_line(_tr("기타 현금 변화", "Other cash changes"), other_cash))
 	modal_body.add_child(causes)
 	if not complete_month:
 		modal_body.add_child(_wrap_label(_tr(

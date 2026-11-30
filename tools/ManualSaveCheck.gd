@@ -3663,6 +3663,16 @@ func _check_activity_session_case(checkpoint: Dictionary, fixture: Dictionary,
 	_expect(_json_round_trip_dictionary(_activity_session_receipt(at_turn)) \
 		== _json_round_trip_dictionary(expected_receipt),
 		"activity actual closed receipt does not bind the exact session: " + label)
+	var month_receipts: Dictionary = FULL_STORY_FLOW.snapshot()["activity_receipts"]
+	var cash_bucket: String = "trading" if activity_id == "trading_floor" else "gambling"
+	var month_slice: Dictionary = main_game.call("_month_activity_cash", month_receipts, at_turn, at_turn)
+	var expected_slice := {}
+	if played:
+		expected_slice[cash_bucket] = net
+	_expect(month_slice == expected_slice, "monthly cash row did not match the actual settlement: " + label)
+	if not prior_receipt.is_empty():
+		_expect(main_game.call("_month_activity_cash", month_receipts, at_turn - 1, at_turn)
+				== {"gambling": prior_receipt["net"]}, "cancelled casino overwrote prior race cash")
 	var accepts_wrong_close: bool = FULL_STORY_FLOW.close_activity("racetrack", rounds, net)
 	print("MANUAL_SAVE_ACTIVITY_CLOSE_ID_PROOF " + JSON.stringify({
 		"activity": activity_id, "injected_id": "racetrack", "accepted": accepts_wrong_close,
