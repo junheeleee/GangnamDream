@@ -16991,8 +16991,6 @@ func _boot_core_loop_v2_from_title(input_mode: String) -> bool:
 	await get_tree().process_frame
 	await _activate_route_control(entry, input_mode)
 
-	var opening_seen := false
-	var opening_skip_sent := false
 	var last_scene_path := ""
 	for _frame in range(1200):
 		await get_tree().create_timer(0.01).timeout
@@ -17006,17 +17004,14 @@ func _boot_core_loop_v2_from_title(input_mode: String) -> bool:
 			print("CORE_LOOP_V2_INPUT_BOOT_STAGE device=%s scene=%s" % [
 				input_mode, path])
 		if path == "res://scenes/OpeningCinematic.gd":
-			opening_seen = true
-			if not opening_skip_sent and not bool(current.get("_transitioning")):
-				await get_tree().create_timer(0.28).timeout
-				if input_mode == "gamepad":
-					await _send_route_raw_gamepad_button(JOY_BUTTON_A)
-				else:
-					await _send_route_key(KEY_ENTER)
-				opening_skip_sent = true
-		elif path in ["res://scenes/StoryMode.gd", "res://scenes/MainGame.gd"]:
-			if not opening_seen:
-				_fail("Core Loop V2 title skipped the real opening scene.")
+			_fail("Core Loop V2 title opened the retired cinematic before the playable prologue.")
+			return false
+		if path == "res://scenes/StoryMode.gd":
+			var event: Dictionary = current.get("_current")
+			if event.is_empty():
+				continue
+			if event.get("id") != "story_flashforward":
+				_fail("Core Loop V2 first playable scene was %s, expected story_flashforward." % event.get("id"))
 				return false
 			if not bool(GameState.core_loop_v2_state.get("enabled", false)):
 				_fail("Core Loop V2 playtest title entry did not enable the V2 run state.")
