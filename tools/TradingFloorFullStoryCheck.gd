@@ -25,6 +25,7 @@ func _ready() -> void:
 	_check_activity_source()
 	_check_unlocks()
 	await _check_full_run_session()
+	await _check_reader_funding()
 	await _check_legacy_session()
 	_check_main_game_routes()
 	_check_overheard_and_headlines()
@@ -36,17 +37,14 @@ func _ready() -> void:
 		player.stop()
 		player.stream = null
 	# The audio thread releases stopped playbacks on its own mix boundary.
-	var since_mix := maxf(0.0, AudioServer.get_time_since_last_mix())
-	var next_mix := maxf(0.0, AudioServer.get_time_to_next_mix())
-	await get_tree().create_timer(clampf(since_mix + 2.0 * next_mix + 0.025, 0.025, 0.25)).timeout
-	await get_tree().process_frame
+	await preload("res://tools/AudioMixClock.gd").drain(get_tree())
 	GameState.flags.erase(FLOW.STATE_KEY)
 	if not _failures.is_empty():
 		for failure in _failures:
 			push_error("TRADING_FLOOR_CHECK_FAIL " + failure)
 		get_tree().quit(1)
 		return
-	print("TRADING_FLOOR_CHECK_OK tiers=%d ledger=1 source=1 unlock=6 session=1 legacy=1 routes=1 overheard=5 headlines=2 mortgage=5" % [
+	print("TRADING_FLOOR_CHECK_OK tiers=%d ledger=1 source=1 unlock=6 session=1 legacy=1 routes=1 overheard=5 headlines=2 mortgage=5 reader_funding=locked/liquidate/fill/low-cash-exit" % [
 		(BOARD.ledger().get("tiers", []) as Array).size()])
 	get_tree().quit(0)
 
@@ -278,6 +276,49 @@ func _check_full_run_session() -> void:
 	cancel.pressed = true
 	board.call("_unhandled_input", cancel)
 	_expect(not board.visible and _closed == 1, "Escape does not close the board once")
+	board.queue_free()
+	inv.queue_free()
+	await get_tree().process_frame
+
+
+## Prepared replay of the cash and ETF position at reader s01 W162. Prices of
+## unheld assets come from the normal board fixture, not the original run.
+func _check_reader_funding() -> void:
+	var pair := _fresh(true)
+	var inv: Node = pair[0]
+	var board: Control = pair[1]
+	var reader := preload("res://tools/FullStoryPolicyRun.gd").new()
+	reader.set("_profile", {"trading_strategy": "mania_reader"})
+	GameState.money = -1_208_984.0
+	GameState.portfolio = {"kospi_etf": {"quantity": 96.4628578807495, "avg_price": 32966.2143322691}}
+	GameState.market_prices["kospi_etf"] = 37862.0507002794
+	GameState.market_context = {"cycle": "bull", "fear_greed": 60,
+			"crypto_bubble": {"active": true}, "gangnam_boom": {"active": false}}
+	board.open()
+	await get_tree().process_frame
+	_expect(reader.call("_trading_plan", board) == [],
+			"a locked signal asset caused a liquidation")
+	GameState.event_log.append({"event_id": "inv_crypto_mania"})
+	var plan: Array = reader.call("_trading_plan", board)
+	_expect(plan == [["sell", "kospi_etf", 1.0], ["buy", "meme_coin", 0.5]],
+			"the reader could not fund an unlocked signal from its ETF")
+	board.call("_select", "kospi_etf")
+	board.call("_do_sell", 1.0)
+	_expect(GameState.money == 2_425_036.0 and int(board.call("orders_left")) == 2,
+			"the W162 ETF sale did not fund the second order with settled cash")
+	board.call("_select", "meme_coin")
+	board.call("_do_buy", int(floor(float(GameState.money) * 0.5)))
+	_expect(GameState.portfolio.has("meme_coin") and int(board.call("orders_left")) == 1,
+			"the signal purchase did not settle on the actual board")
+	GameState.money = -1.0
+	GameState.market_context["crypto_bubble"] = {"active": false}
+	_expect(reader.call("_trading_plan", board) == [["sell", "meme_coin", 1.0]],
+			"low cash suppressed the signal exit")
+	board.call("_do_sell", 1.0)
+	_expect(not GameState.portfolio.has("meme_coin") and int(board.call("orders_left")) == 0,
+			"the sale did not settle with a negative cash balance")
+	board.call("_on_close")
+	reader.free()
 	board.queue_free()
 	inv.queue_free()
 	await get_tree().process_frame

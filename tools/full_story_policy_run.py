@@ -108,7 +108,7 @@ POLICIES: dict[str, dict] = {
 }
 
 # ORDER-839 T4: trading-board strategies on the investment policy's choices.
-# The driver reads only what the board shows (cycle, unlocked assets, cash).
+# The driver uses actual unlocked assets, available cash and internal market signals.
 TRADING_STRATEGIES = {
     "trade_index": ("매매: 지수 적립", "index"),
     "trade_cycle": ("매매: 국면을 읽는 운용", "cycle"),
@@ -328,6 +328,12 @@ def read_trace(path: Path | None) -> dict:
     ending = ""
     last_week = 0
     errors: list[str] = []
+    market_weeks = set()
+    mania_weeks = set()
+    boom_weeks = set()
+    board_weeks = []
+    fills = Counter()
+    peak_mortgage = 0.0
     events = Counter()
     final: dict = {}
     last_body: dict = {}
@@ -372,11 +378,25 @@ def read_trace(path: Path | None) -> dict:
                 events[event_id] += 1
                 if event_id in BODY_WARNING_EVENTS:
                     warnings.add(week)
+            elif kind == "trading_board_open":
+                board_weeks.append(week)
+            elif kind == "trading_order" and payload.get("filled") is True:
+                fills[payload["side"]] += 1
+                peak_mortgage = max(peak_mortgage, payload["after"]["loans"].get("mortgage", 0))
             elif kind == "choice_offer":
                 if len(payload.get("choices") or []) >= 2:
                     multi_offers.add((week, payload.get("event_id", "")))
             elif kind in ("week_open", "week_close"):
                 state = payload.get("state") or payload.get("state_after") or payload.get("state_before") or {}
+                if kind == "week_open" and isinstance(state.get("market"), dict):
+                    market = state["market"]
+                    context = market["market_context"]
+                    market_weeks.add(week)
+                    peak_mortgage = max(peak_mortgage, market["loans"].get("mortgage", 0))
+                    if context.get("crypto_bubble", {}).get("active"):
+                        mania_weeks.add(week)
+                    if context.get("gangnam_boom", {}).get("active"):
+                        boom_weeks.add(week)
                 if kind == "week_open" and all(isinstance(state.get(k), (int, float))
                                                for k in ("health", "mental")):
                     danger[week] = min(state["health"], state["mental"]) < 40
@@ -437,6 +457,10 @@ def read_trace(path: Path | None) -> dict:
             "trace_sha256": digest.hexdigest() if path else None,
             "candidate_commit": identity[0] if source_known else None,
             "profile_id": identity[2] if source_known else None, "rhythm_trace_complete": complete,
+            "market": {"observed_weeks": len(played), "mania_weeks": sorted(played & mania_weeks),
+                       "gangnam_boom_weeks": sorted(played & boom_weeks), "board_weeks": board_weeks,
+                       "order_fills": dict(fills), "peak_mortgage": peak_mortgage}
+                      if complete and played.issubset(market_weeks) else None,
             "gaps_ge4": [gap for gap in gaps if gap >= 4], "longest_gap": max(gaps, default=0),
             "decision_free_months": missing, "months_no_decision": len(missing) if missing is not None else None,
             "longest_body_warning_gap": danger_gap, "story_events": sum(events.values()),
@@ -481,6 +505,8 @@ def summary(out_dir: Path) -> str:
              "|---|---:|---|---:|---:|---:|---:|---:|---:|---:|"]
     detail = ["", "| 런 | 측정 커밋 | 마지막 주 | 엔딩 | M24 | M48 | M60 | 최장 공백 | 결정 없는 달 | 몸 경고 공백(주) | 체력/정신 최저 | 현금 최저 | 엔진 종료 | 오류 |",
               "|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|"]
+    market_table = ["", "| 런 | 관측 주 | 코인 열풍(주) | 강남 상승기(주) | 첫 매매판(주) | 매매판 방문 | 매수·대출매수·매도 체결 | 최대 주택대출 |",
+                    "|---|---:|---:|---:|---:|---:|---|---:|"]
     for name, rows in sorted(by_policy.items()):
         endings = Counter(r["ending"] for r in rows)
         def med(key: str) -> str:
@@ -505,6 +531,13 @@ def summary(out_dir: Path) -> str:
             missing = r.get("decision_free_months") if complete else None
             nodec_count = len(missing) if missing is not None else "—"
             warning = r.get("longest_body_warning_gap") if complete else None
+            market = r.get("market")
+            if market is not None:
+                visits = market["board_weeks"]
+                counts = "/".join(str(market["order_fills"].get(side, 0)) for side in ("buy", "mortgage", "sell"))
+                market_table.append(f"| {r['id']} | {market['observed_weeks']} | {len(market['mania_weeks'])} | "
+                                    f"{len(market['gangnam_boom_weeks'])} | {visits[0] if visits else '—'} | "
+                                    f"{len(visits)} | {counts} | {fmt_won(market['peak_mortgage'])} |")
             commit = (r.get("candidate_commit") or "")[:8] or "—"
             engine = {True: "통과", False: "오류"}.get(r.get("engine_verified"), "미확인")
             detail.append(f"| {r['id']} | {commit} | {r['last_week']} | {r['ending']} | {fmt_won(r['m24'])} | "
@@ -516,7 +549,7 @@ def summary(out_dir: Path) -> str:
     top = total.most_common(1)[0] if total else ("—", 0)
     lines.append("")
     lines.append(f"전체 {n}런, 서로 다른 엔딩 {len(total)}종, 최다 엔딩 {top[0]} {top[1] / n:.0%}.")
-    return "\n".join(lines + detail)
+    return "\n".join(lines + detail + (market_table if len(market_table) > 3 else []))
 
 
 def main() -> int:

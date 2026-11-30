@@ -239,9 +239,10 @@ func _boot_fresh_title() -> bool:
 		await get_tree().process_frame
 		if not is_instance_valid(menu):
 			break
-		notice_confirm = _find_button_with_any_text(
-			menu, ["이해했습니다 ›", "Understood ›"])
-		if notice_confirm != null:
+		var notice := menu.get_node_or_null("ContentNotice")
+		if notice != null:
+			notice_confirm = notice.find_child("NoticeContinue", true, false) as Button
+		if _button_is_usable(notice_confirm):
 			break
 	if notice_confirm == null:
 		_fail("fresh title did not expose the first-run content notice")
@@ -249,7 +250,6 @@ func _boot_fresh_title() -> bool:
 	_content_notice_confirmed = true
 	await _activate_button(notice_confirm)
 
-	var opening_input_sent := false
 	var last_path := ""
 	for _frame in range(2400):
 		await get_tree().create_timer(0.01).timeout
@@ -261,15 +261,13 @@ func _boot_fresh_title() -> bool:
 			last_path = path
 			print("FULL_GAME_RUNTIME_TRACE_BOOT profile=%s scene=%s" % [
 				_profile_id, path])
-		if path == OPENING_SCRIPT:
-			_opening_seen = true
-			if not opening_input_sent and not bool(current.get("_transitioning")):
-				await get_tree().create_timer(0.30).timeout
-				await _send_key(KEY_ENTER)
-				opening_input_sent = true
-		elif path in [STORY_SCRIPT, MAIN_SCRIPT]:
+		if path == STORY_SCRIPT:
+			var opening: Dictionary = current.get("_current")
+			if opening.is_empty():
+				continue
+			_opening_seen = str(opening.get("id", "")) == "story_flashforward"
 			if not _opening_seen or not _run_started_observed:
-				_fail("fresh title skipped OpeningCinematic or run_started")
+				_fail("fresh title skipped the playable flashforward or run_started")
 				return false
 			if int(GameState.turn) != 1 or GameState.is_game_over:
 				_fail("fresh title did not enter a live Week-1 run")
@@ -618,6 +616,13 @@ func _drive_main(main: Node) -> bool:
 		_fail("product advanced past exact Week 240")
 		return false
 	if not _require_active_week(current_turn):
+		return false
+	# January's receipt is a sibling of the hidden modal panel. Confirm the
+	# visible month's receipt before waiting on its pending story handoff.
+	if str(main.get("_modal_kind")) == "full_story_month_cash":
+		var confirm := _find_visible_meta_button(main.get("modal_layer"), "full_story_month_cash_confirm")
+		if confirm != null:
+			await _activate_button(confirm)
 		return false
 	# MainGame can render the next week's action board for a few frames before
 	# handing an already-queued story to StoryMode. A human cannot reliably
@@ -1167,6 +1172,7 @@ func _graceful_shutdown(exit_code: int) -> void:
 		SaveManager.save_completed.disconnect(_on_product_save_completed)
 	await _release_audio_for_exit()
 	await _release_active_scene_for_exit()
+	await preload("res://tools/AudioMixClock.gd").drain(get_tree())
 	get_tree().quit(exit_code)
 
 

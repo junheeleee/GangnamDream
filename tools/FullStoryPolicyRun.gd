@@ -18,6 +18,27 @@ var _policy_seeded := false
 var _policy_pick_by_occurrence: Dictionary = {}
 
 
+func _market_snapshot() -> Dictionary:
+	var positions := {}
+	for asset_id in GameState.portfolio:
+		var position: Dictionary = GameState.portfolio[asset_id].duplicate(true)
+		position["unit_price"] = GameState.market_prices.get(asset_id, position.get("avg_price", 0.0))
+		positions[asset_id] = position
+	return {
+		"cash": GameState.money,
+		"market_context": GameState.market_context.duplicate(true),
+		"portfolio": positions,
+		"loans": GameState.loans.duplicate(true),
+		"net_assets": GameState.get_total_asset_value(),
+	}
+
+
+func _state_snapshot() -> Dictionary:
+	var state := super()
+	state["market"] = _market_snapshot()
+	return state
+
+
 func _ensure_policy_seed() -> void:
 	if _policy_seeded:
 		return
@@ -243,8 +264,7 @@ func _drive_main(main: Node) -> bool:
 
 ## ORDER-839 T1/T4: the trading board. Each call places at most one order of
 ## this session's plan, then leaves with Escape like a pad player. The plan
-## reads only what the board shows: the cycle on the HUD, the listed assets,
-## cash and holdings. Strategies (profile `trading_strategy`):
+## uses the listed assets, cash, holdings and internal market signals. Strategies (profile `trading_strategy`):
 ##   default/index  a quarter of the cash into an index fund
 ##   cycle          bull: half the cash into tech; bear: sell everything;
 ##                  sideways: a quarter into the index
@@ -261,13 +281,20 @@ func _drive_main(main: Node) -> bool:
 func _drive_trading(board: Node) -> void:
 	var plan_key := "policy_plan_%d" % int(GameState.turn)
 	if not board.has_meta(plan_key):
-		board.set_meta(plan_key, _trading_plan(board))
+		var opening_plan := _trading_plan(board)
+		board.set_meta(plan_key, opening_plan)
+		_record("trading_board_open", plan_key, {
+			"market": _market_snapshot(), "listed": board.call("_asset_ids"),
+			"planned_orders": opening_plan.duplicate(true), "order_slots": board.call("orders_left"),
+		}, MAIN_SCRIPT)
 	var plan: Array = board.get_meta(plan_key)
 	if int(board.call("orders_left")) > 0 and not plan.is_empty():
 		var order: Array = plan.pop_front()
 		board.set_meta(plan_key, plan)
 		board.call("_select", str(order[1]))
 		await get_tree().process_frame
+		var before := _market_snapshot()
+		var slots_before := int(board.call("orders_left"))
 		if str(order[0]) == "mortgage":
 			var own := int(floor(float(GameState.money) * 0.5))
 			board.call("_do_mortgage_buy", own, int(board.call("mortgage_loan_for", own)))
@@ -278,6 +305,11 @@ func _drive_trading(board: Node) -> void:
 				board.call("_do_buy", amount)
 		else:
 			board.call("_do_sell", float(order[2]))
+		_record("trading_order", "%s:%d" % [plan_key, _sequence + 1], {
+			"asset": order[1], "side": order[0],
+			"filled": int(board.call("orders_left")) < slots_before,
+			"before": before, "after": _market_snapshot(),
+		}, MAIN_SCRIPT)
 		await get_tree().create_timer(0.05).timeout
 		return
 	await _send_key(KEY_ESCAPE)
@@ -295,7 +327,7 @@ func _trading_plan(board: Node) -> Array:
 	var index_id: String = pick.call(["sp500", "kospi_etf"]) if cash >= 2_400_000.0 \
 		else pick.call(["kospi_etf"])
 	var plan: Array = []
-	if cash < 300_000.0 and str(_profile.get("trading_strategy", "index")) != "cycle":
+	if cash < 300_000.0 and str(_profile.get("trading_strategy", "index")) not in ["cycle", "mania_reader"]:
 		return plan
 	match str(_profile.get("trading_strategy", "index")):
 		"cycle":
@@ -331,25 +363,68 @@ func _trading_plan(board: Node) -> Array:
 			var greed := int(GameState.market_context.get("fear_greed", 50))
 			var holds_meme := GameState.portfolio.has("meme_coin")
 			var holds_home := GameState.portfolio.has("gangnam_share")
+			var signal_buys: Array = []
 			if holds_home and not bool(boom.get("active", false)):
 				plan.append(["sell", "gangnam_share", 1.0])
 			elif not holds_home and bool(boom.get("active", false)) and int(boom.get("months", 0)) < 4 \
 					and listed.has("gangnam_share"):
-				plan.append(["mortgage", "gangnam_share", 0.5])
-			if holds_meme and (greed >= 80 or not bool(mania.get("active", false))):
+				signal_buys.append(["mortgage", "gangnam_share", 0.5])
+			var sell_meme := holds_meme and (greed >= 80 or not bool(mania.get("active", false)))
+			if sell_meme:
 				plan.append(["sell", "meme_coin", 1.0])
 			elif bool(mania.get("active", false)) and greed < 80 and listed.has("meme_coin"):
-				plan.append(["buy", "meme_coin", 0.5])
-			elif str(GameState.market_context.get("cycle", "neutral")) == "bull":
-				var growth: String = pick.call(["nasdaq", "nvidia", "kospi_etf"])
-				if not growth.is_empty() and cash >= 300_000.0:
-					plan.append(["buy", growth, 0.5])
-			elif not index_id.is_empty() and cash >= 300_000.0:
-				plan.append(["buy", index_id, 0.25])
+				signal_buys.append(["buy", "meme_coin", 0.5])
+			if not signal_buys.is_empty():
+				# The cash floor limits purchases. A sale can fund a listed signal
+				# with a second real order in the same session.
+				var affordable := _reader_can_fund_signal(board, signal_buys[0], cash)
+				if not affordable and plan.is_empty():
+					var funding := _reader_funding_asset(board, signal_buys[0], cash)
+					if not funding.is_empty():
+						plan.append(["sell", funding, 1.0])
+				if affordable or not plan.is_empty():
+					plan.append_array(signal_buys)
+			elif not sell_meme:
+				if str(GameState.market_context.get("cycle", "neutral")) == "bull":
+					var growth: String = pick.call(["nasdaq", "nvidia", "kospi_etf"])
+					if not growth.is_empty() and cash >= 300_000.0:
+						plan.append(["buy", growth, 0.5])
+				elif not index_id.is_empty() and cash >= 300_000.0:
+					plan.append(["buy", index_id, 0.25])
 		_:
 			if not index_id.is_empty():
 				plan.append(["buy", index_id, 0.25])
 	return plan
+
+
+## Choose a liquid holding from the reader's fallback purchases. Its quoted
+## sale value must cover the cash deficit and the strategy's entry budget.
+func _reader_funding_asset(board: Node, order: Array, cash: float) -> String:
+	var best_asset := ""
+	var best_proceeds := 0.0
+	for asset: String in ["kospi_etf", "sp500", "nasdaq", "nvidia"]:
+		var holding: Dictionary = GameState.portfolio.get(asset, {})
+		var price := float(GameState.market_prices.get(asset, 0.0))
+		var gross := float(holding.get("quantity", 0.0)) * price
+		var proceeds := GameState.settle_cash(gross * 0.995)
+		if proceeds > best_proceeds and _reader_can_fund_signal(board, order, cash + proceeds):
+			best_asset = asset
+			best_proceeds = proceeds
+	return best_asset
+
+
+func _reader_can_fund_signal(board: Node, order: Array, cash: float) -> bool:
+	if cash < 300_000.0:
+		return false
+	var asset := str(order[1])
+	var budget := int(floor(cash * float(order[2])))
+	if order[0] == "mortgage":
+		var loan := int(board.call("mortgage_loan_for", budget))
+		if loan <= 0:
+			return false
+		budget += loan
+	var price := float(GameState.market_prices.get(asset, 0.0))
+	return price > 0.0 and budget >= float(board.call("_min_invest", asset, price))
 
 
 ## ORDER-834 B2: play a fixed number of hands at the default buy-in and the

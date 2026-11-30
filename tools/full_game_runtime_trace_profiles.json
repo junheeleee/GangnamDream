@@ -2,7 +2,7 @@
   "schema_version": 1,
   "trace_schema_version": 1,
   "scope": {
-    "start": "fresh StartMenu -> New Story -> first-run content notice -> OpeningCinematic",
+    "start": "fresh StartMenu -> New Story -> first-run content notice -> playable flashforward",
     "end": "Week 240 -> ending open -> six ending pages -> run end",
     "product_go": "HOLD",
     "human_density_gate": "OPEN",
