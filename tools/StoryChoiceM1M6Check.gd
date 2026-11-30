@@ -122,6 +122,7 @@ var _original_custom_user_dir_name: Variant = null
 var _had_use_custom_user_dir_setting := false
 var _had_custom_user_dir_name_setting := false
 var _bootstrapped_qa_namespace := false
+var _disposable_route_directory := ""
 
 
 func _ready() -> void:
@@ -181,6 +182,7 @@ func _run() -> void:
 			"could not select English for recap")
 		_check_visible_surface(controller, "en recap")
 		_start_and_check_m1_route(controller, 0, "clean")
+		await controller.call("qa_cleanup_transient_story_runtime")
 		_free_controller(controller)
 
 	_finish()
@@ -198,12 +200,20 @@ func _bootstrap_qa_namespace() -> void:
 		"application/config/use_custom_user_dir", null)
 	_original_custom_user_dir_name = ProjectSettings.get_setting(
 		"application/config/custom_user_dir_name", null)
+	var route_namespace := EXPECTED_CUSTOM_USER_DIR
 	if _project_user_data_isolated():
-		return
+		# A staged run already has an outer user directory. Keep its protected
+		# paths distinct from the settings/meta files the route legitimately writes.
+		if OS.get_environment("ORDER124_ALLOW_ISOLATED_QA") != "1":
+			return
+		route_namespace = "GangnamDream_ORDER124_RuntimeQA_" \
+			+ Crypto.new().generate_random_bytes(16).hex_encode()
 	ProjectSettings.set_setting(
 		"application/config/use_custom_user_dir", true)
 	ProjectSettings.set_setting(
-		"application/config/custom_user_dir_name", EXPECTED_CUSTOM_USER_DIR)
+		"application/config/custom_user_dir_name", route_namespace)
+	if route_namespace != EXPECTED_CUSTOM_USER_DIR:
+		_disposable_route_directory = OS.get_user_data_dir()
 	DirAccess.make_dir_recursive_absolute(OS.get_user_data_dir())
 	_bootstrapped_qa_namespace = true
 
@@ -220,6 +230,11 @@ func _restore_project_user_namespace() -> void:
 		_original_custom_user_dir_name
 		if _had_custom_user_dir_name_setting else null)
 	_bootstrapped_qa_namespace = false
+	if not _disposable_route_directory.is_empty():
+		# Only the newly allocated route directory can be removed. Unexpected
+		# artifacts keep it nonempty for inspection.
+		DirAccess.remove_absolute(_disposable_route_directory)
+		_disposable_route_directory = ""
 
 
 func _new_controller() -> Node:
@@ -689,7 +704,11 @@ func _check_m6_ledger_expression(controller: Node) -> void:
 	if story.get_parent() != null:
 		story.get_parent().remove_child(story)
 	story.free()
+	var pool_size := AudioManager._pool.size()
 	await controller.call("qa_cleanup_transient_story_runtime")
+	_expect(pool_size > 0 and AudioManager._pool.size() == pool_size
+		and AudioManager.has_sound("ink_move"),
+		"Closing the temporary story discarded the controls' sound players or recordings")
 	GameState.load_from_dict(state_before)
 	GameState.pending_story_queue = pending_before
 	GameState.story_return_scene = return_before

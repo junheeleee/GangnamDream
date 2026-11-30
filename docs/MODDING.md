@@ -552,6 +552,7 @@ python3 tools/generate_mod_manifest.py --check
 | cg | `cg_story_knee_help` | `cg/story/knee_help_v1.png` | 1280x800 |
 | cg | `cg_story_knee_palm` | `cg/story/knee_palm_v1.png` | 1280x800 |
 | cg | `cg_story_knee_witness` | `cg/story/knee_witness_v1.png` | 1280x800 |
+| cg | `cg_notebook_first_line` | `cg/story/notebook_first_line_v1.png` | 1586x992 |
 | cg | `yoon_landing` | `cg/story/yoon_landing.png` | 1586x992 |
 | cg | `cg_y5_three_in_room` | `cg/y5_three_in_room_v2.png` | 1280x800 |
 | portrait | `jiyeon_offer_umbrella` | `characters/jiyeon_offer_umbrella.png` | 768x1024 |

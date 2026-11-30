@@ -800,6 +800,7 @@ CURRENT_CONTRACT_TEXT_PINS = (
     (41264, "6e4b8f4aee6e49bdec906072dcf14599552cb9e294c135ac7c3a3ca42512dbdc"),
     (41603, "55c4c06837c492bee6c900989895d777cf724cd1a2bdd82ebd7ccb75d357cc4f"),
     (39207, "c6049cf60ecf983e504ce66457982c0b7015098cd49b6e38316de7f41b607281"),
+    (39204, "ecf855f3cb75f6bd854391fcd94aa46c1c7cb50936bc4828f05f294b47a1b446"),
 )
 CURRENT_CONTRACT_EVENT_SEMANTICS_SHA256 = "4fc2e77e2bcf93327d9848dd37dfaafd676ac213530518edd40a6cee80105c0c"
 # Keep the pre-829 presentation transitions explicit instead of blessing an
@@ -816,6 +817,7 @@ CURRENT_CONTRACT_EVENT_SEMANTICS_PINS = (
     # (761f1b3/d8224bb). The ORDER-831 text and pair pins stay current.
     ("ORDER-830 Jiyeon presentation", "58599da0dd097a7d38c289910779876d241d74801157565c2549152b7ac87f8f"),
     ("ORDER-829 opening direction", "cc5e4a6d92735ff55f422a554a89345f28e3aeea8f48d2976a30448de76489d0"),
+    ("ORDER-829 clock notation", "903cea82f5b46b57fb6363bc660c70e8ad1a669e621710225ff654f7af0a727c"),
 )
 CURRENT_CONTRACT_PAIR_PINS = (
     (
@@ -1480,8 +1482,8 @@ def current_source_contract_self_test() -> tuple[list[str], int]:
           == set(CURRENT_CONTRACT_SOURCE_FIELDS), "only approved source expectation fields")
     check(len(compare_contract(manifest["source_contract"], observed)) == 5,
           "generic comparator stays exact")
-    check(len(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS) == 7
-          and len(CURRENT_CONTRACT_TEXT_PINS) == 5
+    check(len(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS) == 8
+          and len(CURRENT_CONTRACT_TEXT_PINS) == 6
           and len(CURRENT_CONTRACT_PAIR_PINS) == 3,
           "reviewed pin histories stay explicit")
 
@@ -1562,13 +1564,18 @@ def current_source_contract_self_test() -> tuple[list[str], int]:
     reunion.pop("paragraph_backgrounds", None)
     reunion.pop("portrait_reveal_paragraph", None)
     reunion["choices"][1].pop("result_portrait", None)
+    # Restore the two orthographic clock edits before comparing the older Jiyeon fixture.
+    temptation = previous_events["arc_temptation_01"]
+    temptation["description"] = temptation["description"].replace("새벽 2시", "새벽 두 시")
+    refusal = temptation["choices"][0]
+    refusal["result_text"] = refusal["result_text"].replace("4시 20분까지 와.", "네 시 이십 분까지 와.")
     previous_semantics = sha_rows(
         f"{event_id}\0{runtime['owners'][event_id]}\0"
         f"{json.dumps(previous_events[event_id], ensure_ascii=False, allow_nan=False, separators=(',', ':'))}"
         for event_id in runtime["event_ids"]
     )
     check(previous_semantics == "65e91089263792b421682dbfcdd490b45aa381a9824bf86c7d35fa92c7959dab",
-          "undoing only the reviewed Jiyeon presentation preserves the current opening")
+          "undoing the reviewed Jiyeon presentation and clock notation reproduces the prior opening")
 
     for label, event_id, change in (
         ("crash background", crash_id, lambda row: row.update(background="street_rainy")),

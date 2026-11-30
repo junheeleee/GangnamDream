@@ -45,7 +45,7 @@ func _ready() -> void:
 	var caption := Label.new()
 	caption.text = LocaleManager.ui("월세 메모가 영수증 밑으로 밀려 나와 있었다.", "The rent note poked out from under the receipts.")
 	caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	caption.add_theme_font_size_override("font_size", 21)
+	caption.add_theme_font_size_override("font_size", 20)
 	column.add_child(caption)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 16)

@@ -1881,18 +1881,18 @@
     {
       "kind": "cg",
       "ids": [
-        "cg_notebook_first_line"
-      ],
-      "relative_path": "cg/story/notebook_first_line_v1.png",
-      "resolution": "1586x992"
-    },
-    {
-      "kind": "cg",
-      "ids": [
         "cg_story_knee_witness"
       ],
       "relative_path": "cg/story/knee_witness_v1.png",
       "resolution": "1280x800"
+    },
+    {
+      "kind": "cg",
+      "ids": [
+        "cg_notebook_first_line"
+      ],
+      "relative_path": "cg/story/notebook_first_line_v1.png",
+      "resolution": "1586x992"
     },
     {
       "kind": "cg",
@@ -2882,6 +2882,13 @@
     },
     {
       "ids": [
+        "ktx_rail"
+      ],
+      "relative_path": "audio/amb_ktx_rail.wav",
+      "bytes": 1940444
+    },
+    {
+      "ids": [
         "library"
       ],
       "relative_path": "audio/amb_library_room.wav",
@@ -3131,6 +3138,20 @@
       ],
       "relative_path": "audio/bgm_menu.ogg",
       "bytes": 1014696
+    },
+    {
+      "ids": [
+        "notebook"
+      ],
+      "relative_path": "audio/bgm_notebook.ogg",
+      "bytes": 2068314
+    },
+    {
+      "ids": [
+        "notebook_memory"
+      ],
+      "relative_path": "audio/bgm_notebook_memory.ogg",
+      "bytes": 272437
     },
     {
       "ids": [
@@ -3449,6 +3470,34 @@
     },
     {
       "ids": [
+        "ink_close"
+      ],
+      "relative_path": "audio/sfx_ink_close.wav",
+      "bytes": 19448
+    },
+    {
+      "ids": [
+        "ink_confirm"
+      ],
+      "relative_path": "audio/sfx_ink_confirm.wav",
+      "bytes": 14156
+    },
+    {
+      "ids": [
+        "ink_decision"
+      ],
+      "relative_path": "audio/sfx_ink_decision.wav",
+      "bytes": 31796
+    },
+    {
+      "ids": [
+        "ink_move"
+      ],
+      "relative_path": "audio/sfx_ink_move.wav",
+      "bytes": 8424
+    },
+    {
+      "ids": [
         "kettle_pour"
       ],
       "relative_path": "audio/sfx_kettle_pour.wav",
@@ -3663,6 +3712,27 @@
       ],
       "relative_path": "audio/sfx_stat_up.wav",
       "bytes": 23700
+    },
+    {
+      "ids": [
+        "sting_cold"
+      ],
+      "relative_path": "audio/sfx_sting_cold.wav",
+      "bytes": 81188
+    },
+    {
+      "ids": [
+        "sting_loss"
+      ],
+      "relative_path": "audio/sfx_sting_loss.wav",
+      "bytes": 247004
+    },
+    {
+      "ids": [
+        "sting_reveal"
+      ],
+      "relative_path": "audio/sfx_sting_reveal.wav",
+      "bytes": 127934
     },
     {
       "ids": [

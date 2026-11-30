@@ -78,6 +78,7 @@ var _prologue_call_end_only := false
 var _prologue_call_end_checked := false
 var _prologue_call_end_pages := 0
 var _prologue_call_end_disk := 0
+var _prologue_call_legacy_disk := 0
 var _prologue_call_end_languages := 0
 var _prologue_call_end_resets := 0
 var _prologue_call_end_reads := 0
@@ -5586,13 +5587,17 @@ func _check_narrative_name_resume() -> void:
 
 func _check_prose_resume(saved_size: String = "large", loaded_size: String = "small") -> void:
 	GameState.start_new_game()
-	if not await _spawn_story("story_knee_choice"):
+	if not await _spawn_story("story_knee_witness"):
 		return
 	_story.call("_set_story_text_size", saved_size)
 	_expect(str(_story.get("_story_text_size")) == saved_size,
 		"prose fixture did not apply its saved text size")
 	_story.call("_complete_typing")
 	_story.call("_on_advance")
+	if not bool(_story.get("_typing")) or int(_story.call(
+			"_story_source_paragraph_index", int(_story.get("_para_index")))) != 1:
+		_fail("prose resume fixture did not start typing the second authored paragraph")
+		return
 	var partial_position := mini(
 		7, maxi(1, str(_story.get("_type_full")).length() - 1))
 	_story.set("_type_pos", partial_position)
@@ -5625,7 +5630,7 @@ func _check_prose_resume(saved_size: String = "large", loaded_size: String = "sm
 		return
 	_expect(str(_story.get("_story_text_size")) == loaded_size,
 		"prose fixture did not load under the requested different text size")
-	_expect(str((_story.get("_current") as Dictionary).get("id", "")) == "story_knee_choice",
+	_expect(str((_story.get("_current") as Dictionary).get("id", "")) == "story_knee_witness",
 		"prose resume loaded the wrong event")
 	var restored_page := int(_story.get("_para_index"))
 	var restored_source_index := int(_story.call(
@@ -5667,9 +5672,9 @@ func _check_prose_resume(saved_size: String = "large", loaded_size: String = "sm
 	_prose_resume_cases += 1
 
 func _check_choice_and_result_resume() -> void:
-	if not is_instance_valid(_story):
+	await _free_story()
+	if not await _spawn_story("story_knee_choice"):
 		return
-	_story.call("_finish_story_scene_transition")
 	_story.set("_para_index", (_story.get("_paragraphs") as Array).size() - 1)
 	_story.call("_complete_typing")
 	_story.call("_show_choices")
@@ -5990,15 +5995,32 @@ func _check_hyunsu_call_end() -> void:
 			if choice_index == 0:
 				_story.call("_finish_story_scene_transition")
 				var next_presentation: Dictionary = _story.get("_current_presentation")
+				var portrait := _story.get("_portrait") as TextureRect
+				var name_panel := _story.get("_name_panel") as Control
+				var name_tag := _story.get("_name_tag") as Label
+				# Father and Minjun both speak in the first source paragraph. The call
+				# badge and remote portrait return before either speaker owns a nameplate.
 				_expect(str((_story.get("_current") as Dictionary).get("id", "")) == "story_prologue_dad" \
 						and next_presentation == DataRegistry.get_story_presentation("story_prologue_dad") \
+						and int(_story.call("_story_source_paragraph_index", int(_story.get("_para_index")))) == 0 \
 						and bool(_story.get("_portrait_remote_inset")) \
 						and (_story.get("_communication_badge") as Control).visible \
+						and (_story.get("_communication_label") as Label).text == LocaleManager.ui("통화 중", "VOICE CALL") \
 						and (_story.get("_portrait_frame") as Control).visible \
-						and (_story.get("_portrait") as TextureRect).texture != null \
-						and (_story.get("_name_panel") as Control).visible \
+						and portrait.texture != null and portrait.texture.resource_path == ImageRegistry.get_portrait("father_home") \
+						and not name_panel.visible and name_tag.text.is_empty() \
 						and _hyunsu_call_choice_count(0) == 1,
 					"Hyunsu ended-call override leaked into the next queued phone event %s" % language)
+				# Follow real page advances to Father's solo line, including wrapped pages.
+				for _page in range(16):
+					if int(_story.call("_story_source_paragraph_index", int(_story.get("_para_index")))) != 0:
+						break
+					_story.call("_finish_direction_beat")
+					_story.call("_complete_typing")
+					_story.call("_on_advance")
+				_expect(int(_story.call("_story_source_paragraph_index", int(_story.get("_para_index")))) == 1 \
+						and name_panel.visible and name_tag.text == LocaleManager.ui("아버지", "Father"),
+					"Queued phone call failed to identify Father's solo line %s" % language)
 				_hyunsu_call_end_resets += 1
 		_expect(DataRegistry.find_event("arc_hyunsu_new_path") == registry_event \
 				and DataRegistry.get_story_presentation("arc_hyunsu_new_path") == registry_presentation,
@@ -6154,14 +6176,24 @@ func _check_prologue_call_end() -> void:
 			if not await _spawn_pending_story_queue(
 					["story_prologue_dad", "arc_hyunsu_new_path"], "story_prologue_dad"):
 				break
-			_assert_prologue_call_surface(choice_index, 0, "prose %s" % language, false)
 			var mental_before: int = GameState.mental
 			var tint_before: float = GameState.moral_tint
 			var affinity_before: int = GameState.get_cast_affinity("father")
 			var seen_before: int = GameState.events_seen
-			_advance_story_fixture_to_choices()
-			_assert_prologue_call_surface(choice_index, int(_story.call(
-				"_story_source_paragraph_index", int(_story.get("_para_index")))), "choices %s" % language, false, true)
+			var prose_sources: Array[int] = []
+			for page in range(32):
+				if bool(_story.get("_showing_choices")):
+					break
+				var source: int = int(_story.call("_story_source_paragraph_index", int(_story.get("_para_index"))))
+				if source not in prose_sources:
+					prose_sources.append(source)
+				_assert_prologue_call_surface(choice_index, source, "prose %s/%d" % [language, page], false)
+				_story.call("_finish_story_scene_transition")
+				_story.call("_finish_direction_beat")
+				_story.call("_complete_typing")
+				_story.call("_on_advance")
+			_expect(prose_sources == [0, 1], "Prologue call must play the exchange then Father's question %s" % language)
+			_assert_prologue_call_surface(choice_index, -1, "choices %s" % language, false, true)
 			_story.call("_on_choice", choice_index)
 			await get_tree().process_frame
 			_story.call("_finish_story_scene_transition")
@@ -6186,7 +6218,7 @@ func _check_prologue_call_end() -> void:
 					seen_sources.append(source)
 				_assert_prologue_call_surface(choice_index, source, "live %s/%d" % [language, page_guard])
 				_prologue_call_end_pages += 1
-				if first_page and source in ([1, 2] if choice_index == 0 else [0, 1]):
+				if first_page and source == 0:
 					await _check_prologue_call_disk(choice_index, source, language, applied)
 					if language == "ko":
 						await _check_prologue_call_languages(choice_index, source, applied)
@@ -6203,7 +6235,7 @@ func _check_prologue_call_end() -> void:
 				_story.call("_complete_typing")
 				_story.call("_on_advance")
 				page_guard += 1
-			_expect(not bool(_story.get("_pending_after_result")) and seen_sources == [0, 1, 2],
+			_expect(not bool(_story.get("_pending_after_result")) and seen_sources == [0],
 				"Prologue call did not consume every authored result block %s/%d" % [language, choice_index])
 			var reads: Array = _prologue_call_read_entries()
 			_expect(str((_story.get("_current") as Dictionary).get("id", "")) == "story_prologue_goal" \
@@ -6211,7 +6243,7 @@ func _check_prologue_call_end() -> void:
 					and int((reads[0] as Dictionary).get("choice_index", -1)) == choice_index \
 					and _prologue_call_choice_count(choice_index) == 1 \
 					and _prologue_call_dialogue_count("choice", choice_index) == 1 \
-					and _prologue_call_dialogue_count("result", choice_index) == 3 \
+					and _prologue_call_dialogue_count("result", choice_index) == 1 \
 					and _prologue_call_read_entries("story_prologue_goal").is_empty() \
 					and _json_round_trip_dictionary(_prologue_call_gameplay_state(GameState.serialize())) \
 						== _json_round_trip_dictionary(_prologue_call_gameplay_state(applied)),
@@ -6286,7 +6318,8 @@ func _check_prologue_call_end() -> void:
 	for key in resume_before:
 		_expect(SaveManager.get(key) == resume_before[key], "Prologue fixture changed loaded resume field %s" % key)
 	# Existing _finish/_exit_tree guards restore actual slot/settings/meta bytes.
-	_expect(_prologue_call_end_disk == 20 and _prologue_call_end_languages == 20 \
+	_expect(_prologue_call_end_disk == 10 and _prologue_call_legacy_disk == 20 \
+			and _prologue_call_end_languages == 10 \
 			and _prologue_call_end_resets == 10 and _prologue_call_end_reads == 10,
 		"Prologue call fixture did not exercise its complete bounded matrix")
 	_prologue_call_end_checked = _failures.size() == failures_before
@@ -6330,35 +6363,39 @@ func _prologue_call_gameplay_state(state: Dictionary) -> Dictionary:
 
 func _assert_prologue_call_surface(
 		choice_index: int, source: int, stage: String, in_result: bool = true, at_choices: bool = false) -> void:
-	var ended: bool = in_result and source >= (2 if choice_index == 0 else 1)
-	# The existing choice dock hides the nameplate even while a call is connected.
-	var expected_name_visible: bool = not ended and not at_choices
-	var expected: Dictionary = DataRegistry.get_story_presentation("story_prologue_dad").duplicate(true)
-	if ended:
-		expected.merge({"channel": "narration", "state": "", "portrait_role": "none", "nameplate_role": "hidden"}, true)
+	# The scene stays a phone call. Only the introductory conversation shows
+	# the remote portrait, and only the father's own question gets his name.
+	var on_line: bool = not in_result and not at_choices
+	var father_named: bool = on_line and source == 1
+	var expected: Dictionary = DataRegistry.get_story_presentation("story_prologue_dad")
 	var portrait: TextureRect = _story.get("_portrait") as TextureRect
 	var frame: Control = _story.get("_portrait_frame") as Control
 	var badge: Control = _story.get("_communication_badge") as Control
 	var label: Label = _story.get("_communication_label") as Label
 	var name_panel: Control = _story.get("_name_panel") as Control
 	var name_tag: Label = _story.get("_name_tag") as Label
-	var expected_name: String = str(ImageRegistry.get_person_info("father_home").get("name", ""))
+	var handset: Control = _story.get("_story_handset") as Control
+	var expected_name: String = LocaleManager.ui("아버지", "Father") if father_named else ""
 	var expected_path: String = ImageRegistry.get_portrait("father_home")
+	var page_index: int = int(_story.get("_para_index"))
+	var position_matches: bool = page_index == (_story.get("_paragraphs") as Array).size() \
+		if at_choices else int(_story.call("_story_source_paragraph_index", page_index)) == source
 	_expect(str((_story.get("_current") as Dictionary).get("id", "")) == "story_prologue_dad" \
 			and bool(_story.get("_pending_after_result")) == in_result \
 			and bool(_story.get("_showing_choices")) == at_choices \
-			and (not at_choices or (not in_result and (_story.get("_choice_box") as Control).visible)) \
+			and (not at_choices or (_story.get("_choice_box") as Control).visible) \
 			and (not in_result or int(_story.get("_pending_result_choice_index")) == choice_index) \
-			and int(_story.call("_story_source_paragraph_index", int(_story.get("_para_index")))) == source \
+			and position_matches \
 			and (_story.get("_current_presentation") as Dictionary) == expected \
-			and bool(_story.get("_portrait_remote_inset")) == (not ended) \
-			and badge.visible == (not ended) and frame.visible == (not ended) and name_panel.visible == expected_name_visible \
-			and (label.text.is_empty() if ended else label.text == LocaleManager.ui("통화 중", "VOICE CALL")) \
-			and (portrait.texture == null if ended else portrait.texture != null \
-				and portrait.texture.resource_path == expected_path) \
-			and (ended or name_tag.text == "%s  ·  %s" % [expected_name, LocaleManager.ui("전화 너머", "Voice call")]),
-		"Prologue call surface drifted %s choice=%d source=%d presentation=%s badge=%s portrait=%s name=%s" \
-			% [stage, choice_index, source, str(_story.get("_current_presentation")), badge.visible, frame.visible, name_panel.visible])
+			and expected.get("channel") == "phone" and expected.get("remote_actor") == "father" \
+			and expected.get("remote_location") == "changwon_home" and bool(_story.get("_portrait_remote_inset")) \
+			and badge.visible == on_line and frame.visible == on_line and not handset.visible \
+			and name_panel.visible == father_named and name_tag.text == expected_name \
+			and (not on_line or (label.text == LocaleManager.ui("통화 중", "VOICE CALL") \
+				and portrait.texture != null and portrait.texture.resource_path == expected_path)),
+		"Prologue call surface drifted %s choice=%d source=%d badge=%s portrait=%s name=%s" \
+			% [stage, choice_index, source, badge.visible, frame.visible, name_tag.text])
+
 
 
 func _check_prologue_call_disk(choice_index: int, source: int, language: String, applied: Dictionary) -> void:
@@ -6367,28 +6404,44 @@ func _check_prologue_call_disk(choice_index: int, source: int, language: String,
 	_expect(str(context.get("phase", "")) == "result" \
 			and int(context.get("pending_result_choice_index", -1)) == choice_index \
 			and int(context.get("source_paragraph_index", -1)) == source \
-			and int(context.get("source_paragraph_count", -1)) == 3 \
+			and int(context.get("source_paragraph_count", -1)) == 1 \
 			and str(context.get("pending_follow_up", "")) == "story_prologue_goal" \
 			and str(context.get("story_locale", "")) == language,
 		"Prologue result context lost its exact source/follow-up %s/%d/r%d" % [language, choice_index, source])
-	_expect(SaveManager.save_game(TEST_SLOT, context), "Prologue call v4 save failed %s/%d/r%d" % [language, choice_index, source])
-	var disk: Variant = JSON.parse_string(FileAccess.get_file_as_string(SaveManager.slot_path(TEST_SLOT)))
-	_expect(disk is Dictionary and int(disk.get("version", -1)) == 4 \
-			and _json_round_trip_dictionary({"resume": context}) == {"resume": disk.get("resume", {})},
-		"Prologue call v4 disk changed its exact resume context %s/%d/r%d" % [language, choice_index, source])
-	await _free_story()
-	_expect(SaveManager.load_game(TEST_SLOT), "Prologue call v4 load failed %s/%d/r%d" % [language, choice_index, source])
-	if not await _spawn_loaded_story():
-		return
-	_assert_prologue_call_surface(choice_index, source, "disk/new Story %s" % language)
-	_expect(_json_round_trip_dictionary(GameState.serialize()) == _json_round_trip_dictionary(applied) \
-			and _json_round_trip_dictionary({"entries": _story.get("_dialogue_log_entries")}) \
-				== _json_round_trip_dictionary({"entries": history}) \
-			and _prologue_call_choice_count(choice_index) == 1 \
-			and _prologue_call_dialogue_count("choice", choice_index) == 1 \
-			and _prologue_call_read_entries().is_empty() and FULL_STORY_FLOW.valid_session(),
-		"Prologue new Story replayed effects/log/history/read %s/%d/r%d" % [language, choice_index, source])
-	_prologue_call_end_disk += 1
+	# Version 4 stored three result sources before the direction rewrite.
+	# Both retired positions must restore the single current result without
+	# reapplying the choice or losing its saved dialogue/follow-up. Reload the
+	# exact current position last, to continue the live run from this page.
+	for old_source in [1, 2, -1]:
+		var saved := context.duplicate(true)
+		if old_source >= 0:
+			saved.merge({"source_paragraph_index": old_source, "source_paragraph_count": 3,
+				"source_text_progress": 0.5, "paragraph_index": old_source,
+				"paragraph_type_ratio": 0.5, "paragraph_was_typing": true}, true)
+		_expect(SaveManager.save_game(TEST_SLOT, saved), "Prologue call v4 save failed")
+		var disk: Variant = JSON.parse_string(FileAccess.get_file_as_string(SaveManager.slot_path(TEST_SLOT)))
+		_expect(disk is Dictionary and int(disk.get("version", -1)) == 4 \
+				and _json_round_trip_dictionary({"resume": saved}) == {"resume": disk.get("resume", {})},
+			"Prologue call v4 disk changed its exact resume context %s/%d/r%d" % [language, choice_index, old_source])
+		await _free_story()
+		_expect(SaveManager.load_game(TEST_SLOT), "Prologue call v4 load failed")
+		if not await _spawn_loaded_story():
+			return
+		_assert_prologue_call_surface(choice_index, source, "disk/new Story %s/old%d" % [language, old_source])
+		var restored: Dictionary = _story.call("build_save_resume_context")
+		_expect(int(restored.get("source_paragraph_count", -1)) == 1 \
+				and str(restored.get("pending_follow_up", "")) == "story_prologue_goal" \
+				and _json_round_trip_dictionary(GameState.serialize()) == _json_round_trip_dictionary(applied) \
+				and _json_round_trip_dictionary({"entries": _story.get("_dialogue_log_entries")}) \
+					== _json_round_trip_dictionary({"entries": history}) \
+				and _prologue_call_choice_count(choice_index) == 1 \
+				and _prologue_call_dialogue_count("choice", choice_index) == 1 \
+				and _prologue_call_read_entries().is_empty() and FULL_STORY_FLOW.valid_session(),
+			"Prologue new Story replayed effects/log/history/read %s/%d/old%d" % [language, choice_index, old_source])
+		if old_source >= 0:
+			_prologue_call_legacy_disk += 1
+		else:
+			_prologue_call_end_disk += 1
 
 
 func _check_prologue_call_languages(choice_index: int, source: int, applied: Dictionary) -> void:
@@ -7614,7 +7667,7 @@ func _check_father_passing_terminal_result_resume() -> void:
 	var terminal_cases: Array[Dictionary] = [
 		{
 			"event_id": "arc_father_passing_hospital_room",
-			"result_marker": "텅 빈 병실 침대 옆에 앉았다",
+			"result_marker": "연락처에서 ‘아버지’를 찾았다",
 			"route_flag": "tried_to_go_to_father",
 			"deferred_id": "",
 		},
@@ -7866,7 +7919,8 @@ func _check_cross_locale_resume_rewind() -> void:
 	await _free_story()
 	GameState.start_new_game()
 	LocaleManager.set_language("en")
-	if not await _spawn_story("story_prologue_dad"):
+	# The coworker encounter has five English source blocks and four Korean blocks.
+	if not await _spawn_story("old_colleague_gangnam"):
 		return
 	_story.call("_finish_story_scene_transition")
 	var english_source_count := int(_story.call("_story_source_paragraph_count"))
@@ -9352,8 +9406,8 @@ func _finish() -> void:
 			get_tree().quit(0)
 			return
 		if _prologue_call_end_checked:
-			print("MANUAL_SAVE_PROLOGUE_CALL_END_DETAIL live_pages=%d disk_new_Story=%d same_source_locale=%d prepared_next_phone_reset=%d read_close_once=%d" % [_prologue_call_end_pages, _prologue_call_end_disk, _prologue_call_end_languages, _prologue_call_end_resets, _prologue_call_end_reads])
-			print("MANUAL_SAVE_PROLOGUE_CALL_END_CHECK_OK choices=10 locales=5 disk_new_Story=20 same_source_locale=20 prepared_next_phone_reset=10 read_close_once=10 choice0_r0/r1=connected choice0_r2_all_pages=hidden choice1_r0=connected choice1_r1/r2_all_pages=hidden effects/father/choice/read/history/registry=once-preserved language=actual-ko-en/internal-ja-zh authored_followup=goal prepared_W1=1 natural_prologue=0 new_OS_process=0")
+			print("MANUAL_SAVE_PROLOGUE_CALL_END_DETAIL live_pages=%d disk_new_Story=%d legacy_three_sources=%d same_source_locale=%d prepared_next_phone_reset=%d read_close_once=%d" % [_prologue_call_end_pages, _prologue_call_end_disk, _prologue_call_legacy_disk, _prologue_call_end_languages, _prologue_call_end_resets, _prologue_call_end_reads])
+			print("MANUAL_SAVE_PROLOGUE_CALL_END_CHECK_OK choices=10 locales=5 disk_new_Story=10 legacy_three_sources=20 same_source_locale=10 prepared_next_phone_reset=10 read_close_once=10 prose=2/father_named_only_on_question choices=hidden results=1/hidden effects/father/choice/read/history/registry=once-preserved language=actual-ko-en/internal-ja-zh authored_followup=goal prepared_W1=1 natural_prologue=0 new_OS_process=0")
 		if _prologue_call_end_only:
 			get_tree().quit(0)
 			return

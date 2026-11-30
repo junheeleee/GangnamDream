@@ -98,7 +98,7 @@ DAYPART_PATTERN = "|".join(DAYPARTS)
 # satisfy this boundary, which keeps durations and names out of the audit.
 TOKEN_TAIL = (
     r"(?=$|[\s\n.,!?;:'\"“”‘’()\[\]{}—·/]"
-    r"|에|까지|부터|쯤|경|께|가|는|도|를|의|로|이|였다|였고|입니다|이었다)"
+    r"|에|까지|부터|보다|쯤|경|께|가|는|도|를|의|로|이|였다|였고|입니다|이었다)"
 )
 DAYPART_PREFIX = rf"(?:(?P<daypart>{DAYPART_PATTERN})\s*)?"
 MINUTE_VALUE = (
@@ -483,6 +483,7 @@ def run_self_test() -> list[str]:
             failures.append(f"safe text was rejected: {text!r}: {errors}")
 
     rejected = (
+        ("04:20보다 일찍", "unapproved minute precision"),
         ("새벽 두 시", "Arabic digits"),
         ("오전 열한 시 팔 분", "Arabic digits"),
         ("오후 5시 십 분", "Arabic digits"),

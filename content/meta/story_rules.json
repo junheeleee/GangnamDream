@@ -2639,7 +2639,7 @@
         "scene_location": "convenience_night",
         "participants": ["player"],
         "portrait_role": "local",
-        "expected_background": "goshiwon_room",
+        "expected_background": "convenience_night",
         "expected_portrait": "player_tired",
         "expected_ambience": "room"
       }

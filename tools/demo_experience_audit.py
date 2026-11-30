@@ -17,6 +17,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Iterable
 
+from scene_audio_contract_check import DEMO_SCORE_ANCHORS as SCENE_SCORE_ANCHORS
+
 
 ROOT = Path(__file__).resolve().parents[1]
 SCENE_AUDIO_MANIFEST = ROOT / "assets" / "scene_audio_manifest.json"
@@ -46,20 +48,21 @@ MAX_IDENTICAL_ROOT_SURFACE_RUN = 3
 MAX_SAME_BACKGROUND_ROOT_RUN = 4
 MAX_SAME_AMBIENCE_ROOT_RUN = 5
 MAX_UNSCORED_ROOT_RUN = 2
+# The scene audit owns the shared sequence anchors. The experience route also
+# covers the cuts between them and the two chapter closes.
 DEMO_SCORE_ANCHORS = {
-    "story_knee_door": "family",
-    "story_last_payment_wait": "grief",
-    "story_last_payment_word": "grief",
-    "v2_opening_application_send": "survival",
-    "arc_temptation_01": "crisis",
-    "arc_intro_03_sns": "ambition",
+    **SCENE_SCORE_ANCHORS,
+    "story_flashforward": "",
+    "story_arrival": "notebook",
+    "story_knee_witness": "notebook",
+    "story_knee_choice": "notebook",
+    "story_last_payment_word": "notebook",
+    "story_last_payment_exit": "notebook",
+    "story_prologue_dad": "notebook",
+    "story_prologue_goal": "notebook",
+    "story_prologue_meal": "",
+    "story_pressure": "",
     "arc_chapter1_close": "reckoning",
-    "arc_intro_04_hyunsu": "hyunsu",
-    "arc_daeun_01_meet": "daeun",
-    "arc_jiyeon_01_crash": "jiyeon",
-    "arc_job_vs_invest": "reckoning",
-    "arc_four_months_in": "wonder",
-    "hyunsu_exam_day": "hyunsu",
     "story_six_months": "reckoning",
 }
 
@@ -524,24 +527,30 @@ def _synthetic_report(language: str) -> dict[str, Any]:
     }
 
 
-def repository_demo_music_errors() -> list[str]:
-    try:
-        manifest = json.loads(SCENE_AUDIO_MANIFEST.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError) as exc:
-        return [f"cannot read scene audio manifest: {exc}"]
-    contracts = _as_dict(_as_dict(manifest).get("events"))
+def demo_music_errors(contracts: dict[str, Any]) -> list[str]:
     errors: list[str] = []
     for event_id, expected_key in DEMO_SCORE_ANCHORS.items():
         contract = _as_dict(contracts.get(event_id))
-        music = _as_dict(contract.get("music"))
-        if str(music.get("key", "")) != expected_key:
-            errors.append(
-                f"{event_id} demo score must use {expected_key}, got {music.get('key')!r}"
-            )
-        if not str(contract.get("ambience", "")):
+        ambience = contract.get("ambience")
+        if not isinstance(ambience, str) or not ambience.strip():
             errors.append(f"{event_id} demo score lacks its place ambience")
+        if event_id == "arc_temptation_01" and ambience != "room":
+            errors.append(f"{event_id} must keep its room ambience")
+        if expected_key in ("", "notebook") and contract.get("sequence_mix") is not True:
+            errors.append(f"{event_id} must use the directed opening mix")
+        if not expected_key:
+            if contract.get("suppress_music") is not True or "music" in contract:
+                errors.append(f"{event_id} must explicitly suppress music without a score cue")
+            continue
+
+        music = _as_dict(contract.get("music"))
+        if music.get("key") != expected_key or contract.get("suppress_music"):
+            errors.append(f"{event_id} must play {expected_key}")
         start = music.get("start_paragraph")
-        if not isinstance(start, int) or isinstance(start, bool) or start < 1:
+        if expected_key == "notebook":
+            if type(start) is not int or start != 0:
+                errors.append(f"{event_id} must carry notebook from source paragraph 0")
+        elif type(start) is not int or start < 1:
             errors.append(f"{event_id} demo score must enter after ambience establishes")
     return errors
 
@@ -572,13 +581,33 @@ def run_self_test() -> int:
     if not parity_errors(ko, broken_parity):
         print("DEMO_EXPERIENCE_SELF_TEST_FAIL parity regression escaped", file=sys.stderr)
         return 1
-    repository_music_errors = repository_demo_music_errors()
+    try:
+        manifest = json.loads(SCENE_AUDIO_MANIFEST.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        print(f"DEMO_EXPERIENCE_SELF_TEST_FAIL cannot read scene audio manifest: {exc}", file=sys.stderr)
+        return 1
+    contracts = _as_dict(_as_dict(manifest).get("events"))
+    repository_music_errors = demo_music_errors(contracts)
     if repository_music_errors:
         print(
             f"DEMO_EXPERIENCE_SELF_TEST_FAIL repository music: {repository_music_errors}",
             file=sys.stderr,
         )
         return 1
+    for event_id, patch in (
+        ("story_knee_door", {"music": {"key": "family", "start_paragraph": 1}}),
+        ("story_last_payment_word", {"music": {"key": "notebook", "start_paragraph": 1}}),
+        ("story_prologue_goal", {"sequence_mix": False}),
+        ("story_prologue_dad", {"suppress_music": True}),
+        ("arc_temptation_01", {"music": {"key": "crisis", "start_paragraph": 1}}),
+        ("arc_temptation_01", {"ambience": "office"}),
+        ("story_prologue_meal", {"suppress_music": False}),
+        ("v2_opening_application_send", {"music": {"key": "survival", "start_paragraph": 0}}),
+    ):
+        mutated = {**contracts, event_id: {**contracts[event_id], **patch}}
+        if not demo_music_errors(mutated):
+            print(f"DEMO_EXPERIENCE_SELF_TEST_FAIL {event_id} accepted {patch}", file=sys.stderr)
+            return 1
     print("DEMO_EXPERIENCE_SELF_TEST_OK")
     return 0
 

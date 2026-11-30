@@ -76,9 +76,10 @@ const PRE_W190_GALLERY_COUNT := 81
 # This independent prefix must not be regenerated from the current registry.
 const PRE_W190_GALLERY_SHA256 := \
 	"6e3f9b8b03e5be7879f5fca84d23769f188a5745eb5ecd71fc4cbdb407dc9766"
-const W190_GALLERY_TAIL: Array[String] = [
+const GALLERY_ADDITIONS: Array[String] = [
 	"cg_father_belongings_cafe_w190",
 	"cg_father_belongings_desk_w190",
+	"cg_notebook_first_line",
 ]
 const GALLERY_TIMING_CG_IDS: Array[String] = [
 	"cg_final_week_phone_dark",
@@ -3240,7 +3241,7 @@ func _check_w240_outbound_result_anchor(
 
 func _gallery_cg_inventory_matches(
 		registry_ids: Array, gallery_ids: Array, timing_ids: Array) -> bool:
-	if registry_ids.size() != 90 or gallery_ids.size() != 83 \
+	if registry_ids.size() != 91 or gallery_ids.size() != 84 \
 			or timing_ids != GALLERY_TIMING_CG_IDS:
 		return false
 	var unique_registry_ids: Dictionary = {}
@@ -3263,7 +3264,7 @@ func _gallery_cg_inventory_matches(
 	for index in range(PRE_W190_GALLERY_COUNT):
 		prefix_lines += str(gallery_ids[index]) + "\n"
 	return prefix_lines.sha256_text() == PRE_W190_GALLERY_SHA256 \
-		and gallery_ids.slice(PRE_W190_GALLERY_COUNT) == W190_GALLERY_TAIL
+		and gallery_ids.slice(PRE_W190_GALLERY_COUNT) == GALLERY_ADDITIONS
 
 
 func _check_gallery_cg_inventory_negatives(
@@ -3286,8 +3287,8 @@ func _check_gallery_cg_inventory_negatives(
 	changed = gallery_ids.duplicate()
 	changed[1] = gallery_ids[0]
 	gallery_mutants["old-duplicated"] = changed
-	for tail_index in range(W190_GALLERY_TAIL.size()):
-		var new_id: String = W190_GALLERY_TAIL[tail_index]
+	for tail_index in range(GALLERY_ADDITIONS.size()):
+		var new_id: String = GALLERY_ADDITIONS[tail_index]
 		changed = gallery_ids.duplicate()
 		changed.erase(new_id)
 		gallery_mutants["new-missing-%d" % tail_index] = changed
@@ -3299,8 +3300,8 @@ func _check_gallery_cg_inventory_negatives(
 		changed.push_front(new_id)
 		gallery_mutants["new-prepended-%d" % tail_index] = changed
 	changed = gallery_ids.duplicate()
-	changed[81] = W190_GALLERY_TAIL[1]
-	changed[82] = W190_GALLERY_TAIL[0]
+	changed[81] = GALLERY_ADDITIONS[1]
+	changed[82] = GALLERY_ADDITIONS[0]
 	gallery_mutants["new-tail-swapped"] = changed
 	changed = gallery_ids.duplicate()
 	changed[0] = timing_ids[0]
@@ -3322,8 +3323,8 @@ func _check_gallery_cg_inventory_negatives(
 	changed = registry_ids.duplicate()
 	changed[changed.find("yoon_landing")] = "cg_unknown_inventory_test"
 	registry_mutants["holdem-art-replaced"] = changed
-	for tail_index in range(W190_GALLERY_TAIL.size()):
-		var new_id: String = W190_GALLERY_TAIL[tail_index]
+	for tail_index in range(GALLERY_ADDITIONS.size()):
+		var new_id: String = GALLERY_ADDITIONS[tail_index]
 		changed = registry_ids.duplicate()
 		changed.erase(new_id)
 		registry_mutants["new-missing-%d" % tail_index] = changed
@@ -3362,9 +3363,9 @@ func _check_gallery_cg_inventory_negatives(
 	changed = timing_ids.duplicate()
 	changed[0] = "cg_unknown_inventory_test"
 	timing_mutants["unknown-replacement"] = changed
-	for tail_index in range(W190_GALLERY_TAIL.size()):
+	for tail_index in range(GALLERY_ADDITIONS.size()):
 		changed = timing_ids.duplicate()
-		changed.append(W190_GALLERY_TAIL[tail_index])
+		changed.append(GALLERY_ADDITIONS[tail_index])
 		timing_mutants["new-collectible-excluded-%d" % tail_index] = changed
 
 	# Mutate both lists together: count/filter equality still hold, so only the
@@ -3387,9 +3388,9 @@ func _check_gallery_cg_inventory_negatives(
 		"registry": changed_registry, "gallery": changed,
 	}
 
-	_expect(gallery_mutants.size() == 15 and registry_mutants.size() == 11 \
-		and timing_mutants.size() == 11 and paired_mutants.size() == 2,
-		"CG inventory negative corpus lost its exact 15/11/11/2 cases")
+	_expect(gallery_mutants.size() == 18 and registry_mutants.size() == 13 \
+		and timing_mutants.size() == 12 and paired_mutants.size() == 2,
+		"CG inventory negative corpus lost its exact 18/13/12/2 cases")
 	for label: String in gallery_mutants:
 		_expect(not _gallery_cg_inventory_matches(
 			registry_ids, gallery_mutants[label] as Array, timing_ids),
@@ -3443,7 +3444,7 @@ func _check_w240_final_week_lights_alignment() -> void:
 	var actual_gallery_cgs: Array = ImageRegistry.get_gallery_cg_ids()
 	_expect(_gallery_cg_inventory_matches(registry_cg_ids, actual_gallery_cgs,
 		ImageRegistry.NARRATIVE_ONLY_CG_IDS),
-		"CG gallery lost its ordered 81-card prefix, exact W190 two-card tail, or timing/hold’em exclusions")
+		"CG gallery lost its ordered 81-card prefix, W190 and notebook additions, or timing/hold’em exclusions")
 	_check_gallery_cg_inventory_negatives(
 		registry_cg_ids, actual_gallery_cgs, narrative_only_cgs)
 	for cg_id: String in registry_cg_ids:

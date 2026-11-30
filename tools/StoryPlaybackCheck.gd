@@ -298,7 +298,7 @@ func _check_accept_hold_boundary() -> bool:
 	var original_language := LocaleManager.language
 	LocaleManager.set_language("en")
 	ControllerHints.force_brand_for_qa(ControllerHints.Brand.XBOX)
-	if not await _spawn_story_fixture():
+	if not await _spawn_story_fixture("hyunsu_reunion_meet"):
 		return false
 	var paragraphs: Array = _story.get("_paragraphs")
 	if paragraphs.size() < 3:
@@ -721,8 +721,8 @@ func _check_direct_continue_contract() -> bool:
 	_set_direct_fixture_state(DataRegistry.find_event("story_pressure"))
 	_story.call("_set_auto_mode", true, false, false)
 	_story.call("_refresh_continue_hint_text")
-	if continue_hint.text != "[A] Open a job app. Survival comes first.":
-		_fail("legacy direct action no longer describes opening the job app")
+	if continue_hint.text != "[A] Continue":
+		_fail("the single-action job-app scene lost its Continue hint")
 		return false
 
 	# This direct action survives only for an old save paused on the former Send

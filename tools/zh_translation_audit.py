@@ -33,6 +33,7 @@ import demo_localization_scope as demo_scope  # noqa: E402
 from ja_translation_pipeline import (  # noqa: E402
     UiInventory,
     RETIRED_FINANCE_HUD_UI_KEYS,
+    RETIRED_OPENING_AND_MONTH_UI_KEYS,
     collect_ui_inventory,
     duplicate_json_object_keys,
     duplicate_json_object_keys_from_text,
@@ -40,13 +41,69 @@ from ja_translation_pipeline import (  # noqa: E402
 
 
 LANGUAGES = ("zh-CN", "zh-TW")
-EXPECTED_STORY_DEMO_EXCLUSIVE_UI_KEYS = 45
+EXPECTED_STORY_DEMO_EXCLUSIVE_UI_KEYS = 31
 STORY_GUIDE_UI_SHA256 = "013be1443db0a2b7d8d66d5f2692a85647e6642d369a6ff17166f740ace12696"
-CURRENT_STORY_DEMO_BASE_UI_KEYS = 37
-# Exact current 37-row base after the ORDER-829 and ORDER-831 successors.
+CURRENT_STORY_DEMO_BASE_UI_KEYS = 23
 CURRENT_STORY_DEMO_BASE_UI_SHA256 = (
+    "be8777bd62afdf1cbdde12f14bf3de20027ab18a785a629175514c693667c8dd"
+)
+# Packaged demo 2026.11.30.1 (a707e10), after ORDER-829 and ORDER-831.
+PREVIOUS_STORY_DEMO_BASE_UI_SHA256 = (
     "fe8148dee2f40727b354e3f75d9ea463765fc93c1801c7cbcc314e0b989c0568"
 )
+# Lookup sites removed with the manual month transition in ea3048c.
+RETIRED_STORY_DEMO_BASE_ROWS = {
+    "공개 데모 · 1월—6월": (
+        "Public demo · January—June", False,
+    ),
+    "누구에게 시간을 쓰고, 무엇을 놓칠 것인가.": (
+        "Who gets your time—and what will you let go?", False,
+    ),
+    "독립 체험판 · 1월—6월": (
+        "Isolated playtest · January—June", False,
+    ),
+    "방향키 / D패드 · 이동    Enter / 남쪽 버튼 · 확인": (
+        "Arrows / D-pad · Move    Enter / South button · Confirm", False,
+    ),
+    "선택은 모두 실제 이야기 장면 안에서 이루어집니다. 장면이 끝나면 네 주의 생활비와 몸·마음의 압박이 자동으로 흐르고, 다음 장면이 남은 상태를 이어받습니다.": (
+        "Every choice happens inside an actual story scene. When it ends, four weeks of living costs and physical and mental pressure pass automatically, and the next scene inherits what remains.", False,
+    ),
+    "시간은 멈추지 않는다": (
+        "Time does not stop", False,
+    ),
+    "실제로 고른 장면과 남은 상태": (
+        "The scenes you chose and the state that remains", False,
+    ),
+    "야간 단기 일 수입과 장면 사이의 잠·식사는 자동으로 이어집니다. 당신은 민준이 누구에게 다가가고, 무엇을 포기할지만 결정합니다.": (
+        "Night-shift income, sleep, and meals continue automatically between scenes. You decide whom Minjun approaches—and what he gives up.", False,
+    ),
+    "여섯 달의 선택": (
+        "Six Months of Choices", False,
+    ),
+    "이 표본에서는 편의점 야간 수입과 장면 사이 최소한의 잠·식사를 자동 전제로 둡니다. 어떤 선택을 해도 여섯 번째 장면까지 확인하기 위한 체험 조건입니다.": (
+        "This sample assumes night-shift income and a minimum of sleep and meals between scenes. It is a playtest condition so every choice path can reach the sixth scene.", False,
+    ),
+    "잠시 후 다음 장면으로 이어집니다.": (
+        "The next scene will begin in a moment.", False,
+    ),
+    "잠시 후 자동 이동 · Enter / 남쪽 버튼으로 바로 시작": (
+        "Continues automatically · Enter / South button to start now", False,
+    ),
+    "장면에서 고르고, 다음 달에 그 대가를 삽니다.": (
+        "Choose in the scene. Live with it next month.", False,
+    ),
+    "지난 장면 뒤 네 주가 흘렀습니다. 현금 %s, 몸 %d, 마음 %d. 다음 장면은 이 상태에서 시작합니다.": (
+        "Four weeks passed after the last scene. Cash %s, body %d, mind %d. The next scene begins from here.", False,
+    ),
+    "첫 장면이 기다리고 있습니다. 선택은 장면 안에서만 합니다.": (
+        "The first scene is waiting. Choices happen only inside it.", False,
+    ),
+}
+# The two regional dictionaries retain their exact 2026.11.30.1 translations.
+RETIRED_OPENING_AND_MONTH_ZH_SHA256 = {
+    "zh-CN": "0a5ff0236f26cabc4a555e2f7b3684fe387836b8e7e3f31cf9268d21497a4a9f",
+    "zh-TW": "96ca8491394a2b239bfa43bd5de8376f213d03dc4e48871024c1dec0ac1db253",
+}
 # Reverse the three approved successor rows to the exact 4a7d1e7 row set
 # (ordered-row digest fd62fdbe...2546b) without embedding duplicate prose.
 HISTORICAL_STORY_DEMO_BASE_ROWSET_SHA256 = (
@@ -10460,18 +10517,34 @@ def _story_demo_exclusive_ui_contract_errors(exclusive: dict[str, Any]) -> list[
         source: pair for source, pair in exclusive.items()
         if source not in APPROVED_STORY_DEMO_UI_ADDITIONS and source not in guides
     }
-    rows = [
-        f"{source}\0{pair.english}\0{int(pair.format_template)}"
+    rows = {
+        source: f"{source}\0{pair.english}\0{int(pair.format_template)}"
         for source, pair in sorted(base.items())
-    ]
-    digest = hashlib.sha256("\n".join(rows).encode()).hexdigest()
+    }
+    digest = hashlib.sha256("\n".join(rows.values()).encode()).hexdigest()
     if len(base) != CURRENT_STORY_DEMO_BASE_UI_KEYS \
             or digest != CURRENT_STORY_DEMO_BASE_UI_SHA256:
         errors.append(
             "current story-demo base UI rows changed: "
             f"{len(base)}/{digest}"
         )
-    row_hashes = {hashlib.sha256(row.encode()).hexdigest() for row in rows}
+    # Restore the predecessor from its 22 surviving pairs and 15 retired pairs.
+    previous = dict(rows)
+    if previous.pop("30억 원까지 %s", None) is None:
+        errors.append("current story-demo target gap template missing")
+    if previous.keys() & RETIRED_STORY_DEMO_BASE_ROWS.keys() or not (
+        RETIRED_STORY_DEMO_BASE_ROWS.keys() <= RETIRED_OPENING_AND_MONTH_UI_KEYS
+    ):
+        errors.append("retired story-demo UI sources changed ownership")
+    previous.update({
+        source: f"{source}\0{english}\0{int(is_template)}"
+        for source, (english, is_template) in RETIRED_STORY_DEMO_BASE_ROWS.items()
+    })
+    previous_rows = [previous[source] for source in sorted(previous)]
+    previous_digest = hashlib.sha256("\n".join(previous_rows).encode()).hexdigest()
+    if len(previous_rows) != 37 or previous_digest != PREVIOUS_STORY_DEMO_BASE_UI_SHA256:
+        errors.append(f"2026.11.30.1 story-demo base UI changed: {previous_digest}")
+    row_hashes = {hashlib.sha256(row.encode()).hexdigest() for row in previous_rows}
     for old_hash, current_hash in STORY_DEMO_BASE_SUCCESSOR_ROW_SHA256:
         if current_hash not in row_hashes or old_hash in row_hashes:
             errors.append("story-demo approved successor row changed")
@@ -10557,6 +10630,12 @@ def _legacy_ui_text_errors(
     from full_game_localization import translation_errors
 
     return translation_errors(leaf, lang, target)
+
+
+def _retired_opening_translations_match(lang: str, actual: dict[str, Any]) -> bool:
+    rows = {key: actual[key] for key in RETIRED_OPENING_AND_MONTH_UI_KEYS if key in actual}
+    serialized = json.dumps(rows, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(serialized.encode()).hexdigest() == RETIRED_OPENING_AND_MONTH_ZH_SHA256[lang]
 
 
 def static_ui_coverage(
@@ -10655,7 +10734,11 @@ def static_ui_coverage(
         expected_legacy | expected_context | dynamic_keys
         | story_demo_exclusive_keys | set(notice_entries) | set(tutorial_entries) | set(coda_entries)
     )
-    unknown = sorted(set(actual) - allowed - RETIRED_FINANCE_HUD_UI_KEYS)
+    # An active lookup returning under an old key is still validated by its owner.
+    if actual_override is None and not _retired_opening_translations_match(lang, actual):
+        errors.append(f"{lang}: retained opening/month translations differ from 2026.11.30.1")
+    unknown = sorted(set(actual) - allowed - RETIRED_FINANCE_HUD_UI_KEYS
+                     - RETIRED_OPENING_AND_MONTH_UI_KEYS)
     if unknown:
         errors.append(
             f"{lang}:ui: unknown source keys count={len(unknown)} "
@@ -23133,6 +23216,13 @@ static func attach_locale_fallbacks(font: FontFile, language: String) -> void:
             )
         if not owner_keys:
             continue
+        cases += 1
+        retired_key = "이번 달 판정"
+        for archived in (live_ui, {**live_ui, retired_key: "?"}, {
+            key: value for key, value in live_ui.items() if key != retired_key
+        }):
+            if _retired_opening_translations_match(lang, archived) != (archived is live_ui):
+                failures.append(f"{lang} retained opening/month translation pin failed")
         removed = dict(live_ui)
         removed.pop(sorted(owner_keys)[0])
         *_coverage, removed_errors = static_ui_coverage(
@@ -23229,16 +23319,19 @@ static func attach_locale_fallbacks(font: FontFile, language: String) -> void:
             Decimal(350_000_000), Decimal(100_000_000), Decimal(50_000_000),
         ],
         "story_prologue_goal::description": [Decimal(3_000_000_000)],
-        "story_prologue_goal::choices::[0]::result_text": [
-            Decimal(3_000_000_000)
-        ],
-        "story_prologue_goal::choices::[1]::result_text": [
-            Decimal(3_000_000_000)
-        ],
-        "story_prologue_goal::choices::[2]::result_text": [
-            Decimal(3_000_000_000)
-        ],
     }
+    # 56f27f1 repeated the goal in all three results. ab7fc27 retains the
+    # amount in the description and gives each choice an unpriced result.
+    goal_result_paths = {f"story_prologue_goal::choices::[{i}]::result_text" for i in range(3)}
+    goal_results = {
+        leaf.path: _source_money_amounts(leaf.source)
+        for leaf in runtime["leaves"] if leaf.path in goal_result_paths
+    }
+    if set(goal_results) != goal_result_paths or any(goal_results.values()):
+        failures.append("opening goal results missing or contain an unexpected amount")
+    legacy_goal_amounts = _source_money_amounts("그 아래에 30억, 그리고 5년.")
+    if [amount.won for amount in legacy_goal_amounts] != [Decimal(3_000_000_000)]:
+        failures.append("archived opening goal result implicit won was not preserved")
     actual_implicit_values = {
         leaf.path: [amount.won for amount in _source_money_amounts(leaf.source)]
         for leaf in runtime["leaves"]

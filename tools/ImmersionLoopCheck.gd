@@ -825,11 +825,11 @@ func _check_weekly_commitment_contract() -> void:
 	GameState.start_new_game()
 	GameState.load_from_dict(gamble_saved)
 	GameState.turn = 81
-	var gamble_echo := str(game.call(
-		"_weekly_commitment_echo_record", GameState.get_unresolved_weekly_commitments(1)[0]))
+	var saved_gamble_record: Dictionary = GameState.get_unresolved_weekly_commitments(1)[0]
+	var gamble_echo := str(game.call("_weekly_commitment_echo_record", saved_gamble_record))
 	_expect_surface_exact(
 		gamble_echo,
-		"He ended the session and stood up. That week left no time for the other paths: Put Money in Motion / Cut Back. The money and time left there remain visible in both the account and the body next week.",
+		"He ended the session and stood up. That week left no time for the other paths: Put Money in Motion / Cut Back.",
 		[
 			"chosen ·", "last choice ·", "not chosen that week ·",
 			"actual result ·", "remaining wave ·", "remaining echo",
@@ -838,6 +838,13 @@ func _check_weekly_commitment_contract() -> void:
 		],
 		"gambling Echo prose",
 		true)
+	LocaleManager.language = "ko"
+	_expect_surface_exact(
+		str(game.call("_weekly_commitment_echo_record", saved_gamble_record)),
+		"세션을 끝내고 자리에서 일어났다. 그 주에는 다른 길로 갈 시간이 남지 않았다: 돈을 움직인다 / 지출을 깎는다.",
+		["그곳에 남긴 돈과 시간", "그 선택의 흔적", "250,000", "250000"],
+		"Korean gambling Echo prose")
+	LocaleManager.language = "en"
 	_check_weekly_threshold_signal_contract(game)
 	scalping.free()
 	game.free()
