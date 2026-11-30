@@ -802,6 +802,7 @@ CURRENT_CONTRACT_TEXT_PINS = (
     (39207, "c6049cf60ecf983e504ce66457982c0b7015098cd49b6e38316de7f41b607281"),
     (39204, "ecf855f3cb75f6bd854391fcd94aa46c1c7cb50936bc4828f05f294b47a1b446"),
     (38640, 'a13adfff6371f6505a27b7b3e1143da8af7339b4e13ce60be8eba9c8bf2554d4'),
+    (38925, "c220302c09fcfb905032d7e7dacfd86c2f1ac404271d6ed382f42b14183ffc32"),
 )
 CURRENT_CONTRACT_EVENT_SEMANTICS_SHA256 = "4fc2e77e2bcf93327d9848dd37dfaafd676ac213530518edd40a6cee80105c0c"
 # Keep the pre-829 presentation transitions explicit instead of blessing an
@@ -820,6 +821,7 @@ CURRENT_CONTRACT_EVENT_SEMANTICS_PINS = (
     ("ORDER-829 opening direction", "cc5e4a6d92735ff55f422a554a89345f28e3aeea8f48d2976a30448de76489d0"),
     ("ORDER-829 clock notation", "903cea82f5b46b57fb6363bc660c70e8ad1a669e621710225ff654f7af0a727c"),
     ('ORDER-842 demo manuscript', '933a02125d2ac06c855b59546955ff1cdb33099cd74ce5f525592d4e1bbd299c'),
+    ("ORDER-841 Daeun named in the Sunday call", "1fb0194b97b4b41539ed9cfe1e9f9eccf010443df3cf57f6a4e0111bc161a166"),
 )
 CURRENT_CONTRACT_PAIR_PINS = (
     (
@@ -917,10 +919,12 @@ def _current_contract_view(
     _contract_require(semantics == CURRENT_CONTRACT_EVENT_SEMANTICS_PINS[-1][1],
                       "protected demo event gameplay/text/condition order changed")
     leaves = event_text_leaves(ids, disk_events, disk_owners)
-    _contract_require(len(leaves) == 467 and runtime["leaves"] == leaves, "demo leaf identity/order changed")
+    _contract_require(len(leaves) == 468 and runtime["leaves"] == leaves, "demo leaf identity/order changed")
     leaf_hash = sha_rows(f"{leaf.event_id}\0{leaf.path}\0{leaf.source}" for leaf in leaves)
     _contract_require((sum(len(leaf.source) for leaf in leaves), leaf_hash) == current_text_pin,
                       "current demo text fingerprint changed")
+    _contract_require(expected["event_text_count"] == 467, "stored demo leaf count changed")
+    expected["event_text_count"] = 468
     expected["event_text_ko_chars"], expected["event_text_sha256"] = current_text_pin
     for field, value in zip(CURRENT_CONTRACT_SOURCE_FIELDS[2:], current_pair_pin[1:]):
         expected[field] = value
@@ -1482,11 +1486,11 @@ def current_source_contract_self_test() -> tuple[list[str], int]:
     check(not scope_errors and not errors and not compare_contract(expected, observed), "current positive")
     check((manifest, observed, runtime, proof) == original_inputs, "no input mutation")
     check({key for key in expected if expected[key] != manifest["source_contract"][key]}
-          == set(CURRENT_CONTRACT_SOURCE_FIELDS), "only approved source expectation fields")
-    check(len(compare_contract(manifest["source_contract"], observed)) == 5,
+          == set(CURRENT_CONTRACT_SOURCE_FIELDS) | {"event_text_count"}, "only approved source expectation fields")
+    check(len(compare_contract(manifest["source_contract"], observed)) == 6,
           "generic comparator stays exact")
-    check(len(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS) == 9
-          and len(CURRENT_CONTRACT_TEXT_PINS) == 7
+    check(len(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS) == 10
+          and len(CURRENT_CONTRACT_TEXT_PINS) == 8
           and len(CURRENT_CONTRACT_PAIR_PINS) == 4,
           "reviewed pin histories stay explicit")
 
@@ -1554,6 +1558,16 @@ def current_source_contract_self_test() -> tuple[list[str], int]:
     crash_id, reunion_id = "arc_jiyeon_01_crash", "arc_jiyeon_02_store"
     stop, sedan = "sinchon_bus_stop_after_rain_night", "sinchon_bus_stop_sedan_night"
     previous_events = copy.deepcopy(runtime["events"])
+    sunday = previous_events["arc_father_quiet_call"]
+    check(set(sunday["description_if_known"]) == {"daeun_first_kind"}, "only the name-asked Sunday variant")
+    del sunday["description_if_known"]
+    before_romance = sha_rows(
+        f"{event_id}\0{runtime['owners'][event_id]}\0"
+        f"{json.dumps(previous_events[event_id], ensure_ascii=False, allow_nan=False, separators=(',', ':'))}"
+        for event_id in runtime["event_ids"]
+    )
+    check(before_romance == CURRENT_CONTRACT_EVENT_SEMANTICS_PINS[-2][1],
+          "removing just the named Sunday call restores the exact previous demo")
     crash, reunion = previous_events[crash_id], previous_events[reunion_id]
     check(runtime["owners"][crash_id] == runtime["owners"][reunion_id] == CURRENT_CONTRACT_KO_PATH
           and crash.get("background") == "sinchon_crash_approach_rain_dusk"

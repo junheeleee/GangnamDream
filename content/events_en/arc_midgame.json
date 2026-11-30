@@ -184,6 +184,9 @@
     "id": "arc_father_quiet_call",
     "title": "Sunday Evening",
     "description": "Sunday evening. {name} taps his father's number.\n\nTwo rings, then his father picks up. \"Yeah.\"\n\n\"Have you eaten, Dad?\"\n\"Yeah. You?\"\n\nShort words back and forth. Seoul weather, Changwon weather. His factory shift is the same as usual. Dad asks if the room is cold; {name} says it is fine.\n\nThe words stop, but the call remains connected. On the other end, Dad seems to be waiting for whatever comes next.",
+    "description_if_known": {
+      "daeun_first_kind": "Sunday evening. {name} taps his father's number.\n\nTwo rings, then his father picks up. \"Yeah.\"\n\n\"Have you eaten, Dad?\"\n\"Yeah. You?\"\n\"Me too. Daeun said the rice balls were two for one, so—\"\n\"Who’s Daeun?\"\n\"She works nights at the convenience store.\"\n\nShort words back and forth. Seoul weather, Changwon weather. His factory shift is the same as usual. Dad asks if the room is cold; {name} says it is fine.\n\nThe words stop, but the call remains connected. On the other end, Dad seems to be waiting for whatever comes next."
+    },
     "description_memory_if_known": {
       "relationship_memory:father:father_wellbeing_returned": "The first time, {name} barely managed to ask, “What about you, Dad?” Today, the exchange lasts a few words longer.",
       "relationship_memory:father:father_future_reassured": "{name} has already said he thinks things will work out. That promise weighs more heavily in the pauses between today's ordinary words.",
@@ -327,6 +330,9 @@
     "id": "arc_hyunsu_drift",
     "title": "The Missing Timetable",
     "description": "After that, Hyunsu's messages arrived only at dawn. Instead of sentences came photos of convenience store lights or empty buses.\n\nThe exam books vanished from his profile. So did the status message that had counted study hours. What he had quit was visible; what he had begun was not.\n\nTonight, one short line arrived.\n\n\"Hyung, what do people do when the timetable disappears?\"",
+    "description_if_known": {
+      "jiyeon_acknowledged": "After that, Hyunsu's messages arrived only at dawn. Instead of sentences came photos of convenience store lights or empty buses.\n\nHe zoomed in on a photo of an empty bus. The stop reflected in the window looked like the one where Jiyeon had held out her hand.\n\nThe exam books vanished from his profile. So did the status message that had counted study hours. What he had quit was visible; what he had begun was not.\n\nTonight, one short line arrived.\n\n\"Hyung, what do people do when the timetable disappears?\""
+    },
     "choices": [
       {
       "text": "Write a reply, then erase it.",
@@ -735,6 +741,9 @@
     "id": "arc_paycheck_reality",
     "title": "First Payday Night",
     "description": "A KakaoBank notification buzzed.\n\nYour monthly salary from {job} has been deposited.\n\n{name} stared at the number for a long time. If he saved this amount without spending a single won, how many years would it take to reach 3 billion? He opened the calculator. Then closed it.",
+    "description_if_known": {
+      "jiyeon_repair_cash_received": "A KakaoBank notification buzzed.\n\nYour monthly salary from {job} has been deposited.\n\nThe deposit had a sender’s name beside it. The eighty thousand won he’d taken with wet hands hadn’t come with a name.\n\n{name} stared at the number for a long time. If he saved this amount without spending a single won, how many years would it take to reach 3 billion? He opened the calculator. Then closed it."
+    },
     "choices": [
       {
         "text": "Celebrate today. Even small things deserve to be marked.",

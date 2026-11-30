@@ -768,7 +768,7 @@
         "tokens_ko": ["소주", "맥주", "와인", "위스키", "막걸리", "술집", "술잔", "술자리", "술을", "취했", "숙취", "담배", "흡연", "마약", "수면제", "진통제", "처방약", "복용"],
         "tokens_en": ["soju", "beer", "wine", "whiskey", "drinking", "drunk", "hangover", "cigarette", "smoking", "narcotic", "sleeping pill", "painkiller", "prescription"],
         "reviewed_search_noise_ids": ["arc_36_body_signal", "arc_year3_close"],
-        "expected_event_count": 82, "expected_file_count": 39, "expected_ids_sha256": "013ad6f381cb8de1d7ef367449a7a5561669899a5fdefe17621928669318765b", "expected_content_sha256": "fcf6d26569e78c11521ccfd59b294146a674ad2d91a714516aa68723ad892141"
+        "expected_event_count": 82, "expected_file_count": 39, "expected_ids_sha256": "013ad6f381cb8de1d7ef367449a7a5561669899a5fdefe17621928669318765b", "expected_content_sha256": "469aaab0e637993b2f8c975acb6df58646fe7aab0992a6825c7a2d1fc0d9ed8e"
       },
       "facts": [
         {
