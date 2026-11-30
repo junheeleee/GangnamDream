@@ -104,4 +104,4 @@ Even `--check-only` can touch the real recovery lock and cannot validate autoloa
 3. Update only the owner ledger required by the change.
 4. Mark the queue item complete or state its real remaining gate.
 5. Stage only intended files, commit, and push the current branch.
-6. Write the next starting point in the queue/active order and end the session; the next batch starts fresh from `CLAUDE.md`.
+6. Write the next starting point in the queue/active order. The next batch of the same order may continue in this session; end it and start fresh from `CLAUDE.md` when the order or kind of work changes, the session passes a day, or the conversation starts being auto-summarized.
