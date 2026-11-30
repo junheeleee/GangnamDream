@@ -583,6 +583,10 @@
     "id": "drama_addiction_mirror",
     "title": "Mirror",
     "description": "2 a.m. again. Checking betting results, and it got this late.\n\nTurned off the screen and sat blankly, then happened to look in the mirror.\nAn unfamiliar face was there.\n\nWhen did this start. That 'just one more time' has\nconsumed this many nights.",
+    "description_memory_if_known": {
+      "gambling_partner:daeun": "At dinner, Daeun had pushed his phone back across the table. A notice on the screen said betting was about to close.\n\n“So that’s why you kept checking the time.”\n\nHe still couldn’t remember what he’d said to her.",
+      "gambling_partner:jiyeon": "That evening he’d sent Jiyeon some photos. A screenshot of his bets had gone with them. He went to delete it, but her reply was already there.\n\n“I saw the photos. The one next to them, too.”\n\nIt was two in the morning. Neither of them had written anything since."
+    },
     "choices": [
       {
         "text": "Admit it. \"I think something's off with me lately\"",

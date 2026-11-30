@@ -115686,6 +115686,14 @@
       "events:race_last_train_home:/description_if_known/racetrack_guide_met": {
         "source_sha256": "53cbb7798f3fedeb76684cc7912c31a0d0780ae3f047e4fc642cb49949d79d31",
         "target_sha256": "41fa202095e6e37c2af2195da4b97a1604bfef6ed5faa316cbfa72ae38959701"
+      },
+      "events:drama_addiction_mirror:/description_memory_if_known/gambling_partner:daeun": {
+        "source_sha256": "b22c5e256e301934c5def720383ca5e33fc0eca6eeeb4c6176e446b0e2ba070a",
+        "target_sha256": "5e2a131b1f5f4709458ab656356cfc0f7f55f7ebfc7959dd918d1613c613007e"
+      },
+      "events:drama_addiction_mirror:/description_memory_if_known/gambling_partner:jiyeon": {
+        "source_sha256": "ad88c103c3c5defc5793da6070232fae97fe5ab7b053266f8842e7aa4631f70f",
+        "target_sha256": "8fd08b837a21b03799d9bba087c18899867ce68551065f43a954460429a72f72"
       }
     },
     "zh-CN": {
@@ -175708,6 +175716,14 @@
       "events:race_last_train_home:/description_if_known/racetrack_guide_met": {
         "source_sha256": "53cbb7798f3fedeb76684cc7912c31a0d0780ae3f047e4fc642cb49949d79d31",
         "target_sha256": "b121746d7f4783a154a4f48f41705e42bb88b1760d4f7f15040cfbcbe2bce8b2"
+      },
+      "events:drama_addiction_mirror:/description_memory_if_known/gambling_partner:daeun": {
+        "source_sha256": "b22c5e256e301934c5def720383ca5e33fc0eca6eeeb4c6176e446b0e2ba070a",
+        "target_sha256": "a5cc1b7075da551959b880b733e4d9eaf82469d15ce04f8ec171e2eb594ebf1e"
+      },
+      "events:drama_addiction_mirror:/description_memory_if_known/gambling_partner:jiyeon": {
+        "source_sha256": "ad88c103c3c5defc5793da6070232fae97fe5ab7b053266f8842e7aa4631f70f",
+        "target_sha256": "afa29ede8f2c5a05750687e9a2af8fda5c04336e2d620080e08237663f1c5e11"
       }
     },
     "zh-TW": {
@@ -235730,10 +235746,18 @@
       "events:race_last_train_home:/description_if_known/racetrack_guide_met": {
         "source_sha256": "53cbb7798f3fedeb76684cc7912c31a0d0780ae3f047e4fc642cb49949d79d31",
         "target_sha256": "9b9ca5646e6c4d656cdbbecf30f6b6dd1224ce933ab43f20753318fc37b74767"
+      },
+      "events:drama_addiction_mirror:/description_memory_if_known/gambling_partner:daeun": {
+        "source_sha256": "b22c5e256e301934c5def720383ca5e33fc0eca6eeeb4c6176e446b0e2ba070a",
+        "target_sha256": "405ec8cfe9216d54bd62a61199f74c88dfb201e1343e0091da794e02fe4af2b4"
+      },
+      "events:drama_addiction_mirror:/description_memory_if_known/gambling_partner:jiyeon": {
+        "source_sha256": "ad88c103c3c5defc5793da6070232fae97fe5ab7b053266f8842e7aa4631f70f",
+        "target_sha256": "f2d283cf903dc2a0a7c76cd7cc01ebdc060630e0a49a1ede3acd34c66b5cd958"
       }
     }
   },
-  "accepted_sha256": "8ac38405a22204660b999f2e263704ab755b08bdc9f663d9220ee84c0eb821f5",
+  "accepted_sha256": "7213559f159d8296e17741fc5059b572628f70f9c544ab26fb99eebb3add1409",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {

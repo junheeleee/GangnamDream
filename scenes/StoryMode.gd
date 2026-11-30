@@ -5483,6 +5483,33 @@ func _gallery_selector_matches(event_id: String, selector_id: String) -> bool:
 	return raw_matches is Array \
 		and (raw_matches as Array).has(selector_id.strip_edges())
 
+# A stale romance-start flag survives a breakup. The current cast stages come
+# from actual relationship choices. Old conflicting saves keep the solo scene.
+func _gambling_mirror_partner() -> String:
+	var partner := ""
+	for id: String in ["daeun", "jiyeon"]:
+		var person: Variant = GameState.cast.get(id, {})
+		if not person is Dictionary:
+			return ""
+		var stages := ["lover", "together"] if id == "daeun" else ["lover", "honest_together"]
+		if person.get("stage", "unknown") not in stages:
+			continue
+		var exits: Array = GameState.DAEUN_CHOICE_SEPARATION_FLAGS if id == "daeun" else [
+			"jiyeon_left", "jiyeon_beautifully_apart", "jiyeon_respectfully_distanced"]
+		var separated := false
+		for flag_id: String in exits:
+			var value: Variant = GameState.flags.get(flag_id, false)
+			if not value is bool:
+				return ""
+			if value:
+				separated = true
+		if separated:
+			continue
+		if not partner.is_empty():
+			return ""
+		partner = id
+	return partner
+
 func _live_story_memory_condition_matches(condition_key: String) -> bool:
 	for raw_condition in condition_key.split("&", false):
 		var condition := str(raw_condition).strip_edges()
@@ -5497,6 +5524,10 @@ func _live_story_memory_condition_matches(condition_key: String) -> bool:
 			if character_id.is_empty() or memory_id.is_empty() \
 					or not DEMO_CORE_LOOP_V2.has_relationship_memory(
 						character_id, memory_id):
+				return false
+		elif condition.begins_with("gambling_partner:"):
+			var id := condition.trim_prefix("gambling_partner:")
+			if id not in ["daeun", "jiyeon"] or id != _gambling_mirror_partner():
 				return false
 		elif condition.begins_with("future_story_source:"):
 			var source_key := condition.trim_prefix(

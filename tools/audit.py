@@ -530,6 +530,8 @@ def _walk_event_flags(ev, game_sets, game_reads_json, cast_sets, cast_reads_json
     if isinstance(memory_dik, dict):
         for condition_key in memory_dik.keys():
             for fl in _known_condition_flags(condition_key):
+                if fl in ("gambling_partner:daeun", "gambling_partner:jiyeon"):
+                    continue  # Live cast stage and separation facts, frozen for replays.
                 if fl.startswith((
                     "relationship_memory:",
                     "future_story_source:",

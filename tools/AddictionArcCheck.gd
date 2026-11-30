@@ -23,6 +23,12 @@ func _ready() -> void:
 	_check_habit_lock()
 	_check_father_variant()
 	_check_legacy_game_over()
+	var sfx_enabled: bool = AudioManager.sfx_enabled
+	AudioManager.sfx_enabled = false
+	_check_mirror_partner()
+	AudioManager.sfx_enabled = sfx_enabled
+	await AudioManager.drain_pending_timers_for_exit()
+	await get_tree().process_frame
 	if not _failures.is_empty():
 		for failure in _failures:
 			push_error("ADDICTION_ARC_CHECK_FAIL " + failure)
@@ -124,3 +130,51 @@ func _check_legacy_game_over() -> void:
 	_expect(GameState.is_game_over, "outside the full story addiction 90 no longer ended the run")
 	GameState.call("_restore_serialized_snapshot_exact", saved)
 	GameState.is_game_over = false
+
+# A gambling night reaches a partner through a relationship the player made.
+# Replaying it later uses the witness saved at the time, including no witness.
+func _check_mirror_partner() -> void:
+	var saved: Dictionary = GameState.serialize().duplicate(true)
+	var lang: String = LocaleManager.language
+	var stage: Control = load("res://scenes/StoryMode.gd").new()
+	var played := 0
+	for locale in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
+		LocaleManager.set_language(locale)
+		var event: Dictionary = DataRegistry.find_event("drama_addiction_mirror")
+		var memories: Dictionary = event.get("description_memory_if_known", {})
+		_expect(memories.size() == 2, "missing partner voices in " + locale)
+		for scenario in ["alone", "friends", "daeun", "jiyeon", "apart_d", "apart_j", "both"]:
+			GameState.start_new_game()
+			GameState.flags.clear()
+			GameState.cast.clear()
+			if scenario in ["daeun", "apart_d", "both", "friends"]:
+				var first: Dictionary = DataRegistry.find_event("arc_daeun_04b_future")
+				GameState.apply_choice(first, first.choices[0 if scenario == "friends" else 3])
+			if scenario in ["jiyeon", "apart_j", "both"]:
+				var truth: Dictionary = DataRegistry.find_event("arc_jiyeon_truth_moment")
+				GameState.apply_choice(truth, truth.choices[0])
+			if scenario == "apart_d":
+				var goodbye: Dictionary = DataRegistry.find_event("arc_daeun_ghost")
+				GameState.apply_choice(goodbye, goodbye.choices[0])
+			if scenario == "apart_j":
+				var goodbye: Dictionary = DataRegistry.find_event("arc_jiyeon_year4_seoul")
+				GameState.apply_choice(goodbye, goodbye.choices[1])
+			stage.set("_current", event)
+			stage.set("_read_only_replay", false)
+			var rendered: String = stage.call("_resolved_story_description", event)
+			var selectors: Array = stage.call("_live_gallery_selector_matches", event)
+			for id in ["daeun", "jiyeon"]:
+				var key: String = "gambling_partner:" + id
+				var line: String = memories.get(key, "")
+				_expect(not line.is_empty() and rendered.contains(line) == (id == scenario)
+					and selectors.has(key) == (id == scenario), "mirror witness " + locale + "/" + scenario)
+			GameState.cast.clear()
+			GameState.flags.clear()
+			stage.set("_read_only_replay", true)
+			stage.set("_gallery_replay_snapshot", {"selector_matches": {event.id: selectors}})
+			_expect(rendered == stage.call("_resolved_story_description", event), "mirror replay changed " + locale + "/" + scenario)
+			played += 1
+	stage.free()
+	GameState.call("_restore_serialized_snapshot_exact", saved)
+	LocaleManager.set_language(lang)
+	print("ADDICTION_MIRROR_ROUTE cases=%d locales=5" % played)
