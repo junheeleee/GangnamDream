@@ -878,7 +878,10 @@ func _do_buy(krw: int) -> void:
 	AudioManager.play("buy")
 	if not full_run:
 		inv.buy_asset(_selected, float(krw))
-	_flash(_tr("📈 %s 매수  %s", "📈 Bought %s  %s") % [_name_of(_selected), GameState.format_money(float(krw))], "#00c896")
+	# The accepted translations include bold markup, but the toast is a plain Label.
+	var buy_text := _tr("📈 [b]%s[/b] 매수  %s", "📈 Bought [b]%s[/b]  %s")
+	_flash(buy_text.replace("[b]", "").replace("[/b]", "") % [
+		_name_of(_selected), GameState.format_money(float(krw))], "#00c896")
 	_trade_burst(_tr("매수 완료", "Purchase complete"), Color("#00c896"))
 	_screen_flash(Color("#00c896"), 0.10, 0.22)
 	_pulse_node(_chart, 1.018, 0.20)
@@ -916,8 +919,9 @@ func _do_sell(ratio: float) -> void:
 	var result_color := Color("#ff5252") if profit < 0.0 else Color("#00c896")
 	AudioManager.play("money_loss" if profit < 0.0 else "money_gain")
 	_screen_flash(result_color, 0.12, 0.24)
-	_flash(_tr("📉 %s 매도  %s  (%+.1f%%)", "📉 Sold %s  %s  (%+.1f%%)") % [
-		_name_of(_selected), GameState.format_money(proceeds), return_pct], result_color.to_html(false))
+	var sale_text := _tr("📉 %s 매도  +%s  (%+.1f%%)", "📉 Sold %s  +%s  (%+.1f%%)") if profit >= 0.0 else _tr(
+		"📉 %s 매도  %s  (%+.1f%%)", "📉 Sold %s  %s  (%+.1f%%)")
+	_flash(sale_text % [_name_of(_selected), GameState.format_money(proceeds), return_pct], result_color.to_html(false))
 	_trade_burst(str(sold["message"]), result_color)
 	if profit < 0.0:
 		_shake_node(_chart, 5.0, 0.18)
