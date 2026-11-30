@@ -281,13 +281,16 @@ func _on_close() -> void:
 ## What MainGame receipts for the full-story activity: orders filled this
 ## session and the change in cash (sells in, buys out), in whole won.
 func get_session_summary() -> Dictionary:
-	return {
+	var summary := {
 		"game_id": "trading",
 		"rounds": _session_orders.size(),
 		"trades": _session_orders.size(),
-		"trade_book": FULL_STORY_FLOW.TRADING_SESSION.closing(_session_orders, GameState.portfolio, GameState.market_prices),
 		"net": float(round(float(GameState.money) - _entry_balance)),
 	}
+	if not _session_orders.is_empty():
+		summary["trade_book"] = FULL_STORY_FLOW.TRADING_SESSION.closing(
+			_session_orders, GameState.portfolio, GameState.market_prices)
+	return summary
 
 func orders_left() -> int:
 	return _orders_left

@@ -3658,8 +3658,9 @@ func _check_activity_session_case(checkpoint: Dictionary, fixture: Dictionary,
 	var expected_receipt := {"turn": at_turn,
 		"activity_id": activity_id, "source_event_id": event_id, "choice_index": 0,
 		"status": "closed" if played else "cancelled", "rounds": rounds, "net": net}
-	# Cold JSON turns integral numeric leaves into floats. Compare all seven
-	# fields under the same disk representation, without dropping a field.
+	if activity_id == "trading_floor" and played:
+		expected_receipt["trade_book"] = summary["trade_book"].duplicate(true)
+	# Use the same disk representation for every field, including filled orders.
 	_expect(_json_round_trip_dictionary(_activity_session_receipt(at_turn)) \
 		== _json_round_trip_dictionary(expected_receipt),
 		"activity actual closed receipt does not bind the exact session: " + label)
@@ -3904,11 +3905,19 @@ func _drive_activity_trading(main_game: Control) -> bool:
 	board.call("_do_sell", 0.5)
 	var sold_holding: Dictionary = GameState.portfolio.get(aid, {})
 	var qty_after_sell: float = float(sold_holding.get("quantity", 0.0))
+	var summary: Dictionary = board.call("get_session_summary")
+	var book: Dictionary = summary.get("trade_book", {})
+	var fills: Array = book.get("orders", [])
 	valid = GameState.money > cash_after_buy \
 		and is_equal_approx(qty_after_sell, qty_after_buy * 0.5) \
 		and int(board.call("orders_left")) == 1 \
-		and board.call("get_session_summary") == {"game_id": "trading", "rounds": 2,
-			"trades": 2, "net": float(round(GameState.money - cash_before))}
+		and summary == {"game_id": "trading", "rounds": 2, "trades": 2,
+			"net": float(round(GameState.money - cash_before)), "trade_book": book} \
+		and FULL_STORY_FLOW.TRADING_SESSION.valid(book, 2) \
+		and fills[0]["asset_id"] == aid and fills[0]["side"] == "buy" and fills[0]["cash"] == -amount \
+		and fills[1]["asset_id"] == aid and fills[1]["side"] == "sell" \
+		and fills[1]["cash"] == GameState.money - cash_after_buy \
+		and is_equal_approx(float(fills[1]["quantity"]), qty_after_buy - qty_after_sell)
 	_expect(valid, "trading actual sell/session summary failed")
 	return valid
 
