@@ -405,6 +405,10 @@ func _refresh() -> void:
 		"neutral": _tr("⚪ 횡보", "⚪ Sideways"),
 	}.get(cyc, _tr("⚪ 횡보", "⚪ Sideways"))
 	var full_run := FULL_STORY_FLOW.is_full_run()
+	if full_run:
+		# ORDER-835 E5: the full run does not name the phase. The chart's
+		# moving averages, the headlines and people's talk are what a reader reads.
+		cyc_label = ""
 	var ap: int = _orders_left if full_run else GameState.action_points
 	var ap_col: String = "#4adfaa" if ap > 0 else "#ff6060"
 	var target_text := _tr("30억", GameState.format_money(3_000_000_000.0))
