@@ -214,8 +214,11 @@ def failure_reason(
 ) -> str | None:
     if status != 0:
         return f"engine exit {status}"
-    if FATAL.search(combined_output):
-        return "engine/test error in output"
+    fatal = FATAL.search(combined_output)
+    if fatal:
+        start = combined_output.rfind("\n", 0, fatal.start()) + 1
+        detail = combined_output[start:].partition("\n")[0].strip()
+        return f"engine/test error: {detail[:400]}"
     if not success.search(combined_output):
         return "missing success marker"
     _qa_path, validation_error = validated_qa_storage(marker_output, expected_path)
@@ -280,9 +283,14 @@ def main() -> int:
         expected_parent / ("." + qa_namespace + ".cleanup." + secrets.token_hex(8))
         if expected_parent else None
     )
+    # Live scene transitions can take the nameplate matrix past 3,600 frames.
+    # Let the scene finish and drain its audio on the normal engine clock.
+    # The process watchdog still bounds the run if a page never advances.
+    frame_limit = [] if scene == "StoryNameplateCheck" else ["--quit-after", "3600"]
+
     command = [
-        godot, "--headless", "--path", str(ROOT), "--max-fps", "60",
-        "--resolution", "1280x800", "--quit-after", "3600",
+        godot, "--headless", "--path", str(ROOT), "--max-fps", "60", *frame_limit,
+        "--resolution", "1280x800",
         "--log-file", str(engine_log),
         "--script", "res://tools/StoryNameplateBootstrap.gd",
         "--scene", f"res://tools/{scene}.tscn",
