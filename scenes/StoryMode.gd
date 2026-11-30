@@ -13,6 +13,7 @@ extends Control
 
 # ── 노출 색상 ─────────────────────────────────────────────────
 const DEMO_CORE_LOOP_V2 := preload("res://systems/DemoCoreLoopV2.gd")
+const RHYTHM_RECALL := preload("res://systems/RhythmRecall.gd")
 const FULL_STORY_FLOW := preload("res://systems/FullStoryFlow.gd")
 const CHAPTER5_CAUSAL_ROUTE := preload("res://systems/Chapter5CausalRoute.gd")
 const CHAPTER5_FINALE_ROUTE := preload("res://systems/Chapter5FinaleRoute.gd")
@@ -9736,6 +9737,10 @@ func _on_choice(idx: int):
 		for pid in choice.get("cast_effects", {}):
 			cast_before[str(pid)] = GameState.get_cast_affinity(str(pid))
 	if not _read_only_replay:
+		# Capture the offer before the chosen effects change cash, items or gates.
+		var record_offer := not expression_choice and FULL_STORY_FLOW.is_full_run()
+		var offered_decision := record_offer and RHYTHM_RECALL.offers_decision(
+			choices, _visible_choice_indices(_current))
 		if not GameState.choice_available(_current, choice) \
 				or not GameState.apply_choice(_current, choice):
 			if v2_choice_transaction:
@@ -9750,6 +9755,8 @@ func _on_choice(idx: int):
 					"_restore_serialized_snapshot_exact",
 					chapter5_finale_choice_snapshot)
 			return
+		if record_offer:
+			GameState.event_log.back()["offered_decision"] = offered_decision
 		if v2_choice_transaction:
 			var story_recorded := DEMO_CORE_LOOP_V2.note_story_choice(
 				current_event_id, idx, _queue)

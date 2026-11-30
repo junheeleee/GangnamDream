@@ -22,6 +22,7 @@ func _ready() -> void:
 	_check_order_and_reuse()
 	_check_elapsed_window()
 	_check_app_deletion_recall()
+	_check_monthly_decision()
 	_check_json_round_trip()
 	_check_overlays()
 	if not _failures.is_empty():
@@ -29,7 +30,7 @@ func _ready() -> void:
 			push_error("RHYTHM_RECALL_CHECK_FAIL " + failure)
 		get_tree().quit(1)
 		return
-	print("RHYTHM_RECALL_CHECK_OK recalls=%d anchored=%d gap=4 rest=3 order=3 window=6 json=1 locales=5" % [
+	print("RHYTHM_RECALL_CHECK_OK recalls=%d anchored=%d monthly=offer/rest/cast gap=4 order=3 window=6 json=1 locales=5" % [
 		_rows.size(), _rows.filter(func(r: Dictionary) -> bool: return r.has("elapsed_weeks")).size()])
 	get_tree().quit(0)
 
@@ -149,6 +150,37 @@ func _check_app_deletion_recall() -> void:
 		"app-deletion recall missed W130: the invitation does not date the deletion two years ago")
 	GameState.flags = previous_flags
 	GameState.turn = previous_turn
+
+
+func _check_monthly_decision() -> void:
+	var same := [{"flags": ["a", "b"], "effects": {"mental": 0}},
+		{"flags": ["b", "a"], "text": "other", "follow_up_event": "other"}]
+	_expect(not RECALL.offers_decision(same, [0, 1]), "same effects counted as a decision")
+	var different := [{"effects": {"money": 1}}, {"flags": ["left"]}]
+	_expect(RECALL.offers_decision(different, [0, 1]) and not RECALL.offers_decision(different, [1]),
+		"availability or distinct outcomes lost")
+	var same_month := [{"event_id": "arc_year_two_pressure", "choice_index": 2, "turn": 57}]
+	_expect(RECALL.month_has_decision(60, same_month) and not RECALL.month_has_decision(61, same_month),
+		"old decision receipt did not expire on the calendar boundary")
+	var recovery := [{"event_id": "health_burnout_signal", "choice_index": 0, "turn": 59}]
+	_expect(RECALL.is_rest_week(60, {}, recovery) and not RECALL.is_rest_week(61, {}, recovery),
+		"the week after a recovery choice must be the only recovery pause")
+	var recall := "callback_hyunsu_drift_talked_echo"
+	var rows := [{"event_id": "callback_child_cost_grind"}, {"event_id": recall, "person": "hyunsu"}]
+	var flags := {}
+	_expect(RECALL.take_scene(flags, 60, 59, [], _always, rows) == recall,
+		"the month's first free week spent a one-choice recall")
+	_expect(RECALL.take_scene(flags, 60, 59, [], _always, rows) == ""
+			and flags[RECALL.STATE_FLAG]["used"] == [recall], "same week spent another recall")
+	var last_week := [{"turn": 59, "event_id": "arc_hyunsu_drift", "offered_decision": false}]
+	flags = {}
+	_expect(RECALL.take_scene(flags, 60, 59, last_week, _always, rows) == "" and flags.is_empty(),
+		"the monthly recall repeated last week's person or spent an ineligible receipt")
+	var remote := [{"turn": 59, "event_id": "hyunsu_reunion_photo", "offered_decision": false}]
+	_expect(RECALL.take_scene(flags, 60, 59, remote, _always, rows) == "",
+		"a previous week's remote speaker was counted as a different character")
+	_expect(RECALL.take_scene(flags, 60, 56, [], _always, [rows[0]]) == "callback_child_cost_grind",
+		"an ordinary fourth silent week dropped its one-choice recall")
 
 
 func _check_json_round_trip() -> void:

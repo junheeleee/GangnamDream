@@ -1,22 +1,8 @@
 extends RefCounted
-## ORDER-837 B1 — a free week never becomes the fourth silent week in a row.
-##
-## D1 (2026-11-24) measured 5-7 gaps of 4+ weeks per run (longest 11) while
-## 141 authored callback scenes already had their seed flags set by a reached
-## decision and were never scheduled. When the full story reaches a free week
-## (no causal/finale route, arc, milestone or body scene owns it) and the last
-## foreground story is MAX_GAP_WEEKS or more behind, this picks one of those
-## recalls from content/meta/rhythm_recall_ledger.json:
-##   - oldest decision first (ledger order), one recall per decision, never twice;
-##   - every required flag set and EventManager's deferred eligibility (event
-##     conditions plus living-father contracts) satisfied;
-##   - scenes whose prose names an elapsed time ("두 달 전", "그만둔 지 석 달",
-##     "1년째") only inside a window after the latest choice of their decision
-##     event (vague "몇 주/몇 달" get a wider window);
-##   - not during mourning (W189-192 after the father died) or the finale (W238+).
-## Deterministic: no RNG, so a reload of the same week picks the same scene.
-## State lives in one flag read and written only here:
-##   flags["rhythm_recall_state"] = {"used": [event_id], "last_turn": int}
+## On a free full-story week, spend the oldest eligible seeded recall once.
+## A month without a decision prefers a recall with distinct available outcomes.
+## Otherwise only the fourth silent week calls for a recall. The same ledger,
+## elapsed windows, rest weeks and saved used IDs apply to both paths.
 
 const LEDGER_PATH := "res://content/meta/rhythm_recall_ledger.json"
 const STATE_FLAG := "rhythm_recall_state"
@@ -24,7 +10,15 @@ const MAX_GAP_WEEKS := 3
 const FIRST_TURN := 5
 const MOURNING_FIRST := 189
 const MOURNING_LAST := 192
-const FINALE_FIRST := 238
+const FINALE_FIRST := 239
+const FULL_STORY_FLOW := preload("res://systems/FullStoryFlow.gd")
+const BODY_TIDE := preload("res://systems/BodyTide.gd")
+const OUTCOME_KEYS := [
+	"effects", "flags", "cast_effects", "relationship_effects", "investment_effects",
+	"tendency", "route", "give_items", "clues", "market_buy", "market_sell",
+	"opportunity", "grant_job", "replace_current_job", "first_paycheck_ratio",
+	"housing_keepsake", "year_scene",
+]
 
 static var _ledger_cache: Array = []
 
@@ -43,11 +37,12 @@ static func gap_due(turn: int, last_story_turn: int) -> bool:
 	return turn >= FIRST_TURN and turn - last_story_turn > MAX_GAP_WEEKS
 
 
-static func is_rest_week(turn: int, flags: Dictionary) -> bool:
+static func is_rest_week(turn: int, flags: Dictionary, event_log: Array = []) -> bool:
 	if turn >= FINALE_FIRST:
 		return true
-	return turn >= MOURNING_FIRST and turn <= MOURNING_LAST \
-		and bool(flags.get("father_passed", false))
+	if turn >= MOURNING_FIRST and turn <= MOURNING_LAST and bool(flags.get("father_passed", false)):
+		return true
+	return BODY_TIDE.follows_rest_choice(flags, turn, event_log)
 
 
 static func decision_turn(decision_events: Array, event_log: Array) -> int:
@@ -80,14 +75,149 @@ static func _state(flags: Dictionary) -> Dictionary:
 	return state
 
 
+# Compare what the choices do. Presentation, translated text and flag order
+# cannot turn a single outcome into a decision.
+static func offers_decision(choices: Array, indices: Array) -> bool:
+	var first: Variant = null
+	for index in indices:
+		var choice: Dictionary = choices[index]
+		if choice.get("choice_kind", "") in ["expression", "memory"]:
+			continue
+		var outcome := {}
+		for key: String in OUTCOME_KEYS:
+			if not choice.has(key):
+				continue
+			var value: Variant = choice[key]
+			if (value is Dictionary or value is Array) and value.is_empty():
+				continue
+			if key == "effects":
+				var effects: Dictionary = value.duplicate()
+				for stat in value:
+					if (value[stat] is int or value[stat] is float) and value[stat] == 0:
+						effects.erase(stat)
+				if effects.is_empty():
+					continue
+				value = effects
+			if key == "flags":
+				value = value.duplicate()
+				value.sort()
+			outcome[key] = value
+		if first == null:
+			first = outcome
+		elif first != outcome:
+			return true
+	return false
+
+
+# Older receipts have the selected index but no pre-choice visibility. Count
+# the chosen option and unconditional alternatives only. Direct continuations
+# retain hidden historical choices in the catalog for saved result pages.
+static func _legacy_decision(entry: Dictionary) -> bool:
+	var event_id := str(entry.get("event_id", ""))
+	if event_id in ["arc_father_passing_platform", "arc_father_passing_deal_room",
+			"arc_y4_father_call_missed_on_ktx", "arc_y4_father_final_contact_missed"]:
+		return false
+	var choices: Array = DataRegistry.find_event(event_id).get("choices", [])
+	var picked := int(entry.get("choice_index", -1))
+	if picked < 0 or picked >= choices.size() or GameState.is_expression_choice(choices[picked]):
+		return false
+	var indices := [picked]
+	for i in range(choices.size()):
+		if i == picked:
+			continue
+		var alternative: Dictionary = choices[i]
+		if alternative.has("requires_story_fact") or alternative.has("requires_item") \
+				or alternative.has("opportunity") or alternative.has("opportunity_unavailable_fallback") \
+				or alternative.has("v2_obligation_id"):
+			continue
+		if i == 0 and event_id in ["arc_y4_bill_night", "arc_y4_bill_night_unattached"]:
+			continue
+		indices.append(i)
+	return offers_decision(choices, indices)
+
+
+static func month_has_decision(turn: int, event_log: Array) -> bool:
+	var first_week := turn - (turn - 1) % 4
+	for raw in event_log:
+		if not raw is Dictionary:
+			continue
+		var at := int(raw.get("turn", -1))
+		if at < first_week or at > turn:
+			continue
+		if raw.has("offered_decision"):
+			if raw["offered_decision"] is bool and raw["offered_decision"]:
+				return true
+		elif _legacy_decision(raw):
+			return true
+	return false
+
+
+static func _recall_offers_decision(event_id: String) -> bool:
+	var event: Dictionary = DataRegistry.find_event(EventManager.live_event_variant_id(event_id))
+	var choices: Array = event.get("choices", [])
+	var visible := []
+	for i in range(choices.size()):
+		if GameState.choice_available(event, choices[i]):
+			visible.append(i)
+	return offers_decision(choices, visible)
+
+
+static func _scene_cast(event_id: String, ledger_person: String) -> Dictionary:
+	var event: Dictionary = DataRegistry.find_event(event_id)
+	var presentation := DataRegistry.get_story_presentation(event_id)
+	var cast := {}
+	for actor in presentation.get("participants", []):
+		cast[actor] = true
+	cast[presentation.get("remote_actor", "")] = true
+	cast[ledger_person] = true
+	var portrait := str(event.get("portrait", ""))
+	var tags: Array = event.get("tags", [])
+	for actor: String in ImageRegistry.PERSON_INFO:
+		if portrait == actor or portrait.begins_with(actor + "_") or tags.has(actor):
+			cast[actor] = true
+	cast.erase("player")
+	cast.erase("")
+	return cast
+
+
+# Expression-only scenes can close the chain without an applied choice row.
+static func _previous_week_cast(flags: Dictionary, turn: int, event_log: Array, rows: Array) -> Dictionary:
+	var flow: Dictionary = flags.get(FULL_STORY_FLOW.STATE_KEY, {})
+	var reads: Dictionary = flow.get("read_receipts", {})
+	var ids := {}
+	for entry in reads.get(str(turn - 1), []):
+		ids[entry.get("event_id", "")] = ""
+	for raw in event_log:
+		if raw is Dictionary and int(raw.get("turn", -1)) == turn - 1:
+			ids[raw.get("event_id", "")] = ""
+	if ids.is_empty():
+		return {}
+	for row in rows:
+		if row is Dictionary and ids.has(row.get("event_id", "")):
+			ids[row["event_id"]] = row.get("person", "")
+	var cast := {}
+	for event_id: String in ids:
+		cast.merge(_scene_cast(event_id, ids[event_id]))
+	return cast
+
+
 ## Returns the recall to play this free week ("" for none) and records it.
 static func take_scene(flags: Dictionary, turn: int, last_story_turn: int,
 		event_log: Array, eligible: Callable, rows: Array = []) -> String:
-	if not gap_due(turn, last_story_turn) or is_rest_week(turn, flags):
+	if turn < FIRST_TURN or last_story_turn >= turn or is_rest_week(turn, flags, event_log):
+		return ""
+	var gap := gap_due(turn, last_story_turn)
+	var needs_decision := not month_has_decision(turn, event_log)
+	if not gap and not needs_decision:
 		return ""
 	var state := _state(flags)
+	if int(state.get("last_turn", -1)) == turn:
+		return ""
 	var used: Array = state["used"]
-	for raw_row in (rows if not rows.is_empty() else ledger()):
+	var candidates := ledger() if rows.is_empty() else rows
+	var previous_cast := _previous_week_cast(flags, turn, event_log, candidates)
+	var selected := ""
+	for raw_row in candidates:
 		if not raw_row is Dictionary:
 			continue
 		var row: Dictionary = raw_row
@@ -103,9 +233,20 @@ static func take_scene(flags: Dictionary, turn: int, last_story_turn: int,
 			continue
 		if not bool(eligible.call(event_id)):
 			continue
-		used.append(event_id)
-		state["used"] = used
+		if not previous_cast.is_empty():
+			var cast := _scene_cast(EventManager.live_event_variant_id(event_id), row.get("person", ""))
+			if cast.keys().any(func(actor: String) -> bool: return previous_cast.has(actor)):
+				continue
+		if needs_decision and not _recall_offers_decision(event_id):
+			# The ordinary gap may still take its oldest expression if no
+			# later eligible decision exists. Never spend it while searching.
+			if gap and selected.is_empty():
+				selected = event_id
+			continue
+		selected = event_id
+		break
+	if not selected.is_empty():
+		used.append(selected)
 		state["last_turn"] = turn
 		flags[STATE_FLAG] = state
-		return event_id
-	return ""
+	return selected

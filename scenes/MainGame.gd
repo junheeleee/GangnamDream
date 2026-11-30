@@ -6964,7 +6964,7 @@ func _begin_month_story_and_render():
 		if habit_id != "":
 			_go_story_mode([habit_id])
 			return
-		# 네 번째 빈 주가 되기 전, 이미 한 결정의 회수 장면 하나(837 B1).
+		# 그달의 첫 결정 또는 네 번째 빈 주의 회수 장면. 앞선 몸 경고·갈래가 우선한다.
 		var recall_id := _full_story_rhythm_recall_id()
 		if recall_id != "":
 			_go_story_mode([recall_id])
@@ -7219,8 +7219,7 @@ func _full_story_rhythm_recall_id() -> String:
 		int(GameState.turn),
 		int(GameState.flags.get("foreground_story_turn", -1)),
 		GameState.event_log,
-		func(event_id: String) -> bool:
-			return EventManager.deferred_event_is_eligible(event_id))
+		EventManager.deferred_event_is_eligible)
 
 
 func _foreground_story_consumed_this_week() -> bool:

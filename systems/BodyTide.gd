@@ -76,6 +76,16 @@ static func _latest_choice(source: Dictionary, event_log: Array, turn: int) -> A
 	return [best_kind, best_turn]
 
 
+## The quiet week follows the rest choice once, independently of the longer
+## health tide. Read the receipt as well for a save made before the weekly tick.
+static func follows_rest_choice(flags: Dictionary, turn: int, event_log: Array) -> bool:
+	var state: Dictionary = _state(flags)
+	var latest := _latest_choice(ledger(), event_log, turn - 1)
+	if int(latest[1]) >= int(state.get("from", -1)):
+		return latest[0] == "rest" and int(latest[1]) == turn - 1
+	return state.get("kind") == "rest" and int(state.get("from", -1)) == turn - 1
+
+
 ## This week's tide in health points (0 for none), recorded so a week never
 ## pays twice. Call once per full-run week, after that week's scenes.
 static func take_week(flags: Dictionary, turn: int, event_log: Array,
