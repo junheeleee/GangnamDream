@@ -2,7 +2,9 @@
 
 #### [~] ORDER-837 · C1 · 공백 주 리듬
 
-[~] 앱 삭제 뒤 회상 — 만지는 파일: `content/meta/rhythm_recall_ledger.json`의 `callback_cut_sns_echo` 경과 조건, `tools/RhythmRecallCheck.gd`의 해당 행 회귀, CLAUDE.md·WORK_LOG·큐·833 인계·이 사양. W106 세 선택과 W129/130·183/184, 저장 뒤 재사용을 대조한다.
+[x] 앱 삭제 뒤 회상. W106 앱 삭제 선택을 이미 한 저장에서 `callback_cut_sns_echo`의 옛 104주 조건만 제거했다. W129는 비고, W130부터 네 번째 빈 주이면 회상과 선택 결과가 기록된다. 투자 입문 장면이 먼저 배정되면 회상은 다음 기회를 기다린다. 실제 편성 전후 각 48조합, 기존 저장 51개, W237 허용·W238 종막 차단, 중복 차단 검수. `RhythmRecallCheck`에 W129/130 회귀를 추가했다.
+
+**다음 시작점 — B2 월별 결정과 쉼표.** 자동 요약으로 B2 착수 전에 인계한다. 대표 런 기준선은 Claude가 진행 중인 18판의 결과를 받는다. 기존 W60에서 현수 회상도 적격이지만 실제 본편은 8주 밀린 몸 경고 `health_burnout_signal`을 먼저 열었다. 이 경로부터 월말에 이미 결정을 고른 경우와 아직 고르지 않은 경우를 대조한다. `MainGame._full_story_body_band_scene_id()`의 기존 호출 순서와 대체 호출 `BodyBandScenes.overdue_scene`을 유지하고, 그 뒤에도 빈 주에만 회수를 배정한다. 월별 판정은 R1의 효과·플래그가 다른 선택 두 개와 명시된 쉼표를 기준으로 한다.
 
 > 2026-11-25 Claude 착수(사용자 지시 "스스로 할 일", Codex 부재) — **B1의 회수 원장·스케줄러만**. 834·835보다 먼저인 이유: 같은 빈 주 라우팅 자리에 836 M1(`BodyBandScenes`)을 이미 두어 소유 충돌이 가장 적다. 만지는 파일: `content/meta/rhythm_recall_ledger.json`(신규), `systems/RhythmRecall.gd`(신규), `scenes/MainGame.gd`의 빈 주 라우팅 한 곳, `tools/RhythmRecallCheck.*`(신규), `tools/audit_scope.json`, 이 사양·큐·WORK_LOG. 콜백 산문 문체 손질·월별 결정 보장(B2)은 별도.
 

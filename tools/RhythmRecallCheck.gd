@@ -21,6 +21,7 @@ func _ready() -> void:
 	_check_gap_and_rest()
 	_check_order_and_reuse()
 	_check_elapsed_window()
+	_check_app_deletion_recall()
 	_check_json_round_trip()
 	_check_overlays()
 	if not _failures.is_empty():
@@ -132,6 +133,22 @@ func _check_elapsed_window() -> void:
 		for phrase in ["지 두 달", "게 두 달 전", "석 달 전", "게 한 달 전"]:
 			if text.contains(phrase):
 				_expect(row.has("elapsed_weeks"), "time-anchored prose lacks a window: " + str(row["event_id"]))
+
+
+func _check_app_deletion_recall() -> void:
+	var previous_turn: int = GameState.turn
+	var previous_flags: Dictionary = GameState.flags
+	GameState.flags = {"cut_sns": true}
+	var log := [{"turn": 106, "event_id": "arc_year_two_pressure", "choice_index": 2}]
+	var eligible := EventManager.deferred_event_is_eligible
+	GameState.turn = 129
+	_expect(RECALL.take_scene(GameState.flags, 129, 125, log, eligible) == "",
+		"app-deletion recall opened before its W130 minimum")
+	GameState.turn = 130
+	_expect(RECALL.take_scene(GameState.flags, 130, 126, log, eligible) == "callback_cut_sns_echo",
+		"app-deletion recall missed W130: the invitation does not date the deletion two years ago")
+	GameState.flags = previous_flags
+	GameState.turn = previous_turn
 
 
 func _check_json_round_trip() -> void:
