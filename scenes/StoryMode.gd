@@ -9859,7 +9859,8 @@ func _choice_result_background_id(choice: Dictionary) -> String:
 	return ""
 
 func _apply_choice_result_visual(choice: Dictionary) -> void:
-	_shuttle_window.hide()
+	if is_instance_valid(_shuttle_window):
+		_shuttle_window.hide()
 	# This visit changes location within results, not upon selecting a button.
 	# The prose/result page (also on restore) owns the first visible cut.
 	if str(_current.get("id", "")) in [M23_PARENTS, M27_JAEHYUK_PITCH] \
