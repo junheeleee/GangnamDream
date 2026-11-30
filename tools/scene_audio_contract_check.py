@@ -360,7 +360,7 @@ M23_PARENTS_QUIET_BACKGROUNDS = (
     "parents_visit_food_bag_in_transit",
 )
 M23_PARENTS_END_BACKGROUNDS = (M23_PARENTS_GATE, "current_housing")
-M23_PARENTS_AUDIO = {
+SILENT_SCENE_AUDIO = {
     "ambience": "intentional_silence",
     "suppress_music": True,
     "suppress_human_ambience": True,
@@ -1084,8 +1084,11 @@ def main() -> int:
         elif owner == SINCHON_OFFER_EVENT:
             if contract != SINCHON_OFFER_AUDIO or ambience not in ambience_keys:
                 errors.append(f"{owner}: keep only exterior rain and the P1 car cue")
+        elif owner == "yoon_landing":
+            if contract != SILENT_SCENE_AUDIO or contract.get("suppress_music") is not True:
+                errors.append(f"{owner}: keep the landing silent until play returns to the casino table")
         elif owner == M23_PARENTS_EVENT:
-            if contract != M23_PARENTS_AUDIO:
+            if contract != SILENT_SCENE_AUDIO:
                 errors.append(f"{owner}: station and dinner must not borrow pub ambience, music or foley")
         elif owner == W57_MEDICATION_EVENT:
             if contract != W57_MEDICATION_AUDIO:

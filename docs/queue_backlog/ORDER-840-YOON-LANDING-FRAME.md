@@ -47,4 +47,4 @@ Godot 4.6.2에서 동일 원화 SHA-256 `5f72e0a6…`와 격리 StoryMode를 사
 
 ### [~] 계단참 인물·환경음 계약
 
-착수 — 만지는 파일: `assets/cast_detail_manifest.json`의 윤 사장 조연 등급, `assets/scene_audio_manifest.json`의 계단참 무음, 이 사양과 큐·상태·일지. 두 실패를 각각 재현하고 제품 수정 뒤 Godot으로 전체 감사를 실행한다.
+착수 — 만지는 파일: `assets/cast_detail_manifest.json`의 윤 사장 조연 등급, `assets/scene_audio_manifest.json`의 계단참 무음과 `tools/scene_audio_contract_check.py`의 해당 CG 전용 검증, 이 사양과 큐·상태·일지. 두 실패를 각각 재현하고 제품 수정 뒤 Godot으로 전체 감사를 실행한다.
