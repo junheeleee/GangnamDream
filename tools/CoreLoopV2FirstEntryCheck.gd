@@ -1115,10 +1115,18 @@ func _reload_order101_checkpoint(
 	if resume.is_empty():
 		return
 	var restored := await _restore_order101_story_context(resume)
+	var expected_phase := str(checkpoint.get("resume_phase", ""))
+	if expected_phase == "choices" and checkpoint.get("resume_event") in [
+			"v2_mirae_result_message", "v2_opening_application_send"]:
+		# Their old sole-button rail is now the final paragraph's confirm action.
+		expected_phase = "prose"
+		_expect(restored.get("direct_choice") == 0 and restored.get("on_last_page") == true
+				and _order101_persistence_signature() == expected_signature,
+			"ORDER-101 %s lost its pending action or applied it on load" % label)
 	_expect(str(restored.get("event_id", "")) \
 			== str(checkpoint.get("resume_event", "")) \
 			and str(restored.get("phase", "")) \
-				== str(checkpoint.get("resume_phase", "")) \
+				== expected_phase \
 			and restored.get("queue", []) \
 				== checkpoint.get("resume_queue", []),
 		"ORDER-101 %s did not restore its exact Story event/phase/queue: %s" % [
@@ -1270,6 +1278,7 @@ func _capture_order101_story_phases(
 	# replace the test scene while fast-forwarding prose.
 	if bool(story.get("_typing")):
 		story.call("_complete_typing")
+	story.set("_para_index", maxi(0, (story.get("_paragraphs") as Array).size() - 1))
 	story.set("_showing_choices", true)
 	var choice_context: Dictionary = story.call("build_save_resume_context")
 	var choice_state: Dictionary = GameState.serialize().duplicate(true)
@@ -1320,6 +1329,8 @@ func _restore_order101_story_context(context: Dictionary) -> Dictionary:
 	var restored := {
 		"event_id": str((story.get("_current") as Dictionary).get("id", "")),
 		"phase": str(story.call("_story_resume_phase")),
+		"direct_choice": int(story.call("_direct_continue_choice_index")),
+		"on_last_page": int(story.get("_para_index")) == (story.get("_paragraphs") as Array).size() - 1,
 		"queue": (
 			(restored_context.get("queue", []) as Array).duplicate(true)
 			if restored_context.get("queue", []) is Array else []),
