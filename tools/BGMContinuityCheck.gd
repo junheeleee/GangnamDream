@@ -178,6 +178,9 @@ func _ready() -> void:
 		_fail("unscored arc inferred generic lo-fi from its story category")
 		return
 
+	if not await _check_shared_story_score():
+		return
+
 	# 프롤로그의 감정 원점은 창원 집 룸톤 위에서 가족 모티프가 문 뒤의
 	# 목소리와 함께 늦게 들어온다. 세 링크 사이에서는 재생 위치를 보존한다.
 	var knee_door: Dictionary = DataRegistry.find_event("story_knee_door")
@@ -1325,6 +1328,60 @@ func _check_mother_table_audio() -> bool:
 		return false
 	BGMPlayer.restore_ambience()
 	GameState.month = saved_month
+	return true
+
+
+func _check_shared_story_score() -> bool:
+	var sns: Dictionary = DataRegistry.find_event("arc_intro_03_sns")
+	var cafe: Dictionary = DataRegistry.find_event("cafe_00")
+	var quiet: Dictionary = DataRegistry.find_event("arc_temptation_01")
+	var uncued := {"id": "qa_unscored_bridge"}
+	BGMPlayer.begin_story_event(sns)
+	BGMPlayer.play_scene_paragraph_music(sns, "", 1)
+	await get_tree().create_timer(0.25).timeout
+	if BGMPlayer._current_key != "ambition" or not BGMPlayer._player_a.playing:
+		_fail("February SNS did not start its authored ambition cue")
+		return false
+	var playback_id := BGMPlayer._player_a.get_stream_playback().get_instance_id()
+	var position := BGMPlayer._player_a.get_playback_position()
+	BGMPlayer.start()
+	BGMPlayer.update_context()
+	BGMPlayer.begin_story_event(uncued)
+	BGMPlayer.begin_story_event(cafe)
+	await get_tree().create_timer(0.85).timeout
+	BGMPlayer.play_scene_paragraph_music(cafe, "", 1)
+	if BGMPlayer._current_key != "ambition" or not BGMPlayer._player_a.playing \
+			or BGMPlayer._player_a.get_stream_playback().get_instance_id() != playback_id \
+			or BGMPlayer._player_a.get_playback_position() <= position:
+		_fail("SNS score lost its live playback across the hub, an uncued scene, or the cafe cue")
+		return false
+
+	# A fast reader reaches the next music cue while the explicit silence is still fading.
+	BGMPlayer.begin_story_event(quiet)
+	await get_tree().create_timer(0.08).timeout
+	BGMPlayer.begin_story_event(cafe)
+	BGMPlayer.play_scene_paragraph_music(cafe, "", 1)
+	await get_tree().create_timer(0.65).timeout
+	if BGMPlayer._current_key != "ambition" or not BGMPlayer._player_a.playing:
+		_fail("a stale silence fade stopped the next explicitly cued track")
+		return false
+	BGMPlayer.begin_story_event(quiet)
+	await get_tree().create_timer(0.65).timeout
+	if not BGMPlayer._current_key.is_empty() or BGMPlayer._player_a.playing or BGMPlayer._player_b.playing:
+		_fail("Easy Money inherited the previous score over its explicit silence")
+		return false
+
+	var original_turn: int = GameState.turn
+	GameState.turn = 48
+	BGMPlayer.begin_story_event(cafe)
+	BGMPlayer.play_scene_paragraph_music(cafe, "", 1)
+	GameState.turn = 49
+	BGMPlayer.begin_story_event(uncued)
+	await get_tree().create_timer(0.65).timeout
+	GameState.turn = original_turn
+	if not BGMPlayer._current_key.is_empty() or BGMPlayer._player_a.playing or BGMPlayer._player_b.playing:
+		_fail("the next chapter inherited music without its own cue")
+		return false
 	return true
 
 

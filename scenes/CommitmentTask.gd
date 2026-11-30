@@ -523,7 +523,7 @@ func _on_resolution_pressed(overreached: bool) -> void:
 		if generation != _open_generation or not visible:
 			return
 	else:
-		AudioManager.play("choice_made", -7.0)
+		AudioManager.play("ink_confirm", -7.0)
 	resolution_confirmed.emit(_bundle_id, _selected_ids.duplicate(), overreached)
 	call_deferred("_release_resolution_guard", generation)
 

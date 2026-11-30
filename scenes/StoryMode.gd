@@ -456,9 +456,7 @@ func _ready():
 		if not _prepare_gallery_replay():
 			_fail_closed_gallery_replay()
 			return
-	var opening_id := "" if _queue.is_empty() else str(_queue.front())
-	SceneTransition.fade_in(SceneTransition.uses_dialogue_band(opening_id) \
-		or (not opening_id.is_empty() and SceneTransition.is_ward_home_return(DataRegistry.find_event(opening_id))))
+	SceneTransition.fade_in(true)
 	if _queue.is_empty():
 		_finish_all()
 		return
@@ -650,7 +648,6 @@ func _apply_story_surface_palette(has_cg: bool = false, immediate: bool = false)
 	var palette := _story_palette()
 	var black: float = float(palette["moral_black"])
 	var white: float = float(palette["moral_white"])
-	var panel_bg: Color = palette["panel_bg"]
 	var panel_border: Color = palette["panel_border"]
 	var hud_bg: Color = palette["hud_bg"]
 	var text_col: Color = palette["text"]
@@ -696,12 +693,9 @@ func _apply_story_surface_palette(has_cg: bool = false, immediate: bool = false)
 		_story_surface_material.set_shader_parameter("seed", float(_story_visual_turn() % 97) + absf(_story_moral_norm) * 10.0)
 	_apply_story_portrait_surface()
 	if is_instance_valid(_text_panel):
-		if _uses_dialogue_band():
-			var band := StyleBoxFlat.new()
-			band.bg_color = Color("#101319e8")
-			_text_panel.add_theme_stylebox_override("panel", band)
-		else:
-			_text_panel.add_theme_stylebox_override("panel", _story_panel_style(panel_bg, panel_border, 8))
+		var band := StyleBoxFlat.new()
+		band.bg_color = Color("#101319e8")
+		_text_panel.add_theme_stylebox_override("panel", band)
 	if is_instance_valid(_name_panel):
 		_name_panel.add_theme_stylebox_override("panel", _story_panel_style(palette["choice_bg"], panel_border, 6, 18, 5, 3))
 	if is_instance_valid(_hud_panel):
@@ -1186,9 +1180,10 @@ func _build_ui():
 	_toast_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_toast_layer)
 
-	# 10. 얇은 상단 HUD — 드라마 모드의 스테이크(자산/30억·돈·컨디션·시간) 상시 표시
+	# Numeric values stay available for compatibility. Story pages never open the ledger.
 	var hud_panel = Panel.new()
 	_hud_panel = hud_panel
+	hud_panel.hide()
 	hud_panel.set_anchors_preset(Control.PRESET_TOP_WIDE)
 	hud_panel.offset_top = 0
 	hud_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1318,10 +1313,8 @@ func _refresh_settings_shortcut() -> void:
 		ControllerHints.start_btn(), ControllerHints.start_btn())
 
 func _play_story_control(action: String, gain: float) -> void:
-	if bool(BGMPlayer.scene_audio_contract(str(_current.get("id", "")), _event_cg_id).get("sequence_mix", false)):
-		AudioManager.play("ink_close" if action == "close" else "ink_confirm", gain)
-	else:
-		AudioManager.play(action, gain)
+	AudioManager.play("ink_close" if action == "close" else "ink_confirm", gain)
+
 
 
 func _build_story_audio_settings_button() -> void:
@@ -2496,7 +2489,7 @@ func _save_story_to_slot(slot: int) -> void:
 		_story_save_notice = LocaleManager.ui_format(
 			"슬롯 %d에 현재 장면을 저장했습니다.",
 			"Current scene saved to slot %d.", slot, slot)
-		AudioManager.play("choice_made")
+		AudioManager.play("ink_confirm")
 	else:
 		_story_save_notice = _tr("저장에 실패했습니다.", "Save failed.")
 	_replace_story_popup_with_save_page()
@@ -3371,16 +3364,7 @@ func _set_story_ink_transition_progress(value: float) -> void:
 		_wedding_lights_out.modulate.a = 1.0 - _story_transition_smooth(
 			0.67, 1.0, _story_ink_transition_progress)
 	if _story_scene_transition_active and is_instance_valid(_story_transition_snapshot):
-		var old_alpha := 1.0
-		match _story_ink_transition_kind:
-			"memory_cut":
-				old_alpha = 1.0 - _story_transition_smooth(0.10, 0.92, _story_ink_transition_progress)
-			"time_cut":
-				old_alpha = 1.0 - _story_transition_smooth(0.43, 0.67, _story_ink_transition_progress)
-			"finale":
-				old_alpha = 1.0 - _story_transition_smooth(0.14, 0.94, _story_ink_transition_progress)
-			_:
-				old_alpha = 1.0 - _story_transition_smooth(0.04, 0.88, _story_ink_transition_progress)
+		var old_alpha := 1.0 - _story_transition_smooth(0.46, 0.54, _story_ink_transition_progress)
 		_story_transition_snapshot.modulate.a = (
 			_story_transition_snapshot_base_modulate.a * old_alpha)
 		if is_instance_valid(_story_transition_portrait_snapshot):
@@ -3419,36 +3403,12 @@ func _draw_story_ink_transition() -> void:
 	if size.x <= 0.0 or size.y <= 0.0:
 		return
 	var pulse := sin(_story_ink_transition_progress * PI)
-	var black := clampf(-_story_moral_norm, 0.0, 1.0)
-	var white := clampf(_story_moral_norm, 0.0, 1.0)
-	var base := Color("#08090c").lerp(Color("#020303"), black * 0.60).lerp(Color("#eef6ff"), white * 0.32)
-	var overlay_alpha := pulse * (0.075 + black * 0.070 + white * 0.035)
-	match _story_ink_transition_kind:
-		"choice":
-			base = base.lerp(Color("#111216"), 0.25)
-		"memory_cut":
-			base = Color("#c6c8c3").lerp(Color("#8f9290"), black * 0.32)
-			overlay_alpha = pulse * 0.30
-		"time_cut":
-			base = Color("#050608").lerp(Color("#010202"), black * 0.50)
-			overlay_alpha = pow(pulse, 0.48) * 0.94
-		"explicit_move":
-			base = Color("#090b0e").lerp(Color("#020303"), black * 0.42)
-			overlay_alpha = pulse * 0.24
-	if _uses_dialogue_band():
-		base = Color.BLACK
-	_story_ink_transition_layer.draw_rect(
-		Rect2(Vector2.ZERO, size),
-		Color(base.r, base.g, base.b, overlay_alpha), true)
-
-	var is_scene_handoff := _story_ink_transition_kind in [
-		"memory_cut", "time_cut", "explicit_move", "activity_enter_return", "finale"]
-	if black > 0.01 and not is_scene_handoff:
-		var burn := Color("#000000", pulse * (0.065 + black * 0.11))
-		_story_ink_transition_layer.draw_rect(Rect2(Vector2.ZERO, Vector2(size.x, 18.0 + black * 16.0)), burn, true)
-		_story_ink_transition_layer.draw_rect(Rect2(Vector2(0.0, size.y - 18.0 - black * 16.0), Vector2(size.x, 18.0 + black * 16.0)), burn, true)
-	if white > 0.01 and not is_scene_handoff and not _uses_dialogue_band():
-		_story_ink_transition_layer.draw_rect(Rect2(Vector2.ZERO, size), Color("#ffffff", pulse * white * 0.026), true)
+	if _story_scene_transition_active:
+		# Hold full black across the frame where the outgoing image is replaced.
+		var alpha := minf(pulse / 0.97, 1.0)
+		_story_ink_transition_layer.draw_rect(Rect2(Vector2.ZERO, size), Color(0, 0, 0, alpha))
+		return
+	_story_ink_transition_layer.draw_rect(Rect2(Vector2.ZERO, size), Color(0, 0, 0, pulse * 0.08))
 
 func _uses_dialogue_band() -> bool:
 	return _ward_home_first_page or SceneTransition.uses_dialogue_band(str(_current.get("id", "")))
@@ -3462,7 +3422,6 @@ func _sync_ward_home_page() -> void:
 	_ward_home_first_page = first_page
 	_layout_story_text_panel()
 	_apply_story_surface_palette(_current_uses_cg, true)
-	_hud_panel.visible = not _uses_dialogue_band() and not _current_uses_cg and not _story_visual_override_active
 	_refresh_hud()
 	_show_portrait(_resolved_story_surface_portrait_id(), bool(_current.get("bg_focus", false)) or _current_uses_cg)
 
@@ -3558,18 +3517,18 @@ func _layout_story_text_panel() -> void:
 		return
 	var band := _uses_dialogue_band()
 	var extra_height := 22.0 if _story_text_size == "large" else 0.0
-	_text_panel.offset_top = (-168.0 if band else -250.0) - extra_height
-	_text_panel.offset_bottom = 0.0 if band else -40.0
-	_text_panel.offset_left = 0.0 if band else 50.0
+	_text_panel.offset_top = (-168.0 if band else -210.0) - extra_height
+	_text_panel.offset_bottom = 0.0
+	_text_panel.offset_left = 0.0
 	_text_panel.offset_right = -_text_panel.offset_left
-	_body_lbl.offset_top = 18.0 if band else 44.0
-	_body_lbl.offset_left = 52.0 if band else 36.0
+	_body_lbl.offset_top = 18.0
+	_body_lbl.offset_left = 52.0 if band else 86.0
 	_body_lbl.offset_right = -_body_lbl.offset_left
 	_body_lbl.offset_bottom = -41.0 if band else -34.0
 	_name_panel.offset_top = _text_panel.offset_top - 44.0
 	_name_panel.offset_bottom = _text_panel.offset_top - 6.0
-	_title_lbl.visible = not band
-	_text_rule.visible = not band
+	_title_lbl.hide()
+	_text_rule.hide()
 
 func _set_story_text_size(level: String) -> void:
 	var normalized := _normalized_story_text_size(level)
@@ -5272,6 +5231,11 @@ func _load_next_event():
 	_current_transition_mode = _next_transition_mode
 	_next_transition_mode = ""
 	_current_transition_contract = _next_transition_contract.duplicate(true)
+	if not restoring_current_event and _current_transition_contract.get("unclassified", false) \
+			and not _event_background_id.is_empty():
+		var destination := _opening_background_id()
+		if not destination.is_empty() and destination != _event_background_id:
+			_current_transition_mode = "explicit_move"
 	_next_transition_contract = {}
 	var raw_tags: Variant = _current.get("tags", [])
 	var is_continuous_fragment := raw_tags is Array \
@@ -6329,7 +6293,6 @@ func _render_current():
 	if _text_panel != null:
 		_text_panel.visible = true
 	if _hud_panel != null and is_instance_valid(_hud_panel):
-		_hud_panel.visible = not _read_only_replay and not _uses_dialogue_band()
 		_refresh_hud()
 
 	_story_handset.hide()
@@ -6378,14 +6341,7 @@ func _render_current():
 		if not _read_only_replay:
 			MetaProgression.record_cg_unlocked(cg_id)
 	else:
-		var bg_id := _event_background_id_for_paragraph(0)
-		if bg_id == "":
-			bg_id = str(_current.get("background", ""))
-		if bg_id == "":
-			bg_id = ImageRegistry.infer_background_id(
-				_current, _gallery_replay_housing_id() \
-					if _read_only_replay else GameState.housing)
-		bg_id = _resolve_story_background_id(bg_id)
+		var bg_id := _opening_background_id()
 		if bg_id != "":
 			var bp = ImageRegistry.get_background(bg_id)
 			if bp != "" and ImageRegistry.has_texture(bp):
@@ -6521,6 +6477,18 @@ func _play_current_paragraph_audio(paragraph_index: int) -> void:
 		BGMPlayer.clear_ambience_immediate()
 	BGMPlayer.play_scene_paragraph_music(_current, _event_cg_id, paragraph_index)
 	AudioManager.play_scene_paragraph_cues(event_id, _event_cg_id, paragraph_index)
+
+func _opening_background_id() -> String:
+	if _uses_first_savings_bank_overview():
+		return FIRST_SAVINGS_BANK_OVERVIEW
+	var backgrounds: Variant = _current.get("paragraph_backgrounds", [])
+	var place := str(backgrounds[0]) if backgrounds is Array and not backgrounds.is_empty() else ""
+	if place.is_empty():
+		place = str(_current.get("background", ""))
+	if place.is_empty():
+		place = ImageRegistry.infer_background_id(_current,
+			_gallery_replay_housing_id() if _read_only_replay else GameState.housing)
+	return _resolve_story_background_id(place)
 
 func _event_background_id_for_paragraph(paragraph_index: int) -> String:
 	if _uses_first_savings_bank_overview():
@@ -6801,8 +6769,6 @@ func _apply_authored_result_location(play_cut_cue: bool = false) -> void:
 		_current_uses_cg = false
 		_event_cg_reveal_paragraph = 0
 		_show_portrait("", true)
-		if is_instance_valid(_hud_panel):
-			_hud_panel.visible = not (_read_only_replay or _story_visual_override_active or _uses_dialogue_band())
 	elif event_id == W177_SELF_REVIEW:
 		_show_portrait(_resolved_story_surface_portrait_id(), bool(_current.get("bg_focus", false)))
 	_apply_story_surface_palette(false)
@@ -7323,8 +7289,6 @@ func _apply_m27_pitch_result_surface(live_advance: bool) -> void:
 	_event_cg_path = ""
 	_event_cg_reveal_paragraph = 0
 	_show_portrait("", true)
-	if is_instance_valid(_hud_panel):
-		_hud_panel.visible = not (_read_only_replay or _story_visual_override_active)
 	_apply_story_surface_palette(false)
 	_configure_living_scene()
 	# The hotel event's base and crowd must not follow Minjun. Its score may.
@@ -7792,6 +7756,20 @@ func _sync_dialogue_band_speaker() -> bool:
 		return false
 	_story_handset.hide()
 	if not _uses_dialogue_band():
+		var portrait_id := _resolved_story_surface_portrait_id()
+		if not _current.is_empty() and portrait_id.begins_with("player"):
+			# A staged reaction can show Minjun without attributing the narration to him.
+			var event_id := str(_current.get("id", ""))
+			var staged: bool = _current_presentation.get("expected_portrait", "") == portrait_id \
+				or _current_presentation.get("portrait_role", "") == "local" \
+				or _event_portrait_reveal_paragraph > 0 or event_id in W192_YEAR_CLOSE_IDS \
+				or event_id in [W177_SELF_REVIEW, "arc_y4_borrowed_name", "arc_y4_borrowed_name_document_gap",
+					W181_DAEUN_BILL, W181_UNATTACHED_BILL, W240_FINAL_WEEK]
+			if not staged:
+				_portrait_frame.hide()
+			_name_tag.text = ""
+			_name_panel.hide()
+			return true
 		return false
 	var event_id := str(_current.get("id", ""))
 	var source := _story_source_paragraph_index(_para_index)
@@ -8312,8 +8290,6 @@ func _sync_w239_empty_chair() -> void:
 		_apply_story_surface_palette(false, true)
 		_configure_living_scene()
 		_show_portrait(_resolved_story_surface_portrait_id(), bool(_current.get("bg_focus", false)))
-		if is_instance_valid(_hud_panel):
-			_hud_panel.visible = not (_read_only_replay or _story_visual_override_active)
 		return
 	var cg_id := _w239_empty_chair_cg_id(stage)
 	if _current_uses_cg and _event_cg_id == cg_id:
@@ -8437,8 +8413,6 @@ func _sync_w240_final_week_lights() -> void:
 		_apply_story_surface_palette(false, true)
 		_configure_living_scene()
 		_show_portrait(_resolved_story_surface_portrait_id(), bool(_current.get("bg_focus", false)))
-		if is_instance_valid(_hud_panel):
-			_hud_panel.visible = not (_read_only_replay or _story_visual_override_active)
 		return
 	var cg_id := green_cg if stage == 2 else dark_cg
 	if _current_uses_cg and _event_cg_id == cg_id:
@@ -9751,8 +9725,7 @@ func _choice_follow_up_id(
 
 func _make_choice_button(text: String, idx: int, display_num: int = -1) -> Button:
 	var btn = Button.new()
-	if bool(BGMPlayer.scene_audio_contract(str(_current.get("id", "")), _event_cg_id).get("sequence_mix", false)):
-		btn.focus_entered.connect(AudioManager.play_paper_focus)
+	btn.focus_entered.connect(AudioManager.play_paper_focus)
 	var shown := display_num if display_num > 0 else idx + 1
 	btn.text = "  %02d  %s" % [shown, text]
 	btn.custom_minimum_size = Vector2(0, 60)
@@ -9899,9 +9872,6 @@ func _apply_choice_result_visual(choice: Dictionary) -> void:
 		BGMPlayer.set_season_ambience("")
 	else:
 		BGMPlayer.update_event_ambience(result_event, "", result_background_id)
-	if _hud_panel != null and is_instance_valid(_hud_panel):
-		_hud_panel.visible = not _story_visual_override_active \
-			and not _read_only_replay and not _uses_dialogue_band()
 
 func _on_choice(idx: int):
 	if _transitioning or _story_scene_transition_active \
@@ -9979,13 +9949,10 @@ func _on_choice(idx: int):
 		commitment_person_id) if owns_weekly_commitment else {}
 	_pending_result_choice_index = idx
 	_record_dialogue_choice(choice, idx)
-	var audio_contract := BGMPlayer.scene_audio_contract(current_event_id, _event_cg_id)
-	if bool(audio_contract.get("sequence_mix", false)):
-		if (_current.get("choices", []) as Array).size() > 1:
-			var major := current_event_id in ["story_knee_choice", "arc_temptation_01", "arc_father_passing"]
-			AudioManager.play("ink_decision" if major else "ink_confirm", -6.0)
-	else:
-		AudioManager.play("choice_made")
+	if (_current.get("choices", []) as Array).size() > 1:
+		var major := str(choice.get("choice_kind", "")) == "decision" or current_event_id in [
+			"story_knee_choice", "arc_temptation_01", "arc_father_passing"]
+		AudioManager.play("ink_decision" if major else "ink_confirm", -6.0)
 	AudioManager.play_haptic(&"commit_choice")
 	_play_story_ink_transition("choice", 0.65)
 	_pulse_story_choice_commit()
@@ -10161,7 +10128,7 @@ func _after_result():
 	_load_next_event()
 
 func _chapter_card_advance():
-	AudioManager.play("choice_made")
+	AudioManager.play("ink_confirm")
 	var choices: Array = _current.get("choices", [])
 	if choices.size() > 0 and not _read_only_replay:
 		if not GameState.apply_choice(_current, choices[0]):
@@ -10681,11 +10648,12 @@ func _finish_all():
 	_stop_story_choice_countdown()
 	EventManager.current_event = {}
 	_reset_scene_direction()
-	BGMPlayer.enter_ambient_bed(0.75)
 	if _read_only_replay:
+		BGMPlayer.enter_ambient_bed(0.75)
 		BGMPlayer.clear_ambience()
 		BGMPlayer.end_gallery_replay()
 	else:
+		BGMPlayer.continue_story_score(0.75)
 		BGMPlayer.update_idle_ambience()
 	# MainGame 복귀만 주간 재시작을 막는다. 메인 메뉴 회상은 런 상태를 건드리지 않는다.
 	GameState.returning_from_story = not _read_only_replay
@@ -10696,11 +10664,8 @@ func _finish_all():
 	# exercise the real closure above without replacing the QA scene itself.
 	if bool(get_meta("_screenshot_qa_static_surface", false)):
 		return
-	if _uses_dialogue_band():
-		var ward_exit := str(_current.get("id", "")) == "arc_father_passing_hospital_room" and not _read_only_replay
-		SceneTransition.go(ret, true, 2.0 if ward_exit and not _living_reduced_motion() else -1.0)
-	else:
-		SceneTransition.go(ret)
+	var ward_exit := str(_current.get("id", "")) == "arc_father_passing_hospital_room" and not _read_only_replay
+	SceneTransition.go(ret, true, 2.0 if ward_exit and not _living_reduced_motion() else -1.0)
 
 func _exit_tree() -> void:
 	_stop_story_choice_countdown()

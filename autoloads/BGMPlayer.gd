@@ -173,6 +173,7 @@ var _moral_ambience_gain_db: float = 0.0
 var _moral_human_gain_db: float = -2.0
 var _moral_human_cutoff_hz: float = 20500.0
 var _moral_transition_count: int = 0
+var _story_score_year: int = 0
 var _music_mode: String = "ambient"  # ambient | punctuation | activity | menu | ending
 var _punctuation_token: int = 0
 var _scene_audio_cg: Dictionary = {}
@@ -232,6 +233,8 @@ const _MORAL_HUMAN_CUTOFFS = {
 # ── 초기화 ────────────────────────────────────────────────────
 func _ready():
 	_load_scene_audio_manifest()
+	GameState.run_started.connect(_reset_story_score)
+	SaveManager.load_completed.connect(_on_story_save_loaded)
 	_ensure_bgm_bus()
 	_ensure_human_ambience_bus()
 	_player_a = _make_player(_BGM_BUS_NAME)
@@ -387,6 +390,7 @@ func begin_gallery_replay(snapshot: Dictionary) -> bool:
 			or not is_finite(moral_tint) \
 			or moral_tint < -100.0 or moral_tint > 100.0:
 		return false
+	_reset_story_score()
 	_gallery_replay_context = {
 		"turn": frozen_turn,
 		"housing": housing,
@@ -429,6 +433,19 @@ func _active_calendar_month() -> int:
 	var frozen_turn := int(_gallery_replay_context.get("turn", 1))
 	return posmod(floori(float(frozen_turn - 1) / 4.0), 12) + 1
 
+func _reset_story_score() -> void:
+	if _music_mode == "punctuation":
+		enter_ambient_bed(0.0)
+
+func _on_story_save_loaded(success: bool, _slot: int) -> void:
+	if success:
+		_reset_story_score()
+
+func continue_story_score(fade_seconds: float) -> void:
+	if _music_mode == "punctuation" and _story_score_year == GameState.get_run_year_index():
+		return
+	enter_ambient_bed(fade_seconds)
+
 func start():
 	volume = AudioManager.bgm_volume
 	_is_ending = false
@@ -436,7 +453,7 @@ func start():
 	_gallery_replay_context.clear()
 	_last_moral_stage = GameState.moral_stage()
 	_apply_moral_stage(_last_moral_stage, true)
-	enter_ambient_bed(0.65)
+	continue_story_score(0.65)
 	update_idle_ambience()
 
 func start_menu():
@@ -453,6 +470,7 @@ func start_menu():
 	set_ambience("rain", false)
 
 func stop():
+	_story_score_year = 0
 	_gallery_replay_context.clear()
 	if _fade_tween and _fade_tween.is_running():
 		_fade_tween.kill()
@@ -504,10 +522,11 @@ func update_context():
 		return
 	# Monthly state changes update the lived room, not the soundtrack. Generic
 	# routine music belongs to the menu and must not bleed into story playback.
-	enter_ambient_bed(0.65)
+	continue_story_score(0.65)
 	update_idle_ambience()
 
 func enter_ambient_bed(fade_seconds: float = 0.8) -> void:
+	_story_score_year = 0
 	_notebook_coda = false
 	_notebook_trim_db = 0.0
 	_is_ending = false
@@ -516,6 +535,9 @@ func enter_ambient_bed(fade_seconds: float = 0.8) -> void:
 	if _fade_tween and _fade_tween.is_running():
 		_fade_tween.kill()
 		_fade_tween = null
+	if not _fade_target_key.is_empty() and _player_b.playing:
+		_swap_players()
+		_current_key = _active_key
 	if not _player_a.playing and not _player_b.playing:
 		_finish_music_bed()
 		return
@@ -539,12 +561,17 @@ func _finish_music_bed() -> void:
 	_fade_tween = null
 
 func play_punctuation(key: String = "") -> void:
+	_story_score_year = 0
 	if _is_ending:
 		return
 	var target := key if not key.is_empty() else _pick_track()
 	if target in LOBBY_ONLY_TRACK_KEYS:
 		enter_ambient_bed(0.35)
 		return
+	if _music_mode == "ambient" and _fade_tween and _fade_tween.is_running() \
+			and _current_key == target and _active_key == target and _player_a.playing:
+		_fade_tween.kill()
+		_fade_tween = null
 	_music_mode = "punctuation"
 	_punctuation_token += 1
 	_play_or_keep(target)
@@ -555,19 +582,13 @@ func begin_story_event(ev: Dictionary, cg_id: String = "") -> void:
 	if bool(contract.get("suppress_music", false)):
 		enter_ambient_bed(0.4)
 		return
-	var authored_music: Variant = contract.get("music", null)
-	if authored_music is Dictionary:
-		var start_paragraph: int = maxi(0, int(authored_music.get("start_paragraph", 0)))
-		var target_key: String = str(authored_music.get("key", ""))
-		if start_paragraph > 0 and target_key != _current_key:
-			enter_ambient_bed(0.4)
-		# 저작 음악은 실제 문단 훅이 재생을 맡는다. 여기서 일반 아크 음악을
-		# 예약하면 같은 곡으로 이어지는 체인도 이벤트 경계에서 끊긴다.
+	# The paragraph owns the next cue. Until then the current chapter score
+	# keeps its playhead, including across an unscored room or a hub handoff.
+	var music: Variant = contract.get("music")
+	if music is Dictionary and music.get("key") == _current_key and _music_mode == "punctuation" \
+			and (_story_score_year == GameState.get_run_year_index() or _current_key == "notebook"):
 		return
-	# Story importance is not a music cue. Unscored events keep only their
-	# authored place, season, and human ambience; explicit manifest entries own
-	# every cinematic score entrance.
-	enter_ambient_bed(0.55)
+	continue_story_score(0.4)
 
 func on_ending(ending_id: String, cg_id: String = ""):
 	_is_ending = true
@@ -700,6 +721,8 @@ func play_scene_paragraph_music(ev: Dictionary, cg_id: String, paragraph_index: 
 				enter_ambient_bed(0.0)
 	if key != "notebook":
 		play_punctuation(key)
+		if _current_key == key:
+			_story_score_year = GameState.get_run_year_index()
 		return
 	# The coda and its four-bar bedside reprise end in silence even if the
 	# reader stays on their page. A UI rebind must not restart either.

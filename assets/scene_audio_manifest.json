@@ -651,7 +651,7 @@
     "cg_romance_narrow_room_jiyeon": {"ambience": "room"},
     "cg_romance_hometown_night_bus_daeun": {"ambience": "night_bus"},
     "cg_romance_proposal_daeun": {"ambience": "cafe"},
-    "cg_romance_wedding_daeun_mother_reaction": {"ambience": "wedding_hall"},
+    "cg_romance_wedding_daeun_mother_reaction": {"ambience": "wedding_hall", "suppress_music": true},
     "cg_romance_wedding_daeun_father_reaction": {"ambience": "wedding_hall"},
     "cg_romance_wedding_daeun_father_reaction_hyunsu": {"ambience": "wedding_hall"},
     "cg_romance_wedding_daeun_father_reaction_passed": {"ambience": "wedding_hall"},

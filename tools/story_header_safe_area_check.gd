@@ -304,7 +304,9 @@ func _audit_header(context: String) -> void:
 			_fail("header field absent: %s" % field)
 			continue
 		var expected_visible := true
-		if active.scene_file_path == CONTROLLER_PATH:
+		if active.scene_file_path == STORY_PATH:
+			expected_visible = field in ["_dialogue_log_button", "_audio_settings_button"]
+		elif active.scene_file_path == CONTROLLER_PATH:
 			if field == "_home_button":
 				expected_visible = context in ["language", "recap"]
 			elif field == "_language_button":

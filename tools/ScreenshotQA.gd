@@ -6609,9 +6609,8 @@ func _assert_chapter5_causal_story_surface(
 		return
 	var hud := story.get("_hud_panel") as Control
 	var uses_cg := bool(story.get("_current_uses_cg"))
-	if not is_instance_valid(hud) \
-			or (uses_cg and hud.visible) or (not uses_cg and not hud.visible):
-		_fail("%s screenshot StoryMode HUD/CG visibility is inconsistent." % event_id)
+	if not is_instance_valid(hud) or hud.visible:
+		_fail("%s screenshot must keep the story HUD hidden." % event_id)
 		return
 	if event_id == CHAPTER5_CAUSAL_QA_ROOTS[16]:
 		var background := story.get("_bg_img") as TextureRect
@@ -7432,8 +7431,8 @@ func _assert_chapter5_story_hud_calendar(story: Node, event_id: String) -> void:
 	var expected_months_left: int = maxi(0, (38 - expected_age) * 12 \
 		- expected_month + 1)
 	var hud_label := story.get("_hud_label") as Label
-	if not is_instance_valid(hud_label):
-		_fail("%s screenshot has no StoryMode HUD label." % event_id)
+	if not is_instance_valid(hud_label) or hud_label.is_visible_in_tree():
+		_fail("%s screenshot must keep its calendar HUD label hidden." % event_id)
 		return
 	var month_pattern := RegEx.new()
 	month_pattern.compile(
@@ -8461,10 +8460,8 @@ func _assert_chapter5_finale_story_surface(
 		_fail("%s screenshot left the MainGame/AP HUD under StoryMode." % event_id)
 		return
 	var hud := story.get("_hud_panel") as Control
-	var uses_cg := bool(story.get("_current_uses_cg"))
-	if not is_instance_valid(hud) \
-			or (uses_cg and hud.visible) or (not uses_cg and not hud.visible):
-		_fail("%s screenshot StoryMode HUD/CG visibility is inconsistent." % event_id)
+	if not is_instance_valid(hud) or hud.visible:
+		_fail("%s screenshot must keep the story HUD hidden." % event_id)
 		return
 	var background := story.get("_bg_img") as TextureRect
 	if not is_instance_valid(background) or not background.visible \

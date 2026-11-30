@@ -70,6 +70,8 @@ func _ready() -> void:
 	if not await _check_default_auto_contract():
 		return
 	await _free_story_fixture()
+	if not await _check_story_header_and_clock():
+		return
 	if not await _check_story_text_pagination():
 		return
 	await _free_story_fixture()
@@ -223,6 +225,32 @@ func _free_story_fixture() -> void:
 		_story.queue_free()
 		await get_tree().process_frame
 	_story = null
+
+func _check_story_header_and_clock() -> bool:
+	for event_id in ["arc_intro_03_sns", "cafe_00", "arc_temptation_01"]:
+		if not await _spawn_story_fixture(event_id):
+			return false
+		var hud := _story.get("_hud_panel") as Control
+		var history := _story.get("_dialogue_log_button") as Button
+		var settings := _story.get("_audio_settings_button") as Button
+		if hud.visible or not history.is_visible_in_tree() or not settings.is_visible_in_tree():
+			_fail("%s mixed its numeric HUD and story controls" % event_id)
+			return false
+		if event_id == "arc_intro_03_sns" and ((_story.get("_portrait_frame") as Control).visible \
+				or (_story.get("_name_panel") as Control).visible):
+			_fail("the SNS update exposed the silent viewpoint as a speaker")
+			return false
+		if event_id == "arc_temptation_01":
+			_story.call("_show_choices")
+			var timer := _story.get("_choice_countdown_bar") as ProgressBar
+			var label := _story.get("_choice_countdown_label") as Label
+			if hud.visible or not is_instance_valid(timer) or not timer.is_visible_in_tree() \
+					or not is_equal_approx(timer.max_value, 12.0) \
+					or not is_instance_valid(label) or not label.is_visible_in_tree():
+				_fail("the twelve-second decision clock must be visible independently of the numeric HUD")
+				return false
+		await _free_story_fixture()
+	return true
 
 func _check_default_auto_contract() -> bool:
 	var original_replay_mode := GameState.story_replay_mode
@@ -1420,8 +1448,8 @@ func _read_chapter5_surface_pages(
 		if event_id == "age_39_final":
 			var hud := _story.get("_hud_label") as Label
 			var expected_hud := "남은 7개월" if LocaleManager.language == "ko" else "7 mo left"
-			if not hud.text.contains(expected_hud):
-				return "%s: rendered M54 HUD lost seven remaining months" % context
+			if hud.is_visible_in_tree() or not hud.text.contains(expected_hud):
+				return "%s: M54 must keep seven remaining months in the hidden calendar HUD" % context
 			for stale in ["반년", "24주", "스물네", "six months", "six-month", "half year", "half-year", "twenty-four", "24 weeks"]:
 				if body.text.to_lower().contains(stale):
 					return "%s: stale time fact on rendered page %d: %s" % [context, page_index, stale]

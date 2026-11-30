@@ -36,14 +36,8 @@ func _run() -> void:
 	var portrait_frame := _story.get("_portrait_frame") as Control
 	var portrait := _story.get("_portrait") as TextureRect
 	var name_panel := _story.get("_name_panel") as Control
-	if portrait_frame == null or not portrait_frame.visible or portrait == null or portrait.texture == null:
-		_fail("flashforward did not render the suited silhouette")
-		return
-	if name_panel != null and name_panel.visible:
-		_fail("flashforward silhouette exposed the protagonist name")
-		return
-	if portrait.modulate.r > 0.1 or portrait.modulate.a > 0.8:
-		_fail("flashforward silhouette reveals too much of the face")
+	if portrait_frame == null or portrait_frame.visible or name_panel == null or name_panel.visible:
+		_fail("flashforward narration exposed a portrait or speaker name")
 		return
 	if not is_equal_approx(float(_story.get("_story_moral_norm")), -0.80):
 		_fail("flashforward did not render at Black future intensity")
@@ -71,18 +65,12 @@ func _run() -> void:
 			or str(_story.get("_story_ink_transition_kind")) != "time_cut":
 		_fail("flashforward follow-up did not begin the authored time cut")
 		return
-	if transition_portrait == null or not transition_portrait.visible \
-			or transition_portrait.texture == null:
-		_fail("time cut did not preserve the outgoing silhouette snapshot")
-		return
-	var transition_treatment := transition_portrait.modulate
-	if not _silhouette_treatment_is_safe(transition_treatment):
-		_fail("time cut snapshot restored the protagonist face treatment")
+	if transition_portrait == null or transition_portrait.visible:
+		_fail("time cut added a portrait absent from the outgoing frame")
 		return
 	_story.call("_set_story_ink_transition_progress", 0.50)
-	transition_treatment = transition_portrait.modulate
-	if not _silhouette_treatment_is_safe(transition_treatment):
-		_fail("time cut midpoint brightened the protagonist face treatment")
+	if transition_portrait.visible:
+		_fail("time cut midpoint revealed the protagonist's face")
 		return
 	await get_tree().process_frame
 	current = _story.get("_current")
@@ -92,11 +80,11 @@ func _run() -> void:
 	if bool(_story.get("_story_visual_override_active")):
 		_fail("scene-local override leaked into story_arrival")
 		return
-	if hud_panel == null or not hud_panel.visible:
-		_fail("story_arrival did not restore the present-day HUD")
+	if hud_panel == null or hud_panel.visible:
+		_fail("story_arrival exposed the numeric HUD after the time cut")
 		return
-	if portrait == null or portrait.modulate != Color.WHITE or name_panel == null or not name_panel.visible:
-		_fail("story_arrival did not restore portrait identity treatment")
+	if portrait == null or portrait.modulate != Color.WHITE or portrait_frame.visible or name_panel.visible:
+		_fail("arrival narration retained a face treatment or exposed a speaker")
 		return
 	if not is_zero_approx(float(_story.get("_story_moral_norm"))):
 		_fail("story_arrival did not return to persistent Gray state")
@@ -111,13 +99,15 @@ func _run() -> void:
 
 	_story.queue_free()
 	await get_tree().process_frame
+	await AudioManager.drain_pending_timers_for_exit()
+	for player: AudioStreamPlayer in AudioManager._pool:
+		player.stop()
+		player.stream = null
+	BGMPlayer.stop()
+	await get_tree().create_timer(0.25).timeout
 	print("FLASHFORWARD_VISUAL_OK local=-0.80 arrival=0.00 save_clean=1")
 	get_tree().quit(0)
 
 func _fail(message: String) -> void:
 	push_error("FLASHFORWARD_VISUAL_FAIL " + message)
 	get_tree().quit(1)
-
-func _silhouette_treatment_is_safe(treatment: Color) -> bool:
-	return treatment.r <= 0.1 and treatment.g <= 0.1 \
-		and treatment.b <= 0.1 and treatment.a <= 0.8

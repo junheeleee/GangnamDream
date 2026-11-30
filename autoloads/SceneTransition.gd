@@ -46,12 +46,6 @@ func is_ward_home_return(event: Dictionary) -> bool:
 	var background: String = str(event.get("background", ""))
 	return ImageRegistry.resolve_contextual_background_id(background) == "goshiwon_room"
 
-func _opening_story_cut(scene_path: String) -> bool:
-	if scene_path != "res://scenes/StoryMode.tscn" or GameState.pending_story_queue.is_empty():
-		return false
-	var event_id := str(GameState.pending_story_queue.front())
-	return uses_dialogue_band(event_id) or is_ward_home_return(DataRegistry.find_event(event_id))
-
 func _ready():
 	layer = 128  # 최상단 (모달 등 위)
 	_overlay = ColorRect.new()
@@ -173,7 +167,7 @@ func _refresh_playtest_marker() -> void:
 
 # 씬 전환: 페이드아웃 → 씬 변경
 func go(scene_path: String, black_cut: bool = false, fade_seconds: float = -1.0):
-	_black_cut = black_cut or _opening_story_cut(scene_path)
+	_black_cut = black_cut or scene_path == "res://scenes/StoryMode.tscn"
 	if _tween:
 		_tween.kill()
 	AudioManager.play_ui_close(-12.0)
@@ -188,7 +182,7 @@ func go(scene_path: String, black_cut: bool = false, fade_seconds: float = -1.0)
 ## 이미 화면이 완전히 덮인 상태에서 중간 씬을 노출하지 않고 다음 씬으로 넘긴다.
 ## 연속 StoryMode 큐가 MainGame/AP 화면을 한 프레임 비추는 것을 막는 용도다.
 func go_covered(scene_path: String) -> void:
-	_black_cut = _black_cut or _opening_story_cut(scene_path)
+	_black_cut = _black_cut or scene_path == "res://scenes/StoryMode.tscn"
 	if _tween:
 		_tween.kill()
 		_tween = null

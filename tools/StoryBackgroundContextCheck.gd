@@ -1607,7 +1607,7 @@ func _expect_m03_surface(background: String) -> bool:
 	var hud := _story.get("_hud_panel") as Control
 	if path.is_empty() or image.texture == null or image.texture.resource_path != path \
 			or bool(_story.get("_current_uses_cg")) != cg or portrait.visible \
-			or hud.visible == cg or not BGMPlayer._ambience_player.playing \
+			or hud.visible or not BGMPlayer._ambience_player.playing \
 			or BGMPlayer._current_ambience_key != "rain" \
 			or BGMPlayer._human_ambience_player.playing:
 		_fail("M03 wrong surface, portrait or ambient layer: %s" % background)
@@ -1956,9 +1956,12 @@ func _m23_surface(expected: String, housing: String, room_tone: bool = true) -> 
 		return key.begins_with(M23_PARENTS + ":"))
 	var portrait := _story.get("_portrait_frame") as Control
 	var nameplate := _story.get("_name_panel") as Control
-	var bag := expected == M23_BAG
+	# The visit explicitly casts Minjun as a local reaction shot. Only the
+	# insert of the bag removes him; neither shot assigns him the dialogue.
+	var expected_portrait := "" if expected == M23_BAG else "player_tired"
 	if str(_story.get_meta("living_scene_effect", "")) != "none" or not cues.is_empty() \
-			or portrait.visible == bag or (bag and nameplate.visible) \
+			or str(_story.call("_resolved_story_surface_portrait_id")) != expected_portrait \
+			or portrait.visible != (expected != M23_BAG) or nameplate.visible \
 			or not BGMPlayer._current_key.is_empty() or BGMPlayer._ambience_player.playing != sound_here \
 			or not BGMPlayer._current_human_ambience_key.is_empty() or BGMPlayer._human_ambience_player.playing \
 			or not BGMPlayer._current_season_key.is_empty() or BGMPlayer._season_player.playing:
@@ -3045,6 +3048,7 @@ func _expect_w57_art(choice: int, source: int, after_cut: bool = false) -> bool:
 		var expected_portrait := "father_normal" if after_cut else "" if source == 2 else "player_tired"
 		if str(_story.call("_resolved_story_surface_portrait_id")) != expected_portrait \
 				or frame.visible != (not expected_portrait.is_empty()) \
+				or (expected_portrait == "player_tired" and (_story.get("_name_panel") as Control).visible) \
 				or (not expected_portrait.is_empty() and (portrait.texture == null \
 					or portrait.texture.resource_path != ImageRegistry.get_portrait(expected_portrait))) \
 				or presentation.has("remote_location") \

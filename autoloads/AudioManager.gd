@@ -504,13 +504,13 @@ func _event_cue_key(ev: Dictionary) -> String:
 	return ""
 
 func play_ui_click(volume_mod: float = -4.0) -> void:
-	play("click", volume_mod)
+	play("ink_confirm", volume_mod)
 
 func play_ui_close(volume_mod: float = -8.0) -> void:
-	play("close", volume_mod)
+	play("ink_close", volume_mod)
 
 func play_ui_open(volume_mod: float = -5.0) -> void:
-	play("open_modal", volume_mod)
+	play("ink_confirm", volume_mod)
 
 func play_delayed(sound_id: String, delay: float, volume_mod: float = 0.0) -> void:
 	if delay <= 0.0:

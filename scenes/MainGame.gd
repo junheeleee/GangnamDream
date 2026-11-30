@@ -6836,7 +6836,7 @@ func _begin_month():
 	if DEMO_CORE_LOOP_V2.is_prototype_complete():
 		_core_loop_v2_show_completion()
 		return
-	BGMPlayer.enter_ambient_bed(0.9)
+	BGMPlayer.continue_story_score(0.9)
 	BGMPlayer.update_idle_ambience()
 	if DEMO_CORE_LOOP_V2.is_active() \
 			and DEMO_CORE_LOOP_V2.action_result_ready():
@@ -10191,7 +10191,7 @@ func _show_effects_float(_effects: Dictionary):
 	pass
 
 func _play_choice_feedback(effects: Dictionary, choice: Dictionary):
-	AudioManager.play("choice_made")
+	AudioManager.play("ink_decision" if choice.get("choice_kind") == "decision" else "ink_confirm")
 	AudioManager.play_haptic(&"commit_choice")
 	_pulse_choice_surface()
 	if choice.has("opportunity"):
@@ -14396,7 +14396,7 @@ func _pulse_ap_action_card(card: Control) -> void:
 			.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 
 func _play_ap_commit_feedback() -> void:
-	AudioManager.play("choice_made", -8.0)
+	AudioManager.play("ink_confirm", -8.0)
 	AudioManager.play_haptic(&"commit_action")
 
 func _action_axis_for_function(fn_name: String) -> String:

@@ -1065,7 +1065,7 @@ func _on_die_pressed(die_id: String) -> void:
 		_selected_die_id = die_id
 		_selected_node_id = ""
 		_selected_trigger_bundle_id = ""
-		AudioManager.play("click", -10.0)
+		AudioManager.play("ink_move", -10.0)
 	_refresh_surface()
 	_focus_first_available_node()
 
@@ -1094,7 +1094,7 @@ func _on_node_pressed(node_id: String) -> void:
 	else:
 		_selected_node_id = node_id
 	_selected_trigger_bundle_id = ""
-	AudioManager.play("click", -10.0)
+	AudioManager.play("ink_move", -10.0)
 	_refresh_surface()
 	if _selected_node_requires_trigger_choice():
 		_focus_first_trigger_candidate()
@@ -1109,7 +1109,7 @@ func _on_trigger_candidate_pressed(candidate_id: String) -> void:
 		return
 	_error_text = ""
 	_selected_trigger_bundle_id = candidate_id
-	AudioManager.play("click", -10.0)
+	AudioManager.play("ink_move", -10.0)
 	_refresh_surface()
 	if not _commit_button.disabled:
 		_commit_button.grab_focus()
@@ -1128,7 +1128,7 @@ func _on_commit_pressed() -> void:
 	_allocation_in_flight = true
 	_error_text = ""
 	_refresh_commit_state()
-	AudioManager.play("choice_made", -7.0)
+	AudioManager.play("ink_confirm", -7.0)
 	allocation_requested.emit(
 		_selected_die_id, _selected_node_id, _selected_trigger_bundle_id)
 
