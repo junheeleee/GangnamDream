@@ -5292,7 +5292,8 @@ def _source_body_binds_fact(pointer: str, body: str, fact_id: str,
         load_next = _pointer_source_text(
             "scenes/StoryMode.gd::_load_next_event", {})
         return ("GameState.returning_from_story = not _read_only_replay" in body
-                and "SceneTransition.go(ret)" in body
+                # Visual transition arguments can follow the return target.
+                and re.search(r"(?m)^\s*SceneTransition\.go\(ret(?:,\s*[^\n]+)?\)\s*$", body) is not None
                 and "if _queue.is_empty():" in load_next
                 and "_story_has_pending_fatal_state()" in load_next
                 and "_finish_all()" in load_next)
