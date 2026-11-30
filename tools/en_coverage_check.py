@@ -80,10 +80,17 @@ for f in glob.glob(os.path.join(KRDIR, '*.json')):
             for i, kr_choice in enumerate(e.get('choices', [])):
                 if not isinstance(kr_choice, dict):
                     continue
+                en_choice = en.get('choices', [])[i]
+                # MainGame shows this line below the result. The overlay keeps
+                # the Korean value when an English choice omits its cue.
+                if kr_choice.get('foreshadow') and (
+                        not isinstance(en_choice, dict)
+                        or not isinstance(en_choice.get('foreshadow'), str)
+                        or not en_choice['foreshadow'].strip()):
+                    leaks.append((eid, 'CHOICE_%d_MISSING_foreshadow' % i))
                 kr_choice_moral = kr_choice.get('text_if_moral')
                 if not isinstance(kr_choice_moral, dict) or not kr_choice_moral:
                     continue
-                en_choice = en.get('choices', [])[i]
                 en_choice_moral = en_choice.get('text_if_moral') if isinstance(en_choice, dict) else None
                 if not isinstance(en_choice_moral, dict):
                     leaks.append((eid, 'CHOICE_%d_MISSING_text_if_moral' % i))

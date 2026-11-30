@@ -6,7 +6,8 @@
     "choices": [
       {
         "text": "(He played dumb and sat down. He needs this man.)",
-        "result_text": "Minjun took the card as if seeing the name for the first time. He didn't realize how draining it was to treat someone you know like a stranger. But this man is the key to the network."
+        "result_text": "Minjun took the card as if seeing the name for the first time. He didn't realize how draining it was to treat someone you know like a stranger. But this man is the key to the network.",
+        "foreshadow": "He knew what kind of man Sangchul was. He needed Sangchul’s help. He told himself he could live with both."
       },
       {
         "text": "\"Do you happen to know my father? The Kim family from Changwon.\"",
@@ -40,7 +41,8 @@
       },
       {
         "text": "(Too busy. He cut it short.)",
-        "result_text": "A two-minute call. He set the phone down after. Last time he did this too. This time, exactly the same. Some things he knew he needed to change, but couldn't."
+        "result_text": "A two-minute call. He set the phone down after. Last time he did this too. This time, exactly the same. Some things he knew he needed to change, but couldn't.",
+        "foreshadow": "Both times, he’d cut the call short."
       }
     ]
   },
