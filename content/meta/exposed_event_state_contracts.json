@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "scope": {
-    "root_count": 381,
-    "exposed_count": 536,
-    "root_ids_sha256": "7acaeed6021b32d95f5cae1dfd4b1f09e3fc7090d135c988bab7714018251917",
-    "exposed_ids_sha256": "80c5f479c1ab895d911eb42f3a5d221a3c835acd4cdbf730a6f15e3e79f14041"
+    "root_count": 384,
+    "exposed_count": 541,
+    "root_ids_sha256": "b7b55e0310a4ef47fccbbe94618264e39b5d25cb2ae0f7eb06421a8d6895ae42",
+    "exposed_ids_sha256": "19859fc03104e67af759b6026ca3bb8718de4c396673ca87fd5a9de6e7b6dfa7"
   },
   "state_sensitive": {
     "amb_coin_00": [
@@ -145,7 +145,8 @@
       "location"
     ],
     "arc_35_path_cost": [
-      "location"
+      "location",
+      "relationship"
     ],
     "arc_35_unorthodox_weight": [
       "housing",
@@ -440,6 +441,14 @@
     "arc_daeun_wedding_day": [
       "relationship"
     ],
+    "arc_daeun_wedding_groom_side": [
+      "father_life",
+      "relationship"
+    ],
+    "arc_daeun_wedding_groom_side_father_passed": [
+      "father_life",
+      "relationship"
+    ],
     "arc_daeun_wedding_night": [
       "housing",
       "location",
@@ -458,14 +467,6 @@
     "arc_daeun_wedding_night_tea": [
       "housing",
       "location",
-      "relationship"
-    ],
-    "arc_daeun_wedding_groom_side": [
-      "father_life",
-      "relationship"
-    ],
-    "arc_daeun_wedding_groom_side_father_passed": [
-      "father_life",
       "relationship"
     ],
     "arc_daeun_wedding_prep": [
@@ -597,7 +598,8 @@
     "arc_father_quiet_call": [
       "father_life",
       "housing",
-      "location"
+      "location",
+      "relationship"
     ],
     "arc_final_countdown_general_near_goal_passed": [
       "father_life",
@@ -1390,7 +1392,8 @@
     "arc_y4_family_table_missed": [
       "father_life",
       "housing",
-      "location"
+      "location",
+      "relationship"
     ],
     "arc_y4_father_call_answered_on_ktx": [
       "father_life",
@@ -1777,6 +1780,9 @@
       "housing",
       "location"
     ],
+    "callback_freelance_second_client": [
+      "location"
+    ],
     "callback_guarantee_default": [
       "employment",
       "father_life",
@@ -2056,6 +2062,9 @@
     "drama_crypto_result_small": [
       "location"
     ],
+    "drama_startup_offer": [
+      "employment"
+    ],
     "egg_4am_clarity": [
       "location"
     ],
@@ -2178,6 +2187,7 @@
       "relationship"
     ],
     "hyunsu_year4_echo": [
+      "employment",
       "housing",
       "location",
       "relationship"
@@ -2306,6 +2316,13 @@
     "shadow_snitch_rumor": [
       "location"
     ],
+    "startup_first_user_traction": [
+      "employment",
+      "location"
+    ],
+    "startup_opportunity": [
+      "location"
+    ],
     "story_first_paycheck_feel_father_passed": [
       "employment",
       "father_life",
@@ -2330,6 +2347,7 @@
     ]
   },
   "reviewed_neutral": [
+    "amb_freelance_first",
     "amb_guarantee_00",
     "amb_wallet_00",
     "butterfly_mystery_info_offer",

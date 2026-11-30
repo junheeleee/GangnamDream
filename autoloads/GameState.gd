@@ -2082,6 +2082,7 @@ func apply_choice(event, authored_choice) -> bool:
 		effect_payload = effect_payload.duplicate()
 		effect_payload.erase("monthly_income")
 		leave_current_job(true)
+		add_deferred_event("startup_first_user_traction", 8)
 	var cash_before_effects: float = money
 	apply_effects(effect_payload)
 	var cash_paid: float = money - cash_before_effects

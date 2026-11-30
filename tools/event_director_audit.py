@@ -6,6 +6,7 @@ from __future__ import annotations
 import json
 import re
 import sys
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
@@ -253,8 +254,23 @@ def follow_up_targets(events: list[dict[str, Any]]) -> set[str]:
     return targets
 
 
+@lru_cache(maxsize=1)
+def deferred_choice_edges() -> dict[str, set[str]]:
+    """Reservations made inside an event-specific GameState.apply_choice branch."""
+    source = (ROOT / "autoloads" / "GameState.gd").read_text(encoding="utf-8")
+    body = source.split("func apply_choice(", 1)[1].split("\nfunc ", 1)[0]
+    edges: dict[str, set[str]] = {}
+    for source_id, branch in re.findall(
+        r'^\tif event\.get\("id"\) == "([a-z0-9_]+)"[^\n]*:\n((?:\t\t[^\n]*\n)+)',
+        body, re.MULTILINE,
+    ):
+        targets = re.findall(r'^\t\tadd_deferred_event\("([a-z0-9_]+)",', branch, re.MULTILINE)
+        edges.setdefault(source_id, set()).update(targets)
+    return edges
+
+
 def event_follow_up_targets(event: dict[str, Any]) -> set[str]:
-    targets: set[str] = set()
+    targets = set(deferred_choice_edges().get(str(event.get("id", "")), set()))
     for key in ("follow_up_event", "next_event"):
         target = str(event.get(key, ""))
         if target:
@@ -328,6 +344,10 @@ def scheduled_arc_ids(events: list[dict[str, Any]]) -> set[str]:
         )
         if event_id in by_id
     )
+    # The startup router also inspects prerequisite receipts. Only its actual
+    # returned scene IDs are new roots.
+    startup_body = source.split("func _full_story_startup_offer_id(", 1)[1].split("\nfunc ", 1)[0]
+    scheduled.update(re.findall(r'^\s*return "([a-z0-9_]+)"', startup_body, re.MULTILINE))
     chapter5_source = CHAPTER5_CAUSAL_ROUTE.read_text(encoding="utf-8")
     try:
         owned_block = chapter5_source.split(

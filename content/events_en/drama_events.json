@@ -490,16 +490,16 @@
   },
   {
     "id": "startup_first_user_traction",
-    "title": "A User Came Back",
-    "description": "Two months since launching the service. MAU is still 400, but one of them sent a message today.\n\n'you don't know what you'd do without this. It's something you really needed.'\n\nOne sentence made the eyes water at the screen. Right. This is why it started. But there's still no money.",
+    "title": "One reply",
+    "description": "It was past closing time. At his desk, Minjun had the monthly user count open on one side of the screen. Four hundred. In the next tab, an email had come in.\n\n“The table I deleted last Friday opens again. I can take it to Monday’s meeting. Thank you.”\n\nHalf a renewal invoice showed beneath the email.",
     "choices": [
       {
-        "text": "Share this with the team and keep running.",
-        "result_text": "One small spark reignited the whole team. Put a screenshot of this message on the office wall."
+        "text": "Send the email to the team chat",
+        "result_text": "He covered the sender’s address and took a screenshot. A reply came almost at once. “I remember that table. We fixed it Friday night.”"
       },
       {
-        "text": "Grateful, sure — but gratitude doesn't pay salaries.",
-        "result_text": "Don't lose the reality check. Can't live on user love alone. Pulled out the monetization strategy again."
+        "text": "Reply, then reopen the pricing sheet",
+        "result_text": "“Hope the meeting goes well.” He hit Send and opened the quote. He put the cursor in the monthly fee box. Last time, he’d left it blank."
       }
     ]
   },
