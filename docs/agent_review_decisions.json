@@ -21,6 +21,41 @@
   },
   "decisions": [
     {
+      "id": "game-ui-landing-4628117-agent-final",
+      "delegation_id": "user-2026-09-09-codex-game-quality",
+      "decided_at": "2026-11-30",
+      "decided_by": "Codex /root/metric_review and /root/landing_review (independent runtime and visual review)",
+      "authority": "user_delegated_agent_final",
+      "scope": "work_unit",
+      "unit_id": "ORDER-840-player-ui-landing",
+      "subject": {
+        "kind": "source",
+        "commit": "462811790427710c0624e9a9dd17e79f8448d625",
+        "tree": "ac11edff5c4dab41c38d6a86281d57a1e70e49a4",
+        "manifest_sha256": null
+      },
+      "verdict": "GO",
+      "evidence": [
+        {
+          "kind": "source_review",
+          "path": "docs/agent_reviews/game-ui-landing-20261130.json",
+          "sha256": "605896c29f3340a01f8f6c4b7e8a71900c058039d1bfc4b51fb0b89285107f14"
+        }
+      ],
+      "unobserved": [
+        "physical_controller_feel",
+        "human_playtest",
+        "actual_continuous_listening",
+        "native_reader",
+        "external_release",
+        "all_individual_game_screens"
+      ],
+      "record": {
+        "path": "docs/agent_reviews/game-ui-landing-20261130.json",
+        "sha256": "605896c29f3340a01f8f6c4b7e8a71900c058039d1bfc4b51fb0b89285107f14"
+      }
+    },
+    {
       "id": "order-833-w190-belongings-961ef0f-agent-final",
       "delegation_id": "user-2026-09-09-codex-game-quality",
       "decided_at": "2026-11-29",

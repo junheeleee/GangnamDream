@@ -1,6 +1,6 @@
 # 윤 사장 부채 갈래의 화면 겹침과 소리 전환
 
-[~] 로컬 QA 전용. [원화 검수](../queue_archive/ORDER-840-YOON-LANDING-PREVIEW.md)의 계단참을 기존 격리 검토 씬에서 크기별 비교한다. 이미 보존된 프레임이 있으면 먼저 사용한다. 기존 본편의 하단 대사/번호 선택 기준과 실제 HoldemClub의 화면을 구분한다. 얼굴·손목·계단/본문·선택의 위치와 현행 카지노 환경음이 계단참에도 남는지, 테이블 복귀 시 상태를 읽는다. 시험 이미지 삽입/분리 음향안은 제품에서 동작하는 것으로 세지 않는다. 사전 네임스페이스·합성 상태·실제 슬롯/새 게임/Continue 0. Claude 소유 파일·수치·제품 변경과 실청취·사람 승인 없음.
+[x] 최초 로컬 QA. [원화 검수](../queue_archive/ORDER-840-YOON-LANDING-PREVIEW.md)의 계단참을 기존 격리 검토 씬에서 크기별 비교한다. 이미 보존된 프레임이 있으면 먼저 사용한다. 기존 본편의 하단 대사/번호 선택 기준과 실제 HoldemClub의 화면을 구분한다. 얼굴·손목·계단/본문·선택의 위치와 현행 카지노 환경음이 계단참에도 남는지, 테이블 복귀 시 상태를 읽는다. 시험 이미지 삽입/분리 음향안은 제품에서 동작하는 것으로 세지 않는다. 사전 네임스페이스·합성 상태·실제 슬롯/새 게임/Continue 0. Claude 소유 파일·수치·제품 변경과 실청취·사람 승인 없음.
 
 2026-11-29 QA 판정: **960×600 본문은 HOLD.** 원화 SHA 5f72e0a6과 일치하는 보존 StoryMode 렌더 v5/v5-small 네 장을 독립 검수자(에이전트)와 대조했다. 1280×800 본문 상단 y550에서 손목은 보이고 손끝이 걸린다. 960 본문 패널은 y350부터라 “손목에 없다”는 줄에서 양손을 덮는다. 번호 선택(y422)에는 다시 보인다. 얼굴은 양쪽에 남는다. 다음: 작은 창에서 원화 프레이밍만 위로 조정한 대안과 동일 네 컷 대조. 전역 UI·본문 글자 축소 없이 손목/하행 계단이 읽혀야 한다. 네 컷은 격리 StoryMode이지 제품 배선이 아니다. 예전 HoldemClub 계단 그림(4b68e5ad)은 별개다.
 
@@ -21,7 +21,7 @@ Godot 4.6.2에서 동일 원화 SHA-256 `5f72e0a6…`와 격리 StoryMode를 사
 
 검토 PNG와 해시 목록은 `build/qa/yoon-landing-frame/{baseline-small,compact-first,compact,full}/` 및 `frames.json`에 있다. `fixture/`에 검토 씬을 보존했다. 일회성 화면 판정이며 본편 홀덤장에는 여전히 테이블 그림과 카지노 환경음이 나온다. 다음은 제품 연결을 맡을 때 실제 홀덤장 대사와 버튼 배치에서 다시 비교하고 테이블 복귀까지 연속 청취하는 일이다.
 
-### [~] 착수 — 사용자 요청 화면 개선 및 제품 연결
+### [x] 사용자 요청 화면 개선 및 제품 연결
 
 만지는 파일: scenes/{StoryMode,StartMenu,MainGame,TutorialOverlay,HoldemClub}.gd, autoloads/ImageRegistry.gd, assets/cg/story/yoon_landing.png 및 import, tools/art_resolution_baseline.json, locale/ui_{ja,zh-CN,zh-TW}.json, 관련 HUD·입력 검증, 현재 상태·작업일지·이 사양. 순자산/현금·컨디션 위계, 시작 명령과 재열람 도움말, 설정과 선택 포커스, 윤 사장 계단참 실제 진입/양갈래와 테이블 복귀를 검증한다.
 
@@ -30,3 +30,5 @@ Godot 4.6.2에서 동일 원화 SHA-256 `5f72e0a6…`와 격리 StoryMode를 사
 시작 전 글자·속도·음량을 본편/체험판이 공유하도록 scenes/ui/LaunchPreferences.gd 및 uid를 추가 선언한다.
 
 표면 추가에 따른 검사 소유 파일: docs/ART_AI_AUDIT.md, tools/{story_demo_localization_audit,holdem_tutorial_ui,ja_translation_pipeline,zh_translation_audit}.py, 화면 지표 기준선과 출시 콘텐츠 원장, 독립 검수 보고·판정 원장. 기존 번역/자산은 그대로 두고 추가된 실측 행과 이동한 호출자를 대조한다.
+
+2026-11-30 본편 홀덤장에 원화·대사·양 선택을 연결했다. 960 물리/논리 창에서는 중앙 69% 구도, 1280에서는 전면 구도를 사용한다. 대여 300만원, 거절 시 잔액 보존, 양쪽 판수·손익 0과 W+8 후속 자격 확인. 연속 마스터 녹음 4건에서 계단 양 채널은 2.96~3.15초 무음이고 테이블 소리가 돌아왔다. 시작·설정·도움말·순자산 HUD와 [독립 검수](../agent_reviews/game-ui-landing-20261130.json)를 완료했다. 다음은 837의 Claude 18판 대조. 사람 플레이·물리 패드·청취는 별도다.

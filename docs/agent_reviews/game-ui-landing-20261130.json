@@ -1,0 +1,69 @@
+{
+  "unit_id": "ORDER-840-player-ui-landing",
+  "decided_at": "2026-11-30",
+  "reviewer": "Codex /root/metric_review and /root/landing_review (independent runtime and visual review)",
+  "subject": {
+    "kind": "source",
+    "commit": "462811790427710c0624e9a9dd17e79f8448d625",
+    "tree": "ac11edff5c4dab41c38d6a86281d57a1e70e49a4",
+    "manifest_sha256": null
+  },
+  "verdict": "GO",
+  "scope": [
+    "본편/체험판 홈과 스토리 HUD·선택·도움말·설정",
+    "레거시 MainGame 상태줄",
+    "홀덤 계단참과 테이블 복귀"
+  ],
+  "method": [
+    "격리 Godot 4.6.2, 정상 씬·합성 저장 상태·실제 Control 입력. 동일 포트폴리오의 순자산 747만원·현금 350만원 전후 렌더.",
+    "한영 실제 960×600/1280×800 및 논리 960×600, 여섯 실행 78장. 최종 도움말 22px 한국어 최소창과 체험판 5언어·두 크기 설정/도움말 20장 재검수.",
+    "홀덤 W126 진입, 실제 대여/거절 버튼과 선택 전후 마스터 PCM 측정·상태 대조, W+8 후속 자격 확인."
+  ],
+  "repairs": [
+    "두 열 메뉴 방향키·저장 있는 최소창, 설정 스크롤·언어 변경 뒤 포커스",
+    "도움말 이전/닫기 단일 입력과 선택지 복귀",
+    "물리/논리 960 계단 구도와 홀덤 하단 나가기, MainGame 우측 메뉴 줄바꿈"
+  ],
+  "verification": [
+    "StoryAudioSettingsCheck, InputMatrixCheck, StoryHeaderSafeAreaCheck",
+    "5언어 5경로 30개월 120주, 정산 30·저장 5",
+    "선호값 large/fast, 음악 35%, 효과음 70% 저장과 설정 재진입",
+    "표적 번역·원화·출시 콘텐츠 원장·표면 일관성"
+  ],
+  "evidence": {
+    "build/qa/game-ui-n30/comparisons/ko-compare-main.png": "0a0792cf743ab2cf02c04437b11bbb91df450387a64f515d1ed9e54039437ced",
+    "build/qa/game-ui-n30/comparisons/ko-compare-options.png": "623af1f5a2f536d3f0116f5ea05fa0dd26050c06f6d86bf0dba2d3d3058786ea",
+    "build/qa/game-ui-n30/comparisons/ko-compare-story.png": "434042c6ceb6e68a5d69b84b85eca7445ed89bc1a306341fcb3dc028ac38f496",
+    "build/qa/game-ui-n30/comparisons/ko-compare-title.png": "6b002e3fd0a355ef6d9ea37b845b1fe403509ca397c5de5c928f6a06fb53f17a",
+    "build/qa/game-ui-n30/landing/release-full-en/continuous-master.wav": "e21d8533c6ff94dc21c27e58df9f25a6a83ae562d8e6b75f6cce44fca96dae41",
+    "build/qa/game-ui-n30/landing/release-full-en/debt.png": "41682ec6dadc6767fc5e042fb18c6291d832137fc375ce67556d8d927a52641c",
+    "build/qa/game-ui-n30/landing/release-full-en/observed.json": "3a64f0c85a36f64b5d0dcbd7b206923a05f8f927909978e06db2cffc62b00598",
+    "build/qa/game-ui-n30/landing/release-full-en/pcm-levels.json": "c8ef64c01139a82cb4e3d3acbf22d3b5916e9e59046067418320e4a574c4df9b",
+    "build/qa/game-ui-n30/landing/release-full-ko/continuous-master.wav": "32e2daf8dc9f3dc79adc3f39561ad5f71d78b1928a80aeade6fc4188bff302ab",
+    "build/qa/game-ui-n30/landing/release-full-ko/debt.png": "c674d97e72db8ca023e615539e648e6053dc124cbd6c93cbd92fd0cf4b562148",
+    "build/qa/game-ui-n30/landing/release-full-ko/observed.json": "fa990c655aa18101f9b1ca29a537ddbc1244fb7dcc7592e25a0a6537df322876",
+    "build/qa/game-ui-n30/landing/release-full-ko/pcm-levels.json": "fe5c7cd50cbffdd766b2c8b357af6f234677ec1841ef18c1c98dd2dc32f2124f",
+    "build/qa/game-ui-n30/landing/release-logical960-en/continuous-master.wav": "87e07f82f665a29cfb7a1ddb8eb2a67ca004106c794b9fc7d3f17a89045a3378",
+    "build/qa/game-ui-n30/landing/release-logical960-en/debt.png": "9e78da963cdf44cea364f3b91e92ba01f8ab6b271da9ddcf5ef0b92712430a39",
+    "build/qa/game-ui-n30/landing/release-logical960-en/observed.json": "b44e37380af9f4e03ed7028882bb7381941665c1cd7f31d0285cb0d8e3d2c50e",
+    "build/qa/game-ui-n30/landing/release-logical960-en/pcm-levels.json": "90c400e6a03098eb5429a6ee4d5094a75fddf1caea639c0021b8e0b8e762472d",
+    "build/qa/game-ui-n30/landing/release-physical960-ko/continuous-master.wav": "f5237a9be92145f7f151b448eb54acaef21836b3e9f3495adcd97c3ba8f44a7a",
+    "build/qa/game-ui-n30/landing/release-physical960-ko/debt.png": "e61845517b54e3f34bcc81e47eaf93fd4d15ddd220695f0ebf8b35577f30b235",
+    "build/qa/game-ui-n30/landing/release-physical960-ko/observed.json": "dcf97c266abd043921be5c245ce3d160c47ffe1b0474aed39a061693de777233",
+    "build/qa/game-ui-n30/landing/release-physical960-ko/pcm-levels.json": "3ff29765a21d3b2b526f494dea7453f93e968c731f6352aee74b291a3bc29a4f",
+    "build/qa/game-ui-n30/landing/release-title-full-en/saved.png": "f1118e740d635ccadb96e41b3648ddf9ff19f9a192399e4f0809ca6c2ad96526",
+    "build/qa/game-ui-n30/landing/release-title-logical960-ko/saved.png": "ae646c9cd4015fb71c2b0b5ebcdd0e94a2e5cf6e23fb48e194287b1c66cdb451",
+    "build/qa/game-ui-n30/landing/release-title-physical960-ko/saved.png": "ba7740987fbca077299360091335dd4b97888c7b013f548df2e536d3b64926fd",
+    "build/qa/game-ui-n30/public-demo/guide.png": "e728b1c058ab8ff0fadc4af7e40549e624348f2427c0367731c069a6fe7f0794",
+    "build/qa/game-ui-n30/public-demo/preferences.png": "484e203f91ae17e331d68b27afb9ddde1902615a6f7b9c30331d6e2512fb6e75",
+    "build/qa/game-ui-n30/public-demo/start.png": "44a653721888747c19475063795da03de1359e93e188a89a1bfd7b6e88459fcc"
+  },
+  "unobserved": [
+    "physical_controller_feel",
+    "human_playtest",
+    "actual_continuous_listening",
+    "native_reader",
+    "external_release",
+    "all_individual_game_screens"
+  ]
+}
