@@ -1,0 +1,64 @@
+{
+  "unit_id": "ORDER-837-B2-holdem-seat",
+  "decided_at": "2026-11-30",
+  "reviewer": "Codex /root/metric_review",
+  "subject": {
+    "kind": "source",
+    "commit": "a7b23194a83a51173a65f7b50838dc82eb11828c",
+    "tree": "d6a9049736a26dd7633bb7e76095dc9013a08f6b",
+    "manifest_sha256": null
+  },
+  "verdict": "GO",
+  "scope": [
+    "단골 홀덤의 기본 도입 및 앉기·돌아서기 양쪽 선택."
+  ],
+  "method": [
+    "기존 전략 세 판의 기록을 전수 검색했다. 수정 전후에 W205 초기 상태를 구성한 뒤 제품 달력과 습관 편성기로 네 번 참석하고 실제 홀덤 바이인 화면에서 판을 시작하기 전에 나왔다. 수정 후에는 5개 언어 각각에서 W213 단골 장면의 양쪽 선택을 실행했다."
+  ],
+  "observations": [
+    "기존 세 판에는 해당 단골 사건의 자연 노출이 없었다. 수정 전에는 네 번 모두 0판·손익 0원으로 나와도 W213에서 지난 패배와 리버 하트 7을 회상했다.",
+    "5개 언어에서 빈 의자와 칩 높이를 가늠하는 손을 읽었고, 한국어·영어에서 도입 세 문단과 두 결과를 1280×800 화면 10장으로 확인했다.",
+    "참석은 체력 −2·정신력 −1·중독 성향 +2와 실제 바이인 화면으로 이어졌다. 거절은 정신력 −2·중독 성향 −1이며 활동을 시작하지 않았다. 선택 자체로 빠져나간 현금은 양쪽 모두 0원이다.",
+    "최종 5회 모두 정상 종료했다. 엔진·콘솔 로그 10개에서 오류·경고 0건."
+  ],
+  "evidence": {
+    "build/qa/holdem-regular-20261130/a7b2319/before-ko-intro-2.png": "2a1540d4db5765a7a345cdbb6d54107bd6535e84704f5c50fb76f68c87f6d357",
+    "build/qa/holdem-regular-20261130/a7b2319/en/console.log": "2385faeacc33cbf69298ec78bebb6a47caae622ade22131b102e441aa2b50a46",
+    "build/qa/holdem-regular-20261130/a7b2319/en/en-intro-1.png": "0d0ba8cb8a5c5f87f3124be365fcf1626f38708ecef326a763eadd690977768d",
+    "build/qa/holdem-regular-20261130/a7b2319/en/en-intro-2.png": "517a48dfa2b4c86f804edf6296b0dd5628bcef3bdd31478cf156a875f76d1f85",
+    "build/qa/holdem-regular-20261130/a7b2319/en/en-intro-3.png": "64d00325c508b4db1c5195ce7915ff75c8e503f11562487dfc9e624108dc7ff6",
+    "build/qa/holdem-regular-20261130/a7b2319/en/en-result-0.png": "5ccdf75fa1662cf9c0b2454863b449b681b71b20e663a42da58fd6052fb1cb25",
+    "build/qa/holdem-regular-20261130/a7b2319/en/en-result-1.png": "789a80f1f16960703b9efb9366e9d373e8d3c7f39c5ac0fb708f852ce3a51ad2",
+    "build/qa/holdem-regular-20261130/a7b2319/en/engine.log": "2385faeacc33cbf69298ec78bebb6a47caae622ade22131b102e441aa2b50a46",
+    "build/qa/holdem-regular-20261130/a7b2319/en/trace-en.json": "18d3a0538c20f42f64728e3a452e71754a464903a04c69e2516a194e7ce83a3c",
+    "build/qa/holdem-regular-20261130/a7b2319/historical.json": "f213de6b191a162bc3fa4364f2a72a9d35a9f1c88e50cbbcfbc844102a20b1b5",
+    "build/qa/holdem-regular-20261130/a7b2319/ja/console.log": "6729cf928234500d8c4becd955eab4cc8ca75571f696d238f7c7b0d19de5e970",
+    "build/qa/holdem-regular-20261130/a7b2319/ja/engine.log": "6729cf928234500d8c4becd955eab4cc8ca75571f696d238f7c7b0d19de5e970",
+    "build/qa/holdem-regular-20261130/a7b2319/ja/trace-ja.json": "6261561f670ea3befc49be4339b5f7e8ee69c01bc456dbb2f65a9f91a9449d9d",
+    "build/qa/holdem-regular-20261130/a7b2319/ko/console.log": "0a40b32b77e2d3fed0649e1784ad3c8ca4ca383dfe3796e3b052949967589f6d",
+    "build/qa/holdem-regular-20261130/a7b2319/ko/engine.log": "0a40b32b77e2d3fed0649e1784ad3c8ca4ca383dfe3796e3b052949967589f6d",
+    "build/qa/holdem-regular-20261130/a7b2319/ko/ko-intro-1.png": "a0af4d7aa2b27345d07acfdb3f9a135a47a960989698f54afd12da3bd951d311",
+    "build/qa/holdem-regular-20261130/a7b2319/ko/ko-intro-2.png": "0746f779d0a8625e5bd750bbc02267869abf74734d3914de91122bf696c5b508",
+    "build/qa/holdem-regular-20261130/a7b2319/ko/ko-intro-3.png": "1e6a3af19f603cb845d70f1a2fe7814524bb804e12ae54f0b65c23fa88873bf1",
+    "build/qa/holdem-regular-20261130/a7b2319/ko/ko-result-0.png": "c8347ba9ae0d4937cbd2c6ee1fb53d0b52b7b265e733b9bc07b0597612849cab",
+    "build/qa/holdem-regular-20261130/a7b2319/ko/ko-result-1.png": "5d83ddedd9dddd70b0c7934d9a0a0ac893f650787c957f6f299e72ed17a4f11e",
+    "build/qa/holdem-regular-20261130/a7b2319/ko/trace-ko.json": "fae6685228321122b72470f4ce49c72c02cc9f4e736d88ee4caf60e11508653a",
+    "build/qa/holdem-regular-20261130/a7b2319/measurement.json": "5ba62622495832d1ca6ead0b5aa872876acf4dcc0b4d8759872e1e23ed69703f",
+    "build/qa/holdem-regular-20261130/a7b2319/opening.jpg": "388aaac92b2f34c6b10cf3d6a5214acf7e4af8e225adea0ca554b294d23790a0",
+    "build/qa/holdem-regular-20261130/a7b2319/reproduction-71c73d9/console.log": "f42b4dc59ddb9ac60c2ba7ea8d9ef96256aaab5df36a998eef87f692577b40b7",
+    "build/qa/holdem-regular-20261130/a7b2319/reproduction-71c73d9/engine.log": "f42b4dc59ddb9ac60c2ba7ea8d9ef96256aaab5df36a998eef87f692577b40b7",
+    "build/qa/holdem-regular-20261130/a7b2319/reproduction-71c73d9/trace-ko.json": "b1ce0d346b52d8ad76a37e53bc3bdecbf68fe3d6806a200fab3971cca6845e2f",
+    "build/qa/holdem-regular-20261130/a7b2319/results.jpg": "bd7eece32628028b9afba79b5655a6121d1427f69a941f36d62ec0a8ff3efc3c",
+    "build/qa/holdem-regular-20261130/a7b2319/zh-CN/console.log": "464b0ac1b5dad07fc5e1ba75fd0d785ee59fe3f31c944c3fef3cda8354b29059",
+    "build/qa/holdem-regular-20261130/a7b2319/zh-CN/engine.log": "464b0ac1b5dad07fc5e1ba75fd0d785ee59fe3f31c944c3fef3cda8354b29059",
+    "build/qa/holdem-regular-20261130/a7b2319/zh-CN/trace-zh-CN.json": "f35a40fb981e3fbca367803fdb8d760f4a360d30442a3a4909cb983001397ee6",
+    "build/qa/holdem-regular-20261130/a7b2319/zh-TW/console.log": "d9c29bfc5f2f9cefbf832240bbfb9e2bec087f218432006075abf06586a70487",
+    "build/qa/holdem-regular-20261130/a7b2319/zh-TW/engine.log": "d9c29bfc5f2f9cefbf832240bbfb9e2bec087f218432006075abf06586a70487",
+    "build/qa/holdem-regular-20261130/a7b2319/zh-TW/trace-zh-TW.json": "549f6c3a913bbfb45d3dca06d42000f0c37cfb3484e4e9bbec105a7b46858899"
+  },
+  "unobserved": [
+    "native_reader",
+    "human_playtest",
+    "physical_controller_feel"
+  ]
+}
