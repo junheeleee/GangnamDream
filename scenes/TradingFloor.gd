@@ -676,6 +676,17 @@ func _build_full_story_trade_controls(cash: float, qty: float, price: float) -> 
 		b.pressed.connect(func(): _do_buy(int(floor(float(GameState.money) * ratio))))
 		_make_focusable(b, "buy:%d" % i)
 		_buy_row.add_child(b)
+	if _selected == "gangnam_share":
+		# ORDER-835 E5 3: half the cash plus up to twice that as a mortgage.
+		var own: int = int(floor(cash * 0.5))
+		var loan: int = mortgage_loan_for(own)
+		var mb := Button.new()
+		mb.text = _tr("현금 50%% + 대출 %s", "50%% of cash + loan %s") % GameState.format_money(float(loan))
+		_style_btn(mb, "#1a1630", "#5b4bb0")
+		mb.disabled = not can_trade or price <= 0.0 or loan < 1_000_000 or own < int(min_invest)
+		mb.pressed.connect(func(): _do_mortgage_buy(own, loan))
+		_make_focusable(mb, "buy:mortgage")
+		_buy_row.add_child(mb)
 	var sell_lbl := Label.new()
 	sell_lbl.text = _tr("  매도 ", "  Sell ")
 	_font_for(sell_lbl, true)
@@ -756,6 +767,27 @@ func _select(aid: String) -> void:
 	_refresh()
 
 # ── 거래 ──────────────────────────────────────────────────────
+## The mortgage that buying with `own` cash may carry: twice `own` at most,
+## within the loan-to-value limit after the purchase.
+static func mortgage_loan_for(own: int) -> int:
+	if own <= 0:
+		return 0
+	var owed := float(GameState.loans.get("mortgage", 0.0))
+	var ltv := float(GameState.MORTGAGE_LTV)
+	var room := (ltv * (GameState.get_home_value() + float(own)) - owed) / maxf(0.01, 1.0 - ltv)
+	return maxi(0, int(floor(minf(float(own) * 2.0, room))))
+
+
+func _do_mortgage_buy(own: int, loan: int) -> void:
+	if not FULL_STORY_FLOW.is_full_run() or _orders_left <= 0 or loan <= 0:
+		return
+	if float(GameState.market_prices.get(_selected, 0.0)) <= 0.0 or GameState.money < float(own):
+		_flash(_tr("현금이 부족하다", "Not enough cash"), "#ff5252"); return
+	if not GameState.borrow_mortgage(float(loan), float(own + loan)):
+		_flash(_tr("대출이 나오지 않았다", "The loan was refused"), "#ff5252"); return
+	_do_buy(own + loan)
+
+
 func _do_buy(krw: int) -> void:
 	var full_run := FULL_STORY_FLOW.is_full_run()
 	if full_run and _orders_left <= 0:
@@ -800,9 +832,14 @@ func _do_sell(ratio: float) -> void:
 	if FULL_STORY_FLOW.is_full_run():
 		if _orders_left <= 0:
 			return
+		var owed_home := float(GameState.loans.get("mortgage", 0.0))
 		var sold: Dictionary = inv.sell_asset(_selected, ratio)
 		if not bool(sold.get("success", false)):
 			_flash(str(sold.get("message", "")), "#ff5252"); return
+		# ORDER-835 E5 3: selling the Gangnam share pays its mortgage down by
+		# the same share, from the proceeds.
+		if _selected == "gangnam_share" and owed_home > 0.0:
+			GameState.repay("mortgage", ceilf(owed_home * clampf(ratio, 0.0, 1.0)))
 		_orders_left -= 1
 		_session_trades += 1
 	elif not GameState.spend_ap():

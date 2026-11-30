@@ -254,7 +254,10 @@ func _drive_main(main: Node) -> bool:
 ##                  coin (else bitcoin, else index), never sells
 ##   mania_reader   835 E5: after the mania headline and below fear/greed 80,
 ##                  half the cash into the meme coin; at 80 or after the
-##                  delisting notice, sell it all; otherwise the cycle plan
+##                  delisting notice, sell it all; early in a Gangnam boom,
+##                  half the cash plus a mortgage into the Gangnam share, sold
+##                  when the regulation headline ends the boom; otherwise
+##                  the cycle plan
 func _drive_trading(board: Node) -> void:
 	var plan_key := "policy_plan_%d" % int(GameState.turn)
 	if not board.has_meta(plan_key):
@@ -265,7 +268,10 @@ func _drive_trading(board: Node) -> void:
 		board.set_meta(plan_key, plan)
 		board.call("_select", str(order[1]))
 		await get_tree().process_frame
-		if str(order[0]) == "buy":
+		if str(order[0]) == "mortgage":
+			var own := int(floor(float(GameState.money) * 0.5))
+			board.call("_do_mortgage_buy", own, int(board.call("mortgage_loan_for", own)))
+		elif str(order[0]) == "buy":
 			var amount := int(floor(float(GameState.money) * float(order[2])))
 			var price := float(GameState.market_prices.get(str(order[1]), 0.0))
 			if amount >= int(ceil(float(board.call("_min_invest", str(order[1]), price)))):
@@ -321,8 +327,15 @@ func _trading_plan(board: Node) -> Array:
 					plan.append(["buy", target, 0.5])
 		"mania_reader":
 			var mania: Dictionary = GameState.market_context.get("crypto_bubble", {})
+			var boom: Dictionary = GameState.market_context.get("gangnam_boom", {})
 			var greed := int(GameState.market_context.get("fear_greed", 50))
 			var holds_meme := GameState.portfolio.has("meme_coin")
+			var holds_home := GameState.portfolio.has("gangnam_share")
+			if holds_home and not bool(boom.get("active", false)):
+				plan.append(["sell", "gangnam_share", 1.0])
+			elif not holds_home and bool(boom.get("active", false)) and int(boom.get("months", 0)) < 4 \
+					and listed.has("gangnam_share"):
+				plan.append(["mortgage", "gangnam_share", 0.5])
 			if holds_meme and (greed >= 80 or not bool(mania.get("active", false))):
 				plan.append(["sell", "meme_coin", 1.0])
 			elif bool(mania.get("active", false)) and greed < 80 and listed.has("meme_coin"):

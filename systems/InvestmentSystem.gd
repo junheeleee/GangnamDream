@@ -26,7 +26,7 @@ const CRYPTO_BUBBLE_HAZARD_PER_GREED := 0.03
 ## Fear/greed at which a mania always breaks: the top. A reader sells before it.
 const CRYPTO_BUBBLE_TOP_GREED := 92
 const CRYPTO_BUBBLE_GREED_PUSH := 9
-const CRYPTO_BUBBLE_BONUS := 0.8
+const CRYPTO_BUBBLE_BONUS := 0.6
 ## Share of the price lost the month the mania breaks, per asset.
 const CRYPTO_BUBBLE_BURST := {
 	"meme_coin": [0.85, 0.97],
@@ -39,6 +39,16 @@ const MEME_IDLE_DRIFT := -0.08
 ## Fear/greed the month a mania breaks (panic), so greed does not feed the
 ## next bull by itself.
 const CRYPTO_BUBBLE_PANIC := 25
+## ORDER-835 E5 3: a Gangnam boom starts rarely, lifts Gangnam for a year or
+## two and ends with a regulation headline, then cools. A share bought with a
+## loan in the boom is the road from a crypto win to 30억. [첫 실행 재조정]
+const GANGNAM_BOOM_START_CHANCE := 0.06
+const GANGNAM_BOOM_MIN_MONTHS := 6
+const GANGNAM_BOOM_END_HAZARD := 0.08
+const GANGNAM_BOOM_COOL_MONTHS := 6
+## Monthly drift added while the boom runs and while it cools, per asset.
+const GANGNAM_BOOM_RISE := {"gangnam_share": 0.035, "officetel": 0.015, "reits": 0.01}
+const GANGNAM_COOL_DRIFT := {"gangnam_share": -0.015, "officetel": -0.01, "reits": -0.005}
 static var _news_expectation_cache: Dictionary = {}
 
 func initialize():
@@ -87,6 +97,7 @@ func process_month(news_items):
 	if FULL_STORY_FLOW.is_full_run():
 		_steady_full_run_market(news_items)
 		_crypto_bubble_month()
+		_gangnam_boom_month()
 	_restore_cycle_timer()
 	cycle_timer -= 1
 	if cycle_timer <= 0:
@@ -276,6 +287,12 @@ func _update_asset(asset, news_items):
 			drift = MEME_IDLE_DRIFT
 		if id == "meme_coin":
 			cycle_bias = 0.0
+	if FULL_STORY_FLOW.is_full_run() and GANGNAM_BOOM_RISE.has(id):
+		var boom: Dictionary = GameState.market_context.get("gangnam_boom", {})
+		if bool(boom.get("active", false)):
+			drift += float(GANGNAM_BOOM_RISE[id])
+		elif int(boom.get("cool", 0)) > 0:
+			drift += float(GANGNAM_COOL_DRIFT[id])
 	var total_change = clamp(cycle_bias + greed_bias + random_move + news_bias + bubble_bonus + crash + drift, -0.65, 0.95)
 	if not burst_range.is_empty():
 		total_change = -randf_range(float(burst_range[0]), float(burst_range[1]))
@@ -307,6 +324,33 @@ static func _lead_items(news_items: Array) -> Array:
 			power *= -0.35
 		out.append({"market_effect": {"category": str(effect.get("category", "")), "power": power}})
 	return out
+
+
+## ORDER-835 E5 3: start, run, end or cool this month's Gangnam boom.
+func _gangnam_boom_month() -> void:
+	var boom: Dictionary = GameState.market_context.get("gangnam_boom", {}).duplicate()
+	boom["started_now"] = false
+	boom["ended_now"] = false
+	if bool(boom.get("active", false)):
+		boom["months"] = int(boom.get("months", 0)) + 1
+		if int(boom["months"]) >= GANGNAM_BOOM_MIN_MONTHS and randf() < GANGNAM_BOOM_END_HAZARD:
+			boom["active"] = false
+			boom["ended_now"] = true
+			boom["cool"] = GANGNAM_BOOM_COOL_MONTHS
+			GameState.add_log(LocaleManager.ui(
+				"정부가 강남 대출 규제를 발표했다 · 호가가 멈췄다",
+				"The government announces Gangnam lending rules · asking prices freeze"), "market")
+	elif int(boom.get("cool", 0)) > 0:
+		boom["cool"] = int(boom["cool"]) - 1
+	elif randf() < GANGNAM_BOOM_START_CHANCE:
+		boom["active"] = true
+		boom["started_now"] = true
+		boom["months"] = 0
+		boom["count"] = int(boom.get("count", 0)) + 1
+		GameState.add_log(LocaleManager.ui(
+			"강남 아파트 호가가 한 달 새 또 올랐다 — 매물이 사라졌다",
+			"Gangnam asking prices rose again this month — listings are vanishing"), "market")
+	GameState.market_context["gangnam_boom"] = boom
 
 
 ## ORDER-835 E5: start, feed or break this month's crypto mania. Runs after the

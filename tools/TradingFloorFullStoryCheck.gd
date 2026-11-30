@@ -28,13 +28,14 @@ func _ready() -> void:
 	await _check_legacy_session()
 	_check_main_game_routes()
 	_check_overheard_and_headlines()
+	_check_mortgage()
 	GameState.flags.erase(FLOW.STATE_KEY)
 	if not _failures.is_empty():
 		for failure in _failures:
 			push_error("TRADING_FLOOR_CHECK_FAIL " + failure)
 		get_tree().quit(1)
 		return
-	print("TRADING_FLOOR_CHECK_OK tiers=%d ledger=1 source=1 unlock=6 session=1 legacy=1 routes=1 overheard=5 headlines=1" % [
+	print("TRADING_FLOOR_CHECK_OK tiers=%d ledger=1 source=1 unlock=6 session=1 legacy=1 routes=1 overheard=5 headlines=1 mortgage=5" % [
 		(BOARD.ledger().get("tiers", []) as Array).size()])
 	get_tree().quit(0)
 
@@ -64,6 +65,29 @@ func _check_overheard_and_headlines() -> void:
 	_expect(heads == ["two c", "one b"], "headlines are not the newest month's: %s" % str(heads))
 	GameState.market_context = saved_market
 	GameState.news_log = saved_news
+
+
+## ORDER-835 E5 3: a Gangnam share bought with a mortgage — two parts loan to
+## one part cash at most, within the loan-to-value limit; refused beyond it;
+## its interest joins the monthly bill.
+func _check_mortgage() -> void:
+	var saved := {"money": GameState.money, "portfolio": GameState.portfolio.duplicate(true),
+		"loans": GameState.loans.duplicate(true), "prices": GameState.market_prices.duplicate(true)}
+	GameState.portfolio = {}
+	GameState.loans = {"bank": 0.0, "second": 0.0}
+	GameState.market_prices["gangnam_share"] = 50_000_000.0
+	GameState.money = 100_000_000.0
+	_expect(BOARD.mortgage_loan_for(50_000_000) == 100_000_000, "half the cash does not carry a loan of twice that")
+	_expect(not GameState.borrow_mortgage(200_000_000.0, 150_000_000.0), "a loan above the loan-to-value limit was granted")
+	var interest_before := GameState.get_monthly_loan_interest()
+	_expect(GameState.borrow_mortgage(100_000_000.0, 150_000_000.0), "a loan within the limit was refused")
+	_expect(is_equal_approx(float(GameState.loans.get("mortgage", 0.0)), 100_000_000.0), "the mortgage is not recorded")
+	_expect(GameState.get_monthly_loan_interest() > interest_before, "the mortgage adds no monthly interest")
+	_expect(is_equal_approx(float(GameState.money), 200_000_000.0), "the loan did not reach the cash")
+	GameState.money = saved["money"]
+	GameState.portfolio = saved["portfolio"]
+	GameState.loans = saved["loans"]
+	GameState.market_prices = saved["prices"]
 
 
 func _expect(condition: bool, message: String) -> void:

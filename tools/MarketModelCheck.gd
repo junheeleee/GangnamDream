@@ -16,7 +16,8 @@ extends Node
 ## coin and never sells reaches 30억 in about 1% of seeds and ends below the
 ## index saver at the median; a saver who rides a mania from its headline with
 ## half of the index and sells when fear/greed reaches 80 reaches 30억 in at
-## least twice that and ends at or above the index saver at the median.
+## least twice that. 835 E5 3: adding Gangnam bought with a loan early in a
+## boom, the whole skilled road ends at or above the index saver at the median.
 
 const INV := preload("res://systems/InvestmentSystem.gd")
 const FLOW := preload("res://systems/FullStoryFlow.gd")
@@ -27,7 +28,7 @@ const LEGACY_MONTHS := 24
 ## Demo-path fingerprint (fear/greed and four prices each month, seed 7),
 ## recorded on the engine before the repair.
 const LEGACY_PIN := "251eceb9612a5f2d52746a833e9bfaa1"
-const E5_SEEDS := 400
+const E5_SEEDS := 1000
 const E5_SAVE := 1_250_000.0
 const E5_OPEN_MONTH := 13
 const E5_TARGET := 3_000_000_000.0
@@ -46,6 +47,8 @@ func _ready() -> void:
 	print("MARKET_E5_ROAD allin_30=%.3f reader_30=%.3f allin_med=%.2f reader_med=%.2f index_med=%.2f reader_5=%.2f" % [
 		e5["allin_30"], e5["reader_30"], e5["allin_med"] / 1e8, e5["reader_med"] / 1e8, e5["index_med"] / 1e8,
 		e5["reader_5"]])
+	print("MARKET_E5_ROTATOR rotator_30=%.3f rotator_5=%.2f rotator_med=%.2f" % [
+		e5["rotator_30"], e5["rotator_5"], e5["rotator_med"] / 1e8])
 	_check_main_game_boom()
 	if not _failures.is_empty():
 		for failure in _failures:
@@ -153,6 +156,7 @@ func _full_run_stats() -> Dictionary:
 func _crypto_road_stats() -> Dictionary:
 	var allin_end: Array = []
 	var reader_end: Array = []
+	var rotator_end: Array = []
 	var index_end: Array = []
 	for s in range(E5_SEEDS):
 		seed(5000 + s)
@@ -163,6 +167,9 @@ func _crypto_road_stats() -> Dictionary:
 		var reader_meme := 0.0
 		var reader_index := 0.0
 		var index_units := 0.0
+		# 835 E5 3: the reader who also moves into Gangnam with a loan early in
+		# a boom and sells when the regulation headline ends it.
+		var rot := {"cash": 0.0, "meme": 0.0, "index": 0.0, "home": 0.0, "loan": 0.0}
 		for m in range(MONTHS):
 			var meme := float(GameState.market_prices.get("meme_coin", 1.0))
 			var sp := float(GameState.market_prices.get("sp500", 1.0))
@@ -187,11 +194,16 @@ func _crypto_road_stats() -> Dictionary:
 					reader_meme = 0.0
 				reader_index += reader_cash * 0.997 / sp
 				reader_cash = 0.0
+				_rotate(rot, mania, fear_greed, meme, sp)
+			else:
+				rot["cash"] = float(rot["cash"]) + E5_SAVE
 			inv.process_month(NewsManager.generate_monthly_news())
 		var meme_end := float(GameState.market_prices.get("meme_coin", 0.0))
 		var sp_end := float(GameState.market_prices.get("sp500", 0.0))
 		allin_end.append(allin_cash + allin_meme * meme_end)
 		reader_end.append(reader_cash + reader_meme * meme_end + reader_index * sp_end)
+		rotator_end.append(float(rot["cash"]) + float(rot["meme"]) * meme_end + float(rot["index"]) * sp_end
+			+ float(rot["home"]) * float(GameState.market_prices.get("gangnam_share", 0.0)) - float(rot["loan"]))
 		index_end.append(index_units * sp_end)
 		inv.queue_free()
 	GameState.flags.erase(FLOW.STATE_KEY)
@@ -200,6 +212,8 @@ func _crypto_road_stats() -> Dictionary:
 	var e5 := {
 		"allin_30": share.call(allin_end, E5_TARGET), "reader_30": share.call(reader_end, E5_TARGET),
 		"reader_5": share.call(reader_end, 500_000_000.0),
+		"rotator_30": share.call(rotator_end, E5_TARGET), "rotator_5": share.call(rotator_end, 500_000_000.0),
+		"rotator_med": _median(rotator_end),
 		"allin_med": _median(allin_end), "reader_med": _median(reader_end), "index_med": _median(index_end),
 	}
 	# Design target: all-in at most 1%, a reader 5-10% (835 E5, [첫 실행 재조정]).
@@ -208,8 +222,42 @@ func _crypto_road_stats() -> Dictionary:
 	_expect(e5["reader_30"] >= 0.025, "mania reader reaches 30억 in only %.3f of seeds (min 0.025)" % e5["reader_30"])
 	_expect(e5["reader_30"] >= 2.0 * e5["allin_30"], "reading pays only %.3f vs all-in %.3f" % [e5["reader_30"], e5["allin_30"]])
 	_expect(e5["allin_med"] < e5["index_med"], "meme all-in median %.0f not below index %.0f" % [e5["allin_med"], e5["index_med"]])
-	_expect(e5["reader_med"] >= e5["index_med"], "mania reader median %.0f below index %.0f" % [e5["reader_med"], e5["index_med"]])
+	# The whole skilled road (read the mania, then Gangnam with a loan in a boom)
+	# beats the index saver at the median and reaches 30억 at least twice as
+	# often as the all-in (835 E5 3). The mania reader alone gives up some median.
+	_expect(e5["rotator_med"] >= e5["index_med"], "skilled road median %.0f below index %.0f" % [e5["rotator_med"], e5["index_med"]])
+	_expect(e5["rotator_30"] >= 2.0 * e5["allin_30"], "the skilled road pays only %.3f vs all-in %.3f" % [e5["rotator_30"], e5["allin_30"]])
 	return e5
+
+
+## One month of the rotator: savings in, interest out, the mania read as the
+## reader does, then Gangnam with a loan early in a boom, sold when it ends.
+func _rotate(rot: Dictionary, mania: Dictionary, fear_greed: int, meme: float, sp: float) -> void:
+	var home_price := float(GameState.market_prices.get("gangnam_share", 1.0))
+	var boom: Dictionary = GameState.market_context.get("gangnam_boom", {})
+	rot["cash"] = float(rot["cash"]) + E5_SAVE - float(rot["loan"]) * 0.004
+	if bool(mania.get("active", false)) and fear_greed < 80:
+		rot["cash"] = float(rot["cash"]) + float(rot["index"]) * 0.5 * sp * 0.995
+		rot["index"] = float(rot["index"]) * 0.5
+		rot["meme"] = float(rot["meme"]) + maxf(0.0, float(rot["cash"])) * 0.997 / meme
+		rot["cash"] = minf(0.0, float(rot["cash"]))
+	elif float(rot["meme"]) > 0.0 and (fear_greed >= 80 or not bool(mania.get("active", false))):
+		rot["cash"] = float(rot["cash"]) + float(rot["meme"]) * meme * 0.995
+		rot["meme"] = 0.0
+	if float(rot["home"]) > 0.0 and not bool(boom.get("active", false)):
+		rot["cash"] = float(rot["cash"]) + float(rot["home"]) * home_price * 0.99 - float(rot["loan"])
+		rot["home"] = 0.0
+		rot["loan"] = 0.0
+	elif float(rot["home"]) == 0.0 and bool(boom.get("active", false)) and int(boom.get("months", 0)) < 4:
+		var own := float(rot["cash"]) + float(rot["index"]) * sp * 0.995
+		rot["index"] = 0.0
+		if own > 0.0:
+			rot["loan"] = own * 2.0
+			rot["home"] = own * 3.0 * 0.99 / home_price
+			rot["cash"] = 0.0
+	if float(rot["cash"]) > 0.0:
+		rot["index"] = float(rot["index"]) + float(rot["cash"]) * 0.997 / sp
+		rot["cash"] = 0.0
 
 
 ## ORDER-835 E5 2: with the phase hidden, a saver who reads only the chart
