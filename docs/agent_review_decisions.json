@@ -21,6 +21,40 @@
   },
   "decisions": [
     {
+      "id": "monthly-recall-receipts-51fcf13-agent-final",
+      "delegation_id": "user-2026-09-09-codex-game-quality",
+      "decided_at": "2026-11-30",
+      "decided_by": "Codex /root/metric_review (independent Godot save, scheduling and time-window review)",
+      "authority": "user_delegated_agent_final",
+      "scope": "work_unit",
+      "unit_id": "ORDER-837-B2-recall-receipts",
+      "subject": {
+        "kind": "source",
+        "commit": "51fcf1312a04a4678c727eb4b87c936af0bf4bd3",
+        "tree": "8570a9342ec95deb0c047aa3fc7f272275e4e1fd",
+        "manifest_sha256": null
+      },
+      "verdict": "GO",
+      "evidence": [
+        {
+          "kind": "source_review",
+          "path": "docs/agent_reviews/monthly-recall-receipts-20261130.json",
+          "sha256": "537481c47107ba28dddebcf3a129daca2d4d4b964e61db2076aacb86a0c3702e"
+        }
+      ],
+      "unobserved": [
+        "native_reader",
+        "human_playtest",
+        "physical_controller_feel",
+        "all_18_current_full_runs",
+        "post_merge_pr51_capture"
+      ],
+      "record": {
+        "path": "docs/agent_reviews/monthly-recall-receipts-20261130.json",
+        "sha256": "537481c47107ba28dddebcf3a129daca2d4d4b964e61db2076aacb86a0c3702e"
+      }
+    },
+    {
       "id": "controller-ui-1e65fed-agent-final",
       "delegation_id": "user-2026-09-09-codex-game-quality",
       "decided_at": "2026-11-30",
