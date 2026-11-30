@@ -4478,6 +4478,9 @@
         "study_type": 0
       },
       "race_bets_per_visit": 1,
+      "never_choose_flags": [
+        "daeun_chose_her"
+      ],
       "main_action_priority": [
         "contact",
         "rest",
@@ -4567,6 +4570,9 @@
         "study_type": 0
       },
       "race_bets_per_visit": 1,
+      "never_choose_flags": [
+        "daeun_chose_her"
+      ],
       "main_action_priority": [
         "contact",
         "rest",
@@ -4656,6 +4662,9 @@
         "study_type": 0
       },
       "race_bets_per_visit": 1,
+      "never_choose_flags": [
+        "daeun_chose_her"
+      ],
       "main_action_priority": [
         "contact",
         "rest",

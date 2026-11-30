@@ -137,7 +137,10 @@ ROMANCE_POLICIES = {
                           cast_weights={"daeun": 3.0, "jiyeon": -2.0}),
     "romance_jiyeon": dict(POLICIES["people"], description="연애: 지연을 쫓는다(841 M1)",
                            keyword_weights=dict(_ROMANCE_WORDS, **{"지연": 3.0, "jiyeon": 3.0, "다은": -2.0, "daeun": -2.0}),
-                           cast_weights={"jiyeon": 3.0, "daeun": -2.0}),
+                           cast_weights={"jiyeon": 3.0, "daeun": -2.0},
+                           # M22 gives Daeun the route when she qualifies; a player
+                           # chasing Jiyeon lets her go there (841 M2).
+                           never_choose_flags=["daeun_chose_her"]),
 }
 
 
