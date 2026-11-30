@@ -221,6 +221,8 @@ func _build_ui() -> void:
 	_list_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_list_box.add_theme_constant_override("separation", 4)
 	scroll.add_child(_list_box)
+	# Keep the selected row in view when the warning or headlines grow.
+	scroll.get_v_scroll_bar().changed.connect(_reveal_focused_asset, CONNECT_DEFERRED)
 
 	# 토스트
 	_toast = Label.new()
