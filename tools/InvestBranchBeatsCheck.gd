@@ -147,7 +147,9 @@ func _check_years_three_four() -> void:
 	_expect(BEATS.take_scene(_gate(), 110, "officetel", {}, {}, _always, data,
 			{"route_lean": "unorthodox"}) == "unorthodox_gray_zone_tip"
 			and BEATS.take_scene(_gate(), 110, "officetel", {}, {}, _always, data,
-			{"route_lean": "orthodox"}) == "orthodox_institutional_access"
+			{"route_lean": "orthodox", "reputation": 10}) == "orthodox_institutional_access"
+			and BEATS.take_scene(_gate(), 110, "officetel", {}, {}, _always, data,
+			{"route_lean": "orthodox", "reputation": 9}) == ""
 			and BEATS.take_scene(_gate(), 110, "officetel", {}, {}, _always, data, {}) == "",
 		"the gray tip and the PB door do not follow which way the run leaned")
 	var crash: Array = DataRegistry.find_event("market_crash_panic").get("choices", [])

@@ -726,6 +726,8 @@
     "cooldown": 999,
     "choices": [
       {
+        "conditions": {"min_social_skill": 50},
+        "skill_blocked_cue": "quote",
         "text": "받는다. 이번엔 단가를 올린다",
         "effects": {
           "money": 500000,

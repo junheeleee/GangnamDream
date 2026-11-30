@@ -301,9 +301,17 @@ func chapter5_causal_ingress_available(event_id: String) -> bool:
 	return CHAPTER5_CAUSAL_ROUTE.ingress_available(
 		chapter5_causal_state, event_id, turn)
 
+# A receipt remains valid after the player's abilities change on a later week.
+func _chapter5_action_blocked(event_id: String, index: int) -> bool:
+	if chapter5_causal_selected_choice(event_id) >= 0 or not _full_story_run():
+		return false
+	var choices: Array = DataRegistry.find_event(event_id).get("choices", [])
+	return index >= 0 and index < choices.size() and story_choice_condition_blocked(choices[index])
+
+
 func chapter5_causal_choice_available(
 		event_id: String, choice_index: int) -> bool:
-	if not chapter5_causal_product_path_available():
+	if not chapter5_causal_product_path_available() or _chapter5_action_blocked(event_id, choice_index):
 		return false
 	return CHAPTER5_CAUSAL_ROUTE.choice_commit_available(
 		chapter5_causal_state, event_id, choice_index, turn)
@@ -317,6 +325,9 @@ func record_chapter5_causal_choice(
 			"idempotent": false,
 			"state": chapter5_causal_state.duplicate(true),
 		}
+	if _chapter5_action_blocked(event_id, choice_index):
+		return {"ok": false, "error": "choice_condition_unmet", "idempotent": false,
+			"state": chapter5_causal_state.duplicate(true)}
 	# Keep entry lock + authored receipt one atomic callback. MainGame normally
 	# binds the entry before display, but direct QA/mod calls may arrive here
 	# first; a bad event/index must not leave even a route identity behind.
@@ -1949,8 +1960,8 @@ func _chapter4_bill_payment_available(event: Dictionary, choice: Dictionary) -> 
 	return is_finite(cash) and floor(cash) == cash and cash >= 487300.0
 
 
-## Story body gates reuse the same inclusive thresholds as event routing.
-func body_choice_blocked(choice: Dictionary) -> bool:
+## Authored story actions reuse the same inclusive thresholds as event routing.
+func story_choice_condition_blocked(choice: Dictionary) -> bool:
 	if not choice.has("conditions") or not _full_story_run():
 		return false
 	var conditions: Variant = choice.get("conditions")
@@ -1965,7 +1976,7 @@ func choice_available(event: Variant, choice: Variant) -> bool:
 	if not event is Dictionary or not choice is Dictionary:
 		return false
 	var authored: Dictionary = choice
-	if body_choice_blocked(authored):
+	if story_choice_condition_blocked(authored):
 		return false
 	if not _chapter4_bill_payment_available(event, authored):
 		return false

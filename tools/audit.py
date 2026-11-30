@@ -682,7 +682,7 @@ DIRECTION_VALUES = {
 LIVING_SCENE_KEYS = {"effect", "intensity", "blur_px", "memory"}
 LIVING_SCENE_EFFECTS = {"none", "rain", "snow", "memory", "city_light", "fireworks"}
 # apply_choice()가 실제로 처리하는 선택지 키 + 주석용 키
-CHOICE_KEYS = {"text", "text_if_moral", "conditions", "body_blocked_cue", "effects", "flags", "follow_up_event",
+CHOICE_KEYS = {"text", "text_if_moral", "conditions", "body_blocked_cue", "skill_blocked_cue", "effects", "flags", "follow_up_event",
                "follow_up_requires_flags", "result_text",
                "result_cg", "result_cg_reveal_paragraph", "result_background", "result_ambience",
                "result_portrait",
@@ -1014,17 +1014,25 @@ def check_event_keys():
                 for k in ch.keys():
                     if k not in CHOICE_KEYS:
                         warn('%s  [%s] 선택지%d 모르는 키 "%s"' % (rel(p), eid, ci, k))
-                if "conditions" in ch or "body_blocked_cue" in ch:
+                if "conditions" in ch or "body_blocked_cue" in ch or "skill_blocked_cue" in ch:
+                    skill_gate = "skill_blocked_cue" in ch
+                    allowed = ({"min_intelligence", "min_social_skill", "min_reputation", "min_investment_skill"}
+                               if skill_gate else {"min_health", "min_mental"})
+                    cue = ch.get("skill_blocked_cue" if skill_gate else "body_blocked_cue")
                     conditions = ch.get("conditions")
-                    if (not isinstance(conditions, dict) or len(conditions) != 1
-                            or not set(conditions) <= {"min_health", "min_mental"}
-                            or not all(type(value) is int and 1 <= value <= 100
-                                       for value in conditions.values())
-                            or not isinstance(ch.get("body_blocked_cue"), str)
-                            or not ch["body_blocked_cue"].strip()
+                    bounds = dict(conditions) if isinstance(conditions, dict) else {}
+                    cash = bounds.pop("min_money", None)
+                    buy = ch.get("market_buy", {})
+                    if (len(bounds) != 1 or not set(bounds) <= allowed
+                            or not all(type(value) is int and 1 <= value <= 100 for value in bounds.values())
+                            or (isinstance(conditions, dict) and "min_money" in conditions and (
+                                not isinstance(buy, dict) or type(cash) is not int
+                                or cash <= 0 or cash != buy.get("amount")))
+                            or (skill_gate and "body_blocked_cue" in ch)
+                            or not isinstance(cue, str) or not cue.strip()
                             or not any(isinstance(other, dict) and not other.get("conditions")
                                        for other in event_choices)):
-                        err(f"{rel(p)} [{eid}] choice {ci} has an invalid body gate or no alternative")
+                        err(f"{rel(p)} [{eid}] choice {ci} has an invalid story action condition or no alternative")
                 if "choice_kind" in ch:
                     choice_kind = ch.get("choice_kind")
                     if choice_kind not in CHOICE_KINDS:

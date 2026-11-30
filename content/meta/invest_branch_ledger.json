@@ -69,6 +69,7 @@
     },
     {
       "event_id": "orthodox_institutional_access",
+      "min_reputation": 10,
       "min_week": 105,
       "max_week": 190,
       "route_lean": "orthodox"

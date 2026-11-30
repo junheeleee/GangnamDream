@@ -265,7 +265,9 @@
         },
         "flags": [
           "freelance_started"
-        ]
+        ],
+        "deferred_follow_up": "callback_freelance_second_client",
+        "deferred_delay": 8
       },
       {
         "text": "조금 더 준비되면 하겠다고 한다.  (완벽주의 / 기회 놓침)",

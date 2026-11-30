@@ -7188,6 +7188,7 @@ func _full_story_invest_beat_id() -> String:
 		{},
 		{
 			"market_cycle": str(GameState.market_context.get("cycle", "neutral")),
+			"reputation": int(GameState.reputation),
 			"cast_stages": {"sangchul": GameState.get_cast_stage("sangchul")},
 			"route_lean": lean,
 		})

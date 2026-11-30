@@ -200,18 +200,3 @@ static func overdue_scene(flags: Dictionary, values: Dictionary, turn: int,
 			state["last"] = last
 	flags[STATE_FLAG] = state
 	return chosen
-
-
-static func blocked_choice_line(cue: String) -> String:
-	match cue:
-		"notebook": return LocaleManager.ui("펜을 쥔 손이 자꾸 펴졌다.", "His fingers kept loosening around the pen.")
-		"overnight_order": return LocaleManager.ui("호가를 읽고 나면 어느 줄이었는지 놓쳤다.", "He kept losing his place in the bids.")
-		"terminal": return LocaleManager.ui("신발 한 짝을 신고 현관에 주저앉았다.", "He got one shoe on and sat down in the doorway.")
-		"table": return LocaleManager.ui("잔을 입에 대고서야 비어 있는 줄 알았다.", "He brought the glass to his lips. It was empty.")
-		"registry": return LocaleManager.ui("턱을 괸 팔꿈치가 책상에서 미끄러졌다.", "His elbow slipped and his chin dropped toward the desk.")
-		"market": return LocaleManager.ui("금액을 나눠 적다 같은 칸에 두 번 썼다.", "Splitting up the order, he put two amounts in the same box.")
-		"dinner": return LocaleManager.ui("코트를 걸치고도 한참 문틀을 짚고 섰다.", "Coat on, he stood with a hand braced against the doorframe.")
-		"review": return LocaleManager.ui("부족액이 적힌 줄에서 자꾸 앞줄로 돌아갔다.", "His eyes kept slipping back a line above the shortfall.")
-		"sleep": return LocaleManager.ui("눈을 감았다 뜨니 화면이 꺼져 있었다.", "When he opened his eyes again, the screen had gone dark.")
-		"notebook_sum": return LocaleManager.ui("합계를 써 놓고도 계산기의 같은 키를 또 눌렀다.", "The total was already on the page. He pressed the same key again.")
-	return ""

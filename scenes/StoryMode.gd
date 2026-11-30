@@ -9510,8 +9510,7 @@ func _choice_effect_preview(choice: Dictionary) -> String:
 	return "  ".join(parts)
 
 func _blocked_choice_text(choice: Dictionary) -> String:
-	var cue := str(choice.get("body_blocked_cue", ""))
-	var line := preload("res://systems/BodyBandScenes.gd").blocked_choice_line(cue)
+	var line := preload("res://systems/StoryChoiceConditions.gd").blocked_line(choice)
 	return "%s  ·  %s" % [_fmt(str(choice.get("text", ""))), line]
 
 func _show_choices():
@@ -9570,7 +9569,7 @@ func _show_choices():
 	if not _read_only_replay:
 		for i in choices.size():
 			var ch: Dictionary = choices[i]
-			if not GameState.body_choice_blocked(ch):
+			if not GameState.story_choice_condition_blocked(ch):
 				continue
 			var reason := Label.new()
 			reason.name = "BodyBlockedChoice"

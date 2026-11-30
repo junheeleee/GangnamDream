@@ -105,6 +105,7 @@ func _ready() -> void:
 	_check_unorthodox_before_career()
 	_check_balanced_before_career()
 	_check_plain_career_fallback()
+	_check_body_choice_endings()
 	if not _failures.is_empty():
 		for failure in _failures:
 			push_error("ENDING_ROUTE_IDENTITY_CHECK_FAIL " + failure)
@@ -795,6 +796,41 @@ func _check_plain_career_fallback() -> void:
 	GameState.route_unorthodox = 0
 	_set_tier_four_job()
 	_expect_route("plain career", "career_climber")
+
+func _check_body_choice_endings() -> void:
+	# Replay the actual warning choices from immediately before collapse.
+	for axis in ["health", "mental"]:
+		_prepare_case(34)
+		var id := "health_burnout_signal" if axis == "health" else "health_mental_burnout_signal"
+		GameState.set(axis, 3 if axis == "health" else 4)
+		var scene: Dictionary = DataRegistry.find_event(id)
+		if not GameState.apply_choice(scene, scene.choices[1]):
+			_failures.append(id + " did not settle the strain choice")
+		_expect_route(id, "burnout" if axis == "health" else "mental_break")
+
+	_prepare_case(37)
+	GameState.health = 39
+	GameState.mental = 56
+	GameState.relationships = [{"id": "friend"}]
+	var rest: Dictionary = DataRegistry.find_event("health_sleep_debt")
+	for year in range(5):
+		GameState.turn = year * 48 + 36
+		GameState.apply_choice(rest, rest.choices[0])
+		for week in range(GameState.turn, GameState.turn + 6):
+			var gain := preload("res://systems/BodyTide.gd").take_week(GameState.flags, week, GameState.event_log)
+			GameState.modify_stat("health", gain)
+	GameState.age = 38
+	_expect_route("rest in each year with a close relationship", "healthy_retirement")
+
+	for source in [["work_burnout_monday", 0], ["work_year_review", 2]]:
+		_prepare_case(37)
+		GameState.current_job = {"id": "job_01", "tier": 1}
+		var scene: Dictionary = DataRegistry.find_event(source[0])
+		GameState.apply_choice(scene, scene.choices[source[1]])
+		GameState.age = 38
+		_expect_route(str(source[0]), "career_burnout")
+	print("BODY_ENDING_ROUTES warning=2 rest_years=5 employed_sources=2 prepared=1")
+
 
 func _on_game_over(ending_id: String) -> void:
 	_received_endings.append(ending_id)

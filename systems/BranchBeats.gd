@@ -10,7 +10,7 @@ extends RefCounted
 ## Ledger keys: "gate_flag" (optional, every beat needs it), "min_gap_weeks",
 ## "beats": [{event_id, min_week, max_week, requires: [flag], requires_any: [flag], forbids: [flag],
 ##            housing, has_job, after, portfolio: true | "loss",
-##            min_addiction, max_addiction, market_cycle, pnl_ratio_below,
+##            min_addiction, max_addiction, min_reputation, market_cycle, pnl_ratio_below,
 ##            gamble_net_min, gamble_net_max (ctx "gamble_net", ORDER-840 G4),
 ##            cast_stage: {person, in: [stage]}, route_lean: "orthodox" | "unorthodox"}].
 ## `ctx`: {turn, housing, has_job, portfolio, prices, addiction, market_cycle,
@@ -86,6 +86,8 @@ static func _beat_ready(beat: Dictionary, flags: Dictionary, ctx: Dictionary, us
 	if beat.has("min_addiction") and addiction < int(beat["min_addiction"]):
 		return false
 	if beat.has("max_addiction") and addiction > int(beat["max_addiction"]):
+		return false
+	if beat.has("min_reputation") and int(ctx.get("reputation", 0)) < int(beat["min_reputation"]):
 		return false
 	if beat.has("market_cycle") and str(ctx.get("market_cycle", "")) != str(beat["market_cycle"]):
 		return false
