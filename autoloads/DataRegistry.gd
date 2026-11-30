@@ -301,47 +301,6 @@ const THOUGHT_TEXT_EN := {
 	},
 }
 
-const NEWS_TOPICS_EN := {
-	"korean_stocks": ["Hanseong Electronics", "Daehyeon Motor", "Daon", "KOSPI", "Korean blue chips", "battery stocks"],
-	"us_stocks": ["Nasdaq", "S&P 500", "Encore", "WindCore", "big tech", "growth stocks"],
-	"real_estate": ["Gangnam", "Seoul apartments", "jeonse market", "new districts", "redevelopment zones"],
-	"politics": ["tax policy", "financial regulation", "housing policy", "startup incentives", "crypto regulation"],
-	"social_trends": ["young investors", "salary workers", "side hustlers", "online communities", "retail traders"],
-	"ai_boom": ["AI chips", "data centers", "generative AI", "cloud infrastructure", "automation"],
-	"startup_culture": ["AI startups", "fintech startups", "Series A companies", "venture capital", "founder exits"],
-	"employment_crisis": ["job seekers", "IT hiring", "contract workers", "restructuring", "career switching"],
-	"cryptocurrency": ["Corecoin", "Novacoin", "altcoins", "crypto exchanges", "DeFi tokens"],
-	"market": ["markets", "risk assets", "investors", "asset prices", "the economy"],
-}
-
-const NEWS_HEADLINES_EN := {
-	"greed": [
-		"{topic} surges as retail money rushes back in",
-		"{topic} draws fresh institutional buying amid recovery hopes",
-		"Analysts raise targets for {topic} as momentum builds",
-	],
-	"fear": [
-		"{topic} sells off sharply as risk warnings spread",
-		"Regulatory pressure weighs on {topic}; investors turn cautious",
-		"{topic} hit by bad headlines as fear returns to the market",
-	],
-	"panic": [
-		"{topic} plunges in a broad panic; liquidity dries up",
-		"Emergency warnings spread around {topic} after sudden crash",
-		"{topic} faces forced selling as confidence collapses",
-	],
-	"euphoria": [
-		"{topic} mania returns as traders call it a new cycle",
-		"{topic} hits fresh highs; FOMO spreads across forums",
-		"Speculation explodes around {topic} after another record move",
-	],
-	"neutral": [
-		"{topic} remains mixed as investors wait for clearer signals",
-		"Debate grows over whether {topic} is opportunity or bubble",
-		"Market watches {topic} while volatility stays elevated",
-	],
-}
-
 var events: Array = []
 var events_by_id: Dictionary = {}
 var event_english_titles_by_id: Dictionary = {}
@@ -472,7 +431,7 @@ func reload():
 			_apply_endings_overlay(lang)
 	news_templates = _load_array(NEWS_PATH)
 	if lang != "ko":
-		_apply_news_en_overlay()
+		_apply_catalog_en_overlay(news_templates, _load_dict("res://locale/news_en.json"))
 		_apply_catalog_locale_overlay(news_templates, target_catalog, "news")
 	_apply_catalog_presets(news_templates, "news_templates")
 	default_meta = _load_dict(META_PATH)
@@ -1305,19 +1264,6 @@ func _apply_catalog_en_overlay(rows: Array, overlay: Dictionary) -> void:
 		for key in data:
 			row[key] = data[key]
 		rows[i] = row
-
-func _apply_news_en_overlay() -> void:
-	for i in range(news_templates.size()):
-		if not news_templates[i] is Dictionary:
-			continue
-		var row: Dictionary = (news_templates[i] as Dictionary).duplicate(true)
-		var category := str(row.get("category", "market"))
-		var sentiment := str(row.get("sentiment", "neutral"))
-		var topics: Array = NEWS_TOPICS_EN.get(category, NEWS_TOPICS_EN["market"])
-		var templates: Array = NEWS_HEADLINES_EN.get(sentiment, NEWS_HEADLINES_EN["neutral"])
-		row["topics"] = topics.duplicate(true)
-		row["headline"] = str(templates[i % templates.size()])
-		news_templates[i] = row
 
 func _contains_hangul(text: String) -> bool:
 	for i in range(text.length()):

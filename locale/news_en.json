@@ -1,0 +1,950 @@
+{
+  "news_001": {
+    "headline": "Foreign investors turn net buyers of {topic}, lifting hopes for a KOSPI rebound",
+    "topics": [
+      "Hanseong Electronics",
+      "Haesol Semiconductor",
+      "Nuri Battery",
+      "Daehyeon Motor",
+      "Onnuri",
+      "Daon",
+      "Donghae Steel"
+    ]
+  },
+  "news_002": {
+    "headline": "Institutions raise their exposure to {topic} as bets on AI spread",
+    "topics": [
+      "Encore",
+      "WindCore",
+      "SearchOne",
+      "Evermarket Cloud",
+      "Linkverse",
+      "ArcChip",
+      "Orca"
+    ]
+  },
+  "news_003": {
+    "headline": "Apartment prices in {topic} jump ₩100 million in a month, reviving fears of panic buying",
+    "topics": [
+      "Gangnam-gu",
+      "Seocho-gu",
+      "Songpa-gu",
+      "Banpo",
+      "Daechi-dong",
+      "Jamsil",
+      "Dogok-dong"
+    ]
+  },
+  "news_004": {
+    "headline": "Industry pushes back as government announces tighter rules on {topic}",
+    "topics": [
+      "digital assets",
+      "property speculation",
+      "foreign investment",
+      "platform monopolies",
+      "investment income tax",
+      "corporate tax",
+      "short-term trading"
+    ]
+  },
+  "news_005": {
+    "headline": "More {topic} post screenshots of their investment gains on social media",
+    "topics": [
+      "young adults",
+      "workers in their twenties and thirties",
+      "student investors",
+      "employees in their thirties",
+      "heavily leveraged buyers",
+      "first-time stock investors",
+      "new hires"
+    ]
+  },
+  "news_006": {
+    "headline": "Shares in AI suppliers rally together after the unveiling of {topic}",
+    "topics": [
+      "next-generation conversational AI",
+      "Hanseong AI Model 2",
+      "Onnuri AI 2",
+      "a rival chatbot model",
+      "SearchOne AI Ultra",
+      "WindCore's enterprise AI assistant",
+      "a video-generation model"
+    ]
+  },
+  "news_007": {
+    "headline": "A ₩120 billion Series C puts {topic} within reach of unicorn status",
+    "topics": [
+      "an AI startup",
+      "a rising fintech company",
+      "a biotech venture",
+      "a mobility startup",
+      "an education technology firm",
+      "a food technology startup",
+      "a legal technology company"
+    ]
+  },
+  "news_008": {
+    "headline": "IT employers see more than 30 applicants per opening after adopting {topic}",
+    "topics": [
+      "rolling recruitment",
+      "blind hiring",
+      "AI skills assessments",
+      "role-based hiring",
+      "portfolio reviews",
+      "code repository résumés",
+      "coding tests"
+    ]
+  },
+  "news_009": {
+    "headline": "{topic} jumps 22% in a day. Traders split over whether the rally will last",
+    "topics": [
+      "Corecoin",
+      "Novacoin",
+      "FastChain",
+      "Remitcoin",
+      "Memecoin",
+      "Research Coin",
+      "Subnet Coin"
+    ]
+  },
+  "news_010": {
+    "headline": "Earnings miss at {topic} as operating profit falls 37%",
+    "topics": [
+      "Hanseong Electronics",
+      "Haesol Semiconductor",
+      "Daon",
+      "Daehyeon Motor",
+      "Nuri Battery",
+      "Hanul Bio",
+      "Daeyang Shipping"
+    ]
+  },
+  "news_011": {
+    "headline": "Hawkish Fed remarks rattle {topic} as the ten-year Treasury yield tops 4.8%",
+    "topics": [
+      "the Nasdaq",
+      "the S&P 500",
+      "the Dow",
+      "Bolton",
+      "Orca",
+      "big tech",
+      "growth stocks"
+    ]
+  },
+  "news_012": {
+    "headline": "Asking prices at {topic} jump after officials ease safety reviews for redevelopment",
+    "topics": [
+      "Seongwon Apartments",
+      "Jamsil Hanbit Complex",
+      "Gaepo Green Complex",
+      "Mokdong Hanbit Town",
+      "Sanggye Green Town",
+      "Apgujeong River Town",
+      "Jamsil Park Town"
+    ]
+  },
+  "news_013": {
+    "headline": "Market welcomes cross-party tax relief deal covering {topic}",
+    "topics": [
+      "investment by young adults",
+      "higher ISA limits",
+      "a delay in crypto taxes",
+      "property acquisition tax",
+      "startup investment",
+      "R&D tax credits",
+      "income tax relief"
+    ]
+  },
+  "news_014": {
+    "headline": "“Is it too late to buy?” Nervous investors crowd {topic}",
+    "topics": [
+      "property forums",
+      "stock discussion boards",
+      "open crypto chats",
+      "personal finance forums",
+      "workplace message boards",
+      "investing video comments",
+      "property app reviews"
+    ]
+  },
+  "news_015": {
+    "headline": "Power demand from {topic} surges. Who will cover the data centre bill?",
+    "topics": [
+      "AI data centres",
+      "chatbot servers",
+      "cloud infrastructure",
+      "chip factories",
+      "Encore GPU clusters",
+      "Hanseong's AI facilities",
+      "Onnuri data centres"
+    ]
+  },
+  "news_016": {
+    "headline": "Higher rates and scarce venture funding push {topic} to close",
+    "topics": [
+      "a fashion technology firm",
+      "an online-to-offline platform",
+      "a lodging app",
+      "a delivery startup",
+      "an online retail startup",
+      "a content startup",
+      "an AI chatbot service"
+    ]
+  },
+  "news_017": {
+    "headline": "Major employers expand {topic} as annual graduate recruitment gives way to rolling hires",
+    "topics": [
+      "restructuring",
+      "staff cuts",
+      "voluntary retirement",
+      "voluntary severance offers",
+      "early retirement",
+      "fixed-term hiring",
+      "outsourcing"
+    ]
+  },
+  "news_018": {
+    "headline": "Hack hits {topic}. Customers lose ₩80 billion in assets",
+    "topics": [
+      "Coinmaru",
+      "BitHouse",
+      "OneCoin Exchange",
+      "CoinGate",
+      "an overseas exchange",
+      "a DeFi protocol",
+      "an NFT marketplace"
+    ]
+  },
+  "news_019": {
+    "headline": "Retail holders protest as short sellers target {topic}",
+    "topics": [
+      "Daon",
+      "Nuri Battery",
+      "Daon Bank",
+      "Hanul Bio",
+      "GreenCell",
+      "KOSDAQ biotech stocks",
+      "rechargeable battery stocks"
+    ]
+  },
+  "news_020": {
+    "headline": "Growth or a bubble? Wall Street debates a valuation of 45 times earnings for {topic}",
+    "topics": [
+      "Encore",
+      "Bolton",
+      "a data analytics giant",
+      "a cloud data firm",
+      "a cybersecurity group",
+      "an electric truck startup",
+      "CoreDesign"
+    ]
+  },
+  "news_021": {
+    "headline": "Tenants in {topic} turn to monthly rent as lump-sum jeonse listings dry up",
+    "topics": [
+      "Seoul",
+      "southern Seoul",
+      "Mapo-gu",
+      "Yongsan-gu",
+      "Seongdong-gu",
+      "Nowon-gu",
+      "Gangseo-gu"
+    ]
+  },
+  "news_022": {
+    "headline": "Markets hold back as lawmakers delay the budget for {topic}",
+    "topics": [
+      "welfare expansion",
+      "defence spending",
+      "infrastructure investment",
+      "youth support",
+      "chip subsidies",
+      "renewable energy",
+      "education"
+    ]
+  },
+  "news_023": {
+    "headline": "Early retirement divides {topic} between extreme saving and aggressive investing",
+    "topics": [
+      "workers in their twenties and thirties",
+      "millennials",
+      "Gen Z workers",
+      "newlyweds",
+      "employees in their forties",
+      "freelancers",
+      "single-person households"
+    ]
+  },
+  "news_024": {
+    "headline": "Korean conglomerates announce major investment in {topic}. Chip and HBM shares rise",
+    "topics": [
+      "AI chips",
+      "HBM production",
+      "AI infrastructure",
+      "partnerships with Encore",
+      "AI data centres",
+      "next-generation foundries",
+      "AI chip research"
+    ]
+  },
+  "news_025": {
+    "headline": "Shares in {topic} climb 84% from their opening price on debut",
+    "topics": [
+      "an AI chip startup",
+      "a biotech unicorn",
+      "a fintech company",
+      "a mobility startup",
+      "an education technology firm",
+      "a robotics company",
+      "a blockchain company"
+    ]
+  },
+  "news_026": {
+    "headline": "Broad youth unemployment nears 22% as {topic} drives more people to give up the job hunt",
+    "topics": [
+      "a shrinking jobs market",
+      "the fallout from restructuring",
+      "AI displacement",
+      "the spread of unpaid internships",
+      "escalating qualification requirements",
+      "the end of annual recruitment",
+      "the growth of platform work"
+    ]
+  },
+  "news_027": {
+    "headline": "Government tightens oversight of {topic} as real-name crypto accounts and broader taxation approach",
+    "topics": [
+      "digital assets",
+      "Corecoin",
+      "Novacoin",
+      "altcoins",
+      "NFTs",
+      "play-to-earn tokens",
+      "stablecoins"
+    ]
+  },
+  "news_028": {
+    "headline": "Foreign investors cut exposure to {topic} as the won passes 1,450 to the dollar",
+    "topics": [
+      "the KOSPI",
+      "the KOSDAQ",
+      "Hanseong Electronics",
+      "Haesol Semiconductor",
+      "Korean equities",
+      "foreign-held shares",
+      "blue-chip stocks"
+    ]
+  },
+  "news_029": {
+    "headline": "{topic} announces a stock split. Shares jump after hours on hopes of retail buying",
+    "topics": [
+      "Encore",
+      "Orca",
+      "Bolton",
+      "SearchOne",
+      "Evermarket",
+      "WindCore",
+      "a value-investing holding company"
+    ]
+  },
+  "news_030": {
+    "headline": "High rates bring trading in {topic} to a standstill",
+    "topics": [
+      "Seoul apartments",
+      "capital-region property",
+      "northern Seoul apartments",
+      "Gyeonggi apartments",
+      "Incheon apartments",
+      "new-town apartments",
+      "public development sites"
+    ]
+  },
+  "news_031": {
+    "headline": "Seoul and Washington deepen cooperation on {topic}, raising hopes for foreign investment",
+    "topics": [
+      "chip supply chains",
+      "defence exports",
+      "the battery industry",
+      "joint AI research",
+      "financial policy",
+      "green technology",
+      "space development"
+    ]
+  },
+  "news_032": {
+    "headline": "Finance channels multiply among {topic}. A million subscribers and a billion won a year become the dream",
+    "topics": [
+      "young adults",
+      "investors in their twenties and thirties",
+      "workers with side jobs",
+      "homemakers who invest",
+      "university students",
+      "freelancers",
+      "people juggling several jobs"
+    ]
+  },
+  "news_033": {
+    "headline": "Debate over {topic} leaves companies facing uncertain rules",
+    "topics": [
+      "copyright in AI-generated work",
+      "penalties for deepfakes",
+      "AI hiring discrimination",
+      "liability for self-driving cars",
+      "medical AI regulation",
+      "limits on chatbot financial advice",
+      "AI use of personal data"
+    ]
+  },
+  "news_034": {
+    "headline": "Tech downturn hits {topic} with a 30% staff cut",
+    "topics": [
+      "SearchOne Korea",
+      "Linkverse Korea",
+      "Daon",
+      "Onnuri",
+      "Baro Market",
+      "Hankki Delivery",
+      "MoaPay"
+    ]
+  },
+  "news_035": {
+    "headline": "Applicants turn back to government and public-sector jobs amid {topic}",
+    "topics": [
+      "economic uncertainty",
+      "the threat of AI displacement",
+      "tech layoffs",
+      "a prolonged jobs slump",
+      "a funding drought for startups",
+      "insecure platform work",
+      "a high-rate recession"
+    ]
+  },
+  "news_036": {
+    "headline": "{topic} rallies on hopes for more Corecoin spot ETF approvals",
+    "topics": [
+      "Novacoin",
+      "FastChain",
+      "Remitcoin",
+      "the altcoin market",
+      "the DeFi token market",
+      "the layer-two token market",
+      "the market for BTC-linked coins"
+    ]
+  },
+  "news_037": {
+    "headline": "{topic} sets a 52-week high. Investors weigh taking profits against buying more",
+    "topics": [
+      "Hanseong Electronics",
+      "Daehyeon Motor",
+      "Hangang Financial",
+      "Haesol Energy",
+      "Nuri Chemical",
+      "Donghae Steel Holdings",
+      "Haneul Defence"
+    ]
+  },
+  "news_038": {
+    "headline": "Selling hits {topic} as US inflation surprises to the upside. Nasdaq falls 3.2%",
+    "topics": [
+      "the Nasdaq",
+      "the S&P 500",
+      "Bolton",
+      "Linkverse",
+      "StreamBox",
+      "Encore",
+      "big tech"
+    ]
+  },
+  "news_039": {
+    "headline": "New apartments in {topic} draw 389 applicants for every unit",
+    "topics": [
+      "Gangnam's station districts",
+      "Pangyo Techno Valley",
+      "Dongtan 2 New Town",
+      "Wirye New Town",
+      "Magok",
+      "Gwanggyo New Town",
+      "Geomdan New Town"
+    ]
+  },
+  "news_040": {
+    "headline": "Election pledges on {topic} draw warnings over the public finances",
+    "topics": [
+      "basic income for young adults",
+      "debt forgiveness",
+      "a mandatory four-day week",
+      "a sharp minimum wage increase",
+      "free healthcare for everyone",
+      "repealing redevelopment rules",
+      "a property market freeze"
+    ]
+  },
+  "news_041": {
+    "headline": "Interest bills of ₩2 million a month weigh on {topic}",
+    "topics": [
+      "young homeowners",
+      "newlyweds who borrowed to the limit",
+      "panic buyers in their thirties",
+      "property investors",
+      "mortgage borrowers",
+      "high-interest borrowers",
+      "buyers relying on tenants' jeonse deposits"
+    ]
+  },
+  "news_042": {
+    "headline": "Big tech's contest over {topic} could bring more orders to Korean suppliers",
+    "topics": [
+      "AI chip leadership",
+      "HBM capacity",
+      "AI model performance",
+      "cloud AI services",
+      "edge AI devices",
+      "AI security tools",
+      "AI corporate tax policy"
+    ]
+  },
+  "news_043": {
+    "headline": "Cross-border buyout of {topic} gives founders an exit worth tens of billions of won",
+    "topics": [
+      "an AI startup",
+      "a healthcare app",
+      "a fintech company",
+      "a mobility platform",
+      "a software subscription company",
+      "a business software provider",
+      "an online retailer"
+    ]
+  },
+  "news_044": {
+    "headline": "Job seekers change course toward {topic}, seen as less exposed to AI",
+    "topics": [
+      "nursing and care work",
+      "electrical and plumbing trades",
+      "counselling and coaching",
+      "the creative arts",
+      "management roles",
+      "skilled manual work",
+      "on-site inspection"
+    ]
+  },
+  "news_045": {
+    "headline": "Institutions add {topic} to their portfolios as crypto moves into the mainstream",
+    "topics": [
+      "Corecoin",
+      "Novacoin",
+      "Remitcoin",
+      "FastChain",
+      "BTC ETFs",
+      "ETH ETFs",
+      "stablecoins"
+    ]
+  },
+  "news_046": {
+    "headline": "Institutions quietly build positions in {topic} ahead of next month's earnings",
+    "topics": [
+      "Hanseong Electronics",
+      "Daehyeon Motor",
+      "Nuri Battery",
+      "Haesol Energy",
+      "Haeoreum Solar",
+      "Hanseong Battery",
+      "Hanbit Heavy Industries"
+    ]
+  },
+  "news_047": {
+    "headline": "{topic} beats earnings forecasts. Shares rise 6% after hours",
+    "topics": [
+      "Encore",
+      "WindCore",
+      "Orca",
+      "SearchOne",
+      "Linkverse",
+      "Evermarket",
+      "StreamBox"
+    ]
+  },
+  "news_048": {
+    "headline": "Assessed land values soar in {topic}, leaving owners of multiple homes facing higher taxes",
+    "topics": [
+      "Gangnam-gu",
+      "Seocho-gu",
+      "Yongsan-gu",
+      "Mapo-gu",
+      "Seongdong-gu",
+      "Gwangjin-gu",
+      "Gangdong-gu"
+    ]
+  },
+  "news_049": {
+    "headline": "Prosecutors open inquiry into {topic}. Company chiefs face questioning",
+    "topics": [
+      "crypto fraud",
+      "illegal stock-tip rooms",
+      "property speculation",
+      "accounting manipulation",
+      "suspected slush funds",
+      "unfair trading",
+      "embezzlement and breach of trust"
+    ]
+  },
+  "news_050": {
+    "headline": "Among {topic}, 62% report crypto losses and 71% would invest again",
+    "topics": [
+      "young adults",
+      "investors in their twenties and thirties",
+      "crypto investors",
+      "student investors",
+      "workers in their twenties and thirties",
+      "small investors",
+      "people who trade stocks and crypto"
+    ]
+  },
+  "news_051": {
+    "headline": "Korean startup specialising in {topic} pursues Nasdaq listing at a ₩1 trillion valuation",
+    "topics": [
+      "AI medical diagnostics",
+      "AI legal services",
+      "AI education",
+      "AI logistics",
+      "AI recruitment",
+      "generative AI content",
+      "AI financial advice"
+    ]
+  },
+  "news_052": {
+    "headline": "More young founders cite {topic} as the model for a unicorn of their own",
+    "topics": [
+      "MoaPay's founder",
+      "Dongne Market",
+      "Swimpyo Stay",
+      "Dawn Market",
+      "Starlight Games",
+      "TagoCar",
+      "a home-finding app"
+    ]
+  },
+  "news_053": {
+    "headline": "Foreign firms expand in Korea, opening more roles for {topic}",
+    "topics": [
+      "AI and data specialists",
+      "chip engineers",
+      "accountants and tax specialists",
+      "international sales staff",
+      "biotech researchers",
+      "ESG specialists",
+      "cybersecurity specialists"
+    ]
+  },
+  "news_054": {
+    "headline": "Thirty days to the {topic} halving. Traders debate how much is already priced in",
+    "topics": [
+      "Corecoin",
+      "Lightcoin",
+      "Corecoin Cash",
+      "eCash",
+      "Anonymous Coin",
+      "Privacy Coin",
+      "Payment Coin"
+    ]
+  },
+  "news_055": {
+    "headline": "Brokerages raise targets for {topic} and call for investors to buy",
+    "topics": [
+      "Hanseong Electronics",
+      "Haesol Semiconductor",
+      "Daehyeon Motor",
+      "Nuri Battery",
+      "Hanseong Bio",
+      "Daon Pay",
+      "Starlight Games"
+    ]
+  },
+  "news_056": {
+    "headline": "{topic} falls as the dollar strengthens. Analysts warn of a double hit for won investors",
+    "topics": [
+      "the Nasdaq",
+      "the S&P 500",
+      "overseas growth stocks",
+      "US technology stocks",
+      "Bolton",
+      "Encore",
+      "big-tech ETFs"
+    ]
+  },
+  "news_057": {
+    "headline": "More {topic} go to auction as the winning bid falls to 78% of appraised value",
+    "topics": [
+      "Seoul apartments",
+      "northern Seoul villas",
+      "officetels",
+      "capital-region apartments",
+      "Gyeonggi apartments",
+      "Incheon apartments",
+      "buildings with studio flats"
+    ]
+  },
+  "news_058": {
+    "headline": "Markets cool on emergency government measures addressing {topic}",
+    "topics": [
+      "surging prices",
+      "jeonse fraud",
+      "housing insecurity",
+      "youth employment",
+      "crypto speculation",
+      "financial instability",
+      "fears of a currency crisis"
+    ]
+  },
+  "news_059": {
+    "headline": "Four-day weeks draw {topic} to new employers as smaller firms struggle to hire",
+    "topics": [
+      "IT specialists",
+      "office workers",
+      "marketers",
+      "developers",
+      "designers",
+      "content creators",
+      "sales staff"
+    ]
+  },
+  "news_060": {
+    "headline": "Open-source release from {topic} revives debate over who controls AI",
+    "topics": [
+      "the Linkverse AI team",
+      "a European AI startup",
+      "Onnuri AI",
+      "Hanseong AI",
+      "Daon's KoGPT team",
+      "Nuri AI",
+      "an AI search company"
+    ]
+  },
+  "news_061": {
+    "headline": "Average pay at {topic} tops ₩100 million, challenging the appeal of conglomerate jobs",
+    "topics": [
+      "MoaPay",
+      "Daon",
+      "Onnuri",
+      "Baro Market",
+      "Hankki Delivery",
+      "Dongne Market",
+      "Starlight Games"
+    ]
+  },
+  "news_062": {
+    "headline": "Permanent employment hits a record low as {topic} widens the gap between workers",
+    "topics": [
+      "the spread of non-permanent jobs",
+      "the growth of platform work",
+      "the gig economy",
+      "fixed-term and agency work",
+      "the rise in freelancing",
+      "the expansion of open-ended contract jobs",
+      "the growth of dependent contracting"
+    ]
+  },
+  "news_063": {
+    "headline": "Korea's crypto premium tops 10%, flashing an overheating warning for {topic}",
+    "topics": [
+      "Corecoin",
+      "Novacoin",
+      "Remitcoin",
+      "the domestic crypto market",
+      "Coinmaru trading",
+      "BitHouse prices",
+      "the altcoin market"
+    ]
+  },
+  "news_064": {
+    "headline": "Accounting review sends shares in {topic} down 9% in intraday trading",
+    "topics": [
+      "Daon",
+      "Hanul Bio",
+      "Daeyang Shipping",
+      "Changgong Holdings",
+      "GreenCell",
+      "a credit ratings agency",
+      "Donghae Steel IT"
+    ]
+  },
+  "news_065": {
+    "headline": "Rumours of a sudden CEO resignation send {topic} down 14% intraday",
+    "topics": [
+      "Bolton",
+      "BlueChips",
+      "an aircraft manufacturer",
+      "RideOne",
+      "a short-form social network",
+      "an electric truck startup",
+      "a fast-fashion company"
+    ]
+  },
+  "news_066": {
+    "headline": "Unsold new homes pile up in {topic}, darkening the outlook for presales",
+    "topics": [
+      "the outskirts of the capital region",
+      "provincial new towns",
+      "Daegu",
+      "Geomdan in Incheon",
+      "Hwaseong in Gyeonggi",
+      "Sejong City",
+      "the provincial officetel market"
+    ]
+  },
+  "news_067": {
+    "headline": "National Assembly forms a special committee on {topic}. Experts doubt it will deliver",
+    "topics": [
+      "crypto regulation",
+      "property reform",
+      "labour market flexibility",
+      "pension reform",
+      "a chip industry support bill",
+      "financial deregulation",
+      "carbon neutrality"
+    ]
+  },
+  "news_068": {
+    "headline": "Reward apps and small savings help {topic} scrape together their first investment",
+    "topics": [
+      "young adults",
+      "new hires in their twenties",
+      "office workers",
+      "university students",
+      "people juggling several jobs",
+      "freelancers",
+      "single-person households"
+    ]
+  },
+  "news_069": {
+    "headline": "Hanseong and Haesol near a supply deal worth trillions of won for {topic}",
+    "topics": [
+      "HBM4",
+      "next-generation AI chips",
+      "HBM for Encore",
+      "Orca AI server memory",
+      "WindCore AI infrastructure",
+      "SearchOne AI chips",
+      "Evermarket's in-house chips"
+    ]
+  },
+  "news_070": {
+    "headline": "Funding remains tight for {topic} as venture capitalists demand profits",
+    "topics": [
+      "the startup sector",
+      "early-stage companies",
+      "the seed funding market",
+      "venture fund formation",
+      "accelerators",
+      "technology startups",
+      "AI startups"
+    ]
+  },
+  "news_071": {
+    "headline": "More young Koreans choose founding a business over finding a job as support grows for {topic}",
+    "topics": [
+      "government startup grants",
+      "youth startup loans",
+      "accelerators",
+      "startup boot camps",
+      "technology startup subsidies",
+      "social ventures",
+      "programmes for prospective founders"
+    ]
+  },
+  "news_072": {
+    "headline": "Record volume in {topic} raises fears of overheating as retail traders pour in",
+    "topics": [
+      "the domestic crypto market",
+      "Coinmaru",
+      "BitHouse",
+      "the global crypto market",
+      "Corecoin trading",
+      "the altcoin market",
+      "futures trading"
+    ]
+  },
+  "news_073": {
+    "headline": "Analysts see near-term weakness in {topic} amid the US-China trade dispute",
+    "topics": [
+      "Hanseong Electronics",
+      "Haesol Semiconductor",
+      "Nuri Battery",
+      "KOSPI exporters",
+      "chip stocks",
+      "battery stocks",
+      "rechargeable battery stocks"
+    ]
+  },
+  "news_074": {
+    "headline": "Wall Street report sees 30% upside for {topic} over the next twelve months",
+    "topics": [
+      "Encore",
+      "WindCore",
+      "SearchOne",
+      "Evermarket",
+      "Linkverse",
+      "Orca",
+      "Bolton"
+    ]
+  },
+  "news_075": {
+    "headline": "Confirmation of a GTX stop in {topic} sends asking prices up as nearby listings disappear",
+    "topics": [
+      "Dongtan",
+      "Suseo",
+      "Unjeong",
+      "KINTEX",
+      "Uijeongbu",
+      "Indeogwon",
+      "Paldal"
+    ]
+  },
+  "news_076": {
+    "headline": "Ruling party vows to push through legislation on {topic}. Business groups warn of tighter controls",
+    "topics": [
+      "platform regulation",
+      "ownership limits on conglomerates",
+      "restrictions on financial holding companies",
+      "fintech licensing",
+      "crypto exchange regulation",
+      "changes to competition law",
+      "industrial safety law"
+    ]
+  },
+  "news_077": {
+    "headline": "Record share of {topic} give up on buying a home. “Property belongs to the older generation”",
+    "topics": [
+      "people in their twenties and thirties",
+      "young adults",
+      "millennials and Gen Z",
+      "employees in their thirties",
+      "new hires",
+      "newlyweds",
+      "single-person households"
+    ]
+  },
+  "news_078": {
+    "headline": "As {topic} takes on more tasks once done by people, analysts warn of a threat to white-collar jobs",
+    "topics": [
+      "conversational AI",
+      "a rival chatbot",
+      "SearchOne AI",
+      "WindCore's AI assistant",
+      "AI legal counsel",
+      "AI accounting software",
+      "AI diagnostic software"
+    ]
+  },
+  "news_079": {
+    "headline": "Founders trade accounts of failed businesses at {topic} as attitudes to failure shift",
+    "topics": [
+      "the Reset Club",
+      "the Pivot Community",
+      "a network for founders who closed their businesses",
+      "a senior founders' gathering",
+      "a group of serial entrepreneurs",
+      "a second-time founders' network",
+      "a startup post-mortem seminar"
+    ]
+  }
+}

@@ -66,15 +66,15 @@
 | 순서 | 상태 | 항목 | 실행 사양 | 현재 게이트 |
 |---:|:---:|---|---|---|
 | 1 | [~] | ORDER-842 · 전체 연출 확산 | [842](queue_active/ORDER-842.md) | D2·D4~6 완료 · D3 문체·D7 감상 |
-| 2 | [~] | ORDER-833 ·원고 | [833](queue_active/ORDER-833.md) | W62 월요일 밤 도입 4갈래 |
-| 3 | [~] | ORDER-834 · 투자·도박 갈래 챕터 연결 | [834](queue_active/ORDER-834.md) | C6 · Claude B1 투자 1~2년 차·B2 도박 1~2년 차 착수(사용자 지시 2026-11-26) |
-| 4 | [~] | ORDER-835 · 경제 순환 | [835](queue_active/ORDER-835.md) | 매매판 8줄 · 한영 화면·패드 검수 |
+| 2 | [~] | ORDER-833 ·원고 | [833](queue_active/ORDER-833.md) | W62·W235·239 검수 · 연차별 나머지 |
+| 3 | [~] | ORDER-834 · 투자·도박 갈래 챕터 연결 | [834](queue_active/ORDER-834.md) | B1~3 완료 · 주간 저장·갈래별 B5 완주 |
+| 4 | [~] | ORDER-835 · 경제 순환 | [835](queue_active/ORDER-835.md) | 월말 가족비·후속 장면 · E5 완주 중 |
 | 5 | [~] | ORDER-836 · 몸·마음 독자 | [836](queue_active/ORDER-836.md) | 833 뒤 · SYSTEMS_DESIGN §3 · M2·M3 능력 행동과 M4 결말 검수 · 835 E1·사람 판단 |
 | 6 | [~] | ORDER-837 · 공백 주 리듬 | [837](queue_active/ORDER-837.md) | 첫해 세 전략·야간 근무 회수 검수 |
 | 7 | [ ] | ORDER-838 · 엔딩 도달·재플레이 | [838](queue_active/ORDER-838.md) | 834~837 뒤 · SYSTEMS_DESIGN §5 |
-| 8 | [~] | ORDER-839 · 투자 매매 | [839](queue_active/ORDER-839.md) | Claude · T1 매매 화면 |
-| 9 | [~] | ORDER-840 · 도박 | [840](queue_active/ORDER-840.md) | Claude G2 / [패드·계단참 QA](queue_backlog/ORDER-840-YOON-LANDING-FRAME.md) |
-| 10 | [~] | ORDER-841 · 연애 | [841](queue_active/ORDER-841.md) | 기준 확정 · Claude M1 측정 |
+| 8 | [~] | ORDER-839 · 투자 매매 | [839](queue_active/ORDER-839.md) | 7단계 매매판 · 영어 뉴스 79건 검수 |
+| 9 | [~] | ORDER-840 · 도박 | [840](queue_active/ORDER-840.md) | 파멸 CG 완료 / [패드·계단참 QA](queue_backlog/ORDER-840-YOON-LANDING-FRAME.md) |
+| 10 | [~] | ORDER-841 · 연애 | [841](queue_active/ORDER-841.md) | M3 선택 차이·M4 명장면 한영 검수 |
 | 11 | [~] | ORDER-829 · 체험판 M01~M06 품질 | [829](queue_active/ORDER-829.md) | 첫 달·별세 재녹화 완료, 블라인드 감상 대기 |
 | 12 | [~] | ORDER-157 · 본편 일본어·중국어 전체 번역 | [157](queue_active/ORDER-157.md) | 새 번역 일시 중지 · #41/#42 병합 |
 | 13 | [~] | ORDER-149 · 프롤로그 세 비트의 강조·리듬 | [149](queue_active/ORDER-149.md) | 출시 후 보류 · 잔여 의무는 5조건 밖 |

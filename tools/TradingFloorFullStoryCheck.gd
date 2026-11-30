@@ -29,6 +29,7 @@ func _ready() -> void:
 	await _check_legacy_session()
 	_check_main_game_routes()
 	_check_overheard_and_headlines()
+	_check_saved_market_news_translation()
 	_check_mortgage()
 	BGMPlayer.stop()
 	await AudioManager.drain_pending_timers_for_exit()
@@ -44,7 +45,7 @@ func _ready() -> void:
 			push_error("TRADING_FLOOR_CHECK_FAIL " + failure)
 		get_tree().quit(1)
 		return
-	print("TRADING_FLOOR_CHECK_OK tiers=%d ledger=1 source=1 unlock=6 session=1 legacy=1 routes=1 overheard=5 headlines=2 mortgage=5 reader_funding=locked/liquidate/fill/low-cash-exit" % [
+	print("TRADING_FLOOR_CHECK_OK tiers=%d ledger=1 source=1 unlock=6 session=1 legacy=1 routes=1 overheard=5 headlines=2 templates=79 aligned_topics=553 mortgage=5 reader_funding=locked/liquidate/fill/low-cash-exit" % [
 		(BOARD.ledger().get("tiers", []) as Array).size()])
 	get_tree().quit(0)
 
@@ -91,6 +92,43 @@ func _check_overheard_and_headlines() -> void:
 		"slot reload changed the topic or split headlines from the same month")
 	GameState.market_context = saved_market
 	GameState.news_log = saved_news
+
+
+func _check_saved_market_news_translation() -> void:
+	var language := LocaleManager.language
+	var saved: Array = GameState.news_log.duplicate(true)
+	LocaleManager.set_language("ko")
+	var source: Array = DataRegistry.news_templates.duplicate(true)
+	var korean: Dictionary = BOARD._current_template("news_077").duplicate(true)
+	korean["year"] = 2026
+	korean["month"] = 6
+	GameState.news_log = [korean]
+	var original := BOARD.latest_headlines(1)
+	LocaleManager.set_language("en")
+	var unique_headlines := {}
+	var topic_count := 0
+	for row in source:
+		var localized: Dictionary = BOARD._current_template(str(row["id"]))
+		var topics: Array = localized.get("topics", [])
+		var headline := str(localized.get("headline", ""))
+		_expect(topics.size() == row["topics"].size() and not topics.has("")
+			and headline.count("{topic}") == 1 and not unique_headlines.has(headline),
+			"missing English news topics or repeated headline for " + str(row["id"]))
+		for key in ["category", "sentiment", "market_effect", "misleading_chance"]:
+			_expect(localized.get(key) == row.get(key), "language changed news signal " + str(row["id"]))
+		unique_headlines[headline] = true
+		topic_count += topics.size()
+	var translated := BOARD.latest_headlines(1)
+	_expect(unique_headlines.size() == 79 and topic_count == 553
+		and original.size() == 1 and "내집 마련 포기" in str(original[0])
+		and translated.size() == 1 and "give up on buying a home" in str(translated[0]),
+		"the same saved story must cover the same housing survey in KO and EN")
+	GameState.news_log = JSON.parse_string(JSON.stringify(GameState.news_log))
+	_expect(BOARD.latest_headlines(1) == translated, "saved English news changed on reload")
+	LocaleManager.set_language("ko")
+	_expect(BOARD.latest_headlines(1) == original, "the original subject changed on return to Korean")
+	LocaleManager.set_language(language)
+	GameState.news_log = saved
 
 
 ## ORDER-835 E5 3: a Gangnam share bought with a mortgage — two parts loan to
