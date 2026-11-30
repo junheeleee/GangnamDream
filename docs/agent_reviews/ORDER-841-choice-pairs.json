@@ -1,0 +1,1902 @@
+{
+  "baseline": "899c8affea381bf2335b9f887800681605e53b9a",
+  "first_year_product": "7c8a3a94620421691221ab80306f0b8ee75b5abb",
+  "middle_year_product": "f06c8160993c23435515ebad61a68c6cf943f924",
+  "comparison_tools": "aa6e7a9982397fa06846a0be7692992ffe8fde2f",
+  "language": "ko",
+  "method": "Fresh M1 profiles. Slot 8 saved with production SaveManager before input. Separate isolated Godot sessions restore identical bytes, reseed with the recorded profile seed, choose the stated visible ordinal, then choose the first offered button for later decisions. The choice result and chapter cards are excluded. Text hashes cover resolved narrative pages, portraits and backgrounds are the visible Godot texture paths. The third scene is counted at its ordinary choice, after its prose. Each row is a distinct decision.",
+  "years": {
+    "daeun": {
+      "1": 2,
+      "2": 2,
+      "3": 2,
+      "4": 2,
+      "5": 2
+    },
+    "jiyeon": {
+      "1": 2,
+      "2": 2,
+      "3": 2,
+      "4": 2,
+      "5": 2
+    }
+  },
+  "same_choice_controls": [
+    {
+      "event": "arc_daeun_01_meet",
+      "index": 0,
+      "observed_scenes": 3
+    },
+    {
+      "event": "arc_jiyeon_01_crash",
+      "index": 0,
+      "observed_scenes": 3
+    },
+    {
+      "event": "arc_jiyeon_narrow_room_1",
+      "index": 0,
+      "observed_scenes": 3
+    },
+    {
+      "event": "arc_daeun_year4_together",
+      "index": 0,
+      "observed_scenes": 3
+    },
+    {
+      "event": "arc_jiyeon_03b_lunch",
+      "index": 0,
+      "observed_scenes": 3
+    }
+  ],
+  "first_year_five_locale_replays": {
+    "arc_daeun_01_meet": {
+      "ko": [
+        2
+      ],
+      "en": [
+        2
+      ],
+      "ja": [
+        2
+      ],
+      "zh-CN": [
+        2
+      ],
+      "zh-TW": [
+        2
+      ]
+    },
+    "arc_jiyeon_01_crash": {
+      "ko": [
+        2
+      ],
+      "en": [
+        2
+      ],
+      "ja": [
+        2
+      ],
+      "zh-CN": [
+        2
+      ],
+      "zh-TW": [
+        2
+      ]
+    },
+    "arc_jiyeon_02_store": {
+      "ko": [
+        1
+      ],
+      "en": [
+        1
+      ],
+      "ja": [
+        1
+      ],
+      "zh-CN": [
+        1
+      ],
+      "zh-TW": [
+        1
+      ]
+    }
+  },
+  "middle_years_five_locale_renderer": {
+    "conditions": 45,
+    "languages": 5,
+    "tool_output": "ROMANCE_VARIANT_RENDER_OK 45"
+  },
+  "pairs": [
+    {
+      "heroine": "daeun",
+      "year": 1,
+      "week": 17,
+      "profile": "romance_daeun_s01",
+      "seed": 2026128400.0,
+      "event": "arc_daeun_01_meet",
+      "slot_sha256": "5a7ad02cbfe1327b3f87e11613ee222a149eb0fbbf704b1c1b71928c25dcf1c7",
+      "offered": [
+        0,
+        1
+      ],
+      "picks": [
+        0,
+        1
+      ],
+      "choices": [
+        "01  고맙다고 말하고, 이름을 묻는다",
+        "02  고맙다는 인사만 하고 나온다"
+      ],
+      "different_at": [
+        2
+      ],
+      "baseline_different_at": [],
+      "first_visible_difference": [
+        "\"저도요. 다은 씨가 삼각김밥 두 개에 하나 값이라고…….\"",
+        ""
+      ],
+      "next_a": [
+        {
+          "event": "arc_father_01_call",
+          "prose_sha256_16": "c373c536537d93be",
+          "portraits": [],
+          "backgrounds": [
+            "father_first_call_v1"
+          ]
+        },
+        {
+          "event": "arc_father_quiet_call",
+          "prose_sha256_16": "a88e94667721cf4b",
+          "portraits": [
+            "npc_father_home"
+          ],
+          "backgrounds": [
+            "goshiwon_room"
+          ]
+        },
+        {
+          "event": "arc_jiyeon_01_crash",
+          "prose_sha256_16": "38d53178152b502c",
+          "portraits": [],
+          "backgrounds": [
+            "sinchon_crash_approach_rain_dusk",
+            "sinchon_crash_impact_rain_dusk",
+            "jiyeon_crash_day_v3"
+          ]
+        }
+      ],
+      "next_b": [
+        {
+          "event": "arc_father_01_call",
+          "prose_sha256_16": "c373c536537d93be",
+          "portraits": [],
+          "backgrounds": [
+            "father_first_call_v1"
+          ]
+        },
+        {
+          "event": "arc_father_quiet_call",
+          "prose_sha256_16": "79585958dae13e2e",
+          "portraits": [
+            "npc_father_home"
+          ],
+          "backgrounds": [
+            "goshiwon_room"
+          ]
+        },
+        {
+          "event": "arc_jiyeon_01_crash",
+          "prose_sha256_16": "38d53178152b502c",
+          "portraits": [],
+          "backgrounds": [
+            "sinchon_crash_approach_rain_dusk",
+            "sinchon_crash_impact_rain_dusk",
+            "jiyeon_crash_day_v3"
+          ]
+        }
+      ]
+    },
+    {
+      "heroine": "daeun",
+      "year": 1,
+      "week": 34,
+      "profile": "romance_daeun_s01",
+      "seed": 2026128400.0,
+      "event": "arc_daeun_02_regular",
+      "slot_sha256": "3956626c9d2e96f0a5f29bcc7ac46eb3b208fc9df80ea69d636b0dd2ccd1443e",
+      "offered": [
+        0,
+        1,
+        2
+      ],
+      "picks": [
+        0,
+        2
+      ],
+      "choices": [
+        "01  퇴근했으면 근처에서 저녁을 같이 먹자고 묻는다 — 오늘 시간을 더 쓴다",
+        "03  수첩을 펼쳐, 왜 30억과 강남을 적었는지 말해도 되겠느냐고 묻는다"
+      ],
+      "different_at": [
+        1,
+        2,
+        3
+      ],
+      "baseline_different_at": [
+        1,
+        2,
+        3
+      ],
+      "first_visible_difference": [
+        "그 뒤로 현수의 메시지는 새벽에만 왔다. 문장 대신 편의점 불빛이나 빈 버스 사진이 한 장씩 도착했다.",
+        "심야 편의점에 손님이 끊기자 냉장고 모터 소리만 남았다. 민준은 컵라면 뚜껑을 접다가 말했다. \"저는 5년 안에 강남에 들어갈 거예요. 자산 30억으로요.\""
+      ],
+      "next_a": [
+        {
+          "event": "arc_hyunsu_drift",
+          "prose_sha256_16": "a531d9e43b452848",
+          "portraits": [
+            "npc_close_friend"
+          ],
+          "backgrounds": [
+            "goshiwon_room"
+          ]
+        },
+        {
+          "event": "arc_jiyeon_02_store",
+          "prose_sha256_16": "ab5809a723b9519f",
+          "portraits": [
+            "npc_mentor"
+          ],
+          "backgrounds": [
+            "sinchon_bus_stop_after_rain_night",
+            "sinchon_bus_stop_sedan_night"
+          ]
+        },
+        {
+          "event": "callback_daeun_first_kind_memory",
+          "prose_sha256_16": "f8b1d54d1e7fb735",
+          "portraits": [],
+          "backgrounds": [
+            "convenience_store_night_v2"
+          ]
+        }
+      ],
+      "next_b": [
+        {
+          "event": "arc_daeun_02b_dream",
+          "prose_sha256_16": "901e139260d91643",
+          "portraits": [
+            "npc_romantic_interest"
+          ],
+          "backgrounds": [
+            "convenience_store_night_dry_v1"
+          ]
+        },
+        {
+          "event": "arc_hyunsu_drift",
+          "prose_sha256_16": "a531d9e43b452848",
+          "portraits": [
+            "npc_close_friend"
+          ],
+          "backgrounds": [
+            "goshiwon_room"
+          ]
+        },
+        {
+          "event": "arc_jiyeon_02_store",
+          "prose_sha256_16": "ab5809a723b9519f",
+          "portraits": [
+            "npc_mentor"
+          ],
+          "backgrounds": [
+            "sinchon_bus_stop_after_rain_night",
+            "sinchon_bus_stop_sedan_night"
+          ]
+        }
+      ]
+    },
+    {
+      "heroine": "jiyeon",
+      "year": 1,
+      "week": 20,
+      "profile": "romance_jiyeon_s02",
+      "seed": 2026129401.0,
+      "event": "arc_jiyeon_01_crash",
+      "slot_sha256": "6ccbefc4b04d4c0f4e5c75816edd643820842800ca6420b1551d573f65ef34ba",
+      "offered": [
+        0,
+        1,
+        2
+      ],
+      "picks": [
+        0,
+        1
+      ],
+      "choices": [
+        "01  “괜찮습니다.” 자전거를 끌고 간다",
+        "02  휘어진 자전거를 보여주며 \"수리비만 주세요\""
+      ],
+      "different_at": [
+        2
+      ],
+      "baseline_different_at": [],
+      "first_visible_difference": [
+        "",
+        "입금 내역에는 보낸 곳 이름이 찍혀 있었다. 비 맞은 손으로 건네받은 팔만 원에는 이름이 없었다."
+      ],
+      "next_a": [
+        {
+          "event": "arc_father_02_signal",
+          "prose_sha256_16": "ea580814cf6acbb4",
+          "portraits": [
+            "main_character_part_time"
+          ],
+          "backgrounds": [
+            "goshiwon_room"
+          ]
+        },
+        {
+          "event": "arc_paycheck_reality",
+          "prose_sha256_16": "f8677da89cdcfd9c",
+          "portraits": [],
+          "backgrounds": [
+            "office_desk"
+          ]
+        },
+        {
+          "event": "arc_gangnam_visit_alone",
+          "prose_sha256_16": "f2cdb602813429a8",
+          "portraits": [],
+          "backgrounds": [
+            "gangnam_day"
+          ]
+        }
+      ],
+      "next_b": [
+        {
+          "event": "arc_father_02_signal",
+          "prose_sha256_16": "ea580814cf6acbb4",
+          "portraits": [
+            "main_character_part_time"
+          ],
+          "backgrounds": [
+            "goshiwon_room"
+          ]
+        },
+        {
+          "event": "arc_paycheck_reality",
+          "prose_sha256_16": "2365ca3e2dd8f5cd",
+          "portraits": [],
+          "backgrounds": [
+            "office_desk"
+          ]
+        },
+        {
+          "event": "arc_gangnam_visit_alone",
+          "prose_sha256_16": "f2cdb602813429a8",
+          "portraits": [],
+          "backgrounds": [
+            "gangnam_day"
+          ]
+        }
+      ]
+    },
+    {
+      "heroine": "jiyeon",
+      "year": 1,
+      "week": 34,
+      "profile": "romance_jiyeon_s02",
+      "seed": 2026129401.0,
+      "event": "arc_jiyeon_02_store",
+      "slot_sha256": "7fe079e37dfc8e4acf6c403842b095b16b42a919feb26c1e6684c13297501e58",
+      "offered": [
+        0,
+        1
+      ],
+      "picks": [
+        0,
+        1
+      ],
+      "choices": [
+        "01  모른 척하고 버스 도착 안내판을 본다",
+        "02  \"그때 운전하신 분이죠?\" 먼저 말을 건다"
+      ],
+      "different_at": [
+        1
+      ],
+      "baseline_different_at": [],
+      "first_visible_difference": [
+        "",
+        "빈 버스 사진 한 장을 손가락으로 키웠다. 창에 비친 정류장이 지연이 손을 내밀었던 곳과 닮았다."
+      ],
+      "next_a": [
+        {
+          "event": "arc_hyunsu_drift",
+          "prose_sha256_16": "a531d9e43b452848",
+          "portraits": [
+            "npc_close_friend"
+          ],
+          "backgrounds": [
+            "goshiwon_room"
+          ]
+        },
+        {
+          "event": "habit_portfolio_check",
+          "prose_sha256_16": "9c50b45f7c6f8060",
+          "portraits": [],
+          "backgrounds": [
+            "investment_phone"
+          ]
+        },
+        {
+          "event": "callback_asked_father_more_echo",
+          "prose_sha256_16": "140d7d08dbe182d4",
+          "portraits": [
+            "npc_father_home"
+          ],
+          "backgrounds": [
+            "goshiwon_room"
+          ]
+        }
+      ],
+      "next_b": [
+        {
+          "event": "arc_hyunsu_drift",
+          "prose_sha256_16": "3cb491b98da6b871",
+          "portraits": [
+            "npc_close_friend"
+          ],
+          "backgrounds": [
+            "goshiwon_room"
+          ]
+        },
+        {
+          "event": "habit_portfolio_check",
+          "prose_sha256_16": "9c50b45f7c6f8060",
+          "portraits": [],
+          "backgrounds": [
+            "investment_phone"
+          ]
+        },
+        {
+          "event": "callback_asked_father_more_echo",
+          "prose_sha256_16": "140d7d08dbe182d4",
+          "portraits": [
+            "npc_father_home"
+          ],
+          "backgrounds": [
+            "goshiwon_room"
+          ]
+        }
+      ]
+    },
+    {
+      "heroine": "daeun",
+      "year": 2,
+      "week": 85,
+      "profile": "romance_daeun_s01",
+      "seed": 2026128400.0,
+      "event": "arc_daeun_03_fork",
+      "slot_sha256": "e60fb3f9823aecf898a707e2a6a4d5ae8c05051bcc4f17d9e5c80e079c9e32fe",
+      "offered": [
+        0,
+        1
+      ],
+      "picks": [
+        0,
+        1
+      ],
+      "choices": [
+        "01  \"가지 마요. 같이 버텨봐요. 여기서\" — 붙잡는다",
+        "02  아무 말도 못 하고, 그녀를 보낸다"
+      ],
+      "different_at": [
+        1,
+        2,
+        3
+      ],
+      "baseline_different_at": [
+        1,
+        2,
+        3
+      ],
+      "first_visible_difference": [
+        "한 장에는 서울에서 한 달을 버티는 월세와 교통비, 야간 근무 횟수가 적혀 있었다. 다른 장에는 고향으로 가는 첫 버스와 마트의 채용 조건이 적혀 있었다.",
+        "다은은 떼어 낸 명찰 옆에 두 장의 종이를 펼쳤다. 서울에서 치를 월세와 야간 근무, 고향에서 얻을 낮 근무와 어머니 곁의 시간이 서로 다른 칸에 적혀 있었다."
+      ],
+      "next_a": [
+        {
+          "event": "arc_daeun_03_fork_hold_receipt",
+          "prose_sha256_16": "3ec0d81a2590a2d6",
+          "portraits": [
+            "npc_daeun_sad"
+          ],
+          "backgrounds": [
+            "convenience_store_night_v2"
+          ]
+        },
+        {
+          "event": "arc_daeun_03b_date",
+          "prose_sha256_16": "0c447af8809cd5e5",
+          "portraits": [
+            "npc_daeun_smile"
+          ],
+          "backgrounds": [
+            "pojangmacha"
+          ]
+        },
+        {
+          "event": "arc_daeun_04_morning",
+          "prose_sha256_16": "7b4c9923f67410bf",
+          "portraits": [
+            "main_character_happy"
+          ],
+          "backgrounds": [
+            "goshiwon_room"
+          ]
+        }
+      ],
+      "next_b": [
+        {
+          "event": "arc_daeun_03_fork_release_receipt",
+          "prose_sha256_16": "a82e16a3c9e607aa",
+          "portraits": [
+            "npc_daeun_sad"
+          ],
+          "backgrounds": [
+            "convenience_store_night_v2"
+          ]
+        },
+        {
+          "event": "arc_daeun_ghost",
+          "prose_sha256_16": "465b382c0e96e297",
+          "portraits": [],
+          "backgrounds": [
+            "convenience_store_night_v2"
+          ]
+        },
+        {
+          "event": "arc_daeun_regret_draft",
+          "prose_sha256_16": "537fc05895e4add4",
+          "portraits": [],
+          "backgrounds": [
+            "late_night_room"
+          ]
+        }
+      ]
+    },
+    {
+      "heroine": "daeun",
+      "year": 2,
+      "week": 90,
+      "profile": "romance_daeun_s01",
+      "seed": 2026128400.0,
+      "event": "arc_daeun_04b_future",
+      "slot_sha256": "27881868e30d8ba2be0945e97febe07f8de1e9aefb2630003d0a9ab1313ee172",
+      "offered": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "picks": [
+        0,
+        1
+      ],
+      "choices": [
+        "01  \"거기 가도 여기 있는 사람을 잊진 않아요. 같이 버텨요\" — 그게 전부였다",
+        "02  \"강남 가면 더 잘해줄 수 있어요. 지금은 좀 참아요\""
+      ],
+      "different_at": [
+        2,
+        3
+      ],
+      "baseline_different_at": [
+        2,
+        3
+      ],
+      "first_visible_difference": [
+        "점심시간, 식당 문을 여는 순간 익숙한 웃음소리가 들렸다. 고등학교 때 같은 반이던 얼굴이었다. 그때는 같은 교복을 입고 같은 종례를 기다렸다. 같은 출발선이었다고, 민준은 기억하",
+        "다은에게서 연락이 왔다."
+      ],
+      "next_a": [
+        {
+          "event": "arc_y2_worn_face",
+          "prose_sha256_16": "6145c2a2af48c959",
+          "portraits": [
+            "npc_romantic_interest"
+          ],
+          "backgrounds": [
+            "cafe_seoul"
+          ]
+        },
+        {
+          "event": "arc_social_comparison",
+          "prose_sha256_16": "2686a128996d1847",
+          "portraits": [],
+          "backgrounds": [
+            "restaurant_korean"
+          ]
+        },
+        {
+          "event": "story_two_year",
+          "prose_sha256_16": "70a468007f94940d",
+          "portraits": [],
+          "backgrounds": [
+            "goshiwon_room"
+          ]
+        }
+      ],
+      "next_b": [
+        {
+          "event": "arc_y2_worn_face",
+          "prose_sha256_16": "6145c2a2af48c959",
+          "portraits": [
+            "npc_romantic_interest"
+          ],
+          "backgrounds": [
+            "cafe_seoul"
+          ]
+        },
+        {
+          "event": "arc_daeun_05_breaking",
+          "prose_sha256_16": "77aa23f928598226",
+          "portraits": [
+            "npc_daeun_sad"
+          ],
+          "backgrounds": [
+            "pojangmacha"
+          ]
+        },
+        {
+          "event": "arc_social_comparison",
+          "prose_sha256_16": "2686a128996d1847",
+          "portraits": [],
+          "backgrounds": [
+            "restaurant_korean"
+          ]
+        }
+      ]
+    },
+    {
+      "heroine": "jiyeon",
+      "year": 2,
+      "week": 85,
+      "profile": "romance_jiyeon_s02",
+      "seed": 2026129401.0,
+      "event": "arc_jiyeon_03_offer",
+      "slot_sha256": "84da78e485726cec8aeb0cd0b1e1e4425273510673c88a48d7289f06574e90a8",
+      "offered": [
+        0,
+        1,
+        2
+      ],
+      "picks": [
+        0,
+        1
+      ],
+      "choices": [
+        "01  \"신경 쓰지 마세요. 정말 괜찮으니까.\" (고개를 젓고 걸었다)",
+        "02  카페 문을 열었다. 딱 한 잔만"
+      ],
+      "different_at": [
+        1,
+        2
+      ],
+      "baseline_different_at": [
+        1,
+        2
+      ],
+      "first_visible_difference": [
+        "한지연에게서 먼저 연락이 왔다.",
+        "며칠 뒤, 한지연에게서 다시 연락이 왔다. 이번에는 점심을 같이 먹자는 제안이었다."
+      ],
+      "next_a": [
+        {
+          "event": "arc_jiyeon_truth_moment",
+          "prose_sha256_16": "2af0ffed798e5c71",
+          "portraits": [
+            "npc_jiyeon_warm"
+          ],
+          "backgrounds": [
+            "cafe_seoul"
+          ]
+        },
+        {
+          "event": "arc_jiyeon_05_epilogue",
+          "prose_sha256_16": "42dcee17f82f230f",
+          "portraits": [
+            "npc_jiyeon_warm"
+          ],
+          "backgrounds": [
+            "cafe_seoul"
+          ]
+        },
+        {
+          "event": "arc_34_two_years_in",
+          "prose_sha256_16": "8790c2390a3ac207",
+          "portraits": [
+            "main_character_tired"
+          ],
+          "backgrounds": [
+            "goshiwon_room"
+          ]
+        }
+      ],
+      "next_b": [
+        {
+          "event": "arc_jiyeon_03b_lunch",
+          "prose_sha256_16": "ec3db863e73074a8",
+          "portraits": [
+            "npc_jiyeon_warm"
+          ],
+          "backgrounds": [
+            "restaurant_korean"
+          ]
+        },
+        {
+          "event": "arc_jiyeon_truth_moment",
+          "prose_sha256_16": "2af0ffed798e5c71",
+          "portraits": [
+            "npc_jiyeon_warm"
+          ],
+          "backgrounds": [
+            "cafe_seoul"
+          ]
+        },
+        {
+          "event": "arc_34_two_years_in",
+          "prose_sha256_16": "8790c2390a3ac207",
+          "portraits": [
+            "main_character_tired"
+          ],
+          "backgrounds": [
+            "goshiwon_room"
+          ]
+        }
+      ]
+    },
+    {
+      "heroine": "jiyeon",
+      "year": 2,
+      "week": 86,
+      "profile": "romance_jiyeon_s02",
+      "seed": 2026129401.0,
+      "event": "arc_jiyeon_03b_lunch",
+      "slot_sha256": "ea363522d4ad0b9eb57ad4ba58be37c9fc98f3d3feff1fe1c49dd695ec2f7e08",
+      "offered": [
+        0,
+        1
+      ],
+      "picks": [
+        0,
+        1
+      ],
+      "choices": [
+        "01  \"저도 공부하고 있어요. 같이 얘기해봐요.\" (투자 얘기를 꺼냈다)",
+        "02  \"그냥 오늘은 밥이나 맛있게 먹어요.\" (화제를 돌렸다)"
+      ],
+      "different_at": [
+        1
+      ],
+      "baseline_different_at": [],
+      "first_visible_difference": [
+        [
+          "npc_jiyeon_warm"
+        ],
+        [
+          "npc_mentor"
+        ]
+      ],
+      "next_a": [
+        {
+          "event": "arc_jiyeon_truth_moment",
+          "prose_sha256_16": "2af0ffed798e5c71",
+          "portraits": [
+            "npc_jiyeon_warm"
+          ],
+          "backgrounds": [
+            "cafe_seoul"
+          ]
+        },
+        {
+          "event": "arc_34_two_years_in",
+          "prose_sha256_16": "8790c2390a3ac207",
+          "portraits": [
+            "main_character_tired"
+          ],
+          "backgrounds": [
+            "goshiwon_room"
+          ]
+        },
+        {
+          "event": "arc_34_parents_visit",
+          "prose_sha256_16": "f8ef45d2435748cc",
+          "portraits": [
+            "main_character_tired"
+          ],
+          "backgrounds": [
+            "seoul_station_parents_concourse",
+            "restaurant_korean"
+          ]
+        }
+      ],
+      "next_b": [
+        {
+          "event": "arc_jiyeon_truth_moment",
+          "prose_sha256_16": "2af0ffed798e5c71",
+          "portraits": [
+            "npc_mentor"
+          ],
+          "backgrounds": [
+            "cafe_seoul"
+          ]
+        },
+        {
+          "event": "arc_34_two_years_in",
+          "prose_sha256_16": "8790c2390a3ac207",
+          "portraits": [
+            "main_character_tired"
+          ],
+          "backgrounds": [
+            "goshiwon_room"
+          ]
+        },
+        {
+          "event": "arc_34_parents_visit",
+          "prose_sha256_16": "f8ef45d2435748cc",
+          "portraits": [
+            "main_character_tired"
+          ],
+          "backgrounds": [
+            "seoul_station_parents_concourse",
+            "restaurant_korean"
+          ]
+        }
+      ]
+    },
+    {
+      "heroine": "daeun",
+      "year": 3,
+      "week": 98,
+      "profile": "romance_daeun_s01",
+      "seed": 2026128400.0,
+      "event": "arc_daeun_05_together",
+      "slot_sha256": "f9ed47f282ddd06bc25b2df2e5d55ddca796204bb93d456ba9f3c94553e80976",
+      "offered": [
+        0,
+        1
+      ],
+      "picks": [
+        0,
+        1
+      ],
+      "choices": [
+        "01  오늘 같이 밥을 해먹기로 한다",
+        "02  \"내가 아직 해줄 수 있는 게 없는데 — 그래도 괜찮아?\""
+      ],
+      "different_at": [
+        3
+      ],
+      "baseline_different_at": [],
+      "first_visible_difference": [
+        "찬장에 밥그릇 두 개가 포개져 있었다. 다은과 밥을 해 먹은 저녁부터 그릇을 꺼낼 때면 손이 둘째 것까지 갔다.",
+        ""
+      ],
+      "next_a": [
+        {
+          "event": "gamble_high_room_invite",
+          "prose_sha256_16": "3702e34374fcafe5",
+          "portraits": [],
+          "backgrounds": [
+            "gangnam_night_street"
+          ]
+        },
+        {
+          "event": "arc_father_05_after_visit",
+          "prose_sha256_16": "c8fc4a701ac25380",
+          "portraits": [],
+          "backgrounds": [
+            "goshiwon_room"
+          ]
+        },
+        {
+          "event": "arc_35_birthday",
+          "prose_sha256_16": "7d88b77c37154a54",
+          "portraits": [],
+          "backgrounds": [
+            "goshiwon_room"
+          ]
+        }
+      ],
+      "next_b": [
+        {
+          "event": "gamble_high_room_invite",
+          "prose_sha256_16": "3702e34374fcafe5",
+          "portraits": [],
+          "backgrounds": [
+            "gangnam_night_street"
+          ]
+        },
+        {
+          "event": "arc_father_05_after_visit",
+          "prose_sha256_16": "c8fc4a701ac25380",
+          "portraits": [],
+          "backgrounds": [
+            "goshiwon_room"
+          ]
+        },
+        {
+          "event": "arc_35_birthday",
+          "prose_sha256_16": "f279a832bb2b4fd2",
+          "portraits": [],
+          "backgrounds": [
+            "goshiwon_room"
+          ]
+        }
+      ]
+    },
+    {
+      "heroine": "daeun",
+      "year": 3,
+      "week": 107,
+      "profile": "romance_daeun_s01",
+      "seed": 2026128400.0,
+      "event": "callback_told_daeun_everything_echo",
+      "slot_sha256": "51528b5cd2f4a1d68a4645be8585aa2a52e486c0cd8326d518af5298868d7a13",
+      "offered": [
+        0,
+        1
+      ],
+      "picks": [
+        0,
+        1
+      ],
+      "choices": [
+        "01  \"다은 씨한테는 숨기고 싶지 않았어요.\"",
+        "02  \"믿고 말할 수 있는 사람이 다은 씨뿐이었어요.\""
+      ],
+      "different_at": [
+        3
+      ],
+      "baseline_different_at": [],
+      "first_visible_difference": [
+        [
+          "npc_daeun_smile_y3"
+        ],
+        [
+          "npc_daeun_normal_y3"
+        ]
+      ],
+      "next_a": [
+        {
+          "event": "arc_jaehyuk_wait",
+          "prose_sha256_16": "831fb7503ba2a1d2",
+          "portraits": [],
+          "backgrounds": [
+            "goshiwon_room"
+          ]
+        },
+        {
+          "event": "arc_35_orthodox_weight",
+          "prose_sha256_16": "d8c36feb42b2e50e",
+          "portraits": [
+            "main_character_tired"
+          ],
+          "backgrounds": [
+            "goshiwon_room"
+          ]
+        },
+        {
+          "event": "callback_daeun_daily_life_echo",
+          "prose_sha256_16": "02ac32934e336d05",
+          "portraits": [
+            "npc_daeun_smile_y3"
+          ],
+          "backgrounds": [
+            "goshiwon_room"
+          ]
+        }
+      ],
+      "next_b": [
+        {
+          "event": "arc_jaehyuk_wait",
+          "prose_sha256_16": "831fb7503ba2a1d2",
+          "portraits": [],
+          "backgrounds": [
+            "goshiwon_room"
+          ]
+        },
+        {
+          "event": "arc_35_orthodox_weight",
+          "prose_sha256_16": "d8c36feb42b2e50e",
+          "portraits": [
+            "main_character_tired"
+          ],
+          "backgrounds": [
+            "goshiwon_room"
+          ]
+        },
+        {
+          "event": "callback_daeun_daily_life_echo",
+          "prose_sha256_16": "02ac32934e336d05",
+          "portraits": [
+            "npc_daeun_normal_y3"
+          ],
+          "backgrounds": [
+            "goshiwon_room"
+          ]
+        }
+      ]
+    },
+    {
+      "heroine": "jiyeon",
+      "year": 3,
+      "week": 101,
+      "profile": "romance_jiyeon_s02",
+      "seed": 2026129401.0,
+      "event": "callback_jiyeon_honest_referral",
+      "slot_sha256": "da5f046329fd537cc8c18ddffabde6eb0da998e75a05f817540bf795602708b9",
+      "offered": [
+        0,
+        1
+      ],
+      "picks": [
+        0,
+        1
+      ],
+      "choices": [
+        "01  만난다",
+        "02  \"이번엔 괜찮아요\"라고 했다"
+      ],
+      "different_at": [
+        2
+      ],
+      "baseline_different_at": [],
+      "first_visible_difference": [
+        "조금 위에는 세무사 사무실에 다녀온 날의 답장이 있었다. 다음에는 서류부터 챙기라던 말이었다.",
+        ""
+      ],
+      "next_a": [
+        {
+          "event": "arc_35_birthday",
+          "prose_sha256_16": "f279a832bb2b4fd2",
+          "portraits": [],
+          "backgrounds": [
+            "goshiwon_room"
+          ]
+        },
+        {
+          "event": "arc_jiyeon_year3",
+          "prose_sha256_16": "5a74f39e8930a5fc",
+          "portraits": [
+            "npc_jiyeon_normal_y3"
+          ],
+          "backgrounds": [
+            "goshiwon_room"
+          ]
+        },
+        {
+          "event": "arc_sangchul_deduction",
+          "prose_sha256_16": "d030fa435b5d0adc",
+          "portraits": [
+            "main_character_tired"
+          ],
+          "backgrounds": [
+            "goshiwon_room"
+          ]
+        }
+      ],
+      "next_b": [
+        {
+          "event": "arc_35_birthday",
+          "prose_sha256_16": "f279a832bb2b4fd2",
+          "portraits": [],
+          "backgrounds": [
+            "goshiwon_room"
+          ]
+        },
+        {
+          "event": "arc_jiyeon_year3",
+          "prose_sha256_16": "5e9d8ba5ffa93777",
+          "portraits": [
+            "npc_jiyeon_normal_y3"
+          ],
+          "backgrounds": [
+            "goshiwon_room"
+          ]
+        },
+        {
+          "event": "arc_sangchul_deduction",
+          "prose_sha256_16": "d030fa435b5d0adc",
+          "portraits": [
+            "main_character_tired"
+          ],
+          "backgrounds": [
+            "goshiwon_room"
+          ]
+        }
+      ]
+    },
+    {
+      "heroine": "jiyeon",
+      "year": 3,
+      "week": 126,
+      "profile": "romance_jiyeon_s02",
+      "seed": 2026129401.0,
+      "event": "arc_sangchul_jiyeon_reveal",
+      "slot_sha256": "65f197403a4d9bfbe2664f22809759ba937f75acb187ddd039f9e4fd60bc3eb3",
+      "offered": [
+        0,
+        1
+      ],
+      "picks": [
+        0,
+        1
+      ],
+      "choices": [
+        "01  \"네. 무슨 문제가 있는 건가요?\"",
+        "02  \"임상철 씨도 같은 업계잖아요. 경쟁이니까 그럴 수도...\""
+      ],
+      "different_at": [
+        3
+      ],
+      "baseline_different_at": [],
+      "first_visible_difference": [
+        "상철에게 무슨 문제가 있느냐고 물었을 때도 이 이름에서 잠깐 말이 끊겼다. 지연은 그렇게 망설이지 않았다.",
+        ""
+      ],
+      "next_a": [
+        {
+          "event": "arc_goal_vertigo",
+          "prose_sha256_16": "a936876c7e55c042",
+          "portraits": [],
+          "backgrounds": [
+            "goshiwon_room"
+          ]
+        },
+        {
+          "event": "arc_jaehyuk_04c_stand_up",
+          "prose_sha256_16": "f8b996ee3656f605",
+          "portraits": [],
+          "backgrounds": [
+            "late_night_room"
+          ]
+        },
+        {
+          "event": "arc_jiyeon_father_records",
+          "prose_sha256_16": "ac55c24f2da977cf",
+          "portraits": [
+            "npc_jiyeon_normal_y3"
+          ],
+          "backgrounds": [
+            "cafe_seoul"
+          ]
+        }
+      ],
+      "next_b": [
+        {
+          "event": "arc_goal_vertigo",
+          "prose_sha256_16": "a936876c7e55c042",
+          "portraits": [],
+          "backgrounds": [
+            "goshiwon_room"
+          ]
+        },
+        {
+          "event": "arc_jaehyuk_04c_stand_up",
+          "prose_sha256_16": "f8b996ee3656f605",
+          "portraits": [],
+          "backgrounds": [
+            "late_night_room"
+          ]
+        },
+        {
+          "event": "arc_jiyeon_father_records",
+          "prose_sha256_16": "221f78cf1c397966",
+          "portraits": [
+            "npc_jiyeon_normal_y3"
+          ],
+          "backgrounds": [
+            "cafe_seoul"
+          ]
+        }
+      ]
+    },
+    {
+      "heroine": "daeun",
+      "year": 4,
+      "week": 147,
+      "profile": "romance_daeun_s01",
+      "seed": 2026128400.0,
+      "event": "arc_daeun_year4_together",
+      "slot_sha256": "6b23d6ca9d1ae09b698c87050941947d946b32848df03a22413ce28c8e034dba",
+      "offered": [
+        0,
+        1
+      ],
+      "picks": [
+        0,
+        1
+      ],
+      "choices": [
+        "01  \"잘됐다. 거기 가면 근처 카페 가자.\" — 같이 기뻐한다",
+        "02  (처음으로 — 다은이 먼저 가겠다는 생각이 들었다)"
+      ],
+      "different_at": [
+        3
+      ],
+      "baseline_different_at": [],
+      "first_visible_difference": [
+        "다은이 첫 출근 뒤 같이 가자며 보낸 카페 주소도 아직 대화창에 있었다. 두 사람이 보낸 사진을 번갈아 보았다.",
+        ""
+      ],
+      "next_a": [
+        {
+          "event": "habit_casino_regular",
+          "prose_sha256_16": "de4def8a3e2a476f",
+          "portraits": [],
+          "backgrounds": [
+            "jeongseon_casino_exterior"
+          ]
+        },
+        {
+          "event": "habit_casino_regular",
+          "prose_sha256_16": "de4def8a3e2a476f",
+          "portraits": [],
+          "backgrounds": [
+            "jeongseon_casino_exterior"
+          ]
+        },
+        {
+          "event": "hyunsu_year4_echo",
+          "prose_sha256_16": "383ca8522a035e44",
+          "portraits": [
+            "npc_hyunsu_accounting"
+          ],
+          "backgrounds": [
+            "goshiwon_room"
+          ]
+        }
+      ],
+      "next_b": [
+        {
+          "event": "habit_casino_regular",
+          "prose_sha256_16": "de4def8a3e2a476f",
+          "portraits": [],
+          "backgrounds": [
+            "jeongseon_casino_exterior"
+          ]
+        },
+        {
+          "event": "habit_casino_regular",
+          "prose_sha256_16": "de4def8a3e2a476f",
+          "portraits": [],
+          "backgrounds": [
+            "jeongseon_casino_exterior"
+          ]
+        },
+        {
+          "event": "hyunsu_year4_echo",
+          "prose_sha256_16": "dd0b853def16e503",
+          "portraits": [
+            "npc_hyunsu_accounting"
+          ],
+          "backgrounds": [
+            "goshiwon_room"
+          ]
+        }
+      ]
+    },
+    {
+      "heroine": "daeun",
+      "year": 4,
+      "week": 155,
+      "profile": "romance_daeun_s01",
+      "seed": 2026128400.0,
+      "event": "callback_daeun_gangnam_first_echo",
+      "slot_sha256": "7fa68592f19d29fade9c7c53b20c14be119afe29658d215c2dc9391655229227",
+      "offered": [
+        0,
+        1
+      ],
+      "picks": [
+        0,
+        1
+      ],
+      "choices": [
+        "01  \"이번 주말에 그 카페 가자.\" 약속을 지킨다",
+        "02  \"나도 곧 거기 갈 거야.\" 아직은 아니라고 했다"
+      ],
+      "different_at": [
+        1
+      ],
+      "baseline_different_at": [],
+      "first_visible_difference": [
+        "다은과 커피를 마신 날은 달력에 남겨 두었다. 그날 든 돈을 찾는 데는 카드 내역이면 충분했다. 맞은편에 누가 앉았는지는 거기 없었다.",
+        ""
+      ],
+      "next_a": [
+        {
+          "event": "arc_35_path_cost",
+          "prose_sha256_16": "890612458d00e785",
+          "portraits": [],
+          "backgrounds": [
+            "late_night_room"
+          ]
+        },
+        {
+          "event": "arc_36_unexpected_hand_father_deal",
+          "prose_sha256_16": "81d67cc24c0e0ead",
+          "portraits": [],
+          "backgrounds": [
+            "goshiwon_room"
+          ]
+        },
+        {
+          "event": "arc_36_father_comes_to_seoul",
+          "prose_sha256_16": "b32b1ebb2f6ef529",
+          "portraits": [],
+          "backgrounds": [
+            "seoul_subway"
+          ]
+        }
+      ],
+      "next_b": [
+        {
+          "event": "arc_35_path_cost",
+          "prose_sha256_16": "4b987e8c7ee4b78b",
+          "portraits": [],
+          "backgrounds": [
+            "late_night_room"
+          ]
+        },
+        {
+          "event": "arc_36_unexpected_hand_father_deal",
+          "prose_sha256_16": "81d67cc24c0e0ead",
+          "portraits": [],
+          "backgrounds": [
+            "goshiwon_room"
+          ]
+        },
+        {
+          "event": "arc_36_father_comes_to_seoul",
+          "prose_sha256_16": "b32b1ebb2f6ef529",
+          "portraits": [],
+          "backgrounds": [
+            "seoul_subway"
+          ]
+        }
+      ]
+    },
+    {
+      "heroine": "jiyeon",
+      "year": 4,
+      "week": 146,
+      "profile": "romance_jiyeon_s02",
+      "seed": 2026129401.0,
+      "event": "arc_jiyeon_year4_call",
+      "slot_sha256": "3e0cd97ee4ea7d0f23f7a0580e568987772611169e7a2eae5e0bd6e5f451847d",
+      "offered": [
+        0,
+        1,
+        2
+      ],
+      "picks": [
+        0,
+        1
+      ],
+      "choices": [
+        "01  \"잘 됐어요. 진심으로. 당신이 해낸 거잖아요.\"",
+        "02  \"보고 싶다는 말, 이제 해도 돼요?\""
+      ],
+      "different_at": [
+        3
+      ],
+      "baseline_different_at": [],
+      "first_visible_difference": [
+        "",
+        "부산에서 걸려 온 전화는 통화 내역 한 줄이었다. 보고 싶다고 입을 여는 데 몇 달이 걸렸는지는 적혀 있지 않았다."
+      ],
+      "next_a": [
+        {
+          "event": "arc_minseo_01_meet",
+          "prose_sha256_16": "e4e70e180e32be63",
+          "portraits": [
+            "npc_minseo"
+          ],
+          "backgrounds": [
+            "investment_meeting"
+          ]
+        },
+        {
+          "event": "habit_casino_trip",
+          "prose_sha256_16": "d0b6197a59fe3547",
+          "portraits": [],
+          "backgrounds": [
+            "jeongseon_casino_exterior"
+          ]
+        },
+        {
+          "event": "arc_35_path_cost",
+          "prose_sha256_16": "4b987e8c7ee4b78b",
+          "portraits": [],
+          "backgrounds": [
+            "late_night_room"
+          ]
+        }
+      ],
+      "next_b": [
+        {
+          "event": "arc_minseo_01_meet",
+          "prose_sha256_16": "e4e70e180e32be63",
+          "portraits": [
+            "npc_minseo"
+          ],
+          "backgrounds": [
+            "investment_meeting"
+          ]
+        },
+        {
+          "event": "habit_casino_trip",
+          "prose_sha256_16": "d0b6197a59fe3547",
+          "portraits": [],
+          "backgrounds": [
+            "jeongseon_casino_exterior"
+          ]
+        },
+        {
+          "event": "arc_35_path_cost",
+          "prose_sha256_16": "24d3e6087f02f7e0",
+          "portraits": [],
+          "backgrounds": [
+            "late_night_room"
+          ]
+        }
+      ]
+    },
+    {
+      "heroine": "jiyeon",
+      "year": 4,
+      "week": 165,
+      "profile": "romance_jiyeon_s02",
+      "seed": 2026129401.0,
+      "event": "arc_jiyeon_year4_seoul",
+      "slot_sha256": "7b8212f0ae195fa9109ab17620809fdf005462ebc61408ab42e8eadf0be73e62",
+      "offered": [
+        0,
+        1,
+        2
+      ],
+      "picks": [
+        0,
+        1
+      ],
+      "choices": [
+        "01  \"그럼 자주 와요. 내가 기다릴게요.\"",
+        "02  \"부산 삶을 무너뜨리지 마요. 거기서 당신이 세운 거, 진짜잖아요.\""
+      ],
+      "different_at": [
+        2
+      ],
+      "baseline_different_at": [],
+      "first_visible_difference": [
+        "부산에서 또 언제 올라오느냐고 지연에게 쓰다가 지웠다. 자주 와 달라고 한 쪽은 자기였다.",
+        ""
+      ],
+      "next_a": [
+        {
+          "event": "habit_casino_regular",
+          "prose_sha256_16": "de4def8a3e2a476f",
+          "portraits": [],
+          "backgrounds": [
+            "jeongseon_casino_exterior"
+          ]
+        },
+        {
+          "event": "arc_y4_family_table_missed",
+          "prose_sha256_16": "a7f7ca51b3c86d51",
+          "portraits": [],
+          "backgrounds": [
+            "goshiwon_room"
+          ]
+        },
+        {
+          "event": "arc_year_three_half",
+          "prose_sha256_16": "8077368ca5c78a21",
+          "portraits": [],
+          "backgrounds": [
+            "goshiwon_room"
+          ]
+        }
+      ],
+      "next_b": [
+        {
+          "event": "habit_casino_regular",
+          "prose_sha256_16": "de4def8a3e2a476f",
+          "portraits": [],
+          "backgrounds": [
+            "jeongseon_casino_exterior"
+          ]
+        },
+        {
+          "event": "arc_y4_family_table_missed",
+          "prose_sha256_16": "632cd74ee70ca397",
+          "portraits": [],
+          "backgrounds": [
+            "goshiwon_room"
+          ]
+        },
+        {
+          "event": "arc_year_three_half",
+          "prose_sha256_16": "8077368ca5c78a21",
+          "portraits": [],
+          "backgrounds": [
+            "goshiwon_room"
+          ]
+        }
+      ]
+    },
+    {
+      "heroine": "daeun",
+      "year": 5,
+      "week": 194,
+      "profile": "romance_daeun_s01",
+      "seed": 2026128400.0,
+      "event": "arc_daeun_y5_feelings",
+      "slot_sha256": "e66a35cb5ab2cb88d62ad61124d19cba1f9e111be9cb2abca027a9e4da98bfad",
+      "offered": [
+        0,
+        1
+      ],
+      "picks": [
+        0,
+        1
+      ],
+      "choices": [
+        "01  \"같이 가요. 아니, 같이 가고 싶어요.\" — 4년 늦은 대답",
+        "02  \"아직 모르겠어요. 강남 가봐야 알 것 같아요\" — 솔직했다"
+      ],
+      "different_at": [
+        1,
+        2,
+        3
+      ],
+      "baseline_different_at": [
+        1,
+        2,
+        3
+      ],
+      "first_visible_difference": [
+        "비가 내렸다. 창에 맺힌 물방울 너머로 서울의 불빛이 길게 번졌다.",
+        "통장 앱을 세 번 새로고침했다. 숫자는 줄지 않았다."
+      ],
+      "next_a": [
+        {
+          "event": "arc_daeun_first_night",
+          "prose_sha256_16": "037f5edfc1c9ebe0",
+          "portraits": [
+            "npc_daeun_normal_y5"
+          ],
+          "backgrounds": [
+            "goshiwon_room"
+          ]
+        },
+        {
+          "event": "arc_daeun_first_night_silence",
+          "prose_sha256_16": "037093e1befa2ea4",
+          "portraits": [
+            "npc_daeun_normal_y5"
+          ],
+          "backgrounds": [
+            "goshiwon_room"
+          ]
+        },
+        {
+          "event": "arc_daeun_first_night_decision",
+          "prose_sha256_16": "f2254e5087b05e75",
+          "portraits": [
+            "npc_daeun_smile_y5"
+          ],
+          "backgrounds": [
+            "goshiwon_room"
+          ]
+        }
+      ],
+      "next_b": [
+        {
+          "event": "gamble_y5_stop_ahead",
+          "prose_sha256_16": "b34ed40a82f955b8",
+          "portraits": [],
+          "backgrounds": [
+            "late_night_room"
+          ]
+        },
+        {
+          "event": "habit_casino_regular",
+          "prose_sha256_16": "de4def8a3e2a476f",
+          "portraits": [],
+          "backgrounds": [
+            "jeongseon_casino_exterior"
+          ]
+        },
+        {
+          "event": "habit_casino_regular",
+          "prose_sha256_16": "de4def8a3e2a476f",
+          "portraits": [],
+          "backgrounds": [
+            "jeongseon_casino_exterior"
+          ]
+        }
+      ]
+    },
+    {
+      "heroine": "daeun",
+      "year": 5,
+      "week": 195,
+      "profile": "romance_daeun_s01",
+      "seed": 2026128400.0,
+      "event": "arc_daeun_first_night",
+      "slot_sha256": "ed6a0e8c686f247b5700b5398f43fd2f67b8338f7dcc45a920166ab62c091815",
+      "offered": [
+        0,
+        1
+      ],
+      "picks": [
+        0,
+        1
+      ],
+      "choices": [
+        "01  수건을 건네고, 이유는 묻지 않는다.",
+        "02  \"무슨 일 있었어요?\" 그녀가 피할 수 있게 천천히 묻는다."
+      ],
+      "different_at": [
+        1
+      ],
+      "baseline_different_at": [
+        1
+      ],
+      "first_visible_difference": [
+        "다은은 젖은 머리를 다 말리고도 수건을 무릎에 접어 올려두었다. 냉장고 모터와 창을 두드리는 비가 번갈아 방의 정적을 채웠다.",
+        "\"별일은 아니에요.\""
+      ],
+      "next_a": [
+        {
+          "event": "arc_daeun_first_night_silence",
+          "prose_sha256_16": "037093e1befa2ea4",
+          "portraits": [
+            "npc_daeun_normal_y5"
+          ],
+          "backgrounds": [
+            "goshiwon_room"
+          ]
+        },
+        {
+          "event": "arc_daeun_first_night_decision",
+          "prose_sha256_16": "f2254e5087b05e75",
+          "portraits": [
+            "npc_daeun_smile_y5"
+          ],
+          "backgrounds": [
+            "goshiwon_room"
+          ]
+        },
+        {
+          "event": "arc_daeun_proposal",
+          "prose_sha256_16": "42b040489f039b28",
+          "portraits": [
+            "npc_daeun_proposal"
+          ],
+          "backgrounds": [
+            "cafe_seoul"
+          ]
+        }
+      ],
+      "next_b": [
+        {
+          "event": "arc_daeun_first_night_truth",
+          "prose_sha256_16": "0d01cbb859e0c2bb",
+          "portraits": [
+            "npc_daeun_sad_y5"
+          ],
+          "backgrounds": [
+            "goshiwon_room"
+          ]
+        },
+        {
+          "event": "arc_daeun_first_night_decision",
+          "prose_sha256_16": "f2254e5087b05e75",
+          "portraits": [
+            "npc_daeun_smile_y5"
+          ],
+          "backgrounds": [
+            "goshiwon_room"
+          ]
+        },
+        {
+          "event": "arc_daeun_proposal",
+          "prose_sha256_16": "42b040489f039b28",
+          "portraits": [
+            "npc_daeun_proposal"
+          ],
+          "backgrounds": [
+            "cafe_seoul"
+          ]
+        }
+      ]
+    },
+    {
+      "heroine": "jiyeon",
+      "year": 5,
+      "week": 194,
+      "profile": "romance_jiyeon_s02",
+      "seed": 2026129401.0,
+      "event": "arc_jiyeon_year5_return",
+      "slot_sha256": "beec6b65e90f57ad2dbf580d8779d0f2695fb5cd9709d7a42b84993f25aec669",
+      "offered": [
+        0,
+        1
+      ],
+      "picks": [
+        0,
+        1
+      ],
+      "choices": [
+        "01  \"강남에서 봐요. 나도 거기 가고 있으니까.\"",
+        "02  \"그 결정은 지연씨를 위한 것이어야 해요. 나 때문이면 안 돼요.\""
+      ],
+      "different_at": [
+        1,
+        2,
+        3
+      ],
+      "baseline_different_at": [
+        1,
+        2,
+        3
+      ],
+      "first_visible_difference": [
+        "사흘째 지연에게 연락이 없었다. 부산에 있는 그녀와는, 원래도 연락이 뜸했다.",
+        "국가검진 결과지가 왔다."
+      ],
+      "next_a": [
+        {
+          "event": "arc_jiyeon_narrow_room_1",
+          "prose_sha256_16": "1b115b2eecc5cbb0",
+          "portraits": [
+            "npc_jiyeon_narrow_door"
+          ],
+          "backgrounds": [
+            "goshiwon_room"
+          ]
+        },
+        {
+          "event": "arc_jiyeon_narrow_room_2",
+          "prose_sha256_16": "4280f5e29af4b4bc",
+          "portraits": [],
+          "backgrounds": [
+            "narrow_room_jiyeon_v1"
+          ]
+        },
+        {
+          "event": "arc_jiyeon_narrow_room_silence",
+          "prose_sha256_16": "23f54310b14e407d",
+          "portraits": [],
+          "backgrounds": [
+            "narrow_room_jiyeon_v1"
+          ]
+        }
+      ],
+      "next_b": [
+        {
+          "event": "health_checkup_00",
+          "prose_sha256_16": "12d6c7b93a012f29",
+          "portraits": [],
+          "backgrounds": [
+            "hospital_corridor"
+          ]
+        },
+        {
+          "event": "gamble_y5_stop_ahead",
+          "prose_sha256_16": "b34ed40a82f955b8",
+          "portraits": [],
+          "backgrounds": [
+            "late_night_room"
+          ]
+        },
+        {
+          "event": "habit_casino_regular",
+          "prose_sha256_16": "de4def8a3e2a476f",
+          "portraits": [],
+          "backgrounds": [
+            "jeongseon_casino_exterior"
+          ]
+        }
+      ]
+    },
+    {
+      "heroine": "jiyeon",
+      "year": 5,
+      "week": 196,
+      "profile": "romance_jiyeon_s02",
+      "seed": 2026129401.0,
+      "event": "arc_jiyeon_narrow_room_2",
+      "slot_sha256": "ac76a8d435282419a723ac4bcf15c926cea24ae70ead82310a71e35bdfdd822b",
+      "offered": [
+        0,
+        1
+      ],
+      "picks": [
+        0,
+        1
+      ],
+      "choices": [
+        "01  질문을 삼키고, 라면 뚜껑 위에 젓가락을 얹는다.",
+        "02  \"그 넓은 집에서, 오늘은 뭐가 거짓이었어요?\""
+      ],
+      "different_at": [
+        1
+      ],
+      "baseline_different_at": [
+        1
+      ],
+      "first_visible_difference": [
+        "복도 끝에서 문 닫히는 소리가 났다. 전기포트가 딸깍 꺼지고, 작은 방에는 컵라면이 익는 소리만 남았다.",
+        "지연은 벗어둔 코트를 봤다. 이 방에서 가장 비싼 물건이 바닥에 구겨져 있었다."
+      ],
+      "next_a": [
+        {
+          "event": "arc_jiyeon_narrow_room_silence",
+          "prose_sha256_16": "23f54310b14e407d",
+          "portraits": [],
+          "backgrounds": [
+            "narrow_room_jiyeon_v1"
+          ]
+        },
+        {
+          "event": "arc_jiyeon_narrow_room_decision",
+          "prose_sha256_16": "3a7d929a4db97f21",
+          "portraits": [],
+          "backgrounds": [
+            "narrow_room_jiyeon_v1"
+          ]
+        },
+        {
+          "event": "arc_y4_marriage_talk",
+          "prose_sha256_16": "7250ded562cd8304",
+          "portraits": [],
+          "backgrounds": [
+            "cafe_seoul"
+          ]
+        }
+      ],
+      "next_b": [
+        {
+          "event": "arc_jiyeon_narrow_room_truth",
+          "prose_sha256_16": "0ef18d41e2344c4c",
+          "portraits": [],
+          "backgrounds": [
+            "narrow_room_jiyeon_v1"
+          ]
+        },
+        {
+          "event": "arc_jiyeon_narrow_room_decision",
+          "prose_sha256_16": "3a7d929a4db97f21",
+          "portraits": [],
+          "backgrounds": [
+            "narrow_room_jiyeon_v1"
+          ]
+        },
+        {
+          "event": "arc_y4_marriage_talk",
+          "prose_sha256_16": "7250ded562cd8304",
+          "portraits": [],
+          "backgrounds": [
+            "cafe_seoul"
+          ]
+        }
+      ]
+    }
+  ]
+}

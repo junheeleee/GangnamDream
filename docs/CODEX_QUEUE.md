@@ -74,7 +74,7 @@
 | 7 | [ ] | ORDER-838 · 엔딩 도달·재플레이 | [838](queue_active/ORDER-838.md) | 834~837 뒤 · SYSTEMS_DESIGN §5 |
 | 8 | [~] | ORDER-839 · 투자 매매 | [839](queue_active/ORDER-839.md) | 7단계 매매판 · 영어 뉴스 79건 검수 |
 | 9 | [~] | ORDER-840 · 도박 | [840](queue_active/ORDER-840.md) | 파멸 CG 완료 / [패드·계단참 QA](queue_backlog/ORDER-840-YOON-LANDING-FRAME.md) |
-| 10 | [~] | ORDER-841 · 연애 | [841](queue_active/ORDER-841.md) | M3 선택 차이·M4 명장면 한영 검수 |
+| 10 | [~] | ORDER-841 · 연애 | [841](queue_active/ORDER-841.md) | M3 선택 20곳·M4 명장면 47쌍 확인. M5 사람 플레이 대기 |
 | 11 | [~] | ORDER-829 · 체험판 M01~M06 품질 | [829](queue_active/ORDER-829.md) | 첫 달·별세 재녹화 완료, 블라인드 감상 대기 |
 | 12 | [~] | ORDER-157 · 본편 일본어·중국어 전체 번역 | [157](queue_active/ORDER-157.md) | 새 번역 일시 중지 · #41/#42 병합 |
 | 13 | [~] | ORDER-149 · 프롤로그 세 비트의 강조·리듬 | [149](queue_active/ORDER-149.md) | 출시 후 보류 · 잔여 의무는 5조건 밖 |
