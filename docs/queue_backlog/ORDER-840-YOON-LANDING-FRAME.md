@@ -32,3 +32,7 @@ Godot 4.6.2에서 동일 원화 SHA-256 `5f72e0a6…`와 격리 StoryMode를 사
 표면 추가에 따른 검사 소유 파일: docs/ART_AI_AUDIT.md, tools/{story_demo_localization_audit,holdem_tutorial_ui,ja_translation_pipeline,zh_translation_audit}.py, 화면 지표 기준선과 출시 콘텐츠 원장, 독립 검수 보고·판정 원장. 기존 번역/자산은 그대로 두고 추가된 실측 행과 이동한 호출자를 대조한다.
 
 2026-11-30 본편 홀덤장에 원화·대사·양 선택을 연결했다. 960 물리/논리 창에서는 중앙 69% 구도, 1280에서는 전면 구도를 사용한다. 대여 300만원, 거절 시 잔액 보존, 양쪽 판수·손익 0과 W+8 후속 자격 확인. 연속 마스터 녹음 4건에서 계단 양 채널은 2.96~3.15초 무음이고 테이블 소리가 돌아왔다. 시작·설정·도움말·순자산 HUD와 [독립 검수](../agent_reviews/game-ui-landing-20261130.json)를 완료했다. 다음은 837의 Claude 18판 대조. 사람 플레이·물리 패드·청취는 별도다.
+
+### [~] 사용자 요청 · Steam Deck과 컨트롤러
+
+착수 — 만지는 파일: autoloads/ControllerHints.gd, scenes/{StartMenu,StoryMode,TutorialOverlay}.gd, playtests/order124/StoryChoiceM1M6Playtest.gd, tools/InputMatrixCheck.gd 및 해당 표면 검사, docs/INPUT_MATRIX.md·큐·검수 기록. 실제 엔진의 East 취소, LB/RB 탭과 R3 시간 진행, 기종 전환 안내·포커스 복원과 1280×800 입력 경로를 검증한다.
