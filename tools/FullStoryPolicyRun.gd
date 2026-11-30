@@ -63,6 +63,15 @@ func _score_choice(choice: Dictionary, policy: Dictionary) -> float:
 	for word in keywords.keys():
 		if haystack.contains(str(word)):
 			score += float(keywords[word])
+	# 841 M1: a heroine policy follows hidden affinity a choice gives a person.
+	var cast_weights: Dictionary = policy.get("cast_weights", {})
+	var cast_effects: Variant = choice.get("cast_effects", {})
+	if not cast_weights.is_empty() and cast_effects is Dictionary:
+		for person in (cast_effects as Dictionary).keys():
+			var effect: Variant = (cast_effects as Dictionary)[person]
+			if effect is Dictionary and cast_weights.has(str(person)):
+				score += float(cast_weights[str(person)]) \
+						* float((effect as Dictionary).get("affinity", 0)) / 10.0
 	return score
 
 
@@ -241,6 +250,8 @@ func _drive_main(main: Node) -> bool:
 ##                  sideways: a quarter into the index
 ##   leverage       half the cash into the first 3x product listed, else tech
 ##   coin           half the cash into the meme coin or core coin, else index
+##   meme_allin     835 E5: every order half the remaining cash into the meme
+##                  coin (else bitcoin, else index), never sells
 func _drive_trading(board: Node) -> void:
 	var plan_key := "policy_plan_%d" % int(GameState.turn)
 	if not board.has_meta(plan_key):
@@ -300,6 +311,11 @@ func _trading_plan(board: Node) -> Array:
 				else pick.call(["meme_coin", "kospi_etf"])
 			if not coin.is_empty():
 				plan.append(["buy", coin, 0.5])
+		"meme_allin":
+			var target: String = pick.call(["meme_coin", "bitcoin", "kospi_etf"])
+			if not target.is_empty():
+				for _i in range(3):
+					plan.append(["buy", target, 0.5])
 		_:
 			if not index_id.is_empty():
 				plan.append(["buy", index_id, 0.25])
