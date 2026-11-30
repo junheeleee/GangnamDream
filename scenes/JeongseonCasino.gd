@@ -5,6 +5,7 @@ extends Control
 
 signal closed
 
+const FULL_STORY_FLOW := preload("res://systems/FullStoryFlow.gd")
 const COLOR_BG     := Color(0.04, 0.03, 0.08, 0.97)
 const COLOR_HEADER := Color(0.10, 0.08, 0.20, 1.0)
 const COLOR_GOLD   := Color(0.95, 0.80, 0.20, 1.0)
@@ -329,7 +330,7 @@ func _build_ui() -> void:
 		"#1a0f20", "#7a3a8a", "_launch_baccarat", "baccarat", "B")
 
 	_add_game_card(grid, "cards", _tr("블랙잭", "Blackjack"),
-		_tr("기본전략 힌트 내장\n더블다운 · 스플릿\n하우스엣지 0.5%~",
+		_tr("딜러 소프트 17 히트\n더블다운 · 스플릿\n블랙잭 3:2", "Dealer hits soft 17\nDouble down · split\nBlackjack pays 3:2") if FULL_STORY_FLOW.is_full_run() else _tr("기본전략 힌트 내장\n더블다운 · 스플릿\n하우스엣지 0.5%~",
 			"Basic-strategy hint\nDouble down · split\nHouse edge from 0.5%"),
 		"#1a2e1a", "#4aff4a", "_launch_blackjack", "blackjack", "21")
 

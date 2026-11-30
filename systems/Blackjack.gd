@@ -90,7 +90,7 @@ static func shoe_remaining_ratio(shoe: Array) -> float:
 
 ## 기본 전략 힌트 (플레이어 핸드 + 딜러 업카드)
 ## 반환: "H"히트/"S"스탠드/"D"더블/"P"스플릿
-static func basic_strategy(player: Array, dealer_up: int) -> String:
+static func basic_strategy(player: Array, dealer_up: int, can_double: bool = true, can_split: bool = true) -> String:
 	var pv := hand_value(player)
 	var dv := dealer_up % 13
 	if dv == 0: dv = 11   # A
@@ -98,7 +98,7 @@ static func basic_strategy(player: Array, dealer_up: int) -> String:
 	else: dv = dv + 1
 
 	# 스플릿 (같은 값 2장)
-	if player.size() == 2:
+	if can_split and player.size() == 2:
 		var r0: int = int(player[0]) % 13
 		var r1: int = int(player[1]) % 13
 		var same_val: bool = (r0 >= 9 and r1 >= 9) or r0 == r1
@@ -114,18 +114,18 @@ static func basic_strategy(player: Array, dealer_up: int) -> String:
 	if is_soft(player):
 		if pv >= 19: return "S"
 		if pv == 18:
-			if dv in [2,3,4,5,6]: return "D" if player.size() == 2 else "S"
+			if dv in [2,3,4,5,6]: return "D" if can_double and player.size() == 2 else "S"
 			if dv in [7, 8]: return "S"
 			return "H"
 		if pv <= 17:
-			if dv in [5, 6]: return "D" if player.size() == 2 else "H"
+			if dv in [5, 6]: return "D" if can_double and player.size() == 2 else "H"
 			return "H"
 
 	# 하드 핸드
 	if pv >= 17: return "S"
 	if pv >= 13 and dv in [2,3,4,5,6]: return "S"
 	if pv == 12 and dv in [4,5,6]: return "S"
-	if pv == 11: return "D" if player.size() == 2 else "H"
-	if pv == 10 and dv <= 9: return "D" if player.size() == 2 else "H"
-	if pv == 9 and dv in [3,4,5,6]: return "D" if player.size() == 2 else "H"
+	if pv == 11: return "D" if can_double and player.size() == 2 else "H"
+	if pv == 10 and dv <= 9: return "D" if can_double and player.size() == 2 else "H"
+	if pv == 9 and dv in [3,4,5,6]: return "D" if can_double and player.size() == 2 else "H"
 	return "H"

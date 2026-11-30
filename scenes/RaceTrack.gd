@@ -620,6 +620,12 @@ func _build_dealer_row(parent) -> void:
 			_style(b, "#1c1726", "#5a4a7a")
 			b.pressed.connect(_consult_dealer)
 		parent.add_child(b)
+		if FULL_STORY_FLOW.is_full_run():
+			var history := Label.new()
+			history.text = _tip_record_line()
+			_f(history)
+			history.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			parent.add_child(history)
 		return
 	# 팁 표시 — claim + 신뢰도(안목 낮으면 노이즈). 진짜/가짜는 숨긴다.
 	var cred: float = float(_tip.get("cred", 0.5))
@@ -648,10 +654,7 @@ func _consult_dealer() -> void:
 	GameState.add_money(-3000)
 	GameState.addiction_tendency = clampi(GameState.addiction_tendency + 1, 0, 100)
 	GameState.stats_changed.emit()
-	_tip = HW.gen_tip(_race, _rng, float(GameState.intelligence))
-	# 마스터리 2+: 정보상 함정 없음 (진짜 정보만)
-	if MetaProgression.get_mastery("racetrack") >= 2:
-		_tip["is_true"] = true
+	_tip = HW.gen_tip(_race, _rng, float(GameState.intelligence), MetaProgression.get_mastery("racetrack") >= 2)
 	_tip_seen = true
 	AudioManager.play("open_modal")
 	_render()
@@ -1475,6 +1478,6 @@ func _tip_record_line() -> String:
 	var record: Dictionary = raw if raw is Dictionary else {}
 	var asked := int(record.get("asked", 0))
 	if asked <= 0:
-		return _tr("이 정보상 말을 들어 본 적은 아직 없다.", "Minjun has never bought this tipster's word before.")
-	return _tr("지난번까지 이 정보상 말을 %d번 샀고, 그 말이 1등으로 들어온 건 %d번이다.",
-		"Minjun has bought this tipster's word %d times; his horse came in first %d times.") % [asked, int(record.get("right", 0))]
+		return _tr("아직 결승선에서 확인한 제보가 없다.", "No tips checked at the finish yet.")
+	return _tr("결승까지 본 제보 %d회 · 지목마 1착 %d회",
+		"Tips checked at the finish: %d · First-place picks: %d") % [asked, int(record.get("right", 0))]

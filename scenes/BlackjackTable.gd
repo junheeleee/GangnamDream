@@ -327,7 +327,7 @@ func _stand() -> void:
 
 func _double_down() -> void:
 	var hand := _split_hand()
-	if GameState.money < float(_stake): return
+	if _phase != Phase.PLAYER_TURN or not _can_double_down(hand): return
 	GameState.add_money(-float(_stake))
 	AudioManager.play_varied("chip_place")
 	_spawn_bet_chip(_stake, Vector2(0.50, 0.66))
@@ -344,11 +344,7 @@ func _double_down() -> void:
 	_next_or_dealer()
 
 func _do_split() -> void:
-	if _player.size() != 2: return
-	var v0: int = int(_player[0]) % 13
-	var v1: int = int(_player[1]) % 13
-	if (mini(v0 + 1, 10) != mini(v1 + 1, 10)) and not (v0 >= 9 and v1 >= 9): return
-	if GameState.money < float(_stake): return
+	if _phase != Phase.PLAYER_TURN or not _can_split(): return
 	GameState.add_money(-float(_stake))
 	AudioManager.play_varied("chip_place")
 	AudioManager.play_haptic(&"commit_wager")
@@ -361,9 +357,9 @@ func _do_split() -> void:
 	_split_active = true
 	# AA 스플릿: 각 핸드에 카드 1장 → 자동 스탠드
 	if (_player[0] % 13) == 0:
-		_player.append(_shoe.pop_front())
-		_split.append(_shoe.pop_front())
-		_next_or_dealer()
+		_split_active = false
+		_phase = Phase.DEALER_TURN
+		_dealer_play_and_resolve()
 		return
 	_render()
 
@@ -440,7 +436,7 @@ func _resolve_hand() -> void:
 		var actual_stake: int = _split_stake if hi == 1 else _stake * (2 if _dbl_down else 1)
 
 		var pv := BJ.hand_value(hand)
-		var pj  := BJ.is_blackjack(hand) and hi == 0
+		var pj  := BJ.is_blackjack(hand) and _split.is_empty()
 
 		var gain: float = 0.0
 		var label: String = ""
@@ -654,7 +650,7 @@ func _render_game() -> void:
 
 	# 기본전략 힌트 (정식판: 곽 영감의 표를 받은 뒤에만, 숫자 없이)
 	if _phase == Phase.PLAYER_TURN and _dealer.size() >= 1 and _strategy_aid_on():
-		var hint_action := BJ.basic_strategy(cur_hand, _dealer[0])
+		var hint_action := BJ.basic_strategy(cur_hand, _dealer[0], _can_double_down(cur_hand), _can_split())
 		var hint_ko := {
 			"H": _tr("히트", "Hit"),
 			"S": _tr("스탠드", "Stand"),

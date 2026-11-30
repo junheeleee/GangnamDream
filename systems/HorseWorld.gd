@@ -169,14 +169,17 @@ static func record(world: Dictionary, race: Dictionary, finish: Array, turn: int
 # ── 정보상 팁 (진짜/가짜) ───────────────────────────────────────
 ## 한 마리를 지목. is_true면 진짜 저평가(밸류), 아니면 함정(작전세력 띄우기).
 ## cred(신뢰도 단서)는 지력이 높을수록 진실과 잘 맞는다 = 정보 간파 스킬.
-static func gen_tip(race: Dictionary, rng: RandomNumberGenerator, info_level: float) -> Dictionary:
+static func gen_tip(race: Dictionary, rng: RandomNumberGenerator, info_level: float, trusted: bool = false) -> Dictionary:
 	var horses: Array = race["horses"]
 	var live: int = int(race.get("live", -1))
 	# 진짜 팁은 'live one'(숨은 호조마)을 가리킨다. live가 있어도 정보상이 항상 알진 않음(0.7).
 	# live가 없으면 팁은 전부 함정. → 진짜 팁을 따르면 +EV, 함정은 -EV.
 	var is_true: bool = live >= 0 and rng.randf() < 0.70
 	var target: int
-	if is_true:
+	if trusted:
+		is_true = true
+		target = live if live >= 0 else _most_underpriced(horses)
+	elif is_true:
 		target = live
 	else:
 		target = _trap_pick(horses, rng)
@@ -200,6 +203,8 @@ static func gen_tip(race: Dictionary, rng: RandomNumberGenerator, info_level: fl
 	]
 	var pool: Array = claims_true if is_true else claims_fake
 	var claim: String = (pool[rng.randi() % pool.size()] as String) % nm
+	if trusted and live < 0:
+		claim = LocaleManager.ui("배당을 쭉 봐. 내 돈이면 %s 쪽이야.", "Look down the odds. For my money, it’s %s.") % nm
 	var price: int = 3000
 	return {"target": target, "is_true": is_true, "cred": cred, "price": price,
 		"claim": claim, "name": nm}

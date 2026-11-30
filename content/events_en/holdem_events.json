@@ -47,15 +47,15 @@
   {
     "id": "holdem_regular",
     "title": "Became a Regular",
-    "description": "Third visit — the dealer recognized the face.\n\n\"Back again today.\"\n\nA discount coupon for the seat fee. Regular treatment.\n\nA thought flashed: is this a good thing?",
+    "description": "When the dealer saw {name}, he took his jacket off the back of a chair.\n\n“Would you like to sit today?”\n\nThe empty chair swung round to face the door.",
     "choices": [
       {
-        "text": "Take the perks and keep coming",
-        "result_text": "30% off seat fee. 6,000 won.\nThe faces at the table started becoming familiar.\n\nHere, job and age don't exist. In front of the cards, everyone's equal.\nThat was strangely comfortable."
+        "text": "Pay ₩10,000 and take the seat",
+        "result_text": "He handed over a ten-thousand-won note. The dealer tossed his jacket on the counter. The man beside him drew in an elbow to give him room."
       },
       {
-        "text": "Becoming a 'regular' doesn't feel like a good sign — step back",
-        "result_text": "\"I'll skip today.\"\nWalked up the stairs.\n\nGangnam night. People passing by.\n\nNothing particularly accomplished, but felt okay.\nNot doing something is a choice too."
+        "text": "Head out for today",
+        "result_text": "“I’ll leave it for today.”\n\nA few steps up, he heard the dealer’s zipper knock against the chair back."
       }
     ]
   },
@@ -91,16 +91,16 @@
   },
   {
     "id": "holdem_losing_streak",
-    "title": "Five in a Row",
-    "description": "He lost five hands in a row today.\n\nStatistically, it's possible. You can lose five straight even with an 80% edge.\n\nBut right now it didn't feel like {name} was running on statistics.\n\nSomething about today felt off.",
+    "title": "Another Hand",
+    "description": "The dealer gathered the cards. {name} still had one hand on the edge of the table.\n\n“Staying for the next one?”\n\nA chair scraped behind him.",
     "choices": [
       {
         "text": "Quietly leave my seat",
-        "result_text": "He gathered his chips and stood up.\nThe dealer said, \"Thanks for playing.\"\n\nClimbing the stairs, he went back over the night.\nHe could see two hands he'd played wrong today.\nHe went over them again before he reached the street."
+        "result_text": "He took his hand off the table and stood. Someone behind him pulled out the chair. He could hear the shuffle from downstairs as he climbed the steps."
       },
       {
         "text": "\"One more hand.\" Try to change the momentum",
-        "result_text": "He played one more.\nThere was no way it would go well in this state.\n\nHe lost another 40,000 won and walked out.\n\nHe tallied the total loss as he came down the stairs. No, up them.\nThe elevator doors closed."
+        "result_text": "He stayed for another hand. That one cost him ₩40,000. On the landing he opened his wallet, then closed it again."
       }
     ]
   }

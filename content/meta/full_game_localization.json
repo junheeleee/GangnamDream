@@ -103320,28 +103320,28 @@
         "target_sha256": "158ea137c08f616868cb5d93500c5097d2388907b22fea9d5e3e129deef32151"
       },
       "events:holdem_losing_streak:/choices/0/result_text": {
-        "source_sha256": "406fe597210606130c010c0184aaeee74f5f1be64e4a5f68e6c5a04758cadf1b",
-        "target_sha256": "03e1ac07d4937db586696b5ebff24056f363decd5fc40bb5e86b447506f4b42b"
+        "source_sha256": "6b0d1de7e352d881a913ffc7f7cb3a654ee4c8d46b7b9c734e2c1cd9ec449b29",
+        "target_sha256": "4d510452020a3ef9fd794b5f3b3384818373ed8cbb09cc1417b59cbead93b62b"
       },
       "events:holdem_losing_streak:/choices/0/text": {
         "source_sha256": "b167224d214de2590b011f90e98f07862d4eb1a7fc10c123419de7bf6c0ea988",
         "target_sha256": "2166100c84aa15ab4954c83bceb7477cf87406f8ba7bbfa9be4ec09d269db05a"
       },
       "events:holdem_losing_streak:/choices/1/result_text": {
-        "source_sha256": "4aaa29fe36c5a34ab3e14da2832e18646903c24500064fa80a49c5583e520485",
-        "target_sha256": "2357ca469346714573ce04efe1e7bd2e89347bfe77537402fd977825c5d13ab2"
+        "source_sha256": "ef8ee39ff4bb423900da9adf94a641e4756a98a004d9bc6f3d875b86886c7c28",
+        "target_sha256": "4bd6e3da457ba3c0e48911a503d3f5b48c0f8ffc51285402b54e96a9ee777e92"
       },
       "events:holdem_losing_streak:/choices/1/text": {
         "source_sha256": "87ac97195e7c4364ce302406334c14dae15d07d93e254dcb6188477df0d29d6c",
         "target_sha256": "4b83f63cfefb7a708ea36f10f78e18df55ee960f570ec149aa3287927d335d6f"
       },
       "events:holdem_losing_streak:/description": {
-        "source_sha256": "5ecfc150c5033d22b40ade920cb78a81fc6b4be95d48442f334f6eb7fbd5853e",
-        "target_sha256": "c07b548662d9fcddd7bc50458f0480e70dd29ca96499464769574b3af295723d"
+        "source_sha256": "4053363cb1301b6337ae7755e3ccb8c271a292e895959c6d77285ca662bc210f",
+        "target_sha256": "e9b5f11c64f8762e1a3023a2db493fa5e1f3b2c3daf91ed184e951cd152b3052"
       },
       "events:holdem_losing_streak:/title": {
-        "source_sha256": "3f0d3b968d1993c4181b56aef3eebb8fcff39b23471fcfb65990618ce826ae8c",
-        "target_sha256": "8f3410c532ea3e5640df36e1cc1a61f2d92e213aa6df6d498d689466f616d3fd"
+        "source_sha256": "f19674f3657058c5c8d073cc6218c41a37ae237b2f752e2e5a264efd6351dd89",
+        "target_sha256": "23b364fa61dc320e034f6f434268824f6ff00f4a70dd23ea5912f242cf3013d0"
       },
       "events:holdem_read_people:/choices/0/result_text": {
         "source_sha256": "a7c67f05d7b558900e10382b6e18356181ffda83a57ed9a24beb14b3049063a9",
@@ -103368,24 +103368,24 @@
         "target_sha256": "3879ebf51d8e8162567c159d5b94cc737b244866aa187d5f7c05ba44efd46d01"
       },
       "events:holdem_regular:/choices/0/result_text": {
-        "source_sha256": "7aa9b50646cbde89cb0b0c6354dfad4004a4642d4ca0db347ae7d8d11fa6a94c",
-        "target_sha256": "56c5b3d58d4a774a17678326c77fe467133eadb9fe11b00685bb01ecf1c29bd6"
+        "source_sha256": "d78ec25f55c2baeea7e5bae141b444c555e817bc49c8b681787d78bb7016311c",
+        "target_sha256": "50023ad639b566abf202705e6b4063f846d21375c81249bcda1e17f83934f59e"
       },
       "events:holdem_regular:/choices/0/text": {
-        "source_sha256": "219e8b78ba31dc9c3031634bd0b4b2cef3ce463282433a33626414bdad7b6c7e",
-        "target_sha256": "0fae8904ab12d0788919ca2e85e74f6d0f612e8c37ac3c5f97be9252c093dda3"
+        "source_sha256": "11071d99dd0ed055eb15dec5af9f12181a20493f960f2870b31c776b73ea0509",
+        "target_sha256": "18b1bbe8987c5da1423b6deff7b16dfcde914b2ecd5e059f9c6356f176bba147"
       },
       "events:holdem_regular:/choices/1/result_text": {
-        "source_sha256": "21b0f4839acc4b212721454ec950dae0108bd9af86d4f02fcacd0d0f1687331d",
-        "target_sha256": "061aadaf72d48701ba863e35d11352cbdd3619eeaff1765a3feead9a7f2f4c6b"
+        "source_sha256": "0f1899ecc6d2e8b0e50a8282190f09b8d4175ba344671cec2ef1b6f3553b53d5",
+        "target_sha256": "71e0b39fb2574c4c55db56314e4b391b6f28a0bc656af9349b17ef8c58aae61d"
       },
       "events:holdem_regular:/choices/1/text": {
-        "source_sha256": "6411521c4bd8e86b2b4e7ab97ae6d8cded67e8f80cfd855511d23b18a94c75db",
-        "target_sha256": "c54458d244eaf432c6b8285b71d4f07ef965faed6c0bd27a4f99cd39e032d273"
+        "source_sha256": "5c85519ad2d446098d03acb7eb47af87b807bcd1225a310ce8109442f390c43d",
+        "target_sha256": "40f8fc951b865c15d09a340b32fd1ea9576086a047b1135074d488a135139229"
       },
       "events:holdem_regular:/description": {
-        "source_sha256": "cd52a3eb9756a6cc451491e200a13166be0ec9e9443c6734793f6c41892930cd",
-        "target_sha256": "961e7c633a17a42ea085ca72ed1b36917575ce8c96dd0bbcfdba653a5c4296b2"
+        "source_sha256": "d4be9939a8b3fb14212c8f73b66d94ed8b0f29ab9bed082bc41cb4fb5fcd08f7",
+        "target_sha256": "d38e286fd5beee182d4b37038c3dd3801785389ceeb55e1eebcc4671492a1a03"
       },
       "events:holdem_regular:/title": {
         "source_sha256": "b701c2f6b0fba5e323de92ec9ee72153d80688ad7ea8beda39b3dedef35412cb",
@@ -104056,24 +104056,24 @@
         "target_sha256": "2c76140fee807310b895ee75175dd8139f4b5c07c21b2769d45f10ccb6a8049d"
       },
       "events:race_last_train_home:/choices/0/result_text": {
-        "source_sha256": "fac898cc851a77108cd1c8689aa60b7931e6a2c1abf1f7f0c027ec361485add5",
-        "target_sha256": "c97ba17f5499273f74da1aaa53d4b838b51acc0582770c0134dd38b87a6667f8"
+        "source_sha256": "f805ec4d059eb9169fdbfcef8bb7d81f941a8e0437782daac79cde1cc41bc885",
+        "target_sha256": "ec3685714edb666bf734540658d6872faea65be7366621575918c3db8aec5d24"
       },
       "events:race_last_train_home:/choices/0/text": {
         "source_sha256": "f76af3b2d2175758a856f9798e3b5c6a78383fafdfa0811a14b98a4dde401793",
         "target_sha256": "bc79b2fb47356c9dfe51a47b6dd4a586a41ed179c11d66da70118b277586a95d"
       },
       "events:race_last_train_home:/choices/1/result_text": {
-        "source_sha256": "07c78c46cd9811a84915a60f4a51df9ed147e55e47de794385c635cf5656d137",
-        "target_sha256": "6c26ec4db875e76f9b5656b85427eca238aca4ebf9d71641e0dd5c34443efa25"
+        "source_sha256": "3a1e970e918ffcdf3ee8dae414bf9a7f31d3166935ba4964861e70a22b8d6df6",
+        "target_sha256": "67351c19837d4ba1770d4d02e698325ae284e409896512a4deac6627fde9399d"
       },
       "events:race_last_train_home:/choices/1/text": {
         "source_sha256": "687dd36745092403822404c961e7ffa29fd1d2f85a2b2c75faf1c785de4fa8bd",
         "target_sha256": "e0d8642b71ac42e795731579357a04b157f4d3687d868e3dd27dd333b11d7c22"
       },
       "events:race_last_train_home:/description": {
-        "source_sha256": "cee21c72770ff26e18883c64893ae9f1e6f5203b17a06a8ee79341cd8aa0e3ad",
-        "target_sha256": "7f3aebf29d91a366d6fb9a58710dec5fe5f6db44f4ab2c876f6df120cc07d7f3"
+        "source_sha256": "604cd6995395462aa45cafb15b352b609634568b20bbd4e87eeb72fd48f2a3ce",
+        "target_sha256": "4d4e251f69b05e9227eae26f421c8e4a525228e98b020c60592f7d8bb7a2d3a6"
       },
       "events:race_last_train_home:/title": {
         "source_sha256": "66070984ba0892a1f161c605524c134a81167edb4e2cb33ce493a744ea5d1a64",
@@ -115666,6 +115666,26 @@
       "events:story_startup_bank_offer:/choices/1/result_text": {
         "source_sha256": "e3ea2f8f2048758284ed55681fb4bed4a5b7825e20cd50d1d92dbb6c4d9acbc8",
         "target_sha256": "6a676a0270b35529bdaad4c5a65e4f60e6ce07961ac7aeffcc5009227d71b59f"
+      },
+      "ui:배당을 쭉 봐. 내 돈이면 %s 쪽이야.:/배당을 쭉 봐. 내 돈이면 %s 쪽이야.": {
+        "source_sha256": "1ddcee564e70a1053a8e1f0b2e8f979314ef4b30a988e99ab9c766a3d04074b5",
+        "target_sha256": "99f64aba48f40a2963a5f72566a1a48b6b0b3c39a2d086afb3623910a28cf30b"
+      },
+      "ui:아직 결승선에서 확인한 제보가 없다.:/아직 결승선에서 확인한 제보가 없다.": {
+        "source_sha256": "e5c83f1404cded2f8ef7b1ead59052a923a03e157bd2e98e705d5421ea3dd7bd",
+        "target_sha256": "6b68ff94221126796a35fb32607354dc110755e14ebe5bd35b988c92b20d1e60"
+      },
+      "ui:결승까지 본 제보 %d회 · 지목마 1착 %d회:/결승까지 본 제보 %d회 · 지목마 1착 %d회": {
+        "source_sha256": "4095ca9542a6c1208c72240707a19b6bbc5ddbbf909f948cef96cd56b2fa0dce",
+        "target_sha256": "29c69ce964e58cde7487c6e1fbbb7f4a878ffbcdc8071688531aaaea28745bff"
+      },
+      "ui:딜러 소프트 17 히트\n더블다운 · 스플릿\n블랙잭 3:2:/딜러 소프트 17 히트\n더블다운 · 스플릿\n블랙잭 3:2": {
+        "source_sha256": "689017d14878df35ff60c31a8addb8009f09a1bdaefce1211c0fec9ccb700f18",
+        "target_sha256": "942bf5224ff278782cbf5a54a043c5453523f5fbabc41ef42c7c0e2455914cc1"
+      },
+      "events:race_last_train_home:/description_if_known/racetrack_guide_met": {
+        "source_sha256": "53cbb7798f3fedeb76684cc7912c31a0d0780ae3f047e4fc642cb49949d79d31",
+        "target_sha256": "41fa202095e6e37c2af2195da4b97a1604bfef6ed5faa316cbfa72ae38959701"
       }
     },
     "zh-CN": {
@@ -156654,28 +156674,28 @@
         "target_sha256": "e1d6c26206c095e14b57f60b0de1582ec46fdde78977728a89ffa0708d1430ac"
       },
       "events:holdem_losing_streak:/choices/0/result_text": {
-        "source_sha256": "406fe597210606130c010c0184aaeee74f5f1be64e4a5f68e6c5a04758cadf1b",
-        "target_sha256": "dca06540421b84990a9a6ab1c0dd9991d75c52c98b2d789a4d14068f031c6df0"
+        "source_sha256": "6b0d1de7e352d881a913ffc7f7cb3a654ee4c8d46b7b9c734e2c1cd9ec449b29",
+        "target_sha256": "5679fd88b72fcbf217e92f204c84cce4af5c89a4b0ddea5b0bf62364651f1993"
       },
       "events:holdem_losing_streak:/choices/0/text": {
         "source_sha256": "b167224d214de2590b011f90e98f07862d4eb1a7fc10c123419de7bf6c0ea988",
         "target_sha256": "8bebea2329a346d091f0e0336d1efed774fa0f882612ddbef01ca2abfd50fbb0"
       },
       "events:holdem_losing_streak:/choices/1/result_text": {
-        "source_sha256": "4aaa29fe36c5a34ab3e14da2832e18646903c24500064fa80a49c5583e520485",
-        "target_sha256": "6898669517c1ea010e70c3a2260b987a22de791dc4c7230775b20de867c13fd3"
+        "source_sha256": "ef8ee39ff4bb423900da9adf94a641e4756a98a004d9bc6f3d875b86886c7c28",
+        "target_sha256": "6781512d99af0edce8e988a7ceea1b6ad164f96abcbb4e5bdf03ac05c3229ca3"
       },
       "events:holdem_losing_streak:/choices/1/text": {
         "source_sha256": "87ac97195e7c4364ce302406334c14dae15d07d93e254dcb6188477df0d29d6c",
         "target_sha256": "989e8d0c85c07d51bafa0b34e370c14f1d7a941311a50ff06e2846060a2990ac"
       },
       "events:holdem_losing_streak:/description": {
-        "source_sha256": "5ecfc150c5033d22b40ade920cb78a81fc6b4be95d48442f334f6eb7fbd5853e",
-        "target_sha256": "34566a109ebcba85e3e73494438e0dc39872211d44d3fe5edfcc31f59d62c585"
+        "source_sha256": "4053363cb1301b6337ae7755e3ccb8c271a292e895959c6d77285ca662bc210f",
+        "target_sha256": "c88b51cc51b175a88707f21b4275da0f18184afe60524e171d40fa1d806a5353"
       },
       "events:holdem_losing_streak:/title": {
-        "source_sha256": "3f0d3b968d1993c4181b56aef3eebb8fcff39b23471fcfb65990618ce826ae8c",
-        "target_sha256": "7e2f543ed9bb945d138ccebdfa4839e4bc4872215fcf1768c576fd2dbf6f63f7"
+        "source_sha256": "f19674f3657058c5c8d073cc6218c41a37ae237b2f752e2e5a264efd6351dd89",
+        "target_sha256": "b655f4a259f96d64bbe8080b47ab5273c783e5cf5f3f339b1d203af580a9eb06"
       },
       "events:holdem_read_people:/choices/0/result_text": {
         "source_sha256": "a7c67f05d7b558900e10382b6e18356181ffda83a57ed9a24beb14b3049063a9",
@@ -156702,24 +156722,24 @@
         "target_sha256": "ea1a0217ee911f7215c866e80fd565f1ae57aa9f2518aba27620e2a9f65f3ced"
       },
       "events:holdem_regular:/choices/0/result_text": {
-        "source_sha256": "7aa9b50646cbde89cb0b0c6354dfad4004a4642d4ca0db347ae7d8d11fa6a94c",
-        "target_sha256": "9425caea36dfb855307a30e84ca4d6e3961c871e2351a4a67d88f1aeb90f1b37"
+        "source_sha256": "d78ec25f55c2baeea7e5bae141b444c555e817bc49c8b681787d78bb7016311c",
+        "target_sha256": "ba3434a15687cac42d0ce3665b839e14282ab8272cd2b0c84bfa65c6a8056fa4"
       },
       "events:holdem_regular:/choices/0/text": {
-        "source_sha256": "219e8b78ba31dc9c3031634bd0b4b2cef3ce463282433a33626414bdad7b6c7e",
-        "target_sha256": "71d28a6a96b0b3e613c6a7baacdf59353219b155221c8137cf391ba1fae15c94"
+        "source_sha256": "11071d99dd0ed055eb15dec5af9f12181a20493f960f2870b31c776b73ea0509",
+        "target_sha256": "509ec9c2d0d488286e45a2203ee633864446d9da94aa2fa4c7467dc34feaf854"
       },
       "events:holdem_regular:/choices/1/result_text": {
-        "source_sha256": "21b0f4839acc4b212721454ec950dae0108bd9af86d4f02fcacd0d0f1687331d",
-        "target_sha256": "8fcf1337d1a55a11e31b2ee4b48725d8be43dbff4586ebee4841aa411aed3124"
+        "source_sha256": "0f1899ecc6d2e8b0e50a8282190f09b8d4175ba344671cec2ef1b6f3553b53d5",
+        "target_sha256": "c96b698633da0615b6d6482f2febf7cc4a0be220a53603f733e1d77cfdfb7132"
       },
       "events:holdem_regular:/choices/1/text": {
-        "source_sha256": "6411521c4bd8e86b2b4e7ab97ae6d8cded67e8f80cfd855511d23b18a94c75db",
-        "target_sha256": "20c64a91d26e9803d3d716917cca0f37577876523c1f9e2ebf5245613e14ad45"
+        "source_sha256": "5c85519ad2d446098d03acb7eb47af87b807bcd1225a310ce8109442f390c43d",
+        "target_sha256": "b1133d479dbf2bc44953982be12f036d9e42b4eaead99346a4ba52681123f718"
       },
       "events:holdem_regular:/description": {
-        "source_sha256": "cd52a3eb9756a6cc451491e200a13166be0ec9e9443c6734793f6c41892930cd",
-        "target_sha256": "3694d3df87675fdec147b0de5f94d6f4d1f7936ccaf2599e915972d8ecfc142f"
+        "source_sha256": "d4be9939a8b3fb14212c8f73b66d94ed8b0f29ab9bed082bc41cb4fb5fcd08f7",
+        "target_sha256": "c199afe5da5637d22082411d97b10d55fd230a51f23e97a9c9acb4559f9ead1d"
       },
       "events:holdem_regular:/title": {
         "source_sha256": "b701c2f6b0fba5e323de92ec9ee72153d80688ad7ea8beda39b3dedef35412cb",
@@ -157390,24 +157410,24 @@
         "target_sha256": "b5e5bbbc648b001df50da1bf38b4289430606de862448596b0d550f31003c257"
       },
       "events:race_last_train_home:/choices/0/result_text": {
-        "source_sha256": "fac898cc851a77108cd1c8689aa60b7931e6a2c1abf1f7f0c027ec361485add5",
-        "target_sha256": "8851d04486ac3f35da4d43cf7cec423f7cb0e48f899b4db5030eabb3eb701d10"
+        "source_sha256": "f805ec4d059eb9169fdbfcef8bb7d81f941a8e0437782daac79cde1cc41bc885",
+        "target_sha256": "e9337bba53f049e1107d10f479f825aa7bb896fdb59353b43438216c1205bfe8"
       },
       "events:race_last_train_home:/choices/0/text": {
         "source_sha256": "f76af3b2d2175758a856f9798e3b5c6a78383fafdfa0811a14b98a4dde401793",
         "target_sha256": "55ad24527278b1f68cda2131a04515cbcb6a3ec8506fdfae5da754e528ee3161"
       },
       "events:race_last_train_home:/choices/1/result_text": {
-        "source_sha256": "07c78c46cd9811a84915a60f4a51df9ed147e55e47de794385c635cf5656d137",
-        "target_sha256": "9cd5c0ab5d0e2d4a396aa2625318920d15a1ab9b04c663103625ccac4f78dc78"
+        "source_sha256": "3a1e970e918ffcdf3ee8dae414bf9a7f31d3166935ba4964861e70a22b8d6df6",
+        "target_sha256": "da45a93f74b70a38e695f1479d856ed951397bed3e040ffd3ff63cc1d5741a41"
       },
       "events:race_last_train_home:/choices/1/text": {
         "source_sha256": "687dd36745092403822404c961e7ffa29fd1d2f85a2b2c75faf1c785de4fa8bd",
         "target_sha256": "aa42424112e4a161768d8575b1e5afca67be2e24ec3934d82cd4b89ae6741a6c"
       },
       "events:race_last_train_home:/description": {
-        "source_sha256": "cee21c72770ff26e18883c64893ae9f1e6f5203b17a06a8ee79341cd8aa0e3ad",
-        "target_sha256": "5ee1e6145ae326e284b04e68b48936e8b7ff1ed23255539c896a96bb2ad4160b"
+        "source_sha256": "604cd6995395462aa45cafb15b352b609634568b20bbd4e87eeb72fd48f2a3ce",
+        "target_sha256": "f5cc1ee51802fff6a0f5aade88d72859bc0000de04c1c373f6028438fd33c8f4"
       },
       "events:race_last_train_home:/title": {
         "source_sha256": "66070984ba0892a1f161c605524c134a81167edb4e2cb33ce493a744ea5d1a64",
@@ -175668,6 +175688,26 @@
       "events:story_startup_bank_offer:/choices/1/result_text": {
         "source_sha256": "e3ea2f8f2048758284ed55681fb4bed4a5b7825e20cd50d1d92dbb6c4d9acbc8",
         "target_sha256": "c58c80342f4f68e749791ae168f4f42a548c68326ff9902cae765d96666fd220"
+      },
+      "ui:배당을 쭉 봐. 내 돈이면 %s 쪽이야.:/배당을 쭉 봐. 내 돈이면 %s 쪽이야.": {
+        "source_sha256": "1ddcee564e70a1053a8e1f0b2e8f979314ef4b30a988e99ab9c766a3d04074b5",
+        "target_sha256": "8e4ce4c299c4f48f0c289aa64a05b5b66629f7b946390d08ec0b78d0e5552adf"
+      },
+      "ui:아직 결승선에서 확인한 제보가 없다.:/아직 결승선에서 확인한 제보가 없다.": {
+        "source_sha256": "e5c83f1404cded2f8ef7b1ead59052a923a03e157bd2e98e705d5421ea3dd7bd",
+        "target_sha256": "448364229a28f8705eb8fe0d44ba7d630fad05988ee0126d0588ff1c434d2781"
+      },
+      "ui:결승까지 본 제보 %d회 · 지목마 1착 %d회:/결승까지 본 제보 %d회 · 지목마 1착 %d회": {
+        "source_sha256": "4095ca9542a6c1208c72240707a19b6bbc5ddbbf909f948cef96cd56b2fa0dce",
+        "target_sha256": "b4cfc2182dc2616047b7777eac200cb15ede4f084e8f676fc36c451c008321c3"
+      },
+      "ui:딜러 소프트 17 히트\n더블다운 · 스플릿\n블랙잭 3:2:/딜러 소프트 17 히트\n더블다운 · 스플릿\n블랙잭 3:2": {
+        "source_sha256": "689017d14878df35ff60c31a8addb8009f09a1bdaefce1211c0fec9ccb700f18",
+        "target_sha256": "c63d957aa04a4cccfce4a81bd08a53adabf64d216ace390f5013e2fa70e901dd"
+      },
+      "events:race_last_train_home:/description_if_known/racetrack_guide_met": {
+        "source_sha256": "53cbb7798f3fedeb76684cc7912c31a0d0780ae3f047e4fc642cb49949d79d31",
+        "target_sha256": "b121746d7f4783a154a4f48f41705e42bb88b1760d4f7f15040cfbcbe2bce8b2"
       }
     },
     "zh-TW": {
@@ -216656,28 +216696,28 @@
         "target_sha256": "682ae226990bde8155bccbb5358c14757cf07c28875ee1cb38e45b35a02c9ed2"
       },
       "events:holdem_losing_streak:/choices/0/result_text": {
-        "source_sha256": "406fe597210606130c010c0184aaeee74f5f1be64e4a5f68e6c5a04758cadf1b",
-        "target_sha256": "547c67fa6e402a5cb388709f0bc1bfa794f415a1133cd56cb6f4c690eab276e0"
+        "source_sha256": "6b0d1de7e352d881a913ffc7f7cb3a654ee4c8d46b7b9c734e2c1cd9ec449b29",
+        "target_sha256": "d789a3178c80cf1fbc9749da8f680a6a0e8c47a9e484d7ad54afc4ecca239c2c"
       },
       "events:holdem_losing_streak:/choices/0/text": {
         "source_sha256": "b167224d214de2590b011f90e98f07862d4eb1a7fc10c123419de7bf6c0ea988",
         "target_sha256": "e732751e89dc299bac051f64e046ce49f2543ffbc1dbe43de7de566a48396875"
       },
       "events:holdem_losing_streak:/choices/1/result_text": {
-        "source_sha256": "4aaa29fe36c5a34ab3e14da2832e18646903c24500064fa80a49c5583e520485",
-        "target_sha256": "057955ad0a44cc405097c550f18f31c654d2547086070eda5f3c64cbf815c02b"
+        "source_sha256": "ef8ee39ff4bb423900da9adf94a641e4756a98a004d9bc6f3d875b86886c7c28",
+        "target_sha256": "e0ef513b715a323d6b070b91eb98599713874df9623168dd273710434b3fc6dd"
       },
       "events:holdem_losing_streak:/choices/1/text": {
         "source_sha256": "87ac97195e7c4364ce302406334c14dae15d07d93e254dcb6188477df0d29d6c",
         "target_sha256": "d77842deaaab0257df0416d34e707da8e4500278f6ac2ef1092f142d3937b405"
       },
       "events:holdem_losing_streak:/description": {
-        "source_sha256": "5ecfc150c5033d22b40ade920cb78a81fc6b4be95d48442f334f6eb7fbd5853e",
-        "target_sha256": "da5945f9ea49c8095109b3615c7497b549bc6fdb16e35677760fb2ed5bd61baf"
+        "source_sha256": "4053363cb1301b6337ae7755e3ccb8c271a292e895959c6d77285ca662bc210f",
+        "target_sha256": "6328082e69f8d4a41f9331eb741610b8bc60e99703a036f90c6c62608b5246da"
       },
       "events:holdem_losing_streak:/title": {
-        "source_sha256": "3f0d3b968d1993c4181b56aef3eebb8fcff39b23471fcfb65990618ce826ae8c",
-        "target_sha256": "348c0d417f67b6730b194eb923259b90f9f675dc43fa42cae4f74632e72551f4"
+        "source_sha256": "f19674f3657058c5c8d073cc6218c41a37ae237b2f752e2e5a264efd6351dd89",
+        "target_sha256": "0a508e38d2cf16824e481fc1677f24f33c17f8ceacf81cd36df8a1d791b62868"
       },
       "events:holdem_read_people:/choices/0/result_text": {
         "source_sha256": "a7c67f05d7b558900e10382b6e18356181ffda83a57ed9a24beb14b3049063a9",
@@ -216704,24 +216744,24 @@
         "target_sha256": "9a03298ee850f3c1e3d578e76e0735e4be5b604bed5b4b0760d53bf13da5c66d"
       },
       "events:holdem_regular:/choices/0/result_text": {
-        "source_sha256": "7aa9b50646cbde89cb0b0c6354dfad4004a4642d4ca0db347ae7d8d11fa6a94c",
-        "target_sha256": "b87d88955c8ac5dbdd0df1e782622df80f985594b4ade7e61cfba8f7159bdbfc"
+        "source_sha256": "d78ec25f55c2baeea7e5bae141b444c555e817bc49c8b681787d78bb7016311c",
+        "target_sha256": "81f36eb6b808a9597ce57c13331eb59930750870ebecdfa93ec685589bd379b5"
       },
       "events:holdem_regular:/choices/0/text": {
-        "source_sha256": "219e8b78ba31dc9c3031634bd0b4b2cef3ce463282433a33626414bdad7b6c7e",
-        "target_sha256": "6c85a8787a9eba278fc2b26b18d90a6e5b6162b87e9fecb6b47ce2f2ce553de8"
+        "source_sha256": "11071d99dd0ed055eb15dec5af9f12181a20493f960f2870b31c776b73ea0509",
+        "target_sha256": "55c06b77e8bcfd54da84eee8503c905991090fa1ce733725aefd6f7abd50f69c"
       },
       "events:holdem_regular:/choices/1/result_text": {
-        "source_sha256": "21b0f4839acc4b212721454ec950dae0108bd9af86d4f02fcacd0d0f1687331d",
-        "target_sha256": "abd5e138b4cf491ac7feed94a8c8f91901ea924ebe74618b66e33ca421891417"
+        "source_sha256": "0f1899ecc6d2e8b0e50a8282190f09b8d4175ba344671cec2ef1b6f3553b53d5",
+        "target_sha256": "c1837d28ee2b9cf5c2a2f587871f4d014d56d0fb089d0ea28901c4df971554a1"
       },
       "events:holdem_regular:/choices/1/text": {
-        "source_sha256": "6411521c4bd8e86b2b4e7ab97ae6d8cded67e8f80cfd855511d23b18a94c75db",
-        "target_sha256": "23b1bc17114f5cb994c4b779c970b7238733044ee935e622870c33b2e5c4c235"
+        "source_sha256": "5c85519ad2d446098d03acb7eb47af87b807bcd1225a310ce8109442f390c43d",
+        "target_sha256": "b1133d479dbf2bc44953982be12f036d9e42b4eaead99346a4ba52681123f718"
       },
       "events:holdem_regular:/description": {
-        "source_sha256": "cd52a3eb9756a6cc451491e200a13166be0ec9e9443c6734793f6c41892930cd",
-        "target_sha256": "f231e4c286a2f3ae3aee0127873d61bfe8e4f47c0703bdc8874362894a99f4ea"
+        "source_sha256": "d4be9939a8b3fb14212c8f73b66d94ed8b0f29ab9bed082bc41cb4fb5fcd08f7",
+        "target_sha256": "9ad62627fc359d5504762fdb37fb11017137a5a1d0183e9f2b93540c45e4d351"
       },
       "events:holdem_regular:/title": {
         "source_sha256": "b701c2f6b0fba5e323de92ec9ee72153d80688ad7ea8beda39b3dedef35412cb",
@@ -217392,24 +217432,24 @@
         "target_sha256": "902cf309d6870f50f29d1af15f1deb25ea58224f0bb01c8e43f29d3f382e8b9e"
       },
       "events:race_last_train_home:/choices/0/result_text": {
-        "source_sha256": "fac898cc851a77108cd1c8689aa60b7931e6a2c1abf1f7f0c027ec361485add5",
-        "target_sha256": "e6643b61bd99ba3164547fb65b03d3bae252889f95e3cdcb68442df347b4ad09"
+        "source_sha256": "f805ec4d059eb9169fdbfcef8bb7d81f941a8e0437782daac79cde1cc41bc885",
+        "target_sha256": "823e27bc2342c8913ccdc34b815316e091d143661a9567cf9555c0ad1043ddb6"
       },
       "events:race_last_train_home:/choices/0/text": {
         "source_sha256": "f76af3b2d2175758a856f9798e3b5c6a78383fafdfa0811a14b98a4dde401793",
         "target_sha256": "5b5bb0f4b3ee67292a57baa9013e37a81d378b4db0dc0140c90d9f6708fe1215"
       },
       "events:race_last_train_home:/choices/1/result_text": {
-        "source_sha256": "07c78c46cd9811a84915a60f4a51df9ed147e55e47de794385c635cf5656d137",
-        "target_sha256": "18800c29d83f94a1965169ed1d4c098d116fc265f0e620258dc84827a3845b15"
+        "source_sha256": "3a1e970e918ffcdf3ee8dae414bf9a7f31d3166935ba4964861e70a22b8d6df6",
+        "target_sha256": "ce6888cf254f467440b287cf27c3bcc6315b9ed108badd276fabf4a2169f11fc"
       },
       "events:race_last_train_home:/choices/1/text": {
         "source_sha256": "687dd36745092403822404c961e7ffa29fd1d2f85a2b2c75faf1c785de4fa8bd",
         "target_sha256": "576a47f5b2f275c0f73bfa285fe341200242d55cdfc2c34e355a64e3d9151090"
       },
       "events:race_last_train_home:/description": {
-        "source_sha256": "cee21c72770ff26e18883c64893ae9f1e6f5203b17a06a8ee79341cd8aa0e3ad",
-        "target_sha256": "0af331fcc393425a53eab3750ffdf021dfa6e1b4f60875980efe8ac72da34f41"
+        "source_sha256": "604cd6995395462aa45cafb15b352b609634568b20bbd4e87eeb72fd48f2a3ce",
+        "target_sha256": "a91a0b316dd5a9647d4e2147a370d4ec92063e26659b45f1c736e18c467897bb"
       },
       "events:race_last_train_home:/title": {
         "source_sha256": "66070984ba0892a1f161c605524c134a81167edb4e2cb33ce493a744ea5d1a64",
@@ -235670,10 +235710,30 @@
       "events:story_startup_bank_offer:/choices/1/result_text": {
         "source_sha256": "e3ea2f8f2048758284ed55681fb4bed4a5b7825e20cd50d1d92dbb6c4d9acbc8",
         "target_sha256": "29d20d7d0e9879762a3d3fa1f4fdc27fd3f709d9125606072329df4e8805726c"
+      },
+      "ui:배당을 쭉 봐. 내 돈이면 %s 쪽이야.:/배당을 쭉 봐. 내 돈이면 %s 쪽이야.": {
+        "source_sha256": "1ddcee564e70a1053a8e1f0b2e8f979314ef4b30a988e99ab9c766a3d04074b5",
+        "target_sha256": "4787471ae578fdcf49d30aacb300fa4831e601b8a8edc200c98b562e9b657d5a"
+      },
+      "ui:아직 결승선에서 확인한 제보가 없다.:/아직 결승선에서 확인한 제보가 없다.": {
+        "source_sha256": "e5c83f1404cded2f8ef7b1ead59052a923a03e157bd2e98e705d5421ea3dd7bd",
+        "target_sha256": "0b2adc8f63f3672c29d245ccf450105c36041937bb8fba3e7bb80356123c91b5"
+      },
+      "ui:결승까지 본 제보 %d회 · 지목마 1착 %d회:/결승까지 본 제보 %d회 · 지목마 1착 %d회": {
+        "source_sha256": "4095ca9542a6c1208c72240707a19b6bbc5ddbbf909f948cef96cd56b2fa0dce",
+        "target_sha256": "8c6b97d403f1adcda5b9b20691c373f0d265cd5dde2feaec05a7346fc20b3d02"
+      },
+      "ui:딜러 소프트 17 히트\n더블다운 · 스플릿\n블랙잭 3:2:/딜러 소프트 17 히트\n더블다운 · 스플릿\n블랙잭 3:2": {
+        "source_sha256": "689017d14878df35ff60c31a8addb8009f09a1bdaefce1211c0fec9ccb700f18",
+        "target_sha256": "672c9a749abec420bf039ebb4aefd374ac419f1c6ed6df14ba6de67ca63828ae"
+      },
+      "events:race_last_train_home:/description_if_known/racetrack_guide_met": {
+        "source_sha256": "53cbb7798f3fedeb76684cc7912c31a0d0780ae3f047e4fc642cb49949d79d31",
+        "target_sha256": "9b9ca5646e6c4d656cdbbecf30f6b6dd1224ce933ab43f20753318fc37b74767"
       }
     }
   },
-  "accepted_sha256": "348d77fc563dfd21e1b3bffeaa8f6ddd938504af2da3ab5fc79a708d9adec9f5",
+  "accepted_sha256": "6e32f131b94d83888050c79043529cc88ba8564576a2f844a2a02a4c4aa3ca2e",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {

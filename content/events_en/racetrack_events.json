@@ -96,15 +96,18 @@
   {
     "id": "race_last_train_home",
     "title": "Last Train from Gyeongmagongwon",
-    "description": "The last race ended.\n\nHandful of losing tickets.\n\nGyeongmagongwon Station platform. People drifted toward Line 4's last train.\n\nMoney spent today: 70,000 won.\n\nOn the subway, {name} watched the lights blur past the window. Mind blank.",
+    "description": "The last Line 4 train pulled into Seoul Racecourse Park. At the head of the queue, someone folded a racing paper in half and tucked it under one arm.\n\n{name} stood inside by the door. In the window, he watched the station sign slide past his shoulder.",
+    "description_if_known": {
+      "racetrack_guide_met": "On the platform at Seoul Racecourse Park, someone folded a racing paper. The man at the convenience store had folded his the same way. Open it up and there were marker strokes all over the numbers.\n\n“Number three. I’m sure of it.” He could still hear the man’s voice when the doors of the last Line 4 train opened."
+    },
     "choices": [
       {
         "text": "Come back better prepared next week",
-        "result_text": "Going to study race records starting tomorrow.\nThinking that, {name} opened the phone.\nInstalled the Korea Racing Authority app.\n\nWhether this was a beginning or an ending — still unknown."
+        "result_text": "He took a seat and installed the racing app. A whole stop went by while he was looking for next week’s race card."
       },
       {
         "text": "That's it. Today was the last time",
-        "result_text": "A 70,000 won Saturday.\nThe price of two movies. Not a bad day of watching.\nMight come back, might not.\n\nThe train moved. Back to Seoul."
+        "result_text": "He left his phone in his pocket. They were coming into Seoul when he remembered he hadn’t eaten dinner."
       }
     ]
   },

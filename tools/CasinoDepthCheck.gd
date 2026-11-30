@@ -13,6 +13,8 @@ const FLOW := preload("res://systems/FullStoryFlow.gd")
 const LADDER := preload("res://systems/GambleStakeLadder.gd")
 const BJT := preload("res://scenes/BlackjackTable.gd")
 const BACT := preload("res://scenes/BaccaratTable.gd")
+const CASINO := preload("res://scenes/JeongseonCasino.gd")
+const HORSES := preload("res://systems/HorseWorld.gd")
 const TRACK := preload("res://scenes/RaceTrack.gd")
 
 var _failures: Array[String] = []
@@ -20,11 +22,19 @@ var _failures: Array[String] = []
 
 func _ready() -> void:
 	await get_tree().process_frame
+	AudioManager.sfx_enabled = false
 	_check_ledger()
 	await _check_blackjack()
 	await _check_baccarat()
 	await _check_tipster()
+	await _check_table_reads()
 	GameState.flags.erase(FLOW.STATE_KEY)
+	BGMPlayer.stop()
+	await AudioManager.drain_pending_timers_for_exit()
+	for player in get_tree().root.find_children("*", "AudioStreamPlayer", true, false):
+		player.stop()
+		player.stream = null
+	await get_tree().create_timer(1.2).timeout
 	if not _failures.is_empty():
 		for failure in _failures:
 			push_error("CASINO_DEPTH_CHECK_FAIL " + failure)
@@ -200,3 +210,75 @@ func _check_tipster() -> void:
 	_expect(not GameState.flags.has(TRACK.TIP_RECORD_FLAG), "outside a full run the record is kept")
 	legacy.queue_free()
 	await get_tree().process_frame
+
+func _check_table_reads() -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 840
+	var world := {}
+	HORSES.ensure(world, rng)
+	var race := HORSES.make_card(world, rng, 80.0)
+	for live in [-1, 0, 2]:
+		race["live"] = live
+		var target: int = live if live >= 0 else HORSES._most_underpriced(race.horses)
+		for i in 10:
+			var tip := HORSES.gen_tip(race, rng, 80.0, true)
+			_expect(tip.is_true and tip.target == target and str(tip.claim).contains(str(tip.name)), "trusted source selected a different horse")
+
+	for lang in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
+		LocaleManager.set_language(lang)
+		_fresh(true, {}, 100, 1_000_000.0)
+		GameState.flags[TRACK.TIP_RECORD_FLAG] = {"asked": 3, "right": 1}
+		var track: Control = TRACK.new()
+		add_child(track)
+		var row := VBoxContainer.new()
+		track.add_child(row)
+		track.call("_build_dealer_row", row)
+		var history := row.find_children("*", "Label", true, false)
+		_expect(history.size() == 1 and history[0].text == track.call("_tip_record_line"), lang + " tip history unavailable before payment")
+		_expect(GameState.money == 1_000_000.0, lang + " history charged the player")
+		track.queue_free()
+
+		var lobby: Control = CASINO.new()
+		add_child(lobby)
+		lobby.open()
+		var card_texts: PackedStringArray = []
+		for label in lobby.find_children("*", "Label", true, false):
+			card_texts.append(label.text)
+		_expect("\n".join(card_texts).contains("3:2") and not "\n".join(card_texts).contains("0.5%"), lang + " lobby advertises unearned blackjack aid")
+		lobby.call("_close")
+		lobby.queue_free()
+
+		var table: Control = BJT.new()
+		add_child(table)
+		table.open()
+		GameState.flags[BJT.STRATEGY_LEARNED_FLAG] = true
+		table.set("_phase", BJT.Phase.PLAYER_TURN)
+		table.set("_stake", 10_000)
+		table.set("_dealer", [5, 9])
+		GameState.money = 0.0
+		_check_sheet(table, [4, 5], LocaleManager.ui("히트", "Hit"), lang)
+		_check_sheet(table, [0, 6], LocaleManager.ui("스탠드", "Stand"), lang)
+		_check_sheet(table, [7, 7], LocaleManager.ui("스탠드", "Stand"), lang)
+		GameState.money = 10_000.0
+		_check_sheet(table, [7, 7], LocaleManager.ui("스플릿", "Split"), lang)
+		table.set("_player", [0, 13])
+		table.set("_dealer", [9, 6])
+		table.set("_shoe", [9, 10, 2, 3])
+		table.call("_do_split")
+		_expect(table.get("_player").size() == 2 and table.get("_split").size() == 2 and table.get("_phase") == BJT.Phase.RESULT, lang + " split aces must get one card each and both stand")
+		_expect(GameState.money == 40_000.0 and table.get("_shoe").size() == 2, lang + " split ace 21 must pay two ordinary wins")
+		table.queue_free()
+		await get_tree().process_frame
+	print("CASINO_TABLE_READS locales=5 sheet_cases=20 trusted_picks=30 prebuy=5 split_aces=5")
+
+
+func _check_sheet(table: Control, hand: Array, expected: String, lang: String) -> void:
+	table.set("_player", hand)
+	table.call("_render")
+	var line := LocaleManager.ui("곽 영감의 표: [color=%s][b]%s[/b][/color]", "Old Kwak's sheet: [color=%s][b]%s[/b][/color]") % ["#", expected]
+	var found := false
+	var content: Control = table.get("_content_root")
+	for label in content.get_child(-1).find_children("*", "RichTextLabel", true, false):
+		if not label.is_queued_for_deletion() and label.text.contains("[b]" + expected + "[/b]") and label.text.begins_with(line.get_slice("[color=", 0)):
+			found = true
+	_expect(found, lang + " sheet advised an unavailable action for " + str(hand))
