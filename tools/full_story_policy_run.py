@@ -115,11 +115,30 @@ TRADING_STRATEGIES = {
     "trade_lev": ("매매: 레버리지 추격", "leverage"),
     "trade_coin": ("매매: 코인 집중", "coin"),
 }
+# 835 E5 (user decision 2026-11-30): the reckless road to 30억 — every order
+# into the meme coin, never sold. Appended after the existing strategies so
+# their seeds do not move.
+LATE_TRADING_STRATEGIES = {
+    "trade_meme_allin": ("매매: 밈코인 몰빵·보유(835 E5)", "meme_allin"),
+    "trade_mania_reader": ("매매: 열풍을 읽고 꼭지 전에 판다(835 E5)", "mania_reader"),
+}
 for _name, (_description, _strategy) in TRADING_STRATEGIES.items():
     # A measurement run keeps its board: neither the policy nor its exploration
     # picks "sell everything and delete the app".
     POLICIES[_name] = dict(POLICIES["invest"], description=_description, trading_strategy=_strategy,
                            never_choose_flags=["trading_app_deleted"])
+
+
+# 841 M1: heroine policies. Weights are a measurement assumption. [첫 실행 재조정]
+_ROMANCE_WORDS = {"만나": 1.0, "연락": 1.0, "같이": 1.0, "함께": 1.0, "고백": 2.0, "데이트": 2.0}
+ROMANCE_POLICIES = {
+    "romance_daeun": dict(POLICIES["people"], description="연애: 다은을 쫓는다(841 M1)",
+                          keyword_weights=dict(_ROMANCE_WORDS, **{"다은": 3.0, "daeun": 3.0, "지연": -2.0, "jiyeon": -2.0}),
+                          cast_weights={"daeun": 3.0, "jiyeon": -2.0}),
+    "romance_jiyeon": dict(POLICIES["people"], description="연애: 지연을 쫓는다(841 M1)",
+                           keyword_weights=dict(_ROMANCE_WORDS, **{"지연": 3.0, "jiyeon": 3.0, "다은": -2.0, "daeun": -2.0}),
+                           cast_weights={"jiyeon": 3.0, "daeun": -2.0}),
+}
 
 
 # ORDER-840 G5: gambling strategies on the gambling policy's choices.
@@ -138,6 +157,10 @@ POLICIES["gamble_skilled"]["never_choose_flags"] = ["chose_deeper"]
 # visit; it is the run expected to reach the year-5 settlement.
 POLICIES["gamble_moderate"]["never_choose_flags"] = ["chose_deeper"]
 POLICIES["gamble_moderate"]["gamble_visit_gap_weeks"] = 4
+for _name, (_description, _strategy) in LATE_TRADING_STRATEGIES.items():
+    POLICIES[_name] = dict(POLICIES["invest"], description=_description, trading_strategy=_strategy,
+                           never_choose_flags=["trading_app_deleted"])
+POLICIES.update(ROMANCE_POLICIES)
 
 
 def build_profiles(seeds: int, explore: float) -> dict:
@@ -156,6 +179,7 @@ def build_profiles(seeds: int, explore: float) -> dict:
                     "explore_rate": explore,
                     "effect_weights": spec["effect_weights"],
                     "keyword_weights": spec["keyword_weights"],
+                    **({"cast_weights": spec["cast_weights"]} if "cast_weights" in spec else {}),
                 },
                 "modal_policy": {"study_type": 0},
                 "race_bets_per_visit": 3 if name == "gamble" or name in GAMBLE_STRATEGIES else 1,

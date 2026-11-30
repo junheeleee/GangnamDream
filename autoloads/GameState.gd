@@ -130,6 +130,8 @@ func get_difficulty_data() -> Dictionary:
 const LOAN_PRODUCTS := {
 	"bank":   {"name": "1금융 신용대출", "name_en": "Prime bank credit loan", "emoji": "🏦"},
 	"second": {"name": "제2금융 대출",   "name_en": "Secondary lender loan",  "emoji": "💳"},
+	# ORDER-835 E5: only through borrow_mortgage (buying Gangnam with a loan).
+	"mortgage": {"name": "주택담보대출", "name_en": "Mortgage", "emoji": "🏠"},
 }
 var loans: Dictionary = {"bank": 0.0, "second": 0.0}
 
@@ -4330,6 +4332,8 @@ func get_loan_rate(product: String) -> float:
 		"bank":   r = 0.004 + float(g - 1) * 0.0008
 		# 2금융 저축은행: 1등급 월 ~1.10%(연 ~14%) ~ 저신용 법정상한(연 ~20%)
 		"second": r = 0.011 + float(g - 1) * 0.0005
+		# 주택담보: 1등급 월 0.30%(연 ~3.7%) ~ 10등급 월 0.48%(연 ~5.9%). [첫 실행 재조정]
+		"mortgage": r = 0.003 + float(g - 1) * 0.0002
 	return minf(r, LEGAL_MAX_MONTHLY_RATE)   # 법정 최고금리 초과 차단
 
 # ── 대출 조작 ─────────────────────────────────────────────────────
@@ -4351,6 +4355,29 @@ func get_loan_limit(product: String) -> float:
 			# 제2금융은 누구나 — 대신 등급이 낮을수록 한도도 작고 이자는 비싸다.
 			return 10_000_000.0 + float(10 - g) * 4_000_000.0  # 1등급 4,600만 ~ 10등급 1,000만
 	return 0.0
+
+## ORDER-835 E5: a Gangnam share bought with a loan, the way a gap purchase
+## works: the loan may reach two thirds of what the home share is worth after
+## this purchase (one part own money, two parts debt). [첫 실행 재조정]
+const MORTGAGE_LTV := 0.67
+
+func get_home_value() -> float:
+	var holding: Dictionary = portfolio.get("gangnam_share", {})
+	return float(holding.get("quantity", 0.0)) * float(market_prices.get("gangnam_share", 0.0))
+
+func get_mortgage_headroom(purchase_value: float) -> float:
+	var owed: float = float(loans.get("mortgage", 0.0))
+	return maxf(0.0, (get_home_value() + purchase_value) * MORTGAGE_LTV - owed)
+
+func borrow_mortgage(amount: float, purchase_value: float) -> bool:
+	var settled_amount := settle_cash(amount)
+	if settled_amount < 1.0 or settled_amount > get_mortgage_headroom(purchase_value) + 1.0:
+		return false
+	loans["mortgage"] = settle_cash(float(loans.get("mortgage", 0.0))) + settled_amount
+	add_settled_cash(settled_amount)
+	add_log(LocaleManager.ui("🏠 주택담보대출 %s — 매달 이자가 먼저 나간다.", "🏠 Mortgage %s — interest comes first every month.") % format_money(settled_amount), "money")
+	stats_changed.emit()
+	return true
 
 func borrow(product: String, amount: float) -> bool:
 	var settled_amount := settle_cash(amount)

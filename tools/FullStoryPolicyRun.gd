@@ -63,6 +63,15 @@ func _score_choice(choice: Dictionary, policy: Dictionary) -> float:
 	for word in keywords.keys():
 		if haystack.contains(str(word)):
 			score += float(keywords[word])
+	# 841 M1: a heroine policy follows hidden affinity a choice gives a person.
+	var cast_weights: Dictionary = policy.get("cast_weights", {})
+	var cast_effects: Variant = choice.get("cast_effects", {})
+	if not cast_weights.is_empty() and cast_effects is Dictionary:
+		for person in (cast_effects as Dictionary).keys():
+			var effect: Variant = (cast_effects as Dictionary)[person]
+			if effect is Dictionary and cast_weights.has(str(person)):
+				score += float(cast_weights[str(person)]) \
+						* float((effect as Dictionary).get("affinity", 0)) / 10.0
 	return score
 
 
@@ -241,6 +250,14 @@ func _drive_main(main: Node) -> bool:
 ##                  sideways: a quarter into the index
 ##   leverage       half the cash into the first 3x product listed, else tech
 ##   coin           half the cash into the meme coin or core coin, else index
+##   meme_allin     835 E5: every order half the remaining cash into the meme
+##                  coin (else bitcoin, else index), never sells
+##   mania_reader   835 E5: after the mania headline and below fear/greed 80,
+##                  half the cash into the meme coin; at 80 or after the
+##                  delisting notice, sell it all; early in a Gangnam boom,
+##                  half the cash plus a mortgage into the Gangnam share, sold
+##                  when the regulation headline ends the boom; otherwise
+##                  the cycle plan
 func _drive_trading(board: Node) -> void:
 	var plan_key := "policy_plan_%d" % int(GameState.turn)
 	if not board.has_meta(plan_key):
@@ -251,7 +268,10 @@ func _drive_trading(board: Node) -> void:
 		board.set_meta(plan_key, plan)
 		board.call("_select", str(order[1]))
 		await get_tree().process_frame
-		if str(order[0]) == "buy":
+		if str(order[0]) == "mortgage":
+			var own := int(floor(float(GameState.money) * 0.5))
+			board.call("_do_mortgage_buy", own, int(board.call("mortgage_loan_for", own)))
+		elif str(order[0]) == "buy":
 			var amount := int(floor(float(GameState.money) * float(order[2])))
 			var price := float(GameState.market_prices.get(str(order[1]), 0.0))
 			if amount >= int(ceil(float(board.call("_min_invest", str(order[1]), price)))):
@@ -300,6 +320,32 @@ func _trading_plan(board: Node) -> Array:
 				else pick.call(["meme_coin", "kospi_etf"])
 			if not coin.is_empty():
 				plan.append(["buy", coin, 0.5])
+		"meme_allin":
+			var target: String = pick.call(["meme_coin", "bitcoin", "kospi_etf"])
+			if not target.is_empty():
+				for _i in range(3):
+					plan.append(["buy", target, 0.5])
+		"mania_reader":
+			var mania: Dictionary = GameState.market_context.get("crypto_bubble", {})
+			var boom: Dictionary = GameState.market_context.get("gangnam_boom", {})
+			var greed := int(GameState.market_context.get("fear_greed", 50))
+			var holds_meme := GameState.portfolio.has("meme_coin")
+			var holds_home := GameState.portfolio.has("gangnam_share")
+			if holds_home and not bool(boom.get("active", false)):
+				plan.append(["sell", "gangnam_share", 1.0])
+			elif not holds_home and bool(boom.get("active", false)) and int(boom.get("months", 0)) < 4 \
+					and listed.has("gangnam_share"):
+				plan.append(["mortgage", "gangnam_share", 0.5])
+			if holds_meme and (greed >= 80 or not bool(mania.get("active", false))):
+				plan.append(["sell", "meme_coin", 1.0])
+			elif bool(mania.get("active", false)) and greed < 80 and listed.has("meme_coin"):
+				plan.append(["buy", "meme_coin", 0.5])
+			elif str(GameState.market_context.get("cycle", "neutral")) == "bull":
+				var growth: String = pick.call(["nasdaq", "nvidia", "kospi_etf"])
+				if not growth.is_empty() and cash >= 300_000.0:
+					plan.append(["buy", growth, 0.5])
+			elif not index_id.is_empty() and cash >= 300_000.0:
+				plan.append(["buy", index_id, 0.25])
 		_:
 			if not index_id.is_empty():
 				plan.append(["buy", index_id, 0.25])

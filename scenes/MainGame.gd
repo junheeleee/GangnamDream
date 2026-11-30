@@ -19772,6 +19772,9 @@ func _build_investment_market_board() -> Control:
 	var cycle: String = str(GameState.market_context.get("cycle", "neutral"))
 	var cycle_map: Dictionary = {"bull": _tr("상승장", "Bull Market"), "bear": _tr("하락장", "Bear Market"), "neutral": _tr("횡보장", "Sideways")}
 	var cycle_label: String = str(cycle_map.get(cycle, cycle))
+	if FULL_STORY_FLOW.is_full_run():
+		# ORDER-835 E5: the full run does not name the market phase.
+		cycle_label = _tr("시장", "Market")
 	var accent: String = "#ff4444" if fg < 30 else ("#00c896" if fg > 70 else "#f0b429")
 	var crash_risk: float = float(GameState.market_context.get("crash_risk", 0.05))
 

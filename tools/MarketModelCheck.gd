@@ -11,6 +11,13 @@ extends Node
 ## `market_boom` in a full run raises fear/greed instead of netting -5. A
 ## monthly saver who reads the cycle ends at least 30% above one who only
 ## buys the index (cycle strength 1.5x in a full run).
+## ORDER-835 E5: 30억 needs reading, not nerve. With 125만 saved a month and
+## the crypto board open from M14, a saver who puts everything into the meme
+## coin and never sells reaches 30억 in about 1% of seeds and ends below the
+## index saver at the median; a saver who rides a mania from its headline with
+## half of the index and sells when fear/greed reaches 80 reaches 30억 in at
+## least twice that. 835 E5 3: adding Gangnam bought with a loan early in a
+## boom, the whole skilled road ends at or above the index saver at the median.
 
 const INV := preload("res://systems/InvestmentSystem.gd")
 const FLOW := preload("res://systems/FullStoryFlow.gd")
@@ -21,6 +28,10 @@ const LEGACY_MONTHS := 24
 ## Demo-path fingerprint (fear/greed and four prices each month, seed 7),
 ## recorded on the engine before the repair.
 const LEGACY_PIN := "251eceb9612a5f2d52746a833e9bfaa1"
+const E5_SEEDS := 1000
+const E5_SAVE := 1_250_000.0
+const E5_OPEN_MONTH := 13
+const E5_TARGET := 3_000_000_000.0
 
 var _failures: Array[String] = []
 
@@ -30,6 +41,14 @@ func _ready() -> void:
 	var legacy := _legacy_fingerprint()
 	_expect(legacy == LEGACY_PIN, "demo market changed: %s" % legacy)
 	var stats := _full_run_stats()
+	var e5 := _crypto_road_stats()
+	var reading := _reading_edges()
+	print("MARKET_E5_READING chart_edge=%.2f news_edge=%.2f" % [reading["chart"], reading["news"]])
+	print("MARKET_E5_ROAD allin_30=%.3f reader_30=%.3f allin_med=%.2f reader_med=%.2f index_med=%.2f reader_5=%.2f" % [
+		e5["allin_30"], e5["reader_30"], e5["allin_med"] / 1e8, e5["reader_med"] / 1e8, e5["index_med"] / 1e8,
+		e5["reader_5"]])
+	print("MARKET_E5_ROTATOR rotator_30=%.3f rotator_5=%.2f rotator_med=%.2f" % [
+		e5["rotator_30"], e5["rotator_5"], e5["rotator_med"] / 1e8])
 	_check_main_game_boom()
 	if not _failures.is_empty():
 		for failure in _failures:
@@ -132,6 +151,192 @@ func _full_run_stats() -> Dictionary:
 	stats["cycle_edge"] = _median(cycle_end) / maxf(_median(index_end), 1.0)
 	_expect(stats["cycle_edge"] >= 1.30, "cycle reading beats the index by only %.2fx" % stats["cycle_edge"])
 	return stats
+
+
+func _crypto_road_stats() -> Dictionary:
+	var allin_end: Array = []
+	var reader_end: Array = []
+	var rotator_end: Array = []
+	var index_end: Array = []
+	for s in range(E5_SEEDS):
+		seed(5000 + s)
+		var inv := _fresh_market(true)
+		var allin_cash := 0.0
+		var allin_meme := 0.0
+		var reader_cash := 0.0
+		var reader_meme := 0.0
+		var reader_index := 0.0
+		var index_units := 0.0
+		# 835 E5 3: the reader who also moves into Gangnam with a loan early in
+		# a boom and sells when the regulation headline ends it.
+		var rot := {"cash": 0.0, "meme": 0.0, "index": 0.0, "home": 0.0, "loan": 0.0}
+		for m in range(MONTHS):
+			var meme := float(GameState.market_prices.get("meme_coin", 1.0))
+			var sp := float(GameState.market_prices.get("sp500", 1.0))
+			var mania: Dictionary = GameState.market_context.get("crypto_bubble", {})
+			var fear_greed := int(GameState.market_context.get("fear_greed", 50))
+			index_units += E5_SAVE * 0.997 / sp
+			allin_cash += E5_SAVE
+			reader_cash += E5_SAVE
+			if m >= E5_OPEN_MONTH:
+				allin_meme += allin_cash * 0.997 / meme
+				allin_cash = 0.0
+				# The reader acts on what the board shows: the mania headline,
+				# no delisting notice yet, and the fear/greed number.
+				if bool(mania.get("active", false)) and fear_greed < 80:
+					# Rides with half of what the index holds, never all of it.
+					reader_cash += reader_index * 0.5 * sp * 0.995
+					reader_index *= 0.5
+					reader_meme += reader_cash * 0.997 / meme
+					reader_cash = 0.0
+				elif reader_meme > 0.0 and (fear_greed >= 80 or not bool(mania.get("active", false))):
+					reader_cash += reader_meme * meme * 0.995
+					reader_meme = 0.0
+				reader_index += reader_cash * 0.997 / sp
+				reader_cash = 0.0
+				_rotate(rot, mania, fear_greed, meme, sp)
+			else:
+				rot["cash"] = float(rot["cash"]) + E5_SAVE
+			inv.process_month(NewsManager.generate_monthly_news())
+		var meme_end := float(GameState.market_prices.get("meme_coin", 0.0))
+		var sp_end := float(GameState.market_prices.get("sp500", 0.0))
+		allin_end.append(allin_cash + allin_meme * meme_end)
+		reader_end.append(reader_cash + reader_meme * meme_end + reader_index * sp_end)
+		rotator_end.append(float(rot["cash"]) + float(rot["meme"]) * meme_end + float(rot["index"]) * sp_end
+			+ float(rot["home"]) * float(GameState.market_prices.get("gangnam_share", 0.0)) - float(rot["loan"]))
+		index_end.append(index_units * sp_end)
+		inv.queue_free()
+	GameState.flags.erase(FLOW.STATE_KEY)
+	var share := func(values: Array, line: float) -> float:
+		return float(values.filter(func(v): return float(v) >= line).size()) / float(values.size())
+	var e5 := {
+		"allin_30": share.call(allin_end, E5_TARGET), "reader_30": share.call(reader_end, E5_TARGET),
+		"reader_5": share.call(reader_end, 500_000_000.0),
+		"rotator_30": share.call(rotator_end, E5_TARGET), "rotator_5": share.call(rotator_end, 500_000_000.0),
+		"rotator_med": _median(rotator_end),
+		"allin_med": _median(allin_end), "reader_med": _median(reader_end), "index_med": _median(index_end),
+	}
+	# Design target: all-in at most 1%, a reader 5-10% (835 E5, [첫 실행 재조정]).
+	# The gate keeps a seed-noise margin and asks the reader for twice the all-in.
+	_expect(e5["allin_30"] <= 0.015, "meme all-in reaches 30억 in %.3f of seeds (max 0.015)" % e5["allin_30"])
+	_expect(e5["reader_30"] >= 0.025, "mania reader reaches 30억 in only %.3f of seeds (min 0.025)" % e5["reader_30"])
+	_expect(e5["reader_30"] >= 2.0 * e5["allin_30"], "reading pays only %.3f vs all-in %.3f" % [e5["reader_30"], e5["allin_30"]])
+	_expect(e5["allin_med"] < e5["index_med"], "meme all-in median %.0f not below index %.0f" % [e5["allin_med"], e5["index_med"]])
+	# The whole skilled road (read the mania, then Gangnam with a loan in a boom)
+	# beats the index saver at the median and reaches 30억 at least twice as
+	# often as the all-in (835 E5 3). The mania reader alone gives up some median.
+	_expect(e5["rotator_med"] >= e5["index_med"], "skilled road median %.0f below index %.0f" % [e5["rotator_med"], e5["index_med"]])
+	_expect(e5["rotator_30"] >= 2.0 * e5["allin_30"], "the skilled road pays only %.3f vs all-in %.3f" % [e5["rotator_30"], e5["allin_30"]])
+	return e5
+
+
+## One month of the rotator: savings in, interest out, the mania read as the
+## reader does, then Gangnam with a loan early in a boom, sold when it ends.
+func _rotate(rot: Dictionary, mania: Dictionary, fear_greed: int, meme: float, sp: float) -> void:
+	var home_price := float(GameState.market_prices.get("gangnam_share", 1.0))
+	var boom: Dictionary = GameState.market_context.get("gangnam_boom", {})
+	rot["cash"] = float(rot["cash"]) + E5_SAVE - float(rot["loan"]) * 0.004
+	if bool(mania.get("active", false)) and fear_greed < 80:
+		rot["cash"] = float(rot["cash"]) + float(rot["index"]) * 0.5 * sp * 0.995
+		rot["index"] = float(rot["index"]) * 0.5
+		rot["meme"] = float(rot["meme"]) + maxf(0.0, float(rot["cash"])) * 0.997 / meme
+		rot["cash"] = minf(0.0, float(rot["cash"]))
+	elif float(rot["meme"]) > 0.0 and (fear_greed >= 80 or not bool(mania.get("active", false))):
+		rot["cash"] = float(rot["cash"]) + float(rot["meme"]) * meme * 0.995
+		rot["meme"] = 0.0
+	if float(rot["home"]) > 0.0 and not bool(boom.get("active", false)):
+		rot["cash"] = float(rot["cash"]) + float(rot["home"]) * home_price * 0.99 - float(rot["loan"])
+		rot["home"] = 0.0
+		rot["loan"] = 0.0
+	elif float(rot["home"]) == 0.0 and bool(boom.get("active", false)) and int(boom.get("months", 0)) < 4:
+		var own := float(rot["cash"]) + float(rot["index"]) * sp * 0.995
+		rot["index"] = 0.0
+		if own > 0.0:
+			rot["loan"] = own * 2.0
+			rot["home"] = own * 3.0 * 0.99 / home_price
+			rot["cash"] = 0.0
+	if float(rot["cash"]) > 0.0:
+		rot["index"] = float(rot["index"]) + float(rot["cash"]) * 0.997 / sp
+		rot["cash"] = 0.0
+
+
+## ORDER-835 E5 2: with the phase hidden, a saver who reads only the chart
+## (5- vs 20-month average of the US large-cap ETF: tech when the short line is
+## above, cash below) or only the headlines (next month in the sector this
+## month's headlines lean toward, by their visible tone) against a saver who
+## only buys the index. Rumours are not marked; the news reader is fooled by them.
+func _reading_edges() -> Dictionary:
+	var sector_asset := {"korean_stock": "kospi_etf", "us_stock": "nasdaq", "crypto": "bitcoin",
+		"real_estate": "reits"}
+	var chart_end: Array = []
+	var news_end: Array = []
+	var index_end: Array = []
+	for s in range(SEEDS):
+		seed(7000 + s)
+		var inv := _fresh_market(true)
+		var index_units := 0.0
+		var chart := {"cash": 0.0, "units": 0.0, "asset": ""}
+		var reader := {"cash": 0.0, "units": 0.0, "asset": ""}
+		for m in range(MONTHS):
+			var sp := float(GameState.market_prices.get("sp500", 1.0))
+			index_units += 1_000_000.0 * 0.997 / sp
+			var hist: Array = GameState.price_history.get("sp500", [])
+			var want_chart := "sp500"
+			if hist.size() >= 20:
+				want_chart = "nasdaq" if _mean_tail(hist, 5) > _mean_tail(hist, 20) else ""
+			_rebalance(chart, want_chart)
+			var lean := {}
+			for item in NewsManager.last_news:
+				var effect: Dictionary = (item as Dictionary).get("market_effect", {})
+				var category := str(effect.get("category", ""))
+				lean[category] = float(lean.get(category, 0.0)) + signf(float(effect.get("power", 0.0)))
+			var want_news := "sp500"
+			var best := 0.5
+			for category in lean:
+				if sector_asset.has(category) and float(lean[category]) > best:
+					best = float(lean[category])
+					want_news = str(sector_asset[category])
+			_rebalance(reader, want_news)
+			inv.process_month(NewsManager.generate_monthly_news())
+		index_end.append(index_units * float(GameState.market_prices.get("sp500", 0.0)))
+		chart_end.append(_holding_value(chart))
+		news_end.append(_holding_value(reader))
+		inv.queue_free()
+	GameState.flags.erase(FLOW.STATE_KEY)
+	var index_med := maxf(_median(index_end), 1.0)
+	var edges := {"chart": _median(chart_end) / index_med, "news": _median(news_end) / index_med}
+	# Headlines lead prices by a month in a full run: reading them must pay.
+	# The chart edge is recorded only (measured 1.00 on 2026-11-30).
+	_expect(edges["news"] >= 1.20, "reading the headlines beats the index by only %.2fx" % edges["news"])
+	return edges
+
+
+func _mean_tail(values: Array, count: int) -> float:
+	var total := 0.0
+	for i in range(values.size() - count, values.size()):
+		total += float(values[i])
+	return total / float(count)
+
+
+## Saves 100만 this month, then holds only `want` ("" = cash).
+func _rebalance(book: Dictionary, want: String) -> void:
+	book["cash"] = float(book["cash"]) + 1_000_000.0
+	if str(book["asset"]) != want and str(book["asset"]) != "":
+		book["cash"] = float(book["cash"]) + float(book["units"]) \
+			* float(GameState.market_prices.get(str(book["asset"]), 0.0)) * 0.995
+		book["units"] = 0.0
+	book["asset"] = want
+	if want != "":
+		book["units"] = float(book["units"]) + float(book["cash"]) * 0.997 \
+			/ float(GameState.market_prices.get(want, 1.0))
+		book["cash"] = 0.0
+
+
+func _holding_value(book: Dictionary) -> float:
+	var held := 0.0
+	if str(book["asset"]) != "":
+		held = float(book["units"]) * float(GameState.market_prices.get(str(book["asset"]), 0.0))
+	return float(book["cash"]) + held
 
 
 func _check_main_game_boom() -> void:

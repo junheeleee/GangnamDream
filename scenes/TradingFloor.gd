@@ -40,6 +40,7 @@ const CANDLE_GROUP := 1   # 월 가격 1개 → 캔들 1개 (기록 60개월, OR
 
 # 노드
 var _hud: RichTextLabel
+var _list_head: Label
 var _chart: Control
 var _chart_head: RichTextLabel
 var _list_box: VBoxContainer
@@ -210,7 +211,9 @@ func _build_ui() -> void:
 	_font_for(list_head)
 	list_head.add_theme_font_size_override("font_size", 12)
 	list_head.add_theme_color_override("font_color", Color("#9aa4b8"))
+	list_head.clip_text = true
 	orders.add_child(list_head)
+	_list_head = list_head
 
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -440,6 +443,11 @@ func _refresh() -> void:
 		"neutral": _tr("⚪ 횡보", "⚪ Sideways"),
 	}.get(cyc, _tr("⚪ 횡보", "⚪ Sideways"))
 	var full_run := FULL_STORY_FLOW.is_full_run()
+	if full_run:
+		# ORDER-835 E5: the full run does not name the phase. The chart's
+		# moving averages, the headlines and people's talk are what a reader reads.
+		cyc_label = ""
+		_refresh_headlines()
 	var ap: int = _orders_left if full_run else GameState.action_points
 	var ap_col: String = "#4adfaa" if ap > 0 else "#ff6060"
 	var target_text := _tr("30억", GameState.format_money(3_000_000_000.0))
@@ -620,6 +628,87 @@ func _build_trade_controls(cash: float, qty: float, price: float, ap: int) -> vo
 		_font_for(pl_lbl, true)
 		_sell_row.add_child(pl_lbl)
 
+## ORDER-835 E5: this month's headlines on the asset list header. They move
+## next month's prices; some are wrong and move them the other way. No impact
+## number or rumour tag: reading them is the skill.
+func _refresh_headlines() -> void:
+	if _list_head == null:
+		return
+	var head := _tr("──  종목  ──", "──  Assets  ──")
+	var lines: PackedStringArray = []
+	var talk := overheard_line()
+	for item in latest_headlines(1 if not talk.is_empty() else 2):
+		lines.append(str(item))
+	if not talk.is_empty():
+		lines.append(_tr("들은 말: ", "Overheard: ") + talk)
+	if lines.is_empty():
+		_list_head.text = head + _tr("  (눌러서 선택)", "  (click to select)")
+	else:
+		_list_head.text = head + _tr("    뉴스: ", "    News: ") + "  /  ".join(lines)
+
+
+## ORDER-835 E5: what people around Minjun say while a crypto mania runs. It
+## turns as greed climbs; the last stage is the top a reader sells into.
+## After the break the room goes quiet. No number, no advice.
+static func overheard_line() -> String:
+	var mania: Dictionary = GameState.market_context.get("crypto_bubble", {})
+	if bool(mania.get("burst_now", false)):
+		return LocaleManager.ui("코인 얘기로 시끄럽던 단톡방이 하루 종일 조용하다.",
+			"The group chat that would not stop talking about coins has gone quiet all day.")
+	if not bool(mania.get("active", false)):
+		return ""
+	var greed := int(GameState.market_context.get("fear_greed", 50))
+	if greed >= 85:
+		return LocaleManager.ui("택시 기사가 백미러로 묻는다. 손님은 코인 안 하세요? 다들 번다던데.",
+			"The taxi driver asks through the mirror: you're not in coins? Everyone's making money.")
+	if greed >= 70:
+		return LocaleManager.ui("편의점 아르바이트생이 계산대 너머로 밈코인 시세를 보고 있다.",
+			"Behind the convenience-store counter, the part-timer is watching the meme coin's price.")
+	return LocaleManager.ui("회사 단톡방에 누가 코인 수익 화면을 올렸다. 아무도 묻지 않았는데.",
+		"Someone posted a screenshot of their crypto gains in the work chat. Nobody asked.")
+
+
+## The newest month's headlines in the news log, topic filled without RNG.
+static func latest_headlines(limit: int) -> Array:
+	var news: Array = GameState.news_log
+	if news.is_empty():
+		return []
+	var last: Variant = news[news.size() - 1]
+	if not last is Dictionary:
+		return []
+	var month_key: String = "%s-%s" % [str((last as Dictionary).get("year", "")), str((last as Dictionary).get("month", ""))]
+	var out: Array = []
+	for i in range(news.size() - 1, -1, -1):
+		var item: Variant = news[i]
+		if not item is Dictionary:
+			continue
+		var row: Dictionary = item
+		if "%s-%s" % [str(row.get("year", "")), str(row.get("month", ""))] != month_key:
+			break
+		# The log keeps the language it was drawn in; show the current one
+		# (Codex QA 2026-11-30: KO news stayed Korean after switching to EN).
+		var current: Dictionary = _current_template(str(row.get("id", "")))
+		if not current.is_empty():
+			row = current
+		var topics: Array = row.get("topics", [])
+		var topic := ""
+		if not topics.is_empty():
+			topic = str(topics[absi(hash(str(row.get("id", "")) + month_key)) % topics.size()])
+		out.append(str(row.get("headline", "")).format({"topic": topic}))
+		if out.size() >= limit:
+			break
+	return out
+
+
+static func _current_template(news_id: String) -> Dictionary:
+	if news_id.is_empty():
+		return {}
+	for template in DataRegistry.news_templates:
+		if template is Dictionary and str((template as Dictionary).get("id", "")) == news_id:
+			return template
+	return {}
+
+
 ## Full story: ratio buttons only, spent against this session's orders.
 func _build_full_story_trade_controls(cash: float, qty: float, price: float) -> void:
 	var can_trade := _orders_left > 0
@@ -647,6 +736,17 @@ func _build_full_story_trade_controls(cash: float, qty: float, price: float) -> 
 		b.pressed.connect(func(): _do_buy(int(floor(float(GameState.money) * ratio))))
 		_make_focusable(b, "buy:%d" % i)
 		_buy_row.add_child(b)
+	if _selected == "gangnam_share":
+		# ORDER-835 E5 3: half the cash plus up to twice that as a mortgage.
+		var own: int = int(floor(cash * 0.5))
+		var loan: int = mortgage_loan_for(own)
+		var mb := Button.new()
+		mb.text = _tr("현금 50%% + 대출 %s", "50%% of cash + loan %s") % GameState.format_money(float(loan))
+		_style_btn(mb, "#1a1630", "#5b4bb0")
+		mb.disabled = not can_trade or price <= 0.0 or loan < 1_000_000 or own < int(min_invest)
+		mb.pressed.connect(func(): _do_mortgage_buy(own, loan))
+		_make_focusable(mb, "buy:mortgage")
+		_buy_row.add_child(mb)
 	var sell_lbl := Label.new()
 	sell_lbl.text = _tr("  매도 ", "  Sell ")
 	_font_for(sell_lbl, true)
@@ -727,6 +827,27 @@ func _select(aid: String) -> void:
 	_refresh()
 
 # ── 거래 ──────────────────────────────────────────────────────
+## The mortgage that buying with `own` cash may carry: twice `own` at most,
+## within the loan-to-value limit after the purchase.
+static func mortgage_loan_for(own: int) -> int:
+	if own <= 0:
+		return 0
+	var owed := float(GameState.loans.get("mortgage", 0.0))
+	var ltv := float(GameState.MORTGAGE_LTV)
+	var room := (ltv * (GameState.get_home_value() + float(own)) - owed) / maxf(0.01, 1.0 - ltv)
+	return maxi(0, int(floor(minf(float(own) * 2.0, room))))
+
+
+func _do_mortgage_buy(own: int, loan: int) -> void:
+	if not FULL_STORY_FLOW.is_full_run() or _orders_left <= 0 or loan <= 0:
+		return
+	if float(GameState.market_prices.get(_selected, 0.0)) <= 0.0 or GameState.money < float(own):
+		_flash(_tr("현금이 부족하다", "Not enough cash"), "#ff5252"); return
+	if not GameState.borrow_mortgage(float(loan), float(own + loan)):
+		_flash(_tr("대출이 나오지 않았다", "The loan was refused"), "#ff5252"); return
+	_do_buy(own + loan)
+
+
 func _do_buy(krw: int) -> void:
 	var full_run := FULL_STORY_FLOW.is_full_run()
 	if full_run and _orders_left <= 0:
@@ -771,9 +892,14 @@ func _do_sell(ratio: float) -> void:
 	if FULL_STORY_FLOW.is_full_run():
 		if _orders_left <= 0:
 			return
+		var owed_home := float(GameState.loans.get("mortgage", 0.0))
 		var sold: Dictionary = inv.sell_asset(_selected, ratio)
 		if not bool(sold.get("success", false)):
 			_flash(str(sold.get("message", "")), "#ff5252"); return
+		# ORDER-835 E5 3: selling the Gangnam share pays its mortgage down by
+		# the same share, from the proceeds.
+		if _selected == "gangnam_share" and owed_home > 0.0:
+			GameState.repay("mortgage", ceilf(owed_home * clampf(ratio, 0.0, 1.0)))
 		_orders_left -= 1
 		_session_trades += 1
 	elif not GameState.spend_ap():

@@ -27,6 +27,8 @@ func _ready() -> void:
 	await _check_full_run_session()
 	await _check_legacy_session()
 	_check_main_game_routes()
+	_check_overheard_and_headlines()
+	_check_mortgage()
 	BGMPlayer.stop()
 	await AudioManager.drain_pending_timers_for_exit()
 	for node in get_tree().root.find_children("*", "AudioStreamPlayer", true, false):
@@ -44,9 +46,66 @@ func _ready() -> void:
 			push_error("TRADING_FLOOR_CHECK_FAIL " + failure)
 		get_tree().quit(1)
 		return
-	print("TRADING_FLOOR_CHECK_OK tiers=%d ledger=1 source=1 unlock=6 session=1 legacy=1 routes=1" % [
+	print("TRADING_FLOOR_CHECK_OK tiers=%d ledger=1 source=1 unlock=6 session=1 legacy=1 routes=1 overheard=5 headlines=2 mortgage=5" % [
 		(BOARD.ledger().get("tiers", []) as Array).size()])
 	get_tree().quit(0)
+
+
+## ORDER-835 E5: the overheard line follows the mania's stage and is silent
+## outside it; headlines come from the newest month only, without RNG.
+func _check_overheard_and_headlines() -> void:
+	var saved_market: Dictionary = GameState.market_context.duplicate(true)
+	var saved_news: Array = GameState.news_log.duplicate(true)
+	var lines := {}
+	for case in [["calm", {}, 50], ["early", {"active": true}, 60], ["mid", {"active": true}, 75],
+			["top", {"active": true}, 90], ["broke", {"burst_now": true}, 30]]:
+		GameState.market_context["crypto_bubble"] = case[1]
+		GameState.market_context["fear_greed"] = case[2]
+		lines[case[0]] = BOARD.overheard_line()
+	_expect(str(lines["calm"]).is_empty(), "an overheard line shows with no mania")
+	for stage in ["early", "mid", "top", "broke"]:
+		_expect(not str(lines[stage]).is_empty(), "no overheard line at the %s stage" % stage)
+	_expect(lines["early"] != lines["mid"] and lines["mid"] != lines["top"] and lines["top"] != lines["broke"],
+		"the overheard line does not change with the mania's stage")
+	GameState.news_log = [
+		{"id": "old", "year": 2026, "month": 1, "headline": "old {topic}", "topics": ["a"]},
+		{"id": "n1", "year": 2026, "month": 2, "headline": "one {topic}", "topics": ["b"]},
+		{"id": "n2", "year": 2026, "month": 2, "headline": "two {topic}", "topics": ["c"]},
+	]
+	var heads: Array = BOARD.latest_headlines(3)
+	_expect(heads == ["two c", "one b"], "headlines are not the newest month's: %s" % str(heads))
+	# A logged item shows in the current language, not the one it was drawn in.
+	var template: Dictionary = DataRegistry.news_templates[0]
+	GameState.news_log = [{"id": str(template.get("id", "")), "year": 2026, "month": 3,
+		"headline": "STALE {topic}", "topics": ["stale"]}]
+	var fresh: Array = BOARD.latest_headlines(1)
+	_expect(fresh.size() == 1 and not str(fresh[0]).contains("STALE"),
+		"a logged headline keeps the language it was drawn in")
+	GameState.market_context = saved_market
+	GameState.news_log = saved_news
+
+
+## ORDER-835 E5 3: a Gangnam share bought with a mortgage — two parts loan to
+## one part cash at most, within the loan-to-value limit; refused beyond it;
+## its interest joins the monthly bill.
+func _check_mortgage() -> void:
+	var saved := {"money": GameState.money, "portfolio": GameState.portfolio.duplicate(true),
+		"loans": GameState.loans.duplicate(true), "prices": GameState.market_prices.duplicate(true)}
+	GameState.portfolio = {}
+	GameState.loans = {"bank": 0.0, "second": 0.0}
+	GameState.market_prices["gangnam_share"] = 50_000_000.0
+	GameState.money = 100_000_000.0
+	_expect(BOARD.mortgage_loan_for(50_000_000) == 100_000_000, "half the cash does not carry a loan of twice that")
+	_expect(not GameState.borrow_mortgage(200_000_000.0, 150_000_000.0), "a loan above the loan-to-value limit was granted")
+	var interest_before := GameState.get_monthly_loan_interest()
+	_expect(GameState.borrow_mortgage(100_000_000.0, 150_000_000.0), "a loan within the limit was refused")
+	_expect(is_equal_approx(float(GameState.loans.get("mortgage", 0.0)), 100_000_000.0), "the mortgage is not recorded")
+	_expect(GameState.get_monthly_loan_interest() > interest_before, "the mortgage adds no monthly interest")
+	_expect(is_equal_approx(float(GameState.money), 200_000_000.0), "the loan did not reach the cash")
+	GameState.money = saved["money"]
+	GameState.portfolio = saved["portfolio"]
+	GameState.loans = saved["loans"]
+	GameState.market_prices = saved["prices"]
 
 
 func _expect(condition: bool, message: String) -> void:
