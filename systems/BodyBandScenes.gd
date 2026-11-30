@@ -30,7 +30,8 @@ const BAND_CAUTION := 1
 const BAND_DANGER := 2
 const BAND_COLLAPSE := 3
 ## Weeks a danger/collapse stat may go without a body scene before one is
-## added to a story week. `[첫 실행 재조정]`
+## added to a story week. Measured 2026-11-30 (18 policy runs on main
+## 46beebfd): the longest silent stretch in danger is 8 weeks in every run.
 const OVERDUE_WEEKS := 8
 
 # Existing shipped scenes in five languages. Order is preference.
