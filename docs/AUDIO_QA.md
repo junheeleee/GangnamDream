@@ -1,6 +1,6 @@
 # Gangnam Dream Audio QA
 
-Updated: 2026-11-22 (current inventory and explicit physical-action contracts)
+Updated: 2026-11-30 (current inventory and explicit physical-action contracts)
 
 Production gate: an audio file existing and loading is not the same as launch approval. Every asset must also satisfy `docs/PRODUCTION_ASSET_PIPELINE.md`: commercial provenance, clean head/tail, mix balance, semantic runtime mapping, image-paired listening, and 30-minute fatigue QA.
 
@@ -22,12 +22,12 @@ The sound must belong to the same work as the `Gangnam Ink` visual direction.
 
 | Class | Count | Runtime owner |
 |---|---:|---|
-| BGM | 20 | `autoloads/BGMPlayer.gd` |
-| Ambience | 50 | `autoloads/BGMPlayer.gd` (40 inert/place + 10 human-presence layers) |
-| SFX | 73 | `autoloads/AudioManager.gd` |
-| **Total** | **143** | one provenance-tracked recording/sample master each |
+| BGM | 22 | `autoloads/BGMPlayer.gd` |
+| Ambience | 51 | `autoloads/BGMPlayer.gd` (41 inert/place + 10 human-presence layers) |
+| SFX | 80 | `autoloads/AudioManager.gd` |
+| **Total** | **153** | one provenance-tracked recording/sample master each |
 
-All 143 current assets are recording/sample-backed: 20 real-piano scores, 50 field-recorded ambience beds, and 73 recorded physical/UI/gameplay effects. `assets/audio/AUDIO_SOURCE_MANIFEST.json` records the exact source and transform for every file, and `tools/audio_source_audit.py` rejects synthesized provenance, code, and known source-to-scene substitutions.
+The 153 current masters include 22 scores (piano and bowed cello), 51 field-recorded ambience beds and 80 recorded physical, UI and gameplay effects. `assets/audio/AUDIO_SOURCE_MANIFEST.json` records the exact source and transform for every file, and `tools/audio_source_audit.py` rejects synthesized provenance, code, and known source-to-scene substitutions.
 
 ## Father's Belongings After the Funeral
 

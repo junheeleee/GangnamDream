@@ -19,8 +19,6 @@ in AUDIO_SOURCE_MANIFEST.json.
 
 ## Voluntary Credits
 
-- Versilian Studios / Sam Gossner and Simon Dalzell — VS Chamber Orchestra Community Edition, cello section (sample cutting by Elan Hickler/Soundemote) — CC0 1.0 — https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e — https://creativecommons.org/publicdomain/zero/1.0/
-
 - 15GPanskaZacekSamuel — 10_Writing.wav — CC0 1.0 — https://freesound.org/s/461806/ — https://creativecommons.org/publicdomain/zero/1.0/
 - LG — 20231229 - Duisburg station announcement ding dong — CC0 1.0 — https://freesound.org/s/718032/ — https://creativecommons.org/publicdomain/zero/1.0/
 - 16F_Panska_TisonD — 22_printer, scan.WAV — CC0 1.0 — https://freesound.org/s/499182/ — https://creativecommons.org/publicdomain/zero/1.0/
@@ -43,4 +41,5 @@ in AUDIO_SOURCE_MANIFEST.json.
 - aghirlandaio — slot machine reels sound.m4a — CC0 1.0 — https://freesound.org/s/415074/ — https://creativecommons.org/publicdomain/zero/1.0/
 - takecoins — spin_sound.wav — CC0 1.0 — https://freesound.org/s/588351/ — https://creativecommons.org/publicdomain/zero/1.0/
 - TinyWorlds — Storm & Siren — CC0 1.0 — https://lpc.opengameart.org/content/storm-siren — https://creativecommons.org/publicdomain/zero/1.0/
+- Versilian Studios / Sam Gossner and Simon Dalzell — VS Chamber Orchestra Community Edition, cello section (sample cutting by Elan Hickler/Soundemote) — CC0 1.0 — https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e — https://creativecommons.org/publicdomain/zero/1.0/
 - giovannapaludetto — Wedding Applause Cheerfully.aif — CC0 1.0 — https://freesound.org/s/414292/ — https://creativecommons.org/publicdomain/zero/1.0/

@@ -2,7 +2,7 @@
 
 Place the source checkouts listed below in --sources/piano and --sources/cello.
 Pass --score for the long cue. Its slow middle uses the same four-bar seam at
-72 and 144 seconds. The notebook plays through that seam into the coda.
+72 and 126 seconds. The notebook plays through that seam into the coda.
 """
 import argparse
 import hashlib
@@ -51,17 +51,19 @@ def midi(note):
 
 
 class Render:
-    def __init__(self, sources):
+    def __init__(self, sources, output=AUDIO):
         self.sources = sources
-        self.manifest = json.loads((AUDIO / 'AUDIO_SOURCE_MANIFEST.json').read_text())
+        self.output = output
+        self.manifest = json.loads((self.output / 'AUDIO_SOURCE_MANIFEST.json').read_text())
         self.manifest['libraries']['vsco_cello'] = {
             'provider': 'Versilian Studios / Sam Gossner and Simon Dalzell',
-            'title': 'VS Chamber Orchestra Community Edition, cello section',
+            'title': 'VS Chamber Orchestra Community Edition, cello section (sample cutting by Elan Hickler/Soundemote)',
             'source_type': 'real_instrument_sample', 'license': 'CC0 1.0',
             'license_url': 'https://creativecommons.org/publicdomain/zero/1.0/',
             'source_url': CELLO_REPO, 'attribution_required': False,
         }
         self.used = set()
+        self.memory_samples = set()
 
     @lru_cache(maxsize=128)
     def instrument(self, family, note, layer):
@@ -77,6 +79,8 @@ class Render:
     def note(self, mix, family, note, t, length, gain, layer=6):
         path, source = self.instrument(family, note, layer)
         self.used.add(path)
+        if t < 18.35:
+            self.memory_samples.add(path)
         start = round(t * RATE)
         size = min(len(source), round(length * RATE), len(mix) - start)
         sample = envelope(source[:size].copy(), .22 if family == 'cello' else .003,
@@ -94,11 +98,11 @@ class Render:
         return rows
 
     def write(self, name, mix, sources, edit, rms, derivative=None):
-        target = AUDIO / name
+        target = self.output / name
         level = math.sqrt(float(np.mean(mix.astype('float64')**2)))
         mix *= min(10**(rms/20) / max(1e-8,level), .86 / max(1e-8,float(np.max(np.abs(mix)))))
         if name.endswith('.ogg'):
-            proc = subprocess.run([str(find_ffmpeg()), '-y','-loglevel','error','-f','f32le','-ar',str(RATE),
+            subprocess.run([str(find_ffmpeg()), '-y','-loglevel','error','-f','f32le','-ar',str(RATE),
                                    '-ac','2','-i','-','-c:a','libvorbis','-q:a','5','-fflags','+bitexact',
                                    str(target)], input=mix.astype('<f4').tobytes(),check=True)
             normalize_ogg_pages(target, stable_ogg_serial(name))
@@ -118,7 +122,7 @@ class Render:
             ('ink_decision','pen_write',.08,.36,'highpass=f=140,lowpass=f=4000',.007,.11,-23),
             ('ktx_rail','train_interior',0,22,'highpass=f=36,lowpass=f=240',.17,.25,-33)):
             prefix = 'amb_' if key == 'ktx_rail' else 'sfx_'
-            src = AUDIO / (prefix + original + '.wav')
+            src = self.output / (prefix + original + '.wav')
             body = decode(src,filters)[round(start*RATE):round((start+length)*RATE)]
             self.write(prefix+key+'.wav',envelope(body,attack,release),
                        self.manifest['assets'][src.name]['sources'],
@@ -136,6 +140,7 @@ class Render:
     def score(self):
         # 32 bars in a slow triple metre. A late eighth on the third note and
         # the empty last beat distinguish this from the other short piano loops.
+        self.memory_samples.clear()
         bar = 4.5
         mix = np.zeros((150 * RATE, 2), dtype='float32')
         bass = ['D2','A2','F2','C3', 'G2','D2','A2','A2']
@@ -173,27 +178,30 @@ class Render:
         self.note(mix,'piano','D4',140.1,7.1,1.08,6)
         self.note(mix,'piano','A3',141.7,6.8,.44,3)
         sources = self.instrument_rows()
+        self.used = self.memory_samples.copy()
+        memory_sources = self.instrument_rows()
         memory = mix[:round(18.35*RATE)].copy()
         envelope(memory,.001,1.4)
         self.write('bgm_notebook.ogg',mix,sources,
                    'An original 32-bar score by Codex. Recorded Yamaha and bowed cello, 3/4, '
                    '40 BPM. Middle hold from 126s back to 72s; notebook coda at 126s. '
                    f'Source checkouts {PIANO_REPO} and {CELLO_REPO}.',-24)
-        self.write('bgm_notebook_memory.ogg',memory,sources,
+        self.write('bgm_notebook_memory.ogg',memory,memory_sources,
                    'First four bars of the same performance, 1.4s release; non-looping.',
                    -24)
 
     def save(self):
         self.manifest['assets'] = dict(sorted(self.manifest['assets'].items()))
-        (AUDIO/'AUDIO_SOURCE_MANIFEST.json').write_text(json.dumps(self.manifest,indent=2,ensure_ascii=False)+'\n')
+        (self.output/'AUDIO_SOURCE_MANIFEST.json').write_text(json.dumps(self.manifest,indent=2,ensure_ascii=False)+'\n')
 
 
 if __name__ == '__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--sources',type=Path,required=True)
     parser.add_argument('--score',action='store_true')
+    parser.add_argument('--output-root', type=Path, default=AUDIO)
     args=parser.parse_args()
-    r=Render(args.sources)
+    r=Render(args.sources,args.output_root)
     if args.score:
         r.score()
     else:

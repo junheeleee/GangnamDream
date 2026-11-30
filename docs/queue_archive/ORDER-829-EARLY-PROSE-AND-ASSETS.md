@@ -40,3 +40,50 @@ legacy의 `content/meta/demo_core_loop_v2.json` 두 수요일 연락의 `trace_c
 `f469d93`+`a5029fc`: 독립 5언어·원문 검수, StoryChoiceM1M6·5언어 엔진·CoreLoopV2E 통과
 (최종 오류0). 기존 독자 거절 EN 1문구는 정확 결과로 수리 후 재검했다. 새 RC와 5언어
 종막 실화면은 남음: 기존 ScreenshotQA의 구 V2 종막 선행 검사에는 CN/TW 전용 기대가 없다.
+
+### [x] P6A · 상철 첫 만남의 4월과 세 번의 실내 정적
+
+공개 M04가 읽는 `arc_sangchul_01_meet`의 기본·정석·비정석 설명을 KO/EN/JA/
+간체/번체 모두 4월로 맞춘다. valid full-run은 현재처럼 날짜 접두만 제거하고,
+공개 체험판·read-only·preview·손상 owner는 4월 원문을 그대로 읽는다. 보증금·월세·
+관리비·`{name}`·선택·효과·플래그·명함·핵심 대사는 바꾸지 않는다.
+
+같은 실내 체인의 감각 반복은 `arc_sangchul_01_meet` 기본 설명에서 벽시계만,
+`arc_sangchul_01_coffee`에서 실제 종이컵 소리와 두 문답의 자연스러운 말투,
+`arc_sangchul_01_answer`에서 젖은 도로의 타이어 소리 정확 1회로 분리한다.
+`arc_sangchul_01_measure`와 선택·결과 원문은 수정하지 않는다. 사건 ID·토폴로지·
+수치·상태·배경·초상·오디오는 불변이다.
+
+만지는 파일은 `content/events/arc_events.json`, `content/events_en/arc_events.json`,
+`content/events_ja/story_demo_events.json`, `content/events_zh-CN/story_demo_events.json`,
+`content/events_zh-TW/story_demo_events.json`, `scenes/StoryMode.gd`,
+`tools/ManualSaveCheck.gd`, `tools/english_hangul_audit.py`, 이 사양,
+`docs/WORK_LOG.md`, `CLAUDE.md`뿐이다. 날짜 투영의 기존 exact 제외·저장 검사를
+약화하지 않고 새 접두와 세 감각 소유를 5언어에서 직접 확인한다. 역사 ORDER-543,
+8.31 ZIP/PCK, `project.godot`, P6B/P6C, 새 RC와 사람 판정은 건드리지 않는다.
+
+선언 `542358e5` 뒤 제품 `602b839b`에서 5언어 × 기본·정석·비정석 15잎을 4월로
+바꾸고 full-run의 정확 접두 제거를 함께 옮겼다. 기본 만남은 벽시계, 커피는 종이컵
+밑면, 대답은 기존 젖은 타이어 1회만 소유한다. 기준 `e9ac5fc` 구조 대조에서 언어별
+변경은 meet 설명 3필드와 coffee 설명 1필드뿐이며 meet 선택과 answer 사건 전체,
+measure·ID·효과·플래그·배경·초상·오디오는 동일하다.
+
+최종 제품 바이트에서 JSON5, 공개5언어 14사건/100잎/123 UI, EN 한글 self-test41와
+실제 EN/coverage, i18n·다국어·기본 정적 감사를 통과했다. 격리 Godot 4.6.2는
+CompileCheck 69 exact marker 1, Manual 정상 15잎/5언어와 v4 기록 5, demo/V2
+원문 유지 marker 각1, 두 stream 모두 engine/script/parse 오류0이다. 넓은
+`demo_localization_scope --self-test`는 손대지 않은 `e9ac5fc`에서도 옛 전체본문 pin
+6건이 실패하므로 이번 통과로 세거나 미선언 도구를 고치지 않았다. 실제 M04 화면·
+원어민·사람·새 RC·출시는 여전히 별도다.
+
+### [x] P6c · 재혁의 재회, 내무반의 11년과 제대 뒤 10년
+
+`arc_jaehyuk_01_reunion`의 제목·기본/정석/비정석 설명·선택1 결과만 5언어에서
+정합한다. 처음 같은 내무반에 있던 때(22세)는 지금(민준 33세)보다 11년 전이고,
+제대 뒤 끊긴 연락의 10년은 그대로다. 포장마차에서 예전 습관이 드러나는 작은 행동을
+보여 주되 투자 권유·의혹의 확정·재회 이후의 새 사실은 보태지 않는다.
+`content/events{,_en}/arc_events.json`, `content/events_{ja,zh-CN,zh-TW}/story_demo_events.json`,
+`tools/full_body_translation_scope.py`의 기존 8잎 봉인과 이 사양만 소유한다.
+사건 ID·분기·선택문·효과·사진 유물·시각·음향·8.31 역사본·기존 수용 원장은 유지한다.
+`dd3c62d`: 언어별 다섯 문구, 원래 여덟 잎의 보호 지문만 재결속. 5언어 엔진
+30정산과 데모 감사 통과. 광역 원장 기존 오류 48건은 같은 비교에서 증가0.

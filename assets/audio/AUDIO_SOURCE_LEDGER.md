@@ -1,6 +1,6 @@
 # Audio Source Ledger
 
-Updated: 2026-07-23
+Updated: 2026-11-30
 
 ## Release Rule
 
@@ -11,7 +11,7 @@ Oscillators, generated noise, code-built waveforms, and runtime synthesized
 fallbacks are prohibited.
 
 The per-file source of truth is
-`assets/audio/AUDIO_SOURCE_MANIFEST.json`. It records all 139 output paths,
+`assets/audio/AUDIO_SOURCE_MANIFEST.json`. It records all 153 output paths,
 source pack and original filename, source SHA-256, output SHA-256, license, and
 edit history. Raw third-party libraries remain outside the repository.
 
@@ -19,10 +19,10 @@ edit history. Raw third-party libraries remain outside the repository.
 
 | Class | Count | Source palette |
 |---|---:|---|
-| BGM | 20 | Original scores rendered from recorded Yamaha C5 samples |
-| Ambience | 49 | Field-recorded rooms, weather, transport, city, water, crowds, and machinery |
-| SFX | 70 | Recorded paper, cloth, doors, controls, phone, keyboard, cards, chips, dice, vehicles, crowds, and piano stingers |
-| **Total** | **139** | **139 recording/sample-backed assets; 0 synthesized assets** |
+| BGM | 22 | Original scores rendered from recorded Yamaha C5 and cello section samples |
+| Ambience | 51 | Field-recorded rooms, weather, transport, city, water, crowds, and machinery |
+| SFX | 80 | Recorded paper, cloth, doors, controls, phone, keyboard, cards, chips, dice, vehicles, crowds, and acoustic stingers |
+| **Total** | **153** | **153 recording/sample-backed assets; 0 synthesized assets** |
 
 ## Libraries
 
@@ -32,14 +32,14 @@ edit history. Raw third-party libraries remain outside the repository.
 | Owlish Media Sound Effects | OwlishMedia | CC0 1.0 | Clock, cloth, footsteps, paper, phone, water, small impacts |
 | Casino Audio 1.1 | Kenney Vleugels | CC0 1.0 | Cards, chips, dice |
 | Horse Gallop on Different Surfaces | D4XX (`ground.mp3`; pack curated by congusbongus) | CC0 1.0 for the used file; pack has mixed per-file licenses | Racetrack hoof cycle |
-| Salamander Grand Piano V3 | Alexander Holm | CC BY 3.0 | All score and piano stingers |
+| Salamander Grand Piano V3 | Alexander Holm | CC BY 3.0 | Piano voices in scores and stingers |
+| VS Chamber Orchestra Community Edition | Versilian Studios, Sam Gossner and Simon Dalzell | CC0 1.0 | Bowed cello in the notebook score, reprise and loss sting |
 | Keyboard Soundpack #1 | unicaegames | CC0 1.0 | Human typing and key presses |
 | Storm & Siren | TinyWorlds | CC0 1.0 | Civil-defense/storm siren |
 | Crash Collision | qubodup | CC0 1.0 | Bicycle collision impact layer |
 | Thirteen scene-specific Freesound recordings | Eirikr, unreadpages, giovannapaludetto, DylanTheFish, aghirlandaio, takecoins, cMilan, ecfike, mzui, JohnsonBrandEditing, Pfannkuchn, Kinoton, LG | CC0 1.0 | Barcode scanner, bus, wedding, casino, slot, roulette, apartment, office, convenience store, gym, hospital, and public announcement chime |
 
-The audit reports 21 source records: the eight libraries above plus thirteen
-individually pinned Freesound takes. Each take has its own author, sound page,
+The manifest identifies 25 source records. Each take has its own author, sound page,
 source hash, and edit history in the machine-readable manifest.
 
 Required and voluntary credits are in
@@ -53,6 +53,10 @@ python3 tools/build_sample_audio_assets.py
 python3 tools/audio_source_audit.py
 ```
 
+The full build reads the pinned instrument repositories listed in
+`tools/build_opening_audio.py` from `SOURCE_ROOT/opening/piano` and
+`SOURCE_ROOT/opening/cello`, or from `--opening-source-root`.
+
 The canonical builder never generates a source waveform. The four former
 generators are retired compatibility gates and cannot write release assets.
 `BGMPlayer` and `AudioManager` report a missing asset as an error and leave that
@@ -61,12 +65,12 @@ cue silent; they never synthesize a substitute.
 Expected audit result:
 
 ```text
-AUDIO_SOURCE_AUDIT_OK assets=139 bgm=20 ambience=49 sfx=70 source_libraries=21 recordings_or_samples=139 procedural=0
+AUDIO_SOURCE_AUDIT_OK assets=153 bgm=22 ambience=51 sfx=80 source_libraries=25 recordings_or_samples=153 procedural=0
 ```
 
 The builder normalizes every Ogg page to a filename-derived stream serial and
 recomputed checksum. Two consecutive complete builds must therefore produce
-identical hashes for all 139 masters rather than changing RC provenance through
+identical hashes for all 153 masters rather than changing RC provenance through
 random container metadata.
 
 The audit also rejects known semantic substitutions such as metro halls behind

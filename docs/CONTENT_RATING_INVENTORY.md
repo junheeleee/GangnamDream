@@ -119,9 +119,9 @@ PCK의 디렉터리·전 payload MD5·JSON·raster/audio import target과 ZIP의
 - KO/EN 사건: 각각 127파일 · 1826건, ID 일치
 - 패키지 사건: 1826건 · 현재 shipping 사건: 1715건 · author-only reference 원고: 111건
 - KO/EN 엔딩: 각각 35건
-- 활성 스토리 이미지: 330장 · source raster: 390장
-- 게임 pack 대상 raster: 382장 · ImageRegistry 외부 pack 대상: 52장
-- `.gdignore` source-only 상점 스크린샷: 8장 · 출처 원장 오디오: 143개
+- 활성 스토리 이미지: 331장 · source raster: 391장
+- 게임 pack 대상 raster: 383장 · ImageRegistry 외부 pack 대상: 52장
+- `.gdignore` source-only 상점 스크린샷: 8장 · 출처 원장 오디오: 153개
 - 사건 ID SHA-256: `f0afbff8e394e66effbc7d023e4e5a702b281dfd3d2a1e626065c6e1c9cc7907`
 - KO/EN 엔딩 본문 SHA-256: `94784d44dcab10943183368ddbdf84bb1d8d5656fc296f75379bdf93119357ea`
 
@@ -132,18 +132,18 @@ PCK의 디렉터리·전 payload MD5·JSON·raster/audio import target과 ZIP의
 | 축 | 후보 사건/파일 | ID SHA-256 | KO/EN 본문 SHA-256 | 최고 사실 강도 |
 |---|---:|---|---|---|
 | 사행성·도박 | 146 / 43 | `58b2cc7b48b7086c3238768688c1394eeadf394d1b2864d98ca03b4586f12434` | `05cfe1ad3f42da4f586355bb341d3c50c498d305f000ad1c1b90760d0aa524a9` | strong, moderate |
-| 선정성·성적 내용 | 126 / 26 | `5069babef32da6cdd92f52e6eb9acfcba54bda9980c098e9f0fdc405900b8bc5` | `a1cda02c793c3768f2c156c336cf1dd7384aa4efe2d03506db7c62e11ca5e1d9` | moderate, mild |
-| 폭력성 | 16 / 13 | `fd37228bc8f4bfdc6c0eccc9b3a3d8aa084f52c3d2373d9a45b24eddbeab0c91` | `f9815cb043c331efa9f519f8a3753b65e967731369cae7faddc09972292139b5` | mild |
-| 공포 | 137 / 49 | `059891f5c400a90992897a705360b25f310cbc76199a03f269630d43f42b028f` | `0e95f9767a0f2b62a3903be8edd61ad897f87b8951dbdfc89d489c43535996a3` | moderate |
+| 선정성·성적 내용 | 126 / 26 | `5069babef32da6cdd92f52e6eb9acfcba54bda9980c098e9f0fdc405900b8bc5` | `f82fa29f73ae3502118e3ac27baf4dca7000332d9d1790afc59881da5a641e0b` | moderate, mild |
+| 폭력성 | 15 / 13 | `ee24e917905ad2edccae29a33e7f0c0dedf1814732a6ab6b73379d19e3778a86` | `6576f85c3f9824521a40460bb7bb9467bca388725d63b58f707dd1955eee5a64` | mild |
+| 공포 | 137 / 49 | `059891f5c400a90992897a705360b25f310cbc76199a03f269630d43f42b028f` | `4f4775873edd9763958ceccb4ac4284df931118b3b5fc19029955975d2aae7b3` | moderate |
 | 언어 | 2 / 2 | `09cf036c8dac9dcefd776b9cf27b96efa7ed0ee396e74264bea545b480c8eca1` | `be50b2ba03122749cc57367baca4b92984e9be6aea535ab91fa9a39279bbe5ae` | mild |
-| 범죄 | 75 / 41 | `f7fd38c59a595c6afab487115e58bf08a286f47d8773ea554c8ce8d64880095e` | `ddf27c3a716cb5c596639a7260ba9bbf8745657540597ab53bbd4779d0623841` | moderate, strong |
+| 범죄 | 74 / 41 | `7c435ee075a9716d6fda2b9ea26307224b2e7aedccbf003fdcd8743f62b7fd8d` | `92c20008e1bb043b07d60a78159305de3e8272dcdc8402452878ca186aa3b738` | moderate, strong |
 | 음주·흡연·약물 | 82 / 39 | `013ad6f381cb8de1d7ef367449a7a5561669899a5fdefe17621928669318765b` | `362c40ba43d7752e9f3259ca935a208265a83102503a5b30005352c491b75540` | moderate, mild |
 | 생성형 AI | 기술 축 | — | — | disclosure_required, none |
 | 온라인 기능 | 기술 축 | — | — | none, external_link_only |
 
 명시 검토한 검색 오탐(후보 해시에는 남겨 검색 규칙 변화도 드러낸다):
 - 선정성·성적 내용: `callback_cut_sns_echo`, `arc_y4_father_final_contact_present`, `arc_final_week`
-- 폭력성: `amb_coin_00`, `arc_daeun_first_night`, `arc_sangchul_confrontation`, `cafe_bluff_caught`, `callback_ignored_hyunsu_warning_echo`, `callback_recommitted_to_job_echo`, `inv_portfolio_review`, `job_colleague_conflict`, `kx_coin_noraebang`, `startup_team_conflict`, `story_knee_choice`, `story_knee_witness`
+- 폭력성: `amb_coin_00`, `arc_daeun_first_night`, `arc_sangchul_confrontation`, `cafe_bluff_caught`, `callback_ignored_hyunsu_warning_echo`, `callback_recommitted_to_job_echo`, `inv_portfolio_review`, `job_colleague_conflict`, `kx_coin_noraebang`, `startup_team_conflict`, `story_knee_choice`
 - 범죄: `arc_y4_family_partner_collision_jiyeon`, `callback_tried_to_go_father_echo`
 - 음주·흡연·약물: `arc_36_body_signal`, `arc_year3_close`
 
@@ -276,7 +276,7 @@ M01~M06 fresh-start 도달은 아래 세 프로필의 도달 판정으로 대신
   - `retail_full`: 패키지 포함 / 부팅 등록 / fresh-start 명시 계약 — A fresh game enters story_flashforward and its authored prologue closure includes story_prologue_goal.
   - `legacy_demo`: 패키지 포함 / 부팅 등록 / fresh-start 명시 계약 — The same mandatory fresh-start prologue precedes the legacy 24-week route.
   - `v2_playtest`: 패키지 포함 / 부팅 등록 / fresh-start 명시 계약 — MainGame's fresh-start branch enters story_flashforward before V2 routing; its closure includes story_prologue_goal.
-  - `story_demo_rc`: frozen 후보에도 동일 사실이 적용됨 / M01~M06 도달은 전용 route audit 소유 — exact source 근거와 1,806사건·PCK JSON/import roster를 분리 대조했다.
+  - `story_demo_rc`: 동일 ID의 frozen 후보 정의만 적용 — 현재 개발 정의를 공개 후보에 소급하지 않는다.
 - **demo_money_mule_choice · strong** — 4주에 플레이어가 대포통장 제안을 거절하거나 통장·카드·비밀번호를 넘겨 200만원을 받는다. 8주에는 모집책 검거 뉴스 또는 계좌로 오간 3천만원에 대한 은행의 확인과 우선 150만원 반환 요청, 추가 가담 선택이 나온다. 24주 반환 경로의 경찰은 날짜를 확인하고 출석 가능한 날을 묻는다. 추가 가담 경로에서는 모집책이 첫 계좌 거래를 거론하며 답을 재촉한다. 어느 장면도 혐의·처분 확정을 말하지 않는다.
   - 소유: `content/events/arc_events.json`, `content/events_en/arc_events.json`, `content/events/core_loop_v2_events.json`, `content/meta/narrative_spine.json`
   - 사건: `arc_temptation_01`, `arc_temptation_clean`, `arc_temptation_fallout`, `v2_dirty_trace_initial_call`, `v2_dirty_recruiter_week24`

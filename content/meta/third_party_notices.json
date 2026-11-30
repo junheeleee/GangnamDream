@@ -4,7 +4,7 @@
   "generated_from": [
     {
       "path": "res://assets/audio/AUDIO_SOURCE_MANIFEST.json",
-      "sha256": "2bb31c6e23d26ab647cebc78ceb15a9cf92345f770019f3b89c0a1243dde5264"
+      "sha256": "8dc301a94dbd3a23eeb3dd2854ffba32f7156f0547b3325384594ba4e90da083"
     },
     {
       "path": "res://assets/fonts/FONT_LICENSE_LEDGER.md",
@@ -115,10 +115,10 @@
     "component_entries": 1,
     "font_families": 5,
     "font_files": 8,
-    "audio_sources": 24,
-    "audio_assets": 143,
+    "audio_sources": 25,
+    "audio_assets": 153,
     "attribution_required_audio_sources": 1,
-    "audio_source_assignments": 160
+    "audio_source_assignments": 172
   },
   "sections": [
     {
@@ -267,7 +267,7 @@
           "source_type": "real_instrument_sample",
           "source_collection": "Salamander Grand Piano V3 (Yamaha C5)",
           "notice_status": "attribution_required",
-          "shipping_asset_count": 24,
+          "shipping_asset_count": 28,
           "shipping_assets": [
             "res://assets/audio/bgm_ambition.ogg",
             "res://assets/audio/bgm_apartment.ogg",
@@ -284,6 +284,8 @@
             "res://assets/audio/bgm_jiyeon.ogg",
             "res://assets/audio/bgm_main.ogg",
             "res://assets/audio/bgm_menu.ogg",
+            "res://assets/audio/bgm_notebook.ogg",
+            "res://assets/audio/bgm_notebook_memory.ogg",
             "res://assets/audio/bgm_reckoning.ogg",
             "res://assets/audio/bgm_survival.ogg",
             "res://assets/audio/bgm_victory.ogg",
@@ -292,7 +294,9 @@
             "res://assets/audio/sfx_ending_stinger_bad.wav",
             "res://assets/audio/sfx_ending_stinger_good.wav",
             "res://assets/audio/sfx_ending_stinger_legend.wav",
-            "res://assets/audio/sfx_publisher_sting.wav"
+            "res://assets/audio/sfx_publisher_sting.wav",
+            "res://assets/audio/sfx_sting_cold.wav",
+            "res://assets/audio/sfx_sting_reveal.wav"
           ]
         },
         {
@@ -306,8 +310,9 @@
           "source_type": "object_recording",
           "source_collection": "10_Writing.wav",
           "notice_status": "voluntary_credit",
-          "shipping_asset_count": 1,
+          "shipping_asset_count": 2,
           "shipping_assets": [
+            "res://assets/audio/sfx_ink_confirm.wav",
             "res://assets/audio/sfx_pen_ballpoint.wav"
           ]
         },
@@ -537,7 +542,7 @@
           "source_type": "field_recording",
           "source_collection": "GDC 2026 Game Audio Bundle",
           "notice_status": "voluntary_credit",
-          "shipping_asset_count": 58,
+          "shipping_asset_count": 60,
           "shipping_assets": [
             "res://assets/audio/amb_amusement_park.wav",
             "res://assets/audio/amb_cafe_room.wav",
@@ -559,6 +564,7 @@
             "res://assets/audio/amb_human_street.wav",
             "res://assets/audio/amb_human_transit.wav",
             "res://assets/audio/amb_jjimjilbang.wav",
+            "res://assets/audio/amb_ktx_rail.wav",
             "res://assets/audio/amb_library_room.wav",
             "res://assets/audio/amb_military_gate.wav",
             "res://assets/audio/amb_night_bus.wav",
@@ -586,6 +592,7 @@
             "res://assets/audio/sfx_door_latch.wav",
             "res://assets/audio/sfx_game_over.wav",
             "res://assets/audio/sfx_housing_up.wav",
+            "res://assets/audio/sfx_ink_close.wav",
             "res://assets/audio/sfx_money_gain.wav",
             "res://assets/audio/sfx_money_loss.wav",
             "res://assets/audio/sfx_monsoon_rain.wav",
@@ -630,7 +637,7 @@
           "source_type": "field_recording",
           "source_collection": "Owlish Media Sound Effects",
           "notice_status": "voluntary_credit",
-          "shipping_asset_count": 24,
+          "shipping_asset_count": 26,
           "shipping_assets": [
             "res://assets/audio/amb_family_home.wav",
             "res://assets/audio/amb_goshiwon_room.wav",
@@ -647,6 +654,8 @@
             "res://assets/audio/sfx_document_stamp.wav",
             "res://assets/audio/sfx_event_new.wav",
             "res://assets/audio/sfx_footsteps_hall.wav",
+            "res://assets/audio/sfx_ink_decision.wav",
+            "res://assets/audio/sfx_ink_move.wav",
             "res://assets/audio/sfx_kettle_pour.wav",
             "res://assets/audio/sfx_month.wav",
             "res://assets/audio/sfx_page_turn.wav",
@@ -757,6 +766,24 @@
           "shipping_asset_count": 1,
           "shipping_assets": [
             "res://assets/audio/sfx_civil_defense_siren.wav"
+          ]
+        },
+        {
+          "id": "vsco_cello",
+          "kind": "audio_source",
+          "name": "VS Chamber Orchestra Community Edition, cello section (sample cutting by Elan Hickler/Soundemote)",
+          "provider": "Versilian Studios / Sam Gossner and Simon Dalzell",
+          "license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "source_url": "https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e",
+          "source_type": "real_instrument_sample",
+          "source_collection": "VS Chamber Orchestra Community Edition, cello section (sample cutting by Elan Hickler/Soundemote)",
+          "notice_status": "voluntary_credit",
+          "shipping_asset_count": 3,
+          "shipping_assets": [
+            "res://assets/audio/bgm_notebook.ogg",
+            "res://assets/audio/bgm_notebook_memory.ogg",
+            "res://assets/audio/sfx_sting_loss.wav"
           ]
         },
         {

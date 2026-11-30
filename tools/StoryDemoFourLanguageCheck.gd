@@ -653,9 +653,9 @@ func _check_story_surface(controller: Node, language: String) -> void:
 	await get_tree().process_frame
 	var visible := _visible_text(story)
 	var event: Dictionary = DataRegistry.find_event("arc_temptation_01")
-	var title := str(event.get("title", ""))
-	_expect(not title.is_empty() and title in visible,
-		"%s StoryMode did not render the localized M01 title" % language)
+	var first_words := str(event.get("description", "")).left(12)
+	_expect(not first_words.is_empty() and first_words in visible,
+		"%s StoryMode did not render the localized M01 opening" % language)
 	if language != "ko":
 		_expect(not _contains_hangul(visible),
 			"%s StoryMode leaked Hangul: %s" % [
@@ -874,9 +874,9 @@ func _check_runtime_overlay_after_story_language_change(
 	var m6: Dictionary = DataRegistry.find_event(M6_EVENT_ID)
 	_expect(not m6.is_empty() and (m6.get("choices", []) as Array).size() == 5,
 		"%s erased the synthetic M6 event" % context)
-	var title := str(current.get("title", ""))
+	var first_words := str(current.get("description", "")).left(12)
 	var visible := _visible_text(story)
-	_expect(not title.is_empty() and title in visible,
+	_expect(not first_words.is_empty() and first_words in visible,
 		"%s did not refresh active StoryMode prose" % context)
 	if language != "ko":
 		_expect(not _contains_hangul(visible),

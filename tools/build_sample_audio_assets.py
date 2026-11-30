@@ -1429,6 +1429,8 @@ def validate_sources(source_root: Path) -> None:
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument("--source-root", type=Path, default=DEFAULT_SOURCE_ROOT)
+    parser.add_argument("--opening-source-root", type=Path,
+                        help="pinned piano and cello checkouts, default: SOURCE_ROOT/opening")
     parser.add_argument("--output-root", type=Path, default=AUDIO_DIR)
     parser.add_argument("--validate-only", action="store_true")
     parser.add_argument("--phone-keyboard-only", type=Path, metavar="NEW_WAV",
@@ -1499,6 +1501,14 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     source_root = args.source_root.expanduser().resolve()
     validate_sources(source_root)
+    opening_root = args.opening_source_root or source_root / "opening"
+    opening_sources = {"salamander_piano": "piano", "vsco_cello": "cello"}
+    reference = json.loads((AUDIO_DIR / "AUDIO_SOURCE_MANIFEST.json").read_text())
+    for name in ("bgm_notebook.ogg", "sfx_sting_loss.wav", "sfx_sting_cold.wav", "sfx_sting_reveal.wav"):
+        for row in reference["assets"][name]["sources"]:
+            source = opening_root / opening_sources[row["pack"]] / row["original_file"]
+            if not source.is_file() or sha256(source) != row["sha256"]:
+                raise ValueError(f"missing or changed opening instrument take: {source}")
     expected_count = (
         len(AMBIENCE_RECIPES)
         + len(SPARSE_AMBIENCE_RECIPES)
@@ -1509,9 +1519,10 @@ def main(argv: list[str] | None = None) -> int:
         + 1  # exact Seoul onboard field-recording edit
         + 1  # exact public document-scan recording edit
         + 1  # exact public ballpoint-on-paper recording edit
+        + 10  # opening score and reprise, three stings, four controls, rail bed
     )
-    if expected_count != 143:
-        raise RuntimeError(f"release audio inventory must remain 143 assets, got {expected_count}")
+    if expected_count != 153:
+        raise RuntimeError(f"release audio inventory must remain 153 assets, got {expected_count}")
     if args.validate_only:
         print(
             "SAMPLE_AUDIO_SOURCES_OK "
@@ -1549,13 +1560,20 @@ def main(argv: list[str] | None = None) -> int:
         builder.write_manifest()
     finally:
         builder.close()
+    from build_opening_audio import Render
+
+    opening = Render(opening_root, args.output_root.resolve())
+    opening.foley()
+    opening.score()
+    opening.save()
+    expected = set(opening.manifest["assets"])
     actual = sorted(path.name for path in args.output_root.iterdir() if path.suffix.lower() in {".wav", ".ogg"})
-    if set(actual) != set(builder.provenance):
-        missing = sorted(set(actual) - set(builder.provenance))
-        stale = sorted(set(builder.provenance) - set(actual))
+    if set(actual) != expected or len(actual) != expected_count:
+        missing = sorted(set(actual) - expected)
+        stale = sorted(expected - set(actual))
         print("SAMPLE_AUDIO_BUILD_FAIL inventory mismatch", "unowned=", missing, "stale=", stale)
         return 1
-    print(f"SAMPLE_AUDIO_BUILD_OK assets={len(actual)} recordings_or_samples={len(builder.provenance)}")
+    print(f"SAMPLE_AUDIO_BUILD_OK assets={len(actual)} recordings_or_samples={len(expected)}")
     return 0
 
 

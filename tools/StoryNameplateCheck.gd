@@ -72,7 +72,7 @@ func _ready() -> void:
 				await _play_wedding_chain(root_choice, final_choice)
 		for choice_index in range(2):
 			await _play_custody(choice_index)
-		for event_id in ["arc_temptation_01", WEDDING_ROOT]:
+		for event_id in [NORMAL_CONTROL, "arc_temptation_01", WEDDING_ROOT]:
 			await _play_cold_result(str(event_id))
 	await _remove_story()
 	await _stop_audio()
@@ -85,7 +85,7 @@ func _ready() -> void:
 	if _cases != 24 or _wedding_cases != 8 or _custody_cases != 4 \
 			or _morning_cg_cases != 8 or _pages < 120 \
 			or _locale_roundtrips != 24 or _controls != 32 or _quote_pages != 12 \
-			or _cold_result_cases != 4:
+			or _cold_result_cases != 6:
 		_fail("fixture inventory incomplete: cases=%d wedding=%d custody=%d morning_cg=%d pages=%d locale_roundtrips=%d controls=%d quote_pages=%d" % [
 			_cases, _wedding_cases, _custody_cases, _morning_cg_cases,
 			_pages, _locale_roundtrips, _controls, _quote_pages])
@@ -94,7 +94,7 @@ func _ready() -> void:
 			_failures, _cases, _pages, _refreshes, _locale_roundtrips, _controls])
 		get_tree().quit(1)
 		return
-	print("STORY_NAMEPLATE_COLD_RESULT_OK cases=%d ko_en=1 named=2 hidden=2 fresh_loader=1 state_unchanged=1" % _cold_result_cases)
+	print("STORY_NAMEPLATE_COLD_RESULT_OK cases=%d ko_en=1 named=2 hidden=4 fresh_loader=1 state_unchanged=1" % _cold_result_cases)
 	print("STORY_NAMEPLATE_CHECK_OK cases=%d wedding=%d custody=%d morning_cg=%d pages=%d refreshes=%d locale_roundtrips=%d controls=%d quote_pages=%d ko_en=1 no_refresh_cases=4 sequential_pages=1 live_choices=1 live_followups=1 loader_controls=1 human_gate=OPEN" % [
 		_cases, _wedding_cases, _custody_cases, _morning_cg_cases, _pages,
 		_refreshes, _locale_roundtrips, _controls, _quote_pages])
@@ -123,7 +123,7 @@ func _play_cold_result(event_id: String) -> void:
 	var panel := _story.get("_name_panel") as Control
 	var name_label := _story.get("_name_tag") as Label
 	var body := _story.get("_body_lbl") as RichTextLabel
-	var expected_visible := event_id == "arc_temptation_01"
+	var expected_visible := event_id == NORMAL_CONTROL
 	var expected_name := name_label.text
 	var expected_body := body.text
 	var context: Dictionary = _story.call("build_save_resume_context")

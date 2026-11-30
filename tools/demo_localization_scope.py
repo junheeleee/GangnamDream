@@ -799,6 +799,7 @@ CURRENT_CONTRACT_TEXT_PINS = (
     (40769, "43ec49da45e09df4fff5a6dc1da61510bb7ea7f69e128953f3b9544ae880ffb2"),
     (41264, "6e4b8f4aee6e49bdec906072dcf14599552cb9e294c135ac7c3a3ca42512dbdc"),
     (41603, "55c4c06837c492bee6c900989895d777cf724cd1a2bdd82ebd7ccb75d357cc4f"),
+    (39207, "c6049cf60ecf983e504ce66457982c0b7015098cd49b6e38316de7f41b607281"),
 )
 CURRENT_CONTRACT_EVENT_SEMANTICS_SHA256 = "4fc2e77e2bcf93327d9848dd37dfaafd676ac213530518edd40a6cee80105c0c"
 # Keep the pre-829 presentation transitions explicit instead of blessing an
@@ -814,6 +815,7 @@ CURRENT_CONTRACT_EVENT_SEMANTICS_PINS = (
     # ORDER-830: only the crash and later reunion presentation changed
     # (761f1b3/d8224bb). The ORDER-831 text and pair pins stay current.
     ("ORDER-830 Jiyeon presentation", "58599da0dd097a7d38c289910779876d241d74801157565c2549152b7ac87f8f"),
+    ("ORDER-829 opening direction", "cc5e4a6d92735ff55f422a554a89345f28e3aeea8f48d2976a30448de76489d0"),
 )
 CURRENT_CONTRACT_PAIR_PINS = (
     (
@@ -1478,8 +1480,8 @@ def current_source_contract_self_test() -> tuple[list[str], int]:
           == set(CURRENT_CONTRACT_SOURCE_FIELDS), "only approved source expectation fields")
     check(len(compare_contract(manifest["source_contract"], observed)) == 5,
           "generic comparator stays exact")
-    check(len(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS) == 6
-          and len(CURRENT_CONTRACT_TEXT_PINS) == 4
+    check(len(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS) == 7
+          and len(CURRENT_CONTRACT_TEXT_PINS) == 5
           and len(CURRENT_CONTRACT_PAIR_PINS) == 3,
           "reviewed pin histories stay explicit")
 
@@ -1565,8 +1567,8 @@ def current_source_contract_self_test() -> tuple[list[str], int]:
         f"{json.dumps(previous_events[event_id], ensure_ascii=False, allow_nan=False, separators=(',', ':'))}"
         for event_id in runtime["event_ids"]
     )
-    check(("ORDER-831", previous_semantics) == CURRENT_CONTRACT_EVENT_SEMANTICS_PINS[-2],
-          "only reviewed presentation changed since ORDER-831")
+    check(previous_semantics == "65e91089263792b421682dbfcdd490b45aa381a9824bf86c7d35fa92c7959dab",
+          "undoing only the reviewed Jiyeon presentation preserves the current opening")
 
     for label, event_id, change in (
         ("crash background", crash_id, lambda row: row.update(background="street_rainy")),
