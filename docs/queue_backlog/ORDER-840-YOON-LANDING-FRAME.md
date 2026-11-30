@@ -20,3 +20,7 @@
 Godot 4.6.2에서 동일 원화 SHA-256 `5f72e0a6…`와 격리 StoryMode를 사용했다. 현행 소스의 960 기준 두 컷도 기존 v5-small과 바이트 일치했다. 독립 검수자가 두 해상도, 두 단계, 확대 대안까지 10컷을 원래 크기로 대조했다. 3줄 본문·두 선택의 금액/거절 문구·포커스가 유지됐고 최종 두 해상도에서 격리 경로·완료 표식·종료 코드 0·엔진 오류 0을 확인했다.
 
 검토 PNG와 해시 목록은 `build/qa/yoon-landing-frame/{baseline-small,compact-first,compact,full}/` 및 `frames.json`에 있다. `fixture/`에 검토 씬을 보존했다. 일회성 화면 판정이며 본편 홀덤장에는 여전히 테이블 그림과 카지노 환경음이 나온다. 다음은 제품 연결을 맡을 때 실제 홀덤장 대사와 버튼 배치에서 다시 비교하고 테이블 복귀까지 연속 청취하는 일이다.
+
+### [~] 착수 — 사용자 요청 화면 개선 및 제품 연결
+
+만지는 파일: scenes/{StoryMode,StartMenu,MainGame,TutorialOverlay,HoldemClub}.gd, autoloads/ImageRegistry.gd, assets/cg/story/yoon_landing.png 및 import, tools/art_resolution_baseline.json, locale/ui_{ja,zh-CN,zh-TW}.json, 관련 HUD·입력 검증, 현재 상태·작업일지·이 사양. 순자산/현금·컨디션 위계, 시작 명령과 재열람 도움말, 설정과 선택 포커스, 윤 사장 계단참 실제 진입/양갈래와 테이블 복귀를 검증한다.
