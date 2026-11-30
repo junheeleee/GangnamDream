@@ -209,7 +209,9 @@ def run_check(check: dict, godot: str | None) -> int:
     elif tool_path.endswith(".py"):
         cmd = ["python3", tool_path, *tool_args]
     elif tool_path.endswith(".sh"):
-        cmd = [tool_path, *tool_args]
+        # Some tracked scripts are 0644; run them through bash so a missing
+        # executable bit cannot abort the whole selection.
+        cmd = ["bash", tool_path, *tool_args]
     else:
         cmd = [tool_path, *tool_args]
     arg_label = ""
