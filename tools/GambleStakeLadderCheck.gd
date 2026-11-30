@@ -53,11 +53,14 @@ func _check_tiers() -> void:
 	_expect(LADDER.tier("holdem", invited, 100, 30_000_000.0).get("id", "") == "high_stakes",
 		"Sangchul's introduction, year 3 and the cash do not open the high-stakes room")
 	_expect(LADDER.holdem_blind_scale(invited, 100, 30_000_000.0) == 10, "the high-stakes blinds are not ten times")
-	# The private tier keeps a rare 30억 tail open (user decision 2026-11-28).
+	# The private tier keeps a rare 30억 tail open (user decision 2026-11-28);
+	# 835 E5 lowered its cash gate to 3천만 (no measured gambler held 1억).
 	var seen := invited.duplicate(true)
 	seen["gamble_high_stakes_seen"] = true
-	_expect(LADDER.tier("holdem", seen, 150, 50_000_000.0).get("id", "") == "high_stakes",
-		"the private game opens without 1억 in cash")
+	_expect(LADDER.tier("holdem", seen, 150, 20_000_000.0).get("id", "") == "high_stakes",
+		"the private game opens without 3천만 in cash")
+	_expect(LADDER.tier("holdem", seen, 150, 30_000_000.0).get("id", "") == "private",
+		"year 4, a high-stakes visit and 3천만 do not open the private game")
 	_expect(LADDER.tier("holdem", invited, 150, 200_000_000.0).get("id", "") == "high_stakes",
 		"the private game opens before any high-stakes visit")
 	_expect(LADDER.tier("holdem", seen, 150, 200_000_000.0).get("id", "") == "private",

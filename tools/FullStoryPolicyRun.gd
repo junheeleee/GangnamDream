@@ -252,6 +252,9 @@ func _drive_main(main: Node) -> bool:
 ##   coin           half the cash into the meme coin or core coin, else index
 ##   meme_allin     835 E5: every order half the remaining cash into the meme
 ##                  coin (else bitcoin, else index), never sells
+##   mania_reader   835 E5: after the mania headline and below fear/greed 80,
+##                  half the cash into the meme coin; at 80 or after the
+##                  delisting notice, sell it all; otherwise the cycle plan
 func _drive_trading(board: Node) -> void:
 	var plan_key := "policy_plan_%d" % int(GameState.turn)
 	if not board.has_meta(plan_key):
@@ -316,6 +319,20 @@ func _trading_plan(board: Node) -> Array:
 			if not target.is_empty():
 				for _i in range(3):
 					plan.append(["buy", target, 0.5])
+		"mania_reader":
+			var mania: Dictionary = GameState.market_context.get("crypto_bubble", {})
+			var greed := int(GameState.market_context.get("fear_greed", 50))
+			var holds_meme := GameState.portfolio.has("meme_coin")
+			if holds_meme and (greed >= 80 or not bool(mania.get("active", false))):
+				plan.append(["sell", "meme_coin", 1.0])
+			elif bool(mania.get("active", false)) and greed < 80 and listed.has("meme_coin"):
+				plan.append(["buy", "meme_coin", 0.5])
+			elif str(GameState.market_context.get("cycle", "neutral")) == "bull":
+				var growth: String = pick.call(["nasdaq", "nvidia", "kospi_etf"])
+				if not growth.is_empty() and cash >= 300_000.0:
+					plan.append(["buy", growth, 0.5])
+			elif not index_id.is_empty() and cash >= 300_000.0:
+				plan.append(["buy", index_id, 0.25])
 		_:
 			if not index_id.is_empty():
 				plan.append(["buy", index_id, 0.25])

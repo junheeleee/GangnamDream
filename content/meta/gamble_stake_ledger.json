@@ -1,5 +1,5 @@
 {
-  "_doc": "ORDER-840 G1 stake ladder. Read only by systems/GambleStakeLadder.gd. In a full run the racetrack stakes, the hold'em buy-ins (and blinds) and the Jeongseon blackjack/baccarat bet sizes (casino_stakes; high_stakes is the VIP table, capped at 1,000만 per spec, private keeps the same cap) come from the highest tier the run has opened; outside a full run the tables keep their fixed lists. A tier opens at min_turn when any requires_any flag is set (empty = none needed), the run has made min_visits habit visits to that activity (BranchHabit), and cash is at least min_cash. Large tables can bankrupt. The private tier (year 4, after a high-stakes session, cash 1억+) keeps a rare 30억 tail open on purpose (user decision 2026-11-28): one 1억 trifecta or a run of 3억 hold'em pots; most runs lose it in a few hands. Values are [첫 실행 재조정]. ORDER-840 G4: the high-stakes tier now needs the year-3 decision gamble_high_room_accepted (the elevator scene, which itself needs Sangchul's casino introduction); declining it closes the high-stakes and private tiers for the run.",
+  "_doc": "ORDER-840 G1 stake ladder. Read only by systems/GambleStakeLadder.gd. In a full run the racetrack stakes, the hold'em buy-ins (and blinds) and the Jeongseon blackjack/baccarat bet sizes (casino_stakes; high_stakes is the VIP table, capped at 1,000만 per spec, private keeps the same cap) come from the highest tier the run has opened; outside a full run the tables keep their fixed lists. A tier opens at min_turn when any requires_any flag is set (empty = none needed), the run has made min_visits habit visits to that activity (BranchHabit), and cash is at least min_cash. Large tables can bankrupt. The private tier (year 4, after a high-stakes session, cash 3천만+) keeps a rare 30억 tail open on purpose (user decision 2026-11-28; gate lowered from 1억 by 835 E5 on 2026-11-30 because no measured gambler ever held 1억: best 0.93억 in 36 runs): one long-odds 3천만 trifecta, a 1억 trifecta or a run of large hold'em pots; most runs lose it in a few hands. Values are [첫 실행 재조정]. ORDER-840 G4: the high-stakes tier now needs the year-3 decision gamble_high_room_accepted (the elevator scene, which itself needs Sangchul's casino introduction); declining it closes the high-stakes and private tiers for the run.",
   "tiers": [
     {
       "id": "entry",
@@ -83,7 +83,7 @@
       "requires_any": [
         "gamble_high_stakes_seen"
       ],
-      "min_cash": 100000000,
+      "min_cash": 30000000,
       "race_stakes": [
         10000000,
         30000000,

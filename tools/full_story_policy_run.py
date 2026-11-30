@@ -110,6 +110,7 @@ TRADING_STRATEGIES = {
 # their seeds do not move.
 LATE_TRADING_STRATEGIES = {
     "trade_meme_allin": ("매매: 밈코인 몰빵·보유(835 E5)", "meme_allin"),
+    "trade_mania_reader": ("매매: 열풍을 읽고 꼭지 전에 판다(835 E5)", "mania_reader"),
 }
 for _name, (_description, _strategy) in TRADING_STRATEGIES.items():
     # A measurement run keeps its board: neither the policy nor its exploration
