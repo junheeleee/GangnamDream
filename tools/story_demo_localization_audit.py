@@ -59,9 +59,9 @@ LOCALIZED_DICTIONARY_FIELDS = frozenset((
 CONTROLLER_PATH = ROOT / "playtests/order124/StoryChoiceM1M6Playtest.gd"
 STORY_MODE_PATH = ROOT / "scenes/StoryMode.gd"
 EXPECTED_EVENT_LEAVES = 100
-EXPECTED_CONTROLLER_UI_KEYS = 41
-EXPECTED_STORY_UI_KEYS = 83
-EXPECTED_TARGET_UI_KEYS = 125
+EXPECTED_CONTROLLER_UI_KEYS = 46
+EXPECTED_STORY_UI_KEYS = 84
+EXPECTED_TARGET_UI_KEYS = 133
 HANGUL = re.compile(r"[\u1100-\u11ff\u3130-\u318f\uac00-\ud7a3]")
 ASCII_WORD = re.compile(r"[A-Za-z]{3,}")
 CHINESE_EXACT_NAMES = {
@@ -244,8 +244,25 @@ def ui_pairs() -> tuple[dict[str, Pair], list[str], dict[str, int]]:
         (("_tr(", False), ("LocaleManager.ui_format(", True)),
     )
     errors.extend(story_errors)
+    preferences, preferences_errors = collect_pairs(
+        ROOT / "scenes/ui/LaunchPreferences.gd", (("LocaleManager.ui(", False),))
+    errors.extend(preferences_errors)
+    tutorial = (ROOT / "scenes/TutorialOverlay.gd").read_text(encoding="utf-8")
+    guide_match = re.search(r'^\t\t"story_guide":(.*?)(?=^\t\t")', tutorial, re.M | re.S)
+    guide: list[Pair] = []
+    if guide_match:
+        for page, body in enumerate(_call_bodies(guide_match.group(1), "_localized_slide(")):
+            parts = _call_args(body)
+            if len(parts) != 5:
+                errors.append(f"guide page {page} must have a localized title and body")
+                continue
+            for field, offset in (("title", 1), ("body", 3)):
+                guide.append(Pair(f"story_guide[{page}].{field}", json.loads(parts[offset]),
+                                  json.loads(parts[offset + 1])))
+    if len(guide) != 6:
+        errors.append("three guide pages must expose six text pairs")
     merged: dict[str, Pair] = {}
-    for pair in controller + story:
+    for pair in controller + story + preferences + guide:
         previous = merged.get(pair.korean)
         if previous is None:
             merged[pair.korean] = pair

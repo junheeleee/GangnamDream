@@ -1,5 +1,6 @@
 extends Control
 
+const LaunchPreferences := preload("res://scenes/ui/LaunchPreferences.gd")
 const GangnamWordmarkScript := preload("res://scenes/ui/GangnamWordmark.gd")
 const LivingSceneLayerScript := preload("res://scenes/ui/LivingSceneLayer.gd")
 const DemoCoreLoopV2Script := preload("res://systems/DemoCoreLoopV2.gd")
@@ -15,6 +16,7 @@ const NEW_STORY_SCENE := "res://scenes/OpeningCinematic.tscn"
 # 성향(직장/투자/창업)은 플레이 중 선택 누적으로 자연스럽게 결정된다.
 
 var slot_container: VBoxContainer
+var _guide: TutorialOverlay
 var _settings_overlay: ColorRect
 var _notices_overlay: ColorRect
 var _notices_origin_focus: Control = null
@@ -36,6 +38,7 @@ var _archive_next_button: Button
 var _archive_tab_buttons: Array[Button] = []
 var _archive_origin_focus: Control = null
 var _settings_origin_focus: Control = null
+var _options_button: Button
 var _load_slot_page: int = 0
 var _load_page_label: Label = null
 var _load_prev_button: Button = null
@@ -229,7 +232,7 @@ func _format_start_money(amount: float) -> String:
 		return "KRW %.0fK" % (amount / 1_000.0)
 	return "KRW %.0f" % amount
 
-func _rebuild_language_ui(show_splash: bool = false) -> void:
+func _rebuild_language_ui(show_splash: bool = false, reopen_settings: bool = false) -> void:
 	if _splash_prompt_tween and _splash_prompt_tween.is_running():
 		_splash_prompt_tween.kill()
 	_splash_prompt_tween = null
@@ -253,6 +256,8 @@ func _rebuild_language_ui(show_splash: bool = false) -> void:
 		_build_splash()
 	else:
 		_splash_active = false
+		if reopen_settings:
+			_open_settings_popup(true)
 
 func _build_splash():
 	_splash_layer = Control.new()
@@ -409,6 +414,8 @@ func _title_wordmark(font_size: int = 66) -> VBoxContainer:
 	return GangnamWordmarkScript.new(font_size, subtitle)
 
 func _input(event):
+	if is_instance_valid(_guide):
+		return
 	if _splash_active:
 		var dismiss := false
 		if event is InputEventKey and event.pressed and not event.echo:
@@ -501,12 +508,27 @@ func _build_ui():
 	_add_build_identity_label()
 
 	var column := VBoxContainer.new()
-	column.custom_minimum_size = Vector2(390, 0)
+	column.custom_minimum_size = Vector2(400, 0)
 	column.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	column.add_theme_constant_override("separation", 10)
 	margin.add_child(column)
 
-	column.add_child(_title_wordmark(64))
+	var wordmark := VBoxContainer.new()
+	column.add_child(wordmark)
+	var fit_title := func():
+		var compact := get_viewport_rect().size.y <= 680
+		if wordmark.has_meta("compact") and wordmark.get_meta("compact") == compact:
+			return
+		wordmark.set_meta("compact", compact)
+		for part in wordmark.get_children():
+			wordmark.remove_child(part)
+			part.queue_free()
+		wordmark.add_child(_title_wordmark(39 if compact else 64))
+		margin.add_theme_constant_override("margin_top", 20 if compact else 48)
+		margin.add_theme_constant_override("margin_bottom", 16 if compact else 46)
+		column.add_theme_constant_override("separation", 5 if compact else 10)
+	fit_title.call()
+	margin.resized.connect(fit_title)
 
 	var premise := Label.new()
 	premise.text = _tr(
@@ -545,8 +567,8 @@ func _build_ui():
 			[
 				int(latest.get("year", 2026)), int(latest.get("month", 1)),
 				_format_start_money(float(latest.get("total_assets", 0)))])
-		resume.add_theme_font_size_override("font_size", 11)
-		resume.add_theme_color_override("font_color", Color("#747e89"))
+		resume.add_theme_font_size_override("font_size", 14)
+		resume.add_theme_color_override("font_color", Color("#b8c1cd"))
 		column.add_child(resume)
 
 	var menu := VBoxContainer.new()
@@ -554,10 +576,11 @@ func _build_ui():
 	menu.add_theme_constant_override("separation", 5)
 	column.add_child(menu)
 
-	var continue_btn := _title_command_button(_tr("계속하기", "Continue"))
+	var continue_btn := _title_command_button(_tr("계속하기", "Continue"), false, latest_slot >= 0)
 	continue_btn.disabled = latest_slot < 0
 	if latest_slot >= 0:
 		continue_btn.pressed.connect(func(): _load_slot(latest_slot))
+	continue_btn.visible = latest_slot >= 0
 	menu.add_child(continue_btn)
 
 	var core_loop_cap_week := DemoCoreLoopV2Script.development_cap_week()
@@ -565,7 +588,7 @@ func _build_ui():
 		LocaleManager.ui_format(
 			"%d주 데모 시작", "Start %d-Week Demo",
 			core_loop_cap_week, core_loop_cap_week)
-		if playtest_build else _tr("새 이야기", "New Story"))
+		if playtest_build else _tr("새 이야기", "New Story"), false, latest_slot < 0)
 	if playtest_build:
 		new_btn.tooltip_text = LocaleManager.ui_format(
 			"1~%d주 V2 데모를 별도 테스트 저장으로 시작합니다.",
@@ -603,18 +626,27 @@ func _build_ui():
 		core_loop_v2_btn.pressed.connect(_start_core_loop_v2_test_run)
 		menu.add_child(core_loop_v2_btn)
 
+	var saves := HBoxContainer.new()
+	menu.add_child(saves)
 	var load_btn := _title_command_button(_tr("불러오기", "Load Game"))
 	load_btn.pressed.connect(_open_load_overlay)
-	menu.add_child(load_btn)
+	saves.add_child(load_btn)
 
 	var archive_btn := _title_command_button(LocaleManager.ui_context(
 		"ui.navigation.archive", "기록", "Archive"))
 	archive_btn.pressed.connect(_open_archive_overlay)
-	menu.add_child(archive_btn)
+	saves.add_child(archive_btn)
 
+	var tools_row := HBoxContainer.new()
+	menu.add_child(tools_row)
 	var options_btn := _title_command_button(_tr("설정", "Options"))
+	_options_button = options_btn
 	options_btn.pressed.connect(_open_settings_popup)
-	menu.add_child(options_btn)
+	tools_row.add_child(options_btn)
+	var guide_btn := _title_command_button(_tr("도움말", "How to Play"))
+	guide_btn.name = "PlayerGuide"
+	guide_btn.pressed.connect(func(): _guide = TutorialOverlay.force_show("story_guide", self))
+	tools_row.add_child(guide_btn)
 
 	var quit_btn := _title_command_button(_tr("게임 종료", "Quit"), true)
 	quit_btn.pressed.connect(func(): get_tree().quit())
@@ -625,8 +657,8 @@ func _build_ui():
 		if ControllerHints.is_pad_active() else _tr(
 			"방향키 이동  ·  Enter 선택  ·  Esc 뒤로",
 			"Arrow keys move  ·  Enter selects  ·  Esc goes back")
-	hint.add_theme_font_size_override("font_size", 11)
-	hint.add_theme_color_override("font_color", Color("#66707b"))
+	hint.add_theme_font_size_override("font_size", 13)
+	hint.add_theme_color_override("font_color", Color("#a4adb9"))
 	hint.custom_minimum_size = Vector2(0, 18)
 	column.add_child(hint)
 
@@ -644,16 +676,26 @@ func _wire_title_command_focus() -> void:
 	for button in _title_command_buttons:
 		if is_instance_valid(button) and not button.disabled and button.visible:
 			enabled.append(button)
-	for index in range(enabled.size()):
-		var button := enabled[index]
-		var previous := enabled[(index - 1 + enabled.size()) % enabled.size()]
-		var following := enabled[(index + 1) % enabled.size()]
-		button.focus_neighbor_top = button.get_path_to(previous)
-		button.focus_neighbor_bottom = button.get_path_to(following)
-		button.focus_neighbor_left = button.get_path_to(button)
-		button.focus_neighbor_right = button.get_path_to(button)
-		button.focus_previous = button.get_path_to(previous)
-		button.focus_next = button.get_path_to(following)
+	var rows: Array = []
+	for button in enabled:
+		if button.get_parent() is HBoxContainer and not rows.is_empty() \
+				and rows.back()[0].get_parent() == button.get_parent():
+			rows.back().append(button)
+		else:
+			rows.append([button])
+	for r in rows.size():
+		var above: Array = rows[posmod(r - 1, rows.size())]
+		var below: Array = rows[(r + 1) % rows.size()]
+		var row: Array = rows[r]
+		for c in row.size():
+			var button := row[c] as Button
+			var index := enabled.find(button)
+			button.focus_neighbor_top = button.get_path_to(above[mini(c, above.size() - 1)])
+			button.focus_neighbor_bottom = button.get_path_to(below[mini(c, below.size() - 1)])
+			button.focus_neighbor_left = button.get_path_to(row[maxi(0, c - 1)])
+			button.focus_neighbor_right = button.get_path_to(row[mini(row.size() - 1, c + 1)])
+			button.focus_previous = button.get_path_to(enabled[posmod(index - 1, enabled.size())])
+			button.focus_next = button.get_path_to(enabled[(index + 1) % enabled.size()])
 
 func _add_build_identity_label() -> void:
 	var identity := Label.new()
@@ -677,11 +719,12 @@ func _add_build_identity_label() -> void:
 	identity.set_meta("build_identity", true)
 	add_child(identity)
 
-func _title_command_button(text: String, quiet: bool = false) -> Button:
+func _title_command_button(text: String, quiet: bool = false, primary: bool = false) -> Button:
 	var button := Button.new()
 	button.text = text
 	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	button.custom_minimum_size = Vector2(360, 50)
+	button.custom_minimum_size = Vector2(0, 54 if primary else 40)
+	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	button.focus_mode = Control.FOCUS_ALL
 	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	button.mouse_entered.connect(button.grab_focus)
@@ -715,6 +758,15 @@ func _title_command_button(text: String, quiet: bool = false) -> Button:
 	focus.border_width_right = 1
 	focus.border_width_bottom = 1
 
+	if primary:
+		normal.bg_color = Color("#e4e8ed")
+		hover.bg_color = Color("#f6f8fa")
+		focus.bg_color = Color("#f6f8fa")
+		focus.border_color = Color("#87919d")
+		pressed.bg_color = Color("#b8c2ce")
+		for state in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+			button.add_theme_color_override(state, Color("#10151b"))
+		button.add_theme_font_override("font", FontKit.ui_bold())
 	var disabled := normal.duplicate()
 	disabled.bg_color = Color(0.02, 0.024, 0.031, 0.24)
 	disabled.border_color = Color("#343b45", 0.30)
@@ -2254,10 +2306,10 @@ func _slot_button(top_line: String, sub_line: String, enabled: bool, on_press: C
 
 	return outer
 
-func _open_settings_popup():
+func _open_settings_popup(return_to_language: bool = false):
 	if _settings_overlay and is_instance_valid(_settings_overlay):
 		_close_settings_popup()
-	_settings_origin_focus = get_viewport().gui_get_focus_owner()
+	_settings_origin_focus = _options_button if return_to_language else get_viewport().gui_get_focus_owner()
 
 	_settings_overlay = ColorRect.new()
 	_settings_overlay.color = Color(0, 0, 0, 0.7)
@@ -2270,35 +2322,44 @@ func _open_settings_popup():
 	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_settings_overlay.add_child(center)
 
-	var panel = PanelContainer.new()
-	panel.custom_minimum_size = Vector2(500, 0)
-	var pst = StyleBoxFlat.new()
-	pst.bg_color = Color("#13131f")
-	pst.border_color = Color("#2a2a40")
+	var panel := PanelContainer.new()
+	var resize_panel := func():
+		panel.custom_minimum_size = Vector2(minf(size.x - 48, 640), minf(size.y - 64, 630))
+	resize_panel.call()
+	var pst := StyleBoxFlat.new()
+	pst.bg_color = Color("#101319")
+	pst.border_color = Color("#555e69")
 	pst.set_border_width_all(1)
-	pst.set_corner_radius_all(10)
+	pst.set_corner_radius_all(4)
 	pst.content_margin_left = 24
 	pst.content_margin_right = 24
-	pst.content_margin_top = 20
-	pst.content_margin_bottom = 20
+	pst.content_margin_top = 18
+	pst.content_margin_bottom = 18
 	panel.add_theme_stylebox_override("panel", pst)
 	center.add_child(panel)
-
-	var vbox = VBoxContainer.new()
-	vbox.add_theme_constant_override("separation", 14)
-	panel.add_child(vbox)
-
-	var title = Label.new()
-	title.text = _tr("설정", "Settings")
-	title.add_theme_font_size_override("font_size", 16)
-	title.add_theme_color_override("font_color", Color("#e8eaf0"))
-	vbox.add_child(title)
-
-	var sep = HSeparator.new()
-	sep.modulate = Color("#2a2a3a")
-	vbox.add_child(sep)
-
-	_build_volume_sliders_menu(vbox)
+	_settings_overlay.resized.connect(resize_panel)
+	var frame := VBoxContainer.new()
+	frame.add_theme_constant_override("separation", 10)
+	panel.add_child(frame)
+	var title := _label(_tr("설정", "Settings"), 26, "#edf1f5", HORIZONTAL_ALIGNMENT_LEFT)
+	title.add_theme_font_override("font", FontKit.ui_bold())
+	frame.add_child(title)
+	var scroll := ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.follow_focus = true
+	frame.add_child(scroll)
+	var vbox := VBoxContainer.new()
+	vbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	vbox.add_theme_constant_override("separation", 8)
+	scroll.add_child(vbox)
+	_settings_section(vbox, _tr("소리", "Audio"))
+	LaunchPreferences.add_audio(vbox)
+	_settings_section(vbox, _tr("장면 설정", "Scene Settings"))
+	LaunchPreferences.add_reading(vbox)
+	_settings_section(vbox, _tr("화면과 조작", "Display and controls"))
+	_build_display_settings_menu(vbox)
+	_settings_section(vbox, _tr("언어와 테마", "Language and theme"))
 	_build_language_toggle(vbox)
 	_build_moral_palette_selector(vbox)
 	_build_mod_settings_entry(vbox)
@@ -2314,22 +2375,43 @@ func _open_settings_popup():
 
 	var close_btn = _button(_tr("닫기", "Close"), "#1e2a3a")
 	close_btn.pressed.connect(_close_settings_popup)
-	vbox.add_child(close_btn)
-	call_deferred("_focus_first_settings_control")
+	frame.add_child(close_btn)
+	_wire_settings_controls(frame, close_btn)
+	call_deferred("_focus_settings_control", scroll, return_to_language)
 
-func _focus_first_settings_control() -> void:
-	if not is_instance_valid(_settings_overlay):
+func _settings_section(parent: VBoxContainer, heading: String) -> void:
+	parent.add_child(_sep())
+	var label := _label(heading, 16, "#d7dee8", HORIZONTAL_ALIGNMENT_LEFT)
+	label.add_theme_font_override("font", FontKit.ui_bold())
+	parent.add_child(label)
+
+func _wire_settings_controls(frame: Control, close_button: Button) -> void:
+	var controls: Array[Control] = []
+	for item in frame.find_children("*", "Control", true, false):
+		if item is BaseButton or item is HSlider:
+			controls.append(item)
+	for i in controls.size():
+		var current := controls[i]
+		var previous := controls[posmod(i - 1, controls.size())]
+		var following := controls[(i + 1) % controls.size()]
+		current.focus_previous = current.get_path_to(previous)
+		current.focus_next = current.get_path_to(following)
+		current.focus_neighbor_top = current.focus_previous
+		current.focus_neighbor_bottom = current.focus_next
+		if not (current is HSlider):
+			current.focus_neighbor_left = current.get_path_to(current)
+			current.focus_neighbor_right = current.get_path_to(current)
+	close_button.mouse_entered.connect(close_button.grab_focus)
+
+func _focus_settings_control(scroll: ScrollContainer, return_to_language: bool) -> void:
+	if not is_instance_valid(scroll) or not scroll.is_inside_tree():
 		return
-	for node in _settings_overlay.find_children("*", "Control", true, false):
-		if not (node is Control):
-			continue
-		var control := node as Control
-		if control.focus_mode == Control.FOCUS_NONE or not control.is_visible_in_tree():
-			continue
-		if control is BaseButton and (control as BaseButton).disabled:
-			continue
-		control.grab_focus()
-		return
+	for control: Control in scroll.find_children("*", "Control", true, false):
+		if (control.has_meta("language_control") if return_to_language else control is HSlider):
+			control.grab_focus()
+			if not return_to_language:
+				scroll.set_deferred("scroll_vertical", 0)
+			return
 
 func _close_settings_popup() -> void:
 	if is_instance_valid(_notices_overlay):
@@ -2766,41 +2848,6 @@ func _close_third_party_notices() -> void:
 	if is_instance_valid(focus_target):
 		focus_target.call_deferred("grab_focus")
 
-func _build_volume_sliders_menu(parent: Control):
-	var _make_row = func(label_text: String, init_val: float, on_change: Callable):
-		var row = HBoxContainer.new()
-		row.add_theme_constant_override("separation", 10)
-		parent.add_child(row)
-		var lbl = Label.new()
-		lbl.text = label_text
-		lbl.add_theme_font_size_override("font_size", 13)
-		lbl.add_theme_color_override("font_color", Color("#8892a4"))
-		lbl.custom_minimum_size = Vector2(48, 0)
-		row.add_child(lbl)
-		var slider = HSlider.new()
-		slider.min_value = 0.0
-		slider.max_value = 1.0
-		slider.step = 0.05
-		slider.value = init_val
-		slider.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		slider.custom_minimum_size = Vector2(0, 24)
-		row.add_child(slider)
-		var pct = Label.new()
-		pct.text = "%d%%" % int(init_val * 100)
-		pct.add_theme_font_size_override("font_size", 12)
-		pct.add_theme_color_override("font_color", Color("#5a6075"))
-		pct.custom_minimum_size = Vector2(36, 0)
-		pct.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		row.add_child(pct)
-		slider.value_changed.connect(func(v):
-			pct.text = "%d%%" % int(v * 100)
-			on_change.call(v)
-		)
-
-	_make_row.call(_tr("BGM", "Music"), AudioManager.bgm_volume, func(v): AudioManager.set_bgm_volume(v))
-	_make_row.call(_tr("효과음", "SFX"), AudioManager.master_volume, func(v): AudioManager.set_sfx_volume(v))
-	_build_display_settings_menu(parent)
-
 func _build_language_toggle(parent: Control):
 	var row = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)
@@ -2832,7 +2879,7 @@ func _build_language_toggle(parent: Control):
 		LocaleManager.set_language(lang_code)
 		if is_instance_valid(_settings_overlay):
 			_settings_overlay.queue_free()
-		call_deferred("_rebuild_language_ui", show_splash)
+		call_deferred("_rebuild_language_ui", show_splash, true)
 	)
 	row.add_child(selector)
 
@@ -2953,7 +3000,7 @@ func _open_mod_manager() -> void:
 	var close_button := _button(_tr("닫기", "Close"), "#1e2a3a")
 	close_button.pressed.connect(_close_settings_popup)
 	body.add_child(close_button)
-	call_deferred("_focus_first_settings_control")
+	close_button.call_deferred("grab_focus")
 
 func _mod_manager_row(info: Dictionary, index: int, count: int) -> Control:
 	var row := HBoxContainer.new()
@@ -3103,7 +3150,7 @@ func _build_display_settings_menu(parent: Control) -> void:
 	motion_hint.text = _tr(
 		"카메라·초상·날씨 움직임을 최소화합니다.",
 		"Minimizes camera, portrait, and weather movement.")
-	motion_hint.add_theme_font_size_override("font_size", 11)
+	motion_hint.add_theme_font_size_override("font_size", 13)
 	motion_hint.add_theme_color_override("font_color", Color("#5a6075"))
 	motion_copy.add_child(motion_hint)
 	var motion_toggle := CheckButton.new()

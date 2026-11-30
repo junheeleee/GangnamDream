@@ -141,7 +141,6 @@ func _apply_stake_ladder() -> void:
 		_buy_in = int(_session_buyins[0])
 
 func _open_session() -> void:
-	BGMPlayer.enter_activity_ambience("casino")
 	_net_session = 0
 	_hands_played = 0
 	_entry_balance = GameState.money
@@ -156,10 +155,7 @@ func _open_session() -> void:
 		_opp[1]["aggression"] = 0.85  # 고급: 소란스러운 여자 최대 공격성
 	if mastery >= 3:
 		_opp[0]["aggression"] = 0.55  # 마스터: 둘 다 강해짐
-	_show_buyin_screen()
 	visible = true
-	TutorialOverlay.maybe_show("holdem", self)
-	AudioManager.play("tab_open")
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not visible:
@@ -1419,6 +1415,10 @@ func _leave_mid() -> void:
 	_show_result_screen()
 
 func _close_session() -> void:
+	if _debt_scene_open:
+		_debt_scene_open = false
+		_clear_landing()
+		BGMPlayer.update_idle_ambience()
 	BGMPlayer.leave_activity_ambience("casino")
 	visible = false
 	AudioManager.play("click")
@@ -1432,6 +1432,10 @@ func get_session_summary() -> Dictionary:
 	}
 
 # ── UI 헬퍼 ───────────────────────────────────────────────────────
+var _debt_view: ColorRect
+var _landing_art: TextureRect
+var _landing_panel: PanelContainer
+var _landing_buttons: Array[Button] = []
 var _content_root: Control
 
 func _build_ui() -> void:
@@ -1479,7 +1483,9 @@ func _build_ui() -> void:
 
 func _clear_content() -> void:
 	if not is_instance_valid(_content_root): return
+	_content_root.custom_minimum_size.y = 0
 	for ch in _content_root.get_children():
+		_content_root.remove_child(ch)
 		ch.queue_free()
 
 func _content_vbox() -> VBoxContainer:
@@ -1494,6 +1500,9 @@ func _content_vbox() -> VBoxContainer:
 	var vb := VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 10)
 	margin.add_child(vb)
+	margin.minimum_size_changed.connect(func():
+		if margin.is_inside_tree():
+			_content_root.custom_minimum_size.y = margin.get_combined_minimum_size().y)
 	return vb
 
 func _set_msg(text: String) -> void:
@@ -1812,6 +1821,17 @@ func open() -> void:
 	_apply_stake_ladder()
 	_open_session()
 	_seat_regulars()
+	if _debt_scene_open:
+		BGMPlayer.enter_ambient_bed(0.0)
+		BGMPlayer.clear_ambience_immediate()
+	else:
+		_enter_table_setup()
+		AudioManager.play("tab_open")
+
+func _enter_table_setup() -> void:
+	BGMPlayer.enter_activity_ambience("casino")
+	_show_buyin_screen()
+	TutorialOverlay.maybe_show("holdem", self)
 
 func _start_hand() -> void:
 	if not visible or _action_busy or _phase not in [Phase.SETUP, Phase.SHOWDOWN]: return
@@ -1885,8 +1905,6 @@ func _seat_regulars() -> void:
 	_apply_seated()
 	if REGULARS.debt_due(GameState.flags, _seated, int(GameState.turn)):
 		_show_debt_scene()
-	else:
-		_show_buyin_screen()
 
 func _apply_seated() -> void:
 	for i in range(_opp.size()):
@@ -1966,7 +1984,29 @@ func _show_debt_scene() -> void:
 	_phase = Phase.SETUP
 	_debt_scene_open = true
 	_clear_content()
-	var vb := _content_vbox()
+	_debt_view = ColorRect.new()
+	_debt_view.color = Color("#08090d")
+	_debt_view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(_debt_view)
+	_landing_art = TextureRect.new()
+	_landing_art.texture = ModLoader.load_texture(ImageRegistry.get_cg("yoon_landing"))
+	_landing_art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_landing_art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	_landing_art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_debt_view.add_child(_landing_art)
+	_landing_panel = PanelContainer.new()
+	_landing_panel.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	_landing_panel.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	var paper := _holdem_panel_style("#101216", "#49505a", 0.96, 1, 2)
+	paper.content_margin_left = 32
+	paper.content_margin_right = 32
+	paper.content_margin_top = 16
+	paper.content_margin_bottom = 16
+	_landing_panel.add_theme_stylebox_override("panel", paper)
+	_debt_view.add_child(_landing_panel)
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", 8)
+	_landing_panel.add_child(vb)
 	var prose := RichTextLabel.new()
 	prose.bbcode_enabled = true
 	prose.fit_content = true
@@ -1974,18 +2014,59 @@ func _show_debt_scene() -> void:
 	prose.text = "[color=#c0c8d0]%s[/color]" % _tr(
 		"윤 사장은 오늘 테이블에 앉지 않았다. 계단참에서 불 꺼진 담배를 물고 기다리고 있었다.\n\"민준 씨, 딱 한 번만. 다음 주에 메꿔. 내가 언제 안 갚은 적 있어?\"\n늘 풀어 놓던 시계가 그의 손목에 없다.",
 		"Boss Yoon isn't at the table tonight. He is waiting on the stairs with an unlit cigarette.\n\"Minjun, just this once. I'll cover it next week. When have I ever not paid?\"\nThe watch he always takes off at the table is not on his wrist.")
-	prose.add_theme_font_size_override("normal_font_size", 14)
+	prose.add_theme_font_size_override("normal_font_size", 17)
 	_f(prose)
 	vb.add_child(prose)
 	vb.add_child(_sep())
 	var loan := REGULARS.loan_amount()
-	var lend := _make_btn(_tr("%s 빌려준다", "Lend him %s") % _fmt(loan), func(): _resolve_debt(true), "#2a2a1a")
+	var lend := _make_btn(_tr("%s 빌려준다", "Lend him %s") % _fmt(loan), func(): _resolve_debt(true), "#242930")
 	lend.disabled = GameState.money < float(loan)
-	var refuse := _make_btn(_tr("못 빌려준다고 말한다", "Tell him no"), func(): _resolve_debt(false), "#2a1818")
-	if _should_show_pad_cursor():
-		_mark_pad_button(lend if _debt_choice_idx == 0 and not lend.disabled else refuse)
-	vb.add_child(lend)
-	vb.add_child(refuse)
+	var refuse := _make_btn(_tr("못 빌려준다고 말한다", "Tell him no"), func(): _resolve_debt(false), "#242930")
+	_landing_buttons.assign([lend, refuse])
+	for i in _landing_buttons.size():
+		var button := _landing_buttons[i]
+		button.custom_minimum_size.y = 40
+		button.add_theme_font_size_override("font_size", 16)
+		button.mouse_entered.connect(_select_landing_choice.bind(i))
+		vb.add_child(button)
+	_select_landing_choice(_debt_choice_idx if not lend.disabled else 1)
+	get_window().size_changed.connect(_layout_landing)
+	_debt_view.resized.connect(_layout_landing)
+	_landing_panel.resized.connect(_layout_landing)
+	_layout_landing()
+
+func _layout_landing() -> void:
+	if not is_instance_valid(_debt_view):
+		return
+	var extent := _debt_view.size
+	if minf(extent.x, get_window().size.x) < 1100:
+		var width := extent.x * 0.69
+		var height := width * 992.0 / 1586.0
+		_landing_art.size = Vector2(width, height)
+		_landing_art.position = Vector2((extent.x - width) / 2, extent.y - _landing_panel.size.y - height)
+	else:
+		_landing_art.position = Vector2.ZERO
+		_landing_art.size = extent
+
+func _select_landing_choice(index: int) -> void:
+	if _landing_buttons[index].disabled:
+		return
+	_debt_choice_idx = index
+	for i in _landing_buttons.size():
+		var button := _landing_buttons[i]
+		var style := button.get_theme_stylebox("hover" if i == index else "pressed").duplicate() as StyleBoxFlat
+		style.bg_color = Color("#343b45") if i == index else Color("#1c2026")
+		style.border_color = Color("#dbe1e8")
+		style.border_width_left = 4 if i == index else 0
+		button.add_theme_stylebox_override("normal", style)
+
+func _clear_landing() -> void:
+	_landing_buttons.clear()
+	if is_instance_valid(_debt_view):
+		get_window().size_changed.disconnect(_layout_landing)
+		remove_child(_debt_view)
+		_debt_view.queue_free()
+		_debt_view = null
 
 func _debt_scene_input(event: InputEvent, major_direction: int) -> bool:
 	if event.is_action_pressed("ui_cancel"):
@@ -1996,8 +2077,7 @@ func _debt_scene_input(event: InputEvent, major_direction: int) -> bool:
 		return true
 	if major_direction != 0 or event.is_action_pressed("ui_left") or event.is_action_pressed("ui_right") \
 			or event.is_action_pressed("ui_up") or event.is_action_pressed("ui_down"):
-		_debt_choice_idx = 1 - _debt_choice_idx
-		_show_debt_scene()
+		_select_landing_choice(1 - _debt_choice_idx)
 		return true
 	return false
 
@@ -2005,6 +2085,7 @@ func _resolve_debt(lend: bool) -> void:
 	if not _debt_scene_open:
 		return
 	_debt_scene_open = false
+	_clear_landing()
 	var lent := 0
 	if lend and GameState.money >= float(REGULARS.loan_amount()):
 		lent = REGULARS.loan_amount()
@@ -2022,4 +2103,4 @@ func _resolve_debt(lend: bool) -> void:
 	_debt_after = after
 	_seated = REGULARS.seat(GameState.flags, int(GameState.turn))
 	_apply_seated()
-	_show_buyin_screen()
+	_enter_table_setup()

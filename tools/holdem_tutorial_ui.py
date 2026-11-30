@@ -30,8 +30,8 @@ READER_FUNCTIONS = {
         "_localized_slide": "641fb1af660cb01ea5f1589034329f3dbbd49bc43d4a79f6459bb0c038f2fb72",
         "_clean_body_for_surface": "37e850ef1dfe28ac9a22bc988ef7e7a7a108c04743f3af279d92a8653b3903ab",
         "_ready": "62fd941da2a891dccf02d3a176b612ecca1954ec73fc299f57ad48f533f4e627",
-        "_build_ui": "7a930e3a90f38da3ff90799d9d1bd21b1ef42361714caacd318bdbd59d400255",
-        "_show_slide": "3109501431d351eedbd205c9815c837df9e861dc77027742912969dff70cd662",
+        "_build_ui": "ece1618ccbd5570be190871a62ffe76a7d4661754298712bb7a097bfe34fa259",
+        "_show_slide": "882f6514bc612358544d73a02f2fe6055c2b22ec86d946785372455db43d098a",
         "_on_next": "2f89695449028bf18625b42e9afab2ad08d53bd4a439e67eb08f73a2230e31cd",
     },
     LOCALE_PATH: {
@@ -39,7 +39,7 @@ READER_FUNCTIONS = {
         "_lookup_legacy_ui": "509e2cc7c662d1a634eb7dd54a4ee22df1959fc4856532005cbbb976ea19a8d6",
     },
     HOLDEM_PATH: {
-        "_open_session": "eb6a52689ff615728ffb72ddfe655152b873e56be786393f2551fcf7865b6286",
+        "_enter_table_setup": "3acdb17d5dbc25ad92367f8ea537d684340548c4932822b6c98b2680b477a45f",
         "_pad_show_rules": "9ed12fb694a72fd4d0500b3de95787c8e9b204b89aa3f59a4d0b2655b5573cdf",
     },
 }

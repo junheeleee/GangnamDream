@@ -93,6 +93,7 @@ const LEGACY_OPTIONAL_GAME_STATE_KEYS: Array[String] = [
 	"chapter5_finale_state",
 ]
 
+const LaunchPreferences := preload("res://scenes/ui/LaunchPreferences.gd")
 const C_BG := Color("#090b10")
 const C_PANEL := Color("#121722")
 const C_PANEL_ALT := Color("#191f2c")
@@ -2166,13 +2167,24 @@ func _show_home(notice: String = "") -> void:
 	_language_button.visible = true
 	_language_button.text = "Language / 言語 / 语言 / 語言" if _public_demo \
 		else ("ENGLISH" if LocaleManager.language == "ko" else "한국어")
-	var center := CenterContainer.new()
-	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_body.add_child(center)
+	var art := TextureRect.new()
+	art.texture = preload("res://assets/keyart/gangnam_dream_keyart_cast_v1.png")
+	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_body.add_child(art)
+	var inset := MarginContainer.new()
+	inset.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	inset.add_theme_constant_override("margin_left", 18 if _compact else 30)
+	inset.add_theme_constant_override("margin_right", 18 if _compact else 30)
+	_body.add_child(inset)
 	var panel := PanelContainer.new()
-	panel.custom_minimum_size = Vector2(620 if _compact else 720, 330 if _compact else 380)
-	panel.add_theme_stylebox_override("panel", _panel_style(C_PANEL, C_BORDER))
-	center.add_child(panel)
+	panel.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	panel.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	panel.custom_minimum_size.x = 538 if _compact else 630
+	panel.add_theme_stylebox_override("panel", _panel_style(Color("#10141bef"), C_BORDER, 3))
+	inset.add_child(panel)
 	var margin := MarginContainer.new()
 	for side in ["left", "right", "top", "bottom"]:
 		margin.add_theme_constant_override("margin_%s" % side, 18 if _compact else 26)
@@ -2209,18 +2221,66 @@ func _show_home(notice: String = "") -> void:
 	var actions := HBoxContainer.new()
 	actions.add_theme_constant_override("separation", 10)
 	column.add_child(actions)
-	var continue_button := _button(_t("이어하기", "Continue"), true)
+	var has_session := not _read_session().is_empty()
+	var continue_button := _button(_t("이어하기", "Continue"), has_session)
 	continue_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	continue_button.disabled = _read_session().is_empty()
+	continue_button.disabled = not has_session
+	continue_button.visible = has_session
 	continue_button.focus_mode = Control.FOCUS_NONE if continue_button.disabled else Control.FOCUS_ALL
 	continue_button.pressed.connect(_continue_run)
 	actions.add_child(continue_button)
-	var start_button := _button(_t("처음부터", "Start new"), false)
+	var start_button := _button(_t("처음부터", "Start new"), not has_session)
 	start_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	start_button.pressed.connect(_on_start_pressed.bind(start_button))
 	actions.add_child(start_button)
+	var options := _button(_t("설정", "Settings"), false)
+	options.name = "PlayerSettings"
+	options.pressed.connect(_show_preferences)
+	actions.add_child(options)
+	var guide := _button(_t("도움말", "How to Play"), false)
+	guide.name = "PlayerGuide"
+	guide.pressed.connect(func(): TutorialOverlay.force_show("story_guide", self))
+	actions.add_child(guide)
 	_footer.text = _t("방향키 / D패드 · 이동    Enter / 남쪽 버튼 · 확인", "Arrows / D-pad · Move    Enter / South button · Confirm")
 	_focus_later(continue_button if not continue_button.disabled else start_button)
+
+
+func _show_preferences() -> void:
+	_set_screen("preferences")
+	_clear_body()
+	_title.text = _t("설정", "Settings")
+	_subtitle.text = ""
+	_footer.text = ""
+	_home_button.visible = false
+	_language_button.visible = false
+	var center := CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_body.add_child(center)
+	var panel := PanelContainer.new()
+	panel.custom_minimum_size.x = 540
+	var paper := _panel_style(C_PANEL, C_BORDER, 4)
+	paper.content_margin_left = 24
+	paper.content_margin_right = 24
+	paper.content_margin_top = 18
+	paper.content_margin_bottom = 18
+	panel.add_theme_stylebox_override("panel", paper)
+	center.add_child(panel)
+	var column := VBoxContainer.new()
+	column.add_theme_constant_override("separation", 12)
+	panel.add_child(column)
+	column.add_child(_label(_t("장면 설정", "Scene Settings"), 18, C_TEXT, true))
+	var first := LaunchPreferences.add_reading(column)
+	column.add_child(HSeparator.new())
+	column.add_child(_label(_t("소리", "Audio"), 18, C_TEXT, true))
+	LaunchPreferences.add_audio(column)
+	var done := _button(_t("닫기", "Close"), true)
+	done.pressed.connect(_return_from_preferences)
+	column.add_child(done)
+	_focus_later(first)
+
+func _return_from_preferences() -> void:
+	_show_home()
+	_focus_later(_body.find_child("PlayerSettings", true, false) as Button)
 
 
 func _show_transition(notice: String = "") -> void:
@@ -2387,7 +2447,7 @@ func _asset_progress_label() -> Label:
 		"순자산 %s · 목표 30억 원까지 %s 남음",
 		"Net worth %s · %s to the 3 billion won goal",
 		localized_amounts, english_amounts)
-	var row := _label(progress, 14 if _compact else 16, C_ACCENT, true)
+	var row := _label(progress, 17 if _compact else 20, C_TEXT, true)
 	row.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	return row
 
@@ -2437,6 +2497,7 @@ func _refresh_after_language_reload() -> void:
 
 func _refresh_screen() -> void:
 	match _screen:
+		"preferences": _show_preferences()
 		"language": _show_language_gate()
 		"transition": _show_transition()
 		"recap": _show_recap()
@@ -2575,7 +2636,10 @@ func _on_resized() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel") and _screen == "recap":
+	if event.is_action_pressed("ui_cancel") and _screen == "preferences":
+		_return_from_preferences()
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("ui_cancel") and _screen == "recap":
 		_show_home()
 		get_viewport().set_input_as_handled()
 

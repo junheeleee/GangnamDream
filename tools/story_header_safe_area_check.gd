@@ -291,7 +291,7 @@ func _audit_header(context: String) -> void:
 		return
 	var fields: Array[String] = ["_title", "_subtitle", "_home_button", "_language_button"]
 	if active.scene_file_path == STORY_PATH:
-		fields = ["_hud_label", "_dialogue_log_button", "_audio_settings_button"]
+		fields = ["_hud_asset_caption", "_hud_assets", "_hud_cash_caption", "_hud_cash", "_hud_condition", "_hud_label", "_dialogue_log_button", "_audio_settings_button"]
 	var controls: Array[Control] = []
 	var visible_fields: Array[String] = []
 	var items: Array[Dictionary] = []

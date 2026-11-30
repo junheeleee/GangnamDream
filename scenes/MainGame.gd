@@ -5698,10 +5698,11 @@ func _build_top_bar(parent):
 	var panel = _panel("#0d0d14", "#1a1a28")
 	panel.custom_minimum_size = Vector2(0, 58)
 	parent.add_child(panel)
-	var row = HBoxContainer.new()
+	var row = HFlowContainer.new()
 	row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	row.add_theme_constant_override("separation", 6)
+	row.add_theme_constant_override("h_separation", 6)
+	row.add_theme_constant_override("v_separation", 4)
 	panel.add_child(row)
 
 	var title = _label(_tr("강남드림", "Gangnam Dream"), 18, COL_GOLD)
@@ -10120,17 +10121,14 @@ func _refresh_all():
 	_render_log()
 
 func _refresh_legacy_money_label(total_assets: float) -> void:
-	var cash_str = GameState.format_money(GameState.money)
-	var asset_str = GameState.format_money(total_assets)
-	if LocaleManager.is_english() and abs(total_assets - GameState.money) > 10000:
-		top_labels["money"].text = "%s  |  %s" % [cash_str, asset_str]
-	elif abs(total_assets - GameState.money) > 10000:
-		top_labels["money"].text = _tr(
-			"현금 %s  |  자산 %s", "Cash %s  |  Assets %s") % [
-				cash_str, asset_str]
-	else:
-		top_labels["money"].text = cash_str if LocaleManager.is_english() \
-			else (_tr("현금 %s", "Cash %s") % cash_str)
+	var money_label := top_labels["money"] as Label
+	money_label.text = "%s  %s\n%s  %s" % [
+		_tr("순자산", "Net worth"), GameState.format_money_compact(total_assets),
+		_tr("현금", "Cash"), GameState.format_money_compact(GameState.money)]
+	money_label.mouse_filter = Control.MOUSE_FILTER_PASS
+	money_label.tooltip_text = "%s  %s\n%s  %s" % [
+		_tr("순자산", "Net worth"), LocaleManager.format_whole_won(roundi(total_assets)),
+		_tr("현금", "Cash"), LocaleManager.format_whole_won(roundi(GameState.money))]
 
 # ── 스탯 변화 플로팅 숫자 애니메이션 ──────────────────────────────
 const _STAT_KR = {
@@ -10457,7 +10455,6 @@ func _refresh_vitals():
 		return
 	# 건강
 	var hp = GameState.health
-	var hp_bar = _bar_str(hp, 100, 6)
 	var hp_color: Color
 	if hp <= 30:
 		hp_color = Color("#ff4444")
@@ -10466,7 +10463,7 @@ func _refresh_vitals():
 	else:
 		hp_color = Color("#c8cdd4")
 	var hp_lbl = top_labels["vital_health"]
-	hp_lbl.text = "%d %s" % [hp, hp_bar]
+	hp_lbl.text = "%s %d" % [_tr("건강", "Health"), hp]
 	hp_lbl.add_theme_color_override("font_color", hp_color)
 	if hp <= 15:
 		_pulse_vital_critical(hp_lbl)
@@ -10474,7 +10471,6 @@ func _refresh_vitals():
 		_pulse_vital_warning(hp_lbl)
 	# 정신
 	var mp = GameState.mental
-	var mp_bar = _bar_str(mp, 100, 6)
 	var mp_color: Color
 	if mp <= 30:
 		mp_color = Color("#ff4444")
@@ -10483,7 +10479,7 @@ func _refresh_vitals():
 	else:
 		mp_color = Color("#c8cdd4")
 	var mp_lbl = top_labels["vital_mental"]
-	mp_lbl.text = "%d %s" % [mp, mp_bar]
+	mp_lbl.text = "%s %d" % [_tr("정신력", "Mental"), mp]
 	mp_lbl.add_theme_color_override("font_color", mp_color)
 	if mp <= 15:
 		_pulse_vital_critical(mp_lbl)

@@ -37,12 +37,12 @@
     "heavy": 3.0,
     "severe": null
   },
-  "inventory_count": 329,
+  "inventory_count": 330,
   "counts": {
     "1080p": {
       "CG": {
         "native": 0,
-        "light": 89,
+        "light": 90,
         "medium": 0,
         "heavy": 0,
         "severe": 0
@@ -67,7 +67,7 @@
         "native": 0,
         "light": 0,
         "medium": 0,
-        "heavy": 89,
+        "heavy": 90,
         "severe": 0
       },
       "Portrait": {
@@ -4070,6 +4070,23 @@
       "scale": {
         "1080p": 1.5,
         "4k": 3.0
+      },
+      "band": {
+        "1080p": "light",
+        "4k": "heavy"
+      }
+    },
+    "assets/cg/story/yoon_landing.png": {
+      "kind": "CG",
+      "ids": [
+        "yoon_landing"
+      ],
+      "width": 1586,
+      "height": 992,
+      "alpha": false,
+      "scale": {
+        "1080p": 1.2106,
+        "4k": 2.4212
       },
       "band": {
         "1080p": "light",
