@@ -149,6 +149,7 @@ func _policy_index(current: Dictionary, visible_indices: Array[int]) -> int:
 # visit. Choices are only ruled out while another remains.
 const GAMBLE_OPEN_FLAGS := ["open_racetrack_after_story", "open_holdem_after_story", "open_casino_after_story"]
 var _gamble_last_open_week := -1000
+var _reader_home_booms: Dictionary = {}
 
 
 func _opens_gamble(choices: Array, index: int) -> bool:
@@ -274,7 +275,8 @@ func _drive_main(main: Node) -> bool:
 ##                  coin (else bitcoin, else index), never sells
 ##   mania_reader   835 E5: after the mania headline and below fear/greed 80,
 ##                  half the cash into the meme coin; at 80 or after the
-##                  delisting notice, sell it all; early in a Gangnam boom,
+##                  delisting notice, sell it all; once per Gangnam boom, at
+##                  the first board that lists the share,
 ##                  half the cash plus a mortgage into the Gangnam share, sold
 ##                  when the regulation headline ends the boom; otherwise
 ##                  the cycle plan
@@ -366,8 +368,11 @@ func _trading_plan(board: Node) -> Array:
 			var signal_buys: Array = []
 			if holds_home and not bool(boom.get("active", false)):
 				plan.append(["sell", "gangnam_share", 1.0])
-			elif not holds_home and bool(boom.get("active", false)) and int(boom.get("months", 0)) < 4 \
-					and listed.has("gangnam_share"):
+			elif not holds_home and bool(boom.get("active", false)) and listed.has("gangnam_share") \
+					and not _reader_home_booms.has(int(boom.get("count", 0))):
+				# The share is listed only after arc_gangnam_real_estate, often
+				# months into the boom. Enter once per boom at the first board
+				# that lists it, instead of only in boom months 0-3.
 				signal_buys.append(["mortgage", "gangnam_share", 0.5])
 			var sell_meme := holds_meme and (greed >= 80 or not bool(mania.get("active", false)))
 			if sell_meme:
@@ -384,6 +389,8 @@ func _trading_plan(board: Node) -> Array:
 						plan.append(["sell", funding, 1.0])
 				if affordable or not plan.is_empty():
 					plan.append_array(signal_buys)
+					if str(signal_buys[0][1]) == "gangnam_share":
+						_reader_home_booms[int(boom.get("count", 0))] = int(GameState.turn)
 			elif not sell_meme:
 				if str(GameState.market_context.get("cycle", "neutral")) == "bull":
 					var growth: String = pick.call(["nasdaq", "nvidia", "kospi_etf"])

@@ -105,6 +105,8 @@ func _normalize_ui_corners_by_id(instance_id: int) -> void:
 func _normalize_ui_corners(control: Control) -> void:
 	if not is_instance_valid(control) or control.has_meta("ui_material_skip"):
 		return
+	var is_button := control is Button
+	var in_activity := _in_activity_scene()
 	for style_name in UI_MATERIAL_STYLE_NAMES:
 		if not control.has_theme_stylebox_override(style_name):
 			continue
@@ -114,11 +116,26 @@ func _normalize_ui_corners(control: Control) -> void:
 			if flat.has_meta("ui_material_shaped"):
 				continue
 			flat.set_meta("ui_material_shaped", true)
+			# One change notification per box: each property setter would
+			# otherwise redraw and re-measure every control sharing it.
+			var before := _flat_shape_signature(flat)
+			flat.set_block_signals(true)
 			for corner in 4:
 				if flat.get_corner_radius(corner) > UI_MATERIAL_MAX_RADIUS:
 					flat.set_corner_radius(corner, UI_MATERIAL_MAX_RADIUS)
-			if control is Button and not _in_activity_scene():
+			if is_button and not in_activity:
 				_shape_paper_button_box(flat, style_name)
+			flat.set_block_signals(false)
+			if _flat_shape_signature(flat) != before:
+				flat.emit_changed()
+
+func _flat_shape_signature(flat: StyleBoxFlat) -> Array:
+	return [
+		flat.corner_radius_top_left, flat.corner_radius_top_right,
+		flat.corner_radius_bottom_right, flat.corner_radius_bottom_left,
+		flat.border_width_left, flat.border_width_top,
+		flat.border_width_right, flat.border_width_bottom,
+		flat.border_color, flat.bg_color]
 
 ## 평면 웹 버튼의 1px 테두리를 걷고 종이 탭처럼 아랫변 그림자만 남긴다.
 ## 포커스는 같은 대상에 찍는 잉크 밑줄이다(호버와 포커스는 같은 대상).
@@ -142,7 +159,9 @@ func _shape_paper_button_box(flat: StyleBoxFlat, style_name: String) -> void:
 	flat.border_width_top = 0
 	flat.border_width_right = 0
 	flat.border_width_bottom = 1
-	flat.border_color = flat.bg_color.darkened(0.55)
+	# Keep the authored border colour: screens use it as a category signal
+	# (e.g. the planner's cafe card must match ordinary recovery). Only the
+	# box outline becomes a paper-edge line.
 	if flat.bg_color.a > 0.05 and flat.bg_color.get_luminance() < 0.12:
 		flat.bg_color = flat.bg_color.lightened(0.05)
 

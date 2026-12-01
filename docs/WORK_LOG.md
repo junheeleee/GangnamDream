@@ -2,6 +2,8 @@
 
 ## 2026-12-01
 
+- main `aa512ba` Godot CI 수리 (Claude). ① UIStyle이 버튼 1px 테두리를 아랫선으로 바꿀 때 색을 배경에서 다시 만들어 범주 색 신호가 사라졌다(카페 카드≠휴식 카드) → 원래 색 유지. ② 스타일박스 속성마다 변경 신호가 나가 MainGame 첫 프레임 20→316ms → 신호를 묶어 박스당 한 번(약 70ms). ③ `CoreLoopV2BCheck`가 MainGame `_ready`의 벽시계 0.2초 페이드와 3프레임 경주를 했다 → MainGame 배치 직후 대기 중 전환을 멈춘다. ④ 어제 `arc_gangnam_real_estate` 수정의 번역 접수 영수증 24개 갱신(`full_body_translation_scope --self-test` 녹색). 프롤로그 두 줄 복원은 데모 보호 지문 갱신 승인 대기로 로컬 `claude/prologue-causal-lines-hold`에 보류.
+
 - [842 D8 Claude 진행](queue_active/ORDER-842.md). 공통 종이 재질 셰이더·UIStyle 전역 적용, 선택지 번호·닫기 X·▶ 제거, 월말 영수증 매달, 분위기 곡 연속·월 2회, 정책 런 기록에 시장 상태. 창 배치(가운데 모달 → 낱장)는 사용자 시안 확인 뒤.
 
 - [842 D8 UI 재질](queue_active/ORDER-842.md) (Claude). 사용자 결정 "버튼도 질감이 필요하다": UI `StyleBoxFlat` 245개·질감 0개 실측, DECISIONS 2026-12-01과 [UI 재질 원칙](UI_ART_DIRECTION.md#재질-원칙), Codex 배치 3 작성. D1·D2·D5 같은 조건 녹화 검토(HUD·회색 플래시·옛 확정음 0, 월말 표·장면별 곡 교체 2건 남음).

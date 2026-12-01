@@ -120,6 +120,14 @@ func _ready() -> void:
 		push_error("CORE_LOOP_V2_B_CHECK_FAIL: %s" % failure)
 	get_tree().quit(1)
 
+## MainGame._ready may start a wall-clock fade toward StoryMode. These checks
+## drive MainGame in place, so a slow frame must not let that fade swap out the
+## checker scene between awaits (CI aa512ba, local 3-frame race).
+func _hold_scene_transition() -> void:
+	var tween = SceneTransition.get("_tween")
+	if tween is Tween and (tween as Tween).is_valid():
+		(tween as Tween).kill()
+
 func _release_audio_for_exit() -> void:
 	for raw_tween in get_tree().get_processed_tweens():
 		if raw_tween is Tween and (raw_tween as Tween).is_valid():
@@ -289,6 +297,7 @@ func _check_month_autosave_boundary() -> void:
 		return
 	var main_game = packed.instantiate()
 	add_child(main_game)
+	_hold_scene_transition()
 	await get_tree().process_frame
 	await get_tree().process_frame
 
@@ -343,6 +352,7 @@ func _check_month_three_autosave_boundary() -> void:
 		return
 	var main_game = packed.instantiate()
 	add_child(main_game)
+	_hold_scene_transition()
 	await get_tree().process_frame
 	await get_tree().process_frame
 
@@ -2368,6 +2378,7 @@ func _check_action_result_system_overlay() -> void:
 	var main_game = packed.instantiate()
 	main_game.set_meta("_screenshot_qa_static_surface", true)
 	add_child(main_game)
+	_hold_scene_transition()
 	await get_tree().process_frame
 	await get_tree().process_frame
 	_expect(main_game._core_loop_v2_restore_action_result(),
@@ -2460,6 +2471,7 @@ func _check_unfinalized_action_resume() -> void:
 	var main_game = packed.instantiate()
 	main_game.set_meta("_screenshot_qa_static_surface", true)
 	add_child(main_game)
+	_hold_scene_transition()
 	await get_tree().process_frame
 	await get_tree().process_frame
 	main_game._core_loop_v2_begin_action_bundle(bundle_id, scene_bundle)
