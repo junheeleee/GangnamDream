@@ -383,6 +383,10 @@ const HOLD_CHOICE_SECONDS := {
 	"cafe_listen_01": {0: 1.3},
 }
 var _story_presence: Control = null
+## Hands-on beats that open after a result's last page (ORDER-843).
+const PIN_PAD_BEAT := preload("res://scenes/fx/PinPadBeat.gd")
+const INTERACTION_AFTER_RESULT := {"story_last_payment_wait": "pin_transfer"}
+var _interaction_beat: Control = null
 var _hold_tween: Tween = null
 var _hold_button: Button = null
 var _hold_bg_scale := Vector2.ONE
@@ -9297,6 +9301,7 @@ func _process_advance_hold(delta: float) -> void:
 	if _transitioning or _showing_choices or _is_chapter_card \
 			or _story_scene_transition_active \
 			or _direction_hold_active or _direction_beat_waiting \
+			or is_instance_valid(_interaction_beat) \
 			or is_instance_valid(_audio_settings_popup) \
 			or is_instance_valid(_dialogue_log_popup) \
 			or str(_current.get("id", "")) != _advance_hold_event_id:
@@ -9318,6 +9323,10 @@ func _process_advance_hold(delta: float) -> void:
 
 # ── 입력: 클릭하여 진행 ───────────────────────────────────────
 func _on_advance():
+	if is_instance_valid(_interaction_beat):
+		# Automation and story advance never wait on a hands-on beat.
+		_interaction_beat.call("auto_complete")
+		return
 	if _transitioning or _story_scene_transition_active \
 			or _showing_choices or is_instance_valid(_audio_settings_popup) \
 			or is_instance_valid(_dialogue_log_popup):
@@ -9388,7 +9397,7 @@ func _on_advance():
 		AudioManager.stop_sound("keyboard_phone")
 	if _pending_after_result:
 		# 결과 텍스트를 다 읽음 → 다음 이벤트로
-		_after_result()
+		_after_result_or_beat()
 	else:
 		# 선택지가 하나뿐인 사건은 별도 선택 레일을 열지 않는다. 마지막 문단에
 		# 이미 보인 행동을 새 입력으로 바로 확정해 가짜 결정과 확인 한 번을 없앤다.
@@ -9402,6 +9411,9 @@ func _on_advance():
 func _unhandled_input(event: InputEvent):
 	if event.is_action_released("ui_accept"):
 		_reset_advance_hold()
+	if is_instance_valid(_interaction_beat):
+		# A hands-on beat owns every input while it is open.
+		return
 	var major_direction := ControllerHints.major_direction(event)
 	if _transitioning or _story_scene_transition_active:
 		return
@@ -9503,6 +9515,7 @@ func _auto_reading_delay(text: String) -> float:
 
 func _can_auto_advance() -> bool:
 	return _auto_mode \
+			and not is_instance_valid(_interaction_beat) \
 			and _auto_wait >= 0.0 \
 			and not _typing \
 			and not _showing_choices \
@@ -10311,6 +10324,30 @@ func _on_choice(idx: int):
 		_start_typing(_paragraphs[0])
 	else:
 		_after_result()
+
+func _after_result_or_beat() -> void:
+	var kind := str(INTERACTION_AFTER_RESULT.get(str(_current.get("id", "")), ""))
+	if kind.is_empty() or _read_only_replay or is_instance_valid(_interaction_beat):
+		_after_result()
+		return
+	match kind:
+		"pin_transfer":
+			var pad: Control = PIN_PAD_BEAT.new()
+			pad.name = "PinPadBeat"
+			pad.set("balance_after", float(GameState.money))
+			pad.connect("completed", _on_interaction_beat_completed)
+			_interaction_beat = pad
+			add_child(pad)
+		_:
+			_after_result()
+
+
+func _on_interaction_beat_completed(_value: Variant) -> void:
+	if is_instance_valid(_interaction_beat):
+		_interaction_beat.queue_free()
+	_interaction_beat = null
+	_after_result()
+
 
 func _after_result():
 	if not _read_only_replay and FULL_STORY_FLOW.owns_session():

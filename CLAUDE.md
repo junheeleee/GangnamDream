@@ -103,7 +103,7 @@
 
 - 반복 주연은 배경 없는 투명 초상, 장소는 주요 인물 없는 배경, 특정 사건은 전용 CG가 기본이다. 배경 구조·차량·의상·계절·연령·시선·손·반사가 산문과 맞아야 한다.
 - 아트 방향은 [`docs/GANGNAM_INK_ART_DIRECTION.md`](docs/GANGNAM_INK_ART_DIRECTION.md), 연속성은 [`docs/ASSET_CONTINUITY_CHECKLIST.md`](docs/ASSET_CONTINUITY_CHECKLIST.md), 사건별 정본은 `assets/*VISUAL_BIBLE.md`와 매니페스트가 소유한다.
-- 출시 오디오 원음은 실제 현장·사물 녹음 또는 녹음된 실악기 샘플만 쓴다. 코드 파형·오실레이터·생성 노이즈·런타임 합성 폴백은 금지한다.
+- 출시 오디오 원음은 실제 현장·사물 녹음 또는 녹음된 실악기 샘플만 쓴다(음악만 Suno 유료 생성곡 예외, DECISIONS 12-01). 코드 파형·생성 노이즈·런타임 합성은 금지.
 - 마우스 호버와 키보드·패드 포커스는 같은 대상을 가리킨다. South=확인, East=취소 같은 의미 입력만 로직이 소유하고 실제 글리프는 `ControllerHints`가 결정한다.
 - Steam/Steam Deck이 우선 출시 기준이다. 콘솔은 입력·10-foot 가독성·안전영역을 막지 않게 설계하되 승인·SDK·포팅 전에는 출시를 약속하지 않는다.
 
