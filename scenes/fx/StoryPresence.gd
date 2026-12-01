@@ -64,7 +64,7 @@ func pulse_phone() -> void:
 		return
 	if _phone_tween:
 		_phone_tween.kill()
-	var peak := float((_preset["phone"] as Dictionary).get("alpha", 0.5))
+	var peak: float = float((_preset["phone"] as Dictionary).get("alpha", 0.5))
 	_phone_tween = create_tween()
 	for i in 2:
 		_phone_tween.tween_property(_phone, "modulate:a", peak, 0.08)
@@ -78,12 +78,12 @@ func _process(delta: float) -> void:
 	_time += delta
 	# The lamp breathes a little and catches the odd mains flicker.
 	if is_instance_valid(_lamp):
-		var base := float((_preset["lamp"] as Dictionary).get("alpha", 0.2))
+		var base: float = float((_preset["lamp"] as Dictionary).get("alpha", 0.2))
 		var breathe := 0.92 + 0.08 * sin(_time * 0.8)
 		var flicker := 1.0 - 0.10 * maxf(0.0, sin(_time * 23.0) * sin(_time * 3.1) - 0.85) * 6.0
 		_lamp.modulate.a = base * breathe * flicker
 	if is_instance_valid(_pool):
-		var pool_base := float((_preset["pool"] as Dictionary).get("alpha", 0.1))
+		var pool_base: float = float((_preset["pool"] as Dictionary).get("alpha", 0.1))
 		_pool.modulate.a = pool_base * (0.94 + 0.06 * sin(_time * 0.8))
 
 
@@ -181,9 +181,9 @@ func _layout() -> void:
 		if not child.has_meta("presence_spec"):
 			continue
 		var spec: Dictionary = child.get_meta("presence_spec")
-		var center := _uv_to_local(spec.get("uv", Vector2(0.5, 0.5)))
+		var center: Vector2 = _uv_to_local(spec.get("uv", Vector2(0.5, 0.5)))
 		if child is TextureRect:
-			var radius := float(spec.get("radius", 120.0)) * cover
+			var radius: float = float(spec.get("radius", 120.0)) * cover
 			(child as TextureRect).position = center - Vector2(radius, radius)
 			(child as TextureRect).size = Vector2(radius, radius) * 2.0
 		elif child is CPUParticles2D:
