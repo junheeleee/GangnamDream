@@ -386,6 +386,9 @@ var _story_presence: Control = null
 ## Hands-on beats that open after a result's last page (ORDER-843).
 const PIN_PAD_BEAT := preload("res://scenes/fx/PinPadBeat.gd")
 const INTERACTION_AFTER_RESULT := {"story_last_payment_wait": "pin_transfer"}
+const TRACE_WRITE_BEAT := preload("res://scenes/fx/TraceWriteBeat.gd")
+const INTERACTION_BEFORE_CHOICES := {"story_prologue_goal": "trace_goal"}
+var _interaction_before_choices_done := ""
 var _interaction_beat: Control = null
 var _hold_tween: Tween = null
 var _hold_button: Button = null
@@ -9593,6 +9596,8 @@ func _blocked_choice_text(choice: Dictionary) -> String:
 	return "%s  ·  %s" % [_fmt(str(choice.get("text", ""))), line]
 
 func _show_choices():
+	if _open_interaction_before_choices():
+		return
 	_reset_advance_hold()
 	_stop_story_choice_countdown()
 	_clear_result_record_card()
@@ -10340,6 +10345,31 @@ func _after_result_or_beat() -> void:
 			add_child(pad)
 		_:
 			_after_result()
+
+
+## A hands-on beat that performs the act the page just described, before the
+## choices open. Returns true while it owns the screen.
+func _open_interaction_before_choices() -> bool:
+	var event_id := str(_current.get("id", ""))
+	var kind := str(INTERACTION_BEFORE_CHOICES.get(event_id, ""))
+	if kind.is_empty() or _read_only_replay or is_instance_valid(_interaction_beat) \
+			or _interaction_before_choices_done == event_id:
+		return false
+	match kind:
+		"trace_goal":
+			var trace: Control = TRACE_WRITE_BEAT.new()
+			trace.name = "TraceWriteBeat"
+			trace.set("line_text", LocaleManager.ui("5년. 30억.", "Five years. Three billion won."))
+			trace.connect("completed", func(_text: Variant) -> void:
+				if is_instance_valid(_interaction_beat):
+					_interaction_beat.queue_free()
+				_interaction_beat = null
+				_interaction_before_choices_done = event_id
+				_show_choices())
+			_interaction_beat = trace
+			add_child(trace)
+			return true
+	return false
 
 
 func _on_interaction_beat_completed(_value: Variant) -> void:
