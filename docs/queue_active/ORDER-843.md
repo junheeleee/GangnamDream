@@ -15,6 +15,7 @@
 4. 아래 장면 이미지 목록 납품, 시각 연속성 체크리스트 통과.
 5. 상점 자산(캡슐 5종·스크린샷 6장 이상·30/60초 영상) 갱신본. 업로드는 사용자.
 6. 외부 플레이어 5명 체험판 시험 → 계속/멈춤 판정(기준은 아래 P5).
+7. 손조작 8곳을 패드만으로, Steam Deck 실기(또는 사용자 확인)에서 끝까지 진행.
 
 ## 역할 분담
 
@@ -41,6 +42,17 @@
 | I7 | `v2_hanbit_offer_message` | 답장을 직접 친다(키 누를 때마다 정해진 문장이 한 자씩), 전송은 길게 누르기 | 휴대폰 메시지 화면 | 대기 |
 | I8 | `cafe_listen_01` | "폴더를 슬쩍 펼쳐본다"는 길게 눌러 천천히 연다(완료). 펼친 순간 서류 근접 컷 | 서류 폴더 근접 컷 | 길게 누르기 완료 |
 
+**패드·Steam Deck 동등 (사용자 지시 2026-12-01).** 모든 조작은 패드만으로 끝까지 된다. 키보드·자유 입력을 요구하지 않는다(Deck 화면 키보드 금지). Deck 터치는 마우스와 같은 대상을 가리킨다. 진동은 기존 햅틱 설정을 따른다. 설정에 "조작 단순화"(길게 누르기·따라 쓰기를 확인 한 번으로)를 둔다.
+
+| 조작 | 패드 | 마우스·터치 | 키보드 |
+|---|---|---|---|
+| 길게 누르기 | South 유지 | 누른 채 유지 | Enter 유지 |
+| 키패드(PIN) | 방향키·스틱으로 칸 이동, South 누름, East 지우기 | 칸 클릭·탭 | 숫자키 |
+| 따라 쓰기·서명 | 왼쪽 스틱으로 획을 따라감(안내선 흡착), 또는 South 유지로 자동 | 드래그 | Enter 유지로 자동 |
+| 스캔·밀기 | 스틱을 목표 방향으로, South 확정 | 드래그 | 방향키+Enter |
+| 넘기기(피드) | 오른쪽 스틱·방향키 위아래 | 휠·드래그 | 방향키 |
+| 문자 입력 | 아무 버튼이나 누를 때마다 정해진 문장이 한 자씩 | 클릭 | 아무 키 |
+
 Claude 선행 작업: `scenes/fx/` 아래 공용 상호작용 위젯과 사건 연결 규칙. 위젯은 자산이 없을 때 종이·잉크 재질의 임시 모양으로 동작해, Codex 자산이 오면 경로만 바꾼다.
 
 ## P2 — 효과음 교체
@@ -50,6 +62,23 @@ Claude 선행 작업: `scenes/fx/` 아래 공용 상호작용 위젯과 사건 �
 - 산출: `assets/audio/AUDIO_SOURCE_MANIFEST.json`에 파일마다 출처·라이선스·편집 내역. 체험판에서 실제로 재생되는 키 목록부터(장면 음향 매니페스트 기준).
 - 우선 교체: UI 확인·포커스 계열, 휴대폰 진동·알림, 종이·펜, 스캐너, 키패드, 결정음. 사용자 지적: "클릭음 구분감".
 - 검수: 같은 장면 녹화로 이전/이후 청취. 최종 청취는 사람.
+
+## P2b — 음악 (Suno, 사용자 결정 2026-12-01)
+
+- 조건: 생성 시점에 Suno 유료 요금제(상업 사용)여야 한다. 요금제 가입은 사용자 지출 결정. 곡마다 `AUDIO_SOURCE_MANIFEST.json`에 생성일·요금제·프롬프트·선택한 테이크를 적는다. 프롬프트에 실존 작곡가·가수·곡명을 넣지 않는다. 연주곡만(가사 없음).
+- 생성 버튼은 사용자(또는 브라우저 접근이 되는 Codex). 곡당 6~10테이크에서 고르고, Codex가 길이 편집·루프점·페이드·−23 LUFS 맞춤, Claude가 장면 녹화로 청취 판정.
+- 기존 키의 파일만 바꾼다(코드 변경 없음). 체험판 8곡:
+
+| 키 | 쓰이는 곳 | 길이 | 프롬프트 방향 |
+|---|---|---|---|
+| `notebook` | 수첩 "5년. 30억.", 결정의 여운(메인 테마 "같은 길") | 2:30 한 방향, 1:10 되돌림점 | solo felt piano, low cello line, slow 64bpm, restrained, Korean indie film score, melancholic but determined, sparse |
+| `menu` | 타이틀 | 1:30 루프 | 위 테마의 첫 4마디를 피아노 단독으로, rain-room ambience feel, minimal |
+| `early` | 고시원 밤 | 2:00 루프 | ambient piano and soft tape hiss, late night small room, 58bpm, quiet, lonely |
+| `survival` | 일·생계 장면 | 2:00 루프 | muted plucked guitar and brushed percussion, steady 84bpm, tired but moving, understated |
+| `family` | 아버지 통화·창원 | 2:00 | upright piano, warm, hesitant phrasing, unresolved ending, 60bpm |
+| `crisis` | 쉬운 돈·대포통장 | 1:30 루프 | low drone, ticking pulse, detuned piano notes, tense minimal thriller underscore, 70bpm |
+| `ambition` | 강남의 밤 | 2:00 루프 | cold electric piano, distant city pad, pulsing bass, 92bpm, glossy and lonely |
+| `daeun` | 편의점 야간 | 1:45 | soft nylon guitar and celesta, gentle, small warmth at 2am, 76bpm |
 
 ## P3 — 장면 이미지 (Codex 생성)
 
