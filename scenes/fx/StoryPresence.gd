@@ -11,12 +11,12 @@ const PRESETS := {
 	"goshiwon_room": {
 		# Desk lamp bulb and its pool on the desk; the phone lies by the charger.
 		"lamp": {"uv": Vector2(0.773, 0.628), "radius": 250.0,
-			"color": Color("#ffcf8a"), "alpha": 0.20},
+			"color": Color("#f0d18a"), "alpha": 0.20},
 		"pool": {"uv": Vector2(0.735, 0.835), "radius": 210.0,
-			"color": Color("#ffd9a0"), "alpha": 0.10},
+			"color": Color("#f0d2a0"), "alpha": 0.10},
 		"dust": {"uv": Vector2(0.755, 0.735), "extent": Vector2(70.0, 80.0)},
 		"phone": {"uv": Vector2(0.768, 0.878), "radius": 150.0,
-			"color": Color("#a9c8ff"), "alpha": 0.55},
+			"color": Color("#8fc7ff"), "alpha": 0.55},
 	},
 }
 

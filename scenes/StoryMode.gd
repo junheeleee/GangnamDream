@@ -9690,10 +9690,10 @@ func _start_story_choice_countdown_msec(
 	_choice_countdown_bar.custom_minimum_size = Vector2(0, 3)
 	_choice_countdown_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	var timer_track := StyleBoxFlat.new()
-	timer_track.bg_color = Color("#e9dfc61f")
+	timer_track.bg_color = Color(Color(UIStyle.UI_INK_FOCUS), 0.12)
 	_choice_countdown_bar.add_theme_stylebox_override("background", timer_track)
 	var timer_fill := StyleBoxFlat.new()
-	timer_fill.bg_color = Color("#e9dfc6d9")
+	timer_fill.bg_color = Color(Color(UIStyle.UI_INK_FOCUS), 0.85)
 	_choice_countdown_bar.add_theme_stylebox_override("fill", timer_fill)
 	timer_row.add_child(_choice_countdown_bar)
 
@@ -9704,7 +9704,7 @@ func _start_story_choice_countdown_msec(
 	_choice_countdown_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_choice_countdown_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_register_story_font(_choice_countdown_label, "font_size", 14)
-	_choice_countdown_label.add_theme_color_override("font_color", Color("#b9b2a3"))
+	_choice_countdown_label.add_theme_color_override("font_color", Color("#b8b4aa"))
 	timer_row.add_child(_choice_countdown_label)
 
 	_choice_countdown_timer = Timer.new()
@@ -9727,7 +9727,7 @@ func _tick_story_choice_countdown() -> void:
 			_choice_countdown_label.add_theme_color_override("font_color", Color("#ff7070"))
 			if is_instance_valid(_choice_countdown_bar):
 				var urgent_fill := StyleBoxFlat.new()
-				urgent_fill.bg_color = Color("#c8574ee6")
+				urgent_fill.bg_color = Color("#d83f3f", 0.9)
 				_choice_countdown_bar.add_theme_stylebox_override("fill", urgent_fill)
 	if remaining <= 0.0:
 		var default_index := _choice_countdown_default_index
