@@ -9658,7 +9658,7 @@ func _start_story_choice_countdown_msec(
 	var timer_row := HBoxContainer.new()
 	timer_row.name = "StoryChoiceCountdown"
 	timer_row.add_theme_constant_override("separation", 14)
-	timer_row.custom_minimum_size = Vector2(0, 36)
+	timer_row.custom_minimum_size = Vector2(0, 24)
 	_choice_box.add_child(timer_row)
 	_choice_countdown_row = timer_row
 
@@ -9668,16 +9668,14 @@ func _start_story_choice_countdown_msec(
 	_choice_countdown_bar.value = duration_seconds
 	_choice_countdown_bar.show_percentage = false
 	_choice_countdown_bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_choice_countdown_bar.custom_minimum_size = Vector2(0, 12)
+	# A thin ink line, not a game HUD bar.
+	_choice_countdown_bar.custom_minimum_size = Vector2(0, 3)
+	_choice_countdown_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	var timer_track := StyleBoxFlat.new()
-	timer_track.bg_color = Color("#121820e6")
-	timer_track.border_color = Color("#59616dbf")
-	timer_track.set_border_width_all(1)
-	timer_track.set_corner_radius_all(4)
+	timer_track.bg_color = Color("#e9dfc61f")
 	_choice_countdown_bar.add_theme_stylebox_override("background", timer_track)
 	var timer_fill := StyleBoxFlat.new()
-	timer_fill.bg_color = Color("#e0b35a")
-	timer_fill.set_corner_radius_all(4)
+	timer_fill.bg_color = Color("#e9dfc6d9")
 	_choice_countdown_bar.add_theme_stylebox_override("fill", timer_fill)
 	timer_row.add_child(_choice_countdown_bar)
 
@@ -9687,10 +9685,8 @@ func _start_story_choice_countdown_msec(
 	_choice_countdown_label.custom_minimum_size = Vector2(168, 0)
 	_choice_countdown_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_choice_countdown_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_register_story_font(_choice_countdown_label, "font_size", 17)
-	_choice_countdown_label.add_theme_color_override("font_color", Color("#f2c66d"))
-	if _font_bold:
-		_choice_countdown_label.add_theme_font_override("font", _font_bold)
+	_register_story_font(_choice_countdown_label, "font_size", 14)
+	_choice_countdown_label.add_theme_color_override("font_color", Color("#b9b2a3"))
 	timer_row.add_child(_choice_countdown_label)
 
 	_choice_countdown_timer = Timer.new()
@@ -9825,7 +9821,7 @@ func _make_choice_button(text: String, idx: int, display_num: int = -1) -> Butto
 	btn.focus_entered.connect(AudioManager.play_paper_focus)
 	var shown := display_num if display_num > 0 else idx + 1
 	btn.text = "  %s" % text
-	btn.custom_minimum_size = Vector2(0, 60)
+	btn.custom_minimum_size = Vector2(0, 52)
 	btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var palette := _story_palette()
@@ -9834,17 +9830,26 @@ func _make_choice_button(text: String, idx: int, display_num: int = -1) -> Butto
 	var panel_border: Color = palette["panel_border"]
 	var focus_col: Color = palette["focus"]
 	var text_col: Color = palette["text"]
-	var normal = _story_panel_style(choice_bg, panel_border, 6, 18, 9, 3)
+	# Choices sit on the scene like a subtitle band, not an opaque web card:
+	# a dark translucent veil that keeps the moral palette's hue.
+	var veil := choice_bg.darkened(0.55)
+	veil.a = 0.52
+	var veil_focus := choice_hover.darkened(0.35)
+	veil_focus.a = 0.72
+	var normal = _story_panel_style(veil, panel_border, 6, 18, 9, 3)
 	var hover = normal.duplicate()
-	hover.bg_color = choice_hover
+	hover.bg_color = veil_focus
 	hover.border_color = focus_col
 	var focus = normal.duplicate()
-	focus.bg_color = choice_hover.lightened(0.05)
+	focus.bg_color = veil_focus
 	focus.border_color = focus_col
-	focus.set_border_width_all(2)
-	focus.border_width_left = 5
+	normal.set_border_width_all(0)
+	for lit in [hover, focus]:
+		lit.set_border_width_all(0)
+		lit.border_width_bottom = 2
+		lit.border_color = Color(UIStyle.UI_INK_FOCUS)
 	var pressed = normal.duplicate()
-	pressed.bg_color = choice_bg.darkened(0.14)
+	pressed.bg_color = veil_focus.darkened(0.2)
 	pressed.border_color = focus_col.darkened(0.12)
 	UIStyle.apply_ink_surface_depth(normal, 1, 0.32, 1)
 	UIStyle.apply_ink_surface_depth(hover, 2, 0.42, 1)
