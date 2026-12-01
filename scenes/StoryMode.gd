@@ -389,7 +389,11 @@ const INTERACTION_AFTER_RESULT := {"story_last_payment_wait": "pin_transfer"}
 const TRACE_WRITE_BEAT := preload("res://scenes/fx/TraceWriteBeat.gd")
 const INTERACTION_BEFORE_CHOICES := {"story_prologue_goal": "trace_goal"}
 ## Beats that perform the chosen act before its result is narrated.
-const INTERACTION_ON_RESULT_START := {"arc_temptation_01": {1: "pin_send"}}
+const INTERACTION_ON_RESULT_START := {
+	"arc_temptation_01": {1: "pin_send"},
+	"story_prologue_meal": {0: "scan_kimbap"},
+}
+const SCAN_BEAT := preload("res://scenes/fx/ScanBeat.gd")
 ## The four digits typed at the bank counter. Read back when the same PIN is
 ## sent to the account renter (ORDER-843 I1 → I5).
 const PLAYER_PIN_FLAG := "player_pin"
@@ -10400,15 +10404,27 @@ func _open_interaction_on_result_start(event_id: String, choice_index: int) -> b
 			pad.set("expected_pin", str(GameState.flags.get(PLAYER_PIN_FLAG, "")))
 			pad.set("prompt_text", LocaleManager.ui("비밀번호를 보내세요", "Send the PIN"))
 			pad.set("wrong_reply", LocaleManager.ui("“틀렸는데요. 본인 거요.”", "“That’s wrong. Your own.”"))
-			pad.connect("completed", func(_pin: Variant) -> void:
-				if is_instance_valid(_interaction_beat):
-					_interaction_beat.queue_free()
-				_interaction_beat = null
-				_start_typing(_paragraphs[0]))
+			pad.connect("completed", _finish_result_start_beat)
 			_interaction_beat = pad
 			add_child(pad)
 			return true
+		"scan_kimbap":
+			var scan: Control = SCAN_BEAT.new()
+			scan.name = "ScanBeat"
+			scan.set("item_label", LocaleManager.ui("참치마요 삼각김밥", "Tuna-mayo rice ball"))
+			scan.set("price", 1200.0)
+			scan.connect("completed", _finish_result_start_beat)
+			_interaction_beat = scan
+			add_child(scan)
+			return true
 	return false
+
+
+func _finish_result_start_beat(_value: Variant = null) -> void:
+	if is_instance_valid(_interaction_beat):
+		_interaction_beat.queue_free()
+	_interaction_beat = null
+	_start_typing(_paragraphs[0])
 
 
 func _after_result():

@@ -60,13 +60,7 @@ func _build_page() -> void:
 	var page := PanelContainer.new()
 	page.name = "NotebookPage"
 	page.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var paper := StyleBoxFlat.new()
-	paper.bg_color = Color(0.86, 0.83, 0.76, 0.93)
-	paper.set_corner_radius_all(2)
-	paper.content_margin_left = 48
-	paper.content_margin_right = 48
-	paper.content_margin_top = 56
-	paper.content_margin_bottom = 56
+	var paper := UIStyle.beat_surface(Color(0.86, 0.83, 0.76, 0.93), Vector4(48, 56, 48, 56))
 	page.add_theme_stylebox_override("panel", paper)
 	# Sits over the notebook in the scene, tilted like a page under the hand.
 	page.anchor_left = 0.4

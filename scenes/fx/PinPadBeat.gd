@@ -59,13 +59,7 @@ func _ready() -> void:
 func _build_pad() -> void:
 	var panel := PanelContainer.new()
 	panel.name = "PinPad"
-	var box := StyleBoxFlat.new()
-	box.bg_color = Color(0.09, 0.10, 0.12, 0.97)
-	box.set_corner_radius_all(2)
-	box.content_margin_left = 28
-	box.content_margin_right = 28
-	box.content_margin_top = 24
-	box.content_margin_bottom = 24
+	var box := UIStyle.beat_surface(Color(0.09, 0.10, 0.12, 0.97), Vector4(28, 24, 28, 24))
 	panel.add_theme_stylebox_override("panel", box)
 	panel.custom_minimum_size = Vector2(340, 0)
 	panel.anchor_left = 0.5

@@ -229,6 +229,18 @@ func panel_style(bg: String, border: String = C_BORDER, radius: int = 8) -> Styl
 	s.content_margin_bottom = 10
 	return s
 
+## Surface for hands-on story beats (pads, pages, tags): near-square paper or
+## steel, no outline. Margins are left, top, right, bottom.
+func beat_surface(bg: Color, margins: Vector4) -> StyleBoxFlat:
+	var s := StyleBoxFlat.new()
+	s.bg_color = bg
+	s.set_corner_radius_all(UI_MATERIAL_MAX_RADIUS)
+	s.content_margin_left = margins.x
+	s.content_margin_top = margins.y
+	s.content_margin_right = margins.z
+	s.content_margin_bottom = margins.w
+	return s
+
 func btn_style(bg: String, radius: int = 6) -> StyleBoxFlat:
 	var s = StyleBoxFlat.new()
 	s.bg_color = Color(bg)
