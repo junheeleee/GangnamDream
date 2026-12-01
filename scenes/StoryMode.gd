@@ -373,6 +373,14 @@ var _name_panel_visible_before_choices: bool = false
 var _choice_countdown_timer: Timer = null
 var _choice_countdown_row: HBoxContainer = null
 var _choice_countdown_bar: ProgressBar = null
+## Living-scene layer and held decisions (Claude prototype 2026-12-01).
+const STORY_PRESENCE := preload("res://scenes/fx/StoryPresence.gd")
+## A decision that is acted, not clicked: hold confirm (mouse, Enter, South).
+const HOLD_CHOICE_SECONDS := {"arc_temptation_01": 1.6}
+var _story_presence: Control = null
+var _hold_tween: Tween = null
+var _hold_button: Button = null
+var _hold_bg_scale := Vector2.ONE
 var _choice_countdown_label: Label = null
 var _choice_countdown_deadline_msec: int = 0
 var _choice_countdown_total_msec: int = 0
@@ -879,6 +887,9 @@ func _build_ui():
 	_bg_img.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_bg_img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	_bg_img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_story_presence = STORY_PRESENCE.new()
+	_story_presence.name = "StoryPresence"
+	_bg_img.add_child(_story_presence)
 	var bg_grade_shader = load("res://assets/shaders/background_grade.gdshader")
 	if bg_grade_shader:
 		_story_bg_material = ShaderMaterial.new()
@@ -6537,6 +6548,7 @@ func _play_current_paragraph_audio(paragraph_index: int) -> void:
 		BGMPlayer.clear_ambience_immediate()
 	BGMPlayer.play_scene_paragraph_music(_current, _event_cg_id, paragraph_index)
 	AudioManager.play_scene_paragraph_cues(event_id, _event_cg_id, paragraph_index)
+	_pulse_presence_for_paragraph(event_id, paragraph_index)
 
 func _opening_background_id() -> String:
 	if _uses_first_savings_bank_overview():
@@ -8104,6 +8116,10 @@ func _living_reduced_motion() -> bool:
 		"reduce_motion", SaveManager.get_setting("reduced_motion", false)))
 
 func _configure_living_scene(event_override: Dictionary = {}) -> void:
+	if is_instance_valid(_story_presence):
+		# Light and air belong to a room photograph, never to a CG or an insert.
+		_story_presence.configure(
+			"" if not _event_cg_id.is_empty() else _event_background_id)
 	if not is_instance_valid(_living_scene):
 		return
 	if (_full_w19_reunion or _is_w53_network_scene() or _is_w57_medication_scene() \
@@ -9609,7 +9625,9 @@ func _show_choices():
 		_choice_box.add_child(group)
 		var base_text := str(ch.get("text", _tr("선택", "Choose")))
 		var perceived_text: String = _moral_perception_text(ch.get("text_if_moral", {}), base_text)
-		var btn = _make_choice_button(_fmt(perceived_text), i, display_n)
+		var hold_seconds := 0.0 if _read_only_replay \
+			else float(HOLD_CHOICE_SECONDS.get(str(_current.get("id", "")), 0.0))
+		var btn = _make_choice_button(_fmt(perceived_text), i, display_n, hold_seconds)
 		group.add_child(btn)
 	if not _read_only_replay:
 		for i in choices.size():
@@ -9709,8 +9727,7 @@ func _tick_story_choice_countdown() -> void:
 			_choice_countdown_label.add_theme_color_override("font_color", Color("#ff7070"))
 			if is_instance_valid(_choice_countdown_bar):
 				var urgent_fill := StyleBoxFlat.new()
-				urgent_fill.bg_color = Color("#d94b4b")
-				urgent_fill.set_corner_radius_all(4)
+				urgent_fill.bg_color = Color("#c8574ee6")
 				_choice_countdown_bar.add_theme_stylebox_override("fill", urgent_fill)
 	if remaining <= 0.0:
 		var default_index := _choice_countdown_default_index
@@ -9816,7 +9833,8 @@ func _choice_follow_up_id(
 		return ""
 	return follow_up_id
 
-func _make_choice_button(text: String, idx: int, display_num: int = -1) -> Button:
+func _make_choice_button(text: String, idx: int, display_num: int = -1,
+		hold_seconds: float = 0.0) -> Button:
 	var btn = Button.new()
 	btn.focus_entered.connect(AudioManager.play_paper_focus)
 	var shown := display_num if display_num > 0 else idx + 1
@@ -9869,9 +9887,101 @@ func _make_choice_button(text: String, idx: int, display_num: int = -1) -> Butto
 		btn.add_theme_font_override("font", _font)
 	UIStyle.apply_ink_text_depth(btn, "choice")
 	btn.mouse_entered.connect(btn.grab_focus)
-	btn.pressed.connect(_on_choice.bind(idx))
+	if hold_seconds > 0.0:
+		_arm_hold_choice(btn, idx, hold_seconds)
+	else:
+		btn.pressed.connect(_on_choice.bind(idx))
 	_bind_story_tactile_button(btn, 1.0)
 	return btn
+
+
+## Held decision: the ink underline crosses the choice while the camera leans
+## in. Letting go returns both; finishing commits. Tests and auto-flows that
+## call _on_choice directly are unaffected.
+func _arm_hold_choice(btn: Button, idx: int, seconds: float) -> void:
+	btn.set_meta("hold_choice_seconds", seconds)
+	var ink := ColorRect.new()
+	ink.name = "HoldInk"
+	ink.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ink.color = Color(UIStyle.UI_INK_FOCUS)
+	ink.anchor_left = 0.0
+	ink.anchor_right = 0.0
+	ink.anchor_top = 1.0
+	ink.anchor_bottom = 1.0
+	ink.offset_top = -3.0
+	ink.offset_bottom = 0.0
+	ink.offset_left = 0.0
+	ink.offset_right = 0.0
+	btn.add_child(ink)
+	btn.button_down.connect(_on_hold_choice_down.bind(btn, idx, seconds))
+	btn.button_up.connect(_on_hold_choice_up.bind(btn))
+
+
+func _on_hold_choice_down(btn: Button, idx: int, seconds: float) -> void:
+	if _transitioning or _story_scene_transition_active or _pending_after_result \
+			or not _showing_choices:
+		return
+	_cancel_hold_choice_tween()
+	var ink := btn.get_node_or_null("HoldInk") as ColorRect
+	if ink == null:
+		return
+	_hold_button = btn
+	_hold_bg_scale = _bg_img.scale
+	_bg_img.pivot_offset = _bg_img.size * 0.5
+	AudioManager.play("paper_handle", -6.0)
+	AudioManager._pulse_gamepad(0.12, 0.0, seconds)
+	_hold_tween = create_tween().set_parallel(true)
+	_hold_tween.tween_property(ink, "offset_right", btn.size.x, seconds)
+	_hold_tween.tween_property(_bg_img, "scale", _hold_bg_scale * 1.035, seconds) \
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_hold_tween.chain().tween_callback(_complete_hold_choice.bind(btn, idx))
+
+
+func _on_hold_choice_up(btn: Button) -> void:
+	if _hold_button != btn or _hold_tween == null:
+		return
+	_cancel_hold_choice_tween()
+	_hold_button = null
+	AudioManager.stop_gamepad_vibration()
+	var ink := btn.get_node_or_null("HoldInk") as ColorRect
+	var back := create_tween().set_parallel(true)
+	if ink != null:
+		back.tween_property(ink, "offset_right", 0.0, 0.28).set_ease(Tween.EASE_OUT)
+	back.tween_property(_bg_img, "scale", _hold_bg_scale, 0.4) \
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+
+
+func _complete_hold_choice(btn: Button, idx: int) -> void:
+	_hold_tween = null
+	_hold_button = null
+	if not _showing_choices or not is_instance_valid(btn):
+		return
+	AudioManager.play("ink_decision", -4.0)
+	AudioManager._pulse_gamepad(0.55, 0.8, 0.18)
+	create_tween().tween_property(_bg_img, "scale", _hold_bg_scale, 0.7) \
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	_on_choice(idx)
+
+
+func _cancel_hold_choice_tween() -> void:
+	if _hold_tween != null and _hold_tween.is_valid():
+		_hold_tween.kill()
+	_hold_tween = null
+
+
+func _pulse_presence_for_paragraph(event_id: String, paragraph_index: int) -> void:
+	if not is_instance_valid(_story_presence) or not _story_presence.has_preset():
+		return
+	var cues: Variant = BGMPlayer.scene_audio_contract(event_id, _event_cg_id).get("paragraph_cues", {})
+	if not (cues is Dictionary):
+		return
+	var raw: Variant = (cues as Dictionary).get(str(paragraph_index), [])
+	if not (raw is Array):
+		return
+	for cue in raw:
+		if cue is Dictionary and str((cue as Dictionary).get("sfx", "")).begins_with("phone"):
+			_story_presence.pulse_phone()
+			return
 
 ## 선택 결과에만 속하는 CG/배경은 선택 전에 스포일러하지 않는다.
 ## 선택 키가 이벤트 공통 결과 키보다 우선한다. 지연 CG는 해당 결과 문단까지 현재 장면을 유지한다.
