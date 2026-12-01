@@ -59,8 +59,7 @@ func _ready() -> void:
 func _build_pad() -> void:
 	var panel := PanelContainer.new()
 	panel.name = "PinPad"
-	var box := UIStyle.beat_surface(Color(0.09, 0.10, 0.12, 0.97), Vector4(28, 24, 28, 24))
-	panel.add_theme_stylebox_override("panel", box)
+	UIStyle.beat_panel(panel, Color(0.09, 0.10, 0.12, 0.97), Vector4(28, 24, 28, 24))
 	panel.custom_minimum_size = Vector2(340, 0)
 	panel.anchor_left = 0.5
 	panel.anchor_right = 0.5
@@ -80,8 +79,7 @@ func _build_pad() -> void:
 	_status.text = prompt_text if not prompt_text.is_empty() \
 		else LocaleManager.ui("비밀번호 4자리", "Enter 4-digit PIN")
 	_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_status.add_theme_font_size_override("font_size", 18)
-	_status.add_theme_color_override("font_color", Color(UIStyle.UI_INK_FOCUS))
+	UIStyle.beat_text(_status, 18, Color(UIStyle.UI_INK_FOCUS))
 	column.add_child(_status)
 
 	var dots_row := HBoxContainer.new()
@@ -91,8 +89,7 @@ func _build_pad() -> void:
 	for i in DIGITS:
 		var dot := Label.new()
 		dot.text = "○"
-		dot.add_theme_font_size_override("font_size", 26)
-		dot.add_theme_color_override("font_color", Color(UIStyle.UI_INK_FOCUS))
+		UIStyle.beat_text(dot, 26, Color(UIStyle.UI_INK_FOCUS))
 		dots_row.add_child(dot)
 		_dots.append(dot)
 

@@ -16,6 +16,8 @@ const PEN_SPEED := 0.42        # line fraction per second while held
 const STICK_DEADZONE := 0.35
 
 var line_text := ""
+## Optional heading above the line (a form's "Signature" box, for instance).
+var caption := ""
 var backdrop_path := ""
 var font_path := ""
 
@@ -60,8 +62,7 @@ func _build_page() -> void:
 	var page := PanelContainer.new()
 	page.name = "NotebookPage"
 	page.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var paper := UIStyle.beat_surface(Color(0.86, 0.83, 0.76, 0.93), Vector4(48, 56, 48, 56))
-	page.add_theme_stylebox_override("panel", paper)
+	UIStyle.beat_panel(page, Color(0.86, 0.83, 0.76, 0.93), Vector4(48, 56, 48, 56))
 	# Sits over the notebook in the scene, tilted like a page under the hand.
 	page.anchor_left = 0.4
 	page.anchor_right = 0.4
@@ -79,6 +80,12 @@ func _build_page() -> void:
 	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	column.add_theme_constant_override("separation", 26)
 	page.add_child(column)
+	if not caption.is_empty():
+		var heading := Label.new()
+		heading.text = caption
+		UIStyle.beat_text(heading, 18, Color(0.18, 0.2, 0.26, 0.85))
+		heading.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		column.add_child(heading)
 	# The first line stays empty: its purpose is written by the next choice.
 	var first_line := ColorRect.new()
 	first_line.custom_minimum_size = Vector2(0, 2)
@@ -119,8 +126,7 @@ func _build_page() -> void:
 func _line_label(color: Color, font: Font) -> Label:
 	var label := Label.new()
 	label.text = line_text
-	label.add_theme_font_size_override("font_size", 46)
-	label.add_theme_color_override("font_color", color)
+	UIStyle.beat_text(label, 46, color)
 	if font != null:
 		label.add_theme_font_override("font", font)
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE

@@ -392,8 +392,11 @@ const INTERACTION_BEFORE_CHOICES := {"story_prologue_goal": "trace_goal"}
 const INTERACTION_ON_RESULT_START := {
 	"arc_temptation_01": {1: "pin_send"},
 	"story_prologue_meal": {0: "scan_kimbap"},
+	"arc_temptation_fallout": {0: "sign_return"},
+	"v2_hanbit_offer_message": {0: "type_reply", 1: "type_reply"},
 }
 const SCAN_BEAT := preload("res://scenes/fx/ScanBeat.gd")
+const TYPE_REPLY_BEAT := preload("res://scenes/fx/TypeReplyBeat.gd")
 ## The four digits typed at the bank counter. Read back when the same PIN is
 ## sent to the account renter (ORDER-843 I1 → I5).
 const PLAYER_PIN_FLAG := "player_pin"
@@ -10416,6 +10419,31 @@ func _open_interaction_on_result_start(event_id: String, choice_index: int) -> b
 			scan.connect("completed", _finish_result_start_beat)
 			_interaction_beat = scan
 			add_child(scan)
+			return true
+		"sign_return":
+			var sign: Control = TRACE_WRITE_BEAT.new()
+			sign.name = "SignBeat"
+			sign.set("caption", LocaleManager.ui("반환 동의서 · 서명", "Return consent form · Signature"))
+			sign.set("line_text", _fmt("{name}"))
+			sign.connect("completed", _finish_result_start_beat)
+			_interaction_beat = sign
+			add_child(sign)
+			return true
+		"type_reply":
+			var choices: Array = _current.get("choices", [])
+			var line := ""
+			if choice_index >= 0 and choice_index < choices.size():
+				line = _fmt(str((choices[choice_index] as Dictionary).get("text", "")))
+			line = line.strip_edges().trim_prefix("“").trim_suffix("”").trim_prefix("\"").trim_suffix("\"")
+			if line.is_empty():
+				return false
+			var reply: Control = TYPE_REPLY_BEAT.new()
+			reply.name = "TypeReplyBeat"
+			reply.set("reply_text", line)
+			reply.set("header_text", LocaleManager.ui("한빛유통 채용팀", "Hanbit Distribution Recruiting"))
+			reply.connect("completed", _finish_result_start_beat)
+			_interaction_beat = reply
+			add_child(reply)
 			return true
 	return false
 

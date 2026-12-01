@@ -76,8 +76,7 @@ func _build_counter() -> void:
 	_price_label.position = Vector2(0, 176)
 	_price_label.size = Vector2(180, 30)
 	_price_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_price_label.add_theme_font_size_override("font_size", 22)
-	_price_label.add_theme_color_override("font_color", Color(UIStyle.UI_INK_FOCUS))
+	UIStyle.beat_text(_price_label, 22, Color(UIStyle.UI_INK_FOCUS))
 	_scanner.add_child(_price_label)
 
 	if not item_path.is_empty() and ResourceLoader.exists(item_path):
@@ -90,16 +89,14 @@ func _build_counter() -> void:
 		_item = art
 	else:
 		var tag := PanelContainer.new()
-		var paper := UIStyle.beat_surface(Color(0.86, 0.83, 0.76, 0.95), Vector4(14, 18, 14, 18))
-		tag.add_theme_stylebox_override("panel", paper)
+		UIStyle.beat_panel(tag, Color(0.86, 0.83, 0.76, 0.95), Vector4(14, 18, 14, 18))
 		tag.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var name_label := Label.new()
 		name_label.text = item_label
 		name_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		name_label.custom_minimum_size = Vector2(120, 0)
 		name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		name_label.add_theme_font_size_override("font_size", 18)
-		name_label.add_theme_color_override("font_color", Color(0.1, 0.12, 0.2, 1.0))
+		UIStyle.beat_text(name_label, 18, Color(0.1, 0.12, 0.2, 1.0))
 		tag.add_child(name_label)
 		tag.size = Vector2(150, 150)
 		_item = tag

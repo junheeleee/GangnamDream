@@ -229,6 +229,15 @@ func panel_style(bg: String, border: String = C_BORDER, radius: int = 8) -> Styl
 	s.content_margin_bottom = 10
 	return s
 
+## Text on a hands-on story beat: one size and one ink for a label or button.
+func beat_text(control: Control, font_size: int, color: Color) -> void:
+	control.add_theme_font_size_override("font_size", font_size)
+	control.add_theme_color_override("font_color", color)
+
+## Panel container for a hands-on story beat.
+func beat_panel(panel: PanelContainer, bg: Color, margins: Vector4) -> void:
+	panel.add_theme_stylebox_override("panel", beat_surface(bg, margins))
+
 ## Surface for hands-on story beats (pads, pages, tags): near-square paper or
 ## steel, no outline. Margins are left, top, right, bottom.
 func beat_surface(bg: Color, margins: Vector4) -> StyleBoxFlat:
