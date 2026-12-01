@@ -65,33 +65,34 @@
 
 | 순서 | 상태 | 항목 | 실행 사양 | 현재 게이트 |
 |---:|:---:|---|---|---|
-| 1 | [~] | ORDER-842 · 전체 연출 확산 | [842](queue_active/ORDER-842.md) | D8 UI 재질(종이·잉크) · D3 후속·D7 감상 |
-| 2 | [~] | ORDER-833 ·원고 | [833](queue_active/ORDER-833.md) | 5년·재정 영어 감수, 기존 CJK 108행·술자리/직장 회상 검수 · 후반 경로 결정 |
-| 3 | [~] | ORDER-834 · 투자·도박 갈래 챕터 연결 | [834](queue_active/ORDER-834.md) | B5 두 갈래 각 3판·주간 저장 확인 · 연차별 선택 공백과 W32 첫 매매 |
-| 4 | [~] | ORDER-835 · 경제 순환 | [835](queue_active/ORDER-835.md) | 가족비·첫 의뢰·창업·월별 기사 검수 · 5년 직장 검토와 E5 실제 도달 |
-| 5 | [~] | ORDER-836 · 몸·마음 독자 | [836](queue_active/ORDER-836.md) | 능력 선택·W8 정신 붕괴 확인 · 직장 번아웃 실런과 835 E1·사람 판단 |
-| 6 | [~] | ORDER-838 · 엔딩 도달·재플레이 | [838](queue_active/ORDER-838.md) | D1 종료 주차 수정·18판 8결말 확인 · D2~4는 834~837 뒤 |
-| 7 | [~] | ORDER-839 · 투자 매매 | [839](queue_active/ORDER-839.md) | 7단계 매매판·5언어 순자산·한영 화면 검수 · T5 240주 투자 비교 |
-| 8 | [~] | ORDER-840 · 도박 | [840](queue_active/ORDER-840.md) | 경마 정보·분할 정산·관계 회상 검수 · 추격 난이도·사람 플레이 |
-| 9 | [~] | ORDER-841 · 연애 | [841](queue_active/ORDER-841.md) | M3 선택 20곳·M4 명장면 47쌍 확인. M5 사람 플레이 대기 |
-| 10 | [~] | ORDER-829 · 체험판 M01~M06 품질 | [829](queue_active/ORDER-829.md) | 맥 데모 2026.12.01.2 설치·5언어 24주·구저장 10개 · 블라인드 감상 |
-| 11 | [~] | ORDER-157 · 본편 일본어·중국어 전체 번역 | [157](queue_active/ORDER-157.md) | 새 번역 일시 중지 · #41/#42 병합 |
-| 12 | [~] | ORDER-149 · 프롤로그 세 비트의 강조·리듬 | [149](queue_active/ORDER-149.md) | 출시 후 보류 · 잔여 의무는 5조건 밖 |
-| 13 | [~] | ORDER-302 · 체험판 대본 사실·영어 정합 수리 | [302](queue_active/ORDER-302.md) | 출시 후 보류 · 잔여 의무는 5조건 밖 |
-| 14 | [~] | ORDER-156 · Ch5 생활 routine 실제 배경 | [156](queue_active/ORDER-156.md) | 출시 후 보류 · 잔여 의무는 5조건 밖 |
-| 15 | [~] | ORDER-151 · Ch5 장소·기간·카지노 맥락 | [151](queue_active/ORDER-151.md) | 출시 후 보류 · 잔여 의무는 5조건 밖 |
-| 16 | [~] | ORDER-150 · Ch5 human REJECT 수리 | [150](queue_active/ORDER-150.md) | 출시 후 보류 · 잔여 의무는 5조건 밖 |
-| 17 | [ ] | ORDER-148 · 5장 종막의 부정 종결 습관을 푼다(사실은 유지) | [148](queue_active/ORDER-148.md) | 출시 후 보류 · 잔여 의무는 5조건 밖 |
-| 18 | [~] | ORDER-135 · 일반 경로 | [135](queue_active/ORDER-135.md) | 출시 후 보류 · 잔여 의무는 5조건 밖 |
-| 19 | [~] | ORDER-119 · 표면 언어 | [119](queue_active/ORDER-119.md) | 출시 후 보류 · 잔여 의무는 5조건 밖 |
-| 20 | [~] | ORDER-118 · startup | [118](queue_active/ORDER-118.md) | 출시 후 보류 · 잔여 의무는 5조건 밖 |
-| 21 | [~] | ORDER-117 · career | [117](queue_active/ORDER-117.md) | 출시 후 보류 · 잔여 의무는 5조건 밖 |
-| 22 | [~] | ORDER-99 · SAVE-P0 | [99](queue_active/ORDER-99.md) | 출시 후 보류 · 잔여 의무는 5조건 밖 |
-| 23 | [~] | ORDER-97 · LOC-0.5 | [97](queue_active/ORDER-97.md) | 출시 후 보류 · 잔여 의무는 5조건 밖 |
+| 1 | [~] | ORDER-843 · 체험판 패키징 | [843](queue_active/ORDER-843.md) | 손조작·효과음·이미지·RC·외부 시험 |
+| 2 | [~] | ORDER-842 · 전체 연출 확산 | [842](queue_active/ORDER-842.md) | D8 재질 · D3 후속·D7 감상 |
+| 3 | [~] | ORDER-833 ·원고 | [833](queue_active/ORDER-833.md) | 5년·재정 영어 감수, 기존 CJK 108행·술자리/직장 회상 검수 · 후반 경로 결정 |
+| 4 | [~] | ORDER-834 · 투자·도박 갈래 챕터 연결 | [834](queue_active/ORDER-834.md) | B5 두 갈래 각 3판·주간 저장 확인 · 연차별 선택 공백과 W32 첫 매매 |
+| 5 | [~] | ORDER-835 · 경제 순환 | [835](queue_active/ORDER-835.md) | 가족비·첫 의뢰·창업·월별 기사 검수 · 5년 직장 검토와 E5 실제 도달 |
+| 6 | [~] | ORDER-836 · 몸·마음 독자 | [836](queue_active/ORDER-836.md) | 능력 선택·W8 정신 붕괴 확인 · 직장 번아웃 실런과 835 E1·사람 판단 |
+| 7 | [~] | ORDER-838 · 엔딩 도달·재플레이 | [838](queue_active/ORDER-838.md) | D1 종료 주차 수정·18판 8결말 확인 · D2~4는 834~837 뒤 |
+| 8 | [~] | ORDER-839 · 투자 매매 | [839](queue_active/ORDER-839.md) | 7단계 매매판·5언어 순자산·한영 화면 검수 · T5 240주 투자 비교 |
+| 9 | [~] | ORDER-840 · 도박 | [840](queue_active/ORDER-840.md) | 경마 정보·분할 정산·관계 회상 검수 · 추격 난이도·사람 플레이 |
+| 10 | [~] | ORDER-841 · 연애 | [841](queue_active/ORDER-841.md) | M3 선택 20곳·M4 명장면 47쌍 확인. M5 사람 플레이 대기 |
+| 11 | [~] | ORDER-829 · 체험판 M01~M06 품질 | [829](queue_active/ORDER-829.md) | 맥 데모 12.01.2 · 감상은 843 |
+| 12 | [~] | ORDER-157 · 본편 일본어·중국어 전체 번역 | [157](queue_active/ORDER-157.md) | 새 번역 일시 중지 · #41/#42 병합 |
+| 13 | [~] | ORDER-149 · 프롤로그 세 비트의 강조·리듬 | [149](queue_active/ORDER-149.md) | 출시 후 보류 · 잔여 의무는 5조건 밖 |
+| 14 | [~] | ORDER-302 · 체험판 대본 사실·영어 정합 수리 | [302](queue_active/ORDER-302.md) | 출시 후 보류 · 잔여 의무는 5조건 밖 |
+| 15 | [~] | ORDER-156 · Ch5 생활 routine 실제 배경 | [156](queue_active/ORDER-156.md) | 출시 후 보류 · 잔여 의무는 5조건 밖 |
+| 16 | [~] | ORDER-151 · Ch5 장소·기간·카지노 맥락 | [151](queue_active/ORDER-151.md) | 출시 후 보류 · 잔여 의무는 5조건 밖 |
+| 17 | [~] | ORDER-150 · Ch5 human REJECT 수리 | [150](queue_active/ORDER-150.md) | 출시 후 보류 · 잔여 의무는 5조건 밖 |
+| 18 | [ ] | ORDER-148 · 5장 종막의 부정 종결 습관을 푼다(사실은 유지) | [148](queue_active/ORDER-148.md) | 출시 후 보류 · 잔여 의무는 5조건 밖 |
+| 19 | [~] | ORDER-135 · 일반 경로 | [135](queue_active/ORDER-135.md) | 출시 후 보류 · 잔여 의무는 5조건 밖 |
+| 20 | [~] | ORDER-119 · 표면 언어 | [119](queue_active/ORDER-119.md) | 출시 후 보류 · 잔여 의무는 5조건 밖 |
+| 21 | [~] | ORDER-118 · startup | [118](queue_active/ORDER-118.md) | 출시 후 보류 · 잔여 의무는 5조건 밖 |
+| 22 | [~] | ORDER-117 · career | [117](queue_active/ORDER-117.md) | 출시 후 보류 · 잔여 의무는 5조건 밖 |
+| 23 | [~] | ORDER-99 · SAVE-P0 | [99](queue_active/ORDER-99.md) | 출시 후 보류 · 잔여 의무는 5조건 밖 |
+| 24 | [~] | ORDER-97 · LOC-0.5 | [97](queue_active/ORDER-97.md) | 출시 후 보류 · 잔여 의무는 5조건 밖 |
 
 [활성 L3 검수 대기 행 이어보기](CODEX_QUEUE_L3_PENDING.md) <!-- queue-index-include -->
 
-| 28 | [~] | ORDER-731 · 연속 대표 플레이 | [731](queue_active/ORDER-731.md) | M60 완료 · 사람 검수 별도 |
+| 29 | [~] | ORDER-731 · 연속 대표 플레이 | [731](queue_active/ORDER-731.md) | M60 완료 · 사람 검수 별도 |
 
 ### legacy V2 보존선과 본편 M07~M60 관리선
 

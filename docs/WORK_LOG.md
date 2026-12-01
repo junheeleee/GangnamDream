@@ -2,6 +2,10 @@
 
 ## 2026-12-01
 
+- 체험판 패키징 착수 (Claude PD, [843](queue_active/ORDER-843.md)). 연출 시안: 배경별 장면 층(`scenes/fx/StoryPresence.gd`, 고시원·카페·편의점·부동산·비 오는 거리)과 길게 눌러 결정(3곳), 선택지 자막 띠·얇은 타이머. 손으로 하는 장면 8곳·효과음 교체·장면 이미지·RC·외부 시험을 큐 1순위로. 투자 재측정: 30억 0/3, 막는 것은 현금 흐름(835).
+
+- 텍스트 품질 총괄 착수 (Claude, [기준·기준선](queue_backlog/CLAUDE-TEXT-QUALITY-2026-12-01.md)). 제품 사건 1,829개 기준선: 줄표 1,263(선택지 꼬리 617·결과문 407, 데모는 9·3), AI 부사 357, 해설 188. 배치 1: `arc_midgame`·`investment_events` 선택지 94개에서 의도·말투·결과를 덧붙이던 줄표 꼬리를 걷고 과거형을 현재형 행동으로, 5언어. 번역 접수 영수증 288개 갱신.
+
 - main `aa512ba` Godot CI 수리 (Claude). ① UIStyle이 버튼 1px 테두리를 아랫선으로 바꿀 때 색을 배경에서 다시 만들어 범주 색 신호가 사라졌다(카페 카드≠휴식 카드) → 원래 색 유지. ② 스타일박스 속성마다 변경 신호가 나가 MainGame 첫 프레임 20→316ms → 신호를 묶어 박스당 한 번(약 70ms). ③ `CoreLoopV2BCheck`가 MainGame `_ready`의 벽시계 0.2초 페이드와 3프레임 경주를 했다 → MainGame 배치 직후 대기 중 전환을 멈춘다. ④ 어제 `arc_gangnam_real_estate` 수정의 번역 접수 영수증 24개 갱신(`full_body_translation_scope --self-test` 녹색). 프롤로그 두 줄 복원은 데모 보호 지문 갱신 승인 대기로 로컬 `claude/prologue-causal-lines-hold`에 보류.
 
 - [842 D8 Claude 진행](queue_active/ORDER-842.md). 공통 종이 재질 셰이더·UIStyle 전역 적용, 선택지 번호·닫기 X·▶ 제거, 월말 영수증 매달, 분위기 곡 연속·월 2회, 정책 런 기록에 시장 상태. 창 배치(가운데 모달 → 낱장)는 사용자 시안 확인 뒤.

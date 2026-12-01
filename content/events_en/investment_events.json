@@ -283,11 +283,11 @@
     "description": "Opened the investment app and stopped. One position is glowing blue alone, now over 60% of the whole portfolio. The gains are sweet — but leaving it there means one swing could take everything down. {name} stared at the screen, finger frozen in the air.",
     "choices": [
       {
-        "text": "Rebalance now — take some profit and spread safely.",
+        "text": "Rebalance now",
         "result_text": "Trimmed the oversized position and rebalanced. Protecting gains is also part of investing."
       },
       {
-        "text": "Hold longer — this could be the start of a bull run.",
+        "text": "Hold longer",
         "result_text": "Decided to ride it between greed and conviction. Sleepless nights ahead — but that's the investor's burden."
       },
       {
@@ -302,7 +302,7 @@
     "description": "2 PM. A message in the stock group chat: 'Timing to enter now — sharp rise expected tomorrow.' Sender is a someone who called it right once before. Over 100 people in the room and already half are typing 'you're buying.' Whether this is real or noise — the palm holding the phone is sweating.",
     "choices": [
       {
-        "text": "Small bet — tuition if wrong.",
+        "text": "Small bet",
         "result_text": "Bought 100,000 won worth. Next day the stock quietly dropped — and the group chat went silent."
       },
       {
@@ -325,11 +325,11 @@
         "result_text": "At 9:00 sharp, the execution screen went red. Locking in a loss mixed strangely with the relief of not losing more."
       },
       {
-        "text": "Hold. Long-term investors don't trade the night.",
+        "text": "Hold",
         "result_text": "Closed the screen and forced eyes shut. A week later the market was halfway recovered — and {name}'s nerves were harder."
       },
       {
-        "text": "Buy more. Fear is the opportunity.",
+        "text": "Buy more",
         "result_text": "Put in staged buys while panic selling flooded the market. Could have been wrong — but this choice might become legend later."
       }
     ]
@@ -344,7 +344,7 @@
         "result_text": "Put the money right back into the same stock. The magic of compounding starts with exactly this small action."
       },
       {
-        "text": "Spend it on a nice dinner. Small joy.",
+        "text": "Spend it on a nice dinner",
         "result_text": "Used the dividend money for samgyeopsal. Meat paid for by the market always tastes different."
       }
     ]
@@ -355,15 +355,15 @@
     "description": "A stock bought confidently two weeks ago is down -25%. First it was 'it'll recover if I wait.' But today closed down again. Where to draw the stop-loss line — {name} stared at the red number and the hand stopped. A voice in the back of the mind kept saying 'selling now means failure.'",
     "choices": [
       {
-        "text": "Stop-loss now — before it gets worse.",
+        "text": "Stop-loss now",
         "result_text": "Fingers trembled — but hit the sell button. Accepting a loss is painful, but it's how you grow as an investor."
       },
       {
-        "text": "Average down — lower the cost basis.",
+        "text": "Average down",
         "result_text": "Added more to bring the average price down. Could turn out right — could fall further. For now, the only option is to wait."
       },
       {
-        "text": "Just leave it. Nobody knows anyway.",
+        "text": "Just leave it",
         "result_text": "Wanted to delete the app. Closed it instead. Closing your eyes doesn't make the loss disappear."
       }
     ]
@@ -374,11 +374,11 @@
     "description": "A subscription opened for a hot K-beauty startup IPO. SNS is buzzing with 'guaranteed double on listing day.' Competition ratio already past 820:1, and the brokerage app is sluggish under load. {name} has 500,000 won in subscription deposit ready and is hesitating over the click.",
     "choices": [
       {
-        "text": "Apply — leave it to luck.",
+        "text": "Apply",
         "result_text": "Results in three weeks. Only allocated two shares — but the stock nudged up on listing day for a modest gain."
       },
       {
-        "text": "Pass — the hype is already priced in.",
+        "text": "Pass",
         "result_text": "Judged that 820:1 hype was already fully reflected in the price. Cold-eyed analysis protected the wallet."
       }
     ]
@@ -393,7 +393,7 @@
         "result_text": "Spent a week digging into ETF structure, expense ratios, and currency exposure. The more it made sense, the less the fear."
       },
       {
-        "text": "Stick to what's already known — comfort matters.",
+        "text": "Stick to what's already known",
         "result_text": "Closed the video and opened the usual watchlist. Familiar comfort felt better tonight."
       }
     ]
@@ -404,15 +404,15 @@
     "description": "Three economists appeared on the evening news simultaneously warning that 'the real estate bubble collapse is imminent.' The comment section is split 50/50 between 'this is real this time' and 'they're always wrong.' {name}'s portfolio holds a fair amount of real estate REITs. Anxiously nursing a coffee, refreshing the return screen over and over.",
     "choices": [
       {
-        "text": "Reduce real estate exposure. Safety first.",
+        "text": "Reduce real estate exposure",
         "result_text": "Sold some REITs and raised cash. Whether the bubble bursts or not — the peace of mind came first."
       },
       {
-        "text": "Buy more. Fear marks the bottom.",
+        "text": "Buy more",
         "result_text": "Took the news warning as a contrarian signal and added to the position. Could be wrong — but this is the path {name} chose."
       },
       {
-        "text": "Watch and wait. Gather more information.",
+        "text": "Watch and wait",
         "result_text": "Decided not to move hastily. Reminded {name}self that doing nothing in uncertainty is also a strategy."
       }
     ]
@@ -427,7 +427,7 @@
         "result_text": "Trimmed growth stocks and restructured into bonds and dividend plays. Those who prepare when the market fears are the ones who survive."
       },
       {
-        "text": "Recession is opportunity — contrarian buy.",
+        "text": "Buy while everyone else sells",
         "result_text": "Chose to buy while everyone sold. History has often sided with those who buy into fear."
       }
     ]
@@ -442,7 +442,7 @@
         "result_text": "Turned off about half the app notifications. Started opening annual reports instead of the daily chart. For the first time, investing felt enjoyable."
       },
       {
-        "text": "Theory and reality are different. Reading it is enough.",
+        "text": "Close the book",
         "result_text": "Understood Buffett's principles — but concluded the distance from {name}'s reality was still large. The mental frame shifted a little though."
       }
     ]
@@ -453,11 +453,11 @@
     "description": "After-work dinner. A senior in the same department leaned over with a glass. 'This company — next month's earnings are going to be huge. Supply contract just closed. Just between us.' The senior's eyes were serious. Trading on inside information is illegal — but {name}'s hand was already moving toward the stock app.",
     "choices": [
       {
-        "text": "Trust it and buy. Can't miss this.",
+        "text": "Trust it and buy",
         "result_text": "Stock was up 20% after the earnings release next month. Made money — but hands kept shaking. Couldn't tell anyone about this."
       },
       {
-        "text": "Politely decline. Pretend not to have heard.",
+        "text": "Politely decline",
         "result_text": "Quietly told the senior 'you'd rather not hear that kind of thing.' The senior laughed it off awkwardly — and {name}'s conscience slept easily that night."
       },
       {
@@ -476,7 +476,7 @@
         "result_text": "Consultation fee of 200,000 won — but came away with a tax optimization strategy too. Expert advice always earns its fee."
       },
       {
-        "text": "Study it personally. Tax is investing too.",
+        "text": "Study it personally",
         "result_text": "Dug through the National Tax Service YouTube and blogs and filed the return manually. Painful — but taxes don't feel scary anymore."
       }
     ]
@@ -491,7 +491,7 @@
         "result_text": "Checked it six months later — returns were ordinary, but the balance had been building steadily. Consistency never betrays."
       },
       {
-        "text": "Wait for the right timing. Not yet.",
+        "text": "Wait for the right moment",
         "result_text": "Waited for the perfect timing. Three months passed. That timing never came."
       }
     ]
@@ -529,7 +529,7 @@
         "result_text": "Didn't fully understand — but got a foot in the water. A $100 experience will protect $1,000 later."
       },
       {
-        "text": "Too complicated. Stick to domestic stocks.",
+        "text": "Stick to domestic stocks",
         "result_text": "Decided to get good at the market already understood. Investing within your knowledge boundary is also strategy."
       }
     ]
@@ -544,11 +544,11 @@
         "result_text": "Went through what dragged the numbers down and what calls were right. Turning failure into data is real skill."
       },
       {
-        "text": "Good job — celebrate surviving without losing.",
+        "text": "Celebrate surviving without losing",
         "result_text": "Even below market average — protecting principal while lasting a full year is already something remarkable. Tomorrow's {name} is stronger than today's."
       },
       {
-        "text": "Disappointed. Start over from scratch.",
+        "text": "Start over from scratch",
         "result_text": "Decided to clear everything and rebuild from basics. No shame in it — a late awakening beats a fast surrender."
       }
     ]
@@ -646,7 +646,7 @@
     "description": "Walking the straight road has apparently been accumulating somewhere.\nSomeone from a brief past crossing has reached out.\n\"In times like these, people who keep their principles are rare.\nMay I ask you something?\"\nReputation builds slowly — and then one day, it just works.",
     "choices": [
       {
-        "text": "Meet them gladly. Connections are assets too.",
+        "text": "Meet them gladly",
         "result_text": "A verified person introduced a verified route.\nNot flashy, but safe and legal opportunity.\nWalking straight means these are the connections that accumulate.\nConfirmed again: not losing is also winning."
       },
       {
@@ -710,15 +710,15 @@
     "description": "Word came from a senior at work.\n\"This AI semiconductor IPO — institutions are pushing it hard.\nEquality allocation subscribers should expect two or three upper-limit days as a baseline.\"\n\nDeposit gets locked up and allocation is luck —\nbut in this market, there's a feeling it'll come through.\nHow much to put in is the only question.",
     "choices": [
       {
-        "text": "Go big — when else?",
+        "text": "Go big",
         "result_text": "Applied for the subscription. The days with capital frozen feel long.\nFind out on listing day.\n{name} waited, watching numbers dance on the screen."
       },
       {
-        "text": "Small amount only — diversification is principle.",
+        "text": "Small amount only",
         "result_text": "Put in a portion. Let go of the greed.\nAn amount that can be absorbed if lost — profit if won, experience if not.\nThis is the mindset that keeps an investor going long."
       },
       {
-        "text": "IPOs are gambling — pass.",
+        "text": "Don't subscribe",
         "result_text": "IPOs are ultimately a timing game.\nIf not convinced, better not to enter.\n{name} closed the screen. Waiting for the next opportunity."
       }
     ]
@@ -729,15 +729,15 @@
     "description": "A contact from long ago reached out.\n\"Minjun, this is just between us. I heard from someone at the district office —\nthat whole villa neighborhood is confirmed for redevelopment zone designation next year.\nThere's a property listed at 30% of market price, quietly selling hand to hand.\"\n\nThe value of real estate information is all in the timing.\nIf redevelopment confirms, multiples. If it falls through — just a run-down villa.\nAt this price, it's all-in. The judgment is yours.",
     "choices": [
       {
-        "text": "Go all in — this could be the last shot at Gangnam.",
+        "text": "Go all in",
         "result_text": "Signed the contract.\nStanding in front of the worn-down villa with the key in hand,\n{name} was briefly confused about whether this was a dream or reality.\nThe waiting begins. Waiting for the official redevelopment confirmation notice."
       },
       {
-        "text": "Put in a portion — spread the risk.",
+        "text": "Put in a portion",
         "result_text": "Judged that all-in was too much.\nInvested part and kept the rest as cash.\n\"Half is better than losing everything chasing greed.\"\n{name} self-convinced."
       },
       {
-        "text": "Inside information is dangerous. Decline.",
+        "text": "Decline",
         "result_text": "Trading on insider information carries legal risk.\nTempting — but passing.\n{name} hung up and looked out the window.\nClean hands, that was the choice."
       }
     ]
@@ -748,11 +748,11 @@
     "description": "The redevelopment plan finally cleared management approval. Part of the position had already been reflected in the account through the earlier deal; now the developer offered to buy the remaining member stake.\n\nNew net cash after taxes, assessments, and the carrying value already on the books: 2.6 billion won.\n\nIt was a number you could not have imagined when you first stamped the contract. Sell now and the long wait ends here. Hold on and the occupancy right may be worth more, but more assessments and more years will follow.",
     "choices": [
       {
-        "text": "Sell the remaining stake — receive 2.6 billion won net",
+        "text": "Sell the remaining stake for 2.6 billion won net",
         "result_text": "You signed away the remaining stake. After taxes, assessments, and the value already reflected on the books, 2.6 billion won in new net cash arrived. It was not one lucky hit. It was the distress sale, the meetings, and the months of waiting whenever the project stalled."
       },
       {
-        "text": "Keep the occupancy right — it is not time to sell",
+        "text": "Keep the occupancy right",
         "result_text": "You declined. Instead of a number in the bank, you kept the occupancy right. Beyond the construction fence, you looked at a home that did not exist yet. No one knew whether it meant a larger return or only a longer wait."
       }
     ]
@@ -797,11 +797,11 @@
     "description": "You looked at your phone screen.\nThe number had changed.\n\nThe ETF you bought yesterday was up 3.2%.\nIn won, that was 48,000.\n\nNothing huge. And yet your hands were shaking.\nWhile you did nothing at all, money had made money.",
     "choices": [
       {
-        "text": "I should buy more — this is the right direction",
+        "text": "Buy more",
         "result_text": "It was a small amount, but it gave you conviction.\nLittle by little, steadily, like this."
       },
       {
-        "text": "Sell now and lock it in — it's only mine once it's in hand",
+        "text": "Sell now and lock it in",
         "result_text": "You locked in the 48,000 won.\nAnd immediately regretted it. That afternoon it climbed another 2%."
       }
     ]
@@ -812,11 +812,11 @@
     "description": "You opened the app before bed.\n\nRed numbers.\n\n-7.4%. In a single day, 7.4% of your investment was gone.\n\nReason says, 'Long-term investing, hold the line.'\nInstinct screams, 'Sell, right now.'",
     "choices": [
       {
-        "text": "I held — this is a long game",
+        "text": "Hold",
         "result_text": "You held on.\nThe next month it recovered 6%. Rising slower than it falls is the reality of investing."
       },
       {
-        "text": "I sold — before losing more",
+        "text": "Sell",
         "result_text": "You sold. Your mind felt at ease.\nAnd three weeks later, that stock was right back where it started."
       }
     ]
@@ -831,7 +831,7 @@
         "result_text": "He pressed Buy. The video was still playing in the corner of the screen. When he muted it, he could hear his fingers tapping the desk."
       },
       {
-        "text": "Skip it — the comments never mention the losses",
+        "text": "Close the video",
         "result_text": "You closed the video.\nThe title said '280%,' but the share of people who lost over the same period was nowhere on screen."
       }
     ]
@@ -861,11 +861,11 @@
     "description": "A text notification came in.\n\n'Dividend deposited: 234,000 won'\n\nIt was the first time.\nYou'd done nothing, and money landed in your account.\n\nSo this is passive income.",
     "choices": [
       {
-        "text": "Reinvest it — the start of compounding",
+        "text": "Reinvest it",
         "result_text": "You put the 234,000 won back into the market.\nA small snowball had started to roll."
       },
       {
-        "text": "Spend it on living costs — things are tight right now",
+        "text": "Spend it on living costs",
         "result_text": "You treated yourself to something good with the 234,000 won.\nThis month was a little less tight."
       }
     ]
@@ -895,7 +895,7 @@
         "result_text": "Leverage, jeonse, gap investing.\nYou started memorizing the words."
       },
       {
-        "text": "Turn off the TV — that number has nothing to do with my reality",
+        "text": "Turn off the TV",
         "result_text": "You turned it off.\nWhether Gangnam prices rose or not, today's work still had to be done today."
       }
     ]

@@ -373,6 +373,19 @@ var _name_panel_visible_before_choices: bool = false
 var _choice_countdown_timer: Timer = null
 var _choice_countdown_row: HBoxContainer = null
 var _choice_countdown_bar: ProgressBar = null
+## Living-scene layer and held decisions (Claude prototype 2026-12-01).
+const STORY_PRESENCE := preload("res://scenes/fx/StoryPresence.gd")
+## A decision that is acted, not clicked: hold confirm (mouse, Enter, South).
+## A float holds every choice; a dictionary holds only the named indices.
+const HOLD_CHOICE_SECONDS := {
+	"arc_temptation_01": 1.6,
+	"arc_temptation_fallout": 1.8,
+	"cafe_listen_01": {0: 1.3},
+}
+var _story_presence: Control = null
+var _hold_tween: Tween = null
+var _hold_button: Button = null
+var _hold_bg_scale := Vector2.ONE
 var _choice_countdown_label: Label = null
 var _choice_countdown_deadline_msec: int = 0
 var _choice_countdown_total_msec: int = 0
@@ -879,6 +892,9 @@ func _build_ui():
 	_bg_img.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_bg_img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	_bg_img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_story_presence = STORY_PRESENCE.new()
+	_story_presence.name = "StoryPresence"
+	_bg_img.add_child(_story_presence)
 	var bg_grade_shader = load("res://assets/shaders/background_grade.gdshader")
 	if bg_grade_shader:
 		_story_bg_material = ShaderMaterial.new()
@@ -6537,6 +6553,7 @@ func _play_current_paragraph_audio(paragraph_index: int) -> void:
 		BGMPlayer.clear_ambience_immediate()
 	BGMPlayer.play_scene_paragraph_music(_current, _event_cg_id, paragraph_index)
 	AudioManager.play_scene_paragraph_cues(event_id, _event_cg_id, paragraph_index)
+	_pulse_presence_for_paragraph(event_id, paragraph_index)
 
 func _opening_background_id() -> String:
 	if _uses_first_savings_bank_overview():
@@ -8104,6 +8121,10 @@ func _living_reduced_motion() -> bool:
 		"reduce_motion", SaveManager.get_setting("reduced_motion", false)))
 
 func _configure_living_scene(event_override: Dictionary = {}) -> void:
+	if is_instance_valid(_story_presence):
+		# Light and air belong to a room photograph, never to a CG or an insert.
+		_story_presence.configure(
+			"" if not _event_cg_id.is_empty() else _event_background_id)
 	if not is_instance_valid(_living_scene):
 		return
 	if (_full_w19_reunion or _is_w53_network_scene() or _is_w57_medication_scene() \
@@ -9609,7 +9630,9 @@ func _show_choices():
 		_choice_box.add_child(group)
 		var base_text := str(ch.get("text", _tr("선택", "Choose")))
 		var perceived_text: String = _moral_perception_text(ch.get("text_if_moral", {}), base_text)
-		var btn = _make_choice_button(_fmt(perceived_text), i, display_n)
+		var hold_seconds := 0.0 if _read_only_replay \
+			else _hold_choice_seconds(str(_current.get("id", "")), i)
+		var btn = _make_choice_button(_fmt(perceived_text), i, display_n, hold_seconds)
 		group.add_child(btn)
 	if not _read_only_replay:
 		for i in choices.size():
@@ -9658,8 +9681,10 @@ func _start_story_choice_countdown_msec(
 	var timer_row := HBoxContainer.new()
 	timer_row.name = "StoryChoiceCountdown"
 	timer_row.add_theme_constant_override("separation", 14)
-	timer_row.custom_minimum_size = Vector2(0, 36)
+	timer_row.custom_minimum_size = Vector2(0, 24)
 	_choice_box.add_child(timer_row)
+	# The clock sits above the choices, dimmer than the hold ink beneath a choice.
+	_choice_box.move_child(timer_row, 0)
 	_choice_countdown_row = timer_row
 
 	_choice_countdown_bar = ProgressBar.new()
@@ -9668,16 +9693,14 @@ func _start_story_choice_countdown_msec(
 	_choice_countdown_bar.value = duration_seconds
 	_choice_countdown_bar.show_percentage = false
 	_choice_countdown_bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_choice_countdown_bar.custom_minimum_size = Vector2(0, 12)
+	# A thin ink line, not a game HUD bar.
+	_choice_countdown_bar.custom_minimum_size = Vector2(0, 3)
+	_choice_countdown_bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	var timer_track := StyleBoxFlat.new()
-	timer_track.bg_color = Color("#121820e6")
-	timer_track.border_color = Color("#59616dbf")
-	timer_track.set_border_width_all(1)
-	timer_track.set_corner_radius_all(4)
+	timer_track.bg_color = Color(Color(UIStyle.UI_INK_FOCUS), 0.12)
 	_choice_countdown_bar.add_theme_stylebox_override("background", timer_track)
 	var timer_fill := StyleBoxFlat.new()
-	timer_fill.bg_color = Color("#e0b35a")
-	timer_fill.set_corner_radius_all(4)
+	timer_fill.bg_color = Color(Color(UIStyle.UI_INK_FOCUS), 0.5)
 	_choice_countdown_bar.add_theme_stylebox_override("fill", timer_fill)
 	timer_row.add_child(_choice_countdown_bar)
 
@@ -9687,10 +9710,8 @@ func _start_story_choice_countdown_msec(
 	_choice_countdown_label.custom_minimum_size = Vector2(168, 0)
 	_choice_countdown_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_choice_countdown_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_register_story_font(_choice_countdown_label, "font_size", 17)
-	_choice_countdown_label.add_theme_color_override("font_color", Color("#f2c66d"))
-	if _font_bold:
-		_choice_countdown_label.add_theme_font_override("font", _font_bold)
+	_register_story_font(_choice_countdown_label, "font_size", 14)
+	_choice_countdown_label.add_theme_color_override("font_color", Color("#b8b4aa"))
 	timer_row.add_child(_choice_countdown_label)
 
 	_choice_countdown_timer = Timer.new()
@@ -9713,8 +9734,7 @@ func _tick_story_choice_countdown() -> void:
 			_choice_countdown_label.add_theme_color_override("font_color", Color("#ff7070"))
 			if is_instance_valid(_choice_countdown_bar):
 				var urgent_fill := StyleBoxFlat.new()
-				urgent_fill.bg_color = Color("#d94b4b")
-				urgent_fill.set_corner_radius_all(4)
+				urgent_fill.bg_color = Color("#d83f3f", 0.9)
 				_choice_countdown_bar.add_theme_stylebox_override("fill", urgent_fill)
 	if remaining <= 0.0:
 		var default_index := _choice_countdown_default_index
@@ -9820,12 +9840,13 @@ func _choice_follow_up_id(
 		return ""
 	return follow_up_id
 
-func _make_choice_button(text: String, idx: int, display_num: int = -1) -> Button:
+func _make_choice_button(text: String, idx: int, display_num: int = -1,
+		hold_seconds: float = 0.0) -> Button:
 	var btn = Button.new()
 	btn.focus_entered.connect(AudioManager.play_paper_focus)
 	var shown := display_num if display_num > 0 else idx + 1
 	btn.text = "  %s" % text
-	btn.custom_minimum_size = Vector2(0, 60)
+	btn.custom_minimum_size = Vector2(0, 52)
 	btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	var palette := _story_palette()
@@ -9834,17 +9855,26 @@ func _make_choice_button(text: String, idx: int, display_num: int = -1) -> Butto
 	var panel_border: Color = palette["panel_border"]
 	var focus_col: Color = palette["focus"]
 	var text_col: Color = palette["text"]
-	var normal = _story_panel_style(choice_bg, panel_border, 6, 18, 9, 3)
+	# Choices sit on the scene like a subtitle band, not an opaque web card:
+	# a dark translucent veil that keeps the moral palette's hue.
+	var veil := choice_bg.darkened(0.55)
+	veil.a = 0.52
+	var veil_focus := choice_hover.darkened(0.35)
+	veil_focus.a = 0.72
+	var normal = _story_panel_style(veil, panel_border, 6, 18, 9, 3)
 	var hover = normal.duplicate()
-	hover.bg_color = choice_hover
+	hover.bg_color = veil_focus
 	hover.border_color = focus_col
 	var focus = normal.duplicate()
-	focus.bg_color = choice_hover.lightened(0.05)
+	focus.bg_color = veil_focus
 	focus.border_color = focus_col
-	focus.set_border_width_all(2)
-	focus.border_width_left = 5
+	normal.set_border_width_all(0)
+	for lit in [hover, focus]:
+		lit.set_border_width_all(0)
+		lit.border_width_bottom = 2
+		lit.border_color = Color(UIStyle.UI_INK_FOCUS)
 	var pressed = normal.duplicate()
-	pressed.bg_color = choice_bg.darkened(0.14)
+	pressed.bg_color = veil_focus.darkened(0.2)
 	pressed.border_color = focus_col.darkened(0.12)
 	UIStyle.apply_ink_surface_depth(normal, 1, 0.32, 1)
 	UIStyle.apply_ink_surface_depth(hover, 2, 0.42, 1)
@@ -9864,9 +9894,108 @@ func _make_choice_button(text: String, idx: int, display_num: int = -1) -> Butto
 		btn.add_theme_font_override("font", _font)
 	UIStyle.apply_ink_text_depth(btn, "choice")
 	btn.mouse_entered.connect(btn.grab_focus)
-	btn.pressed.connect(_on_choice.bind(idx))
+	if hold_seconds > 0.0:
+		_arm_hold_choice(btn, idx, hold_seconds)
+	else:
+		btn.pressed.connect(_on_choice.bind(idx))
 	_bind_story_tactile_button(btn, 1.0)
 	return btn
+
+
+func _hold_choice_seconds(event_id: String, index: int) -> float:
+	var rule: Variant = HOLD_CHOICE_SECONDS.get(event_id, 0.0)
+	if rule is Dictionary:
+		return float((rule as Dictionary).get(index, 0.0))
+	return float(rule)
+
+
+## Held decision: the ink underline crosses the choice while the camera leans
+## in. Letting go returns both; finishing commits. Tests and auto-flows that
+## call _on_choice directly are unaffected.
+func _arm_hold_choice(btn: Button, idx: int, seconds: float) -> void:
+	btn.set_meta("hold_choice_seconds", seconds)
+	var ink := ColorRect.new()
+	ink.name = "HoldInk"
+	ink.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	ink.color = Color(UIStyle.UI_INK_FOCUS)
+	ink.anchor_left = 0.0
+	ink.anchor_right = 0.0
+	ink.anchor_top = 1.0
+	ink.anchor_bottom = 1.0
+	ink.offset_top = -3.0
+	ink.offset_bottom = 0.0
+	ink.offset_left = 0.0
+	ink.offset_right = 0.0
+	btn.add_child(ink)
+	btn.button_down.connect(_on_hold_choice_down.bind(btn, idx, seconds))
+	btn.button_up.connect(_on_hold_choice_up.bind(btn))
+
+
+func _on_hold_choice_down(btn: Button, idx: int, seconds: float) -> void:
+	if _transitioning or _story_scene_transition_active or _pending_after_result \
+			or not _showing_choices:
+		return
+	_cancel_hold_choice_tween()
+	var ink := btn.get_node_or_null("HoldInk") as ColorRect
+	if ink == null:
+		return
+	_hold_button = btn
+	_hold_bg_scale = _bg_img.scale
+	_bg_img.pivot_offset = _bg_img.size * 0.5
+	AudioManager.play("paper_handle", -6.0)
+	AudioManager._pulse_gamepad(0.12, 0.0, seconds)
+	_hold_tween = create_tween().set_parallel(true)
+	_hold_tween.tween_property(ink, "offset_right", btn.size.x, seconds)
+	_hold_tween.tween_property(_bg_img, "scale", _hold_bg_scale * 1.035, seconds) \
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	_hold_tween.chain().tween_callback(_complete_hold_choice.bind(btn, idx))
+
+
+func _on_hold_choice_up(btn: Button) -> void:
+	if _hold_button != btn or _hold_tween == null:
+		return
+	_cancel_hold_choice_tween()
+	_hold_button = null
+	AudioManager.stop_gamepad_vibration()
+	var ink := btn.get_node_or_null("HoldInk") as ColorRect
+	var back := create_tween().set_parallel(true)
+	if ink != null:
+		back.tween_property(ink, "offset_right", 0.0, 0.28).set_ease(Tween.EASE_OUT)
+	back.tween_property(_bg_img, "scale", _hold_bg_scale, 0.4) \
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+
+
+func _complete_hold_choice(btn: Button, idx: int) -> void:
+	_hold_tween = null
+	_hold_button = null
+	if not _showing_choices or not is_instance_valid(btn):
+		return
+	AudioManager.play("ink_decision", -4.0)
+	AudioManager._pulse_gamepad(0.55, 0.8, 0.18)
+	create_tween().tween_property(_bg_img, "scale", _hold_bg_scale, 0.7) \
+		.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
+	_on_choice(idx)
+
+
+func _cancel_hold_choice_tween() -> void:
+	if _hold_tween != null and _hold_tween.is_valid():
+		_hold_tween.kill()
+	_hold_tween = null
+
+
+func _pulse_presence_for_paragraph(event_id: String, paragraph_index: int) -> void:
+	if not is_instance_valid(_story_presence) or not _story_presence.has_preset():
+		return
+	var cues: Variant = BGMPlayer.scene_audio_contract(event_id, _event_cg_id).get("paragraph_cues", {})
+	if not (cues is Dictionary):
+		return
+	var raw: Variant = (cues as Dictionary).get(str(paragraph_index), [])
+	if not (raw is Array):
+		return
+	for cue in raw:
+		if cue is Dictionary and str((cue as Dictionary).get("sfx", "")).begins_with("phone"):
+			_story_presence.pulse_phone()
+			return
 
 ## 선택 결과에만 속하는 CG/배경은 선택 전에 스포일러하지 않는다.
 ## 선택 키가 이벤트 공통 결과 키보다 우선한다. 지연 CG는 해당 결과 문단까지 현재 장면을 유지한다.
