@@ -7989,7 +7989,9 @@ func _check_cross_locale_resume_rewind() -> void:
 	LocaleManager.set_language("ko")
 	_expect(SaveManager.load_game(TEST_SLOT),
 		"cross-locale StoryMode save could not be loaded")
-	if not await _spawn_loaded_story():
+	# Freeze the typewriter so a slow CI frame cannot finish the 19-character
+	# first paragraph before the rewind position is read.
+	if not await _spawn_loaded_story(true):
 		return
 	var korean_source_count := int(_story.call("_story_source_paragraph_count"))
 	_expect(korean_source_count != english_source_count,

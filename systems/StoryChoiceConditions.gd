@@ -20,7 +20,7 @@ static func blocked_line(choice: Dictionary) -> String:
 		"basis": return LocaleManager.ui("평균 단가를 고쳐 쓸 자리에 오늘 종가를 옮겨 적었다.", "He copied the closing price into the space for his new average cost.")
 		"exception": return LocaleManager.ui("밑줄은 손실 상한에서 끝났다. 뒷장의 단서는 그대로 접혀 있었다.", "His underline stopped at the loss cap. The page with the exception was still folded over.")
 		"prototype": return LocaleManager.ui("첫 화면을 그렸다. 그다음 화면으로 갈 길이 없었다.", "He drew the opening screen. There was no way to get to the next one.")
-		"sponsor": return LocaleManager.ui("약속은 팀장과 둘이서였다. 내 이름을 회의에 올려 줄 사람은 아직 없었다.", "Dinner was just him and the team lead. Nobody had offered to bring his name up at the meeting.")
+		"sponsor": return LocaleManager.ui("약속은 팀장과 둘이서였다. 자기 이름을 회의에 올려 줄 사람은 아직 없었다.", "Dinner was just him and the team lead. Nobody had offered to bring his name up at the meeting.")
 		"hyunsu_reply": return LocaleManager.ui("잘될 거라고 썼다가 현수가 보낸 말을 다시 읽었다. 지웠다.", "He typed that it would work out. Then he reread Hyunsu’s message and erased it.")
 		"ward_call": return LocaleManager.ui("주말 얘기를 꺼내려는데 입에서는 서류라는 말이 먼저 나왔다.", "He meant to bring up the weekend. The first words out of his mouth were about the papers.")
 		"quote": return LocaleManager.ui("견적을 다시 써 보다가 지난번에 보낸 금액을 그대로 남겼다.", "He started revising the quote. The figure from his last job was still there.")

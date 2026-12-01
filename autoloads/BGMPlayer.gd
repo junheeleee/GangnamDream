@@ -743,6 +743,8 @@ func play_scene_paragraph_music(ev: Dictionary, cg_id: String, paragraph_index: 
 			if _current_key != key:
 				enter_ambient_bed(0.0)
 	if key != "notebook":
+		if not _mood_cue_admitted(key):
+			return
 		play_punctuation(key)
 		if _current_key == key:
 			_story_score_year = GameState.get_run_year_index()
@@ -766,6 +768,36 @@ func play_scene_paragraph_music(ev: Dictionary, cg_id: String, paragraph_index: 
 		var lead := _player_b if _fade_target_key == key else _player_a
 		lead.seek(126.0)
 	_apply_notebook_gain()
+
+
+## 842 리뷰(곡 교체 줄이기): 일상 장면의 분위기 큐는 장면마다 새 곡으로 갈아타지
+## 않는다. 이미 곡이 흐르면 그 곡을 잇고, 곡이 없으면 한 달에 두 번까지만
+## 들어온다. 인물·연애·상실·결혼·수첩과 결정의 reckoning·경이의 wonder 큐는 항상 들어온다.
+const MOOD_CUE_KEYS: Array[String] = ["survival", "ambition", "crisis", "family"]
+const MOOD_CUE_STARTS_PER_MONTH := 2
+var _mood_cue_month: int = -1
+var _mood_cue_starts: int = 0
+
+func _mood_cue_admitted(key: String) -> bool:
+	if not key in MOOD_CUE_KEYS or _is_ending:
+		return true
+	if key == _current_key and _music_mode == "punctuation":
+		return true
+	var month_index := int((maxi(1, GameState.turn) - 1) / 4)
+	if month_index != _mood_cue_month:
+		_mood_cue_month = month_index
+		_mood_cue_starts = 0
+	var scoring := _music_mode == "punctuation" and _current_key in MOOD_CUE_KEYS \
+			and (_player_a.playing or _player_b.playing)
+	if scoring:
+		# 앞 장면의 분위기 곡을 그대로 잇는다. 인물 테마는 잇지 않는다.
+		return false
+	if _mood_cue_starts >= MOOD_CUE_STARTS_PER_MONTH:
+		if _music_mode == "punctuation" and not _current_key.is_empty():
+			enter_ambient_bed(0.8)
+		return false
+	_mood_cue_starts += 1
+	return true
 
 
 func _apply_notebook_gain() -> void:

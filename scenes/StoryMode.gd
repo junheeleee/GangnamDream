@@ -4263,8 +4263,8 @@ func _refresh_story_choice_language() -> void:
 			var choice: Dictionary = choices[choice_index]
 			var base_text := str(choice.get("text", _tr("선택", "Choose")))
 			var perceived: String = _moral_perception_text(choice.get("text_if_moral", {}), base_text)
-			var shown := int(button.get_meta("choice_display_num", choice_index + 1))
-			button.text = "  %02d  %s" % [shown, _fmt(perceived)]
+			# UI 재질 원칙: 선택지는 번호 접두 없이 말과 행동만 보인다(순서는 메타에 남는다).
+			button.text = "  %s" % _fmt(perceived)
 	if is_instance_valid(_choice_countdown_label) and _choice_countdown_deadline_msec > 0:
 		var remaining := maxf(
 			0.0, float(_choice_countdown_deadline_msec - Time.get_ticks_msec()) / 1000.0)
@@ -9824,7 +9824,7 @@ func _make_choice_button(text: String, idx: int, display_num: int = -1) -> Butto
 	var btn = Button.new()
 	btn.focus_entered.connect(AudioManager.play_paper_focus)
 	var shown := display_num if display_num > 0 else idx + 1
-	btn.text = "  %02d  %s" % [shown, text]
+	btn.text = "  %s" % text
 	btn.custom_minimum_size = Vector2(0, 60)
 	btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

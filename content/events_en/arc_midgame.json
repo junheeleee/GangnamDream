@@ -702,18 +702,18 @@
   {
     "id": "arc_gangnam_real_estate",
     "title": "Gangnam Property Prices",
-    "description": "Opened the real estate app.\n\nGangnam-gu apartments. The cheapest one at 1.7 billion. Then 2 billion, 2.5 billion, 3.5 billion.\n\nHe found the apartment building he remembered from Gangnam-daero on the map. His net assets today stood at {assets}. He swiped back and forth between the photographs and the prices.\n\nAcquisition tax, brokerage fees, and monthly maintenance sat below the photographs in smaller type. Liquidating investments had a cost, and life after the purchase still had to be funded.\n\nOnly now did he begin to calculate the difference between entering Gangnam and merely tapping one of those prices.",
+    "description": "Opened the real estate app.\n\nGangnam-gu apartments. The cheapest one at 1.7 billion. Then 2 billion, 2.5 billion, 3.5 billion.\n\nHe found the apartment building he remembered from Gangnam-daero on the map. His net assets today stood at {assets}. He swiped back and forth between the photographs and the prices.\n\nThe small print under the photos was only legible once he spread it with two fingers. Acquisition tax. Brokerage fee. Maintenance.",
     "choices": [
       {
-        "text": "Bookmarked the 1.7 billion one — this is the target.",
+        "text": "Bookmark the 1.7 billion one",
         "result_text": "Pinned it on the map. Eight minutes from Line 2. South-facing. 109 square meters.\n\nNo one stood in the photographed living room. For the first time, he calculated what could go inside it after liquidating assets and paying the taxes.\n\nOne listing remained in his saved folder. Vague Gangnam had become an address."
       },
       {
-        "text": "Closed the app — not reality yet.",
+        "text": "Close the app",
         "result_text": "He stopped halfway through the photos and closed the app.\n\nHis face showed in the dark screen. He could picture the living room down to the last detail, but couldn’t place himself in a chair there.\n\nHe set the phone face down. He could still recite the address."
       },
       {
-        "text": "Looked at the 2.5 billion one — if going once, go right.",
+        "text": "Open the 2.5 billion one",
         "result_text": "If it was going to happen once, do it properly. He enlarged the floor plan of the 2.5-billion listing.\n\nOne room could be Father's when he came to Seoul. Another could stay empty. The hand that had counted money finally placed people inside the number.\n\nThree billion won. Beneath the target written once more, the shape of a home appeared for the first time."
       }
     ]
@@ -1625,18 +1625,18 @@
   {
     "id": "arc_gangnam_real_estate_father_passed",
     "title": "Gangnam Property Prices",
-    "description": "Opened the real estate app.\n\nGangnam-gu apartments. The cheapest one at 1.7 billion. Then 2 billion, 2.5 billion, 3.5 billion.\n\nHe found the apartment building he remembered from Gangnam-daero on the map. His net assets today stood at {assets}. He swiped back and forth between the photographs and the prices.\n\nAcquisition tax, brokerage fees, and monthly maintenance sat below the photographs in smaller type. Liquidating investments had a cost, and life after the purchase still had to be funded.\n\nOnly now did he begin to calculate the difference between entering Gangnam and merely tapping one of those prices.",
+    "description": "Opened the real estate app.\n\nGangnam-gu apartments. The cheapest one at 1.7 billion. Then 2 billion, 2.5 billion, 3.5 billion.\n\nHe found the apartment building he remembered from Gangnam-daero on the map. His net assets today stood at {assets}. He swiped back and forth between the photographs and the prices.\n\nThe small print under the photos was only legible once he spread it with two fingers. Acquisition tax. Brokerage fee. Maintenance.",
     "choices": [
       {
-        "text": "Bookmarked the 1.7 billion one — this is the target.",
+        "text": "Bookmark the 1.7 billion one",
         "result_text": "Pinned it on the map. Eight minutes from Line 2. South-facing. 109 square meters.\n\nNo one stood in the photographed living room. For the first time, he calculated what could go inside it after liquidating assets and paying the taxes.\n\nOne listing remained in his saved folder. Vague Gangnam had become an address."
       },
       {
-        "text": "Closed the app — not reality yet.",
+        "text": "Close the app",
         "result_text": "He stopped halfway through the photos and closed the app.\n\nHis face showed in the dark screen. He could picture the living room down to the last detail, but couldn’t place himself in a chair there.\n\nHe set the phone face down. He could still recite the address."
       },
       {
-        "text": "Looked at the 2.5 billion one — if going once, go right.",
+        "text": "Open the 2.5 billion one",
         "result_text": "If it was going to happen once, do it properly. He enlarged the floor plan of the 2.5-billion listing.\n\nHis finger stopped over one room. Once, he would have imagined it as Father's room when he came to Seoul. Father could not come now. Nor could he immediately fill the blank with someone else's name.\n\nThree billion won. Beneath the target written once more, the shape of a home appeared alongside one room he would leave empty."
       }
     ]

@@ -42,10 +42,122 @@ var font_regular:  Font = null
 var font_semibold: Font = null
 var font_bold:     Font = null
 
+# ── UI 재질 (DECISIONS 2026-12-01, UI_ART_DIRECTION 재질 원칙) ─────
+# 패널·버튼은 배경과 같은 종이 입자를 입는다. 셰이더는 글자·아이콘·그림을
+# 건드리지 않고 스타일박스 면과 테두리에만 결을 준다. 모서리는 종이 가장자리처럼
+# 거의 각지게 둔다. 원본 질감이 생기면 이 한 곳에서 교체한다.
+const UI_MATERIAL_SHADER := preload("res://assets/shaders/ui_material.gdshader")
+const UI_MATERIAL_MAX_RADIUS := 2
+const UI_INK_FOCUS := "#e9dfc6"
+const UI_MATERIAL_STYLE_NAMES: Array[String] = [
+	"panel", "normal", "hover", "pressed", "focus", "disabled", "hover_pressed",
+	"normal_mirrored", "hover_mirrored", "pressed_mirrored", "disabled_mirrored"]
+const UI_ACTIVITY_SCENE_HINTS: Array[String] = [
+	"Casino", "Holdem", "Blackjack", "Baccarat", "Roulette", "Slot", "BigWheel",
+	"DaiSai", "RaceTrack", "TradingFloor", "Aruba"]
+var _paper_material: ShaderMaterial = null
+var _activity_material: ShaderMaterial = null
+
 # ── 초기화 ───────────────────────────────────────────────────────
 func _ready():
 	_load_fonts()
 	call_deferred("_bind_locale_font_route")
+	_paper_material = ShaderMaterial.new()
+	_paper_material.shader = UI_MATERIAL_SHADER
+	_activity_material = ShaderMaterial.new()
+	_activity_material.shader = UI_MATERIAL_SHADER
+	_activity_material.set_shader_parameter("fiber_amount", 0.0)
+	_activity_material.set_shader_parameter("blotch_amount", 0.03)
+	_activity_material.set_shader_parameter("grain_amount", 0.06)
+	get_tree().node_added.connect(_on_ui_node_added)
+
+## 패널·버튼이 트리에 들어오면 재질을 입힌다. 스타일 덮어쓰기는 보통 add_child
+## 앞뒤로 섞여 있으므로 지연 호출과 theme_changed에서 모서리를 다시 맞춘다.
+func _on_ui_node_added(node: Node) -> void:
+	if not (node is Button or node is Panel or node is PanelContainer):
+		return
+	var control := node as Control
+	if not control.has_meta("ui_material_watch"):
+		control.set_meta("ui_material_watch", true)
+		control.theme_changed.connect(_normalize_ui_corners_by_id.bind(control.get_instance_id()))
+	# Pass the id: a node freed before the deferred call must not reach a typed
+	# Control parameter (Godot reports that as an error on stderr).
+	call_deferred("_apply_ui_material_by_id", control.get_instance_id())
+
+func _apply_ui_material_by_id(instance_id: int) -> void:
+	var object := instance_from_id(instance_id)
+	if object is Control:
+		_apply_ui_material(object as Control)
+
+func _apply_ui_material(control: Control) -> void:
+	if not is_instance_valid(control) or control.has_meta("ui_material_skip"):
+		return
+	if control.material == null:
+		control.material = _activity_material if _in_activity_scene() else _paper_material
+		control.set_meta("ui_material_family", "activity" if _in_activity_scene() else "paper")
+	_normalize_ui_corners(control)
+
+func _normalize_ui_corners_by_id(instance_id: int) -> void:
+	var object := instance_from_id(instance_id)
+	if object is Control:
+		_normalize_ui_corners(object as Control)
+
+func _normalize_ui_corners(control: Control) -> void:
+	if not is_instance_valid(control) or control.has_meta("ui_material_skip"):
+		return
+	for style_name in UI_MATERIAL_STYLE_NAMES:
+		if not control.has_theme_stylebox_override(style_name):
+			continue
+		var box := control.get_theme_stylebox(style_name)
+		if box is StyleBoxFlat:
+			var flat := box as StyleBoxFlat
+			if flat.has_meta("ui_material_shaped"):
+				continue
+			flat.set_meta("ui_material_shaped", true)
+			for corner in 4:
+				if flat.get_corner_radius(corner) > UI_MATERIAL_MAX_RADIUS:
+					flat.set_corner_radius(corner, UI_MATERIAL_MAX_RADIUS)
+			if control is Button and not _in_activity_scene():
+				_shape_paper_button_box(flat, style_name)
+
+## 평면 웹 버튼의 1px 테두리를 걷고 종이 탭처럼 아랫변 그림자만 남긴다.
+## 포커스는 같은 대상에 찍는 잉크 밑줄이다(호버와 포커스는 같은 대상).
+func _shape_paper_button_box(flat: StyleBoxFlat, style_name: String) -> void:
+	if style_name == "focus" or style_name == "hover":
+		var bordered := flat.border_width_left > 0 or flat.border_width_top > 0 \
+				or flat.border_width_right > 0 or flat.border_width_bottom > 0
+		if style_name == "hover" and not bordered:
+			return
+		flat.border_color = Color(UI_INK_FOCUS)
+		flat.border_width_left = 0
+		flat.border_width_top = 0
+		flat.border_width_right = 0
+		flat.border_width_bottom = 2
+		return
+	var uniform_thin := flat.border_width_left <= 1 and flat.border_width_top <= 1 \
+			and flat.border_width_right <= 1 and flat.border_width_bottom <= 1
+	if not uniform_thin:
+		return
+	flat.border_width_left = 0
+	flat.border_width_top = 0
+	flat.border_width_right = 0
+	flat.border_width_bottom = 1
+	flat.border_color = flat.bg_color.darkened(0.55)
+	if flat.bg_color.a > 0.05 and flat.bg_color.get_luminance() < 0.12:
+		flat.bg_color = flat.bg_color.lightened(0.05)
+
+func _in_activity_scene() -> bool:
+	var scene := get_tree().current_scene
+	if scene == null:
+		return false
+	var path := scene.scene_file_path
+	for hint in UI_ACTIVITY_SCENE_HINTS:
+		if path.contains(hint):
+			return true
+	return false
+
+func ui_material_for(family: String = "paper") -> ShaderMaterial:
+	return _activity_material if family == "activity" else _paper_material
 
 func _load_fonts():
 	font_regular  = FontKit.ui_regular()
