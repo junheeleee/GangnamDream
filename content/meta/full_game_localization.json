@@ -74224,8 +74224,8 @@
         "target_sha256": "88a3ab01da502fd8c9f06cced9f19ca26a1e29616165a96c128a91d919bee893"
       },
       "events:arc_father_quiet_call:/choices/0/text": {
-        "source_sha256": "b254af3f7b5adb960b1123efe1cd1ac4811a172b5e193e7837196e95c4c4affe",
-        "target_sha256": "4ec3f6d4e628b41ee6e75e4e147a07b9510c893b7559db6943a5ea479ad428e6"
+        "source_sha256": "5cf4530101ec0283bc7d93ad216e63044b6e347fb2e94ba34cdf72ed0c3a11cd",
+        "target_sha256": "05613ff10339cde0d732e09ffd02d8bba0621bb7b30861149535a0b75b8ad6e5"
       },
       "events:arc_father_quiet_call:/choices/1/result_text": {
         "source_sha256": "e62b4e3932b8098e700555ea8b7dab43d6fc7112d80f266fcd3877d7c34225c6",
@@ -74240,8 +74240,8 @@
         "target_sha256": "c76468df1955b443d68521b68f0e84d3c1abff92056a733a0b5a932bbfbd4b19"
       },
       "events:arc_father_quiet_call:/choices/2/text": {
-        "source_sha256": "6dca94043b521a8b1531dd1589a2b21c83e93b32c85b8469aafa400c356fe684",
-        "target_sha256": "0a8574e2b3a0079a2904083a03dfda8bb86f3d911b98efc4fd47c2f075414717"
+        "source_sha256": "cde23a902ac3dc7fab7ab0f0eab8dfb2f52a8d9b0c0b49217b608454690910c1",
+        "target_sha256": "d41f1b6db6b7e16be2d8835284d6f0522e82e7575f4c5e4d8d1f7b41c6f5e64e"
       },
       "events:arc_father_quiet_call:/description": {
         "source_sha256": "b7dd38ef004265f806e66c468c0bafebe2e99fb46bc38e445e2a62f42e9826d2",
@@ -127738,8 +127738,8 @@
         "target_sha256": "0c633b2b4404aad11b4561799bddeb57d4cf7324f74e1744e4114efab9f74f23"
       },
       "events:arc_father_quiet_call:/choices/0/text": {
-        "source_sha256": "b254af3f7b5adb960b1123efe1cd1ac4811a172b5e193e7837196e95c4c4affe",
-        "target_sha256": "4f9057d4128acfa5c0a59339942756a4026706625a1f7240675bf9f18c87b958"
+        "source_sha256": "5cf4530101ec0283bc7d93ad216e63044b6e347fb2e94ba34cdf72ed0c3a11cd",
+        "target_sha256": "bbcd292c03643852c2562ab0f1065e905823ac9c4465e4b6439996b2f647c233"
       },
       "events:arc_father_quiet_call:/choices/1/result_text": {
         "source_sha256": "e62b4e3932b8098e700555ea8b7dab43d6fc7112d80f266fcd3877d7c34225c6",
@@ -127754,8 +127754,8 @@
         "target_sha256": "8acb6050096e7efa1c904032aa5a08a9047af612e8aaa1ca4132eabb5b173044"
       },
       "events:arc_father_quiet_call:/choices/2/text": {
-        "source_sha256": "6dca94043b521a8b1531dd1589a2b21c83e93b32c85b8469aafa400c356fe684",
-        "target_sha256": "c569a53966f07b2494e7093c5a707bb501d9d274d1d7ce02e9f2caac3808a063"
+        "source_sha256": "cde23a902ac3dc7fab7ab0f0eab8dfb2f52a8d9b0c0b49217b608454690910c1",
+        "target_sha256": "c39a4d5e4d35d383405857bcacfff4271ebb380ba6f6ea34c5d8e37b72554dbc"
       },
       "events:arc_father_quiet_call:/description": {
         "source_sha256": "b7dd38ef004265f806e66c468c0bafebe2e99fb46bc38e445e2a62f42e9826d2",
@@ -187908,8 +187908,8 @@
         "target_sha256": "4e83204e00dec1ba0fe459ea8667a58ffd60409f9c49e4fb4f2d36dd56065338"
       },
       "events:arc_father_quiet_call:/choices/0/text": {
-        "source_sha256": "b254af3f7b5adb960b1123efe1cd1ac4811a172b5e193e7837196e95c4c4affe",
-        "target_sha256": "19b7ac2489e0ca24d5937d32701cfe0ae75403e173e5faad60927078c6afc79f"
+        "source_sha256": "5cf4530101ec0283bc7d93ad216e63044b6e347fb2e94ba34cdf72ed0c3a11cd",
+        "target_sha256": "3d500f3290617917b27f46222c4aa00f3807c66ed4edf4e6756903407d7beaa2"
       },
       "events:arc_father_quiet_call:/choices/1/result_text": {
         "source_sha256": "e62b4e3932b8098e700555ea8b7dab43d6fc7112d80f266fcd3877d7c34225c6",
@@ -187924,8 +187924,8 @@
         "target_sha256": "f08b0efc7e86a17e5d65fc19f2ab34c6dd088f4c32be02ca89c32627e764379a"
       },
       "events:arc_father_quiet_call:/choices/2/text": {
-        "source_sha256": "6dca94043b521a8b1531dd1589a2b21c83e93b32c85b8469aafa400c356fe684",
-        "target_sha256": "719ba7e1ef02ecaacb9aef128b6052706ba803d94a4dfb121509fb1b69448c2b"
+        "source_sha256": "cde23a902ac3dc7fab7ab0f0eab8dfb2f52a8d9b0c0b49217b608454690910c1",
+        "target_sha256": "e9211bcce1cbf27c80a2d4448e8ad93f39fa65cd4f9c11999034687a3c717234"
       },
       "events:arc_father_quiet_call:/description": {
         "source_sha256": "b7dd38ef004265f806e66c468c0bafebe2e99fb46bc38e445e2a62f42e9826d2",
@@ -236189,7 +236189,7 @@
       }
     }
   },
-  "accepted_sha256": "34d27049add36b8b658ad51116dc17b736a6b242afdb0ae6663d4bfdaf5d4d2f",
+  "accepted_sha256": "59b836cef175c9286f7babfc8831a17bfe0d40c3d867aaca5d1c5fd792294060",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {

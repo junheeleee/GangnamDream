@@ -194,7 +194,7 @@
     },
     "choices": [
       {
-        "text": "Swallow the words: \"When I get to Gangnam, you'll be the first one I call.\"",
+        "text": "\"When I get to Gangnam, you'll be the first one I call.\" — almost says it, then stops",
       "result_text": "Without ever saying the words, {name} presses the end-call button."
       },
       {
@@ -202,7 +202,7 @@
         "result_text": "\"Get some sleep, Dad.\"\n\nAfter his father answers, \"Yeah,\" {name} ends the call first."
       },
       {
-        "text": "\"Dad, how have you been?\"",
+        "text": "\"Dad, how have you been?\" — asks more",
         "result_text": "\"Oh, same as usual,\" his father says. \"You?\"\n\n{name} laughs and says, \"Same here.\" His father gives a brief laugh on the other end."
       }
     ]
