@@ -9678,6 +9678,8 @@ func _start_story_choice_countdown_msec(
 	timer_row.add_theme_constant_override("separation", 14)
 	timer_row.custom_minimum_size = Vector2(0, 24)
 	_choice_box.add_child(timer_row)
+	# The clock sits above the choices, dimmer than the hold ink beneath a choice.
+	_choice_box.move_child(timer_row, 0)
 	_choice_countdown_row = timer_row
 
 	_choice_countdown_bar = ProgressBar.new()
@@ -9693,7 +9695,7 @@ func _start_story_choice_countdown_msec(
 	timer_track.bg_color = Color(Color(UIStyle.UI_INK_FOCUS), 0.12)
 	_choice_countdown_bar.add_theme_stylebox_override("background", timer_track)
 	var timer_fill := StyleBoxFlat.new()
-	timer_fill.bg_color = Color(Color(UIStyle.UI_INK_FOCUS), 0.85)
+	timer_fill.bg_color = Color(Color(UIStyle.UI_INK_FOCUS), 0.5)
 	_choice_countdown_bar.add_theme_stylebox_override("fill", timer_fill)
 	timer_row.add_child(_choice_countdown_bar)
 

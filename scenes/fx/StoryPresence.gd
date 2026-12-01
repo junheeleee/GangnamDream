@@ -11,12 +11,14 @@ const PRESETS := {
 	"goshiwon_room": {
 		# Desk lamp bulb and its pool on the desk; the phone lies by the charger.
 		"lamp": {"uv": Vector2(0.773, 0.628), "radius": 250.0,
-			"color": Color("#f0d18a"), "alpha": 0.20},
+			"color": Color("#f0d18a"), "alpha": 0.30},
 		"pool": {"uv": Vector2(0.735, 0.835), "radius": 210.0,
-			"color": Color("#f0d2a0"), "alpha": 0.10},
+			"color": Color("#f0d2a0"), "alpha": 0.16},
 		"dust": {"uv": Vector2(0.755, 0.735), "extent": Vector2(70.0, 80.0)},
-		"phone": {"uv": Vector2(0.768, 0.878), "radius": 150.0,
-			"color": Color("#8fc7ff"), "alpha": 0.55},
+		# The phone lies below the dialogue panel; its light spills up onto the
+		# charger and wall, which stay visible above the panel.
+		"phone": {"uv": Vector2(0.79, 0.79), "radius": 190.0,
+			"color": Color("#8fc7ff"), "alpha": 0.75},
 	},
 }
 
@@ -68,8 +70,8 @@ func pulse_phone() -> void:
 	_phone_tween = create_tween()
 	for i in 2:
 		_phone_tween.tween_property(_phone, "modulate:a", peak, 0.08)
-		_phone_tween.tween_property(_phone, "modulate:a", peak * 0.35, 0.32)
-	_phone_tween.tween_property(_phone, "modulate:a", 0.0, 1.4)
+		_phone_tween.tween_property(_phone, "modulate:a", peak * 0.45, 0.45)
+	_phone_tween.tween_property(_phone, "modulate:a", 0.0, 2.6)
 
 
 func _process(delta: float) -> void:
