@@ -5,7 +5,7 @@
     "description": "It was two in the morning in the goshiwon's shared kitchen.\n\n{name} came out to get something from the fridge and found Hyunsu there.\n\nHyunsu had spent four years studying for the civil service exam. Usually he had his earphones in and a lecture playing. Tonight he'd torn open a pack of instant noodles and was just staring out the window.\n\n{name} put some water on to boil. “Not studying tonight?” Hyunsu turned. His eyes were a little red.\n\n“What about you, hyung?” Hyunsu still spoke to him as you would to an older brother. “Do you really think you'll get to three billion won?”",
     "choices": [
       {
-        "text": "\"Of course. What's the alternative?\" — with conviction",
+        "text": "\"Of course. What's the alternative?\"",
         "result_text": "\"I guess that's enough then.\" Hyunsu started eating his ramyeon again — like he'd confirmed something.\n\nThat night, they both ate in silence. The only sound in the kitchen was the hum of the refrigerator."
       },
       {
@@ -13,7 +13,7 @@
         "result_text": "Hyunsu smiled. \"That's somehow scarier to hear.\"\n\nA short silence. A car passed outside. The ramyeon had gone soggy, but neither of them touched it."
       },
       {
-        "text": "\"What about you? Do you think you'll make it?\" — turning it back on him",
+        "text": "\"What about you? Do you think you'll make it?\"",
         "result_text": "Hyunsu was quiet for a while. \"...I don't know. And that's what scares me most.\"\n\nThey ate ramyeon together without another word. It was a strangely comfortable silence."
       }
     ]
@@ -65,15 +65,15 @@
     "description": "4 PM. The manager called {name} in.\n\n\"You seem a little unfocused lately.\"\n\n{name} had checked a stock app during the morning meeting. Just for a second, or so he thought.\n\nThe manager didn't bring it up directly. Just asked, \"How are things? Work isn't too much, is it?\"\n\nHe needed the paycheck here. And he needed to make money over there.\nWas it actually possible to do both at the same time?",
     "choices": [
       {
-        "text": "\"Sorry. I'll get my head straight.\" — commit to the job",
+        "text": "\"Sorry. I'll get my head straight.\"",
         "result_text": "The manager nodded and sent him back. On the way to his desk, {name} turned off notifications from the stock app.\n\nWhether this was the right call, or just another missed opportunity — he wouldn't know until the end of the day."
       },
       {
-        "text": "Come clean — \"I've been studying something on my own.\"",
+        "text": "\"I've been studying something on my own.\"",
         "result_text": "The manager's expression shifted. \"Oh really? What kind of studying?\"\n\nThe conversation went longer than expected. Turns out the manager was also interested in stocks. An unexpected turn. Whether this would help or come back to bite him was still unknown."
       },
       {
-        "text": "\"I've just been a little tired. I'll be more careful.\" — deflect",
+        "text": "\"I've just been a little tired. I'll be more careful.\"",
         "result_text": "The manager let him go with an unreadable expression. {name} sat back down and slipped his phone into the desk drawer.\n\nHow long could this double life continue? He pushed that answer to tomorrow."
       }
     ]
@@ -84,11 +84,11 @@
     "description": "At lunch, an old laugh met {name} as soon as he opened the restaurant door. A face from his high-school class. Back then they had worn the same uniform and waited for the same final bell. He remembered them starting from the same line.\n\nHis classmate sat among colleagues in a crisp suit, choosing dishes and calling the server with the ease of someone who belonged. {name} held a meal ticket for one.\n\nTheir eyes met. The laughter at the other table stopped half a beat late. In the clink of a spoon against a bowl, both men calculated whether to acknowledge each other.",
     "choices": [
       {
-        "text": "Walk over warmly — \"Hey, long time no see.\"",
+        "text": "\"Hey, long time no see.\"",
         "result_text": "\"Hey. Long time no see.\"\n\nHis classmate stood at once and shook his hand. \"What are you doing these days?\" As {name} answered, the man's eyes flicked toward his employee badge and back. \"I see. That's great.\" The response was quick and impeccably polite.\n\nHe returned to his colleagues, and their laughter soon resumed. A thin skin formed over the cooling soup in front of {name}. He could not tell which phrase had held less: \"long time no see\" or \"that's great.\""
       },
       {
-        "text": "Pretend not to see him — find a corner seat",
+        "text": "Pretend not to see him",
         "result_text": "{name} chose a corner seat and turned his back. Each time the laughter rose across the room, his spoon paused. The stainless-steel cup held a tiny, warped reflection of the other table.\n\nHe left half his meal and stood. No one called his name on the walk to the register.\n\nOutside, the sunlight was harsh. Even after the restaurant door closed, he could not decide whether pretending not to see had been a choice or an escape."
       },
       {
@@ -111,7 +111,7 @@
         "result_text": "Even after calling, {name} did not give the amount. \"Things have been going pretty well lately.\"\n\nHis father was quiet for a moment. \"That's good. I'm glad.\" He offered neither congratulations nor warnings. Instead he asked whether {name} had eaten.\n\nAfter the call, he opened the figures again. The value hadn't changed, but it felt a little less like a number he held alone."
       },
       {
-        "text": "Set the next target immediately — 500 million.",
+        "text": "Write 500 million won in the notebook",
         "result_text": "On paper, {name} wrote 500,000 won, 50 million won, then 500 million won. The next box held 3 billion won. Arrows between them made a staircase.\n\nInstead of marking 50 million as a victory, he underlined it and began calculating the next step. The pleasure had nowhere to linger.\n\nAn impossible wall had divided into several ledges. The 3 billion won on the top step pressed against the edge of the paper."
       }
     ]
@@ -122,11 +122,11 @@
     "description": "After eleven that night, Hyunsu called.\n\n\"Hyung, I'm leaving the goshiwon.\"\n\nHe had boxed up his exam books. By day he would attend an accounting career course; in the evening he would help enter ledgers at a small tax accountant's office. A keyboard clicked beyond the phone, followed by a printer feeding out a page.\n\nThe timetable that had ruled four years of his life was gone. For the first time, though, tomorrow had entered his voice.\n\n\"I don't know if I'll be good at it. But this time, I chose it.\"",
     "choices": [
       {
-      "text": "\"Good. If you chose it, give it a real try.\" — encourage him",
+      "text": "\"Good. If you chose it, give it a real try.\"",
       "result_text": "Hyunsu let out a short breath on the other end, almost a laugh.\n\n\"You take care too, hyung. Not only when things go well.\"\n\nAfter the call, {name} held the dark screen a while. Two people who had met in the same goshiwon now had different tomorrows."
       },
       {
-        "text": "\"Do you have anything in mind?\" — curious",
+        "text": "\"Do you have anything in mind?\"",
         "result_text": "\"Accounting. It was my major, remember?\" Hyunsu said. \"I thought it only existed on my diploma. I'm going to try using it again.\"\n\nIt was not strange. It was the first time Hyunsu had spoken about himself in the future tense. {name} listened longer to the keyboard beyond the phone."
       },
       {
@@ -194,7 +194,7 @@
     },
     "choices": [
       {
-        "text": "\"When I get to Gangnam, you'll be the first one I call.\" — almost says it, then stops",
+        "text": "Swallow the words: \"When I get to Gangnam, you'll be the first one I call.\"",
       "result_text": "Without ever saying the words, {name} presses the end-call button."
       },
       {
@@ -202,7 +202,7 @@
         "result_text": "\"Get some sleep, Dad.\"\n\nAfter his father answers, \"Yeah,\" {name} ends the call first."
       },
       {
-        "text": "\"Dad, how have you been?\" — asks more",
+        "text": "\"Dad, how have you been?\"",
         "result_text": "\"Oh, same as usual,\" his father says. \"You?\"\n\n{name} laughs and says, \"Same here.\" His father gives a brief laugh on the other end."
       }
     ]
@@ -256,11 +256,11 @@
     "description": "About a month after the result, a message arrived from Hyunsu.\n\n\"Hyung. Everyone says I can just try again. That's the part that scares me most.\"\n\nA photo of his desk followed. The worn administrative law book leaned shut against the wall. The space where it had lived was an empty square.\n\n{name} wrote a reply, then erased it. Comfort felt too light. Advice came too soon.",
     "choices": [
       {
-      "text": "\"Failing the exam doesn't erase the years you gave it.\" — reply",
+      "text": "\"Failing the exam doesn't erase the years you gave it.\"",
       "result_text": "The read mark appeared. Much later came a reply. \"I still don't know what those years are worth.\"\n\n{name} could not tell whether it helped. But Hyunsu's reply had the word \"still\" in it."
       },
       {
-        "text": "\"What are you going to do next?\" — ask realistically",
+        "text": "\"What are you going to do next?\"",
       "result_text": "\"I don't know. For the first time, I really don't know.\"\n\n{name} did not press further. Their silence remained in the message window, without demanding that either of them turn it into an answer."
       },
       {
@@ -275,7 +275,7 @@
     "description": "It was his first solo trip to Gangnam.\n\nHis first glimpse of Gangnam had been a bus-stop ad the day he arrived in Seoul.\n[A city where your place is waiting.]\nToday he'd taken the subway here on his own.\n\nAt a café he saw the price of an Americano. 9,000 won. He ordered one anyway.\n\nThrough the window he watched people in good clothes hurry past without looking at one another.\n\n{name} took a sip. Was getting here the point? Or did he want to be one of the people outside?",
     "choices": [
       {
-        "text": "\"I will be back here.\" — a silent promise",
+        "text": "\"I will be back here.\"",
         "result_text": "He finished his coffee and left. On the subway home he set a photo of the Gangnam street as his lock screen.\n\nNow he'd see it every day."
       },
       {
@@ -294,7 +294,7 @@
     "description": "He kept wondering when the money he had entrusted to Jaehyuk would come back.\n\nStill no word about the payout today. Maybe he was busy. That thought brought a moment of relief.\n\nAnd yet. Why does he keep checking his phone?\n\nHe taps Jaehyuk's name in KakaoTalk.\n{name} touches the empty message field, then pulls his hand away without typing anything.\n\nThe money put in keeps cycling as a number in his head.",
     "choices": [
       {
-        "text": "\"Hey Jaehyuk, how's everything?\" — reach out first",
+        "text": "\"Hey Jaehyuk, how's everything?\"",
         "result_text": "No read receipt appeared. One hour. Three hours.\n\n{name} put the phone face-down and tried doing something else. It didn't really work."
       },
       {
@@ -339,7 +339,7 @@
       "result_text": "There was nothing to say. Or perhaps too much. {name} wrote several lines, erased them all, and turned off the screen.\n\nOne unanswered message remained in the notification panel until morning."
       },
       {
-      "text": "\"Where have you been? What are you doing?\" — ask",
+      "text": "\"Where have you been? What are you doing?\"",
         "result_text": "Much later came a reply. \"I sleep in the day. In the evening I sort receipts at a company run by someone I know. Just trying to look at numbers again.\"\n\nA calculator emoji ended the sentence. Small as it was, it looked like the first mark on an empty timetable."
       },
       {
@@ -354,7 +354,7 @@
     "description": "It was past midnight. When the room light went out, only the spreadsheet remained. The laptop fan turned softly; the cursor blinked in the same total-assets cell.\n\n{name} stopped midway through typing three billion won into the target column. At the beginning, the number had been so large it felt weightless. Now it held the housing-cost figures and projected rates of return in his spreadsheet, and the blinking total-assets cell.\n\nStill, it did not feel real. The longer {name} stared, the more meaning drained away until only commas and zeroes remained. Was the goal getting closer, or was {name} disappearing inside the number?",
     "choices": [
       {
-        "text": "Reopened the plan — go back to the numbers",
+        "text": "Open the plan again",
         "result_text": "The plan is sound, he wrote. The figures are real. Feelings are noise in the calculation. {name} began filling the empty cells one by one.\n\nChange the rate of return and the arrival date moved. Cut living costs and the line climbed a little. Inside the screen, everything had a cause and an effect.\n\nAt two in the morning, his wrist had stiffened by the time he closed the final cell. The plan was more precise. The space for why he had begun had not widened at all."
       },
       {
@@ -378,15 +378,15 @@
     },
     "choices": [
       {
-      "text": "Open the window — listen to this neighborhood.",
+      "text": "Open the window",
       "result_text": "A car passed in the distance. Somewhere, an entrance door shut. Other people's lives entered like a thin current of air.\n\nIt was not bad. These were the sounds {name} had chosen."
       },
       {
-        "text": "Think of the goshiwon — a strange feeling.",
+        "text": "Think back to the goshiwon room",
       "result_text": "Could that cramped room truly be missed? It had been hard, yet the signs of other people had vanished with it.\n\n{name} remembered the last words shared with Hyunsu. Perhaps what he missed was not the room, but the time left there."
       },
       {
-        "text": "Set up the desk first — let's get to work.",
+        "text": "Set up the desk first",
       "result_text": "He unfolded the desk and connected the laptop. Its light cast his first shadow on the empty wall.\n\nNew space. New routine. From the first night, {name} decided to fill this room's hours with work."
       }
     ]
@@ -397,15 +397,15 @@
     "description": "His net worth had reached 100 million won. The figure was {assets}. {cash_position}. Outstanding loans: {debt}. {name} read the figures again, closed the statement, and opened his contacts.\n\nHe wanted to tell someone. His parents would first ask whether he had done anything dangerous. With a friend, he would probably lower the amount before saying it, afraid it might sound like boasting. Yet he could not immediately think how many friends were still close enough to worry about.\n\nHis thumb drifted over the names. He pressed none of them and turned off the screen. In the black glass, the number vanished and left only his face.",
     "choices": [
       {
-        "text": "Call his father, just to hear his voice.",
+        "text": "Call Dad",
         "result_text": "{name} called his father and never mentioned the money.\n\n\"Minjun.\" The pleasure in his father's voice came first. They talked about the weather, meals, and his mother's knee. Nothing important was said; {name} laughed quietly in the right places.\n\nAfter the call, 100 million won was still a number he had shared with no one. But another person's voice had occupied the room a moment ago. That alone made it easier to breathe."
       },
       {
-        "text": "Keep the news to himself.",
+        "text": "Tell no one",
         "result_text": "The number was his. It needed neither explanation nor witness. {name} closed his contacts and reopened the spreadsheet.\n\nHe marked the 100-million-won cell and entered the next target. The cursor moved right without hesitation. He had begun alone; celebrating alone should be natural too.\n\nAs the night deepened, that sentence grew smoother. No one's name remained in it."
       },
       {
-        "text": "Have a can of beer at the convenience store. A toast to himself.",
+        "text": "Crack open a can of beer at the convenience store",
         "result_text": "{name} sat in a plastic chair outside the convenience store and opened a beer. Foam flecked the back of his hand. He raised his can a little toward the net-worth figure on his phone.\n\nPeople passed with umbrellas and grocery bags. None of them knew someone here had reached 100 million won today. The beer was warmer than he expected.\n\nWhen the can was empty, he turned off the screen. The celebration was over, but the crush of aluminum sounded unusually loud."
       }
     ]
@@ -416,11 +416,11 @@
     "description": "The printed resignation was a single sheet of paper. Months of commutes, late nights, and cold lunches folded beneath one signature line. When {name} offered it across the table, his manager looked at the page, then at him.\n\n\"Why so suddenly?\"\n\nInvesting. Three billion won. The five-year plan. Any starting point would sound less like reality than an excuse inside this meeting room. {name} held down one corner of the page.\n\n\"Personal reasons.\"\n\nHis manager waited, then said, \"I see.\" The stamp made a small sound under the fluorescent lights. A decision meant to change his life was quieter than he expected.",
     "choices": [
       {
-        "text": "\"I'm sorry for the short notice.\" — left on good terms",
+        "text": "\"I'm sorry for the short notice.\"",
         "result_text": "{name} completed every line of the handover document. On his last day, the team placed a small cake on his desk. It had no candles, only plastic forks stuck into paper plates.\n\n\"I hope it works out,\" someone said. He smiled without ever explaining what he was leaving to do.\n\nIn the elevator he looked down at the cake box. Their wish followed him with more weight than his apology."
       },
       {
-        "text": "\"I have something I need to do now.\" — calm and matter-of-fact",
+        "text": "\"I have something I need to do now.\"",
         "result_text": "\"Something has come up that I need to do now.\"\n\nHis manager looked ready to ask more, but only nodded. On the last day, clearing the desk exposed two pens, a ring from his mug, and a line in the dust where the cable had rested.\n\n{name} wiped the marks away. A place he had occupied every day for months became, in minutes, a place where no one had been. The company would smooth over his absence just as quickly."
       },
       {
@@ -457,7 +457,7 @@
     "description": "{name} opened the asset breakdown on his laptop. His account balance plus the value of his investments, minus loans and overdue bills, came to {assets} in net assets.\n\n{cash_position}. His outstanding loans came to {debt}. He checked the balance, then went back to the net total at the top.\n\nHis target, three billion won, was on the first page of his notebook. He set it beside the screen to compare the two figures.\n\nEven after comparing the two figures, {name} left his laptop open for a while.",
     "choices": [
       {
-        "text": "Need to keep going — drew up a new plan.",
+        "text": "Draw up the plan again",
         "result_text": "He couldn’t sleep. He went over the plan again. Now he had money to put to work, and he didn't want to let the chance pass."
       },
       {
@@ -487,7 +487,7 @@
     "description": "Late at night, the convenience-store doors opened with their familiar chime. {name} took a canned coffee from the refrigerator, looked toward the counter, and stopped.\n\nAnother clerk stood before the monitor where Daeun used to work. The uniform and name-tag placement were the same; the expression turned toward customers was not. Daeun had always spoken first when {name} came for hot water, then found one more thing to say after the payment was done.\n\nNow only the barcode scanner spoke. Condensation spread across his palm. Only after those conversations ended did he realize he had never counted them.",
     "choices": [
       {
-        "text": "Just paid and left — it's in the past.",
+        "text": "Pay for just the canned coffee",
         "result_text": "{name} paid for the coffee. The clerk asked about a receipt; he shook his head and stepped through the doors, telling himself it was over.\n\nHe finished the can before reaching the end of the alley. He tried to decide whether he missed those days or Daeun, but the coffee had already gone lukewarm.\n\nEven after throwing the can away, a round patch of cold remained in his hand. Perhaps the past did not vanish so much as change its shape."
       },
       {
@@ -495,7 +495,7 @@
         "result_text": "When {name} lingered at the counter, the clerk asked, \"Do you need anything else?\" He said no.\n\nDaeun would never have let that silence pass untouched. Would she have said he looked tired, or teased him for buying canned coffee again? The exact words would not come back.\n\n{name} stepped away from the register. Her voice was fading, but the habit of waiting for it remained in his body."
       },
       {
-        "text": "Started writing a message to Daeun — then deleted it without sending.",
+        "text": "Type \"How have you been?\" to Daeun",
         "result_text": "He took out his phone and typed, \"How have you been?\" His thumb waited over Send. Was the message concern or attachment? Was withholding it decency or fear? He could not separate them.\n\nIn the end, he erased the sentence. Not even a typing indicator would remain on her screen.\n\nCold air entered as the doors opened. {name} left without sending a word, the empty chat moving with him in his pocket."
       }
     ]
@@ -525,15 +525,15 @@
     "description": "Daeun tried to pay for the coffee.\n\n{name} paid first. At that moment, the charge for the coffee popped up on his phone as a card alert.\n\nDaeun didn't notice. {name} quickly turned off the screen.\n\nCould he show this person his bank account someday? It doesn't feel like they're at that stage yet.",
     "choices": [
       {
-        "text": "Let it pass — too early to talk about it.",
+        "text": "Change the subject",
         "result_text": "Daeun said, \"I'll buy the coffee next time.\" {name} smiled and said \"Sure.\" It wasn't a lie, but it left a feeling like something was hidden."
       },
       {
-        "text": "\"Money has been on my mind a lot lately.\" — said just a little.",
+        "text": "\"Money has been on my mind a lot lately.\"",
         "result_text": "“What’s been on your mind?” Daeun asked.\n“What I’m going to do next,” {name} said.\nThey left it there. He hadn’t given her a single figure, but it felt like he’d told her something."
       },
       {
-        "text": "Decided to tell everything — this person can be trusted.",
+        "text": "Tell her everything",
         "result_text": "Daeun was quiet for a while. \"That's really incredible.\" Not sarcastic. Just that. {name} found it strangely uncomfortable."
       }
     ]
@@ -577,7 +577,7 @@
         "result_text": "He took it. His fingers caught for a second.\n\nWhether Sangchul noticed that hitch, he couldn't tell.\nThe money came in. Exactly double.\n\nThat night, Minjun didn't call his father.\nNot because he had nothing to say. Because there was nothing he could say."
       },
       {
-        "text": "\"Not this time.\" — pushed the sheet back",
+        "text": "\"Not this time.\" Push the sheet back.",
         "result_text": "\"Not this time.\"\nSangchul pulled the sheet back, puzzled. \"Why? Not like you.\"\n\nMinjun didn't answer.\nThey both knew it was only this once.\nHe'd show up to the next table too."
       }
     ]
@@ -626,7 +626,7 @@
     "description": "He kept taking the same route to work.\n\nThe manager asked, \"Getting used to it?\" \"Yes, it's going well,\" he said.\n\nIt wasn't a lie. But every morning, waking at 7:30, he wondered for a moment: was this right?\n\nHe checked the month-end payday on his phone, then reset the alarm for the next morning.",
     "choices": [
       {
-        "text": "This is the best option right now — hang in there.",
+        "text": "Study investing on the bus home",
         "result_text": "Studied investing on the bus ride home. The job is seed capital. Enduring with a purpose is a different kind of enduring."
       },
       {
@@ -634,7 +634,7 @@
         "result_text": "Better than expected. There was something to learn. Started to think it might actually help on the path to 3 billion."
       },
       {
-        "text": "Started having doubts — \"Is this right?\"",
+        "text": "Open the investing app on the way home",
         "result_text": "Opened the investment app again on the commute home. His assets fluctuated once a day. That felt more real than the paycheck."
       }
     ]
@@ -645,7 +645,7 @@
     "description": "He was gradually getting used to the night shift. At 2 AM, the manager was gone. Only the refrigerator motors and microwave chimes took turns breaking the silence.\n\n{name} checked the shift sheet taped beneath the counter. Three hours until relief. Pay came at the end of the month.\n\nEvery time the door opened, he straightened. Every time it closed, time slowed again. A steady income had arrived, and the nights had grown longer with it.",
     "choices": [
       {
-        "text": "This is the best option right now — make it to the handoff.",
+        "text": "Make it to the handoff",
         "result_text": "He straightened one more shelf before the next worker arrived. A job was seed capital. With a purpose, even the same dawn became a little easier to endure."
       },
       {
@@ -653,7 +653,7 @@
         "result_text": "Drunks, night workers, people who could not sleep. They bought the same things for different reasons. {name} began learning to read faces before words."
       },
       {
-        "text": "Convert the hours into wages — is this really enough?",
+        "text": "Convert the hours into wages",
         "result_text": "He converted the hours left into pay. The number was exact, which somehow made it worse. Beneath the counter, {name} opened the investment app once, then closed it."
       }
     ]
@@ -664,7 +664,7 @@
     "description": "As he made deliveries, the alleys on the map had become familiar. His phone battery and knees ran down faster every day.\n\nAt a red light, {name} checked the month's pending payout. Deposits came at month-end. The next order appeared immediately.\n\nHis thumb hovered over Accept. Resting stopped the money. Riding wore down the body.",
     "choices": [
       {
-        "text": "This is the best option right now — accept the next order.",
+        "text": "Accept the next order",
         "result_text": "The next destination appeared. {name} tightened his helmet strap and decided to believe that one order at a time could still become seed capital."
       },
       {
@@ -672,7 +672,7 @@
         "result_text": "Blocked alleys, fast elevators, awnings that kept off the rain: they settled into a map in his head. For the first time, Seoul began to make sense beneath his feet."
       },
       {
-        "text": "Check the payout again — this pace will never be enough.",
+        "text": "Check the payout again",
         "result_text": "He multiplied today's pay by the number of days his body could take. Three billion won belonged to another order of magnitude. The light changed, but {name} did not move at first."
       }
     ]
@@ -724,11 +724,11 @@
     "description": "On the way back from Gangnam, {name} stopped at the railing along the Han River.\n\nHe'd been in Seoul for almost half a year.\n\n{cash_position}. After subtracting his loans, he had {assets} in net worth.\n\nOn his phone's calculator, he subtracted that figure from three billion won. He couldn't tell whether he could get there by doing what he was doing now.\n\nThe river flowed past the railing. Even at night, Seoul was bright.\n\nThe lights he'd seen in Gangnam wavered on the water. What would he pass by if he kept trying to get in there? He leaned on the railing for a while.",
     "choices": [
       {
-        "text": "\"Going anyway.\" — starts walking again",
+        "text": "Start walking again",
         "result_text": "I don't know.\n\nEven without a reason, even without confidence it'll work, just go.\n\nThe feet moved first."
       },
       {
-        "text": "\"There has to be another way.\" — looks for a shortcut",
+        "text": "\"There has to be another way.\"",
         "result_text": "The conventional path won't work.\n\nThere's leverage somewhere. Gambling, investment, business. Some play that changes everything in one move.\n\n{name} took out his phone. Began searching for something."
       },
       {
@@ -886,15 +886,15 @@
     },
     "choices": [
       {
-        "text": "Put every remaining card down — and own the cost.",
+        "text": "Put every remaining card down",
         "result_text": "He listed the cards, the cash, and the names he could still call. \"Everything\" sounded grand. On paper, it became a quiet row of things that would be difficult to recover.\n\n{name} wrote his own name on the final line. Before what success might bring, he checked who would pay if it failed."
       },
       {
-        "text": "Decide what to protect first — choose an ending that keeps it.",
+        "text": "Decide what to protect first",
         "result_text": "He marked the money he would not touch, the calls he would not postpone, and the sleep he would not cut further. The plan grew smaller when only choices inside those lines remained.\n\n{name} felt relief and regret at once. He saved the file without erasing either."
       },
       {
-        "text": "Do not move today — leave one space open.",
+        "text": "Do not move today",
         "result_text": "He left one cell blank. He did not label whether it was for an opportunity that had not arrived or a decision he was avoiding.\n\n{name} closed the laptop and left home. Possibility and evasion occupied the blank with the same face."
       }
     ]
@@ -1162,7 +1162,7 @@
     "description": "Late one night at thirty-seven, {name} laid a calculator beside the notebook from four years ago. The ink around 500,000 won and 3 billion won had bled on the first page. His current assets shone on the phone in cold, new digits.\n\nHe wrote down the distance to the goal, the time remaining, and the loss he could still bear. As he dated the entry beneath the original target, the last digit crossed the old, blurred ink. {name} lifted the pen and looked at that spot. Did he still want this goal, or was he pretending to want it because he no longer knew how to stop?\n\nThe calculator left warmth in his palm. Tonight's answer would set the temperature of the final year.",
     "choices": [
       {
-        "text": "Whatever the number, this trajectory was his.",
+        "text": "Trace a finger from the 500,000 won on the first page to today's number",
       "result_text": "{name} traced a line from 500,000 won on the first page to today's figure. It was not straight. Losses, detours, and pages bearing people's names broke the route.\n\nHe decided not to erase a single one. Whether he reached the target or missed it, the path would not become someone else's failure or success.\n\nWhen he closed the notebook, its cover felt solid beneath his palm."
       },
       {
@@ -1598,7 +1598,7 @@
         "result_text": "{name} tapped the name saved as Father. He even prepared a sentence for the amount. After a short signal, however, a recording said the number could not be reached.\n\nHe knew the recording and did not need to hear it through. When he ended the call, the outgoing log held one new timestamp. This was not an unanswered call. There was no one left who could answer.\n\nThe value on the screen hadn't changed. The sentence he had prepared never left his mouth."
       },
       {
-        "text": "Set a new target. 500 million won.",
+        "text": "Write 500 million won in the notebook",
         "result_text": "On paper, {name} wrote 500,000 won, 50 million won, then 500 million won. The next box held 3 billion won. Arrows between them made a staircase.\n\nInstead of marking 50 million as a victory, he underlined it and began calculating the next step. The pleasure had nowhere to linger.\n\nAn impossible wall had divided into several ledges. The 3 billion won on the top step pressed against the edge of the paper."
       }
     ]
@@ -1609,15 +1609,15 @@
     "description": "His net worth had reached 100 million won. The figure was {assets}. {cash_position}. Outstanding loans: {debt}. {name} read the figures again, closed the statement, and opened his contacts.\n\nHe wanted to tell someone. Father's name remained where it had been, but the number no longer connected. With a friend, he would probably lower the amount before saying it, afraid it might sound like boasting. Yet he could not immediately think how many friends were still close enough to worry about.\n\nHis thumb drifted over the names. He pressed none of them and turned off the screen. In the black glass, the number vanished and left only his face.",
     "choices": [
       {
-        "text": "Open Father's contact — try to remember his last voice.",
+        "text": "Open Father's contact",
         "result_text": "{name} opened Father's contact, then the call records that remained. The screen held dates, times, and call lengths, but no voice. From the screen alone, he could not even tell which few words had been the last.\n\n{name} reached for the short breaths and one or two phrases he could remember. He added no sentence he was unsure of. The voice stopped where the memory did.\n\nHe still hadn't told anyone he'd reached 100 million won. He closed his contacts, brought up the net-worth figure one more time, and turned off his phone screen."
       },
       {
-        "text": "Told no one — decided to keep it to himself.",
+        "text": "Tell no one",
         "result_text": "The number was his. It needed neither explanation nor witness. {name} closed his contacts and reopened the spreadsheet.\n\nHe marked the 100-million-won cell and entered the next target. The cursor moved right without hesitation. He had begun alone; celebrating alone should be natural too.\n\nAs the night deepened, that sentence grew smoother. No one's name remained in it."
       },
       {
-        "text": "Bought a can of beer alone at the convenience store — a private toast.",
+        "text": "Crack open a can of beer at the convenience store",
         "result_text": "{name} sat in a plastic chair outside the convenience store and opened a beer. Foam flecked the back of his hand. He raised his can a little toward the net-worth figure on his phone.\n\nPeople passed with umbrellas and grocery bags. None of them knew someone here had reached 100 million won today. The beer was warmer than he expected.\n\nWhen the can was empty, he turned off the screen. The celebration was over, but the crush of aluminum sounded unusually loud."
       }
     ]
