@@ -376,7 +376,12 @@ var _choice_countdown_bar: ProgressBar = null
 ## Living-scene layer and held decisions (Claude prototype 2026-12-01).
 const STORY_PRESENCE := preload("res://scenes/fx/StoryPresence.gd")
 ## A decision that is acted, not clicked: hold confirm (mouse, Enter, South).
-const HOLD_CHOICE_SECONDS := {"arc_temptation_01": 1.6}
+## A float holds every choice; a dictionary holds only the named indices.
+const HOLD_CHOICE_SECONDS := {
+	"arc_temptation_01": 1.6,
+	"arc_temptation_fallout": 1.8,
+	"cafe_listen_01": {0: 1.3},
+}
 var _story_presence: Control = null
 var _hold_tween: Tween = null
 var _hold_button: Button = null
@@ -9626,7 +9631,7 @@ func _show_choices():
 		var base_text := str(ch.get("text", _tr("선택", "Choose")))
 		var perceived_text: String = _moral_perception_text(ch.get("text_if_moral", {}), base_text)
 		var hold_seconds := 0.0 if _read_only_replay \
-			else float(HOLD_CHOICE_SECONDS.get(str(_current.get("id", "")), 0.0))
+			else _hold_choice_seconds(str(_current.get("id", "")), i)
 		var btn = _make_choice_button(_fmt(perceived_text), i, display_n, hold_seconds)
 		group.add_child(btn)
 	if not _read_only_replay:
@@ -9895,6 +9900,13 @@ func _make_choice_button(text: String, idx: int, display_num: int = -1,
 		btn.pressed.connect(_on_choice.bind(idx))
 	_bind_story_tactile_button(btn, 1.0)
 	return btn
+
+
+func _hold_choice_seconds(event_id: String, index: int) -> float:
+	var rule: Variant = HOLD_CHOICE_SECONDS.get(event_id, 0.0)
+	if rule is Dictionary:
+		return float((rule as Dictionary).get(index, 0.0))
+	return float(rule)
 
 
 ## Held decision: the ink underline crosses the choice while the camera leans
