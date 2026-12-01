@@ -388,6 +388,11 @@ const PIN_PAD_BEAT := preload("res://scenes/fx/PinPadBeat.gd")
 const INTERACTION_AFTER_RESULT := {"story_last_payment_wait": "pin_transfer"}
 const TRACE_WRITE_BEAT := preload("res://scenes/fx/TraceWriteBeat.gd")
 const INTERACTION_BEFORE_CHOICES := {"story_prologue_goal": "trace_goal"}
+## Beats that perform the chosen act before its result is narrated.
+const INTERACTION_ON_RESULT_START := {"arc_temptation_01": {1: "pin_send"}}
+## The four digits typed at the bank counter. Read back when the same PIN is
+## sent to the account renter (ORDER-843 I1 → I5).
+const PLAYER_PIN_FLAG := "player_pin"
 var _interaction_before_choices_done := ""
 var _interaction_beat: Control = null
 var _hold_tween: Tween = null
@@ -10326,7 +10331,8 @@ func _on_choice(idx: int):
 		AudioManager.play_scene_result_paragraph_cues(
 			current_event_id, _event_cg_id, idx,
 			_story_source_paragraph_index(_para_index))
-		_start_typing(_paragraphs[0])
+		if not _open_interaction_on_result_start(current_event_id, idx):
+			_start_typing(_paragraphs[0])
 	else:
 		_after_result()
 
@@ -10372,11 +10378,37 @@ func _open_interaction_before_choices() -> bool:
 	return false
 
 
-func _on_interaction_beat_completed(_value: Variant) -> void:
+func _on_interaction_beat_completed(value: Variant) -> void:
 	if is_instance_valid(_interaction_beat):
+		if str(_interaction_beat.get("mode")) == "transfer" and not _read_only_replay:
+			GameState.flags[PLAYER_PIN_FLAG] = str(value)
 		_interaction_beat.queue_free()
 	_interaction_beat = null
 	_after_result()
+
+
+func _open_interaction_on_result_start(event_id: String, choice_index: int) -> bool:
+	var rule: Variant = INTERACTION_ON_RESULT_START.get(event_id, {})
+	if not (rule is Dictionary) or _read_only_replay or is_instance_valid(_interaction_beat):
+		return false
+	var kind := str((rule as Dictionary).get(choice_index, ""))
+	match kind:
+		"pin_send":
+			var pad: Control = PIN_PAD_BEAT.new()
+			pad.name = "PinSendBeat"
+			pad.set("mode", "send")
+			pad.set("expected_pin", str(GameState.flags.get(PLAYER_PIN_FLAG, "")))
+			pad.set("prompt_text", LocaleManager.ui("비밀번호를 보내세요", "Send the PIN"))
+			pad.set("wrong_reply", LocaleManager.ui("“틀렸는데요. 본인 거요.”", "“That’s wrong. Your own.”"))
+			pad.connect("completed", func(_pin: Variant) -> void:
+				if is_instance_valid(_interaction_beat):
+					_interaction_beat.queue_free()
+				_interaction_beat = null
+				_start_typing(_paragraphs[0]))
+			_interaction_beat = pad
+			add_child(pad)
+			return true
+	return false
 
 
 func _after_result():
