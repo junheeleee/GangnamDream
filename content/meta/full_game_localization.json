@@ -110636,28 +110636,28 @@
         "target_sha256": "6d01e38a1cfa7a9eea86a326792f3dc3ebd0b6ffda793596cd4140a6d969bdcc"
       },
       "events:arc_gangnam_real_estate:/choices/0/text": {
-        "source_sha256": "01fe306a9619d6ac55038ff489765cbe3a093dc63ba309f7781c17947f575683",
-        "target_sha256": "d19e40cf803b1e28b2b2ac000c4ae7ecf9941cb98536078b2a6e60aad108dd2b"
+        "source_sha256": "8cbfab7dac03a689cee7c34ec590554189d30c001b7eef421c1113d3fe605eec",
+        "target_sha256": "f6eb026d6a42512d83304e8a0bf60994b3ecd51320f776b1a38e1c0676565582"
       },
       "events:arc_gangnam_real_estate:/choices/1/result_text": {
         "source_sha256": "c02935cee728d8df3145158f3c7aa0544fbcbcfe9eb6b0450e7690c4c94ea027",
         "target_sha256": "ebe2e6287c20f528f03fec75d56fabffcb6767cff17bf428060f482c8e6a9008"
       },
       "events:arc_gangnam_real_estate:/choices/1/text": {
-        "source_sha256": "df9effdd6ea6483086b49a8e9c8e8645e6c4cbc6873e5c1a6d547d26d9aacb41",
-        "target_sha256": "506c7e338751037d0cdf9b3b3a090bbdbd9f3765e82b33b3a4b45415cffa65b4"
+        "source_sha256": "5fe38170aa2a7852e7ede9a0fc1c6864c66a5daf99ef775c8898b13f4ff4e4c1",
+        "target_sha256": "8875127f8a02bba9b7fa4ab26b0dcbef1ad8343d6b6bd3b7c1b7e52b107598c6"
       },
       "events:arc_gangnam_real_estate:/choices/2/result_text": {
         "source_sha256": "88b6eda7c8db1b10a12b657047ffe1a48839163059c9fdc772645b809954c715",
         "target_sha256": "51587d02ad4fc98f0f65d001e7da3d768d1c3ee92ed174d5859e037bb9903567"
       },
       "events:arc_gangnam_real_estate:/choices/2/text": {
-        "source_sha256": "ce2ed02ecb6b807afa99eb0c080fd875abf5c03f620e300efa2e2560a5e43e8f",
-        "target_sha256": "7bdb3321b7058beeb3181214ebdadd77dba2916b20660a5d88153ee42baa649a"
+        "source_sha256": "f02c3285aa13c575c2d6957d32cd651da68ee2d2579ee71766dacef3cc9a2618",
+        "target_sha256": "c7bd4cb209f65be487e1f7460806205aa6813263886cde97b6751f7648f8637c"
       },
       "events:arc_gangnam_real_estate:/description": {
-        "source_sha256": "bc3578b99844c34f26aec02edfc9b6e92f8ec9a6902e8f9d549b2da8b25f4ba4",
-        "target_sha256": "8ed4c0d689e92594741f23f11f49f7223a3b986315edfb2ca13a7eceeb5b8d19"
+        "source_sha256": "a29fe37f5512c7c23973ab41ced1bfe80297f29a4bc5406f9b1939de73007e8f",
+        "target_sha256": "f048ba83fa398f66f7acb81f8bb677ed4ecf211057b96286eaf587e5026153b4"
       },
       "events:arc_gangnam_real_estate:/title": {
         "source_sha256": "f1d251d38ecf4d378496d041469f81990e0cf0add4e64d8fe7c8ef04410fa272",
@@ -110668,28 +110668,28 @@
         "target_sha256": "6d01e38a1cfa7a9eea86a326792f3dc3ebd0b6ffda793596cd4140a6d969bdcc"
       },
       "events:arc_gangnam_real_estate_father_passed:/choices/0/text": {
-        "source_sha256": "01fe306a9619d6ac55038ff489765cbe3a093dc63ba309f7781c17947f575683",
-        "target_sha256": "d19e40cf803b1e28b2b2ac000c4ae7ecf9941cb98536078b2a6e60aad108dd2b"
+        "source_sha256": "8cbfab7dac03a689cee7c34ec590554189d30c001b7eef421c1113d3fe605eec",
+        "target_sha256": "f6eb026d6a42512d83304e8a0bf60994b3ecd51320f776b1a38e1c0676565582"
       },
       "events:arc_gangnam_real_estate_father_passed:/choices/1/result_text": {
         "source_sha256": "c02935cee728d8df3145158f3c7aa0544fbcbcfe9eb6b0450e7690c4c94ea027",
         "target_sha256": "ebe2e6287c20f528f03fec75d56fabffcb6767cff17bf428060f482c8e6a9008"
       },
       "events:arc_gangnam_real_estate_father_passed:/choices/1/text": {
-        "source_sha256": "df9effdd6ea6483086b49a8e9c8e8645e6c4cbc6873e5c1a6d547d26d9aacb41",
-        "target_sha256": "506c7e338751037d0cdf9b3b3a090bbdbd9f3765e82b33b3a4b45415cffa65b4"
+        "source_sha256": "5fe38170aa2a7852e7ede9a0fc1c6864c66a5daf99ef775c8898b13f4ff4e4c1",
+        "target_sha256": "8875127f8a02bba9b7fa4ab26b0dcbef1ad8343d6b6bd3b7c1b7e52b107598c6"
       },
       "events:arc_gangnam_real_estate_father_passed:/choices/2/result_text": {
         "source_sha256": "9113328f6c972b443a0cb05092c2f70a6a26fca6677919c6948e69e1866695b6",
         "target_sha256": "fb2a2149c378fad4a56bb1750442cf379bfc4667e4d7a04bbd65fe49c3aa94a7"
       },
       "events:arc_gangnam_real_estate_father_passed:/choices/2/text": {
-        "source_sha256": "ce2ed02ecb6b807afa99eb0c080fd875abf5c03f620e300efa2e2560a5e43e8f",
-        "target_sha256": "7bdb3321b7058beeb3181214ebdadd77dba2916b20660a5d88153ee42baa649a"
+        "source_sha256": "f02c3285aa13c575c2d6957d32cd651da68ee2d2579ee71766dacef3cc9a2618",
+        "target_sha256": "c7bd4cb209f65be487e1f7460806205aa6813263886cde97b6751f7648f8637c"
       },
       "events:arc_gangnam_real_estate_father_passed:/description": {
-        "source_sha256": "bc3578b99844c34f26aec02edfc9b6e92f8ec9a6902e8f9d549b2da8b25f4ba4",
-        "target_sha256": "8ed4c0d689e92594741f23f11f49f7223a3b986315edfb2ca13a7eceeb5b8d19"
+        "source_sha256": "a29fe37f5512c7c23973ab41ced1bfe80297f29a4bc5406f9b1939de73007e8f",
+        "target_sha256": "f048ba83fa398f66f7acb81f8bb677ed4ecf211057b96286eaf587e5026153b4"
       },
       "events:arc_gangnam_real_estate_father_passed:/title": {
         "source_sha256": "f1d251d38ecf4d378496d041469f81990e0cf0add4e64d8fe7c8ef04410fa272",
@@ -164158,28 +164158,28 @@
         "target_sha256": "aae1b9a28540289e05acd5163e77299de9b5c67adc9fddf272543c431e7286ef"
       },
       "events:arc_gangnam_real_estate:/choices/0/text": {
-        "source_sha256": "01fe306a9619d6ac55038ff489765cbe3a093dc63ba309f7781c17947f575683",
-        "target_sha256": "eda7c27ab1ba427fe469696474259cceadcdea8d5304c6a5258252f0018bac1f"
+        "source_sha256": "8cbfab7dac03a689cee7c34ec590554189d30c001b7eef421c1113d3fe605eec",
+        "target_sha256": "ac53ee5180c10ea6edfdb8ef8c042fa69b5b040ed482f3d5e93d3ef9fb790717"
       },
       "events:arc_gangnam_real_estate:/choices/1/result_text": {
         "source_sha256": "c02935cee728d8df3145158f3c7aa0544fbcbcfe9eb6b0450e7690c4c94ea027",
         "target_sha256": "1d64ae4f9581b7907e240ff802eacd7a37b12b6a1dcd43b4878c98889cec7f90"
       },
       "events:arc_gangnam_real_estate:/choices/1/text": {
-        "source_sha256": "df9effdd6ea6483086b49a8e9c8e8645e6c4cbc6873e5c1a6d547d26d9aacb41",
-        "target_sha256": "70368d50658756959246bdd2f73816a64002ee96a92bba563d884a0506c0e41b"
+        "source_sha256": "5fe38170aa2a7852e7ede9a0fc1c6864c66a5daf99ef775c8898b13f4ff4e4c1",
+        "target_sha256": "f321e3340ff1f6c45d4f71c9cae106d40196b58d2eef7b2d58ff256da8e876ff"
       },
       "events:arc_gangnam_real_estate:/choices/2/result_text": {
         "source_sha256": "88b6eda7c8db1b10a12b657047ffe1a48839163059c9fdc772645b809954c715",
         "target_sha256": "b7ae7d0612043651d4dcffd9268b818497aef4fcbc10ca424b02cf2fc682db9f"
       },
       "events:arc_gangnam_real_estate:/choices/2/text": {
-        "source_sha256": "ce2ed02ecb6b807afa99eb0c080fd875abf5c03f620e300efa2e2560a5e43e8f",
-        "target_sha256": "4f4bc026624bf933e9f17ee340f8c83bd1a9e694da70a3c0c4d0810c16acd099"
+        "source_sha256": "f02c3285aa13c575c2d6957d32cd651da68ee2d2579ee71766dacef3cc9a2618",
+        "target_sha256": "7c9ba2c01a396baf93d08d144f66c9b9c1910a1d5fc22abe3f269f013e4aaac7"
       },
       "events:arc_gangnam_real_estate:/description": {
-        "source_sha256": "bc3578b99844c34f26aec02edfc9b6e92f8ec9a6902e8f9d549b2da8b25f4ba4",
-        "target_sha256": "bc629026e090f282987b62145ad5c52360a7fe98fcebf710ba39ce20698f5fe0"
+        "source_sha256": "a29fe37f5512c7c23973ab41ced1bfe80297f29a4bc5406f9b1939de73007e8f",
+        "target_sha256": "7ef60189b752e996ee39b73e8103677170bfbe733f53b6b46ebb637260042c30"
       },
       "events:arc_gangnam_real_estate:/title": {
         "source_sha256": "f1d251d38ecf4d378496d041469f81990e0cf0add4e64d8fe7c8ef04410fa272",
@@ -164190,28 +164190,28 @@
         "target_sha256": "aae1b9a28540289e05acd5163e77299de9b5c67adc9fddf272543c431e7286ef"
       },
       "events:arc_gangnam_real_estate_father_passed:/choices/0/text": {
-        "source_sha256": "01fe306a9619d6ac55038ff489765cbe3a093dc63ba309f7781c17947f575683",
-        "target_sha256": "eda7c27ab1ba427fe469696474259cceadcdea8d5304c6a5258252f0018bac1f"
+        "source_sha256": "8cbfab7dac03a689cee7c34ec590554189d30c001b7eef421c1113d3fe605eec",
+        "target_sha256": "ac53ee5180c10ea6edfdb8ef8c042fa69b5b040ed482f3d5e93d3ef9fb790717"
       },
       "events:arc_gangnam_real_estate_father_passed:/choices/1/result_text": {
         "source_sha256": "c02935cee728d8df3145158f3c7aa0544fbcbcfe9eb6b0450e7690c4c94ea027",
         "target_sha256": "1d64ae4f9581b7907e240ff802eacd7a37b12b6a1dcd43b4878c98889cec7f90"
       },
       "events:arc_gangnam_real_estate_father_passed:/choices/1/text": {
-        "source_sha256": "df9effdd6ea6483086b49a8e9c8e8645e6c4cbc6873e5c1a6d547d26d9aacb41",
-        "target_sha256": "70368d50658756959246bdd2f73816a64002ee96a92bba563d884a0506c0e41b"
+        "source_sha256": "5fe38170aa2a7852e7ede9a0fc1c6864c66a5daf99ef775c8898b13f4ff4e4c1",
+        "target_sha256": "f321e3340ff1f6c45d4f71c9cae106d40196b58d2eef7b2d58ff256da8e876ff"
       },
       "events:arc_gangnam_real_estate_father_passed:/choices/2/result_text": {
         "source_sha256": "9113328f6c972b443a0cb05092c2f70a6a26fca6677919c6948e69e1866695b6",
         "target_sha256": "25e5ab6ed960694a144b9d7d070a045ed94945b44baa11b4d04e4a29373a016b"
       },
       "events:arc_gangnam_real_estate_father_passed:/choices/2/text": {
-        "source_sha256": "ce2ed02ecb6b807afa99eb0c080fd875abf5c03f620e300efa2e2560a5e43e8f",
-        "target_sha256": "4f4bc026624bf933e9f17ee340f8c83bd1a9e694da70a3c0c4d0810c16acd099"
+        "source_sha256": "f02c3285aa13c575c2d6957d32cd651da68ee2d2579ee71766dacef3cc9a2618",
+        "target_sha256": "7c9ba2c01a396baf93d08d144f66c9b9c1910a1d5fc22abe3f269f013e4aaac7"
       },
       "events:arc_gangnam_real_estate_father_passed:/description": {
-        "source_sha256": "bc3578b99844c34f26aec02edfc9b6e92f8ec9a6902e8f9d549b2da8b25f4ba4",
-        "target_sha256": "bc629026e090f282987b62145ad5c52360a7fe98fcebf710ba39ce20698f5fe0"
+        "source_sha256": "a29fe37f5512c7c23973ab41ced1bfe80297f29a4bc5406f9b1939de73007e8f",
+        "target_sha256": "7ef60189b752e996ee39b73e8103677170bfbe733f53b6b46ebb637260042c30"
       },
       "events:arc_gangnam_real_estate_father_passed:/title": {
         "source_sha256": "f1d251d38ecf4d378496d041469f81990e0cf0add4e64d8fe7c8ef04410fa272",
@@ -224328,28 +224328,28 @@
         "target_sha256": "05b3b65e98377d6ea32977cd1423de4431ae67562c4d2bc198297de44443b9c7"
       },
       "events:arc_gangnam_real_estate:/choices/0/text": {
-        "source_sha256": "01fe306a9619d6ac55038ff489765cbe3a093dc63ba309f7781c17947f575683",
-        "target_sha256": "75ac4a6f5e016769c6ddbf07b4014b42251ffa13121aef196716879b367753ba"
+        "source_sha256": "8cbfab7dac03a689cee7c34ec590554189d30c001b7eef421c1113d3fe605eec",
+        "target_sha256": "ab14787bd380e1f93fbc5613ae9be34dee8aa4d2d0b3b495002f0bdc39e069f0"
       },
       "events:arc_gangnam_real_estate:/choices/1/result_text": {
         "source_sha256": "c02935cee728d8df3145158f3c7aa0544fbcbcfe9eb6b0450e7690c4c94ea027",
         "target_sha256": "fd04777d5506950576f41ed0fdff33b6a2b4f342d744f53cfcf190b76eab7372"
       },
       "events:arc_gangnam_real_estate:/choices/1/text": {
-        "source_sha256": "df9effdd6ea6483086b49a8e9c8e8645e6c4cbc6873e5c1a6d547d26d9aacb41",
-        "target_sha256": "fc1bf8de23a19ed281827a0c67283901f2adeb1d3e4477849f3e01644cdd394b"
+        "source_sha256": "5fe38170aa2a7852e7ede9a0fc1c6864c66a5daf99ef775c8898b13f4ff4e4c1",
+        "target_sha256": "c7e476732b1a4ac5d4439121165016d67094c502b6ce165e9f4111f7923439b9"
       },
       "events:arc_gangnam_real_estate:/choices/2/result_text": {
         "source_sha256": "88b6eda7c8db1b10a12b657047ffe1a48839163059c9fdc772645b809954c715",
         "target_sha256": "0e33da33c354201f44f128e9ee8fea545d175253fc8131b70c022ea0586f084a"
       },
       "events:arc_gangnam_real_estate:/choices/2/text": {
-        "source_sha256": "ce2ed02ecb6b807afa99eb0c080fd875abf5c03f620e300efa2e2560a5e43e8f",
-        "target_sha256": "0d8821682e925fd01e4e356555dfebfa81fcbaca3f6624d95c4de18b0b4f9032"
+        "source_sha256": "f02c3285aa13c575c2d6957d32cd651da68ee2d2579ee71766dacef3cc9a2618",
+        "target_sha256": "0a1af1c91fbd68c0a649dbf8a2025026bc7c9462bc38f325e55c69dd061d2eb2"
       },
       "events:arc_gangnam_real_estate:/description": {
-        "source_sha256": "bc3578b99844c34f26aec02edfc9b6e92f8ec9a6902e8f9d549b2da8b25f4ba4",
-        "target_sha256": "00ac8b0995312611788cba80a47621460e633bdd154321c28330e2ee055b975c"
+        "source_sha256": "a29fe37f5512c7c23973ab41ced1bfe80297f29a4bc5406f9b1939de73007e8f",
+        "target_sha256": "d25c4ca63d948fc62bd32d6001ff9180361b4438c99c8befdee72f38a57e4715"
       },
       "events:arc_gangnam_real_estate:/title": {
         "source_sha256": "f1d251d38ecf4d378496d041469f81990e0cf0add4e64d8fe7c8ef04410fa272",
@@ -224360,28 +224360,28 @@
         "target_sha256": "05b3b65e98377d6ea32977cd1423de4431ae67562c4d2bc198297de44443b9c7"
       },
       "events:arc_gangnam_real_estate_father_passed:/choices/0/text": {
-        "source_sha256": "01fe306a9619d6ac55038ff489765cbe3a093dc63ba309f7781c17947f575683",
-        "target_sha256": "75ac4a6f5e016769c6ddbf07b4014b42251ffa13121aef196716879b367753ba"
+        "source_sha256": "8cbfab7dac03a689cee7c34ec590554189d30c001b7eef421c1113d3fe605eec",
+        "target_sha256": "ab14787bd380e1f93fbc5613ae9be34dee8aa4d2d0b3b495002f0bdc39e069f0"
       },
       "events:arc_gangnam_real_estate_father_passed:/choices/1/result_text": {
         "source_sha256": "c02935cee728d8df3145158f3c7aa0544fbcbcfe9eb6b0450e7690c4c94ea027",
         "target_sha256": "fd04777d5506950576f41ed0fdff33b6a2b4f342d744f53cfcf190b76eab7372"
       },
       "events:arc_gangnam_real_estate_father_passed:/choices/1/text": {
-        "source_sha256": "df9effdd6ea6483086b49a8e9c8e8645e6c4cbc6873e5c1a6d547d26d9aacb41",
-        "target_sha256": "fc1bf8de23a19ed281827a0c67283901f2adeb1d3e4477849f3e01644cdd394b"
+        "source_sha256": "5fe38170aa2a7852e7ede9a0fc1c6864c66a5daf99ef775c8898b13f4ff4e4c1",
+        "target_sha256": "c7e476732b1a4ac5d4439121165016d67094c502b6ce165e9f4111f7923439b9"
       },
       "events:arc_gangnam_real_estate_father_passed:/choices/2/result_text": {
         "source_sha256": "9113328f6c972b443a0cb05092c2f70a6a26fca6677919c6948e69e1866695b6",
         "target_sha256": "bb824fd9d994827887ba7bc48ffeb6acae3fc6fb5d5c3eddb9a8abbb6c90ddc1"
       },
       "events:arc_gangnam_real_estate_father_passed:/choices/2/text": {
-        "source_sha256": "ce2ed02ecb6b807afa99eb0c080fd875abf5c03f620e300efa2e2560a5e43e8f",
-        "target_sha256": "0d8821682e925fd01e4e356555dfebfa81fcbaca3f6624d95c4de18b0b4f9032"
+        "source_sha256": "f02c3285aa13c575c2d6957d32cd651da68ee2d2579ee71766dacef3cc9a2618",
+        "target_sha256": "0a1af1c91fbd68c0a649dbf8a2025026bc7c9462bc38f325e55c69dd061d2eb2"
       },
       "events:arc_gangnam_real_estate_father_passed:/description": {
-        "source_sha256": "bc3578b99844c34f26aec02edfc9b6e92f8ec9a6902e8f9d549b2da8b25f4ba4",
-        "target_sha256": "00ac8b0995312611788cba80a47621460e633bdd154321c28330e2ee055b975c"
+        "source_sha256": "a29fe37f5512c7c23973ab41ced1bfe80297f29a4bc5406f9b1939de73007e8f",
+        "target_sha256": "d25c4ca63d948fc62bd32d6001ff9180361b4438c99c8befdee72f38a57e4715"
       },
       "events:arc_gangnam_real_estate_father_passed:/title": {
         "source_sha256": "f1d251d38ecf4d378496d041469f81990e0cf0add4e64d8fe7c8ef04410fa272",
@@ -236189,7 +236189,7 @@
       }
     }
   },
-  "accepted_sha256": "2d584abe5259abd11cdca4daaa75fd8c152109d8589bcde0c62838418c50e12b",
+  "accepted_sha256": "4c1b5a62d9cc4d4274c0bbe38422497d2e8eaa2a8394ca46a1ad555a8c3bc808",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {
