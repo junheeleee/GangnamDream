@@ -434,6 +434,7 @@ def read_trace(path: Path | None) -> dict:
     mania_weeks = set()
     boom_weeks = set()
     board_weeks = []
+    home_boards = Counter()
     fills = Counter()
     peak_mortgage = 0.0
     events = Counter()
@@ -490,6 +491,14 @@ def read_trace(path: Path | None) -> dict:
                     warnings.add(week)
             elif kind == "trading_board_open":
                 board_weeks.append(week)
+                if "gangnam_share" in (payload.get("listed") or []):
+                    home_boards["listed"] += 1
+                    market = payload.get("market") or {}
+                    boom = (market.get("market_context") or {}).get("gangnam_boom") or {}
+                    if boom.get("active") is True:
+                        home_boards["listed_in_boom"] += 1
+                    if any(order[:2] == ["mortgage", "gangnam_share"] for order in payload.get("planned_orders", [])):
+                        home_boards["mortgage_planned"] += 1
             elif kind == "trading_order" and payload.get("filled") is True:
                 fills[payload["side"]] += 1
                 peak_mortgage = max(peak_mortgage, payload["after"]["loans"].get("mortgage", 0))
@@ -590,7 +599,7 @@ def read_trace(path: Path | None) -> dict:
             "profile_id": identity[2] if source_known else None, "rhythm_trace_complete": complete,
             "market": {"observed_weeks": len(played), "mania_weeks": sorted(played & mania_weeks),
                        "gangnam_boom_weeks": sorted(played & boom_weeks), "board_weeks": board_weeks,
-                       "order_fills": dict(fills), "peak_mortgage": peak_mortgage}
+                       "order_fills": dict(fills), "peak_mortgage": peak_mortgage, "home_boards": dict(home_boards)}
                       if complete and played.issubset(market_weeks) else None,
             "gaps_ge4": [gap for gap in gaps if gap >= 4], "longest_gap": max(gaps, default=0),
             "decision_free_months": missing, "months_no_decision": len(missing) if missing is not None else None,

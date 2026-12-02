@@ -117,14 +117,17 @@ class PolicyRhythmTest(unittest.TestCase):
                                        "gangnam_boom": {"active": row["week"] == 4}},
                     "portfolio": {}, "loans": {}}
         final = self.rows.pop()
-        self.add(4, "trading_board_open", {})
+        self.add(4, "trading_board_open", {
+            "listed": ["gangnam_share"], "market": {"market_context": {"gangnam_boom": {"active": True}}},
+            "planned_orders": [["mortgage", "gangnam_share", 0.5]]})
         self.add(4, "trading_order", {"side": "mortgage", "filled": False})
         self.add(4, "trading_order", {"side": "mortgage", "filled": True,
                                       "after": {"loans": {"mortgage": 3_000_000}}})
         self.add(240, "run_end", final["payload"])
         self.assertEqual(self.measure()["market"], {
             "observed_weeks": 8, "mania_weeks": [2], "gangnam_boom_weeks": [4],
-            "board_weeks": [4], "order_fills": {"mortgage": 1}, "peak_mortgage": 3_000_000})
+            "board_weeks": [4], "order_fills": {"mortgage": 1}, "peak_mortgage": 3_000_000,
+            "home_boards": {"listed": 1, "listed_in_boom": 1, "mortgage_planned": 1}})
         next(r for r in self.rows if r["record_type"] == "week_open")["payload"]["state"].pop("market")
         self.assertIsNone(self.measure()["market"])
 
