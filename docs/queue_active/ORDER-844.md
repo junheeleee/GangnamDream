@@ -150,3 +150,13 @@ D 제작 결과. 소품 근접컷 5장·폴더·삼각김밥·피드 3장·창 �
 ### B 등록부 착수 (2026-12-02)
 
 소유 파일은 `scenes/StoryMode.gd`, `scenes/fx/StoryPresence.gd`, `content/meta/{hands_on_beats,scene_presence}.json`, `tools/{experience_grammar_check.py,experience_grammar_literals.json,audit_scope.json,audit.sh}`다.
+
+### Codex 의견 (2026-12-02) · F2 배치와 원고
+
+- 근거: M29 `arc_jaehyuk_wait`에는 실제 선택 3개가 있다. M57 직장 경로의 3번은 서명 보류다. M60의 일부 카운트다운 판본은 글을 쓰는 선택 대신 실제로 누구를 만나러 가는 선택을 제시한다.
+- 대안: [대기: Claude M29 훅·M57/M60 판본별 선택 확정]. M29에는 선택 전 훅을 제안한다. M57/M60은 각 판본에서 실제로 쓰는 선택만 연다.
+- 비용: 해당 판본의 5언어·패드·마우스 녹화를 확정 뒤에 수행한다.
+
+### B 본편 장 묶음 [~] (2026-12-02)
+
+파일 범위는 `content/meta/hands_on_beats.json`, `locale/hands_on.json`, `scenes/StoryMode.gd`, `tools/experience_grammar_check.py`와 손조작 표적 검사다. 기존 선택 영수증을 읽는 연말 수첩, 실제 이름 서명, PIN 확인과 확정된 선택 범위부터 연결한다.
