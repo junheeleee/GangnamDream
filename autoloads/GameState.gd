@@ -684,6 +684,38 @@ func prepare_chapter5_finale_route_entry() -> bool:
 func chapter5_finale_entry_snapshot() -> Dictionary:
 	return CHAPTER5_FINALE_ROUTE.entry_snapshot(chapter5_finale_state)
 
+## Read the existing R3 quote and M57 filing without treating either as a payment.
+## A paid deposit, cancellation refund and assignment settlement need separate
+## producers. A paper right is not the gangnam_share trading instrument.
+func chapter5_property_closing_facts() -> Dictionary:
+	const PRICE_KRW := 2_580_000_000
+	const QUOTED_DEPOSIT_KRW := 258_000_000
+	var cover := chapter5_causal_receipt_snapshot("arc_y5_contract_cover_investment")
+	if cover.is_empty():
+		return {}
+	var observed_r3 := false
+	for item: Dictionary in cover["receipts"]:
+		if item.get("receipt_type") == "document_observation" and "GD-P25-R3" in item["document_ids"]:
+			observed_r3 = true
+	if not observed_r3:
+		return {}
+	var filing := CHAPTER5_FINALE_ROUTE.receipt_snapshot_for_event(
+		chapter5_finale_state, "arc_y5_name_on_line_daeun_routed")
+	var filed_self: bool = filing.get("choice_index", -1) == 3 and (
+		"m57_filing_self_name_227" in filing.get("receipt_ids", []) and
+		"Y5-PROPERTY-FILING-SELF-227" in filing.get("document_ids", []))
+	var available := floori(get_available_cash())
+	return {
+		"document_id": "GD-P25-R3",
+		"price_krw": PRICE_KRW,
+		"quoted_deposit_krw": QUOTED_DEPOSIT_KRW,
+		"balance_if_deposit_fully_paid_krw": PRICE_KRW - QUOTED_DEPOSIT_KRW,
+		"available_cash_krw": available,
+		"shortfall_before_documented_payments_krw": maxi(0, PRICE_KRW - available),
+		"filing_receipt_ids": filing.get("receipt_ids", []).duplicate(),
+		"self_filing_verified": filed_self,
+	}
+
 func chapter5_finale_next_event_for_turn(at_turn: int = -1) -> String:
 	var query_turn: int = int(turn) if at_turn < 0 else at_turn
 	return CHAPTER5_FINALE_ROUTE.next_event_for_turn(
