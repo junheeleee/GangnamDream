@@ -851,8 +851,9 @@ static func mortgage_loan_for(own: int) -> int:
 		return 0
 	var owed := float(GameState.loans.get("mortgage", 0.0))
 	var ltv := float(GameState.MORTGAGE_LTV)
-	var room := (ltv * (GameState.get_home_value() + float(own)) - owed) / maxf(0.01, 1.0 - ltv)
-	return maxi(0, int(floor(minf(float(own) * 2.0, room))))
+	var joint := float(GameState.joint_mortgage_allowance())
+	var room := (ltv * (GameState.get_home_value() + float(own)) + joint - owed) / maxf(0.01, 1.0 - ltv)
+	return maxi(0, int(floor(minf(float(own) * 2.0 + joint, room))))
 
 
 func _do_mortgage_buy(own: int, loan: int) -> void:

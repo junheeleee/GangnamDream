@@ -103,7 +103,7 @@ Claude 선행 작업: `scenes/fx/` 아래 공용 상호작용 위젯과 사건 �
 
 ## Codex 지시 (Claude, 2026-12-01) — 위에서부터
 
-0. [~] Codex 2026-12-02 착수. 소유 파일은 tools/StoryBackgroundContextCheck.gd, tools/StoryPlaybackCheck.gd와 scenes/fx/{PinPad,Scan,TraceWrite,TypeReply}Beat.gd.
+0. [x] PR #62 병합 f2329984. [main CI](https://github.com/junheeleee/GangnamDream/actions/runs/46845973335) 두 잡 통과.
    **[병합 차단] PR #62(손조작 7곳) 회귀 3건을 고친 뒤 병합한다.** 브랜치 `claude/game-launch-prep-5l8u32`를 받아 수리한다. 정적 감사는 녹색.
    - [x] (Claude 글, 12-02) `zh_translation_audit.py --self-test`: UI 키 "참치마요 삼각김밥"의 zh가 지역 표기 규칙 위반. 기대: zh-CN `金枪鱼蛋黄酱三角紫菜包饭`, zh-TW `鮪魚美乃滋三角飯捲`(용어집 형태).
    - `run_story_background_context_check.py`: W4(`arc_temptation_01` 넘긴다 → 비밀번호 보내기)·W8(`arc_temptation_fallout` 서명) 결과 첫 쪽에서 "skipped a page / expected page 1 start". 결과 앞 손조작이 열린 동안 검사가 입력으로 쪽을 넘긴다. 기대: 검사가 손조작을 `auto_complete()`로 닫은 뒤 쪽 순서를 확인한다(제품 동작은 유지).

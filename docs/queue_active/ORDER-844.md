@@ -114,7 +114,7 @@
 
 | 레인 | 소유 파일 | 순서 |
 |---|---|---|
-| A 병합 | `tools/run_story_background_context_check.py`, `StoryPlaybackCheck`, `scenes/fx/*Beat.gd` | 843 지시 0의 남은 2건 → PR #62 병합 → main CI 녹색 |
+| A 병합 [x] | `tools/run_story_background_context_check.py`, `StoryPlaybackCheck`, `scenes/fx/*Beat.gd` | 843 지시 0의 남은 2건 → PR #62 병합 → main CI 녹색 |
 | B 토대 [~] | `StoryMode.gd`, `StoryPresence.gd`, `content/meta/hands_on_beats.json`·`scene_presence.json`, `tools/experience_grammar_check.py` | A 병합 뒤 F1a → F1b(실내 비) → F1c → 843 "조작 단순화" 설정 → I4 SNS 피드 → F2 장 묶음(2→5장, 문구 키만 만들고 문장은 Claude) |
 | C 경제 | `systems/`, `GameState` 경제 함수, `tools/FullStoryPolicyRun.gd`, `BALANCE.md`, `event_lifecycle.json` | 835 E5 4 궤적표·조정 → F4 계약 실행 부동산→직장→창업 → 838 D1 엔딩 재측정 |
 | D 그림 [~] | `assets/` 이미지·매니페스트 | 소품 근접컷 5장(F3) → 창 마스크 3장 → 843 P3 배경 4종 → OFL 손글씨 서체 |
@@ -147,12 +147,8 @@
 
 - F1 fed2a9543. 배경 157, 실내 세 곳 전후 180프레임 비 1→0.
 
-### Codex 의견 (2026-12-02) · F4
+[B·D 구현·녹화](../queue_archive/ORDER-844-B-D-EVIDENCE.md). [대기: Claude 마른 강남 원화 판정]
 
-- 근거. M57 자기명의와 M60 타인 명의 동의가 충돌한다. [재현](../queue_archive/ORDER-844-C-F4-EVIDENCE.md) · [빈 원고 키](../queue_archive/ORDER-844-F4-draft-fields.json)
-- 대안. [대기: Claude의 자기명의 M60 원고·직장·창업 진입 사실 확정]
-- 비용. 경로별 5언어와 M59 거래·M60 결말 재검증.
-[B·D 구현·녹화·범위](../queue_archive/ORDER-844-B-D-EVIDENCE.md). [대기: Claude 마른 강남 원화 판정]
 
 ### Codex 의견 (2026-12-02)
 
@@ -161,3 +157,9 @@
 - 비용. 확정 행별 5언어·입력 2종 녹화.
 
 - [~] B: .github/workflows/ci.yml 정적 검사에서 체험 문법과 자체 시험을 매 PR에 실행한다.
+
+### Codex 의견 (2026-12-02) · F4
+
+- 근거. R3 계약금 2.58억은 제안서 금액이며 납부·환급·양도 전표가 없다. [거래 근거](../queue_archive/ORDER-844-C-F4-EVIDENCE.md)
+- 대안. [대기: Claude 납부 시점·취소 환급·양도 정산·자산 귀속 확정]
+- 비용. 확정한 전표로 세 선택과 저장 복원·M60을 재현한다.

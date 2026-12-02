@@ -394,13 +394,27 @@ func _count_named_nodes(root: Node, node_name: String) -> int:
 		count += _count_named_nodes(child, node_name)
 	return count
 
-func _finish_ok() -> void:
+func _release_fixture() -> void:
 	if is_instance_valid(_story):
 		_story.queue_free()
 		await get_tree().process_frame
 		await get_tree().process_frame
 	_story = null
 	_restore_state()
+	BGMPlayer.stop()
+	await AudioManager.drain_pending_timers_for_exit()
+	for owner in [AudioManager, BGMPlayer]:
+		for child in owner.get_children():
+			if child is AudioStreamPlayer:
+				child.stop()
+				child.stream = null
+	# A stopped stream can be retained until the mix thread consumes the stop.
+	var mix_period := AudioServer.get_time_since_last_mix() + AudioServer.get_time_to_next_mix()
+	var drain_seconds := clampf(mix_period * 2.0, 0.05, 0.25)
+	await get_tree().create_timer(drain_seconds, true, false, true).timeout
+
+func _finish_ok() -> void:
+	await _release_fixture()
 	print(
 		"STORY_DIALOGUE_HISTORY_CHECK_OK "
 		+ "seen_only=prose+choice+result no_future=1 partial=transient "
@@ -409,8 +423,8 @@ func _finish_ok() -> void:
 	get_tree().quit(0)
 
 func _fail(message: String) -> void:
-	_restore_state()
 	push_error("STORY_DIALOGUE_HISTORY_CHECK_FAIL: %s" % message)
+	await _release_fixture()
 	get_tree().quit(1)
 
 func _backup_state() -> void:

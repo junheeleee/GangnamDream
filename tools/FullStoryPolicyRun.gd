@@ -30,6 +30,9 @@ func _market_snapshot() -> Dictionary:
 		"portfolio": positions,
 		"loans": GameState.loans.duplicate(true),
 		"net_assets": GameState.get_total_asset_value(),
+		"private_bank": {"orthodox": GameState.route_orthodox, "unorthodox": GameState.route_unorthodox,
+			"reputation": GameState.reputation, "lesson": bool(GameState.flags.get("investment_lesson_1", false)),
+			"access": bool(GameState.flags.get("pb_access", false))},
 	}
 
 
@@ -49,6 +52,75 @@ func _ensure_policy_seed() -> void:
 func _choice_policy() -> Dictionary:
 	var raw: Variant = _profile.get("choice_policy", {})
 	return raw if raw is Dictionary else {}
+
+
+func _salary_only() -> bool:
+	return _profile_id.begins_with("diligent_s")
+
+
+func _index_only() -> bool:
+	return _profile_id.begins_with("trade_index_s")
+
+
+func _prepare_contract() -> bool:
+	if not super():
+		return false
+	if _salary_only() or _index_only():
+		for key in ["race_bets_per_visit", "casino_spins_per_visit", "holdem_hands_per_visit"]:
+			_profile[key] = 0
+	return true
+
+
+func _select_visible_main_action(cards: Array[Button]) -> Button:
+	if _salary_only():
+		var allowed: Array[Button] = []
+		for card in cards:
+			if str(card.get_meta("demo_action_id", "")) in ["side_shift", "invest"] or \
+					str(card.get_meta("ap_action_fn", "")) in ["_ap_side_job", "_ap_invest"]:
+				continue
+			allowed.append(card)
+		if not allowed.is_empty():
+			return super(allowed)
+	return super(cards)
+
+
+# Authored actions that buy a tip, place or continue a wager, or accept a
+# table. Spectating, learning, and collecting an already awarded purse stay
+# available regardless of their money effects. Indices refer to source choices.
+const VOLUNTARY_STORY_BETS := {
+	"race_tip_seller_02": 0, "race_number_three": 0, "race_early_lesson": 1,
+	"race_big_win": 1, "race_addiction_warning": 1, "race_mentor_truth": 1,
+	"race_last_bettor": 1, "holdem_first_visit": 0, "holdem_read_people": 0,
+	"holdem_big_pot": 0, "holdem_bad_beat": 1, "holdem_losing_streak": 1,
+	"jeongseon_big_win_urge": 0, "casino_no_clocks": 1, "casino_comp_offer": 1,
+	"gamble_high_room_invite": 0, "gamble_y5_last_table": 0, "gamble_y5_stop_ahead": 1,
+}
+
+
+func _policy_exposure_filter(current: Dictionary, choices: Array, visible: Array[int]) -> Array[int]:
+	if not (_salary_only() or _index_only()):
+		return visible
+	var allowed: Array[int] = []
+	for index in visible:
+		var choice: Dictionary = choices[index]
+		var buy: Dictionary = choice.get("market_buy", {})
+		if not buy.is_empty() and (_salary_only() or str(buy.get("asset_id", "")) not in ["sp500", "kospi_etf"]):
+			continue
+		if _opens_gamble(choices, index) or index == int(VOLUNTARY_STORY_BETS.get(current.get("id", ""), -1)):
+			continue
+		if _salary_only():
+			var flags: Array = choice.get("flags", [])
+			if flags.has("freelance_started") or flags.has("freelance_growing") or flags.has("freelance_installments"):
+				continue
+			if str(current.get("id", "")) == "drama_startup_offer" and index == 0:
+				continue
+		allowed.append(index)
+	if allowed.is_empty():
+		_record("policy_forced_exposure", _story_occurrence_id + ":exposure", {
+			"event_id": current.get("id", ""), "visible_indices": visible.duplicate(),
+		}, TRACE_SCRIPT)
+		return visible
+	return allowed
 
 
 func _score_choice(choice: Dictionary, policy: Dictionary) -> float:
@@ -122,7 +194,23 @@ func _policy_index(current: Dictionary, visible_indices: Array[int]) -> int:
 				allowed.append(index)
 		if not allowed.is_empty():
 			visible_indices = allowed
+	visible_indices = _policy_exposure_filter(current, choices, visible_indices)
 	visible_indices = _gamble_visit_gap_filter(choices, visible_indices)
+	if bool(_profile.get("bank_access_probe", false)) and int(GameState.turn) <= 190 \
+			and not bool(GameState.flags.get("pb_access", false)):
+		for flag_id in ["pb_access", "investment_lesson_1"]:
+			if bool(GameState.flags.get(flag_id, false)):
+				continue
+			for index in visible_indices:
+				if flag_id in (choices[index] as Dictionary).get("flags", []):
+					visible_indices = [index]
+					break
+		var orthodox: Array[int] = []
+		for index in visible_indices:
+			if str((choices[index] as Dictionary).get("route", "")) == "orthodox":
+				orthodox.append(index)
+		if not orthodox.is_empty():
+			visible_indices = orthodox
 	var pick := visible_indices[0]
 	if _policy_rng.randf() < float(policy.get("explore_rate", 0.0)):
 		pick = visible_indices[_policy_rng.randi_range(0, visible_indices.size() - 1)]
@@ -350,6 +438,8 @@ func _drive_trading(board: Node) -> void:
 
 
 func _trading_plan(board: Node) -> Array:
+	if _salary_only():
+		return []
 	var listed: Array = board.call("_asset_ids")
 	var cash := float(GameState.money)
 	var pick := func(ids: Array) -> String:
@@ -486,9 +576,17 @@ func _drive_holdem(club: Node) -> void:
 	var played := int(club.get("_hands_played"))
 	var phase := int(club.get("_phase"))
 	if phase == HOLDEM_PHASE_SETUP:
-		if played < limit and float(GameState.money) >= 50000.0:
-			_gamble_pick_buyin(club)
-		await _send_key(KEY_ESCAPE if played >= limit or float(GameState.money) < 50000.0 else KEY_ENTER)
+		var affordable: Array = club.call("_affordable_buyins")
+		if played < limit and not affordable.is_empty():
+			_gamble_pick_buyin(club, affordable)
+			await _send_key(KEY_ENTER)
+		else:
+			if affordable.is_empty():
+				_record("holdem_no_affordable_buyin", "holdem:%s:%d:leave" % [_profile_id, GameState.turn], {
+					"offered": club.get("_session_buyins").duplicate(), "cash": GameState.money,
+					"hands": played, "input": "ui_cancel",
+				}, MAIN_SCRIPT)
+			await _send_key(KEY_ESCAPE)
 	elif phase == HOLDEM_PHASE_RESULT:
 		await _send_key(KEY_ENTER)
 	elif phase == HOLDEM_PHASE_SHOWDOWN:
@@ -648,11 +746,7 @@ func _gamble_strategy() -> String:
 	return str(_profile.get("gamble_strategy", ""))
 
 
-func _gamble_pick_buyin(club: Node) -> void:
-	var options: Array = club.get("_session_buyins")
-	var affordable: Array = options.filter(func(v): return float(GameState.money) >= float(v))
-	if affordable.is_empty():
-		return
+func _gamble_pick_buyin(club: Node, affordable: Array) -> void:
 	match _gamble_strategy():
 		"skilled":
 			club.set("_buy_in", int(affordable[0]))
