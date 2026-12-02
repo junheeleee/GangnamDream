@@ -415,6 +415,7 @@ def read_trace(path: Path | None) -> dict:
     errors: list[str] = []
     checkpoints = {}
     capital_decisions = []
+    finale = {"w195_open": None, "property_entry": None, "receipts": {}}
     market_weeks = set()
     mania_weeks = set()
     boom_weeks = set()
@@ -483,6 +484,17 @@ def read_trace(path: Path | None) -> dict:
                     multi_offers.add((week, payload.get("event_id", "")))
             elif kind in ("week_open", "week_close"):
                 state = payload.get("state") or payload.get("state_after") or payload.get("state_before") or {}
+                if week == 195 and kind == "week_open":
+                    finale["w195_open"] = {"route": state.get("player_route"), "net_assets": state.get("total_assets")}
+                if week >= 195 and kind == "week_close":
+                    causal = state.get("chapter5_causal") or {}
+                    if causal.get("entry") and not finale["property_entry"]:
+                        finale["property_entry"] = causal["entry"]
+                    for event_id, receipt in ((state.get("chapter5_finale") or {}).get("receipts") or {}).items():
+                        if receipt.get("stage") in ("filing", "nontransaction", "execution", "countdown"):
+                            finale["receipts"][event_id] = {
+                                key: receipt.get(key) for key in ("stage", "turn", "choice_index",
+                                                                  "receipt_ids", "document_ids", "economic_outcome")}
                 if kind == "week_close" and week in (48, 96, 144, 176, 192, 208, 240):
                     market = state.get("market") or {}
                     loans = market.get("loans")
@@ -558,6 +570,7 @@ def read_trace(path: Path | None) -> dict:
     return {"ending": ending or ("(none)" if last_week >= 240 else f"(stopped W{last_week})"),
             "last_week": last_week, "m24": at(96), "m48": at(192), "m60": at(240),
             "capital_checkpoints": checkpoints if complete else {},
+            "finale_route": finale if complete else None,
             "trace_sha256": digest.hexdigest() if path else None,
             "candidate_commit": identity[0] if source_known else None,
             "profile_id": identity[2] if source_known else None, "rhythm_trace_complete": complete,
