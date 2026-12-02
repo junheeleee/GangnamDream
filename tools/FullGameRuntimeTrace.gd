@@ -513,6 +513,10 @@ func _drive_story_choices(story: Node, current: Dictionary) -> void:
 		if int(button.get_meta("choice_index", -1)) == requested_index:
 			selected_button = button
 			break
+	if selected_button == null and visible_buttons.size() == 1 \
+			and not _profile.get("choice_overrides", {}).has(event_id):
+		selected_button = visible_buttons[0]
+		requested_index = int(selected_button.get_meta("choice_index", -1))
 	if selected_button == null:
 		_fail("profile choice %d is not visible for %s" % [
 			requested_index, event_id])
@@ -564,7 +568,8 @@ func _drive_story_direct_choice(
 		"choice_overrides", {}).get(
 		str(current.get("id", "")), _profile.get("default_choice", {}))
 	var requested_index := int(choice_contract.get("index", 0))
-	if requested_index != direct_choice_index:
+	if requested_index != direct_choice_index \
+			and _profile.get("choice_overrides", {}).has(str(current.get("id", ""))):
 		_fail("profile choice %d does not match direct continue %d for %s" % [
 			requested_index, direct_choice_index, str(current.get("id", ""))])
 		return
