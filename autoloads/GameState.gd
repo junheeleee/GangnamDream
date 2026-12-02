@@ -18,6 +18,7 @@ const INITIAL_SETTLEMENT_SUBSIDY := 300_000.0
 const STAT_THRESHOLDS: Array = [30, 50, 70]
 const MONTH_CASH_RECALL := preload("res://systems/MonthCashRecall.gd")
 const PHONE_SYSTEM := preload("res://systems/PhoneSystem.gd")
+const R3_PROPERTY := preload("res://systems/R3PropertySettlement.gd")
 const CAPITAL_CREDIT := preload("res://systems/CapitalLadderCredit.gd")
 const CHAPTER5_CAUSAL_ROUTE := preload("res://systems/Chapter5CausalRoute.gd")
 const CHAPTER5_FINALE_ROUTE := preload("res://systems/Chapter5FinaleRoute.gd")
@@ -211,6 +212,7 @@ var core_loop_v2_state: Dictionary = {}
 var chapter5_causal_state: Dictionary = CHAPTER5_CAUSAL_ROUTE.default_state()
 # M56-M60의 안전 결말은 앞선 투자 문서 선택, 아버지의 확인 가능한 상태,
 # 마지막 아홉 결정을 한 원장에 묶는다. 돈·AP·실제 엔딩 판정은 소유하지 않는다.
+var r3_property_settlement: Dictionary = {}
 var chapter5_finale_state: Dictionary = CHAPTER5_FINALE_ROUTE.default_state()
 # 휴대폰은 기종이나 앱 상태를 저장하지 않는다. 이 사전은 폐기된 기종 구매를
 # schema 3에서 한 번 정산했다는 이관 원장만 소유한다.
@@ -687,11 +689,8 @@ func chapter5_finale_entry_snapshot() -> Dictionary:
 	return CHAPTER5_FINALE_ROUTE.entry_snapshot(chapter5_finale_state)
 
 ## Read the existing R3 quote and M57 filing without treating either as a payment.
-## A paid deposit, cancellation refund and assignment settlement need separate
-## producers. A paper right is not the gangnam_share trading instrument.
+## The quoted amount is not a payment. Only the W235 settlement receipt owns it.
 func chapter5_property_closing_facts() -> Dictionary:
-	const PRICE_KRW := 2_580_000_000
-	const QUOTED_DEPOSIT_KRW := 258_000_000
 	var cover := chapter5_causal_receipt_snapshot("arc_y5_contract_cover_investment")
 	if cover.is_empty():
 		return {}
@@ -709,14 +708,107 @@ func chapter5_property_closing_facts() -> Dictionary:
 	var available := floori(get_available_cash())
 	return {
 		"document_id": "GD-P25-R3",
-		"price_krw": PRICE_KRW,
-		"quoted_deposit_krw": QUOTED_DEPOSIT_KRW,
-		"balance_if_deposit_fully_paid_krw": PRICE_KRW - QUOTED_DEPOSIT_KRW,
+		"price_krw": R3_PROPERTY.PRICE,
+		"quoted_deposit_krw": R3_PROPERTY.DEPOSIT,
+		"balance_if_deposit_fully_paid_krw": R3_PROPERTY.PRICE - R3_PROPERTY.DEPOSIT,
 		"available_cash_krw": available,
-		"shortfall_before_documented_payments_krw": maxi(0, PRICE_KRW - available),
+		"shortfall_before_documented_payments_krw": maxi(0, R3_PROPERTY.PRICE - available),
 		"filing_receipt_ids": filing.get("receipt_ids", []).duplicate(),
 		"self_filing_verified": filed_self,
 	}
+
+## Cash settlement is driven by the original M57 receipt, not a current partner
+## name. For a limited filing the signed M55 terms and the actual W227 choice
+## must both exist.
+func r3_property_filing() -> String:
+	var facts := chapter5_property_closing_facts()
+	if facts.is_empty():
+		return ""
+	if facts.get("self_filing_verified", false):
+		return "self"
+	if joint_credit_terms().get("actor") != "jiyeon":
+		return ""
+	var flow_owner = load("res://systems/FullStoryFlow.gd")
+	var flow: Dictionary = flags.get(flow_owner.STATE_KEY, {})
+	var reads: Array = flow.get("read_receipts", {}).get("227", [])
+	for spec: Dictionary in CAPITAL_CREDIT.providers()["joint_consent"]:
+		if spec.get("actor") == "jiyeon":
+			var filing_spec := {"week": 227, "event": spec["filing_event"], "choice": spec["filing_choice"]}
+			if not CAPITAL_CREDIT.signed_read(filing_spec, reads).is_empty():
+				return "jiyeon"
+	return ""
+
+
+func r3_deposit_quote(event_id: String, filing: String) -> Dictionary:
+	if turn != 235 or not r3_property_settlement.is_empty() or filing.is_empty() or r3_property_filing() != filing:
+		return {}
+	var event: Dictionary = DataRegistry.find_event(event_id)
+	if event.get("r3_filing") != filing or "property_contract_execution" not in event.get("tags", []):
+		return {}
+	var bridge_room: int = property_execution_bridge_limit(event_id, 0)
+	var cash := floori(money)
+	var projected_bridge := mini(bridge_room, maxi(0, R3_PROPERTY.DEPOSIT - cash))
+	var bank_room := floori(get_loan_limit("bank", projected_bridge) - float(loans.get("bank", 0)))
+	return R3_PROPERTY.deposit_plan(cash, bridge_room, bank_room)
+
+
+func commit_r3_deposit(event_id: String, filing: String) -> bool:
+	if turn != 235:
+		return false
+	if not r3_property_settlement.is_empty():
+		return r3_property_settlement.get("status") == "deposit_paid" and r3_property_settlement.get("event_id") == event_id and r3_property_settlement.get("filing") == filing
+	var funding := r3_deposit_quote(event_id, filing)
+	if funding.is_empty():
+		return false
+	var snapshot := serialize().duplicate(true)
+	var blocked := is_blocking_signals()
+	set_block_signals(true)
+	var authorization := {"event_id": event_id, "turn": 235, "choice_index": 0,
+		"document_id": R3_PROPERTY.DOCUMENT, "receipt_id": "r3_deposit_execution_accepted"}
+	var funded: bool = funding.bridge == 0 or draw_property_execution_bridge(event_id, authorization, int(funding.bridge))
+	if funded and funding.bank > 0:
+		funded = borrow("bank", funding.bank)
+	if funded:
+		add_settled_cash(-R3_PROPERTY.DEPOSIT)
+		r3_property_settlement = {"document_id": R3_PROPERTY.DOCUMENT, "status": "deposit_paid",
+			"event_id": event_id, "filing": filing, "deposit": funding, "closing": {}}
+	else:
+		_restore_serialized_snapshot_exact(snapshot, false)
+	set_block_signals(blocked)
+	if funded:
+		money_changed.emit(money)
+		stats_changed.emit()
+	return funded
+
+
+func r3_closing_quote() -> Dictionary:
+	if turn != 240 or r3_property_settlement.get("status") != "deposit_paid":
+		return {}
+	return R3_PROPERTY.closing_plan(floori(money), floori(get_mortgage_headroom(R3_PROPERTY.PRICE)))
+
+
+func commit_r3_closing() -> bool:
+	if turn != 240:
+		return false
+	if r3_property_settlement.get("status") in ["registered", "forfeited"]:
+		return true
+	var closing := r3_closing_quote()
+	if closing.is_empty():
+		return false
+	var blocked := is_blocking_signals()
+	set_block_signals(true)
+	if closing.status == "registered":
+		if closing.mortgage > 0 and not borrow_mortgage(closing.mortgage, R3_PROPERTY.PRICE):
+			set_block_signals(blocked)
+			return false
+		add_settled_cash(-R3_PROPERTY.BALANCE)
+	r3_property_settlement["status"] = closing.status
+	r3_property_settlement["closing"] = {"cash": closing.cash, "mortgage": closing.mortgage}
+	set_block_signals(blocked)
+	money_changed.emit(money)
+	stats_changed.emit()
+	return true
+
 
 func chapter5_finale_next_event_for_turn(at_turn: int = -1) -> String:
 	var query_turn: int = int(turn) if at_turn < 0 else at_turn
@@ -1190,6 +1282,7 @@ func start_new_game(chosen_name: String = "김민준", chosen_background: String
 		"run_generation": CORE_LOOP_V2_ELIGIBLE_RUN_GENERATION,
 	}
 	chapter5_causal_state = CHAPTER5_CAUSAL_ROUTE.default_state()
+	r3_property_settlement = {}
 	chapter5_finale_state = CHAPTER5_FINALE_ROUTE.default_state()
 	phone_state = PHONE_SYSTEM.default_state()
 	contact_counts = {}
@@ -4367,7 +4460,7 @@ func get_total_asset_value():
 	for asset_id in portfolio:
 		var holding: Dictionary = portfolio[asset_id]
 		total += float(holding.get("quantity", 0.0)) * float(market_prices.get(asset_id, holding.get("avg_price", 0.0)))
-	return total - get_loan_total()
+	return total + R3_PROPERTY.asset_value(r3_property_settlement) - get_loan_total()
 
 ## ── 경제 런 궤적/페이스 — 척추(경제 런)의 심장 ──────────────────
 ## 30억까지 얼마나 왔고, "우승 궤적" 대비 앞서/뒤처져 있는가.
@@ -4442,7 +4535,7 @@ func get_run_pace() -> Dictionary:
 
 # ── 신용등급 — 자산·직장·부채가 대출의 조건을 정한다 ──────────────
 ## 신용점수 1~100. 고용·근속·소득·순자산이 올리고, 부채 비율·신용 사건이 깎는다.
-func get_credit_score() -> int:
+func get_credit_score(additional_debt: float = 0.0) -> int:
 	var s := 30.0
 	if monthly_income > 0:
 		s += 15.0                                            # 고용 상태
@@ -4450,7 +4543,7 @@ func get_credit_score() -> int:
 		s += minf(monthly_income / 1_000_000.0 * 2.0, 14.0)  # 소득 (최대 +14)
 	var net: float = get_total_asset_value()
 	s += clampf(net / 10_000_000.0, 0.0, 20.0)               # 순자산 1천만당 +1 (최대 +20)
-	var debt: float = get_loan_total()
+	var debt: float = get_loan_total() + additional_debt
 	if debt > 0.0:
 		var ratio: float = debt / maxf(1.0, maxf(0.0, net) + debt)
 		s -= ratio * 25.0                                    # 부채 비율 (최대 -25)
@@ -4479,8 +4572,8 @@ func _record_month_end_credit() -> void:
 
 
 ## 1(우량)~10(위험) 등급. 1~3 우량 / 4~6 보통 / 7~8 주의 / 9~10 위험.
-func get_credit_grade() -> int:
-	var grade := clampi(10 - (get_credit_score() - 5) / 10, 1, 10)
+func get_credit_grade(additional_debt: float = 0.0) -> int:
+	var grade := clampi(10 - (get_credit_score(additional_debt) - 5) / 10, 1, 10)
 	return mini(grade + 1, 10) if flags.get("consecutive_cash_arrears", false) else grade
 
 func get_credit_grade_label() -> String:
@@ -4604,8 +4697,8 @@ func _solo_bank_limit(grade: int) -> float:
 	return monthly_income * float(20 - 2 * grade) if monthly_income > 0 and grade < 8 else 0.0
 
 
-func get_loan_limit(product: String) -> float:
-	var g := get_credit_grade()
+func get_loan_limit(product: String, additional_debt: float = 0.0) -> float:
+	var g := get_credit_grade(additional_debt)
 	match product:
 		"bank":
 			# 1금융은 직장 + 신용 7등급 이내. 무직·저신용은 문턱을 못 넘는다.
@@ -5013,6 +5106,7 @@ func serialize():
 		"core_loop_v2_state": core_loop_v2_state,
 		"chapter5_causal_state": chapter5_causal_state,
 		"chapter5_finale_state": chapter5_finale_state,
+		"r3_property_settlement": r3_property_settlement,
 		"phone_state": phone_state,
 		"contact_counts": contact_counts,
 		"last_contact_turn": last_contact_turn,
@@ -5094,11 +5188,14 @@ func load_from_dict(data):
 		"route_orthodox", "route_unorthodox", "events_seen",
 		"moral_band_last", "tendency_evidence_version",
 	]
+	r3_property_settlement = R3_PROPERTY.from_save(data.get("r3_property_settlement", {}))
 	var allowed = serialize().keys()
 	for key in data:
 		if not allowed.has(key):
 			continue
 		var value = data[key]
+		if key == "r3_property_settlement":
+			continue
 		if key == "tendency_evidence_version":
 			# Keep malformed direct migration input away from the typed property;
 			# the normalized numeric value captured above owns this field.
