@@ -18,6 +18,7 @@ const INITIAL_SETTLEMENT_SUBSIDY := 300_000.0
 const STAT_THRESHOLDS: Array = [30, 50, 70]
 const MONTH_CASH_RECALL := preload("res://systems/MonthCashRecall.gd")
 const PHONE_SYSTEM := preload("res://systems/PhoneSystem.gd")
+const CAPITAL_CREDIT := preload("res://systems/CapitalLadderCredit.gd")
 const CHAPTER5_CAUSAL_ROUTE := preload("res://systems/Chapter5CausalRoute.gd")
 const CHAPTER5_FINALE_ROUTE := preload("res://systems/Chapter5FinaleRoute.gd")
 var unlocked_stat_thresholds: Dictionary = {}
@@ -133,6 +134,7 @@ const LOAN_PRODUCTS := {
 	"second": {"name": "제2금융 대출",   "name_en": "Secondary lender loan",  "emoji": "💳"},
 	# ORDER-835 E5: only through borrow_mortgage (buying Gangnam with a loan).
 	"mortgage": {"name": "주택담보대출", "name_en": "Mortgage", "emoji": "🏠"},
+	"sangchul_bridge": {"name": "", "name_en": "", "emoji": "🏦"},
 }
 var loans: Dictionary = {"bank": 0.0, "second": 0.0}
 
@@ -1276,6 +1278,9 @@ func tendency_desc(kind: String) -> String:
 	return str(TENDENCY_DESC.get(kind, ""))
 
 func get_loan_name(product: String) -> String:
+	if product == "sangchul_bridge":
+		var label := str(CAPITAL_CREDIT.providers()["sangchul_bridge"]["label"].get(LocaleManager.language, ""))
+		return label if not label.is_empty() else LocaleManager.ui("대출", "Debt")
 	var info: Dictionary = LOAN_PRODUCTS.get(product, {})
 	return LocaleManager.ui(
 		str(info.get("name", product)),
@@ -4461,6 +4466,7 @@ func get_loan_rate(product: String) -> float:
 		# 1금융 은행 신용대출: 1등급 월 0.4%(연 ~4.9%) ~ 7등급 월 0.88%(연 ~11.1%)
 		"bank":   r = 0.004 + float(g - 1) * 0.0008
 		# 2금융 저축은행: 1등급 월 ~1.10%(연 ~14%) ~ 저신용 법정상한(연 ~20%)
+		"sangchul_bridge": r = 2.0 * (0.004 + float(g - 1) * 0.0008)
 		"second": r = 0.011 + float(g - 1) * 0.0005
 		# 주택담보: 1등급 월 0.30%(연 ~3.7%) ~ 10등급 월 0.48%(연 ~5.9%). [첫 실행 재조정]
 		"mortgage": r = 0.003 + float(g - 1) * 0.0002
@@ -4473,14 +4479,73 @@ func get_loan_total() -> float:
 		t += float(loans[p])
 	return t
 
+func get_sangchul_bridge_offer_limit() -> int:
+	if turn < 207 or not flags.get("entered_network", false) or not _full_story_run():
+		return 0
+	var spec: Dictionary = CAPITAL_CREDIT.providers()["sangchul_bridge"]
+	var week: String = str(int(spec["introduction_week"]))
+	var flow: Dictionary = flags.get("full_story_flow_preview", {})
+	return CAPITAL_CREDIT.bridge_offer(spec, flow.get("read_receipts", {}).get(week, []),
+		chapter5_causal_receipt_snapshot(str(spec["offer_event"])))
+
+
+func get_sangchul_bridge_credit() -> int:
+	if turn > 235 or flags.get("sangchul_bridge_drawn", false):
+		return 0
+	var offered := get_sangchul_bridge_offer_limit()
+	if offered == 0:
+		return 0
+	var spec: Dictionary = CAPITAL_CREDIT.providers()["sangchul_bridge"]
+	var offer := chapter5_causal_receipt_snapshot(str(spec["offer_event"]))
+	return offered if CAPITAL_CREDIT.bridge_accepted(spec, offer) else 0
+
+
+func joint_credit_terms() -> Dictionary:
+	if turn < 217 or not _full_story_run():
+		return {}
+	for spec in CAPITAL_CREDIT.providers()["joint_consent"]:
+		if spec.get("monthly_income_won") == null or spec.get("event") == null:
+			continue
+		var filing := CHAPTER5_FINALE_ROUTE.receipt_snapshot_for_stage(chapter5_finale_state, "filing")
+		var proof: Dictionary = filing
+		if spec["ledger"] == "causal":
+			# The existing W227 choices withdraw, hold, or replace the earlier consent.
+			if not filing.is_empty():
+				continue
+			proof = chapter5_causal_receipt_snapshot(str(spec["event"]))
+		var terms: Dictionary = CAPITAL_CREDIT.signed_terms(spec, proof, int(turn))
+		if not terms.is_empty():
+			return terms
+	return {}
+
+
+func _joint_principal(product: String) -> float:
+	return clampf(float(flags.get("joint_credit_" + product, 0.0)), 0.0, float(loans.get(product, 0.0)))
+
+
+func joint_mortgage_allowance() -> float:
+	var terms := joint_credit_terms()
+	return maxf(0.0, float(terms.get("limit", 0)) - _joint_principal("bank"))
+
+
+func _solo_bank_limit(grade: int) -> float:
+	return monthly_income * float(20 - 2 * grade) if monthly_income > 0 and grade < 8 else 0.0
+
+
 func get_loan_limit(product: String) -> float:
 	var g := get_credit_grade()
 	match product:
 		"bank":
 			# 1금융은 직장 + 신용 7등급 이내. 무직·저신용은 문턱을 못 넘는다.
-			if monthly_income <= 0 or g >= 8:
-				return 0.0
-			return monthly_income * float(20 - 2 * g)        # 1등급 소득 18배 ~ 7등급 6배
+			var solo := _solo_bank_limit(g)
+			var terms := joint_credit_terms()
+			if terms.is_empty() or g >= 8:
+				return solo
+			var extra := minf(float(terms["income"]) * float(20 - 2 * g),
+				maxf(0.0, float(terms["limit"]) - _joint_principal("mortgage")))
+			return solo + extra        # 1등급 소득 18배 ~ 7등급 6배
+		"sangchul_bridge":
+			return get_sangchul_bridge_credit()
 		"second":
 			# 제2금융은 누구나 — 대신 등급이 낮을수록 한도도 작고 이자는 비싸다.
 			return 10_000_000.0 + float(10 - g) * 4_000_000.0  # 1등급 4,600만 ~ 10등급 1,000만
@@ -4497,13 +4562,17 @@ func get_home_value() -> float:
 
 func get_mortgage_headroom(purchase_value: float) -> float:
 	var owed: float = float(loans.get("mortgage", 0.0))
-	return maxf(0.0, (get_home_value() + purchase_value) * MORTGAGE_LTV - owed)
+	return maxf(0.0, (get_home_value() + purchase_value) * MORTGAGE_LTV + joint_mortgage_allowance() - owed)
 
 func borrow_mortgage(amount: float, purchase_value: float) -> bool:
 	var settled_amount := settle_cash(amount)
 	if settled_amount < 1.0 or settled_amount > get_mortgage_headroom(purchase_value) + 1.0:
 		return false
-	loans["mortgage"] = settle_cash(float(loans.get("mortgage", 0.0))) + settled_amount
+	var owed := settle_cash(float(loans.get("mortgage", 0.0)))
+	var own_room := maxf(0.0, (get_home_value() + purchase_value) * MORTGAGE_LTV - owed)
+	if settled_amount > own_room + 1.0:
+		flags["joint_credit_mortgage"] = _joint_principal("mortgage") + settled_amount - own_room
+	loans["mortgage"] = owed + settled_amount
 	add_settled_cash(settled_amount)
 	add_log(LocaleManager.ui("🏠 주택담보대출 %s — 매달 이자가 먼저 나간다.", "🏠 Mortgage %s — interest comes first every month.") % format_money(settled_amount), "money")
 	stats_changed.emit()
@@ -4516,6 +4585,12 @@ func borrow(product: String, amount: float) -> bool:
 	var owed: float = settle_cash(float(loans.get(product, 0.0)))
 	if owed + settled_amount > get_loan_limit(product):
 		return false
+	if product == "sangchul_bridge":
+		flags["sangchul_bridge_drawn"] = true
+	elif product == "bank":
+		var solo_room := maxf(0.0, _solo_bank_limit(get_credit_grade()) - owed)
+		if settled_amount > solo_room:
+			flags["joint_credit_bank"] = _joint_principal("bank") + settled_amount - solo_room
 	loans[product] = owed + settled_amount
 	add_settled_cash(settled_amount)
 	var info: Dictionary = LOAN_PRODUCTS[product]
@@ -4532,6 +4607,8 @@ func repay(product: String, amount: float) -> bool:
 	if owed < 1.0 or requested < 1.0 or available_cash < 1.0:
 		return false
 	var paid := minf(requested, minf(owed, available_cash))
+	if _joint_principal(product) > 0:
+		flags["joint_credit_" + product] = maxf(0.0, _joint_principal(product) - paid)
 	loans[product] = owed - paid
 	add_settled_cash(-paid)
 	var info: Dictionary = LOAN_PRODUCTS[product]
