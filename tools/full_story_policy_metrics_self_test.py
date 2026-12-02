@@ -140,6 +140,18 @@ class PolicyRhythmTest(unittest.TestCase):
         self.assertEqual(current, legacy)
         self.assertEqual(legacy["last_week"], 8)
 
+    def test_terminal_worth_and_lifetime_peak_leave_unsettled_month_empty(self):
+        self.rows.pop()
+        self.add(240, "early_ending", {"ending_id": "jaehyuk_way", "terminal_receipt": {
+            "autosave_sha256": "a" * 64, "last_settled_week": 239}})
+        self.add(240, "run_end", {"status": "pass", "final_state": {
+            "total_assets": 846_211_043, "lifetime_peak_net_won": 5_615_050_511}})
+        result = self.measure()
+        self.assertIsNone(result["m60"])
+        self.assertEqual(result["final"]["total_assets"], 846_211_043)
+        self.assertEqual(result["final"]["lifetime_peak_net_won"], 5_615_050_511)
+        self.assertEqual(result["terminal_receipt"]["autosave_sha256"], "a" * 64)
+
     def test_closed_weeks_and_real_decisions(self):
         result = self.measure()
         self.assertTrue(result["rhythm_trace_complete"])

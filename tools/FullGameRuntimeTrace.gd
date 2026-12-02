@@ -1067,6 +1067,10 @@ func _drive_ending(main: Node) -> bool:
 		_typed_finale_save.clear()
 		if _fatal:
 			return false
+	return await _drive_ending_pages(main, modal)
+
+
+func _drive_ending_pages(main: Node, modal: Control) -> bool:
 	var page_count := int(modal.get_meta("ending_page_count", 0))
 	if not _ending_open_recorded:
 		_ending_open_recorded = true

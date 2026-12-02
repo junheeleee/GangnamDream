@@ -39,6 +39,7 @@ func _market_snapshot() -> Dictionary:
 func _state_snapshot() -> Dictionary:
 	var state := super()
 	state["market"] = _market_snapshot()
+	state["lifetime_peak_net_won"] = float(GameState.peak_asset)
 	return state
 
 
@@ -362,22 +363,79 @@ const RACE_PHASE_BETTING := 0
 const RACE_PHASE_RESULT := 2
 
 
+var _unsettled_final_ending: Dictionary = {}
+
+
+func _on_product_save_completed(success: bool, slot: int) -> void:
+	super(success, slot)
+	if not success or slot != SaveManager.AUTOSAVE_SLOT or _fatal or _shutdown_started:
+		return
+	if _last_open_week != 240 or GameState.turn != 240 or not GameState.is_game_over or _ending_id.is_empty():
+		return
+	if not _pending_calendar_boundary.is_empty() or not _typed_finale_save.is_empty() or _week_closed.has(240):
+		return
+	var path := SaveManager.slot_path(slot)
+	var payload: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+	if not payload is Dictionary or payload.get("slot") != slot or not payload.get("state") is Dictionary:
+		return
+	var receipt := _final_week_before_settlement(payload["state"], _ending_id)
+	if not receipt.is_empty():
+		receipt["autosave_sha256"] = FileAccess.get_sha256(path)
+		_unsettled_final_ending = receipt
+
+
+func _final_week_before_settlement(state: Dictionary, ending_id: String) -> Dictionary:
+	if ending_id.is_empty() or state.get("turn") != 240 or state.get("is_game_over") != true:
+		return {}
+	var flags: Dictionary = state.get("flags", {})
+	if flags.get("full_story_ending_id") != ending_id or state.get("peak_asset", 0) < GameState.GANGNAM_TARGET:
+		return {}
+	var flow = load("res://systems/FullStoryFlow.gd")
+	var ledger: Dictionary = flags.get(flow.STATE_KEY, {})
+	if ledger.get("profile") != flow.PROFILE_FULL or not flow.is_full_run() \
+			or state.get("money") != GameState.money or state.get("peak_asset") != GameState.peak_asset:
+		return {}
+	var chain: Dictionary = ledger.get("chain", {})
+	var reads: Array = ledger.get("read_receipts", {}).get("240", [])
+	if ledger.get("last_completed_turn") != 239 or ledger.get("completed_turns", {}).has("240") \
+			or ledger.get("routine_receipts", {}).has("240") or chain.get("turn") != 240 \
+			or chain.get("closed") != true or chain.get("roots") != ["arc_final_countdown"] \
+			or chain.get("pending_event_ids") != [] or chain.get("closed_results") != reads or reads.size() != 2:
+		return {}
+	var ids := ["arc_final_countdown", "arc_final_week"]
+	for index in ids.size():
+		if not reads[index] is Dictionary or reads[index].get("event_id") != ids[index] \
+				or reads[index].get("expression") != false or not flow._read_application_valid(reads[index], 240):
+			return {}
+	var cash_view: Dictionary = flags.get("full_story_month_cash_view", {})
+	if cash_view.get("acknowledged_turn") != 236 or not cash_view.get("pending", {}).is_empty():
+		return {}
+	return {"ending_id": ending_id, "last_settled_week": 239, "decision_receipts": reads,
+		"ending_net_won": float(GameState.get_total_asset_value()), "lifetime_peak_net_won": state["peak_asset"]}
+
+
 ## An early game over (burnout, mental break, ruin) is a policy outcome, not a
 ## driver error: the parent contract expects the six-page W240 ending, so an
 ## overreach run that burns out at W79 used to end as RUN_FAIL with "visible
 ## ending lacks a fresh game-over signal at exact W240". Record the early ending
 ## once and close the run cleanly; W240 endings keep the parent's full contract.
 func _drive_ending(main: Node) -> bool:
-	if _ending_id.is_empty() or int(GameState.turn) >= 240:
+	if _ending_id.is_empty() or int(GameState.turn) > 240:
+		return await super(main)
+	if int(GameState.turn) == 240 and _unsettled_final_ending.is_empty():
 		return await super(main)
 	var modal := main.get("modal_layer") as Control
 	if not is_instance_valid(modal) or not modal.visible:
 		return false
-	_record("early_ending", "ending:%s:early" % _profile_id, {
-		"ending_id": _ending_id,
-		"week": int(GameState.turn),
-		"state": _state_snapshot(),
-	}, MAIN_SCRIPT, int(GameState.turn))
+	if int(GameState.turn) != 240 or not _ending_open_recorded:
+		_record("early_ending", "ending:%s:early" % _profile_id, {
+			"ending_id": _ending_id,
+			"week": int(GameState.turn),
+			"terminal_receipt": _unsettled_final_ending,
+			"state": _state_snapshot(),
+		}, MAIN_SCRIPT, int(GameState.turn))
+	if int(GameState.turn) == 240:
+		return await _drive_ending_pages(main, modal)
 	_finish_run(true)
 	return true
 

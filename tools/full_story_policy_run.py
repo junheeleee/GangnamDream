@@ -426,6 +426,7 @@ def read_trace(path: Path | None) -> dict:
     assets_by_week: dict[int, float] = {}
     money_by_week: dict[int, float] = {}
     ending = ""
+    terminal_receipt = {}
     last_week = 0
     errors: list[str] = []
     checkpoints = {}
@@ -560,13 +561,16 @@ def read_trace(path: Path | None) -> dict:
                         value = state.get(key)
                         if isinstance(value, (int, float)) and (low[key] is None or value < low[key]):
                             low[key] = float(value)
+            elif kind == "early_ending":
+                ending = str(payload.get("ending_id", "")) or ending
+                terminal_receipt = payload.get("terminal_receipt") or {}
             elif kind == "ending_open":
                 ending = str(payload.get("ending_id", "")) or ending
             elif kind == "run_end":
                 end_status = payload.get("status", "unknown")
                 fs = payload.get("final_state") or {}
                 if isinstance(fs, dict):
-                    final = {k: fs.get(k) for k in ("total_assets", "player_route", "tendency",
+                    final = {k: fs.get(k) for k in ("total_assets", "lifetime_peak_net_won", "player_route", "tendency",
                                                     "tendency_realized")}
                     ending = ending or str(fs.get("ending_id", "") or "")
             elif kind == "trace_error":
@@ -593,6 +597,7 @@ def read_trace(path: Path | None) -> dict:
         danger_gap = max(streak_lengths(silent), default=0)
     return {"ending": ending or ("(none)" if last_week >= 240 else f"(stopped W{last_week})"),
             "last_week": last_week, "m24": at(96), "m48": at(192), "m60": at(240),
+            "terminal_receipt": terminal_receipt if complete else {},
             "capital_checkpoints": checkpoints if complete else {},
             "finale_route": finale if complete else None,
             "trace_sha256": digest.hexdigest() if path else None,
@@ -710,6 +715,7 @@ def ladder_status(out_dir: Path, destination) -> None:
               "elapsed_seconds", "candidate", "trace_sha256", "board_visits", "order_fills"]
     for month in months:
         header.extend([f"M{month}_net_won", f"M{month}_loans_won", f"M{month}_decisions"])
+    header.extend(["ending_net_won", "lifetime_peak_net_won", "terminal_autosave_sha256"])
     writer.writerow(header)
     for profile in schedule["profiles"]:
         pid = profile["id"]
@@ -746,6 +752,9 @@ def ladder_status(out_dir: Path, destination) -> None:
                             " | ".join(checkpoint["decisions"])])
             else:
                 row.extend([None, None, None])
+        final = result.get("final") or {}
+        receipt = result.get("terminal_receipt") or {}
+        row.extend([final.get("total_assets"), final.get("lifetime_peak_net_won"), receipt.get("autosave_sha256")])
         writer.writerow(row)
 
 
@@ -762,6 +771,7 @@ def ladder_bands(out_dir: Path, destination) -> None:
               "m60_negative", "no_board", "endings"]
     for month in months:
         header.extend([f"M{month}_observed", f"M{month}_median_net_won"])
+    header.extend(["terminal_net_observed", "terminal_net_at_least_3bn", "lifetime_peak_observed", "lifetime_peak_at_least_3bn"])
     writer.writerow(header)
     for policy, rows in policies.items():
         verified = [r for r in rows if r["status"] in ("m60", "early_ending")]
@@ -774,6 +784,9 @@ def ladder_bands(out_dir: Path, destination) -> None:
         for month in months:
             values = [float(r[f"M{month}_net_won"]) for r in verified if r[f"M{month}_net_won"]]
             result.extend([len(values), statistics.median(values) if values else None])
+        for column in ("ending_net_won", "lifetime_peak_net_won"):
+            amounts = [float(r[column]) for r in verified if r.get(column)]
+            result.extend([len(amounts), sum(value >= 3_000_000_000 for value in amounts)])
         writer.writerow(result)
 
 
