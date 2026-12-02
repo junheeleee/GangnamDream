@@ -2653,6 +2653,36 @@
       ]
     },
     {
+      "tool": "tools/experience_grammar_check.py",
+      "why": "손조작·장면 층 등록부의 제품 데이터 연결과 연출 예산 검사",
+      "paths": [
+        "content/meta/hands_on_beats.json",
+        "content/meta/scene_presence.json",
+        "content/meta/event_lifecycle.json",
+        "content/events/*.json",
+        "locale/hands_on.json",
+        "scenes/StoryMode.gd",
+        "scenes/fx/StoryPresence.gd",
+        "autoloads/ImageRegistry.gd",
+        "tools/experience_grammar*"
+      ]
+    },
+    {
+      "tool": "tools/experience_grammar_check.py --self-test",
+      "why": "손조작·장면 층 등록부의 제품 데이터 연결과 연출 예산 검사",
+      "paths": [
+        "content/meta/hands_on_beats.json",
+        "content/meta/scene_presence.json",
+        "content/meta/event_lifecycle.json",
+        "content/events/*.json",
+        "locale/hands_on.json",
+        "scenes/StoryMode.gd",
+        "scenes/fx/StoryPresence.gd",
+        "autoloads/ImageRegistry.gd",
+        "tools/experience_grammar*"
+      ]
+    },
+    {
       "tool": "tools/narrative_continuity_audit.py",
       "why": "장편 연속성·챕터 밀도·고립 단편",
       "paths": [

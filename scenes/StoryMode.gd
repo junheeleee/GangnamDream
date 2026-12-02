@@ -375,31 +375,13 @@ var _choice_countdown_row: HBoxContainer = null
 var _choice_countdown_bar: ProgressBar = null
 ## Living-scene layer and held decisions (Claude prototype 2026-12-01).
 const STORY_PRESENCE := preload("res://scenes/fx/StoryPresence.gd")
-## A decision that is acted, not clicked: hold confirm (mouse, Enter, South).
-## A float holds every choice; a dictionary holds only the named indices.
-const HOLD_CHOICE_SECONDS := {
-	"arc_temptation_01": 1.6,
-	"arc_temptation_fallout": 1.8,
-	"cafe_listen_01": {0: 1.3},
-}
+const HANDS_ON_BEATS: JSON = preload("res://content/meta/hands_on_beats.json")
 var _story_presence: Control = null
 ## Hands-on beats that open after a result's last page (ORDER-843).
 const PIN_PAD_BEAT := preload("res://scenes/fx/PinPadBeat.gd")
-const INTERACTION_AFTER_RESULT := {"story_last_payment_wait": "pin_transfer"}
 const TRACE_WRITE_BEAT := preload("res://scenes/fx/TraceWriteBeat.gd")
-const INTERACTION_BEFORE_CHOICES := {"story_prologue_goal": "trace_goal"}
-## Beats that perform the chosen act before its result is narrated.
-const INTERACTION_ON_RESULT_START := {
-	"arc_temptation_01": {1: "pin_send"},
-	"story_prologue_meal": {0: "scan_kimbap"},
-	"arc_temptation_fallout": {0: "sign_return"},
-	"v2_hanbit_offer_message": {0: "type_reply", 1: "type_reply"},
-}
 const SCAN_BEAT := preload("res://scenes/fx/ScanBeat.gd")
 const TYPE_REPLY_BEAT := preload("res://scenes/fx/TypeReplyBeat.gd")
-## The four digits typed at the bank counter. Read back when the same PIN is
-## sent to the account renter (ORDER-843 I1 → I5).
-const PLAYER_PIN_FLAG := "player_pin"
 var _interaction_before_choices_done := ""
 var _interaction_beat: Control = null
 var _hold_tween: Tween = null
@@ -8143,7 +8125,8 @@ func _configure_living_scene(event_override: Dictionary = {}) -> void:
 	if is_instance_valid(_story_presence):
 		# Light and air belong to a room photograph, never to a CG or an insert.
 		_story_presence.configure(
-			"" if not _event_cg_id.is_empty() else _event_background_id)
+			"" if not _event_cg_id.is_empty() else _event_background_id,
+			event_override.get("tags", _current.get("tags", [])))
 	if not is_instance_valid(_living_scene):
 		return
 	if (_full_w19_reunion or _is_w53_network_scene() or _is_w57_medication_scene() \
@@ -9932,11 +9915,21 @@ func _make_choice_button(text: String, idx: int, display_num: int = -1,
 	return btn
 
 
+func _hands_on_rule(event_id: String, hook: String, choice_index := -1, hold := false) -> Dictionary:
+	for row: Dictionary in HANDS_ON_BEATS.data:
+		if row.event_id != event_id or row.hook != hook or (row.kind == "hold") != hold:
+			continue
+		if row.choices.is_empty():
+			return row
+		for index in row.choices:
+			if int(index) == choice_index:
+				return row
+	return {}
+
+
 func _hold_choice_seconds(event_id: String, index: int) -> float:
-	var rule: Variant = HOLD_CHOICE_SECONDS.get(event_id, 0.0)
-	if rule is Dictionary:
-		return float((rule as Dictionary).get(index, 0.0))
-	return float(rule)
+	var row := _hands_on_rule(event_id, "before_choices", index, true)
+	return float(row.get("params", {}).get("seconds", 0.0))
 
 
 ## Held decision: the ink underline crosses the choice while the camera leans
@@ -10344,14 +10337,16 @@ func _on_choice(idx: int):
 		_after_result()
 
 func _after_result_or_beat() -> void:
-	var kind := str(INTERACTION_AFTER_RESULT.get(str(_current.get("id", "")), ""))
+	var rule := _hands_on_rule(str(_current.get("id", "")), "after_result", _pending_result_choice_index)
+	var kind := str(rule.get("kind", ""))
 	if kind.is_empty() or _read_only_replay or is_instance_valid(_interaction_beat):
 		_after_result()
 		return
 	match kind:
-		"pin_transfer":
+		"pin":
 			var pad: Control = PIN_PAD_BEAT.new()
 			pad.name = "PinPadBeat"
+			pad.set_meta("write_flag", rule.params.write_flag)
 			pad.set("balance_after", float(GameState.money))
 			pad.connect("completed", _on_interaction_beat_completed)
 			_interaction_beat = pad
@@ -10364,12 +10359,13 @@ func _after_result_or_beat() -> void:
 ## choices open. Returns true while it owns the screen.
 func _open_interaction_before_choices() -> bool:
 	var event_id := str(_current.get("id", ""))
-	var kind := str(INTERACTION_BEFORE_CHOICES.get(event_id, ""))
+	var rule := _hands_on_rule(event_id, "before_choices")
+	var kind := str(rule.get("kind", ""))
 	if kind.is_empty() or _read_only_replay or is_instance_valid(_interaction_beat) \
 			or _interaction_before_choices_done == event_id:
 		return false
 	match kind:
-		"trace_goal":
+		"trace":
 			var trace: Control = TRACE_WRITE_BEAT.new()
 			trace.name = "TraceWriteBeat"
 			trace.set("line_text", LocaleManager.ui("5년. 30억.", "Five years. Three billion won."))
@@ -10388,39 +10384,39 @@ func _open_interaction_before_choices() -> bool:
 func _on_interaction_beat_completed(value: Variant) -> void:
 	if is_instance_valid(_interaction_beat):
 		if str(_interaction_beat.get("mode")) == "transfer" and not _read_only_replay:
-			GameState.flags[PLAYER_PIN_FLAG] = str(value)
+			GameState.flags[str(_interaction_beat.get_meta("write_flag"))] = str(value)
 		_interaction_beat.queue_free()
 	_interaction_beat = null
 	_after_result()
 
 
 func _open_interaction_on_result_start(event_id: String, choice_index: int) -> bool:
-	var rule: Variant = INTERACTION_ON_RESULT_START.get(event_id, {})
-	if not (rule is Dictionary) or _read_only_replay or is_instance_valid(_interaction_beat):
+	var rule := _hands_on_rule(event_id, "result_start", choice_index)
+	if rule.is_empty() or _read_only_replay or is_instance_valid(_interaction_beat):
 		return false
-	var kind := str((rule as Dictionary).get(choice_index, ""))
+	var kind := str(rule.kind)
 	match kind:
-		"pin_send":
+		"pin":
 			var pad: Control = PIN_PAD_BEAT.new()
 			pad.name = "PinSendBeat"
 			pad.set("mode", "send")
-			pad.set("expected_pin", str(GameState.flags.get(PLAYER_PIN_FLAG, "")))
+			pad.set("expected_pin", str(GameState.flags.get(str(rule.params.read_flag), "")))
 			pad.set("prompt_text", LocaleManager.ui("비밀번호를 보내세요", "Send the PIN"))
 			pad.set("wrong_reply", LocaleManager.ui("“틀렸는데요. 본인 거요.”", "“That’s wrong. Your own.”"))
 			pad.connect("completed", _finish_result_start_beat)
 			_interaction_beat = pad
 			add_child(pad)
 			return true
-		"scan_kimbap":
+		"scan":
 			var scan: Control = SCAN_BEAT.new()
 			scan.name = "ScanBeat"
 			scan.set("item_label", LocaleManager.ui("참치마요 삼각김밥", "Tuna-mayo rice ball"))
-			scan.set("price", 1200.0)
+			scan.set("price", float(rule.params.price))
 			scan.connect("completed", _finish_result_start_beat)
 			_interaction_beat = scan
 			add_child(scan)
 			return true
-		"sign_return":
+		"sign":
 			var sign: Control = TRACE_WRITE_BEAT.new()
 			sign.name = "SignBeat"
 			sign.set("caption", LocaleManager.ui("반환 동의서 · 서명", "Return consent form · Signature"))
@@ -10429,7 +10425,7 @@ func _open_interaction_on_result_start(event_id: String, choice_index: int) -> b
 			_interaction_beat = sign
 			add_child(sign)
 			return true
-		"type_reply":
+		"type":
 			var choices: Array = _current.get("choices", [])
 			var line := ""
 			if choice_index >= 0 and choice_index < choices.size():

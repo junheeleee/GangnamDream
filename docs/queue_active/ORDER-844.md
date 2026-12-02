@@ -122,7 +122,7 @@
 | 레인 | 소유 파일 | 순서 |
 |---|---|---|
 | A 병합 | `tools/run_story_background_context_check.py`, `StoryPlaybackCheck`, `scenes/fx/*Beat.gd` | 843 지시 0의 남은 2건 → PR #62 병합 → main CI 녹색 |
-| B 토대 | `StoryMode.gd`, `StoryPresence.gd`, `content/meta/hands_on_beats.json`·`scene_presence.json`, `tools/experience_grammar_check.py` | A 병합 뒤 F1a → F1b(실내 비) → F1c → 843 "조작 단순화" 설정 → I4 SNS 피드 → F2 장 묶음(2→5장, 문구 키만 만들고 문장은 Claude) |
+| B 토대 [~] | `StoryMode.gd`, `StoryPresence.gd`, `content/meta/hands_on_beats.json`·`scene_presence.json`, `tools/experience_grammar_check.py` | A 병합 뒤 F1a → F1b(실내 비) → F1c → 843 "조작 단순화" 설정 → I4 SNS 피드 → F2 장 묶음(2→5장, 문구 키만 만들고 문장은 Claude) |
 | C 경제 | `systems/`, `GameState` 경제 함수, `tools/FullStoryPolicyRun.gd`, `BALANCE.md`, `event_lifecycle.json` | 835 E5 4 궤적표·조정 → F4 계약 실행 부동산→직장→창업 → 838 D1 엔딩 재측정 |
 | D 그림 [~] | `assets/` 이미지·매니페스트 | 소품 근접컷 5장(F3) → 창 마스크 3장 → 843 P3 배경 4종 → OFL 손글씨 서체 |
 | E 소리 [~] | `assets/audio/`, `AUDIO_SOURCE_*` | 843 P2 효과음 교체 목록. 손조작 동사별 실제 녹음 1개. Suno 최종 음악은 `[대기: 사용자가 완성본을 직접 플레이한 뒤 결정]`. 그때까지 기존 곡 유지 |
@@ -152,3 +152,4 @@
 - 대안. [대기: Claude의 6개 경로 진입·보류 판정] 이후 분량 재측정.
 - 비용. 진입이면 6경로 재현, 보류면 지도·수명 원장 동기화.
 
+- B F1 fed2a9543. 등록부 157개 배경, W4·W8 및 재생 검사 통과. 카페·편의점·부동산 동일 180프레임 전후 녹화에서 비 방출기 각각 1→0.
