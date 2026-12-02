@@ -1,0 +1,437 @@
+{
+  "ko": [
+    {
+      "id": "arc_final_countdown_property_self_executed",
+      "title": "",
+      "description": "",
+      "choices": [
+        {
+          "text": "",
+          "result_text": ""
+        },
+        {
+          "text": "",
+          "result_text": ""
+        },
+        {
+          "text": "",
+          "result_text": ""
+        }
+      ]
+    }
+  ],
+  "en": [
+    {
+      "id": "arc_final_countdown_property_self_executed",
+      "title": "",
+      "description": "",
+      "choices": [
+        {
+          "text": "",
+          "result_text": ""
+        },
+        {
+          "text": "",
+          "result_text": ""
+        },
+        {
+          "text": "",
+          "result_text": ""
+        }
+      ]
+    }
+  ],
+  "ja": [
+    {
+      "id": "arc_final_countdown_property_self_executed",
+      "title": "",
+      "description": "",
+      "choices": [
+        {
+          "text": "",
+          "result_text": ""
+        },
+        {
+          "text": "",
+          "result_text": ""
+        },
+        {
+          "text": "",
+          "result_text": ""
+        }
+      ]
+    },
+    {
+      "id": "arc_y5_contract_execution_property",
+      "title": "",
+      "description": "",
+      "choices": [
+        {
+          "text": "",
+          "result_text": ""
+        },
+        {
+          "text": "",
+          "result_text": ""
+        },
+        {
+          "text": "",
+          "result_text": ""
+        }
+      ]
+    },
+    {
+      "id": "arc_final_countdown_other_filing_executed",
+      "title": "",
+      "description": "",
+      "choices": [
+        {
+          "text": "",
+          "result_text": ""
+        },
+        {
+          "text": "",
+          "result_text": ""
+        },
+        {
+          "text": "",
+          "result_text": ""
+        }
+      ]
+    },
+    {
+      "id": "arc_y5_contract_execution_career",
+      "title": "",
+      "description": "",
+      "choices": [
+        {
+          "text": "",
+          "result_text": ""
+        },
+        {
+          "text": "",
+          "result_text": ""
+        },
+        {
+          "text": "",
+          "result_text": ""
+        }
+      ]
+    },
+    {
+      "id": "arc_final_countdown_career_executed",
+      "title": "",
+      "description": "",
+      "choices": [
+        {
+          "text": "",
+          "result_text": ""
+        },
+        {
+          "text": "",
+          "result_text": ""
+        },
+        {
+          "text": "",
+          "result_text": ""
+        }
+      ]
+    },
+    {
+      "id": "arc_y5_startup_contract_execution_c3",
+      "title": "",
+      "description": "",
+      "choices": [
+        {
+          "text": "",
+          "result_text": ""
+        },
+        {
+          "text": "",
+          "result_text": ""
+        }
+      ]
+    },
+    {
+      "id": "arc_final_countdown_startup_executed",
+      "title": "",
+      "description": "",
+      "choices": [
+        {
+          "text": "",
+          "result_text": ""
+        },
+        {
+          "text": "",
+          "result_text": ""
+        },
+        {
+          "text": "",
+          "result_text": ""
+        }
+      ]
+    }
+  ],
+  "zh-CN": [
+    {
+      "id": "arc_final_countdown_property_self_executed",
+      "title": "",
+      "description": "",
+      "choices": [
+        {
+          "text": "",
+          "result_text": ""
+        },
+        {
+          "text": "",
+          "result_text": ""
+        },
+        {
+          "text": "",
+          "result_text": ""
+        }
+      ]
+    },
+    {
+      "id": "arc_y5_contract_execution_property",
+      "title": "",
+      "description": "",
+      "choices": [
+        {
+          "text": "",
+          "result_text": ""
+        },
+        {
+          "text": "",
+          "result_text": ""
+        },
+        {
+          "text": "",
+          "result_text": ""
+        }
+      ]
+    },
+    {
+      "id": "arc_final_countdown_other_filing_executed",
+      "title": "",
+      "description": "",
+      "choices": [
+        {
+          "text": "",
+          "result_text": ""
+        },
+        {
+          "text": "",
+          "result_text": ""
+        },
+        {
+          "text": "",
+          "result_text": ""
+        }
+      ]
+    },
+    {
+      "id": "arc_y5_contract_execution_career",
+      "title": "",
+      "description": "",
+      "choices": [
+        {
+          "text": "",
+          "result_text": ""
+        },
+        {
+          "text": "",
+          "result_text": ""
+        },
+        {
+          "text": "",
+          "result_text": ""
+        }
+      ]
+    },
+    {
+      "id": "arc_final_countdown_career_executed",
+      "title": "",
+      "description": "",
+      "choices": [
+        {
+          "text": "",
+          "result_text": ""
+        },
+        {
+          "text": "",
+          "result_text": ""
+        },
+        {
+          "text": "",
+          "result_text": ""
+        }
+      ]
+    },
+    {
+      "id": "arc_y5_startup_contract_execution_c3",
+      "title": "",
+      "description": "",
+      "choices": [
+        {
+          "text": "",
+          "result_text": ""
+        },
+        {
+          "text": "",
+          "result_text": ""
+        }
+      ]
+    },
+    {
+      "id": "arc_final_countdown_startup_executed",
+      "title": "",
+      "description": "",
+      "choices": [
+        {
+          "text": "",
+          "result_text": ""
+        },
+        {
+          "text": "",
+          "result_text": ""
+        },
+        {
+          "text": "",
+          "result_text": ""
+        }
+      ]
+    }
+  ],
+  "zh-TW": [
+    {
+      "id": "arc_final_countdown_property_self_executed",
+      "title": "",
+      "description": "",
+      "choices": [
+        {
+          "text": "",
+          "result_text": ""
+        },
+        {
+          "text": "",
+          "result_text": ""
+        },
+        {
+          "text": "",
+          "result_text": ""
+        }
+      ]
+    },
+    {
+      "id": "arc_y5_contract_execution_property",
+      "title": "",
+      "description": "",
+      "choices": [
+        {
+          "text": "",
+          "result_text": ""
+        },
+        {
+          "text": "",
+          "result_text": ""
+        },
+        {
+          "text": "",
+          "result_text": ""
+        }
+      ]
+    },
+    {
+      "id": "arc_final_countdown_other_filing_executed",
+      "title": "",
+      "description": "",
+      "choices": [
+        {
+          "text": "",
+          "result_text": ""
+        },
+        {
+          "text": "",
+          "result_text": ""
+        },
+        {
+          "text": "",
+          "result_text": ""
+        }
+      ]
+    },
+    {
+      "id": "arc_y5_contract_execution_career",
+      "title": "",
+      "description": "",
+      "choices": [
+        {
+          "text": "",
+          "result_text": ""
+        },
+        {
+          "text": "",
+          "result_text": ""
+        },
+        {
+          "text": "",
+          "result_text": ""
+        }
+      ]
+    },
+    {
+      "id": "arc_final_countdown_career_executed",
+      "title": "",
+      "description": "",
+      "choices": [
+        {
+          "text": "",
+          "result_text": ""
+        },
+        {
+          "text": "",
+          "result_text": ""
+        },
+        {
+          "text": "",
+          "result_text": ""
+        }
+      ]
+    },
+    {
+      "id": "arc_y5_startup_contract_execution_c3",
+      "title": "",
+      "description": "",
+      "choices": [
+        {
+          "text": "",
+          "result_text": ""
+        },
+        {
+          "text": "",
+          "result_text": ""
+        }
+      ]
+    },
+    {
+      "id": "arc_final_countdown_startup_executed",
+      "title": "",
+      "description": "",
+      "choices": [
+        {
+          "text": "",
+          "result_text": ""
+        },
+        {
+          "text": "",
+          "result_text": ""
+        },
+        {
+          "text": "",
+          "result_text": ""
+        }
+      ]
+    }
+  ]
+}
