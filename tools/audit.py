@@ -586,8 +586,13 @@ def check_flags():
     cast_reads_gd   = {}
     cast_reads_json = {}
 
-    # ── JSON 수집 ──
-    for p in glob.glob(os.path.join(ROOT, "content", "**", "*.json"), recursive=True):
+    # Events, endings and thoughts use the condition/choice flag schema.
+    # Hands-on beats select event choices by index and declare flags in params.
+    content_dir = os.path.join(ROOT, "content")
+    flag_files = glob.glob(os.path.join(content_dir, "events*", "*.json"))
+    flag_files.extend(glob.glob(os.path.join(content_dir, "endings*.json")))
+    flag_files.append(os.path.join(content_dir, "meta", "thoughts.json"))
+    for p in flag_files:
         try:
             evs = load_events(p)
         except Exception:
@@ -598,6 +603,15 @@ def check_flags():
             where = "%s [%s]" % (rel(p), ev.get("id", "?"))
             _walk_event_flags(ev, game_sets, game_reads_json,
                               cast_sets, cast_reads_json, where)
+
+    beat_path = os.path.join(content_dir, "meta", "hands_on_beats.json")
+    for beat in load_events(beat_path):
+        params = beat["params"]
+        if params.get("write_flag"):
+            game_sets.add(params["write_flag"])
+        if params.get("read_flag"):
+            where = "%s [%s]" % (rel(beat_path), beat["id"])
+            game_reads_json.setdefault(params["read_flag"], []).append(where)
 
     # ── GDScript 수집 ──
     for d in GD_DIRS:
