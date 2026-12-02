@@ -60,7 +60,25 @@
         "page": 5,
         "text_sha256": "8f0d87814af0311586eba7ade9ecec9e64a46ea960d623ebffa63c051daec88f"
       }
-    ]
+    ],
+    "last_week_resume": {
+      "source_open_autosave_sha256": "66ee3e56b66a7872b9a5bdb9a147535c1e4e8297df7aac96c6cf2cc7deb330b9",
+      "new_terminal_autosave_sha256": "3abcd6912af0e1cf6fd5e6f0e9ff7e5ae51c3d5ae6a04aed6259ddd1d05180bc",
+      "ending_id": "jaehyuk_way",
+      "pages": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "ending_net_won": 846211043.242364,
+      "lifetime_peak_net_won": 5615050511.50679,
+      "last_settled_week": 239,
+      "observed_from_week": 240,
+      "fresh_title_run": false
+    }
   },
   "trade_mania_reader_s91": {
     "candidate_commit": "c44f108c9452d3c6ef2bc3ce766b4cce01a5048d",
@@ -123,6 +141,24 @@
         "page": 5,
         "text_sha256": "3cdd9e86b7342610f5ebce70464debded46e26ba278d7ab29bb9dba7f0c630a3"
       }
-    ]
+    ],
+    "last_week_resume": {
+      "source_open_autosave_sha256": "2dea914c832549a3a806cc8d2cf63a567a302c8dc6891fd01a3ab1461cf9f3be",
+      "new_terminal_autosave_sha256": "c42baeb7b9e9da15953fca6464d8bf0a6fdb8705d18f350c2c8cedf03b2c6758",
+      "ending_id": "jaehyuk_way",
+      "pages": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "ending_net_won": 256544155.116762,
+      "lifetime_peak_net_won": 7564016260.0195,
+      "last_settled_week": 239,
+      "observed_from_week": 240,
+      "fresh_title_run": false
+    }
   }
 }
