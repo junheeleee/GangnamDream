@@ -12,6 +12,7 @@ enum EffectMode {
 	FIREWORKS,
 }
 
+const SCENE_PRESENCE: JSON = preload("res://content/meta/scene_presence.json")
 const EFFECT_NAMES: Array[String] = [
 	"none", "rain", "snow", "memory", "city_light", "fireworks",
 ]
@@ -129,6 +130,10 @@ static func build_profile(
 	if not authored.has("effect") and (channel == "memory" or event_intent == "memory_cut"):
 		effect = "memory"
 		effect_source = "communication_contract"
+	# This shader covers the whole frame. Window-only rain is drawn by StoryPresence.
+	if effect == "rain" and SCENE_PRESENCE.data.get(background_id, {}).get("space", "") != "outdoor":
+		effect = "none"
+		effect_source = "background_space"
 	if not EFFECT_BY_NAME.has(effect):
 		effect = "none"
 		effect_source = "safe_none"
