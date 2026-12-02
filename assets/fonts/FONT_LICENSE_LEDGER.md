@@ -25,11 +25,13 @@
 | `NotoSansSC-Variable.ttf` | Noto Sans SC | 2.004-H2;hotconv 1.0.118;makeotfexe 2.5.65603 | (c) 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'. | [`OFL-NotoSansSC.txt`](OFL-NotoSansSC.txt) | 중국어 간체 | `a3041811a78c361b` |
 | `NotoSansTC-Variable.ttf` | Noto Sans TC | 2.004-H2;hotconv 1.0.118;makeotfexe 2.5.65603 | (c) 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'. | [`OFL-NotoSansTC.txt`](OFL-NotoSansTC.txt) | 중국어 번체 | `864727d210d54f25` |
 | `NotoColorEmoji.ttf` | Noto Color Emoji | 2.051;GOOG;noto-emoji:20250818:e92753bfa55fd449e427d4d325f9c8c40408c74e | Copyright 2022 Google Inc. | [`OFL-NotoColorEmoji.txt`](OFL-NotoColorEmoji.txt) | 이모지 폴백 | `72a635cb3d2f3524` |
+| `NanumPenScript-Regular.ttf` | Nanum Pen | 1.10 | Copyright © 2010 NHN Corporation. All rights reserved. Font designed by Sandoll Communications Inc. | [OFL-NanumPenScript.txt](OFL-NanumPenScript.txt) | 손조작 한글·라틴 필기 | `6f0d1ab29c789401` |
 
 ## 패밀리 출처
 
 | 패밀리 | 제공자 | 공식 출처 |
 |---|---|---|
+| Nanum Pen | NHN · Sandoll | [Google Fonts 배포 원본](https://github.com/google/fonts/tree/f3b0b9a42e276e9c4d4eff27d77e7ccadc9fa973/ofl/nanumpenscript) |
 | Pretendard | Kil Hyung-jin | https://github.com/orioncactus/pretendard |
 | Noto Sans JP | Adobe and Google | https://github.com/notofonts/noto-cjk |
 | Noto Sans SC | Adobe and Google | https://github.com/google/fonts/tree/main/ofl/notosanssc |
@@ -85,3 +87,4 @@ Windows·macOS·Linux/Steam Deck 표본을 별도로 통과해야 한다.
 못한다.** `export_presets.cfg`의 포함 필터와 게임 내 고지 화면이 이 사본에 닿아야
 한다. 현재 설정의 `제3자 고지`에서 세 패밀리의 출처와 OFL 1.1 전문을 읽을 수
 있으며, 고지 데이터는 이 원장과 실제 파일에서 결정론적으로 생성한다.
+| `OFL-NanumPenScript.txt` | `eeacf16032901d0ed0456876ec77b8f0fda6b3fecec7d972f8543eb602e6c30f` |
