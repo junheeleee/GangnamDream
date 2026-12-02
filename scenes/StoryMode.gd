@@ -537,7 +537,7 @@ func _fail_closed_gallery_replay() -> void:
 	SceneTransition.go("res://scenes/StartMenu.tscn")
 
 func _gallery_replay_event_allowed(event_id: String) -> bool:
-	if event_id in CHAPTER5_FINALE_ROUTE.PROPERTY_EXECUTION_ROOTS and not CHAPTER5_FINALE_ROUTE.is_owned_event(event_id):
+	if DataRegistry.is_author_only_event(event_id):
 		return false
 	if not _read_only_replay or event_id.is_empty() \
 			or _gallery_replay_snapshot.is_empty():
@@ -5003,8 +5003,10 @@ func _chapter5_causal_live_ingress_allowed(event_id: String) -> bool:
 		int(_pending_restore_context.get("pending_result_choice_index", -1)))
 
 func _chapter5_finale_live_ingress_allowed(event_id: String) -> bool:
+	if DataRegistry.is_author_only_event(event_id):
+		return false
 	if not GameState.chapter5_finale_is_owned_event(event_id):
-		return event_id not in CHAPTER5_FINALE_ROUTE.PROPERTY_EXECUTION_ROOTS
+		return true
 	if GameState.chapter5_finale_ingress_available(event_id):
 		return true
 	# A saved result page may observe its already-committed immutable receipt,

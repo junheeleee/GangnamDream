@@ -582,11 +582,50 @@ func _check_source_route_complete_api() -> void:
 		"tampered source route reported complete")
 
 
+## Supply an otherwise-valid stale snapshot for every catalog row. Archived tags
+## are rejected before replay and choice commit. Every shipping row still reaches
+## the existing snapshot selector; ledger-only entries keep their existing owner.
+func _check_archive_replay_boundary(story: Node, lifecycle: Dictionary) -> void:
+	var tagged := 0
+	var packaged := 0
+	story.set("_read_only_replay", true)
+	for event_id: String in DataRegistry.events_by_id:
+		var event: Dictionary = DataRegistry.find_event(event_id)
+		var archived := DataRegistry.is_author_only_event(event_id)
+		story.set("_gallery_replay_snapshot", {
+			"selector_matches": {event_id: {}}, "visible_choice_indices": {event_id: [0]},
+		})
+		_expect(bool(story.call("_gallery_replay_event_allowed", event_id)) == (not archived),
+			"archive filter changed snapshot replay for " + event_id)
+		if archived:
+			tagged += 1
+			_expect(event_id in lifecycle.author_only_event_ids, "shipping event still carries archive tag: " + event_id)
+			_expect(not story.call("_chapter5_finale_live_ingress_allowed", event_id),
+				"stale queue exposed archived event: " + event_id)
+			for choice in event.get("choices", []):
+				_expect(not GameState.choice_available(event, choice), "archived choice exposed: " + event_id)
+		packaged += 1
+	story.set("_read_only_replay", false)
+	_expect(tagged == int(lifecycle.counts.tagged_author_only_events) and packaged == int(lifecycle.counts.packaged_events),
+		"runtime catalog differs from audited lifecycle counts")
+	print("ARCHIVE_REPLAY_BOUNDARY_OK catalog=%d tagged=%d" % [packaged, tagged])
+
+
 ## Replay each M57 filing choice from a completed M49–M55 property fixture.
 ## A registration number alone carries no settlement amount or seller original.
 func _check_property_filing_endings() -> void:
 	var story: Node = load("res://scenes/StoryMode.tscn").instantiate()
 	var source := _complete_source_route_state()
+	var lifecycle: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://content/meta/event_lifecycle.json"))
+	var blocked_properties := ["arc_y5_contract_execution_property", "arc_y5_contract_execution_property_jiyeon_filing",
+		"arc_final_countdown_other_filing_executed"]
+	var self_countdown := "arc_final_countdown_property_self_executed"
+	if not DataRegistry.find_event(self_countdown).is_empty():
+		blocked_properties.append(self_countdown)
+	for blocked_id in blocked_properties:
+		_expect(blocked_id in lifecycle.author_only_event_ids and DataRegistry.is_author_only_event(blocked_id),
+			"execution manuscript or its runtime tag left the lifecycle guard")
+	_check_archive_replay_boundary(story, lifecycle)
 	for filing in range(4):
 		GameState.start_new_game()
 		GameState.flags["m57_filing_self_name_227"] = true
@@ -630,7 +669,7 @@ func _check_property_filing_endings() -> void:
 					facts.get("available_cash_krw") == int(GameState.money) and
 					facts.get("shortfall_before_documented_payments_krw") == (0 if filing == 3 else 2_579_000_000) and
 					facts.get("self_filing_verified") == (filing == 3), "R3 quote or verified ownership drift")
-				for blocked_id in ROUTE.PROPERTY_EXECUTION_ROOTS:
+				for blocked_id in blocked_properties:
 					_expect(not GameState.chapter5_finale_ingress_available(blocked_id)
 						and not story.call("_chapter5_finale_live_ingress_allowed", blocked_id),
 						"unfunded or unsigned route exposed " + blocked_id)

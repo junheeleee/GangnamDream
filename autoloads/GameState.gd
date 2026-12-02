@@ -2065,7 +2065,7 @@ func choice_available(event: Variant, choice: Variant) -> bool:
 	if not event is Dictionary or not choice is Dictionary:
 		return false
 	var event_id := str(event.get("id", ""))
-	if event_id in CHAPTER5_FINALE_ROUTE.PROPERTY_EXECUTION_ROOTS and not chapter5_finale_ingress_available(event_id):
+	if DataRegistry.is_author_only_event(event_id):
 		return false
 	var authored: Dictionary = choice
 	if event.get("id") == "story_startup_bank_offer" and authored.get("follow_up_event") == "startup_opportunity":
