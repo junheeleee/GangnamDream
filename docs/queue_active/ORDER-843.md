@@ -128,4 +128,4 @@ Claude 선행 작업: `scenes/fx/` 아래 공용 상호작용 위젯과 사건 �
 - 대안: 현재 재현에서 부품 수명 문제를 지목할 근거가 없어 Beat 스크립트 변경은 보류한다. 경고가 다시 나오면 verbose 로그의 잔존 리소스 경로로 소유자를 확인한다.
 - 비용: 검사 실행 1회. 제품 입력·애니메이션 경로를 변경할 때 드는 재검증을 피한다.
 
-- [~] G: 2026-12-02 새 손글씨 서체의 배포 고지를 검증한다. 소유 파일은 assets/fonts/FONT_LICENSE_LEDGER.md, tools/third_party_notice_audit.py, content/meta/third_party_notices.json, docs/queue_active/ORDER-844.md의 실행 증거 요약이다.
+- [~] G: 2026-12-02 새 손글씨 서체의 배포 고지를 검증한다. 소유 파일은 assets/fonts/FONT_LICENSE_LEDGER.md, tools/third_party_notice_audit.py, tools/First30SecondsCheck.gd, content/meta/third_party_notices.json, docs/queue_active/ORDER-844.md의 실행 증거 요약이다.
