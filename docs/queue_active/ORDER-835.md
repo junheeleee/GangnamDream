@@ -153,6 +153,8 @@
 | 성실 직장 | 0.8~2억(SYSTEMS_DESIGN 기둥 1) |
 | 도박 | 30억 몰빵보다 드물게, 대부분 파멸 |
 
+[~] 2026-12-02 C 착수. 정책 궤적과 원장 검증은 tools/full_story_policy_run.py, tools/FullStoryPolicyRun.gd, docs/queue_active/ORDER-835.md를 소유한다. 한도·국면 수리는 실측 후 범위를 선언한다.
+
 **Codex 작업.**
 1. 칸별 판 궤적표: 정책마다 M12·M24·M36·M48·M60 순자산, 대출, 문을 연 결정을 기록한다.
 2. 1·2칸의 한도와 국면 길이만 조정해 위 밴드에 맞춘다. 조정한 수치마다 `BALANCE.md` 한 줄과 근거를 남긴다.
