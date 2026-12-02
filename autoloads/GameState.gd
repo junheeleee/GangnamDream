@@ -4504,7 +4504,7 @@ func joint_credit_terms() -> Dictionary:
 	if turn < 217 or not _full_story_run():
 		return {}
 	for spec in CAPITAL_CREDIT.providers()["joint_consent"]:
-		if spec.get("monthly_income_won") == null or spec.get("event") == null:
+		if spec.get("joint_limit_won") == null or spec.get("event") == null:
 			continue
 		var filing := CHAPTER5_FINALE_ROUTE.receipt_snapshot_for_stage(chapter5_finale_state, "filing")
 		var proof: Dictionary = filing

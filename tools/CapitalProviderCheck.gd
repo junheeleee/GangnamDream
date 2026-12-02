@@ -45,16 +45,21 @@ func _ready() -> void:
 	spec["valid_through_week"] = 222
 	_expect(GameState.get_loan_limit("bank") > baseline and GameState.get_loan_limit("bank") <= baseline + 7_000_000, "joint bank limit exceeded signed cap or did not read income")
 	_expect(BOARD.mortgage_loan_for(3_000_000) == solo_mortgage + 7_000_000, "collateral quote ignored capped signed consent")
-	GameState.flags["joint_credit_bank"] = 3_000_000
-	GameState.loans["bank"] = 3_000_000
+	spec["monthly_income_won"] = null
+	_expect(GameState.get_loan_limit("bank") == baseline and GameState.joint_mortgage_allowance() == 7_000_000,
+		"unknown income changed bank capacity or cancelled a separate signed collateral amount")
+	spec["monthly_income_won"] = 2_000_000
+	_expect(GameState.borrow("bank", baseline + 3_000_000), "earned bank facility refused an in-limit draw")
 	_expect(GameState.joint_mortgage_allowance() == 4_000_000, "bank and mortgage did not share the same signed limit")
 	var save: Dictionary = JSON.parse_string(JSON.stringify(GameState.serialize()))
 	GameState.start_new_game()
 	GameState.load_from_dict(save)
 	_expect(GameState.joint_mortgage_allowance() == 4_000_000, "save/reload lost joint principal or typed consent")
+	_expect(GameState.repay("bank", 1_000_000) and GameState.joint_mortgage_allowance() == 5_000_000,
+		"repaying actual bank principal did not release shared capacity")
 	GameState.turn = 223
 	_expect(GameState.joint_credit_terms().is_empty() and GameState.joint_mortgage_allowance() == 0, "expired consent extended fresh credit")
-	_expect(GameState.loans["bank"] == 3_000_000, "expiration erased existing debt")
+	_expect(GameState.loans["bank"] == baseline + 2_000_000, "expiration erased existing debt")
 	for key in ["monthly_income_won", "joint_limit_won", "valid_through_week"]:
 		spec[key] = null
 	for message in errors:
