@@ -8771,6 +8771,10 @@ def _untranslated_english_errors(source: str, target: str, *, catalog: bool = Fa
             scrubbed = scrubbed[:match.start()] + " " + scrubbed[match.end():]
     for source_pattern, romanized in WORK_SOURCE_BRANDS:
         if source_pattern.search(source):
+            # The exact paycheck notice was checked and consumed by _midgame_latin.
+            # Other salary notices still use the shared work-brand matcher.
+            if romanized == "KakaoBank" and _midgame_kind(source) == "paycheck":
+                continue
             matches = list(_bounded_latin_matches(scrubbed, romanized))
             if not matches:
                 return [f"source-bound work brand missing/changed: {romanized}"]
