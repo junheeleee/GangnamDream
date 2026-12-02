@@ -30,6 +30,9 @@ func _market_snapshot() -> Dictionary:
 		"portfolio": positions,
 		"loans": GameState.loans.duplicate(true),
 		"net_assets": GameState.get_total_asset_value(),
+		"private_bank": {"orthodox": GameState.route_orthodox, "unorthodox": GameState.route_unorthodox,
+			"reputation": GameState.reputation, "lesson": bool(GameState.flags.get("investment_lesson_1", false)),
+			"access": bool(GameState.flags.get("pb_access", false))},
 	}
 
 
@@ -123,6 +126,21 @@ func _policy_index(current: Dictionary, visible_indices: Array[int]) -> int:
 		if not allowed.is_empty():
 			visible_indices = allowed
 	visible_indices = _gamble_visit_gap_filter(choices, visible_indices)
+	if bool(_profile.get("bank_access_probe", false)) and int(GameState.turn) <= 190 \
+			and not bool(GameState.flags.get("pb_access", false)):
+		for flag_id in ["pb_access", "investment_lesson_1"]:
+			if bool(GameState.flags.get(flag_id, false)):
+				continue
+			for index in visible_indices:
+				if flag_id in (choices[index] as Dictionary).get("flags", []):
+					visible_indices = [index]
+					break
+		var orthodox: Array[int] = []
+		for index in visible_indices:
+			if str((choices[index] as Dictionary).get("route", "")) == "orthodox":
+				orthodox.append(index)
+		if not orthodox.is_empty():
+			visible_indices = orthodox
 	var pick := visible_indices[0]
 	if _policy_rng.randf() < float(policy.get("explore_rate", 0.0)):
 		pick = visible_indices[_policy_rng.randi_range(0, visible_indices.size() - 1)]

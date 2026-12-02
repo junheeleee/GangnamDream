@@ -4490,7 +4490,7 @@ func get_sangchul_bridge_offer_limit() -> int:
 
 
 func get_sangchul_bridge_credit() -> int:
-	if turn > 235 or flags.get("sangchul_bridge_drawn", false):
+	if flags.get("sangchul_bridge_drawn", false):
 		return 0
 	var offered := get_sangchul_bridge_offer_limit()
 	if offered == 0:
