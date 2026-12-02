@@ -83,13 +83,8 @@ extends Node
 ##       godot --rendering-driver opengl3 --resolution 1280x800 res://tools/ScreenshotQA.tscn -- --qa=demo-mouse --lang=en --demo-build
 ##       godot --rendering-driver opengl3 --resolution 1280x800 res://tools/ScreenshotQA.tscn -- --qa=full-gamepad --lang=en --pad=xbox
 ##       godot --rendering-driver opengl3 --resolution 1280x800 res://tools/ScreenshotQA.tscn -- --qa=full-gamepad --lang=ko --pad=playstation --write-chapter-saves
-##       godot --rendering-driver opengl3 --resolution 960x600 res://tools/ScreenshotQA.tscn -- --qa=core-loop-v2 --lang=ko
-##       godot --rendering-driver opengl3 --resolution 1280x800 res://tools/ScreenshotQA.tscn -- --qa=core-loop-v2 --lang=en
 ##       godot --rendering-driver opengl3 --resolution 960x600 res://tools/ScreenshotQA.tscn -- --qa=commitment-task --lang=ko
 ##       godot --rendering-driver opengl3 --resolution 1280x800 res://tools/ScreenshotQA.tscn -- --qa=commitment-task --lang=en
-## V2 타이틀→24주 실제 입력 완주(격리 홈·로그·완료 화면 자동 보존):
-##       GODOT=/path/to/godot ./tools/run_core_loop_v2_input_qa.sh ko-gamepad
-##       GODOT=/path/to/godot ./tools/run_core_loop_v2_input_qa.sh en-keyboard
 ## 헤드리스 더미 렌더러는 빈 텍스처를 주므로 x11+opengl3(xvfb) 필요.
 ## .tscn 으로 부팅해야 autoload(GameState 등)가 로드된다.
 
@@ -495,9 +490,13 @@ func _ready() -> void:
 	# focus. Screenshot QA is a deterministic evidence harness, so keep its
 	# timers and render frames advancing at the normal cadence while unfocused.
 	OS.low_processor_usage_mode = false
+	var scope: String = _qa_scope()
+	if scope in [QA_SCOPE_CORE_LOOP_V2, QA_SCOPE_CORE_LOOP_V2_GAMEPAD, QA_SCOPE_CORE_LOOP_V2_KEYBOARD]:
+		if scope == QA_SCOPE_CORE_LOOP_V2 or not OS.get_cmdline_user_args().has("--modal-priority-only") or DisplayServer.get_name() != "headless":
+			_fail("Retired weekly-board route. Run tools/run_story_demo_input.py pad or keyboard.")
+			return
 	DirAccess.make_dir_recursive_absolute(OUT_DIR)
 	_clear_output_dir()
-	var scope: String = _qa_scope()
 	if scope in [QA_SCOPE_DEMO_FLOW, QA_SCOPE_DEMO_BLACKBOX, QA_SCOPE_DEMO_INPUT,
 			QA_SCOPE_DEMO_GAMEPAD, QA_SCOPE_DEMO_EXPERIENCE,
 			QA_SCOPE_DEMO_KEYBOARD, QA_SCOPE_DEMO_MOUSE] \
@@ -527,7 +526,6 @@ func _ready() -> void:
 			isolated_root, isolated_paths.size()])
 		var input_mode := "gamepad" \
 				if scope == QA_SCOPE_CORE_LOOP_V2_GAMEPAD else "keyboard"
-		var month_one_only := _core_loop_v2_month_one_only()
 		var lang := _qa_language("ko")
 		if lang not in ["ko", "en"]:
 			_fail("Core Loop V2 %s route supports only lang=ko/en, got %s." % [
@@ -557,27 +555,8 @@ func _ready() -> void:
 		_route_semantic_events = 0
 		_route_unknown_events = 0
 		_core_loop_v2_save_events.clear()
-		var core_loop = load("res://systems/DemoCoreLoopV2.gd")
-		if OS.get_cmdline_user_args().has("--modal-priority-only"):
-			if not await _run_core_loop_v2_modal_priority_component(lang, input_mode):
-				return
+		if await _run_core_loop_v2_modal_priority_component(lang, input_mode):
 			get_tree().quit(0)
-			return
-		if not await _assert_seoul_cycle_unmet_people_lock(core_loop):
-			return
-		if not await _assert_seoul_cycle_people_choice_board(input_mode, lang):
-			return
-		GameState.start_new_game()
-		var save_listener := Callable(self, "_record_core_loop_v2_save")
-		if not SaveManager.save_completed.is_connected(save_listener):
-			SaveManager.save_completed.connect(save_listener)
-		if not await _boot_core_loop_v2_from_title(input_mode):
-			return
-		if not await _run_core_loop_v2_input_route(lang, input_mode):
-			return
-		if SaveManager.save_completed.is_connected(save_listener):
-			SaveManager.save_completed.disconnect(save_listener)
-		get_tree().quit(0)
 		return
 	if scope == QA_SCOPE_COMMITMENT_TASK:
 		var lang := _qa_language("en")
@@ -589,14 +568,6 @@ func _ready() -> void:
 			return
 		print("SCREENSHOT_QA_DONE scope=commitment-task lang=%s dir=%s" % [
 			lang, OUT_DIR])
-		get_tree().quit(0)
-		return
-	if scope == QA_SCOPE_CORE_LOOP_V2:
-		var lang := _qa_language("en")
-		await _shot_core_loop_v2_surfaces(lang)
-		if _qa_failed:
-			return
-		print("SCREENSHOT_QA_DONE scope=core-loop-v2 lang=%s dir=%s" % [lang, OUT_DIR])
 		get_tree().quit(0)
 		return
 	if scope == QA_SCOPE_CHAPTER5_CAUSAL:
