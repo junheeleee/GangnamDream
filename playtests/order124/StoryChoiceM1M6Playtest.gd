@@ -2288,6 +2288,7 @@ func _show_home(notice: String = "") -> void:
 	continue_button.pressed.connect(_continue_run)
 	column.add_child(continue_button)
 	var start_button := _title_action(_t("처음부터", "Start new"))
+	start_button.name = "StartNew"
 	start_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	start_button.pressed.connect(_on_start_pressed.bind(start_button))
 	column.add_child(start_button)
