@@ -1,0 +1,126 @@
+[
+  {
+    "id": "story_last_payment_wait_pin",
+    "event_id": "story_last_payment_wait",
+    "month": 1,
+    "hook": "after_result",
+    "choices": [],
+    "kind": "pin",
+    "params": {
+      "write_flag": "player_pin"
+    },
+    "echo_of": null,
+    "readers": [
+      "arc_temptation_01"
+    ]
+  },
+  {
+    "id": "story_prologue_goal_trace",
+    "event_id": "story_prologue_goal",
+    "month": 1,
+    "hook": "before_choices",
+    "choices": [],
+    "kind": "trace",
+    "params": {},
+    "echo_of": null,
+    "readers": []
+  },
+  {
+    "id": "story_prologue_meal_scan",
+    "event_id": "story_prologue_meal",
+    "month": 1,
+    "hook": "result_start",
+    "choices": [
+      0
+    ],
+    "kind": "scan",
+    "params": {
+      "price": 1200
+    },
+    "echo_of": null,
+    "readers": []
+  },
+  {
+    "id": "arc_temptation_01_hold",
+    "event_id": "arc_temptation_01",
+    "month": 1,
+    "hook": "before_choices",
+    "choices": [],
+    "kind": "hold",
+    "params": {
+      "seconds": 1.6
+    },
+    "echo_of": null,
+    "readers": []
+  },
+  {
+    "id": "arc_temptation_01_pin",
+    "event_id": "arc_temptation_01",
+    "month": 1,
+    "hook": "result_start",
+    "choices": [
+      1
+    ],
+    "kind": "pin",
+    "params": {
+      "read_flag": "player_pin"
+    },
+    "echo_of": "story_last_payment_wait_pin",
+    "readers": []
+  },
+  {
+    "id": "arc_temptation_fallout_hold",
+    "event_id": "arc_temptation_fallout",
+    "month": 2,
+    "hook": "before_choices",
+    "choices": [],
+    "kind": "hold",
+    "params": {
+      "seconds": 1.8
+    },
+    "echo_of": null,
+    "readers": []
+  },
+  {
+    "id": "arc_temptation_fallout_sign",
+    "event_id": "arc_temptation_fallout",
+    "month": 2,
+    "hook": "result_start",
+    "choices": [
+      0
+    ],
+    "kind": "sign",
+    "params": {},
+    "echo_of": null,
+    "readers": []
+  },
+  {
+    "id": "v2_hanbit_offer_message_type",
+    "event_id": "v2_hanbit_offer_message",
+    "month": 3,
+    "hook": "result_start",
+    "choices": [
+      0,
+      1
+    ],
+    "kind": "type",
+    "params": {},
+    "echo_of": null,
+    "readers": []
+  },
+  {
+    "id": "cafe_listen_01_hold",
+    "event_id": "cafe_listen_01",
+    "month": null,
+    "hook": "before_choices",
+    "choices": [
+      0
+    ],
+    "kind": "hold",
+    "params": {
+      "seconds": 1.3
+    },
+    "echo_of": null,
+    "readers": []
+  }
+]
