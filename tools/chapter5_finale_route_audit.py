@@ -1216,6 +1216,15 @@ def run_self_test() -> int:
     check(len(problems) == 2 and any("missing original locale row" in problem for problem in problems)
           and any("missing result_text" in problem for problem in problems),
           "missing locale row or result leaf accepted as a playable property path")
+    archived = {key: {"tags": ["author_only", "property_contract_execution"]} for key in pair}
+    check(not property_ownership_errors(archived, set(pair)), "archived property pair rejected")
+    archived[pair[1]]["tags"].remove("property_contract_execution")
+    check(bool(property_ownership_errors(archived, set(pair))), "new self-filing source missing economic tag accepted")
+    promoted = {key: {"tags": ["property_contract_execution"]} for key in pair}
+    check(not property_ownership_errors(promoted, set()), "properly promoted property pair still gated")
+    check(bool(property_ownership_errors(promoted, set(pair))), "premature property tag removal accepted")
+    check(bool(property_ownership_errors({"unrelated": {"tags": ["property_contract_execution"]}}, set())),
+          "unrelated archived event may be gated as property execution")
     return cases
 
 
@@ -1241,6 +1250,19 @@ PROPERTY_EXECUTION_PAIRS = (
     ("arc_y5_contract_execution_property", "arc_final_countdown_property_self_executed"),
     ("arc_y5_contract_execution_property_jiyeon_filing", "arc_final_countdown_other_filing_executed"),
 )
+
+
+def property_ownership_errors(ko: dict[str, dict], excluded: set[str]) -> list[str]:
+    errors = []
+    property_roots = {event_id for pair in PROPERTY_EXECUTION_PAIRS for event_id in pair}
+    for event_id, event in ko.items():
+        tags = event.get("tags", [])
+        owns_settlement = "property_contract_execution" in tags
+        if owns_settlement != (event_id in property_roots):
+            errors.append(f"{event_id}: property execution ownership tag does not match its W235/M60 contract")
+        if owns_settlement and (("author_only" in tags) != (event_id in excluded)):
+            errors.append(f"{event_id}: property execution archive tag and lifecycle disagree")
+    return errors
 
 
 def property_locale_errors(pair: tuple[str, str], catalogs: dict[str, dict]) -> list[str]:
@@ -1298,6 +1320,7 @@ def main() -> int:
         main_source, story_source,
     )
     excluded = set(lifecycle.get("author_only_event_ids", [])) if lifecycle else set()
+    errors.extend(property_ownership_errors(ko, excluded))
     needed = [pair for pair in PROPERTY_EXECUTION_PAIRS if args.property_readiness
               or any(event_id in ko and event_id not in excluded for event_id in pair)]
     if needed:
