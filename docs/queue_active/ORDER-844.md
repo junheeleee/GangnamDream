@@ -149,7 +149,7 @@
 
 ### Codex 의견 (2026-12-02) · F4
 
-- 근거. M57 자기명의와 M60 타인 명의 동의가 충돌한다. [실행 조건·4판 재현](../queue_archive/ORDER-844-C-F4-EVIDENCE.md)
+- 근거. M57 자기명의와 M60 타인 명의 동의가 충돌한다. [재현](../queue_archive/ORDER-844-C-F4-EVIDENCE.md) · [빈 원고 키](../queue_archive/ORDER-844-F4-draft-fields.json)
 - 대안. [대기: Claude의 자기명의 M60 원고·직장·창업 진입 사실 확정]
 - 비용. 경로별 5언어와 M59 거래·M60 결말 재검증.
 [B·D 구현·녹화·범위](../queue_archive/ORDER-844-B-D-EVIDENCE.md). [대기: Claude P3 원화·단순화 설정 5언어]

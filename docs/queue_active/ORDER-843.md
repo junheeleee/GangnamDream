@@ -120,23 +120,10 @@ Claude 선행 작업: `scenes/fx/` 아래 공용 상호작용 위젯과 사건 �
 
 녹화 절차: Movie Maker(`--write-movie … --fixed-fps 30`, `xvfb-run`, `--rendering-driver opengl3`)와 `Input.parse_input_event`의 패드 이벤트로 조작한다. 선택 타이머는 벽시계라 녹화 중에는 남은 시간을 영상 시간에 맞춘다.
 
-## Codex 의견 (날짜)
+[12월 2일 RC·상점 산출물](../queue_archive/ORDER-843-RC-20261202.md) · [패드·키보드 18회](../queue_archive/ORDER-843-G-INPUT.md). 조작 단순화의 표시 키 두 개는 Claude 인계.
 
 ### Codex 의견 (2026-12-02)
 
-- 근거: 손조작을 닫도록 검사만 고친 뒤 Godot 4.6.2의 격리된 전체 StoryPlaybackCheck가 156개 장면 조건·1,050쪽을 통과했다. verbose 표준 출력과 엔진 로그 모두 종료 시 리소스 경고 0건이었다.
-- 대안: 현재 재현에서 부품 수명 문제를 지목할 근거가 없어 Beat 스크립트 변경은 보류한다. 경고가 다시 나오면 verbose 로그의 잔존 리소스 경로로 소유자를 확인한다.
-- 비용: 검사 실행 1회. 제품 입력·애니메이션 경로를 변경할 때 드는 재검증을 피한다.
-
-- G: 나눔펜 배포 고지 6패밀리·9파일 및 시작 화면 검증.
-- A: 24주 KO 패드·EN 키보드 완주.
-### B 조작 단순화·I4·소품 연결 [~] (2026-12-02)
-
-소유 파일은 `scenes/StoryMode.gd`, `scenes/fx/FeedBeat.gd`, `content/meta/hands_on_beats.json`, `locale/hands_on.json` 및 손조작 표적 검사다. 손조작 설정과 피드에 새 글이 필요한 키는 5언어 빈칸으로 Claude에게 넘긴다.
-
-- [~] G: Win·mac·Linux 후보의 격리 패키지 준비와 5언어 24주 재생 검증.
-[~] B G 녹화 수리. `StoryMode.gd`, `scenes/fx/{ScanBeat,TypeReplyBeat,TraceWriteBeat}.gd`에서 소품 원화 기준 앵커와 I7 전송의 누름·취소를 검증한다.
-
-- [~] A: tools/ScreenshotQA.gd의 24주 입력 경로에서 I7 전송 누름을 검증한다.
-
-- [x] G 상점 패키지. `build/evidence/order843-store-20261202/manifest.json`에 캡슐 5규격·네이티브 1920×1080 6장·KO/EN 30/60초 4편의 SHA-256과 컷별 출처를 기록했다. 832 A안 원문과 키아트를 썼고, 손조작 첫 노출은 3초/4초다. 네 편의 900/1800프레임과 48kHz 오디오를 전부 디코딩했다. [대기: Claude 상점 출구 판정]
+- 근거. 손조작을 닫은 전체 재생 검사 156조건·1,050쪽, 종료 경고 0.
+- 대안. 경고가 재현되면 verbose 로그로 잔존 리소스 소유자를 확인한다.
+- 비용. 제품 수명 변경 보류, 검사 한 번으로 확인.
