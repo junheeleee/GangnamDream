@@ -96,6 +96,9 @@ func _gui_input(event: InputEvent) -> void:
 		_page(1)
 	elif event.is_action_pressed("ui_left") and not params.get("delete", false):
 		_page(-1)
+	elif event is InputEventMouseButton and event.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
+		if event.pressed and not params.get("delete", false):
+			_page(1 if event.button_index == MOUSE_BUTTON_WHEEL_DOWN else -1)
 	elif _holding and (event is InputEventScreenDrag or event is InputEventMouseMotion):
 		if not _screen.get_rect().has_point(event.position):
 			_press(false)

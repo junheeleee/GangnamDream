@@ -157,9 +157,27 @@ func _operate(beat: Control, row: Dictionary) -> void:
 				await get_tree().create_timer(1.4).timeout
 				await _press(false, center)
 			else:
+				if _device == "mouse" and row.params.images.size() > 1:
+					for direction in [MOUSE_BUTTON_WHEEL_DOWN, MOUSE_BUTTON_WHEEL_UP]:
+						await _wheel(direction, center)
+						var expected := 1 if direction == MOUSE_BUTTON_WHEEL_DOWN else 0
+						if not is_instance_valid(beat) or int(beat.get("_index")) != expected:
+							_fail(row, "each wheel notch must page exactly once")
+							return
 				for card in row.params.images:
 					await _tap(center)
 	await get_tree().create_timer(3.8).timeout
+
+
+func _wheel(direction: MouseButton, where: Vector2) -> void:
+	for down in [true, false]:
+		var event := InputEventMouseButton.new()
+		event.button_index = direction
+		event.pressed = down
+		event.position = where
+		event.global_position = where
+		get_viewport().push_input(event, true)
+		await get_tree().process_frame
 
 
 func _tap(where: Vector2) -> void:
