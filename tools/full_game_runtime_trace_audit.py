@@ -2234,7 +2234,22 @@ def validate_trace_rows(
         raise ContractError(f"runtime profile did not pass: {run_end.get('errors', [])}")
     if trace_errors:
         raise ContractError("a passing trace must not contain trace_error")
-    missing_types = sorted(set(SUCCESS_REQUIRED_RECORD_TYPES) - set(record_types))
+    required_types = set(SUCCESS_REQUIRED_RECORD_TYPES)
+    main_actions = {"main_action_offer", "main_action_commit"}
+    if main_actions.isdisjoint(record_types):
+        # The current full-story calendar can own all 240 weeks without
+        # opening the optional AP board. Each week above still needs its
+        # source-chain receipt. Match the final persisted ledger as well.
+        terminal_flow = _calendar_flow(run_end.get("final_state", {}), "run_end")
+        expected_calendar = {
+            str(turn): {"turn": turn, "next_turn": turn + 1}
+            for turn in range(1, 241)
+        }
+        if terminal_flow.get("last_completed_turn") != 240 or \
+                terminal_flow.get("completed_turns") != expected_calendar:
+            raise ContractError("boardless full story lacks its complete persisted calendar")
+        required_types -= main_actions
+    missing_types = sorted(required_types - set(record_types))
     if missing_types:
         raise ContractError(f"passing trace lacks required records: {missing_types}")
     if week_opens != list(range(1, 241)):
@@ -2734,7 +2749,18 @@ def self_test() -> None:
     profile_hash = "3" * 64
     valid = _fixture_rows(profile, profile_hash)
     validate_trace_rows(copy.deepcopy(valid), profile, profile_hash)
-    cases = 1
+    calendar_only = [copy.deepcopy(row) for row in valid
+                     if row["record_type"] not in ("main_action_offer", "main_action_commit")]
+    _renumber(calendar_only)
+    calendar = {
+        "profile": "full_story_flow", "last_completed_turn": 240,
+        "completed_turns": {str(i): {"turn": i, "next_turn": i + 1} for i in range(1, 241)},
+    }
+    calendar_only[-1]["payload"]["final_state"]["flags"]["full_story_flow_preview"] = calendar
+    validate_trace_rows(calendar_only, profile, profile_hash)
+    del calendar["completed_turns"]["133"]
+    _expect_failure("boardless calendar missing W133", lambda: validate_trace_rows(calendar_only, profile, profile_hash))
+    cases = 3
 
     valid_241 = copy.deepcopy(valid)
     close_240 = next(row["payload"] for row in valid_241
