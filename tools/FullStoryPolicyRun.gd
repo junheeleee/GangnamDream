@@ -98,13 +98,14 @@ const VOLUNTARY_STORY_BETS := {
 
 
 func _policy_exposure_filter(current: Dictionary, choices: Array, visible: Array[int]) -> Array[int]:
-	if not (_salary_only() or _index_only()):
+	var market_policy := str(_profile.get("trading_strategy", "")) in ["cycle", "meme_allin", "mania_reader"]
+	if not (_salary_only() or _index_only() or market_policy):
 		return visible
 	var allowed: Array[int] = []
 	for index in visible:
 		var choice: Dictionary = choices[index]
 		var buy: Dictionary = choice.get("market_buy", {})
-		if not buy.is_empty() and (_salary_only() or str(buy.get("asset_id", "")) not in ["sp500", "kospi_etf"]):
+		if not buy.is_empty() and (_salary_only() or (_index_only() and str(buy.get("asset_id", "")) not in ["sp500", "kospi_etf"])):
 			continue
 		if _opens_gamble(choices, index) or index == int(VOLUNTARY_STORY_BETS.get(current.get("id", ""), -1)):
 			continue
@@ -196,6 +197,7 @@ func _policy_index(current: Dictionary, visible_indices: Array[int]) -> int:
 			visible_indices = allowed
 	visible_indices = _policy_exposure_filter(current, choices, visible_indices)
 	visible_indices = _gamble_visit_gap_filter(choices, visible_indices)
+	var offered := visible_indices
 	# The skilled ladder profile can take Sangchul's real W53 introduction.
 	# It earns the offer only. Market funding and the final contract use their own controls.
 	if bool(_profile.get("bank_access_probe", false)) and _profile.get("trading_strategy") == "mania_reader":
@@ -233,10 +235,32 @@ func _policy_index(current: Dictionary, visible_indices: Array[int]) -> int:
 			if value > best:
 				best = value
 				pick = index
+	# Decide after sampling the usual policy so an already-matching choice
+	# consumes exactly the same random draws as its paired control.
+	if bool(_profile.get("bank_access_probe", false)) and _profile.get("trading_strategy") == "mania_reader":
+		pick = _reader_entry_choice(current, choices, offered, pick)
 	_policy_pick_by_occurrence[_story_occurrence_id] = pick
 	if _opens_gamble(choices, pick):
 		_gamble_last_open_week = int(GameState.turn)
 	return pick
+
+
+func _reader_entry_choice(current: Dictionary, choices: Array, offered: Array[int], fallback: int) -> int:
+	if current.get("id") == "arc_rescue_job" and not GameState.flags.get("has_job", false):
+		for index in offered:
+			if not str(choices[index].get("grant_job", "")).is_empty():
+				return index
+	if current.get("id") != "inv_crypto_mania" or not GameState.portfolio.is_empty():
+		return fallback
+	var mania: Dictionary = GameState.market_context.get("crypto_bubble", {})
+	if not mania.get("active", false) or int(GameState.market_context.get("fear_greed", 50)) >= 80:
+		return fallback
+	for index in offered:
+		var buy: Dictionary = choices[index].get("market_buy", {})
+		var price := int(buy.get("amount", 0))
+		if buy.get("asset_id") == "bitcoin" and price > 0 and GameState.money >= price:
+			return index
+	return fallback
 
 
 # ORDER-840 G5: an occasional gambler (`gamble_visit_gap_weeks`) passes the
