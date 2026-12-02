@@ -143,6 +143,17 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	set_process_unhandled_input(true)
 	set_meta("order124_story_choice_playtest", true)
+	var input_check := OS.get_cmdline_user_args().has("--story-demo-input-check")
+	if input_check and not get_tree().root.has_node("StoryDemoInputCheck"):
+		var ns := OS.get_environment("STORY_DEMO_QA_BOOTSTRAP_NAME")
+		var valid_name := RegEx.create_from_string("^GangnamDream_StoryDemo_RuntimeQA_[0-9a-f]{32}$")
+		if not OS.has_feature("gangnam_demo") or OS.has_feature("core_loop_v2_playtest") \
+				or OS.get_environment("STORY_DEMO_ALLOW_ISOLATED_QA") != "1" \
+				or valid_name.search(ns) == null \
+				or DirAccess.dir_exists_absolute(OS.get_user_data_dir().get_base_dir().path_join(ns)):
+			push_error("STORY_DEMO_INPUT_FAIL fresh isolated demo namespace required")
+			get_tree().quit(1)
+			return
 	_bootstrap_public_qa_namespace()
 	_public_demo = _public_user_data_configured()
 	if _public_demo:
@@ -211,7 +222,10 @@ func _ready() -> void:
 		_show_language_gate()
 	else:
 		_show_home()
-	if args.has("--story-demo-return-smoke" if _public_demo else "--order124-return-smoke"):
+	if input_check:
+		if not get_tree().root.has_node("StoryDemoInputCheck"):
+			call_deferred("_attach_packaged_input_check")
+	elif args.has("--story-demo-return-smoke" if _public_demo else "--order124-return-smoke"):
 		call_deferred("_run_return_smoke")
 	elif _public_demo and args.has(PUBLIC_REAL_FLOW_ARG):
 		call_deferred("_run_real_flow_smoke")
@@ -221,6 +235,24 @@ func _ready() -> void:
 		call_deferred("_run_smoke")
 	elif not _screenshot_path.is_empty():
 		call_deferred("_capture_requested_screen")
+
+
+func _attach_packaged_input_check() -> void:
+	if not _public_demo or OS.get_user_data_dir().get_file() != OS.get_environment("STORY_DEMO_QA_BOOTSTRAP_NAME"):
+		push_error("STORY_DEMO_INPUT_FAIL public QA storage mismatch")
+		get_tree().quit(1)
+		return
+	# The RC stage includes exactly this checked-in driver at a fixed path.
+	var driver: Script = load("res://playtests/order124/StoryDemoInputDriver.gd")
+	if not driver or not driver.can_instantiate():
+		push_error("STORY_DEMO_INPUT_FAIL packaged driver unavailable")
+		get_tree().quit(1)
+		return
+	var observer: Node = driver.new()
+	observer.name = "StoryDemoInputCheck"
+	print("STORY_DEMO_INPUT_PACKAGE_ID title=", get_window().title, " build=", _active_build_id(),
+		" namespace=", OS.get_user_data_dir(), " scene=", scene_file_path)
+	get_tree().root.add_child(observer)
 
 
 func qa_start_new_run() -> bool:
