@@ -44,6 +44,31 @@ class PolicyRhythmTest(unittest.TestCase):
         self.trace.write_bytes(b"".join(json.dumps(r).encode() + b"\n" for r in self.rows))
         return policy.read_trace(self.trace)
 
+    def test_resume_accepts_verified_early_ending_and_archives_partial_attempts(self):
+        profile = "diligent_s01"
+        schedule = self.folder / "ladder_profiles.json"
+        schedule.write_text("{}")
+        self.rows[0]["profile_hash"] = policy.profile_hash(profile, schedule)
+        result = self.measure()
+        self.assertTrue(result["rhythm_trace_complete"])
+        result["engine_verified"] = True
+        (self.folder / (profile + ".summary.json")).write_text(json.dumps(result))
+        with lzma.open(self.trace.with_suffix(".jsonl.xz"), "wb") as stream:
+            stream.write(self.trace.read_bytes())
+        self.trace.unlink()
+        namespace = "GangnamDream_StoryNameplateQA_" + "1" * 32
+        log = (f"STORY_NAMEPLATE_PRE_AUTOLOAD_USER_DIR=/{namespace}\n"
+               f"FULL_GAME_RUNTIME_TRACE_RUN_OK profile={profile} exit=0\n")
+        for suffix in [".log", ".engine.log"]:
+            (self.folder / (profile + suffix)).write_text(log)
+        self.assertTrue(policy.resume_ladder_profile(self.folder, profile, "a" * 40, schedule))
+        with self.assertRaises(ValueError):
+            policy.resume_ladder_profile(self.folder, profile, "b" * 40, schedule)
+        partial = self.folder / "gamble_s01.jsonl"
+        partial.write_text("interrupted")
+        self.assertFalse(policy.resume_ladder_profile(self.folder, "gamble_s01", "a" * 40, schedule))
+        self.assertEqual(next(self.folder.glob("attempts/gamble_s01/*/*.jsonl")).read_text(), "interrupted")
+
     def test_capital_checkpoint_uses_closed_month_and_actual_fills(self):
         self.rows = []
         self.add(1, "run_start", {})

@@ -27,8 +27,9 @@ import shutil
 import statistics
 import subprocess
 import sys
+import time
 from collections import Counter, defaultdict
-from contextlib import nullcontext
+from contextlib import contextmanager, nullcontext
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -249,6 +250,51 @@ def git(*args: str) -> str:
                           check=True).stdout.strip()
 
 
+
+@contextmanager
+def ladder_lock(folder: Path):
+    # Advisory OS locks are released even if the runner itself is killed.
+    with (folder / ".ladder.lock").open("a+b") as lock:
+        if os.name == "nt":
+            import msvcrt
+            lock.seek(0)
+            msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        yield
+
+
+def resume_ladder_profile(folder: Path, profile: str, commit: str, profiles: Path) -> bool:
+    trace = folder / (profile + ".jsonl.xz")
+    summary_path = folder / (profile + ".summary.json")
+    if summary_path.is_file():
+        prior = json.loads(summary_path.read_text(encoding="utf-8"))
+        if prior.get("engine_verified") is True:
+            with lzma.open(trace, "rb") as stream:
+                header = json.loads(stream.readline())
+            if (header.get("candidate_commit") != commit
+                    or header.get("profile_hash") != profile_hash(profile, profiles)):
+                raise ValueError(f"{profile}: different candidate or schedule")
+            result = read_trace(trace)
+            log = (folder / (profile + ".log")).read_text(encoding="utf-8")
+            dirs = re.findall(r"^STORY_NAMEPLATE_PRE_AUTOLOAD_USER_DIR=(.+)$", log, re.MULTILINE)
+            if (len(dirs) == 1 and re.fullmatch(r"GangnamDream_StoryNameplateQA_[0-9a-f]{32}", Path(dirs[0]).name)
+                    and result["profile_id"] == profile and result["rhythm_trace_complete"]
+                    and not result["errors"] and result["trace_sha256"] == prior.get("trace_sha256")
+                    and engine_failure(folder, profile, Path(dirs[0]).name) is None):
+                return True
+            raise ValueError(f"{profile}: previously verified evidence no longer validates")
+    # Keep engine failures and interrupted runs for investigation before retrying the exact seed.
+    old_files = list(folder.glob(profile + ".*"))
+    if old_files:
+        attempt = folder / "attempts" / profile / secrets.token_hex(8)
+        attempt.mkdir(parents=True)
+        for old in old_files:
+            old.rename(attempt / old.name)
+    return False
+
+
 def run_one(profile_id: str, out_dir: Path, timeout: int,
             capture_romance: bool = False, profiles_path: Path = PROFILES,
             ladder: bool = False) -> tuple[str, int, str]:
@@ -277,6 +323,7 @@ def run_one(profile_id: str, out_dir: Path, timeout: int,
            f"--trace-output={trace}", f"--candidate-commit={git('rev-parse', 'HEAD')}",
            f"--candidate-tree={git('rev-parse', 'HEAD^{tree}')}", "--candidate-dirty=false",
            f"--profile-hash={profile_hash(profile_id, profiles_path)}"]
+    started = time.monotonic()
     code = 1
     problem = None
     with console_log.open("w", encoding="utf-8") as output:
@@ -294,6 +341,9 @@ def run_one(profile_id: str, out_dir: Path, timeout: int,
     problem = problem or engine_failure(out_dir, profile_id, namespace)
     if not result["rhythm_trace_complete"] or result["profile_id"] != profile_id:
         problem = problem or "incomplete or mismatched policy trace"
+    result["engine_exit_code"] = code
+    result["engine_namespace"] = namespace
+    result["elapsed_seconds"] = round(time.monotonic() - started, 2)
     result["engine_verified"] = code == 0 and problem is None
     if not result["engine_verified"]:
         result["errors"].append(problem or f"engine exit {code}")
@@ -613,6 +663,7 @@ def summary(out_dir: Path) -> str:
 
 
 def main() -> int:
+    global ROOT
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("profiles")
@@ -624,6 +675,8 @@ def main() -> int:
                    help="Save each first reachable heroine choice to an isolated replay directory.")
     r.add_argument("--only", default="", help="comma-separated profile ids or policy names")
     r.add_argument("--ladder-samples", type=int, help="Run N real games, round-robin across the six capital ladder policies; retain lossless XZ traces")
+    r.add_argument("--resume", action="store_true", help="Verify and reuse completed ladder seeds; archive interrupted attempts")
+    r.add_argument("--candidate-root", type=Path, help="Clean product checkout for an exact ladder campaign")
     r.add_argument("--jobs", type=int, default=3)
     r.add_argument("--timeout", type=int, default=6000)
     s = sub.add_parser("summary")
@@ -663,33 +716,58 @@ def main() -> int:
         print(f"wrote {PROFILES.relative_to(ROOT)}")
         return 0
     if args.cmd == "run":
+        if args.resume or args.candidate_root:
+            if args.ladder_samples is None:
+                ap.error("--resume and --candidate-root require --ladder-samples")
+        if args.candidate_root:
+            ROOT = args.candidate_root.resolve(strict=True)
         if git("status", "--porcelain"):
             print("refusing to run on a dirty tree (trace identity must be clean)", file=sys.stderr)
             return 2
         args.out.mkdir(parents=True, exist_ok=True)
-        profiles_path = PROFILES
         ladder = args.ladder_samples is not None
-        if ladder:
-            if args.ladder_samples < 1 or args.capture_romance:
-                ap.error("ladder runs require a positive sample count and ordinary policy mode")
-            document = build_ladder_profiles(args.ladder_samples)
-            profiles_path = args.out.resolve() / "ladder_profiles.json"
-            encoded = json.dumps(document, ensure_ascii=False, indent=2) + "\n"
-            if profiles_path.exists() and profiles_path.read_text(encoding="utf-8") != encoded:
-                ap.error("output directory contains a different ladder schedule")
-            profiles_path.write_text(encoded, encoding="utf-8")
-        ids = [row["id"] for row in json.loads(profiles_path.read_text(encoding="utf-8"))["profiles"]]
-        if args.only:
-            wanted = [w.strip() for w in args.only.split(",") if w.strip()]
-            ids = [i for i in ids if i in wanted or i.rsplit("_s", 1)[0] in wanted]
-        if not ids:
-            ap.error("no matching policy profiles")
-        failed = False
-        with concurrent.futures.ThreadPoolExecutor(max_workers=args.jobs) as pool:
-            for pid, code, tail in pool.map(lambda i: run_one(i, args.out, args.timeout, args.capture_romance, profiles_path, ladder), ids):
-                print(f"{pid} exit={code} {tail}", flush=True)
-                failed |= code != 0
-        return int(failed)
+        with ladder_lock(args.out) if ladder else nullcontext():
+            profiles_path = PROFILES
+            if ladder:
+                if (args.out / "ladder_profiles.json").exists() and not args.resume:
+                    ap.error("existing ladder schedule: use --resume or a new output directory")
+                if args.ladder_samples < 1 or args.capture_romance:
+                    ap.error("ladder runs require a positive sample count and ordinary policy mode")
+                document = build_ladder_profiles(args.ladder_samples)
+                profiles_path = args.out.resolve() / "ladder_profiles.json"
+                encoded = json.dumps(document, ensure_ascii=False, indent=2) + "\n"
+                if profiles_path.exists() and profiles_path.read_text(encoding="utf-8") != encoded:
+                    ap.error("output directory contains a different ladder schedule")
+                if not profiles_path.exists():
+                    profiles_path.write_text(encoded, encoding="utf-8")
+            ids = [row["id"] for row in json.loads(profiles_path.read_text(encoding="utf-8"))["profiles"]]
+            if args.only:
+                wanted = [w.strip() for w in args.only.split(",") if w.strip()]
+                ids = [i for i in ids if i in wanted or i.rsplit("_s", 1)[0] in wanted]
+            if not ids:
+                ap.error("no matching policy profiles")
+            if ladder:
+                commit = git("rev-parse", "HEAD")
+                pin = args.out / "candidate_commit.txt"
+                if pin.exists() and pin.read_text().strip() != commit:
+                    ap.error("output directory belongs to a different candidate commit")
+                if not pin.exists():
+                    # Older campaigns predate the pin. Validate existing trace headers before adoption.
+                    for path in [*args.out.glob("*.jsonl"), *args.out.glob("*.jsonl.xz")]:
+                        opener = lzma.open if path.suffix == ".xz" else open
+                        with opener(path, "rb") as stream:
+                            header = stream.readline()
+                        if header and json.loads(header).get("candidate_commit") != commit:
+                            ap.error("existing trace belongs to a different candidate commit")
+                    pin.write_text(commit + "\n")
+                if args.resume:
+                    ids = [pid for pid in ids if not resume_ladder_profile(args.out, pid, commit, profiles_path)]
+            failed = False
+            with concurrent.futures.ThreadPoolExecutor(max_workers=args.jobs) as pool:
+                for pid, code, tail in pool.map(lambda i: run_one(i, args.out, args.timeout, args.capture_romance, profiles_path, ladder), ids):
+                    print(f"{pid} exit={code} {tail}", flush=True)
+                    failed |= code != 0
+            return int(failed)
     print(summary(args.out))
     return 0
 
