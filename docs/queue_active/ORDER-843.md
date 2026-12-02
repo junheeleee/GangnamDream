@@ -119,3 +119,9 @@ Claude 선행 작업: `scenes/fx/` 아래 공용 상호작용 위젯과 사건 �
 녹화 절차: Movie Maker(`--write-movie … --fixed-fps 30`, `xvfb-run`, `--rendering-driver opengl3`)와 `Input.parse_input_event`의 패드 이벤트로 조작한다. 선택 타이머는 벽시계라 녹화 중에는 남은 시간을 영상 시간에 맞춘다.
 
 ## Codex 의견 (날짜)
+
+### Codex 의견 (2026-12-02)
+
+- 근거: 손조작을 닫도록 검사만 고친 뒤 Godot 4.6.2의 격리된 전체 StoryPlaybackCheck가 156개 장면 조건·1,050쪽을 통과했다. verbose 표준 출력과 엔진 로그 모두 종료 시 리소스 경고 0건이었다.
+- 대안: 현재 재현에서 부품 수명 문제를 지목할 근거가 없어 Beat 스크립트 변경은 보류한다. 경고가 다시 나오면 verbose 로그의 잔존 리소스 경로로 소유자를 확인한다.
+- 비용: 검사 실행 1회. 제품 입력·애니메이션 경로를 변경할 때 드는 재검증을 피한다.

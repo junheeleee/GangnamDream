@@ -19550,6 +19550,12 @@ func _play_w4_case(language: String, choice_index: int, demo: bool) -> void:
 		_fail("W4 played music over the phone and room ambience")
 		return
 	_story.call("_on_choice", choice_index)
+	if choice_index == 1:
+		var beat := _story.get("_interaction_beat") as Control
+		if not is_instance_valid(beat) or beat.name != "PinSendBeat":
+			_fail("W4 result did not open PinSendBeat")
+			return
+		beat.call("auto_complete")
 	await _wait_stable()
 	if not bool(_story.get("_pending_after_result")) \
 			or not is_equal_approx(GameState.money, initial_cash + (2_000_000.0 if choice_index == 1 else 0.0)) \
@@ -19677,6 +19683,12 @@ func _play_w8_case(language: String, choice_index: int) -> void:
 		await _save_w8_capture(language, choice_index, "02_choices")
 		_mark_w8_capture("choice_commit")
 	_story.call("_on_choice", choice_index)
+	if choice_index == 0:
+		var beat := _story.get("_interaction_beat") as Control
+		if not is_instance_valid(beat) or beat.name != "SignBeat":
+			_fail("W8 result did not open SignBeat")
+			return
+		beat.call("auto_complete")
 	await _wait_stable()
 	if not bool(_story.get("_pending_after_result")) \
 			or int(_story.get("_pending_result_choice_index")) != choice_index \
