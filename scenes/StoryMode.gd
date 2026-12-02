@@ -9919,8 +9919,11 @@ func _hands_on_rule(event_id: String, hook: String, choice_index := -1, hold := 
 	for row: Dictionary in HANDS_ON_BEATS.data:
 		if row.event_id != event_id or row.hook != hook or (row.kind == "hold") != hold:
 			continue
-		if row.choices.is_empty() or choice_index in row.choices:
+		if row.choices.is_empty():
 			return row
+		for index in row.choices:
+			if int(index) == choice_index:
+				return row
 	return {}
 
 
