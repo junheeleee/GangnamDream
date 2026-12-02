@@ -100,11 +100,12 @@ const ACTION_LEDGER_KEYS: Array[String] = [
 	"forgone_path_debts",
 ]
 const LEGACY_OPTIONAL_GAME_STATE_KEYS: Array[String] = [
-	# These two Chapter-5 ledgers were added after the first public story-demo
+	# These ledgers were added after the first public story-demo
 	# save. GameState.load_from_dict() has explicit fail-closed migrations for
 	# their absence, so the demo session gate must let that migration run.
 	"chapter5_causal_state",
 	"chapter5_finale_state",
+	"r3_property_settlement",
 ]
 
 const LaunchPreferences := preload("res://scenes/ui/LaunchPreferences.gd")
