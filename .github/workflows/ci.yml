@@ -31,6 +31,10 @@ jobs:
         run: python3 tools/story_map_audit.py --self-test
       - name: audit.py (정적 감사 7종)
         run: python3 tools/audit.py
+      - name: 손조작·장면 층 등록부
+        run: |
+          python3 tools/experience_grammar_check.py --self-test
+          python3 tools/experience_grammar_check.py
       - name: balance_check.py (밸런스 밴드)
         run: python3 tools/balance_check.py
 
