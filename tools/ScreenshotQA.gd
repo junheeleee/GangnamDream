@@ -12002,6 +12002,17 @@ func _run_core_loop_v2_input_route(
 						_fail("Core Loop V2 story tutorial has no input command in %s." % event_id)
 						return false
 					await _activate_route_control(tutorial_button, input_mode)
+				elif is_instance_valid(scene.get("_interaction_beat")):
+					var beat := scene.get("_interaction_beat") as Control
+					if bool(beat.get("_done")):
+						pass # Input remains with the closing widget.
+					elif beat.name in [&"TraceWriteBeat", &"SignBeat", &"ScanBeat"]:
+						if input_mode == "gamepad":
+							await _send_route_gamepad_axis(JOY_AXIS_LEFT_X, 1.0, 2.6)
+						else:
+							await _send_route_key(KEY_RIGHT, 2.6)
+					else:
+						await _advance_route_story(scene, input_mode)
 				elif bool(scene.get("_showing_choices")):
 					var choice_index := int(
 						CORE_LOOP_V2_INPUT_STORY_CHOICES.get(event_id, 0))
@@ -12011,7 +12022,15 @@ func _run_core_loop_v2_input_route(
 						_fail("Core Loop V2 route could not select choice %d for %s." % [
 							choice_index, event_id])
 						return false
-					await _activate_route_control(route_choice, input_mode)
+					var hold := float(route_choice.get_meta("hold_choice_seconds", 0.0))
+					if hold > 0.0:
+						route_choice.grab_focus()
+						if input_mode == "gamepad":
+							await _send_route_raw_gamepad_button(JOY_BUTTON_A, hold + 0.1)
+						else:
+							await _send_route_key(KEY_ENTER, hold + 0.1)
+					else:
+						await _activate_route_control(route_choice, input_mode)
 				else:
 					await _advance_route_story(scene, input_mode)
 
@@ -17230,7 +17249,7 @@ func _send_route_input(input_mode: String) -> void:
 		_:
 			await _send_route_key(KEY_ENTER)
 
-func _send_route_key(keycode: Key) -> void:
+func _send_route_key(keycode: Key, hold_seconds: float = 0.0) -> void:
 	var pressed := InputEventKey.new()
 	pressed.keycode = keycode
 	pressed.physical_keycode = keycode
@@ -17238,6 +17257,8 @@ func _send_route_key(keycode: Key) -> void:
 	_record_route_injected_event(pressed)
 	Input.parse_input_event(pressed)
 	await get_tree().process_frame
+	if hold_seconds > 0.0:
+		await get_tree().create_timer(hold_seconds).timeout
 	var released := pressed.duplicate() as InputEventKey
 	released.pressed = false
 	_record_route_injected_event(released)
@@ -17250,7 +17271,7 @@ func _send_route_gamepad_button(button_index: JoyButton) -> void:
 		return
 	await _send_route_raw_gamepad_button(button_index)
 
-func _send_route_raw_gamepad_button(button_index: JoyButton) -> void:
+func _send_route_raw_gamepad_button(button_index: JoyButton, hold_seconds: float = 0.0) -> void:
 	var pressed := InputEventJoypadButton.new()
 	pressed.device = 0
 	pressed.button_index = button_index
@@ -17259,6 +17280,8 @@ func _send_route_raw_gamepad_button(button_index: JoyButton) -> void:
 	_record_route_injected_event(pressed)
 	Input.parse_input_event(pressed)
 	await get_tree().process_frame
+	if hold_seconds > 0.0:
+		await get_tree().create_timer(hold_seconds).timeout
 	var released := pressed.duplicate() as InputEventJoypadButton
 	released.pressed = false
 	released.pressure = 0.0
@@ -17267,7 +17290,7 @@ func _send_route_raw_gamepad_button(button_index: JoyButton) -> void:
 	await get_tree().process_frame
 
 
-func _send_route_gamepad_axis(axis: JoyAxis, value: float) -> void:
+func _send_route_gamepad_axis(axis: JoyAxis, value: float, hold_seconds: float = 0.0) -> void:
 	var motion := InputEventJoypadMotion.new()
 	motion.device = 0
 	motion.axis = axis
@@ -17275,6 +17298,8 @@ func _send_route_gamepad_axis(axis: JoyAxis, value: float) -> void:
 	_record_route_injected_event(motion)
 	Input.parse_input_event(motion)
 	await get_tree().process_frame
+	if hold_seconds > 0.0:
+		await get_tree().create_timer(hold_seconds).timeout
 	var released := motion.duplicate() as InputEventJoypadMotion
 	released.axis_value = 0.0
 	_record_route_injected_event(released)
