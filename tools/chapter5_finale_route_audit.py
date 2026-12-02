@@ -1205,6 +1205,17 @@ def run_self_test() -> int:
         != EXPECTED_INSTANT_LEGEND_SHA256,
         "instant_legend mutation was accepted",
     )
+    pair = PROPERTY_EXECUTION_PAIRS[0]
+    row = {"title": "x", "description": "x", "choices": [{"text": "x", "result_text": "x"} for _ in range(3)]}
+    catalogs = {lang: {key: copy.deepcopy(row) for key in pair}
+                for lang in ("ko", "en", "ja", "zh-CN", "zh-TW")}
+    check(not property_locale_errors(pair, catalogs), "complete property source rows rejected")
+    del catalogs["ja"][pair[0]]
+    catalogs["zh-TW"][pair[1]]["choices"][2]["result_text"] = ""
+    problems = property_locale_errors(pair, catalogs)
+    check(len(problems) == 2 and any("missing original locale row" in problem for problem in problems)
+          and any("missing result_text" in problem for problem in problems),
+          "missing locale row or result leaf accepted as a playable property path")
     return cases
 
 
@@ -1226,9 +1237,39 @@ def _optional_text(path: Path, errors: list[str], label: str) -> str:
         return ""
 
 
+PROPERTY_EXECUTION_PAIRS = (
+    ("arc_y5_contract_execution_property", "arc_final_countdown_property_self_executed"),
+    ("arc_y5_contract_execution_property_jiyeon_filing", "arc_final_countdown_other_filing_executed"),
+)
+
+
+def property_locale_errors(pair: tuple[str, str], catalogs: dict[str, dict]) -> list[str]:
+    errors = []
+    for event_id in pair:
+        for language, catalog in catalogs.items():
+            row = catalog.get(event_id, {})
+            choices = row.get("choices", [])
+            if not row:
+                errors.append(f"{language}/{event_id}: missing original locale row")
+                continue
+            for field in ("title", "description"):
+                if not isinstance(row.get(field), str) or not row[field].strip():
+                    errors.append(f"{language}/{event_id}: missing {field}")
+            if not isinstance(choices, list) or len(choices) != 3:
+                errors.append(f"{language}/{event_id}: expected three authored choices")
+                continue
+            for index, choice in enumerate(choices):
+                for field in ("text", "result_text"):
+                    if not isinstance(choice, dict) or not isinstance(choice.get(field), str) or not choice[field].strip():
+                        errors.append(f"{language}/{event_id}[{index}]: missing {field}")
+    return errors
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--self-test", action="store_true")
+    parser.add_argument("--property-readiness", action="store_true",
+                        help="require all W235/M60 property source rows even before promotion")
     args = parser.parse_args()
     if args.self_test:
         try:
@@ -1256,6 +1297,17 @@ def main() -> int:
         ko, en, ledger, lifecycle, system_source, game_state_source,
         main_source, story_source,
     )
+    excluded = set(lifecycle.get("author_only_event_ids", [])) if lifecycle else set()
+    needed = [pair for pair in PROPERTY_EXECUTION_PAIRS if args.property_readiness
+              or any(event_id in ko and event_id not in excluded for event_id in pair)]
+    if needed:
+        catalogs = {"ko": ko, "en": en}
+        for language in ("ja", "zh-CN", "zh-TW"):
+            catalogs[language] = load_events(ROOT / "content" / f"events_{language}")
+        for pair in needed:
+            if not args.property_readiness and any(event_id in excluded for event_id in pair):
+                errors.append(f"W235/M60 property promotion must keep the matching pair together: {pair}")
+            errors.extend(property_locale_errors(pair, catalogs))
     if errors:
         print(f"CHAPTER5_FINALE_ROUTE_AUDIT_FAIL errors={len(errors)}")
         for error in errors:

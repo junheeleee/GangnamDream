@@ -99,10 +99,16 @@ var _audio_mix_drain_timer: Timer
 
 func _ready() -> void:
 	if "--property-filing-only" in OS.get_cmdline_user_args():
+		# This synchronous economics fixture emits four endings in one frame.
+		# Physical playback belongs to the full, timed audio check below.
+		AudioManager.sfx_enabled = false
 		_check_property_filing_endings()
 		await _release_audio_for_exit()
 		if _failures.is_empty():
 			print("PROPERTY_FILING_ENDINGS_OK m57=4 m59=no_payment m60=4")
+		else:
+			for failure in _failures:
+				push_error("PROPERTY_FILING_ENDINGS_FAIL " + failure)
 		get_tree().quit(0 if _failures.is_empty() else 1)
 		return
 	_check_ledger_inventory_and_reads()
@@ -579,9 +585,13 @@ func _check_source_route_complete_api() -> void:
 ## Replay each M57 filing choice from a completed M49–M55 property fixture.
 ## A registration number alone carries no settlement amount or seller original.
 func _check_property_filing_endings() -> void:
+	var story: Node = load("res://scenes/StoryMode.tscn").instantiate()
 	var source := _complete_source_route_state()
 	for filing in range(4):
 		GameState.start_new_game()
+		GameState.flags["m57_filing_self_name_227"] = true
+		_expect(GameState.chapter5_property_closing_facts().is_empty(),
+			"a loose filing flag fabricated an R3 document or payment")
 		GameState.chapter5_causal_state = source.duplicate(true)
 		GameState.turn = 221
 		if not GameState.prepare_chapter5_finale_route_entry():
@@ -599,6 +609,40 @@ func _check_property_filing_endings() -> void:
 			if index >= choices.size():
 				_expect(false, "missing exposed property choice %s[%d]" % [event_id, index])
 				return
+			if event_id == W235_NOTICE:
+				# A wealthy run and a cash-poor run with capital in holdings still
+				# need the same missing authorization to move money.
+				var previous_cash: float = GameState.money
+				var previous_portfolio := GameState.portfolio.duplicate(true)
+				var previous_prices := GameState.market_prices.duplicate(true)
+				GameState.money = 3_000_000_000.0 if filing == 3 else 1_000_000.0
+				if filing == 2:
+					GameState.market_prices["gangnam_share"] = 1_000_000
+					GameState.portfolio["gangnam_share"] = {"quantity": 3_000, "avg_price": 1_000_000}
+					_expect(GameState.get_total_asset_value() > 2_580_000_000, "illiquid control lacks equity")
+				var facts := GameState.chapter5_property_closing_facts()
+				print("PROPERTY_R3_FACTS filing=%d cash=%d assets=%d self=%s" % [
+					filing, GameState.get_available_cash(), GameState.get_total_asset_value(),
+					facts.get("self_filing_verified", false)])
+				_expect(facts.get("price_krw") == 2_580_000_000 and
+					facts.get("quoted_deposit_krw") == 258_000_000 and
+					facts.get("balance_if_deposit_fully_paid_krw") == 2_322_000_000 and
+					facts.get("available_cash_krw") == int(GameState.money) and
+					facts.get("shortfall_before_documented_payments_krw") == (0 if filing == 3 else 2_579_000_000) and
+					facts.get("self_filing_verified") == (filing == 3), "R3 quote or verified ownership drift")
+				for blocked_id in ROUTE.PROPERTY_EXECUTION_ROOTS:
+					_expect(not GameState.chapter5_finale_ingress_available(blocked_id)
+						and not story.call("_chapter5_finale_live_ingress_allowed", blocked_id),
+						"unfunded or unsigned route exposed " + blocked_id)
+					var manuscript: Dictionary = DataRegistry.find_event(blocked_id)
+					if not manuscript.is_empty():
+						_expect(not GameState.apply_choice(manuscript, manuscript.choices[0]),
+							"unreleased settlement accepted a direct choice from a stale save")
+				_expect(GameState.chapter5_finale_next_event_for_turn() == W235_NOTICE,
+					"liquidity alone replaced the W235 ingress")
+				GameState.money = previous_cash
+				GameState.portfolio = previous_portfolio
+				GameState.market_prices = previous_prices
 			var finance_before := [
 				GameState.money, GameState.loans.duplicate(true), GameState.portfolio.duplicate(true)]
 			if not GameState.apply_choice(event, choices[index]):
@@ -614,9 +658,17 @@ func _check_property_filing_endings() -> void:
 				var receipt := ROUTE.receipt_snapshot_for_stage(GameState.chapter5_finale_state, "nontransaction")
 				_expect(_same(receipt.get("economic_outcome"), ROUTE.NO_EXECUTABLE_CONTRACT_OUTCOME),
 					"M59 notice did not record the zero settlement")
+				var facts_before := GameState.chapter5_property_closing_facts()
 				var disk := JSON.stringify(GameState.serialize())
 				GameState.start_new_game()
 				GameState.load_from_dict(JSON.parse_string(disk))
+				_expect(_same(facts_before, GameState.chapter5_property_closing_facts()),
+					"loading changed the filing or original R3 amounts")
+				var after_load := [GameState.money, GameState.loans.duplicate(true), GameState.portfolio.duplicate(true)]
+				var replay := GameState.record_chapter5_finale_choice(event_id, index)
+				_expect(replay.get("ok", false) and replay.get("idempotent", false)
+					and _same(after_load, [GameState.money, GameState.loans, GameState.portfolio]),
+					"replaying the decision after a cold load moved money or repeated settlement")
 		var endings: Array[String] = []
 		var observe := func(id: String): endings.append(id)
 		GameState.game_over.connect(observe)
@@ -628,6 +680,8 @@ func _check_property_filing_endings() -> void:
 			"M60 must emit exactly one canonical ending after the property outbound receipt")
 		if endings.size() == 1:
 			print("PROPERTY_FILING_M60 filing=%d notice=%s ending=%s" % [filing, W235_NOTICE, endings[0]])
+
+	story.free()
 
 
 func _check_game_state_wrapper_save_and_single_release() -> void:

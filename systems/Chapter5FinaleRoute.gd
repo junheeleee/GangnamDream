@@ -11,6 +11,12 @@ const LEDGER_ID := "chapter5_m56_m60_safe_finale_v1"
 const ROUTE_ID := "chapter5_safe_finale"
 const PROFILE_ID := "investment_safe_no_execution"
 const SOURCE_ROUTE_ID := "investment_property"
+# Reference manuscripts may exist in the KO/EN corpus before a finale reducer
+# owns their settlement and the corresponding translations are complete.
+const PROPERTY_EXECUTION_ROOTS := [
+	"arc_y5_contract_execution_property", "arc_final_countdown_property_self_executed",
+	"arc_y5_contract_execution_property_jiyeon_filing", "arc_final_countdown_other_filing_executed",
+]
 const ENTRY_TURN := 221
 const LEGACY_FRESH_THROUGH_TURN := 220
 const EXPECTED_ROOT_COUNT := 11
