@@ -96,6 +96,7 @@ func _build_page() -> void:
 	var holder := Control.new()
 	holder.custom_minimum_size = Vector2(0, 72)
 	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	holder.clip_contents = true
 	column.add_child(holder)
 	var font: Font = null
 	if not font_path.is_empty() and ResourceLoader.exists(font_path):
@@ -172,9 +173,13 @@ func _advance(amount: float) -> void:
 func _layout_ink() -> void:
 	if not is_instance_valid(_clip):
 		return
-	var width := _line_width()
-	_clip.size = Vector2(width * _progress, 72)
-	_nib.position = Vector2(width * _progress, 14)
+	var distance := _line_width() * _progress
+	var available := maxf(1.0, (_clip.get_parent() as Control).size.x - 4.0)
+	var scroll := maxf(0.0, distance - available)
+	_guide.position.x = -scroll
+	_ink.position.x = -scroll
+	_clip.size = Vector2(minf(distance, available), 72)
+	_nib.position = Vector2(_clip.size.x, 14)
 	_nib.visible = not _done
 
 
