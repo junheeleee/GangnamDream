@@ -437,7 +437,7 @@ func _drive_ending(main: Node) -> bool:
 			"state": _state_snapshot(),
 		}, MAIN_SCRIPT, int(GameState.turn))
 	if int(GameState.turn) == 240:
-		return await _drive_ending_pages(main, modal)
+		return await _drive_ending_pages(main, modal, 239)
 	_finish_run(true)
 	return true
 

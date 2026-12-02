@@ -1070,7 +1070,7 @@ func _drive_ending(main: Node) -> bool:
 	return await _drive_ending_pages(main, modal)
 
 
-func _drive_ending_pages(main: Node, modal: Control) -> bool:
+func _drive_ending_pages(main: Node, modal: Control, settled_through: int = 240) -> bool:
 	var page_count := int(modal.get_meta("ending_page_count", 0))
 	if not _ending_open_recorded:
 		_ending_open_recorded = true
@@ -1093,7 +1093,7 @@ func _drive_ending_pages(main: Node, modal: Control) -> bool:
 		_fail("ending exposed %d pages instead of six" % page_count)
 		return false
 	if page_index >= page_count - 1:
-		var target_errors := _target_errors()
+		var target_errors := _target_errors(settled_through)
 		for message in target_errors:
 			_fail(message)
 		_finish_run(target_errors.is_empty())
@@ -1106,7 +1106,7 @@ func _drive_ending_pages(main: Node, modal: Control) -> bool:
 	return false
 
 
-func _target_errors() -> Array[String]:
+func _target_errors(settled_through: int = 240) -> Array[String]:
 	var result: Array[String] = []
 	var target: Dictionary = _profile.get("target", {})
 	if int(GameState.turn) not in [240, 241]:
@@ -1154,7 +1154,7 @@ func _target_errors() -> Array[String]:
 		result.append("ending is outside profile allowlist: %s" % _ending_id)
 	if _ending_id in target.get("forbidden_ending_ids", []):
 		result.append("profile reached forbidden ending: %s" % _ending_id)
-	for week in range(1, 241):
+	for week in range(1, settled_through + 1):
 		if not _week_opened.has(week) or not _week_closed.has(week):
 			result.append("week %d lacks exact open/close occurrence" % week)
 			break
