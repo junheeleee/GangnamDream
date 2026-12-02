@@ -48,7 +48,7 @@ func _ready() -> void:
 		var art := TextureRect.new()
 		art.texture = load(backdrop_path)
 		art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		art.stretch_mode = TextureRect.STRETCH_SCALE
 		art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(art)
@@ -62,18 +62,27 @@ func _build_page() -> void:
 	var page := PanelContainer.new()
 	page.name = "NotebookPage"
 	page.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	UIStyle.beat_panel(page, Color(0.86, 0.83, 0.76, 0.93), Vector4(48, 56, 48, 56))
-	# Sits over the notebook in the scene, tilted like a page under the hand.
-	page.anchor_left = 0.4
-	page.anchor_right = 0.4
-	page.anchor_top = 0.44
-	page.anchor_bottom = 0.44
-	page.offset_left = -330
-	page.offset_right = 330
-	page.offset_top = -170
-	page.offset_bottom = 170
-	page.pivot_offset = Vector2(330, 170)
-	page.rotation = deg_to_rad(-2.5)
+	var painted := not backdrop_path.is_empty() and ResourceLoader.exists(backdrop_path)
+	if painted:
+		page.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
+		var signing := not caption.is_empty() or name == "SignBeat"
+		page.anchor_left = 0.22 if signing else 0.18
+		page.anchor_right = 0.78 if signing else 0.47
+		page.anchor_top = 0.67 if signing else 0.28
+		page.anchor_bottom = page.anchor_top
+	else:
+		UIStyle.beat_panel(page, Color(0.86, 0.83, 0.76, 0.93), Vector4(48, 56, 48, 56))
+		# Sits over the notebook in the scene, tilted like a page under the hand.
+		page.anchor_left = 0.4
+		page.anchor_right = 0.4
+		page.anchor_top = 0.44
+		page.anchor_bottom = 0.44
+		page.offset_left = -330
+		page.offset_right = 330
+		page.offset_top = -170
+		page.offset_bottom = 170
+		page.pivot_offset = Vector2(330, 170)
+		page.rotation = deg_to_rad(-2.5)
 	add_child(page)
 
 	var column := VBoxContainer.new()
@@ -91,6 +100,7 @@ func _build_page() -> void:
 	first_line.custom_minimum_size = Vector2(0, 2)
 	first_line.color = Color(0.25, 0.27, 0.32, 0.35)
 	first_line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	first_line.visible = not painted
 	column.add_child(first_line)
 
 	var holder := Control.new()
@@ -121,6 +131,7 @@ func _build_page() -> void:
 	rule.custom_minimum_size = Vector2(0, 2)
 	rule.color = Color(0.25, 0.27, 0.32, 0.35)
 	rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	rule.visible = not painted
 	column.add_child(rule)
 
 

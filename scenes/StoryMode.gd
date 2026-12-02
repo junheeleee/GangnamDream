@@ -10393,6 +10393,7 @@ func _on_choice(idx: int):
 
 func _mount_hands_on(beat: Control, params: Dictionary) -> void:
 	var backdrop := str(params.get("backdrop_path", ""))
+	beat.set_meta("hands_on_backdrop", not backdrop.is_empty())
 	for property in ["font_path", "item_path", "backdrop_path"]:
 		if params.has(property) and property in beat:
 			beat.set(property, params[property])
@@ -10402,7 +10403,7 @@ func _mount_hands_on(beat: Control, params: Dictionary) -> void:
 		var art := TextureRect.new()
 		art.texture = load(backdrop)
 		art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		art.stretch_mode = TextureRect.STRETCH_SCALE
 		art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		beat.add_child(art)
