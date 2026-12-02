@@ -1,6 +1,5 @@
 {
   "orphan_scripts": [
-    "scenes/TradingFloor.gd",
     "ui_components/StatRow.gd"
   ]
 }
