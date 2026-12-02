@@ -34,3 +34,12 @@
 `e804c63a`의 StoryMode에서 키보드와 패드 버튼 이벤트로 각각 15개 선택을 재생했다. M29 세 선택 모두 재혁의 SNS 두 화면을 본 뒤에 열렸다. M57 부동산 신청의 0부터 센 선택 1·3만 서명을 열었고 0·2는 결과로 직행했다. M60 일반 2개, 부동산 미실행 3개, 기본 판본 3개 모두 수첩을 열어 필기를 끝냈다. M57과 M60의 조건부 판본에는 기존 ScreenshotQA의 경로 영수증을 준비해 정상 진입 검사를 거쳤다.
 
 설정 레이블·설명과 M27 잘못된 PIN 응답은 5개 로캘을 각각 설정해 화면에 표시된 값과 Claude의 원문을 대조했다. 설정 스위치는 키보드로 켜고 끈 뒤 저장값을 확인했다. `build/evidence/order844-f2-input-e804c63a/`에 키보드 25건·3,026프레임, 패드 15건·1,781프레임의 영상과 엔진 로그, 사건별 시작·완료 시각표, 원본 스크린샷 10장 및 검사 장치가 있다. 최종 영상 두 편 모두 오류와 종료 경고 0건이다. 입력은 Godot 이벤트 주입이며 실물 하드웨어 검수는 별도다.
+
+
+### PR #62 병합 차단 당시 원지시
+
+   **[병합 차단] PR #62(손조작 7곳) 회귀 3건을 고친 뒤 병합한다.** 브랜치 `claude/game-launch-prep-5l8u32`를 받아 수리한다. 정적 감사는 녹색.
+   - [x] (Claude 글, 12-02) `zh_translation_audit.py --self-test`: UI 키 "참치마요 삼각김밥"의 zh가 지역 표기 규칙 위반. 기대: zh-CN `金枪鱼蛋黄酱三角紫菜包饭`, zh-TW `鮪魚美乃滋三角飯捲`(용어집 형태).
+   - `run_story_background_context_check.py`: W4(`arc_temptation_01` 넘긴다 → 비밀번호 보내기)·W8(`arc_temptation_fallout` 서명) 결과 첫 쪽에서 "skipped a page / expected page 1 start". 결과 앞 손조작이 열린 동안 검사가 입력으로 쪽을 넘긴다. 기대: 검사가 손조작을 `auto_complete()`로 닫은 뒤 쪽 순서를 확인한다(제품 동작은 유지).
+   - `StoryPlaybackCheck.tscn`: CI(`817ee33f`)는 `ko/natural: fresh advance did not open only the authored choices`로 실패한다. 선택 전 손조작(`story_prologue_goal` 따라 쓰기)이 열린 동안 검사가 선택지만 기대한다. 검사는 손조작을 `auto_complete()`로 닫은 뒤 선택지를 확인한다. 로컬에서는 종료 시 "4 resources still in use"도 보였다. 손조작 부품(`scenes/fx/*Beat.gd`)이 닫힐 때 트윈·람다·그라데이션 텍스처 참조를 남기는지 확인하고 끊는다. 기대: 경고 0.
+   - 기존 환경 전용 실패(ManualSaveCheck 4건, ChapterFour 전용 러너, 번역 자체 검사 4건)는 main과 같다.
