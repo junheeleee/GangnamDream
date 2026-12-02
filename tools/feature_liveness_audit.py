@@ -97,14 +97,17 @@ def orphans() -> list[tuple[str, int]]:
     corpus = searchable_text()
     cli_scripts = set().union(*(python_cli_scripts(text) for path, text in corpus.items()
                                 if path.suffix == ".py" and "--script" in text))
+    # Directory/name prefixes cover tools invoked manually. A registered .gd
+    # file promises a specific CLI entry and must have an actual --script caller.
+    manual_prefixes = tuple(p for p in STANDALONE_PREFIXES if not p.endswith(".gd"))
     found: list[tuple[str, int]] = []
     for path in scripts():
         rel = path.relative_to(ROOT).as_posix()
-        if rel.startswith(STANDALONE_PREFIXES) or rel in cli_scripts:
+        if rel.startswith(manual_prefixes) or rel in cli_scripts:
             continue
         stem = path.stem
         res = "res://" + rel
-        referenced = any(
+        referenced = rel not in STANDALONE_PREFIXES and any(
             other != path and (
                 bool(re.search(r'(?m)^\[ext_resource type="Script" path="'
                                + re.escape(res) + r'" id="[^"\n]+"\]$', text))
