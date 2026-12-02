@@ -160,3 +160,5 @@ D 제작 결과. 소품 근접컷 5장·폴더·삼각김밥·피드 3장·창 �
 ### B 본편 장 묶음 [~] (2026-12-02)
 
 파일 범위는 `content/meta/hands_on_beats.json`, `locale/hands_on.json`, `scenes/StoryMode.gd`, `tools/experience_grammar_check.py`와 손조작 표적 검사다. 기존 선택 영수증을 읽는 연말 수첩, 실제 이름 서명, PIN 확인과 확정된 선택 범위부터 연결한다.
+
+[~] B 필기·입력 검증. `scenes/fx/TraceWriteBeat.gd`는 긴 영수증의 가로 노출, `tools/HandsOnPlaybackCheck.gd`·씬은 등록 행의 실제 조작·5언어 촬영을 소유한다.
