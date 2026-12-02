@@ -21,3 +21,9 @@ W235 미실행 재현은 격리된 Godot 4.6.2에서 `Chapter5FinaleRouteCheck.t
 | `arc_final_countdown_startup_executed` | ja·zh-CN·zh-TW | title, description, choices[0..2].text, choices[0..2].result_text |
 
 [~] C. Claude 12-02 답변 2에 따라 실제 M57 접수 영수증으로 부동산 M59·M60을 나눈다. 자기명의 원고와 추가 번역은 Claude가 작성한다.
+
+### R3 금액과 지급 권한 · 2026-12-02
+
+M49 `arc_y5_contract_cover_investment`의 GD-P25-R3 원문은 매입가 25억 8,000만원, 계약금 2억 5,800만원이다. 전액을 이미 지급한 경우 남은 잔금은 23억 2,200만원이다. 자기자본 손실 상한 3억 2,000만원과 조달 부족액 7,000만원은 지급 전표가 아니다. M50의 1,800만원/1,200만원은 자료 업무 수수료다. M57 자기명의 227은 단독 접수번호이며 매매대금·계약금 납부나 지연 동의를 증명하지 않는다. 다른 명의를 언급하거나 제한을 넘겨 접수한 선택도 지연의 제한 동의로 쓰지 않는다.
+
+`year5_reference_routes.json`은 property와 ORDER-111 판본을 대상에서 제외한다. 창업 지분 정산을 부동산 매매에 옮기지 않는다. `gangnam_share`는 매매판 지분이며 단독 매물·접수권·등기 대기 권리가 아니다. 계약금 지급 주차/생산자, 취소 반환액·몰취액, 양도 순정산액·잔여 책임, 잔금 지급 뒤 인식할 권리를 Claude가 정하면 해당 문서·지급 영수증에 묶는다. 현재 현금·대출·포트폴리오에 없는 거래를 소급해 기입하지 않는다. [빈 원고 인계](ORDER-844-F4-draft-fields.json)
