@@ -400,6 +400,9 @@ func _drive_main(main: Node) -> bool:
 ##                  when the regulation headline ends the boom; otherwise
 ##                  the cycle plan
 func _drive_trading(board: Node) -> void:
+	if bool(_profile.get("bank_access_probe", false)) and _profile.get("trading_strategy") == "mania_reader":
+		if await _drive_reader_bank(board):
+			return
 	var plan_key := "policy_plan_%d" % int(GameState.turn)
 	if not board.has_meta(plan_key):
 		var opening_plan := _trading_plan(board)
@@ -435,6 +438,45 @@ func _drive_trading(board: Node) -> void:
 		return
 	await _send_key(KEY_ESCAPE)
 	await get_tree().create_timer(0.05).timeout
+
+
+## Finance an eligible Gangnam purchase through the same visible control a
+## player would use. Repay after exiting the housing boom. The product
+## recomputes affordability and the credit grade after each accepted step.
+func _drive_reader_bank(board: Node) -> bool:
+	var boom: Dictionary = GameState.market_context.get("gangnam_boom", {})
+	var has_home := GameState.portfolio.has("gangnam_share")
+	var borrowing := bool(boom.get("active", false))
+	var debt := float(GameState.loans.get("bank", 0.0))
+	if borrowing:
+		if has_home or _reader_home_booms.has(int(boom.get("count", 0))) \
+				or int(board.call("orders_left")) <= 0 or "gangnam_share" not in board.call("_asset_ids"):
+			return false
+		var room := maxf(0.0, GameState.get_loan_limit("bank") - debt)
+		if not _reader_can_fund_signal(board, ["mortgage", "gangnam_share", 0.5], GameState.money + room):
+			return false
+	elif has_home or debt <= 0.0:
+		return false
+	var key := "bank:borrow" if borrowing else "bank:repay"
+	var button := _find_visible_meta_value_button(board, "trading_focus_key", key)
+	if button == null:
+		return false
+	var cash := float(GameState.money)
+	var limit := float(GameState.get_loan_limit("bank"))
+	var interest := float(GameState.get_monthly_loan_interest())
+	var slots := int(board.call("orders_left"))
+	await _activate_button(button)
+	var new_debt := float(GameState.loans.get("bank", 0.0))
+	var change := new_debt - debt
+	if is_zero_approx(change) or GameState.money - cash != change or int(board.call("orders_left")) != slots:
+		_fail("bank control did not post its debt/cash transaction: %s" % key)
+		return true
+	_record("trading_bank_input", "bank:%d:%d" % [GameState.turn, _sequence+1], {
+		"control":key, "debt_before":debt, "debt_after":new_debt, "cash_before":cash,
+		"cash_after":GameState.money, "limit_before":limit, "interest_before":interest,
+		"interest_after":GameState.get_monthly_loan_interest(), "stock_order_slots":slots,
+	}, MAIN_SCRIPT)
+	return true
 
 
 func _trading_plan(board: Node) -> Array:
