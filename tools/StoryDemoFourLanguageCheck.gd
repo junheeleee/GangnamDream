@@ -390,6 +390,11 @@ func _run_locale(
 				"verified controller writer failed %s rollback: %s" % [
 					fault, writer_result])
 
+	# This headless controller fixture selects monthly roots directly. Apply the
+	# same mandatory opening choice as a real StoryMode playthrough.
+	controller.call("_install_runtime_events")
+	var pressure: Dictionary = DataRegistry.find_event("story_pressure")
+	_expect(GameState.apply_choice(pressure, pressure.choices[0]), "opening application failed")
 	for month in range(1, 7):
 		_expect(int(controller.call("qa_current_month")) == month,
 			"%s reached wrong month before M%02d" % [language, month])
@@ -432,7 +437,7 @@ func _run_locale(
 		if month == 2:
 			var expected_m02 := "arc_temptation_fallout" \
 				if fallout else "arc_temptation_clean"
-			_expect(observed_ids == [expected_m02],
+			_expect(observed_ids == ["v2_hanbit_interview", expected_m02],
 				"%s M02 observed %s instead of the %s route" % [
 					language, observed_ids, expected_m02])
 		elif month == 4:
@@ -493,7 +498,7 @@ func _run_locale(
 		"%s did not finish on recap" % language)
 	_expect((snapshot.get("settlements", []) as Array).size() == 6,
 		"%s recap lacks six settlement receipts" % language)
-	var expected_receipts := 10 if route == "clean" else 11
+	var expected_receipts := 16 if route == "clean" else 17
 	_expect(snapshot.choices[0].event_id == "arc_intro_03_sns",
 		"%s new demo did not start its monthly receipts with the authored feed" % language)
 	_expect((snapshot.get("choices", []) as Array).size() == expected_receipts,

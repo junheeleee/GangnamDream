@@ -47,6 +47,12 @@ const OPENING_BEATS := [
 	"story_last_payment_exit", "story_prologue_dad", "story_prologue_goal",
 	"story_prologue_meal", "story_pressure",
 ]
+const INTERVIEW := "v2_hanbit_interview"
+const OFFER := "v2_hanbit_offer_message"
+const CAFE := "cafe_00"
+const WALK := "v2_gangnam_receipt_walk"
+const PUBLIC_WEEKLY := "story_demo_weekly_schedule"
+const APPLICATION := "receipt:application:hanbit_ops_2026q1:"
 const SNS_EVENT := "arc_intro_03_sns"
 const PRODUCT_BUILD := preload("res://systems/BuildInfo.gd")
 const MONTH_EVENTS := {
@@ -361,7 +367,7 @@ func qa_choose_event(event_id: String, choice_index: int) -> Dictionary:
 	if event_id in _completed_event_ids():
 		return _choice_failure(event_id, choice_index, "already_applied")
 	var remaining := _remaining_event_ids(month)
-	if event_id not in remaining:
+	if event_id not in remaining or (_session.get(PUBLIC_WEEKLY, false) and event_id != remaining.front()):
 		return _choice_failure(event_id, choice_index, "not_scheduled")
 	if month == 6 and event_id != str(remaining.front()):
 		return _choice_failure(event_id, choice_index, "not_next_in_route")
@@ -384,7 +390,8 @@ func qa_choose_event(event_id: String, choice_index: int) -> Dictionary:
 	var session_before := _session.duplicate(true)
 	if not GameState.choice_available(event, choice):
 		return _choice_failure(event_id, choice_index, "choice_unavailable")
-	if not GameState.apply_choice(event, choice):
+	if not _advance_to_story_week(month, event_id) or not GameState.apply_choice(event, choice):
+		_restore_m6_route_transaction(before, session_before)
 		return _choice_failure(event_id, choice_index, "apply_failed")
 	var record := _choice_record(event, choice, choice_index)
 	var records: Array = _session.get("choices", [])
@@ -573,6 +580,8 @@ func _start_new_run() -> bool:
 	GameState.health = maxi(GameState.health, START_HEALTH_FLOOR)
 	GameState.mental = maxi(GameState.mental, START_MENTAL_FLOOR)
 	GameState.flags["order124_story_playtest_contract"] = true
+	if _public_demo:
+		GameState.flags[PUBLIC_WEEKLY] = true
 	GameState.returning_from_story = false
 	GameState.pending_story_queue.clear()
 	GameState.story_return_scene = ""
@@ -594,6 +603,8 @@ func _start_new_run() -> bool:
 	if _public_demo:
 		_session["play_opening"] = true
 		_session["m01_sns"] = true
+		_session[PUBLIC_WEEKLY] = true
+		_session["week_offset"] = 0
 	_restart_armed = false
 	if not _save_session():
 		return false
@@ -676,7 +687,10 @@ func _recover_failed_story_return(result: Dictionary) -> void:
 			# A partial/older checkpoint can safely re-enter only the still-missing
 			# authored scene. Persist collected receipts before showing it.
 			_session["phase"] = "transition"
-			if _save_session():
+			_session["game_state"] = GameState.serialize().duplicate(true)
+			if _session.get(PUBLIC_WEEKLY, false) and qa_current_month() in [2, 3, 5] and _save_session():
+				call_deferred("_launch_story")
+			elif _save_session():
 				_show_transition(_t(
 					"끝나지 않은 장면부터 다시 이어갑니다.",
 					"Continuing from the unfinished scene."))
@@ -724,6 +738,12 @@ func _launch_story() -> void:
 	if queue.is_empty():
 		_close_month(month)
 		return
+	if _session.get(PUBLIC_WEEKLY, false) and month in [2, 3, 5]:
+		queue = [queue.front()]
+		if not _advance_to_story_week(month, str(queue.front())):
+			_restore_m6_route_transaction(state_before, session_before)
+			_show_home()
+			return
 	if _owes_opening() and queue.front() == _event_ids_for_month(1).front():
 		queue.push_front("chapter_card_33")
 		queue.push_front("story_flashforward")
@@ -771,7 +791,7 @@ func _close_month(month: int) -> Dictionary:
 	# never a player choice or ledger receipt, and keeps every authored route live.
 	GameState.modify_stat("health", MONTHLY_RECOVERY_HEALTH)
 	GameState.modify_stat("mental", MONTHLY_RECOVERY_MENTAL)
-	for _week in range(4):
+	for _week in range(int(_session.get("week_offset", 0)), 4):
 		var turn_before_advance: int = int(GameState.turn)
 		var action_ledger_before := _action_ledger_snapshot()
 		GameState.advance_calendar()
@@ -810,6 +830,8 @@ func _close_month(month: int) -> Dictionary:
 	_session["elapsed_weeks"] = int(_session.get("elapsed_weeks", 0)) + 4
 	_session["monthly_pressure_count"] = int(_session.get("monthly_pressure_count", 0)) + 1
 	_session["current_month"] = month + 1
+	if _session.has("week_offset"):
+		_session["week_offset"] = 0
 	_session["completed_event_ids"] = []
 	_session.erase("story_resume_slot")
 	if month == 6:
@@ -890,11 +912,72 @@ func _collect_current_month_choices() -> void:
 func _event_ids_for_month(month: int) -> Array:
 	if month == 1 and _session.get("m01_sns", false) == true:
 		return [SNS_EVENT, "arc_temptation_01"]
+	if _session.get(PUBLIC_WEEKLY, false) and month in [2, 3, 5]:
+		return _weekly_events(month)
 	if month == 2:
 		return ["arc_temptation_fallout"] if _m02_route() == "fallout" else ["arc_temptation_clean"]
 	if month == 6:
 		return _m6_scheduled_event_ids()
 	return (MONTH_EVENTS.get(month, []) as Array).duplicate()
+
+
+## Cafe descendants are owned by authored follow-ups. Only their chosen chain
+## participates in session recovery and in the monthly receipt ledger.
+static func _cafe_chain() -> Array[String]:
+	var result: Array[String] = []
+	var next_id := CAFE
+	while next_id.begins_with("cafe_") and next_id not in result:
+		result.append(next_id)
+		var indices := _live_choice_receipt_indices(next_id)
+		if indices.size() != 1:
+			break
+		var choices: Array = DataRegistry.find_event(next_id).get("choices", [])
+		next_id = str(choices[indices[0]].get("follow_up_event", ""))
+	return result
+
+
+static func _weekly_events(month: int) -> Array[String]:
+	var events: Array[String] = []
+	match month:
+		2:
+			if GameState.flags.get(APPLICATION + "submitted", false):
+				events.append(INTERVIEW)
+			events.append("arc_temptation_fallout" if GameState.flags.get("lent_account", false) else "arc_temptation_clean")
+		3:
+			events.assign(MONTH_EVENTS[3])
+			events.append_array(_cafe_chain())
+		5:
+			if GameState.flags.get(APPLICATION + "interviewed", false):
+				events.append(OFFER)
+			events.append_array(MONTH_EVENTS[5])
+	return events
+
+
+func _scheduled_offset(month: int, event_id: String) -> int:
+	if not _session.get(PUBLIC_WEEKLY, false):
+		return 0
+	if month == 2 and event_id != INTERVIEW or month == 6:
+		return 3
+	if month == 3 and event_id.begins_with("cafe_"):
+		for entry in GameState.event_log:
+			if entry.get("event_id") == WALK and int(entry.get("turn", 0)) in range(9, 13):
+				return int(entry.turn) - 9
+		return 3
+	return 0
+
+
+func _advance_to_story_week(month: int, event_id: String) -> bool:
+	var target := _scheduled_offset(month, event_id)
+	var offset := int(_session.get("week_offset", 0))
+	for week in range(offset, target):
+		var turn_before := int(GameState.turn)
+		var ledger := _action_ledger_snapshot()
+		GameState.advance_calendar()
+		_restore_action_ledger(ledger)
+		if GameState.turn != turn_before + 1:
+			return false
+		_session["week_offset"] = week + 1
+	return true
 
 
 func _m6_scheduled_event_ids() -> Array:
@@ -927,7 +1010,7 @@ func _m6_scheduled_event_ids() -> Array:
 
 
 func _preview_m6_route_context() -> Dictionary:
-	if qa_current_month() != 6 or int(GameState.turn) != M6_ENTRY_TURN:
+	if qa_current_month() != 6 or int(GameState.turn) != _m6_turn(GameState.flags):
 		return {"ok": false, "error": "turn_mismatch"}
 	var escaped := bool(GameState.flags.get("escaped_dirty_money", false))
 	var escalated := bool(GameState.flags.get("fell_to_darkness", false))
@@ -938,7 +1021,7 @@ func _preview_m6_route_context() -> Dictionary:
 	if escaped:
 		if due_callbacks.size() != 1 \
 				or int((due_callbacks[0] as Dictionary).get(
-					"trigger_turn", -1)) != M6_ENTRY_TURN:
+					"trigger_turn", -1)) != _m6_turn(GameState.flags):
 			return {"ok": false, "error": "missing_due_callback"}
 		return {
 			"ok": true,
@@ -973,6 +1056,8 @@ func _prepare_m6_route_context_mutation() -> Dictionary:
 			"prepared": false,
 			"context": (raw_existing as Dictionary).duplicate(true),
 		}
+	if not _advance_to_story_week(6, M6_EVENT_ID):
+		return {"ok": false, "error": "calendar_stopped"}
 	var preview := _preview_m6_route_context()
 	if not bool(preview.get("ok", false)):
 		return preview
@@ -981,12 +1066,12 @@ func _prepare_m6_route_context_mutation() -> Dictionary:
 	var context: Dictionary = (preview.get("context", {}) as Dictionary).duplicate(true)
 	if str(context.get("source", "")) == M6_RESTITUTION_SOURCE_ID:
 		var claimed := GameState.claim_deferred_event(
-			M6_RESTITUTION_SOURCE_ID, M6_ENTRY_TURN)
+			M6_RESTITUTION_SOURCE_ID, _m6_turn(GameState.flags))
 		if claimed.is_empty() \
 				or str(claimed.get("event_id", "")) \
 					!= M6_RESTITUTION_SOURCE_ID \
-				or int(claimed.get("trigger_turn", -1)) != M6_ENTRY_TURN \
-				or int(claimed.get("claimed_turn", -1)) != M6_ENTRY_TURN:
+				or int(claimed.get("trigger_turn", -1)) != _m6_turn(GameState.flags) \
+				or int(claimed.get("claimed_turn", -1)) != _m6_turn(GameState.flags):
 			return {"ok": false, "error": "callback_claim_failed"}
 	_session["m6_route_context"] = context
 	_session["game_state"] = GameState.serialize().duplicate(true)
@@ -1008,12 +1093,16 @@ func _restore_m6_route_transaction(
 	_install_runtime_events()
 
 
+static func _m6_turn(flags: Dictionary) -> int:
+	return 24 if flags.get(PUBLIC_WEEKLY, false) else M6_ENTRY_TURN
+
+
 static func _new_m6_route_context(
 		source: String, root: String, synthetic: bool) -> Dictionary:
 	return {
 		"source": source,
-		"trigger_turn": M6_ENTRY_TURN,
-		"claimed_turn": M6_ENTRY_TURN,
+		"trigger_turn": _m6_turn(GameState.flags),
+		"claimed_turn": _m6_turn(GameState.flags),
 		"root": root,
 		"synthetic": synthetic,
 	}
@@ -1108,6 +1197,16 @@ func _install_runtime_events() -> void:
 static func install_story_demo_runtime_events(session: Dictionary = {}) -> void:
 	if session.is_empty():
 		session = _public_runtime_session_for_event_install()
+	if session.get(PUBLIC_WEEKLY, false):
+		for event_id in ["story_pressure", INTERVIEW, OFFER]:
+			var event := _install_runtime_choice_receipts(event_id)
+			var status := "submitted" if event_id == "story_pressure" else ("interviewed" if event_id == INTERVIEW else "resolved")
+			for choice in event.get("choices", []):
+				if APPLICATION + status not in choice.flags:
+					choice.flags.append(APPLICATION + status)
+		for event_id in DataRegistry.events_by_id.keys():
+			if str(event_id).begins_with("cafe_"):
+				_install_runtime_choice_receipts(str(event_id))
 	if session.get("m01_sns", false) == true:
 		_install_runtime_choice_receipts(SNS_EVENT)
 	for event_id in RUNTIME_RECEIPT_EVENT_IDS:
@@ -1357,11 +1456,11 @@ static func _m6_route_context_matches_state(
 			or not context.get("synthetic", null) is bool \
 			or not (trigger_value is int or trigger_value is float) \
 			or not is_finite(float(trigger_value)) \
-			or float(trigger_value) != float(M6_ENTRY_TURN) \
+			or float(trigger_value) != float(_m6_turn(state.get("flags", {}))) \
 			or not (claimed_value is int or claimed_value is float) \
 			or not is_finite(float(claimed_value)) \
-			or float(claimed_value) != float(M6_ENTRY_TURN) \
-			or int(state.get("turn", -1)) != M6_ENTRY_TURN:
+			or float(claimed_value) != float(_m6_turn(state.get("flags", {}))) \
+			or int(state.get("turn", -1)) != _m6_turn(state.get("flags", {})):
 		return false
 	var raw_flags: Variant = state.get("flags", null)
 	if not raw_flags is Dictionary:
@@ -1513,14 +1612,14 @@ static func reconcile_story_demo_session_with_live_receipts(
 	if month < 1 or month > 6 \
 			or elapsed_weeks != (month - 1) * 4 \
 			or settlement_count != month - 1 \
-			or int(GameState.turn) != elapsed_weeks + 1:
+			or int(GameState.turn) != elapsed_weeks + 1 + int(session.get("week_offset", 0)):
 		return {}
 	for key in ["choices", "settlements", "completed_event_ids", "closed_months"]:
 		if not session.get(key, null) is Array:
 			return {}
 
 	var contract := _live_story_receipt_contract(
-		month, session.get("m6_route_context", null), session.get("m01_sns", false) == true)
+		month, session.get("m6_route_context", null), session.get("m01_sns", false) == true, session.get(PUBLIC_WEEKLY, false) == true)
 	if not bool(contract.get("valid", false)):
 		return {}
 	var scheduled: Array[String] = contract.get("scheduled", [])
@@ -1659,7 +1758,7 @@ static func reconcile_story_demo_session_with_live_receipts(
 				expected_queue.push_front("chapter_card_33")
 		elif month == 1 and resume_event_id == SNS_EVENT:
 			expected_queue = ["arc_temptation_01"]
-		elif month == 3 and resume_event_id == "arc_daeun_01_meet":
+		elif month == 3 and resume_event_id == "arc_daeun_01_meet" and not session.get(PUBLIC_WEEKLY, false):
 			expected_queue = ["arc_jiyeon_01_crash"]
 		elif month == 6 and not ledger_resume and resume_index >= 0:
 			for index in range(resume_index + 1, scheduled.size()):
@@ -1668,7 +1767,10 @@ static func reconcile_story_demo_session_with_live_receipts(
 			return {}
 		var expected_follow_up := opening_follow
 		if resume_phase == "result":
-			if resume_event_id == M4_ROOT_EVENT_ID and scheduled.size() >= 2:
+			if session.get(PUBLIC_WEEKLY, false) and resume_event_id.begins_with("cafe_"):
+				var choice: Dictionary = DataRegistry.find_event(resume_event_id).choices[int(current_records[resume_event_id])]
+				expected_follow_up = str(choice.get("follow_up_event", ""))
+			elif resume_event_id == M4_ROOT_EVENT_ID and scheduled.size() >= 2:
 				expected_follow_up = scheduled[1]
 			elif resume_event_id in [M4_MEASURE_EVENT_ID, M4_COFFEE_EVENT_ID]:
 				expected_follow_up = M4_ANSWER_EVENT_ID
@@ -1688,7 +1790,7 @@ static func reconcile_story_demo_session_with_live_receipts(
 
 
 static func _live_story_receipt_contract(
-		month: int, raw_m6_context: Variant = null, include_sns: bool = false) -> Dictionary:
+		month: int, raw_m6_context: Variant = null, include_sns: bool = false, weekly: bool = false) -> Dictionary:
 	var scheduled: Array[String] = []
 	var alternatives: Array[String] = []
 	match month:
@@ -1739,6 +1841,15 @@ static func _live_story_receipt_contract(
 			scheduled.append(M6_EVENT_ID)
 		_:
 			return {"valid": false}
+	if weekly and month in [2, 3, 5]:
+		scheduled = _weekly_events(month)
+		for event_id in scheduled:
+			if event_id not in alternatives:
+				alternatives.append(event_id)
+		if month == 3:
+			for event_id in DataRegistry.events_by_id.keys():
+				if str(event_id).begins_with("cafe_") and event_id not in alternatives:
+					alternatives.append(str(event_id))
 	if alternatives.is_empty():
 		alternatives = scheduled.duplicate()
 	var receipt_indices := {}
@@ -1976,8 +2087,14 @@ static func _session_dictionary_is_valid(
 				or int(record.get("choice_index", -1)) < 0:
 			return false
 	var game_state: Dictionary = data.get("game_state", {})
+	var weekly: bool = data.get(PUBLIC_WEEKLY, false) == true
+	var offset := int(data.get("week_offset", 0))
+	if weekly != (game_state.get("flags", {}).get(PUBLIC_WEEKLY, false) == true) or (weekly and expected_profile != PUBLIC_PROFILE):
+		return false
+	if offset < 0 or offset > 3 or (offset != 0 and (not weekly or month not in [2, 3, 6])):
+		return false
 	if not _game_state_payload_shape_is_valid(game_state) \
-			or int(game_state.get("turn", -1)) != elapsed_weeks + 1:
+			or int(game_state.get("turn", -1)) != elapsed_weeks + 1 + offset:
 		return false
 	if data.has("m6_route_context"):
 		var raw_m6_context: Variant = data.get("m6_route_context", null)
