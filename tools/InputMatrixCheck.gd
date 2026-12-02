@@ -58,6 +58,7 @@ func _run() -> void:
 	_check_steam_input_template()
 	_restore_settings()
 	ControllerHints.clear_qa_override()
+	await preload("res://tools/AudioMixClock.gd").stop_and_drain(get_tree())
 	if _failures.is_empty():
 		print("INPUT_MATRIX_CHECK_OK modes=3 resolutions=8 brands=3 direct_scenes=9 direct_routes=18 major_routes=8 modal_routes=8 boundary_routes=16 invalid_routes=8 keyboard_tasks=10 action_sets=4")
 		get_tree().quit(0)
