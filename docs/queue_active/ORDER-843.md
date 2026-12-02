@@ -136,3 +136,5 @@ Claude 선행 작업: `scenes/fx/` 아래 공용 상호작용 위젯과 사건 �
 
 - [~] G: Win·mac·Linux 후보의 격리 패키지 준비와 5언어 24주 재생 검증.
 [~] B G 녹화 수리. `StoryMode.gd`, `scenes/fx/{ScanBeat,TypeReplyBeat,TraceWriteBeat}.gd`에서 소품 원화 기준 앵커와 I7 전송의 누름·취소를 검증한다.
+
+- [~] A: tools/ScreenshotQA.gd의 24주 입력 경로에서 I7 전송 누름을 검증한다.
