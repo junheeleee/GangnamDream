@@ -69,7 +69,7 @@ def main():
         a, b = [verified_run(path, args.commit) for path in args.summaries]
         if a[0] == b[0]:
             raise ValueError("two different profiles required")
-        writer = csv.writer(sys.stdout, delimiter="\t", lineterminator="\n")
+        writer = csv.writer(sys.stdout, delimiter="\t", lineterminator="\n", quoting=csv.QUOTE_NONNUMERIC)
         writer.writerow(["week", "month", a[0] + "_status", a[0] + "_event_id:zero_based_choice",
                          b[0] + "_status", b[0] + "_event_id:zero_based_choice"])
         for week in range(1, 241):
