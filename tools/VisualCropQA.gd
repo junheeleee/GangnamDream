@@ -129,7 +129,7 @@ func _run() -> void:
 		{
 			"mode": "main",
 			"name": "main_03_dashboard_gangnam_jiyeon",
-			"background": "res://assets/backgrounds/gangnam_night_street.png",
+			"background": "res://assets/backgrounds/demo_presence/gangnam_night.jpg",
 			"portrait": "res://assets/characters/npc_jiyeon_cold.png",
 			"title": "MainGame / 한지연 이벤트",
 			"body": "강남 야경 배경에 전경 주인공형 인물이 재등장하지 않는지 확인한다."

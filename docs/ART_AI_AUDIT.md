@@ -405,7 +405,7 @@
 | Background | `assets/backgrounds/finale_intake_blue_pen_v1.png` | `finale_intake_blue_pen` | 1584x990 | no | `0086fa291712` | PASS-B | 접수 창구의 파란 펜과 고정 쇠줄. 작은 화면 선택 창과 겹친 첫 구도에서 펜·쇠줄을 위로 올림. 인물·날인·제출한 서류·읽히는 표식 없음. |
 | Background | `assets/backgrounds/finale_notice_desk_v1.png` | `finale_notice_desk` | 1584x990 | no | `4aae01bafb3a` | PASS-B | W235 현재 자료 문단만. 휴대폰과 서로 떨어진 종이, 읽히는 내용·확정된 발신 없음. |
 | Background | `assets/backgrounds/gangnam_boulevard_final_notebook_v1.png` | `gangnam_boulevard_final_notebook` | 1584x990 | no | `ee5751975e76` | PASS-B | 독립 원화와 5언어 실제 창: 마른 대로 밤·수첩·손·별지, 읽히는 글자와 말해지지 않은 물건 없음. |
-| Background | `assets/backgrounds/gangnam_night_street.png` | `gangnam_night` | 1280x800 | no | `1aa140c6abe8` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
+| Background | `assets/backgrounds/demo_presence/gangnam_night.jpg` | `gangnam_night` | 1280x800 | no | `8b685ba44111` | PASS-B | Claude 답변 10 승인. 마른 차도·보도를 검수했다. |
 | Background | `assets/backgrounds/gangnam_station_exit.png` | `gangnam_station` | 1280x800 | no | `76b8b9f30054` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
 | Background | `assets/backgrounds/gangnam_boulevard_winter_dusk.png` | `gangnam_boulevard_winter_dusk` | 1280x800 | no | `a296f76ccf6c` | PASS-B | 마른 저녁 대로·보행 동선과 횡단보도, 비·눈·문자·거래 없음. P1 마스터 아님. |
 | Background | `assets/backgrounds/goshiwon_hallway.png` | `goshiwon_hallway` | 3840x2400 | no | `bc2192e633c4` | REPAIRED-A | 전체 프레임 3x 마스터. 배전함·문틀·중앙 원근·바닥 반사·신발 선반 100% A/B와 타일 이음새 없음 확인. |

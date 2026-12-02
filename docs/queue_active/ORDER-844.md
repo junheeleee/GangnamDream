@@ -147,7 +147,7 @@
 
 - F1 fed2a9543. 배경 157, 실내 세 곳 전후 180프레임 비 1→0.
 
-[B·D 구현·녹화](../queue_archive/ORDER-844-B-D-EVIDENCE.md). [대기: Claude 마른 강남 원화 판정]
+[B·D 구현·녹화](../queue_archive/ORDER-844-B-D-EVIDENCE.md). 강남 밤거리 원화 승인·연결.
 
 
 ### Codex 의견 (2026-12-02)

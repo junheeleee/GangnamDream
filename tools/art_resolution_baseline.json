@@ -649,6 +649,23 @@
         "4k": "heavy"
       }
     },
+    "assets/backgrounds/demo_presence/gangnam_night.jpg": {
+      "kind": "Background",
+      "ids": [
+        "gangnam_night"
+      ],
+      "width": 1280,
+      "height": 800,
+      "alpha": false,
+      "scale": {
+        "1080p": 1.5,
+        "4k": 3.0
+      },
+      "band": {
+        "1080p": "light",
+        "4k": "heavy"
+      }
+    },
     "assets/backgrounds/demo_presence/street_rainy_bus_stop_wallet.jpg": {
       "kind": "Background",
       "ids": [
@@ -823,23 +840,6 @@
       "kind": "Background",
       "ids": [
         "gangnam_day"
-      ],
-      "width": 1280,
-      "height": 800,
-      "alpha": false,
-      "scale": {
-        "1080p": 1.5,
-        "4k": 3.0
-      },
-      "band": {
-        "1080p": "light",
-        "4k": "heavy"
-      }
-    },
-    "assets/backgrounds/gangnam_night_street.png": {
-      "kind": "Background",
-      "ids": [
-        "gangnam_night"
       ],
       "width": 1280,
       "height": 800,
