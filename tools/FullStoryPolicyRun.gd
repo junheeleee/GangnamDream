@@ -504,9 +504,17 @@ func _drive_holdem(club: Node) -> void:
 	var played := int(club.get("_hands_played"))
 	var phase := int(club.get("_phase"))
 	if phase == HOLDEM_PHASE_SETUP:
-		if played < limit and float(GameState.money) >= 50000.0:
-			_gamble_pick_buyin(club)
-		await _send_key(KEY_ESCAPE if played >= limit or float(GameState.money) < 50000.0 else KEY_ENTER)
+		var affordable: Array = club.call("_affordable_buyins")
+		if played < limit and not affordable.is_empty():
+			_gamble_pick_buyin(club, affordable)
+			await _send_key(KEY_ENTER)
+		else:
+			if affordable.is_empty():
+				_record("holdem_no_affordable_buyin", "holdem:%s:%d:leave" % [_profile_id, GameState.turn], {
+					"offered": club.get("_session_buyins").duplicate(), "cash": GameState.money,
+					"hands": played, "input": "ui_cancel",
+				}, MAIN_SCRIPT)
+			await _send_key(KEY_ESCAPE)
 	elif phase == HOLDEM_PHASE_RESULT:
 		await _send_key(KEY_ENTER)
 	elif phase == HOLDEM_PHASE_SHOWDOWN:
@@ -666,11 +674,7 @@ func _gamble_strategy() -> String:
 	return str(_profile.get("gamble_strategy", ""))
 
 
-func _gamble_pick_buyin(club: Node) -> void:
-	var options: Array = club.get("_session_buyins")
-	var affordable: Array = options.filter(func(v): return float(GameState.money) >= float(v))
-	if affordable.is_empty():
-		return
+func _gamble_pick_buyin(club: Node, affordable: Array) -> void:
 	match _gamble_strategy():
 		"skilled":
 			club.set("_buy_in", int(affordable[0]))
