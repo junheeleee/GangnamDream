@@ -201,12 +201,12 @@ static func close_activity(activity_id: String, rounds: int, net: float, trade_b
 	# The exact activity owns idempotence too, not only its first close.
 	if receipt.get("activity_id", null) != activity_id:
 		return false
-	var status := "closed" if rounds > 0 else "cancelled"
+	var status := "closed" if rounds > 0 or trade_book.has("bank") else "cancelled"
 	if receipt["status"] != "pending":
 		return receipt["status"] == status \
 			and _integer_equals(receipt["rounds"], rounds) \
 			and float(receipt["net"]) == net \
-			and (trade_book.is_empty() or receipt.get("trade_book") == trade_book)
+			and (trade_book.is_empty() or TRADING_SESSION.same_persisted_book(receipt.get("trade_book", {}), trade_book))
 	if pending_activity_id() != activity_id:
 		return false
 	receipt["status"] = status
@@ -282,19 +282,7 @@ static func append_causal_ingress(
 	var chain: Dictionary = state["chain"]
 	if chain.is_empty() or bool(chain["closed"]):
 		return false
-	var pending: Array = chain["pending_event_ids"]
-	var roots: Array = chain["roots"]
-	if pending.is_empty() or pending.front() != source_event_id:
-		return false
-	if roots.has(event_id) or pending.has(event_id):
-		return roots.count(event_id) == 1 and roots.back() == event_id \
-			and pending == [source_event_id, event_id]
-	if pending != [source_event_id] or roots.size() >= 64:
-		return false
-	roots.append(event_id)
-	pending.append(event_id)
-	_store(state)
-	return true
+	return _insert_owned_successor(state, source_event_id, event_id)
 
 
 static func append_finale_ingress(
@@ -302,7 +290,7 @@ static func append_finale_ingress(
 	# The existing finale ledger, not authored follow_up_event, owns the second
 	# W240 root. Admit it while the source's applied result is still unread.
 	if not is_full_run() or not valid_session() \
-			or GameState.turn != GameState.RUN_TURN_LIMIT or GameState.is_game_over \
+			or GameState.turn not in [235, GameState.RUN_TURN_LIMIT] or GameState.is_game_over \
 			or source_event_id == event_id \
 			or not GameState.chapter5_finale_is_owned_event(source_event_id) \
 			or not GameState.chapter5_finale_is_owned_event(event_id) \
@@ -320,19 +308,24 @@ static func append_finale_ingress(
 	var chain: Dictionary = state["chain"]
 	if chain.is_empty() or bool(chain["closed"]):
 		return false
+	return _insert_owned_successor(state, source_event_id, event_id)
+
+
+static func _insert_owned_successor(state: Dictionary, source_event_id: String, event_id: String) -> bool:
+	var chain: Dictionary = state["chain"]
 	var pending: Array = chain["pending_event_ids"]
 	var roots: Array = chain["roots"]
-	if pending.is_empty() or pending.front() != source_event_id:
+	var index := roots.find(source_event_id)
+	if index < 0 or roots.count(source_event_id) != 1 or pending != roots.slice(index):
 		return false
-	if roots.has(event_id) or pending.has(event_id):
-		# A cold source result may ask again. Only the identical still-unread
-		# source -> next pair is idempotent; it cannot reopen a consumed result.
-		return roots.count(event_id) == 1 and roots.back() == event_id \
-			and pending == [source_event_id, event_id]
-	if pending != [source_event_id] or roots.size() >= 64:
+	if roots.has(event_id):
+		return roots.count(event_id) == 1 and pending.size() > 1 and pending[1] == event_id
+	if roots.size() >= 64:
 		return false
-	roots.append(event_id)
-	pending.append(event_id)
+	# StoryMode pushes the ledger-owned successor ahead of the existing
+	# continuation. Preserve later roots, including the W210 cash notebook.
+	roots.insert(index + 1, event_id)
+	pending.insert(1, event_id)
 	_store(state)
 	return true
 
@@ -864,6 +857,7 @@ static func _valid_activity_receipts(state: Dictionary, last: int) -> bool:
 				or float(net) != floor(float(net)):
 			return false
 		var rounds := int(receipt["rounds"])
+		var bank_activity: bool = receipt.get("trade_book", {}).has("bank")
 		match receipt.get("status", null):
 			"pending":
 				var chain: Dictionary = state["chain"]
@@ -876,10 +870,10 @@ static func _valid_activity_receipts(state: Dictionary, last: int) -> bool:
 			# A settled receipt only forbids a pending flag on its own week. An
 			# earlier week's settled racetrack must not void tonight's casino.
 			"closed":
-				if rounds <= 0 or (at_turn == last + 1 and not pending_activity_id().is_empty()):
+				if (rounds <= 0 and not bank_activity) or (at_turn == last + 1 and not pending_activity_id().is_empty()):
 					return false
 			"cancelled":
-				if rounds != 0 or (at_turn == last + 1 and not pending_activity_id().is_empty()):
+				if rounds != 0 or bank_activity or (at_turn == last + 1 and not pending_activity_id().is_empty()):
 					return false
 			_:
 				return false

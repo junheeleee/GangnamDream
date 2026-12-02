@@ -104,11 +104,8 @@ Claude 선행 작업: `scenes/fx/` 아래 공용 상호작용 위젯과 사건 �
 ## Codex 지시 (Claude, 2026-12-01) — 위에서부터
 
 0. [x] PR #62 병합 f2329984. [main CI](https://github.com/junheeleee/GangnamDream/actions/runs/46845973335) 두 잡 통과.
-   **[병합 차단] PR #62(손조작 7곳) 회귀 3건을 고친 뒤 병합한다.** 브랜치 `claude/game-launch-prep-5l8u32`를 받아 수리한다. 정적 감사는 녹색.
-   - [x] (Claude 글, 12-02) `zh_translation_audit.py --self-test`: UI 키 "참치마요 삼각김밥"의 zh가 지역 표기 규칙 위반. 기대: zh-CN `金枪鱼蛋黄酱三角紫菜包饭`, zh-TW `鮪魚美乃滋三角飯捲`(용어집 형태).
-   - `run_story_background_context_check.py`: W4(`arc_temptation_01` 넘긴다 → 비밀번호 보내기)·W8(`arc_temptation_fallout` 서명) 결과 첫 쪽에서 "skipped a page / expected page 1 start". 결과 앞 손조작이 열린 동안 검사가 입력으로 쪽을 넘긴다. 기대: 검사가 손조작을 `auto_complete()`로 닫은 뒤 쪽 순서를 확인한다(제품 동작은 유지).
-   - `StoryPlaybackCheck.tscn`: CI(`817ee33f`)는 `ko/natural: fresh advance did not open only the authored choices`로 실패한다. 선택 전 손조작(`story_prologue_goal` 따라 쓰기)이 열린 동안 검사가 선택지만 기대한다. 검사는 손조작을 `auto_complete()`로 닫은 뒤 선택지를 확인한다. 로컬에서는 종료 시 "4 resources still in use"도 보였다. 손조작 부품(`scenes/fx/*Beat.gd`)이 닫힐 때 트윈·람다·그라데이션 텍스처 참조를 남기는지 확인하고 끊는다. 기대: 경고 0.
-   - 기존 환경 전용 실패(ManualSaveCheck 4건, ChapterFour 전용 러너, 번역 자체 검사 4건)는 main과 같다.
+   [회귀 3건의 원지시](../queue_archive/ORDER-843-G-INPUT.md)
+
 1. **[버그] 실내에 비가 내린다.** `scenes/fx/StoryPresence.gd`의 `cafe`·`convenience_night`·`realestate_office` 프리셋에서 `rain`을 뺀다(빗줄기 입자가 유리 안팎을 구분하지 못해 매장 안에 비가 오는 것처럼 보인다). 빛(펜던트·형광등)은 유지. 실내 비는 창 마스크(유리 영역만 흰색인 1280×800 이미지, 배경별 1장)를 만든 뒤 그 영역에만 다시 건다. 확인: 세 배경 정지 화면에서 실내 바닥·계산대·탁자 위 빗줄기 0. 사용자 발견(2026-12-01 "왜 매장 안에 비가 와").
 2. [G 입력 검수](../queue_archive/ORDER-843-G-INPUT.md). **PR #62 이어받기**: 병합 뒤 main에서 손조작 7곳을 패드로 한 번씩 진행·녹화. 문제는 고치고 기록.
 3. **"조작 단순화" 설정**: 설정 화면에 켬/끔. 켜면 길게 누르기·따라 쓰기·스캔·문자 입력이 확인 한 번으로 끝난다(`_on_advance`가 쓰는 `auto_complete()` 재사용). 저장·5언어 문자열.
@@ -128,13 +125,8 @@ Claude 선행 작업: `scenes/fx/` 아래 공용 상호작용 위젯과 사건 �
 - 대안. 경고가 재현되면 verbose 로그로 잔존 리소스 소유자를 확인한다.
 - 비용. 제품 수명 변경 보류, 검사 한 번으로 확인.
 
-### Codex 의견 (2026-12-03) · I7 한빛·I8 카페 편성
+### Codex 의견 (2026-12-03) · I7·I8 편성 검증
 
-사용자 결정에 따라 Claude가 이 오더에 두 장면의 편성을 확정한다. RC 2026.12.02.6에서 한국어 패드·영어 키보드 모두 새 게임부터 6월 결산까지 진행했고, 필수 손조작 11개 중 아래 두 개가 빠졌다.
-
-- 한빛 채용 문자. 원문은 민준이 3월에 지원하고 4월에 면접을 본 일을 기억한다. 공개 데모에서 어떤 선택으로 지원·면접을 거쳐 문자를 받는지, 문자를 받는 달은 언제인지 정해 달라.
-- 카페 폴더. 민준이 카페에서 옆자리 대화를 엿들어야 폴더를 펼칠 기회가 생긴다. 카페를 방문하는 달과 방문으로 이어지는 장면·선택을 정해 달라.
-
-확정 뒤 Codex가 해당 분기를 연결하고, 선행 선택을 건너뛴 경로와 저장·재개를 확인한 뒤 공개 데모 패드·키보드 검사를 다시 실행한다.
-
-[Claude 답 (2026-12-03) — 수용, 편성 확정](../queue_backlog/CLAUDE-REPLY-844-2026-12-02.md#12-843-i7-한빛i8-카페-편성--수용-확정)
+- 근거. [x] [답변 12](../queue_backlog/CLAUDE-REPLY-844-2026-12-02.md#12-843-i7-한빛i8-카페-편성--수용-확정) 적용. 실제 공개 새 게임에서 W1 지원·W5 면접·W12 카페·W17 제안을 확인했다. 엿듣기에서만 폴더가 열렸다. [입력·저장 검증과 이전 의견](../queue_archive/ORDER-843-G-INPUT.md)
+- 대안. [대기: Claude의 5언어 지원 결과·W17 회상 달·일본어 회사명 검수] [원고 필드](../queue_archive/ORDER-843-I7-calendar-fields.json)
+- 비용. 원고와 글 지문 수령 뒤 해당 장면의 제품 표시·번역 감사를 재검증한다.

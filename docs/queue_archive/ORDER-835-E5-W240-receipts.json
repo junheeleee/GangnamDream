@@ -1,0 +1,218 @@
+{
+  "trade_meme_allin_s85": {
+    "candidate_commit": "c44f108c9452d3c6ef2bc3ce766b4cce01a5048d",
+    "original_trace_sha256": "31ad514f98e6570e1fc9363f686276eb0f438a0f6ec50d317973bc38ed7a9841",
+    "first_week_close_at_3bn": 229,
+    "autosave_sha256": "ac18054395cb2cdb68d578aa53f1c5c893ed6468624f87d25fbd0c7da7f7cf30",
+    "decision_receipts": [
+      {
+        "applied_sequence": 264.0,
+        "applied_tuple": {
+          "choice_index": 1.0,
+          "event_id": "arc_final_countdown",
+          "turn": 240.0
+        },
+        "choice_index": 1.0,
+        "event_id": "arc_final_countdown",
+        "expression": false,
+        "turn": 240.0
+      },
+      {
+        "applied_sequence": 265.0,
+        "applied_tuple": {
+          "choice_index": 0.0,
+          "event_id": "arc_final_week",
+          "turn": 240.0
+        },
+        "choice_index": 0.0,
+        "event_id": "arc_final_week",
+        "expression": false,
+        "turn": 240.0
+      }
+    ],
+    "ending_id": "jaehyuk_way",
+    "ending_net_won": 846211043.242364,
+    "last_settled_week": 239,
+    "lifetime_peak_net_won": 5615050511.50679,
+    "malformed_rejected": 5,
+    "pages": [
+      {
+        "page": 0,
+        "text_sha256": "99f06e59f4d2d52834dee6abf2446bfd121679de0598a61dc128511c5085b8bb"
+      },
+      {
+        "page": 1,
+        "text_sha256": "27032673d652362f694207d839f821a158247414802942a8206d84e2acad4c6b"
+      },
+      {
+        "page": 2,
+        "text_sha256": "5d54d84584dceebfd10b8b62dd6a63da284f2ac77066598e5d64bc8ddb6ec8ae"
+      },
+      {
+        "page": 3,
+        "text_sha256": "2e9340b56be166ce8728c4cf53eff7eee78311f05b6dbaaccb883d3037c105c9"
+      },
+      {
+        "page": 4,
+        "text_sha256": "caed0f4f92af295841876d43aaa6e5909415170fcd7879b54b83566461f02540"
+      },
+      {
+        "page": 5,
+        "text_sha256": "8f0d87814af0311586eba7ade9ecec9e64a46ea960d623ebffa63c051daec88f"
+      }
+    ],
+    "last_week_resume": {
+      "source_open_autosave_sha256": "66ee3e56b66a7872b9a5bdb9a147535c1e4e8297df7aac96c6cf2cc7deb330b9",
+      "new_terminal_autosave_sha256": "3abcd6912af0e1cf6fd5e6f0e9ff7e5ae51c3d5ae6a04aed6259ddd1d05180bc",
+      "ending_id": "jaehyuk_way",
+      "pages": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "ending_net_won": 846211043.242364,
+      "lifetime_peak_net_won": 5615050511.50679,
+      "last_settled_week": 239,
+      "observed_from_week": 240,
+      "fresh_title_run": false
+    },
+    "fresh_title_control": {
+      "candidate_commit": "b07ba44275fda44f478f074ec7c5269ae4a9f4cc",
+      "trace_sha256": "e5150fe423a6480ae60b01c3a9c38a6d5c3433ca41ba01e47ae442fd3989d346",
+      "engine_exit_code": 0,
+      "last_week": 240,
+      "ending": "sangchul_reckoning",
+      "m60": 58972768.4878861,
+      "terminal_net_won": 58972768.4878861,
+      "lifetime_peak_net_won": 1175222596.26036,
+      "terminal_receipt": {}
+    }
+  },
+  "trade_mania_reader_s91": {
+    "candidate_commit": "c44f108c9452d3c6ef2bc3ce766b4cce01a5048d",
+    "original_trace_sha256": "ae6374dc72ceab0be91c192cc51273b7f24810dcb55d3c6f34d1783e2deb7942",
+    "first_week_close_at_3bn": 129,
+    "autosave_sha256": "bba44bbe3c0d35384ba5072785cc3763d9576afa0fa5a7b088db726bd31fcf06",
+    "decision_receipts": [
+      {
+        "applied_sequence": 253.0,
+        "applied_tuple": {
+          "choice_index": 1.0,
+          "event_id": "arc_final_countdown",
+          "turn": 240.0
+        },
+        "choice_index": 1.0,
+        "event_id": "arc_final_countdown",
+        "expression": false,
+        "turn": 240.0
+      },
+      {
+        "applied_sequence": 254.0,
+        "applied_tuple": {
+          "choice_index": 0.0,
+          "event_id": "arc_final_week",
+          "turn": 240.0
+        },
+        "choice_index": 0.0,
+        "event_id": "arc_final_week",
+        "expression": false,
+        "turn": 240.0
+      }
+    ],
+    "ending_id": "jaehyuk_way",
+    "ending_net_won": 256544155.116762,
+    "last_settled_week": 239,
+    "lifetime_peak_net_won": 7564016260.0195,
+    "malformed_rejected": 5,
+    "pages": [
+      {
+        "page": 0,
+        "text_sha256": "99f06e59f4d2d52834dee6abf2446bfd121679de0598a61dc128511c5085b8bb"
+      },
+      {
+        "page": 1,
+        "text_sha256": "27032673d652362f694207d839f821a158247414802942a8206d84e2acad4c6b"
+      },
+      {
+        "page": 2,
+        "text_sha256": "64917a77a1a9380cf134b3d0a92d412166da2ef9c44dd42ca7b1920c06c24681"
+      },
+      {
+        "page": 3,
+        "text_sha256": "f98ca2fbe2c75d0ee334332fa14d392efdcb17b580d393cfa8b155d80ebf7950"
+      },
+      {
+        "page": 4,
+        "text_sha256": "9a4e60bdf535ca50e830cfea661e68db66ab796f3a876d3c6787a53df2953c02"
+      },
+      {
+        "page": 5,
+        "text_sha256": "3cdd9e86b7342610f5ebce70464debded46e26ba278d7ab29bb9dba7f0c630a3"
+      }
+    ],
+    "last_week_resume": {
+      "source_open_autosave_sha256": "2dea914c832549a3a806cc8d2cf63a567a302c8dc6891fd01a3ab1461cf9f3be",
+      "new_terminal_autosave_sha256": "c42baeb7b9e9da15953fca6464d8bf0a6fdb8705d18f350c2c8cedf03b2c6758",
+      "ending_id": "jaehyuk_way",
+      "pages": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "ending_net_won": 256544155.116762,
+      "lifetime_peak_net_won": 7564016260.0195,
+      "last_settled_week": 239,
+      "observed_from_week": 240,
+      "fresh_title_run": false
+    },
+    "fresh_title_control": {
+      "candidate_commit": "b07ba44275fda44f478f074ec7c5269ae4a9f4cc",
+      "trace_sha256": "f69f9c55eb58b6c48456f726f899c95fb19e091bb588636ff3167b61a1d6400a",
+      "engine_exit_code": 0,
+      "last_week": 239,
+      "ending": "jaehyuk_way",
+      "m60": null,
+      "terminal_net_won": 256544155.116762,
+      "lifetime_peak_net_won": 7564016260.0195,
+      "terminal_receipt": {
+        "autosave_sha256": "cfb96d9eb92e3239ec8a244d732de4913a9532bd17a8e371541f972d85b72d63",
+        "decision_receipts": [
+          {
+            "applied_sequence": 253.0,
+            "applied_tuple": {
+              "choice_index": 1.0,
+              "event_id": "arc_final_countdown",
+              "turn": 240.0
+            },
+            "choice_index": 1.0,
+            "event_id": "arc_final_countdown",
+            "expression": false,
+            "turn": 240.0
+          },
+          {
+            "applied_sequence": 254.0,
+            "applied_tuple": {
+              "choice_index": 0.0,
+              "event_id": "arc_final_week",
+              "turn": 240.0
+            },
+            "choice_index": 0.0,
+            "event_id": "arc_final_week",
+            "expression": false,
+            "turn": 240.0
+          }
+        ],
+        "ending_id": "jaehyuk_way",
+        "ending_net_won": 256544155.116762,
+        "last_settled_week": 239,
+        "lifetime_peak_net_won": 7564016260.0195
+      }
+    }
+  }
+}

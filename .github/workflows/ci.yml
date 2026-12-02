@@ -77,6 +77,24 @@ jobs:
         env:
           GANGNAM_AUDIT_ALLOW_KNOWN: "1"
         run: GODOT=/usr/local/bin/godot ./tools/audit.sh
+      - name: 공개 데모 새 게임에서 M06까지 패드·키보드 실제 입력
+        shell: bash
+        run: |
+          status=0
+          for route in "pad peek" "keyboard peek" "pad leave" "keyboard resume"; do
+            read -r device cafe <<< "$route"
+            log="story-demo-input-$device-$cafe.log"
+            python3 tools/run_story_demo_input.py "$device" --cafe "$cafe" > "$log" 2>&1 || status=1
+            tail -5 "$log"
+          done
+          exit "$status"
+      - name: 공개 체험판 입력과 실제 주차 기록 보존
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: story-demo-input-${{ github.run_attempt }}
+          path: story-demo-input-*.log
+          if-no-files-found: warn
       - name: SimRun 경제 시뮬 (240주 완주·정수 원장 검증)
         run: |
           mkdir -p "$RUNNER_TEMP/gangnam-simrun-home"

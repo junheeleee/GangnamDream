@@ -4433,7 +4433,7 @@ func _story_has_pending_fatal_state() -> bool:
 		or int(GameState.health) <= 0 \
 		or int(GameState.mental) <= 0 \
 		or GameState.get_total_asset_value() < -100_000_000.0 \
-		or int(GameState.addiction_tendency) >= 90
+		or GameState.addiction_ends_run()
 
 
 func _restoring_saved_result_phase() -> bool:
@@ -10204,7 +10204,7 @@ func _on_choice(idx: int):
 		return
 	var chapter5_finale_choice_transaction := not _read_only_replay \
 		and not expression_choice \
-		and CHAPTER5_FINALE_ROUTE.is_owned_event(current_event_id)
+		and GameState.chapter5_finale_is_owned_event(current_event_id)
 	if chapter5_finale_choice_transaction \
 			and not GameState.chapter5_finale_choice_available(
 				current_event_id, idx):

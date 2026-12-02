@@ -2163,6 +2163,24 @@ def validate_ui_parameterized_contract(
         money_owners.add(owner)
         if money_migrated_counts.get(owner, 0) != 2:
             errors.append(f"source: exact net worth and cash tooltip owner differs: {owner!r}")
+    # The full-story trading board renders exact won for outstanding debt,
+    # available credit and the next month's interest on that same debt.
+    bank_owner = ("scenes/TradingFloor.gd", "_refresh_bank_row")
+    bank_source = _gd_function_source(
+        (ROOT / bank_owner[0]).read_text(encoding="utf-8"), bank_owner[1]
+    )
+    if bank_source:
+        money_owners.add(bank_owner)
+        bank_calls = (
+            "var owed := LocaleManager.format_whole_won(roundi(principal))",
+            'var limit := LocaleManager.format_whole_won(roundi(GameState.get_loan_limit("bank")))',
+            "var interest := LocaleManager.format_whole_won(roundi(GameState.settle_cash(principal * rate)))",
+        )
+        bank_body = _normalize_gd_expression(bank_source)
+        if money_migrated_counts.get(bank_owner, 0) != len(bank_calls) or any(
+            bank_body.count(_normalize_gd_expression(call)) != 1 for call in bank_calls
+        ):
+            errors.append("source: bank principal, limit or settled interest whole-won owner differs")
     money_owners.update(MONTH_CASH_MONEY_OWNERS)
     errors.extend(_month_cash_money_errors(
         (ROOT / "scenes/MainGame.gd").read_text(encoding="utf-8"),

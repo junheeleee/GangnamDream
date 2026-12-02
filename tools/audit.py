@@ -690,7 +690,7 @@ EVENT_ROOT_KEYS = {"id", "title", "description", "category", "rarity", "weight",
                    "description_low_mental", "description_long_gosiwon",
                    "description_if_known", "description_memory_if_known",
                    "description_if_moral", "direction", "chapter5_causal_reads",
-                   "chapter5_finale_reads"}
+                   "chapter5_finale_reads", "r3_filing", "r3_terms_version"}
 EVENT_ROOT_KEYS.update({"year_scene_year", "timer_default_choice", "living_scene"})
 MORAL_PERCEPTION_KEYS = {"deep_black", "black", "gray", "white", "deep_white"}
 DIRECTION_KEYS = {"pace", "amb", "sting", "camera", "hold", "visual"}
@@ -910,6 +910,9 @@ def check_event_keys():
                 _check_chapter5_causal_reads(
                     e.get("chapter5_causal_reads"),
                     '%s  [%s].chapter5_causal_reads' % (rel(p), eid))
+            if "r3_filing" in e and (e["r3_filing"] not in ("self", "jiyeon")
+                                     or "property_contract_execution" not in e.get("tags", [])):
+                err('%s [%s] r3_filing must identify a self or limited Jiyeon property settlement' % (rel(p), eid))
             if "chapter5_finale_reads" in e:
                 _check_chapter5_finale_reads(
                     e.get("chapter5_finale_reads"),

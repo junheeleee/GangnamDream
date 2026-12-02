@@ -16,12 +16,16 @@ signal closed
 const MARKET := preload("res://systems/InvestmentSystem.gd")
 const FULL_STORY_FLOW := preload("res://systems/FullStoryFlow.gd")
 const LEDGER_PATH := "res://content/meta/trading_floor_ledger.json"
+const BANK_COPY := preload("res://locale/trading_bank.json")
+const BANK_STEP := FULL_STORY_FLOW.TRADING_SESSION.BANK_STEP
 const BUY_RATIOS := [0.10, 0.25, 0.50]
 const SELL_RATIOS := [0.25, 0.50, 1.0]
 static var _ledger_cache: Dictionary = {}
 
 var _orders_left: int = 0
 var _session_orders: Array[Dictionary] = []
+var _bank_borrowed := 0
+var _bank_repaid := 0
 var _entry_balance: float = 0.0
 var _focus_key: String = ""
 
@@ -47,6 +51,10 @@ var _close_button: Button
 var _trade_label: Label
 var _buy_row: HBoxContainer
 var _sell_row: HBoxContainer
+var _bank_row: HBoxContainer
+var _bank_terms: Label
+var _bank_borrow: Button
+var _bank_repay: Button
 var _toast: Label
 var _notice_timer: Timer
 
@@ -195,6 +203,17 @@ func _build_ui() -> void:
 	_sell_row.add_theme_constant_override("separation", 6)
 	orders.add_child(_sell_row)
 
+	_bank_row = HBoxContainer.new()
+	orders.add_child(_bank_row)
+	_bank_terms = Label.new()
+	_bank_terms.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_bank_terms.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_font_for(_bank_terms)
+	UIStyle.override_font_size(_bank_terms, "font_size", 12)
+	_bank_row.add_child(_bank_terms)
+	_bank_borrow = _bank_step_button(true)
+	_bank_repay = _bank_step_button(false)
+
 	# ── 자산 목록 (스크롤) ──
 	var list_head := Label.new()
 	list_head.text = _tr("──  종목  ──  (눌러서 선택)", "──  Assets  ──  (click to select)")
@@ -247,6 +266,8 @@ func open() -> void:
 	_toast.hide()
 	_entry_balance = float(GameState.money)
 	_session_orders.clear()
+	_bank_borrowed = 0
+	_bank_repaid = 0
 	_orders_left = int(ledger().get("orders_per_session", 3))
 	var ids := _asset_ids()
 	if _selected == "" or not ids.has(_selected):
@@ -287,9 +308,11 @@ func get_session_summary() -> Dictionary:
 		"trades": _session_orders.size(),
 		"net": float(round(float(GameState.money) - _entry_balance)),
 	}
-	if not _session_orders.is_empty():
+	if not _session_orders.is_empty() or _bank_borrowed + _bank_repaid > 0:
 		summary["trade_book"] = FULL_STORY_FLOW.TRADING_SESSION.closing(
 			_session_orders, GameState.portfolio, GameState.market_prices)
+		if _bank_borrowed + _bank_repaid > 0:
+			summary["trade_book"]["bank"] = {"borrowed_won": _bank_borrowed, "repaid_won": _bank_repaid}
 	return summary
 
 func orders_left() -> int:
@@ -355,6 +378,66 @@ func _make_focusable(control: Control, key: String) -> void:
 			control.grab_focus())
 	control.focus_entered.connect(func(): _focus_key = key)
 
+func _bank_step_button(borrowing: bool) -> Button:
+	var button := Button.new()
+	_style_btn(button, "#162436", "#4d6887")
+	_make_focusable(button, "bank:borrow" if borrowing else "bank:repay")
+	button.pressed.connect(transact_bank_step.bind(borrowing))
+	_bank_row.add_child(button)
+	return button
+
+
+func _bank_copy(key: String, fallback: String, values: Dictionary) -> String:
+	var authored := str(BANK_COPY.data[key].get(LocaleManager.language, ""))
+	return fallback if authored.is_empty() else authored.format(values)
+
+
+func _can_transact_bank_step(borrowing: bool) -> bool:
+	var owed := float(GameState.loans.get("bank", 0))
+	if borrowing:
+		return owed + BANK_STEP <= GameState.get_loan_limit("bank")
+	return owed >= BANK_STEP and GameState.money >= BANK_STEP
+
+
+func transact_bank_step(borrowing: bool) -> bool:
+	if not visible or not FULL_STORY_FLOW.is_full_run() or not _can_transact_bank_step(borrowing):
+		return false
+	if borrowing:
+		if not GameState.borrow("bank", BANK_STEP):
+			return false
+		_bank_borrowed += BANK_STEP
+	else:
+		if not GameState.repay("bank", BANK_STEP):
+			return false
+		_bank_repaid += BANK_STEP
+	_refresh()
+	return true
+
+
+func _refresh_bank_row() -> void:
+	_bank_row.visible = FULL_STORY_FLOW.is_full_run()
+	if not _bank_row.visible:
+		return
+	var principal := float(GameState.loans.get("bank", 0))
+	var rate := GameState.get_loan_rate("bank")
+	var amount: String = GameState.format_money(BANK_STEP)
+	var product_name := GameState.get_loan_name("bank")
+	var owed := LocaleManager.format_whole_won(roundi(principal))
+	var limit := LocaleManager.format_whole_won(roundi(GameState.get_loan_limit("bank")))
+	var interest := LocaleManager.format_whole_won(roundi(GameState.settle_cash(principal * rate)))
+	var terms := _tr("%s — 월 이자 %.2f%% (연 %.1f%%)", "%s — Monthly %.2f%% (Annual %.1f%%)") % [product_name, rate * 100.0, rate * 1200.0]
+	terms += _tr("  잔액 %s / 한도 %s", "  Balance %s / Limit %s") % [owed, limit]
+	terms += _tr("  (월 이자 %s)", "  (Monthly interest %s)") % interest
+	_bank_terms.text = _bank_copy("trading.bank.terms", terms, {
+		"name": product_name, "principal": owed, "limit": limit, "annual_rate": "%.1f%%" % (rate * 1200.0), "interest": interest})
+	_bank_borrow.text = _bank_copy("trading.bank.borrow", "+" + amount, {"amount": amount})
+	_bank_repay.text = _bank_copy("trading.bank.repay", "−" + amount, {"amount": amount})
+	_bank_borrow.disabled = not _can_transact_bank_step(true)
+	_bank_repay.disabled = not _can_transact_bank_step(false)
+	for button in [_bank_borrow, _bank_repay]:
+		button.focus_mode = Control.FOCUS_NONE if button.disabled else Control.FOCUS_ALL
+
+
 func _enabled_order_buttons(row: HBoxContainer) -> Array[Button]:
 	var buttons: Array[Button] = []
 	for child in row.get_children():
@@ -363,29 +446,27 @@ func _enabled_order_buttons(row: HBoxContainer) -> Array[Button]:
 	return buttons
 
 func _wire_order_focus(first_asset: Button) -> void:
-	var buys := _enabled_order_buttons(_buy_row)
-	var sells := _enabled_order_buttons(_sell_row)
-	var first_order: Button = first_asset
-	var last_order: Button = _close_button
-	for row in [buys, sells]:
-		for i in range(row.size()):
-			var button: Button = row[i]
-			if first_order == first_asset:
-				first_order = button
-			if i == 0:
-				last_order = button
-			button.focus_neighbor_left = button.get_path_to(row[maxi(0, i - 1)])
-			button.focus_neighbor_right = button.get_path_to(row[mini(row.size() - 1, i + 1)])
-	for i in range(buys.size()):
-		var down: Button = first_asset if sells.is_empty() else sells[mini(i, sells.size() - 1)]
-		buys[i].focus_neighbor_top = buys[i].get_path_to(_close_button)
-		buys[i].focus_neighbor_bottom = buys[i].get_path_to(down)
-	for i in range(sells.size()):
-		var up: Button = _close_button if buys.is_empty() else buys[mini(i, buys.size() - 1)]
-		sells[i].focus_neighbor_top = sells[i].get_path_to(up)
-		sells[i].focus_neighbor_bottom = sells[i].get_path_to(first_asset)
-	_close_button.focus_neighbor_bottom = _close_button.get_path_to(first_order)
-	first_asset.focus_neighbor_top = first_asset.get_path_to(last_order)
+	var rows: Array = [[_close_button]]
+	for row in [_buy_row, _sell_row, _bank_row]:
+		if not row.visible:
+			continue
+		var buttons := _enabled_order_buttons(row)
+		if not buttons.is_empty():
+			rows.append(buttons)
+	rows.append([first_asset])
+	for r in range(rows.size()):
+		var buttons: Array = rows[r]
+		for i in buttons.size():
+			var button: Button = buttons[i]
+			if r > 0:
+				var above: Array = rows[r - 1]
+				button.focus_neighbor_top = button.get_path_to(above[mini(i, above.size() - 1)])
+			if r < rows.size() - 1:
+				var below: Array = rows[r + 1]
+				button.focus_neighbor_bottom = button.get_path_to(below[mini(i, below.size() - 1)])
+			if r > 0 and r < rows.size() - 1:
+				button.focus_neighbor_left = button.get_path_to(buttons[maxi(0, i - 1)])
+				button.focus_neighbor_right = button.get_path_to(buttons[mini(buttons.size() - 1, i + 1)])
 
 func _restore_focus() -> void:
 	if not visible:
@@ -509,6 +590,7 @@ func _refresh() -> void:
 
 	# 거래 컨트롤
 	_build_trade_controls(cash, qty, price, ap)
+	_refresh_bank_row()
 
 	# 자산 목록
 	for c in _list_box.get_children():

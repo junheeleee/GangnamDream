@@ -2770,6 +2770,10 @@
       "tool": "tools/chapter5_finale_route_audit.py --self-test",
       "why": "5장 M56~M60 11루트·30선택·active 9/24·경제 비실행·tamper mutation 자체 검사",
       "paths": [
+        "content/meta/r3_story.json",
+        "content/events_ja/**",
+        "content/events_zh-CN/**",
+        "content/events_zh-TW/**",
         "autoloads/GameState.gd",
         "autoloads/SaveManager.gd",
         "content/events/**",
@@ -2805,6 +2809,10 @@
       "tool": "tools/chapter5_finale_route_audit.py",
       "why": "M56~M60 safe-no-execution direct ingress·exact receipt/read identity·W240 signature→outbound·ending one-shot 계약",
       "paths": [
+        "content/meta/r3_story.json",
+        "content/events_ja/**",
+        "content/events_zh-CN/**",
+        "content/events_zh-TW/**",
         "autoloads/GameState.gd",
         "autoloads/SaveManager.gd",
         "content/events/**",
@@ -4909,6 +4917,20 @@
       ]
     },
     {
+      "tool": "tools/R3PropertyFinanceCheck.tscn",
+      "godot": true,
+      "why": "844 F4 실제 계약금·잔금과 한도 경계, 몰취·등기·저장 재개 회계",
+      "paths": [
+        "systems/R3PropertySettlement.gd",
+        "systems/CapitalLadderCredit.gd",
+        "content/meta/capital_credit_providers.json",
+        "autoloads/GameState.gd",
+        "content/events/arc_pre_ending.json",
+        "tools/R3PropertyFinanceCheck.gd",
+        "tools/R3PropertyFinanceCheck.tscn"
+      ]
+    },
+    {
       "tool": "tools/CapitalProviderCheck.tscn",
       "godot": true,
       "why": "835 3칸: 실원장·공동채무 한도·브릿지 수락과 저장 복구 확인",
@@ -5281,6 +5303,32 @@
         "locale/ui_ja.json",
         "locale/ui_zh-CN.json",
         "locale/ui_zh-TW.json"
+      ]
+    },
+    {
+      "tool": "tools/R3PropertyStoryCheck.tscn",
+      "godot": true,
+      "why": "W235 계약금·W240 등기 및 몰취를 저장 전후 재현",
+      "paths": [
+        "autoloads/GameState.gd",
+        "systems/R3PropertySettlement.gd",
+        "systems/FullStoryFlow.gd",
+        "content/meta/r3_story.json",
+        "tools/R3PropertyStoryCheck.gd",
+        "tools/R3PropertyStoryCheck.tscn"
+      ]
+    },
+    {
+      "tool": "tools/R3PropertyFinanceCheck.tscn",
+      "godot": true,
+      "why": "W235 계약금·W240 등기 및 몰취를 저장 전후 재현",
+      "paths": [
+        "autoloads/GameState.gd",
+        "systems/R3PropertySettlement.gd",
+        "systems/FullStoryFlow.gd",
+        "content/meta/r3_story.json",
+        "tools/R3PropertyFinanceCheck.gd",
+        "tools/R3PropertyFinanceCheck.tscn"
       ]
     }
   ]

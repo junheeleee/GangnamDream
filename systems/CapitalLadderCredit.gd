@@ -21,25 +21,46 @@ static func bridge_offer(spec: Dictionary, reads: Variant, offer: Dictionary) ->
 		documents.append_array(receipt.get("document_ids", []))
 	if not documents.has(spec.get("offer_document")):
 		return 0
-	for entry in reads:
-		if entry is Dictionary and entry.get("event_id") == spec.get("introduction_event") \
-				and entry.get("choice_index") == spec.get("introduction_choice"):
-			return int(spec["limit_won"])
-	return 0
+	var signed := applied_read(reads, str(spec["introduction_event"]), int(spec["introduction_week"]), int(spec["introduction_choice"]))
+	return int(spec["limit_won"]) if not signed.is_empty() else 0
 
 
-static func bridge_accepted(spec: Dictionary, offer: Dictionary) -> bool:
-	if not spec.get("acceptance_receipt") is String or str(spec["acceptance_receipt"]).is_empty():
-		return false
-	for receipt in offer.get("receipts", []):
-		if receipt.get("receipt_id") == spec["acceptance_receipt"]:
-			return true
-	return false
+static func is_execution_choice(spec: Dictionary, event_id: String, choice: int, week: int) -> bool:
+	return week == int(spec["execution_week"]) and choice == int(spec["execution_choice"]) \
+		and event_id in spec["execution_events"]
 
 
-static func signed_terms(spec: Dictionary, receipt: Dictionary, week: int) -> Dictionary:
+static func bridge_accepted(spec: Dictionary, event_id: String, proof: Dictionary, week: int) -> bool:
+	return proof.get("event_id") == event_id and proof.get("turn") == week \
+		and proof.get("choice_index") == spec["execution_choice"] \
+		and proof.get("document_id") == spec["execution_document"] \
+		and proof.get("receipt_id") == spec["acceptance_receipt"] \
+		and is_execution_choice(spec, event_id, int(spec["execution_choice"]), week)
+
+
+static func applied_read(entries: Array, event_id: String, week: int, choice: int) -> Dictionary:
+	for entry in entries:
+		if not entry is Dictionary or entry.get("event_id") != event_id \
+				or entry.get("turn") != week or entry.get("choice_index") != choice \
+				or entry.get("expression", true) != false:
+			continue
+		var actual: Variant = entry.get("applied_tuple")
+		var sequence: Variant = entry.get("applied_sequence")
+		if not actual is Dictionary or not (sequence is int or sequence is float) \
+				or not is_finite(float(sequence)) or sequence != floorf(float(sequence)) or sequence <= 0:
+			continue
+		if actual.get("turn") == week and actual.get("event_id") == event_id \
+				and actual.get("choice_index") == choice:
+			return entry
+	return {}
+
+
+static func signed_terms(spec: Dictionary, receipt: Dictionary, week: int, flags: Dictionary = {}) -> Dictionary:
 	if spec.get("event") == null or receipt.get("event_id") != spec["event"]:
 		return {}
+	for closure in spec.get("separation_flags", []):
+		if flags.get(closure, false):
+			return {}
 	for field in ["joint_limit_won", "valid_through_week"]:
 		var number: Variant = spec.get(field)
 		if not (number is int or number is float) or not is_finite(float(number)) \
@@ -53,6 +74,10 @@ static func signed_terms(spec: Dictionary, receipt: Dictionary, week: int) -> Di
 		return {}
 	if week < int(receipt.get("turn", 241)) or week > int(spec["valid_through_week"]):
 		return {}
+	if spec.get("ledger") == "full_story_read":
+		if applied_read([receipt], str(spec["event"]), int(spec["week"]), int(spec["choice"])).is_empty():
+			return {}
+		return {"actor": spec["actor"], "income": int(income), "limit": int(spec["joint_limit_won"])}
 	var actors: Dictionary = receipt.get("actor_bindings", receipt.get("actors", {}))
 	if actors.get("consenter", actors.get("protected_person")) != spec.get("actor"):
 		return {}

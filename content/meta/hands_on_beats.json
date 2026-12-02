@@ -126,7 +126,7 @@
   {
     "id": "cafe_listen_01_hold",
     "event_id": "cafe_listen_01",
-    "month": null,
+    "month": 3,
     "hook": "before_choices",
     "choices": [
       0

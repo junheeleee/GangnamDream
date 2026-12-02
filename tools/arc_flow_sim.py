@@ -150,7 +150,7 @@ CHAPTER5_FINALE_DIRECT_SOURCE_OK = all((
     in chapter5_finale_route_source,
     "GameState.chapter5_finale_next_event_for_turn()"
     in chapter5_finale_route_source,
-    "CHAPTER5_FINALE_ROUTE.is_owned_event(event_id)"
+    "GameState.chapter5_finale_is_owned_event(event_id)"
     in chapter5_finale_route_source,
     "_go_story_mode([event_id], keep_cover)"
     in chapter5_finale_route_source,

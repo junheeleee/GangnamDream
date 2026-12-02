@@ -5,7 +5,11 @@
     "introduction_choice": 0,
     "offer_event": "arc_y5_final_offer",
     "offer_document": "Y5-FINAL-OFFER-7P",
-    "acceptance_receipt": null,
+    "execution_week": 235,
+    "execution_choice": 0,
+    "execution_events": ["arc_y5_contract_execution_property", "arc_y5_contract_execution_property_jiyeon_filing"],
+    "execution_document": "GD-P25-R3",
+    "acceptance_receipt": "r3_deposit_execution_accepted",
     "limit_won": 100000000,
     "label": {"ko": "", "en": "", "ja": "", "zh-CN": "", "zh-TW": ""}
   },
@@ -16,19 +20,24 @@
       "event": "arc_y5_room_consent_receipt",
       "receipt": "m55_handwritten_scope_original_separate_custody",
       "document": "DAEUN-HANDWRITTEN-CONSENT",
-      "monthly_income_won": null,
-      "joint_limit_won": null,
-      "valid_through_week": null
+      "separation_flags": ["daeun_let_her_go", "daeun_breakup_accepted", "daeun_breakup_begged", "daeun_divorced"],
+      "monthly_income_won": 2800000,
+      "joint_limit_won": 200000000,
+      "valid_through_week": 240
     },
     {
       "actor": "jiyeon",
-      "ledger": "filing",
-      "event": null,
-      "receipt": null,
-      "document": null,
-      "monthly_income_won": null,
-      "joint_limit_won": null,
-      "valid_through_week": null
+      "ledger": "full_story_read",
+      "event": "arc_y5_room_consent_receipt_jiyeon",
+      "week": 220,
+      "filing_event": "arc_y5_name_on_line_jiyeon",
+      "filing_choice": 1,
+      "filing_week": 227,
+      "choice": 0,
+      "separation_flags": ["jiyeon_left", "jiyeon_beautifully_apart"],
+      "monthly_income_won": 4200000,
+      "joint_limit_won": 300000000,
+      "valid_through_week": 240
     }
   ]
 }

@@ -19,6 +19,7 @@ func _run() -> void:
 	Engine.time_scale = 4.0
 	var chapter := int(OS.get_environment("HANDS_ON_QA_CHAPTER"))
 	var lang := OS.get_environment("HANDS_ON_QA_LANGUAGE")
+	var selected_row := OS.get_environment("HANDS_ON_QA_ROW")
 	var langs := [lang] if not lang.is_empty() else ["ko", "en", "ja", "zh-CN", "zh-TW"]
 	for language in langs:
 		LocaleManager.set_language(language)
@@ -26,12 +27,16 @@ func _run() -> void:
 			_device = device
 			for row: Dictionary in RULES.data:
 				var year := ceili(float(row.month if row.month != null else 1) / 12.0)
-				if chapter != 0 and year != chapter:
+				if (chapter != 0 and year != chapter) or (not selected_row.is_empty() and row.id != selected_row):
 					continue
 				await _case(row)
 				if _failed:
 					get_tree().quit(1)
 					return
+	if _cases == 0:
+		push_error("HANDS_ON_CHECK_FAIL no matching rows")
+		get_tree().quit(1)
+		return
 	for player in [BGMPlayer, AudioManager]:
 		for audio in player.get_children():
 			if audio is AudioStreamPlayer:
@@ -53,6 +58,9 @@ func _case(row: Dictionary) -> void:
 		{"turn": GameState.turn, "event_id": row.event_id, "choice_index": 0}
 	]
 	GameState.pending_story_queue = ["story_prologue_dad", "story_prologue_dad"]
+	if row.id == "cafe_listen_01_hold":
+		GameState.pending_story_queue = [row.event_id]
+		GameState.event_log.clear()
 	GameState.story_return_scene = "res://scenes/MainGame.tscn"
 	_story = load("res://scenes/StoryMode.tscn").instantiate()
 	add_child(_story)
@@ -74,8 +82,10 @@ func _case(row: Dictionary) -> void:
 		var held: Button
 		for button in (_story.get("_choice_box") as VBoxContainer).find_children("*", "Button", true, false):
 			if button.has_meta("hold_choice_seconds"):
+				if held != null or int(button.get_meta("choice_index", -1)) != index:
+					_fail(row, "unexpected held choice")
+					return
 				held = button
-				break
 		if held == null:
 			_fail(row, "held choice missing")
 			return
@@ -86,6 +96,10 @@ func _case(row: Dictionary) -> void:
 		if bool(_story.get("_showing_choices")):
 			_fail(row, "held choice did not commit")
 			return
+		if row.id == "cafe_listen_01_hold":
+			await _check_cafe_folder_resume(row)
+			if _failed:
+				return
 	else:
 		match row.hook:
 			"before_choices": _story.call("_show_choices")
@@ -109,6 +123,36 @@ func _case(row: Dictionary) -> void:
 		_story.queue_free()
 	await get_tree().process_frame
 	await get_tree().process_frame
+
+
+func _check_cafe_folder_resume(row: Dictionary) -> void:
+	var context: Dictionary = _story.build_save_resume_context()
+	var folder: TextureRect = _story.get("_bg_img")
+	if context.get("phase") != "result" or context.get("pending_follow_up") != "cafe_peek_01" \
+			or context.get("pending_result_choice_index") != 0 or folder.texture == null \
+			or folder.texture.resource_path != row.params.result_art or GameState.event_log.size() != 1:
+		_fail(row, "opening the folder did not commit the localized result and close-up")
+		return
+	if not SaveManager.save_game(7, context):
+		_fail(row, "could not save the folder result")
+		return
+	_story.queue_free()
+	await get_tree().process_frame
+	GameState.start_new_game()
+	if not SaveManager.load_game(7):
+		_fail(row, "could not reload the folder result")
+		return
+	_story = load("res://scenes/StoryMode.tscn").instantiate()
+	add_child(_story)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	folder = _story.get("_bg_img")
+	if not _story.get("_pending_after_result") or _story.get("_pending_follow_up") != "cafe_peek_01" \
+			or folder.texture == null or folder.texture.resource_path != row.params.result_art \
+			or GameState.event_log.size() != 1:
+		_fail(row, "restoring the folder result lost its image/continuation or repeated the receipt")
+		return
+	print("CAFE_FOLDER_RESULT_RESUME_OK lang=%s device=%s choice=0 receipts=1" % [LocaleManager.language, _device])
 
 
 func _operate(beat: Control, row: Dictionary) -> void:

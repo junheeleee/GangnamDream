@@ -271,6 +271,14 @@
     {
       "kind": "background",
       "ids": [
+        "gangnam_night"
+      ],
+      "relative_path": "backgrounds/demo_presence/gangnam_night.jpg",
+      "resolution": "1280x800"
+    },
+    {
+      "kind": "background",
+      "ids": [
         "street_rainy_bus_stop_wallet"
       ],
       "relative_path": "backgrounds/demo_presence/street_rainy_bus_stop_wallet.jpg",
@@ -354,14 +362,6 @@
         "gangnam_day"
       ],
       "relative_path": "backgrounds/gangnam_day.png",
-      "resolution": "1280x800"
-    },
-    {
-      "kind": "background",
-      "ids": [
-        "gangnam_night"
-      ],
-      "relative_path": "backgrounds/gangnam_night_street.png",
       "resolution": "1280x800"
     },
     {

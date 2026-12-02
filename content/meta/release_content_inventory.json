@@ -270,10 +270,10 @@
     "registry_external_source_raster_assets": 79,
     "registry_external_packaged_raster_assets": 71,
     "source_only_gdignored_raster_assets": 8,
-    "registry_external_raster_paths_sha256": "4d1e72166f9563014e4503fa527ab053c3f07eed91b1480b8fca5ade723c2d20",
-    "registry_external_raster_content_sha256": "01577e53913216c8338f0234996153f3b4097ed8e1bba0b06b213a24a6da1630",
-    "registry_external_packaged_paths_sha256": "5eeac5c82b53abce0221b84bd5b742b6cebc5340c7928b94b0cbc71344a4b6e3",
-    "registry_external_packaged_content_sha256": "8ff7ed8d25af4c705121b87d5aa8bcfb716bbe63d93479966b3038c2a29043e9",
+    "registry_external_raster_paths_sha256": "492920150782e05f55c2fbdad6f917e3eb1c15742b2f6c11a7af4c09618f29ce",
+    "registry_external_raster_content_sha256": "42b05c2d6d01e6d77350daa8b81856e0c42ced7cbcce56c8af4d48e177931cfc",
+    "registry_external_packaged_paths_sha256": "4c9dbcd28fb5d71229931061721184a1f4d7f2cc763bf1c1322c7e75b08f47db",
+    "registry_external_packaged_content_sha256": "4c85b143b7ab753323944e72d0f20a2c89fac790c71b41de61172444bc3e37d3",
     "source_only_gdignored_paths_sha256": "f53a4433d398f59a1f71b77af81a840587083f9eca7a7d89ba4d6b1e46dfb2a4",
     "audio_source_assets": 154
   },
@@ -434,20 +434,13 @@
         ]
       },
       {
-        "id": "demo_presence_gangnam_candidate",
-        "packaged": true,
-        "review": "Claude 844 답변 5절의 비 반려를 반영해 기존 프로젝트 배경을 레퍼런스로 ImageGen에서 다시 제작했다. 보도·차로가 마른 밤거리임을 화면에서 확인했다. 채택 판정까지 후보로 보관한다.",
-        "paths": [
-          "assets/backgrounds/demo_presence/gangnam_night.jpg"
-        ]
-      },
-      {
         "id": "retained_pre_844_backgrounds",
         "packaged": true,
-        "review": "Claude가 승인한 주민센터·아버지 집·빗속 정류장 이미지가 기존 등록부의 세 ID를 이어받았다. 예전 원본도 프로젝트에 남아 패키지에 들어가므로 출시 검수 범위에 포함한다. 기존 미술 원장의 검수 이력은 7bc6a7f4에서 확인할 수 있다.",
+        "review": "승인된 주민센터·아버지 집·빗속 정류장·마른 강남 밤거리로 등록부를 교체했다. 패키지에 포함되는 이전 배경 네 장을 함께 검수한다.",
         "paths": [
           "assets/backgrounds/community_center.png",
           "assets/backgrounds/family_living_room.png",
+          "assets/backgrounds/gangnam_night_street.png",
           "assets/backgrounds/seoul_bus_stop_wallet.png"
         ]
       }

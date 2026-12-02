@@ -60,6 +60,7 @@ func _ready() -> void:
 			push_error(
 				"SimRun cash checkpoint drift at Week %d: expected=%s actual=%s"
 				% [checkpoint, str(expected), str(actual)])
+	await preload("res://tools/AudioMixClock.gd").stop_and_drain(get_tree())
 	if _cash_invariant_failures > 0:
 		get_tree().quit(1)
 		return

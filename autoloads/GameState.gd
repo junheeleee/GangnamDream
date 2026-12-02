@@ -18,6 +18,7 @@ const INITIAL_SETTLEMENT_SUBSIDY := 300_000.0
 const STAT_THRESHOLDS: Array = [30, 50, 70]
 const MONTH_CASH_RECALL := preload("res://systems/MonthCashRecall.gd")
 const PHONE_SYSTEM := preload("res://systems/PhoneSystem.gd")
+const R3_PROPERTY := preload("res://systems/R3PropertySettlement.gd")
 const CAPITAL_CREDIT := preload("res://systems/CapitalLadderCredit.gd")
 const CHAPTER5_CAUSAL_ROUTE := preload("res://systems/Chapter5CausalRoute.gd")
 const CHAPTER5_FINALE_ROUTE := preload("res://systems/Chapter5FinaleRoute.gd")
@@ -211,6 +212,7 @@ var core_loop_v2_state: Dictionary = {}
 var chapter5_causal_state: Dictionary = CHAPTER5_CAUSAL_ROUTE.default_state()
 # M56-M60의 안전 결말은 앞선 투자 문서 선택, 아버지의 확인 가능한 상태,
 # 마지막 아홉 결정을 한 원장에 묶는다. 돈·AP·실제 엔딩 판정은 소유하지 않는다.
+var r3_property_settlement: Dictionary = {}
 var chapter5_finale_state: Dictionary = CHAPTER5_FINALE_ROUTE.default_state()
 # 휴대폰은 기종이나 앱 상태를 저장하지 않는다. 이 사전은 폐기된 기종 구매를
 # schema 3에서 한 번 정산했다는 이관 원장만 소유한다.
@@ -619,8 +621,138 @@ func _chapter5_finale_father_snapshot() -> Dictionary:
 		"contact_mode": contact_mode,
 	}
 
+## The W235 tender and W240 signature replace the nontransaction receipt.
+## The ordered payment pair is published together with its authored outcomes.
+const R3_STORY = preload("res://content/meta/r3_story.json")
+const R3_DECLINE := "r3_story_declined_event"
+const R3_READS := "r3_story_receipts"
+const R3_CONSUMED := "r3_story_ending_consumed"
+
+func _r3_story_event(event_id: String) -> bool:
+	var ids: Dictionary = R3_STORY.data
+	return event_id in ids.deposit.values() or event_id in ids.signature.values() \
+		or event_id in ids.father.values() or event_id in [ids.forfeited, ids.guarantee] \
+		or (event_id == ids.outbound and _r3_paid_story())
+
+func _r3_pair_released(filing: String) -> bool:
+	var ids: Dictionary = R3_STORY.data
+	if not ids.deposit.has(filing):
+		return false
+	for id in [ids.deposit[filing], ids.signature[filing], ids.forfeited, ids.guarantee, ids.father.alive, ids.father.passed]:
+		var row: Dictionary = DataRegistry.find_event(id)
+		if row.is_empty() or "author_only" in row.get("tags", []) or row.get("r3_terms_version") != 1:
+			return false
+	return not DataRegistry.find_event(ids.outbound).is_empty()
+
+func _r3_paid_story() -> bool:
+	return r3_property_settlement.get("status", "") in ["deposit_paid", "registered", "forfeited"]
+
+func _r3_final_event(week: int, original: String) -> String:
+	var ids: Dictionary = R3_STORY.data
+	if _r3_paid_story():
+		var filing: String = r3_property_settlement.filing
+		var reads: Dictionary = flags.get(R3_READS, {})
+		if week != turn or not _r3_pair_released(filing):
+			return ""
+		if week == 238 and not reads.has("238"):
+			return str(ids.guarantee)
+		if week == 239 and reads.has("238") and not reads.has("239"):
+			var father: String = reads.get("father_life", "")
+			return str(ids.father.get(father, ""))
+		if week == 240 and reads.has("239"):
+			if r3_property_settlement.status == "deposit_paid":
+				return R3_PROPERTY.signature_id(filing, str(r3_closing_quote().get("status", "")))
+			if not reads.has("outbound"):
+				return str(ids.outbound)
+		return ""
+	if week == 235 and week == turn and not flags.has(R3_DECLINE):
+		var filing := r3_property_filing()
+		if (original == ids.notice or (filing == "jiyeon" and original.is_empty())) and _r3_pair_released(filing):
+			var event_id: String = ids.deposit[filing]
+			if not r3_deposit_quote(event_id, filing).is_empty():
+				return event_id
+	return original
+
+func _r3_story_receipt(event_id: String, index: int, week: int) -> bool:
+	if week == 235:
+		if index == 0:
+			return _r3_paid_story() and r3_property_settlement.event_id == event_id
+		var decline: Dictionary = flags.get(R3_DECLINE, {})
+		return decline.get("event_id") == event_id and decline.get("choice_index") == index
+	var ids: Dictionary = R3_STORY.data
+	var reads: Dictionary = flags.get(R3_READS, {})
+	var key := "outbound" if week == 240 and event_id == ids.outbound else str(week)
+	var read: Dictionary = reads.get(key, {})
+	if read.get("event_id") == event_id and read.get("choice_index") == index:
+		return true
+	var closing: Dictionary = r3_property_settlement.get("closing", {})
+	return week == 240 and closing.get("event_id") == event_id and closing.get("choice_index") == index
+
+## Only the ordered choices actually applied to the run can restore an R3
+## continuation. A cached flag alone must never skip the father or outbound.
+func _restore_r3_story_reads() -> void:
+	var ids: Dictionary = R3_STORY.data
+	if not _r3_paid_story():
+		flags.erase(R3_READS)
+		flags.erase(R3_CONSUMED)
+		var decline: Variant = flags.get(R3_DECLINE)
+		if not decline is Dictionary or decline.get("event_id") not in ids.deposit.values() \
+				or (decline.get("choice_index") != 1 and decline.get("choice_index") != 2) \
+				or not R3_PROPERTY._has_applied(
+					event_log, decline.event_id, 235, int(decline.choice_index)):
+			flags.erase(R3_DECLINE)
+		return
+	flags.erase(R3_DECLINE)
+	var father: Dictionary = chapter5_finale_entry_snapshot().get("father", _chapter5_finale_father_snapshot())
+	var restored := {"father_life": father.life}
+	var stages := [[235, r3_property_settlement.event_id], [238, ids.guarantee],
+		[239, ids.father[father.life]]]
+	if r3_property_settlement.status != "deposit_paid":
+		stages.append([240, r3_property_settlement.closing.event_id])
+		stages.append([240, ids.outbound])
+	var cursor := 0
+	for item in event_log:
+		if cursor == stages.size():
+			break
+		if not item is Dictionary or item.get("turn") != stages[cursor][0] or item.get("event_id") != stages[cursor][1]:
+			continue
+		var index: Variant = item.get("choice_index")
+		if typeof(index) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(index)) or index != floori(index):
+			continue
+		var event: Dictionary = DataRegistry.find_event(item.event_id)
+		if index < 0 or index >= event.get("choices", []).size() or (cursor == 0 and index != 0):
+			continue
+		if cursor in [1, 2, 4]:
+			var key := "outbound" if cursor == 4 else str(int(item.turn))
+			restored[key] = {"event_id": item.event_id, "choice_index": int(index)}
+		cursor += 1
+	flags[R3_READS] = restored
+	if not restored.has("outbound"):
+		flags.erase(R3_CONSUMED)
+
+func _r3_record_story_choice(event_id: String, index: int) -> Dictionary:
+	if _r3_story_receipt(event_id, index, turn):
+		return {"ok": true, "idempotent": true}
+	if not chapter5_finale_choice_available(event_id, index) or not _r3_applied_choice(event_id, index):
+		return {"ok": false}
+	if turn == 235:
+		if index == 0:
+			if not commit_r3_deposit(event_id, r3_property_filing()):
+				return {"ok": false}
+			var father: Dictionary = chapter5_finale_entry_snapshot().get("father", _chapter5_finale_father_snapshot())
+			flags[R3_READS] = {"father_life": father.life}
+			return {"ok": true}
+		flags[R3_DECLINE] = {"event_id": event_id, "choice_index": index}
+		return {"ok": true}
+	var ids: Dictionary = R3_STORY.data
+	if turn == 240 and event_id != ids.outbound:
+		return {"ok": commit_r3_closing(event_id, index)}
+	var key := "outbound" if turn == 240 else str(turn)
+	flags[R3_READS][key] = {"event_id": event_id, "choice_index": index}
+	return {"ok": true}
+
 func chapter5_finale_is_owned_event(event_id: String) -> bool:
-	return CHAPTER5_FINALE_ROUTE.is_owned_event(event_id)
+	return CHAPTER5_FINALE_ROUTE.is_owned_event(event_id) or _r3_story_event(event_id)
 
 func prepare_chapter5_finale_route_entry() -> bool:
 	# Once either profile is locked, later asset/relationship movement cannot
@@ -687,11 +819,8 @@ func chapter5_finale_entry_snapshot() -> Dictionary:
 	return CHAPTER5_FINALE_ROUTE.entry_snapshot(chapter5_finale_state)
 
 ## Read the existing R3 quote and M57 filing without treating either as a payment.
-## A paid deposit, cancellation refund and assignment settlement need separate
-## producers. A paper right is not the gangnam_share trading instrument.
+## The quoted amount is not a payment. Only the W235 settlement receipt owns it.
 func chapter5_property_closing_facts() -> Dictionary:
-	const PRICE_KRW := 2_580_000_000
-	const QUOTED_DEPOSIT_KRW := 258_000_000
 	var cover := chapter5_causal_receipt_snapshot("arc_y5_contract_cover_investment")
 	if cover.is_empty():
 		return {}
@@ -709,31 +838,145 @@ func chapter5_property_closing_facts() -> Dictionary:
 	var available := floori(get_available_cash())
 	return {
 		"document_id": "GD-P25-R3",
-		"price_krw": PRICE_KRW,
-		"quoted_deposit_krw": QUOTED_DEPOSIT_KRW,
-		"balance_if_deposit_fully_paid_krw": PRICE_KRW - QUOTED_DEPOSIT_KRW,
+		"price_krw": R3_PROPERTY.PRICE,
+		"quoted_deposit_krw": R3_PROPERTY.DEPOSIT,
+		"balance_if_deposit_fully_paid_krw": R3_PROPERTY.PRICE - R3_PROPERTY.DEPOSIT,
 		"available_cash_krw": available,
-		"shortfall_before_documented_payments_krw": maxi(0, PRICE_KRW - available),
+		"shortfall_before_documented_payments_krw": maxi(0, R3_PROPERTY.PRICE - available),
 		"filing_receipt_ids": filing.get("receipt_ids", []).duplicate(),
 		"self_filing_verified": filed_self,
 	}
 
+## Cash settlement is driven by the original M57 receipt, not a current partner
+## name. For a limited filing the signed M55 terms and the actual W227 choice
+## must both exist.
+func r3_property_filing() -> String:
+	var facts := chapter5_property_closing_facts()
+	if facts.is_empty():
+		return ""
+	if facts.get("self_filing_verified", false):
+		return "self"
+	if joint_credit_terms().get("actor") != "jiyeon":
+		return ""
+	var flow_owner = load("res://systems/FullStoryFlow.gd")
+	var flow: Dictionary = flags.get(flow_owner.STATE_KEY, {})
+	var reads: Array = flow.get("read_receipts", {}).get("227", [])
+	for spec: Dictionary in CAPITAL_CREDIT.providers()["joint_consent"]:
+		if spec.get("actor") == "jiyeon":
+			if not CAPITAL_CREDIT.applied_read(reads, str(spec["filing_event"]), 227, int(spec["filing_choice"])).is_empty():
+				return "jiyeon"
+	return ""
+
+
+func r3_deposit_quote(event_id: String, filing: String) -> Dictionary:
+	if turn != 235 or not r3_property_settlement.is_empty() or filing.is_empty() or r3_property_filing() != filing:
+		return {}
+	var event: Dictionary = DataRegistry.find_event(event_id)
+	if event.get("r3_filing") != filing or "property_contract_execution" not in event.get("tags", []):
+		return {}
+	var bridge_room: int = property_execution_bridge_limit(event_id, 0)
+	var cash := floori(money)
+	var projected_bridge := mini(bridge_room, maxi(0, R3_PROPERTY.DEPOSIT - cash))
+	var bank_room: int = floori(get_loan_limit("bank", projected_bridge) - float(loans.get("bank", 0)))
+	return R3_PROPERTY.deposit_plan(cash, bridge_room, bank_room)
+
+
+func _r3_applied_choice(event_id: String, choice_index: int) -> bool:
+	if event_id.is_empty() or choice_index < 0 or event_log.is_empty():
+		return false
+	var last: Dictionary = event_log.back()
+	return last.get("turn") == turn and last.get("event_id") == event_id and last.get("choice_index") == choice_index
+
+
+func commit_r3_deposit(event_id: String, filing: String) -> bool:
+	if turn != 235:
+		return false
+	if not r3_property_settlement.is_empty():
+		return r3_property_settlement.get("status") == "deposit_paid" and r3_property_settlement.get("event_id") == event_id and r3_property_settlement.get("filing") == filing
+	if not _r3_applied_choice(event_id, 0):
+		return false
+	var funding := r3_deposit_quote(event_id, filing)
+	if funding.is_empty():
+		return false
+	var snapshot: Dictionary = serialize().duplicate(true)
+	var blocked := is_blocking_signals()
+	set_block_signals(true)
+	var authorization := {"event_id": event_id, "turn": 235, "choice_index": 0,
+		"document_id": R3_PROPERTY.DOCUMENT, "receipt_id": "r3_deposit_execution_accepted"}
+	var funded: bool = funding.bridge == 0 or draw_property_execution_bridge(event_id, authorization, int(funding.bridge))
+	if funded and funding.bank > 0:
+		funded = borrow("bank", funding.bank)
+	if funded:
+		add_settled_cash(-R3_PROPERTY.DEPOSIT)
+		r3_property_settlement = {"document_id": R3_PROPERTY.DOCUMENT, "status": "deposit_paid",
+			"event_id": event_id, "filing": filing, "deposit": funding, "closing": {}}
+	else:
+		_restore_serialized_snapshot_exact(snapshot, false)
+	set_block_signals(blocked)
+	if funded:
+		money_changed.emit(money)
+		stats_changed.emit()
+	return funded
+
+
+func r3_closing_quote() -> Dictionary:
+	if turn != 240 or r3_property_settlement.get("status") != "deposit_paid":
+		return {}
+	return R3_PROPERTY.closing_plan(floori(money), floori(get_mortgage_headroom(R3_PROPERTY.PRICE)))
+
+
+func commit_r3_closing(event_id: String, choice_index: int) -> bool:
+	if turn != 240:
+		return false
+	if r3_property_settlement.get("status") in ["registered", "forfeited"]:
+		var settled: Dictionary = r3_property_settlement.closing
+		return settled.event_id == event_id and settled.choice_index == choice_index
+	if not _r3_applied_choice(event_id, choice_index):
+		return false
+	var closing := r3_closing_quote()
+	if closing.is_empty() or choice_index not in [0, 1, 2] or event_id != R3_PROPERTY.signature_id(
+			r3_property_settlement.filing, closing.status):
+		return false
+	var blocked := is_blocking_signals()
+	set_block_signals(true)
+	if closing.status == "registered":
+		if closing.mortgage > 0 and not borrow_mortgage(closing.mortgage, R3_PROPERTY.PRICE):
+			set_block_signals(blocked)
+			return false
+		add_settled_cash(-R3_PROPERTY.BALANCE)
+	r3_property_settlement["status"] = closing.status
+	r3_property_settlement["closing"] = {"cash": closing.cash, "mortgage": closing.mortgage,
+		"event_id": event_id, "choice_index": choice_index}
+	set_block_signals(blocked)
+	money_changed.emit(money)
+	stats_changed.emit()
+	return true
+
+
 func chapter5_finale_next_event_for_turn(at_turn: int = -1) -> String:
 	var query_turn: int = int(turn) if at_turn < 0 else at_turn
-	return CHAPTER5_FINALE_ROUTE.next_event_for_turn(
-		chapter5_finale_state, query_turn)
+	var original := CHAPTER5_FINALE_ROUTE.next_event_for_turn(chapter5_finale_state, query_turn)
+	return _r3_final_event(query_turn, original)
 
 func chapter5_finale_ingress_available(event_id: String) -> bool:
-	return CHAPTER5_FINALE_ROUTE.ingress_available(
-		chapter5_finale_state, event_id, int(turn))
+	return not event_id.is_empty() and chapter5_finale_next_event_for_turn() == event_id
 
 func chapter5_finale_choice_available(
 		event_id: String, choice_index: int) -> bool:
+	if _r3_story_event(event_id):
+		var event: Dictionary = DataRegistry.find_event(event_id)
+		return chapter5_finale_ingress_available(event_id) and choice_index >= 0 and choice_index < event.get("choices", []).size()
+	if _r3_paid_story() or (turn == 235 and not chapter5_finale_ingress_available(event_id)):
+		return false
 	return CHAPTER5_FINALE_ROUTE.choice_commit_available(
 		chapter5_finale_state, event_id, choice_index, int(turn))
 
 func record_chapter5_finale_choice(
 		event_id: String, choice_index: int) -> Dictionary:
+	if _r3_story_event(event_id):
+		return _r3_record_story_choice(event_id, choice_index)
+	if _r3_paid_story():
+		return {"ok": false}
 	# StoryMode snapshots the whole GameState before normal choice effects. This
 	# wrapper changes only the finale ledger; a failed commit leaves it byte exact.
 	var candidate_state := chapter5_finale_state.duplicate(true)
@@ -755,21 +998,32 @@ func close_chapter5_finale_route(reason: String) -> Dictionary:
 func chapter5_finale_receipt_matches(
 		event_id: String, choice_index: int, at_turn: int = -1) -> bool:
 	var query_turn: int = int(turn) if at_turn < 0 else at_turn
+	if _r3_story_event(event_id):
+		return _r3_story_receipt(event_id, choice_index, query_turn)
 	return CHAPTER5_FINALE_ROUTE.receipt_matches(
 		chapter5_finale_state, event_id, choice_index, query_turn)
 
 func chapter5_finale_week_completed(at_turn: int = -1) -> bool:
 	var query_turn: int = int(turn) if at_turn < 0 else at_turn
+	if _r3_paid_story() and query_turn >= 235:
+		var reads: Dictionary = flags.get(R3_READS, {})
+		return query_turn == 235 or reads.has(str(query_turn)) or (query_turn == 240 and reads.has("outbound"))
 	return CHAPTER5_FINALE_ROUTE.week_completed(
 		chapter5_finale_state, query_turn)
 
 func chapter5_finale_holds_ending() -> bool:
+	if _r3_paid_story():
+		return not chapter5_finale_ending_consumed()
 	return CHAPTER5_FINALE_ROUTE.holds_ending(chapter5_finale_state)
 
 func chapter5_finale_ending_ready() -> bool:
+	if _r3_paid_story():
+		return chapter5_finale_week_completed(240) and not chapter5_finale_ending_consumed()
 	return CHAPTER5_FINALE_ROUTE.ending_ready(chapter5_finale_state)
 
 func chapter5_finale_ending_consumed() -> bool:
+	if _r3_paid_story():
+		return r3_property_settlement.status != "deposit_paid" and flags.get(R3_CONSUMED) == true
 	var canonical := CHAPTER5_FINALE_ROUTE.state_from_save(
 		chapter5_finale_state, true, int(turn))
 	return str(canonical.get("status", "")) == "open" \
@@ -777,6 +1031,14 @@ func chapter5_finale_ending_consumed() -> bool:
 		and CHAPTER5_FINALE_ROUTE.route_complete(canonical)
 
 func consume_chapter5_finale_ending() -> Dictionary:
+	if _r3_paid_story():
+		if chapter5_finale_ending_consumed():
+			return {"ok": true, "idempotent": true}
+		if turn != RUN_TURN_LIMIT or not chapter5_finale_ending_ready():
+			return {"ok": false}
+		flags[R3_CONSUMED] = true
+		finalize_action_axis_week(false)
+		return {"ok": true, "idempotent": false}
 	var result := CHAPTER5_FINALE_ROUTE.consume_ending_check(
 		chapter5_finale_state)
 	if bool(result.get("ok", false)):
@@ -1190,6 +1452,7 @@ func start_new_game(chosen_name: String = "김민준", chosen_background: String
 		"run_generation": CORE_LOOP_V2_ELIGIBLE_RUN_GENERATION,
 	}
 	chapter5_causal_state = CHAPTER5_CAUSAL_ROUTE.default_state()
+	r3_property_settlement = {}
 	chapter5_finale_state = CHAPTER5_FINALE_ROUTE.default_state()
 	phone_state = PHONE_SYSTEM.default_state()
 	contact_counts = {}
@@ -2065,7 +2328,7 @@ func choice_available(event: Variant, choice: Variant) -> bool:
 	if not event is Dictionary or not choice is Dictionary:
 		return false
 	var event_id := str(event.get("id", ""))
-	if DataRegistry.is_archived_property_execution(event_id):
+	if DataRegistry.is_archived_property_execution(event_id) or (_r3_story_event(event_id) and not chapter5_finale_ingress_available(event_id)):
 		return false
 	var authored: Dictionary = choice
 	if event.get("id") == "story_startup_bank_offer" and authored.get("follow_up_event") == "startup_opportunity":
@@ -4367,7 +4630,7 @@ func get_total_asset_value():
 	for asset_id in portfolio:
 		var holding: Dictionary = portfolio[asset_id]
 		total += float(holding.get("quantity", 0.0)) * float(market_prices.get(asset_id, holding.get("avg_price", 0.0)))
-	return total - get_loan_total()
+	return total + R3_PROPERTY.asset_value(r3_property_settlement) - get_loan_total()
 
 ## ── 경제 런 궤적/페이스 — 척추(경제 런)의 심장 ──────────────────
 ## 30억까지 얼마나 왔고, "우승 궤적" 대비 앞서/뒤처져 있는가.
@@ -4442,7 +4705,7 @@ func get_run_pace() -> Dictionary:
 
 # ── 신용등급 — 자산·직장·부채가 대출의 조건을 정한다 ──────────────
 ## 신용점수 1~100. 고용·근속·소득·순자산이 올리고, 부채 비율·신용 사건이 깎는다.
-func get_credit_score() -> int:
+func get_credit_score(additional_debt: float = 0.0) -> int:
 	var s := 30.0
 	if monthly_income > 0:
 		s += 15.0                                            # 고용 상태
@@ -4450,7 +4713,7 @@ func get_credit_score() -> int:
 		s += minf(monthly_income / 1_000_000.0 * 2.0, 14.0)  # 소득 (최대 +14)
 	var net: float = get_total_asset_value()
 	s += clampf(net / 10_000_000.0, 0.0, 20.0)               # 순자산 1천만당 +1 (최대 +20)
-	var debt: float = get_loan_total()
+	var debt: float = get_loan_total() + additional_debt
 	if debt > 0.0:
 		var ratio: float = debt / maxf(1.0, maxf(0.0, net) + debt)
 		s -= ratio * 25.0                                    # 부채 비율 (최대 -25)
@@ -4479,8 +4742,8 @@ func _record_month_end_credit() -> void:
 
 
 ## 1(우량)~10(위험) 등급. 1~3 우량 / 4~6 보통 / 7~8 주의 / 9~10 위험.
-func get_credit_grade() -> int:
-	var grade := clampi(10 - (get_credit_score() - 5) / 10, 1, 10)
+func get_credit_grade(additional_debt: float = 0.0) -> int:
+	var grade := clampi(10 - (get_credit_score(additional_debt) - 5) / 10, 1, 10)
 	return mini(grade + 1, 10) if flags.get("consecutive_cash_arrears", false) else grade
 
 func get_credit_grade_label() -> String:
@@ -4526,30 +4789,61 @@ func get_sangchul_bridge_offer_limit() -> int:
 
 
 func get_sangchul_bridge_credit() -> int:
-	if flags.get("sangchul_bridge_drawn", false):
-		return 0
-	var offered := get_sangchul_bridge_offer_limit()
-	if offered == 0:
-		return 0
+	# The general bank desk can display an outstanding bridge for repayment.
+	# The property settlement owns the only draw.
+	return 0
+
+
+func property_execution_bridge_limit(event_id: String, choice_index: int) -> int:
 	var spec: Dictionary = CAPITAL_CREDIT.providers()["sangchul_bridge"]
-	var offer := chapter5_causal_receipt_snapshot(str(spec["offer_event"]))
-	return offered if CAPITAL_CREDIT.bridge_accepted(spec, offer) else 0
+	if flags.get("sangchul_bridge_drawn", false) or float(loans.get("sangchul_bridge", 0)) > 0 \
+			or not CAPITAL_CREDIT.is_execution_choice(spec, event_id, choice_index, int(turn)):
+		return 0
+	return get_sangchul_bridge_offer_limit()
+
+
+func draw_property_execution_bridge(event_id: String, accepted_receipt: Dictionary, amount: int) -> bool:
+	var spec: Dictionary = CAPITAL_CREDIT.providers()["sangchul_bridge"]
+	if amount <= 0 or not CAPITAL_CREDIT.bridge_accepted(spec, event_id, accepted_receipt, int(turn)) \
+			or amount > property_execution_bridge_limit(event_id, int(spec["execution_choice"])):
+		return false
+	# The surrounding R3 transaction publishes the single final state change.
+	if _apply_whole_cash_delta_silent(float(amount)) != float(amount):
+		return false
+	loans["sangchul_bridge"] = float(amount)
+	flags["sangchul_bridge_drawn"] = true
+	return true
 
 
 func joint_credit_terms() -> Dictionary:
-	if turn < 217 or not _full_story_run():
+	if turn < 217 or turn > RUN_TURN_LIMIT or not _full_story_run():
 		return {}
+	var filing := CHAPTER5_FINALE_ROUTE.receipt_snapshot_for_stage(chapter5_finale_state, "filing")
 	for spec in CAPITAL_CREDIT.providers()["joint_consent"]:
-		if spec.get("joint_limit_won") == null or spec.get("event") == null:
-			continue
-		var filing := CHAPTER5_FINALE_ROUTE.receipt_snapshot_for_stage(chapter5_finale_state, "filing")
-		var proof: Dictionary = filing
+		var proof: Dictionary
 		if spec["ledger"] == "causal":
-			# The existing W227 choices withdraw, hold, or replace the earlier consent.
+			# All four original W227 Daeun filings withdraw, hold, or replace the signed scope.
 			if not filing.is_empty():
 				continue
 			proof = chapter5_causal_receipt_snapshot(str(spec["event"]))
-		var terms: Dictionary = CAPITAL_CREDIT.signed_terms(spec, proof, int(turn))
+		else:
+			if not filing.is_empty() and (filing.get("event_id") != spec["filing_event"] \
+					or filing.get("choice_index") != spec["filing_choice"]):
+				continue
+			var flow_owner = load("res://systems/FullStoryFlow.gd")
+			var flow: Dictionary = flags.get(flow_owner.STATE_KEY, {})
+			var reads: Dictionary = flow.get("read_receipts", {})
+			var filing_reads: Array = reads.get(str(int(spec["filing_week"])), [])
+			var superseded := false
+			for entry in filing_reads:
+				if entry is Dictionary and entry.get("event_id") == spec["filing_event"] \
+						and entry.get("choice_index") != spec["filing_choice"]:
+					superseded = true
+			if superseded:
+				continue
+			var entries: Array = reads.get(str(int(spec["week"])), [])
+			proof = CAPITAL_CREDIT.applied_read(entries, str(spec["event"]), int(spec["week"]), int(spec["choice"]))
+		var terms: Dictionary = CAPITAL_CREDIT.signed_terms(spec, proof, int(turn), flags)
 		if not terms.is_empty():
 			return terms
 	return {}
@@ -4573,8 +4867,8 @@ func _solo_bank_limit(grade: int) -> float:
 	return monthly_income * float(20 - 2 * grade) if monthly_income > 0 and grade < 8 else 0.0
 
 
-func get_loan_limit(product: String) -> float:
-	var g := get_credit_grade()
+func get_loan_limit(product: String, additional_debt: float = 0.0) -> float:
+	var g := get_credit_grade(additional_debt)
 	match product:
 		"bank":
 			# 1금융은 직장 + 신용 7등급 이내. 무직·저신용은 문턱을 못 넘는다.
@@ -4621,14 +4915,12 @@ func borrow_mortgage(amount: float, purchase_value: float) -> bool:
 
 func borrow(product: String, amount: float) -> bool:
 	var settled_amount := settle_cash(amount)
-	if settled_amount < 1.0 or not LOAN_PRODUCTS.has(product):
+	if settled_amount < 1.0 or not LOAN_PRODUCTS.has(product) or product == "sangchul_bridge":
 		return false
 	var owed: float = settle_cash(float(loans.get(product, 0.0)))
 	if owed + settled_amount > get_loan_limit(product):
 		return false
-	if product == "sangchul_bridge":
-		flags["sangchul_bridge_drawn"] = true
-	elif product == "bank":
+	if product == "bank":
 		var solo_room := maxf(0.0, _solo_bank_limit(get_credit_grade()) - owed)
 		if settled_amount > solo_room:
 			flags["joint_credit_bank"] = _joint_principal("bank") + settled_amount - solo_room
@@ -4683,6 +4975,11 @@ func _full_story_run() -> bool:
 	return bool(load("res://systems/FullStoryFlow.gd").is_full_run())
 
 
+func addiction_ends_run() -> bool:
+	return addiction_tendency >= 90 and (not _full_story_run()
+		or bool(flags.get("chose_deeper", false)) or bool(flags.get("relapsed", false)))
+
+
 func check_game_over():
 	if is_game_over:
 		return
@@ -4722,8 +5019,7 @@ func check_game_over():
 	# The full story never ends a run on a number alone (DECISIONS 2026-11-26):
 	# at 70 AddictionArc guarantees the rock-bottom scene, and only a run that
 	# chose to go deeper there, or relapsed, can be ruined by addiction.
-	if addiction_tendency >= 90 and (not _full_story_run()
-			or bool(flags.get("chose_deeper", false)) or bool(flags.get("relapsed", false))):
+	if addiction_ends_run():
 		finish_run("crypto_ghost"); return
 
 	# M56-M60 owns the final document/person decisions for its locked route.
@@ -4984,6 +5280,7 @@ func serialize():
 		"core_loop_v2_state": core_loop_v2_state,
 		"chapter5_causal_state": chapter5_causal_state,
 		"chapter5_finale_state": chapter5_finale_state,
+		"r3_property_settlement": r3_property_settlement,
 		"phone_state": phone_state,
 		"contact_counts": contact_counts,
 		"last_contact_turn": last_contact_turn,
@@ -5065,11 +5362,14 @@ func load_from_dict(data):
 		"route_orthodox", "route_unorthodox", "events_seen",
 		"moral_band_last", "tendency_evidence_version",
 	]
+	r3_property_settlement = R3_PROPERTY.from_save(data.get("r3_property_settlement", {}), data.get("turn"), data.get("event_log"))
 	var allowed = serialize().keys()
 	for key in data:
 		if not allowed.has(key):
 			continue
 		var value = data[key]
+		if key == "r3_property_settlement":
+			continue
 		if key == "tendency_evidence_version":
 			# Keep malformed direct migration input away from the typed property;
 			# the normalized numeric value captured above owns this field.
@@ -5106,6 +5406,7 @@ func load_from_dict(data):
 	chapter5_finale_state = CHAPTER5_FINALE_ROUTE.state_from_save(
 		data.get("chapter5_finale_state", null),
 		data.has("chapter5_finale_state"), int(turn))
+	_restore_r3_story_reads()
 	# Older saves used an internal-only reflection flag for the authored phone
 	# conversation in which Father actually heard why Gangnam mattered. Preserve
 	# that earned memory under the concrete receipt now used by the story, then

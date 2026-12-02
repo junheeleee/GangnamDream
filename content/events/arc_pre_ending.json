@@ -1199,6 +1199,7 @@
   },
   {
     "id": "arc_y5_contract_execution_property",
+    "r3_filing": "self",
     "title": "돈이 움직인 자리",
     "category": "story",
     "rarity": "story",
@@ -1366,6 +1367,7 @@
   },
   {
     "id": "arc_y5_contract_execution_property_jiyeon_filing",
+    "r3_filing": "jiyeon",
     "title": "제한선 뒤에서 움직인 돈",
     "category": "story",
     "rarity": "story",

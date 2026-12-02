@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Regression examples for the ORDER-837 policy trace and release-board metrics."""
+import csv
 import gzip
+import io
 import json
 import lzma
 import tempfile
@@ -139,6 +141,41 @@ class PolicyRhythmTest(unittest.TestCase):
         self.assertNotEqual(current.pop("trace_sha256"), legacy.pop("trace_sha256"))
         self.assertEqual(current, legacy)
         self.assertEqual(legacy["last_week"], 8)
+
+    def test_terminal_worth_and_lifetime_peak_leave_unsettled_month_empty(self):
+        self.rows = []
+        self.add(1, "run_start", {})
+        for week in range(1, 241):
+            self.add(week, "week_open", {"state": {}})
+            if week < 240:
+                self.add(week, "week_close", {"state_after": {}})
+        self.add(240, "early_ending", {"ending_id": "jaehyuk_way", "terminal_receipt": {
+            "ending_id": "jaehyuk_way", "ending_net_won": 846_211_043,
+            "autosave_sha256": "a" * 64, "last_settled_week": 239}})
+        for page in range(6):
+            self.add(240, "ending_page", {"page_index": page})
+        self.add(240, "run_end", {"status": "pass", "final_state": {
+            "total_assets": 846_211_043, "lifetime_peak_net_won": 5_615_050_511}})
+        result = self.measure()
+        self.assertTrue(result["rhythm_trace_complete"])
+        self.assertIsNone(result["m60"])
+        self.assertEqual(result["final"]["total_assets"], 846_211_043)
+        self.assertEqual(result["final"]["lifetime_peak_net_won"], 5_615_050_511)
+        self.assertEqual(result["terminal_receipt"]["autosave_sha256"], "a" * 64)
+        (self.folder / "ladder_profiles.json").write_text(json.dumps({
+            "profiles": [{"id": "diligent_s01", "seed": 1}]}))
+        (self.folder / "diligent_s01.summary.json").write_text(json.dumps({
+            **result, "engine_verified": True}))
+        self.trace.with_suffix(".jsonl.xz").write_bytes(lzma.compress(self.trace.read_bytes()))
+        table = io.StringIO()
+        policy.ladder_bands(self.folder, table)
+        table.seek(0)
+        band = next(csv.DictReader(table, delimiter="\t"))
+        self.assertEqual([band[k] for k in ("verified", "early_endings", "w240_before_settlement",
+                          "M60_observed", "terminal_net_at_least_3bn", "lifetime_peak_at_least_3bn")],
+                         ["1", "0", "1", "0", "0", "1"])
+        self.rows[-2]["payload"]["page_index"] = 4
+        self.assertFalse(self.measure()["rhythm_trace_complete"])
 
     def test_closed_weeks_and_real_decisions(self):
         result = self.measure()

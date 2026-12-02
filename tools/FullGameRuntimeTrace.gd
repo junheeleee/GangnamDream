@@ -352,6 +352,10 @@ func _drive_story(story: Node) -> void:
 	if signature != _story_signature:
 		_story_signature = signature
 		_begin_story_occurrence(story, current, event_id, event_serial)
+	var beat := story.get("_interaction_beat") as Control
+	if is_instance_valid(beat):
+		await _drive_story_beat(beat)
+		return
 	if bool(story.get("_transitioning")) \
 			or bool(story.get("_story_scene_transition_active")) \
 			or bool(story.get("_direction_hold_active")) \
@@ -380,6 +384,29 @@ func _drive_story(story: Node) -> void:
 				story, current, direct_choice_index)
 			return
 	await _send_key(KEY_ENTER)
+
+
+func _drive_story_beat(beat: Control) -> void:
+	if bool(beat.get("_done")):
+		return
+	match beat.get_script():
+		preload("res://scenes/fx/PinPadBeat.gd"):
+			# Enter the same four digits on the original and its later echo.
+			for digit in 4:
+				await _send_key(KEY_1)
+			await _send_key(KEY_ENTER)
+		preload("res://scenes/fx/TraceWriteBeat.gd"), preload("res://scenes/fx/ScanBeat.gd"):
+			await _send_key(KEY_RIGHT, 2.6)
+		preload("res://scenes/fx/FeedBeat.gd"):
+			var params: Dictionary = beat.get("params")
+			var seconds := float(params.get("seconds", 1.0)) if params.get("delete", false) else 0.0
+			await _send_key(KEY_ENTER, seconds)
+		preload("res://scenes/fx/TypeReplyBeat.gd"):
+			var send := beat.get("_send") as Button
+			var seconds := 0.0 if send.disabled else preload("res://scenes/fx/TypeReplyBeat.gd").SEND_SECONDS
+			await _send_key(KEY_ENTER, seconds)
+		_:
+			_fail("unknown story interaction: %s" % beat.get_script().resource_path)
 
 
 func _begin_story_occurrence(
@@ -486,6 +513,11 @@ func _drive_story_choices(story: Node, current: Dictionary) -> void:
 		if int(button.get_meta("choice_index", -1)) == requested_index:
 			selected_button = button
 			break
+	# Default to the first displayed option when conditions hide the preferred
+	# original. Explicit event overrides must still match their authored index.
+	if selected_button == null and not _profile.get("choice_overrides", {}).has(event_id):
+		selected_button = visible_buttons[0]
+		requested_index = int(selected_button.get_meta("choice_index", -1))
 	if selected_button == null:
 		_fail("profile choice %d is not visible for %s" % [
 			requested_index, event_id])
@@ -537,7 +569,8 @@ func _drive_story_direct_choice(
 		"choice_overrides", {}).get(
 		str(current.get("id", "")), _profile.get("default_choice", {}))
 	var requested_index := int(choice_contract.get("index", 0))
-	if requested_index != direct_choice_index:
+	if requested_index != direct_choice_index \
+			and _profile.get("choice_overrides", {}).has(str(current.get("id", ""))):
 		_fail("profile choice %d does not match direct continue %d for %s" % [
 			requested_index, direct_choice_index, str(current.get("id", ""))])
 		return
@@ -657,6 +690,12 @@ func _drive_main(main: Node) -> bool:
 		return false
 	if bool(main.get("_minigame_overlay_active")):
 		var active_overlay := _active_minigame_node(main)
+		var activity_id := str(main.get("_active_activity_id"))
+		if activity_id in ["trading", "holdem", "racetrack", "casino"] and is_instance_valid(active_overlay):
+			# These story profiles do not specify orders, buy-ins or wagers.
+			# Leave through the activity's real input and retain its receipt.
+			await _send_key(KEY_ESCAPE)
+			return false
 		var minigame_button := _focused_or_first_button(
 			active_overlay if is_instance_valid(active_overlay) else main)
 		# Several real activities have an authored reveal/feedback delay during
@@ -1028,6 +1067,10 @@ func _drive_ending(main: Node) -> bool:
 		_typed_finale_save.clear()
 		if _fatal:
 			return false
+	return await _drive_ending_pages(main, modal)
+
+
+func _drive_ending_pages(main: Node, modal: Control, settled_through: int = 240) -> bool:
 	var page_count := int(modal.get_meta("ending_page_count", 0))
 	if not _ending_open_recorded:
 		_ending_open_recorded = true
@@ -1050,7 +1093,7 @@ func _drive_ending(main: Node) -> bool:
 		_fail("ending exposed %d pages instead of six" % page_count)
 		return false
 	if page_index >= page_count - 1:
-		var target_errors := _target_errors()
+		var target_errors := _target_errors(settled_through)
 		for message in target_errors:
 			_fail(message)
 		_finish_run(target_errors.is_empty())
@@ -1063,7 +1106,7 @@ func _drive_ending(main: Node) -> bool:
 	return false
 
 
-func _target_errors() -> Array[String]:
+func _target_errors(settled_through: int = 240) -> Array[String]:
 	var result: Array[String] = []
 	var target: Dictionary = _profile.get("target", {})
 	if int(GameState.turn) not in [240, 241]:
@@ -1111,7 +1154,7 @@ func _target_errors() -> Array[String]:
 		result.append("ending is outside profile allowlist: %s" % _ending_id)
 	if _ending_id in target.get("forbidden_ending_ids", []):
 		result.append("profile reached forbidden ending: %s" % _ending_id)
-	for week in range(1, 241):
+	for week in range(1, settled_through + 1):
 		if not _week_opened.has(week) or not _week_closed.has(week):
 			result.append("week %d lacks exact open/close occurrence" % week)
 			break
@@ -1136,6 +1179,7 @@ func _finish_run(success: bool) -> void:
 			"final_state": {
 				"week": int(GameState.turn),
 				"total_assets": float(GameState.get_total_asset_value()),
+				"lifetime_peak_net_won": float(GameState.peak_asset),
 				"player_route": str(GameState.player_route),
 				"tendency": GameState.tendency.duplicate(true),
 				"tendency_realized": str(GameState.tendency_realized),
@@ -1520,6 +1564,8 @@ func _active_minigame_node(main: Node) -> Node:
 			return main.get("racetrack") as Node
 		"holdem":
 			return main.get("holdem_club") as Node
+		"trading":
+			return main.get("trading_floor") as Node
 		"scalping":
 			return main.get("scalping_game") as Node
 		"casino":
@@ -1728,7 +1774,7 @@ func _activate_button(button_raw: Variant) -> void:
 	var focused := get_viewport().gui_get_focus_owner()
 	if focused != button:
 		return
-	await _send_key(KEY_ENTER)
+	await _send_key(KEY_ENTER, float(button.get_meta("hold_choice_seconds", 0.0)))
 
 
 func _activate_settled_main_action_button(button_raw: Variant) -> void:
@@ -1761,13 +1807,15 @@ func _activate_settled_main_action_button(button_raw: Variant) -> void:
 	)
 
 
-func _send_key(keycode: Key) -> void:
+func _send_key(keycode: Key, hold_seconds: float = 0.0) -> void:
 	var pressed := InputEventKey.new()
 	pressed.keycode = keycode
 	pressed.physical_keycode = keycode
 	pressed.pressed = true
 	Input.parse_input_event(pressed)
 	await get_tree().process_frame
+	if hold_seconds > 0.0:
+		await get_tree().create_timer(hold_seconds + 0.1).timeout
 	var released := pressed.duplicate() as InputEventKey
 	released.pressed = false
 	Input.parse_input_event(released)

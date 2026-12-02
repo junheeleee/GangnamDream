@@ -39,6 +39,7 @@ func _market_snapshot() -> Dictionary:
 func _state_snapshot() -> Dictionary:
 	var state := super()
 	state["market"] = _market_snapshot()
+	state["lifetime_peak_net_won"] = float(GameState.peak_asset)
 	return state
 
 
@@ -98,13 +99,14 @@ const VOLUNTARY_STORY_BETS := {
 
 
 func _policy_exposure_filter(current: Dictionary, choices: Array, visible: Array[int]) -> Array[int]:
-	if not (_salary_only() or _index_only()):
+	var market_policy := str(_profile.get("trading_strategy", "")) in ["cycle", "meme_allin", "mania_reader"]
+	if not (_salary_only() or _index_only() or market_policy):
 		return visible
 	var allowed: Array[int] = []
 	for index in visible:
 		var choice: Dictionary = choices[index]
 		var buy: Dictionary = choice.get("market_buy", {})
-		if not buy.is_empty() and (_salary_only() or str(buy.get("asset_id", "")) not in ["sp500", "kospi_etf"]):
+		if not buy.is_empty() and (_salary_only() or (_index_only() and str(buy.get("asset_id", "")) not in ["sp500", "kospi_etf"])):
 			continue
 		if _opens_gamble(choices, index) or index == int(VOLUNTARY_STORY_BETS.get(current.get("id", ""), -1)):
 			continue
@@ -196,6 +198,14 @@ func _policy_index(current: Dictionary, visible_indices: Array[int]) -> int:
 			visible_indices = allowed
 	visible_indices = _policy_exposure_filter(current, choices, visible_indices)
 	visible_indices = _gamble_visit_gap_filter(choices, visible_indices)
+	var offered := visible_indices
+	# The skilled ladder profile can take Sangchul's real W53 introduction.
+	# It earns the offer only. Market funding and the final contract use their own controls.
+	if bool(_profile.get("bank_access_probe", false)) and _profile.get("trading_strategy") == "mania_reader":
+		var bridge: Dictionary = GameState.CAPITAL_CREDIT.providers()["sangchul_bridge"]
+		var accept := int(bridge["introduction_choice"])
+		if current.get("id") == bridge["introduction_event"] and int(GameState.turn) == int(bridge["introduction_week"]) and accept in visible_indices:
+			visible_indices = [accept]
 	if bool(_profile.get("bank_access_probe", false)) and int(GameState.turn) <= 190 \
 			and not bool(GameState.flags.get("pb_access", false)):
 		for flag_id in ["pb_access", "investment_lesson_1"]:
@@ -226,10 +236,32 @@ func _policy_index(current: Dictionary, visible_indices: Array[int]) -> int:
 			if value > best:
 				best = value
 				pick = index
+	# Decide after sampling the usual policy so an already-matching choice
+	# consumes exactly the same random draws as its paired control.
+	if bool(_profile.get("bank_access_probe", false)) and _profile.get("trading_strategy") == "mania_reader":
+		pick = _reader_entry_choice(current, choices, offered, pick)
 	_policy_pick_by_occurrence[_story_occurrence_id] = pick
 	if _opens_gamble(choices, pick):
 		_gamble_last_open_week = int(GameState.turn)
 	return pick
+
+
+func _reader_entry_choice(current: Dictionary, choices: Array, offered: Array[int], fallback: int) -> int:
+	if current.get("id") == "arc_rescue_job" and not GameState.flags.get("has_job", false):
+		for index in offered:
+			if not str(choices[index].get("grant_job", "")).is_empty():
+				return index
+	if current.get("id") != "inv_crypto_mania" or not GameState.portfolio.is_empty():
+		return fallback
+	var mania: Dictionary = GameState.market_context.get("crypto_bubble", {})
+	if not mania.get("active", false) or int(GameState.market_context.get("fear_greed", 50)) >= 80:
+		return fallback
+	for index in offered:
+		var buy: Dictionary = choices[index].get("market_buy", {})
+		var price := int(buy.get("amount", 0))
+		if buy.get("asset_id") == "bitcoin" and price > 0 and GameState.money >= price:
+			return index
+	return fallback
 
 
 # ORDER-840 G5: an occasional gambler (`gamble_visit_gap_weeks`) passes the
@@ -331,22 +363,81 @@ const RACE_PHASE_BETTING := 0
 const RACE_PHASE_RESULT := 2
 
 
+var _unsettled_final_ending: Dictionary = {}
+
+
+func _on_product_save_completed(success: bool, slot: int) -> void:
+	super(success, slot)
+	if not success or slot != SaveManager.AUTOSAVE_SLOT or _fatal or _shutdown_started:
+		return
+	if _last_open_week != 240 or GameState.turn != 240 or not GameState.is_game_over or _ending_id.is_empty():
+		return
+	if not _pending_calendar_boundary.is_empty() or not _typed_finale_save.is_empty() or _week_closed.has(240):
+		return
+	var path := SaveManager.slot_path(slot)
+	var payload: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
+	if not payload is Dictionary or payload.get("slot") != slot or not payload.get("state") is Dictionary:
+		return
+	var receipt := _final_week_before_settlement(payload["state"], _ending_id)
+	if not receipt.is_empty():
+		receipt["autosave_sha256"] = FileAccess.get_sha256(path)
+		_unsettled_final_ending = receipt
+
+
+func _final_week_before_settlement(state: Dictionary, ending_id: String) -> Dictionary:
+	if ending_id.is_empty() or state.get("turn") != 240 or state.get("is_game_over") != true:
+		return {}
+	var flags: Dictionary = state.get("flags", {})
+	if flags.get("full_story_ending_id") != ending_id or state.get("peak_asset", 0) < GameState.GANGNAM_TARGET:
+		return {}
+	var flow = load("res://systems/FullStoryFlow.gd")
+	var ledger: Dictionary = flags.get(flow.STATE_KEY, {})
+	if ledger.get("profile") != flow.PROFILE_FULL or not flow.is_full_run() \
+			or typeof(state.get("money")) not in [TYPE_INT, TYPE_FLOAT] \
+			or absf(float(state["money"]) - float(GameState.money)) >= 0.01 \
+			or absf(float(state["peak_asset"]) - float(GameState.peak_asset)) >= 0.01:
+		return {}
+	var chain: Dictionary = ledger.get("chain", {})
+	var reads: Array = ledger.get("read_receipts", {}).get("240", [])
+	if ledger.get("last_completed_turn") != 239 or ledger.get("completed_turns", {}).has("240") \
+			or ledger.get("routine_receipts", {}).has("240") or chain.get("turn") != 240 \
+			or chain.get("closed") != true or chain.get("roots") != ["arc_final_countdown"] \
+			or chain.get("pending_event_ids") != [] or chain.get("closed_results") != reads or reads.size() != 2:
+		return {}
+	var ids := ["arc_final_countdown", "arc_final_week"]
+	for index in ids.size():
+		if not reads[index] is Dictionary or reads[index].get("event_id") != ids[index] \
+				or reads[index].get("expression") != false or not flow._read_application_valid(reads[index], 240):
+			return {}
+	var cash_view: Dictionary = flags.get("full_story_month_cash_view", {})
+	if cash_view.get("acknowledged_turn") != 236 or not cash_view.get("pending", {}).is_empty():
+		return {}
+	return {"ending_id": ending_id, "last_settled_week": 239, "decision_receipts": reads,
+		"ending_net_won": float(GameState.get_total_asset_value()), "lifetime_peak_net_won": state["peak_asset"]}
+
+
 ## An early game over (burnout, mental break, ruin) is a policy outcome, not a
 ## driver error: the parent contract expects the six-page W240 ending, so an
 ## overreach run that burns out at W79 used to end as RUN_FAIL with "visible
 ## ending lacks a fresh game-over signal at exact W240". Record the early ending
 ## once and close the run cleanly; W240 endings keep the parent's full contract.
 func _drive_ending(main: Node) -> bool:
-	if _ending_id.is_empty() or int(GameState.turn) >= 240:
+	if _ending_id.is_empty() or int(GameState.turn) > 240:
+		return await super(main)
+	if int(GameState.turn) == 240 and _unsettled_final_ending.is_empty():
 		return await super(main)
 	var modal := main.get("modal_layer") as Control
 	if not is_instance_valid(modal) or not modal.visible:
 		return false
-	_record("early_ending", "ending:%s:early" % _profile_id, {
-		"ending_id": _ending_id,
-		"week": int(GameState.turn),
-		"state": _state_snapshot(),
-	}, MAIN_SCRIPT, int(GameState.turn))
+	if int(GameState.turn) != 240 or not _ending_open_recorded:
+		_record("early_ending", "ending:%s:early" % _profile_id, {
+			"ending_id": _ending_id,
+			"week": int(GameState.turn),
+			"terminal_receipt": _unsettled_final_ending,
+			"state": _state_snapshot(),
+		}, MAIN_SCRIPT, int(GameState.turn))
+	if int(GameState.turn) == 240:
+		return await _drive_ending_pages(main, modal, 239)
 	_finish_run(true)
 	return true
 
@@ -400,6 +491,9 @@ func _drive_main(main: Node) -> bool:
 ##                  when the regulation headline ends the boom; otherwise
 ##                  the cycle plan
 func _drive_trading(board: Node) -> void:
+	if bool(_profile.get("bank_access_probe", false)) and _profile.get("trading_strategy") == "mania_reader":
+		if await _drive_reader_bank(board):
+			return
 	var plan_key := "policy_plan_%d" % int(GameState.turn)
 	if not board.has_meta(plan_key):
 		var opening_plan := _trading_plan(board)
@@ -435,6 +529,45 @@ func _drive_trading(board: Node) -> void:
 		return
 	await _send_key(KEY_ESCAPE)
 	await get_tree().create_timer(0.05).timeout
+
+
+## Finance an eligible Gangnam purchase through the same visible control a
+## player would use. Repay after exiting the housing boom. The product
+## recomputes affordability and the credit grade after each accepted step.
+func _drive_reader_bank(board: Node) -> bool:
+	var boom: Dictionary = GameState.market_context.get("gangnam_boom", {})
+	var has_home := GameState.portfolio.has("gangnam_share")
+	var borrowing := bool(boom.get("active", false))
+	var debt := float(GameState.loans.get("bank", 0.0))
+	if borrowing:
+		if has_home or _reader_home_booms.has(int(boom.get("count", 0))) \
+				or int(board.call("orders_left")) <= 0 or "gangnam_share" not in board.call("_asset_ids"):
+			return false
+		var room := maxf(0.0, GameState.get_loan_limit("bank") - debt)
+		if not _reader_can_fund_signal(board, ["mortgage", "gangnam_share", 0.5], GameState.money + room):
+			return false
+	elif has_home or debt <= 0.0:
+		return false
+	var key := "bank:borrow" if borrowing else "bank:repay"
+	var button := _find_visible_meta_value_button(board, "trading_focus_key", key)
+	if button == null:
+		return false
+	var cash := float(GameState.money)
+	var limit := float(GameState.get_loan_limit("bank"))
+	var interest := float(GameState.get_monthly_loan_interest())
+	var slots := int(board.call("orders_left"))
+	await _activate_button(button)
+	var new_debt := float(GameState.loans.get("bank", 0.0))
+	var change := new_debt - debt
+	if is_zero_approx(change) or GameState.money - cash != change or int(board.call("orders_left")) != slots:
+		_fail("bank control did not post its debt/cash transaction: %s" % key)
+		return true
+	_record("trading_bank_input", "bank:%d:%d" % [GameState.turn, _sequence+1], {
+		"control":key, "debt_before":debt, "debt_after":new_debt, "cash_before":cash,
+		"cash_after":GameState.money, "limit_before":limit, "interest_before":interest,
+		"interest_after":GameState.get_monthly_loan_interest(), "stock_order_slots":slots,
+	}, MAIN_SCRIPT)
+	return true
 
 
 func _trading_plan(board: Node) -> Array:

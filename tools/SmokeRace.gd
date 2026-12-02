@@ -34,5 +34,5 @@ func _ready() -> void:
 	print("SMOKE 전적누적 총출주=", starts, " (>0이어야)")
 	print("SMOKE_ALL_OK")
 	rt.queue_free()
-	await get_tree().process_frame
+	await preload("res://tools/AudioMixClock.gd").stop_and_drain(get_tree())
 	get_tree().quit(0)

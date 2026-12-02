@@ -161,6 +161,7 @@ func _run() -> void:
 
 	_check_public_surface(controller)
 	_check_start_contract(controller)
+	_check_public_weekly_schedule_fixture(controller)
 	_check_legacy_chapter5_ledger_migration_gate(controller)
 	_check_m6_localization_and_contract(controller)
 	_check_all_receipt_selectors(controller)
@@ -1027,6 +1028,74 @@ func _check_close_result(result: Dictionary, month: int) -> void:
 	_expect(int(settlement.get("automatic_recovery_health", -1)) == 1
 			and int(settlement.get("automatic_recovery_mental", -1)) == 2,
 		"M%02d did not apply the declared automatic survival context" % month)
+
+
+## Probe the weekly calendar against independent paper/choice receipts. Keep the
+## pre-weekly ORDER-124 save and its original six-month checks untouched.
+func _check_public_weekly_schedule_fixture(controller: Node) -> void:
+	var observed: Array = []
+	var original_session: Dictionary = controller.get("_session")
+	var original_flags: Dictionary = GameState.flags
+	var original_history: Array = GameState.event_log
+	var weekly := original_session.duplicate(true)
+	weekly["story_demo_weekly_schedule"] = true
+	controller.set("_session", weekly)
+	GameState.flags = {}
+	GameState.event_log = []
+
+	var application := "receipt:application:hanbit_ops_2026q1:"
+	var clean := ["arc_temptation_clean"]
+	var meeting := ["v2_hanbit_interview", "arc_temptation_clean"]
+	var reunion := ["arc_jaehyuk_01_reunion"]
+	observed.append([controller.call("_event_ids_for_month", 2), controller.call("_event_ids_for_month", 5)])
+	_expect(controller.call("_event_ids_for_month", 2) == clean
+			and controller.call("_event_ids_for_month", 5) == reunion,
+			"public weekly schedule invented a missing application or interview")
+	GameState.flags[application + "submitted"] = true
+	observed.append([controller.call("_event_ids_for_month", 2), controller.call("_event_ids_for_month", 5)])
+	_expect(controller.call("_event_ids_for_month", 2) == meeting
+			and controller.call("_event_ids_for_month", 5) == reunion,
+			"public weekly interview or offer does not respect its source receipt")
+	GameState.flags[application + "interviewed"] = true
+	GameState.flags["lent_account"] = true
+	observed.append([controller.call("_event_ids_for_month", 2), controller.call("_event_ids_for_month", 5)])
+	_expect(controller.call("_event_ids_for_month", 2) == ["v2_hanbit_interview", "arc_temptation_fallout"]
+			and controller.call("_event_ids_for_month", 5) == ["v2_hanbit_offer_message", "arc_jaehyuk_01_reunion"],
+			"public weekly M02/M05 ordered program changed")
+	_expect(controller.call("_scheduled_offset", 2, "v2_hanbit_interview") == 0
+			and controller.call("_scheduled_offset", 2, "arc_temptation_fallout") == 3
+			and controller.call("_scheduled_offset", 5, "v2_hanbit_offer_message") == 0,
+			"interview, W8 result or W17 message lost its week")
+
+	observed.append([controller.call("_scheduled_offset", 2, "v2_hanbit_interview"),
+		controller.call("_scheduled_offset", 2, "arc_temptation_fallout"),
+		controller.call("_scheduled_offset", 5, "v2_hanbit_offer_message")])
+	var m03 := ["arc_daeun_01_meet", "arc_jiyeon_01_crash", "cafe_00"]
+	observed.append(controller.call("_event_ids_for_month", 3))
+	_expect(controller.call("_event_ids_for_month", 3) == m03,
+			"the public cafe visit must precede all cafe choice receipts")
+	GameState.flags["order124_choice__cafe_00__0"] = true
+	GameState.flags["order124_choice__cafe_listen_01__0"] = true
+	var folder_chain := ["cafe_listen_01", "cafe_peek_01"]
+	observed.append(controller.call("_event_ids_for_month", 3))
+	_expect(controller.call("_event_ids_for_month", 3) == m03 + folder_chain,
+			"the public M03 folder continuation must follow the two original choices")
+	for week in [0, 8, 9, 10, 11, 12, 13]:
+		GameState.event_log = [] if week == 0 else [
+			{"event_id": "v2_gangnam_receipt_walk", "turn": week, "choice_index": 0}]
+		var offset := int(week) - 9 if int(week) in range(9, 13) else 3
+		for event_id in ["cafe_00"] + folder_chain:
+			observed.append(controller.call("_scheduled_offset", 3, event_id))
+			_expect(controller.call("_scheduled_offset", 3, event_id) == offset,
+					"cafe chain did not retain the walk/fallback week for %s W%d" % [event_id, week])
+	var fingerprint := _canonical(observed).sha256_text()
+	_expect(fingerprint == "d5d6f734e8e690e4870bdeb1bd0274139a76149757eb859389ffeda3b4e2adf4",
+		"public weekly ordered schedule fingerprint changed " + fingerprint)
+	print("PUBLIC_WEEKLY_SCHEDULE_SHA256 " + fingerprint)
+	controller.set("_session", original_session)
+	GameState.flags = original_flags
+	GameState.event_log = original_history
+	print("PUBLIC_WEEKLY_SCHEDULE_CHECKED interview=W5 fallout=W8 cafe=W9..12/fallback-W12 offer=W17")
 
 
 func _check_schedule(controller: Node, expected_route: String) -> void:

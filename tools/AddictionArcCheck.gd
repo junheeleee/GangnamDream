@@ -23,6 +23,7 @@ func _ready() -> void:
 	_check_habit_lock()
 	_check_father_variant()
 	_check_legacy_game_over()
+	_check_story_fatal_guard()
 	var sfx_enabled: bool = AudioManager.sfx_enabled
 	AudioManager.sfx_enabled = false
 	_check_mirror_partner()
@@ -130,6 +131,30 @@ func _check_legacy_game_over() -> void:
 	_expect(GameState.is_game_over, "outside the full story addiction 90 no longer ended the run")
 	GameState.call("_restore_serialized_snapshot_exact", saved)
 	GameState.is_game_over = false
+
+func _check_story_fatal_guard() -> void:
+	var saved: Dictionary = GameState.serialize().duplicate(true)
+	var story: Control = load("res://scenes/StoryMode.gd").new()
+	var flow = load("res://systems/FullStoryFlow.gd")
+	GameState.flags[flow.STATE_KEY] = {"profile": flow.PROFILE_FULL}
+	GameState.is_game_over = false
+	GameState.health = 94
+	GameState.mental = 95
+	GameState.money = 8_880_865.0
+	GameState.addiction_tendency = 93
+	GameState.flags.erase("chose_deeper")
+	GameState.flags.erase("relapsed")
+	_expect(not story.call("_story_has_pending_fatal_state"), "W150 story skipped before the actual addiction choice")
+	for decision in ["chose_deeper", "relapsed"]:
+		GameState.flags[decision] = true
+		_expect(story.call("_story_has_pending_fatal_state"), "signed addiction ending did not hold follow-ups")
+		GameState.check_game_over()
+		_expect(GameState.is_game_over, "canonical addiction ending did not fire for "+decision)
+		GameState.is_game_over = false
+		GameState.flags.erase(decision)
+	story.free()
+	GameState.call("_restore_serialized_snapshot_exact", saved)
+
 
 # A gambling night reaches a partner through a relationship the player made.
 # Replaying it later uses the witness saved at the time, including no witness.
