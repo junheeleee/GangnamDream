@@ -91,3 +91,25 @@ listening gates.
 | Cold, reveal, loss | First authored dramatic accent of a run month | Each meaning uses its own recording. The spent month follows the save. Gallery replay uses a local debounce. |
 
 The casino and first-kiss performances use the pinned VSCO cello and Salamander Yamaha takes listed per output in the manifest. Rebuild both from the same source checkouts with `tools/build_opening_audio.py --branch-scores --sources <directory>`.
+
+## Hands-on effects, 2026-12-02
+
+The keypad now plays a single mechanical keystroke. Its 200 ms file includes the
+release and silence after it. The phone version uses the same master through the
+existing telephone filter. The old 1.15 s typing recording contained several
+strokes for each press. The scanner edit retains 260 ms of a recorded barcode
+reader. Sending a text plays 210 ms of the recorded telephone tone. All four
+preserve the original recording and license references in the manifest.
+
+Tracing and the final decision use separate portions of the CC0 ballpoint writing
+take. The 227 ms tracing stroke supports repeated input. The 369 ms final stroke
+has an 82 ms release. Focus uses a brief paper movement and confirm uses the pen
+onset. Source takes, timings, filters, fades, gains, source hashes and output
+hashes are in the eight file entries in AUDIO_SOURCE_MANIFEST.json. For edits
+that reuse a previous release master, the inputs are under assets/audio at
+revision 99595d5. The recorded ballpoint and page-turn masters remain available
+in the current source tree.
+
+Two 280-frame Godot captures exercised the same keypad, writing, scan and phone
+widgets at 30 fps with the original and revised effects. Each yielded 448,000
+stereo PCM frames. Source, full-run audio and game audio contract checks passed.
