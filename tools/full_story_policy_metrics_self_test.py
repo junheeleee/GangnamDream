@@ -2,6 +2,7 @@
 """Regression examples for the ORDER-837 policy trace and release-board metrics."""
 import gzip
 import json
+import lzma
 import tempfile
 import unittest
 from pathlib import Path
@@ -64,6 +65,17 @@ class PolicyRhythmTest(unittest.TestCase):
             "decisions": ["W36 mortgage", "W41 arc_sangchul_03_network[1]"]}})
         self.rows.pop()
         self.assertEqual(self.measure()["capital_checkpoints"], {})
+
+    def test_ladder_schedule_and_lossless_archive(self):
+        profiles = policy.build_ladder_profiles(1000)["profiles"]
+        self.assertEqual(len({row["id"] for row in profiles}), 1000)
+        counts = policy.Counter(row["id"].rsplit("_s", 1)[0] for row in profiles)
+        self.assertEqual(set(counts), set(policy.LADDER_POLICIES))
+        self.assertEqual(sorted(counts.values()), [166, 166, 167, 167, 167, 167])
+        expected = self.measure()
+        path = self.trace.with_suffix(".jsonl.xz")
+        path.write_bytes(lzma.compress(self.trace.read_bytes(), preset=1))
+        self.assertEqual(policy.read_trace(path), expected)
 
     def test_market_observation_and_order_fills(self):
         self.assertIsNone(self.measure()["market"])

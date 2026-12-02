@@ -19,9 +19,11 @@ import concurrent.futures
 import gzip
 import hashlib
 import json
+import lzma
 import os
 import re
 import secrets
+import shutil
 import statistics
 import subprocess
 import sys
@@ -223,8 +225,22 @@ def build_profiles(seeds: int, explore: float) -> dict:
             "profiles": rows}
 
 
-def profile_hash(profile_id: str) -> str:
-    data = PROFILES.read_bytes()
+LADDER_POLICIES = ("diligent", "gamble", "trade_index", "trade_cycle", "trade_meme_allin", "trade_mania_reader")
+
+
+def build_ladder_profiles(count: int) -> dict:
+    if count <= 0:
+        raise ValueError("sample count must be positive")
+    document = build_profiles((count + len(LADDER_POLICIES) - 1) // len(LADDER_POLICIES), 0.15)
+    profiles = {row["id"]: row for row in document["profiles"]}
+    document["profiles"] = [
+        profiles[f"{LADDER_POLICIES[i % len(LADDER_POLICIES)]}_s{i // len(LADDER_POLICIES) + 1:02d}"]
+        for i in range(count)]
+    return document
+
+
+def profile_hash(profile_id: str, profiles_path: Path = PROFILES) -> str:
+    data = profiles_path.read_bytes()
     return hashlib.sha256(data + b"\0" + profile_id.encode()).hexdigest()
 
 
@@ -234,7 +250,8 @@ def git(*args: str) -> str:
 
 
 def run_one(profile_id: str, out_dir: Path, timeout: int,
-            capture_romance: bool = False) -> tuple[str, int, str]:
+            capture_romance: bool = False, profiles_path: Path = PROFILES,
+            ladder: bool = False) -> tuple[str, int, str]:
     godot = os.environ.get("GODOT", "godot")
     out_dir = out_dir.resolve()
     trace = out_dir / f"{profile_id}.jsonl"
@@ -243,7 +260,7 @@ def run_one(profile_id: str, out_dir: Path, timeout: int,
     console_log = out_dir / f"{profile_id}.log"
     # This profile is being replaced. A failed boot must not leave a previous
     # successful trace/summary visible to either report.
-    for old in (trace, trace.with_suffix(".jsonl.gz"), summary_path, engine_log):
+    for old in (trace, trace.with_suffix(".jsonl.gz"), trace.with_suffix(".jsonl.xz"), summary_path, engine_log):
         old.unlink(missing_ok=True)
     namespace = "GangnamDream_StoryNameplateQA_" + secrets.token_hex(16)
     env = dict(os.environ, STORY_NAMEPLATE_QA_NAMESPACE=namespace)
@@ -256,10 +273,10 @@ def run_one(profile_id: str, out_dir: Path, timeout: int,
     timing = ["--fixed-fps", "60"] if capture_romance else []
     cmd = [godot, "--headless", *timing, "--path", str(ROOT), "--log-file", str(engine_log),
            "--script", "res://tools/StoryNameplateBootstrap.gd", "--scene", scene, "--",
-           f"--profile={profile_id}", f"--profiles={PROFILES}",
+           f"--profile={profile_id}", f"--profiles={profiles_path}",
            f"--trace-output={trace}", f"--candidate-commit={git('rev-parse', 'HEAD')}",
            f"--candidate-tree={git('rev-parse', 'HEAD^{tree}')}", "--candidate-dirty=false",
-           f"--profile-hash={profile_hash(profile_id)}"]
+           f"--profile-hash={profile_hash(profile_id, profiles_path)}"]
     code = 1
     problem = None
     with console_log.open("w", encoding="utf-8") as output:
@@ -282,7 +299,14 @@ def run_one(profile_id: str, out_dir: Path, timeout: int,
         result["errors"].append(problem or f"engine exit {code}")
     summary_path.write_text(json.dumps({"id": profile_id, **result}, ensure_ascii=False),
                             encoding="utf-8")
-    if trace.is_file():
+    if trace.is_file() and ladder:
+        compressed = trace.with_suffix(".jsonl.xz")
+        temporary = compressed.with_suffix(".xz.tmp")
+        with trace.open("rb") as source, lzma.open(temporary, "wb", preset=1) as dest:
+            shutil.copyfileobj(source, dest)
+        temporary.replace(compressed)
+        trace.unlink()
+    elif trace.is_file():
         subprocess.run(["gzip", "-f", str(trace)], check=True)
     return profile_id, code or int(problem is not None), problem or f"engine exit {code}"
 
@@ -351,7 +375,7 @@ def read_trace(path: Path | None) -> dict:
     last_body: dict = {}
     low = {"health": None, "mental": None, "money": None}
     digest = hashlib.sha256()
-    opener = gzip.open if path and path.suffix == ".gz" else open
+    opener = {".gz": gzip.open, ".xz": lzma.open}.get(path.suffix, open) if path else open
     with opener(path, "rb") if path else nullcontext(()) as fh:
         for line in fh:
             digest.update(line)
@@ -510,7 +534,7 @@ def summary(out_dir: Path) -> str:
     # Re-read every trace (plain or gzip) so new metrics apply to old runs;
     # fall back to the stored summary only when the trace is gone.
     seen: set[str] = set()
-    for path in sorted([*out_dir.glob("*.jsonl"), *out_dir.glob("*.jsonl.gz")]):
+    for path in sorted([*out_dir.glob("*.jsonl"), *out_dir.glob("*.jsonl.gz"), *out_dir.glob("*.jsonl.xz")]):
         run_id = path.name.split(".jsonl")[0]
         if run_id in seen:
             continue
@@ -599,6 +623,7 @@ def main() -> int:
     r.add_argument("--capture-romance", action="store_true",
                    help="Save each first reachable heroine choice to an isolated replay directory.")
     r.add_argument("--only", default="", help="comma-separated profile ids or policy names")
+    r.add_argument("--ladder-samples", type=int, help="Run N real games, round-robin across the six capital ladder policies; retain lossless XZ traces")
     r.add_argument("--jobs", type=int, default=3)
     r.add_argument("--timeout", type=int, default=6000)
     s = sub.add_parser("summary")
@@ -641,16 +666,27 @@ def main() -> int:
         if git("status", "--porcelain"):
             print("refusing to run on a dirty tree (trace identity must be clean)", file=sys.stderr)
             return 2
-        ids = [row["id"] for row in json.loads(PROFILES.read_text(encoding="utf-8"))["profiles"]]
+        args.out.mkdir(parents=True, exist_ok=True)
+        profiles_path = PROFILES
+        ladder = args.ladder_samples is not None
+        if ladder:
+            if args.ladder_samples < 1 or args.capture_romance:
+                ap.error("ladder runs require a positive sample count and ordinary policy mode")
+            document = build_ladder_profiles(args.ladder_samples)
+            profiles_path = args.out.resolve() / "ladder_profiles.json"
+            encoded = json.dumps(document, ensure_ascii=False, indent=2) + "\n"
+            if profiles_path.exists() and profiles_path.read_text(encoding="utf-8") != encoded:
+                ap.error("output directory contains a different ladder schedule")
+            profiles_path.write_text(encoded, encoding="utf-8")
+        ids = [row["id"] for row in json.loads(profiles_path.read_text(encoding="utf-8"))["profiles"]]
         if args.only:
             wanted = [w.strip() for w in args.only.split(",") if w.strip()]
             ids = [i for i in ids if i in wanted or i.rsplit("_s", 1)[0] in wanted]
-        args.out.mkdir(parents=True, exist_ok=True)
         if not ids:
             ap.error("no matching policy profiles")
         failed = False
         with concurrent.futures.ThreadPoolExecutor(max_workers=args.jobs) as pool:
-            for pid, code, tail in pool.map(lambda i: run_one(i, args.out, args.timeout, args.capture_romance), ids):
+            for pid, code, tail in pool.map(lambda i: run_one(i, args.out, args.timeout, args.capture_romance, profiles_path, ladder), ids):
                 print(f"{pid} exit={code} {tail}", flush=True)
                 failed |= code != 0
         return int(failed)
