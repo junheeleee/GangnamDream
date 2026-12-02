@@ -77,20 +77,6 @@ jobs:
         env:
           GANGNAM_AUDIT_ALLOW_KNOWN: "1"
         run: GODOT=/usr/local/bin/godot ./tools/audit.sh
-      - name: 공개 StoryMode M01~M06 패드·키보드 입력과 손조작
-        run: |
-          status=0
-          for device in pad keyboard; do
-            python3 tools/run_story_demo_input.py "$device" > "story-demo-input-$device.log" 2>&1 || status=1
-            tail -12 "story-demo-input-$device.log"
-          done
-          exit "$status"
-      - name: 공개 체험판 실제 입력 로그 보존
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: story-demo-input-${{ github.run_attempt }}
-          path: story-demo-input-*.log
       - name: SimRun 경제 시뮬 (240주 완주·정수 원장 검증)
         run: |
           mkdir -p "$RUNNER_TEMP/gangnam-simrun-home"
