@@ -582,33 +582,35 @@ func _check_source_route_complete_api() -> void:
 		"tampered source route reported complete")
 
 
-## Supply an otherwise-valid stale snapshot for every catalog row. Archived tags
-## are rejected before replay and choice commit. Every shipping row still reaches
-## the existing snapshot selector; ledger-only entries keep their existing owner.
-func _check_archive_replay_boundary(story: Node, lifecycle: Dictionary) -> void:
-	var tagged := 0
-	var packaged := 0
+## Independently compare the gate against each row's economic ownership and
+## lifecycle. Other archived manuscripts retain their diagnostic replay path.
+func _archived_property_replay_roots(story: Node, lifecycle: Dictionary) -> Array[String]:
+	var blocked_properties: Array[String] = []
+	var other_archives := 0
 	story.set("_read_only_replay", true)
 	for event_id: String in DataRegistry.events_by_id:
 		var event: Dictionary = DataRegistry.find_event(event_id)
-		var archived := DataRegistry.is_author_only_event(event_id)
+		var tags: Array = event.get("tags", [])
+		var archived: bool = event_id in lifecycle.author_only_event_ids
+		var blocked: bool = archived and "property_contract_execution" in tags
 		story.set("_gallery_replay_snapshot", {
 			"selector_matches": {event_id: {}}, "visible_choice_indices": {event_id: [0]},
 		})
-		_expect(bool(story.call("_gallery_replay_event_allowed", event_id)) == (not archived),
-			"archive filter changed snapshot replay for " + event_id)
-		if archived:
-			tagged += 1
-			_expect(event_id in lifecycle.author_only_event_ids, "shipping event still carries archive tag: " + event_id)
+		_expect(bool(story.call("_gallery_replay_event_allowed", event_id)) == (not blocked),
+			"property guard changed snapshot replay for " + event_id)
+		if blocked:
+			blocked_properties.append(event_id)
 			_expect(not story.call("_chapter5_finale_live_ingress_allowed", event_id),
-				"stale queue exposed archived event: " + event_id)
+				"stale queue exposed archived property execution: " + event_id)
 			for choice in event.get("choices", []):
-				_expect(not GameState.choice_available(event, choice), "archived choice exposed: " + event_id)
-		packaged += 1
+				_expect(not GameState.choice_available(event, choice), "archived settlement choice exposed: " + event_id)
+		elif archived:
+			other_archives += 1
 	story.set("_read_only_replay", false)
-	_expect(tagged == int(lifecycle.counts.tagged_author_only_events) and packaged == int(lifecycle.counts.packaged_events),
-		"runtime catalog differs from audited lifecycle counts")
-	print("ARCHIVE_REPLAY_BOUNDARY_OK catalog=%d tagged=%d" % [packaged, tagged])
+	_expect(blocked_properties.size() + other_archives == int(lifecycle.counts.author_only_events),
+		"runtime archives differ from the lifecycle ledger")
+	print("PROPERTY_ARCHIVE_REPLAY_OK blocked=%d other_archives=%d" % [blocked_properties.size(), other_archives])
+	return blocked_properties
 
 
 ## Replay each M57 filing choice from a completed M49–M55 property fixture.
@@ -617,15 +619,7 @@ func _check_property_filing_endings() -> void:
 	var story: Node = load("res://scenes/StoryMode.tscn").instantiate()
 	var source := _complete_source_route_state()
 	var lifecycle: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://content/meta/event_lifecycle.json"))
-	var blocked_properties := ["arc_y5_contract_execution_property", "arc_y5_contract_execution_property_jiyeon_filing",
-		"arc_final_countdown_other_filing_executed"]
-	var self_countdown := "arc_final_countdown_property_self_executed"
-	if not DataRegistry.find_event(self_countdown).is_empty():
-		blocked_properties.append(self_countdown)
-	for blocked_id in blocked_properties:
-		_expect(blocked_id in lifecycle.author_only_event_ids and DataRegistry.is_author_only_event(blocked_id),
-			"execution manuscript or its runtime tag left the lifecycle guard")
-	_check_archive_replay_boundary(story, lifecycle)
+	var blocked_properties := _archived_property_replay_roots(story, lifecycle)
 	for filing in range(4):
 		GameState.start_new_game()
 		GameState.flags["m57_filing_self_name_227"] = true

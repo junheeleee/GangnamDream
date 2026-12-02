@@ -2065,7 +2065,7 @@ func choice_available(event: Variant, choice: Variant) -> bool:
 	if not event is Dictionary or not choice is Dictionary:
 		return false
 	var event_id := str(event.get("id", ""))
-	if DataRegistry.is_author_only_event(event_id):
+	if DataRegistry.is_archived_property_execution(event_id):
 		return false
 	var authored: Dictionary = choice
 	if event.get("id") == "story_startup_bank_offer" and authored.get("follow_up_event") == "startup_opportunity":
