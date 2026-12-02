@@ -124,7 +124,7 @@
 | A 병합 | `tools/run_story_background_context_check.py`, `StoryPlaybackCheck`, `scenes/fx/*Beat.gd` | 843 지시 0의 남은 2건 → PR #62 병합 → main CI 녹색 |
 | B 토대 | `StoryMode.gd`, `StoryPresence.gd`, `content/meta/hands_on_beats.json`·`scene_presence.json`, `tools/experience_grammar_check.py` | A 병합 뒤 F1a → F1b(실내 비) → F1c → 843 "조작 단순화" 설정 → I4 SNS 피드 → F2 장 묶음(2→5장, 문구 키만 만들고 문장은 Claude) |
 | C 경제 | `systems/`, `GameState` 경제 함수, `tools/FullStoryPolicyRun.gd`, `BALANCE.md`, `event_lifecycle.json` | 835 E5 4 궤적표·조정 → F4 계약 실행 부동산→직장→창업 → 838 D1 엔딩 재측정 |
-| D 그림 | `assets/` 이미지·매니페스트 | 소품 근접컷 5장(F3) → 창 마스크 3장 → 843 P3 배경 4종 → OFL 손글씨 서체 |
+| D 그림 [~] | `assets/` 이미지·매니페스트 | 소품 근접컷 5장(F3) → 창 마스크 3장 → 843 P3 배경 4종 → OFL 손글씨 서체 |
 | E 소리 | `assets/audio/`, `AUDIO_SOURCE_*` | 843 P2 효과음 교체 목록. 손조작 동사별 실제 녹음 1개. Suno는 `[대기: 사용자 유료 요금제]` |
 | F 도구 | `tools/` 신규 파일만 | ① `tools/text_batch_apply.py`: Claude 글 배치용. 사건 id·선택 index·필드별 교체 표를 받아 5언어 원문을 문자열 단위로 바꾸고(서식 보존), 번역 영수증 갱신과 등급 지문 차이 보고까지 한 번에 한다. ② 현재 main에서 대표 2판의 주차별 노출 사건표를 다시 만든다(`queue_archive/ORDER-833-foreground-weeks.tsv` 형식). ③ 기존 실패 정리: `full_game_localization_self_test` 4건, `full_game_volume_audit` 기준선, ManualSaveCheck 환경 4건. 원인이 환경이면 검사에 환경 판정을 넣고, 제품이면 고친다. |
 | G 빌드 | 빌드·상점 산출물 | A~E가 체험판 범위에서 끝나면 843 P4 RC(Win·mac·Linux) → Claude 출구 판정 → `[대기: 사용자 외부 시험]` |
@@ -140,3 +140,7 @@
 4. F2 23행이 모두 재생된다. 행마다 5언어, 패드와 마우스로 한 번씩 녹화로 확인한다.
 5. 835 E5 4 목표 밴드가 1,000판 측정으로 확인된다.
 6. 5기둥 기준선을 다시 잰다. 숫자 통과를 재미 통과로 주장하지 않으며, 사람 플레이는 별도 게이트다.
+
+### D 레인 착수 (2026-12-02)
+
+소유 파일은 `assets/interaction/`의 근접컷·마스크·매니페스트, P3 배경 4장의 이미지와 `assets/fonts/`의 손글씨 서체·면허 원장이다.
