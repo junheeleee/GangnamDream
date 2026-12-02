@@ -37,7 +37,11 @@ BASELINE = Path(__file__).resolve().parent / "feature_liveness_baseline.json"
 LEDGER = ROOT / "docs" / "FEATURE_LEDGER.md"
 
 # 독립 실행이 설계인 것들. 진입점이 없다는 사실 자체가 정상이다.
-STANDALONE_PREFIXES = ("tools/test_",)
+STANDALONE_PREFIXES = (
+    "tools/test_",
+    # run_story_demo_input.py launches this headless entry point with Godot --script.
+    "tools/StoryDemoInputBootstrap.gd",
+)
 
 
 def scripts() -> list[Path]:
