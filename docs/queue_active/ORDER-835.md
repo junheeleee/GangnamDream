@@ -161,6 +161,8 @@
 3. 3칸 결정 세 곳이 실제로 한도·자본을 바꾸는지 확인한다. 바꾸지 않으면 그 결정은 독자 없는 선택이므로 보고한다.
 4. 결과를 이 절 아래에 쌓는다.
 
+[~] C 국면 길이 비교. systems/InvestmentSystem.gd·docs/BALANCE.md의 후보는 같은 시드의 MarketModelCheck와 정책 런으로 대조한다.
+
 [21판 월말 궤적과 선택 영수증](../queue_archive/ORDER-835-E5-CAPITAL-LADDER.md).
 
 ### Codex 의견 (2026-12-02)
