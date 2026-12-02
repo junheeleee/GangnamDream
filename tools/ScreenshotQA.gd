@@ -12011,6 +12011,8 @@ func _run_core_loop_v2_input_route(
 							await _send_route_gamepad_axis(JOY_AXIS_LEFT_X, 1.0, 2.6)
 						else:
 							await _send_route_key(KEY_RIGHT, 2.6)
+					elif beat.get_script() == preload("res://scenes/fx/FeedBeat.gd") and (beat.get("params") as Dictionary).get("delete", false):
+						await _hold_route_accept(input_mode, float((beat.get("params") as Dictionary).get("seconds", 1.0)))
 					elif beat.name == &"TypeReplyBeat" and not (beat.get("_send") as Button).disabled:
 						await _hold_route_accept(input_mode, preload("res://scenes/fx/TypeReplyBeat.gd").SEND_SECONDS)
 					else:
