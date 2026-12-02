@@ -133,3 +133,5 @@ Claude 선행 작업: `scenes/fx/` 아래 공용 상호작용 위젯과 사건 �
 ### B 조작 단순화·I4·소품 연결 [~] (2026-12-02)
 
 소유 파일은 `scenes/StoryMode.gd`, `scenes/fx/FeedBeat.gd`, `content/meta/hands_on_beats.json`, `locale/hands_on.json` 및 손조작 표적 검사다. 손조작 설정과 피드에 새 글이 필요한 키는 5언어 빈칸으로 Claude에게 넘긴다.
+
+- [~] G: Win·mac·Linux 후보의 격리 패키지 준비와 5언어 24주 재생 검증.
