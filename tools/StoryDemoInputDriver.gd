@@ -75,7 +75,7 @@ func _run() -> void:
 					return
 				var screen: String = scene.qa_screen()
 				if screen == "recap":
-					_finish(scene)
+					await _finish(scene)
 					return
 				var button := get_viewport().gui_get_focus_owner() as Button
 				if not started:
@@ -174,6 +174,9 @@ func _finish(scene: Node) -> void:
 			missing.append(rule.id)
 	print("STORY_DEMO_INPUT_RECAP device=%s weeks=%s settlements=%s completed=%s missing=%s" % [
 		device, snapshot.get("elapsed_weeks"), snapshot.get("monthly_pressure_count"), completed.keys(), missing])
+	await scene.call("_stop_smoke_audio", true)
+	await get_tree().process_frame
+	await get_tree().process_frame
 	if not started or snapshot.get("elapsed_weeks") != 24 or snapshot.get("monthly_pressure_count") != 6 or not missing.is_empty():
 		_fail("incomplete M01–M06 input coverage: " + str(missing))
 		return
