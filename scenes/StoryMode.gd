@@ -383,6 +383,7 @@ var _story_presence: Control = null
 ## Hands-on beats that open after a result's last page (ORDER-843).
 const PIN_PAD_BEAT := preload("res://scenes/fx/PinPadBeat.gd")
 const TRACE_WRITE_BEAT := preload("res://scenes/fx/TraceWriteBeat.gd")
+const FEED_BEAT := preload("res://scenes/fx/FeedBeat.gd")
 const SCAN_BEAT := preload("res://scenes/fx/ScanBeat.gd")
 const TYPE_REPLY_BEAT := preload("res://scenes/fx/TypeReplyBeat.gd")
 var _interaction_before_choices_done := ""
@@ -6701,6 +6702,14 @@ func _is_w192_door_result() -> bool:
 func _apply_authored_result_location(play_cut_cue: bool = false) -> void:
 	var background_id := _w8_result_background_for_page(_para_index)
 	var event_id := str(_current.get("id", ""))
+	if _pending_after_result:
+		var held := _hands_on_rule(event_id, "before_choices", _pending_result_choice_index, true)
+		var insert := str(held.get("params", {}).get("result_art", ""))
+		if not insert.is_empty():
+			_bg_img.texture = load(insert)
+			if is_instance_valid(_story_presence):
+				_story_presence.configure("")
+			return
 	if event_id == W174_FATHER_NUMBER:
 		_sync_w174_tunnel_panes()
 		return
@@ -10380,6 +10389,24 @@ func _on_choice(idx: int):
 	else:
 		_after_result()
 
+func _mount_hands_on(beat: Control, params: Dictionary) -> void:
+	var backdrop := str(params.get("backdrop_path", ""))
+	for property in ["font_path", "item_path", "backdrop_path"]:
+		if params.has(property) and property in beat:
+			beat.set(property, params[property])
+	_interaction_beat = beat
+	add_child(beat)
+	if not backdrop.is_empty() and not "backdrop_path" in beat and beat.get_script() != FEED_BEAT:
+		var art := TextureRect.new()
+		art.texture = load(backdrop)
+		art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		beat.add_child(art)
+		beat.move_child(art, 1)
+
+
 func _after_result_or_beat() -> void:
 	var rule := _hands_on_rule(str(_current.get("id", "")), "after_result", _pending_result_choice_index)
 	var kind := str(rule.get("kind", ""))
@@ -10393,8 +10420,7 @@ func _after_result_or_beat() -> void:
 			pad.set_meta("write_flag", rule.params.write_flag)
 			pad.set("balance_after", float(GameState.money))
 			pad.connect("completed", _on_interaction_beat_completed)
-			_interaction_beat = pad
-			add_child(pad)
+			_mount_hands_on(pad, rule.params)
 		_:
 			_after_result()
 
@@ -10404,25 +10430,30 @@ func _after_result_or_beat() -> void:
 func _open_interaction_before_choices() -> bool:
 	var event_id := str(_current.get("id", ""))
 	var rule := _hands_on_rule(event_id, "before_choices")
-	var kind := str(rule.get("kind", ""))
-	if kind.is_empty() or _read_only_replay or is_instance_valid(_interaction_beat) \
+	if rule.is_empty() or _read_only_replay or is_instance_valid(_interaction_beat) \
 			or _interaction_before_choices_done == event_id:
 		return false
-	match kind:
+	var beat: Control
+	match rule.kind:
 		"trace":
-			var trace: Control = TRACE_WRITE_BEAT.new()
-			trace.name = "TraceWriteBeat"
-			trace.set("line_text", LocaleManager.ui("5년. 30억.", "Five years. Three billion won."))
-			trace.connect("completed", func(_text: Variant) -> void:
-				if is_instance_valid(_interaction_beat):
-					_interaction_beat.queue_free()
-				_interaction_beat = null
-				_interaction_before_choices_done = event_id
-				_show_choices())
-			_interaction_beat = trace
-			add_child(trace)
-			return true
-	return false
+			beat = TRACE_WRITE_BEAT.new()
+			beat.name = "TraceWriteBeat"
+			beat.set("line_text", LocaleManager.ui("5년. 30억.", "Five years. Three billion won."))
+		"feed":
+			beat = FEED_BEAT.new()
+			beat.set("params", rule.params)
+		_:
+			return false
+	beat.connect("completed", _finish_before_choices.bind(event_id))
+	_mount_hands_on(beat, rule.params)
+	return true
+
+
+func _finish_before_choices(_value: Variant, event_id: String) -> void:
+	_interaction_beat.queue_free()
+	_interaction_beat = null
+	_interaction_before_choices_done = event_id
+	_show_choices()
 
 
 func _on_interaction_beat_completed(value: Variant) -> void:
@@ -10440,6 +10471,12 @@ func _open_interaction_on_result_start(event_id: String, choice_index: int) -> b
 		return false
 	var kind := str(rule.kind)
 	match kind:
+		"feed":
+			var feed := FEED_BEAT.new()
+			feed.params = rule.params
+			feed.completed.connect(_finish_result_start_beat)
+			_mount_hands_on(feed, rule.params)
+			return true
 		"pin":
 			var pad: Control = PIN_PAD_BEAT.new()
 			pad.name = "PinSendBeat"
@@ -10448,8 +10485,7 @@ func _open_interaction_on_result_start(event_id: String, choice_index: int) -> b
 			pad.set("prompt_text", LocaleManager.ui("비밀번호를 보내세요", "Send the PIN"))
 			pad.set("wrong_reply", LocaleManager.ui("“틀렸는데요. 본인 거요.”", "“That’s wrong. Your own.”"))
 			pad.connect("completed", _finish_result_start_beat)
-			_interaction_beat = pad
-			add_child(pad)
+			_mount_hands_on(pad, rule.params)
 			return true
 		"scan":
 			var scan: Control = SCAN_BEAT.new()
@@ -10457,8 +10493,7 @@ func _open_interaction_on_result_start(event_id: String, choice_index: int) -> b
 			scan.set("item_label", LocaleManager.ui("참치마요 삼각김밥", "Tuna-mayo rice ball"))
 			scan.set("price", float(rule.params.price))
 			scan.connect("completed", _finish_result_start_beat)
-			_interaction_beat = scan
-			add_child(scan)
+			_mount_hands_on(scan, rule.params)
 			return true
 		"sign":
 			var sign: Control = TRACE_WRITE_BEAT.new()
@@ -10466,8 +10501,7 @@ func _open_interaction_on_result_start(event_id: String, choice_index: int) -> b
 			sign.set("caption", LocaleManager.ui("반환 동의서 · 서명", "Return consent form · Signature"))
 			sign.set("line_text", _fmt("{name}"))
 			sign.connect("completed", _finish_result_start_beat)
-			_interaction_beat = sign
-			add_child(sign)
+			_mount_hands_on(sign, rule.params)
 			return true
 		"type":
 			var choices: Array = _current.get("choices", [])
@@ -10482,8 +10516,7 @@ func _open_interaction_on_result_start(event_id: String, choice_index: int) -> b
 			reply.set("reply_text", line)
 			reply.set("header_text", LocaleManager.ui("한빛유통 채용팀", "Hanbit Distribution Recruiting"))
 			reply.connect("completed", _finish_result_start_beat)
-			_interaction_beat = reply
-			add_child(reply)
+			_mount_hands_on(reply, rule.params)
 			return true
 	return false
 
