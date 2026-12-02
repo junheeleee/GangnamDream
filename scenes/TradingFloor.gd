@@ -448,6 +448,8 @@ func _enabled_order_buttons(row: HBoxContainer) -> Array[Button]:
 func _wire_order_focus(first_asset: Button) -> void:
 	var rows: Array = [[_close_button]]
 	for row in [_buy_row, _sell_row, _bank_row]:
+		if not row.visible:
+			continue
 		var buttons := _enabled_order_buttons(row)
 		if not buttons.is_empty():
 			rows.append(buttons)

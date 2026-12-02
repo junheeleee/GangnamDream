@@ -25,6 +25,7 @@ func _ready() -> void:
 	_check_activity_source()
 	_check_unlocks()
 	await _check_full_run_session()
+	await _check_bank_steps()
 	await _check_visible_cycle_orders()
 	await _check_reader_funding()
 	await _check_legacy_session()
@@ -47,7 +48,7 @@ func _ready() -> void:
 			push_error("TRADING_FLOOR_CHECK_FAIL " + failure)
 		get_tree().quit(1)
 		return
-	print("TRADING_FLOOR_CHECK_OK tiers=%d ledger=1 source=1 unlock=6 session=1 legacy=1 routes=1 overheard=5 headlines=2 templates=79 aligned_topics=553 mortgage=5 reader_funding=locked/liquidate/fill/low-cash-exit" % [
+	print("TRADING_FLOOR_CHECK_OK tiers=%d ledger=1 source=1 unlock=6 session=1 legacy=1 routes=1 overheard=5 headlines=2 templates=79 aligned_topics=553 mortgage=5 bank=keyboard/pad/mouse/limits/receipt/monthly-interest reader_funding=locked/liquidate/fill/low-cash-exit" % [
 		(BOARD.ledger().get("tiers", []) as Array).size()])
 	get_tree().quit(0)
 
@@ -519,6 +520,81 @@ func _check_reader_funding() -> void:
 	reader.free()
 	board.queue_free()
 	inv.queue_free()
+	await get_tree().process_frame
+
+
+func _bank_input(button: Button, event: InputEvent) -> void:
+	button.grab_focus()
+	for down in [true, false]:
+		event.set("pressed", down)
+		get_viewport().push_input(event, true)
+		await get_tree().process_frame
+
+
+func _check_bank_steps() -> void:
+	var pair := _fresh(true)
+	var board: Control = pair[1]
+	GameState.start_new_game()
+	var event: Dictionary = DataRegistry.find_event("habit_portfolio_check")
+	_expect(FLOW.initialize_fresh_run() and FLOW.begin_chain([event.id]) and GameState.apply_choice(event, event.choices[0])
+		and FLOW.close_result(event.id, 0) and FLOW.close_chain() and FLOW.begin_activity("trading_floor"),
+		"bank fixture failed its authored activity handoff")
+	GameState.monthly_income = 0
+	GameState.money = 10_000_000
+	board.open()
+	await get_tree().process_frame
+	var borrow: Button = board.get("_bank_borrow")
+	var repay: Button = board.get("_bank_repay")
+	_expect(borrow.disabled and repay.disabled, "no salary and no debt must disable both bank buttons")
+	GameState.monthly_income = 3_000_000
+	board.call("_refresh")
+	await get_tree().process_frame
+	var key := InputEventKey.new()
+	key.keycode = KEY_ENTER
+	await _bank_input(borrow, key)
+	_expect(GameState.money == 11_000_000 and GameState.loans.get("bank") == 1_000_000,
+		"keyboard borrowing did not transfer exactly one million")
+	var pad := InputEventJoypadButton.new()
+	pad.button_index = JOY_BUTTON_A
+	await _bank_input(repay, pad)
+	_expect(GameState.money == 10_000_000 and GameState.loans.get("bank") == 0,
+		"controller repayment did not retire one million")
+	var mouse := InputEventMouseButton.new()
+	mouse.button_index = MOUSE_BUTTON_LEFT
+	mouse.position = borrow.get_global_rect().get_center()
+	mouse.global_position = mouse.position
+	await _bank_input(borrow, mouse)
+	_expect(GameState.money == 11_000_000 and GameState.loans.get("bank") == 1_000_000,
+		"mouse borrowing did not transfer one million")
+	var summary: Dictionary = board.call("get_session_summary")
+	var book: Dictionary = JSON.parse_string(JSON.stringify(summary.get("trade_book", {})))
+	_expect(summary.rounds == 0 and summary.net == 1_000_000 and FLOW.TRADING_SESSION.valid(book, 0)
+		and book.get("bank") == {"borrowed_won": 2_000_000.0, "repaid_won": 1_000_000.0},
+		"bank-only activity did not preserve the cash flow and principal without consuming orders")
+	var applied := FLOW.close_activity("trading_floor", summary.rounds, summary.net, book)
+	_expect(applied and FLOW.valid_session(), "bank-only close could not produce a valid saved activity")
+	var saved: Dictionary = GameState.serialize().duplicate(true)
+	GameState.start_new_game()
+	GameState.call("_restore_serialized_snapshot_exact", saved)
+	_expect(FLOW.valid_session() and FLOW.close_activity("trading_floor", 0, summary.net, book)
+		and GameState.serialize() == saved and GameState.money == 11_000_000, "restored financing replayed cash or principal")
+	var interest: float = GameState.get_monthly_loan_interest()
+	var terms: Label = board.get("_bank_terms")
+	_expect(interest > 0 and terms.text.contains(LocaleManager.format_whole_won(roundi(interest))),
+		"board did not show exact monthly interest")
+	var cash_before := float(GameState.money)
+	var expected_cash := cash_before + GameState.get_monthly_payable_income() - GameState.get_housing_expense() - interest
+	GameState.apply_monthly_pressure()
+	_expect(GameState.money == expected_cash and GameState.loans.get("bank") == 1_000_000,
+		"month-end charged a different amount or changed principal")
+	GameState.money = 999_999
+	_expect(not board.call("transact_bank_step", false) and GameState.loans.get("bank") == 1_000_000
+		and GameState.money == 999_999, "a partial repayment bypassed the full step")
+	GameState.loans["bank"] = 54_000_000
+	_expect(not board.call("transact_bank_step", true) and GameState.money == 999_999,
+		"a borrow crossed the eligible principal limit")
+	board.queue_free()
+	pair[0].queue_free()
 	await get_tree().process_frame
 
 
