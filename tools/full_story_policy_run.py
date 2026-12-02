@@ -595,6 +595,10 @@ def read_trace(path: Path | None) -> dict:
     if played and played.issubset(danger):
         silent = {w for w in played if danger[w] and w not in warnings}
         danger_gap = max(streak_lengths(silent), default=0)
+    # A bound terminal save also carries the observed peak for policy
+    # recorders that emitted it before run_end gained its own peak field.
+    if complete and terminal_receipt and final.get("lifetime_peak_net_won") is None:
+        final["lifetime_peak_net_won"] = terminal_receipt.get("lifetime_peak_net_won")
     return {"ending": ending or ("(none)" if last_week >= 240 else f"(stopped W{last_week})"),
             "last_week": last_week, "m24": at(96), "m48": at(192), "m60": at(240),
             "terminal_receipt": terminal_receipt if complete else {},

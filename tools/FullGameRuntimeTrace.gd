@@ -1179,6 +1179,7 @@ func _finish_run(success: bool) -> void:
 			"final_state": {
 				"week": int(GameState.turn),
 				"total_assets": float(GameState.get_total_asset_value()),
+				"lifetime_peak_net_won": float(GameState.peak_asset),
 				"player_route": str(GameState.player_route),
 				"tendency": GameState.tendency.duplicate(true),
 				"tendency_realized": str(GameState.tendency_realized),
