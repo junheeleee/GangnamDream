@@ -84,6 +84,19 @@ func _select_visible_main_action(cards: Array[Button]) -> Button:
 	return super(cards)
 
 
+# Authored actions that buy a tip, place or continue a wager, or accept a
+# table. Spectating, learning, and collecting an already awarded purse stay
+# available regardless of their money effects. Indices refer to source choices.
+const VOLUNTARY_STORY_BETS := {
+	"race_tip_seller_02": 0, "race_number_three": 0, "race_early_lesson": 1,
+	"race_big_win": 1, "race_addiction_warning": 1, "race_mentor_truth": 1,
+	"race_last_bettor": 1, "holdem_first_visit": 0, "holdem_read_people": 0,
+	"holdem_big_pot": 0, "holdem_bad_beat": 1, "holdem_losing_streak": 1,
+	"jeongseon_big_win_urge": 0, "casino_no_clocks": 1, "casino_comp_offer": 1,
+	"gamble_high_room_invite": 0, "gamble_y5_last_table": 0, "gamble_y5_stop_ahead": 1,
+}
+
+
 func _policy_exposure_filter(current: Dictionary, choices: Array, visible: Array[int]) -> Array[int]:
 	if not (_salary_only() or _index_only()):
 		return visible
@@ -93,7 +106,7 @@ func _policy_exposure_filter(current: Dictionary, choices: Array, visible: Array
 		var buy: Dictionary = choice.get("market_buy", {})
 		if not buy.is_empty() and (_salary_only() or str(buy.get("asset_id", "")) not in ["sp500", "kospi_etf"]):
 			continue
-		if _opens_gamble(choices, index):
+		if _opens_gamble(choices, index) or index == int(VOLUNTARY_STORY_BETS.get(current.get("id", ""), -1)):
 			continue
 		if _salary_only():
 			var flags: Array = choice.get("flags", [])
