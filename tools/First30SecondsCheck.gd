@@ -154,8 +154,8 @@ func _check_third_party_notices(menu: Control) -> void:
 		return
 	_expect(int(overlay.get_meta("component_entries", 0)) == 1,
 		"Notice overlay engine count drifted from the generated ledger.")
-	_expect(int(overlay.get_meta("font_families", 0)) == 5
-			and int(overlay.get_meta("font_files", 0)) == 8,
+	_expect(int(overlay.get_meta("font_families", 0)) == 6
+			and int(overlay.get_meta("font_files", 0)) == 9,
 		"Notice overlay font counts drifted from the generated ledger.")
 	var audio_manifest: Dictionary = JSON.parse_string(
 		FileAccess.get_file_as_string("res://assets/audio/AUDIO_SOURCE_MANIFEST.json"))
@@ -177,7 +177,7 @@ func _check_third_party_notices(menu: Control) -> void:
 	await get_tree().process_frame
 	var font_text := _collect_text(overlay)
 	_expect("Pretendard" in font_text and "Noto Sans JP" in font_text
-			and "Noto Color Emoji" in font_text
+			and "Noto Color Emoji" in font_text and "Nanum Pen" in font_text
 			and "SIL Open Font License 1.1" in font_text
 			and "https://github.com/orioncactus/pretendard" in font_text,
 		"Generated font notices or OFL text are not reachable in-game.")
