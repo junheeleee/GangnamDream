@@ -40,11 +40,17 @@ static func bridge_accepted(spec: Dictionary, offer: Dictionary) -> bool:
 static func signed_terms(spec: Dictionary, receipt: Dictionary, week: int) -> Dictionary:
 	if spec.get("event") == null or receipt.get("event_id") != spec["event"]:
 		return {}
-	for field in ["monthly_income_won", "joint_limit_won", "valid_through_week"]:
+	for field in ["joint_limit_won", "valid_through_week"]:
 		var number: Variant = spec.get(field)
 		if not (number is int or number is float) or not is_finite(float(number)) \
 				or float(number) <= 0 or float(number) != floorf(float(number)):
 			return {}
+	var income: Variant = spec.get("monthly_income_won")
+	if income == null:
+		income = 0
+	if not (income is int or income is float) or not is_finite(float(income)) \
+			or float(income) < 0 or float(income) != floorf(float(income)):
+		return {}
 	if week < int(receipt.get("turn", 241)) or week > int(spec["valid_through_week"]):
 		return {}
 	var actors: Dictionary = receipt.get("actor_bindings", receipt.get("actors", {}))
@@ -56,5 +62,5 @@ static func signed_terms(spec: Dictionary, receipt: Dictionary, week: int) -> Di
 		if proof.get("receipt_id") == spec.get("receipt") and spec.get("document") in proof.get("document_ids", []):
 			confirmed = true
 	if confirmed:
-		return {"actor": spec["actor"], "income": int(spec["monthly_income_won"]), "limit": int(spec["joint_limit_won"])}
+		return {"actor": spec["actor"], "income": int(income), "limit": int(spec["joint_limit_won"])}
 	return {}
