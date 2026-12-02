@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures
+import csv
 import gzip
 import hashlib
 import json
@@ -662,6 +663,46 @@ def summary(out_dir: Path) -> str:
     return "\n".join(lines + detail + (market_table if len(market_table) > 3 else []) + (ladder if len(ladder) > 3 else []))
 
 
+def ladder_status(out_dir: Path, destination) -> None:
+    schedule = json.loads((out_dir / "ladder_profiles.json").read_text(encoding="utf-8"))
+    campaign_log = out_dir / "runner.log"
+    exits = dict(re.findall(r"^(\S+) exit=(\d+) ", campaign_log.read_text(), re.MULTILINE)) if campaign_log.exists() else {}
+    writer = csv.writer(destination, delimiter="\t", lineterminator="\n")
+    months = (12, 24, 36, 44, 48, 52, 60)
+    header = ["profile", "seed", "status", "engine_exit", "last_closed_week", "ending",
+              "elapsed_seconds", "candidate", "trace_sha256", "board_visits", "order_fills"]
+    for month in months:
+        header.extend([f"M{month}_net_won", f"M{month}_loans_won", f"M{month}_decisions"])
+    writer.writerow(header)
+    for profile in schedule["profiles"]:
+        pid = profile["id"]
+        summary_path = out_dir / (pid + ".summary.json")
+        engine_log = out_dir / (pid + ".engine.log")
+        result = {}
+        if summary_path.exists():
+            result = json.loads(summary_path.read_text(encoding="utf-8"))
+        if not result or not (out_dir / (pid + ".jsonl.xz")).is_file():
+            status = "started_or_interrupted" if engine_log.exists() else "pending"
+        elif result.get("engine_verified") and result.get("rhythm_trace_complete") and not result.get("errors"):
+            status = "m60" if result["last_week"] == 240 else "early_ending"
+        else:
+            status = "failed"
+        market = result.get("market") or {}
+        row = [pid, profile["seed"], status, result.get("engine_exit_code", exits.get(pid)),
+               result.get("last_week"), result.get("ending"), result.get("elapsed_seconds"),
+               result.get("candidate_commit"), result.get("trace_sha256"),
+               len(market["board_weeks"]) if "board_weeks" in market else None,
+               json.dumps(market["order_fills"], sort_keys=True) if "order_fills" in market else None]
+        for month in months:
+            checkpoint = (result.get("capital_checkpoints") or {}).get(str(month))
+            if checkpoint:
+                row.extend([checkpoint["net_assets"], json.dumps(checkpoint["loans"], sort_keys=True),
+                            " | ".join(checkpoint["decisions"])])
+            else:
+                row.extend([None, None, None])
+        writer.writerow(row)
+
+
 def main() -> int:
     global ROOT
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -681,6 +722,8 @@ def main() -> int:
     r.add_argument("--timeout", type=int, default=6000)
     s = sub.add_parser("summary")
     s.add_argument("--out", type=Path, required=True)
+    status = sub.add_parser("ladder-status", help="Export all scheduled seeds and their persisted year-end receipts as TSV")
+    status.add_argument("--out", type=Path, required=True)
     sub.add_parser("check", help="the committed profiles equal a fresh `profiles` build")
     replay = sub.add_parser("replay-romance", help="replay one choice-phase slot from --capture-romance")
     replay.add_argument("--profile", required=True)
@@ -689,6 +732,9 @@ def main() -> int:
     replay.add_argument("--locale", default="ko", choices=["ko", "en", "ja", "zh-CN", "zh-TW"])
     replay.add_argument("--out", type=Path, required=True, help="New JSON receipt file")
     args = ap.parse_args()
+    if args.cmd == "ladder-status":
+        ladder_status(args.out, sys.stdout)
+        return 0
     if args.cmd == "replay-romance":
         if not args.save.is_file() or args.pick < 0 or args.out.exists():
             ap.error("replay needs an existing save, a nonnegative pick and a new receipt path")
