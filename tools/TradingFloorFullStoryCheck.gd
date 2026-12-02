@@ -571,12 +571,16 @@ func _check_bank_steps() -> void:
 	_expect(summary.rounds == 0 and summary.net == 1_000_000 and FLOW.TRADING_SESSION.valid(book, 0)
 		and book.get("bank") == {"borrowed_won": 2_000_000.0, "repaid_won": 1_000_000.0},
 		"bank-only activity did not preserve the cash flow and principal without consuming orders")
-	var applied := FLOW.close_activity("trading_floor", summary.rounds, summary.net, book)
+	var applied := FLOW.close_activity("trading_floor", summary.rounds, summary.net, summary.trade_book)
 	_expect(applied and FLOW.valid_session(), "bank-only close could not produce a valid saved activity")
 	var saved: Dictionary = GameState.serialize().duplicate(true)
 	GameState.start_new_game()
 	GameState.call("_restore_serialized_snapshot_exact", saved)
-	_expect(FLOW.valid_session() and FLOW.close_activity("trading_floor", 0, summary.net, book)
+	var state := FLOW.snapshot()
+	state.activity_receipts = JSON.parse_string(JSON.stringify(state.activity_receipts))
+	GameState.flags[FLOW.STATE_KEY] = state
+	saved = GameState.serialize().duplicate(true)
+	_expect(FLOW.valid_session() and FLOW.close_activity("trading_floor", 0, summary.net, summary.trade_book)
 		and GameState.serialize() == saved and GameState.money == 11_000_000, "restored financing replayed cash or principal")
 	var interest: float = GameState.get_monthly_loan_interest()
 	var terms: Label = board.get("_bank_terms")

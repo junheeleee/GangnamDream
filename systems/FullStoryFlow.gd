@@ -206,7 +206,7 @@ static func close_activity(activity_id: String, rounds: int, net: float, trade_b
 		return receipt["status"] == status \
 			and _integer_equals(receipt["rounds"], rounds) \
 			and float(receipt["net"]) == net \
-			and (trade_book.is_empty() or receipt.get("trade_book") == trade_book)
+			and (trade_book.is_empty() or TRADING_SESSION.same_persisted_book(receipt.get("trade_book", {}), trade_book))
 	if pending_activity_id() != activity_id:
 		return false
 	receipt["status"] = status

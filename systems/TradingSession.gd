@@ -74,6 +74,16 @@ static func valid(book: Variant, rounds: int) -> bool:
 	return true
 
 
+## A v4 disk load reads JSON numbers as floats and drops typed-array metadata.
+## Retries must compare the same persisted values as the original live fills.
+static func same_persisted_book(saved: Dictionary, submitted: Dictionary) -> bool:
+	if saved == submitted:
+		return true
+	var left: Variant = JSON.parse_string(JSON.stringify(saved, "", true, true))
+	var right: Variant = JSON.parse_string(JSON.stringify(submitted, "", true, true))
+	return left == right
+
+
 static func previous_selector(receipts: Dictionary, before_week: int) -> String:
 	var latest := 0
 	var session: Dictionary = {}
