@@ -77,10 +77,12 @@ def read(path):
 
 def load_languages(wanted):
     records = {}
+    snapshots = {}
     for lang in LANGUAGES:
         folder = "events" if lang == "ko" else f"events_{lang}"
         for path in sorted((ROOT / "content" / folder).glob("*.json")):
-            raw = loc.read_json(path)
+            source = read(path)
+            raw = loc.loads(source)
             rows = rating.event_array(raw, path)
             for index, event in enumerate(rows):
                 eid = event["id"]
@@ -90,7 +92,8 @@ def load_languages(wanted):
                         raise ValueError(f"duplicate event {key}")
                     prefix = ("events", index) if isinstance(raw, dict) else (index,)
                     records[key] = (path, prefix, event)
-    return records
+                    snapshots[path] = source
+    return records, snapshots
 
 
 def rating_fingerprints(edits):
@@ -124,7 +127,7 @@ def plan(rows):
             raise ValueError("unexpected replacement row or column")
     inventory = loc.collect(ROOT)
     leaves = {leaf.id: leaf for leaf in inventory["leaves"] if leaf.group == "events"}
-    records = load_languages({row["event_id"] for row in rows})
+    records, original = load_languages({row["event_id"] for row in rows})
     changes = {}
     ledger_source = read(LEDGER)
     ledger = loc.loads(ledger_source)
@@ -168,12 +171,11 @@ def plan(rows):
                 changes.setdefault(file, {})[prefix + path] = (old[lang], new[lang])
                 loc.set_at(event, path, new[lang])
 
-    original = {file: read(file) for file in changes}
     planned = {file: targeted_edit(original[file], patch) for file, patch in changes.items()}
     ledger["accepted_sha256"] = loc.digest(ledger["accepted"])
     ledger_text = json.dumps(ledger, ensure_ascii=False, indent=2) + "\n"
+    original[LEDGER] = ledger_source
     if ledger_text != ledger_source:
-        original[LEDGER] = ledger_source
         planned[LEDGER] = ledger_text
     return original, planned, rating_fingerprints(records)
 
@@ -191,6 +193,9 @@ def apply(original, planned):
                 dest.chmod(file.stat().st_mode & 0o777)
         written = []
         try:
+            for file, snapshot in original.items():
+                if read(file) != snapshot:
+                    raise ValueError(f"{file}: source or translation changed during review")
             for file in planned:
                 if read(file) != original[file]:
                     raise ValueError(f"{file}: changed during review")
