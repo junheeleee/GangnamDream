@@ -1,5 +1,6 @@
 extends RefCounted
 ## Settled fills and closing positions for the next visit to the brokerage app.
+const BANK_STEP := 1_000_000
 const SELECTORS := ["last_board_gain", "last_board_loss", "last_board_concentrated"]
 
 static func fill(asset_id: String, side: String, result: Dictionary) -> Dictionary:
@@ -38,6 +39,16 @@ static func _number(value: Variant) -> bool:
 static func valid(book: Variant, rounds: int) -> bool:
 	if not book is Dictionary or not book.get("orders") is Array or not book.get("holdings") is Dictionary:
 		return false
+	if book.has("bank"):
+		var bank: Variant = book["bank"]
+		if not bank is Dictionary or bank.size() != 2:
+			return false
+		for key in ["borrowed_won", "repaid_won"]:
+			var won: Variant = bank.get(key)
+			if not _number(won) or won < 0 or fmod(float(won), BANK_STEP) != 0:
+				return false
+		if bank.borrowed_won == 0 and bank.repaid_won == 0:
+			return false
 	if book["orders"].size() != rounds:
 		return false
 	for row in book["orders"]:
@@ -74,7 +85,7 @@ static func previous_selector(receipts: Dictionary, before_week: int) -> String:
 			latest = week
 			session = item
 	var book: Variant = session.get("trade_book")
-	if session.get("status") != "closed" or not valid(book, int(session.get("rounds", 0))):
+	if session.get("status") != "closed" or int(session.get("rounds", 0)) <= 0 or not valid(book, int(session.get("rounds", 0))):
 		return ""
 	var profit := 0.0
 	for order in book["orders"]:

@@ -201,7 +201,7 @@ static func close_activity(activity_id: String, rounds: int, net: float, trade_b
 	# The exact activity owns idempotence too, not only its first close.
 	if receipt.get("activity_id", null) != activity_id:
 		return false
-	var status := "closed" if rounds > 0 else "cancelled"
+	var status := "closed" if rounds > 0 or trade_book.has("bank") else "cancelled"
 	if receipt["status"] != "pending":
 		return receipt["status"] == status \
 			and _integer_equals(receipt["rounds"], rounds) \
@@ -864,6 +864,7 @@ static func _valid_activity_receipts(state: Dictionary, last: int) -> bool:
 				or float(net) != floor(float(net)):
 			return false
 		var rounds := int(receipt["rounds"])
+		var bank_activity: bool = receipt.get("trade_book", {}).has("bank")
 		match receipt.get("status", null):
 			"pending":
 				var chain: Dictionary = state["chain"]
@@ -876,10 +877,10 @@ static func _valid_activity_receipts(state: Dictionary, last: int) -> bool:
 			# A settled receipt only forbids a pending flag on its own week. An
 			# earlier week's settled racetrack must not void tonight's casino.
 			"closed":
-				if rounds <= 0 or (at_turn == last + 1 and not pending_activity_id().is_empty()):
+				if (rounds <= 0 and not bank_activity) or (at_turn == last + 1 and not pending_activity_id().is_empty()):
 					return false
 			"cancelled":
-				if rounds != 0 or (at_turn == last + 1 and not pending_activity_id().is_empty()):
+				if rounds != 0 or bank_activity or (at_turn == last + 1 and not pending_activity_id().is_empty()):
 					return false
 			_:
 				return false
