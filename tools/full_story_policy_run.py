@@ -491,7 +491,7 @@ def read_trace(path: Path | None) -> dict:
                     if causal.get("entry") and not finale["property_entry"]:
                         finale["property_entry"] = causal["entry"]
                     for event_id, receipt in ((state.get("chapter5_finale") or {}).get("receipts") or {}).items():
-                        if receipt.get("stage") in ("filing", "nontransaction", "execution", "countdown"):
+                        if receipt.get("stage") in ("filing", "nontransaction", "execution", "signature", "outbound"):
                             finale["receipts"][event_id] = {
                                 key: receipt.get(key) for key in ("stage", "turn", "choice_index",
                                                                   "receipt_ids", "document_ids", "economic_outcome")}
