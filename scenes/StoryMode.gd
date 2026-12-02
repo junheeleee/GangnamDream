@@ -4433,7 +4433,7 @@ func _story_has_pending_fatal_state() -> bool:
 		or int(GameState.health) <= 0 \
 		or int(GameState.mental) <= 0 \
 		or GameState.get_total_asset_value() < -100_000_000.0 \
-		or int(GameState.addiction_tendency) >= 90
+		or GameState.addiction_ends_run()
 
 
 func _restoring_saved_result_phase() -> bool:

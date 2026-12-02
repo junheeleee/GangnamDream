@@ -4975,6 +4975,11 @@ func _full_story_run() -> bool:
 	return bool(load("res://systems/FullStoryFlow.gd").is_full_run())
 
 
+func addiction_ends_run() -> bool:
+	return addiction_tendency >= 90 and (not _full_story_run()
+		or bool(flags.get("chose_deeper", false)) or bool(flags.get("relapsed", false)))
+
+
 func check_game_over():
 	if is_game_over:
 		return
@@ -5014,8 +5019,7 @@ func check_game_over():
 	# The full story never ends a run on a number alone (DECISIONS 2026-11-26):
 	# at 70 AddictionArc guarantees the rock-bottom scene, and only a run that
 	# chose to go deeper there, or relapsed, can be ruined by addiction.
-	if addiction_tendency >= 90 and (not _full_story_run()
-			or bool(flags.get("chose_deeper", false)) or bool(flags.get("relapsed", false))):
+	if addiction_ends_run():
 		finish_run("crypto_ghost"); return
 
 	# M56-M60 owns the final document/person decisions for its locked route.
