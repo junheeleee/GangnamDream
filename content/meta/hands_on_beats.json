@@ -299,5 +299,56 @@
     },
     "echo_of": "arc_year2_close_trace",
     "readers": []
+  },
+  {
+    "id": "arc_y4_borrowed_name_sign",
+    "event_id": "arc_y4_borrowed_name",
+    "month": 45,
+    "hook": "result_start",
+    "choices": [
+      0
+    ],
+    "kind": "sign",
+    "params": {
+      "backdrop_path": "res://assets/interaction/signature_form.jpg",
+      "font_path": "res://assets/fonts/NanumPenScript-Regular.ttf"
+    },
+    "echo_of": "arc_temptation_fallout_sign",
+    "readers": []
+  },
+  {
+    "id": "arc_y4_father_crisis_contact_hold",
+    "event_id": "arc_y4_father_crisis_contact",
+    "month": 47,
+    "hook": "before_choices",
+    "choices": [
+      0
+    ],
+    "kind": "hold",
+    "params": {
+      "seconds": 1.3
+    },
+    "echo_of": null,
+    "readers": []
+  },
+  {
+    "id": "arc_year4_close_trace",
+    "event_id": "arc_year4_close",
+    "month": 48,
+    "hook": "result_start",
+    "choices": [
+      0
+    ],
+    "kind": "trace",
+    "params": {
+      "source": "receipt",
+      "backdrop_path": "res://assets/interaction/notebook.jpg",
+      "font_path": "res://assets/fonts/NanumPenScript-Regular.ttf"
+    },
+    "echo_of": "arc_year3_close_trace",
+    "readers": [],
+    "variants": [
+      "arc_year4_close_father_passed"
+    ]
   }
 ]
