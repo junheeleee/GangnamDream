@@ -1,0 +1,155 @@
+{
+  "ja": [
+    {
+      "id": "arc_y5_three_in_room_other_actor",
+      "title": "",
+      "description": "",
+      "choices": [
+        {
+          "text": "",
+          "result_text": ""
+        },
+        {
+          "text": "",
+          "result_text": ""
+        },
+        {
+          "text": "",
+          "result_text": ""
+        }
+      ]
+    },
+    {
+      "id": "arc_y5_three_in_room_decision_other_actor",
+      "title": "",
+      "description": "",
+      "choices": [
+        {
+          "text": "",
+          "result_text": ""
+        },
+        {
+          "text": "",
+          "result_text": ""
+        },
+        {
+          "text": "",
+          "result_text": ""
+        }
+      ]
+    },
+    {
+      "id": "arc_y5_room_consent_receipt_jiyeon",
+      "title": "",
+      "description": "",
+      "choices": [
+        {
+          "text": "",
+          "result_text": ""
+        }
+      ]
+    }
+  ],
+  "zh-CN": [
+    {
+      "id": "arc_y5_three_in_room_other_actor",
+      "title": "",
+      "description": "",
+      "choices": [
+        {
+          "text": "",
+          "result_text": ""
+        },
+        {
+          "text": "",
+          "result_text": ""
+        },
+        {
+          "text": "",
+          "result_text": ""
+        }
+      ]
+    },
+    {
+      "id": "arc_y5_three_in_room_decision_other_actor",
+      "title": "",
+      "description": "",
+      "choices": [
+        {
+          "text": "",
+          "result_text": ""
+        },
+        {
+          "text": "",
+          "result_text": ""
+        },
+        {
+          "text": "",
+          "result_text": ""
+        }
+      ]
+    },
+    {
+      "id": "arc_y5_room_consent_receipt_jiyeon",
+      "title": "",
+      "description": "",
+      "choices": [
+        {
+          "text": "",
+          "result_text": ""
+        }
+      ]
+    }
+  ],
+  "zh-TW": [
+    {
+      "id": "arc_y5_three_in_room_other_actor",
+      "title": "",
+      "description": "",
+      "choices": [
+        {
+          "text": "",
+          "result_text": ""
+        },
+        {
+          "text": "",
+          "result_text": ""
+        },
+        {
+          "text": "",
+          "result_text": ""
+        }
+      ]
+    },
+    {
+      "id": "arc_y5_three_in_room_decision_other_actor",
+      "title": "",
+      "description": "",
+      "choices": [
+        {
+          "text": "",
+          "result_text": ""
+        },
+        {
+          "text": "",
+          "result_text": ""
+        },
+        {
+          "text": "",
+          "result_text": ""
+        }
+      ]
+    },
+    {
+      "id": "arc_y5_room_consent_receipt_jiyeon",
+      "title": "",
+      "description": "",
+      "choices": [
+        {
+          "text": "",
+          "result_text": ""
+        }
+      ]
+    }
+  ]
+}
