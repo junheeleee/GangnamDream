@@ -270,10 +270,10 @@
     "registry_external_source_raster_assets": 79,
     "registry_external_packaged_raster_assets": 71,
     "source_only_gdignored_raster_assets": 8,
-    "registry_external_raster_paths_sha256": "ce7314008f23dd252a915fc81467b13cbb6abc06a446b13284489eec2655ac9e",
-    "registry_external_raster_content_sha256": "279db93ed0fdbad8642f2d88ab2829d3a932b5316b177caf845f3ddc198da47b",
-    "registry_external_packaged_paths_sha256": "1487ac4626af5c98c8e3413e422de52ec94cfc97c8ee69c49f2886f549ba8eab",
-    "registry_external_packaged_content_sha256": "1a9a3e68f7edf3df45acff3b0ba85dd9476fc5a5c196fe68ebe78715bc1b34e6",
+    "registry_external_raster_paths_sha256": "4d1e72166f9563014e4503fa527ab053c3f07eed91b1480b8fca5ade723c2d20",
+    "registry_external_raster_content_sha256": "01577e53913216c8338f0234996153f3b4097ed8e1bba0b06b213a24a6da1630",
+    "registry_external_packaged_paths_sha256": "5eeac5c82b53abce0221b84bd5b742b6cebc5340c7928b94b0cbc71344a4b6e3",
+    "registry_external_packaged_content_sha256": "8ff7ed8d25af4c705121b87d5aa8bcfb716bbe63d93479966b3038c2a29043e9",
     "source_only_gdignored_paths_sha256": "f53a4433d398f59a1f71b77af81a840587083f9eca7a7d89ba4d6b1e46dfb2a4",
     "audio_source_assets": 154
   },
@@ -400,7 +400,7 @@
       {
         "id": "demo_hands_on_objects",
         "packaged": true,
-        "review": "eadb44c9·5db24482에서 ImageGen으로 사전 제작한 게임 소품. 은행 단말기·공책·서명지·휴대폰·스캐너, 바코드가 붙은 삼각김밥과 서류철을 원본 및 게임 화면에서 대조했다. 별도 스톡 파일을 쓰지 않았다.",
+        "review": "eadb44c9·5db24482에서 ImageGen으로 사전 제작한 게임 소품. 은행 단말기·공책·서명지·휴대폰·스캐너, 바코드가 붙은 삼각김밥과 서류철을 원본 및 게임 화면에서 대조했다. 계산대 창밖은 비가 없는 식사 원문에 맞춰 마른 길로 수정했다. 별도 스톡 파일을 쓰지 않았다.",
         "paths": [
           "assets/interaction/association_folder.jpg",
           "assets/interaction/bank_keypad.jpg",
@@ -434,14 +434,21 @@
         ]
       },
       {
-        "id": "demo_presence_backgrounds",
+        "id": "demo_presence_gangnam_candidate",
         "packaged": true,
-        "review": "0d60fad9에서 기존 게임 배경을 레퍼런스로 ImageGen을 사용한 P3 후보 원화. 빈 주민센터·아버지 집·젖은 강남 거리·빗속 정류장을 대조했다. 패키지에는 포함되며 작품 채택은 Claude 판정 대기다.",
+        "review": "Claude 844 답변 5절의 비 반려를 반영해 기존 프로젝트 배경을 레퍼런스로 ImageGen에서 다시 제작했다. 보도·차로가 마른 밤거리임을 화면에서 확인했다. 채택 판정까지 후보로 보관한다.",
         "paths": [
-          "assets/backgrounds/demo_presence/community_center.jpg",
-          "assets/backgrounds/demo_presence/dad_house.jpg",
-          "assets/backgrounds/demo_presence/gangnam_night.jpg",
-          "assets/backgrounds/demo_presence/street_rainy_bus_stop_wallet.jpg"
+          "assets/backgrounds/demo_presence/gangnam_night.jpg"
+        ]
+      },
+      {
+        "id": "retained_pre_844_backgrounds",
+        "packaged": true,
+        "review": "Claude가 승인한 주민센터·아버지 집·빗속 정류장 이미지가 기존 등록부의 세 ID를 이어받았다. 예전 원본도 프로젝트에 남아 패키지에 들어가므로 출시 검수 범위에 포함한다. 기존 미술 원장의 검수 이력은 7bc6a7f4에서 확인할 수 있다.",
+        "paths": [
+          "assets/backgrounds/community_center.png",
+          "assets/backgrounds/family_living_room.png",
+          "assets/backgrounds/seoul_bus_stop_wallet.png"
         ]
       }
     ]
