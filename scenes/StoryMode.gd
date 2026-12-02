@@ -9967,7 +9967,9 @@ func _make_choice_button(text: String, idx: int, display_num: int = -1,
 
 func _hands_on_rule(event_id: String, hook: String, choice_index := -1, hold := false) -> Dictionary:
 	for row: Dictionary in HANDS_ON_BEATS.data:
-		if row.event_id != event_id or row.hook != hook or (row.kind == "hold") != hold:
+		if row.event_id != event_id and not event_id in row.get("variants", []):
+			continue
+		if row.hook != hook or (row.kind == "hold") != hold:
 			continue
 		if row.choices.is_empty():
 			return row
@@ -10465,12 +10467,56 @@ func _on_interaction_beat_completed(value: Variant) -> void:
 	_after_result()
 
 
+func _year_journal_line() -> String:
+	# Reuse the actual choice recorded during this year, rendered from the
+	# active locale. The year-close action itself is already the newest row.
+	var first_turn := maxi(1, GameState.turn - 47)
+	for i in range(GameState.event_log.size() - 2, -1, -1):
+		var entry: Dictionary = GameState.event_log[i]
+		if int(entry.get("turn", 0)) < first_turn:
+			break
+		var recorded: Dictionary = DataRegistry.find_event(str(entry.get("event_id", "")))
+		var choices: Array = recorded.get("choices", [])
+		var index := int(entry.get("choice_index", -1))
+		if index >= 0 and index < choices.size():
+			return _fmt(str(choices[index].get("text", "")))
+	return ""
+
+
+func _quoted_reply(choice: Dictionary) -> String:
+	var text := _fmt(str(choice.get("result_text", "")))
+	var pairs := {"“": "”", "‘": "’", "「": "」", "『": "』", "\"": "\""}
+	var start := text.length()
+	var end := -1
+	for opener in pairs:
+		var left := text.find(opener)
+		if left >= 0 and left < start:
+			var right := text.find(pairs[opener], left + 1)
+			if right > left + 1:
+				start = left
+				end = right
+	return text.substr(start + 1, end - start - 1) if end > start else ""
+
+
 func _open_interaction_on_result_start(event_id: String, choice_index: int) -> bool:
 	var rule := _hands_on_rule(event_id, "result_start", choice_index)
 	if rule.is_empty() or _read_only_replay or is_instance_valid(_interaction_beat):
 		return false
 	var kind := str(rule.kind)
 	match kind:
+		"trace":
+			var journal := TRACE_WRITE_BEAT.new()
+			if rule.params.get("source") == "net_assets":
+				journal.caption = LocaleManager.ui("5년. 30억.", "Five years. Three billion won.")
+				journal.line_text = LocaleManager.format_money(GameState.get_total_asset_value())
+			else:
+				journal.line_text = _year_journal_line()
+			if journal.line_text.is_empty():
+				journal.free()
+				return false
+			journal.completed.connect(_finish_result_start_beat)
+			_mount_hands_on(journal, rule.params)
+			return true
 		"feed":
 			var feed := FEED_BEAT.new()
 			feed.params = rule.params
@@ -10480,10 +10526,14 @@ func _open_interaction_on_result_start(event_id: String, choice_index: int) -> b
 		"pin":
 			var pad: Control = PIN_PAD_BEAT.new()
 			pad.name = "PinSendBeat"
-			pad.set("mode", "send")
+			pad.set("mode", str(rule.params.get("mode", "send")))
+			pad.set("balance_after", float(GameState.money))
 			pad.set("expected_pin", str(GameState.flags.get(str(rule.params.read_flag), "")))
-			pad.set("prompt_text", LocaleManager.ui("비밀번호를 보내세요", "Send the PIN"))
-			pad.set("wrong_reply", LocaleManager.ui("“틀렸는데요. 본인 거요.”", "“That’s wrong. Your own.”"))
+			if rule.params.get("mode", "send") == "send":
+				pad.set("prompt_text", LocaleManager.ui("비밀번호를 보내세요", "Send the PIN"))
+				pad.set("wrong_reply", LocaleManager.ui("“틀렸는데요. 본인 거요.”", "“That’s wrong. Your own.”"))
+			else:
+				pad.set("wrong_reply", _hands_on_text(str(rule.params.get("wrong_reply_key", ""))))
 			pad.connect("completed", _finish_result_start_beat)
 			_mount_hands_on(pad, rule.params)
 			return true
@@ -10498,7 +10548,8 @@ func _open_interaction_on_result_start(event_id: String, choice_index: int) -> b
 		"sign":
 			var sign: Control = TRACE_WRITE_BEAT.new()
 			sign.name = "SignBeat"
-			sign.set("caption", LocaleManager.ui("반환 동의서 · 서명", "Return consent form · Signature"))
+			if rule.params.get("caption") == "return_form":
+				sign.set("caption", LocaleManager.ui("반환 동의서 · 서명", "Return consent form · Signature"))
 			sign.set("line_text", _fmt("{name}"))
 			sign.connect("completed", _finish_result_start_beat)
 			_mount_hands_on(sign, rule.params)
@@ -10509,12 +10560,15 @@ func _open_interaction_on_result_start(event_id: String, choice_index: int) -> b
 			if choice_index >= 0 and choice_index < choices.size():
 				line = _fmt(str((choices[choice_index] as Dictionary).get("text", "")))
 			line = line.strip_edges().trim_prefix("“").trim_suffix("”").trim_prefix("\"").trim_suffix("\"")
+			if rule.params.get("source") == "result_quote" and choice_index >= 0 and choice_index < choices.size():
+				line = _quoted_reply(choices[choice_index])
 			if line.is_empty():
 				return false
 			var reply: Control = TYPE_REPLY_BEAT.new()
 			reply.name = "TypeReplyBeat"
 			reply.set("reply_text", line)
-			reply.set("header_text", LocaleManager.ui("한빛유통 채용팀", "Hanbit Distribution Recruiting"))
+			if rule.params.get("header") == "hanbit":
+				reply.set("header_text", LocaleManager.ui("한빛유통 채용팀", "Hanbit Distribution Recruiting"))
 			reply.connect("completed", _finish_result_start_beat)
 			_mount_hands_on(reply, rule.params)
 			return true

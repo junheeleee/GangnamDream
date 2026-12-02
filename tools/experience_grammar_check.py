@@ -58,12 +58,24 @@ def validate_beats(rows, events, strings):
             errors.append(f"{rid}: choice-free body required")
         if indices and hook == "before_choices" and kind != "hold":
             errors.append(f"{rid}: input precedes choice")
-        for i in indices or range(max(1, n)):
-            slot = (event_id, hook, kind == "hold", i)
-            if slot in hooks:
-                errors.append(f"{rid}: overlapping hook")
-            hooks.add(slot)
+        for target in [event_id, *row.get("variants", [])]:
+            if target not in events:
+                errors.append(f"{rid}: missing shipping variant {target}")
+                continue
+            target_n = len(events[target].get("choices", []))
+            if any(i >= target_n for i in indices):
+                errors.append(f"{rid}: unavailable choice in {target}")
+            for i in indices or range(max(1, target_n)):
+                slot = (target, hook, kind == "hold", i)
+                if slot in hooks:
+                    errors.append(f"{rid}: overlapping hook")
+                hooks.add(slot)
         params = row["params"]
+        paths = [v for k, v in params.items() if k.endswith("_path") or k == "result_art"]
+        paths += params.get("images", [])
+        for path in paths:
+            if not path.startswith("res://assets/") or not (ROOT / path[6:]).is_file():
+                errors.append(f"{rid}: missing asset {path}")
         if kind == "hold" and (hook != "before_choices" or not isinstance(params.get("seconds"), (int, float))
                                or not 0 < params["seconds"] <= 10):
             errors.append(f"{rid}: invalid hold duration or hook")
@@ -159,7 +171,8 @@ def main():
         cases = [
             dict(event_id="missing"), dict(choices=[999]), dict(choices=[-1]), dict(kind="new"),
             dict(hook="missing"), dict(echo_of="future"), dict(readers=[]),
-            dict(params={"title_key": "missing"}),
+            dict(params={"title_key": "missing"}), dict(variants=["missing"]),
+            dict(params={"item_path": "res://assets/missing.png"}),
         ]
         for replacement in cases:
             broken = deepcopy(rows)
