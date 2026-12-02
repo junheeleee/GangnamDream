@@ -19,3 +19,5 @@ W235 미실행 재현은 격리된 Godot 4.6.2에서 `Chapter5FinaleRouteCheck.t
 | `arc_final_countdown_career_executed` | ja·zh-CN·zh-TW | title, description, choices[0..2].text, choices[0..2].result_text |
 | `arc_y5_startup_contract_execution_c3` | ja·zh-CN·zh-TW | title, description, choices[0..1].text, choices[0..1].result_text |
 | `arc_final_countdown_startup_executed` | ja·zh-CN·zh-TW | title, description, choices[0..2].text, choices[0..2].result_text |
+
+[~] C. Claude 12-02 답변 2에 따라 실제 M57 접수 영수증으로 부동산 M59·M60을 나눈다. 자기명의 원고와 추가 번역은 Claude가 작성한다.
