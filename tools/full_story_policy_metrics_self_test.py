@@ -141,16 +141,27 @@ class PolicyRhythmTest(unittest.TestCase):
         self.assertEqual(legacy["last_week"], 8)
 
     def test_terminal_worth_and_lifetime_peak_leave_unsettled_month_empty(self):
-        self.rows.pop()
+        self.rows = []
+        self.add(1, "run_start", {})
+        for week in range(1, 241):
+            self.add(week, "week_open", {"state": {}})
+            if week < 240:
+                self.add(week, "week_close", {"state_after": {}})
         self.add(240, "early_ending", {"ending_id": "jaehyuk_way", "terminal_receipt": {
+            "ending_id": "jaehyuk_way", "ending_net_won": 846_211_043,
             "autosave_sha256": "a" * 64, "last_settled_week": 239}})
+        for page in range(6):
+            self.add(240, "ending_page", {"page_index": page})
         self.add(240, "run_end", {"status": "pass", "final_state": {
             "total_assets": 846_211_043, "lifetime_peak_net_won": 5_615_050_511}})
         result = self.measure()
+        self.assertTrue(result["rhythm_trace_complete"])
         self.assertIsNone(result["m60"])
         self.assertEqual(result["final"]["total_assets"], 846_211_043)
         self.assertEqual(result["final"]["lifetime_peak_net_won"], 5_615_050_511)
         self.assertEqual(result["terminal_receipt"]["autosave_sha256"], "a" * 64)
+        self.rows[-2]["payload"]["page_index"] = 4
+        self.assertFalse(self.measure()["rhythm_trace_complete"])
 
     def test_closed_weeks_and_real_decisions(self):
         result = self.measure()

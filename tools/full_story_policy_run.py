@@ -427,6 +427,8 @@ def read_trace(path: Path | None) -> dict:
     money_by_week: dict[int, float] = {}
     ending = ""
     terminal_receipt = {}
+    unsettled_terminal = False
+    terminal_pages = []
     last_week = 0
     errors: list[str] = []
     checkpoints = {}
@@ -564,6 +566,9 @@ def read_trace(path: Path | None) -> dict:
             elif kind == "early_ending":
                 ending = str(payload.get("ending_id", "")) or ending
                 terminal_receipt = payload.get("terminal_receipt") or {}
+                unsettled_terminal = week == 240
+            elif kind == "ending_page" and week == 240:
+                terminal_pages.append(payload.get("page_index"))
             elif kind == "ending_open":
                 ending = str(payload.get("ending_id", "")) or ending
             elif kind == "run_end":
@@ -582,6 +587,14 @@ def read_trace(path: Path | None) -> dict:
     # A game over may open the next week without closing it. Only closed
     # weeks contribute, including for historical W240 terminal records.
     source_known = bool(identity and all(identity))
+    if unsettled_terminal:
+        if (last_week != 239 or 240 not in opened or terminal_pages != list(range(6))
+                or not isinstance(terminal_receipt, dict)
+                or terminal_receipt.get("last_settled_week") != 239
+                or terminal_receipt.get("ending_id") != ending
+                or not re.fullmatch(r"[a-f0-9]{64}", str(terminal_receipt.get("autosave_sha256", "")))
+                or terminal_receipt.get("ending_net_won") != final.get("total_assets")):
+            errors.append("W240 pre-settlement terminal lacks matching accounting, save, or six ending pages")
     complete = bool(played) and end_status == "pass" and source_known and not errors and closed_weeks == played
     gaps = streak_lengths(played - weeks_story)
     months = set(range(1, last_week // 4 + 1))  # exclude the unfinished terminal month
