@@ -1,9 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-# A full 24-week raw-input route takes about 9m20s on the macOS OpenGL QA host.
-# Keep roughly 28% wall-clock headroom while the in-scene stagnation guards
-# remain responsible for detecting routes that stop making progress.
 qa_timeout_seconds="${GANGNAM_QA_TIMEOUT_SECONDS:-720}"
 run_qa_limited() {
   if command -v gtimeout >/dev/null 2>&1; then
@@ -24,97 +21,20 @@ run_qa_limited() {
 ulimit -f "${GANGNAM_QA_MAX_FILE_BLOCKS:-32768}" 2>/dev/null || true
 
 mode="${1:-}"
-if [[ "${mode}" == "full-matrix" ]]; then
-  for language_value in ko en; do
-    for device_value in keyboard gamepad; do
-      "${BASH_SOURCE[0]}" "${language_value}-${device_value}"
-    done
-  done
-  echo "CORE_LOOP_V2_FULL_MATRIX_OK languages=ko+en devices=keyboard+gamepad weeks=24 cases=4"
-  exit 0
-fi
-if [[ "${mode}" == "month-one-matrix" ]]; then
-  for language_value in ko en; do
-    for device_value in keyboard gamepad; do
-      for path_value in livelihood people recovery; do
-        "${BASH_SOURCE[0]}" \
-          "month-one-${language_value}-${device_value}-${path_value}"
-      done
-    done
-  done
-  echo "CORE_LOOP_V2_MONTH_ONE_MATRIX_OK languages=ko+en devices=keyboard+gamepad paths=livelihood+people+recovery cases=12"
-  exit 0
-fi
-if [[ "${mode}" == "surface-matrix" ]]; then
-  for language_value in ko en; do
-    for resolution_value in 1280x800 960x600; do
-      "${BASH_SOURCE[0]}" \
-        "surface-${language_value}-${resolution_value}"
-    done
-  done
-  echo "CORE_LOOP_V2_SURFACE_MATRIX_OK languages=ko+en resolutions=1280x800+960x600 cases=4"
-  exit 0
-fi
-
-cycle_path=""
-modal_priority_only=false
-resolution="1280x800"
-if [[ "${mode}" == "modal-priority-ko-gamepad" || "${mode}" == "modal-priority-en-keyboard" ]]; then
-  modal_priority_only=true
-  route_mode="${mode#modal-priority-}"
-  language="${route_mode%%-*}"
-  device="${route_mode##*-}"
-  scope="core-loop-v2-${device}"
-  marker="CORE_LOOP_V2_MODAL_PRIORITY_OK device=${device} lang=${language} fixture=controlled-w17"
-  pad=""
-  if [[ "${device}" == "gamepad" ]]; then
-    pad="playstation"
-  fi
-elif [[ "${mode}" =~ ^month-one-(ko|en)-(keyboard|gamepad)-(livelihood|people|recovery)$ ]]; then
-  language="${BASH_REMATCH[1]}"
-  device="${BASH_REMATCH[2]}"
-  cycle_path="${BASH_REMATCH[3]}"
-  scope="core-loop-v2-${device}"
-  marker="CORE_LOOP_V2_MONTH_ONE_PATH_OK device=${device} lang=${language} path=${cycle_path} weeks=4"
-  pad=""
-  if [[ "${device}" == "gamepad" ]]; then
-    pad="playstation"
-  fi
-elif [[ "${mode}" =~ ^surface-(ko|en)-(1280x800|960x600)$ ]]; then
-  language="${BASH_REMATCH[1]}"
-  resolution="${BASH_REMATCH[2]}"
-  scope="core-loop-v2"
-  marker="SCREENSHOT_QA_DONE scope=core-loop-v2 lang=${language}"
-  pad=""
-else
-  case "${mode}" in
-    ko-keyboard|ko-gamepad|en-keyboard|en-gamepad)
-      language="${mode%%-*}"
-      device="${mode##*-}"
-      scope="core-loop-v2-${device}"
-      marker="CORE_LOOP_V2_INPUT_OK device=${device} lang=${language} weeks=24"
-      pad=""
-      if [[ "${device}" == "gamepad" ]]; then
-        pad="playstation"
-      fi
-      ;;
-    *)
-      echo "usage: $0 {modal-priority-ko-gamepad|modal-priority-en-keyboard|full-matrix|{ko|en}-{keyboard|gamepad}|month-one-matrix|surface-matrix|month-one-{ko|en}-{keyboard|gamepad}-{livelihood|people|recovery}|surface-{ko|en}-{1280x800|960x600}}" >&2
-      exit 2
-      ;;
-  esac
-fi
-
-qa_args=("--qa=${scope}" "--lang=${language}")
-if [[ "${modal_priority_only}" == true ]]; then
-  qa_args+=("--modal-priority-only")
-fi
-if [[ -n "${cycle_path}" ]]; then
-  qa_args+=("--month-one-only" "--cycle-path=${cycle_path}")
-fi
-if [[ -n "${pad}" ]]; then
-  qa_args+=("--pad=${pad}")
-fi
+case "${mode}" in
+  modal-priority-ko-gamepad)
+    qa_args=(--qa=core-loop-v2-gamepad --lang=ko --pad=playstation --modal-priority-only)
+    marker="CORE_LOOP_V2_MODAL_PRIORITY_OK device=gamepad lang=ko fixture=controlled-w17"
+    ;;
+  modal-priority-en-keyboard)
+    qa_args=(--qa=core-loop-v2-keyboard --lang=en --modal-priority-only)
+    marker="CORE_LOOP_V2_MODAL_PRIORITY_OK device=keyboard lang=en fixture=controlled-w17"
+    ;;
+  *)
+    echo "Retired weekly-board route. Run python3 tools/run_story_demo_input.py pad or keyboard." >&2
+    exit 2
+    ;;
+esac
 
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 project_root="$(cd "${script_dir}/.." && pwd)"
@@ -135,30 +55,10 @@ elif ! command -v "${godot_bin}" >/dev/null 2>&1; then
   exit 2
 fi
 
-runner=("${godot_bin}")
-display_args=(--rendering-driver opengl3)
-audio_args=()
-if [[ "${GANGNAM_QA_XVFB:-0}" == "1" ]]; then
-  if ! command -v xvfb-run >/dev/null 2>&1; then
-    echo "GANGNAM_QA_XVFB=1 requires xvfb-run." >&2
-    exit 2
-  fi
-  runner=(xvfb-run -a "${godot_bin}")
-  display_args=(--display-driver x11 --rendering-driver opengl3)
-  # CI's virtual display has no PulseAudio/ALSA device. The input and surface
-  # routes do not judge sound, so use Godot's deterministic silent driver and
-  # keep real local A/V runs on their platform driver.
-  audio_args=(--audio-driver Dummy)
-fi
-
 cd "${project_root}"
-qa_command=("${runner[@]}" "${display_args[@]}")
-if ((${#audio_args[@]} > 0)); then
-  qa_command+=("${audio_args[@]}")
-fi
-qa_command+=(
+qa_command=("${godot_bin}" --headless --audio-driver Dummy
   --log-file "${qa_root}/godot.log"
-  --resolution "${resolution}" res://tools/ScreenshotQA.tscn --
+  --resolution 1280x800 res://tools/ScreenshotQA.tscn --
   "${qa_args[@]}"
   --demo-build --core-loop-v2-playtest-build --qa-isolated-user-data
 )
