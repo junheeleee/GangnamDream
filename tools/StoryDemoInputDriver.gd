@@ -9,6 +9,7 @@ var device := OS.get_environment("STORY_DEMO_INPUT_DEVICE")
 const CAFE_CHOICES := {"peek": 0, "resume": 1, "leave": 2}
 var cafe := OS.get_environment("STORY_DEMO_INPUT_CAFE")
 var chronology: Array[String] = []
+var event_turns := {}
 var completed := {}
 var attached := {}
 var started := false
@@ -107,6 +108,7 @@ func _story(scene: Node) -> void:
 	if last_event != event and not event.is_empty():
 		last_event = event
 		chronology.append(event)
+		event_turns[event] = GameState.turn
 		print("STORY_DEMO_INPUT_EVENT ", event, " turn=", GameState.turn)
 	var beat := scene.get("_interaction_beat") as Control
 	if is_instance_valid(beat):
@@ -183,7 +185,9 @@ func _finish(scene: Node) -> void:
 			if completed.has(rule.id):
 				errors.append("folder opened on " + cafe)
 			continue
-		if int(rule.get("month") if rule.get("month") != null else 1) <= 6 and not completed.has(rule.id):
+		var required := int(rule.get("month") if rule.get("month") != null else 1) <= 6
+		required = required or (rule.hook == "before_choices" and rule.choices.is_empty() and chronology.has(rule.event_id))
+		if required and not completed.has(rule.id):
 			missing.append(rule.id)
 	var previous := -1
 	for id in ["story_pressure", "v2_hanbit_interview", "cafe_00", "v2_hanbit_offer_message"]:
@@ -191,6 +195,14 @@ func _finish(scene: Node) -> void:
 		if position <= previous or chronology.count(id) != 1:
 			errors.append("missing, duplicated, or out of sequence: " + str(id))
 		previous = position
+	if event_turns.get("story_pressure") != 1 or event_turns.get("v2_hanbit_offer_message") != 17:
+		errors.append("Hanbit opening or W17 offer moved")
+	var interview := int(event_turns.get("v2_hanbit_interview", 0))
+	if interview < 5 or interview > 7 or event_turns.get("arc_temptation_fallout") != 8:
+		errors.append("interview and W8 choice require separate weeks in M02")
+	var visit := int(event_turns.get("cafe_00", 0))
+	if visit < 9 or visit > 12 or visit != event_turns.get("v2_gangnam_receipt_walk", 12):
+		errors.append("cafe visit must follow the M03 walk in the same week or fall on W12")
 	for folder_event in ["cafe_listen_01", "cafe_peek_01"]:
 		if chronology.count(folder_event) != (1 if cafe == "peek" else 0):
 			errors.append("unexpected folder path " + folder_event)
