@@ -121,7 +121,7 @@
   {
     "id": "story_prologue_goal",
     "title": "The Notebook",
-    "description": "He opened the worn notebook on his desk. A home in Gangnam, the place his father had lost his life's savings trying to buy. Nobody had brought it up since.\n\n{name} left the first line blank. On the next he wrote: Five years. Three billion won. He moved his pen back up.",
+    "description": "He opened the worn notebook on his desk. A home in Gangnam, the place his father had lost his life's savings trying to buy. Nobody had brought it up since. The doctor had only told his father to be careful. He hadn't said for how many years.\n\n{name} left the first line blank. On the next he wrote: Five years. Three billion won. He moved his pen back up.",
     "choices": [
       {
         "text": "I will give my father a home again.",
@@ -155,7 +155,7 @@
   {
     "id": "story_pressure",
     "title": "Can't Wait Any Longer",
-    "description": "His pocket buzzed. A wedding invitation in the old school group chat. {name} typed “Congratulations” and closed it. The jobs app was right beside it.",
+    "description": "His pocket buzzed. Two lines on the lock screen. Goshiwon rent, 650,000 won, auto-debit at month's end. A wedding invitation in the old school group chat. {name} typed “Congratulations” and closed it. The jobs app was right beside it.",
     "choices": [
       {
         "text": "Open the jobs app",

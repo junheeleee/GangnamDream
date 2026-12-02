@@ -83432,8 +83432,8 @@
         "target_sha256": "f902bb31c73c5e0239d2e6953f2f2eb08d822b3820ffa96b96748d051b0757f2"
       },
       "events:story_pressure:/description": {
-        "source_sha256": "992ff8dd8d67550566d004b368e2b77e792738c1407ee219989b05119526df60",
-        "target_sha256": "e6336da016ce6d751a4279962f9f40d3dc6c6d8eca9cddebad1c0e1bb036808b"
+        "source_sha256": "3b31050dbcbd2119b3de499e5faa173fe1e9cfe347d33327b4bd5d7603832795",
+        "target_sha256": "cdd3845dd09694051475a6c4e4873b3d8de3a14c663a9125c935c0f9b5cfa8b6"
       },
       "events:story_pressure:/title": {
         "source_sha256": "f542b42118aca05e243a59f9e9617a47d6c9b2d8572394661ad43fe2d008839f",
@@ -83488,8 +83488,8 @@
         "target_sha256": "e008e1c127e6d79a4c3a57d82ab6d444d8cecadb6b206eb945cdb59808f04503"
       },
       "events:story_prologue_goal:/description": {
-        "source_sha256": "c96e3f7372237f8fc0285f5ed8a7ed7c619ea45dc30e68325e259e7cb3aa0a5e",
-        "target_sha256": "a488566f6f4d7d9521a68e07965cc0b52bde86afde3dbb303a59aa8c1685cf33"
+        "source_sha256": "0877442267bfaeda208f72503b6ff10035a9b6b01c6b1d87fce56c3c435f5816",
+        "target_sha256": "1a74625c95e299b3b3ff68eed37ec716b4a220621b0c15485b7dfddfee1f4054"
       },
       "events:story_prologue_goal:/title": {
         "source_sha256": "070bf89c4b4c8df271041e51e114886f53630dc6f8b80949ba40267be8e59b2b",
@@ -136946,8 +136946,8 @@
         "target_sha256": "8138f45fc1926d0453822615a7d382a31036b0255d9b0767305fb59e6c2651ef"
       },
       "events:story_pressure:/description": {
-        "source_sha256": "992ff8dd8d67550566d004b368e2b77e792738c1407ee219989b05119526df60",
-        "target_sha256": "6a16f66b50230f2ba4baeb83079069db55bc2a6d4aa683f790cf38714d1afac5"
+        "source_sha256": "3b31050dbcbd2119b3de499e5faa173fe1e9cfe347d33327b4bd5d7603832795",
+        "target_sha256": "c8d92280d4768ff38ce0b4262ec1641ba57313d96212cfc944bc78994cc7de16"
       },
       "events:story_pressure:/title": {
         "source_sha256": "f542b42118aca05e243a59f9e9617a47d6c9b2d8572394661ad43fe2d008839f",
@@ -137002,8 +137002,8 @@
         "target_sha256": "90919143e0680ff4e9e954cdfef9491ce350c3199ead51397304b521165865c4"
       },
       "events:story_prologue_goal:/description": {
-        "source_sha256": "c96e3f7372237f8fc0285f5ed8a7ed7c619ea45dc30e68325e259e7cb3aa0a5e",
-        "target_sha256": "30afec694811162893fb0eb9fa3630301e6eeee0d029a401a1f85bb96fcc066a"
+        "source_sha256": "0877442267bfaeda208f72503b6ff10035a9b6b01c6b1d87fce56c3c435f5816",
+        "target_sha256": "8f58edfcd10402a9620041cf5d0a67a5829da2b9729045361a570a4f0c7bc417"
       },
       "events:story_prologue_goal:/title": {
         "source_sha256": "070bf89c4b4c8df271041e51e114886f53630dc6f8b80949ba40267be8e59b2b",
@@ -197116,8 +197116,8 @@
         "target_sha256": "a8ae4edef6e59cc1698de67d3e8cfe49d7573650e5527f0c388100c10fab0cc7"
       },
       "events:story_pressure:/description": {
-        "source_sha256": "992ff8dd8d67550566d004b368e2b77e792738c1407ee219989b05119526df60",
-        "target_sha256": "25c14331b6186ee43a2fd0b461bad53f8a18e79c770ee3e4280220d9cad23fa3"
+        "source_sha256": "3b31050dbcbd2119b3de499e5faa173fe1e9cfe347d33327b4bd5d7603832795",
+        "target_sha256": "f5f36f9932878a0541c01085718d4f4abfa0fe466b93242fb51d36b0e05ff28c"
       },
       "events:story_pressure:/title": {
         "source_sha256": "f542b42118aca05e243a59f9e9617a47d6c9b2d8572394661ad43fe2d008839f",
@@ -197172,8 +197172,8 @@
         "target_sha256": "65666290db7cd99fe70853c5fb4cb7337ac07ae8b07caa72d84298a7cc061dcb"
       },
       "events:story_prologue_goal:/description": {
-        "source_sha256": "c96e3f7372237f8fc0285f5ed8a7ed7c619ea45dc30e68325e259e7cb3aa0a5e",
-        "target_sha256": "af0f90b02a889ccbfe6a33e6edfa58e3294650a0e48e4b5251ba962ef07ca3c3"
+        "source_sha256": "0877442267bfaeda208f72503b6ff10035a9b6b01c6b1d87fce56c3c435f5816",
+        "target_sha256": "a8b04ddd4a531db5a6dfdb7a27d2cb91a1bfa9c796487afb0069060402582171"
       },
       "events:story_prologue_goal:/title": {
         "source_sha256": "070bf89c4b4c8df271041e51e114886f53630dc6f8b80949ba40267be8e59b2b",
@@ -236189,7 +236189,7 @@
       }
     }
   },
-  "accepted_sha256": "59b836cef175c9286f7babfc8831a17bfe0d40c3d867aaca5d1c5fd792294060",
+  "accepted_sha256": "eb8ed89a6f5c12e111477d15562a4a8b8f90566564d171b0ed068503308d76d5",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {
