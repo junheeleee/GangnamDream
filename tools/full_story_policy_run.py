@@ -623,6 +623,7 @@ def main() -> int:
     r.add_argument("--capture-romance", action="store_true",
                    help="Save each first reachable heroine choice to an isolated replay directory.")
     r.add_argument("--only", default="", help="comma-separated profile ids or policy names")
+    r.add_argument("--bank-access-probe", action="store_true", help="Measure the skilled reader prioritizing earned private-bank access")
     r.add_argument("--ladder-samples", type=int, help="Run N real games, round-robin across the six capital ladder policies; retain lossless XZ traces")
     r.add_argument("--jobs", type=int, default=3)
     r.add_argument("--timeout", type=int, default=6000)
@@ -669,10 +670,16 @@ def main() -> int:
         args.out.mkdir(parents=True, exist_ok=True)
         profiles_path = PROFILES
         ladder = args.ladder_samples is not None
+        if args.bank_access_probe and not ladder:
+            ap.error("--bank-access-probe requires --ladder-samples")
         if ladder:
             if args.ladder_samples < 1 or args.capture_romance:
                 ap.error("ladder runs require a positive sample count and ordinary policy mode")
             document = build_ladder_profiles(args.ladder_samples)
+            if args.bank_access_probe:
+                for row in document["profiles"]:
+                    if row.get("trading_strategy") == "mania_reader":
+                        row["bank_access_probe"] = True
             profiles_path = args.out.resolve() / "ladder_profiles.json"
             encoded = json.dumps(document, ensure_ascii=False, indent=2) + "\n"
             if profiles_path.exists() and profiles_path.read_text(encoding="utf-8") != encoded:
@@ -682,6 +689,8 @@ def main() -> int:
         if args.only:
             wanted = [w.strip() for w in args.only.split(",") if w.strip()]
             ids = [i for i in ids if i in wanted or i.rsplit("_s", 1)[0] in wanted]
+        if args.bank_access_probe:
+            ids = [i for i in ids if i.startswith("trade_mania_reader_s")]
         if not ids:
             ap.error("no matching policy profiles")
         failed = False
