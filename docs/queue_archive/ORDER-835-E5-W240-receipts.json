@@ -78,6 +78,17 @@
       "last_settled_week": 239,
       "observed_from_week": 240,
       "fresh_title_run": false
+    },
+    "fresh_title_control": {
+      "candidate_commit": "b07ba44275fda44f478f074ec7c5269ae4a9f4cc",
+      "trace_sha256": "e5150fe423a6480ae60b01c3a9c38a6d5c3433ca41ba01e47ae442fd3989d346",
+      "engine_exit_code": 0,
+      "last_week": 240,
+      "ending": "sangchul_reckoning",
+      "m60": 58972768.4878861,
+      "terminal_net_won": 58972768.4878861,
+      "lifetime_peak_net_won": 1175222596.26036,
+      "terminal_receipt": {}
     }
   },
   "trade_mania_reader_s91": {
@@ -159,6 +170,49 @@
       "last_settled_week": 239,
       "observed_from_week": 240,
       "fresh_title_run": false
+    },
+    "fresh_title_control": {
+      "candidate_commit": "b07ba44275fda44f478f074ec7c5269ae4a9f4cc",
+      "trace_sha256": "f69f9c55eb58b6c48456f726f899c95fb19e091bb588636ff3167b61a1d6400a",
+      "engine_exit_code": 0,
+      "last_week": 239,
+      "ending": "jaehyuk_way",
+      "m60": null,
+      "terminal_net_won": 256544155.116762,
+      "lifetime_peak_net_won": 7564016260.0195,
+      "terminal_receipt": {
+        "autosave_sha256": "cfb96d9eb92e3239ec8a244d732de4913a9532bd17a8e371541f972d85b72d63",
+        "decision_receipts": [
+          {
+            "applied_sequence": 253.0,
+            "applied_tuple": {
+              "choice_index": 1.0,
+              "event_id": "arc_final_countdown",
+              "turn": 240.0
+            },
+            "choice_index": 1.0,
+            "event_id": "arc_final_countdown",
+            "expression": false,
+            "turn": 240.0
+          },
+          {
+            "applied_sequence": 254.0,
+            "applied_tuple": {
+              "choice_index": 0.0,
+              "event_id": "arc_final_week",
+              "turn": 240.0
+            },
+            "choice_index": 0.0,
+            "event_id": "arc_final_week",
+            "expression": false,
+            "turn": 240.0
+          }
+        ],
+        "ending_id": "jaehyuk_way",
+        "ending_net_won": 256544155.116762,
+        "last_settled_week": 239,
+        "lifetime_peak_net_won": 7564016260.0195
+      }
     }
   }
 }
