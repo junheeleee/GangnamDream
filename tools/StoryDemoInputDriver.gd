@@ -6,6 +6,9 @@ const STORY := "res://scenes/StoryMode.tscn"
 const RULES: JSON = preload("res://content/meta/hands_on_beats.json")
 const FLAVOR := preload("res://systems/BuildFlavor.gd")
 var device := OS.get_environment("STORY_DEMO_INPUT_DEVICE")
+const CAFE_CHOICES := {"peek": 0, "resume": 1, "leave": 2}
+var cafe := OS.get_environment("STORY_DEMO_INPUT_CAFE")
+var chronology: Array[String] = []
 var completed := {}
 var attached := {}
 var started := false
@@ -13,7 +16,9 @@ var last_event := ""
 var failed := false
 
 func _ready() -> void:
-	if FLAVOR.build_flavor_id() != "demo" or device not in ["keyboard", "pad"]:
+	if cafe.is_empty():
+		cafe = "peek"
+	if not CAFE_CHOICES.has(cafe) or FLAVOR.build_flavor_id() != "demo" or device not in ["keyboard", "pad"]:
 		_fail("expected demo flavor and a physical input event type")
 		return
 	get_tree().node_added.connect(_inspect_node)
@@ -101,7 +106,8 @@ func _story(scene: Node) -> void:
 	var event := str(current.get("id", ""))
 	if last_event != event and not event.is_empty():
 		last_event = event
-		print("STORY_DEMO_INPUT_EVENT ", event)
+		chronology.append(event)
+		print("STORY_DEMO_INPUT_EVENT ", event, " turn=", GameState.turn)
 	var beat := scene.get("_interaction_beat") as Control
 	if is_instance_valid(beat):
 		await _operate(beat, event)
@@ -116,6 +122,8 @@ func _story(scene: Node) -> void:
 				return
 	if scene.get("_showing_choices"):
 		var index := 1 if event == "arc_temptation_01" else 0
+		if event == "cafe_00":
+			index = CAFE_CHOICES[cafe]
 		var box: Control = scene.get("_choice_box")
 		for button: Button in box.find_children("*", "Button", true, false):
 			if button.get_meta("choice_index", -1) == index and button.is_visible_in_tree() and not button.disabled:
@@ -169,16 +177,32 @@ func _operate(beat: Control, event: String) -> void:
 func _finish(scene: Node) -> void:
 	var snapshot: Dictionary = scene.qa_session_snapshot()
 	var missing: Array[String] = []
+	var errors: Array[String] = []
 	for rule: Dictionary in RULES.data:
+		if rule.event_id == "cafe_listen_01" and cafe != "peek":
+			if completed.has(rule.id):
+				errors.append("folder opened on " + cafe)
+			continue
 		if int(rule.get("month") if rule.get("month") != null else 1) <= 6 and not completed.has(rule.id):
 			missing.append(rule.id)
-	print("STORY_DEMO_INPUT_RECAP device=%s weeks=%s settlements=%s completed=%s missing=%s" % [
-		device, snapshot.get("elapsed_weeks"), snapshot.get("monthly_pressure_count"), completed.keys(), missing])
+	var previous := -1
+	for id in ["story_pressure", "v2_hanbit_interview", "cafe_00", "v2_hanbit_offer_message"]:
+		var position := chronology.find(id)
+		if position <= previous or chronology.count(id) != 1:
+			errors.append("missing, duplicated, or out of sequence: " + str(id))
+		previous = position
+	for folder_event in ["cafe_listen_01", "cafe_peek_01"]:
+		if chronology.count(folder_event) != (1 if cafe == "peek" else 0):
+			errors.append("unexpected folder path " + folder_event)
+	if cafe == "resume" and chronology.count("cafe_mind_01") != 1:
+		errors.append("resume selection did not reach its authored result")
+	print("STORY_DEMO_INPUT_RECAP device=%s cafe=%s weeks=%s settlements=%s completed=%s missing=%s errors=%s" % [
+		device, cafe, snapshot.get("elapsed_weeks"), snapshot.get("monthly_pressure_count"), completed.keys(), missing, errors])
 	await scene.call("_stop_smoke_audio", true)
 	await get_tree().process_frame
 	await get_tree().process_frame
-	if not started or snapshot.get("elapsed_weeks") != 24 or snapshot.get("monthly_pressure_count") != 6 or not missing.is_empty():
-		_fail("incomplete M01–M06 input coverage: " + str(missing))
+	if not started or snapshot.get("elapsed_weeks") != 24 or snapshot.get("monthly_pressure_count") != 6 or not missing.is_empty() or not errors.is_empty():
+		_fail("incomplete M01–M06 input coverage: %s %s" % [missing, errors])
 		return
 	print("STORY_DEMO_INPUT_OK ", device)
 	get_tree().quit()
