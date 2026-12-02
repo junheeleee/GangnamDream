@@ -31,7 +31,7 @@
 
 | 패밀리 | 제공자 | 공식 출처 |
 |---|---|---|
-| Nanum Pen | NHN · Sandoll | [Google Fonts 배포 원본](https://github.com/google/fonts/tree/f3b0b9a42e276e9c4d4eff27d77e7ccadc9fa973/ofl/nanumpenscript) |
+| Nanum Pen | NHN · Sandoll | https://github.com/google/fonts/tree/f3b0b9a42e276e9c4d4eff27d77e7ccadc9fa973/ofl/nanumpenscript |
 | Pretendard | Kil Hyung-jin | https://github.com/orioncactus/pretendard |
 | Noto Sans JP | Adobe and Google | https://github.com/notofonts/noto-cjk |
 | Noto Sans SC | Adobe and Google | https://github.com/google/fonts/tree/main/ofl/notosanssc |
@@ -61,6 +61,7 @@ Windows·macOS·Linux/Steam Deck 표본을 별도로 통과해야 한다.
 | 라이선스 사본 | SHA-256 |
 |---|---|
 | `OFL-Pretendard.txt` | `9884c81482f64d1a80941098f152c0c9ea944d57ed45bf38324a2601a50b9ef1` |
+| `OFL-NanumPenScript.txt` | `eeacf16032901d0ed0456876ec77b8f0fda6b3fecec7d972f8543eb602e6c30f` |
 | `OFL-NotoSansJP.txt` | `babcfe66c8a098b2fa279bc724a3a342f8124f77ce18941fbcc1bbb39823cded` |
 | `OFL-NotoSansSC.txt` | `1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9` |
 | `OFL-NotoSansTC.txt` | `1c05c68c34f9708415aada51f17e1b0092d2cea709bf4a94cd38114f9e73d7d9` |
@@ -87,4 +88,3 @@ Windows·macOS·Linux/Steam Deck 표본을 별도로 통과해야 한다.
 못한다.** `export_presets.cfg`의 포함 필터와 게임 내 고지 화면이 이 사본에 닿아야
 한다. 현재 설정의 `제3자 고지`에서 세 패밀리의 출처와 OFL 1.1 전문을 읽을 수
 있으며, 고지 데이터는 이 원장과 실제 파일에서 결정론적으로 생성한다.
-| `OFL-NanumPenScript.txt` | `eeacf16032901d0ed0456876ec77b8f0fda6b3fecec7d972f8543eb602e6c30f` |
