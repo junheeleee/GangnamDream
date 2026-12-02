@@ -43,3 +43,7 @@
    - `run_story_background_context_check.py`: W4(`arc_temptation_01` 넘긴다 → 비밀번호 보내기)·W8(`arc_temptation_fallout` 서명) 결과 첫 쪽에서 "skipped a page / expected page 1 start". 결과 앞 손조작이 열린 동안 검사가 입력으로 쪽을 넘긴다. 기대: 검사가 손조작을 `auto_complete()`로 닫은 뒤 쪽 순서를 확인한다(제품 동작은 유지).
    - `StoryPlaybackCheck.tscn`: CI(`817ee33f`)는 `ko/natural: fresh advance did not open only the authored choices`로 실패한다. 선택 전 손조작(`story_prologue_goal` 따라 쓰기)이 열린 동안 검사가 선택지만 기대한다. 검사는 손조작을 `auto_complete()`로 닫은 뒤 선택지를 확인한다. 로컬에서는 종료 시 "4 resources still in use"도 보였다. 손조작 부품(`scenes/fx/*Beat.gd`)이 닫힐 때 트윈·람다·그라데이션 텍스처 참조를 남기는지 확인하고 끊는다. 기대: 경고 0.
    - 기존 환경 전용 실패(ManualSaveCheck 4건, ChapterFour 전용 러너, 번역 자체 검사 4건)는 main과 같다.
+
+### 공개 타이틀에서 M06 출구까지 · 답변 11
+
+2026-12-02, 소스 `5a451dcf`. 한국어 패드와 영어 키보드로 각각 공개 타이틀의 새 게임을 눌러 24주·결산 6회·결말 요약까지 진행했다. 두 판 모두 V2 주간판 0회, 종료 자원 경고 0건. M01 SNS 넘기기와 길게 눌러 삭제하기가 두 판에 모두 기록됐다. 요구 등록부 11행 중 9행이 확인됐으며, 별도로 M05 재혁 피드도 완료했다. 한빛 제안·카페 폴더가 빠져 두 검사 모두 종료 코드 1이다. 원본과 행 목록은 `build/evidence/order843-public-demo-input-20261202/manifest.json`에 있다. 기존 V2 경로로 얻은 24주 결과는 공개 데모 검수에서 철회한다.
