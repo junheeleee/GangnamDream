@@ -196,6 +196,13 @@ func _policy_index(current: Dictionary, visible_indices: Array[int]) -> int:
 			visible_indices = allowed
 	visible_indices = _policy_exposure_filter(current, choices, visible_indices)
 	visible_indices = _gamble_visit_gap_filter(choices, visible_indices)
+	# The skilled ladder profile can take Sangchul's real W53 introduction.
+	# It earns the offer only. Market funding and the final contract use their own controls.
+	if bool(_profile.get("bank_access_probe", false)) and _profile.get("trading_strategy") == "mania_reader":
+		var bridge: Dictionary = GameState.CAPITAL_CREDIT.providers()["sangchul_bridge"]
+		var accept := int(bridge["introduction_choice"])
+		if current.get("id") == bridge["introduction_event"] and int(GameState.turn) == int(bridge["introduction_week"]) and accept in visible_indices:
+			visible_indices = [accept]
 	if bool(_profile.get("bank_access_probe", false)) and int(GameState.turn) <= 190 \
 			and not bool(GameState.flags.get("pb_access", false)):
 		for flag_id in ["pb_access", "investment_lesson_1"]:
