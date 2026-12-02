@@ -80,7 +80,7 @@ func _run() -> void:
 				var button := get_viewport().gui_get_focus_owner() as Button
 				if not started:
 					for candidate: Button in scene.find_children("*", "Button", true, false):
-						if candidate.is_visible_in_tree() and candidate.text in ["처음부터", "Start new"]:
+						if candidate.is_visible_in_tree() and candidate.name == "StartNew":
 							started = true
 							await _activate(candidate)
 							break
