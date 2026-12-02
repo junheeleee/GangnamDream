@@ -1117,9 +1117,9 @@ if [ -x "$GODOT" ]; then
   STORY_DIALOGUE_HISTORY_RAW=$(run_limited env HOME="$STORY_DIALOGUE_HISTORY_HOME" "$GODOT" --headless --resolution 1280x720 --quit-after 1200 res://tools/StoryDialogueHistoryCheck.tscn 2>&1)
   STORY_DIALOGUE_HISTORY_STATUS=$?
   cleanup_isolated_home "$STORY_DIALOGUE_HISTORY_HOME"
-  echo "$STORY_DIALOGUE_HISTORY_RAW" | grep -E "STORY_DIALOGUE_HISTORY_CHECK_(OK|FAIL)|ERROR:|SCRIPT ERROR|Parse Error|Compile Error" | sed 's/^/  /'
+  echo "$STORY_DIALOGUE_HISTORY_RAW" | grep -E "STORY_DIALOGUE_HISTORY_CHECK_(OK|FAIL)|ERROR:|SCRIPT ERROR|Parse Error|Compile Error|WARNING: ObjectDB instances leaked" | sed 's/^/  /'
   if godot_check_passed "$STORY_DIALOGUE_HISTORY_RAW" \
-      "$STORY_DIALOGUE_HISTORY_STATUS" "STORY_DIALOGUE_HISTORY_CHECK_OK"; then
+      "$STORY_DIALOGUE_HISTORY_STATUS" "STORY_DIALOGUE_HISTORY_CHECK_OK" teardown_strict; then
     STORY_DIALOGUE_HISTORY_EXIT=0
   else
     STORY_DIALOGUE_HISTORY_EXIT=1
