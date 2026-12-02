@@ -8125,7 +8125,8 @@ func _configure_living_scene(event_override: Dictionary = {}) -> void:
 	if is_instance_valid(_story_presence):
 		# Light and air belong to a room photograph, never to a CG or an insert.
 		_story_presence.configure(
-			"" if not _event_cg_id.is_empty() else _event_background_id)
+			"" if not _event_cg_id.is_empty() else _event_background_id,
+			event_override.get("tags", _current.get("tags", [])))
 	if not is_instance_valid(_living_scene):
 		return
 	if (_full_w19_reunion or _is_w53_network_scene() or _is_w57_medication_scene() \
