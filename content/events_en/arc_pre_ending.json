@@ -560,20 +560,20 @@
   },
   {
     "id": "arc_y5_contract_execution_property",
-    "title": "Where the Money Moved",
-    "description": "The real-estate office printer swallowed the self-filed copy bearing number 227 and returned it. The consenting-party field said NOT APPLICABLE, and the limit was lower than the first proposal. Sangchul stood by the wall rather than sit on the seller's side.\n\nThe broker laid out a balance-transfer screen, a cancellation confirmation, and an assignment approval. 'Only one of these can move today. Completion sends the balance. Cancellation burns part of the deposit. Assignment moves both the settlement and the remaining liability.'\n\nSangchul spoke briefly. 'I brought the road. The money still moves under your hand.' None of the three signature fields yet bore {name}'s name.",
+    "title": "Only the Deposit Moves",
+    "description": "The printer in the realty office pushed out a copy in {name}'s own name, filing number 227. The co-signer line read “N/A.” Sangchul did not sit on the seller's side. He stood by the wall.\n\nThe agent tapped two lines on the contract with her pen. Sale price: 2.58 billion won. Deposit: 258 million won, today. “The balance is due on the day of registration. Only the deposit moves today.”\n\nThe transfer screen listed only the money {name} had actually pulled together. The signature line was still empty.",
     "choices": [
       {
-        "text": "Send the balance under his own-name filing and take the execution notice.",
-        "result_text": "{name} read the recipient and amount aloud, then pressed transfer. The bank tone sounded once, and the broker stamped BALANCE PERFORMED on the contract. The key remained sealed until the registry check.\n\nThe execution notice bore filing number 227, the completed transfer time, and {name}'s name alone. Sangchul checked the recipient field once more instead of offering congratulations. {name} lifted the warm sheet from the printer himself."
+        "text": "Send the 258 million won deposit and sign the contract",
+        "result_text": "{name} read the payee's name and the amount aloud, then pressed transfer. The bank chimed once. The agent stamped “Deposit received” and circled the balance date on the calendar.\n\nThe key envelope went back into the seller's drawer. If the balance was not ready by registration day, today's money would not come back. That line sat on the last page, just above {name}'s signature."
       },
       {
-        "text": "Cancel the contract, accept the forfeited portion of the deposit, and receive the original cancellation confirmation.",
-        "result_text": "{name} closed the transfer screen and signed the cancellation confirmation in his own name. The broker read out the refund and the portion of the deposit that would disappear. Sangchul did not offer to bargain it down.\n\nThe stamped cancellation original and refund receipt entered a clear folder. The key envelope returned to the seller's drawer. Some money remained in {name}'s account; the contract kept today's date, which would not reopen."
+        "text": "Close the transfer screen and leave without signing",
+        "result_text": "{name} closed the transfer screen and capped the pen. The agent slid the contract back into its sleeve. Sangchul didn't stop him.\n\nNo new transfer showed in the account. In the elevator mirror, his hands held no papers at all."
       },
       {
-        "text": "Assign the purchase right and document the settlement and remaining liability.",
-        "result_text": "{name} verified the new assignee and settlement figure, then signed the assignment approval. After fees and the price difference, the broker sent the balance to {name}'s account and marked one liability clause that survived the transfer.\n\n'Getting out is still execution,' Sangchul said. Instead of answering, {name} clipped the settlement receipt to the surviving liability clause. The unopened key envelope moved to the far side of the desk."
+        "text": "Tell Sangchul you're out of this deal and hand back the copy",
+        "result_text": "“This is as far as I go.” {name} pushed the filing copy across to Sangchul. Sangchul took it and folded it in half. “Your money, your call.”\n\nNot a won had moved. Behind {name}, as he left, the printer began feeding out the next document."
       }
     ]
   },
@@ -646,12 +646,21 @@
   },
   {
     "id": "arc_y5_contract_execution_property_jiyeon_filing",
-    "title": "Money Moving Behind the Limit",
-    "description": "The real-estate office printer returned the filing bearing Jiyeon's limited consent. Lines outside the liability cap and end date were struck. Sangchul stood by the wall rather than take the seller's chair.\n\nThe broker aligned a balance-transfer screen, cancellation confirmation, and assignment approval. “Only one can move today. Completion sends the balance. Cancellation loses part of the deposit. Assignment transfers both settlement and surviving liability.”\n\nJiyeon already held her copy. The paper here was the twin {name} had carried back. “The consent line is fixed,” Sangchul said. “Which document moves the money is now under your hand.”",
+    "title": "A Deposit Inside Her Line",
+    "description": "The printer pushed out two filing copies. One bore {name}'s name. The other bore Jiyeon's, with the limit she had drawn herself: not one won past the figure written at the end of her consent.\n\nThe agent tapped two lines. Sale price: 2.58 billion won. Deposit: 258 million won, today. “The balance is due on registration day. Only the deposit moves today.”\n\nSangchul stood by the wall. Jiyeon's name was there only on paper.",
     "choices": [
-      {"text": "Send the balance under the limited-consent filing and receive the original execution confirmation.", "result_text": "{name} read the recipient, balance, and Jiyeon's liability cap, then pressed transfer. The bank tone sounded once, and the broker stamped BALANCE PERFORMED on the contract.\n\nThe original confirmation printed the filing number, completed-transfer time, and end of the limited consent together. The key stayed sealed pending registry verification. Sangchul checked the recipient instead of congratulating him. {name} lifted one warm original himself."},
-      {"text": "Cancel the contract and receive the cancellation original with the portion of the deposit lost.", "result_text": "{name} closed the transfer screen and signed the cancellation confirmation. The broker read the refund and the portion of the deposit that disappeared separately. Jiyeon's consent did not expand, but today's terms closed.\n\nThe stamped cancellation original and refund receipt entered one envelope. The key returned to the seller's drawer. Sangchul offered no way to bargain down the loss."},
-      {"text": "Assign the purchase right and document the settlement and surviving liability.", "result_text": "{name} verified the assignee and settlement, then signed the assignment approval. The broker sent the settlement after fees and the price difference, and marked the one liability line that survived assignment.\n\n“Getting out is still execution,” Sangchul said. {name} clipped the settlement receipt to the surviving clause. The unopened key envelope moved to the far side of the desk."}
+      {
+        "text": "Send the 258 million won deposit, signing only within Jiyeon's limit",
+        "result_text": "{name} checked once more that the transfer sat inside Jiyeon's line, then pressed the button. The chime sounded. The agent stamped “Deposit received.”\n\nIf the balance was not ready by registration day, the deposit would not come back. Beside that clause {name} copied the number of Jiyeon's limit in pen, so he could find again, with his own eyes, where her responsibility ended."
+      },
+      {
+        "text": "Close the transfer screen and leave without using Jiyeon's consent",
+        "result_text": "{name} closed the transfer screen and laid Jiyeon's consent face down on the copy. The agent asked nothing.\n\nNo new figure appeared in the account, or under Jiyeon's name. The consent went back into the inner pocket of {name}'s bag."
+      },
+      {
+        "text": "Tell Sangchul you're out, and let Jiyeon know you didn't use her consent",
+        "result_text": "“This is as far as I go.” {name} handed the copy back to Sangchul, stepped into the hallway and typed to Jiyeon. ‘I didn't use the consent. No money moved under your name.’\n\nThe send time appeared. No reply came, but under Jiyeon's name only the figure from the first day remained."
+      }
     ]
   },
   {
@@ -672,12 +681,21 @@
   },
   {
     "id": "arc_final_countdown_other_filing_executed",
-    "title": "The Final Page with Two Names",
-    "description": "Seven days remained until his thirty-eighth birthday. Beside the notebook where he had first written KRW 3 billion, {name} opened Jiyeon's limited-consent filing and the matching execution copy. One held Jiyeon's name and the end of her liability; the other held the actual transfer time and {name}'s signature.\n\nMinseo's gray marks, Sangchul's red line, and the name Hyunsu had questioned remained. The key envelope stayed closed at the edge of the desk.\n\nOnly one line remained blank. Execution in his own name could not erase the other person's consent that opened the door. The line could own responsibility, price those names again, or place people's time first.",
+    "title": "The Last Page with Two Names",
+    "description": "Seven days until his thirty-eighth birthday. Back from the registry office, {name} spread the registration text and Jiyeon's limited consent beside the notebook where he had first written 3 billion won. The owner line held one name: his. In the loan statement's co-borrower line stood Jiyeon's name, and a figure inside the line she had drawn.\n\nThe key envelope sat closed at the edge of the desk. The home was in {name}'s name. Part of the debt carried Jiyeon's name too.\n\nOnly one line on the last page was empty.",
     "choices": [
-      {"text": "Write his name on the last line and take responsibility beyond Jiyeon's limit.", "result_text": "{name} aligned his signature on the execution confirmation with the blank notebook line. He did not erase Jiyeon's name. Beneath it he wrote, RESPONSIBILITY BEYOND THIS LINE BELONGS TO {name}.\n\nThe black name, limited boundary, and transfer time remained in one frame. He did not open the key. When he set down the pen, one line of paper separated Jiyeon's hand from his."},
-      {"text": "Put Jiyeon's name and Minseo's time into the cost column and calculate once more.", "result_text": "{name} moved Jiyeon's limited consent, Minseo's review time, and Sangchul's route into columns of return and cost. Beside the executed money, people's names moved closer to numbers again.\n\nHe wrote his own name large on the final line. The pen pressed through the execution confirmation and repeated the stroke on the next sheet. Metal in the key envelope sounded once at the desk's edge."},
-      {"text": "Write first the names of those who called him by name, and place his own last.", "result_text": "{name} turned off the asset screen and flipped the filed copy. On the blank side he wrote Jiyeon, Minseo, Hyunsu, Sangchul, Jaehyuk, and Father, one name at a time. His own came last.\n\nThe limited consent and execution responsibility did not disappear. But people's time stood before the execution confirmation. {name} opened the first contact that could still answer and read one name aloud from the page."}
+      {
+        "text": "Write your name on the last line, and count everything beyond Jiyeon's limit as yours",
+        "result_text": "{name} lined up his name on the owner line with the empty line in the notebook. He did not erase Jiyeon's name. Beneath it he wrote, ‘Any debt past this line is {name}'s.’\n\nTwo names and a limit stayed on the same page. He didn't open the key envelope. Between Jiyeon's handwriting and his own, a single line of paper was left."
+      },
+      {
+        "text": "Put Jiyeon's name and Minseo's time in the cost column, and calculate once more",
+        "result_text": "{name} moved Jiyeon's co-borrowing limit, Minseo's review hours and Sangchul's route into columns of gain and cost. People's names drifted back toward numbers.\n\nOn the last line he wrote his name large. The pen pressed through to the next page. The metal in the key envelope gave one small clink at the edge of the desk."
+      },
+      {
+        "text": "Write first the names of those who called you by name, and put yours last",
+        "result_text": "{name} turned the consent over and, on the blank side, wrote Jiyeon, Minseo, Hyunsu, Sangchul, Jaehyuk, Father, one letter at a time. His own name went last.\n\nThe limited consent and the debt had not gone anywhere. But on the paper, people's names came first. {name} opened the first contact who could still answer."
+      }
     ]
   },
   {
@@ -989,6 +1007,97 @@
       {"text": "Stay for the team's last dinner as an independent company.", "result_text": "{name} turned off the old office lights with the team and went to the small restaurant. The cofounder's chair was empty, and the place Sujin had held beside the blocked screen never received him. The team told stories about meals they had missed across five years, and {name} heard laughter available only at that table.\n\nAt the same time, the acquirer's transition dinner began with other people's voices. The cofounder and Sujin faced Monday's customer operation without him. Neither empty place filled when the meal ended. {name} gained the team's last dinner. The other two doors did not reopen that night."},
       {"text": "Go to the customer's night where the cofounder and Sujin are waiting.", "result_text": "{name} went to Sujin's workplace and sat beside the cofounder before Monday's service check. The three shared cold coffee in silence before they opened the blocked screen. When Sujin called both founders' names, both answered her that night.\n\nAt the team's restaurant, {name}'s and the cofounder's chairs remained empty side by side. The acquirer's transition dinner also began without him. A late team photo showed two untouched plates. In exchange for the customer's night, he lost the last independent dinner and the buyer's transition table. Neither promised another chance."},
       {"text": "Take the seat at the acquirer's transition dinner.", "result_text": "{name} passed through a glass door in the opposite direction from the old office and took the reserved chair. The acquisition lead began the one-off transition discussion. No one congratulated his choice or promised the company would thrive after the acquisition. The people at this table did not know the two places he had just left empty.\n\n{name}'s phone showed a photo from the team's last dinner, then a short missed call from Sujin. The photo held {name}'s empty plate; the customer's workplace held the unused chair. While he took the buyer's transition seat, the independent company's last night and the current customer's time closed without him."}
+    ]
+  },
+  {
+    "id": "arc_final_countdown_property_self_executed",
+    "title": "The Last Page, in My Name",
+    "description": "Seven days until his thirty-eighth birthday. Back from the registry office, {name} set the registration text beside the notebook where he had first written 3 billion won. The owner line held one name: his. Below it, the loan statement listed the debt he had taken on to close the balance.\n\nThe keys sat at the edge of the desk, still in their envelope. Minseo's gray marks, Sangchul's red line, the name Hyunsu had asked about twice were all still in the notebook.\n\nOnly one line on the last page was empty.",
+    "choices": [
+      {
+        "text": "Write your name on the last line, and count the debt on this home as yours",
+        "result_text": "{name} lined up the owner's name in the text with the empty line in the notebook. Beneath it he copied the loan figures exactly and wrote ‘mine.’\n\nThe name and the debt stayed on the same page. He didn't open the key envelope. When he set the pen down, a faint groove from it was left in his palm."
+      },
+      {
+        "text": "Put the home's value, the debt and everyone's time in the cost column, and calculate once more",
+        "result_text": "{name} moved the appraisal, the loan balance, Minseo's review hours and Sangchul's route into columns of gain and cost. The net-worth figure flickered once and settled.\n\nOn the last line he wrote his name large beside that figure. The pen pressed hard enough to leave the same stroke on the next page."
+      },
+      {
+        "text": "Write first the names of those who called you by name, and put yours last",
+        "result_text": "{name} turned off the registration text and, on a blank page, wrote Minseo, Hyunsu, Sangchul, Jaehyuk, Father, one letter at a time. His own name went last.\n\nThere was one name on the owner line, but many on the paper. {name} opened the first contact who could still answer."
+      }
+    ]
+  },
+  {
+    "id": "arc_y5_property_deposit_guarantee_return",
+    "title": "The Guarantee, Three Days After the Deposit",
+    "description": "It was the third night after the deposit went out. On the desk, the contract copy lay beside Jaehyuk's guarantee papers. On the calendar, registration day was two finger-widths away.\n\nJaehyuk's guarantee stood exactly as it had been settled. The only thing that had changed was that 258 million won had left {name}'s account. Jaehyuk's last message still sat at the bottom of the chat.",
+    "choices": [
+      {
+        "text": "Tell Jaehyuk in one line: the deposit was my money, and your guarantee stands as it was",
+        "result_text": "{name} typed: “I paid the deposit in my name, with my money. Your guarantee is exactly as I said back then.” He added nothing and pressed send.\n\nThe time appeared beside the bubble. {name} filed Jaehyuk's papers apart from the contract copy. The two would never share a clip."
+      },
+      {
+        "text": "Send Jaehyuk nothing, and log the two papers separately in your ledger",
+        "result_text": "{name} wrote the deposit time on one line of the ledger and Jaehyuk's guarantee on the next, leaving an empty line between them.\n\nHe didn't open the chat. The click of the pen cap sounded unusually loud in the room."
+      }
+    ]
+  },
+  {
+    "id": "arc_y5_property_deposit_father_alive",
+    "title": "The Night Before Registration, Father's Number",
+    "description": "It was the night before registration. Father's old guarantee copy lay beside the contract copy. Over his name, one letter faded, yesterday's “Deposit received” stamp seemed to overlap.\n\nThe money had already moved. If the balance held tomorrow, the title would be registered. If not, the deposit would not come back. {name} opened Father's contact on his phone. When the screen dimmed, he touched it once with his thumb.",
+    "choices": [
+      {
+        "text": "Tell Father, hiding nothing, that you paid the deposit and registration is tomorrow",
+        "result_text": "{name} wrote: ‘Dad, I paid the deposit on a home in my name. Registration is tomorrow. If it goes wrong, that's mine too.’\n\nThe send time appeared. {name} didn't wait for a reply. He laid the phone face down on the contract copy. The light leaking from under it rested near Father's name for a moment, then went out."
+      },
+      {
+        "text": "Save the first line of the call you'll make after registration in his contact note",
+        "result_text": "{name} wrote in the contact note: ‘Whatever happens, I'll speak first.’ Below it he added: ‘When you signed that guarantee, what did you believe in?’\n\nHe saved the note as ‘The day after registration’ and did not open the chat."
+      },
+      {
+        "text": "Close the contact and write only today's date between the two papers",
+        "result_text": "{name} closed the contact and slipped a blank sheet between Father's guarantee copy and the contract copy. He wrote today's date and set down the pen.\n\nNo new send time appeared on the phone. By tomorrow evening he would know what to write on that blank sheet."
+      }
+    ]
+  },
+  {
+    "id": "arc_y5_property_deposit_father_passed",
+    "title": "The Night Before Registration, the Empty Chair",
+    "description": "It was the night before registration. Beside the notebook lay Father's guarantee copy and yesterday's deposit receipt. A folded medicine packet covered one corner of the copy. The chair across from him was empty.\n\nThe money had already moved. If the balance held tomorrow, the title would be registered. If not, the deposit would not come back. When he nudged the packet aside, Father's name showed in full.",
+    "choices": [
+      {
+        "text": "Write one sentence for Father and put it in the envelope with the receipt",
+        "result_text": "{name} wrote: ‘Dad, I paid the deposit in my own name. Whatever happens tomorrow, I won't hide behind yours.’ He dated it and folded the paper once.\n\nThe folded sentence slid between the medicine packet and the deposit receipt. {name} left the envelope open."
+      },
+      {
+        "text": "Read the deposit amount and tomorrow's date aloud to the empty chair",
+        "result_text": "{name} read toward the chair across from him. 258 million won. Tomorrow, two in the afternoon, the registry office.\n\n“Dad, this time it's my name.”\n\nThe fridge hummed once. The chair stayed empty. {name} said nothing more and closed the notebook."
+      },
+      {
+        "text": "Instead of words, file the guarantee copy and the receipt together",
+        "result_text": "{name} put the deposit receipt behind Father's guarantee copy and dated the divider. He placed the medicine packet in front and closed the clear file.\n\nHe left no words. But whenever he opened the file again, the first thing he would see was Father's name."
+      }
+    ]
+  },
+  {
+    "id": "arc_final_countdown_property_forfeited",
+    "title": "The Last Page Without Keys",
+    "description": "Seven days until his thirty-eighth birthday. {name} came back from the registry counter holding a single sheet: the notice of termination. The balance had not come together. Under the clause, the 258 million won deposit would not come back.\n\nThere was no key envelope and no registration text. The notebook still held the 3 billion won he had first written, and the transfer time of the deposit. If he had borrowed that day, that figure remained too.\n\nOnly one line on the last page was empty.",
+    "choices": [
+      {
+        "text": "Write your name on the last line, and count the lost deposit as yours",
+        "result_text": "{name} copied the amount from the notice into the notebook exactly and wrote ‘mine.’ Above it he wrote his name.\n\nThere was no home. The lost money and his name stayed on the same page. When he set down the pen, the fold in the notice slowly opened on the notebook."
+      },
+      {
+        "text": "Calculate once more, in numbers, what fell short",
+        "result_text": "{name} wrote down the balance, the money he had gathered and the limit he could have borrowed, one after another. The shortfall was the last figure left.\n\nUnder it he wrote his name. The math was right. Right math did not stand in for a home."
+      },
+      {
+        "text": "Turn the notice over and write first the names of those who called you by name",
+        "result_text": "{name} turned the notice over and, on the blank side, wrote people's names one letter at a time. His own name went last.\n\nThe lost money did not come back. Not one of the names on the paper was crossed out. {name} opened the first contact who could still answer."
+      }
     ]
   }
 ]

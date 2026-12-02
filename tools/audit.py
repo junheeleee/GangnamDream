@@ -1382,6 +1382,7 @@ def check_dead_arc_events(author_only_exempt=frozenset()):
                         follow_targets.add(root_id)
         except Exception:
             pass
+    follow_targets.update(_r3_direct_receipt_owned_ids())
     for eid, p in trigger_only:
         if not eid:
             continue
@@ -2041,10 +2042,32 @@ def _chapter5_general_finale_compatibility_flag_reads(ledger=None):
         return set()
     return admitted
 
+def _r3_direct_receipt_owned_ids():
+    # These eight choices are recorded by GameState, outside event JSON. Only
+    # read the executable slots for which the finale has ingress and a writer.
+    with open(os.path.join(ROOT, "autoloads", "GameState.gd"), encoding="utf-8") as source:
+        state = source.read()
+    with open(os.path.join(ROOT, "content", "meta", "r3_story.json"), encoding="utf-8") as source:
+        r3 = json.load(source)
+    required = ('preload("res://content/meta/r3_story.json")',
+                'return _r3_final_event(query_turn, original)',
+                'return _r3_record_story_choice(event_id, choice_index)',
+                'commit_r3_deposit(event_id, r3_property_filing())',
+                'commit_r3_closing(event_id, index)', 'return str(ids.guarantee)',
+                'return str(ids.father.get(father, ""))',
+                'return R3_PROPERTY.signature_id(filing,',
+                'flags[R3_READS][key] = {"event_id": event_id, "choice_index": index}')
+    if not all(binding in state for binding in required):
+        return set()
+    return {r3["deposit"][filing] for filing in ("self", "jiyeon")} | {
+        r3["signature"][filing] for filing in ("self", "jiyeon")
+    } | {r3["guarantee"], r3["father"]["alive"], r3["father"]["passed"], r3["forfeited"]}
+
 def _chapter5_direct_receipt_owned_ids():
     return _chapter5_causal_direct_receipt_owned_ids() \
         | _chapter5_finale_direct_receipt_owned_ids() \
-        | _chapter5_general_finale_direct_receipt_owned_ids()
+        | _chapter5_general_finale_direct_receipt_owned_ids() \
+        | _r3_direct_receipt_owned_ids()
 
 def _inert_event_ids(event_rows, author_only_exempt=frozenset(),
                      direct_receipt_owned=frozenset()):

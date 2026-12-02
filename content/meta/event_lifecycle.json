@@ -4,17 +4,17 @@
   "baseline_commit": "3b275a913053412a3e2ff52fc9588d71d3a9bb37",
   "hash_semantics": "sha256(UTF-8 sorted unique IDs joined by LF with one trailing LF)",
   "counts": {
-    "packaged_events": 1829,
-    "shipping_events": 1718,
-    "author_only_events": 111,
-    "tagged_author_only_events": 97,
+    "packaged_events": 1834,
+    "shipping_events": 1726,
+    "author_only_events": 108,
+    "tagged_author_only_events": 94,
     "ledger_only_author_only_events": 14
   },
   "sha256": {
-    "packaged_event_ids": "3660e48cdf1e8b82a794c76f03739f44d2d3d77b43f65d49c827f533b53c1e57",
-    "shipping_event_ids": "bf59812252382ef497ed1607d194b0a8ca63ca5b6ce72600dccbb0d1be906c4b",
-    "author_only_event_ids": "ee832b66c79917acb427f37a90b37243b14f638c0de82ceeecd5c466ebbe570b",
-    "tagged_author_only_event_ids": "402702eea994c73bbae61a590e73e32f6cd0c5df3b843a4d28d897a54582148c",
+    "packaged_event_ids": "e74afb7bf7668be096bed2959ea7b62d1ba0e4793462ebbc6be744e4d79bcc19",
+    "shipping_event_ids": "83ebdc0f2a36ca7817598adaf2c9482c6e936866912d41ba3236aee21a5d3b31",
+    "author_only_event_ids": "21e2f67795790ceb6cffb1c87fef12027e792b854f3e1e313d2be11ee9d006bc",
+    "tagged_author_only_event_ids": "713823f4fa6b5daab77a89dcedd95ff6b202561885c94fbdf2965a9bbfe46e4d",
     "ledger_only_author_only_event_ids": "5feeb2cbad7a07cbd0f5f84a9dcc3c43f5442488a1856c45b71eae0dc9fd4461"
   },
   "contract": {
@@ -51,7 +51,6 @@
     "arc_final_countdown_career_executed",
     "arc_final_countdown_filed_not_executed",
     "arc_final_countdown_not_executed",
-    "arc_final_countdown_other_filing_executed",
     "arc_final_countdown_startup_executed",
     "arc_y1_close_hyunsu_call",
     "arc_y1_current_route_open_door",
@@ -106,8 +105,6 @@
     "arc_y5_career_reviewer_receipt_minseo",
     "arc_y5_contract_cover_career",
     "arc_y5_contract_execution_career",
-    "arc_y5_contract_execution_property",
-    "arc_y5_contract_execution_property_jiyeon_filing",
     "arc_y5_contract_not_executed_notice",
     "arc_y5_contract_result_delivered_hyunsu_career",
     "arc_y5_contract_result_delivered_jiyeon",

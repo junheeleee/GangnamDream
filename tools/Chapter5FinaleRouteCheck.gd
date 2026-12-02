@@ -643,8 +643,7 @@ func _check_property_filing_endings() -> void:
 				_expect(false, "missing exposed property choice %s[%d]" % [event_id, index])
 				return
 			if event_id == W235_NOTICE:
-				# A wealthy run and a cash-poor run with capital in holdings still
-				# need the same missing authorization to move money.
+				# A valid self-filing and available cash open the deposit choice.
 				var previous_cash: float = GameState.money
 				var previous_portfolio := GameState.portfolio.duplicate(true)
 				var previous_prices := GameState.market_prices.duplicate(true)
@@ -671,8 +670,9 @@ func _check_property_filing_endings() -> void:
 					if not manuscript.is_empty():
 						_expect(not GameState.apply_choice(manuscript, manuscript.choices[0]),
 							"unreleased settlement accepted a direct choice from a stale save")
-				_expect(GameState.chapter5_finale_next_event_for_turn() == W235_NOTICE,
-					"liquidity alone replaced the W235 ingress")
+				var expected_ingress: String = GameState.R3_STORY.data.deposit.self if filing == 3 else W235_NOTICE
+				_expect(GameState.chapter5_finale_next_event_for_turn() == expected_ingress,
+					"funding and filing did not select the correct W235 ingress")
 				GameState.money = previous_cash
 				GameState.portfolio = previous_portfolio
 				GameState.market_prices = previous_prices

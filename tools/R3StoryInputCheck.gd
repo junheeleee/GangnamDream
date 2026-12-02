@@ -1,6 +1,5 @@
 extends "res://tools/FullGameRuntimeTrace.gd"
-## Headless input from an isolated W195 calendar snapshot. Unpublished manuscript
-## rows use identifiers only. No choices or receipts are injected after entry.
+## Headless input from an isolated W195 calendar snapshot and the shipped catalog.
 const FLOW = preload("res://systems/FullStoryFlow.gd")
 const PRE_FILING_CHOICES := {221: 2, 224: 1, 227: 3, 230: 2}
 
@@ -18,7 +17,6 @@ func _ready() -> void:
 		get_tree().quit(1)
 		return
 	AudioManager.sfx_enabled = false
-	_install_fixture_catalog()
 	var ids: Dictionary = GameState.R3_STORY.data
 	GameState.game_over.connect(func(id): _ending_events.append(id))
 	var cold := OS.get_environment("R3_UI_RESTORE") == "1"
@@ -140,18 +138,6 @@ func _expected_continuation(ids: Dictionary) -> bool:
 			return false
 		last_index = index
 	return true
-
-
-func _install_fixture_catalog() -> void:
-	var ids: Dictionary = GameState.R3_STORY.data
-	for id in [ids.deposit.self, ids.signature.self, ids.forfeited, ids.guarantee, ids.father.alive, ids.father.passed]:
-		var row := {"id": id, "title": id, "text": id, "r3_terms_version": 1, "choices": []}
-		if id == ids.deposit.self:
-			row.r3_filing = "self"
-			row.tags = ["property_contract_execution"]
-		for i in range(3):
-			row.choices.append({"text": "%s[%d]" % [id, i], "result_text": id})
-		DataRegistry.events_by_id[id] = row
 
 
 func _load_fixture_boundary(initial_path: String) -> bool:

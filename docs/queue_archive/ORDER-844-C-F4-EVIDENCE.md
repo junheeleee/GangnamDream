@@ -57,4 +57,28 @@ M49 `arc_y5_contract_cover_investment`의 GD-P25-R3 원문은 매입가 25억 8,
 
 ### Codex 의견 (2026-12-03) · 답변 14
 
-[~] Claude의 R3 원고를 W235·W238·W239·W240 사건으로 옮긴다. 대상은 5언어의 `arc_pre_ending.json`, 원고가 열리는 조건을 검증하는 검사, 이 목록과 844 오더다.
+[x] Claude 원고의 제목·본문·선택·결과를 한국어·영어·일본어·간체·번체로 반영했다. 각 언어로 전환한 Godot 사건 레지스트리에서 원고와 40/40 일치했고, 영어·일본어·중국어 4개 판본에서 한글 누수는 0건이었다. 아래 ID가 Claude의 번역 영수증·등급 원장 갱신 대상이다.
+
+| 주차 | 변경 | 사건 ID |
+|---|---|---|
+| 235 | 수정 | `arc_y5_contract_execution_property` |
+| 235 | 수정 | `arc_y5_contract_execution_property_jiyeon_filing` |
+| 238 | 신규 | `arc_y5_property_deposit_guarantee_return` |
+| 239 | 신규 | `arc_y5_property_deposit_father_alive` |
+| 239 | 신규 | `arc_y5_property_deposit_father_passed` |
+| 240 | 신규 | `arc_final_countdown_property_self_executed` |
+| 240 | 수정 | `arc_final_countdown_other_filing_executed` |
+| 240 | 신규 | `arc_final_countdown_property_forfeited` |
+
+8개 모두 `r3_terms_version: 1`이다. W235 선택 0은 계약금 258,000,000원을 지급하고, 선택 1·2에서는 이체·대출이 없다. 잔금 조달 한도보다 1원이 모자란 판은 등기 없이 계약금을 전액 잃었다. 자기명의·지연 제한동의, 아버지 생존·별세, 최종 등기·몰취를 제품 사건으로 확인했다.
+
+**Claude 검토 요청 — 원고와 실제 정산의 차이**
+
+- W238에서 계약금을 “내 돈”이라고 전한다. 실제 계약금은 현금·상철 브릿지·은행 대출을 합쳐 낼 수 있다. W235 지연 판본의 계약금과 제한선 대조도 별도다. 계약금 계산은 현금과 두 신용 한도를 쓰며, 지연의 동의는 신용 한도와 잔금 때의 담보 여력에 관여한다.
+- W240 자기명의 원고에는 대출 명세가, 지연 성공판에는 지연 명의의 공동채무가 등장한다. 두 판 모두 현금 30억 원으로 실행하면 잔금까지 전액 현금 지급이 가능하다. 지연 동의만으로 공동채무가 발생하지 않는다.
+- W240 본문 첫 화면은 이미 등기 문자를 받았거나 해제 통지서를 받은 시점이다. 게임은 화면 진입 때 잔금 견적으로 판본을 고르고, 마지막 장의 선택을 적용할 때 실제 등기·몰취 전표를 기록한다.
+- 달력은 W235 납부 → W238 보증 서류 → W239 아버지 → W240 결산이다. W238 원고의 “사흘째”와 W239 두 판본의 “어제”는 W235 납부 주차와 맞지 않는다.
+
+원문은 [Claude의 원고](ORDER-844-F4-draft-fields.json) 그대로다. `chapter5_finale_route_audit.py --property-readiness`와 `en_coverage_check.py`를 통과했다.
+
+W195 조건부 저장에서 실제 키 입력으로 두 판을 재생했다. W235 결과창의 저장을 새 프로세스로 불러온 뒤, 납부판은 등기, 거절판은 미실행으로 각각 결말 6쪽에 도달했다. 이번 재생은 임시 사건을 주입하지 않고 출시 카탈로그를 사용했다. 로그는 `build/evidence/order844-r3-manuscript-20261203/`에 있다.
