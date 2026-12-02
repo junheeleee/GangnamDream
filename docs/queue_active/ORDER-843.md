@@ -138,3 +138,5 @@ Claude 선행 작업: `scenes/fx/` 아래 공용 상호작용 위젯과 사건 �
 [~] B G 녹화 수리. `StoryMode.gd`, `scenes/fx/{ScanBeat,TypeReplyBeat,TraceWriteBeat}.gd`에서 소품 원화 기준 앵커와 I7 전송의 누름·취소를 검증한다.
 
 - [~] A: tools/ScreenshotQA.gd의 24주 입력 경로에서 I7 전송 누름을 검증한다.
+
+- [~] G 상점 패키지. 기존 832 A안과 승인 키아트를 사용해 캡슐 5규격·현재 화면 6장·한국어와 영어 30초/60초 편집본을 로컬 build/evidence 아래에 만든다.
