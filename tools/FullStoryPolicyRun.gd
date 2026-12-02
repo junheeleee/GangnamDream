@@ -393,7 +393,9 @@ func _final_week_before_settlement(state: Dictionary, ending_id: String) -> Dict
 	var flow = load("res://systems/FullStoryFlow.gd")
 	var ledger: Dictionary = flags.get(flow.STATE_KEY, {})
 	if ledger.get("profile") != flow.PROFILE_FULL or not flow.is_full_run() \
-			or state.get("money") != GameState.money or state.get("peak_asset") != GameState.peak_asset:
+			or typeof(state.get("money")) not in [TYPE_INT, TYPE_FLOAT] \
+			or absf(float(state["money"]) - float(GameState.money)) >= 0.01 \
+			or absf(float(state["peak_asset"]) - float(GameState.peak_asset)) >= 0.01:
 		return {}
 	var chain: Dictionary = ledger.get("chain", {})
 	var reads: Array = ledger.get("read_receipts", {}).get("240", [])
