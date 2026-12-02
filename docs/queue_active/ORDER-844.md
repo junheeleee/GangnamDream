@@ -152,3 +152,5 @@
 F① 완료. 도구는 기존 사건 두 선택을 바꾼 KO·EN·JA·zh-CN·zh-TW 실물 교환표의 미리보기·적용에 성공했다. 등급 crime 축 지문 변화와 원문 불일치 재시도를 검출했다. 역변환 뒤 5언어와 영수증 파일은 모두 바이트 단위 원복됐다.
 
 F③ [~] 2026-12-02. `tools/full_game_localization_self_test.py`의 동결 숫자 검사·실제 소비자인 `tools/zh_translation_audit.py`와 `tools/ManualSaveCheck.gd`의 환경 전제, `tools/full_game_volume_audit.py` 구조 발견을 현재 소스에서 확인한다.
+
+F② [~] 2026-12-02. 원격 main `2d345a45b`의 두 새 게임을 서로 다른 정책으로 격리 실행하고 `tools/foreground_weeks.py`와 `docs/queue_archive/ORDER-844-foreground-weeks.tsv`에 실제 선택 기록을 대조한다.
