@@ -690,7 +690,7 @@ EVENT_ROOT_KEYS = {"id", "title", "description", "category", "rarity", "weight",
                    "description_low_mental", "description_long_gosiwon",
                    "description_if_known", "description_memory_if_known",
                    "description_if_moral", "direction", "chapter5_causal_reads",
-                   "chapter5_finale_reads", "r3_filing"}
+                   "chapter5_finale_reads", "r3_filing", "r3_terms_version"}
 EVENT_ROOT_KEYS.update({"year_scene_year", "timer_default_choice", "living_scene"})
 MORAL_PERCEPTION_KEYS = {"deep_black", "black", "gray", "white", "deep_white"}
 DIRECTION_KEYS = {"pace", "amb", "sting", "camera", "hold", "visual"}

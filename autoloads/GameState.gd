@@ -923,7 +923,7 @@ func chapter5_finale_choice_available(
 	if _r3_story_event(event_id):
 		var event: Dictionary = DataRegistry.find_event(event_id)
 		return chapter5_finale_ingress_available(event_id) and choice_index >= 0 and choice_index < event.get("choices", []).size()
-	if _r3_paid_story():
+	if _r3_paid_story() or (turn == 235 and not chapter5_finale_ingress_available(event_id)):
 		return false
 	return CHAPTER5_FINALE_ROUTE.choice_commit_available(
 		chapter5_finale_state, event_id, choice_index, int(turn))

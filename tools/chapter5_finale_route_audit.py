@@ -1265,7 +1265,7 @@ def property_ownership_errors(ko: dict[str, dict], excluded: set[str]) -> list[s
     return errors
 
 
-def property_locale_errors(pair: tuple[str, str], catalogs: dict[str, dict]) -> list[str]:
+def property_locale_errors(pair: tuple[str, ...], catalogs: dict[str, dict], choices_required: int = 3) -> list[str]:
     errors = []
     for event_id in pair:
         for language, catalog in catalogs.items():
@@ -1277,8 +1277,8 @@ def property_locale_errors(pair: tuple[str, str], catalogs: dict[str, dict]) -> 
             for field in ("title", "description"):
                 if not isinstance(row.get(field), str) or not row[field].strip():
                     errors.append(f"{language}/{event_id}: missing {field}")
-            if not isinstance(choices, list) or len(choices) != 3:
-                errors.append(f"{language}/{event_id}: expected three authored choices")
+            if not isinstance(choices, list) or len(choices) != choices_required:
+                errors.append(f"{language}/{event_id}: expected {choices_required} authored choices")
                 continue
             for index, choice in enumerate(choices):
                 for field in ("text", "result_text"):
@@ -1331,6 +1331,16 @@ def main() -> int:
             if not args.property_readiness and any(event_id in excluded for event_id in pair):
                 errors.append(f"W235/M60 property promotion must keep the matching pair together: {pair}")
             errors.extend(property_locale_errors(pair, catalogs))
+        story = json.loads((ROOT / "content/meta/r3_story.json").read_text(encoding="utf-8"))
+        continuation = {story["guarantee"]: 2, story["forfeited"]: 3, story["outbound"]: 3}
+        continuation.update({key: 3 for key in story["father"].values()})
+        for event_id, count in continuation.items():
+            errors.extend(property_locale_errors((event_id,), catalogs, count))
+        for event_id in ({key for pair in needed for key in pair} | set(continuation)) - {story["outbound"]}:
+            if ko.get(event_id, {}).get("r3_terms_version") != 1:
+                errors.append(f"{event_id}: missing approved W235/W240 terms version")
+            if not args.property_readiness and event_id in excluded:
+                errors.append(f"{event_id}: R3 continuation still archived")
     if errors:
         print(f"CHAPTER5_FINALE_ROUTE_AUDIT_FAIL errors={len(errors)}")
         for error in errors:
