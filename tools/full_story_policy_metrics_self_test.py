@@ -43,6 +43,28 @@ class PolicyRhythmTest(unittest.TestCase):
         self.trace.write_bytes(b"".join(json.dumps(r).encode() + b"\n" for r in self.rows))
         return policy.read_trace(self.trace)
 
+    def test_capital_checkpoint_uses_closed_month_and_actual_fills(self):
+        self.rows = []
+        self.add(1, "run_start", {})
+        for week in range(1, 50):
+            self.add(week, "week_open", {"state": {}})
+            if week == 49:
+                break
+            if week == 31:
+                self.add(week, "trading_order", {"side": "mortgage", "filled": False})
+            if week == 36:
+                self.add(week, "trading_order", {"side": "mortgage", "filled": True, "after": {"loans": {}}})
+            if week == 41:
+                self.add(week, "story_choice", {"event_id": "arc_sangchul_03_network", "authored_index": 1})
+            self.add(week, "week_close", {"state_after": {"market": {
+                "net_assets": week * 10, "loans": {"bank": week, "mortgage": 7}}}})
+        self.add(240, "run_end", {"status": "pass"})
+        self.assertEqual(self.measure()["capital_checkpoints"], {"12": {
+            "net_assets": 480, "loans": {"bank": 48, "mortgage": 7},
+            "decisions": ["W36 mortgage", "W41 arc_sangchul_03_network[1]"]}})
+        self.rows.pop()
+        self.assertEqual(self.measure()["capital_checkpoints"], {})
+
     def test_market_observation_and_order_fills(self):
         self.assertIsNone(self.measure()["market"])
         for row in self.rows:

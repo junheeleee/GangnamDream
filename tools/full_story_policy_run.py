@@ -338,6 +338,8 @@ def read_trace(path: Path | None) -> dict:
     ending = ""
     last_week = 0
     errors: list[str] = []
+    checkpoints = {}
+    capital_decisions = []
     market_weeks = set()
     mania_weeks = set()
     boom_weeks = set()
@@ -381,6 +383,15 @@ def read_trace(path: Path | None) -> dict:
                 closed_weeks.add(week)
                 last_week = max(last_week, week)
             payload = row.get("payload", {}) or {}
+            if kind == "story_choice":
+                event_id = str(payload.get("event_id", ""))
+                if (event_id.startswith(("arc_y4_borrowed_name", "arc_y5_contract_execution"))
+                        or event_id in {"arc_sangchul_03_network", "arc_jaehyuk_mirror_decision",
+                                        "arc_y5_jaehyuk_guarantee_decision_reference",
+                                        "arc_y5_startup_contract_execution_c3"}):
+                    capital_decisions.append(f"W{week} {event_id}[{payload.get('authored_index')}]")
+            if kind == "trading_order" and payload.get("filled") and payload.get("side") == "mortgage":
+                capital_decisions.append(f"W{week} mortgage")
             if kind == "story_enter":
                 event_id = str(payload.get("event_id", ""))
                 weeks_story.add(week)
@@ -397,6 +408,14 @@ def read_trace(path: Path | None) -> dict:
                     multi_offers.add((week, payload.get("event_id", "")))
             elif kind in ("week_open", "week_close"):
                 state = payload.get("state") or payload.get("state_after") or payload.get("state_before") or {}
+                if kind == "week_close" and week in (48, 96, 144, 192, 240):
+                    market = state.get("market") or {}
+                    loans = market.get("loans")
+                    if isinstance(loans, dict) and isinstance(market.get("net_assets"), (int, float)):
+                        checkpoints[str(week // 4)] = {
+                            "net_assets": market["net_assets"], "loans": dict(loans),
+                            "decisions": capital_decisions.copy()}
+                    capital_decisions.clear()
                 if kind == "week_open" and isinstance(state.get("market"), dict):
                     market = state["market"]
                     context = market["market_context"]
@@ -463,6 +482,7 @@ def read_trace(path: Path | None) -> dict:
         danger_gap = max(streak_lengths(silent), default=0)
     return {"ending": ending or ("(none)" if last_week >= 240 else f"(stopped W{last_week})"),
             "last_week": last_week, "m24": at(96), "m48": at(192), "m60": at(240),
+            "capital_checkpoints": checkpoints if complete else {},
             "trace_sha256": digest.hexdigest() if path else None,
             "candidate_commit": identity[0] if source_known else None,
             "profile_id": identity[2] if source_known else None, "rhythm_trace_complete": complete,
@@ -514,6 +534,8 @@ def summary(out_dir: Path) -> str:
              "|---|---:|---|---:|---:|---:|---:|---:|---:|---:|"]
     detail = ["", "| 런 | 측정 커밋 | 마지막 주 | 엔딩 | M24 | M48 | M60 | 최장 공백 | 결정 없는 달 | 몸 경고 공백(주) | 체력/정신 최저 | 현금 최저 | 엔진 종료 | 오류 |",
               "|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|"]
+    ladder = ["", "| 런 | 월 | 순자산(원) | 대출잔액(원) | 해당 기간의 사다리 선택·대출매수 |",
+              "|---|---:|---:|---:|---|"]
     market_table = ["", "| 런 | 관측 주 | 코인 열풍(주) | 강남 상승기(주) | 첫 매매판(주) | 매매판 방문 | 매수·대출매수·매도 체결 | 최대 주택대출 |",
                     "|---|---:|---:|---:|---:|---:|---|---:|"]
     for name, rows in sorted(by_policy.items()):
@@ -540,6 +562,11 @@ def summary(out_dir: Path) -> str:
             missing = r.get("decision_free_months") if complete else None
             nodec_count = len(missing) if missing is not None else "—"
             warning = r.get("longest_body_warning_gap") if complete else None
+            if r.get("engine_verified") is True and complete and not r.get("errors"):
+                for month, cp in sorted(r.get("capital_checkpoints", {}).items(), key=lambda item: int(item[0])):
+                    debt = sum(cp["loans"].values())
+                    choices = ", ".join(cp["decisions"]) or "—"
+                    ladder.append(f"| {r['id']} | {month} | {cp['net_assets']:,.0f} | {debt:,.0f} | {choices} |")
             market = r.get("market")
             if market is not None:
                 visits = market["board_weeks"]
@@ -558,7 +585,7 @@ def summary(out_dir: Path) -> str:
     top = total.most_common(1)[0] if total else ("—", 0)
     lines.append("")
     lines.append(f"전체 {n}런, 서로 다른 엔딩 {len(total)}종, 최다 엔딩 {top[0]} {top[1] / n:.0%}.")
-    return "\n".join(lines + detail + (market_table if len(market_table) > 3 else []))
+    return "\n".join(lines + detail + (market_table if len(market_table) > 3 else []) + (ladder if len(ladder) > 3 else []))
 
 
 def main() -> int:
