@@ -357,6 +357,8 @@ var _audio_bgm_slider: HSlider = null
 var _audio_sfx_slider: HSlider = null
 var _audio_vibration_toggle: CheckButton = null
 var _audio_vibration_slider: HSlider = null
+var _simplify_toggle: CheckButton = null
+var _simplified_press := false
 var _audio_reduce_motion_toggle: CheckButton = null
 var _story_text_size: String = STORY_TEXT_SIZE_DEFAULT
 var _story_text_size_buttons: Dictionary = {}
@@ -375,6 +377,7 @@ var _choice_countdown_row: HBoxContainer = null
 var _choice_countdown_bar: ProgressBar = null
 ## Living-scene layer and held decisions (Claude prototype 2026-12-01).
 const STORY_PRESENCE := preload("res://scenes/fx/StoryPresence.gd")
+const HANDS_ON_STRINGS: JSON = preload("res://locale/hands_on.json")
 const HANDS_ON_BEATS: JSON = preload("res://content/meta/hands_on_beats.json")
 var _story_presence: Control = null
 ## Hands-on beats that open after a result's last page (ORDER-843).
@@ -1480,6 +1483,14 @@ func _create_story_settings_popup(focus_key: String, play_open_sound: bool) -> v
 			_configure_living_scene(),
 		"reduce_motion_control")
 
+	_simplify_toggle = _add_story_toggle_row(
+		column,
+		_hands_on_text("hands_on.simplify.label"),
+		_hands_on_text("hands_on.simplify.hint"),
+		bool(SaveManager.get_setting("simplify_hands_on", false)),
+		func(on: bool): SaveManager.set_setting("simplify_hands_on", on),
+		"simplify_hands_on_control")
+
 	var save_load_button := Button.new()
 	save_load_button.text = _tr("저장 / 불러오기  ›", "Save / Load  ›")
 	save_load_button.custom_minimum_size = Vector2(0, 36)
@@ -1640,8 +1651,10 @@ func _wire_story_settings_focus(
 	_audio_vibration_toggle.focus_neighbor_top = _audio_sfx_slider.get_path()
 	_audio_vibration_slider.focus_neighbor_top = _audio_vibration_toggle.get_path()
 	_audio_vibration_slider.focus_neighbor_bottom = _audio_reduce_motion_toggle.get_path()
-	_audio_reduce_motion_toggle.focus_neighbor_bottom = save_load_button.get_path()
-	save_load_button.focus_neighbor_top = _audio_reduce_motion_toggle.get_path()
+	_audio_reduce_motion_toggle.focus_neighbor_bottom = _simplify_toggle.get_path()
+	_simplify_toggle.focus_neighbor_top = _audio_reduce_motion_toggle.get_path()
+	_simplify_toggle.focus_neighbor_bottom = save_load_button.get_path()
+	save_load_button.focus_neighbor_top = _simplify_toggle.get_path()
 	save_load_button.focus_neighbor_bottom = close_button.get_path()
 	close_button.focus_neighbor_top = save_load_button.get_path()
 	close_button.focus_neighbor_bottom = text_buttons[0].get_path()
@@ -1667,6 +1680,7 @@ func _story_settings_focus_control(
 			return _audio_vibration_slider \
 					if AudioManager.vibration_enabled() else _audio_vibration_toggle
 		"motion": return _audio_reduce_motion_toggle
+		"simplify": return _simplify_toggle
 		"save": return save_load_button
 		"close": return close_button
 	return _story_text_size_buttons.get(_story_text_size) as Control
@@ -1788,6 +1802,7 @@ func _close_audio_settings() -> void:
 	_audio_sfx_slider = null
 	_audio_vibration_toggle = null
 	_audio_vibration_slider = null
+	_simplify_toggle = null
 	_audio_reduce_motion_toggle = null
 	_story_text_size_buttons.clear()
 	_story_text_speed_buttons.clear()
@@ -2163,6 +2178,7 @@ func _rebuild_story_settings_popup(focus_key: String) -> void:
 	_audio_sfx_slider = null
 	_audio_vibration_toggle = null
 	_audio_vibration_slider = null
+	_simplify_toggle = null
 	_audio_reduce_motion_toggle = null
 	_story_text_size_buttons.clear()
 	_story_text_speed_buttons.clear()
@@ -2185,6 +2201,7 @@ func _replace_story_popup_with_save_page() -> void:
 		_audio_sfx_slider = null
 		_audio_vibration_toggle = null
 		_audio_vibration_slider = null
+		_simplify_toggle = null
 		_audio_reduce_motion_toggle = null
 		_story_text_size_buttons.clear()
 		_story_text_speed_buttons.clear()
@@ -9406,6 +9423,30 @@ func _on_advance():
 			_show_choices()
 
 # ── 컨트롤러 입력 ─────────────────────────────────────────────
+func _hands_on_text(key: String) -> String:
+	return str(HANDS_ON_STRINGS.data.get(key, {}).get(LocaleManager.language, ""))
+
+
+func _input(event: InputEvent) -> void:
+	# Intercept confirmation before the focused keypad button or writing surface
+	# owns it. Consume its release too, even if completing reveals choices.
+	var primary := event.is_action("ui_accept")
+	if event is InputEventMouseButton:
+		primary = event.button_index == MOUSE_BUTTON_LEFT
+	elif event is InputEventScreenTouch:
+		primary = true
+	if not primary:
+		return
+	if _simplified_press and not event.is_pressed():
+		_simplified_press = false
+		get_viewport().set_input_as_handled()
+	elif is_instance_valid(_interaction_beat) and event.is_pressed() and not event.is_echo() \
+			and bool(SaveManager.get_setting("simplify_hands_on", false)):
+		_simplified_press = true
+		get_viewport().set_input_as_handled()
+		_interaction_beat.call("auto_complete")
+
+
 func _unhandled_input(event: InputEvent):
 	if event.is_action_released("ui_accept"):
 		_reset_advance_hold()
@@ -9957,6 +9998,9 @@ func _arm_hold_choice(btn: Button, idx: int, seconds: float) -> void:
 func _on_hold_choice_down(btn: Button, idx: int, seconds: float) -> void:
 	if _transitioning or _story_scene_transition_active or _pending_after_result \
 			or not _showing_choices:
+		return
+	if bool(SaveManager.get_setting("simplify_hands_on", false)):
+		_on_choice(idx)
 		return
 	_cancel_hold_choice_tween()
 	var ink := btn.get_node_or_null("HoldInk") as ColorRect
