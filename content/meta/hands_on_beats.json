@@ -12,7 +12,8 @@
     },
     "echo_of": null,
     "readers": [
-      "arc_temptation_01"
+      "arc_temptation_01",
+      "arc_jaehyuk_03_pitch"
     ]
   },
   {
@@ -244,6 +245,59 @@
       "font_path": "res://assets/fonts/NanumPenScript-Regular.ttf"
     },
     "echo_of": "arc_year1_close_trace",
+    "readers": []
+  },
+  {
+    "id": "arc_jaehyuk_03_pitch_pin",
+    "event_id": "arc_jaehyuk_03_pitch",
+    "month": 27,
+    "hook": "result_start",
+    "choices": [
+      0
+    ],
+    "kind": "pin",
+    "params": {
+      "read_flag": "player_pin",
+      "mode": "transfer",
+      "wrong_reply_key": "hands_on.pin.jaehyuk.wrong",
+      "backdrop_path": "res://assets/interaction/bank_keypad.jpg"
+    },
+    "echo_of": "arc_temptation_01_pin",
+    "readers": []
+  },
+  {
+    "id": "arc_y3_cost_of_knowing_type",
+    "event_id": "arc_y3_cost_of_knowing",
+    "month": 34,
+    "hook": "result_start",
+    "choices": [
+      3
+    ],
+    "kind": "type",
+    "params": {
+      "source": "result_quote",
+      "backdrop_path": "res://assets/interaction/phone.jpg"
+    },
+    "echo_of": "arc_father_medication_type",
+    "readers": []
+  },
+  {
+    "id": "arc_year3_close_trace",
+    "event_id": "arc_year3_close",
+    "month": 36,
+    "hook": "result_start",
+    "choices": [
+      0,
+      1,
+      2
+    ],
+    "kind": "trace",
+    "params": {
+      "source": "receipt",
+      "backdrop_path": "res://assets/interaction/notebook.jpg",
+      "font_path": "res://assets/fonts/NanumPenScript-Regular.ttf"
+    },
+    "echo_of": "arc_year2_close_trace",
     "readers": []
   }
 ]
