@@ -661,7 +661,7 @@ func _r3_final_event(week: int, original: String) -> String:
 			return str(ids.father.get(father, ""))
 		if week == 240 and reads.has("239"):
 			if r3_property_settlement.status == "deposit_paid":
-				return str(ids.forfeited if r3_closing_quote().get("status") == "forfeited" else ids.signature[filing])
+				return R3_PROPERTY.signature_id(filing, str(r3_closing_quote().get("status", "")))
 			if not reads.has("outbound"):
 				return str(ids.outbound)
 		return ""
@@ -933,7 +933,8 @@ func commit_r3_closing(event_id: String, choice_index: int) -> bool:
 	if not _r3_applied_choice(event_id, choice_index):
 		return false
 	var closing := r3_closing_quote()
-	if closing.is_empty():
+	if closing.is_empty() or choice_index not in [0, 1, 2] or event_id != R3_PROPERTY.signature_id(
+			r3_property_settlement.filing, closing.status):
 		return false
 	var blocked := is_blocking_signals()
 	set_block_signals(true)

@@ -28,6 +28,15 @@ static func closing_plan(cash: int, mortgage_room: int) -> Dictionary:
 	return {"status": "registered", "cash": cash_used, "mortgage": mortgage_used}
 
 
+static func signature_id(filing: String, outcome: String) -> String:
+	var story: Dictionary = preload("res://content/meta/r3_story.json").data
+	if not story.signature.has(filing):
+		return ""
+	if outcome == "forfeited":
+		return str(story.forfeited)
+	return str(story.signature[filing]) if outcome == "registered" else ""
+
+
 static func asset_value(receipt: Dictionary) -> int:
 	match receipt.get("status", ""):
 		"deposit_paid": return DEPOSIT
@@ -89,7 +98,8 @@ static func from_save(raw: Variant, week: Variant, history: Variant) -> Dictiona
 			var closing: Dictionary = raw.closing.duplicate()
 			if not closing.get("event_id") is String or closing.event_id.is_empty() or not _whole_won(closing.get("choice_index"), 2):
 				return invalid
-			if week < 240 or not _has_applied(history, closing.event_id, 240, int(closing.choice_index)):
+			if week < 240 or closing.event_id != signature_id(raw.filing, raw.status) \
+					or not _has_applied(history, closing.event_id, 240, int(closing.choice_index)):
 				return invalid
 			closing.erase("event_id")
 			closing.erase("choice_index")

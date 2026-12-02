@@ -71,17 +71,20 @@ func _deposit(event_id: String, filing: String) -> void:
 
 func _close(expected: String) -> void:
 	GameState.turn = 240
-	const SIGNATURE := "fixture_r3_final_signature"
-	_expect(not GameState.commit_r3_closing(SIGNATURE, 0), "missing W240 signature allowed settlement")
-	GameState.event_log.append({"turn": 240, "event_id": SIGNATURE, "choice_index": 0})
+	var signature := R3.signature_id(GameState.r3_property_settlement.filing, expected)
+	var unrelated := "fixture_unrelated_w240"
+	GameState.event_log.append({"turn": 240, "event_id": unrelated, "choice_index": 0})
+	_expect(not GameState.commit_r3_closing(unrelated, 0), "unrelated W240 choice recorded a deed")
+	_expect(not GameState.commit_r3_closing(signature, 0), "missing W240 signature allowed settlement")
+	GameState.event_log.append({"turn": 240, "event_id": signature, "choice_index": 0})
 	_expect(GameState.r3_closing_quote().get("status") == expected, "wrong closing quote")
-	_expect(GameState.commit_r3_closing(SIGNATURE, 0) and GameState.r3_property_settlement.get("status") == expected, "closing failed")
+	_expect(GameState.commit_r3_closing(signature, 0) and GameState.r3_property_settlement.get("status") == expected, "closing failed")
 	var money_before: float = GameState.money
 	var loans_before: Dictionary = GameState.loans.duplicate(true)
 	_cold_load()
-	_expect(GameState.commit_r3_closing(SIGNATURE, 0) and GameState.money == money_before and GameState.loans == loans_before,
+	_expect(GameState.commit_r3_closing(signature, 0) and GameState.money == money_before and GameState.loans == loans_before,
 		"cold replay duplicated W240 debit or deed")
-	_expect(not GameState.commit_r3_closing(SIGNATURE, 1), "different W240 choice replayed the same settlement")
+	_expect(not GameState.commit_r3_closing(signature, 1), "different W240 choice replayed the same settlement")
 	print("R3_CLOSE status=%s cash=%d net=%d loans=%s" % [expected, GameState.money, GameState.get_total_asset_value(), GameState.loans])
 
 
