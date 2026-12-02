@@ -2917,6 +2917,12 @@ func _check_w57_message_audio(smoke: bool = false) -> bool:
 				var cash: float = GameState.money
 				var events := GameState.events_seen
 				_story.call("_on_choice", choice)
+				if choice == 1:
+					var reply := _story.get("_interaction_beat") as Control
+					if not is_instance_valid(reply) or reply.name != "TypeReplyBeat":
+						_fail("W57 reply did not open before travel")
+						return false
+					reply.call("auto_complete")
 				await _wait_stable()
 				if not bool(_story.get("_pending_after_result")) or int(_story.call("_story_source_paragraph_count")) != 3:
 					return false
