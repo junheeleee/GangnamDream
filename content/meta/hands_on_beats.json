@@ -284,6 +284,24 @@
     "readers": []
   },
   {
+    "id": "arc_jaehyuk_wait_feed",
+    "event_id": "arc_jaehyuk_wait",
+    "month": 29,
+    "hook": "before_choices",
+    "choices": [],
+    "kind": "feed",
+    "params": {
+      "backdrop_path": "res://assets/interaction/phone.jpg",
+      "images": [
+        "res://assets/interaction/feed_jaehyuk_profile.jpg",
+        "res://assets/interaction/feed_jaehyuk_watch.jpg"
+      ],
+      "delete": false
+    },
+    "echo_of": "arc_jaehyuk_01_reunion_feed",
+    "readers": []
+  },
+  {
     "id": "arc_y3_cost_of_knowing_type",
     "event_id": "arc_y3_cost_of_knowing",
     "month": 34,
@@ -411,6 +429,27 @@
       0,
       1,
       2
+    ],
+    "kind": "trace",
+    "params": {
+      "source": "net_assets",
+      "backdrop_path": "res://assets/interaction/notebook.jpg",
+      "font_path": "res://assets/fonts/NanumPenScript-Regular.ttf"
+    },
+    "echo_of": "arc_year4_close_trace",
+    "readers": [],
+    "variants": [
+      "arc_final_countdown_property_not_executed"
+    ]
+  },
+  {
+    "id": "arc_final_countdown_general_near_goal_passed_trace",
+    "event_id": "arc_final_countdown_general_near_goal_passed",
+    "month": 60,
+    "hook": "result_start",
+    "choices": [
+      0,
+      1
     ],
     "kind": "trace",
     "params": {
