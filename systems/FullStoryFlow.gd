@@ -282,19 +282,7 @@ static func append_causal_ingress(
 	var chain: Dictionary = state["chain"]
 	if chain.is_empty() or bool(chain["closed"]):
 		return false
-	var pending: Array = chain["pending_event_ids"]
-	var roots: Array = chain["roots"]
-	if pending.is_empty() or pending.front() != source_event_id:
-		return false
-	if roots.has(event_id) or pending.has(event_id):
-		return roots.count(event_id) == 1 and roots.back() == event_id \
-			and pending == [source_event_id, event_id]
-	if pending != [source_event_id] or roots.size() >= 64:
-		return false
-	roots.append(event_id)
-	pending.append(event_id)
-	_store(state)
-	return true
+	return _insert_owned_successor(state, source_event_id, event_id)
 
 
 static func append_finale_ingress(
@@ -320,19 +308,24 @@ static func append_finale_ingress(
 	var chain: Dictionary = state["chain"]
 	if chain.is_empty() or bool(chain["closed"]):
 		return false
+	return _insert_owned_successor(state, source_event_id, event_id)
+
+
+static func _insert_owned_successor(state: Dictionary, source_event_id: String, event_id: String) -> bool:
+	var chain: Dictionary = state["chain"]
 	var pending: Array = chain["pending_event_ids"]
 	var roots: Array = chain["roots"]
-	if pending.is_empty() or pending.front() != source_event_id:
+	var index := roots.find(source_event_id)
+	if index < 0 or roots.count(source_event_id) != 1 or pending != roots.slice(index):
 		return false
-	if roots.has(event_id) or pending.has(event_id):
-		# A cold source result may ask again. Only the identical still-unread
-		# source -> next pair is idempotent; it cannot reopen a consumed result.
-		return roots.count(event_id) == 1 and roots.back() == event_id \
-			and pending == [source_event_id, event_id]
-	if pending != [source_event_id] or roots.size() >= 64:
+	if roots.has(event_id):
+		return roots.count(event_id) == 1 and pending.size() > 1 and pending[1] == event_id
+	if roots.size() >= 64:
 		return false
-	roots.append(event_id)
-	pending.append(event_id)
+	# StoryMode pushes the ledger-owned successor ahead of the existing
+	# continuation. Preserve later roots, including the W210 cash notebook.
+	roots.insert(index + 1, event_id)
+	pending.insert(1, event_id)
 	_store(state)
 	return true
 
