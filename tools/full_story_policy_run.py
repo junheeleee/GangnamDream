@@ -715,7 +715,10 @@ def ladder_status(out_dir: Path, destination) -> None:
         else:
             status = "failed"
         market = result.get("market") or {}
-        row = [pid, profile["seed"], status, result.get("engine_exit_code", exits.get(pid)),
+        exit_code = result.get("engine_exit_code", exits.get(pid))
+        if exit_code is None and result.get("engine_verified") is True:
+            exit_code = 0
+        row = [pid, profile["seed"], status, exit_code,
                result.get("last_week"), result.get("ending"), result.get("elapsed_seconds"),
                result.get("candidate_commit"), result.get("trace_sha256"),
                len(market["board_weeks"]) if "board_weeks" in market else None,
