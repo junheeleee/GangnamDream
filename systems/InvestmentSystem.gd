@@ -21,7 +21,7 @@ const FULL_RUN_PRICE_HISTORY_MONTHS := 60
 ## meme coin through it loses almost everything. Full run only. Measured on the
 ## engine by tools/MarketModelCheck.gd. All values [첫 실행 재조정].
 const CRYPTO_BUBBLE_START_CHANCE := 0.25
-const CRYPTO_BUBBLE_HAZARD := 0.05
+const CRYPTO_BUBBLE_HAZARD := 0.06
 const CRYPTO_BUBBLE_HAZARD_PER_GREED := 0.03
 ## Fear/greed at which a mania always breaks: the top. A reader sells before it.
 const CRYPTO_BUBBLE_TOP_GREED := 92
