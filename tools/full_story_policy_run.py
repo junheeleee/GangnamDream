@@ -298,7 +298,7 @@ def resume_ladder_profile(folder: Path, profile: str, commit: str, profiles: Pat
 
 def run_one(profile_id: str, out_dir: Path, timeout: int,
             capture_romance: bool = False, profiles_path: Path = PROFILES,
-            ladder: bool = False) -> tuple[str, int, str]:
+            ladder: bool = False, fixed_fps: int | None = None) -> tuple[str, int, str]:
     godot = os.environ.get("GODOT", "godot")
     out_dir = out_dir.resolve()
     trace = out_dir / f"{profile_id}.jsonl"
@@ -317,7 +317,8 @@ def run_one(profile_id: str, out_dir: Path, timeout: int,
         slot_dir.mkdir(parents=True)
         env["GANGNAM_ROMANCE_SAVES"] = str(slot_dir)
         scene = "res://tools/RomanceChoiceCapture.tscn"
-    timing = ["--fixed-fps", "60"] if capture_romance else []
+    frame_rate = fixed_fps or (60 if capture_romance else None)
+    timing = ["--fixed-fps", str(frame_rate)] if frame_rate else []
     cmd = [godot, "--headless", *timing, "--path", str(ROOT), "--log-file", str(engine_log),
            "--script", "res://tools/StoryNameplateBootstrap.gd", "--scene", scene, "--",
            f"--profile={profile_id}", f"--profiles={profiles_path}",
@@ -729,6 +730,7 @@ def main() -> int:
                    help="Save each first reachable heroine choice to an isolated replay directory.")
     r.add_argument("--only", default="", help="comma-separated profile ids or policy names")
     r.add_argument("--ladder-samples", type=int, help="Run N real games, round-robin across the six capital ladder policies; retain lossless XZ traces")
+    r.add_argument("--fixed-fps", type=int, help="Run ladder games with the specified Godot fixed frame rate")
     r.add_argument("--resume", action="store_true", help="Verify and reuse completed ladder seeds; archive interrupted attempts")
     r.add_argument("--candidate-root", type=Path, help="Clean product checkout for an exact ladder campaign")
     r.add_argument("--jobs", type=int, default=3)
@@ -775,9 +777,11 @@ def main() -> int:
         print(f"wrote {PROFILES.relative_to(ROOT)}")
         return 0
     if args.cmd == "run":
-        if args.resume or args.candidate_root:
+        if args.fixed_fps is not None and args.fixed_fps < 1:
+            ap.error("--fixed-fps must be positive")
+        if args.resume or args.candidate_root or args.fixed_fps is not None:
             if args.ladder_samples is None:
-                ap.error("--resume and --candidate-root require --ladder-samples")
+                ap.error("--resume, --candidate-root and --fixed-fps require --ladder-samples")
         if args.candidate_root:
             ROOT = args.candidate_root.resolve(strict=True)
         if git("status", "--porcelain"):
@@ -819,11 +823,17 @@ def main() -> int:
                         if header and json.loads(header).get("candidate_commit") != commit:
                             ap.error("existing trace belongs to a different candidate commit")
                     pin.write_text(commit + "\n")
+                timing_path = args.out / "campaign_timing.json"
+                if timing_path.exists():
+                    if json.loads(timing_path.read_text()).get("fixed_fps") != args.fixed_fps:
+                        ap.error("existing campaign uses a different frame rate")
+                else:
+                    timing_path.write_text(json.dumps({"fixed_fps": args.fixed_fps}) + "\n")
                 if args.resume:
                     ids = [pid for pid in ids if not resume_ladder_profile(args.out, pid, commit, profiles_path)]
             failed = False
             with concurrent.futures.ThreadPoolExecutor(max_workers=args.jobs) as pool:
-                for pid, code, tail in pool.map(lambda i: run_one(i, args.out, args.timeout, args.capture_romance, profiles_path, ladder), ids):
+                for pid, code, tail in pool.map(lambda i: run_one(i, args.out, args.timeout, args.capture_romance, profiles_path, ladder, args.fixed_fps), ids):
                     print(f"{pid} exit={code} {tail}", flush=True)
                     failed |= code != 0
             return int(failed)
