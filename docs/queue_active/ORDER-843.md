@@ -138,3 +138,5 @@ Claude 선행 작업: `scenes/fx/` 아래 공용 상호작용 위젯과 사건 �
 [~] B G 녹화 수리. `StoryMode.gd`, `scenes/fx/{ScanBeat,TypeReplyBeat,TraceWriteBeat}.gd`에서 소품 원화 기준 앵커와 I7 전송의 누름·취소를 검증한다.
 
 - [~] A: tools/ScreenshotQA.gd의 24주 입력 경로에서 I7 전송 누름을 검증한다.
+
+- [x] G 상점 패키지. `build/evidence/order843-store-20261202/manifest.json`에 캡슐 5규격·네이티브 1920×1080 6장·KO/EN 30/60초 4편의 SHA-256과 컷별 출처를 기록했다. 832 A안 원문과 키아트를 썼고, 손조작 첫 노출은 3초/4초다. 네 편의 900/1800프레임과 48kHz 오디오를 전부 디코딩했다. [대기: Claude 상점 출구 판정]
