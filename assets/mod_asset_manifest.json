@@ -3495,21 +3495,21 @@
         "ink_confirm"
       ],
       "relative_path": "audio/sfx_ink_confirm.wav",
-      "bytes": 14156
+      "bytes": 14510
     },
     {
       "ids": [
         "ink_decision"
       ],
       "relative_path": "audio/sfx_ink_decision.wav",
-      "bytes": 31796
+      "bytes": 32590
     },
     {
       "ids": [
         "ink_move"
       ],
       "relative_path": "audio/sfx_ink_move.wav",
-      "bytes": 8424
+      "bytes": 9128
     },
     {
       "ids": [
@@ -3523,14 +3523,14 @@
         "keyboard_phone"
       ],
       "relative_path": "audio/sfx_keyboard_phone.wav",
-      "bytes": 101472
+      "bytes": 17684
     },
     {
       "ids": [
         "keyboard_short"
       ],
       "relative_path": "audio/sfx_keyboard_short.wav",
-      "bytes": 101472
+      "bytes": 17684
     },
     {
       "ids": [
@@ -3600,14 +3600,14 @@
         "pen_write"
       ],
       "relative_path": "audio/sfx_pen_write.wav",
-      "bytes": 72368
+      "bytes": 20066
     },
     {
       "ids": [
         "phone_notification"
       ],
       "relative_path": "audio/sfx_phone_notification.wav",
-      "bytes": 41524
+      "bytes": 18566
     },
     {
       "ids": [
@@ -3656,7 +3656,7 @@
         "register_scan"
       ],
       "relative_path": "audio/sfx_register_scan.wav",
-      "bytes": 38852
+      "bytes": 22976
     },
     {
       "ids": [
