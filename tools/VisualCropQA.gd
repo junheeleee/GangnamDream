@@ -89,7 +89,7 @@ func _run() -> void:
 		{
 			"mode": "story",
 			"name": "story_05_family_father",
-			"background": "res://assets/backgrounds/family_living_room.png",
+			"background": "res://assets/backgrounds/demo_presence/dad_house.jpg",
 			"portrait": "res://assets/characters/npc_father.png",
 			"title": "창원 아버지 집 / 아버지",
 			"body": "대가족 사진이나 부유한 서울집 신호가 보이면 정본 충돌이다."

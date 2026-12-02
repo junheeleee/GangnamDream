@@ -154,10 +154,10 @@ PCK의 디렉터리·전 payload MD5·JSON·raster/audio import target과 ZIP의
 전체 79장은 원본·접촉표로 에이전트 시각 검토했지만 최종 사람 판정은
 여전히 `user_required`다. 실제 pack 검사는 대상 raster의 각 `.import`가 가리키는 `.ctex`까지 확인한다.
 
-- 경로 SHA-256: `ce7314008f23dd252a915fc81467b13cbb6abc06a446b13284489eec2655ac9e`
-- 경로+파일 SHA-256: `279db93ed0fdbad8642f2d88ab2829d3a932b5316b177caf845f3ddc198da47b`
-- 실제 pack 대상 외부 raster 경로 SHA-256: `1487ac4626af5c98c8e3413e422de52ec94cfc97c8ee69c49f2886f549ba8eab`
-- 실제 pack 대상 외부 raster 경로+파일 SHA-256: `1a9a3e68f7edf3df45acff3b0ba85dd9476fc5a5c196fe68ebe78715bc1b34e6`
+- 경로 SHA-256: `4d1e72166f9563014e4503fa527ab053c3f07eed91b1480b8fca5ade723c2d20`
+- 경로+파일 SHA-256: `01577e53913216c8338f0234996153f3b4097ed8e1bba0b06b213a24a6da1630`
+- 실제 pack 대상 외부 raster 경로 SHA-256: `5eeac5c82b53abce0221b84bd5b742b6cebc5340c7928b94b0cbc71344a4b6e3`
+- 실제 pack 대상 외부 raster 경로+파일 SHA-256: `8ff7ed8d25af4c705121b87d5aa8bcfb716bbe63d93479966b3038c2a29043e9`
 - `.gdignore` source-only 경로 SHA-256: `f53a4433d398f59a1f71b77af81a840587083f9eca7a7d89ba4d6b1e46dfb2a4`
 - `story_and_legacy` 15장 · 게임 pack 포함 — 원본 해상도와 접촉표에서 나체·성행위·가시적 혈흔/고어·자해·흡연·불법 약물 묘사는 확인되지 않았다. 이전 수영복, 경제적 절망/도박 회복, 상처가 보이지 않는 충돌 구도는 축별 사실에 따로 기록했으며 최종 사용자 검토가 남는다.
 - `retained_wedding_daeun_small_v1` 1장 · 게임 pack 포함 — 2026-11-14 원본 확인. wedding_daeun_small_v1은 다은 소형 결혼식 입장 와이드의 이전 원화다. 현행 ImageRegistry는 같은 ID의 v2를 가리키지만 v1도 all_resources 패키지 대상이다. 예복·부케·하객 실루엣·빈 좌석이 보이며 나체·성행위·가시적 혈흔/고어·자해·흡연·불법 약물 묘사는 확인되지 않았다. 최종 사람 검토는 별도다.
@@ -168,10 +168,11 @@ PCK의 디렉터리·전 payload MD5·JSON·raster/audio import target과 ZIP의
 - `source_only_store_screenshots` 8장 · source-only / 게임 pack 제외 — Steam 마케팅 스크린샷 8장은 assets/store/screenshots/.gdignore 아래라 게임 pack에는 없다. 이미 기록한 대포통장 선택, Moral dark 분위기, 해변 데이트, 엔딩 요약을 되풀이하며 더 강한 누락 표현은 확인되지 않았다. 상점 사용과 최종 사용자 검토는 별도 게이트다.
 - `ui` 14장 · 게임 pack 포함 — UI에는 카드·칩·말 실루엣·시장 캔들·도박 행동 atlas가 있다. 폰 기종 구매는 종료됐고 flagship 셸만 세로 연락폰에 사용하며 starter/refurbished 셸은 all_resources pack의 출처 보존용 미사용 자산이다. 실제 현금 구매/환전이나 성적·약물·폭력 묘사는 확인되지 않았으며 최종 사용자 검토가 남는다.
 - `m1m6_promise_cards` 9장 · 게임 pack 포함 — M01~M06 약속 선택판의 9개 장면 카드는 인물·브랜드·읽을 수 있는 문구·선택 결과를 선취하지 않는 무인 물성 장면이다. 생성 원본·해상도·해시는 ART_AI_AUDIT에서 확인했으며 최종 사용자 표면 판정은 별도 게이트다.
-- `demo_hands_on_objects` 7장 · 게임 pack 포함 — eadb44c9·5db24482에서 ImageGen으로 사전 제작한 게임 소품. 은행 단말기·공책·서명지·휴대폰·스캐너, 바코드가 붙은 삼각김밥과 서류철을 원본 및 게임 화면에서 대조했다. 별도 스톡 파일을 쓰지 않았다.
+- `demo_hands_on_objects` 7장 · 게임 pack 포함 — eadb44c9·5db24482에서 ImageGen으로 사전 제작한 게임 소품. 은행 단말기·공책·서명지·휴대폰·스캐너, 바코드가 붙은 삼각김밥과 서류철을 원본 및 게임 화면에서 대조했다. 계산대 창밖은 비가 없는 식사 원문에 맞춰 마른 길로 수정했다. 별도 스톡 파일을 쓰지 않았다.
 - `demo_hands_on_feed` 5장 · 게임 pack 포함 — 5db24482·2ccac804에서 게임 원고를 따라 ImageGen으로 제작한 피드 사진. 주거 공간·여행지 해변·차 열쇠, 재혁의 외제차와 손목시계를 확인했다. 재혁 컷의 레퍼런스는 프로젝트의 1년 차 초상과 포장마차 원화다.
 - `demo_presence_windows` 3장 · 게임 pack 포함 — dd501564에서 프로젝트 배경의 창 유리를 따라 직접 그린 흑백 마스크. 카페·편의점·부동산 원화와 대조했다. 생성 그림이나 외부 사진을 사용하지 않았다.
-- `demo_presence_backgrounds` 4장 · 게임 pack 포함 — 0d60fad9에서 기존 게임 배경을 레퍼런스로 ImageGen을 사용한 P3 후보 원화. 빈 주민센터·아버지 집·젖은 강남 거리·빗속 정류장을 대조했다. 패키지에는 포함되며 작품 채택은 Claude 판정 대기다.
+- `demo_presence_gangnam_candidate` 1장 · 게임 pack 포함 — Claude 844 답변 5절의 비 반려를 반영해 기존 프로젝트 배경을 레퍼런스로 ImageGen에서 다시 제작했다. 보도·차로가 마른 밤거리임을 화면에서 확인했다. 채택 판정까지 후보로 보관한다.
+- `retained_pre_844_backgrounds` 3장 · 게임 pack 포함 — Claude가 승인한 주민센터·아버지 집·빗속 정류장 이미지가 기존 등록부의 세 ID를 이어받았다. 예전 원본도 프로젝트에 남아 패키지에 들어가므로 출시 검수 범위에 포함한다. 기존 미술 원장의 검수 이력은 7bc6a7f4에서 확인할 수 있다.
 
 ## 축별 실제 표현과 세 export-preset 범위
 

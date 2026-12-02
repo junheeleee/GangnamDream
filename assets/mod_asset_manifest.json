@@ -158,14 +158,6 @@
     {
       "kind": "background",
       "ids": [
-        "community_center"
-      ],
-      "relative_path": "backgrounds/community_center.png",
-      "resolution": "1672x941"
-    },
-    {
-      "kind": "background",
-      "ids": [
         "company_dinner_restaurant"
       ],
       "relative_path": "backgrounds/company_dinner_restaurant.png",
@@ -263,9 +255,25 @@
     {
       "kind": "background",
       "ids": [
+        "community_center"
+      ],
+      "relative_path": "backgrounds/demo_presence/community_center.jpg",
+      "resolution": "1280x800"
+    },
+    {
+      "kind": "background",
+      "ids": [
         "dad_house"
       ],
-      "relative_path": "backgrounds/family_living_room.png",
+      "relative_path": "backgrounds/demo_presence/dad_house.jpg",
+      "resolution": "1280x800"
+    },
+    {
+      "kind": "background",
+      "ids": [
+        "street_rainy_bus_stop_wallet"
+      ],
+      "relative_path": "backgrounds/demo_presence/street_rainy_bus_stop_wallet.jpg",
       "resolution": "1280x800"
     },
     {
@@ -851,14 +859,6 @@
         "scalping_room"
       ],
       "relative_path": "backgrounds/scalping_trading_room.png",
-      "resolution": "1280x800"
-    },
-    {
-      "kind": "background",
-      "ids": [
-        "street_rainy_bus_stop_wallet"
-      ],
-      "relative_path": "backgrounds/seoul_bus_stop_wallet.png",
       "resolution": "1280x800"
     },
     {

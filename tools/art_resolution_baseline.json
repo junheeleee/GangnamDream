@@ -410,23 +410,6 @@
         "4k": "heavy"
       }
     },
-    "assets/backgrounds/community_center.png": {
-      "kind": "Background",
-      "ids": [
-        "community_center"
-      ],
-      "width": 1672,
-      "height": 941,
-      "alpha": false,
-      "scale": {
-        "1080p": 1.1483,
-        "4k": 2.2967
-      },
-      "band": {
-        "1080p": "light",
-        "4k": "heavy"
-      }
-    },
     "assets/backgrounds/company_dinner_restaurant.png": {
       "kind": "Background",
       "ids": [
@@ -632,10 +615,44 @@
         "4k": "heavy"
       }
     },
-    "assets/backgrounds/family_living_room.png": {
+    "assets/backgrounds/demo_presence/community_center.jpg": {
+      "kind": "Background",
+      "ids": [
+        "community_center"
+      ],
+      "width": 1280,
+      "height": 800,
+      "alpha": false,
+      "scale": {
+        "1080p": 1.5,
+        "4k": 3.0
+      },
+      "band": {
+        "1080p": "light",
+        "4k": "heavy"
+      }
+    },
+    "assets/backgrounds/demo_presence/dad_house.jpg": {
       "kind": "Background",
       "ids": [
         "dad_house"
+      ],
+      "width": 1280,
+      "height": 800,
+      "alpha": false,
+      "scale": {
+        "1080p": 1.5,
+        "4k": 3.0
+      },
+      "band": {
+        "1080p": "light",
+        "4k": "heavy"
+      }
+    },
+    "assets/backgrounds/demo_presence/street_rainy_bus_stop_wallet.jpg": {
+      "kind": "Background",
+      "ids": [
+        "street_rainy_bus_stop_wallet"
       ],
       "width": 1280,
       "height": 800,
@@ -1869,23 +1886,6 @@
       "kind": "Background",
       "ids": [
         "scalping_room"
-      ],
-      "width": 1280,
-      "height": 800,
-      "alpha": false,
-      "scale": {
-        "1080p": 1.5,
-        "4k": 3.0
-      },
-      "band": {
-        "1080p": "light",
-        "4k": "heavy"
-      }
-    },
-    "assets/backgrounds/seoul_bus_stop_wallet.png": {
-      "kind": "Background",
-      "ids": [
-        "street_rainy_bus_stop_wallet"
       ],
       "width": 1280,
       "height": 800,
