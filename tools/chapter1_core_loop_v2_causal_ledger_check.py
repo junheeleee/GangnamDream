@@ -5278,10 +5278,16 @@ def _source_body_binds_fact(pointer: str, body: str, fact_id: str,
             and fact_id == "state:story_fatal_gate:first_bill:true":
         load_next = _pointer_source_text(
             "scenes/StoryMode.gd::_load_next_event", {})
+        addiction = _pointer_source_text(
+            "autoloads/GameState.gd::addiction_ends_run", cache)
+        game_over = _pointer_source_text(
+            "autoloads/GameState.gd::check_game_over", cache)
         return (all(marker in body for marker in (
                     "GameState.is_game_over", "GameState.health",
                     "GameState.mental", "GameState.get_total_asset_value()",
-                    "GameState.addiction_tendency"))
+                    "GameState.addiction_ends_run()"))
+                and "return addiction_tendency >= 90 and (not _full_story_run()" in addiction
+                and "if addiction_ends_run():" in game_over
                 and "_story_has_pending_fatal_state()" in load_next
                 and "_queue.clear()" in load_next
                 and "_finish_all()" in load_next)
