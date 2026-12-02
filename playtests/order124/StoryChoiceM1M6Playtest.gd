@@ -47,6 +47,8 @@ const OPENING_BEATS := [
 	"story_last_payment_exit", "story_prologue_dad", "story_prologue_goal",
 	"story_prologue_meal", "story_pressure",
 ]
+const SNS_EVENT := "arc_intro_03_sns"
+const PRODUCT_BUILD := preload("res://systems/BuildInfo.gd")
 const MONTH_EVENTS := {
 	1: ["arc_temptation_01"],
 	3: ["arc_daeun_01_meet", "arc_jiyeon_01_crash"],
@@ -143,6 +145,8 @@ func _ready() -> void:
 	set_meta("order124_story_choice_playtest", true)
 	_bootstrap_public_qa_namespace()
 	_public_demo = _public_user_data_configured()
+	if _public_demo:
+		PRODUCT_BUILD.apply_window_title(get_window(), false, not LocaleManager.is_korean())
 	set_meta("story_demo_public", _public_demo)
 	if not _isolated_user_data_configured():
 		push_error("STORY_DEMO_ISOLATION_FAIL: run only with an approved staged custom user-data namespace")
@@ -557,6 +561,7 @@ func _start_new_run() -> bool:
 	}
 	if _public_demo:
 		_session["play_opening"] = true
+		_session["m01_sns"] = true
 	_restart_armed = false
 	if not _save_session():
 		return false
@@ -687,7 +692,7 @@ func _launch_story() -> void:
 	if queue.is_empty():
 		_close_month(month)
 		return
-	if _owes_opening() and queue.front() == "arc_temptation_01":
+	if _owes_opening() and queue.front() == _event_ids_for_month(1).front():
 		queue.push_front("chapter_card_33")
 		queue.push_front("story_flashforward")
 	_session.erase("story_resume_slot")
@@ -851,6 +856,8 @@ func _collect_current_month_choices() -> void:
 
 
 func _event_ids_for_month(month: int) -> Array:
+	if month == 1 and _session.get("m01_sns", false) == true:
+		return [SNS_EVENT, "arc_temptation_01"]
 	if month == 2:
 		return ["arc_temptation_fallout"] if _m02_route() == "fallout" else ["arc_temptation_clean"]
 	if month == 6:
@@ -1069,6 +1076,8 @@ func _install_runtime_events() -> void:
 static func install_story_demo_runtime_events(session: Dictionary = {}) -> void:
 	if session.is_empty():
 		session = _public_runtime_session_for_event_install()
+	if session.get("m01_sns", false) == true:
+		_install_runtime_choice_receipts(SNS_EVENT)
 	for event_id in RUNTIME_RECEIPT_EVENT_IDS:
 		_install_runtime_choice_receipts(event_id)
 	var m6_event := _install_story_demo_m6_event(session)
@@ -1479,7 +1488,7 @@ static func reconcile_story_demo_session_with_live_receipts(
 			return {}
 
 	var contract := _live_story_receipt_contract(
-		month, session.get("m6_route_context", null))
+		month, session.get("m6_route_context", null), session.get("m01_sns", false) == true)
 	if not bool(contract.get("valid", false)):
 		return {}
 	var scheduled: Array[String] = contract.get("scheduled", [])
@@ -1612,10 +1621,12 @@ static func reconcile_story_demo_session_with_live_receipts(
 			queue.append(str(queued_event_id))
 		var expected_queue: Array[String] = []
 		if opening_resume:
-			expected_queue = ["arc_temptation_01"]
+			expected_queue.assign(scheduled)
 			# Older prologue slots resume without the newly shown chapter card.
 			if resume_event_id != "chapter_card_33" and queue.has("chapter_card_33"):
 				expected_queue.push_front("chapter_card_33")
+		elif month == 1 and resume_event_id == SNS_EVENT:
+			expected_queue = ["arc_temptation_01"]
 		elif month == 3 and resume_event_id == "arc_daeun_01_meet":
 			expected_queue = ["arc_jiyeon_01_crash"]
 		elif month == 6 and not ledger_resume and resume_index >= 0:
@@ -1645,12 +1656,14 @@ static func reconcile_story_demo_session_with_live_receipts(
 
 
 static func _live_story_receipt_contract(
-		month: int, raw_m6_context: Variant = null) -> Dictionary:
+		month: int, raw_m6_context: Variant = null, include_sns: bool = false) -> Dictionary:
 	var scheduled: Array[String] = []
 	var alternatives: Array[String] = []
 	match month:
 		1:
 			scheduled = ["arc_temptation_01"]
+			if include_sns:
+				scheduled.push_front(SNS_EVENT)
 		2:
 			scheduled = [
 				"arc_temptation_fallout" if bool(
@@ -1886,6 +1899,8 @@ static func _session_bytes_are_valid(
 
 static func _session_dictionary_is_valid(
 		data: Dictionary, expected_profile: String) -> bool:
+	if data.has("m01_sns") and (expected_profile != PUBLIC_PROFILE or data.m01_sns is not bool):
+		return false
 	if int(data.get("schema_version", 0)) != SAVE_SCHEMA \
 			or str(data.get("profile", "")) != expected_profile \
 			or not data.get("game_state", null) is Dictionary:
@@ -2605,6 +2620,8 @@ func _toggle_language() -> void:
 
 
 func _on_language_changed(_language: String) -> void:
+	if _public_demo:
+		PRODUCT_BUILD.apply_window_title(get_window(), false, not LocaleManager.is_korean())
 	call_deferred("_refresh_after_language_reload")
 
 
@@ -3018,6 +3035,9 @@ func _real_flow_expected_records(route: String) -> Array[Dictionary]:
 		choice_indices.append(0)
 	event_ids.append(M6_EVENT_ID)
 	choice_indices.append(3 if route == "escalation" else 0)
+	if _session.get("m01_sns", false) == true:
+		event_ids.push_front(SNS_EVENT)
+		choice_indices.push_front(0)
 	var records: Array[Dictionary] = []
 	for index in range(event_ids.size()):
 		records.append({
@@ -3072,6 +3092,10 @@ func _real_flow_choice_prefix_matches(
 
 func _real_flow_progress_after_receipts(
 		receipt_count: int, route: String = "clean") -> Dictionary:
+	if _session.get("m01_sns", false) == true:
+		receipt_count -= 1
+		if receipt_count == 0:
+			return {"month": 1, "settlements": 0}
 	match receipt_count:
 		1: return {"month": 2, "settlements": 1}
 		2: return {"month": 3, "settlements": 2}
