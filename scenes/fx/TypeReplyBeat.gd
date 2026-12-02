@@ -3,13 +3,14 @@ extends Control
 ##
 ## The words are already decided by the choice; the hand still has to put them
 ## down. Any key, any pad face button, a click or a tap types the next few
-## characters. When the line is whole, South / Enter / click on Send sends it.
+## characters. Hold Send to post the finished line. Release to cancel.
 ## No on-screen keyboard is ever needed (Steam Deck). StoryMode._on_advance()
 ## finishes at once.
 
 signal completed(text: String)
 
 const CHARS_PER_PRESS := 2
+const SEND_SECONDS := 0.85
 
 var reply_text := ""
 var header_text := ""
@@ -18,7 +19,9 @@ var _shown := 0
 var _done := false
 var _field: Label = null
 var _send: Button = null
-var _tick_cooldown := 0.0
+var _holding_send := false
+var _send_elapsed := 0.0
+var _send_ink := ColorRect.new()
 
 
 func _ready() -> void:
@@ -42,15 +45,22 @@ func _build_phone() -> void:
 	var phone := PanelContainer.new()
 	phone.name = "PhoneReply"
 	phone.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	UIStyle.beat_panel(phone, Color(0.09, 0.10, 0.12, 0.97), Vector4(22, 22, 22, 22))
-	phone.anchor_left = 0.5
-	phone.anchor_right = 0.5
-	phone.anchor_top = 0.45
-	phone.anchor_bottom = 0.45
-	phone.offset_left = -230
-	phone.offset_right = 230
-	phone.offset_top = -150
-	phone.offset_bottom = 150
+	if bool(get_meta("hands_on_backdrop", false)):
+		phone.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
+		phone.anchor_left = 0.392
+		phone.anchor_right = 0.616
+		phone.anchor_top = 0.17
+		phone.anchor_bottom = 0.80
+	else:
+		UIStyle.beat_panel(phone, Color(0.09, 0.10, 0.12, 0.97), Vector4(22, 22, 22, 22))
+		phone.anchor_left = 0.5
+		phone.anchor_right = 0.5
+		phone.anchor_top = 0.45
+		phone.anchor_bottom = 0.45
+		phone.offset_left = -230
+		phone.offset_right = 230
+		phone.offset_top = -150
+		phone.offset_bottom = 150
 	add_child(phone)
 
 	var column := VBoxContainer.new()
@@ -81,7 +91,14 @@ func _build_phone() -> void:
 	_send.disabled = true
 	_send.size_flags_horizontal = Control.SIZE_SHRINK_END
 	_send.custom_minimum_size = Vector2(120, 44)
-	_send.pressed.connect(_send_reply)
+	_send.button_down.connect(_begin_send)
+	_send.button_up.connect(_cancel_send)
+	_send_ink.color = Color(UIStyle.UI_INK_FOCUS)
+	_send_ink.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_send_ink.anchor_top = 1.0
+	_send_ink.anchor_bottom = 1.0
+	_send_ink.offset_top = -3.0
+	_send.add_child(_send_ink)
 	column.add_child(_send)
 	_refresh()
 
@@ -116,19 +133,36 @@ func _gui_input(event: InputEvent) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if _done:
 		return
-	var typed := false
-	if event is InputEventKey and event.pressed and not event.echo:
-		typed = true
-	elif event is InputEventJoypadButton and event.pressed:
-		typed = true
-	if not typed:
-		return
-	if _shown >= reply_text.length():
-		if event.is_action_pressed("ui_accept"):
-			_send_reply()
-	else:
+	if _shown >= reply_text.length() and event.is_action("ui_accept") and not event.is_echo():
+		if event.is_pressed():
+			_begin_send()
+		else:
+			_cancel_send()
+	elif (event is InputEventKey and event.pressed and not event.echo) or (event is InputEventJoypadButton and event.pressed):
 		_type_more()
+	else:
+		return
 	get_viewport().set_input_as_handled()
+
+
+func _begin_send() -> void:
+	if not _done and _shown >= reply_text.length():
+		_holding_send = true
+
+
+func _cancel_send() -> void:
+	_holding_send = false
+	_send_elapsed = 0.0
+	_send_ink.anchor_right = 0.0
+
+
+func _process(delta: float) -> void:
+	if not _holding_send or _done:
+		return
+	_send_elapsed += delta
+	_send_ink.anchor_right = minf(1.0, _send_elapsed / SEND_SECONDS)
+	if _send_elapsed >= SEND_SECONDS:
+		_send_reply()
 
 
 func auto_complete() -> void:

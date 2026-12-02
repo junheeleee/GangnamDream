@@ -49,18 +49,19 @@ func _ready() -> void:
 func _build_counter() -> void:
 	_track = Control.new()
 	_track.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_track.anchor_left = 0.5
-	_track.anchor_right = 0.5
-	_track.anchor_top = 0.45
-	_track.anchor_bottom = 0.45
-	_track.offset_left = -360
-	_track.offset_right = 360
+	var painted := bool(get_meta("hands_on_backdrop", false))
+	_track.anchor_left = 0.83 if painted else 0.5
+	_track.anchor_right = _track.anchor_left
+	_track.anchor_top = 0.36 if painted else 0.45
+	_track.anchor_bottom = _track.anchor_top
+	_track.offset_left = -630 if painted else -360
+	_track.offset_right = _track.offset_left + 720
 	_track.offset_top = -90
 	_track.offset_bottom = 90
 	add_child(_track)
 
 	_scanner = ColorRect.new()
-	_scanner.color = Color(0.07, 0.08, 0.09, 0.96)
+	_scanner.color = Color.TRANSPARENT if painted else Color(0.07, 0.08, 0.09, 0.96)
 	_scanner.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_scanner.position = Vector2(540, 10)
 	_scanner.size = Vector2(180, 160)
@@ -70,6 +71,10 @@ func _build_counter() -> void:
 	_beam.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_beam.position = Vector2(86, 12)
 	_beam.size = Vector2(3, 136)
+	if painted:
+		_beam.position = Vector2(50, 74)
+		_beam.size = Vector2(78, 2)
+		_beam.rotation = deg_to_rad(17)
 	_scanner.add_child(_beam)
 	_price_label = Label.new()
 	_price_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
