@@ -178,6 +178,24 @@
     "readers": []
   },
   {
+    "id": "arc_jaehyuk_01_reunion_feed",
+    "event_id": "arc_jaehyuk_01_reunion",
+    "month": 11,
+    "hook": "before_choices",
+    "choices": [],
+    "kind": "feed",
+    "params": {
+      "backdrop_path": "res://assets/interaction/phone.jpg",
+      "images": [
+        "res://assets/interaction/feed_jaehyuk_profile.jpg",
+        "res://assets/interaction/feed_jaehyuk_watch.jpg"
+      ],
+      "delete": false
+    },
+    "echo_of": "arc_intro_03_sns_before_choices",
+    "readers": []
+  },
+  {
     "id": "arc_year1_close_trace",
     "event_id": "arc_year1_close",
     "month": 12,
