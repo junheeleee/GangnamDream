@@ -5315,7 +5315,7 @@ func load_from_dict(data):
 		"route_orthodox", "route_unorthodox", "events_seen",
 		"moral_band_last", "tendency_evidence_version",
 	]
-	r3_property_settlement = R3_PROPERTY.from_save(data.get("r3_property_settlement", {}))
+	r3_property_settlement = R3_PROPERTY.from_save(data.get("r3_property_settlement", {}), data.get("turn"), data.get("event_log"))
 	var allowed = serialize().keys()
 	for key in data:
 		if not allowed.has(key):

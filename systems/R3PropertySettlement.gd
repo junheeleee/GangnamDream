@@ -53,15 +53,29 @@ static func _valid_tender(raw: Variant, required: Array, total: int) -> bool:
 	return paid == total
 
 
+static func _has_applied(history: Variant, event_id: String, week: int, choice: int) -> bool:
+	if not history is Array:
+		return false
+	for receipt in history:
+		if receipt is Dictionary and receipt.get("event_id") == event_id and receipt.get("turn") == week and receipt.get("choice_index") == choice:
+			return true
+	return false
+
+
 ## A corrupt ledger cannot grant a home, re-open a debit, or inherit the
 ## previous in-memory run. Unknown legacy saves have no R3 transaction.
-static func from_save(raw: Variant) -> Dictionary:
+static func from_save(raw: Variant, week: Variant, history: Variant) -> Dictionary:
 	if raw is Dictionary and raw.is_empty():
 		return {}
 	var invalid := {"status": "invalid"}
 	if not raw is Dictionary or raw.size() != 6 or raw.get("document_id") != DOCUMENT:
 		return invalid
 	if raw.get("filing") not in ["self", "jiyeon"] or not raw.get("event_id") is String or raw["event_id"].is_empty():
+		return invalid
+	var original: Dictionary = DataRegistry.find_event(raw.event_id)
+	if original.get("r3_filing") != raw.filing or not _has_applied(history, raw.event_id, 235, 0):
+		return invalid
+	if not (week is int or week is float) or not is_finite(float(week)) or week < 235:
 		return invalid
 	if not _valid_tender(raw.get("deposit"), ["cash", "bridge", "bank"], DEPOSIT):
 		return invalid
@@ -73,7 +87,9 @@ static func from_save(raw: Variant) -> Dictionary:
 			if not raw.get("closing") is Dictionary:
 				return invalid
 			var closing: Dictionary = raw.closing.duplicate()
-			if not closing.get("event_id") is String or closing.event_id.is_empty() or not _whole_won(closing.get("choice_index"), 255):
+			if not closing.get("event_id") is String or closing.event_id.is_empty() or not _whole_won(closing.get("choice_index"), 2):
+				return invalid
+			if week < 240 or not _has_applied(history, closing.event_id, 240, int(closing.choice_index)):
 				return invalid
 			closing.erase("event_id")
 			closing.erase("choice_index")

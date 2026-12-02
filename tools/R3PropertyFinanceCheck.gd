@@ -92,6 +92,11 @@ func _check_cash_registration() -> void:
 	_close("registered")
 	_expect(GameState.money == 420_000_000 and GameState.get_loan_total() == 0 and GameState.get_total_asset_value() == 3_720_000_000,
 		"cash deed appraisal or net wrong")
+	var damaged: Dictionary = GameState.serialize().duplicate(true)
+	damaged.event_log.pop_back()
+	GameState.load_from_dict(damaged)
+	_expect(GameState.r3_property_settlement.get("status") == "invalid" and GameState.get_total_asset_value() == 420_000_000,
+		"unwitnessed registration retained its appraised title")
 
 
 func _check_mortgage_boundary() -> void:
