@@ -54,6 +54,62 @@ func _choice_policy() -> Dictionary:
 	return raw if raw is Dictionary else {}
 
 
+func _salary_only() -> bool:
+	return _profile_id.begins_with("diligent_s")
+
+
+func _index_only() -> bool:
+	return _profile_id.begins_with("trade_index_s")
+
+
+func _prepare_contract() -> bool:
+	if not super():
+		return false
+	if _salary_only() or _index_only():
+		for key in ["race_bets_per_visit", "casino_spins_per_visit", "holdem_hands_per_visit"]:
+			_profile[key] = 0
+	return true
+
+
+func _select_visible_main_action(cards: Array[Button]) -> Button:
+	if _salary_only():
+		var allowed: Array[Button] = []
+		for card in cards:
+			if str(card.get_meta("demo_action_id", "")) in ["side_shift", "invest"] or \
+					str(card.get_meta("ap_action_fn", "")) in ["_ap_side_job", "_ap_invest"]:
+				continue
+			allowed.append(card)
+		if not allowed.is_empty():
+			return super(allowed)
+	return super(cards)
+
+
+func _policy_exposure_filter(current: Dictionary, choices: Array, visible: Array[int]) -> Array[int]:
+	if not (_salary_only() or _index_only()):
+		return visible
+	var allowed: Array[int] = []
+	for index in visible:
+		var choice: Dictionary = choices[index]
+		var buy: Dictionary = choice.get("market_buy", {})
+		if not buy.is_empty() and (_salary_only() or str(buy.get("asset_id", "")) not in ["sp500", "kospi_etf"]):
+			continue
+		if _opens_gamble(choices, index):
+			continue
+		if _salary_only():
+			var flags: Array = choice.get("flags", [])
+			if flags.has("freelance_started") or flags.has("freelance_growing") or flags.has("freelance_installments"):
+				continue
+			if str(current.get("id", "")) == "drama_startup_offer" and index == 0:
+				continue
+		allowed.append(index)
+	if allowed.is_empty():
+		_record("policy_forced_exposure", _story_occurrence_id + ":exposure", {
+			"event_id": current.get("id", ""), "visible_indices": visible.duplicate(),
+		}, TRACE_SCRIPT)
+		return visible
+	return allowed
+
+
 func _score_choice(choice: Dictionary, policy: Dictionary) -> float:
 	var score := 0.0
 	var weights: Dictionary = policy.get("effect_weights", {})
@@ -125,6 +181,7 @@ func _policy_index(current: Dictionary, visible_indices: Array[int]) -> int:
 				allowed.append(index)
 		if not allowed.is_empty():
 			visible_indices = allowed
+	visible_indices = _policy_exposure_filter(current, choices, visible_indices)
 	visible_indices = _gamble_visit_gap_filter(choices, visible_indices)
 	if bool(_profile.get("bank_access_probe", false)) and int(GameState.turn) <= 190 \
 			and not bool(GameState.flags.get("pb_access", false)):
@@ -368,6 +425,8 @@ func _drive_trading(board: Node) -> void:
 
 
 func _trading_plan(board: Node) -> Array:
+	if _salary_only():
+		return []
 	var listed: Array = board.call("_asset_ids")
 	var cash := float(GameState.money)
 	var pick := func(ids: Array) -> String:
