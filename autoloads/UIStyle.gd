@@ -251,13 +251,8 @@ func beat_surface(bg: Color, margins: Vector4) -> StyleBoxFlat:
 	return s
 
 func btn_style(bg: String, radius: int = 6) -> StyleBoxFlat:
-	var s = StyleBoxFlat.new()
-	s.bg_color = Color(bg)
+	var s := beat_surface(Color(bg), Vector4(14, 8, 14, 8))
 	s.set_corner_radius_all(radius)
-	s.content_margin_left   = 14
-	s.content_margin_right  = 14
-	s.content_margin_top    = 8
-	s.content_margin_bottom = 8
 	return s
 
 func btn_disabled_style() -> StyleBoxFlat:

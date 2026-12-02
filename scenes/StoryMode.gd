@@ -10411,7 +10411,7 @@ func _mount_hands_on(beat: Control, params: Dictionary) -> void:
 
 
 func _after_result_or_beat() -> void:
-	var rule := _hands_on_rule(str(_current.get("id", "")), "after_result", _pending_result_choice_index)
+	var rule: Dictionary = _hands_on_rule(str(_current.get("id", "")), "after_result", _pending_result_choice_index)
 	var kind := str(rule.get("kind", ""))
 	if kind.is_empty() or _read_only_replay or is_instance_valid(_interaction_beat):
 		_after_result()
@@ -10485,7 +10485,7 @@ func _year_journal_line() -> String:
 
 
 func _quoted_reply(choice: Dictionary) -> String:
-	var text := _fmt(str(choice.get("result_text", "")))
+	var text: String = _fmt(str(choice.get("result_text", "")))
 	var pairs := {"“": "”", "‘": "’", "「": "」", "『": "』", "\"": "\""}
 	var start := text.length()
 	var end := -1

@@ -161,3 +161,5 @@
 - 비용. 확정 행별 5언어·입력 2종 녹화.
 
 - [~] B: .github/workflows/ci.yml 정적 검사에서 체험 문법과 자체 시험을 매 PR에 실행한다.
+
+- [~] F: tools/audit.py 사건 플래그 원본 범위와 autoloads/UIStyle.gd 손조작 표면 생성 수를 전체 감사에서 보정한다.

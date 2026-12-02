@@ -116,7 +116,7 @@ func _clear() -> void:
 
 func _glow(spec: Dictionary) -> TextureRect:
 	var gradient := Gradient.new()
-	var color := Color(str(spec.get("color", "#ffffff")))
+	var color: Color = Color(str(spec.get("color", "#ffffff")))
 	gradient.set_color(0, Color(color.r, color.g, color.b, 1.0))
 	gradient.set_color(1, Color(color.r, color.g, color.b, 0.0))
 	gradient.add_point(0.35, Color(color.r, color.g, color.b, 0.45))
