@@ -99,6 +99,9 @@ var _audio_mix_drain_timer: Timer
 
 func _ready() -> void:
 	if "--property-filing-only" in OS.get_cmdline_user_args():
+		# This synchronous economics fixture emits four endings in one frame.
+		# Physical playback belongs to the full, timed audio check below.
+		AudioManager.sfx_enabled = false
 		_check_property_filing_endings()
 		await _release_audio_for_exit()
 		if _failures.is_empty():
@@ -582,6 +585,7 @@ func _check_source_route_complete_api() -> void:
 ## Replay each M57 filing choice from a completed M49–M55 property fixture.
 ## A registration number alone carries no settlement amount or seller original.
 func _check_property_filing_endings() -> void:
+	var story: Node = load("res://scenes/StoryMode.tscn").instantiate()
 	var source := _complete_source_route_state()
 	for filing in range(4):
 		GameState.start_new_game()
@@ -626,11 +630,14 @@ func _check_property_filing_endings() -> void:
 					facts.get("available_cash_krw") == int(GameState.money) and
 					facts.get("shortfall_before_documented_payments_krw") == (0 if filing == 3 else 2_579_000_000) and
 					facts.get("self_filing_verified") == (filing == 3), "R3 quote or verified ownership drift")
-				for blocked_id in ["arc_y5_contract_execution_property",
-						"arc_y5_contract_execution_property_jiyeon_filing",
-						"arc_final_countdown_property_self_executed", "arc_final_countdown_other_filing_executed"]:
-					_expect(not GameState.chapter5_finale_ingress_available(blocked_id),
+				for blocked_id in ROUTE.PROPERTY_EXECUTION_ROOTS:
+					_expect(not GameState.chapter5_finale_ingress_available(blocked_id)
+						and not story.call("_chapter5_finale_live_ingress_allowed", blocked_id),
 						"unfunded or unsigned route exposed " + blocked_id)
+					var manuscript: Dictionary = DataRegistry.find_event(blocked_id)
+					if not manuscript.is_empty():
+						_expect(not GameState.apply_choice(manuscript, manuscript.choices[0]),
+							"unreleased settlement accepted a direct choice from a stale save")
 				_expect(GameState.chapter5_finale_next_event_for_turn() == W235_NOTICE,
 					"liquidity alone replaced the W235 ingress")
 				GameState.money = previous_cash
@@ -673,6 +680,8 @@ func _check_property_filing_endings() -> void:
 			"M60 must emit exactly one canonical ending after the property outbound receipt")
 		if endings.size() == 1:
 			print("PROPERTY_FILING_M60 filing=%d notice=%s ending=%s" % [filing, W235_NOTICE, endings[0]])
+
+	story.free()
 
 
 func _check_game_state_wrapper_save_and_single_release() -> void:
