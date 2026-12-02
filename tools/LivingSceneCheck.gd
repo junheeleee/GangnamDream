@@ -49,6 +49,11 @@ func _check_effect_routing() -> void:
 		{"id": "qa_office", "background": "office", "description": "The rain comparison is only a sentence."},
 		"office", "", {"channel": "in_person", "portrait_role": "present"}, "none")
 
+	for background in ["cafe", "convenience_night", "realestate_office", "jiyeon_sedan_night"]:
+		_expect_effect({"id": "qa_wet_window", "living_scene": {"effect": "rain"}},
+				background, "", {}, "none")
+	_expect_effect({"id": "qa_sedan_roadside"}, "sinchon_offer_sedan_rain", "", {}, "rain")
+
 func _check_camera_and_accessibility() -> void:
 	var explicit := LivingSceneLayer.build_profile(
 		{"id": "qa_authored", "direction": {"camera": "slow_zoom"}},
