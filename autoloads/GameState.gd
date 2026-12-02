@@ -835,7 +835,7 @@ func r3_deposit_quote(event_id: String, filing: String) -> Dictionary:
 	var bridge_room: int = property_execution_bridge_limit(event_id, 0)
 	var cash := floori(money)
 	var projected_bridge := mini(bridge_room, maxi(0, R3_PROPERTY.DEPOSIT - cash))
-	var bank_room := floori(get_loan_limit("bank", projected_bridge) - float(loans.get("bank", 0)))
+	var bank_room: int = floori(get_loan_limit("bank", projected_bridge) - float(loans.get("bank", 0)))
 	return R3_PROPERTY.deposit_plan(cash, bridge_room, bank_room)
 
 
