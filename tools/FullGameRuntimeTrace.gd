@@ -352,6 +352,10 @@ func _drive_story(story: Node) -> void:
 	if signature != _story_signature:
 		_story_signature = signature
 		_begin_story_occurrence(story, current, event_id, event_serial)
+	var beat := story.get("_interaction_beat") as Control
+	if is_instance_valid(beat) and beat.has_method("auto_complete"):
+		beat.call("auto_complete")
+		return
 	if bool(story.get("_transitioning")) \
 			or bool(story.get("_story_scene_transition_active")) \
 			or bool(story.get("_direction_hold_active")) \
