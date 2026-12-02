@@ -12011,6 +12011,8 @@ func _run_core_loop_v2_input_route(
 							await _send_route_gamepad_axis(JOY_AXIS_LEFT_X, 1.0, 2.6)
 						else:
 							await _send_route_key(KEY_RIGHT, 2.6)
+					elif beat.name == &"TypeReplyBeat" and not (beat.get("_send") as Button).disabled:
+						await _hold_route_accept(input_mode, preload("res://scenes/fx/TypeReplyBeat.gd").SEND_SECONDS)
 					else:
 						await _advance_route_story(scene, input_mode)
 				elif bool(scene.get("_showing_choices")):
@@ -12025,10 +12027,7 @@ func _run_core_loop_v2_input_route(
 					var hold := float(route_choice.get_meta("hold_choice_seconds", 0.0))
 					if hold > 0.0:
 						route_choice.grab_focus()
-						if input_mode == "gamepad":
-							await _send_route_raw_gamepad_button(JOY_BUTTON_A, hold + 0.1)
-						else:
-							await _send_route_key(KEY_ENTER, hold + 0.1)
+						await _hold_route_accept(input_mode, hold)
 					else:
 						await _activate_route_control(route_choice, input_mode)
 				else:
@@ -17239,6 +17238,13 @@ func _advance_route_story(_story: Node, input_mode: String) -> void:
 		await _send_route_key(KEY_ENTER)
 	else:
 		await _send_route_gamepad_button(JOY_BUTTON_A)
+
+func _hold_route_accept(input_mode: String, seconds: float) -> void:
+	if input_mode == "gamepad":
+		await _send_route_raw_gamepad_button(JOY_BUTTON_A, seconds + 0.1)
+	else:
+		await _send_route_key(KEY_ENTER, seconds + 0.1)
+
 
 func _send_route_input(input_mode: String) -> void:
 	match input_mode:
