@@ -371,7 +371,7 @@
       },
       {
         "text": "Decide not to think about it now. Just live today.",
-        "result_text": "He closed the window and ate. He still didn’t have an answer. {name} was getting a little better at letting that be."
+        "result_text": "He closed the window and ate. He still didn’t have an answer."
       }
     ]
   },
@@ -408,7 +408,7 @@
       },
       {
         "text": "Do everything I can right where I am",
-        "result_text": "Instead of another grand plan, {name} wrote down three things for today: work, exercise, one hour of study. When each was done, he crossed it out.\n\nThe goal remained three billion won, but the only things within reach were these three boxes. Their smallness felt comforting rather than pathetic.\n\nHe closed the list before bed. Tomorrow would arrive in the same modest size. He chose to live that day properly too."
+        "result_text": "Instead of another grand plan, {name} wrote down three things for today: work, exercise, one hour of study. When each was done, he crossed it out.\n\nThe goal remained three billion won, but the only things within reach were these three boxes. Their smallness felt comforting rather than pathetic.\n\nHe closed the list before bed. Tomorrow would arrive in the same modest size."
       }
     ]
   },
