@@ -141,6 +141,8 @@
 5. 835 E5 4 목표 밴드가 1,000판 측정으로 확인된다.
 6. 5기둥 기준선을 다시 잰다. 숫자 통과를 재미 통과로 주장하지 않으며, 사람 플레이는 별도 게이트다.
 
+[~] C F4 미실행 대조 착수. tools/Chapter5FinaleRouteCheck.gd에서 실제 M57 접수 선택·M59 입구·M60 결말을 검증한다.
+
 ### Codex 의견 (2026-12-02) · C F4
 
 - 근거: M57 실제 자기명의 접수 영수증은 `m57_filing_self_name_227`이다. 이에 맞는 M59 `arc_y5_contract_execution_property`는 동의자가 없다고 쓰지만, 유일한 부동산 실행 카운트다운 `arc_final_countdown_other_filing_executed`는 지연의 제한 동의와 책임선을 이미 받은 사실로 시작한다. 직장·창업의 기준 문서 `content/meta/year5_reference_routes.json`에는 교체할 원고 경로가 비어 있고, M48 인물·M49 경로 결정·M53 전달 생산자가 없다. 세 쌍은 일본어·중국어 간체·번체에 각 0/6행이다.
