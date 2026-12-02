@@ -3,7 +3,7 @@
 > 이 문서는 `content/meta/release_content_inventory.json`, frozen 공개 Git source, 현재 개발 소스에서 자동 생성한다.
 > 최종 연령 등급·법률 의견·콘텐츠 삭제 결정이 아니며 수동 편집하지 않는다.
 
-갱신 기준: 2026-11-14
+갱신 기준: 2026-12-02
 
 ## 가장 중요한 범위 판정
 
@@ -119,8 +119,8 @@ PCK의 디렉터리·전 payload MD5·JSON·raster/audio import target과 ZIP의
 - KO/EN 사건: 각각 127파일 · 1829건, ID 일치
 - 패키지 사건: 1829건 · 현재 shipping 사건: 1718건 · author-only reference 원고: 111건
 - KO/EN 엔딩: 각각 35건
-- 활성 스토리 이미지: 332장 · source raster: 392장
-- 게임 pack 대상 raster: 384장 · ImageRegistry 외부 pack 대상: 52장
+- 활성 스토리 이미지: 332장 · source raster: 411장
+- 게임 pack 대상 raster: 403장 · ImageRegistry 외부 pack 대상: 71장
 - `.gdignore` source-only 상점 스크린샷: 8장 · 출처 원장 오디오: 154개
 - 사건 ID SHA-256: `c3ebeb2b243ffd0e34fac4f48378dad23c4eb1ae07af7fd9c6470067280a6e5c`
 - KO/EN 엔딩 본문 SHA-256: `94784d44dcab10943183368ddbdf84bb1d8d5656fc296f75379bdf93119357ea`
@@ -147,17 +147,17 @@ PCK의 디렉터리·전 payload MD5·JSON·raster/audio import target과 ZIP의
 - 범죄: `arc_y4_family_partner_collision_jiyeon`, `callback_tried_to_go_father_echo`
 - 음주·흡연·약물: `arc_36_body_signal`, `arc_year3_close`
 
-## ImageRegistry 외부 source raster 60장
+## ImageRegistry 외부 source raster 79장
 
 `all_resources`라 ImageRegistry 외부 구버전·마케팅·UI raster 중
-52장도 게임 pack 대상이다. 나머지 8장 상점 스크린샷은 `.gdignore` 아래 source-only라 게임 pack에는 없다.
-전체 60장은 원본·접촉표로 에이전트 시각 검토했지만 최종 사람 판정은
+71장도 게임 pack 대상이다. 나머지 8장 상점 스크린샷은 `.gdignore` 아래 source-only라 게임 pack에는 없다.
+전체 79장은 원본·접촉표로 에이전트 시각 검토했지만 최종 사람 판정은
 여전히 `user_required`다. 실제 pack 검사는 대상 raster의 각 `.import`가 가리키는 `.ctex`까지 확인한다.
 
-- 경로 SHA-256: `43986d570e439dc92ec9c9dbad64df691b54698fa85df22e811bb058a0becbcd`
-- 경로+파일 SHA-256: `e0759d453ec15d0db011e836dd1ceb91e26a53318cde3d0b00747dda4d38e5b1`
-- 실제 pack 대상 외부 raster 경로 SHA-256: `3c41deef6b66ae46cd904b1acd5b0e0ca63789feede7ae93e12749084fa95dfc`
-- 실제 pack 대상 외부 raster 경로+파일 SHA-256: `0a91fe5169b8fac97239fc7281edafab97e959e9e67c23ebb69bbbd082d99594`
+- 경로 SHA-256: `ce7314008f23dd252a915fc81467b13cbb6abc06a446b13284489eec2655ac9e`
+- 경로+파일 SHA-256: `279db93ed0fdbad8642f2d88ab2829d3a932b5316b177caf845f3ddc198da47b`
+- 실제 pack 대상 외부 raster 경로 SHA-256: `1487ac4626af5c98c8e3413e422de52ec94cfc97c8ee69c49f2886f549ba8eab`
+- 실제 pack 대상 외부 raster 경로+파일 SHA-256: `1a9a3e68f7edf3df45acff3b0ba85dd9476fc5a5c196fe68ebe78715bc1b34e6`
 - `.gdignore` source-only 경로 SHA-256: `f53a4433d398f59a1f71b77af81a840587083f9eca7a7d89ba4d6b1e46dfb2a4`
 - `story_and_legacy` 15장 · 게임 pack 포함 — 원본 해상도와 접촉표에서 나체·성행위·가시적 혈흔/고어·자해·흡연·불법 약물 묘사는 확인되지 않았다. 이전 수영복, 경제적 절망/도박 회복, 상처가 보이지 않는 충돌 구도는 축별 사실에 따로 기록했으며 최종 사용자 검토가 남는다.
 - `retained_wedding_daeun_small_v1` 1장 · 게임 pack 포함 — 2026-11-14 원본 확인. wedding_daeun_small_v1은 다은 소형 결혼식 입장 와이드의 이전 원화다. 현행 ImageRegistry는 같은 ID의 v2를 가리키지만 v1도 all_resources 패키지 대상이다. 예복·부케·하객 실루엣·빈 좌석이 보이며 나체·성행위·가시적 혈흔/고어·자해·흡연·불법 약물 묘사는 확인되지 않았다. 최종 사람 검토는 별도다.
@@ -168,6 +168,10 @@ PCK의 디렉터리·전 payload MD5·JSON·raster/audio import target과 ZIP의
 - `source_only_store_screenshots` 8장 · source-only / 게임 pack 제외 — Steam 마케팅 스크린샷 8장은 assets/store/screenshots/.gdignore 아래라 게임 pack에는 없다. 이미 기록한 대포통장 선택, Moral dark 분위기, 해변 데이트, 엔딩 요약을 되풀이하며 더 강한 누락 표현은 확인되지 않았다. 상점 사용과 최종 사용자 검토는 별도 게이트다.
 - `ui` 14장 · 게임 pack 포함 — UI에는 카드·칩·말 실루엣·시장 캔들·도박 행동 atlas가 있다. 폰 기종 구매는 종료됐고 flagship 셸만 세로 연락폰에 사용하며 starter/refurbished 셸은 all_resources pack의 출처 보존용 미사용 자산이다. 실제 현금 구매/환전이나 성적·약물·폭력 묘사는 확인되지 않았으며 최종 사용자 검토가 남는다.
 - `m1m6_promise_cards` 9장 · 게임 pack 포함 — M01~M06 약속 선택판의 9개 장면 카드는 인물·브랜드·읽을 수 있는 문구·선택 결과를 선취하지 않는 무인 물성 장면이다. 생성 원본·해상도·해시는 ART_AI_AUDIT에서 확인했으며 최종 사용자 표면 판정은 별도 게이트다.
+- `demo_hands_on_objects` 7장 · 게임 pack 포함 — eadb44c9·5db24482에서 ImageGen으로 사전 제작한 게임 소품. 은행 단말기·공책·서명지·휴대폰·스캐너, 바코드가 붙은 삼각김밥과 서류철을 원본 및 게임 화면에서 대조했다. 별도 스톡 파일을 쓰지 않았다.
+- `demo_hands_on_feed` 5장 · 게임 pack 포함 — 5db24482·2ccac804에서 게임 원고를 따라 ImageGen으로 제작한 피드 사진. 주거 공간·여행지 해변·차 열쇠, 재혁의 외제차와 손목시계를 확인했다. 재혁 컷의 레퍼런스는 프로젝트의 1년 차 초상과 포장마차 원화다.
+- `demo_presence_windows` 3장 · 게임 pack 포함 — dd501564에서 프로젝트 배경의 창 유리를 따라 직접 그린 흑백 마스크. 카페·편의점·부동산 원화와 대조했다. 생성 그림이나 외부 사진을 사용하지 않았다.
+- `demo_presence_backgrounds` 4장 · 게임 pack 포함 — 0d60fad9에서 기존 게임 배경을 레퍼런스로 ImageGen을 사용한 P3 후보 원화. 빈 주민센터·아버지 집·젖은 강남 거리·빗속 정류장을 대조했다. 패키지에는 포함되며 작품 채택은 Claude 판정 대기다.
 
 ## 축별 실제 표현과 세 export-preset 범위
 

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-14",
+  "updated": "2026-12-02",
   "scope": "Factual release-content evidence for the current source and uploaded package; not a rating or legal opinion.",
   "decision_boundary": {
     "final_age_rating": "user_required",
@@ -265,20 +265,20 @@
     "ending_ids_sha256": "3c26984721dc1ee6a18d472b854b30578982f43632d05a3d004ad99cb247c118",
     "ending_content_sha256": "94784d44dcab10943183368ddbdf84bb1d8d5656fc296f75379bdf93119357ea",
     "active_art_assets": 332,
-    "source_raster_assets": 392,
-    "packaged_raster_assets": 384,
-    "registry_external_source_raster_assets": 60,
-    "registry_external_packaged_raster_assets": 52,
+    "source_raster_assets": 411,
+    "packaged_raster_assets": 403,
+    "registry_external_source_raster_assets": 79,
+    "registry_external_packaged_raster_assets": 71,
     "source_only_gdignored_raster_assets": 8,
-    "registry_external_raster_paths_sha256": "43986d570e439dc92ec9c9dbad64df691b54698fa85df22e811bb058a0becbcd",
-    "registry_external_raster_content_sha256": "e0759d453ec15d0db011e836dd1ceb91e26a53318cde3d0b00747dda4d38e5b1",
-    "registry_external_packaged_paths_sha256": "3c41deef6b66ae46cd904b1acd5b0e0ca63789feede7ae93e12749084fa95dfc",
-    "registry_external_packaged_content_sha256": "0a91fe5169b8fac97239fc7281edafab97e959e9e67c23ebb69bbbd082d99594",
+    "registry_external_raster_paths_sha256": "ce7314008f23dd252a915fc81467b13cbb6abc06a446b13284489eec2655ac9e",
+    "registry_external_raster_content_sha256": "279db93ed0fdbad8642f2d88ab2829d3a932b5316b177caf845f3ddc198da47b",
+    "registry_external_packaged_paths_sha256": "1487ac4626af5c98c8e3413e422de52ec94cfc97c8ee69c49f2886f549ba8eab",
+    "registry_external_packaged_content_sha256": "1a9a3e68f7edf3df45acff3b0ba85dd9476fc5a5c196fe68ebe78715bc1b34e6",
     "source_only_gdignored_paths_sha256": "f53a4433d398f59a1f71b77af81a840587083f9eca7a7d89ba4d6b1e46dfb2a4",
     "audio_source_assets": 154
   },
   "registry_external_raster_review": {
-    "reviewed": "2026-08-27",
+    "reviewed": "2026-12-02",
     "review_kind": "agent_original_and_contact_sheet_visual_review",
     "final_human_verdict": "user_required",
     "groups": [
@@ -395,6 +395,53 @@
           "assets/ui/m1m6_promises/sangchul_field_door.png",
           "assets/ui/m1m6_promises/survival_shift.png",
           "assets/ui/m1m6_promises/work_deadline.png"
+        ]
+      },
+      {
+        "id": "demo_hands_on_objects",
+        "packaged": true,
+        "review": "eadb44c9·5db24482에서 ImageGen으로 사전 제작한 게임 소품. 은행 단말기·공책·서명지·휴대폰·스캐너, 바코드가 붙은 삼각김밥과 서류철을 원본 및 게임 화면에서 대조했다. 별도 스톡 파일을 쓰지 않았다.",
+        "paths": [
+          "assets/interaction/association_folder.jpg",
+          "assets/interaction/bank_keypad.jpg",
+          "assets/interaction/checkout.jpg",
+          "assets/interaction/notebook.jpg",
+          "assets/interaction/phone.jpg",
+          "assets/interaction/rice_ball.png",
+          "assets/interaction/signature_form.jpg"
+        ]
+      },
+      {
+        "id": "demo_hands_on_feed",
+        "packaged": true,
+        "review": "5db24482·2ccac804에서 게임 원고를 따라 ImageGen으로 제작한 피드 사진. 주거 공간·여행지 해변·차 열쇠, 재혁의 외제차와 손목시계를 확인했다. 재혁 컷의 레퍼런스는 프로젝트의 1년 차 초상과 포장마차 원화다.",
+        "paths": [
+          "assets/interaction/feed_car.jpg",
+          "assets/interaction/feed_home.jpg",
+          "assets/interaction/feed_honeymoon.jpg",
+          "assets/interaction/feed_jaehyuk_profile.jpg",
+          "assets/interaction/feed_jaehyuk_watch.jpg"
+        ]
+      },
+      {
+        "id": "demo_presence_windows",
+        "packaged": true,
+        "review": "dd501564에서 프로젝트 배경의 창 유리를 따라 직접 그린 흑백 마스크. 카페·편의점·부동산 원화와 대조했다. 생성 그림이나 외부 사진을 사용하지 않았다.",
+        "paths": [
+          "assets/interaction/windows/cafe.png",
+          "assets/interaction/windows/convenience_night.png",
+          "assets/interaction/windows/realestate_office.png"
+        ]
+      },
+      {
+        "id": "demo_presence_backgrounds",
+        "packaged": true,
+        "review": "0d60fad9에서 기존 게임 배경을 레퍼런스로 ImageGen을 사용한 P3 후보 원화. 빈 주민센터·아버지 집·젖은 강남 거리·빗속 정류장을 대조했다. 패키지에는 포함되며 작품 채택은 Claude 판정 대기다.",
+        "paths": [
+          "assets/backgrounds/demo_presence/community_center.jpg",
+          "assets/backgrounds/demo_presence/dad_house.jpg",
+          "assets/backgrounds/demo_presence/gangnam_night.jpg",
+          "assets/backgrounds/demo_presence/street_rainy_bus_stop_wallet.jpg"
         ]
       }
     ]
