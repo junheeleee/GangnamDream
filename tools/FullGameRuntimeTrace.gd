@@ -689,6 +689,11 @@ func _drive_main(main: Node) -> bool:
 		return false
 	if bool(main.get("_minigame_overlay_active")):
 		var active_overlay := _active_minigame_node(main)
+		if str(main.get("_active_activity_id")) == "trading" and is_instance_valid(active_overlay):
+			# These story profiles have no trading mandate. Close the live board
+			# through its normal command and preserve the actual zero-order receipt.
+			await _send_key(KEY_ESCAPE)
+			return false
 		var minigame_button := _focused_or_first_button(
 			active_overlay if is_instance_valid(active_overlay) else main)
 		# Several real activities have an authored reveal/feedback delay during
@@ -1552,6 +1557,8 @@ func _active_minigame_node(main: Node) -> Node:
 			return main.get("racetrack") as Node
 		"holdem":
 			return main.get("holdem_club") as Node
+		"trading":
+			return main.get("trading_floor") as Node
 		"scalping":
 			return main.get("scalping_game") as Node
 		"casino":
