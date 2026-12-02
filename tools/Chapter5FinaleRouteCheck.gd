@@ -98,6 +98,13 @@ var _audio_mix_drain_timer: Timer
 
 
 func _ready() -> void:
+	if "--property-filing-only" in OS.get_cmdline_user_args():
+		_check_property_filing_endings()
+		await _release_audio_for_exit()
+		if _failures.is_empty():
+			print("PROPERTY_FILING_ENDINGS_OK m57=4 m59=no_payment m60=4")
+		get_tree().quit(0 if _failures.is_empty() else 1)
+		return
 	_check_ledger_inventory_and_reads()
 	_check_legacy_boundary_and_entry_lock()
 	_check_alive_and_passed_paths()
@@ -106,6 +113,7 @@ func _ready() -> void:
 	_check_ending_hold_ready_consume_close()
 	_check_source_route_complete_api()
 	_check_game_state_wrapper_save_and_single_release()
+	_check_property_filing_endings()
 	_check_general_ledger_and_reducer_contract()
 	_check_general_game_state_contract()
 	_check_general_w211_source_contract()
@@ -566,6 +574,60 @@ func _check_source_route_complete_api() -> void:
 	(tampered["order"] as Array).pop_back()
 	_expect(not CAUSAL_ROUTE.route_complete(tampered),
 		"tampered source route reported complete")
+
+
+## Replay each M57 filing choice from a completed M49–M55 property fixture.
+## A registration number alone carries no settlement amount or seller original.
+func _check_property_filing_endings() -> void:
+	var source := _complete_source_route_state()
+	for filing in range(4):
+		GameState.start_new_game()
+		GameState.chapter5_causal_state = source.duplicate(true)
+		GameState.turn = 221
+		if not GameState.prepare_chapter5_finale_route_entry():
+			_expect(false, "property fixture could not enter the active finale")
+			return
+		for stage in range(ALIVE_EVENTS.size()):
+			GameState.turn = ACTIVE_TURNS[stage]
+			var event_id := GameState.chapter5_finale_next_event_for_turn()
+			var index := filing if stage == 2 else PATH_CHOICES[stage]
+			if event_id != ALIVE_EVENTS[stage] or not GameState.chapter5_finale_choice_available(event_id, index):
+				_expect(false, "filing %d lost stage %d ingress: %s" % [filing, stage, event_id])
+				return
+			var event: Dictionary = DataRegistry.find_event(event_id)
+			var choices: Array = event.get("choices", [])
+			if index >= choices.size():
+				_expect(false, "missing exposed property choice %s[%d]" % [event_id, index])
+				return
+			var finance_before := [
+				GameState.money, GameState.loans.duplicate(true), GameState.portfolio.duplicate(true)]
+			if not GameState.apply_choice(event, choices[index]):
+				_expect(false, "product refused %s[%d]" % [event_id, index])
+				return
+			var result := GameState.record_chapter5_finale_choice(event_id, index)
+			if not bool(result.get("ok", false)):
+				_expect(false, "product failed to record %s[%d]" % [event_id, index])
+				return
+			if event_id == W235_NOTICE:
+				_expect(_same(finance_before, [GameState.money, GameState.loans, GameState.portfolio]),
+					"notice moved money, debt or holdings without an executable contract")
+				var receipt := ROUTE.receipt_snapshot_for_stage(GameState.chapter5_finale_state, "nontransaction")
+				_expect(_same(receipt.get("economic_outcome"), ROUTE.NO_EXECUTABLE_CONTRACT_OUTCOME),
+					"M59 notice did not record the zero settlement")
+				var disk := JSON.stringify(GameState.serialize())
+				GameState.start_new_game()
+				GameState.load_from_dict(JSON.parse_string(disk))
+		var endings: Array[String] = []
+		var observe := func(id: String): endings.append(id)
+		GameState.game_over.connect(observe)
+		var release := GameState.consume_chapter5_finale_ending()
+		GameState.check_game_over()
+		GameState.check_game_over()
+		GameState.game_over.disconnect(observe)
+		_expect(bool(release.get("ok")) and GameState.is_game_over and endings.size() == 1,
+			"M60 must emit exactly one canonical ending after the property outbound receipt")
+		if endings.size() == 1:
+			print("PROPERTY_FILING_M60 filing=%d notice=%s ending=%s" % [filing, W235_NOTICE, endings[0]])
 
 
 func _check_game_state_wrapper_save_and_single_release() -> void:
