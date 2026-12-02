@@ -175,6 +175,37 @@ func _gamble_visit_gap_filter(choices: Array, visible_indices: Array[int]) -> Ar
 	return allowed if not allowed.is_empty() else visible_indices
 
 
+func _activate_button(button_raw: Variant) -> void:
+	if not _button_is_usable(button_raw) or not button_raw.has_meta("hold_choice_seconds"):
+		await super(button_raw)
+		return
+	var button := button_raw as Button
+	var seconds := float(button.get_meta("hold_choice_seconds"))
+	var index := int(button.get_meta("choice_index"))
+	var story := get_tree().current_scene
+	var event_id := str((story.get("_current") as Dictionary).get("id", ""))
+	var previous_count := GameState.event_log.size()
+	button.grab_focus()
+	if get_viewport().gui_get_focus_owner() != button:
+		_fail("held choice could not obtain focus: %s[%d]" % [event_id, index])
+		return
+	var down := InputEventKey.new()
+	down.keycode = KEY_ENTER
+	down.physical_keycode = KEY_ENTER
+	down.pressed = true
+	Input.parse_input_event(down)
+	await get_tree().process_frame
+	await get_tree().create_timer(seconds + 0.10).timeout
+	var up := down.duplicate() as InputEventKey
+	up.pressed = false
+	Input.parse_input_event(up)
+	await get_tree().process_frame
+	var new_receipts := GameState.event_log.slice(previous_count)
+	if not new_receipts.any(func(receipt):
+		return receipt.get("event_id") == event_id and int(receipt.get("choice_index", -1)) == index):
+		_fail("held choice missing product receipt: %s[%d]" % [event_id, index])
+
+
 func _drive_story_choices(story: Node, current: Dictionary) -> void:
 	if not _story_occurrence_id.is_empty() \
 			and not _story_choice_recorded.has(_story_occurrence_id):
