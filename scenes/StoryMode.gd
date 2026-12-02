@@ -386,6 +386,21 @@ var _story_presence: Control = null
 ## Hands-on beats that open after a result's last page (ORDER-843).
 const PIN_PAD_BEAT := preload("res://scenes/fx/PinPadBeat.gd")
 const INTERACTION_AFTER_RESULT := {"story_last_payment_wait": "pin_transfer"}
+const TRACE_WRITE_BEAT := preload("res://scenes/fx/TraceWriteBeat.gd")
+const INTERACTION_BEFORE_CHOICES := {"story_prologue_goal": "trace_goal"}
+## Beats that perform the chosen act before its result is narrated.
+const INTERACTION_ON_RESULT_START := {
+	"arc_temptation_01": {1: "pin_send"},
+	"story_prologue_meal": {0: "scan_kimbap"},
+	"arc_temptation_fallout": {0: "sign_return"},
+	"v2_hanbit_offer_message": {0: "type_reply", 1: "type_reply"},
+}
+const SCAN_BEAT := preload("res://scenes/fx/ScanBeat.gd")
+const TYPE_REPLY_BEAT := preload("res://scenes/fx/TypeReplyBeat.gd")
+## The four digits typed at the bank counter. Read back when the same PIN is
+## sent to the account renter (ORDER-843 I1 → I5).
+const PLAYER_PIN_FLAG := "player_pin"
+var _interaction_before_choices_done := ""
 var _interaction_beat: Control = null
 var _hold_tween: Tween = null
 var _hold_button: Button = null
@@ -9593,6 +9608,8 @@ func _blocked_choice_text(choice: Dictionary) -> String:
 	return "%s  ·  %s" % [_fmt(str(choice.get("text", ""))), line]
 
 func _show_choices():
+	if _open_interaction_before_choices():
+		return
 	_reset_advance_hold()
 	_stop_story_choice_countdown()
 	_clear_result_record_card()
@@ -10321,7 +10338,8 @@ func _on_choice(idx: int):
 		AudioManager.play_scene_result_paragraph_cues(
 			current_event_id, _event_cg_id, idx,
 			_story_source_paragraph_index(_para_index))
-		_start_typing(_paragraphs[0])
+		if not _open_interaction_on_result_start(current_event_id, idx):
+			_start_typing(_paragraphs[0])
 	else:
 		_after_result()
 
@@ -10342,11 +10360,99 @@ func _after_result_or_beat() -> void:
 			_after_result()
 
 
-func _on_interaction_beat_completed(_value: Variant) -> void:
+## A hands-on beat that performs the act the page just described, before the
+## choices open. Returns true while it owns the screen.
+func _open_interaction_before_choices() -> bool:
+	var event_id := str(_current.get("id", ""))
+	var kind := str(INTERACTION_BEFORE_CHOICES.get(event_id, ""))
+	if kind.is_empty() or _read_only_replay or is_instance_valid(_interaction_beat) \
+			or _interaction_before_choices_done == event_id:
+		return false
+	match kind:
+		"trace_goal":
+			var trace: Control = TRACE_WRITE_BEAT.new()
+			trace.name = "TraceWriteBeat"
+			trace.set("line_text", LocaleManager.ui("5년. 30억.", "Five years. Three billion won."))
+			trace.connect("completed", func(_text: Variant) -> void:
+				if is_instance_valid(_interaction_beat):
+					_interaction_beat.queue_free()
+				_interaction_beat = null
+				_interaction_before_choices_done = event_id
+				_show_choices())
+			_interaction_beat = trace
+			add_child(trace)
+			return true
+	return false
+
+
+func _on_interaction_beat_completed(value: Variant) -> void:
 	if is_instance_valid(_interaction_beat):
+		if str(_interaction_beat.get("mode")) == "transfer" and not _read_only_replay:
+			GameState.flags[PLAYER_PIN_FLAG] = str(value)
 		_interaction_beat.queue_free()
 	_interaction_beat = null
 	_after_result()
+
+
+func _open_interaction_on_result_start(event_id: String, choice_index: int) -> bool:
+	var rule: Variant = INTERACTION_ON_RESULT_START.get(event_id, {})
+	if not (rule is Dictionary) or _read_only_replay or is_instance_valid(_interaction_beat):
+		return false
+	var kind := str((rule as Dictionary).get(choice_index, ""))
+	match kind:
+		"pin_send":
+			var pad: Control = PIN_PAD_BEAT.new()
+			pad.name = "PinSendBeat"
+			pad.set("mode", "send")
+			pad.set("expected_pin", str(GameState.flags.get(PLAYER_PIN_FLAG, "")))
+			pad.set("prompt_text", LocaleManager.ui("비밀번호를 보내세요", "Send the PIN"))
+			pad.set("wrong_reply", LocaleManager.ui("“틀렸는데요. 본인 거요.”", "“That’s wrong. Your own.”"))
+			pad.connect("completed", _finish_result_start_beat)
+			_interaction_beat = pad
+			add_child(pad)
+			return true
+		"scan_kimbap":
+			var scan: Control = SCAN_BEAT.new()
+			scan.name = "ScanBeat"
+			scan.set("item_label", LocaleManager.ui("참치마요 삼각김밥", "Tuna-mayo rice ball"))
+			scan.set("price", 1200.0)
+			scan.connect("completed", _finish_result_start_beat)
+			_interaction_beat = scan
+			add_child(scan)
+			return true
+		"sign_return":
+			var sign: Control = TRACE_WRITE_BEAT.new()
+			sign.name = "SignBeat"
+			sign.set("caption", LocaleManager.ui("반환 동의서 · 서명", "Return consent form · Signature"))
+			sign.set("line_text", _fmt("{name}"))
+			sign.connect("completed", _finish_result_start_beat)
+			_interaction_beat = sign
+			add_child(sign)
+			return true
+		"type_reply":
+			var choices: Array = _current.get("choices", [])
+			var line := ""
+			if choice_index >= 0 and choice_index < choices.size():
+				line = _fmt(str((choices[choice_index] as Dictionary).get("text", "")))
+			line = line.strip_edges().trim_prefix("“").trim_suffix("”").trim_prefix("\"").trim_suffix("\"")
+			if line.is_empty():
+				return false
+			var reply: Control = TYPE_REPLY_BEAT.new()
+			reply.name = "TypeReplyBeat"
+			reply.set("reply_text", line)
+			reply.set("header_text", LocaleManager.ui("한빛유통 채용팀", "Hanbit Distribution Recruiting"))
+			reply.connect("completed", _finish_result_start_beat)
+			_interaction_beat = reply
+			add_child(reply)
+			return true
+	return false
+
+
+func _finish_result_start_beat(_value: Variant = null) -> void:
+	if is_instance_valid(_interaction_beat):
+		_interaction_beat.queue_free()
+	_interaction_beat = null
+	_start_typing(_paragraphs[0])
 
 
 func _after_result():

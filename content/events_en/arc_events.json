@@ -410,11 +410,11 @@
     "description": "On settlement day, the only thing growing in Jaehyuk's chat was the row of question marks {name} had sent. No Read receipt appeared. Calls rang out and disconnected; the profile photo and status line vanished.\n\nOn the third night, {name} searched the company name. The first result was an investment-fraud victims' forum. A pinned post said, \"Do not delete contracts or transfer records.\" Beneath it was the name being reported: Choi Jaehyuk.\n\n{name} took out the application copy from the hotel lounge. His own signature was on the last page, Jaehyuk's name in the introducer box. He opened the old PDF of Father's guarantee from the bottom of the drawer. Different documents, but the same rectangular space where someone who trusted another person surrendered his name.\n\nA forum message arrived: \"If it's the same man, send the records first.\" What {name} wanted to ask Jaehyuk and the time already lost by strangers now occupied the same screen.",
     "choices": [
       {
-        "text": "Preserve the application and read the victims' posts first — postpone Jaehyuk's explanation",
+        "text": "Preserve the application and read the victims' posts first",
         "result_text": "{name} muted Jaehyuk's chat and renamed both PDFs by date. He opened the first victim's post. The join date and amount were different. The opening sentence was disturbingly familiar."
       },
       {
-        "text": "Leave Jaehyuk one last voice message — postpone checking the records",
+        "text": "Leave Jaehyuk one last voice message",
         "result_text": "He pressed Call again. Jaehyuk didn’t answer. This time, {name} didn’t hang up first."
       }
     ],
@@ -856,7 +856,7 @@
         "result_text": "He made the call. Jaehyuk picked up. He could still be reached, for now.\n\"Hey, I think I need to pull my money out. Something urgent came up.\"\nJaehyuk went quiet for a beat, then said with a laugh,\n\"What are you talking about, man. You'll lose if you pull out now. Just a little longer and...\"\n\nWith great difficulty, he salvaged only a part of it.\nWhere the rest had gone, there was no way to know.\n\nHyunsu said, \"Hyung, I should've told you sooner. I'm sorry.\"\n{name} tried to say it wasn't his fault, but his throat closed and he only shook his head."
       },
       {
-        "text": "\"...It can't be Jaehyuk\" — choose to trust his army friend",
+        "text": "\"...It can't be Jaehyuk.\"",
         "result_text": "\"Hyunsu, not everything in those forum posts is necessarily true.\nJaehyuk's a real friend of mine. We went through the army together, lived and died side by side.\"\nHyunsu was quiet for a moment, then said, \"...Right. I guess I worried for nothing.\"\n\n{name} set the phone down.\nHis heart beat a little faster.\nWhether it was because he wanted to believe, or because he already knew, he couldn't tell."
       },
       {
@@ -875,7 +875,7 @@
     "choices": [
       {
         "text": "\"Thank you for being honest. Let's figure out a way together.\"",
-        "result_text": "Tears welled in Jiyeon's eyes.\n\"...Thank you. I'm not sure I deserve to hear that.\"\n\nThe two of them talked for a long time.\nThe real structure of the presale, the way out, the worst case.\nThis time with no calculation, nothing hidden.\n\nStrangely — it felt more like a path toward Gangnam.\nNot through money, but through a person."
+        "result_text": "Tears welled in Jiyeon's eyes.\n\"...Thank you. I'm not sure I deserve to hear that.\"\n\nThe two of them talked for a long time.\nThe real structure of the presale, the way out, the worst case.\nThis time with no calculation, nothing hidden."
       },
       {
         "text": "\"You used me, didn't you.\" — lay the betrayal out plainly",
@@ -883,7 +883,7 @@
       },
       {
         "text": "\"You lived in your world, and I made my own choice.\"",
-        "result_text": "Jiyeon looked at {name} for a long time.\n\"...There aren't many people who could say that.\"\n\n{name} meant it.\nHis choices were his own.\nLooking for someone to blame — that's the road that leads further from Gangnam.\n\nShe gave a small smile.\nFor the first time, an unguarded one."
+        "result_text": "Jiyeon looked at {name} for a long time.\n\"...There aren't many people who could say that.\"\n\nShe gave a small smile.\nFor the first time, an unguarded one."
       }
     ]
   },
@@ -905,7 +905,7 @@
       },
       {
         "text": "\"That's just how people are. Your world had its own ways.\"",
-        "result_text": "\"You... already knew, Minjun.\"\nFor the first time, Jiyeon's face had set down its defenses.\n\"And you can still say that?\"\nHe'd thought a betrayal you saw coming would hurt less. It didn't, not quite.\nStill, forgiveness was also a thing he did for himself."
+        "result_text": "\"You... already knew, Minjun.\"\nFor the first time, Jiyeon's face had set down its defenses.\n\"And you can still say that?\"\nHe'd thought a betrayal you saw coming would hurt less. It didn't, not quite."
       }
     ]
   },
@@ -935,7 +935,7 @@
       },
       {
         "text": "I appreciate the thought. I'm looking for something better",
-        "result_text": "The ajumma laughed, 'Sure, when you're young you should aim high.'\nBack in his room, he opened the job postings again.\nChoices carry responsibility. His account will show that responsibility."
+        "result_text": "The ajumma laughed, 'Sure, when you're young you should aim high.'\nBack in his room, he opened the job postings again."
       }
     ]
   },
@@ -1107,7 +1107,7 @@
         "result_text": "{name} sent money to help with the hospital bill.\nMom said, \"Thank you.\"\nDad would ask who had sent it.\n{name} decided not to think about what Mom would tell him."
       },
       {
-        "text": "Called Sangchul — he'd know someone",
+        "text": "Ask Sangchul whether he knows anyone at a hospital",
         "result_text": "Sangchul picked up and within minutes had connected a doctor he knew near Changwon.\nFast. No questions.\n\"This is the kind of thing you have to handle,\" was all he said.\n\nDad was moved to a better room.\nMom asked what had happened.\n{name} just said, \"Someone I know helped out.\""
       }
     ],
@@ -1123,15 +1123,15 @@
     },
     "choices": [
       {
-        "text": "Open the door and say, \"It wasn't all your fault\" — bring up the past today",
+        "text": "Open the door and say, \"It wasn't all your fault\"",
         "result_text": "When the door opened, Father spoke first. \"What did you come all this way for? Seoul keeps you busy.\"\n\n{name} sat beside the bed. \"It wasn't all your fault.\" Father's hand stopped on the blanket. \"I put down the seal. It was my fault.\" \"I paid that debt. That's why I'm telling you not to end it by blaming yourself alone.\"\n\nFather looked out the window for a long time. Neither sorry nor thank you came easily. {name} silenced the phone.\n\nAfter a while, Father peeled a tangerine and held out half. They each took one side without saying more."
       },
       {
-        "text": "Open the door and say, \"When I reach Gangnam, you're coming first\" — offer a promise instead of the past",
+        "text": "Open the door and say, \"When I reach Gangnam, you're coming first\"",
         "result_text": "Father pushed himself upright when the door opened. \"Why did you come all the way here?\"\n\nBefore putting down his bag, {name} said, \"When I reach Gangnam, you're the first person I'm bringing.\" Father frowned. \"Find yourself a place first. Don't throw promises around.\" \"If I don't make that promise, I don't think I'll get there.\"\n\nOnly much later did Father say, \"I'm sorry.\" {name} did not say it was all right. Six years could not be erased. He put his hand over Father's thin one instead.\n\nThe Changwon sunset reached their knuckles."
       },
       {
-        "text": "Go in and sit beside him without an explanation — leave him the time",
+        "text": "Go in and sit beside him without a word",
         "result_text": "When the door opened, Father pointed with his chin at the empty chair. \"Eat?\" \"I did. You?\" \"Yeah.\"\n\nNeither of them found the next sentence. {name} poured water; Father accepted the paper cup.\n\nThe two cups remained side by side on the bedside table until {name} stood two hours later. Father's was not even half empty."
       },
       {
@@ -1146,7 +1146,7 @@
     "description": "Even after the visit to Changwon, Dad opened every call the same way.\n\n“Have you eaten?” That used to be the whole conversation.\n\nThis time it wasn’t Sunday evening. It was Wednesday afternoon, and Dad called first.\n\n“How’s the weather in Seoul?”",
     "choices": [
       {
-        "text": "\"Cold here. Cold there too, right?\" — just talk about small things",
+        "text": "\"It's cold here. Cold there too, Dad?\"",
         "result_text": "They talked for fifteen minutes about the weather and what was going on in the neighborhood.\n\n{name} was still smiling after he hung up.\n\nNeither of them had mentioned Gangnam.\nRight at the top of the call log was the call from Dad."
       },
       {
@@ -1210,17 +1210,17 @@
     "description": "At three in the morning, even the corridor's sensor light had gone dark. With his eyes closed, {name} could distinguish the mini-fridge motor from water moving through the pipes.\n\nThen another sound came through the next room. He first mistook it for a television, but it was someone failing to swallow a sob. The thin plasterboard hid a face without stopping the voice.\n\n{name} looked at the ceiling. In every small room in the building, someone seemed to be awake for a different reason.",
     "choices": [
       {
-        "text": "Put in earplugs — not my business",
+        "text": "Put in earplugs",
         "result_text": "{name} pushed the earplugs in. The crying did not vanish; it moved outside with the hum of the fridge. Soon he could hear only his own muffled heartbeat.\n\nTelling himself it was none of his business might let him sleep. He pulled up the blanket without deciding whether this was self-protection or practice at erasing someone else's pain.",
         "bridge_summary": "With the earplugs in, the next room vanished and only his own heartbeat remained."
       },
       {
-        "text": "Knock once on the wall — asking if they're okay",
+        "text": "Knock on the wall",
         "result_text": "{name} tapped twice with his knuckle. The crying stopped. He asked, \"Are you all right?\" After a long pause, a very small \"Yes\" came back.\n\nBoth of them probably knew it was not true. He asked nothing more. That night {name} fell asleep facing the wall.",
         "bridge_summary": "Two knocks brought back a tiny 'Yes.' For a moment, the thin wall felt like a connection."
       },
       {
-        "text": "Stare at the ceiling too — get through the night together",
+        "text": "Lie awake staring at the ceiling until the crying stops",
         "result_text": "{name} stared at the ceiling without speaking. The sobs weakened, then returned. Unable to sleep, he crossed the same hour beside them.\n\nHow many people in this building slept easily? The thought was sad, yet carried a strange warmth. They could not save one another, but at least no one was crossing this night entirely alone.",
         "bridge_summary": "He said nothing, but neither person crossed the sleepless hour entirely alone."
       }
@@ -1232,11 +1232,11 @@
     "description": "A brokerage account confirmation appeared on the laptop over the goshiwon desk. After several rounds of identity checks, the first screen looked almost indifferent.\n\nRed and blue candles on the Korean stock chart changed without pause. Whenever one figure moved, someone gained and someone lost. Soon, {name}'s money could enter the same movement.\n\nAn admission ticket felt closer than fear. He had not bought anything, yet every flicker on the screen already seemed nearer than before.",
     "choices": [
       {
-        "text": "Put in 10,000 won — have to feel it to understand it",
+        "text": "Put in 10,000 won",
         "result_text": "{name} deposited 10,000 won and pressed Buy for the first time in his life. When the fill alert sounded, the market price stopped being someone else's number. A rise of a few won lifted his mouth; a fall made him refresh.\n\nIt was too little to call a profit. Still, when the money moved, his body reacted first. His pulse stayed quick for a while after he closed the app."
       },
       {
-        "text": "Read a book first — understand it before going in",
+        "text": "Close the laptop and open an investing book first",
         "result_text": "The account was open, but {name} did not press Deposit. Instead, he searched order types, fees, and examples of losses, filling the first page of a notebook. Every sentence contained another unknown word.\n\nToday's profit was zero. So was the loss. He decided not to press Deposit until he had filled the next page too."
       }
     ]

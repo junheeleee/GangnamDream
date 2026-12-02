@@ -121,7 +121,7 @@
   {
     "id": "story_prologue_goal",
     "title": "The Notebook",
-    "description": "He opened the worn notebook on his desk. A home in Gangnam, the place his father had lost his life's savings trying to buy. Nobody had brought it up since.\n\n{name} left the first line blank. On the next he wrote: Five years. Three billion won. He moved his pen back up.",
+    "description": "He opened the worn notebook on his desk. A home in Gangnam, the place his father had lost his life's savings trying to buy. Nobody had brought it up since. The doctor had only told his father to be careful. He hadn't said for how long.\n\n{name} left the first line blank. On the next he wrote: Five years. Three billion won. He moved his pen back up.",
     "choices": [
       {
         "text": "I will give my father a home again.",
@@ -155,7 +155,7 @@
   {
     "id": "story_pressure",
     "title": "Can't Wait Any Longer",
-    "description": "His pocket buzzed. A wedding invitation in the old school group chat. {name} typed “Congratulations” and closed it. The jobs app was right beside it.",
+    "description": "His pocket buzzed. Two lines on the lock screen. Goshiwon rent, 650,000 won, auto-debit at month's end. A wedding invitation in the old school group chat. {name} typed “Congratulations” and closed it. The jobs app was right beside it.",
     "choices": [
       {
         "text": "Open the jobs app",
@@ -371,7 +371,7 @@
       },
       {
         "text": "Decide not to think about it now. Just live today.",
-        "result_text": "He closed the window and ate. He still didn’t have an answer. {name} was getting a little better at letting that be."
+        "result_text": "He closed the window and ate. He still didn’t have an answer."
       }
     ]
   },
@@ -408,7 +408,7 @@
       },
       {
         "text": "Do everything I can right where I am",
-        "result_text": "Instead of another grand plan, {name} wrote down three things for today: work, exercise, one hour of study. When each was done, he crossed it out.\n\nThe goal remained three billion won, but the only things within reach were these three boxes. Their smallness felt comforting rather than pathetic.\n\nHe closed the list before bed. Tomorrow would arrive in the same modest size. He chose to live that day properly too."
+        "result_text": "Instead of another grand plan, {name} wrote down three things for today: work, exercise, one hour of study. When each was done, he crossed it out.\n\nThe goal remained three billion won, but the only things within reach were these three boxes. Their smallness felt comforting rather than pathetic.\n\nHe closed the list before bed. Tomorrow would arrive in the same modest size."
       }
     ]
   },

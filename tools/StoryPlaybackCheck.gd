@@ -505,6 +505,11 @@ func _check_direction_hold_reading_boundary() -> bool:
 				break
 			await _send_accept_action(false)
 			await _send_accept_action(true)
+		var beat := _story.get("_interaction_beat") as Control
+		if not is_instance_valid(beat) or beat.name != "TraceWriteBeat":
+			failure = "%s: final goal page did not open the handwriting beat" % context
+			break
+		beat.call("auto_complete")
 		if not bool(_story.get("_showing_choices")) \
 				or bool(_story.get("_pending_after_result")) \
 				or str((_story.get("_current") as Dictionary).get("id", "")) != "story_prologue_goal" \

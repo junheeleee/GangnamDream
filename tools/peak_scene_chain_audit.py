@@ -2205,7 +2205,7 @@ def validate_breakup_peak_contracts(events: dict[str, dict[str, Any]]) -> None:
             "texts": (
                 '펜을 내려놓는다. "다은씨, 우리 그냥... 좀 늦게 가요."',
                 "서명한다. 이번에도 숫자를 믿는다.",
-                "(펜을 든 채 — 서랍 속 그 포스트잇이 생각났다)",
+                "펜을 든 채 서랍 속 그 포스트잇을 떠올린다",
             ),
             "effects": (
                 {"mental": 20, "tint": 10},

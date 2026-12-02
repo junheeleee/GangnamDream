@@ -42,7 +42,7 @@
     },
     "choices": [
       {
-        "text": "Ask her to have dinner nearby now that her shift is over — spend more of today with her",
+        "text": "Ask her to have dinner nearby now that her shift is over",
         "result_text": "When {name} said, \"Dinner is on me,\" Daeun hesitated for a moment. Then she said, \"Nowhere expensive.\"\n\nThey sat by the steamed-up window of a little bunsik shop that served snacks and simple meals. Daeun talked about the nights she couldn't sleep after her shift. {name} listened without interrupting. The bill stayed pinned under a water glass. One bus had already passed."
       },
       {
@@ -61,11 +61,11 @@
   "description": "When the late-night convenience store emptied, only the refrigerator motor remained. Folding the lid of his ramyeon cup, {name} said, \"Within five years, I'll be living in Gangnam with 3 billion won in assets.\"\n\nDaeun had been tidying up the barcode scanner. Her hand stopped. She gave a short laugh of surprise, then grew serious. \"That's a very big dream. But why Gangnam, {name}?\"\n\n{name} looked down at the steam rising from the cup. He had prepared an answer about success and status. Daeun wasn’t making fun of him. She looked as if she was waiting to hear what was behind that answer.",
     "choices": [
       {
-      "text": "\"Because I never want to be looked down on again.\" — give her the hidden reason",
+      "text": "\"Because I never want to be looked down on again.\"",
       "result_text": "For the first time, {name} spoke about shrinking before anyone could discover he was poor, and avoiding people's eyes through the years spent paying his father's debt. The steam blurred his sight as the words continued.\n\nDaeun rested both hands on the counter and listened to the end. \"I understand. But nobody gets to look down on you just because of where you live, {name}.\"\n\nDaeun was the first to take his side without first weighing how much he wanted to make. Her words stayed with him as the broth went cold."
       },
       {
-      "text": "\"It's just the symbol of success.\" — use the answer he prepared",
+      "text": "\"It's just the symbol of success, isn't it?\"",
       "result_text": "{name} smiled and used the answer he had prepared. Daeun watched for another moment, then said, \"I see,\" and returned to arranging the register. The scanner's red line passed between them.\n\nTheir conversation moved on to rent and the night shift. They stayed with things that were easy to talk about.\n\nAs he carried the ramyeon toward the door, {name} felt as if one unasked question remained behind the counter."
       }
     ]
@@ -76,7 +76,7 @@
     "description": "At the convenience store before dawn, Daeun got a call from home. Her mother was unwell, and a stable position had opened at a grocery store back home.\n\n\"...I think I may pack up here and go back. Seoul is just too much.\"\n\nShe looked at {name}. She did not ask him to become her reason to stay, or to let her go. Only the unasked question remained in her eyes.\n\n{name} thought Daeun would be the only name he had to answer that week. For now.",
     "choices": [
       {
-        "text": "\"Don't go. Let's hold on here together\" — reach for her",
+        "text": "\"Don't go. Let's hold on here, together.\"",
         "result_text": "She was quiet for a moment, then smiled softly.\n\"...Okay. I'll stay a little longer. But don't leave 'we'll endure it together' as something you only said tonight.\"\n\nDaeun reached beneath the counter and brought out two sheets she had folded and unfolded all night."
       },
       {
@@ -140,11 +140,11 @@
     "description": "She asked: \"Want to go somewhere with me today?\"\n\nFirst time. Daeun, on plans they had actually made.\n\nThey ended up at a nearby tent bar — pojangmacha.\nOne glass of soju. One serving of kimchi pancake.\n\nShe was different away from the counter.\nA little more relaxed. A little more laughing.\n\nHe said \"they should sell triangular kimbap here\" and she burst out laughing.\nA real laugh.",
     "choices": [
       {
-        "text": "\"Today is enough.\" — Gangnam forgotten for a moment",
+        "text": "\"Today's good.\"",
         "result_text": "Gangnam slipped out of his head for a moment. Strangely, that felt good."
       },
       {
-        "text": "\"Next time I'll take you somewhere better\" — today feels like too little",
+        "text": "\"Next time I'll take you somewhere better.\"",
         "result_text": "Today was today. Whether it was enough, he wasn't sure."
       }
     ]
@@ -155,11 +155,11 @@
     "description": "3 A.M.\n\nA message from Daeun.\n\"You awake? ...Just can't sleep. Not exactly struggling — just.\"\n\n{name} stared at the screen, then looked out the window. Seoul doesn't go dark at 3 A.M.\n\nFor a moment, the figure of three billion won slipped from his mind. Time was always running short.\n\nBut while he looked at this message, he almost knew why he was running.",
     "choices": [
       {
-        "text": "Reply: \"Me too. Don't worry\"",
+        "text": "\"I'm up too. Don't worry.\"",
         "result_text": "They texted for a little while about nothing in particular. Around four in the morning she fell asleep. {name} opened his laptop again. He wanted to make it for her sake, too."
       },
       {
-        "text": "Send \"Sleep well\" — then open the laptop",
+        "text": "Send just \"Sleep well\" and open the laptop",
         "result_text": "Can't afford to waver. Daeun's message stayed open beside the laptop screen."
       }
     ]
@@ -170,7 +170,7 @@
     "description": "Late. Dozing in a chair in his room, Daeun lifted her head at the sound of {name} clicking at a calculator.\n\nShe watched for a long time, then spoke quietly.\n\"...I get anxious sometimes.\"\n\n{name} looked up, and she kept going.\n\"When you get to Gangnam... what happens to me?\nYou're the reason I stayed here,\nbut I don't know if the person who gets there will still want me.\"\n\nThe words hung in the air a long time.\n\n{name} didn't know what to say.\nThere were things that couldn't be said yet — not until the right moment.",
     "choices": [
       {
-        "text": "\"Even there, I won't forget the person who's here. Let's hold on together.\" — that was all",
+        "text": "\"Even there, I won't forget who was here. Let's hold on together.\"",
         "result_text": "She nodded without a word.\nHe hadn't said enough, but she'd understood him.\nWhatever he still couldn't say, maybe he'd say it someday, in Gangnam."
       },
       {
@@ -193,11 +193,11 @@
     "description": "Late that night, {name} picked up his phone and opened Daeun's contact.\n\nHe remembered what she'd said as she turned away from the register. \"Take care.\"\n\nHe typed a message. 'How have you been lately? Are you doing okay?'\n\nHis thumb stopped short of Send. He didn't know how she'd feel about hearing from him now.\n\nHe deleted it twice and started again. The third draft was one line: 'How have you been lately?'",
     "choices": [
       {
-        "text": "Send it — a simple check-in is okay",
+        "text": "Press send",
         "result_text": "A reply came back a little while later.\n'Oh, hey. Doing fine :)'\nThat one emoji said a lot.\n{name} set the phone down and looked out the window."
       },
       {
-        "text": "Don't send it — going back into her life isn't right",
+        "text": "Delete the line",
         "result_text": "Deleted.\nThe screen went black.\n{name} stared at that dark screen for a long time.\nI hope she's doing well. Truly. That's enough.\nThe most {name} could do, right now."
       }
     ]
@@ -208,11 +208,11 @@
     "description": "Stumbled across it on social media.\n\nA photo Daeun took back in her hometown.\nIn front of the grocery store. Side by side with her mom. One small potted plant. A bright smile.\n\n'Doing just fine :)'\n\n{name} looked at that photo for a long time.\nShe's okay. Somehow the thought only made the hollow feeling worse.\nIt only now fully landed that she was someone nowhere in Seoul anymore.",
     "choices": [
       {
-        "text": "Hit like — hope you're doing well. I'll do the same",
+        "text": "Tap like",
         "result_text": "{name} tapped Like, and the heart beneath the photo filled with color. His eye went back to Daeun, smiling beside her mother.\n\n{name} didn't leave a comment. The heart was still there when he turned off the screen."
       },
       {
-        "text": "Scroll past — pretend you didn't see it",
+        "text": "Scroll past the photo",
         "result_text": "{name} scrolled down.\nThe next post was a crypto ad.\nLife continued.\n\nOnly the things that never quite arrived stayed behind."
       }
     ]

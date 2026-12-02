@@ -17,6 +17,15 @@ const KEY_ROWS := [["1", "2", "3"], ["4", "5", "6"], ["7", "8", "9"], ["del", "0
 
 var balance_after := 0.0
 var backdrop_path := ""
+## Optional: the PIN this pad must receive (the player's own, entered at the
+## bank). A wrong entry shows `wrong_reply`; the third attempt always passes.
+var expected_pin := ""
+var wrong_reply := ""
+var prompt_text := ""
+## "transfer" shows the bank result; "send" shows a sent message.
+var mode := "transfer"
+const MAX_ATTEMPTS := 3
+var _attempts := 0
 
 var _entered := ""
 var _done := false
@@ -50,14 +59,7 @@ func _ready() -> void:
 func _build_pad() -> void:
 	var panel := PanelContainer.new()
 	panel.name = "PinPad"
-	var box := StyleBoxFlat.new()
-	box.bg_color = Color(0.09, 0.10, 0.12, 0.97)
-	box.set_corner_radius_all(2)
-	box.content_margin_left = 28
-	box.content_margin_right = 28
-	box.content_margin_top = 24
-	box.content_margin_bottom = 24
-	panel.add_theme_stylebox_override("panel", box)
+	UIStyle.beat_panel(panel, Color(0.09, 0.10, 0.12, 0.97), Vector4(28, 24, 28, 24))
 	panel.custom_minimum_size = Vector2(340, 0)
 	panel.anchor_left = 0.5
 	panel.anchor_right = 0.5
@@ -74,10 +76,10 @@ func _build_pad() -> void:
 	panel.add_child(column)
 
 	_status = Label.new()
-	_status.text = LocaleManager.ui("비밀번호 4자리", "Enter 4-digit PIN")
+	_status.text = prompt_text if not prompt_text.is_empty() \
+		else LocaleManager.ui("비밀번호 4자리", "Enter 4-digit PIN")
 	_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_status.add_theme_font_size_override("font_size", 18)
-	_status.add_theme_color_override("font_color", Color(UIStyle.UI_INK_FOCUS))
+	UIStyle.beat_text(_status, 18, Color(UIStyle.UI_INK_FOCUS))
 	column.add_child(_status)
 
 	var dots_row := HBoxContainer.new()
@@ -87,8 +89,7 @@ func _build_pad() -> void:
 	for i in DIGITS:
 		var dot := Label.new()
 		dot.text = "○"
-		dot.add_theme_font_size_override("font_size", 26)
-		dot.add_theme_color_override("font_color", Color(UIStyle.UI_INK_FOCUS))
+		UIStyle.beat_text(dot, 26, Color(UIStyle.UI_INK_FOCUS))
 		dots_row.add_child(dot)
 		_dots.append(dot)
 
@@ -163,6 +164,15 @@ func _press(key: String) -> void:
 			AudioManager._pulse_gamepad(0.2, 0.0, 0.08)
 			_status.text = LocaleManager.ui("네 자리를 눌러 주세요", "Enter all four digits")
 			return
+		_attempts += 1
+		if not expected_pin.is_empty() and _entered != expected_pin and _attempts < MAX_ATTEMPTS:
+			AudioManager.play("phone_notification", -8.0)
+			AudioManager._pulse_gamepad(0.25, 0.1, 0.12)
+			_status.text = wrong_reply
+			_entered = ""
+			_refresh_dots()
+			_focus_key("1")
+			return
 		_finish()
 		return
 	if _entered.length() >= DIGITS:
@@ -184,6 +194,8 @@ func _refresh_dots() -> void:
 func auto_complete() -> void:
 	if _done:
 		return
+	if not expected_pin.is_empty():
+		_entered = expected_pin
 	while _entered.length() < DIGITS:
 		_entered += "0"
 	_refresh_dots()
@@ -199,13 +211,18 @@ func _finish(instant: bool = false) -> void:
 	if instant:
 		completed.emit(_entered)
 		return
-	_status.text = LocaleManager.ui("처리 중", "Processing")
 	var tween := create_tween()
-	tween.tween_interval(0.7)
-	tween.tween_callback(func():
-		AudioManager.play("queue_chime", -8.0)
-		_status.text = LocaleManager.ui("이체 완료", "Transfer complete") + "\n" \
-			+ LocaleManager.ui("잔액", "Balance") + "  " + LocaleManager.format_money(balance_after))
-	tween.tween_interval(1.8)
+	if mode == "send":
+		_status.text = LocaleManager.ui("전송됨", "Sent")
+		AudioManager.play("phone_notification", -9.0)
+		tween.tween_interval(1.4)
+	else:
+		_status.text = LocaleManager.ui("처리 중", "Processing")
+		tween.tween_interval(0.7)
+		tween.tween_callback(func():
+			AudioManager.play("queue_chime", -8.0)
+			_status.text = LocaleManager.ui("이체 완료", "Transfer complete") + "\n" \
+				+ LocaleManager.ui("잔액", "Balance") + "  " + LocaleManager.format_money(balance_after))
+		tween.tween_interval(1.8)
 	tween.tween_property(self, "modulate:a", 0.0, 0.3)
 	tween.tween_callback(func(): completed.emit(_entered))

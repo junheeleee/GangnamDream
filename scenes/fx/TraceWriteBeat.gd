@@ -1,0 +1,227 @@
+extends Control
+## Hands-on beat: trace a short line of handwriting in the notebook (ORDER-843 I2).
+##
+## The ink follows the hand left to right over a faint guide. Every input moves
+## the same pen: mouse/touch drag to the right, left stick or D-pad right, or
+## hold South / Enter to let the pen run on its own. Letting go stops the pen
+## where it is; nothing is lost. StoryMode._on_advance() completes the line at
+## once for automated flows.
+##
+## Art: a paper page drawn with the shared UI material until Codex delivers the
+## notebook close-up (`backdrop_path`) and a handwriting face (`font_path`).
+
+signal completed(text: String)
+
+const PEN_SPEED := 0.42        # line fraction per second while held
+const STICK_DEADZONE := 0.35
+
+var line_text := ""
+## Optional heading above the line (a form's "Signature" box, for instance).
+var caption := ""
+var backdrop_path := ""
+var font_path := ""
+
+var _progress := 0.0
+var _done := false
+var _dragging := false
+var _held := false
+var _clip: Control = null
+var _ink: Label = null
+var _guide: Label = null
+var _nib: ColorRect = null
+var _scratch_cooldown := 0.0
+
+
+func _ready() -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	focus_mode = Control.FOCUS_ALL
+	# Right on the stick or D-pad moves the pen, never the focus.
+	for side in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
+		set_focus_neighbor(side, NodePath("."))
+	var veil := ColorRect.new()
+	veil.color = Color(0.0, 0.0, 0.0, 0.5)
+	veil.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(veil)
+	if not backdrop_path.is_empty() and ResourceLoader.exists(backdrop_path):
+		var art := TextureRect.new()
+		art.texture = load(backdrop_path)
+		art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(art)
+	_build_page()
+	modulate.a = 0.0
+	create_tween().tween_property(self, "modulate:a", 1.0, 0.3)
+	call_deferred("grab_focus")
+
+
+func _build_page() -> void:
+	var page := PanelContainer.new()
+	page.name = "NotebookPage"
+	page.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UIStyle.beat_panel(page, Color(0.86, 0.83, 0.76, 0.93), Vector4(48, 56, 48, 56))
+	# Sits over the notebook in the scene, tilted like a page under the hand.
+	page.anchor_left = 0.4
+	page.anchor_right = 0.4
+	page.anchor_top = 0.44
+	page.anchor_bottom = 0.44
+	page.offset_left = -330
+	page.offset_right = 330
+	page.offset_top = -170
+	page.offset_bottom = 170
+	page.pivot_offset = Vector2(330, 170)
+	page.rotation = deg_to_rad(-2.5)
+	add_child(page)
+
+	var column := VBoxContainer.new()
+	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	column.add_theme_constant_override("separation", 26)
+	page.add_child(column)
+	if not caption.is_empty():
+		var heading := Label.new()
+		heading.text = caption
+		UIStyle.beat_text(heading, 18, Color(0.18, 0.2, 0.26, 0.85))
+		heading.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		column.add_child(heading)
+	# The first line stays empty: its purpose is written by the next choice.
+	var first_line := ColorRect.new()
+	first_line.custom_minimum_size = Vector2(0, 2)
+	first_line.color = Color(0.25, 0.27, 0.32, 0.35)
+	first_line.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	column.add_child(first_line)
+
+	var holder := Control.new()
+	holder.custom_minimum_size = Vector2(0, 72)
+	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	column.add_child(holder)
+	var font: Font = null
+	if not font_path.is_empty() and ResourceLoader.exists(font_path):
+		font = load(font_path)
+	_guide = _line_label(Color(0.18, 0.2, 0.26, 0.22), font)
+	holder.add_child(_guide)
+	_clip = Control.new()
+	_clip.clip_contents = true
+	_clip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_clip.position = Vector2.ZERO
+	_clip.size = Vector2(0, 72)
+	holder.add_child(_clip)
+	_ink = _line_label(Color(0.1, 0.12, 0.2, 1.0), font)
+	_clip.add_child(_ink)
+	_nib = ColorRect.new()
+	_nib.color = Color(0.1, 0.12, 0.2, 0.85)
+	_nib.size = Vector2(3, 46)
+	_nib.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	holder.add_child(_nib)
+
+	var rule := ColorRect.new()
+	rule.custom_minimum_size = Vector2(0, 2)
+	rule.color = Color(0.25, 0.27, 0.32, 0.35)
+	rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	column.add_child(rule)
+
+
+func _line_label(color: Color, font: Font) -> Label:
+	var label := Label.new()
+	label.text = line_text
+	UIStyle.beat_text(label, 46, color)
+	if font != null:
+		label.add_theme_font_override("font", font)
+	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	label.position = Vector2(0, 6)
+	return label
+
+
+func _line_width() -> float:
+	if not is_instance_valid(_guide):
+		return 1.0
+	return maxf(1.0, _guide.get_minimum_size().x)
+
+
+func _process(delta: float) -> void:
+	if _done:
+		return
+	var push := 0.0
+	if _held:
+		push = PEN_SPEED
+	var stick := Input.get_joy_axis(0, JOY_AXIS_LEFT_X)
+	if stick > STICK_DEADZONE:
+		push = maxf(push, PEN_SPEED * stick)
+	if Input.is_action_pressed("ui_right"):
+		push = maxf(push, PEN_SPEED)
+	if push > 0.0:
+		_advance(push * delta)
+	_scratch_cooldown = maxf(0.0, _scratch_cooldown - delta)
+	_layout_ink()
+
+
+func _advance(amount: float) -> void:
+	if _done or amount <= 0.0:
+		return
+	_progress = clampf(_progress + amount, 0.0, 1.0)
+	if _scratch_cooldown <= 0.0:
+		AudioManager.play("pen_write", -12.0)
+		AudioManager._pulse_gamepad(0.06, 0.0, 0.05)
+		_scratch_cooldown = 0.32
+	if _progress >= 1.0:
+		_finish()
+
+
+func _layout_ink() -> void:
+	if not is_instance_valid(_clip):
+		return
+	var width := _line_width()
+	_clip.size = Vector2(width * _progress, 72)
+	_nib.position = Vector2(width * _progress, 14)
+	_nib.visible = not _done
+
+
+func _gui_input(event: InputEvent) -> void:
+	if _done:
+		return
+	if event is InputEventMouseButton and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
+		_dragging = (event as InputEventMouseButton).pressed
+		accept_event()
+	elif event is InputEventMouseMotion and _dragging:
+		var dx := (event as InputEventMouseMotion).relative.x
+		if dx > 0.0:
+			_advance(dx / _line_width())
+		accept_event()
+	elif event is InputEventScreenDrag:
+		var drag := (event as InputEventScreenDrag).relative.x
+		if drag > 0.0:
+			_advance(drag / _line_width())
+		accept_event()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if _done:
+		return
+	if event.is_action("ui_accept"):
+		_held = event.is_pressed()
+		get_viewport().set_input_as_handled()
+
+
+## Story advance (automation, simplified interactions) writes the line at once.
+func auto_complete() -> void:
+	if _done:
+		return
+	_progress = 1.0
+	_layout_ink()
+	_finish(true)
+
+
+func _finish(instant: bool = false) -> void:
+	_done = true
+	_held = false
+	_layout_ink()
+	AudioManager.play("ink_decision", -8.0)
+	if instant:
+		completed.emit(line_text)
+		return
+	var tween := create_tween()
+	tween.tween_interval(0.9)
+	tween.tween_property(self, "modulate:a", 0.0, 0.35)
+	tween.tween_callback(func(): completed.emit(line_text))
