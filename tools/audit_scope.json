@@ -4936,6 +4936,20 @@
       ]
     },
     {
+      "tool": "tools/R3PropertyFinanceCheck.tscn",
+      "godot": true,
+      "why": "844 F4 실제 계약금·잔금과 한도 경계, 몰취·등기·저장 재개 회계",
+      "paths": [
+        "systems/R3PropertySettlement.gd",
+        "systems/CapitalLadderCredit.gd",
+        "content/meta/capital_credit_providers.json",
+        "autoloads/GameState.gd",
+        "content/events/arc_pre_ending.json",
+        "tools/R3PropertyFinanceCheck.gd",
+        "tools/R3PropertyFinanceCheck.tscn"
+      ]
+    },
+    {
       "tool": "tools/CapitalProviderCheck.tscn",
       "godot": true,
       "why": "835 3칸: 실원장·공동채무 한도·브릿지 수락과 저장 복구 확인",

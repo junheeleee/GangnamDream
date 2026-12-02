@@ -733,8 +733,7 @@ func r3_property_filing() -> String:
 	var reads: Array = flow.get("read_receipts", {}).get("227", [])
 	for spec: Dictionary in CAPITAL_CREDIT.providers()["joint_consent"]:
 		if spec.get("actor") == "jiyeon":
-			var filing_spec := {"week": 227, "event": spec["filing_event"], "choice": spec["filing_choice"]}
-			if not CAPITAL_CREDIT.signed_read(filing_spec, reads).is_empty():
+			if not CAPITAL_CREDIT.applied_read(reads, str(spec["filing_event"]), 227, int(spec["filing_choice"])).is_empty():
 				return "jiyeon"
 	return ""
 
@@ -752,15 +751,24 @@ func r3_deposit_quote(event_id: String, filing: String) -> Dictionary:
 	return R3_PROPERTY.deposit_plan(cash, bridge_room, bank_room)
 
 
+func _r3_applied_choice(event_id: String, choice_index: int) -> bool:
+	if event_id.is_empty() or choice_index < 0 or event_log.is_empty():
+		return false
+	var last: Dictionary = event_log.back()
+	return last.get("turn") == turn and last.get("event_id") == event_id and last.get("choice_index") == choice_index
+
+
 func commit_r3_deposit(event_id: String, filing: String) -> bool:
 	if turn != 235:
 		return false
 	if not r3_property_settlement.is_empty():
 		return r3_property_settlement.get("status") == "deposit_paid" and r3_property_settlement.get("event_id") == event_id and r3_property_settlement.get("filing") == filing
+	if not _r3_applied_choice(event_id, 0):
+		return false
 	var funding := r3_deposit_quote(event_id, filing)
 	if funding.is_empty():
 		return false
-	var snapshot := serialize().duplicate(true)
+	var snapshot: Dictionary = serialize().duplicate(true)
 	var blocked := is_blocking_signals()
 	set_block_signals(true)
 	var authorization := {"event_id": event_id, "turn": 235, "choice_index": 0,
@@ -787,11 +795,14 @@ func r3_closing_quote() -> Dictionary:
 	return R3_PROPERTY.closing_plan(floori(money), floori(get_mortgage_headroom(R3_PROPERTY.PRICE)))
 
 
-func commit_r3_closing() -> bool:
+func commit_r3_closing(event_id: String, choice_index: int) -> bool:
 	if turn != 240:
 		return false
 	if r3_property_settlement.get("status") in ["registered", "forfeited"]:
-		return true
+		var settled: Dictionary = r3_property_settlement.closing
+		return settled.event_id == event_id and settled.choice_index == choice_index
+	if not _r3_applied_choice(event_id, choice_index):
+		return false
 	var closing := r3_closing_quote()
 	if closing.is_empty():
 		return false
@@ -803,7 +814,8 @@ func commit_r3_closing() -> bool:
 			return false
 		add_settled_cash(-R3_PROPERTY.BALANCE)
 	r3_property_settlement["status"] = closing.status
-	r3_property_settlement["closing"] = {"cash": closing.cash, "mortgage": closing.mortgage}
+	r3_property_settlement["closing"] = {"cash": closing.cash, "mortgage": closing.mortgage,
+		"event_id": event_id, "choice_index": choice_index}
 	set_block_signals(blocked)
 	money_changed.emit(money)
 	stats_changed.emit()

@@ -69,11 +69,16 @@ static func from_save(raw: Variant) -> Dictionary:
 		"deposit_paid":
 			if raw.get("closing") != {}:
 				return invalid
-		"registered":
-			if not _valid_tender(raw.get("closing"), ["cash", "mortgage"], BALANCE):
+		"registered", "forfeited":
+			if not raw.get("closing") is Dictionary:
 				return invalid
-		"forfeited":
-			if not _valid_tender(raw.get("closing"), ["cash", "mortgage"], 0):
+			var closing: Dictionary = raw.closing.duplicate()
+			if not closing.get("event_id") is String or closing.event_id.is_empty() or not _whole_won(closing.get("choice_index"), 255):
+				return invalid
+			closing.erase("event_id")
+			closing.erase("choice_index")
+			var owed := BALANCE if raw.status == "registered" else 0
+			if not _valid_tender(closing, ["cash", "mortgage"], owed):
 				return invalid
 		_:
 			return invalid
