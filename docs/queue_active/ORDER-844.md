@@ -143,6 +143,8 @@
 
 [~] C F4 미실행 대조 착수. tools/Chapter5FinaleRouteCheck.gd에서 실제 M57 접수 선택·M59 입구·M60 결말을 검증한다.
 
+W235 미실행 재현은 격리된 Godot 4.6.2에서 `Chapter5FinaleRouteCheck.tscn -- --property-filing-only`로 실행한다. M49~M55 완료 fixture에서 M57 네 접수 선택을 각각 제품 선택 함수에 통과시켰다. 네 경우 모두 M59 미실행 통지 전후 현금·대출·보유량이 같고, JSON 저장 복원 뒤 M60의 마지막 두 결정을 지나 실제 ending 신호 `ordinary_life`가 한 번만 발생했다. 일반 속도 엔진 로그와 표준 출력 모두 오류·잔존 리소스 경고 0. 정식 새 게임부터 도달한 증거와 M59 실행 판은 별도다.
+
 ### Codex 의견 (2026-12-02) · C F4
 
 - 근거: M57 실제 자기명의 접수 영수증은 `m57_filing_self_name_227`이다. 이에 맞는 M59 `arc_y5_contract_execution_property`는 동의자가 없다고 쓰지만, 유일한 부동산 실행 카운트다운 `arc_final_countdown_other_filing_executed`는 지연의 제한 동의와 책임선을 이미 받은 사실로 시작한다. 직장·창업의 기준 문서 `content/meta/year5_reference_routes.json`에는 교체할 원고 경로가 비어 있고, M48 인물·M49 경로 결정·M53 전달 생산자가 없다. 세 쌍은 일본어·중국어 간체·번체에 각 0/6행이다.
