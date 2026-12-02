@@ -2042,11 +2042,12 @@ def _chapter5_general_finale_compatibility_flag_reads(ledger=None):
         return set()
     return admitted
 
-def _r3_direct_receipt_owned_ids():
+def _r3_direct_receipt_owned_ids(state=None):
     # These eight choices are recorded by GameState, outside event JSON. Only
     # read the executable slots for which the finale has ingress and a writer.
-    with open(os.path.join(ROOT, "autoloads", "GameState.gd"), encoding="utf-8") as source:
-        state = source.read()
+    if state is None:
+        with open(os.path.join(ROOT, "autoloads", "GameState.gd"), encoding="utf-8") as source:
+            state = source.read()
     with open(os.path.join(ROOT, "content", "meta", "r3_story.json"), encoding="utf-8") as source:
         r3 = json.load(source)
     required = ('preload("res://content/meta/r3_story.json")',
@@ -2125,9 +2126,14 @@ def check_structural_debt(author_only_exempt=frozenset()):
 
 def _self_test_chapter5_direct_wiring():
     wired = _chapter5_direct_receipt_owned_ids()
-    if len(wired) != 38:
+    r3_wired = _r3_direct_receipt_owned_ids()
+    if len(r3_wired) != 8 or len(wired - r3_wired) != 38:
+        raise AssertionError("expected eight R3 roots beside the existing finale routes")
+    with open(os.path.join(ROOT, "autoloads", "GameState.gd"), encoding="utf-8") as source:
+        missing_commit = source.read().replace("return _r3_record_story_choice(event_id, choice_index)", "return {}")
+    if _r3_direct_receipt_owned_ids(state=missing_commit):
         raise AssertionError(
-            "actual Chapter 5 receipt/direct wiring was not recognized")
+            "R3 roots without a receipt writer remained exempt")
     causal_wired = _chapter5_causal_direct_receipt_owned_ids()
     if len(causal_wired) != 19:
         raise AssertionError("causal receipt/direct wiring was not recognized")
