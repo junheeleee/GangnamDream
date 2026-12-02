@@ -44,9 +44,13 @@ static func applied_read(entries: Array, event_id: String, week: int, choice: in
 				or entry.get("turn") != week or entry.get("choice_index") != choice \
 				or entry.get("expression", true) != false:
 			continue
-		var actual: Dictionary = entry.get("applied_tuple", {})
+		var actual: Variant = entry.get("applied_tuple")
+		var sequence: Variant = entry.get("applied_sequence")
+		if not actual is Dictionary or not (sequence is int or sequence is float) \
+				or not is_finite(float(sequence)) or sequence != floorf(float(sequence)) or sequence <= 0:
+			continue
 		if actual.get("turn") == week and actual.get("event_id") == event_id \
-				and actual.get("choice_index") == choice and int(entry.get("applied_sequence", 0)) > 0:
+				and actual.get("choice_index") == choice:
 			return entry
 	return {}
 

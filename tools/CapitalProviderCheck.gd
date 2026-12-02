@@ -64,6 +64,12 @@ func _ready() -> void:
 	GameState.turn = 220
 	GameState.flags["full_story_flow_preview"]["read_receipts"]["220"] = [approved]
 	_expect(GameState.joint_credit_terms() == {"actor":"jiyeon", "income":4200000, "limit":300000000}, "Jiyeon actual limited receipt not recognized")
+	var damaged := approved.duplicate(true)
+	damaged["applied_tuple"] = []
+	_expect(CREDIT.applied_read([damaged], str(jy["event"]), 220, 0).is_empty(), "malformed applied tuple authorized consent")
+	damaged = approved.duplicate(true)
+	damaged["applied_sequence"] = 0.5
+	_expect(CREDIT.applied_read([damaged], str(jy["event"]), 220, 0).is_empty(), "fractional applied sequence authorized consent")
 	GameState.flags["jiyeon_left"] = true
 	_expect(GameState.joint_credit_terms().is_empty(), "departed Jiyeon authorized fresh debt")
 	GameState.flags.erase("jiyeon_left")
