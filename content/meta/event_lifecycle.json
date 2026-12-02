@@ -24,6 +24,19 @@
       "min_turn": 9999
     },
     "product_ingress_must_be_empty": true,
+    "deferred_review": {
+      "state": "deferred",
+      "review_after": "ORDER-841",
+      "measurement": "jiyeon_year5_ingress",
+      "event_ids": [
+        "arc_y4_bill_night_jiyeon",
+        "arc_y4_body_witness_jiyeon",
+        "arc_y4_borrowed_name_jiyeon",
+        "arc_y4_family_partner_collision_jiyeon",
+        "arc_y4_three_promises_jiyeon_and_deal",
+        "arc_y4_year_close_jiyeon"
+      ]
+    },
     "activation_requirements": [
       "remove the event id from author_only_event_ids",
       "remove the author_only tag when present",
