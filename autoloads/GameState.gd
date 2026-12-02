@@ -4526,30 +4526,61 @@ func get_sangchul_bridge_offer_limit() -> int:
 
 
 func get_sangchul_bridge_credit() -> int:
-	if flags.get("sangchul_bridge_drawn", false):
-		return 0
-	var offered := get_sangchul_bridge_offer_limit()
-	if offered == 0:
-		return 0
+	# The general bank desk can display an outstanding bridge for repayment.
+	# The property settlement owns the only draw.
+	return 0
+
+
+func property_execution_bridge_limit(event_id: String, choice_index: int) -> int:
 	var spec: Dictionary = CAPITAL_CREDIT.providers()["sangchul_bridge"]
-	var offer := chapter5_causal_receipt_snapshot(str(spec["offer_event"]))
-	return offered if CAPITAL_CREDIT.bridge_accepted(spec, offer) else 0
+	if flags.get("sangchul_bridge_drawn", false) or float(loans.get("sangchul_bridge", 0)) > 0 \
+			or not CAPITAL_CREDIT.is_execution_choice(spec, event_id, choice_index, int(turn)):
+		return 0
+	return get_sangchul_bridge_offer_limit()
+
+
+func draw_property_execution_bridge(event_id: String, accepted_receipt: Dictionary, amount: int) -> bool:
+	var spec: Dictionary = CAPITAL_CREDIT.providers()["sangchul_bridge"]
+	if amount <= 0 or not CAPITAL_CREDIT.bridge_accepted(spec, event_id, accepted_receipt, int(turn)) \
+			or amount > property_execution_bridge_limit(event_id, int(spec["execution_choice"])):
+		return false
+	# The surrounding R3 transaction publishes the single final state change.
+	if _apply_whole_cash_delta_silent(float(amount)) != float(amount):
+		return false
+	loans["sangchul_bridge"] = float(amount)
+	flags["sangchul_bridge_drawn"] = true
+	return true
 
 
 func joint_credit_terms() -> Dictionary:
-	if turn < 217 or not _full_story_run():
+	if turn < 217 or turn > RUN_TURN_LIMIT or not _full_story_run():
 		return {}
+	var filing := CHAPTER5_FINALE_ROUTE.receipt_snapshot_for_stage(chapter5_finale_state, "filing")
 	for spec in CAPITAL_CREDIT.providers()["joint_consent"]:
-		if spec.get("joint_limit_won") == null or spec.get("event") == null:
-			continue
-		var filing := CHAPTER5_FINALE_ROUTE.receipt_snapshot_for_stage(chapter5_finale_state, "filing")
-		var proof: Dictionary = filing
+		var proof: Dictionary
 		if spec["ledger"] == "causal":
-			# The existing W227 choices withdraw, hold, or replace the earlier consent.
+			# All four original W227 Daeun filings withdraw, hold, or replace the signed scope.
 			if not filing.is_empty():
 				continue
 			proof = chapter5_causal_receipt_snapshot(str(spec["event"]))
-		var terms: Dictionary = CAPITAL_CREDIT.signed_terms(spec, proof, int(turn))
+		else:
+			if not filing.is_empty() and (filing.get("event_id") != spec["filing_event"] \
+					or filing.get("choice_index") != spec["filing_choice"]):
+				continue
+			var flow_owner = load("res://systems/FullStoryFlow.gd")
+			var flow: Dictionary = flags.get(flow_owner.STATE_KEY, {})
+			var reads: Dictionary = flow.get("read_receipts", {})
+			var filing_reads: Array = reads.get(str(int(spec["filing_week"])), [])
+			var superseded := false
+			for entry in filing_reads:
+				if entry is Dictionary and entry.get("event_id") == spec["filing_event"] \
+						and entry.get("choice_index") != spec["filing_choice"]:
+					superseded = true
+			if superseded:
+				continue
+			var entries: Array = reads.get(str(int(spec["week"])), [])
+			proof = CAPITAL_CREDIT.applied_read(entries, str(spec["event"]), int(spec["week"]), int(spec["choice"]))
+		var terms: Dictionary = CAPITAL_CREDIT.signed_terms(spec, proof, int(turn), flags)
 		if not terms.is_empty():
 			return terms
 	return {}
@@ -4621,14 +4652,12 @@ func borrow_mortgage(amount: float, purchase_value: float) -> bool:
 
 func borrow(product: String, amount: float) -> bool:
 	var settled_amount := settle_cash(amount)
-	if settled_amount < 1.0 or not LOAN_PRODUCTS.has(product):
+	if settled_amount < 1.0 or not LOAN_PRODUCTS.has(product) or product == "sangchul_bridge":
 		return false
 	var owed: float = settle_cash(float(loans.get(product, 0.0)))
 	if owed + settled_amount > get_loan_limit(product):
 		return false
-	if product == "sangchul_bridge":
-		flags["sangchul_bridge_drawn"] = true
-	elif product == "bank":
+	if product == "bank":
 		var solo_room := maxf(0.0, _solo_bank_limit(get_credit_grade()) - owed)
 		if settled_amount > solo_room:
 			flags["joint_credit_bank"] = _joint_principal("bank") + settled_amount - solo_room
