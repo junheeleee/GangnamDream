@@ -33,3 +33,18 @@ M49 `arc_y5_contract_cover_investment`의 GD-P25-R3 원문은 매입가 25억 8,
 `python3 tools/chapter5_finale_route_audit.py --property-readiness`는 제품 영어 fallback을 쓰기 전에 실제 W235·M60의 5언어 제목·본문·선택·결과를 검사한다. 현재 원고는 자기명의 M59 3언어, M60 5언어, 지연 M59와 M60 각 3언어가 비어 있다. 일반 감사와 자체 시험 17건은 통과한다. 실측 예시는 `build/evidence/order844-f4-property-5d0ceb6e/`에 보관했다.
 
 [~] C. 답변 8·9에 따라 부동산 접수·계약금·마지막 서명 장면의 진입과 5언어 문서 상태를 연결한다.
+### PR 66 확정 후 계약금 지급판의 원고 대조 · 2026-12-02
+
+아래는 PR 66 답변 8·9절 확정 뒤의 인계다. 이 문서 앞쪽에 적힌 전표 미확정 기록은 확정 전의 관측이다. 제품 번역 파일을 덮어쓰지 않고 [5언어 빈 필드](ORDER-844-F4-draft-fields.json)에 적었다. 한국어와 영어로 이미 쓰인 사건도 실제 전표와 다르면 수정 대상이다.
+
+| 주차 | 실제 원고를 그대로 쓸 때 생기는 문제 | Claude가 채울 키와 유지할 사실 |
+|---|---|---|
+| W235 | 기존 자기명의·지연 실행판은 같은 주에 잔금을 지급하고 선택에 따라 계약금 반환 또는 권리 양도 대금을 받는다고 적혀 있다. | 기존 `arc_y5_contract_execution_property`·`arc_y5_contract_execution_property_jiyeon_filing`의 본문과 선택·결과. [0] 실행은 계약금 2.58억만 지급한다. 실제 사용한 재원만 표시하고 미실행 선택에 반환·양도 대금을 붙이지 않는다. |
+| W238 | `arc_y5_remaining_jaehyuk_or_self`의 두 번째 선행 읽기는 무이체 통지다. 선택 [0]의 결과가 재혁에게 부동산 대금이 나가지 않았다고 전한다. `arc_y5_key_and_remaining_person_jiyeon`은 등기 도장과 열쇠가 이미 있다. | `arc_y5_property_deposit_guarantee_return` 2선. W235 계약금 납부 뒤, W240 등기 전. 재혁 보증 서류와 연락·차단 여부는 기존 W212 사실을 읽는다. |
+| W239 | `arc_y5_final_father_answer_alive`·`arc_y5_final_father_answer_passed`는 무이체 통지를 읽는다. 생존판 결과 [0]은 돈을 보내지 않았다는 문자를 전송하고 별세판 결과 [2]는 무이체 통지를 파일에 넣는다. | `arc_y5_property_deposit_father_alive`·`arc_y5_property_deposit_father_passed` 각 3선. W221 생사, 접촉 및 W235 납부 영수증을 읽는다. 아직 W240 등기·해제 어느 쪽도 확정되지 않았다. |
+| W240 등기 | 자기명의 성공 원본은 아직 없다. 기존 지연 성공판은 이미 실행본·이체 시각이 있다고 적혀 있어 잔금을 보내기 전과 등기 뒤의 사실을 구별해야 한다. | `arc_final_countdown_property_self_executed`·`arc_final_countdown_other_filing_executed` 각 3선. 납부 영수증의 신청인, 실지급액과 등기 시점을 따른다. 집은 민준 100%, 지연의 책임은 실제 추가 차입액과 동의 범위 이내다. |
+| W240 잔금 부족 | `arc_final_countdown_not_executed`는 접수되지 않은 신청서, `arc_final_countdown_filed_not_executed`는 자기 명의 접수와 무이체가 전제다. 어느 쪽도 실제 계약금 전액 몰취를 담지 않는다. | 공통 `arc_final_countdown_property_forfeited` 3선. 자기명의·지연 신청인 모두 지원, 열쇠·등기 0. 이미 진 빚만 남는다. 은행·브릿지를 쓰지 않은 판에도 채무가 있다고 단정하면 안 된다. |
+
+**W240 마지막 발송은 기존 `arc_final_week`를 사용할 수 있다.** 5개 언어 모두 제목, 본문, 세 선택과 결과가 있다. 서명 뒤 수첩을 덮고 플레이어가 식사·사과·거리 중 하나를 직접 보낸다. 수신인의 답·등기·환급이 전제되지 않는다. 기존 사건이 적용하는 정신·건강·색조 등의 효과와 `arc_final_week_seen`은 그대로 한 번만 적용해야 한다. `description_if_known`의 기존 게임 결과 플래그와 서명 플래그는 실제로 획득한 값만 읽어야 한다. 다은 전용 발송은 기존 서명 선택과 문서 보관 이력, 지연 전용 발송은 앞선 중개사 현장의 지연 대사와 열쇠를 전제해 몰취판 공통으로 재사용할 수 없다.
+
+`content/events/arc_pre_ending.json`과 원본 카탈로그의 위 사건에서 본문뿐 아니라 `chapter5_finale_reads.texts`와 모든 선택의 `result_text`를 함께 확인했다. 위 8개 키 × 5언어는 제품 문장이 모두 빈 인계 양식이다. 새 선택 문장과 장면 방향은 Claude가 정한다.
