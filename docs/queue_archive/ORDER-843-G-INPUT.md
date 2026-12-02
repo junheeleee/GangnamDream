@@ -55,3 +55,10 @@
 답변 12의 새 편성은 게임 달력상 1월(M01) 지원·2월(M02) 면접·5월(W17) 제안이다. 새 게임은 `GameState.month = 1`로 시작하고 4주마다 달이 바뀐다. 현재 W17 설명에 적힌 3월 지원·4월 면접은 각각 두 달 늦다. [Claude용 빈 필드](ORDER-843-I7-calendar-fields.json)에 5언어의 `story_pressure.choices[0].result_text`와 W17 `description`을 지정했다. 제품 원문과 글 지문은 Claude가 갱신한다.
 
 2026-12-03 확정판 `c6d3a415`에서 새 게임 네 판 모두 W1 지원·W5 면접·W8 유혹 결과·W12 카페·W17 문자·W24 결말을 통과했다. 엿듣기 두 판(영어 키보드·한국어 패드)은 재혁 피드를 포함해 손조작 12행을 마쳤다. 이력서(영어 키보드)와 퇴장(한국어 패드) 두 판은 각각 11행을 마쳤고 폴더 입력과 폴더 결과가 모두 0회였다. 각 판 24주·월말 6회·종료 경고 0. 장면의 실제 주차, 장치별 로그와 SHA-256은 `build/evidence/order843-public-input-confirmed-20261203/manifest.json`에 있다.
+### 공개 편성과 카페 폴더 결과 복원 · 답변 12
+
+공개 편성 소스 `6f202de3`, 검증 `10669313`. M01 지원 `story_pressure`의 영수증이 있으면 W5 `v2_hanbit_interview`가 열린다. W8은 `arc_temptation_clean` 또는 `arc_temptation_fallout`이다. 면접 영수증이 있으면 W17 `v2_hanbit_offer_message`가 열린다. W9~12의 `v2_gangnam_receipt_walk` 실제 주차를 사용하고, 이 구간 이력이 없는 경우 W12에 카페가 열린다. 주차 경계를 검사할 때만 가상 이력을 주입했다. 공개 편성 지문 SHA256은 `d5d6f734e8e690e4870bdeb1bd0274139a76149757eb859389ffeda3b4e2adf4`다.
+
+카페 정본의 후속 사건은 `cafe_00`에서 시작해 `cafe_listen_01`, `cafe_peek_01`, `cafe_caught_honest`, `cafe_talk_01`, `cafe_humble`, `cafe_bluff_01`, `cafe_bluff_caught`, `cafe_bluff_recover`, `cafe_mind_01`로 분기한다. I8은 엿듣기를 고른 뒤 `cafe_listen_01[0]`에서 폴더를 펼칠 때 한 번 열린다. 5개 언어에서 패드·마우스 Godot 이벤트 각 1회로 폴더를 열고, 결과에서 슬롯에 저장하고 씬과 상태를 초기화했다. 저장 슬롯에서 복구한 결과와 영수증 수, 다음 사건이 모두 정본과 일치했다.
+
+14개 추가·연계 원본의 텍스트 필드 80개가 5개 언어 모두에 있다. JA 면접의 제목·본문과 제안의 제목·본문·수락 결과에 있는 `ハンビット流通`은 기존 공개 용어집 `ハンビッ流通`과 다르다. zh-TW 지원 본문의 `兩則通知`는 알림 두 건을 보존하지만 원문의 줄 단위와 다르다. [대기: Claude의 고유명·표현 판정] 사건별 필드 수, 원문 검사 지적, 언어별 런타임·입력·감사 기록은 `build/evidence/order843-public-weekly-10669313/`에 있다.
