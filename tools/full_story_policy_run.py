@@ -432,7 +432,7 @@ def read_trace(path: Path | None) -> dict:
                     multi_offers.add((week, payload.get("event_id", "")))
             elif kind in ("week_open", "week_close"):
                 state = payload.get("state") or payload.get("state_after") or payload.get("state_before") or {}
-                if kind == "week_close" and week in (48, 96, 144, 192, 240):
+                if kind == "week_close" and week in (48, 96, 144, 176, 192, 208, 240):
                     market = state.get("market") or {}
                     loans = market.get("loans")
                     if isinstance(loans, dict) and isinstance(market.get("net_assets"), (int, float)):
