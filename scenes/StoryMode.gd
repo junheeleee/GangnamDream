@@ -10484,9 +10484,18 @@ func _year_journal_line() -> String:
 
 
 func _quoted_reply(choice: Dictionary) -> String:
-	var pattern := RegEx.create_from_string("[‘“「『\"]([^’”」』\"]+)[’”」』\"]")
-	var quote := pattern.search(_fmt(str(choice.get("result_text", ""))))
-	return quote.get_string(1) if quote else ""
+	var text := _fmt(str(choice.get("result_text", "")))
+	var pairs := {"“": "”", "‘": "’", "「": "」", "『": "』", "\"": "\""}
+	var start := text.length()
+	var end := -1
+	for opener in pairs:
+		var left := text.find(opener)
+		if left >= 0 and left < start:
+			var right := text.find(pairs[opener], left + 1)
+			if right > left + 1:
+				start = left
+				end = right
+	return text.substr(start + 1, end - start - 1) if end > start else ""
 
 
 func _open_interaction_on_result_start(event_id: String, choice_index: int) -> bool:
