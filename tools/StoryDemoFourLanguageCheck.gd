@@ -15,6 +15,7 @@ const M6_LEDGER_EVENT_ID := "v2_demo_first_bill_ledger"
 const M6_RESTITUTION_EVENT_ID := "v2_dirty_trace_initial_call"
 const M6_ESCALATION_EVENT_ID := "v2_dirty_recruiter_week24"
 const EVENT_IDS: Array[String] = [
+	"arc_intro_03_sns",
 	"arc_temptation_01",
 	"arc_temptation_clean",
 	"arc_temptation_fallout",
@@ -492,7 +493,9 @@ func _run_locale(
 		"%s did not finish on recap" % language)
 	_expect((snapshot.get("settlements", []) as Array).size() == 6,
 		"%s recap lacks six settlement receipts" % language)
-	var expected_receipts := 9 if route == "clean" else 10
+	var expected_receipts := 10 if route == "clean" else 11
+	_expect(snapshot.choices[0].event_id == "arc_intro_03_sns",
+		"%s new demo did not start its monthly receipts with the authored feed" % language)
 	_expect((snapshot.get("choices", []) as Array).size() == expected_receipts,
 		"%s recap lacks the %d authored choice receipts" % [
 			language, expected_receipts])
