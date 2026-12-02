@@ -353,8 +353,8 @@ func _drive_story(story: Node) -> void:
 		_story_signature = signature
 		_begin_story_occurrence(story, current, event_id, event_serial)
 	var beat := story.get("_interaction_beat") as Control
-	if is_instance_valid(beat) and beat.has_method("auto_complete"):
-		beat.call("auto_complete")
+	if is_instance_valid(beat):
+		await _drive_story_beat(beat)
 		return
 	if bool(story.get("_transitioning")) \
 			or bool(story.get("_story_scene_transition_active")) \
@@ -384,6 +384,29 @@ func _drive_story(story: Node) -> void:
 				story, current, direct_choice_index)
 			return
 	await _send_key(KEY_ENTER)
+
+
+func _drive_story_beat(beat: Control) -> void:
+	if bool(beat.get("_done")):
+		return
+	match beat.get_script():
+		preload("res://scenes/fx/PinPadBeat.gd"):
+			# Enter the same four digits on the original and its later echo.
+			for digit in 4:
+				await _send_key(KEY_1)
+			await _send_key(KEY_ENTER)
+		preload("res://scenes/fx/TraceWriteBeat.gd"), preload("res://scenes/fx/ScanBeat.gd"):
+			await _send_key(KEY_RIGHT, 2.6)
+		preload("res://scenes/fx/FeedBeat.gd"):
+			var params: Dictionary = beat.get("params")
+			var seconds := float(params.get("seconds", 1.0)) if params.get("delete", false) else 0.0
+			await _send_key(KEY_ENTER, seconds)
+		preload("res://scenes/fx/TypeReplyBeat.gd"):
+			var send := beat.get("_send") as Button
+			var seconds := 0.0 if send.disabled else preload("res://scenes/fx/TypeReplyBeat.gd").SEND_SECONDS
+			await _send_key(KEY_ENTER, seconds)
+		_:
+			_fail("unknown story interaction: %s" % beat.get_script().resource_path)
 
 
 func _begin_story_occurrence(
@@ -1732,7 +1755,7 @@ func _activate_button(button_raw: Variant) -> void:
 	var focused := get_viewport().gui_get_focus_owner()
 	if focused != button:
 		return
-	await _send_key(KEY_ENTER)
+	await _send_key(KEY_ENTER, float(button.get_meta("hold_choice_seconds", 0.0)))
 
 
 func _activate_settled_main_action_button(button_raw: Variant) -> void:
@@ -1765,13 +1788,15 @@ func _activate_settled_main_action_button(button_raw: Variant) -> void:
 	)
 
 
-func _send_key(keycode: Key) -> void:
+func _send_key(keycode: Key, hold_seconds: float = 0.0) -> void:
 	var pressed := InputEventKey.new()
 	pressed.keycode = keycode
 	pressed.physical_keycode = keycode
 	pressed.pressed = true
 	Input.parse_input_event(pressed)
 	await get_tree().process_frame
+	if hold_seconds > 0.0:
+		await get_tree().create_timer(hold_seconds + 0.1).timeout
 	var released := pressed.duplicate() as InputEventKey
 	released.pressed = false
 	Input.parse_input_event(released)

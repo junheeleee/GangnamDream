@@ -936,7 +936,7 @@ def _validate_trace_script_source(source: str) -> None:
         "button.grab_focus()",
         "var focused := get_viewport().gui_get_focus_owner()",
         "if focused != button:",
-        "await _send_key(KEY_ENTER)",
+        'await _send_key(KEY_ENTER, float(button.get_meta("hold_choice_seconds", 0.0)))',
     ):
         if marker not in activation_body:
             raise ContractError(
@@ -947,7 +947,7 @@ def _validate_trace_script_source(source: str) -> None:
         "var focused := get_viewport().gui_get_focus_owner()"
     )
     activation_exact = activation_body.index("if focused != button:")
-    activation_enter = activation_body.index("await _send_key(KEY_ENTER)")
+    activation_enter = activation_body.index('await _send_key(KEY_ENTER, float(button.get_meta("hold_choice_seconds", 0.0)))')
     if not activation_grab < activation_owner < activation_exact < activation_enter:
         raise ContractError(
             "visible button activation must grab, verify exact owner, then send Enter"
