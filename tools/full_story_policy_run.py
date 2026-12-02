@@ -689,8 +689,6 @@ def main() -> int:
         if args.only:
             wanted = [w.strip() for w in args.only.split(",") if w.strip()]
             ids = [i for i in ids if i in wanted or i.rsplit("_s", 1)[0] in wanted]
-        if args.bank_access_probe:
-            ids = [i for i in ids if i.startswith("trade_mania_reader_s")]
         if not ids:
             ap.error("no matching policy profiles")
         failed = False
