@@ -19,6 +19,7 @@ import concurrent.futures
 import csv
 import gzip
 import hashlib
+import io
 import json
 import lzma
 import os
@@ -732,14 +733,48 @@ def ladder_status(out_dir: Path, destination) -> None:
                result.get("candidate_commit"), result.get("trace_sha256"),
                len(market["board_weeks"]) if "board_weeks" in market else None,
                json.dumps(market["order_fills"], sort_keys=True) if "order_fills" in market else None]
+        checkpoints = result.get("capital_checkpoints") or {}
+        derived = out_dir / (pid + ".milestones.json")
+        if derived.is_file():
+            extra = json.loads(derived.read_text(encoding="utf-8"))
+            if extra.get("sha256") == result.get("trace_sha256"):
+                checkpoints = extra["checkpoints"]
         for month in months:
-            checkpoint = (result.get("capital_checkpoints") or {}).get(str(month))
+            checkpoint = checkpoints.get(str(month))
             if checkpoint:
                 row.extend([checkpoint["net_assets"], json.dumps(checkpoint["loans"], sort_keys=True),
                             " | ".join(checkpoint["decisions"])])
             else:
                 row.extend([None, None, None])
         writer.writerow(row)
+
+
+def ladder_bands(out_dir: Path, destination) -> None:
+    table = io.StringIO()
+    ladder_status(out_dir, table)
+    table.seek(0)
+    policies = defaultdict(list)
+    for row in csv.DictReader(table, delimiter="\t"):
+        policies[row["profile"].rsplit("_s", 1)[0]].append(row)
+    writer = csv.writer(destination, delimiter="\t", lineterminator="\n")
+    months = (12, 24, 36, 44, 48, 52, 60)
+    header = ["policy", "scheduled", "verified", "early_endings", "failed", "m60_at_least_3bn",
+              "m60_negative", "no_board", "endings"]
+    for month in months:
+        header.extend([f"M{month}_observed", f"M{month}_median_net_won"])
+    writer.writerow(header)
+    for policy, rows in policies.items():
+        verified = [r for r in rows if r["status"] in ("m60", "early_ending")]
+        finals = [float(r["M60_net_won"]) for r in verified if r["M60_net_won"]]
+        endings = Counter(r["ending"] for r in verified)
+        result = [policy, len(rows), len(verified), sum(r["status"] == "early_ending" for r in verified),
+                  sum(r["status"] == "failed" for r in rows), sum(v >= 3_000_000_000 for v in finals),
+                  sum(v < 0 for v in finals), sum(r["board_visits"] == "0" for r in verified),
+                  json.dumps(endings, sort_keys=True, ensure_ascii=False)]
+        for month in months:
+            values = [float(r[f"M{month}_net_won"]) for r in verified if r[f"M{month}_net_won"]]
+            result.extend([len(values), statistics.median(values) if values else None])
+        writer.writerow(result)
 
 
 def main() -> int:
@@ -762,6 +797,8 @@ def main() -> int:
     r.add_argument("--timeout", type=int, default=6000)
     s = sub.add_parser("summary")
     s.add_argument("--out", type=Path, required=True)
+    bands = sub.add_parser("ladder-bands", help="Export verified policy medians and denominators as TSV")
+    bands.add_argument("--out", type=Path, required=True)
     status = sub.add_parser("ladder-status", help="Export all scheduled seeds and their persisted year-end receipts as TSV")
     status.add_argument("--out", type=Path, required=True)
     sub.add_parser("check", help="the committed profiles equal a fresh `profiles` build")
@@ -772,6 +809,9 @@ def main() -> int:
     replay.add_argument("--locale", default="ko", choices=["ko", "en", "ja", "zh-CN", "zh-TW"])
     replay.add_argument("--out", type=Path, required=True, help="New JSON receipt file")
     args = ap.parse_args()
+    if args.cmd == "ladder-bands":
+        ladder_bands(args.out, sys.stdout)
+        return 0
     if args.cmd == "ladder-status":
         ladder_status(args.out, sys.stdout)
         return 0
