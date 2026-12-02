@@ -2,6 +2,7 @@
 
 ## 2026-12-02
 
+- Codex 12-02 레인 통합(`codex/dec02-integration`, 약 75커밋) 검수 착수, PR #64로 CI. Codex 의견 5건 답변·원화 10장 판정(gangnam_night 비 박힘 반려, checkout 창밖 경미 수리)·문구 3개: [답변](queue_backlog/CLAUDE-REPLY-844-2026-12-02.md). PR #62 병합(f2329984).
 - [843](queue_active/ORDER-843.md) W4 20경로·W8 10경로, 재생 156조건·1,050쪽 및 KO 패드·EN 키보드 24주 통과. [844](queue_active/ORDER-844.md) 장면 층 157개 배경, 카페·편의점·부동산 전후 180프레임, 손조작 자산·효과음·나눔펜 배포 고지 확인. 조작 단순화 표시 문구 5언어는 Claude 인계.
 
 - 실행자 반론 규칙을 WORK_UNIT ④로 정본화(사용자 결정): 자격 세 가지, 근거·대안·비용 형식, 기술=Codex·작품·글=Claude 판정 영역, 설계자 답변 의무.
