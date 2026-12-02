@@ -697,7 +697,8 @@ func _restore_r3_story_reads() -> void:
 		flags.erase(R3_CONSUMED)
 		var decline: Variant = flags.get(R3_DECLINE)
 		if not decline is Dictionary or decline.get("event_id") not in ids.deposit.values() \
-				or decline.get("choice_index") not in [1, 2] or not R3_PROPERTY._has_applied(
+				or (decline.get("choice_index") != 1 and decline.get("choice_index") != 2) \
+				or not R3_PROPERTY._has_applied(
 					event_log, decline.event_id, 235, int(decline.choice_index)):
 			flags.erase(R3_DECLINE)
 		return
