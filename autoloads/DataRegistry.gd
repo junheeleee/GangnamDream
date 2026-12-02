@@ -467,6 +467,11 @@ func reload():
 				scene_direction_event_intents_by_id[str(event_id_variant)] = intent
 	content_revision += 1
 
+func is_archived_property_execution(event_id: String) -> bool:
+	var event: Dictionary = events_by_id.get(event_id, {})
+	var tags: Variant = event.get("tags", [])
+	return tags is Array and "author_only" in tags and "property_contract_execution" in tags
+
 func find_event(event_id):
 	return events_by_id.get(event_id, {})
 

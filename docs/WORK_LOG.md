@@ -4,6 +4,8 @@
 
 - 사용자 발견: 폐기한 V2 주간 배치판(`CORE LOOP V2 · PLAYTEST`, BUILD 2026.10.11.1)이 레인 A 24주 입력 검사로 다시 떴다. Claude 검수 누락(`5329ca04` 통과). 중단·체험판 StoryMode 경로로 대체·RC에서 V2 프리셋 제외 지시: [답변 11](queue_backlog/CLAUDE-REPLY-844-2026-12-02.md).
 - PR #64(Codex 레인 통합) 원화·문구 검수 후 병합(03c9827a), 문서 충돌 해결. 경제 후속 PR #65 개설. Codex 판정 요청 3건 답변(매매판 대출 줄, 3칸 동의 키·수치·브릿지=M59 실행, R3 계약금·잔금·몰취·명의 귀속·감정가 33억 재조정): [답변 7~10](queue_backlog/CLAUDE-REPLY-844-2026-12-02.md).
+- PR #62 병합 main CI 통과. #64의 제품 변경(da1bf6f7) CI 통과. Claude 확정 문구 3개·5언어를 적용한 RC 2026.12.02.4의 macOS 24주 완주·재개 5/5, Windows·Linux 패키지 확인. 경제 6정책은 [원장](queue_archive/ORDER-835-E5-CAPITAL-LADDER.md)에 기록한다.
+
 - Codex 12-02 레인 통합(`codex/dec02-integration`, 약 75커밋) 검수 착수, PR #64로 CI. Codex 의견 5건 답변·원화 10장 판정(gangnam_night 비 박힘 반려, checkout 창밖 경미 수리)·문구 3개: [답변](queue_backlog/CLAUDE-REPLY-844-2026-12-02.md). PR #62 병합(f2329984).
 - [843](queue_active/ORDER-843.md) W4 20경로·W8 10경로, 재생 156조건·1,050쪽 및 KO 패드·EN 키보드 24주 통과. [844](queue_active/ORDER-844.md) 장면 층 157개 배경, 카페·편의점·부동산 전후 180프레임, 손조작 자산·효과음·나눔펜 배포 고지 확인. 조작 단순화 표시 문구 5언어는 Claude 인계.
 

@@ -18509,6 +18509,9 @@ func _open_bank():
 	if net < 0:
 		modal_body.add_child(_wrap_label(_tr("위험: 순자산 마이너스 — -1억이면 파산, -2억이면 빚의 소용돌이입니다.", "Danger: negative net worth — -100M means bankruptcy, -200M a debt spiral."), 12, "#ff4444"))
 	for product in GameState.LOAN_PRODUCTS:
+		if product == "sangchul_bridge" and GameState.get_sangchul_bridge_credit() <= 0 \
+				and float(GameState.loans.get(product, 0.0)) <= 0:
+			continue
 		var info: Dictionary = GameState.LOAN_PRODUCTS[product]
 		var owed: float = float(GameState.loans.get(product, 0.0))
 		var limit: float = GameState.get_loan_limit(product)
@@ -20308,6 +20311,9 @@ func _render_investment_bank_page() -> void:
 		_tr("신용 %d등급 (%s) · 점수 %d/100", "Credit Grade %d (%s) · Score %d/100") % [grade, grade_label, GameState.get_credit_score()],
 		grade_color))
 	for product in GameState.LOAN_PRODUCTS:
+		if product == "sangchul_bridge" and GameState.get_sangchul_bridge_credit() <= 0 \
+				and float(GameState.loans.get(product, 0.0)) <= 0:
+			continue
 		_invest_page_body.add_child(_build_investment_loan_card(str(product)))
 	if GameState.investment_skill >= 30:
 		var lev_btn := _icon_button(_tr("레버리지 투자 — 2배 포지션", "Leverage Investing — 2x Position"), "leverage", "#321516")
