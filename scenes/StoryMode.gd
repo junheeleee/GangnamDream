@@ -10204,7 +10204,7 @@ func _on_choice(idx: int):
 		return
 	var chapter5_finale_choice_transaction := not _read_only_replay \
 		and not expression_choice \
-		and CHAPTER5_FINALE_ROUTE.is_owned_event(current_event_id)
+		and GameState.chapter5_finale_is_owned_event(current_event_id)
 	if chapter5_finale_choice_transaction \
 			and not GameState.chapter5_finale_choice_available(
 				current_event_id, idx):

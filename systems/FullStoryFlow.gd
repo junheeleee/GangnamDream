@@ -302,7 +302,7 @@ static func append_finale_ingress(
 	# The existing finale ledger, not authored follow_up_event, owns the second
 	# W240 root. Admit it while the source's applied result is still unread.
 	if not is_full_run() or not valid_session() \
-			or GameState.turn != GameState.RUN_TURN_LIMIT or GameState.is_game_over \
+			or GameState.turn not in [235, GameState.RUN_TURN_LIMIT] or GameState.is_game_over \
 			or source_event_id == event_id \
 			or not GameState.chapter5_finale_is_owned_event(source_event_id) \
 			or not GameState.chapter5_finale_is_owned_event(event_id) \

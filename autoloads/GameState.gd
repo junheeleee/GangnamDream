@@ -621,8 +621,96 @@ func _chapter5_finale_father_snapshot() -> Dictionary:
 		"contact_mode": contact_mode,
 	}
 
+## The W235 tender and W240 signature replace the nontransaction receipt.
+## The ordered payment pair is published together with its authored outcomes.
+const R3_STORY = preload("res://content/meta/r3_story.json")
+const R3_DECLINE := "r3_story_declined_event"
+const R3_READS := "r3_story_receipts"
+const R3_CONSUMED := "r3_story_ending_consumed"
+
+func _r3_story_event(event_id: String) -> bool:
+	var ids: Dictionary = R3_STORY.data
+	return event_id in ids.deposit.values() or event_id in ids.signature.values() \
+		or event_id in ids.father.values() or event_id in [ids.forfeited, ids.guarantee] \
+		or (event_id == ids.outbound and _r3_paid_story())
+
+func _r3_pair_released(filing: String) -> bool:
+	var ids: Dictionary = R3_STORY.data
+	if not ids.deposit.has(filing):
+		return false
+	for id in [ids.deposit[filing], ids.signature[filing], ids.forfeited, ids.guarantee, ids.father.alive, ids.father.passed]:
+		var row: Dictionary = DataRegistry.find_event(id)
+		if row.is_empty() or "author_only" in row.get("tags", []) or row.get("r3_terms_version") != 1:
+			return false
+	return not DataRegistry.find_event(ids.outbound).is_empty()
+
+func _r3_paid_story() -> bool:
+	return r3_property_settlement.get("status", "") in ["deposit_paid", "registered", "forfeited"]
+
+func _r3_final_event(week: int, original: String) -> String:
+	var ids: Dictionary = R3_STORY.data
+	if _r3_paid_story():
+		var filing: String = r3_property_settlement.filing
+		var reads: Dictionary = flags.get(R3_READS, {})
+		if week != turn or not _r3_pair_released(filing):
+			return ""
+		if week == 238 and not reads.has("238"):
+			return str(ids.guarantee)
+		if week == 239 and reads.has("238") and not reads.has("239"):
+			var father: String = reads.get("father_life", "")
+			return str(ids.father.get(father, ""))
+		if week == 240 and reads.has("239"):
+			if r3_property_settlement.status == "deposit_paid":
+				return str(ids.forfeited if r3_closing_quote().get("status") == "forfeited" else ids.signature[filing])
+			if not reads.has("outbound"):
+				return str(ids.outbound)
+		return ""
+	if week == 235 and week == turn and not flags.has(R3_DECLINE):
+		var filing := r3_property_filing()
+		if (original == ids.notice or (filing == "jiyeon" and original.is_empty())) and _r3_pair_released(filing):
+			var event_id: String = ids.deposit[filing]
+			if not r3_deposit_quote(event_id, filing).is_empty():
+				return event_id
+	return original
+
+func _r3_story_receipt(event_id: String, index: int, week: int) -> bool:
+	if week == 235:
+		if index == 0:
+			return _r3_paid_story() and r3_property_settlement.event_id == event_id
+		var decline: Dictionary = flags.get(R3_DECLINE, {})
+		return decline.get("event_id") == event_id and decline.get("choice_index") == index
+	var ids: Dictionary = R3_STORY.data
+	var reads: Dictionary = flags.get(R3_READS, {})
+	var key := "outbound" if week == 240 and event_id == ids.outbound else str(week)
+	var read: Dictionary = reads.get(key, {})
+	if read.get("event_id") == event_id and read.get("choice_index") == index:
+		return true
+	var closing: Dictionary = r3_property_settlement.get("closing", {})
+	return week == 240 and closing.get("event_id") == event_id and closing.get("choice_index") == index
+
+func _r3_record_story_choice(event_id: String, index: int) -> Dictionary:
+	if _r3_story_receipt(event_id, index, turn):
+		return {"ok": true, "idempotent": true}
+	if not chapter5_finale_choice_available(event_id, index) or not _r3_applied_choice(event_id, index):
+		return {"ok": false}
+	if turn == 235:
+		if index == 0:
+			if not commit_r3_deposit(event_id, r3_property_filing()):
+				return {"ok": false}
+			var father: Dictionary = chapter5_finale_entry_snapshot().get("father", _chapter5_finale_father_snapshot())
+			flags[R3_READS] = {"father_life": father.life}
+			return {"ok": true}
+		flags[R3_DECLINE] = {"event_id": event_id, "choice_index": index}
+		return {"ok": true}
+	var ids: Dictionary = R3_STORY.data
+	if turn == 240 and event_id != ids.outbound:
+		return {"ok": commit_r3_closing(event_id, index)}
+	var key := "outbound" if turn == 240 else str(turn)
+	flags[R3_READS][key] = {"event_id": event_id, "choice_index": index}
+	return {"ok": true}
+
 func chapter5_finale_is_owned_event(event_id: String) -> bool:
-	return CHAPTER5_FINALE_ROUTE.is_owned_event(event_id)
+	return CHAPTER5_FINALE_ROUTE.is_owned_event(event_id) or _r3_story_event(event_id)
 
 func prepare_chapter5_finale_route_entry() -> bool:
 	# Once either profile is locked, later asset/relationship movement cannot
@@ -824,20 +912,28 @@ func commit_r3_closing(event_id: String, choice_index: int) -> bool:
 
 func chapter5_finale_next_event_for_turn(at_turn: int = -1) -> String:
 	var query_turn: int = int(turn) if at_turn < 0 else at_turn
-	return CHAPTER5_FINALE_ROUTE.next_event_for_turn(
-		chapter5_finale_state, query_turn)
+	var original := CHAPTER5_FINALE_ROUTE.next_event_for_turn(chapter5_finale_state, query_turn)
+	return _r3_final_event(query_turn, original)
 
 func chapter5_finale_ingress_available(event_id: String) -> bool:
-	return CHAPTER5_FINALE_ROUTE.ingress_available(
-		chapter5_finale_state, event_id, int(turn))
+	return not event_id.is_empty() and chapter5_finale_next_event_for_turn() == event_id
 
 func chapter5_finale_choice_available(
 		event_id: String, choice_index: int) -> bool:
+	if _r3_story_event(event_id):
+		var event: Dictionary = DataRegistry.find_event(event_id)
+		return chapter5_finale_ingress_available(event_id) and choice_index >= 0 and choice_index < event.get("choices", []).size()
+	if _r3_paid_story():
+		return false
 	return CHAPTER5_FINALE_ROUTE.choice_commit_available(
 		chapter5_finale_state, event_id, choice_index, int(turn))
 
 func record_chapter5_finale_choice(
 		event_id: String, choice_index: int) -> Dictionary:
+	if _r3_story_event(event_id):
+		return _r3_record_story_choice(event_id, choice_index)
+	if _r3_paid_story():
+		return {"ok": false}
 	# StoryMode snapshots the whole GameState before normal choice effects. This
 	# wrapper changes only the finale ledger; a failed commit leaves it byte exact.
 	var candidate_state := chapter5_finale_state.duplicate(true)
@@ -859,21 +955,32 @@ func close_chapter5_finale_route(reason: String) -> Dictionary:
 func chapter5_finale_receipt_matches(
 		event_id: String, choice_index: int, at_turn: int = -1) -> bool:
 	var query_turn: int = int(turn) if at_turn < 0 else at_turn
+	if _r3_story_event(event_id):
+		return _r3_story_receipt(event_id, choice_index, query_turn)
 	return CHAPTER5_FINALE_ROUTE.receipt_matches(
 		chapter5_finale_state, event_id, choice_index, query_turn)
 
 func chapter5_finale_week_completed(at_turn: int = -1) -> bool:
 	var query_turn: int = int(turn) if at_turn < 0 else at_turn
+	if _r3_paid_story() and query_turn >= 235:
+		var reads: Dictionary = flags.get(R3_READS, {})
+		return query_turn == 235 or reads.has(str(query_turn)) or (query_turn == 240 and reads.has("outbound"))
 	return CHAPTER5_FINALE_ROUTE.week_completed(
 		chapter5_finale_state, query_turn)
 
 func chapter5_finale_holds_ending() -> bool:
+	if _r3_paid_story():
+		return not chapter5_finale_ending_consumed()
 	return CHAPTER5_FINALE_ROUTE.holds_ending(chapter5_finale_state)
 
 func chapter5_finale_ending_ready() -> bool:
+	if _r3_paid_story():
+		return chapter5_finale_week_completed(240) and not chapter5_finale_ending_consumed()
 	return CHAPTER5_FINALE_ROUTE.ending_ready(chapter5_finale_state)
 
 func chapter5_finale_ending_consumed() -> bool:
+	if _r3_paid_story():
+		return r3_property_settlement.status != "deposit_paid" and flags.get(R3_CONSUMED) == true
 	var canonical := CHAPTER5_FINALE_ROUTE.state_from_save(
 		chapter5_finale_state, true, int(turn))
 	return str(canonical.get("status", "")) == "open" \
@@ -881,6 +988,14 @@ func chapter5_finale_ending_consumed() -> bool:
 		and CHAPTER5_FINALE_ROUTE.route_complete(canonical)
 
 func consume_chapter5_finale_ending() -> Dictionary:
+	if _r3_paid_story():
+		if chapter5_finale_ending_consumed():
+			return {"ok": true, "idempotent": true}
+		if turn != RUN_TURN_LIMIT or not chapter5_finale_ending_ready():
+			return {"ok": false}
+		flags[R3_CONSUMED] = true
+		finalize_action_axis_week(false)
+		return {"ok": true, "idempotent": false}
 	var result := CHAPTER5_FINALE_ROUTE.consume_ending_check(
 		chapter5_finale_state)
 	if bool(result.get("ok", false)):
@@ -2170,7 +2285,7 @@ func choice_available(event: Variant, choice: Variant) -> bool:
 	if not event is Dictionary or not choice is Dictionary:
 		return false
 	var event_id := str(event.get("id", ""))
-	if DataRegistry.is_archived_property_execution(event_id):
+	if DataRegistry.is_archived_property_execution(event_id) or (_r3_story_event(event_id) and not chapter5_finale_ingress_available(event_id)):
 		return false
 	var authored: Dictionary = choice
 	if event.get("id") == "story_startup_bank_offer" and authored.get("follow_up_event") == "startup_opportunity":

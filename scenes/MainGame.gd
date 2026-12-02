@@ -1207,7 +1207,7 @@ func _route_chapter5_finale_week(keep_cover: bool = false) -> bool:
 	if CHAPTER5_FINALE_ROUTE.is_entry_turn(GameState.turn):
 		GameState.prepare_chapter5_finale_route_entry()
 	var event_id := GameState.chapter5_finale_next_event_for_turn()
-	if event_id.is_empty() or not CHAPTER5_FINALE_ROUTE.is_owned_event(event_id):
+	if event_id.is_empty() or not GameState.chapter5_finale_is_owned_event(event_id):
 		return false
 	_go_story_mode([event_id], keep_cover)
 	return true
