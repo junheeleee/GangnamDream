@@ -2,6 +2,7 @@
 """Regression examples for the ORDER-837 policy trace and release-board metrics."""
 import gzip
 import json
+import lzma
 import tempfile
 import unittest
 from pathlib import Path
@@ -43,6 +44,70 @@ class PolicyRhythmTest(unittest.TestCase):
         self.trace.write_bytes(b"".join(json.dumps(r).encode() + b"\n" for r in self.rows))
         return policy.read_trace(self.trace)
 
+    def test_resume_accepts_verified_early_ending_and_archives_partial_attempts(self):
+        profile = "diligent_s01"
+        schedule = self.folder / "ladder_profiles.json"
+        schedule.write_text("{}")
+        self.rows[0]["profile_hash"] = policy.profile_hash(profile, schedule)
+        result = self.measure()
+        self.assertTrue(result["rhythm_trace_complete"])
+        result["engine_verified"] = True
+        (self.folder / (profile + ".summary.json")).write_text(json.dumps(result))
+        with lzma.open(self.trace.with_suffix(".jsonl.xz"), "wb") as stream:
+            stream.write(self.trace.read_bytes())
+        self.trace.unlink()
+        namespace = "GangnamDream_StoryNameplateQA_" + "1" * 32
+        log = (f"STORY_NAMEPLATE_PRE_AUTOLOAD_USER_DIR=/{namespace}\n"
+               f"FULL_GAME_RUNTIME_TRACE_RUN_OK profile={profile} exit=0\n")
+        for suffix in [".log", ".engine.log"]:
+            (self.folder / (profile + suffix)).write_text(log)
+        self.assertTrue(policy.resume_ladder_profile(self.folder, profile, "a" * 40, schedule))
+        packed = self.trace.with_suffix(".jsonl.xz")
+        self.trace.write_bytes(lzma.decompress(packed.read_bytes()))
+        packed.unlink()
+        self.assertTrue(policy.resume_ladder_profile(self.folder, profile, "a" * 40, schedule))
+        self.assertTrue(packed.is_file())
+        self.assertFalse(self.trace.is_file())
+        with self.assertRaises(ValueError):
+            policy.resume_ladder_profile(self.folder, profile, "b" * 40, schedule)
+        partial = self.folder / "gamble_s01.jsonl"
+        partial.write_text("interrupted")
+        self.assertFalse(policy.resume_ladder_profile(self.folder, "gamble_s01", "a" * 40, schedule))
+        self.assertEqual(next(self.folder.glob("attempts/gamble_s01/*/*.jsonl")).read_text(), "interrupted")
+
+    def test_capital_checkpoint_uses_closed_month_and_actual_fills(self):
+        self.rows = []
+        self.add(1, "run_start", {})
+        for week in range(1, 50):
+            self.add(week, "week_open", {"state": {}})
+            if week == 49:
+                break
+            if week == 31:
+                self.add(week, "trading_order", {"side": "mortgage", "filled": False})
+            if week == 36:
+                self.add(week, "trading_order", {"side": "mortgage", "filled": True, "after": {"loans": {}}})
+            if week == 41:
+                self.add(week, "story_choice", {"event_id": "arc_sangchul_03_network", "authored_index": 1})
+            self.add(week, "week_close", {"state_after": {"market": {
+                "net_assets": week * 10, "loans": {"bank": week, "mortgage": 7}}}})
+        self.add(240, "run_end", {"status": "pass"})
+        self.assertEqual(self.measure()["capital_checkpoints"], {"12": {
+            "net_assets": 480, "loans": {"bank": 48, "mortgage": 7},
+            "decisions": ["W36 mortgage", "W41 arc_sangchul_03_network[1]"]}})
+        self.rows.pop()
+        self.assertEqual(self.measure()["capital_checkpoints"], {})
+
+    def test_ladder_schedule_and_lossless_archive(self):
+        profiles = policy.build_ladder_profiles(1000)["profiles"]
+        self.assertEqual(len({row["id"] for row in profiles}), 1000)
+        counts = policy.Counter(row["id"].rsplit("_s", 1)[0] for row in profiles)
+        self.assertEqual(set(counts), set(policy.LADDER_POLICIES))
+        self.assertEqual(sorted(counts.values()), [166, 166, 167, 167, 167, 167])
+        expected = self.measure()
+        path = self.trace.with_suffix(".jsonl.xz")
+        path.write_bytes(lzma.compress(self.trace.read_bytes(), preset=1))
+        self.assertEqual(policy.read_trace(path), expected)
+
     def test_market_observation_and_order_fills(self):
         self.assertIsNone(self.measure()["market"])
         for row in self.rows:
@@ -52,14 +117,17 @@ class PolicyRhythmTest(unittest.TestCase):
                                        "gangnam_boom": {"active": row["week"] == 4}},
                     "portfolio": {}, "loans": {}}
         final = self.rows.pop()
-        self.add(4, "trading_board_open", {})
+        self.add(4, "trading_board_open", {
+            "listed": ["gangnam_share"], "market": {"market_context": {"gangnam_boom": {"active": True}}},
+            "planned_orders": [["mortgage", "gangnam_share", 0.5]]})
         self.add(4, "trading_order", {"side": "mortgage", "filled": False})
         self.add(4, "trading_order", {"side": "mortgage", "filled": True,
                                       "after": {"loans": {"mortgage": 3_000_000}}})
         self.add(240, "run_end", final["payload"])
         self.assertEqual(self.measure()["market"], {
             "observed_weeks": 8, "mania_weeks": [2], "gangnam_boom_weeks": [4],
-            "board_weeks": [4], "order_fills": {"mortgage": 1}, "peak_mortgage": 3_000_000})
+            "board_weeks": [4], "order_fills": {"mortgage": 1}, "peak_mortgage": 3_000_000,
+            "home_boards": {"listed": 1, "listed_in_boom": 1, "mortgage_planned": 1}})
         next(r for r in self.rows if r["record_type"] == "week_open")["payload"]["state"].pop("market")
         self.assertIsNone(self.measure()["market"])
 

@@ -24,6 +24,8 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
+from generate_mod_manifest import image_size
+
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "autoloads" / "ImageRegistry.gd"
@@ -89,6 +91,11 @@ def _png_info(path: Path) -> tuple[int, int, bool]:
 def _raster_info(path: Path) -> tuple[int, int, bool]:
     if path.suffix.lower() == ".png":
         return _png_info(path)
+    if path.suffix.lower() in {".jpg", ".jpeg"}:
+        size = image_size(path)
+        if size is None:
+            raise ValueError(f"unreadable JPEG dimensions: {path}")
+        return size[0], size[1], False
     raise ValueError("unsupported active raster extension: %s" % path.suffix)
 
 

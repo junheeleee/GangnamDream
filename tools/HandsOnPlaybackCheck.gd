@@ -1,0 +1,207 @@
+extends Node
+## Record registered controls on a localized StoryMode fixture, independently of
+## scheduling. Use the same pre-autoload isolation bootstrap as the story checks.
+const RULES: JSON = preload("res://content/meta/hands_on_beats.json")
+var _story: Control
+var _failed := false
+var _cases := 0
+var _device := ""
+
+func _ready() -> void:
+	if not OS.get_user_data_dir().get_file().begins_with("GangnamDream_StoryNameplateQA_"):
+		push_error("HANDS_ON_CHECK_FAIL isolated bootstrap required")
+		get_tree().quit(1)
+		return
+	call_deferred("_run")
+
+
+func _run() -> void:
+	Engine.time_scale = 4.0
+	var chapter := int(OS.get_environment("HANDS_ON_QA_CHAPTER"))
+	var lang := OS.get_environment("HANDS_ON_QA_LANGUAGE")
+	var langs := [lang] if not lang.is_empty() else ["ko", "en", "ja", "zh-CN", "zh-TW"]
+	for language in langs:
+		LocaleManager.set_language(language)
+		for device in ["pad", "mouse"]:
+			_device = device
+			for row: Dictionary in RULES.data:
+				var year := ceili(float(row.month if row.month != null else 1) / 12.0)
+				if chapter != 0 and year != chapter:
+					continue
+				await _case(row)
+				if _failed:
+					get_tree().quit(1)
+					return
+	for player in [BGMPlayer, AudioManager]:
+		for audio in player.get_children():
+			if audio is AudioStreamPlayer:
+				audio.stop()
+				audio.stream = null
+	await get_tree().create_timer(0.3).timeout
+	print("HANDS_ON_CHECK_OK cases=%d devices=pad,mouse locales=%d chapter=%d" % [_cases, langs.size(), chapter])
+	get_tree().quit()
+
+
+func _case(row: Dictionary) -> void:
+	GameState.start_new_game()
+	SaveManager.set_setting("simplify_hands_on", false)
+	GameState.turn = maxi(1, int(row.month if row.month != null else 1) * 4)
+	GameState.flags["player_pin"] = "1111"
+	# A localized prior decision plus the current receipt seed the journal line.
+	GameState.event_log = [
+		{"turn": GameState.turn - 1, "event_id": "arc_temptation_01", "choice_index": 0},
+		{"turn": GameState.turn, "event_id": row.event_id, "choice_index": 0}
+	]
+	GameState.pending_story_queue = ["story_prologue_dad", "story_prologue_dad"]
+	GameState.story_return_scene = "res://scenes/MainGame.tscn"
+	_story = load("res://scenes/StoryMode.tscn").instantiate()
+	add_child(_story)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	_story.call("_finish_story_scene_transition")
+	_story.call("_set_auto_mode", false, false)
+	# Use a stable live StoryMode shell. Chapter-five routing requires a
+	# genuine matching run; this fixture owns control playback only.
+	var current: Dictionary = DataRegistry.find_event(row.event_id)
+	if current.is_empty():
+		_fail(row, "localized product event missing")
+		return
+	_story.set("_current", current)
+	var index := int(row.choices[0]) if not row.choices.is_empty() else 0
+	if row.kind == "hold":
+		_story.call("_show_choices")
+		await get_tree().create_timer(0.35).timeout
+		var held: Button
+		for button in (_story.get("_choice_box") as VBoxContainer).find_children("*", "Button", true, false):
+			if button.has_meta("hold_choice_seconds"):
+				held = button
+				break
+		if held == null:
+			_fail(row, "held choice missing")
+			return
+		held.grab_focus()
+		await _press(true, held.get_global_rect().get_center())
+		await get_tree().create_timer(float(row.params.seconds) + 0.4).timeout
+		await _press(false, held.get_global_rect().get_center() if is_instance_valid(held) else Vector2.ZERO)
+		if bool(_story.get("_showing_choices")):
+			_fail(row, "held choice did not commit")
+			return
+	else:
+		match row.hook:
+			"before_choices": _story.call("_show_choices")
+			"after_result": _story.call("_after_result_or_beat")
+			"result_start":
+				_story.set("_pending_result_choice_index", index)
+				_story.set("_paragraphs", [str(current.choices[index].get("result_text", ""))])
+				_story.call("_open_interaction_on_result_start", row.event_id, index)
+		await get_tree().process_frame
+		var beat: Control = _story.get("_interaction_beat")
+		if not is_instance_valid(beat):
+			_fail(row, "registered hook did not open")
+			return
+		await _operate(beat, row)
+		if is_instance_valid(_story) and is_instance_valid(_story.get("_interaction_beat")):
+			_fail(row, "input left beat open")
+			return
+	_cases += 1
+	print("HANDS_ON_ROW %s %s %s" % [LocaleManager.language, _device, row.id])
+	if is_instance_valid(_story):
+		_story.queue_free()
+	await get_tree().process_frame
+	await get_tree().process_frame
+
+
+func _operate(beat: Control, row: Dictionary) -> void:
+	var center := get_viewport().get_visible_rect().size * 0.5
+	match row.kind:
+		"pin":
+			for key in ["1", "1", "1", "1", "ok"]:
+				var btn: Button = beat.get("_keys")[key]
+				btn.grab_focus()
+				await _tap(btn.get_global_rect().get_center())
+		"trace", "sign", "scan":
+			if _device == "pad":
+				await _press(true, center)
+				await get_tree().create_timer(3.0).timeout
+				await _press(false, center)
+			else:
+				for attempt in 10:
+					if not is_instance_valid(beat) or beat.get("_done"):
+						break
+					var start := center - Vector2(360, 0)
+					await _press(true, start)
+					var move := InputEventMouseMotion.new()
+					move.position = center + Vector2(360, 0)
+					move.relative = Vector2(720, 0)
+					move.button_mask = MOUSE_BUTTON_MASK_LEFT
+					get_viewport().push_input(move, true)
+					await _press(false, move.position)
+		"type":
+			for pass_index in str(beat.get("reply_text")).length() + 1:
+				if int(beat.get("_shown")) >= str(beat.get("reply_text")).length():
+					break
+				await _tap(Vector2(32, 64))
+			var send := beat.get("_send") as Button
+			send.grab_focus()
+			var point := send.get_global_rect().get_center()
+			await _tap(point)
+			if bool(beat.get("_done")):
+				_fail(row, "short Send press committed")
+				return
+			await _press(true, point)
+			await get_tree().create_timer(1.0).timeout
+			await _press(false, point)
+		"feed":
+			if row.params.get("delete", false):
+				await _press(true, center)
+				await get_tree().create_timer(1.4).timeout
+				await _press(false, center)
+			else:
+				if _device == "mouse" and row.params.images.size() > 1:
+					for direction in [MOUSE_BUTTON_WHEEL_DOWN, MOUSE_BUTTON_WHEEL_UP]:
+						await _wheel(direction, center)
+						var expected := 1 if direction == MOUSE_BUTTON_WHEEL_DOWN else 0
+						if not is_instance_valid(beat) or int(beat.get("_index")) != expected:
+							_fail(row, "each wheel notch must page exactly once")
+							return
+				for card in row.params.images:
+					await _tap(center)
+	await get_tree().create_timer(3.8).timeout
+
+
+func _wheel(direction: MouseButton, where: Vector2) -> void:
+	for down in [true, false]:
+		var event := InputEventMouseButton.new()
+		event.button_index = direction
+		event.pressed = down
+		event.position = where
+		event.global_position = where
+		get_viewport().push_input(event, true)
+		await get_tree().process_frame
+
+
+func _tap(where: Vector2) -> void:
+	await _press(true, where)
+	await _press(false, where)
+
+
+func _press(down: bool, where: Vector2) -> void:
+	if _device == "pad":
+		var event := InputEventJoypadButton.new()
+		event.device = 0
+		event.button_index = JOY_BUTTON_A
+		event.pressed = down
+		Input.parse_input_event(event)
+	else:
+		var event := InputEventMouseButton.new()
+		event.button_index = MOUSE_BUTTON_LEFT
+		event.position = where
+		event.global_position = where
+		event.pressed = down
+		get_viewport().push_input(event, true)
+	await get_tree().process_frame
+
+
+func _fail(row: Dictionary, detail: String) -> void:
+	_failed = true
+	push_error("HANDS_ON_CHECK_FAIL %s %s %s: %s" % [LocaleManager.language, _device, row.id, detail])

@@ -3691,7 +3691,7 @@
       }
     },
     "sfx_ink_confirm.wav": {
-      "provenance": "sample_derived_mix",
+      "provenance": "object_recording",
       "sources": [
         {
           "pack": "freesound_ballpoint_cc0",
@@ -3700,32 +3700,24 @@
           "source_type": "object_recording"
         }
       ],
-      "transform": "sfx_pen_ballpoint.wav 0.15s + 0.16s; highpass=f=220,lowpass=f=4800; fades 0.005/0.05s",
-      "output_sha256": "1555ef5300df83eb53332e101a29f8351cbb0d8f6dec239864e035090a71d89b",
-      "derived_from": {
-        "file": "sfx_pen_ballpoint.wav",
-        "sha256": "88459bea210f28e0b5faf0685b5eb91caf0e356492df047b79646320ee188994"
-      }
+      "transform": "Recorded master sfx_pen_ballpoint.wav (SHA-256 88459bea210f28e0b5faf0685b5eb91caf0e356492df047b79646320ee188994); ffmpeg atrim=start=0.043:end=0.207,asetpts=PTS-STARTPTS,highpass=f=190,lowpass=f=6500,volume=-1dB,afade=t=in:st=0:d=0.003,afade=t=out:st=0.1360:d=0.028,apad=whole_dur=0.164; mono PCM16/44.1 kHz.",
+      "output_sha256": "c291e9cc00004b9e16dfc1d7d85a8de18f2a48bbe081ac333df9627fe6bc758f"
     },
     "sfx_ink_decision.wav": {
-      "provenance": "sample_derived_mix",
+      "provenance": "object_recording",
       "sources": [
         {
-          "pack": "owlish_cc0",
-          "original_file": "Paper/pencil-scratch-1.wav",
-          "sha256": "391d6c6bd63d4b0de754278993eca2bf0b2ece366c10d22cdcb22480b2ea2ad4",
-          "source_type": "field_recording"
+          "pack": "freesound_ballpoint_cc0",
+          "original_file": "461806_9681705-hq.mp3",
+          "sha256": "3db7418e0f61e629d38adf55e3c6b92e3892c0fd4df864cab2debfcbd43ec465",
+          "source_type": "object_recording"
         }
       ],
-      "transform": "sfx_pen_write.wav 0.08s + 0.36s; highpass=f=140,lowpass=f=4000; fades 0.007/0.11s",
-      "output_sha256": "8bd99f60f0db3699cfebc2a2d95ef7d49ff042d583adae1e32f1ae32c780eccf",
-      "derived_from": {
-        "file": "sfx_pen_write.wav",
-        "sha256": "38fec358706e186036de1fa2b81826d96c6ada047d79bb334c99cd1b74d33061"
-      }
+      "transform": "Recorded master sfx_pen_ballpoint.wav (SHA-256 88459bea210f28e0b5faf0685b5eb91caf0e356492df047b79646320ee188994); ffmpeg atrim=start=0.575:end=0.944,asetpts=PTS-STARTPTS,highpass=f=115,lowpass=f=4200,volume=2dB,afade=t=in:st=0:d=0.003,afade=t=out:st=0.2870:d=0.082,apad=whole_dur=0.369; mono PCM16/44.1 kHz.",
+      "output_sha256": "ffd6b03cf6391de0b58c9184086e785503e5337cc9aa4a314e3b45aa70547a95"
     },
     "sfx_ink_move.wav": {
-      "provenance": "sample_derived_mix",
+      "provenance": "field_recording",
       "sources": [
         {
           "pack": "owlish_cc0",
@@ -3734,12 +3726,8 @@
           "source_type": "field_recording"
         }
       ],
-      "transform": "sfx_page_turn.wav 0.16s + 0.095s; highpass=f=480,lowpass=f=3800; fades 0.007/0.034s",
-      "output_sha256": "1973da26d0176710bde620ff518227d2a06ad8fe4de46ee7c85f9491951b4219",
-      "derived_from": {
-        "file": "sfx_page_turn.wav",
-        "sha256": "cb524d4626a8699d8f4afd317f752034e8a6c44a7c2c9d08daa6d79a2f57c81d"
-      }
+      "transform": "Recorded master sfx_page_turn.wav (SHA-256 cb524d4626a8699d8f4afd317f752034e8a6c44a7c2c9d08daa6d79a2f57c81d); ffmpeg atrim=start=0.001:end=0.104,asetpts=PTS-STARTPTS,highpass=f=420,lowpass=f=5500,volume=-0.5dB,afade=t=in:st=0:d=0.001,afade=t=out:st=0.0750:d=0.028,apad=whole_dur=0.103; mono PCM16/44.1 kHz.",
+      "output_sha256": "d6d0e2f1cd0f96d5907f62bfcc00af36e40708090ca76c4f8ae6ca124727a54b"
     },
     "sfx_kettle_pour.wav": {
       "provenance": "field_recording",
@@ -3767,9 +3755,9 @@
       "transform": "recorded mono PCM16/44.1kHz master; ffmpeg highpass=f=300,lowpass=f=3200,volume=2dB",
       "derived_from": {
         "file": "sfx_keyboard_short.wav",
-        "sha256": "82a3c6e7b2865993554a4bd22692f854346d8d68a4dd79507d6196d0b0f8c8fc"
+        "sha256": "d63ff253fb845c254db874e1400334e08768c4221eccf60e1eccc0508c1fb85e"
       },
-      "output_sha256": "ac6fad0cc677556cb6574e48cae5396e135a7d999198edf2dc40202e71c87c81"
+      "output_sha256": "6d57bcc835d95f0dcb5018ca048d07b2262ac732c496fcadc27e1a3c2efeeea0"
     },
     "sfx_keyboard_short.wav": {
       "provenance": "object_recording",
@@ -3781,8 +3769,8 @@
           "source_type": "object_recording"
         }
       ],
-      "transform": "recorded one-shot edit; mono 44.1kHz; max 1.15s; RMS -24.0 dBFS",
-      "output_sha256": "82a3c6e7b2865993554a4bd22692f854346d8d68a4dd79507d6196d0b0f8c8fc"
+      "transform": "Recorded master sfx_keyboard_short.wav (SHA-256 82a3c6e7b2865993554a4bd22692f854346d8d68a4dd79507d6196d0b0f8c8fc); ffmpeg atrim=start=0.148:end=0.244,asetpts=PTS-STARTPTS,highpass=f=110,lowpass=f=8200,volume=2dB,afade=t=in:st=0:d=0.002,afade=t=out:st=0.0820:d=0.014,apad=whole_dur=0.2; mono PCM16/44.1 kHz.",
+      "output_sha256": "d63ff253fb845c254db874e1400334e08768c4221eccf60e1eccc0508c1fb85e"
     },
     "sfx_money_big.wav": {
       "provenance": "object_recording",
@@ -3902,17 +3890,17 @@
       "output_sha256": "88459bea210f28e0b5faf0685b5eb91caf0e356492df047b79646320ee188994"
     },
     "sfx_pen_write.wav": {
-      "provenance": "field_recording",
+      "provenance": "object_recording",
       "sources": [
         {
-          "pack": "owlish_cc0",
-          "original_file": "Paper/pencil-scratch-1.wav",
-          "sha256": "391d6c6bd63d4b0de754278993eca2bf0b2ece366c10d22cdcb22480b2ea2ad4",
-          "source_type": "field_recording"
+          "pack": "freesound_ballpoint_cc0",
+          "original_file": "461806_9681705-hq.mp3",
+          "sha256": "3db7418e0f61e629d38adf55e3c6b92e3892c0fd4df864cab2debfcbd43ec465",
+          "source_type": "object_recording"
         }
       ],
-      "transform": "recorded one-shot edit; mono 44.1kHz; max 0.82s; RMS -25.0 dBFS",
-      "output_sha256": "38fec358706e186036de1fa2b81826d96c6ada047d79bb334c99cd1b74d33061"
+      "transform": "Recorded master sfx_pen_ballpoint.wav (SHA-256 88459bea210f28e0b5faf0685b5eb91caf0e356492df047b79646320ee188994); ffmpeg atrim=start=0.335:end=0.562,asetpts=PTS-STARTPTS,highpass=f=140,lowpass=f=6200,volume=3dB,afade=t=in:st=0:d=0.005,afade=t=out:st=0.1960:d=0.031,apad=whole_dur=0.227; mono PCM16/44.1 kHz.",
+      "output_sha256": "38709d3c08039fe86648d43dbfae3ae0f0ce41f6dcb4b21dfbbbc74968404b40"
     },
     "sfx_phone_notification.wav": {
       "provenance": "field_recording",
@@ -3924,8 +3912,8 @@
           "source_type": "field_recording"
         }
       ],
-      "transform": "recorded one-shot edit; mono 44.1kHz; max 0.75s; RMS -25.0 dBFS",
-      "output_sha256": "b1af4198a2c00c58ba3d24d0d83a17cc5472a316739e0229c8e8fbfcec7b43c9"
+      "transform": "Recorded master sfx_phone_notification.wav (SHA-256 b1af4198a2c00c58ba3d24d0d83a17cc5472a316739e0229c8e8fbfcec7b43c9); ffmpeg atrim=start=0.06:end=0.27,asetpts=PTS-STARTPTS,highpass=f=380,lowpass=f=3800,volume=-2dB,afade=t=in:st=0:d=0.01,afade=t=out:st=0.1660:d=0.044,apad=whole_dur=0.21; mono PCM16/44.1 kHz.",
+      "output_sha256": "0a7e5f9de6bf80b2f756954a7d215d90274ec21f8dc4a967befa5c79544fa8fa"
     },
     "sfx_phone_vibrate.wav": {
       "provenance": "field_recording",
@@ -4027,8 +4015,8 @@
           "source_type": "object_recording"
         }
       ],
-      "transform": "recorded one-shot edit; mono 44.1kHz; max 0.44s; RMS -25.0 dBFS",
-      "output_sha256": "8027c2b74047f19d38d3a2e135355ad59861cdf4d3074e255552dcc405419e0b"
+      "transform": "Recorded master sfx_register_scan.wav (SHA-256 8027c2b74047f19d38d3a2e135355ad59861cdf4d3074e255552dcc405419e0b); ffmpeg atrim=start=0.064:end=0.324,asetpts=PTS-STARTPTS,highpass=f=180,lowpass=f=8500,volume=0.5dB,afade=t=in:st=0:d=0.004,afade=t=out:st=0.2420:d=0.018,apad=whole_dur=0.26; mono PCM16/44.1 kHz.",
+      "output_sha256": "05f5bfb38fa69dbdfe876e16458ad32e1919c9953b3b0617a2a16a110df0779f"
     },
     "sfx_result_human.wav": {
       "provenance": "field_recording",

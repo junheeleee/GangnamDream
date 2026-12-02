@@ -327,6 +327,8 @@ PLAYTEST_REPORT_EXIT=$?
 
 echo "──────────────────────────────────────────"
 echo "● 장편 서사 연속성·챕터 밀도·고립 단편 장부"
+python3 tools/experience_grammar_check.py
+python3 tools/experience_grammar_check.py --self-test
 python3 tools/narrative_continuity_audit.py
 NARRATIVE_CONTINUITY_EXIT=$?
 

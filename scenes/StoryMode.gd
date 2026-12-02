@@ -357,6 +357,8 @@ var _audio_bgm_slider: HSlider = null
 var _audio_sfx_slider: HSlider = null
 var _audio_vibration_toggle: CheckButton = null
 var _audio_vibration_slider: HSlider = null
+var _simplify_toggle: CheckButton = null
+var _simplified_press := false
 var _audio_reduce_motion_toggle: CheckButton = null
 var _story_text_size: String = STORY_TEXT_SIZE_DEFAULT
 var _story_text_size_buttons: Dictionary = {}
@@ -375,31 +377,15 @@ var _choice_countdown_row: HBoxContainer = null
 var _choice_countdown_bar: ProgressBar = null
 ## Living-scene layer and held decisions (Claude prototype 2026-12-01).
 const STORY_PRESENCE := preload("res://scenes/fx/StoryPresence.gd")
-## A decision that is acted, not clicked: hold confirm (mouse, Enter, South).
-## A float holds every choice; a dictionary holds only the named indices.
-const HOLD_CHOICE_SECONDS := {
-	"arc_temptation_01": 1.6,
-	"arc_temptation_fallout": 1.8,
-	"cafe_listen_01": {0: 1.3},
-}
+const HANDS_ON_STRINGS: JSON = preload("res://locale/hands_on.json")
+const HANDS_ON_BEATS: JSON = preload("res://content/meta/hands_on_beats.json")
 var _story_presence: Control = null
 ## Hands-on beats that open after a result's last page (ORDER-843).
 const PIN_PAD_BEAT := preload("res://scenes/fx/PinPadBeat.gd")
-const INTERACTION_AFTER_RESULT := {"story_last_payment_wait": "pin_transfer"}
 const TRACE_WRITE_BEAT := preload("res://scenes/fx/TraceWriteBeat.gd")
-const INTERACTION_BEFORE_CHOICES := {"story_prologue_goal": "trace_goal"}
-## Beats that perform the chosen act before its result is narrated.
-const INTERACTION_ON_RESULT_START := {
-	"arc_temptation_01": {1: "pin_send"},
-	"story_prologue_meal": {0: "scan_kimbap"},
-	"arc_temptation_fallout": {0: "sign_return"},
-	"v2_hanbit_offer_message": {0: "type_reply", 1: "type_reply"},
-}
+const FEED_BEAT := preload("res://scenes/fx/FeedBeat.gd")
 const SCAN_BEAT := preload("res://scenes/fx/ScanBeat.gd")
 const TYPE_REPLY_BEAT := preload("res://scenes/fx/TypeReplyBeat.gd")
-## The four digits typed at the bank counter. Read back when the same PIN is
-## sent to the account renter (ORDER-843 I1 → I5).
-const PLAYER_PIN_FLAG := "player_pin"
 var _interaction_before_choices_done := ""
 var _interaction_beat: Control = null
 var _hold_tween: Tween = null
@@ -1498,6 +1484,14 @@ func _create_story_settings_popup(focus_key: String, play_open_sound: bool) -> v
 			_configure_living_scene(),
 		"reduce_motion_control")
 
+	_simplify_toggle = _add_story_toggle_row(
+		column,
+		_hands_on_text("hands_on.simplify.label"),
+		_hands_on_text("hands_on.simplify.hint"),
+		bool(SaveManager.get_setting("simplify_hands_on", false)),
+		func(on: bool): SaveManager.set_setting("simplify_hands_on", on),
+		"simplify_hands_on_control")
+
 	var save_load_button := Button.new()
 	save_load_button.text = _tr("저장 / 불러오기  ›", "Save / Load  ›")
 	save_load_button.custom_minimum_size = Vector2(0, 36)
@@ -1658,8 +1652,10 @@ func _wire_story_settings_focus(
 	_audio_vibration_toggle.focus_neighbor_top = _audio_sfx_slider.get_path()
 	_audio_vibration_slider.focus_neighbor_top = _audio_vibration_toggle.get_path()
 	_audio_vibration_slider.focus_neighbor_bottom = _audio_reduce_motion_toggle.get_path()
-	_audio_reduce_motion_toggle.focus_neighbor_bottom = save_load_button.get_path()
-	save_load_button.focus_neighbor_top = _audio_reduce_motion_toggle.get_path()
+	_audio_reduce_motion_toggle.focus_neighbor_bottom = _simplify_toggle.get_path()
+	_simplify_toggle.focus_neighbor_top = _audio_reduce_motion_toggle.get_path()
+	_simplify_toggle.focus_neighbor_bottom = save_load_button.get_path()
+	save_load_button.focus_neighbor_top = _simplify_toggle.get_path()
 	save_load_button.focus_neighbor_bottom = close_button.get_path()
 	close_button.focus_neighbor_top = save_load_button.get_path()
 	close_button.focus_neighbor_bottom = text_buttons[0].get_path()
@@ -1685,6 +1681,7 @@ func _story_settings_focus_control(
 			return _audio_vibration_slider \
 					if AudioManager.vibration_enabled() else _audio_vibration_toggle
 		"motion": return _audio_reduce_motion_toggle
+		"simplify": return _simplify_toggle
 		"save": return save_load_button
 		"close": return close_button
 	return _story_text_size_buttons.get(_story_text_size) as Control
@@ -1806,6 +1803,7 @@ func _close_audio_settings() -> void:
 	_audio_sfx_slider = null
 	_audio_vibration_toggle = null
 	_audio_vibration_slider = null
+	_simplify_toggle = null
 	_audio_reduce_motion_toggle = null
 	_story_text_size_buttons.clear()
 	_story_text_speed_buttons.clear()
@@ -2181,6 +2179,7 @@ func _rebuild_story_settings_popup(focus_key: String) -> void:
 	_audio_sfx_slider = null
 	_audio_vibration_toggle = null
 	_audio_vibration_slider = null
+	_simplify_toggle = null
 	_audio_reduce_motion_toggle = null
 	_story_text_size_buttons.clear()
 	_story_text_speed_buttons.clear()
@@ -2203,6 +2202,7 @@ func _replace_story_popup_with_save_page() -> void:
 		_audio_sfx_slider = null
 		_audio_vibration_toggle = null
 		_audio_vibration_slider = null
+		_simplify_toggle = null
 		_audio_reduce_motion_toggle = null
 		_story_text_size_buttons.clear()
 		_story_text_speed_buttons.clear()
@@ -6702,6 +6702,14 @@ func _is_w192_door_result() -> bool:
 func _apply_authored_result_location(play_cut_cue: bool = false) -> void:
 	var background_id := _w8_result_background_for_page(_para_index)
 	var event_id := str(_current.get("id", ""))
+	if _pending_after_result:
+		var held := _hands_on_rule(event_id, "before_choices", _pending_result_choice_index, true)
+		var insert := str(held.get("params", {}).get("result_art", ""))
+		if not insert.is_empty():
+			_bg_img.texture = load(insert)
+			if is_instance_valid(_story_presence):
+				_story_presence.configure("")
+			return
 	if event_id == W174_FATHER_NUMBER:
 		_sync_w174_tunnel_panes()
 		return
@@ -8143,7 +8151,8 @@ func _configure_living_scene(event_override: Dictionary = {}) -> void:
 	if is_instance_valid(_story_presence):
 		# Light and air belong to a room photograph, never to a CG or an insert.
 		_story_presence.configure(
-			"" if not _event_cg_id.is_empty() else _event_background_id)
+			"" if not _event_cg_id.is_empty() else _event_background_id,
+			event_override.get("tags", _current.get("tags", [])))
 	if not is_instance_valid(_living_scene):
 		return
 	if (_full_w19_reunion or _is_w53_network_scene() or _is_w57_medication_scene() \
@@ -9423,6 +9432,30 @@ func _on_advance():
 			_show_choices()
 
 # ── 컨트롤러 입력 ─────────────────────────────────────────────
+func _hands_on_text(key: String) -> String:
+	return str(HANDS_ON_STRINGS.data.get(key, {}).get(LocaleManager.language, ""))
+
+
+func _input(event: InputEvent) -> void:
+	# Intercept confirmation before the focused keypad button or writing surface
+	# owns it. Consume its release too, even if completing reveals choices.
+	var primary := event.is_action("ui_accept")
+	if event is InputEventMouseButton:
+		primary = event.button_index == MOUSE_BUTTON_LEFT
+	elif event is InputEventScreenTouch:
+		primary = true
+	if not primary:
+		return
+	if _simplified_press and not event.is_pressed():
+		_simplified_press = false
+		get_viewport().set_input_as_handled()
+	elif is_instance_valid(_interaction_beat) and event.is_pressed() and not event.is_echo() \
+			and bool(SaveManager.get_setting("simplify_hands_on", false)):
+		_simplified_press = true
+		get_viewport().set_input_as_handled()
+		_interaction_beat.call("auto_complete")
+
+
 func _unhandled_input(event: InputEvent):
 	if event.is_action_released("ui_accept"):
 		_reset_advance_hold()
@@ -9932,11 +9965,23 @@ func _make_choice_button(text: String, idx: int, display_num: int = -1,
 	return btn
 
 
+func _hands_on_rule(event_id: String, hook: String, choice_index := -1, hold := false) -> Dictionary:
+	for row: Dictionary in HANDS_ON_BEATS.data:
+		if row.event_id != event_id and not event_id in row.get("variants", []):
+			continue
+		if row.hook != hook or (row.kind == "hold") != hold:
+			continue
+		if row.choices.is_empty():
+			return row
+		for index in row.choices:
+			if int(index) == choice_index:
+				return row
+	return {}
+
+
 func _hold_choice_seconds(event_id: String, index: int) -> float:
-	var rule: Variant = HOLD_CHOICE_SECONDS.get(event_id, 0.0)
-	if rule is Dictionary:
-		return float((rule as Dictionary).get(index, 0.0))
-	return float(rule)
+	var row := _hands_on_rule(event_id, "before_choices", index, true)
+	return float(row.get("params", {}).get("seconds", 0.0))
 
 
 ## Held decision: the ink underline crosses the choice while the camera leans
@@ -9964,6 +10009,9 @@ func _arm_hold_choice(btn: Button, idx: int, seconds: float) -> void:
 func _on_hold_choice_down(btn: Button, idx: int, seconds: float) -> void:
 	if _transitioning or _story_scene_transition_active or _pending_after_result \
 			or not _showing_choices:
+		return
+	if bool(SaveManager.get_setting("simplify_hands_on", false)):
+		_on_choice(idx)
 		return
 	_cancel_hold_choice_tween()
 	var ink := btn.get_node_or_null("HoldInk") as ColorRect
@@ -10343,19 +10391,39 @@ func _on_choice(idx: int):
 	else:
 		_after_result()
 
+func _mount_hands_on(beat: Control, params: Dictionary) -> void:
+	var backdrop := str(params.get("backdrop_path", ""))
+	beat.set_meta("hands_on_backdrop", not backdrop.is_empty())
+	for property in ["font_path", "item_path", "backdrop_path"]:
+		if params.has(property) and property in beat:
+			beat.set(property, params[property])
+	_interaction_beat = beat
+	add_child(beat)
+	if not backdrop.is_empty() and not "backdrop_path" in beat and beat.get_script() != FEED_BEAT:
+		var art := TextureRect.new()
+		art.texture = load(backdrop)
+		art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		art.stretch_mode = TextureRect.STRETCH_SCALE
+		art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		beat.add_child(art)
+		beat.move_child(art, 1)
+
+
 func _after_result_or_beat() -> void:
-	var kind := str(INTERACTION_AFTER_RESULT.get(str(_current.get("id", "")), ""))
+	var rule: Dictionary = _hands_on_rule(str(_current.get("id", "")), "after_result", _pending_result_choice_index)
+	var kind := str(rule.get("kind", ""))
 	if kind.is_empty() or _read_only_replay or is_instance_valid(_interaction_beat):
 		_after_result()
 		return
 	match kind:
-		"pin_transfer":
+		"pin":
 			var pad: Control = PIN_PAD_BEAT.new()
 			pad.name = "PinPadBeat"
+			pad.set_meta("write_flag", rule.params.write_flag)
 			pad.set("balance_after", float(GameState.money))
 			pad.connect("completed", _on_interaction_beat_completed)
-			_interaction_beat = pad
-			add_child(pad)
+			_mount_hands_on(pad, rule.params)
 		_:
 			_after_result()
 
@@ -10364,86 +10432,146 @@ func _after_result_or_beat() -> void:
 ## choices open. Returns true while it owns the screen.
 func _open_interaction_before_choices() -> bool:
 	var event_id := str(_current.get("id", ""))
-	var kind := str(INTERACTION_BEFORE_CHOICES.get(event_id, ""))
-	if kind.is_empty() or _read_only_replay or is_instance_valid(_interaction_beat) \
+	var rule := _hands_on_rule(event_id, "before_choices")
+	if rule.is_empty() or _read_only_replay or is_instance_valid(_interaction_beat) \
 			or _interaction_before_choices_done == event_id:
 		return false
-	match kind:
-		"trace_goal":
-			var trace: Control = TRACE_WRITE_BEAT.new()
-			trace.name = "TraceWriteBeat"
-			trace.set("line_text", LocaleManager.ui("5년. 30억.", "Five years. Three billion won."))
-			trace.connect("completed", func(_text: Variant) -> void:
-				if is_instance_valid(_interaction_beat):
-					_interaction_beat.queue_free()
-				_interaction_beat = null
-				_interaction_before_choices_done = event_id
-				_show_choices())
-			_interaction_beat = trace
-			add_child(trace)
-			return true
-	return false
+	var beat: Control
+	match rule.kind:
+		"trace":
+			beat = TRACE_WRITE_BEAT.new()
+			beat.name = "TraceWriteBeat"
+			beat.set("line_text", LocaleManager.ui("5년. 30억.", "Five years. Three billion won."))
+		"feed":
+			beat = FEED_BEAT.new()
+			beat.set("params", rule.params)
+		_:
+			return false
+	beat.connect("completed", _finish_before_choices.bind(event_id))
+	_mount_hands_on(beat, rule.params)
+	return true
+
+
+func _finish_before_choices(_value: Variant, event_id: String) -> void:
+	_interaction_beat.queue_free()
+	_interaction_beat = null
+	_interaction_before_choices_done = event_id
+	_show_choices()
 
 
 func _on_interaction_beat_completed(value: Variant) -> void:
 	if is_instance_valid(_interaction_beat):
 		if str(_interaction_beat.get("mode")) == "transfer" and not _read_only_replay:
-			GameState.flags[PLAYER_PIN_FLAG] = str(value)
+			GameState.flags[str(_interaction_beat.get_meta("write_flag"))] = str(value)
 		_interaction_beat.queue_free()
 	_interaction_beat = null
 	_after_result()
 
 
+func _year_journal_line() -> String:
+	# Reuse the actual choice recorded during this year, rendered from the
+	# active locale. The year-close action itself is already the newest row.
+	var first_turn := maxi(1, GameState.turn - 47)
+	for i in range(GameState.event_log.size() - 2, -1, -1):
+		var entry: Dictionary = GameState.event_log[i]
+		if int(entry.get("turn", 0)) < first_turn:
+			break
+		var recorded: Dictionary = DataRegistry.find_event(str(entry.get("event_id", "")))
+		var choices: Array = recorded.get("choices", [])
+		var index := int(entry.get("choice_index", -1))
+		if index >= 0 and index < choices.size():
+			return _fmt(str(choices[index].get("text", "")))
+	return ""
+
+
+func _quoted_reply(choice: Dictionary) -> String:
+	var text: String = _fmt(str(choice.get("result_text", "")))
+	var pairs := {"“": "”", "‘": "’", "「": "」", "『": "』", "\"": "\""}
+	var start := text.length()
+	var end := -1
+	for opener in pairs:
+		var left := text.find(opener)
+		if left >= 0 and left < start:
+			var right := text.find(pairs[opener], left + 1)
+			if right > left + 1:
+				start = left
+				end = right
+	return text.substr(start + 1, end - start - 1) if end > start else ""
+
+
 func _open_interaction_on_result_start(event_id: String, choice_index: int) -> bool:
-	var rule: Variant = INTERACTION_ON_RESULT_START.get(event_id, {})
-	if not (rule is Dictionary) or _read_only_replay or is_instance_valid(_interaction_beat):
+	var rule := _hands_on_rule(event_id, "result_start", choice_index)
+	if rule.is_empty() or _read_only_replay or is_instance_valid(_interaction_beat):
 		return false
-	var kind := str((rule as Dictionary).get(choice_index, ""))
+	var kind := str(rule.kind)
 	match kind:
-		"pin_send":
+		"trace":
+			var journal := TRACE_WRITE_BEAT.new()
+			if rule.params.get("source") == "net_assets":
+				journal.caption = LocaleManager.ui("5년. 30억.", "Five years. Three billion won.")
+				journal.line_text = LocaleManager.format_money(GameState.get_total_asset_value())
+			else:
+				journal.line_text = _year_journal_line()
+			if journal.line_text.is_empty():
+				journal.free()
+				return false
+			journal.completed.connect(_finish_result_start_beat)
+			_mount_hands_on(journal, rule.params)
+			return true
+		"feed":
+			var feed := FEED_BEAT.new()
+			feed.params = rule.params
+			feed.completed.connect(_finish_result_start_beat)
+			_mount_hands_on(feed, rule.params)
+			return true
+		"pin":
 			var pad: Control = PIN_PAD_BEAT.new()
 			pad.name = "PinSendBeat"
-			pad.set("mode", "send")
-			pad.set("expected_pin", str(GameState.flags.get(PLAYER_PIN_FLAG, "")))
-			pad.set("prompt_text", LocaleManager.ui("비밀번호를 보내세요", "Send the PIN"))
-			pad.set("wrong_reply", LocaleManager.ui("“틀렸는데요. 본인 거요.”", "“That’s wrong. Your own.”"))
+			pad.set("mode", str(rule.params.get("mode", "send")))
+			pad.set("balance_after", float(GameState.money))
+			pad.set("expected_pin", str(GameState.flags.get(str(rule.params.read_flag), "")))
+			if rule.params.get("mode", "send") == "send":
+				pad.set("prompt_text", LocaleManager.ui("비밀번호를 보내세요", "Send the PIN"))
+				pad.set("wrong_reply", LocaleManager.ui("“틀렸는데요. 본인 거요.”", "“That’s wrong. Your own.”"))
+			else:
+				pad.set("wrong_reply", _hands_on_text(str(rule.params.get("wrong_reply_key", ""))))
 			pad.connect("completed", _finish_result_start_beat)
-			_interaction_beat = pad
-			add_child(pad)
+			_mount_hands_on(pad, rule.params)
 			return true
-		"scan_kimbap":
+		"scan":
 			var scan: Control = SCAN_BEAT.new()
 			scan.name = "ScanBeat"
 			scan.set("item_label", LocaleManager.ui("참치마요 삼각김밥", "Tuna-mayo rice ball"))
-			scan.set("price", 1200.0)
+			scan.set("price", float(rule.params.price))
 			scan.connect("completed", _finish_result_start_beat)
-			_interaction_beat = scan
-			add_child(scan)
+			_mount_hands_on(scan, rule.params)
 			return true
-		"sign_return":
+		"sign":
 			var sign: Control = TRACE_WRITE_BEAT.new()
 			sign.name = "SignBeat"
-			sign.set("caption", LocaleManager.ui("반환 동의서 · 서명", "Return consent form · Signature"))
+			if rule.params.get("caption") == "return_form":
+				sign.set("caption", LocaleManager.ui("반환 동의서 · 서명", "Return consent form · Signature"))
 			sign.set("line_text", _fmt("{name}"))
 			sign.connect("completed", _finish_result_start_beat)
-			_interaction_beat = sign
-			add_child(sign)
+			_mount_hands_on(sign, rule.params)
 			return true
-		"type_reply":
+		"type":
 			var choices: Array = _current.get("choices", [])
 			var line := ""
 			if choice_index >= 0 and choice_index < choices.size():
 				line = _fmt(str((choices[choice_index] as Dictionary).get("text", "")))
 			line = line.strip_edges().trim_prefix("“").trim_suffix("”").trim_prefix("\"").trim_suffix("\"")
+			if rule.params.get("source") == "result_quote" and choice_index >= 0 and choice_index < choices.size():
+				line = _quoted_reply(choices[choice_index])
 			if line.is_empty():
 				return false
 			var reply: Control = TYPE_REPLY_BEAT.new()
 			reply.name = "TypeReplyBeat"
 			reply.set("reply_text", line)
-			reply.set("header_text", LocaleManager.ui("한빛유통 채용팀", "Hanbit Distribution Recruiting"))
+			if rule.params.get("header") == "hanbit":
+				reply.set("header_text", LocaleManager.ui("한빛유통 채용팀", "Hanbit Distribution Recruiting"))
 			reply.connect("completed", _finish_result_start_beat)
-			_interaction_beat = reply
-			add_child(reply)
+			_mount_hands_on(reply, rule.params)
 			return true
 	return false
 

@@ -4,49 +4,7 @@ extends Control
 ## every camera push, drift and fade of that image. Positions are in the
 ## background texture's UV space and survive any window size.
 ##
-## Prototype (Claude, 2026-12-01). Presets are keyed by background id, so a
-## preset written once applies to every scene drawn on that room.
-
-const PRESETS := {
-	"goshiwon_room": {
-		# Desk lamp bulb and its pool on the desk; the phone lies by the charger.
-		"lamp": {"uv": Vector2(0.773, 0.628), "radius": 250.0,
-			"color": Color("#f0d18a"), "alpha": 0.30},
-		"pool": {"uv": Vector2(0.735, 0.835), "radius": 210.0,
-			"color": Color("#f0d2a0"), "alpha": 0.16},
-		"dust": {"uv": Vector2(0.755, 0.735), "extent": Vector2(70.0, 80.0)},
-		# The phone lies below the dialogue panel; its light spills up onto the
-		# charger and wall, which stay visible above the panel.
-		"phone": {"uv": Vector2(0.79, 0.79), "radius": 190.0,
-			"color": Color("#8fc7ff"), "alpha": 0.75},
-	},
-	"cafe": {
-		"lamp": {"uv": Vector2(0.512, 0.16), "radius": 150.0,
-			"color": Color("#f0d18a"), "alpha": 0.22},
-		"rain": [{"uv": Vector2(0.735, 0.33), "extent": Vector2(300.0, 230.0), "amount": 70}],
-	},
-	"convenience_night": {
-		"tubes": [
-			{"uv": Vector2(0.086, 0.36), "radius": 170.0, "color": Color(0.86, 0.93, 1.0), "alpha": 0.16},
-			{"uv": Vector2(0.25, 0.08), "radius": 140.0, "color": Color(0.86, 0.93, 1.0), "alpha": 0.14,
-				"flicker": true},
-		],
-		"rain": [{"uv": Vector2(0.78, 0.38), "extent": Vector2(270.0, 270.0), "amount": 80}],
-	},
-	"realestate_office": {
-		"tubes": [
-			{"uv": Vector2(0.555, 0.03), "radius": 170.0, "color": Color(0.86, 0.93, 1.0), "alpha": 0.15,
-				"flicker": true},
-		],
-		"rain": [{"uv": Vector2(0.76, 0.30), "extent": Vector2(240.0, 200.0), "amount": 60}],
-	},
-	"street_rainy": {
-		"lamp": {"uv": Vector2(0.223, 0.318), "radius": 140.0,
-			"color": Color("#f0d18a"), "alpha": 0.26},
-		"rain": [{"uv": Vector2(0.5, 0.45), "extent": Vector2(660.0, 380.0), "amount": 240,
-			"alpha": 0.36, "length": 38}],
-	},
-}
+const SCENES: JSON = preload("res://content/meta/scene_presence.json")
 
 var _preset: Dictionary = {}
 var _lamp: TextureRect = null
@@ -64,31 +22,43 @@ func _ready() -> void:
 	resized.connect(_layout)
 
 
-func configure(background_id: String) -> void:
+func configure(background_id: String, tags: Array = []) -> void:
 	_clear()
-	_preset = PRESETS.get(background_id, {})
-	visible = not _preset.is_empty()
-	if _preset.is_empty():
-		return
-	if _preset.has("lamp"):
-		_lamp = _glow(_preset["lamp"])
-	if _preset.has("pool"):
-		_pool = _glow(_preset["pool"])
-	if _preset.has("phone"):
-		_phone = _glow(_preset["phone"])
+	_preset = SCENES.data.get(ImageRegistry.resolve_contextual_background_id(background_id), {})
+	for spec in _preset.get("lights", []):
+		match spec.role:
+			"lamp": _lamp = _glow(spec)
+			"pool": _pool = _glow(spec)
+			"tube": _tubes.append(_glow(spec))
+	if _preset.get("phone") is Dictionary:
+		_phone = _glow(_preset.phone)
 		_phone.modulate.a = 0.0
-	if _preset.has("dust"):
-		_dust = _make_dust(_preset["dust"])
-	for tube_spec in _preset.get("tubes", []):
-		_tubes.append(_glow(tube_spec))
-	for rain_spec in _preset.get("rain", []):
-		_make_rain(rain_spec)
+	if _preset.get("dust") is Dictionary:
+		_dust = _make_dust(_preset.dust)
+	if background_id.contains("_rainy") or "rain" in tags or "rainy" in tags:
+		for spec in _preset.get("rain", []):
+			if _preset.space == "outdoor":
+				_make_rain(spec)
+			else:
+				for rect in _preset.window:
+					var pane := Control.new()
+					pane.clip_contents = true
+					pane.mouse_filter = Control.MOUSE_FILTER_IGNORE
+					pane.set_meta("window_uv", rect)
+					add_child(pane)
+					_make_rain(spec, pane)
+	visible = is_instance_valid(_lamp) or is_instance_valid(_pool) or is_instance_valid(_phone) \
+			or is_instance_valid(_dust) or not _tubes.is_empty() or not _preset.get("rain", []).is_empty()
 	_layout()
 	call_deferred("_layout")
 
 
 func has_preset() -> bool:
-	return not _preset.is_empty()
+	return visible
+
+
+func _vector(values: Array) -> Vector2:
+	return Vector2(float(values[0]), float(values[1]))
 
 
 ## The phone on the desk lights up with each vibration of a paragraph cue.
@@ -111,7 +81,7 @@ func _process(delta: float) -> void:
 	_time += delta
 	# The lamp breathes a little and catches the odd mains flicker.
 	if is_instance_valid(_lamp):
-		var base: float = float((_preset["lamp"] as Dictionary).get("alpha", 0.2))
+		var base: float = float((_lamp.get_meta("presence_spec") as Dictionary).get("alpha", 0.2))
 		var breathe := 0.92 + 0.08 * sin(_time * 0.8)
 		var flicker := 1.0 - 0.10 * maxf(0.0, sin(_time * 23.0) * sin(_time * 3.1) - 0.85) * 6.0
 		_lamp.modulate.a = base * breathe * flicker
@@ -129,12 +99,13 @@ func _process(delta: float) -> void:
 				level = 0.25
 		tube.modulate.a = tube_base * level
 	if is_instance_valid(_pool):
-		var pool_base: float = float((_preset["pool"] as Dictionary).get("alpha", 0.1))
+		var pool_base: float = float((_pool.get_meta("presence_spec") as Dictionary).get("alpha", 0.1))
 		_pool.modulate.a = pool_base * (0.94 + 0.06 * sin(_time * 0.8))
 
 
 func _clear() -> void:
 	for child in get_children():
+		child.hide()
 		child.queue_free()
 	_lamp = null
 	_pool = null
@@ -145,7 +116,7 @@ func _clear() -> void:
 
 func _glow(spec: Dictionary) -> TextureRect:
 	var gradient := Gradient.new()
-	var color: Color = spec.get("color", Color.WHITE)
+	var color: Color = Color(str(spec.get("color", "#ffffff")))
 	gradient.set_color(0, Color(color.r, color.g, color.b, 1.0))
 	gradient.set_color(1, Color(color.r, color.g, color.b, 0.0))
 	gradient.add_point(0.35, Color(color.r, color.g, color.b, 0.45))
@@ -176,7 +147,7 @@ func _make_dust(spec: Dictionary) -> CPUParticles2D:
 	dust.lifetime = 7.0
 	dust.preprocess = 7.0
 	dust.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
-	dust.emission_rect_extents = spec.get("extent", Vector2(60, 60))
+	dust.emission_rect_extents = _vector(spec.extent)
 	dust.direction = Vector2(0.3, -1.0)
 	dust.spread = 70.0
 	dust.gravity = Vector2(0.0, -1.5)
@@ -198,7 +169,7 @@ func _make_dust(spec: Dictionary) -> CPUParticles2D:
 	return dust
 
 
-func _make_rain(spec: Dictionary) -> CPUParticles2D:
+func _make_rain(spec: Dictionary, pane: Control = null) -> CPUParticles2D:
 	# A thin falling streak, brighter at its head.
 	var streak := Gradient.new()
 	streak.set_color(0, Color(1.0, 1.0, 1.0, 0.0))
@@ -215,7 +186,7 @@ func _make_rain(spec: Dictionary) -> CPUParticles2D:
 	rain.lifetime = 0.42
 	rain.preprocess = 0.5
 	rain.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
-	rain.emission_rect_extents = spec.get("extent", Vector2(200, 200))
+	rain.emission_rect_extents = _vector(spec.extent)
 	rain.direction = Vector2(0.08, 1.0)
 	rain.spread = 2.0
 	rain.gravity = Vector2.ZERO
@@ -231,7 +202,10 @@ func _make_rain(spec: Dictionary) -> CPUParticles2D:
 	additive.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 	rain.material = additive
 	rain.set_meta("presence_spec", spec)
-	add_child(rain)
+	if pane == null:
+		add_child(rain)
+	else:
+		pane.add_child(rain)
 	return rain
 
 
@@ -262,10 +236,21 @@ func _cover_scale() -> float:
 func _layout() -> void:
 	var cover := _cover_scale()
 	for child in get_children():
+		if child.has_meta("window_uv"):
+			var rect: Array = child.get_meta("window_uv")
+			var start := _uv_to_local(Vector2(rect[0], rect[1]))
+			var end := _uv_to_local(Vector2(rect[0] + rect[2], rect[1] + rect[3]))
+			child.position = start
+			child.size = end - start
+			var emitter := child.get_child(0) as CPUParticles2D
+			var rain_spec: Dictionary = emitter.get_meta("presence_spec")
+			emitter.position = _uv_to_local(_vector(rain_spec.uv)) - start
+			emitter.scale = Vector2(cover, cover)
+			continue
 		if not child.has_meta("presence_spec"):
 			continue
 		var spec: Dictionary = child.get_meta("presence_spec")
-		var center: Vector2 = _uv_to_local(spec.get("uv", Vector2(0.5, 0.5)))
+		var center: Vector2 = _uv_to_local(_vector(spec.uv))
 		if child is TextureRect:
 			var radius: float = float(spec.get("radius", 120.0)) * cover
 			(child as TextureRect).position = center - Vector2(radius, radius)

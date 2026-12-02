@@ -4,11 +4,15 @@
   "generated_from": [
     {
       "path": "res://assets/audio/AUDIO_SOURCE_MANIFEST.json",
-      "sha256": "13bdaf0c691c5a8586fbbfedb5bac6134a899379e98ccc278681cafcac765d8b"
+      "sha256": "a1d49f9ec852e993beaf8a632b112ce148eb82f99440b1f1825d95501e60a4c0"
     },
     {
       "path": "res://assets/fonts/FONT_LICENSE_LEDGER.md",
-      "sha256": "a42a11abb11cee3e146ddf2057e426b299a04b739ed22d07211081b4565f3b9d"
+      "sha256": "f2ed3af8f1774bcf4091845e191c40cdc02c834b885698fd905be92c9391e526"
+    },
+    {
+      "path": "res://assets/fonts/OFL-NanumPenScript.txt",
+      "sha256": "eeacf16032901d0ed0456876ec77b8f0fda6b3fecec7d972f8543eb602e6c30f"
     },
     {
       "path": "res://assets/fonts/OFL-NotoColorEmoji.txt",
@@ -98,6 +102,7 @@
       "res://assets/audio/AUDIO_SOURCE_MANIFEST.json"
     ],
     "package_license_copies": [
+      "res://assets/fonts/OFL-NanumPenScript.txt",
       "res://assets/fonts/OFL-NotoColorEmoji.txt",
       "res://assets/fonts/OFL-NotoSansJP.txt",
       "res://assets/fonts/OFL-NotoSansSC.txt",
@@ -113,8 +118,8 @@
   },
   "summary": {
     "component_entries": 1,
-    "font_families": 5,
-    "font_files": 8,
+    "font_families": 6,
+    "font_files": 9,
     "audio_sources": 25,
     "audio_assets": 154,
     "attribution_required_audio_sources": 1,
@@ -153,6 +158,24 @@
         "en": "Fonts"
       },
       "entries": [
+        {
+          "id": "font_nanum_pen",
+          "kind": "font_family",
+          "name": "Nanum Pen",
+          "version": "1.10",
+          "copyright": "Copyright © 2010 NHN Corporation. All rights reserved. Font designed by Sandoll Communications Inc.",
+          "provider": "NHN · Sandoll",
+          "license": "SIL Open Font License 1.1",
+          "source_url": "https://github.com/google/fonts/tree/f3b0b9a42e276e9c4d4eff27d77e7ccadc9fa973/ofl/nanumpenscript",
+          "license_text_path": "res://assets/fonts/OFL-NanumPenScript.txt",
+          "notice_status": "license_copy_required",
+          "roles": [
+            "손조작 한글·라틴 필기"
+          ],
+          "shipped_files": [
+            "res://assets/fonts/NanumPenScript-Regular.ttf"
+          ]
+        },
         {
           "id": "font_noto_color_emoji",
           "kind": "font_family",
@@ -311,10 +334,12 @@
           "source_type": "object_recording",
           "source_collection": "10_Writing.wav",
           "notice_status": "voluntary_credit",
-          "shipping_asset_count": 2,
+          "shipping_asset_count": 4,
           "shipping_assets": [
             "res://assets/audio/sfx_ink_confirm.wav",
-            "res://assets/audio/sfx_pen_ballpoint.wav"
+            "res://assets/audio/sfx_ink_decision.wav",
+            "res://assets/audio/sfx_pen_ballpoint.wav",
+            "res://assets/audio/sfx_pen_write.wav"
           ]
         },
         {
@@ -638,7 +663,7 @@
           "source_type": "field_recording",
           "source_collection": "Owlish Media Sound Effects",
           "notice_status": "voluntary_credit",
-          "shipping_asset_count": 26,
+          "shipping_asset_count": 24,
           "shipping_assets": [
             "res://assets/audio/amb_family_home.wav",
             "res://assets/audio/amb_goshiwon_room.wav",
@@ -655,12 +680,10 @@
             "res://assets/audio/sfx_document_stamp.wav",
             "res://assets/audio/sfx_event_new.wav",
             "res://assets/audio/sfx_footsteps_hall.wav",
-            "res://assets/audio/sfx_ink_decision.wav",
             "res://assets/audio/sfx_ink_move.wav",
             "res://assets/audio/sfx_kettle_pour.wav",
             "res://assets/audio/sfx_month.wav",
             "res://assets/audio/sfx_page_turn.wav",
-            "res://assets/audio/sfx_pen_write.wav",
             "res://assets/audio/sfx_phone_notification.wav",
             "res://assets/audio/sfx_phone_vibrate.wav",
             "res://assets/audio/sfx_result_human.wav",

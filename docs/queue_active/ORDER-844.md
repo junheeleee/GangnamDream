@@ -1,6 +1,6 @@
 # ORDER-844 — 본편 토대: 체험판 장치를 60개월 문법으로
 
-#### [ ] ORDER-844 · C6 · 본편 토대
+#### [~] ORDER-844 · C6 · 본편 토대
 
 사용자 지시 2026-12-01: "너는 틀만 잡으면서 일단 게임 전체 토대를 다져". 결정: [DECISIONS 2026-12-01](../DECISIONS.md).
 
@@ -102,18 +102,11 @@
 
 ## 작업 순서 (Codex)
 
-1. F1a·F1c: 등록부와 검사를 만든다. PR #62의 7곳을 동작 변경 없이 옮기고, 검사 자체 시험을 녹색으로 만든다.
-2. F1b: 장면 층 등록부와 실내 비 수리(843 지시 1 흡수). 상위 12개 배경을 채우고 나머지는 빈 행으로 둔다.
-3. 835 E5 4 자본 사다리를 구현하고, 1,000판 정책 측정을 돌린다.
-4. 843 체험판 패키징(이미지·효과음·RC·외부 5명). 새 장치는 전부 등록부 행으로 넣는다.
-5. F2 장 묶음: 2장 → 3장 → 4장 → 5장 순서로 간다. 묶음마다 5언어, 패드·마우스 녹화 1편, 검사 녹색을 확인한다. 1장 M11·M12는 4번과 함께 한다.
-6. [SYSTEMS_DESIGN](../SYSTEMS_DESIGN.md) 기준선 표를 같은 방법으로 다시 잰다.
-7. **엔딩 도달.** F4와 자본 사다리 뒤 [838](ORDER-838.md) D1 정책 런을 다시 돌린다. 목표는 SYSTEMS_DESIGN 기둥 5다.
-   - 엔딩 35개 중 28개 이상이 도달 가능하다.
-   - 한 엔딩이 35%를 넘지 않는다.
-   - 정책마다 다른 엔딩이 2개 이상 나온다.
-   - 직전 실측은 18판에서 5종, 최다 엔딩 44%였다.
-   - 막힌 엔딩은 새 엔딩을 만들지 않고 생산자 사건을 연결해 연다.
+1. F1a·F1c 손조작 등록부, 7곳 동작 보존, 전역 검사 자체 시험.
+2. F1b 장면 층 등록부와 카페·편의점·부동산 전후 녹화.
+3. 835 E5 4 정책 1,000판 → F4 → 체험판 패키징 → F2 장 묶음·838 D1 재측정.
+
+[단계별 실행 순서·엔딩 재측정 기준](../queue_archive/ORDER-844-SEQUENCE.md)
 
 ## 연속 실행 레인 (Claude, 2026-12-02 사용자 "코덱스를 미친듯이 굴려")
 
@@ -122,11 +115,11 @@
 | 레인 | 소유 파일 | 순서 |
 |---|---|---|
 | A 병합 | `tools/run_story_background_context_check.py`, `StoryPlaybackCheck`, `scenes/fx/*Beat.gd` | 843 지시 0의 남은 2건 → PR #62 병합 → main CI 녹색 |
-| B 토대 | `StoryMode.gd`, `StoryPresence.gd`, `content/meta/hands_on_beats.json`·`scene_presence.json`, `tools/experience_grammar_check.py` | A 병합 뒤 F1a → F1b(실내 비) → F1c → 843 "조작 단순화" 설정 → I4 SNS 피드 → F2 장 묶음(2→5장, 문구 키만 만들고 문장은 Claude) |
+| B 토대 [~] | `StoryMode.gd`, `StoryPresence.gd`, `content/meta/hands_on_beats.json`·`scene_presence.json`, `tools/experience_grammar_check.py` | A 병합 뒤 F1a → F1b(실내 비) → F1c → 843 "조작 단순화" 설정 → I4 SNS 피드 → F2 장 묶음(2→5장, 문구 키만 만들고 문장은 Claude) |
 | C 경제 | `systems/`, `GameState` 경제 함수, `tools/FullStoryPolicyRun.gd`, `BALANCE.md`, `event_lifecycle.json` | 835 E5 4 궤적표·조정 → F4 계약 실행 부동산→직장→창업 → 838 D1 엔딩 재측정 |
-| D 그림 | `assets/` 이미지·매니페스트 | 소품 근접컷 5장(F3) → 창 마스크 3장 → 843 P3 배경 4종 → OFL 손글씨 서체 |
-| E 소리 | `assets/audio/`, `AUDIO_SOURCE_*` | 843 P2 효과음 교체 목록. 손조작 동사별 실제 녹음 1개. Suno 최종 음악은 `[대기: 사용자가 완성본을 직접 플레이한 뒤 결정]`. 그때까지 기존 곡 유지 |
-| F 도구 | `tools/` 신규 파일만 | ① `tools/text_batch_apply.py`: Claude 글 배치용. 사건 id·선택 index·필드별 교체 표를 받아 5언어 원문을 문자열 단위로 바꾸고(서식 보존), 번역 영수증 갱신과 등급 지문 차이 보고까지 한 번에 한다. ② 현재 main에서 대표 2판의 주차별 노출 사건표를 다시 만든다(`queue_archive/ORDER-833-foreground-weeks.tsv` 형식). ③ 기존 실패 정리: `full_game_localization_self_test` 4건, `full_game_volume_audit` 기준선, ManualSaveCheck 환경 4건. 원인이 환경이면 검사에 환경 판정을 넣고, 제품이면 고친다. |
+| D 그림 [~] | `assets/` 이미지·매니페스트 | 소품 근접컷 5장(F3) → 창 마스크 3장 → 843 P3 배경 4종 → OFL 손글씨 서체 |
+| E 소리 [~] | `assets/audio/`, `AUDIO_SOURCE_*` | 843 P2 효과음 교체 목록. 손조작 동사별 실제 녹음 1개. Suno 최종 음악은 `[대기: 사용자가 완성본을 직접 플레이한 뒤 결정]`. 그때까지 기존 곡 유지 |
+| F 도구 [~] | `tools/` 신규 파일만 | ① `tools/text_batch_apply.py`: Claude 글 배치용. 사건 id·선택 index·필드별 교체 표를 받아 5언어 원문을 문자열 단위로 바꾸고(서식 보존), 번역 영수증 갱신과 등급 지문 차이 보고까지 한 번에 한다. ② 현재 main에서 대표 2판의 주차별 노출 사건표를 다시 만든다(`queue_archive/ORDER-833-foreground-weeks.tsv` 형식). ③ 기존 실패 정리: `full_game_localization_self_test` 4건, `full_game_volume_audit` 기준선, ManualSaveCheck 환경 4건. 원인이 환경이면 검사에 환경 판정을 넣고, 제품이면 고친다. |
 | G 빌드 | 빌드·상점 산출물 | A~E가 체험판 범위에서 끝나면 843 P4 RC(Win·mac·Linux) → Claude 출구 판정 → `[대기: 사용자 외부 시험]` |
 
 - 커밋 단위는 작게 쪼갠다. 레인 접두어를 붙인다(예: `B: F1a 등록부`). 푸시 전 필수 감사 3종은 매번 돌린다.
@@ -140,3 +133,31 @@
 4. F2 23행이 모두 재생된다. 행마다 5언어, 패드와 마우스로 한 번씩 녹화로 확인한다.
 5. 835 E5 4 목표 밴드가 1,000판 측정으로 확인된다.
 6. 5기둥 기준선을 다시 잰다. 숫자 통과를 재미 통과로 주장하지 않으며, 사람 플레이는 별도 게이트다.
+
+### 12-02 레인 실행 근거
+
+- D b12e4bb. 텍스처 17·서체 1 검증. P3 3장 승인.
+[E·F 실측](../queue_archive/ORDER-844-EF-EVIDENCE.md)
+
+### Codex 의견 (2026-12-02)
+
+- 근거. M39·41·42·45·46·48 지연 EXPAND 루트 6개가 author_only다.
+- 대안. 6경로 보류. 841 측정 뒤 재판정.
+- 비용. 진입이면 6경로 재현, 보류면 지도·수명 원장 동기화.
+
+- F1 fed2a9543. 배경 157, 실내 세 곳 전후 180프레임 비 1→0.
+
+### Codex 의견 (2026-12-02) · F4
+
+- 근거. M57 자기명의와 M60 타인 명의 동의가 충돌한다. [재현](../queue_archive/ORDER-844-C-F4-EVIDENCE.md) · [빈 원고 키](../queue_archive/ORDER-844-F4-draft-fields.json)
+- 대안. [대기: Claude의 자기명의 M60 원고·직장·창업 진입 사실 확정]
+- 비용. 경로별 5언어와 M59 거래·M60 결말 재검증.
+[B·D 구현·녹화·범위](../queue_archive/ORDER-844-B-D-EVIDENCE.md). [대기: Claude 마른 강남 원화 판정]
+
+### Codex 의견 (2026-12-02)
+
+- 근거. M29 선택 3개, M57 직장 3번 미서명, M60 일부 판본은 식사 선택이다.
+- 대안. M29 선택 전·M57 서명·M60 필기 확정.
+- 비용. 확정 행별 5언어·입력 2종 녹화.
+
+- [~] B: .github/workflows/ci.yml 정적 검사에서 체험 문법과 자체 시험을 매 PR에 실행한다.

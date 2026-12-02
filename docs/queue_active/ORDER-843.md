@@ -110,7 +110,7 @@ Claude 선행 작업: `scenes/fx/` 아래 공용 상호작용 위젯과 사건 �
    - `StoryPlaybackCheck.tscn`: CI(`817ee33f`)는 `ko/natural: fresh advance did not open only the authored choices`로 실패한다. 선택 전 손조작(`story_prologue_goal` 따라 쓰기)이 열린 동안 검사가 선택지만 기대한다. 검사는 손조작을 `auto_complete()`로 닫은 뒤 선택지를 확인한다. 로컬에서는 종료 시 "4 resources still in use"도 보였다. 손조작 부품(`scenes/fx/*Beat.gd`)이 닫힐 때 트윈·람다·그라데이션 텍스처 참조를 남기는지 확인하고 끊는다. 기대: 경고 0.
    - 기존 환경 전용 실패(ManualSaveCheck 4건, ChapterFour 전용 러너, 번역 자체 검사 4건)는 main과 같다.
 1. **[버그] 실내에 비가 내린다.** `scenes/fx/StoryPresence.gd`의 `cafe`·`convenience_night`·`realestate_office` 프리셋에서 `rain`을 뺀다(빗줄기 입자가 유리 안팎을 구분하지 못해 매장 안에 비가 오는 것처럼 보인다). 빛(펜던트·형광등)은 유지. 실내 비는 창 마스크(유리 영역만 흰색인 1280×800 이미지, 배경별 1장)를 만든 뒤 그 영역에만 다시 건다. 확인: 세 배경 정지 화면에서 실내 바닥·계산대·탁자 위 빗줄기 0. 사용자 발견(2026-12-01 "왜 매장 안에 비가 와").
-2. **PR #62 이어받기**: 병합 뒤 main에서 손조작 7곳을 패드로 한 번씩 진행(녹화 스크립트 예시는 이 오더 녹화 절차를 따른다). 문제는 고치고 기록.
+2. [G 입력 검수](../queue_archive/ORDER-843-G-INPUT.md). **PR #62 이어받기**: 병합 뒤 main에서 손조작 7곳을 패드로 한 번씩 진행·녹화. 문제는 고치고 기록.
 3. **"조작 단순화" 설정**: 설정 화면에 켬/끔. 켜면 길게 누르기·따라 쓰기·스캔·문자 입력이 확인 한 번으로 끝난다(`_on_advance`가 쓰는 `auto_complete()` 재사용). 저장·5언어 문자열.
 4. **P1 자산 8종 + P3 배경 4종 + 창 마스크 3장**(위 표). 받은 뒤 `backdrop_path`·`item_path`·`font_path`로 교체. 손글씨 서체는 OFL(예: 나눔손글씨 계열)만.
 5. **P2 효과음 우선 교체**: 키패드 누름·확인, 볼펜, 스캐너, 휴대폰 키 입력·전송, 결정음, UI 확정·이동.
@@ -120,12 +120,10 @@ Claude 선행 작업: `scenes/fx/` 아래 공용 상호작용 위젯과 사건 �
 
 녹화 절차: Movie Maker(`--write-movie … --fixed-fps 30`, `xvfb-run`, `--rendering-driver opengl3`)와 `Input.parse_input_event`의 패드 이벤트로 조작한다. 선택 타이머는 벽시계라 녹화 중에는 남은 시간을 영상 시간에 맞춘다.
 
-## Codex 의견 (날짜)
+[12월 2일 RC·상점 산출물](../queue_archive/ORDER-843-RC-20261202.md) · [패드·키보드 18회](../queue_archive/ORDER-843-G-INPUT.md). 조작 단순화의 표시 키 두 개는 Claude 인계.
 
 ### Codex 의견 (2026-12-02)
 
-- 근거: 손조작을 닫도록 검사만 고친 뒤 Godot 4.6.2의 격리된 전체 StoryPlaybackCheck가 156개 장면 조건·1,050쪽을 통과했다. verbose 표준 출력과 엔진 로그 모두 종료 시 리소스 경고 0건이었다.
-- 대안: 현재 재현에서 부품 수명 문제를 지목할 근거가 없어 Beat 스크립트 변경은 보류한다. 경고가 다시 나오면 verbose 로그의 잔존 리소스 경로로 소유자를 확인한다.
-- 비용: 검사 실행 1회. 제품 입력·애니메이션 경로를 변경할 때 드는 재검증을 피한다.
-
-- [~] A: Codex 2026-12-02. 24주 패드 경로가 프롤로그 따라 쓰기에서 정지한 실측에 따라 tools/ScreenshotQA.gd의 실제 입력 경로를 수리하고 KO 패드·EN 키보드를 검증한다.
+- 근거. 손조작을 닫은 전체 재생 검사 156조건·1,050쪽, 종료 경고 0.
+- 대안. 경고가 재현되면 verbose 로그로 잔존 리소스 소유자를 확인한다.
+- 비용. 제품 수명 변경 보류, 검사 한 번으로 확인.

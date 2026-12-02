@@ -384,7 +384,7 @@
 | Background | `assets/backgrounds/changwon_hospital_room_empty.png` | `changwon_hospital_room_empty` | 1280x800 | no | `2f6125ab80ed` | PASS-B | 아버지 별세 뒤 비워진 병상·정돈된 시트·IV 스탠드·창원 야경, 인물·시신·문자·로고 없음 확인. |
 | Background | `assets/backgrounds/cherry_blossom_path.png` | `cherry_blossom_path` | 1672x941 | no | `a721f10fb5a7` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
 | Background | `assets/backgrounds/chuseok_highway.png` | `chuseok_highway` | 1672x941 | no | `4ac567c34bdb` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
-| Background | `assets/backgrounds/community_center.png` | `community_center` | 1672x941 | no | `220622b0f60b` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
+| Background | `assets/backgrounds/demo_presence/community_center.jpg` | `community_center` | 1280x800 | no | `2eb5c0ac0eab` | PASS-B | Claude 844 원화 5절 채택. 현장·창·전경을 원본에서 대조했다. |
 | Background | `assets/backgrounds/company_dinner_restaurant.png` | `company_dinner_restaurant` | 1672x941 | no | `9471dbec617d` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
 | Background | `assets/backgrounds/concert_hall_night.png` | `concert_hall_night` | 1280x800 | no | `880d4b341eed` | PASS-B | 야간 콘서트 홀·무대/좌석/통로 원근, 식별 불가능한 관객/공연자 질감, 무상표·무문자와 하단 안전 크롭 확인. P1 마스터 아님. |
 | Background | `assets/backgrounds/convenience_store_exterior_first_snow.png` | `convenience_first_snow_exterior` | 1280x800 | no | `40bff4511687` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
@@ -394,7 +394,7 @@
 | Background | `assets/backgrounds/daeun_mother_home_dining_summer.png` | `daeun_mother_home_dining` | 1280x800 | no | `e7e916f7292f` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
 | Background | `assets/backgrounds/daeun_newlywed_home_night.png` | `daeun_newlywed_home` | 1280x800 | no | `92fd4356827a` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
 | Background | `assets/backgrounds/convenience_store_night_dry_v1.png` | `convenience_night_dry` | 1586x992 | no | `f95a01deb0b5` | PASS-B | 독립 원화: 냉장고·통로·계산대·문 배치 유지, 외부 빗방울/광택 없음, 인물·읽히는 상표 없음. |
-| Background | `assets/backgrounds/family_living_room.png` | `dad_house` | 1280x800 | no | `f9e2325b10f6` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
+| Background | `assets/backgrounds/demo_presence/dad_house.jpg` | `dad_house` | 1280x800 | no | `7ed06e53c4fc` | PASS-B | Claude 844 원화 5절 채택. 현장·창·전경을 원본에서 대조했다. |
 | Background | `assets/backgrounds/family_soup_restaurant_w167_v1.png` | `family_soup_restaurant_w167` | 1584x990 | no | `0c9307fcbbb2` | PASS-B | W167 입장만, 예약 인원·메뉴·식사 시점을 정하지 않은 식당과 동선. 실화면 별도. |
 | Background | `assets/backgrounds/changwon_family_stairwell_v1.png` | `changwon_family_stairwell` | 1280x800 | no | `f9df2d92fa5e` | PASS-B | 무인·실내 건조한 창원 계단. 등 돌린 뒤의 주관 시점만. |
 | Background | `assets/backgrounds/fine_dust_sky.png` | `fine_dust_sky` | 1672x941 | no | `760852144b1a` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
@@ -473,7 +473,7 @@
 | Background | `assets/backgrounds/saju_cafe.png` | `saju_cafe` | 1672x941 | no | `f7a1ec7fbcd1` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
 | Background | `assets/backgrounds/sangchul_private_dining.png` | `sangchul_private_dining` | 1280x800 | no | `101f90adb67f` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
 | Background | `assets/backgrounds/scalping_trading_room.png` | `scalping_room` | 1280x800 | no | `bdc205e3ad1b` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
-| Background | `assets/backgrounds/seoul_bus_stop_wallet.png` | `street_rainy_bus_stop_wallet` | 1280x800 | no | `445ce4fce87c` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
+| Background | `assets/backgrounds/demo_presence/street_rainy_bus_stop_wallet.jpg` | `street_rainy_bus_stop_wallet` | 1280x800 | no | `31949d3fb8fc` | PASS-B | Claude 844 원화 5절 채택. 현장·창·전경을 원본에서 대조했다. |
 | Background | `assets/backgrounds/seoul_bus_terminal_night.png` | `seoul_bus_terminal_night` | 1280x800 | no | `4d0fdbd04d29` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
 | Background | `assets/backgrounds/seoul_cold_snap_street.png` | `cold_snap_street` | 1280x800 | no | `9864aa265d41` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
 | Background | `assets/backgrounds/seoul_rainy_street.png` | `street_rainy` | 1280x800 | no | `6b4909a89eb3` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |

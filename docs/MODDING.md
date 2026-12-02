@@ -337,7 +337,6 @@ python3 tools/generate_mod_manifest.py --check
 | background | `changwon_station_arrival_gate` | `backgrounds/changwon_station_arrival_gate_v1.png` | 1584x990 |
 | background | `cherry_blossom_path` | `backgrounds/cherry_blossom_path.png` | 1672x941 |
 | background | `chuseok_highway` | `backgrounds/chuseok_highway.png` | 1672x941 |
-| background | `community_center` | `backgrounds/community_center.png` | 1672x941 |
 | background | `company_dinner_restaurant` | `backgrounds/company_dinner_restaurant.png` | 1672x941 |
 | background | `concert_hall_night` | `backgrounds/concert_hall_night.png` | 1280x800 |
 | background | `convenience_rear_comparison` | `backgrounds/convenience_rear_comparison_v1.png` | 1584x990 |
@@ -350,7 +349,9 @@ python3 tools/generate_mod_manifest.py --check
 | background | `convenience_night`, `convenience_store` | `backgrounds/convenience_store_night_v2.png` | 1280x800 |
 | background | `daeun_mother_home_dining` | `backgrounds/daeun_mother_home_dining_summer.png` | 1280x800 |
 | background | `daeun_newlywed_home` | `backgrounds/daeun_newlywed_home_night.png` | 1280x800 |
-| background | `dad_house` | `backgrounds/family_living_room.png` | 1280x800 |
+| background | `community_center` | `backgrounds/demo_presence/community_center.jpg` | 1280x800 |
+| background | `dad_house` | `backgrounds/demo_presence/dad_house.jpg` | 1280x800 |
+| background | `street_rainy_bus_stop_wallet` | `backgrounds/demo_presence/street_rainy_bus_stop_wallet.jpg` | 1280x800 |
 | background | `family_soup_restaurant_w167` | `backgrounds/family_soup_restaurant_w167_v1.png` | 1584x990 |
 | background | `finale_cafe_rear_papers` | `backgrounds/finale_cafe_rear_papers_v1.png` | 1584x990 |
 | background | `finale_intake_blue_pen` | `backgrounds/finale_intake_blue_pen_v1.png` | 1584x990 |
@@ -423,7 +424,6 @@ python3 tools/generate_mod_manifest.py --check
 | background | `sangchul_old_office_landing_w216` | `backgrounds/sangchul_old_office_landing_w216_v1.png` | 1584x990 |
 | background | `sangchul_private_dining` | `backgrounds/sangchul_private_dining.png` | 1280x800 |
 | background | `scalping_room` | `backgrounds/scalping_trading_room.png` | 1280x800 |
-| background | `street_rainy_bus_stop_wallet` | `backgrounds/seoul_bus_stop_wallet.png` | 1280x800 |
 | background | `seoul_bus_terminal_departure` | `backgrounds/seoul_bus_terminal_departure_v1.png` | 1584x990 |
 | background | `seoul_bus_terminal_night` | `backgrounds/seoul_bus_terminal_night.png` | 1280x800 |
 | background | `cold_snap_street` | `backgrounds/seoul_cold_snap_street.png` | 1280x800 |

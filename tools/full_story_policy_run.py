@@ -16,17 +16,22 @@ from __future__ import annotations
 
 import argparse
 import concurrent.futures
+import csv
 import gzip
 import hashlib
+import io
 import json
+import lzma
 import os
 import re
 import secrets
+import shutil
 import statistics
 import subprocess
 import sys
+import time
 from collections import Counter, defaultdict
-from contextlib import nullcontext
+from contextlib import contextmanager, nullcontext
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -223,8 +228,22 @@ def build_profiles(seeds: int, explore: float) -> dict:
             "profiles": rows}
 
 
-def profile_hash(profile_id: str) -> str:
-    data = PROFILES.read_bytes()
+LADDER_POLICIES = ("diligent", "gamble", "trade_index", "trade_cycle", "trade_meme_allin", "trade_mania_reader")
+
+
+def build_ladder_profiles(count: int) -> dict:
+    if count <= 0:
+        raise ValueError("sample count must be positive")
+    document = build_profiles((count + len(LADDER_POLICIES) - 1) // len(LADDER_POLICIES), 0.15)
+    profiles = {row["id"]: row for row in document["profiles"]}
+    document["profiles"] = [
+        profiles[f"{LADDER_POLICIES[i % len(LADDER_POLICIES)]}_s{i // len(LADDER_POLICIES) + 1:02d}"]
+        for i in range(count)]
+    return document
+
+
+def profile_hash(profile_id: str, profiles_path: Path = PROFILES) -> str:
+    data = profiles_path.read_bytes()
     return hashlib.sha256(data + b"\0" + profile_id.encode()).hexdigest()
 
 
@@ -233,8 +252,71 @@ def git(*args: str) -> str:
                           check=True).stdout.strip()
 
 
+
+@contextmanager
+def ladder_lock(folder: Path):
+    # Advisory OS locks are released even if the runner itself is killed.
+    with (folder / ".ladder.lock").open("a+b") as lock:
+        if os.name == "nt":
+            import msvcrt
+            lock.seek(0)
+            msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+        else:
+            import fcntl
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        yield
+
+
+def compress_ladder_trace(trace: Path) -> None:
+    compressed = trace.with_suffix(".jsonl.xz")
+    temporary = compressed.with_suffix(".xz.tmp")
+    with trace.open("rb") as source, lzma.open(temporary, "wb", preset=1) as dest:
+        shutil.copyfileobj(source, dest)
+    temporary.replace(compressed)
+    trace.unlink()
+
+
+def resume_ladder_profile(folder: Path, profile: str, commit: str, profiles: Path) -> bool:
+    trace = folder / (profile + ".jsonl.xz")
+    summary_path = folder / (profile + ".summary.json")
+    if summary_path.is_file():
+        try:
+            prior = json.loads(summary_path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            prior = {}
+        if prior.get("engine_verified") is True:
+            raw = folder / (profile + ".jsonl")
+            evidence = trace if trace.exists() else raw
+            opener = lzma.open if evidence == trace else open
+            with opener(evidence, "rb") as stream:
+                header = json.loads(stream.readline())
+            if (header.get("candidate_commit") != commit
+                    or header.get("profile_hash") != profile_hash(profile, profiles)):
+                raise ValueError(f"{profile}: different candidate or schedule")
+            result = read_trace(evidence)
+            log = (folder / (profile + ".log")).read_text(encoding="utf-8")
+            dirs = re.findall(r"^STORY_NAMEPLATE_PRE_AUTOLOAD_USER_DIR=(.+)$", log, re.MULTILINE)
+            if (len(dirs) == 1 and re.fullmatch(r"GangnamDream_StoryNameplateQA_[0-9a-f]{32}", Path(dirs[0]).name)
+                    and result["profile_id"] == profile and result["rhythm_trace_complete"]
+                    and not result["errors"] and result["trace_sha256"] == prior.get("trace_sha256")
+                    and engine_failure(folder, profile, Path(dirs[0]).name) is None):
+                if evidence == raw:
+                    compress_ladder_trace(raw)
+                return True
+            raise ValueError(f"{profile}: previously verified evidence no longer validates")
+    # Keep engine failures and interrupted runs for investigation before retrying the exact seed.
+    old_files = list(folder.glob(profile + ".*"))
+    if old_files:
+        attempt = folder / "attempts" / profile / secrets.token_hex(8)
+        attempt.mkdir(parents=True)
+        for old in old_files:
+            old.rename(attempt / old.name)
+    return False
+
+
 def run_one(profile_id: str, out_dir: Path, timeout: int,
-            capture_romance: bool = False) -> tuple[str, int, str]:
+            capture_romance: bool = False, profiles_path: Path = PROFILES,
+            ladder: bool = False, fixed_fps: int | None = None) -> tuple[str, int, str]:
     godot = os.environ.get("GODOT", "godot")
     out_dir = out_dir.resolve()
     trace = out_dir / f"{profile_id}.jsonl"
@@ -243,7 +325,7 @@ def run_one(profile_id: str, out_dir: Path, timeout: int,
     console_log = out_dir / f"{profile_id}.log"
     # This profile is being replaced. A failed boot must not leave a previous
     # successful trace/summary visible to either report.
-    for old in (trace, trace.with_suffix(".jsonl.gz"), summary_path, engine_log):
+    for old in (trace, trace.with_suffix(".jsonl.gz"), trace.with_suffix(".jsonl.xz"), summary_path, engine_log):
         old.unlink(missing_ok=True)
     namespace = "GangnamDream_StoryNameplateQA_" + secrets.token_hex(16)
     env = dict(os.environ, STORY_NAMEPLATE_QA_NAMESPACE=namespace)
@@ -253,13 +335,15 @@ def run_one(profile_id: str, out_dir: Path, timeout: int,
         slot_dir.mkdir(parents=True)
         env["GANGNAM_ROMANCE_SAVES"] = str(slot_dir)
         scene = "res://tools/RomanceChoiceCapture.tscn"
-    timing = ["--fixed-fps", "60"] if capture_romance else []
+    frame_rate = fixed_fps or (60 if capture_romance else None)
+    timing = ["--fixed-fps", str(frame_rate)] if frame_rate else []
     cmd = [godot, "--headless", *timing, "--path", str(ROOT), "--log-file", str(engine_log),
            "--script", "res://tools/StoryNameplateBootstrap.gd", "--scene", scene, "--",
-           f"--profile={profile_id}", f"--profiles={PROFILES}",
+           f"--profile={profile_id}", f"--profiles={profiles_path}",
            f"--trace-output={trace}", f"--candidate-commit={git('rev-parse', 'HEAD')}",
            f"--candidate-tree={git('rev-parse', 'HEAD^{tree}')}", "--candidate-dirty=false",
-           f"--profile-hash={profile_hash(profile_id)}"]
+           f"--profile-hash={profile_hash(profile_id, profiles_path)}"]
+    started = time.monotonic()
     code = 1
     problem = None
     with console_log.open("w", encoding="utf-8") as output:
@@ -277,12 +361,18 @@ def run_one(profile_id: str, out_dir: Path, timeout: int,
     problem = problem or engine_failure(out_dir, profile_id, namespace)
     if not result["rhythm_trace_complete"] or result["profile_id"] != profile_id:
         problem = problem or "incomplete or mismatched policy trace"
+    result["engine_exit_code"] = code
+    result["engine_namespace"] = namespace
+    result["elapsed_seconds"] = round(time.monotonic() - started, 2)
     result["engine_verified"] = code == 0 and problem is None
     if not result["engine_verified"]:
         result["errors"].append(problem or f"engine exit {code}")
-    summary_path.write_text(json.dumps({"id": profile_id, **result}, ensure_ascii=False),
-                            encoding="utf-8")
-    if trace.is_file():
+    temporary_summary = summary_path.with_suffix(".json.tmp")
+    temporary_summary.write_text(json.dumps({"id": profile_id, **result}, ensure_ascii=False), encoding="utf-8")
+    temporary_summary.replace(summary_path)
+    if trace.is_file() and ladder:
+        compress_ladder_trace(trace)
+    elif trace.is_file():
         subprocess.run(["gzip", "-f", str(trace)], check=True)
     return profile_id, code or int(problem is not None), problem or f"engine exit {code}"
 
@@ -338,10 +428,14 @@ def read_trace(path: Path | None) -> dict:
     ending = ""
     last_week = 0
     errors: list[str] = []
+    checkpoints = {}
+    capital_decisions = []
+    finale = {"w195_open": None, "property_entry": None, "receipts": {}}
     market_weeks = set()
     mania_weeks = set()
     boom_weeks = set()
     board_weeks = []
+    home_boards = Counter()
     fills = Counter()
     peak_mortgage = 0.0
     events = Counter()
@@ -349,7 +443,7 @@ def read_trace(path: Path | None) -> dict:
     last_body: dict = {}
     low = {"health": None, "mental": None, "money": None}
     digest = hashlib.sha256()
-    opener = gzip.open if path and path.suffix == ".gz" else open
+    opener = {".gz": gzip.open, ".xz": lzma.open}.get(path.suffix, open) if path else open
     with opener(path, "rb") if path else nullcontext(()) as fh:
         for line in fh:
             digest.update(line)
@@ -381,6 +475,15 @@ def read_trace(path: Path | None) -> dict:
                 closed_weeks.add(week)
                 last_week = max(last_week, week)
             payload = row.get("payload", {}) or {}
+            if kind == "story_choice":
+                event_id = str(payload.get("event_id", ""))
+                if (event_id.startswith(("arc_y4_borrowed_name", "arc_y5_contract_execution"))
+                        or event_id in {"arc_sangchul_03_network", "arc_jaehyuk_mirror_decision",
+                                        "arc_y5_jaehyuk_guarantee_decision_reference",
+                                        "arc_y5_startup_contract_execution_c3"}):
+                    capital_decisions.append(f"W{week} {event_id}[{payload.get('authored_index')}]")
+            if kind == "trading_order" and payload.get("filled") and payload.get("side") == "mortgage":
+                capital_decisions.append(f"W{week} mortgage")
             if kind == "story_enter":
                 event_id = str(payload.get("event_id", ""))
                 weeks_story.add(week)
@@ -389,6 +492,14 @@ def read_trace(path: Path | None) -> dict:
                     warnings.add(week)
             elif kind == "trading_board_open":
                 board_weeks.append(week)
+                if "gangnam_share" in (payload.get("listed") or []):
+                    home_boards["listed"] += 1
+                    market = payload.get("market") or {}
+                    boom = (market.get("market_context") or {}).get("gangnam_boom") or {}
+                    if boom.get("active") is True:
+                        home_boards["listed_in_boom"] += 1
+                    if any(order[:2] == ["mortgage", "gangnam_share"] for order in payload.get("planned_orders", [])):
+                        home_boards["mortgage_planned"] += 1
             elif kind == "trading_order" and payload.get("filled") is True:
                 fills[payload["side"]] += 1
                 peak_mortgage = max(peak_mortgage, payload["after"]["loans"].get("mortgage", 0))
@@ -397,6 +508,25 @@ def read_trace(path: Path | None) -> dict:
                     multi_offers.add((week, payload.get("event_id", "")))
             elif kind in ("week_open", "week_close"):
                 state = payload.get("state") or payload.get("state_after") or payload.get("state_before") or {}
+                if week == 195 and kind == "week_open":
+                    finale["w195_open"] = {"route": state.get("player_route"), "net_assets": state.get("total_assets")}
+                if week >= 195 and kind == "week_close":
+                    causal = state.get("chapter5_causal") or {}
+                    if causal.get("entry") and not finale["property_entry"]:
+                        finale["property_entry"] = causal["entry"]
+                    for event_id, receipt in ((state.get("chapter5_finale") or {}).get("receipts") or {}).items():
+                        if receipt.get("stage") in ("filing", "nontransaction", "execution", "signature", "outbound"):
+                            finale["receipts"][event_id] = {
+                                key: receipt.get(key) for key in ("stage", "turn", "choice_index",
+                                                                  "receipt_ids", "document_ids", "economic_outcome")}
+                if kind == "week_close" and week in (48, 96, 144, 176, 192, 208, 240):
+                    market = state.get("market") or {}
+                    loans = market.get("loans")
+                    if isinstance(loans, dict) and isinstance(market.get("net_assets"), (int, float)):
+                        checkpoints[str(week // 4)] = {
+                            "net_assets": market["net_assets"], "loans": dict(loans),
+                            "decisions": capital_decisions.copy()}
+                    capital_decisions.clear()
                 if kind == "week_open" and isinstance(state.get("market"), dict):
                     market = state["market"]
                     context = market["market_context"]
@@ -463,12 +593,14 @@ def read_trace(path: Path | None) -> dict:
         danger_gap = max(streak_lengths(silent), default=0)
     return {"ending": ending or ("(none)" if last_week >= 240 else f"(stopped W{last_week})"),
             "last_week": last_week, "m24": at(96), "m48": at(192), "m60": at(240),
+            "capital_checkpoints": checkpoints if complete else {},
+            "finale_route": finale if complete else None,
             "trace_sha256": digest.hexdigest() if path else None,
             "candidate_commit": identity[0] if source_known else None,
             "profile_id": identity[2] if source_known else None, "rhythm_trace_complete": complete,
             "market": {"observed_weeks": len(played), "mania_weeks": sorted(played & mania_weeks),
                        "gangnam_boom_weeks": sorted(played & boom_weeks), "board_weeks": board_weeks,
-                       "order_fills": dict(fills), "peak_mortgage": peak_mortgage}
+                       "order_fills": dict(fills), "peak_mortgage": peak_mortgage, "home_boards": dict(home_boards)}
                       if complete and played.issubset(market_weeks) else None,
             "gaps_ge4": [gap for gap in gaps if gap >= 4], "longest_gap": max(gaps, default=0),
             "decision_free_months": missing, "months_no_decision": len(missing) if missing is not None else None,
@@ -490,7 +622,7 @@ def summary(out_dir: Path) -> str:
     # Re-read every trace (plain or gzip) so new metrics apply to old runs;
     # fall back to the stored summary only when the trace is gone.
     seen: set[str] = set()
-    for path in sorted([*out_dir.glob("*.jsonl"), *out_dir.glob("*.jsonl.gz")]):
+    for path in sorted([*out_dir.glob("*.jsonl"), *out_dir.glob("*.jsonl.gz"), *out_dir.glob("*.jsonl.xz")]):
         run_id = path.name.split(".jsonl")[0]
         if run_id in seen:
             continue
@@ -514,6 +646,8 @@ def summary(out_dir: Path) -> str:
              "|---|---:|---|---:|---:|---:|---:|---:|---:|---:|"]
     detail = ["", "| 런 | 측정 커밋 | 마지막 주 | 엔딩 | M24 | M48 | M60 | 최장 공백 | 결정 없는 달 | 몸 경고 공백(주) | 체력/정신 최저 | 현금 최저 | 엔진 종료 | 오류 |",
               "|---|---|---:|---|---:|---:|---:|---:|---:|---:|---:|---:|---|---|"]
+    ladder = ["", "| 런 | 월 | 순자산(원) | 대출잔액(원) | 해당 기간의 사다리 선택·대출매수 |",
+              "|---|---:|---:|---:|---|"]
     market_table = ["", "| 런 | 관측 주 | 코인 열풍(주) | 강남 상승기(주) | 첫 매매판(주) | 매매판 방문 | 매수·대출매수·매도 체결 | 최대 주택대출 |",
                     "|---|---:|---:|---:|---:|---:|---|---:|"]
     for name, rows in sorted(by_policy.items()):
@@ -540,6 +674,11 @@ def summary(out_dir: Path) -> str:
             missing = r.get("decision_free_months") if complete else None
             nodec_count = len(missing) if missing is not None else "—"
             warning = r.get("longest_body_warning_gap") if complete else None
+            if r.get("engine_verified") is True and complete and not r.get("errors"):
+                for month, cp in sorted(r.get("capital_checkpoints", {}).items(), key=lambda item: int(item[0])):
+                    debt = sum(cp["loans"].values())
+                    choices = ", ".join(cp["decisions"]) or "—"
+                    ladder.append(f"| {r['id']} | {month} | {cp['net_assets']:,.0f} | {debt:,.0f} | {choices} |")
             market = r.get("market")
             if market is not None:
                 visits = market["board_weeks"]
@@ -558,10 +697,88 @@ def summary(out_dir: Path) -> str:
     top = total.most_common(1)[0] if total else ("—", 0)
     lines.append("")
     lines.append(f"전체 {n}런, 서로 다른 엔딩 {len(total)}종, 최다 엔딩 {top[0]} {top[1] / n:.0%}.")
-    return "\n".join(lines + detail + (market_table if len(market_table) > 3 else []))
+    return "\n".join(lines + detail + (market_table if len(market_table) > 3 else []) + (ladder if len(ladder) > 3 else []))
+
+
+def ladder_status(out_dir: Path, destination) -> None:
+    schedule = json.loads((out_dir / "ladder_profiles.json").read_text(encoding="utf-8"))
+    campaign_log = out_dir / "runner.log"
+    exits = dict(re.findall(r"^(\S+) exit=(\d+) ", campaign_log.read_text(), re.MULTILINE)) if campaign_log.exists() else {}
+    writer = csv.writer(destination, delimiter="\t", lineterminator="\n")
+    months = (12, 24, 36, 44, 48, 52, 60)
+    header = ["profile", "seed", "status", "engine_exit", "last_closed_week", "ending",
+              "elapsed_seconds", "candidate", "trace_sha256", "board_visits", "order_fills"]
+    for month in months:
+        header.extend([f"M{month}_net_won", f"M{month}_loans_won", f"M{month}_decisions"])
+    writer.writerow(header)
+    for profile in schedule["profiles"]:
+        pid = profile["id"]
+        summary_path = out_dir / (pid + ".summary.json")
+        engine_log = out_dir / (pid + ".engine.log")
+        result = {}
+        if summary_path.exists():
+            result = json.loads(summary_path.read_text(encoding="utf-8"))
+        if not result or not (out_dir / (pid + ".jsonl.xz")).is_file():
+            status = "started_or_interrupted" if engine_log.exists() else "pending"
+        elif result.get("engine_verified") and result.get("rhythm_trace_complete") and not result.get("errors"):
+            status = "m60" if result["last_week"] == 240 else "early_ending"
+        else:
+            status = "failed"
+        market = result.get("market") or {}
+        exit_code = result.get("engine_exit_code", exits.get(pid))
+        if exit_code is None and result.get("engine_verified") is True:
+            exit_code = 0
+        row = [pid, profile["seed"], status, exit_code,
+               result.get("last_week"), result.get("ending"), result.get("elapsed_seconds"),
+               result.get("candidate_commit"), result.get("trace_sha256"),
+               len(market["board_weeks"]) if "board_weeks" in market else None,
+               json.dumps(market["order_fills"], sort_keys=True) if "order_fills" in market else None]
+        checkpoints = result.get("capital_checkpoints") or {}
+        derived = out_dir / (pid + ".milestones.json")
+        if derived.is_file():
+            extra = json.loads(derived.read_text(encoding="utf-8"))
+            if extra.get("sha256") == result.get("trace_sha256"):
+                checkpoints = extra["checkpoints"]
+        for month in months:
+            checkpoint = checkpoints.get(str(month))
+            if checkpoint:
+                row.extend([checkpoint["net_assets"], json.dumps(checkpoint["loans"], sort_keys=True),
+                            " | ".join(checkpoint["decisions"])])
+            else:
+                row.extend([None, None, None])
+        writer.writerow(row)
+
+
+def ladder_bands(out_dir: Path, destination) -> None:
+    table = io.StringIO()
+    ladder_status(out_dir, table)
+    table.seek(0)
+    policies = defaultdict(list)
+    for row in csv.DictReader(table, delimiter="\t"):
+        policies[row["profile"].rsplit("_s", 1)[0]].append(row)
+    writer = csv.writer(destination, delimiter="\t", lineterminator="\n")
+    months = (12, 24, 36, 44, 48, 52, 60)
+    header = ["policy", "scheduled", "verified", "early_endings", "failed", "m60_at_least_3bn",
+              "m60_negative", "no_board", "endings"]
+    for month in months:
+        header.extend([f"M{month}_observed", f"M{month}_median_net_won"])
+    writer.writerow(header)
+    for policy, rows in policies.items():
+        verified = [r for r in rows if r["status"] in ("m60", "early_ending")]
+        finals = [float(r["M60_net_won"]) for r in verified if r["M60_net_won"]]
+        endings = Counter(r["ending"] for r in verified)
+        result = [policy, len(rows), len(verified), sum(r["status"] == "early_ending" for r in verified),
+                  sum(r["status"] == "failed" for r in rows), sum(v >= 3_000_000_000 for v in finals),
+                  sum(v < 0 for v in finals), sum(r["board_visits"] == "0" for r in verified),
+                  json.dumps(endings, sort_keys=True, ensure_ascii=False)]
+        for month in months:
+            values = [float(r[f"M{month}_net_won"]) for r in verified if r[f"M{month}_net_won"]]
+            result.extend([len(values), statistics.median(values) if values else None])
+        writer.writerow(result)
 
 
 def main() -> int:
+    global ROOT
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("profiles")
@@ -572,10 +789,18 @@ def main() -> int:
     r.add_argument("--capture-romance", action="store_true",
                    help="Save each first reachable heroine choice to an isolated replay directory.")
     r.add_argument("--only", default="", help="comma-separated profile ids or policy names")
+    r.add_argument("--ladder-samples", type=int, help="Run N real games, round-robin across the six capital ladder policies; retain lossless XZ traces")
+    r.add_argument("--fixed-fps", type=int, help="Run ladder games with the specified Godot fixed frame rate")
+    r.add_argument("--resume", action="store_true", help="Verify and reuse completed ladder seeds; archive interrupted attempts")
+    r.add_argument("--candidate-root", type=Path, help="Clean product checkout for an exact ladder campaign")
     r.add_argument("--jobs", type=int, default=3)
     r.add_argument("--timeout", type=int, default=6000)
     s = sub.add_parser("summary")
     s.add_argument("--out", type=Path, required=True)
+    bands = sub.add_parser("ladder-bands", help="Export verified policy medians and denominators as TSV")
+    bands.add_argument("--out", type=Path, required=True)
+    status = sub.add_parser("ladder-status", help="Export all scheduled seeds and their persisted year-end receipts as TSV")
+    status.add_argument("--out", type=Path, required=True)
     sub.add_parser("check", help="the committed profiles equal a fresh `profiles` build")
     replay = sub.add_parser("replay-romance", help="replay one choice-phase slot from --capture-romance")
     replay.add_argument("--profile", required=True)
@@ -584,6 +809,12 @@ def main() -> int:
     replay.add_argument("--locale", default="ko", choices=["ko", "en", "ja", "zh-CN", "zh-TW"])
     replay.add_argument("--out", type=Path, required=True, help="New JSON receipt file")
     args = ap.parse_args()
+    if args.cmd == "ladder-bands":
+        ladder_bands(args.out, sys.stdout)
+        return 0
+    if args.cmd == "ladder-status":
+        ladder_status(args.out, sys.stdout)
+        return 0
     if args.cmd == "replay-romance":
         if not args.save.is_file() or args.pick < 0 or args.out.exists():
             ap.error("replay needs an existing save, a nonnegative pick and a new receipt path")
@@ -611,22 +842,66 @@ def main() -> int:
         print(f"wrote {PROFILES.relative_to(ROOT)}")
         return 0
     if args.cmd == "run":
+        if args.fixed_fps is not None and args.fixed_fps < 1:
+            ap.error("--fixed-fps must be positive")
+        if args.resume or args.candidate_root or args.fixed_fps is not None:
+            if args.ladder_samples is None:
+                ap.error("--resume, --candidate-root and --fixed-fps require --ladder-samples")
+        if args.candidate_root:
+            ROOT = args.candidate_root.resolve(strict=True)
         if git("status", "--porcelain"):
             print("refusing to run on a dirty tree (trace identity must be clean)", file=sys.stderr)
             return 2
-        ids = [row["id"] for row in json.loads(PROFILES.read_text(encoding="utf-8"))["profiles"]]
-        if args.only:
-            wanted = [w.strip() for w in args.only.split(",") if w.strip()]
-            ids = [i for i in ids if i in wanted or i.rsplit("_s", 1)[0] in wanted]
         args.out.mkdir(parents=True, exist_ok=True)
-        if not ids:
-            ap.error("no matching policy profiles")
-        failed = False
-        with concurrent.futures.ThreadPoolExecutor(max_workers=args.jobs) as pool:
-            for pid, code, tail in pool.map(lambda i: run_one(i, args.out, args.timeout, args.capture_romance), ids):
-                print(f"{pid} exit={code} {tail}", flush=True)
-                failed |= code != 0
-        return int(failed)
+        ladder = args.ladder_samples is not None
+        with ladder_lock(args.out) if ladder else nullcontext():
+            profiles_path = PROFILES
+            if ladder:
+                if (args.out / "ladder_profiles.json").exists() and not args.resume:
+                    ap.error("existing ladder schedule: use --resume or a new output directory")
+                if args.ladder_samples < 1 or args.capture_romance:
+                    ap.error("ladder runs require a positive sample count and ordinary policy mode")
+                document = build_ladder_profiles(args.ladder_samples)
+                profiles_path = args.out.resolve() / "ladder_profiles.json"
+                encoded = json.dumps(document, ensure_ascii=False, indent=2) + "\n"
+                if profiles_path.exists() and profiles_path.read_text(encoding="utf-8") != encoded:
+                    ap.error("output directory contains a different ladder schedule")
+                if not profiles_path.exists():
+                    profiles_path.write_text(encoded, encoding="utf-8")
+            ids = [row["id"] for row in json.loads(profiles_path.read_text(encoding="utf-8"))["profiles"]]
+            if args.only:
+                wanted = [w.strip() for w in args.only.split(",") if w.strip()]
+                ids = [i for i in ids if i in wanted or i.rsplit("_s", 1)[0] in wanted]
+            if not ids:
+                ap.error("no matching policy profiles")
+            if ladder:
+                commit = git("rev-parse", "HEAD")
+                pin = args.out / "candidate_commit.txt"
+                if pin.exists() and pin.read_text().strip() != commit:
+                    ap.error("output directory belongs to a different candidate commit")
+                if not pin.exists():
+                    # Older campaigns predate the pin. Validate existing trace headers before adoption.
+                    for path in [*args.out.glob("*.jsonl"), *args.out.glob("*.jsonl.xz")]:
+                        opener = lzma.open if path.suffix == ".xz" else open
+                        with opener(path, "rb") as stream:
+                            header = stream.readline()
+                        if header and json.loads(header).get("candidate_commit") != commit:
+                            ap.error("existing trace belongs to a different candidate commit")
+                    pin.write_text(commit + "\n")
+                timing_path = args.out / "campaign_timing.json"
+                if timing_path.exists():
+                    if json.loads(timing_path.read_text()).get("fixed_fps") != args.fixed_fps:
+                        ap.error("existing campaign uses a different frame rate")
+                else:
+                    timing_path.write_text(json.dumps({"fixed_fps": args.fixed_fps}) + "\n")
+                if args.resume:
+                    ids = [pid for pid in ids if not resume_ladder_profile(args.out, pid, commit, profiles_path)]
+            failed = False
+            with concurrent.futures.ThreadPoolExecutor(max_workers=args.jobs) as pool:
+                for pid, code, tail in pool.map(lambda i: run_one(i, args.out, args.timeout, args.capture_romance, profiles_path, ladder, args.fixed_fps), ids):
+                    print(f"{pid} exit={code} {tail}", flush=True)
+                    failed |= code != 0
+            return int(failed)
     print(summary(args.out))
     return 0
 

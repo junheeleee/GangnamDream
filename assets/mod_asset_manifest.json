@@ -158,14 +158,6 @@
     {
       "kind": "background",
       "ids": [
-        "community_center"
-      ],
-      "relative_path": "backgrounds/community_center.png",
-      "resolution": "1672x941"
-    },
-    {
-      "kind": "background",
-      "ids": [
         "company_dinner_restaurant"
       ],
       "relative_path": "backgrounds/company_dinner_restaurant.png",
@@ -263,9 +255,25 @@
     {
       "kind": "background",
       "ids": [
+        "community_center"
+      ],
+      "relative_path": "backgrounds/demo_presence/community_center.jpg",
+      "resolution": "1280x800"
+    },
+    {
+      "kind": "background",
+      "ids": [
         "dad_house"
       ],
-      "relative_path": "backgrounds/family_living_room.png",
+      "relative_path": "backgrounds/demo_presence/dad_house.jpg",
+      "resolution": "1280x800"
+    },
+    {
+      "kind": "background",
+      "ids": [
+        "street_rainy_bus_stop_wallet"
+      ],
+      "relative_path": "backgrounds/demo_presence/street_rainy_bus_stop_wallet.jpg",
       "resolution": "1280x800"
     },
     {
@@ -851,14 +859,6 @@
         "scalping_room"
       ],
       "relative_path": "backgrounds/scalping_trading_room.png",
-      "resolution": "1280x800"
-    },
-    {
-      "kind": "background",
-      "ids": [
-        "street_rainy_bus_stop_wallet"
-      ],
-      "relative_path": "backgrounds/seoul_bus_stop_wallet.png",
       "resolution": "1280x800"
     },
     {
@@ -3495,21 +3495,21 @@
         "ink_confirm"
       ],
       "relative_path": "audio/sfx_ink_confirm.wav",
-      "bytes": 14156
+      "bytes": 14510
     },
     {
       "ids": [
         "ink_decision"
       ],
       "relative_path": "audio/sfx_ink_decision.wav",
-      "bytes": 31796
+      "bytes": 32590
     },
     {
       "ids": [
         "ink_move"
       ],
       "relative_path": "audio/sfx_ink_move.wav",
-      "bytes": 8424
+      "bytes": 9128
     },
     {
       "ids": [
@@ -3523,14 +3523,14 @@
         "keyboard_phone"
       ],
       "relative_path": "audio/sfx_keyboard_phone.wav",
-      "bytes": 101472
+      "bytes": 17684
     },
     {
       "ids": [
         "keyboard_short"
       ],
       "relative_path": "audio/sfx_keyboard_short.wav",
-      "bytes": 101472
+      "bytes": 17684
     },
     {
       "ids": [
@@ -3600,14 +3600,14 @@
         "pen_write"
       ],
       "relative_path": "audio/sfx_pen_write.wav",
-      "bytes": 72368
+      "bytes": 20066
     },
     {
       "ids": [
         "phone_notification"
       ],
       "relative_path": "audio/sfx_phone_notification.wav",
-      "bytes": 41524
+      "bytes": 18566
     },
     {
       "ids": [
@@ -3656,7 +3656,7 @@
         "register_scan"
       ],
       "relative_path": "audio/sfx_register_scan.wav",
-      "bytes": 38852
+      "bytes": 22976
     },
     {
       "ids": [
