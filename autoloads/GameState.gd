@@ -4519,7 +4519,8 @@ func get_sangchul_bridge_offer_limit() -> int:
 		return 0
 	var spec: Dictionary = CAPITAL_CREDIT.providers()["sangchul_bridge"]
 	var week: String = str(int(spec["introduction_week"]))
-	var flow: Dictionary = flags.get("full_story_flow_preview", {})
+	var flow_owner = load("res://systems/FullStoryFlow.gd")
+	var flow: Dictionary = flags.get(flow_owner.STATE_KEY, {})
 	return CAPITAL_CREDIT.bridge_offer(spec, flow.get("read_receipts", {}).get(week, []),
 		chapter5_causal_receipt_snapshot(str(spec["offer_event"])))
 
@@ -4555,7 +4556,12 @@ func joint_credit_terms() -> Dictionary:
 
 
 func _joint_principal(product: String) -> float:
-	return clampf(float(flags.get("joint_credit_" + product, 0.0)), 0.0, float(loans.get(product, 0.0)))
+	var principal: float
+	match product:
+		"bank": principal = float(flags.get("joint_credit_bank", 0.0))
+		"mortgage": principal = float(flags.get("joint_credit_mortgage", 0.0))
+		_: return 0.0
+	return clampf(principal, 0.0, float(loans.get(product, 0.0)))
 
 
 func joint_mortgage_allowance() -> float:
@@ -4603,7 +4609,7 @@ func borrow_mortgage(amount: float, purchase_value: float) -> bool:
 	var settled_amount := settle_cash(amount)
 	if settled_amount < 1.0 or settled_amount > get_mortgage_headroom(purchase_value) + 1.0:
 		return false
-	var owed := settle_cash(float(loans.get("mortgage", 0.0)))
+	var owed: float = settle_cash(float(loans.get("mortgage", 0.0)))
 	var own_room := maxf(0.0, (get_home_value() + purchase_value) * MORTGAGE_LTV - owed)
 	if settled_amount > own_room + 1.0:
 		flags["joint_credit_mortgage"] = _joint_principal("mortgage") + settled_amount - own_room
@@ -4642,8 +4648,11 @@ func repay(product: String, amount: float) -> bool:
 	if owed < 1.0 or requested < 1.0 or available_cash < 1.0:
 		return false
 	var paid := minf(requested, minf(owed, available_cash))
-	if _joint_principal(product) > 0:
-		flags["joint_credit_" + product] = maxf(0.0, _joint_principal(product) - paid)
+	var joint := _joint_principal(product)
+	if joint > 0.0:
+		match product:
+			"bank": flags["joint_credit_bank"] = maxf(0.0, joint - paid)
+			"mortgage": flags["joint_credit_mortgage"] = maxf(0.0, joint - paid)
 	loans[product] = owed - paid
 	add_settled_cash(-paid)
 	var info: Dictionary = LOAN_PRODUCTS[product]
