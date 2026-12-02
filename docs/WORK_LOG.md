@@ -2,6 +2,7 @@
 
 ## 2026-12-02
 
+- R3 부동산 실행 원고(Claude 글, 5언어): W235 계약금 2장면 재작성·W238 보증·W239 아버지 생존/별세·W240 등기 2장면·몰취 1장면, `ORDER-844-F4-draft-fields.json` 40칸 채움(직장·창업 보류). 매매판 대출 문구 3·상철 브릿지 이름 5언어. 다음: Codex가 `r3_terms_version: 1`로 사건에 옮기고 `--property-readiness` 녹색. PR #64·#65·#67 병합.
 - 사용자 발견: 폐기한 V2 주간 배치판(`CORE LOOP V2 · PLAYTEST`, BUILD 2026.10.11.1)이 레인 A 24주 입력 검사로 다시 떴다. Claude 검수 누락(`5329ca04` 통과). 중단·체험판 StoryMode 경로로 대체·RC에서 V2 프리셋 제외 지시: [답변 11](queue_backlog/CLAUDE-REPLY-844-2026-12-02.md).
 - PR #64(Codex 레인 통합) 원화·문구 검수 후 병합(03c9827a), 문서 충돌 해결. 경제 후속 PR #65 개설. Codex 판정 요청 3건 답변(매매판 대출 줄, 3칸 동의 키·수치·브릿지=M59 실행, R3 계약금·잔금·몰취·명의 귀속·감정가 33억 재조정): [답변 7~10](queue_backlog/CLAUDE-REPLY-844-2026-12-02.md).
 - PR #62 병합 main CI 통과. #64의 제품 변경(da1bf6f7) CI 통과. Claude 확정 문구 3개·5언어를 적용한 RC 2026.12.02.4의 macOS 24주 완주·재개 5/5, Windows·Linux 패키지 확인. 경제 6정책은 [원장](queue_archive/ORDER-835-E5-CAPITAL-LADDER.md)에 기록한다.
