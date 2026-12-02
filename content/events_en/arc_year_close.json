@@ -34,15 +34,15 @@
     },
     "choices": [
       {
-        "text": "Finish the notebook — even if it costs sleep, write what you kept and what you put off",
+        "text": "Finish the notebook",
         "result_text": "{name} spread the receipts by date and wrote beside each amount the name of the person he'd kept waiting. One line under Kept, one line under Postponed. Neither column came to a neat total.\n\nPast midnight, he erased neither the first promise nor the three billion won. By the time he glued down the last receipt, the celebration outside had stopped. One corner of the paper slowly lifted."
       },
       {
-        "text": "Call Father for New Year's — close the ledger without settling it tonight",
+        "text": "Call Father for New Year's",
         "result_text": "{name} closed the notebook and tapped Father's contact. Father answered on the second ring. \"Did you eat?\" \"Not yet.\" \"Eat before the year's over.\" Neither of them mentioned three billion won or the old debt.\n\nIt was past midnight when the call ended. A receipt slid from the cover behind the desk. {name} did not turn on the light to find it."
       },
       {
-        "text": "Close the notebook and switch off the phone — go to sleep without replying tonight",
+        "text": "Close the notebook and switch off the phone",
         "result_text": "{name} reopened neither the conversation list nor tomorrow's date before switching off the phone. The notebook closed with both \"Kept\" and \"Postponed\" empty.\n\nA countdown came through the wall after the light went out. He kept his eyes closed from ten to one. Even after the year changed, his hand did not emerge from beneath the blanket."
       }
     ]
@@ -116,15 +116,15 @@
     },
     "choices": [
       {
-        "text": "Choose this year's records for one folder — carry the uncomfortable facts beside the goal",
+        "text": "Choose this year's records for one folder",
         "result_text": "{name} chose copies from this year's records and moved them into one folder. He named it only with the date, adding neither lesson nor promise. The target amount remained too.\n\nAbove the previews, today's date stood clearly in the folder name. {name} left the screen on and looked across the river."
       },
       {
-        "text": "Choose this year's records to print and seal in an envelope — preserve the weight without forcing a verdict",
+        "text": "Choose this year's records to print and seal in an envelope",
         "result_text": "At a nearby convenience store, {name} selected pages from this year's records and printed them. Without reading the pages, he put them into one envelope. He neither threw it away nor wrote a conclusion tonight.\n\nInside the coat, one thin corner pressed against his ribs. When he released the railing, the cold had left a mark on his palm and the envelope a rectangle against his chest."
       },
       {
-        "text": "Choose this year's records to lock away and leave only the target screen — look at money next year",
+        "text": "Choose this year's records to lock away and leave only the target screen",
         "result_text": "{name} chose copies from this year's records, moved them into a locked folder, and cleared every conversation alert. Only the remaining distance to the target occupied the first screen. While his hands moved, there was nothing to judge.\n\nThe phone stayed quiet as he turned his back on the river. The water kept sounding behind him, but {name} did not enter the password again."
       }
     ]
@@ -146,7 +146,7 @@
     },
     "choices": [
       {
-        "text": "Enter even the blanks from four years—do not pretend the price disappeared",
+        "text": "Enter even the blanks from four years",
         "result_text": "{name} wrote what he had kept and what he had missed in letters of the same size. He did not alter what the records showed or invent a completion time for something left undone.\n\nOn the final line, he wrote: The cost is part of my record. Even when the wind lifted the paper, the ink hid neither side."
       },
       {
@@ -154,7 +154,7 @@
         "result_text": "{name} listed how much more money he could lose, which time could no longer move, and how many nights he could still surrender. He left the boundary protected two weeks earlier in place and marked only the new promises he could not accept beyond it.\n\nThe plan grew smaller and matched the facts. It all fit on one sheet of paper."
       },
       {
-        "text": "Write no verdict; seal the ledger and reopen it on the next chapter's first day",
+        "text": "Write no verdict; seal the ledger in an envelope",
         "result_text": "Without erasing a record, {name} placed the notebook and notices in one envelope. He wrote neither that he had been right nor that he would do everything next time.\n\nOn the envelope, he wrote only the date of the next chapter's first day. The wind stopped when the rooftop door closed."
       }
     ]
@@ -317,15 +317,15 @@
     },
     "choices": [
       {
-        "text": "Finish the notebook — even if it costs sleep, write what you kept and what you put off",
+        "text": "Finish the notebook",
         "result_text": "{name} spread the receipts by date and wrote beside each amount the name of the person he'd kept waiting. One line under Kept, one line under Postponed. Neither column came to a neat total.\n\nPast midnight, he erased neither the first promise nor the three billion won. By the time he glued down the last receipt, the celebration outside had stopped. One corner of the paper slowly lifted."
       },
       {
-        "text": "Open Father's contact — leave tonight's accounting unsettled",
+        "text": "Open Father's contact",
         "result_text": "{name} closed the notebook and opened Father's contact. Only the name, number, and surviving call times remained. There was no voice in them. He typed a New Year's greeting, then erased it without sending. No one would receive it at that number.\n\nA receipt slipped from the cover behind the desk after midnight. {name} did not turn on the light to find it. Only then did he close the contact screen."
       },
       {
-        "text": "Close the notebook and switch off the phone — go to sleep without replying tonight",
+        "text": "Close the notebook and switch off the phone",
         "result_text": "{name} reopened neither the conversation list nor tomorrow's date before switching off the phone. The notebook closed with both \"Kept\" and \"Postponed\" empty.\n\nA countdown came through the wall after the light went out. He kept his eyes closed from ten to one. Even after the year changed, his hand did not emerge from beneath the blanket."
       }
     ]
@@ -347,7 +347,7 @@
     },
     "choices": [
       {
-        "text": "Enter even the blanks from four years—do not pretend the price disappeared",
+        "text": "Enter even the blanks from four years",
         "result_text": "{name} wrote what he had kept and what he had missed in letters of the same size. He did not alter what the records showed or invent a completion time for something left undone.\n\nOn the final line, he wrote: The cost is part of my record. Even when the wind lifted the paper, the ink hid neither side."
       },
       {
@@ -355,7 +355,7 @@
         "result_text": "{name} listed how much more money he could lose, which time could no longer move, and how many nights he could still surrender. He left the boundary protected two weeks earlier in place and marked only the new promises he could not accept beyond it.\n\nThe plan grew smaller and matched the facts. It all fit on one sheet of paper."
       },
       {
-        "text": "Write no verdict; seal the ledger and reopen it on the next chapter's first day",
+        "text": "Write no verdict; seal the ledger in an envelope",
         "result_text": "Without erasing a record, {name} placed the notebook and notices in one envelope. He wrote neither that he had been right nor that he would do everything next time.\n\nOn the envelope, he wrote only the date of the next chapter's first day. The wind stopped when the rooftop door closed."
       }
     ]

@@ -132,12 +132,12 @@ PCK의 디렉터리·전 payload MD5·JSON·raster/audio import target과 ZIP의
 | 축 | 후보 사건/파일 | ID SHA-256 | KO/EN 본문 SHA-256 | 최고 사실 강도 |
 |---|---:|---|---|---|
 | 사행성·도박 | 143 / 42 | `d1d70edf1c79c3a5118ed5d1a81bd7e361841da70eca0bd159a8525805f851b1` | `86d72c038751724c1d4205afddf789797d78a8098a06d0334281d9ec13afadc9` | strong, moderate |
-| 선정성·성적 내용 | 126 / 26 | `5069babef32da6cdd92f52e6eb9acfcba54bda9980c098e9f0fdc405900b8bc5` | `16dce0d3b7ce5948cd3dd1c37ebf2028cd48afec8960a330ecd08ca2c078fd6d` | moderate, mild |
+| 선정성·성적 내용 | 126 / 26 | `5069babef32da6cdd92f52e6eb9acfcba54bda9980c098e9f0fdc405900b8bc5` | `7b693bd57d402f12b4f118f6fe5472d1b637aebcd36dc4b22746e5a700f5a803` | moderate, mild |
 | 폭력성 | 15 / 13 | `ee24e917905ad2edccae29a33e7f0c0dedf1814732a6ab6b73379d19e3778a86` | `f4ea5efb26b2843966c8a04efc75b1488b35aaf92ef07e35f2cb108620d6e39b` | mild |
-| 공포 | 134 / 49 | `4e39b6ef8ed852dc057f0f6cdffa9d059a2a3af1f26c54d2d0134c922b6ba19e` | `64ded37e5f359be9010606869e35384a786f45c2c5f5951af99d5554a30bcd5d` | moderate |
+| 공포 | 134 / 49 | `4e39b6ef8ed852dc057f0f6cdffa9d059a2a3af1f26c54d2d0134c922b6ba19e` | `6fadb49bad0397451e906cd84c4fbb2255cf902a2376a03309c47cca7ffa4aa7` | moderate |
 | 언어 | 2 / 2 | `09cf036c8dac9dcefd776b9cf27b96efa7ed0ee396e74264bea545b480c8eca1` | `be50b2ba03122749cc57367baca4b92984e9be6aea535ab91fa9a39279bbe5ae` | mild |
-| 범죄 | 74 / 41 | `7c435ee075a9716d6fda2b9ea26307224b2e7aedccbf003fdcd8743f62b7fd8d` | `a580bc1d7f7583ebe2fc131ca68e4f494d47e026fbf520adcf0eb8f12e936ee2` | moderate, strong |
-| 음주·흡연·약물 | 82 / 39 | `013ad6f381cb8de1d7ef367449a7a5561669899a5fdefe17621928669318765b` | `ce61362bbcb9b495f9bbcbf170ef83a84bb513e847def4b9da5f76345671d440` | moderate, mild |
+| 범죄 | 74 / 41 | `7c435ee075a9716d6fda2b9ea26307224b2e7aedccbf003fdcd8743f62b7fd8d` | `681875b1f201f508a8be52318a4ba483149b978b02347375a84a80f47c449559` | moderate, strong |
+| 음주·흡연·약물 | 82 / 39 | `013ad6f381cb8de1d7ef367449a7a5561669899a5fdefe17621928669318765b` | `1fe81a5e0528e086b10608255b64f8f0761f1739bc42978a7c4ba2eaac11f678` | moderate, mild |
 | 생성형 AI | 기술 축 | — | — | disclosure_required, none |
 | 온라인 기능 | 기술 축 | — | — | none, external_link_only |
 

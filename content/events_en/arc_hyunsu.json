@@ -24,7 +24,7 @@
         "result_text": "Hyunsu came back late in the evening. The sound of him taking off his shoes was slower than it had been that morning.\n\n\"How'd it go?\"\n\nHe paused before answering.\n\"I think it went okay. Maybe.\"\n\nMaybe. The most honest word available to a man who had bet four years. {name} didn't ask anything else and put water on for ramyeon. That night, {name} did the cooking."
       },
       {
-        "text": "Say nothing — better not to press",
+        "text": "Don't ask anything",
         "result_text": "Hyunsu came back quietly in the evening. His door closed more slowly than usual.\n\nWhen they passed in the hallway, {name} asked with his eyes only. Hyunsu gave a small nod. Whether it signaled that he was okay, or that he wanted to be — there was no telling.\n\nThat night the light in Hyunsu's room stayed on late. The unofficial answer key would already be up online by then."
       }
     ]
@@ -55,7 +55,7 @@
         "result_text": "After a long while, the door opened.\n\nHyunsu's eyes were swollen. An open workbook lay on the floor.\n\n{name} took two drinks out of the bag and held one out. Hyunsu took it. The sound of the can opening rang strangely loud in the small room.\n\nThey sat without speaking until both cans were empty."
       },
       {
-        "text": "Leave him be — he probably wants to be alone",
+        "text": "Lower your hand and go back to your room",
         "result_text": "{name} left without knocking, still carrying the convenience-store bag.\n\nOn the fourth day, Hyunsu spent a long time washing his face at the shared sink. When the water stopped, their eyes met in the hallway. Hyunsu gave a small nod.\n\n{name} nodded back. He asked nothing that day."
       }
     ]
@@ -195,7 +195,7 @@
         "result_text": "\"Come on, hyung, why?\" Hyunsu laughed.\n\nWhat he envied was the stability. A road with a fixed end. {name}'s road still had no end in sight."
       },
       {
-        "text": "Just congratulate him — and turn back to the screen",
+        "text": "Send only congratulations and turn back to the screen",
         "result_text": "\"Congrats. Really, that's great.\"\n\nHe put his phone down and looked back at the investment screen. Where had he left off? All he could picture was Hyunsu smiling."
       }
     ]
@@ -210,11 +210,11 @@
     },
     "choices": [
       {
-        "text": "Say it for real — \"I made it because of you\"",
+        "text": "\"I made it through because of you.\"",
         "result_text": "\"What are you talking about, hyung, you did all of it.\"\n\nHe hadn't. It was because someone had held on beside him in that 2 AM kitchen that he didn't fold halfway. Enduring alone and enduring with someone in the next room are different things.\n\nHe never quite got the whole thing out. Only after hanging up did the unsaid part linger in the room, a long while."
       },
       {
-        "text": "\"I'll have good news soon\" — hang up with a smile",
+        "text": "Smile, say \"I'll have good news soon,\" and hang up",
         "result_text": "\"I'll be waiting, hyung!\"\n\nHe ended the call. When the screen went dark, the room grew one shade quieter.\n\nHe was the one who had said soon. {name} sat back down at the desk. For a moment, the face reflected in the darkened screen looked like the one from that goshiwon kitchen."
       }
     ]
@@ -229,11 +229,11 @@
     },
     "choices": [
       {
-        "text": "Say it for real — \"I made it because of you\"",
+        "text": "\"I made it through because of you.\"",
         "result_text": "\"What are you talking about, hyung, you did all of it.\"\n\nHe hadn't. It was because someone had held on beside him in that 2 AM kitchen that he didn't fold halfway. Enduring alone and enduring with someone in the next room are different things.\n\nHe never quite got the whole thing out. Only after hanging up did the unsaid part linger in the room, a long while."
       },
       {
-        "text": "\"I'll have good news soon\" — hang up with a smile",
+        "text": "Smile, say \"I'll have good news soon,\" and hang up",
         "result_text": "\"I'll be waiting, hyung!\"\n\nHe ended the call. When the screen went dark, the room grew one shade quieter.\n\nHe was the one who had said soon. {name} sat back down at the desk. For a moment, the face reflected in the darkened screen looked like the one from that goshiwon kitchen."
       }
     ]

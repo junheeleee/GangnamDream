@@ -5,11 +5,11 @@
     "description": "Sangchul's office. As he set down the coffee, he slid a document envelope across the desk.\n\n\"Drop this off somewhere for me. An office in Yeoksam.\" A sticky note with the address was on it.\n\n\"It's easier for both of us if you don't ask what's inside.\" He smiled.\n\nIt was the first time. The first time this man had ever asked Minjun for anything. That the network hadn't been free — Minjun felt it now, in the weight of the envelope.",
     "choices": [
       {
-        "text": "Deliver it — decide not to ask",
+        "text": "Take the envelope and ask nothing",
         "result_text": "The envelope was light, but his hand was heavy.\n\nUntil he walked back out of that Yeoksam office, he never once asked what was inside. Not asking was an answer too."
       },
       {
-        "text": "\"I can't do this kind of thing.\" — hand it back",
+        "text": "\"I can't do this kind of thing.\"",
         "result_text": "Sangchul took the envelope back. He didn't get angry.\n\n\"Sure. That's an answer too.\" Long afterward, he still remembered Sangchul’s cool smile."
       }
     ]
@@ -24,7 +24,7 @@
     },
     "choices": [
       {
-        "text": "Take the day off — go to the market together",
+        "text": "Clear the day and go to the market with Daeun",
         "text_if_moral": {
           "black": "Clear half a day. Make up the lost time later and go to the market with her",
           "white": "Take the day off. Go to the market with Daeun"
@@ -47,11 +47,11 @@
     "description": "Eleven at night, Hyunsu called. He was at the terminal. Through the receiver came boarding announcements mixed with the sound of suitcase wheels.\n\n\"Heading down to my folks'. My father's memorial rite.\" Not much time before the bus, he said.\n\nAfter a silence Hyunsu asked, \"You're staying in Seoul, aren't you.\"\n\nIt sounded less like a question than a confirmation. Holidays, memorial rites — the one who stays in Seoul. Hyunsu's voice said he already knew that was {name}.\n\nOn the desk, the monitor still glowed with charts.",
     "choices": [
       {
-        "text": "See him off — go to the terminal",
+        "text": "Go to the terminal to see him off",
         "result_text": "He closed the charts and caught a cab. Under the terminal lights Hyunsu grinned, startled. \"What'd you come all the way here for.\"\n\nAs the bus backed out, Hyunsu raised a hand behind the window. {name} stood there until the taillights disappeared.\n\nThe way back, strangely, wasn't cold. Apparently the night wind had never been the problem."
       },
       {
-        "text": "\"I've got work.\" — say goodbye on the phone",
+        "text": "\"I've got work.\"",
         "result_text": "\"Oh, okay. Get home safe.\" He hung up and opened the charts again.\n\nThe numbers hadn't moved. Nothing had changed in those few minutes, and somehow that was what nagged at him.\n\n{name} only imagined the terminal lights."
       }
     ]
@@ -81,7 +81,7 @@
         "result_text": "That slow isn't the same as losing — for the first time, he believed it.\n\nHe hung the calendar back on the wall, straightening it once where it tilted.\n\nOutside the window was darkening, but his heart wasn't."
       },
       {
-        "text": "\"Is this why I'm behind?\" — a flicker of worry",
+        "text": "\"Is this why I'm behind?\"",
         "result_text": "Closing the calendar, for a second, other people's accounts came to mind. The pace of those who had filled the same year with nothing but numbers.\n\nAfraid the time spent holding on would come back as the price of being late. An honest fear.\n\nEven lying in the dark with the light off, that arithmetic stayed on a while."
       }
     ]
@@ -110,7 +110,7 @@
     "description": "Hyunsu got in touch. He'd failed the final interview. The end of more than six years of exams.\n\nAnd yet his voice was calm. Through the phone came the sound of him drinking something. Coffee, maybe. A man whose world has ended doesn't drink coffee.\n\n\"I'll just try again. This is the pace I live at.\"\n\n{name}, searching for words of comfort, stopped instead. A man who had spent more than six years bound to that exam owned that sentence. {name}, in his third year in Seoul, did not.",
     "choices": [
       {
-        "text": "\"I envy your pace.\" — say it honestly",
+        "text": "\"I envy your pace.\"",
         "result_text": "He meant it. Hyunsu went quiet a moment, then laughed. \"Look at you, saying things like that.\"\n\nBehind the laugh came the sound of a cup being set down.\n\nAfter hanging up, {name} doubted his own pace for the first time in a while. And for the first time, it occurred to him that doubt might not be an entirely bad thing."
       },
       {
@@ -129,7 +129,7 @@
         "result_text": "Drying his face with the towel, he decided. To unfold the folded things, one at a time.\n\nBack in his room, the first thing he did was call one of the numbers he'd been putting off. While it rang, his heart beat a little fast.\n\nEven if the account came a little later — so this face wouldn't turn unfamiliar again."
       },
       {
-        "text": "Keep this pace — almost there",
+        "text": "Keep this pace",
         "result_text": "Almost there. {name} thought so and sat back down at the desk. The water marks on the mirror he left to dry.\n\nAlmost there — how far does that phrase actually reach? He folded the question and put it in the drawer.\n\nHis hands knew the folding motion well by now."
       }
     ]
@@ -144,11 +144,11 @@
     },
     "choices": [
       {
-        "text": "\"Once this year ends.\" — make a concrete promise",
+        "text": "\"Once this year is over.\"",
         "result_text": "Once said, it became a promise. He didn't set a date, but for the first time he spoke 'after' out loud.\n\nThe other person nodded quietly. Even after the nod stopped, the eyes stayed on {name}.\n\nHe pushed the cold cup aside and ordered a fresh one. It felt like an evening where that much, at least, was allowed."
       },
       {
-        "text": "\"Just a little more.\" — put it off",
+        "text": "\"Just a little longer.\"",
         "result_text": "\"Just a little more.\" {name} couldn't count how many times he'd said it.\n\nThe other person said they understood. Saying you understand doesn't always mean you do.\n\nThey left the cafe and walked in their separate directions. When he looked back after a few steps, the other was walking on without looking back."
       }
     ]

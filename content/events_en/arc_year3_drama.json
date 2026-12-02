@@ -30,11 +30,11 @@
     },
     "choices": [
       {
-        "text": "\"I'm doing okay. Nice to hear from you.\" — straightforward",
+        "text": "\"I'm doing okay. Good to hear from you.\"",
         "result_text": "\"I've been doing all right. It's good to hear from you.\"\n\nHer reply came quickly. \"I'm glad. I've been changing direction a little too. We should meet sometime.\" No date followed the invitation.\n\n{name} sent a smiling face and closed the chat. They retreated again to the edges of each other's lives. This time, at least, one small light remained at the edge."
       },
       {
-        "text": "\"You helped me a lot back then. I think I've found my own way now.\" — honest",
+        "text": "\"You helped me a lot back then. I think I've found my own way now.\"",
         "result_text": "\"You helped me a great deal back then. I think I've started finding my own way.\"\n\nAfter a pause, Jiyeon asked, \"What kind of way?\" {name} expected to answer in a few lines. Writing about what he had chosen, what he had hesitated over, and the standards he had reconsidered gave the intervening time a shape for the first time.\n\nJiyeon sent a long reply of her own. \"I'm looking for something I can do under my own name too.\" What began as a brief inquiry opened into things they had not finished saying."
       }
     ]
@@ -49,7 +49,7 @@
     },
     "choices": [
       {
-        "text": "\"I'll get there, Father.\" — said it out loud",
+        "text": "\"I'll get there, Father.\"",
         "result_text": "The words came out.\n\nNo one heard. Father isn't here. He said it anyway."
       },
       {
@@ -146,15 +146,15 @@
     "description": "When they finally met, the corner of a thick exam guide protruded from Jiyeon's bag. She pushed it down while they waited for coffee, then spoke first.\n\n\"I'm studying for the licensed real-estate agent exam.\"\n\n{name} stopped with his cup halfway raised. Her father ran a property company; she had once received early listings with a single phone call. He could not see why she would spend evenings adding highlighter marks to an exam book.\n\nJiyeon rested a hand on its cover as if she had expected the question. Her expression waited for a story about her, not her father's company.",
     "choices": [
       {
-        "text": "\"Is it for your father's company?\" — asked directly",
+        "text": "\"Is it for your father's company?\"",
         "result_text": "\"Is it for your father's company?\"\n\nJiyeon gave the short smile of someone who had expected exactly that. \"No. I want one thing that's mine. Something I can do under my own name, not as the property owner's daughter.\" Her fingertips pressed the book's cover.\n\n{name} did not ask another question. For the first time, he understood that even someone born far ahead might need money and a place carrying only her own name. The word \"mine\" lingered longer than the coffee."
       },
       {
-        "text": "\"That exam isn't easy, is it?\" — realistic",
+        "text": "\"Isn't that exam hard?\"",
         "result_text": "\"That exam is difficult, isn't it?\"\n\n\"It is.\" Jiyeon opened the guide to a page dense with notes. \"That's why I want to do it. If it were easy, how would it be different from working for my father?\"\n\n{name} noticed how the page corners had worn soft. He did not fully understand why someone with every advantage would choose an inconvenient road. The frayed paper explained more accurately than she could."
       },
       {
-        "text": "\"I think you'll do great.\" — kept it light",
+        "text": "\"I think you'll do well.\"",
         "result_text": "\"I think you'll do well. You've always been good at anything you try.\"\n\nJiyeon smiled and thanked him. The conversation moved on without harming the mood. The compliment was not false.\n\nOnly after they parted did {name} understand that he had praised what she already possessed without asking why she needed to build what she did not. Easy sentences always ended safely."
       }
     ]
@@ -165,15 +165,15 @@
     "description": "A photograph of a train ticket and a short message arrived from Han Jiyeon. It was one way from Seoul Station to Busan.\n\n\"I'm moving down to Busan. I'm going to open a small brokerage under my own name.\"\n\n{name} read the departure time and seat number three times for no reason. He tapped the photograph to open it, then spread two fingers over it. The arrow between Seoul and Busan stretched across the screen. The words \"under my own name\" were hidden behind the image.\n\nPressing Back returned him to the conversation, bringing those words and the one-way ticket onto the same screen again.\n\nThe cursor blinked in the reply field. On a screen, the distance between sending someone off and asking her to stay was only a few words.",
     "choices": [
       {
-        "text": "\"Take care. Sincerely.\" — let her go",
+        "text": "\"Take care. I mean it.\"",
         "result_text": "\"Take care. I truly hope it works out.\"\n\nJiyeon replied, \"Thank you. I'll call when I come up to Seoul.\" A blurred photograph of the platform arrived a moment later, taken through the train window.\n\n{name} wrote nothing more and locked the screen. It felt as though he had sent her off properly, yet words remained in his hand. Even after the departure time passed, the final photograph in the chat did not move."
       },
       {
-        "text": "\"You should have done this ages ago.\" — honest",
+        "text": "\"You should have done this ages ago.\"",
         "result_text": "\"You should have done this years ago.\"\n\nAfter a pause, Jiyeon answered, \"You're right. It's late.\" Another bubble followed. \"Still, I'm glad it's now. Before it gets any later.\"\n\n{name} studied the sentence. It did not seem meant only for the woman going to Busan. The one-way ticket quietly told him that it was not too late for him either."
       },
       {
-        "text": "\"You could stay here, you know.\" — wanted to hold her back",
+        "text": "\"You could stay here, you know.\"",
         "result_text": "\"You could stay here, you know.\"\n\nThe read receipt appeared, followed by a long silence. {name} began another sentence and stopped. At last, Jiyeon sent only, \"Thank you.\" She did not say what she was thanking him for.\n\nHe had meant to hold her, but the conversation ended sooner instead. The departure time kept approaching unchanged. Only his words remained on the Seoul side."
       }
     ]
@@ -259,7 +259,7 @@
     "description": "Jiyeon's name came up over lunch with a mutual contact. Her Busan office had settled in; she had hired staff and earned a local reputation for careful work. News {name} had not asked for arrived one piece at a time across the table.\n\nThe contact took a drink of water, then added, \"Oh, and I hear she's seeing someone there. Someone from Busan.\"\n\n{name}'s chopsticks stopped above a side dish. Relief that she was doing well arrived beside the knowledge that seasons he knew nothing about had accumulated.\n\nNeither feeling was false, which made it difficult to give the whole thing one name.",
     "choices": [
       {
-        "text": "\"That's great.\" — said it sincerely",
+        "text": "\"That's good news.\"",
         "result_text": "\"That's wonderful. I mean it.\"\n\nOnce the words were out, {name} knew they were true. In Busan, Jiyeon had built an office and relationships under her own name. The \"something of mine\" she once described had become a life concrete enough for other people to report.\n\nThe conversation moved on. {name} picked up the cold side dish. \"Different directions\" had first sounded like goodbye. Today it remained as the sentence that had let neither of them be wrong."
       },
       {
@@ -279,7 +279,7 @@
     "choices": [
       {
         "text": "Said it honestly. \"I'm seeing someone right now.\"",
-        "result_text": "Jiyeon was quiet for a moment. Then smiled. \"I know. I just mean — you're a good person.\"\n\nThey finished their coffee. It wasn't awkward.\n\nLearned that day — honest words don't break things."
+        "result_text": "Jiyeon was quiet for a moment. Then smiled. \"I know. I just mean — you're a good person.\"\n\nThey finished their coffee. It wasn't awkward."
       },
       {
         "text": "(Said nothing. Let her misread it.)",
@@ -654,7 +654,7 @@
         "result_text": "He closed the article. The words spoken in that café remained. Instead of going over them again, {name} slipped the phone into his pocket.\n\nHe did not want the article to dictate what he did with the rest of his day."
       },
       {
-        "text": "Opened Father's number — wanting to tell him the news.",
+        "text": "Open Father's number",
         "result_text": "Father's name and number remained in Contacts. {name} tapped Share on the article, then stopped at the recipient field.\n\nHe wanted to tell him that more victims had surfaced, that what happened to Father had not been the only case. But this was no longer a number that could connect. The link was never sent.\n\nHe closed the article. Father's name was still in the recipient field."
       },
       {

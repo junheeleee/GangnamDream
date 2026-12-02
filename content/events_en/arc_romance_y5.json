@@ -10,11 +10,11 @@
     },
     "choices": [
       {
-      "text": "\"Together. No — I want us to go together.\" — an answer four years late",
+      "text": "\"Let's go together. No — I want us to go together.\"",
       "result_text": "\"Together. No, I want us to go together.\"\n\nDaeun's hand stopped on the bag strap. Her eyes shone before the smile arrived, small and composed. \"...So do I, Minjun. I have for a long time.\"\n\nThe clerk switched off the final row of lights. They left the café side by side. Outside the door, two sentences carried alone for four years finally pointed in the same direction."
       },
       {
-        "text": "\"I'm not sure yet. I think I'll know once I get there\" — honest",
+        "text": "\"I don't know yet. I think I'll know once I get there.\"",
       "result_text": "\"I still don't know. I think I have to reach Gangnam first.\"\n\nDaeun adjusted her grip on the bag and nodded. \"I understand. Thank you for being honest.\" She smiled, but her shoulders were straighter than usual when she opened the door first.\n\nThey walked in opposite directions from the café. In the place where he postponed an answer, he had not left even a request for her to wait."
       }
     ]
@@ -25,11 +25,11 @@
     "description": "37. Near Gangnam.\n\nJiyeon reached out first.\n\"I'm coming up to Seoul this month. Let me know if you want to meet.\"\n\nLooked at that message for a long time.\n\nThought about the time spent with Jiyeon. First it was an accident. Then a coincidence. At some point — it became a choice.\n\nBoth of them knew they were heading toward the same place, for similar reasons.\n\nNeeded to see her.",
     "choices": [
       {
-        "text": "Go to meet her — \"I wanted to see you too\"",
+        "text": "\"I wanted to see you too. Let's meet.\"",
         "result_text": "Met at a cafe near Gangnam. She smiled first.\n\"Both of us made it here.\"\nNeither had to say all of how they got there. They both already knew."
       },
       {
-        "text": "\"This is enough for what it was\" — don't reach out",
+        "text": "Close the message without replying",
         "result_text": "No reply sent. That world wasn't {name}'s to enter.\nJiyeon went to Gangnam. {name} was headed there too. Same city, different roads."
       }
     ],
