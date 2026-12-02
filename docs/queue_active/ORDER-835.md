@@ -163,7 +163,7 @@
 
 [~] C 국면 길이 비교. systems/InvestmentSystem.gd·docs/BALANCE.md의 후보는 같은 시드의 MarketModelCheck와 정책 런으로 대조한다.
 
-[21판 월말 궤적과 선택 영수증](../queue_archive/ORDER-835-E5-CAPITAL-LADDER.md).
+[1,000판 궤적·대출·결정 영수증](../queue_archive/ORDER-835-E5-historical-1000.md).
 
 ### Codex 의견 (2026-12-02)
 
