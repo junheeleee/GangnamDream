@@ -129,3 +129,4 @@ Claude 선행 작업: `scenes/fx/` 아래 공용 상호작용 위젯과 사건 �
 - 비용: 검사 실행 1회. 제품 입력·애니메이션 경로를 변경할 때 드는 재검증을 피한다.
 
 - [~] G: 2026-12-02 새 손글씨 서체의 배포 고지를 검증한다. 소유 파일은 assets/fonts/FONT_LICENSE_LEDGER.md, tools/third_party_notice_audit.py, tools/First30SecondsCheck.gd, content/meta/third_party_notices.json, docs/queue_active/ORDER-844.md의 실행 증거 요약이다.
+- [~] A: Codex 2026-12-02. 24주 패드 경로가 프롤로그 따라 쓰기에서 정지한 실측에 따라 tools/ScreenshotQA.gd의 실제 입력 경로를 수리하고 KO 패드·EN 키보드를 검증한다.
