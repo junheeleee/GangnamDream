@@ -113,3 +113,11 @@ in the current source tree.
 Two 280-frame Godot captures exercised the same keypad, writing, scan and phone
 widgets at 30 fps with the original and revised effects. Each yielded 448,000
 stereo PCM frames. Source, full-run audio and game audio contract checks passed.
+
+The remaining physical cues used by these widgets retain their recordings.
+`paper_handle` accompanies sliding the wrapped item, using the recorded paper
+rattle. `ink_close` uses a shorter release from the same paper source on
+backspace. `queue_chime` is the recorded public-address chime on transfer
+completion. `phone_vibrate` uses the OwlishMedia recording of a vibrating phone
+on the surrounding story page. These four have separate timing or source
+material from the single-press, send and decision cues.
