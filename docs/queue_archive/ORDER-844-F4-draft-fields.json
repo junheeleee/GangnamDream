@@ -2,149 +2,149 @@
   "ko": [
     {
       "id": "arc_final_countdown_property_self_executed",
-      "title": "",
-      "description": "",
+      "title": "내 이름으로 남은 마지막 장",
+      "description": "38세 생일까지 7일. 등기소에서 돌아온 {name}은 처음 30억원을 적었던 수첩 옆에 등기 완료 문자를 띄웠다. 소유자 칸에는 {name}의 이름 하나뿐이었다. 그 아래 대출 명세에는 잔금을 맞추느라 진 빚이 줄지어 있었다.\n\n열쇠는 아직 봉투째 책상 끝에 놓여 있었다. 민서의 회색 표시, 상철의 빨간 선, 현수가 되물었던 이름은 수첩에 그대로였다.\n\n마지막 장에는 한 줄만 비어 있었다.",
       "choices": [
         {
-          "text": "",
-          "result_text": ""
+          "text": "마지막 줄에 내 이름을 쓰고, 이 집의 빚까지 내 몫으로 적는다",
+          "result_text": "{name}은 등기 문자의 소유자 이름과 수첩의 빈 줄을 맞췄다. 그 아래에 대출 명세의 숫자를 그대로 옮겨 적고 ‘내 몫’이라고 썼다.\n\n이름과 빚이 한 쪽에 같이 남았다. 열쇠 봉투는 열지 않았다. 펜을 놓자 손바닥에 볼펜 자국이 얕게 남아 있었다."
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "집값과 빚, 사람들의 시간을 모두 비용 열에 넣고 한 번 더 계산한다",
+          "result_text": "{name}은 감정가와 대출 잔액, 민서의 검토 시간, 상철의 경로를 수익과 비용의 열로 옮겼다. 순자산 칸의 숫자가 한 번 깜빡이고 멈췄다.\n\n마지막 줄에는 그 숫자 옆에 자기 이름을 크게 썼다. 펜 끝이 종이를 눌러 다음 장에 같은 획이 남았다."
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "수첩에 나를 불러 준 사람들의 이름부터 적고 마지막에 내 이름을 놓는다",
+          "result_text": "{name}은 등기 문자를 끄고 빈 면에 민서, 현수, 상철, 재혁, 아버지의 이름을 한 글자씩 적었다. 마지막에 자기 이름을 놓았다.\n\n소유자 칸의 이름은 하나였지만 종이 위의 이름은 여럿이었다. {name}은 아직 답을 들을 수 있는 첫 연락처를 열었다."
         }
       ]
     },
     {
       "id": "arc_y5_contract_execution_property",
-      "title": "",
-      "description": "",
+      "title": "계약금만 움직이는 자리",
+      "description": "부동산 사무실 프린터가 접수번호 227이 적힌 자기 명의 사본을 내놓았다. 동의자 칸에는 ‘해당 없음’이 찍혀 있었다. 상철은 매도인 쪽 의자에 앉지 않고 벽 옆에 서 있었다.\n\n중개사가 계약서 첫 장의 금액 두 줄을 볼펜으로 짚었다. 매매가 25억 8,000만원. 계약금 2억 5,800만원, 오늘. “잔금은 등기하는 날 받습니다. 오늘 움직이는 건 계약금뿐이에요.”\n\n이체 화면에는 {name}이 실제로 끌어온 돈만 줄지어 있었다. 서명 칸은 아직 비어 있었다.",
       "choices": [
         {
-          "text": "",
-          "result_text": ""
+          "text": "계약금 2억 5,800만원을 보내고 계약서에 서명한다",
+          "result_text": "{name}은 수취인 이름과 금액을 소리 내 읽은 뒤 이체 버튼을 눌렀다. 은행 확인음이 한 번 났다. 중개사가 ‘계약금 수령’ 도장을 찍고 잔금 날짜를 달력에 동그라미 쳤다.\n\n열쇠 봉투는 매도인 쪽 서랍으로 돌아갔다. 등기하는 날까지 잔금이 모이지 않으면 오늘 보낸 돈은 돌아오지 않는다. 계약서 마지막 장에 그 한 줄이 {name}의 서명 바로 위에 있었다."
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "이체 화면을 닫고 서명하지 않은 채 사무실을 나온다",
+          "result_text": "{name}은 이체 화면을 닫고 볼펜 뚜껑을 끼웠다. 중개사는 계약서를 클리어 파일에 다시 넣었다. 상철은 붙잡지 않았다.\n\n계좌에는 새 이체 내역이 없었다. 엘리베이터 거울에 비친 손에는 아무 서류도 들려 있지 않았다."
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "상철에게 이 거래에서 빠지겠다고 말하고 사본을 돌려준다",
+          "result_text": "“여기까지만 하겠습니다.” {name}은 접수 사본을 상철 쪽으로 밀었다. 상철은 종이를 받아 반으로 접었다. “자네 돈이니 자네가 정하는 거지.”\n\n돈은 한 푼도 움직이지 않았다. 사무실을 나서는 {name}의 뒤에서 프린터가 다음 서류를 뱉기 시작했다."
         }
       ]
     },
     {
       "id": "arc_y5_contract_execution_property_jiyeon_filing",
-      "title": "",
-      "description": "",
+      "title": "제한선 안의 계약금",
+      "description": "부동산 사무실 프린터가 접수 사본 두 장을 내놓았다. 한 장에는 {name}의 이름, 다른 장에는 지연의 이름과 그녀가 직접 그은 제한선이 있었다. 동의서 끝에 적힌 숫자보다 한 원도 넘지 않는다는 선이었다.\n\n중개사가 금액 두 줄을 짚었다. 매매가 25억 8,000만원. 계약금 2억 5,800만원, 오늘. “잔금은 등기하는 날입니다. 오늘은 계약금만 움직여요.”\n\n상철은 벽 옆에 서 있었다. 지연의 이름은 종이 위에만 있었다.",
       "choices": [
         {
-          "text": "",
-          "result_text": ""
+          "text": "계약금 2억 5,800만원을 보내고, 지연의 제한선 안에서만 서명한다",
+          "result_text": "{name}은 이체 금액이 지연의 제한선 안쪽인지 한 번 더 대조한 뒤 버튼을 눌렀다. 확인음이 났다. 중개사가 ‘계약금 수령’ 도장을 찍었다.\n\n등기하는 날까지 잔금이 모이지 않으면 계약금은 돌아오지 않는다. {name}은 그 조항 옆에 지연의 제한선 번호를 볼펜으로 옮겨 적었다. 그녀의 책임이 어디서 끝나는지, 자기 눈으로 다시 찾을 수 있게."
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "이체 화면을 닫고, 지연의 동의서를 쓰지 않은 채 사무실을 나온다",
+          "result_text": "{name}은 이체 화면을 닫고 지연의 동의서를 접수 사본 위에 엎어 두었다. 중개사는 아무것도 묻지 않았다.\n\n계좌에도, 지연의 이름 아래에도 새 숫자가 생기지 않았다. 동의서는 {name}의 가방 안쪽 주머니로 돌아갔다."
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "상철에게 빠지겠다고 말하고, 지연에게 동의서를 쓰지 않았다고 알린다",
+          "result_text": "“여기까지만 하겠습니다.” {name}은 사본을 상철에게 돌려주고 복도로 나와 지연에게 문자를 썼다. ‘동의서는 쓰지 않았어. 네 이름으로 움직인 돈은 없어.’\n\n전송 시각이 찍혔다. 답장은 오지 않았지만, 지연의 이름 아래에는 처음 받은 날의 숫자만 남았다."
         }
       ]
     },
     {
       "id": "arc_y5_property_deposit_guarantee_return",
-      "title": "",
-      "description": "",
+      "title": "계약금 다음 날의 보증 서류",
+      "description": "계약금을 보낸 지 사흘째 밤이었다. 책상 위에는 계약서 사본과 재혁의 보증 서류가 나란히 놓였다. 등기까지 남은 날짜가 달력에 손가락 두 마디만큼 있었다.\n\n재혁의 보증 건은 그때 정한 그대로였다. 바뀐 것은 {name}의 계좌에서 2억 5,800만원이 빠져나갔다는 사실 하나였다. 대화창에는 재혁의 마지막 말풍선이 그대로 있었다.",
       "choices": [
         {
-          "text": "",
-          "result_text": ""
+          "text": "재혁에게, 집 계약금은 내 돈으로 냈고 네 보증 건은 그대로라고 한 줄 남긴다",
+          "result_text": "{name}은 썼다. “집 계약금은 내 이름, 내 돈으로 냈어. 네 보증 건은 그때 말한 그대로야.” 더 보태지 않고 전송을 눌렀다.\n\n말풍선 옆에 시각이 찍혔다. {name}은 재혁의 서류를 계약서 사본과 다른 파일에 넣었다. 두 장이 같은 클립에 끼는 일은 없을 것이었다."
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "재혁에게는 아무것도 보내지 않고, 원장에 두 서류를 따로 적는다",
+          "result_text": "{name}은 원장 한 칸에 계약금 이체 시각을, 다음 칸에 재혁의 보증 건을 적었다. 두 줄 사이를 한 칸 비워 두었다.\n\n대화창은 열지 않았다. 펜 뚜껑을 닫는 소리가 방 안에서 유난히 크게 났다."
         }
       ]
     },
     {
       "id": "arc_y5_property_deposit_father_alive",
-      "title": "",
-      "description": "",
+      "title": "등기 전날 밤, 아버지 번호",
+      "description": "등기 전날 밤이었다. 계약서 사본 옆에 아버지의 오래된 보증 사본이 놓였다. 받침 하나가 희미한 아버지 이름 위로, 어제 찍힌 ‘계약금 수령’ 도장이 겹쳐 보였다.\n\n돈은 이미 움직였다. 내일 잔금이 맞으면 등기가 나고, 맞지 않으면 계약금은 돌아오지 않는다. {name}은 휴대폰에서 아버지 연락처를 열었다. 화면이 어두워지자 엄지로 한 번 짚었다.",
       "choices": [
         {
-          "text": "",
-          "result_text": ""
+          "text": "아버지에게 계약금을 냈고 내일이 등기라고, 숨기지 않고 보낸다",
+          "result_text": "{name}은 썼다. ‘아버지, 집 계약금을 제 이름으로 냈어요. 내일 등기입니다. 잘못되면 그것도 제 몫이에요.’\n\n전송 시각이 찍혔다. {name}은 답을 기다리지 않고 휴대폰을 계약서 사본 위에 엎어 두었다. 화면 아래로 새어 나온 빛이 아버지 이름 언저리에 잠깐 머물다 꺼졌다."
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "등기가 끝난 뒤 걸 전화의 첫 문장을 연락처 메모에 저장한다",
+          "result_text": "{name}은 연락처 메모에 적었다. ‘결과가 어떻든 제가 먼저 말할게요.’ 그 아래에 ‘그때 보증 서실 때, 무엇을 믿으셨어요’라고 한 줄 더 썼다.\n\n메모 제목은 ‘등기 다음 날’로 저장했다. 대화창은 열지 않았다."
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "연락처를 닫고 두 서류 사이에 오늘 날짜만 적는다",
+          "result_text": "{name}은 연락처를 닫고 아버지의 보증 사본과 계약서 사본 사이에 빈 종이를 끼웠다. 오늘 날짜를 쓰고 펜을 놓았다.\n\n휴대폰에는 새 발송 시각이 없었다. 내일 저녁이면 그 빈 종이 위에 무엇을 적을지 정해져 있을 것이었다."
         }
       ]
     },
     {
       "id": "arc_y5_property_deposit_father_passed",
-      "title": "",
-      "description": "",
+      "title": "등기 전날 밤, 빈 의자",
+      "description": "등기 전날 밤이었다. 수첩 옆에 아버지의 보증 사본과 어제 받은 계약금 영수증이 놓였다. 접힌 약봉지가 사본 귀퉁이를 덮었다. 맞은편 의자는 비어 있었다.\n\n돈은 이미 움직였다. 내일 잔금이 맞으면 등기가 나고, 맞지 않으면 계약금은 돌아오지 않는다. 약봉지를 조금 밀자 아버지 이름이 끝까지 보였다.",
       "choices": [
         {
-          "text": "",
-          "result_text": ""
+          "text": "아버지에게 남길 한 문장을 써서 영수증과 함께 봉투에 넣는다",
+          "result_text": "{name}은 썼다. ‘아버지, 제 이름으로 계약금을 냈어요. 내일 어떻게 되든 아버지 이름 뒤에 숨지 않을게요.’ 그 아래에 날짜를 적고 종이를 한 번 접었다.\n\n접힌 문장은 약봉지와 계약금 영수증 사이로 들어갔다. {name}은 봉투 입구를 닫지 않았다."
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "빈 의자 앞에서 계약금 금액과 내일 날짜를 소리 내어 읽는다",
+          "result_text": "{name}은 맞은편 의자를 향해 읽었다. 2억 5,800만원. 내일 오후 두 시, 등기소.\n\n“아버지, 이번엔 제 이름이에요.”\n\n냉장고가 한 번 돌아가는 동안 의자는 비어 있었다. {name}은 더 말하지 않고 수첩을 덮었다."
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "말 대신 보증 사본과 계약금 영수증을 같은 파일에 넣는다",
+          "result_text": "{name}은 아버지의 보증 사본 뒤에 계약금 영수증을 넣고, 구분지에 오늘 날짜를 적었다. 약봉지를 맨 앞에 두고 투명 파일을 닫았다.\n\n말은 남기지 않았다. 다만 파일을 다시 열면 가장 먼저 보이는 것이 아버지의 이름이 되었다."
         }
       ]
     },
     {
       "id": "arc_final_countdown_other_filing_executed",
-      "title": "",
-      "description": "",
+      "title": "두 이름이 남은 마지막 장",
+      "description": "38세 생일까지 7일. 등기소에서 돌아온 {name}은 처음 30억원을 적었던 수첩 옆에 등기 완료 문자와 지연의 제한 동의서를 펼쳤다. 소유자 칸에는 {name}의 이름 하나. 대출 명세의 공동채무 칸에는 지연의 이름과, 그녀가 그은 선 안의 숫자가 있었다.\n\n열쇠 봉투는 책상 끝에 닫힌 채 놓였다. 집은 {name}의 이름으로 남았다. 빚의 일부에는 지연의 이름도 함께 걸려 있었다.\n\n마지막 장에는 한 줄만 비어 있었다.",
       "choices": [
         {
-          "text": "",
-          "result_text": ""
+          "text": "마지막 줄에 내 이름을 쓰고, 지연의 제한선 밖 책임까지 내 몫으로 적는다",
+          "result_text": "{name}은 소유자 칸의 자기 이름과 수첩의 빈 줄을 맞췄다. 지연의 이름은 지우지 않고, 그 아래에 ‘이 선 밖의 빚은 {name}의 몫’이라고 적었다.\n\n두 이름과 제한선이 한 쪽에 남았다. 열쇠 봉투는 열지 않았다. 지연의 글씨와 자기 글씨 사이에 종이 한 줄만큼의 간격이 생겼다."
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "지연의 이름과 민서의 시간까지 비용 열에 넣고 한 번 더 계산한다",
+          "result_text": "{name}은 지연의 공동채무 한도, 민서의 검토 시간, 상철의 경로를 수익과 비용의 열로 옮겼다. 사람의 이름이 다시 숫자에 가까워졌다.\n\n마지막 줄에는 자기 이름을 크게 썼다. 펜 끝이 다음 장까지 눌렸다. 열쇠 봉투의 금속이 책상 끝에서 한 번 작게 울렸다."
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "수첩에 나를 불러 준 사람들의 이름부터 적고 마지막에 내 이름을 놓는다",
+          "result_text": "{name}은 동의서를 뒤집고 빈 면에 지연, 민서, 현수, 상철, 재혁, 아버지의 이름을 한 글자씩 적었다. 마지막에 자기 이름을 놓았다.\n\n제한 동의와 빚이 사라진 것은 아니었다. 다만 종이 위에서는 사람의 이름이 먼저 보였다. {name}은 아직 답을 들을 수 있는 첫 연락처를 열었다."
         }
       ]
     },
     {
       "id": "arc_final_countdown_property_forfeited",
-      "title": "",
-      "description": "",
+      "title": "열쇠 없는 마지막 장",
+      "description": "38세 생일까지 7일. 등기소 창구에서 돌아온 {name}의 손에는 계약 해제 통지서 한 장뿐이었다. 잔금은 맞지 않았다. 계약금 2억 5,800만원은 조항대로 돌아오지 않았다.\n\n열쇠 봉투도, 등기 문자도 없었다. 수첩에는 처음 적었던 30억원과, 계약금을 보낸 날의 이체 시각이 그대로 있었다. 그날 빌린 돈이 있다면 그 숫자도 함께 남아 있었다.\n\n마지막 장에는 한 줄만 비어 있었다.",
       "choices": [
         {
-          "text": "",
-          "result_text": ""
+          "text": "마지막 줄에 내 이름을 쓰고, 잃은 계약금을 내 몫으로 적는다",
+          "result_text": "{name}은 해제 통지서의 금액을 수첩에 그대로 옮기고 ‘내 몫’이라고 썼다. 그 위에 자기 이름을 적었다.\n\n집은 없었다. 잃은 돈과 이름은 한 쪽에 같이 남았다. 펜을 놓자 통지서의 접힌 자국이 수첩 위에서 천천히 펴졌다."
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "무엇이 모자랐는지 숫자로 한 번 더 계산한다",
+          "result_text": "{name}은 잔금, 모은 돈, 빌릴 수 있었던 한도를 차례로 적었다. 모자란 칸의 숫자가 마지막에 남았다.\n\n그 숫자 아래에 자기 이름을 썼다. 계산은 맞았다. 맞은 계산이 집을 대신하지는 않았다."
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "통지서를 덮고, 나를 불러 준 사람들의 이름부터 적는다",
+          "result_text": "{name}은 통지서를 뒤집고 빈 면에 사람들의 이름을 한 글자씩 적었다. 마지막에 자기 이름을 놓았다.\n\n잃은 돈은 돌아오지 않았다. 종이 위의 이름들은 하나도 지워지지 않았다. {name}은 아직 답을 들을 수 있는 첫 연락처를 열었다."
         }
       ]
     }
@@ -152,149 +152,149 @@
   "en": [
     {
       "id": "arc_final_countdown_property_self_executed",
-      "title": "",
-      "description": "",
+      "title": "The Last Page, in My Name",
+      "description": "Seven days until his thirty-eighth birthday. Back from the registry office, {name} set the registration text beside the notebook where he had first written 3 billion won. The owner line held one name: his. Below it, the loan statement listed the debt he had taken on to close the balance.\n\nThe keys sat at the edge of the desk, still in their envelope. Minseo's gray marks, Sangchul's red line, the name Hyunsu had asked about twice were all still in the notebook.\n\nOnly one line on the last page was empty.",
       "choices": [
         {
-          "text": "",
-          "result_text": ""
+          "text": "Write your name on the last line, and count the debt on this home as yours",
+          "result_text": "{name} lined up the owner's name in the text with the empty line in the notebook. Beneath it he copied the loan figures exactly and wrote ‘mine.’\n\nThe name and the debt stayed on the same page. He didn't open the key envelope. When he set the pen down, a faint groove from it was left in his palm."
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "Put the home's value, the debt and everyone's time in the cost column, and calculate once more",
+          "result_text": "{name} moved the appraisal, the loan balance, Minseo's review hours and Sangchul's route into columns of gain and cost. The net-worth figure flickered once and settled.\n\nOn the last line he wrote his name large beside that figure. The pen pressed hard enough to leave the same stroke on the next page."
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "Write first the names of those who called you by name, and put yours last",
+          "result_text": "{name} turned off the registration text and, on a blank page, wrote Minseo, Hyunsu, Sangchul, Jaehyuk, Father, one letter at a time. His own name went last.\n\nThere was one name on the owner line, but many on the paper. {name} opened the first contact who could still answer."
         }
       ]
     },
     {
       "id": "arc_y5_contract_execution_property",
-      "title": "",
-      "description": "",
+      "title": "Only the Deposit Moves",
+      "description": "The printer in the realty office pushed out a copy in {name}'s own name, filing number 227. The co-signer line read “N/A.” Sangchul did not sit on the seller's side. He stood by the wall.\n\nThe agent tapped two lines on the contract with her pen. Sale price: 2.58 billion won. Deposit: 258 million won, today. “The balance is due on the day of registration. Only the deposit moves today.”\n\nThe transfer screen listed only the money {name} had actually pulled together. The signature line was still empty.",
       "choices": [
         {
-          "text": "",
-          "result_text": ""
+          "text": "Send the 258 million won deposit and sign the contract",
+          "result_text": "{name} read the payee's name and the amount aloud, then pressed transfer. The bank chimed once. The agent stamped “Deposit received” and circled the balance date on the calendar.\n\nThe key envelope went back into the seller's drawer. If the balance was not ready by registration day, today's money would not come back. That line sat on the last page, just above {name}'s signature."
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "Close the transfer screen and leave without signing",
+          "result_text": "{name} closed the transfer screen and capped the pen. The agent slid the contract back into its sleeve. Sangchul didn't stop him.\n\nNo new transfer showed in the account. In the elevator mirror, his hands held no papers at all."
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "Tell Sangchul you're out of this deal and hand back the copy",
+          "result_text": "“This is as far as I go.” {name} pushed the filing copy across to Sangchul. Sangchul took it and folded it in half. “Your money, your call.”\n\nNot a won had moved. Behind {name}, as he left, the printer began feeding out the next document."
         }
       ]
     },
     {
       "id": "arc_y5_contract_execution_property_jiyeon_filing",
-      "title": "",
-      "description": "",
+      "title": "A Deposit Inside Her Line",
+      "description": "The printer pushed out two filing copies. One bore {name}'s name. The other bore Jiyeon's, with the limit she had drawn herself: not one won past the figure written at the end of her consent.\n\nThe agent tapped two lines. Sale price: 2.58 billion won. Deposit: 258 million won, today. “The balance is due on registration day. Only the deposit moves today.”\n\nSangchul stood by the wall. Jiyeon's name was there only on paper.",
       "choices": [
         {
-          "text": "",
-          "result_text": ""
+          "text": "Send the 258 million won deposit, signing only within Jiyeon's limit",
+          "result_text": "{name} checked once more that the transfer sat inside Jiyeon's line, then pressed the button. The chime sounded. The agent stamped “Deposit received.”\n\nIf the balance was not ready by registration day, the deposit would not come back. Beside that clause {name} copied the number of Jiyeon's limit in pen, so he could find again, with his own eyes, where her responsibility ended."
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "Close the transfer screen and leave without using Jiyeon's consent",
+          "result_text": "{name} closed the transfer screen and laid Jiyeon's consent face down on the copy. The agent asked nothing.\n\nNo new figure appeared in the account, or under Jiyeon's name. The consent went back into the inner pocket of {name}'s bag."
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "Tell Sangchul you're out, and let Jiyeon know you didn't use her consent",
+          "result_text": "“This is as far as I go.” {name} handed the copy back to Sangchul, stepped into the hallway and typed to Jiyeon. ‘I didn't use the consent. No money moved under your name.’\n\nThe send time appeared. No reply came, but under Jiyeon's name only the figure from the first day remained."
         }
       ]
     },
     {
       "id": "arc_y5_property_deposit_guarantee_return",
-      "title": "",
-      "description": "",
+      "title": "The Guarantee, Three Days After the Deposit",
+      "description": "It was the third night after the deposit went out. On the desk, the contract copy lay beside Jaehyuk's guarantee papers. On the calendar, registration day was two finger-widths away.\n\nJaehyuk's guarantee stood exactly as it had been settled. The only thing that had changed was that 258 million won had left {name}'s account. Jaehyuk's last message still sat at the bottom of the chat.",
       "choices": [
         {
-          "text": "",
-          "result_text": ""
+          "text": "Tell Jaehyuk in one line: the deposit was my money, and your guarantee stands as it was",
+          "result_text": "{name} typed: “I paid the deposit in my name, with my money. Your guarantee is exactly as I said back then.” He added nothing and pressed send.\n\nThe time appeared beside the bubble. {name} filed Jaehyuk's papers apart from the contract copy. The two would never share a clip."
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "Send Jaehyuk nothing, and log the two papers separately in your ledger",
+          "result_text": "{name} wrote the deposit time on one line of the ledger and Jaehyuk's guarantee on the next, leaving an empty line between them.\n\nHe didn't open the chat. The click of the pen cap sounded unusually loud in the room."
         }
       ]
     },
     {
       "id": "arc_y5_property_deposit_father_alive",
-      "title": "",
-      "description": "",
+      "title": "The Night Before Registration, Father's Number",
+      "description": "It was the night before registration. Father's old guarantee copy lay beside the contract copy. Over his name, one letter faded, yesterday's “Deposit received” stamp seemed to overlap.\n\nThe money had already moved. If the balance held tomorrow, the title would be registered. If not, the deposit would not come back. {name} opened Father's contact on his phone. When the screen dimmed, he touched it once with his thumb.",
       "choices": [
         {
-          "text": "",
-          "result_text": ""
+          "text": "Tell Father, hiding nothing, that you paid the deposit and registration is tomorrow",
+          "result_text": "{name} wrote: ‘Dad, I paid the deposit on a home in my name. Registration is tomorrow. If it goes wrong, that's mine too.’\n\nThe send time appeared. {name} didn't wait for a reply. He laid the phone face down on the contract copy. The light leaking from under it rested near Father's name for a moment, then went out."
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "Save the first line of the call you'll make after registration in his contact note",
+          "result_text": "{name} wrote in the contact note: ‘Whatever happens, I'll speak first.’ Below it he added: ‘When you signed that guarantee, what did you believe in?’\n\nHe saved the note as ‘The day after registration’ and did not open the chat."
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "Close the contact and write only today's date between the two papers",
+          "result_text": "{name} closed the contact and slipped a blank sheet between Father's guarantee copy and the contract copy. He wrote today's date and set down the pen.\n\nNo new send time appeared on the phone. By tomorrow evening he would know what to write on that blank sheet."
         }
       ]
     },
     {
       "id": "arc_y5_property_deposit_father_passed",
-      "title": "",
-      "description": "",
+      "title": "The Night Before Registration, the Empty Chair",
+      "description": "It was the night before registration. Beside the notebook lay Father's guarantee copy and yesterday's deposit receipt. A folded medicine packet covered one corner of the copy. The chair across from him was empty.\n\nThe money had already moved. If the balance held tomorrow, the title would be registered. If not, the deposit would not come back. When he nudged the packet aside, Father's name showed in full.",
       "choices": [
         {
-          "text": "",
-          "result_text": ""
+          "text": "Write one sentence for Father and put it in the envelope with the receipt",
+          "result_text": "{name} wrote: ‘Dad, I paid the deposit in my own name. Whatever happens tomorrow, I won't hide behind yours.’ He dated it and folded the paper once.\n\nThe folded sentence slid between the medicine packet and the deposit receipt. {name} left the envelope open."
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "Read the deposit amount and tomorrow's date aloud to the empty chair",
+          "result_text": "{name} read toward the chair across from him. 258 million won. Tomorrow, two in the afternoon, the registry office.\n\n“Dad, this time it's my name.”\n\nThe fridge hummed once. The chair stayed empty. {name} said nothing more and closed the notebook."
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "Instead of words, file the guarantee copy and the receipt together",
+          "result_text": "{name} put the deposit receipt behind Father's guarantee copy and dated the divider. He placed the medicine packet in front and closed the clear file.\n\nHe left no words. But whenever he opened the file again, the first thing he would see was Father's name."
         }
       ]
     },
     {
       "id": "arc_final_countdown_other_filing_executed",
-      "title": "",
-      "description": "",
+      "title": "The Last Page with Two Names",
+      "description": "Seven days until his thirty-eighth birthday. Back from the registry office, {name} spread the registration text and Jiyeon's limited consent beside the notebook where he had first written 3 billion won. The owner line held one name: his. In the loan statement's co-borrower line stood Jiyeon's name, and a figure inside the line she had drawn.\n\nThe key envelope sat closed at the edge of the desk. The home was in {name}'s name. Part of the debt carried Jiyeon's name too.\n\nOnly one line on the last page was empty.",
       "choices": [
         {
-          "text": "",
-          "result_text": ""
+          "text": "Write your name on the last line, and count everything beyond Jiyeon's limit as yours",
+          "result_text": "{name} lined up his name on the owner line with the empty line in the notebook. He did not erase Jiyeon's name. Beneath it he wrote, ‘Any debt past this line is {name}'s.’\n\nTwo names and a limit stayed on the same page. He didn't open the key envelope. Between Jiyeon's handwriting and his own, a single line of paper was left."
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "Put Jiyeon's name and Minseo's time in the cost column, and calculate once more",
+          "result_text": "{name} moved Jiyeon's co-borrowing limit, Minseo's review hours and Sangchul's route into columns of gain and cost. People's names drifted back toward numbers.\n\nOn the last line he wrote his name large. The pen pressed through to the next page. The metal in the key envelope gave one small clink at the edge of the desk."
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "Write first the names of those who called you by name, and put yours last",
+          "result_text": "{name} turned the consent over and, on the blank side, wrote Jiyeon, Minseo, Hyunsu, Sangchul, Jaehyuk, Father, one letter at a time. His own name went last.\n\nThe limited consent and the debt had not gone anywhere. But on the paper, people's names came first. {name} opened the first contact who could still answer."
         }
       ]
     },
     {
       "id": "arc_final_countdown_property_forfeited",
-      "title": "",
-      "description": "",
+      "title": "The Last Page Without Keys",
+      "description": "Seven days until his thirty-eighth birthday. {name} came back from the registry counter holding a single sheet: the notice of termination. The balance had not come together. Under the clause, the 258 million won deposit would not come back.\n\nThere was no key envelope and no registration text. The notebook still held the 3 billion won he had first written, and the transfer time of the deposit. If he had borrowed that day, that figure remained too.\n\nOnly one line on the last page was empty.",
       "choices": [
         {
-          "text": "",
-          "result_text": ""
+          "text": "Write your name on the last line, and count the lost deposit as yours",
+          "result_text": "{name} copied the amount from the notice into the notebook exactly and wrote ‘mine.’ Above it he wrote his name.\n\nThere was no home. The lost money and his name stayed on the same page. When he set down the pen, the fold in the notice slowly opened on the notebook."
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "Calculate once more, in numbers, what fell short",
+          "result_text": "{name} wrote down the balance, the money he had gathered and the limit he could have borrowed, one after another. The shortfall was the last figure left.\n\nUnder it he wrote his name. The math was right. Right math did not stand in for a home."
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "Turn the notice over and write first the names of those who called you by name",
+          "result_text": "{name} turned the notice over and, on the blank side, wrote people's names one letter at a time. His own name went last.\n\nThe lost money did not come back. Not one of the names on the paper was crossed out. {name} opened the first contact who could still answer."
         }
       ]
     }
@@ -302,58 +302,58 @@
   "ja": [
     {
       "id": "arc_final_countdown_property_self_executed",
-      "title": "",
-      "description": "",
+      "title": "自分の名前で残った最後のページ",
+      "description": "38歳の誕生日まで7日。登記所から戻った{name}は、初めて30億ウォンと書いた手帳の横に、登記完了のメッセージを表示した。所有者欄には{name}の名前ひとつだけ。その下の融資明細には、残金を合わせるために背負った借金が並んでいた。\n\n鍵はまだ封筒ごと机の端に置かれていた。ミンソの灰色の印、サンチョルの赤い線、ヒョンスが聞き返した名前は、手帳にそのまま残っていた。\n\n最後のページには、一行だけ空きがあった。",
       "choices": [
         {
-          "text": "",
-          "result_text": ""
+          "text": "最後の行に自分の名前を書き、この家の借金まで自分の分として記す",
+          "result_text": "{name}は登記メッセージの所有者名と手帳の空いた行を合わせた。その下に融資明細の数字をそのまま書き写し、「自分の分」と書いた。\n\n名前と借金が同じページに残った。鍵の封筒は開けなかった。ペンを置くと、手のひらにボールペンの跡が浅く残っていた。"
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "家の値段と借金、人の時間をすべて費用の列に入れ、もう一度計算する",
+          "result_text": "{name}は鑑定価格と融資残高、ミンソの検討時間、サンチョルの経路を、収益と費用の列に移した。純資産欄の数字が一度ちらつき、止まった。\n\n最後の行には、その数字の横に自分の名前を大きく書いた。ペン先が紙を押し、次のページに同じ線が残った。"
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "手帳に、自分の名前を呼んでくれた人たちの名前から書き、最後に自分の名前を置く",
+          "result_text": "{name}は登記メッセージを消し、白いページにミンソ、ヒョンス、サンチョル、ジェヒョク、父の名前を一文字ずつ書いた。最後に自分の名前を置いた。\n\n所有者欄の名前はひとつだったが、紙の上の名前はいくつもあった。{name}は、まだ返事を聞ける最初の連絡先を開いた。"
         }
       ]
     },
     {
       "id": "arc_y5_contract_execution_property",
-      "title": "",
-      "description": "",
+      "title": "手付金だけが動く場所",
+      "description": "不動産事務所のプリンターが、受付番号227の本人名義の写しを吐き出した。同意者欄には「該当なし」と印字されていた。サンチョルは売主側の椅子に座らず、壁際に立っていた。\n\n仲介士がボールペンで契約書一枚目の金額二行を指した。売買価格25億8,000万ウォン。手付金2億5,800万ウォン、本日。「残金は登記の日に受け取ります。今日動くのは手付金だけです」\n\n振込画面には、{name}が実際にかき集めた金だけが並んでいた。署名欄はまだ空いていた。",
       "choices": [
         {
-          "text": "",
-          "result_text": ""
+          "text": "手付金2億5,800万ウォンを送金し、契約書に署名する",
+          "result_text": "{name}は受取人の名前と金額を声に出して読み、振込ボタンを押した。銀行の確認音が一度鳴った。仲介士が「手付金受領」の印を押し、残金の日付をカレンダーに丸で囲んだ。\n\n鍵の封筒は売主側の引き出しに戻った。登記の日までに残金がそろわなければ、今日送った金は戻らない。その一行が、契約書の最後のページ、{name}の署名のすぐ上にあった。"
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "振込画面を閉じ、署名せずに事務所を出る",
+          "result_text": "{name}は振込画面を閉じ、ボールペンのキャップをはめた。仲介士は契約書をクリアファイルに戻した。サンチョルは引き止めなかった。\n\n口座に新しい振込履歴はなかった。エレベーターの鏡に映る手には、書類一枚も握られていなかった。"
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "サンチョルにこの取引から降りると告げ、写しを返す",
+          "result_text": "「ここまでにします」{name}は受付の写しをサンチョルの方へ押しやった。サンチョルは紙を受け取り、半分に折った。「君の金だ。君が決めることだ」\n\n一ウォンも動かなかった。事務所を出る{name}の背後で、プリンターが次の書類を吐き出し始めた。"
         }
       ]
     },
     {
       "id": "arc_final_countdown_other_filing_executed",
-      "title": "",
-      "description": "",
+      "title": "二つの名前が残った最後のページ",
+      "description": "38歳の誕生日まで7日。登記所から戻った{name}は、初めて30億ウォンと書いた手帳の横に、登記完了のメッセージとジヨンの限定同意書を広げた。所有者欄には{name}の名前ひとつ。融資明細の共同債務欄には、ジヨンの名前と、彼女が引いた線の内側の数字があった。\n\n鍵の封筒は閉じたまま机の端に置かれていた。家は{name}の名前で残った。借金の一部には、ジヨンの名前も一緒にかかっていた。\n\n最後のページには、一行だけ空きがあった。",
       "choices": [
         {
-          "text": "",
-          "result_text": ""
+          "text": "最後の行に自分の名前を書き、ジヨンの制限線の外の責任まで自分の分として記す",
+          "result_text": "{name}は所有者欄の自分の名前と手帳の空いた行を合わせた。ジヨンの名前は消さず、その下に「この線の外の借金は{name}の分」と書いた。\n\n二つの名前と制限線が同じページに残った。鍵の封筒は開けなかった。ジヨンの字と自分の字のあいだに、紙一行分のすき間ができた。"
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "ジヨンの名前とミンソの時間まで費用の列に入れ、もう一度計算する",
+          "result_text": "{name}はジヨンの共同債務の上限、ミンソの検討時間、サンチョルの経路を、収益と費用の列に移した。人の名前がまた数字に近づいた。\n\n最後の行には自分の名前を大きく書いた。ペン先が次のページまで押した。鍵の封筒の金属が、机の端で一度小さく鳴った。"
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "手帳に、自分の名前を呼んでくれた人たちの名前から書き、最後に自分の名前を置く",
+          "result_text": "{name}は同意書を裏返し、白い面にジヨン、ミンソ、ヒョンス、サンチョル、ジェヒョク、父の名前を一文字ずつ書いた。最後に自分の名前を置いた。\n\n限定同意も借金も消えたわけではなかった。ただ、紙の上では人の名前が先に見えた。{name}は、まだ返事を聞ける最初の連絡先を開いた。"
         }
       ]
     },
@@ -431,92 +431,92 @@
     },
     {
       "id": "arc_y5_contract_execution_property_jiyeon_filing",
-      "title": "",
-      "description": "",
+      "title": "制限線の内側の手付金",
+      "description": "プリンターが受付の写しを二枚吐き出した。一枚には{name}の名前、もう一枚にはジヨンの名前と、彼女が自分で引いた制限線があった。同意書の末尾に書かれた数字を一ウォンも超えない、という線だった。\n\n仲介士が金額の二行を指した。売買価格25億8,000万ウォン。手付金2億5,800万ウォン、本日。「残金は登記の日です。今日は手付金だけが動きます」\n\nサンチョルは壁際に立っていた。ジヨンの名前は、紙の上にだけあった。",
       "choices": [
         {
-          "text": "",
-          "result_text": ""
+          "text": "手付金2億5,800万ウォンを送金し、ジヨンの制限線の内側だけで署名する",
+          "result_text": "{name}は振込額がジヨンの制限線の内側にあるかもう一度照らし合わせてから、ボタンを押した。確認音が鳴った。仲介士が「手付金受領」の印を押した。\n\n登記の日までに残金がそろわなければ、手付金は戻らない。{name}はその条項の横に、ジヨンの制限線の番号をボールペンで書き写した。彼女の責任がどこで終わるのか、自分の目でまた見つけられるように。"
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "振込画面を閉じ、ジヨンの同意書を使わずに事務所を出る",
+          "result_text": "{name}は振込画面を閉じ、ジヨンの同意書を写しの上に伏せた。仲介士は何も聞かなかった。\n\n口座にも、ジヨンの名前の下にも、新しい数字は生まれなかった。同意書は{name}の鞄の内ポケットに戻った。"
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "サンチョルに降りると告げ、ジヨンに同意書は使わなかったと知らせる",
+          "result_text": "「ここまでにします」{name}は写しをサンチョルに返し、廊下に出てジヨンにメッセージを打った。『同意書は使わなかった。君の名前で動いた金はない』\n\n送信時刻が刻まれた。返信は来なかったが、ジヨンの名前の下には最初に受け取った日の数字だけが残った。"
         }
       ]
     },
     {
       "id": "arc_y5_property_deposit_guarantee_return",
-      "title": "",
-      "description": "",
+      "title": "手付金の三日後の保証書類",
+      "description": "手付金を送って三日目の夜だった。机の上には契約書の写しとジェヒョクの保証書類が並んでいた。カレンダーの上で、登記の日まで指二本分の距離があった。\n\nジェヒョクの保証の件は、あのとき決めたとおりだった。変わったのは、{name}の口座から2億5,800万ウォンが出ていったことだけだった。トークルームには、ジェヒョクの最後の吹き出しがそのまま残っていた。",
       "choices": [
         {
-          "text": "",
-          "result_text": ""
+          "text": "ジェヒョクに、家の手付金は自分の金で払った、お前の保証の件はそのままだと一行送る",
+          "result_text": "{name}は打った。「家の手付金は俺の名前、俺の金で払った。お前の保証の件は、あのとき言ったとおりだ」それ以上は足さずに送信を押した。\n\n吹き出しの横に時刻が刻まれた。{name}はジェヒョクの書類を契約書の写しとは別のファイルに入れた。二枚が同じクリップに挟まれることはないだろう。"
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "ジェヒョクには何も送らず、帳簿に二つの書類を別々に記す",
+          "result_text": "{name}は帳簿の一行に手付金の振込時刻を、次の行にジェヒョクの保証の件を書いた。二行のあいだを一行空けた。\n\nトークルームは開かなかった。ペンのキャップを閉める音が、部屋の中でやけに大きく響いた。"
         }
       ]
     },
     {
       "id": "arc_y5_property_deposit_father_alive",
-      "title": "",
-      "description": "",
+      "title": "登記の前夜、父の番号",
+      "description": "登記の前夜だった。契約書の写しの横に、父の古い保証書の写しが置かれていた。パッチムが一つかすれた父の名前の上に、昨日押された「手付金受領」の印が重なって見えた。\n\n金はもう動いた。明日、残金がそろえば登記が下りる。そろわなければ手付金は戻らない。{name}はスマホで父の連絡先を開いた。画面が暗くなると、親指で一度触れた。",
       "choices": [
         {
-          "text": "",
-          "result_text": ""
+          "text": "父に、手付金を払った、明日が登記だと隠さず送る",
+          "result_text": "{name}は打った。『父さん、家の手付金を僕の名前で払いました。明日が登記です。うまくいかなくても、それも僕の責任です』\n\n送信時刻が刻まれた。{name}は返事を待たず、スマホを契約書の写しの上に伏せた。画面の下から漏れた光が父の名前のあたりに少しとどまり、消えた。"
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "登記が終わったあとにかける電話の最初の一文を、連絡先のメモに保存する",
+          "result_text": "{name}は連絡先のメモに書いた。『結果がどうでも、僕から先に話します』その下に『あのとき保証人になったとき、何を信じていましたか』ともう一行書いた。\n\nメモのタイトルは『登記の翌日』にして保存した。トークルームは開かなかった。"
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "連絡先を閉じ、二枚の書類のあいだに今日の日付だけを書く",
+          "result_text": "{name}は連絡先を閉じ、父の保証書の写しと契約書の写しのあいだに白紙を挟んだ。今日の日付を書き、ペンを置いた。\n\nスマホに新しい送信時刻はなかった。明日の夕方には、その白紙に何を書くかが決まっているはずだった。"
         }
       ]
     },
     {
       "id": "arc_y5_property_deposit_father_passed",
-      "title": "",
-      "description": "",
+      "title": "登記の前夜、空いた椅子",
+      "description": "登記の前夜だった。手帳の横に、父の保証書の写しと昨日受け取った手付金の領収書が置かれていた。折りたたんだ薬袋が写しの角を覆っていた。向かいの椅子は空いていた。\n\n金はもう動いた。明日、残金がそろえば登記が下りる。そろわなければ手付金は戻らない。薬袋を少しずらすと、父の名前が最後まで見えた。",
       "choices": [
         {
-          "text": "",
-          "result_text": ""
+          "text": "父に残す一文を書き、領収書と一緒に封筒に入れる",
+          "result_text": "{name}は書いた。『父さん、僕の名前で手付金を払いました。明日どうなっても、父さんの名前の後ろには隠れません』その下に日付を書き、紙を一度折った。\n\n折った一文は、薬袋と手付金の領収書のあいだに入った。{name}は封筒の口を閉じなかった。"
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "空いた椅子の前で、手付金の額と明日の日付を声に出して読む",
+          "result_text": "{name}は向かいの椅子に向かって読んだ。2億5,800万ウォン。明日午後二時、登記所。\n\n「父さん、今度は僕の名前です」\n\n冷蔵庫が一度うなるあいだ、椅子は空いたままだった。{name}はそれ以上何も言わず、手帳を閉じた。"
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "言葉の代わりに、保証書の写しと領収書を同じファイルに入れる",
+          "result_text": "{name}は父の保証書の写しの後ろに手付金の領収書を入れ、仕切りに今日の日付を書いた。薬袋をいちばん前に置き、クリアファイルを閉じた。\n\n言葉は残さなかった。ただ、ファイルをまた開けば、最初に目に入るのは父の名前になった。"
         }
       ]
     },
     {
       "id": "arc_final_countdown_property_forfeited",
-      "title": "",
-      "description": "",
+      "title": "鍵のない最後のページ",
+      "description": "38歳の誕生日まで7日。登記所の窓口から戻った{name}の手には、契約解除の通知書が一枚あるだけだった。残金はそろわなかった。手付金2億5,800万ウォンは、条項どおり戻らなかった。\n\n鍵の封筒も、登記のメッセージもなかった。手帳には最初に書いた30億ウォンと、手付金を送った日の振込時刻がそのまま残っていた。その日に借りた金があるなら、その数字も一緒に残っていた。\n\n最後のページには、一行だけ空きがあった。",
       "choices": [
         {
-          "text": "",
-          "result_text": ""
+          "text": "最後の行に自分の名前を書き、失った手付金を自分の分として記す",
+          "result_text": "{name}は解除通知書の金額を手帳にそのまま書き写し、「自分の分」と書いた。その上に自分の名前を書いた。\n\n家はなかった。失った金と名前は、同じページに残った。ペンを置くと、通知書の折り目が手帳の上でゆっくりとほどけた。"
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "何が足りなかったのか、数字でもう一度計算する",
+          "result_text": "{name}は残金、集めた金、借りられたはずの上限を順に書いた。足りない欄の数字が最後に残った。\n\nその数字の下に自分の名前を書いた。計算は合っていた。合った計算が、家の代わりになることはなかった。"
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "通知書を伏せ、自分の名前を呼んでくれた人たちの名前から書く",
+          "result_text": "{name}は通知書を裏返し、白い面に人の名前を一文字ずつ書いた。最後に自分の名前を置いた。\n\n失った金は戻らなかった。紙の上の名前は、一つも消されなかった。{name}は、まだ返事を聞ける最初の連絡先を開いた。"
         }
       ]
     }
@@ -524,58 +524,58 @@
   "zh-CN": [
     {
       "id": "arc_final_countdown_property_self_executed",
-      "title": "",
-      "description": "",
+      "title": "以我的名字留下的最后一页",
+      "description": "离38岁生日还有7天。从登记所回来的{name}，把登记完成的短信摆在当初第一次写下30亿韩元的笔记本旁。所有人一栏只有一个名字：{name}。下面的贷款明细里，列着为凑齐尾款背上的债。\n\n钥匙还装在信封里，放在桌角。Minseo的灰色标记、Sangchul的红线、Hyunsu反问过的名字，都还留在笔记本上。\n\n最后一页只空着一行。",
       "choices": [
         {
-          "text": "",
-          "result_text": ""
+          "text": "在最后一行写下自己的名字，把这套房子的债也记作自己的",
+          "result_text": "{name}把短信里的所有人名字和笔记本的空行对齐。在下面原样抄下贷款明细的数字，写上“我的”。\n\n名字和债留在同一页上。钥匙信封没有拆开。放下笔时，掌心留着一道浅浅的笔痕。"
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "把房价、债务和众人的时间都放进成本栏，再算一遍",
+          "result_text": "{name}把评估价、贷款余额、Minseo的审阅时间、Sangchul的门路，挪进收益和成本两栏。净资产那格的数字闪了一下，停住了。\n\n最后一行，他在那个数字旁大大地写下自己的名字。笔尖压透纸面，在下一页留下同样的笔画。"
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "在笔记本上先写下叫过自己名字的人，最后放上自己的名字",
+          "result_text": "{name}关掉登记短信，在空白页上一笔一划写下Minseo、Hyunsu、Sangchul、Jaehyuk、父亲的名字。最后写上自己的名字。\n\n所有人一栏只有一个名字，纸上的名字却有好几个。{name}打开了第一个还能回应的联系人。"
         }
       ]
     },
     {
       "id": "arc_y5_contract_execution_property",
-      "title": "",
-      "description": "",
+      "title": "只有定金在动的地方",
+      "description": "房产中介办公室的打印机吐出一份本人名义的副本，受理编号227。同意人一栏印着“不适用”。Sangchul没有坐在卖方那一侧，而是站在墙边。\n\n中介用圆珠笔点了点合同第一页的两行金额。成交价25亿8,000万韩元。定金2亿5,800万韩元，今天。“尾款在登记那天付。今天动的只有定金。”\n\n转账画面上只列着{name}实际凑来的钱。签名栏还空着。",
       "choices": [
         {
-          "text": "",
-          "result_text": ""
+          "text": "转出2亿5,800万韩元定金，在合同上签名",
+          "result_text": "{name}念出收款人的名字和金额，按下转账键。银行的确认音响了一声。中介盖上“定金已收”的章，在日历上把尾款日期圈了起来。\n\n钥匙信封回到了卖方的抽屉里。登记那天之前若凑不齐尾款，今天转出的钱就回不来。这一行就在合同最后一页，{name}的签名正上方。"
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "关掉转账画面，不签名就离开办公室",
+          "result_text": "{name}关掉转账画面，盖上笔帽。中介把合同放回文件夹。Sangchul没有挽留。\n\n账户里没有新的转账记录。电梯镜子里，他的手上一张纸也没拿。"
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "告诉Sangchul自己退出这笔交易，把副本还回去",
+          "result_text": "“就到这里吧。”{name}把受理副本推向Sangchul。Sangchul接过纸，对折起来。“你的钱，你自己定。”\n\n一分钱也没动。{name}走出办公室时，身后的打印机开始吐出下一份文件。"
         }
       ]
     },
     {
       "id": "arc_final_countdown_other_filing_executed",
-      "title": "",
-      "description": "",
+      "title": "留下两个名字的最后一页",
+      "description": "离38岁生日还有7天。从登记所回来的{name}，在当初第一次写下30亿韩元的笔记本旁，摊开登记完成的短信和Jiyeon的限额同意书。所有人一栏只有一个名字：{name}。贷款明细的共同债务栏里，是Jiyeon的名字，以及她画的线以内的数字。\n\n钥匙信封合着，放在桌角。房子以{name}的名字留下。债的一部分，也挂着Jiyeon的名字。\n\n最后一页只空着一行。",
       "choices": [
         {
-          "text": "",
-          "result_text": ""
+          "text": "在最后一行写下自己的名字，把Jiyeon限额线以外的责任也记作自己的",
+          "result_text": "{name}把所有人一栏里自己的名字和笔记本的空行对齐。他没有擦掉Jiyeon的名字，在下面写道：“这条线以外的债，是{name}的。”\n\n两个名字和限额线留在同一页。钥匙信封没有拆开。Jiyeon的字和他的字之间，隔着一行纸的距离。"
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "把Jiyeon的名字和Minseo的时间都放进成本栏，再算一遍",
+          "result_text": "{name}把Jiyeon的共同债务上限、Minseo的审阅时间、Sangchul的门路挪进收益和成本两栏。人的名字又变得像数字了。\n\n最后一行，他大大地写下自己的名字。笔尖一直压到下一页。钥匙信封里的金属在桌角轻轻响了一下。"
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "在笔记本上先写下叫过自己名字的人，最后放上自己的名字",
+          "result_text": "{name}把同意书翻过来，在空白面上一笔一划写下Jiyeon、Minseo、Hyunsu、Sangchul、Jaehyuk、父亲的名字。最后写上自己的名字。\n\n限额同意和债并没有消失。只是在纸上，人的名字先映入眼帘。{name}打开了第一个还能回应的联系人。"
         }
       ]
     },
@@ -653,92 +653,92 @@
     },
     {
       "id": "arc_y5_contract_execution_property_jiyeon_filing",
-      "title": "",
-      "description": "",
+      "title": "限额线内的定金",
+      "description": "打印机吐出两份受理副本。一份上是{name}的名字，另一份上是Jiyeon的名字，以及她亲手画下的限额线：不超过同意书末尾那个数字，一韩元也不行。\n\n中介点了点那两行金额。成交价25亿8,000万韩元。定金2亿5,800万韩元，今天。“尾款在登记那天。今天只动定金。”\n\nSangchul站在墙边。Jiyeon的名字只在纸上。",
       "choices": [
         {
-          "text": "",
-          "result_text": ""
+          "text": "转出2亿5,800万韩元定金，只在Jiyeon的限额线内签名",
+          "result_text": "{name}又核对了一遍转账金额是否在Jiyeon的限额线内，才按下按钮。确认音响了。中介盖上“定金已收”的章。\n\n登记那天之前若凑不齐尾款，定金就回不来。{name}用圆珠笔在那条条款旁抄下Jiyeon限额线的编号，好让自己能亲眼再找到她的责任在哪里结束。"
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "关掉转账画面，不用Jiyeon的同意书就离开办公室",
+          "result_text": "{name}关掉转账画面，把Jiyeon的同意书扣在副本上。中介什么也没问。\n\n账户里、Jiyeon的名字下面，都没有出现新的数字。同意书回到了{name}包的内袋。"
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "告诉Sangchul自己退出，并告诉Jiyeon没有用她的同意书",
+          "result_text": "“就到这里吧。”{name}把副本还给Sangchul，走到走廊给Jiyeon发消息：‘同意书我没用。没有钱以你的名义动过。’\n\n发送时间显示出来。没有回复，但Jiyeon的名字下面，只留下最初那天的数字。"
         }
       ]
     },
     {
       "id": "arc_y5_property_deposit_guarantee_return",
-      "title": "",
-      "description": "",
+      "title": "定金三天后的担保文件",
+      "description": "转出定金后的第三个晚上。桌上并排放着合同副本和Jaehyuk的担保文件。日历上，离登记那天还有两根手指宽的距离。\n\nJaehyuk的担保一事，还是当时定下的样子。唯一变了的，是{name}的账户里少了2亿5,800万韩元。聊天窗口里，Jaehyuk最后那条消息还停在原处。",
       "choices": [
         {
-          "text": "",
-          "result_text": ""
+          "text": "给Jaehyuk发一句：房子的定金是我自己的钱付的，你的担保照旧",
+          "result_text": "{name}打下：“房子的定金是用我的名字、我的钱付的。你的担保，还是我当时说的那样。”没再多加一个字，按下发送。\n\n气泡旁显示出时间。{name}把Jaehyuk的文件放进另一个文件夹，和合同副本分开。这两张纸不会再夹进同一个夹子。"
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "不给Jaehyuk发任何消息，在账本上分开记下两份文件",
+          "result_text": "{name}在账本的一行记下定金的转账时间，下一行记下Jaehyuk的担保。两行之间空了一行。\n\n他没有打开聊天窗口。合上笔帽的声音在房间里格外响。"
         }
       ]
     },
     {
       "id": "arc_y5_property_deposit_father_alive",
-      "title": "",
-      "description": "",
+      "title": "登记前一晚，父亲的号码",
+      "description": "登记前一晚。合同副本旁边放着父亲那份旧担保书的副本。父亲名字里有一笔已经模糊，昨天盖下的“定金已收”的章仿佛叠在上面。\n\n钱已经动了。明天尾款凑齐就能登记，凑不齐定金就回不来。{name}在手机上打开父亲的联系人。屏幕暗下去，他用拇指点了一下。",
       "choices": [
         {
-          "text": "",
-          "result_text": ""
+          "text": "不隐瞒地告诉父亲：定金付了，明天登记",
+          "result_text": "{name}写道：‘爸，房子的定金我用自己的名字付了。明天登记。要是出了岔子，那也算我的。’\n\n发送时间显示出来。{name}没有等回复，把手机扣在合同副本上。从屏幕下漏出的光在父亲名字附近停了一会儿，熄灭了。"
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "把登记结束后要打的电话的第一句，存进联系人备注",
+          "result_text": "{name}在联系人备注里写：‘不管结果怎样，我先开口。’下面又加了一行：‘当年您做担保的时候，信的是什么？’\n\n备注标题存为‘登记第二天’。他没有打开聊天窗口。"
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "关掉联系人，在两份文件之间只写下今天的日期",
+          "result_text": "{name}关掉联系人，在父亲的担保书副本和合同副本之间夹进一张白纸。写下今天的日期，放下笔。\n\n手机上没有新的发送时间。到明天傍晚，那张白纸上要写什么，应该就定了。"
         }
       ]
     },
     {
       "id": "arc_y5_property_deposit_father_passed",
-      "title": "",
-      "description": "",
+      "title": "登记前一晚，空着的椅子",
+      "description": "登记前一晚。笔记本旁放着父亲的担保书副本和昨天拿到的定金收据。折起来的药袋盖住了副本的一角。对面的椅子空着。\n\n钱已经动了。明天尾款凑齐就能登记，凑不齐定金就回不来。把药袋稍稍推开，父亲的名字完整地露了出来。",
       "choices": [
         {
-          "text": "",
-          "result_text": ""
+          "text": "写一句留给父亲的话，和收据一起放进信封",
+          "result_text": "{name}写道：‘爸，我用自己的名字付了定金。明天不管怎样，我都不会躲在您的名字后面。’在下面写上日期，把纸折了一次。\n\n折起的那句话滑进药袋和定金收据之间。{name}没有封上信封口。"
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "对着空椅子，把定金金额和明天的日期念出声",
+          "result_text": "{name}对着对面的椅子念道：2亿5,800万韩元。明天下午两点，登记所。\n\n“爸，这次是我的名字。”\n\n冰箱嗡地响了一声，椅子依旧空着。{name}没再说什么，合上了笔记本。"
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "不说话，把担保书副本和收据放进同一个文件夹",
+          "result_text": "{name}把定金收据放在父亲的担保书副本后面，在隔页上写下今天的日期。把药袋放在最前面，合上透明文件夹。\n\n他没有留下话。只是以后再打开文件夹，第一眼看到的会是父亲的名字。"
         }
       ]
     },
     {
       "id": "arc_final_countdown_property_forfeited",
-      "title": "",
-      "description": "",
+      "title": "没有钥匙的最后一页",
+      "description": "离38岁生日还有7天。从登记所窗口回来的{name}，手里只有一张解约通知书。尾款没有凑齐。2亿5,800万韩元的定金，按条款没有退回。\n\n没有钥匙信封，也没有登记短信。笔记本上还留着最初写下的30亿韩元，和转出定金那天的转账时间。如果那天借了钱，那个数字也一起留着。\n\n最后一页只空着一行。",
       "choices": [
         {
-          "text": "",
-          "result_text": ""
+          "text": "在最后一行写下自己的名字，把失去的定金记作自己的",
+          "result_text": "{name}把通知书上的金额原样抄进笔记本，写上“我的”。在上面写下自己的名字。\n\n房子没有了。失去的钱和名字留在同一页。放下笔时，通知书的折痕在笔记本上慢慢舒展开。"
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "用数字再算一遍，到底差在哪里",
+          "result_text": "{name}依次写下尾款、凑到的钱、本可以借到的上限。最后剩下的是差额那一格的数字。\n\n他在那个数字下写上自己的名字。算得没错。算对了，也代替不了房子。"
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "把通知书扣过来，先写下叫过自己名字的人",
+          "result_text": "{name}把通知书翻过来，在空白面上一笔一划写下一个个名字。最后写上自己的名字。\n\n失去的钱没有回来。纸上的名字，一个也没被划掉。{name}打开了第一个还能回应的联系人。"
         }
       ]
     }
@@ -746,58 +746,58 @@
   "zh-TW": [
     {
       "id": "arc_final_countdown_property_self_executed",
-      "title": "",
-      "description": "",
+      "title": "以我的名字留下的最後一頁",
+      "description": "離38歲生日還有7天。從登記所回來的{name}，把登記完成的簡訊擺在當初第一次寫下30億韓元的筆記本旁。所有人欄位只有一個名字：{name}。下面的貸款明細裡，列著為湊齊尾款背上的債。\n\n鑰匙還裝在信封裡，放在桌角。Minseo的灰色標記、Sangchul的紅線、Hyunsu反問過的名字，都還留在筆記本上。\n\n最後一頁只空著一行。",
       "choices": [
         {
-          "text": "",
-          "result_text": ""
+          "text": "在最後一行寫下自己的名字，把這間房子的債也記作自己的",
+          "result_text": "{name}把簡訊裡的所有人名字和筆記本的空行對齊。在下面原樣抄下貸款明細的數字，寫上「我的」。\n\n名字和債留在同一頁上。鑰匙信封沒有拆開。放下筆時，掌心留著一道淺淺的筆痕。"
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "把房價、債務和眾人的時間都放進成本欄，再算一遍",
+          "result_text": "{name}把鑑定價、貸款餘額、Minseo的審閱時間、Sangchul的門路，挪進收益和成本兩欄。淨資產那格的數字閃了一下，停住了。\n\n最後一行，他在那個數字旁大大地寫下自己的名字。筆尖壓透紙面，在下一頁留下同樣的筆畫。"
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "在筆記本上先寫下叫過自己名字的人，最後放上自己的名字",
+          "result_text": "{name}關掉登記簡訊，在空白頁上一筆一劃寫下Minseo、Hyunsu、Sangchul、Jaehyuk、父親的名字。最後寫上自己的名字。\n\n所有人欄位只有一個名字，紙上的名字卻有好幾個。{name}打開了第一個還能回應的聯絡人。"
         }
       ]
     },
     {
       "id": "arc_y5_contract_execution_property",
-      "title": "",
-      "description": "",
+      "title": "只有訂金在動的地方",
+      "description": "房仲辦公室的印表機吐出一份本人名義的副本，受理編號227。同意人欄位印著「不適用」。Sangchul沒有坐在賣方那一側，而是站在牆邊。\n\n仲介用原子筆點了點合約第一頁的兩行金額。成交價25億8,000萬韓元。訂金2億5,800萬韓元，今天。「尾款在登記那天付。今天動的只有訂金。」\n\n轉帳畫面上只列著{name}實際湊來的錢。簽名欄還空著。",
       "choices": [
         {
-          "text": "",
-          "result_text": ""
+          "text": "轉出2億5,800萬韓元訂金，在合約上簽名",
+          "result_text": "{name}唸出收款人的名字和金額，按下轉帳鍵。銀行的確認音響了一聲。仲介蓋上「訂金已收」的章，在日曆上把尾款日期圈了起來。\n\n鑰匙信封回到賣方的抽屜裡。登記那天之前若湊不齊尾款，今天轉出的錢就回不來。這一行就在合約最後一頁，{name}的簽名正上方。"
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "關掉轉帳畫面，不簽名就離開辦公室",
+          "result_text": "{name}關掉轉帳畫面，蓋上筆蓋。仲介把合約放回資料夾。Sangchul沒有挽留。\n\n帳戶裡沒有新的轉帳紀錄。電梯鏡子裡，他的手上一張紙也沒拿。"
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "告訴Sangchul自己退出這筆交易，把副本還回去",
+          "result_text": "「就到這裡吧。」{name}把受理副本推向Sangchul。Sangchul接過紙，對折起來。「你的錢，你自己決定。」\n\n一塊錢也沒動。{name}走出辦公室時，身後的印表機開始吐出下一份文件。"
         }
       ]
     },
     {
       "id": "arc_final_countdown_other_filing_executed",
-      "title": "",
-      "description": "",
+      "title": "留下兩個名字的最後一頁",
+      "description": "離38歲生日還有7天。從登記所回來的{name}，在當初第一次寫下30億韓元的筆記本旁，攤開登記完成的簡訊和Jiyeon的限額同意書。所有人欄位只有一個名字：{name}。貸款明細的共同債務欄裡，是Jiyeon的名字，以及她畫的線以內的數字。\n\n鑰匙信封闔著，放在桌角。房子以{name}的名字留下。債的一部分，也掛著Jiyeon的名字。\n\n最後一頁只空著一行。",
       "choices": [
         {
-          "text": "",
-          "result_text": ""
+          "text": "在最後一行寫下自己的名字，把Jiyeon限額線以外的責任也記作自己的",
+          "result_text": "{name}把所有人欄位裡自己的名字和筆記本的空行對齊。他沒有擦掉Jiyeon的名字，在下面寫道：「這條線以外的債，是{name}的。」\n\n兩個名字和限額線留在同一頁。鑰匙信封沒有拆開。Jiyeon的字和他的字之間，隔著一行紙的距離。"
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "把Jiyeon的名字和Minseo的時間都放進成本欄，再算一遍",
+          "result_text": "{name}把Jiyeon的共同債務上限、Minseo的審閱時間、Sangchul的門路挪進收益和成本兩欄。人的名字又變得像數字了。\n\n最後一行，他大大地寫下自己的名字。筆尖一直壓到下一頁。鑰匙信封裡的金屬在桌角輕輕響了一下。"
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "在筆記本上先寫下叫過自己名字的人，最後放上自己的名字",
+          "result_text": "{name}把同意書翻過來，在空白面上一筆一劃寫下Jiyeon、Minseo、Hyunsu、Sangchul、Jaehyuk、父親的名字。最後寫上自己的名字。\n\n限額同意和債並沒有消失。只是在紙上，人的名字先映入眼簾。{name}打開了第一個還能回應的聯絡人。"
         }
       ]
     },
@@ -875,92 +875,92 @@
     },
     {
       "id": "arc_y5_contract_execution_property_jiyeon_filing",
-      "title": "",
-      "description": "",
+      "title": "限額線內的訂金",
+      "description": "印表機吐出兩份受理副本。一份上是{name}的名字，另一份上是Jiyeon的名字，以及她親手畫下的限額線：不超過同意書末尾那個數字，一韓元也不行。\n\n仲介點了點那兩行金額。成交價25億8,000萬韓元。訂金2億5,800萬韓元，今天。「尾款在登記那天。今天只動訂金。」\n\nSangchul站在牆邊。Jiyeon的名字只在紙上。",
       "choices": [
         {
-          "text": "",
-          "result_text": ""
+          "text": "轉出2億5,800萬韓元訂金，只在Jiyeon的限額線內簽名",
+          "result_text": "{name}又核對了一遍轉帳金額是否在Jiyeon的限額線內，才按下按鈕。確認音響了。仲介蓋上「訂金已收」的章。\n\n登記那天之前若湊不齊尾款，訂金就回不來。{name}用原子筆在那條條款旁抄下Jiyeon限額線的編號，好讓自己能親眼再找到她的責任在哪裡結束。"
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "關掉轉帳畫面，不用Jiyeon的同意書就離開辦公室",
+          "result_text": "{name}關掉轉帳畫面，把Jiyeon的同意書蓋在副本上。仲介什麼也沒問。\n\n帳戶裡、Jiyeon的名字下面，都沒有出現新的數字。同意書回到了{name}包包的內袋。"
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "告訴Sangchul自己退出，並告訴Jiyeon沒有用她的同意書",
+          "result_text": "「就到這裡吧。」{name}把副本還給Sangchul，走到走廊傳訊息給Jiyeon：『同意書我沒用。沒有錢以妳的名義動過。』\n\n傳送時間顯示出來。沒有回覆，但Jiyeon的名字下面，只留下最初那天的數字。"
         }
       ]
     },
     {
       "id": "arc_y5_property_deposit_guarantee_return",
-      "title": "",
-      "description": "",
+      "title": "訂金三天後的保證文件",
+      "description": "轉出訂金後的第三個晚上。桌上並排放著合約副本和Jaehyuk的保證文件。日曆上，離登記那天還有兩根手指寬的距離。\n\nJaehyuk的保證一事，還是當時說定的樣子。唯一變了的，是{name}的帳戶裡少了2億5,800萬韓元。聊天視窗裡，Jaehyuk最後那則訊息還停在原處。",
       "choices": [
         {
-          "text": "",
-          "result_text": ""
+          "text": "傳一句給Jaehyuk：房子的訂金是我自己的錢付的，你的保證照舊",
+          "result_text": "{name}打下：「房子的訂金是用我的名字、我的錢付的。你的保證，還是我當時說的那樣。」沒再多加一個字，按下傳送。\n\n泡泡旁顯示出時間。{name}把Jaehyuk的文件放進另一個資料夾，和合約副本分開。這兩張紙不會再夾進同一個夾子。"
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "不傳任何訊息給Jaehyuk，在帳本上分開記下兩份文件",
+          "result_text": "{name}在帳本的一行記下訂金的轉帳時間，下一行記下Jaehyuk的保證。兩行之間空了一行。\n\n他沒有打開聊天視窗。蓋上筆蓋的聲音在房間裡格外響。"
         }
       ]
     },
     {
       "id": "arc_y5_property_deposit_father_alive",
-      "title": "",
-      "description": "",
+      "title": "登記前一晚，父親的號碼",
+      "description": "登記前一晚。合約副本旁邊放著父親那份舊保證書的副本。父親名字裡有一筆已經模糊，昨天蓋下的「訂金已收」的章彷彿疊在上面。\n\n錢已經動了。明天尾款湊齊就能登記，湊不齊訂金就回不來。{name}在手機上打開父親的聯絡人。螢幕暗下去，他用拇指點了一下。",
       "choices": [
         {
-          "text": "",
-          "result_text": ""
+          "text": "不隱瞞地告訴父親：訂金付了，明天登記",
+          "result_text": "{name}寫道：『爸，房子的訂金我用自己的名字付了。明天登記。要是出了差錯，那也算我的。』\n\n傳送時間顯示出來。{name}沒有等回覆，把手機蓋在合約副本上。從螢幕下漏出的光在父親名字附近停了一會兒，熄滅了。"
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "把登記結束後要打的電話的第一句，存進聯絡人備註",
+          "result_text": "{name}在聯絡人備註裡寫：『不管結果怎樣，我先開口。』下面又加了一行：『當年您做保證人的時候，信的是什麼？』\n\n備註標題存為『登記隔天』。他沒有打開聊天視窗。"
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "關掉聯絡人，在兩份文件之間只寫下今天的日期",
+          "result_text": "{name}關掉聯絡人，在父親的保證書副本和合約副本之間夾進一張白紙。寫下今天的日期，放下筆。\n\n手機上沒有新的傳送時間。到明天傍晚，那張白紙上要寫什麼，應該就定了。"
         }
       ]
     },
     {
       "id": "arc_y5_property_deposit_father_passed",
-      "title": "",
-      "description": "",
+      "title": "登記前一晚，空著的椅子",
+      "description": "登記前一晚。筆記本旁放著父親的保證書副本和昨天拿到的訂金收據。摺起來的藥袋蓋住了副本的一角。對面的椅子空著。\n\n錢已經動了。明天尾款湊齊就能登記，湊不齊訂金就回不來。把藥袋稍稍推開，父親的名字完整地露了出來。",
       "choices": [
         {
-          "text": "",
-          "result_text": ""
+          "text": "寫一句留給父親的話，和收據一起放進信封",
+          "result_text": "{name}寫道：『爸，我用自己的名字付了訂金。明天不管怎樣，我都不會躲在您的名字後面。』在下面寫上日期，把紙摺了一次。\n\n摺起的那句話滑進藥袋和訂金收據之間。{name}沒有封上信封口。"
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "對著空椅子，把訂金金額和明天的日期唸出聲",
+          "result_text": "{name}對著對面的椅子唸道：2億5,800萬韓元。明天下午兩點，登記所。\n\n「爸，這次是我的名字。」\n\n冰箱嗡地響了一聲，椅子依舊空著。{name}沒再說什麼，闔上了筆記本。"
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "不說話，把保證書副本和收據放進同一個資料夾",
+          "result_text": "{name}把訂金收據放在父親的保證書副本後面，在隔頁上寫下今天的日期。把藥袋放在最前面，闔上透明資料夾。\n\n他沒有留下話。只是以後再打開資料夾，第一眼看到的會是父親的名字。"
         }
       ]
     },
     {
       "id": "arc_final_countdown_property_forfeited",
-      "title": "",
-      "description": "",
+      "title": "沒有鑰匙的最後一頁",
+      "description": "離38歲生日還有7天。從登記所窗口回來的{name}，手裡只有一張解約通知書。尾款沒有湊齊。2億5,800萬韓元的訂金，依條款沒有退回。\n\n沒有鑰匙信封，也沒有登記簡訊。筆記本上還留著最初寫下的30億韓元，和轉出訂金那天的轉帳時間。如果那天借了錢，那個數字也一起留著。\n\n最後一頁只空著一行。",
       "choices": [
         {
-          "text": "",
-          "result_text": ""
+          "text": "在最後一行寫下自己的名字，把失去的訂金記作自己的",
+          "result_text": "{name}把通知書上的金額原樣抄進筆記本，寫上「我的」。在上面寫下自己的名字。\n\n房子沒有了。失去的錢和名字留在同一頁。放下筆時，通知書的摺痕在筆記本上慢慢舒展開。"
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "用數字再算一遍，到底差在哪裡",
+          "result_text": "{name}依序寫下尾款、湊到的錢、本來可以借到的上限。最後剩下的是差額那一格的數字。\n\n他在那個數字下寫上自己的名字。算得沒錯。算對了，也代替不了房子。"
         },
         {
-          "text": "",
-          "result_text": ""
+          "text": "把通知書蓋過來，先寫下叫過自己名字的人",
+          "result_text": "{name}把通知書翻過來，在空白面上一筆一劃寫下一個個名字。最後寫上自己的名字。\n\n失去的錢沒有回來。紙上的名字，一個也沒被劃掉。{name}打開了第一個還能回應的聯絡人。"
         }
       ]
     }

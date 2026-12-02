@@ -11,7 +11,7 @@
     "execution_document": "GD-P25-R3",
     "acceptance_receipt": "r3_deposit_execution_accepted",
     "limit_won": 100000000,
-    "label": {"ko": "", "en": "", "ja": "", "zh-CN": "", "zh-TW": ""}
+    "label": {"ko": "상철 브릿지 대출", "en": "Sangchul's bridge loan", "ja": "サンチョルのつなぎ融資", "zh-CN": "Sangchul的过桥贷款", "zh-TW": "Sangchul的過橋貸款"}
   },
   "joint_consent": [
     {

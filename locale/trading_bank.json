@@ -1,23 +1,23 @@
 {
   "trading.bank.terms": {
-    "ko": "",
-    "en": "",
-    "ja": "",
-    "zh-CN": "",
-    "zh-TW": ""
+    "ko": "{name} · 연 {annual_rate} · 빌린 돈 {principal} / 한도 {limit} · 이번 달 이자 {interest}",
+    "en": "{name} · {annual_rate} a year · Owed {principal} / Limit {limit} · Interest this month {interest}",
+    "ja": "{name}・年{annual_rate}・借入 {principal} / 上限 {limit}・今月の利息 {interest}",
+    "zh-CN": "{name} · 年利率{annual_rate} · 已借 {principal} / 上限 {limit} · 本月利息 {interest}",
+    "zh-TW": "{name} · 年利率{annual_rate} · 已借 {principal} / 上限 {limit} · 本月利息 {interest}"
   },
   "trading.bank.borrow": {
-    "ko": "",
-    "en": "",
-    "ja": "",
-    "zh-CN": "",
-    "zh-TW": ""
+    "ko": "{amount} 빌리기",
+    "en": "Borrow {amount}",
+    "ja": "{amount}借りる",
+    "zh-CN": "借入{amount}",
+    "zh-TW": "借入{amount}"
   },
   "trading.bank.repay": {
-    "ko": "",
-    "en": "",
-    "ja": "",
-    "zh-CN": "",
-    "zh-TW": ""
+    "ko": "{amount} 갚기",
+    "en": "Repay {amount}",
+    "ja": "{amount}返す",
+    "zh-CN": "偿还{amount}",
+    "zh-TW": "償還{amount}"
   }
 }
