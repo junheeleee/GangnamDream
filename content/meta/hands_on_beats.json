@@ -350,5 +350,75 @@
     "variants": [
       "arc_year4_close_father_passed"
     ]
+  },
+  {
+    "id": "arc_y5_jaehyuk_guarantee_decision_reference_sign",
+    "event_id": "arc_y5_jaehyuk_guarantee_decision_reference",
+    "month": 53,
+    "hook": "result_start",
+    "choices": [
+      1
+    ],
+    "kind": "sign",
+    "params": {
+      "backdrop_path": "res://assets/interaction/signature_form.jpg",
+      "font_path": "res://assets/fonts/NanumPenScript-Regular.ttf"
+    },
+    "echo_of": "arc_y4_borrowed_name_sign",
+    "readers": []
+  },
+  {
+    "id": "arc_y5_name_on_line_daeun_routed_sign",
+    "event_id": "arc_y5_name_on_line_daeun_routed",
+    "month": 57,
+    "hook": "result_start",
+    "choices": [
+      1,
+      3
+    ],
+    "kind": "sign",
+    "params": {
+      "backdrop_path": "res://assets/interaction/signature_form.jpg",
+      "font_path": "res://assets/fonts/NanumPenScript-Regular.ttf"
+    },
+    "echo_of": "arc_y5_jaehyuk_guarantee_decision_reference_sign",
+    "readers": []
+  },
+  {
+    "id": "arc_final_countdown_trace",
+    "event_id": "arc_final_countdown",
+    "month": 60,
+    "hook": "result_start",
+    "choices": [
+      0,
+      1,
+      2
+    ],
+    "kind": "trace",
+    "params": {
+      "source": "net_assets",
+      "backdrop_path": "res://assets/interaction/notebook.jpg",
+      "font_path": "res://assets/fonts/NanumPenScript-Regular.ttf"
+    },
+    "echo_of": "arc_year4_close_trace",
+    "readers": []
+  },
+  {
+    "id": "arc_y5_final_week_daeun_outbound_type",
+    "event_id": "arc_y5_final_week_daeun_outbound",
+    "month": 60,
+    "hook": "result_start",
+    "choices": [
+      0,
+      1,
+      2
+    ],
+    "kind": "type",
+    "params": {
+      "source": "result_quote",
+      "backdrop_path": "res://assets/interaction/phone.jpg"
+    },
+    "echo_of": "arc_y3_cost_of_knowing_type",
+    "readers": []
   }
 ]
