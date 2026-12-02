@@ -688,6 +688,47 @@ func _r3_story_receipt(event_id: String, index: int, week: int) -> bool:
 	var closing: Dictionary = r3_property_settlement.get("closing", {})
 	return week == 240 and closing.get("event_id") == event_id and closing.get("choice_index") == index
 
+## Only the ordered choices actually applied to the run can restore an R3
+## continuation. A cached flag alone must never skip the father or outbound.
+func _restore_r3_story_reads() -> void:
+	var ids: Dictionary = R3_STORY.data
+	if not _r3_paid_story():
+		flags.erase(R3_READS)
+		flags.erase(R3_CONSUMED)
+		var decline: Variant = flags.get(R3_DECLINE)
+		if not decline is Dictionary or decline.get("event_id") not in ids.deposit.values() \
+				or decline.get("choice_index") not in [1, 2] or not R3_PROPERTY._has_applied(
+					event_log, decline.event_id, 235, int(decline.choice_index)):
+			flags.erase(R3_DECLINE)
+		return
+	flags.erase(R3_DECLINE)
+	var father: Dictionary = chapter5_finale_entry_snapshot().get("father", _chapter5_finale_father_snapshot())
+	var restored := {"father_life": father.life}
+	var stages := [[235, r3_property_settlement.event_id], [238, ids.guarantee],
+		[239, ids.father[father.life]]]
+	if r3_property_settlement.status != "deposit_paid":
+		stages.append([240, r3_property_settlement.closing.event_id])
+		stages.append([240, ids.outbound])
+	var cursor := 0
+	for item in event_log:
+		if cursor == stages.size():
+			break
+		if not item is Dictionary or item.get("turn") != stages[cursor][0] or item.get("event_id") != stages[cursor][1]:
+			continue
+		var index: Variant = item.get("choice_index")
+		if typeof(index) not in [TYPE_INT, TYPE_FLOAT] or not is_finite(float(index)) or index != floori(index):
+			continue
+		var event: Dictionary = DataRegistry.find_event(item.event_id)
+		if index < 0 or index >= event.get("choices", []).size() or (cursor == 0 and index != 0):
+			continue
+		if cursor in [1, 2, 4]:
+			var key := "outbound" if cursor == 4 else str(int(item.turn))
+			restored[key] = {"event_id": item.event_id, "choice_index": int(index)}
+		cursor += 1
+	flags[R3_READS] = restored
+	if not restored.has("outbound"):
+		flags.erase(R3_CONSUMED)
+
 func _r3_record_story_choice(event_id: String, index: int) -> Dictionary:
 	if _r3_story_receipt(event_id, index, turn):
 		return {"ok": true, "idempotent": true}
@@ -5359,6 +5400,7 @@ func load_from_dict(data):
 	chapter5_finale_state = CHAPTER5_FINALE_ROUTE.state_from_save(
 		data.get("chapter5_finale_state", null),
 		data.has("chapter5_finale_state"), int(turn))
+	_restore_r3_story_reads()
 	# Older saves used an internal-only reflection flag for the authored phone
 	# conversation in which Father actually heard why Gangnam mattered. Preserve
 	# that earned memory under the concrete receipt now used by the story, then

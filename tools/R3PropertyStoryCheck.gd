@@ -48,6 +48,11 @@ func _check_story_payment(cash: int, status: String) -> void:
 	_expect(GameState.chapter5_finale_week_completed() and GameState.chapter5_finale_holds_ending(), "deposit did not seal week")
 	_cold_load()
 	GameState.turn = 238
+	# A stale cached receipt cannot skip W238 after the applied history reloads.
+	GameState.flags[GameState.R3_READS]["238"] = {"event_id": ids.guarantee, "choice_index": 0}
+	GameState.flags[GameState.R3_CONSUMED] = true
+	_cold_load()
+	_expect(not GameState.flags.has(GameState.R3_CONSUMED), "unwitnessed ending latch survived")
 	_select_ingress(ids.guarantee, 0)
 	GameState.turn = 239
 	_select_ingress(ids.father.alive, 0)
