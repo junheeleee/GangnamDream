@@ -266,24 +266,41 @@ def ladder_lock(folder: Path):
         yield
 
 
+def compress_ladder_trace(trace: Path) -> None:
+    compressed = trace.with_suffix(".jsonl.xz")
+    temporary = compressed.with_suffix(".xz.tmp")
+    with trace.open("rb") as source, lzma.open(temporary, "wb", preset=1) as dest:
+        shutil.copyfileobj(source, dest)
+    temporary.replace(compressed)
+    trace.unlink()
+
+
 def resume_ladder_profile(folder: Path, profile: str, commit: str, profiles: Path) -> bool:
     trace = folder / (profile + ".jsonl.xz")
     summary_path = folder / (profile + ".summary.json")
     if summary_path.is_file():
-        prior = json.loads(summary_path.read_text(encoding="utf-8"))
+        try:
+            prior = json.loads(summary_path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            prior = {}
         if prior.get("engine_verified") is True:
-            with lzma.open(trace, "rb") as stream:
+            raw = folder / (profile + ".jsonl")
+            evidence = trace if trace.exists() else raw
+            opener = lzma.open if evidence == trace else open
+            with opener(evidence, "rb") as stream:
                 header = json.loads(stream.readline())
             if (header.get("candidate_commit") != commit
                     or header.get("profile_hash") != profile_hash(profile, profiles)):
                 raise ValueError(f"{profile}: different candidate or schedule")
-            result = read_trace(trace)
+            result = read_trace(evidence)
             log = (folder / (profile + ".log")).read_text(encoding="utf-8")
             dirs = re.findall(r"^STORY_NAMEPLATE_PRE_AUTOLOAD_USER_DIR=(.+)$", log, re.MULTILINE)
             if (len(dirs) == 1 and re.fullmatch(r"GangnamDream_StoryNameplateQA_[0-9a-f]{32}", Path(dirs[0]).name)
                     and result["profile_id"] == profile and result["rhythm_trace_complete"]
                     and not result["errors"] and result["trace_sha256"] == prior.get("trace_sha256")
                     and engine_failure(folder, profile, Path(dirs[0]).name) is None):
+                if evidence == raw:
+                    compress_ladder_trace(raw)
                 return True
             raise ValueError(f"{profile}: previously verified evidence no longer validates")
     # Keep engine failures and interrupted runs for investigation before retrying the exact seed.
@@ -349,15 +366,11 @@ def run_one(profile_id: str, out_dir: Path, timeout: int,
     result["engine_verified"] = code == 0 and problem is None
     if not result["engine_verified"]:
         result["errors"].append(problem or f"engine exit {code}")
-    summary_path.write_text(json.dumps({"id": profile_id, **result}, ensure_ascii=False),
-                            encoding="utf-8")
+    temporary_summary = summary_path.with_suffix(".json.tmp")
+    temporary_summary.write_text(json.dumps({"id": profile_id, **result}, ensure_ascii=False), encoding="utf-8")
+    temporary_summary.replace(summary_path)
     if trace.is_file() and ladder:
-        compressed = trace.with_suffix(".jsonl.xz")
-        temporary = compressed.with_suffix(".xz.tmp")
-        with trace.open("rb") as source, lzma.open(temporary, "wb", preset=1) as dest:
-            shutil.copyfileobj(source, dest)
-        temporary.replace(compressed)
-        trace.unlink()
+        compress_ladder_trace(trace)
     elif trace.is_file():
         subprocess.run(["gzip", "-f", str(trace)], check=True)
     return profile_id, code or int(problem is not None), problem or f"engine exit {code}"

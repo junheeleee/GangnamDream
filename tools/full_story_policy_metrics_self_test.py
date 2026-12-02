@@ -62,6 +62,12 @@ class PolicyRhythmTest(unittest.TestCase):
         for suffix in [".log", ".engine.log"]:
             (self.folder / (profile + suffix)).write_text(log)
         self.assertTrue(policy.resume_ladder_profile(self.folder, profile, "a" * 40, schedule))
+        packed = self.trace.with_suffix(".jsonl.xz")
+        self.trace.write_bytes(lzma.decompress(packed.read_bytes()))
+        packed.unlink()
+        self.assertTrue(policy.resume_ladder_profile(self.folder, profile, "a" * 40, schedule))
+        self.assertTrue(packed.is_file())
+        self.assertFalse(self.trace.is_file())
         with self.assertRaises(ValueError):
             policy.resume_ladder_profile(self.folder, profile, "b" * 40, schedule)
         partial = self.folder / "gamble_s01.jsonl"
