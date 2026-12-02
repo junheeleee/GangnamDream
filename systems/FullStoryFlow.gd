@@ -77,9 +77,13 @@ static func owns_session() -> bool:
 	return GameState.flags.has(STATE_KEY)
 
 
-static func snapshot() -> Dictionary:
+static func _session_state() -> Dictionary:
 	var raw: Variant = GameState.flags.get(STATE_KEY, null)
-	return (raw as Dictionary).duplicate(true) if raw is Dictionary else {}
+	return raw if raw is Dictionary else {}
+
+
+static func snapshot() -> Dictionary:
+	return _session_state().duplicate(true)
 
 
 static func valid_session() -> bool:
@@ -89,11 +93,11 @@ static func valid_session() -> bool:
 
 
 static func is_full_run() -> bool:
-	return owns_session() and snapshot().get("profile", null) == PROFILE_FULL
+	return _session_state().get("profile", null) == PROFILE_FULL
 
 
 static func last_turn() -> int:
-	return _last_turn_for_state(snapshot())
+	return _last_turn_for_state(_session_state())
 
 
 static func _last_turn_for_state(state: Dictionary) -> int:
@@ -754,7 +758,7 @@ static func _read_application_valid(record: Dictionary, at_turn: int) -> bool:
 	# A conflicting retained entry is never replaced by a historical assertion.
 	if _applied_choice_exists(event_id, choice_index, at_turn):
 		return false
-	var last: Variant = snapshot().get("last_completed_turn", null)
+	var last: Variant = _session_state().get("last_completed_turn", null)
 	if not _bounded_integer(last, 0, GameState.RUN_TURN_LIMIT) \
 			or at_turn > int(last) or GameState.event_log.size() < SAVED_EVENT_LOG_LIMIT:
 		return false

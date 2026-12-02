@@ -1,0 +1,34 @@
+{
+  "sangchul_bridge": {
+    "introduction_event": "arc_sangchul_03_network",
+    "introduction_week": 53,
+    "introduction_choice": 0,
+    "offer_event": "arc_y5_final_offer",
+    "offer_document": "Y5-FINAL-OFFER-7P",
+    "acceptance_receipt": null,
+    "limit_won": 100000000,
+    "label": {"ko": "", "en": "", "ja": "", "zh-CN": "", "zh-TW": ""}
+  },
+  "joint_consent": [
+    {
+      "actor": "daeun",
+      "ledger": "causal",
+      "event": "arc_y5_room_consent_receipt",
+      "receipt": "m55_handwritten_scope_original_separate_custody",
+      "document": "DAEUN-HANDWRITTEN-CONSENT",
+      "monthly_income_won": null,
+      "joint_limit_won": null,
+      "valid_through_week": null
+    },
+    {
+      "actor": "jiyeon",
+      "ledger": "filing",
+      "event": null,
+      "receipt": null,
+      "document": null,
+      "monthly_income_won": null,
+      "joint_limit_won": null,
+      "valid_through_week": null
+    }
+  ]
+}
