@@ -107,7 +107,7 @@ has an 82 ms release. Focus uses a brief paper movement and confirm uses the pen
 onset. Source takes, timings, filters, fades, gains, source hashes and output
 hashes are in the eight file entries in AUDIO_SOURCE_MANIFEST.json. For edits
 that reuse a previous release master, the inputs are under assets/audio at
-revision 99595d5. The recorded ballpoint and page-turn masters remain available
+main revision 2d345a45b35d87282b75a058a8a529bf9072f260. The recorded ballpoint and page-turn masters remain available
 in the current source tree.
 
 Two 280-frame Godot captures exercised the same keypad, writing, scan and phone
