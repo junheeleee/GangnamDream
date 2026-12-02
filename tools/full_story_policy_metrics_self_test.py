@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Regression examples for the ORDER-837 policy trace and release-board metrics."""
+import csv
 import gzip
+import io
 import json
 import lzma
 import tempfile
@@ -160,6 +162,18 @@ class PolicyRhythmTest(unittest.TestCase):
         self.assertEqual(result["final"]["total_assets"], 846_211_043)
         self.assertEqual(result["final"]["lifetime_peak_net_won"], 5_615_050_511)
         self.assertEqual(result["terminal_receipt"]["autosave_sha256"], "a" * 64)
+        (self.folder / "ladder_profiles.json").write_text(json.dumps({
+            "profiles": [{"id": "diligent_s01", "seed": 1}]}))
+        (self.folder / "diligent_s01.summary.json").write_text(json.dumps({
+            **result, "engine_verified": True}))
+        self.trace.with_suffix(".jsonl.xz").write_bytes(lzma.compress(self.trace.read_bytes()))
+        table = io.StringIO()
+        policy.ladder_bands(self.folder, table)
+        table.seek(0)
+        band = next(csv.DictReader(table, delimiter="\t"))
+        self.assertEqual([band[k] for k in ("verified", "early_endings", "w240_before_settlement",
+                          "M60_observed", "terminal_net_at_least_3bn", "lifetime_peak_at_least_3bn")],
+                         ["1", "0", "1", "0", "0", "1"])
         self.rows[-2]["payload"]["page_index"] = 4
         self.assertFalse(self.measure()["rhythm_trace_complete"])
 

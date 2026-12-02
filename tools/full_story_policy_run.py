@@ -744,7 +744,10 @@ def ladder_status(out_dir: Path, destination) -> None:
         if not result or not (out_dir / (pid + ".jsonl.xz")).is_file():
             status = "started_or_interrupted" if engine_log.exists() else "pending"
         elif result.get("engine_verified") and result.get("rhythm_trace_complete") and not result.get("errors"):
-            status = "m60" if result["last_week"] == 240 else "early_ending"
+            if result.get("terminal_receipt"):
+                status = "w240_before_settlement"
+            else:
+                status = "m60" if result["last_week"] == 240 else "early_ending"
         else:
             status = "failed"
         market = result.get("market") or {}
@@ -788,10 +791,10 @@ def ladder_bands(out_dir: Path, destination) -> None:
               "m60_negative", "no_board", "endings"]
     for month in months:
         header.extend([f"M{month}_observed", f"M{month}_median_net_won"])
-    header.extend(["terminal_net_observed", "terminal_net_at_least_3bn", "lifetime_peak_observed", "lifetime_peak_at_least_3bn"])
+    header.extend(["w240_before_settlement", "terminal_net_observed", "terminal_net_at_least_3bn", "lifetime_peak_observed", "lifetime_peak_at_least_3bn"])
     writer.writerow(header)
     for policy, rows in policies.items():
-        verified = [r for r in rows if r["status"] in ("m60", "early_ending")]
+        verified = [r for r in rows if r["status"] in ("m60", "early_ending", "w240_before_settlement")]
         finals = [float(r["M60_net_won"]) for r in verified if r["M60_net_won"]]
         endings = Counter(r["ending"] for r in verified)
         result = [policy, len(rows), len(verified), sum(r["status"] == "early_ending" for r in verified),
@@ -801,6 +804,7 @@ def ladder_bands(out_dir: Path, destination) -> None:
         for month in months:
             values = [float(r[f"M{month}_net_won"]) for r in verified if r[f"M{month}_net_won"]]
             result.extend([len(values), statistics.median(values) if values else None])
+        result.append(sum(r["status"] == "w240_before_settlement" for r in verified))
         for column in ("ending_net_won", "lifetime_peak_net_won"):
             amounts = [float(r[column]) for r in verified if r.get(column)]
             result.extend([len(amounts), sum(value >= 3_000_000_000 for value in amounts)])
