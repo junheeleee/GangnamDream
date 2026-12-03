@@ -155,9 +155,9 @@ PCK의 디렉터리·전 payload MD5·JSON·raster/audio import target과 ZIP의
 여전히 `user_required`다. 실제 pack 검사는 대상 raster의 각 `.import`가 가리키는 `.ctex`까지 확인한다.
 
 - 경로 SHA-256: `37d4b9caa604b05029be100a40a7bb6d8bea869f7a199a197f5db711bb19f89a`
-- 경로+파일 SHA-256: `fae602cd759ffacae9307929dd0e5a7b623300b45d15f0c9cd923284efc497b6`
+- 경로+파일 SHA-256: `eeee1c15c969099cb5342d7719de22468a46550d54e756438300e06726f609ac`
 - 실제 pack 대상 외부 raster 경로 SHA-256: `5d003160e172ece36faf6381a3efee72e0f27eb5518525ce7434d4e448d97732`
-- 실제 pack 대상 외부 raster 경로+파일 SHA-256: `417657eef4f4ed9596374d57f0c3e5539ae9176f6c4f76165ba01da220037eb4`
+- 실제 pack 대상 외부 raster 경로+파일 SHA-256: `79d12c8e758a80f11944126eb203076585f0137ace77374c66247f1e19e8d8f4`
 - `.gdignore` source-only 경로 SHA-256: `f53a4433d398f59a1f71b77af81a840587083f9eca7a7d89ba4d6b1e46dfb2a4`
 - `story_and_legacy` 15장 · 게임 pack 포함 — 원본 해상도와 접촉표에서 나체·성행위·가시적 혈흔/고어·자해·흡연·불법 약물 묘사는 확인되지 않았다. 이전 수영복, 경제적 절망/도박 회복, 상처가 보이지 않는 충돌 구도는 축별 사실에 따로 기록했으며 최종 사용자 검토가 남는다.
 - `retained_wedding_daeun_small_v1` 1장 · 게임 pack 포함 — 2026-11-14 원본 확인. wedding_daeun_small_v1은 다은 소형 결혼식 입장 와이드의 이전 원화다. 현행 ImageRegistry는 같은 ID의 v2를 가리키지만 v1도 all_resources 패키지 대상이다. 예복·부케·하객 실루엣·빈 좌석이 보이며 나체·성행위·가시적 혈흔/고어·자해·흡연·불법 약물 묘사는 확인되지 않았다. 최종 사람 검토는 별도다.

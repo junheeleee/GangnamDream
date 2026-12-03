@@ -68,8 +68,7 @@ housing remains authoritative and no household is replaced by a new room.
   copies and one flat folded paper medicine packet. Size terms in production
   prompts control plausible proportions, not a new canonical paper standard.
   No phone, pen, cup, bottle, food, memorial object, hand or readable text is
-  added. Each CLOSED counterpart closes only that same notebook; the goshiwon
-  binding is ring-bound and the general binding is not.
+  added. Each CLOSED counterpart closes only that same notebook; both rooms show the worn cloth cover and sewn binding of the prologue notebook.
 - These four narrative timing inserts join the two phone-state inserts in
   `get_gallery_cg_ids()`'s exact exclusion list. The collectible list's old
   81 IDs, order, progress numerator and denominator remain unchanged.
@@ -77,6 +76,7 @@ housing remains authoritative and no household is replaced by a new room.
   from built-in ImageGen sources near 1586x992; the odd-width goshiwon OPEN
   source is 1585x992, so this is not a byte-exact integer-edge trim. It is
   format normalization, not new detail, A/S approval or a 4K master.
+- The 2026-12-03 continuity edit replaces the notebook area in all four plates using the prologue CG. The empty chair, medicine packet and copies retain their positions.
 - Story-prop bottom edges are near 539–542px, not below a claimed 520px bound.
   At compact sizes the dialogue rises into that region. Keep scale at one and
   use only the stationary upward offset needed to leave 12 logical pixels

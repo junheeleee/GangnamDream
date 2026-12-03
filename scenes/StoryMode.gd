@@ -10427,6 +10427,9 @@ func _on_choice(idx: int):
 func _mount_hands_on(beat: Control, params: Dictionary) -> void:
 	var backdrop := str(params.get("backdrop_path", ""))
 	beat.set_meta("hands_on_art_path", backdrop)
+	var phone_id := backdrop.get_file().get_basename()
+	if HANDS_ON_LOCATIONS.data.phone_glass_centers.has(phone_id):
+		beat.set_meta("phone_glass_center", float(HANDS_ON_LOCATIONS.data.phone_glass_centers[phone_id]))
 	beat.set_meta("hands_on_backdrop", not backdrop.is_empty())
 	var grade: ShaderMaterial
 	if not backdrop.is_empty() and _story_bg_material:

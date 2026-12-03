@@ -12,6 +12,10 @@ GPT(DALL-E / GPT-4o)에 아래 프롬프트를 순서대로 전달해서 이미�
 - **금지**: sci-fi UI, glowing orbit rings, magical effects, anime-style exaggeration, vibrant oversaturated colors
 - **해상도**: 배경 1280×800 / 캐릭터 초상화 400×600 / 아이콘 1024×1024
 
+## 2026-12-03 — 민준의 실제본 공책
+
+공책은 `notebook_first_line_v1.png`의 닳은 표지와 옅은 괘선을 따른다. 고시원 낮·새벽과 마지막 해 빈 의자의 열림·닫힘 네 컷은 해당 소품 영역을 교체했다. 첫 고지서와 미실행 강남대로에는 원래 장소·조명·펜이나 손을 기준으로 편집한 원화를 쓴다.
+
 ## 2026-11-22 — 사망 부친 앞 빈 의자
 
 `final_father_record_{goshiwon,general}_{open,closed}_v1.png`는 built-in ImageGen
@@ -346,7 +350,7 @@ Gangnam Station night street. Neon signs, crowds with umbrellas, rain-soaked asp
 
 ### gangnam_boulevard_final_notebook_v1.png
 
-W240 property-not-executed opening, Minjun POV looking down at his worn spiral notebook and loose private papers on a flat exterior stone edge. Dry Gangnam-daero at full night, restrained warm lamps and empty lanes behind him. One dark-coated hand steadies the page before writing. Existing indistinct marks and a blank next line; no readable words, executed contract, rain, umbrellas, other actors, phone, or keys. Matte Gangnam Ink with safe room for the lower dialogue box. References: `gangnam_boulevard_winter_dusk.png` (place), `seoul_station_visitor_sticker.png` (hand/ink), `v2_first_bill_desk_closeup.png` (notebook only). The focused edit added only very faint non-script traces to distinguish used pages from virgin paper.
+W240 property-not-executed opening, Minjun POV looking down at his worn thread-sewn notebook and loose private papers on a flat exterior stone edge. Dry Gangnam-daero at full night, restrained warm lamps and empty lanes behind him. One dark-coated hand steadies the page before writing. Existing indistinct marks and a blank next line; no readable words, executed contract, rain, umbrellas, other actors, phone, or keys. Matte Gangnam Ink with safe room for the lower dialogue box. References: `gangnam_boulevard_winter_dusk.png` (place), `seoul_station_visitor_sticker.png` (hand/ink), `notebook_first_line_v1.png` (the same sewn binding and worn pages five years later).
 
 Source candidate SHA-256 `d91a13fbf24b8c93250053bafefb5acb44cf9cb0cd6052223777556d4af5da03`; uncut opaque 1584×990 master `ee5751975e76309862fb98035c2d99b61860ce82658d1a112dea46c3a5a16474`. Exact background `gangnam_boulevard_final_notebook`; street identity and next home cut remain `gangnam_night` → `current_housing`.
 

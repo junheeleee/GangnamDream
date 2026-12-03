@@ -37,7 +37,7 @@
     "cg_final_father_record_goshiwon_closed": {
       "path": "assets/cg/story/final_father_record_goshiwon_closed_v1.png",
       "camera_role": "environment",
-      "story_action": "Only after the passed-father reading choice's complete final notebook-closing sentence, the same ring-bound notebook is closed. The empty portable floor chair, two copies, medicine packet and canonical goshiwon furniture remain.",
+      "story_action": "Only after the passed-father reading choice's complete final notebook-closing sentence, the same thread-sewn notebook is closed. The empty portable floor chair, two copies, medicine packet and canonical goshiwon furniture remain.",
       "actors": []
     },
     "cg_final_father_record_general_open": {
