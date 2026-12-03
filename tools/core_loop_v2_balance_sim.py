@@ -4014,7 +4014,7 @@ def main() -> int:
         )
     expected_display = {
         "ko": "한빛유통 물류센터 운영지원 계약직",
-        "en": "Hanbit Logistics Operations Support (Contract)",
+        "en": "Hanbit Distribution Operations Support (Contract)",
     }
     if hanbit_accept.get("grant_job_display") != expected_display:
         fail(

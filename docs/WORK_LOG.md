@@ -2,6 +2,8 @@
 
 ## 2026-12-03
 
+- main 빨강 수리 2(Claude): 영어 직장 표시명을 Hanbit Distribution으로 바꾼 뒤 그 이름을 그대로 기대하던 검사 4곳(`demo_core_loop_v2_audit.py`, `core_loop_v2_balance_sim.py`, `CoreLoopV2DCheck.gd`, `CoreLoopV2ECheck.gd`)을 갱신하지 않아 Godot 잡이 실패했다. 기대값을 새 이름으로 맞췄다. 데이터 문자열을 바꿀 때는 `rg -F '<예전 값>' tools`부터 돌린다.
+- 글 다듬기 3차(Claude): 노출표로 재보니 콜백·생활 파일은 거의 안 보여 범위를 줄였다. 노출된 다은 갈림길 `arc_daeun_04b_future`의 설명 한 줄과 결과 3개를 5언어로 장면화했다. 등급 축 지문 3개 갱신, 소속 변화 없음(등급 상향 없음).
 - [843 답변 23](queue_active/ORDER-843.md) 체험판 RC 2026.12.03.3 세 플랫폼 제작. 승인 고시원 그림 반영. Mac 배포 앱 5언어 × 3입력 완주 15회, 2월 이어하기, KO/EN 녹화 완료. Claude 출구 판정 대기.
 
 - 정정(Claude): 일본어 회사명을 ハンビット流通으로 통일했던 PR #72가 main Godot의 STORY_DEMO_LOCALIZATION을 빨갛게 만들었다. 체험판 고정 표기는 ハンビッ流通(`story_demo_localization_audit.py`)이다. 일본어 전체 14곳을 ハンビッ流通으로 다시 맞췄다. 표기를 통일할 때는 먼저 고정 표기 검사를 찾는다.
