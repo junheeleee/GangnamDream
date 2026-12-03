@@ -835,6 +835,7 @@ CURRENT_CONTRACT_EVENT_SEMANTICS_PINS = (
     ("2026-12-03 Hanbit calendar months", "11f9d0734e27c619ec4e8f413d7a2fe17047be48a485d452a400a34e2341e82a"),
     ("2026-12-03 January interview heater", "2c6720771d4c331c0694599b205273f163a37003bd325d3f39ec065a26e2625c"),
     ("2026-12-03 Sangchul first month 1,055", "701efe576440e5e7fcd499f7e61999360d16d8d8c7af2638361db505e13c8507"),
+    ("2026-12-03 Hanbit Distribution job title", "e7272b24ac81ab2633edebf8a4acc30c4c407d504196442432c0f53aee5b211f"),
 )
 CURRENT_CONTRACT_PAIR_PINS = (
     (
@@ -856,6 +857,13 @@ CURRENT_CONTRACT_PAIR_PINS = (
         "4e4c1d504cfae881165c1b2ea7d15a3a3648d49ac5190177b102f72321863bb6",
     ),
     ('ORDER-842 June desk', '722087bb45dc0dfb6c7b43ef745d1744c44f9bdface4b93788cbe239f4ce4bda', '6a5260dc7bbab322f290aaee2d344f7df214696a41158da5dfcb23c4d7a187f9', '4e4c1d504cfae881165c1b2ea7d15a3a3648d49ac5190177b102f72321863bb6'),
+    # 2026-12-03 English grant_job_display: Hanbit Distribution, matching the event prose.
+    (
+        "2026-12-03 Hanbit Distribution job title",
+        "722087bb45dc0dfb6c7b43ef745d1744c44f9bdface4b93788cbe239f4ce4bda",
+        "074401730b9bc11af8bc42d99b9fab2618cda049328aafb901c6b6934e4c7ba0",
+        "d8f3054fee669ee4de06055ba5a78558aa8143e909a97190fd43cf875b7c4d3a",
+    ),
 )
 CURRENT_CONTRACT_SOURCE_FIELDS = (
     "event_text_ko_chars",
@@ -1502,9 +1510,9 @@ def current_source_contract_self_test() -> tuple[list[str], int]:
           == set(CURRENT_CONTRACT_SOURCE_FIELDS) | {"event_text_count"}, "only approved source expectation fields")
     check(len(compare_contract(manifest["source_contract"], observed)) == 6,
           "generic comparator stays exact")
-    check(len(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS) == 15
+    check(len(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS) == 16
           and len(CURRENT_CONTRACT_TEXT_PINS) == 12
-          and len(CURRENT_CONTRACT_PAIR_PINS) == 4,
+          and len(CURRENT_CONTRACT_PAIR_PINS) == 5,
           "reviewed pin histories stay explicit")
 
     def rejects(m=manifest, o=observed, r=runtime, p=proof):
@@ -1571,7 +1579,18 @@ def current_source_contract_self_test() -> tuple[list[str], int]:
     crash_id, reunion_id = "arc_jiyeon_01_crash", "arc_jiyeon_02_store"
     stop, sedan = "sinchon_bus_stop_after_rain_night", "sinchon_bus_stop_sedan_night"
     previous_events = copy.deepcopy(runtime["events"])
-    # Undo Sangchul's first-month figure first; the demo must then match the heater pin.
+    # Undo the English job title first; the demo must then match the 1,055 pin.
+    offer_row = previous_events["v2_hanbit_offer_message"]
+    display = offer_row["choices"][0]["grant_job_display"]
+    check(display.get("en") == "Hanbit Distribution Operations Support (Contract)", "Hanbit Distribution job title")
+    display["en"] = "Hanbit Logistics Operations Support (Contract)"
+    before_job_title = sha_rows(
+        f"{eid}\0{runtime['owners'][eid]}\0{json.dumps(previous_events[eid], ensure_ascii=False, separators=(',', ':'))}"
+        for eid in runtime["event_ids"]
+    )
+    check(before_job_title == dict(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS)["2026-12-03 Sangchul first month 1,055"],
+          "restoring just the Hanbit Logistics title restores the 1,055 demo")
+    # Undo Sangchul's first-month figure next; the demo must then match the heater pin.
     for event_id in ("arc_sangchul_01_measure", "arc_sangchul_01_coffee"):
         row_text = json.dumps(previous_events[event_id], ensure_ascii=False)
         check(row_text.count("1,055만원") == 1, "first month 1,055 present once in " + event_id)
