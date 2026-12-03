@@ -569,10 +569,12 @@ func _check_final_desk_presentation() -> void:
 			"W227 kept unrelated typing, public interior, or seasonal ambience")
 	var outdoor_event: Dictionary = DataRegistry.find_event(exterior)
 	var notebook_background := "gangnam_boulevard_final_notebook"
-	var notebook_path := "res://assets/backgrounds/gangnam_boulevard_final_notebook_v1.png"
+	var notebook_path := "res://assets/interaction/notebook_wear/gangnam_boulevard_final_notebook_v1_y5.jpg"
 	var profile: Dictionary = DataRegistry.scene_direction_manifest.get("background_profiles", {}).get(notebook_background, {})
 	_expect(str(outdoor_event.get("background")) == notebook_background \
-			and not outdoor_event.has("cg") and ImageRegistry.get_background(notebook_background) == notebook_path \
+			and not outdoor_event.has("cg") and GameState.get_run_year_index() == 5 \
+			and ImageRegistry.BACKGROUNDS[notebook_background] == "res://assets/backgrounds/gangnam_boulevard_final_notebook_v1.png" \
+			and ImageRegistry.get_background(notebook_background) == notebook_path \
 			and ImageRegistry.has_texture(notebook_path) and profile.get("environment") == "outdoor" \
 			and profile.get("effect") == "none" and profile.get("weather_source") == "none" \
 			and DataRegistry.get_story_presentation(exterior).get("scene_location") == "gangnam_night",
