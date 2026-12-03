@@ -1,6 +1,6 @@
 # 844 · 손조작 장소 대조표
 
-2026-12-03. 아래는 원고와 재생 시점을 대조한 제작 전 표다. Claude의 화풍 판정은 별도로 남긴다. 월은 손조작 등록부 기준이며 예를 들어 한빛 문자의 공개 데모 편성은 W17이다. 선택 번호는 0부터 센다.
+2026-12-03. 원고와 재생 시점을 대조한 장소표에 18번 재판정을 반영했다. 월은 손조작 등록부 기준이며 예를 들어 한빛 문자의 공개 데모 편성은 W17이다. 선택 번호는 0부터 센다.
 
 ## 실제 장소별 손조작
 
@@ -16,10 +16,10 @@
 | 길가 | M34 · `arc_y3_cost_of_knowing_type` | 결과 첫 문단 · 3 | `street` → [`street`](../../assets/backgrounds/street_seoul_day.png) | 주소와 문장을 보낸 뒤에야 길을 건넌다. |
 | 병원 | M24 · `arc_father_04_visit_hold` | 선택 전 · 0, 1, 2 | `hospital` → [`hospital`](../../assets/backgrounds/hospital_corridor.png) | 창원 성심병원 301호 앞 복도에서 문을 열기 직전. 기존 장면 유지. |
 | 빗길 | M02 · `arc_temptation_fallout_hold` | 선택 전 · 전체 | `street_rainy` → [`street_rainy`](../../assets/backgrounds/seoul_rainy_street.png) | 은행에서 걸려온 전화. 길게 누를 때는 아직 길 위다. |
-| 상환 창구 | M01 · `story_last_payment_wait_pin` | 결과 후 · 전체 | `community_center` → [`community_center`](../../assets/backgrounds/demo_presence/community_center.jpg) | 147번이 4번 창구로 불린 직후. 현재 본편이 보여 주는 대기실의 창구 상판을 따른다. 은행 대출 상담실과 비교 필요. |
-| 야외 연말 | M24 · `arc_year2_close_trace` | 결과를 다 읽은 뒤 · 1 | `year2_winter_street_night` → [`year2_winter_street_night`](../../assets/backgrounds/year2_winter_last_night.png) → 현재 집 책상(아래 6종) | 귀갓길에 명세표를 전봇대에 받쳐 쓴다. 명세표를 쓴 결과가 끝난 뒤 귀가해 수첩을 편다. |
-| 야외 연말 | M36 · `arc_year3_close_trace` | 결과를 다 읽은 뒤 · 0, 1, 2 | `year3_hangang_winter_night` → [`year3_hangang_winter_night`](../../assets/backgrounds/year3_hangang_winter_night.png) → 현재 집 책상(아래 6종) | 선택 0·2는 난간의 휴대폰, 1은 인근 편의점 출력물이다. 공통 집 수첩은 각 행동을 읽은 뒤 귀가 컷으로 잇는다. |
-| 야외 연말 | M48 · `arc_year4_close_trace`<br>`arc_year4_close_father_passed` | 결과를 다 읽은 뒤 · 0 | `year4_winter_rooftop` → [`year4_winter_rooftop`](../../assets/backgrounds/year4_winter_rooftop.png) → 현재 집 책상(아래 6종) | 두 판본 모두 옥상 난간에서 바람에 들리는 종이를 누른다. 옥상 결과가 끝나면 집 수첩으로 전환한다. |
+| 은행 | M01 · `story_last_payment_wait_pin` | 대기 결과 후 · 전체 | [비 오는 은행 창구](../../assets/backgrounds/bank_service_counter_rainy_day.png) → [입력기](../../assets/interaction/bank_keypad.jpg) | 147번이 불려 4번 창구에서 마지막 이체를 한다. 직원도 같은 창구에서 확인서에 도장을 찍는다. |
+| 겨울 골목 | M24 · `arc_year2_close_trace` | 결과 시작 · 1 | [귀갓길](../../assets/backgrounds/year2_winter_last_night.png) → [전봇대에 받친 명세표](../../assets/interaction/alley_statement.jpg) | 민준이 종이 뒷면에 시간을 옮겨 적는 선택에서만 열린다. |
+| 한강 난간·편의점 | M36 · `arc_year3_close_trace` | 결과 시작 · 0, 1, 2 | [한강](../../assets/backgrounds/year3_hangang_winter_night.png) → [휴대폰](../../assets/interaction/hangang_phone.jpg) / [편의점](../../assets/backgrounds/convenience_store_night_v2.png) → [출력물과 봉투](../../assets/interaction/shop_printout.jpg) | 0·2는 난간에서 사본을 폴더로 옮긴다. 1은 편의점에서 출력물을 넣고 둘째 문단에서 한강으로 돌아온다. |
+| 옥상 | M48 · `arc_year4_close_trace`<br>`arc_year4_close_father_passed` | 결과 시작 · 0 | [겨울 옥상](../../assets/backgrounds/year4_winter_rooftop.png) → [난간 위 수첩](../../assets/interaction/rooftop_ledger.jpg) | 두 판본 모두 바람에 들리는 낡은 실제본 수첩의 한쪽을 누르고 장부를 쓴다. |
 | 은행 창구 | M02 · `arc_temptation_fallout_sign` | 결과 첫 문단 · 0 | `street_rainy` → [`bank_service_counter_rainy_day`](../../assets/backgrounds/bank_service_counter_rainy_day.png) | 반환에 동의한 선택 0의 첫 문단. 젖은 신분증을 창구에 내고 서명한다. |
 | 접수 창구 | M57 · `arc_y5_name_on_line_daeun_routed_sign` | 결과 첫 문단 · 1, 3 | `finale_intake_blue_pen` → [`finale_intake_blue_pen`](../../assets/backgrounds/finale_intake_blue_pen_v1.png) | 제한 접수·단독 접수 문서에 짧은 줄이 달린 펜으로 서명한다. |
 | 중개사무소 | M59 · `arc_y5_contract_execution_property_pin`<br>`arc_y5_contract_execution_property_jiyeon_filing` | 결과 첫 문단 · 0 | `realestate_office` → [`realestate_office`](../../assets/backgrounds/realestate_office.png) | 두 판본 모두 중개사의 프린터와 계약서 앞에서 자기 계좌의 계약금만 이체한다. |
@@ -50,19 +50,23 @@
 
 다은과 이혼한 저장은 경제 주거로 돌아간다. 지연 신혼집 원화는 별도 사건에 있다. 현재 집 해석기는 지연과의 관계만으로 해당 원화를 선택하지 않는다. 장소가 정해진 예전 회상과 고시원 프롤로그에는 현재 주거를 소급하지 않는다.
 
-## 제작 결정과 대조할 경계
+## Codex 의견 (2026-12-03) · 18번
 
-- 첫 상환 원고의 배경 키는 `community_center`다. 요청에 든 `bank_loan_counter_day`는 본편에서 별도 대출 창구를 가리킨다. 방 전체와 손조작이 같은 창구를 가리키도록 함께 대조한다.
-- M24·M36·M48 결과 첫 문단의 행위와 집에서 쓰는 연말 수첩은 장소와 시각이 다르다. 사용자 확정에 따라 야외 행동의 결과를 끝까지 읽은 뒤 현재 집으로 전환하고 수첩을 편다. M01 공책과 구분해 그때의 주거를 해석한다.
-- M60 매수 미실행 판본은 강남대로의 수첩을 직접 보여 준다. 같은 행에 묶여 있어도 집에서 쓰는 기본 판본과 구분한다.
+[전체 장소 비교 PDF](ORDER-844-location-comparison.pdf). 1–12쪽은 34개 근접 화면을 각각 장소 원화·소품·실제 한국어 조작 화면 순서로 담았다. 13쪽은 SNS 사진 4장의 보정 전후, 14쪽은 은행에서 기다려 도장을 받는 흐름과 편의점에서 출력한 뒤 한강으로 돌아가는 흐름이다. 캡처는 Godot 1280×800 기준이다.
 
-[손조작 등록부](../../content/meta/hands_on_beats.json) · [장소 원화와 주거 해석](../../autoloads/ImageRegistry.gd) · [결혼·이혼 표현 상태](../../autoloads/GameState.gd) · [결과 문단별 장소 전환](../../scenes/StoryMode.gd)
+| 변경한 사건 | 화면에 반영한 사실 |
+|---|---|
+| `story_last_payment_wait`, `story_last_payment_word` | 번호표 대기·입력기·확인서 모두 `bank_service_counter_rainy_day`. 두 사건의 배경만 되돌리면 기존 데모 보호 지문이 복구된다. |
+| `arc_year2_close` | 선택 1에서 골목 명세표를 쓴다. |
+| `arc_year3_close` | 선택 0·2는 한강 휴대폰, 1은 편의점 출력물. 출력 선택의 두 결과 문단에도 장소를 연결했다. |
+| `arc_year4_close`, `arc_year4_close_father_passed` | 선택 0에서 실제 옥상 장부에 쓴다. |
 
+M60의 `arc_final_countdown_property_not_executed`는 이미 강남대로 원화에 놓인 수첩을 선택한다. 집 판본과 미실행 판본을 같은 입력 조건에서 다시 재생해 대조했다. 18번 원문에 남은 귀가 컷 정정은 이번 사용자의 명시적 지시로 대체했다.
 
-## Codex 의견 (2026-12-03)
+5언어에서 패드·마우스 입력 130건(은행 10, 세 연말 60, M60 집·미실행 60)을 재생했다. 은행에서는 대기와 도장 사이의 장소를, 편의점에서는 문단을 넘긴 뒤 한강으로 돌아가는지를 검사했다. 색 검사 34쌍과 데모 보호 지문의 역검증을 통과했다. 공개 데모 새 게임은 한국어 패드·영어 키보드 입력으로 각각 6월 결산까지 마쳤다.
 
-[장소 원화 · 손조작 삽화 · 실제 화면 비교 PDF](ORDER-844-location-comparison.pdf). 1–4쪽은 장소가 고정된 12개 화면, 5–10쪽은 그때 사는 집 여섯 곳의 수첩·휴대폰·전자서명이다. 11쪽에는 SNS 사진 4장의 약한 보정 전후, 12쪽에는 골목·한강·옥상에서 결과의 마지막 문단을 읽고 귀가하는 세 장면의 연속 캡처를 담았다.
+**Claude 확인 요청.** 은행 원화 왼쪽에 발권기처럼 보이는 단말이 있다. 대기 번호 146·147이나 창구 번호 4가 식별되는 전광판은 보이지 않는다. 산문과 번호 호출음은 유지했다. 새 소품 네 장의 화풍은 이번 비교본에서 재판정한다. [18번 판정 원문](https://github.com/junheeleee/GangnamDream/blob/3a1907628313894b7e3f8121fa1e164c2aa72c8f/docs/queue_backlog/CLAUDE-REPLY-844-2026-12-02.md)
 
-30개 등록 행에서 등장하는 근접 화면은 장소별 JPG 29장과 매수 미실행 판본의 기존 강남대로 원화 1장이다. 결과 전후는 한국어 1280×800에서 재생했다. 장소별 평균 채도·겉보기 색온도 검사 30쌍이 통과했고, 과채도·난색 시료는 각각 실패했다. 5언어 패드·마우스 손조작 재생 500건을 확인했다. 연말 세 사건을 따로 60회 더 재생해 선택 분기와 마지막 문단 뒤 수첩이 열리는 순서를 확인했다. 패드 입력은 Godot에 주입했다.
+## 19번 · 착수
 
-Claude 검토 요청. 같은 장소를 가까이 찍은 것으로 읽히는지 상판의 결, 창 위치, 실내광과 그레인을 대조해 주면 된다. 원룸·빌라와 전세·강남 아파트는 각각 같은 원경에서 서로 다른 탁자를 잡았다. M01 상환은 현재 장면의 4번 창구를 사용했다. 화풍 최종 판정은 열려 있다.
+프롤로그 실제본 수첩을 주거 여섯 곳·옥상·강남대로와 대조하고, 게임 주차에 따라 종이 가장자리와 접힌 자국이 어떻게 달라지는지 확인한다. 집의 근접 화면은 각 방 원화의 광원을 따른다. 대상은 소품 원화·표시 재질·검사·비교 캡처다.

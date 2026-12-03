@@ -16,11 +16,13 @@ const PEN_SPEED := 0.42        # line fraction per second while held
 const STICK_DEADZONE := 0.35
 
 var line_text := ""
+var file_record := false
 ## Optional heading above the line (a form's "Signature" box, for instance).
 var caption := ""
 var backdrop_path := ""
 var font_path := ""
 
+var _phone_record := false
 var _progress := 0.0
 var _done := false
 var _dragging := false
@@ -33,6 +35,7 @@ var _scratch_cooldown := 0.0
 
 
 func _ready() -> void:
+	_phone_record = file_record and backdrop_path.ends_with("hangang_phone.jpg")
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	focus_mode = Control.FOCUS_ALL
@@ -78,6 +81,10 @@ func _build_page() -> void:
 			"apartment_signature_electronic.jpg": line = Rect2(0.33, 0.544, 0.34, 0.0)
 			"gangnam_signature_electronic.jpg": line = Rect2(0.33, 0.48, 0.34, 0.0)
 			"newlywed_signature_electronic.jpg": line = Rect2(0.33, 0.61, 0.34, 0.0)
+			"alley_statement.jpg": line = Rect2(0.39, 0.49, 0.34, 0.0)
+			"hangang_phone.jpg": line = Rect2(0.39, 0.48, 0.22, 0.0)
+			"shop_printout.jpg": line = Rect2(0.34, 0.55, 0.21, 0.0)
+			"rooftop_ledger.jpg": line = Rect2(0.11, 0.65, 0.31, 0.0)
 			"villa_notebook.jpg": line = Rect2(0.17, 0.60, 0.30, 0.0)
 			"gangnam_boulevard_final_notebook_v1.png": line = Rect2(0.23, 0.60, 0.23, 0.0)
 			"signature_intake.jpg": line = Rect2(0.24, 0.67, 0.48, 0.0)
@@ -128,6 +135,12 @@ func _build_page() -> void:
 		font = load(font_path)
 	_guide = _line_label(Color(0.18, 0.2, 0.26, 0.22), font)
 	holder.add_child(_guide)
+	if file_record:
+		# The selected copy slides off the phone or down into the envelope.
+		_guide.add_theme_font_size_override("font_size", 23)
+		_guide.add_theme_color_override("font_color", Color("#d9dbdc") if _phone_record else Color("#343438"))
+		_guide.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		_guide.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_clip = Control.new()
 	_clip.clip_contents = true
 	_clip.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -188,7 +201,7 @@ func _advance(amount: float) -> void:
 	if _done or amount <= 0.0:
 		return
 	_progress = clampf(_progress + amount, 0.0, 1.0)
-	if _scratch_cooldown <= 0.0:
+	if not file_record and _scratch_cooldown <= 0.0:
 		AudioManager.play("pen_write", -12.0)
 		AudioManager._pulse_gamepad(0.06, 0.0, 0.05)
 		_scratch_cooldown = 0.32
@@ -198,6 +211,13 @@ func _advance(amount: float) -> void:
 
 func _layout_ink() -> void:
 	if not is_instance_valid(_clip):
+		return
+	if file_record:
+		_nib.hide()
+		_clip.hide()
+		var holder := _guide.get_parent() as Control
+		var distance := holder.size * _progress
+		_guide.position = Vector2(distance.x, 0.0) if _phone_record else Vector2(0.0, distance.y)
 		return
 	var distance := _line_width() * _progress
 	var available := maxf(1.0, (_clip.get_parent() as Control).size.x - 4.0)
@@ -248,7 +268,10 @@ func _finish(instant: bool = false) -> void:
 	_done = true
 	_held = false
 	_layout_ink()
-	AudioManager.play("ink_decision", -8.0)
+	var sound := "ink_decision"
+	if file_record:
+		sound = "keyboard_phone" if _phone_record else "paper_handle"
+	AudioManager.play(sound, -8.0)
 	if instant:
 		completed.emit(line_text)
 		return

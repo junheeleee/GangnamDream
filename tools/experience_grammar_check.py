@@ -77,6 +77,10 @@ def validate_beats(rows, events, strings):
         if set(overrides) - {event_id, *row.get("variants", [])}:
             errors.append(f"{rid}: override outside the row's event family")
         paths += list(overrides.values())
+        for choice, path in row.get("choice_backdrops", {}).items():
+            if choice not in {str(index) for index in indices}:
+                errors.append(f"{rid}: override outside enabled choices")
+            paths.append(path)
         if "home_surface" in params:
             family = homes.get(params["home_surface"], {})
             if set(family) != {"gosiwon", "oneroom", "villa", "apartment", "gangnam", "daeun_newlywed_home"}:

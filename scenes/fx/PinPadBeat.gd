@@ -80,8 +80,8 @@ func _build_pad(surface: Control) -> void:
 	surface.add_child(panel)
 	if bank or phone:
 		UIStyle.beat_panel(panel, Color.TRANSPARENT, Vector4.ZERO)
-		panel.position = Vector2(477, 255) if bank else Vector2(504, 190)
-		panel.size = Vector2(326, 245) if bank else Vector2(270, 380)
+		panel.position = Vector2(462, 237) if bank else Vector2(504, 190)
+		panel.size = Vector2(356, 320) if bank else Vector2(270, 380)
 	else:
 		UIStyle.beat_panel(panel, Color(0.09, 0.10, 0.12, 0.97), Vector4(28, 24, 28, 24))
 		panel.custom_minimum_size = Vector2(340, 0)
@@ -127,7 +127,7 @@ func _build_pad(surface: Control) -> void:
 		for key in row:
 			var button := Button.new()
 			button.name = "Key_" + str(key)
-			button.custom_minimum_size = Vector2(100, 38) if bank else Vector2(83, 55)
+			button.custom_minimum_size = Vector2(112, 51) if bank else Vector2(83, 55)
 			if bank or phone:
 				_style_bank_key(button)
 			button.text = _key_label(str(key))

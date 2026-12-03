@@ -69,7 +69,10 @@ func _case(row: Dictionary, event_id: String, index: int) -> void:
 		{"turn": GameState.turn, "event_id": event_id, "choice_index": 0}
 	]
 	GameState.pending_story_queue = ["story_prologue_dad", "story_prologue_dad"]
-	var play_outdoor: bool = row.kind == "trace" and row.hook == "after_result"
+	var first_payment: bool = row.id == "story_last_payment_wait_pin"
+	var play_outdoor: bool = row.kind == "trace" and int(row.month) in [24, 36, 48]
+	if first_payment:
+		GameState.pending_story_queue = [event_id, "story_prologue_meal"]
 	if play_outdoor:
 		GameState.flags["father_passed"] = event_id.ends_with("_father_passed")
 		GameState.pending_story_queue = [event_id, "story_prologue_meal", "arc_intro_03_sns"]
@@ -134,44 +137,43 @@ func _case(row: Dictionary, event_id: String, index: int) -> void:
 		match row.hook:
 			"before_choices": _story.call("_show_choices")
 			"after_result":
+				if _story.get("_event_background_id") != "bank_service_counter_rainy_day":
+					_fail(row, "first repayment did not enter the bank")
+					return
+				_story.call("_on_choice", index)
+				for advance in 80:
+					if is_instance_valid(_story.get("_interaction_beat")):
+						break
+					_story.call("_finish_story_scene_transition")
+					_story.call("_on_advance")
+					await get_tree().process_frame
+			"result_start":
 				if play_outdoor:
 					if _story.get("_event_background_id") != current.get("background"):
-						_fail(row, "expected the outdoor establishing shot on entry")
+						_fail(row, "wrong outdoor establishing shot")
 						return
 					_story.call("_on_choice", index)
-					if not _story.get("_pending_after_result"):
-						_fail(row, "outdoor choice did not enter its result")
-						return
-					var advances := 0
-					while not is_instance_valid(_story.get("_interaction_beat")) and advances < 160:
-						_story.call("_finish_story_scene_transition")
-						_story.call("_on_advance")
-						await get_tree().process_frame
-						advances += 1
-					if int(_story.get("_para_index")) < (_story.get("_paragraphs") as Array).size():
-						_fail(row, "home journal interrupted the outdoor result")
-						return
 				else:
 					_story.set("_pending_result_choice_index", index)
-					_story.call("_after_result_or_beat")
-			"result_start":
-				_story.set("_pending_result_choice_index", index)
-				_story.set("_paragraphs", [str(current.choices[index].get("result_text", ""))])
-				_story.call("_open_interaction_on_result_start", event_id, index)
+					_story.set("_paragraphs", [str(current.choices[index].get("result_text", ""))])
+					_story.call("_open_interaction_on_result_start", event_id, index)
 		await get_tree().process_frame
 		var beat: Control = _story.get("_interaction_beat")
 		if not is_instance_valid(beat):
 			_fail(row, "registered hook did not open")
 			return
+		if play_outdoor:
+			var expected: String = row.get("choice_backdrops", {}).get(str(index), row.params.backdrop_path)
+			var location: String = preload("res://content/meta/hands_on_locations.json").data.surface_locations[expected.get_file().get_basename()]
+			if _story.get("_event_background_id") != location or beat.get_meta("hands_on_art_path") != expected or int(_story.get("_para_index")) != 0:
+				_fail(row, "wrong prop or late outdoor cut")
+				return
 		if row.params.has("home_surface"):
 			var location := GameState.get_presentation_home_background_id()
 			if location.is_empty():
 				location = GameState.housing
 			var expected: String = row.get("event_backdrops", {}).get(event_id,
 				preload("res://content/meta/hands_on_locations.json").data.home_surfaces[row.params.home_surface][location])
-			if row.hook == "after_result" and _story.get("_event_background_id") != preload("res://content/meta/hands_on_locations.json").data.home_locations[location]:
-				_fail(row, "journal opened before the cut home")
-				return
 			if beat.get_meta("hands_on_art_path", "") != expected:
 				_fail(row, "wrong place for %s in %s" % [event_id, location])
 				return
@@ -179,6 +181,20 @@ func _case(row: Dictionary, event_id: String, index: int) -> void:
 		if is_instance_valid(_story) and is_instance_valid(_story.get("_interaction_beat")):
 			_fail(row, "input left beat open")
 			return
+		if first_payment and (_story.get("_current").id != "story_last_payment_word" or _story.get("_event_background_id") != "bank_service_counter_rainy_day"):
+			_fail(row, "stamped receipt did not stay at the bank counter")
+			return
+		var locations: Array = current.choices[index].get("result_paragraph_backgrounds", [])
+		if play_outdoor and not locations.is_empty():
+			for advance in 80:
+				if _story.call("_story_source_paragraph_index", _story.get("_para_index")) == 1:
+					break
+				_story.call("_finish_story_scene_transition")
+				_story.call("_on_advance")
+				await get_tree().process_frame
+			if _story.get("_event_background_id") != locations[1]:
+				_fail(row, "printed copy did not return to the river")
+				return
 	_cases += 1
 	print("HANDS_ON_ROW %s %s %s event=%s choice=%d" % [LocaleManager.language, _device, row.id, event_id, index])
 	if is_instance_valid(_story):

@@ -234,6 +234,7 @@
       },
       {
         "text": "올해 기록을 골라 출력해 봉투에 넣는다",
+        "result_paragraph_backgrounds": ["convenience_night", "year3_hangang_winter_night"],
         "effects": {
           "mental": -1
         },

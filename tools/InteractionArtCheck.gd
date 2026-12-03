@@ -74,6 +74,7 @@ func _ready() -> void:
 			if row.params.has(key):
 				used[str(row.params[key]).get_file().get_basename()] = str(row.params[key])
 		var extra: Array = row.get("event_backdrops", {}).values()
+		extra.append_array(row.get("choice_backdrops", {}).values())
 		if row.params.has("home_surface"):
 			extra.append_array(LOCATIONS.data.home_surfaces[row.params.home_surface].values())
 		for path: String in extra:

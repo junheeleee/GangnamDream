@@ -289,18 +289,18 @@
     "story_knee_choice->story_last_payment_wait": {
       "mode": "time_cut",
       "from_location": "dad_house",
-      "to_location": "community_center",
+      "to_location": "bank_service_counter_rainy_day",
       "arrival_cue_ko": "어제 오후, 전광판 숫자가 146에서 멈춰 있었다",
       "arrival_cue_en": "Yesterday afternoon the display had stuck at 146"
     },
     "story_last_payment_wait->story_last_payment_word": {
       "mode": "same_location",
-      "from_location": "community_center",
-      "to_location": "community_center"
+      "from_location": "bank_service_counter_rainy_day",
+      "to_location": "bank_service_counter_rainy_day"
     },
     "story_last_payment_word->story_last_payment_exit": {
       "mode": "explicit_move",
-      "from_location": "community_center",
+      "from_location": "bank_service_counter_rainy_day",
       "to_location": "street_rainy_bus_stop_wallet",
       "arrival_cue_ko": "정류장 유리로 겨울비가 길게 흘러내렸다",
       "arrival_cue_en": "Winter rain ran down the bus shelter glass"

@@ -254,7 +254,7 @@
     "id": "arc_year2_close_trace",
     "event_id": "arc_year2_close",
     "month": 24,
-    "hook": "after_result",
+    "hook": "result_start",
     "choices": [
       1
     ],
@@ -262,7 +262,7 @@
     "params": {
       "source": "receipt",
       "font_path": "res://assets/fonts/NanumPenScript-Regular.ttf",
-      "home_surface": "notebook"
+      "backdrop_path": "res://assets/interaction/alley_statement.jpg"
     },
     "echo_of": "arc_year1_close_trace",
     "readers": []
@@ -323,7 +323,7 @@
     "id": "arc_year3_close_trace",
     "event_id": "arc_year3_close",
     "month": 36,
-    "hook": "after_result",
+    "hook": "result_start",
     "choices": [
       0,
       1,
@@ -331,12 +331,14 @@
     ],
     "kind": "trace",
     "params": {
-      "source": "receipt",
-      "font_path": "res://assets/fonts/NanumPenScript-Regular.ttf",
-      "home_surface": "notebook"
+      "source": "file_receipt",
+      "backdrop_path": "res://assets/interaction/hangang_phone.jpg"
     },
     "echo_of": "arc_year2_close_trace",
-    "readers": []
+    "readers": [],
+    "choice_backdrops": {
+      "1": "res://assets/interaction/shop_printout.jpg"
+    }
   },
   {
     "id": "arc_y4_borrowed_name_sign",
@@ -373,7 +375,7 @@
     "id": "arc_year4_close_trace",
     "event_id": "arc_year4_close",
     "month": 48,
-    "hook": "after_result",
+    "hook": "result_start",
     "choices": [
       0
     ],
@@ -381,7 +383,7 @@
     "params": {
       "source": "receipt",
       "font_path": "res://assets/fonts/NanumPenScript-Regular.ttf",
-      "home_surface": "notebook"
+      "backdrop_path": "res://assets/interaction/rooftop_ledger.jpg"
     },
     "echo_of": "arc_year3_close_trace",
     "readers": [],

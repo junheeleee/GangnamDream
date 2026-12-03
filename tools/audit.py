@@ -296,6 +296,12 @@ def check_events():
                         % (rel(p), eid))
             # choices
             for ci, ch in enumerate(e.get("choices", [])):
+                if "result_paragraph_backgrounds" in ch:
+                    pages = ch["result_paragraph_backgrounds"]
+                    text = ch.get("result_text", "")
+                    if not isinstance(pages, list) or len(pages) != len(text.split("\n\n")) or not all(
+                            isinstance(bg, str) and bg in VALID_BACKGROUNDS for bg in pages):
+                        err('%s  [%s] 선택지%d 결과 문단별 장소 수 또는 배경 id 오류' % (rel(p), eid, ci))
                 result_cg = ch.get("result_cg")
                 result_bg = ch.get("result_background")
                 result_ambience = ch.get("result_ambience")
@@ -706,7 +712,7 @@ LIVING_SCENE_EFFECTS = {"none", "rain", "snow", "memory", "city_light", "firewor
 # apply_choice()가 실제로 처리하는 선택지 키 + 주석용 키
 CHOICE_KEYS = {"text", "text_if_moral", "conditions", "body_blocked_cue", "skill_blocked_cue", "effects", "flags", "follow_up_event",
                "follow_up_requires_flags", "result_text",
-               "result_cg", "result_cg_reveal_paragraph", "result_background", "result_ambience",
+               "result_cg", "result_cg_reveal_paragraph", "result_background", "result_ambience", "result_paragraph_backgrounds",
                "result_portrait",
                "opportunity", "cast_effects", "relationship_effects", "cash_purpose",
                "investment_effects", "market_buy", "market_sell", "tendency", "route", "grant_job",
