@@ -93,6 +93,7 @@
   "moving_truck_loading_dusk": {"space": "outdoor", "window": [], "lights": [], "dust": null, "phone": null, "rain": []},
   "villa_renovation_day": {"space": "indoor", "window": [], "lights": [], "dust": null, "phone": null, "rain": []},
   "realestate_office": {"space": "indoor", "window": [[0.69, 0.11, 0.15, 0.04], [0.89, 0.17, 0.1, 0.25]], "lights": [{"role": "tube", "uv": [0.555, 0.03], "radius": 170, "color": "#dbedff", "alpha": 0.15, "flicker": true}], "dust": null, "phone": null, "rain": []},
+  "hotel_lounge_night": {"space": "indoor", "window": [[0.24, 0.0, 0.41, 0.54], [0.68, 0.0, 0.13, 0.47]], "lights": [], "dust": null, "phone": null, "rain": []},
   "meeting": {"space": "indoor", "window": [], "lights": [{"role": "lamp", "uv": [0.613, 0.415], "radius": 65, "color": "#dfb77c", "alpha": 0.12}], "dust": null, "phone": null, "rain": []},
   "withdrawal_corridor_w177": {"space": "indoor", "window": [], "lights": [], "dust": null, "phone": null, "rain": []},
   "sangchul_private_dining": {"space": "indoor", "window": [], "lights": [], "dust": null, "phone": null, "rain": []},

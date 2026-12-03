@@ -177,6 +177,28 @@ func _case(row: Dictionary, event_id: String, index: int) -> void:
 			if beat.get_meta("hands_on_art_path", "") != expected:
 				_fail(row, "wrong place for %s in %s" % [event_id, location])
 				return
+		var paper := beat.get_node_or_null("NotebookPage") as Control
+		var paper_id := str(beat.get_meta("hands_on_art_path", "")).get_file().get_basename()
+		var notebook_pages: Dictionary = preload("res://content/meta/hands_on_locations.json").data.notebook_pages
+		if notebook_pages.has(paper_id):
+			if paper == null or paper.get_script() != preload("res://scenes/fx/NotebookWriting.gd"):
+				_fail(row, "ruled artwork opened without registered handwriting")
+				return
+			var page: Dictionary = notebook_pages[paper_id]
+			var baseline: Transform2D = paper.call("_row_transform", 0)
+			var finish: Array = page.baselines[0][1]
+			var end := Vector2(finish[0], finish[1]) * beat.size
+			var along := end - baseline.origin
+			var art := beat.get_node_or_null("HandsOnArtwork") as TextureRect
+			var expected_path := str(beat.get_meta("hands_on_art_path"))
+			if GameState.turn > 96:
+				var stage := 5 if GameState.turn > 192 else 3
+				expected_path = "res://assets/interaction/notebook_wear/%s_y%d.jpg" % [paper_id, stage]
+			var lines: TextParagraph = paper.get("_paragraph")
+			if baseline.x.dot(along.normalized()) < 0.999 or absf(paper.call("drag_fraction", along.orthogonal())) > 0.001 \
+					or lines.get_line_count() > page.baselines.size() or art == null or art.texture == null or art.texture.resource_path != expected_path:
+				_fail(row, "ink, pen movement or wear escaped the ruled page")
+				return
 		await _operate(beat, row)
 		if is_instance_valid(_story) and is_instance_valid(_story.get("_interaction_beat")):
 			_fail(row, "input left beat open")

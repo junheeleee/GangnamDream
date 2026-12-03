@@ -22060,7 +22060,7 @@ func _shot_jaehyuk_peak_surfaces(
 
 	_prepare_jaehyuk_peak_qa_state()
 	await _shot_story_event(
-		"arc_jaehyuk_03_pitch", prefix + "01_hotel_pitch_cg", "", 0.55, true)
+		"arc_jaehyuk_03_pitch", prefix + "01_hotel_lounge", "", 0.55, true)
 
 	_prepare_jaehyuk_peak_qa_state()
 	await _shot_story_event(
@@ -22218,7 +22218,12 @@ func _assert_jaehyuk_mirror_state(
 
 func _assert_jaehyuk_visual_state(story: Node, event_id: String) -> void:
 	if event_id == "arc_jaehyuk_03_pitch":
-		_assert_story_cg(story, "cg_jaehyuk_reveal", event_id)
+		if int(story.get("_para_index")) == 0 and not bool(story.get("_showing_choices")):
+			var plate := story.get("_bg_img") as TextureRect
+			if plate.texture == null or plate.texture.resource_path != ImageRegistry.get_background("hotel_lounge_night"):
+				_fail("M27 opening did not establish the window table")
+		else:
+			_assert_story_cg(story, "cg_jaehyuk_reveal", event_id)
 		return
 	var housing_events := [
 		"arc_jaehyuk_04a_ghost", "arc_jaehyuk_ghost_read",

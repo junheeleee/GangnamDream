@@ -35,6 +35,11 @@ func _ready() -> void:
 		_screen.anchor_right = 0.567
 		_screen.anchor_top = 0.34
 		_screen.anchor_bottom = 0.60
+	if has_meta("phone_glass_center"):
+		var center := float(get_meta("phone_glass_center"))
+		var half_width: float = 0.065 if params.get("delete", false) else 0.101
+		_screen.anchor_left = center - half_width
+		_screen.anchor_right = center + half_width
 	_screen.clip_contents = true
 	_screen.alignment = BoxContainer.ALIGNMENT_CENTER
 	_screen.mouse_filter = Control.MOUSE_FILTER_IGNORE

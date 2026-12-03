@@ -2875,7 +2875,7 @@ func _apply_story_resume_context(context: Dictionary) -> void:
 	match phase:
 		"choices":
 			_restore_story_paragraph(context, false)
-			if str(_current.get("id", "")) == M03_JIYEON_CRASH:
+			if str(_current.get("id", "")) in [M03_JIYEON_CRASH, M27_JAEHYUK_PITCH]:
 				_maybe_reveal_event_cg(_event_cg_reveal_paragraph)
 			elif str(_current.get("id", "")) in [SINCHON_REUNION, SINCHON_OFFER]:
 				_maybe_change_event_background(1)
@@ -7389,6 +7389,8 @@ func _is_m27_pitch_home_result() -> bool:
 
 func _apply_m27_pitch_result_surface(live_advance: bool) -> void:
 	if not _is_m27_pitch_home_result():
+		# A restored hotel result follows the reveal even on its own page zero.
+		_maybe_reveal_event_cg(_event_cg_reveal_paragraph, live_advance)
 		# A cold load starts no place audio until the saved page resolves.
 		BGMPlayer.update_event_ambience(_current, _event_cg_id, _event_background_id)
 		return
@@ -7543,7 +7545,7 @@ func _apply_m23_parents_surface() -> void:
 		# A neutral room recording, not the fridge/human/weather of idle housing.
 		BGMPlayer.set_ambience("apartment", false)
 
-func _maybe_reveal_event_cg(paragraph_index: int) -> void:
+func _maybe_reveal_event_cg(paragraph_index: int, animate := true) -> void:
 	if _current_uses_cg or _event_cg_path.is_empty():
 		return
 	if _event_cg_reveal_paragraph <= 0 or paragraph_index < _event_cg_reveal_paragraph:
@@ -7561,7 +7563,8 @@ func _maybe_reveal_event_cg(paragraph_index: int) -> void:
 		if DataRegistry.get_scene_direction_event_intent(
 			str(_current.get("id", ""))) == "finale"
 		else "time_cut")
-	_begin_story_scene_transition(reveal_mode)
+	if animate:
+		_begin_story_scene_transition(reveal_mode)
 	if is_instance_valid(_wedding_lights_out) and _wedding_lights_out.visible:
 		if _story_scene_transition_active:
 			_set_wedding_lights_out(true, true)
@@ -10427,6 +10430,9 @@ func _on_choice(idx: int):
 func _mount_hands_on(beat: Control, params: Dictionary) -> void:
 	var backdrop := str(params.get("backdrop_path", ""))
 	beat.set_meta("hands_on_art_path", backdrop)
+	var phone_id := backdrop.get_file().get_basename()
+	if HANDS_ON_LOCATIONS.data.phone_glass_centers.has(phone_id):
+		beat.set_meta("phone_glass_center", float(HANDS_ON_LOCATIONS.data.phone_glass_centers[phone_id]))
 	beat.set_meta("hands_on_backdrop", not backdrop.is_empty())
 	var grade: ShaderMaterial
 	if not backdrop.is_empty() and _story_bg_material:

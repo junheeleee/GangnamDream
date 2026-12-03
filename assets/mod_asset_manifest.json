@@ -522,6 +522,14 @@
     {
       "kind": "background",
       "ids": [
+        "hotel_lounge_night"
+      ],
+      "relative_path": "backgrounds/hotel_lounge_night.png",
+      "resolution": "1584x990"
+    },
+    {
+      "kind": "background",
+      "ids": [
         "hyunsu_exam_room"
       ],
       "relative_path": "backgrounds/hyunsu_exam_room_v2.png",

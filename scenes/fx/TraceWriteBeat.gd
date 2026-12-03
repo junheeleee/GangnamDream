@@ -7,10 +7,12 @@ extends Control
 ## where it is; nothing is lost. StoryMode._on_advance() completes the line at
 ## once for automated flows.
 ##
-## Art: a paper page drawn with the shared UI material until Codex delivers the
-## notebook close-up (`backdrop_path`) and a handwriting face (`font_path`).
+## Notebook artwork carries its own ruled-page coordinates.
 
 signal completed(text: String)
+
+const NOTEBOOK_WRITING := preload("res://scenes/fx/NotebookWriting.gd")
+const LOCATIONS: JSON = preload("res://content/meta/hands_on_locations.json")
 
 const PEN_SPEED := 0.42        # line fraction per second while held
 const STICK_DEADZONE := 0.35
@@ -31,10 +33,13 @@ var _clip: Control = null
 var _ink: Label = null
 var _guide: Label = null
 var _nib: ColorRect = null
+var _writing: NOTEBOOK_WRITING
 var _scratch_cooldown := 0.0
 
 
 func _ready() -> void:
+	var surfaces: Dictionary = LOCATIONS.data.notebook_pages
+	var id := backdrop_path.get_file().get_basename()
 	_phone_record = file_record and backdrop_path.ends_with("hangang_phone.jpg")
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
@@ -49,7 +54,9 @@ func _ready() -> void:
 	add_child(veil)
 	if not backdrop_path.is_empty() and ResourceLoader.exists(backdrop_path):
 		var art := TextureRect.new()
-		art.texture = load(backdrop_path)
+		art.name = "HandsOnArtwork"
+		var path := ImageRegistry.notebook_art_for_year(backdrop_path, GameState.get_run_year_index()) if surfaces.has(id) else backdrop_path
+		art.texture = load(path)
 		if has_meta("hands_on_grade"):
 			art.material = get_meta("hands_on_grade")
 		art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -57,7 +64,15 @@ func _ready() -> void:
 		art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(art)
-	_build_page()
+	if surfaces.has(id):
+		_writing = NOTEBOOK_WRITING.new()
+		_writing.name = "NotebookPage"
+		_writing.page = surfaces[id]
+		_writing.writing_font = load(font_path) if ResourceLoader.exists(font_path) else get_theme_default_font()
+		_writing.inscription = line_text if caption.is_empty() else caption + "\n" + line_text
+		add_child(_writing)
+	else:
+		_build_page()
 	modulate.a = 0.0
 	create_tween().tween_property(self, "modulate:a", 1.0, 0.3)
 	call_deferred("grab_focus")
@@ -75,18 +90,15 @@ func _build_page() -> void:
 		match backdrop_path.get_file():
 			"signature_form.jpg": line = Rect2(0.51, 0.695, 0.23, 0.0)
 			"signature_review.jpg": line = Rect2(0.49, 0.80, 0.24, 0.0)
-			"signature_electronic.jpg": line = Rect2(0.34, 0.477, 0.30, 0.0)
-			"studio_signature_electronic.jpg": line = Rect2(0.35, 0.606, 0.29, 0.0)
-			"villa_signature_electronic.jpg": line = Rect2(0.35, 0.598, 0.30, 0.0)
-			"apartment_signature_electronic.jpg": line = Rect2(0.33, 0.544, 0.34, 0.0)
+			"signature_electronic.jpg": line = Rect2(0.33, 0.457, 0.32, 0.0)
+			"studio_signature_electronic.jpg": line = Rect2(0.315, 0.57, 0.30, 0.0)
+			"villa_signature_electronic.jpg": line = Rect2(0.335, 0.559, 0.275, 0.0)
+			"apartment_signature_electronic.jpg": line = Rect2(0.335, 0.511, 0.314, 0.0)
 			"gangnam_signature_electronic.jpg": line = Rect2(0.33, 0.48, 0.34, 0.0)
-			"newlywed_signature_electronic.jpg": line = Rect2(0.33, 0.61, 0.34, 0.0)
+			"newlywed_signature_electronic.jpg": line = Rect2(0.325, 0.574, 0.301, 0.0)
 			"alley_statement.jpg": line = Rect2(0.39, 0.49, 0.34, 0.0)
 			"hangang_phone.jpg": line = Rect2(0.39, 0.48, 0.22, 0.0)
 			"shop_printout.jpg": line = Rect2(0.34, 0.55, 0.21, 0.0)
-			"rooftop_ledger.jpg": line = Rect2(0.11, 0.65, 0.31, 0.0)
-			"villa_notebook.jpg": line = Rect2(0.17, 0.60, 0.30, 0.0)
-			"gangnam_boulevard_final_notebook_v1.png": line = Rect2(0.23, 0.60, 0.23, 0.0)
 			"signature_intake.jpg": line = Rect2(0.24, 0.67, 0.48, 0.0)
 		page.anchor_left = line.position.x
 		page.anchor_right = line.end.x
@@ -209,6 +221,9 @@ func _advance(amount: float) -> void:
 
 
 func _layout_ink() -> void:
+	if is_instance_valid(_writing):
+		_writing.set_written(_progress)
+		return
 	if not is_instance_valid(_clip):
 		return
 	if file_record:
@@ -235,15 +250,15 @@ func _gui_input(event: InputEvent) -> void:
 		_dragging = (event as InputEventMouseButton).pressed
 		accept_event()
 	elif event is InputEventMouseMotion and _dragging:
-		var dx := (event as InputEventMouseMotion).relative.x
-		if dx > 0.0:
-			_advance(dx / _line_width())
+		_advance_drag((event as InputEventMouseMotion).relative)
 		accept_event()
 	elif event is InputEventScreenDrag:
-		var drag := (event as InputEventScreenDrag).relative.x
-		if drag > 0.0:
-			_advance(drag / _line_width())
+		_advance_drag((event as InputEventScreenDrag).relative)
 		accept_event()
+
+
+func _advance_drag(delta: Vector2) -> void:
+	_advance(_writing.drag_fraction(delta) if is_instance_valid(_writing) else delta.x / _line_width())
 
 
 func _unhandled_input(event: InputEvent) -> void:
