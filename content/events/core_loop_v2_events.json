@@ -473,7 +473,7 @@
       "replace_current_job": true,
       "grant_job_display": {
         "ko": "한빛유통 물류센터 운영지원 계약직",
-        "en": "Hanbit Logistics Operations Support (Contract)"
+        "en": "Hanbit Distribution Operations Support (Contract)"
       },
       "first_paycheck_ratio": 0.75,
       "result_text": "{name}은 출근 가능하다고 회신했다. 잠시 뒤 첫 출근 시간과 준비물을 적은 답장이 왔다.\n\n첫 급여는 월요일 입사일부터 월말까지 실제 근무할 세 주분 168만원으로 정산된다. 다음 온전한 달부터는 월 224만원이다. 남은 것은 월요일 아침, 한빛유통 물류센터에 제시간에 도착하는 일이었다."

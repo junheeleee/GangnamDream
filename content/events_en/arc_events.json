@@ -2,9 +2,9 @@
   {
     "id": "arc_intro_01_meal",
     "title": "First Interview",
-    "description": "A company {name} applied to gets back to him. Mapo-gu. Third floor. No elevator.\n\nThe sign reads 'Mirae Industrial Tech.' Its website has no information. He searches. Two blogs. Both stopped updating two years ago.\n\nThe interviewer is in her early forties. She picks up the résumé, adjusts her glasses, and reads it slowly.\nThe air conditioner hums. A motorcycle passes outside. Silence, waiting for something.\n\n\"There's a six-year gap here.\"\n\nThose six years. His father's loan guarantee. The other party disappeared. {name} paid what remained.\nHe cannot turn those six years into one sentence.",
+    "description": "A company {name} applied to gets back to him. Mapo-gu. Third floor. No elevator.\n\nThe sign reads 'Mirae Industrial Tech.' Its website has no information. He searches. Two blogs. Both stopped updating two years ago.\n\nThe interviewer is in her early forties. She picks up the résumé, adjusts her glasses, and reads it slowly.\nThe space heater hums. A motorcycle passes outside. Silence, waiting for something.\n\n\"There's a six-year gap here.\"\n\nThose six years. His father's loan guarantee. The other party disappeared. {name} paid what remained.\nHe cannot turn those six years into one sentence.",
     "description_if_known": {
-      "opening_preplan_application_sent": "The interview was that afternoon. The call came less than two hours after {name} sent the application. Mapo-gu. Third floor. No elevator.\n\nThe sign reads 'Mirae Industrial Tech.' Its website has no information. He searches. Two blogs. Both stopped updating two years ago.\n\nThe interviewer is in her early forties. She picks up the résumé, adjusts her glasses, and reads it slowly.\nThe air conditioner hums. A motorcycle passes outside. Silence, waiting for something.\n\n\"There's a six-year gap here.\"\n\nThose six years. His father's loan guarantee. The other party disappeared. {name} paid what remained.\nHe cannot turn those six years into one sentence."
+      "opening_preplan_application_sent": "The interview was that afternoon. The call came less than two hours after {name} sent the application. Mapo-gu. Third floor. No elevator.\n\nThe sign reads 'Mirae Industrial Tech.' Its website has no information. He searches. Two blogs. Both stopped updating two years ago.\n\nThe interviewer is in her early forties. She picks up the résumé, adjusts her glasses, and reads it slowly.\nThe space heater hums. A motorcycle passes outside. Silence, waiting for something.\n\n\"There's a six-year gap here.\"\n\nThose six years. His father's loan guarantee. The other party disappeared. {name} paid what remained.\nHe cannot turn those six years into one sentence."
     },
     "choices": [
       {
@@ -123,7 +123,7 @@
     "choices": [
       {
         "text": "\"Then how far do you think I can go?\"",
-        "result_text": "\"Then how far do you think I can go?\" {name} asked.\nSangchul's faint smile vanished.\n\n\"That isn't mine to decide.\"\n\nSangchul turned the slip over, uncovering the calculator. 10.7 million won for the first month, before maintenance fees. On the last day of the month in his phone calendar, {name} wrote “Check what’s left.” He left the move undated."
+        "result_text": "\"Then how far do you think I can go?\" {name} asked.\nSangchul's faint smile vanished.\n\n\"That isn't mine to decide.\"\n\nSangchul turned the slip over, uncovering the calculator. 10.55 million won for the first month, before maintenance fees. On the last day of the month in his phone calendar, {name} wrote “Check what’s left.” He left the move undated."
       }
     ]
   },
@@ -134,7 +134,7 @@
     "choices": [
       {
         "text": "\"That one I can answer.\"",
-        "result_text": "\"That one I can answer.\" {name} broke the silence.\nSangchul lined up a blank memo sheet with the edge of the stack of contracts. No price. No address.\n\n\"Good. Then we can talk about rooms afterward.\"\n\n{name} lifted his cup and looked at the listing on the glass door again. “First month from 10.7 million won. Maintenance extra.” His finger hovered over a moving date in his phone calendar, then slid to the last day of the month. He’d check his balance first."
+        "result_text": "\"That one I can answer.\" {name} broke the silence.\nSangchul lined up a blank memo sheet with the edge of the stack of contracts. No price. No address.\n\n\"Good. Then we can talk about rooms afterward.\"\n\n{name} lifted his cup and looked at the listing on the glass door again. “First month from 10.55 million won. Maintenance extra.” His finger hovered over a moving date in his phone calendar, then slid to the last day of the month. He’d check his balance first."
       }
     ]
   },
