@@ -29,7 +29,7 @@ func _run() -> void:
 				var year := ceili(float(row.month if row.month != null else 1) / 12.0)
 				if (chapter != 0 and year != chapter) or (not selected_row.is_empty() and row.id != selected_row):
 					continue
-				await _case(row)
+				await _exercise_row(row)
 				if _failed:
 					get_tree().quit(1)
 					return
@@ -37,17 +37,27 @@ func _run() -> void:
 		push_error("HANDS_ON_CHECK_FAIL no matching rows")
 		get_tree().quit(1)
 		return
-	for player in [BGMPlayer, AudioManager]:
-		for audio in player.get_children():
-			if audio is AudioStreamPlayer:
-				audio.stop()
-				audio.stream = null
-	await get_tree().create_timer(0.3).timeout
+	await preload("res://tools/AudioMixClock.gd").stop_and_drain(get_tree())
 	print("HANDS_ON_CHECK_OK cases=%d devices=pad,mouse locales=%d chapter=%d" % [_cases, langs.size(), chapter])
 	get_tree().quit()
 
 
-func _case(row: Dictionary) -> void:
+func _exercise_row(row: Dictionary) -> void:
+	var events: Array = [row.event_id]
+	events.append_array(row.get("variants", []))
+	var indices: Array = row.choices
+	if indices.is_empty():
+		indices = [0]
+	elif row.hook != "result_start":
+		indices = [indices.front()]
+	for event_id in events:
+		for index in indices:
+			await _case(row, str(event_id), int(index))
+			if _failed:
+				return
+
+
+func _case(row: Dictionary, event_id: String, index: int) -> void:
 	GameState.start_new_game()
 	SaveManager.set_setting("simplify_hands_on", false)
 	GameState.turn = maxi(1, int(row.month if row.month != null else 1) * 4)
@@ -55,11 +65,11 @@ func _case(row: Dictionary) -> void:
 	# A localized prior decision plus the current receipt seed the journal line.
 	GameState.event_log = [
 		{"turn": GameState.turn - 1, "event_id": "arc_temptation_01", "choice_index": 0},
-		{"turn": GameState.turn, "event_id": row.event_id, "choice_index": 0}
+		{"turn": GameState.turn, "event_id": event_id, "choice_index": 0}
 	]
 	GameState.pending_story_queue = ["story_prologue_dad", "story_prologue_dad"]
 	if row.id == "cafe_listen_01_hold":
-		GameState.pending_story_queue = [row.event_id]
+		GameState.pending_story_queue = [event_id]
 		GameState.event_log.clear()
 	GameState.story_return_scene = "res://scenes/MainGame.tscn"
 	_story = load("res://scenes/StoryMode.tscn").instantiate()
@@ -70,21 +80,33 @@ func _case(row: Dictionary) -> void:
 	_story.call("_set_auto_mode", false, false)
 	# Use a stable live StoryMode shell. Chapter-five routing requires a
 	# genuine matching run; this fixture owns control playback only.
-	var current: Dictionary = DataRegistry.find_event(row.event_id)
+	var current: Dictionary = DataRegistry.find_event(event_id)
 	if current.is_empty():
 		_fail(row, "localized product event missing")
 		return
 	_story.set("_current", current)
-	var index := int(row.choices[0]) if not row.choices.is_empty() else 0
+	if row.hook == "result_start":
+		var allowed: Array = row.choices.map(func(value): return int(value))
+		for other in current.choices.size():
+			if not allowed.is_empty() and other not in allowed:
+				var excluded: Dictionary = _story.call("_hands_on_rule", event_id, row.hook, other)
+				if excluded.get("id") == row.id:
+					_fail(row, "hook opened for excluded choice %d" % other)
+					return
 	if row.kind == "hold":
 		_story.call("_show_choices")
 		await get_tree().create_timer(0.35).timeout
 		var held: Button
+		var allowed: Array = row.choices.map(func(value): return int(value))
 		for button in (_story.get("_choice_box") as VBoxContainer).find_children("*", "Button", true, false):
-			if button.has_meta("hold_choice_seconds"):
-				if held != null or int(button.get_meta("choice_index", -1)) != index:
-					_fail(row, "unexpected held choice")
-					return
+			if not button.has_meta("choice_index") or not button.is_visible_in_tree():
+				continue
+			var choice := int(button.get_meta("choice_index"))
+			var should_hold := allowed.is_empty() or choice in allowed
+			if button.has_meta("hold_choice_seconds") != should_hold:
+				_fail(row, "unexpected hold state for choice %d" % choice)
+				return
+			if choice == index:
 				held = button
 		if held == null:
 			_fail(row, "held choice missing")
@@ -107,7 +129,7 @@ func _case(row: Dictionary) -> void:
 			"result_start":
 				_story.set("_pending_result_choice_index", index)
 				_story.set("_paragraphs", [str(current.choices[index].get("result_text", ""))])
-				_story.call("_open_interaction_on_result_start", row.event_id, index)
+				_story.call("_open_interaction_on_result_start", event_id, index)
 		await get_tree().process_frame
 		var beat: Control = _story.get("_interaction_beat")
 		if not is_instance_valid(beat):
@@ -118,7 +140,7 @@ func _case(row: Dictionary) -> void:
 			_fail(row, "input left beat open")
 			return
 	_cases += 1
-	print("HANDS_ON_ROW %s %s %s" % [LocaleManager.language, _device, row.id])
+	print("HANDS_ON_ROW %s %s %s event=%s choice=%d" % [LocaleManager.language, _device, row.id, event_id, index])
 	if is_instance_valid(_story):
 		_story.queue_free()
 	await get_tree().process_frame
@@ -159,6 +181,14 @@ func _operate(beat: Control, row: Dictionary) -> void:
 	var center := get_viewport().get_visible_rect().size * 0.5
 	match row.kind:
 		"pin":
+			if row.params.has("wrong_reply_key"):
+				for key in ["2", "2", "2", "2", "ok"]:
+					var wrong: Button = beat.get("_keys")[key]
+					wrong.grab_focus()
+					await _tap(wrong.get_global_rect().get_center())
+				if beat.get("_done") or beat.get("_status").text != _story.call("_hands_on_text", row.params.wrong_reply_key):
+					_fail(row, "wrong PIN must keep the keypad open with the localized rejection")
+					return
 			for key in ["1", "1", "1", "1", "ok"]:
 				var btn: Button = beat.get("_keys")[key]
 				btn.grab_focus()
