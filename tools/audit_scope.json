@@ -2248,7 +2248,7 @@
     },
     {
       "tool": "tools/event_lifecycle.py",
-      "why": "packaged 1809와 shipping 1702의 author-only 생명주기·제품 진입 분리",
+      "why": "패키지 사건의 출시·작가 전용 생명주기와 제품 진입 분리",
       "paths": [
         "content/meta/event_lifecycle.json",
         "content/meta/thoughts.json",

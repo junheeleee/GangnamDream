@@ -9907,10 +9907,15 @@ func _choice_follow_up_id(
 		return ""
 	return follow_up_id
 
+func _suppress_choice_sound() -> bool:
+	var contract: Dictionary = BGMPlayer.scene_audio_contract(str(_current.get("id", "")), _event_cg_id)
+	return bool(contract.get("suppress_choice_sound", false))
+
 func _make_choice_button(text: String, idx: int, display_num: int = -1,
 		hold_seconds: float = 0.0) -> Button:
 	var btn = Button.new()
-	btn.focus_entered.connect(AudioManager.play_paper_focus)
+	if not _suppress_choice_sound():
+		btn.focus_entered.connect(AudioManager.play_paper_focus)
 	var shown := display_num if display_num > 0 else idx + 1
 	btn.text = "  %s" % text
 	btn.custom_minimum_size = Vector2(0, 52)
@@ -10259,7 +10264,7 @@ func _on_choice(idx: int):
 		commitment_person_id) if owns_weekly_commitment else {}
 	_pending_result_choice_index = idx
 	_record_dialogue_choice(choice, idx)
-	if (_current.get("choices", []) as Array).size() > 1:
+	if (_current.get("choices", []) as Array).size() > 1 and not _suppress_choice_sound():
 		var major := str(choice.get("choice_kind", "")) == "decision" or current_event_id in [
 			"story_knee_choice", "arc_temptation_01", "arc_father_passing"]
 		AudioManager.play("ink_decision" if major else "ink_confirm", -6.0)
