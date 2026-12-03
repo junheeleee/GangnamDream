@@ -121,7 +121,7 @@
 
 ## 검증
 
-기본 완료 게이트:
+사건 활성화도 같은 커밋에서 검증:
 
 ```bash
 python3 tools/context_manifest_check.py

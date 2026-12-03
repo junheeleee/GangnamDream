@@ -1002,6 +1002,14 @@ def main() -> int:
     check_w240_general_envelope_anchors(errors)
     cg_contracts = manifest.get("cg", {})
     event_contracts = manifest.get("events", {})
+    r3 = load_json(ROOT / "content/meta/r3_story.json")
+    deposits = set(r3["deposit"].values())
+    r3_events = deposits | set(r3["signature"].values()) | set(r3["father"].values()) | {
+        r3["forfeited"], r3["guarantee"],
+    }
+    indexed = set(manifest.get("event_intents", {}).get("event_contract", []))
+    for event_id in sorted(r3_events - (indexed & event_contracts.keys())):
+        errors.append(f"{event_id}: missing R3 event audio contract")
     policy = manifest.get("policy", {})
 
     if policy.get("diegetic_spoken_language") != "ko":
@@ -1044,7 +1052,20 @@ def main() -> int:
             errors.append(f"{owner}: audio contract must be an object")
             continue
         ambience = str(contract.get("ambience", ""))
-        if owner == M14_BANK_EVENT:
+        if owner in r3_events:
+            if ambience != "intentional_silence" or contract.get("suppress_music") is not True:
+                errors.append(f"{owner}: the R3 room must stay quiet and unscored")
+            if owner == r3["forfeited"] and contract != {
+                "ambience": "intentional_silence", "suppress_music": True, "suppress_choice_sound": True,
+            }:
+                errors.append(f"{owner}: forfeiture must have no confirmation or paragraph sounds")
+            if owner in deposits:
+                results = contract.get("result_paragraph_cues", {})
+                stamps = [(choice, page) for choice, pages in results.items()
+                          for page, cues in pages.items() for cue in cues if cue.get("sfx") == "document_stamp"]
+                if stamps != [("0", "0")]:
+                    errors.append(f"{owner}: stamp only the paid deposit receipt")
+        elif owner == M14_BANK_EVENT:
             if (ambience != "intentional_silence" or contract.get("suppress_music") is not True
                     or contract.get("paragraph_cues")
                     or contract.get("result_paragraph_cues") != M14_BANK_RESULT_CUES):
