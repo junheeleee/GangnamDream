@@ -271,9 +271,9 @@
     "registry_external_packaged_raster_assets": 71,
     "source_only_gdignored_raster_assets": 8,
     "registry_external_raster_paths_sha256": "492920150782e05f55c2fbdad6f917e3eb1c15742b2f6c11a7af4c09618f29ce",
-    "registry_external_raster_content_sha256": "42b05c2d6d01e6d77350daa8b81856e0c42ced7cbcce56c8af4d48e177931cfc",
+    "registry_external_raster_content_sha256": "70378762a2e97eb5cfd7adcdf1860897e0b7e7e938b36f1be18c4f9ea671301e",
     "registry_external_packaged_paths_sha256": "4c9dbcd28fb5d71229931061721184a1f4d7f2cc763bf1c1322c7e75b08f47db",
-    "registry_external_packaged_content_sha256": "4c85b143b7ab753323944e72d0f20a2c89fac790c71b41de61172444bc3e37d3",
+    "registry_external_packaged_content_sha256": "c769ac454568ebc87a05af55aa6efc9f547245e1ffa5eff058975d3013c781be",
     "source_only_gdignored_paths_sha256": "f53a4433d398f59a1f71b77af81a840587083f9eca7a7d89ba4d6b1e46dfb2a4",
     "audio_source_assets": 154
   },
