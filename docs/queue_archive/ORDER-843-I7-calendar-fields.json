@@ -4,13 +4,13 @@
       "file": "content/events/story_events.json",
       "id": "story_pressure",
       "field": "choices[0].result_text",
-      "value": ""
+      "value": "첫 공고는 한빛유통 물류센터 운영지원, 계약직이었다. ‘지원’ 버튼에 엄지를 댔다."
     },
     {
       "file": "content/events/core_loop_v2_events.json",
       "id": "v2_hanbit_offer_message",
       "field": "description",
-      "value": ""
+      "value": "화요일 오전. 한빛유통 채용팀에서 문자가 왔다.\n\n“지난 1차 면접 결과, 물류센터 운영지원 계약직으로 함께 일하시길 제안드립니다. 월요일부터 출근 가능하신지 오늘 18:00까지 회신 부탁드립니다.”\n\n{name}은 1월에 보낸 지원서와 2월 회의실의 재고표를 떠올렸다. 면접 결과가 이제 출근 여부를 묻는 한 줄로 돌아와 있었다."
     }
   ],
   "en": [
@@ -18,13 +18,13 @@
       "file": "content/events_en/story_events.json",
       "id": "story_pressure",
       "field": "choices[0].result_text",
-      "value": ""
+      "value": "The first listing: Hanbit Distribution, logistics-center operations support, contract. His thumb came to rest on Apply."
     },
     {
       "file": "content/events_en/core_loop_v2_events.json",
       "id": "v2_hanbit_offer_message",
       "field": "description",
-      "value": ""
+      "value": "On Tuesday morning, a text arrives from Hanbit Distribution's recruiting team.\n\n“Following your first interview, we would like to offer you a contract position in logistics-center operations support. Please let us know by 6:00 p.m. today whether you can start Monday.”\n\n{name} remembers the application he sent in January and the inventory sheets on the conference-room table in February. The interview result has returned as a single question: Will he show up for work?"
     }
   ],
   "ja": [
@@ -32,13 +32,13 @@
       "file": "content/events_ja/story_events.json",
       "id": "story_pressure",
       "field": "choices[0].result_text",
-      "value": ""
+      "value": "一件目はハンビット流通、物流センター運営支援の契約職だった。「応募」に親指を置いた。"
     },
     {
       "file": "content/events_ja/core_loop_v2_events.json",
       "id": "v2_hanbit_offer_message",
       "field": "description",
-      "value": ""
+      "value": "火曜日の午前中。ハンビット流通の採用担当からメッセージが届いた。\n\n「先日の1次面接の結果、物流センターの運営支援担当として、契約社員での採用をご提案いたします。月曜日から出勤可能か、本日18:00までにご返信ください」\n\n{name}は1月に送った応募書類と、2月の会議室にあった在庫表を思い出した。面接の結果が今、出勤できるかを尋ねる一行になって戻ってきていた。"
     }
   ],
   "zh-CN": [
@@ -46,13 +46,13 @@
       "file": "content/events_zh-CN/story_events.json",
       "id": "story_pressure",
       "field": "choices[0].result_text",
-      "value": ""
+      "value": "第一条是Hanbit 流通物流中心运营支持，合同工。他把拇指放在“申请”上。"
     },
     {
       "file": "content/events_zh-CN/core_loop_v2_events.json",
       "id": "v2_hanbit_offer_message",
       "field": "description",
-      "value": ""
+      "value": "星期二上午。Hanbit 流通招聘团队发来了短信。\n\n“根据此前第一轮面试的结果，我们希望聘请您担任物流中心运营支持合同工。请于今天18:00前回复，是否可以从星期一开始上班。”\n\n{name}想起1月寄出的申请和2月会议室里的库存表。面试结果，如今变成了一行询问能否到岗的文字。"
     }
   ],
   "zh-TW": [
@@ -60,13 +60,13 @@
       "file": "content/events_zh-TW/story_events.json",
       "id": "story_pressure",
       "field": "choices[0].result_text",
-      "value": ""
+      "value": "第一則是Hanbit 流通物流中心營運支援，約聘。他把拇指放在「應徵」上。"
     },
     {
       "file": "content/events_zh-TW/core_loop_v2_events.json",
       "id": "v2_hanbit_offer_message",
       "field": "description",
-      "value": ""
+      "value": "星期二上午，Hanbit 流通招募團隊傳來簡訊。\n\n「經過先前的第一輪面試，我們誠摯邀請您擔任物流中心營運支援約聘人員。請於今天18:00前回覆，是否能從星期一開始上班。」\n\n{name}想起一月寄出的履歷，以及二月會議室裡的庫存表。面試結果，如今化成了一句詢問能否來上班的話。"
     }
   ]
 }

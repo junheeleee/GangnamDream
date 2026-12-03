@@ -805,6 +805,8 @@ CURRENT_CONTRACT_TEXT_PINS = (
     (38925, "c220302c09fcfb905032d7e7dacfd86c2f1ac404271d6ed382f42b14183ffc32"),
     # 2026-12-02 prologue causal facts (diagnosis, rent auto-debit), Claude text owner.
     (38961, "7107f3bd7c02ae0352dd56a821bd672d7b0c3ea486db75deeb8f6c0f2d9e0ae7"),
+    # 2026-12-03 Hanbit calendar: January application, February interview (ORDER-843 I7), Claude text owner.
+    (38961, "c40c9f3581923d55160b8528c74c5f2e2a063e85a64d3bd3e9d17e239eb4a82c"),
 )
 CURRENT_CONTRACT_EVENT_SEMANTICS_SHA256 = "4fc2e77e2bcf93327d9848dd37dfaafd676ac213530518edd40a6cee80105c0c"
 # Keep the pre-829 presentation transitions explicit instead of blessing an
@@ -826,6 +828,7 @@ CURRENT_CONTRACT_EVENT_SEMANTICS_PINS = (
     ("ORDER-841 Daeun named in the Sunday call", "1fb0194b97b4b41539ed9cfe1e9f9eccf010443df3cf57f6a4e0111bc161a166"),
     ("2026-12-02 prologue causal facts", "e14eb79084a38ebd485dc96b2d8ea35626693daadb7c6775a3cd9d3262ee4d11"),
     ("ORDER-844 first repayment bank", "f7ec88a8d67c2e6e0f1d4f68202efb0b8c03f675d4f62ce8683f7f69d2be3b6e"),
+    ("2026-12-03 Hanbit calendar months", "11f9d0734e27c619ec4e8f413d7a2fe17047be48a485d452a400a34e2341e82a"),
 )
 CURRENT_CONTRACT_PAIR_PINS = (
     (
@@ -1493,8 +1496,8 @@ def current_source_contract_self_test() -> tuple[list[str], int]:
           == set(CURRENT_CONTRACT_SOURCE_FIELDS) | {"event_text_count"}, "only approved source expectation fields")
     check(len(compare_contract(manifest["source_contract"], observed)) == 6,
           "generic comparator stays exact")
-    check(len(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS) == 12
-          and len(CURRENT_CONTRACT_TEXT_PINS) == 9
+    check(len(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS) == 13
+          and len(CURRENT_CONTRACT_TEXT_PINS) == 10
           and len(CURRENT_CONTRACT_PAIR_PINS) == 4,
           "reviewed pin histories stay explicit")
 
@@ -1562,6 +1565,19 @@ def current_source_contract_self_test() -> tuple[list[str], int]:
     crash_id, reunion_id = "arc_jiyeon_01_crash", "arc_jiyeon_02_store"
     stop, sedan = "sinchon_bus_stop_after_rain_night", "sinchon_bus_stop_sedan_night"
     previous_events = copy.deepcopy(runtime["events"])
+    # Undo the 2026-12-03 Hanbit calendar months first; the demo must then match
+    # the reviewed first-repayment-bank pin exactly.
+    interview, offer = previous_events["v2_hanbit_interview"], previous_events["v2_hanbit_offer_message"]
+    check(interview["description"].count("1월에 보낸 운영지원") == 1
+          and offer["description"].count("1월에 보낸 지원서와 2월") == 1, "Hanbit calendar months present once")
+    interview["description"] = interview["description"].replace("1월에 보낸 운영지원", "3월에 보낸 운영지원")
+    offer["description"] = offer["description"].replace("1월에 보낸 지원서와 2월", "3월에 보낸 지원서와 4월")
+    before_hanbit_months = sha_rows(
+        f"{eid}\0{runtime['owners'][eid]}\0{json.dumps(previous_events[eid], ensure_ascii=False, separators=(',', ':'))}"
+        for eid in runtime["event_ids"]
+    )
+    check(before_hanbit_months == dict(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS)["ORDER-844 first repayment bank"],
+          "restoring just the March/April Hanbit months restores the first-repayment-bank demo")
     for event_id in ("story_last_payment_wait", "story_last_payment_word"):
         check(previous_events[event_id]["background"] == "bank_service_counter_rainy_day", "bank counter " + event_id)
         previous_events[event_id]["background"] = "community_center"
