@@ -2,6 +2,8 @@
 
 ## 2026-12-03
 
+- 844 답변 19. 집 여섯 곳·옥상·강남대로의 실제본 공책과 필기 각도, 연차별 마모를 검수했다. Claude 재판정용 [18쪽 비교본](queue_backlog/ORDER-844-notebook-continuity.pdf)과 M27 장소 차이를 오더에 남겼다.
+
 - 844 답변 18. 첫 상환 두 사건을 같은 은행에 연결하고 M24·36·48 손조작을 원고 속 장소로 옮겼다. [장소별 34개 화면과 전광판 검토 사항](queue_backlog/ORDER-844-HANDS-ON-LOCATIONS.md).
 
 - [공책·은행 PIN 입력기 원화](queue_archive/ORDER-844-B-D-EVIDENCE.md#codex-의견-2026-12-03--공책과-은행-입력기)를 교체하고 본편 M59·M60에서 1280×800 전후 화면을 비교했다.

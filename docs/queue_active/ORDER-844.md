@@ -166,4 +166,4 @@
 
 - [x] A13 StatRow 예외.
 
-Codex 의견 · [§18 장소표](../queue_backlog/ORDER-844-HANDS-ON-LOCATIONS.md)
+Codex 의견 · [§18·19 장소표](../queue_backlog/ORDER-844-HANDS-ON-LOCATIONS.md)
