@@ -19,7 +19,7 @@ var failed := false
 func _ready() -> void:
 	if cafe.is_empty():
 		cafe = "peek"
-	if not CAFE_CHOICES.has(cafe) or FLAVOR.build_flavor_id() != "demo" or device not in ["keyboard", "pad"]:
+	if not CAFE_CHOICES.has(cafe) or FLAVOR.build_flavor_id() != "demo" or device not in ["keyboard", "pad", "mouse"]:
 		_fail("expected demo flavor and a physical input event type")
 		return
 	get_tree().node_added.connect(_inspect_node)
@@ -60,8 +60,41 @@ func _input_button(key: Key, joy: JoyButton, seconds := 0.0) -> void:
 			await get_tree().create_timer(seconds).timeout
 
 
+func _mouse_button(point: Vector2, down: bool) -> void:
+	var mouse := InputEventMouseButton.new()
+	mouse.position = point
+	mouse.global_position = point
+	mouse.button_index = MOUSE_BUTTON_LEFT
+	mouse.pressed = down
+	get_viewport().push_input(mouse, true)
+	await get_tree().process_frame
+
+
+func _click(point: Vector2, seconds := 0.0) -> void:
+	await _mouse_button(point, true)
+	if seconds > 0.0:
+		await get_tree().create_timer(seconds).timeout
+	await _mouse_button(point, false)
+
+
+func _drag_page(center: Vector2) -> void:
+	var delta := Vector2(get_viewport().get_visible_rect().size.x * 0.6, 0.0)
+	var start := center - delta * 0.5
+	await _mouse_button(start, true)
+	var move := InputEventMouseMotion.new()
+	move.position = start + delta
+	move.global_position = move.position
+	move.relative = delta
+	move.button_mask = MOUSE_BUTTON_MASK_LEFT
+	get_viewport().push_input(move, true)
+	await _mouse_button(move.position, false)
+
+
 func _activate(button: Button, seconds := 0.0) -> void:
 	if not is_instance_valid(button) or not button.is_visible_in_tree() or button.disabled:
+		return
+	if device == "mouse":
+		await _click(button.get_global_rect().get_center(), seconds)
 		return
 	button.grab_focus()
 	await _input_button(KEY_ENTER, JOY_BUTTON_A, seconds)
@@ -137,7 +170,10 @@ func _story(scene: Node) -> void:
 							completed[rule.id] = true
 				return
 		return
-	await _input_button(KEY_ENTER, JOY_BUTTON_A)
+	if device == "mouse":
+		await _click(get_viewport().get_visible_rect().size * Vector2(0.35, 0.46))
+	else:
+		await _input_button(KEY_ENTER, JOY_BUTTON_A)
 
 
 func _operate(beat: Control, event: String) -> void:
@@ -159,6 +195,7 @@ func _operate(beat: Control, event: String) -> void:
 		beat.connect("completed", func(_value):
 			completed[row.id] = true
 			print("STORY_DEMO_INPUT_BEAT ", row.id), CONNECT_ONE_SHOT)
+	var center := get_viewport().get_visible_rect().size * 0.5
 	match kind:
 		"PinPadBeat.gd":
 			var keys: Dictionary = beat.get("_keys")
@@ -166,12 +203,25 @@ func _operate(beat: Control, event: String) -> void:
 				await _activate(keys["1"])
 			await _activate(keys["ok"])
 		"TraceWriteBeat.gd", "ScanBeat.gd":
-			await _input_button(KEY_RIGHT, JOY_BUTTON_A, 3.0)
+			if device == "mouse":
+				await _drag_page(center)
+			else:
+				await _input_button(KEY_RIGHT, JOY_BUTTON_A, 3.0)
 		"TypeReplyBeat.gd":
 			var send := beat.get("_send") as Button
-			await _input_button(KEY_ENTER, JOY_BUTTON_A, 1.0 if not send.disabled else 0.0)
+			if device == "mouse":
+				if send.disabled:
+					await _click(Vector2(32, 64))
+				else:
+					await _activate(send, 1.0)
+			else:
+				await _input_button(KEY_ENTER, JOY_BUTTON_A, 1.0 if not send.disabled else 0.0)
 		"FeedBeat.gd":
-			await _input_button(KEY_ENTER, JOY_BUTTON_A, 1.5 if row.params.get("delete", false) else 0.0)
+			var hold := 1.5 if row.params.get("delete", false) else 0.0
+			if device == "mouse":
+				await _click(center, hold)
+			else:
+				await _input_button(KEY_ENTER, JOY_BUTTON_A, hold)
 		_:
 			_fail("unknown control: " + kind)
 

@@ -54,7 +54,6 @@ const WALK := "v2_gangnam_receipt_walk"
 const PUBLIC_WEEKLY := "story_demo_weekly_schedule"
 const APPLICATION := "receipt:application:hanbit_ops_2026q1:"
 const SNS_EVENT := "arc_intro_03_sns"
-const PRODUCT_BUILD := preload("res://systems/BuildInfo.gd")
 const MONTH_EVENTS := {
 	1: ["arc_temptation_01"],
 	3: ["arc_daeun_01_meet", "arc_jiyeon_01_crash"],
@@ -164,7 +163,7 @@ func _ready() -> void:
 	_bootstrap_public_qa_namespace()
 	_public_demo = _public_user_data_configured()
 	if _public_demo:
-		PRODUCT_BUILD.apply_window_title(get_window(), false, not LocaleManager.is_korean())
+		get_window().title = "강남드림" if LocaleManager.is_korean() else "Gangnam Dream"
 	set_meta("story_demo_public", _public_demo)
 	if not _isolated_user_data_configured():
 		push_error("STORY_DEMO_ISOLATION_FAIL: run only with an approved staged custom user-data namespace")
@@ -2772,7 +2771,7 @@ func _toggle_language() -> void:
 
 func _on_language_changed(_language: String) -> void:
 	if _public_demo:
-		PRODUCT_BUILD.apply_window_title(get_window(), false, not LocaleManager.is_korean())
+		get_window().title = "강남드림" if LocaleManager.is_korean() else "Gangnam Dream"
 	call_deferred("_refresh_after_language_reload")
 
 

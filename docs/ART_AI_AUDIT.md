@@ -28,7 +28,7 @@
 
 ### ORDER-844 §21 · 실제본 공책과 재혁의 라운지
 
-Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 기록 네 컷의 승인 해시를 갱신했다. 고시원 낮 전경은 차기 843 RC에서 교체한다. 신규 호텔 전경과 이체 근접, 여덟 장소의 연차 원화는 제작자와 다른 에이전트가 최종 픽셀을 대조했다. 3년 차는 기존 종이의 흠을 보존하도록 한 차례 고친 뒤 통과했다. [전경·근접과 수첩 비교](queue_backlog/ORDER-844-21-lounge-wear.pdf).
+Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 기록 네 컷의 승인 해시를 갱신했다. 고시원 낮 전경은 §23 체험판 RC에서 승인 픽셀로 교체했다. 신규 호텔 전경과 이체 근접, 여덟 장소의 연차 원화는 제작자와 다른 에이전트가 최종 픽셀을 대조했다. 3년 차는 기존 종이의 흠을 보존하도록 한 차례 고친 뒤 통과했다. [전경·근접과 수첩 비교](queue_backlog/ORDER-844-21-lounge-wear.pdf).
 
 ### ORDER-547 다은의 일요일 오후·선택 결과
 
@@ -413,7 +413,7 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 | Background | `assets/backgrounds/gangnam_station_exit.png` | `gangnam_station` | 1280x800 | no | `76b8b9f30054` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
 | Background | `assets/backgrounds/gangnam_boulevard_winter_dusk.png` | `gangnam_boulevard_winter_dusk` | 1280x800 | no | `a296f76ccf6c` | PASS-B | 마른 저녁 대로·보행 동선과 횡단보도, 비·눈·문자·거래 없음. P1 마스터 아님. |
 | Background | `assets/backgrounds/goshiwon_hallway.png` | `goshiwon_hallway` | 3840x2400 | no | `bc2192e633c4` | REPAIRED-A | 전체 프레임 3x 마스터. 배전함·문틀·중앙 원근·바닥 반사·신발 선반 100% A/B와 타일 이음새 없음 확인. |
-| Background | `assets/backgrounds/goshiwon_room.png` | `goshiwon`, `goshiwon_room` | 1280x800 | no | `10caf8f946cd` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
+| Background | `assets/backgrounds/goshiwon_room.png` | `goshiwon`, `goshiwon_room` | 1280x800 | no | `afd4fe596c85` | PASS-B | Claude §21 승인. §23 RC에 고시원 스탠드 아래 같은 실제본 수첩을 반영. |
 | Background | `assets/backgrounds/hyunsu_exam_room_v2.png` | `hyunsu_exam_room` | 1584x990 | no | `13b60f15ac90` | PASS-B | M07 같은 고시원 문틀·재질. 현수의 작은 책상·스툴, 바닥의 실제 비율 문제집. 인물·캔·읽히는 시험지 없음. |
 | Background | `assets/backgrounds/goshiwon_moveout_wet_street_v1.png` | `goshiwon_moveout_wet_street` | 1584x990 | no | `ae7b95b3dd9d` | PASS-B | M08 현관을 나온 첫 갈래 전용. 기존 외벽 재질과 젖은 아스팔트, 내리는 비·사람·주소 없음. |
 | Background | `assets/backgrounds/goshiwon_shared_kitchen.png` | `goshiwon_shared_kitchen` | 1280x800 | no | `b166a892e8c8` | PASS-B | 같은 건물 재질, 싱크대·2구 조리기·건조대·선반·공용 냉장고 동선, 무인·무문자, 현수 우측 초상과 하단 대화창 실제 합성 확인. |

@@ -793,6 +793,8 @@ def compare_contract(expected: Any, observed: Any, path: str = "source_contract"
 CURRENT_CONTRACT_MANIFEST_SHA256 = "4d1bb0c842f6b75d5b8a196147ea1316c277837232187db78af6192db209b49b"
 # These are the approved current demo surfaces, not a seal on unrelated runtime,
 # UI dictionaries, translation receipts, or validator implementation bytes.
+CURRENT_GOSHIWON_ART = "assets/backgrounds/goshiwon_room.png"
+CURRENT_GOSHIWON_SHA256 = "afd4fe596c859352eec3f67515174db958dd516537268ff66e7875419ca06c59"
 CURRENT_CONTRACT_KO_PATH = "content/events/arc_events.json"
 CURRENT_CONTRACT_TEXT_PINS = (
     (40767, "f6b2fc837269a7bba45dfe39a2ae2376381bee70f03c8656c1073cc74cc8d433"),
@@ -891,7 +893,8 @@ def _current_contract_proof() -> dict[str, Any]:
     manifest = _contract_json(manifest_raw)
     sources = {owner: (ROOT / owner).read_bytes()
                for owner in manifest["source_contract"]["event_owner_counts"]}
-    return {"manifest": manifest_raw, "sources": sources}
+    return {"manifest": manifest_raw, "sources": sources,
+            "goshiwon_sha256": hashlib.sha256((ROOT / CURRENT_GOSHIWON_ART).read_bytes()).hexdigest()}
 
 
 def _current_contract_view(
@@ -902,6 +905,7 @@ def _current_contract_view(
     ordered = lambda value: json.dumps(value, ensure_ascii=False, allow_nan=False, separators=(",", ":"))
     _contract_require(hashlib.sha256(proof["manifest"]).hexdigest() == CURRENT_CONTRACT_MANIFEST_SHA256,
                       "demo manifest changed")
+    _contract_require(proof["goshiwon_sha256"] == CURRENT_GOSHIWON_SHA256, "demo goshiwon artwork changed")
     sealed = _contract_json(proof["manifest"])
     _contract_require(ordered(manifest) == ordered(sealed), "submitted manifest is not bound to raw")
     expected = copy.deepcopy(sealed["source_contract"])
@@ -1522,6 +1526,8 @@ def current_source_contract_self_test() -> tuple[list[str], int]:
             return True
         return False
 
+    check(rejects(p={**proof, "goshiwon_sha256": "10caf8f946cd1de2ca9de3b7f838c162dda68b95c146aff4e2ae92502e1b98e3"}),
+          "previous goshiwon illustration is rejected")
     for key in observed:
         check(rejects(o={**observed, key: None}), "observed field " + key)
     current_source_pins = (
