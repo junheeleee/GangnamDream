@@ -644,7 +644,7 @@
         "tokens_ko": ["키스", "입을 맞", "첫날밤", "첫밤", "침대 위", "밤의 나머지", "불을 껐", "서로를 원"],
         "tokens_en": ["kiss", "first night", "on the bed", "rest of the night", "turned off the light", "wanted each other"],
         "reviewed_search_noise_ids": ["callback_cut_sns_echo", "arc_y4_father_final_contact_present", "arc_final_week"],
-        "expected_event_count": 126, "expected_file_count": 26, "expected_ids_sha256": "5069babef32da6cdd92f52e6eb9acfcba54bda9980c098e9f0fdc405900b8bc5", "expected_content_sha256": "bea450b648bc371b9edad4ede6f2b1ab8fb1c82f7e14aaa51bbc596bcb02b591"
+        "expected_event_count": 126, "expected_file_count": 26, "expected_ids_sha256": "5069babef32da6cdd92f52e6eb9acfcba54bda9980c098e9f0fdc405900b8bc5", "expected_content_sha256": "9d34dfe54c0016691934066be7686d84b0c380780cc6aeee25ba235251ed1380"
       },
       "facts": [
         {
@@ -730,7 +730,7 @@
         "categories": ["anxiety"], "tags": ["anxiety"],
         "tokens_ko": ["공포", "두려", "무서", "겁이", "협박", "위협", "불안", "공황", "악몽", "위독", "돌아가셨", "사망", "임종", "애도"],
         "tokens_en": ["terror", "afraid", "fear", "threat", "anxiety", "panic", "nightmare", "critically ill", "passed away", "death", "grief"],
-        "expected_event_count": 134, "expected_file_count": 49, "expected_ids_sha256": "4e39b6ef8ed852dc057f0f6cdffa9d059a2a3af1f26c54d2d0134c922b6ba19e", "expected_content_sha256": "aac12b7b82bce8d2093029f063a0ef6281f362497c07102f9881ecd02088eedc"
+        "expected_event_count": 134, "expected_file_count": 49, "expected_ids_sha256": "4e39b6ef8ed852dc057f0f6cdffa9d059a2a3af1f26c54d2d0134c922b6ba19e", "expected_content_sha256": "b9249ae94b6a1172f777ffe5a583cabddb50056001628a3fed4cea4946b2b25e"
       },
       "facts": [
         {
@@ -858,7 +858,7 @@
         "tokens_ko": ["소주", "맥주", "와인", "위스키", "막걸리", "술집", "술잔", "술자리", "술을", "취했", "숙취", "담배", "흡연", "마약", "수면제", "진통제", "처방약", "복용"],
         "tokens_en": ["soju", "beer", "wine", "whiskey", "drinking", "drunk", "hangover", "cigarette", "smoking", "narcotic", "sleeping pill", "painkiller", "prescription"],
         "reviewed_search_noise_ids": ["arc_36_body_signal", "arc_year3_close"],
-        "expected_event_count": 82, "expected_file_count": 39, "expected_ids_sha256": "013ad6f381cb8de1d7ef367449a7a5561669899a5fdefe17621928669318765b", "expected_content_sha256": "9ce6b028b639d4981c841403abcd8890ee1d3bcbfc864e90d930e7d812614dae"
+        "expected_event_count": 82, "expected_file_count": 39, "expected_ids_sha256": "013ad6f381cb8de1d7ef367449a7a5561669899a5fdefe17621928669318765b", "expected_content_sha256": "a736053b0a60d7cd552f22c946b3b724507781e9bbab5be6f0443ba5a52a620c"
       },
       "facts": [
         {
