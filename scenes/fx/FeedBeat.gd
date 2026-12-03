@@ -19,24 +19,27 @@ func _ready() -> void:
 	focus_mode = Control.FOCUS_ALL
 	var backdrop := TextureRect.new()
 	backdrop.texture = load(params.backdrop_path)
+	if has_meta("hands_on_grade"):
+		backdrop.material = get_meta("hands_on_grade")
 	backdrop.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	backdrop.stretch_mode = TextureRect.STRETCH_SCALE
 	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(backdrop)
 	_screen.anchor_left = 0.387
-	_screen.anchor_right = 0.618
-	_screen.anchor_top = 0.17
+	_screen.anchor_right = 0.606
+	_screen.anchor_top = 0.205
 	_screen.anchor_bottom = 0.81
 	if params.get("delete", false):
 		_screen.anchor_left = 0.437
 		_screen.anchor_right = 0.567
 		_screen.anchor_top = 0.34
 		_screen.anchor_bottom = 0.60
+	_screen.clip_contents = true
 	_screen.alignment = BoxContainer.ALIGNMENT_CENTER
 	_screen.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_screen)
-	_photo.expand_mode = TextureRect.EXPAND_FIT_WIDTH_PROPORTIONAL
+	_photo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_photo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	_photo.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_photo.mouse_filter = Control.MOUSE_FILTER_IGNORE

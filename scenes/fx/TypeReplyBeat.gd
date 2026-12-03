@@ -48,8 +48,8 @@ func _build_phone() -> void:
 	if bool(get_meta("hands_on_backdrop", false)):
 		phone.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 		phone.anchor_left = 0.392
-		phone.anchor_right = 0.616
-		phone.anchor_top = 0.17
+		phone.anchor_right = 0.603
+		phone.anchor_top = 0.205
 		phone.anchor_bottom = 0.80
 	else:
 		UIStyle.beat_panel(phone, Color(0.09, 0.10, 0.12, 0.97), Vector4(22, 22, 22, 22))

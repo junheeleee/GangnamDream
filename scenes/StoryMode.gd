@@ -378,6 +378,8 @@ var _choice_countdown_bar: ProgressBar = null
 ## Living-scene layer and held decisions (Claude prototype 2026-12-01).
 const STORY_PRESENCE := preload("res://scenes/fx/StoryPresence.gd")
 const HANDS_ON_STRINGS: JSON = preload("res://locale/hands_on.json")
+const CURRENT_HOUSING_ID := "current_housing"
+const HANDS_ON_LOCATIONS: JSON = preload("res://content/meta/hands_on_locations.json")
 const HANDS_ON_BEATS: JSON = preload("res://content/meta/hands_on_beats.json")
 var _story_presence: Control = null
 ## Hands-on beats that open after a result's last page (ORDER-843).
@@ -6609,7 +6611,7 @@ func _uses_first_savings_bank_overview() -> bool:
 
 func _resolve_story_background_id(background_id: String) -> String:
 	var contextual_id := background_id.strip_edges()
-	if contextual_id == "current_housing" \
+	if contextual_id == CURRENT_HOUSING_ID \
 			and _read_only_replay:
 		match _gallery_replay_housing_id():
 			"gangnam", "apartment":
@@ -9980,11 +9982,18 @@ func _hands_on_rule(event_id: String, hook: String, choice_index := -1, hold := 
 			continue
 		if row.hook != hook or (row.kind == "hold") != hold:
 			continue
-		if row.choices.is_empty():
+		if not row.choices.is_empty() and not row.choices.any(func(index): return int(index) == choice_index):
+			continue
+		if not row.params.has("home_surface"):
 			return row
-		for index in row.choices:
-			if int(index) == choice_index:
-				return row
+		var resolved := row.duplicate(true)
+		var overrides: Dictionary = row.get("event_backdrops", {})
+		var homes: Dictionary = HANDS_ON_LOCATIONS.data.home_surfaces[row.params.home_surface]
+		var housing_key := GameState.get_presentation_home_background_id()
+		if housing_key.is_empty():
+			housing_key = GameState.housing
+		resolved.params.backdrop_path = overrides.get(event_id, homes.get(housing_key, homes.gosiwon))
+		return resolved
 	return {}
 
 
@@ -10402,7 +10411,14 @@ func _on_choice(idx: int):
 
 func _mount_hands_on(beat: Control, params: Dictionary) -> void:
 	var backdrop := str(params.get("backdrop_path", ""))
+	beat.set_meta("hands_on_art_path", backdrop)
 	beat.set_meta("hands_on_backdrop", not backdrop.is_empty())
+	var grade: ShaderMaterial
+	if not backdrop.is_empty() and _story_bg_material:
+		grade = _story_bg_material.duplicate() as ShaderMaterial
+		grade.set_shader_parameter("pane_overlay_enabled", false)
+		grade.set_shader_parameter("blur_px", 0.0)
+		beat.set_meta("hands_on_grade", grade)
 	for property in ["font_path", "item_path", "backdrop_path"]:
 		if params.has(property) and property in beat:
 			beat.set(property, params[property])
@@ -10411,6 +10427,7 @@ func _mount_hands_on(beat: Control, params: Dictionary) -> void:
 	if not backdrop.is_empty() and not "backdrop_path" in beat and beat.get_script() != FEED_BEAT:
 		var art := TextureRect.new()
 		art.texture = load(backdrop)
+		art.material = grade
 		art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		art.stretch_mode = TextureRect.STRETCH_SCALE
 		art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -10422,7 +10439,9 @@ func _mount_hands_on(beat: Control, params: Dictionary) -> void:
 func _after_result_or_beat() -> void:
 	var rule: Dictionary = _hands_on_rule(str(_current.get("id", "")), "after_result", _pending_result_choice_index)
 	var kind := str(rule.get("kind", ""))
-	if kind.is_empty() or _read_only_replay or is_instance_valid(_interaction_beat):
+	if is_instance_valid(_interaction_beat):
+		return
+	if kind.is_empty() or _read_only_replay:
 		_after_result()
 		return
 	match kind:
@@ -10433,6 +10452,25 @@ func _after_result_or_beat() -> void:
 			pad.set("balance_after", float(GameState.money))
 			pad.connect("completed", _on_interaction_beat_completed)
 			_mount_hands_on(pad, rule.params)
+		"trace":
+			var journal := TRACE_WRITE_BEAT.new()
+			journal.line_text = _year_journal_line()
+			if journal.line_text.is_empty():
+				# A sparse old save can still record the choice that just closed the year.
+				journal.line_text = _fmt(str(_current.choices[_pending_result_choice_index].text))
+			# The outdoor action has finished. Cut home before opening this year's ledger.
+			_begin_story_scene_transition("time_cut")
+			var home := _resolve_story_background_id(CURRENT_HOUSING_ID)
+			_event_background_id = home
+			_bg_img.texture = ImageRegistry.load_texture(ImageRegistry.get_background(home))
+			_current_uses_cg = false
+			_event_cg_id = ""
+			_configure_living_scene({"background": home, "tags": []})
+			_apply_story_surface_palette(false)
+			BGMPlayer.clear_ambience_immediate()
+			BGMPlayer.update_event_ambience({"background": home}, "", home)
+			journal.completed.connect(_on_interaction_beat_completed)
+			_mount_hands_on(journal, rule.params)
 		_:
 			_after_result()
 
@@ -10470,7 +10508,7 @@ func _finish_before_choices(_value: Variant, event_id: String) -> void:
 
 func _on_interaction_beat_completed(value: Variant) -> void:
 	if is_instance_valid(_interaction_beat):
-		if str(_interaction_beat.get("mode")) == "transfer" and not _read_only_replay:
+		if _interaction_beat.has_meta("write_flag") and not _read_only_replay:
 			GameState.flags[str(_interaction_beat.get_meta("write_flag"))] = str(value)
 		_interaction_beat.queue_free()
 	_interaction_beat = null

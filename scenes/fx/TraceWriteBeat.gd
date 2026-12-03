@@ -47,6 +47,8 @@ func _ready() -> void:
 	if not backdrop_path.is_empty() and ResourceLoader.exists(backdrop_path):
 		var art := TextureRect.new()
 		art.texture = load(backdrop_path)
+		if has_meta("hands_on_grade"):
+			art.material = get_meta("hands_on_grade")
 		art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		art.stretch_mode = TextureRect.STRETCH_SCALE
 		art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -65,10 +67,23 @@ func _build_page() -> void:
 	var painted := not backdrop_path.is_empty() and ResourceLoader.exists(backdrop_path)
 	if painted:
 		page.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
-		var signing := not caption.is_empty() or name == "SignBeat"
-		page.anchor_left = 0.22 if signing else 0.18
-		page.anchor_right = 0.78 if signing else 0.47
-		page.anchor_top = 0.67 if signing else 0.28
+		# Positions are on the physical page (or the W209 PDF field) in each insert.
+		var line := Rect2(0.26, 0.57, 0.32, 0.0)
+		match backdrop_path.get_file():
+			"signature_form.jpg": line = Rect2(0.51, 0.695, 0.23, 0.0)
+			"signature_review.jpg": line = Rect2(0.49, 0.80, 0.24, 0.0)
+			"signature_electronic.jpg": line = Rect2(0.34, 0.477, 0.30, 0.0)
+			"studio_signature_electronic.jpg": line = Rect2(0.35, 0.606, 0.29, 0.0)
+			"villa_signature_electronic.jpg": line = Rect2(0.35, 0.598, 0.30, 0.0)
+			"apartment_signature_electronic.jpg": line = Rect2(0.33, 0.544, 0.34, 0.0)
+			"gangnam_signature_electronic.jpg": line = Rect2(0.33, 0.48, 0.34, 0.0)
+			"newlywed_signature_electronic.jpg": line = Rect2(0.33, 0.61, 0.34, 0.0)
+			"villa_notebook.jpg": line = Rect2(0.17, 0.60, 0.30, 0.0)
+			"gangnam_boulevard_final_notebook_v1.png": line = Rect2(0.23, 0.60, 0.23, 0.0)
+			"signature_intake.jpg": line = Rect2(0.24, 0.67, 0.48, 0.0)
+		page.anchor_left = line.position.x
+		page.anchor_right = line.end.x
+		page.anchor_top = line.position.y
 		page.anchor_bottom = page.anchor_top
 	else:
 		UIStyle.beat_panel(page, Color(0.86, 0.83, 0.76, 0.93), Vector4(48, 56, 48, 56))
@@ -87,7 +102,7 @@ func _build_page() -> void:
 
 	var column := VBoxContainer.new()
 	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	column.add_theme_constant_override("separation", 26)
+	column.add_theme_constant_override("separation", 2 if painted else 26)
 	page.add_child(column)
 	if not caption.is_empty():
 		var heading := Label.new()
@@ -138,7 +153,7 @@ func _build_page() -> void:
 func _line_label(color: Color, font: Font) -> Label:
 	var label := Label.new()
 	label.text = line_text
-	UIStyle.beat_text(label, 46, color)
+	UIStyle.beat_text(label, 32 if not caption.is_empty() else 42, color)
 	if font != null:
 		label.add_theme_font_override("font", font)
 	label.mouse_filter = Control.MOUSE_FILTER_IGNORE

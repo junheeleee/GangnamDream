@@ -1,0 +1,68 @@
+{
+  "home_surfaces": {
+    "notebook": {
+      "gosiwon": "res://assets/interaction/notebook.jpg",
+      "oneroom": "res://assets/interaction/studio_notebook.jpg",
+      "villa": "res://assets/interaction/villa_notebook.jpg",
+      "apartment": "res://assets/interaction/apartment_notebook.jpg",
+      "gangnam": "res://assets/interaction/gangnam_notebook.jpg",
+      "daeun_newlywed_home": "res://assets/interaction/newlywed_notebook.jpg"
+    },
+    "phone": {
+      "gosiwon": "res://assets/interaction/phone.jpg",
+      "oneroom": "res://assets/interaction/studio_phone.jpg",
+      "villa": "res://assets/interaction/villa_phone.jpg",
+      "apartment": "res://assets/interaction/apartment_phone.jpg",
+      "gangnam": "res://assets/interaction/gangnam_phone.jpg",
+      "daeun_newlywed_home": "res://assets/interaction/newlywed_phone.jpg"
+    },
+    "signature_electronic": {
+      "gosiwon": "res://assets/interaction/signature_electronic.jpg",
+      "oneroom": "res://assets/interaction/studio_signature_electronic.jpg",
+      "villa": "res://assets/interaction/villa_signature_electronic.jpg",
+      "apartment": "res://assets/interaction/apartment_signature_electronic.jpg",
+      "gangnam": "res://assets/interaction/gangnam_signature_electronic.jpg",
+      "daeun_newlywed_home": "res://assets/interaction/newlywed_signature_electronic.jpg"
+    }
+  },
+  "surface_locations": {
+    "bank_keypad": "community_center",
+    "notebook": "goshiwon_room",
+    "phone": "goshiwon_room",
+    "checkout": "convenience_night",
+    "signature_form": "bank_service_counter_rainy_day",
+    "signature_review": "meeting",
+    "signature_electronic": "goshiwon_room",
+    "signature_intake": "finale_intake_blue_pen",
+    "association_folder": "cafe",
+    "broker_pin": "realestate_office",
+    "lounge_pin": "meeting",
+    "tent_phone": "pojangmacha",
+    "transit_phone": "seoul_subway_transfer_passage",
+    "street_phone": "street",
+    "gangnam_boulevard_final_notebook_v1": "gangnam_boulevard_final_notebook",
+    "studio_notebook": "apartment",
+    "apartment_notebook": "gangnam_apartment",
+    "newlywed_notebook": "daeun_newlywed_home",
+    "studio_phone": "apartment",
+    "apartment_phone": "gangnam_apartment",
+    "newlywed_phone": "daeun_newlywed_home",
+    "studio_signature_electronic": "apartment",
+    "apartment_signature_electronic": "gangnam_apartment",
+    "newlywed_signature_electronic": "daeun_newlywed_home",
+    "villa_notebook": "apartment",
+    "gangnam_notebook": "gangnam_apartment",
+    "villa_phone": "apartment",
+    "gangnam_phone": "gangnam_apartment",
+    "villa_signature_electronic": "apartment",
+    "gangnam_signature_electronic": "gangnam_apartment"
+  },
+  "home_locations": {
+    "gosiwon": "goshiwon_room",
+    "oneroom": "apartment",
+    "villa": "apartment",
+    "apartment": "gangnam_apartment",
+    "gangnam": "gangnam_apartment",
+    "daeun_newlywed_home": "daeun_newlywed_home"
+  }
+}

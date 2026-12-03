@@ -162,6 +162,8 @@
 
 - 근거. 답변 8·9의 계약금·잔금·몰취·등기 전표와 W235~W240 진입 검증을 완료했다. [원고별 인계](../queue_archive/ORDER-844-C-F4-EVIDENCE.md)
 - 답변 14·15 완료. [부동산 8사건·5언어·출시 목록 검증](../queue_archive/ORDER-844-C-F4-EVIDENCE.md)
-- 비용. 원고 수령 뒤 실행·미실행 재생과 1,000판을 측정한다. 직장·창업은 그 결과로 Claude가 진입 사실을 결정한다.
+- 원고 수령 뒤 실행·미실행과 1,000판을 측정한다. 직장·창업은 그 결과로 Claude가 진입 사실을 결정한다.
 
-- [x] A: 답변 13, StatRow 예외 1건.
+- [x] A13 StatRow 예외.
+
+Codex 의견 · [장소표](../queue_backlog/ORDER-844-HANDS-ON-LOCATIONS.md)

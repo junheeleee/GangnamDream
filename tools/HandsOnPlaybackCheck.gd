@@ -6,6 +6,7 @@ var _story: Control
 var _failed := false
 var _cases := 0
 var _device := ""
+var _places_checked := false
 
 func _ready() -> void:
 	if not OS.get_user_data_dir().get_file().begins_with("GangnamDream_StoryNameplateQA_"):
@@ -48,7 +49,7 @@ func _exercise_row(row: Dictionary) -> void:
 	var indices: Array = row.choices
 	if indices.is_empty():
 		indices = [0]
-	elif row.hook != "result_start":
+	elif row.hook == "before_choices":
 		indices = [indices.front()]
 	for event_id in events:
 		for index in indices:
@@ -68,6 +69,10 @@ func _case(row: Dictionary, event_id: String, index: int) -> void:
 		{"turn": GameState.turn, "event_id": event_id, "choice_index": 0}
 	]
 	GameState.pending_story_queue = ["story_prologue_dad", "story_prologue_dad"]
+	var play_outdoor: bool = row.kind == "trace" and row.hook == "after_result"
+	if play_outdoor:
+		GameState.flags["father_passed"] = event_id.ends_with("_father_passed")
+		GameState.pending_story_queue = [event_id, "story_prologue_meal", "arc_intro_03_sns"]
 	if row.id == "cafe_listen_01_hold":
 		GameState.pending_story_queue = [event_id]
 		GameState.event_log.clear()
@@ -80,12 +85,15 @@ func _case(row: Dictionary, event_id: String, index: int) -> void:
 	_story.call("_set_auto_mode", false, false)
 	# Use a stable live StoryMode shell. Chapter-five routing requires a
 	# genuine matching run; this fixture owns control playback only.
+	if not _places_checked:
+		_check_home_variants()
+		_places_checked = true
 	var current: Dictionary = DataRegistry.find_event(event_id)
 	if current.is_empty():
 		_fail(row, "localized product event missing")
 		return
 	_story.set("_current", current)
-	if row.hook == "result_start":
+	if row.hook in ["result_start", "after_result"]:
 		var allowed: Array = row.choices.map(func(value): return int(value))
 		for other in current.choices.size():
 			if not allowed.is_empty() and other not in allowed:
@@ -125,7 +133,27 @@ func _case(row: Dictionary, event_id: String, index: int) -> void:
 	else:
 		match row.hook:
 			"before_choices": _story.call("_show_choices")
-			"after_result": _story.call("_after_result_or_beat")
+			"after_result":
+				if play_outdoor:
+					if _story.get("_event_background_id") != current.get("background"):
+						_fail(row, "expected the outdoor establishing shot on entry")
+						return
+					_story.call("_on_choice", index)
+					if not _story.get("_pending_after_result"):
+						_fail(row, "outdoor choice did not enter its result")
+						return
+					var advances := 0
+					while not is_instance_valid(_story.get("_interaction_beat")) and advances < 160:
+						_story.call("_finish_story_scene_transition")
+						_story.call("_on_advance")
+						await get_tree().process_frame
+						advances += 1
+					if int(_story.get("_para_index")) < (_story.get("_paragraphs") as Array).size():
+						_fail(row, "home journal interrupted the outdoor result")
+						return
+				else:
+					_story.set("_pending_result_choice_index", index)
+					_story.call("_after_result_or_beat")
 			"result_start":
 				_story.set("_pending_result_choice_index", index)
 				_story.set("_paragraphs", [str(current.choices[index].get("result_text", ""))])
@@ -135,6 +163,18 @@ func _case(row: Dictionary, event_id: String, index: int) -> void:
 		if not is_instance_valid(beat):
 			_fail(row, "registered hook did not open")
 			return
+		if row.params.has("home_surface"):
+			var location := GameState.get_presentation_home_background_id()
+			if location.is_empty():
+				location = GameState.housing
+			var expected: String = row.get("event_backdrops", {}).get(event_id,
+				preload("res://content/meta/hands_on_locations.json").data.home_surfaces[row.params.home_surface][location])
+			if row.hook == "after_result" and _story.get("_event_background_id") != preload("res://content/meta/hands_on_locations.json").data.home_locations[location]:
+				_fail(row, "journal opened before the cut home")
+				return
+			if beat.get_meta("hands_on_art_path", "") != expected:
+				_fail(row, "wrong place for %s in %s" % [event_id, location])
+				return
 		await _operate(beat, row)
 		if is_instance_valid(_story) and is_instance_valid(_story.get("_interaction_beat")):
 			_fail(row, "input left beat open")
@@ -145,6 +185,32 @@ func _case(row: Dictionary, event_id: String, index: int) -> void:
 		_story.queue_free()
 	await get_tree().process_frame
 	await get_tree().process_frame
+
+
+func _check_home_variants() -> void:
+	var original_housing := GameState.housing
+	var original_flags := GameState.flags.duplicate(true)
+	var locations: Dictionary = preload("res://content/meta/hands_on_locations.json").data
+	for row: Dictionary in RULES.data:
+		if not row.params.has("home_surface"):
+			continue
+		var surfaces: Dictionary = locations.home_surfaces[row.params.home_surface]
+		for home: String in locations.home_locations:
+			var shared := home == "daeun_newlywed_home"
+			GameState.housing = "villa" if shared else home
+			GameState.flags["arc_daeun_wedding_day_seen"] = shared
+			GameState.flags["daeun_divorced"] = false
+			var index := int(row.choices.front()) if not row.choices.is_empty() else -1
+			var rule: Dictionary = _story.call("_hands_on_rule", row.event_id, row.hook, index)
+			if rule.get("params", {}).get("backdrop_path") != surfaces[home]:
+				_fail(row, "wrong housing variant: " + home)
+			if shared:
+				GameState.flags["daeun_divorced"] = true
+				rule = _story.call("_hands_on_rule", row.event_id, row.hook, index)
+				if rule.get("params", {}).get("backdrop_path") != surfaces.villa:
+					_fail(row, "divorced save did not return to its current home")
+	GameState.housing = original_housing
+	GameState.flags = original_flags
 
 
 func _check_cafe_folder_resume(row: Dictionary) -> void:
