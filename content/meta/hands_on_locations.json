@@ -26,7 +26,7 @@
     }
   },
   "surface_locations": {
-    "bank_keypad": "community_center",
+    "bank_keypad": "bank_service_counter_rainy_day",
     "notebook": "goshiwon_room",
     "phone": "goshiwon_room",
     "checkout": "convenience_night",
@@ -55,7 +55,11 @@
     "villa_phone": "apartment",
     "gangnam_phone": "gangnam_apartment",
     "villa_signature_electronic": "apartment",
-    "gangnam_signature_electronic": "gangnam_apartment"
+    "gangnam_signature_electronic": "gangnam_apartment",
+    "alley_statement": "year2_winter_street_night",
+    "hangang_phone": "year3_hangang_winter_night",
+    "shop_printout": "convenience_night",
+    "rooftop_ledger": "year4_winter_rooftop"
   },
   "home_locations": {
     "gosiwon": "goshiwon_room",

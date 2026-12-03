@@ -6708,7 +6708,14 @@ func _is_w192_door_result() -> bool:
 func _apply_authored_result_location(play_cut_cue: bool = false) -> void:
 	var background_id := _w8_result_background_for_page(_para_index)
 	var event_id := str(_current.get("id", ""))
+	var page_locations: Array = []
 	if _pending_after_result:
+		var choices: Array = _current.get("choices", [])
+		if _pending_result_choice_index >= 0 and _pending_result_choice_index < choices.size():
+			page_locations = choices[_pending_result_choice_index].get("result_paragraph_backgrounds", [])
+			if not page_locations.is_empty():
+				var source := _story_source_paragraph_index(_para_index)
+				background_id = str(page_locations[clampi(source, 0, page_locations.size() - 1)])
 		var held := _hands_on_rule(event_id, "before_choices", _pending_result_choice_index, true)
 		var insert := str(held.get("params", {}).get("result_art", ""))
 		if not insert.is_empty():
@@ -6883,7 +6890,10 @@ func _apply_authored_result_location(play_cut_cue: bool = false) -> void:
 		_show_portrait(_resolved_story_surface_portrait_id(), bool(_current.get("bg_focus", false)))
 	_apply_story_surface_palette(false)
 	_configure_living_scene()
-	if at_w4_locker or at_w234_boulevard or at_moveout_street:
+	if not page_locations.is_empty():
+		BGMPlayer.clear_ambience_immediate()
+		BGMPlayer.update_event_ambience({"background": background_id}, "", background_id)
+	elif at_w4_locker or at_w234_boulevard or at_moveout_street:
 		# These moving results leave a room whose explicit contract would
 		# otherwise win over the destination profile. Keep the original score.
 		BGMPlayer.clear_ambience_immediate()
@@ -9984,6 +9994,11 @@ func _hands_on_rule(event_id: String, hook: String, choice_index := -1, hold := 
 			continue
 		if not row.choices.is_empty() and not row.choices.any(func(index): return int(index) == choice_index):
 			continue
+		var choice_art: Dictionary = row.get("choice_backdrops", {})
+		if choice_art.has(str(choice_index)):
+			var selected := row.duplicate(true)
+			selected.params.backdrop_path = choice_art[str(choice_index)]
+			return selected
 		if not row.params.has("home_surface"):
 			return row
 		var resolved := row.duplicate(true)
@@ -10438,41 +10453,17 @@ func _mount_hands_on(beat: Control, params: Dictionary) -> void:
 
 func _after_result_or_beat() -> void:
 	var rule: Dictionary = _hands_on_rule(str(_current.get("id", "")), "after_result", _pending_result_choice_index)
-	var kind := str(rule.get("kind", ""))
 	if is_instance_valid(_interaction_beat):
 		return
-	if kind.is_empty() or _read_only_replay:
+	if rule.get("kind") != "pin" or _read_only_replay:
 		_after_result()
 		return
-	match kind:
-		"pin":
-			var pad: Control = PIN_PAD_BEAT.new()
-			pad.name = "PinPadBeat"
-			pad.set_meta("write_flag", rule.params.write_flag)
-			pad.set("balance_after", float(GameState.money))
-			pad.connect("completed", _on_interaction_beat_completed)
-			_mount_hands_on(pad, rule.params)
-		"trace":
-			var journal := TRACE_WRITE_BEAT.new()
-			journal.line_text = _year_journal_line()
-			if journal.line_text.is_empty():
-				# A sparse old save can still record the choice that just closed the year.
-				journal.line_text = _fmt(str(_current.choices[_pending_result_choice_index].text))
-			# The outdoor action has finished. Cut home before opening this year's ledger.
-			_begin_story_scene_transition("time_cut")
-			var home := _resolve_story_background_id(CURRENT_HOUSING_ID)
-			_event_background_id = home
-			_bg_img.texture = ImageRegistry.load_texture(ImageRegistry.get_background(home))
-			_current_uses_cg = false
-			_event_cg_id = ""
-			_configure_living_scene({"background": home, "tags": []})
-			_apply_story_surface_palette(false)
-			BGMPlayer.clear_ambience_immediate()
-			BGMPlayer.update_event_ambience({"background": home}, "", home)
-			journal.completed.connect(_on_interaction_beat_completed)
-			_mount_hands_on(journal, rule.params)
-		_:
-			_after_result()
+	var pad: Control = PIN_PAD_BEAT.new()
+	pad.name = "PinPadBeat"
+	pad.set_meta("write_flag", rule.params.write_flag)
+	pad.set("balance_after", float(GameState.money))
+	pad.connect("completed", _on_interaction_beat_completed)
+	_mount_hands_on(pad, rule.params)
 
 
 ## A hands-on beat that performs the act the page just described, before the
@@ -10559,6 +10550,10 @@ func _open_interaction_on_result_start(event_id: String, choice_index: int) -> b
 				journal.line_text = LocaleManager.format_money(GameState.get_total_asset_value())
 			else:
 				journal.line_text = _year_journal_line()
+				journal.file_record = rule.params.get("source") == "file_receipt"
+				if journal.line_text.is_empty() and not rule.params.has("home_surface"):
+					# Sparse legacy saves still have the current outdoor decision.
+					journal.line_text = _fmt(str(_current.choices[choice_index].text))
 			if journal.line_text.is_empty():
 				journal.free()
 				return false

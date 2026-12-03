@@ -151,7 +151,7 @@
   {
     "id": "story_last_payment_wait",
     "title": "번호표 147",
-    "background": "community_center",
+    "background": "bank_service_counter_rainy_day",
     "direction": {"pace":"slow","amb":"duck","camera":"slow_zoom"},
     "description": "어제 오후, 전광판 숫자가 146에서 멈춰 있었다. {name}은 147번 번호표로 상환 서류 귀퉁이를 문질렀다. 마지막 이체를 하고 남은 잔고는 50만원이었다.",
     "category": "story",
@@ -173,7 +173,7 @@
   {
     "id": "story_last_payment_word",
     "title": "마지막 상환",
-    "background": "community_center",
+    "background": "bank_service_counter_rainy_day",
     "direction": {"pace":"slow","amb":"duck","hold":1.3},
     "description": "창구 직원이 확인서에 도장을 찍었다. “입금됐습니다. 이걸로 끝입니다.”\n\n다음 번호를 누르면서 그가 덧붙였다. “아버님께 전하세요. 보증은 아무나 서는 게 아니라고.”",
     "category": "story",

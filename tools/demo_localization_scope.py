@@ -825,6 +825,7 @@ CURRENT_CONTRACT_EVENT_SEMANTICS_PINS = (
     ('ORDER-842 demo manuscript', '933a02125d2ac06c855b59546955ff1cdb33099cd74ce5f525592d4e1bbd299c'),
     ("ORDER-841 Daeun named in the Sunday call", "1fb0194b97b4b41539ed9cfe1e9f9eccf010443df3cf57f6a4e0111bc161a166"),
     ("2026-12-02 prologue causal facts", "e14eb79084a38ebd485dc96b2d8ea35626693daadb7c6775a3cd9d3262ee4d11"),
+    ("ORDER-844 first repayment bank", "f7ec88a8d67c2e6e0f1d4f68202efb0b8c03f675d4f62ce8683f7f69d2be3b6e"),
 )
 CURRENT_CONTRACT_PAIR_PINS = (
     (
@@ -1492,7 +1493,7 @@ def current_source_contract_self_test() -> tuple[list[str], int]:
           == set(CURRENT_CONTRACT_SOURCE_FIELDS) | {"event_text_count"}, "only approved source expectation fields")
     check(len(compare_contract(manifest["source_contract"], observed)) == 6,
           "generic comparator stays exact")
-    check(len(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS) == 11
+    check(len(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS) == 12
           and len(CURRENT_CONTRACT_TEXT_PINS) == 9
           and len(CURRENT_CONTRACT_PAIR_PINS) == 4,
           "reviewed pin histories stay explicit")
@@ -1561,6 +1562,15 @@ def current_source_contract_self_test() -> tuple[list[str], int]:
     crash_id, reunion_id = "arc_jiyeon_01_crash", "arc_jiyeon_02_store"
     stop, sedan = "sinchon_bus_stop_after_rain_night", "sinchon_bus_stop_sedan_night"
     previous_events = copy.deepcopy(runtime["events"])
+    for event_id in ("story_last_payment_wait", "story_last_payment_word"):
+        check(previous_events[event_id]["background"] == "bank_service_counter_rainy_day", "bank counter " + event_id)
+        previous_events[event_id]["background"] = "community_center"
+    before_bank = sha_rows(
+        f"{eid}\0{runtime['owners'][eid]}\0{json.dumps(previous_events[eid], ensure_ascii=False, separators=(',', ':'))}"
+        for eid in runtime["event_ids"]
+    )
+    check(before_bank == dict(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS)["2026-12-02 prologue causal facts"],
+          "only the two bank backgrounds changed in the protected demo")
     # Undo the 2026-12-02 prologue causal facts first; the rest of the demo must
     # then match the reviewed Sunday-call pin exactly.
     prologue_goal, pressure = previous_events["story_prologue_goal"], previous_events["story_pressure"]
@@ -1575,7 +1585,7 @@ def current_source_contract_self_test() -> tuple[list[str], int]:
         f"{json.dumps(previous_events[event_id], ensure_ascii=False, allow_nan=False, separators=(',', ':'))}"
         for event_id in runtime["event_ids"]
     )
-    check(before_prologue_facts == CURRENT_CONTRACT_EVENT_SEMANTICS_PINS[-2][1],
+    check(before_prologue_facts == dict(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS)["ORDER-841 Daeun named in the Sunday call"],
           "removing just the prologue causal facts restores the Sunday-call demo")
     sunday = previous_events["arc_father_quiet_call"]
     check(set(sunday["description_if_known"]) == {"daeun_first_kind"}, "only the name-asked Sunday variant")
@@ -1585,7 +1595,7 @@ def current_source_contract_self_test() -> tuple[list[str], int]:
         f"{json.dumps(previous_events[event_id], ensure_ascii=False, allow_nan=False, separators=(',', ':'))}"
         for event_id in runtime["event_ids"]
     )
-    check(before_romance == CURRENT_CONTRACT_EVENT_SEMANTICS_PINS[-3][1],
+    check(before_romance == dict(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS)["ORDER-842 demo manuscript"],
           "removing just the named Sunday call restores the exact previous demo")
     crash, reunion = previous_events[crash_id], previous_events[reunion_id]
     check(runtime["owners"][crash_id] == runtime["owners"][reunion_id] == CURRENT_CONTRACT_KO_PATH
