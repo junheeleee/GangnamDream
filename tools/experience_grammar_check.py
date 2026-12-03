@@ -96,14 +96,22 @@ def validate_beats(rows, events, strings):
             ):
                 errors.append(f"{rid}: invalid echo")
         if month and month > 12:
-            chapters.setdefault((month - 1) // 12 + 1, []).append(month)
+            slot = row.get("variant_of", rid)
+            if slot != rid:
+                original = seen.get(slot)
+                if not original or "variant_of" in original or any(
+                    row.get(key) != original.get(key) for key in ("month", "kind", "hook", "echo_of", "params")
+                ):
+                    errors.append(f"{rid}: chapter slot must match the original gesture")
+            chapters.setdefault((month - 1) // 12 + 1, set()).add((month, slot))
         seen[rid] = row
     for row in seen.values():
         readers = row["readers"]
         if readers or "write_flag" in row["params"]:
             flag = row["params"].get("write_flag")
-            consumers = {r["event_id"] for r in seen.values()
-                         if flag and r["params"].get("read_flag") == flag and r["kind"] == "pin"}
+            consumers = {target for r in seen.values()
+                         if flag and r["params"].get("read_flag") == flag and r["kind"] == "pin"
+                         for target in [r["event_id"], *r.get("variants", [])]}
             if not flag or row["kind"] != "pin" or not consumers or set(readers) != consumers:
                 errors.append(f"{row['id']}: PIN reader mismatch")
         if "read_flag" in row["params"] and not any(
@@ -111,10 +119,10 @@ def validate_beats(rows, events, strings):
             and row["event_id"] in item["readers"] for item in seen.values()
         ):
             errors.append(f"{row['id']}: orphaned input")
-    for chapter, months in chapters.items():
-        if not 3 <= len(months) <= 5:
-            errors.append(f"chapter {chapter}: expected 3–5 rows in an implemented chapter")
-        active = {m for m in months if m % 12}
+    for chapter, gestures in chapters.items():
+        if not 3 <= len(gestures) <= 5:
+            errors.append(f"chapter {chapter}: expected 3–5 gestures in an implemented chapter")
+        active = {month for month, _ in gestures if month % 12}
         if any({m + 1, m + 2} <= active for m in active):
             errors.append(f"chapter {chapter}: three consecutive months")
     return errors

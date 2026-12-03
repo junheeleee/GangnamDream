@@ -72,7 +72,7 @@
 | 4 | M48 | `arc_year4_close` | 쓰기, 결과 시작 | 빈칸까지 적는다(0) | 수첩 5 |
 | 5 | M53 | `arc_y5_jaehyuk_guarantee_decision_reference` | 서명, 결과 시작 | 전자서명 칸에 실제 서명(1) | 서명 3 — 아버지의 보증과 같은 칸 |
 | 5 | M57 | `arc_y5_name_on_line_daeun_routed` 외 같은 달 판본 | 서명, 결과 시작 | 내 이름으로 접수(1·3) | 서명 4 — 이름을 적는 사람 |
-| 5 | M59 | `arc_y5_contract_execution_property` (현재 `author_only`, 아래 F4) | 누르기(이체), 결과 시작 | 계약을 실행하는 판 | PIN 4 — M01과 같은 네 자리로 25억대 계약 |
+| 5 | M59 | `arc_y5_contract_execution_property`·지연 제한 동의판 | 누르기(이체), 결과 시작 | 계약을 실행하는 판 | PIN 4 — M01과 같은 네 자리로 계약금 2억 5,800만원 |
 | 5 | M60 | `arc_final_countdown` 외 같은 달 판본 | 쓰기, 결과 시작 | 세 선택 모두(고른 줄을 쓴다) | 수첩 6 — "5년. 30억." 아래 마지막 줄 |
 | 5 | M60 | `arc_y5_final_week_daeun_outbound` | 답장, 결과 시작 | 먼저 보내는 선택 | 답장 4 |
 

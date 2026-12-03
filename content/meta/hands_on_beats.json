@@ -13,7 +13,9 @@
     "echo_of": null,
     "readers": [
       "arc_temptation_01",
-      "arc_jaehyuk_03_pitch"
+      "arc_jaehyuk_03_pitch",
+      "arc_y5_contract_execution_property",
+      "arc_y5_contract_execution_property_jiyeon_filing"
     ]
   },
   {
@@ -421,6 +423,27 @@
     "readers": []
   },
   {
+    "id": "arc_y5_contract_execution_property_pin",
+    "event_id": "arc_y5_contract_execution_property",
+    "month": 59,
+    "hook": "result_start",
+    "choices": [
+      0
+    ],
+    "kind": "pin",
+    "params": {
+      "read_flag": "player_pin",
+      "mode": "transfer",
+      "wrong_reply_key": "hands_on.pin.bank.error",
+      "backdrop_path": "res://assets/interaction/bank_keypad.jpg"
+    },
+    "echo_of": "arc_jaehyuk_03_pitch_pin",
+    "readers": [],
+    "variants": [
+      "arc_y5_contract_execution_property_jiyeon_filing"
+    ]
+  },
+  {
     "id": "arc_final_countdown_trace",
     "event_id": "arc_final_countdown",
     "month": 60,
@@ -443,6 +466,29 @@
     ]
   },
   {
+    "id": "arc_final_countdown_property_self_executed_trace",
+    "event_id": "arc_final_countdown_property_self_executed",
+    "month": 60,
+    "hook": "result_start",
+    "choices": [
+      0,
+      2
+    ],
+    "kind": "trace",
+    "params": {
+      "source": "net_assets",
+      "backdrop_path": "res://assets/interaction/notebook.jpg",
+      "font_path": "res://assets/fonts/NanumPenScript-Regular.ttf"
+    },
+    "echo_of": "arc_year4_close_trace",
+    "readers": [],
+    "variants": [
+      "arc_final_countdown_other_filing_executed",
+      "arc_final_countdown_property_forfeited"
+    ],
+    "variant_of": "arc_final_countdown_trace"
+  },
+  {
     "id": "arc_final_countdown_general_near_goal_passed_trace",
     "event_id": "arc_final_countdown_general_near_goal_passed",
     "month": 60,
@@ -458,7 +504,8 @@
       "font_path": "res://assets/fonts/NanumPenScript-Regular.ttf"
     },
     "echo_of": "arc_year4_close_trace",
-    "readers": []
+    "readers": [],
+    "variant_of": "arc_final_countdown_trace"
   },
   {
     "id": "arc_y5_final_week_daeun_outbound_type",
