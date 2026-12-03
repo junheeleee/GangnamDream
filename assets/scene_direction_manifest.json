@@ -768,6 +768,14 @@
       "intensity": 0.0,
       "weather_source": "none"
     },
+    "hotel_lounge_night": {
+      "environment": "indoor",
+      "depth": "near",
+      "effect": "none",
+      "camera": "none",
+      "intensity": 0.0,
+      "weather_source": "none"
+    },
     "withdrawal_corridor_w177": {
       "environment": "indoor",
       "depth": "near",

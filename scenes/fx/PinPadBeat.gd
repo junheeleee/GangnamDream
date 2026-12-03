@@ -82,6 +82,8 @@ func _build_pad(surface: Control) -> void:
 		UIStyle.beat_panel(panel, Color.TRANSPARENT, Vector4.ZERO)
 		panel.position = Vector2(462, 237) if bank else Vector2(504, 190)
 		panel.size = Vector2(356, 320) if bank else Vector2(270, 380)
+		if backdrop_path.ends_with("/lounge_pin.jpg"):
+			panel.position = Vector2(502, 143)
 	else:
 		UIStyle.beat_panel(panel, Color(0.09, 0.10, 0.12, 0.97), Vector4(28, 24, 28, 24))
 		panel.custom_minimum_size = Vector2(340, 0)

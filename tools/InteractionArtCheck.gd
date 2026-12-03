@@ -64,7 +64,28 @@ func _range(image: Image) -> Rect2:
 func _ready() -> void:
 	var errors: Array[String] = []
 	var used := {}
-	var places: Dictionary = LOCATIONS.data.surface_locations
+	var original_plates := {}
+	var places: Dictionary = LOCATIONS.data.surface_locations.duplicate()
+	var home_places: Array = LOCATIONS.data.home_locations.values()
+	var books: Array = LOCATIONS.data.home_surfaces.notebook.values()
+	books.append("res://assets/interaction/rooftop_ledger.jpg")
+	books.append(str(ImageRegistry.BACKGROUNDS["gangnam_boulevard_final_notebook"]))
+	var pages: Dictionary = LOCATIONS.data.notebook_pages
+	for book: String in books:
+		if not pages.has(book.get_file().get_basename()):
+			errors.append("missing writing surface " + book)
+		for year in range(1, 6):
+			var path := ImageRegistry.notebook_art_for_year(book, year)
+			var stage := 1 if year < 3 else (3 if year < 5 else 5)
+			var id := book.get_file().get_basename()
+			var expected := book if stage == 1 else ROOT + "notebook_wear/%s_y%d.jpg" % [id, stage]
+			if path != expected or not ResourceLoader.exists(path):
+				errors.append("missing painted year %d for %s" % [year, id])
+			if year == 3 or year == 5:
+				var key := path.get_file().get_basename()
+				used[key] = path
+				places[key] = places[id]
+				original_plates[key] = book
 	for family: Dictionary in LOCATIONS.data.home_surfaces.values():
 		for home: String in LOCATIONS.data.home_locations:
 			if not family.has(home) or places.get(str(family[home]).get_file().get_basename()) != LOCATIONS.data.home_locations[home]:
@@ -95,12 +116,17 @@ func _ready() -> void:
 			continue
 		var reading := _measure(art, Rect2i(Vector2i.ZERO, SIZE))
 		var bounds := _range(place)
-		# The shared indoor range excludes a tungsten cast even in rooms with warm practicals.
+		# Homes inherit their own lamps. Counter and street inserts keep the neutral safety range.
 		var low := bounds.position
 		var high := bounds.end
-		if artwork != reference:
+		if original_plates.get(id, artwork) != reference and places[id] not in home_places:
 			low = low.max(Vector2(0.0, 110.0))
 			high = high.min(Vector2(0.14, 170.0))
+		if places[id] in home_places:
+			var source_span := bounds.size.y - 2.0 * TOLERANCE.y
+			var insert_span := _range(art).size.y - 2.0 * TOLERANCE.y
+			if insert_span < 0.20 * source_span:
+				errors.append("missing local light and shadow colour difference " + id)
 		print("INTERACTION_ART_PAIR %s %s sat=%.2f%% range=%.2f..%.2f CCT=%.0fK range=%.0f..%.0fK" % [
 			id, places[id], 100 * reading.x, 100 * low.x, 100 * high.x, 1e6 / reading.y, 1e6 / high.y, 1e6 / low.y])
 		if not reading.is_finite() or reading.x < low.x or reading.x > high.x or reading.y < low.y or reading.y > high.y:

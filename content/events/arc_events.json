@@ -1225,7 +1225,7 @@
   {
     "id": "arc_y3_jaehyuk_pitch_questions",
     "title": "스물세 분",
-    "background": "meeting",
+    "background": "hotel_lounge_night",
     "portrait": "jaehyuk_charisma",
     "category": "story",
     "rarity": "story",
@@ -1261,9 +1261,10 @@
   {
     "id": "arc_jaehyuk_03_pitch",
     "title": "마지막 기회",
-    "background": "meeting",
+    "background": "hotel_lounge_night",
     "portrait": "jaehyuk_charisma",
     "cg": "cg_jaehyuk_reveal",
+    "cg_reveal_paragraph": 1,
     "category": "story",
     "rarity": "story",
     "weight": 0,

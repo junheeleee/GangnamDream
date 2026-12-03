@@ -305,6 +305,7 @@ const BACKGROUNDS = {
 	"villa_renovation_day": "res://assets/backgrounds/villa_renovation_day.png",
 	"realestate_office": "res://assets/backgrounds/realestate_office.png",
 	"meeting":           "res://assets/backgrounds/investment_meeting.png",
+	"hotel_lounge_night": "res://assets/backgrounds/hotel_lounge_night.png",
 	"withdrawal_corridor_w177": "res://assets/backgrounds/withdrawal_corridor_w177_v1.png",
 	"sangchul_private_dining": "res://assets/backgrounds/sangchul_private_dining.png",
 	# 강남
@@ -639,10 +640,18 @@ func _ensure_cast_visual_years() -> void:
 		for portrait_id_variant in fixed_portraits:
 			_fixed_time_portraits[str(portrait_id_variant)] = true
 
+func notebook_art_for_year(base_path: String, year: int) -> String:
+	if year < 3:
+		return base_path
+	var stage := 5 if year >= 5 else 3
+	return "res://assets/interaction/notebook_wear/%s_y%d.jpg" % [base_path.get_file().get_basename(), stage]
+
 ## 배경 경로 반환. 파일 없으면 기본 배경으로 폴백
 func get_background(id: String) -> String:
 	var resolved_id := resolve_contextual_background_id(id)
-	var path = str(BACKGROUNDS.get(resolved_id, ""))
+	var path := str(BACKGROUNDS.get(resolved_id, ""))
+	if resolved_id == "gangnam_boulevard_final_notebook":
+		path = notebook_art_for_year(path, GameState.get_run_year_index())
 	if path != "" and has_texture(path):
 		return path
 	if has_texture(FALLBACK_BG):

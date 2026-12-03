@@ -18359,7 +18359,7 @@ func _play_m27_pitch(choice: int, housing: String) -> bool:
 	for page in range((_story.get("_paragraphs") as Array).size()):
 		await _finish_page()
 		var source := int(_story.call("_story_source_paragraph_index", page))
-		if not _m27_surface(false, housing, source >= 3):
+		if not _m27_surface(false, housing, source >= 3, page == 0):
 			return false
 		_story.call("_on_advance")
 		await _wait_stable()
@@ -18369,12 +18369,20 @@ func _play_m27_pitch(choice: int, housing: String) -> bool:
 	var music_token := int(BGMPlayer.get("_punctuation_token"))
 	_story.call("_on_choice", choice)
 	await _wait_stable()
+	if choice == 0:
+		var pad := _story.get("_interaction_beat") as Control
+		if pad == null or str(pad.get_meta("hands_on_art_path", "")) != "res://assets/interaction/lounge_pin.jpg":
+			_fail("M27 transfer did not open the hotel table PIN")
+			return false
+		pad.call("auto_complete")
+		await _wait_stable()
 	var pages: Array = (_story.get("_paragraphs") as Array).duplicate()
 	var source_count := 1 if choice == 1 else 2
 	var authored := str(_story.call("_fmt", event["choices"][choice]["result_text"]))
 	if int(_story.call("_story_source_paragraph_count")) != source_count or not _m23_same_prose(pages, authored):
 		_fail("M27 changed original result prose or source paragraphs")
 		return false
+	var live_score := true
 	var home_page := -1
 	if choice == 0:
 		home_page = int(_story.call("_first_story_page_for_source", 1))
@@ -18389,15 +18397,19 @@ func _play_m27_pitch(choice: int, housing: String) -> bool:
 	for page in range(pages.size()):
 		await _finish_page()
 		var at_home := choice != 1 and page >= home_page
-		if int(_story.get("_para_index")) != page or not _m27_surface(at_home, housing, true) \
+		if int(_story.get("_para_index")) != page or not _m27_surface(at_home, housing, live_score) \
 				or int(BGMPlayer.get("_punctuation_token")) != music_token \
 				or not _m27_receipt(choice, stats, deferred, witness_turn, false):
 			return false
 		if page < pages.size() - 1:
 			_story.call("_on_advance")
 			if choice == 2 and page + 1 == home_page:
-				if not await _reload_cut_result(choice, home_page, true):
+				if not _m27_surface(true, housing, true):
 					return false
+				if not await _reload_cut_result(choice, home_page, true, true):
+					return false
+				live_score = false
+				music_token = int(BGMPlayer.get("_punctuation_token"))
 			await _wait_stable()
 	# Revisit the changed home phase (or the unchanged hotel) from real v4.
 	# Old result resume did not start the live P3 score; this patch must not either.
@@ -18415,14 +18427,16 @@ func _play_m27_pitch(choice: int, housing: String) -> bool:
 	await _wait_stable()
 	return _m27_receipt(choice, stats, deferred, witness_turn, true)
 
-func _m27_surface(at_home: bool, housing: String, scored: bool) -> bool:
+func _m27_surface(at_home: bool, housing: String, scored: bool, establishing := false) -> bool:
 	var plate := _story.get("_bg_img") as TextureRect
 	var ambience := "apartment" if at_home else "cafe"
 	var texture_ok := _expect_surface(_m23_home_background(housing), ambience, "M27 home") if at_home \
 		else (plate.texture != null and plate.texture.resource_path == "res://assets/cg/jaehyuk_reveal.png")
+	if establishing:
+		texture_ok = plate.texture != null and plate.texture.resource_path == ImageRegistry.get_background("hotel_lounge_night")
 	var observed: Array = AudioManager._story_audio_seen.keys().filter(func(key: String) -> bool:
 		return key.begins_with(M27_PITCH + ":"))
-	if not texture_ok or bool(_story.get("_current_uses_cg")) == at_home \
+	if not texture_ok or bool(_story.get("_current_uses_cg")) != (not at_home and not establishing) \
 			or BGMPlayer._current_ambience_key != ambience or not BGMPlayer._ambience_player.playing \
 			or BGMPlayer._current_human_ambience_key != ("" if at_home else "cafe") \
 			or BGMPlayer._human_ambience_player.playing == at_home or not BGMPlayer._current_season_key.is_empty() \
@@ -19781,7 +19795,7 @@ func _w8_cold_reload(choice_index: int, cut: int) -> bool:
 	_w8_reloads += 1
 	return true
 
-func _reload_cut_result(choice_index: int, cut: int, at_start: bool) -> bool:
+func _reload_cut_result(choice_index: int, cut: int, at_start: bool, silence_before_load := false) -> bool:
 	# Settle the already-entered location without processing a typing frame.
 	# Manual save correctly stays unavailable while the ink transition runs.
 	_story.call("_finish_story_scene_transition")
@@ -19808,6 +19822,8 @@ func _reload_cut_result(choice_index: int, cut: int, at_start: bool) -> bool:
 		_fail("saved result did not use the unchanged v4 schema")
 		return false
 	await _remove_story()
+	if silence_before_load:
+		await _stop_audio()
 	GameState.start_new_game()
 	if not SaveManager.load_game(W8_QA_SLOT):
 		_fail("isolated result cold load failed")

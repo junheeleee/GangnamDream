@@ -168,6 +168,7 @@ INDOOR_BACKGROUNDS = {
     "villa_renovation_day",
     "realestate_office",
     "meeting",
+    "hotel_lounge_night",
     "sangchul_private_dining",
     "gangnam_apartment",
     "hospital",

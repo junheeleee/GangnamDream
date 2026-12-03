@@ -26,6 +26,10 @@
 - 글자 게이트: 전경 핵심 소품에는 판독을 요구하는 AI 글자가 없다. 투자 차트·포장지·책등의 작은 표식은 언어처럼 읽히지 않는 비서사 질감이며, 실제 UI 카피를 대신하지 않는다.
 - 기존 257장 판정: **FAIL 0 / PENDING 0**. 이 과거 판정은 ORDER-547 신규 6장의 승인으로 확대하지 않는다. 비활성 원화는 향후 다시 등록할 때 새 감사 대상이 된다.
 
+### ORDER-844 §21 · 실제본 공책과 재혁의 라운지
+
+Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 기록 네 컷의 승인 해시를 갱신했다. 고시원 낮 전경은 차기 843 RC에서 교체한다. 신규 호텔 전경과 이체 근접, 여덟 장소의 연차 원화는 제작자와 다른 에이전트가 최종 픽셀을 대조했다. 3년 차는 기존 종이의 흠을 보존하도록 한 차례 고친 뒤 통과했다. [전경·근접과 수첩 비교](queue_backlog/ORDER-844-21-lounge-wear.pdf).
+
 ### ORDER-547 다은의 일요일 오후·선택 결과
 
 - 신규 6장만 대상이다. 기존 257장 픽셀과 과거 사람 판정은 변경하거나 재판정하지 않았다.
@@ -404,7 +408,7 @@
 | Background | `assets/backgrounds/finale_cafe_rear_papers_v1.png` | `finale_cafe_rear_papers` | 1584x990 | no | `82c55b547814` | PASS-B | 카페 안쪽 작은 탁자·맞은편 빈 의자·구분된 종이 두 묶음. 비·창·사람·접수 결과 없음. |
 | Background | `assets/backgrounds/finale_intake_blue_pen_v1.png` | `finale_intake_blue_pen` | 1584x990 | no | `0086fa291712` | PASS-B | 접수 창구의 파란 펜과 고정 쇠줄. 작은 화면 선택 창과 겹친 첫 구도에서 펜·쇠줄을 위로 올림. 인물·날인·제출한 서류·읽히는 표식 없음. |
 | Background | `assets/backgrounds/finale_notice_desk_v1.png` | `finale_notice_desk` | 1584x990 | no | `4aae01bafb3a` | PASS-B | W235 현재 자료 문단만. 휴대폰과 서로 떨어진 종이, 읽히는 내용·확정된 발신 없음. |
-| Background | `assets/backgrounds/gangnam_boulevard_final_notebook_v1.png` | `gangnam_boulevard_final_notebook` | 1584x990 | no | `ee5751975e76` | PASS-B | 독립 원화와 5언어 실제 창: 마른 대로 밤·수첩·손·별지, 읽히는 글자와 말해지지 않은 물건 없음. |
+| Background | `assets/backgrounds/gangnam_boulevard_final_notebook_v1.png` | `gangnam_boulevard_final_notebook` | 1584x990 | no | `27af649b5241` | PASS-B | 독립 원화와 5언어 실제 창: 마른 대로 밤·수첩·손·별지, 읽히는 글자와 말해지지 않은 물건 없음. |
 | Background | `assets/backgrounds/demo_presence/gangnam_night.jpg` | `gangnam_night` | 1280x800 | no | `8b685ba44111` | PASS-B | Claude 답변 10 승인. 마른 차도·보도를 검수했다. |
 | Background | `assets/backgrounds/gangnam_station_exit.png` | `gangnam_station` | 1280x800 | no | `76b8b9f30054` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
 | Background | `assets/backgrounds/gangnam_boulevard_winter_dusk.png` | `gangnam_boulevard_winter_dusk` | 1280x800 | no | `a296f76ccf6c` | PASS-B | 마른 저녁 대로·보행 동선과 횡단보도, 비·눈·문자·거래 없음. P1 마스터 아님. |
@@ -430,6 +434,7 @@
 | Background | `assets/backgrounds/heatwave_city.png` | `heatwave_city` | 1672x941 | no | `f1bd780a20d9` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
 | Background | `assets/backgrounds/holdem_club_interior.png` | `holdem_club` | 1280x800 | no | `88906def8eb0` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
 | Background | `assets/backgrounds/hometown_train_station.png` | `hometown_train_station` | 1280x800 | no | `23055ac86c5b` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
+| Background | `assets/backgrounds/hotel_lounge_night.png` | `hotel_lounge_night` | 1584x990 | no | `4919d36af286` | PASS-B | 844 §21 비저자 원화 검수. 창가 2인석, 탁자 왼쪽 잔 받침·오른쪽 신청서 세 장과 PIN 근접의 창틀·가로수 일치. |
 | Background | `assets/backgrounds/hospital_clinic.png` | `hospital_clinic` | 1280x800 | no | `b3bf477bde01` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
 | Background | `assets/backgrounds/hospital_clinic_day.png` | `hospital_clinic_day` | 1280x800 | no | `250f9aee9639` | PASS-B | 금요일 오전 9:20 서울 동네 외래 진료실, 책상·환자 의자·진찰대·커튼·진단기기와 무인·무문자·비입원실 확인. P1 마스터 아님. |
 | Background | `assets/backgrounds/hospital_outpatient_cashier_w161_v1.png` | `hospital_outpatient_cashier_w161` | 1584x990 | no | `b34faf05ebea` | PASS-B | W161 진료 선택 마무리 한 문단. 기존 외래 재질의 낮은 수납대·빈 트레이·통행 가능한 짧은 복도. 독립 원화 검수; 실화면 별도. |
@@ -443,7 +448,7 @@
 | Background | `assets/backgrounds/jiyeon_sedan_first_snow_interior.png` | `jiyeon_sedan_first_snow` | 1280x800 | no | `7c94031a0536` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
 | Background | `assets/backgrounds/jiyeon_sedan_night_interior.png` | `jiyeon_sedan_night` | 1280x800 | no | `68473f8a5062` | PASS-B | 왼쪽 운전대·검은 가죽·수평 대시보드·무인/무상표와 첫 키스 CG 전후 크롭 확인. |
 | Background | `assets/backgrounds/jjimjilbang.png` | `jjimjilbang` | 1672x941 | no | `bfc44b61d4c4` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
-| Background | `assets/backgrounds/late_night_room.png` | `late_night` | 1280x800 | no | `0555c89b0480` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
+| Background | `assets/backgrounds/late_night_room.png` | `late_night` | 1280x800 | no | `bc90cceef10b` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
 | Background | `assets/backgrounds/library.png` | `library` | 1280x800 | no | `481604b1b302` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
 | Background | `assets/backgrounds/military_base_gate.png` | `military_base_gate` | 1672x941 | no | `2953edc1022e` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
 | Background | `assets/backgrounds/military_training_ground.png` | `military` | 1280x800 | no | `2b0b094c0068` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
@@ -495,7 +500,7 @@
 | Background | `assets/backgrounds/subway_station_coin_lockers.png` | `subway_station_coin_lockers` | 1280x800 | no | `583d3270f61d` | PASS-B | 독립 원화 검수: 창 없는 역사 통로·닫힌 무표기 보관함·꺼진 단말, 인물·물건·시간대·열차 없음과 하단 안전 크롭. P1 마스터 아님. |
 | Background | `assets/backgrounds/suneung_test_hall.png` | `suneung_test_hall` | 1672x941 | no | `4b72655552ff` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
 | Background | `assets/backgrounds/trading_screen_night.png` | `trading_room` | 1280x800 | no | `9bebd361a8e1` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
-| Background | `assets/backgrounds/v2_first_bill_desk_closeup.png` | `v2_first_bill_desk_closeup` | 1280x800 | no | `bddf7fe462c6` | PASS-B | 정본 고시원 책상/침대/스위치 기하, 휴대폰·수첩·펜·영수증·물컵 단일성, 어두운 뱅킹 화면의 무판독 문자·하단 안전 크롭 확인. |
+| Background | `assets/backgrounds/v2_first_bill_desk_closeup.png` | `v2_first_bill_desk_closeup` | 1280x800 | no | `7760088b9dd1` | PASS-B | 정본 고시원 책상/침대/스위치 기하, 휴대폰·수첩·펜·영수증·물컵 단일성, 어두운 뱅킹 화면의 무판독 문자·하단 안전 크롭 확인. |
 | Background | `assets/backgrounds/villa_renovation_day.png` | `villa_renovation_day` | 1280x800 | no | `9286b4d25aee` | PASS-B | 토요일 이른 시간 노후 빌라 실내, 사다리·벽 철거·바닥 보양·작업등·공구·폐기물과 문/복도 동선, 무인·무문자 확인. P1 마스터 아님. |
 | Background | `assets/backgrounds/warehouse_inventory_night.png` | `warehouse_inventory_night` | 1280x800 | no | `b3d45d908fd4` | PASS-B | 선반·상자·핸드카트·바코드 스캐너·셔터/출입문 원근, 무인·무상표·무문자와 하단 안전 크롭 확인. |
 | Background | `assets/backgrounds/winter_bungeoppang_stall.png` | `winter_street_bungeoppang` | 1280x800 | no | `ff57cae9f68a` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
@@ -518,10 +523,10 @@
 
 | Type | Path | Registry ID | Size | Alpha | Hash | Verdict | Notes |
 |---|---|---|---|---|---|---|---|
-| CG | `assets/cg/story/final_father_record_goshiwon_open_v1.png` | `cg_final_father_record_goshiwon_open` | 1280x800 | no | `f2c2d0ba92b4` | PASS-B | 독립 원화·1280/960 실화면: 낮은 책상·빈 이동식 좌식의자·약봉지/서류/열린 수첩. compact는 상향 구도·하단 dark matte, 의자/램프 윗부분 크롭. |
-| CG | `assets/cg/story/final_father_record_goshiwon_closed_v1.png` | `cg_final_father_record_goshiwon_closed` | 1280x800 | no | `36c83ec0734b` | PASS-B | 같은 수첩 닫힘, 두 크기에서 소품 노출. Black은 의자/침대 저대비, OPEN보다 미세하게 밝고 따뜻함. 시간적 무깜빡임·마스터 승인 아님. |
-| CG | `assets/cg/story/final_father_record_general_open_v1.png` | `cg_final_father_record_general_open` | 1280x800 | no | `5cf8d6a65e69` | PASS-B | 빈 의자/탁상 근접으로 다른 집 구조를 발명하지 않음. 독립1280/960: 수첩·두 서류·약봉지 전체 노출, EN 가독성 확인. |
-| CG | `assets/cg/story/final_father_record_general_closed_v1.png` | `cg_final_father_record_general_closed` | 1280x800 | no | `2e96abb922a2` | PASS-B | 무링 수첩 닫힘·두 서류/약봉지·빈 의자 유지. 두 크기·하단 matte 확인, 원화 사이 미세 질감/색차는 남음. |
+| CG | `assets/cg/story/final_father_record_goshiwon_open_v1.png` | `cg_final_father_record_goshiwon_open` | 1280x800 | no | `bf15bb9efa81` | PASS-B | 독립 원화·1280/960 실화면: 낮은 책상·빈 이동식 좌식의자·약봉지/서류/열린 수첩. compact는 상향 구도·하단 dark matte, 의자/램프 윗부분 크롭. |
+| CG | `assets/cg/story/final_father_record_goshiwon_closed_v1.png` | `cg_final_father_record_goshiwon_closed` | 1280x800 | no | `908d9a11445a` | PASS-B | 같은 수첩 닫힘, 두 크기에서 소품 노출. Black은 의자/침대 저대비, OPEN보다 미세하게 밝고 따뜻함. 시간적 무깜빡임·마스터 승인 아님. |
+| CG | `assets/cg/story/final_father_record_general_open_v1.png` | `cg_final_father_record_general_open` | 1280x800 | no | `542821d92630` | PASS-B | 빈 의자/탁상 근접으로 다른 집 구조를 발명하지 않음. 독립1280/960: 수첩·두 서류·약봉지 전체 노출, EN 가독성 확인. |
+| CG | `assets/cg/story/final_father_record_general_closed_v1.png` | `cg_final_father_record_general_closed` | 1280x800 | no | `18e021b9c8f7` | PASS-B | 무링 수첩 닫힘·두 서류/약봉지·빈 의자 유지. 두 크기·하단 matte 확인, 원화 사이 미세 질감/색차는 남음. |
 
 ### W190 유품 — 별도 에이전트 검수
 
@@ -537,4 +542,4 @@
 | CG | `assets/cg/story/yoon_landing.png` | `yoon_landing` | 1586x992 | no | `5f72e0a6c071` | PASS-B | 독립 제품 렌더 검수. 960 맨손목·손끝·하행 계단, 1280 맨손목·난간. |
 
 
-Inventory: 92 CG / 94 portraits / 146 backgrounds / 332 total.
+Inventory: 92 CG / 94 portraits / 147 backgrounds / 333 total.

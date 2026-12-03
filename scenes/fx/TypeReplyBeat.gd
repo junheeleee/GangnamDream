@@ -47,8 +47,10 @@ func _build_phone() -> void:
 	phone.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if bool(get_meta("hands_on_backdrop", false)):
 		phone.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
-		phone.anchor_left = 0.392
-		phone.anchor_right = 0.603
+		var center := float(get_meta("phone_glass_center", 0.4975))
+		var half_width := 0.101 if has_meta("phone_glass_center") else 0.1055
+		phone.anchor_left = center - half_width
+		phone.anchor_right = center + half_width
 		phone.anchor_top = 0.205
 		phone.anchor_bottom = 0.80
 	else:

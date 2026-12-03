@@ -1452,7 +1452,8 @@ def main() -> int:
     pitch = events.get(M27_JAEHYUK_PITCH_EVENT, {})
     if (event_contracts.get(M27_JAEHYUK_PITCH_EVENT) != M27_JAEHYUK_PITCH_AUDIO
             or cg_contracts.get(M27_JAEHYUK_PITCH_CG) != {"ambience": "cafe"}
-            or pitch.get("background") != "meeting" or pitch.get("cg") != M27_JAEHYUK_PITCH_CG):
+            or pitch.get("background") != "hotel_lounge_night"
+            or events.get("arc_y3_jaehyuk_pitch_questions", {}).get("background") != "hotel_lounge_night" or pitch.get("cg") != M27_JAEHYUK_PITCH_CG):
         errors.append(f"{M27_JAEHYUK_PITCH_EVENT}: preserve the hotel ambience and prose P3 score")
     pitch_choices = pitch.get("choices", [])
     if ("result_background" in pitch or "result_ambience" in pitch
