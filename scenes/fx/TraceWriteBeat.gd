@@ -148,8 +148,7 @@ func _build_page() -> void:
 	holder.add_child(_guide)
 	if file_record:
 		# The selected copy slides off the phone or down into the envelope.
-		_guide.add_theme_font_size_override("font_size", 23)
-		_guide.add_theme_color_override("font_color", Color("#d9dbdc") if _phone_record else Color("#343438"))
+		UIStyle.beat_text(_guide, 24, Color(UIStyle.C_TEXT_PRIMARY) if _phone_record else Color(UIStyle.C_BORDER_SUBTLE))
 		_guide.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		_guide.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_clip = Control.new()
