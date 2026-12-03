@@ -805,6 +805,8 @@ CURRENT_CONTRACT_TEXT_PINS = (
     (38925, "c220302c09fcfb905032d7e7dacfd86c2f1ac404271d6ed382f42b14183ffc32"),
     # 2026-12-02 prologue causal facts (diagnosis, rent auto-debit), Claude text owner.
     (38961, "7107f3bd7c02ae0352dd56a821bd672d7b0c3ea486db75deeb8f6c0f2d9e0ae7"),
+    # 2026-12-03 Hanbit calendar: January application, February interview (ORDER-843 I7), Claude text owner.
+    (38961, "c40c9f3581923d55160b8528c74c5f2e2a063e85a64d3bd3e9d17e239eb4a82c"),
 )
 CURRENT_CONTRACT_EVENT_SEMANTICS_SHA256 = "4fc2e77e2bcf93327d9848dd37dfaafd676ac213530518edd40a6cee80105c0c"
 # Keep the pre-829 presentation transitions explicit instead of blessing an
@@ -825,6 +827,7 @@ CURRENT_CONTRACT_EVENT_SEMANTICS_PINS = (
     ('ORDER-842 demo manuscript', '933a02125d2ac06c855b59546955ff1cdb33099cd74ce5f525592d4e1bbd299c'),
     ("ORDER-841 Daeun named in the Sunday call", "1fb0194b97b4b41539ed9cfe1e9f9eccf010443df3cf57f6a4e0111bc161a166"),
     ("2026-12-02 prologue causal facts", "e14eb79084a38ebd485dc96b2d8ea35626693daadb7c6775a3cd9d3262ee4d11"),
+    ("2026-12-03 Hanbit calendar months", "370fc1ba0fbe7ba9a25b06fc5bf65d41fac1c11c6f0d95e93c6ad7428e10e282"),
 )
 CURRENT_CONTRACT_PAIR_PINS = (
     (
@@ -1492,8 +1495,8 @@ def current_source_contract_self_test() -> tuple[list[str], int]:
           == set(CURRENT_CONTRACT_SOURCE_FIELDS) | {"event_text_count"}, "only approved source expectation fields")
     check(len(compare_contract(manifest["source_contract"], observed)) == 6,
           "generic comparator stays exact")
-    check(len(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS) == 11
-          and len(CURRENT_CONTRACT_TEXT_PINS) == 9
+    check(len(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS) == 12
+          and len(CURRENT_CONTRACT_TEXT_PINS) == 10
           and len(CURRENT_CONTRACT_PAIR_PINS) == 4,
           "reviewed pin histories stay explicit")
 
@@ -1561,7 +1564,21 @@ def current_source_contract_self_test() -> tuple[list[str], int]:
     crash_id, reunion_id = "arc_jiyeon_01_crash", "arc_jiyeon_02_store"
     stop, sedan = "sinchon_bus_stop_after_rain_night", "sinchon_bus_stop_sedan_night"
     previous_events = copy.deepcopy(runtime["events"])
-    # Undo the 2026-12-02 prologue causal facts first; the rest of the demo must
+    # Undo the 2026-12-03 Hanbit calendar months first; the demo must then match
+    # the reviewed prologue pin exactly.
+    interview, offer = previous_events["v2_hanbit_interview"], previous_events["v2_hanbit_offer_message"]
+    check(interview["description"].count("1월에 보낸 운영지원") == 1
+          and offer["description"].count("1월에 보낸 지원서와 2월") == 1, "Hanbit calendar months present once")
+    interview["description"] = interview["description"].replace("1월에 보낸 운영지원", "3월에 보낸 운영지원")
+    offer["description"] = offer["description"].replace("1월에 보낸 지원서와 2월", "3월에 보낸 지원서와 4월")
+    before_hanbit_months = sha_rows(
+        f"{event_id}\0{runtime['owners'][event_id]}\0"
+        f"{json.dumps(previous_events[event_id], ensure_ascii=False, allow_nan=False, separators=(',', ':'))}"
+        for event_id in runtime["event_ids"]
+    )
+    check(before_hanbit_months == CURRENT_CONTRACT_EVENT_SEMANTICS_PINS[-2][1],
+          "restoring just the March/April Hanbit months restores the prologue-facts demo")
+    # Undo the 2026-12-02 prologue causal facts next; the rest of the demo must
     # then match the reviewed Sunday-call pin exactly.
     prologue_goal, pressure = previous_events["story_prologue_goal"], previous_events["story_pressure"]
     diagnosis = " 의사는 아버지에게 조심하라고만 했다. 몇 년이라는 말은 없었다."
@@ -1575,7 +1592,7 @@ def current_source_contract_self_test() -> tuple[list[str], int]:
         f"{json.dumps(previous_events[event_id], ensure_ascii=False, allow_nan=False, separators=(',', ':'))}"
         for event_id in runtime["event_ids"]
     )
-    check(before_prologue_facts == CURRENT_CONTRACT_EVENT_SEMANTICS_PINS[-2][1],
+    check(before_prologue_facts == CURRENT_CONTRACT_EVENT_SEMANTICS_PINS[-3][1],
           "removing just the prologue causal facts restores the Sunday-call demo")
     sunday = previous_events["arc_father_quiet_call"]
     check(set(sunday["description_if_known"]) == {"daeun_first_kind"}, "only the name-asked Sunday variant")
@@ -1585,7 +1602,7 @@ def current_source_contract_self_test() -> tuple[list[str], int]:
         f"{json.dumps(previous_events[event_id], ensure_ascii=False, allow_nan=False, separators=(',', ':'))}"
         for event_id in runtime["event_ids"]
     )
-    check(before_romance == CURRENT_CONTRACT_EVENT_SEMANTICS_PINS[-3][1],
+    check(before_romance == CURRENT_CONTRACT_EVENT_SEMANTICS_PINS[-4][1],
           "removing just the named Sunday call restores the exact previous demo")
     crash, reunion = previous_events[crash_id], previous_events[reunion_id]
     check(runtime["owners"][crash_id] == runtime["owners"][reunion_id] == CURRENT_CONTRACT_KO_PATH

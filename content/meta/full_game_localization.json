@@ -112160,8 +112160,8 @@
         "target_sha256": "ca23f37240b5d46c10b0c664e3213d03a7f221ac89bfdd922332658cb397bbe1"
       },
       "events:v2_hanbit_interview:/description": {
-        "source_sha256": "6a09c4d27d34a92e421eb8fd8103d8cf10da1f3f114c5685641353443b7ba32d",
-        "target_sha256": "11c9f289680c5ae17b9a4cc8ef8eb7f2ae923bbf38ee46c1c4f5a265df237f6a"
+        "source_sha256": "5e4e436c07671580930fc40782aefbd64f424c2fe3c840ed9947562e662fc2f9",
+        "target_sha256": "635dc06900bda9f2fd9ead37879546cb1e6d667eda07f2837acd8f19a01ac51a"
       },
       "events:v2_hanbit_interview:/title": {
         "source_sha256": "ebcda8ea6f47652f9f3d74393427a12edaae6b8dc8aeefbeee242ca1c8bb240c",
@@ -112656,8 +112656,8 @@
         "target_sha256": "642ad6a7fcb0fdc03edcb3cd65e7017409e193f5f80bc1acae17acaddff8cd2f"
       },
       "events:v2_hanbit_offer_message:/description": {
-        "source_sha256": "a0a854f3c060fab5e48fb53b099ce29e8fddbabe128eee697e6dd03afe92995b",
-        "target_sha256": "95a3463b95e5e33619a3fbe3dd2f77f1ac7feb57227c32c790aad1412057a648"
+        "source_sha256": "70da1f04bdb3abbf35476174bd4b6c52dc5ed0c6ca6e71488d9e4ffadf75e1fb",
+        "target_sha256": "bf051a9122a1c593e0f4278c813ad700c78372f850bef4f68fb5b69abf45d8d7"
       },
       "events:v2_hanbit_offer_message:/title": {
         "source_sha256": "9d897cd6c77453e699e021b99e2c6329269144d49553c6f1d1665717556f04c1",
@@ -165930,8 +165930,8 @@
         "target_sha256": "044a3e468898e45d2f3708c5bbf14fa427bbf6c4efc38989427bd547ae09a852"
       },
       "events:v2_hanbit_interview:/description": {
-        "source_sha256": "6a09c4d27d34a92e421eb8fd8103d8cf10da1f3f114c5685641353443b7ba32d",
-        "target_sha256": "30767beb3fc33dda46cec8541bf7af610a42bdbbfad93c8b75917a07909d05b5"
+        "source_sha256": "5e4e436c07671580930fc40782aefbd64f424c2fe3c840ed9947562e662fc2f9",
+        "target_sha256": "d6a307f19206a39285432c908898766b6f1782a8f9c425a8f6cc28d91b8c5490"
       },
       "events:v2_hanbit_interview:/title": {
         "source_sha256": "ebcda8ea6f47652f9f3d74393427a12edaae6b8dc8aeefbeee242ca1c8bb240c",
@@ -166426,8 +166426,8 @@
         "target_sha256": "0e8ae9b83f2b7bf66692b8cfd5bd33824d1507bf45158ce40a8d310d289202a3"
       },
       "events:v2_hanbit_offer_message:/description": {
-        "source_sha256": "a0a854f3c060fab5e48fb53b099ce29e8fddbabe128eee697e6dd03afe92995b",
-        "target_sha256": "941e7ba7d2d4aa5d9c740e89eeb8ec90f214cedd1617563b6d4aa30cebf4745a"
+        "source_sha256": "70da1f04bdb3abbf35476174bd4b6c52dc5ed0c6ca6e71488d9e4ffadf75e1fb",
+        "target_sha256": "f13db316a821fe633922d7e69c9c262c23f6a0aa5ca1143714b567d741a75476"
       },
       "events:v2_hanbit_offer_message:/title": {
         "source_sha256": "9d897cd6c77453e699e021b99e2c6329269144d49553c6f1d1665717556f04c1",
@@ -226348,8 +226348,8 @@
         "target_sha256": "876519c88ef8a1104e787cd3b24d7d8742c0d3e1fc61ad1db0359ceedcdac557"
       },
       "events:v2_hanbit_interview:/description": {
-        "source_sha256": "6a09c4d27d34a92e421eb8fd8103d8cf10da1f3f114c5685641353443b7ba32d",
-        "target_sha256": "4a9906b10f88bbcd99ee9ea644b28edd390fd96fdb8c25898aaaf7ddb41eaf6e"
+        "source_sha256": "5e4e436c07671580930fc40782aefbd64f424c2fe3c840ed9947562e662fc2f9",
+        "target_sha256": "3fb114172fb2069f5aacd7826a184253cd210adc1068856da81ff712e91327cd"
       },
       "events:v2_hanbit_interview:/title": {
         "source_sha256": "ebcda8ea6f47652f9f3d74393427a12edaae6b8dc8aeefbeee242ca1c8bb240c",
@@ -226844,8 +226844,8 @@
         "target_sha256": "0ba81035527e07887948d6c495802a254076ed604460e1486dff6349b8e84f03"
       },
       "events:v2_hanbit_offer_message:/description": {
-        "source_sha256": "a0a854f3c060fab5e48fb53b099ce29e8fddbabe128eee697e6dd03afe92995b",
-        "target_sha256": "31262dc2932f9c5bca9ec891527f17e617c8cc42386afb41cdfdf9e454bb3bbe"
+        "source_sha256": "70da1f04bdb3abbf35476174bd4b6c52dc5ed0c6ca6e71488d9e4ffadf75e1fb",
+        "target_sha256": "968df4b2baba363793ef54a28dcd54bdc35a2fd5dde5a1761666896a1a943e73"
       },
       "events:v2_hanbit_offer_message:/title": {
         "source_sha256": "9d897cd6c77453e699e021b99e2c6329269144d49553c6f1d1665717556f04c1",
@@ -236933,7 +236933,7 @@
       }
     }
   },
-  "accepted_sha256": "efc1b291f82859e4cb85d5824c68dc6e6927134d14ff702453d172df052705ce",
+  "accepted_sha256": "00d9b4038e68c5674e7bfb7e12f73abcfec0480ed32cf810e1731c426dca3025",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {

@@ -99,7 +99,7 @@
   {
     "id": "v2_hanbit_interview",
     "title": "Hanbit Distribution First Interview",
-    "description": "At 2 p.m. Thursday, in a second-floor meeting room at Hanbit Distribution's logistics center. The operations-support application {name} sent in March lies in front of the interviewer.\n\nThe interviewer places two inventory sheets side by side. One lists a system count of 184; the other lists a physical count of 179.\n\n\"The system says one hundred eighty-four, but the warehouse has only one hundred seventy-nine. What do you do first?\"\n\nThere is no stock answer to recite. First he has to find out whether five units vanished, a record was late, or the first count was wrong.",
+    "description": "At 2 p.m. Thursday, in a second-floor meeting room at Hanbit Distribution's logistics center. The operations-support application {name} sent in January lies in front of the interviewer.\n\nThe interviewer places two inventory sheets side by side. One lists a system count of 184; the other lists a physical count of 179.\n\n\"The system says one hundred eighty-four, but the warehouse has only one hundred seventy-nine. What do you do first?\"\n\nThere is no stock answer to recite. First he has to find out whether five units vanished, a record was late, or the first count was wrong.",
     "choices": [
       {
         "text": "\"I would reconcile the receiving and shipping records in chronological order.\"",
@@ -174,7 +174,7 @@
   {
     "id": "v2_hanbit_offer_message",
     "title": "An Offer from Hanbit Distribution",
-    "description": "On Tuesday morning, a text arrives from Hanbit Distribution's recruiting team.\n\n“Following your first interview, we would like to offer you a contract position in logistics-center operations support. Please let us know by 6:00 p.m. today whether you can start Monday.”\n\n{name} remembers the application he sent in March and the inventory sheets on the conference-room table in April. The interview result has returned as a single question: Will he show up for work?",
+    "description": "On Tuesday morning, a text arrives from Hanbit Distribution's recruiting team.\n\n“Following your first interview, we would like to offer you a contract position in logistics-center operations support. Please let us know by 6:00 p.m. today whether you can start Monday.”\n\n{name} remembers the application he sent in January and the inventory sheets on the conference-room table in February. The interview result has returned as a single question: Will he show up for work?",
     "choices": [
       {
         "text": "\"I can start Monday.\"",
