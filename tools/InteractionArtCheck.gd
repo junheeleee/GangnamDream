@@ -1,0 +1,111 @@
+extends Node
+## Compare the colour of each insert with crops of its actual establishing shot.
+## Sample the neutral indoor Gangnam Ink transfer before spatial grain and edge burn.
+const ROOT := "res://assets/interaction/"
+const LOCATIONS: JSON = preload("res://content/meta/hands_on_locations.json")
+const PHONE_MEDIA := ["feed_car", "feed_home", "feed_honeymoon", "feed_jaehyuk_watch", "feed_jaehyuk_profile"]
+const SIZE := Vector2i(160, 100)
+# Reframing changes the share of neutral paper or black plastic in a shot.
+# Fixed tolerances for every pair: 3 saturation points and 8 reciprocal megakelvin.
+const TOLERANCE := Vector2(0.03, 8.0)
+
+func _sample(path: String) -> Image:
+	var image := Image.new()
+	if not FileAccess.file_exists(path):
+		return null
+	var bytes := FileAccess.get_file_as_bytes(path)
+	var error := image.load_jpg_from_buffer(bytes) if path.ends_with(".jpg") else image.load_png_from_buffer(bytes)
+	if error != OK or image.is_empty():
+		return null
+	image.resize(SIZE.x, SIZE.y, Image.INTERPOLATE_LANCZOS)
+	for y in SIZE.y:
+		for x in SIZE.x:
+			var c := image.get_pixel(x, y)
+			var luma := 0.299 * c.r + 0.587 * c.g + 0.114 * c.b
+			c = c.lerp(Color(luma, luma, luma), 0.68)
+			image.set_pixel(x, y, Color(pow(c.r, 0.86), pow(c.g, 0.86), pow(c.b, 0.86)) * 1.06)
+	return image
+
+func _measure(image: Image, area: Rect2i) -> Vector2:
+	var saturation := 0.0
+	var rgb := Vector3.ZERO
+	for y in range(area.position.y, area.end.y):
+		for x in range(area.position.x, area.end.x):
+			var c := image.get_pixel(x, y)
+			saturation += c.s
+			var linear := c.srgb_to_linear()
+			rgb += Vector3(linear.r, linear.g, linear.b)
+	# sRGB/D65 -> CIE xy, McCamy apparent CCT for the mean colour.
+	var xyz := Vector3(rgb.dot(Vector3(0.4124564, 0.3575761, 0.1804375)),
+		rgb.dot(Vector3(0.2126729, 0.7151522, 0.0721750)),
+		rgb.dot(Vector3(0.0193339, 0.1191920, 0.9503041)))
+	var total := xyz.x + xyz.y + xyz.z
+	if total < 0.00001:
+		return Vector2(INF, INF)
+	var n := (xyz.x / total - 0.3320) / (0.1858 - xyz.y / total)
+	var kelvin := ((449.0 * n + 3525.0) * n + 6823.3) * n + 5520.33
+	return Vector2(saturation / area.get_area(), 1e6 / kelvin if kelvin > 0 else INF)
+
+func _range(image: Image) -> Rect2:
+	var sats: Array[float] = []
+	var temps: Array[float] = []
+	for y in range(0, SIZE.y, 10):
+		for x in range(0, SIZE.x, 10):
+			var sample := _measure(image, Rect2i(x, y, 10, 10))
+			sats.append(sample.x)
+			temps.append(sample.y)
+	sats.sort()
+	temps.sort()
+	# Trim the two extreme patches at either end (e.g. a bare lamp).
+	var lo := Vector2(sats[2], temps[2]) - TOLERANCE
+	var hi := Vector2(sats[-3], temps[-3]) + TOLERANCE
+	return Rect2(lo, hi - lo)
+
+func _ready() -> void:
+	var errors: Array[String] = []
+	var used := {}
+	var places: Dictionary = LOCATIONS.data.surface_locations
+	for family: Dictionary in LOCATIONS.data.home_surfaces.values():
+		for home: String in LOCATIONS.data.home_locations:
+			if not family.has(home) or places.get(str(family[home]).get_file().get_basename()) != LOCATIONS.data.home_locations[home]:
+				errors.append("missing or mismatched home variant " + str(home))
+	for row: Dictionary in preload("res://content/meta/hands_on_beats.json").data:
+		for key in ["backdrop_path", "result_art"]:
+			if row.params.has(key):
+				used[str(row.params[key]).get_file().get_basename()] = str(row.params[key])
+		var extra: Array = row.get("event_backdrops", {}).values()
+		if row.params.has("home_surface"):
+			extra.append_array(LOCATIONS.data.home_surfaces[row.params.home_surface].values())
+		for path: String in extra:
+			used[path.get_file().get_basename()] = path
+	for file in DirAccess.get_files_at(ROOT):
+		if file.ends_with(".jpg") and not (file.get_basename() in places or file.get_basename() in PHONE_MEDIA):
+			errors.append("unclassified insert " + file)
+	for id in used:
+		if not places.has(id):
+			errors.append("missing location pair " + str(id))
+	for id: String in places:
+		var artwork := str(used.get(id, ROOT + id + ".jpg"))
+		var reference := str(ImageRegistry.BACKGROUNDS[places[id]])
+		var art := _sample(artwork)
+		var place := _sample(reference)
+		if art == null or place == null or not used.has(id):
+			errors.append("missing image or runtime use " + id)
+			continue
+		var reading := _measure(art, Rect2i(Vector2i.ZERO, SIZE))
+		var bounds := _range(place)
+		# The shared indoor range excludes a tungsten cast even in rooms with warm practicals.
+		var low := bounds.position
+		var high := bounds.end
+		if artwork != reference:
+			low = low.max(Vector2(0.0, 110.0))
+			high = high.min(Vector2(0.14, 170.0))
+		print("INTERACTION_ART_PAIR %s %s sat=%.2f%% range=%.2f..%.2f CCT=%.0fK range=%.0f..%.0fK" % [
+			id, places[id], 100 * reading.x, 100 * low.x, 100 * high.x, 1e6 / reading.y, 1e6 / high.y, 1e6 / low.y])
+		if not reading.is_finite() or reading.x < low.x or reading.x > high.x or reading.y < low.y or reading.y > high.y:
+			errors.append("outside location colour range " + id)
+	for error in errors:
+		push_error("INTERACTION_ART_FAIL " + error)
+	if errors.is_empty():
+		print("INTERACTION_ART_CHECK_OK pairs=%d" % places.size())
+	get_tree().quit(0 if errors.is_empty() else 1)

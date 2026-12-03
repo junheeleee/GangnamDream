@@ -41,6 +41,7 @@ def literal_counts(ids):
 def validate_beats(rows, events, strings):
     errors = []
     seen = {}
+    homes = read("content/meta/hands_on_locations.json")["home_surfaces"]
     hooks = set()
     chapters = {}
     for row in rows:
@@ -72,6 +73,15 @@ def validate_beats(rows, events, strings):
                 hooks.add(slot)
         params = row["params"]
         paths = [v for k, v in params.items() if k.endswith("_path") or k == "result_art"]
+        overrides = row.get("event_backdrops", {})
+        if set(overrides) - {event_id, *row.get("variants", [])}:
+            errors.append(f"{rid}: override outside the row's event family")
+        paths += list(overrides.values())
+        if "home_surface" in params:
+            family = homes.get(params["home_surface"], {})
+            if set(family) != {"gosiwon", "oneroom", "villa", "apartment", "gangnam", "daeun_newlywed_home"}:
+                errors.append(f"{rid}: incomplete housing set")
+            paths += list(family.values())
         paths += params.get("images", [])
         for path in paths:
             if not path.startswith("res://assets/") or not (ROOT / path[6:]).is_file():

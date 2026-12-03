@@ -7,7 +7,7 @@ extends Control
 ## story never stops here: StoryMode._on_advance() completes the beat at once,
 ## which keeps automated flows and the "simplify interactions" path moving.
 ##
-## The bank uses the painted terminal as its chassis. Phone beats keep their own panel.
+## Input lives on the physical terminal or on the phone at the active story location.
 
 signal completed(pin: String)
 
@@ -47,18 +47,19 @@ func _ready() -> void:
 	if not backdrop_path.is_empty() and ResourceLoader.exists(backdrop_path):
 		var art := TextureRect.new()
 		art.texture = load(backdrop_path)
+		if has_meta("hands_on_grade"):
+			art.material = get_meta("hands_on_grade")
 		art.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 		art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(art)
-		if backdrop_path == BANK_ART:
-			# Keep the physical controls registered to the painted face at every aspect ratio.
-			surface = art
-			art.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
-			art.size = BANK_CANVAS
-			resized.connect(_fit_bank_canvas.bind(art))
-			_fit_bank_canvas(art)
+		# Keep the physical controls registered to the painted face at every aspect ratio.
+		surface = art
+		art.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+		art.size = BANK_CANVAS
+		resized.connect(_fit_bank_canvas.bind(art))
+		_fit_bank_canvas(art)
 	_build_pad(surface)
 	modulate.a = 0.0
 	create_tween().tween_property(self, "modulate:a", 1.0, 0.25)
@@ -72,14 +73,15 @@ func _fit_bank_canvas(art: TextureRect) -> void:
 
 
 func _build_pad(surface: Control) -> void:
-	var bank := surface != self
+	var bank := backdrop_path == BANK_ART and surface != self
+	var phone := surface != self and not bank
 	var panel := PanelContainer.new()
 	panel.name = "PinPad"
 	surface.add_child(panel)
-	if bank:
+	if bank or phone:
 		UIStyle.beat_panel(panel, Color.TRANSPARENT, Vector4.ZERO)
-		panel.position = Vector2(462, 237)
-		panel.size = Vector2(356, 320)
+		panel.position = Vector2(477, 255) if bank else Vector2(504, 190)
+		panel.size = Vector2(326, 245) if bank else Vector2(270, 380)
 	else:
 		UIStyle.beat_panel(panel, Color(0.09, 0.10, 0.12, 0.97), Vector4(28, 24, 28, 24))
 		panel.custom_minimum_size = Vector2(340, 0)
@@ -90,7 +92,7 @@ func _build_pad(surface: Control) -> void:
 		panel.offset_bottom = 250
 
 	var column := VBoxContainer.new()
-	column.add_theme_constant_override("separation", 4 if bank else 14)
+	column.add_theme_constant_override("separation", 1 if bank else 8)
 	panel.add_child(column)
 
 	_status = Label.new()
@@ -98,9 +100,9 @@ func _build_pad(surface: Control) -> void:
 		else LocaleManager.ui("비밀번호 4자리", "Enter 4-digit PIN")
 	_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	UIStyle.beat_text(_status, 18, Color(UIStyle.UI_INK_FOCUS))
-	if bank:
+	if bank or phone:
 		_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		_status.custom_minimum_size.y = 46
+		_status.custom_minimum_size.y = 24
 		_status.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 		_status.add_theme_color_override("font_color", Color("#e1e5d5"))
 	column.add_child(_status)
@@ -112,21 +114,21 @@ func _build_pad(surface: Control) -> void:
 	for i in DIGITS:
 		var dot := Label.new()
 		dot.text = "○"
-		UIStyle.beat_text(dot, 20 if bank else 26, Color(UIStyle.UI_INK_FOCUS))
+		UIStyle.beat_text(dot, 16 if bank else 22, Color(UIStyle.UI_INK_FOCUS))
 		dots_row.add_child(dot)
 		_dots.append(dot)
 
 	var grid := GridContainer.new()
 	grid.columns = 3
 	grid.add_theme_constant_override("h_separation", 10)
-	grid.add_theme_constant_override("v_separation", 6 if bank else 10)
+	grid.add_theme_constant_override("v_separation", 3 if bank else 8)
 	column.add_child(grid)
 	for row in KEY_ROWS:
 		for key in row:
 			var button := Button.new()
 			button.name = "Key_" + str(key)
-			button.custom_minimum_size = Vector2(112, 51) if bank else Vector2(88, 64)
-			if bank:
+			button.custom_minimum_size = Vector2(100, 38) if bank else Vector2(83, 55)
+			if bank or phone:
 				_style_bank_key(button)
 			button.text = _key_label(str(key))
 			button.add_theme_font_size_override("font_size", 24 if str(key).is_valid_int() else 16)

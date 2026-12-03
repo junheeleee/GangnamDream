@@ -2657,6 +2657,7 @@
       "why": "손조작·장면 층 등록부의 제품 데이터 연결과 연출 예산 검사",
       "paths": [
         "content/meta/hands_on_beats.json",
+        "content/meta/hands_on_locations.json",
         "content/meta/scene_presence.json",
         "content/meta/event_lifecycle.json",
         "content/events/*.json",
@@ -2672,6 +2673,7 @@
       "why": "손조작·장면 층 등록부의 제품 데이터 연결과 연출 예산 검사",
       "paths": [
         "content/meta/hands_on_beats.json",
+        "content/meta/hands_on_locations.json",
         "content/meta/scene_presence.json",
         "content/meta/event_lifecycle.json",
         "content/events/*.json",
@@ -3419,6 +3421,12 @@
         "assets/**",
         "docs/ART_AI_AUDIT.md"
       ]
+    },
+    {
+      "tool": "tools/InteractionArtCheck.tscn",
+      "why": "손조작 삽화와 실제 장소 원화의 평균 채도·겉보기 색온도",
+      "godot": true,
+      "paths": ["assets/interaction/**", "assets/backgrounds/**", "assets/shaders/background_grade.gdshader", "content/meta/hands_on_beats.json", "content/meta/hands_on_locations.json", "autoloads/ImageRegistry.gd", "tools/InteractionArtCheck.*"]
     },
     {
       "tool": "tools/art_resolution_audit.py",

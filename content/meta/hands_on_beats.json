@@ -187,7 +187,7 @@
     "choices": [],
     "kind": "feed",
     "params": {
-      "backdrop_path": "res://assets/interaction/phone.jpg",
+      "backdrop_path": "res://assets/interaction/tent_phone.jpg",
       "images": [
         "res://assets/interaction/feed_jaehyuk_profile.jpg",
         "res://assets/interaction/feed_jaehyuk_watch.jpg"
@@ -208,8 +208,8 @@
     "kind": "trace",
     "params": {
       "source": "receipt",
-      "backdrop_path": "res://assets/interaction/notebook.jpg",
-      "font_path": "res://assets/fonts/NanumPenScript-Regular.ttf"
+      "font_path": "res://assets/fonts/NanumPenScript-Regular.ttf",
+      "home_surface": "notebook"
     },
     "echo_of": "story_prologue_goal_trace",
     "readers": [],
@@ -228,7 +228,7 @@
     "kind": "type",
     "params": {
       "source": "result_quote",
-      "backdrop_path": "res://assets/interaction/phone.jpg"
+      "backdrop_path": "res://assets/interaction/transit_phone.jpg"
     },
     "echo_of": "v2_hanbit_offer_message_type",
     "readers": []
@@ -254,15 +254,15 @@
     "id": "arc_year2_close_trace",
     "event_id": "arc_year2_close",
     "month": 24,
-    "hook": "result_start",
+    "hook": "after_result",
     "choices": [
       1
     ],
     "kind": "trace",
     "params": {
       "source": "receipt",
-      "backdrop_path": "res://assets/interaction/notebook.jpg",
-      "font_path": "res://assets/fonts/NanumPenScript-Regular.ttf"
+      "font_path": "res://assets/fonts/NanumPenScript-Regular.ttf",
+      "home_surface": "notebook"
     },
     "echo_of": "arc_year1_close_trace",
     "readers": []
@@ -280,7 +280,7 @@
       "read_flag": "player_pin",
       "mode": "transfer",
       "wrong_reply_key": "hands_on.pin.jaehyuk.wrong",
-      "backdrop_path": "res://assets/interaction/bank_keypad.jpg"
+      "backdrop_path": "res://assets/interaction/lounge_pin.jpg"
     },
     "echo_of": "arc_temptation_01_pin",
     "readers": []
@@ -293,12 +293,12 @@
     "choices": [],
     "kind": "feed",
     "params": {
-      "backdrop_path": "res://assets/interaction/phone.jpg",
       "images": [
         "res://assets/interaction/feed_jaehyuk_profile.jpg",
         "res://assets/interaction/feed_jaehyuk_watch.jpg"
       ],
-      "delete": false
+      "delete": false,
+      "home_surface": "phone"
     },
     "echo_of": "arc_jaehyuk_01_reunion_feed",
     "readers": []
@@ -314,7 +314,7 @@
     "kind": "type",
     "params": {
       "source": "result_quote",
-      "backdrop_path": "res://assets/interaction/phone.jpg"
+      "backdrop_path": "res://assets/interaction/street_phone.jpg"
     },
     "echo_of": "arc_father_medication_type",
     "readers": []
@@ -323,7 +323,7 @@
     "id": "arc_year3_close_trace",
     "event_id": "arc_year3_close",
     "month": 36,
-    "hook": "result_start",
+    "hook": "after_result",
     "choices": [
       0,
       1,
@@ -332,8 +332,8 @@
     "kind": "trace",
     "params": {
       "source": "receipt",
-      "backdrop_path": "res://assets/interaction/notebook.jpg",
-      "font_path": "res://assets/fonts/NanumPenScript-Regular.ttf"
+      "font_path": "res://assets/fonts/NanumPenScript-Regular.ttf",
+      "home_surface": "notebook"
     },
     "echo_of": "arc_year2_close_trace",
     "readers": []
@@ -348,7 +348,7 @@
     ],
     "kind": "sign",
     "params": {
-      "backdrop_path": "res://assets/interaction/signature_form.jpg",
+      "backdrop_path": "res://assets/interaction/signature_review.jpg",
       "font_path": "res://assets/fonts/NanumPenScript-Regular.ttf"
     },
     "echo_of": "arc_temptation_fallout_sign",
@@ -373,15 +373,15 @@
     "id": "arc_year4_close_trace",
     "event_id": "arc_year4_close",
     "month": 48,
-    "hook": "result_start",
+    "hook": "after_result",
     "choices": [
       0
     ],
     "kind": "trace",
     "params": {
       "source": "receipt",
-      "backdrop_path": "res://assets/interaction/notebook.jpg",
-      "font_path": "res://assets/fonts/NanumPenScript-Regular.ttf"
+      "font_path": "res://assets/fonts/NanumPenScript-Regular.ttf",
+      "home_surface": "notebook"
     },
     "echo_of": "arc_year3_close_trace",
     "readers": [],
@@ -399,8 +399,8 @@
     ],
     "kind": "sign",
     "params": {
-      "backdrop_path": "res://assets/interaction/signature_form.jpg",
-      "font_path": "res://assets/fonts/NanumPenScript-Regular.ttf"
+      "font_path": "res://assets/fonts/NanumPenScript-Regular.ttf",
+      "home_surface": "signature_electronic"
     },
     "echo_of": "arc_y4_borrowed_name_sign",
     "readers": []
@@ -416,7 +416,7 @@
     ],
     "kind": "sign",
     "params": {
-      "backdrop_path": "res://assets/interaction/signature_form.jpg",
+      "backdrop_path": "res://assets/interaction/signature_intake.jpg",
       "font_path": "res://assets/fonts/NanumPenScript-Regular.ttf"
     },
     "echo_of": "arc_y5_jaehyuk_guarantee_decision_reference_sign",
@@ -435,7 +435,7 @@
       "read_flag": "player_pin",
       "mode": "transfer",
       "wrong_reply_key": "hands_on.pin.bank.error",
-      "backdrop_path": "res://assets/interaction/bank_keypad.jpg"
+      "backdrop_path": "res://assets/interaction/broker_pin.jpg"
     },
     "echo_of": "arc_jaehyuk_03_pitch_pin",
     "readers": [],
@@ -456,14 +456,17 @@
     "kind": "trace",
     "params": {
       "source": "net_assets",
-      "backdrop_path": "res://assets/interaction/notebook.jpg",
-      "font_path": "res://assets/fonts/NanumPenScript-Regular.ttf"
+      "font_path": "res://assets/fonts/NanumPenScript-Regular.ttf",
+      "home_surface": "notebook"
     },
     "echo_of": "arc_year4_close_trace",
     "readers": [],
     "variants": [
       "arc_final_countdown_property_not_executed"
-    ]
+    ],
+    "event_backdrops": {
+      "arc_final_countdown_property_not_executed": "res://assets/backgrounds/gangnam_boulevard_final_notebook_v1.png"
+    }
   },
   {
     "id": "arc_final_countdown_property_self_executed_trace",
@@ -477,8 +480,8 @@
     "kind": "trace",
     "params": {
       "source": "net_assets",
-      "backdrop_path": "res://assets/interaction/notebook.jpg",
-      "font_path": "res://assets/fonts/NanumPenScript-Regular.ttf"
+      "font_path": "res://assets/fonts/NanumPenScript-Regular.ttf",
+      "home_surface": "notebook"
     },
     "echo_of": "arc_year4_close_trace",
     "readers": [],
@@ -500,8 +503,8 @@
     "kind": "trace",
     "params": {
       "source": "net_assets",
-      "backdrop_path": "res://assets/interaction/notebook.jpg",
-      "font_path": "res://assets/fonts/NanumPenScript-Regular.ttf"
+      "font_path": "res://assets/fonts/NanumPenScript-Regular.ttf",
+      "home_surface": "notebook"
     },
     "echo_of": "arc_year4_close_trace",
     "readers": [],
@@ -520,7 +523,7 @@
     "kind": "type",
     "params": {
       "source": "result_quote",
-      "backdrop_path": "res://assets/interaction/phone.jpg"
+      "home_surface": "phone"
     },
     "echo_of": "arc_y3_cost_of_knowing_type",
     "readers": []

@@ -17,9 +17,9 @@
 | 병원 | M24 · `arc_father_04_visit_hold` | 선택 전 · 0, 1, 2 | `hospital` → [`hospital`](../../assets/backgrounds/hospital_corridor.png) | 창원 성심병원 301호 앞 복도에서 문을 열기 직전. 기존 장면 유지. |
 | 빗길 | M02 · `arc_temptation_fallout_hold` | 선택 전 · 전체 | `street_rainy` → [`street_rainy`](../../assets/backgrounds/seoul_rainy_street.png) | 은행에서 걸려온 전화. 길게 누를 때는 아직 길 위다. |
 | 상환 창구 | M01 · `story_last_payment_wait_pin` | 결과 후 · 전체 | `community_center` → [`community_center`](../../assets/backgrounds/demo_presence/community_center.jpg) | 147번이 4번 창구로 불린 직후. 현재 본편이 보여 주는 대기실의 창구 상판을 따른다. 은행 대출 상담실과 비교 필요. |
-| 야외 연말 | M24 · `arc_year2_close_trace` | 결과를 다 읽은 뒤 · 1 | `year2_winter_street_night` → [`year2_winter_street_night`](../../assets/backgrounds/year2_winter_last_night.png) | 귀갓길에 명세표를 전봇대에 받쳐 쓴다. 집 수첩을 보이려면 결과가 끝난 뒤 귀가 컷으로 잇는다. |
-| 야외 연말 | M36 · `arc_year3_close_trace` | 결과를 다 읽은 뒤 · 0, 1, 2 | `year3_hangang_winter_night` → [`year3_hangang_winter_night`](../../assets/backgrounds/year3_hangang_winter_night.png) | 선택 0·2는 난간의 휴대폰, 1은 인근 편의점 출력물이다. 공통 집 수첩은 각 행동을 읽은 뒤 귀가 컷으로 잇는다. |
-| 야외 연말 | M48 · `arc_year4_close_trace`<br>`arc_year4_close_father_passed` | 결과를 다 읽은 뒤 · 0 | `year4_winter_rooftop` → [`year4_winter_rooftop`](../../assets/backgrounds/year4_winter_rooftop.png) | 두 판본 모두 옥상 난간에서 바람에 들리는 종이를 누른다. 옥상 결과가 끝나면 집 수첩으로 전환한다. |
+| 야외 연말 | M24 · `arc_year2_close_trace` | 결과를 다 읽은 뒤 · 1 | `year2_winter_street_night` → [`year2_winter_street_night`](../../assets/backgrounds/year2_winter_last_night.png) → 현재 집 책상(아래 6종) | 귀갓길에 명세표를 전봇대에 받쳐 쓴다. 명세표를 쓴 결과가 끝난 뒤 귀가해 수첩을 편다. |
+| 야외 연말 | M36 · `arc_year3_close_trace` | 결과를 다 읽은 뒤 · 0, 1, 2 | `year3_hangang_winter_night` → [`year3_hangang_winter_night`](../../assets/backgrounds/year3_hangang_winter_night.png) → 현재 집 책상(아래 6종) | 선택 0·2는 난간의 휴대폰, 1은 인근 편의점 출력물이다. 공통 집 수첩은 각 행동을 읽은 뒤 귀가 컷으로 잇는다. |
+| 야외 연말 | M48 · `arc_year4_close_trace`<br>`arc_year4_close_father_passed` | 결과를 다 읽은 뒤 · 0 | `year4_winter_rooftop` → [`year4_winter_rooftop`](../../assets/backgrounds/year4_winter_rooftop.png) → 현재 집 책상(아래 6종) | 두 판본 모두 옥상 난간에서 바람에 들리는 종이를 누른다. 옥상 결과가 끝나면 집 수첩으로 전환한다. |
 | 은행 창구 | M02 · `arc_temptation_fallout_sign` | 결과 첫 문단 · 0 | `street_rainy` → [`bank_service_counter_rainy_day`](../../assets/backgrounds/bank_service_counter_rainy_day.png) | 반환에 동의한 선택 0의 첫 문단. 젖은 신분증을 창구에 내고 서명한다. |
 | 접수 창구 | M57 · `arc_y5_name_on_line_daeun_routed_sign` | 결과 첫 문단 · 1, 3 | `finale_intake_blue_pen` → [`finale_intake_blue_pen`](../../assets/backgrounds/finale_intake_blue_pen_v1.png) | 제한 접수·단독 접수 문서에 짧은 줄이 달린 펜으로 서명한다. |
 | 중개사무소 | M59 · `arc_y5_contract_execution_property_pin`<br>`arc_y5_contract_execution_property_jiyeon_filing` | 결과 첫 문단 · 0 | `realestate_office` → [`realestate_office`](../../assets/backgrounds/realestate_office.png) | 두 판본 모두 중개사의 프린터와 계약서 앞에서 자기 계좌의 계약금만 이체한다. |
@@ -57,3 +57,12 @@
 - M60 매수 미실행 판본은 강남대로의 수첩을 직접 보여 준다. 같은 행에 묶여 있어도 집에서 쓰는 기본 판본과 구분한다.
 
 [손조작 등록부](../../content/meta/hands_on_beats.json) · [장소 원화와 주거 해석](../../autoloads/ImageRegistry.gd) · [결혼·이혼 표현 상태](../../autoloads/GameState.gd) · [결과 문단별 장소 전환](../../scenes/StoryMode.gd)
+
+
+## Codex 의견 (2026-12-03)
+
+[장소 원화 · 손조작 삽화 · 실제 화면 비교 PDF](ORDER-844-location-comparison.pdf). 1–4쪽은 장소가 고정된 12개 화면, 5–10쪽은 그때 사는 집 여섯 곳의 수첩·휴대폰·전자서명이다. 11쪽에는 SNS 사진 4장의 약한 보정 전후, 12쪽에는 골목·한강·옥상에서 결과의 마지막 문단을 읽고 귀가하는 세 장면의 연속 캡처를 담았다.
+
+30개 등록 행에서 등장하는 근접 화면은 장소별 JPG 29장과 매수 미실행 판본의 기존 강남대로 원화 1장이다. 결과 전후는 한국어 1280×800에서 재생했다. 장소별 평균 채도·겉보기 색온도 검사 30쌍이 통과했고, 과채도·난색 시료는 각각 실패했다. 5언어 패드·마우스 손조작 재생 500건을 확인했다. 연말 세 사건을 따로 60회 더 재생해 선택 분기와 마지막 문단 뒤 수첩이 열리는 순서를 확인했다. 패드 입력은 Godot에 주입했다.
+
+Claude 검토 요청. 같은 장소를 가까이 찍은 것으로 읽히는지 상판의 결, 창 위치, 실내광과 그레인을 대조해 주면 된다. 원룸·빌라와 전세·강남 아파트는 각각 같은 원경에서 서로 다른 탁자를 잡았다. M01 상환은 현재 장면의 4번 창구를 사용했다. 화풍 최종 판정은 열려 있다.
