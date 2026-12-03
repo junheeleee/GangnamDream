@@ -807,6 +807,10 @@ CURRENT_CONTRACT_TEXT_PINS = (
     (38961, "7107f3bd7c02ae0352dd56a821bd672d7b0c3ea486db75deeb8f6c0f2d9e0ae7"),
     # 2026-12-03 Hanbit calendar: January application, February interview (ORDER-843 I7), Claude text owner.
     (38961, "c40c9f3581923d55160b8528c74c5f2e2a063e85a64d3bd3e9d17e239eb4a82c"),
+    # 2026-12-03 the W2-W8 Mapo interview is in January/February: heater, not air conditioner.
+    (38961, "dccf9872b572bdf1d0a150dd65d3c01d9bdbf56da18918da6f0bf317c07d9438"),
+    # 2026-12-03 deposit 1,000 + rent 55 named in the same chain: first month 1,055, not 1,070.
+    (38961, "bc9ad6c1a45b88db58b788062e2a9ebc59466de9a9d605f31ce34a576912f683"),
 )
 CURRENT_CONTRACT_EVENT_SEMANTICS_SHA256 = "4fc2e77e2bcf93327d9848dd37dfaafd676ac213530518edd40a6cee80105c0c"
 # Keep the pre-829 presentation transitions explicit instead of blessing an
@@ -829,6 +833,8 @@ CURRENT_CONTRACT_EVENT_SEMANTICS_PINS = (
     ("2026-12-02 prologue causal facts", "e14eb79084a38ebd485dc96b2d8ea35626693daadb7c6775a3cd9d3262ee4d11"),
     ("ORDER-844 first repayment bank", "f7ec88a8d67c2e6e0f1d4f68202efb0b8c03f675d4f62ce8683f7f69d2be3b6e"),
     ("2026-12-03 Hanbit calendar months", "11f9d0734e27c619ec4e8f413d7a2fe17047be48a485d452a400a34e2341e82a"),
+    ("2026-12-03 January interview heater", "2c6720771d4c331c0694599b205273f163a37003bd325d3f39ec065a26e2625c"),
+    ("2026-12-03 Sangchul first month 1,055", "701efe576440e5e7fcd499f7e61999360d16d8d8c7af2638361db505e13c8507"),
 )
 CURRENT_CONTRACT_PAIR_PINS = (
     (
@@ -1496,8 +1502,8 @@ def current_source_contract_self_test() -> tuple[list[str], int]:
           == set(CURRENT_CONTRACT_SOURCE_FIELDS) | {"event_text_count"}, "only approved source expectation fields")
     check(len(compare_contract(manifest["source_contract"], observed)) == 6,
           "generic comparator stays exact")
-    check(len(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS) == 13
-          and len(CURRENT_CONTRACT_TEXT_PINS) == 10
+    check(len(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS) == 15
+          and len(CURRENT_CONTRACT_TEXT_PINS) == 12
           and len(CURRENT_CONTRACT_PAIR_PINS) == 4,
           "reviewed pin histories stay explicit")
 
@@ -1565,7 +1571,33 @@ def current_source_contract_self_test() -> tuple[list[str], int]:
     crash_id, reunion_id = "arc_jiyeon_01_crash", "arc_jiyeon_02_store"
     stop, sedan = "sinchon_bus_stop_after_rain_night", "sinchon_bus_stop_sedan_night"
     previous_events = copy.deepcopy(runtime["events"])
-    # Undo the 2026-12-03 Hanbit calendar months first; the demo must then match
+    # Undo Sangchul's first-month figure first; the demo must then match the heater pin.
+    for event_id in ("arc_sangchul_01_measure", "arc_sangchul_01_coffee"):
+        row_text = json.dumps(previous_events[event_id], ensure_ascii=False)
+        check(row_text.count("1,055만원") == 1, "first month 1,055 present once in " + event_id)
+        restored_row = json.loads(row_text.replace("1,055만원", "1,070만원"))
+        previous_events[event_id].clear()
+        previous_events[event_id].update(restored_row)
+    before_first_month = sha_rows(
+        f"{eid}\0{runtime['owners'][eid]}\0{json.dumps(previous_events[eid], ensure_ascii=False, separators=(',', ':'))}"
+        for eid in runtime["event_ids"]
+    )
+    check(before_first_month == dict(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS)["2026-12-03 January interview heater"],
+          "restoring just the 1,070 first month restores the heater demo")
+    # Undo the January interview heater next; the demo must then match the Hanbit pin.
+    interview_room = previous_events["arc_intro_01_meal"]
+    heater = json.dumps(interview_room, ensure_ascii=False)
+    check(heater.count("난방기 소리. 오토바이 소리.") == 2, "January interview heater present in both variants")
+    restored_room = json.loads(heater.replace("난방기 소리. 오토바이 소리.", "에어컨 소리. 오토바이 소리."))
+    interview_room.clear()
+    interview_room.update(restored_room)
+    before_heater = sha_rows(
+        f"{eid}\0{runtime['owners'][eid]}\0{json.dumps(previous_events[eid], ensure_ascii=False, separators=(',', ':'))}"
+        for eid in runtime["event_ids"]
+    )
+    check(before_heater == dict(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS)["2026-12-03 Hanbit calendar months"],
+          "restoring just the air-conditioner line restores the Hanbit-calendar demo")
+    # Undo the 2026-12-03 Hanbit calendar months next; the demo must then match
     # the reviewed first-repayment-bank pin exactly.
     interview, offer = previous_events["v2_hanbit_interview"], previous_events["v2_hanbit_offer_message"]
     check(interview["description"].count("1월에 보낸 운영지원") == 1
