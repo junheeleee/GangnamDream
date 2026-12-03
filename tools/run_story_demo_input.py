@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run the public M01–M06 demo with raw keyboard or controller events."""
+"""Run the public M01–M06 demo with raw keyboard, controller or mouse events."""
 import argparse
 import os
 from pathlib import Path
@@ -9,7 +9,7 @@ import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
 parser = argparse.ArgumentParser(description=__doc__)
-parser.add_argument("device", choices=("pad", "keyboard"))
+parser.add_argument("device", choices=("pad", "keyboard", "mouse"))
 parser.add_argument("--cafe", choices=("peek", "resume", "leave"), default="peek")
 parser.add_argument("--language", choices=("ko", "en", "ja", "zh-CN", "zh-TW"))
 parser.add_argument("--executable", default=os.environ.get("GODOT", "godot"))
