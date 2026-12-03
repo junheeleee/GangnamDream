@@ -897,7 +897,7 @@ func _check_hanbit_offer_choices() -> void:
 						== "한빛유통 물류센터 운영지원 계약직" \
 					and str(GameState.current_job.get(
 						"display_name_en", "")) \
-						== "Hanbit Logistics Operations Support (Contract)",
+						== "Hanbit Distribution Operations Support (Contract)",
 				"Hanbit acceptance lost its exact job, first pay, or role name")
 		else:
 			_expect(str(GameState.current_job.get("id", "")) == "job_01" \
@@ -944,7 +944,7 @@ func _check_hanbit_offer_choices() -> void:
 								== "한빛유통 물류센터 운영지원 계약직"
 						and str(GameState.current_job.get(
 							"display_name_en", "")) \
-								== "Hanbit Logistics Operations Support (Contract)"
+								== "Hanbit Distribution Operations Support (Contract)"
 					)
 				),
 			"Hanbit result choice %d did not survive save/load"

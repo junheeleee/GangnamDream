@@ -3331,7 +3331,7 @@ func _check_actual_weeks_and_terminal_recap() -> void:
 		"base_salary": 2_240_000,
 		"display_name_ko": "한빛유통 물류센터 운영지원 계약직",
 		"display_name_en":
-			"Hanbit Logistics Operations Support (Contract)",
+			"Hanbit Distribution Operations Support (Contract)",
 	}
 	_seed_hanbit_acceptance_receipt()
 	GameState.monthly_income = 2_240_000.0

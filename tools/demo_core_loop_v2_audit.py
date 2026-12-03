@@ -5705,7 +5705,7 @@ def validate_application_outcomes(
             or accepted.get("grant_job_display")
             != {
                 "ko": "한빛유통 물류센터 운영지원 계약직",
-                "en": "Hanbit Logistics Operations Support (Contract)",
+                "en": "Hanbit Distribution Operations Support (Contract)",
             }
             or "flags" in accepted
             or "grant_job" in declined
