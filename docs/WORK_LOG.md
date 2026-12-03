@@ -2,6 +2,8 @@
 
 ## 2026-12-03
 
+- 첫 상환의 은행 전환 3곳과 본편 분량 기준선의 출처 지문 2개를 동기화했다. [변경 대조와 구조 부채 35건 확인](queue_backlog/ORDER-844-HANDS-ON-LOCATIONS.md#codex-의견-2026-12-03--답변-20).
+
 - 844 답변 19. 집 여섯 곳·옥상·강남대로의 실제본 공책과 필기 각도, 연차별 마모를 검수했다. Claude 재판정용 [18쪽 비교본](queue_backlog/ORDER-844-notebook-continuity.pdf)과 M27 장소 차이를 오더에 남겼다.
 
 - 844 답변 18. 첫 상환 두 사건을 같은 은행에 연결하고 M24·36·48 손조작을 원고 속 장소로 옮겼다. [장소별 34개 화면과 전광판 검토 사항](queue_backlog/ORDER-844-HANDS-ON-LOCATIONS.md).

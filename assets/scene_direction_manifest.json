@@ -4263,7 +4263,7 @@
     },
     "story_knee_choice->story_last_payment_wait": {
       "mode": "time_cut",
-      "to_surface": "community_center",
+      "to_surface": "bank_service_counter_rainy_day",
       "audio_policy": "crossfade",
       "reduced_motion": "static_fade",
       "from_surface": "dad_house",
@@ -4293,17 +4293,17 @@
     },
     "story_last_payment_wait->story_last_payment_word": {
       "mode": "same_location",
-      "to_surface": "community_center",
+      "to_surface": "bank_service_counter_rainy_day",
       "audio_policy": "continue",
       "reduced_motion": "static_update",
-      "from_surface": "community_center"
+      "from_surface": "bank_service_counter_rainy_day"
     },
     "story_last_payment_word->story_last_payment_exit": {
       "mode": "explicit_move",
       "to_surface": "street_rainy_bus_stop_wallet",
       "audio_policy": "crossfade",
       "reduced_motion": "static_fade",
-      "from_surface": "community_center",
+      "from_surface": "bank_service_counter_rainy_day",
       "arrival_cue_ko": "정류장 유리로 겨울비가 길게 흘러내렸다",
       "arrival_cue_en": "Winter rain ran down the bus shelter glass"
     },
