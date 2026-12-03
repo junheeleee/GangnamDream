@@ -17,9 +17,9 @@
 | 병원 | M24 · `arc_father_04_visit_hold` | 선택 전 · 0, 1, 2 | `hospital` → [`hospital`](../../assets/backgrounds/hospital_corridor.png) | 창원 성심병원 301호 앞 복도에서 문을 열기 직전. 기존 장면 유지. |
 | 빗길 | M02 · `arc_temptation_fallout_hold` | 선택 전 · 전체 | `street_rainy` → [`street_rainy`](../../assets/backgrounds/seoul_rainy_street.png) | 은행에서 걸려온 전화. 길게 누를 때는 아직 길 위다. |
 | 상환 창구 | M01 · `story_last_payment_wait_pin` | 결과 후 · 전체 | `community_center` → [`community_center`](../../assets/backgrounds/demo_presence/community_center.jpg) | 147번이 4번 창구로 불린 직후. 현재 본편이 보여 주는 대기실의 창구 상판을 따른다. 은행 대출 상담실과 비교 필요. |
-| 야외 연말 | M24 · `arc_year2_close_trace` | 결과 첫 문단 · 1 | `year2_winter_street_night` → [`year2_winter_street_night`](../../assets/backgrounds/year2_winter_last_night.png) | 귀갓길에 명세표를 전봇대에 받쳐 쓴다. 집 수첩을 보이려면 결과가 끝난 뒤 귀가 컷으로 분리해야 한다. |
-| 야외 연말 | M36 · `arc_year3_close_trace` | 결과 첫 문단 · 0, 1, 2 | `year3_hangang_winter_night` → [`year3_hangang_winter_night`](../../assets/backgrounds/year3_hangang_winter_night.png) | 선택 0·2는 난간의 휴대폰, 1은 인근 편의점 출력물이다. 공통 집 수첩은 각 행동 뒤의 귀가 컷이어야 한다. |
-| 야외 연말 | M48 · `arc_year4_close_trace`<br>`arc_year4_close_father_passed` | 결과 첫 문단 · 0 | `year4_winter_rooftop` → [`year4_winter_rooftop`](../../assets/backgrounds/year4_winter_rooftop.png) | 두 판본 모두 옥상 난간에서 바람에 들리는 종이를 누른다. 집 수첩으로 이으면 귀가 전환이 필요하다. |
+| 야외 연말 | M24 · `arc_year2_close_trace` | 결과를 다 읽은 뒤 · 1 | `year2_winter_street_night` → [`year2_winter_street_night`](../../assets/backgrounds/year2_winter_last_night.png) | 귀갓길에 명세표를 전봇대에 받쳐 쓴다. 집 수첩을 보이려면 결과가 끝난 뒤 귀가 컷으로 잇는다. |
+| 야외 연말 | M36 · `arc_year3_close_trace` | 결과를 다 읽은 뒤 · 0, 1, 2 | `year3_hangang_winter_night` → [`year3_hangang_winter_night`](../../assets/backgrounds/year3_hangang_winter_night.png) | 선택 0·2는 난간의 휴대폰, 1은 인근 편의점 출력물이다. 공통 집 수첩은 각 행동을 읽은 뒤 귀가 컷으로 잇는다. |
+| 야외 연말 | M48 · `arc_year4_close_trace`<br>`arc_year4_close_father_passed` | 결과를 다 읽은 뒤 · 0 | `year4_winter_rooftop` → [`year4_winter_rooftop`](../../assets/backgrounds/year4_winter_rooftop.png) | 두 판본 모두 옥상 난간에서 바람에 들리는 종이를 누른다. 옥상 결과가 끝나면 집 수첩으로 전환한다. |
 | 은행 창구 | M02 · `arc_temptation_fallout_sign` | 결과 첫 문단 · 0 | `street_rainy` → [`bank_service_counter_rainy_day`](../../assets/backgrounds/bank_service_counter_rainy_day.png) | 반환에 동의한 선택 0의 첫 문단. 젖은 신분증을 창구에 내고 서명한다. |
 | 접수 창구 | M57 · `arc_y5_name_on_line_daeun_routed_sign` | 결과 첫 문단 · 1, 3 | `finale_intake_blue_pen` → [`finale_intake_blue_pen`](../../assets/backgrounds/finale_intake_blue_pen_v1.png) | 제한 접수·단독 접수 문서에 짧은 줄이 달린 펜으로 서명한다. |
 | 중개사무소 | M59 · `arc_y5_contract_execution_property_pin`<br>`arc_y5_contract_execution_property_jiyeon_filing` | 결과 첫 문단 · 0 | `realestate_office` → [`realestate_office`](../../assets/backgrounds/realestate_office.png) | 두 판본 모두 중개사의 프린터와 계약서 앞에서 자기 계좌의 계약금만 이체한다. |
@@ -43,15 +43,17 @@
 |---|---|---|
 | 다은 결혼 완료, 이혼 전 | [`daeun_newlywed_home`](../../assets/backgrounds/daeun_newlywed_home_night.png) | 경제 주거보다 우선한다. 약혼·교제만으로 고르지 않는다. |
 | 고시원 및 이전 저장의 기본값 | [`goshiwon_room`](../../assets/backgrounds/goshiwon_room.png) | 고시원 책상 |
-| 원룸·빌라 전세 | [`apartment`](../../assets/backgrounds/oneroom_apartment.png) | 본편이 같은 원룸 원화를 사용한다. |
-| 아파트 전세·강남 아파트 | [`gangnam_apartment`](../../assets/backgrounds/gangnam_apartment.png) | 본편이 같은 아파트 원화를 사용한다. |
+| 원룸 | [`apartment`](../../assets/backgrounds/oneroom_apartment.png) | 침대 곁 책상. |
+| 아파트 전세 | [`gangnam_apartment`](../../assets/backgrounds/gangnam_apartment.png) | 창가 탁자. |
+| 빌라 전세 | [원룸 계열 원경](../../assets/backgrounds/oneroom_apartment.png) | 원룸과 같은 원경을 쓰지만 낮은 거실 탁자를 잡은 별도 삽화를 사용한다. |
+| 강남 아파트 | [아파트 계열 원경](../../assets/backgrounds/gangnam_apartment.png) | 아파트 전세와 같은 원경을 쓰지만 소파 앞 돌 상판을 잡아 별도 삽화로 구분한다. |
 
 다은과 이혼한 저장은 경제 주거로 돌아간다. 지연 신혼집 원화는 별도 사건에 있다. 현재 집 해석기는 지연과의 관계만으로 해당 원화를 선택하지 않는다. 장소가 정해진 예전 회상과 고시원 프롤로그에는 현재 주거를 소급하지 않는다.
 
-## 판정이 필요한 경계
+## 제작 결정과 대조할 경계
 
 - 첫 상환 원고의 배경 키는 `community_center`다. 요청에 든 `bank_loan_counter_day`는 본편에서 별도 대출 창구를 가리킨다. 방 전체와 손조작이 같은 창구를 가리키도록 함께 대조한다.
-- M24·M36·M48 결과 첫 문단의 행위와 집에서 쓰는 연말 수첩은 장소와 시각이 다르다. 원래 야외 행위와 집 수첩 사이에 귀가 컷을 넣는 방법, 야외 행위에 맞는 삽화만 두는 방법은 서로 다른 연출이다.
+- M24·M36·M48 결과 첫 문단의 행위와 집에서 쓰는 연말 수첩은 장소와 시각이 다르다. 사용자 확정에 따라 야외 행동의 결과를 끝까지 읽은 뒤 현재 집으로 전환하고 수첩을 편다. M01 공책과 구분해 그때의 주거를 해석한다.
 - M60 매수 미실행 판본은 강남대로의 수첩을 직접 보여 준다. 같은 행에 묶여 있어도 집에서 쓰는 기본 판본과 구분한다.
 
 [손조작 등록부](../../content/meta/hands_on_beats.json) · [장소 원화와 주거 해석](../../autoloads/ImageRegistry.gd) · [결혼·이혼 표현 상태](../../autoloads/GameState.gd) · [결과 문단별 장소 전환](../../scenes/StoryMode.gd)
