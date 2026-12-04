@@ -104,11 +104,11 @@
     "choices": [
       {
         "text": "Tell no one. Walk to the convenience store and buy something expensive.",
-        "result_text": "Telling anyone would mean explaining only the number. {name} pocketed his phone and went down to the convenience store. He chose the 15,000-won ice cream he usually passed over.\n\nBack home, cold mist clung to his fingers as he opened it. The first bite was too sweet. From the second, it tasted like ordinary ice cream.\n\nHe liked that no one knew what he was celebrating. Long after it was gone, the wooden stick remained in his hand."
+        "result_text": "Telling anyone would mean explaining only the number. {name} pocketed his phone and went down to the convenience store. He chose the 15,000-won ice cream he usually passed over.\n\nBack home, cold mist clung to his fingers as he opened it. The first bite was too sweet. From the second, it tasted like ordinary ice cream.\n\nNo one knew what he was celebrating. He couldn't throw the stick away, so he slipped it between the pages of his notebook."
       },
       {
         "text": "Call his father.",
-        "result_text": "Even after calling, {name} did not give the amount. \"Things have been going pretty well lately.\"\n\nHis father was quiet for a moment. \"That's good. I'm glad.\" He offered neither congratulations nor warnings. Instead he asked whether {name} had eaten.\n\nAfter the call, he opened the figures again. The value hadn't changed, but it felt a little less like a number he held alone."
+        "result_text": "Even after calling, {name} did not give the amount. \"Things have been going pretty well lately.\"\n\nHis father was quiet for a moment. \"That's good. I'm glad.\" He offered neither congratulations nor warnings. Instead he asked whether {name} had eaten.\n\nAfter the call, he opened the figures again. The number hadn't changed. At the top of the screen, the notification still read 'Call ended · Dad.'"
       },
       {
         "text": "Write 500 million won in the notebook",
@@ -421,11 +421,11 @@
       },
       {
         "text": "\"I have something I need to do now.\"",
-        "result_text": "\"Something has come up that I need to do now.\"\n\nHis manager looked ready to ask more, but only nodded. On the last day, clearing the desk exposed two pens, a ring from his mug, and a line in the dust where the cable had rested.\n\n{name} wiped the marks away. A place he had occupied every day for months became, in minutes, a place where no one had been. The company would smooth over his absence just as quickly."
+        "result_text": "\"Something has come up that I need to do now.\"\n\nHis manager looked ready to ask more, but only nodded. On the last day, clearing the desk exposed two pens, a ring from his mug, and a line in the dust where the cable had rested.\n\n{name} wiped the marks away. A place he had occupied every day for months became, in minutes, a place where no one had been. As he dropped the wipe in the bin, a messenger alert chimed on the next monitor. It wasn't his name."
       },
       {
-        "text": "Said nothing. Just stamped the form.",
-        "result_text": "He stamped the form without explaining. His manager's expression hardened. {name} knew he should say one more thing, but feared that opening his mouth would loosen the decision.\n\nHe left his employee badge on the desk. In the elevator mirror, the collar of his shirt still bore the faint mark of its lanyard.\n\nThe office lights narrowed as the doors closed. By the ground floor, he was no longer an employee. The loss of belonging arrived before freedom did."
+        "text": "Say nothing. Set down the ID badge.",
+        "result_text": "{name} said nothing more. The team leader's face hardened. He knew he owed one more sentence, but if he opened his mouth, his resolve might give.\n\n{name} left his ID badge on the desk and walked out. In the elevator mirror, his shirt collar showed only the mark of the lanyard.\n\nThe office lights narrowed as the doors closed. At the ground-floor gate, his hand searched his pocket and came out empty. He walked out through the visitors' lane."
       }
     ]
   },

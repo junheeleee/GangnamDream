@@ -1211,17 +1211,17 @@
     "choices": [
       {
         "text": "Put in earplugs",
-        "result_text": "{name} pushed the earplugs in. The crying did not vanish; it moved outside with the hum of the fridge. Soon he could hear only his own muffled heartbeat.\n\nTelling himself it was none of his business might let him sleep. He pulled up the blanket without deciding whether this was self-protection or practice at erasing someone else's pain.",
+        "result_text": "{name} pushed the earplugs in. The crying did not vanish; it moved outside with the hum of the fridge. Soon he could hear only his own muffled heartbeat.\n\nTelling himself it was none of his business might let him sleep. He closed his eyes and the room went quiet. The earplugs swelled in his ears until they sealed the last gap. {name} pulled up the blanket.",
         "bridge_summary": "With the earplugs in, the next room vanished and only his own heartbeat remained."
       },
       {
         "text": "Knock on the wall",
-        "result_text": "{name} tapped twice with his knuckle. The crying stopped. He asked, \"Are you all right?\" After a long pause, a very small \"Yes\" came back.\n\nBoth of them probably knew it was not true. He asked nothing more. That night {name} fell asleep facing the wall.",
+        "result_text": "{name} tapped twice with his knuckle. The crying stopped. He asked, \"Are you all right?\" After a long pause, a very small \"Yes\" came back.\n\nEven from this side of the wall, he could hear that the answer was not true. He asked nothing more. That night {name} fell asleep facing the wall.",
         "bridge_summary": "Two knocks brought back a tiny 'Yes.' For a moment, the thin wall felt like a connection."
       },
       {
         "text": "Lie awake staring at the ceiling until the crying stops",
-        "result_text": "{name} stared at the ceiling without speaking. The sobs weakened, then returned. Unable to sleep, he crossed the same hour beside them.\n\nHow many people in this building slept easily? The thought was sad, yet carried a strange warmth. They could not save one another, but at least no one was crossing this night entirely alone.",
+        "result_text": "{name} stared at the ceiling without speaking. The sobs weakened, then returned. Unable to sleep, he crossed the same hour beside them.\n\nAt the end of the corridor, another door opened once and closed. Someone's slippers shuffled to the bathroom and back. {name} watched the ceiling until the footsteps faded. The crying stopped only when the window turned gray.",
         "bridge_summary": "He said nothing, but neither person crossed the sleepless hour entirely alone."
       }
     ]
