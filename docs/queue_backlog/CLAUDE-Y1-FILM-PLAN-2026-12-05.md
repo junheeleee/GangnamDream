@@ -124,3 +124,22 @@ M10 `arc_y1_new_room_first_month`는 편성돼 있으나(`MainGame` W37) 고시�
 **원고 판정(Claude, 12-05):** `arc_y1_daeun_second_crossing`, `arc_y1_jiyeon_second_crossing`, `arc_y1_hyunsu_relationship_reentry`, `arc_y1_sangchul_open_door`, `arc_y1_jaehyuk_open_door`, `arc_y1_close_hyunsu_call`을 읽었다. 활성화 가능 수준이다. 구체 시각·사물·비용(놓친 근무 명단, 마감된 상하차 대기)이 있고, 상대가 고유하게 반응하며, 선택이 닫는 길이 분명하다. 활성화 전에 5언어 연속성(호칭·시점·현재 집 조건)을 다시 확인한다.
 
 **절정 재정의(§3 갱신):** 새 절정 장면을 쓰지 않는다. M11의 '빠른 문' 4장면(`arc_y1_*_open_door`, `_none`)이 1년차의 현재 시점 결정이다. 세 사람(상철·재혁·현재 일터)의 약속 시각이 한 저녁에 겹쳐 하나만 고르게 되어 있다. 이것을 W45~W46으로 옮겨 절정으로 쓴다. 이어서 W47에 M01 첫 선의 회수(`callback_escaped_dirty_trace` 등)를 두고, W48에 `arc_year1_close`(닫는 그림) → 끝 카드를 둔다. 문을 고른 대가의 두 번째 청구는 이미 2년차 `arc_y2_open_door_cost`가 읽는다. 1년차의 결정이 2년차로 넘어가는 다리도 이미 있다. 신규 원고는 끝 카드 문구와 연결 문장 정도로 줄어든다.
+
+## 8. 사용자 승인(12-05)과 실행 지시
+
+사용자: "1 켜고 앞당거 2 쉼표넣어 3원화재보정". §7 비트 활성화와 재회 앞당김, 쉼표 장면, 원화 재보정 2건을 모두 승인했다.
+
+**Codex 실행 순서** (항목마다 표적 검사 → 커밋 → main 푸시 → WORK_LOG 한 줄. main CI 빨강이 다음 항목보다 먼저다.)
+
+1. **1년차 비트 활성화.** `event_lifecycle.json`의 `author_only`에서 §7 표 10개(`arc_y1_daeun_second_crossing`, `arc_y1_jiyeon_second_crossing`, `arc_y1_hyunsu_relationship_reentry`, `arc_y1_jiyeon_relationship_reentry`, `arc_y1_relationship_reentry_none`, `arc_y1_sangchul_open_door`, `arc_y1_jaehyuk_open_door`, `arc_y1_current_route_open_door`, `arc_y1_open_door_none`, `arc_y1_close_hyunsu_call`)를 빼고 실제 진입 계약을 연결한다. 사건의 기존 선행 조건(플레이어의 먼저 연락, 첫 만남 사실, 현재 집)은 바꾸지 않는다.
+2. **편성(영화 설계 §3·§6·§7).**
+   - 재회는 첫 만남 2~4주 뒤로 둔다. 현수 2회차 `arc_hyunsu_night_talk`는 W12 근처로, 다은 재회는 W19~20, 지연 재회는 W24 근처로 잡는다.
+   - M09는 재진입 비트다.
+   - '빠른 문' 4장면은 W45~46 절정으로 둔다. W47은 M01 첫 선 회수(`callback_escaped_dirty_trace` 등, 수락 경로는 기존 회수 사건), W48은 `arc_year1_close` → `arc_y1_close_hyunsu_call`(조건 맞을 때) → 끝 카드다.
+   - 달을 고정한 별도 스케줄러는 만들지 않고 `FullStoryFlow`·`MainGame` 기존 라우팅에 넣는다.
+3. **쉼표 장면 7개 + 냉장고 회수 문단.** [CLAUDE-DEMO-BREATHERS §5](CLAUDE-DEMO-BREATHERS-2026-12-05.md)의 5언어 원고를 그대로 넣는다. 선택 없는 장면으로 만들고, 효과·플래그는 없다.
+4. **이사 미관측 조사와 M10 대체.** 3정책에서 `arc_housing_new_life`가 안 나온 원인을 보고한다. 고시원 잔류 경로의 M10에는 쉼표 M10(정류장)만 남는지 확인한다.
+5. **원화 재보정 2건.** `hangang_riverside_walk`는 채도·청색을 대폭 낮춘다. `pojangmacha`는 주황 색상을 유지하고 채도만 낮춘다. 구도는 바꾸지 않는다. 앞뒤 장면과 비교 캡처를 남긴다. `seoul_rainy_street`·`penthouse_view`는 수치만 다시 보고한다.
+6. **`health_sleep_debt` 배경 결함.** 병원 복도를 원고 장소(현재 집 아침)로 바꾼다.
+7. **재측정.** 3정책 W1~W48에서 월별 장면 수·모형 분, 인물 첫/두 번째 등장 간격, 1년 총 모형 분을 [준비도 보고서](../queue_archive/DEMO-Y1-READINESS.md) 형식으로 다시 낸다.
+8. **하지 말 것.** 데모 종료 지점(W24 → W48) 변경과 RC 빌드는 재측정을 Claude가 판정한 뒤에 한다. 사건 본문(`content/events*/`)의 문장 수정이 필요하면 DEMO_FIXLOG에 "Claude 원고 필요"로 남긴다.
