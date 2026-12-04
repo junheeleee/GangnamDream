@@ -170,4 +170,4 @@ Codex 의견 [§18~21 인계](../queue_backlog/ORDER-844-HANDS-ON-LOCATIONS.md)
 
 [§25·26 지연·창업 실측](../queue_archive/ORDER-844-M55-STARTUP.md).
 
-- [~] §17 한빛 편성 공유 · FullStoryFlow/MainGame/체험판·검증.
+- [x] §17 [한빛 채용·급여·전후 각 1,000판](../queue_archive/ORDER-844-HANBIT.md).
