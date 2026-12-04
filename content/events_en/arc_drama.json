@@ -109,7 +109,7 @@
     },
     "choices": [
       {
-        "text": "Raise his glass",
+        "text": "Raise the glass",
         "text_if_moral": {
           "black": "Raise the glass. Take it as proof that this world has accepted him",
           "white": "Raise the glass. Buy time instead of answering"
@@ -125,7 +125,7 @@
         "result_text": "Sangchul looked at him for a moment.\n\"You don't know? Or you're asking even though you do?\"\n\n{name} did not answer. He glanced toward the opening of the food tent, and the phone on the table buzzed again. A hospital ward number appeared on the lock screen."
       },
       {
-        "text": "(He wanted to deny it)",
+        "text": "\"I'm a bit different.\"",
         "text_if_moral": {
           "black": "(Deny it. Tell himself he has not crossed the line yet)",
           "white": "(Deny it. He wanted to stop becoming like Sangchul)"
@@ -285,17 +285,17 @@
     "description": "The final page of Jaehyuk's guarantee agreement held an empty signature line.\n\nFather's downfall must have begun with a blank like this: goodwill, fear, and pride compressed into one line that would later be called debt.\n\nThree things remained on the screen: a sentence that refused, a question that kept the conversation alive, and the silence of pretending not to have read it. This time, {name} had to answer.",
     "choices": [
       {
-        "text": "\"No.\" (Refuse him outright.)",
-        "result_text": "\"No.\" {name} kept it short. Any longer and he might waver.\nA silence. Jaehyuk answered, \"...Okay.\" That was all. No anger, no resentment. That made it linger longer.\n\n{name} set the phone on the table and thought of Father.\nFather must have had this moment too: the instant when refusing a friend's request felt like becoming a bad person. Father could not refuse. {name} did."
+        "text": "\"No.\"",
+        "result_text": "\"No.\" {name} sent only that. One more line and he might waver inside it.\nLong after the read receipt appeared, Jaehyuk answered: \"...Okay.\" No anger, no resentment. The word sat at the bottom of the chat for a long time.\n\n{name} laid the phone face down on the table. Father must have had an evening like this, an evening when refusing a friend felt like becoming a bad person. Father signed that evening. {name} turned the phone over."
       },
       {
-        "text": "\"What's the amount?\" (Hear him out.)",
-        "result_text": "\"What's the amount?\" {name} decided to hear him out.\nJaehyuk explained. The unease never left. Was he hiding something again, or was this one really sound? {name} could not tell.\n\nIn the end, {name} signed. Refusing to trust an old friend felt like its own kind of wrong.\nFather's face crossed his mind as he wrote his name. Father must have held out his hand just like this. Wanting to believe.",
+        "text": "\"What's the amount?\"",
+        "result_text": "\"What's the amount?\" {name} decided to hear him out.\nJaehyuk sent the amount and the terms. Reading them, {name} kept counting the gaps between the sentences. Was something being left out again, or was this one really sound? He never could tell.\n\nIn the end he traced his name across the signature line on the PDF's last page. Becoming someone who could not trust an old friend felt worse.\nBefore the stroke was finished, Father's hand came to mind. That hand must have opened first, just like this. Wanting to believe.",
         "foreshadow": "Maybe Jaehyuk wasn’t so wrong. Gangnam needed people like him, he told himself."
       },
       {
-        "text": "(Close the message and pretend not to have read it.)",
-        "result_text": "{name} closed the message as if he had never read it and opened another app.\nIt was practical. He did not want to be entangled with Jaehyuk again. Ignore it once, and it might pass quietly.\n\nBut on the day Father signed, someone must have contacted him exactly this way: bright, urgent, familiar.\n{name} watched the dark phone screen. Looking away was not the same as refusing. He could not decide which was more cowardly."
+        "text": "Close the message as if unread",
+        "result_text": "{name} closed the message as if he had never read it and opened another app.\nHe did not want to get tangled up with Jaehyuk again. Look away this once, and it would pass.\n\nOn the day Father signed, someone must have reached out to him exactly like this: bright, urgent, familiar.\nOver the other app, the messenger icon kept its small red 1. It was neither a refusal nor a yes. {name} never tapped it."
       }
     ]
   },
@@ -485,7 +485,7 @@
       {
         "text": "\"To prove that I wasn't wrong.\"",
         "text_if_moral": {"black": "\"To prove it. So no one can dismiss me again.\"", "white": "\"To prove that I did not break.\""},
-        "result_text": "That was the most honest answer. To someone, or perhaps to nothing at all, he had wanted to say, 'I wasn't wrong.'\n\nThere was nothing wrong with wanting to prove yourself. {name} simply could not yet say exactly who that proof was for."
+        "result_text": "That answer came first.\nTo someone, or perhaps to nothing at all, he had wanted to say, 'I wasn't wrong.'\n\n{name} woke the assets screen again. The number had not changed. He tried to picture the face he wanted to show it to, but the faces had not yet narrowed to one."
       },
       {
         "text": "\"I think I wanted to answer Father's debt in my own way.\"",
@@ -495,7 +495,7 @@
       {
         "text": "\"I thought Gangnam would make things different. Now I'm not sure.\"",
         "text_if_moral": {"black": "\"I thought Gangnam would end it. But the number has not ended anything.\"", "white": "\"I thought Gangnam would make things different. Now I'm not sure.\""},
-        "result_text": "It was the most honest answer.\n\nAt first, Gangnam had felt like freedom. Now he could no longer say exactly what it was.\n\n{name} did not erase that answer."
+        "result_text": "At first, the word \"Gangnam\" had looked like an exit sign.\nNow he could not say exactly where he had meant to go through that door.\n\n{name} did not take that answer back."
       }
     ],
     "description_if_known": {
@@ -597,7 +597,7 @@
           "black": "\"To prove it. So no one can dismiss me again.\"",
           "white": "\"To prove that I did not break.\""
         },
-        "result_text": "That was the most honest answer.\nTo someone, or perhaps to nothing at all, he had wanted to say, 'I wasn't wrong.'\n\nThere was nothing wrong with wanting to prove yourself.\n{name} simply could not yet say exactly who that proof was for."
+        "result_text": "That answer came first.\nTo someone, or perhaps to nothing at all, he had wanted to say, 'I wasn't wrong.'\n\n{name} woke the assets screen again. The number had not changed. He tried to picture the face he wanted to show it to, but the faces had not yet narrowed to one."
       },
       {
         "text": "Call Father and say, \"I wanted to answer that debt in my own way.\"",
@@ -605,7 +605,7 @@
           "black": "Call Father and say, \"I wanted to replace what you lost with a number of my own.\"",
           "white": "Call Father and say, \"I wanted to answer that debt in my own way.\""
         },
-        "result_text": "{name} called Father. At first he could mention neither Gangnam's lights nor the account balance, only the weather. Then he steadied his breath. \"I didn't mean I could repay your debt with money. I wanted to stand up again in my own way.\"\n\nFather listened in silence before answering quietly. \"All right. If you're living without hiding, that's enough. I hope it works out.\"\n\nAfter the call, {name} stood a while longer, looking toward the lights of Gangnam."
+        "result_text": "{name} called Father. At first he could mention neither Gangnam's lights nor the account balance, only the weather. Then he steadied his breath. \"I didn't mean I could repay your debt with money. I wanted to stand up again in my own way.\"\n\nOn the other end, the TV went quieter. Father said nothing for a long while, then answered low. \"All right. If you're living without hiding, that's enough. I hope it works out.\"\n\n{name} stood looking toward the lights of Gangnam until the call-ended screen went dark."
       },
       {
         "text": "\"I thought Gangnam would make things different. Now I'm not sure.\"",
@@ -613,7 +613,7 @@
           "black": "\"I thought Gangnam would end it. But the number has not ended anything.\"",
           "white": "\"I thought Gangnam would make things different. Now I'm not sure.\""
         },
-        "result_text": "It was the most honest answer.\n\nAt first, Gangnam had felt like freedom.\nNow he could no longer say exactly what it was.\n\n{name} did not erase that answer."
+        "result_text": "At first, the word \"Gangnam\" had looked like an exit sign.\nNow he could not say exactly where he had meant to go through that door.\n\n{name} did not take that answer back."
       }
     ],
     "description_if_known": {

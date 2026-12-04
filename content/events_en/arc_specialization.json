@@ -17,15 +17,15 @@
   {
     "id": "arc_spec_invest",
     "title": "How Will You Make Money Work for You?",
-    "description": "Profits and losses had begun to alternate through {name}'s trading history. Even with the same asset, he noticed that his reasons for entering and exiting kept changing.\n\nIf he remembered every lucky day as skill, the next loss would only grow.\n\nOne page of his notebook held expected value, volatility, and correlation. Another recorded moments that had felt wrong before he could explain them in numbers.\n\nShould he remove the market's emotion, or stake more when his own conviction said the market was wrong?\n\nBoth methods carried profit and cost. It was time to choose a rule instead of another accident.",
+    "description": "Profits and losses had begun to alternate through {name}'s trading history. Even with the same asset, his reasons for getting in and getting out differed line by line. Three times, beside a day that had simply risen by luck, he had written \"good call.\"\n\nOne page of his notebook held expected value, volatility, and correlation. The other recorded moments that had felt wrong before he could explain them in numbers.\n\nBoth pages held days that made money and days that lost it. Before the next order, he had to decide which page would become his rule.",
     "choices": [
       {
-        "text": "Fight with data and probability — stripping out emotion is the edge  [Quant]",
-        "result_text": "{name} built a sheet that required an entry condition and stop-loss rule before every position. Even an asset he loved stayed locked unless its figures cleared the threshold.\n\nHis forecasts were still wrong some days. The difference was that he no longer had to invent a new reason after the loss.\n\nWhen he saved the final formula, the cells aligned into clean rows. He could not remove emotion, but he could change whether emotion reached the order button first."
+        "text": "Set entry conditions and a stop-loss in numbers first  [Quant]",
+        "result_text": "{name} built a sheet that required an entry condition and stop-loss rule before every position. Even an asset he loved stayed locked unless its figures cleared the threshold.\n\nHis forecasts were still wrong some days. On those days, the blank cells showed him the reason first. He no longer had to invent a new excuse after the loss.\n\nWhen he saved the final formula, the cells aligned into clean rows. Now, when an asset tempted him, his finger opened the sheet before it found the buy button."
       },
       {
-        "text": "When conviction comes, bet big — being timid kills compounding  [Speculator]",
-        "result_text": "{name} wrote down three conditions that would justify conviction. Other people's fear alone was not enough. He would size up only when the information read differently to him and he could see the line he could afford to lose.\n\nWhen the next opportunity came, he doubled the order, then waited a long time at the confirmation screen. Trusting instinct did not mean surrendering to impulse.\n\nIf the conviction was his, so was the full weight of being wrong. He chose to stake both together."
+        "text": "Go big only when conviction holds  [Speculator]",
+        "result_text": "{name} wrote down three conditions that would justify conviction. Other people's fear alone was not enough. He would size up only when the information read differently to him and he could see the line he could afford to lose.\n\nWhen the next opportunity came, he doubled the order, then stopped his hand at the confirmation screen. Only after rereading the three lines did he press confirm.\n\nUnder the three lines, he added a fourth. If I'm wrong, every loss is mine. He did not erase it."
       }
     ]
   },

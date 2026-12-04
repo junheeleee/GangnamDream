@@ -255,19 +255,19 @@
   {
     "id": "arc_jiyeon_05_epilogue",
     "title": "After",
-    "description": "The morning after {name} told her everything —\nJiyeon sent a message first.\n\n'I'm scared you might still be angry, oppa.\nI said so much yesterday... I'm kind of strange, aren't I?'\n\n{name} stared at the phone.\n\nA woman with three layers of reason.\nBecause of her father's company. Because she needed an investor. And because she wanted someone close.\n\nWhat can this become?",
+    "description": "The morning after Jiyeon told him everything,\nshe sent a message first.\n\n'I'm scared you might still be angry, oppa.\nI said so much yesterday... I'm kind of strange, aren't I?'\n\n{name} held his thumb over the reply box and counted her reasons again.\nBecause of her father's company. Because she needed an investor. And because she wanted to be close to him.\n\nWhen she said the third reason, her voice had been the quietest.",
     "choices": [
       {
-        "text": "'You're not weird. That's just being human.' — Accept it.",
-        "result_text": "Sent the reply.\nA moment later, hers: 'You're strange too, oppa. That's why I like you.'\n{name} half-smiled. Felt like there was one more reason to reach Gangnam."
+        "text": "'You're not weird. That's just being human.'",
+        "result_text": "Before he could lock the screen, the phone buzzed.\n'You're strange too, oppa. That's why I like you.'\n{name} half-smiled, pressed and held the bubble, and pinned it."
       },
       {
-        "text": "'Jiyeon — Gangnam still comes first for me.' — Draw a clear line.",
-        "result_text": "Jiyeon went quiet, then: '...you understand. That's more honest.'\nThe next day, a document on pre-sale rights came from her.\n'If you need help on this side, reach out. That part was genuine.'\nBusiness partners — without the feelings."
+        "text": "'Jiyeon — Gangnam still comes first for me.'",
+        "result_text": "The reply came late, after the read receipt. '...I understand. That's more honest.'\nThe next day, she sent a PDF on pre-sale rights. No greeting, only the file and one line.\n'If you need help on this side, reach out. That part was genuine.'"
       },
       {
-        "text": "'I understand all three reasons.' — No judgment.",
-        "result_text": "Jiyeon went quiet a moment, then said: '...That's the scariest thing you've said. Because you're grateful.'\nGangnam and feelings and calculation all tangled in this.\nDecided not to give up on it for being complicated."
+        "text": "'I understand all three reasons.'",
+        "result_text": "The typing indicator appeared and vanished a few times. '...That's the scariest thing you've said. Because it makes me grateful.'\n{name} wrote a long reply, deleted it, and sent only, 'I'm grateful too.' He did not ask her to take back any of the three reasons."
       }
     ]
   },
@@ -1016,14 +1016,14 @@
   {
     "id": "arc_opp_jiyeon_win",
     "title": "The Premium",
-    "description": "A message arrived from Han Jiyeon: one congratulatory sticker and the confirmed premium. {name} could not close the notification. He counted the digits again.\n\nThe information she had offered was now an amount that would appear in his account. For a moment, he seemed to stand inside the world of Gangnam cafes and effortless introductions under his own name.\n\nHe should have felt only joy. Instead, gratitude and relief carried the weight of a debt. He had made money, yet it felt as if he had finally returned something long owed to her.",
+    "description": "A message arrived from Han Jiyeon: one congratulatory sticker and the confirmed premium. {name} could not close the notification. He counted the digits again.\n\nThe information she had offered was now an amount that would appear in his account. The Gangnam cafes where she sat, the people she introduced without effort. Today the threshold of that distant world looked one step lower.\n\n{name} began a reply to her congratulations and stopped. The money was going into his account, but the person he owed thanks to first was on the other side of the screen.",
     "choices": [
       {
         "text": "\"This is thanks to you. I mean it.\"",
         "result_text": "\"This is thanks to you. I mean it.\"\n\nThe read receipt sat alone for a while. Then Jiyeon replied, \"I wanted to hear that, oppa. I'm happy it worked out for you too.\"\n\n{name} looked again at the little sticker. More than the amount bringing him closer to Gangnam, the fact that she had thought of him first remained. He wrote and erased his next reply until the screen dimmed."
       },
       {
-        "text": "Now I stand equal to her world",
+        "text": "Send a short thank-you and open the investment app",
         "result_text": "{name} sent a brief thank-you, then opened his investment app. As he divided the profit between principal and the next opportunity, Jiyeon's reply slipped beneath newer notifications.\n\nHe had passed through a door she opened, but did not want to remain a guest in her world. With enough money, he could build an entrance carrying his own name. On the next plan, only the amount remained."
       }
     ]

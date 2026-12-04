@@ -854,12 +854,12 @@ def validate_jaehyuk_contracts(events: dict[str, dict[str, Any]]) -> None:
     mirror_choices = mirror_event.get("choices") or []
     expected_mirror_choices = (
         {
-            "text": '"못 해." (단호하게 거절했다)',
+            "text": '"못 해."',
             "effects": {"mental": -8, "tint": 7},
             "flags": ["arc_jaehyuk_mirror_seen", "refused_jaehyuk_guarantee"],
         },
         {
-            "text": '"얼마짜리야?" (들어보기로 했다)',
+            "text": '"얼마짜리야?"',
             "effects": {"mental": -15, "tint": -6},
             "flags": [
                 "arc_jaehyuk_mirror_seen",
@@ -870,7 +870,7 @@ def validate_jaehyuk_contracts(events: dict[str, dict[str, Any]]) -> None:
             "foreshadow": "그의 방식이 틀리지 않을 수도 있었다. 강남에는 이런 사람들이 필요하다고, 스스로를 설득했다.",
         },
         {
-            "text": "(읽지 않은 척 메시지를 닫았다)",
+            "text": "메시지를 읽지 않은 척 닫는다",
             "effects": {"mental": -5, "tint": -2},
             "flags": ["arc_jaehyuk_mirror_seen", "blocked_jaehyuk_guarantee"],
         },
