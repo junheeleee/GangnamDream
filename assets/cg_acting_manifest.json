@@ -100,8 +100,8 @@
     "cg_notebook_first_line": {
       "path": "assets/cg/story/notebook_first_line_v1.png",
       "camera_role": "player_pov",
-      "story_action": "A pen hovers above the first line of Minjun's worn notebook on the goshiwon desk.",
-      "actors": [{"id": "minjun", "gaze_target": "The blank line at the pen tip, outside the hand-only crop", "pose_support": "His right hand rests lightly against the worn notebook, holding the pen just above the page."}]
+      "story_action": "A pen hovers above the first line of Minjun's new vinyl-covered notebook on the goshiwon desk.",
+      "actors": [{"id": "minjun", "gaze_target": "The blank line at the pen tip, outside the hand-only crop", "pose_support": "His right hand rests lightly against the new notebook, holding the pen just above the page."}]
     },
     "cg_story_knee_witness": {
       "path": "assets/cg/story/knee_witness_v1.png",

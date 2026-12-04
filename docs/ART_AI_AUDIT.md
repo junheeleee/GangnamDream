@@ -192,7 +192,7 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 
 | Kind | Asset | Registry IDs | Raster | Alpha | Hash | Verdict | Review |
 |---|---|---|---:|:---:|:---:|:---:|---|
-| CG | `assets/cg/story/notebook_first_line_v1.png` | `cg_notebook_first_line` | 1586x992 | no | `45c9b97c848f` | PASS-B | 고시원 책상 수첩, 첫 줄 위에 멈춘 펜촉과 오른손. |
+| CG | `assets/cg/story/notebook_first_line_v1.png` | `cg_notebook_first_line` | 1586x992 | no | `fa7fb0e9d662` | PASS-B | 새 비닐 수첩과 검정 소매, 첫 줄에 펜을 든 민준의 오른손. Codex 화면 대조. 이번 첫 실플레이 수리 4컷의 Claude 화풍 판정은 대기 중. |
 | Portrait | `assets/characters/npc_daeun_regular_offduty_v1.png` | `daeun_regular_offduty` | 1024x1536 | yes | `24d7188524df` | PASS-B | ORDER-547 비저자 원본/KO·EN 두 크기 크롭: 동일 얼굴·남색 사복·투명 경계. native KO 선택0 한정 확인. |
 | Background | `assets/backgrounds/convenience_store_afternoon_v1.png` | `convenience_afternoon` | 1586x992 | no | `0b2c0d1cbdbf` | PASS-B | ORDER-547 비저자 원본/KO·EN 크롭: 오후 실내·익명 직원·동선. native KO 본문 확인. |
 | Background | `assets/backgrounds/convenience_store_exterior_afternoon_v1.png` | `convenience_afternoon_exterior` | 1586x992 | no | `ffe34676416a` | PASS-B | ORDER-547 비저자 원본/KO·EN 크롭: 동일 가게·마른 오후·붉은 의자. native KO 본문/결과 전 확인. |
@@ -277,9 +277,9 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 | CG | `assets/cg/start.png` | `cg_start` | 1280x720 | no | `ad731564a6fe` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
 | CG | `assets/cg/story/final_week_phone_dark_v1.png` | `cg_final_week_phone_dark` | 1280x800 | no | `303e5d3959dc` | PASS-B | 독립 에이전트: 소등 완결문 뒤 dark, KO/EN 실제 viewport3컷·두 크기에서 휴대폰/연결부/대화창 크롭 대조. 시간축 무깜빡임·실청취·4K·사람 판정 아님. |
 | CG | `assets/cg/story/final_week_phone_green_v1.png` | `cg_final_week_phone_green` | 1280x800 | no | `ae90ac705dae` | PASS-B | 초록등 완결문 뒤 green, 실제 viewport5컷(Black1) 대조. Black은 회녹색 점등으로 약해짐. 두 원화의 픽셀동일·시간축 무깜빡임·실청취·사람 판정 아님. |
-| CG | `assets/cg/story/knee_witness_v1.png` | `cg_story_knee_witness` | 1280x800 | no | `10e8be6dc963` | REPAIRED-A | 문틈, 무릎·작업복, 붉은 보증서 도장·채권자 휴대폰. 맞은편 외부 현관 제거 독립 확인. |
-| CG | `assets/cg/story/knee_palm_v1.png` | `cg_story_knee_palm` | 1280x800 | no | `e1e74c10f23a` | REPAIRED-A | 같은 문틈과 인물, 바닥에 닿은 손바닥과 채권자의 종이. |
-| CG | `assets/cg/story/knee_help_v1.png` | `cg_story_knee_help` | 1280x800 | no | `7862cfd29a45` | REPAIRED-A | 붙잡은 팔꿈치와 57세 아버지가 민준을 올려다보는 결과만. |
+| CG | `assets/cg/story/knee_witness_v1.png` | `cg_story_knee_witness` | 1280x800 | no | `26af46f0846e` | REPAIRED-A | 문틈, 무릎·작업복, 붉은 보증서 도장·채권자 휴대폰. 같은 구도에서 장판·벽지의 붉은 기운을 줄인 원화를 Codex가 화면 대조. |
+| CG | `assets/cg/story/knee_palm_v1.png` | `cg_story_knee_palm` | 1280x800 | no | `f9e3673634eb` | REPAIRED-A | 같은 문틈과 인물, 바닥에 닿은 손바닥과 채권자의 종이. |
+| CG | `assets/cg/story/knee_help_v1.png` | `cg_story_knee_help` | 1280x800 | no | `795269bf289f` | REPAIRED-A | 붙잡은 팔꿈치와 57세 아버지가 민준을 올려다보는 결과만. |
 | Portrait | `assets/characters/main_character_cold_snap.png` | `player_cold_snap` | 512x768 | yes | `360c41abe06e` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |
 | Portrait | `assets/characters/main_character_corporate.png` | `player_corporate`, `player_suit` | 512x768 | yes | `6227f9bca2fd` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |
 | Portrait | `assets/characters/main_character_determined.png` | `player_determined`, `player_moral_black` | 512x768 | yes | `60bb8ad42d3d` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |

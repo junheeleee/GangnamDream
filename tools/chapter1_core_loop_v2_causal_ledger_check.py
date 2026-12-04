@@ -5186,10 +5186,16 @@ def _source_body_binds_fact(pointer: str, body: str, fact_id: str,
         if fact_id == "handoff:story:first_bill_replay_snapshot:captured":
             capture_call = load_next.find(
                 "_capture_first_bill_replay_snapshot()")
-            render_call = load_next.find("_render_current()")
-            restore_call = load_next.find("_apply_story_resume_context(")
-            return (capture_call >= 0 and render_call > capture_call
-                    and restore_call > render_call)
+            # Resume takes the synchronous reveal path, after capturing the
+            # ledger and without replaying a fresh-entry time card.
+            card_guard = load_next.find("if not restoring_current_event and not _read_only_replay:")
+            reveal_call = load_next.find("_reveal_after_time_card()")
+            reveal = _pointer_source_text(
+                "scenes/StoryMode.gd::_reveal_after_time_card", {})
+            render_call = reveal.find("_render_current()")
+            restore_call = reveal.find("_apply_story_resume_context(")
+            return (0 <= capture_call < card_guard < reveal_call
+                    and 0 <= render_call < restore_call)
         parts = fact_id.split(":")
         if len(parts) == 4 and parts[:3] == [
                 "state", "story_resume", "event"]:

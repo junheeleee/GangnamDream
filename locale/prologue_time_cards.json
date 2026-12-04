@@ -1,0 +1,30 @@
+{
+  "story_flashforward": {
+    "ko": "어느 새벽 · 강남",
+    "en": "One dawn · Gangnam",
+    "ja": "ある夜明け・カンナム",
+    "zh-CN": "某个凌晨 · 江南",
+    "zh-TW": "某個凌晨 · 江南"
+  },
+  "story_arrival": {
+    "ko": "2026년 1월 · 신촌",
+    "en": "January 2026 · Shinchon",
+    "ja": "2026年1月・新村",
+    "zh-CN": "2026年1月 · 新村",
+    "zh-TW": "2026年1月 · 新村"
+  },
+  "story_knee_door": {
+    "ko": "6년 전 · 창원",
+    "en": "Six years earlier · Changwon",
+    "ja": "6年前・昌原",
+    "zh-CN": "6年前 · 昌原",
+    "zh-TW": "6年前 · 昌原"
+  },
+  "story_last_payment_wait": {
+    "ko": "하루 전 · 서울",
+    "en": "The day before · Seoul",
+    "ja": "前日・ソウル",
+    "zh-CN": "前一天 · 首尔",
+    "zh-TW": "前一天 · 首爾"
+  }
+}

@@ -3649,6 +3649,16 @@
       ]
     },
     {
+      "tool": "tools/run_demo_scene_pacing.py",
+      "godot": true,
+      "why": "체험판 5언어 월 카드와 프롤로그 시간 점프·장면 끝 여운을 새 저장에서 확인",
+      "paths": [
+        "playtests/order124/StoryChoiceM1M6Playtest.gd", "scenes/StoryMode.gd",
+        "locale/prologue_time_cards.json", "content/meta/scene_end_holds.json", "scenes/fx/PrologueTimeCard.gd*",
+        "tools/DemoMonthCardCheck.*", "tools/DemoScenePacingCheck.*", "tools/run_demo_scene_pacing.py"
+      ]
+    },
+    {
       "tool": "tools/run_story_demo_input.py pad",
       "godot": true,
       "why": "공개 체험판 새 게임부터 M06 결산까지 실제 입력과 손조작 확인 (pad)",
