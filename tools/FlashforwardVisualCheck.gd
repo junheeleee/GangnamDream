@@ -14,6 +14,7 @@ func _run() -> void:
 	_story = packed.instantiate()
 	get_tree().root.add_child(_story)
 	await get_tree().process_frame
+	await _wait_for_time_card()
 	await get_tree().create_timer(0.25).timeout
 
 	var current: Dictionary = _story.get("_current")
@@ -59,6 +60,7 @@ func _run() -> void:
 
 	_story.call("_on_choice", 0)
 	_story.call("_after_result")
+	await _wait_for_time_card()
 	var transition_portrait := _story.get(
 		"_story_transition_portrait_snapshot") as TextureRect
 	if not bool(_story.get("_story_scene_transition_active")) \
@@ -107,6 +109,11 @@ func _run() -> void:
 	await get_tree().create_timer(0.25).timeout
 	print("FLASHFORWARD_VISUAL_OK local=-0.80 arrival=0.00 save_clean=1")
 	get_tree().quit(0)
+
+func _wait_for_time_card() -> void:
+	var card: Node = _story.get("_time_card")
+	if is_instance_valid(card):
+		await Signal(card, "finished")
 
 func _fail(message: String) -> void:
 	push_error("FLASHFORWARD_VISUAL_FAIL " + message)

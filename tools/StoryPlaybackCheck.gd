@@ -218,7 +218,13 @@ func _spawn_story_fixture(
 		return false
 	if disable_auto:
 		_story.call("_set_auto_mode", false, false, false)
+	await _dismiss_time_card()
 	return true
+
+func _dismiss_time_card() -> void:
+	if is_instance_valid(_story.get("_time_card")):
+		await _send_accept_action(true)
+		await _send_accept_action(false)
 
 func _free_story_fixture() -> void:
 	if is_instance_valid(_story):
@@ -1100,6 +1106,8 @@ func _check_runtime_transition_handoff(
 	if current_id != target_id:
 		_fail("classified transition did not load %s from %s" % [target_id, source_id])
 		return false
+	# The next scene reveals its outgoing snapshot after the time card.
+	await _dismiss_time_card()
 	if str(_story.get("_current_transition_mode")) != expected_mode \
 			or str(_story.get_meta("story_transition_mode", "")) != expected_mode:
 		_fail("classified transition mode was not consumed: %s->%s" % [source_id, target_id])

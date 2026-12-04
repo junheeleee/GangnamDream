@@ -84,6 +84,8 @@ func _case(row: Dictionary, event_id: String, index: int) -> void:
 	add_child(_story)
 	await get_tree().process_frame
 	await get_tree().process_frame
+	if is_instance_valid(_story.get("_time_card")):
+		await _tap(get_viewport().get_visible_rect().get_center())
 	_story.call("_finish_story_scene_transition")
 	_story.call("_set_auto_mode", false, false)
 	# Use a stable live StoryMode shell. Chapter-five routing requires a
