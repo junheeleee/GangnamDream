@@ -8326,7 +8326,7 @@ func _next_arc_id(
 			== "opening_interview_math" \
 		and str(opening_interview_receipt.get("status", "")) == "consumed"
 	)
-	var full_story_job_opening := FULL_STORY_FLOW.is_full_run() and t <= 8 \
+	var full_story_job_opening: bool = FULL_STORY_FLOW.is_full_run() and t <= 8 \
 			and bool(f.get("story_job_unlocked", false))
 	if t >= 3 and not father_is_passed \
 			and (f.get("arc_intro_meal_seen", false) or full_story_job_opening) \

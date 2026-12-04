@@ -8,6 +8,8 @@ content/meta/story_map.json
 content/meta/story_map_m1m6_en.json
 autoloads/UIStyle.gd
 autoloads/UIStyle.gd.uid
+assets/shaders/ui_material.gdshader
+assets/shaders/ui_material.gdshader.uid
 autoloads/FontKit.gd
 autoloads/FontKit.gd.uid
 assets/fonts/Pretendard-Regular.ttf
