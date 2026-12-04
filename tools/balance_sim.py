@@ -648,23 +648,16 @@ def run_route_policy(name, route, runs=3000, diff="현실"):
                 break
 
             if route == "startup":
-                eligible = []
-                # A focused founder policy reaches the live skill/reputation gates
-                # through weekly study/networking by the end of the first quarter.
-                if not founded and week >= 36 and state.money >= float(startup_join["conditions"]["min_money"]):
-                    eligible.append("startup_opportunity")
-                elif founded and not acquisition_seen and week >= int(startup_exit["conditions"]["min_turn"]):
-                    eligible.append("startup_acquisition_offer")
-                drawn = _draw_route_event(rng, eligible)
-                if drawn == "startup_opportunity":
-                    choice = _apply_fixed_money_choice(state, drawn)
+                # The focused policy has prepared its idea and meets the skill
+                # and reputation gates. MainGame schedules the capital offer
+                # in W97–144; only the later acquisition competes in the draw.
+                if not founded and 97 <= week <= 144 and state.money >= startup_join["conditions"]["min_money"]:
+                    _apply_fixed_money_choice(state, "startup_opportunity")
                     founded = True
                     route_steps["startup_founded"] += 1
-                    for flag in choice.get("flags", []):
-                        if flag == "startup_founded":
-                            founded = True
-                elif drawn == "startup_acquisition_offer":
-                    _apply_fixed_money_choice(state, drawn)
+                elif founded and not acquisition_seen and week >= startup_exit["conditions"]["min_turn"] \
+                        and _draw_route_event(rng, ["startup_acquisition_offer"]):
+                    _apply_fixed_money_choice(state, "startup_acquisition_offer")
                     acquisition_seen = True
                     route_steps["startup_exit"] += 1
 

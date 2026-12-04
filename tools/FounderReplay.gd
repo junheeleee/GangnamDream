@@ -13,6 +13,15 @@ func _policy_index(current: Dictionary, visible_indices: Array[int]) -> int:
 	return super(current, visible_indices)
 
 
+func _drive_ending(main: Node) -> bool:
+	if _ending_id == "startup_exit" and int(GameState.turn) < 240:
+		var modal := main.get("modal_layer") as Control
+		if is_instance_valid(modal) and modal.visible:
+			var visible := _collect_control_text(modal)
+			_record("founder_ending_text", "", {"visible_text": visible}, MAIN_SCRIPT, GameState.turn)
+	return await super(main)
+
+
 func _founder_snapshot() -> Dictionary:
 	return {"turn": GameState.turn, "money": GameState.money, "total_assets": GameState.get_total_asset_value(),
 		"health": GameState.health, "mental": GameState.mental, "player_route": GameState.player_route,
@@ -43,13 +52,15 @@ func _record(record_type: String, occurrence_id: String, payload: Dictionary,
 	var contract: bool = payload.get("event_id") in ["startup_opportunity", "startup_acquisition_offer"]
 	if record_type == "story_enter" and contract:
 		pass
-	elif record_type not in ["run_start", "story_choice", "run_end", "ending_page", "week_open"]:
+	elif record_type not in ["run_start", "story_choice", "run_end", "ending_page", "week_open", "founder_ending_text"]:
 		return
 	var row := _founder_snapshot()
 	row["kind"] = record_type
 	row["event"] = payload.get("event_id", "")
 	row["choice"] = payload.get("authored_index", -1)
 	row["week"] = forced_week if forced_week > 0 else GameState.turn
+	if record_type == "founder_ending_text":
+		row["visible_text"] = payload["visible_text"]
 	if record_type == "run_start":
 		row["fresh_title"] = payload.get("fresh_title", false)
 		row["seed"] = _profile.get("seed")
