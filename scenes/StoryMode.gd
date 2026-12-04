@@ -246,7 +246,7 @@ var _current_transition_contract: Dictionary = {}
 var _direction: Dictionary = {}
 var _direction_camera_tween: Tween = null
 var _portrait_idle_tween: Tween = null
-const TIME_CARDS: JSON = preload("res://content/meta/prologue_time_cards.json")
+const TIME_CARDS: JSON = preload("res://locale/prologue_time_cards.json")
 const SCENE_END_HOLDS: JSON = preload("res://content/meta/scene_end_holds.json")
 var _time_card: ColorRect
 var _scene_end_remaining := 0.0
