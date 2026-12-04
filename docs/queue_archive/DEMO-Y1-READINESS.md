@@ -77,3 +77,39 @@
 | `tools/story_demo_package_audit.py`, `tools/story_demo_successor_package_audit.py`, `tools/build_story_demo_desktop.sh` | 실제 패키지에 적용되는 M06 smoke·후보 신원·표시 분량을 점검한다. 이번 조사는 내보내기를 수행하지 않았다. |
 
 다음 승인 대상은 M07~M12 편성과 저장 이행이다. 6월·12월 경계의 사용자 원고가 필요해지면 DEMO_FIXLOG에 요청한다.
+
+## 이름 있는 인물의 첫 등장과 재등장
+
+시간은 위와 같은 읽기 모형으로 산출한 새 게임 시작 후 누적 분(정수 반올림)이다. 같은 사건 안에서 여러 쪽에 나타나는 것은 한 번으로 셌다. 별도 후속 사건은 같은 주여도 두 번째 등장으로 센다. 전화·메시지·회상은 포함한다. 본문에서 누군가의 이름만 언급한 경우는 제외했다. 민준의 첫 두 장면은 직접 시점이므로 원화에 얼굴이 없어도 포함했다. 첫 등장 뒤 다음 주에 언제 다시 만나는지 판단할 수 있도록 첫 주 이후 재등장도 표시한다.
+
+| 인물 | 정책 | 첫 등장 | 두 번째 등장 | 첫 주 이후 재등장 |
+|---|---|---|---|---|
+| 민준 | 성실 | W1 · 0분 · `story_flashforward` | W1 · 0분 · `story_arrival` | W3 · 8분 · `arc_intro_02_dad_call` |
+| 민준 | 투자 | W1 · 0분 · `story_flashforward` | W1 · 0분 · `story_arrival` | W3 · 8분 · `arc_intro_02_dad_call` |
+| 민준 | 관계 | W1 · 0분 · `story_flashforward` | W1 · 0분 · `story_arrival` | W3 · 8분 · `arc_intro_02_dad_call` |
+| 아버지 | 성실 | W1 · 2분 · `story_knee_witness` | W1 · 2분 · `story_knee_choice` | W3 · 8분 · `arc_intro_02_dad_call` |
+| 아버지 | 투자 | W1 · 2분 · `story_knee_witness` | W1 · 2분 · `story_knee_choice` | W3 · 8분 · `arc_intro_02_dad_call` |
+| 아버지 | 관계 | W1 · 2분 · `story_knee_witness` | W1 · 2분 · `story_knee_choice` | W3 · 8분 · `arc_intro_02_dad_call` |
+| 현수 | 성실 | W9 · 21분 · `arc_intro_04_hyunsu` | W24 · 48분 · `arc_hyunsu_night_talk` | W24 · 48분 · `arc_hyunsu_night_talk` |
+| 현수 | 투자 | W9 · 21분 · `arc_intro_04_hyunsu` | W24 · 48분 · `arc_hyunsu_night_talk` | W24 · 48분 · `arc_hyunsu_night_talk` |
+| 현수 | 관계 | W9 · 19분 · `arc_intro_04_hyunsu` | W20 · 42분 · `arc_hyunsu_night_talk` | W20 · 42분 · `arc_hyunsu_night_talk` |
+| 상철 | 성실 | W14 · 29분 · `arc_sangchul_01_meet` | W14 · 31분 · `arc_sangchul_01_measure` | W21 · 43분 · `arc_invest_guidance` |
+| 상철 | 투자 | W14 · 30분 · `arc_sangchul_01_meet` | W14 · 31분 · `arc_sangchul_01_measure` | W21 · 43분 · `arc_invest_guidance` |
+| 상철 | 관계 | W13 · 27분 · `arc_sangchul_01_meet` | W13 · 28분 · `arc_sangchul_01_coffee` | W21 · 43분 · `arc_invest_guidance` |
+| 다은 | 성실 | W15 · 34분 · `arc_daeun_01_meet` | W34 · 63분 · `arc_daeun_02_regular` | W34 · 63분 · `arc_daeun_02_regular` |
+| 다은 | 투자 | W15 · 35분 · `arc_daeun_01_meet` | W34 · 63분 · `arc_daeun_02_regular` | W34 · 63분 · `arc_daeun_02_regular` |
+| 다은 | 관계 | W14 · 31분 · `arc_daeun_01_meet` | — | — |
+| 지연 | 성실 | W20 · 42분 · `arc_jiyeon_01_crash` | W35 · 65분 · `arc_jiyeon_02_store` | W35 · 65분 · `arc_jiyeon_02_store` |
+| 지연 | 투자 | W20 · 42분 · `arc_jiyeon_01_crash` | W35 · 65분 · `arc_jiyeon_02_store` | W35 · 65분 · `arc_jiyeon_02_store` |
+| 지연 | 관계 | W19 · 39분 · `arc_jiyeon_01_crash` | W34 · 61분 · `arc_jiyeon_02_store` | W34 · 61분 · `arc_jiyeon_02_store` |
+| 재혁 | 성실 | W29 · 57분 · `arc_jaehyuk_01_reunion` | — | — |
+| 재혁 | 투자 | W29 · 58분 · `arc_jaehyuk_01_reunion` | — | — |
+| 재혁 | 관계 | W27 · 53분 · `arc_jaehyuk_01_reunion` | — | — |
+| 창원 이웃 최씨 | 성실 | W22 · 44분 · `arc_father_02_signal` | — | — |
+| 창원 이웃 최씨 | 투자 | W22 · 45분 · `arc_father_02_signal` | — | — |
+| 창원 이웃 최씨 | 관계 | W22 · 44분 · `arc_father_02_signal` | — | — |
+| 민서 | 성실 | — | — | — |
+| 민서 | 투자 | — | — | — |
+| 민서 | 관계 | — | — | — |
+
+재혁은 세 경로 모두 첫 만남 뒤 W48까지 별도 두 번째 사건이 관측되지 않았다. 상철은 첫날 같은 주에 대화가 여러 사건으로 갈라진다. 지연은 첫 충돌에서 먼저 등장하고 정류장에서 이름을 밝힌다. 아버지의 작업화와 이전 만남을 회상하는 인물 이름은 등장으로 세지 않았다. 한빛 채용 계정, 면접관, 팀장, 채권자, 카페의 남자는 역할로만 식별돼 이 표에서 제외했다. 정산·메뉴와 개인별 숙고·손조작 시간에 따라 실제 시계 시간은 달라진다.
