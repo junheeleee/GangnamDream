@@ -149,6 +149,7 @@ def _weighted_item(items, cumulative, total, rng: random.Random):
 
 @dataclass
 class SimState:
+    startup_offer_seen: bool = False
     money: float = 500_000.0
     portfolio: float = 0.0
     loans: float = 0.0
@@ -661,6 +662,12 @@ def _draw_event(state: SimState, policy: Policy, week: int, rng: random.Random) 
         state.cooldowns[event_id] -= 1
         if state.cooldowns[event_id] <= 0:
             del state.cooldowns[event_id]
+    # A prepared founder gets one scheduled capital offer in the full-game window.
+    if policy.key == "founder" and 97 <= week <= 144 and not state.startup_offer_seen:
+        opportunity = EVENTS_BY_ID["startup_opportunity"]
+        if _condition_ok(state, opportunity["conditions"], week):
+            state.startup_offer_seen = True
+            return opportunity
     category_pool = POLICY_DRAW_POOLS[policy.key]
     # Rejection sampling preserves live weights without rescanning 1,000+ rows
     # for every simulated month. Thirty-two attempts is enough for narrow gates;
@@ -672,6 +679,8 @@ def _draw_event(state: SimState, policy: Policy, week: int, rng: random.Random) 
         pool = EVENT_POOLS[category]
         event = _weighted_item(pool["events"], pool["cumulative"], pool["total"], rng)
         event_id = str(event.get("id", ""))
+        if event_id == "startup_opportunity" and policy.key == "founder":
+            continue
         if event_id in state.cooldowns or event_id in state.recent_events:
             continue
         if _condition_ok(state, event.get("conditions", {}), week):

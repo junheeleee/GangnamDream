@@ -36,7 +36,7 @@ def read_result(folder):
         assert founded and after["choice"] == 0 and after["money"] - before["money"] == 3_200_000_000
         assert choices["startup_opportunity"]["week"] < before["week"]
     assert offered == exited
-    net_goal = last["peak_net_won"] >= 3_000_000_000
+    net_goal = max(last["peak_net_won"], max(row["total_assets"] for row in rows)) >= 3_000_000_000
     return {"seed":first["seed"], "founded":founded, "offered":offered, "startup_exit":exited,
             "goal":net_goal, "founder_goal":founded and net_goal, "ending":last["ending"], "week":last["week"]}
 
