@@ -7046,6 +7046,9 @@ func _begin_month_story_and_render():
 		if not cash_id.is_empty():
 			_go_story_mode([cash_id])
 			return
+		if _full_story_draw_acquisition_offer():
+			_go_story_mode(["startup_acquisition_offer"])
+			return
 	if _full_story_route_week():
 		return
 	# 데모 편성기는 보장 아크와 마일스톤을 모두 확인한 뒤에만 저위험 주를 흘린다.
@@ -7286,6 +7289,18 @@ func _full_story_easter_egg_id() -> String:
 			return EventManager.deferred_event_is_eligible(event_id),
 		func(event_id: String) -> bool:
 			return not _full_story_branch_event_open(event_id))
+
+
+func _full_story_draw_acquisition_offer() -> bool:
+	if not FULL_STORY_FLOW.is_full_run() or not GameState.flags.get("startup_founded", false):
+		return false
+	if int(GameState.flags.get("startup_foreground_draw_week", 0)) == GameState.turn \
+			or int(GameState.random_event_counts.get("startup_acquisition_offer", 0)) > 0:
+		return false
+	GameState.flags["startup_foreground_draw_week"] = GameState.turn
+	# Compete with the ordinary foreground pool. Other picks leave this free week quiet.
+	var drawn: Dictionary = EventManager.select_random_event()
+	return drawn.get("id") == "startup_acquisition_offer"
 
 
 func _full_story_startup_offer_id() -> String:
@@ -8104,6 +8119,45 @@ func _chapter_four_causal_arc_id(
 			"arc_y4_year_close_unattached")
 	return ""
 
+# Other-actor M55 owns its own signed original. These stages never synthesize
+# the Daeun reference ledger or a joint loan from a relationship flag.
+const JIYEON_CONSENT_WEEKS := {
+	208: "arc_y5_final_offer_jiyeon_reference",
+	217: "arc_y5_three_in_room_other_actor",
+	219: "arc_y5_three_in_room_decision_other_actor",
+	220: "arc_y5_room_consent_receipt_jiyeon",
+	227: "arc_y5_name_on_line_jiyeon",
+}
+
+
+func _jiyeon_consent_scene(at_turn: int, f: Dictionary) -> String:
+	if not JIYEON_CONSENT_WEEKS.has(at_turn) or not FULL_STORY_FLOW.is_full_run():
+		return ""
+	if not f.get("jiyeon_romance_started", false) or not f.get("arc_jiyeon_wedding_gap_seen", false) \
+			or f.get("jiyeon_left", false) or f.get("jiyeon_beautifully_apart", false) \
+			or not f.get("arc_sangchul_met_seen", false) or not f.get("arc_jaehyuk_reunion_seen", false) \
+			or not f.get("arc_minseo_01_seen", false) or f.get("jaehyuk_final_break", false) \
+			or f.get("blocked_jaehyuk_guarantee", false) or f.get("sangchul_cut_ties", false) \
+			or f.get("sangchul_reported", false) or f.get("sangchul_quietly_distanced", false) \
+			or f.get("cut_sangchul_network", false):
+		return ""
+	var flow: Dictionary = f.get(FULL_STORY_FLOW.STATE_KEY, {})
+	var reads: Dictionary = flow.get("read_receipts", {})
+	for week: int in JIYEON_CONSENT_WEEKS:
+		var id: String = JIYEON_CONSENT_WEEKS[week]
+		var applied := false
+		for record in reads.get(str(week), []):
+			if record is Dictionary and not GameState.CAPITAL_CREDIT.applied_read(
+					[record], id, week, int(record.get("choice_index", -1))).is_empty():
+				applied = true
+				break
+		if week == at_turn:
+			return "" if applied else id
+		if not applied:
+			return ""
+	return ""
+
+
 func _next_arc_id(
 		at_turn: int = -1, preview_only: bool = false, resolve_bridges: bool = false) -> String:
 	var t = GameState.turn if at_turn < 0 else at_turn
@@ -8120,6 +8174,10 @@ func _next_arc_id(
 		t, f, chapter5_finale_locked)
 	if not generic_finale_id.is_empty():
 		return generic_finale_id
+
+	var consent_scene := _jiyeon_consent_scene(t, f)
+	if not consent_scene.is_empty():
+		return consent_scene
 
 	# 랜덤 sangchul_meet이 arc보다 먼저 발동한 경우 arc 플래그 동기화
 	if not preview_only and f.get("sangchul_met", false) and not f.get("arc_sangchul_met_seen", false):
@@ -8269,7 +8327,8 @@ func _next_arc_id(
 		and str(opening_interview_receipt.get("status", "")) == "consumed"
 	)
 	if t >= 3 and not father_is_passed \
-			and f.get("arc_intro_meal_seen", false) \
+			and (f.get("arc_intro_meal_seen", false) or (FULL_STORY_FLOW.is_full_run() \
+				and t <= 8 and f.get("story_job_unlocked", false))) \
 			and not f.get("arc_intro_dad_seen", false) \
 			and not v2_replaced_intro_dad:
 		return "arc_intro_02_dad_call"
@@ -8325,7 +8384,8 @@ func _next_arc_id(
 	if t >= 8 and f.get("route_career", false) \
 			and not f.get("arc_ch1_career_spec_seen", false):
 		return "arc_ch1_career_first_spec"
-	if t >= 8 and f.get("route_startup", false) \
+	if t >= 8 and (f.get("route_startup", false) or (FULL_STORY_FLOW.is_full_run() \
+			and f.get("mindset_founder", false) and GameState.tendency_realized.is_empty())) \
 			and not f.get("arc_ch1_startup_idea_seen", false):
 		return "arc_ch1_startup_first_idea"
 	if t >= 8 and f.get("theme_network_run", false) \

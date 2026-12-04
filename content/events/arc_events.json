@@ -4355,6 +4355,7 @@
           "intelligence": 2,
           "mental": 1
         },
+        "tendency": {"found": 6},
         "flags": [
           "arc_ch1_startup_idea_seen"
         ],
@@ -4367,6 +4368,7 @@
           "mental": 3,
           "intelligence": 1
         },
+        "tendency": {"found": 6},
         "flags": [
           "arc_ch1_startup_idea_seen"
         ],

@@ -3524,6 +3524,7 @@
       "why": "전체 GDScript 컴파일",
       "paths": [
         "**/*.gd",
+        "tools/*.gd.uid",
         "project.godot"
       ]
     },

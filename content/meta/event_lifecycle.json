@@ -5,16 +5,16 @@
   "hash_semantics": "sha256(UTF-8 sorted unique IDs joined by LF with one trailing LF)",
   "counts": {
     "packaged_events": 1834,
-    "shipping_events": 1726,
-    "author_only_events": 108,
-    "tagged_author_only_events": 94,
+    "shipping_events": 1731,
+    "author_only_events": 103,
+    "tagged_author_only_events": 89,
     "ledger_only_author_only_events": 14
   },
   "sha256": {
     "packaged_event_ids": "e74afb7bf7668be096bed2959ea7b62d1ba0e4793462ebbc6be744e4d79bcc19",
-    "shipping_event_ids": "83ebdc0f2a36ca7817598adaf2c9482c6e936866912d41ba3236aee21a5d3b31",
-    "author_only_event_ids": "21e2f67795790ceb6cffb1c87fef12027e792b854f3e1e313d2be11ee9d006bc",
-    "tagged_author_only_event_ids": "713823f4fa6b5daab77a89dcedd95ff6b202561885c94fbdf2965a9bbfe46e4d",
+    "shipping_event_ids": "946fb0115a0491fe80314ad2f38948bd397e9915f54844150fab7fc047540ed1",
+    "author_only_event_ids": "3a4a4f80d674f0c3aa0fdf4ee3223bf8f361027454e060de83c7547b21e143a3",
+    "tagged_author_only_event_ids": "773cbcda41faa25e0ccef78505462f5deb6a214bdc30eafc259ddbaa800eb3bd",
     "ledger_only_author_only_event_ids": "5feeb2cbad7a07cbd0f5f84a9dcc3c43f5442488a1856c45b71eae0dc9fd4461"
   },
   "contract": {
@@ -113,7 +113,6 @@
     "arc_y5_father_trace_passed_called",
     "arc_y5_father_trace_passed_missed",
     "arc_y5_final_offer_career_boss",
-    "arc_y5_final_offer_jiyeon_reference",
     "arc_y5_final_week_hyunsu_career_outbound",
     "arc_y5_final_week_hyunsu_outbound",
     "arc_y5_final_week_jiyeon_outbound",
@@ -125,7 +124,6 @@
     "arc_y5_name_copy_not_delivered_self",
     "arc_y5_name_on_line",
     "arc_y5_name_on_line_career_self",
-    "arc_y5_name_on_line_jiyeon",
     "arc_y5_name_on_line_self",
     "arc_y5_people_verdict",
     "arc_y5_people_verdict_career_hyunsu",
@@ -135,7 +133,6 @@
     "arc_y5_protection_context_jiyeon_reference",
     "arc_y5_returned_documents_hyunsu",
     "arc_y5_room_consent_receipt_blocked_review",
-    "arc_y5_room_consent_receipt_jiyeon",
     "arc_y5_startup_after_goal_cofounder",
     "arc_y5_startup_boundary_cofounder",
     "arc_y5_startup_c0_reviewer_delivery_minseo",
@@ -153,8 +150,6 @@
     "arc_y5_three_in_room_blocked_review",
     "arc_y5_three_in_room_career",
     "arc_y5_three_in_room_decision_blocked_review",
-    "arc_y5_three_in_room_decision_career",
-    "arc_y5_three_in_room_decision_other_actor",
-    "arc_y5_three_in_room_other_actor"
+    "arc_y5_three_in_room_decision_career"
   ]
 }
