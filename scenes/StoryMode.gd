@@ -247,11 +247,7 @@ var _direction: Dictionary = {}
 var _direction_camera_tween: Tween = null
 var _portrait_idle_tween: Tween = null
 const TIME_CARDS: JSON = preload("res://content/meta/prologue_time_cards.json")
-const SCENE_END_HOLDS := {
-	"story_knee_choice": 1.5, "story_last_payment_exit": 1.2,
-	"arc_temptation_01": 1.2, "v2_hanbit_offer_message": 1.2, "v2_demo_first_bill_ledger": 1.5,
-	"order124_m6_first_bill": 1.5,
-}
+const SCENE_END_HOLDS: JSON = preload("res://content/meta/scene_end_holds.json")
 var _time_card: ColorRect
 var _scene_end_remaining := 0.0
 
@@ -5329,9 +5325,7 @@ func _load_next_event():
 	]:
 		_capture_first_bill_replay_snapshot()
 	# Resuming a saved paragraph/result must not repeat its time jump.
-	if not restoring_current_event and not _read_only_replay and event_id in [
-		"story_flashforward", "story_arrival", "story_knee_door", "story_last_payment_wait",
-	]:
+	if not restoring_current_event and not _read_only_replay:
 		var titles: Dictionary = TIME_CARDS.data.get(event_id, {})
 		var caption := str(titles.get(LocaleManager.language, ""))
 		if not caption.is_empty():
@@ -9482,7 +9476,7 @@ func _on_advance():
 		AudioManager.stop_sound("keyboard_phone")
 	if _pending_after_result:
 		if not _read_only_replay:
-			_scene_end_remaining = float(SCENE_END_HOLDS.get(str(_current.get("id", "")), 0.0))
+			_scene_end_remaining = float(SCENE_END_HOLDS.data.get(str(_current.get("id", "")), 0.0))
 		if _scene_end_remaining == 0.0:
 			_after_result_or_beat()
 	else:
