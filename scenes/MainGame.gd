@@ -8427,8 +8427,7 @@ func _next_arc_id(
 	#   거절 가능. 창업/크리에이터 의도가 있으면 안 뜸.
 	if t >= 10 and GameState.current_job.is_empty() \
 			and not f.get("arc_rescue_job_seen", false) \
-			and (not FULL_STORY_FLOW.is_full_run() or HANBIT.allows_rescue(f,
-				f.get(FULL_STORY_FLOW.STATE_KEY, {}).get("read_receipts", {}))) \
+			and (not FULL_STORY_FLOW.is_full_run() or HANBIT.allows_rescue(f, f.get(FULL_STORY_FLOW.STATE_KEY, {}))) \
 			and not f.get("startup_intent", false) \
 			and not f.get("creator_started", false):
 		return "arc_rescue_job"

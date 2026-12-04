@@ -36,7 +36,8 @@ func _drive_main(main: Node) -> bool:
 	if GameState.turn < 25:
 		return await super(main)
 	var weeks := {}
-	var reads: Dictionary = preload("res://systems/FullStoryFlow.gd").snapshot().read_receipts
+	var session: Dictionary = preload("res://systems/FullStoryFlow.gd").snapshot()
+	var reads: Dictionary = session.read_receipts
 	for week in range(1, 25):
 		for read in reads.get(str(week), []):
 			var id: String = read.event_id
@@ -45,7 +46,7 @@ func _drive_main(main: Node) -> bool:
 					_errors.append("duplicate opening event: " + id)
 				weeks[id] = week
 	var declined := "--decline-hanbit" in OS.get_cmdline_user_args()
-	if Recruitment.allows_rescue(flags, reads) != declined:
+	if Recruitment.allows_rescue(flags, session) != declined:
 		_errors.append("losing a later job must not undo the original Hanbit reply")
 	for id: String in Recruitment.WEEK:
 		if weeks.get(id) != Recruitment.WEEK[id] or not flags.get(Recruitment.RECEIPT[id], false):
