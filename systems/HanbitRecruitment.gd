@@ -21,5 +21,13 @@ static func scheduled_event(week: int, flags: Dictionary) -> String:
 	return ""
 
 
+static func appointment_week(month: int) -> int:
+	for id in [INTERVIEW, OFFER]:
+		var week: int = WEEK[id]
+		if (week - 1) / 4 + 1 == month:
+			return week
+	return 0
+
+
 static func awaiting_offer(flags: Dictionary) -> bool:
 	return flags.get(RECEIPT[INTERVIEW], false) and not flags.get(RECEIPT[OFFER], false)

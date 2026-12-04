@@ -3636,6 +3636,19 @@
       ]
     },
     {
+      "tool": "tools/run_hanbit_calendar.py",
+      "godot": true,
+      "why": "본편 새 게임 2회 · 한빛 1주 지원, 5주 면접, 17주 수락·거절, 실제 월급과 구제 일자리",
+      "paths": [
+        "systems/HanbitRecruitment.gd*",
+        "systems/FullStoryFlow.gd",
+        "scenes/MainGame.gd",
+        "playtests/order124/StoryChoiceM1M6Playtest.gd",
+        "tools/run_hanbit_calendar.py",
+        "tools/HanbitCalendarReplay.*"
+      ]
+    },
+    {
       "tool": "tools/run_story_demo_input.py pad",
       "godot": true,
       "why": "공개 체험판 새 게임부터 M06 결산까지 실제 입력과 손조작 확인 (pad)",
