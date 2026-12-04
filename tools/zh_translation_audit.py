@@ -9558,6 +9558,60 @@ def _ui_casino_glossary_numbers(lang: str, key: str, source: str, target: str):
     return mask(source, source_spans), numeric_target, []
 
 
+# The M55 actors count specific things. Chinese orders number, classifier and
+# noun differently from Korean, e.g. "회색 네모 세 곳" / "三个灰色方框".
+_JIYEON_MEETING_COUNTS = {
+    "events:arc_y5_final_offer_jiyeon_reference:/choices/2/result_text": (
+        ("세 곳에 작은 네모", 3, r"[个個]小方框"),
+        ("이 셋", 3, r"[项項]"),
+        ("시계를 한 번", 1, r"眼(?:手?[表錶])"),
+    ),
+    "events:arc_y5_three_in_room_other_actor:/description": (
+        ("의자가 다섯 개", 5, r"[把张張]椅子"),
+        ("일곱 장 제안서", 7, r"[页頁]的提案[书書]"),
+    ),
+    "events:arc_y5_three_in_room_other_actor:/choices/0/result_text": (
+        ("세 문서", 3, r"份文件"),
+        ("세 조항", 3, r"[条條][条條]款"),
+        ("네 목소리", 4, r"[个個][声聲]音"),
+    ),
+    "events:arc_y5_three_in_room_other_actor:/choices/1/result_text": (
+        ("회색 네모 세 곳", 3, r"[个個]灰色方框"),
+    ),
+    "events:arc_y5_three_in_room_other_actor:/choices/2/text": (
+        ("빈 종이 한 장", 1, r"[张張]白[纸紙]"),
+    ),
+    "events:arc_y5_three_in_room_other_actor:/choices/2/result_text": (
+        ("세 질문", 3, r"[个個][问問][题題]"),
+    ),
+    "events:arc_y5_three_in_room_decision_other_actor:/description": (
+        ("회색 네모 세 곳", 3, r"[个個]灰色方框"),
+    ),
+    "events:arc_y5_three_in_room_decision_other_actor:/choices/1/result_text": (
+        ("세 조항", 3, r"[条條][条條]款"),
+    ),
+}
+
+
+def _jiyeon_meeting_numbers(key: str, source: str, target: str):
+    contracts = _JIYEON_MEETING_COUNTS.get(key)
+    if contracts is None or any(source.count(phrase) != 1 for phrase, _, _ in contracts):
+        return None
+    errors = []
+    digits = r"0-9零〇一二两兩三四五六七八九十百千万萬"
+    for phrase, expected, classifier in contracts:
+        pattern = rf"(?<![{digits}])(?P<n>[{digits}]+){classifier}"
+        matches = list(re.finditer(pattern, target))
+        if len(matches) != 1 or _has_numeric_sign_prefix(target, matches[0].start()) \
+                or _chinese_cardinal_value(matches[0].group("n")) != expected:
+            errors.append(f"M55 counter missing or changed: {phrase} ({expected})")
+            continue
+        match = matches[0]
+        target = target[:match.start()] + " " + target[match.end():]
+        source = source.replace(phrase, " ", 1)
+    return source, target, errors
+
+
 def validate_text(lang: str, key: str, source: str, target: Any) -> list[str]:
     """Validate one Korean-source Chinese target without generating content."""
     if lang not in LANGUAGES:
@@ -9640,6 +9694,9 @@ def validate_text(lang: str, key: str, source: str, target: Any) -> list[str]:
     casino_glossary_numbers = _ui_casino_glossary_numbers(lang, key, source, target)
     if casino_glossary_numbers is not None:
         notice_numbers = casino_glossary_numbers
+    meeting_numbers = _jiyeon_meeting_numbers(key, source, target)
+    if meeting_numbers is not None:
+        notice_numbers = meeting_numbers
     if notice_numbers is None:
         errors.extend(_numeric_errors(source, target))
     else:
@@ -21586,11 +21643,48 @@ def _resume_static_ui_self_test(runtime: dict[str, Any]) -> tuple[int, list[str]
     return cases, failures
 
 
+def _jiyeon_meeting_quantity_self_test() -> tuple[int, list[str]]:
+    def rows(directory: str):
+        path = ROOT / "content" / directory / "arc_pre_ending.json"
+        return {row["id"]: row for row in json.loads(path.read_text(encoding="utf-8"))}
+
+    def leaf(rows_by_id, event_id, path):
+        value = rows_by_id[event_id]
+        for part in path.strip("/").split("/"):
+            value = value[int(part)] if part.isdigit() else value[part]
+        return value
+
+    korean = rows("events")
+    cases, failures = 0, []
+    for lang in LANGUAGES:
+        chinese = rows("events_" + lang)
+        for key, contracts in _JIYEON_MEETING_COUNTS.items():
+            _, event, path = key.split(":")
+            source = leaf(korean, event, path)
+            target = leaf(chinese, event, path)
+            cases += 1
+            if errors := validate_text(lang, key, source, target):
+                failures.append(f"M55 canonical {lang} {key}: {errors}")
+                continue
+            for phrase, _, classifier in contracts:
+                match = re.search(r"[0-9零〇一二两兩三四五六七八九十百千万萬]+"
+                                  + classifier, target)
+                for damage in ("九" + match.group()[1:], "", match.group() * 2):
+                    changed = target[:match.start()] + damage + target[match.end():]
+                    cases += 1
+                    if not validate_text(lang, key, source, changed):
+                        failures.append(f"M55 accepted altered {lang} {phrase}: {damage!r}")
+    return cases, failures
+
+
 def run_self_test(
     manifest: dict[str, Any], runtime: dict[str, Any],
 ) -> list[str]:
     failures: list[str] = []
     cases, life_failures = _life_scene_parser_self_test()
+    meeting_cases, meeting_failures = _jiyeon_meeting_quantity_self_test()
+    cases += meeting_cases
+    failures.extend(meeting_failures)
     resume_cases, resume_failures = _resume_static_ui_self_test(runtime)
     cases += resume_cases
     failures.extend(resume_failures)

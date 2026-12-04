@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Play two fresh full-game titles through Jiyeon's signed scope and W227 filing."""
+"""Play fresh full-game titles through Jiyeon's signed scope and W227 filing."""
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
@@ -47,7 +47,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path, help="new directory to store logs and compressed product traces")
     parser.add_argument("--godot", default=os.environ.get("GODOT", "godot"))
+    parser.add_argument("--filing", type=int, nargs="+", choices=(0, 1, 2), default=[0, 1, 2],
+                        help="withdraw (0), file within scope (1), or file outside scope (2)")
     args = parser.parse_args()
+    if len(set(args.filing)) != len(args.filing):
+        parser.error("Each filing choice needs its own output file.")
     if git("status", "--porcelain", "--untracked-files=no"):
         parser.error("Commit tracked changes before recording a source revision.")
     revision = git("rev-parse", "HEAD")
@@ -55,10 +59,10 @@ def main():
     output = args.output.resolve()
     output.mkdir(parents=True, exist_ok=False)
     with ThreadPoolExecutor(max_workers=2) as workers:
-        futures = [workers.submit(replay, args.godot, output, choice, revision, tree) for choice in (0, 1)]
+        futures = [workers.submit(replay, args.godot, output, choice, revision, tree) for choice in args.filing]
         results = [future.result() for future in futures]
     (output / "result.json").write_text(json.dumps({"commit": revision, "runs": results}, indent=2) + "\n")
-    print(f"JIYEON_M55_PAIR_OK {output}")
+    print(f"JIYEON_M55_REPLAYS_OK {output}")
 
 
 if __name__ == "__main__":

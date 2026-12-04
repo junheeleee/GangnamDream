@@ -1048,9 +1048,10 @@ def validate(data: Inputs) -> list[str]:
             errors.append(f"story-rule runtime context missing: {fragment}")
     if source.count("if t >= 133 and t <= 136") != 1:
         errors.append("M34 typed aftermath selector is duplicated or missing")
-    m34_clause = source[source.find("if t >= 133 and t <= 136"):source.find(
-        "if t >= 137", source.find("if t >= 133 and t <= 136")
-    )]
+    # End at this branch's return. Later functions also check these relationships.
+    m34_clause = source.partition("if t >= 133 and t <= 136")[2].partition(
+        'return "arc_y3_cost_of_knowing"'
+    )[0]
     for terminal_flag in (
         "arc_sangchul_reckoning_seen",
         "sangchul_truth_buried",

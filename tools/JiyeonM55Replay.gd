@@ -1,6 +1,6 @@
 extends "res://tools/FullStoryPolicyRun.gd"
-## A paired full-game replay. Both fresh titles use the same romance policy
-## and seed until the player chooses whether to file Jiyeon's signed scope.
+## Each fresh full-game title uses the same romance policy
+## and seed until the player chooses how to file Jiyeon's signed scope.
 
 const M55_FILING := "arc_y5_name_on_line_jiyeon"
 const M55_EXPECTED_WEEKS := {
@@ -24,8 +24,10 @@ func _prepare_contract() -> bool:
 			_filing_choice = 0
 		elif arg == "--jiyeon-filing=1":
 			_filing_choice = 1
+		elif arg == "--jiyeon-filing=2":
+			_filing_choice = 2
 	if _filing_choice == -1:
-		_errors.append("Choose withdrawal (0) or filing within the signed scope (1)")
+		_errors.append("Choose withdrawal (0), filing within scope (1), or filing outside scope (2)")
 		return false
 	return true
 
