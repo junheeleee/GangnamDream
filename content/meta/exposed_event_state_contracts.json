@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "scope": {
-    "root_count": 385,
-    "exposed_count": 542,
-    "root_ids_sha256": "ce3748411418ec3fd0f24c96355f796e0d8371f3cdc45803fc40a413ff4226f2",
-    "exposed_ids_sha256": "11707fee196152724df979126ce4a80c6014720af1a6a6537a73c1af2cdcec2d"
+    "root_count": 391,
+    "exposed_count": 548,
+    "root_ids_sha256": "3c46e0f0301b644203d70dbace3d5b72b09b1faf0fec5ea565b10b770281aa77",
+    "exposed_ids_sha256": "3f5643c59b716e30ccdd8c81d8e7f0f2acc6fd042650b1541e71eee5a76f7fd5"
   },
   "state_sensitive": {
     "amb_coin_00": [
@@ -1491,6 +1491,10 @@
       "location",
       "relationship"
     ],
+    "arc_y5_final_offer_jiyeon_reference": [
+      "location",
+      "relationship"
+    ],
     "arc_y5_final_week_daeun_outbound": [
       "housing",
       "location",
@@ -1555,6 +1559,10 @@
       "location",
       "relationship"
     ],
+    "arc_y5_name_on_line_jiyeon": [
+      "location",
+      "relationship"
+    ],
     "arc_y5_people_verdict_daeun_exact": [
       "location",
       "relationship"
@@ -1566,6 +1574,18 @@
     ],
     "arc_y5_remaining_jaehyuk_or_self": [
       "housing",
+      "location",
+      "relationship"
+    ],
+    "arc_y5_room_consent_receipt_jiyeon": [
+      "location",
+      "relationship"
+    ],
+    "arc_y5_three_in_room_decision_other_actor": [
+      "location",
+      "relationship"
+    ],
+    "arc_y5_three_in_room_other_actor": [
       "location",
       "relationship"
     ],
@@ -2315,6 +2335,9 @@
     ],
     "shadow_snitch_rumor": [
       "location"
+    ],
+    "startup_acquisition_offer": [
+      "employment"
     ],
     "startup_first_user_traction": [
       "employment",

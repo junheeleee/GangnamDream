@@ -1,5 +1,12 @@
 # WORK_LOG.md — 강남드림 작업 기록
 
+## 2026-12-04
+
+- [844 §25·26](queue_archive/ORDER-844-M55-STARTUP.md). 지연의 서명과 창구 선택을 이어 주고, 본편 창업 후 실제 인수 계약과 결말을 연결했다.
+
+- 창업 30억 문 열기(Claude): 본편에서 창업 뒤 32억 인수 제안이 뜰 장치가 없었다(무작위 본 장면 목록 밖). 인수 장면을 5언어로 다시 쓰고(효과 불변) 본 장면 목록에 등록했다(64→65, 기대값 3곳 갱신). 직장·창업 M49~M60 참조 경로는 보류(답변 26). Codex가 실제 실행·1,000판 빈도를 잰다.
+- 지연 M55 3장면 ja·zh-CN·zh-TW 원고(Claude): Codex 빈칸 양식 27칸을 채웠다(답변 25). 다음: 직장·창업 실행 경로 설계.
+
 ## 2026-12-03
 
 - main 빨강 수리 2(Claude): 영어 직장 표시명을 Hanbit Distribution으로 바꾼 뒤 그 이름을 그대로 기대하던 검사 4곳(`demo_core_loop_v2_audit.py`, `core_loop_v2_balance_sim.py`, `CoreLoopV2DCheck.gd`, `CoreLoopV2ECheck.gd`)을 갱신하지 않아 Godot 잡이 실패했다. 기대값을 새 이름으로 맞췄다. 데이터 문자열을 바꿀 때는 `rg -F '<예전 값>' tools`부터 돌린다.

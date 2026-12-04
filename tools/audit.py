@@ -2070,11 +2070,35 @@ def _r3_direct_receipt_owned_ids(state=None):
         r3["signature"][filing] for filing in ("self", "jiyeon")
     } | {r3["guarantee"], r3["father"]["alive"], r3["father"]["passed"], r3["forfeited"]}
 
+def _jiyeon_direct_receipt_owned_ids():
+    # Each applied choice opens the following stage. At the bank, the filed
+    # choice determines whether the player's joint-credit terms survive.
+    with open(os.path.join(ROOT, "scenes", "MainGame.gd"), encoding="utf-8") as source:
+        main = source.read()
+    with open(os.path.join(ROOT, "autoloads", "GameState.gd"), encoding="utf-8") as source:
+        state = source.read()
+    with open(os.path.join(ROOT, "content", "meta", "capital_credit_providers.json"), encoding="utf-8") as source:
+        providers = json.load(source)["joint_consent"]
+    contract = re.search(r"const JIYEON_CONSENT_WEEKS := \{([^}]+)\}", main)
+    if not contract or not all(key in main for key in (
+            "_jiyeon_consent_scene(t, f)", "for week: int in JIYEON_CONSENT_WEEKS:",
+            "not GameState.CAPITAL_CREDIT.applied_read(")):
+        return set()
+    stages = {int(week): event for week, event in re.findall(r'(\d+): "([^"]+)"', contract[1])}
+    for provider in providers:
+        if provider["actor"] == "jiyeon" and provider["ledger"] == "full_story_read" and (
+                stages.get(provider["week"]) == provider["event"]
+                and stages.get(provider["filing_week"]) == provider["filing_event"]
+                and 'entry.get("choice_index") != spec["filing_choice"]' in state):
+            return set(stages.values())
+    return set()
+
 def _chapter5_direct_receipt_owned_ids():
     return _chapter5_causal_direct_receipt_owned_ids() \
         | _chapter5_finale_direct_receipt_owned_ids() \
         | _chapter5_general_finale_direct_receipt_owned_ids() \
-        | _r3_direct_receipt_owned_ids()
+        | _r3_direct_receipt_owned_ids() \
+        | _jiyeon_direct_receipt_owned_ids()
 
 def _inert_event_ids(event_rows, author_only_exempt=frozenset(),
                      direct_receipt_owned=frozenset()):
@@ -2133,7 +2157,10 @@ def check_structural_debt(author_only_exempt=frozenset()):
 def _self_test_chapter5_direct_wiring():
     wired = _chapter5_direct_receipt_owned_ids()
     r3_wired = _r3_direct_receipt_owned_ids()
-    if len(r3_wired) != 8 or len(wired - r3_wired) != 38:
+    jiyeon_wired = _jiyeon_direct_receipt_owned_ids()
+    if len(jiyeon_wired) != 5 or jiyeon_wired & r3_wired:
+        raise AssertionError("expected five distinct Jiyeon consent stages")
+    if len(r3_wired) != 8 or len(wired - r3_wired - jiyeon_wired) != 38:
         raise AssertionError("expected eight R3 roots beside the existing finale routes")
     with open(os.path.join(ROOT, "autoloads", "GameState.gd"), encoding="utf-8") as source:
         missing_commit = source.read().replace("return _r3_record_story_choice(event_id, choice_index)", "return {}")
