@@ -1004,11 +1004,11 @@
     "description": "Sangchul's call connected later than usual. For a while, only the sound of papers turning came through the receiver.\n\n\"Minjun. I'm sorry.\"\n\nThe redevelopment designation had been deferred to the next session. In administrative language it was pending; in the language of money it was effectively dead. The return estimate already included the loss.\n\nSangchul did not say he had been wrong for the first time in thirty years. He offered no excuse and no next deal. In the voice of a man who usually filled every room, only the apology remained.",
     "choices": [
       {
-        "text": "It can't be helped — I knew the risk going in",
-        "result_text": "\"I made the decision myself.\"\n\nThe words came more easily than expected. They were sincere, and they also kept the entire loss from hardening into someone else's betrayal.\n\nAfter the call, {name} entered the returned amount in his ledger. The cell labeled \"tuition\" was painfully large. Renaming the loss did not bring the money back, but it left room for another line below it."
+        "text": "\"I made the decision myself.\"",
+        "result_text": "\"I made the decision myself.\"\n\nThe words came more easily than expected. They were sincere, and they also kept the entire loss from hardening into someone else's betrayal.\n\nAfter the call, {name} entered the returned amount in his ledger. Beside the loss he wrote \"tuition,\" then struck the word through and left only the figure."
       },
       {
-        "text": "Honestly, it feels like a betrayal",
+        "text": "Hang up without answering",
         "result_text": "{name} hung up without answering. Closing the screen did nothing; the red loss remained against the inside of his eyelids.\n\nA sense of betrayal rose before anger. He had known the deal could fail, but had never pictured the person he trusted being wrong.\n\nSangchul might be blameless. Tonight, that fact offered no comfort. The phone rang again, and {name} let it stop on its own."
       }
     ]
