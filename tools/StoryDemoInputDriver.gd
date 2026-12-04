@@ -136,6 +136,8 @@ func _run() -> void:
 
 
 func _story(scene: Node) -> void:
+	if is_instance_valid(scene.get("_time_card")) or float(scene.get("_scene_end_remaining")) > 0.0:
+		return
 	var current: Dictionary = scene.get("_current")
 	var event := str(current.get("id", ""))
 	if last_event != event and not event.is_empty():

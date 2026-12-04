@@ -246,6 +246,15 @@ var _current_transition_contract: Dictionary = {}
 var _direction: Dictionary = {}
 var _direction_camera_tween: Tween = null
 var _portrait_idle_tween: Tween = null
+const TIME_CARDS: JSON = preload("res://content/meta/prologue_time_cards.json")
+const SCENE_END_HOLDS := {
+	"story_knee_choice": 1.5, "story_last_payment_exit": 1.2,
+	"arc_temptation_01": 1.2, "v2_hanbit_offer_message": 1.2, "v2_demo_first_bill_ledger": 1.5,
+	"order124_m6_first_bill": 1.5,
+}
+var _time_card: ColorRect
+var _scene_end_remaining := 0.0
+
 var _direction_hold_active: bool = false
 var _direction_hold_consumed: bool = false
 var _direction_hold_remaining: float = 0.0
@@ -2622,7 +2631,7 @@ func _resume_story_countdown_after_settings() -> void:
 	_start_story_choice_countdown_msec(remaining, _choice_countdown_default_index, total)
 
 func can_manual_save_story() -> bool:
-	var state_allows_save := not _read_only_replay \
+	var state_allows_save := not _read_only_replay and not is_instance_valid(_time_card) and _scene_end_remaining <= 0.0 \
 			and not _transitioning \
 			and not _story_scene_transition_active \
 			and not _current.is_empty()
@@ -5065,6 +5074,7 @@ func _queue_chapter5_finale_same_turn_ingress() -> void:
 	_queue.push_front(next_event_id)
 
 func _load_next_event():
+	_scene_end_remaining = 0.0
 	_reset_advance_hold()
 	_stop_story_choice_countdown()
 	if is_instance_valid(_wedding_lights_out) and _wedding_lights_out.visible:
@@ -5318,6 +5328,29 @@ func _load_next_event():
 		DEMO_CORE_LOOP_V2.FIRST_BILL_LEDGER_ID,
 	]:
 		_capture_first_bill_replay_snapshot()
+	# Resuming a saved paragraph/result must not repeat its time jump.
+	if not restoring_current_event and not _read_only_replay and event_id in [
+		"story_flashforward", "story_arrival", "story_knee_door", "story_last_payment_wait",
+	]:
+		var titles: Dictionary = TIME_CARDS.data.get(event_id, {})
+		var caption := str(titles.get(LocaleManager.language, ""))
+		if not caption.is_empty():
+			var card := preload("res://scenes/fx/PrologueTimeCard.gd").new()
+			_time_card = card
+			var line := Label.new()
+			line.text = caption
+			_register_story_font(line, "font_size", 32)
+			_apply_font(line)
+			add_child(card)
+			card.finished.connect(_reveal_after_time_card, CONNECT_ONE_SHOT)
+			card.present(line, _living_reduced_motion())
+			return
+	_reveal_after_time_card()
+
+
+func _reveal_after_time_card() -> void:
+	_time_card = null
+	var event_id := str(_current.get("id", ""))
 	_render_current()
 	if not _pending_restore_context.is_empty():
 		var restore_context := _pending_restore_context.duplicate(true)
@@ -9265,6 +9298,8 @@ func _start_typing(full_text: String, live_advance: bool = false):
 	_sync_wedding_lights_out(true)
 
 func _process(delta):
+	if is_instance_valid(_time_card):
+		return
 	_refresh_auto_button()
 	_refresh_dialogue_log_button()
 	# 설정을 읽는 동안 장면도 함께 멈춘다. 타이핑·AUTO·연출 홀드가
@@ -9273,6 +9308,11 @@ func _process(delta):
 			or is_instance_valid(_dialogue_log_popup):
 		return
 	# 새 장소가 완전히 드러나기 전에는 첫 문장과 AUTO를 진행하지 않는다.
+	if _scene_end_remaining > 0.0:
+		_scene_end_remaining = maxf(0.0, _scene_end_remaining - delta)
+		if _scene_end_remaining == 0.0:
+			_after_result_or_beat()
+		return
 	if _story_scene_transition_active:
 		return
 	if _direction_hold_active:
@@ -9366,6 +9406,8 @@ func _process_advance_hold(delta: float) -> void:
 
 # ── 입력: 클릭하여 진행 ───────────────────────────────────────
 func _on_advance():
+	if is_instance_valid(_time_card) or _scene_end_remaining > 0.0:
+		return
 	if is_instance_valid(_interaction_beat):
 		# Automation and story advance never wait on a hands-on beat.
 		_interaction_beat.call("auto_complete")
@@ -9439,8 +9481,10 @@ func _on_advance():
 	if str(_current.get("id", "")) == HYUNSU_CONNECTED_CALL:
 		AudioManager.stop_sound("keyboard_phone")
 	if _pending_after_result:
-		# 결과 텍스트를 다 읽음 → 다음 이벤트로
-		_after_result_or_beat()
+		if not _read_only_replay:
+			_scene_end_remaining = float(SCENE_END_HOLDS.get(str(_current.get("id", "")), 0.0))
+		if _scene_end_remaining == 0.0:
+			_after_result_or_beat()
 	else:
 		# 선택지가 하나뿐인 사건은 별도 선택 레일을 열지 않는다. 마지막 문단에
 		# 이미 보인 행동을 새 입력으로 바로 확정해 가짜 결정과 확인 한 번을 없앤다.
@@ -9463,7 +9507,16 @@ func _input(event: InputEvent) -> void:
 		primary = event.button_index == MOUSE_BUTTON_LEFT
 	elif event is InputEventScreenTouch:
 		primary = true
+	if is_instance_valid(_time_card):
+		get_viewport().set_input_as_handled()
+		if primary and event.is_pressed() and not event.is_echo():
+			_simplified_press = true
+			_time_card.call("finish")
+		return
 	if not primary:
+		return
+	if _simplified_press and event.is_echo():
+		get_viewport().set_input_as_handled()
 		return
 	if _simplified_press and not event.is_pressed():
 		_simplified_press = false

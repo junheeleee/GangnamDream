@@ -2545,10 +2545,9 @@ func _show_transition(notice: String = "") -> void:
 	content.offset_top = content.offset_bottom
 	content.add_theme_constant_override("separation", 7 if _compact else 10)
 	_body.add_child(content)
-	var gold := Color("#ebc694")
-	content.add_child(_label(_tf("%d월", "Month %d", month, month), 21 if _compact else 25, gold, true))
-	var heading := _label(str(event.get("title", "")) if _owes_opening() else _next_scene_title(month),
+	var heading := _label(_tf("%d월", "Month %d", month, month),
 			36 if _compact else 48, Color("#fff6e7"), true)
+	heading.name = "MonthHeading"
 	heading.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	content.add_child(heading)
 	var rule := ColorRect.new()
@@ -2718,14 +2717,6 @@ func _asset_progress_label() -> Label:
 	var row := _label(progress, 17 if _compact else 20, C_TEXT, true)
 	row.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	return row
-
-
-func _next_scene_title(month: int) -> String:
-	var titles := PackedStringArray()
-	for event_id in _event_ids_for_month(month):
-		var event: Dictionary = DataRegistry.find_event(str(event_id))
-		titles.append(str(event.get("title", event_id)))
-	return " · ".join(titles)
 
 
 func _last_settlement() -> Dictionary:

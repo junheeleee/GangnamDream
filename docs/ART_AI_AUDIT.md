@@ -192,7 +192,7 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 
 | Kind | Asset | Registry IDs | Raster | Alpha | Hash | Verdict | Review |
 |---|---|---|---:|:---:|:---:|:---:|---|
-| CG | `assets/cg/story/notebook_first_line_v1.png` | `cg_notebook_first_line` | 1586x992 | no | `45c9b97c848f` | PASS-B | 고시원 책상 수첩, 첫 줄 위에 멈춘 펜촉과 오른손. |
+| CG | `assets/cg/story/notebook_first_line_v1.png` | `cg_notebook_first_line` | 1586x992 | no | `fa7fb0e9d662` | PASS-B | 고시원 책상 수첩, 첫 줄 위에 멈춘 펜촉과 오른손. |
 | Portrait | `assets/characters/npc_daeun_regular_offduty_v1.png` | `daeun_regular_offduty` | 1024x1536 | yes | `24d7188524df` | PASS-B | ORDER-547 비저자 원본/KO·EN 두 크기 크롭: 동일 얼굴·남색 사복·투명 경계. native KO 선택0 한정 확인. |
 | Background | `assets/backgrounds/convenience_store_afternoon_v1.png` | `convenience_afternoon` | 1586x992 | no | `0b2c0d1cbdbf` | PASS-B | ORDER-547 비저자 원본/KO·EN 크롭: 오후 실내·익명 직원·동선. native KO 본문 확인. |
 | Background | `assets/backgrounds/convenience_store_exterior_afternoon_v1.png` | `convenience_afternoon_exterior` | 1586x992 | no | `ffe34676416a` | PASS-B | ORDER-547 비저자 원본/KO·EN 크롭: 동일 가게·마른 오후·붉은 의자. native KO 본문/결과 전 확인. |
