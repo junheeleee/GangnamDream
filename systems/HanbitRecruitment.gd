@@ -1,0 +1,25 @@
+extends RefCounted
+
+## Opening recruitment calendar shared by the public demo and the full story.
+const APPLICATION := "story_pressure"
+const INTERVIEW := "v2_hanbit_interview"
+const OFFER := "v2_hanbit_offer_message"
+const WEEK := {APPLICATION: 1, INTERVIEW: 5, OFFER: 17}
+const PREFIX := "receipt:application:hanbit_ops_2026q1:"
+const RECEIPT := {
+	APPLICATION: PREFIX + "submitted",
+	INTERVIEW: PREFIX + "interviewed",
+	OFFER: PREFIX + "resolved",
+}
+
+
+static func scheduled_event(week: int, flags: Dictionary) -> String:
+	if week == WEEK[INTERVIEW] and flags.get(RECEIPT[APPLICATION], false):
+		return INTERVIEW
+	if week == WEEK[OFFER] and flags.get(RECEIPT[INTERVIEW], false):
+		return OFFER
+	return ""
+
+
+static func awaiting_offer(flags: Dictionary) -> bool:
+	return flags.get(RECEIPT[INTERVIEW], false) and not flags.get(RECEIPT[OFFER], false)
