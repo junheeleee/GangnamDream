@@ -4,7 +4,7 @@
 
 ## 실행에서 본 월별 장면
 
-읽기 시간은 표시된 한국어 본문·결과·선택지의 공백 제외 320자/분, 쪽마다 2초, 선택 레일마다 5초로 추정했다. 저장·설정·생각하는 시간, 손조작 숙련도, 월 정산 UI는 제외했다. 등장에는 전화·메시지·회상도 포함한다. 배우가 원화에 있거나 장면 참가자·화자에 나타났을 때 센다. 같은 주의 후속 사건도 별도 장면이다.
+읽기 시간은 표시된 한국어 본문·결과·선택지의 공백 제외 320자/분, 쪽마다 2초, 선택 레일마다 5초로 추정했다. 저장·설정·생각하는 시간, 손조작 숙련도, 월 정산 UI는 제외했다. 등장에는 전화·메시지·회상도 포함한다. 원화·참가자·화자 정보와 실제 읽힌 문단을 함께 보았다. 민준 시점, 상대가 직접 보낸 연락과 SNS 게시물을 포함한다. 같은 주의 후속 사건도 별도 장면이다.
 
 [실행 원본·쪽별 화면 관측·사건별 시간·번역 공백](DEMO-Y1-EVIDENCE.zip) · [월별 원화](DEMO-ART-CONTACT-2026-12-05.md)
 
@@ -13,39 +13,39 @@
 | 1 | 성실 | 15 | 10.6 | 민준 · 아버지 · 채권자 | W1 `story_flashforward`, W1 `story_arrival`, W1 `story_knee_door`, W1 `story_knee_witness`, W1 `story_knee_choice`, W1 `story_last_payment_wait`, W1 `story_last_payment_word`, W1 `story_last_payment_exit`, W1 `story_prologue_dad`, W1 `story_prologue_goal`, W1 `story_prologue_meal`, W1 `story_pressure`, W1 `chapter_card_33`, W3 `arc_intro_02_dad_call`, W4 `arc_temptation_01` |
 | 1 | 투자 | 15 | 10.6 | 민준 · 아버지 · 채권자 | W1 `story_flashforward`, W1 `story_arrival`, W1 `story_knee_door`, W1 `story_knee_witness`, W1 `story_knee_choice`, W1 `story_last_payment_wait`, W1 `story_last_payment_word`, W1 `story_last_payment_exit`, W1 `story_prologue_dad`, W1 `story_prologue_goal`, W1 `story_prologue_meal`, W1 `story_pressure`, W1 `chapter_card_33`, W3 `arc_intro_02_dad_call`, W4 `arc_temptation_01` |
 | 1 | 관계 | 15 | 10.2 | 민준 · 아버지 · 채권자 | W1 `story_flashforward`, W1 `story_arrival`, W1 `story_knee_door`, W1 `story_knee_witness`, W1 `story_knee_choice`, W1 `story_last_payment_wait`, W1 `story_last_payment_word`, W1 `story_last_payment_exit`, W1 `story_prologue_dad`, W1 `story_prologue_goal`, W1 `story_prologue_meal`, W1 `story_pressure`, W1 `chapter_card_33`, W3 `arc_intro_02_dad_call`, W4 `arc_temptation_01` |
-| 2 | 성실 | 4 | 10.0 | 민준 · 카페의 남자 · 한빛 면접관 | W5 `v2_hanbit_interview`, W6 `arc_intro_03_sns`, W7 `cafe_00`, W8 `arc_temptation_fallout` |
-| 2 | 투자 | 4 | 10.0 | 민준 · 카페의 남자 · 한빛 면접관 | W5 `v2_hanbit_interview`, W6 `arc_intro_03_sns`, W7 `cafe_00`, W8 `arc_temptation_fallout` |
-| 2 | 관계 | 4 | 8.4 | 민준 · 카페의 남자 · 한빛 면접관 | W5 `v2_hanbit_interview`, W6 `arc_intro_03_sns`, W7 `cafe_00`, W8 `arc_temptation_clean` |
+| 2 | 성실 | 4 | 10.0 | 김정훈 · 민준 · 박민호 · 이수현 · 카페의 남자 · 한빛 면접관 | W5 `v2_hanbit_interview`, W6 `arc_intro_03_sns`, W7 `cafe_00`, W8 `arc_temptation_fallout` |
+| 2 | 투자 | 4 | 10.0 | 김정훈 · 민준 · 박민호 · 이수현 · 카페의 남자 · 한빛 면접관 | W5 `v2_hanbit_interview`, W6 `arc_intro_03_sns`, W7 `cafe_00`, W8 `arc_temptation_fallout` |
+| 2 | 관계 | 4 | 8.4 | 김정훈 · 민준 · 박민호 · 이수현 · 카페의 남자 · 한빛 면접관 | W5 `v2_hanbit_interview`, W6 `arc_intro_03_sns`, W7 `cafe_00`, W8 `arc_temptation_clean` |
 | 3 | 성실 | 5 | 7.5 | 민준 · 현수 | W9 `arc_intro_04_hyunsu`, W9 `arc_chapter1_close`, W10 `arc_job_first_rejection`, W11 `arc_money_check_mid`, W12 `arc_gosiwon_wall` |
 | 3 | 투자 | 5 | 7.7 | 민준 · 현수 | W9 `arc_intro_04_hyunsu`, W9 `arc_chapter1_close`, W10 `arc_job_first_rejection`, W11 `arc_money_check_mid`, W12 `arc_gosiwon_wall` |
 | 3 | 관계 | 6 | 7.8 | 민준 · 현수 | W9 `arc_intro_04_hyunsu`, W9 `arc_chapter1_close`, W10 `arc_job_first_rejection`, W10 `story_month_cash_note`, W11 `arc_money_check_low`, W12 `arc_gosiwon_wall` |
-| 4 | 성실 | 7 | 8.5 | 다은 · 민준 · 상철 · 아버지 | W13 `racetrack_mentor_meet`, W14 `arc_sangchul_01_meet`, W14 `arc_sangchul_01_measure`, W14 `arc_sangchul_01_answer`, W14 `story_month_cash_note`, W15 `arc_daeun_01_meet`, W16 `arc_father_01_call` |
-| 4 | 투자 | 7 | 8.5 | 다은 · 민준 · 상철 · 아버지 | W13 `racetrack_mentor_meet`, W14 `arc_sangchul_01_meet`, W14 `arc_sangchul_01_measure`, W14 `arc_sangchul_01_answer`, W14 `story_month_cash_note`, W15 `arc_daeun_01_meet`, W16 `arc_father_01_call` |
+| 4 | 성실 | 7 | 8.5 | 경마신문을 든 남자 · 다은 · 민준 · 상철 · 아버지 | W13 `racetrack_mentor_meet`, W14 `arc_sangchul_01_meet`, W14 `arc_sangchul_01_measure`, W14 `arc_sangchul_01_answer`, W14 `story_month_cash_note`, W15 `arc_daeun_01_meet`, W16 `arc_father_01_call` |
+| 4 | 투자 | 7 | 8.5 | 경마신문을 든 남자 · 다은 · 민준 · 상철 · 아버지 | W13 `racetrack_mentor_meet`, W14 `arc_sangchul_01_meet`, W14 `arc_sangchul_01_measure`, W14 `arc_sangchul_01_answer`, W14 `story_month_cash_note`, W15 `arc_daeun_01_meet`, W16 `arc_father_01_call` |
 | 4 | 관계 | 7 | 9.0 | 다은 · 민준 · 상철 · 아버지 | W13 `arc_sangchul_01_meet`, W13 `arc_sangchul_01_coffee`, W13 `arc_sangchul_01_answer`, W14 `arc_daeun_01_meet`, W14 `story_month_cash_note`, W15 `arc_father_01_call`, W16 `arc_father_quiet_call` |
-| 5 | 성실 | 5 | 6.4 | hanbit_recruiting · 민준 · 아버지 · 지연 · 팀장 | W17 `v2_hanbit_offer_message`, W18 `arc_first_job_week`, W18 `story_month_cash_note`, W19 `arc_father_quiet_call`, W20 `arc_jiyeon_01_crash` |
-| 5 | 투자 | 5 | 6.4 | hanbit_recruiting · 민준 · 아버지 · 지연 · 팀장 | W17 `v2_hanbit_offer_message`, W18 `arc_first_job_week`, W18 `story_month_cash_note`, W19 `arc_father_quiet_call`, W20 `arc_jiyeon_01_crash` |
-| 5 | 관계 | 6 | 7.4 | hanbit_recruiting · 민준 · 지연 · 팀장 · 현수 | W17 `v2_hanbit_offer_message`, W18 `arc_first_job_week`, W18 `story_month_cash_note`, W19 `arc_jiyeon_01_crash`, W20 `arc_job_vs_invest`, W20 `arc_hyunsu_night_talk` |
-| 6 | 성실 | 5 | 6.2 | neighbor_choi · 민준 · 상철 · 팀장 · 현수 | W21 `arc_invest_guidance`, W22 `arc_father_02_signal`, W23 `arc_paycheck_reality`, W24 `arc_job_vs_invest`, W24 `arc_hyunsu_night_talk` |
-| 6 | 투자 | 5 | 6.3 | neighbor_choi · 민준 · 상철 · 팀장 · 현수 | W21 `arc_invest_guidance`, W22 `arc_father_02_signal`, W23 `arc_paycheck_reality`, W24 `arc_job_vs_invest`, W24 `arc_hyunsu_night_talk` |
-| 6 | 관계 | 5 | 6.4 | neighbor_choi · 민준 · 상철 | W21 `arc_invest_guidance`, W22 `arc_father_02_signal`, W23 `arc_paycheck_reality`, W24 `arc_gangnam_visit_alone`, W24 `arc_four_months_in` |
-| 7 | 성실 | 5 | 7.3 | 민준 · 상철 | W25 `arc_gangnam_visit_alone`, W25 `arc_four_months_in`, W26 `hyunsu_exam_day`, W27 `hyunsu_result_fail`, W28 `arc_sangchul_02_coffee` |
-| 7 | 투자 | 5 | 7.3 | 민준 · 상철 | W25 `arc_gangnam_visit_alone`, W25 `arc_four_months_in`, W26 `hyunsu_exam_day`, W27 `hyunsu_result_fail`, W28 `arc_sangchul_02_coffee` |
-| 7 | 관계 | 4 | 5.9 | 민준 · 상철 · 재혁 | W25 `hyunsu_exam_day`, W26 `hyunsu_result_fail`, W27 `arc_jaehyuk_01_reunion`, W28 `arc_sangchul_02_coffee` |
-| 8 | 성실 | 4 | 5.5 | 재혁 · 현수 | W29 `arc_jaehyuk_01_reunion`, W30 `story_first_paycheck_feel`, W31 `arc_hyunsu_exam_fail`, W32 `story_first_savings_milestone` |
-| 8 | 투자 | 4 | 5.5 | 재혁 · 현수 | W29 `arc_jaehyuk_01_reunion`, W30 `story_first_paycheck_feel`, W31 `arc_hyunsu_exam_fail`, W32 `story_first_savings_milestone` |
-| 8 | 관계 | 4 | 4.8 | 현수 | W29 `story_first_paycheck_feel`, W30 `arc_hyunsu_exam_fail`, W31 `story_first_savings_milestone`, W32 `health_sleep_debt` |
+| 5 | 성실 | 5 | 6.4 | 민준 · 아버지 · 지연 · 팀장 · 한빛 채용팀 | W17 `v2_hanbit_offer_message`, W18 `arc_first_job_week`, W18 `story_month_cash_note`, W19 `arc_father_quiet_call`, W20 `arc_jiyeon_01_crash` |
+| 5 | 투자 | 5 | 6.4 | 민준 · 아버지 · 지연 · 팀장 · 한빛 채용팀 | W17 `v2_hanbit_offer_message`, W18 `arc_first_job_week`, W18 `story_month_cash_note`, W19 `arc_father_quiet_call`, W20 `arc_jiyeon_01_crash` |
+| 5 | 관계 | 6 | 7.4 | 민준 · 지연 · 팀장 · 한빛 채용팀 · 현수 | W17 `v2_hanbit_offer_message`, W18 `arc_first_job_week`, W18 `story_month_cash_note`, W19 `arc_jiyeon_01_crash`, W20 `arc_job_vs_invest`, W20 `arc_hyunsu_night_talk` |
+| 6 | 성실 | 5 | 6.2 | 민준 · 상철 · 아버지 · 창원 이웃 최씨 · 팀장 · 현수 | W21 `arc_invest_guidance`, W22 `arc_father_02_signal`, W23 `arc_paycheck_reality`, W24 `arc_job_vs_invest`, W24 `arc_hyunsu_night_talk` |
+| 6 | 투자 | 5 | 6.3 | 민준 · 상철 · 아버지 · 창원 이웃 최씨 · 팀장 · 현수 | W21 `arc_invest_guidance`, W22 `arc_father_02_signal`, W23 `arc_paycheck_reality`, W24 `arc_job_vs_invest`, W24 `arc_hyunsu_night_talk` |
+| 6 | 관계 | 5 | 6.4 | 민준 · 상철 · 아버지 · 창원 이웃 최씨 | W21 `arc_invest_guidance`, W22 `arc_father_02_signal`, W23 `arc_paycheck_reality`, W24 `arc_gangnam_visit_alone`, W24 `arc_four_months_in` |
+| 7 | 성실 | 5 | 7.3 | 민준 · 상철 · 현수 | W25 `arc_gangnam_visit_alone`, W25 `arc_four_months_in`, W26 `hyunsu_exam_day`, W27 `hyunsu_result_fail`, W28 `arc_sangchul_02_coffee` |
+| 7 | 투자 | 5 | 7.3 | 민준 · 상철 · 현수 | W25 `arc_gangnam_visit_alone`, W25 `arc_four_months_in`, W26 `hyunsu_exam_day`, W27 `hyunsu_result_fail`, W28 `arc_sangchul_02_coffee` |
+| 7 | 관계 | 4 | 5.9 | 민준 · 상철 · 재혁 · 현수 | W25 `hyunsu_exam_day`, W26 `hyunsu_result_fail`, W27 `arc_jaehyuk_01_reunion`, W28 `arc_sangchul_02_coffee` |
+| 8 | 성실 | 4 | 5.5 | 민준 · 재혁 · 현수 | W29 `arc_jaehyuk_01_reunion`, W30 `story_first_paycheck_feel`, W31 `arc_hyunsu_exam_fail`, W32 `story_first_savings_milestone` |
+| 8 | 투자 | 4 | 5.5 | 민준 · 재혁 · 현수 | W29 `arc_jaehyuk_01_reunion`, W30 `story_first_paycheck_feel`, W31 `arc_hyunsu_exam_fail`, W32 `story_first_savings_milestone` |
+| 8 | 관계 | 4 | 4.8 | 민준 · 현수 | W29 `story_first_paycheck_feel`, W30 `arc_hyunsu_exam_fail`, W31 `story_first_savings_milestone`, W32 `health_sleep_debt` |
 | 9 | 성실 | 4 | 5.9 | 다은 · 민준 · 지연 · 현수 | W33 `callback_doubted_job_echo`, W34 `arc_daeun_02_regular`, W35 `arc_jiyeon_02_store`, W36 `arc_hyunsu_drift` |
 | 9 | 투자 | 4 | 5.8 | 다은 · 민준 · 지연 · 현수 | W33 `health_sleep_debt`, W34 `arc_daeun_02_regular`, W35 `arc_jiyeon_02_store`, W36 `arc_hyunsu_drift` |
 | 9 | 관계 | 3 | 3.7 | 민준 · 지연 · 현수 | W33 `health_sleep_debt`, W34 `arc_jiyeon_02_store`, W35 `arc_hyunsu_drift` |
-| 10 | 성실 | 1 | 0.9 |  | W37 `callback_daeun_first_kind_memory` |
-| 10 | 투자 | 1 | 0.6 |  | W37 `health_sleep_debt` |
-| 10 | 관계 | 1 | 1.0 |  | W37 `callback_accepted_job_grind_echo` |
-| 11 | 성실 | 2 | 2.2 | 현수 | W41 `callback_crossed_line_early_echo`, W42 `arc_hyunsu_new_path` |
-| 11 | 투자 | 2 | 2.3 | 현수 | W41 `callback_crossed_line_early_echo`, W42 `arc_hyunsu_new_path` |
-| 11 | 관계 | 2 | 2.3 | 현수 | W41 `arc_hyunsu_new_path`, W42 `health_checkup_00` |
-| 12 | 성실 | 4 | 4.8 |  | W45 `story_one_year`, W46 `callback_daeun_supportive_warmth`, W48 `arc_year1_close`, W48 `arc_year1_scene` |
-| 12 | 투자 | 5 | 5.7 |  | W45 `story_one_year`, W46 `callback_daeun_supportive_warmth`, W47 `health_checkup_00`, W48 `arc_year1_close`, W48 `arc_year1_scene` |
-| 12 | 관계 | 3 | 3.5 |  | W45 `story_one_year`, W48 `arc_year1_close`, W48 `arc_year1_scene` |
+| 10 | 성실 | 1 | 0.9 | 다은 · 민준 | W37 `callback_daeun_first_kind_memory` |
+| 10 | 투자 | 1 | 0.6 | 민준 | W37 `health_sleep_debt` |
+| 10 | 관계 | 1 | 1.0 | 민준 | W37 `callback_accepted_job_grind_echo` |
+| 11 | 성실 | 2 | 2.2 | 민준 · 현수 | W41 `callback_crossed_line_early_echo`, W42 `arc_hyunsu_new_path` |
+| 11 | 투자 | 2 | 2.3 | 민준 · 현수 | W41 `callback_crossed_line_early_echo`, W42 `arc_hyunsu_new_path` |
+| 11 | 관계 | 2 | 2.3 | 민준 · 의사 · 현수 | W41 `arc_hyunsu_new_path`, W42 `health_checkup_00` |
+| 12 | 성실 | 4 | 4.8 | 다은 · 민준 | W45 `story_one_year`, W46 `callback_daeun_supportive_warmth`, W48 `arc_year1_close`, W48 `arc_year1_scene` |
+| 12 | 투자 | 5 | 5.7 | 다은 · 민준 · 의사 | W45 `story_one_year`, W46 `callback_daeun_supportive_warmth`, W47 `health_checkup_00`, W48 `arc_year1_close`, W48 `arc_year1_scene` |
+| 12 | 관계 | 3 | 3.5 | 민준 | W45 `story_one_year`, W48 `arc_year1_close`, W48 `arc_year1_scene` |
 
 ## M07~M12 번역·손조작·원화
 
@@ -111,5 +111,14 @@
 | 민서 | 성실 | — | — | — |
 | 민서 | 투자 | — | — | — |
 | 민서 | 관계 | — | — | — |
+| 박민호 (SNS) | 성실 | W6 · 14분 · `arc_intro_03_sns` | — | — |
+| 박민호 (SNS) | 투자 | W6 · 14분 · `arc_intro_03_sns` | — | — |
+| 박민호 (SNS) | 관계 | W6 · 13분 · `arc_intro_03_sns` | — | — |
+| 이수현 (SNS) | 성실 | W6 · 14분 · `arc_intro_03_sns` | — | — |
+| 이수현 (SNS) | 투자 | W6 · 14분 · `arc_intro_03_sns` | — | — |
+| 이수현 (SNS) | 관계 | W6 · 13분 · `arc_intro_03_sns` | — | — |
+| 김정훈 (SNS) | 성실 | W6 · 14분 · `arc_intro_03_sns` | — | — |
+| 김정훈 (SNS) | 투자 | W6 · 14분 · `arc_intro_03_sns` | — | — |
+| 김정훈 (SNS) | 관계 | W6 · 13분 · `arc_intro_03_sns` | — | — |
 
 재혁은 세 경로 모두 첫 만남 뒤 W48까지 별도 두 번째 사건이 관측되지 않았다. 상철은 첫날 같은 주에 대화가 여러 사건으로 갈라진다. 지연은 첫 충돌에서 먼저 등장하고 정류장에서 이름을 밝힌다. 아버지의 작업화와 이전 만남을 회상하는 인물 이름은 등장으로 세지 않았다. 한빛 채용 계정, 면접관, 팀장, 채권자, 카페의 남자는 역할로만 식별돼 이 표에서 제외했다. 정산·메뉴와 개인별 숙고·손조작 시간에 따라 실제 시계 시간은 달라진다.
