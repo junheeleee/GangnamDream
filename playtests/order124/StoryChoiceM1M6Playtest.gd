@@ -47,12 +47,10 @@ const OPENING_BEATS := [
 	"story_last_payment_exit", "story_prologue_dad", "story_prologue_goal",
 	"story_prologue_meal", "story_pressure",
 ]
-const INTERVIEW := "v2_hanbit_interview"
-const OFFER := "v2_hanbit_offer_message"
+const HANBIT = preload("res://systems/HanbitRecruitment.gd")
 const CAFE := "cafe_00"
 const WALK := "v2_gangnam_receipt_walk"
 const PUBLIC_WEEKLY := "story_demo_weekly_schedule"
-const APPLICATION := "receipt:application:hanbit_ops_2026q1:"
 const SNS_EVENT := "arc_intro_03_sns"
 const MONTH_EVENTS := {
 	1: ["arc_temptation_01"],
@@ -688,7 +686,7 @@ func _recover_failed_story_return(result: Dictionary) -> void:
 			# authored scene. Persist collected receipts before showing it.
 			_session["phase"] = "transition"
 			_session["game_state"] = GameState.serialize().duplicate(true)
-			if _session.get(PUBLIC_WEEKLY, false) and qa_current_month() in [2, 3, 5] and _save_session():
+			if _session.get(PUBLIC_WEEKLY, false) and _weekly_month(qa_current_month()) and _save_session():
 				call_deferred("_launch_story")
 			elif _save_session():
 				_show_transition(_t(
@@ -738,7 +736,7 @@ func _launch_story() -> void:
 	if queue.is_empty():
 		_close_month(month)
 		return
-	if _session.get(PUBLIC_WEEKLY, false) and month in [2, 3, 5]:
+	if _session.get(PUBLIC_WEEKLY, false) and _weekly_month(month):
 		queue = [queue.front()]
 		if not _advance_to_story_week(month, str(queue.front())):
 			_restore_m6_route_transaction(state_before, session_before)
@@ -912,7 +910,7 @@ func _collect_current_month_choices() -> void:
 func _event_ids_for_month(month: int) -> Array:
 	if month == 1 and _session.get("m01_sns", false) == true:
 		return [SNS_EVENT, "arc_temptation_01"]
-	if _session.get(PUBLIC_WEEKLY, false) and month in [2, 3, 5]:
+	if _session.get(PUBLIC_WEEKLY, false) and _weekly_month(month):
 		return _weekly_events(month)
 	if month == 2:
 		return ["arc_temptation_fallout"] if _m02_route() == "fallout" else ["arc_temptation_clean"]
@@ -936,19 +934,22 @@ static func _cafe_chain() -> Array[String]:
 	return result
 
 
+static func _weekly_month(month: int) -> bool:
+	return month == 3 or HANBIT.appointment_week(month) > 0
+
+
 static func _weekly_events(month: int) -> Array[String]:
 	var events: Array[String] = []
+	var recruitment := HANBIT.scheduled_event(HANBIT.appointment_week(month), GameState.flags)
+	if not recruitment.is_empty():
+		events.append(recruitment)
 	match month:
 		2:
-			if GameState.flags.get(APPLICATION + "submitted", false):
-				events.append(INTERVIEW)
 			events.append("arc_temptation_fallout" if GameState.flags.get("lent_account", false) else "arc_temptation_clean")
 		3:
 			events.assign(MONTH_EVENTS[3])
 			events.append_array(_cafe_chain())
 		5:
-			if GameState.flags.get(APPLICATION + "interviewed", false):
-				events.append(OFFER)
 			events.append_array(MONTH_EVENTS[5])
 	return events
 
@@ -956,7 +957,9 @@ static func _weekly_events(month: int) -> Array[String]:
 func _scheduled_offset(month: int, event_id: String) -> int:
 	if not _session.get(PUBLIC_WEEKLY, false):
 		return 0
-	if month == 2 and event_id != INTERVIEW or month == 6:
+	if HANBIT.WEEK.has(event_id):
+		return (int(HANBIT.WEEK[event_id]) - 1) % 4
+	if month == 2 or month == 6:
 		return 3
 	if month == 3 and event_id.begins_with("cafe_"):
 		for entry in GameState.event_log:
@@ -1198,12 +1201,12 @@ static func install_story_demo_runtime_events(session: Dictionary = {}) -> void:
 	if session.is_empty():
 		session = _public_runtime_session_for_event_install()
 	if session.get(PUBLIC_WEEKLY, false):
-		for event_id in ["story_pressure", INTERVIEW, OFFER]:
+		for event_id: String in HANBIT.RECEIPT:
 			var event := _install_runtime_choice_receipts(event_id)
-			var status := "submitted" if event_id == "story_pressure" else ("interviewed" if event_id == INTERVIEW else "resolved")
+			var receipt: String = HANBIT.RECEIPT[event_id]
 			for choice in event.get("choices", []):
-				if APPLICATION + status not in choice.flags:
-					choice.flags.append(APPLICATION + status)
+				if receipt not in choice.flags:
+					choice.flags.append(receipt)
 		for event_id in DataRegistry.events_by_id.keys():
 			if str(event_id).begins_with("cafe_"):
 				_install_runtime_choice_receipts(str(event_id))
@@ -1841,7 +1844,7 @@ static func _live_story_receipt_contract(
 			scheduled.append(M6_EVENT_ID)
 		_:
 			return {"valid": false}
-	if weekly and month in [2, 3, 5]:
+	if weekly and _weekly_month(month):
 		scheduled = _weekly_events(month)
 		for event_id in scheduled:
 			if event_id not in alternatives:

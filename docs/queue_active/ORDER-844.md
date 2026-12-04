@@ -164,8 +164,10 @@
 - 원고 수령 뒤 부동산 실행·미실행과 1,000판을 측정한다.
 - [x] A13 StatRow 예외.
 
-Codex 의견 · [§18~21 인계](../queue_backlog/ORDER-844-HANDS-ON-LOCATIONS.md)
+Codex 의견 [§18~21 인계](../queue_backlog/ORDER-844-HANDS-ON-LOCATIONS.md)
 
 ### Codex 의견 (2026-12-04)
 
-[§25·26 변경 사건·본편 재현·창업 빈도](../queue_archive/ORDER-844-M55-STARTUP.md). 번역 영수증 114건 재검증 완료.
+[§25·26 지연·창업 실측](../queue_archive/ORDER-844-M55-STARTUP.md).
+
+- [x] §17 [한빛 채용·급여·전후 각 1,000판](../queue_archive/ORDER-844-HANBIT.md).

@@ -7,6 +7,7 @@ const STEAM_APP_ID := "STEAM_APP_ID"  # TODO: Steamworks 등록 후 실제 App I
 const STEAM_FALLBACK_URL := "https://store.steampowered.com/search/?term=Gangnam%20Dream"
 const SEOUL_MAP_STRIP_SCRIPT = preload("res://ui_components/SeoulMapStrip.gd")
 const DEMO_CORE_LOOP_V2 = preload("res://systems/DemoCoreLoopV2.gd")
+const HANBIT = preload("res://systems/HanbitRecruitment.gd")
 const FULL_STORY_FLOW = preload("res://systems/FullStoryFlow.gd")
 const BODY_BAND_SCENES = preload("res://systems/BodyBandScenes.gd")
 const BODY_TIDE = preload("res://systems/BodyTide.gd")
@@ -8175,6 +8176,11 @@ func _next_arc_id(
 	if not generic_finale_id.is_empty():
 		return generic_finale_id
 
+	if FULL_STORY_FLOW.is_full_run():
+		var recruitment := HANBIT.scheduled_event(t, f)
+		if not recruitment.is_empty() and not f.get(HANBIT.RECEIPT[recruitment], false):
+			return recruitment
+
 	var consent_scene := _jiyeon_consent_scene(t, f)
 	if not consent_scene.is_empty():
 		return consent_scene
@@ -8421,6 +8427,7 @@ func _next_arc_id(
 	#   거절 가능. 창업/크리에이터 의도가 있으면 안 뜸.
 	if t >= 10 and GameState.current_job.is_empty() \
 			and not f.get("arc_rescue_job_seen", false) \
+			and (not FULL_STORY_FLOW.is_full_run() or HANBIT.allows_rescue(f, f.get(FULL_STORY_FLOW.STATE_KEY, {}))) \
 			and not f.get("startup_intent", false) \
 			and not f.get("creator_started", false):
 		return "arc_rescue_job"
@@ -8490,7 +8497,9 @@ func _next_arc_id(
 
 	# ── 임상철 투자 길잡이 — 첫 만남 2주 후 (30억 경로 안내) ──
 	if t >= 12 and f.get("arc_sangchul_met_seen", false) \
-			and not f.get("arc_invest_guidance_seen", false):
+			and not f.get("arc_invest_guidance_seen", false) \
+			and (not FULL_STORY_FLOW.is_full_run() or not f.get(HANBIT.RECEIPT[HANBIT.APPLICATION], false) \
+				or f.get("has_received_paycheck", false)):
 		if not _resolve_demo_narrative_bridge(
 				"arc_invest_guidance", t, preview_only, resolve_bridges):
 			return "arc_invest_guidance"

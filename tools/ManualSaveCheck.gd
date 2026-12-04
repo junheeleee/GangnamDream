@@ -2905,9 +2905,10 @@ func _check_full_story_production() -> void:
 			"normal owner stopped at the old preview cap or missed M06/M07 durable resume")
 		_expect(reads.has("story_flashforward") and reads.has("chapter_card_33") \
 				and reads.has("arc_temptation_01") and reads.has("arc_temptation_clean") \
-				and reads.has("arc_rescue_job") and reads.has("arc_first_job_week_convenience") \
+				and reads.has("v2_hanbit_interview") and reads.has("v2_hanbit_offer_message") \
+				and not reads.has("arc_rescue_job") and reads.has("arc_first_job_week") \
 				and reads.has("arc_paycheck_reality") \
-				and str(GameState.current_job.get("id", "")) == "job_01" \
+				and str(GameState.current_job.get("id", "")) == "job_03" \
 				and bool(GameState.flags.get("has_received_paycheck", false)),
 			"normal actual selectors lost opening/hiring/first work/first paycheck")
 		var encouraged: bool = bool(GameState.flags.get("hyunsu_encouraged", false))

@@ -26,6 +26,9 @@ const APPROVED_EMPLOYED := {"work_performance": 1, "mental": 1}
 const APPROVED_RECOVERY := {"health": 1, "mental": 3}
 
 
+const HANBIT = preload("res://systems/HanbitRecruitment.gd")
+
+
 static func initialize_fresh_preview() -> bool:
 	if owns_session():
 		return valid_session()
@@ -444,6 +447,11 @@ static func close_result(
 	pending.pop_front()
 	if not follow_up.is_empty():
 		pending.push_front(follow_up)
+	# Only the live W1 choice enrolls a full save. Earlier releases' read
+	# history stays on its existing route when loaded after the opening.
+	if is_full_run() and not expression and HANBIT.WEEK.get(event_id, 0) == GameState.turn:
+		if event_id == HANBIT.APPLICATION or HANBIT.scheduled_event(GameState.turn, GameState.flags) == event_id:
+			GameState.flags[HANBIT.RECEIPT[event_id]] = true
 	_store(state)
 	return true
 

@@ -735,6 +735,8 @@ def evalconds(conds, S):
         # own runtime gate; here the memory helper must remain false so the
         # canonical legacy Week-25 failure branch stays in the simulated graph.
         c = re.sub(r'\bv2_hyunsu_receipt_known\b', 'False', c)
+        # These legacy traces never started a FullStoryFlow campaign.
+        c = c.replace('FULL_STORY_FLOW.is_full_run()', 'False')
         c = c.replace("false", "False").replace("true", "True")
         c = c.replace(
             "CHAPTER5_CAUSAL_ROUTE.ENTRY_PLAYER_ROUTE", '"투자형"')

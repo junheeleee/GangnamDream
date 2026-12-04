@@ -139,11 +139,15 @@ func _parse_args() -> void:
 			_expected_profile_hash = arg.substr(15)
 
 
+func _requires_clean_candidate() -> bool:
+	return true
+
+
 func _prepare_contract() -> bool:
 	if _profile_id.is_empty() or _trace_output_path.is_empty() \
 			or _candidate_commit.length() != 40 \
 			or _candidate_tree.length() != 40 \
-			or _candidate_dirty \
+			or (_requires_clean_candidate() and _candidate_dirty) \
 			or _expected_profile_hash.length() != 64:
 		_errors.append("runtime trace identity arguments are incomplete or dirty")
 		return false
