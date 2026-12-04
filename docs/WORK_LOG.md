@@ -2,6 +2,8 @@
 
 ## 2026-12-05
 
+- 밤샘 8 조사 완료. 공개 데모에서 선택지 하나가 이어 읽기로 확정되는 사건 15개를 확인했다. [목록과 전환 직전·직후 30장](queue_archive/DEMO-SINGLE-CHOICE-2026-12-05.md). 노트 4의 실제 제보 시점은 여전히 미확정이다.
+
 - 밤샘 7 완료. 세 정책의 48주 실행, 현재 체험판 분기와 1장 지도·후속 선택을 대조해 월별 RGB PNG 12장과 색온도·채도 표를 만들었다. [원화 대조표](queue_archive/DEMO-ART-CONTACT-2026-12-05.md). 화풍 판정은 Claude 대기.
 
 - 밤샘 6 완료. 결과의 마지막 글자 뒤 1.5초, 새 입력으로 건너뛰기 및 수동 읽기 정지를 실행 검증했다. 프롤로그는 story_knee_choice, story_last_payment_exit, story_prologue_dad, story_prologue_goal. M01~M06은 arc_temptation_01, arc_temptation_clean/fallout(갈래별), arc_daeun_01_meet, arc_sangchul_01_meet, arc_jaehyuk_01_reunion, order124_m6_first_bill. [연출 원장](../content/meta/scene_end_holds.json).
