@@ -281,10 +281,32 @@ func _check_cafe_folder_resume(row: Dictionary) -> void:
 	print("CAFE_FOLDER_RESULT_RESUME_OK lang=%s device=%s choice=0 receipts=1" % [LocaleManager.language, _device])
 
 
+func _pin_fits_glass(beat: Control) -> bool:
+	var id := str(beat.get("backdrop_path")).get_file().get_basename()
+	var rects: Dictionary = preload("res://content/meta/hands_on_locations.json").data.pin_glass_rects
+	var coords: Array = rects.get(id, [])
+	var panel := beat.find_child("PinPad", true, false) as Control
+	if coords.size() != 4 or not panel:
+		return false
+	var art := panel.get_parent().get_parent() as TextureRect
+	if not art:
+		return false
+	var glass := art.get_global_transform() * Rect2(coords[0], coords[1], coords[2], coords[3])
+	if glass.get_center().distance_to(panel.get_global_rect().get_center()) > 2.0:
+		return false
+	for key: Button in beat.get("_keys").values():
+		if not glass.encloses(key.get_global_rect()):
+			return false
+	return glass.encloses(panel.get_global_rect())
+
+
 func _operate(beat: Control, row: Dictionary) -> void:
 	var center := get_viewport().get_visible_rect().size * 0.5
 	match row.kind:
 		"pin":
+			if not _pin_fits_glass(beat):
+				_fail(row, "keypad exceeds or misses the center of the authored glass")
+				return
 			if row.params.has("wrong_reply_key"):
 				for key in ["2", "2", "2", "2", "ok"]:
 					var wrong: Button = beat.get("_keys")[key]

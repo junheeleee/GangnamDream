@@ -12,6 +12,7 @@ extends Control
 signal completed(pin: String)
 
 const BANK_ART := "res://assets/interaction/bank_keypad.jpg"
+const LOCATIONS: JSON = preload("res://content/meta/hands_on_locations.json")
 const BANK_CANVAS := Vector2(1280, 800)
 const DIGITS := 4
 const KEY_ROWS := [["1", "2", "3"], ["4", "5", "6"], ["7", "8", "9"], ["del", "0", "ok"]]
@@ -73,18 +74,25 @@ func _fit_bank_canvas(art: TextureRect) -> void:
 
 
 func _build_pad(surface: Control) -> void:
-	var bank := backdrop_path == BANK_ART and surface != self
-	var phone := surface != self and not bank
+	var surface_id := backdrop_path.get_file().get_basename()
+	var glass: Array = LOCATIONS.data.pin_glass_rects.get(surface_id, [])
+	var registered := surface != self and glass.size() == 4
+	var bank := registered and backdrop_path == BANK_ART
 	var panel := PanelContainer.new()
 	panel.name = "PinPad"
-	surface.add_child(panel)
-	if bank or phone:
+	if registered:
+		# Both the glass and the keys inherit the same art-space cover transform.
+		var center := CenterContainer.new()
+		center.name = "PinGlass"
+		center.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		center.position = Vector2(glass[0], glass[1])
+		center.size = Vector2(glass[2], glass[3])
+		surface.add_child(center)
+		center.add_child(panel)
 		UIStyle.beat_panel(panel, Color.TRANSPARENT, Vector4.ZERO)
-		panel.position = Vector2(462, 237) if bank else Vector2(504, 190)
-		panel.size = Vector2(356, 320) if bank else Vector2(270, 380)
-		if backdrop_path.ends_with("/lounge_pin.jpg"):
-			panel.position = Vector2(502, 143)
+		panel.custom_minimum_size.x = 356.0 if bank else 269.0
 	else:
+		surface.add_child(panel)
 		UIStyle.beat_panel(panel, Color(0.09, 0.10, 0.12, 0.97), Vector4(28, 24, 28, 24))
 		panel.custom_minimum_size = Vector2(340, 0)
 		panel.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
@@ -102,7 +110,7 @@ func _build_pad(surface: Control) -> void:
 		else LocaleManager.ui("비밀번호 4자리", "Enter 4-digit PIN")
 	_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	UIStyle.beat_text(_status, 18, Color(UIStyle.UI_INK_FOCUS))
-	if bank or phone:
+	if registered:
 		_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		_status.custom_minimum_size.y = 24
 		_status.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -130,7 +138,7 @@ func _build_pad(surface: Control) -> void:
 			var button := Button.new()
 			button.name = "Key_" + str(key)
 			button.custom_minimum_size = Vector2(112, 51) if bank else Vector2(83, 55)
-			if bank or phone:
+			if registered:
 				_style_bank_key(button)
 			button.text = _key_label(str(key))
 			button.add_theme_font_size_override("font_size", 24 if str(key).is_valid_int() else 16)

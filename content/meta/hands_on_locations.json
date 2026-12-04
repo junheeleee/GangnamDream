@@ -69,6 +69,17 @@
     "gangnam": "gangnam_apartment",
     "daeun_newlywed_home": "daeun_newlywed_home"
   },
+  "pin_glass_rects": {
+    "phone": [468, 145, 282, 495],
+    "studio_phone": [451, 105, 300, 554],
+    "villa_phone": [460, 109, 284, 536],
+    "apartment_phone": [476, 119, 292, 522],
+    "gangnam_phone": [482, 108, 308, 558],
+    "newlywed_phone": [486, 99, 302, 570],
+    "bank_keypad": [437, 232, 403, 333],
+    "lounge_pin": [491, 110, 280, 447],
+    "broker_pin": [494, 155, 281, 501]
+  },
   "phone_glass_centers": {
     "phone": 0.476, "studio_phone": 0.472, "villa_phone": 0.471,
     "apartment_phone": 0.488, "gangnam_phone": 0.499, "newlywed_phone": 0.498
