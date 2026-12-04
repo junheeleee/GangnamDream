@@ -2157,7 +2157,10 @@ def check_structural_debt(author_only_exempt=frozenset()):
 def _self_test_chapter5_direct_wiring():
     wired = _chapter5_direct_receipt_owned_ids()
     r3_wired = _r3_direct_receipt_owned_ids()
-    if len(r3_wired) != 8 or len(wired - r3_wired) != 38:
+    jiyeon_wired = _jiyeon_direct_receipt_owned_ids()
+    if len(jiyeon_wired) != 5 or jiyeon_wired & r3_wired:
+        raise AssertionError("expected five distinct Jiyeon consent stages")
+    if len(r3_wired) != 8 or len(wired - r3_wired - jiyeon_wired) != 38:
         raise AssertionError("expected eight R3 roots beside the existing finale routes")
     with open(os.path.join(ROOT, "autoloads", "GameState.gd"), encoding="utf-8") as source:
         missing_commit = source.read().replace("return _r3_record_story_choice(event_id, choice_index)", "return {}")

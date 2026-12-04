@@ -9,6 +9,7 @@ from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import hashlib
+import gzip
 import json
 import os
 import secrets
@@ -70,6 +71,7 @@ def main():
     parser.add_argument("--start", type=int, default=84426001)
     parser.add_argument("--founders", type=int, default=1000)
     parser.add_argument("--workers", type=int, default=6)
+    parser.add_argument("--compare", type=Path, help="compare measured per-seed outcomes with a previous .jsonl or .jsonl.gz")
     args = parser.parse_args()
     if min(args.start, args.founders, args.workers) < 1:
         parser.error("positive start, founders and workers required")
@@ -114,7 +116,23 @@ def main():
                                            "target_founders":args.founders, "counts":dict(counts)}, indent=2) + "\n")
             partial.replace(summary)
             print("FOUNDER_SERIES_PROGRESS", dict(counts), flush=True)
-    (args.out / "games.jsonl").write_text("".join(json.dumps(row) + "\n" for row in rows))
+    encoded = "".join(json.dumps(row) + "\n" for row in rows).encode()
+    (args.out / "games.jsonl").write_bytes(encoded)
+    (args.out / "games.jsonl.gz").write_bytes(gzip.compress(encoded, mtime=0))
+    if args.compare:
+        previous = args.compare.read_bytes()
+        if args.compare.suffix == ".gz":
+            previous = gzip.decompress(previous)
+        expected = [json.loads(line) for line in previous.splitlines()]
+        if len(expected) != len(rows):
+            raise ValueError("Seed prefix length differs")
+        for before, after in zip(expected, rows):
+            # Run-level retry bookkeeping need not match between computers.
+            if {k: v for k, v in before.items() if k != "retries"} != {
+                k: v for k, v in after.items() if k != "retries"
+            }:
+                raise ValueError(f"Different trajectory at seed {after['seed']}")
+        print("FOUNDER_SERIES_COMPARE_OK", len(rows))
 
 
 if __name__ == "__main__":

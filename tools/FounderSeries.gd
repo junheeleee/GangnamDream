@@ -12,6 +12,10 @@ class Main extends "res://scenes/MainGame.gd":
 		set_process(false)
 		_init_systems()
 		set_meta("_screenshot_qa_static_surface", true)
+	func _enter_minigame_overlay(_overlay: Node = null) -> void:
+		_minigame_overlay_active = true
+	func _exit_minigame_overlay() -> void:
+		_minigame_overlay_active = false
 	func _full_story_route_week() -> bool:
 		return true
 	func _refresh_all():
@@ -28,6 +32,8 @@ var story := Story.new()
 var failure: String = ""
 var ending: String = ""
 var result := {}
+var seeded_first_scene := false
+var trace_choices := false
 
 func _ready() -> void:
 	add_child(main)
@@ -37,14 +43,16 @@ func _ready() -> void:
 func _run() -> void:
 	var args := OS.get_cmdline_user_args()
 	var run_seed := int(args[0])
+	trace_choices = "--trace-choices" in args
 	var template: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(args[1])).profiles[0]
 	var started := Time.get_ticks_msec()
 	seed(run_seed)
 	GameState.start_new_game()
+	main.investment_system.initialize()
 	_profile = template.duplicate(true)
 	_profile.seed = run_seed
 	result = {"seed": run_seed, "founded": false, "offered": false,
-		"peak": GameState.get_total_asset_value(), "events": 0}
+		"peak": GameState.get_total_asset_value(), "events": 0, "activities": {}}
 	if not Flow.initialize_fresh_run():
 		failure = "fresh full-story owner"
 	else:
@@ -71,31 +79,98 @@ func _play_calendar() -> void:
 		if GameState.is_game_over or not failure.is_empty():
 			return
 		var week: int = GameState.turn
-		main._run_week_start_economy()
-		main._full_story_record_month_cash_opening()
 		if GameState.chapter5_finale_ending_ready():
 			GameState.consume_chapter5_finale_ending_check()
 			main._check_game_over_with_monotonic_story_state()
 			continue
-		var activity := Flow.pending_activity_id()
-		if not activity.is_empty():
-			# This policy makes no direct trade/bet in optional activities.
-			if not Flow.begin_activity(activity) or not Flow.close_activity(activity, 0, 0.0):
-				failure = "activity " + activity
-				return
 		if main._full_story_cash_has_pending() and not main._full_story_ack_month_cash(week - 1):
 			failure = "month cash acknowledgement"
 			return
-		main._begin_month_story_and_render()
-		if not GameState.pending_story_queue.is_empty():
+		main._begin_month()
+		# StoryMode returns through a different product router from week opening.
+		# Its first operation settles immediate endings (including the sale).
+		while not GameState.pending_story_queue.is_empty():
+			if not seeded_first_scene:
+				seed(int(result.seed))
+				seeded_first_scene = true
 			if not _chain():
 				return
-			continue
+			main.investment_system.initialize()
+			main._continue_after_story()
+			if GameState.is_game_over:
+				return
+		var activity := Flow.pending_activity_id()
+		if not activity.is_empty():
+			if not _play_activity(activity):
+				failure = "activity " + activity
+				return
+			main._continue_after_story()
+			if GameState.is_game_over:
+				return
 		if not main._full_story_advance_week(week) and not GameState.is_game_over:
 			failure = "advance"
 			return
 		result.peak = maxf(result.peak, GameState.get_total_asset_value())
 	failure = "calendar did not terminate"
+
+
+# Use the same product session, signed trade book and exit signal as the
+# keyboard witness. At zero bets the three gambling activities still open and
+# close normally, so travel/regulars/visit state belongs to the real scene.
+func _play_activity(name: String) -> bool:
+	var before: float = GameState.money
+	match name:
+		"racetrack":
+			if not is_instance_valid(main.racetrack):
+				main.racetrack = preload("res://scenes/RaceTrack.gd").new()
+				main.add_child(main.racetrack)
+				main.racetrack.closed.connect(main._on_racetrack_closed)
+			main._open_racetrack()
+			main.racetrack._on_exit()
+		"holdem":
+			if not is_instance_valid(main.holdem_club):
+				main.holdem_club = preload("res://scenes/HoldemClub.gd").new()
+				main.add_child(main.holdem_club)
+				main.holdem_club.closed.connect(main._on_holdem_closed)
+			main._open_holdem()
+			main.holdem_club._pad_leave()
+		"jeongseon_casino":
+			if not is_instance_valid(main.jeongseon_casino):
+				main.jeongseon_casino = preload("res://scenes/JeongseonCasino.gd").new()
+				main.add_child(main.jeongseon_casino)
+				main.jeongseon_casino.closed.connect(main._on_jeongseon_casino_closed)
+			main._open_jeongseon_casino()
+			main.jeongseon_casino._close()
+		"trading_floor":
+			if not is_instance_valid(main.trading_floor):
+				main.trading_floor = preload("res://scenes/TradingFloor.gd").new()
+				main.trading_floor.setup(main.investment_system)
+				main.add_child(main.trading_floor)
+				main.trading_floor.closed.connect(main._on_trading_floor_closed)
+			main._open_trading_floor()
+			var board: Node = main.trading_floor
+			for order in _trading_plan(board):
+				if board.orders_left() <= 0:
+					break
+				var asset := str(order[1])
+				board._select(asset)
+				if order[0] == "buy":
+					var amount := int(floor(float(GameState.money) * float(order[2])))
+					var price := float(GameState.market_prices.get(asset, 0.0))
+					if amount >= int(ceil(float(board._min_invest(asset, price)))):
+						board._do_buy(amount)
+				elif order[0] == "sell":
+					board._do_sell(float(order[2]))
+				else:
+					return false
+			board._on_close()
+		_:
+			return false
+	var receipt: Dictionary = Flow.snapshot().activity_receipts.get(str(GameState.turn), {})
+	result.activities[name] = int(result.activities.get(name, 0)) + 1
+	if trace_choices:
+		print("COHORT_ACTIVITY ", GameState.turn, " ", name, " ", before, " ", GameState.money, " ", JSON.stringify(receipt))
+	return Flow.pending_activity_id().is_empty() and receipt.get("status") in ["closed", "cancelled"]
 
 
 func _chain() -> bool:
@@ -115,7 +190,9 @@ func _chain() -> bool:
 		story._current = event
 		var visible := story._visible_choice_indices(event)
 		_story_occurrence_id = "%s:%s" % [GameState.turn, id]
-		var idx := _policy_index(event, visible)
+		var idx := story._direct_continue_choice_index()
+		if idx < 0:
+			idx = _policy_index(event, visible)
 		if idx < 0:
 			failure = "no choice " + id
 			return false
@@ -156,6 +233,8 @@ func _chain() -> bool:
 			return false
 		if not follow.is_empty():
 			story._queue.push_front(follow)
+		if trace_choices:
+			print("COHORT_TRACE ", JSON.stringify({"week": GameState.turn, "id": id, "choice": idx, "cash": GameState.money, "total": GameState.get_total_asset_value(), "health":GameState.health,"mental":GameState.mental,"flags":GameState.flags.get("monthly_economy_turn"), "skill": GameState.investment_skill, "rep": GameState.reputation}))
 		result.events += 1
 		if id == "startup_opportunity" and idx == 0:
 			result.founded = true
