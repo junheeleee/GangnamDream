@@ -2499,7 +2499,7 @@
   },
   "schema_version": 1,
   "source_hashes": {
-    "content/meta/event_director.json": "8498feb6850aded84b24adf6f060c1a7159495a857ff36c61661a575a1e955c2",
+    "content/meta/event_director.json": "d0d38561e547983a5724dc0cdca6ffe401689f0ae6a87b97d1fee64f5f2336f0",
     "content/meta/event_lifecycle.json": "cc6b16fdd6410201452569fbaad318590d5c581af64e829f6d341264023f768e",
     "content/meta/narrative_spine.json": "f8f87cfd809d954bc00e19c273866e978669540ad0f7c86f3b0a7eaca7df947c",
     "content/meta/story_map.json": "f7d20429163686edf2541da0ffadb3a7f3f0c802cf54673da0553634b6eb2b25",

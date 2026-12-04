@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "scope": {
-    "root_count": 385,
-    "exposed_count": 542,
-    "root_ids_sha256": "ce3748411418ec3fd0f24c96355f796e0d8371f3cdc45803fc40a413ff4226f2",
-    "exposed_ids_sha256": "11707fee196152724df979126ce4a80c6014720af1a6a6537a73c1af2cdcec2d"
+    "root_count": 386,
+    "exposed_count": 543,
+    "root_ids_sha256": "025f5410c51e131a1a1b6bf3e2bd36163abda87566e131c387327e5b421243c1",
+    "exposed_ids_sha256": "0cb3e5af7bc68be7fc05375c5c94533bc02aa27a72fb9c0c7be187ddcbee1d1f"
   },
   "state_sensitive": {
     "amb_coin_00": [
@@ -2315,6 +2315,9 @@
     ],
     "shadow_snitch_rumor": [
       "location"
+    ],
+    "startup_acquisition_offer": [
+      "employment"
     ],
     "startup_first_user_traction": [
       "employment",
