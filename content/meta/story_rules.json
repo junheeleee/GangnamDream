@@ -314,8 +314,8 @@
       "mode": "explicit_move",
       "from_location": "street_rainy_bus_stop_wallet",
       "to_location": "goshiwon_room",
-      "arrival_cue_ko": "고시원 책상에 낡은 수첩을 폈다",
-      "arrival_cue_en": "He opened the worn notebook on his desk"
+      "arrival_cue_ko": "고시원 책상에 새 수첩을 폈다",
+      "arrival_cue_en": "He opened a new notebook on his desk"
     },
     "story_prologue_goal->story_prologue_meal": {
       "mode": "explicit_move",
