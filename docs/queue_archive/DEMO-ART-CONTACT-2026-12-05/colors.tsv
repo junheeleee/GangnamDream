@@ -1,0 +1,142 @@
+월	번호	종류	파일	평균 채도 %	겉보기 색온도 K	관측·등록 사건
+1	01-01	backgrounds	assets/backgrounds/bank_service_counter_rainy_day.png	9.10	5914	데모 story_last_payment_wait / 데모 story_last_payment_word / 실행 story_last_payment_wait / 실행 story_last_payment_word / 원고 story_last_payment_wait / 원고 story_last_payment_word
+1	01-02	backgrounds	assets/backgrounds/changwon_family_stairwell_v1.png	29.98	4193	데모 story_knee_choice / 원고 story_knee_choice
+1	01-03	backgrounds	assets/backgrounds/convenience_store_night_v2.png	26.94	7744	데모 story_pressure / 데모 story_prologue_meal / 실행 story_pressure / 실행 story_prologue_meal / 원고 story_pressure / 원고 story_prologue_meal
+1	01-04	backgrounds	assets/backgrounds/demo_presence/dad_house.jpg	40.64	3520	데모 story_knee_choice / 데모 story_knee_door / 데모 story_knee_witness / 실행 story_knee_door / 원고 story_knee_choice / 원고 story_knee_door / 원고 story_knee_witness
+1	01-05	backgrounds	assets/backgrounds/demo_presence/gangnam_night.jpg	22.82	5801	원고 chapter_card_33
+1	01-06	backgrounds	assets/backgrounds/demo_presence/street_rainy_bus_stop_wallet.jpg	13.74	6285	데모 story_last_payment_exit / 데모 story_prologue_dad / 실행 story_last_payment_exit / 실행 story_prologue_dad / 원고 story_last_payment_exit / 원고 story_prologue_dad
+1	01-07	backgrounds	assets/backgrounds/goshiwon_room.png	30.56	4160	데모 arc_intro_03_sns / 데모 arc_temptation_01 / 데모 story_arrival / 데모 story_prologue_goal / 실행 arc_intro_02_dad_call / 실행 arc_temptation_01 / 실행 story_arrival / 원고 arc_intro_02_dad_call / 원고 arc_intro_03_sns / 원고 arc_temptation_01 / 원고 story_arrival / 원고 story_prologue_goal
+1	01-08	backgrounds	assets/backgrounds/oneroom_apartment.png	32.45	4240	데모 story_knee_choice
+1	01-09	backgrounds	assets/backgrounds/penthouse_view.png	46.00	4190	데모 story_flashforward / 실행 story_flashforward / 원고 story_flashforward
+1	01-10	backgrounds	assets/backgrounds/subway_station_coin_lockers.png	13.44	5382	실행 arc_temptation_01
+1	01-11	cg	assets/cg/story/knee_help_v1.png	9.48	5567	데모 story_knee_choice / 실행 story_knee_choice / 원고 story_knee_choice
+1	01-12	cg	assets/cg/story/knee_palm_v1.png	9.43	5618	데모 story_knee_choice / 데모 story_knee_witness / 실행 story_knee_choice / 실행 story_knee_witness / 원고 story_knee_choice / 원고 story_knee_witness
+1	01-13	cg	assets/cg/story/knee_witness_v1.png	8.06	5757	데모 story_knee_witness / 실행 story_knee_witness / 원고 story_knee_witness
+1	01-14	cg	assets/cg/story/notebook_first_line_v1.png	14.54	6214	데모 story_prologue_goal / 실행 story_prologue_goal / 원고 story_prologue_goal
+1	01-15	characters	assets/characters/main_character_corporate.png	45.70	5283	원고 story_flashforward
+1	01-16	characters	assets/characters/main_character_neutral_goshiwon.png	48.01	3712	원고 story_arrival / 원고 story_prologue_goal / 원고 story_prologue_meal
+1	01-17	characters	assets/characters/main_character_tired.png	55.10	3750	데모 arc_intro_03_sns / 데모 arc_temptation_01 / 데모 story_pressure / 실행 arc_intro_02_dad_call / 원고 arc_intro_02_dad_call / 원고 arc_intro_03_sns / 원고 arc_temptation_01 / 원고 story_pressure
+1	01-18	characters	assets/characters/main_character_unemployed.png	36.68	3945	데모 story_arrival / 데모 story_flashforward / 데모 story_prologue_goal / 데모 story_prologue_meal
+1	01-19	characters	assets/characters/npc_father_home.png	23.29	4060	데모 story_prologue_dad / 실행 story_prologue_dad / 원고 story_prologue_dad
+1	01-20	characters	assets/characters/npc_father_past.png	26.59	4287	데모 story_knee_choice / 데모 story_knee_witness / 원고 story_knee_choice / 원고 story_knee_witness
+2	02-01	backgrounds	assets/backgrounds/cafe_seoul.png	31.66	4606	실행 cafe_00 / 원고 cafe_00 / 원고 cafe_bluff_01 / 원고 cafe_bluff_caught / 원고 cafe_bluff_recover / 원고 cafe_caught_honest / 원고 cafe_humble / 원고 cafe_listen_01 / 원고 cafe_mind_01 / 원고 cafe_peek_01 / 원고 cafe_talk_01
+2	02-02	backgrounds	assets/backgrounds/goshiwon_room.png	30.56	4160	데모 arc_temptation_clean / 실행 arc_intro_03_sns / 실행 arc_temptation_clean / 원고 arc_intro_03_sns / 원고 arc_temptation_clean
+2	02-03	backgrounds	assets/backgrounds/office_interview_day.png	16.35	6206	데모 v2_hanbit_interview / 실행 v2_hanbit_interview / 원고 v2_hanbit_interview
+2	02-04	backgrounds	assets/backgrounds/seoul_rainy_street.png	49.00	6845	데모 arc_temptation_fallout / 실행 arc_temptation_fallout / 실행 cafe_00 / 원고 arc_temptation_fallout / 원고 cafe_00 / 원고 cafe_bluff_caught / 원고 cafe_mind_01
+2	02-05	backgrounds	assets/backgrounds/subway_station_coin_lockers.png	13.44	5382	실행 arc_temptation_fallout
+2	02-06	characters	assets/characters/main_character_corporate.png	45.70	5283	원고 v2_hanbit_interview
+2	02-07	characters	assets/characters/main_character_determined.png	49.39	3833	원고 cafe_listen_01
+2	02-08	characters	assets/characters/main_character_neutral_goshiwon.png	48.01	3712	원고 arc_temptation_clean
+2	02-09	characters	assets/characters/main_character_shocked.png	47.23	3411	데모 arc_temptation_fallout / 원고 arc_temptation_fallout
+2	02-10	characters	assets/characters/main_character_tired.png	55.10	3750	원고 arc_intro_03_sns / 원고 cafe_00 / 원고 cafe_bluff_caught / 원고 cafe_mind_01
+2	02-11	characters	assets/characters/main_character_unemployed.png	36.68	3945	데모 arc_temptation_clean / 데모 v2_hanbit_interview / 실행 arc_temptation_clean / 실행 v2_hanbit_interview
+2	02-12	characters	assets/characters/npc_cafe_investor.png	17.17	4543	실행 cafe_00 / 원고 cafe_00 / 원고 cafe_bluff_01 / 원고 cafe_bluff_caught / 원고 cafe_bluff_recover / 원고 cafe_caught_honest / 원고 cafe_humble / 원고 cafe_peek_01 / 원고 cafe_talk_01
+3	03-01	backgrounds	assets/backgrounds/cafe_seoul.png	31.66	4606	데모 cafe_00 / 데모 cafe_bluff_01 / 데모 cafe_bluff_caught / 데모 cafe_bluff_recover / 데모 cafe_caught_honest / 데모 cafe_humble / 데모 cafe_listen_01 / 데모 cafe_mind_01 / 데모 cafe_peek_01 / 데모 cafe_talk_01 / 원고 cafe_00 / 원고 cafe_bluff_01 / 원고 cafe_bluff_caught / 원고 cafe_bluff_recover / 원고 cafe_caught_honest / 원고 cafe_humble / 원고 cafe_listen_01 / 원고 cafe_mind_01 / 원고 cafe_peek_01 / 원고 cafe_talk_01
+3	03-02	backgrounds	assets/backgrounds/convenience_store_night_v2.png	26.94	7744	데모 arc_daeun_01_meet / 원고 arc_daeun_01_meet
+3	03-03	backgrounds	assets/backgrounds/demo_presence/gangnam_night.jpg	22.82	5801	데모 v2_gangnam_receipt_walk / 원고 v2_gangnam_receipt_walk
+3	03-04	backgrounds	assets/backgrounds/goshiwon_hallway.png	18.66	5304	실행 arc_intro_04_hyunsu / 원고 arc_intro_04_hyunsu
+3	03-05	backgrounds	assets/backgrounds/goshiwon_room.png	30.56	4160	실행 arc_chapter1_close / 실행 arc_gosiwon_wall / 실행 arc_job_first_rejection / 실행 arc_money_check_low / 실행 arc_money_check_mid / 실행 story_month_cash_note / 원고 arc_chapter1_close / 원고 arc_gosiwon_wall / 원고 arc_job_first_rejection / 원고 arc_money_check_low / 원고 arc_money_check_mid / 원고 story_month_cash_note
+3	03-06	backgrounds	assets/backgrounds/seoul_rainy_street.png	49.00	6845	데모 cafe_00 / 데모 cafe_bluff_caught / 데모 cafe_mind_01 / 원고 cafe_00 / 원고 cafe_bluff_caught / 원고 cafe_mind_01
+3	03-07	backgrounds	assets/backgrounds/sinchon_crash_approach_rain_dusk.png	13.63	7219	데모 arc_jiyeon_01_crash / 원고 arc_jiyeon_01_crash
+3	03-08	cg	assets/cg/demo/daeun_first_kindness_v2.png	28.15	6239	데모 arc_daeun_01_meet / 원고 arc_daeun_01_meet
+3	03-09	cg	assets/cg/jiyeon_crash_day_v3.png	22.30	7820	데모 arc_jiyeon_01_crash / 원고 arc_jiyeon_01_crash
+3	03-10	characters	assets/characters/main_character_determined.png	49.39	3833	원고 cafe_listen_01
+3	03-11	characters	assets/characters/main_character_neutral_goshiwon.png	48.01	3712	원고 arc_money_check_mid / 원고 v2_gangnam_receipt_walk
+3	03-12	characters	assets/characters/main_character_tired.png	55.10	3750	데모 cafe_00 / 데모 cafe_bluff_caught / 데모 cafe_mind_01 / 실행 arc_chapter1_close / 실행 arc_job_first_rejection / 원고 arc_chapter1_close / 원고 arc_gosiwon_wall / 원고 arc_job_first_rejection / 원고 arc_money_check_low / 원고 cafe_00 / 원고 cafe_bluff_caught / 원고 cafe_mind_01
+3	03-13	characters	assets/characters/main_character_unemployed.png	36.68	3945	데모 cafe_listen_01 / 데모 v2_gangnam_receipt_walk
+3	03-14	characters	assets/characters/npc_cafe_investor.png	17.17	4543	데모 cafe_00 / 데모 cafe_bluff_01 / 데모 cafe_bluff_caught / 데모 cafe_bluff_recover / 데모 cafe_caught_honest / 데모 cafe_humble / 데모 cafe_peek_01 / 데모 cafe_talk_01 / 원고 cafe_00 / 원고 cafe_bluff_01 / 원고 cafe_bluff_caught / 원고 cafe_bluff_recover / 원고 cafe_caught_honest / 원고 cafe_humble / 원고 cafe_peek_01 / 원고 cafe_talk_01
+3	03-15	characters	assets/characters/npc_close_friend.png	32.76	3703	실행 arc_intro_04_hyunsu / 원고 arc_intro_04_hyunsu
+3	03-16	characters	assets/characters/npc_daeun_smile.png	35.24	3909	데모 arc_daeun_01_meet / 원고 arc_daeun_01_meet
+3	03-17	characters	assets/characters/npc_mentor.png	21.01	4762	데모 arc_jiyeon_01_crash / 원고 arc_jiyeon_01_crash
+4	04-01	backgrounds	assets/backgrounds/convenience_store_night_v2.png	26.94	7744	실행 racetrack_mentor_meet / 원고 arc_daeun_01_meet / 원고 racetrack_mentor_meet
+4	04-02	backgrounds	assets/backgrounds/goshiwon_room.png	30.56	4160	실행 arc_father_quiet_call / 실행 story_month_cash_note / 원고 arc_father_01_call / 원고 arc_father_quiet_call / 원고 story_month_cash_note
+4	04-03	backgrounds	assets/backgrounds/racetrack_betting_hall.png	34.77	6295	원고 race_first_visit / 원고 race_tip_seller_02
+4	04-04	backgrounds	assets/backgrounds/realestate_office.png	23.79	5620	데모 arc_sangchul_01_answer / 데모 arc_sangchul_01_coffee / 데모 arc_sangchul_01_measure / 데모 arc_sangchul_01_meet / 실행 arc_sangchul_01_answer / 실행 arc_sangchul_01_coffee / 실행 arc_sangchul_01_measure / 실행 arc_sangchul_01_meet / 원고 arc_sangchul_01_answer / 원고 arc_sangchul_01_coffee / 원고 arc_sangchul_01_measure / 원고 arc_sangchul_01_meet
+4	04-05	cg	assets/cg/demo/daeun_first_kindness_v2.png	28.15	6239	실행 arc_daeun_01_meet / 원고 arc_daeun_01_meet
+4	04-06	cg	assets/cg/demo/father_first_call_v1.png	17.96	5241	실행 arc_father_01_call / 원고 arc_father_01_call
+4	04-07	characters	assets/characters/main_character_tired.png	55.10	3750	원고 arc_father_01_call
+4	04-08	characters	assets/characters/npc_boss.png	27.47	3695	데모 arc_sangchul_01_coffee / 데모 arc_sangchul_01_meet / 실행 arc_sangchul_01_coffee / 실행 arc_sangchul_01_meet / 원고 arc_sangchul_01_coffee / 원고 arc_sangchul_01_meet
+4	04-09	characters	assets/characters/npc_daeun_smile.png	35.24	3909	원고 arc_daeun_01_meet
+4	04-10	characters	assets/characters/npc_father_home.png	23.29	4060	실행 arc_father_quiet_call / 원고 arc_father_quiet_call
+4	04-11	characters	assets/characters/npc_sangchul_serious.png	29.15	3748	데모 arc_sangchul_01_answer / 데모 arc_sangchul_01_measure / 실행 arc_sangchul_01_answer / 실행 arc_sangchul_01_measure / 원고 arc_sangchul_01_answer / 원고 arc_sangchul_01_measure
+4	04-12	characters	assets/characters/npc_tip_seller.png	34.35	4368	실행 racetrack_mentor_meet / 원고 race_first_visit / 원고 race_tip_seller_02 / 원고 racetrack_mentor_meet
+5	05-01	backgrounds	assets/backgrounds/goshiwon_hallway.png	18.66	5304	실행 arc_hyunsu_night_talk / 원고 arc_hyunsu_night_talk
+5	05-02	backgrounds	assets/backgrounds/goshiwon_room.png	30.56	4160	데모 v2_hanbit_offer_message / 실행 arc_father_quiet_call / 실행 story_month_cash_note / 실행 v2_hanbit_offer_message / 원고 arc_father_quiet_call / 원고 story_month_cash_note / 원고 v2_hanbit_offer_message
+5	05-03	backgrounds	assets/backgrounds/office_desk.png	57.32	10340	실행 arc_first_job_week / 실행 arc_job_vs_invest / 원고 arc_first_job_week / 원고 arc_job_vs_invest
+5	05-04	backgrounds	assets/backgrounds/pojangmacha.png	51.46	2413	데모 arc_jaehyuk_01_reunion / 원고 arc_jaehyuk_01_reunion / 원고 v2_jaehyuk_plain_reunion_echo
+5	05-05	backgrounds	assets/backgrounds/sinchon_crash_approach_rain_dusk.png	13.63	7219	실행 arc_jiyeon_01_crash / 원고 arc_jiyeon_01_crash
+5	05-06	backgrounds	assets/backgrounds/sinchon_crash_impact_rain_dusk.png	16.86	6459	실행 arc_jiyeon_01_crash
+5	05-07	cg	assets/cg/jiyeon_crash_day_v3.png	22.30	7820	실행 arc_jiyeon_01_crash / 원고 arc_jiyeon_01_crash
+5	05-08	characters	assets/characters/npc_close_friend.png	32.76	3703	실행 arc_hyunsu_night_talk / 원고 arc_hyunsu_night_talk
+5	05-09	characters	assets/characters/npc_father_home.png	23.29	4060	실행 arc_father_quiet_call / 원고 arc_father_quiet_call
+5	05-10	characters	assets/characters/npc_jaehyuk.png	35.48	3807	데모 arc_jaehyuk_01_reunion / 원고 arc_jaehyuk_01_reunion / 원고 v2_jaehyuk_plain_reunion_echo
+5	05-11	characters	assets/characters/npc_mentor.png	21.01	4762	원고 arc_jiyeon_01_crash
+5	05-12	characters	assets/characters/npc_team_lead.png	20.13	5156	실행 arc_first_job_week / 실행 arc_job_vs_invest / 원고 arc_first_job_week / 원고 arc_job_vs_invest
+6	06-01	backgrounds	assets/backgrounds/convenience_store_night_v2.png	26.94	7744	데모 v2_demo_first_bill / 원고 v2_demo_first_bill
+6	06-02	backgrounds	assets/backgrounds/gangnam_day.png	29.74	8627	실행 arc_gangnam_visit_alone / 원고 arc_gangnam_visit_alone
+6	06-03	backgrounds	assets/backgrounds/goshiwon_hallway.png	18.66	5304	실행 arc_hyunsu_night_talk / 원고 arc_hyunsu_night_talk
+6	06-04	backgrounds	assets/backgrounds/goshiwon_room.png	30.56	4160	데모 v2_dirty_recruiter_week24 / 데모 v2_dirty_trace_initial_call / 실행 arc_father_02_signal / 원고 arc_father_02_signal / 원고 v2_dirty_recruiter_week24 / 원고 v2_dirty_trace_initial_call
+6	06-05	backgrounds	assets/backgrounds/hangang_riverside_walk.png	50.30	36461	실행 arc_four_months_in / 원고 arc_four_months_in
+6	06-06	backgrounds	assets/backgrounds/office_desk.png	57.32	10340	실행 arc_job_vs_invest / 실행 arc_paycheck_reality / 원고 arc_job_vs_invest
+6	06-07	backgrounds	assets/backgrounds/realestate_office.png	23.79	5620	실행 arc_invest_guidance / 원고 arc_invest_guidance
+6	06-08	backgrounds	assets/backgrounds/v2_first_bill_desk_closeup.png	24.87	4027	데모 v2_demo_first_bill / 데모 v2_demo_first_bill_ledger / 원고 v2_demo_first_bill / 원고 v2_demo_first_bill_ledger / 원고 v2_demo_first_bill_opening
+6	06-09	backgrounds	assets/backgrounds/warehouse_inventory_night.png	6.38	6143	데모 v2_demo_first_bill / 원고 v2_demo_first_bill
+6	06-10	characters	assets/characters/main_character_first_bill_decision.png	51.24	3489	데모 v2_demo_first_bill / 데모 v2_demo_first_bill_ledger / 원고 v2_demo_first_bill / 원고 v2_demo_first_bill_ledger / 원고 v2_demo_first_bill_opening
+6	06-11	characters	assets/characters/main_character_neutral_goshiwon.png	48.01	3712	원고 arc_father_02_signal / 원고 arc_gangnam_visit_alone
+6	06-12	characters	assets/characters/main_character_office.png	42.63	5316	실행 arc_father_02_signal
+6	06-13	characters	assets/characters/main_character_tired.png	55.10	3750	원고 arc_four_months_in
+6	06-14	characters	assets/characters/npc_boss.png	27.47	3695	실행 arc_invest_guidance / 원고 arc_invest_guidance
+6	06-15	characters	assets/characters/npc_close_friend.png	32.76	3703	실행 arc_hyunsu_night_talk / 원고 arc_hyunsu_night_talk
+6	06-16	characters	assets/characters/npc_team_lead.png	20.13	5156	실행 arc_job_vs_invest / 원고 arc_job_vs_invest
+7	07-01	backgrounds	assets/backgrounds/gangnam_day.png	29.74	8627	실행 arc_gangnam_visit_alone / 원고 arc_gangnam_visit_alone
+7	07-02	backgrounds	assets/backgrounds/goshiwon_hallway.png	18.66	5304	실행 hyunsu_exam_day / 실행 hyunsu_result_fail / 원고 hyunsu_exam_day / 원고 hyunsu_result_fail
+7	07-03	backgrounds	assets/backgrounds/hangang_riverside_walk.png	50.30	36461	실행 arc_four_months_in / 원고 arc_four_months_in
+7	07-04	backgrounds	assets/backgrounds/hyunsu_exam_room_v2.png	20.01	4743	실행 hyunsu_result_fail
+7	07-05	backgrounds	assets/backgrounds/pojangmacha.png	51.46	2413	실행 arc_jaehyuk_01_reunion / 원고 arc_jaehyuk_01_reunion
+7	07-06	backgrounds	assets/backgrounds/realestate_office.png	23.79	5620	실행 arc_sangchul_02_coffee / 원고 arc_sangchul_02_coffee
+7	07-07	characters	assets/characters/main_character_neutral_goshiwon.png	48.01	3712	실행 hyunsu_exam_day / 실행 hyunsu_result_fail / 원고 arc_gangnam_visit_alone / 원고 hyunsu_exam_day / 원고 hyunsu_result_fail
+7	07-08	characters	assets/characters/main_character_tired.png	55.10	3750	원고 arc_four_months_in
+7	07-09	characters	assets/characters/npc_boss.png	27.47	3695	실행 arc_sangchul_02_coffee / 원고 arc_sangchul_02_coffee
+7	07-10	characters	assets/characters/npc_jaehyuk.png	35.48	3807	실행 arc_jaehyuk_01_reunion / 원고 arc_jaehyuk_01_reunion
+8	08-01	backgrounds	assets/backgrounds/first_savings_bank_overview_v1.png	30.98	4127	실행 story_first_savings_milestone
+8	08-02	backgrounds	assets/backgrounds/goshiwon_hallway.png	18.66	5304	원고 arc_goshiwon_goodbye
+8	08-03	backgrounds	assets/backgrounds/goshiwon_room.png	30.56	4160	실행 arc_hyunsu_exam_fail / 실행 story_first_savings_milestone / 원고 arc_housing_new_life / 원고 arc_hyunsu_exam_fail / 원고 story_first_savings_milestone
+8	08-04	backgrounds	assets/backgrounds/hospital_corridor.png	23.89	7603	실행 health_sleep_debt
+8	08-05	backgrounds	assets/backgrounds/office_desk.png	57.32	10340	실행 story_first_paycheck_feel / 원고 story_first_paycheck_feel / 원고 story_first_paycheck_feel_father_passed
+8	08-06	backgrounds	assets/backgrounds/pojangmacha.png	51.46	2413	실행 arc_jaehyuk_01_reunion / 원고 arc_jaehyuk_01_reunion
+8	08-07	characters	assets/characters/main_character_neutral_goshiwon.png	48.01	3712	원고 arc_goshiwon_goodbye / 원고 arc_housing_new_life
+8	08-08	characters	assets/characters/npc_close_friend.png	32.76	3703	실행 arc_hyunsu_exam_fail / 원고 arc_hyunsu_exam_fail
+8	08-09	characters	assets/characters/npc_jaehyuk.png	35.48	3807	실행 arc_jaehyuk_01_reunion / 원고 arc_jaehyuk_01_reunion
+9	09-01	backgrounds	assets/backgrounds/convenience_store_afternoon_v1.png	14.44	5367	실행 arc_daeun_02_regular / 원고 arc_daeun_02_regular
+9	09-02	backgrounds	assets/backgrounds/convenience_store_exterior_afternoon_v1.png	14.15	5388	실행 arc_daeun_02_regular / 원고 arc_daeun_02_regular
+9	09-03	backgrounds	assets/backgrounds/convenience_store_night_dry_v1.png	12.64	6356	원고 arc_daeun_02b_dream
+9	09-04	backgrounds	assets/backgrounds/goshiwon_room.png	30.56	4160	실행 arc_hyunsu_drift / 원고 arc_hyunsu_drift
+9	09-05	backgrounds	assets/backgrounds/hospital_corridor.png	23.89	7603	실행 health_sleep_debt
+9	09-06	backgrounds	assets/backgrounds/office_desk.png	57.32	10340	실행 callback_doubted_job_echo / 원고 callback_doubted_job_echo
+9	09-07	backgrounds	assets/backgrounds/sinchon_bus_stop_after_rain_night.png	14.13	5503	실행 arc_jiyeon_02_store / 원고 arc_jiyeon_02_store
+9	09-08	backgrounds	assets/backgrounds/sinchon_bus_stop_sedan_night.png	17.31	4972	실행 arc_jiyeon_02_store / 원고 arc_jiyeon_02_store
+9	09-09	cg	assets/cg/romance/daeun_regular_bunsik_v1.png	24.45	4920	실행 arc_daeun_02_regular / 원고 arc_daeun_02_regular
+9	09-10	cg	assets/cg/romance/daeun_regular_night_wait_v2.png	24.04	4298	원고 arc_daeun_02_regular
+9	09-11	cg	assets/cg/romance/daeun_regular_walk_v1.png	22.51	4553	원고 arc_daeun_02_regular
+9	09-12	characters	assets/characters/main_character_tired.png	55.10	3750	원고 callback_doubted_job_echo
+9	09-13	characters	assets/characters/npc_close_friend.png	32.76	3703	실행 arc_hyunsu_drift / 원고 arc_hyunsu_drift
+9	09-14	characters	assets/characters/npc_daeun_regular_offduty_v1.png	27.95	4894	실행 arc_daeun_02_regular / 원고 arc_daeun_02_regular
+9	09-15	characters	assets/characters/npc_jiyeon_warm.png	20.86	4765	실행 arc_jiyeon_02_store / 원고 arc_jiyeon_02_store
+9	09-16	characters	assets/characters/npc_mentor.png	21.01	4762	실행 arc_jiyeon_02_store / 원고 arc_jiyeon_02_store
+9	09-17	characters	assets/characters/npc_romantic_interest.png	35.31	3906	원고 arc_daeun_02b_dream
+10	10-01	backgrounds	assets/backgrounds/convenience_store_night_v2.png	26.94	7744	실행 callback_accepted_job_grind_echo / 실행 callback_daeun_first_kind_memory / 원고 callback_accepted_job_grind_echo
+10	10-02	backgrounds	assets/backgrounds/goshiwon_room.png	30.56	4160	원고 arc_y1_new_room_first_month
+10	10-03	backgrounds	assets/backgrounds/hospital_corridor.png	23.89	7603	실행 health_sleep_debt
+10	10-04	characters	assets/characters/main_character_neutral_goshiwon.png	48.01	3712	원고 callback_accepted_job_grind_echo
+10	10-05	characters	assets/characters/main_character_tired.png	55.10	3750	원고 arc_y1_new_room_first_month
+11	11-01	backgrounds	assets/backgrounds/goshiwon_room.png	30.56	4160	실행 arc_hyunsu_new_path / 실행 callback_crossed_line_early_echo / 원고 arc_hyunsu_new_path / 원고 callback_crossed_line_early_echo
+11	11-02	backgrounds	assets/backgrounds/hospital_corridor.png	23.89	7603	실행 health_checkup_00 / 원고 health_checkup_00
+11	11-03	backgrounds	assets/backgrounds/pojangmacha.png	51.46	2413	원고 arc_jaehyuk_01_reunion
+11	11-04	characters	assets/characters/main_character_shocked.png	47.23	3411	원고 health_checkup_00
+11	11-05	characters	assets/characters/main_character_tired.png	55.10	3750	원고 callback_crossed_line_early_echo
+11	11-06	characters	assets/characters/npc_close_friend.png	32.76	3703	실행 arc_hyunsu_new_path / 원고 arc_hyunsu_new_path
+11	11-07	characters	assets/characters/npc_jaehyuk.png	35.48	3807	원고 arc_jaehyuk_01_reunion
+12	12-01	backgrounds	assets/backgrounds/goshiwon_room.png	30.56	4160	실행 arc_year1_close / 실행 arc_year1_scene / 실행 callback_daeun_supportive_warmth / 실행 story_one_year / 원고 arc_year1_close / 원고 arc_year1_close_father_passed / 원고 arc_year1_scene / 원고 callback_daeun_supportive_warmth
+12	12-02	backgrounds	assets/backgrounds/hospital_corridor.png	23.89	7603	실행 health_checkup_00 / 원고 health_checkup_00
+12	12-03	characters	assets/characters/main_character_neutral_goshiwon.png	48.01	3712	원고 arc_year1_close / 원고 arc_year1_close_father_passed / 원고 arc_year1_scene
+12	12-04	characters	assets/characters/main_character_shocked.png	47.23	3411	원고 health_checkup_00
