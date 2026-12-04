@@ -1229,16 +1229,16 @@
   },
   {
     "id": "startup_acquisition_offer",
-    "title": "Startup Acquisition Offer",
-    "description": "The startup you helped build just received an acquisition offer from a major conglomerate. They want to buy your 20% stake for 3.2 billion won, with guaranteed employment for the whole team. That stake began with 3 million won years ago. Cash out now, or keep growing?",
+    "title": "The Price of Twenty Percent",
+    "description": "The water in the acquirer's conference room was lukewarm. The due-diligence lead turned the first page of the contract toward {name}. Subject of sale: the 20 percent stake in {name}'s name. Price: 3.2 billion won. One line of side terms ran beneath it. Every team member's employment carried over. The acquirer, however, would choose the CEO.\n\nAt the back of the document envelope was a copy of the shareholder register he'd received the day he wired 3 million won, years ago. That day the number had been so small it made him laugh.\n\nHis co-founder was on the phone in the hallway outside. Through the glass {name} could see him bow his head. On the second page of the contract lay the visitor's badge he would carry instead of an office key.\n\n“If you sign today, the balance is paid at the end of next month. If you decline, these terms end this quarter.”",
     "choices": [
       {
-        "text": "Accept — exit now for 3.2 billion won",
-        "result_text": "Your hand trembled slightly as you signed. A moment later, 3.2 billion won appeared in your account. A stake that began with 3 million won had crossed Gangnam's threshold. A startup exit. So this is what it feels like."
+        "text": "Sign. Sell the 20 percent for 3.2 billion won",
+        "result_text": "{name} signed on the fourth page. When he set down the pen, the lead slid the visitor's badge toward him. The office key was still in his pocket.\n\nHis co-founder came in from the hallway and took a copy of the contract. “The team stays, right?” When {name} nodded, he read only the first page and folded it in half.\n\nOn the morning the balance cleared, 3.2 billion won appeared in the banking app. The transfer of 3 million won was on the same screen, a long scroll down."
       },
       {
-        "text": "Decline — there's still potential here",
-        "result_text": "You turned them down. The conglomerate rep looked disappointed. Now you either grow it bigger and sell for more, or you crash and burn."
+        "text": "Don't sign. Stay with the company",
+        "result_text": "{name} capped the pen. Sliding the contract back into its envelope, the lead said once more that the terms ended this quarter.\n\nWhen he left the room, his co-founder was waiting at the end of the hallway. “You didn't sell?” “No.” He neither smiled nor asked anything more. He pressed the elevator button.\n\nAll the way back to the office the key in his pocket kept knocking against his thigh. No one promised the company could grow bigger, or that a number like this would come again."
       }
     ]
   },

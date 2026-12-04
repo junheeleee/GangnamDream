@@ -82136,28 +82136,28 @@
         "target_sha256": "c49fdb0ebab9891f08515ced57b26ec53c90aa9fa3f2ea8428215dc4b6297d82"
       },
       "events:startup_acquisition_offer:/choices/0/result_text": {
-        "source_sha256": "fcc8a60adb35a72a23a23c657c71439d489074b053f7e8a6d71e622efbb3810e",
-        "target_sha256": "07e8420710ab47ebd32332afb9c9ed28b979d10ef3f4dc3cca016fe63280e3c3"
+        "source_sha256": "24c165781b03a48f2c20c48d316283230cb1407f0844317b40b21e4706e5176c",
+        "target_sha256": "a60e09c770f2541cb08f9d5dd04eb11874c9c718511ed01a39c45120e3d73b54"
       },
       "events:startup_acquisition_offer:/choices/0/text": {
-        "source_sha256": "138c089fc0f85ce2f0a7427551cfa811029c650322a7dd23ed4ea4b3c9296868",
-        "target_sha256": "7e95abb838b57b79eda2ccd7107519b73905a0bb20d98e7d696e87b750e424e2"
+        "source_sha256": "c107a7f8249224be88ffc28ccc8f3c3fab005456194395934b6b5dbdcfc171af",
+        "target_sha256": "fa52f8bc79a3834f43776496ac23efa9aba287b7b9aaef2481eb6d4194f78b03"
       },
       "events:startup_acquisition_offer:/choices/1/result_text": {
-        "source_sha256": "bcff4fc23943c90ac1d722b3178bf78d3db674735810818a379c272b4769344b",
-        "target_sha256": "730af36abf18f3c9fbc341be38115bff53297d21ef4cd246d2eafa73e668e678"
+        "source_sha256": "3c5b7a3aea5e0692cded6606a58bb31142c9b79f269c369bec6a33bc9da57488",
+        "target_sha256": "dbe6942595d0ec1379944a60caf5c36d32098a6796b4f584d2969e3063577639"
       },
       "events:startup_acquisition_offer:/choices/1/text": {
-        "source_sha256": "0f5e2e2ec57ffe7f37d9e1168b82bab72a39609f5b78835d7ff7c953da6990f1",
-        "target_sha256": "948d58dafc42dd8bc69ed47c73ebc389127f7b647ec01e93e8b6bbb2dd0c8eb8"
+        "source_sha256": "32f1a53c39606441da71905da07e4b4cfd10006b2726e952035a67c6b26a71ed",
+        "target_sha256": "1fb429fc198f8260103e2535f477b3993b05f2dbd7f1aaa226ce4eca2841046d"
       },
       "events:startup_acquisition_offer:/description": {
-        "source_sha256": "bf2bf79a5234566bf40c0509c0849125cdf3a84fa240f8f233d2477f93800a7e",
-        "target_sha256": "a556687c9ae0962e53b2f366bc35446842ca264c390b395837c96266ee0fd0e9"
+        "source_sha256": "3428d6f236052fb80b35e2507961bb3f4e8940071e479278a6867df72bfc8df1",
+        "target_sha256": "a7fd0bbf2b22a269d1c3b2433db5a508b7a8e45b13e32b593f599ed8ca48b78b"
       },
       "events:startup_acquisition_offer:/title": {
-        "source_sha256": "a74c28af38657f18c893084fb14f7133c74746dc21068a1c56319d8111cc51f3",
-        "target_sha256": "899a06fd406ec098531999f7b9174ca9fdbb8156a4f83a39ffa8537d302e8ae6"
+        "source_sha256": "f5ca828ba8a5d0b97c74379854d125e9fae04024e5811ad6e464aea51c43142a",
+        "target_sha256": "abaedfe25f69c60b7f6e68a5ef6c2373c3e7fd06cd422f1aa209f2733ac7919e"
       },
       "events:startup_opportunity:/choices/0/result_text": {
         "source_sha256": "b1feefcaaa68a10e089984292fdf790d7f317dccf1cb1da84364adbebfee737e",
@@ -135898,28 +135898,28 @@
         "target_sha256": "7f40e73e4f75631720c41b99cbbaefcbc32760d526cea0d9c4defd818f3ef5a5"
       },
       "events:startup_acquisition_offer:/choices/0/result_text": {
-        "source_sha256": "fcc8a60adb35a72a23a23c657c71439d489074b053f7e8a6d71e622efbb3810e",
-        "target_sha256": "ba708ad0279408887a3aedf429e5c97e888bc49d36f2dc45a6c243632f657080"
+        "source_sha256": "24c165781b03a48f2c20c48d316283230cb1407f0844317b40b21e4706e5176c",
+        "target_sha256": "2cb3084e0dfdd963007f0901e9b4f9692be3e7d47b1228cebdc297ed496ae816"
       },
       "events:startup_acquisition_offer:/choices/0/text": {
-        "source_sha256": "138c089fc0f85ce2f0a7427551cfa811029c650322a7dd23ed4ea4b3c9296868",
-        "target_sha256": "d5dba97a374937ed317f62744ccde662eba36daa6299403cd698565ef71291b5"
+        "source_sha256": "c107a7f8249224be88ffc28ccc8f3c3fab005456194395934b6b5dbdcfc171af",
+        "target_sha256": "73682971124153ce0ab7e35fcc3acb360110707f6b460faf63aa3d2145281861"
       },
       "events:startup_acquisition_offer:/choices/1/result_text": {
-        "source_sha256": "bcff4fc23943c90ac1d722b3178bf78d3db674735810818a379c272b4769344b",
-        "target_sha256": "6fc218a69336212885524d2f853a0325816f0244b8bff31fa1ef8f6043f56bde"
+        "source_sha256": "3c5b7a3aea5e0692cded6606a58bb31142c9b79f269c369bec6a33bc9da57488",
+        "target_sha256": "6a1b606645d78bdd5544ba4bf336f58ef723c4d9b25c889eb46debc5e22c3d41"
       },
       "events:startup_acquisition_offer:/choices/1/text": {
-        "source_sha256": "0f5e2e2ec57ffe7f37d9e1168b82bab72a39609f5b78835d7ff7c953da6990f1",
-        "target_sha256": "3fcaab42153159b28b6620088f9e47545b3eaf0c881b74a8829def5cd8d9f8d5"
+        "source_sha256": "32f1a53c39606441da71905da07e4b4cfd10006b2726e952035a67c6b26a71ed",
+        "target_sha256": "c62c33c9e4d4c95d8783c24c1725cee2cdc0e880d39ad471113388cd3f13f37a"
       },
       "events:startup_acquisition_offer:/description": {
-        "source_sha256": "bf2bf79a5234566bf40c0509c0849125cdf3a84fa240f8f233d2477f93800a7e",
-        "target_sha256": "fa2c126a2f8bd882bbf12914bb6196d0cf4a9d46d36be6ae743af34a7ade258c"
+        "source_sha256": "3428d6f236052fb80b35e2507961bb3f4e8940071e479278a6867df72bfc8df1",
+        "target_sha256": "56777831bd7f20d5cc419d30668eed78c3b0c7c8f0a6893adb766d6511aaf6f5"
       },
       "events:startup_acquisition_offer:/title": {
-        "source_sha256": "a74c28af38657f18c893084fb14f7133c74746dc21068a1c56319d8111cc51f3",
-        "target_sha256": "5a6d9594bba239283184c5733a8d489f87c82337720e5f64a9275e6b4a4dfba8"
+        "source_sha256": "f5ca828ba8a5d0b97c74379854d125e9fae04024e5811ad6e464aea51c43142a",
+        "target_sha256": "e6a02c16ac34817cabb5bbee7139e8e438f5be543510f387549205faaf10c498"
       },
       "events:startup_opportunity:/choices/0/result_text": {
         "source_sha256": "b1feefcaaa68a10e089984292fdf790d7f317dccf1cb1da84364adbebfee737e",
@@ -196316,28 +196316,28 @@
         "target_sha256": "34474319f1687bf5023ea879744ee6c3d61acf77b420157bfc6ced4d7505f760"
       },
       "events:startup_acquisition_offer:/choices/0/result_text": {
-        "source_sha256": "fcc8a60adb35a72a23a23c657c71439d489074b053f7e8a6d71e622efbb3810e",
-        "target_sha256": "463f1e0a295b06d8723f358d5ad565c83df4a75af9ad4b04adaff6413f1f3e05"
+        "source_sha256": "24c165781b03a48f2c20c48d316283230cb1407f0844317b40b21e4706e5176c",
+        "target_sha256": "6a30453643aec1b938655a0a81a1d0a78e4dc6fbdfae6c5e0d0bf60da0600d62"
       },
       "events:startup_acquisition_offer:/choices/0/text": {
-        "source_sha256": "138c089fc0f85ce2f0a7427551cfa811029c650322a7dd23ed4ea4b3c9296868",
-        "target_sha256": "355d9d73800611720ad15da95221ff06a623c6e76f0721a13663e81c91b05298"
+        "source_sha256": "c107a7f8249224be88ffc28ccc8f3c3fab005456194395934b6b5dbdcfc171af",
+        "target_sha256": "505b1132cdcf0bbc9ef421795251fd0dee1db56edd86350df9fede350a841b6a"
       },
       "events:startup_acquisition_offer:/choices/1/result_text": {
-        "source_sha256": "bcff4fc23943c90ac1d722b3178bf78d3db674735810818a379c272b4769344b",
-        "target_sha256": "1ddd4b29c8741dde51ea57fb589b29e681ff9835adee0b75585775dfb92bd9d0"
+        "source_sha256": "3c5b7a3aea5e0692cded6606a58bb31142c9b79f269c369bec6a33bc9da57488",
+        "target_sha256": "eda7785ff5fd86d9a77acef4c2bd145af17a50654af6ffbb55631df0578413fe"
       },
       "events:startup_acquisition_offer:/choices/1/text": {
-        "source_sha256": "0f5e2e2ec57ffe7f37d9e1168b82bab72a39609f5b78835d7ff7c953da6990f1",
-        "target_sha256": "3300298c8895fac68302427ca365e44c5ccf63ecd806ad2cc58a36bbc5d36afc"
+        "source_sha256": "32f1a53c39606441da71905da07e4b4cfd10006b2726e952035a67c6b26a71ed",
+        "target_sha256": "fd7b5ec6de4c93debe6ae8c26e48167cf2d7eca5c5ec9bde139875e0c058ccfb"
       },
       "events:startup_acquisition_offer:/description": {
-        "source_sha256": "bf2bf79a5234566bf40c0509c0849125cdf3a84fa240f8f233d2477f93800a7e",
-        "target_sha256": "4d2769410d000e96bb9c12925414f77f353b431db5eac0d373d65de2de678402"
+        "source_sha256": "3428d6f236052fb80b35e2507961bb3f4e8940071e479278a6867df72bfc8df1",
+        "target_sha256": "65930fc363623bdf7a32ca800fcfde25a42305089070f24258637aedae07e9c2"
       },
       "events:startup_acquisition_offer:/title": {
-        "source_sha256": "a74c28af38657f18c893084fb14f7133c74746dc21068a1c56319d8111cc51f3",
-        "target_sha256": "507536ac31c1fbf18f941f408ec5466b7135335bea854bc85ad220f89403b89d"
+        "source_sha256": "f5ca828ba8a5d0b97c74379854d125e9fae04024e5811ad6e464aea51c43142a",
+        "target_sha256": "dafbf99fc469aedef6f1328414ab7c9cceb6dc14ae8d656dab0005f836644737"
       },
       "events:startup_opportunity:/choices/0/result_text": {
         "source_sha256": "b1feefcaaa68a10e089984292fdf790d7f317dccf1cb1da84364adbebfee737e",
@@ -236933,7 +236933,7 @@
       }
     }
   },
-  "accepted_sha256": "b5e2538c299c408d926256334769ac72ffd7a9fe0117f3e559c4182a2bf0f5c2",
+  "accepted_sha256": "e07e539c178b0e1fd08e175a3614267bf1ccd36b5d5406751a5b975d000a6715",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {

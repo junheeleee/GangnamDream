@@ -23,7 +23,7 @@ CHAPTER5_FINALE_ROUTE = ROOT / "systems" / "Chapter5FinaleRoute.gd"
 EVENT_MANAGER = ROOT / "autoloads" / "EventManager.gd"
 EXPECTED_CATALOG_RANDOM = 1180
 EXPECTED_DIRECTED_RANDOM = 998
-EXPECTED_FOREGROUND_RANDOM = 64
+EXPECTED_FOREGROUND_RANDOM = 65
 EXPECTED_BRIDGE_RANDOM = 19
 # Core V2's authored hidden beats include the First Bill fragments plus the
 # fresh-only application Send and pre-plan calculation. They are reached by

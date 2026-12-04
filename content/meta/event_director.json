@@ -115,6 +115,7 @@
       "shadow_loan_collector",
       "shadow_old_promise",
       "shadow_snitch_rumor",
+      "startup_acquisition_offer",
       "yolo_spend_moment"
     ],
     "bridge_event_ids": [
