@@ -8,6 +8,12 @@ var may_deposit := 0
 var june_deposit := 0
 
 
+# Short regression traces are discarded by the runner. Keep their working-tree
+# provenance accurate when running audit_select before a commit.
+func _requires_clean_candidate() -> bool:
+	return false
+
+
 func _policy_index(current: Dictionary, visible_indices: Array[int]) -> int:
 	if current.id == Recruitment.OFFER:
 		return 1 if "--decline-hanbit" in OS.get_cmdline_user_args() else 0

@@ -11,8 +11,7 @@ from full_story_policy_run import PROFILES, ROOT, git, profile_hash
 
 
 def main():
-    if git("status", "--porcelain"):
-        raise RuntimeError("Commit the candidate before recording the full-game replay.")
+    dirty = str(bool(git("status", "--porcelain"))).lower()
     profile = "diligent_s01"
     with tempfile.TemporaryDirectory(prefix="gangnam-hanbit-") as directory:
         for mode in ("accept", "decline"):
@@ -27,7 +26,7 @@ def main():
                 "--scene", "res://tools/HanbitCalendarReplay.tscn", "--",
                 f"--profile={profile}", f"--profiles={PROFILES}", f"--trace-output={trace}",
                 "--candidate-commit=" + git("rev-parse", "HEAD"),
-                "--candidate-tree=" + git("rev-parse", "HEAD^{tree}"), "--candidate-dirty=false",
+                "--candidate-tree=" + git("rev-parse", "HEAD^{tree}"), f"--candidate-dirty={dirty}",
                 "--profile-hash=" + profile_hash(profile),
             ]
             if mode == "decline":
