@@ -45,6 +45,8 @@ func _drive_main(main: Node) -> bool:
 					_errors.append("duplicate opening event: " + id)
 				weeks[id] = week
 	var declined := "--decline-hanbit" in OS.get_cmdline_user_args()
+	if Recruitment.allows_rescue(flags, reads) != declined:
+		_errors.append("losing a later job must not undo the original Hanbit reply")
 	for id: String in Recruitment.WEEK:
 		if weeks.get(id) != Recruitment.WEEK[id] or not flags.get(Recruitment.RECEIPT[id], false):
 			_errors.append("missing recruitment week/receipt: " + id)

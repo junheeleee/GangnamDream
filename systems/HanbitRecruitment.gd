@@ -29,5 +29,11 @@ static func appointment_week(month: int) -> int:
 	return 0
 
 
-static func awaiting_offer(flags: Dictionary) -> bool:
-	return flags.get(RECEIPT[INTERVIEW], false) and not flags.get(RECEIPT[OFFER], false)
+static func allows_rescue(flags: Dictionary, reads: Dictionary) -> bool:
+	if not flags.get(RECEIPT[INTERVIEW], false):
+		return true
+	if flags.get(RECEIPT[OFFER], false):
+		for read in reads.get(str(WEEK[OFFER]), []):
+			if read.get("event_id") == OFFER and read.get("choice_index") == 1:
+				return true
+	return false
