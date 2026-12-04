@@ -29,7 +29,7 @@
           "black": "Clear half a day. Make up the lost time later and go to the market with her",
           "white": "Take the day off. Go to the market with Daeun"
         },
-        "result_text": "That evening the two of them walked the market alleys. A bowl of sundae soup, three pairs of ten-thousand-won socks. For once he bought something that wasn't a number.\n\nSteam rose off the fishcake broth, and Daeun held the paper cup in both hands, blowing on it.\n\nDaeun laughed, and this time her eyes laughed too. {name} realized it was the first time all day he'd properly looked at them."
+        "result_text": "That evening the two of them walked the market alleys. A bowl of sundae soup, three pairs of ten-thousand-won socks. For once he bought something that wasn't a number.\n\nSteam rose off the fishcake broth, and Daeun held the paper cup in both hands, blowing on it.\n\nDaeun laughed, and this time her eyes laughed too. {name} looked at them for a long while, then picked up another fishcake skewer. It was the first evening in weeks he hadn't taken out his phone."
       },
       {
         "text": "\"I'm fine.\" — turn back to work",
@@ -37,7 +37,7 @@
           "black": "\"I'm fine.\" Push the cup away and get back to work",
           "white": "\"I'm fine.\" Look away and get back to work"
         },
-        "result_text": "\"Fine, sure.\" Daeun didn't press further. The sound of her cup meeting the table was a little louder than usual.\n\nThey both knew it was a lie. Knowing, and letting it pass — whether that was kindness or distance, {name} still had no answer by that night."
+        "result_text": "\"Fine, sure.\" Daeun didn't press further. The sound of her cup meeting the table was a little louder than usual.\n\nThey both knew it was a lie. Daeun finished the rest of her coffee and picked up her bag. She looked back once at the door, but {name} had already opened his laptop."
       }
     ]
   },
@@ -137,7 +137,7 @@
   {
     "id": "arc_y4_marriage_talk",
     "title": "The Talk About After",
-    "description": "The word marriage was set into the air for the first time. No one quite sure who had raised it.\n\nOnce the word was out, the table went a little quiet. The noise of the cafe hadn't changed, but between the two of them the volume seemed to drop.\n\nThe plan sheet before the final sprint, and the weight of a person, sat on the same table for the first time. What can be written in numbers, and what can't.\n\n{name} fidgeted with his cup. The cup had long gone cold, and handling a cold cup is the habit of a man postponing his answer.",
+    "description": "The word marriage was set into the air for the first time. No one quite sure who had raised it.\n\nOnce the word was out, the table went a little quiet. The noise of the cafe hadn't changed, but between the two of them the volume seemed to drop.\n\nThe plan for the final sprint was folded in {name}'s bag. It was crowded with dates and amounts, but it had no box for this person's name.\n\n{name} fidgeted with his cup. It had long gone cold. The other person was watching his hand on the cold cup.",
     "description_if_known": {
       "daeun_romance_started": "Daeun cupped her glass in both hands.\n\n\"Minjun-ssi, I'm good at waiting. I just want to know what I'm waiting for.\" An unhurried voice. That's why it stayed longer.\n\nThe plan sheet before the final sprint, and the weight of this person, sat on the same table for the first time.",
       "jiyeon_romance_started": "Jiyeon set her glass down.\n\n\"Oppa, let's talk. What comes after Gangnam?\" Half-smiling, but her eyes were serious.\n\nThe plan sheet before the final sprint, and the weight of this person, sat on the same table for the first time."
@@ -149,7 +149,7 @@
       },
       {
         "text": "\"Just a little longer.\"",
-        "result_text": "\"Just a little more.\" {name} couldn't count how many times he'd said it.\n\nThe other person said they understood. Saying you understand doesn't always mean you do.\n\nThey left the cafe and walked in their separate directions. When he looked back after a few steps, the other was walking on without looking back."
+        "result_text": "\"Just a little more.\" {name} couldn't count how many times he'd said it.\n\nThe other person said they understood. Then they adjusted their bag strap twice.\n\nThey left the cafe and walked in their separate directions. When he looked back after a few steps, the other was walking on without looking back."
       }
     ]
   },

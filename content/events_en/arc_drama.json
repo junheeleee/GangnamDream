@@ -460,7 +460,7 @@
     "description": "{name} opened the asset breakdown. His account balance plus the value of his investments, minus loans and overdue bills, came to {assets} in net assets.\n\n{cash_position}. His outstanding loans came to {debt}.\n\nHe wanted to tell someone the number. He wasn't looking to brag about how much he had.\n\nHe wanted to tell someone how far he'd come.\nHe'd never thought about who he'd tell first.\n\nHe picked up his phone. Even his first words would depend on who was listening.",
     "choices": [
       {
-        "text": "Just go to sleep. It is a number only {name} knows.",
+        "text": "Turn off the light and lay the phone face down",
         "result_text": "He turned off the light.\n\nThe net amount he'd seen today was {assets}. He hadn't said it out loud yet.\n\nHe set the phone face down and lay back.\nEven with his eyes shut, he could still see the number from the screen."
       },
       {
@@ -468,7 +468,7 @@
         "result_text": "His first words would probably have been “Have you eaten?” Thinking of that put the number out of mind for a moment. They might have ended up talking only about the weather.\n\n{name} looked at the saved contact and opened Dad's photograph. While he looked at it, he thought to himself how he'd tell Dad about the net assets he'd seen today: {assets}.\n\nHe closed the photograph and put the phone down. He hadn't made a call."
       },
       {
-        "text": "Admit how strangely lonely it is that no one understands the number",
+        "text": "Try saying it out loud: \"Today I...\"",
         "result_text": "He tried saying it out loud.\n\n“Today I…” That was as far as he got. The number was still {assets}, and he was still the only one who'd seen it.\n{name} put the phone down."
       }
     ]
@@ -490,7 +490,7 @@
       {
         "text": "\"I think I wanted to answer Father's debt in my own way.\"",
         "text_if_moral": {"black": "\"To replace what Father lost with a number of my own.\"", "white": "\"I think I wanted to answer Father's debt in my own way.\""},
-        "result_text": "Something loosened when he said it to himself.\n\nIt was not about paying the money back. Father had lost to the world, and {name} had wanted to answer by standing before the world again. He could no longer deliver the words to Father, but at least he did not hide the reason from himself.\n\n{name} stood a while longer, looking toward the lights of Gangnam."
+        "result_text": "His throat loosened a little when he said it to himself.\n\nHe had not meant to repay it with money. What Father had lost before the world, he had wanted to answer by standing before the world again. Now there was no one left to hear it.\n\n{name} found 'Father' in his contacts and opened it, then drew his finger back from the call button. The lights of Gangnam stayed as they were."
       },
       {
         "text": "\"I thought Gangnam would make things different. Now I'm not sure.\"",
