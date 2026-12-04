@@ -64,33 +64,38 @@ func _run() -> void:
 				return
 			story.queue_free()
 			await get_tree().process_frame
-	GameState.pending_story_queue = ["story_knee_choice", "story_last_payment_wait"]
-	var story = STORY.instantiate()
-	add_child(story)
-	await get_tree().create_timer(0.8).timeout
-	for step in 100:
-		if story._scene_end_remaining > 0:
-			break
-		if story._showing_choices:
-			story._on_choice(0)
-		else:
-			story._on_advance()
-		await get_tree().create_timer(0.06).timeout
-	if story._scene_end_remaining < 1.0:
-		_fail("decision result skipped its hold")
-		return
-	var remaining: float = story._scene_end_remaining
-	story._on_advance()
-	if story._scene_end_remaining != remaining or story.can_manual_save_story():
-		_fail("second confirmation changed pending outcome")
-		return
-	await get_tree().create_timer(2.3).timeout
-	if story._current.id == "story_knee_choice" or story._scene_end_remaining > 0:
-		_fail("scene failed to progress after hold")
-		return
-	print("DEMO_SCENE_PACING_OK cards=20 normal reduced_motion mouse pad result_hold")
-	story.queue_free()
-	await get_tree().process_frame
+	for skip in [false, true]:
+		GameState.pending_story_queue = ["story_knee_choice", "story_last_payment_wait"]
+		var story = STORY.instantiate()
+		add_child(story)
+		await get_tree().create_timer(0.8).timeout
+		for step in 100:
+			if story._scene_end_remaining > 0:
+				break
+			if story._showing_choices:
+				story._on_choice(0)
+			else:
+				story._on_advance()
+			await get_tree().create_timer(0.06).timeout
+		if story._scene_end_remaining < 1.0:
+			_fail("decision result skipped its hold")
+			return
+		if story.can_manual_save_story():
+			_fail("save opened during end hold")
+			return
+		if not skip:
+			await get_tree().create_timer(1.8).timeout
+			if story._current.id != "story_knee_choice" or story._scene_end_remaining > 0 or not story._continue_hint.visible:
+				_fail("manual reading did not wait for a fresh confirmation")
+				return
+		story._on_advance()
+		await get_tree().create_timer(0.8).timeout
+		if story._current.id == "story_knee_choice":
+			_fail("fresh confirmation did not leave the scene")
+			return
+		story.queue_free()
+		await get_tree().process_frame
+	print("DEMO_SCENE_PACING_OK cards=20 normal reduced_motion mouse pad result_hold fresh_advance skip")
 	await preload("res://tools/AudioMixClock.gd").stop_and_drain(get_tree())
 	get_tree().quit()
 

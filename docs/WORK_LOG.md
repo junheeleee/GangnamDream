@@ -2,6 +2,8 @@
 
 ## 2026-12-05
 
+- 밤샘 6 완료. 결과의 마지막 글자 뒤 1.5초, 새 입력으로 건너뛰기 및 수동 읽기 정지를 실행 검증했다. 프롤로그는 story_knee_choice, story_last_payment_exit, story_prologue_dad, story_prologue_goal. M01~M06은 arc_temptation_01, arc_temptation_clean/fallout(갈래별), arc_daeun_01_meet, arc_sangchul_01_meet, arc_jaehyuk_01_reunion, order124_m6_first_bill. [연출 원장](../content/meta/scene_end_holds.json).
+
 - 밤샘 5 완료. 네 시간·장소 카드에 승인된 5언어 자막을 등록했다. Godot 20회 진입·저동작·건너뛰기, 영어 한글 누출 0건. [원장](DEMO_FIXLOG.md).
 - 밤샘 1·2·3·4는 main 559985db에 반영된 기존 수리다. [PIN 27장·무릎 전후 10장](queue_archive/ORDER-843-FIRST-PLAYER-CAPTURES.zip), [월 카드 30장·첫 수첩 전후·주거 6곳 연차별 그림](queue_archive/ORDER-843-FIRST-PLAYER-ART.zip)의 파일 수와 압축 무결성을 재확인했다.
 

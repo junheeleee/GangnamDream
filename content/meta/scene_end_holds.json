@@ -1,8 +1,13 @@
 {
   "story_knee_choice": 1.5,
-  "story_last_payment_exit": 1.2,
-  "arc_temptation_01": 1.2,
-  "v2_hanbit_offer_message": 1.2,
-  "order124_m6_first_bill": 1.5,
-  "v2_demo_first_bill_ledger": 1.5
+  "story_last_payment_exit": 1.5,
+  "story_prologue_dad": 1.5,
+  "story_prologue_goal": 1.5,
+  "arc_temptation_01": 1.5,
+  "arc_temptation_clean": 1.5,
+  "arc_temptation_fallout": 1.5,
+  "arc_daeun_01_meet": 1.5,
+  "arc_sangchul_01_meet": 1.5,
+  "arc_jaehyuk_01_reunion": 1.5,
+  "order124_m6_first_bill": 1.5
 }

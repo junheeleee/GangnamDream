@@ -8681,6 +8681,12 @@ func _complete_typing() -> void:
 	_sync_w239_empty_chair()
 	_sync_wedding_lights_out(false)
 	_record_current_dialogue_source()
+	if _pending_after_result and not _read_only_replay and _para_index == _paragraphs.size() - 1:
+		_scene_end_remaining = float(SCENE_END_HOLDS.data.get(str(_current.get("id", "")), 0.0))
+		if _scene_end_remaining > 0.0:
+			_reset_advance_hold()
+			_continue_hint.hide()
+			return
 	if _should_begin_direction_hold():
 		_begin_direction_hold()
 		return
@@ -9305,7 +9311,9 @@ func _process(delta):
 	if _scene_end_remaining > 0.0:
 		_scene_end_remaining = maxf(0.0, _scene_end_remaining - delta)
 		if _scene_end_remaining == 0.0:
-			_after_result_or_beat()
+			_refresh_continue_hint_text()
+			_continue_hint.show()
+			_arm_auto_advance(_type_full)
 		return
 	if _story_scene_transition_active:
 		return
@@ -9400,8 +9408,10 @@ func _process_advance_hold(delta: float) -> void:
 
 # ── 입력: 클릭하여 진행 ───────────────────────────────────────
 func _on_advance():
-	if is_instance_valid(_time_card) or _scene_end_remaining > 0.0:
+	if is_instance_valid(_time_card):
 		return
+	# A fresh confirmation may skip the ending pause. Its timer never leaves the scene.
+	_scene_end_remaining = 0.0
 	if is_instance_valid(_interaction_beat):
 		# Automation and story advance never wait on a hands-on beat.
 		_interaction_beat.call("auto_complete")
@@ -9475,10 +9485,7 @@ func _on_advance():
 	if str(_current.get("id", "")) == HYUNSU_CONNECTED_CALL:
 		AudioManager.stop_sound("keyboard_phone")
 	if _pending_after_result:
-		if not _read_only_replay:
-			_scene_end_remaining = float(SCENE_END_HOLDS.data.get(str(_current.get("id", "")), 0.0))
-		if _scene_end_remaining == 0.0:
-			_after_result_or_beat()
+		_after_result_or_beat()
 	else:
 		# 선택지가 하나뿐인 사건은 별도 선택 레일을 열지 않는다. 마지막 문단에
 		# 이미 보인 행동을 새 입력으로 바로 확정해 가짜 결정과 확인 한 번을 없앤다.
