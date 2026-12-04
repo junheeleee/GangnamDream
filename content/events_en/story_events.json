@@ -121,7 +121,7 @@
   {
     "id": "story_prologue_goal",
     "title": "The Notebook",
-    "description": "He opened a new notebook on his desk, the cheapest one at the household-goods store. He hadn't even finished peeling the plastic off the cover. A home in Gangnam, the place his father had lost his life's savings trying to buy. Nobody had brought it up since. The doctor had only told his father to be careful. He hadn't said for how long.\n\n{name} left the first line blank. On the next he wrote: Five years. Three billion won. He moved his pen back up.",
+    "description": "He opened a cheap notebook still in plastic. A home in Gangnam, the place his father had lost his life's savings trying to buy. Nobody had brought it up since. The doctor had only told his father to be careful. He hadn't said for how long.\n\n{name} left the first line blank. On the next he wrote: Five years. Three billion won. He moved his pen back up.",
     "choices": [
       {
         "text": "I will give my father a home again.",

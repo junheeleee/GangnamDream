@@ -4326,8 +4326,8 @@
       "audio_policy": "crossfade",
       "reduced_motion": "static_fade",
       "from_surface": "street_rainy_bus_stop_wallet",
-      "arrival_cue_ko": "고시원 책상에 새 수첩을 폈다",
-      "arrival_cue_en": "He opened a new notebook on his desk"
+      "arrival_cue_ko": "고시원 책상에 제일 싼 새 수첩을 폈다",
+      "arrival_cue_en": "He opened a cheap notebook still in plastic"
     },
     "story_prologue_goal->story_prologue_meal": {
       "mode": "explicit_move",
