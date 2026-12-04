@@ -414,7 +414,7 @@
       "path": "CLAUDE.md",
       "must_contain": [
         "1턴=1주, 240주",
-        "출시 데모는 M01~M06",
+        "출시 데모는 M01~M12",
         "본편은 M01~M60 전체",
         "project.godot"
       ]

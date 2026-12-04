@@ -813,6 +813,8 @@ CURRENT_CONTRACT_TEXT_PINS = (
     (38961, "dccf9872b572bdf1d0a150dd65d3c01d9bdbf56da18918da6f0bf317c07d9438"),
     # 2026-12-03 deposit 1,000 + rent 55 named in the same chain: first month 1,055, not 1,070.
     (38961, "bc9ad6c1a45b88db58b788062e2a9ebc59466de9a9d605f31ce34a576912f683"),
+    # 2026-12-05 playtest note 8: the first notebook is a new, cheapest one, so five years of wear can show.
+    (38986, "d5cc246c81c59bf4ad9de48bd311e25c419295aca4aa3ea7789212940ea524be"),
 )
 CURRENT_CONTRACT_EVENT_SEMANTICS_SHA256 = "4fc2e77e2bcf93327d9848dd37dfaafd676ac213530518edd40a6cee80105c0c"
 # Keep the pre-829 presentation transitions explicit instead of blessing an
@@ -838,6 +840,7 @@ CURRENT_CONTRACT_EVENT_SEMANTICS_PINS = (
     ("2026-12-03 January interview heater", "2c6720771d4c331c0694599b205273f163a37003bd325d3f39ec065a26e2625c"),
     ("2026-12-03 Sangchul first month 1,055", "701efe576440e5e7fcd499f7e61999360d16d8d8c7af2638361db505e13c8507"),
     ("2026-12-03 Hanbit Distribution job title", "e7272b24ac81ab2633edebf8a4acc30c4c407d504196442432c0f53aee5b211f"),
+    ("2026-12-05 new cheapest notebook", "ffa070d1f86d9a225bd96fadc13674119a77aeb0d8ae7ef51432b0499eb452a3"),
 )
 CURRENT_CONTRACT_PAIR_PINS = (
     (
@@ -1514,8 +1517,8 @@ def current_source_contract_self_test() -> tuple[list[str], int]:
           == set(CURRENT_CONTRACT_SOURCE_FIELDS) | {"event_text_count"}, "only approved source expectation fields")
     check(len(compare_contract(manifest["source_contract"], observed)) == 6,
           "generic comparator stays exact")
-    check(len(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS) == 16
-          and len(CURRENT_CONTRACT_TEXT_PINS) == 12
+    check(len(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS) == 17
+          and len(CURRENT_CONTRACT_TEXT_PINS) == 13
           and len(CURRENT_CONTRACT_PAIR_PINS) == 5,
           "reviewed pin histories stay explicit")
 
@@ -1585,7 +1588,18 @@ def current_source_contract_self_test() -> tuple[list[str], int]:
     crash_id, reunion_id = "arc_jiyeon_01_crash", "arc_jiyeon_02_store"
     stop, sedan = "sinchon_bus_stop_after_rain_night", "sinchon_bus_stop_sedan_night"
     previous_events = copy.deepcopy(runtime["events"])
-    # Undo the English job title first; the demo must then match the 1,055 pin.
+    # Undo the new cheapest notebook first; the demo must then match the job-title pin.
+    notebook_row = previous_events["story_prologue_goal"]
+    new_notebook = "고시원 책상에 제일 싼 새 수첩을 폈다. 표지 비닐도 아직 다 벗기지 않았다."
+    check(str(notebook_row.get("description", "")).count(new_notebook) == 1, "new cheapest notebook present once")
+    notebook_row["description"] = str(notebook_row["description"]).replace(new_notebook, "고시원 책상에 낡은 수첩을 폈다.")
+    before_notebook = sha_rows(
+        f"{eid}\0{runtime['owners'][eid]}\0{json.dumps(previous_events[eid], ensure_ascii=False, separators=(',', ':'))}"
+        for eid in runtime["event_ids"]
+    )
+    check(before_notebook == dict(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS)["2026-12-03 Hanbit Distribution job title"],
+          "restoring just the worn notebook restores the Hanbit job-title demo")
+    # Undo the English job title next; the demo must then match the 1,055 pin.
     offer_row = previous_events["v2_hanbit_offer_message"]
     display = offer_row["choices"][0]["grant_job_display"]
     check(display.get("en") == "Hanbit Distribution Operations Support (Contract)", "Hanbit Distribution job title")
