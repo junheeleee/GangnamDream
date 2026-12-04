@@ -104,3 +104,23 @@
 | M12 절정 신설 | W46~47 현재 시점 결정 장면(§3 "절정 장면") → W48 `arc_year1_close` 유지. `arc_year1_scene` 회고는 절정 뒤 여운으로 남기거나 제거한다. | Claude 원고 |
 | M01 압축 | 프롤로그 15장면 중 연출이 겹치는 컷(시간 카드가 시점을 맡게 된 만큼)을 합쳐 2~3분 줄인다. 체험판 보호 지문 대상이므로 원고는 Claude가 맡는다. | Claude |
 | 끝 카드 | W48 결산 뒤 "1년차 끝" + 부재중 전화. | Codex |
+
+## 7. 발견 — 1년차 비트는 이미 쓰여 있고 꺼져 있다 (12-05 Claude)
+
+`story_map` 1년차 계약을 실행하는 원고가 이미 있다. 다만 `event_lifecycle.json`에 `author_only`(제품 비도달 참고 원고)로 등록돼 있어 편성되지 않는다. §6의 M10·M11 붕괴와 인물 재회 공백은 대부분 이 때문이다.
+
+| 역할(영화 설계) | 이미 있는 원고(`author_only`) | 비고 |
+|---|---|---|
+| 다은 재회 | `arc_y1_daeun_second_crossing` (오전 6시 10분) | R5 재회 |
+| 지연 재회 | `arc_y1_jiyeon_second_crossing` (보상 밖의 스무 분) | R5 재회 |
+| M09 재진입 비용 | `arc_y1_hyunsu_relationship_reentry`, `arc_y1_jiyeon_relationship_reentry`, `arc_y1_relationship_reentry_none` | 한 사람에게 먼저 시간을 쓴다 |
+| M11 빠른 문 | `arc_y1_sangchul_open_door`, `arc_y1_jaehyuk_open_door`, `arc_y1_current_route_open_door`, `arc_y1_open_door_none` | 2막 끝 유혹. 재혁 2회차도 해결된다 |
+| 연말 | `arc_y1_close_hyunsu_call` (옆방이 아니게 된 사람) | M12 여운 |
+
+M10 `arc_y1_new_room_first_month`는 편성돼 있으나(`MainGame` W37) 고시원을 떠난 경우에만 열린다. 세 정책 모두 이사(`arc_housing_new_life`)가 관측되지 않아 M10이 비었다. 고시원에 남은 경로의 M10 대체 장면(쉼표 M10 정류장, 또는 고시원 잔류 버전)도 필요하다.
+
+**Codex 지시(사용자 승인 후):** 위 `author_only` 1년차 비트를 원장에서 빼고 실제 진입 계약을 연결한다. 편성은 §3 표와 §6 권고를 따르며, 재회는 첫 만남 2~4주 뒤로 잡는다. 3정책 W1~W48 재측정에서 M09~M11 장면 수와 인물 재회 간격을 보고한다. 이사 미관측 원인(조건·자금)을 조사한다. 원고 품질(5언어·연속성)은 활성화 전에 Claude가 읽고 판정한다.
+
+**원고 판정(Claude, 12-05):** `arc_y1_daeun_second_crossing`, `arc_y1_jiyeon_second_crossing`, `arc_y1_hyunsu_relationship_reentry`, `arc_y1_sangchul_open_door`, `arc_y1_jaehyuk_open_door`, `arc_y1_close_hyunsu_call`을 읽었다. 활성화 가능 수준이다. 구체 시각·사물·비용(놓친 근무 명단, 마감된 상하차 대기)이 있고, 상대가 고유하게 반응하며, 선택이 닫는 길이 분명하다. 활성화 전에 5언어 연속성(호칭·시점·현재 집 조건)을 다시 확인한다.
+
+**절정 재정의(§3 갱신):** 새 절정 장면을 쓰지 않는다. M11의 '빠른 문' 4장면(`arc_y1_*_open_door`, `_none`)이 1년차의 현재 시점 결정이다. 세 사람(상철·재혁·현재 일터)의 약속 시각이 한 저녁에 겹쳐 하나만 고르게 되어 있다. 이것을 W45~W46으로 옮겨 절정으로 쓴다. 이어서 W47에 M01 첫 선의 회수(`callback_escaped_dirty_trace` 등)를 두고, W48에 `arc_year1_close`(닫는 그림) → 끝 카드를 둔다. 문을 고른 대가의 두 번째 청구는 이미 2년차 `arc_y2_open_door_cost`가 읽는다. 1년차의 결정이 2년차로 넘어가는 다리도 이미 있다. 신규 원고는 끝 카드 문구와 연결 문장 정도로 줄어든다.
