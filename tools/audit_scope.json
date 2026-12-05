@@ -2052,6 +2052,7 @@
     },
     {
       "tool": "tools/StoryChoiceFactCheck.tscn",
+      "pre_autoload_qa": true,
       "godot": true,
       "paths": ["autoloads/GameState.gd", "autoloads/DataRegistry.gd", "content/events*/arc_events.json",
         "tools/StoryChoiceFactCheck.gd", "tools/StoryChoiceFactCheck.tscn"],
@@ -2059,6 +2060,7 @@
     },
     {
       "tool": "tools/ChapterFourRelationshipCheck.tscn",
+      "pre_autoload_qa": true,
       "godot": true,
       "paths": ["scenes/MainGame.gd", "scenes/StoryMode.gd", "autoloads/DataRegistry.gd", "content/events/arc_chapter_themes.json", "content/events_en/arc_chapter_themes.json", "content/events_ja/arc_chapter_themes.json", "content/events_zh-CN/arc_chapter_themes.json", "content/events_zh-TW/arc_chapter_themes.json", "tools/ChapterFourRelationshipCheck.gd", "tools/ChapterFourRelationshipCheck.tscn"],
       "why": "Prepared64 real-Main selectors plus localized person-deal DIK65; requires pre-autoload StoryNameplateBootstrap isolation, run separately from the source lane."

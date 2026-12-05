@@ -24,11 +24,13 @@ import fnmatch
 import json
 import os
 import re
+import secrets
 import shlex
 import shutil
 import subprocess
 import sys
 import tempfile
+from contextlib import ExitStack
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -201,8 +203,10 @@ def run_check(check: dict, godot: str | None) -> int:
             "3600",
             "--log-file",
             str(godot_log_path),
-            f"res://{tool_path}",
         ]
+        if check.get("pre_autoload_qa"):
+            cmd.extend(["--script", "res://tools/StoryNameplateBootstrap.gd", "--scene"])
+        cmd.append(f"res://{tool_path}")
         scene_args = check.get("args", [])
         if scene_args:
             cmd.extend(["--", *scene_args])
@@ -221,9 +225,19 @@ def run_check(check: dict, godot: str | None) -> int:
     child_env = os.environ.copy()
     if godot:
         child_env["GODOT"] = godot
-    proc = subprocess.run(
-        cmd, cwd=ROOT, capture_output=True, text=True,
-        check=False, env=child_env)
+    with ExitStack() as resources:
+        if check.get("pre_autoload_qa"):
+            # These checks validate user:// before any save autoload can run.
+            home = Path(resources.enter_context(tempfile.TemporaryDirectory(prefix="gangnam-audit-home-")))
+            child_env.update({
+                "HOME": str(home), "XDG_DATA_HOME": str(home / "data"),
+                "XDG_CONFIG_HOME": str(home / "config"), "XDG_CACHE_HOME": str(home / "cache"),
+                "APPDATA": str(home / "appdata"), "LOCALAPPDATA": str(home / "localappdata"),
+                "STORY_NAMEPLATE_QA_NAMESPACE": "GangnamDream_StoryNameplateQA_" + secrets.token_hex(16),
+            })
+        proc = subprocess.run(
+            cmd, cwd=ROOT, capture_output=True, text=True,
+            check=False, env=child_env)
     displayed_output = "\n".join(
         part for part in (proc.stdout, proc.stderr) if part
     )

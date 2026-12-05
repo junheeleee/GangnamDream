@@ -52,7 +52,7 @@ static func options(root: String) -> Dictionary:
 				choices["arc_y1_hyunsu_relationship_reentry"] = "hyunsu"
 			choices[REENTRY] = "close"
 		DOOR:
-			if read("arc_sangchul_02_coffee"):
+			if read("arc_sangchul_01_meet") or read("sangchul_meet"):
 				choices["arc_y1_sangchul_open_door"] = "sangchul"
 			if read("arc_jaehyuk_01_reunion"):
 				choices["arc_y1_jaehyuk_open_door"] = "jaehyuk"
