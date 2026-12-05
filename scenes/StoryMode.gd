@@ -5738,6 +5738,13 @@ func _resolved_story_description(event: Dictionary) -> String:
 					obligation_dispositions_added[disposition] = true
 				desc_raw += "\n\n[color=#9aa4b2][i]%s[/i][/color]\n%s" % [
 					_tr("지난 선택", "An earlier choice"), memory_text]
+	if event_id == "arc_goshiwon_goodbye" and not _read_only_replay:
+		var hyunsu_has_left := false
+		for record in GameState.event_log:
+			if record.get("event_id") == "hyunsu_pass_news" and int(record.get("turn", GameState.turn)) < GameState.turn:
+				hyunsu_has_left = true
+				break
+		desc_raw = preload("res://systems/YearOneReadings.gd").departure(desc_raw, hyunsu_has_left)
 	var desc := _fmt(_full_story_meeting_description(event_id, desc_raw))
 	# The schema does not store a current-run action echo. Gallery roots are
 	# authored without one, so a later run must not invent a new preface.

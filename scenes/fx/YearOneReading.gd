@@ -40,6 +40,8 @@ func present(text: String, background: String = "") -> void:
 	advance.offset_left = -80
 	advance.offset_right = 80
 	advance.text = LocaleManager.ui("계속", "Continue")
+	for side in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
+		advance.set_focus_neighbor(side, NodePath("."))
 	advance.pressed.connect(_next_page)
 	advance.disabled = true
 	await get_tree().process_frame

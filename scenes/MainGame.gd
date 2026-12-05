@@ -7061,6 +7061,15 @@ func _begin_month_story_and_render():
 		if _full_story_draw_acquisition_offer():
 			_go_story_mode(["startup_acquisition_offer"])
 			return
+		var month_index := ceili(float(GameState.turn) / 4.0)
+		if FULL_STORY_FLOW.is_full_run() and FULL_STORY_FLOW.ready_to_advance() and preload("res://systems/YearOneReadings.gd").available(month_index) and not FULL_STORY_FLOW.read_quiet_month(month_index):
+			if has_node("YearOneReading"):
+				return
+			_full_story_seal_surface()
+			var reading := preload("res://systems/YearOneReadings.gd").show_month(self, month_index)
+			SceneTransition.fade_in()
+			await reading.finished
+			FULL_STORY_FLOW.finish_quiet_reading(month_index)
 	if _full_story_route_week():
 		return
 	# 데모 편성기는 보장 아크와 마일스톤을 모두 확인한 뒤에만 저위험 주를 흘린다.

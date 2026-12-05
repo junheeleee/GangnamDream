@@ -1,0 +1,72 @@
+{
+  "1": {
+    "background": "goshiwon_hallway",
+    "ko": "밤 열한 시, 고시원 공용 냉장고 문을 열었다. 칸마다 이름을 쓴 테이프가 붙어 있었다. {name}의 칸에는 반쯤 남은 김치통과 달걀 두 개가 있었다.\n\n복도 끝 방에서 누군가 라디오를 작게 틀어 놓았다. 내일 아침은 영하 9도라고 했다. {name}은 달걀 하나를 꺼냈다가 도로 넣었다. 내일 아침 몫이었다.\n\n냉장고 문이 닫히자 복도 형광등이 한 번 깜빡였다.",
+    "en": "At eleven at night, he opened the shared refrigerator in the gosiwon. Every shelf had a strip of tape with a name on it. On {name}'s shelf: a half-empty kimchi tub and two eggs.\n\nSomeone at the end of the hall had a radio on low. Tomorrow morning would be minus nine. {name} took out an egg, then put it back. That one was for tomorrow.\n\nWhen the refrigerator door shut, the hallway light flickered once.",
+    "ja": "夜十一時、コシウォンの共用冷蔵庫を開けた。段ごとに名前を書いたテープが貼ってあった。{name}の段には、半分残ったキムチの容器と卵が二つ。\n\n廊下の奥の部屋で、誰かがラジオを小さくつけていた。明日の朝は氷点下9度だという。{name}は卵を一つ取り出しかけて、元に戻した。明日の朝の分だった。\n\n冷蔵庫の扉が閉まると、廊下の蛍光灯が一度ちらついた。",
+    "zh-CN": "晚上十一点，他打开考试院的公用冰箱。每一层都贴着写了名字的胶带。{name}那层放着半盒泡菜和两个鸡蛋。\n\n走廊尽头的房间里，有人把收音机开得很小声。说明天早上零下9度。{name}拿出一个鸡蛋，又放了回去。那是明天早上的份。\n\n冰箱门一关，走廊的日光灯闪了一下。",
+    "zh-TW": "晚上十一點，他打開考試院的公用冰箱。每一層都貼著寫了名字的膠帶。{name}那層放著半盒泡菜和兩顆雞蛋。\n\n走廊盡頭的房間裡，有人把收音機開得很小聲。說明天早上零下9度。{name}拿出一顆雞蛋，又放了回去。那是明天早上的份。\n\n冰箱門一關，走廊的日光燈閃了一下。"
+  },
+  "2": {
+    "background": "sinchon_bus_stop_after_rain_night",
+    "ko": "비가 그친 뒤의 정류장 의자는 아직 젖어 있었다. {name}은 앉지 않고 서 있었다. 전광판의 '곧 도착'이 세 번째로 '7분'으로 바뀌었다.\n\n옆에 선 사람이 붕어빵 봉투를 가슴께에 안고 있었다. 단팥 냄새가 젖은 아스팔트 냄새 사이로 왔다. {name}은 주머니 속 동전을 손끝으로 세다가 손을 뺐다.\n\n버스가 왔다. 봉투를 안은 사람이 먼저 탔다.",
+    "en": "The bench at the stop was still wet after the rain. {name} stood instead. For the third time, \"Arriving\" on the display turned back into \"7 min.\"\n\nThe person beside him held a paper bag of bungeoppang, fish-shaped red-bean pastries, against their chest. Sweet red bean drifted through the smell of wet asphalt. {name} counted the coins in his pocket with his fingertips, then took his hand out.\n\nThe bus came. The person with the bag got on first.",
+    "ja": "雨上がりの停留所のベンチは、まだ濡れていた。{name}は座らずに立っていた。電光掲示板の「まもなく到着」が、三度目に「7分」へ戻った。\n\n隣に立つ人が、プンオパン（あんこ入りの魚形の焼き菓子）の紙袋を胸に抱えていた。あんこの匂いが、濡れたアスファルトの匂いの間から漂ってきた。{name}はポケットの小銭を指先で数え、手を出した。\n\nバスが来た。紙袋を抱えた人が先に乗った。",
+    "zh-CN": "雨停后的公交站，长椅还是湿的。{name}没坐，站着等。电子屏上的“即将到站”第三次跳回了“7分钟”。\n\n旁边的人把一袋鲫鱼饼抱在胸前。红豆馅的甜味从湿柏油路的气味里飘过来。{name}用指尖数了数口袋里的硬币，又把手抽了出来。\n\n公交车来了。抱着纸袋的人先上了车。",
+    "zh-TW": "雨停後的公車站，長椅還是濕的。{name}沒坐，站著等。電子看板上的「即將到站」第三次跳回「7分鐘」。\n\n旁邊的人把一袋鯽魚餅抱在胸前。紅豆餡的甜味從濕柏油路的氣味裡飄過來。{name}用指尖數了數口袋裡的硬幣，又把手抽了出來。\n\n公車來了。抱著紙袋的人先上了車。"
+  },
+  "7": {
+    "background": "goshiwon_hallway",
+    "ko": "장마 셋째 날, 고시원 복도 벽을 따라 젖은 우산이 줄지어 서 있었다. 방마다 하나씩, 펴지 못한 채 물을 떨궜다.\n\n{name}은 자기 우산을 맨 끝에 세웠다. 바닥에 고인 물이 앞 우산들의 물과 이어져 문 쪽으로 흘렀다.\n\n누군가 휴지 몇 장을 물길 위에 깔아 두었다. 휴지는 금세 투명해졌다.",
+    "en": "On the third day of the monsoon, wet umbrellas stood in a row along the gosiwon hallway. One for each room, all dripping, none opened to dry.\n\n{name} stood his at the end of the line. The water pooling beneath it joined the water from the others and ran toward the door.\n\nSomeone had laid a few tissues across the little stream. They went clear almost at once.",
+    "ja": "梅雨に入って三日目、コシウォンの廊下の壁に沿って濡れた傘が並んでいた。部屋ごとに一本ずつ、広げて乾かされることもなく水を垂らしていた。\n\n{name}は自分の傘を列の端に立てた。足もとにたまった水が前の傘の水とつながり、ドアのほうへ流れていった。\n\n誰かがその細い流れの上にティッシュを何枚か敷いていた。ティッシュはすぐに透き通った。",
+    "zh-CN": "雨季的第三天，考试院走廊的墙边排着一排湿伞。每个房间一把，都没撑开晾，只是往下滴水。\n\n{name}把自己的伞立在最末尾。伞下积的水和前面那些伞的水连在一起，往门口流去。\n\n有人在那条细细的水流上铺了几张纸巾。纸巾很快就变得透明。",
+    "zh-TW": "雨季的第三天，考試院走廊的牆邊排著一排濕傘。每個房間一把，都沒撐開晾，只是往下滴水。\n\n{name}把自己的傘立在最末尾。傘下積的水和前面那些傘的水連在一起，往門口流去。\n\n有人在那條細細的水流上鋪了幾張衛生紙。衛生紙很快就變得透明。"
+  },
+  "9": {
+    "background": "convenience_afternoon",
+    "ko": "편의점 입구에 명절 선물세트가 탑처럼 쌓여 있었다. 맨 아래 상자에는 '부모님께'라는 띠지가 둘러져 있었다.\n\n{name}은 그 앞을 한 번 지나쳤다가 돌아와 가격표를 봤다. 휴대폰을 꺼내 아버지 번호를 눌렀다가, 통화 버튼 대신 화면을 껐다.\n\n계산대에서 그는 컵라면 하나만 내밀었다. 선물세트 탑은 그대로였다.",
+    "en": "Holiday gift sets were stacked like a tower at the store entrance. The bottom box wore a band that said \"For Your Parents.\"\n\n{name} walked past it once, then came back and read the price tag. He took out his phone and pulled up his father's number, then turned the screen off instead of calling.\n\nAt the register he set down a single cup of ramyeon. The tower of gift sets stayed where it was.",
+    "ja": "コンビニの入口に、秋夕（チュソク）の贈答セットが塔のように積まれていた。いちばん下の箱には「ご両親へ」という帯が巻かれていた。\n\n{name}は一度その前を通り過ぎてから戻り、値札を見た。携帯電話を出して父の番号を開いたが、通話ボタンではなく画面を消した。\n\nレジで彼が差し出したのは、カップ麺ひとつだけだった。贈答セットの塔はそのままだった。",
+    "zh-CN": "便利店门口，节日礼盒堆得像一座塔。最底下的盒子缠着一条“送给父母”的腰封。\n\n{name}从前面走过一次，又折回来看了价签。他掏出手机，点开父亲的号码，最后没按通话键，而是熄了屏。\n\n结账时，他只放下了一碗杯面。礼盒堆成的塔原样立在那里。",
+    "zh-TW": "便利商店門口，節日禮盒堆得像一座塔。最底下的盒子繞著一條「送給父母」的腰封。\n\n{name}從前面走過一次，又折回來看了價格標籤。他拿出手機，點開父親的號碼，最後沒按通話鍵，而是關掉了螢幕。\n\n結帳時，他只放下一碗泡麵。禮盒堆成的塔原樣立在那裡。"
+  },
+  "10": {
+    "background": "sinchon_bus_stop_after_rain_night",
+    "ko": "정류장 의자 밑으로 젖은 은행잎이 몰려 있었다. 버스가 설 때마다 바람이 그것들을 반쯤 들었다가 내려놓았다.\n\n{name}은 의자에 앉았다. 겨울에는 젖어서 앉지 못했던 의자였다.\n\n전광판에 '3분'이 떴다. 그는 이어폰을 한쪽만 끼고 기다렸다.",
+    "en": "Wet ginkgo leaves had gathered under the bench at the stop. Every time a bus pulled in, the wind lifted them halfway and set them down again.\n\n{name} sat down. In winter, the bench had been too wet to sit on.\n\nThe display read \"3 min.\" He put one earbud in and waited.",
+    "ja": "停留所のベンチの下に、濡れたイチョウの葉が吹き寄せられていた。バスが止まるたびに、風がそれを半分持ち上げては下ろした。\n\n{name}はベンチに座った。冬には濡れていて座れなかったベンチだった。\n\n電光掲示板に「3分」と出た。彼は片耳だけイヤホンをして待った。",
+    "zh-CN": "公交站长椅下堆着湿透的银杏叶。每有公交车停下，风就把它们掀起一半，又放下。\n\n{name}在长椅上坐下。冬天时，这张长椅湿得没法坐。\n\n电子屏上跳出“3分钟”。他只戴上一边耳机，等着。",
+    "zh-TW": "公車站長椅下堆著濕透的銀杏葉。每有公車停下，風就把它們掀起一半，又放下。\n\n{name}在長椅上坐下。冬天時，這張長椅濕得沒法坐。\n\n電子看板跳出「3分鐘」。他只戴上一邊耳機，等著。"
+  },
+  "11": {
+    "background": "sinchon_bus_stop_after_rain_night",
+    "ko": "정류장 옆에 붕어빵 트럭이 다시 섰다. 2월에 봤던 그 트럭이었다.\n\n{name}은 주머니 속 동전을 세지 않았다. \"세 개요.\" 종이봉투가 손바닥을 데웠다.\n\n버스가 오기 전에 하나를 먹었다. 단팥이 생각보다 뜨거웠다.",
+    "en": "The bungeoppang truck was back beside the bus stop. The same one he'd seen in February.\n\n{name} didn't count the coins in his pocket. \"Three, please.\" The paper bag warmed his palm.\n\nHe ate one before the bus came. The red bean was hotter than he expected.",
+    "ja": "停留所の横に、プンオパンの屋台トラックがまた止まっていた。2月に見た、あのトラックだった。\n\n{name}はポケットの小銭を数えなかった。「三つください」紙袋が手のひらを温めた。\n\nバスが来る前に一つ食べた。あんこは思ったより熱かった。",
+    "zh-CN": "公交站旁边，那辆鲫鱼饼小货车又停在那里了。正是2月见过的那一辆。\n\n{name}没数口袋里的硬币。“要三个。”纸袋把手心焐热了。\n\n公交车来之前，他吃了一个。红豆馅比想象中烫。",
+    "zh-TW": "公車站旁邊，那輛鯽魚餅小貨車又停在那裡了。正是2月見過的那一輛。\n\n{name}沒數口袋裡的硬幣。「要三個。」紙袋把手心焐熱了。\n\n公車來之前，他吃了一個。紅豆餡比想像中燙。"
+  },
+  "12": {
+    "background": "convenience_first_snow_exterior",
+    "ko": "편의점 차양 아래로 첫눈이 비스듬히 들이쳤다. 직원이 빗자루로 입구 앞을 쓸었다가, 금세 다시 하얘진 바닥을 보고 웃었다.\n\n{name}은 차양 밑에 서서 눈이 쌓이는 속도를 봤다. 휴대폰을 꺼내 사진을 찍었다. 보낼 사람을 고르다가 그냥 사진첩에 두었다.",
+    "en": "The first snow slanted in under the convenience store awning. The clerk swept the entrance, then laughed when the ground went white again almost at once.\n\n{name} stood under the awning and watched how fast it was piling up. He took a photo. He scrolled through who to send it to, then left it in his camera roll.",
+    "ja": "コンビニのひさしの下に、初雪が斜めに吹き込んだ。店員がほうきで入口の前を掃き、すぐにまた白くなった地面を見て笑った。\n\n{name}はひさしの下に立ち、雪が積もる速さを眺めた。携帯電話を出して写真を撮った。送る相手を選びかけて、そのまま写真フォルダに残した。",
+    "zh-CN": "初雪斜斜地飘进便利店的遮雨棚下。店员拿扫帚扫了扫门口，见地面转眼又白了，笑了出来。\n\n{name}站在棚下，看着雪积起来的速度。他掏出手机拍了张照。挑了一会儿要发给谁，最后还是留在了相册里。",
+    "zh-TW": "初雪斜斜地飄進便利商店的遮雨棚下。店員拿掃帚掃了掃門口，看地面轉眼又白了，笑了出來。\n\n{name}站在棚下，看著雪積起來的速度。他拿出手機拍了張照。挑了一會兒要傳給誰，最後還是留在了相簿裡。"
+  },
+  "departure": {
+    "ja": "荷物をすべて運び出したあと、{name}は共用冷蔵庫の扉をもう一度開けた。自分の段には、空のキムチの容器が一つ残っているだけだった。段の前に貼られた名前のテープを爪で剥がした。べたついた四角い跡が残った。隣の段のテープの「ヒョンス」という文字は、そのままだった。",
+    "zh-CN": "东西全部搬走后，{name}又打开了一次公用冰箱。他那层只剩一个空泡菜盒。他用指甲把那层前面的名字胶带抠了下来，留下一块黏糊糊的方形印子。隔壁那层胶带上写的“Hyunsu”还在原处。",
+    "zh-TW": "東西全部搬走後，{name}又打開了一次公用冰箱。他那層只剩一個空泡菜盒。他用指甲把那層前面的名字膠帶摳了下來，留下一塊黏黏的方形痕跡。隔壁那層膠帶上寫的「Hyunsu」還在原處。",
+    "ko": "짐을 다 뺀 뒤 {name}은 공용 냉장고 문을 한 번 더 열었다. 자기 칸에는 빈 김치통 하나만 남아 있었다. 칸 앞에 붙은 이름 테이프를 손톱으로 긁어 뗐다. 끈적한 자국이 네모나게 남았다. 옆 칸 테이프의 '현수'라는 글씨는 그대로였다.",
+    "en": "After the last box was out, {name} opened the shared refrigerator one more time. All that was left on his shelf was an empty kimchi tub. He scratched the name tape off the shelf edge with his thumbnail. It left a sticky rectangle behind. On the next shelf, the tape that said \"Hyunsu\" was still there."
+  },
+  "vacant_next": {
+    "ko": "옆 칸도 비어 있었다.",
+    "en": "The next shelf was empty too.",
+    "ja": "隣の段も空だった。",
+    "zh-CN": "隔壁那层也空了。",
+    "zh-TW": "隔壁那層也空了。"
+  }
+}

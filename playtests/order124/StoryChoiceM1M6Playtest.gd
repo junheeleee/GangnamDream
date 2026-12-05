@@ -212,6 +212,7 @@ func _ready() -> void:
 			_session.erase("story_resume_slot")
 			# The in-memory GameState owns the just-completed StoryMode choices.
 			_collect_current_month_choices()
+			await _present_quiet_week_if_due()
 			var close_result := _close_month(int(_session.get("current_month", 1)))
 			if not bool(close_result.get("closed", false)):
 				_recover_failed_story_return(close_result)
@@ -756,6 +757,21 @@ func _launch_story() -> void:
 	GameState.story_return_scene = SELF_SCENE
 	GameState.story_replay_mode = false
 	SceneTransition.go(STORY_SCENE)
+
+
+func _present_quiet_week_if_due() -> void:
+	var month := qa_current_month()
+	if not _session.get(PUBLIC_WEEKLY, false) or int(_session.get("quiet_month_read", 0)) == month or not preload("res://systems/YearOneReadings.gd").available(month):
+		return
+	var remaining := _remaining_event_ids(month)
+	var limit := 4 if remaining.is_empty() else _scheduled_offset(month, str(remaining.front()))
+	var next_week := int(_session.get("week_offset", 0)) + 1
+	if next_week >= limit:
+		return
+	var reading := preload("res://systems/YearOneReadings.gd").show_month(self, month)
+	SceneTransition.fade_in()
+	await reading.finished
+	_session["quiet_month_read"] = month
 
 
 func _close_month(month: int) -> Dictionary:

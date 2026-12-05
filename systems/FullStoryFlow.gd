@@ -475,6 +475,18 @@ static func close_chain() -> bool:
 	return true
 
 
+static func read_quiet_month(month: int) -> bool:
+	return _session_state().get("quiet_readings", {}).has(str(month))
+
+
+static func finish_quiet_reading(month: int) -> void:
+	var state := snapshot()
+	var quiet: Dictionary = state.get("quiet_readings", {})
+	quiet[str(month)] = GameState.turn
+	state["quiet_readings"] = quiet
+	_store(state)
+
+
 static func ready_to_advance() -> bool:
 	if not valid_session():
 		return false
