@@ -7384,12 +7384,17 @@ func _full_story_habit_id() -> String:
 func _full_story_rhythm_recall_id() -> String:
 	if not FULL_STORY_FLOW.is_full_run():
 		return ""
+	var reservations: Array = GameState.deferred_events
+	if GameState.turn >= 8 and GameState.turn < 47:
+		var reserved := FULL_STORY_FLOW.year_one_first_line_callback()
+		if not reserved.is_empty():
+			reservations = reservations + [{"event_id": reserved}]
 	return RHYTHM_RECALL.take_scene(
 		GameState.flags,
 		int(GameState.turn),
 		int(GameState.flags.get("foreground_story_turn", -1)),
 		GameState.event_log,
-		EventManager.deferred_event_is_eligible, [], GameState.deferred_events)
+		EventManager.deferred_event_is_eligible, [], reservations)
 
 
 func _foreground_story_consumed_this_week() -> bool:
@@ -8223,8 +8228,10 @@ func _next_arc_id(
 		var reunion := _first_year_reunion(t, f)
 		if not reunion.is_empty():
 			return reunion
-		if t == 47 and f.get("escaped_dirty_money", false) and not EventManager.event_cooldowns.has("callback_escaped_dirty_money_echo"):
-			return "callback_escaped_dirty_money_echo"
+		if t == 47:
+			var first_line := FULL_STORY_FLOW.year_one_first_line_callback()
+			if not first_line.is_empty() and EventManager.deferred_event_is_eligible(first_line):
+				return first_line
 
 	var consent_scene := _jiyeon_consent_scene(t, f)
 	if not consent_scene.is_empty():

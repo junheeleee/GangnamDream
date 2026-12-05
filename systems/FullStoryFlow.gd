@@ -794,6 +794,27 @@ static func _read_application_valid(record: Dictionary, at_turn: int) -> bool:
 	return true
 
 
+# Reserve only a callback earned by the recorded January decision and its aftermath.
+static func year_one_first_line_callback() -> String:
+	var state := _session_state()
+	var candidate := ""
+	var accepted := false
+	for week in range(1, 9):
+		var offer := _read_record(state, week, "arc_temptation_01")
+		if int(offer.get("choice_index", -1)) == 1:
+			accepted = true
+		var aftermath := _read_record(state, week, "arc_temptation_fallout")
+		match int(aftermath.get("choice_index", -1)):
+			0: candidate = "callback_escaped_dirty_money_echo"
+			1: candidate = "callback_crossed_line_early_echo"
+	if not accepted or candidate.is_empty():
+		return ""
+	for week in range(1, mini(48, GameState.turn + 1)):
+		if not _read_record(state, week, candidate).is_empty():
+			return ""
+	return candidate
+
+
 static func live_follow_up_id(event_id: String) -> String:
 	if event_id == "arc_hyunsu_night_talk" and is_full_run():
 		var state := _session_state()
