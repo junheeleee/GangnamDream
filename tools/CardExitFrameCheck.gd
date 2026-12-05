@@ -3,7 +3,6 @@ extends "res://tools/YearOneDemoCheck.gd"
 var output := ""
 var frames: FileAccess
 var frame_index := 0
-var previous_surface := ""
 var tail := 0
 
 func _ready() -> void:
@@ -67,7 +66,7 @@ func _sample() -> void:
 			surface = "invitation"
 		elif scene.modal_layer.visible and scene._modal_kind == "full_story_month_cash":
 			surface = "settlement"
-	var watched := surface.begins_with("time-") or surface in ["chapter", "reading-1", "reading-2", "year-end"] or (surface == "settlement" and turn >= 48)
+	var watched := surface.begins_with("time-") or surface in ["chapter", "reading-1", "reading-2", "year-end"] or (surface == "settlement" and turn >= 48) or (turn == 48 and path == STORY_SCRIPT) or (turn == 6 and surface == "invitation")
 	if watched:
 		tail = 18
 	elif tail > 0:

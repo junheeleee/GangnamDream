@@ -5327,7 +5327,7 @@ func _load_next_event():
 	]:
 		_capture_first_bill_replay_snapshot()
 	# Resuming a saved paragraph/result must not repeat its time jump.
-	if _is_chapter_card or (not restoring_current_event and not _read_only_replay):
+	if not restoring_current_event and not _read_only_replay:
 		var titles: Dictionary = TIME_CARDS.data.get(event_id, {})
 		var caption := str(titles.get(LocaleManager.language, ""))
 		if _is_chapter_card or not caption.is_empty():
@@ -9538,6 +9538,8 @@ func _input(event: InputEvent) -> void:
 		if primary and event.is_pressed() and not event.is_echo():
 			_simplified_press = true
 			_time_card.call("finish")
+		elif primary and not event.is_pressed():
+			_simplified_press = false
 		return
 	if not primary:
 		return
@@ -11292,6 +11294,8 @@ func _finish_all():
 	if bool(get_meta("_screenshot_qa_static_surface", false)):
 		return
 	var ward_exit := str(_current.get("id", "")) == "arc_father_passing_hospital_room" and not _read_only_replay
+	if _is_chapter_card:
+		SceneTransition.cover_card_exit()
 	SceneTransition.go(ret, true, 2.0 if ward_exit and not _living_reduced_motion() else -1.0)
 
 func _exit_tree() -> void:

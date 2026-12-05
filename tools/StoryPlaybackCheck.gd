@@ -225,6 +225,9 @@ func _dismiss_time_card() -> void:
 	if is_instance_valid(_story.get("_time_card")):
 		await _send_accept_action(true)
 		await _send_accept_action(false)
+		var card: Node = _story.get("_time_card")
+		if is_instance_valid(card):
+			await Signal(card, "finished")
 
 func _free_story_fixture() -> void:
 	if is_instance_valid(_story):
