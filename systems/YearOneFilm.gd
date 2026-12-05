@@ -44,7 +44,7 @@ static func options(root: String) -> Dictionary:
 			choices[JIYEON] = "jiyeon"
 			choices["arc_jiyeon_02_store"] = "close"
 		REENTRY:
-			if read(DAEUN):
+			if read("arc_daeun_01_meet") and GameState.get_cast_affinity("daeun") >= 8 and not read("arc_daeun_02_regular"):
 				choices["arc_daeun_02_regular"] = "daeun"
 			if read(JIYEON):
 				choices["arc_y1_jiyeon_relationship_reentry"] = "jiyeon"
