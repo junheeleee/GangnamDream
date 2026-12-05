@@ -5005,6 +5005,7 @@
   },
   {
     "id": "health_sleep_debt",
+    "background": "current_housing",
     "title": "수면 부채",
     "category": "health",
     "rarity": "common",
