@@ -5189,9 +5189,9 @@ def _source_body_binds_fact(pointer: str, body: str, fact_id: str,
             # Resume takes the synchronous reveal path, after capturing the
             # ledger and without replaying a fresh-entry time card.
             card_guard = load_next.find("if not restoring_current_event and not _read_only_replay:")
-            reveal_call = load_next.find("_reveal_after_time_card()")
+            reveal_call = load_next.find("_render_story_entry()")
             reveal = _pointer_source_text(
-                "scenes/StoryMode.gd::_reveal_after_time_card", {})
+                "scenes/StoryMode.gd::_render_story_entry", {})
             render_call = reveal.find("_render_current()")
             restore_call = reveal.find("_apply_story_resume_context(")
             return (0 <= capture_call < card_guard < reveal_call

@@ -60,20 +60,17 @@ func _run() -> void:
 
 	_story.call("_on_choice", 0)
 	_story.call("_after_result")
-	await _wait_for_time_card()
-	var transition_portrait := _story.get(
-		"_story_transition_portrait_snapshot") as TextureRect
-	if not bool(_story.get("_story_scene_transition_active")) \
-			or str(_story.get("_story_ink_transition_kind")) != "time_cut":
-		_fail("flashforward follow-up did not begin the authored time cut")
+	var arrival_card: Node = _story.get("_time_card")
+	if not is_instance_valid(arrival_card):
+		_fail("arrival is missing its opaque time card")
 		return
-	if transition_portrait == null or transition_portrait.visible:
-		_fail("time cut added a portrait absent from the outgoing frame")
+	await Signal(arrival_card, "revealing")
+	if _story._story_scene_transition_active or _story._story_transition_snapshot.visible \
+			or _story._story_transition_portrait_snapshot.visible or _story._typing \
+			or bg_img.texture.resource_path != ImageRegistry.get_background("goshiwon_room"):
+		_fail("arrival was not prepared beneath its cover")
 		return
-	_story.call("_set_story_ink_transition_progress", 0.50)
-	if transition_portrait.visible:
-		_fail("time cut midpoint revealed the protagonist's face")
-		return
+	await Signal(arrival_card, "finished")
 	await get_tree().process_frame
 	current = _story.get("_current")
 	if str(current.get("id", "")) != "story_arrival":

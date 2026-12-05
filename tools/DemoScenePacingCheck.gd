@@ -39,7 +39,7 @@ func _run() -> void:
 				if caption.modulate.a < 0.95:
 					_fail("unreadable caption during hold")
 					return
-				await get_tree().create_timer(1.9).timeout
+				await get_tree().create_timer(2.35).timeout
 			elif i == 2:
 				if caption.modulate.a != 1.0:
 					_fail("reduced motion starts transparent")
@@ -59,11 +59,27 @@ func _run() -> void:
 				press.pressed = false
 				Input.parse_input_event(press)
 				await get_tree().process_frame
+				if not is_instance_valid(story._time_card) or story._typing or story._story_transition_snapshot.visible:
+					_fail("destination was not prepared under its fading cover: " + id)
+					return
+				await get_tree().create_timer(0.55).timeout
 			if is_instance_valid(story._time_card) or story._current.id != id or story._para_index != 0:
 				_fail("skip/timeout failed to reveal exactly first paragraph: " + id)
 				return
 			story.queue_free()
 			await get_tree().process_frame
+	for reduced in [false, true]:
+		SaveManager.set_setting("reduce_motion", reduced)
+		SceneTransition.cover_card_exit()
+		SceneTransition.fade_in(true)
+		if SceneTransition.card_blocks_input() == reduced:
+			_fail("global cover ignored motion preference")
+			return
+		await get_tree().create_timer(0.55).timeout
+		if SceneTransition.card_blocks_input() or SceneTransition._overlay.mouse_filter != Control.MOUSE_FILTER_IGNORE:
+			_fail("global cover retained the input lock")
+			return
+	SaveManager.set_setting("reduce_motion", false)
 	for skip in [false, true]:
 		GameState.pending_story_queue = ["story_knee_choice", "story_last_payment_wait"]
 		var story = STORY.instantiate()

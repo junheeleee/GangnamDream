@@ -249,6 +249,7 @@ var _portrait_idle_tween: Tween = null
 const TIME_CARDS: JSON = preload("res://locale/prologue_time_cards.json")
 const SCENE_END_HOLDS: JSON = preload("res://content/meta/scene_end_holds.json")
 var _time_card: ColorRect
+var _first_paragraph_waiting_for_cover := false
 var _scene_end_remaining := 0.0
 
 var _direction_hold_active: bool = false
@@ -2627,7 +2628,7 @@ func _resume_story_countdown_after_settings() -> void:
 	_start_story_choice_countdown_msec(remaining, _choice_countdown_default_index, total)
 
 func can_manual_save_story() -> bool:
-	var state_allows_save := not _read_only_replay and not is_instance_valid(_time_card) and _scene_end_remaining <= 0.0 \
+	var state_allows_save := not _read_only_replay and not is_instance_valid(_time_card) and not SceneTransition.card_blocks_input() and not _first_paragraph_waiting_for_cover and _scene_end_remaining <= 0.0 \
 			and not _transitioning \
 			and not _story_scene_transition_active \
 			and not _current.is_empty()
@@ -3333,6 +3334,8 @@ func _capture_story_transition_snapshot() -> bool:
 	return true
 
 func _begin_story_scene_transition(mode: String) -> void:
+	if is_instance_valid(_time_card):
+		return
 	var normalized := _normalized_story_scene_transition(mode)
 	if normalized in ["none", "same_location", "remote"]:
 		_story_scene_transition_active = false
@@ -5328,7 +5331,7 @@ func _load_next_event():
 	if not restoring_current_event and not _read_only_replay:
 		var titles: Dictionary = TIME_CARDS.data.get(event_id, {})
 		var caption := str(titles.get(LocaleManager.language, ""))
-		if not caption.is_empty():
+		if _is_chapter_card or not caption.is_empty():
 			var card := preload("res://scenes/fx/PrologueTimeCard.gd").new()
 			_time_card = card
 			var line := Label.new()
@@ -5336,14 +5339,30 @@ func _load_next_event():
 			_register_story_font(line, "font_size", 32)
 			_apply_font(line)
 			add_child(card)
-			card.finished.connect(_reveal_after_time_card, CONNECT_ONE_SHOT)
+			card.revealing.connect(_prepare_card_destination, CONNECT_ONE_SHOT)
+			card.finished.connect(_finish_card_reveal, CONNECT_ONE_SHOT)
 			card.present(line, _living_reduced_motion())
+			if caption.is_empty():
+				card.finish()
 			return
-	_reveal_after_time_card()
+	_render_story_entry()
 
 
-func _reveal_after_time_card() -> void:
+func _prepare_card_destination() -> void:
+	_finish_story_scene_transition()
+	_typing = false
+	_continue_hint.hide()
+	_body_lbl.text = ""
+	_render_story_entry()
+
+
+func _finish_card_reveal() -> void:
 	_time_card = null
+	if not _is_chapter_card and not _paragraphs.is_empty():
+		_start_first_paragraph()
+
+
+func _render_story_entry() -> void:
 	var event_id := str(_current.get("id", ""))
 	_render_current()
 	if not _pending_restore_context.is_empty():
@@ -6382,7 +6401,7 @@ func _render_current():
 		and not _read_only_replay and not _is_public_story_demo() \
 		and GameState.story_return_scene != STORY_DEMO_RETURN_SCENE \
 		and FULL_STORY_FLOW.is_full_run() and FULL_STORY_FLOW.valid_session()
-	var continues_same_location := _current_transition_mode in [
+	var continues_same_location := is_instance_valid(_time_card) or _current_transition_mode in [
 		"", "none", "same_location", "remote"]
 	if not continues_same_location:
 		# 이전 배경을 실제로 붙잡아 둔 뒤에 새 장면을 아래에서 교체한다.
@@ -6599,7 +6618,18 @@ func _render_current():
 			or (not bool(audio_contract.get("sequence_mix", false)) and not _full_w19_reunion \
 				and str(_current.get("id", "")) not in [W57_FATHER_MEDICATION, W216_REVIEW, W220_CONSENT_RECEIPT, W227_FILING, W230_CAFE, W235_NOTICE, W237_RECORD, W238_REMAINING, W239_FATHER_ALIVE, W239_FATHER_PASSED, W240_GENERAL_SACRIFICE, W240_GENERAL_OUTBOUND]):
 		_play_current_paragraph_audio(_story_source_paragraph_index(_para_index))
-	_start_typing(_paragraphs[0])
+	if not is_instance_valid(_time_card):
+		_start_first_paragraph()
+
+
+func _start_first_paragraph() -> void:
+	if SceneTransition.card_blocks_input() and _pending_restore_context.is_empty():
+		_first_paragraph_waiting_for_cover = true
+		_typing = false
+		_body_lbl.text = ""
+		_continue_hint.hide()
+		return
+	_start_typing(_paragraphs[_para_index])
 
 func _play_current_paragraph_audio(paragraph_index: int) -> void:
 	var event_id := str(_current.get("id", ""))
@@ -9300,8 +9330,11 @@ func _start_typing(full_text: String, live_advance: bool = false):
 	_sync_wedding_lights_out(true)
 
 func _process(delta):
-	if is_instance_valid(_time_card):
+	if is_instance_valid(_time_card) or SceneTransition.card_blocks_input():
 		return
+	if _first_paragraph_waiting_for_cover:
+		_first_paragraph_waiting_for_cover = false
+		_start_first_paragraph()
 	_refresh_auto_button()
 	_refresh_dialogue_log_button()
 	# 설정을 읽는 동안 장면도 함께 멈춘다. 타이핑·AUTO·연출 홀드가
@@ -9410,7 +9443,7 @@ func _process_advance_hold(delta: float) -> void:
 
 # ── 입력: 클릭하여 진행 ───────────────────────────────────────
 func _on_advance():
-	if is_instance_valid(_time_card):
+	if is_instance_valid(_time_card) or SceneTransition.card_blocks_input() or _first_paragraph_waiting_for_cover:
 		return
 	# A fresh confirmation may skip the ending pause. Its timer never leaves the scene.
 	_scene_end_remaining = 0.0
@@ -9503,6 +9536,9 @@ func _hands_on_text(key: String) -> String:
 
 
 func _input(event: InputEvent) -> void:
+	if SceneTransition.card_blocks_input():
+		get_viewport().set_input_as_handled()
+		return
 	# Intercept confirmation before the focused keypad button or writing surface
 	# owns it. Consume its release too, even if completing reveals choices.
 	var primary := event.is_action("ui_accept")
@@ -9515,6 +9551,8 @@ func _input(event: InputEvent) -> void:
 		if primary and event.is_pressed() and not event.is_echo():
 			_simplified_press = true
 			_time_card.call("finish")
+		elif primary and not event.is_pressed():
+			_simplified_press = false
 		return
 	if not primary:
 		return
@@ -11269,6 +11307,8 @@ func _finish_all():
 	if bool(get_meta("_screenshot_qa_static_surface", false)):
 		return
 	var ward_exit := str(_current.get("id", "")) == "arc_father_passing_hospital_room" and not _read_only_replay
+	if _is_chapter_card:
+		SceneTransition.cover_card_exit()
 	SceneTransition.go(ret, true, 2.0 if ward_exit and not _living_reduced_motion() else -1.0)
 
 func _exit_tree() -> void:

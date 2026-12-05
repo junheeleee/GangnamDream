@@ -1,11 +1,15 @@
 extends ColorRect
 ## The scene underneath owns no typing/input until this card has closed.
+signal revealing
 signal finished
 
 var _animation: Tween
+var _reduced_motion := false
+var _closing := false
 
 
 func present(line: Label, reduced_motion: bool) -> void:
+	_reduced_motion = reduced_motion
 	name = "PrologueTimeCard"
 	color = Color.BLACK
 	z_index = 1000
@@ -29,9 +33,22 @@ func present(line: Label, reduced_motion: bool) -> void:
 
 
 func finish() -> void:
-	if is_queued_for_deletion():
+	if _closing:
 		return
+	_closing = true
 	if _animation:
 		_animation.kill()
+	get_child(0).hide()
+	revealing.emit()
+	if _reduced_motion:
+		_close()
+		return
+	_animation = create_tween()
+	_animation.tween_property(self, "color:a", 0.0, 0.45)
+	_animation.tween_callback(_close)
+
+
+func _close() -> void:
+	hide()
 	queue_free()
 	finished.emit()

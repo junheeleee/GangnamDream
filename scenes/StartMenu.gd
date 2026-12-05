@@ -405,6 +405,9 @@ func _title_wordmark(font_size: int = 66) -> VBoxContainer:
 	return GangnamWordmarkScript.new(font_size)
 
 func _input(event):
+	if SceneTransition.card_blocks_input():
+		get_viewport().set_input_as_handled()
+		return
 	ControllerHints.track_input_source(event)
 	if is_instance_valid(_guide) or has_node("ContentNotice"):
 		return
