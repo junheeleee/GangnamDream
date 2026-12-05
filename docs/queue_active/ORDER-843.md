@@ -145,3 +145,5 @@ Claude 원고 `7372fea7` 기준, 공개 새 게임의 W1 지원 결과·W5 면�
 - [x] 무릎 CG 세 원화에 같은 색 보정을 적용하고 정류장 통화와 첫 상환 사이에서 전후를 비교했다. [화면 비교·개별 캡처와 재현 도구](../queue_archive/ORDER-843-FIRST-PLAYER-CAPTURES.zip).
 
 [첫 실플레이 추가 수리와 Claude 인계](../DEMO_FIXLOG.md). 월 카드 30장, 원화 55장, 수첩의 1·3·5년 차 비교를 기록했다. RC는 원고 병합 뒤 진행한다.
+
+[~] [첫해 영화 §8](../queue_backlog/CLAUDE-Y1-FILM-PLAN-2026-12-05.md) — MainGame·StoryMode·연출 원장·원화·48주 측정.
