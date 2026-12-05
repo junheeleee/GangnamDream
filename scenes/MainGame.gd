@@ -713,6 +713,8 @@ func _full_story_route_week() -> bool:
 
 func _full_story_continue_week(expected_turn: int) -> void:
 	if not _full_story_advance_week(expected_turn):
+		if SceneTransition.card_blocks_input():
+			SceneTransition.fade_in(true)
 		_full_story_advancing = false
 		return
 	_full_story_advancing = false

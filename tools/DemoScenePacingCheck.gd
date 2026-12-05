@@ -68,6 +68,18 @@ func _run() -> void:
 				return
 			story.queue_free()
 			await get_tree().process_frame
+	for reduced in [false, true]:
+		SaveManager.set_setting("reduce_motion", reduced)
+		SceneTransition.cover_card_exit()
+		SceneTransition.fade_in(true)
+		if SceneTransition.card_blocks_input() == reduced:
+			_fail("global cover ignored motion preference")
+			return
+		await get_tree().create_timer(0.55).timeout
+		if SceneTransition.card_blocks_input() or SceneTransition._overlay.mouse_filter != Control.MOUSE_FILTER_IGNORE:
+			_fail("global cover retained the input lock")
+			return
+	SaveManager.set_setting("reduce_motion", false)
 	for skip in [false, true]:
 		GameState.pending_story_queue = ["story_knee_choice", "story_last_payment_wait"]
 		var story = STORY.instantiate()
