@@ -395,7 +395,7 @@ func _year_one_checkpoint(state: Dictionary) -> String:
 	var flags: Variant = state.get("flags")
 	if not flags is Dictionary:
 		return ""
-	var flow: Variant = flags.get("full_story_flow_preview")
+	var flow: Variant = flags.get(preload("res://systems/FullStoryFlow.gd").STATE_KEY)
 	var view: Variant = flags.get("full_story_month_cash_view")
 	if not flow is Dictionary or flow.get("profile") != "full_story_flow" \
 			or flow.get("last_completed_turn") != BUILD_FLAVOR.YEAR_ONE_WEEKS or not view is Dictionary:
