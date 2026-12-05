@@ -5,17 +5,17 @@
   "hash_semantics": "sha256(UTF-8 sorted unique IDs joined by LF with one trailing LF)",
   "counts": {
     "packaged_events": 1834,
-    "shipping_events": 1731,
-    "author_only_events": 103,
-    "tagged_author_only_events": 89,
-    "ledger_only_author_only_events": 14
+    "shipping_events": 1741,
+    "author_only_events": 93,
+    "tagged_author_only_events": 83,
+    "ledger_only_author_only_events": 10
   },
   "sha256": {
     "packaged_event_ids": "e74afb7bf7668be096bed2959ea7b62d1ba0e4793462ebbc6be744e4d79bcc19",
-    "shipping_event_ids": "946fb0115a0491fe80314ad2f38948bd397e9915f54844150fab7fc047540ed1",
-    "author_only_event_ids": "3a4a4f80d674f0c3aa0fdf4ee3223bf8f361027454e060de83c7547b21e143a3",
-    "tagged_author_only_event_ids": "773cbcda41faa25e0ccef78505462f5deb6a214bdc30eafc259ddbaa800eb3bd",
-    "ledger_only_author_only_event_ids": "5feeb2cbad7a07cbd0f5f84a9dcc3c43f5442488a1856c45b71eae0dc9fd4461"
+    "shipping_event_ids": "87671f5a6c2313061f76514480896fb60fcbe592be4335f34ae1aab12c089177",
+    "author_only_event_ids": "e30738a9b50d53c508dbcc4932c0172fd514a3c4fadef4324e63931467140729",
+    "tagged_author_only_event_ids": "7236b39db09eb4ef6b27f490b3ee6b34351a5ee6a5065857d1fd88166db22b56",
+    "ledger_only_author_only_event_ids": "711f207569c81fedbfdd2d820323c3dc18f304763167eafac0b2921f5d167a73"
   },
   "contract": {
     "weight": 0,
@@ -52,18 +52,8 @@
     "arc_final_countdown_filed_not_executed",
     "arc_final_countdown_not_executed",
     "arc_final_countdown_startup_executed",
-    "arc_y1_close_hyunsu_call",
-    "arc_y1_current_route_open_door",
-    "arc_y1_daeun_second_crossing",
-    "arc_y1_hyunsu_relationship_reentry",
     "arc_y1_hyunsu_result_fail_after_move",
-    "arc_y1_jaehyuk_open_door",
     "arc_y1_jiyeon_first_bill_date",
-    "arc_y1_jiyeon_relationship_reentry",
-    "arc_y1_jiyeon_second_crossing",
-    "arc_y1_open_door_none",
-    "arc_y1_relationship_reentry_none",
-    "arc_y1_sangchul_open_door",
     "arc_y2_casino_chosen_door",
     "arc_y2_chosen_door_none",
     "arc_y2_daeun_relationship_fork",

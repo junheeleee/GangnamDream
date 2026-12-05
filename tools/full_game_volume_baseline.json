@@ -231,30 +231,6 @@
       "root": "arc_final_countdown_filed_not_executed",
       "rule_status": "needs_rule",
       "work": "EXPAND"
-    },
-    {
-      "code": "non_product_expand_root",
-      "month": 9,
-      "ref_id": "M09:m09_relationship_reentry:fallback0:arc_y1_jiyeon_relationship_reentry",
-      "root": "arc_y1_jiyeon_relationship_reentry",
-      "rule_status": "needs_rule",
-      "work": "EXPAND"
-    },
-    {
-      "code": "non_product_expand_root",
-      "month": 9,
-      "ref_id": "M09:m09_relationship_reentry:fallback1:arc_y1_hyunsu_relationship_reentry",
-      "root": "arc_y1_hyunsu_relationship_reentry",
-      "rule_status": "needs_rule",
-      "work": "EXPAND"
-    },
-    {
-      "code": "non_product_expand_root",
-      "month": 9,
-      "ref_id": "M09:m09_relationship_reentry:fallback2:arc_y1_relationship_reentry_none",
-      "root": "arc_y1_relationship_reentry_none",
-      "rule_status": "needs_rule",
-      "work": "EXPAND"
     }
   ],
   "observations": {
@@ -300,9 +276,9 @@
         "interpretation": "Observation only: larger is not automatically better; inspect distant readers, actual sacrifice, and distinct scene functions together.",
         "inventory": {
           "planned_missing": 0,
-          "referenced_author_only": 3,
+          "referenced_author_only": 0,
           "root_refs": 16,
-          "shipping_eligible_static": 13,
+          "shipping_eligible_static": 16,
           "typed_reference_only": 0
         },
         "scheduled_all_deltas": {
@@ -450,57 +426,57 @@
         },
         "shipping_eligible_deltas": {
           "boss_minus_mid": {
-            "choices": -9,
+            "choices": 0,
             "cost_signal_choices": 0,
             "decision_readers": 0,
-            "dedup_choices": -9,
-            "dedup_ko_visible_chars": -335,
-            "ko_paragraphs": -39,
-            "ko_visible_chars": -335,
+            "dedup_choices": 0,
+            "dedup_ko_visible_chars": 1824,
+            "ko_paragraphs": 2,
+            "ko_visible_chars": 1824,
             "long_range_readers": 0,
             "max_surface_beat_depth": -16,
-            "present_roots": 0,
-            "receipt_readers": 13,
-            "receipt_writes": -3,
-            "root_refs": 0,
-            "terminal_paths": -25,
-            "unique_reachable_events": -2
+            "present_roots": 3,
+            "receipt_readers": 16,
+            "receipt_writes": 0,
+            "root_refs": 3,
+            "terminal_paths": -16,
+            "unique_reachable_events": 1
           },
           "boss_minus_start": {
-            "choices": -2,
+            "choices": 7,
             "cost_signal_choices": 1,
             "decision_readers": 0,
-            "dedup_choices": -2,
-            "dedup_ko_visible_chars": 1807,
-            "ko_paragraphs": 11,
-            "ko_visible_chars": 1807,
+            "dedup_choices": 7,
+            "dedup_ko_visible_chars": 3966,
+            "ko_paragraphs": 52,
+            "ko_visible_chars": 3966,
             "long_range_readers": 0,
             "max_surface_beat_depth": -16,
-            "present_roots": -1,
-            "receipt_readers": 30,
-            "receipt_writes": -8,
-            "root_refs": -1,
-            "terminal_paths": -2,
-            "unique_reachable_events": -3
+            "present_roots": 2,
+            "receipt_readers": 33,
+            "receipt_writes": -5,
+            "root_refs": 2,
+            "terminal_paths": 7,
+            "unique_reachable_events": 0
           }
         },
         "shipping_eligible_segments": {
           "boss": {
-            "choices": 13,
+            "choices": 22,
             "cost_signal_choices": 5,
             "decision_readers": 1,
-            "dedup_choices": 13,
-            "dedup_ko_visible_chars": 5389,
-            "ko_paragraphs": 107,
-            "ko_visible_chars": 5389,
+            "dedup_choices": 22,
+            "dedup_ko_visible_chars": 7548,
+            "ko_paragraphs": 148,
+            "ko_visible_chars": 7548,
             "long_range_readers": 0,
             "max_surface_beat_depth": 14,
-            "present_roots": 4,
-            "receipt_readers": 32,
-            "receipt_writes": 18,
-            "root_refs": 4,
-            "terminal_paths": 12,
-            "unique_reachable_events": 5
+            "present_roots": 7,
+            "receipt_readers": 35,
+            "receipt_writes": 21,
+            "root_refs": 7,
+            "terminal_paths": 21,
+            "unique_reachable_events": 8
           },
           "mid": {
             "choices": 22,
@@ -1658,7 +1634,7 @@
     "longest_gaps": {
       "cast": [
         {
-          "appearances": 4,
+          "appearances": 5,
           "empty_months": 29,
           "from_month": 28,
           "id": "jiyeon",
@@ -1672,7 +1648,7 @@
           "to_month": 53
         },
         {
-          "appearances": 5,
+          "appearances": 6,
           "empty_months": 19,
           "from_month": 19,
           "id": "hyunsu",
@@ -1744,7 +1720,7 @@
       ],
       "channel": [
         {
-          "appearances": 12,
+          "appearances": 13,
           "empty_months": 14,
           "from_month": 34,
           "id": "message",
@@ -1779,7 +1755,7 @@
           "to_month": 50
         },
         {
-          "appearances": 34,
+          "appearances": 35,
           "empty_months": 4,
           "from_month": 25,
           "id": "internal",
@@ -1927,13 +1903,6 @@
         },
         "theme_tag": [
           {
-            "appearances": 8,
-            "empty_months": 22,
-            "from_month": 9,
-            "id": "author_only",
-            "to_month": 32
-          },
-          {
             "appearances": 3,
             "empty_months": 22,
             "from_month": 8,
@@ -1946,6 +1915,13 @@
             "from_month": 30,
             "id": "jaehyuk",
             "to_month": 53
+          },
+          {
+            "appearances": 7,
+            "empty_months": 19,
+            "from_month": 35,
+            "id": "author_only",
+            "to_month": 55
           },
           {
             "appearances": 11,
@@ -2071,7 +2047,7 @@
       "scope_default": "shipping_eligible_static",
       "theme_tag": [
         {
-          "appearances": 4,
+          "appearances": 5,
           "empty_months": 29,
           "from_month": 28,
           "id": "jiyeon",
@@ -2214,29 +2190,29 @@
     },
     "overall": {
       "chapters": 5,
-      "choices": 474,
+      "choices": 483,
       "cost_signal_choices": 114,
       "decision_readers": 49,
-      "dedup_choices": 443,
-      "dedup_ko_visible_chars": 137709,
-      "fallback_root_refs": 41,
-      "global_dedup_choices": 443,
-      "global_dedup_ko_visible_chars": 137709,
-      "global_unique_reachable_events": 178,
-      "ko_paragraphs": 3335,
-      "ko_visible_chars": 147785,
+      "dedup_choices": 452,
+      "dedup_ko_visible_chars": 139868,
+      "fallback_root_refs": 44,
+      "global_dedup_choices": 452,
+      "global_dedup_ko_visible_chars": 139868,
+      "global_unique_reachable_events": 181,
+      "ko_paragraphs": 3376,
+      "ko_visible_chars": 149944,
       "long_range_readers": 50,
       "mapped_rule_root_refs": 71,
       "max_surface_beat_depth": 34,
       "missing_roots": 0,
       "months": 60,
-      "needs_rule_root_refs": 66,
+      "needs_rule_root_refs": 69,
       "planned_root_refs": 11,
-      "present_roots": 137,
-      "receipt_readers": 667,
-      "receipt_writes": 488,
-      "referenced_author_only_root_refs": 21,
-      "root_refs": 137,
+      "present_roots": 140,
+      "receipt_readers": 670,
+      "receipt_writes": 491,
+      "referenced_author_only_root_refs": 18,
+      "root_refs": 140,
       "rule_present_root_refs": 85,
       "scheduled_all": {
         "choices": 540,
@@ -2266,32 +2242,32 @@
       "scheduled_all_unique_roots": 166,
       "scope_default": "shipping_eligible_static",
       "shipping_eligible_static": {
-        "choices": 474,
+        "choices": 483,
         "cost_signal_choices": 114,
         "decision_readers": 49,
-        "dedup_choices": 443,
-        "dedup_ko_visible_chars": 137709,
-        "global_dedup_choices": 443,
-        "global_dedup_ko_visible_chars": 137709,
-        "global_unique_reachable_events": 178,
-        "ko_paragraphs": 3335,
-        "ko_visible_chars": 147785,
+        "dedup_choices": 452,
+        "dedup_ko_visible_chars": 139868,
+        "global_dedup_choices": 452,
+        "global_dedup_ko_visible_chars": 139868,
+        "global_unique_reachable_events": 181,
+        "ko_paragraphs": 3376,
+        "ko_visible_chars": 149944,
         "long_range_readers": 50,
         "max_surface_beat_depth": 34,
         "missing_roots": 0,
-        "present_roots": 137,
-        "receipt_readers": 667,
-        "receipt_writes": 488,
-        "root_refs": 137,
-        "terminal_paths": 482,
-        "unique_reachable_events": 178,
-        "unique_roots": 134
+        "present_roots": 140,
+        "receipt_readers": 670,
+        "receipt_writes": 491,
+        "root_refs": 140,
+        "terminal_paths": 491,
+        "unique_reachable_events": 181,
+        "unique_roots": 137
       },
-      "shipping_eligible_static_root_refs": 137,
-      "terminal_paths": 482,
+      "shipping_eligible_static_root_refs": 140,
+      "terminal_paths": 491,
       "typed_reference_only_root_refs": 0,
-      "unique_reachable_events": 178,
-      "unique_roots": 134
+      "unique_reachable_events": 181,
+      "unique_roots": 137
     },
     "reference_inventory": {
       "activation": "reference_only",
@@ -2327,6 +2303,30 @@
         "max_surface_beat_depth": 30,
         "month": 4,
         "root": "arc_sangchul_01_meet"
+      },
+      {
+        "blocking": false,
+        "chapter": 1,
+        "code": "dense_relative_to_same_chapter_role",
+        "group_beat_median": 7.0,
+        "group_char_median": 794.5,
+        "kind": "decision",
+        "ko_visible_chars": 2979,
+        "max_surface_beat_depth": 30,
+        "month": 6,
+        "root": "v2_demo_first_bill_opening"
+      },
+      {
+        "blocking": false,
+        "chapter": 1,
+        "code": "dense_relative_to_same_chapter_role",
+        "group_beat_median": 7.0,
+        "group_char_median": 794.5,
+        "kind": "decision",
+        "ko_visible_chars": 2924,
+        "max_surface_beat_depth": 6,
+        "month": 12,
+        "root": "arc_year1_close"
       },
       {
         "blocking": false,
@@ -2483,14 +2483,14 @@
   "schema_version": 1,
   "source_hashes": {
     "content/meta/event_director.json": "d0d38561e547983a5724dc0cdca6ffe401689f0ae6a87b97d1fee64f5f2336f0",
-    "content/meta/event_lifecycle.json": "55bee1f55fae56ec7a1b57fa063d5653cb46813dd9004f151cb8d240508b6b98",
+    "content/meta/event_lifecycle.json": "71d08ac02ee3d8620f69da86a14e4c1b9bda186a759178ef88a7c41dabb61c48",
     "content/meta/narrative_spine.json": "f8f87cfd809d954bc00e19c273866e978669540ad0f7c86f3b0a7eaca7df947c",
     "content/meta/story_map.json": "f7d20429163686edf2541da0ffadb3a7f3f0c802cf54673da0553634b6eb2b25",
     "content/meta/story_rules.json": "4d080a951f532ed332506a62ff4e1fd4fa09b253a11586652c21606a8814476d",
     "content/meta/year5_reference_routes.json": "07c814ea5ea3b7c82157b1aaa3a5bdf15ef251cbb1b2ceda902d1ccc54b3442a",
-    "graph:en_mapped_immediate": "fb1ab10be434a1e587a293424c7a922ef1bae9f3b228a28a8b0f1ad6581dfa5b",
-    "graph:ko_mapped_immediate": "2a952da5bf166c3bbdc79126c319dfad84f82d5101e29fdf20222043e5ea406f",
-    "lifecycle:product_event_ids": "3cca5731c8c0d87b5f2b481c611a22c2c7146cd4edb0d943c70529704903649a",
+    "graph:en_mapped_immediate": "31961963bc4331fdcd05b07f547cc37a20ea0b59f01a772a6f5363bcf78989b5",
+    "graph:ko_mapped_immediate": "65fca9558055008e141ecf4c55efba2947566fc22a46eac58ceede944cf2b01e",
+    "lifecycle:product_event_ids": "54295aa6c83af53fc51a4d67b147f7f3ce635993dfe5efcede240e56e3a8e17a",
     "story_map:root_refs": "a799e99ca5d15098ccf100aa8d9dde8a138c03f7bac032c3f78aca11c7c1e552"
   }
 }

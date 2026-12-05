@@ -68,5 +68,49 @@
     "ja": "隣の段も空だった。",
     "zh-CN": "隔壁那层也空了。",
     "zh-TW": "隔壁那層也空了。"
+  },
+  "alternate_10": {
+    "ko": {
+      "original": "겨울에는 젖어서 앉지 못했던 의자였다.",
+      "alternate": "늘 서서 기다리던 정류장이었다."
+    },
+    "en": {
+      "original": "In winter, the bench had been too wet to sit on.",
+      "alternate": "He had always waited standing at this stop."
+    },
+    "ja": {
+      "original": "冬には濡れていて座れなかったベンチだった。",
+      "alternate": "いつも立って待っていた停留所だった。"
+    },
+    "zh-CN": {
+      "original": "冬天时，这张长椅湿得没法坐。",
+      "alternate": "以前在这站，他总是站着等。"
+    },
+    "zh-TW": {
+      "original": "冬天時，這張長椅濕得沒法坐。",
+      "alternate": "以前在這站，他總是站著等。"
+    }
+  },
+  "alternate_11": {
+    "ko": {
+      "original": "2월에 봤던 그 트럭이었다.",
+      "alternate": "겨울이면 이 자리에 서는 트럭이었다."
+    },
+    "en": {
+      "original": "The same one he'd seen in February.",
+      "alternate": "The one that parked there every winter."
+    },
+    "ja": {
+      "original": "2月に見た、あのトラックだった。",
+      "alternate": "冬になるとこの場所に止まるトラックだった。"
+    },
+    "zh-CN": {
+      "original": "正是2月见过的那一辆。",
+      "alternate": "是每到冬天就停在这里的那一辆。"
+    },
+    "zh-TW": {
+      "original": "正是2月見過的那一輛。",
+      "alternate": "是每到冬天就停在這裡的那一輛。"
+    }
   }
 }

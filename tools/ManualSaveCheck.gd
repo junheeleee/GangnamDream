@@ -1339,6 +1339,7 @@ func _check_consumed_week_main_resume() -> void:
 	GameState.pending_story_queue.clear()
 	main_game.set_meta("_qa_core_loop_v2_begin_month_call_count", 0)
 	main_game.call("_begin_month")
+	_ack_year_one_prompts(main_game)
 	_expect(int(main_game.get_meta("_qa_core_loop_v2_begin_month_call_count")) == 1 \
 			and GameState.turn == 200 \
 			and GameState.action_points == GameState.max_action_points \
@@ -2768,6 +2769,8 @@ func _check_full_story_production() -> void:
 				begin_month_expected_random = randi()
 				seed(542_000 + expected_turn)
 			main_game.call("_begin_month")
+			_ack_year_one_prompts(main_game)
+
 			if not saved_month_opening.is_empty():
 				var begin_month_actual_random: int = randi()
 				_expect(_json_round_trip_dictionary(_monthly_economy_snapshot()) \
@@ -2981,6 +2984,7 @@ func _check_full_story_cash_summary() -> void:
 	var reads: Array[String] = []
 	for at_turn in range(1, 13):
 		main_game.call("_begin_month")
+		_ack_year_one_prompts(main_game)
 		var handoffs := 0
 		while not GameState.pending_story_queue.is_empty() and handoffs < 12:
 			if not await _spawn_full_story_fixture():
@@ -3098,6 +3102,16 @@ func _check_full_story_cash_summary() -> void:
 	SaveManager.clear_loaded_resume_context()
 	LocaleManager.set_language(language_before)
 	_full_story_cash_summary_checked = _failures.size() == failures_before
+
+
+func _ack_year_one_prompts(main_game: Control) -> void:
+	var prelude := main_game.get_node_or_null("YearOneReading")
+	if is_instance_valid(prelude):
+		while not prelude.is_queued_for_deletion():
+			prelude.advance.pressed.emit()
+	var invitation := main_game.get_node_or_null("YearOneInvitation")
+	if is_instance_valid(invitation):
+		invitation.buttons["close"].pressed.emit()
 
 
 func _production_fresh_start() -> void:
@@ -3322,6 +3336,7 @@ func _check_production_activity(checkpoint: Dictionary) -> void:
 				var print_errors_before: bool = Engine.print_error_messages
 				Engine.print_error_messages = false
 				main_game.call("_begin_month")
+				_ack_year_one_prompts(main_game)
 				Engine.print_error_messages = print_errors_before
 				_expect(not FULL_STORY_FLOW.valid_session() \
 						and not bool(main_game.call("_full_story_advance_week", GameState.turn)) \
@@ -3381,6 +3396,7 @@ func _check_production_activity(checkpoint: Dictionary) -> void:
 		main_game = await _spawn_monthly_economy_main()
 		var pending: Dictionary = GameState.serialize().duplicate(true)
 		main_game.call("_begin_month")
+		_ack_year_one_prompts(main_game)
 		_expect(GameState.serialize() == pending and not bool(main_game.get("_minigame_overlay_active")) \
 				and not bool(main_game.call("_full_story_advance_week", at_turn)),
 			"pending cold Main bypassed direct activity into another story/month/AP")
@@ -3596,6 +3612,7 @@ func _check_activity_session_case(checkpoint: Dictionary, fixture: Dictionary,
 	main_game = await _spawn_monthly_economy_main()
 	var pending: Dictionary = GameState.serialize().duplicate(true)
 	main_game.call("_begin_month")
+	_ack_year_one_prompts(main_game)
 	_expect(GameState.serialize() == pending \
 		and not bool(main_game.get("_minigame_overlay_active")) \
 		and not bool(main_game.call("_full_story_advance_week", at_turn)),
@@ -4740,6 +4757,7 @@ func _check_full_story_flow() -> void:
 			_expect(GameState.turn == expected_turn,
 				"%s skipped/repeated entry week %d" % [route_case["label"], expected_turn])
 			main_game.call("_begin_month")
+			_ack_year_one_prompts(main_game)
 			var handoffs := 0
 			while not GameState.pending_story_queue.is_empty() and handoffs < 8:
 				roots.append(str(GameState.pending_story_queue[0]))
@@ -4861,6 +4879,7 @@ func _check_full_story_third_month_flow(previous_language: String) -> void:
 				main_game = await _cold_full_story_third_month_checkpoint(main_game)
 			var news_before: int = GameState.news_log.size()
 			main_game.call("_begin_month")
+			_ack_year_one_prompts(main_game)
 			if expected_turn == 9:
 				_expect(int(GameState.flags.get("monthly_economy_turn", -1)) == 9 \
 						and GameState.news_log.size() > news_before,

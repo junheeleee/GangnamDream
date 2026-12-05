@@ -201,7 +201,7 @@
   {
     "id": "callback_escaped_dirty_trace",
     "title": "A Police Call",
-  "description": "Four months since you touched that burner account and got out.\nToday an unknown number called.\n'Hello, this is the Cyber Investigation Unit.\nWe have a few things to ask you.'",
+  "description": "Several months since you touched that burner account and got out.\nToday an unknown number called.\n'Hello, this is the Cyber Investigation Unit.\nWe have a few things to ask you.'",
     "choices": [
       {
         "text": "Tell them everything honestly",

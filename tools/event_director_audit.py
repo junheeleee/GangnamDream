@@ -28,7 +28,7 @@ EXPECTED_BRIDGE_RANDOM = 19
 # Core V2's authored hidden beats include the First Bill fragments plus the
 # fresh-only application Send and pre-plan calculation. They are reached by
 # runtime substitution or bundle/story links, never by the random director.
-EXPECTED_REGISTERED_EVENTS = 1731
+EXPECTED_REGISTERED_EVENTS = 1741
 EXPECTED_DIRECT_ONLY_EVENTS = {
     "story_startup_bank_offer",
     "story_month_cash_note",
@@ -305,6 +305,27 @@ def main_game_helper_event_ids(
     }
 
 
+def year_one_receipt_owned_ids(main_source: str) -> set[str]:
+    """Follow the first-year contact, appointment, closing, and January receipt dispatch."""
+    film = (ROOT / "systems/YearOneFilm.gd").read_text(encoding="utf-8")
+    flow = (ROOT / "systems/FullStoryFlow.gd").read_text(encoding="utf-8")
+    constants = dict(re.findall(r'const (\w+) := "(arc_y1_[a-z0-9_]+)"', film))
+    owned = set()
+    if all(edge in main_source for edge in (
+        "YEAR_ONE_FILM.options(first_event_id)", "first_event_id = await invitation.selected",
+        "event_ids[0] = first_event_id", "return YEAR_ONE_FILM.REENTRY", "return YEAR_ONE_FILM.DOOR",
+    )):
+        for symbol, literal in re.findall(r'choices\[(?:(\w+)|"(arc_y1_[a-z0-9_]+)")\] =', film):
+            if literal or symbol in constants:
+                owned.add(literal or constants[symbol])
+    if "YEAR_ONE_FILM.closing_call()" in main_source and "story_queue.append(YEAR_ONE_FILM.CALL)" in main_source:
+        owned.add(constants["CALL"])
+    if "FULL_STORY_FLOW.year_one_first_line_callback()" in main_source and "return first_line" in main_source:
+        callback = flow.split("func year_one_first_line_callback()", 1)[1].split("\nstatic func ", 1)[0]
+        owned.update(re.findall(r'candidate = "(callback_[a-z0-9_]+)"', callback))
+    return owned
+
+
 def scheduled_arc_ids(events: list[dict[str, Any]]) -> set[str]:
     by_id = {str(event["id"]) for event in events}
     source = MAIN_GAME.read_text(encoding="utf-8")
@@ -327,6 +348,7 @@ def scheduled_arc_ids(events: list[dict[str, Any]]) -> set[str]:
         "_chapter_four_father_outcome_id",
     ):
         scheduled.update(main_game_helper_event_ids(source, helper_name, by_id))
+    scheduled.update(year_one_receipt_owned_ids(source))
     # A live scheduler root may be replaced by a monotonic-state variant in
     # EventManager. Treat those explicit target literals as product ingress so
     # state/visual/audio audits cannot silently omit the replacement scene.

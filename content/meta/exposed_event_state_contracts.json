@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
   "scope": {
-    "root_count": 391,
-    "exposed_count": 548,
-    "root_ids_sha256": "3c46e0f0301b644203d70dbace3d5b72b09b1faf0fec5ea565b10b770281aa77",
-    "exposed_ids_sha256": "3f5643c59b716e30ccdd8c81d8e7f0f2acc6fd042650b1541e71eee5a76f7fd5"
+    "root_count": 403,
+    "exposed_count": 560,
+    "root_ids_sha256": "5e4f6a75790785bfe66dac7e56d3711ce9c89db9a9bb1aa7a8cf47fd2e6846d0",
+    "exposed_ids_sha256": "ec1a67437c8c634becf03afdbdb1e69d3bfdb55080fa9a17c0e36d7dd8e99628"
   },
   "state_sensitive": {
     "amb_coin_00": [
@@ -1281,10 +1281,57 @@
       "location",
       "relationship"
     ],
+    "arc_y1_close_hyunsu_call": [
+      "housing",
+      "location",
+      "relationship"
+    ],
+    "arc_y1_current_route_open_door": [
+      "employment",
+      "location",
+      "relationship"
+    ],
+    "arc_y1_daeun_second_crossing": [
+      "employment",
+      "location",
+      "relationship"
+    ],
+    "arc_y1_hyunsu_relationship_reentry": [
+      "housing",
+      "location",
+      "relationship"
+    ],
+    "arc_y1_jaehyuk_open_door": [
+      "employment",
+      "location",
+      "relationship"
+    ],
+    "arc_y1_jiyeon_relationship_reentry": [
+      "location",
+      "relationship"
+    ],
+    "arc_y1_jiyeon_second_crossing": [
+      "location",
+      "relationship"
+    ],
     "arc_y1_new_room_first_month": [
       "father_life",
       "housing",
       "location"
+    ],
+    "arc_y1_open_door_none": [
+      "employment",
+      "location",
+      "relationship"
+    ],
+    "arc_y1_relationship_reentry_none": [
+      "housing",
+      "location"
+    ],
+    "arc_y1_sangchul_open_door": [
+      "employment",
+      "location",
+      "relationship"
     ],
     "arc_y2_bank_limit_review": [
       "location"
@@ -1744,6 +1791,10 @@
       "housing",
       "location"
     ],
+    "callback_crossed_line_early_echo": [
+      "housing",
+      "location"
+    ],
     "callback_daeun_breakup_begged_echo": [
       "housing",
       "location",
@@ -1780,6 +1831,9 @@
     "callback_declined_sangchul_deal_echo": [
       "location",
       "relationship"
+    ],
+    "callback_escaped_dirty_money_echo": [
+      "location"
     ],
     "callback_escaped_dirty_trace": [
       "housing",

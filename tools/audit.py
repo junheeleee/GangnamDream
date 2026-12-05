@@ -16,6 +16,7 @@ ERROR가 하나라도 있으면 exit code 1.  WARNING은 통과(코드 0)하되 
 """
 import json, os, re, sys, glob
 
+from event_director_audit import MAIN_GAME, year_one_receipt_owned_ids
 from event_lifecycle import audit_author_only
 from event_schedule import DeferredFollowUpError, deferred_follow_ups
 from story_choice_fact_audit import story_fact_layout_errors
@@ -2126,7 +2127,8 @@ def check_structural_debt(author_only_exempt=frozenset()):
         except Exception:
             continue
         event_rows.extend(evs)
-    direct_receipt_owned = _chapter5_direct_receipt_owned_ids()
+    direct_receipt_owned = _chapter5_direct_receipt_owned_ids() | year_one_receipt_owned_ids(
+        MAIN_GAME.read_text(encoding="utf-8"))
     inert = _inert_event_ids(
         event_rows, author_only_exempt, direct_receipt_owned)
     metrics = {"write_only_flags": len(write_only), "inert_events": len(inert)}

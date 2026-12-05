@@ -641,6 +641,18 @@ func _record_story_result(story: Node, current: Dictionary) -> void:
 
 
 func _drive_main(main: Node) -> bool:
+	var invitation := main.get_node_or_null("YearOneInvitation")
+	if is_instance_valid(invitation) and not invitation.is_queued_for_deletion():
+		var preferences: Array = ["work", "daeun", "jiyeon", "close"]
+		if _profile_id.begins_with("invest"):
+			preferences = ["sangchul", "jiyeon", "close"]
+		elif _profile_id.begins_with("people"):
+			preferences = ["jaehyuk", "hyunsu", "jiyeon", "daeun", "close"]
+		for key in preferences:
+			if invitation.buttons.has(key):
+				await _activate_button(invitation.buttons[key])
+				break
+		return false
 	var reading := main.get_node_or_null("YearOneReading")
 	if is_instance_valid(reading):
 		if not reading.advance.disabled:

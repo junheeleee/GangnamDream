@@ -2644,7 +2644,7 @@ func _check_daeun_store_audio(smoke: bool = false, capture_dir: String = "") -> 
 			var ingress := load("res://scenes/MainGame.tscn").instantiate() as Control
 			var selected: String = ingress.call("_next_arc_id", -1, true)
 			ingress.free()
-			if selected != DAEUN_AFTERNOON:
+			if selected != preload("res://systems/YearOneFilm.gd").REENTRY:
 				_fail("Daeun W35 prepared calendar selected " + selected)
 				return false
 			if not await _open_full_fixture_event(DAEUN_AFTERNOON):
@@ -19209,6 +19209,14 @@ func _open_full_fixture_event(expected_id: String, expected_continuation: Array 
 	var ingress := load("res://scenes/MainGame.tscn").instantiate() as Control
 	ingress.set_meta("_screenshot_qa_static_surface", true)
 	var event_id: String = expected_id if presentation_only else ingress.call("_next_arc_id", -1, true)
+	# This fixture drives a detached MainGame and cannot click a contact button.
+	# Resolve the same visible option, then test the product queue and StoryMode.
+	if event_id == preload("res://systems/YearOneFilm.gd").REENTRY and expected_id == DAEUN_AFTERNOON:
+		if preload("res://systems/YearOneFilm.gd").options(event_id).get(expected_id) != "daeun":
+			ingress.free()
+			_fail("Daeun is missing from the September contact list")
+			return false
+		event_id = expected_id
 	ingress.call("_go_story_mode", [event_id])
 	ingress.free()
 	var queue: Array = GameState.pending_story_queue
