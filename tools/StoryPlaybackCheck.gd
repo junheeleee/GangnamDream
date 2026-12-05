@@ -1109,19 +1109,23 @@ func _check_runtime_transition_handoff(
 	if current_id != target_id:
 		_fail("classified transition did not load %s from %s" % [target_id, source_id])
 		return false
-	# The next scene reveals its outgoing snapshot after the time card.
+	var covered := is_instance_valid(_story.get("_time_card"))
 	await _dismiss_time_card()
 	if str(_story.get("_current_transition_mode")) != expected_mode \
 			or str(_story.get_meta("story_transition_mode", "")) != expected_mode:
 		_fail("classified transition mode was not consumed: %s->%s" % [source_id, target_id])
 		return false
 	var snapshot := _story.get("_story_transition_snapshot") as TextureRect
-	if not bool(_story.get("_story_scene_transition_active")) \
+	if covered:
+		if bool(_story.get("_story_scene_transition_active")) or snapshot.visible or snapshot.texture != null:
+			_fail("time card replayed its outgoing snapshot: %s" % target_id)
+			return false
+	elif not bool(_story.get("_story_scene_transition_active")) \
 			or not is_instance_valid(snapshot) or not snapshot.visible \
 			or snapshot.texture == null:
 		_fail("classified handoff hard-cut without an outgoing snapshot: %s" % expected_mode)
 		return false
-	if outgoing_result != null and snapshot.texture != outgoing_result:
+	if not covered and outgoing_result != null and snapshot.texture != outgoing_result:
 		_fail("classified knee handoff did not leave from the settled help image")
 		return false
 	_story.call("_finish_story_scene_transition")

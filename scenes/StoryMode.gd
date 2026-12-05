@@ -5350,7 +5350,6 @@ func _load_next_event():
 
 func _prepare_card_destination() -> void:
 	_finish_story_scene_transition()
-	_current_transition_mode = "none"
 	_typing = false
 	_continue_hint.hide()
 	_body_lbl.text = ""
@@ -6402,7 +6401,7 @@ func _render_current():
 		and not _read_only_replay and not _is_public_story_demo() \
 		and GameState.story_return_scene != STORY_DEMO_RETURN_SCENE \
 		and FULL_STORY_FLOW.is_full_run() and FULL_STORY_FLOW.valid_session()
-	var continues_same_location := _current_transition_mode in [
+	var continues_same_location := is_instance_valid(_time_card) or _current_transition_mode in [
 		"", "none", "same_location", "remote"]
 	if not continues_same_location:
 		# 이전 배경을 실제로 붙잡아 둔 뒤에 새 장면을 아래에서 교체한다.
