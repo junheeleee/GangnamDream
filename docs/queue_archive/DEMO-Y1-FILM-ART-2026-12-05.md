@@ -4,6 +4,10 @@
 
 [한강 산책로](DEMO-Y1-FILM-ART-2026-12-05/hangang_riverside_walk.jpg) · [포장마차](DEMO-Y1-FILM-ART-2026-12-05/pojangmacha.jpg)
 
+Godot 4.6.2 본편 새 게임의 한국어 1280×800 화면도 남겼다. 위쪽 두 장은 직전·직후의 실제 장면이다. 아래쪽 두 장은 재생을 멈춘 한 프레임에서 배경 텍스처만 원본과 수정본으로 교체해 촬영했다. 대사·UI·카메라는 같다.
+
+[한강 게임 화면](DEMO-Y1-FILM-ART-2026-12-05/hangang-runtime.jpg) · [포장마차 게임 화면](DEMO-Y1-FILM-ART-2026-12-05/pojangmacha-runtime.jpg)
+
 | 장소 | 평균 채도 (전 → 후) | 겉보기 색온도 (전 → 후) |
 |---|---:|---:|
 | `hangang_riverside_walk` | 50.51% → 21.97% | 35,934 → 7,991 K |
