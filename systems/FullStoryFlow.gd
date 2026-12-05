@@ -799,15 +799,20 @@ static func year_one_first_line_callback() -> String:
 	var state := _session_state()
 	var candidate := ""
 	var accepted := false
+	var refused := false
 	for week in range(1, 9):
 		var offer := _read_record(state, week, "arc_temptation_01")
+		if week == 4 and int(offer.get("choice_index", -1)) == 0:
+			refused = true
 		if int(offer.get("choice_index", -1)) == 1:
 			accepted = true
 		var aftermath := _read_record(state, week, "arc_temptation_fallout")
 		match int(aftermath.get("choice_index", -1)):
 			0: candidate = "callback_escaped_dirty_money_echo"
 			1: candidate = "callback_crossed_line_early_echo"
-	if not accepted or candidate.is_empty():
+	if refused and not accepted:
+		candidate = "callback_refused_first_line_year_end"
+	if candidate.is_empty() or not (accepted or refused):
 		return ""
 	for week in range(1, mini(48, GameState.turn + 1)):
 		if not _read_record(state, week, candidate).is_empty():

@@ -75,7 +75,8 @@
     "weight": 0,
     "hidden": true,
     "conditions": {
-      "min_turn": 9999
+      "min_turn": 17,
+      "max_turn": 28
     },
     "tags": [
       "story",

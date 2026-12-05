@@ -18,8 +18,16 @@ static func show_month(parent: Node, month: int) -> Control:
 		ambience = "convenience"
 	BGMPlayer.set_ambience(ambience)
 	reading.finished.connect(BGMPlayer.update_idle_ambience, CONNECT_ONE_SHOT)
-	reading.present(GameState.format_event_text(entry[LocaleManager.language]), entry.background)
+	var saw_stop := preload("res://systems/FullStoryFlow.gd").read_quiet_month(2)
+	reading.present(GameState.format_event_text(month_text(month, LocaleManager.language, saw_stop)), entry.background)
 	return reading
+
+static func month_text(month: int, language: String, saw_stop: bool) -> String:
+	var body := str(SOURCE.data[str(month)][language])
+	if month in [10, 11] and not saw_stop:
+		var alternate: Dictionary = SOURCE.data["alternate_%d" % month][language]
+		return body.replace(alternate.original, alternate.alternate)
+	return body
 
 static func with_departure(event_id: String, body: String) -> String:
 	if event_id != "arc_goshiwon_goodbye":

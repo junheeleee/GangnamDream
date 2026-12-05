@@ -202,7 +202,8 @@
     "weight": 0,
     "hidden": true,
     "conditions": {
-      "min_turn": 9999
+      "min_turn": 33,
+      "max_turn": 36
     },
     "cooldown": 9999,
     "portrait": "hyunsu",

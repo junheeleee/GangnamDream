@@ -116,13 +116,13 @@ PCK의 디렉터리·전 payload MD5·JSON·raster/audio import target과 ZIP의
 
 ## 현재 개발 소스 코퍼스 (공개 후보 아님)
 
-- KO/EN 사건: 각각 127파일 · 1834건, ID 일치
-- 패키지 사건: 1834건 · 현재 shipping 사건: 1731건 · author-only reference 원고: 103건
+- KO/EN 사건: 각각 127파일 · 1835건, ID 일치
+- 패키지 사건: 1835건 · 현재 shipping 사건: 1742건 · author-only reference 원고: 93건
 - KO/EN 엔딩: 각각 35건
 - 활성 스토리 이미지: 333장 · source raster: 455장
 - 게임 pack 대상 raster: 447장 · ImageRegistry 외부 pack 대상: 114장
 - `.gdignore` source-only 상점 스크린샷: 8장 · 출처 원장 오디오: 154개
-- 사건 ID SHA-256: `37a7abf8f9273e5f146054c5ea53386c1325cdd63bb70c1fcfae12ddc5493e9c`
+- 사건 ID SHA-256: `3659106d604c3dbd0296b518f65b701d944dc7a88cf8887994043fcd8e6e6437`
 - KO/EN 엔딩 본문 SHA-256: `94784d44dcab10943183368ddbdf84bb1d8d5656fc296f75379bdf93119357ea`
 
 아래 current-source fingerprint는 표현의 최종 등급이 아니라 개발 코퍼스가 조용히 바뀌는 것을
@@ -137,7 +137,7 @@ PCK의 디렉터리·전 payload MD5·JSON·raster/audio import target과 ZIP의
 | 공포 | 133 / 49 | `29517e030d2852e11948d3731ac35284c849ba4ac4022e2b1b0de502500f45fb` | `928e640dade6bb5116ab0ba570346b77e38533739697a801cbcd34a0aead246e` | moderate |
 | 언어 | 2 / 2 | `09cf036c8dac9dcefd776b9cf27b96efa7ed0ee396e74264bea545b480c8eca1` | `be50b2ba03122749cc57367baca4b92984e9be6aea535ab91fa9a39279bbe5ae` | mild |
 | 범죄 | 74 / 41 | `7c435ee075a9716d6fda2b9ea26307224b2e7aedccbf003fdcd8743f62b7fd8d` | `58802cb098477df8cc4e0e6a606c760ee0004f63218353cacf6de13f580b058d` | moderate, strong |
-| 음주·흡연·약물 | 82 / 39 | `013ad6f381cb8de1d7ef367449a7a5561669899a5fdefe17621928669318765b` | `9a82693f619e5c82fc2084985133959d4f8ed28f513b48f0339ef3e5da7e7e80` | moderate, mild |
+| 음주·흡연·약물 | 82 / 39 | `013ad6f381cb8de1d7ef367449a7a5561669899a5fdefe17621928669318765b` | `cb50817b4f4ef21d6f5683bba05ec90e46121f52245553659f2d41a96a740b1e` | moderate, mild |
 | 생성형 AI | 기술 축 | — | — | disclosure_required, none |
 | 온라인 기능 | 기술 축 | — | — | none, external_link_only |
 

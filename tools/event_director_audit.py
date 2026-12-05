@@ -28,7 +28,7 @@ EXPECTED_BRIDGE_RANDOM = 19
 # Core V2's authored hidden beats include the First Bill fragments plus the
 # fresh-only application Send and pre-plan calculation. They are reached by
 # runtime substitution or bundle/story links, never by the random director.
-EXPECTED_REGISTERED_EVENTS = 1731
+EXPECTED_REGISTERED_EVENTS = 1742
 EXPECTED_DIRECT_ONLY_EVENTS = {
     "story_startup_bank_offer",
     "story_month_cash_note",
@@ -40,7 +40,7 @@ EXPECTED_DIRECT_ONLY_EVENTS = {
     "v2_opening_application_send",
     "v2_opening_return_math",
 }
-EXPECTED_CALLBACK_TOTAL = 626
+EXPECTED_CALLBACK_TOTAL = 627
 EXPECTED_CHAIN_TOTAL = 13
 MAX_DORMANT_CALLBACKS = 561
 MAX_DORMANT_CHAINS = 0
@@ -327,6 +327,13 @@ def scheduled_arc_ids(events: list[dict[str, Any]]) -> set[str]:
         "_chapter_four_father_outcome_id",
     ):
         scheduled.update(main_game_helper_event_ids(source, helper_name, by_id))
+    # The year-one W47 callback is picked from a January read receipt. Only
+    # selected targets are roots; the upstream offer and its aftermath are evidence.
+    flow = (ROOT / "systems/FullStoryFlow.gd").read_text(encoding="utf-8")
+    callback = flow.split("func year_one_first_line_callback()", 1)[1].split("\nstatic func ", 1)[0]
+    scheduled.update(re.findall(r'candidate = "([a-z0-9_]+)"', callback))
+    film = (ROOT / "systems/YearOneFilm.gd").read_text(encoding="utf-8")
+    scheduled.update(event_id for event_id in re.findall(r'"(arc_y1_[a-z0-9_]+)"', film) if event_id in by_id)
     # A live scheduler root may be replaced by a monotonic-state variant in
     # EventManager. Treat those explicit target literals as product ingress so
     # state/visual/audio audits cannot silently omit the replacement scene.

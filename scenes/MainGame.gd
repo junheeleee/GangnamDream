@@ -8,6 +8,7 @@ const STEAM_FALLBACK_URL := "https://store.steampowered.com/search/?term=Gangnam
 const SEOUL_MAP_STRIP_SCRIPT = preload("res://ui_components/SeoulMapStrip.gd")
 const DEMO_CORE_LOOP_V2 = preload("res://systems/DemoCoreLoopV2.gd")
 const HANBIT = preload("res://systems/HanbitRecruitment.gd")
+const YEAR_ONE_FILM := preload("res://systems/YearOneFilm.gd")
 const FULL_STORY_FLOW = preload("res://systems/FullStoryFlow.gd")
 const BODY_BAND_SCENES = preload("res://systems/BodyBandScenes.gd")
 const BODY_TIDE = preload("res://systems/BodyTide.gd")
@@ -7112,6 +7113,27 @@ func _maybe_play_month_situation() -> bool:
 ## 스토리/아크 이벤트들을 StoryMode 화면으로 보낸다.
 func _go_story_mode(event_ids: Array, keep_cover: bool = false):
 	var first_event_id := str(event_ids[0]) if not event_ids.is_empty() else ""
+	if FULL_STORY_FLOW.is_full_run():
+		var options := YEAR_ONE_FILM.options(first_event_id)
+		if not options.is_empty():
+			if has_node("YearOneInvitation"):
+				return
+			_full_story_seal_surface()
+			var invitation := preload("res://scenes/fx/YearOneInvitation.gd").new()
+			add_child(invitation)
+			invitation.present(first_event_id, options)
+			SceneTransition.fade_in()
+			first_event_id = await invitation.selected
+			event_ids = event_ids.duplicate()
+			event_ids[0] = first_event_id
+		if GameState.turn == 6 and not FULL_STORY_FLOW.read_quiet_month(2):
+			if has_node("YearOneReading"):
+				return
+			_full_story_seal_surface()
+			var prelude := preload("res://systems/YearOneReadings.gd").show_month(self, 2)
+			SceneTransition.fade_in()
+			await prelude.finished
+			FULL_STORY_FLOW.finish_quiet_reading(2)
 	# 콜드오픈은 같은 첫 주의 챕터 카드까지 이어져야 한다. 그 한 번을 제외하면
 	# 데모도 정식 구간과 똑같이 한 주에 하나의 독립 서사 뿌리만 허용한다.
 	# follow_up_event 체인은 StoryMode 내부 큐에서 계속 재생되므로 잘리지 않는다.
@@ -7131,6 +7153,8 @@ func _go_story_mode(event_ids: Array, keep_cover: bool = false):
 				and not GameState.flags.get("arc_year2_close_seen", false):
 			story_queue.append("arc_year2_close")
 			year_index = 2
+		if year_index == 1 and GameState.turn == 48 and FULL_STORY_FLOW.is_full_run() and YEAR_ONE_FILM.closing_call():
+			story_queue.append(YEAR_ONE_FILM.CALL)
 		if year_index > 0:
 			var curation_id := _year_scene_curation_id(year_index)
 			if not curation_id.is_empty():
@@ -8196,11 +8220,11 @@ func _first_year_reunion(week: int, flags: Dictionary) -> String:
 					if week >= mini(12, first + 4) and GameState.housing == "gosiwon" and flags.get("arc_intro_hyunsu_seen", false) and not flags.get("arc_hyunsu_night_seen", false):
 						return "arc_hyunsu_night_talk"
 				"arc_daeun_01_meet":
-					if week >= mini(19, first + 4) and flags.get("arc_daeun_met", false) and GameState.get_cast_affinity("daeun") >= 8 and not flags.get("arc_daeun_regular_seen", false):
-						return "arc_daeun_02_regular"
+					if week >= mini(19, first + 4) and flags.get("arc_daeun_met", false) and GameState.get_cast_affinity("daeun") >= 8 and not flags.get("arc_daeun_regular_seen", false) and not YEAR_ONE_FILM.read(YEAR_ONE_FILM.DAEUN):
+						return YEAR_ONE_FILM.DAEUN
 				"arc_jiyeon_01_crash":
-					if week >= mini(24, first + 4) and flags.get("arc_jiyeon_crash_seen", false) and not flags.get("arc_jiyeon_store_seen", false):
-						return "arc_jiyeon_02_store"
+					if week >= mini(24, first + 4) and flags.get("arc_jiyeon_crash_seen", false) and not flags.get("arc_jiyeon_store_seen", false) and not YEAR_ONE_FILM.read(YEAR_ONE_FILM.JIYEON):
+						return YEAR_ONE_FILM.JIYEON
 	return ""
 
 
@@ -8238,6 +8262,10 @@ func _next_arc_id(
 					return "hyunsu_result_pass"
 				if not _core_loop_v2_hyunsu_result_evidence():
 					return "hyunsu_result_fail"
+		if t == 35 and not YEAR_ONE_FILM.week_has_choice(t):
+			return YEAR_ONE_FILM.REENTRY
+		if t == 45 and not YEAR_ONE_FILM.week_has_choice(t):
+			return YEAR_ONE_FILM.DOOR
 		if t == 47:
 			var first_line := FULL_STORY_FLOW.year_one_first_line_callback()
 			if not first_line.is_empty() and EventManager.deferred_event_is_eligible(first_line):
@@ -8571,7 +8599,7 @@ func _next_arc_id(
 		return "arc_daeun_01_meet"
 	if t >= 34 and f.get("arc_daeun_met", false) \
 			and GameState.get_cast_affinity("daeun") >= 8 \
-			and not f.get("arc_daeun_regular_seen", false):
+			and not f.get("arc_daeun_regular_seen", false) and not (FULL_STORY_FLOW.is_full_run() and YEAR_ONE_FILM.read(YEAR_ONE_FILM.DAEUN)):
 		return "arc_daeun_02_regular"
 	# ── 다은 결말 — 붙잡은 경우 ──
 	if t >= 68 and f.get("daeun_chose_her", false) \
@@ -8685,7 +8713,8 @@ func _next_arc_id(
 	# ══ 3구간: 여주인공 (턴 17+) ═══════════════════════
 	if t >= 17 and not f.get("arc_jiyeon_crash_seen", false):
 		return "arc_jiyeon_01_crash"
-	if f.get("arc_jiyeon_crash_seen", false) and not f.get("arc_jiyeon_store_seen", false) and t >= 34:
+	if f.get("arc_jiyeon_crash_seen", false) and not f.get("arc_jiyeon_store_seen", false) and t >= 34 \
+			and not (FULL_STORY_FLOW.is_full_run() and YEAR_ONE_FILM.read(YEAR_ONE_FILM.JIYEON)):
 		return "arc_jiyeon_02_store"
 	if _story_event_prerequisites_met("arc_jiyeon_03b_lunch", t, f):
 		return "arc_jiyeon_03b_lunch"

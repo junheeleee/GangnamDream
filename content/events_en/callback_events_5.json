@@ -291,5 +291,24 @@
         "result_text": "{name} decided to save more and repay it in one go.\nIt was practical.\nStill, a call to tell Mother what was happening could come before the money."
       }
     ]
+  },
+  {
+    "id": "callback_refused_first_line_year_end",
+    "title": "Bottom of the Block List",
+    "description": "On a Thursday afternoon in the third week of December, an unknown number called. \"This is the National Police Agency's cyber investigation unit. I'm calling about a text you received this January.\"\n\nThe investigator read the date first: the fourth week of January, 2:12 a.m. A message offering 2 million won to borrow a bank book and debit card for a month. \"More than two hundred people received texts from that number. Forty-one replied.\"\n\nWith the call still open, {name} opened his block list. At the bottom, that number had sat untouched for more than ten months. Nothing had been added beneath it.",
+    "choices": [
+      {
+        "text": "\"If you need a statement, I'll come in person.\"",
+        "result_text": "The investigator set ten o'clock on Saturday morning. {name} cleared that morning and went to the station in a collared shirt instead of work clothes. The statement ran three pages. In the last box, he wrote: \"Did not reply.\"\n\nOn the way out, a man about his age sat on a hallway bench with a document envelope on his knees. {name} walked past without looking at it."
+      },
+      {
+        "text": "Say only, \"I didn't reply to that text,\" and end the call",
+        "result_text": "\"Yes, that matches our records.\" The investigator's answer was as short as a confirmation stamp. The call lasted one minute and forty seconds.\n\n{name} set down the phone and turned to the front of his notebook. Beside January's rent memo, the early-morning shift times ran in a column. The 04:20 at the top had been pressed in twice."
+      },
+      {
+        "text": "Ask what happens to the people who handed over their accounts",
+        "result_text": "The investigator chose his words for a moment. \"Most of the people who lent their names get booked too. The ones who got paid, and the ones who never did.\"\n\n{name} didn't ask anything more. Long after the call ended, \"the ones who never did\" stayed with him. He remembered the few seconds, ten months ago, when the cursor had blinked beneath that message."
+      }
+    ]
   }
 ]
