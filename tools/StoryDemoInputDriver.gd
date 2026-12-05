@@ -112,6 +112,13 @@ func _run() -> void:
 				if not scene.get_meta("story_demo_public", false):
 					_fail("non-public controller")
 					return
+				var reading := scene.get_node_or_null("YearOneReading")
+				if is_instance_valid(reading):
+					if not reading.advance.disabled:
+						if reading.page_index == 0:
+							print("STORY_DEMO_QUIET month=", reading.get_meta("breather_month"), " week=", GameState.turn)
+						await _activate(reading.advance)
+					continue
 				var screen: String = scene.qa_screen()
 				if screen == "recap":
 					await _finish(scene)

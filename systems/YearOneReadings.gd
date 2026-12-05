@@ -21,6 +21,14 @@ static func show_month(parent: Node, month: int) -> Control:
 	reading.present(GameState.format_event_text(entry[LocaleManager.language]), entry.background)
 	return reading
 
+static func with_departure(event_id: String, body: String) -> String:
+	if event_id != "arc_goshiwon_goodbye":
+		return body
+	for record in GameState.event_log:
+		if record.get("event_id") == "hyunsu_pass_news" and int(record.get("turn", GameState.turn)) < GameState.turn:
+			return departure(body, true)
+	return departure(body, false)
+
 static func departure(body: String, hyunsu_has_left: bool) -> String:
 	var lang := str(LocaleManager.language)
 	var payoff := str(SOURCE.data.departure[lang])

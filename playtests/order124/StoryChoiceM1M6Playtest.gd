@@ -766,7 +766,7 @@ func _present_quiet_week_if_due() -> void:
 	var remaining := _remaining_event_ids(month)
 	var limit := 4 if remaining.is_empty() else _scheduled_offset(month, str(remaining.front()))
 	var next_week := int(_session.get("week_offset", 0)) + 1
-	if next_week >= limit:
+	if next_week >= limit or not _advance_to_week_offset(next_week):
 		return
 	var reading := preload("res://systems/YearOneReadings.gd").show_month(self, month)
 	SceneTransition.fade_in()
@@ -986,7 +986,10 @@ func _scheduled_offset(month: int, event_id: String) -> int:
 
 
 func _advance_to_story_week(month: int, event_id: String) -> bool:
-	var target := _scheduled_offset(month, event_id)
+	return _advance_to_week_offset(_scheduled_offset(month, event_id))
+
+
+func _advance_to_week_offset(target: int) -> bool:
 	var offset := int(_session.get("week_offset", 0))
 	for week in range(offset, target):
 		var turn_before := int(GameState.turn)
