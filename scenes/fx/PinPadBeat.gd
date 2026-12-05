@@ -142,7 +142,6 @@ func _build_pad(surface: Control) -> void:
 				_style_bank_key(button)
 			button.text = _key_label(str(key))
 			button.add_theme_font_size_override("font_size", 24 if str(key).is_valid_int() else 16)
-			button.focus_entered.connect(AudioManager.play_paper_focus)
 			button.mouse_entered.connect(button.grab_focus)
 			button.pressed.connect(_press.bind(str(key)))
 			grid.add_child(button)
@@ -200,13 +199,18 @@ func _unhandled_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 
+func _play_key(volume_db: float) -> void:
+	# Physical terminal keys and phone taps have distinct recorded attacks.
+	AudioManager.play("keyboard_phone" if mode == "send" else "choice_made", volume_db)
+
+
 func _press(key: String) -> void:
 	if _done:
 		return
 	if key == "del":
 		if not _entered.is_empty():
 			_entered = _entered.substr(0, _entered.length() - 1)
-			AudioManager.play("ink_close", -10.0)
+			_play_key(-10.0)
 		_refresh_dots()
 		return
 	if key == "ok":
@@ -228,7 +232,7 @@ func _press(key: String) -> void:
 	if _entered.length() >= DIGITS:
 		return
 	_entered += key
-	AudioManager.play("keyboard_short", -9.0)
+	_play_key(-9.0)
 	AudioManager._pulse_gamepad(0.08, 0.0, 0.04)
 	_refresh_dots()
 	if _entered.length() == DIGITS:
@@ -254,7 +258,7 @@ func auto_complete() -> void:
 
 func _finish(instant: bool = false) -> void:
 	_done = true
-	AudioManager.play("ink_decision", -6.0)
+	_play_key(-6.0)
 	AudioManager._pulse_gamepad(0.4, 0.5, 0.14)
 	for key in _keys:
 		(_keys[key] as Button).disabled = true
