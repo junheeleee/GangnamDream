@@ -44,15 +44,7 @@ func _run() -> void:
 
 	LocaleManager.language = _original_language
 	DataRegistry.reload()
-	await AudioManager.drain_pending_timers_for_exit()
-	BGMPlayer.stop()
-	for owner in [AudioManager, BGMPlayer]:
-		for child in owner.get_children():
-			if child is AudioStreamPlayer:
-				(child as AudioStreamPlayer).stop()
-				(child as AudioStreamPlayer).stream = null
-	for _frame in range(4):
-		await get_tree().process_frame
+	await preload("res://tools/AudioMixClock.gd").stop_and_drain(get_tree())
 	print("STORY_PRESENCE_CHECK_OK father_memory=narrated phone=remote message=local casino_invite=remote casino_reply=internal casino_arrival=full hyunsu_message=remote hyunsu_meet=full memory=inset ktx=memory in_person=full en=clean")
 	get_tree().quit(0)
 
@@ -102,6 +94,10 @@ func _check_remote_phone_ko() -> bool:
 		return _fail("prologue father call rendered outside the rainy bus stop")
 	if BGMPlayer._current_ambience_key != "rain":
 		return _fail("prologue father call lost its rain ambience")
+	var tv := load("res://assets/audio/sfx_handset_tv.wav") as AudioStream
+	var tv_playing := func(player: AudioStreamPlayer) -> bool: return player.playing and player.stream == tv
+	if not AudioManager._pool.any(tv_playing):
+		return _fail("first connected call lacks its handset TV")
 	if not bool(_story.get("_portrait_remote_inset")):
 		return _fail("father portrait still uses in-person full-body placement")
 	if not is_instance_valid(frame) or not frame.visible or frame.size.x > 330.0 or frame.size.y > 410.0:
@@ -118,6 +114,8 @@ func _check_remote_phone_ko() -> bool:
 	if int(_story.get("_para_index")) != 1 or not name_panel.visible or name_label.text != "아버지" \
 			or not frame.visible or not badge.visible or badge_label.text != "통화 중":
 		return _fail("Father's question lost its speaker, remote inset, or connected-call badge")
+	if AudioManager._pool.any(tv_playing):
+		return _fail("rapid advance left the TV playing over Father's question")
 	await _remove_story()
 	return true
 

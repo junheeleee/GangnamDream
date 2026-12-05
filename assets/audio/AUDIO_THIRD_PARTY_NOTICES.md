@@ -15,7 +15,7 @@ in AUDIO_SOURCE_MANIFEST.json.
 - License: CC BY 3.0
 - Source: https://sfzlab.github.io/sfz-website/instruments/alexander-holm/salamander-grand-piano/
 - License text: https://creativecommons.org/licenses/by/3.0/
-- Shipping outputs: 29
+- Shipping outputs: 30
 
 ## Voluntary Credits
 

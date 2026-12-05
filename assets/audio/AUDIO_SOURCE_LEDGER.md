@@ -11,7 +11,7 @@ Oscillators, generated noise, code-built waveforms, and runtime synthesized
 fallbacks are prohibited.
 
 The per-file source of truth is
-`assets/audio/AUDIO_SOURCE_MANIFEST.json`. It records all 154 output paths,
+`assets/audio/AUDIO_SOURCE_MANIFEST.json`. It records all 155 output paths,
 source pack and original filename, source SHA-256, output SHA-256, license, and
 edit history. Raw third-party libraries remain outside the repository.
 
@@ -21,8 +21,8 @@ edit history. Raw third-party libraries remain outside the repository.
 |---|---:|---|
 | BGM | 23 | Original scores rendered from recorded Yamaha C5 and cello section samples |
 | Ambience | 51 | Field-recorded rooms, weather, transport, city, water, crowds, and machinery |
-| SFX | 80 | Recorded paper, cloth, doors, controls, phone, keyboard, cards, chips, dice, vehicles, crowds, and acoustic stingers |
-| **Total** | **154** | **154 recording/sample-backed assets; 0 synthesized assets** |
+| SFX | 81 | Recorded paper, cloth, doors, controls, phone, keyboard, cards, chips, dice, vehicles, crowds, and acoustic stingers |
+| **Total** | **155** | **155 recording/sample-backed assets; 0 synthesized assets** |
 
 ## Libraries
 
@@ -65,7 +65,7 @@ cue silent; they never synthesize a substitute.
 Expected audit result:
 
 ```text
-AUDIO_SOURCE_AUDIT_OK assets=154 bgm=23 ambience=51 sfx=80 source_libraries=25 recordings_or_samples=154 procedural=0
+AUDIO_SOURCE_AUDIT_OK assets=155 bgm=23 ambience=51 sfx=81 source_libraries=25 recordings_or_samples=155 procedural=0
 ```
 
 The builder normalizes every Ogg page to a filename-derived stream serial and

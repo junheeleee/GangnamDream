@@ -4,7 +4,7 @@
   "generated_from": [
     {
       "path": "res://assets/audio/AUDIO_SOURCE_MANIFEST.json",
-      "sha256": "a1d49f9ec852e993beaf8a632b112ce148eb82f99440b1f1825d95501e60a4c0"
+      "sha256": "729149f525648f5b962270f81dec683463ba052f19a270e0a897055d03e2bfdf"
     },
     {
       "path": "res://assets/fonts/FONT_LICENSE_LEDGER.md",
@@ -121,9 +121,9 @@
     "font_families": 6,
     "font_files": 9,
     "audio_sources": 25,
-    "audio_assets": 154,
+    "audio_assets": 155,
     "attribution_required_audio_sources": 1,
-    "audio_source_assignments": 175
+    "audio_source_assignments": 177
   },
   "sections": [
     {
@@ -290,7 +290,7 @@
           "source_type": "real_instrument_sample",
           "source_collection": "Salamander Grand Piano V3 (Yamaha C5)",
           "notice_status": "attribution_required",
-          "shipping_asset_count": 29,
+          "shipping_asset_count": 30,
           "shipping_assets": [
             "res://assets/audio/bgm_ambition.ogg",
             "res://assets/audio/bgm_apartment.ogg",
@@ -318,6 +318,7 @@
             "res://assets/audio/sfx_ending_stinger_bad.wav",
             "res://assets/audio/sfx_ending_stinger_good.wav",
             "res://assets/audio/sfx_ending_stinger_legend.wav",
+            "res://assets/audio/sfx_handset_tv.wav",
             "res://assets/audio/sfx_publisher_sting.wav",
             "res://assets/audio/sfx_sting_cold.wav",
             "res://assets/audio/sfx_sting_reveal.wav"
@@ -568,7 +569,7 @@
           "source_type": "field_recording",
           "source_collection": "GDC 2026 Game Audio Bundle",
           "notice_status": "voluntary_credit",
-          "shipping_asset_count": 60,
+          "shipping_asset_count": 61,
           "shipping_assets": [
             "res://assets/audio/amb_amusement_park.wav",
             "res://assets/audio/amb_cafe_room.wav",
@@ -617,6 +618,7 @@
             "res://assets/audio/sfx_distant_fireworks.wav",
             "res://assets/audio/sfx_door_latch.wav",
             "res://assets/audio/sfx_game_over.wav",
+            "res://assets/audio/sfx_handset_tv.wav",
             "res://assets/audio/sfx_housing_up.wav",
             "res://assets/audio/sfx_ink_close.wav",
             "res://assets/audio/sfx_money_gain.wav",

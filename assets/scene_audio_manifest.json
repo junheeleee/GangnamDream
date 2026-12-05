@@ -1077,6 +1077,7 @@
     },
     "story_prologue_dad": {
       "ambience": "rain",
+      "paragraph_cues": {"0": [{"sfx": "handset_tv", "volume_db": -12}]},
       "music": {"key": "notebook", "start_paragraph": 0},
       "sequence_mix": true
     },

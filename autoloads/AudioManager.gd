@@ -146,6 +146,7 @@ const _SFX_MIX_TRIM_DB = {
 
 # wav 파일 → AudioManager key 매핑
 const _SFX_FILES = {
+	"handset_tv": "res://assets/audio/sfx_handset_tv.wav",
 	"click":       "res://assets/audio/sfx_click.wav",
 	"close":       "res://assets/audio/sfx_close.wav",
 	"open_modal":  "res://assets/audio/sfx_open_modal.wav",

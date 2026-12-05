@@ -6638,6 +6638,8 @@ func _start_first_paragraph() -> void:
 
 func _play_current_paragraph_audio(paragraph_index: int) -> void:
 	var event_id := str(_current.get("id", ""))
+	if event_id == "story_prologue_dad" and paragraph_index > 0:
+		AudioManager.stop_sound("handset_tv")
 	if event_id == "arc_father_passing" and paragraph_index >= 2:
 		BGMPlayer.clear_ambience_immediate()
 	BGMPlayer.play_scene_paragraph_music(_current, _event_cg_id, paragraph_index)
@@ -11317,6 +11319,8 @@ func _finish_all():
 	SceneTransition.go(ret, true, 2.0 if ward_exit and not _living_reduced_motion() else -1.0)
 
 func _exit_tree() -> void:
+	if str(_current.get("id", "")) == "story_prologue_dad":
+		AudioManager.stop_sound("handset_tv")
 	_stop_story_choice_countdown()
 	if str(_current.get("id", "")) == HYUNSU_CONNECTED_CALL:
 		AudioManager.stop_sound("keyboard_phone")

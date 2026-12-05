@@ -1132,6 +1132,30 @@ class Builder:
                           f"recorded one-shot edit; mono 44.1kHz; max {max_duration:.2f}s; "
                           f"RMS {float(recipe.get('db', -22.0)):.1f} dBFS")
 
+    def write_handset_tv(self) -> None:
+        crowd = "amb_human_racetrack.wav"
+        sting = "sfx_publisher_sting.wav"
+        output = self.output_root / "sfx_handset_tv.wav"
+        filters = (
+            "[0:a]atrim=start=2.0:duration=2.25,asetpts=PTS-STARTPTS,volume=13dB[hall];"
+            "[1:a]volume=-12dB[music];[hall][music]amix=inputs=2:duration=longest:normalize=0,"
+            "aformat=channel_layouts=mono,highpass=f=540,lowpass=f=2350,afade=t=in:d=0.05,"
+            "volume=6dB,volume='if(lt(t,1.10),1,max(0.13,1-(t-1.10)*2.9))':eval=frame,"
+            "afade=t=out:st=1.91:d=0.34"
+        )
+        subprocess.run([
+            str(self.ffmpeg), "-loglevel", "error", "-y", "-i", str(self.output_root / crowd),
+            "-i", str(self.output_root / sting), "-filter_complex", filters, "-ar", "44100",
+            "-c:a", "pcm_s16le", "-map_metadata", "-1", "-fflags", "+bitexact", str(output),
+        ], check=True)
+        inputs = ", ".join(f"{name} SHA-256 {sha256(self.output_root / name)}" for name in (crowd, sting))
+        self.provenance[output.name] = {
+            "provenance": "sample_derived_mix",
+            "sources": self.provenance[crowd]["sources"] + self.provenance[sting]["sources"],
+            "transform": f"Fictional instrumental TV bumper through a telephone. Inputs {inputs}. ffmpeg: {filters}; mono PCM16/44.1kHz",
+            "output_sha256": sha256(output),
+        }
+
     def write_phone_keyboard(self) -> None:
         dry = self.output_root / DRY_KEYBOARD_NAME
         destination = self.output_root / PHONE_KEYBOARD_NAME
@@ -1515,6 +1539,7 @@ def main(argv: list[str] | None = None) -> int:
         + len(SFX_RECIPES)
         + len(TRACK_SPECS)
         + len(PIANO_STINGERS)
+        + 1  # television heard through the prologue call
         + 1  # phone-band derivative of the dry keyboard recipe
         + 1  # exact Seoul onboard field-recording edit
         + 1  # exact public document-scan recording edit
@@ -1522,8 +1547,8 @@ def main(argv: list[str] | None = None) -> int:
         + 10  # opening score and reprise, three stings, four controls, rail bed
     )
     expected_count += 1  # first-kiss duet; the new casino entrance replaces an existing track
-    if expected_count != 154:
-        raise RuntimeError(f"release audio inventory must remain 154 assets, got {expected_count}")
+    if expected_count != 155:
+        raise RuntimeError(f"release audio inventory must remain 155 assets, got {expected_count}")
     if args.validate_only:
         print(
             "SAMPLE_AUDIO_SOURCES_OK "
@@ -1558,6 +1583,7 @@ def main(argv: list[str] | None = None) -> int:
                 float(spec["target_db"]),
                 bool(spec.get("stereo", False)),
             )
+        builder.write_handset_tv()
         builder.write_manifest()
     finally:
         builder.close()
