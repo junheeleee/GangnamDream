@@ -12,6 +12,10 @@
 
 
 
+#### 첫해 연말 회수 접수
+
+[Claude 원고 PR #82](https://github.com/junheeleee/GangnamDream/pull/82) 위에 [본편 편성 후보](https://github.com/junheeleee/GangnamDream/tree/codex/y1-film-publish)를 올렸다. W47 거절 회수 `callback_refused_first_line_year_end`는 §9-2의 제목·본문·세 선택·세 결과를 5언어 그대로 넣었다. 일본어·간체·번체 각 8잎의 원문 결속 접수를 요청한다. 세 정책의 W45 선택은 근무지·상철·재혁이었고, 별도 대조군에서 네 번째 문과 이사한 현수의 연말 통화도 확인했다. W24 데모 경계와 RC는 Claude의 재측정 판정 뒤에 다룬다.
+
 **유저 노트 원문:** "위치 안맞아 그리고 아빠 과거 회상씬 무릎꿇는 씬은 왜 약간 배경이 붉지" (스크린샷: 고시원 휴대폰 PIN 입력)
 
 **Claude 진단:**
