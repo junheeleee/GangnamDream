@@ -86,10 +86,16 @@ def check(folder, sheets):
     live = rows[first_story-1:revealed["frame"]]
     transit = [r for r in live if r["scene"] in ("MainGame.gd", "") and not r["surface"]]
     require(transit and all(r["cover"] == 1 for r in transit), "uncovered hub or scene swap")
-    for surface in ("invitation", "settlement", "year-end"):
+    reading_surfaces = {r["surface"] for r in live if r["surface"].startswith("reading-")}
+    for surface in sorted(reading_surfaces | {"invitation", "settlement", "year-end"}):
         for block in groups(surface):
             destination = next(r for r in after(block) if r["cover"] < 1)
             require(destination["surface"] or destination["scene"] in ("StoryMode.gd", "StartMenu.gd"), f"exposed hub after {surface}")
+            if destination["scene"] == "StoryMode.gd":
+                stable = next(r for r in rows[destination["frame"]-1:] if r["cover"] == 0)
+                fade = rows[destination["frame"]-1:stable["frame"]]
+                require(all(r["event"] == stable["event"] and r["art"] == stable["art"] and not r["snapshot"] for r in fade), f"stale layer after {surface}")
+                require(all(not r["letters"] and not r["typing"] for r in fade if r["cover"] > 0), f"early paragraph after {surface}")
     print(f"{folder.name}: {len(rows)} drawn frames, {len(transit)} fully covered intermediate frames, "
           f"{len(groups('invitation'))} invitations, {len(groups('settlement'))} settlement visits")
     for part, subset in [("prologue", views[:4]), ("year", views[4:])]:
