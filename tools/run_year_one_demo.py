@@ -26,6 +26,8 @@ def run(args):
     if not godot:
         raise RuntimeError("GODOT executable required")
     bootstrap = (ROOT / "tools/StoryNameplateBootstrap.gd").read_text()
+    if args.capture_transitions and args.pack:
+        raise ValueError("Transition recording uses the source project")
     if args.pack:
         # Test code lives in a separate read-only overlay. No product path is replaced.
         overlay = evidence / "year-one-tests.zip"
@@ -48,8 +50,15 @@ def run(args):
                    YEAR_ONE_CHECK_CONFIRM=DEVICES[locale], YEAR_ONE_TEST_OVERLAY=str(evidence / "year-one-tests.zip"))
         options = ["--main-pack", str(args.pack.resolve())] if args.pack else ["--path", str(ROOT)]
         logfile = evidence / (locale + "-engine.log")
-        args_game = [godot, *options, "--headless", "--fixed-fps", "60", "--log-file", logfile,
-                     "--script", script, "--scene", "res://tools/YearOneDemoCheck.tscn", "--",
+        scene = "YearOneDemoCheck"
+        display = ["--headless", "--fixed-fps", "60"]
+        if args.capture_transitions:
+            scene = "CardExitFrameCheck"
+            env["CARD_EXIT_FRAMES"] = str(evidence / locale)
+            display = ["--resolution", "1280x800", "--rendering-method", "gl_compatibility",
+                       "--disable-vsync", "--fixed-fps", "30"]
+        args_game = [godot, *options, *display, "--log-file", logfile,
+                     "--script", script, "--scene", f"res://tools/{scene}.tscn", "--",
                      "--profile=" + profile, "--profiles=" + str(profiles), "--trace-output=" + str(evidence / (locale + ".jsonl")),
                      "--candidate-commit=" + commit, "--candidate-tree=" + tree, "--candidate-dirty=false",
                      "--profile-hash=" + hashlib.sha256(profiles.read_bytes() + b"\0" + profile.encode()).hexdigest()]
@@ -62,12 +71,13 @@ def run(args):
             raise RuntimeError(f"{locale}: see {stdout}")
         print(marker, flush=True)
     with ThreadPoolExecutor(max_workers=3) as pool:
-        list(pool.map(play, DEVICES))
-    print(f"YEAR_ONE_DEMO_REPLAYS_OK locales=5 evidence={evidence}")
+        list(pool.map(play, ("ko", "en") if args.capture_transitions else DEVICES))
+    print(f"YEAR_ONE_DEMO_REPLAYS_OK locales={2 if args.capture_transitions else 5} evidence={evidence}")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--capture-transitions", action="store_true", help="record the Korean and English rendered first-year card exits at 1280×800")
     parser.add_argument("--pack", type=Path)
     parser.add_argument("--evidence", type=Path)
     parser.add_argument("--source", default="HEAD")

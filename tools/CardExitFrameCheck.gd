@@ -16,7 +16,7 @@ func _ready() -> void:
 
 func _drive_story(story: Node) -> void:
 	# Let the four captions play at their authored speed in this recording.
-	if is_instance_valid(story.get("_time_card")) or SceneTransition.card_blocks_input():
+	if is_instance_valid(story.get("_time_card")) or SceneTransition.card_blocks_input() or (story._is_chapter_card and SceneTransition._transition_alpha > 0.0):
 		return
 	await super(story)
 
