@@ -249,6 +249,7 @@ var _portrait_idle_tween: Tween = null
 const TIME_CARDS: JSON = preload("res://locale/prologue_time_cards.json")
 const SCENE_END_HOLDS: JSON = preload("res://content/meta/scene_end_holds.json")
 var _time_card: ColorRect
+var _first_paragraph_waiting_for_cover := false
 var _scene_end_remaining := 0.0
 
 var _direction_hold_active: bool = false
@@ -2627,7 +2628,7 @@ func _resume_story_countdown_after_settings() -> void:
 	_start_story_choice_countdown_msec(remaining, _choice_countdown_default_index, total)
 
 func can_manual_save_story() -> bool:
-	var state_allows_save := not _read_only_replay and not is_instance_valid(_time_card) and _scene_end_remaining <= 0.0 \
+	var state_allows_save := not _read_only_replay and not is_instance_valid(_time_card) and not SceneTransition.card_blocks_input() and not _first_paragraph_waiting_for_cover and _scene_end_remaining <= 0.0 \
 			and not _transitioning \
 			and not _story_scene_transition_active \
 			and not _current.is_empty()
@@ -5359,7 +5360,7 @@ func _prepare_card_destination() -> void:
 func _finish_card_reveal() -> void:
 	_time_card = null
 	if not _is_chapter_card and not _paragraphs.is_empty():
-		_start_typing(_paragraphs[_para_index])
+		_start_first_paragraph()
 
 
 func _render_story_entry() -> void:
@@ -6619,7 +6620,17 @@ func _render_current():
 				and str(_current.get("id", "")) not in [W57_FATHER_MEDICATION, W216_REVIEW, W220_CONSENT_RECEIPT, W227_FILING, W230_CAFE, W235_NOTICE, W237_RECORD, W238_REMAINING, W239_FATHER_ALIVE, W239_FATHER_PASSED, W240_GENERAL_SACRIFICE, W240_GENERAL_OUTBOUND]):
 		_play_current_paragraph_audio(_story_source_paragraph_index(_para_index))
 	if not is_instance_valid(_time_card):
-		_start_typing(_paragraphs[0])
+		_start_first_paragraph()
+
+
+func _start_first_paragraph() -> void:
+	if SceneTransition.card_blocks_input() and _pending_restore_context.is_empty():
+		_first_paragraph_waiting_for_cover = true
+		_typing = false
+		_body_lbl.text = ""
+		_continue_hint.hide()
+		return
+	_start_typing(_paragraphs[_para_index])
 
 func _play_current_paragraph_audio(paragraph_index: int) -> void:
 	var event_id := str(_current.get("id", ""))
@@ -9322,6 +9333,9 @@ func _start_typing(full_text: String, live_advance: bool = false):
 func _process(delta):
 	if is_instance_valid(_time_card) or SceneTransition.card_blocks_input():
 		return
+	if _first_paragraph_waiting_for_cover:
+		_first_paragraph_waiting_for_cover = false
+		_start_first_paragraph()
 	_refresh_auto_button()
 	_refresh_dialogue_log_button()
 	# 설정을 읽는 동안 장면도 함께 멈춘다. 타이핑·AUTO·연출 홀드가
@@ -9430,7 +9444,7 @@ func _process_advance_hold(delta: float) -> void:
 
 # ── 입력: 클릭하여 진행 ───────────────────────────────────────
 func _on_advance():
-	if is_instance_valid(_time_card) or SceneTransition.card_blocks_input():
+	if is_instance_valid(_time_card) or SceneTransition.card_blocks_input() or _first_paragraph_waiting_for_cover:
 		return
 	# A fresh confirmation may skip the ending pause. Its timer never leaves the scene.
 	_scene_end_remaining = 0.0
