@@ -40,6 +40,10 @@ def stage_project(stage, source, version):
     settings = f'[application]\nconfig/year_one_demo=true\nconfig/version="{version}"\nconfig/use_custom_user_dir=true\nconfig/custom_user_dir_name="{NAMESPACE}"'
     assert text.count("[application]") == 1 and "config/year_one_demo" not in text
     assert "locale/include_text_server_data" not in text and "[internationalization]" not in text
+    # Use an ASCII bundle and executable name so macOS signs the same normalized resource paths after extraction.
+    if text.count('config/name="강남드림"') != 1:
+        raise ValueError("unexpected product name in the source project")
+    text = text.replace('config/name="강남드림"', f'config/name="GangnamDream-YearOneDemo-{version}"')
     project.write_text(text.replace("[application]", settings) + "\n[internationalization]\nlocale/include_text_server_data=true\n")
     preset = stage / "export_presets.cfg"
     text = demo_presets(preset.read_text()).replace('custom_features="gangnam_demo"', 'custom_features="year_one_demo"')
@@ -82,9 +86,11 @@ def build(args):
         if platform == "macOS":
             subprocess.run(["ditto", "-x", "-k", raw, files], check=True)
             app, = files.glob("*.app")
-            subprocess.run(["codesign", "--force", "--deep", "--sign", "-", app], check=True)
+            verify = ["codesign", "--verify", "--deep", "--strict", app]
+            if subprocess.run(verify, capture_output=True).returncode:
+                subprocess.run(["codesign", "--force", "--sign", "-", "--options", "runtime", app], check=True)
             subprocess.run(["codesign", "--verify", "--deep", "--strict", app], check=True)
-            subprocess.run(["ditto", "-c", "-k", "--keepParent", app, package], check=True)
+            subprocess.run(["ditto", "-c", "-k", "--sequesterRsrc", "--keepParent", app, package], check=True)
             pack, = (app / "Contents/Resources").glob("*.pck")
         else:
             pack = raw.with_suffix(".pck")
