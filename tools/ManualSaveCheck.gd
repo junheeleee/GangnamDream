@@ -5108,6 +5108,17 @@ func _spawn_full_story_fixture(loaded: bool = false) -> bool:
 	add_child(_story)
 	await get_tree().process_frame
 	await get_tree().process_frame
+	# The save probe drives methods directly. Wait for the first frame on which
+	# the production reader can act, including a month-card handoff.
+	var deadline := Time.get_ticks_msec() + 3000
+	while is_instance_valid(_story) and Time.get_ticks_msec() < deadline:
+		if not SceneTransition.card_blocks_input() and not _story._first_paragraph_waiting_for_cover:
+			break
+		await get_tree().process_frame
+	if is_instance_valid(_story) and (SceneTransition.card_blocks_input() or _story._first_paragraph_waiting_for_cover):
+		_fail("full story card did not release the reader before save W%d %s alpha=%.3f" % [
+			GameState.turn, _story._current.get("id", ""), SceneTransition._transition_alpha])
+		return false
 	if not is_instance_valid(_story) or (_story.get("_current") as Dictionary).is_empty():
 		_fail("full story production handoff did not load its actual scene")
 		return false
