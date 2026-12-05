@@ -39,7 +39,7 @@ func _run() -> void:
 				if caption.modulate.a < 0.95:
 					_fail("unreadable caption during hold")
 					return
-				await get_tree().create_timer(1.9).timeout
+				await get_tree().create_timer(2.35).timeout
 			elif i == 2:
 				if caption.modulate.a != 1.0:
 					_fail("reduced motion starts transparent")
@@ -59,6 +59,10 @@ func _run() -> void:
 				press.pressed = false
 				Input.parse_input_event(press)
 				await get_tree().process_frame
+				if not is_instance_valid(story._time_card) or story._typing or story._story_transition_snapshot.visible:
+					_fail("destination was not prepared under its fading cover: " + id)
+					return
+				await get_tree().create_timer(0.55).timeout
 			if is_instance_valid(story._time_card) or story._current.id != id or story._para_index != 0:
 				_fail("skip/timeout failed to reveal exactly first paragraph: " + id)
 				return

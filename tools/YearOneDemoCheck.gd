@@ -18,6 +18,8 @@ func _prepare_contract() -> bool:
 	return true
 
 func _drive_main(main: Node) -> bool:
+	if SceneTransition.card_blocks_input():
+		return false
 	var card := main.get_node_or_null("YearOneReading")
 	if not is_instance_valid(card) or not card.get_meta("year_close", false) or card.advance.disabled:
 		return await super(main)

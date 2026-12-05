@@ -24,6 +24,26 @@ var _playtest_marker_context := "default"
 var _tween: Tween
 var _transition_alpha: float = 0.0
 var _black_cut := false
+var _card_handoff := false
+
+## A full-screen reading has finished. Keep its black boundary across deferred
+## week routing and scene replacement until the actual destination is ready.
+func cover_card_exit() -> void:
+	if _tween:
+		_tween.kill()
+	_card_handoff = true
+	_black_cut = true
+	_overlay.mouse_filter = Control.MOUSE_FILTER_STOP
+	_set_transition_alpha(1.0)
+
+
+func card_blocks_input() -> bool:
+	return _card_handoff and _transition_alpha > 0.0
+
+
+func _input(_event: InputEvent) -> void:
+	if card_blocks_input():
+		get_viewport().set_input_as_handled()
 
 const FADE_TIME := 0.35
 const PLAYTEST_MARKER_CONTEXT_DEFAULT := "default"
@@ -167,6 +187,9 @@ func _refresh_playtest_marker() -> void:
 
 # 씬 전환: 페이드아웃 → 씬 변경
 func go(scene_path: String, black_cut: bool = false, fade_seconds: float = -1.0):
+	if _card_handoff:
+		go_covered(scene_path)
+		return
 	_black_cut = black_cut or scene_path == "res://scenes/StoryMode.tscn"
 	if _tween:
 		_tween.kill()
@@ -196,11 +219,23 @@ func fade_in(black_cut: bool = false):
 	if _tween:
 		_tween.kill()
 	_set_transition_alpha(1.0)
-	_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var duration := _fade_time_for_state()
+	if _card_handoff:
+		if bool(SaveManager.get_setting("reduce_motion", false)):
+			_set_transition_alpha(0.0)
+			_card_handoff = false
+			_black_cut = false
+			_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			return
+		duration = 0.45
+	else:
+		_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_tween = create_tween()
-	_tween.tween_method(_set_transition_alpha, 1.0, 0.0, _fade_time_for_state())
+	_tween.tween_method(_set_transition_alpha, 1.0, 0.0, duration)
 	_tween.tween_callback(func():
 		_texture_layer.visible = false
+		_card_handoff = false
+		_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_black_cut = false
 	)
 

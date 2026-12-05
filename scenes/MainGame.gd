@@ -984,6 +984,8 @@ func _confirm_full_story_month_cash(closing_turn: int) -> void:
 		var title := LocaleManager.ui("1년차 끝", "End of year one")
 		var missed := LocaleManager.ui("알 수 없는 번호 · 부재중 전화 1통", "Unknown number · 1 missed call")
 		card.present(title + "\n\n" + missed)
+		SceneTransition.cover_card_exit()
+		SceneTransition.fade_in(true)
 		await card.finished
 	if not _full_story_ack_month_cash(closing_turn):
 		_full_story_month_cash_ack_failed = true
@@ -991,6 +993,7 @@ func _confirm_full_story_month_cash(closing_turn: int) -> void:
 		if not pending.is_empty():
 			_show_month_summary(pending)
 		return
+	SceneTransition.cover_card_exit()
 	_full_story_month_cash_ack_failed = false
 	_pending_month_summary = false
 	_close_modal(false, false)
@@ -7074,6 +7077,7 @@ func _begin_month_story_and_render():
 			var reading := preload("res://systems/YearOneReadings.gd").show_month(self, month_index)
 			SceneTransition.fade_in()
 			await reading.finished
+			SceneTransition.cover_card_exit()
 			FULL_STORY_FLOW.finish_quiet_reading(month_index)
 	if _full_story_route_week():
 		return
@@ -7128,6 +7132,7 @@ func _go_story_mode(event_ids: Array, keep_cover: bool = false):
 			invitation.present(first_event_id, options)
 			SceneTransition.fade_in()
 			first_event_id = await invitation.selected
+			SceneTransition.cover_card_exit()
 			event_ids = event_ids.duplicate()
 			event_ids[0] = first_event_id
 		if GameState.turn == 6 and not FULL_STORY_FLOW.read_quiet_month(2):
@@ -7137,6 +7142,7 @@ func _go_story_mode(event_ids: Array, keep_cover: bool = false):
 			var prelude := preload("res://systems/YearOneReadings.gd").show_month(self, 2)
 			SceneTransition.fade_in()
 			await prelude.finished
+			SceneTransition.cover_card_exit()
 			FULL_STORY_FLOW.finish_quiet_reading(2)
 	# 콜드오픈은 같은 첫 주의 챕터 카드까지 이어져야 한다. 그 한 번을 제외하면
 	# 데모도 정식 구간과 똑같이 한 주에 하나의 독립 서사 뿌리만 허용한다.

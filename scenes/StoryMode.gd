@@ -3333,6 +3333,8 @@ func _capture_story_transition_snapshot() -> bool:
 	return true
 
 func _begin_story_scene_transition(mode: String) -> void:
+	if is_instance_valid(_time_card):
+		return
 	var normalized := _normalized_story_scene_transition(mode)
 	if normalized in ["none", "same_location", "remote"]:
 		_story_scene_transition_active = false
@@ -5325,10 +5327,10 @@ func _load_next_event():
 	]:
 		_capture_first_bill_replay_snapshot()
 	# Resuming a saved paragraph/result must not repeat its time jump.
-	if not restoring_current_event and not _read_only_replay:
+	if _is_chapter_card or (not restoring_current_event and not _read_only_replay):
 		var titles: Dictionary = TIME_CARDS.data.get(event_id, {})
 		var caption := str(titles.get(LocaleManager.language, ""))
-		if not caption.is_empty():
+		if _is_chapter_card or not caption.is_empty():
 			var card := preload("res://scenes/fx/PrologueTimeCard.gd").new()
 			_time_card = card
 			var line := Label.new()
@@ -5336,14 +5338,31 @@ func _load_next_event():
 			_register_story_font(line, "font_size", 32)
 			_apply_font(line)
 			add_child(card)
-			card.finished.connect(_reveal_after_time_card, CONNECT_ONE_SHOT)
+			card.revealing.connect(_prepare_card_destination, CONNECT_ONE_SHOT)
+			card.finished.connect(_finish_card_reveal, CONNECT_ONE_SHOT)
 			card.present(line, _living_reduced_motion())
+			if caption.is_empty():
+				card.finish()
 			return
-	_reveal_after_time_card()
+	_render_story_entry()
 
 
-func _reveal_after_time_card() -> void:
+func _prepare_card_destination() -> void:
+	_finish_story_scene_transition()
+	_current_transition_mode = "none"
+	_typing = false
+	_continue_hint.hide()
+	_body_lbl.text = ""
+	_render_story_entry()
+
+
+func _finish_card_reveal() -> void:
 	_time_card = null
+	if not _is_chapter_card and not _paragraphs.is_empty():
+		_start_typing(_paragraphs[_para_index])
+
+
+func _render_story_entry() -> void:
 	var event_id := str(_current.get("id", ""))
 	_render_current()
 	if not _pending_restore_context.is_empty():
@@ -6599,7 +6618,8 @@ func _render_current():
 			or (not bool(audio_contract.get("sequence_mix", false)) and not _full_w19_reunion \
 				and str(_current.get("id", "")) not in [W57_FATHER_MEDICATION, W216_REVIEW, W220_CONSENT_RECEIPT, W227_FILING, W230_CAFE, W235_NOTICE, W237_RECORD, W238_REMAINING, W239_FATHER_ALIVE, W239_FATHER_PASSED, W240_GENERAL_SACRIFICE, W240_GENERAL_OUTBOUND]):
 		_play_current_paragraph_audio(_story_source_paragraph_index(_para_index))
-	_start_typing(_paragraphs[0])
+	if not is_instance_valid(_time_card):
+		_start_typing(_paragraphs[0])
 
 func _play_current_paragraph_audio(paragraph_index: int) -> void:
 	var event_id := str(_current.get("id", ""))
@@ -9300,7 +9320,7 @@ func _start_typing(full_text: String, live_advance: bool = false):
 	_sync_wedding_lights_out(true)
 
 func _process(delta):
-	if is_instance_valid(_time_card):
+	if is_instance_valid(_time_card) or SceneTransition.card_blocks_input():
 		return
 	_refresh_auto_button()
 	_refresh_dialogue_log_button()
@@ -9410,7 +9430,7 @@ func _process_advance_hold(delta: float) -> void:
 
 # ── 입력: 클릭하여 진행 ───────────────────────────────────────
 func _on_advance():
-	if is_instance_valid(_time_card):
+	if is_instance_valid(_time_card) or SceneTransition.card_blocks_input():
 		return
 	# A fresh confirmation may skip the ending pause. Its timer never leaves the scene.
 	_scene_end_remaining = 0.0
@@ -9503,6 +9523,9 @@ func _hands_on_text(key: String) -> String:
 
 
 func _input(event: InputEvent) -> void:
+	if SceneTransition.card_blocks_input():
+		get_viewport().set_input_as_handled()
+		return
 	# Intercept confirmation before the focused keypad button or writing surface
 	# owns it. Consume its release too, even if completing reveals choices.
 	var primary := event.is_action("ui_accept")
