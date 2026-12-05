@@ -341,6 +341,9 @@ func _drive_product_run() -> void:
 
 
 func _drive_story(story: Node) -> void:
+	if is_instance_valid(story.get("_time_card")):
+		await _send_key(KEY_ENTER)
+		return
 	if not _require_active_week(int(GameState.turn)):
 		return
 	var current_raw: Variant = story.get("_current")

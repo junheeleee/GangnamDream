@@ -3647,6 +3647,7 @@
         "scenes/MainGame.gd",
         "playtests/order124/StoryChoiceM1M6Playtest.gd",
         "tools/run_hanbit_calendar.py",
+        "tools/FullGameRuntimeTrace.gd",
         "tools/HanbitCalendarReplay.*"
       ]
     },
@@ -4040,6 +4041,7 @@
     },
     {
       "tool": "tools/ManualSaveCheck.tscn",
+      "pre_autoload_qa": true,
       "godot": true,
       "why": "10슬롯·결과 재개·월초 once·기존 full8/12·정상 fresh full의 장면/직접 경마/자동 정산·저장 실패·연말/종결 경계·본편 첫 월급/데모/V2 보존",
       "paths": [
