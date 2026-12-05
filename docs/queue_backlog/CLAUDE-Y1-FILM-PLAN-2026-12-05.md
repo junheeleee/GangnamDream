@@ -143,3 +143,81 @@ M10 `arc_y1_new_room_first_month`는 편성돼 있으나(`MainGame` W37) 고시�
 6. **`health_sleep_debt` 배경 결함.** 병원 복도를 원고 장소(현재 집 아침)로 바꾼다.
 7. **재측정.** 3정책 W1~W48에서 월별 장면 수·모형 분, 인물 첫/두 번째 등장 간격, 1년 총 모형 분을 [준비도 보고서](../queue_archive/DEMO-Y1-READINESS.md) 형식으로 다시 낸다.
 8. **하지 말 것.** 데모 종료 지점(W24 → W48) 변경과 RC 빌드는 재측정을 Claude가 판정한 뒤에 한다. 사건 본문(`content/events*/`)의 문장 수정이 필요하면 DEMO_FIXLOG에 "Claude 원고 필요"로 남긴다.
+
+## 9. 재측정 판독과 Claude 몫 처리 (Claude, 12-05)
+
+[재측정 보고서](../queue_archive/DEMO-Y1-FILM-REMEASURE-2026-12-05.md)를 읽었다. 재회 간격은 고쳐졌다. 현수 3주, 다은 3~4주, 지연 2~4주다. 쉼표 다섯 편과 W48 결산·끝 카드도 세 정책에서 모두 관측됐다. 다만 M09~M11은 여전히 1~3분이다. 그 자리를 채울 10장면이 CJK 원고 대기로 꺼져 있었기 때문이다. 이번 Claude 작업으로 그 대기를 푼다.
+
+### 9-1. 10장면 CJK 원고 — 완료
+
+§7의 10장면을 JA·ZH-CN·ZH-TW로 옮겨 각 오버레이 파일 끝에 넣었다. 86잎 × 3언어 = 258건의 원문 결속 접수(`full_game_localization.json`)도 기록했다. 사건 행은 아직 `min_turn 9999`이고 `author_only`다. **활성화(원장 제외·진입 계약)는 Codex 몫이다.**
+
+활성화 전에 원문 두 곳을 고쳤다(5언어).
+- `arc_y1_jaehyuk_open_door`: 첫 만남(W29~30)에서 W45~46까지는 15~17주다. ‘반년’을 ‘몇 달’로 바꿨다. 편성이 바뀌어도 틀리지 않게 하려는 것이다.
+- `arc_y1_relationship_reentry_none`: ‘새 방’과 ‘이사한 방은 괜찮다’를 주거 중립으로 바꿨다(‘방에는’, ‘나는 그럭저럭 괜찮다’). 고시원 잔류 판에서도 열 수 있다.
+
+**Codex 조건 배선 확인 사항**
+- `arc_y1_hyunsu_relationship_reentry`와 `arc_y1_close_hyunsu_call`은 고시원을 떠난 판에서만 연다. 각각 ‘새 방 첫 월세’와 ‘형 방 비니까’를 전제한다. 잔류 판에서는 M09 재진입으로 다은·지연 판이나 `_none`을 쓰고, 연말에는 기존 `arc_year1_close`를 쓴다.
+- 빠른 문 4종은 W45~46에 하나만 연다(§7 절정 재정의). 세 약속이 한 주에 겹친다는 문장이 모든 판에 있다. 따라서 상철·재혁의 첫 만남 영수증이 없는 판에서는 해당 문을 열지 않는다. 그런 판은 `arc_y1_current_route_open_door` 또는 `_none`으로 보낸다.
+
+### 9-2. W47 첫 선 회수 — 경로별 판정
+
+| 1월 선택과 8주 처리 | W47 | 시간 문구 |
+|---|---|---|
+| 수락 후 150만원 반환 | `callback_escaped_dirty_money_echo` | 특정 경과 없음. 그대로 둔다 |
+| 수락 후 거래 지속 | `callback_crossed_line_early_echo` | ‘초반 어느 순간’. 그대로 둔다 |
+| 처음부터 거절 | **신규 `callback_refused_first_line_year_end`**(아래 원고) | 1월 넷째 주 문자 ↔ 12월 셋째 주 전화. ‘열 달 넘게’ |
+
+`callback_escaped_dirty_trace`(경찰 전화, W20+ 무작위)의 ‘넉 달’은 5언어 모두 ‘몇 달’로 바꿨다. 어느 주에 열려도 맞는다. 계좌 정지 통지는 새로 쓰지 않는다. 반환 경로는 이미 위 회수와 경찰 전화가 맡는다. 세 번째 청구는 1년차 절정의 밀도를 넘는다.
+
+**신규 사건 원고 — 거절 경로 W47 `callback_refused_first_line_year_end`**
+
+- 조건: `arc_temptation_01` 선택 0(차단) 기록, W47 고정, 1회. 새 플래그는 없다. 표현층이고 수치가 없다. 세 선택 모두 같은 다음 주로 합류한다.
+- 배경: `current_housing`. 초상: `player_tired`. 범주는 story다.
+- 2월 `arc_temptation_clean`의 마지막 문장 "모집책 번호는 차단 목록 맨 아래 그대로 있었다"를 회수한다.
+
+| 잎 | KO | EN |
+|---|---|---|
+| title | 차단 목록 맨 아래 | Bottom of the Block List |
+| description | 12월 셋째 주 목요일 오후, 모르는 번호로 전화가 왔다. “경찰청 사이버수사대입니다. 올해 1월에 받으신 문자 건으로 연락드렸습니다.”<br><br>수사관은 날짜부터 읽었다. 1월 넷째 주 새벽 2시 12분, 통장과 체크카드를 한 달 빌려주면 200만원을 준다는 문자. “그 번호로 문자를 받은 분이 이백 명이 넘습니다. 답장한 분은 마흔한 명이고요.”<br><br>{name}은 통화를 켜 둔 채 차단 목록을 열었다. 맨 아래에 그 번호가 열 달 넘게 그대로 있었다. 그 밑으로는 아무것도 늘지 않았다. | On a Thursday afternoon in the third week of December, an unknown number called. "This is the National Police Agency's cyber investigation unit. I'm calling about a text you received this January."<br><br>The investigator read the date first: the fourth week of January, 2:12 a.m. A message offering 2 million won to borrow a bank book and debit card for a month. "More than two hundred people received texts from that number. Forty-one replied."<br><br>With the call still open, {name} opened his block list. At the bottom, that number had sat untouched for more than ten months. Nothing had been added beneath it. |
+| c0 | “진술이 필요하면 직접 가겠습니다.” | "If you need a statement, I'll come in person." |
+| r0 | 수사관은 토요일 오전 열 시를 잡았다. {name}은 그날 오전 일정을 비우고, 작업복 대신 셔츠를 입고 경찰서에 갔다. 진술서는 세 장이었고, 마지막 칸에 그는 ‘답장하지 않음’이라고 썼다.<br><br>나오는 길, 복도 의자에 또래 남자가 서류 봉투를 무릎에 얹고 앉아 있었다. {name}은 그 앞을 지나며 봉투 쪽을 보지 않았다. | The investigator set ten o'clock on Saturday morning. {name} cleared that morning and went to the station in a collared shirt instead of work clothes. The statement ran three pages. In the last box, he wrote: "Did not reply."<br><br>On the way out, a man about his age sat on a hallway bench with a document envelope on his knees. {name} walked past without looking at it. |
+| c1 | “그 문자에는 답장하지 않았습니다.” 그 말만 하고 통화를 끝낸다 | Say only, "I didn't reply to that text," and end the call |
+| r1 | “네, 기록에도 그렇게 돼 있습니다.” 수사관의 대답은 확인 도장처럼 짧았다. 통화 시간은 1분 40초였다.<br><br>{name}은 휴대폰을 내려놓고 수첩 앞쪽을 넘겼다. 1월 월세 메모 옆에 새벽 근무 시각들이 줄지어 적혀 있었다. 맨 위의 04:20은 펜으로 두 번 눌러 쓴 자국이었다. | "Yes, that matches our records." The investigator's answer was as short as a confirmation stamp. The call lasted one minute and forty seconds.<br><br>{name} set down the phone and turned to the front of his notebook. Beside January's rent memo, the early-morning shift times ran in a column. The 04:20 at the top had been pressed in twice. |
+| c2 | 통장을 넘긴 사람들은 어떻게 되는지 묻는다 | Ask what happens to the people who handed over their accounts |
+| r2 | 수사관은 잠깐 말을 고르고 답했다. “명의를 넘긴 분들도 대부분 입건됩니다. 돈을 받은 분도, 끝내 못 받은 분도요.”<br><br>{name}은 더 묻지 않았다. 전화를 끊고 나서도 ‘끝내 못 받은 분’이라는 말이 오래 남았다. 열 달 전 새벽, 그 문자 아래 커서가 깜박이던 몇 초가 떠올랐다. | The investigator chose his words for a moment. "Most of the people who lent their names get booked too. The ones who got paid, and the ones who never did."<br><br>{name} didn't ask anything more. Long after the call ended, "the ones who never did" stayed with him. He remembered the few seconds, ten months ago, when the cursor had blinked beneath that message. |
+
+| 잎 | JA | ZH-CN | ZH-TW |
+|---|---|---|---|
+| title | ブロックリストのいちばん下 | 拉黑名单最底下 | 封鎖名單最底下 |
+| description | 12月第三週の木曜日の午後、知らない番号から電話がかかってきた。「警察庁サイバー捜査隊です。今年の1月に受け取られたメッセージの件でご連絡しました」<br><br>捜査官はまず日付を読み上げた。1月第四週の午前2時12分。通帳とデビットカードを一か月貸せば200万ウォン渡すというメッセージ。「その番号からメッセージを受け取った方は二百人を超えます。返信した方は四十一人です」<br><br>{name}は通話をつないだまま、ブロックリストを開いた。いちばん下に、あの番号が十か月以上そのまま残っていた。その下には、何も増えていなかった。 | 12月第三周的星期四下午，一个陌生号码打来电话。“这里是警察厅网络犯罪调查队。就您今年1月收到的短信，跟您联系一下。”<br><br>调查员先念了日期：1月第四周，凌晨2点12分。一条短信说，把存折和借记卡借出一个月，就给200万韩元。“从那个号码收到短信的人超过两百个。回复的有四十一个。”<br><br>{name}没挂电话，打开了拉黑名单。最底下，那个号码原封不动地待了十个多月。它下面，什么也没再多出来。 | 12月第三週的星期四下午，一個陌生號碼打來。「這裡是警察廳網路犯罪調查隊。關於您今年1月收到的簡訊，跟您聯絡一下。」<br><br>調查員先唸出日期：1月第四週，凌晨2點12分。一則簡訊說，把存摺和金融卡借出一個月，就給200萬韓元。「從那個號碼收到簡訊的人超過兩百個。回覆的有四十一個。」<br><br>{name}沒掛電話，打開了封鎖名單。最底下，那個號碼原封不動地待了十個多月。它下面，什麼也沒再多出來。 |
+| c0 | 「供述が必要なら、直接伺います」 | “如果需要陈述，我亲自过去。” | 「如果需要陳述，我親自過去。」 |
+| r0 | 捜査官は土曜日の午前十時を指定した。{name}はその日の午前の予定を空け、作業着ではなくシャツを着て警察署へ行った。供述書は三枚で、最後の欄に彼は「返信せず」と書いた。<br><br>帰り際、廊下の椅子に同年代の男が書類封筒を膝に載せて座っていた。{name}はその前を通り過ぎ、封筒のほうは見なかった。 | 调查员定在星期六上午十点。{name}空出那天上午，没穿工作服，换了件衬衫去了警察局。陈述书有三页，最后一栏他写下：“未回复”。<br><br>出来的路上，走廊长椅上坐着一个和他差不多年纪的男人，膝上放着一个文件袋。{name}从他面前走过，没往文件袋那边看。 | 調查員約在星期六上午十點。{name}空出那天上午，沒穿工作服，換了件襯衫去了警察局。陳述書有三頁，最後一欄他寫下：「未回覆」。<br><br>出來的路上，走廊長椅上坐著一個跟他差不多年紀的男人，膝上放著一個文件袋。{name}從他面前走過，沒往文件袋那邊看。 |
+| c1 | 「あのメッセージには返信していません」とだけ言って、電話を終える | 只说一句“那条短信我没回”，就结束通话 | 只說一句「那則簡訊我沒回」，就結束通話 |
+| r1 | 「はい、記録でもそうなっています」捜査官の返事は、確認の判のように短かった。通話時間は1分40秒だった。<br><br>{name}は携帯を置き、手帳の前のほうのページをめくった。1月の家賃メモの横に、明け方の勤務時刻が縦に並んでいた。いちばん上の04:20は、ペンで二度なぞった跡だった。 | “是的，记录上也是这样。”调查员的回答短得像一枚确认章。通话时长1分钟40秒。<br><br>{name}放下手机，翻开笔记本前面几页。1月的月租备忘旁边，凌晨上班的时间一行行排着。最上面的04:20，是用笔描过两遍的痕迹。 | 「是的，紀錄上也是這樣。」調查員的回答短得像一枚確認章。通話時長1分鐘40秒。<br><br>{name}放下手機，翻開筆記本前面幾頁。1月的月租備忘旁邊，凌晨上班的時間一行行排著。最上面的04:20，是用筆描過兩遍的痕跡。 |
+| c2 | 口座を渡した人たちはどうなるのかと尋ねる | 问那些交出账户的人会怎么样 | 問那些交出帳戶的人會怎麼樣 |
+| r2 | 捜査官は少し言葉を選んでから答えた。「名義を渡した方も、ほとんどが立件されます。お金を受け取った方も、結局受け取れなかった方も」<br><br>{name}はそれ以上聞かなかった。電話を切ったあとも、「結局受け取れなかった方」という言葉が長く残った。十か月前の明け方、あのメッセージの下でカーソルが点滅していた数秒を思い出した。 | 调查员斟酌了一下措辞。“出借名义的人，大多也会被立案。拿到钱的，最后没拿到钱的，都一样。”<br><br>{name}没再问。挂断电话后，“最后没拿到钱的”这句话在他心里留了很久。他想起十个月前的那个凌晨，那条短信下面光标闪烁的几秒钟。 | 調查員斟酌了一下用詞。「出借名義的人，大多也會被立案。拿到錢的，最後沒拿到錢的，都一樣。」<br><br>{name}沒再問。掛斷電話後，「最後沒拿到錢的」這句話在他心裡留了很久。他想起十個月前的那個凌晨，那則簡訊下方游標閃爍的幾秒鐘。 |
+
+`<br><br>`는 문단 구분(`\n\n`)이다. 번역 감사가 수량·단위를 다시 요구하면 의미를 바꾸지 말고 표기만 맞춘다. 넣은 뒤 원문 결속 접수는 Claude가 기록한다.
+
+### 9-3. 쉼표 M02·M07 미관측 — 판정
+
+2월 정류장은 10월 의자와 11월 붕어빵 트럭이 회수하는 씨앗이다. 1년차를 한 편의 영화로 묶는 모티프라서 **본편에서도 M02를 보장한다.** 7월 우산은 독립 장면이므로 빈 주가 없으면 생략해도 된다.
+
+1. **보장(권고):** 본편 2월에 빈 주가 없으면 정류장 읽기를 그달 비결정 장면 하나 앞에 프렐류드로 붙인다(예: W6 `arc_intro_03_sns` 직전). 월·선택 장부에 효과를 쓰지 않는 기존 계약을 그대로 쓴다.
+2. **안전망(필수):** 저장 호환 등으로 M02를 못 읽은 판에는 M10·M11의 회수 문장을 아래로 바꿔 보인다. 나머지 문장은 같다.
+
+| 잎 | KO | EN | JA | ZH-CN | ZH-TW |
+|---|---|---|---|---|---|
+| M10 대체(“겨울에는 젖어서…” 자리) | 늘 서서 기다리던 정류장이었다. | He had always waited standing at this stop. | いつも立って待っていた停留所だった。 | 以前在这站，他总是站着等。 | 以前在這站，他總是站著等。 |
+| M11 대체(“2월에 봤던 그 트럭…” 자리) | 겨울이면 이 자리에 서는 트럭이었다. | The one that parked there every winter. | 冬になるとこの場所に止まるトラックだった。 | 是每到冬天就停在这里的那一辆。 | 是每到冬天就停在這裡的那一輛。 |
+
+### 9-4. 다음 순서
+
+1. Codex: 10장면 활성화(원장 제외·진입 계약·§9-1 조건), 신규 거절 회수 사건 배선, M02 보장·안전망.
+2. Codex: 3정책 W1~W48 재측정(같은 보고서 형식). 이번에는 M09~M11 분과 빠른 문 4종의 정책별 도달을 본다.
+3. Claude: 재측정을 판정한다. 통과하면 체험판 종료 W24 → W48과 RC를 허가하고, 신규 사건의 CJK 접수를 기록한다.
+
+### 9-5. 작업 중 발견 — 전 게임 시간 문구
+
+회수(callback) 약 70개가 ‘두 달 전이다’, ‘석 달 전이다’를 첫 문장으로 고정한다. 정작 조건은 `min_turn` 이후 무작위다. W47처럼 늦게 열리면 경과가 틀린다. 1년차 범위에서 실제 도달하는 것부터 고친다. 이번에는 W47 경찰 전화 1건을 고쳤다. 나머지는 `POST_LAUNCH_NOTES`가 아니라 출시 전 정합 묶음으로 다룬다. 방법은 두 가지다. ① 경과를 ‘그때’로 중립화한다. ② 실제 경과로 렌더링한다. 원문 정리(①)는 Claude, 렌더링(②)이 필요하면 Codex가 맡는다. 다음 글 다듬기 배치에서 도달 빈도순으로 처리한다.

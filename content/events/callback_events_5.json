@@ -580,7 +580,7 @@
     "id": "callback_escaped_dirty_trace",
     "title": "경찰 전화",
     "background": "current_housing",
-  "description": "대포통장에 손댔다가 빠져나온 지 넉 달이 됐다.\n오늘 모르는 번호로 전화가 왔다.\n\"안녕하세요, 경찰청 사이버수사대입니다.\n몇 가지 여쭤볼 것이 있어서요.\"",
+  "description": "대포통장에 손댔다가 빠져나온 지 몇 달이 지났다.\n오늘 모르는 번호로 전화가 왔다.\n\"안녕하세요, 경찰청 사이버수사대입니다.\n몇 가지 여쭤볼 것이 있어서요.\"",
     "category": "social",
     "rarity": "rare",
     "weight": 0.8,

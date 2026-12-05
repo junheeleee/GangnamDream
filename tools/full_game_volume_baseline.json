@@ -2488,8 +2488,8 @@
     "content/meta/story_map.json": "f7d20429163686edf2541da0ffadb3a7f3f0c802cf54673da0553634b6eb2b25",
     "content/meta/story_rules.json": "4d080a951f532ed332506a62ff4e1fd4fa09b253a11586652c21606a8814476d",
     "content/meta/year5_reference_routes.json": "07c814ea5ea3b7c82157b1aaa3a5bdf15ef251cbb1b2ceda902d1ccc54b3442a",
-    "graph:en_mapped_immediate": "fb1ab10be434a1e587a293424c7a922ef1bae9f3b228a28a8b0f1ad6581dfa5b",
-    "graph:ko_mapped_immediate": "2a952da5bf166c3bbdc79126c319dfad84f82d5101e29fdf20222043e5ea406f",
+    "graph:en_mapped_immediate": "31961963bc4331fdcd05b07f547cc37a20ea0b59f01a772a6f5363bcf78989b5",
+    "graph:ko_mapped_immediate": "9a597ecf0079493990821dc2b138a2d137f0daebce009185821bc67a533ef473",
     "lifecycle:product_event_ids": "3cca5731c8c0d87b5f2b481c611a22c2c7146cd4edb0d943c70529704903649a",
     "story_map:root_refs": "a799e99ca5d15098ccf100aa8d9dde8a138c03f7bac032c3f78aca11c7c1e552"
   }
