@@ -5332,6 +5332,11 @@ func _load_next_event():
 		var titles: Dictionary = TIME_CARDS.data.get(event_id, {})
 		var caption := str(titles.get(LocaleManager.language, ""))
 		if _is_chapter_card or not caption.is_empty():
+			if event_id == "story_flashforward":
+				# The future opens in silence. The hub may already be playing
+				# the present-day home and winter street underneath this cover.
+				BGMPlayer.clear_ambience_immediate()
+				BGMPlayer.enter_ambient_bed(0.0)
 			var card := preload("res://scenes/fx/PrologueTimeCard.gd").new()
 			_time_card = card
 			var line := Label.new()

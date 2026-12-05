@@ -8,14 +8,24 @@ func _ready() -> void:
 
 func _run() -> void:
 	GameState.start_new_game()
+	BGMPlayer.update_idle_ambience()
 	var original_tint: float = GameState.moral_tint
 	GameState.pending_story_queue = ["story_flashforward"]
 	var packed := load("res://scenes/StoryMode.tscn") as PackedScene
 	_story = packed.instantiate()
 	get_tree().root.add_child(_story)
 	await get_tree().process_frame
+	if not is_instance_valid(_story.get("_time_card")) or BGMPlayer._ambience_player.playing \
+			or BGMPlayer._human_ambience_player.playing or BGMPlayer._season_player.playing:
+		_fail("future time card inherited present-day sound")
+		return
 	await _wait_for_time_card()
 	await get_tree().create_timer(0.25).timeout
+
+	if BGMPlayer._current_ambience_key != "apartment" or not BGMPlayer._ambience_player.playing \
+			or BGMPlayer._human_ambience_player.playing or BGMPlayer._season_player.playing:
+		_fail("first interior did not open with its room tone alone")
+		return
 
 	var current: Dictionary = _story.get("_current")
 	var direction: Dictionary = _story.get("_direction")
