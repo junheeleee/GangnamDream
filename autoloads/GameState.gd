@@ -37,6 +37,8 @@ const LEGACY_FATHER_REASON_FLAG := "father_mentally_updated"
 
 func is_demo_build() -> bool:
 	# Export preset feature가 정본이다. 명시적 인자는 에디터/CI 게이트에서만 사용한다.
+	if preload("res://systems/BuildFlavor.gd").is_year_one_demo():
+		return false
 	return OS.has_feature(DEMO_FEATURE) or OS.get_cmdline_user_args().has(DEMO_TEST_ARG)
 
 func has_reached_demo_limit() -> bool:

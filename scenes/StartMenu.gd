@@ -530,6 +530,8 @@ func _build_ui():
 	column.add_child(spacer)
 
 	var latest_slot := _latest_save_slot()
+	if latest_slot >= 0 and BuildFlavorScript.is_year_one_demo() and SaveManager.get_save_info(latest_slot).get("year_one_finished", false):
+		latest_slot = -1
 	if latest_slot >= 0:
 		var latest: Dictionary = SaveManager.get_save_info(latest_slot)
 		var resume := Label.new()
@@ -2046,7 +2048,9 @@ func _do_start_run():
 func _initialize_new_run_state(core_loop_v2_test: bool) -> void:
 	SaveManager.clear_loaded_resume_context()
 	GameState.start_new_game(_tr("김민준", "Kim Minjun"), "지방_상경", "none", "백수", "자유런", "현실")
-	if core_loop_v2_test:
+	if BuildFlavorScript.is_year_one_demo():
+		FullStoryFlowScript.initialize_fresh_run()
+	elif core_loop_v2_test:
 		DemoCoreLoopV2Script.initialize_for_run(true)
 	else:
 		# Only this pristine new-story ingress issues the full owner. Loaded

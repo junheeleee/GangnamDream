@@ -76,10 +76,10 @@ func is_supported(lang: String) -> bool:
 	return normalized in SUPPORTED_LANGUAGES or ModLoader.has_language_pack(normalized)
 
 func is_shipping_language(lang: String) -> bool:
-	return normalize_language(lang) in SHIPPING_LANGUAGES
+	return normalize_language(lang) in (SUPPORTED_LANGUAGES if BUILD_FLAVOR.is_year_one_demo() else SHIPPING_LANGUAGES)
 
 func get_selectable_languages() -> Array[String]:
-	var result: Array[String] = SHIPPING_LANGUAGES.duplicate()
+	var result: Array[String] = SUPPORTED_LANGUAGES.duplicate() if BUILD_FLAVOR.is_year_one_demo() else SHIPPING_LANGUAGES.duplicate()
 	for code in ModLoader.discover_language_codes():
 		if code not in result:
 			result.append(code)
@@ -213,7 +213,7 @@ func is_korean() -> bool:
 func full_story_slot_display_label(info: Dictionary) -> String:
 	var saved := str(info.get("label", "")).strip_edges()
 	if language not in ["ja", "zh-CN", "zh-TW"] or saved.is_empty() \
-			or BUILD_FLAVOR.build_flavor_id() != "full" \
+			or (BUILD_FLAVOR.build_flavor_id() != "full" and not BUILD_FLAVOR.is_year_one_demo()) \
 			or not bool(info.get("compatible", false)) \
 			or bool(info.get("qa_fixture", false)) or bool(info.get("mod_active", false)) \
 			or int(info.get("slot", 0)) <= 0 \

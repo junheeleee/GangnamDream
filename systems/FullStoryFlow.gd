@@ -110,6 +110,8 @@ static func _last_turn_for_state(state: Dictionary) -> int:
 		PROFILE_THIRD_MONTH:
 			return THIRD_MONTH_MAX_TURN
 		PROFILE_FULL:
+			if BuildFlavorScript.is_year_one_demo():
+				return BuildFlavorScript.YEAR_ONE_WEEKS
 			return GameState.RUN_TURN_LIMIT
 	return 0
 
@@ -641,6 +643,8 @@ static func complete_turn(expected_turn: int) -> bool:
 
 
 static func _environment_allowed(profile: String = PROFILE) -> bool:
+	if BuildFlavorScript.is_year_one_demo():
+		return profile == PROFILE_FULL and not DemoCoreLoopV2Script.requested()
 	if BuildFlavorScript.build_flavor_id() != "full" \
 			or DemoCoreLoopV2Script.requested():
 		return false

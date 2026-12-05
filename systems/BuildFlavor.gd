@@ -22,18 +22,31 @@ const _PLAYTEST_DISPLAY_SETTINGS_PATH := \
 const _PLAYTEST_META_PATH := \
 	"user://gangnam_dream_v2_playtest_v1_meta.json"
 
+const YEAR_ONE_DEMO := "year_one_demo"
+const YEAR_ONE_WEEKS := 48
+const YEAR_ONE_NAMESPACE := "year_one_story_v1"
+
 const _DEMO_FEATURE := "gangnam_demo"
 const _DEMO_TEST_ARG := "--demo-build"
 const _LEGACY_SAVE_NAMESPACE := "legacy"
 const _MANUAL_SLOT_COUNT := 10
 
 
+static func is_year_one_demo() -> bool:
+	return OS.has_feature(YEAR_ONE_DEMO) or bool(ProjectSettings.get_setting(
+		"application/config/year_one_demo", false))
+
+
 static func is_core_loop_v2_playtest_build() -> bool:
+	if is_year_one_demo():
+		return false
 	return OS.has_feature(PLAYTEST_FEATURE) \
 		or OS.get_cmdline_user_args().has(PLAYTEST_TEST_ARG)
 
 
 static func build_flavor_id() -> String:
+	if is_year_one_demo():
+		return YEAR_ONE_DEMO
 	if is_core_loop_v2_playtest_build():
 		return PLAYTEST_FLAVOR_ID
 	# Preserve the pre-existing payload labels outside the playtest flavor.
@@ -44,6 +57,8 @@ static func build_flavor_id() -> String:
 
 
 static func save_namespace_id() -> String:
+	if is_year_one_demo():
+		return YEAR_ONE_NAMESPACE
 	return PLAYTEST_SAVE_NAMESPACE \
 		if is_core_loop_v2_playtest_build() else _LEGACY_SAVE_NAMESPACE
 

@@ -688,6 +688,10 @@ func _full_story_route_week() -> bool:
 		SceneTransition.fade_in()
 		return true
 	if FULL_STORY_FLOW.at_boundary():
+		if FULL_STORY_FLOW.BuildFlavorScript.is_year_one_demo():
+			# A cold load of the acknowledged closing checkpoint returns to title.
+			SceneTransition.go("res://scenes/StartMenu.tscn")
+			return true
 		# A named development checkpoint, not a retail completion/recap or a
 		# silent handoff to the rejected action board. The default stays off.
 		set_meta("_full_story_preview_boundary", GameState.turn)

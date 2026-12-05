@@ -442,6 +442,8 @@ static func development_cap_week() -> int:
 		maximum)
 
 static func requested() -> bool:
+	if preload("res://systems/BuildFlavor.gd").is_year_one_demo():
+		return false
 	if bool(GameState.core_loop_v2_state.get("enabled", false)):
 		return true
 	for raw_arg in OS.get_cmdline_user_args():

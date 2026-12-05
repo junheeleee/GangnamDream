@@ -1,0 +1,74 @@
+#!/usr/bin/env python3
+"""Play the shared W1-W48 path in five locales. --pack tests the actual exported resources."""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+import hashlib
+import os
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import tempfile
+import uuid
+import zipfile
+
+ROOT = Path(__file__).resolve().parents[1]
+DEVICES = {"ko": "pad", "en": "keyboard", "ja": "mouse", "zh-CN": "pad", "zh-TW": "keyboard"}
+HARNESS = ("YearOneDemoCheck.gd", "YearOneDemoCheck.tscn", "FullGameRuntimeTrace.gd",
+           "FullStoryPolicyRun.gd", "AudioMixClock.gd")
+
+
+def run(args):
+    evidence = args.evidence or Path(tempfile.mkdtemp(prefix="gangnam-year-one-evidence-"))
+    evidence.mkdir(exist_ok=True, parents=True)
+    evidence = evidence.resolve()
+    godot = os.environ.get("GODOT") or shutil.which("godot")
+    if not godot:
+        raise RuntimeError("GODOT executable required")
+    bootstrap = (ROOT / "tools/StoryNameplateBootstrap.gd").read_text()
+    if args.pack:
+        # Test code lives in a separate read-only overlay. No product path is replaced.
+        overlay = evidence / "year-one-tests.zip"
+        with zipfile.ZipFile(overlay, "w") as bundle:
+            for name in HARNESS:
+                bundle.write(ROOT / "tools" / name, "tools/" + name)
+        bootstrap += '\n\tif not ProjectSettings.load_resource_pack(OS.get_environment("YEAR_ONE_TEST_OVERLAY"), false):\n\t\tquit(1)\n'
+    else:
+        bootstrap += '\n\tProjectSettings.set_setting("application/config/year_one_demo", true)\n'
+    script = evidence / "year_one_bootstrap.gd"
+    script.write_text(bootstrap)
+    profiles = ROOT / "tools/full_story_policy_profiles.json"
+    profile = "diligent_s01"
+    commit = subprocess.check_output(["git", "rev-parse", args.source + "^{commit}"], cwd=ROOT, text=True).strip()
+    tree = subprocess.check_output(["git", "rev-parse", commit + "^{tree}"], cwd=ROOT, text=True).strip()
+
+    def play(locale):
+        name = "GangnamDream_StoryNameplateQA_" + uuid.uuid4().hex
+        env = dict(os.environ, STORY_NAMEPLATE_QA_NAMESPACE=name, YEAR_ONE_CHECK_LOCALE=locale,
+                   YEAR_ONE_CHECK_CONFIRM=DEVICES[locale], YEAR_ONE_TEST_OVERLAY=str(evidence / "year-one-tests.zip"))
+        options = ["--main-pack", str(args.pack.resolve())] if args.pack else ["--path", str(ROOT)]
+        logfile = evidence / (locale + "-engine.log")
+        args_game = [godot, *options, "--headless", "--fixed-fps", "60", "--log-file", logfile,
+                     "--script", script, "--scene", "res://tools/YearOneDemoCheck.tscn", "--",
+                     "--profile=" + profile, "--profiles=" + str(profiles), "--trace-output=" + str(evidence / (locale + ".jsonl")),
+                     "--candidate-commit=" + commit, "--candidate-tree=" + tree, "--candidate-dirty=false",
+                     "--profile-hash=" + hashlib.sha256(profiles.read_bytes() + b"\0" + profile.encode()).hexdigest()]
+        stdout = evidence / (locale + ".log")
+        with stdout.open("w") as stream:
+            result = subprocess.run(args_game, cwd=evidence, env=env, stdout=stream, stderr=subprocess.STDOUT, timeout=600)
+        logs = stdout.read_text() + logfile.read_text()
+        marker = f"YEAR_ONE_DEMO_CHECK_OK locale={locale} confirm={DEVICES[locale]} settled=48 opening49=0 resumed=1"
+        if result.returncode or marker not in logs or re.search(r"(?m)^(?:SCRIPT ERROR|ERROR):|Parse Error:|Compile Error:", logs):
+            raise RuntimeError(f"{locale}: see {stdout}")
+        print(marker, flush=True)
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        list(pool.map(play, DEVICES))
+    print(f"YEAR_ONE_DEMO_REPLAYS_OK locales=5 evidence={evidence}")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--pack", type=Path)
+    parser.add_argument("--evidence", type=Path)
+    parser.add_argument("--source", default="HEAD")
+    run(parser.parse_args())

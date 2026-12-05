@@ -218,6 +218,7 @@ func get_save_info(slot: int) -> Dictionary:
 		"recovered_from_backup", false))
 	var recovery_reason := str(selection.get("recovery_reason", ""))
 	var info := {
+		"year_one_finished": BUILD_FLAVOR.is_year_one_demo() and turn == BUILD_FLAVOR.YEAR_ONE_WEEKS + 1 and _year_one_checkpoint(state) == "finished",
 		"slot": slot,
 		"empty": false,
 		"version": int(parsed.get("version", 1)),
@@ -319,11 +320,15 @@ func inspect_payload_compatibility(
 	var target_flavor := str(current.get("build_flavor", "full"))
 	var target_namespace := str(current.get("save_namespace", "legacy"))
 	var known_flavors := [
-		"unknown", "full", "demo", BUILD_FLAVOR.PLAYTEST_FLAVOR_ID]
+		"unknown", "full", "demo", BUILD_FLAVOR.YEAR_ONE_DEMO, BUILD_FLAVOR.PLAYTEST_FLAVOR_ID]
 	if not known_flavors.has(source_flavor):
 		result["reason"] = "unknown_build_flavor"
 		return result
 
+	if source_flavor == BUILD_FLAVOR.YEAR_ONE_DEMO or target_flavor == BUILD_FLAVOR.YEAR_ONE_DEMO:
+		if source_flavor != target_flavor or source_namespace != BUILD_FLAVOR.YEAR_ONE_NAMESPACE or source_namespace != target_namespace:
+			result["reason"] = "save_namespace_mismatch"
+			return result
 	if target_namespace == BUILD_FLAVOR.PLAYTEST_SAVE_NAMESPACE:
 		if (
 			source_namespace != target_namespace
@@ -347,6 +352,12 @@ func inspect_payload_compatibility(
 		result["reason"] = "invalid_turn"
 		return result
 	var turn := int(raw_turn)
+	if target_flavor == BUILD_FLAVOR.YEAR_ONE_DEMO and turn > BUILD_FLAVOR.YEAR_ONE_WEEKS:
+		var resume: Variant = payload.get("resume", {})
+		if turn != BUILD_FLAVOR.YEAR_ONE_WEEKS + 1 or _year_one_checkpoint(state).is_empty() \
+				or not resume is Dictionary or resume.get("scene", MAIN_GAME_SCENE) != MAIN_GAME_SCENE:
+			result["reason"] = "demo_turn_limit"
+			return result
 	if target_flavor in ["demo", BUILD_FLAVOR.PLAYTEST_FLAVOR_ID]:
 		if source_flavor == "full":
 			result["reason"] = "full_save_in_demo"
@@ -378,6 +389,26 @@ func inspect_payload_compatibility(
 		"compatible" if warnings.is_empty() else "compatible_with_warning"
 	)
 	return result
+
+# Week 49 is only a cursor for the settled W48 balance and its two final pages.
+func _year_one_checkpoint(state: Dictionary) -> String:
+	var flags: Variant = state.get("flags")
+	if not flags is Dictionary:
+		return ""
+	var flow: Variant = flags.get("full_story_flow_preview")
+	var view: Variant = flags.get("full_story_month_cash_view")
+	if not flow is Dictionary or flow.get("profile") != "full_story_flow" \
+			or flow.get("last_completed_turn") != BUILD_FLAVOR.YEAR_ONE_WEEKS or not view is Dictionary:
+		return ""
+	var pending: Variant = view.get("pending")
+	if not pending is Dictionary:
+		return ""
+	if pending.get("closing_turn") == BUILD_FLAVOR.YEAR_ONE_WEEKS:
+		return "reading"
+	if pending.is_empty() and view.get("acknowledged_turn") == BUILD_FLAVOR.YEAR_ONE_WEEKS:
+		return "finished"
+	return ""
+
 
 func _valid_slot(slot: int) -> bool:
 	return slot >= AUTOSAVE_SLOT and slot <= SLOT_COUNT

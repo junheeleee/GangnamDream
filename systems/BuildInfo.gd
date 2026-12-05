@@ -13,10 +13,18 @@ const CORE_LOOP_V2_CHANNEL := "CORE LOOP V2"
 const CORE_LOOP_V2_PLAYTEST_CHANNEL := "CORE LOOP V2 · PLAYTEST"
 
 
+static func current_build_id() -> String:
+	if BuildFlavorScript.is_year_one_demo():
+		var version := str(ProjectSettings.get_setting("application/config/version", "")).strip_edges()
+		if not version.is_empty():
+			return version
+	return BUILD_ID
+
+
 static func artifact_identity() -> Dictionary:
 	return {
 		"game_version": GAME_VERSION,
-		"build_id": BUILD_ID,
+		"build_id": current_build_id(),
 		"build_flavor": BuildFlavorScript.build_flavor_id(),
 		"save_namespace": BuildFlavorScript.save_namespace_id(),
 	}
@@ -26,6 +34,8 @@ static func _artifact_channel_label() -> String:
 	var flavor := BuildFlavorScript.build_flavor_id()
 	if flavor == BuildFlavorScript.PLAYTEST_FLAVOR_ID:
 		return CORE_LOOP_V2_PLAYTEST_CHANNEL
+	if flavor == BuildFlavorScript.YEAR_ONE_DEMO:
+		return "YEAR ONE DEMO"
 	if flavor == "demo":
 		return DEMO_CHANNEL
 	return ""
@@ -42,7 +52,7 @@ static func _run_mode_label(core_loop_v2: bool) -> String:
 
 
 static func identity_label(core_loop_v2: bool = false) -> String:
-	var label := "v%s  ·  BUILD %s" % [GAME_VERSION, BUILD_ID]
+	var label := "v%s  ·  BUILD %s" % [GAME_VERSION, current_build_id()]
 	var artifact_channel := _artifact_channel_label()
 	if not artifact_channel.is_empty():
 		label += "  ·  %s" % artifact_channel
