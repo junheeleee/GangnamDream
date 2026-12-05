@@ -8228,6 +8228,16 @@ func _next_arc_id(
 		var reunion := _first_year_reunion(t, f)
 		if not reunion.is_empty():
 			return reunion
+		# Early reunions consume several flexible weeks. Keep the July exam and
+		# its result inside the original window once the kitchen talk happened.
+		if t >= 26 and t <= 29 and f.get("arc_hyunsu_night_seen", false):
+			if t <= 28 and not f.get("hyunsu_exam_day_seen", false):
+				return "hyunsu_exam_day"
+			if f.get("hyunsu_exam_day_seen", false) and not f.get("hyunsu_passed", false) and not f.get("hyunsu_failed", false):
+				if f.get("hyunsu_encouraged", false):
+					return "hyunsu_result_pass"
+				if not _core_loop_v2_hyunsu_result_evidence():
+					return "hyunsu_result_fail"
 		if t == 47:
 			var first_line := FULL_STORY_FLOW.year_one_first_line_callback()
 			if not first_line.is_empty() and EventManager.deferred_event_is_eligible(first_line):
