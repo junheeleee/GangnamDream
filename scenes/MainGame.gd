@@ -969,6 +969,17 @@ func _confirm_full_story_month_cash(closing_turn: int) -> void:
 	# Duplicate queued presses cannot enter another week or acknowledge again.
 	if not _full_story_cash_has_pending():
 		return
+	if closing_turn == 48:
+		if has_node("YearOneReading"):
+			return
+		modal_layer.hide()
+		var card := preload("res://scenes/fx/YearOneReading.gd").new()
+		add_child(card)
+		card.set_meta("year_close", true)
+		var title := LocaleManager.ui("1년차 끝", "End of year one")
+		var missed := LocaleManager.ui("알 수 없는 번호 · 부재중 전화 1통", "Unknown number · 1 missed call")
+		card.present(title + "\n\n" + missed)
+		await card.finished
 	if not _full_story_ack_month_cash(closing_turn):
 		_full_story_month_cash_ack_failed = true
 		var pending := _full_story_pending_month_cash()
@@ -8159,6 +8170,26 @@ func _jiyeon_consent_scene(at_turn: int, f: Dictionary) -> String:
 	return ""
 
 
+# Use the actual meeting week. Existing saves without a receipt keep their legacy route.
+func _first_year_reunion(week: int, flags: Dictionary) -> String:
+	if week < 3 or week > 28:
+		return ""
+	var reads: Dictionary = FULL_STORY_FLOW.snapshot().get("read_receipts", {})
+	for first in range(maxi(1, week - 4), week - 1):
+		for receipt in reads.get(str(first), []):
+			match str(receipt.get("event_id", "")):
+				"arc_intro_04_hyunsu":
+					if week >= mini(12, first + 4) and GameState.housing == "gosiwon" and flags.get("arc_intro_hyunsu_seen", false) and not flags.get("arc_hyunsu_night_seen", false):
+						return "arc_hyunsu_night_talk"
+				"arc_daeun_01_meet":
+					if week >= mini(19, first + 4) and flags.get("arc_daeun_met", false) and GameState.get_cast_affinity("daeun") >= 8 and not flags.get("arc_daeun_regular_seen", false):
+						return "arc_daeun_02_regular"
+				"arc_jiyeon_01_crash":
+					if week >= mini(24, first + 4) and flags.get("arc_jiyeon_crash_seen", false) and not flags.get("arc_jiyeon_store_seen", false):
+						return "arc_jiyeon_02_store"
+	return ""
+
+
 func _next_arc_id(
 		at_turn: int = -1, preview_only: bool = false, resolve_bridges: bool = false) -> String:
 	var t = GameState.turn if at_turn < 0 else at_turn
@@ -8180,6 +8211,11 @@ func _next_arc_id(
 		var recruitment := HANBIT.scheduled_event(t, f)
 		if not recruitment.is_empty() and not f.get(HANBIT.RECEIPT[recruitment], false):
 			return recruitment
+		var reunion := _first_year_reunion(t, f)
+		if not reunion.is_empty():
+			return reunion
+		if t == 47 and f.get("escaped_dirty_money", false) and not EventManager.event_cooldowns.has("callback_escaped_dirty_money_echo"):
+			return "callback_escaped_dirty_money_echo"
 
 	var consent_scene := _jiyeon_consent_scene(t, f)
 	if not consent_scene.is_empty():

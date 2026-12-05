@@ -641,6 +641,11 @@ func _record_story_result(story: Node, current: Dictionary) -> void:
 
 
 func _drive_main(main: Node) -> bool:
+	var reading := main.get_node_or_null("YearOneReading")
+	if is_instance_valid(reading):
+		if not reading.advance.disabled:
+			await _send_key(KEY_ENTER)
+		return false
 	var current_turn := int(GameState.turn)
 	for raw_entry in GameState.deferred_events:
 		if raw_entry is Dictionary:

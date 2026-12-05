@@ -9968,6 +9968,7 @@ func _choice_follow_up_id(
 		# Demo suppression and opening replacement are live-run schedulers. The
 		# gallery follows the authored edge that existed in the frozen closure.
 		return follow_up_id
+	follow_up_id = FULL_STORY_FLOW.live_follow_up_id(follow_up_id)
 	follow_up_id = DEMO_CORE_LOOP_V2.opening_follow_up_event(
 		event_id, follow_up_id, _queue)
 	if DEMO_CORE_LOOP_V2.is_active() \

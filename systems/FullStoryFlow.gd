@@ -782,6 +782,15 @@ static func _read_application_valid(record: Dictionary, at_turn: int) -> bool:
 	return true
 
 
+static func live_follow_up_id(event_id: String) -> String:
+	if event_id == "arc_hyunsu_night_talk" and is_full_run():
+		var state := _session_state()
+		for week in range(1, mini(20, GameState.turn)):
+			if not _read_record(state, week, event_id).is_empty():
+				return ""
+	return event_id
+
+
 static func _follow_up_id(choice: Dictionary) -> String:
 	var required: Variant = choice.get("follow_up_requires_flags", [])
 	if not required is Array:
@@ -790,7 +799,7 @@ static func _follow_up_id(choice: Dictionary) -> String:
 		if not raw_flag is String or str(raw_flag).is_empty() \
 				or not bool(GameState.flags.get(raw_flag, false)):
 			return ""
-	return str(choice.get("follow_up_event", ""))
+	return live_follow_up_id(str(choice.get("follow_up_event", "")))
 
 
 static func _pending_authored_follow_up(chain: Dictionary) -> String:
