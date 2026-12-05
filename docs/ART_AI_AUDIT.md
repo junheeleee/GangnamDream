@@ -429,7 +429,7 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 | Background | `assets/backgrounds/seoul_bus_terminal_departure_v1.png` | `seoul_bus_terminal_departure` | 1584x990 | no | `ad5182c25b97` | PASS-B | W82 승차 뒤 닫힌 버스 문, 창 너머 손 하나, 기존 터미널 구조. |
 | Background | `assets/backgrounds/changwon_station_arrival_gate_v1.png` | `changwon_station_arrival_gate` | 1584x990 | no | `a0254f1e490a` | PASS-B | W57 창원 방문의 실제 도착 문장부터. 공용 대합실 쪽 검표대, 아버지 초상은 분리. |
 | Background | `assets/backgrounds/changwon_home_medication_table_v1.png` | `changwon_home_medication_table` | 1584x990 | no | `2eb77acc0df8` | PASS-B | W57 창원 집 식탁. 기존 집 가구·현관, 실제 크기의 약봉투와 물컵, 하단 대화창 회피. |
-| Background | `assets/backgrounds/hangang_riverside_walk.png` | `hangang_riverside` | 1280x800 | no | `a33579563891` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
+| Background | `assets/backgrounds/hangang_riverside_walk.png` | `hangang_riverside` | 1280x800 | no | `e183a744fa21` | PASS-B | 강물·하늘의 청색을 낮추고 벤치·다리·가로등 위치와 노출을 Codex가 전후 대조. |
 | Background | `assets/backgrounds/hanjeongsik_restaurant_day.png` | `hanjeongsik_restaurant_day` | 1280x800 | no | `d10ef79ed318` | PASS-B | 토요일 12:30 낮빛·한정식 2인석·절제된 선행 반찬·식당 통로, 무그릴·무고기·무완식 흔적·무인·무문자 확인. P1 마스터 아님. |
 | Background | `assets/backgrounds/heatwave_city.png` | `heatwave_city` | 1672x941 | no | `f1bd780a20d9` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
 | Background | `assets/backgrounds/holdem_club_interior.png` | `holdem_club` | 1280x800 | no | `88906def8eb0` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
@@ -464,7 +464,7 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 | Background | `assets/backgrounds/park_bench_day.png` | `park_bench_day` | 1280x800 | no | `0b817aece624` | PASS-B | 서울 생활공원·빈 벤치·연결된 보행/식재/배수 동선·원경 비식별 보행자·무문자/무상표·하단 UI 안전을 원본과 런타임본에서 확인. W216 6월 B+ 후보이며 P1 master 아님. |
 | Background | `assets/backgrounds/pc_bang_interior.png` | `pc_bang` | 1280x800 | no | `952b5aece3f5` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
 | Background | `assets/backgrounds/penthouse_view.png` | `gangnam_penthouse`, `penthouse` | 1280x800 | no | `9f60451b3797` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
-| Background | `assets/backgrounds/pojangmacha.png` | `pojangmacha` | 1280x800 | no | `1153cf3405a8` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
+| Background | `assets/backgrounds/pojangmacha.png` | `pojangmacha` | 1280x800 | no | `6d0a7f370d4d` | PASS-B | 주황 천막과 전구의 색상 및 테이블·출입구의 위치를 유지하고 채도를 낮춘 화면을 Codex가 전후 대조. |
 | Background | `assets/backgrounds/racetrack_betting_hall.png` | `racetrack_betting` | 1280x800 | no | `f9c63951e221` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
 | Background | `assets/backgrounds/racetrack_track_view.png` | `racetrack_track` | 1280x800 | no | `c227e7e5b95d` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
 | Background | `assets/backgrounds/realestate_office.png` | `realestate_office` | 1280x800 | no | `6812946f1d84` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
