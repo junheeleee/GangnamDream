@@ -6,6 +6,7 @@ const FLOW = preload("res://systems/FullStoryFlow.gd")
 var pages_read: Array[String] = []
 var reloaded_closing := false
 var closing_money: float
+var receipts_checked: Array[int] = []
 
 func _prepare_contract() -> bool:
 	if not super():
@@ -20,6 +21,17 @@ func _prepare_contract() -> bool:
 func _drive_main(main: Node) -> bool:
 	if SceneTransition.card_blocks_input():
 		return false
+	if OS.get_environment("YEAR_ONE_CHECK_CONFIRM") == "pad":
+		var receipt: Node = main.modal_layer.get_node_or_null("JanuaryReceipt")
+		if is_instance_valid(receipt) and receipt.is_visible_in_tree():
+			var closing_week := int(receipt.continue_button.get_meta("full_story_month_cash_confirm"))
+			if closing_week in [8, 12] and closing_week not in receipts_checked:
+				if receipt.continue_button.disabled or not receipt.continue_button.has_focus():
+					return false
+				if not await _check_receipt_details(main, receipt):
+					_fail("receipt value or pad return differs at W%d" % closing_week)
+				receipts_checked.append(closing_week)
+				return false
 	var card := main.get_node_or_null("YearOneReading")
 	if not is_instance_valid(card) or not card.get_meta("year_close", false) or card.advance.disabled:
 		return await super(main)
@@ -50,10 +62,18 @@ func _drive_main(main: Node) -> bool:
 	if GameState.money != closing_money:
 		_fail("W48 settlement changed on resume")
 		return false
-	pages_read.append(card.passage.text)
 	var index := int(card.page_index)
 	var button: Button = card.advance
 	var device := OS.get_environment("YEAR_ONE_CHECK_CONFIRM")
+	if device == "mouse":
+		var move := InputEventMouseMotion.new()
+		move.position = button.get_global_rect().get_center()
+		move.global_position = move.position
+		get_viewport().push_input(move, true)
+		await get_tree().process_frame
+		if get_viewport().gui_get_hovered_control() != button:
+			return false
+	pages_read.append(card.passage.text)
 	if device == "mouse":
 		var point := button.get_global_rect().get_center()
 		for pressed in [true, false]:
@@ -65,12 +85,7 @@ func _drive_main(main: Node) -> bool:
 			get_viewport().push_input(click, true)
 			await get_tree().process_frame
 	elif device == "pad":
-		for pressed in [true, false]:
-			var press := InputEventJoypadButton.new()
-			press.button_index = JOY_BUTTON_A
-			press.pressed = pressed
-			Input.parse_input_event(press)
-			await get_tree().process_frame
+		await _press_pad(JOY_BUTTON_A)
 	else:
 		await _send_key(KEY_ENTER)
 	if index == 0:
@@ -82,11 +97,40 @@ func _drive_main(main: Node) -> bool:
 			continue
 		var finished := SaveManager.get_save_info(0)
 		var state := FLOW.snapshot()
+		if device == "pad" and receipts_checked != [8, 12]:
+			_fail("missing monthly pad checks")
+			return false
 		if pages_read != [LocaleManager.ui("1년차 끝", "End of year one"), LocaleManager.ui("알 수 없는 번호 · 부재중 전화 1통", "Unknown number · 1 missed call")] or not finished.get("compatible", false) or not finished.get("year_one_finished", false) or state.completed_turns.size() != 48 or state.routine_receipts.has("49"):
-			_fail("ending pages, final checkpoint or week limit differs")
+			_fail("ending pages %s, finished %s, compatible %s, completed %d, week49 %s" % [pages_read, finished.get("year_one_finished"), finished.get("compatible"), state.completed_turns.size(), state.routine_receipts.has("49")])
 			return false
 		print("YEAR_ONE_DEMO_CHECK_OK locale=%s confirm=%s settled=48 opening49=0 resumed=1 pages=%s" % [LocaleManager.language, device, JSON.stringify(pages_read)])
 		await _graceful_shutdown(0)
 		return true
 	_fail("did not return to the title after the player's last confirmation")
 	return false
+
+func _press_pad(key: JoyButton) -> void:
+	for pressed: bool in [true, false]:
+		var event := InputEventJoypadButton.new()
+		event.button_index = key
+		event.pressed = pressed
+		Input.parse_input_event(event)
+		await get_tree().process_frame
+		await get_tree().process_frame
+
+func _check_receipt_details(main: Node, receipt: Node) -> bool:
+	var amount := receipt.find_child("ReceiptNetWorth", true, false) as Label
+	if amount == null or not amount.is_visible_in_tree() or amount.text != LocaleManager.format_whole_won(roundi(GameState.get_total_asset_value())):
+		return false
+	var turn: int = GameState.turn
+	await _press_pad(JOY_BUTTON_DPAD_RIGHT)
+	if not receipt.details_button.has_focus():
+		return false
+	await _press_pad(JOY_BUTTON_A)
+	if not main.modal_panel.is_visible_in_tree():
+		return false
+	await _press_pad(JOY_BUTTON_B)
+	if not receipt.is_visible_in_tree() or not receipt.details_button.has_focus() or GameState.turn != turn:
+		return false
+	await _press_pad(JOY_BUTTON_DPAD_LEFT)
+	return receipt.continue_button.has_focus()
