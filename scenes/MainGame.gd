@@ -21815,6 +21815,14 @@ func _close_modal(play_sound: bool = true, resume_flow: bool = true):
 		call_deferred("_present_tendency_realization", tendency_kind)
 
 func _cancel_modal() -> void:
+	if _modal_kind == "full_story_month_cash":
+		var receipt := modal_layer.get_node_or_null("JanuaryReceipt")
+		if is_instance_valid(receipt) and not receipt.visible:
+			modal_panel.hide()
+			_modal_cancelable = false
+			receipt.show()
+			_arm_full_story_month_confirm(receipt.details_button)
+		return
 	# The system menu is an overlay, not the owner of the commitment below it.
 	# In particular, a finalized V2 action result must survive Options/East/X
 	# and return to its durable Continue surface without losing its receipt.
@@ -23899,12 +23907,15 @@ func _show_january_receipt(confirm: Button, closing_turn: int = 4, month: int = 
 		old.queue_free()
 	var receipt := preload("res://scenes/ui/JanuaryReceipt.gd").new()
 	receipt.month_number = month
+	receipt.net_worth_text = LocaleManager.format_whole_won(roundi(GameState.get_total_asset_value()))
 	modal_layer.add_child(receipt)
 	modal_panel.hide()
 	receipt.continue_button.set_meta("full_story_month_cash_confirm", closing_turn)
 	receipt.continued.connect(_confirm_full_story_month_cash.bind(closing_turn))
 	receipt.details_requested.connect(func():
-		receipt.queue_free()
+		receipt.hide()
+		_modal_cancelable = true
+		modal_close_button.show()
 		modal_panel.show()
 		_arm_full_story_month_confirm(confirm))
 	_arm_full_story_month_confirm(receipt.continue_button)

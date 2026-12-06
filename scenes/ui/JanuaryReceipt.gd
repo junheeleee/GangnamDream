@@ -7,6 +7,8 @@ signal details_requested
 ## 1월은 작성된 캡션을 쓰고, 다른 달은 캡션 없이 달 이름만 둔다(캡션 원고는 Codex).
 
 var continue_button: Button
+var details_button: Button
+var net_worth_text := ""
 var month_number: int = 1
 
 func _ready() -> void:
@@ -52,6 +54,20 @@ func _ready() -> void:
 	caption.add_theme_font_size_override("font_size", 20)
 	caption.visible = month_number == 1
 	column.add_child(caption)
+	if not net_worth_text.is_empty():
+		var balance := HBoxContainer.new()
+		balance.add_theme_constant_override("separation", 16)
+		column.add_child(balance)
+		var metric := Label.new()
+		metric.text = LocaleManager.ui("순자산", "Net worth")
+		metric.add_theme_font_size_override("font_size", 20)
+		balance.add_child(metric)
+		var amount := Label.new()
+		amount.name = "ReceiptNetWorth"
+		amount.text = net_worth_text
+		amount.add_theme_font_override("font", FontKit.ui_bold())
+		amount.add_theme_font_size_override("font_size", 40)
+		balance.add_child(amount)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 16)
 	column.add_child(row)
@@ -60,14 +76,14 @@ func _ready() -> void:
 	continue_button.custom_minimum_size = Vector2(176, 48)
 	continue_button.pressed.connect(func(): continued.emit())
 	row.add_child(continue_button)
-	var details := Button.new()
-	details.name = "ReceiptDetails"
-	details.text = LocaleManager.ui("자세히", "Details")
-	details.custom_minimum_size = Vector2(140, 48)
-	details.pressed.connect(func(): details_requested.emit())
-	row.add_child(details)
-	continue_button.focus_neighbor_right = continue_button.get_path_to(details)
-	details.focus_neighbor_left = details.get_path_to(continue_button)
+	details_button = Button.new()
+	details_button.name = "ReceiptDetails"
+	details_button.text = LocaleManager.ui("자세히", "Details")
+	details_button.custom_minimum_size = Vector2(140, 48)
+	details_button.pressed.connect(func(): details_requested.emit())
+	row.add_child(details_button)
+	continue_button.focus_neighbor_right = continue_button.get_path_to(details_button)
+	details_button.focus_neighbor_left = details_button.get_path_to(continue_button)
 
 
 ## Literal calls keep each month visible to the translation inventory.
