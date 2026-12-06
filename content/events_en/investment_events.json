@@ -284,11 +284,11 @@
     "choices": [
       {
         "text": "Rebalance now",
-        "result_text": "Trimmed the oversized position and rebalanced. Protecting gains is also part of investing."
+        "result_text": "He sold part of the oversized position. The other colours on the portfolio chart had some room again."
       },
       {
         "text": "Hold longer",
-        "result_text": "Decided to ride it between greed and conviction. Sleepless nights ahead — but that's the investor's burden."
+        "result_text": "He cleared the quantity in the sell order. When he checked that night, the same stock still filled more than half the chart."
       },
       {
         "text": "Watch a few expert YouTube videos first.",
@@ -303,7 +303,7 @@
     "choices": [
       {
         "text": "Small bet",
-        "result_text": "Bought 100,000 won worth. Next day the stock quietly dropped — and the group chat went silent."
+        "result_text": "He bought 100,000 won's worth. His trade confirmation arrived while the group chat was still forwarding the same tip."
       },
       {
         "text": "Ignore it. Close the app.",
@@ -326,26 +326,26 @@
       },
       {
         "text": "Hold",
-        "result_text": "Closed the screen and forced eyes shut. A week later the market was halfway recovered — and {name}'s nerves were harder."
+        "result_text": "He held. He turned out the light and checked the time whenever his phone buzzed. His morning alarm was still hours away."
       },
       {
         "text": "Buy more",
-        "result_text": "Put in staged buys while panic selling flooded the market. Could have been wrong — but this choice might become legend later."
+        "result_text": "He split the buy into several orders. A notification from the first one came in as he entered the last amount. His finger paused."
       }
     ]
   },
   {
     "id": "inv_dividend_received",
     "title": "Dividend Deposit",
-    "description": "A KakaoBank notification arrived at lunch. '47,200 won dividend deposited.' Money from a stock held without much expectation. Small — but the sensation of money arriving without doing anything is entirely new. Took a screenshot of the deposit notification and stared at it for a while.",
+    "description": "A dividend notification came in over lunch. 50,000 won. It took seeing the stock's name for {name} to remember he still held it.",
     "choices": [
       {
         "text": "Reinvest the dividend immediately.",
         "result_text": "Put the money right back into the same stock. The magic of compounding starts with exactly this small action."
       },
       {
-        "text": "Spend it on a nice dinner",
-        "result_text": "Used the dividend money for samgyeopsal. Meat paid for by the market always tastes different."
+        "text": "Set it aside for dinner",
+        "result_text": "He decided on grilled pork belly for dinner. Usually he called to ask the price. Today he asked how late they were open."
       }
     ]
   },
@@ -356,15 +356,15 @@
     "choices": [
       {
         "text": "Stop-loss now",
-        "result_text": "Fingers trembled — but hit the sell button. Accepting a loss is painful, but it's how you grow as an investor."
+        "result_text": "He pressed Sell. He moved his thumb out of the way and read the loss down to the last digit."
       },
       {
         "text": "Average down",
-        "result_text": "Added more to bring the average price down. Could turn out right — could fall further. For now, the only option is to wait."
+        "result_text": "The extra buy brought his average cost down. {name} waited until he knew the new figure by heart before closing the app."
       },
       {
         "text": "Just leave it",
-        "result_text": "Wanted to delete the app. Closed it instead. Closing your eyes doesn't make the loss disappear."
+        "result_text": "He closed the app. He held down its icon to remove it, then let go. It stayed where it was."
       }
     ]
   },
@@ -375,11 +375,11 @@
     "choices": [
       {
         "text": "Apply",
-        "result_text": "Results in three weeks. Only allocated two shares — but the stock nudged up on listing day for a modest gain."
+        "result_text": "He put down the subscription deposit. The allotment field was still blank. {name} marked the allocation date on his calendar."
       },
       {
         "text": "Pass",
-        "result_text": "Judged that 820:1 hype was already fully reflected in the price. Cold-eyed analysis protected the wallet."
+        "result_text": "He closed the subscription window. Even that took a moment on the sluggish brokerage app."
       }
     ]
   },
@@ -409,11 +409,11 @@
       },
       {
         "text": "Buy more",
-        "result_text": "Took the news warning as a contrarian signal and added to the position. Could be wrong — but this is the path {name} chose."
+        "result_text": "He bought more of the REIT. When he turned the news back on, the analyst was still standing in front of the same graph."
       },
       {
         "text": "Watch and wait",
-        "result_text": "Decided not to move hastily. Reminded {name}self that doing nothing in uncertainty is also a strategy."
+        "result_text": "He watched to the end. By the time the anchor moved on, he still hadn't opened the trading screen."
       }
     ]
   },
@@ -427,8 +427,8 @@
         "result_text": "Trimmed growth stocks and restructured into bonds and dividend plays. Those who prepare when the market fears are the ones who survive."
       },
       {
-        "text": "Buy while everyone else sells",
-        "result_text": "Chose to buy while everyone sold. History has often sided with those who buy into fear."
+        "text": "Check the quotes on stocks that fell",
+        "result_text": "He started with the heavy sell orders. {name} spent the rest of his lunch break going back and forth between the same few stocks."
       }
     ]
   },
@@ -454,11 +454,11 @@
     "choices": [
       {
         "text": "Trust it and buy",
-        "result_text": "Stock was up 20% after the earnings release next month. Made money — but hands kept shaking. Couldn't tell anyone about this."
+        "result_text": "He put in the buy order before dinner was over. While his colleague topped up someone else's glass, {name} switched off the screen showing his order."
       },
       {
         "text": "Politely decline",
-        "result_text": "Quietly told the senior 'you'd rather not hear that kind of thing.' The senior laughed it off awkwardly — and {name}'s conscience slept easily that night."
+        "result_text": "“I'd better not hear any more.” His colleague set down his glass. “All right. Let's eat.”"
       },
       {
         "text": "Research it independently. Do it legally.",
@@ -492,7 +492,7 @@
       },
       {
         "text": "Wait for the right moment",
-        "result_text": "Waited for the perfect timing. Three months passed. That timing never came."
+        "result_text": "He put the next transfer on hold but left the date on his calendar. He wanted to check the price that day."
       }
     ]
   },
@@ -530,7 +530,7 @@
       },
       {
         "text": "Stick to domestic stocks",
-        "result_text": "Decided to get good at the market already understood. Investing within your knowledge boundary is also strategy."
+        "result_text": "He closed the overseas tab and opened a Korean stock he followed. The filing he'd left halfway through yesterday was still there."
       }
     ]
   },
@@ -545,11 +545,11 @@
       },
       {
         "text": "Celebrate surviving without losing",
-        "result_text": "Even below market average — protecting principal while lasting a full year is already something remarkable. Tomorrow's {name} is stronger than today's."
+        "result_text": "“Still more than I had in January.” For the first time, {name} tapped the percentage to see the gain in won."
       },
       {
         "text": "Start over from scratch",
-        "result_text": "Decided to clear everything and rebuild from basics. No shame in it — a late awakening beats a fast surrender."
+        "result_text": "He opened his first purchase beside the annual report. He tried to write down why he'd bought it. For a while, all he had was the name."
       }
     ]
   },
@@ -643,11 +643,11 @@
   {
     "id": "orthodox_integrity_reward",
     "title": "Trust as an Asset",
-    "description": "Walking the straight road has apparently been accumulating somewhere.\nSomeone from a brief past crossing has reached out.\n\"In times like these, people who keep their principles are rare.\nMay I ask you something?\"\nReputation builds slowly — and then one day, it just works.",
+    "description": "Someone he'd met once got in touch. “I remember what you said that day. There's someone I'd like you to meet. Have you got time?”",
     "choices": [
       {
         "text": "Meet them gladly",
-        "result_text": "A verified person introduced a verified route.\nNot flashy, but safe and legal opportunity.\nWalking straight means these are the connections that accumulate.\nConfirmed again: not losing is also winning."
+        "result_text": "A bag occupied the spare chair. The person who'd called stood up. “I thought you two should meet.” The stranger across the table lifted a bag off the spare chair."
       },
       {
         "text": "Too busy right now. Decline.",
@@ -715,30 +715,30 @@
       },
       {
         "text": "Small amount only",
-        "result_text": "Put in a portion. Let go of the greed.\nAn amount that can be absorbed if lost — profit if won, experience if not.\nThis is the mindset that keeps an investor going long."
+        "result_text": "He lowered the deposit and submitted the subscription. His colleague texted to ask how much he'd put in. “Just a little.”"
       },
       {
         "text": "Don't subscribe",
-        "result_text": "IPOs are ultimately a timing game.\nIf not convinced, better not to enter.\n{name} closed the screen. Waiting for the next opportunity."
+        "result_text": "He closed the form. Later, when his colleague asked how many shares he'd got, {name} said, “I didn't apply.”"
       }
     ]
   },
   {
     "id": "inv_redev_zone_tip",
     "title": "Redevelopment Zone Information",
-    "description": "A contact from long ago reached out.\n\"Minjun, this is just between us. I heard from someone at the district office —\nthat whole villa neighborhood is confirmed for redevelopment zone designation next year.\nThere's a property listed at 30% of market price, quietly selling hand to hand.\"\n\nThe value of real estate information is all in the timing.\nIf redevelopment confirms, multiples. If it falls through — just a run-down villa.\nAt this price, it's all-in. The judgment is yours.",
+    "description": "An old acquaintance called. “Minjun, someone at the district office says that block of villas is due for redevelopment next year. One unit's up for 30% of the going rate per pyeong.”\n\nMinjun asked where the notice had been posted. “Think it'd still be there at that price if they'd posted it?” The address came through on his phone.",
     "choices": [
       {
-        "text": "Go all in",
-        "result_text": "Signed the contract.\nStanding in front of the worn-down villa with the key in hand,\n{name} was briefly confused about whether this was a dream or reality.\nThe waiting begins. Waiting for the official redevelopment confirmation notice."
+        "text": "Commit 65% of my cash",
+        "result_text": "I stamped the contract and took my copy. There was the address, down to the lot number. I couldn't find a word about redevelopment."
       },
       {
-        "text": "Put in a portion",
-        "result_text": "Judged that all-in was too much.\nInvested part and kept the rest as cash.\n\"Half is better than losing everything chasing greed.\"\n{name} self-convinced."
+        "text": "Commit 30% of my cash",
+        "result_text": "He sent back the paperwork with his amount filled in. His acquaintance called. “That's all?”\n\n“Yes. Just what I wrote.”"
       },
       {
         "text": "Decline",
-        "result_text": "Trading on insider information carries legal risk.\nTempting — but passing.\n{name} hung up and looked out the window.\nClean hands, that was the choice."
+        "result_text": "“Count me out.” His acquaintance wanted him to take down the address anyway. {name} thanked him and hung up."
       }
     ]
   },
@@ -797,12 +797,12 @@
     "description": "You looked at your phone screen.\nThe number had changed.\n\nThe ETF you bought yesterday was up 3.2%.\nIn won, that was 48,000.\n\nNothing huge. And yet your hands were shaking.\nWhile you did nothing at all, money had made money.",
     "choices": [
       {
-        "text": "Buy more",
-        "result_text": "It was a small amount, but it gave you conviction.\nLittle by little, steadily, like this."
+        "text": "Write down how much to buy next time",
+        "result_text": "Looking at the gain in the app, he wrote down how much he'd buy next time. It looked too big. He took off a digit."
       },
       {
-        "text": "Sell now and lock it in",
-        "result_text": "You locked in the 48,000 won.\nAnd immediately regretted it. That afternoon it climbed another 2%."
+        "text": "Check what selling now would leave me",
+        "result_text": "He keyed 48,000 won into the calculator. Back on the sell screen, {name} checked it against the estimate, line by line."
       }
     ]
   },
@@ -813,11 +813,11 @@
     "choices": [
       {
         "text": "Hold",
-        "result_text": "You held on.\nThe next month it recovered 6%. Rising slower than it falls is the reality of investing."
+        "result_text": "He held. He watched the loss figure until the screen dimmed, plugged in his phone and lay down."
       },
       {
-        "text": "Sell",
-        "result_text": "You sold. Your mind felt at ease.\nAnd three weeks later, that stock was right back where it started."
+        "text": "Check how many shares I can sell",
+        "result_text": "He opened the sell screen and checked his holdings. Entering the full quantity brought up an estimate. He read the number aloud."
       }
     ]
   },
@@ -861,12 +861,12 @@
     "description": "A text notification came in.\n\n'Dividend deposited: 234,000 won'\n\nIt was the first time.\nYou'd done nothing, and money landed in your account.\n\nSo this is passive income.",
     "choices": [
       {
-        "text": "Reinvest it",
-        "result_text": "You put the 234,000 won back into the market.\nA small snowball had started to roll."
+        "text": "Set it aside for the next buy",
+        "result_text": "He wrote 234,000 won beside the stock he wanted to buy next. The dividend stayed in his account."
       },
       {
-        "text": "Spend it on living costs",
-        "result_text": "You treated yourself to something good with the 234,000 won.\nThis month was a little less tight."
+        "text": "Budget it for this month's expenses",
+        "result_text": "He added 234,000 won to his grocery and household budget. On this week's shopping list, he put back a side dish he'd crossed out."
       }
     ]
   },
@@ -896,7 +896,7 @@
       },
       {
         "text": "Turn off the TV",
-        "result_text": "You turned it off.\nWhether Gangnam prices rose or not, today's work still had to be done today."
+        "result_text": "I turned the TV off. Through the wall I could still hear the same newscast."
       }
     ]
   },

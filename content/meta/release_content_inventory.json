@@ -571,7 +571,7 @@
         "expected_event_count": 143,
         "expected_file_count": 42,
         "expected_ids_sha256": "d1d70edf1c79c3a5118ed5d1a81bd7e361841da70eca0bd159a8525805f851b1",
-        "expected_content_sha256": "8123f70019d50227b2c64b21e2f629e5bb22d3ebba4bee94f279423c00d82398"
+        "expected_content_sha256": "e97e44e11b035d6afbe3c91be7272816186c472381212e4d8978c2fc58c0a6b8"
       },
       "facts": [
         {
@@ -644,7 +644,7 @@
         "tokens_ko": ["키스", "입을 맞", "첫날밤", "첫밤", "침대 위", "밤의 나머지", "불을 껐", "서로를 원"],
         "tokens_en": ["kiss", "first night", "on the bed", "rest of the night", "turned off the light", "wanted each other"],
         "reviewed_search_noise_ids": ["callback_cut_sns_echo", "arc_y4_father_final_contact_present", "arc_final_week"],
-        "expected_event_count": 126, "expected_file_count": 26, "expected_ids_sha256": "5069babef32da6cdd92f52e6eb9acfcba54bda9980c098e9f0fdc405900b8bc5", "expected_content_sha256": "aa06d409ffe7054cae13833ac777e75f40ebab74978dd100091e5ed9f3f47d95"
+        "expected_event_count": 126, "expected_file_count": 26, "expected_ids_sha256": "5069babef32da6cdd92f52e6eb9acfcba54bda9980c098e9f0fdc405900b8bc5", "expected_content_sha256": "623cf00dfb896f090873b8fda52bb38f2aade7834997bbd9df6863ffbe29c847"
       },
       "facts": [
         {
@@ -703,7 +703,7 @@
         "tokens_ko": ["폭행", "폭력", "구타", "뺨", "주먹", "피투성이", "선혈", "살해", "칼로 찔", "목을 졸", "무릎에 피", "앞바퀴를 쳤", "충돌"],
         "tokens_en": ["assault", "violence", "beaten", "slapped", "punched", "bloodied", "murder", "stabbed", "strangled", "knee was bleeding", "clipped the front wheel"],
         "reviewed_search_noise_ids": ["amb_coin_00", "arc_daeun_first_night", "arc_sangchul_confrontation", "cafe_bluff_caught", "callback_ignored_hyunsu_warning_echo", "callback_recommitted_to_job_echo", "inv_portfolio_review", "job_colleague_conflict", "kx_coin_noraebang", "startup_team_conflict", "story_knee_choice"],
-        "expected_event_count": 15, "expected_file_count": 13, "expected_ids_sha256": "ee24e917905ad2edccae29a33e7f0c0dedf1814732a6ab6b73379d19e3778a86", "expected_content_sha256": "7c17066642ab16b7f6bc7264e0cc63f3d9f802608f541f4e9c5662a41dca6c5b"
+        "expected_event_count": 15, "expected_file_count": 13, "expected_ids_sha256": "ee24e917905ad2edccae29a33e7f0c0dedf1814732a6ab6b73379d19e3778a86", "expected_content_sha256": "0bd88208e777fd743dd042206b6b5cea9e6bca2e8489888690f628606cdf3283"
       },
       "facts": [
         {
@@ -730,7 +730,7 @@
         "categories": ["anxiety"], "tags": ["anxiety"],
         "tokens_ko": ["공포", "두려", "무서", "겁이", "협박", "위협", "불안", "공황", "악몽", "위독", "돌아가셨", "사망", "임종", "애도"],
         "tokens_en": ["terror", "afraid", "fear", "threat", "anxiety", "panic", "nightmare", "critically ill", "passed away", "death", "grief"],
-        "expected_event_count": 133, "expected_file_count": 49, "expected_ids_sha256": "29517e030d2852e11948d3731ac35284c849ba4ac4022e2b1b0de502500f45fb", "expected_content_sha256": "928e640dade6bb5116ab0ba570346b77e38533739697a801cbcd34a0aead246e"
+        "expected_event_count": 132, "expected_file_count": 49, "expected_ids_sha256": "21d67ef73f0edec8b3e3dee95539b727b65ad34f6f700306fe214000d5d264c7", "expected_content_sha256": "3392b8b514ebc8e9564ded75a6f8731864636434c2113e416acf60ba997c3b9f"
       },
       "facts": [
         {
@@ -858,7 +858,7 @@
         "tokens_ko": ["소주", "맥주", "와인", "위스키", "막걸리", "술집", "술잔", "술자리", "술을", "취했", "숙취", "담배", "흡연", "마약", "수면제", "진통제", "처방약", "복용"],
         "tokens_en": ["soju", "beer", "wine", "whiskey", "drinking", "drunk", "hangover", "cigarette", "smoking", "narcotic", "sleeping pill", "painkiller", "prescription"],
         "reviewed_search_noise_ids": ["arc_36_body_signal", "arc_year3_close"],
-        "expected_event_count": 82, "expected_file_count": 39, "expected_ids_sha256": "013ad6f381cb8de1d7ef367449a7a5561669899a5fdefe17621928669318765b", "expected_content_sha256": "cb50817b4f4ef21d6f5683bba05ec90e46121f52245553659f2d41a96a740b1e"
+        "expected_event_count": 82, "expected_file_count": 39, "expected_ids_sha256": "013ad6f381cb8de1d7ef367449a7a5561669899a5fdefe17621928669318765b", "expected_content_sha256": "b0258948db4cabe66363153fa716fc270980dbe1ebcb7ff7dd4d52d74758b512"
       },
       "facts": [
         {
