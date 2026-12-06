@@ -22,10 +22,20 @@ func _run() -> void:
 	var lang := OS.get_environment("HANDS_ON_QA_LANGUAGE")
 	var selected_row := OS.get_environment("HANDS_ON_QA_ROW")
 	var langs := [lang] if not lang.is_empty() else ["ko", "en", "ja", "zh-CN", "zh-TW"]
+	var device_filter := OS.get_environment("HANDS_ON_QA_DEVICE")
+	var devices := [device_filter] if not device_filter.is_empty() else ["pad", "mouse"]
+	if device_filter not in ["", "pad", "mouse"]:
+		push_error("HANDS_ON_CHECK_FAIL unsupported device")
+		get_tree().quit(1)
+		return
 	for language in langs:
 		LocaleManager.set_language(language)
-		for device in ["pad", "mouse"]:
+		for device in devices:
 			_device = device
+			if device == "pad":
+				ControllerHints.force_brand_for_qa(ControllerHints.Brand.XBOX)
+			else:
+				ControllerHints.clear_qa_override()
 			for row: Dictionary in RULES.data:
 				var year := ceili(float(row.month if row.month != null else 1) / 12.0)
 				if (chapter != 0 and year != chapter) or (not selected_row.is_empty() and row.id != selected_row):
@@ -39,7 +49,7 @@ func _run() -> void:
 		get_tree().quit(1)
 		return
 	await preload("res://tools/AudioMixClock.gd").stop_and_drain(get_tree())
-	print("HANDS_ON_CHECK_OK cases=%d devices=pad,mouse locales=%d chapter=%d" % [_cases, langs.size(), chapter])
+	print("HANDS_ON_CHECK_OK cases=%d devices=%s locales=%d chapter=%d" % [_cases, ",".join(devices), langs.size(), chapter])
 	get_tree().quit()
 
 
@@ -124,7 +134,7 @@ func _case(row: Dictionary, event_id: String, index: int) -> void:
 		if held == null:
 			_fail(row, "held choice missing")
 			return
-		held.grab_focus()
+		if not await _reach(held, row): return
 		await _press(true, held.get_global_rect().get_center())
 		await get_tree().create_timer(float(row.params.seconds) + 0.4).timeout
 		await _press(false, held.get_global_rect().get_center() if is_instance_valid(held) else Vector2.ZERO)
@@ -201,7 +211,10 @@ func _case(row: Dictionary, event_id: String, index: int) -> void:
 					or lines.get_line_count() > page.baselines.size() or art == null or art.texture == null or art.texture.resource_path != expected_path:
 				_fail(row, "ink, pen movement or wear escaped the ruled page")
 				return
+		var widget := beat.get_script().resource_path.trim_prefix("res://") as String
 		await _operate(beat, row)
+		if _failed: return
+		print("HANDS_ON_WIDGET ", widget)
 		if is_instance_valid(_story) and is_instance_valid(_story.get("_interaction_beat")):
 			_fail(row, "input left beat open")
 			return
@@ -312,17 +325,25 @@ func _operate(beat: Control, row: Dictionary) -> void:
 			if row.params.has("wrong_reply_key"):
 				for key in ["2", "2", "2", "2", "ok"]:
 					var wrong: Button = beat.get("_keys")[key]
-					wrong.grab_focus()
+					if not await _reach(wrong, row): return
 					await _tap(wrong.get_global_rect().get_center())
 				if beat.get("_done") or beat.get("_status").text != _story.call("_hands_on_text", row.params.wrong_reply_key):
 					_fail(row, "wrong PIN must keep the keypad open with the localized rejection")
 					return
 			for key in ["1", "1", "1", "1", "ok"]:
 				var btn: Button = beat.get("_keys")[key]
-				btn.grab_focus()
+				if not await _reach(btn, row): return
 				await _tap(btn.get_global_rect().get_center())
 		"trace", "sign", "scan":
 			if _device == "pad":
+				await _press(true, center)
+				await get_tree().create_timer(0.4).timeout
+				await _press(false, center)
+				var paused: float = beat.get("_progress")
+				await get_tree().create_timer(0.2).timeout
+				if paused <= 0 or paused >= 1 or float(beat.get("_progress")) != paused:
+					_fail(row, "A must move, pause on release, and retain partial progress")
+					return
 				await _press(true, center)
 				await get_tree().create_timer(3.0).timeout
 				await _press(false, center)
@@ -344,7 +365,7 @@ func _operate(beat: Control, row: Dictionary) -> void:
 					break
 				await _tap(Vector2(32, 64))
 			var send := beat.get("_send") as Button
-			send.grab_focus()
+			if not await _reach(send, row): return
 			var point := send.get_global_rect().get_center()
 			await _tap(point)
 			if bool(beat.get("_done")):
@@ -368,6 +389,9 @@ func _operate(beat: Control, row: Dictionary) -> void:
 							return
 				for card in row.params.images:
 					await _tap(center)
+		_:
+			_fail(row, "missing input driver for " + str(row.kind))
+			return
 	await get_tree().create_timer(3.8).timeout
 
 
@@ -385,6 +409,43 @@ func _wheel(direction: MouseButton, where: Vector2) -> void:
 func _tap(where: Vector2) -> void:
 	await _press(true, where)
 	await _press(false, where)
+
+
+## Discover a path from the actual initial focus; traverse it only with D-pad
+## events so missing focus and disconnected controls fail the playback.
+func _reach(target: Control, row: Dictionary) -> bool:
+	if _device != "pad":
+		return true
+	await get_tree().process_frame
+	var origin := get_viewport().gui_get_focus_owner()
+	var scope: Control = _story._interaction_beat if is_instance_valid(_story._interaction_beat) else _story._choice_box
+	if not is_instance_valid(origin) or (origin != scope and not scope.is_ancestor_of(origin)):
+		_fail(row, "missing initial focus on active controls")
+		return false
+	var queue: Array[Control] = [origin]
+	var paths := {origin: []}
+	var buttons := [JOY_BUTTON_DPAD_LEFT, JOY_BUTTON_DPAD_UP, JOY_BUTTON_DPAD_RIGHT, JOY_BUTTON_DPAD_DOWN]
+	while not queue.is_empty() and not paths.has(target):
+		var here: Control = queue.pop_front()
+		for side in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
+			var next := here.find_valid_focus_neighbor(side)
+			if next and scope.is_ancestor_of(next) and not paths.has(next):
+				paths[next] = paths[here] + [buttons[side]]
+				queue.append(next)
+	if not paths.has(target):
+		_fail(row, "unreachable by D-pad: " + str(target.name))
+		return false
+	for button in paths[target]:
+		for down in [true, false]:
+			var event := InputEventJoypadButton.new()
+			event.button_index = button
+			event.pressed = down
+			Input.parse_input_event(event)
+			await get_tree().process_frame
+	if get_viewport().gui_get_focus_owner() != target:
+		_fail(row, "D-pad did not focus " + str(target.name))
+		return false
+	return true
 
 
 func _press(down: bool, where: Vector2) -> void:

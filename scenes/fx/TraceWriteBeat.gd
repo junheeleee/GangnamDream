@@ -1,4 +1,4 @@
-extends Control
+extends "res://scenes/fx/HoldToAct.gd"
 ## Hands-on beat: trace a short line of handwriting in the notebook (ORDER-843 I2).
 ##
 ## The ink follows the hand left to right over a faint guide. Every input moves
@@ -24,12 +24,8 @@ var caption := ""
 var backdrop_path := ""
 var font_path := ""
 
-var _hold_hint: Label
 var _phone_record := false
 var _progress := 0.0
-var _done := false
-var _dragging := false
-var _held := false
 var _clip: Control = null
 var _ink: Label = null
 var _guide: Label = null
@@ -72,40 +68,12 @@ func _ready() -> void:
 		_writing.writing_font = load(font_path) if ResourceLoader.exists(font_path) else get_theme_default_font()
 		_writing.inscription = line_text if caption.is_empty() else caption + "\n" + line_text
 		add_child(_writing)
-		if not bool(SaveManager.get_setting("simplify_hands_on", false)):
-			_hold_hint = Label.new()
-			_hold_hint.name = "WriteHoldHint"
-			_hold_hint.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			_hold_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			_hold_hint.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
-			_hold_hint.offset_top = -62
-			_hold_hint.offset_bottom = -20
-			UIStyle.beat_text(_hold_hint, 22, Color.WHITE)
-			_hold_hint.add_theme_constant_override("outline_size", 5)
-			_hold_hint.add_theme_color_override("font_outline_color", Color(0.07, 0.06, 0.05, 0.9))
-			add_child(_hold_hint)
-			ControllerHints.input_mode_changed.connect(_refresh_hold_hint)
-			_refresh_hold_hint()
+		add_hold_hint("hands_on.notebook.hold")
 	else:
 		_build_page()
 	modulate.a = 0.0
 	create_tween().tween_property(self, "modulate:a", 1.0, 0.3)
 	call_deferred("grab_focus")
-
-
-func _refresh_hold_hint(_mode := 0, _brand := 0) -> void:
-	var strings: Dictionary = preload("res://locale/hands_on.json").data["hands_on.notebook.hold"]
-	_hold_hint.text = str(strings[LocaleManager.language]).format({"button": ControllerHints.south()})
-
-
-func set_write_held(pressed: bool) -> void:
-	_held = pressed and not _done
-
-
-func _notification(what: int) -> void:
-	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
-		_held = false
-		_dragging = false
 
 
 func _build_page() -> void:
@@ -291,16 +259,6 @@ func _advance_drag(delta: Vector2) -> void:
 	_advance(_writing.drag_fraction(delta) if is_instance_valid(_writing) else delta.x / _line_width())
 
 
-func _unhandled_input(event: InputEvent) -> void:
-	if _done:
-		return
-	if event.is_action("ui_accept"):
-		if not event.is_echo():
-			set_write_held(event.is_pressed())
-		get_viewport().set_input_as_handled()
-
-
-## Story advance (automation, simplified interactions) writes the line at once.
 func auto_complete() -> void:
 	if _done:
 		return
@@ -310,10 +268,7 @@ func auto_complete() -> void:
 
 
 func _finish(instant: bool = false) -> void:
-	_done = true
-	if is_instance_valid(_hold_hint):
-		_hold_hint.hide()
-	_held = false
+	finish_hold()
 	_layout_ink()
 	var sound := "ink_decision"
 	if file_record:

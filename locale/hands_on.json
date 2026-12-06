@@ -1,4 +1,11 @@
 {
+  "hands_on.scan.hold": {
+    "ko": "{button} 길게 눌러 바코드 찍기",
+    "en": "Hold {button} to scan",
+    "ja": "{button} 長押しでスキャン",
+    "zh-CN": "长按 {button} 扫码",
+    "zh-TW": "長按 {button} 掃碼"
+  },
   "hands_on.notebook.hold": {
     "ko": "{button} 길게 눌러 쓰기",
     "en": "Hold {button} to write",

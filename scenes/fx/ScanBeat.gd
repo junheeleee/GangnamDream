@@ -1,4 +1,4 @@
-extends Control
+extends "res://scenes/fx/HoldToAct.gd"
 ## Hands-on beat: carry an item to the register scanner (ORDER-843 I3).
 ##
 ## The item slides toward the scanner as the hand moves it: mouse/touch drag to
@@ -18,9 +18,6 @@ var price := 0.0
 var item_path := ""
 
 var _progress := 0.0
-var _done := false
-var _dragging := false
-var _held := false
 var _track: Control = null
 var _item: Control = null
 var _scanner: ColorRect = null
@@ -41,6 +38,7 @@ func _ready() -> void:
 	veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(veil)
 	_build_counter()
+	add_hold_hint("hands_on.scan.hold")
 	modulate.a = 0.0
 	create_tween().tween_property(self, "modulate:a", 1.0, 0.25)
 	call_deferred("grab_focus")
@@ -166,14 +164,6 @@ func _gui_input(event: InputEvent) -> void:
 		accept_event()
 
 
-func _unhandled_input(event: InputEvent) -> void:
-	if _done:
-		return
-	if event.is_action("ui_accept"):
-		_held = event.is_pressed()
-		get_viewport().set_input_as_handled()
-
-
 func auto_complete() -> void:
 	if _done:
 		return
@@ -183,8 +173,7 @@ func auto_complete() -> void:
 
 
 func _finish(instant: bool = false) -> void:
-	_done = true
-	_held = false
+	finish_hold()
 	AudioManager.play("register_scan", -6.0)
 	AudioManager._pulse_gamepad(0.3, 0.2, 0.08)
 	_price_label.text = LocaleManager.format_money(price)

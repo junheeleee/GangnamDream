@@ -92,7 +92,15 @@ Rain and snow use canvas-UV-correct downward movement. `LivingSceneCheck` locks 
 
 Vibration is limited to named meaningful commits, danger/results, and sparse physical beats. Ambient navigation, focus, tabs, page movement, prose advance, hover, value preview, looping weather, and failed or disabled actions remain silent. Turning vibration off or setting strength to zero immediately stops an in-flight cue; all information remains visible and audible without haptics.
 
+## Story interactions
+
+Single continuous actions such as handwriting, signing and scanning accept a fresh held confirm with the cursor anywhere. Releasing pauses progress. Keep deliberate choices and PIN digits reachable from the initial focus by D-pad and confirm. Show the active device’s confirm label at the point of use.
+
+Register each new story interaction in `content/meta/hands_on_beats.json`. Every row, event variant and enabled result must finish in the gamepad playback check. New standalone gesture widgets in `scenes/fx/*Beat.gd` and scripts handling touch or relative mouse drags in `scenes/` or `ui_components/` need a played case. For a new menu or activity outside StoryMode, exercise its normal entry, primary action, cancel and return focus in the input matrix.
+
 ## Automated Gates
+
+- `tools/run_hands_on_pad_check.py` drives the authored hand interactions. It checks the observed cases against the registry, sends D-pad and confirm events, and fails on an unplayed gesture widget.
 
 `InputMatrixCheck.tscn` currently requires:
 

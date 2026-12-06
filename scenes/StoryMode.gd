@@ -392,6 +392,7 @@ var _story_presence: Control = null
 const PIN_PAD_BEAT := preload("res://scenes/fx/PinPadBeat.gd")
 const PROLOGUE_DAD := "story_prologue_dad"
 const PROLOGUE_FLASHFORWARD := "story_flashforward"
+const HOLD_TO_ACT := preload("res://scenes/fx/HoldToAct.gd")
 const TRACE_WRITE_BEAT := preload("res://scenes/fx/TraceWriteBeat.gd")
 const FEED_BEAT := preload("res://scenes/fx/FeedBeat.gd")
 const SCAN_BEAT := preload("res://scenes/fx/ScanBeat.gd")
@@ -9565,8 +9566,8 @@ func _input(event: InputEvent) -> void:
 		return
 	if not primary:
 		return
-	if _interaction_beat is TRACE_WRITE_BEAT and event.is_action_released("ui_accept"):
-		_interaction_beat.set_write_held(false)
+	if _interaction_beat is HOLD_TO_ACT and event.is_action_released("ui_accept"):
+		_interaction_beat.set_confirm_held(false)
 	if _consume_confirm_release and event.is_echo():
 		get_viewport().set_input_as_handled()
 		return
@@ -9578,14 +9579,14 @@ func _input(event: InputEvent) -> void:
 		_consume_confirm_release = true
 		get_viewport().set_input_as_handled()
 		_interaction_beat.call("auto_complete")
-	elif _interaction_beat is TRACE_WRITE_BEAT and event.is_action("ui_accept"):
+	elif _interaction_beat is HOLD_TO_ACT and event.is_action("ui_accept"):
 		# Route the fresh press before the focused GUI can consume it. The same
-		# release belongs to the notebook even after its choices have appeared.
+		# release belongs to the prop even after its story controls have reappeared.
 		get_viewport().set_input_as_handled()
 		if event.is_action_pressed("ui_accept"):
 			ControllerHints.track_input_source(event)
 			_consume_confirm_release = true
-			_interaction_beat.set_write_held(true)
+			_interaction_beat.set_confirm_held(true)
 
 
 func _unhandled_input(event: InputEvent):

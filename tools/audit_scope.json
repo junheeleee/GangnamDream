@@ -3736,6 +3736,12 @@
       ]
     },
     {
+      "tool": "tools/run_hands_on_pad_check.py",
+      "godot": true,
+      "why": "손조작 전 장면 패드 단독 입력·포커스·새 위젯 누락",
+      "paths": ["scenes/**/*.gd", "scenes/*.gd", "ui_components/*.gd", "scenes/StoryMode.tscn", "content/meta/hands_on*.json", "locale/hands_on.json", "autoloads/ControllerHints.gd", "project.godot", "tools/HandsOnPlaybackCheck.*", "tools/run_hands_on_pad_check.py"]
+    },
+    {
       "tool": "tools/StoryPlaybackCheck.tscn",
       "godot": true,
       "why": "스토리 자동 재생·선택 안전",

@@ -215,7 +215,7 @@ func _operate(beat: Control, event: String) -> void:
 			if device == "mouse":
 				await _drag_page(center)
 			else:
-				await _input_button(KEY_RIGHT, JOY_BUTTON_A, 3.0)
+				await _input_button(KEY_ENTER, JOY_BUTTON_A, 3.0)
 		"TypeReplyBeat.gd":
 			var send := beat.get("_send") as Button
 			if device == "mouse":
