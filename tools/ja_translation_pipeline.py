@@ -2181,6 +2181,17 @@ def validate_ui_parameterized_contract(
             bank_body.count(_normalize_gd_expression(call)) != 1 for call in bank_calls
         ):
             errors.append("source: bank principal, limit or settled interest whole-won owner differs")
+    receipt_owner = ("scenes/MainGame.gd", "_show_january_receipt")
+    receipt_source = _gd_function_source(
+        (ROOT / receipt_owner[0]).read_text(encoding="utf-8"), receipt_owner[1]
+    )
+    if "receipt.net_worth_text" in receipt_source:
+        money_owners.add(receipt_owner)
+        assignment = "receipt.net_worth_text = LocaleManager.format_whole_won(roundi(GameState.get_total_asset_value()))"
+        if money_migrated_counts.get(receipt_owner, 0) != 1 or (
+            _normalize_gd_expression(receipt_source).count(_normalize_gd_expression(assignment)) != 1
+        ):
+            errors.append("source: monthly receipt must display current net worth in whole won")
     money_owners.update(MONTH_CASH_MONEY_OWNERS)
     errors.extend(_month_cash_money_errors(
         (ROOT / "scenes/MainGame.gd").read_text(encoding="utf-8"),
