@@ -98,6 +98,8 @@ func _ready() -> void:
 	_load_fonts()
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_build_ui()
+	ControllerHints.input_mode_changed.connect(func(_mode, _brand):
+		if visible: _refresh_headlines())
 	visible = false
 
 func _build_ui() -> void:
@@ -606,6 +608,13 @@ func _refresh() -> void:
 		previous_row = row
 	if full_run and _list_box.get_child_count() > 0:
 		_wire_order_focus(_list_box.get_child(0) as Button)
+		for asset_button: Button in _list_box.get_children():
+			if asset_button.get_meta("trading_focus_key") == "asset:" + _selected:
+				for order_row in [_buy_row, _sell_row]:
+					var available := _enabled_order_buttons(order_row)
+					if not available.is_empty():
+						available[0].focus_neighbor_left = available[0].get_path_to(asset_button)
+				break
 	call_deferred("_restore_focus")
 
 func _prepare_chart_data() -> void:
@@ -720,10 +729,12 @@ func _refresh_headlines() -> void:
 	if _list_head == null:
 		return
 	var head := _tr("──  종목  ──", "──  Assets  ──")
+	if FULL_STORY_FLOW.is_full_run():
+		head = _tr("투자 계좌   ·   [%s] 종목 선택", "Investment account   ·   [%s] Select asset") % ControllerHints.south()
 	var talk := overheard_line()
 	var headlines := latest_headlines(1 if not talk.is_empty() else 2)
 	if headlines.is_empty() and talk.is_empty():
-		_list_head.text = head + _tr("  (눌러서 선택)", "  (click to select)")
+		_list_head.text = head
 		return
 	if not headlines.is_empty():
 		head += _tr("    뉴스: ", "    News: ") + "  /  ".join(headlines)
@@ -835,6 +846,10 @@ func _build_full_story_trade_controls(cash: float, qty: float, price: float) -> 
 		b.disabled = not can_trade or price <= 0.0 or cash * ratio < min_invest
 		b.pressed.connect(func(): _do_buy(int(floor(float(GameState.money) * ratio))))
 		_make_focusable(b, "buy:%d" % i)
+		var order_amount := int(floor(cash * ratio))
+		var quote := _tr("%s 매수 · 주문 금액 %s", "Buy %s · Order amount %s") % [_name_of(_selected), _quote_price(order_amount)]
+		b.focus_entered.connect(func(): _trade_label.text = quote + "\n" + note)
+		b.focus_exited.connect(func(): _trade_label.text = note)
 		_buy_row.add_child(b)
 	if _selected == "gangnam_share":
 		# ORDER-835 E5 3: half the cash plus up to twice that as a mortgage.
@@ -907,7 +922,7 @@ func _make_asset_row(aid: String) -> Button:
 	btn.add_theme_stylebox_override("hover", hov)
 	btn.add_theme_stylebox_override("pressed", st)
 	var cap: String = aid
-	btn.pressed.connect(func(): _select(cap))
+	btn.pressed.connect(func(): _select(cap, true))
 	if FULL_STORY_FLOW.is_full_run():
 		_make_focusable(btn, "asset:" + aid)
 		var focus_st := st.duplicate()
@@ -919,11 +934,17 @@ func _make_asset_row(aid: String) -> Button:
 	rt.offset_top = 7
 	return btn
 
-func _select(aid: String) -> void:
+func _select(aid: String, enter_orders: bool = false) -> void:
 	_selected = aid
 	AudioManager.play("click", -6.0)
 	_pulse_node(_chart, 1.01, 0.16)
 	_refresh()
+	if enter_orders and FULL_STORY_FLOW.is_full_run():
+		for row in [_buy_row, _sell_row]:
+			var buttons := _enabled_order_buttons(row)
+			if not buttons.is_empty():
+				buttons[0].grab_focus()
+				break
 
 # ── 거래 ──────────────────────────────────────────────────────
 ## The mortgage that buying with `own` cash may carry: twice `own` at most,

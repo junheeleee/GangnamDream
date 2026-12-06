@@ -2192,6 +2192,12 @@ def validate_ui_parameterized_contract(
             _normalize_gd_expression(receipt_source).count(_normalize_gd_expression(assignment)) != 1
         ):
             errors.append("source: monthly receipt must display current net worth in whole won")
+    holdings_owner = ("scenes/MainGame.gd", "_month_holdings_rows")
+    holdings_source = _gd_function_source((ROOT / holdings_owner[0]).read_text(encoding="utf-8"), holdings_owner[1])
+    if holdings_source:
+        money_owners.add(holdings_owner)
+        if money_migrated_counts.get(holdings_owner, 0) != 1 or "LocaleManager.format_whole_won(roundi(quantity * price))" not in holdings_source:
+            errors.append("source: month portfolio must display whole-won market value")
     money_owners.update(MONTH_CASH_MONEY_OWNERS)
     errors.extend(_month_cash_money_errors(
         (ROOT / "scenes/MainGame.gd").read_text(encoding="utf-8"),

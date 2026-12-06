@@ -23585,7 +23585,7 @@ func _shot_full_story_month_cash(lang: String) -> void:
 			_tr("이번 달 현금 변화", "This month's cash change") if kind == "complete" else
 				_tr("기록 이후 현금 변화", "Cash change since recorded"),
 			cash_literals[0], cash_literals[1], cash_literals[2],
-			_tr("생계 수입", "Livelihood income"), _tr("월 수입", "Monthly income"),
+			_tr("단기 일당", "Short-shift pay"), _tr("월 수입", "Monthly income"),
 			_tr("월세", "Rent"), _tr("대출 이자", "Loan interest"),
 			_tr("기타 현금 변화", "Other cash changes"),
 		]

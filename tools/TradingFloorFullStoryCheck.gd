@@ -25,6 +25,7 @@ func _ready() -> void:
 	_check_activity_source()
 	_check_unlocks()
 	await _check_full_run_session()
+	await _check_pad_order_path()
 	await _check_bank_steps()
 	await _check_visible_cycle_orders()
 	await _check_reader_funding()
@@ -49,7 +50,7 @@ func _ready() -> void:
 			push_error("TRADING_FLOOR_CHECK_FAIL " + failure)
 		get_tree().quit(1)
 		return
-	print("TRADING_FLOOR_CHECK_OK tiers=%d ledger=1 source=1 unlock=6 session=1 legacy=1 routes=1 overheard=5 headlines=2 templates=79 aligned_topics=553 mortgage=5 bank=keyboard/pad/mouse/limits/receipt/monthly-interest reader_funding=locked/liquidate/fill/low-cash-exit" % [
+	print("TRADING_FLOOR_CHECK_OK tiers=%d ledger=1 source=1 pad_order=select/quote/fill unlock=6 session=1 legacy=1 routes=1 overheard=5 headlines=2 templates=79 aligned_topics=553 mortgage=5 bank=keyboard/pad/mouse/limits/receipt/monthly-interest reader_funding=locked/liquidate/fill/low-cash-exit" % [
 		(BOARD.ledger().get("tiers", []) as Array).size()])
 	get_tree().quit(0)
 
@@ -423,6 +424,50 @@ func _check_full_run_session() -> void:
 	_expect(not board.visible and _closed == 1, "Escape does not close the board once")
 	board.queue_free()
 	inv.queue_free()
+	await get_tree().process_frame
+
+
+func _pad_press(key: JoyButton) -> void:
+	for down in [true, false]:
+		var event := InputEventJoypadButton.new()
+		event.button_index = key
+		event.pressed = down
+		Input.parse_input_event(event)
+		await get_tree().process_frame
+		await get_tree().process_frame
+
+
+func _focus_key() -> String:
+	var focused := get_viewport().gui_get_focus_owner()
+	return str(focused.get_meta("trading_focus_key", "")) if focused else ""
+
+
+func _check_pad_order_path() -> void:
+	var pair := _fresh(true)
+	var board: Control = pair[1]
+	GameState.add_settled_cash(10_000_000.0 - GameState.money)
+	board.open()
+	await get_tree().process_frame
+	await get_tree().process_frame
+	var ids: Array = board.call("_asset_ids")
+	var asset: String = ids[1]
+	_expect(_focus_key() == "asset:" + str(ids[0]), "board did not open on first stock")
+	await _pad_press(JOY_BUTTON_DPAD_DOWN)
+	_expect(_focus_key() == "asset:" + asset, "D-pad did not reach second stock")
+	await _pad_press(JOY_BUTTON_A)
+	_expect(board.get("_selected") == asset and _focus_key() == "buy:0", "stock confirmation did not enter buy orders")
+	await _pad_press(JOY_BUTTON_DPAD_LEFT)
+	_expect(_focus_key() == "asset:" + asset, "order did not return to selected stock")
+	await _pad_press(JOY_BUTTON_A)
+	await _pad_press(JOY_BUTTON_DPAD_RIGHT)
+	var note: Label = board.get("_trade_label")
+	_expect(_focus_key() == "buy:1" and note.text.contains(LocaleManager.format_whole_won(2_500_000)), "25% order preview missing")
+	_expect(GameState.money == 10_000_000 and board.orders_left() == 3, "browsing placed an order")
+	await _pad_press(JOY_BUTTON_A)
+	var orders: Array = board.get_session_summary().trade_book.orders
+	_expect(orders.size() == 1 and orders[0].asset_id == asset and orders[0].cash == -2_500_000 and GameState.money == 7_500_000 and GameState.portfolio.has(asset), "pad confirmation did not fill the selected stock exactly once")
+	board.queue_free()
+	pair[0].queue_free()
 	await get_tree().process_frame
 
 

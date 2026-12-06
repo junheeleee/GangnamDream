@@ -9,6 +9,10 @@ signal details_requested
 var continue_button: Button
 var details_button: Button
 var net_worth_text := ""
+var cash_change := ""
+var cash_causes: Dictionary = {}
+var holdings: Array[String] = []
+var holdings_button: Button
 var month_number: int = 1
 
 func _ready() -> void:
@@ -65,6 +69,25 @@ func _ready() -> void:
 		amount.name = "ReceiptNetWorth"
 		amount.clip_text = false
 		balance.add_child(amount)
+	if not cash_change.is_empty():
+		var total := UIStyle.make_label(cash_change, 21, UIStyle.C_TEXT_PRIMARY, true)
+		total.name = "ReceiptCashChange"
+		column.add_child(total)
+	if not cash_causes.is_empty():
+		var sources := GridContainer.new()
+		sources.name = "ReceiptCashSources"
+		sources.columns = 2
+		sources.add_theme_constant_override("h_separation", 28)
+		sources.add_theme_constant_override("v_separation", 2)
+		column.add_child(sources)
+		for source in cash_causes:
+			var label := UIStyle.make_label(source, 19, UIStyle.C_TEXT_PRIMARY)
+			label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+			label.custom_minimum_size.x = minf(420, get_viewport_rect().size.x * 0.52)
+			sources.add_child(label)
+			var value := UIStyle.make_label(cash_causes[source], 19, UIStyle.C_TEXT_PRIMARY, false, HORIZONTAL_ALIGNMENT_RIGHT)
+			value.clip_text = false
+			sources.add_child(value)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 16)
 	column.add_child(row)
@@ -79,8 +102,72 @@ func _ready() -> void:
 	details_button.custom_minimum_size = Vector2(140, 48)
 	details_button.pressed.connect(func(): details_requested.emit())
 	row.add_child(details_button)
+	holdings_button = Button.new()
+	holdings_button.text = LocaleManager.ui("투자 잔고", "Portfolio")
+	holdings_button.custom_minimum_size = Vector2(140, 48)
+	row.add_child(holdings_button)
+	var account := _build_holdings_page()
+	add_child(account)
+	var back := account.find_child("AccountBack", true, false) as Button
+	holdings_button.pressed.connect(func():
+		column.hide()
+		account.show()
+		back.grab_focus())
+	back.pressed.connect(func():
+		account.hide()
+		column.show()
+		holdings_button.grab_focus())
+	details_button.focus_neighbor_right = details_button.get_path_to(holdings_button)
+	holdings_button.focus_neighbor_left = holdings_button.get_path_to(details_button)
 	continue_button.focus_neighbor_right = continue_button.get_path_to(details_button)
 	details_button.focus_neighbor_left = details_button.get_path_to(continue_button)
+
+
+func _build_holdings_page() -> PanelContainer:
+	var page := PanelContainer.new()
+	UIStyle.beat_panel(page, Color(UIStyle.C_BG_PANEL), Vector4(24, 20, 24, 20))
+	page.name = "MonthPortfolio"
+	page.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	page.offset_left = 56
+	page.offset_right = -56
+	page.offset_top = 48
+	page.offset_bottom = -48
+	var body := VBoxContainer.new()
+	body.add_theme_constant_override("separation", 12)
+	page.add_child(body)
+	page.hide()
+	var title := UIStyle.make_label(LocaleManager.ui("투자 잔고", "Portfolio"), 32, UIStyle.C_TEXT_PRIMARY, true)
+	body.add_child(title)
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.follow_focus = true
+	body.add_child(scroll)
+	var list := VBoxContainer.new()
+	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.add_child(list)
+	if holdings.is_empty():
+		list.add_child(UIStyle.make_label(LocaleManager.ui("보유 종목 없음", "No holdings"), 22, UIStyle.C_TEXT_PRIMARY))
+	else:
+		list.add_child(UIStyle.make_label(LocaleManager.ui("종목 · 평가액 · 평가손익", "Asset · Market value · Unrealized gain/loss"), 19, UIStyle.C_TEXT_PRIMARY))
+		for line in holdings:
+			var asset := UIStyle.make_label(line, 22, UIStyle.C_TEXT_PRIMARY)
+			asset.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			asset.focus_mode = Control.FOCUS_ALL
+			list.add_child(asset)
+	var back := Button.new()
+	back.name = "AccountBack"
+	back.text = LocaleManager.ui("돌아가기", "Back")
+	back.custom_minimum_size = Vector2(176, 48)
+	back.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	body.add_child(back)
+	return page
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	var account := get_node_or_null("MonthPortfolio") as Control
+	if account and account.is_visible_in_tree() and event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		(account.find_child("AccountBack", true, false) as Button).pressed.emit()
 
 
 ## Literal calls keep each month visible to the translation inventory.

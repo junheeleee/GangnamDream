@@ -2414,6 +2414,7 @@ func apply_choice(event, authored_choice) -> bool:
 	# logs, deferred callbacks, flags, and every stat/relationship surface.
 	if is_expression_choice(choice):
 		return true
+	var cash_before_choice: float = money
 	if event.get("id") == "story_startup_bank_offer" and receipt_choice_index == 0:
 		if not borrow("bank", STARTUP_BANK_PRINCIPAL):
 			return false
@@ -2552,6 +2553,10 @@ func apply_choice(event, authored_choice) -> bool:
 			event_entry["first_side_payment"] = side_payment
 	if choice.get("cash_purpose") == "family_medical" and cash_paid < 0.0:
 		event_entry["family_medical_cash"] = cash_paid
+	# Keep actual settled cash; a conditional fill or refused loan cannot be inferred from authored effects.
+	var choice_cash: float = money - cash_before_choice - float(event_entry.get("side_payment", 0)) - float(event_entry.get("family_medical_cash", 0))
+	if choice_cash != 0 and _full_story_run():
+		event_entry["choice_cash"] = choice_cash
 	event_log.append(event_entry)
 	var cash_event := str(event.get("id", ""))
 	if cash_event in [MONTH_CASH_RECALL.NOTE, MONTH_CASH_RECALL.HELP] and MONTH_CASH_RECALL.due_id(flags, turn) == cash_event:

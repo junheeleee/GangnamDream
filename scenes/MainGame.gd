@@ -850,6 +850,8 @@ func _full_story_record_month_cash_closing(snap: Dictionary) -> void:
 		"monthly_income": income, "housing_expense": housing, "loan_interest": interest,
 		"other_cash": change - routine_cash - income + housing + interest,
 	}
+	if found_partial_start and bool(snap.get("subsidy", false)):
+		view["pending"]["settlement_subsidy"] = GameState.INITIAL_SETTLEMENT_SUBSIDY
 	var first_activity_turn := first_turn if complete_month else baseline_turn + 1
 	var activity_receipts: Dictionary = FULL_STORY_FLOW.snapshot().get("activity_receipts", {})
 	view["pending"]["activity_cash"] = _month_activity_cash(activity_receipts, first_activity_turn, GameState.turn)
@@ -23805,6 +23807,56 @@ func _full_story_cash_line(title: String, amount: float) -> HBoxContainer:
 	return row
 
 
+func _month_cash_causes(snap: Dictionary) -> Dictionary:
+	var lines := {}
+	lines[_tr("단기 일당", "Short-shift pay")] = float(snap["routine_cash"])
+	lines[_tr("월 수입", "Monthly income")] = float(snap["monthly_income"])
+	lines[_tr("월세", "Rent")] = -float(snap["housing_expense"])
+	lines[_tr("대출 이자", "Loan interest")] = -float(snap["loan_interest"])
+	var activity_cash: Dictionary = snap.get("activity_cash", {})
+	var other_cash := float(snap["other_cash"])
+	var family_cash := float(snap.get("family_medical_cash", 0.0))
+	if family_cash < 0.0:
+		lines[_tr("가족·의료 지출", "Family and medical expenses")] = family_cash
+		other_cash -= family_cash
+	var side_cash := float(snap.get("side_cash", 0))
+	if side_cash > 0.0:
+		lines[_tr("부업 수입", "Side income")] = side_cash
+		other_cash -= side_cash
+	if activity_cash.has("trading"):
+		var trading := float(activity_cash["trading"])
+		lines[_tr("매매 계좌 입출금", "Trading cash flow")] = trading
+		other_cash -= trading
+	if activity_cash.has("gambling"):
+		var gambling := float(activity_cash["gambling"])
+		lines[_tr("도박 순손익", "Net gambling result")] = gambling
+		other_cash -= gambling
+	var subsidy := float(snap.get("settlement_subsidy", 0))
+	if subsidy > 0:
+		lines[_tr("정착 지원금", "Settlement grant")] = subsidy
+		other_cash -= subsidy
+	var start_week := int(snap["baseline_turn"]) + (0 if snap["complete_month"] else 1)
+	for entry in GameState.event_log:
+		var week := int(entry.get("turn", 0))
+		var movement := float(entry.get("choice_cash", 0))
+		if movement == 0 or week < start_week or week > int(snap["closing_turn"]):
+			continue
+		var event: Dictionary = DataRegistry.find_event(str(entry.get("event_id", "")))
+		var choices: Array = event.get("choices", [])
+		var index := int(entry.get("choice_index", -1))
+		if index < 0 or index >= choices.size():
+			continue
+		var label := str(choices[index].get("text", "")).strip_edges()
+		if "{" in label:
+			label = str(event.get("title", ""))
+		if label.is_empty():
+			continue
+		lines[label] = float(lines.get(label, 0)) + movement
+		other_cash -= movement
+	lines[_tr("기타 현금 변화", "Other cash changes")] = other_cash
+	return lines
+
+
 func _show_full_story_month_cash(snap: Dictionary) -> void:
 	_clear_week_reading_surface()
 	_pending_month_summary = true
@@ -23812,7 +23864,7 @@ func _show_full_story_month_cash(snap: Dictionary) -> void:
 	_open_modal(_tr("%s 결산", "%s Summary") % month_name, false, "full_story_month_cash")
 	if is_instance_valid(modal_close_button):
 		modal_close_button.visible = false
-	modal_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	modal_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
 	modal_panel.custom_minimum_size = Vector2(720, 660)
 	modal_panel.offset_left = -360
 	modal_panel.offset_right = 360
@@ -23847,31 +23899,11 @@ func _show_full_story_month_cash(snap: Dictionary) -> void:
 	var cause_rows := VBoxContainer.new()
 	cause_rows.add_theme_constant_override("separation", 2)
 	causes.add_child(cause_rows)
-	cause_rows.add_child(_full_story_cash_line(_tr("생계 수입", "Livelihood income"), float(snap["routine_cash"])))
-	cause_rows.add_child(_full_story_cash_line(_tr("월 수입", "Monthly income"), float(snap["monthly_income"])))
-	cause_rows.add_child(_full_story_cash_line(_tr("월세", "Rent"), -float(snap["housing_expense"])))
-	cause_rows.add_child(_full_story_cash_line(_tr("대출 이자", "Loan interest"), -float(snap["loan_interest"])))
-	var activity_cash: Dictionary = snap.get("activity_cash", {})
-	var other_cash := float(snap["other_cash"])
-	var family_cash := float(snap.get("family_medical_cash", 0.0))
-	if family_cash < 0.0:
-		cause_rows.add_child(_full_story_cash_line(_tr("가족·의료 지출", "Family and medical expenses"), family_cash))
-		other_cash -= family_cash
-	var side_cash := float(snap.get("side_cash", 0))
-	if side_cash > 0.0:
-		cause_rows.add_child(_full_story_cash_line(_tr("부업 수입", "Side income"), side_cash))
-		other_cash -= side_cash
-	if snap.has("first_side") and float(snap["first_side"]) != side_cash:
-		cause_rows.add_child(_full_story_cash_line(_tr("그중 첫 의뢰 입금", "Of which, first commission"), float(snap["first_side"])))
-	if activity_cash.has("trading"):
-		var trading := float(activity_cash["trading"])
-		cause_rows.add_child(_full_story_cash_line(_tr("매매 계좌 입출금", "Trading cash flow"), trading))
-		other_cash -= trading
-	if activity_cash.has("gambling"):
-		var gambling := float(activity_cash["gambling"])
-		cause_rows.add_child(_full_story_cash_line(_tr("도박 순손익", "Net gambling result"), gambling))
-		other_cash -= gambling
-	cause_rows.add_child(_full_story_cash_line(_tr("기타 현금 변화", "Other cash changes"), other_cash))
+	var cash_lines := _month_cash_causes(snap)
+	for title in cash_lines:
+		cause_rows.add_child(_full_story_cash_line(title, cash_lines[title]))
+		if title == _tr("부업 수입", "Side income") and snap.has("first_side") and float(snap["first_side"]) != float(snap.get("side_cash", 0)):
+			cause_rows.add_child(_full_story_cash_line(_tr("그중 첫 의뢰 입금", "Of which, first commission"), float(snap["first_side"])))
 	modal_body.add_child(causes)
 	if snap.has("net_loss"):
 		modal_body.add_child(_full_story_cash_line(_tr("순자산 감소", "Net worth decrease"), -float(snap["net_loss"])))
@@ -23892,21 +23924,45 @@ func _show_full_story_month_cash(snap: Dictionary) -> void:
 	confirm.pressed.connect(_confirm_full_story_month_cash.bind(int(snap["closing_turn"])))
 	modal_body.add_child(confirm)
 	if not _full_story_month_cash_ack_failed:
-		_show_january_receipt(confirm, int(snap["closing_turn"]), int(snap["month"]))
+		_show_january_receipt(confirm, snap, cash_lines)
 	else:
 		_arm_full_story_month_confirm(confirm)
 	SceneTransition.fade_in()
 
 
+func _month_holdings_rows() -> Array[String]:
+	var rows: Array[String] = []
+	for asset_id in GameState.portfolio:
+		var holding: Dictionary = GameState.portfolio[asset_id]
+		var quantity := float(holding.get("quantity", 0))
+		if quantity <= 0:
+			continue
+		var average := float(holding.get("avg_price", 0))
+		var price := float(GameState.market_prices.get(asset_id, average))
+		rows.append("%s   ·   %s   ·   %s" % [_invest_asset_display_name(asset_id),
+			LocaleManager.format_whole_won(roundi(quantity * price)),
+			_full_story_cash_signed(roundi(quantity * (price - average)))])
+	return rows
+
+
 ## Every month closes on the desk receipt; the table stays one press away.
 ## The node keeps its historical name so cleanup and save paths stay shared.
-func _show_january_receipt(confirm: Button, closing_turn: int = 4, month: int = 1) -> void:
+func _show_january_receipt(confirm: Button, snap: Dictionary, cash_lines: Dictionary) -> void:
+	var closing_turn := int(snap["closing_turn"])
 	var old := modal_layer.get_node_or_null("JanuaryReceipt")
 	if is_instance_valid(old):
 		modal_layer.remove_child(old)
 		old.queue_free()
 	var receipt := preload("res://scenes/ui/JanuaryReceipt.gd").new()
-	receipt.month_number = month
+	receipt.month_number = int(snap["month"])
+	var ranked := cash_lines.keys()
+	ranked.sort_custom(func(a, b): return absf(cash_lines[a]) > absf(cash_lines[b]))
+	for title in ranked.slice(0, 5):
+		if cash_lines[title] != 0:
+			receipt.cash_causes[title] = _full_story_cash_signed(cash_lines[title])
+	var change_title := _tr("이번 달 현금 변화", "This month's cash change") if snap["complete_month"] else _tr("기록 이후 현금 변화", "Cash change since recorded")
+	receipt.cash_change = "%s  %s" % [change_title, _full_story_cash_signed(snap["cash_change"])]
+	receipt.holdings = _month_holdings_rows()
 	receipt.net_worth_text = LocaleManager.format_whole_won(roundi(GameState.get_total_asset_value()))
 	modal_layer.add_child(receipt)
 	modal_panel.hide()
