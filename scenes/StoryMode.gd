@@ -7838,6 +7838,7 @@ func _sync_story_cash_slip(source_index: int) -> void:
 	var choice: Dictionary = _current.choices[_pending_result_choice_index]
 	if not _cash_slip.visible:
 		_reset_advance_hold()
+	_cash_slip.align_to_dialogue(_body_lbl.offset_left, _name_panel.visible)
 	_cash_slip.present(event_id, _pending_result_choice_index, _fmt(str(choice.get("text", ""))), cash)
 
 
@@ -9450,8 +9451,10 @@ func _process(delta):
 		return
 	if _story_scene_transition_active:
 		return
-	if _cash_slip.visible and not is_instance_valid(_interaction_beat):
-		_cash_slip.remaining = maxf(0.0, _cash_slip.remaining - delta)
+	if _cash_slip.visible:
+		_cash_slip.align_to_dialogue(_body_lbl.offset_left, _name_panel.visible)
+		if not is_instance_valid(_interaction_beat):
+			_cash_slip.remaining = maxf(0.0, _cash_slip.remaining - delta)
 	if _direction_hold_active:
 		_direction_hold_remaining -= delta
 		if _direction_hold_remaining <= 0.0:
