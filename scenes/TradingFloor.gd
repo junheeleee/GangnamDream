@@ -843,7 +843,7 @@ func _build_full_story_trade_controls(cash: float, qty: float, price: float) -> 
 		var mb := Button.new()
 		mb.text = _tr("현금 50%% + 대출 %s", "50%% of cash + loan %s") % GameState.format_money(float(loan))
 		_style_btn(mb, "#1a1630", "#5b4bb0")
-		mb.disabled = not can_trade or price <= 0.0 or loan < 1_000_000 or own < int(min_invest)
+		mb.disabled = not can_trade or not can_fund_mortgage(own, loan)
 		mb.pressed.connect(func(): _do_mortgage_buy(own, loan))
 		_make_focusable(mb, "buy:mortgage")
 		_buy_row.add_child(mb)
@@ -938,11 +938,17 @@ static func mortgage_loan_for(own: int) -> int:
 	return maxi(0, int(floor(minf(float(own) * 2.0 + joint, room))))
 
 
+func can_fund_mortgage(own: int, loan: int) -> bool:
+	var price := float(GameState.market_prices.get("gangnam_share", 0.0))
+	return price > 0.0 and own >= _min_invest("gangnam_share", price) and loan >= 1_000_000
+
+
 func _do_mortgage_buy(own: int, loan: int) -> void:
-	if not FULL_STORY_FLOW.is_full_run() or _orders_left <= 0 or loan <= 0:
+	if not FULL_STORY_FLOW.is_full_run() or _orders_left <= 0 or _selected != "gangnam_share":
 		return
-	if float(GameState.market_prices.get(_selected, 0.0)) <= 0.0 or GameState.money < float(own):
-		_flash(_tr("현금이 부족하다", "Not enough cash"), "#ff5252"); return
+	if not can_fund_mortgage(own, loan) or own != floori(GameState.money * 0.5) \
+			or loan != mortgage_loan_for(own) or _selected not in _asset_ids():
+		return
 	if not GameState.borrow_mortgage(float(loan), float(own + loan)):
 		_flash(_tr("대출이 나오지 않았다", "The loan was refused"), "#ff5252"); return
 	_do_buy(own + loan)

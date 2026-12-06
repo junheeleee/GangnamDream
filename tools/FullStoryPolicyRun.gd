@@ -511,8 +511,12 @@ func _drive_trading(board: Node) -> void:
 		var before := _market_snapshot()
 		var slots_before := int(board.call("orders_left"))
 		if str(order[0]) == "mortgage":
-			var own := int(floor(float(GameState.money) * 0.5))
-			board.call("_do_mortgage_buy", own, int(board.call("mortgage_loan_for", own)))
+			var button := _find_visible_meta_value_button(board, "trading_focus_key", "buy:mortgage")
+			if button != null:
+				await _activate_button(button)
+			if int(board.call("orders_left")) < slots_before:
+				var boom: Dictionary = GameState.market_context.get("gangnam_boom", {})
+				_reader_home_booms[int(boom.get("count", 0))] = int(GameState.turn)
 		elif str(order[0]) == "buy":
 			var amount := int(floor(float(GameState.money) * float(order[2])))
 			var price := float(GameState.market_prices.get(str(order[1]), 0.0))
@@ -643,10 +647,8 @@ func _trading_plan(board: Node) -> Array:
 						plan.append(["sell", funding, 1.0])
 				if affordable or not plan.is_empty():
 					plan.append_array(signal_buys)
-					if str(signal_buys[0][1]) == "gangnam_share":
-						_reader_home_booms[int(boom.get("count", 0))] = int(GameState.turn)
 			elif not sell_meme:
-				if str(GameState.market_context.get("cycle", "neutral")) == "bull":
+				if _visible_market_direction(listed) == "bull":
 					var growth: String = pick.call(["nasdaq", "nvidia", "kospi_etf"])
 					if not growth.is_empty() and cash >= 300_000.0:
 						plan.append(["buy", growth, 0.5])
@@ -695,9 +697,7 @@ func _reader_can_fund_signal(board: Node, order: Array, cash: float) -> bool:
 	var budget := int(floor(cash * float(order[2])))
 	if order[0] == "mortgage":
 		var loan := int(board.call("mortgage_loan_for", budget))
-		if loan <= 0:
-			return false
-		budget += loan
+		return bool(board.call("can_fund_mortgage", budget, loan))
 	var price := float(GameState.market_prices.get(asset, 0.0))
 	return price > 0.0 and budget >= float(board.call("_min_invest", asset, price))
 

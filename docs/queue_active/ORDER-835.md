@@ -153,7 +153,7 @@
 | 성실 직장 | 0.8~2억(SYSTEMS_DESIGN 기둥 1) |
 | 도박 | 30억 몰빵보다 드물게, 대부분 파멸 |
 
-[~] 12-06 담보 주문과 숙련 전략 재측정. scenes/TradingFloor.gd, tools/FullStoryPolicyRun.gd, tools/TradingFloorFullStoryCheck.gd, docs/queue_archive/ORDER-835-E5-CAPITAL-LADDER.md 및 큐·일지.
+[~] 12-06 담보 주문과 숙련 전략 재측정. scenes/TradingFloor.gd, tools/FullStoryPolicyRun.gd, tools/TradingFloorFullStoryCheck.gd, docs/queue_archive/ORDER-835-E5-CAPITAL-LADDER.md 및 큐·일지. 시장 후보는 systems/InvestmentSystem.gd·tools/MarketModelCheck.gd의 격리 사본에서 먼저 비교.
 
 **Codex 작업.**
 1. 칸별 판 궤적표: 정책마다 M12·M24·M36·M48·M60 순자산, 대출, 문을 연 결정을 기록한다.

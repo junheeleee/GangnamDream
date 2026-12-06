@@ -28,6 +28,7 @@ func _ready() -> void:
 	await _check_bank_steps()
 	await _check_visible_cycle_orders()
 	await _check_reader_funding()
+	await _check_reader_mortgage_orders()
 	await _check_legacy_session()
 	_check_main_game_routes()
 	_check_overheard_and_headlines()
@@ -520,6 +521,47 @@ func _check_reader_funding() -> void:
 	reader.free()
 	board.queue_free()
 	inv.queue_free()
+	await get_tree().process_frame
+
+
+func _check_reader_mortgage_orders() -> void:
+	var pair := _fresh(true)
+	var board: Control = pair[1]
+	var reader := preload("res://tools/FullStoryPolicyRun.gd").new()
+	reader.set("_profile", {"trading_strategy": "mania_reader"})
+	GameState.flags["arc_gangnam_real_estate_seen"] = true
+	GameState.flags["arc_invest_first_loss_seen"] = true
+	GameState.market_context["gangnam_boom"] = {"active": true, "count": 1}
+	GameState.money = 1_000_000.0
+	board.open()
+	board.call("_select", "gangnam_share")
+	await get_tree().process_frame
+	var order := ["mortgage", "gangnam_share", 0.5]
+	_expect(not reader.call("_reader_can_fund_signal", board, order, GameState.money),
+			"reader counted the mortgage toward the minimum cash contribution")
+	board.call("_do_mortgage_buy", 500_000, 1_000_000)
+	_expect(GameState.money == 1_000_000 and GameState.loans.get("mortgage", 0) == 0
+			and board.call("orders_left") == 3 and not GameState.portfolio.has("gangnam_share"),
+			"an unavailable mortgage order changed cash, debt, shares or order slots")
+	GameState.money = 2_000_000.0
+	_expect(reader.call("_trading_plan", board) == [order] and reader.call("_trading_plan", board) == [order],
+			"previewing an affordable purchase used up the boom entry")
+	board.call("_do_mortgage_buy", 1_000_000, 2_000_000)
+	_expect(GameState.money == 1_000_000 and GameState.loans.get("mortgage", 0) == 2_000_000
+			and board.call("orders_left") == 2 and GameState.portfolio.has("gangnam_share"),
+			"minimum enabled mortgage order did not settle exactly once")
+	GameState.market_context["gangnam_boom"] = {"active": false}
+	GameState.price_history["kospi_etf"] = [120, 110, 100]
+	GameState.price_history["sp500"] = [110, 105, 100]
+	GameState.market_context["cycle"] = "bull"
+	var bullish: Array = reader.call("_trading_plan", board)
+	GameState.market_context["cycle"] = "bear"
+	_expect(reader.call("_trading_plan", board) == bullish,
+			"hidden phase changed reader orders on identical visible charts")
+	board.call("_on_close")
+	reader.free()
+	board.queue_free()
+	pair[0].queue_free()
 	await get_tree().process_frame
 
 
