@@ -881,7 +881,12 @@ func _full_story_record_month_cash_closing(snap: Dictionary) -> void:
 # cash for shares, so a negative trading amount is not an investment loss.
 func _month_activity_cash(receipts: Dictionary, first_turn: int, last_turn: int) -> Dictionary:
 	var totals := {}
+	var visits: Dictionary = GameState.flags.get("free_activity_cash", {})
 	for week in range(first_turn, last_turn + 1):
+		var free_cash: Dictionary = visits.get(str(week), {})
+		for category in ["trading", "gambling"]:
+			if free_cash.has(category):
+				totals[category] = float(totals.get(category, 0)) + float(free_cash[category])
 		var receipt: Dictionary = receipts.get(str(week), {})
 		if receipt.get("status") != "closed":
 			continue

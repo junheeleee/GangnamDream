@@ -6,7 +6,7 @@ extends Control
 ## MainGame이 인스턴스해서 child로 붙이고, setup(inv) 주입 후 open()으로 표시.
 ##
 ## ORDER-839 T1 (full run): a portfolio habit scene opens this board as the
-## week's activity. No action points: a session has `orders_per_session`
+## week's activity or opens from the player's activity menu. No limit on
 ## orders, buys are 10/25/50% of cash and sells 25/50/100% of the holding, and
 ## only assets the run's story has opened are listed (trading_floor_ledger).
 ## The tutorial popup stays off; the opening scene carries the first guidance.
@@ -22,7 +22,6 @@ const BUY_RATIOS := [0.10, 0.25, 0.50]
 const SELL_RATIOS := [0.25, 0.50, 1.0]
 static var _ledger_cache: Dictionary = {}
 
-var _orders_left: int = 0
 var _session_orders: Array[Dictionary] = []
 var _bank_borrowed := 0
 var _bank_repaid := 0
@@ -270,7 +269,6 @@ func open() -> void:
 	_session_orders.clear()
 	_bank_borrowed = 0
 	_bank_repaid = 0
-	_orders_left = int(ledger().get("orders_per_session", 3))
 	var ids := _asset_ids()
 	if _selected == "" or not ids.has(_selected):
 		_selected = _pick_default()
@@ -317,8 +315,8 @@ func get_session_summary() -> Dictionary:
 			summary["trade_book"]["bank"] = {"borrowed_won": _bank_borrowed, "repaid_won": _bank_repaid}
 	return summary
 
-func orders_left() -> int:
-	return _orders_left
+func filled_orders() -> int:
+	return _session_orders.size()
 
 static func ledger() -> Dictionary:
 	if _ledger_cache.is_empty():
@@ -341,7 +339,7 @@ static func unlocked_asset_ids(flags: Dictionary, portfolio: Dictionary,
 		if not raw is Dictionary:
 			continue
 		var tier: Dictionary = raw
-		var open := false
+		var open := bool(tier.get("available_from_start", false))
 		for flag_id in tier.get("requires_any", []):
 			if bool(flags.get(str(flag_id), false)):
 				open = true
@@ -547,16 +545,16 @@ func _refresh() -> void:
 		# moving averages, the headlines and people's talk are what a reader reads.
 		cyc_label = ""
 		_refresh_headlines()
-	var ap: int = _orders_left if full_run else GameState.action_points
+	var ap: int = GameState.action_points
 	var target_text := _tr("30억", GameState.format_money(GameState.GANGNAM_TARGET))
 	var ap_col: String = "#4adfaa" if ap > 0 else "#ff6060"
 	if full_run:
 		_hud.offset_top = 7
 		_hud.text = _tr(
-			"순자산  [font_size=22][b]%s[/b][/font_size] [color=#94a0b4]/ %s[/color]    현금  [b]%s[/b]    [color=#b1bed0]공포·탐욕 %d[/color]    [color=%s]남은 주문 %d/%d[/color]",
-			"Net worth  [font_size=22][b]%s[/b][/font_size] [color=#94a0b4]/ %s[/color]    Cash  [b]%s[/b]    [color=#b1bed0]Fear/Greed %d[/color]    [color=%s]Orders left %d/%d[/color]"
+			"순자산  [font_size=22][b]%s[/b][/font_size] [color=#94a0b4]/ %s[/color]    현금  [b]%s[/b]    [color=#b1bed0]공포·탐욕 %d[/color]",
+			"Net worth  [font_size=22][b]%s[/b][/font_size] [color=#94a0b4]/ %s[/color]    Cash  [b]%s[/b]    [color=#b1bed0]Fear/Greed %d[/color]"
 		) % [_quote_price(assets), target_text, _quote_price(cash),
-			fg, ap_col, ap, int(ledger().get("orders_per_session", 3))]
+			fg]
 	else:
 		_hud.offset_top = 12
 		var pct := clampi(int(assets / GameState.GANGNAM_TARGET * 100.0), 0, 100)
@@ -822,13 +820,8 @@ static func _current_template(news_id: String) -> Dictionary:
 
 ## Full story: ratio buttons only, spent against this session's orders.
 func _build_full_story_trade_controls(cash: float, qty: float, price: float) -> void:
-	var can_trade := _orders_left > 0
-	var note := _tr("남은 주문 %d건  ·  매수 수수료 0.3%%  ·  매도 수수료 0.5%%  ·  가격은 한 달에 한 번 움직인다",
-		"Orders left: %d  ·  Buy fee 0.3%%  ·  Sell fee 0.5%%  ·  Prices move once a month") % _orders_left
-	if not can_trade:
-		note = _tr("이번에 넣을 주문은 다 넣었다. 닫고 돌아간다.",
-			"Every order for this session is in. Close the app and go back.")
-	elif int(GameState.mental) < 70:
+	var note := _tr("매수 수수료 0.3%  ·  매도 수수료 0.5%  ·  시세는 매월 갱신", "Buy fee 0.3%  ·  Sell fee 0.5%  ·  Prices update monthly")
+	if int(GameState.mental) < 70:
 		note += _tr("\n손끝이 자꾸 엇나간다. 주문을 넣을 때마다 조금 비싸게 산 기분이 든다.",
 			"\nHis fingers keep slipping. Every order feels like it filled a little too high.")
 	_trade_label.text = note
@@ -843,7 +836,7 @@ func _build_full_story_trade_controls(cash: float, qty: float, price: float) -> 
 		var b := Button.new()
 		b.text = _tr("현금 %d%%", "%d%% of cash") % int(round(ratio * 100.0))
 		_style_btn(b, "#0e2018", "#1e7a52")
-		b.disabled = not can_trade or price <= 0.0 or cash * ratio < min_invest
+		b.disabled = price <= 0.0 or cash * ratio < min_invest
 		b.pressed.connect(func(): _do_buy(int(floor(float(GameState.money) * ratio))))
 		_make_focusable(b, "buy:%d" % i)
 		var order_amount := int(floor(cash * ratio))
@@ -858,7 +851,7 @@ func _build_full_story_trade_controls(cash: float, qty: float, price: float) -> 
 		var mb := Button.new()
 		mb.text = _tr("현금 50%% + 대출 %s", "50%% of cash + loan %s") % GameState.format_money(float(loan))
 		_style_btn(mb, "#1a1630", "#5b4bb0")
-		mb.disabled = not can_trade or not can_fund_mortgage(own, loan)
+		mb.disabled = not can_fund_mortgage(own, loan)
 		mb.pressed.connect(func(): _do_mortgage_buy(own, loan))
 		_make_focusable(mb, "buy:mortgage")
 		_buy_row.add_child(mb)
@@ -872,7 +865,7 @@ func _build_full_story_trade_controls(cash: float, qty: float, price: float) -> 
 		var b := Button.new()
 		b.text = _tr("보유 %d%%", "%d%% of holding") % int(round(r * 100.0))
 		_style_btn(b, "#201012", "#7a2e2e")
-		b.disabled = not can_trade or qty <= 0.0
+		b.disabled = qty <= 0.0
 		b.pressed.connect(func(): _do_sell(r))
 		_make_focusable(b, "sell:%d" % i)
 		_sell_row.add_child(b)
@@ -965,7 +958,7 @@ func can_fund_mortgage(own: int, loan: int) -> bool:
 
 
 func _do_mortgage_buy(own: int, loan: int) -> void:
-	if not FULL_STORY_FLOW.is_full_run() or _orders_left <= 0 or _selected != "gangnam_share":
+	if not FULL_STORY_FLOW.is_full_run() or _selected != "gangnam_share":
 		return
 	if not can_fund_mortgage(own, loan) or own != floori(GameState.money * 0.5) \
 			or loan != mortgage_loan_for(own) or _selected not in _asset_ids():
@@ -977,8 +970,6 @@ func _do_mortgage_buy(own: int, loan: int) -> void:
 
 func _do_buy(krw: int) -> void:
 	var full_run := FULL_STORY_FLOW.is_full_run()
-	if full_run and _orders_left <= 0:
-		return
 	if not full_run and GameState.action_points <= 0:
 		_flash(_tr("⚡ 시간이 없다", "⚡ No time left"), "#ff5252"); return
 	if GameState.money < float(krw) or krw <= 0:
@@ -990,7 +981,6 @@ func _do_buy(krw: int) -> void:
 		var bought: Dictionary = inv.buy_asset(_selected, float(krw))
 		if not bool(bought.get("success", false)):
 			_flash(str(bought.get("message", "")), "#ff5252"); return
-		_orders_left -= 1
 		_session_orders.append(FULL_STORY_FLOW.TRADING_SESSION.fill(_selected, "buy", bought))
 	elif not GameState.spend_ap():
 		return
@@ -1009,10 +999,7 @@ func _do_sell(ratio: float) -> void:
 	if float(owned.get("quantity", 0.0)) <= 0:
 		_flash(_tr("보유 수량이 없다", "No holdings to sell"), "#ff5252"); return
 	var full_run := FULL_STORY_FLOW.is_full_run()
-	if full_run:
-		if _orders_left <= 0:
-			return
-	elif not GameState.spend_ap():
+	if not full_run and not GameState.spend_ap():
 		return
 	var owed_home := float(GameState.loans.get("mortgage", 0.0))
 	var sold: Dictionary = inv.sell_asset(_selected, ratio)
@@ -1024,7 +1011,6 @@ func _do_sell(ratio: float) -> void:
 		# the same share, from the proceeds.
 		if _selected == "gangnam_share" and owed_home > 0.0:
 			GameState.repay("mortgage", ceilf(owed_home * clampf(ratio, 0.0, 1.0)))
-		_orders_left -= 1
 		_session_orders.append(FULL_STORY_FLOW.TRADING_SESSION.fill(_selected, "sell", sold))
 	var proceeds := float(sold["proceeds"])
 	var profit := float(sold["profit"])

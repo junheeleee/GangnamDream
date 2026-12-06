@@ -2151,6 +2151,7 @@ def validate_ui_parameterized_contract(
     for owner in (
         ("scenes/HoldemClub.gd", "_fmt"),
         ("scenes/TradingFloor.gd", "_quote_price"),
+        ("scenes/ui/FreeActivities.gd", "_cash_balance"),
         ("autoloads/GameState.gd", "format_event_text"),
     ):
         money_owners.add(owner)

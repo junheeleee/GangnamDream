@@ -26,6 +26,8 @@ def run(args):
     if not godot:
         raise RuntimeError("GODOT executable required")
     bootstrap = (ROOT / "tools/StoryNameplateBootstrap.gd").read_text()
+    setup, refusal = bootstrap.split("\nfunc _refuse(", 1)
+    bootstrap = setup.rstrip() + "\n"
     if args.capture_transitions and args.pack:
         raise ValueError("Transition recording uses the source project")
     if args.pack:
@@ -38,7 +40,7 @@ def run(args):
     else:
         bootstrap += '\n\tProjectSettings.set_setting("application/config/year_one_demo", true)\n'
     script = evidence / "year_one_bootstrap.gd"
-    script.write_text(bootstrap)
+    script.write_text(bootstrap + "\nfunc _refuse(" + refusal)
     profiles = ROOT / "tools/full_story_policy_profiles.json"
     profile = "diligent_s01"
     commit = subprocess.check_output(["git", "rev-parse", args.source + "^{commit}"], cwd=ROOT, text=True).strip()
@@ -48,6 +50,7 @@ def run(args):
         name = "GangnamDream_StoryNameplateQA_" + uuid.uuid4().hex
         env = dict(os.environ, STORY_NAMEPLATE_QA_NAMESPACE=name, YEAR_ONE_CHECK_LOCALE=locale,
                    YEAR_ONE_CHECK_CONFIRM=DEVICES[locale], YEAR_ONE_TEST_OVERLAY=str(evidence / "year-one-tests.zip"))
+        env["FREE_ACTIVITY_CHECK"] = "1" if args.free_activities and locale == "ko" else "0"
         options = ["--main-pack", str(args.pack.resolve())] if args.pack else ["--path", str(ROOT)]
         logfile = evidence / (locale + "-engine.log")
         scene = "YearOneDemoCheck"
@@ -80,5 +83,6 @@ if __name__ == "__main__":
     parser.add_argument("--capture-transitions", action="store_true", help="record the Korean and English rendered first-year card exits at 1280×800")
     parser.add_argument("--pack", type=Path)
     parser.add_argument("--evidence", type=Path)
+    parser.add_argument("--free-activities", action="store_true", help="exercise repeat investments and gambling in the Korean new game")
     parser.add_argument("--source", default="HEAD")
     run(parser.parse_args())

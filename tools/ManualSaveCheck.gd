@@ -3904,7 +3904,7 @@ func _drive_activity_trading(main_game: Control) -> bool:
 	var amount: int = int(floor(cash_before * 0.25))
 	var minimum: float = float(board.call("_min_invest", aid, price))
 	var valid: bool = board.visible and listed.has(aid) and price > 0.0 \
-		and amount >= int(ceil(minimum)) and int(board.call("orders_left")) == 3
+		and amount >= int(ceil(minimum)) and int(board.call("filled_orders")) == 0
 	_expect(valid, "trading actual asset/price/minimum/order precondition invalid")
 	if not valid:
 		return false
@@ -3915,7 +3915,7 @@ func _drive_activity_trading(main_game: Control) -> bool:
 	var bought_holding: Dictionary = GameState.portfolio.get(aid, {})
 	var qty_after_buy: float = float(bought_holding.get("quantity", 0.0))
 	valid = GameState.money == cash_before - float(amount) and qty_after_buy > qty_before \
-		and int(board.call("orders_left")) == 2 and int(board.call("get_session_summary")["rounds"]) == 1
+		and int(board.call("filled_orders")) == 1 and int(board.call("get_session_summary")["rounds"]) == 1
 	_expect(valid, "trading actual buy failed")
 	if not valid:
 		return false
@@ -3928,7 +3928,7 @@ func _drive_activity_trading(main_game: Control) -> bool:
 	var fills: Array = book.get("orders", [])
 	valid = GameState.money > cash_after_buy \
 		and is_equal_approx(qty_after_sell, qty_after_buy * 0.5) \
-		and int(board.call("orders_left")) == 1 \
+		and int(board.call("filled_orders")) == 2 \
 		and summary == {"game_id": "trading", "rounds": 2, "trades": 2,
 			"net": float(round(GameState.money - cash_before)), "trade_book": book} \
 		and FULL_STORY_FLOW.TRADING_SESSION.valid(book, 2) \

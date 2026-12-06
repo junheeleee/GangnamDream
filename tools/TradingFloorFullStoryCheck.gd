@@ -2,7 +2,7 @@ extends Node
 ## ORDER-839 T1 regression: the trading board is a full-story activity.
 ## The portfolio habit scenes' first choice opens it (FullStoryFlow activity
 ## `trading_floor`), the habit calls again after four weeks at the earliest,
-## a session has three orders without spending action points, buys are cash
+## orders have no quota or action-point cost, buys are cash
 ## ratios and sells holding ratios, only assets the story has opened are
 ## listed (a holding always stays), the hidden low-mental fee is capped, the
 ## chart keeps sixty months, and the session summary is what MainGame
@@ -220,7 +220,7 @@ func _expect(condition: bool, message: String) -> void:
 
 func _check_ledger() -> void:
 	var ledger := BOARD.ledger()
-	_expect(int(ledger.get("orders_per_session", 0)) == 3, "orders_per_session is not 3")
+	_expect(not ledger.has("orders_per_session"), "unexpected order quota")
 	var asset_ids := {}
 	for asset in DataRegistry.assets:
 		asset_ids[str(asset.get("id", ""))] = true
@@ -231,7 +231,7 @@ func _check_ledger() -> void:
 		for event_id in tier.get("requires_any_event", []):
 			_expect(not DataRegistry.find_event(str(event_id)).is_empty(),
 				"tier %s waits for missing scene %s" % [tier.get("id"), event_id])
-		_expect(not (tier.get("requires_any", []) as Array).is_empty()
+		_expect(tier.get("available_from_start", false) or not (tier.get("requires_any", []) as Array).is_empty()
 			or not (tier.get("requires_any_event", []) as Array).is_empty(),
 			"tier %s opens with nothing" % tier.get("id"))
 
@@ -294,19 +294,19 @@ func _check_activity_source() -> void:
 
 
 func _check_unlocks() -> void:
-	_expect(BOARD.unlocked_asset_ids({}, {}).is_empty(), "assets listed before the first lesson")
+	_expect(BOARD.unlocked_asset_ids({}, {}) == ["kospi_etf", "sp500", "samsung", "reits"], "starter assets missing before the first lesson")
 	var first := BOARD.unlocked_asset_ids({"investment_lesson_1": true}, {})
 	_expect(first == ["kospi_etf", "sp500", "samsung", "reits"], "first lesson opens %s" % str(first))
 	var coins := BOARD.unlocked_asset_ids({"investment_lesson_1": true}, {},
 		[{"event_id": "inv_crypto_mania", "turn": 60, "choice_index": 1}])
 	_expect(coins.has("bitcoin") and coins.has("meme_coin"), "the crypto scene does not open coins")
 	var property := BOARD.unlocked_asset_ids({"pb_access": true}, {})
-	_expect(property == ["officetel", "gangnam_share"], "private banking opens %s" % str(property))
+	_expect(property.has("officetel") and property.has("gangnam_share"), "private banking opens %s" % str(property))
 	var startup := BOARD.unlocked_asset_ids({}, {},
 		[{"event_id": "arc_jaehyuk_03_pitch", "turn": 104, "choice_index": 0}])
 	_expect(startup.has("seed_startup") and startup.has("ai_startup"), "a startup pitch does not open startup stakes")
 	var held := BOARD.unlocked_asset_ids({}, {"nasdaq_3x": {"quantity": 1.0, "avg_price": 90000.0}})
-	_expect(held == ["nasdaq_3x"], "a holding is not kept on the board")
+	_expect(held.has("nasdaq_3x"), "a holding is not kept on the board")
 
 
 func _fresh(full_run: bool) -> Array:
@@ -366,7 +366,7 @@ func _check_full_run_session() -> void:
 	var ap_before := int(GameState.action_points)
 	board.open()
 	await get_tree().process_frame
-	_expect(board.visible and int(board.call("orders_left")) == 3, "a session does not open with three orders")
+	_expect(board.visible and int(board.call("filled_orders")) == 0, "a new session already has fills")
 	_expect(bool(GameState.flags.get("trading_board_opened", false)), "opening the board is not recorded")
 	_expect(not (board.call("_asset_ids") as Array).has("bitcoin"), "a locked asset is listed")
 	# The fee warning gains a second line below 70 mental.
@@ -399,15 +399,15 @@ func _check_full_run_session() -> void:
 	GameState.loans = loans
 	board.call("_do_sell", 0.5)
 	board.call("_do_buy", int(floor(float(GameState.money) * 0.1)))
-	_expect(int(board.call("orders_left")) == 0, "three orders did not use the session")
-	var after_three := float(GameState.money)
-	board.call("_do_buy", int(floor(float(GameState.money) * 0.1)))
-	_expect(float(GameState.money) == after_three, "a fourth order went through")
+	_expect(int(board.call("filled_orders")) == 3, "three fills were not recorded")
 	var summary: Dictionary = board.call("get_session_summary")
 	_expect(int(summary.get("rounds", -1)) == 3, "the summary does not count three orders")
 	_expect(float(summary.get("net", 0.5)) == floor(float(summary.get("net", 0.5))),
 		"the session net is not whole won")
 	_check_settled_fills(summary)
+	var after_three := float(GameState.money)
+	board.call("_do_buy", int(floor(float(GameState.money) * 0.1)))
+	_expect(float(GameState.money) < after_three and board.filled_orders() == 4, "a fourth order was blocked")
 	# A tired mind pays at most the capped hidden fee.
 	GameState.mental = 0
 	var fee: Dictionary = inv.buy_asset("sp500", 1_000_000.0)
@@ -462,7 +462,7 @@ func _check_pad_order_path() -> void:
 	await _pad_press(JOY_BUTTON_DPAD_RIGHT)
 	var note: Label = board.get("_trade_label")
 	_expect(_focus_key() == "buy:1" and note.text.contains(LocaleManager.format_whole_won(2_500_000)), "25% order preview missing")
-	_expect(GameState.money == 10_000_000 and board.orders_left() == 3, "browsing placed an order")
+	_expect(GameState.money == 10_000_000 and board.filled_orders() == 0, "browsing placed an order")
 	await _pad_press(JOY_BUTTON_A)
 	var orders: Array = board.get_session_summary().trade_book.orders
 	_expect(orders.size() == 1 and orders[0].asset_id == asset and orders[0].cash == -2_500_000 and GameState.money == 7_500_000 and GameState.portfolio.has(asset), "pad confirmation did not fill the selected stock exactly once")
@@ -555,18 +555,18 @@ func _check_reader_funding() -> void:
 			"the reader could not fund an unlocked signal from its ETF")
 	board.call("_select", "kospi_etf")
 	board.call("_do_sell", 1.0)
-	_expect(GameState.money == 2_425_036.0 and int(board.call("orders_left")) == 2,
+	_expect(GameState.money == 2_425_036.0 and int(board.call("filled_orders")) == 1,
 			"the W162 ETF sale did not fund the second order with settled cash")
 	board.call("_select", "meme_coin")
 	board.call("_do_buy", int(floor(float(GameState.money) * 0.5)))
-	_expect(GameState.portfolio.has("meme_coin") and int(board.call("orders_left")) == 1,
+	_expect(GameState.portfolio.has("meme_coin") and int(board.call("filled_orders")) == 2,
 			"the signal purchase did not settle on the actual board")
 	GameState.money = -1.0
 	GameState.market_context["crypto_bubble"] = {"active": false}
 	_expect(reader.call("_trading_plan", board) == [["sell", "meme_coin", 1.0]],
 			"low cash suppressed the signal exit")
 	board.call("_do_sell", 1.0)
-	_expect(not GameState.portfolio.has("meme_coin") and int(board.call("orders_left")) == 0,
+	_expect(not GameState.portfolio.has("meme_coin") and int(board.call("filled_orders")) == 3,
 			"the sale did not settle with a negative cash balance")
 	board.call("_on_close")
 	reader.free()
@@ -594,7 +594,7 @@ func _check_reader_mortgage_orders() -> void:
 			"the unavailable mortgage button accepted input")
 	board.call("_do_mortgage_buy", 500_000, 1_000_000)
 	_expect(GameState.money == 1_000_000 and GameState.loans.get("mortgage", 0) == 0
-			and board.call("orders_left") == 3 and not GameState.portfolio.has("gangnam_share"),
+			and board.call("filled_orders") == 0 and not GameState.portfolio.has("gangnam_share"),
 			"an unavailable mortgage order changed cash, debt, shares or order slots")
 	GameState.money = 2_000_000.0
 	_expect(reader.call("_trading_plan", board) == [order] and reader.call("_trading_plan", board) == [order],
@@ -608,7 +608,7 @@ func _check_reader_mortgage_orders() -> void:
 		pad.button_index = JOY_BUTTON_A
 		await _bank_input(buy, pad)
 	_expect(GameState.money == 1_000_000 and GameState.loans.get("mortgage", 0) == 2_000_000
-			and board.call("orders_left") == 2 and GameState.portfolio.has("gangnam_share"),
+			and board.call("filled_orders") == 1 and GameState.portfolio.has("gangnam_share"),
 			"minimum enabled mortgage order did not settle exactly once")
 	GameState.market_context["gangnam_boom"] = {"active": false}
 	GameState.price_history["kospi_etf"] = [120, 110, 100]

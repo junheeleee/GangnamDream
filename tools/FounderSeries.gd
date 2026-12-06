@@ -150,8 +150,6 @@ func _play_activity(name: String) -> bool:
 			main._open_trading_floor()
 			var board: Node = main.trading_floor
 			for order in _trading_plan(board):
-				if board.orders_left() <= 0:
-					break
 				var asset := str(order[1])
 				board._select(asset)
 				if order[0] == "buy":

@@ -14,6 +14,7 @@ extends Control
 # ── 노출 색상 ─────────────────────────────────────────────────
 const DEMO_CORE_LOOP_V2 := preload("res://systems/DemoCoreLoopV2.gd")
 const RHYTHM_RECALL := preload("res://systems/RhythmRecall.gd")
+const FREE_ACTIVITIES := preload("res://scenes/ui/FreeActivities.gd")
 const FULL_STORY_FLOW := preload("res://systems/FullStoryFlow.gd")
 const CHAPTER5_CAUSAL_ROUTE := preload("res://systems/Chapter5CausalRoute.gd")
 const CHAPTER5_FINALE_ROUTE := preload("res://systems/Chapter5FinaleRoute.gd")
@@ -339,6 +340,9 @@ var _wedding_lights_out: ColorRect
 var _wedding_lights_out_tween: Tween
 var _wedding_lights_out_handoff := false
 var _auto_button: Button = null
+var _activities_button: Button
+var _activities: CanvasLayer
+var _activity_previous_focus: Control
 var _auto_mode: bool = false
 var _auto_wait: float = -1.0
 var _auto_button_signature: String = ""
@@ -1253,6 +1257,13 @@ func _build_ui():
 	_hud_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	_build_dialogue_log_button()
 	_build_story_audio_settings_button()
+	if FULL_STORY_FLOW.is_full_run() and not _read_only_replay:
+		_activities_button = _audio_settings_button.duplicate(0) as Button
+		_activities_button.name = "ActivitiesButton"
+		_activities_button.tooltip_text = ""
+		_refresh_activities_label()
+		_activities_button.pressed.connect(_open_free_activities)
+		add_child(_activities_button)
 	resized.connect(_on_story_header_resized)
 	_dialogue_log_button.minimum_size_changed.connect(_layout_story_header)
 	_audio_settings_button.minimum_size_changed.connect(_layout_story_header)
@@ -1307,10 +1318,17 @@ func _layout_story_header() -> void:
 	for button in [_dialogue_log_button, _audio_settings_button]:
 		button.offset_top = safe_y
 		button.offset_bottom = safe_y + header_height
+	var left_edge := _dialogue_log_button.offset_left
+	if is_instance_valid(_activities_button):
+		_activities_button.offset_right = left_edge - 8
+		_activities_button.offset_left = _activities_button.offset_right - _activities_button.get_combined_minimum_size().x
+		_activities_button.offset_top = safe_y
+		_activities_button.offset_bottom = safe_y + header_height
+		left_edge = _activities_button.offset_left
 	# The legacy-only badge still docks at x18..118; keep its HUD reservation.
 	_hud_metrics.offset_left = maxf(safe_x, 128.0) \
 		if BUILD_FLAVOR.is_core_loop_v2_playtest_build() else safe_x
-	_hud_metrics.offset_right = _dialogue_log_button.offset_left - 14.0
+	_hud_metrics.offset_right = left_edge - 14.0
 	_hud_metrics.offset_top = safe_y
 	_hud_metrics.offset_bottom = -4.0
 	_hud_metrics.add_theme_constant_override("separation", 10 if viewport_size.x < 1100 else 18)
@@ -1340,7 +1358,42 @@ func _build_dialogue_log_button() -> void:
 	add_child(_dialogue_log_button)
 	_refresh_dialogue_log_button(true)
 
+func _refresh_activities_label() -> void:
+	if is_instance_valid(_activities_button):
+		_activities_button.text = "%s  [%s]" % [FREE_ACTIVITIES.menu_title(), ControllerHints.shoulder_r()]
+
+
+func _open_free_activities() -> void:
+	if not FULL_STORY_FLOW.is_full_run() or not FULL_STORY_FLOW.valid_session() or _read_only_replay or GameState.is_game_over \
+			or is_instance_valid(_activities) or is_instance_valid(_interaction_beat) \
+			or is_instance_valid(_audio_settings_popup) or is_instance_valid(_dialogue_log_popup) \
+			or not can_manual_save_story() or get_tree().paused:
+		return
+	_activity_previous_focus = get_viewport().gui_get_focus_owner()
+	_pause_story_countdown_for_settings()
+	_reset_advance_hold()
+	_activities = FREE_ACTIVITIES.new()
+	_activities.visit_finished.connect(_save_free_visit)
+	_activities.returned.connect(_return_from_free_activities)
+	add_child(_activities)
+
+
+func _save_free_visit() -> void:
+	var context := build_save_resume_context()
+	_activities.save_warning.visible = context.is_empty() or not SaveManager.autosave(context)
+
+
+func _return_from_free_activities() -> void:
+	_activities = null
+	_resume_story_countdown_after_settings()
+	_refresh_hud()
+	if is_instance_valid(_activity_previous_focus) and _activity_previous_focus.is_visible_in_tree():
+		_activity_previous_focus.call_deferred("grab_focus")
+	_activity_previous_focus = null
+
+
 func _refresh_story_input_hints() -> void:
+	_refresh_activities_label()
 	_refresh_continue_hint_text()
 	_refresh_auto_button()
 	_refresh_dialogue_log_button()
@@ -9628,6 +9681,10 @@ func _unhandled_input(event: InputEvent):
 		return
 	if event.is_action_pressed("gd_menu"):
 		_open_audio_settings()
+		get_viewport().set_input_as_handled()
+		return
+	if event.is_action_pressed("gd_tab_next") and is_instance_valid(_activities_button):
+		_open_free_activities()
 		get_viewport().set_input_as_handled()
 		return
 	if _is_auto_toggle_event(event):

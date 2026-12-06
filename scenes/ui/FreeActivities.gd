@@ -1,0 +1,159 @@
+extends CanvasLayer
+## A visit borrows the live run's wallet. The game at the table settles each
+## transaction; the menu only records its cash movement for the monthly bill.
+signal returned
+signal visit_finished
+
+const MARKET := preload("res://systems/InvestmentSystem.gd")
+const GAMES := {
+	"trading": preload("res://scenes/TradingFloor.gd"),
+	"race": preload("res://scenes/RaceTrack.gd"),
+	"holdem": preload("res://scenes/HoldemClub.gd"),
+	"casino": preload("res://scenes/JeongseonCasino.gd"),
+}
+const TABLES := {
+	"baccarat_table": preload("res://scenes/BaccaratTable.gd"),
+	"blackjack_table": preload("res://scenes/BlackjackTable.gd"),
+	"slot_machine_game": preload("res://scenes/SlotMachineGame.gd"),
+	"roulette_table": preload("res://scenes/RouletteTable.gd"),
+	"big_wheel_game": preload("res://scenes/BigWheelGame.gd"),
+	"dai_sai_table": preload("res://scenes/DaiSaiTable.gd"),
+}
+
+var menu := ColorRect.new()
+var session: Control
+var buttons := {}
+var entry_cash := 0.0
+var owns_pause := false
+var save_warning: Label
+var balance: Label
+
+static func menu_title() -> String:
+	return LocaleManager.ui("투자 · 도박", "Investing & Gambling")
+
+
+func _cash_balance() -> String:
+	return LocaleManager.ui("계좌 잔액 %s", "BALANCE %s") % LocaleManager.format_whole_won(roundi(GameState.money))
+
+
+func _ready() -> void:
+	layer = 95
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	owns_pause = not get_tree().paused
+	get_tree().paused = true
+	add_child(menu)
+	menu.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	menu.color = Color("#08090ccb")
+	var center := CenterContainer.new()
+	menu.add_child(center)
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var panel := PanelContainer.new()
+	center.add_child(panel)
+	UIStyle.beat_panel(panel, Color(UIStyle.C_BG_PANEL), Vector4(32, 24, 32, 24))
+	var column := VBoxContainer.new()
+	column.custom_minimum_size.x = 320
+	column.add_theme_constant_override("separation", 12)
+	panel.add_child(column)
+	column.add_child(UIStyle.make_label(menu_title(), 28, UIStyle.C_TEXT_PRIMARY, true))
+	balance = UIStyle.make_label(_cash_balance(), 20, UIStyle.C_TEXT_PRIMARY)
+	column.add_child(balance)
+	column.add_child(HSeparator.new())
+	var labels := {
+		"trading": LocaleManager.ui("투자", "Investments"),
+		"race": LocaleManager.ui("경마장", "Racetrack"),
+		"holdem": LocaleManager.ui("홀덤", "Hold’em"),
+		"casino": LocaleManager.ui("정선 카지노", "Jeongseon Casino"),
+		"back": LocaleManager.ui("돌아가기", "Back"),
+	}
+	for key in labels:
+		var button := Button.new()
+		button.name = key
+		button.text = labels[key]
+		button.custom_minimum_size.y = 48
+		column.add_child(button)
+		buttons[key] = button
+		if key == "back":
+			button.pressed.connect(_leave)
+		else:
+			button.pressed.connect(_visit.bind(key))
+	save_warning = UIStyle.make_label(LocaleManager.ui("저장에 실패했습니다.", "Save failed."), 16, UIStyle.C_TEXT_PRIMARY)
+	save_warning.hide()
+	column.add_child(save_warning)
+	buttons.trading.grab_focus()
+
+
+func _visit(key: String) -> void:
+	if is_instance_valid(session) or not menu.visible or not GAMES.has(key):
+		return
+	menu.hide()
+	var area := Control.new()
+	add_child(area)
+	area.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	session = GAMES[key].new()
+	if key == "trading":
+		var market := MARKET.new()
+		area.add_child(market)
+		market.initialize()
+		session.setup(market)
+	if key == "casino":
+		for property in TABLES:
+			var table: Control = TABLES[property].new()
+			area.add_child(table)
+			session.set(property, table)
+	area.add_child(session)
+	entry_cash = GameState.money
+	session.closed.connect(_end_visit.bind(key, area), CONNECT_ONE_SHOT)
+	session.open()
+
+
+func _end_visit(key: String, area: Control) -> void:
+	var result: Dictionary = session.get_session_summary()
+	if int(result.get("rounds", 0)) > 0:
+		var action := {"trading": "invest_trading", "race": "gamble_racetrack", "casino": "gamble_casino", "holdem": "gamble_holdem"}
+		var place := "racetrack" if key == "race" else key
+		GameState.register_action_axis("money", place, action[key])
+	var net := roundi(GameState.money - entry_cash)
+	if net != 0:
+		var history: Dictionary = GameState.flags.get("free_activity_cash", {})
+		var week := str(GameState.turn)
+		var totals: Dictionary = history.get(week, {})
+		var category := "trading" if key == "trading" else "gambling"
+		totals[category] = int(totals.get(category, 0)) + net
+		history[week] = totals
+		GameState.flags["free_activity_cash"] = history
+	session = null
+	# First-visit tutorials own focus until their last frame is gone.
+	area.process_mode = Node.PROCESS_MODE_DISABLED
+	area.tree_exited.connect(_restore_menu_focus.bind(key), CONNECT_ONE_SHOT | CONNECT_DEFERRED)
+	area.hide()
+	area.queue_free()
+	balance.text = _cash_balance()
+	menu.show()
+	buttons[key].grab_focus()
+	visit_finished.emit()
+
+
+func _restore_menu_focus(key: String) -> void:
+	if menu.visible and session == null and not is_queued_for_deletion():
+		buttons[key].grab_focus()
+
+
+func _leave() -> void:
+	if session != null or is_queued_for_deletion():
+		return
+	if owns_pause:
+		get_tree().paused = false
+		owns_pause = false
+	queue_free()
+	returned.emit()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if menu.visible and event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		_leave()
+
+
+func _exit_tree() -> void:
+	if owns_pause:
+		get_tree().paused = false
