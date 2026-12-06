@@ -203,8 +203,14 @@ func _check_rest_quit_and_holding() -> void:
 	_expect(HABIT.take_scene({"holdem_visited": true, "holdem_quit": true}, 70, false, [], _always) == "",
 		"hold'em called after the player quit")
 	var invest := {"investment_lesson_1": true}
-	_expect(HABIT.take_scene(invest.duplicate(), 40, false, [], _always) == "",
-		"the account called without a holding")
+	var learner := invest.duplicate()
+	var offer := HABIT.take_scene(learner, 40, false, [], _always)
+	_expect(offer == "habit_portfolio_check", "a learner with only cash missed the first account visit")
+	var declined := [_log(offer, 40, 1)]
+	_expect(HABIT.take_scene(learner, 41, false, declined, _always).is_empty(),
+		"declining the first visit offered the account again immediately")
+	_expect(HABIT.take_scene(learner, 44, false, declined, _always) == "habit_portfolio_check",
+		"declining once permanently blocked a cash-only learner")
 	_expect(HABIT.take_scene(invest, 40, true, [], _always) == "habit_portfolio_check",
 		"the account did not call with a holding")
 

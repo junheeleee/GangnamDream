@@ -266,7 +266,7 @@ func _check_activity_source() -> void:
 		if str((raw as Dictionary).get("id", "")) == "portfolio":
 			portfolio = raw
 	var lesson := {"investment_lesson_1": true}
-	_expect(not HABIT._eligible(portfolio, lesson, false), "the board is offered before any holding or visit")
+	_expect(HABIT._eligible(portfolio, lesson, false), "a learner needs a purchase to reach the first order")
 	_expect(HABIT._eligible(portfolio, lesson, true), "a holding does not open the board")
 	_expect(HABIT._eligible(portfolio, {"invest_self_directed": true}, false),
 		"'I have my own way' does not lead to the board")
@@ -274,6 +274,12 @@ func _check_activity_source() -> void:
 	_expect(BOARD.unlocked_asset_ids({"invest_self_directed": true}, {}).has("kospi_etf"),
 		"a self-directed investor sees no assets")
 	var guidance: Dictionary = DataRegistry.find_event("arc_invest_guidance")
+	for index in [0, 1]:
+		var actual_flags := {}
+		for flag_id in guidance.choices[index].flags:
+			actual_flags[flag_id] = true
+		_expect(HABIT._eligible(portfolio, actual_flags, false) == (index == 0),
+				"the lesson and savings answers did not lead to their own account access")
 	var own_way: Array = ((guidance.get("choices", []) as Array)[2] as Dictionary).get("flags", [])
 	_expect(own_way.has("invest_self_directed"), "'I have my own way' does not record the investor")
 	_expect(HABIT._eligible(portfolio, {"investment_lesson_1": true, "trading_board_opened": true}, false),
