@@ -30,6 +30,7 @@ func _ready() -> void:
 		GameState.call("_restore_serialized_snapshot_exact", initial, false)
 		var start := _prepare_choice_state(id)
 		for mode in ["button", "advance", "saved"]:
+			BGMPlayer.enter_ambient_bed(0.0)
 			GameState.call("_restore_serialized_snapshot_exact", start, false)
 			seed(842)
 			if not await _spawn_story_fixture(id if id.begins_with("chapter_card_") else "story_pressure"):
@@ -50,6 +51,10 @@ func _ready() -> void:
 				observations.append({"state": GameState.serialize().duplicate(true)})
 			else:
 				var pages: Array = _story.get("_paragraphs")
+				# The fixture jumps to the choice rail. Reproduce the score cues
+				# a reader passed before reaching it, including in the old save.
+				for page in range(1, pages.size()):
+					BGMPlayer.play_scene_paragraph_music(event, str(_story.get("_event_cg_id")), page)
 				_story.set("_para_index", pages.size() - 1)
 				_story.set("_typing", false)
 				_story.set("_direction_hold_active", false)
