@@ -171,3 +171,5 @@ Codex 의견 [§18~21 인계](../queue_backlog/ORDER-844-HANDS-ON-LOCATIONS.md)
 [§25·26 지연·창업 실측](../queue_archive/ORDER-844-M55-STARTUP.md).
 
 - [x] §17 [한빛 채용·급여·전후 각 1,000판](../queue_archive/ORDER-844-HANBIT.md).
+
+[~] main CI 수리 · 현금 영수증 생성·해제와 영수증·거래 창 공통 테마. StoryMode, StoryCashSlip, JanuaryReceipt, FreeActivities.
