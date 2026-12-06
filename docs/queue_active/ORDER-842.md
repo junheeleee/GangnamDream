@@ -5,9 +5,9 @@
 사용자 지시 2026-11-30 "코덱스 작업지시 쭉 시켜". C1·C6 기여: 대표 플레이의 몰입과 세 갈래의 장면 품질.
 부모 계획 D0~D7: [ORDER-842-DIRECTION-ROLLOUT](../queue_backlog/ORDER-842-DIRECTION-ROLLOUT.md). 근거: [연출 진단과 첫 배치 설계](../queue_backlog/CLAUDE-DIRECTION-DESIGN-2026-11-30.md) §10·§12.
 담당: Codex(구현·글·그림·소리·화면 QA). 검토: Claude(같은 조건 녹화 비교).
-이 사양에는 지금 배치만 둔다. 배치가 끝나면 다음 단계를 부모 계획에서 올린다.
+현재 배치만 기록한다.
 
-완료한 D0·D1 배치 원문은 [보관본](../queue_archive/ORDER-842-D0-D1.md)에 있다.
+D0·D1 [보관본](../queue_archive/ORDER-842-D0-D1.md)
 
 ## 다음 배치
 
@@ -120,3 +120,5 @@ D6 플로어와 테이블은 92 BPM·16마디(41.739초)를 공유하고 입장�
 ## Codex 의견 (2026-12-06) · 선택지
 
 중반·투자 94개 중 55개를 고쳤다. [1차](../queue_archive/ORDER-842-MIDGAME-INVESTMENT-READ.md) · [2-1 검수](../queue_archive/ORDER-842-ARC-CHOICES-2-1.md)
+
+[~] 선택으로 돈이 움직이는 순간 · StoryMode와 실플레이 검사.
