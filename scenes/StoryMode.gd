@@ -364,7 +364,7 @@ var _audio_sfx_slider: HSlider = null
 var _audio_vibration_toggle: CheckButton = null
 var _audio_vibration_slider: HSlider = null
 var _simplify_toggle: CheckButton = null
-var _simplified_press := false
+var _consume_confirm_release := false
 var _audio_reduce_motion_toggle: CheckButton = null
 var _story_text_size: String = STORY_TEXT_SIZE_DEFAULT
 var _story_text_size_buttons: Dictionary = {}
@@ -390,6 +390,8 @@ const HANDS_ON_BEATS: JSON = preload("res://content/meta/hands_on_beats.json")
 var _story_presence: Control = null
 ## Hands-on beats that open after a result's last page (ORDER-843).
 const PIN_PAD_BEAT := preload("res://scenes/fx/PinPadBeat.gd")
+const PROLOGUE_DAD := "story_prologue_dad"
+const PROLOGUE_FLASHFORWARD := "story_flashforward"
 const TRACE_WRITE_BEAT := preload("res://scenes/fx/TraceWriteBeat.gd")
 const FEED_BEAT := preload("res://scenes/fx/FeedBeat.gd")
 const SCAN_BEAT := preload("res://scenes/fx/ScanBeat.gd")
@@ -4425,7 +4427,7 @@ func _direct_continue_action_text() -> String:
 	if choice_index < 0:
 		return ""
 	if str(_current.get("id", "")) in [
-			"story_flashforward", "story_arrival", "story_knee_door", "story_knee_witness",
+			PROLOGUE_FLASHFORWARD, "story_arrival", "story_knee_door", "story_knee_witness",
 			"story_last_payment_wait", "story_last_payment_exit", "story_pressure",
 			"arc_father_passing_hospital_room", "arc_father_passing_deal_morning"]:
 		return _tr("계속", "Continue")
@@ -5332,7 +5334,7 @@ func _load_next_event():
 		var titles: Dictionary = TIME_CARDS.data.get(event_id, {})
 		var caption := str(titles.get(LocaleManager.language, ""))
 		if _is_chapter_card or not caption.is_empty():
-			if event_id == "story_flashforward":
+			if event_id == PROLOGUE_FLASHFORWARD:
 				# The future opens in silence. The hub may already be playing
 				# the present-day home and winter street underneath this cover.
 				BGMPlayer.clear_ambience_immediate()
@@ -6638,7 +6640,7 @@ func _start_first_paragraph() -> void:
 
 func _play_current_paragraph_audio(paragraph_index: int) -> void:
 	var event_id := str(_current.get("id", ""))
-	if event_id == "story_prologue_dad" and paragraph_index > 0:
+	if event_id == PROLOGUE_DAD and paragraph_index > 0:
 		AudioManager.stop_sound("handset_tv")
 	if event_id == "arc_father_passing" and paragraph_index >= 2:
 		BGMPlayer.clear_ambience_immediate()
@@ -7852,7 +7854,7 @@ func _refresh_story_paragraph_presentation(
 		HYUNSU_CONNECTED_CALL:
 			if _pending_result_choice_index == 0:
 				call_end_source_index = 2
-		"story_prologue_dad":
+		PROLOGUE_DAD:
 			match _pending_result_choice_index:
 				0: call_end_source_index = 2
 				1: call_end_source_index = 1
@@ -7987,13 +7989,13 @@ func _sync_dialogue_band_speaker() -> bool:
 	var father_on_line := false
 	if not _showing_choices:
 		match event_id:
-			"story_flashforward":
+			PROLOGUE_FLASHFORWARD:
 				if not _pending_after_result and source == 1:
 					handset_text = _tr("부재중 전화", "MISSED CALL")
 			"story_last_payment_word":
 				if _pending_after_result and _pending_result_choice_index in [0, 2] and source == 0:
 					name_text = LocaleManager.localize_player_name(_story_player_display_name())
-			"story_prologue_dad":
+			PROLOGUE_DAD:
 				father_on_line = not _pending_after_result and source in [0, 1]
 				if father_on_line and source == 1:
 					name_text = _tr("아버지", "Father")
@@ -9556,24 +9558,34 @@ func _input(event: InputEvent) -> void:
 	if is_instance_valid(_time_card):
 		get_viewport().set_input_as_handled()
 		if primary and event.is_pressed() and not event.is_echo():
-			_simplified_press = true
+			_consume_confirm_release = true
 			_time_card.call("finish")
 		elif primary and not event.is_pressed():
-			_simplified_press = false
+			_consume_confirm_release = false
 		return
 	if not primary:
 		return
-	if _simplified_press and event.is_echo():
+	if _interaction_beat is TRACE_WRITE_BEAT and event.is_action_released("ui_accept"):
+		_interaction_beat.set_write_held(false)
+	if _consume_confirm_release and event.is_echo():
 		get_viewport().set_input_as_handled()
 		return
-	if _simplified_press and not event.is_pressed():
-		_simplified_press = false
+	if _consume_confirm_release and not event.is_pressed():
+		_consume_confirm_release = false
 		get_viewport().set_input_as_handled()
 	elif is_instance_valid(_interaction_beat) and event.is_pressed() and not event.is_echo() \
 			and bool(SaveManager.get_setting("simplify_hands_on", false)):
-		_simplified_press = true
+		_consume_confirm_release = true
 		get_viewport().set_input_as_handled()
 		_interaction_beat.call("auto_complete")
+	elif _interaction_beat is TRACE_WRITE_BEAT and event.is_action("ui_accept"):
+		# Route the fresh press before the focused GUI can consume it. The same
+		# release belongs to the notebook even after its choices have appeared.
+		get_viewport().set_input_as_handled()
+		if event.is_action_pressed("ui_accept"):
+			ControllerHints.track_input_source(event)
+			_consume_confirm_release = true
+			_interaction_beat.set_write_held(true)
 
 
 func _unhandled_input(event: InputEvent):
@@ -11319,7 +11331,7 @@ func _finish_all():
 	SceneTransition.go(ret, true, 2.0 if ward_exit and not _living_reduced_motion() else -1.0)
 
 func _exit_tree() -> void:
-	if str(_current.get("id", "")) == "story_prologue_dad":
+	if str(_current.get("id", "")) == PROLOGUE_DAD:
 		AudioManager.stop_sound("handset_tv")
 	_stop_story_choice_countdown()
 	if str(_current.get("id", "")) == HYUNSU_CONNECTED_CALL:

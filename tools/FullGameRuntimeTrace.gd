@@ -402,7 +402,9 @@ func _drive_story_beat(beat: Control) -> void:
 			for digit in 4:
 				await _send_key(KEY_1)
 			await _send_key(KEY_ENTER)
-		preload("res://scenes/fx/TraceWriteBeat.gd"), preload("res://scenes/fx/ScanBeat.gd"):
+		preload("res://scenes/fx/TraceWriteBeat.gd"):
+			await _send_key(KEY_ENTER, 2.6)
+		preload("res://scenes/fx/ScanBeat.gd"):
 			await _send_key(KEY_RIGHT, 2.6)
 		preload("res://scenes/fx/FeedBeat.gd"):
 			var params: Dictionary = beat.get("params")

@@ -1,4 +1,11 @@
 {
+  "hands_on.notebook.hold": {
+    "ko": "{button} 길게 눌러 쓰기",
+    "en": "Hold {button} to write",
+    "ja": "{button} 長押しで書く",
+    "zh-CN": "长按 {button} 书写",
+    "zh-TW": "長按 {button} 書寫"
+  },
   "hands_on.simplify.label": {
     "ko": "조작 단순화",
     "en": "Simplify hands-on moments",

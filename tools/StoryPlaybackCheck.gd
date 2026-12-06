@@ -518,7 +518,12 @@ func _check_direction_hold_reading_boundary() -> bool:
 		if not is_instance_valid(beat) or beat.name != "TraceWriteBeat":
 			failure = "%s: final goal page did not open the handwriting beat" % context
 			break
-		beat.call("auto_complete")
+		if mode == "held":
+			if not await _check_notebook_confirm(beat):
+				failure = "%s: notebook confirm hold, pause or release failed" % context
+				break
+		else:
+			beat.call("auto_complete")
 		if not bool(_story.get("_showing_choices")) \
 				or bool(_story.get("_pending_after_result")) \
 				or str((_story.get("_current") as Dictionary).get("id", "")) != "story_prologue_goal" \
@@ -1537,6 +1542,38 @@ func _hint_fits(hint: Label) -> bool:
 	var text_width := font.get_string_size(
 		hint.text, HORIZONTAL_ALIGNMENT_LEFT, -1.0, font_size).x
 	return text_width <= hint.size.x
+
+func _check_notebook_confirm(beat: Control) -> bool:
+	# The accept that opened the notebook is still down. Neither time nor a
+	# repeat writes anything until a fresh confirm. No pointer or axis events.
+	var repeat := InputEventKey.new()
+	repeat.keycode = KEY_ENTER
+	repeat.pressed = true
+	repeat.echo = true
+	get_viewport().push_input(repeat, true)
+	await get_tree().create_timer(0.15).timeout
+	if beat._progress != 0.0:
+		return false
+	await _send_accept_action(false)
+	var south := InputEventJoypadButton.new()
+	south.button_index = JOY_BUTTON_A
+	south.pressed = true
+	get_viewport().push_input(south, true)
+	await get_tree().create_timer(0.45).timeout
+	south.pressed = false
+	get_viewport().push_input(south, true)
+	var paused: float = beat._progress
+	await get_tree().create_timer(0.25).timeout
+	if paused <= 0.0 or paused >= 1.0 or beat._progress != paused:
+		return false
+	south.pressed = true
+	get_viewport().push_input(south, true)
+	await get_tree().create_timer(4.0).timeout
+	south.pressed = false
+	get_viewport().push_input(south, true)
+	await get_tree().process_frame
+	return not is_instance_valid(beat) and _story._showing_choices and not _story._pending_after_result
+
 
 func _send_accept_action(pressed: bool) -> void:
 	var action := InputEventAction.new()
