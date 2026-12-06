@@ -815,6 +815,8 @@ CURRENT_CONTRACT_TEXT_PINS = (
     (38961, "bc9ad6c1a45b88db58b788062e2a9ebc59466de9a9d605f31ce34a576912f683"),
     # 2026-12-05 playtest note 8: the first notebook is a new, cheapest one, so five years of wear can show.
     (38986, "d5cc246c81c59bf4ad9de48bd311e25c419295aca4aa3ea7789212940ea524be"),
+    # ORDER-842: first cash and the first meeting at the counter.
+    (39465, "9e53118c683b7bb4969efb4ce68ff5eccee927c02c5f3d82caf57b827c0f3bea"),
 )
 CURRENT_CONTRACT_EVENT_SEMANTICS_SHA256 = "4fc2e77e2bcf93327d9848dd37dfaafd676ac213530518edd40a6cee80105c0c"
 # Keep the pre-829 presentation transitions explicit instead of blessing an
@@ -841,6 +843,7 @@ CURRENT_CONTRACT_EVENT_SEMANTICS_PINS = (
     ("2026-12-03 Sangchul first month 1,055", "701efe576440e5e7fcd499f7e61999360d16d8d8c7af2638361db505e13c8507"),
     ("2026-12-03 Hanbit Distribution job title", "e7272b24ac81ab2633edebf8a4acc30c4c407d504196442432c0f53aee5b211f"),
     ("2026-12-05 new cheapest notebook", "ffa070d1f86d9a225bd96fadc13674119a77aeb0d8ae7ef51432b0499eb452a3"),
+    ("ORDER-842 first cash and first meeting", "a3a3bcf66fa57f021f78912408d3923af97316615258b31e84b604794d8610bd"),
 )
 CURRENT_CONTRACT_PAIR_PINS = (
     (
@@ -1517,8 +1520,8 @@ def current_source_contract_self_test() -> tuple[list[str], int]:
           == set(CURRENT_CONTRACT_SOURCE_FIELDS) | {"event_text_count"}, "only approved source expectation fields")
     check(len(compare_contract(manifest["source_contract"], observed)) == 6,
           "generic comparator stays exact")
-    check(len(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS) == 17
-          and len(CURRENT_CONTRACT_TEXT_PINS) == 13
+    check(len(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS) == 18
+          and len(CURRENT_CONTRACT_TEXT_PINS) == 14
           and len(CURRENT_CONTRACT_PAIR_PINS) == 5,
           "reviewed pin histories stay explicit")
 
@@ -1588,6 +1591,20 @@ def current_source_contract_self_test() -> tuple[list[str], int]:
     crash_id, reunion_id = "arc_jiyeon_01_crash", "arc_jiyeon_02_store"
     stop, sedan = "sinchon_bus_stop_after_rain_night", "sinchon_bus_stop_sedan_night"
     previous_events = copy.deepcopy(runtime["events"])
+    # Revert exactly the five Korean fields extended in the first-scene pass.
+    prior = previous_events["arc_temptation_01"]
+    prior["choices"][0]["result_text"] = '번호를 차단하고 반장에게 전화를 걸었다. “내일 새벽에 자리 나면 연락 주세요.” 한참 뒤에 대답이 왔다. “4시 20분까지 와.”\n\n{name}은 휴대폰 알람을 04:20보다 일찍 맞췄다.'
+    prior["choices"][1]["result_text"] = '\'가능합니다\'라고 보내자 지하철 보관함 번호가 왔다. {name}은 통장과 체크카드를 봉투에 넣고 비밀번호를 전송했다. 상대는 곧바로 답했다. "이제 계좌는 열어보지 마세요."\n\n한 시간 뒤 같은 보관함에는 현금 200만원이 있었다. 방으로 돌아온 {name}은 월세 메모에 동그라미를 쳤다. 수첩의 수입 칸에는 금액만 쓰고, 출처 앞에서 펜을 멈췄다.'
+    prior = previous_events["arc_daeun_01_meet"]
+    prior["description"] = '생활비 때문에 단기 일을 이어오던 때였다. 잠이 오지 않은 새벽, 불이 켜진 24시간 편의점에 들어갔다.\n\n삼각김밥 하나를 들고 계산대에 섰다. 카드를 꺼내다 손가락 옆에 찍힌 자기 이름을 내려다봤다. ‘통장이랑 체크카드만.’ 그때 그 문자가 잠깐 스쳤다. 카드를 내밀려는데 직원이 진열대의 작은 빨간 표시를 가리켰다.\n\n"그거 오늘 1+1 행사예요. 하나 더 가져가세요."\n\n{name}은 카드를 계산대에 내려놓고 냉장고로 돌아갔다.'
+    prior["choices"][0]["result_text"] = '"...행사인 줄 몰랐어요. 감사합니다."\n직원이 웃었다. "김다은이에요. 야간에 일해요."\n\n{name}도 자기 이름을 말했다. 둘은 처음으로 서로의 이름을 불렀다.'
+    prior["choices"][1]["result_text"] = '{name}은 고개를 꾸벅 숙였다. “고맙습니다.”\n\n하나 값만 찍힌 영수증을 봉지에 넣었다. 삼각김밥 두 개가 비닐 속에서 포개졌다.'
+    before_first_scenes = sha_rows(
+        f"{eid}\0{runtime['owners'][eid]}\0{json.dumps(previous_events[eid], ensure_ascii=False, separators=(',', ':'))}"
+        for eid in runtime["event_ids"]
+    )
+    check(before_first_scenes == dict(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS)["2026-12-05 new cheapest notebook"],
+          "only the first cash and first meeting prose changed in the protected demo")
     # Undo the new cheapest notebook first; the demo must then match the job-title pin.
     notebook_row = previous_events["story_prologue_goal"]
     new_notebook = "고시원 책상에 제일 싼 새 수첩을 폈다. 표지 비닐도 아직 다 벗기지 않았다."

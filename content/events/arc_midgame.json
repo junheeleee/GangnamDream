@@ -1941,6 +1941,7 @@
     "id": "arc_first_job_week",
     "title": "첫 출근 주",
     "background": "office",
+    "direction": {"amb": "duck"},
     "portrait": "boss",
     "category": "story",
     "rarity": "story",
@@ -1955,10 +1956,13 @@
       "jobs"
     ],
     "cooldown": 9999,
-    "description": "같은 길로 출근하는 날이 이어졌다.\n\n팀장이 \"적응은 됐어요?\" 물었다. \"네, 잘 되고 있습니다.\" 라고 했다.\n\n거짓말은 아니다. 근데 매일 아침 7시 30분에 눈을 뜨면서 — 이게 맞나, 한 번씩 생각한다.\n\n폰에 표시된 월말 급여일을 확인하고, 내일 아침 알람을 다시 맞췄다.",
+    "description": "첫 출근 주 목요일 아침, 팀장이 모서리가 말린 서류철을 건넸다. “오후 회의에 한 부 더 필요해요. 표시해 둔 데까지만.” 복합기 뚜껑을 내릴 때마다 말린 귀퉁이가 유리에 탁탁 부딪혔다.\n\n점심을 먹고 두 벌을 나란히 넘기다가 손이 멎었다. 원본에는 연필로 고친 날짜가 있는데 복사본에는 없었다. 앞면을 두 번 뒤진 끝에 원본을 뒤집었다. 글씨는 뒷면에 있었다.\n\n퇴근 무렵 팀장이 회의에 가져갔던 서류를 돌려줬다. 연필 날짜 옆에 파란 동그라미가 생겨 있었다. “저거 빠졌으면 다들 다음 주에 올 뻔했어요.”\n\n책상 위 달력에는 월급날이 동그라미 쳐져 있었다. 오늘 날짜 밑에는 아무것도 없었다. 볼펜 뚜껑을 닫고 외투를 집었다.",
     "choices": [
       {
-        "text": "퇴근 버스에서 투자 공부를 한다",
+        "text": "퇴근 버스를 기다리며 투자 책을 편다",
+        "result_background": "sinchon_bus_stop_distant_bus_night",
+        "result_portrait": "player_tired",
+        "result_ambience": "street",
         "effects": {
           "mental": 5,
           "reputation": 1
@@ -1967,10 +1971,10 @@
           "arc_first_job_week_seen",
           "accepted_job_grind"
         ],
-        "result_text": "퇴근 버스에서 투자 책을 폈다. 내릴 정류장 안내가 나오자 {name}은 읽던 줄에 손톱자국을 냈다."
+        "result_text": "정류장에서 투자 책을 폈다. 같은 줄을 세 번 읽었다. 연필로 고친 날짜가 자꾸 그 줄 위에 겹쳤다.\n\n멀리서 버스 전조등이 다가왔다. {name}은 책을 덮다가 다시 펴서 읽던 줄에 손톱자국을 냈다. 내일은 거기부터였다."
       },
       {
-        "text": "일 자체는 괜찮았다",
+        "text": "내일 쓸 메모를 남긴다",
         "effects": {
           "mental": 5,
           "intelligence": 1
@@ -1979,10 +1983,13 @@
           "arc_first_job_week_seen",
           "enjoyed_work"
         ],
-        "result_text": "생각보다 나쁘지 않았다. 배우는 게 있었다. 이게 30억 경로에 도움이 될 수도 있다는 생각이 들었다."
+        "result_text": "외투를 입고 나서 다시 서랍을 열었다. 복합기 뚜껑에 쪽지를 붙였다. ‘연필 글씨는 뒷면도 확인.’\n\n아침에 잘못 뽑은 종이는 뒤집어서 내일 쓸 메모지로 잘랐다. 불을 끄러 온 팀장이 쪽지를 읽었다. “그거 나도 한 장 써 줘요.” 외투를 입은 채 한 장 더 썼다."
       },
       {
         "text": "퇴근길에 투자 앱을 연다",
+        "result_background": "sinchon_bus_stop_distant_bus_night",
+        "result_portrait": "player_tired",
+        "result_ambience": "street",
         "effects": {
           "mental": -8,
           "investment_skill": 1
@@ -1991,7 +1998,7 @@
           "arc_first_job_week_seen",
           "doubted_job"
         ],
-        "result_text": "오늘도 퇴근하면서 투자 앱을 열었다. 내 자산이 하루에 한 번씩 흔들렸다. 월급보다 그게 더 현실 같았다."
+        "result_text": "퇴근길 정류장에서 투자 앱을 열었다. 관심 종목 하나가 어제 종가 밑으로 내려와 있었다. 옆에 서 있던 사람이 먼저 버스를 타고 떠날 때까지 그 선에 손가락을 대고 있었다.\n\n휴대폰 달력으로 바꿨다. 오늘 하루 종일 일했는데 월급날 밑의 작은 점은 아침이랑 똑같았다. 다음 버스 불빛이 보일 때까지 다시 시세표를 들여다봤다."
       }
     ]
   },

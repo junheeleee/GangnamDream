@@ -2,10 +2,10 @@
 
 #### [~] ORDER-842 · 전체 연출 확산
 
-사용자 지시 2026-11-30 "코덱스 작업지시 쭉 시켜". C1·C6 기여: 대표 플레이의 몰입과 세 갈래의 장면 품질.
+C1·C6 기여: 대표 플레이의 몰입과 세 갈래의 장면 품질.
 부모 계획 D0~D7: [ORDER-842-DIRECTION-ROLLOUT](../queue_backlog/ORDER-842-DIRECTION-ROLLOUT.md). 근거: [연출 진단과 첫 배치 설계](../queue_backlog/CLAUDE-DIRECTION-DESIGN-2026-11-30.md) §10·§12.
 담당: Codex(구현·글·그림·소리·화면 QA). 검토: Claude(같은 조건 녹화 비교).
-[~] 첫 출근·첫 목돈·다은 첫 만남의 5언어 결과 연기.
+
 
 D0·D1 [보관본](../queue_archive/ORDER-842-D0-D1.md)
 
@@ -122,3 +122,5 @@ D6 플로어와 테이블은 92 BPM·16마디(41.739초)를 공유하고 입장�
 중반·투자 94개 중 55개를 고쳤다. [1차](../queue_archive/ORDER-842-MIDGAME-INVESTMENT-READ.md) · [2-1 검수](../queue_archive/ORDER-842-ARC-CHOICES-2-1.md)
 
 [x] 선택 직후 현금 · 삼각김밥, 보관함과 반환 창구. 5언어 입력 검수.
+
+Codex 의견 · 첫 출근·첫 목돈·다은 첫 만남. 5언어 7분기.

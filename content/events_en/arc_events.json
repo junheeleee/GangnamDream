@@ -548,12 +548,12 @@
     "choices": [
       {
         "text": "Block the number",
-        "result_text": "He blocked the number and called the foreman. “Let me know if you've got a spot tomorrow morning.” A long pause. “Be here by four twenty.”\n\n{name} set his alarm for well before 04:20.",
+        "result_text": "He blocked the number and called the foreman. “Let me know if you've got a spot tomorrow morning.” A long pause. “Be here by four twenty.”\n\n{name} set his alarm for well before 04:20. He pulled his work boots from under the bed and turned them one at a time to face the door. He lay down, then drew the phone up beside his pillow so the alarm wouldn’t carry through the wall.",
         "foreshadow": "The screen went dark. The rent was still due on the same day."
       },
       {
         "text": "Hand over the bankbook and card",
-        "result_text": "His reply brought a subway-locker number. {name} sealed the account paperwork and debit card in an envelope and sent the PIN. The answer came at once: \"Don’t check the account again.\"\n\nHe opened the locker again an hour later and found two million won in cash. Back in the room, {name} circled the rent reminder. He entered the amount in his notebook, then stopped with the pen at the source column.",
+        "result_text": "His reply brought a subway-locker number. {name} sealed the account paperwork and debit card in an envelope and sent the PIN. The answer came at once: \"Don’t check the account again.\"\n\nHe opened the locker again an hour later and found two million won in cash. He lifted the envelope. A strip of tape clung to the metal a moment before it let go. He looked behind him at the sound. Nobody there. Back in the room, {name} circled the rent reminder. He entered the amount in his notebook, then stopped with the pen at the source column. When he put the pen down, the edge of his hand caught the wet ink of the circle. It was still there when he turned out the light and pulled up the covers.",
         "foreshadow": "Banknotes rustled in the room as he counted them. The tip of his pen stayed still."
       }
     ]

@@ -623,19 +623,19 @@
   {
     "id": "arc_first_job_week",
     "title": "First Week on the Job",
-    "description": "He kept taking the same route to work.\n\nThe manager asked, \"Getting used to it?\" \"Yes, it's going well,\" he said.\n\nIt wasn't a lie. But every morning, waking at 7:30, he wondered for a moment: was this right?\n\nHe checked the month-end payday on his phone, then reset the alarm for the next morning.",
+    "description": "Thursday morning of his first week. His team lead handed him a dog-eared file. “One more copy for this afternoon. Just up to the tab.” Each time he lowered the copier lid, a curled corner tapped against the glass.\n\nAfter lunch he leafed through the two sets side by side and stopped. A date had been corrected in pencil on the original. It was missing from the copy. He checked the fronts twice before turning the original over. There it was, written on the back.\n\nHis lead brought the papers back at closing time. A blue circle now ringed the penciled date. “Without that, everyone would have turned up next week.”\n\nPayday was circled on the desk calendar. Under today’s date there was nothing. He capped his pen and reached for his coat.",
     "choices": [
       {
-        "text": "Study investing on the bus home",
-        "result_text": "He opened his investing book on the bus home. When his stop was announced, {name} marked his place with a fingernail."
+        "text": "Open the investing book at the bus stop",
+        "result_text": "At the stop he opened his investing book. He read the same line three times. That date in pencil kept coming between him and the print.\n\nHeadlights appeared down the road. {name} closed the book, opened it again and scored the line with a thumbnail. Somewhere to start tomorrow."
       },
       {
-        "text": "The work itself wasn't bad.",
-        "result_text": "Better than expected. There was something to learn. Started to think it might actually help on the path to 3 billion."
+        "text": "Leave a note for tomorrow",
+        "result_text": "With his coat on, he opened the drawer again. He stuck a note on the copier lid. “Pencil marks? Check the back too.”\n\nHe cut the spoiled copies into squares, blank side up, for tomorrow’s notes. The lead came to turn out the lights and read the note. “Write me one of those too?” Still in his coat, he wrote another."
       },
       {
         "text": "Open the investing app on the way home",
-        "result_text": "Opened the investment app again on the commute home. His assets fluctuated once a day. That felt more real than the paycheck."
+        "result_text": "At the stop he opened his investing app. A stock on his watchlist was below yesterday’s close. He kept his finger on the line while the person beside him caught a bus and left.\n\nHe switched to his calendar. A whole day at work, and the little dot under payday looked just as it had that morning. He went back to the quotes until he saw the lights of the next bus."
       }
     ]
   },
