@@ -58,15 +58,12 @@ func _ready() -> void:
 		var balance := HBoxContainer.new()
 		balance.add_theme_constant_override("separation", 16)
 		column.add_child(balance)
-		var metric := Label.new()
-		metric.text = LocaleManager.ui("순자산", "Net worth")
-		metric.add_theme_font_size_override("font_size", 20)
+		var metric := UIStyle.make_label(LocaleManager.ui("순자산", "Net worth"), 20, UIStyle.C_TEXT_PRIMARY)
+		metric.clip_text = false
 		balance.add_child(metric)
-		var amount := Label.new()
+		var amount := UIStyle.make_label(net_worth_text, 38, UIStyle.C_TEXT_PRIMARY, true)
 		amount.name = "ReceiptNetWorth"
-		amount.text = net_worth_text
-		amount.add_theme_font_override("font", FontKit.ui_bold())
-		amount.add_theme_font_size_override("font_size", 40)
+		amount.clip_text = false
 		balance.add_child(amount)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 16)
