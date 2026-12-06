@@ -3479,6 +3479,13 @@
     },
     {
       "ids": [
+        "handset_tv"
+      ],
+      "relative_path": "audio/sfx_handset_tv.wav",
+      "bytes": 198496
+    },
+    {
+      "ids": [
         "horse_gallop"
       ],
       "relative_path": "audio/sfx_horse_gallop.wav",
