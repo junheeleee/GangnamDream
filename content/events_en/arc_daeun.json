@@ -2,11 +2,11 @@
   {
     "id": "arc_daeun_01_meet",
     "title": "Buy One Get One",
-    "description": "{name} had been taking one short-term job after another to cover his living expenses. Unable to sleep before dawn, he stepped into a lit 24-hour convenience store.\n\nHe set a triangle gimbap on the counter and took out his card. He glanced at his name printed beside his thumb. Just your bank account and debit card. The text flashed through his mind. As he went to hand over the card, the clerk pointed to a small red sign on the shelf.\n\n\"That one's two-for-one today. You can grab another one.\"\n\n{name} set his card on the counter and went back to the fridge. There was only one left in that flavour. He held the fridge door and looked back. The clerk shook her head. “They don’t have to match. I’d take the tuna.” This time her finger landed on the little fish, not the red tag.",
+    "description": "{name} had been taking one short-term job after another to cover his living expenses. Unable to sleep before dawn, he stepped into a lit 24-hour convenience store.\n\nHe set a triangle gimbap on the counter and took out his card. He glanced at his name printed beside his thumb. Just your bank account and debit card. The text flashed through his mind. As he went to hand over the card, the clerk pointed to a small red sign on the shelf.\n\n\"That one's two-for-one today. You can grab another one.\"\n\n{name} set his card on the counter and went back to the fridge. The slot he’d just taken his from was empty. He held the fridge door and looked back. The clerk shook her head. “They don’t have to match. I’d take the tuna.” This time her finger landed on the little fish, not the red tag.",
     "choices": [
       {
         "text": "Thank her, then ask her name",
-        "result_text": "“You like tuna?”\n“Not really. It’s the best of what’s left at this hour.” Her name tag slipped inside her apron as she laughed. {name} introduced himself first, then asked what he should call her.\n\n“Kim Daeun. I’m usually here at night.” She left the tag where it was and repacked the bag with the tuna on top."
+        "result_text": "“You like tuna?”\n“Not really. It’s the best of what’s left at this hour.” She laughed and held the bag open. “I’m {name}.” His name was out before the question. “What should I call you?”\n\n“Kim Daeun. I’m usually here at night.” Daeun put both in the bag, then switched them so the tuna was on top. “Thought you might try that one first.”"
       },
       {
         "text": "Thank her and leave",

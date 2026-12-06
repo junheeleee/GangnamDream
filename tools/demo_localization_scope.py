@@ -816,7 +816,7 @@ CURRENT_CONTRACT_TEXT_PINS = (
     # 2026-12-05 playtest note 8: the first notebook is a new, cheapest one, so five years of wear can show.
     (38986, "d5cc246c81c59bf4ad9de48bd311e25c419295aca4aa3ea7789212940ea524be"),
     # ORDER-842: first cash and the first meeting at the counter.
-    (39465, "9e53118c683b7bb4969efb4ce68ff5eccee927c02c5f3d82caf57b827c0f3bea"),
+    (39483, "e0ce8e166e7bbc9c7f737dd04a217a1c50de95b3e6e6fc7156d09af01f9ef5a6"),
 )
 CURRENT_CONTRACT_EVENT_SEMANTICS_SHA256 = "4fc2e77e2bcf93327d9848dd37dfaafd676ac213530518edd40a6cee80105c0c"
 # Keep the pre-829 presentation transitions explicit instead of blessing an
@@ -843,7 +843,7 @@ CURRENT_CONTRACT_EVENT_SEMANTICS_PINS = (
     ("2026-12-03 Sangchul first month 1,055", "701efe576440e5e7fcd499f7e61999360d16d8d8c7af2638361db505e13c8507"),
     ("2026-12-03 Hanbit Distribution job title", "e7272b24ac81ab2633edebf8a4acc30c4c407d504196442432c0f53aee5b211f"),
     ("2026-12-05 new cheapest notebook", "ffa070d1f86d9a225bd96fadc13674119a77aeb0d8ae7ef51432b0499eb452a3"),
-    ("ORDER-842 first cash and first meeting", "a3a3bcf66fa57f021f78912408d3923af97316615258b31e84b604794d8610bd"),
+    ("ORDER-842 first cash and first meeting", "3c850534ddc28049b3a157da405101108c24486a15cecee4527a7a7b6b6a4342"),
 )
 CURRENT_CONTRACT_PAIR_PINS = (
     (

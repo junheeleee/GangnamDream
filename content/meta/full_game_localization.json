@@ -169913,10 +169913,6 @@
         "source_sha256": "ff126a097515ed973dd73f15c50da909c82d5b70be7d99612fc2a0da421364b0",
         "target_sha256": "d5eb08622d665a475169c497cecd00ba91ca77e19be5966e78ae91e641537ab4"
       },
-      "ui:다음 달 시작  ▶:/다음 달 시작  ▶": {
-        "source_sha256": "fc382ba6d5a979564bca1efcc4137b35fa06659036ee7201985b7f39d8a3435b",
-        "target_sha256": "3e928dc28a7015e637b1b5afd911fd6494a8aa89bbba41101b4c78ebc6407256"
-      },
       "ui:수입:/수입": {
         "source_sha256": "501817b0b258035f259c0c8eb7b3f1d04609f88b99e26ffa905e2f3534ef40ad",
         "target_sha256": "695791fcd8e979b073b0c6a8876443579a74b48e0024a74c3768405c880de727"
@@ -230839,10 +230835,6 @@
         "source_sha256": "ff126a097515ed973dd73f15c50da909c82d5b70be7d99612fc2a0da421364b0",
         "target_sha256": "3e8c0f534d50e5c6347ff5d69c503f2aa435736d2d697257b7f7fa99445eb085"
       },
-      "ui:다음 달 시작  ▶:/다음 달 시작  ▶": {
-        "source_sha256": "fc382ba6d5a979564bca1efcc4137b35fa06659036ee7201985b7f39d8a3435b",
-        "target_sha256": "98d25ca2c4fe4d2da2b585b613cfa25f375b6b534cd34abd10ddbecb4be4fe07"
-      },
       "ui:수입:/수입": {
         "source_sha256": "501817b0b258035f259c0c8eb7b3f1d04609f88b99e26ffa905e2f3534ef40ad",
         "target_sha256": "695791fcd8e979b073b0c6a8876443579a74b48e0024a74c3768405c880de727"
@@ -238457,7 +238449,7 @@
       }
     }
   },
-  "accepted_sha256": "4e73df11f931e1ae42e333585eaef380bca7bf13c2b4795475f10597e5da028b",
+  "accepted_sha256": "dae15a5a5d1668aa289c6dc0ccbd223f600e576a1c645bc2c912a9f290e3377f",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {
