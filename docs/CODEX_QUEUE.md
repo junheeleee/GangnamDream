@@ -67,7 +67,7 @@
 |---:|:---:|---|---|---|
 | 1 | [~] | ORDER-844 · 본편 토대 | [844](queue_active/ORDER-844.md) | 등록부·사다리·고지 |
 | 2 | [~] | ORDER-843 · 체험판 패키징 | [843](queue_active/ORDER-843.md) | 첫해 RC · 실플레이 노트 |
-| 3 | [ ] | ORDER-845 · 해마다 영화 | [845](queue_active/ORDER-845.md) | 이사·10월·2년차 |
+| 3 | [~] | ORDER-845 · 해마다 영화 | [845](queue_active/ORDER-845.md) | 이사·10월·2년차 |
 | 4 | [~] | ORDER-842 · 전체 연출 확산 | [842](queue_active/ORDER-842.md) | D8 재질 · D3 후속·D7 감상 |
 | 5 | [~] | ORDER-833 ·원고 | [833](queue_active/ORDER-833.md) | 영어 감수·CJK·회상 · 후반 경로 |
 | 6 | [~] | ORDER-834 · 투자·도박 갈래 챕터 연결 | [834](queue_active/ORDER-834.md) | B5 두 갈래 각 3판·주간 저장 확인 · 연차별 선택 공백과 W32 첫 매매 |
