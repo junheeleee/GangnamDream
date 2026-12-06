@@ -983,6 +983,8 @@ func _ready() -> void:
 				case[0].get("id", ""), case[2], actual])
 			return
 
+	if not _check_mood_save_scope():
+		return
 	print("BGM_CONTINUITY_OK mode=%s key=%s ambience=%s" % [
 		BGMPlayer._music_mode, BGMPlayer._current_key, BGMPlayer._current_ambience_key])
 	BGMPlayer.stop()
@@ -1330,6 +1332,65 @@ func _check_mother_table_audio() -> bool:
 		return false
 	BGMPlayer.restore_ambience()
 	GameState.month = saved_month
+	return true
+
+
+func _play_test_mood(event_id: String) -> void:
+	var event: Dictionary = DataRegistry.find_event(event_id)
+	BGMPlayer.begin_story_event(event)
+	BGMPlayer.play_scene_paragraph_music(event, "", 1)
+
+
+func _check_mood_save_scope() -> bool:
+	BGMPlayer.start_menu()
+	GameState.start_new_game()
+	GameState.turn = 6
+	_play_test_mood("arc_intro_03_sns")
+	BGMPlayer.enter_ambient_bed(0.0)
+	_play_test_mood("arc_intro_01_meal")
+	var saved: Dictionary = GameState.serialize().duplicate(true)
+	BGMPlayer.start_menu()
+	GameState.start_new_game()
+	GameState.turn = 6
+	_play_test_mood("arc_intro_03_sns")
+	if BGMPlayer._current_key != "ambition":
+		_fail("a new game inherited another game's exhausted mood score budget")
+		return false
+	BGMPlayer.start_menu()
+	GameState.load_from_dict(saved)
+	SaveManager.load_completed.emit(true, 1)
+	_play_test_mood("arc_intro_01_meal")
+	if BGMPlayer._current_key != "survival":
+		_fail("restoring the last admitted scene at the limit lost its score")
+		return false
+	BGMPlayer.enter_ambient_bed(0.0)
+	_play_test_mood("arc_father_quiet_call")
+	if not BGMPlayer._current_key.is_empty():
+		_fail("loading the same month admitted a third mood score")
+		return false
+	var flags_before: Dictionary = GameState.flags.duplicate(true)
+	if not BGMPlayer.begin_gallery_replay({"turn": 6, "housing": "gosiwon", "moral_tint": 0}):
+		_fail("gallery fixture could not start")
+		return false
+	_play_test_mood("arc_intro_03_sns")
+	if BGMPlayer._current_key != "ambition" or GameState.flags != flags_before:
+		_fail("gallery mood music borrowed or changed the live game's budget")
+		return false
+	BGMPlayer.end_gallery_replay()
+	_play_test_mood("arc_father_quiet_call")
+	if not BGMPlayer._current_key.is_empty():
+		_fail("the last gallery track crossed back into the capped live month")
+		return false
+	_play_test_mood("arc_intro_04_hyunsu")
+	if BGMPlayer._current_key != "hyunsu":
+		_fail("monthly mood limit silenced a character theme")
+		return false
+	GameState.turn = 9
+	BGMPlayer.enter_ambient_bed(0.0)
+	_play_test_mood("arc_father_quiet_call")
+	if BGMPlayer._current_key != "family":
+		_fail("next month failed to admit its first mood score")
+		return false
 	return true
 
 

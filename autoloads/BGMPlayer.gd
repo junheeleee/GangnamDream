@@ -410,6 +410,7 @@ func begin_gallery_replay(snapshot: Dictionary) -> bool:
 func end_gallery_replay() -> void:
 	if _gallery_replay_context.is_empty():
 		return
+	_reset_story_score()
 	_gallery_replay_context.clear()
 	_last_moral_stage = GameState.moral_stage()
 	_apply_moral_stage(_last_moral_stage, true)
@@ -445,6 +446,7 @@ func _reset_story_score() -> void:
 func _on_story_save_loaded(success: bool, _slot: int) -> void:
 	if success:
 		_reset_story_score()
+		_resume_mood_cue = true
 
 func continue_story_score(fade_seconds: float) -> void:
 	if _music_mode == "punctuation" and _story_score_year == GameState.get_run_year_index():
@@ -462,6 +464,7 @@ func start():
 	update_idle_ambience()
 
 func start_menu():
+	_resume_mood_cue = false
 	_awaiting_activity_return = false
 	_activity_return_event = ""
 	volume = AudioManager.bgm_volume
@@ -734,6 +737,8 @@ func play_scene_paragraph_music(ev: Dictionary, cg_id: String, paragraph_index: 
 	var key: String = str(authored_music.get("key", ""))
 	if key.is_empty() or not TRACKS.has(key):
 		return
+	if _gallery_replay_context.is_empty() and key not in MOOD_CUE_KEYS:
+		_resume_mood_cue = false
 	if event_id == "arc_daeun_wedding_night" and key == "intimate":
 		# The hall score is not part of the honeymoon mix. A rapid month
 		# handoff can leave a fading player that crossfade would revive.
@@ -743,8 +748,10 @@ func play_scene_paragraph_music(ev: Dictionary, cg_id: String, paragraph_index: 
 			if _current_key != key:
 				enter_ambient_bed(0.0)
 	if key != "notebook":
-		if not _mood_cue_admitted(key):
-			return
+		if key in MOOD_CUE_KEYS and not _is_ending:
+			key = _resolve_mood_cue(event_id, key)
+			if key.is_empty():
+				return
 		play_punctuation(key)
 		if _current_key == key:
 			_story_score_year = GameState.get_run_year_index()
@@ -775,29 +782,38 @@ func play_scene_paragraph_music(ev: Dictionary, cg_id: String, paragraph_index: 
 ## 들어온다. 인물·연애·상실·결혼·수첩과 결정의 reckoning·경이의 wonder 큐는 항상 들어온다.
 const MOOD_CUE_KEYS: Array[String] = ["survival", "ambition", "crisis", "family"]
 const MOOD_CUE_STARTS_PER_MONTH := 2
-var _mood_cue_month: int = -1
-var _mood_cue_starts: int = 0
+var _resume_mood_cue := false
 
-func _mood_cue_admitted(key: String) -> bool:
-	if not key in MOOD_CUE_KEYS or _is_ending:
-		return true
-	if key == _current_key and _music_mode == "punctuation":
-		return true
-	var month_index := int((maxi(1, GameState.turn) - 1) / 4)
-	if month_index != _mood_cue_month:
-		_mood_cue_month = month_index
-		_mood_cue_starts = 0
-	var scoring := _music_mode == "punctuation" and _current_key in MOOD_CUE_KEYS \
-			and (_player_a.playing or _player_b.playing)
-	if scoring:
-		# 앞 장면의 분위기 곡을 그대로 잇는다. 인물 테마는 잇지 않는다.
-		return false
-	if _mood_cue_starts >= MOOD_CUE_STARTS_PER_MONTH:
+func _resolve_mood_cue(event_id: String, requested: String) -> String:
+	var gallery := not _gallery_replay_context.is_empty()
+	var owner: Dictionary = _gallery_replay_context if gallery else GameState.flags
+	var turn := int(_gallery_replay_context.get("turn", GameState.turn))
+	var month_index := floori(float(maxi(1, turn) - 1) / 4.0)
+	var occurrence := "%d/%s/%s" % [turn, event_id, requested]
+	var raw: Variant = owner.get("story_mood_score", null)
+	var budget: Dictionary = raw if raw is Dictionary else {}
+	if int(budget.get("month", -1)) != month_index:
+		budget = {"month": month_index, "starts": 0}
+		owner["story_mood_score"] = budget
+	if not gallery and _resume_mood_cue:
+		_resume_mood_cue = false
+		if budget.get("occurrence", "") == occurrence:
+			# A cold load rebuilds the saved paragraph's mix without a new entry.
+			var restored := str(budget.get("track", ""))
+			return restored if restored in MOOD_CUE_KEYS else ""
+	var effective := requested
+	if _music_mode == "punctuation" and _current_key in MOOD_CUE_KEYS \
+			and (_player_a.playing or _player_b.playing):
+		effective = _current_key
+	elif int(budget.get("starts", 0)) < MOOD_CUE_STARTS_PER_MONTH:
+		budget["starts"] = int(budget.get("starts", 0)) + 1
+	else:
+		effective = ""
 		if _music_mode == "punctuation" and not _current_key.is_empty():
 			enter_ambient_bed(0.8)
-		return false
-	_mood_cue_starts += 1
-	return true
+	budget["occurrence"] = occurrence
+	budget["track"] = effective
+	return effective
 
 
 func _apply_notebook_gain() -> void:
