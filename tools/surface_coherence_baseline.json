@@ -1,9 +1,9 @@
 {
   "metrics": {
     "stylebox_constructions": 253,
-    "theme_overrides_outside_owner": 2106,
+    "theme_overrides_outside_owner": 2105,
     "distinct_font_sizes": 27,
-    "colors_outside_palette": 681,
+    "colors_outside_palette": 680,
     "theme_resources": 0
   }
 }

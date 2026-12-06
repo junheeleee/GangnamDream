@@ -14,6 +14,7 @@ extends Control
 # ── 노출 색상 ─────────────────────────────────────────────────
 const DEMO_CORE_LOOP_V2 := preload("res://systems/DemoCoreLoopV2.gd")
 const RHYTHM_RECALL := preload("res://systems/RhythmRecall.gd")
+const STORY_CASH_SLIP := preload("res://scenes/ui/StoryCashSlip.gd")
 const FREE_ACTIVITIES := preload("res://scenes/ui/FreeActivities.gd")
 const FULL_STORY_FLOW := preload("res://systems/FullStoryFlow.gd")
 const CHAPTER5_CAUSAL_ROUTE := preload("res://systems/Chapter5CausalRoute.gd")
@@ -252,7 +253,7 @@ const SCENE_END_HOLDS: JSON = preload("res://content/meta/scene_end_holds.json")
 var _time_card: ColorRect
 var _first_paragraph_waiting_for_cover := false
 var _scene_end_remaining := 0.0
-var _cash_slip := preload("res://scenes/ui/StoryCashSlip.gd").new()
+var _cash_slip: STORY_CASH_SLIP
 
 var _direction_hold_active: bool = false
 var _direction_hold_consumed: bool = false
@@ -1140,6 +1141,7 @@ func _build_ui():
 	_apply_font(_title_lbl)
 	text_panel.add_child(_title_lbl)
 
+	_cash_slip = STORY_CASH_SLIP.new()
 	text_panel.add_child(_cash_slip)
 	_register_story_font(_cash_slip.action, "font_size", 16)
 	_register_story_font(_cash_slip.amount, "font_size", 27)
@@ -7814,7 +7816,13 @@ func _sync_shuttle_window(source_paragraph_index: int) -> void:
 				and not _pending_after_result and source_paragraph_index < door_paragraph
 
 
+func _cash_slip_blocks_advance() -> bool:
+	return is_instance_valid(_cash_slip) and _cash_slip.remaining > 0.0
+
+
 func _sync_story_cash_slip(source_index: int) -> void:
+	if not is_instance_valid(_cash_slip):
+		return
 	# Read the settled choice, including contingent payments. Reopening a
 	# result or returning from trading must never recalculate it from the wallet.
 	if _read_only_replay or not _pending_after_result or GameState.event_log.is_empty() \
@@ -9451,7 +9459,7 @@ func _process(delta):
 		return
 	if _story_scene_transition_active:
 		return
-	if _cash_slip.visible:
+	if is_instance_valid(_cash_slip) and _cash_slip.visible:
 		_cash_slip.align_to_dialogue(_body_lbl.offset_left, _name_panel.visible)
 		if not is_instance_valid(_interaction_beat):
 			_cash_slip.advance_reading_time(delta)
@@ -9503,7 +9511,7 @@ func _process(delta):
 		_sync_w239_empty_chair()
 
 func _begin_advance_hold() -> void:
-	if _cash_slip.remaining > 0.0 or _showing_choices or _is_chapter_card or _auto_mode \
+	if _cash_slip_blocks_advance() or _showing_choices or _is_chapter_card or _auto_mode \
 			or _story_scene_transition_active \
 			or _direction_hold_active or _direction_beat_waiting \
 			or is_instance_valid(_audio_settings_popup) \
@@ -9571,7 +9579,7 @@ func _on_advance():
 	if _typing:
 		_complete_typing()
 		return
-	if _cash_slip.remaining > 0.0:
+	if _cash_slip_blocks_advance():
 		return
 	# 다음 문단
 	var previous_source_index := _story_source_paragraph_index(_para_index)
@@ -9794,7 +9802,7 @@ func _auto_reading_delay(text: String) -> float:
 			AUTO_MAX_WAIT_SECONDS)
 
 func _can_auto_advance() -> bool:
-	return _auto_mode and _cash_slip.remaining <= 0.0 \
+	return _auto_mode and not _cash_slip_blocks_advance() \
 			and not is_instance_valid(_interaction_beat) \
 			and _auto_wait >= 0.0 \
 			and not _typing \
@@ -10862,7 +10870,8 @@ func _after_result():
 			return
 	_pending_after_result = false
 	_pending_result_choice_index = -1
-	_cash_slip.clear()
+	if is_instance_valid(_cash_slip):
+		_cash_slip.clear()
 	_clear_result_record_card()
 	if _read_only_replay and _first_bill_replay_fatal_choice:
 		_first_bill_replay_fatal_choice = false

@@ -77,8 +77,7 @@ func _ready() -> void:
 		var sources := GridContainer.new()
 		sources.name = "ReceiptCashSources"
 		sources.columns = 2
-		sources.add_theme_constant_override("h_separation", 28)
-		sources.add_theme_constant_override("v_separation", 2)
+		UIStyle.apply_grid_spacing(sources, 28, 2)
 		column.add_child(sources)
 		for source in cash_causes:
 			var label := UIStyle.make_label(source, 19, UIStyle.C_TEXT_PRIMARY)
@@ -133,7 +132,7 @@ func _build_holdings_page() -> PanelContainer:
 	page.offset_top = 48
 	page.offset_bottom = -48
 	var body := VBoxContainer.new()
-	body.add_theme_constant_override("separation", 12)
+	UIStyle.apply_notice_spacing(body, 12)
 	page.add_child(body)
 	page.hide()
 	var title := UIStyle.make_label(LocaleManager.ui("투자 잔고", "Portfolio"), 32, UIStyle.C_TEXT_PRIMARY, true)

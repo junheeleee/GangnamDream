@@ -20,7 +20,7 @@ const TABLES := {
 	"dai_sai_table": preload("res://scenes/DaiSaiTable.gd"),
 }
 
-var menu := ColorRect.new()
+var menu: ColorRect
 var session: Control
 var buttons := {}
 var entry_cash := 0.0
@@ -41,9 +41,10 @@ func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	owns_pause = not get_tree().paused
 	get_tree().paused = true
+	menu = ColorRect.new()
 	add_child(menu)
 	menu.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	menu.color = Color("#08090ccb")
+	menu.color = Color(Color(UIStyle.C_BG_BASE), 0.8)
 	var center := CenterContainer.new()
 	menu.add_child(center)
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -52,7 +53,7 @@ func _ready() -> void:
 	UIStyle.beat_panel(panel, Color(UIStyle.C_BG_PANEL), Vector4(32, 24, 32, 24))
 	var column := VBoxContainer.new()
 	column.custom_minimum_size.x = 320
-	column.add_theme_constant_override("separation", 12)
+	UIStyle.apply_notice_spacing(column, 12)
 	panel.add_child(column)
 	column.add_child(UIStyle.make_label(menu_title(), 28, UIStyle.C_TEXT_PRIMARY, true))
 	balance = UIStyle.make_label(_cash_balance(), 20, UIStyle.C_TEXT_PRIMARY)

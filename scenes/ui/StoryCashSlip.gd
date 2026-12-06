@@ -3,31 +3,31 @@ extends PanelContainer
 
 const READING_BEAT := 1.15
 var remaining := 0.0
-var action := Label.new()
-var amount := Label.new()
+var action: Label
+var amount: Label
 var _inset := -1.0
 var _beside_speaker := false
 
 
-func _ready() -> void:
+func _init() -> void:
 	hide()
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	set_anchors_and_offsets_preset(Control.PRESET_TOP_RIGHT)
 	offset_top = -92
 	offset_bottom = -8
-	UIStyle.beat_panel(self, Color("#20201ff5"), Vector4(18, 8, 18, 8))
+	UIStyle.beat_panel(self, Color(Color(UIStyle.C_BG_PANEL), 0.96), Vector4(18, 8, 18, 8))
 	var column := VBoxContainer.new()
 	column.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	column.add_theme_constant_override("separation", 0)
+	UIStyle.apply_notice_spacing(column, 0)
 	add_child(column)
+	action = UIStyle.make_label("", 16, UIStyle.C_TEXT_PRIMARY)
+	amount = UIStyle.make_label("", 27, UIStyle.UI_INK_FOCUS, true)
 	for label in [action, amount]:
 		label.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		column.add_child(label)
 	action.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	action.max_lines_visible = 2
 	action.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	action.add_theme_color_override("font_color", Color("#d4ccbf"))
-	amount.add_theme_color_override("font_color", Color("#fff6e6"))
 	grow_vertical = Control.GROW_DIRECTION_BEGIN
 
 
