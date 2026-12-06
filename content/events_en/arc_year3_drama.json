@@ -278,8 +278,8 @@
     "description": "Jiyeon came to Seoul. Two-day continuing education for licensed brokers.\n\nThe same café. Jiyeon spoke first. \"Seoul feels strangely unfamiliar. It's only been a year.\"\n\nAfter two sips of coffee, she added: \"Having you here makes it feel like Seoul again, oppa.\"\n\n{name} paused.\nKnew the weight of those words. And also — knew there was already someone else.",
     "choices": [
       {
-        "text": "Said it honestly. \"I'm seeing someone right now.\"",
-        "result_text": "Jiyeon was quiet for a moment. Then smiled. \"I know. I just mean — you're a good person.\"\n\nThey finished their coffee. It wasn't awkward."
+        "text": "“I'm seeing someone.”",
+        "result_text": "Jiyeon set her cup down. “I know, oppa. I just meant seeing you makes it feel like I’m back in Seoul.”\n\n“Do you have class tomorrow too?” She nodded. There was a little coffee left. They both picked up their cups again."
       },
       {
         "text": "(Said nothing. Let her misread it.)",

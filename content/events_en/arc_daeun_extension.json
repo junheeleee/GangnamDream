@@ -42,7 +42,7 @@
     "description": "As the train rattled, a photograph arrived from Daeun: a new business card, its corners still perfectly sharp. A message followed beneath it.\n\n\"I got a job! It's a small company in Gangnam.\"\n\n{name} began typing congratulations, then stopped. He had spent more than three years naming Gangnam as his destination.\n\nDaeun would be the first to commute there. The news was unquestionably good, yet something heavy followed the happiness into his chest.\n\nThe train window reflected a smile that had not quite formed. Even joy for someone else could carry a piece of his own story.",
     "choices": [
       {
-        "text": "\"That's great. When I'm over there, let's find a cafe nearby.\"",
+        "text": "“That's great. Let's try a café near work once you start.”",
         "result_text": "\"That's wonderful. Find us a café near the office after your first day.\"\n\nHer reply came at once. \"I already found one. When you get here, that's our first stop. Promise.\" A map pin followed.\n\n{name} studied the saved location. On the map he had climbed alone, there was now a table where two people might sit."
       },
       {

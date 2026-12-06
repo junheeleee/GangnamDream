@@ -878,7 +878,7 @@
     "choices": [
       {
         "text": "\"Thank you for being honest. Let's figure out a way together.\"",
-        "result_text": "Tears welled in Jiyeon's eyes.\n\"...Thank you. I'm not sure I deserve to hear that.\"\n\nThe two of them talked for a long time.\nThe real structure of the presale, the way out, the worst case.\nThis time with no calculation, nothing hidden."
+        "result_text": "Tears welled in Jiyeon’s eyes. “Thank you. I’m not sure I deserve that.”\n\n“What happens if we pull out now?” She didn’t have an answer ready. They went over the presale contract from the beginning, stopping at the parts they couldn’t explain."
       },
       {
         "text": "\"You used me, didn't you.\" — lay the betrayal out plainly",
@@ -886,7 +886,7 @@
       },
       {
         "text": "\"You lived in your world, and I made my own choice.\"",
-        "result_text": "Jiyeon looked at {name} for a long time.\n\"...There aren't many people who could say that.\"\n\nShe gave a small smile.\nFor the first time, an unguarded one."
+        "result_text": "Jiyeon looked at {name} for a long time. “People don’t often say that to me.” Her mouth relaxed a little. She took a sip of cold coffee and made a face."
       }
     ]
   },
@@ -908,7 +908,7 @@
       },
       {
         "text": "\"That's just how people are. Your world had its own ways.\"",
-        "result_text": "\"You... already knew, Minjun.\"\nFor the first time, Jiyeon's face had set down its defenses.\n\"And you can still say that?\"\nHe'd thought a betrayal you saw coming would hurt less. It didn't, not quite."
+        "result_text": "“Minjun… you knew already.” Jiyeon let go of her coffee cup. “And you can still say that to me?” This time she waited for him to answer."
       }
     ]
   },
@@ -1126,8 +1126,8 @@
     },
     "choices": [
       {
-        "text": "Open the door and say, \"It wasn't all your fault\"",
-        "result_text": "When the door opened, Father spoke first. \"What did you come all this way for? Seoul keeps you busy.\"\n\n{name} sat beside the bed. \"It wasn't all your fault.\" Father's hand stopped on the blanket. \"I put down the seal. It was my fault.\" \"I paid that debt. That's why I'm telling you not to end it by blaming yourself alone.\"\n\nFather looked out the window for a long time. Neither sorry nor thank you came easily. {name} silenced the phone.\n\nAfter a while, Father peeled a tangerine and held out half. They each took one side without saying more."
+        "text": "Open the door and say, \"It wasn't your fault\"",
+        "result_text": "When the door opened, Father spoke first. \"What did you come all this way for? Seoul keeps you busy.\"\n\n{name} sat beside the bed. \"It wasn't your fault.\" Father's hand stopped on the blanket. \"I put down the seal. It was my fault.\" \"I paid that debt. That's why I'm telling you not to end it by blaming yourself alone.\"\n\nFather looked out the window for a long time. Neither sorry nor thank you came easily. {name} silenced the phone.\n\nAfter a while, Father peeled a tangerine and held out half. They each took one side without saying more."
       },
       {
         "text": "Open the door and say, \"When I reach Gangnam, you're coming first\"",

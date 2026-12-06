@@ -141,11 +141,11 @@
     "choices": [
       {
         "text": "\"Today's good.\"",
-        "result_text": "Gangnam slipped out of his head for a moment. Strangely, that felt good."
+        "result_text": "Daeun tore off a crisp edge of the pancake and put it on {name}’s plate. “You’ve been picking those out.” When he took a piece from the middle, she laughed."
       },
       {
         "text": "\"Next time I'll take you somewhere better.\"",
-        "result_text": "Today was today. Whether it was enough, he wasn't sure."
+        "result_text": "“I like the pancake here.” Daeun worked the last piece loose with her chopsticks. “Let's get it next time, too.”"
       }
     ]
   },
@@ -194,11 +194,11 @@
     "choices": [
       {
         "text": "Press send",
-        "result_text": "A reply came back a little while later.\n'Oh, hey. Doing fine :)'\nThat one emoji said a lot.\n{name} set the phone down and looked out the window."
+        "result_text": "A reply came a while later. “Oh, hi. I'm doing well :)” {name} typed “Me too” and sent it. Her message moved up a line, the little smile still there at the end."
       },
       {
         "text": "Delete the line",
-        "result_text": "Deleted.\nThe screen went black.\n{name} stared at that dark screen for a long time.\nI hope she's doing well. Truly. That's enough.\nThe most {name} could do, right now."
+        "result_text": "{name} erased the last word. The cursor blinked in the empty box. He put the phone face down."
       }
     ]
   },
@@ -213,7 +213,7 @@
       },
       {
         "text": "Scroll past the photo",
-        "result_text": "{name} scrolled down.\nThe next post was a crypto ad.\nLife continued.\n\nOnly the things that never quite arrived stayed behind."
+        "result_text": "{name} swiped the photo away. A crypto ad filled the screen. He couldn't remember what was growing in the pot."
       }
     ]
   },

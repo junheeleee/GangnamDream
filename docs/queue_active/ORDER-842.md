@@ -119,4 +119,4 @@ D6 플로어와 테이블은 92 BPM·16마디(41.739초)를 공유하고 입장�
 
 ## Codex 의견 (2026-12-06) · 선택지
 
-중반·투자 94개 중 55개를 고쳤다. [사건별 검수표](../queue_archive/ORDER-842-MIDGAME-INVESTMENT-READ.md)
+중반·투자 94개 중 55개를 고쳤다. [1차](../queue_archive/ORDER-842-MIDGAME-INVESTMENT-READ.md) · [2-1 검수](../queue_archive/ORDER-842-ARC-CHOICES-2-1.md)
