@@ -65,6 +65,10 @@ func present(event_id: String, choice_index: int, choice_text: String, settled: 
 	show()
 
 
+func advance_reading_time(delta: float) -> void:
+	remaining = maxf(0.0, remaining - delta)
+
+
 func clear() -> void:
 	hide()
 	remaining = 0.0

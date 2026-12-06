@@ -19986,6 +19986,16 @@ func _finish_page() -> void:
 		_story.call("_on_advance")
 	_story.call("_complete_typing")
 	await _wait_stable()
+	# The next scripted press represents the player leaving a fully read page.
+	# Some cut fixtures freeze typing by disabling StoryMode processing.
+	var slip: Control = _story.get("_cash_slip")
+	for frame in range(240):
+		if not slip.visible or slip.remaining <= 0.0:
+			return
+		await get_tree().process_frame
+		if not _story.is_processing():
+			slip.advance_reading_time(get_process_delta_time())
+	_fail("settled cash did not finish its reading beat")
 
 func _wait_stable() -> void:
 	for _frame in range(240):

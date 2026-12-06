@@ -9454,7 +9454,7 @@ func _process(delta):
 	if _cash_slip.visible:
 		_cash_slip.align_to_dialogue(_body_lbl.offset_left, _name_panel.visible)
 		if not is_instance_valid(_interaction_beat):
-			_cash_slip.remaining = maxf(0.0, _cash_slip.remaining - delta)
+			_cash_slip.advance_reading_time(delta)
 	if _direction_hold_active:
 		_direction_hold_remaining -= delta
 		if _direction_hold_remaining <= 0.0:
