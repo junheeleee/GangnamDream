@@ -365,14 +365,22 @@ func play_varied(sound_id: String, volume_mod: float = 0.0,
 	_play_from_pool(sound_id, volume_mod, _pitch_rng.randf_range(low, high))
 
 func _play_from_pool(sound_id: String, volume_mod: float, pitch: float) -> void:
-	volume_mod += sfx_mix_trim_db(sound_id)
 	for p in _pool:
 		if not p.playing:
-			p.stream    = _sounds[sound_id]
-			p.volume_db = _vol_db() + volume_mod
-			p.pitch_scale = clampf(pitch, 0.5, 2.0)
-			p.play()
+			_start_sound(p, sound_id, volume_mod, pitch)
 			return
+
+## A control owns this voice for successive sounds from the same physical object.
+func play_on(player: AudioStreamPlayer, sound_id: String, volume_mod: float) -> void:
+	player.stop()
+	if sfx_enabled and _sounds.has(sound_id):
+		_start_sound(player, sound_id, volume_mod, 1.0)
+
+func _start_sound(player: AudioStreamPlayer, sound_id: String, volume_mod: float, pitch: float) -> void:
+	player.stream = _sounds[sound_id]
+	player.volume_db = _vol_db() + volume_mod + sfx_mix_trim_db(sound_id)
+	player.pitch_scale = clampf(pitch, 0.5, 2.0)
+	player.play()
 
 func has_sound(sound_id: String) -> bool:
 	return _sounds.has(sound_id)

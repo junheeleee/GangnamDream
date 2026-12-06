@@ -29,6 +29,7 @@ var mode := "transfer"
 const MAX_ATTEMPTS := 3
 var _attempts := 0
 
+@onready var _key_audio := AudioStreamPlayer.new()
 var _entered := ""
 var _done := false
 var _dots: Array[Label] = []
@@ -37,6 +38,7 @@ var _keys: Dictionary = {}
 
 
 func _ready() -> void:
+	add_child(_key_audio)
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	var veil := ColorRect.new()
@@ -201,7 +203,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _play_key(volume_db: float) -> void:
 	# Physical terminal keys and phone taps have distinct recorded attacks.
-	AudioManager.play("keyboard_phone" if mode == "send" else "choice_made", volume_db)
+	AudioManager.play_on(_key_audio, "keyboard_phone" if mode == "send" else "choice_made", volume_db)
 
 
 func _press(key: String) -> void:
@@ -220,7 +222,7 @@ func _press(key: String) -> void:
 			return
 		_attempts += 1
 		if not expected_pin.is_empty() and _entered != expected_pin and _attempts < MAX_ATTEMPTS:
-			AudioManager.play("phone_notification", -8.0)
+			AudioManager.play_on(_key_audio, "phone_notification", -8.0)
 			AudioManager._pulse_gamepad(0.25, 0.1, 0.12)
 			_status.text = wrong_reply
 			_entered = ""
@@ -258,7 +260,8 @@ func auto_complete() -> void:
 
 func _finish(instant: bool = false) -> void:
 	_done = true
-	_play_key(-6.0)
+	if mode != "send":
+		_play_key(-6.0)
 	AudioManager._pulse_gamepad(0.4, 0.5, 0.14)
 	for key in _keys:
 		(_keys[key] as Button).disabled = true
@@ -268,13 +271,13 @@ func _finish(instant: bool = false) -> void:
 	var tween := create_tween()
 	if mode == "send":
 		_status.text = LocaleManager.ui("전송됨", "Sent")
-		AudioManager.play("phone_notification", -9.0)
+		AudioManager.play_on(_key_audio, "phone_notification", -9.0)
 		tween.tween_interval(1.4)
 	else:
 		_status.text = LocaleManager.ui("처리 중", "Processing")
 		tween.tween_interval(0.7)
 		tween.tween_callback(func():
-			AudioManager.play("queue_chime", -8.0)
+			AudioManager.play_on(_key_audio, "queue_chime", -8.0)
 			_status.text = LocaleManager.ui("이체 완료", "Transfer complete") + "\n" \
 				+ LocaleManager.ui("잔액", "Balance") + "  " + LocaleManager.format_money(balance_after))
 		tween.tween_interval(1.8)

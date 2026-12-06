@@ -322,6 +322,17 @@ func _operate(beat: Control, row: Dictionary) -> void:
 			if not _pin_fits_glass(beat):
 				_fail(row, "keypad exceeds or misses the center of the authored glass")
 				return
+			# Burst input must accept every digit while reusing the same keypad voice.
+			for key in ["1", "2", "del", "del"]:
+				beat.call("_press", key)
+			var key_audio: AudioStreamPlayer = beat.get("_key_audio")
+			if beat.get("_entered") != "" or not is_instance_valid(key_audio) or not key_audio.playing:
+				_fail(row, "rapid keypad input did not clear the digits on a single voice")
+				return
+			for voice in AudioManager._pool:
+				if voice.playing and voice.stream == key_audio.stream:
+					_fail(row, "keypad taps overlapped in the shared sound pool")
+					return
 			if row.params.has("wrong_reply_key"):
 				for key in ["2", "2", "2", "2", "ok"]:
 					var wrong: Button = beat.get("_keys")[key]
