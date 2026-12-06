@@ -252,6 +252,7 @@ const SCENE_END_HOLDS: JSON = preload("res://content/meta/scene_end_holds.json")
 var _time_card: ColorRect
 var _first_paragraph_waiting_for_cover := false
 var _scene_end_remaining := 0.0
+var _cash_slip := preload("res://scenes/ui/StoryCashSlip.gd").new()
 
 var _direction_hold_active: bool = false
 var _direction_hold_consumed: bool = false
@@ -1138,6 +1139,12 @@ func _build_ui():
 	_title_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_apply_font(_title_lbl)
 	text_panel.add_child(_title_lbl)
+
+	text_panel.add_child(_cash_slip)
+	_register_story_font(_cash_slip.action, "font_size", 16)
+	_register_story_font(_cash_slip.amount, "font_size", 27)
+	_apply_font(_cash_slip.action)
+	_apply_font(_cash_slip.amount, true)
 
 	# 본문 (타이핑) — 박스 안 고정 영역. fit_content 끔 → 높이 불변.
 	_body_lbl = RichTextLabel.new()
@@ -6828,6 +6835,7 @@ func _is_w192_door_result() -> bool:
 		and str(_current.get("id", "")) in W192_YEAR_CLOSE_IDS
 
 func _apply_authored_result_location(play_cut_cue: bool = false) -> void:
+	_sync_story_cash_slip(_story_source_paragraph_index(_para_index))
 	var background_id := _w8_result_background_for_page(_para_index)
 	var event_id := str(_current.get("id", ""))
 	var page_locations: Array = []
@@ -7804,6 +7812,33 @@ func _sync_shuttle_window(source_paragraph_index: int) -> void:
 		var door_paragraph := 2 if event_id == "habit_casino_regular" else 1
 		_shuttle_window.visible = event_id in ["habit_casino_trip", "habit_casino_regular"] \
 				and not _pending_after_result and source_paragraph_index < door_paragraph
+
+
+func _sync_story_cash_slip(source_index: int) -> void:
+	# Read the settled choice, including contingent payments. Reopening a
+	# result or returning from trading must never recalculate it from the wallet.
+	if _read_only_replay or not _pending_after_result or GameState.event_log.is_empty() \
+			or _paragraph_source_indices.is_empty() or source_index != _paragraph_source_indices.back():
+		_cash_slip.clear()
+		return
+	var entry: Dictionary = GameState.event_log.back()
+	var event_id := str(_current.get("id", ""))
+	var left_counter := event_id == W8_FALLOUT and _pending_result_choice_index == 0
+	if entry.get("event_id") != event_id or entry.get("turn") != GameState.turn \
+			or entry.get("choice_index") != _pending_result_choice_index \
+			or ((event_id == W4_TEMPTATION or left_counter) and _result_location_cut_page >= 0 \
+				and _para_index >= _result_location_cut_page):
+		_cash_slip.clear()
+		return
+	var cash: int = roundi(float(entry.get("choice_cash", 0)) + float(entry.get("side_payment", 0))
+		+ float(entry.get("family_medical_cash", 0)))
+	if cash == 0:
+		_cash_slip.clear()
+		return
+	var choice: Dictionary = _current.choices[_pending_result_choice_index]
+	if not _cash_slip.visible:
+		_reset_advance_hold()
+	_cash_slip.present(event_id, _pending_result_choice_index, _fmt(str(choice.get("text", ""))), cash)
 
 
 func _refresh_story_paragraph_presentation(
@@ -9415,6 +9450,8 @@ func _process(delta):
 		return
 	if _story_scene_transition_active:
 		return
+	if _cash_slip.visible and not is_instance_valid(_interaction_beat):
+		_cash_slip.remaining = maxf(0.0, _cash_slip.remaining - delta)
 	if _direction_hold_active:
 		_direction_hold_remaining -= delta
 		if _direction_hold_remaining <= 0.0:
@@ -9463,7 +9500,7 @@ func _process(delta):
 		_sync_w239_empty_chair()
 
 func _begin_advance_hold() -> void:
-	if _showing_choices or _is_chapter_card or _auto_mode \
+	if _cash_slip.remaining > 0.0 or _showing_choices or _is_chapter_card or _auto_mode \
 			or _story_scene_transition_active \
 			or _direction_hold_active or _direction_beat_waiting \
 			or is_instance_valid(_audio_settings_popup) \
@@ -9530,6 +9567,8 @@ func _on_advance():
 	# 타이핑 중이면 즉시 완성
 	if _typing:
 		_complete_typing()
+		return
+	if _cash_slip.remaining > 0.0:
 		return
 	# 다음 문단
 	var previous_source_index := _story_source_paragraph_index(_para_index)
@@ -9752,7 +9791,7 @@ func _auto_reading_delay(text: String) -> float:
 			AUTO_MAX_WAIT_SECONDS)
 
 func _can_auto_advance() -> bool:
-	return _auto_mode \
+	return _auto_mode and _cash_slip.remaining <= 0.0 \
 			and not is_instance_valid(_interaction_beat) \
 			and _auto_wait >= 0.0 \
 			and not _typing \
@@ -10820,6 +10859,7 @@ func _after_result():
 			return
 	_pending_after_result = false
 	_pending_result_choice_index = -1
+	_cash_slip.clear()
 	_clear_result_record_card()
 	if _read_only_replay and _first_bill_replay_fatal_choice:
 		_first_bill_replay_fatal_choice = false

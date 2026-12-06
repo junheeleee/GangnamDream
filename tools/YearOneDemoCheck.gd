@@ -4,6 +4,8 @@ extends "res://tools/FullStoryPolicyRun.gd"
 const FLAVOR = preload("res://systems/BuildFlavor.gd")
 const FLOW = preload("res://systems/FullStoryFlow.gd")
 var free_visits_checked := false
+var cash_beats_checked := {}
+var check_cash := OS.get_environment("STORY_CASH_CHECK") == "1"
 var pages_read: Array[String] = []
 var reloaded_closing := false
 var closing_money: float
@@ -19,7 +21,70 @@ func _prepare_contract() -> bool:
 	_profile["locale"] = locale
 	return true
 
+# Keep the normal release replay deterministic. The cash check exercises both
+# alternatives using real choice buttons with a fresh game in each language.
+func _policy_index(current: Dictionary, visible_indices: Array[int]) -> int:
+	if check_cash and 0 in visible_indices:
+		if current.get("id") == "arc_temptation_01" and LocaleManager.language == "zh-TW":
+			return 0
+		if current.get("id") == "arc_temptation_fallout" and LocaleManager.language in ["en", "ja"]:
+			return 0
+	return super(current, visible_indices)
+
+
+func _check_story_cash(story: Node) -> void:
+	if not story._pending_after_result:
+		return
+	var id := str(story._current.get("id", ""))
+	var choice := int(story._pending_result_choice_index)
+	var expected: int
+	match id:
+		"story_prologue_meal": expected = -1200 if choice == 0 else 0
+		"arc_temptation_01": expected = 2000000 if choice == 1 else 0
+		"arc_temptation_fallout": expected = -1500000 if choice == 0 else 3000000
+		_: return
+	var slip: Control = story._cash_slip
+	var page := int(story._para_index)
+	var source := int(story._story_source_paragraph_index(page))
+	if expected == 0 or (id != "story_prologue_meal" and source == 0):
+		if slip.visible:
+			_fail("cash revealed on an unpaid action or before the money arrived: " + id)
+		if expected == 0:
+			cash_beats_checked[id] = 0
+		return
+	if not slip.visible or cash_beats_checked.has(id):
+		return
+	var balance: float = GameState.money
+	var history := GameState.event_log.size()
+	if not slip.is_visible_in_tree() or slip.amount.text != LocaleManager.format_whole_won(expected, true) \
+			or slip.action.text.is_empty() or slip.remaining <= 0.0:
+		_fail("missing or unreadable settled cash: " + id)
+		return
+	for i in range(3):
+		match OS.get_environment("YEAR_ONE_CHECK_CONFIRM"):
+			"pad": await _press_pad(JOY_BUTTON_A)
+			"mouse":
+				for pressed in [true, false]:
+					var click := InputEventMouseButton.new()
+					click.position = story._body_lbl.get_global_rect().get_center()
+					click.global_position = click.position
+					click.button_index = MOUSE_BUTTON_LEFT
+					click.pressed = pressed
+					get_viewport().push_input(click, true)
+					await get_tree().process_frame
+			_: await _send_key(KEY_ENTER)
+	if not slip.is_visible_in_tree() or page != story._para_index or GameState.money != balance \
+			or history != GameState.event_log.size():
+		_fail("repeated confirmation skipped or reapplied a cash result: " + id)
+		return
+	cash_beats_checked[id] = expected
+
+
 func _drive_story(story: Node) -> void:
+	if check_cash:
+		await _check_story_cash(story)
+		if _fatal:
+			return
 	if OS.get_environment("FREE_ACTIVITY_CHECK") == "1" and not free_visits_checked \
 			and story._current.get("id", "") == "story_pressure" and story.can_manual_save_story():
 		free_visits_checked = true
@@ -198,6 +263,15 @@ func _drive_main(main: Node) -> bool:
 		if OS.get_environment("FREE_ACTIVITY_CHECK") == "1" and not free_visits_checked:
 			_fail("the free activity probe did not reach its story passage")
 			return false
+		if check_cash:
+			var expected := {"story_prologue_meal": -1200,
+				"arc_temptation_01": 0 if LocaleManager.language == "zh-TW" else 2000000}
+			if LocaleManager.language != "zh-TW":
+				expected["arc_temptation_fallout"] = -1500000 if LocaleManager.language in ["en", "ja"] else 3000000
+			if cash_beats_checked != expected:
+				_fail("cash beats differ: %s expected %s" % [cash_beats_checked, expected])
+				return false
+			print("STORY_CASH_BEATS_OK device=%s amounts=%s" % [device, cash_beats_checked])
 		if device == "pad" and receipts_checked != [4, 8, 12]:
 			_fail("missing monthly pad checks")
 			return false

@@ -50,6 +50,7 @@ def run(args):
         name = "GangnamDream_StoryNameplateQA_" + uuid.uuid4().hex
         env = dict(os.environ, STORY_NAMEPLATE_QA_NAMESPACE=name, YEAR_ONE_CHECK_LOCALE=locale,
                    YEAR_ONE_CHECK_CONFIRM=DEVICES[locale], YEAR_ONE_TEST_OVERLAY=str(evidence / "year-one-tests.zip"))
+        env["STORY_CASH_CHECK"] = "1" if args.cash_choices else "0"
         env["FREE_ACTIVITY_CHECK"] = "1" if args.free_activities and locale == "ko" else "0"
         options = ["--main-pack", str(args.pack.resolve())] if args.pack else ["--path", str(ROOT)]
         logfile = evidence / (locale + "-engine.log")
@@ -83,6 +84,7 @@ if __name__ == "__main__":
     parser.add_argument("--capture-transitions", action="store_true", help="record the Korean and English rendered first-year card exits at 1280×800")
     parser.add_argument("--pack", type=Path)
     parser.add_argument("--evidence", type=Path)
+    parser.add_argument("--cash-choices", action="store_true", help="exercise both bankbook and repayment decisions with rapid inputs")
     parser.add_argument("--free-activities", action="store_true", help="exercise repeat investments and gambling in the Korean new game")
     parser.add_argument("--source", default="HEAD")
     run(parser.parse_args())

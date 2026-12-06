@@ -121,4 +121,4 @@ D6 플로어와 테이블은 92 BPM·16마디(41.739초)를 공유하고 입장�
 
 중반·투자 94개 중 55개를 고쳤다. [1차](../queue_archive/ORDER-842-MIDGAME-INVESTMENT-READ.md) · [2-1 검수](../queue_archive/ORDER-842-ARC-CHOICES-2-1.md)
 
-[~] 선택으로 돈이 움직이는 순간 · StoryMode와 실플레이 검사.
+[x] 선택 직후 현금 · 삼각김밥, 보관함과 반환 창구. 5언어 입력 검수.
