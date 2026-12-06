@@ -539,6 +539,8 @@ func _check_reader_mortgage_orders() -> void:
 	var order := ["mortgage", "gangnam_share", 0.5]
 	_expect(not reader.call("_reader_can_fund_signal", board, order, GameState.money),
 			"reader counted the mortgage toward the minimum cash contribution")
+	_expect(reader.call("_find_visible_meta_value_button", board, "trading_focus_key", "buy:mortgage") == null,
+			"the unavailable mortgage button accepted input")
 	board.call("_do_mortgage_buy", 500_000, 1_000_000)
 	_expect(GameState.money == 1_000_000 and GameState.loans.get("mortgage", 0) == 0
 			and board.call("orders_left") == 3 and not GameState.portfolio.has("gangnam_share"),
@@ -546,7 +548,14 @@ func _check_reader_mortgage_orders() -> void:
 	GameState.money = 2_000_000.0
 	_expect(reader.call("_trading_plan", board) == [order] and reader.call("_trading_plan", board) == [order],
 			"previewing an affordable purchase used up the boom entry")
-	board.call("_do_mortgage_buy", 1_000_000, 2_000_000)
+	board.call("_refresh")
+	await get_tree().process_frame
+	var buy: Button = reader.call("_find_visible_meta_value_button", board, "trading_focus_key", "buy:mortgage")
+	_expect(buy != null, "eligible mortgage button missing")
+	if buy != null:
+		var pad := InputEventJoypadButton.new()
+		pad.button_index = JOY_BUTTON_A
+		await _bank_input(buy, pad)
 	_expect(GameState.money == 1_000_000 and GameState.loans.get("mortgage", 0) == 2_000_000
 			and board.call("orders_left") == 2 and GameState.portfolio.has("gangnam_share"),
 			"minimum enabled mortgage order did not settle exactly once")

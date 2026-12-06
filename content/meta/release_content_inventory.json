@@ -275,7 +275,7 @@
     "registry_external_packaged_paths_sha256": "e85f5b749210e30b0e50e927140b33205e1282a7dba63efdcb4a54cad02b0b27",
     "registry_external_packaged_content_sha256": "3b48abb89a451335912c96b4b79efa8be29fbc35ac6242bcecca3633c0d2fae1",
     "source_only_gdignored_paths_sha256": "f53a4433d398f59a1f71b77af81a840587083f9eca7a7d89ba4d6b1e46dfb2a4",
-    "audio_source_assets": 154
+    "audio_source_assets": 155
   },
   "registry_external_raster_review": {
     "reviewed": "2026-12-02",

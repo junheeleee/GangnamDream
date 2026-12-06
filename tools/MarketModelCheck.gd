@@ -56,6 +56,8 @@ func _ready() -> void:
 	print("MARKET_E5_ROAD allin_30=%.3f reader_30=%.3f allin_med=%.2f reader_med=%.2f index_med=%.2f reader_5=%.2f" % [
 		e5["allin_30"], e5["reader_30"], e5["allin_med"] / 1e8, e5["reader_med"] / 1e8, e5["index_med"] / 1e8,
 		e5["reader_5"]])
+	print("MARKET_E5_MONTH_END_HITS seeds=%d allin=%d reader=%d rotator=%d" % [
+		E5_SEEDS, e5.allin_month_hits, e5.reader_month_hits, e5.rotator_month_hits])
 	print("MARKET_E5_ROTATOR rotator_30=%.3f rotator_5=%.2f rotator_med=%.2f" % [
 		e5["rotator_30"], e5["rotator_5"], e5["rotator_med"] / 1e8])
 	_check_main_game_boom()
@@ -285,6 +287,9 @@ func _crypto_road_stats() -> Dictionary:
 	var reader_end: Array = []
 	var rotator_end: Array = []
 	var index_end: Array = []
+	var allin_hits := 0
+	var reader_hits := 0
+	var rotator_hits := 0
 	for s in range(E5_SEEDS):
 		seed(5000 + s)
 		var inv := _fresh_market(true)
@@ -297,6 +302,12 @@ func _crypto_road_stats() -> Dictionary:
 		# 835 E5 3: the reader who also moves into Gangnam with a loan early in
 		# a boom and sells when the regulation headline ends it.
 		var rot := {"cash": 0.0, "meme": 0.0, "index": 0.0, "home": 0.0, "loan": 0.0}
+		var allin_peak := 0.0
+		var reader_peak := 0.0
+		var rotator_peak := 0.0
+		var allin_value := 0.0
+		var reader_value := 0.0
+		var rotator_value := 0.0
 		for m in range(MONTHS):
 			var meme := float(GameState.market_prices.get("meme_coin", 1.0))
 			var sp := float(GameState.market_prices.get("sp500", 1.0))
@@ -325,18 +336,29 @@ func _crypto_road_stats() -> Dictionary:
 			else:
 				rot["cash"] = float(rot["cash"]) + E5_SAVE
 			inv.process_month(NewsManager.generate_monthly_news())
-		var meme_end := float(GameState.market_prices.get("meme_coin", 0.0))
-		var sp_end := float(GameState.market_prices.get("sp500", 0.0))
-		allin_end.append(allin_cash + allin_meme * meme_end)
-		reader_end.append(reader_cash + reader_meme * meme_end + reader_index * sp_end)
-		rotator_end.append(float(rot["cash"]) + float(rot["meme"]) * meme_end + float(rot["index"]) * sp_end
-			+ float(rot["home"]) * float(GameState.market_prices.get("gangnam_share", 0.0)) - float(rot["loan"]))
-		index_end.append(index_units * sp_end)
+			var meme_close := float(GameState.market_prices["meme_coin"])
+			var sp_close := float(GameState.market_prices["sp500"])
+			var home_close := float(GameState.market_prices["gangnam_share"])
+			allin_value = allin_cash + allin_meme * meme_close
+			reader_value = reader_cash + reader_meme * meme_close + reader_index * sp_close
+			rotator_value = float(rot.cash) + float(rot.meme) * meme_close + float(rot.index) * sp_close \
+					+ float(rot.home) * home_close - float(rot.loan)
+			allin_peak = maxf(allin_peak, allin_value)
+			reader_peak = maxf(reader_peak, reader_value)
+			rotator_peak = maxf(rotator_peak, rotator_value)
+		allin_hits += int(allin_peak >= E5_TARGET)
+		reader_hits += int(reader_peak >= E5_TARGET)
+		rotator_hits += int(rotator_peak >= E5_TARGET)
+		allin_end.append(allin_value)
+		reader_end.append(reader_value)
+		rotator_end.append(rotator_value)
+		index_end.append(index_units * float(GameState.market_prices["sp500"]))
 		inv.queue_free()
 	GameState.flags.erase(FLOW.STATE_KEY)
 	var share := func(values: Array, line: float) -> float:
 		return float(values.filter(func(v): return float(v) >= line).size()) / float(values.size())
 	var e5 := {
+		"allin_month_hits": allin_hits, "reader_month_hits": reader_hits, "rotator_month_hits": rotator_hits,
 		"allin_30": share.call(allin_end, E5_TARGET), "reader_30": share.call(reader_end, E5_TARGET),
 		"reader_5": share.call(reader_end, 500_000_000.0),
 		"rotator_30": share.call(rotator_end, E5_TARGET), "rotator_5": share.call(rotator_end, 500_000_000.0),

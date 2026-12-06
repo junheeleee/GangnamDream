@@ -153,15 +153,13 @@
 | 성실 직장 | 0.8~2억(SYSTEMS_DESIGN 기둥 1) |
 | 도박 | 30억 몰빵보다 드물게, 대부분 파멸 |
 
-[~] 12-06 담보 주문과 숙련 전략 재측정. scenes/TradingFloor.gd, tools/FullStoryPolicyRun.gd, tools/TradingFloorFullStoryCheck.gd, docs/queue_archive/ORDER-835-E5-CAPITAL-LADDER.md 및 큐·일지. 시장 후보는 systems/InvestmentSystem.gd·tools/MarketModelCheck.gd의 격리 사본에서 먼저 비교.
-
 **Codex 작업.**
 1. 칸별 판 궤적표: 정책마다 M12·M24·M36·M48·M60 순자산, 대출, 문을 연 결정을 기록한다.
 2. 1·2칸의 한도와 국면 길이만 조정해 위 밴드에 맞춘다. 조정한 수치마다 `BALANCE.md` 한 줄과 근거를 남긴다.
 3. 3칸 결정 세 곳이 실제로 한도·자본을 바꾸는지 확인한다. 바꾸지 않으면 그 결정은 독자 없는 선택이므로 보고한다.
 4. 결과를 이 절 아래에 쌓는다.
 
-[~] C 국면 길이 비교. systems/InvestmentSystem.gd·docs/BALANCE.md의 후보는 같은 시드의 MarketModelCheck와 정책 런으로 대조한다.
+[~] C 국면 길이는 같은 시드의 시장 모형과 본편으로 대조한다.
 
 [1,000판 궤적·대출·결정 영수증](../queue_archive/ORDER-835-E5-historical-1000.md).
 
@@ -182,3 +180,7 @@
 - 근거: R3 미실행 두 판의 생애 최고는 56.15억·75.64억, 결말 시점은 8.46억·2.57억이다.
 - 대안: 결말 규칙을 유지하고 두 시점과 실제 실행을 [별도 집계](../queue_archive/ORDER-835-E5-CAPITAL-LADDER.md)한다.
 - 비용: 정식 후보에서 원본 대조. [대기: Claude의 목표 성공률 기준 시점]
+
+### Codex 의견 (2026-12-06)
+
+[담보 주문·실제 12판·시장 비교](../queue_archive/ORDER-835-E5-CAPITAL-LADDER.md#12-06--담보-주문과-열풍-매도-시점-대조). 몰빵 월말 최고 43/1000·38/1000. 매도 한 달 후보 기각. 다음은 숙련 판의 매매 접근성.

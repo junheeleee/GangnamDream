@@ -121,7 +121,7 @@ PCK의 디렉터리·전 payload MD5·JSON·raster/audio import target과 ZIP의
 - KO/EN 엔딩: 각각 35건
 - 활성 스토리 이미지: 333장 · source raster: 455장
 - 게임 pack 대상 raster: 447장 · ImageRegistry 외부 pack 대상: 114장
-- `.gdignore` source-only 상점 스크린샷: 8장 · 출처 원장 오디오: 154개
+- `.gdignore` source-only 상점 스크린샷: 8장 · 출처 원장 오디오: 155개
 - 사건 ID SHA-256: `3659106d604c3dbd0296b518f65b701d944dc7a88cf8887994043fcd8e6e6437`
 - KO/EN 엔딩 본문 SHA-256: `94784d44dcab10943183368ddbdf84bb1d8d5656fc296f75379bdf93119357ea`
 
