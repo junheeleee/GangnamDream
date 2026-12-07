@@ -133,6 +133,6 @@ M1·M2는 도구와 측정이라 먼저 한다. M3·M4는 M1 결과로 대상을
 
 [x] 12.07.9 금요일 이동·증권·회고.
 
-[x] 2~5년 차 결과는 [연속성 기록](../queue_archive/ORDER-841-YEARS-1-5-CONTINUITY.md).
+[x] 2~5년 차 완료.
 
 [~] 첫해 일감·편의점 — YearOneFilm, FullStoryFlow, StoryMode, MainGame, FreeActivities, 첫해 문구·검수.
