@@ -19,6 +19,7 @@ func _ready() -> void:
 	_check_habitual_variant()
 	_check_shuttle_revisit()
 	_check_return_openings()
+	_check_year_three_journal()
 	_check_rest_quit_and_holding()
 	_check_rotation()
 	_check_streak_cap()
@@ -45,6 +46,25 @@ func _check_return_openings() -> void:
 			_expect(film.with_last_weeks_visit(id, source, 81, history) == source, id + ": unearned visit")
 		_expect(film.with_last_weeks_visit(id, source, 30, [_log(id, 29, 0)]) == source,
 			id + ": first-year scene changed")
+
+
+func _check_year_three_journal() -> void:
+	var journal := preload("res://systems/YearThreeChoices.gd")
+	var choice := {"event_id": "habit_race_regular", "choice_index": 1, "applied_sequence": 174}
+	var state := {"read_receipts": {"139": [choice]}, "activity_receipts": {}}
+	var free := {"turn": 139, "after_choice": 173, "after_story_visit": false, "venue": "race", "rounds": 1}
+	_expect(journal._last_gambling_action(state, free) == "turned", "a bet before the return train is earlier")
+	free.after_choice = 174
+	_expect(journal._last_gambling_action(state, JSON.parse_string(JSON.stringify(free))) == "ticket",
+		"revisiting after the return train must survive a save")
+	free.rounds = 0
+	_expect(journal._last_gambling_action(state, free) == "watched", "opening the track does not buy a ticket")
+	choice.choice_index = 0
+	state.activity_receipts["139"] = {"source_event_id": choice.event_id, "status": "closed", "rounds": 1}
+	_expect(journal._last_gambling_action(state, free) == "ticket", "story wager followed the free visit")
+	free.after_story_visit = true
+	_expect(journal._last_gambling_action(state, free) == "watched", "free visit followed the story wager")
+	_expect(journal._last_gambling_action(state, {}) == "ticket", "older story settlement still has a ticket")
 
 
 func _expect(condition: bool, message: String) -> void:

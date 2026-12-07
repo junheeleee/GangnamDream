@@ -25,7 +25,7 @@ static func opening(id: String, source: String) -> String:
 		return source
 	var state := FLOW.snapshot()
 	var reads: Dictionary = state.get("read_receipts", {})
-	var echo := _last_gambling_action(state)
+	var echo := _last_gambling_action(state, GameState.flags.get(FREE_VISIT, {}))
 	if echo.is_empty():
 		for row in reads.get("132", []):
 			if row.event_id == "arc_sangchul_reckoning":
@@ -58,8 +58,7 @@ static func _visit_echo(race: bool, rounds: int) -> String:
 	return "watched" if race else "no_chips"
 
 
-static func _last_gambling_action(state: Dictionary) -> String:
-	var free: Dictionary = GameState.flags.get(FREE_VISIT, {})
+static func _last_gambling_action(state: Dictionary, free: Dictionary) -> String:
 	for week in range(140, 136, -1):
 		var key := str(week)
 		var free_echo := ""
