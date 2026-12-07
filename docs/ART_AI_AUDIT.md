@@ -38,7 +38,7 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 
 ### M01-M06 독립 선택판 UI 장면
 
-아래 9장은 `ImageRegistry` 출시 인벤토리 250장에는 포함하지 않는 독립 체험판
+아래 9장은 최초 검수 당시 독립 체험판
 직접 로드 자산이다. 원본 해상도와 KO/EN 960x600·1280x800 실제 카드 크롭을
 별도로 확인했다. 선택 전 표면이므로 인물, 판독 문자, 상표, 합격/거절, 계약 완료,
 통화 응답, 미래 관계 결과가 없는지를 `PASS-S` 기준으로 판정했다.
@@ -56,8 +56,7 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 | `assets/ui/m1m6_promises/sangchul_field_door.png` | 1536x1024 | `28eb6c9dbeee` | PASS-S | 무인 현장 입구·흐린 쪽지·장갑만 있고 만남·거래·위험 결과가 없다. |
 
 프롬프트와 생성 원본은 `assets/IMAGE_PROMPTS.md`, 사용 범위와 재사용 금지는
-`assets/ASSET_INDEX.md`가 소유한다. 체험판이 제품 경로로 승격되면 이 9장을
-출시 인벤토리와 해시 게이트에 편입해 다시 감사한다.
+`assets/ASSET_INDEX.md`가 소유한다. 이 가운데 상철 현장 입구는 45주 정규 장면에서도 사용한다. 해당 원화의 화면 검수와 해시는 아래 활성 배경 표에 함께 기록했다.
 
 서로 다른 생성 배치의 표면 차이는 카드 런타임의 공통
 `gangnam_ink_card_v1` 그레이드로 정리한다. 이는 명도·채도·종이 결·잉크 번짐만
@@ -517,6 +516,7 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 | Background | `assets/backgrounds/withdrawal_corridor_w177_v1.png` | `withdrawal_corridor_w177` | 1584x990 | no | `1a44f6742b55` | PASS-B | W177 철회 결과 전용 1인칭 삽입. 손·작은 접수표 비율, 기존 검토실 재질, 동선과 16:9 중앙 크롭 독립 확인. 게임 창·청취 별도. |
 | Background | `assets/backgrounds/ktx_changwon_winter_night_w188_v1.png` | `ktx_changwon_winter_night_w188` | 1584x990 | no | `5d2ece543d13` | PASS-B | W188 탑승 결과만. 객실 구조·겨울밤 이동 창·대사창 위 크롭 독립 확인; 인물·새벽·내리는 눈 없음. 실제 창·청취 별도. |
 | Background | `assets/backgrounds/year4_rooftop_door_inside_w192_v1.png` | `year4_rooftop_door_inside_w192` | 1584x990 | no | `e6d13518d2c4` | PASS-B | W192 닫힌 단일 철문의 반대편, 동일 유리 두 장·반전 손잡이·겨울밤과 대사창 크롭 독립 확인. 실기기·청취 별도. |
+| Background | `assets/ui/m1m6_promises/sangchul_field_door.png` | `sangchul_field_door` | 1536x1024 | no | `28eb6c9dbeee` | PASS-B | 12.07.1 45주 도착·선택·도면 반환 화면에서 대사창 위 골목과 열린 문턱을 확인했다. 다음 장면에서 고시원으로 전환한다. |
 | Background | `assets/backgrounds/sangchul_old_office_landing_w216_v1.png` | `sangchul_old_office_landing_w216` | 1584x990 | no | `f801eeb7492c` | PASS-B | W216 옛 사무실 밖 계단참 원화 독립 검수. 닫힌 문·하행 계단과 열린 오른쪽 통로·꺼진 복합기; 인물·문자 없음. 실제 대사창은 별도 확인. |
 
 ### Late father's empty chair — scoped admission

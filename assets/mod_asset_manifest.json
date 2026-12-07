@@ -1191,6 +1191,14 @@
       "resolution": "1280x800"
     },
     {
+      "kind": "background",
+      "ids": [
+        "sangchul_field_door"
+      ],
+      "relative_path": "ui/m1m6_promises/sangchul_field_door.png",
+      "resolution": "1536x1024"
+    },
+    {
       "kind": "cg",
       "ids": [
         "cg_demo_daeun_first_kindness"
