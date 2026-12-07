@@ -5991,17 +5991,7 @@ func _resolved_story_description(event: Dictionary) -> String:
 		desc_raw = YEAR_FOUR.opening(event, desc_raw)
 		desc_raw = YEAR_ONE_CONTINUITY.with_busan_memory(event_id, desc_raw)
 		desc_raw = YEAR_ONE_CONTINUITY.with_last_weeks_visit(event_id, desc_raw, GameState.turn, GameState.event_log)
-		if event_id in [YEAR_ONE_CONTINUITY.DAEUN, YEAR_ONE_CONTINUITY.DAEUN_REGULAR]:
-			var visit := YEAR_ONE_CONTINUITY.shop_visit()
-			var other := YEAR_ONE_CONTINUITY.DAEUN_REGULAR if event_id == YEAR_ONE_CONTINUITY.DAEUN else YEAR_ONE_CONTINUITY.DAEUN
-			if int(YEAR_ONE_CONTINUITY.choice_receipt(other).get("turn", 0)) > int(visit.get("week", 0)):
-				visit = {}
-			if event_id == YEAR_ONE_CONTINUITY.DAEUN_REGULAR and visit.get("exchanged_names", false):
-				desc_raw = YEAR_ONE_CONTINUITY.line("remember_named") + "\n\n" + desc_raw
-			elif visit.has("eggs_paid"):
-				desc_raw = YEAR_ONE_CONTINUITY.line("remember_eggs") + "\n\n" + desc_raw
-			elif visit.get("spoke", false) and not YEAR_ONE_CONTINUITY.has_first_name():
-				desc_raw = YEAR_ONE_CONTINUITY.line("remember_hello") + "\n\n" + desc_raw
+		desc_raw = YEAR_ONE_CONTINUITY.with_store_greeting(event_id, desc_raw)
 		if GameState.get_run_year_index() == 2:
 			desc_raw = YEAR_TWO.opening(event_id, desc_raw)
 		elif GameState.get_run_year_index() == 3:

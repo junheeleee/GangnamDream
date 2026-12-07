@@ -112,6 +112,30 @@ static func outing_for(id: String, free_evening: bool, after_result: bool) -> St
 		return "store"
 	return ""
 
+static func with_store_greeting(id: String, source: String) -> String:
+	if id not in [DAEUN, DAEUN_REGULAR]:
+		return source
+	var visit := shop_visit()
+	var other := DAEUN_REGULAR if id == DAEUN else DAEUN
+	if visit.is_empty() or int(choice_receipt(other).get("turn", 0)) > int(visit.week):
+		return source
+	var greeting := ""
+	if id == DAEUN_REGULAR and visit.get("exchanged_names", false):
+		greeting = line("remember_named")
+	elif visit.has("eggs_paid"):
+		greeting = line("remember_eggs")
+	elif visit.get("spoke", false) and not has_first_name():
+		greeting = line("remember_hello")
+	if greeting.is_empty():
+		return source
+	# At breakfast the greeting comes before the new introduction. Keep that
+	# introduction for strangers and keep the original named greeting for friends.
+	if id == DAEUN and not has_first_name():
+		var end_of_greeting := source.find("\n")
+		if end_of_greeting >= 0:
+			return greeting + source.substr(end_of_greeting)
+	return greeting + "\n\n" + source
+
 static func knows_name_at_store() -> bool:
 	var regular := choice_receipt(DAEUN_REGULAR)
 	return has_first_name() or (not regular.is_empty() and int(regular.get("choice_index", -1)) in [0, 1, 2])
