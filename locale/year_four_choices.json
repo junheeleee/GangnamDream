@@ -1,10 +1,10 @@
 {
   "account": {
-    "ko": "새벽. 민준은 잔액 %s을 보고도 끝난 경주의 배당표를 다시 열었다.",
-    "en": "Before dawn. The balance was %s. Minjun opened the odds for a race that was already over.",
-    "ja": "明け方、残高は%sだった。ミンジュンは終わったレースの配当表をまた開いた。",
-    "zh-CN": "天快亮了，余额是%s。敏俊又打开了早已结束的比赛赔率表。",
-    "zh-TW": "天快亮了，餘額是%s。敏俊又打開了早已結束的比賽賠率表。"
+    "ko": "새벽. 민준은 잔액 %s을 보고도 어젯밤의 베팅 내역을 다시 열었다.",
+    "en": "Before dawn. The balance was %s. Minjun opened last night’s betting history again.",
+    "ja": "明け方、残高は%sだった。ミンジュンは昨夜の賭けの履歴をまた開いた。",
+    "zh-CN": "天快亮了，余额是%s。敏俊又点开了昨晚的下注记录。",
+    "zh-TW": "天快亮了，餘額是%s。敏俊又點開了昨晚的下注紀錄。"
   },
   "empty": {
     "ko": "새벽. 잔액 칸에는 0원이 찍혀 있었다. 민준은 화면을 아래로 당겨 새로고침했다.",

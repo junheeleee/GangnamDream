@@ -6849,6 +6849,24 @@ func _play_current_paragraph_audio(paragraph_index: int) -> void:
 	AudioManager.play_scene_paragraph_cues(event_id, _event_cg_id, paragraph_index)
 	_pulse_presence_for_paragraph(event_id, paragraph_index)
 
+# The original bedside composition places both hands under the dialogue band.
+# Cut in on the father's response; keep the wider shot while Minjun asks.
+func _frame_father_hands(close_up: bool) -> void:
+	var source := ImageRegistry.load_texture(ImageRegistry.get_background("changwon_father_bedside"))
+	if source == null:
+		return
+	if not close_up:
+		_bg_img.texture = source
+	elif not _bg_img.texture is AtlasTexture:
+		var insert := AtlasTexture.new()
+		insert.atlas = source
+		var size_px := source.get_size()
+		insert.region = Rect2(size_px * Vector2(0.23, 0.51), size_px * Vector2(0.55, 0.49))
+		_bg_img.texture = insert
+	_apply_story_surface_palette(true)
+	_show_portrait("", true)
+
+
 func _opening_background_id() -> String:
 	if _uses_first_savings_bank_overview():
 		return FIRST_SAVINGS_BANK_OVERVIEW
@@ -7000,6 +7018,8 @@ func _apply_authored_result_location(play_cut_cue: bool = false) -> void:
 			_text_panel.visible = not had_booking and source > 0
 			var declined: Dictionary = _current.choices[1]
 			_present_decision_phone(str(declined.text), _quoted_reply(declined))
+	if event_id == "arc_y4_father_final_contact_present" and _pending_after_result and _pending_result_choice_index == 0:
+		_frame_father_hands(_story_source_paragraph_index(_para_index) >= 1)
 	var page_locations: Array = []
 	if _pending_after_result:
 		var choices: Array = _current.get("choices", [])

@@ -42,12 +42,14 @@ static func negotiation() -> String:
 	return ""
 
 
-static func contract_text(key: String) -> String:
-	return line(key).format({
-		"solo": LocaleManager.format_whole_won(STANDALONE),
-		"principal": LocaleManager.format_whole_won(COUNTER_PRINCIPAL),
-		"cap": LocaleManager.format_whole_won(LOSS_CAP),
-	})
+static func contract_text(key: String, terms_used: Dictionary) -> String:
+	var amounts := {}
+	if terms_used.stage == "filed":
+		amounts["principal"] = LocaleManager.format_whole_won(terms_used.principal)
+		amounts["cap"] = LocaleManager.format_whole_won(terms_used.loss_cap)
+	else:
+		amounts["solo"] = LocaleManager.format_whole_won(terms_used.principal)
+	return line(key).format(amounts)
 
 
 static func choice_text(event: Dictionary, idx: int, original: String) -> String:
@@ -55,11 +57,11 @@ static func choice_text(event: Dictionary, idx: int, original: String) -> String
 		return line("stake") % LocaleManager.format_whole_won(stake(event.choices[idx]))
 	if event.get("id") == CONTRACT:
 		if idx == 1:
-			return contract_text("counter")
+			return contract_text("counter", terms(idx))
 		if idx == 0:
-			var route := negotiation()
-			if not route.is_empty():
-				return contract_text(route)
+			var offer := terms(idx)
+			if not str(offer.condition).is_empty():
+				return contract_text(offer.condition, offer)
 	return original
 
 
@@ -80,6 +82,8 @@ static func result(id: String, idx: int, original: String) -> String:
 	if not GameState.event_log.is_empty():
 		var entry: Dictionary = GameState.event_log.back()
 		if entry.get("turn") == GameState.turn and entry.get("event_id") == id and entry.get("choice_index") == idx:
+			if id == CONTRACT and entry.has("contract_terms"):
+				return contract_result(idx, original, entry.contract_terms)
 			var wager: Dictionary = entry.get("wager", {})
 			if not wager.is_empty():
 				return wager_result(int(wager.stake), int(wager.remaining))
@@ -90,20 +94,21 @@ static func result(id: String, idx: int, original: String) -> String:
 	return original
 
 
-static func contract_result(idx: int, original: String) -> String:
+static func contract_result(idx: int, original: String, recorded: Dictionary = {}) -> String:
+	var offer := terms(idx) if recorded.is_empty() else recorded
 	if idx == 1:
-		return contract_text("filed")
+		return contract_text("filed", offer)
 	if idx == 0:
-		var route := negotiation()
+		var route := str(offer.condition)
 		if not route.is_empty():
-			return contract_text(route + "_result")
+			return contract_text(route + "_result", offer)
 	return original
 
 
 static func held_at_scene(id: String, result: bool, idx: int, page: int) -> bool:
 	if id.begins_with("arc_y4_body_witness"):
 		# The call/door is dismissed on the first result page; the next is at home alone.
-		return not (result and page >= 1 and (idx == 2 or (idx == 1 and id != "arc_y4_body_witness")))
+		return not (result and page >= 1 and idx in [1, 2])
 	if id.begins_with("arc_y4_bill_night"):
 		return true
 	if id == "arc_y4_father_crisis_contact":
