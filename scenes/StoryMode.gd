@@ -5841,11 +5841,11 @@ func _resolved_story_description(event: Dictionary) -> String:
 func _full_story_meeting_description(event_id: String, description: String) -> String:
 	# The 24-week prototype keeps its dated source. The year-one demo shares
 	# the full director, so neither flexible meeting can promise a month or season.
-	if event_id not in ["arc_sangchul_01_meet", "arc_jiyeon_01_crash"] or _read_only_replay \
+	if event_id not in ["arc_sangchul_01_meet", M03_JIYEON_CRASH] or _read_only_replay \
 			or _is_public_story_demo() or GameState.story_return_scene == STORY_DEMO_RETURN_SCENE \
 			or not FULL_STORY_FLOW.is_full_run() or not FULL_STORY_FLOW.valid_session():
 		return description
-	if event_id == "arc_jiyeon_01_crash":
+	if event_id == M03_JIYEON_CRASH:
 		var phrases := {
 			"ko": [["봄비가 내리는", "비가 내리는"]],
 			"en": [["in spring rain", "in the rain"], ["rainy spring evening", "rainy evening"]],
