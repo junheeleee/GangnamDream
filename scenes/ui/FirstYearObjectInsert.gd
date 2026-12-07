@@ -9,7 +9,13 @@ const CUPS := preload("res://assets/interaction/sangchul_cups.jpg")
 const TAG := preload("res://assets/interaction/daeun_offer_tag.jpg")
 const SCAN := preload("res://assets/interaction/daeun_scan.jpg")
 
+var scan_timer: Timer
+
 func _ready() -> void:
+	scan_timer = Timer.new()
+	scan_timer.one_shot = true
+	scan_timer.timeout.connect(_finish_scan)
+	add_child(scan_timer)
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -25,6 +31,8 @@ func present(event_id: String, paragraph: int, result: bool) -> void:
 
 func scan() -> void:
 	texture = SCAN
-	await get_tree().create_timer(0.9).timeout
+	scan_timer.start(0.9)
+
+func _finish_scan() -> void:
 	if texture == SCAN:
 		texture = null

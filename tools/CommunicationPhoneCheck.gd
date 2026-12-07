@@ -97,7 +97,7 @@ func _check_formal_name_sources(language: String, full: String, given: String) -
 	var cases := [
 		{"id": "arc_sangchul_mirror_receipt", "field": "result_text", "choice": 0, "full": 1, "given": 2},
 		{"id": "v2_daeun_return_after_distance", "field": "text", "choice": 0, "full": 1, "given": 0},
-		{"id": "arc_temptation_fallout", "field": "description", "full": 0 if language == "zh-CN" else 1, "given": 1 if language == "zh-CN" else 0},
+		{"id": "arc_temptation_fallout", "field": "description", "full": 0 if language == "zh-CN" else 1, "given": 2 if language == "zh-CN" else 1},
 		{"id": "hidden_011", "field": "description", "full": 1, "given": 0},
 	]
 	for spec in cases:

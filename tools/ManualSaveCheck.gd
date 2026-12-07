@@ -1339,7 +1339,7 @@ func _check_consumed_week_main_resume() -> void:
 	GameState.pending_story_queue.clear()
 	main_game.set_meta("_qa_core_loop_v2_begin_month_call_count", 0)
 	main_game.call("_begin_month")
-	_ack_year_one_prompts(main_game)
+	await _ack_year_one_prompts(main_game)
 	_expect(int(main_game.get_meta("_qa_core_loop_v2_begin_month_call_count")) == 1 \
 			and GameState.turn == 200 \
 			and GameState.action_points == GameState.max_action_points \
@@ -2776,7 +2776,7 @@ func _check_full_story_production() -> void:
 				begin_month_expected_random = randi()
 				seed(542_000 + expected_turn)
 			main_game.call("_begin_month")
-			_ack_year_one_prompts(main_game)
+			await _ack_year_one_prompts(main_game)
 
 			if not saved_month_opening.is_empty():
 				var begin_month_actual_random: int = randi()
@@ -2991,7 +2991,7 @@ func _check_full_story_cash_summary() -> void:
 	var reads: Array[String] = []
 	for at_turn in range(1, 13):
 		main_game.call("_begin_month")
-		_ack_year_one_prompts(main_game)
+		await _ack_year_one_prompts(main_game)
 		var handoffs := 0
 		while not GameState.pending_story_queue.is_empty() and handoffs < 12:
 			if not await _spawn_full_story_fixture():
@@ -3114,8 +3114,15 @@ func _check_full_story_cash_summary() -> void:
 func _ack_year_one_prompts(main_game: Control) -> void:
 	var prelude := main_game.get_node_or_null("YearOneReading")
 	if is_instance_valid(prelude):
-		while not prelude.is_queued_for_deletion():
-			prelude.advance.pressed.emit()
+		# The close card arms after the memory hold and the previous input release.
+		for frame in range(480):
+			if not is_instance_valid(prelude) or prelude.is_queued_for_deletion():
+				break
+			if prelude.advance.is_visible_in_tree() and not prelude.advance.disabled:
+				prelude.advance.pressed.emit()
+			await get_tree().process_frame
+		_expect(not is_instance_valid(prelude) or prelude.is_queued_for_deletion(),
+			"year reading did not accept the visible Continue button")
 	var invitation := main_game.get_node_or_null("YearOneInvitation")
 	if is_instance_valid(invitation):
 		var skip: Button = invitation.buttons.get("skip_all", invitation.buttons.get("close"))
@@ -3231,10 +3238,18 @@ func _read_production_story(main_game: Control, choices_by_id: Dictionary, reads
 				"hidden default choice mutated its rejected opportunity/route")
 			print("FULL_STORY_VISIBLE_CHOICE event=%s catalog0_visible=0 selected=%d visible=%s cash=%s rejected_state_exact=%s" % [
 				event_id, choice_index, visible, GameState.money, GameState.serialize() == rejected_before])
-		var has_result: bool = not str((choices[choice_index] as Dictionary).get("result_text", "")).is_empty()
+		var year := int(event.get("year_scene_year", 0))
+		var cut_after_settlement := year in [1, 2, 3, 4]
+		var direct_receipt := cut_after_settlement or (event_id == "story_pressure" and choices.size() == 1)
+		var has_result: bool = not str((choices[choice_index] as Dictionary).get("result_text", "")).is_empty() and not direct_receipt
 		var choice_turn: int = GameState.turn
 		_story.call("_on_choice", choice_index)
 		var applied: Dictionary = GameState.serialize().duplicate(true)
+		if cut_after_settlement:
+			_expect(GameState.get_year_scene_selection(year) == choices[choice_index].year_scene.scene_id,
+				"the cut after settlement must come from the selected memory")
+		if direct_receipt:
+			_expect(not bool(_story.get("_pending_after_result")), "direct receipt opened a duplicate result page")
 		var causal_handoff: bool = event_id == "arc_y5_jaehyuk_return_call_reference"
 		if causal_handoff:
 			var target_id: String = "arc_y5_jaehyuk_father_document_reference"
@@ -3344,7 +3359,7 @@ func _check_production_activity(checkpoint: Dictionary) -> void:
 				var print_errors_before: bool = Engine.print_error_messages
 				Engine.print_error_messages = false
 				main_game.call("_begin_month")
-				_ack_year_one_prompts(main_game)
+				await _ack_year_one_prompts(main_game)
 				Engine.print_error_messages = print_errors_before
 				_expect(not FULL_STORY_FLOW.valid_session() \
 						and not bool(main_game.call("_full_story_advance_week", GameState.turn)) \
@@ -3404,7 +3419,7 @@ func _check_production_activity(checkpoint: Dictionary) -> void:
 		main_game = await _spawn_monthly_economy_main()
 		var pending: Dictionary = GameState.serialize().duplicate(true)
 		main_game.call("_begin_month")
-		_ack_year_one_prompts(main_game)
+		await _ack_year_one_prompts(main_game)
 		_expect(GameState.serialize() == pending and not bool(main_game.get("_minigame_overlay_active")) \
 				and not bool(main_game.call("_full_story_advance_week", at_turn)),
 			"pending cold Main bypassed direct activity into another story/month/AP")
@@ -3620,7 +3635,7 @@ func _check_activity_session_case(checkpoint: Dictionary, fixture: Dictionary,
 	main_game = await _spawn_monthly_economy_main()
 	var pending: Dictionary = GameState.serialize().duplicate(true)
 	main_game.call("_begin_month")
-	_ack_year_one_prompts(main_game)
+	await _ack_year_one_prompts(main_game)
 	_expect(GameState.serialize() == pending \
 		and not bool(main_game.get("_minigame_overlay_active")) \
 		and not bool(main_game.call("_full_story_advance_week", at_turn)),
@@ -4765,7 +4780,7 @@ func _check_full_story_flow() -> void:
 			_expect(GameState.turn == expected_turn,
 				"%s skipped/repeated entry week %d" % [route_case["label"], expected_turn])
 			main_game.call("_begin_month")
-			_ack_year_one_prompts(main_game)
+			await _ack_year_one_prompts(main_game)
 			var handoffs := 0
 			while not GameState.pending_story_queue.is_empty() and handoffs < 8:
 				roots.append(str(GameState.pending_story_queue[0]))
@@ -4887,7 +4902,7 @@ func _check_full_story_third_month_flow(previous_language: String) -> void:
 				main_game = await _cold_full_story_third_month_checkpoint(main_game)
 			var news_before: int = GameState.news_log.size()
 			main_game.call("_begin_month")
-			_ack_year_one_prompts(main_game)
+			await _ack_year_one_prompts(main_game)
 			if expected_turn == 9:
 				_expect(int(GameState.flags.get("monthly_economy_turn", -1)) == 9 \
 						and GameState.news_log.size() > news_before,
@@ -6320,7 +6335,7 @@ func _check_prologue_call_end() -> void:
 					and _prologue_call_dialogue_count("result", choice_index) == 1 \
 					and _prologue_call_read_entries("story_prologue_goal").is_empty() \
 					and _json_round_trip_dictionary(_prologue_call_gameplay_state(GameState.serialize())) \
-						== _json_round_trip_dictionary(_prologue_call_gameplay_state(applied)),
+						== _json_round_trip_dictionary(_prologue_call_gameplay_state(applied, ["story_prologue_goal"])),
 				"Prologue final close changed effects/history or lost its one read/follow-up %s/%d" % [language, choice_index])
 			var closed: Dictionary = GameState.serialize().duplicate(true)
 			_expect(FULL_STORY_FLOW.close_result("story_prologue_dad", choice_index) \
@@ -6364,7 +6379,7 @@ func _check_prologue_call_end() -> void:
 					and _prologue_call_read_entries("story_prologue_goal").is_empty() \
 					and _prologue_call_read_entries("arc_hyunsu_new_path").is_empty() \
 					and _json_round_trip_dictionary(_prologue_call_gameplay_state(GameState.serialize())) \
-						== _json_round_trip_dictionary(_prologue_call_gameplay_state(applied)),
+						== _json_round_trip_dictionary(_prologue_call_gameplay_state(applied, ["story_prologue_goal", "arc_hyunsu_new_path"])),
 				"Prologue ended-call override leaked into prepared next phone or replayed effects %s/%d" % [language, choice_index])
 			_prologue_call_end_resets += 1
 		_expect(DataRegistry.find_event("story_prologue_dad") == registry_event \
@@ -6426,12 +6441,19 @@ func _prologue_call_read_entries(event_id: String = "story_prologue_dad") -> Arr
 	return entries
 
 
-func _prologue_call_gameplay_state(state: Dictionary) -> Dictionary:
+func _prologue_call_gameplay_state(state: Dictionary, entered: Array = []) -> Dictionary:
 	# Only normal entry seen-scenes and the separately asserted read owner may
 	# change after closing the result/entering the prepared next event.
 	var result: Dictionary = state.duplicate(true)
 	(result["flags"] as Dictionary).erase(FULL_STORY_FLOW.STATE_KEY)
 	result.erase("run_seen_scenes_by_year")
+	# Only the cuts from the scenes actually opened may be registered.
+	var expected := {
+		"story_prologue_goal": {"path": "res://assets/cg/story/notebook_first_line_v1.png", "priority": 2},
+		"arc_hyunsu_new_path": {"path": "res://assets/backgrounds/goshiwon_room.png", "priority": 0},
+	}
+	for id: String in entered:
+		result.flags[preload("res://systems/YearOneMemory.gd").KEY][id] = expected[id]
 	return result
 
 

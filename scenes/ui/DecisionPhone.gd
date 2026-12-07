@@ -64,26 +64,18 @@ func _place(node: Control, left: float, top: float, right: float, bottom: float)
 
 class PhoneGlass extends Control:
 	func _draw() -> void:
-		var shell := StyleBoxFlat.new()
-		shell.bg_color = Color("#151a20")
-		shell.border_color = Color("#8a8984")
-		shell.set_corner_radius_all(26)
+		var shell := UIStyle.panel_style("#151a20", "#8a8984", 26)
 		shell.set_border_width_all(3)
 		shell.shadow_size = 7
 		draw_style_box(shell, Rect2(Vector2.ZERO, size))
-		draw_line(Vector2(size.x * 0.42, 14), Vector2(size.x * 0.58, 14), Color("#383e44"), 4)
-		draw_line(Vector2(size.x * 0.40, size.y - 9), Vector2(size.x * 0.60, size.y - 9), Color("#767b7d"), 3)
+		draw_line(Vector2(size.x * 0.42, 14), Vector2(size.x * 0.58, 14), Color("#394047ec"), 4)
+		draw_line(Vector2(size.x * 0.40, size.y - 9), Vector2(size.x * 0.60, size.y - 9), Color("#62696f"), 3)
 
 func _paper(parent: Control, color: String, rect: Rect2, rounded: int) -> Panel:
 	var p := Panel.new()
 	parent.add_child(p)
 	_place(p, rect.position.x, rect.position.y, rect.end.x, rect.end.y)
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color(color)
-	style.set_corner_radius_all(rounded)
-	style.border_color = Color("#777068")
-	style.set_border_width_all(1)
-	p.add_theme_stylebox_override("panel", style)
+	UIStyle.override_stylebox(p, "panel", UIStyle.panel_style(color, "#777068", rounded))
 	return p
 
 func _caption(parent: Control, value: String, color: String, rect: Rect2, font_size: int) -> void:

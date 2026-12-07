@@ -6,6 +6,7 @@ var pages: PackedStringArray
 var page_index := 0
 var passage := Label.new()
 var advance := Button.new()
+var close_timer: Timer
 
 func present(text: String, background: String = "", arm_immediately: bool = true) -> void:
 	name = "YearOneReading"
@@ -90,10 +91,14 @@ func present_close(texture_path: String, title: String, missed: String, year: in
 	caption.offset_left = 48
 	caption.offset_top = -86
 	caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	caption.add_theme_constant_override("outline_size", 4)
-	caption.add_theme_color_override("font_outline_color", Color.BLACK)
+	UIStyle.override_constant(caption, "outline_size", 4)
+	UIStyle.override_color(caption, "font_outline_color", Color.BLACK)
 	var reduced := bool(SaveManager.get_setting("reduce_motion", SaveManager.get_setting("reduced_motion", false)))
-	await get_tree().create_timer(2.15).timeout
+	close_timer = Timer.new()
+	close_timer.one_shot = true
+	add_child(close_timer)
+	close_timer.start(2.15)
+	await close_timer.timeout
 	if year > 1:
 		# Keep the selected image until the player is ready. No new call or receipt.
 		pages = PackedStringArray([memory_title])
@@ -108,7 +113,8 @@ func present_close(texture_path: String, title: String, missed: String, year: in
 		await fade.finished
 	image.hide()
 	caption.hide()
-	await get_tree().create_timer(0.42).timeout
+	close_timer.start(0.42)
+	await close_timer.timeout
 	caption.text = title
 	caption.modulate.a = 1.0
 	caption.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -116,7 +122,7 @@ func present_close(texture_path: String, title: String, missed: String, year: in
 	caption.anchor_bottom = 0.43
 	caption.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	caption.add_theme_color_override("font_color", Color("#aaa59e"))
+	UIStyle.override_color(caption, "font_color", Color("#9ea6ad"))
 	caption.show()
 	passage.show()
 	AudioManager.play("phone_vibrate", -8.0)

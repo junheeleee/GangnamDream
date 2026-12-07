@@ -4,6 +4,13 @@ extends Node
 const ROOT := "res://assets/interaction/"
 const LOCATIONS: JSON = preload("res://content/meta/hands_on_locations.json")
 const PHONE_MEDIA := ["feed_car", "feed_home", "feed_honeymoon", "feed_jaehyuk_watch", "feed_jaehyuk_profile"]
+const PROPS := preload("res://scenes/ui/FirstYearObjectInsert.gd")
+const PHONE := preload("res://scenes/ui/DecisionPhone.gd")
+# Objects photographed for a story scene use the light of that specific place.
+const STORY_STILLS := {
+	PROPS.CUPS: "realestate_office", PROPS.TAG: "convenience_night", PROPS.SCAN: "convenience_night",
+	PHONE.RENT_DESK: "goshiwon_room", PHONE.CHAIR: "cafe", PHONE.OFFICE_KEY: "office",
+}
 const SIZE := Vector2i(160, 100)
 # Reframing changes the share of neutral paper or black plastic in a shot.
 # Fixed tolerances for every pair: 3 saturation points and 8 reciprocal megakelvin.
@@ -100,6 +107,12 @@ func _ready() -> void:
 			extra.append_array(LOCATIONS.data.home_surfaces[row.params.home_surface].values())
 		for path: String in extra:
 			used[path.get_file().get_basename()] = path
+	var story_stills := {}
+	for texture: Texture2D in STORY_STILLS:
+		var id := texture.resource_path.get_file().get_basename()
+		story_stills[id] = true
+		places[id] = STORY_STILLS[texture]
+		used[id] = texture.resource_path
 	for file in DirAccess.get_files_at(ROOT):
 		if file.ends_with(".jpg") and not (file.get_basename() in places or file.get_basename() in PHONE_MEDIA):
 			errors.append("unclassified insert " + file)
@@ -119,7 +132,7 @@ func _ready() -> void:
 		# Homes inherit their own lamps. Counter and street inserts keep the neutral safety range.
 		var low := bounds.position
 		var high := bounds.end
-		if original_plates.get(id, artwork) != reference and places[id] not in home_places:
+		if not story_stills.has(id) and original_plates.get(id, artwork) != reference and places[id] not in home_places:
 			low = low.max(Vector2(0.0, 110.0))
 			high = high.min(Vector2(0.14, 170.0))
 		if places[id] in home_places:
