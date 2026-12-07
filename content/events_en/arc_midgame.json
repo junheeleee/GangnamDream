@@ -567,18 +567,18 @@
   {
     "id": "arc_sangchul_known_offer",
     "title": "Knowing",
-    "description": "Sangchul set his coffee down and spoke.\n\n\"This is just between us, Minjun.\"\n\nHe slid a single sheet across. A property not on the market yet. Redevelopment about to be confirmed. Get in, and in six months it doubles.\n\n\"Trust me and go in. You won't lose.\"\n\nMinjun looked at the sheet.\nAnd he knew who this man was.\nThe man who pushed his father into that debt.\n\nAnd yet right now, the hand reaching out held a real opportunity.",
+    "description": "Sangchul set his coffee down and spoke.\n\n\"This is just between us, Minjun.\"\n\nHe slid a single sheet across. A property not on the market yet. Redevelopment about to be confirmed.\nTwo lines at the foot of the sheet. “Minjun’s share: 1.8 million won. Payable six months from today.”\n\n\"Trust me and go in. You won't lose.\"\n\nMinjun looked at the sheet.\nAnd he knew who this man was.\nThe man who pushed his father into that debt.\n\nAnd yet right now, the hand reaching out held a real opportunity.",
     "description_if_known": {
-      "sangchul_helped_with_father": "Sangchul slid a single sheet across.\nA property not on the market yet. Redevelopment about to be confirmed. Six months, double.\n\n\"Trust me and go in. You won't lose.\"\n\nMinjun knew who this man was.\nThe man who pushed his father into that debt.\nAnd the man who got the hospital room when his father collapsed.\n\nThe same hand. The same hand was holding out an opportunity now."
+      "sangchul_helped_with_father": "Sangchul slid a single sheet across.\nA property not on the market yet. Redevelopment about to be confirmed.\nTwo lines at the foot of the sheet. “Minjun’s share: 1.8 million won. Payable six months from today.”\n\n\"Trust me and go in. You won't lose.\"\n\nMinjun knew who this man was.\nThe man who pushed his father into that debt.\nAnd the man who got the hospital room when his father collapsed.\n\nThe same hand. The same hand was holding out an opportunity now."
     },
     "choices": [
       {
         "text": "Took the sheet",
-        "result_text": "He took the sheet.\nSangchul smiled, satisfied.\n\nSix months later, he'd been right. The account swelled.\nLooking at the money, Minjun never once felt glad.\nHe'd just gotten used to it."
+        "result_text": "He took the sheet. Sangchul smiled and wrote the payment date in his own notebook. Minjun folded the paper with the date facing out."
       },
       {
         "text": "Took it. His fingers caught for a second",
-        "result_text": "He took it. His fingers caught for a second.\n\nWhether Sangchul noticed that hitch, he couldn't tell.\nThe money came in. Exactly double.\n\nThat night, Minjun didn't call his father.\nNot because he had nothing to say. Because there was nothing he could say."
+        "result_text": "His finger stopped on the payment date. Only when Sangchul started to draw the sheet back did he catch its corner.\n\nThat night he brought up his father’s number, then turned the screen off."
       },
       {
         "text": "“Not this time.”",

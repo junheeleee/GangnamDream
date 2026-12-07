@@ -73,6 +73,7 @@ const W117_JAEHYUK_COUNTER := "arc_jaehyuk_04b_counter"
 const W125_CAFE_ECHO := "arc_jaehyuk_sangchul_echo"
 const W117_POLICE_RECEPTION := "police_evidence_reception"
 const W117_COUNTER_CUTS := preload("res://assets/w117_jaehyuk_counter_cuts.tres")
+const YEAR_THREE := preload("res://systems/YearThreeChoices.gd")
 const M27_JAEHYUK_PITCH := "arc_jaehyuk_03_pitch"
 const M27_JAEHYUK_CUTS := preload("res://assets/m27_jaehyuk_pitch_cuts.tres")
 const W8_FALLOUT := "arc_temptation_fallout"
@@ -1374,6 +1375,11 @@ func _build_dialogue_log_button() -> void:
 	_refresh_dialogue_log_button(true)
 
 func _appointment_in_progress() -> bool:
+	var id := str(_current.get("id", ""))
+	if id == M27_JAEHYUK_PITCH:
+		return not _is_m27_pitch_home_result()
+	if id in YEAR_THREE.CAFE_CONVERSATION:
+		return not _is_w132_stair_result() and not YEAR_THREE.left_cafe(id, _pending_after_result, _pending_result_choice_index, _story_source_paragraph_index(_para_index))
 	return _current.get("id") in [W96_FATHER_VISIT, YEAR_TWO.DINNER] or (_current.get("id") == DECISION_PHONE.TABLE and not DECISION_PHONE.overlapping_evening().is_empty())
 
 
@@ -5933,6 +5939,8 @@ func _resolved_story_description(event: Dictionary) -> String:
 		desc_raw = YEAR_ONE_CONTINUITY.with_last_weeks_visit(event_id, desc_raw, GameState.turn, GameState.event_log)
 		if GameState.get_run_year_index() == 2:
 			desc_raw = YEAR_TWO.opening(event_id, desc_raw)
+		elif GameState.get_run_year_index() == 3:
+			desc_raw = YEAR_THREE.opening(event_id, desc_raw)
 	var desc := _fmt(_full_story_meeting_description(event_id, desc_raw))
 	# The schema does not store a current-run action echo. Gallery roots are
 	# authored without one, so a later run must not invent a new preface.
@@ -6961,6 +6969,8 @@ func _is_w192_door_result() -> bool:
 		and str(_current.get("id", "")) in W192_YEAR_CLOSE_IDS
 
 func _apply_authored_result_location(play_cut_cue: bool = false) -> void:
+	if _current.get("id") == M27_JAEHYUK_PITCH or _current.get("id") in YEAR_THREE.CAFE_CONVERSATION:
+		_refresh_activities_label()
 	_sync_story_cash_slip(_story_source_paragraph_index(_para_index))
 	var background_id := _w8_result_background_for_page(_para_index)
 	var event_id := str(_current.get("id", ""))

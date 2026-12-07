@@ -176,6 +176,11 @@ static func take_scene(flags: Dictionary, turn: int, has_portfolio: bool, event_
 	var state := _state(flags)
 	_settle(state, source, turn, event_log)
 	flags[STATE_FLAG] = state
+	# Leave the ledger evening free after the preceding racetrack decision.
+	if turn == 140:
+		for row in event_log:
+			if row.get("turn") == 139 and row.get("event_id") in ["habit_race_saturday", "habit_race_regular"]:
+				return ""
 	if _in_rest(source, turn):
 		return ""
 	var offers: Dictionary = state["offers"]

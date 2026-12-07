@@ -1755,48 +1755,48 @@
       "sangchul"
     ],
     "cooldown": 9999,
-    "description": "임상철이 커피를 내려놓으며 말했다.\n\n\"민준 씨한테만 말하는 건데.\"\n\n그가 종이 한 장을 밀었다. 아직 시장에 안 나온 물건. 재개발 확정 직전. 들어가면 6개월이면 두 배.\n\n\"나 믿고 한번 들어가 봐. 손해 안 봐.\"\n\n민준은 그 종이를 봤다.\n그리고 이 사람이 누구인지 알고 있었다.\n아버지를 그 빚으로 밀어 넣은 사람.\n\n그런데 지금, 그 손이 내미는 건 진짜 기회였다.",
+    "description": "임상철이 커피를 내려놓으며 말했다.\n\n\"민준 씨한테만 말하는 건데.\"\n\n그가 종이 한 장을 밀었다. 아직 시장에 안 나온 물건. 재개발 확정 직전.\n종이 맨 아래에 두 줄이 있었다. ‘민준 몫 180만 원. 지급일은 오늘부터 6개월 뒤.’\n\n\"나 믿고 한번 들어가 봐. 손해 안 봐.\"\n\n민준은 그 종이를 봤다.\n그리고 이 사람이 누구인지 알고 있었다.\n아버지를 그 빚으로 밀어 넣은 사람.\n\n그런데 지금, 그 손이 내미는 건 진짜 기회였다.",
     "description_if_known": {
-      "sangchul_helped_with_father": "임상철이 종이 한 장을 밀었다.\n아직 시장에 안 나온 물건. 재개발 확정 직전. 6개월이면 두 배.\n\n\"나 믿고 한번 들어가 봐. 손해 안 봐.\"\n\n민준은 알고 있었다. 이 사람이 누구인지.\n아버지를 빚으로 밀어 넣은 사람.\n그리고 아버지가 쓰러졌을 때, 병실을 잡아준 것도 이 사람.\n\n같은 손이었다. 같은 손이 지금 기회를 내밀고 있었다."
+      "sangchul_helped_with_father": "임상철이 종이 한 장을 밀었다.\n아직 시장에 안 나온 물건. 재개발 확정 직전.\n종이 맨 아래에 두 줄이 있었다. ‘민준 몫 180만 원. 지급일은 오늘부터 6개월 뒤.’\n\n\"나 믿고 한번 들어가 봐. 손해 안 봐.\"\n\n민준은 알고 있었다. 이 사람이 누구인지.\n아버지를 빚으로 밀어 넣은 사람.\n그리고 아버지가 쓰러졌을 때, 병실을 잡아준 것도 이 사람.\n\n같은 손이었다. 같은 손이 지금 기회를 내밀고 있었다."
     },
     "choices": [
       {
         "text": "종이를 집었다",
         "effects": {
-          "money": 1800000,
           "mental": -7,
           "tint": -8
         },
         "flags": [
           "arc_sangchul_known_offer_seen",
-          "used_sangchul_knowingly"
+          "used_sangchul_knowingly",
+          "sangchul_deferred_share"
         ],
         "cast_effects": {
           "sangchul": {
             "affinity": 6
           }
         },
-        "result_text": "종이를 집었다.\n임상철이 만족스럽게 웃었다.\n\n6개월 뒤, 그 말은 맞았다. 계좌가 불었다.\n민준은 그 돈을 보면서 한 번도 기쁘지 않았다.\n그냥 익숙해졌다.",
+        "result_text": "종이를 집었다. 임상철이 웃으며 자기 수첩에도 지급 날짜를 적었다. 민준은 날짜가 보이게 종이를 접었다.",
         "deferred_follow_up": "arc_sangchul_known_reflex",
         "deferred_delay": 7
       },
       {
         "text": "집었다. 손가락이 잠깐 멈칫했지만",
         "effects": {
-          "money": 1800000,
           "mental": -12,
           "tint": -8
         },
         "flags": [
           "arc_sangchul_known_offer_seen",
-          "used_sangchul_knowingly"
+          "used_sangchul_knowingly",
+          "sangchul_deferred_share"
         ],
         "cast_effects": {
           "sangchul": {
             "affinity": 3
           }
         },
-        "result_text": "집었다. 손가락이 잠깐 멈칫했지만.\n\n그 멈칫함을 임상철이 봤는지는 모르겠다.\n돈은 들어왔다. 정확히 두 배.\n\n민준은 그날 밤, 아버지에게 전화하지 않았다.\n할 말이 없어서가 아니라, 할 수 있는 말이 없어서.",
+        "result_text": "지급 날짜 위에서 손끝이 멎었다. 임상철이 종이를 거두려 하자 그제야 모서리를 잡았다.\n\n그날 밤 아버지 번호를 띄워 놓았다가 화면을 껐다.",
         "deferred_follow_up": "arc_sangchul_known_reflex",
         "deferred_delay": 7
       },

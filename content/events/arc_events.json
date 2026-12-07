@@ -1276,6 +1276,7 @@
     "choices": [
       {
         "text": "재혁이 요구한 몫 300만원을 보낸다",
+        "conditions": {"min_money": 3000000},
         "effects": {
           "money": -3000000,
           "mental": -8,
@@ -1301,7 +1302,8 @@
         "deferred_delay": 2
       },
       {
-        "text": "\"재혁아, 난 이만큼만. 더는 무리야.\" (일부만 넣었다)",
+        "text": "“재혁아, 난 100만 원만 보낼게. 더는 무리야.”",
+        "conditions": {"min_money": 1000000},
         "effects": {
           "money": -1000000,
           "intelligence": 2,

@@ -1,0 +1,72 @@
+{
+  "share": {
+    "ko": "상철이 건넨 물건 · 6개월 정산",
+    "en": "Sangchul’s property deal · six-month payout",
+    "ja": "サンチョルの物件・6か月後の分配金",
+    "zh-CN": "Sangchul的房产项目 · 六个月分成",
+    "zh-TW": "Sangchul的房產案 · 六個月分成"
+  },
+  "ticket": {
+    "ko": "장부를 펴자 접힌 마권이 떨어졌다. 민준은 과천에 다녀온 날을 찾아 그날 쓴 돈 옆에 마권을 끼웠다.",
+    "en": "A folded betting slip fell out of the ledger. He found the day he went to Gwacheon and tucked it beside that day’s spending.",
+    "ja": "帳簿を開くと、折った馬券が落ちた。果川へ行った日を探し、その日の出費の横に挟んだ。",
+    "zh-CN": "账本一打开，一张折过的马票掉了出来。他翻到去果川的那天，把票夹在当天的开销旁。",
+    "zh-TW": "帳本一打開，一張摺過的馬票掉了出來。他翻到去果川的那天，把票夾在當天的開銷旁。"
+  },
+  "turned": {
+    "ko": "과천으로 가다 돌아온 날, 장부에 적힌 건 왕복 차비뿐이었다. 민준은 그 줄에 자를 대고 이번 주 생활비를 더했다.",
+    "en": "On the day he turned back from Gwacheon, the only entry was his fare home and back. He laid a ruler under it and added up the week’s expenses.",
+    "ja": "果川に向かう途中で引き返した日の欄には、往復の電車賃だけ。そこに定規を当てて、今週の生活費を足した。",
+    "zh-CN": "去果川半路折返那天，只记了一笔来回车费。他把尺子压在那行下面，算起本周的生活费。",
+    "zh-TW": "去果川半路折返那天，只記了一筆來回車資。他把尺壓在那行下面，算起這週的生活費。"
+  },
+  "watched": {
+    "ko": "과천 다녀온 날을 장부에서 찾았다. 경주는 봤고 마권은 사지 않았다. 마권 칸에 짧은 줄을 그었다.",
+    "en": "He found the day at the track in his ledger. He’d watched the race without buying a ticket. He put a dash in the bets column.",
+    "ja": "帳簿で果川に行った日を探した。レースは見た。馬券は買っていない。馬券の欄に短い線を引いた。",
+    "zh-CN": "他在账本里找到去果川的那天。看了赛马，没买票。他在马票那栏画了道短横。",
+    "zh-TW": "他在帳本裡找到去果川的那天。看了賽馬，沒買票。他在馬票那欄畫了道短橫。"
+  },
+  "debt": {
+    "ko": "‘당신 손으로.’ 그날 상철에게 한 말이 떠올랐다. 민준은 장부의 아버지 빚 옆에 ‘갚으라고 했음’이라고만 적었다.",
+    "en": "“With your own hands.” He remembered saying it to Sangchul. Beside his father’s debt he wrote just four words: “Asked him to repay.”",
+    "ja": "「あなた自身の手で」。サンチョルにそう言った。帳簿の父の借金の横に「返せと言った」とだけ書いた。",
+    "zh-CN": "“你自己来还。”那天他对Sangchul这么说过。父亲的债务旁，他只记下“已要求偿还”。",
+    "zh-TW": "「你自己來還。」那天他對Sangchul這麼說過。父親的債務旁，他只記下「已要求償還」。"
+  },
+  "report": {
+    "ko": "상철에게 신고하겠다고 말한 날을 찾아 종이 위에 적었다. 전화기를 옆에 놓고 날짜부터 다시 읽었다.",
+    "en": "He wrote down the date he’d told Sangchul he would report him. He set his phone beside the paper and read the date back.",
+    "ja": "通報するとサンチョルに告げた日を紙に書いた。横に電話を置き、日付から読み返した。",
+    "zh-CN": "他把告诉Sangchul自己会报警的日期写了下来。手机放在纸边，他从日期读起。",
+    "zh-TW": "他把告訴Sangchul自己會報警的日期寫了下來。手機放在紙邊，他從日期讀起。"
+  },
+  "enough": {
+    "ko": "상철의 번호에서 손가락이 멎었다. 그 말 한마디면 됐다고 한 건 민준이었다. 통화 버튼에서 손을 뗐다.",
+    "en": "His thumb stopped at Sangchul’s number. He was the one who had said those words were enough. He lifted his thumb off Call.",
+    "ja": "サンチョルの番号で指が止まった。あの一言で十分だと言ったのは自分だ。発信ボタンから指を離した。",
+    "zh-CN": "手指停在Sangchul的号码上。说那一句就够了的人是他自己。他松开了通话键。",
+    "zh-TW": "手指停在Sangchul的號碼上。說那一句就夠了的人是他自己。他鬆開了通話鍵。"
+  },
+  "leverage": {
+    "ko": "상철의 번호를 즐겨찾기에 남겨 뒀다. 그날 들은 말을 써먹을 때가 오면 바로 걸 수 있게.",
+    "en": "He kept Sangchul’s number in his favorites. If the day came to use what he’d heard, the number would be there.",
+    "ja": "サンチョルの番号はお気に入りに残した。あの日聞いた話が使える時に、すぐかけられるように。",
+    "zh-CN": "他把Sangchul的号码留在收藏里。哪天用得上那番话，就能直接打过去。",
+    "zh-TW": "他把Sangchul的號碼留在常用聯絡人裡。哪天用得上那番話，就能直接撥過去。"
+  },
+  "walk": {
+    "ko": "상철의 이름을 지나쳐 채팅방 목록을 내렸다. 카페 문을 닫고 나온 뒤로 먼저 건 전화는 한 통도 없었다.",
+    "en": "He scrolled past Sangchul’s name. Since shutting that café door behind him, he hadn’t called him once.",
+    "ja": "サンチョルの名前を通り過ぎて画面を送った。喫茶店のドアを閉めて出てから、一度も自分から電話していない。",
+    "zh-CN": "他划过了Sangchul的名字。那天关上咖啡馆的门离开以后，他一次也没主动打过电话。",
+    "zh-TW": "他滑過了Sangchul的名字。那天關上咖啡館的門離開以後，他一次也沒主動打過電話。"
+  },
+  "silence": {
+    "ko": "상철의 대화창을 열었다. ‘그날 물어보려던 건’까지 쓰고 지웠다. 그대로 묻겠다고 물잔을 든 사람이 자기였다.",
+    "en": "He opened Sangchul’s chat, typed “What I wanted to ask that day,” then erased it. He was the one who’d raised his glass and agreed to let it rest.",
+    "ja": "サンチョルとのトークに「あの日聞きたかったのは」と打って消した。水を飲んで、もう聞かないと言ったのは自分だった。",
+    "zh-CN": "他打开和Sangchul的聊天，打下“那天我想问的是”，又删掉了。端起水杯说不再追问的人是自己。",
+    "zh-TW": "他打開和Sangchul的對話，打下「那天我想問的是」，又刪掉了。端起水杯說不再追問的人是自己。"
+  }
+}

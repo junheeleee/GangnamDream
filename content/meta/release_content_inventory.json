@@ -591,7 +591,7 @@
         "expected_event_count": 143,
         "expected_file_count": 42,
         "expected_ids_sha256": "d1d70edf1c79c3a5118ed5d1a81bd7e361841da70eca0bd159a8525805f851b1",
-        "expected_content_sha256": "cc2291c941cc14a79138a459132a151a46cc25ab5aa5f32456ee67f981f859e9"
+        "expected_content_sha256": "3d6301a4414f0963f42e7c86dbc2a076aa0ee43e3de1a4cd6ee2a8f56aed1929"
       },
       "facts": [
         {
@@ -750,7 +750,7 @@
         "categories": ["anxiety"], "tags": ["anxiety"],
         "tokens_ko": ["공포", "두려", "무서", "겁이", "협박", "위협", "불안", "공황", "악몽", "위독", "돌아가셨", "사망", "임종", "애도"],
         "tokens_en": ["terror", "afraid", "fear", "threat", "anxiety", "panic", "nightmare", "critically ill", "passed away", "death", "grief"],
-        "expected_event_count": 132, "expected_file_count": 49, "expected_ids_sha256": "21d67ef73f0edec8b3e3dee95539b727b65ad34f6f700306fe214000d5d264c7", "expected_content_sha256": "0f833e73f85181967864afebfe262893ca6208c58a74a6c61da0756bf908427c"
+        "expected_event_count": 133, "expected_file_count": 49, "expected_ids_sha256": "d04b485e3dbe4f7cae60ef8848f6b290df160e2559ef1ebf50e40881695e76d2", "expected_content_sha256": "c8e7150f797944029c4205200d36419243048a9d2c9fa6327d78cc2fdf20d271"
       },
       "facts": [
         {
@@ -820,7 +820,7 @@
         "tokens_ko": ["대포통장", "보이스피싱", "사기", "횡령", "절도", "내부자거래", "폰지", "공범", "돈세탁", "검거"],
         "tokens_en": ["money mule", "voice phishing", "fraud", "embezz", "theft", "insider trading", "ponzi", "accomplice", "money laundering", "arrested"],
         "reviewed_search_noise_ids": ["arc_y4_family_partner_collision_jiyeon", "callback_tried_to_go_father_echo"],
-        "expected_event_count": 74, "expected_file_count": 41, "expected_ids_sha256": "7c435ee075a9716d6fda2b9ea26307224b2e7aedccbf003fdcd8743f62b7fd8d", "expected_content_sha256": "4251130b5d2ade3fd1071727f90067eebdf9f98b38f5c3ea2b383d4b5e774394"
+        "expected_event_count": 74, "expected_file_count": 41, "expected_ids_sha256": "7c435ee075a9716d6fda2b9ea26307224b2e7aedccbf003fdcd8743f62b7fd8d", "expected_content_sha256": "025652a1bee629cd23fea36ac202e4dfe9a027d24f7ed4f73fea625b1a5cb387"
       },
       "facts": [
         {

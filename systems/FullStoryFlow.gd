@@ -17,6 +17,9 @@ const MAX_TURN := 8
 const THIRD_MONTH_MAX_TURN := 12
 # SaveManager.save_game retains this many event-log entries, not the full run.
 const SAVED_EVENT_LOG_LIMIT := 100
+const PROPERTY_OFFER := "arc_sangchul_known_offer"
+const PROPERTY_TERM := 24
+const PROPERTY_SHARE := 1800000
 const INSTALLMENT := {"money": 75000, "health": -1, "mental": -1}
 const COMMISSION_CLIENT := "callback_freelance_second_client"
 const TRADING_SESSION := preload("res://systems/TradingSession.gd")
@@ -434,6 +437,9 @@ static func close_result(
 		"choice_index": choice_index,
 		"expression": expression,
 	}
+	# Older accepts already paid cash, including saves still on the result page.
+	if event_id == PROPERTY_OFFER and choice_index in [0, 1] and GameState.flags.get("sangchul_deferred_share", false):
+		receipt["deferred_share"] = true
 	if not applied.is_empty():
 		receipt["applied_tuple"] = applied["tuple"]
 		receipt["applied_sequence"] = applied["sequence"]
@@ -558,6 +564,9 @@ static func apply_background_for_turn(expected_turn: int) -> bool:
 	if _dinner_shift_worked(state, expected_turn):
 		receipt["relief_shift_cash"] = APPROVED_UNEMPLOYED.money
 		effects["livelihood"]["money"] = int(effects["livelihood"].get("money", 0)) + APPROVED_UNEMPLOYED.money
+	if _property_share_due(state, expected_turn):
+		receipt["property_share"] = PROPERTY_SHARE
+		effects["livelihood"]["money"] = int(effects["livelihood"].get("money", 0)) + PROPERTY_SHARE
 	# The night shift pays when the work week closes, through the weekly receipt.
 	if expected_turn == 8:
 		var decision := _read_record(state, 8, "arc_temptation_clean")
@@ -588,6 +597,9 @@ static func apply_background_for_turn(expected_turn: int) -> bool:
 	state = snapshot()
 	(state["routine_receipts"] as Dictionary)[turn_key] = receipt
 	_store(state)
+	if receipt.has("property_share"):
+		var label: String = preload("res://locale/year_three_choices.json").data.share[LocaleManager.language]
+		GameState.add_log("%s  +%s" % [label, LocaleManager.format_money(PROPERTY_SHARE)], "event")
 	return true
 
 
@@ -715,6 +727,11 @@ static func _store(state: Dictionary) -> void:
 static func _current_uncompleted_turn(state: Dictionary) -> bool:
 	return GameState.turn >= 1 and GameState.turn <= _last_turn_for_state(state) \
 		and GameState.turn == int(state["last_completed_turn"]) + 1
+
+
+static func _property_share_due(state: Dictionary, week: int) -> bool:
+	var contract := _read_record(state, week - PROPERTY_TERM, PROPERTY_OFFER)
+	return contract.get("deferred_share") == true and contract.get("choice_index") in [0, 1]
 
 
 static func _read_record(state: Dictionary, at_turn: int, event_id: String) -> Dictionary:
@@ -1063,6 +1080,13 @@ static func _valid_routine_receipt(receipt: Dictionary, at_turn: int, state: Dic
 		approved["money"] = int(approved.get("money", 0)) + APPROVED_UNEMPLOYED.money
 	elif receipt.has("relief_shift_cash"):
 		return false
+	if _property_share_due(state, at_turn):
+		if not _integer_equals(receipt.get("property_share"), PROPERTY_SHARE):
+			return false
+		approved = approved.duplicate()
+		approved["money"] = int(approved.get("money", 0)) + PROPERTY_SHARE
+	elif receipt.has("property_share"):
+		return false
 	var approved_units := [approved, APPROVED_RECOVERY, INSTALLMENT]
 	for unit_index in (receipt["units"] as Array).size():
 		var raw_unit: Variant = (receipt["units"] as Array)[unit_index]
@@ -1225,6 +1249,8 @@ static func _valid_read_record(raw: Variant, at_turn: int) -> bool:
 			record.get("choice_index", null), 0, (choices as Array).size() - 1):
 		return false
 	var choice_index := int(record["choice_index"])
+	if record.has("deferred_share") and (record["deferred_share"] != true or record["event_id"] != PROPERTY_OFFER or choice_index not in [0, 1]):
+		return false
 	if is_full_run() and event.has("year_scene_year"):
 		# The curated rows are rebuilt from the scenes seen in that year so far.
 		# Scenes still played after the curation (W237~W240 for year 5, always
