@@ -155,4 +155,4 @@ Claude 선행 작업: `scenes/fx/` 아래 공용 상호작용 위젯과 사건 �
 
 ### Codex 의견 (2026-12-07)
 
-[2월 근무·다은 재회·예고편 검수](../queue_backlog/DEMO-REVIEW-2026-12-07.md)
+[첫 반년·1년판 평론 검수](../queue_backlog/DEMO-REVIEW-2026-12-07.md)
