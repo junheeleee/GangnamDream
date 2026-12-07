@@ -104,7 +104,7 @@ def build_filter(
     for index, cut in enumerate(edit["cuts"]):
         duration = float(cut["duration"])
         # Reframe the illustrated area above the in-game dialogue for editorial subtitles.
-        picture = f"crop=1280:720:{cut['picture_x']}:68," if "picture_x" in cut else ""
+        picture = f"crop=1280:720:{cut['picture_x']}:110," if "picture_x" in cut else ""
         filters.append(
             f"[{index}:v]{picture}scale={width}:{height}:force_original_aspect_ratio=increase,"
             f"crop={width}:{height},setsar=1,fps={fps},trim=duration={duration:.3f},"
