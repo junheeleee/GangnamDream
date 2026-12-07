@@ -16,10 +16,11 @@ const LABELS := {
 	"jaehyuk": ["최재혁", "Choi Jaehyuk"],
 	"work": ["직장", "Work"],
 	"close": ["닫기", "Close"],
-	"skip_all": ["이번에는 어디에도 가지 않는다", "Skip all appointments this time"],
 }
 
 static func label(key: String) -> String:
+	if key == "skip_all":
+		return LocaleManager.ui("이번에는 어디에도 가지 않는다", "Skip all appointments this time")
 	var entry: Array = LABELS[key]
 	return LocaleManager.ui(entry[0], entry[1])
 

@@ -2151,6 +2151,7 @@ def validate_ui_parameterized_contract(
     for owner in (
         ("scenes/HoldemClub.gd", "_fmt"),
         ("scenes/TradingFloor.gd", "_quote_price"),
+        ("scenes/TradingFloor.gd", "_open_order"),
         ("scenes/ui/FreeActivities.gd", "_cash_balance"),
         ("scenes/ui/StoryCashSlip.gd", "present"),
         ("autoloads/GameState.gd", "format_event_text"),
@@ -2189,8 +2190,8 @@ def validate_ui_parameterized_contract(
     )
     if "receipt.net_worth_text" in receipt_source:
         money_owners.add(receipt_owner)
-        assignment = "receipt.net_worth_text = LocaleManager.format_whole_won(roundi(GameState.get_total_asset_value()))"
-        balance = 'LocaleManager.format_whole_won(roundi(snap["closing_money"]))'
+        assignment = "receipt.net_worth_text = LocaleManager.format_whole_won(closing_worth)"
+        balance = 'LocaleManager.format_whole_won(roundi(snap.closing_money))'
         normalized = _normalize_gd_expression(receipt_source)
         if money_migrated_counts.get(receipt_owner, 0) != 2 or any(
             normalized.count(_normalize_gd_expression(value)) != 1 for value in (balance, assignment)
@@ -2206,7 +2207,7 @@ def validate_ui_parameterized_contract(
     holdings_source = _gd_function_source((ROOT / holdings_owner[0]).read_text(encoding="utf-8"), holdings_owner[1])
     if holdings_source:
         money_owners.add(holdings_owner)
-        if money_migrated_counts.get(holdings_owner, 0) != 1 or "LocaleManager.format_whole_won(roundi(quantity * price))" not in holdings_source:
+        if money_migrated_counts.get(holdings_owner, 0) != 1 or "LocaleManager.format_whole_won(roundi(holding.value))" not in holdings_source:
             errors.append("source: month portfolio must display whole-won market value")
     money_owners.update(MONTH_CASH_MONEY_OWNERS)
     errors.extend(_month_cash_money_errors(
