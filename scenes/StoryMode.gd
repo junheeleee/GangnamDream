@@ -5846,12 +5846,15 @@ func _full_story_meeting_description(event_id: String, description: String) -> S
 			or not FULL_STORY_FLOW.is_full_run() or not FULL_STORY_FLOW.valid_session():
 		return description
 	if event_id == "arc_jiyeon_01_crash":
-		match LocaleManager.language:
-			"ko": return description.replace("봄비가 내리는", "비가 내리는")
-			"en": return description.replace("in spring rain", "in the rain").replace("rainy spring evening", "rainy evening")
-			"ja": return description.replace("春の雨が降る", "雨が降る")
-			"zh-CN": return description.replace("春雨中的", "雨中的")
-			"zh-TW": return description.replace("春雨落下的", "下著雨的")
+		var phrases := {
+			"ko": [["봄비가 내리는", "비가 내리는"]],
+			"en": [["in spring rain", "in the rain"], ["rainy spring evening", "rainy evening"]],
+			"ja": [["春の雨が降る", "雨が降る"]],
+			"zh-CN": [["春雨中的", "雨中的"]],
+			"zh-TW": [["春雨落下的", "下著雨的"]],
+		}
+		for phrase: Array in phrases.get(LocaleManager.language, []):
+			description = description.replace(phrase[0], phrase[1])
 		return description
 	var prefixes := {
 		"ko": ["4월, ", ""],

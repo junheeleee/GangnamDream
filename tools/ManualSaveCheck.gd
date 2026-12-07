@@ -2455,6 +2455,13 @@ func _check_full_story_meeting_date() -> void:
 			break
 		_check_sangchul_april_copy(event, locale)
 		var probe: Control = STORY_MODE_SCRIPT.new()
+		var crash: Dictionary = DataRegistry.events_by_id.get("arc_jiyeon_01_crash", {})
+		var season: String = {"ko": "봄비", "en": "spring", "ja": "春の雨", "zh-CN": "春雨", "zh-TW": "春雨"}[locale]
+		for key in ["description", "description_orthodox", "description_unorthodox"]:
+			var original: String = crash.get(key, "")
+			var shown: String = probe.call("_full_story_meeting_description", "arc_jiyeon_01_crash", original)
+			_expect(season in original and not shown.is_empty() and ((season in shown) == excluded),
+				"crash season differs from its director %s/%s" % [locale, key])
 		for variant in ["description", "description_orthodox", "description_unorthodox"]:
 			GameState.route_orthodox = 16 if variant == "description_orthodox" else 0
 			GameState.route_unorthodox = 16 if variant == "description_unorthodox" else 0
