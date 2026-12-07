@@ -555,7 +555,7 @@ static func apply_background_for_turn(expected_turn: int) -> bool:
 	if _installment_due(state, expected_turn):
 		scheduled.append("side_work")
 		effects["side_work"] = INSTALLMENT
-	# The table is paid at the close of the shift, through the weekly receipt.
+	# The night shift pays when the work week closes, through the weekly receipt.
 	if expected_turn == 8:
 		var decision := _read_record(state, 8, "arc_temptation_clean")
 		if not decision.is_empty():

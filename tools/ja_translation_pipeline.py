@@ -2190,10 +2190,12 @@ def validate_ui_parameterized_contract(
     if "receipt.net_worth_text" in receipt_source:
         money_owners.add(receipt_owner)
         assignment = "receipt.net_worth_text = LocaleManager.format_whole_won(roundi(GameState.get_total_asset_value()))"
-        if money_migrated_counts.get(receipt_owner, 0) != 1 or (
-            _normalize_gd_expression(receipt_source).count(_normalize_gd_expression(assignment)) != 1
+        balance = 'LocaleManager.format_whole_won(roundi(snap["closing_money"]))'
+        normalized = _normalize_gd_expression(receipt_source)
+        if money_migrated_counts.get(receipt_owner, 0) != 2 or any(
+            normalized.count(_normalize_gd_expression(value)) != 1 for value in (balance, assignment)
         ):
-            errors.append("source: monthly receipt must display current net worth in whole won")
+            errors.append("source: monthly receipt must display closing cash and net worth in whole won")
     holdings_owner = ("scenes/MainGame.gd", "_month_holdings_rows")
     holdings_source = _gd_function_source((ROOT / holdings_owner[0]).read_text(encoding="utf-8"), holdings_owner[1])
     if holdings_source:

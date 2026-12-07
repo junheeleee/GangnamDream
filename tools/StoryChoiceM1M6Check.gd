@@ -590,15 +590,14 @@ func _check_demo_single_actions(controller: Node) -> void:
 			_expect(str(story.get("_current").get("id", "")) == event_id,
 				"%s did not open in StoryMode" % label)
 			await _expect_direct_action(story, label)
-			if event_id != "arc_temptation_clean":
-				var action := str(story.call("_direct_continue_action_text"))
-				story.call("_on_advance")
-				story.call("_complete_typing")
-				var body := story.get("_body_lbl") as RichTextLabel
-				_expect(bool(story.get("_pending_after_result")) \
-					and body != null and body.is_visible_in_tree() \
-					and not action.is_empty() and body.get_parsed_text().begins_with(action),
-					"%s kept the spoken line in the hint instead of the result" % label)
+			var action := str(story.call("_direct_continue_action_text"))
+			story.call("_on_advance")
+			story.call("_complete_typing")
+			var body := story.get("_body_lbl") as RichTextLabel
+			_expect(bool(story.get("_pending_after_result")) \
+				and body != null and body.is_visible_in_tree() \
+				and not action.is_empty() and body.get_parsed_text().begins_with(action),
+				"%s kept the spoken line in the hint instead of the result" % label)
 			if story.get_parent() != null:
 				story.get_parent().remove_child(story)
 			story.free()

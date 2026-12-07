@@ -17804,9 +17804,11 @@ func _shot_trailer_surfaces(lang: String = "en") -> void:
 
 	_prepare_main_game_state()
 	GameState.moral_tint = 0.0
-	await _shot_story_event("story_flashforward", "trailer_01_cold_open", "", 0.9, true)
-	await _shot_trailer_goal_dashboard()
-	await _shot_trailer_timer_sequence()
+	await _shot_story_event("arc_temptation_01", "trailer_01_cancelled_shift", "", 1.2, true, false, -1, 0, false, 0, 0)
+	await _shot_story_event("arc_temptation_01", "trailer_02_rent_receipt", "", 1.2, true, false, -1, 0, false, 0, 2)
+	await _shot_story_event("arc_temptation_01", "trailer_03_bankbook_offer", "", 1.2, true, false, -1, 0, false, 0, 1)
+	await _shot_story_event("arc_jaehyuk_01_reunion", "trailer_04_water_glass", "", 1.2, true, false, -1, 0, false, 0, 2)
+	await _shot_story_event("story_prologue_goal", "trailer_05_goal_notebook", "", 1.2, true, false, -1, 0, false, 0, 1)
 
 	for moral_case in [
 		[80.0, "trailer_06_tint_bright"],

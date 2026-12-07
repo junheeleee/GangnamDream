@@ -927,7 +927,7 @@ func _full_story_pending_month_cash() -> Dictionary:
 			return {}
 		var shift: Dictionary = FULL_STORY_FLOW.snapshot().get("routine_receipts", {}).get("8", {})
 		if not shift.has("night_shift_worked") or not _economy_integer_matches(
-				pending["night_shift_cash"], 70000 if shift["night_shift_worked"] else 0):
+				pending["night_shift_cash"], int(FULL_STORY_FLOW.APPROVED_UNEMPLOYED.money) if shift["night_shift_worked"] else 0):
 			return {}
 	if float(pending["closing_money"]) - float(pending["opening_money"]) != float(pending["cash_change"]) \
 			or float(pending["routine_cash"]) + float(pending["monthly_income"]) \
