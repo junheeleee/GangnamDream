@@ -4595,6 +4595,8 @@ func _direct_continue_action_text() -> String:
 	var choices: Array = _current.get("choices", [])
 	var choice: Dictionary = choices[choice_index]
 	var base_text := str(choice.get("text", _tr("계속", "Continue")))
+	if not _read_only_replay:
+		base_text = YEAR_FIVE.quoted_choice(_current, choice_index, base_text)
 	return _fmt(_moral_perception_text(choice.get("text_if_moral", {}), base_text))
 
 

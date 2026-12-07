@@ -503,6 +503,9 @@ def ending_coda_ui_leaves(
                 var outbound_card := _ending_epilogue_card(_ending_plain_text(_tr(str(outbound_coda.get("text", "")), str(outbound_coda.get("text_en", "")))))
                 outbound_card.set_meta("ending_finale_outbound_coda", str(outbound_coda.get("kind", "")))
                 page.add_child(outbound_card)
+            var sent := YEAR_FIVE.final_message()
+            if not sent.is_empty():
+                page.add_child(_ending_epilogue_card(sent))
     ''', omit={"_ending_add_page_heading", "_ending_cast_epilogue", "_ending_add_navigation"})
     shape(1, "_ending_show_page", '''
         func _ending_show_page(page_index: int) -> void:

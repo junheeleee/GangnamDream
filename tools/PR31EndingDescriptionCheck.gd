@@ -183,6 +183,32 @@ func _check_thresholds(game: Node, locale: String) -> void:
 			_check(game, ending, locale, "alive", str(known), text)
 			inclusive_leaves += 1
 
+func _check_last_year(game: Node) -> void:
+	const YEAR_FIVE = preload("res://systems/YearFiveChoices.gd")
+	var saved_log: Array = GameState.event_log
+	var saved_turn: int = GameState.turn
+	var saved_flags: Dictionary = GameState.flags
+	GameState.flags = {"jiyeon_romance_started": true, "jiyeon_left": true}
+	GameState.event_log = [{"turn": 206, "event_id": YEAR_FIVE.WEDDING, "choice_index": 0}]
+	GameState.event_log.append({"turn": 228, "event_id": "arc_jiyeon_verdict_decision", "choice_index": 1})
+	if YEAR_FIVE.jiyeon_status() != "left":
+		failures.append("the later goodbye must survive the wedding")
+	GameState.event_log.back().choice_index = 2
+	if YEAR_FIVE.jiyeon_status() != "together":
+		failures.append("a witnessed decision to stay must survive stale flags")
+	GameState.event_log = [{"turn": 219, "event_id": YEAR_FIVE.TERMS, "choice_index": 1},
+			{"turn": 220, "event_id": YEAR_FIVE.FILE, "choice_index": 0}]
+	if YEAR_FIVE.filed_condition() != "review":
+		failures.append("old clipped packet lost its signed independent review condition")
+	for last: int in [183, 240, 241]:
+		GameState.turn = last
+		if game._ending_weeks_lived() != mini(last, 240):
+			failures.append("incorrect ending week at %d" % last)
+	GameState.event_log = saved_log
+	GameState.flags = saved_flags
+	GameState.turn = saved_turn
+
+
 func _run() -> void:
 	var qa_namespace468 := OS.get_environment("STORY_NAMEPLATE_QA_NAMESPACE")
 	if not qa_namespace468.begins_with("GangnamDream_StoryNameplateQA_") \
@@ -197,6 +223,7 @@ func _run() -> void:
 	var old_state: Dictionary = GameState.serialize().duplicate(true)
 	var old_meta: Dictionary = MetaProgression.data.duplicate(true)
 	var game: Node = MAIN.new()
+	_check_last_year(game)
 	var expected_cases := 0
 	for locale: String in LOCALES:
 		LocaleManager.set_language(locale)

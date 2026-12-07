@@ -2221,6 +2221,12 @@ def validate_ui_parameterized_contract(
             f"LocaleManager.format_whole_won({amount})" not in body for amount in amounts
         ):
             errors.append(f"source: {function} must display the quoted or settled order amounts in whole won")
+    final_year_source = "systems/YearFiveChoices.gd"
+    final_year_owner = (final_year_source, "money")
+    money_owners.add(final_year_owner)
+    final_year_money = _gd_function_source((ROOT / final_year_source).read_text(encoding="utf-8"), "money")
+    if money_migrated_counts.get(final_year_owner, 0) != 1 or "return LocaleManager.format_whole_won(amount)" not in final_year_money:
+        errors.append("source: final-year quotes and receipts must share the whole-won formatter")
     money_owners.update(MONTH_CASH_MONEY_OWNERS)
     errors.extend(_month_cash_money_errors(
         (ROOT / "scenes/MainGame.gd").read_text(encoding="utf-8"),
