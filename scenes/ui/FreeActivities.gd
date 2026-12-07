@@ -35,6 +35,7 @@ const FILM := preload("res://systems/YearOneFilm.gd")
 var outing := ""
 var outing_panel: TextureRect
 var outing_page: VBoxContainer
+var clerk: TextureRect
 var market_only := false
 
 static func venue_available(key: String) -> bool:
@@ -142,34 +143,49 @@ func _open_outing() -> void:
 	outing_panel.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	var location := "convenience_night" if outing == "store" else "current_housing"
 	outing_panel.texture = load(ImageRegistry.get_background(location))
+	if outing == "store":
+		clerk = TextureRect.new()
+		clerk.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		clerk.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		clerk.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		clerk.texture = load(ImageRegistry.get_portrait("daeun_normal"))
+		outing_panel.add_child(clerk)
+		clerk.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		clerk.anchor_left = 0.48
 	var center := CenterContainer.new()
 	outing_panel.add_child(center)
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	if outing == "store":
+		center.anchor_right = 0.60
 	var paper := PanelContainer.new()
 	center.add_child(paper)
 	UIStyle.beat_panel(paper, Color(UIStyle.C_BG_PANEL), Vector4(24, 18, 24, 18))
 	outing_page = VBoxContainer.new()
 	outing_page.custom_minimum_size.x = minf(520.0, get_viewport().get_visible_rect().size.x - 84.0)
 	outing_page.add_theme_constant_override("separation", 10)
-	paper.add_child(outing_page)
+	var stack := VBoxContainer.new()
+	paper.add_child(stack)
+	stack.add_child(outing_page)
+	save_warning.reparent(stack)
 	if outing == "dock":
 		_show_outing("dock_booked" if FILM.shift_booked(GameState.turn) else "dock_details")
 	else:
-		if not FILM.shop_visit().is_empty():
-			_leave()
-			return
-		GameState.flags["year_one_corner_store"] = {"week": GameState.turn}
+		var visit := FILM.shop_visit()
+		if visit.is_empty():
+			visit = {"week": GameState.turn, "page": "shelf"}
+			GameState.flags["year_one_corner_store"] = visit
 		BGMPlayer.enter_activity_ambience("convenience")
 		visit_finished.emit()
-		_show_outing("shelf")
+		_show_outing(str(visit.page))
 
 
 func _show_outing(page: String) -> void:
 	for child in outing_page.get_children():
 		outing_page.remove_child(child)
 		child.queue_free()
-	var text := UIStyle.make_label(FILM.outing_line(page), 23, UIStyle.C_TEXT_PRIMARY)
-	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	if is_instance_valid(clerk):
+		clerk.visible = page in ["shop_reply", "named_reply", "names_done"]
+	var text := UIStyle.make_wrap_label(FILM.outing_line(page), 23, UIStyle.C_TEXT_PRIMARY)
 	outing_page.add_child(text)
 	var steps: Array = []
 	match page:
@@ -177,7 +193,7 @@ func _show_outing(page: String) -> void:
 		"shelf":
 			if GameState.money >= FILM.EGG_PRICE:
 				steps.append("eggs_buy")
-			steps.append("hello_named" if FILM.has_first_name() else "hello")
+			steps.append("hello_named" if FILM.knows_name_at_store() else "hello")
 		"shop_reply": steps.append("introduce_self")
 	steps.append("leave_store" if page in ["shelf", "named_reply", "shop_reply"] else "back")
 	for step: String in steps:
@@ -210,13 +226,15 @@ func _outing_action(step: String) -> void:
 			page = "eggs_done"
 		"hello", "hello_named":
 			visit["spoke"] = true
-			page = "named_reply" if FILM.has_first_name() else "shop_reply"
+			page = "named_reply" if FILM.knows_name_at_store() else "shop_reply"
 		"introduce_self":
 			visit["exchanged_names"] = true
 			page = "names_done"
 		_:
 			_leave()
 			return
+	if outing == "store":
+		visit["page"] = page
 	visit_finished.emit()
 	_show_outing(page)
 
@@ -339,6 +357,9 @@ func _restore_menu_focus(key: String) -> void:
 func _leave() -> void:
 	if session != null or is_queued_for_deletion():
 		return
+	if outing == "store" and is_instance_valid(outing_panel):
+		FILM.shop_visit().erase("page")
+		visit_finished.emit()
 	if (market_only or is_instance_valid(outing_panel)) and save_warning.visible:
 		visit_finished.emit()
 		if save_warning.visible:

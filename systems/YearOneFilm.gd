@@ -102,12 +102,20 @@ static func shift_booked(week: int) -> bool:
 static func outing_for(id: String, free_evening: bool, after_result: bool) -> String:
 	if GameState.turn == SHIFT_WEEK and id == "arc_intro_02_dad_call" and read("story_pressure"):
 		return "dock"
-	if not free_evening or not after_result or GameState.turn >= 48 or not shop_visit().is_empty():
+	if not free_evening or not after_result or GameState.turn >= 48:
+		return ""
+	var visit := shop_visit()
+	if not visit.is_empty() and not (visit.has("page") and int(visit.get("week", 0)) == GameState.turn):
 		return ""
 	var met := choice_receipt("arc_daeun_01_meet")
 	if not met.is_empty() and GameState.turn > int(met.get("turn", GameState.turn)):
 		return "store"
 	return ""
+
+static func knows_name_at_store() -> bool:
+	var regular := choice_receipt(DAEUN_REGULAR)
+	return has_first_name() or (not regular.is_empty() and int(regular.get("choice_index", -1)) in [0, 1, 2])
+
 
 static func has_first_name() -> bool:
 	return GameState.flags.get("daeun_first_kind", false) or shop_visit().get("exchanged_names", false) or read(DAEUN)
