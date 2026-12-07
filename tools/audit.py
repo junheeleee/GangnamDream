@@ -1059,15 +1059,20 @@ def check_event_keys():
                     bounds = dict(conditions) if isinstance(conditions, dict) else {}
                     cash = bounds.pop("min_money", None)
                     buy = ch.get("market_buy", {})
-                    if (len(bounds) != 1 or not set(bounds) <= allowed
-                            or not all(type(value) is int and 1 <= value <= 100 for value in bounds.values())
-                            or (isinstance(conditions, dict) and "min_money" in conditions and (
-                                not isinstance(buy, dict) or type(cash) is not int
-                                or cash <= 0 or cash != buy.get("amount")))
-                            or (skill_gate and "body_blocked_cue" in ch)
-                            or not isinstance(cue, str) or not cue.strip()
-                            or not any(isinstance(other, dict) and not other.get("conditions")
-                                       for other in event_choices)):
+                    debit = ch.get("effects", {}).get("money") if isinstance(ch.get("effects"), dict) else None
+                    has_alternative = any(isinstance(other, dict) and not other.get("conditions")
+                                          for other in event_choices)
+                    cash_transfer = (conditions == {"min_money": cash} and type(cash) is int and cash > 0
+                                     and type(debit) is int and debit == -cash and not buy
+                                     and "skill_blocked_cue" not in ch and "body_blocked_cue" not in ch)
+                    valid_threshold = (len(bounds) == 1 and set(bounds) <= allowed
+                                       and all(type(value) is int and 1 <= value <= 100 for value in bounds.values())
+                                       and ("min_money" not in conditions or
+                                            (isinstance(buy, dict) and type(cash) is int
+                                             and cash > 0 and cash == buy.get("amount")))
+                                       and not (skill_gate and "body_blocked_cue" in ch)
+                                       and isinstance(cue, str) and bool(cue.strip()))
+                    if not has_alternative or not (cash_transfer or valid_threshold):
                         err(f"{rel(p)} [{eid}] choice {ci} has an invalid story action condition or no alternative")
                 if "choice_kind" in ch:
                     choice_kind = ch.get("choice_kind")
