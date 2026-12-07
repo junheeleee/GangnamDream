@@ -24218,7 +24218,8 @@ func _show_january_receipt(confirm: Button, snap: Dictionary, cash_lines: Dictio
 	var home := GameState.get_presentation_home_background_id()
 	receipt.home_surface = str(snap.get("home_surface", GameState.housing if home.is_empty() else home))
 	receipt.salary_milestone = snap.get("salary_milestone", {})
-	receipt.offer_broker = closing_turn < 48 and (not receipt.salary_milestone.is_empty() or (float(snap.get("monthly_income", 0)) > 0 and not YEAR_ONE_FILM.has_opened_broker()))
+	var earned_income := float(snap.get("monthly_income", 0)) > 0 or float(snap.get("night_shift_cash", 0)) > 0
+	receipt.offer_broker = closing_turn < 48 and (not receipt.salary_milestone.is_empty() or (earned_income and not YEAR_ONE_FILM.has_opened_broker()))
 	var largest := 0.0
 	for title in cash_lines:
 		var magnitude := absf(cash_lines[title])
