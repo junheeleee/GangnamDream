@@ -3,6 +3,7 @@ extends RefCounted
 const WORDS := preload("res://locale/year_four_choices.json")
 const BOTTOM := ["gambling_rock_bottom", "gambling_rock_bottom_father_passed"]
 const CONTRACT := "arc_y4_borrowed_name_self"
+const DOCUMENT_GAP := "arc_y4_borrowed_name_document_gap"
 const COUNTER_PRINCIPAL := 90_000_000
 const LOSS_CAP := 20_000_000
 const STANDALONE := 110_000_000
@@ -47,17 +48,23 @@ static func contract_text(key: String, terms_used: Dictionary) -> String:
 	if terms_used.stage == "filed":
 		amounts["principal"] = LocaleManager.format_whole_won(terms_used.principal)
 		amounts["cap"] = LocaleManager.format_whole_won(terms_used.loss_cap)
+		if key == "filed_gap":
+			amounts["applicant"] = LocaleManager.localize_player_name(GameState.player_name)
 	else:
 		amounts["solo"] = LocaleManager.format_whole_won(terms_used.principal)
 	return line(key).format(amounts)
 
 
+static func has_contract_terms(id: String, idx: int) -> bool:
+	return (id == CONTRACT and idx in [0, 1]) or (id == DOCUMENT_GAP and idx == 1)
+
+
 static func choice_text(event: Dictionary, idx: int, original: String) -> String:
 	if event.get("id") in BOTTOM and idx == 2:
 		return line("stake") % LocaleManager.format_whole_won(stake(event.choices[idx]))
-	if event.get("id") == CONTRACT:
+	if has_contract_terms(str(event.get("id", "")), idx):
 		if idx == 1:
-			return contract_text("counter", terms(idx))
+			return contract_text("counter_gap" if event.id == DOCUMENT_GAP else "counter", terms(idx))
 		if idx == 0:
 			var offer := terms(idx)
 			if not str(offer.condition).is_empty():
@@ -77,38 +84,46 @@ static func terms(idx: int) -> Dictionary:
 
 
 static func result(id: String, idx: int, original: String) -> String:
-	if id != CONTRACT and id not in BOTTOM:
+	var contract := has_contract_terms(id, idx)
+	if not contract and id not in BOTTOM:
 		return original
 	if not GameState.event_log.is_empty():
 		var entry: Dictionary = GameState.event_log.back()
 		if entry.get("turn") == GameState.turn and entry.get("event_id") == id and entry.get("choice_index") == idx:
-			if id == CONTRACT:
+			if contract:
 				# An already-issued quote in an older save has no negotiated annex.
-				if not entry.has("contract_terms"):
-					return original
-				return contract_result(idx, original, entry.contract_terms)
+				if entry.has("contract_terms"):
+					return contract_result(id, original, entry.contract_terms)
+				if id == DOCUMENT_GAP:
+					return contract_result(id, original, terms(idx))
+				return original
 			var wager: Dictionary = entry.get("wager", {})
 			if not wager.is_empty():
 				return wager_result(int(wager.stake), int(wager.remaining))
 			if id in BOTTOM and idx == 2 and entry.has("choice_cash"):
 				return wager_result(int(-entry.choice_cash), int(GameState.money))
-	if id == CONTRACT:
-		return contract_result(idx, original)
+	if contract:
+		return contract_result(id, original, terms(idx))
 	return original
 
 
-static func contract_result(idx: int, original: String, recorded: Dictionary = {}) -> String:
-	var offer := terms(idx) if recorded.is_empty() else recorded
-	if idx == 1:
+static func contract_result(id: String, original: String, offer: Dictionary) -> String:
+	if id == DOCUMENT_GAP:
+		return contract_text("filed_gap", offer)
+	if offer.stage == "filed":
 		return contract_text("filed", offer)
-	if idx == 0:
-		var route := str(offer.condition)
-		if not route.is_empty():
-			return contract_text(route + "_result", offer)
+	var route := str(offer.condition)
+	if not route.is_empty():
+		return contract_text(route + "_result", offer)
 	return original
 
 
 static func held_at_scene(id: String, result: bool, idx: int, page: int) -> bool:
+	if id == CONTRACT:
+		# After withdrawing, the second result paragraph is already in the corridor.
+		return not (result and idx == 2 and page >= 1)
+	if id == "arc_y4_borrowed_name":
+		return true
 	if id.begins_with("arc_y4_body_witness"):
 		# The call/door is dismissed on the first result page; the next is at home alone.
 		return not (result and page >= 1 and idx in [1, 2])

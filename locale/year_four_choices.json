@@ -55,6 +55,20 @@
     "zh-CN": "以本人名义提交反提案 · 本金{principal}／亏损上限{cap}",
     "zh-TW": "以本人名義提交反提案 · 本金{principal}／虧損上限{cap}"
   },
+  "counter_gap": {
+    "ko": "내 명의로 반대안 제출 · 원금 상한 {principal} / 손실 상한 {cap}",
+    "en": "File in my name · principal cap {principal} / loss cap {cap}",
+    "ja": "自分名義で対案を提出 · 元金上限{principal}／損失上限{cap}",
+    "zh-CN": "以本人名义提交反提案 · 本金上限{principal}／亏损上限{cap}",
+    "zh-TW": "以本人名義提交反提案 · 本金上限{principal}／虧損上限{cap}"
+  },
+  "filed_gap": {
+    "ko": "화면에 접수증이 떴다. ‘제안자 {applicant}. 단독 명의. 원금 상한 {principal}. 손실 상한 {cap}.’ 맨 아래에 접수 번호가 찍혔다.\n\n접수증을 자기 메모 옆에 뒀다. 거래 책임자가 보낸 요약에는 여전히 빈칸이 있었다. 원금과 만기, 담보, 돈을 빌려주는 곳까지 원문으로 확인할 때까지 서명란은 비워 두기로 했다.",
+    "en": "A receipt appeared on screen. “Submitted by {applicant}, in his name alone. Principal cap {principal}. Loss cap {cap}.” A filing number sat at the bottom.\n\nHe put the receipt beside his notes. The officer’s summary still had gaps. He would leave the signature line blank until he could check the lender, principal, maturity and collateral in the original.",
+    "ja": "画面に受付控えが出た。「提案者{applicant}。単独名義。元金上限{principal}。損失上限{cap}」。下に受付番号があった。\n\n控えを自分のメモの横に置いた。先方の要約の空欄は埋まっていない。貸主、元金、満期、担保を原本で確かめるまで署名欄は空けておく。",
+    "zh-CN": "屏幕上出现了回执。“提案人{applicant}，仅以本人名义。本金上限{principal}，亏损上限{cap}。”下方印着受理编号。\n\n他把回执放在笔记旁。对方给的摘要上仍有空白。他要先从原件核实出借方、本金、到期日和抵押物，签名栏暂且空着。",
+    "zh-TW": "螢幕上出現了回執。「提案人{applicant}，僅以本人名義。本金上限{principal}，虧損上限{cap}。」下方印著受理編號。\n\n他把回執放在筆記旁。對方給的摘要上仍有空白。他要先從原件核實出借方、本金、到期日和抵押物，簽名欄暫且空著。"
+  },
   "filed": {
     "ko": "접수증에는 민준 이름 하나, 원금 {principal}, 손실 상한 {cap}이 찍혔다. 책임자는 승인 칸을 비워 두고 접수 번호만 써 줬다.",
     "en": "The receipt bore Minjun’s name alone. Principal {principal}, maximum loss {cap}. The officer wrote in a filing number and left the approval box blank.",

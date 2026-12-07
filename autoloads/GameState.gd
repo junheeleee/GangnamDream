@@ -2470,11 +2470,14 @@ func apply_choice(event, authored_choice) -> bool:
 			choice = choice.duplicate()
 			choice["effects"] = {}
 			choice["flags"] = ["arc_invest_first_loss_seen"]
-	if event.get("id") == YEAR_FOUR.CONTRACT or (event.get("id") in YEAR_FOUR.BOTTOM and receipt_choice_index == 2):
+	var contract_terms := {}
+	if YEAR_FOUR.has_contract_terms(str(event.get("id", "")), receipt_choice_index):
+		contract_terms = YEAR_FOUR.terms(receipt_choice_index)
+	if not contract_terms.is_empty() or (event.get("id") in YEAR_FOUR.BOTTOM and receipt_choice_index == 2):
 		choice = choice.duplicate(true)
 		choice.text = YEAR_FOUR.choice_text(event, receipt_choice_index, choice.text)
-		if event.get("id") == YEAR_FOUR.CONTRACT:
-			choice.result_text = YEAR_FOUR.contract_result(receipt_choice_index, choice.result_text)
+		if not contract_terms.is_empty():
+			choice.result_text = YEAR_FOUR.contract_result(event.id, choice.result_text, contract_terms)
 		else:
 			choice.effects.money = -YEAR_FOUR.stake(authored_choice)
 	var cash_before_choice: float = money
@@ -2617,8 +2620,8 @@ func apply_choice(event, authored_choice) -> bool:
 	}
 	if not wager_receipt.is_empty():
 		event_entry["wager"] = wager_receipt
-	if event.get("id") == YEAR_FOUR.CONTRACT and receipt_choice_index in [0, 1]:
-		event_entry["contract_terms"] = YEAR_FOUR.terms(receipt_choice_index)
+	if not contract_terms.is_empty():
+		event_entry["contract_terms"] = contract_terms
 	if not loss_choice_label.is_empty():
 		event_entry["choice"] = loss_choice_label
 	if not loss_fill.is_empty():

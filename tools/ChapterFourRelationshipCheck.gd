@@ -413,6 +413,29 @@ func _check_father_p0_locales(story: Node) -> void:
 		_check_father_p0_money(story, language)
 		_check_father_p0_terminals(language)
 
+func _check_contract_room() -> void:
+	const YEAR_FOUR = preload("res://systems/YearFourChoices.gd")
+	for event_id: String in [YEAR_FOUR.CONTRACT, "arc_y4_borrowed_name", YEAR_FOUR.DOCUMENT_GAP]:
+		var in_room := event_id != YEAR_FOUR.DOCUMENT_GAP
+		if YEAR_FOUR.held_at_scene(event_id, false, -1, 0) != in_room:
+			failures.append(event_id + "/negotiation")
+		for choice_index in range(3):
+			if YEAR_FOUR.held_at_scene(event_id, true, choice_index, 0) != in_room:
+				failures.append(event_id + "/reply")
+			var in_corridor := event_id == YEAR_FOUR.CONTRACT and choice_index == 2
+			if YEAR_FOUR.held_at_scene(event_id, true, choice_index, 1) != (in_room and not in_corridor):
+				failures.append(event_id + "/departure")
+	for language: String in PERSON_DEAL_LOCALES:
+		LocaleManager.set_language(language)
+		var offer: Dictionary = YEAR_FOUR.terms(1)
+		var button: String = YEAR_FOUR.choice_text({"id": YEAR_FOUR.DOCUMENT_GAP}, 1, "")
+		var receipt: String = YEAR_FOUR.contract_result(YEAR_FOUR.DOCUMENT_GAP, "", offer)
+		for amount: int in [offer.principal, offer.loss_cap]:
+			var printed := LocaleManager.format_whole_won(amount)
+			if not button.contains(printed) or not receipt.contains(printed):
+				failures.append(language + "/filing/" + printed)
+
+
 func _run() -> void:
 	var qa_namespace469 := OS.get_environment("STORY_NAMEPLATE_QA_NAMESPACE")
 	if not qa_namespace469.begins_with("GangnamDream_StoryNameplateQA_") \
@@ -436,6 +459,7 @@ func _run() -> void:
 			if slot.has("missed_flag"):
 				_check(game, slot, relationship, true)
 	var story: Node = STORY.new()
+	_check_contract_room()
 	_check_person_deal_locales(game, story)
 	_check_father_p0_medical(game)
 	_check_father_p0_passed_w190_routes(game)
