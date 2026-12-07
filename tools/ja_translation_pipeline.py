@@ -2209,6 +2209,18 @@ def validate_ui_parameterized_contract(
         money_owners.add(holdings_owner)
         if money_migrated_counts.get(holdings_owner, 0) != 1 or "LocaleManager.format_whole_won(roundi(holding.value))" not in holdings_source:
             errors.append("source: month portfolio must display whole-won market value")
+    order_source = "systems/YearTwoChoices.gd"
+    for function, amounts in {
+        "choice_text": ("proceeds", "BUDGET"),
+        "fill_text": ("roundi(order.cash)", "roundi(order.old_average)", "roundi(order.average)", "roundi(-order.cash)"),
+    }.items():
+        owner = (order_source, function)
+        money_owners.add(owner)
+        body = _gd_function_source((ROOT / order_source).read_text(encoding="utf-8"), function)
+        if money_migrated_counts.get(owner, 0) != len(amounts) or any(
+            f"LocaleManager.format_whole_won({amount})" not in body for amount in amounts
+        ):
+            errors.append(f"source: {function} must display the quoted or settled order amounts in whole won")
     money_owners.update(MONTH_CASH_MONEY_OWNERS)
     errors.extend(_month_cash_money_errors(
         (ROOT / "scenes/MainGame.gd").read_text(encoding="utf-8"),

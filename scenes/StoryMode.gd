@@ -6967,12 +6967,10 @@ func _apply_authored_result_location(play_cut_cue: bool = false) -> void:
 	if not _read_only_replay and _pending_after_result:
 		if event_id == YEAR_TWO.JANUARY and _pending_result_choice_index == 2:
 			var action := str(YEAR_TWO.contact_receipt().get("contact_action", ""))
-			if action == "cart":
-				background_id = "convenience_delivery_cart"
-			elif action == "counter":
-				background_id = "cafe_seoul"
+			var locations: Dictionary = _current.choices[2].get("contact_backgrounds", {})
+			background_id = str(locations.get(action, background_id))
 		if event_id == YEAR_TWO.DINNER and _pending_result_choice_index == 3 and _story_source_paragraph_index(_para_index) >= 1:
-			background_id = "warehouse_inventory_night"
+			background_id = str(_current.choices[3].get("shift_background", background_id))
 			_portrait_frame.hide()
 	if not _read_only_replay and _pending_after_result and event_id == DECISION_PHONE.TABLE and _pending_result_choice_index == 1:
 		var source := _story_source_paragraph_index(_para_index)

@@ -182,6 +182,12 @@ def main():
     strings_path = "locale/hands_on.json"
     strings = read(strings_path) if (ROOT / strings_path).is_file() else {}
     errors = validate_beats(rows, events, strings) + validate_presence(presence, ids)
+    # Conditional second-year cuts are resolved after the choice or on a later page.
+    contact_places = events["arc_year_one_mark"]["choices"][2].get("contact_backgrounds", {})
+    if set(contact_places) != {"cart", "counter"} or any(place not in ids for place in contact_places.values()):
+        errors.append("arc_year_one_mark: each in-person contact needs a registered location")
+    if events["arc_sangchul_human"]["choices"][3].get("shift_background") not in ids:
+        errors.append("arc_sangchul_human: the worked shift needs a registered location")
     for path, actual in counts.items():
         for literal, count in actual.items():
             if count > baseline[path].get(literal, 0):
