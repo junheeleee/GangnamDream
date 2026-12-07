@@ -222,6 +222,8 @@ func _check_first_meeting_pace() -> bool:
 	var worked_nights := false
 	var worked_counter := false
 	var saved_address := false
+	var mentor_week := 0
+	var guided_visit_week := 0
 	var kitchen_talk := false
 	var exam := 0
 	var exam_result := 0
@@ -232,6 +234,12 @@ func _check_first_meeting_pace() -> bool:
 			"story_prologue_meal": bought_supper = choice == 0
 			"arc_intro_02_dad_call": worked_counter = choice == 2
 			"arc_temptation_clean": worked_nights = true
+			"racetrack_mentor_meet":
+				if mentor_week > 0 or int(row.turn) < 24:
+					_fail("unexpected racetrack introduction at W%d" % int(row.turn))
+					return false
+				mentor_week = int(row.turn)
+			"race_first_visit": guided_visit_week = int(row.turn)
 			"arc_hyunsu_night_talk": kitchen_talk = true
 			"hyunsu_exam_day": exam = int(row.turn)
 			"hyunsu_result_pass", "hyunsu_result_fail": exam_result = int(row.turn)
@@ -241,6 +249,12 @@ func _check_first_meeting_pace() -> bool:
 					_fail("repeat introduction: " + id)
 					return false
 				meetings[id] = int(row.turn)
+	if free_visits_checked and mentor_week == 0:
+		_fail("the first-week racetrack visit never led to the mentor")
+		return false
+	if guided_visit_week > 0 and (mentor_week == 0 or guided_visit_week <= mentor_week):
+		_fail("the agreed racecourse meeting did not take place on a later week")
+		return false
 	var shop_first := not saved_address and (worked_counter or (bought_supper and worked_nights))
 	var shop := int(meetings.get("arc_daeun_01_meet", 0))
 	var agency := int(meetings.get("arc_sangchul_01_meet", 0))
