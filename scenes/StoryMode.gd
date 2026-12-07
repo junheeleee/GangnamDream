@@ -1399,7 +1399,7 @@ func _broker_at_sangchul() -> bool:
 func _available_outing() -> String:
 	if _read_only_replay or not FULL_STORY_FLOW.is_full_run() or _appointment_in_progress():
 		return ""
-	var free_evening := str(_current.get("background", "")) in ["current_housing", "goshiwon_room", "goshiwon_hallway"] or _current.get("id") in ["arc_job_vs_invest", "arc_first_job_week"]
+	var free_evening: bool = str(_current.get("background", "")) in ["current_housing", "goshiwon_room", "goshiwon_hallway"] or _current.get("id") in ["arc_job_vs_invest", "arc_first_job_week"]
 	var finished := _pending_after_result and not _paragraphs.is_empty() and _para_index >= _paragraphs.size() - 1
 	return YEAR_ONE_CONTINUITY.outing_for(str(_current.get("id", "")), free_evening, finished and _pending_follow_up.is_empty())
 
