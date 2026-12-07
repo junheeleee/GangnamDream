@@ -543,4 +543,4 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 | CG | `assets/cg/story/yoon_landing.png` | `yoon_landing` | 1586x992 | no | `5f72e0a6c071` | PASS-B | 독립 제품 렌더 검수. 960 맨손목·손끝·하행 계단, 1280 맨손목·난간. |
 
 
-Inventory: 92 CG / 94 portraits / 147 backgrounds / 333 total.
+Inventory: 92 CG / 94 portraits / 148 backgrounds / 334 total.
