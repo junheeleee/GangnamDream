@@ -4,7 +4,7 @@ extends Node
 var _failures: Array[String] = []
 var _original_vibration_enabled: bool
 var _original_vibration_intensity: float
-const PHYSICAL_SFX_COUNT := 35
+const PHYSICAL_SFX_COUNT := 36
 const PHONE_KEYBOARD_PATH := "res://assets/audio/sfx_keyboard_phone.wav"
 const DOCUMENT_SCAN_PATH := "res://assets/audio/sfx_document_scan.wav"
 const BALLPOINT_PATH := "res://assets/audio/sfx_pen_ballpoint.wav"
@@ -90,6 +90,8 @@ func _check_manifest_assets() -> void:
 	if not (physical is Dictionary) or physical.size() != PHYSICAL_SFX_COUNT:
 		_failures.append("physical SFX manifest must contain %d semantic keys" % PHYSICAL_SFX_COUNT)
 		return
+	if physical.get("cafe_door_bell") != "res://assets/audio/sfx_cafe_door_bell.wav":
+		_failures.append("The cafe entrance must use the shop door recording")
 	if physical.get("keyboard_phone") != PHONE_KEYBOARD_PATH:
 		_failures.append("Hyunsu's telephone keyboard must use its exact recorded resource")
 	if physical.get("document_scan") != DOCUMENT_SCAN_PATH:
