@@ -83,8 +83,34 @@ static func first_broker_conversation(event_id: String, source: String) -> Strin
 	var paragraphs := source.split("\n\n")
 	return "\n\n".join(paragraphs.slice(0, 3)) + "\n\n" + line("advice_fill" if filled else "advice_quote")
 
+const SHIFT_WEEK := 3
+const SHIFT_PAY := 30000
+const EGG_PRICE := 2400
+
+static func outing_line(key: String) -> String:
+	return GameState.format_event_text(line(key).format({
+		"pay": LocaleManager.format_whole_won(SHIFT_PAY),
+		"price": LocaleManager.format_whole_won(EGG_PRICE)
+	}))
+
+static func shop_visit() -> Dictionary:
+	return GameState.flags.get("year_one_corner_store", {})
+
+static func shift_booked(week: int) -> bool:
+	return week == SHIFT_WEEK and int(GameState.flags.get("warehouse_shift_week", 0)) == week
+
+static func outing_for(id: String, at_home: bool, after_result: bool) -> String:
+	if GameState.turn == SHIFT_WEEK and id == "arc_intro_02_dad_call" and read("story_pressure"):
+		return "dock"
+	if not at_home or not after_result or GameState.turn >= 48 or not shop_visit().is_empty():
+		return ""
+	var met := choice_receipt("arc_daeun_01_meet")
+	if not met.is_empty() and GameState.turn > int(met.get("turn", GameState.turn)):
+		return "store"
+	return ""
+
 static func has_first_name() -> bool:
-	return GameState.flags.get("daeun_first_kind", false) or read(DAEUN)
+	return GameState.flags.get("daeun_first_kind", false) or shop_visit().get("exchanged_names", false) or read(DAEUN)
 
 static func with_investment_advice(id: String, choice: int, source: String) -> String:
 	if id == "arc_paycheck_reality" and choice == 1:

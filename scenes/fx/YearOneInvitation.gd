@@ -56,7 +56,7 @@ func present(root: String, options: Dictionary) -> void:
 	for id: String in options:
 		var button := Button.new()
 		button.text = FILM.label(options[id])
-		if (root == FILM.DAEUN and id == FILM.DAEUN) or (root == FILM.REENTRY and id == "arc_daeun_02_regular" and not GameState.flags.get("daeun_first_kind", false) and not FILM.read(FILM.DAEUN)):
+		if (root == FILM.DAEUN and id == FILM.DAEUN) or (root == FILM.REENTRY and id == "arc_daeun_02_regular" and not FILM.has_first_name()):
 			button.text = LocaleManager.ui("편의점에 들른다", "Stop by the convenience store")
 		if options[id] == "close":
 			button.text = FILM.line("stay_home" if root == FILM.DAEUN else "leave_phone")

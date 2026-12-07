@@ -194,5 +194,166 @@
     "ja": "帰りのバス",
     "zh-CN": "返程巴士",
     "zh-TW": "回程巴士"
+  },
+  "dock_clue": {
+    "ko": "다음 공고엔 창고 반장 번호가 있었다. ‘셋째 주 토요일, 오전 아홉 시부터 열두 시까지 상자 정리. 일당 {pay}. 그 주에 문자 주세요.’ 구인 앱의 연락처에 번호를 남겼다.",
+    "en": "The next listing had a warehouse foreman’s number. “Third Saturday, nine till noon. Sorting boxes. {pay}. Text me that week.” He saved it under Contacts in the jobs app.",
+    "ja": "次の求人に倉庫の班長の番号があった。「第3土曜、朝9時から正午まで箱の整理。日当{pay}。その週に連絡を」。求人アプリの連絡先に残した。",
+    "zh-CN": "下一条招工信息留了仓库领班的号码。“第三周周六，上午九点到中午整理纸箱，工钱{pay}。当周发短信。”他把号码存进了招工软件的联系人。",
+    "zh-TW": "下一則徵人訊息留了倉庫領班的號碼。「第三週週六，上午九點到中午整理紙箱，工錢{pay}。當週傳簡訊。」他把號碼存進了求職程式的聯絡人。"
+  },
+  "dock": {
+    "ko": "구인 앱 · 창고 반장",
+    "en": "Jobs · Warehouse contact",
+    "ja": "求人アプリ・倉庫の班長",
+    "zh-CN": "招工软件 · 仓库领班",
+    "zh-TW": "求職程式 · 倉庫領班"
+  },
+  "dock_details": {
+    "ko": "이번 토요일 09:00–12:00. 창고 상자 정리. 일당 {pay}. 반장과의 문자창은 비어 있다.",
+    "en": "This Saturday, 09:00–12:00. Sorting boxes at the warehouse. Pay: {pay}. No messages yet.",
+    "ja": "今週土曜 09:00–12:00。倉庫で箱の整理、日当{pay}。班長とのメッセージ欄は空だ。",
+    "zh-CN": "本周六 09:00–12:00。仓库整理纸箱，工钱{pay}。和领班的短信栏还是空的。",
+    "zh-TW": "本週六 09:00–12:00。倉庫整理紙箱，工錢{pay}。和領班的簡訊欄還是空的。"
+  },
+  "dock_text": {
+    "ko": "“토요일 아홉 시에 갈 수 있습니다”라고 보낸다",
+    "en": "Text “I can be there Saturday at nine”",
+    "ja": "「土曜の9時に行けます」と送る",
+    "zh-CN": "发短信：“周六九点我能到。”",
+    "zh-TW": "傳簡訊：「週六九點我能到。」"
+  },
+  "dock_booked": {
+    "ko": "“그럼 한 자리 빼둘게요. 창고 옆문으로 오세요.”\n토요일 09:00–12:00 · 상자 정리 · {pay}",
+    "en": "“I’ll hold you a spot. Use the side door.”\nSaturday 09:00–12:00 · Sorting boxes · {pay}",
+    "ja": "「一人分空けとくよ。倉庫の脇の戸から入って」\n土曜 09:00–12:00・箱の整理・{pay}",
+    "zh-CN": "“给你留个位子，从仓库侧门进。”\n周六 09:00–12:00 · 整理纸箱 · {pay}",
+    "zh-TW": "「幫你留個位子，從倉庫側門進。」\n週六 09:00–12:00 · 整理紙箱 · {pay}"
+  },
+  "dock_paid": {
+    "ko": "토요일 정오, 마지막 상자를 접고 장갑을 벗었다. 통장에 창고 반장 이름으로 {pay}이 찍혔다.",
+    "en": "At noon on Saturday he flattened the last box and took off his gloves. A transfer for {pay} had come in from the foreman.",
+    "ja": "土曜の正午、最後の箱を畳み、手袋を外した。通帳に班長名義で{pay}の入金があった。",
+    "zh-CN": "周六正午，他叠好最后一个纸箱，摘下手套。账户里多了一笔{pay}，汇款人是领班。",
+    "zh-TW": "週六正午，他折好最後一個紙箱，脫下手套。帳戶多了一筆{pay}，匯款人是領班。"
+  },
+  "dock_item": {
+    "ko": "창고 상자 정리",
+    "en": "Warehouse shift",
+    "ja": "倉庫の箱整理",
+    "zh-CN": "仓库整理纸箱",
+    "zh-TW": "倉庫整理紙箱"
+  },
+  "nearby": {
+    "ko": "연락 · 외출",
+    "en": "Contacts & outings",
+    "ja": "連絡・外出",
+    "zh-CN": "联系与外出",
+    "zh-TW": "聯絡與外出"
+  },
+  "store": {
+    "ko": "동네 편의점에 들른다",
+    "en": "Stop by the corner store",
+    "ja": "近所のコンビニに寄る",
+    "zh-CN": "去趟街角便利店",
+    "zh-TW": "去一趟街角便利商店"
+  },
+  "shelf": {
+    "ko": "달걀 여섯 알짜리가 남아 있다. 계산대에서는 지난번 그 직원이 영수증 종이를 갈고 있다.",
+    "en": "There’s a carton of six eggs left. The clerk from last time is changing the till roll.",
+    "ja": "卵の6個パックが一つ残っている。この前の店員がレジの紙を替えている。",
+    "zh-CN": "货架上还剩一盒六枚装鸡蛋。上次那位店员正在给收银机换纸。",
+    "zh-TW": "架上還剩一盒六入雞蛋。上次那位店員正在幫收銀機換紙。"
+  },
+  "eggs_buy": {
+    "ko": "달걀 여섯 알을 사서 돌아간다 · {price}",
+    "en": "Buy six eggs and head home · {price}",
+    "ja": "卵を6個買って帰る・{price}",
+    "zh-CN": "买六个鸡蛋回家 · {price}",
+    "zh-TW": "買六顆蛋回家 · {price}"
+  },
+  "eggs_item": {
+    "ko": "달걀 여섯 알",
+    "en": "Six eggs",
+    "ja": "卵6個",
+    "zh-CN": "六个鸡蛋",
+    "zh-TW": "六顆蛋"
+  },
+  "eggs_done": {
+    "ko": "달걀 팩을 두 손으로 받았다. 문이 닫힐 때까지 팩 안에서 아무 소리도 나지 않았다.",
+    "en": "He took the carton in both hands. Not a sound from the eggs as the door shut behind him.",
+    "ja": "両手でパックを受け取った。店を出て戸が閉まるまで、卵は一度も鳴らなかった。",
+    "zh-CN": "他用双手接过蛋盒。直到身后的门合上，盒子里也没响一声。",
+    "zh-TW": "他用雙手接過蛋盒。直到身後的門闔上，盒子裡也沒響一聲。"
+  },
+  "hello": {
+    "ko": "“참치 맛, 잘 골라 주셨어요.”",
+    "en": "“The tuna one was a good call.”",
+    "ja": "「ツナ、選んでもらって正解でした」",
+    "zh-CN": "“上次推荐的金枪鱼味挺好吃。”",
+    "zh-TW": "「上次推薦的鮪魚口味很好吃。」"
+  },
+  "hello_named": {
+    "ko": "“다은 씨, 오늘도 야간이에요?”",
+    "en": "“Night shift again, Daeun?”",
+    "ja": "「ダウンさん、今日も夜勤ですか」",
+    "zh-CN": "“多恩，今天又值夜班？”",
+    "zh-TW": "「多恩，今天又值夜班？」"
+  },
+  "shop_reply": {
+    "ko": "“참치, 기억나요.” 직원이 비뚤게 끼운 종이를 다시 감았다.",
+    "en": "“Tuna. I remember.” She rewound the crooked till roll.",
+    "ja": "「ツナ、覚えてます」店員は斜めに入った紙を巻き直した。",
+    "zh-CN": "“金枪鱼，我记得。”店员把装歪的纸卷重新卷好。",
+    "zh-TW": "「鮪魚，我記得。」店員把裝歪的紙卷重新捲好。"
+  },
+  "named_reply": {
+    "ko": "“네, {name} 씨. 손 좀 빌릴게요.” 다은이 종이 끝을 내밀었다. 그가 잡아 주자 새 영수증이 반듯하게 나왔다.",
+    "en": "“Yeah, {name}. Hold this for me?” Daeun passed him the loose end. This time the receipt came out straight.",
+    "ja": "「ええ、{name}さん。ここ持ってもらえます？」ダウンが端を差し出した。今度はレシートがまっすぐ出た。",
+    "zh-CN": "“是啊，{name}。帮我拿一下？”多恩递过纸头。他伸手接住，这次小票直直地出来了。",
+    "zh-TW": "「是啊，{name}。幫我拿一下？」多恩遞過紙頭。他伸手接住，這回收據筆直地印了出來。"
+  },
+  "introduce_self": {
+    "ko": "“저는 {name}이에요.”",
+    "en": "“I’m {name}, by the way.”",
+    "ja": "「僕は{name}です」",
+    "zh-CN": "“我叫{name}。”",
+    "zh-TW": "「我叫{name}。」"
+  },
+  "names_done": {
+    "ko": "“김다은이에요.” 직원이 앞치마 주머니에서 명찰을 꺼내 바로 달았다. “자꾸 뒤집혀서요.”",
+    "en": "“Kim Daeun.” She took her badge out of her apron and pinned it straight. “Keeps flipping over.”",
+    "ja": "「キム・ダウンです」エプロンのポケットから名札を出して留め直した。「すぐ裏返っちゃって」",
+    "zh-CN": "“我叫金多恩。”她从围裙口袋掏出工牌别好。“老是翻过去。”",
+    "zh-TW": "「我叫金多恩。」她從圍裙口袋掏出名牌別好。「老是翻過去。」"
+  },
+  "leave_store": {
+    "ko": "인사하고 돌아간다",
+    "en": "Say goodbye and head home",
+    "ja": "挨拶して帰る",
+    "zh-CN": "道别后回家",
+    "zh-TW": "道別後回家"
+  },
+  "store_hint": {
+    "ko": "돌아오는 골목에서 보니 편의점 간판은 고시원 창에서도 보일 만큼 가까웠다.",
+    "en": "On the way back he realized he could see the shop sign from his room.",
+    "ja": "帰り道に振り返ると、コンビニの看板は部屋の窓からも見えるほど近かった。",
+    "zh-CN": "回去时他才发现，那块店招近得从住处的窗户都能看见。",
+    "zh-TW": "回去時他才發現，那塊招牌近得從住處的窗戶都能看見。"
+  },
+  "remember_eggs": {
+    "ko": "“달걀은 안 깨졌죠?” 직원이 두 손으로 팩을 받치던 시늉을 했다.",
+    "en": "“Did the eggs make it home?” The clerk cupped her hands around an imaginary carton.",
+    "ja": "「卵、割れませんでした？」店員が両手でパックを抱えるまねをした。",
+    "zh-CN": "“鸡蛋没碎吧？”店员比了个双手托着蛋盒的姿势。",
+    "zh-TW": "「蛋沒破吧？」店員比了個雙手托著蛋盒的姿勢。"
+  },
+  "remember_hello": {
+    "ko": "“참치 맛 찾으시죠?” 직원이 냉장고 쪽으로 고개를 돌렸다.",
+    "en": "“Looking for tuna?” The clerk nodded toward the fridge.",
+    "ja": "「ツナ、お探しですか」店員が冷蔵庫の方を向いた。",
+    "zh-CN": "“找金枪鱼味吗？”店员朝冷柜那边转过头。",
+    "zh-TW": "「在找鮪魚口味嗎？」店員朝冷藏櫃轉過頭。"
   }
 }

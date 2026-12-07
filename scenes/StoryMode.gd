@@ -1396,10 +1396,20 @@ func _broker_at_sangchul() -> bool:
 	return not _read_only_replay and FULL_STORY_FLOW.is_full_run() and _current.get("id") == YEAR_ONE_CONTINUITY.BROKER_CONVERSATION and _showing_choices and not _pending_after_result
 
 
+func _available_outing() -> String:
+	if _read_only_replay or not FULL_STORY_FLOW.is_full_run() or _appointment_in_progress():
+		return ""
+	var home := str(_current.get("background", "")) in ["current_housing", "goshiwon_room", "goshiwon_hallway"]
+	var finished := _pending_after_result and not _paragraphs.is_empty() and _para_index >= _paragraphs.size() - 1
+	return YEAR_ONE_CONTINUITY.outing_for(str(_current.get("id", "")), home, finished)
+
+
 func _refresh_activities_label() -> void:
 	if is_instance_valid(_activities_button):
-		_activities_button.visible = not _appointment_in_progress() and FREE_ACTIVITIES.has_available_venue()
-		_activities_button.text = "%s  [%s]" % [FREE_ACTIVITIES.menu_title(), ControllerHints.shoulder_r()]
+		var outing := _available_outing()
+		_activities_button.visible = not _appointment_in_progress() and (not outing.is_empty() or FREE_ACTIVITIES.has_available_venue())
+		var title := FREE_ACTIVITIES.menu_title() if outing.is_empty() else YEAR_ONE_CONTINUITY.line(outing)
+		_activities_button.text = "%s  [%s]" % [title, ControllerHints.shoulder_r()]
 
 
 func _open_free_activities(broker_introduction := false) -> void:
@@ -1408,7 +1418,7 @@ func _open_free_activities(broker_introduction := false) -> void:
 	if broker_introduction:
 		if not _broker_at_sangchul():
 			return
-	elif not FREE_ACTIVITIES.has_available_venue():
+	elif _available_outing().is_empty() and not FREE_ACTIVITIES.has_available_venue():
 		return
 	if not FULL_STORY_FLOW.is_full_run() or not FULL_STORY_FLOW.valid_session() or _read_only_replay or GameState.is_game_over \
 			or is_instance_valid(_activities) or is_instance_valid(_interaction_beat) \
@@ -1420,6 +1430,7 @@ func _open_free_activities(broker_introduction := false) -> void:
 	_reset_advance_hold()
 	_activities = FREE_ACTIVITIES.new()
 	_activities.market_only = broker_introduction
+	_activities.outing = "" if broker_introduction else _available_outing()
 	var scene_id := str(_current.get("id", ""))
 	if DECISION_PHONE.shift_at_dawn(scene_id, _pending_result_choice_index, _pending_after_result) and _story_source_paragraph_index(_para_index) == 0:
 		_activities.shift_source = scene_id
@@ -3986,6 +3997,10 @@ func _decision_result(id: String, idx: int, source: String) -> String:
 			source += "\n\n" + YEAR_FIVE.line("filing_exit")
 		source = YEAR_FOUR.result(id, idx, YEAR_TWO.result(id, idx, source))
 		source = YEAR_ONE_CONTINUITY.with_investment_advice(id, idx, source)
+		if id == "story_pressure":
+			source += "\n\n" + YEAR_ONE_CONTINUITY.outing_line("dock_clue")
+		if id == "arc_daeun_01_meet":
+			source += "\n\n" + YEAR_ONE_CONTINUITY.line("store_hint")
 		if id == YEAR_ONE_CONTINUITY.DAEUN_REGULAR and idx < 3 and not YEAR_ONE_CONTINUITY.has_first_name():
 			source = YEAR_ONE_CONTINUITY.line("introduce") + "\n\n" + source
 	if id == DECISION_PHONE.TABLE and not _read_only_replay:
@@ -5888,6 +5903,8 @@ func _resolved_story_description(event: Dictionary) -> String:
 			if _known_flag_condition_matches(str(condition_key)):
 				know_variant = str(know_map[condition_key])
 				break
+		if event_id == YEAR_ONE_CONTINUITY.DAEUN and not _read_only_replay and YEAR_ONE_CONTINUITY.shop_visit().get("exchanged_names", false):
+			know_variant = str(know_map.get("daeun_first_kind", know_variant))
 		if event_id in [W157_REVIEW, W157_WARD]:
 			var recorded := ""
 			if _read_only_replay:
@@ -5974,6 +5991,12 @@ func _resolved_story_description(event: Dictionary) -> String:
 		desc_raw = YEAR_FOUR.opening(event, desc_raw)
 		desc_raw = YEAR_ONE_CONTINUITY.with_busan_memory(event_id, desc_raw)
 		desc_raw = YEAR_ONE_CONTINUITY.with_last_weeks_visit(event_id, desc_raw, GameState.turn, GameState.event_log)
+		if event_id in [YEAR_ONE_CONTINUITY.DAEUN, YEAR_ONE_CONTINUITY.DAEUN_REGULAR]:
+			var visit := YEAR_ONE_CONTINUITY.shop_visit()
+			if visit.has("eggs_paid"):
+				desc_raw = YEAR_ONE_CONTINUITY.line("remember_eggs") + "\n\n" + desc_raw
+			elif visit.get("spoke", false) and not YEAR_ONE_CONTINUITY.has_first_name():
+				desc_raw = YEAR_ONE_CONTINUITY.line("remember_hello") + "\n\n" + desc_raw
 		if GameState.get_run_year_index() == 2:
 			desc_raw = YEAR_TWO.opening(event_id, desc_raw)
 		elif GameState.get_run_year_index() == 3:
@@ -8068,6 +8091,7 @@ func _sync_story_cash_slip(source_index: int) -> void:
 func _refresh_story_paragraph_presentation(
 		source_paragraph_index: int, force_refresh: bool = false) -> void:
 	var event_id := str(_current.get("id", ""))
+	_refresh_activities_label()
 	_object_insert.present(event_id, source_paragraph_index, _pending_after_result)
 	_sync_shuttle_window(source_paragraph_index)
 	var call_end_source_index := -1

@@ -583,6 +583,9 @@ static func apply_background_for_turn(expected_turn: int) -> bool:
 	if _installment_due(state, expected_turn):
 		scheduled.append("side_work")
 		effects["side_work"] = INSTALLMENT
+	if preload("res://systems/YearOneFilm.gd").shift_booked(expected_turn):
+		receipt["warehouse_pay"] = preload("res://systems/YearOneFilm.gd").SHIFT_PAY
+		effects["livelihood"]["money"] = int(effects["livelihood"].get("money", 0)) + int(receipt.warehouse_pay)
 	if _dinner_shift_worked(state, expected_turn):
 		receipt["relief_shift_cash"] = APPROVED_UNEMPLOYED.money
 		effects["livelihood"]["money"] = int(effects["livelihood"].get("money", 0)) + APPROVED_UNEMPLOYED.money
@@ -1094,6 +1097,13 @@ static func _valid_routine_receipt(receipt: Dictionary, at_turn: int, state: Dic
 		approved = APPROVED_UNEMPLOYED if receipt["night_shift_worked"] else {}
 	elif at_turn == 8 and _integer_equals(_read_record(state, 8, "arc_temptation_clean").get("choice_index"), 1):
 		# This option did not exist in saves predating the shift receipt.
+		return false
+	if preload("res://systems/YearOneFilm.gd").shift_booked(at_turn):
+		if not _integer_equals(receipt.get("warehouse_pay"), preload("res://systems/YearOneFilm.gd").SHIFT_PAY):
+			return false
+		approved = approved.duplicate()
+		approved["money"] = int(approved.get("money", 0)) + int(receipt.warehouse_pay)
+	elif receipt.has("warehouse_pay"):
 		return false
 	if _dinner_shift_worked(state, at_turn):
 		if not _integer_equals(receipt.get("relief_shift_cash"), APPROVED_UNEMPLOYED.money):

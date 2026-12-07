@@ -31,6 +31,10 @@ var owns_pause := false
 var save_warning: Label
 var balance: Label
 
+const FILM := preload("res://systems/YearOneFilm.gd")
+var outing := ""
+var outing_panel: TextureRect
+var outing_page: VBoxContainer
 var market_only := false
 
 static func venue_available(key: String) -> bool:
@@ -91,7 +95,7 @@ func _ready() -> void:
 	column.custom_minimum_size.x = 320
 	UIStyle.apply_notice_spacing(column, 12)
 	panel.add_child(column)
-	column.add_child(UIStyle.make_label(menu_title(), 28, UIStyle.C_TEXT_PRIMARY, true))
+	column.add_child(UIStyle.make_label(menu_title() if outing.is_empty() else FILM.line("nearby"), 28, UIStyle.C_TEXT_PRIMARY, true))
 	balance = UIStyle.make_label(_cash_balance(), 20, UIStyle.C_TEXT_PRIMARY)
 	column.add_child(balance)
 	column.add_child(HSeparator.new())
@@ -102,8 +106,10 @@ func _ready() -> void:
 		"casino": LocaleManager.ui("정선 카지노", "Jeongseon Casino"),
 		"back": LocaleManager.ui("돌아가기", "Back"),
 	}
+	if not outing.is_empty():
+		labels = {outing: FILM.line(outing)}.merged(labels)
 	for key in labels:
-		if key != "back" and not _can_visit(key):
+		if key != outing and key != "back" and not _can_visit(key):
 			continue
 		var button := Button.new()
 		button.name = key
@@ -111,7 +117,9 @@ func _ready() -> void:
 		button.custom_minimum_size.y = 48
 		column.add_child(button)
 		buttons[key] = button
-		if key == "back":
+		if key == outing:
+			button.pressed.connect(_open_outing)
+		elif key == "back":
 			button.pressed.connect(_leave)
 		else:
 			button.pressed.connect(_visit.bind(key))
@@ -121,6 +129,96 @@ func _ready() -> void:
 	(buttons.values()[0] as Button).grab_focus()
 	if market_only:
 		_visit("trading")
+
+
+func _open_outing() -> void:
+	if is_instance_valid(outing_panel) or outing.is_empty():
+		return
+	menu.hide()
+	outing_panel = TextureRect.new()
+	add_child(outing_panel)
+	outing_panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	outing_panel.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	outing_panel.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	var location := "convenience_night" if outing == "store" else "current_housing"
+	outing_panel.texture = load(ImageRegistry.get_background(location))
+	var center := CenterContainer.new()
+	outing_panel.add_child(center)
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var paper := PanelContainer.new()
+	center.add_child(paper)
+	UIStyle.beat_panel(paper, Color(UIStyle.C_BG_PANEL), Vector4(24, 18, 24, 18))
+	outing_page = VBoxContainer.new()
+	outing_page.custom_minimum_size.x = minf(520.0, get_viewport().get_visible_rect().size.x - 84.0)
+	outing_page.add_theme_constant_override("separation", 10)
+	paper.add_child(outing_page)
+	if outing == "dock":
+		_show_outing("dock_booked" if FILM.shift_booked(GameState.turn) else "dock_details")
+	else:
+		if not FILM.shop_visit().is_empty():
+			_leave()
+			return
+		GameState.flags["year_one_corner_store"] = {"week": GameState.turn}
+		BGMPlayer.enter_activity_ambience("convenience")
+		visit_finished.emit()
+		_show_outing("shelf")
+
+
+func _show_outing(page: String) -> void:
+	for child in outing_page.get_children():
+		outing_page.remove_child(child)
+		child.queue_free()
+	var text := UIStyle.make_label(FILM.outing_line(page), 23, UIStyle.C_TEXT_PRIMARY)
+	text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	outing_page.add_child(text)
+	var steps: Array = []
+	match page:
+		"dock_details": steps.append("dock_text")
+		"shelf":
+			if GameState.money >= FILM.EGG_PRICE:
+				steps.append("eggs_buy")
+			steps.append("hello_named" if FILM.has_first_name() else "hello")
+		"shop_reply": steps.append("introduce_self")
+	steps.append("leave_store" if page in ["shelf", "named_reply", "shop_reply"] else "back")
+	for step: String in steps:
+		var button := Button.new()
+		button.name = step
+		button.text = LocaleManager.ui("돌아가기", "Back") if step == "back" else FILM.outing_line(step)
+		button.custom_minimum_size.y = 48
+		outing_page.add_child(button)
+		button.pressed.connect(_outing_action.bind(step))
+		if step == steps.front():
+			button.grab_focus()
+
+
+func _outing_action(step: String) -> void:
+	if is_queued_for_deletion():
+		return
+	var visit := FILM.shop_visit()
+	var page := ""
+	match step:
+		"dock_text":
+			if GameState.turn != FILM.SHIFT_WEEK or FILM.shift_booked(GameState.turn):
+				return
+			GameState.flags["warehouse_shift_week"] = GameState.turn
+			page = "dock_booked"
+		"eggs_buy":
+			if visit.has("eggs_paid") or GameState.money < FILM.EGG_PRICE:
+				return
+			visit["eggs_paid"] = FILM.EGG_PRICE
+			GameState.add_settled_cash(-FILM.EGG_PRICE)
+			page = "eggs_done"
+		"hello", "hello_named":
+			visit["spoke"] = true
+			page = "named_reply" if FILM.has_first_name() else "shop_reply"
+		"introduce_self":
+			visit["exchanged_names"] = true
+			page = "names_done"
+		_:
+			_leave()
+			return
+	visit_finished.emit()
+	_show_outing(page)
 
 
 func _visit(key: String) -> void:
@@ -241,10 +339,12 @@ func _restore_menu_focus(key: String) -> void:
 func _leave() -> void:
 	if session != null or is_queued_for_deletion():
 		return
-	if market_only and save_warning.visible:
+	if (market_only or is_instance_valid(outing_panel)) and save_warning.visible:
 		visit_finished.emit()
 		if save_warning.visible:
 			return
+	if outing == "store" and is_instance_valid(outing_panel):
+		BGMPlayer.leave_activity_ambience("convenience")
 	if owns_pause:
 		get_tree().paused = false
 		owns_pause = false
@@ -256,7 +356,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if is_instance_valid(departure) and event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		_answer_departure(false)
-	elif menu.visible and event.is_action_pressed("ui_cancel"):
+	elif (menu.visible or is_instance_valid(outing_panel)) and event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		_leave()
 

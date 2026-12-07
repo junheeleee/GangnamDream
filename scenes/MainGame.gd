@@ -896,6 +896,11 @@ func _full_story_record_month_cash_closing(snap: Dictionary) -> void:
 	}
 	if property_share > 0:
 		view["pending"]["property_share"] = property_share
+	if GameState.turn == 4 and receipts.get(str(YEAR_ONE_FILM.SHIFT_WEEK), {}).has("warehouse_pay"):
+		view["pending"]["warehouse_pay"] = receipts[str(YEAR_ONE_FILM.SHIFT_WEEK)].warehouse_pay
+	var store_visit := YEAR_ONE_FILM.shop_visit()
+	if int(store_visit.get("week", 0)) >= baseline_turn and int(store_visit.get("week", 0)) <= GameState.turn and store_visit.has("eggs_paid"):
+		view["pending"]["eggs_paid"] = store_visit.eggs_paid
 	if relief_shift_cash > 0:
 		view["pending"]["relief_shift_cash"] = relief_shift_cash
 	var presented_home := GameState.get_presentation_home_background_id()
@@ -24053,7 +24058,10 @@ func _month_cash_causes(snap: Dictionary) -> Dictionary:
 	var relief := float(snap.get("relief_shift_cash", 0))
 	if relief > 0:
 		lines[preload("res://systems/YearTwoChoices.gd").line("allowance")] = relief
-	lines[_tr("단기 일당", "Short-shift pay")] = float(snap["routine_cash"]) - float(snap.get("night_shift_cash", 0)) - relief - property_share
+	var warehouse := int(snap.get("warehouse_pay", 0))
+	if warehouse > 0:
+		lines[YEAR_ONE_FILM.line("dock_item")] = warehouse
+	lines[_tr("단기 일당", "Short-shift pay")] = -warehouse + float(snap["routine_cash"]) - float(snap.get("night_shift_cash", 0)) - relief - property_share
 	var wage := float(snap.get("salary_paid", snap.get("salary_milestone", {}).get("won", 0)))
 	lines[_tr("급여", "Salary")] = wage
 	lines[_tr("월 수입", "Monthly income")] = float(snap["monthly_income"]) - wage
@@ -24061,6 +24069,9 @@ func _month_cash_causes(snap: Dictionary) -> Dictionary:
 	lines[_tr("대출 이자", "Loan interest")] = -float(snap["loan_interest"])
 	var activity_cash: Dictionary = snap.get("activity_cash", {})
 	var other_cash := float(snap["other_cash"])
+	if snap.has("eggs_paid"):
+		lines[YEAR_ONE_FILM.line("eggs_item")] = -int(snap.eggs_paid)
+		other_cash += int(snap.eggs_paid)
 	var dividends := float(snap.get("dividends", 0))
 	if dividends > 0:
 		lines[_tr("배당 입금", "Dividends received")] = dividends
