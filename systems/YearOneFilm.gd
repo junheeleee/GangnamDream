@@ -34,6 +34,24 @@ static func week_has_choice(week: int) -> bool:
 	var records: Array = FLOW.snapshot().get("read_receipts", {}).get(str(week), [])
 	return not records.is_empty()
 
+# Only fill a free October evening after the actual September outing.
+static func october_return() -> String:
+	if GameState.turn not in [39, 40] or not FLOW.is_full_run():
+		return ""
+	var september: Array = FLOW.snapshot().get("read_receipts", {}).get("35", [])
+	for record in september:
+		if record.get("choice_index") != 0:
+			continue
+		var destination := ""
+		match str(record.get("event_id")):
+			"arc_daeun_02_regular":
+				destination = "callback_daeun_supportive_warmth"
+			"arc_y1_jiyeon_relationship_reentry":
+				destination = "arc_y1_jiyeon_last_table"
+		if not destination.is_empty() and not read(destination):
+			return destination
+	return ""
+
 static func options(root: String) -> Dictionary:
 	var choices := {}
 	match root:

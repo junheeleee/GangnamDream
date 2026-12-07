@@ -2,15 +2,15 @@
   {
     "id": "callback_accepted_job_grind_echo",
     "title": "The Bottom Shelf",
-    "description": "It was the store where {name} had first worked nights. A can lay on its side at the bottom of the drinks case. His hand went out, then stopped.\n\nThat first week, he’d crouched in front of this shelf at two in the morning. Three hours till the next shift. He’d pull one can forward and another would roll up behind it.",
+    "description": "A can rolled sideways in the convenience store fridge. The clerk looked over the till and set down an empty box. “There it goes again.”\n\n{name} crouched down. His fingers were a couple of inches short. The customer behind him moved to another line.",
     "choices": [
       {
-        "text": "Hand the can to the clerk",
-        "result_text": "The clerk put down an empty box and held out both hands. “They always end up back there.”\n\n“Still?” The clerk looked up. {name} said he used to work nights here."
+        "text": "Reach in and hand the can to the clerk",
+        "result_text": "The clerk pushed the box aside with a foot and held out both hands. “Saves me pulling this whole thing out.” {name} passed over the can and brushed the dust off his knees."
       },
       {
-        "text": "Work out what those three hours paid",
-        "result_text": "He keyed his old hourly rate into his phone and multiplied it by three. {name} copied the figure into a note.\n\nBeside it he wrote, “2 a.m. to 5 a.m.”"
+        "text": "Hold the box so the clerk can reach in",
+        "result_text": "The clerk reached under the fridge. When the can came out, {name} set down the box. The cardboard had a handprint on either side."
       }
     ]
   },
@@ -31,16 +31,16 @@
   },
   {
     "id": "callback_doubted_job_echo",
-    "title": "The First Week I Doubted",
-    "description": "During the first week, {name} was plagued by doubt — 'is this right?'\n\nHas the doubt vanished, or just grown familiar?\n\nToday the question surfaced again.",
+    "title": "One More Stop",
+    "description": "Twelve minutes to the bus. In his first week he used to work out how long he could keep doing a job he had taken for the money. Sitting on the bench, he opened the calculator again.\n\nA job listing came up below the search bar. The hourly rate was a little better. The map added two transfers.",
     "choices": [
       {
-        "text": "Doubting yet continuing was the answer",
-        "result_text": "Had he quit then, there'd be no foundation now.\n\n{name} hung the ID badge around his neck and pressed the elevator button."
+        "text": "Include the transfers in the calculation",
+        "result_text": "He moved his departure time up by thirty-five minutes. Divided by the hours away from home, the two figures came out almost the same. The bus pulled in. {name} slipped the phone into his pocket with both lines still on the screen."
       },
       {
-        "text": "Re-examine whether that doubt was right",
-        "result_text": "Neither ignoring doubt nor being swept by it is the answer.\n\n{name} turned the doubt into data and checked it."
+        "text": "Check when the last shift ends",
+        "result_text": "Off at eleven. Last bus from the transfer stop at 10:54. {name} closed the listing and held up his hand for the bus in front of him."
       }
     ]
   },

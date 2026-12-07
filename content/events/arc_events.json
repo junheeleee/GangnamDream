@@ -2157,7 +2157,7 @@
   {
     "id": "arc_y1_sangchul_open_door",
     "title": "주소와 소개인",
-    "background": "realestate_office",
+    "background": "sangchul_field_door",
     "portrait": "sangchul_normal",
     "category": "story",
     "rarity": "story",
@@ -2186,7 +2186,7 @@
       },
       {
         "text": "주소와 등기만 받아 들고, 오늘은 안으로 들어가지 않는다",
-        "result_text": "{name}은 건물 번호와 등기 주소가 같은지까지 확인한 뒤 도면을 돌려줬다. “소개인과 금액을 더 보고 다시 판단하겠습니다.”\n\n상철은 재촉하지 않았다. “그래. 문 열렸다고 냉큼 들어가는 것도 버릇 돼.” 그는 셔터 열쇠를 주머니에 넣었다. 둘이 골목을 나올 때 건물 안의 불은 끝내 켜지지 않았다. {name}에게는 주소 사진과 빈 수수료 칸만 남았다."
+        "result_text": "{name}은 건물 번호와 등기 주소가 같은지까지 확인한 뒤 도면을 돌려줬다. “소개인과 금액을 더 보고 다시 판단하겠습니다.”\n\n상철은 재촉하지 않았다. “그래. 문 열렸다고 냉큼 들어가는 것도 버릇 돼.” 그는 셔터 열쇠를 주머니에 넣었다. 둘이 골목을 나올 때까지 문턱의 장갑은 그대로였다. {name}에게는 주소 사진과 빈 수수료 칸만 남았다."
       }
     ]
   },
@@ -4633,6 +4633,44 @@
           "arc_hyunsu_lifeline_call_seen"
         ],
         "result_text": "못 했다.\n아직은 혼자서 해야 할 것 같았다."
+      }
+    ]
+  },
+  {
+    "id": "arc_y1_jiyeon_last_table",
+    "title": "빈 의자 하나",
+    "background": "current_housing",
+    "category": "relationship",
+    "rarity": "story",
+    "weight": 0,
+    "hidden": true,
+    "conditions": {
+      "min_turn": 39,
+      "max_turn": 40
+    },
+    "tags": [
+      "story",
+      "arc",
+      "chapter1",
+      "jiyeon"
+    ],
+    "cooldown": 9999,
+    "direction": {
+      "pace": "beat"
+    },
+    "description": "금요일 저녁, 지연이 사진을 한 장 보냈다. 카페 창가, 빈 의자 위에 코트가 걸쳐 있었다. ‘저 일곱 시 십 분에 나가요. 오실 거면 옆자리 비워 둘게요.’\n\n지난번 카페를 나설 때 지연이 했던 말이 떠올랐다. 이번엔 답장을 기다리게 하지 말아 달라고 했다. 휴대폰에 뜬 시각은 여섯 시 사십칠 분이었다.",
+    "choices": [
+      {
+        "cast_effects": {"jiyeon": {"affinity": 2}},
+        "result_background": "cafe",
+        "text": "“갑니다. 제 커피도 부탁해요.”",
+        "result_text": "문에 달린 종이 울렸다. 지연이 의자에서 코트를 치웠다. “차가 나왔는데 설탕을 넣을지 몰라서요.” 젖은 잔받침 위에서 각설탕 모서리가 녹고 있었다. “다음엔 안 넣으셔도 돼요.” 지연이 제 잔에 하나를 옮겼다."
+      },
+      {
+        "effects": {"mental": 1},
+        "result_background": "current_housing",
+        "text": "“오늘은 못 갑니다. 자리 내주셔도 돼요.”",
+        "result_text": "곧 답이 왔다. ‘고마워요. 앞에 손님들이 서 계셔서요.’ 사진 속 의자에 누군가 앉았을 시각, {name}은 밥을 한 공기만 퍼서 자기 자리에 놓았다."
       }
     ]
   }

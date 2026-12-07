@@ -6,6 +6,7 @@ var first_job := ""
 var paid_week := 0
 var may_deposit := 0
 var june_deposit := 0
+var salary_milestones := {}
 
 
 # Short regression traces are discarded by the runner. Keep their working-tree
@@ -30,6 +31,8 @@ func _drive_main(main: Node) -> bool:
 	if paid_week == 0 and flags.get("has_received_paycheck", false):
 		paid_week = GameState.turn
 	var closing: Dictionary = flags.get("full_story_month_cash_view", {}).get("pending", {})
+	if closing.has("salary_milestone"):
+		salary_milestones[int(closing.closing_turn)] = closing.salary_milestone
 	match int(closing.get("closing_turn", 0)):
 		20: may_deposit = int(closing.get("monthly_income", 0))
 		24: june_deposit = int(closing.get("monthly_income", 0))
@@ -58,12 +61,20 @@ func _drive_main(main: Node) -> bool:
 		_errors.append("first Hanbit paycheck or employment is incorrect")
 	if not declined and (may_deposit != 1680000 or june_deposit != 2240000):
 		_errors.append("May or June payroll deposit differs from the contract")
+	var expected := {
+		20: {"kind": "partial", "won": 1680000},
+		24: {"kind": "full", "won": 2240000},
+	}
+	if declined:
+		expected = {20: {"kind": "first", "won": 1320000}}
+	if salary_milestones != expected:
+		_errors.append("first salary was restaged, mistimed or attributed to the wrong job")
 	if not weeks.has("arc_job_first_rejection"):
 		_errors.append("the other employer's rejection disappeared")
 	if paid_week == 0 or int(weeks.get("arc_invest_guidance", 0)) < paid_week:
 		_errors.append("investment advice must follow the first paycheck")
 	print("HANBIT_CALENDAR_REPLAY ", JSON.stringify({"weeks":weeks, "declined":declined,
-		"may_deposit":may_deposit, "june_deposit":june_deposit, "first_job":first_job, "first_payable":first_payable, "paycheck_week":paid_week, "errors":_errors}))
+		"may_deposit":may_deposit, "june_deposit":june_deposit, "salary_milestones":salary_milestones, "first_job":first_job, "first_payable":first_payable, "paycheck_week":paid_week, "errors":_errors}))
 	_shutdown_started = true
 	call_deferred("_graceful_shutdown", 0 if _errors.is_empty() else 1)
 	return true

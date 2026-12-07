@@ -739,21 +739,21 @@
   },
   {
     "id": "arc_paycheck_reality",
-    "title": "First Payday Night",
-    "description": "A KakaoBank notification buzzed.\n\nYour monthly salary from {job} has been deposited.\n\n{name} stared at the number for a long time. If he saved this amount without spending a single won, how many years would it take to reach 3 billion? He opened the calculator. Then closed it.",
+    "title": "At the cooler",
+    "description": "His hand was on the cooler door when he pulled out his phone. A short scroll up his bank statement brought the salary deposit from {job} back into view.\n\nOne can, 3,800 won. With the can in one hand, {name} opened the calculator with the other.",
     "description_if_known": {
-      "jiyeon_repair_cash_received": "A KakaoBank notification buzzed.\n\nYour monthly salary from {job} has been deposited.\n\nThe deposit had a sender’s name beside it. The eighty thousand won he’d taken with wet hands hadn’t come with a name.\n\n{name} stared at the number for a long time. If he saved this amount without spending a single won, how many years would it take to reach 3 billion? He opened the calculator. Then closed it."
+      "jiyeon_repair_cash_received": "His hand was on the cooler door when he pulled out his phone. A short scroll up his bank statement brought the salary deposit from {job} back into view.\n\nUnlike the eighty thousand won pressed into his wet hand that rainy day, this payment had a sender’s name beside it.\n\nOne can, 3,800 won. With the can in one hand, {name} opened the calculator with the other."
     },
     "choices": [
       {
         "text": "Celebrate today. Even small things deserve to be marked.",
-        "result_text": "Bought a can of beer at the convenience store. 3,800 won. Shelved that long calculation for the night. Tonight was just his first payday.",
-        "bridge_summary": "For one first-payday night, he set that long calculation aside and bought a 3,800-won beer."
+        "result_text": "He closed the calculator and turned the barcode toward the cashier. A cold drop spread across the tip of the receipt.",
+        "bridge_summary": "After checking the earlier salary deposit, he spent 3,800 won on a can of beer."
       },
       {
         "text": "Open the investment app now. Can't let this money just sit in the account.",
         "result_text": "Stared at a list of stocks for an hour. No idea what to put it in. Maybe this is what Sangchul meant by \"read the market first.\"",
-        "bridge_summary": "On his first payday night, he opened the investment app before he celebrated."
+        "bridge_summary": "He opened the investment app instead of buying the beer."
       },
       {
         "text": "Pull up the compound interest calculator. There has to be a faster path.",

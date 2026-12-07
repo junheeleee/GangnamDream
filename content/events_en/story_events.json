@@ -233,19 +233,19 @@
   },
   {
     "id": "story_first_paycheck_feel",
-    "title": "First Paycheck",
-    "description": "Near the end of the shift, a short vibration announced a bank deposit.\n\n[DEPOSIT] SALARY\n\n{name} looked at the amount, opened the app, and checked it again. After tax, rent, and food, the money would not remain for long. But it was not an allowance or something borrowed. The hours spent showing up on time and holding himself together among strangers had become a number beneath his own name.\n\nWhen he turned off the screen, the vibration seemed to remain in his palm. The first paycheck registered as weight before it registered as money.",
+    "title": "Recipient",
+    "description": "He picked out a gift voucher on his phone. One hundred thousand won. The recipient field was still blank.\n\nWhen he called home the first question was always, “Got enough to eat?” This time {name} slid past the call button and opened the gift menu.",
     "choices": [
       {
-        "text": "Buy my parents something with my first paycheck",
-        "result_text": "{name} sent his parents a small gift card. Choosing the amount took longer than checking the paycheck had.\n\nThe reply came soon: 'You should save your money.' Their happiness showed through the warning anyway.\n\nHe read the message several times without clearing it. Only after some of that first paycheck left the account did the rest of it feel as though it truly belonged to him."
+        "text": "Send a 100,000-won voucher to his parents",
+        "result_text": "His mother replied, “Your dad and I will use it for groceries.” A little later she sent a photo of Korean melons in their shopping basket.\n\n{name} opened his sent gifts again. Where the list had always been empty, it now showed one hundred thousand won sent home."
       },
       {
-        "text": "Save it all. The future comes before feelings.",
-        "result_text": "{name} moved the whole paycheck into savings. The deposit notification was replaced almost immediately by a transfer receipt, and the feeling folded itself beneath another line of numbers.\n\nHe listed next month's fixed expenses and calculated what remained. There was less room to celebrate than there was money to protect.\n\nThe balance did not grow while the app was closed, but for the first time he had given every won a place to stand."
+        "text": "Leave the money for rent today",
+        "result_text": "He closed the voucher and checked the date his rent would come out. He never typed a name in the recipient field."
       },
       {
-        "text": "Buy a small gift for myself, who worked so hard",
+        "text": "Buy himself new sneakers",
         "result_text": "After a long hesitation, {name} bought a new pair of sneakers. They were not expensive, yet pressing Pay felt like asking himself for permission.\n\nThe box smelled of rubber and new fabric. The next morning the heels rubbed raw, and he kept looking down at them on the way to work."
       }
     ]
@@ -470,19 +470,19 @@
   },
   {
     "id": "story_first_paycheck_feel_father_passed",
-    "title": "First Paycheck",
-    "description": "Near the end of the shift, a short vibration announced a bank deposit.\n\n[DEPOSIT] SALARY\n\n{name} looked at the amount, opened the app, and checked it again. After tax, rent, and food, the money would not remain for long. But it was not an allowance or something borrowed. The hours spent showing up on time and holding himself together among strangers had become a number beneath his own name.\n\nWhen he turned off the screen, the vibration seemed to remain in his palm. The first paycheck registered as weight before it registered as money.",
+    "title": "Recipient",
+    "description": "He picked out a gift voucher on his phone. One hundred thousand won. The recipient field was still blank.\n\nWhen he called home the first question was always, “Got enough to eat?” This time {name} slid past the call button and opened the gift menu.",
     "choices": [
       {
-        "text": "Buy Mother something with my first paycheck",
-        "result_text": "{name} sent Mother a small gift card. Choosing the amount took longer than checking the paycheck had.\n\nHer reply came soon: 'Save your money. Your father would have loved to see this.'\n\nHappiness and an empty place shared the same sentence. {name} read the message several times without clearing it."
+        "text": "Send a 100,000-won voucher to his mother",
+        "result_text": "His mother replied, “I’ll put it to good use.” Much later a photo came through. There were Korean melons from the market on her table.\n\n{name} opened his sent gifts again. Where the list had always been empty, it now showed one hundred thousand won sent home."
       },
       {
-        "text": "Save it all. The future comes before feelings.",
-        "result_text": "{name} moved the whole paycheck into savings. The deposit notification was replaced almost immediately by a transfer receipt, and the feeling folded itself beneath another line of numbers.\n\nHe listed next month's fixed expenses and calculated what remained. There was less room to celebrate than there was money to protect.\n\nThe balance did not grow while the app was closed, but for the first time he had given every won a place to stand."
+        "text": "Leave the money for rent today",
+        "result_text": "He closed the voucher and checked the date his rent would come out. He never typed a name in the recipient field."
       },
       {
-        "text": "Buy a small gift for myself, who worked so hard",
+        "text": "Buy himself new sneakers",
         "result_text": "After a long hesitation, {name} bought a new pair of sneakers. They were not expensive, yet pressing Pay felt like asking himself for permission.\n\nThe box smelled of rubber and new fabric. The next morning the heels rubbed raw, and he kept looking down at them on the way to work."
       }
     ]

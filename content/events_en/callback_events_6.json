@@ -61,16 +61,16 @@
   },
   {
     "id": "callback_daeun_supportive_warmth",
-    "title": "A Text from Daeun",
-    "description": "Over dinner that evening, Daeun told him about the nights she couldn't sleep after a shift. {name} listened without interrupting.\nToday a text came from Daeun.\n“Minjun. I was thinking about that evening.\nHow have you been?”",
+    "title": "While It’s Hot",
+    "description": "Two cups of noodles sat by the store window. Daeun slid one over. “At that snack bar you listened to my whole story. Your soup went cold.”\n\nTen minutes until her shift. She peeled the lid halfway off her own cup.",
     "choices": [
       {
-        "text": "\"Doing well. Let's grab food sometime.\"",
-      "result_text": "Daeun replied at once. 'Sounds good. How about Thursday?'\nHe opened the calendar and cleared the time after work. A map pin for a noodle shop near the convenience store appeared in the chat."
+        "text": "Sit across from her and eat",
+        "result_text": "When the timer rang she passed the chopsticks. “While it’s hot this time.” They finished the broth before the steam cleared from the window. They made a date for noodles again on Thursday."
       },
       {
-        "text": "Just reply \"Doing well.\"",
-      "result_text": "Daeun replied, 'Good to hear :)'\nHe tapped the message field once more, wrote nothing, and turned off the screen. Her last message remained above the read receipt for the rest of the night."
+        "text": "Tell her you have to go",
+        "result_text": "She slipped the cup, still dry, into a bag. “Well, it won’t go cold.” At home {name} peeled off the lid. There were two pairs of chopsticks inside."
       }
     ]
   },

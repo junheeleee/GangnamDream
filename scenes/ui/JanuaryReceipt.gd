@@ -8,6 +8,7 @@ signal details_requested
 
 var continue_button: Button
 var details_button: Button
+var salary_milestone: Dictionary = {}
 var net_worth_text := ""
 var cash_change := ""
 var cash_causes: Dictionary = {}
@@ -57,6 +58,19 @@ func _ready() -> void:
 	caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	caption.add_theme_font_size_override("font_size", 20)
 	caption.visible = month_number == 1
+	if not salary_milestone.is_empty():
+		caption.name = "ReceiptSalary"
+		caption.visible = true
+		var wage := LocaleManager.format_whole_won(int(salary_milestone.won))
+		match salary_milestone.kind:
+			"partial":
+				caption.text = LocaleManager.ui("첫 급여 · 입사 후 근무분 %s", "First pay · days worked since joining: %s") % wage
+			"first":
+				caption.text = LocaleManager.ui("첫 급여 · 한 달치 %s", "First pay · a full month: %s") % wage
+			"full":
+				caption.text = LocaleManager.ui("처음으로 한 달치가 다 찍혔다. %s.", "For the first time, a whole month’s pay. %s.") % wage
+		if salary_milestone.kind != "full":
+			caption.text += "\n" + LocaleManager.ui("보낸 사람 칸에 회사 이름이 있었다. 화면을 끄고도 엄지가 그 자리에 남았다.", "The sender was his employer. His thumb stayed on the name even after the screen went dark.")
 	column.add_child(caption)
 	if not net_worth_text.is_empty():
 		var balance := HBoxContainer.new()

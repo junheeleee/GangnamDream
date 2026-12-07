@@ -679,7 +679,7 @@
       },
       {
         "text": "Take only the address and registry details, and do not go inside tonight",
-        "result_text": "{name} verified that the building number matched the registered address, then returned the plan. \"I'll decide after I see more about the introducer and the amount.\"\n\nSangchul did not press him. \"Good. Rushing in just because a door opens becomes a habit too.\" He put the shutter key into his pocket. The light inside never came on as they left the alley. {name} carried away only a photo of the address and an empty fee box."
+        "result_text": "{name} verified that the building number matched the registered address, then returned the plan. \"I'll decide after I see more about the introducer and the amount.\"\n\nSangchul did not press him. \"Good. Rushing in just because a door opens becomes a habit too.\" He put the shutter key into his pocket. As they left the alley, the gloves still lay on the doorstep. {name} carried away only a photo of the address and an empty fee box."
       }
     ]
   },
@@ -1420,6 +1420,21 @@
       {
         "text": "Put the phone down",
         "result_text": "Could not do it.\nFor now, it felt like this had to be handled alone."
+      }
+    ]
+  },
+  {
+    "id": "arc_y1_jiyeon_last_table",
+    "title": "A Chair by the Window",
+    "description": "Friday evening. Jiyeon sent a photo of a coat on an empty chair by the café window. “I’m leaving at 7:10. If you’re coming I’ll save the seat.”\n\nLast time they left the café she had asked him to spare her the wait for a reply. His phone read 6:47.",
+    "choices": [
+      {
+        "text": "“On my way. Could you order my coffee too?”",
+        "result_text": "The bell on the door rang. Jiyeon lifted her coat. “I didn’t know if you took sugar.” On the damp saucer the sugar cubes had begun to melt at the edges. “None for me, next time.” She dropped one into her own cup."
+      },
+      {
+        "text": "“I can’t tonight. Let someone have it.”",
+        "result_text": "A reply came right back. “Thanks. There are people here waiting.” By the time someone sat in the chair from the photo, {name} set a single bowl of rice at his place."
       }
     ]
   }

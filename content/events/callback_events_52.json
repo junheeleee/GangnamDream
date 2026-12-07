@@ -43,7 +43,7 @@
   },
   {
     "id": "callback_crossed_line_early_echo",
-    "title": "그때 선을 넘은 것",
+    "title": "내가 쓴 줄",
     "background": "current_housing",
     "portrait": "player_tired",
     "category": "story",
@@ -60,29 +60,36 @@
       "risk"
     ],
     "cooldown": 999,
-    "description": "초반 어느 순간, {name}은 '딱 한 번만'이라며 넘지 말아야 할 선을 넘었었다.\n\n그 선택의 무게가 가끔 떠오른다.\n\n오늘 또 비슷한 회색지대 앞에 섰다.",
+    "description": "전화기 메모장을 열고 그날 날짜를 썼다. 그 아래에 ‘딱 한 번만’이라고 적었다가 지웠다. {name}은 전화기 옆에 수첩을 펼쳤다.",
     "choices": [
       {
-        "text": "그때 배웠다. '한 번만'이 가장 위험한 말이다",
+        "text": "내가 한 일을 수첩에 내 글씨로 남긴다",
         "effects": {
           "mental": 5,
           "intelligence": 2
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "{name}은 휴대폰 메모장에 '딱 한 번만'이라고 적었다가 지웠다.\n\n{name}은 그 선을 넘었을 때의 찜찜함을 기억한다.\n다시는 그 말로 자신을 속이지 않기로 했다."
+        "result_text": "날짜 밑에 ‘내가’라고 쓰고 그날 한 일을 적었다. 줄 끝에 자리가 모자랐다. {name}은 다음 줄로 내려가 마지막 단어까지 썼다."
       },
       {
-        "text": "그 빚을 깨끗한 방식으로 갚아간다",
+        "text": "시간이 보이게 화면을 저장한다",
         "effects": {
           "mental": 6,
           "reputation": 1
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "{name}은 수첩에 그때 생긴 돈의 액수를 따로 적어 두었다.\n\n그 숫자를 정직하게 번 돈으로 조금씩 지워 나가기로 했다."
+        "result_text": "시간이 잘리지 않게 화면을 살짝 밀고 캡처했다. 사진첩을 열어 글자가 읽히는지 확인했다. 전화기를 엎어 놓은 뒤에도 엄지는 한동안 옆 버튼에 닿아 있었다."
       }
-    ]
+    ],
+    "direction": {
+      "pace": "beat"
+    },
+    "description_if_known": {
+      "escaped_dirty_money": "지갑 속 은행 접수증에서 자기 서명이 눈에 걸렸다. {name}은 접수일을 찾아 전화기 메모장에 옮겼다. 그 아래 빈 줄에서 커서가 깜빡였다.",
+      "arc_temptation_fallout_seen&lent_account&fell_to_darkness": "“세 개 구할 수 있어요.” 보관함 주소를 찾다가 {name}이 직접 보낸 문장이 먼저 걸렸다. 그 아래로 모집책이 마지막에 보낸 다음 보관함 주소가 보였다.\n\n수첩을 폈다. 처음 통장과 카드를 넘기고 받은 200만원, 세 세트를 더 넘기고 받은 300만원. 두 줄 모두 출처는 비어 있었다. 전화기에서 아직 자기 말풍선이 켜져 있었다."
+    }
   },
   {
     "id": "callback_cafe_honest_invested_echo",

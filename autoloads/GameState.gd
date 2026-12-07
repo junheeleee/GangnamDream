@@ -2028,18 +2028,17 @@ func upgrade_housing() -> Dictionary:
 	stats_changed.emit()
 	return {"success": true, "housing": next_info}
 
+func get_payable_job_salary() -> float:
+	var full_month := float(current_job.get("effective_salary", current_job.get("base_salary", 0.0)))
+	var proportion: float = clampf(float(current_job.get("pending_first_paycheck_ratio", 1.0)), 0.0, 1.0)
+	return full_month * proportion
+
+
 func get_monthly_payable_income() -> float:
-	var payable_income := float(monthly_income)
-	if current_job.is_empty() \
-			or not current_job.has("pending_first_paycheck_ratio"):
-		return payable_income
-	var current_salary := float(current_job.get(
-		"effective_salary", current_job.get("base_salary", 0.0)))
-	var first_ratio: float = clampf(float(current_job.get(
-		"pending_first_paycheck_ratio", 1.0)), 0.0, 1.0)
-	return maxf(
-		0.0,
-		payable_income - current_salary + current_salary * first_ratio)
+	if not current_job.has("pending_first_paycheck_ratio"):
+		return float(monthly_income)
+	var full_month := float(current_job.get("effective_salary", current_job.get("base_salary", 0.0)))
+	return maxf(0.0, float(monthly_income) - full_month + get_payable_job_salary())
 
 func apply_monthly_pressure():
 	fixed_expense = get_housing_expense()
@@ -2057,7 +2056,8 @@ func apply_monthly_pressure():
 	# 첫 월급 수령 플래그 — 투자 기능 잠금 해제 트리거
 	if payable_income > 0 and not flags.get("has_received_paycheck", false):
 		flags["has_received_paycheck"] = true
-		add_log(LocaleManager.ui("💳 첫 월급이 통장에 들어왔다. 이제 투자를 시작할 수 있다.", "💳 Your first paycheck hit the account. Investing is now available."), "job")
+		if get_payable_job_salary() > 0.0:
+			add_log(LocaleManager.ui("💳 첫 월급이 통장에 들어왔다. 이제 투자를 시작할 수 있다.", "💳 Your first paycheck hit the account. Investing is now available."), "job")
 
 	# ── 대출 이자 — 빚은 숨만 쉬어도 매달 나간다 (변동금리: 현재 등급 기준) ──
 	if loan_interest > 0.0:

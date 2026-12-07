@@ -2196,6 +2196,12 @@ def validate_ui_parameterized_contract(
             normalized.count(_normalize_gd_expression(value)) != 1 for value in (balance, assignment)
         ):
             errors.append("source: monthly receipt must display closing cash and net worth in whole won")
+    wage_owner = ("scenes/ui/JanuaryReceipt.gd", "_ready")
+    wage_source = _gd_function_source((ROOT / wage_owner[0]).read_text(encoding="utf-8"), wage_owner[1])
+    money_owners.add(wage_owner)
+    wage_call = "LocaleManager.format_whole_won(int(salary_milestone.won))"
+    if money_migrated_counts.get(wage_owner, 0) != 1 or wage_call not in wage_source:
+        errors.append("source: salary milestone must display the settled wage in whole won")
     holdings_owner = ("scenes/MainGame.gd", "_month_holdings_rows")
     holdings_source = _gd_function_source((ROOT / holdings_owner[0]).read_text(encoding="utf-8"), holdings_owner[1])
     if holdings_source:

@@ -1050,6 +1050,7 @@
     ],
     "arc_paycheck_reality": [
       "employment",
+      "location",
       "relationship"
     ],
     "arc_pre_ending_father_call": [
@@ -1833,6 +1834,7 @@
       "relationship"
     ],
     "callback_escaped_dirty_money_echo": [
+      "housing",
       "location"
     ],
     "callback_escaped_dirty_trace": [

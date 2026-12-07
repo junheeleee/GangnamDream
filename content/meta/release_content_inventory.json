@@ -252,12 +252,12 @@
     "scope": "current_worktree_full_and_legacy_profiles",
     "ko_event_files": 127,
     "en_event_files": 127,
-    "ko_events": 1835,
-    "en_events": 1835,
-    "event_ids_sha256": "3659106d604c3dbd0296b518f65b701d944dc7a88cf8887994043fcd8e6e6437",
-    "shipping_ko_events": 1742,
-    "shipping_en_events": 1742,
-    "shipping_event_ids_sha256": "01d51c0c3d9c61cc744ec6cc9ee97d5ca0ea9e02c5a9942e6be0887fdcf28efc",
+    "ko_events": 1836,
+    "en_events": 1836,
+    "event_ids_sha256": "81a4693a67d197fc5bbee91d9f12a8cbe497264d28e4b983a32a2991a4608ee2",
+    "shipping_ko_events": 1743,
+    "shipping_en_events": 1743,
+    "shipping_event_ids_sha256": "3055dd7e63852540ff6fda353cef7672b2a902318062889af20c63ada2fe5029",
     "author_only_events": 93,
     "author_only_event_ids_sha256": "964f1be4a2ceb0bb596638cd6edbf3b96785deda188ab4511fda20db55513a5c",
     "ko_endings": 35,
@@ -644,7 +644,7 @@
         "tokens_ko": ["키스", "입을 맞", "첫날밤", "첫밤", "침대 위", "밤의 나머지", "불을 껐", "서로를 원"],
         "tokens_en": ["kiss", "first night", "on the bed", "rest of the night", "turned off the light", "wanted each other"],
         "reviewed_search_noise_ids": ["callback_cut_sns_echo", "arc_y4_father_final_contact_present", "arc_final_week"],
-        "expected_event_count": 126, "expected_file_count": 26, "expected_ids_sha256": "5069babef32da6cdd92f52e6eb9acfcba54bda9980c098e9f0fdc405900b8bc5", "expected_content_sha256": "ad91591551c242a09972ecacbde9d5e21746de42f9ca25c2668e91c42214c1bc"
+        "expected_event_count": 125, "expected_file_count": 25, "expected_ids_sha256": "6c41177e2947aa046c1bf9dd021448592bd8a355f8af3ca55717745405862bf0", "expected_content_sha256": "504cd276d122fa0583f45888da99c318355e58fa745b6831be8c076311ce4fc2"
       },
       "facts": [
         {
@@ -858,7 +858,7 @@
         "tokens_ko": ["소주", "맥주", "와인", "위스키", "막걸리", "술집", "술잔", "술자리", "술을", "취했", "숙취", "담배", "흡연", "마약", "수면제", "진통제", "처방약", "복용"],
         "tokens_en": ["soju", "beer", "wine", "whiskey", "drinking", "drunk", "hangover", "cigarette", "smoking", "narcotic", "sleeping pill", "painkiller", "prescription"],
         "reviewed_search_noise_ids": ["arc_36_body_signal", "arc_year3_close"],
-        "expected_event_count": 82, "expected_file_count": 39, "expected_ids_sha256": "013ad6f381cb8de1d7ef367449a7a5561669899a5fdefe17621928669318765b", "expected_content_sha256": "ae59e6ce6d16a8c17f1007e74cfa2b39f23fb782c94bd0bdbc572fec16c86d30"
+        "expected_event_count": 82, "expected_file_count": 39, "expected_ids_sha256": "013ad6f381cb8de1d7ef367449a7a5561669899a5fdefe17621928669318765b", "expected_content_sha256": "9075b5181551b8a0fe6f0cc963117b7da140210218e7d6c31fc22e58c4ca0a04"
       },
       "facts": [
         {

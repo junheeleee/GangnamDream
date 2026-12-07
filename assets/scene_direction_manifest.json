@@ -168,6 +168,14 @@
       "intensity": 0.0,
       "weather_source": "none"
     },
+    "sangchul_field_door": {
+      "environment": "outdoor",
+      "depth": "far",
+      "effect": "none",
+      "camera": "none",
+      "intensity": 0.0,
+      "weather_source": "none"
+    },
     "sangchul_cafe_stairs": {
       "environment": "indoor",
       "depth": "near",
@@ -1279,7 +1287,6 @@
       "arc_housing_keepsake",
       "arc_invest_first_loss",
       "arc_office_routine",
-      "arc_paycheck_reality",
       "arc_y4_family_partner_collision",
       "class_reunion",
       "comedy_021",
@@ -2492,6 +2499,7 @@
       "arc_opp_jiyeon_win",
       "arc_opp_sangchul_lose",
       "arc_opp_sangchul_win",
+      "arc_paycheck_reality",
       "arc_pre_ending_summit",
       "arc_pre_ending_winter",
       "arc_quit_job",
@@ -2542,6 +2550,7 @@
       "arc_y1_daeun_second_crossing",
       "arc_y1_hyunsu_relationship_reentry",
       "arc_y1_jaehyuk_open_door",
+      "arc_y1_jiyeon_last_table",
       "arc_y1_jiyeon_relationship_reentry",
       "arc_y1_jiyeon_second_crossing",
       "arc_y1_new_room_first_month",

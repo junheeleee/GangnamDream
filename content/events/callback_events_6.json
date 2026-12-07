@@ -188,9 +188,9 @@
   },
   {
     "id": "callback_daeun_supportive_warmth",
-    "title": "다은의 문자",
-    "background": "current_housing",
-    "description": "그날 저녁, 다은은 야간 근무를 마치고도 잠이 오지 않는 날들 얘기를 했다. {name}은 말을 보태지 않고 끝까지 들었다.\n오늘 다은에게서 문자가 왔다.\n‘민준씨. 그때 생각이 나서요.\n요즘 잘 지내요?’",
+    "title": "한 그릇 먼저",
+    "background": "convenience_night",
+    "description": "편의점 창가에 컵국수 두 개가 놓였다. 다은이 하나를 밀어 줬다. “그날 분식집에서 제 얘기 다 들으셨잖아요. 들어주는 동안 국물도 다 식고.”\n\n이번엔 다은의 근무가 시작되기까지 십 분이었다. 다은은 먼저 자기 컵 뚜껑을 반쯤 열었다.",
     "category": "relationship",
     "rarity": "uncommon",
     "weight": 1.0,
@@ -207,27 +207,28 @@
     "cooldown": 999,
     "choices": [
       {
-        "text": "\"잘 지내요. 밥 한 번 먹어요\"",
+        "text": "맞은편에 앉아 같이 먹는다",
         "effects": {
           "mental": 15,
           "social_skill": 2
         },
-      "flags": [
-        "daeun_date_set"
-      ],
-      "follow_up_event": "",
-      "result_text": "다은이 '좋아요. 이번 주 목요일 어때요?'라고 바로 답장했다.\n{name}은 달력을 열어 퇴근 뒤 시간을 비웠다. 대화창에는 편의점 근처 국숫집 지도 핀이 하나 올라왔다."
+        "flags": [
+          "daeun_date_set"
+        ],
+        "follow_up_event": "",
+        "result_text": "타이머가 울리자 다은이 젓가락을 건넸다. “오늘은 뜨거울 때요.” 창문에 김이 다 가시기 전에 둘은 국물까지 마셨다. 목요일에 다시 국수를 먹기로 했다."
       },
       {
-        "text": "\"잘 지내요\"라고만 답장한다",
+        "text": "오늘은 먼저 가야 한다고 말한다",
         "effects": {
           "mental": 5
         },
-      "flags": [],
-      "follow_up_event": "",
-      "result_text": "다은이 '잘됐네요 :)'라고 답했다.\n{name}은 입력창을 한 번 더 눌렀다가 아무것도 쓰지 않고 화면을 껐다. 마지막 메시지는 그날 밤까지 읽음 표시 아래에 그대로 있었다."
+        "flags": [],
+        "follow_up_event": "",
+        "result_text": "다은이 아직 물을 붓지 않은 컵을 봉지에 넣었다. “그럼 식을 일도 없겠네요.” {name}은 집에 가서야 뚜껑을 열었다. 안에 젓가락이 두 벌 들어 있었다."
       }
-    ]
+    ],
+    "portrait": "daeun_normal"
   },
   {
     "id": "callback_daeun_guarded_distance",

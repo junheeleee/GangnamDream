@@ -196,16 +196,16 @@
   },
   {
     "id": "callback_escaped_dirty_money_echo",
-    "title": "After Getting Out of Dirty Money",
-    "description": "After you returned the 1.5 million won remaining from the 2 million won payment and got out of the dirty deal, the 500,000 won you could not return and the larger payout you walked away from sometimes came back together.\nToday you heard how that deal turned out.",
+    "title": "The folded receipt",
+    "description": "When {name} took the business card from his wallet, a folded bank receipt came out with it. He smoothed the crease. There was his signature agreeing to return 1.5 million won in victim funds. The stamp had left a faint mirror image on the other half.\n\nIn his notebook he found the two million won he had originally taken. He lined up the date on the receipt beneath that entry.",
     "choices": [
       {
-        "text": "Find out what happened",
-        "result_text": "The operation eventually blew up.\nIf you had gone any deeper, you would have gone down with it.\nReturning 1.5 million won and getting out had been late, but necessary."
+        "text": "Write the refund beneath the money he took",
+        "result_text": "Under two million won he wrote “returned: 1.5 million won” and bracketed the two lines. The difference came to 500,000 won. Beside it he put the date of the transaction instead of labeling it a balance."
       },
       {
-        "text": "Still feel the regret",
-        "result_text": "Even after hearing it had blown up, you first calculated what the larger payout would have been.\nThe 1.5 million won you returned and the imagined profit you lost remained on the same ledger for a while."
+        "text": "Keep the receipt handy for the bank’s next inquiry",
+        "result_text": "He folded the receipt with his signature on the inside and tucked it behind the clerk’s card. The bank’s number showed through the window of his wallet. If the bank called again, he could give the date without searching his drawers."
       }
     ]
   }

@@ -19,6 +19,7 @@
   "convenience_afternoon_exterior": {"space": "outdoor", "window": [], "lights": [], "dust": null, "phone": null, "rain": []},
   "convenience_first_snow_exterior": {"space": "outdoor", "window": [], "lights": [], "dust": null, "phone": null, "rain": []},
   "cafe": {"space": "indoor", "window": [[0.76, 0.02, 0.23, 0.6]], "lights": [{"role": "lamp", "uv": [0.512, 0.16], "radius": 150, "color": "#f0d18a", "alpha": 0.22}], "dust": null, "phone": null, "rain": []},
+  "sangchul_field_door": {"space": "outdoor", "window": [], "lights": [], "dust": null, "phone": null, "rain": []},
   "sangchul_cafe_stairs": {"space": "indoor", "window": [], "lights": [], "dust": null, "phone": null, "rain": []},
   "sangchul_old_office_landing_w216": {"space": "indoor", "window": [], "lights": [], "dust": null, "phone": null, "rain": []},
   "finale_cafe_rear_papers": {"space": "indoor", "window": [], "lights": [], "dust": null, "phone": null, "rain": []},

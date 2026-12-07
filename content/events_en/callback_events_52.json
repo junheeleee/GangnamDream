@@ -16,18 +16,22 @@
   },
   {
     "id": "callback_crossed_line_early_echo",
-    "title": "Crossing the Line Then",
-    "description": "At some early point, {name} crossed a line they shouldn't have, telling themselves 'just once.'\n\nThe weight of that choice comes back sometimes.\n\nToday they stand before a similar gray zone.",
+    "title": "In his own hand",
+    "description": "He opened a note on his phone and typed the date. Under it he wrote “just once,” then erased the words. {name} opened his notebook beside the phone.",
     "choices": [
       {
-        "text": "I learned then. 'Just once' is the most dangerous phrase",
-        "result_text": "{name} typed 'just once' into the phone's notes app, then deleted it.\n\n{name} remembers the unease of crossing that line.\nHe decided never to fool himself with those words again."
+        "text": "Put what he did in his own handwriting",
+        "result_text": "Under the date he wrote “I” and set down what he had done that day. He ran out of space at the end of the line. {name} carried on below it and finished the last word."
       },
       {
-        "text": "Repay that debt the clean way",
-        "result_text": "{name} wrote down, on a separate page, the money that came from it.\n\nHe decided to cross it off, bit by bit, with money earned honestly."
+        "text": "Save the screen with the time showing",
+        "result_text": "He nudged the screen so the time would fit, then took the screenshot. In his photo library he checked that the words were legible. Even after he set the phone facedown, his thumb rested on the side button."
       }
-    ]
+    ],
+    "description_if_known": {
+      "escaped_dirty_money": "His signature on the bank receipt caught his eye. {name} copied the date into a note on his phone. The cursor blinked on the empty line beneath it.",
+      "arc_temptation_fallout_seen&lent_account&fell_to_darkness": "“I can get three.” Searching for the locker address, {name} found his own message first. Below it was the next locker address the recruiter had sent.\n\nHe opened his notebook. Two million won for the first bankbook and card. Three million won for the three more sets he had handed over. The source was blank beside both entries. His message was still up on the phone."
+    }
   },
   {
     "id": "callback_cafe_honest_invested_echo",

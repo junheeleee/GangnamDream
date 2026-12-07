@@ -789,12 +789,51 @@ func _full_story_cash_has_pending() -> bool:
 		or not (view.get("pending", {}) as Dictionary).is_empty()
 
 
+# Old saves have the month-close employment receipts but no dedicated salary stamp.
+func _first_paid_work_week(f: Dictionary) -> int:
+	var view: Dictionary = f.get("full_story_month_cash_view", {})
+	if view.has("first_salary_turn"):
+		return int(view.first_salary_turn)
+	if not f.get("has_received_paycheck", false):
+		return 0
+	var weeks: Dictionary = f.get(FULL_STORY_FLOW.STATE_KEY, {}).get("routine_receipts", {})
+	for week in range(4, GameState.turn, 4):
+		if not str(weeks.get(str(week), {}).get("job_id", "")).is_empty():
+			return week
+	return 0
+
+
+# A pre-milestone save still owns the accepted offer. Only that actual
+# choice can identify a partial first salary after the job consumed its ratio.
+func _saved_hire_ratio(first_close: int) -> float:
+	var hired := int(GameState.flags.get("job_started_turn", -1))
+	if hired <= first_close - 4 or hired > first_close or GameState.current_job.is_empty():
+		return -1.0
+	for entry in GameState.event_log:
+		if int(entry.get("turn", 0)) != hired:
+			continue
+		var event: Dictionary = DataRegistry.find_event(str(entry.get("event_id", "")))
+		var choices: Array = event.get("choices", [])
+		var index := int(entry.get("choice_index", -1))
+		if index >= 0 and index < choices.size() and choices[index].get("grant_job") == GameState.current_job.get("id"):
+			return float(choices[index].get("first_paycheck_ratio", 1.0))
+	return -1.0
+
+
+func _has_pay_for_story(f: Dictionary) -> bool:
+	if FULL_STORY_FLOW.is_full_run():
+		return _first_paid_work_week(f) > 0
+	return f.get("has_received_paycheck", false)
+
+
 func _full_story_record_month_cash_opening() -> void:
 	if not FULL_STORY_FLOW.is_full_run() or not FULL_STORY_FLOW.valid_session():
 		return
 	var view: Dictionary = GameState.flags.get("full_story_month_cash_view", {}).duplicate(true)
 	# Called only before a genuinely unprocessed opening, never on an old-save
 	# latch/re-entry. Keep one opening and one frozen pending month, not a ledger.
+	if not view.has("first_salary_turn"):
+		view["first_salary_turn"] = _first_paid_work_week(GameState.flags)
 	view["opening"] = {
 		"turn": GameState.turn, "money": GameState.money,
 		"assets": GameState.settle_cash(GameState.get_total_asset_value()),
@@ -850,6 +889,10 @@ func _full_story_record_month_cash_closing(snap: Dictionary) -> void:
 		"monthly_income": income, "housing_expense": housing, "loan_interest": interest,
 		"other_cash": change - routine_cash - income + housing + interest,
 	}
+	if snap.has("salary_milestone"):
+		view["pending"]["salary_milestone"] = snap["salary_milestone"]
+		if snap["salary_milestone"]["kind"] != "full":
+			view["first_salary_turn"] = GameState.turn
 	var last_routine: Dictionary = receipts.get(str(GameState.turn), {})
 	if GameState.turn == 8 and last_routine.has("night_shift_worked"):
 		view["pending"]["night_shift_cash"] = last_routine["units"][0]["effects"].get("money", 0)
@@ -922,6 +965,11 @@ func _full_story_pending_month_cash() -> Dictionary:
 			"monthly_income", "housing_expense", "loan_interest", "other_cash"]:
 		if not _full_story_cash_number(pending.get(key)):
 			return {}
+	if pending.has("salary_milestone"):
+		var salary: Variant = pending["salary_milestone"]
+		if not salary is Dictionary or salary.get("kind") not in ["first", "partial", "full"] \
+				or not _full_story_cash_number(salary.get("won")) or salary["won"] <= 0:
+			return {}
 	if pending.has("night_shift_cash"):
 		if pending["closing_turn"] != 8:
 			return {}
@@ -949,7 +997,18 @@ func _full_story_pending_month_cash() -> Dictionary:
 	for key in activity_cash:
 		if key not in ["trading", "gambling"] or not _full_story_cash_number(activity_cash[key]):
 			return {}
-	return pending.duplicate(true)
+	var display := pending.duplicate(true)
+	if not view.has("first_salary_turn") and not display.has("salary_milestone"):
+		var first := _first_paid_work_week(GameState.flags)
+		var closed := int(display.closing_turn)
+		if first > 0 and closed in [first, first + 4]:
+			var proportion := _saved_hire_ratio(first)
+			if proportion > 0.0 and (closed == first or proportion < 1.0):
+				var wage := roundi(GameState.get_payable_job_salary() * (proportion if closed == first else 1.0))
+				if wage > 0 and wage <= float(display.monthly_income):
+					var kind := "full" if closed != first else ("partial" if proportion < 1.0 else "first")
+					display["salary_milestone"] = {"kind": kind, "won": wage}
+	return display
 
 
 func _full_story_show_pending_month_cash() -> bool:
@@ -7088,6 +7147,10 @@ func _begin_month_story_and_render():
 		if _full_story_draw_acquisition_offer():
 			_go_story_mode(["startup_acquisition_offer"])
 			return
+		var october := YEAR_ONE_FILM.october_return()
+		if not october.is_empty():
+			_go_story_mode([october])
+			return
 		var month_index := ceili(float(GameState.turn) / 4.0)
 		if FULL_STORY_FLOW.is_full_run() and FULL_STORY_FLOW.ready_to_advance() and preload("res://systems/YearOneReadings.gd").available(month_index) and not FULL_STORY_FLOW.read_quiet_month(month_index):
 			if has_node("YearOneReading"):
@@ -7502,7 +7565,7 @@ func _first_job_week_arc_id(f: Dictionary, at_turn: int = -1) -> String:
 func _paycheck_reality_available(f: Dictionary, at_turn: int = -1) -> bool:
 	var query_turn: int = GameState.turn if at_turn < 0 else at_turn
 	if query_turn < 14 or GameState.current_job.is_empty() \
-			or not f.get("has_received_paycheck", false) \
+			or not _has_pay_for_story(f) \
 			or f.get("arc_paycheck_reality_seen", false):
 		return false
 	# Keep the frozen demo/V2 scheduling window, including loaded V2 saves
@@ -9595,7 +9658,7 @@ func _next_milestone_id() -> String:
 	# 경과 개월 (1=첫 달, 60=마지막 달) — turn(주)이 아닌 달력 기준
 	var me: int = (GameState.age - 33) * 12 + GameState.month
 	# 첫 월급 감정 이벤트
-	if f.get("has_received_paycheck", false) and not f.get("story_first_paycheck_seen", false):
+	if _has_pay_for_story(f) and not f.get("story_first_paycheck_seen", false):
 		return "story_first_paycheck_feel"
 	# 첫 저축 마일스톤 — 통장 300만원 돌파
 	# 17주의 지연 사고와 후반부 인물 장면을 덮지 않도록 첫 300만원은
@@ -9821,6 +9884,23 @@ func _run_month_end_transition(
 		snap["loan_interest"] = GameState.get_monthly_loan_interest()
 
 	var had_paycheck_before: bool = GameState.flags.get("has_received_paycheck", false)
+	if FULL_STORY_FLOW.is_full_run() and not GameState.current_job.is_empty():
+		var job: Dictionary = GameState.current_job
+		var ratio: float = clampf(float(job.get("pending_first_paycheck_ratio", 1.0)), 0.0, 1.0)
+		var wage := roundi(GameState.get_payable_job_salary())
+		if wage > 0:
+			var first := _first_paid_work_week(GameState.flags)
+			var partial_due: bool = job.get("first_pay_was_partial", false)
+			if first > 0 and first == GameState.turn - 4 and not partial_due:
+				var old_ratio := _saved_hire_ratio(first)
+				partial_due = old_ratio > 0.0 and old_ratio < 1.0
+			if first == 0:
+				snap["salary_milestone"] = {"kind": "partial" if ratio < 1.0 else "first", "won": wage}
+				if ratio < 1.0:
+					job["first_pay_was_partial"] = true
+			elif partial_due and ratio == 1.0:
+				snap["salary_milestone"] = {"kind": "full", "won": wage}
+				job.erase("first_pay_was_partial")
 	# apply_monthly_pressure performs an immediate ending check before the
 	# calendar/router gets another chance to reconcile an old terminal receipt.
 	_normalize_monotonic_story_state()
@@ -9832,7 +9912,7 @@ func _run_month_end_transition(
 	# calendar crosses into age 38 so week 240 resolves into an ending.
 	_check_game_over_with_monotonic_story_state()
 	_refresh_all()
-	if not had_paycheck_before and GameState.flags.get("has_received_paycheck", false):
+	if not FULL_STORY_FLOW.is_full_run() and not had_paycheck_before and GameState.flags.get("has_received_paycheck", false):
 		var paycheck_toast := _tr("첫 월급 수령! 현금 흐름이 시작됩니다", "First paycheck received! Your cash flow has begun")
 		if GameState.flags.get("arc_invest_guidance_seen", false):
 			paycheck_toast = _tr("첫 월급 수령! 투자 거래 조건을 갖췄습니다", "First paycheck received! You can now access trading")
@@ -23972,6 +24052,7 @@ func _show_january_receipt(confirm: Button, snap: Dictionary, cash_lines: Dictio
 		old.queue_free()
 	var receipt := preload("res://scenes/ui/JanuaryReceipt.gd").new()
 	receipt.month_number = int(snap["month"])
+	receipt.salary_milestone = snap.get("salary_milestone", {})
 	var ranked := cash_lines.keys()
 	ranked.sort_custom(func(a, b): return absf(cash_lines[a]) > absf(cash_lines[b]))
 	if snap.has("night_shift_cash"):
