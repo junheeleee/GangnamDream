@@ -2,7 +2,7 @@
   {
     "id": "race_first_visit",
     "title": "Gwacheon Racecourse",
-    "description": "Saturday afternoon. When the train pulled into Gyeongmagongwon Station, people poured out.\n\nInside the Korea Racing Authority building — a smell unique to indoor tracks. Cigarettes, sweat, printed paper.\n\nMiddle-aged men lined up at the betting windows. It was {name}'s first time.\n\nNo entry fee. That somehow felt dangerous.",
+    "description": "Saturday afternoon. A folded newspaper rose above the crowd beyond the ticket gates.\n\nYou followed him up to the stands. The name he pointed to on the page was up on the board, too.",
     "choices": [
       {
         "text": "Just watch for now",
@@ -129,11 +129,11 @@
   {
     "id": "racetrack_mentor_meet",
     "title": "The Gwacheon Racing Man",
-    "description": "A man sitting alone in the corner of the convenience store spoke up.\n\n\"You look young — you know horse racing?\"\n\nA racing paper densely marked up with highlighter. Late forties. Sipping coffee and jotting down numbers.\n\n\"Next Saturday, number 3 is a lock. When the spring rain comes, the inside horses run strong on the Gwacheon track.\"\n\nYou couldn't tell if he was someone who actually made money or just full of bluster.\nBut there was conviction in the way he talked.",
+    "description": "The man in the corner of the convenience store folded his paper in half and pulled his bag off the empty chair.\n\n“Have a seat. I only need this much room.”\n\nInside the line he had drawn were rows of horses’ names. An uncapped highlighter lay beside his cold coffee.\n\n“Going to Gwacheon on Saturday. Can you read one of these?”",
     "choices": [
       {
         "text": "\"Could you teach me?\" — go along next Saturday",
-        "result_text": "We agreed to meet in front of Gwacheon Station.\nYou took a copy of the racing paper. It was packed with numbers and symbols.\nYou decided to take your first step into the world those numbers meant."
+        "result_text": "Saturday, at the ticket gates at the racecourse station. He wrote the exit number in the corner of the paper."
       },
       {
         "text": "Mumble something and slip away",

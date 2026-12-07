@@ -2550,6 +2550,7 @@
       "arc_y1_daeun_second_crossing",
       "arc_y1_hyunsu_relationship_reentry",
       "arc_y1_jaehyuk_open_door",
+      "arc_y1_jaehyuk_photo_reply",
       "arc_y1_jiyeon_last_table",
       "arc_y1_jiyeon_relationship_reentry",
       "arc_y1_jiyeon_second_crossing",
@@ -4261,13 +4262,6 @@
       "audio_policy": "crossfade",
       "reduced_motion": "static_fade",
       "from_surface": "racetrack_betting"
-    },
-    "racetrack_mentor_meet->race_first_visit": {
-      "mode": "explicit_move",
-      "to_surface": "racetrack_betting",
-      "audio_policy": "crossfade",
-      "reduced_motion": "static_fade",
-      "from_surface": "convenience_night"
     },
     "rare_convenience_lottery->rare_lottery_result": {
       "mode": "same_location",

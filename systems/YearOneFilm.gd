@@ -4,8 +4,15 @@ const FLOW := preload("res://systems/FullStoryFlow.gd")
 const DAEUN := "arc_y1_daeun_second_crossing"
 const JIYEON := "arc_y1_jiyeon_second_crossing"
 const REENTRY := "arc_y1_relationship_reentry_none"
+const PHOTO := "arc_y1_jaehyuk_photo_reply"
+const REUNION := "arc_jaehyuk_01_reunion"
 const DOOR := "arc_y1_open_door_none"
 const CALL := "arc_y1_close_hyunsu_call"
+const FIRST_MEETINGS := {
+	"sangchul": ["arc_sangchul_01_meet", "arc_sangchul_ng_meet", "sangchul_meet"],
+	"daeun": ["arc_daeun_01_meet", "arc_daeun_ng_meet"],
+}
+
 const LABELS := {
 	"contacts": ["연락처", "Contacts"],
 	"calendar": ["일정", "Calendar"],
@@ -32,6 +39,34 @@ static func read(id: String) -> bool:
 				return true
 	return false
 
+static func meeting_week(person: String) -> int:
+	for row in GameState.event_log:
+		if row.get("event_id") in FIRST_MEETINGS[person]:
+			return int(row.turn)
+	return 0
+
+
+static func first_meeting_due(person: String, week: int) -> bool:
+	if week < 15 or GameState.cast_has_met(person):
+		return false
+	var other := "daeun" if person == "sangchul" else "sangchul"
+	var other_week := meeting_week(other)
+	if other_week > 0:
+		return week >= other_week + 4
+	# The player who pinned a room listing has an errand at the agency.
+	# A late shift and a convenience-store supper put the shop on his way home.
+	var shop_first := false
+	if not GameState.flags.get("looked_up_sinchon_room", false):
+		shop_first = GameState.flags.get("mindset_founder", false)
+		if not shop_first and GameState.flags.get("arc_temptation_clean_seen", false):
+			for row in GameState.event_log:
+				if row.get("event_id") == "story_prologue_meal":
+					shop_first = row.get("choice_index") == 0
+					break
+	var first := "daeun" if shop_first else "sangchul"
+	return person == first or week >= 21
+
+
 static func week_has_choice(week: int) -> bool:
 	var records: Array = FLOW.snapshot().get("read_receipts", {}).get(str(week), [])
 	return not records.is_empty()
@@ -54,6 +89,36 @@ static func october_return() -> String:
 			return destination
 	return ""
 
+# The old photo and cast record survive saves from before the weekly receipts.
+static func _choice_read(id: String) -> Dictionary:
+	for rows in FLOW.snapshot().get("read_receipts", {}).values():
+		for row in rows:
+			if row.get("event_id") == id:
+				return row
+	return {}
+
+
+static func _warm_reunion() -> bool:
+	var first := _choice_read(REUNION)
+	if not first.is_empty():
+		return first.get("choice_index") == 0
+	return GameState.cast_has_met("jaehyuk") and GameState.has_item("artifact_jaehyuk_photo") and not GameState.cast_has_flag("jaehyuk", "kept_distance")
+
+
+static func photo_due(week: int) -> bool:
+	if week < 33 or week > 44 or not _warm_reunion() or read(PHOTO):
+		return false
+	return week >= int(_choice_read(REUNION).get("turn", 0)) + 3
+
+
+static func _office_visit_available() -> bool:
+	var photo := _choice_read(PHOTO)
+	if not photo.is_empty():
+		return photo.get("choice_index") == 0
+	# A player resuming beyond the photo week can still initiate the visit.
+	return _warm_reunion()
+
+
 static func options(root: String) -> Dictionary:
 	var choices := {}
 	match root:
@@ -72,13 +137,14 @@ static func options(root: String) -> Dictionary:
 				choices["arc_y1_hyunsu_relationship_reentry"] = "hyunsu"
 			choices[REENTRY] = "close"
 		DOOR:
-			if read("arc_sangchul_01_meet") or read("sangchul_meet"):
+			if GameState.cast_has_met("sangchul") or read("arc_sangchul_01_meet") or read("sangchul_meet"):
 				choices["arc_y1_sangchul_open_door"] = "sangchul"
-			if read("arc_jaehyuk_01_reunion"):
+			if _office_visit_available():
 				choices["arc_y1_jaehyuk_open_door"] = "jaehyuk"
 			if not GameState.current_job.is_empty():
 				choices["arc_y1_current_route_open_door"] = "work"
-			choices[DOOR] = "skip_all"
+			if not choices.is_empty():
+				choices[DOOR] = "skip_all"
 	return choices
 
 static func closing_call() -> bool:

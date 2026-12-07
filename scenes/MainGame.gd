@@ -7176,6 +7176,9 @@ func _begin_month_story_and_render():
 		if not october.is_empty():
 			_go_story_mode([october])
 			return
+		if YEAR_ONE_FILM.photo_due(GameState.turn):
+			_go_story_mode([YEAR_ONE_FILM.PHOTO])
+			return
 		var month_index := ceili(float(GameState.turn) / 4.0)
 		if FULL_STORY_FLOW.is_full_run() and FULL_STORY_FLOW.ready_to_advance() and preload("res://systems/YearOneReadings.gd").available(month_index) and not FULL_STORY_FLOW.read_quiet_month(month_index):
 			if has_node("YearOneReading"):
@@ -8366,11 +8369,7 @@ func _next_arc_id(
 		var recruitment := HANBIT.scheduled_event(t, f)
 		if not recruitment.is_empty() and not f.get(HANBIT.RECEIPT[recruitment], false):
 			return recruitment
-		var reunion := _first_year_reunion(t, f)
-		if not reunion.is_empty():
-			return reunion
-		# Early reunions consume several flexible weeks. Keep the July exam and
-		# its result inside the original window once the kitchen talk happened.
+		# The exam and result have dates. A shop visit can take a later free evening.
 		if t >= 26 and t <= 29 and f.get("arc_hyunsu_night_seen", false):
 			if t <= 28 and not f.get("hyunsu_exam_day_seen", false):
 				return "hyunsu_exam_day"
@@ -8379,9 +8378,12 @@ func _next_arc_id(
 					return "hyunsu_result_pass"
 				if not _core_loop_v2_hyunsu_result_evidence():
 					return "hyunsu_result_fail"
+		var reunion := _first_year_reunion(t, f)
+		if not reunion.is_empty():
+			return reunion
 		if t == 35 and not YEAR_ONE_FILM.week_has_choice(t):
 			return YEAR_ONE_FILM.REENTRY
-		if t == 45 and not YEAR_ONE_FILM.week_has_choice(t):
+		if t == 45 and not YEAR_ONE_FILM.week_has_choice(t) and not YEAR_ONE_FILM.options(YEAR_ONE_FILM.DOOR).is_empty():
 			return YEAR_ONE_FILM.DOOR
 		if t == 47:
 			var first_line := FULL_STORY_FLOW.year_one_first_line_callback()
@@ -8392,9 +8394,12 @@ func _next_arc_id(
 	if not consent_scene.is_empty():
 		return consent_scene
 
-	# 랜덤 sangchul_meet이 arc보다 먼저 발동한 경우 arc 플래그 동기화
-	if not preview_only and f.get("sangchul_met", false) and not f.get("arc_sangchul_met_seen", false):
-		GameState.flags["arc_sangchul_met_seen"] = true
+	# Older saves sometimes have the cast record without the arc's completion flag.
+	if not preview_only:
+		if f.get("sangchul_met", false) or (FULL_STORY_FLOW.is_full_run() and GameState.cast_has_met("sangchul")):
+			f["arc_sangchul_met_seen"] = true
+		if FULL_STORY_FLOW.is_full_run() and (GameState.cast_has_met("daeun") or f.get("daeun_met", false) or f.get("met_daeun", false)):
+			f["arc_daeun_met"] = true
 
 	# ══ 챕터 전환 카드 — 연도(나이) 넘어가는 첫 턴 ══════════
 	# 챕터 1: 프롤로그 직후 1회
@@ -8652,21 +8657,29 @@ func _next_arc_id(
 	if not first_job_arc.is_empty():
 		return first_job_arc
 
-	# ── 경마 멘토 보장 — gambling_tempted + 100만원 이상이면 t=12에 확정 등장 ──
-	if t >= 12 and f.get("gambling_tempted", false) \
-			and GameState.money >= 1_000_000 \
-			and not f.get("racetrack_mentor_done", false):
-		return "racetrack_mentor_meet"
+	# The paper is on the convenience-store table. A voluntary visit to the
+	# track brings this encounter forward. A returning shop customer can
+	# run into the same regular in year two, even with an empty wallet.
+	if not f.get("racetrack_mentor_done", false) and not f.get("racetrack_guide_met", false):
+		if FULL_STORY_FLOW.is_full_run():
+			if t >= 24 and not YEAR_ONE_FILM.read("racetrack_mentor_meet"):
+				var horse_world: Dictionary = f.get("horse_world", {})
+				var visited_track: bool = not horse_world.get("roster", []).is_empty()
+				var returned_to_shop := t >= 52 and YEAR_ONE_FILM.read(YEAR_ONE_FILM.DAEUN)
+				if visited_track or returned_to_shop:
+					return "racetrack_mentor_meet"
+		elif t >= 12 and f.get("gambling_tempted", false) and GameState.money >= 1_000_000:
+			return "racetrack_mentor_meet"
 
 	# ══ NG+ 전용 아크 — MetaProgression 조건 체크 (2구간 첫 만남 교체) ══
 	var _mp = MetaProgression.meta
 	# 임상철 첫 만남 교체 (NG+: 상철 진실 알고 시작)
-	if t >= 10 and _mp.get("sangchul_truth_ever_known", false) \
+	if t >= 10 and (not FULL_STORY_FLOW.is_full_run() or YEAR_ONE_FILM.first_meeting_due("sangchul", t)) and _mp.get("sangchul_truth_ever_known", false) \
 			and not f.get("arc_sangchul_ng_seen", false) \
 			and not f.get("arc_sangchul_met_seen", false):
 		return "arc_sangchul_ng_meet"
 	# 다은 첫 만남 교체 (NG+: 다은 엔딩 경험)
-	if t >= 9 and _mp.get("daeun_ending_ever_seen", false) \
+	if t >= 9 and (not FULL_STORY_FLOW.is_full_run() or YEAR_ONE_FILM.first_meeting_due("daeun", t)) and _mp.get("daeun_ending_ever_seen", false) \
 			and not f.get("arc_daeun_ng_seen", false) \
 			and not f.get("arc_daeun_met", false):
 		return "arc_daeun_ng_meet"
@@ -8699,11 +8712,12 @@ func _next_arc_id(
 		return "ng_recovery_discipline"
 
 	# ══ 2구간: 멘토/세계 확장 (턴 9-16) ════════════════
-	if t >= 10 and not f.get("arc_sangchul_met_seen", false):
+	if t >= 10 and not f.get("arc_sangchul_met_seen", false) and (not FULL_STORY_FLOW.is_full_run() or YEAR_ONE_FILM.first_meeting_due("sangchul", t)):
 		return "arc_sangchul_01_meet"
 
 	# ── 임상철 투자 길잡이 — 첫 만남 2주 후 (30억 경로 안내) ──
 	if t >= 12 and f.get("arc_sangchul_met_seen", false) \
+			and (not FULL_STORY_FLOW.is_full_run() or t >= YEAR_ONE_FILM.meeting_week("sangchul") + 2) \
 			and not f.get("arc_invest_guidance_seen", false) \
 			and (not FULL_STORY_FLOW.is_full_run() or not f.get(HANBIT.RECEIPT[HANBIT.APPLICATION], false) \
 				or f.get("has_received_paycheck", false)):
@@ -8712,7 +8726,7 @@ func _next_arc_id(
 			return "arc_invest_guidance"
 
 	# ── 김다은 아크 — 편의점 단골, 사랑 vs 야망 (슬로우번) ──
-	if t >= 12 and not f.get("arc_daeun_met", false):
+	if t >= 12 and not f.get("arc_daeun_met", false) and (not FULL_STORY_FLOW.is_full_run() or YEAR_ONE_FILM.first_meeting_due("daeun", t)):
 		return "arc_daeun_01_meet"
 	if t >= 34 and f.get("arc_daeun_met", false) \
 			and GameState.get_cast_affinity("daeun") >= 8 \
@@ -8828,7 +8842,8 @@ func _next_arc_id(
 		return "arc_father_06_confession"
 
 	# ══ 3구간: 여주인공 (턴 17+) ═══════════════════════
-	if t >= 17 and not f.get("arc_jiyeon_crash_seen", false):
+	if t >= 17 and not f.get("arc_jiyeon_crash_seen", false) \
+			and (not FULL_STORY_FLOW.is_full_run() or t >= maxi(YEAR_ONE_FILM.meeting_week("sangchul"), YEAR_ONE_FILM.meeting_week("daeun")) + 2):
 		return "arc_jiyeon_01_crash"
 	if f.get("arc_jiyeon_crash_seen", false) and not f.get("arc_jiyeon_store_seen", false) and t >= 34 \
 			and not (FULL_STORY_FLOW.is_full_run() and YEAR_ONE_FILM.read(YEAR_ONE_FILM.JIYEON)):

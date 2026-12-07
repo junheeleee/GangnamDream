@@ -3,8 +3,8 @@ extends RefCounted
 ##
 ## C6 (2026-11-24): the full story exposed zero gambling-category events, and the
 ## W76 Jeongseon invitation ("같이 가겠습니다" -> casino_club_introduced) had no
-## reader. The existing racetrack mentor still opens the door (tempted + 1M won,
-## W12+) and the first visit opens the real racetrack minigame. After that, on
+## reader. A visit to the track or a later encounter at the convenience store
+## leads to the mentor. The track itself is available from the activities menu. After that, on
 ## free weeks, the authored racetrack, Jeongseon and hold'em scenes follow in
 ## ledger order, each behind the fact that makes it possible (visited the track,
 ## met the mentor, went to Jeongseon, entered Sangchul's network). Their choices
