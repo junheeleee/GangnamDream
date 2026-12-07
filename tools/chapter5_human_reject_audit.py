@@ -171,7 +171,7 @@ ECONOMIC_HOUSING_FUNCTION_SHA256 = {
     # The entire function, including every economic calculation, stays pinned.
     "apply_monthly_pressure":
         # 51006d2 also observes the settled cash for the next month’s credit grade.
-        "801060a7c5f37c4c6596d5c079ee265bfa132019c265089bb250c54368a660db",
+        "f38dd7fbe854089bdd7a875eeac3db1a377816730664b5ab0e658d9ccb501413",
 }
 
 EXPECTED_INSTANT_LEGEND_SHA256 = (
