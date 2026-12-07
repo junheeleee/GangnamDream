@@ -818,6 +818,7 @@ CURRENT_CONTRACT_TEXT_PINS = (
     # ORDER-842: first cash and the first meeting at the counter.
     (39483, "e0ce8e166e7bbc9c7f737dd04a217a1c50de95b3e6e6fc7156d09af01f9ef5a6"),
     (39548, "b06ac17e7a35248bb2259b52ba5367e54c69c497f1ab4d262d61ca00a2885eed"),
+    (39532, "d99b2a57ab4b8faf84a475c180123c0fd67f7da382df44ce21839f5119035b75"),
 )
 CURRENT_CONTRACT_EVENT_SEMANTICS_SHA256 = "4fc2e77e2bcf93327d9848dd37dfaafd676ac213530518edd40a6cee80105c0c"
 # Keep the pre-829 presentation transitions explicit instead of blessing an
@@ -846,6 +847,7 @@ CURRENT_CONTRACT_EVENT_SEMANTICS_PINS = (
     ("2026-12-05 new cheapest notebook", "ffa070d1f86d9a225bd96fadc13674119a77aeb0d8ae7ef51432b0499eb452a3"),
     ("ORDER-842 first cash and first meeting", "3c850534ddc28049b3a157da405101108c24486a15cecee4527a7a7b6b6a4342"),
     ("W8 shift or rest", "24795488d5f0ca89f7293b3d202860c7dd53b7e462f89af5f660c9b96af23b84"),
+    ("W6 optional feed exit", "e299620c379e9ff1d53fc6907f2feac1009ce9935e8c5ef8f46b1766ec1869d4"),
 )
 CURRENT_CONTRACT_PAIR_PINS = (
     (
@@ -1522,8 +1524,8 @@ def current_source_contract_self_test() -> tuple[list[str], int]:
           == set(CURRENT_CONTRACT_SOURCE_FIELDS) | {"event_text_count"}, "only approved source expectation fields")
     check(len(compare_contract(manifest["source_contract"], observed)) == 6,
           "generic comparator stays exact")
-    check(len(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS) == 19
-          and len(CURRENT_CONTRACT_TEXT_PINS) == 15
+    check(len(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS) == 20
+          and len(CURRENT_CONTRACT_TEXT_PINS) == 16
           and len(CURRENT_CONTRACT_PAIR_PINS) == 5,
           "reviewed pin histories stay explicit")
 
@@ -1593,6 +1595,15 @@ def current_source_contract_self_test() -> tuple[list[str], int]:
     crash_id, reunion_id = "arc_jiyeon_01_crash", "arc_jiyeon_02_store"
     stop, sedan = "sinchon_bus_stop_after_rain_night", "sinchon_bus_stop_sedan_night"
     previous_events = copy.deepcopy(runtime["events"])
+    prior_like = previous_events["arc_intro_03_sns"]["choices"][2]
+    prior_like["text"] = "끝까지 봤다. 좋아요도 눌렀다"
+    prior_like["result_text"] = "끝까지 보고 좋아요도 눌렀다. 숫자가 하나 늘어난 뒤에도 {name}은 화면을 끄지 못했다."
+    before_feed = sha_rows(
+        f"{eid}\0{runtime['owners'][eid]}\0{json.dumps(previous_events[eid], ensure_ascii=False, separators=(',', ':'))}"
+        for eid in runtime["event_ids"]
+    )
+    check(before_feed == dict(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS)["W8 shift or rest"],
+          "only the like label and result change when players can leave the feed early")
     prior_shift = previous_events["arc_temptation_clean"]
     prior_shift["choices"].pop()
     prior_shift["choices"][0]["text"] = '접속 기기와 이체 한도를 확인하고, 남은 야간 자리를 받는다'

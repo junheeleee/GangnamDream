@@ -7,6 +7,8 @@ var _index := 0
 var _photo := TextureRect.new()
 var _screen := VBoxContainer.new()
 var _position := Label.new()
+var _next: Button
+const PHONE := preload("res://scenes/ui/DecisionPhone.gd")
 var _hold := 0.0
 var _holding := false
 var _done := false
@@ -52,16 +54,39 @@ func _ready() -> void:
 	_position.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_position.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_screen.add_child(_position)
-	call_deferred("grab_focus")
+	if params.get("can_put_down", false):
+		var actions := HBoxContainer.new()
+		add_child(actions)
+		actions.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+		actions.offset_top = -70
+		actions.offset_bottom = -18
+		actions.alignment = BoxContainer.ALIGNMENT_CENTER
+		_next = Button.new()
+		_next.custom_minimum_size = Vector2(180, 44)
+		actions.add_child(_next)
+		_next.pressed.connect(_page.bind(1))
+		var stop := Button.new()
+		actions.add_child(stop)
+		stop.custom_minimum_size = Vector2(180, 44)
+		stop.text = PHONE.line("put_down")
+		stop.pressed.connect(auto_complete)
+		_next.call_deferred("grab_focus")
+	else:
+		call_deferred("grab_focus")
 	_refresh()
 
 
 func _refresh() -> void:
 	_photo.texture = load(params.images[_index])
+	if is_instance_valid(_next):
+		_next.text = PHONE.line("last_post" if _index == params.images.size() - 1 else "next_post")
 	if params.get("delete", false):
 		_position.text = "●".repeat(clampi(int(_hold * 5.0), 0, 5)) + "○".repeat(5 - clampi(int(_hold * 5.0), 0, 5))
 	else:
 		_position.text = "%d / %d" % [_index + 1, params.images.size()]
+		if is_instance_valid(_next):
+			_position.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			_position.text = PHONE.line("post%d" % (_index + 1)) + "\n" + _position.text
 
 
 func _process(delta: float) -> void:
@@ -94,6 +119,11 @@ func _press(pressed: bool) -> void:
 	elif pressed:
 		_page(1)
 
+
+func _input(event: InputEvent) -> void:
+	if not _done and params.get("can_put_down", false) and event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		auto_complete()
 
 func _gui_input(event: InputEvent) -> void:
 	if _done:

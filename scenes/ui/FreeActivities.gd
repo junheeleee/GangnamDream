@@ -20,6 +20,9 @@ const TABLES := {
 	"dai_sai_table": preload("res://scenes/DaiSaiTable.gd"),
 }
 
+const PHONE := preload("res://scenes/ui/DecisionPhone.gd")
+var shift_source := ""
+var departure: PanelContainer
 var menu: ColorRect
 var session: Control
 var buttons := {}
@@ -86,6 +89,53 @@ func _ready() -> void:
 func _visit(key: String) -> void:
 	if is_instance_valid(session) or not menu.visible or not GAMES.has(key):
 		return
+	if key == "casino" and not shift_source.is_empty() and int(GameState.flags.get("casino_shift_travel_week", -1)) != GameState.turn:
+		_offer_departure()
+		return
+	_open_venue(key)
+
+func _offer_departure() -> void:
+	menu.hide()
+	departure = PanelContainer.new()
+	add_child(departure)
+	departure.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	departure.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	departure.grow_vertical = Control.GROW_DIRECTION_BOTH
+	UIStyle.beat_panel(departure, Color(UIStyle.C_BG_PANEL), Vector4(24, 20, 24, 20))
+	var box := VBoxContainer.new()
+	departure.add_child(box)
+	box.custom_minimum_size.x = 420
+	UIStyle.apply_notice_spacing(box, 12)
+	var warning := "cart_bus" if shift_source == PHONE.TABLE else ("first_shift" if shift_source == PHONE.OFFER else "next_shift")
+	box.add_child(UIStyle.make_wrap_label(PHONE.line(warning), 22, UIStyle.C_TEXT_PRIMARY))
+	for go: bool in [false, true]:
+		var button := Button.new()
+		button.name = "Depart" if go else "Stay"
+		button.text = PHONE.line("depart" if go else "stay")
+		button.custom_minimum_size.y = 46
+		box.add_child(button)
+		button.pressed.connect(_answer_departure.bind(go))
+		if not go:
+			button.grab_focus()
+
+func _answer_departure(go: bool) -> void:
+	if not is_instance_valid(departure) or departure.is_queued_for_deletion():
+		return
+	departure.hide()
+	departure.queue_free()
+	departure = null
+	if not go:
+		menu.show()
+		buttons.casino.grab_focus()
+		return
+	GameState.flags["casino_shift_travel_week"] = GameState.turn
+	if shift_source == PHONE.TABLE:
+		GameState.flags["casino_cart_missed_week"] = GameState.turn
+	else:
+		GameState.modify_stat("health", -2)
+	_open_venue("casino")
+
+func _open_venue(key: String) -> void:
 	menu.hide()
 	var area := Control.new()
 	add_child(area)
@@ -157,7 +207,10 @@ func _leave() -> void:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if menu.visible and event.is_action_pressed("ui_cancel"):
+	if is_instance_valid(departure) and event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		_answer_departure(false)
+	elif menu.visible and event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		_leave()
 

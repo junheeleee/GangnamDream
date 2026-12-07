@@ -97,6 +97,15 @@ func _check_crisis() -> void:
 	_expect(TIDE.take_crisis_scene(flags, 50, 30, _always) == "", "a crisis scene played with no crisis")
 	TIDE.queue_crisis(flags, 50)
 	_expect(TIDE.take_crisis_scene(flags, 49, 30, _always) == "", "a crisis scene played before its week")
+	for previous_choice in [0, 1]:
+		var october := {}
+		TIDE.queue_crisis(october, 37)
+		var read := [{"turn": 37, "event_id": "health_sleep_debt", "choice_index": previous_choice}]
+		var expected := "health_exercise_choice" if previous_choice == 0 else "health_checkup_reminder"
+		_expect(TIDE.take_crisis_scene(october, 38, 60, _always, {}, read) == expected,
+				"the crisis must read last week's sleep decision")
+		_expect(TIDE.take_crisis_scene(october, 38, 60, _always, {}, read).is_empty(),
+				"the same crisis cannot open its response twice")
 	var first := TIDE.take_crisis_scene(flags, 50, 30, _always)
 	_expect(first == "health_burnout_signal" and TIDE.take_crisis_scene(flags, 51, 30, _always) == "",
 		"one crisis did not bring exactly one scene: %s" % first)

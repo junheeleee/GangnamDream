@@ -155,6 +155,7 @@
         "res://assets/interaction/feed_honeymoon.jpg",
         "res://assets/interaction/feed_car.jpg"
       ],
+      "can_put_down": true,
       "delete": false
     },
     "echo_of": null,

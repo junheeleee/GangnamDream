@@ -109464,12 +109464,12 @@
         "target_sha256": "b93736f2c02839061edf3311888f66aab0c79e410fbfa874a24d63f751316c07"
       },
       "events:arc_intro_03_sns:/choices/2/result_text": {
-        "source_sha256": "0b894bca6f9e770fe66cfc8c1de0c17669ee22e36c1aa0c2419b9c24f9482905",
-        "target_sha256": "dea8b2e6c10a3e49643df1f2160ec9cb910ec2694ca1d9909baac7e91a382442"
+        "source_sha256": "8f63e30df8322b72db899d2c67f6a3a029a940c8c4c4345f4e7dba2a1602b9b0",
+        "target_sha256": "f04d0909c690ea031b16491aff2d6ab9d8e19b2d5b751980b996341ac8c41184"
       },
       "events:arc_intro_03_sns:/choices/2/text": {
-        "source_sha256": "7c299f53d8b15e003ceb94e81551b3f8bd88998ca136483cf43df758aff8f5fb",
-        "target_sha256": "a3a4ab09ba9677869ed5695f098be933b201f0299ff63ec16d71f97c2a6495a1"
+        "source_sha256": "656dcf366cef794ca2335c633538f371fc33995c06e91d04194e69470ab6ab9a",
+        "target_sha256": "99902cf3259e8ba56dbd86323c2be6357d8fe3e447a412e281a867f2097569af"
       },
       "events:arc_intro_03_sns:/description": {
         "source_sha256": "c84885e6594571c53083a1a0dd94df03d8f1257e1aa365a3e3b54eb40487f7b5",
@@ -116778,6 +116778,14 @@
       "events:arc_jiyeon_03_offer:/description_if_known/jiyeon_kept_cafe_appointment": {
         "source_sha256": "b4b37114ca0359e01a51973a33474d9c7ff9573adbc6e794ff6125276540d7b0",
         "target_sha256": "c21b08320ae295e50cf0f070182a62812a1c3149517bef62329b9c65ffd87a31"
+      },
+      "events:callback_accepted_job_grind_echo:/choices/2/result_text": {
+        "source_sha256": "b968477e375edfb6f551907e9a732e7be4d1958ebb575b9ef81d956288099b67",
+        "target_sha256": "4beaa6e30ade73f42c1f1fd51a6ddd01b73695d7fc03517ad552fd59aa548ad7"
+      },
+      "events:callback_accepted_job_grind_echo:/choices/2/text": {
+        "source_sha256": "8b238f1da207c36cefbbf7ea5cd89670f86c9bd50a8c0276a96a299be8470561",
+        "target_sha256": "d60a161242c37aa5b4c24c4ca6facd8f8d1d9f0fc481454058f11fb4c230e3f6"
       }
     },
     "zh-CN": {
@@ -163910,12 +163918,12 @@
         "target_sha256": "6ca2fd727a9d5193df1ce6435089de817de3cd254cc1041516d1d72c43445a40"
       },
       "events:arc_intro_03_sns:/choices/2/result_text": {
-        "source_sha256": "0b894bca6f9e770fe66cfc8c1de0c17669ee22e36c1aa0c2419b9c24f9482905",
-        "target_sha256": "8f58686d1418b90864f6d2e68ef0189de6bd80310f4140fdfef0ff386312be34"
+        "source_sha256": "8f63e30df8322b72db899d2c67f6a3a029a940c8c4c4345f4e7dba2a1602b9b0",
+        "target_sha256": "8bd40a6814006526df1cc6f7b59c1dc1486e0cd94f3afbfc531689de8042e46b"
       },
       "events:arc_intro_03_sns:/choices/2/text": {
-        "source_sha256": "7c299f53d8b15e003ceb94e81551b3f8bd88998ca136483cf43df758aff8f5fb",
-        "target_sha256": "50f6c3d5c20c022a94ad7806c770f9a1891c9314e0c2777600d3db79a33c3d7b"
+        "source_sha256": "656dcf366cef794ca2335c633538f371fc33995c06e91d04194e69470ab6ab9a",
+        "target_sha256": "f7114065296e3bfeae3dd9ee4d4bc28684685693f3ae3563e2ba13d8395763c8"
       },
       "events:arc_intro_03_sns:/description": {
         "source_sha256": "c84885e6594571c53083a1a0dd94df03d8f1257e1aa365a3e3b54eb40487f7b5",
@@ -177876,6 +177884,14 @@
       "events:arc_jiyeon_03_offer:/description_if_known/jiyeon_kept_cafe_appointment": {
         "source_sha256": "b4b37114ca0359e01a51973a33474d9c7ff9573adbc6e794ff6125276540d7b0",
         "target_sha256": "f2e6cb67169da213653c9a337c9fe672398c915d077dec6801ce7a4b8f0eb95f"
+      },
+      "events:callback_accepted_job_grind_echo:/choices/2/result_text": {
+        "source_sha256": "b968477e375edfb6f551907e9a732e7be4d1958ebb575b9ef81d956288099b67",
+        "target_sha256": "d08867d1973e33592041fe76dde268cdf02058dc5379afb30b88ccc558118dd1"
+      },
+      "events:callback_accepted_job_grind_echo:/choices/2/text": {
+        "source_sha256": "8b238f1da207c36cefbbf7ea5cd89670f86c9bd50a8c0276a96a299be8470561",
+        "target_sha256": "e1dccd787ae05fbf4003da70431e7dad206bde75e71152b3616de575ac34da46"
       }
     },
     "zh-TW": {
@@ -225008,12 +225024,12 @@
         "target_sha256": "03c740c29e56d25d5af353dfbcc64ef8162a304640eb2b75202bf2a6cff1b6c6"
       },
       "events:arc_intro_03_sns:/choices/2/result_text": {
-        "source_sha256": "0b894bca6f9e770fe66cfc8c1de0c17669ee22e36c1aa0c2419b9c24f9482905",
-        "target_sha256": "8b4919eba577077fdf47ad95bf1733ce8739c1e0a53221e0fbf3e8cd8233d982"
+        "source_sha256": "8f63e30df8322b72db899d2c67f6a3a029a940c8c4c4345f4e7dba2a1602b9b0",
+        "target_sha256": "201642ee5064034d35a771979b77172ab035f958a568f10299bf799ca0bbac07"
       },
       "events:arc_intro_03_sns:/choices/2/text": {
-        "source_sha256": "7c299f53d8b15e003ceb94e81551b3f8bd88998ca136483cf43df758aff8f5fb",
-        "target_sha256": "4bfabe6c569a04e61a970b0fcb77b550c210db42383db02a830a884542071ae7"
+        "source_sha256": "656dcf366cef794ca2335c633538f371fc33995c06e91d04194e69470ab6ab9a",
+        "target_sha256": "d86ade8baddd890162b9fd2e5e543e2eb0ee3439af5221c8f0029e2ca7da26ff"
       },
       "events:arc_intro_03_sns:/description": {
         "source_sha256": "c84885e6594571c53083a1a0dd94df03d8f1257e1aa365a3e3b54eb40487f7b5",
@@ -238974,10 +238990,18 @@
       "events:arc_jiyeon_03_offer:/description_if_known/jiyeon_kept_cafe_appointment": {
         "source_sha256": "b4b37114ca0359e01a51973a33474d9c7ff9573adbc6e794ff6125276540d7b0",
         "target_sha256": "5864fa42e98b3ddf5d5d1c666b4e9245d950a785584dc95bc466f9c6aaa5ceb0"
+      },
+      "events:callback_accepted_job_grind_echo:/choices/2/result_text": {
+        "source_sha256": "b968477e375edfb6f551907e9a732e7be4d1958ebb575b9ef81d956288099b67",
+        "target_sha256": "9678fad57c7b964ad926cefbd80f399fe8ae4b8cf2a02d54a84adaf62a87fd9a"
+      },
+      "events:callback_accepted_job_grind_echo:/choices/2/text": {
+        "source_sha256": "8b238f1da207c36cefbbf7ea5cd89670f86c9bd50a8c0276a96a299be8470561",
+        "target_sha256": "9c36e0c3a484c01fd23b5258cdd1498250191310927ec84bcdb62b3d703b0ea5"
       }
     }
   },
-  "accepted_sha256": "df3e58287f44eb9462fc82309ecdf9f92aab133dc13465cf0943758488f9ecec",
+  "accepted_sha256": "28ca5420a1a3f2826cd1ff5ee9785e32f036bbee8a77f2271a89aaa4f518c102",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {

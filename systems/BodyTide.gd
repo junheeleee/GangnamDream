@@ -122,7 +122,7 @@ static func queue_crisis(flags: Dictionary, turn: int) -> void:
 ## The crisis scene for this free week ("" for none) and records it. Only scenes
 ## that fit `health` now are considered (a `below_health` scene needs less).
 static func take_crisis_scene(flags: Dictionary, turn: int, health: int,
-		event_exists: Callable, data: Dictionary = {}) -> String:
+		event_exists: Callable, data: Dictionary = {}, event_log: Array = []) -> String:
 	var source: Dictionary = data if not data.is_empty() else ledger()
 	var state := _state(flags)
 	var crisis := int(state.get("crisis", 0))
@@ -138,6 +138,12 @@ static func take_crisis_scene(flags: Dictionary, turn: int, health: int,
 		var event_id := str(row.get("event_id", ""))
 		if row.has("below_health") and health >= int(row["below_health"]):
 			continue
+		# A band warning may already have played the same scene ahead of this crisis.
+		if event_id == "health_sleep_debt":
+			for entry in event_log:
+				if int(entry.get("turn", -1)) == turn - 1 and entry.get("event_id") == event_id:
+					event_id = "health_exercise_choice" if int(entry.get("choice_index", -1)) == 0 else "health_checkup_reminder"
+					break
 		if not bool(event_exists.call(event_id)):
 			continue
 		if not used.has(event_id):

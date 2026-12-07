@@ -7127,6 +7127,11 @@ func _begin_month_story_and_render():
 		if body_id != "":
 			_go_story_mode([body_id])
 			return
+		if not preload("res://scenes/ui/DecisionPhone.gd").overlapping_evening().is_empty():
+			var booked_evening := YEAR_ONE_FILM.october_return()
+			if not booked_evening.is_empty():
+				_go_story_mode([booked_evening])
+				return
 		# 월초 건강 위기가 온 런은 다음 빈 주에 그 몸에 답하는 장면 하나(836 B2).
 		var crisis_id := _full_story_body_crisis_scene_id()
 		if crisis_id != "":
@@ -7379,7 +7384,7 @@ func _full_story_body_crisis_scene_id() -> String:
 		int(GameState.turn),
 		int(GameState.health),
 		func(event_id: String) -> bool:
-			return not DataRegistry.find_event(event_id).is_empty())
+			return not DataRegistry.find_event(event_id).is_empty(), {}, GameState.event_log)
 
 
 func _full_story_apply_body_tide(expected_turn: int) -> void:

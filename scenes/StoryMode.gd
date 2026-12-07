@@ -15,6 +15,9 @@ extends Control
 const DEMO_CORE_LOOP_V2 := preload("res://systems/DemoCoreLoopV2.gd")
 const RHYTHM_RECALL := preload("res://systems/RhythmRecall.gd")
 const STORY_CASH_SLIP := preload("res://scenes/ui/StoryCashSlip.gd")
+const DECISION_PHONE := preload("res://scenes/ui/DecisionPhone.gd")
+var _decision_phone: Control
+
 const FREE_ACTIVITIES := preload("res://scenes/ui/FreeActivities.gd")
 const FULL_STORY_FLOW := preload("res://systems/FullStoryFlow.gd")
 const CHAPTER5_CAUSAL_ROUTE := preload("res://systems/Chapter5CausalRoute.gd")
@@ -1382,6 +1385,11 @@ func _open_free_activities() -> void:
 	_pause_story_countdown_for_settings()
 	_reset_advance_hold()
 	_activities = FREE_ACTIVITIES.new()
+	var scene_id := str(_current.get("id", ""))
+	if DECISION_PHONE.shift_at_dawn(scene_id, _pending_result_choice_index, _pending_after_result) and _story_source_paragraph_index(_para_index) == 0:
+		_activities.shift_source = scene_id
+	elif scene_id == DECISION_PHONE.TABLE and not _pending_after_result and not DECISION_PHONE.overlapping_evening().is_empty():
+		_activities.shift_source = scene_id
 	_activities.visit_finished.connect(_save_free_visit)
 	_activities.returned.connect(_return_from_free_activities)
 	add_child(_activities)
@@ -1396,6 +1404,12 @@ func _return_from_free_activities() -> void:
 	_activities = null
 	_resume_story_countdown_after_settings()
 	_refresh_hud()
+	if _current.get("id") == DECISION_PHONE.TABLE and _showing_choices and DECISION_PHONE.missed_table():
+		for old in _choice_box.get_children():
+			_choice_box.remove_child(old)
+			old.queue_free()
+		_show_choices()
+		_activity_previous_focus = null
 	if is_instance_valid(_activity_previous_focus) and _activity_previous_focus.is_visible_in_tree():
 		_activity_previous_focus.call_deferred("grab_focus")
 	_activity_previous_focus = null
@@ -3894,6 +3908,22 @@ func _w19_reunion_prose_pages(prose: String) -> Dictionary:
 	data["result_location_cut_page"] = (data["source_indices"] as Array).find(arrival_source)
 	return data
 
+func _decision_result(id: String, idx: int, source: String) -> String:
+	if id == DECISION_PHONE.TABLE and not _read_only_replay:
+		var booked := not DECISION_PHONE.overlapping_evening().is_empty()
+		if idx == 1:
+			var answer := _quoted_reply(_current.choices[idx])
+			if not answer.is_empty():
+				if booked:
+					return answer + "\n\n" + DECISION_PHONE.line("cart_bus_missed" if DECISION_PHONE.missed_table() else "cart_kept")
+				var after_reply := source.find(answer)
+				if after_reply >= 0:
+					var supper := source.substr(after_reply + answer.length() + 1).strip_edges()
+					return answer + "\n\n" + supper
+		elif booked:
+			return source + "\n\n" + DECISION_PHONE.line("cart_missed")
+	return source
+
 func _localized_result_page_data(choice_index: int) -> Dictionary:
 	var choices: Array = _current.get("choices", [])
 	if choice_index < 0 or choice_index >= choices.size():
@@ -3901,7 +3931,7 @@ func _localized_result_page_data(choice_index: int) -> Dictionary:
 			"pages": _paragraphs.duplicate(),
 			"source_indices": _paragraph_source_indices.duplicate(),
 		}
-	var raw := str((choices[choice_index] as Dictionary).get("result_text", ""))
+	var raw := _decision_result(str(_current.get("id", "")), choice_index, str((choices[choice_index] as Dictionary).get("result_text", "")))
 	var event_id := str(_current.get("id", ""))
 	if not _has_result_location_cut(event_id, choice_index):
 		return _story_page_data(_fmt(raw))
@@ -4356,6 +4386,8 @@ func _restore_localized_story_text(
 	_sync_wedding_lights_out(true)
 
 func _refresh_story_choice_language() -> void:
+	if _showing_choices and is_instance_valid(_decision_phone):
+		_present_decision_phone()
 	if not is_instance_valid(_choice_box):
 		return
 	var choices: Array = _current.get("choices", [])
@@ -5829,6 +5861,8 @@ func _resolved_story_description(event: Dictionary) -> String:
 					_tr("지난 선택", "An earlier choice"), memory_text]
 	if not _read_only_replay:
 		desc_raw = preload("res://systems/YearOneReadings.gd").with_departure(event_id, desc_raw)
+	if not _read_only_replay and FULL_STORY_FLOW.is_full_run():
+		desc_raw = DECISION_PHONE.scene_opening(event_id, desc_raw)
 	var desc := _fmt(_full_story_meeting_description(event_id, desc_raw))
 	# The schema does not store a current-run action echo. Gallery roots are
 	# authored without one, so a later run must not invent a new preface.
@@ -6494,6 +6528,7 @@ func _render_current():
 		_current_transition_mode))
 	_reset_scene_direction()
 	_prepare_scene_direction()
+	_clear_decision_phone()
 	_current_presentation = {}
 	_portrait_remote_inset = false
 	if is_instance_valid(_communication_badge):
@@ -6848,8 +6883,17 @@ func _is_w192_door_result() -> bool:
 
 func _apply_authored_result_location(play_cut_cue: bool = false) -> void:
 	_sync_story_cash_slip(_story_source_paragraph_index(_para_index))
+	if not _read_only_replay and _pending_after_result and _current.get("id") == DECISION_PHONE.TABLE and _pending_result_choice_index == 1:
+		_text_panel.visible = _para_index != 0
+		if _para_index == 0:
+			var declined: Dictionary = _current.choices[1]
+			_present_decision_phone(str(declined.text), _quoted_reply(declined))
+		else:
+			_clear_decision_phone()
 	var background_id := _w8_result_background_for_page(_para_index)
 	var event_id := str(_current.get("id", ""))
+	if _pending_after_result and event_id == DECISION_PHONE.TABLE and _pending_result_choice_index == 1 and _story_source_paragraph_index(_para_index) > 0 and not DECISION_PHONE.overlapping_evening().is_empty():
+		background_id = DECISION_PHONE.cart_location()
 	var page_locations: Array = []
 	if _pending_after_result:
 		var choices: Array = _current.get("choices", [])
@@ -8271,7 +8315,42 @@ func _set_portrait_choice_focus(choices_visible: bool) -> void:
 	tw.tween_property(_portrait_frame, "offset_left", _portrait_base_left() + target_shift, 0.22).set_trans(Tween.TRANS_SINE)
 	tw.tween_property(_portrait_frame, "offset_right", _portrait_base_right() + target_shift, 0.22).set_trans(Tween.TRANS_SINE)
 
+func _clear_decision_phone() -> void:
+	if is_instance_valid(_decision_phone):
+		_decision_phone.hide()
+		_decision_phone.queue_free()
+		_decision_phone = null
+	_choice_box.anchor_left = 0.08
+	_choice_box.anchor_right = 0.74
+	_choice_box.anchor_bottom = 1.0
+	_choice_box.offset_bottom = -48
+
+func _present_decision_phone(reply := "", answer := "") -> void:
+	var id := str(_current.get("id", ""))
+	var wallet := ""
+	if id in PORTFOLIO_HABITS and not _read_only_replay and GameState.turn in range(37, 41):
+		wallet = preload("res://scenes/TradingFloor.gd").october_wallet()
+	if wallet.is_empty() and id not in [DECISION_PHONE.TABLE, W4_TEMPTATION]:
+		return
+	_clear_decision_phone()
+	_decision_phone = DECISION_PHONE.new()
+	_decision_phone.name = "DecisionPhone"
+	add_child(_decision_phone)
+	move_child(_decision_phone, _choice_box.get_index())
+	if not wallet.is_empty():
+		_decision_phone.display_wallet(wallet)
+		return
+	_decision_phone.display(id, DECISION_PHONE.overlapping_evening() if not _read_only_replay else "", reply, answer)
+	if id == DECISION_PHONE.TABLE and reply.is_empty():
+		_choice_box.anchor_left = 0.335
+		_choice_box.anchor_right = 0.665
+		_choice_box.anchor_bottom = 0.905
+		_choice_box.offset_bottom = -8
+
 func _set_choice_dock_active(active: bool) -> void:
+	_clear_decision_phone()
+	if active:
+		_present_decision_phone()
 	_set_living_background_blur(active)
 	if active:
 		_name_panel_visible_before_choices = is_instance_valid(_name_panel) and _name_panel.visible
@@ -10070,6 +10149,10 @@ func _stop_story_choice_countdown() -> void:
 ## 선택지 노출 게이트 — requires_item 보유 시에만 표시(유물 제시 메커니즘).
 ## 향후 requires_flag/requires_not_flag 확장 여지. 없으면 항상 표시.
 func _choice_visible(ch: Dictionary, choice_index: int = -1) -> bool:
+	if not _read_only_replay and _current.get("id") == DECISION_PHONE.TABLE and choice_index == 0 and DECISION_PHONE.missed_table():
+		return false
+	if ch.get("october_cart_appointment", false) and not _read_only_replay:
+		return DECISION_PHONE.can_book_cart()
 	if _read_only_replay:
 		if _first_bill_replay_event_active():
 			if bool(ch.get("opportunity_unavailable_fallback", false)):
@@ -10536,7 +10619,7 @@ func _on_choice(idx: int):
 		choice, current_event_id, idx)
 	if _read_only_replay and _first_bill_replay_fatal_choice:
 		_pending_follow_up = ""
-	var result: String = _fmt(str(choice.get("result_text", "")))
+	var result: String = _fmt(_decision_result(current_event_id, idx, str(choice.get("result_text", ""))))
 	var has_result_record: bool = not _read_only_replay \
 		and result != "" and _story_choice_has_visible_result(choice)
 

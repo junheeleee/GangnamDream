@@ -11,6 +11,10 @@
       {
         "text": "Hold the box so the clerk can reach in",
         "result_text": "The clerk reached under the fridge. When the can came out, {name} set down the box. The cardboard had a handprint on either side."
+      },
+      {
+        "text": "“Friday after next at seven? I can help you push the cart.”",
+        "result_text": "The clerk took a delivery slip off the fridge. “Come round to the back that evening.” {name} put it in his calendar. Friday, 19:00. Back door of the shop."
       }
     ]
   },

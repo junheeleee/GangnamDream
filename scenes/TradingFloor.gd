@@ -643,7 +643,7 @@ func _quote_change(aid: String) -> String:
 	var arrow := "▲" if change > 0 else "▼"
 	return "[color=%s]%s %+.1f%%[/color]" % [color, arrow, change]
 
-func _quote_price(amount: float) -> String:
+static func _quote_price(amount: float) -> String:
 	return LocaleManager.format_whole_won(roundi(amount))
 
 func _refresh() -> void:
@@ -939,9 +939,16 @@ static func _current_template(news_id: String) -> Dictionary:
 	return {}
 
 
+static func october_wallet() -> String:
+	return preload("res://scenes/ui/DecisionPhone.gd").line("portfolio") % [
+		_quote_price(GameState._weekly_commitment_portfolio_value()),
+		_quote_price(GameState.get_housing_expense())]
+
 ## Full story: ratio buttons only, spent against this session's orders.
 func _build_full_story_trade_controls(cash: float, qty: float, price: float) -> void:
 	var note := _tr("매수 수수료 0.3%  ·  매도 수수료 0.5%  ·  시세는 매월 갱신", "Buy fee 0.3%  ·  Sell fee 0.5%  ·  Prices update monthly")
+	if GameState.turn >= 37 and GameState.turn <= 40:
+		note = october_wallet() + "\n" + note
 	if int(GameState.mental) < 70:
 		note += _tr("\n손끝이 자꾸 엇나간다. 주문을 넣을 때마다 조금 비싸게 산 기분이 든다.",
 			"\nHis fingers keep slipping. Every order feels like it filled a little too high.")

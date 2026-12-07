@@ -40,5 +40,180 @@
     "ja": "エラー",
     "zh-CN": "错误",
     "zh-TW": "錯誤"
+  },
+  "decision.chair_invite": {
+    "ko": "19:10에 나가요. 옆자리 비워 둘까요?",
+    "en": "I leave at 19:10. Shall I save you the seat?",
+    "ja": "19:10に出ます。隣、空けておきましょうか。",
+    "zh-CN": "我19:10走。要给你留座吗？",
+    "zh-TW": "我19:10走。要幫你留位子嗎？"
+  },
+  "decision.evening_booking": {
+    "ko": "19:00 · 편의점 뒷문, 음료 손수레",
+    "en": "19:00 · Delivery cart, back of the shop",
+    "ja": "19:00・コンビニ裏口、飲料の台車",
+    "zh-CN": "19:00 · 便利店后门，饮料推车",
+    "zh-TW": "19:00 · 便利商店後門，飲料推車"
+  },
+  "decision.rent_memo": {
+    "ko": "월세 자동이체\n650,000원",
+    "en": "Rent · automatic debit\n650,000 won",
+    "ja": "家賃引き落とし\n650,000ウォン",
+    "zh-CN": "房租自动扣款\n650,000韩元",
+    "zh-TW": "房租自動扣款\n650,000韓元"
+  },
+  "decision.offer_sms": {
+    "ko": "02:12 · 모르는 번호\n통장과 체크카드 한 달. 오늘 200만원 드려요.",
+    "en": "02:12 · Unknown number\nYour bankbook and debit card for a month. 2 million won today.",
+    "ja": "02:12・不明な番号\n通帳とカードをひと月。今日200万ウォン払います。",
+    "zh-CN": "02:12 · 陌生号码\n存折和银行卡借一个月。今天给你200万韩元。",
+    "zh-TW": "02:12 · 陌生號碼\n存摺和金融卡借一個月。今天給你200萬韓元。"
+  },
+  "decision.put_down": {
+    "ko": "휴대폰 내려놓기",
+    "en": "Put the phone down",
+    "ja": "スマホを置く",
+    "zh-CN": "放下手机",
+    "zh-TW": "放下手機"
+  },
+  "decision.next_post": {
+    "ko": "다음 게시물",
+    "en": "Next post",
+    "ja": "次の投稿",
+    "zh-CN": "下一条",
+    "zh-TW": "下一則貼文"
+  },
+  "decision.last_post": {
+    "ko": "피드 닫기",
+    "en": "Close feed",
+    "ja": "フィードを閉じる",
+    "zh-CN": "关闭动态",
+    "zh-TW": "關閉動態"
+  },
+  "decision.first_shift": {
+    "ko": "04:20 상하차 집합. 지금 정선을 다녀오면 눈 붙일 시간이 줄어든다.",
+    "en": "Loading shift at 04:20. A trip to Jeongseon will cut into sleep.",
+    "ja": "荷役の集合は04:20。今から旌善に往復すると眠る時間が減る。",
+    "zh-CN": "04:20集合装卸。现在去一趟旌善，就少睡一会儿。",
+    "zh-TW": "04:20集合搬貨。現在去一趟旌善，就少睡一會兒。"
+  },
+  "decision.next_shift": {
+    "ko": "반장이 보낸 집합 장소가 화면에 남았다. 정선을 다녀오면 첫차 전에 쉴 시간이 줄어든다.",
+    "en": "The foreman sent the pickup point. Jeongseon leaves less time to rest before the first bus.",
+    "ja": "班長から集合場所が届いた。旌善に行けば始発前に休める時間が減る。",
+    "zh-CN": "领班发来了集合地点。去了旌善，赶首班车前就少了休息的时间。",
+    "zh-TW": "領班傳來集合地點。去了旌善，趕首班車前就少了休息的時間。"
+  },
+  "decision.depart": {
+    "ko": "정선행 버스를 탄다",
+    "en": "Take the bus to Jeongseon",
+    "ja": "旌善行きのバスに乗る",
+    "zh-CN": "坐车去旌善",
+    "zh-TW": "搭車去旌善"
+  },
+  "decision.stay": {
+    "ko": "버스를 보내고 돌아선다",
+    "en": "Let the bus go",
+    "ja": "バスを見送る",
+    "zh-CN": "目送车离开",
+    "zh-TW": "目送車子離開"
+  },
+  "decision.rested": {
+    "ko": "알람이 울리기 전에 눈이 떠졌다. 운동화를 꺼내 현관에 놓았다.",
+    "en": "He woke before the alarm and put his trainers by the door.",
+    "ja": "目覚ましが鳴る前に目が覚めた。玄関に運動靴を出した。",
+    "zh-CN": "闹钟还没响他就醒了，把运动鞋放到门口。",
+    "zh-TW": "鬧鐘還沒響他就醒了，把運動鞋放到門口。"
+  },
+  "decision.strained": {
+    "ko": "커피 두 잔을 비운 밤부터 눈 밑이 떨렸다. 휴대폰에 검진 안내가 와 있었다.",
+    "en": "His eyelid had been twitching since that two-coffee night. A checkup reminder lit up his phone.",
+    "ja": "コーヒーを二杯空けた夜から、まぶたがぴくつく。スマホに健診の案内が届いていた。",
+    "zh-CN": "从喝了两杯咖啡的那晚起，眼皮就一直跳。手机上有条体检通知。",
+    "zh-TW": "從喝了兩杯咖啡的那晚起，眼皮就一直跳。手機上有則健檢通知。"
+  },
+  "decision.portfolio": {
+    "ko": "보유 평가 %s  ·  다음 월세 %s",
+    "en": "Holdings %s  ·  Next rent %s",
+    "ja": "保有資産 %s ・ 次の家賃 %s",
+    "zh-CN": "持仓市值 %s · 下次房租 %s",
+    "zh-TW": "持股市值 %s · 下次房租 %s"
+  },
+  "decision.journey_echo": {
+    "ko": "첫차 유리창에 이마를 댔다. 정선에서 돌아온 뒤 눈을 붙일 틈이 없었다.",
+    "en": "He rested his forehead against the first bus window. There had been no time to sleep after Jeongseon.",
+    "ja": "始発の窓に額をつけた。旌善から戻って、眠る暇がなかった。",
+    "zh-CN": "他把额头靠在首班车的车窗上。从旌善回来后一直没合眼。",
+    "zh-TW": "他把額頭靠在首班車的車窗上。從旌善回來後一直沒闔眼。"
+  },
+  "decision.sns_open": {
+    "ko": "새벽 두 시. 벽지에 번진 얼룩을 보다가 휴대폰을 켰다.",
+    "en": "Two in the morning. He looked at the stain spreading across the wallpaper, then unlocked his phone.",
+    "ja": "午前二時。壁紙に広がる染みを見て、スマホをつけた。",
+    "zh-CN": "凌晨两点。他看了一会儿墙纸上的水渍，打开手机。",
+    "zh-TW": "凌晨兩點。他看了一會兒壁紙上的水漬，打開手機。"
+  },
+  "decision.post1": {
+    "ko": "박민호 · 열 해 만에 내 집",
+    "en": "Minho · My own place after ten years",
+    "ja": "ミノ・十年待ったマイホーム",
+    "zh-CN": "敏浩 · 等了十年的家",
+    "zh-TW": "敏浩 · 等了十年的家"
+  },
+  "decision.post2": {
+    "ko": "이수현 · 몰디브에서 둘이",
+    "en": "Suhyeon · Just us in the Maldives",
+    "ja": "スヒョン・モルディブで二人",
+    "zh-CN": "秀贤 · 两个人的马尔代夫",
+    "zh-TW": "秀賢 · 兩個人的馬爾地夫"
+  },
+  "decision.post3": {
+    "ko": "김정훈 · 오늘 받은 키",
+    "en": "Jeonghun · Picked up the keys today",
+    "ja": "ジョンフン・今日受け取った鍵",
+    "zh-CN": "正勋 · 今天拿到的车钥匙",
+    "zh-TW": "正勳 · 今天拿到的車鑰匙"
+  },
+  "decision.cart_missed": {
+    "ko": "커피가 나올 때 편의점에 전화했다. “먼저 내릴게요.” 수화기 너머로 손수레 바퀴가 덜컹거렸다.",
+    "en": "When the coffee came he called the shop. “I’ll unload it.” The wheels clattered down the line.",
+    "ja": "コーヒーが届くと、店に電話した。「先に降ろしますね」。受話器の向こうで台車が鳴った。",
+    "zh-CN": "咖啡端上来时，他给店里打了电话。“我先卸了。”听筒里响起推车的辘辘声。",
+    "zh-TW": "咖啡端上來時，他打給店裡。「我先卸了。」電話那頭傳來推車的輪聲。"
+  },
+  "decision.cart_kept": {
+    "ko": "지연에게 답장을 보내고 편의점 뒷문으로 갔다. 직원이 손수레 앞을 들었다. {name}은 뒤에서 두 손으로 밀었다.",
+    "en": "After replying to Jiyeon, he went to the back of the shop. The clerk lifted the front of the cart. {name} pushed from behind with both hands.",
+    "ja": "ジヨンに返信してコンビニの裏口に向かった。店員が台車の前を持ち上げた。{name}は後ろから両手で押した。",
+    "zh-CN": "给智妍回完消息，他去了便利店后门。店员抬起推车前端，{name}从后面用双手推。",
+    "zh-TW": "回完智妍的訊息，他去了便利商店後門。店員抬起推車前端，{name}從後面用雙手推。"
+  },
+  "decision.cart_bus": {
+    "ko": "19:00 편의점 뒷문, 19:10 지연의 출발. 지금 버스를 타면 두 곳 모두 늦는다.",
+    "en": "The shop at 19:00. Jiyeon leaves at 19:10. Taking this bus means missing both.",
+    "ja": "19:00にコンビニ裏口。ジヨンは19:10に出る。今バスに乗ればどちらにも間に合わない。",
+    "zh-CN": "19:00便利店后门，智妍19:10离开。现在上车，两边都赶不上。",
+    "zh-TW": "19:00便利商店後門，智妍19:10離開。現在搭車，兩邊都趕不上。"
+  },
+  "decision.cart_bus_missed": {
+    "ko": "서울 터미널에서 지연의 답장을 읽었다. 편의점에서도 사진 한 장이 와 있었다. 빈 손수레가 이미 뒷문 안에 들어가 있었다.",
+    "en": "Back at the Seoul terminal he read Jiyeon’s reply. The shop had sent a photo too. The empty cart was already inside the back door.",
+    "ja": "ソウルのバスターミナルでジヨンの返信を読んだ。店からも写真が来ていた。空の台車はもう裏口の中だった。",
+    "zh-CN": "回到首尔客运站，他读了智妍的回复。店里也发来一张照片，空推车已经收进后门了。",
+    "zh-TW": "回到首爾客運站，他讀了智妍的回覆。店裡也傳來一張照片，空推車已經收進後門了。"
+  },
+  "decision.late": {
+    "ko": "부재중 · 19:10",
+    "en": "Missed · 19:10",
+    "ja": "不在・19:10",
+    "zh-CN": "已错过 · 19:10",
+    "zh-TW": "已錯過 · 19:10"
+  },
+  "decision.contact": {
+    "ko": "한지연",
+    "en": "Han Jiyeon",
+    "ja": "ハン・ジヨン",
+    "zh-CN": "Han Jiyeon",
+    "zh-TW": "Han Jiyeon"
   }
 }
