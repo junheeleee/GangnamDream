@@ -25,7 +25,7 @@ static func opening(id: String, source: String) -> String:
 		return source
 	var state := FLOW.snapshot()
 	var reads: Dictionary = state.get("read_receipts", {})
-	var echo := _last_gambling_action(state, GameState.flags.get(FREE_VISIT, {}))
+	var echo: String = _last_gambling_action(state, GameState.flags.get(FREE_VISIT, {}))
 	if echo.is_empty():
 		for row in reads.get("132", []):
 			if row.event_id == "arc_sangchul_reckoning":
@@ -71,7 +71,7 @@ static func _last_gambling_action(state: Dictionary, free: Dictionary) -> String
 			if row.event_id not in preload("res://systems/BranchHabit.gd").GAMBLING_HABITS:
 				continue
 			var race: bool = row.event_id in ["habit_race_regular", "habit_race_saturday"]
-			var after_choice := not free_echo.is_empty() and int(free.after_choice) >= int(row.get("applied_sequence", 0))
+			var after_choice: bool = not free_echo.is_empty() and int(free.after_choice) >= int(row.get("applied_sequence", 0))
 			if visit.get("source_event_id") == row.event_id and visit.get("status") in ["closed", "cancelled"]:
 				if after_choice and free.after_story_visit:
 					return free_echo
