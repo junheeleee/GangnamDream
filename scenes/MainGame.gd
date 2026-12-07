@@ -7074,6 +7074,18 @@ func _begin_month_story_and_render():
 			or FULL_STORY_FLOW.at_boundary()):
 		_full_story_route_week()
 		return
+	var message := YEAR_ONE_FILM.father_message()
+	if not message.is_empty():
+		if has_node("YearOneReading"):
+			return
+		_full_story_seal_surface()
+		var ticket := preload("res://scenes/fx/YearOneReading.gd").new()
+		add_child(ticket)
+		ticket.present(YEAR_ONE_FILM.line(message), "current_housing" if message == "father_wait" else "changwon_station_arrival_gate")
+		SceneTransition.fade_in()
+		await ticket.finished
+		GameState.flags["year_one_father_ticket_read"] = true
+		SceneTransition.cover_card_exit()
 	# ── 스토리 이벤트 트리거 ─────────────────────────
 	# 턴 1: 프롤로그 → StoryMode(비주얼노벨)로 재생 (1회만)
 	if GameState.turn == 1 and not GameState.flags.get("prologue_done", false):
@@ -7245,7 +7257,13 @@ func _go_story_mode(event_ids: Array, keep_cover: bool = false):
 			add_child(invitation)
 			invitation.present(first_event_id, options)
 			SceneTransition.fade_in()
+			var invitation_root := first_event_id
 			first_event_id = await invitation.selected
+			if first_event_id == YEAR_ONE_FILM.PASS:
+				YEAR_ONE_FILM.pass_invitation(invitation_root)
+				SceneTransition.cover_card_exit()
+				_full_story_route_week()
+				return
 			SceneTransition.cover_card_exit()
 			event_ids = event_ids.duplicate()
 			event_ids[0] = first_event_id
@@ -8350,11 +8368,11 @@ func _first_year_reunion(week: int, flags: Dictionary) -> String:
 					if week >= mini(12, first + 4) and GameState.housing == "gosiwon" and flags.get("arc_intro_hyunsu_seen", false) and not flags.get("arc_hyunsu_night_seen", false):
 						return "arc_hyunsu_night_talk"
 				"arc_daeun_01_meet":
-					if week >= mini(19, first + 4) and flags.get("arc_daeun_met", false) and not flags.get("arc_daeun_regular_seen", false) and not YEAR_ONE_FILM.read(YEAR_ONE_FILM.DAEUN):
+					if week >= mini(19, first + 4) and flags.get("arc_daeun_met", false) and not flags.get("arc_daeun_regular_seen", false) and not YEAR_ONE_FILM.passed(YEAR_ONE_FILM.DAEUN) and not YEAR_ONE_FILM.read(YEAR_ONE_FILM.DAEUN):
 						return YEAR_ONE_FILM.DAEUN
 				"arc_jiyeon_01_crash":
 					if week >= mini(24, first + 4) and flags.get("arc_jiyeon_crash_seen", false) and not flags.get("arc_jiyeon_store_seen", false) and not YEAR_ONE_FILM.read(YEAR_ONE_FILM.JIYEON):
-						return YEAR_ONE_FILM.JIYEON
+						return YEAR_ONE_FILM.STOP
 	return ""
 
 
@@ -8388,6 +8406,10 @@ func _next_arc_id(
 					return "hyunsu_result_pass"
 				if not _core_loop_v2_hyunsu_result_evidence():
 					return "hyunsu_result_fail"
+		if t >= 20 and t < 35 and YEAR_ONE_FILM.shared_number() and not YEAR_ONE_FILM.read(YEAR_ONE_FILM.JIYEON) and not YEAR_ONE_FILM.passed(YEAR_ONE_FILM.JIYEON):
+			return YEAR_ONE_FILM.JIYEON
+		if t == YEAR_ONE_FILM.appointment_week() and not YEAR_ONE_FILM.read(YEAR_ONE_FILM.FRIDAY) and not YEAR_ONE_FILM.passed(YEAR_ONE_FILM.FRIDAY):
+			return YEAR_ONE_FILM.FRIDAY
 		var reunion := _first_year_reunion(t, f)
 		if not reunion.is_empty():
 			return reunion
@@ -8740,7 +8762,7 @@ func _next_arc_id(
 		return "arc_daeun_01_meet"
 	if t >= 34 and f.get("arc_daeun_met", false) \
 			and GameState.get_cast_affinity("daeun") >= 8 \
-			and not f.get("arc_daeun_regular_seen", false) and not (FULL_STORY_FLOW.is_full_run() and YEAR_ONE_FILM.read(YEAR_ONE_FILM.DAEUN)):
+			and not f.get("arc_daeun_regular_seen", false) and not (FULL_STORY_FLOW.is_full_run() and (YEAR_ONE_FILM.read(YEAR_ONE_FILM.DAEUN) or YEAR_ONE_FILM.passed(YEAR_ONE_FILM.DAEUN))):
 		return "arc_daeun_02_regular"
 	# ── 다은 결말 — 붙잡은 경우 ──
 	if t >= 68 and f.get("daeun_chose_her", false) \

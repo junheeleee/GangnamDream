@@ -819,6 +819,7 @@ CURRENT_CONTRACT_TEXT_PINS = (
     (39483, "e0ce8e166e7bbc9c7f737dd04a217a1c50de95b3e6e6fc7156d09af01f9ef5a6"),
     (39548, "b06ac17e7a35248bb2259b52ba5367e54c69c497f1ab4d262d61ca00a2885eed"),
     (39532, "d99b2a57ab4b8faf84a475c180123c0fd67f7da382df44ce21839f5119035b75"),
+    (39700, '96d196f331c1d76da7ea011e01ba98dbce1ae1ad103e7c1cf54976785035751d'),
 )
 CURRENT_CONTRACT_EVENT_SEMANTICS_SHA256 = "4fc2e77e2bcf93327d9848dd37dfaafd676ac213530518edd40a6cee80105c0c"
 # Keep the pre-829 presentation transitions explicit instead of blessing an
@@ -848,6 +849,7 @@ CURRENT_CONTRACT_EVENT_SEMANTICS_PINS = (
     ("ORDER-842 first cash and first meeting", "3c850534ddc28049b3a157da405101108c24486a15cecee4527a7a7b6b6a4342"),
     ("W8 shift or rest", "24795488d5f0ca89f7293b3d202860c7dd53b7e462f89af5f660c9b96af23b84"),
     ("W6 optional feed exit", "e299620c379e9ff1d53fc6907f2feac1009ce9935e8c5ef8f46b1766ec1869d4"),
+    ('First-year choice continuity', '8e7dea9b4ba5b153b21489211241091b488cad76175f3818636521fb99380042'),
 )
 CURRENT_CONTRACT_PAIR_PINS = (
     (
@@ -1524,8 +1526,8 @@ def current_source_contract_self_test() -> tuple[list[str], int]:
           == set(CURRENT_CONTRACT_SOURCE_FIELDS) | {"event_text_count"}, "only approved source expectation fields")
     check(len(compare_contract(manifest["source_contract"], observed)) == 6,
           "generic comparator stays exact")
-    check(len(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS) == 20
-          and len(CURRENT_CONTRACT_TEXT_PINS) == 16
+    check(len(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS) == 21
+          and len(CURRENT_CONTRACT_TEXT_PINS) == 17
           and len(CURRENT_CONTRACT_PAIR_PINS) == 5,
           "reviewed pin histories stay explicit")
 
@@ -1595,6 +1597,22 @@ def current_source_contract_self_test() -> tuple[list[str], int]:
     crash_id, reunion_id = "arc_jiyeon_01_crash", "arc_jiyeon_02_store"
     stop, sedan = "sinchon_bus_stop_after_rain_night", "sinchon_bus_stop_sedan_night"
     previous_events = copy.deepcopy(runtime["events"])
+    # Reverse the reviewed name, contact and choice fields before testing older snapshots.
+    previous_fields = read_json(ROOT / "tools/fixtures/year_one_continuity_previous_fields.json")
+    for event_id, path, prior_value in previous_fields:
+        target = previous_events[event_id]
+        for key in path[:-1]:
+            target = target[key]
+        if prior_value is None:
+            target.pop(path[-1])
+        else:
+            target[path[-1]] = prior_value
+    before_continuity = sha_rows(
+        f"{eid}\0{runtime['owners'][eid]}\0{json.dumps(previous_events[eid], ensure_ascii=False, separators=(',', ':'))}"
+        for eid in runtime["event_ids"]
+    )
+    check(before_continuity == dict(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS)["W6 optional feed exit"],
+          "reversing only the reviewed first-year fields reproduces the previous demo")
     prior_like = previous_events["arc_intro_03_sns"]["choices"][2]
     prior_like["text"] = "끝까지 봤다. 좋아요도 눌렀다"
     prior_like["result_text"] = "끝까지 보고 좋아요도 눌렀다. 숫자가 하나 늘어난 뒤에도 {name}은 화면을 끄지 못했다."

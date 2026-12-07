@@ -1,0 +1,79 @@
+{
+  "introduce": {
+    "ko": "“늦었지만 저 {name}이에요.” 장바구니를 고쳐 든 직원이 웃었다. “김다은이에요.”",
+    "en": "“I never introduced myself. I’m {name}.” The clerk shifted her shopping bag. “Kim Daeun.”",
+    "ja": "「今さらだけど、僕は{name}です」店員が買い物袋を持ち直した。「キム・ダウンです」",
+    "zh-CN": "“对了，我叫{name}。”店员把菜篮换了只手：“我叫金多恩。”",
+    "zh-TW": "「對了，我叫{name}。」店員把菜籃換了隻手：「我叫金多恩。」"
+  },
+  "dinner": {
+    "ko": "금요일 일곱 시. 각자 계산하기로 한 가게에서 지연은 자기 몫을 먼저 주문했다. “자, 오늘은 무슨 얘기부터 할까요?”",
+    "en": "Friday, seven. At the place where they had agreed to split the bill, Jiyeon ordered for herself. “What shall we talk about first?”",
+    "ja": "金曜の七時。割り勘の約束をした店でジヨンは自分の分を頼んだ。「今日は何から話しましょうか」",
+    "zh-CN": "周五七点。在约好各付各的那家店，智妍先点了自己的那份。“今天从哪儿聊起？”",
+    "zh-TW": "週五七點。在約好各付各的那家店，智妍先點了自己的那份。「今天從哪裡聊起？」"
+  },
+  "lesson": {
+    "ko": "“처음엔 작게 해. 잃어도 배울 수 있는 돈으로.” 상철의 말이 떠올랐다.",
+    "en": "“Start small. With money you can afford to lose and learn from.” He remembered Sangchul saying it.",
+    "ja": "「最初は小さく。失っても勉強代にできる額で」サンチョルの声を思い出した。",
+    "zh-CN": "“刚开始要小。用亏了也能当学费的钱。”他想起尚哲的声音。",
+    "zh-TW": "「剛開始要小。用虧了也能當學費的錢。」他想起尚哲的聲音。"
+  },
+  "save_first": {
+    "ko": "“저축은 기본이지.” 그 말에 {name}은 통장 잔액을 한 번 더 봤다.",
+    "en": "“Saving is the foundation.” He checked his balance again.",
+    "ja": "「貯金は基本だ」もう一度残高を見た。",
+    "zh-CN": "“储蓄是基础。”他又看了一眼余额。",
+    "zh-TW": "「儲蓄是基礎。」他又看了一眼餘額。"
+  },
+  "father_book": {
+    "ko": "창원중앙역 개찰구를 지나자 아버지에게 전화가 왔다. “병원으로 오지 마라. 오늘은 집에 있다.” {name}은 병원 이름을 지우고 집 앞 정류장을 검색했다.",
+    "en": "Just past the gate at Changwon Jungang, his father called. “Don’t come to the hospital. I’m home today.” He erased the hospital name and looked up the stop by the house.",
+    "ja": "昌原中央駅の改札を出ると父から電話が来た。「病院には来るな。今日は家だ」病院名を消し、実家の前の停留所を調べた。",
+    "zh-CN": "刚出昌原中央站，父亲就打来了电话。“别往医院跑，我今天在家。”他删掉医院名字，搜了家门口的车站。",
+    "zh-TW": "剛出昌原中央站，父親就打來電話。「別往醫院跑，我今天在家。」他刪掉醫院名稱，查了家門口的車站。"
+  },
+  "father_wait": {
+    "ko": "창원행 검색 기록이 맨 위에 남아 있었다. “이번 주는 서울에 있어요.” 문자를 보내자 아버지에게서 “알았다. 밥 먹어라” 하고 답이 왔다. 승차권 목록은 비어 있었다.",
+    "en": "Changwon was still at the top of his searches. “I’m in Seoul this week.” His father texted back, “All right. Eat something.” His ticket list was empty.",
+    "ja": "検索履歴の一番上は昌原のままだ。「今週はソウルにいるよ」父から「わかった。飯食え」と返ってきた。乗車券の欄は空だった。",
+    "zh-CN": "昌原还在搜索记录最上面。“这周我在首尔。”父亲回了句：“知道了，记得吃饭。”车票列表空着。",
+    "zh-TW": "昌原還在搜尋紀錄最上面。「這週我在首爾。」父親回了句：「知道了，記得吃飯。」車票清單空著。"
+  },
+  "rescheduled": {
+    "ko": "지난 금요일엔 가지 않았다. 이번에는 먼저 시간을 물었다. 지연이 잔을 옆으로 옮겨 자리를 냈다. “오늘은 무슨 얘기를 하고 싶었어요?”",
+    "en": "He had stayed away last Friday. This time he asked when she was free. She moved her cup aside. “What did you want to talk about today?”",
+    "ja": "先週の金曜は行かなかった。今度は自分から都合を聞いた。ジヨンがカップをよけた。「今日は何を話したかったんですか」",
+    "zh-CN": "上次周五他没去。这次他主动问了时间。智妍挪开杯子：“今天想聊什么？”",
+    "zh-TW": "上次週五他沒去。這次他主動問了時間。智妍挪開杯子：「今天想聊什麼？」"
+  },
+  "visit_shop": {
+    "ko": "편의점에 들른다",
+    "en": "Stop by the convenience store",
+    "ja": "コンビニに寄る",
+    "zh-CN": "去趟便利店",
+    "zh-TW": "去趟便利商店"
+  },
+  "dawn_outing": {
+    "ko": "새벽 외출",
+    "en": "Out before dawn",
+    "ja": "夜明け前の外出",
+    "zh-CN": "凌晨出门",
+    "zh-TW": "凌晨出門"
+  },
+  "keep_friday": {
+    "ko": "금요일 약속에 간다",
+    "en": "Meet her on Friday",
+    "ja": "金曜の約束に行く",
+    "zh-CN": "周五去赴约",
+    "zh-TW": "週五去赴約"
+  },
+  "decline_friday": {
+    "ko": "이번 금요일은 어렵다고 답한다",
+    "en": "Tell her Friday won’t work",
+    "ja": "今週の金曜は難しいと返す",
+    "zh-CN": "回她这周五去不了",
+    "zh-TW": "回她這週五去不了"
+  }
+}

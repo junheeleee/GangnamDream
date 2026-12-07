@@ -4,6 +4,10 @@ const FLOW := preload("res://systems/FullStoryFlow.gd")
 const DAEUN_WARMTH := "callback_daeun_supportive_warmth"
 const DAEUN := "arc_y1_daeun_second_crossing"
 const JIYEON := "arc_y1_jiyeon_second_crossing"
+const PASS := "year_one_pass_invitation"
+const FRIDAY := "arc_y1_jiyeon_relationship_reentry"
+const STOP := "arc_jiyeon_02_store"
+const LINES := preload("res://locale/year_one_continuity.json")
 const REENTRY := "arc_y1_relationship_reentry_none"
 const PHOTO := "arc_y1_jaehyuk_photo_reply"
 const REUNION := "arc_jaehyuk_01_reunion"
@@ -39,6 +43,33 @@ static func read(id: String) -> bool:
 			if record.get("event_id") == id:
 				return true
 	return false
+
+static func line(key: String) -> String:
+	var translations: Dictionary = LINES.data[key]
+	return translations.get(LocaleManager.language, translations.en)
+
+static func passed(root: String) -> bool:
+	return GameState.flags.get("year_one_passed_invitations", {}).get(root, false)
+
+static func pass_invitation(root: String) -> void:
+	var invitations: Dictionary = GameState.flags.get("year_one_passed_invitations", {})
+	invitations[root] = true
+	GameState.flags["year_one_passed_invitations"] = invitations
+
+static func shared_number() -> bool:
+	# Previous versions showed the exchange inside the first phone invitation.
+	return GameState.flags.get("jiyeon_shared_phone", false) or read(JIYEON)
+
+static func father_message() -> String:
+	if not FLOW.is_full_run() or GameState.turn > 48 or GameState.flags.get("year_one_father_ticket_read", false):
+		return ""
+	var previous: Array = FLOW.snapshot().get("read_receipts", {}).get(str(GameState.turn - 1), [])
+	for row in previous:
+		if row.get("event_id") == "arc_father_02_signal":
+			match int(row.get("choice_index", -1)):
+				0: return "father_book"
+				2: return "father_wait"
+	return ""
 
 static func meeting_week(person: String) -> int:
 	for row in GameState.event_log:
@@ -88,6 +119,9 @@ static func october_return() -> String:
 				destination = "arc_y1_jiyeon_last_table"
 		if not destination.is_empty() and not read(destination):
 			return destination
+	var visit := _choice_read(FRIDAY)
+	if visit.get("choice_index") == 0 and not read("arc_y1_jiyeon_last_table"):
+		return "arc_y1_jiyeon_last_table"
 	return ""
 
 # The old photo and cast record survive saves from before the weekly receipts.
@@ -98,6 +132,12 @@ static func _choice_read(id: String) -> Dictionary:
 				return row
 	return {}
 
+
+static func appointment_week() -> int:
+	return int(_choice_read(JIYEON).get("turn", -10)) + 1
+
+static func dinner_booked() -> bool:
+	return _choice_read(JIYEON).get("choice_index") == 2
 
 static func _warm_reunion() -> bool:
 	var first := _choice_read(REUNION)
@@ -127,15 +167,20 @@ static func options(root: String) -> Dictionary:
 	match root:
 		DAEUN:
 			choices[DAEUN] = "daeun"
-			choices["arc_daeun_02_regular"] = "close"
+			choices[PASS] = "close"
 		JIYEON:
-			choices[JIYEON] = "jiyeon"
-			choices["arc_jiyeon_02_store"] = "close"
+			if shared_number():
+				choices[JIYEON] = "jiyeon"
+				choices[PASS] = "close"
+		FRIDAY:
+			if shared_number():
+				choices[FRIDAY] = "jiyeon"
+				choices[PASS] = "close"
 		REENTRY:
-			if read("arc_daeun_01_meet") and GameState.get_cast_affinity("daeun") >= 8 and not read("arc_daeun_02_regular"):
+			if read("arc_daeun_01_meet") and not read("arc_daeun_02_regular"):
 				choices["arc_daeun_02_regular"] = "daeun"
-			if read(JIYEON):
-				choices["arc_y1_jiyeon_relationship_reentry"] = "jiyeon"
+			if shared_number() and not read(FRIDAY):
+				choices[FRIDAY if read(JIYEON) else JIYEON] = "jiyeon"
 			if GameState.housing != "gosiwon" and read("arc_housing_new_life") and read("arc_hyunsu_night_talk"):
 				choices["arc_y1_hyunsu_relationship_reentry"] = "hyunsu"
 			choices[REENTRY] = "close"

@@ -3939,7 +3939,14 @@ func _w19_reunion_prose_pages(prose: String) -> Dictionary:
 	data["result_location_cut_page"] = (data["source_indices"] as Array).find(arrival_source)
 	return data
 
+const YEAR_ONE_CONTINUITY := preload("res://systems/YearOneFilm.gd")
+
 func _decision_result(id: String, idx: int, source: String) -> String:
+	if id == "arc_paycheck_reality" and idx == 1 and not _read_only_replay:
+		if GameState.flags.get("investment_lesson_1", false):
+			return YEAR_ONE_CONTINUITY.line("lesson") + "\n\n" + source
+		if GameState.flags.get("arc_invest_guidance_seen", false) and not GameState.flags.get("invest_self_directed", false):
+			return YEAR_ONE_CONTINUITY.line("save_first") + "\n\n" + source
 	if id == DECISION_PHONE.TABLE and not _read_only_replay:
 		var booked := not DECISION_PHONE.overlapping_evening().is_empty()
 		if idx == 1:
@@ -5810,6 +5817,14 @@ func _obligation_condition_disposition(condition_key: String) -> String:
 func _resolved_story_description(event: Dictionary) -> String:
 	var desc_raw: String = str(event.get("description", ""))
 	var event_id := str(event.get("id", ""))
+	if not _read_only_replay:
+		if event_id == "arc_daeun_02_regular" and not GameState.flags.get("daeun_first_kind", false) and not YEAR_ONE_CONTINUITY.read(YEAR_ONE_CONTINUITY.DAEUN):
+			return _fmt(YEAR_ONE_CONTINUITY.line("introduce") + "\n\n" + desc_raw)
+		if event_id == YEAR_ONE_CONTINUITY.FRIDAY:
+			if YEAR_ONE_CONTINUITY.passed(YEAR_ONE_CONTINUITY.FRIDAY):
+				return _fmt(YEAR_ONE_CONTINUITY.line("rescheduled"))
+			if YEAR_ONE_CONTINUITY.dinner_booked():
+				return _fmt(YEAR_ONE_CONTINUITY.line("dinner"))
 	var know_variant := ""
 	var know_map = event.get("description_if_known", null)
 	if know_map is Dictionary:

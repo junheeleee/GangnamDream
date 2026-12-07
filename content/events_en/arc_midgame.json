@@ -126,8 +126,8 @@
       "result_text": "Hyunsu let out a short breath on the other end, almost a laugh.\n\n\"You take care too, hyung. Not only when things go well.\"\n\nAfter the call, {name} held the dark screen a while."
       },
       {
-        "text": "\"Do you have anything in mind?\"",
-        "result_text": "\"Accounting. It was my major, remember?\" Hyunsu said. \"I thought it only existed on my diploma. I'm going to try using it again.\"\n\nIt was not strange. It was the first time Hyunsu had spoken about himself in the future tense. {name} listened longer to the keyboard beyond the phone."
+        "text": "“When do you start on the books?”",
+        "result_text": "“Monday. I studied accounting, but these’ll be the first books that actually belong to someone.”\n\nAnother sheet came off the printer. “I’m practicing.”"
       },
       {
       "text": "Offer no advice. Listen to the end.",
@@ -752,7 +752,7 @@
       },
       {
         "text": "Open the investment app now. Can't let this money just sit in the account.",
-        "result_text": "Stared at a list of stocks for an hour. No idea what to put it in. Maybe this is what Sangchul meant by \"read the market first.\"",
+        "result_text": "He opened a quote, then went back. In his notebook he worked out what would be left after rent.",
         "bridge_summary": "He opened the investment app instead of buying the beer."
       },
       {
@@ -1291,7 +1291,7 @@
   {
     "id": "arc_y1_relationship_reentry_none",
     "title": "A Saturday Never Sent",
-    "description": "On the third Saturday of September, his room held neither the sound of a washing machine nor a television. Three unsent lines remained in Notes on {name}'s phone: \"Want to meet after your shift?\" \"I never answered you then.\" \"I'm doing all right.\" He had moved none of them into an actual conversation.\n\nHe had contacted no one first this month. There was no sent time and nowhere to arrive. Saturday's calendar square was blank. At 8:47 p.m., only a delivery-app discount appeared at the top of the screen. A motorcycle passed down the alley, its sound slipping through the window frame. {name} lowered the screen brightness, opened the Notes list again, and looked between it and the empty calendar.",
+    "description": "On the third Saturday of September, his room held neither the sound of a washing machine nor a television. Three unsent lines remained in Notes on {name}'s phone: \"Want to meet after your shift?\" \"I never answered you then.\" \"I'm doing all right.\" He had moved none of them into an actual conversation.\n\nHe sent nothing new that evening. At 8:47 a delivery discount lit the screen.",
     "choices": [
       {
         "text": "Delete all three messages",

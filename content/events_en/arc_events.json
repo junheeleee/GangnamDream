@@ -64,7 +64,7 @@
     "description_long_gosiwon": "2 AM.\n\n{name} opens Instagram again. Seventh month in this room.\n\nPark Minho, housing-lottery win. Lee Suhyeon, newlywed. Kim Junghoon, foreign car.\n\n{name} sets the phone down. In place of the screen, only the damp wallpaper remains in view.",
     "description_if_known": {
       "lent_account": "2 AM. The goshiwon room.\n\nStaring at the ceiling, {name}'s fingers find the phone. Instagram.\n\nPark Minho — 'Finally my own home 🏠 Housing lottery win T_T Waited 10 years'\nLee Suhyeon — Maldives honeymoon. Turquoise water. A wedding dress.\nKim Junghoon — BMW 3 Series key flex.\n\n{name} scrolls, then stops. Does that money have an origin too? The lottery deposit, the wedding budget, the car installments — all of it comes from somewhere and flows somewhere.\n\nThe thought circles back to the envelope of cash from the locker. The two million won in hand never touched the account history, but there is no telling whose money will now pass through the bankbook he handed over.\n\n650,000 won rent. Another calendar page is turning in this room. Between the people on the screen and {name}, there is now one more line, and it cannot be seen.",
-      "kept_clean_hands": "2 AM. The goshiwon room.\n\nStaring at the ceiling, {name}'s fingers find the phone. Instagram.\n\nPark Minho — 'Finally my own home 🏠 Housing lottery win T_T Waited 10 years'\nLee Suhyeon — Maldives honeymoon. Turquoise water. A wedding dress.\nKim Junghoon — BMW 3 Series key flex.\n\nThe feed is the same. Everyone has arrived somewhere.\n\n{name} thinks back to the offer. If he had not blocked the number, he would have pulled two million won in cash from a locker. Instead, his bankbook and debit card are still in his own drawer.\n\nRent is 650,000 won. Another calendar page turns, and the number remains on the block list."
+      "kept_clean_hands": "2 AM. The goshiwon room.\n\nStaring at the ceiling, {name}'s fingers find the phone. Instagram.\n\nPark Minho — 'Finally my own home 🏠 Housing lottery win T_T Waited 10 years'\nLee Suhyeon — Maldives honeymoon. Turquoise water. A wedding dress.\nKim Junghoon — BMW 3 Series key flex.\n\nThe feed is the same. Everyone has arrived somewhere.\n\nAll he had seen before blocking the number was a text promising two million won. His bankbook and card were still in the drawer.\n\nRent is 650,000 won. Another calendar page turns, and the number remains on the block list."
     }
   },
   {
@@ -123,7 +123,7 @@
     "choices": [
       {
         "text": "\"Then how far do you think I can go?\"",
-        "result_text": "\"Then how far do you think I can go?\" {name} asked.\nSangchul's faint smile vanished.\n\n\"That isn't mine to decide.\"\n\nSangchul turned the slip over, uncovering the calculator. 10.55 million won for the first month, before maintenance fees. On the last day of the month in his phone calendar, {name} wrote “Check what’s left.” He left the move undated."
+        "result_text": "\"Then how far do you think I can go?\" {name} asked.\nSangchul's faint smile vanished.\n\n\"That isn't mine to decide.\"\n\nSangchul turned the slip over, uncovering the calculator. 10.70 million won for the first month, before maintenance fees. On the last day of the month in his phone calendar, {name} wrote “Check what’s left.” He left the move undated."
       }
     ]
   },
@@ -134,7 +134,7 @@
     "choices": [
       {
         "text": "\"That one I can answer.\"",
-        "result_text": "\"That one I can answer.\" {name} broke the silence.\nSangchul lined up a blank memo sheet with the edge of the stack of contracts. No price. No address.\n\n\"Good. Then we can talk about rooms afterward.\"\n\n{name} lifted his cup and looked at the listing on the glass door again. “First month from 10.55 million won. Maintenance extra.” His finger hovered over a moving date in his phone calendar, then slid to the last day of the month. He’d check his balance first."
+        "result_text": "\"That one I can answer.\" {name} broke the silence.\nSangchul lined up a blank memo sheet with the edge of the stack of contracts. No price. No address.\n\n\"Good. Then we can talk about rooms afterward.\"\n\n{name} lifted his cup and looked at the listing on the glass door again. “First month from 10.70 million won. Maintenance extra.” His finger hovered over a moving date in his phone calendar, then slid to the last day of the month. He’d check his balance first."
       }
     ]
   },
@@ -191,11 +191,11 @@
     "choices": [
       {
         "text": "Pretend not to recognize her and watch the bus display",
-        "result_text": "{name} keeps his eyes on the display.\n\nThe woman takes one step closer first.\n\"Excuse me. Is the bicycle all right? I've been worrying about it since that day.\"\n\nOnly then does {name} turn. An awkward silence passes.\n\"I'm Han Jiyeon. I thought I should at least tell you my name.\"\n\nBus headlights spread across the wet road in the distance."
+        "result_text": "{name} keeps his eyes on the display.\n\nThe woman takes one step closer first.\n\"Excuse me. Is the bicycle all right? I've been worrying about it since that day.\"\n\nOnly then does {name} turn. An awkward silence passes.\n\"I'm Han Jiyeon. I thought I should at least tell you my name.\"\n\nBus headlights spread across the wet road in the distance.\n\nThe bus pulled in. Jiyeon stepped aside. They had names, but no numbers."
       },
       {
-        "text": "\"You were driving that day, right?\" Speak first",
-        "result_text": "The tension leaves her face.\n\"You remember. I've been worrying about what happened that day.\"\n\"There was no need to go looking for me.\"\n\"Still, I told myself I'd introduce myself properly if I saw you again.\"\n\nShe hesitates, then holds out a hand.\n\"I'm Han Jiyeon. I wanted you to know my name this time.\"\n\nFor the first time, there is a name between them."
+        "text": "Say hello and ask for her number",
+        "result_text": "The tension leaves her face.\n\"You remember. I've been worrying about what happened that day.\"\n\"There was no need to go looking for me.\"\n\"Still, I told myself I'd introduce myself properly if I saw you again.\"\n\nShe hesitates, then holds out a hand.\n\"I'm Han Jiyeon. I wanted you to know my name this time.\"\n\nFor the first time, there is a name between them.\n\n“I’m {name}. May I have your number?” Jiyeon typed it into his phone. He called and her coat pocket rang."
       }
     ]
   },
@@ -579,7 +579,7 @@
   {
     "id": "arc_temptation_fallout",
     "title": "A Return Request on the Account He Lent Out",
-    "description": "Some time later, out in the rain, the bank's fraud-response team called. The employee read out the times when thirty million won had entered and left the account in {name}'s name, then asked by the end of the day whether he would consent to return an initial 1.5 million won through the victim-funds process. Consent required his ID and a visit to a branch. The account was already frozen.\n\nThe date of the two-million-won payment he had first received and the time of the return request now sat together in the call record. Before the call had ended, a text from a different number covered the top of the screen.\n\n\"Clean work. Bring three more accounts, one million each. Your name is already on the list anyway.\"\n\nThe bank asked when he could authorize the return. The recruiter's subway-locker number appeared above the call record.",
+    "description": "Some time later, out in the rain, the bank's fraud-response team called. The employee read out the times when thirty million won had entered and left the account in {name}'s name, then asked by the end of the day whether he would consent to return an initial 1.5 million won through the victim-funds process. Consent required his ID and a visit to a branch. The account was already frozen.\n\nThe time the clerk read out was when the victim’s money hit the account. The two million won he had counted by hand at the locker appeared nowhere on that statement. Another number texted during the call.\n\n\"Clean work. Bring three more accounts, one million each. Your name is already on the list anyway.\"\n\nThe bank asked when he could authorize the return. The recruiter's subway-locker number appeared above the call record.\n\n“We’ll need your answer today.” The call timer ticked on. {name} typed “I can’t” in the text window. He lifted his thumb before sending. The cursor kept blinking.",
     "choices": [
       {
       "text": "Go to the branch, sign the 1.5-million-won return authorization, and close the account and numbers",
@@ -594,7 +594,7 @@
   {
     "id": "arc_y1_jiyeon_second_crossing",
     "title": "Twenty Minutes Beyond Compensation",
-    "description": "A few days earlier, {name} ran into the driver again at the bus stop. She asked about the bicycle wheel. He handed her his phone and she keyed in her number. “I’m Han Jiyeon.” He called it. Her coat pocket rang.\n\nHe rewrote the message three times to keep compensation and the bicycle out of it, then contacted her first. 'This has nothing to do with what happened before. I would like to see you again briefly. I will wait across from that street at seven on Friday.'\n\nHer reply came fifteen minutes later. 'I can spare twenty minutes.' The standby list for the weekend loading shift {name} could have taken at that hour filled without him. On Friday, the black sedan stopped across the road, and Jiyeon crossed alone. She checked her watch once and folded her umbrella.\n\n\"If this isn't about compensation, I want to hear why you asked to see me again. Within twenty minutes.\"",
+    "description": "He rewrote the message three times to keep compensation and the bicycle out of it, then contacted her first. 'This has nothing to do with what happened before. I would like to see you again briefly. I will wait across from that street at seven on Friday.'\n\nHer reply came fifteen minutes later. 'I can spare twenty minutes.' The standby list for the weekend loading shift {name} could have taken at that hour filled without him. On Friday, the black sedan stopped across the road, and Jiyeon crossed alone. She checked her watch once and folded her umbrella.\n\n\"If this isn't about compensation, I want to hear why you asked to see me again. Within twenty minutes.\"",
     "choices": [
       {
         "text": "\"I contacted you because I was curious about Han Jiyeon, not about that day.\"",
@@ -631,20 +631,20 @@
   },
   {
     "id": "arc_y1_jiyeon_relationship_reentry",
-    "title": "The Answer Left Waiting",
-      "description": "After their last meeting, the conversation with Jiyeon had stopped at one message {name} never answered. Several weeks later, on a Saturday in the ninth month, he contacted her first. 'I want to answer properly for what I brushed aside then. May I tell you in person?'\n\nJiyeon replied, 'If you know what it was you postponed,' and sent the address of a small café she chose. She sat in front of an empty glass she had not ordered. When {name} arrived, she pointed to the chair across from her instead of commenting on the delay. At that hour, other chats still held half-written lines and records of answers he had postponed, each with its own time.\n\n\"I didn't come just to hear a pleasant answer. I came to see whether the person who showed up late knows what he made wait.\" Jiyeon did not look away.",
+    "title": "A seat on Friday",
+      "description": "It was the café he had written in his calendar. Jiyeon lifted her bag off the chair. “My turn to answer today. What did you want to ask?”",
     "choices": [
       {
-        "text": "\"Even without the accident, I would have been curious about Han Jiyeon.\"",
-        "result_text": "For a while, Jiyeon only touched the rim of the glass. \"That would have been easier to hear that day.\" Then she ordered coffee for the first time. {name} explained why he had been curious, and she named what had frustrated her, one sentence at a time.\n\nOutside the café, Jiyeon did not set the next appointment first. She only said, \"Don't make me wait for your reply this time.\" Beneath the finished conversation with her, other chat records where he had postponed an answer remained in {name}'s chat list."
+        "text": "“Where do you go when you get off early?”",
+        "result_text": "“Here. From the window you can see them turn out the lights at the bookshop.” She turned the handle of her cup inward. This time she left the twenty-minute timer off."
       },
       {
         "text": "\"It is also true that I was curious about the world you live in. I wanted to hide that.\"",
         "result_text": "Jiyeon's hand left the glass. \"At least you aren't using the same word for me and my background now.\" She asked him to separate what she had received from her family name from what she had chosen herself. {name} also separated his desire for Gangnam from his reason for seeing Jiyeon again.\n\nThey reached no shared conclusion and each took a separate check. At the door, Jiyeon said, \"An honest answer isn't necessarily a comfortable one.\" Even so, she did not turn away first."
       },
       {
-        "text": "\"I won't dress up a late answer. Today I should apologize first.\"",
-        "result_text": "{name} named the day he had postponed his answer and the message he had read without replying to. Jiyeon let the apology reach its end without interrupting. \"Accepting an apology doesn't erase the question.\"\n\n\"I know.\"\n\nShe stood without ordering coffee, but stopped at the door and looked back. \"The next time you have an answer, say it before it becomes late.\" The glass stayed empty. One short sentence remained between them."
+        "text": "“Give me a second. There’s a lot I want to ask.”",
+        "result_text": "She slid the menu over. “Pick a drink first, then.” They ordered separately. She gave him until their cups arrived."
       }
     ]
   },
@@ -1238,18 +1238,22 @@
   },
   {
     "id": "arc_ch1_invest_first_chart",
-    "title": "First Day on the App",
+    "title": "The chart on the desk",
     "description": "A brokerage account confirmation appeared on the laptop over the goshiwon desk. After several rounds of identity checks, the first screen looked almost indifferent.\n\nRed and blue candles on the Korean stock chart changed without pause. Whenever one figure moved, someone gained and someone lost. Soon, {name}'s money could enter the same movement.\n\nAn admission ticket felt closer than fear. He had not bought anything, yet every flicker on the screen already seemed nearer than before.",
     "choices": [
       {
         "text": "Put in 10,000 won",
-        "result_text": "{name} deposited 10,000 won and pressed Buy for the first time in his life. When the fill alert sounded, the market price stopped being someone else's number. A rise of a few won lifted his mouth; a fall made him refresh.\n\nIt was too little to call a profit. Still, when the money moved, his body reacted first. His pulse stayed quick for a while after he closed the app."
+        "result_text": "He checked the amount and pressed Buy. He took his hand off the mouse and opened the fills."
       },
       {
         "text": "Close the laptop and open an investing book first",
-        "result_text": "The account was open, but {name} did not press Deposit. Instead, he searched order types, fees, and examples of losses, filling the first page of a notebook. Every sentence contained another unknown word.\n\nToday's profit was zero. So was the loss. He decided not to press Deposit until he had filled the next page too."
+        "result_text": "No order today.\n\nHe put two windows side by side, order types on the left and fees on the right. In his notebook he worked out what would be left if he bought ten thousand won’s worth and sold at the same price. Beside the figure he left a small question mark.\n\nThe red candle had grown shorter. Before closing the laptop he wrote down the time so he could find that spot again."
       }
-    ]
+    ],
+    "description_if_known": {
+      "full_story_market_purchase_completed": "He opened his fills. His earlier buy was still there. He compared the fill price with the quote on screen.",
+      "trading_board_opened": "The order window he had closed without buying was open again. His order history was still empty. The cursor blinked in the buy field."
+    }
   },
   {
     "id": "arc_ch1_career_first_spec",
