@@ -2375,6 +2375,9 @@ func choice_available(event: Variant, choice: Variant) -> bool:
 	if DataRegistry.is_archived_property_execution(event_id) or (_r3_story_event(event_id) and not chapter5_finale_ingress_available(event_id)):
 		return false
 	var authored: Dictionary = choice
+	if event_id == YEAR_TWO.LOSS and (choice.has("market_sell") or choice.has("market_buy")):
+		if YEAR_TWO.instrument().is_empty() or (choice.has("market_buy") and money < YEAR_TWO.BUDGET):
+			return false
 	if event.get("id") == "story_startup_bank_offer" and authored.get("follow_up_event") == "startup_opportunity":
 		return can_finance_startup()
 	if event.get("id") == "drama_startup_offer" and "joined_startup" in authored.get("flags", []) \
@@ -2456,6 +2459,15 @@ func apply_choice(event, authored_choice) -> bool:
 	# logs, deferred callbacks, flags, and every stat/relationship surface.
 	if is_expression_choice(choice):
 		return true
+	var loss_choice_label := ""
+	if event.get("id") == YEAR_TWO.LOSS:
+		loss_choice_label = YEAR_TWO.choice_text(YEAR_TWO.LOSS, receipt_choice_index, str(choice.get("text", "")))
+		if receipt_choice_index == 1 and YEAR_TWO.instrument().is_empty():
+			# A quote may recover, or the last position may be sold before resuming.
+			# Dismissing the stale offer must not earn a held-through-loss callback.
+			choice = choice.duplicate()
+			choice["effects"] = {}
+			choice["flags"] = ["arc_invest_first_loss_seen"]
 	var cash_before_choice: float = money
 	if event.get("id") == "story_startup_bank_offer" and receipt_choice_index == 0:
 		if not borrow("bank", STARTUP_BANK_PRINCIPAL):
@@ -2496,7 +2508,8 @@ func apply_choice(event, authored_choice) -> bool:
 		for investment_effect in investment_effects:
 			if investment_effect is Dictionary:
 				apply_investment_effect(investment_effect)
-	var market_legs := _apply_market_choice(choice)
+	var loss_fill := {}
+	var market_legs := _apply_market_choice(choice, loss_fill)
 	# 발견 레이어 — 선택지가 단서를 줄 수 있다: "clues": ["clue_x"]
 	for clue_id in choice.get("clues", []):
 		add_clue(str(clue_id))
@@ -2589,6 +2602,20 @@ func apply_choice(event, authored_choice) -> bool:
 		"choice": format_event_text(str(choice.get("text", ""))),
 		"result": format_event_text(str(choice.get("result_text", ""))),
 	}
+	if not loss_choice_label.is_empty():
+		event_entry["choice"] = loss_choice_label
+	if not loss_fill.is_empty():
+		event_entry["loss_fill"] = loss_fill
+		event_entry["result"] = YEAR_TWO.fill_text(loss_fill)
+	elif event.get("id") == YEAR_TWO.LOSS and receipt_choice_index == 1 and YEAR_TWO.losses().is_empty():
+		event_entry["closed_without_loss"] = true
+		event_entry["result"] = YEAR_TWO.line("flat_end")
+	elif event.get("id") == YEAR_TWO.JANUARY and receipt_choice_index == 2:
+		var action := YEAR_TWO.contact()
+		if action != "":
+			event_entry["contact_action"] = action
+			event_entry["choice"] = YEAR_TWO.line(action)
+			event_entry["result"] = YEAR_TWO.line(action + "_end")
 	if not market_legs.is_empty():
 		event_entry["trade_legs"] = market_legs
 	if side_payment > 0.0:
@@ -2827,6 +2854,7 @@ func apply_relationship_effect(effect):
 ##   "market_buy":  {"asset_id": "kospi_etf", "amount": 200000}
 ##                  or {"asset_id": ..., "cash_ratio": 0.3, "min": 35000, "max": 5000000}
 ## A buy never spends more than the cash on hand; an unaffordable one is skipped.
+const YEAR_TWO := preload("res://systems/YearTwoChoices.gd")
 const INVESTMENT_SYSTEM_SCRIPT := "res://systems/InvestmentSystem.gd"
 
 static func market_buy_amount(spec: Dictionary, cash: float) -> float:
@@ -2839,7 +2867,7 @@ static func market_buy_amount(spec: Dictionary, cash: float) -> float:
 	amount = floorf(minf(amount, maxf(cash, 0.0)))
 	return amount if amount >= 1.0 else 0.0
 
-func _apply_market_choice(choice: Dictionary) -> Dictionary:
+func _apply_market_choice(choice: Dictionary, loss_fill: Dictionary) -> Dictionary:
 	var orders := []
 	var legs := {}
 	var sell: Variant = choice.get("market_sell", null)
@@ -2850,6 +2878,8 @@ func _apply_market_choice(choice: Dictionary) -> Dictionary:
 	if sell is Dictionary:
 		var target := str((sell as Dictionary).get("asset_id", "*"))
 		var ratio := float((sell as Dictionary).get("ratio", 1.0))
+		if sell.get("target") == "loss_position":
+			target = YEAR_TWO.instrument()
 		for asset_id in portfolio.keys().duplicate():
 			if target == "*" or str(asset_id) == target:
 				var sold: Dictionary = market.sell_asset(str(asset_id), ratio)
@@ -2858,10 +2888,20 @@ func _apply_market_choice(choice: Dictionary) -> Dictionary:
 	if buy is Dictionary:
 		var amount := market_buy_amount(buy, float(money))
 		var asset_id := str((buy as Dictionary).get("asset_id", ""))
+		var old_average := 0.0
+		if buy.get("target") == "loss_position":
+			asset_id = YEAR_TWO.instrument()
+			old_average = float(portfolio.get(asset_id, {}).get("avg_price", 0))
 		if amount > 0.0 and not asset_id.is_empty():
 			var bought: Dictionary = market.buy_asset(asset_id, amount, true)
 			if bought.success:
 				orders.append(preload("res://systems/TradingSession.gd").fill(asset_id, "buy", bought))
+				if buy.get("target") == "loss_position":
+					loss_fill.merge(orders.back())
+					loss_fill["old_average"] = old_average
+					loss_fill["average"] = portfolio[asset_id].avg_price
+	if sell is Dictionary and sell.get("target") == "loss_position" and not orders.is_empty():
+		loss_fill.merge(orders.back())
 	market.free()
 	preload("res://systems/TradingSession.gd").add_cash_legs(legs, {"orders": orders})
 	return legs

@@ -1,0 +1,170 @@
+{
+  "sell": {
+    "ko": "%s 전량 매도 · 예상 입금 %s",
+    "en": "Sell all %s · estimated proceeds %s",
+    "ja": "%sを全て売る・受取見込 %s",
+    "zh-CN": "卖出全部%s · 预计到账%s",
+    "zh-TW": "賣出全部%s · 預計入帳%s"
+  },
+  "buy": {
+    "ko": "%s에 %s 추가 매수",
+    "en": "Buy another %s for %s",
+    "ja": "%sを%s買い増す",
+    "zh-CN": "%s · 加仓%s",
+    "zh-TW": "%s · 加碼%s"
+  },
+  "bought": {
+    "ko": "%s · %s주 체결. 평균 매입가 %s → %s. 통장에서 %s이 빠져나갔다.",
+    "en": "%s · %s units bought. Average cost %s → %s. The account was debited %s.",
+    "ja": "%sを%s口買い増した。平均取得単価 %s → %s。口座から%sが引き落とされた。",
+    "zh-CN": "%s成交%s份。平均成本从%s变为%s。账户扣款%s。",
+    "zh-TW": "%s成交%s份。平均成本從%s變為%s。帳戶扣款%s。"
+  },
+  "sold": {
+    "ko": "%s · %s주 매도. 수수료를 뗀 %s이 통장에 들어왔다.",
+    "en": "%s · %s units sold. After fees, %s reached the account.",
+    "ja": "%sを%s口売った。手数料を引いた%sが口座に入った。",
+    "zh-CN": "卖出%s共%s份，扣费后到账%s。",
+    "zh-TW": "賣出%s共%s份，扣費後入帳%s。"
+  },
+  "flat": {
+    "ko": "계좌를 다시 열었다. 지금 손실로 표시된 보유 종목은 없었다.",
+    "en": "He opened the account again. None of his current holdings showed a loss.",
+    "ja": "口座を開き直した。いま赤字の保有銘柄はなかった。",
+    "zh-CN": "他重新打开账户，手里的持仓没有一只显示亏损。",
+    "zh-TW": "他重新打開帳戶，手裡的持倉沒有一檔顯示虧損。"
+  },
+  "close": {
+    "ko": "시세 창을 닫는다",
+    "en": "Close the quotes",
+    "ja": "相場画面を閉じる",
+    "zh-CN": "关掉行情页",
+    "zh-TW": "關掉行情頁"
+  },
+  "flat_end": {
+    "ko": "휴대폰을 엎어 놓았다. 이번에는 주문 내역에 새 줄이 생기지 않았다.",
+    "en": "He laid the phone face down. No new line appeared in his orders.",
+    "ja": "携帯を伏せた。注文履歴に新しい行は増えなかった。",
+    "zh-CN": "他把手机扣在桌上。订单里没多出一行。",
+    "zh-TW": "他把手機扣在桌上。訂單裡沒多出一行。"
+  },
+  "cafe_memory": {
+    "ko": "창가의 젖은 잔받침이 먼저 떠올랐다. 각설탕을 집어 제 잔에 옮겨 놓던 손.",
+    "en": "He remembered the wet saucer by the window. The hand lifting a sugar cube into her own cup.",
+    "ja": "窓際の濡れた受け皿が浮かんだ。角砂糖をつまんで自分のカップに移した手。",
+    "zh-CN": "他想起窗边湿漉漉的杯碟，还有那只把方糖移进自己杯里的手。",
+    "zh-TW": "他想起窗邊濕漉漉的杯碟，還有那隻把方糖移進自己杯裡的手。"
+  },
+  "cart_memory": {
+    "ko": "달력을 펴는데 손바닥에 손수레 손잡이의 찬 감촉이 돌아왔다.",
+    "en": "He opened the calendar and felt the cold of the cart handle in his palms again.",
+    "ja": "カレンダーを開くと、手押し車の取っ手の冷たさが手のひらに戻った。",
+    "zh-CN": "他翻开日历，掌心仿佛又碰到了手推车冰凉的把手。",
+    "zh-TW": "他翻開日曆，掌心彷彿又碰到了手推車冰涼的把手。"
+  },
+  "text": {
+    "ko": "지연에게 “지난번 창가, 이번 금요일에도 비어요?”라고 보낸다",
+    "en": "Text Jiyeon. “That window seat again this Friday?”",
+    "ja": "ジヨンに「この前の窓際、今週の金曜も空いてますか」と送る",
+    "zh-CN": "给 Jiyeon 发消息：“上次那个靠窗的位置，这周五还空吗？”",
+    "zh-TW": "傳訊息給 Jiyeon ：「上次那個靠窗的位置，這週五還空嗎？」"
+  },
+  "text_end": {
+    "ko": "전송을 눌렀다. 대화창을 닫고 금요일 저녁 칸만 비워 두었다.",
+    "en": "He pressed send, closed the chat and left Friday evening blank.",
+    "ja": "送信を押した。画面を閉じて、金曜の夜だけ空けておいた。",
+    "zh-CN": "他按下发送，关掉聊天框，把周五晚上那一栏空着。",
+    "zh-TW": "他按下傳送，關掉對話框，把週五晚上那一欄空著。"
+  },
+  "text_reply": {
+    "ko": "거래내역을 접는데 지연의 답이 왔다. “이번엔 제가 늦어요. 일곱 시 반 어때요?” 그는 금요일 칸에 7:30을 적었다.",
+    "en": "As he folded the statement, Jiyeon replied. “I'll be late this time. Seven thirty?” He wrote 7:30 under Friday.",
+    "ja": "明細を畳むとジヨンから返事が来た。「今度は私が遅くなります。七時半は？」金曜の欄に七時半と書いた。",
+    "zh-CN": "折起账单时 Jiyeon 回了消息：“这次我会晚些。七点半行吗？”他在周五那栏写下七点半。",
+    "zh-TW": "折起帳單時 Jiyeon 回了訊息：「這次我會晚些。七點半行嗎？」他在週五那欄寫下七點半。"
+  },
+  "counter": {
+    "ko": "창가 자리가 있던 카페에서 금요일 영업시간을 묻는다",
+    "en": "Go to the café and ask when it closes on Friday",
+    "ja": "あの窓際のある店で金曜の閉店時間を聞く",
+    "zh-CN": "去那家咖啡馆问周五几点打烊",
+    "zh-TW": "去那家咖啡館問週五幾點打烊"
+  },
+  "counter_end": {
+    "ko": "다음 날 카페에 들렀다. 빈 창가를 지나 계산대에서 금요일엔 몇 시까지 하는지 물었다.",
+    "en": "The next day he walked past the empty window seat to ask at the counter about Friday.",
+    "ja": "翌日カフェに寄った。空いた窓際を通り、レジで金曜は何時までか聞いた。",
+    "zh-CN": "第二天他去了咖啡馆，走过窗边的空位，到柜台问周五几点关门。",
+    "zh-TW": "隔天他去了咖啡館，走過窗邊的空位，到櫃檯問週五幾點關門。"
+  },
+  "counter_reply": {
+    "ko": "카페 직원이 영수증 뒤에 써 준 시간은 금요일 밤 아홉 시였다. 달력에는 가게 이름만 적었다.",
+    "en": "The barista had written Friday, nine at night on the receipt. He put only the café's name on his calendar.",
+    "ja": "店員がレシートの裏に書いたのは金曜の夜九時。カレンダーには店の名だけ書いた。",
+    "zh-CN": "店员在小票背面写了周五晚九点。他只在日历上记下店名。",
+    "zh-TW": "店員在發票背面寫了週五晚九點。他只在日曆上記下店名。"
+  },
+  "cart": {
+    "ko": "편의점 뒷문에 들러 직원에게 다음 납품 시각을 묻는다",
+    "en": "Stop at the back door and ask about the next delivery",
+    "ja": "コンビニの裏口で次の納品時刻を聞く",
+    "zh-CN": "去便利店后门问下一次几点送货",
+    "zh-TW": "去便利商店後門問下一次幾點送貨"
+  },
+  "cart_end": {
+    "ko": "아침에 뒷문을 두드렸다. 손수레를 같이 들었던 직원이 상자를 내려놓았다. “다음 차는 언제 와요?”",
+    "en": "In the morning he knocked at the back door. The worker who had lifted the cart with him set down a crate. “When's the next truck?”",
+    "ja": "朝、裏口を叩いた。一緒に台車を持った店員が箱を下ろした。「次の便、いつですか」",
+    "zh-CN": "早上他敲了敲后门。上次一起抬车的店员放下箱子。“下一车什么时候来？”",
+    "zh-TW": "早上他敲了敲後門。上次一起抬車的店員放下箱子。「下一車什麼時候來？」"
+  },
+  "cart_reply": {
+    "ko": "직원이 건넨 납품표 귀퉁이에 ‘목요일 여섯 시, 뒷문’이라고 적혀 있었다. 민준은 그 종이를 달력에 끼웠다.",
+    "en": "On the slip the worker gave him were the words “Thursday, six, back door.” He tucked it into his calendar.",
+    "ja": "店員にもらった納品票の端に「木曜六時、裏口」とあった。カレンダーに挟んだ。",
+    "zh-CN": "店员递来的送货单边上写着“周四六点，后门”。他把纸夹进日历。",
+    "zh-TW": "店員遞來的送貨單邊上寫著「週四六點，後門」。他把紙夾進日曆。"
+  },
+  "deadline": {
+    "ko": "오후 7:58 · 대체 근무 회신 마감 오후 8:00",
+    "en": "7:58 PM · Shift reply due at 8:00 PM",
+    "ja": "午後7:58・代勤の返答は午後8:00まで",
+    "zh-CN": "19:58 · 替班回复截止20:00",
+    "zh-TW": "19:58 · 代班回覆截止20:00"
+  },
+  "allowance": {
+    "ko": "대체 근무 수당",
+    "en": "Relief shift pay",
+    "ja": "代勤手当",
+    "zh-CN": "替班工资",
+    "zh-TW": "代班津貼"
+  },
+  "watch": {
+    "ko": "지난주엔 난간에서 보기만 했다. 오늘은 출주표부터 한 장 집었다.",
+    "en": "Last week he had watched from the rail. Today he picked up a race card.",
+    "ja": "先週は柵から見ただけだった。今日はまず出走表を一枚取った。",
+    "zh-CN": "上周只在栏杆旁看了看。今天他先拿了一张出马表。",
+    "zh-TW": "上週只在欄杆旁看了看。今天他先拿了一張出馬表。"
+  },
+  "bet": {
+    "ko": "주머니에 손을 넣자 지난주에 접어 둔 마권이 만져졌다. 오늘 출주표는 그 옆에 넣었다.",
+    "en": "Last week's folded ticket was still in his pocket. He slipped today's race card beside it.",
+    "ja": "ポケットに先週折った馬券が残っていた。今日の出走表をその隣に入れた。",
+    "zh-CN": "兜里还留着上周折好的马票。他把今天的出马表塞在旁边。",
+    "zh-TW": "口袋裡還留著上週折好的馬票。他把今天的出馬表塞在旁邊。"
+  },
+  "line_again": {
+    "ko": "지난번 줄이 꺾이던 자리를 지나 창구로 갔다. 출주표를 펼쳤다.",
+    "en": "He passed the spot where the line had turned last week and unfolded the race card at the window.",
+    "ja": "先週、列が折れ曲がっていた場所を通り、窓口で出走表を開いた。",
+    "zh-CN": "他经过上周队伍拐弯的地方，在窗口展开出马表。",
+    "zh-TW": "他經過上週隊伍轉彎的地方，在窗口攤開出馬表。"
+  },
+  "home_again": {
+    "ko": "전광판에서 시간만 확인하고 역으로 걸었다. 매표소 앞은 지나치지 않아도 됐다.",
+    "en": "He checked the time on the board and walked to the station. He knew the way that bypassed the ticket windows.",
+    "ja": "電光掲示板で時刻だけ確かめ、駅へ歩いた。窓口の前を通らずに帰れる道を知っていた。",
+    "zh-CN": "他只看了一眼电子屏上的时间就往车站走，已经知道哪条路不用经过售票窗口。",
+    "zh-TW": "他只看了一眼電子看板上的時間就往車站走，已經知道哪條路不用經過售票窗口。"
+  }
+}

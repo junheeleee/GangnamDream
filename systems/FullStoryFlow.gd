@@ -555,6 +555,9 @@ static func apply_background_for_turn(expected_turn: int) -> bool:
 	if _installment_due(state, expected_turn):
 		scheduled.append("side_work")
 		effects["side_work"] = INSTALLMENT
+	if _dinner_shift_worked(state, expected_turn):
+		receipt["relief_shift_cash"] = APPROVED_UNEMPLOYED.money
+		effects["livelihood"]["money"] = int(effects["livelihood"].get("money", 0)) + APPROVED_UNEMPLOYED.money
 	# The night shift pays when the work week closes, through the weekly receipt.
 	if expected_turn == 8:
 		var decision := _read_record(state, 8, "arc_temptation_clean")
@@ -1024,6 +1027,10 @@ static func _bounded_integer(value: Variant, minimum: int, maximum: int) -> bool
 		and float(value) >= minimum and float(value) <= maximum
 
 
+static func _dinner_shift_worked(state: Dictionary, week: int) -> bool:
+	return _read_record(state, week, "arc_sangchul_human").get("choice_index", -1) == 3
+
+
 static func _valid_routine_receipt(receipt: Dictionary, at_turn: int, state: Dictionary) -> bool:
 	if not _integer_equals(receipt.get("turn", null), at_turn) \
 			or receipt.get("source", null) != ROUTINE_SOURCE \
@@ -1048,6 +1055,13 @@ static func _valid_routine_receipt(receipt: Dictionary, at_turn: int, state: Dic
 		approved = APPROVED_UNEMPLOYED if receipt["night_shift_worked"] else {}
 	elif at_turn == 8 and _integer_equals(_read_record(state, 8, "arc_temptation_clean").get("choice_index"), 1):
 		# This option did not exist in saves predating the shift receipt.
+		return false
+	if _dinner_shift_worked(state, at_turn):
+		if not _integer_equals(receipt.get("relief_shift_cash"), APPROVED_UNEMPLOYED.money):
+			return false
+		approved = approved.duplicate()
+		approved["money"] = int(approved.get("money", 0)) + APPROVED_UNEMPLOYED.money
+	elif receipt.has("relief_shift_cash"):
 		return false
 	var approved_units := [approved, APPROVED_RECOVERY, INSTALLMENT]
 	for unit_index in (receipt["units"] as Array).size():

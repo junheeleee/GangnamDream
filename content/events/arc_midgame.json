@@ -1726,6 +1726,13 @@
         "clues": [
           "clue_sangchul_past"
         ]
+      },
+      {
+        "text": "지금 대체 근무를 맡겠다고 답한다",
+        "result_text": "“갈 수 있습니다.” 전송을 누르고 고개를 들자 상철은 이야기를 끝내고 있었다. 냅킨에 쓰던 주소는 반밖에 남지 않았다.\n\n가게를 나와 대체 근무지로 갔다. 마지막 상자를 내리고 퇴근표에 시간을 적자 담당자가 그 옆에 서명했다.",
+        "flags": [
+          "arc_sangchul_human_seen"
+        ]
       }
     ]
   },
@@ -2436,7 +2443,7 @@
           "mental": 3,
           "investment_skill": 2
         },
-        "market_sell": {"asset_id": "*", "ratio": 1.0},
+        "market_sell": {"target": "loss_position", "ratio": 1.0},
         "flags": [
           "arc_invest_first_loss_seen",
           "cut_loss_first"
@@ -2463,7 +2470,7 @@
           "investment_skill": 1,
           "mental": -2
         },
-        "market_buy": {"asset_id": "kospi_etf", "amount": 200000},
+        "market_buy": {"target": "loss_position", "amount": 200000},
         "tendency": {"invest": 4},
         "flags": [
           "arc_invest_first_loss_seen",

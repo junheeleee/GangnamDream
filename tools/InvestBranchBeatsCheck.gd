@@ -18,13 +18,14 @@ func _ready() -> void:
 	_check_loss_beat()
 	_check_json_round_trip()
 	_check_market_choices()
+	_check_addressed_loss_order()
 	_check_years_three_four()
 	if not _failures.is_empty():
 		for failure in _failures:
 			push_error("INVEST_BRANCH_BEATS_CHECK_FAIL " + failure)
 		get_tree().quit(1)
 		return
-	print("INVEST_BRANCH_BEATS_CHECK_OK beats=%d gate=1 order=3 housing=2 loss=2 json=1 market=4 y34_crash=3 y34_sangchul=1 y34_lean=3 y34_trades=2" % [
+	print("INVEST_BRANCH_BEATS_CHECK_OK beats=%d gate=1 order=3 housing=2 loss=2 json=1 market=4 selected_loss=1 y34_crash=3 y34_sangchul=1 y34_lean=3 y34_trades=2" % [
 		(BEATS.ledger().get("beats", []) as Array).size()])
 	get_tree().quit(0)
 
@@ -159,3 +160,26 @@ func _check_years_three_four() -> void:
 		"the crash choices do not buy, sell and hold for real")
 	_expect(not gray.is_empty() and str(((gray[0] as Dictionary).get("market_buy", {}) as Dictionary).get("asset_id", "")) == "ai_chip",
 		"the gray tip does not buy the chip theme it names")
+
+func _check_addressed_loss_order() -> void:
+	var event: Dictionary = DataRegistry.find_event("arc_invest_first_loss")
+	var before: Dictionary = GameState.serialize().duplicate(true)
+	GameState.money = 500000
+	GameState.portfolio = {"sp500": {"quantity": 2.0, "avg_price": 450000.0}, "kospi_etf": {"quantity": 1.0, "avg_price": 40000.0}}
+	GameState.market_prices["sp500"] = 400000.0
+	GameState.market_prices["kospi_etf"] = 35000.0
+	GameState.investment_skill = 30
+	GameState.flags["first_loss_instrument"] = "sp500"
+	var other: Dictionary = GameState.portfolio.kospi_etf.duplicate()
+	_expect(GameState.apply_choice(event, event.choices[2]), "loss order refused the selected US ETF")
+	_expect(GameState.money == 300000 and GameState.portfolio.sp500.avg_price < 450000 and GameState.portfolio.kospi_etf == other, "averaging changed the wrong account")
+	var row: Dictionary = GameState.event_log.back()
+	_expect(row.get("loss_fill", {}).get("asset_id") == "sp500", "filled instrument missing from the receipt")
+	GameState.money = 199999
+	_expect(not GameState.choice_available(event, event.choices[2]), "an unaffordable fixed-size order remained open")
+	_expect(GameState.apply_choice(event, event.choices[0]) and not GameState.portfolio.has("sp500") and GameState.portfolio.kospi_etf == other, "selling the selected holding liquidated another position")
+	GameState.market_prices["kospi_etf"] = 41000.0
+	_expect(not GameState.choice_available(event, event.choices[0]) and not GameState.choice_available(event, event.choices[2]), "a loss order was offered without a losing position")
+	GameState.flags.erase("held_through_loss")
+	_expect(GameState.apply_choice(event, event.choices[1]) and not GameState.flags.get("held_through_loss", false), "closing a recovered quote invented a holding decision")
+	GameState.load_from_dict(before)

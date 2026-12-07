@@ -854,6 +854,7 @@ func _full_story_record_month_cash_closing(snap: Dictionary) -> void:
 	var baseline_turn: int = first_turn if complete_month else GameState.turn
 	var routine_cash: float = 0.0
 	var installment_cash: float = 0.0
+	var relief_shift_cash := 0
 	var receipts: Dictionary = FULL_STORY_FLOW.snapshot()["routine_receipts"]
 	var found_partial_start := complete_month
 	for routine_turn in range(first_turn, GameState.turn + 1):
@@ -869,6 +870,7 @@ func _full_story_record_month_cash_closing(snap: Dictionary) -> void:
 				baseline_turn = routine_turn
 				found_partial_start = true
 		if found_partial_start:
+			relief_shift_cash += int(receipt.get("relief_shift_cash", 0))
 			routine_cash += float((receipt.get("effects", {}) as Dictionary).get("money", 0.0))
 			for unit in units:
 				if unit.get("kind") == "side_work":
@@ -890,6 +892,8 @@ func _full_story_record_month_cash_closing(snap: Dictionary) -> void:
 		"monthly_income": income, "housing_expense": housing, "loan_interest": interest,
 		"other_cash": change - routine_cash - income + housing + interest,
 	}
+	if relief_shift_cash > 0:
+		view["pending"]["relief_shift_cash"] = relief_shift_cash
 	var presented_home := GameState.get_presentation_home_background_id()
 	view["pending"]["home_surface"] = GameState.housing if presented_home.is_empty() else presented_home
 	if snap.has("salary_milestone"):
@@ -24018,7 +24022,10 @@ func _month_cash_causes(snap: Dictionary) -> Dictionary:
 	var lines := {}
 	if snap.has("night_shift_cash"):
 		lines[_tr("상하차 야간 근무", "Night loading shift")] = float(snap["night_shift_cash"])
-	lines[_tr("단기 일당", "Short-shift pay")] = float(snap["routine_cash"]) - float(snap.get("night_shift_cash", 0))
+	var relief := float(snap.get("relief_shift_cash", 0))
+	if relief > 0:
+		lines[preload("res://systems/YearTwoChoices.gd").line("allowance")] = relief
+	lines[_tr("단기 일당", "Short-shift pay")] = float(snap["routine_cash"]) - float(snap.get("night_shift_cash", 0)) - relief
 	var wage := float(snap.get("salary_paid", snap.get("salary_milestone", {}).get("won", 0)))
 	lines[_tr("급여", "Salary")] = wage
 	lines[_tr("월 수입", "Monthly income")] = float(snap["monthly_income"]) - wage

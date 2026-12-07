@@ -1374,7 +1374,7 @@ func _build_dialogue_log_button() -> void:
 	_refresh_dialogue_log_button(true)
 
 func _appointment_in_progress() -> bool:
-	return _current.get("id") == DECISION_PHONE.TABLE and not DECISION_PHONE.overlapping_evening().is_empty()
+	return _current.get("id") in [W96_FATHER_VISIT, YEAR_TWO.DINNER] or (_current.get("id") == DECISION_PHONE.TABLE and not DECISION_PHONE.overlapping_evening().is_empty())
 
 
 func _broker_at_sangchul() -> bool:
@@ -1424,7 +1424,7 @@ func _return_from_free_activities() -> void:
 	_refresh_hud()
 	if _showing_choices and _current.get("id") in PORTFOLIO_HABITS and is_instance_valid(_decision_phone):
 		_present_decision_phone()
-	if _current.get("id") == DECISION_PHONE.TABLE and _showing_choices and DECISION_PHONE.missed_table():
+	if _showing_choices and (_current.get("id") == YEAR_TWO.LOSS or (_current.get("id") == DECISION_PHONE.TABLE and DECISION_PHONE.missed_table())):
 		for old in _choice_box.get_children():
 			_choice_box.remove_child(old)
 			old.queue_free()
@@ -3955,10 +3955,12 @@ func _w19_reunion_prose_pages(prose: String) -> Dictionary:
 	data["result_location_cut_page"] = (data["source_indices"] as Array).find(arrival_source)
 	return data
 
+const YEAR_TWO := preload("res://systems/YearTwoChoices.gd")
 const YEAR_ONE_CONTINUITY := preload("res://systems/YearOneFilm.gd")
 
 func _decision_result(id: String, idx: int, source: String) -> String:
 	if not _read_only_replay:
+		source = YEAR_TWO.result(id, idx, source)
 		source = YEAR_ONE_CONTINUITY.with_investment_advice(id, idx, source)
 		if id == YEAR_ONE_CONTINUITY.DAEUN_REGULAR and idx < 3 and not YEAR_ONE_CONTINUITY.has_first_name():
 			source = YEAR_ONE_CONTINUITY.line("introduce") + "\n\n" + source
@@ -5929,6 +5931,8 @@ func _resolved_story_description(event: Dictionary) -> String:
 		desc_raw = DECISION_PHONE.scene_opening(event_id, desc_raw)
 		desc_raw = YEAR_ONE_CONTINUITY.with_busan_memory(event_id, desc_raw)
 		desc_raw = YEAR_ONE_CONTINUITY.with_last_weeks_visit(event_id, desc_raw, GameState.turn, GameState.event_log)
+		if GameState.get_run_year_index() == 2:
+			desc_raw = YEAR_TWO.opening(event_id, desc_raw)
 	var desc := _fmt(_full_story_meeting_description(event_id, desc_raw))
 	# The schema does not store a current-run action echo. Gallery roots are
 	# authored without one, so a later run must not invent a new preface.
@@ -6322,6 +6326,8 @@ func _record_current_dialogue_source() -> void:
 
 func _record_dialogue_choice(choice: Dictionary, choice_index: int) -> void:
 	var base_text := str(choice.get("text", _tr("선택", "Choose")))
+	if not _read_only_replay:
+		base_text = YEAR_TWO.choice_text(str(_current.get("id")), choice_index, base_text)
 	var visible_text := _fmt(_moral_perception_text(
 		choice.get("text_if_moral", {}), base_text))
 	_append_dialogue_log_entry({
@@ -6958,6 +6964,16 @@ func _apply_authored_result_location(play_cut_cue: bool = false) -> void:
 	_sync_story_cash_slip(_story_source_paragraph_index(_para_index))
 	var background_id := _w8_result_background_for_page(_para_index)
 	var event_id := str(_current.get("id", ""))
+	if not _read_only_replay and _pending_after_result:
+		if event_id == YEAR_TWO.JANUARY and _pending_result_choice_index == 2:
+			var action := str(YEAR_TWO.contact_receipt().get("contact_action", ""))
+			if action == "cart":
+				background_id = "convenience_delivery_cart"
+			elif action == "counter":
+				background_id = "cafe_seoul"
+		if event_id == YEAR_TWO.DINNER and _pending_result_choice_index == 3 and _story_source_paragraph_index(_para_index) >= 1:
+			background_id = "warehouse_inventory_night"
+			_portrait_frame.hide()
 	if not _read_only_replay and _pending_after_result and event_id == DECISION_PHONE.TABLE and _pending_result_choice_index == 1:
 		var source := _story_source_paragraph_index(_para_index)
 		var had_booking := not DECISION_PHONE.overlapping_evening().is_empty()
@@ -10120,6 +10136,7 @@ func _show_choices():
 	_set_portrait_choice_focus(true)
 	# 유물 제시(역전재판식): requires_item 게이팅 — 보유한 유물만 선택지로 노출.
 	# 표시 번호는 순차, 바인딩은 원래 인덱스 유지(_on_choice가 choices[idx]를 씀).
+	var first_choice: Button
 	var display_n := 0
 	for i in _visible_choice_indices(_current):
 		var ch: Dictionary = choices[i]
@@ -10132,11 +10149,15 @@ func _show_choices():
 		group.scale = Vector2(0.986, 0.986)
 		_choice_box.add_child(group)
 		var base_text := str(ch.get("text", _tr("선택", "Choose")))
+		if not _read_only_replay:
+			base_text = YEAR_TWO.choice_text(str(_current.get("id")), i, base_text)
 		var perceived_text: String = _moral_perception_text(ch.get("text_if_moral", {}), base_text)
 		var hold_seconds := 0.0 if _read_only_replay \
 			else _hold_choice_seconds(str(_current.get("id", "")), i)
 		var btn = _make_choice_button(_fmt(perceived_text), i, display_n, hold_seconds)
 		group.add_child(btn)
+		if first_choice == null:
+			first_choice = btn
 	if not _read_only_replay:
 		for i in choices.size():
 			var ch: Dictionary = choices[i]
@@ -10151,6 +10172,24 @@ func _show_choices():
 			reason.add_theme_color_override("font_color", Color("#c9bdad"))
 			reason.text = _blocked_choice_text(ch)
 			_choice_box.add_child(reason)
+	if not _read_only_replay and _current.get("id") == YEAR_TWO.DINNER:
+		var clock := UIStyle.make_label(YEAR_TWO.line("deadline"), 18, UIStyle.C_TEXT_PRIMARY)
+		_choice_box.add_child(clock)
+		_choice_box.move_child(clock, 0)
+	if not _read_only_replay and _current.get("id") == YEAR_TWO.LOSS and YEAR_TWO.losses().size() > 1:
+		var assets := YEAR_TWO.losses()
+		var picker := OptionButton.new()
+		picker.name = "LossPosition"
+		for asset in assets:
+			picker.add_item(YEAR_TWO.asset_name(asset))
+		picker.select(assets.find(YEAR_TWO.instrument()))
+		picker.item_selected.connect(func(index: int):
+			GameState.flags["first_loss_instrument"] = assets[index]
+			for button in _choice_box.find_children("*", "Button", true, false):
+				if button.has_meta("choice_index"):
+					var idx := int(button.get_meta("choice_index"))
+					button.text = "%d.  %s" % [button.get_meta("choice_display_num"), YEAR_TWO.choice_text(YEAR_TWO.LOSS, idx, _current.choices[idx].text)])
+		_choice_box.add_child(picker)
 	if _broker_at_sangchul():
 		var broker := Button.new()
 		broker.name = "SangchulBrokerage"
@@ -10165,10 +10204,8 @@ func _show_choices():
 		tw.parallel().tween_property(group_node, "modulate:a", 1.0, 0.20).set_delay(0.04 * float(i))
 		tw.parallel().tween_property(group_node, "scale", Vector2.ONE, 0.24).set_delay(0.04 * float(i)).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	# 컨트롤러: 첫 번째 그룹의 버튼에 포커스 (A 버튼으로 즉시 선택 가능)
-	if _choice_box.get_child_count() > 0:
-		var first_group = _choice_box.get_child(0)
-		if first_group.get_child_count() > 0:
-			first_group.get_child(0).grab_focus()
+	if first_choice != null:
+		first_choice.grab_focus()
 	if bool(_current.get("timed", false)) and not _read_only_replay:
 		_start_story_choice_countdown(
 			maxi(1, int(_current.get("timer_seconds", 12))),
@@ -10774,6 +10811,8 @@ func _on_choice(idx: int):
 					"_restore_serialized_snapshot_exact",
 					chapter5_finale_choice_snapshot)
 			return
+		if current_event_id in [YEAR_TWO.LOSS, YEAR_TWO.JANUARY]:
+			result = _fmt(_decision_result(current_event_id, idx, str(choice.get("result_text", ""))))
 		if record_offer:
 			GameState.event_log.back()["offered_decision"] = offered_decision
 		if v2_choice_transaction:
