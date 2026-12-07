@@ -197,6 +197,8 @@ func _open_venue(key: String) -> void:
 func _end_visit(key: String, area: Control) -> void:
 	var result: Dictionary = session.get_session_summary()
 	preload("res://systems/YearThreeChoices.gd").record_free_visit(key, int(result.get("rounds", 0)))
+	if key == "casino" and int(result.get("rounds", 0)) > 0:
+		GameState.flags["free_casino_rounds"] = int(GameState.flags.get("free_casino_rounds", 0)) + int(result.rounds)
 	if int(result.get("rounds", 0)) > 0:
 		var action := {"trading": "invest_trading", "race": "gamble_racetrack", "casino": "gamble_casino", "holdem": "gamble_holdem"}
 		var place := "racetrack" if key == "race" else key

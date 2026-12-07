@@ -1,6 +1,6 @@
 # WORK_LOG.md — 강남드림 작업 기록
 
-- [5년 차 선택·엔딩](queue_archive/ORDER-841-YEARS-1-5-CONTINUITY.md#다섯-해의-마지막-선택)
+- [5년 차 카지노·창구](queue_archive/ORDER-841-YEARS-1-5-CONTINUITY.md#카지노와-접수-창구)
 - [2년 차 약속·주문](queue_archive/ORDER-841-YEARS-1-5-CONTINUITY.md#두-번째-해의-약속과-주문)
 
 - [12.07.9 금요일 두 약속·증권 앱·카페와 납품 회고](queue_archive/ORDER-841-FIRST-YEAR-AGENCY.md#금요일의-두-약속과-증권-앱-첫-방문).

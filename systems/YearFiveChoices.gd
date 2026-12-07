@@ -87,6 +87,8 @@ static func quoted_choice(event: Dictionary, idx: int, original: String) -> Stri
 
 
 static func description(id: String, original: String) -> String:
+	if id == "gamble_y5_last_table" and preload("res://systems/GambleSettlement.gd").casino_rounds(GameState.flags) >= 2:
+		return line("casino_return")
 	if id == WEDDING:
 		var event: Dictionary = DataRegistry.find_event(id)
 		var quote := wedding_quote(event.choices[0])

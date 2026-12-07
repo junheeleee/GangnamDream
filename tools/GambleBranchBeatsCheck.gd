@@ -47,7 +47,8 @@ func _check_ledger() -> void:
 		_expect(not event.is_empty() and (event.get("choices", []) as Array).size() >= 2,
 			"gambling beat missing or without a decision: " + event_id)
 		_expect(not (raw as Dictionary).get("requires", []).is_empty()
-				or not (raw as Dictionary).get("requires_any", []).is_empty(),
+				or not (raw as Dictionary).get("requires_any", []).is_empty()
+				or bool((raw as Dictionary).get("casino_opportunity", false)),
 			"gambling beat opens without a player fact: " + event_id)
 		for choice in event.get("choices", []):
 			if float(((choice as Dictionary).get("effects", {}) as Dictionary).get("money", 0.0)) < 0.0:

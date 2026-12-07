@@ -38,6 +38,24 @@ static func _receipts(flags: Dictionary) -> Array:
 	return (receipts as Dictionary).values() if receipts is Dictionary else []
 
 
+const LAST_TABLE := "gamble_y5_last_table"
+
+static func casino_rounds(flags: Dictionary) -> int:
+	var total := int(flags.get("free_casino_rounds", 0))
+	for raw in _receipts(flags):
+		if raw is Dictionary and raw.get("activity_id") == "jeongseon_casino" and raw.get("status") == "closed":
+			total += int(raw.get("rounds", 0))
+	return total
+
+
+static func last_table_available(flags: Dictionary) -> bool:
+	if flags.get(STOPPED_AHEAD_FLAG, false) or flags.get("in_recovery_started", false):
+		return false
+	return flags.get("casino_club_introduced", false) or flags.get("jeongseon_first_visit", false) \
+		or flags.has("jeongseon_session_win") or flags.has("jeongseon_session_loss") \
+		or flags.get(KEPT_GOING_FLAG, false) or casino_rounds(flags) > 0
+
+
 static func gamble_net(flags: Dictionary) -> int:
 	var total := 0
 	for raw in _receipts(flags):
@@ -70,13 +88,26 @@ static func _tr(ko: String, en: String) -> String:
 	return LocaleManager.ui(ko, en)
 
 
+static func _door_memory(flags: Dictionary) -> String:
+	if flags.get("passed_casino_door", false):
+		return preload("res://locale/year_five_choices.json").data.door_passed[LocaleManager.language]
+	for activity in _receipts(flags):
+		if activity is Dictionary and activity.get("source_event_id") == LAST_TABLE and activity.get("status") in ["closed", "cancelled"]:
+			var key := "door_played" if int(activity.get("rounds", 0)) > 0 else "door_watched"
+			return preload("res://locale/year_five_choices.json").data[key][LocaleManager.language]
+	return ""
+
+
 ## The aftermath page's year-5 gambling lines, in story order. Empty when the
 ## run never sat at a table or made none of these choices.
 static func aftermath(flags: Dictionary) -> Array:
 	var lines: Array = []
+	var door := _door_memory(flags)
 	if bool(flags.get(STOPPED_AHEAD_FLAG, false)):
 		lines.append(_tr("그해 겨울에 넣은 봉투는 아직 은행에 있다. 꺼내러 간 적은 없다.",
 			"The envelope I deposited that winter is still at the bank. I've never gone back for it."))
+	elif not door.is_empty():
+		lines.append(door)
 	elif bool(flags.get(LAST_TABLE_LEFT_FLAG, false)):
 		lines.append(_tr("마지막이라고 정한 밤, 칩을 바꾸고 일어섰다. 그 뒤로 그 계단을 다시 내려간 적은 없다.",
 			"On the night I called the last, I cashed out and stood up. I haven't gone down those stairs since."))

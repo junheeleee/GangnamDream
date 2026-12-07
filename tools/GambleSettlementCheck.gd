@@ -64,7 +64,10 @@ func _check_scenes() -> void:
 		_expect(choices.size() == 2, "%s does not have two choices" % event_id)
 		for raw in choices:
 			var flags: Array = (raw as Dictionary).get("flags", [])
-			_expect(flags.size() == 1 and readers.has(str(flags[0])), "%s writes an unread flag %s" % [event_id, str(flags)])
+			var opens_table: bool = event_id == SET.LAST_TABLE and raw == choices[0]
+			if opens_table:
+				_expect(flags.has("open_casino_after_story") and FLOW.ACTIVITY_SOURCES.jeongseon_casino.has([SET.LAST_TABLE, 0]), "the door must open the actual casino")
+			_expect(flags.size() == (2 if opens_table else 1) and readers.has(str(flags[0])), "%s writes an unread flag %s" % [event_id, str(flags)])
 		for lang in LANGS:
 			var o := _overlay(lang, event_id)
 			_expect(not o.is_empty() and str(o.get("title", "")) != "" and str(o.get("description", "")) != ""
@@ -117,6 +120,12 @@ func _check_beats() -> void:
 	playing[SET.KEPT_GOING_FLAG] = true
 	_expect(BEATS.take_scene(playing, 210, true, always, data, {"gamble_net": SET.gamble_net(playing)}) == "gamble_y5_last_table",
 		"a run that kept going does not reach the last table")
+	var declined := {"arc_sangchul_casino_seen": true, "holdem_visited": true, "holdem_quit": true}
+	_expect(BEATS.take_scene(declined, 205, true, always, data) == "", "a folded hold’em hand never admits a casino visit")
+	var regular := _receipts([0], "jeongseon_casino")
+	_expect(SET.casino_rounds(regular) == 3 and BEATS.take_scene(regular, 205, true, always, data) == SET.LAST_TABLE, "settled casino rounds admit the door even on a net-zero night")
+	regular["in_recovery_started"] = true
+	_expect(not SET.last_table_available(regular), "even a regular may stop gambling")
 	var never := _receipts([])
 	_expect(BEATS.take_scene(never, 210, true, always, data, {"gamble_net": 0}) == "", "a run that never gambled settles up")
 	var invited := {"casino_club_introduced": true}

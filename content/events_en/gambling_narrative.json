@@ -231,15 +231,15 @@
   {
     "id": "gamble_y5_last_table",
     "title": "The Last Table",
-    "description": "He had decided before coming in that this was the last time. It was not the first time he had decided that.\n\nThree a.m. Three people left at the table. Only the dealer's shuffle kept time.\nThe chips in front of {name} were a little fewer than when he arrived. A little was the problem. One hand could win it back.\n\nTwo hours until the first train.",
+    "description": "Cards riffled beyond the revolving door. {name} stood beside it.\n\nThe time of the last bus was reflected in the glass. There was still a ride back.",
     "choices": [
       {
-        "text": "Sit for one more hand",
-        "result_text": "One hand became two. Later he could not count how many.\n\nWhen he came out the sky was gray. The first train was gone, and everyone waiting for the next one had a commuter's face.\n{name} stood among them, rolling one chip he never cashed between his fingers."
+        "text": "Push the door and look around inside",
+        "result_text": "Inside, a dealer pulled out an empty chair. The cashier was beside it. His wallet was still in his pocket."
       },
       {
-        "text": "Cash out and stand up",
-        "result_text": "The cashier counted the chips and slid back cash. Less than he had come in with.\n\nAll the way up the stairs he could hear the shuffle behind him. He did not look back.\nThe first train was empty. {name} sat by the window and watched the sun come up from start to finish."
+        "text": "Walk to the bus stop",
+        "result_text": "By the time he reached the stop, he could no longer hear the cards."
       }
     ]
   },

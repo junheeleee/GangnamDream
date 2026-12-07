@@ -292,5 +292,54 @@
     "ja": "窓口で部数を聞かれ、ジヨンは原本とミンソの確認用控え、それにクリップに挟んだ対照表を広げた。",
     "zh-CN": "柜员问还剩几份。Jiyeon摊开了原件、Minseo的审核本，还有夹在一起的对照表。",
     "zh-TW": "行員問還剩幾份。Jiyeon攤開了原件、Minseo的審核本，還有夾在一起的對照表。"
+  },
+  "casino_return": {
+    "ko": "새벽 세 시. 유리문 너머에서 딜러가 카드를 섞었다. 칩이 부딪히는 작은 소리까지 여기서 들렸다.\n\n{name}은 유리에 비친 자기 손을 봤다. 칩을 쌓을 때처럼 엄지와 검지가 맞닿아 있었다. 뒤쪽 정류장에는 아직 차가 서 있었다.",
+    "en": "Three in the morning. Behind the glass a dealer shuffled the cards. He could even hear the chips click.\n\n{name} saw his hand reflected in the glass. His thumb touched his forefinger the way it did when he stacked chips. A bus was still waiting behind him.",
+    "ja": "午前三時。ガラスの向こうでディーラーがカードを切った。チップの触れ合う小さな音まで聞こえた。\n\nガラスに映る{name}の手は、チップを積むときのように親指と人差し指が触れ合っていた。背後のバス停にはまだバスがいた。",
+    "zh-CN": "凌晨三点。玻璃门那边，荷官正在洗牌。连筹码轻轻相碰的声音都听得见。\n\n{name}看见自己映在玻璃上的手。拇指和食指碰在一起，跟摞筹码时一样。身后车站里还停着一辆车。",
+    "zh-TW": "凌晨三點。玻璃門另一頭，荷官正在洗牌。連籌碼輕輕碰撞的聲音都聽得見。\n\n{name}看見自己映在玻璃上的手。拇指和食指碰在一起，跟疊籌碼時一樣。身後站牌旁還停著一輛公車。"
+  },
+  "filing_exit": {
+    "ko": "뒤에서 접수실 문이 닫혔다. 복도 끝에 와서야 발을 멈췄다.",
+    "en": "The door to the filing office closed behind him. He stopped at the end of the hall.",
+    "ja": "後ろで受付の扉が閉まった。廊下の突き当たりで足を止めた。",
+    "zh-CN": "身后的受理室关上了门。他走到走廊尽头，停下脚步。",
+    "zh-TW": "身後的受理室關上了門。他走到走廊盡頭，停下腳步。"
+  },
+  "door_passed": {
+    "ko": "그날은 유리에 비친 막차 시간을 보고 정류장으로 걸어갔다.",
+    "en": "That night I checked the bus time in the glass and walked to the stop.",
+    "ja": "あの夜はガラスに映った最終バスの時刻を見て、バス停へ歩いた。",
+    "zh-CN": "那晚我看了玻璃上映出的末班车时间，走向车站。",
+    "zh-TW": "那晚我看了玻璃上映出的末班車時間，走向公車站。"
+  },
+  "door_watched": {
+    "ko": "그날 안쪽에서 들은 건 카드를 섞는 소리였다. 지갑을 열지는 않았다.",
+    "en": "That night I stood inside and listened to the shuffle. My wallet stayed shut.",
+    "ja": "あの夜は中でカードを切る音を聞いた。財布は開かなかった。",
+    "zh-CN": "那晚我站在里面听人洗牌，钱包一直没打开。",
+    "zh-TW": "那晚我站在裡頭聽人洗牌，皮夾一直沒打開。"
+  },
+  "door_played": {
+    "ko": "유리에 비친 버스 시간을 보고도 안으로 들어갔다. 그날 건 돈은 거래 내역에 남았다.",
+    "en": "I saw the bus time in the glass and went in anyway. The wager is still on that night’s statement.",
+    "ja": "ガラスに映ったバスの時刻を見ても、中へ入った。あの夜の賭け金は明細に残っている。",
+    "zh-CN": "我看见了玻璃上的末班车时间，还是走了进去。那晚的赌注留在账上。",
+    "zh-TW": "我看見了玻璃上的末班車時間，還是走了進去。那晚的賭注留在帳上。"
+  },
+  "old_casino_result_0": {
+    "ko": "한 판은 두 판이 됐다. 몇 판이었는지는 나중에 세지 못했다.\n\n밖으로 나왔을 때 하늘이 회색이었다. 첫차는 이미 떠났고, 다음 차를 기다리는 사람들은 모두 출근하는 얼굴이었다.\n{name}은 그 사이에 서서, 주머니 속 칩 하나를 바꾸지 않은 채 손가락으로 굴렸다.",
+    "en": "One hand became two. Later he could not count how many.\n\nWhen he came out the sky was gray. The first train was gone, and everyone waiting for the next one had a commuter's face.\n{name} stood among them, rolling one chip he never cashed between his fingers.",
+    "ja": "一局は二局になった。何局だったか、あとで数えられなかった。\n\n外に出ると空は灰色だった。始発はもう出ていて、次の便を待つ人はみな出勤する顔をしていた。\n{name}はその中に立ち、換えなかったチップを一枚、ポケットの中で指先で転がした。",
+    "zh-CN": "一局变成了两局。到底几局，后来他数不清了。\n\n出来时天是灰的。首班车已经开走，等下一班的人都是一张上班的脸。\n{name}站在他们中间，用手指在口袋里转着一枚没换的筹码。",
+    "zh-TW": "一局變成了兩局。到底幾局，後來他數不清了。\n\n出來時天是灰的。首班車已經開走，等下一班的人都是一張上班的臉。\n{name}站在他們中間，用手指在口袋裡轉著一枚沒換的籌碼。"
+  },
+  "old_casino_result_1": {
+    "ko": "환전 창구 직원이 칩을 세어 현금으로 밀어 주었다. 들어올 때보다 적은 돈이었다.\n\n계단을 올라가는 동안 뒤에서 카드 섞는 소리가 계속 들렸다. 돌아보지 않았다.\n첫차는 텅 비어 있었다. {name}은 창가에 앉아 해가 뜨는 걸 처음부터 끝까지 봤다.",
+    "en": "The cashier counted the chips and slid back cash. Less than he had come in with.\n\nAll the way up the stairs he could hear the shuffle behind him. He did not look back.\nThe first train was empty. {name} sat by the window and watched the sun come up from start to finish.",
+    "ja": "換金窓口の係員がチップを数え、現金を押し出した。入ったときより少ない金だった。\n\n階段を上るあいだ、後ろでカードを切る音が続いていた。振り返らなかった。\n始発はがらがらだった。{name}は窓際に座り、日が昇るのを最初から最後まで見た。",
+    "zh-CN": "兑换窗口的工作人员数好筹码，把现金推了过来。比进来时少。\n\n上楼梯的一路上，身后的洗牌声一直没停。他没有回头。\n首班车空荡荡的。{name}坐在窗边，从头到尾看完了日出。",
+    "zh-TW": "兌換窗口的工作人員數好籌碼，把現金推了過來。比進來時少。\n\n上樓梯的一路上，身後的洗牌聲一直沒停。他沒有回頭。\n首班車空蕩蕩的。{name}坐在窗邊，從頭到尾看完了日出。"
   }
 }

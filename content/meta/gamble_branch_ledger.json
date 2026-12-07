@@ -26,6 +26,6 @@
     {"event_id": "jeongseon_big_loss_bus", "min_week": 97, "max_week": 200, "requires": ["jeongseon_session_loss"], "forbids": ["in_recovery_started"]},
     {"event_id": "gamble_y5_stop_ahead", "min_week": 193, "max_week": 220, "requires_any": ["racetrack_visited", "holdem_visited", "casino_club_introduced", "jeongseon_session_win", "jeongseon_session_loss"], "gamble_net_min": 1, "forbids": ["gamble_stopped_ahead", "gamble_kept_going", "in_recovery_started"]},
     {"event_id": "gamble_y5_empty_hands", "min_week": 200, "max_week": 236, "requires_any": ["racetrack_visited", "holdem_visited", "casino_club_introduced", "jeongseon_session_win", "jeongseon_session_loss"], "gamble_net_max": -1, "forbids": ["gamble_ledger_faced", "gamble_ledger_buried", "in_recovery_started"]},
-    {"event_id": "gamble_y5_last_table", "min_week": 205, "max_week": 232, "requires_any": ["racetrack_visited", "holdem_visited", "casino_club_introduced", "jeongseon_session_win", "jeongseon_session_loss"], "forbids": ["gamble_stopped_ahead", "gamble_last_table_sat", "gamble_last_table_left", "in_recovery_started"]}
+    {"event_id": "gamble_y5_last_table", "min_week": 205, "max_week": 232, "casino_opportunity": true, "forbids": ["gamble_stopped_ahead", "gamble_last_table_sat", "gamble_last_table_left", "in_recovery_started"]}
   ]
 }

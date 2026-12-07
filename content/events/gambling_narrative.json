@@ -705,19 +705,19 @@
   {
     "id": "gamble_y5_last_table",
     "title": "마지막 판",
-    "description": "이번이 마지막이라고, 들어오기 전에 정했다. 정한 건 처음이 아니었다.\n\n새벽 세 시. 테이블에 남은 사람은 셋이었다. 딜러가 카드를 섞는 소리만 일정했다.\n{name} 앞의 칩은 들어올 때보다 조금 적었다. 조금이라는 게 문제였다. 한 판이면 되돌릴 수 있는 만큼이었다.\n\n첫차까지 두 시간이 남아 있었다.",
+    "description": "카지노 회전문 너머로 카드 섞는 소리가 새어 나왔다. {name}은 문 옆에 섰다.\n\n유리에 막차 시간이 비쳤다. 아직 돌아갈 차가 있었다.",
     "category": "gambling",
     "rarity": "rare",
     "weight": 0,
-    "background": "casino",
+    "background": "jeongseon_casino_exterior",
     "portrait": "player_normal",
     "conditions": {
-      "flag": "racetrack_visited",
       "min_turn": 205,
       "no_flag": [
         "gamble_stopped_ahead",
         "gamble_last_table_sat",
-        "gamble_last_table_left"
+        "gamble_last_table_left",
+        "in_recovery_started"
       ]
     },
     "tags": [
@@ -727,29 +727,25 @@
     "cooldown": 20,
     "choices": [
       {
-        "text": "한 판만 더 앉는다",
-        "effects": {
-          "addiction_tendency": 8,
-          "mental": -6,
-          "health": -3
-        },
+        "text": "회전문을 밀고 안을 둘러본다",
         "flags": [
-          "gamble_last_table_sat"
+          "gamble_last_table_sat",
+          "open_casino_after_story"
         ],
-        "result_text": "한 판은 두 판이 됐다. 몇 판이었는지는 나중에 세지 못했다.\n\n밖으로 나왔을 때 하늘이 회색이었다. 첫차는 이미 떠났고, 다음 차를 기다리는 사람들은 모두 출근하는 얼굴이었다.\n{name}은 그 사이에 서서, 주머니 속 칩 하나를 바꾸지 않은 채 손가락으로 굴렸다.",
-        "follow_up_event": ""
+        "result_text": "문 안쪽에서 딜러가 빈 의자를 당겼다. 환전 창구는 그 옆이었다. 지갑은 아직 주머니에 있었다.",
+        "follow_up_event": "",
+        "result_background": "casino",
+        "result_ambience": "casino"
       },
       {
-        "text": "칩을 바꾸고 일어선다",
-        "effects": {
-          "mental": 8,
-          "addiction_tendency": -8
-        },
+        "text": "정류장으로 걸어간다",
         "flags": [
           "gamble_last_table_left"
         ],
-        "result_text": "환전 창구 직원이 칩을 세어 현금으로 밀어 주었다. 들어올 때보다 적은 돈이었다.\n\n계단을 올라가는 동안 뒤에서 카드 섞는 소리가 계속 들렸다. 돌아보지 않았다.\n첫차는 텅 비어 있었다. {name}은 창가에 앉아 해가 뜨는 걸 처음부터 끝까지 봤다.",
-        "follow_up_event": ""
+        "result_text": "정류장에 닿자 카드 섞는 소리가 끊겼다.",
+        "follow_up_event": "",
+        "result_background": "jeongseon_casino_exterior",
+        "result_ambience": "street"
       }
     ]
   },

@@ -30,4 +30,5 @@ static func take_scene(flags: Dictionary, turn: int, has_job: bool, event_exists
 	var source: Dictionary = data if not data.is_empty() else ledger()
 	var ctx := {"turn": turn, "has_job": has_job}
 	ctx.merge(extra)
+	ctx["casino_opportunity"] = preload("res://systems/GambleSettlement.gd").last_table_available(flags)
 	return ENGINE.take(source, STATE_FLAG, flags, ctx, event_exists)

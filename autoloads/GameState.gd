@@ -2641,6 +2641,10 @@ func apply_choice(event, authored_choice) -> bool:
 		"choice": format_event_text(str(choice.get("text", ""))),
 		"result": format_event_text(str(choice.get("result_text", ""))),
 	}
+	if id == "gamble_y5_last_table":
+		event_entry["casino_door"] = true
+		if receipt_choice_index == 1:
+			flags["passed_casino_door"] = true
 	if not payment.is_empty():
 		event_entry["year_five_payment"] = payment
 	if id == YEAR_FIVE.FILE and YEAR_FIVE.condition() != "":

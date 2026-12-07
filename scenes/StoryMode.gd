@@ -1376,6 +1376,8 @@ func _build_dialogue_log_button() -> void:
 
 func _appointment_in_progress() -> bool:
 	var id := str(_current.get("id", ""))
+	if id == YEAR_FIVE.APPLY:
+		return not _left_filing_counter()
 	if YEAR_FOUR.held_at_scene(id, _pending_after_result, _pending_result_choice_index, _story_source_paragraph_index(_para_index)):
 		return true
 	if id == M27_JAEHYUK_PITCH:
@@ -1383,6 +1385,11 @@ func _appointment_in_progress() -> bool:
 	if id in YEAR_THREE.CAFE_CONVERSATION:
 		return not _is_w132_stair_result() and not YEAR_THREE.left_cafe(id, _pending_after_result, _pending_result_choice_index, _story_source_paragraph_index(_para_index))
 	return _current.get("id") in [W96_FATHER_VISIT, YEAR_TWO.DINNER] or (_current.get("id") == DECISION_PHONE.TABLE and not DECISION_PHONE.overlapping_evening().is_empty())
+
+
+func _left_filing_counter() -> bool:
+	return _current.get("id") == YEAR_FIVE.APPLY and _pending_after_result and not _paragraphs.is_empty() \
+		and _story_source_paragraph_index(_para_index) == _story_source_paragraph_index(_paragraphs.size() - 1)
 
 
 func _broker_at_sangchul() -> bool:
@@ -3970,7 +3977,13 @@ const YEAR_ONE_CONTINUITY := preload("res://systems/YearOneFilm.gd")
 
 func _decision_result(id: String, idx: int, source: String) -> String:
 	if not _read_only_replay:
+		if id == "gamble_y5_last_table":
+			var old := YEAR_FIVE.receipt(id, GameState.turn)
+			if not old.is_empty() and not old.has("casino_door") and not str(old.get("result", "")).is_empty():
+				return YEAR_FIVE.line("old_casino_result_" + str(idx))
 		source = YEAR_FIVE.result(id, idx, source)
+		if id == YEAR_FIVE.APPLY:
+			source += "\n\n" + YEAR_FIVE.line("filing_exit")
 		source = YEAR_FOUR.result(id, idx, YEAR_TWO.result(id, idx, source))
 		source = YEAR_ONE_CONTINUITY.with_investment_advice(id, idx, source)
 		if id == YEAR_ONE_CONTINUITY.DAEUN_REGULAR and idx < 3 and not YEAR_ONE_CONTINUITY.has_first_name():
@@ -5258,6 +5271,7 @@ func _load_next_event():
 	# bounded stack frame; recursive self-calls made queue length a stack-overflow
 	# input even though every individual rejection was otherwise safe.
 	var event_id := ""
+	var dropped_casino_root := false
 	while true:
 		# A saved result is allowed to render over its own fatal choice once. If
 		# that exact restore root is missing, rejected, or consumed, re-evaluate
@@ -5271,10 +5285,17 @@ func _load_next_event():
 			_finish_all()
 			return
 		if _queue.is_empty():
-			_finish_all()
+			_finish_all(dropped_casino_root)
 			return
 		var previous_event_id := str(_current.get("id", "")).strip_edges()
 		event_id = str(_queue.pop_front())
+		if event_id == "gamble_y5_last_table" and not _read_only_replay and str(_pending_restore_context.get("phase", "")) != "result" \
+				and not preload("res://systems/GambleSettlement.gd").last_table_available(GameState.flags) and FULL_STORY_FLOW.drop_unearned_last_table():
+			dropped_casino_root = true
+			_pending_restore_context.clear()
+			_next_transition_mode = ""
+			_next_transition_contract = {}
+			continue
 		if _read_only_replay and not _gallery_replay_event_allowed(event_id):
 			_fail_closed_gallery_replay()
 			return
@@ -7173,6 +7194,9 @@ func _apply_authored_result_location(play_cut_cue: bool = false) -> void:
 		var at_exit := _pending_result_choice_index == 2 \
 			and _story_source_paragraph_index(_para_index) == 1
 		background_id = "bank_loan_exit_day" if at_exit else "bank_loan_counter_day"
+	elif _pending_after_result and event_id == YEAR_FIVE.APPLY:
+		background_id = W177_WITHDRAWAL_CORRIDOR if _left_filing_counter() else "office"
+		_refresh_activities_label()
 	elif _pending_after_result and event_id == W177_SELF_REVIEW and _pending_result_choice_index == 2:
 		# The confirmation stays in the room. Only the receipt is read outside.
 		background_id = W177_WITHDRAWAL_CORRIDOR if _story_source_paragraph_index(_para_index) == 1 else "meeting"
@@ -11710,7 +11734,7 @@ func _argument_value(args: PackedStringArray, prefix: String) -> String:
 
 
 # ── 종료 ──────────────────────────────────────────────────────
-func _finish_all():
+func _finish_all(dropped_casino_root: bool = false):
 	if _transitioning:
 		return
 	var ret = GameState.story_return_scene
@@ -11721,7 +11745,7 @@ func _finish_all():
 			and not _story_has_pending_fatal_state():
 		if not _queue.is_empty() or _pending_after_result \
 				or _pending_result_choice_index >= 0 \
-				or not FULL_STORY_FLOW.close_chain():
+				or not (FULL_STORY_FLOW.close_chain() or (dropped_casino_root and FULL_STORY_FLOW.ready_to_advance())):
 			push_error("Full story preview could not close its complete chain")
 			return
 	_transitioning = true

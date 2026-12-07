@@ -136,7 +136,7 @@ const ACTIVITY_SOURCES := {
 	"holdem": [["holdem_regular", 0],
 		["habit_holdem_night", 0], ["habit_holdem_regular", 0]],
 	"jeongseon_casino": [["casino_chip_exchange", 0], ["casino_chip_exchange", 1],
-		["habit_casino_trip", 0], ["habit_casino_regular", 0]],
+		["habit_casino_trip", 0], ["habit_casino_regular", 0], ["gamble_y5_last_table", 0]],
 	# ORDER-839 T1: the portfolio habit's "open the app" choice opens the board.
 	"trading_floor": [["habit_portfolio_check", 0], ["habit_portfolio_regular", 0]],
 }
@@ -460,6 +460,28 @@ static func close_result(
 	if is_full_run() and not expression and HANBIT.WEEK.get(event_id, 0) == GameState.turn:
 		if event_id == HANBIT.APPLICATION or HANBIT.scheduled_event(GameState.turn, GameState.flags) == event_id:
 			GameState.flags[HANBIT.RECEIPT[event_id]] = true
+	_store(state)
+	return true
+
+
+## An old save may already be waiting inside the casino on the strength of a
+## hold'em visit. Remove only its as-yet unanswered root, keeping other reads.
+static func drop_unearned_last_table() -> bool:
+	const ID := "gamble_y5_last_table"
+	if not is_full_run() or not valid_session():
+		return false
+	if not _applied_choice_witness(ID, 0, GameState.turn).is_empty() or not _applied_choice_witness(ID, 1, GameState.turn).is_empty():
+		return false
+	var state := snapshot()
+	var chain: Dictionary = state.chain
+	if chain.is_empty() or chain.closed or chain.pending_event_ids.is_empty():
+		return false
+	if chain.pending_event_ids.front() != ID or not chain.roots.has(ID):
+		return false
+	chain.pending_event_ids.pop_front()
+	chain.roots.erase(ID)
+	if chain.roots.is_empty():
+		state.chain = {}
 	_store(state)
 	return true
 

@@ -65,6 +65,7 @@ func _tr(ko: String, en: String) -> String:
 	return LocaleManager.ui(ko, en)
 
 func open() -> void:
+	GameState.flags["jeongseon_first_visit"] = true
 	visible = true
 	BGMPlayer.enter_activity_ambience("casino")
 	BGMPlayer.enter_casino_music("floor")
@@ -765,7 +766,6 @@ func _on_sub_game_closed() -> void:
 		if _session_rounds == 0:
 			GameState.flags["jeongseon_session_loss"] = false
 			GameState.flags["jeongseon_session_win"] = false
-			GameState.flags["jeongseon_first_visit"] = true
 		_session_rounds += rounds
 		if not _active_game_id.is_empty() and not _session_games.has(_active_game_id):
 			_session_games.append(_active_game_id)
