@@ -1224,7 +1224,27 @@ func get_year_scene_candidates(year_index: int, limit: int = 4) -> Array:
 		if a_score == b_score:
 			return int(a.get("order", 0)) > int(b.get("order", 0))
 		return a_score > b_score)
-	return rows.slice(0, mini(maxi(limit, 0), rows.size()))
+	var candidates := rows.slice(0, mini(maxi(limit, 0), rows.size()))
+	# Keep a place in the first retrospective for an appointment the player
+	# actually chose. Earlier illustrated scenes still fill the other places.
+	if year_index == 1 and not candidates.is_empty() and candidates.size() < rows.size():
+		var visit := _year_one_calendar_memory(rows)
+		if not visit.is_empty() and not candidates.has(visit):
+			candidates[-1] = visit
+	return candidates
+
+
+func _year_one_calendar_memory(rows: Array) -> Dictionary:
+	var visits := ["arc_y1_sangchul_open_door", "arc_y1_jaehyuk_open_door", "arc_y1_current_route_open_door"]
+	var returns := ["arc_y1_jiyeon_last_table", "callback_daeun_supportive_warmth", "arc_y1_hyunsu_relationship_reentry", "arc_y1_jiyeon_relationship_reentry", "arc_daeun_02_regular", "arc_y1_jaehyuk_photo_reply"]
+	var latest: Dictionary = {}
+	for row: Dictionary in rows:
+		if row.id in visits:
+			return row
+		if row.id in returns and (latest.is_empty() or int(row.order) > int(latest.order)):
+			latest = row
+	return latest
+
 
 func build_year_scene_choices(year_index: int) -> Array:
 	var choices: Array = []

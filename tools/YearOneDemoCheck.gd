@@ -31,6 +31,10 @@ func _prepare_contract() -> bool:
 func _policy_index(current: Dictionary, visible_indices: Array[int]) -> int:
 	if check_first_half:
 		match current.get("id"):
+			"arc_money_check_low", "arc_money_check_mid", "arc_money_check_high":
+				# Keep the same supper and shift, change only the housing errand.
+				if LocaleManager.language in ["ja", "zh-TW"]:
+					return 3
 			"arc_temptation_01": return 0
 			"arc_temptation_clean": return 1 if LocaleManager.language in ["en", "zh-CN"] else 0
 			"arc_daeun_01_meet": return 1 if LocaleManager.language in ["ko", "en"] else 0
@@ -212,12 +216,62 @@ func _check_free_visits(story: Node) -> bool:
 	return true
 
 
+func _check_first_meeting_pace() -> bool:
+	var meetings := {}
+	var bought_supper := false
+	var worked_nights := false
+	var worked_counter := false
+	var saved_address := false
+	var kitchen_talk := false
+	var exam := 0
+	var exam_result := 0
+	for row in GameState.event_log:
+		var id: String = row.get("event_id", "")
+		var choice := int(row.get("choice_index", -1))
+		match id:
+			"story_prologue_meal": bought_supper = choice == 0
+			"arc_intro_02_dad_call": worked_counter = choice == 2
+			"arc_temptation_clean": worked_nights = true
+			"arc_hyunsu_night_talk": kitchen_talk = true
+			"hyunsu_exam_day": exam = int(row.turn)
+			"hyunsu_result_pass", "hyunsu_result_fail": exam_result = int(row.turn)
+			"arc_money_check_low", "arc_money_check_mid", "arc_money_check_high": saved_address = choice == 3
+			"arc_sangchul_01_meet", "arc_daeun_01_meet":
+				if meetings.has(id):
+					_fail("repeat introduction: " + id)
+					return false
+				meetings[id] = int(row.turn)
+	var shop_first := not saved_address and (worked_counter or (bought_supper and worked_nights))
+	var shop := int(meetings.get("arc_daeun_01_meet", 0))
+	var agency := int(meetings.get("arc_sangchul_01_meet", 0))
+	if mini(shop, agency) < 15 or absi(shop - agency) < 4 or (shop < agency) != shop_first:
+		_fail("first meetings W%d/W%d after shop=%s, housing errand=%s" % [shop, agency, shop_first, saved_address])
+		return false
+	if kitchen_talk and (exam != 26 or exam_result != 27):
+		_fail("Hyunsu exam/result moved to W%d/W%d" % [exam, exam_result])
+		return false
+	print("YEAR_ONE_CONTACTS_OK agency=", agency, " shop=", shop, " address=", saved_address, " exam=", exam, " result=", exam_result)
+	return true
+
+
 func _drive_main(main: Node) -> bool:
 	if SceneTransition.card_blocks_input():
 		return false
 	if GameState.turn == 45 and not checked_calendar_dismiss:
 		var calendar := main.get_node_or_null("YearOneInvitation")
 		if is_instance_valid(calendar):
+			var film := preload("res://systems/YearOneFilm.gd")
+			if film.photo_due(44):
+				_fail("a warm reunion reached W45 without the chance to send the photo")
+				return false
+			var photo_choice := -1
+			for week: Array in FLOW.snapshot().read_receipts.values():
+				for entry: Dictionary in week:
+					if entry.get("event_id") == film.PHOTO:
+						photo_choice = int(entry.choice_index)
+			if calendar.buttons.has("jaehyuk") != (photo_choice == 0):
+				_fail("W45 office invitation does not follow the player's photo reply")
+				return false
 			var before: Array = FLOW.snapshot().read_receipts.get("45", []).duplicate(true)
 			await _send_key(KEY_ESCAPE)
 			if not is_instance_valid(calendar) or not calendar.reopen_button.is_visible_in_tree() \
@@ -256,6 +310,8 @@ func _drive_main(main: Node) -> bool:
 		_fail("missing recoverable W48 autosave: %s" % info.get("reason", "missing"))
 		return false
 	if not reloaded_closing:
+		if not _check_first_meeting_pace():
+			return false
 		var raw: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(SaveManager.slot_path(0)))
 		var invalid: Dictionary = raw.state.duplicate(true)
 		invalid["turn"] = 50

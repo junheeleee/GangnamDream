@@ -112,6 +112,8 @@ static func photo_due(week: int) -> bool:
 
 
 static func _office_visit_available() -> bool:
+	if GameState.flags.get("jaehyuk_office_invited", false):
+		return true
 	var photo := _choice_read(PHOTO)
 	if not photo.is_empty():
 		return photo.get("choice_index") == 0

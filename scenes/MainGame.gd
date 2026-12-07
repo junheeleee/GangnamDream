@@ -7279,6 +7279,11 @@ func _go_story_mode(event_ids: Array, keep_cover: bool = false):
 			var curation_id := _year_scene_curation_id(year_index)
 			if not curation_id.is_empty():
 				story_queue.append(curation_id)
+	# Keep W44's original appointment. If every evening was booked, the player
+	# can still choose whether to send the photo after getting home that night.
+	if FULL_STORY_FLOW.is_full_run() and GameState.turn == 44 and YEAR_ONE_FILM.photo_due(44) \
+			and not story_queue.is_empty() and not story_queue.has(YEAR_ONE_FILM.PHOTO):
+		story_queue.append(YEAR_ONE_FILM.PHOTO)
 	if FULL_STORY_FLOW.is_full_run() and not first_event_id.is_empty() and GameState.turn % 4 == 2 \
 			and first_event_id not in [MONTH_CASH_RECALL.NOTE, MONTH_CASH_RECALL.HELP]:
 		var cash_id := _full_story_due_cash_scene()

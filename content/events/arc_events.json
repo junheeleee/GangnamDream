@@ -4727,7 +4727,10 @@
         "text": "사진을 보내며 “오늘 얼굴 볼까?”라고 쓴다",
         "result_text": "편의점 앞에서 재혁이 사진을 확대했다. “너 눈 하나밖에 안 나왔잖아.” 웃느라 숙인 목에서 출입증이 달랑거렸다.\n\n“거기 한번 가 봐도 돼?” {name}이 묻자 재혁이 출입증을 돌려 회사 이름을 보여 줬다. “저녁에 와. 도착하면 내가 내려갈게.”",
         "result_background": "convenience_night_steps",
-        "result_portrait": "jaehyuk_friendly"
+        "result_portrait": "jaehyuk_friendly",
+        "flags": [
+          "jaehyuk_office_invited"
+        ]
       },
       {
         "text": "사진을 보내지 않고 대화창을 닫는다",
