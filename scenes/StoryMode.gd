@@ -3931,7 +3931,7 @@ func _localized_result_page_data(choice_index: int) -> Dictionary:
 			"pages": _paragraphs.duplicate(),
 			"source_indices": _paragraph_source_indices.duplicate(),
 		}
-	var raw := _decision_result(str(_current.get("id", "")), choice_index, str((choices[choice_index] as Dictionary).get("result_text", "")))
+	var raw: String = _decision_result(str(_current.get("id", "")), choice_index, str((choices[choice_index] as Dictionary).get("result_text", "")))
 	var event_id := str(_current.get("id", ""))
 	if not _has_result_location_cut(event_id, choice_index):
 		return _story_page_data(_fmt(raw))
