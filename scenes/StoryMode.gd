@@ -1376,6 +1376,8 @@ func _build_dialogue_log_button() -> void:
 
 func _appointment_in_progress() -> bool:
 	var id := str(_current.get("id", ""))
+	if YEAR_FOUR.held_at_scene(id, _pending_after_result, _pending_result_choice_index, _story_source_paragraph_index(_para_index)):
+		return true
 	if id == M27_JAEHYUK_PITCH:
 		return not _is_m27_pitch_home_result()
 	if id in YEAR_THREE.CAFE_CONVERSATION:
@@ -1430,7 +1432,7 @@ func _return_from_free_activities() -> void:
 	_refresh_hud()
 	if _showing_choices and _current.get("id") in PORTFOLIO_HABITS and is_instance_valid(_decision_phone):
 		_present_decision_phone()
-	if _showing_choices and (_current.get("id") == YEAR_TWO.LOSS or (_current.get("id") == DECISION_PHONE.TABLE and DECISION_PHONE.missed_table())):
+	if _showing_choices and (_current.get("id") == YEAR_TWO.LOSS or _current.get("id") in YEAR_FOUR.BOTTOM or (_current.get("id") == DECISION_PHONE.TABLE and DECISION_PHONE.missed_table())):
 		for old in _choice_box.get_children():
 			_choice_box.remove_child(old)
 			old.queue_free()
@@ -3961,12 +3963,13 @@ func _w19_reunion_prose_pages(prose: String) -> Dictionary:
 	data["result_location_cut_page"] = (data["source_indices"] as Array).find(arrival_source)
 	return data
 
+const YEAR_FOUR := preload("res://systems/YearFourChoices.gd")
 const YEAR_TWO := preload("res://systems/YearTwoChoices.gd")
 const YEAR_ONE_CONTINUITY := preload("res://systems/YearOneFilm.gd")
 
 func _decision_result(id: String, idx: int, source: String) -> String:
 	if not _read_only_replay:
-		source = YEAR_TWO.result(id, idx, source)
+		source = YEAR_FOUR.result(id, idx, YEAR_TWO.result(id, idx, source))
 		source = YEAR_ONE_CONTINUITY.with_investment_advice(id, idx, source)
 		if id == YEAR_ONE_CONTINUITY.DAEUN_REGULAR and idx < 3 and not YEAR_ONE_CONTINUITY.has_first_name():
 			source = YEAR_ONE_CONTINUITY.line("introduce") + "\n\n" + source
@@ -5551,6 +5554,8 @@ func _resolved_event_portrait_id() -> String:
 	return portrait_id
 
 func _resolved_choice_result_portrait_id(choice: Dictionary) -> String:
+	if choice.get("result_background") == "changwon_father_bedside":
+		return ""
 	if str(_current.get("id", "")) == SINCHON_OFFER \
 			and str(choice.get("result_background", "")) == SINCHON_OFFER_STATION:
 		# Minjun is already walking alone when Jiyeon calls from behind him.
@@ -5935,6 +5940,7 @@ func _resolved_story_description(event: Dictionary) -> String:
 		desc_raw = preload("res://systems/YearOneReadings.gd").with_departure(event_id, desc_raw)
 	if not _read_only_replay and FULL_STORY_FLOW.is_full_run():
 		desc_raw = DECISION_PHONE.scene_opening(event_id, desc_raw)
+		desc_raw = YEAR_FOUR.opening(event, desc_raw)
 		desc_raw = YEAR_ONE_CONTINUITY.with_busan_memory(event_id, desc_raw)
 		desc_raw = YEAR_ONE_CONTINUITY.with_last_weeks_visit(event_id, desc_raw, GameState.turn, GameState.event_log)
 		if GameState.get_run_year_index() == 2:
@@ -6335,7 +6341,7 @@ func _record_current_dialogue_source() -> void:
 func _record_dialogue_choice(choice: Dictionary, choice_index: int) -> void:
 	var base_text := str(choice.get("text", _tr("선택", "Choose")))
 	if not _read_only_replay:
-		base_text = YEAR_TWO.choice_text(str(_current.get("id")), choice_index, base_text)
+		base_text = YEAR_FOUR.choice_text(_current, choice_index, YEAR_TWO.choice_text(str(_current.get("id")), choice_index, base_text))
 	var visible_text := _fmt(_moral_perception_text(
 		choice.get("text_if_moral", {}), base_text))
 	_append_dialogue_log_entry({
@@ -6969,7 +6975,7 @@ func _is_w192_door_result() -> bool:
 		and str(_current.get("id", "")) in W192_YEAR_CLOSE_IDS
 
 func _apply_authored_result_location(play_cut_cue: bool = false) -> void:
-	if _current.get("id") == M27_JAEHYUK_PITCH or _current.get("id") in YEAR_THREE.CAFE_CONVERSATION:
+	if _current.get("id") == M27_JAEHYUK_PITCH or _current.get("id") in YEAR_THREE.CAFE_CONVERSATION or str(_current.get("id")).begins_with("arc_y4_"):
 		_refresh_activities_label()
 	_sync_story_cash_slip(_story_source_paragraph_index(_para_index))
 	var background_id := _w8_result_background_for_page(_para_index)
@@ -10158,7 +10164,7 @@ func _show_choices():
 		_choice_box.add_child(group)
 		var base_text := str(ch.get("text", _tr("선택", "Choose")))
 		if not _read_only_replay:
-			base_text = YEAR_TWO.choice_text(str(_current.get("id")), i, base_text)
+			base_text = YEAR_FOUR.choice_text(_current, i, YEAR_TWO.choice_text(str(_current.get("id")), i, base_text))
 		var perceived_text: String = _moral_perception_text(ch.get("text_if_moral", {}), base_text)
 		var hold_seconds := 0.0 if _read_only_replay \
 			else _hold_choice_seconds(str(_current.get("id", "")), i)
@@ -10819,7 +10825,7 @@ func _on_choice(idx: int):
 					"_restore_serialized_snapshot_exact",
 					chapter5_finale_choice_snapshot)
 			return
-		if current_event_id in [YEAR_TWO.LOSS, YEAR_TWO.JANUARY]:
+		if current_event_id in [YEAR_TWO.LOSS, YEAR_TWO.JANUARY] or current_event_id in YEAR_FOUR.BOTTOM:
 			result = _fmt(_decision_result(current_event_id, idx, str(choice.get("result_text", ""))))
 		if record_offer:
 			GameState.event_log.back()["offered_decision"] = offered_decision

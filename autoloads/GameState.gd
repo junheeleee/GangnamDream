@@ -2375,6 +2375,8 @@ func choice_available(event: Variant, choice: Variant) -> bool:
 	if DataRegistry.is_archived_property_execution(event_id) or (_r3_story_event(event_id) and not chapter5_finale_ingress_available(event_id)):
 		return false
 	var authored: Dictionary = choice
+	if event_id in YEAR_FOUR.BOTTOM and "chose_deeper" in authored.get("flags", []):
+		return YEAR_FOUR.stake(authored) > 0
 	if event_id == YEAR_TWO.LOSS and (choice.has("market_sell") or choice.has("market_buy")):
 		if YEAR_TWO.instrument().is_empty() or (choice.has("market_buy") and money < YEAR_TWO.BUDGET):
 			return false
@@ -2468,6 +2470,13 @@ func apply_choice(event, authored_choice) -> bool:
 			choice = choice.duplicate()
 			choice["effects"] = {}
 			choice["flags"] = ["arc_invest_first_loss_seen"]
+	if event.get("id") == YEAR_FOUR.CONTRACT or (event.get("id") in YEAR_FOUR.BOTTOM and receipt_choice_index == 2):
+		choice = choice.duplicate(true)
+		choice.text = YEAR_FOUR.choice_text(event, receipt_choice_index, choice.text)
+		if event.get("id") == YEAR_FOUR.CONTRACT:
+			choice.result_text = YEAR_FOUR.contract_result(receipt_choice_index, choice.result_text)
+		else:
+			choice.effects.money = -YEAR_FOUR.stake(authored_choice)
 	var cash_before_choice: float = money
 	if event.get("id") == "story_startup_bank_offer" and receipt_choice_index == 0:
 		if not borrow("bank", STARTUP_BANK_PRINCIPAL):
@@ -2595,6 +2604,10 @@ func apply_choice(event, authored_choice) -> bool:
 		add_deferred_event(
 			str(deferred.get("event_id", "")),
 			int(deferred.get("delay", 6)))
+	var wager_receipt := {}
+	if event.get("id") in YEAR_FOUR.BOTTOM and receipt_choice_index == 2:
+		wager_receipt = {"stake": int(-cash_paid), "remaining": int(money)}
+		choice.result_text = YEAR_FOUR.wager_result(wager_receipt.stake, wager_receipt.remaining)
 	var event_entry := {
 		"turn": turn,
 		"event_id": event.get("id", ""),
@@ -2602,6 +2615,10 @@ func apply_choice(event, authored_choice) -> bool:
 		"choice": format_event_text(str(choice.get("text", ""))),
 		"result": format_event_text(str(choice.get("result_text", ""))),
 	}
+	if not wager_receipt.is_empty():
+		event_entry["wager"] = wager_receipt
+	if event.get("id") == YEAR_FOUR.CONTRACT and receipt_choice_index in [0, 1]:
+		event_entry["contract_terms"] = YEAR_FOUR.terms(receipt_choice_index)
 	if not loss_choice_label.is_empty():
 		event_entry["choice"] = loss_choice_label
 	if not loss_fill.is_empty():
@@ -2854,6 +2871,7 @@ func apply_relationship_effect(effect):
 ##   "market_buy":  {"asset_id": "kospi_etf", "amount": 200000}
 ##                  or {"asset_id": ..., "cash_ratio": 0.3, "min": 35000, "max": 5000000}
 ## A buy never spends more than the cash on hand; an unaffordable one is skipped.
+const YEAR_FOUR := preload("res://systems/YearFourChoices.gd")
 const YEAR_TWO := preload("res://systems/YearTwoChoices.gd")
 const INVESTMENT_SYSTEM_SCRIPT := "res://systems/InvestmentSystem.gd"
 

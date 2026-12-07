@@ -1,0 +1,111 @@
+extends RefCounted
+
+const WORDS := preload("res://locale/year_four_choices.json")
+const BOTTOM := ["gambling_rock_bottom", "gambling_rock_bottom_father_passed"]
+const CONTRACT := "arc_y4_borrowed_name_self"
+const COUNTER_PRINCIPAL := 90_000_000
+const LOSS_CAP := 20_000_000
+const STANDALONE := 110_000_000
+
+
+static func line(key: String) -> String:
+	return str(WORDS.data[key][LocaleManager.language])
+
+
+static func stake(choice: Dictionary) -> int:
+	return mini(maxi(0, int(GameState.money)), absi(int(choice.get("effects", {}).get("money", 0))))
+
+
+static func opening(event: Dictionary, original: String) -> String:
+	if event.get("id") not in BOTTOM:
+		return original
+	var cash := int(GameState.money)
+	var first := line("empty") if cash == 0 else line("account") % LocaleManager.format_whole_won(cash)
+	if GameState.get_loan_total() > 0:
+		first += " " + line("loan") % LocaleManager.format_whole_won(int(GameState.get_loan_total()))
+	# Keep the selected character/route's final contact and its physical reaction.
+	var pages := original.split("\n\n")
+	return "\n\n".join(PackedStringArray([first]) + pages.slice(2))
+
+
+static func negotiation() -> String:
+	if GameState.flags.get("sangchul_used_fully", false) and GameState.flags.get("used_sangchul_network_after", false) \
+			and not GameState.flags.get("sangchul_leverage_stopped", false) and not GameState.flags.get("cut_sangchul_network", false) and not GameState.flags.get("sangchul_cut_ties", false):
+		return "network"
+	for entry in GameState.event_log:
+		if entry.get("event_id") == "arc_y3_cost_of_knowing" and int(entry.get("choice_index", -1)) == 3:
+			return "direct"
+	var state := preload("res://systems/FullStoryFlow.gd").snapshot()
+	for entry in state.get("read_receipts", {}).get("133", []):
+		if entry.get("event_id") == "arc_y3_cost_of_knowing" and int(entry.get("choice_index", -1)) == 3:
+			return "direct"
+	return ""
+
+
+static func contract_text(key: String) -> String:
+	return line(key).format({
+		"solo": LocaleManager.format_whole_won(STANDALONE),
+		"principal": LocaleManager.format_whole_won(COUNTER_PRINCIPAL),
+		"cap": LocaleManager.format_whole_won(LOSS_CAP),
+	})
+
+
+static func choice_text(event: Dictionary, idx: int, original: String) -> String:
+	if event.get("id") in BOTTOM and idx == 2:
+		return line("stake") % LocaleManager.format_whole_won(stake(event.choices[idx]))
+	if event.get("id") == CONTRACT:
+		if idx == 1:
+			return contract_text("counter")
+		if idx == 0:
+			var route := negotiation()
+			if not route.is_empty():
+				return contract_text(route)
+	return original
+
+
+static func wager_result(amount: int, remaining: int) -> String:
+	var receipt := line("lost") % [LocaleManager.format_whole_won(amount), LocaleManager.format_whole_won(remaining)]
+	return receipt + "\n\n" + line("spent" if remaining == 0 else "again")
+
+
+static func terms(idx: int) -> Dictionary:
+	if idx == 1:
+		return {"principal": COUNTER_PRINCIPAL, "loss_cap": LOSS_CAP, "owner": "self", "stage": "filed"}
+	return {"principal": STANDALONE, "owner": "self", "stage": "quote", "condition": negotiation()}
+
+
+static func result(id: String, idx: int, original: String) -> String:
+	if id != CONTRACT and id not in BOTTOM:
+		return original
+	if not GameState.event_log.is_empty():
+		var entry: Dictionary = GameState.event_log.back()
+		if entry.get("turn") == GameState.turn and entry.get("event_id") == id and entry.get("choice_index") == idx:
+			var wager: Dictionary = entry.get("wager", {})
+			if not wager.is_empty():
+				return wager_result(int(wager.stake), int(wager.remaining))
+			if id in BOTTOM and idx == 2 and entry.has("choice_cash"):
+				return wager_result(int(-entry.choice_cash), int(GameState.money))
+	if id == CONTRACT:
+		return contract_result(idx, original)
+	return original
+
+
+static func contract_result(idx: int, original: String) -> String:
+	if idx == 1:
+		return contract_text("filed")
+	if idx == 0:
+		var route := negotiation()
+		if not route.is_empty():
+			return contract_text(route + "_result")
+	return original
+
+
+static func held_at_scene(id: String, result: bool, idx: int, page: int) -> bool:
+	if id.begins_with("arc_y4_body_witness"):
+		# The call/door is dismissed on the first result page; the next is at home alone.
+		return not (result and page >= 1 and (idx == 2 or (idx == 1 and id != "arc_y4_body_witness")))
+	if id.begins_with("arc_y4_bill_night"):
+		return true
+	if id == "arc_y4_father_crisis_contact":
+		return not (result and idx == 2 and page >= 1)
+	return id in ["arc_y4_father_final_contact_present", "arc_y4_father_final_contact_called"]
