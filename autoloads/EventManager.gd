@@ -11,6 +11,7 @@ var narrative_bridge_results: Array = []
 var director_rules: Dictionary = {}
 var _follow_up_target_ids: Dictionary = {}
 
+const YEAR_ONE_FILM := preload("res://systems/YearOneFilm.gd")
 const EVENT_DIRECTOR_PATH := "res://content/meta/event_director.json"
 # The foreground schedules these six internal story beats through authored choices.
 # Their turn-9999 condition keeps every unscheduled consumer out.
@@ -852,6 +853,10 @@ func live_event_variant_id(event_id: String) -> String:
 	return variant_id
 
 func _event_passes_hard_state_contracts(event: Dictionary) -> bool:
+	# October may have already paid off the dinner invitation. Old saves can
+	# still hold its original reservation; only an actual read spends it.
+	if event.get("id") == YEAR_ONE_FILM.DAEUN_WARMTH and YEAR_ONE_FILM.read(YEAR_ONE_FILM.DAEUN_WARMTH):
+		return false
 	var tags: Array = event.get("tags", [])
 	var raw_no_flag: Variant = event.get("conditions", {}).get(
 			"no_flag", "")

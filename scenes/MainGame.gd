@@ -8014,6 +8014,7 @@ func _story_graph_contract_event_id(
 	# qualifies; otherwise Jiyeon may enter through her store history, and a
 	# route-safe authored lease scene closes the unattached path.
 	if t >= 85 and t <= 88:
+		var knows_jiyeon := bool(f.get("arc_jiyeon_store_seen", false)) or bool(f.get("jiyeon_kept_cafe_appointment", false))
 		var chose_daeun: bool = bool(f.get("daeun_chose_her", false))
 		var released_daeun: bool = bool(f.get("daeun_let_her_go", false))
 		if not f.get("arc_daeun_fork_seen", false) \
@@ -8027,11 +8028,11 @@ func _story_graph_contract_event_id(
 				return "arc_daeun_03_fork_release_receipt"
 		# Letting Daeun go is not a choice to lose everyone: once her parting
 		# scenes have played (or M22's last week arrives), Jiyeon's offer still
-		# comes inside M22 if the player already knows her from the store.
+		# comes inside M22 if the player has already met her again.
 		# User decision 2026-11-26 — D1 re-measure: the release closed both doors.
 		if released_daeun and not chose_daeun \
 				and f.get("arc_daeun_fork_receipt_seen", false) \
-				and f.get("arc_jiyeon_store_seen", false) \
+				and knows_jiyeon \
 				and not f.get("arc_jiyeon_offer_seen", false) \
 				and (f.get("arc_daeun_regret_seen", false) or t >= 88):
 			return "arc_jiyeon_03_offer"
@@ -8045,7 +8046,7 @@ func _story_graph_contract_event_id(
 			if not f.get("arc_daeun_fork_seen", false):
 				return "arc_daeun_03_fork"
 			return ""
-		if f.get("arc_jiyeon_store_seen", false):
+		if knows_jiyeon:
 			if not f.get("arc_jiyeon_offer_seen", false):
 				return "arc_jiyeon_03_offer"
 			return ""
@@ -11288,7 +11289,7 @@ func _refresh_arc_box() -> void:
 			"done": f.get("arc_jiyeon_truth_seen", false) or f.get("arc_jiyeon_epilogue_seen", false),
 			"stages": [
 				{"label": _tr("접촉 (5개월차+)", "Contact (month 5+)"), "done": f.get("arc_jiyeon_crash_seen", false)},
-				{"label": _tr("재회 (7개월차+)", "Reunion (month 7+)"), "done": f.get("arc_jiyeon_store_seen", false)},
+				{"label": _tr("재회 (7개월차+)", "Reunion (month 7+)"), "done": bool(f.get("arc_jiyeon_store_seen", false)) or YEAR_ONE_FILM.read(YEAR_ONE_FILM.JIYEON)},
 				{"label": _tr("연결 (9개월차+)", "Connection (month 9+)"), "done": f.get("arc_jiyeon_offer_seen", false)},
 				{"label": _tr("그녀의 세계 (10개월차+)", "Her World (month 10+)"), "done": f.get("arc_jiyeon_03b_seen", false)},
 				{"label": _tr("진실", "Truth"), "done": f.get("arc_jiyeon_truth_seen", false)},

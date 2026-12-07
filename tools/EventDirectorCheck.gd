@@ -107,6 +107,8 @@ func _ready() -> void:
 	_check_once_and_repeat_policy()
 	_check_authored_bypass()
 	_check_delayed_payoff_wiring()
+	_check_daeun_supper_reservation()
+	_check_year_one_employer_invitation()
 	_check_consultant_delivery()
 	_check_reserved_midpoint_chain()
 	_check_seed_harvest_chains()
@@ -780,6 +782,35 @@ func _check_authored_bypass() -> void:
 	EventManager.register_directed_event(story)
 	_expect(GameState.random_event_counts == counts_before,
 		"authored story changed random-event history")
+
+func _check_year_one_employer_invitation() -> void:
+	var film := preload("res://systems/YearOneFilm.gd")
+	var original := GameState.current_job
+	for id: String in ["", "job_11", "job_13", "job_01", "job_03"]:
+		GameState.current_job = {} if id.is_empty() else {"id": id}
+		_expect(film.options(film.DOOR).has("arc_y1_current_route_open_door") == (id in ["job_01", "job_03"]),
+			"W45 employer invitation doesn't match the player's job: " + id)
+	GameState.current_job = original
+
+
+func _check_daeun_supper_reservation() -> void:
+	var target := "callback_daeun_supportive_warmth"
+	var previous_flags := GameState.flags.duplicate(true)
+	var previous_turn: int = GameState.turn
+	GameState.turn = 51
+	GameState.flags["daeun_supportive"] = true
+	var reads := {"35": [{"event_id": "arc_daeun_02_regular", "choice_index": 0}]}
+	GameState.flags[preload("res://systems/FullStoryFlow.gd").STATE_KEY] = {"read_receipts": reads}
+	var reservation := {"event_id": target, "trigger_turn": 47}
+	_expect(EventManager.reserved_foreground_event_is_eligible(reservation),
+		"an unread supper must still return on the original dinner reservation")
+	for previous_choice in [0, 1]:
+		reads["39"] = [{"event_id": target, "choice_index": previous_choice}]
+		_expect(not EventManager.reserved_foreground_event_is_eligible(reservation),
+			"the October supper repeated after its recorded choice %d" % previous_choice)
+	GameState.flags = previous_flags
+	GameState.turn = previous_turn
+
 
 func _check_delayed_payoff_wiring() -> void:
 	var unique_targets: Dictionary = {}

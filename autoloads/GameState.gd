@@ -5575,6 +5575,12 @@ func load_from_dict(data):
 					scenes.append(scene_id)
 			migrated_run_scenes[str(raw_year_key)] = scenes
 		run_seen_scenes_by_year = migrated_run_scenes
+	# Earlier year-one saves kept the actual café visit in the story receipts.
+	# Nothing about the bus-stop reunion, a purchase or a declined date is implied.
+	if not flags.get("jiyeon_kept_cafe_appointment", false):
+		var film = load("res://systems/YearOneFilm.gd")
+		if film.read("arc_y1_jiyeon_relationship_reentry"):
+			flags["jiyeon_kept_cafe_appointment"] = true
 	if not data.has("year_scenes") or typeof(year_scenes) != TYPE_DICTIONARY:
 		year_scenes = {}
 	if not data.has("random_event_counts") or typeof(random_event_counts) != TYPE_DICTIONARY:

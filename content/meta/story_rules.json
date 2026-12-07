@@ -2290,12 +2290,14 @@
           "all": [
             {"path": "turn", "op": "gte", "value": 85},
             {"path": "turn", "op": "lte", "value": 88},
-            {"path": "flags.arc_jiyeon_store_seen", "op": "eq", "value": true},
             {"path": "flags.arc_jiyeon_offer_seen", "op": "neq", "value": true}
+          ],
+          "any": [
+            {"path": "flags.arc_jiyeon_store_seen", "op": "eq", "value": true},
+            {"path": "flags.jiyeon_kept_cafe_appointment", "op": "eq", "value": true}
           ]
         },
         "legacy": {
-          "requires_flags": ["arc_jiyeon_store_seen"],
           "forbids_flags": ["arc_jiyeon_offer_seen", "arc_daeun_fork_seen", "arc_y2_relationship_fork_unattached_seen"],
           "produces_all": ["arc_jiyeon_offer_seen"]
         }

@@ -19,6 +19,13 @@ func _ready() -> void:
 	_case(game, "held Daeun", 88, {"daeun_let_her_go": false, "daeun_chose_her": true,
 		"arc_daeun_regret_seen": true}, "")
 	_case(game, "never met at store", 88, {"arc_jiyeon_store_seen": false, "arc_daeun_regret_seen": true}, "")
+	_case(game, "kept the cafe appointment", 88, {"arc_jiyeon_store_seen": false,
+		"jiyeon_kept_cafe_appointment": true, "arc_daeun_regret_seen": true}, OFFER)
+	_case(game, "kept cafe appointment and held Daeun", 88, {"arc_jiyeon_store_seen": false,
+		"jiyeon_kept_cafe_appointment": true, "daeun_let_her_go": false, "daeun_chose_her": true}, "")
+	_case(game, "cafe without competing Daeun fork", 85, {"arc_jiyeon_store_seen": false,
+		"jiyeon_kept_cafe_appointment": true, "arc_daeun_fork_seen": false,
+		"daeun_let_her_go": false, "arc_daeun_regular_seen": false}, OFFER)
 	_case(game, "offer already seen", 88, {"arc_jiyeon_offer_seen": true, "arc_daeun_regret_seen": true}, "")
 	_case(game, "after M22", 89, {"arc_daeun_regret_seen": true}, "")
 	game.free()
@@ -27,7 +34,7 @@ func _ready() -> void:
 			push_error("RELATIONSHIP_FORK_RELEASE_CHECK_FAIL " + failure)
 		get_tree().quit(1)
 		return
-	print("RELATIONSHIP_FORK_RELEASE_CHECK_OK cases=7")
+	print("RELATIONSHIP_FORK_RELEASE_CHECK_OK cases=10")
 	get_tree().quit(0)
 
 

@@ -469,7 +469,10 @@ def is_paired_localized_data_line(lines: list[str], index: int) -> bool:
 
 def internal_only_runtime_line(target: str, line: str) -> bool:
     if target == "scenes/StoryMode.gd":
-        return line.strip() == '"ko": ["4월, ", ""],'
+        return line.strip() in (
+            '"ko": ["4월, ", ""],',
+            '"ko": [["봄비가 내리는", "비가 내리는"]],',
+        )
     if target == "scenes/HoldemClub.gd":
         return line.strip() == ('return template.replace("%s으로", "%s로") '
                                 'if LocaleManager.is_korean() else template')
@@ -644,6 +647,12 @@ func valid() -> String:
     internal_id_cases = {
         "story_date_prefix_exact": (
             'scenes/StoryMode.gd', '\t\t"ko": ["4월, ", ""],', True,
+        ),
+        "korean_seasonal_replacement": (
+            'scenes/StoryMode.gd', '"ko": [["봄비가 내리는", "비가 내리는"]],', True,
+        ),
+        "english_seasonal_replacement_cannot_contain_hangul": (
+            'scenes/StoryMode.gd', '"en": [["봄비가 내리는", "비가 내리는"]],', False,
         ),
         "story_date_prefix_outer_whitespace": (
             'scenes/StoryMode.gd', '  "ko": ["4월, ", ""],  ', True,

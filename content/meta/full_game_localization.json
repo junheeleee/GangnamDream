@@ -67728,8 +67728,8 @@
         "target_sha256": "90029da209c513d028b130ec11806760308c08e2b9aa6cf9ea27020c6722ca92"
       },
       "events:arc_jiyeon_03_offer:/choices/0/result_text": {
-        "source_sha256": "017403efb99f68052228155141227d3b2a05dc3dc9b7848a5369e24cb93183b2",
-        "target_sha256": "413321acf4beec3abc973870c7152ca83b687b260912e168d28643c7e4a16533"
+        "source_sha256": "910111fc219fc2542e0b98b07637060fe56abd4ff928ca5bba749e43883025ce",
+        "target_sha256": "d044dab043f99b0100db9a4ccabb27b3f078ee13f05ee3683fda5f247fbd03ee"
       },
       "events:arc_jiyeon_03_offer:/choices/0/text": {
         "source_sha256": "35835855bde92b6a7c88e634c59d029e7b0c1ba334462daf0380029cd92e2fb5",
@@ -67744,8 +67744,8 @@
         "target_sha256": "43c7a601b56e398839fe5884ad453f6ac0f54fa49870c43616787159b6554e48"
       },
       "events:arc_jiyeon_03_offer:/choices/2/result_text": {
-        "source_sha256": "f9d9d05d57c0352ee97996ec7d025a6f0f95b0bf688aaf2cac57605476bebab8",
-        "target_sha256": "acaf80d580c6db44649010207d12a0e988ddc6fcefe4a0aa84edaa743be07c6c"
+        "source_sha256": "b13b9d4f58ef572f97c0496cec7569ac6bfdf29d91009839e412b1c2bc6f3a24",
+        "target_sha256": "cb9e6b1dbd46230c884179ad11f4faa6d3163d9af2b57f509de1c95e2fc2208e"
       },
       "events:arc_jiyeon_03_offer:/choices/2/text": {
         "source_sha256": "1854b845a17113c8e72557a0af70a8c947090d70ecbfc3b5db8a3f5fff62961a",
@@ -116774,6 +116774,10 @@
       "events:arc_y1_jaehyuk_photo_reply:/title": {
         "source_sha256": "03a2f66c2665f5c491e5e76c850aafa61b72067a40ca18e146b22dc569a7608a",
         "target_sha256": "a6fc8d326ad1b031c4d1abb23381565db5ce9876d7d9d290656a62e90da2ca06"
+      },
+      "events:arc_jiyeon_03_offer:/description_if_known/jiyeon_kept_cafe_appointment": {
+        "source_sha256": "b4b37114ca0359e01a51973a33474d9c7ff9573adbc6e794ff6125276540d7b0",
+        "target_sha256": "c21b08320ae295e50cf0f070182a62812a1c3149517bef62329b9c65ffd87a31"
       }
     },
     "zh-CN": {
@@ -122170,8 +122174,8 @@
         "target_sha256": "918334c841b5e743092a2c4cc5bc92493b236d2b6395c9df45a0c43f98a144cb"
       },
       "events:arc_jiyeon_03_offer:/choices/0/result_text": {
-        "source_sha256": "017403efb99f68052228155141227d3b2a05dc3dc9b7848a5369e24cb93183b2",
-        "target_sha256": "9a807a25f567e3f63efaed496aa0d773dd5231fcc4f46e5bc57090d5cc7be2e6"
+        "source_sha256": "910111fc219fc2542e0b98b07637060fe56abd4ff928ca5bba749e43883025ce",
+        "target_sha256": "a6e428163060412a0589a680d9deb4b39c841370b9fcb0fbd0940cdae6fe27b8"
       },
       "events:arc_jiyeon_03_offer:/choices/0/text": {
         "source_sha256": "35835855bde92b6a7c88e634c59d029e7b0c1ba334462daf0380029cd92e2fb5",
@@ -122186,8 +122190,8 @@
         "target_sha256": "4c882a44c93945360e3c01f4398b6819c98e074e2356059037b2e43206772c3d"
       },
       "events:arc_jiyeon_03_offer:/choices/2/result_text": {
-        "source_sha256": "f9d9d05d57c0352ee97996ec7d025a6f0f95b0bf688aaf2cac57605476bebab8",
-        "target_sha256": "b57448052f427eb0b6e12b5f1277357817ff1681dbc86afa80c9df4834d44feb"
+        "source_sha256": "b13b9d4f58ef572f97c0496cec7569ac6bfdf29d91009839e412b1c2bc6f3a24",
+        "target_sha256": "86c55c847ea5ebc84c92888fda3e7b5625e23aded8674e3ca15c46c04f505079"
       },
       "events:arc_jiyeon_03_offer:/choices/2/text": {
         "source_sha256": "1854b845a17113c8e72557a0af70a8c947090d70ecbfc3b5db8a3f5fff62961a",
@@ -177868,6 +177872,10 @@
       "events:arc_y1_jaehyuk_photo_reply:/title": {
         "source_sha256": "03a2f66c2665f5c491e5e76c850aafa61b72067a40ca18e146b22dc569a7608a",
         "target_sha256": "9f1416304f1ac4224c69fa8dcb4e92f5151628ba814cc4cabc4103443619ad2f"
+      },
+      "events:arc_jiyeon_03_offer:/description_if_known/jiyeon_kept_cafe_appointment": {
+        "source_sha256": "b4b37114ca0359e01a51973a33474d9c7ff9573adbc6e794ff6125276540d7b0",
+        "target_sha256": "f2e6cb67169da213653c9a337c9fe672398c915d077dec6801ce7a4b8f0eb95f"
       }
     },
     "zh-TW": {
@@ -183264,8 +183272,8 @@
         "target_sha256": "918334c841b5e743092a2c4cc5bc92493b236d2b6395c9df45a0c43f98a144cb"
       },
       "events:arc_jiyeon_03_offer:/choices/0/result_text": {
-        "source_sha256": "017403efb99f68052228155141227d3b2a05dc3dc9b7848a5369e24cb93183b2",
-        "target_sha256": "ae6836c2183d7696f236347d758fbeece54d6108d7cf7b97799c5e8ca01f1ba2"
+        "source_sha256": "910111fc219fc2542e0b98b07637060fe56abd4ff928ca5bba749e43883025ce",
+        "target_sha256": "1815f3ada45f35d3b013480b3c235bb4584c3f345c3ac0384bdf2771db7be932"
       },
       "events:arc_jiyeon_03_offer:/choices/0/text": {
         "source_sha256": "35835855bde92b6a7c88e634c59d029e7b0c1ba334462daf0380029cd92e2fb5",
@@ -183280,8 +183288,8 @@
         "target_sha256": "c7726cea0b6e91b817510ea52e433c32f1162690d2b99e91ae1ebf8ccd54ce6c"
       },
       "events:arc_jiyeon_03_offer:/choices/2/result_text": {
-        "source_sha256": "f9d9d05d57c0352ee97996ec7d025a6f0f95b0bf688aaf2cac57605476bebab8",
-        "target_sha256": "b389dc513cb39e6eaed5f3704c80bf3d1bafb1e1d44a650d0c4ae92dd5a871df"
+        "source_sha256": "b13b9d4f58ef572f97c0496cec7569ac6bfdf29d91009839e412b1c2bc6f3a24",
+        "target_sha256": "6701c5416cb299126c0fb88930223e173fd897e3465c19bdb1e6fb1f7f4314d7"
       },
       "events:arc_jiyeon_03_offer:/choices/2/text": {
         "source_sha256": "1854b845a17113c8e72557a0af70a8c947090d70ecbfc3b5db8a3f5fff62961a",
@@ -238962,10 +238970,14 @@
       "events:arc_y1_jaehyuk_photo_reply:/title": {
         "source_sha256": "03a2f66c2665f5c491e5e76c850aafa61b72067a40ca18e146b22dc569a7608a",
         "target_sha256": "5b0cd896f953b000fd7b4c1e14a4af811e42eb027b7686d41d93985f521d2a25"
+      },
+      "events:arc_jiyeon_03_offer:/description_if_known/jiyeon_kept_cafe_appointment": {
+        "source_sha256": "b4b37114ca0359e01a51973a33474d9c7ff9573adbc6e794ff6125276540d7b0",
+        "target_sha256": "5864fa42e98b3ddf5d5d1c666b4e9245d950a785584dc95bc466f9c6aaa5ceb0"
       }
     }
   },
-  "accepted_sha256": "645ff663675f97276c2321173bf263a24bf12468f915ee396a52fbd9a20e5b78",
+  "accepted_sha256": "df3e58287f44eb9462fc82309ecdf9f92aab133dc13465cf0943758488f9ecec",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {

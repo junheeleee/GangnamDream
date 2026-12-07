@@ -1,6 +1,7 @@
 extends RefCounted
 
 const FLOW := preload("res://systems/FullStoryFlow.gd")
+const DAEUN_WARMTH := "callback_daeun_supportive_warmth"
 const DAEUN := "arc_y1_daeun_second_crossing"
 const JIYEON := "arc_y1_jiyeon_second_crossing"
 const REENTRY := "arc_y1_relationship_reentry_none"
@@ -82,7 +83,7 @@ static func october_return() -> String:
 		var destination := ""
 		match str(record.get("event_id")):
 			"arc_daeun_02_regular":
-				destination = "callback_daeun_supportive_warmth"
+				destination = DAEUN_WARMTH
 			"arc_y1_jiyeon_relationship_reentry":
 				destination = "arc_y1_jiyeon_last_table"
 		if not destination.is_empty() and not read(destination):
@@ -143,7 +144,8 @@ static func options(root: String) -> Dictionary:
 				choices["arc_y1_sangchul_open_door"] = "sangchul"
 			if _office_visit_available():
 				choices["arc_y1_jaehyuk_open_door"] = "jaehyuk"
-			if not GameState.current_job.is_empty():
+			# Founders and solo creators have no manager offering a shift contract.
+			if not GameState.current_job.is_empty() and GameState.current_job.get("id", "") not in ["job_11", "job_13"]:
 				choices["arc_y1_current_route_open_door"] = "work"
 			if not choices.is_empty():
 				choices[DOOR] = "skip_all"
