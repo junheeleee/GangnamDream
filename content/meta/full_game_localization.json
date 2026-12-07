@@ -116722,6 +116722,10 @@
       "ui:확정 수입 없음:/확정 수입 없음": {
         "source_sha256": "091e0624fc2d6a01a33946d20f50f6d3ba377bc690d26e10eb80811f97ec375c",
         "target_sha256": "008466a9648bb81f2ea4241d065ac46a29264a5f28dd1d467c373a4811fa7903"
+      },
+      "ui:이번에는 어디에도 가지 않는다:/이번에는 어디에도 가지 않는다": {
+        "source_sha256": "d45d894165f4fb0978c7b9362dfbfb899e16f40af33108b4f190d24d1c3173bc",
+        "target_sha256": "7125e421f23976612cc5cb7caa7055fcc61f423e51adeecd7f3147d539c17253"
       }
     },
     "zh-CN": {
@@ -177764,6 +177768,10 @@
       "ui:확정 수입 없음:/확정 수입 없음": {
         "source_sha256": "091e0624fc2d6a01a33946d20f50f6d3ba377bc690d26e10eb80811f97ec375c",
         "target_sha256": "f51de9d27ed6158c456196797e7059573e5927037f4f437876dc376259cc0667"
+      },
+      "ui:이번에는 어디에도 가지 않는다:/이번에는 어디에도 가지 않는다": {
+        "source_sha256": "d45d894165f4fb0978c7b9362dfbfb899e16f40af33108b4f190d24d1c3173bc",
+        "target_sha256": "68a15bb7a7e9b205edee94a7c4fea82277d938f33bc6521dabc0ea01185be056"
       }
     },
     "zh-TW": {
@@ -238806,10 +238814,14 @@
       "ui:확정 수입 없음:/확정 수입 없음": {
         "source_sha256": "091e0624fc2d6a01a33946d20f50f6d3ba377bc690d26e10eb80811f97ec375c",
         "target_sha256": "ce0e718a1b517057e71fd83b4dd0bbf5ed771a45251c3f772b6a3b8c4f015cd7"
+      },
+      "ui:이번에는 어디에도 가지 않는다:/이번에는 어디에도 가지 않는다": {
+        "source_sha256": "d45d894165f4fb0978c7b9362dfbfb899e16f40af33108b4f190d24d1c3173bc",
+        "target_sha256": "1db2e12527e001604495851f5bef59c06ca85eb2c269ea3a5be27c55a738db62"
       }
     }
   },
-  "accepted_sha256": "76b382a40b38a6df500ae6b590411d6b678f0c887484953b0641f76b0a116c51",
+  "accepted_sha256": "08a3f962d2e24accc37b92b403e5a831edd06d2ef9de6e48bfddbab495fad9aa",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {

@@ -280,7 +280,7 @@ func _build_order_review() -> void:
 	UIStyle.beat_panel(panel, Color(UIStyle.C_BG_PANEL), Vector4(26, 24, 26, 24))
 	var column := VBoxContainer.new()
 	column.custom_minimum_size.x = 360
-	column.add_theme_constant_override("separation", 12)
+	UIStyle.apply_notice_spacing(column, 12)
 	panel.add_child(column)
 	_review_title = UIStyle.make_label("", 22, UIStyle.C_TEXT_PRIMARY, true)
 	column.add_child(_review_title)
@@ -288,7 +288,7 @@ func _build_order_review() -> void:
 	_review_amounts = UIStyle.make_label("", 18, UIStyle.C_TEXT_PRIMARY)
 	column.add_child(_review_amounts)
 	var actions := HBoxContainer.new()
-	actions.add_theme_constant_override("separation", 10)
+	UIStyle.apply_notice_spacing(actions, 10)
 	column.add_child(actions)
 	_cancel = Button.new()
 	_confirm = Button.new()

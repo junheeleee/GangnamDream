@@ -353,7 +353,7 @@ func _check_shift_receipt(receipt: Node) -> bool:
 	var snap: Dictionary = GameState.flags["full_story_month_cash_view"]["pending"]
 	var cash := receipt.find_child("ReceiptCashChange", true, false) as Label
 	var causes := receipt.find_child("ReceiptCashSources", true, false) as GridContainer
-	if not cash or not causes or not cash.text.contains(LocaleManager.format_whole_won(roundi(GameState.money))):
+	if not cash or not causes or not cash.text.contains(LocaleManager.format_whole_won(roundi(snap.closing_money))):
 		return false
 	var main := get_tree().current_scene
 	var details := _rendered_cash_rows(main)

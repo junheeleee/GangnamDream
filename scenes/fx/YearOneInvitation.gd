@@ -38,9 +38,9 @@ func present(root: String, options: Dictionary) -> void:
 		title.text = LocaleManager.ui("새벽 외출", "Out before dawn")
 	header.add_child(title)
 	if root == FILM.DOOR:
-		title.add_theme_font_size_override("font_size", 22)
+		UIStyle.override_font_size(title, "font_size", 22)
 		dismiss_button = Button.new()
-		dismiss_button.add_theme_font_size_override("font_size", 18)
+		UIStyle.override_font_size(dismiss_button, "font_size", 18)
 		dismiss_button.text = FILM.label("close")
 		dismiss_button.flat = true
 		dismiss_button.custom_minimum_size.y = 44
@@ -49,7 +49,7 @@ func present(root: String, options: Dictionary) -> void:
 		reopen_button = Button.new()
 		reopen_button.text = LocaleManager.ui("일정 다시 보기", "Reopen calendar")
 		reopen_button.custom_minimum_size = Vector2(240, 52)
-		reopen_button.add_theme_font_size_override("font_size", 20)
+		UIStyle.override_font_size(reopen_button, "font_size", 20)
 		center.add_child(reopen_button)
 		reopen_button.hide()
 		reopen_button.pressed.connect(_open_calendar)
@@ -60,7 +60,7 @@ func present(root: String, options: Dictionary) -> void:
 			button.text = LocaleManager.ui("편의점에 들른다", "Stop by the convenience store")
 		button.custom_minimum_size.y = 52 if root == FILM.DOOR else 44
 		if root == FILM.DOOR:
-			button.add_theme_font_size_override("font_size", 20)
+			UIStyle.override_font_size(button, "font_size", 20)
 		list.add_child(button)
 		buttons[options[id]] = button
 		button.pressed.connect(_choose.bind(id))
