@@ -1307,8 +1307,8 @@ static func _install_story_demo_m6_event(session: Dictionary = {}) -> Dictionary
 		event["description"] = intro_template % history_texts
 	if has_new_context and _m6_clean_shift_completed(session):
 		var clean_note := LocaleManager.ui(
-			"휴대폰에 야간 반장의 문자가 와 있었다. “지난번에 새벽 두 자리 다 맡겠다고 하셨잖아요. 다음에 빈자리 나면 {name} 씨한테 먼저 물어봐도 될까요?” ‘한 명 비었다’는 급한 연락과 달리, 이번 문자에는 받는 사람의 이름이 있었다. {name}은 그 줄을 한 번 더 읽었다.",
-			"The night-shift foreman had sent a text. “You said you'd take both early shifts last time. Next time a spot opens, can I ask you first, {name}?” Unlike the urgent ‘A spot opened’ text, this one addressed him by name. {name} read the line again.")
+			"휴대폰에 야간 반장의 문자가 와 있었다. “지난번에 급하게 불렀는데 와 주셨잖아요. 다음에 빈자리 나면 {name} 씨한테 먼저 물어봐도 될까요?” ‘한 명 비었다’는 급한 연락과 달리, 이번 문자에는 받는 사람의 이름이 있었다. {name}은 그 줄을 한 번 더 읽었다.",
+			"The night-shift foreman had sent a text. “You came in on short notice last time. Next time a spot opens, can I ask you first, {name}?” Unlike the urgent ‘A spot opened’ text, this one addressed him by name. {name} read the line again.")
 		event["description"] += "\n\n" + clean_note
 	var source_choices: Array = source.get("choices", [])
 	var choices: Array = []

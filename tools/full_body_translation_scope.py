@@ -71,7 +71,7 @@ PUBLIC_DEMO_EVENT_IDS = frozenset({
     "arc_jaehyuk_01_reunion", "v2_demo_first_bill", "v2_demo_first_bill_ledger",
 })
 PUBLIC_DEMO_EVENT_COUNT = len(PUBLIC_DEMO_EVENT_IDS)
-PUBLIC_DEMO_TARGET_LEAF_COUNT = 100
+PUBLIC_DEMO_TARGET_LEAF_COUNT = 102
 PROTECTED_REUSE_LEAF_COUNT = 8
 
 # The public demo's current source/target contract is owned by the demo audits,

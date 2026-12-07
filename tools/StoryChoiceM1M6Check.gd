@@ -392,15 +392,15 @@ func _check_all_receipt_selectors(controller: Node) -> void:
 			_expect(bool(result_flags.get(expected_receipt, false)),
 				"legal selector did not write its receipt: %s" % expected_receipt)
 			selectors.append(expected_receipt)
-	_expect(attempts == 28,
-		"receipt-bearing selector catalog drifted from 28 to %d" % attempts)
+	_expect(attempts == 29,
+		"receipt-bearing selector catalog drifted from 29 to %d" % attempts)
 	var unique_selectors := selectors.duplicate()
 	unique_selectors.sort()
 	for index in range(unique_selectors.size() - 1, 0, -1):
 		if unique_selectors[index] == unique_selectors[index - 1]:
 			unique_selectors.remove_at(index)
-	_expect(selectors.size() == 28 and unique_selectors.size() == 28,
-		"not all 28 legal selectors applied exactly once (%d/%d)" % [
+	_expect(selectors.size() == 29 and unique_selectors.size() == 29,
+		"not all 29 legal selectors applied exactly once (%d/%d)" % [
 			selectors.size(), unique_selectors.size()])
 
 
@@ -576,7 +576,7 @@ func _check_demo_single_actions(controller: Node) -> void:
 	for language in ["ko", "en"]:
 		_expect(bool(controller.call("qa_set_language", language)),
 			"single-action presentation could not select %s" % language)
-		for event_id in ["arc_temptation_clean", "arc_sangchul_01_measure",
+		for event_id in ["arc_sangchul_01_measure",
 				"arc_sangchul_01_coffee"]:
 			var label := "%s %s" % [language, event_id]
 			GameState.pending_story_queue = [event_id]
@@ -1554,7 +1554,7 @@ func _finish() -> void:
 		_restore_files(_isolated_shared_files_before)
 	_restore_project_user_namespace()
 	if _failures.is_empty():
-		print("STORY_CHOICE_M1M6_CHECK_OK months=6 weeks=24 settlements=6 commitments=0 routes=3 selectors=28 save=1 m6=1 ledger=1 returns=2 overlay=1")
+		print("STORY_CHOICE_M1M6_CHECK_OK months=6 weeks=24 settlements=6 commitments=0 routes=3 selectors=29 save=1 m6=1 ledger=1 returns=2 overlay=1")
 	else:
 		for failure in _failures:
 			push_error("STORY_CHOICE_M1M6_CHECK: %s" % failure)

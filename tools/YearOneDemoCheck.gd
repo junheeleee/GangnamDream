@@ -6,6 +6,9 @@ const FLOW = preload("res://systems/FullStoryFlow.gd")
 var free_visits_checked := false
 var cash_beats_checked := {}
 var check_cash := OS.get_environment("STORY_CASH_CHECK") == "1"
+var check_first_half := OS.get_environment("FIRST_HALF_CHOICES") == "1"
+var shift_saved := false
+var checked_greeting := false
 var pages_read: Array[String] = []
 var reloaded_closing := false
 var closing_money: float
@@ -24,6 +27,11 @@ func _prepare_contract() -> bool:
 # Keep the normal release replay deterministic. The cash check exercises both
 # alternatives using real choice buttons with a fresh game in each language.
 func _policy_index(current: Dictionary, visible_indices: Array[int]) -> int:
+	if check_first_half:
+		match current.get("id"):
+			"arc_temptation_01": return 0
+			"arc_temptation_clean": return 1 if LocaleManager.language in ["en", "zh-CN"] else 0
+			"arc_daeun_01_meet": return 1 if LocaleManager.language in ["ko", "en"] else 0
 	if check_cash and 0 in visible_indices:
 		if current.get("id") == "arc_temptation_01" and LocaleManager.language == "zh-TW":
 			return 0
@@ -81,6 +89,25 @@ func _check_story_cash(story: Node) -> void:
 
 
 func _drive_story(story: Node) -> void:
+	if check_first_half and not shift_saved and story._current.get("id") == "arc_temptation_clean" and story._pending_after_result and story.can_manual_save_story():
+		var before: float = GameState.money
+		var resume: Dictionary = story.build_save_resume_context()
+		if not SaveManager.save_game(2, resume) or not SaveManager.load_game(2):
+			_fail("could not restore the loading-shift decision")
+			return
+		var loaded := SaveManager.consume_loaded_resume_context()
+		if loaded.get("event_id") != "arc_temptation_clean" or GameState.money != before or FLOW.snapshot()["routine_receipts"].has("8"):
+			_fail("shift settled before its result closed")
+			return
+		shift_saved = true
+	if check_first_half and not checked_greeting and story._current.get("id") == "arc_y1_daeun_second_crossing" and not story._pending_after_result and not story._typing and story._para_index == 0:
+		var named := LocaleManager.language not in ["ko", "en"]
+		var desc := str(story._current.description_if_known.daeun_first_kind if named else story._current.description)
+		var first := str(desc.split("\n")[0])
+		if not story._body_lbl.get_parsed_text().begins_with(story._fmt(first)) or story._event_background_id != "convenience_night":
+			_fail("first spoken greeting or its location disagrees with the first meeting")
+			return
+		checked_greeting = true
 	if check_cash:
 		await _check_story_cash(story)
 		if _fatal:
@@ -278,6 +305,9 @@ func _drive_main(main: Node) -> bool:
 		if pages_read != [LocaleManager.ui("1년차 끝", "End of year one"), LocaleManager.ui("알 수 없는 번호 · 부재중 전화 1통", "Unknown number · 1 missed call")] or not finished.get("compatible", false) or not finished.get("year_one_finished", false) or state.completed_turns.size() != 48 or state.routine_receipts.has("49"):
 			_fail("ending pages %s, finished %s, compatible %s, completed %d, week49 %s" % [pages_read, finished.get("year_one_finished"), finished.get("compatible"), state.completed_turns.size(), state.routine_receipts.has("49")])
 			return false
+		if check_first_half and not checked_greeting:
+			_fail("the first-year reunion never presented its greeting")
+			return false
 		print("YEAR_ONE_DEMO_CHECK_OK locale=%s confirm=%s settled=48 opening49=0 resumed=1 pages=%s" % [LocaleManager.language, device, JSON.stringify(pages_read)])
 		await _graceful_shutdown(0)
 		return true
@@ -305,6 +335,16 @@ func _check_receipt_details(main: Node, receipt: Node) -> bool:
 	var visible_lines := {}
 	for i in range(0, causes.get_child_count(), 2):
 		visible_lines[causes.get_child(i).text] = causes.get_child(i + 1).text
+	if check_first_half and snap.closing_turn == 8:
+		var expected := 0 if LocaleManager.language in ["en", "zh-CN"] else 70000
+		var actual_shift: Dictionary = FLOW.snapshot()["routine_receipts"]["8"]
+		var label := LocaleManager.ui("상하차 야간 근무", "Night loading shift")
+		var balance: float = GameState.money
+		if not shift_saved or snap.get("night_shift_cash", -1) != expected or actual_shift["units"][0]["effects"].get("money", 0) != expected or visible_lines.get(label) != main._full_story_cash_signed(expected):
+			return false
+		if not SaveManager.save_game(3) or not SaveManager.load_game(3) or GameState.money != balance or not FLOW.valid_session():
+			return false
+		print("FEBRUARY_SHIFT_OK pay=", expected, " closing_cash=", balance)
 	if snap.closing_turn == 4 and free_visits_checked:
 		var played: Dictionary = GameState.flags["free_activity_cash"]["1"]
 		for kind in played:

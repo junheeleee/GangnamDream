@@ -62448,8 +62448,8 @@
         "target_sha256": "5b908ecbc0b3bac81859d3c9699f30b707c074019cdcee6c9ffbccca32ce051c"
       },
       "events:arc_daeun_02_regular:/description": {
-        "source_sha256": "cb829cefbd90ac365bdcc10901d138b58b4c8ccdc6fada13d6fc42002bca5b53",
-        "target_sha256": "580c77825f787d376082714271699114105ee4b7824a8d505b8c69668315565b"
+        "source_sha256": "7b26d98682f5c19f6e8eb8615d52836c17f7e8c3cea8cfbd25474f71476c9a54",
+        "target_sha256": "4156d20ed8293a0a073de22f64c0777dbe239da9a9e5168e8dea2be42ecc32de"
       },
       "events:arc_daeun_02_regular:/description_memory_if_known/relationship_memory:daeun:daeun_tuesday_checkin_kept": {
         "source_sha256": "e0cd6930d53f1a753ca563caf8cb16659cc813f2e84807c95ac5554749011fc8",
@@ -116324,8 +116324,8 @@
         "target_sha256": "7a135f36e7100fa47d61b4a6ac217e4adbbcd3a7b1f731d601eb5442298d753f"
       },
       "events:arc_y1_daeun_second_crossing:/choices/1/text": {
-        "source_sha256": "6a68d6a70284ce4db5491ac98c2d5f6329c6336c92cd45a01cec941eaba74949",
-        "target_sha256": "faf1fa9f83e742bbd2ae16f3f46976f182c0daff67a68412d57cc72f2c4826ca"
+        "source_sha256": "96c0e46052097ecd8e7bfb56349957126b50722e750b7896267699cae79a7bf1",
+        "target_sha256": "4a09dc6c1c6d834150f7ba031f1215f1fe6112ed342db2a59f8b46e9e9126e15"
       },
       "events:arc_y1_daeun_second_crossing:/choices/2/result_text": {
         "source_sha256": "00bde6606958c52063b37bdd6fd419f573244a8bcc52ed756ce230ab5ca037fa",
@@ -116336,8 +116336,8 @@
         "target_sha256": "ec820b4d33d7b13c9f7b0660d8e59738f3f7fec080abddba62ac66dd3874f038"
       },
       "events:arc_y1_daeun_second_crossing:/description": {
-        "source_sha256": "300e9576f25ee582c37b5da05bc0514131dc3461a8b934d7a994ff30f9a338a2",
-        "target_sha256": "3e287c222d4d5eee19713a4bcc851d570a9fec2e9b8735f0fd046138d856c184"
+        "source_sha256": "e9ba0ed4ed4d80d840c1077ffab2f7e4b8b0370d497ba869dcc1399182379ca1",
+        "target_sha256": "56c83bd5022f9b3d9d189060f50891cde0aaf553cd1270df8aee9f0ae7b4413f"
       },
       "events:arc_y1_daeun_second_crossing:/title": {
         "source_sha256": "f578020918335290a088269db43aefb063bcf51e5c9a646e52086f7bf38014fc",
@@ -116602,6 +116602,22 @@
       "events:arc_y1_current_route_open_door:/description_if_known/kept_clean_hands": {
         "source_sha256": "a087a079edd3fb3a917dbfa4e2c3e2b5a9374f5c0fc22fe094d9c5e77057819e",
         "target_sha256": "8565e00d9f015be003bd0af3be6738413c3baf1dd238e5754143ce17e9591d0e"
+      },
+      "events:arc_y1_daeun_second_crossing:/description_if_known/daeun_first_kind": {
+        "source_sha256": "bc9afaacd2fb5469a909c635b4faaa77b880609045bc76e04e2a59132bb1b47b",
+        "target_sha256": "fe12e512c6750ff1d4db7795f34d1dd31801bc3378a0297aaae96d78f8b62668"
+      },
+      "ui:상하차 야간 근무:/상하차 야간 근무": {
+        "source_sha256": "dc7b3666e1884126989cc0500391905c419785944e5bf063b1e7765e75da3a47",
+        "target_sha256": "680e47a350498e7df089fe64192a027cf7510b1eb3305007a1c865b109c17835"
+      },
+      "ui:새벽 외출:/새벽 외출": {
+        "source_sha256": "aa795741e049a0bdb1a62679c4c1d7a9bbe12f2a58f17c21ea3f3c6fb991e7ea",
+        "target_sha256": "e4b5d89571018ed915a1589e0be150a3ae48d7260608989bfec38c1d0e64b680"
+      },
+      "ui:편의점에 들른다:/편의점에 들른다": {
+        "source_sha256": "58481a3f7876af29fc58e295cac9f9f0b944a82c013156ced35c5bd430f291cb",
+        "target_sha256": "9d524050f837421977a619424b4e4da14f2acfecef98f4fe312803a6bdd09746"
       }
     },
     "zh-CN": {
@@ -116718,8 +116734,8 @@
         "target_sha256": "ee49c73fe61b25256da5bcf053596c56f7700e0a8b7b014d55c542dcf7af51fc"
       },
       "events:arc_daeun_02_regular:/description": {
-        "source_sha256": "cb829cefbd90ac365bdcc10901d138b58b4c8ccdc6fada13d6fc42002bca5b53",
-        "target_sha256": "bcca5cd602eb2d7def92b2282bde4cd621098efb8526e4b99076f497595660c6"
+        "source_sha256": "7b26d98682f5c19f6e8eb8615d52836c17f7e8c3cea8cfbd25474f71476c9a54",
+        "target_sha256": "332d652d95eee48ee52ed2c8f144d1d8c7d4efd5e8128ad80b9956c9c84bf57e"
       },
       "events:arc_daeun_02_regular:/description_memory_if_known/relationship_memory:daeun:daeun_tuesday_checkin_kept": {
         "source_sha256": "e0cd6930d53f1a753ca563caf8cb16659cc813f2e84807c95ac5554749011fc8",
@@ -177246,8 +177262,8 @@
         "target_sha256": "c939640708b1c0312b6c3c37fe33a68665d711651d04d22d730d14f9b57f0504"
       },
       "events:arc_y1_daeun_second_crossing:/choices/1/text": {
-        "source_sha256": "6a68d6a70284ce4db5491ac98c2d5f6329c6336c92cd45a01cec941eaba74949",
-        "target_sha256": "332a875b66f3fecd6fea4373f1486f041cc17f1418e9131a3f9e4f182a69a47e"
+        "source_sha256": "96c0e46052097ecd8e7bfb56349957126b50722e750b7896267699cae79a7bf1",
+        "target_sha256": "6682b1b669ee8beee09067e80a2cc36e18f2ad28576f95f38eb6ea22e6416557"
       },
       "events:arc_y1_daeun_second_crossing:/choices/2/result_text": {
         "source_sha256": "00bde6606958c52063b37bdd6fd419f573244a8bcc52ed756ce230ab5ca037fa",
@@ -177258,8 +177274,8 @@
         "target_sha256": "909d81e0674e97623f1b962f2a2898c6555cc185ca5ac466816d504d5097327d"
       },
       "events:arc_y1_daeun_second_crossing:/description": {
-        "source_sha256": "300e9576f25ee582c37b5da05bc0514131dc3461a8b934d7a994ff30f9a338a2",
-        "target_sha256": "a8ebe5c3a06769998fc764a195b5a7a0b593b10da30f66592634eec904e1f8e0"
+        "source_sha256": "e9ba0ed4ed4d80d840c1077ffab2f7e4b8b0370d497ba869dcc1399182379ca1",
+        "target_sha256": "718007ddfd0d120b179c7e4b5347f88090a74939af0f0e90e0deb286cc3623ec"
       },
       "events:arc_y1_daeun_second_crossing:/title": {
         "source_sha256": "f578020918335290a088269db43aefb063bcf51e5c9a646e52086f7bf38014fc",
@@ -177524,6 +177540,22 @@
       "events:arc_y1_current_route_open_door:/description_if_known/kept_clean_hands": {
         "source_sha256": "a087a079edd3fb3a917dbfa4e2c3e2b5a9374f5c0fc22fe094d9c5e77057819e",
         "target_sha256": "a906436222b9f873bfbed129ccffbf58571416721204ba6ea9261bd55a1d9c5d"
+      },
+      "events:arc_y1_daeun_second_crossing:/description_if_known/daeun_first_kind": {
+        "source_sha256": "bc9afaacd2fb5469a909c635b4faaa77b880609045bc76e04e2a59132bb1b47b",
+        "target_sha256": "e8b59a8dde33616bb0a5e045384113961e4a3acb53961b60f03086c69f3c593f"
+      },
+      "ui:상하차 야간 근무:/상하차 야간 근무": {
+        "source_sha256": "dc7b3666e1884126989cc0500391905c419785944e5bf063b1e7765e75da3a47",
+        "target_sha256": "90c05670d6aaf53cf4f967671cb72690d789fd49362ea34100cd135c136b879b"
+      },
+      "ui:새벽 외출:/새벽 외출": {
+        "source_sha256": "aa795741e049a0bdb1a62679c4c1d7a9bbe12f2a58f17c21ea3f3c6fb991e7ea",
+        "target_sha256": "423510d6be469420f753f1a0d32aa1bd77893740c9a135fe013b7850ada6a49f"
+      },
+      "ui:편의점에 들른다:/편의점에 들른다": {
+        "source_sha256": "58481a3f7876af29fc58e295cac9f9f0b944a82c013156ced35c5bd430f291cb",
+        "target_sha256": "8ac443f2d90f72e43b158bb174c916cd95d622145623cdb6103e77afaf0e411e"
       }
     },
     "zh-TW": {
@@ -177640,8 +177672,8 @@
         "target_sha256": "ec7c0a3f7b4b360b88daee2a7f760211e085c0be282388fcb60cfa44632cc3ee"
       },
       "events:arc_daeun_02_regular:/description": {
-        "source_sha256": "cb829cefbd90ac365bdcc10901d138b58b4c8ccdc6fada13d6fc42002bca5b53",
-        "target_sha256": "1f5d79fc21babcc6bf275d165270e6cd770e474a650806a81e633c7222c14e78"
+        "source_sha256": "7b26d98682f5c19f6e8eb8615d52836c17f7e8c3cea8cfbd25474f71476c9a54",
+        "target_sha256": "f68d7cd54347d9f8722c16ece13142a2189278d8f2913b175919ab8469d67d43"
       },
       "events:arc_daeun_02_regular:/description_memory_if_known/relationship_memory:daeun:daeun_tuesday_checkin_kept": {
         "source_sha256": "e0cd6930d53f1a753ca563caf8cb16659cc813f2e84807c95ac5554749011fc8",
@@ -238168,8 +238200,8 @@
         "target_sha256": "f0d0334ec9afec68bf93ed974fe9fd7c817a1d3045ddb467d089ce89b254f075"
       },
       "events:arc_y1_daeun_second_crossing:/choices/1/text": {
-        "source_sha256": "6a68d6a70284ce4db5491ac98c2d5f6329c6336c92cd45a01cec941eaba74949",
-        "target_sha256": "2a89a6776e0c39c65b1c38bad0295ab02f88125ba95e6aefb0f45ca1d9a2d3d6"
+        "source_sha256": "96c0e46052097ecd8e7bfb56349957126b50722e750b7896267699cae79a7bf1",
+        "target_sha256": "021471d88a594ef85566e2764c68070f6f51faf988a83b694aed573e37c9a0e8"
       },
       "events:arc_y1_daeun_second_crossing:/choices/2/result_text": {
         "source_sha256": "00bde6606958c52063b37bdd6fd419f573244a8bcc52ed756ce230ab5ca037fa",
@@ -238180,8 +238212,8 @@
         "target_sha256": "f623c830758b92a800e11100cb0745c961b75cb27479293d742e0e873246beb3"
       },
       "events:arc_y1_daeun_second_crossing:/description": {
-        "source_sha256": "300e9576f25ee582c37b5da05bc0514131dc3461a8b934d7a994ff30f9a338a2",
-        "target_sha256": "fdeff893fcdfb284f16f7bdd9bd9390c542f6986f1a9291d59195bbe941581c1"
+        "source_sha256": "e9ba0ed4ed4d80d840c1077ffab2f7e4b8b0370d497ba869dcc1399182379ca1",
+        "target_sha256": "c6051acf6e146888c9d83a311e2ebeea8e2ab3ea0bbf69b973bd39c9082388bd"
       },
       "events:arc_y1_daeun_second_crossing:/title": {
         "source_sha256": "f578020918335290a088269db43aefb063bcf51e5c9a646e52086f7bf38014fc",
@@ -238446,10 +238478,26 @@
       "events:arc_y1_current_route_open_door:/description_if_known/kept_clean_hands": {
         "source_sha256": "a087a079edd3fb3a917dbfa4e2c3e2b5a9374f5c0fc22fe094d9c5e77057819e",
         "target_sha256": "68b15ed7ce7acf0f541244c3f3886f02aeaca28e29800aa010de5c2789815c85"
+      },
+      "events:arc_y1_daeun_second_crossing:/description_if_known/daeun_first_kind": {
+        "source_sha256": "bc9afaacd2fb5469a909c635b4faaa77b880609045bc76e04e2a59132bb1b47b",
+        "target_sha256": "1f429d91af6016559de78e8aa2badbac818011f7d1ef925fd8e62e2be064bc03"
+      },
+      "ui:상하차 야간 근무:/상하차 야간 근무": {
+        "source_sha256": "dc7b3666e1884126989cc0500391905c419785944e5bf063b1e7765e75da3a47",
+        "target_sha256": "4e1c84deb5cc3b8d2fe4abe75599c42c05ad5b74a4fe2edece85e6df728ac27b"
+      },
+      "ui:새벽 외출:/새벽 외출": {
+        "source_sha256": "aa795741e049a0bdb1a62679c4c1d7a9bbe12f2a58f17c21ea3f3c6fb991e7ea",
+        "target_sha256": "c9026f6d517bd54ce8976b0c65b6319d90edc354d414f5831dacd0d595226a36"
+      },
+      "ui:편의점에 들른다:/편의점에 들른다": {
+        "source_sha256": "58481a3f7876af29fc58e295cac9f9f0b944a82c013156ced35c5bd430f291cb",
+        "target_sha256": "000e3a11c21d50ebeb3ce90b06e4091bd37725c4de7732ceb86d95e857b2bd7b"
       }
     }
   },
-  "accepted_sha256": "dae15a5a5d1668aa289c6dc0ccbd223f600e576a1c645bc2c912a9f290e3377f",
+  "accepted_sha256": "d73a63c1d7b8168ab6493e3b8f3654cf4738df1c7a44be599ac70fa4011b34cc",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {

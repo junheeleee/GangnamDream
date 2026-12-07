@@ -817,6 +817,7 @@ CURRENT_CONTRACT_TEXT_PINS = (
     (38986, "d5cc246c81c59bf4ad9de48bd311e25c419295aca4aa3ea7789212940ea524be"),
     # ORDER-842: first cash and the first meeting at the counter.
     (39483, "e0ce8e166e7bbc9c7f737dd04a217a1c50de95b3e6e6fc7156d09af01f9ef5a6"),
+    (39548, "b06ac17e7a35248bb2259b52ba5367e54c69c497f1ab4d262d61ca00a2885eed"),
 )
 CURRENT_CONTRACT_EVENT_SEMANTICS_SHA256 = "4fc2e77e2bcf93327d9848dd37dfaafd676ac213530518edd40a6cee80105c0c"
 # Keep the pre-829 presentation transitions explicit instead of blessing an
@@ -844,6 +845,7 @@ CURRENT_CONTRACT_EVENT_SEMANTICS_PINS = (
     ("2026-12-03 Hanbit Distribution job title", "e7272b24ac81ab2633edebf8a4acc30c4c407d504196442432c0f53aee5b211f"),
     ("2026-12-05 new cheapest notebook", "ffa070d1f86d9a225bd96fadc13674119a77aeb0d8ae7ef51432b0499eb452a3"),
     ("ORDER-842 first cash and first meeting", "3c850534ddc28049b3a157da405101108c24486a15cecee4527a7a7b6b6a4342"),
+    ("W8 shift or rest", "24795488d5f0ca89f7293b3d202860c7dd53b7e462f89af5f660c9b96af23b84"),
 )
 CURRENT_CONTRACT_PAIR_PINS = (
     (
@@ -950,12 +952,12 @@ def _current_contract_view(
     _contract_require(semantics == CURRENT_CONTRACT_EVENT_SEMANTICS_PINS[-1][1],
                       "protected demo event gameplay/text/condition order changed")
     leaves = event_text_leaves(ids, disk_events, disk_owners)
-    _contract_require(len(leaves) == 468 and runtime["leaves"] == leaves, "demo leaf identity/order changed")
+    _contract_require(len(leaves) == 470 and runtime["leaves"] == leaves, "demo leaf identity/order changed")
     leaf_hash = sha_rows(f"{leaf.event_id}\0{leaf.path}\0{leaf.source}" for leaf in leaves)
     _contract_require((sum(len(leaf.source) for leaf in leaves), leaf_hash) == current_text_pin,
                       "current demo text fingerprint changed")
     _contract_require(expected["event_text_count"] == 467, "stored demo leaf count changed")
-    expected["event_text_count"] = 468
+    expected["event_text_count"] = 470
     expected["event_text_ko_chars"], expected["event_text_sha256"] = current_text_pin
     for field, value in zip(CURRENT_CONTRACT_SOURCE_FIELDS[2:], current_pair_pin[1:]):
         expected[field] = value
@@ -1520,8 +1522,8 @@ def current_source_contract_self_test() -> tuple[list[str], int]:
           == set(CURRENT_CONTRACT_SOURCE_FIELDS) | {"event_text_count"}, "only approved source expectation fields")
     check(len(compare_contract(manifest["source_contract"], observed)) == 6,
           "generic comparator stays exact")
-    check(len(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS) == 18
-          and len(CURRENT_CONTRACT_TEXT_PINS) == 14
+    check(len(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS) == 19
+          and len(CURRENT_CONTRACT_TEXT_PINS) == 15
           and len(CURRENT_CONTRACT_PAIR_PINS) == 5,
           "reviewed pin histories stay explicit")
 
@@ -1591,6 +1593,17 @@ def current_source_contract_self_test() -> tuple[list[str], int]:
     crash_id, reunion_id = "arc_jiyeon_01_crash", "arc_jiyeon_02_store"
     stop, sedan = "sinchon_bus_stop_after_rain_night", "sinchon_bus_stop_sedan_night"
     previous_events = copy.deepcopy(runtime["events"])
+    prior_shift = previous_events["arc_temptation_clean"]
+    prior_shift["choices"].pop()
+    prior_shift["choices"][0]["text"] = '접속 기기와 이체 한도를 확인하고, 남은 야간 자리를 받는다'
+    prior_shift["choices"][0]["result_text"] = '{name}은 비밀번호를 바꾸고 하루 이체 한도를 낮췄다. 접속 기기 목록에는 지금 손에 든 휴대폰 하나만 남았고, 모집책 번호는 차단 목록 맨 아래 그대로 있었다.\n\n반장에게 전화하자 이번 주에 남은 것은 목요일과 토요일 새벽 자리뿐이었다. {name}은 둘 다 받겠다고 했다. 통화를 끊은 뒤 새 근무 시각을 월세 메모 옆에 적었다.'
+    prior_shift["description"] = '첫 제안을 거절한 뒤 몇 주가 지나, {name}은 새벽 4시 20분 상하차를 마치고 방으로 돌아왔다. 장갑을 벗자 손바닥의 물집이 터져 있었고, 은행 앱에는 월세 자동이체까지 사흘, 부족한 잔액이 먼저 떴다. 그 아래 뜬 보안 알림도 넘기지 않았다.\n\nTV에 대포통장 모집책 검거 자막이 지나갔다. 반장에게서 문자가 왔다. ‘오늘도 한 명 비었다.’'
+    before_shift = sha_rows(
+        f"{eid}\0{runtime['owners'][eid]}\0{json.dumps(previous_events[eid], ensure_ascii=False, separators=(',', ':'))}"
+        for eid in runtime["event_ids"]
+    )
+    check(before_shift == dict(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS)["ORDER-842 first cash and first meeting"],
+          "only reviewed W8 shift prose and the rest choice changed")
     # Revert exactly the five Korean fields extended in the first-scene pass.
     prior = previous_events["arc_temptation_01"]
     prior["choices"][0]["result_text"] = '번호를 차단하고 반장에게 전화를 걸었다. “내일 새벽에 자리 나면 연락 주세요.” 한참 뒤에 대답이 왔다. “4시 20분까지 와.”\n\n{name}은 휴대폰 알람을 04:20보다 일찍 맞췄다.'

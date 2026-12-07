@@ -10225,12 +10225,11 @@ def main() -> int:
         errors,
     )
     if (
-        len(clean_choices) != 1
-        or not isinstance(clean_choices[0], dict)
-        or clean_choices[0].get("effects") != {"mental": 10}
-        or not {"arc_temptation_clean_seen", "stayed_clean"}.issubset(
-            set(clean_choices[0].get("flags", []))
-        )
+        len(clean_choices) != 2
+        or not all(isinstance(c, dict) and c.get("effects") == {"mental": 10}
+                   and {"arc_temptation_clean_seen", "stayed_clean"}.issubset(c.get("flags", []))
+                   for c in clean_choices)
+
     ):
         fail(
             "arc_temptation_clean must apply the mandatory Week-8 mental +10 receipt",

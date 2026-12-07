@@ -850,6 +850,9 @@ func _full_story_record_month_cash_closing(snap: Dictionary) -> void:
 		"monthly_income": income, "housing_expense": housing, "loan_interest": interest,
 		"other_cash": change - routine_cash - income + housing + interest,
 	}
+	var last_routine: Dictionary = receipts.get(str(GameState.turn), {})
+	if GameState.turn == 8 and last_routine.has("night_shift_worked"):
+		view["pending"]["night_shift_cash"] = last_routine["units"][0]["effects"].get("money", 0)
 	if found_partial_start and bool(snap.get("subsidy", false)):
 		view["pending"]["settlement_subsidy"] = GameState.INITIAL_SETTLEMENT_SUBSIDY
 	var first_activity_turn := first_turn if complete_month else baseline_turn + 1
@@ -918,6 +921,13 @@ func _full_story_pending_month_cash() -> Dictionary:
 	for key in ["opening_money", "closing_money", "cash_change", "routine_cash",
 			"monthly_income", "housing_expense", "loan_interest", "other_cash"]:
 		if not _full_story_cash_number(pending.get(key)):
+			return {}
+	if pending.has("night_shift_cash"):
+		if pending["closing_turn"] != 8:
+			return {}
+		var shift: Dictionary = FULL_STORY_FLOW.snapshot().get("routine_receipts", {}).get("8", {})
+		if not shift.has("night_shift_worked") or not _economy_integer_matches(
+				pending["night_shift_cash"], 70000 if shift["night_shift_worked"] else 0):
 			return {}
 	if float(pending["closing_money"]) - float(pending["opening_money"]) != float(pending["cash_change"]) \
 			or float(pending["routine_cash"]) + float(pending["monthly_income"]) \
@@ -8239,7 +8249,7 @@ func _first_year_reunion(week: int, flags: Dictionary) -> String:
 					if week >= mini(12, first + 4) and GameState.housing == "gosiwon" and flags.get("arc_intro_hyunsu_seen", false) and not flags.get("arc_hyunsu_night_seen", false):
 						return "arc_hyunsu_night_talk"
 				"arc_daeun_01_meet":
-					if week >= mini(19, first + 4) and flags.get("arc_daeun_met", false) and GameState.get_cast_affinity("daeun") >= 8 and not flags.get("arc_daeun_regular_seen", false) and not YEAR_ONE_FILM.read(YEAR_ONE_FILM.DAEUN):
+					if week >= mini(19, first + 4) and flags.get("arc_daeun_met", false) and not flags.get("arc_daeun_regular_seen", false) and not YEAR_ONE_FILM.read(YEAR_ONE_FILM.DAEUN):
 						return YEAR_ONE_FILM.DAEUN
 				"arc_jiyeon_01_crash":
 					if week >= mini(24, first + 4) and flags.get("arc_jiyeon_crash_seen", false) and not flags.get("arc_jiyeon_store_seen", false) and not YEAR_ONE_FILM.read(YEAR_ONE_FILM.JIYEON):
@@ -23814,7 +23824,9 @@ func _full_story_cash_line(title: String, amount: float) -> HBoxContainer:
 
 func _month_cash_causes(snap: Dictionary) -> Dictionary:
 	var lines := {}
-	lines[_tr("단기 일당", "Short-shift pay")] = float(snap["routine_cash"])
+	if snap.has("night_shift_cash"):
+		lines[_tr("상하차 야간 근무", "Night loading shift")] = float(snap["night_shift_cash"])
+	lines[_tr("단기 일당", "Short-shift pay")] = float(snap["routine_cash"]) - float(snap.get("night_shift_cash", 0))
 	lines[_tr("월 수입", "Monthly income")] = float(snap["monthly_income"])
 	lines[_tr("월세", "Rent")] = -float(snap["housing_expense"])
 	lines[_tr("대출 이자", "Loan interest")] = -float(snap["loan_interest"])
@@ -23962,11 +23974,18 @@ func _show_january_receipt(confirm: Button, snap: Dictionary, cash_lines: Dictio
 	receipt.month_number = int(snap["month"])
 	var ranked := cash_lines.keys()
 	ranked.sort_custom(func(a, b): return absf(cash_lines[a]) > absf(cash_lines[b]))
-	for title in ranked.slice(0, 5):
+	if snap.has("night_shift_cash"):
+		var shift_title := _tr("상하차 야간 근무", "Night loading shift")
+		for pinned in [shift_title, _tr("월세", "Rent")]:
+			receipt.cash_causes[pinned] = _full_story_cash_signed(cash_lines[pinned])
+			ranked.erase(pinned)
+	for title in ranked.slice(0, 5 - receipt.cash_causes.size()):
 		if cash_lines[title] != 0:
 			receipt.cash_causes[title] = _full_story_cash_signed(cash_lines[title])
 	var change_title := _tr("이번 달 현금 변화", "This month's cash change") if snap["complete_month"] else _tr("기록 이후 현금 변화", "Cash change since recorded")
 	receipt.cash_change = "%s  %s" % [change_title, _full_story_cash_signed(snap["cash_change"])]
+	if snap.has("night_shift_cash"):
+		receipt.cash_change += "\n%s  %s" % [_tr("월말 현금", "Month-end cash"), LocaleManager.format_whole_won(roundi(snap["closing_money"]))]
 	receipt.holdings = _month_holdings_rows()
 	receipt.net_worth_text = LocaleManager.format_whole_won(roundi(GameState.get_total_asset_value()))
 	modal_layer.add_child(receipt)

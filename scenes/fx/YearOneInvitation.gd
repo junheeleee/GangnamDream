@@ -26,10 +26,14 @@ func present(root: String, options: Dictionary) -> void:
 	center.add_child(list)
 	var title := Label.new()
 	title.text = FILM.label("calendar" if root == FILM.DOOR else "contacts")
+	if root == FILM.DAEUN:
+		title.text = LocaleManager.ui("새벽 외출", "Out before dawn")
 	list.add_child(title)
 	for id: String in options:
 		var button := Button.new()
 		button.text = FILM.label(options[id])
+		if root == FILM.DAEUN and id == FILM.DAEUN:
+			button.text = LocaleManager.ui("편의점에 들른다", "Stop by the convenience store")
 		button.custom_minimum_size.y = 44
 		list.add_child(button)
 		buttons[options[id]] = button

@@ -563,11 +563,15 @@
     "title": "The Place It Passed Through",
     "choices": [
       {
-      "text": "Check the signed-in devices and transfer limit, then take the remaining night shifts",
-        "result_text": "{name} changed his password and lowered the daily transfer limit. The device list showed only the phone in his hand, and the recruiter's number was still sitting at the bottom of the block list.\n\nWhen he called the foreman, only the Thursday and Saturday predawn slots remained that week. {name} took both. After the call, he wrote the new shift times beside the rent reminder."
+        "text": "“I can come in tonight.”",
+        "result_text": "The foreman sent a pin for the pickup. One stop farther than last time. {name} looked up the first bus.\n\nThat night his glove rolled up the edge of the bandage. He pulled the glove off and pressed the corner flat. It held until he took the empty cart off the last truck."
+      },
+      {
+        "text": "“Could you get someone else tonight?”",
+        "result_text": "“All right.” That was all the foreman wrote. {name} turned off the early alarm and hung the gloves inside out.\n\nThree days later, on rent day, he opened his banking app. He tapped the little eye beside the balance and left the number showing as he scrolled down to the rent entry."
       }
     ],
-  "description": "Several weeks after turning down the offer, {name} came back to his room from a loading shift that had started at 4:20 a.m. When he took off his gloves, the blister in his palm had split. His banking app showed the rent transfer due in three days and the shortfall right beneath it. He didn't dismiss the security alert below it.\n\nA news ticker reported the arrest of someone who recruited people to lend out bank accounts. His phone lit up with a text from the foreman. “Another spot opened tonight.”"
+    "description": "Back from the 4:20 a.m. loading shift, he took off his gloves. The blister on his palm had burst. Three days until the rent debit. {name} opened his banking app and checked the signed-in devices and transfer limit.\n\nA news ticker reported the arrest of someone who recruited people to lend out bank accounts. His phone lit up with a text from the foreman. “Another spot opened tonight.”"
   },
   {
     "id": "arc_temptation_fallout",

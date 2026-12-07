@@ -555,6 +555,13 @@ static func apply_background_for_turn(expected_turn: int) -> bool:
 	if _installment_due(state, expected_turn):
 		scheduled.append("side_work")
 		effects["side_work"] = INSTALLMENT
+	# The table is paid at the close of the shift, through the weekly receipt.
+	if expected_turn == 8:
+		var decision := _read_record(state, 8, "arc_temptation_clean")
+		if not decision.is_empty():
+			var worked := int(decision["choice_index"]) == 0
+			receipt["night_shift_worked"] = worked
+			effects["livelihood"] = APPROVED_UNEMPLOYED if worked else {}
 	var total: Dictionary = {}
 	for kind in scheduled:
 		var requested: Dictionary = effects[kind]
@@ -709,7 +716,10 @@ static func _current_uncompleted_turn(state: Dictionary) -> bool:
 
 static func _read_record(state: Dictionary, at_turn: int, event_id: String) -> Dictionary:
 	var reads: Dictionary = state.get("read_receipts", {})
-	for raw_record in reads.get(str(at_turn), []):
+	var records: Variant = reads.get(str(at_turn), [])
+	if not records is Array:
+		return {}
+	for raw_record in records:
 		if raw_record is Dictionary \
 				and str((raw_record as Dictionary).get("event_id", "")) == event_id:
 			return raw_record as Dictionary
@@ -1014,7 +1024,7 @@ static func _bounded_integer(value: Variant, minimum: int, maximum: int) -> bool
 		and float(value) >= minimum and float(value) <= maximum
 
 
-static func _valid_routine_receipt(receipt: Dictionary, at_turn: int) -> bool:
+static func _valid_routine_receipt(receipt: Dictionary, at_turn: int, state: Dictionary) -> bool:
 	if not _integer_equals(receipt.get("turn", null), at_turn) \
 			or receipt.get("source", null) != ROUTINE_SOURCE \
 			or not receipt.get("job_id", null) is String \
@@ -1028,6 +1038,17 @@ static func _valid_routine_receipt(receipt: Dictionary, at_turn: int) -> bool:
 	var total: Dictionary = {}
 	var previous_after: Dictionary = {}
 	var kinds := ["livelihood", "recovery", "side_work"]
+	if receipt.has("night_shift_worked"):
+		if at_turn != 8 or not receipt["night_shift_worked"] is bool:
+			return false
+		var decision := _read_record(state, 8, "arc_temptation_clean")
+		var expected_index := 0 if receipt["night_shift_worked"] else 1
+		if not _integer_equals(decision.get("choice_index"), expected_index):
+			return false
+		approved = APPROVED_UNEMPLOYED if receipt["night_shift_worked"] else {}
+	elif at_turn == 8 and _integer_equals(_read_record(state, 8, "arc_temptation_clean").get("choice_index"), 1):
+		# This option did not exist in saves predating the shift receipt.
+		return false
 	var approved_units := [approved, APPROVED_RECOVERY, INSTALLMENT]
 	for unit_index in (receipt["units"] as Array).size():
 		var raw_unit: Variant = (receipt["units"] as Array)[unit_index]
@@ -1118,7 +1139,7 @@ static func _valid_state(state: Dictionary) -> bool:
 		var raw: Variant = routines[raw_key]
 		if not raw is Dictionary:
 			return false
-		if not _valid_routine_receipt(raw as Dictionary, at_turn):
+		if not _valid_routine_receipt(raw as Dictionary, at_turn, state):
 			return false
 		if raw["units"].size() == 3:
 			delivery_weeks.append(at_turn)

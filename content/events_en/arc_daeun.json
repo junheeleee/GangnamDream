@@ -17,26 +17,29 @@
   {
     "id": "arc_y1_daeun_second_crossing",
     "title": "6:10 A.M.",
-    "description": "At 1:13 on Saturday morning, {name} sent the first message.\n\n\"Daeun, want to get breakfast after your shift this week? I'll wait for you.\"\n\nHer answer was as short as a barcode. \"6:10. Thirty minutes, that's all. If you're late, I'm leaving.\"\n\nAt 6:06, {name} was already seated in a twenty-four-hour gimbap shop two blocks from the convenience store. Daeun came in wearing a gray hoodie, slipping her night-shift name tag into its pocket. Without a register between them, she seemed unsure where to put her hands.\n\n\"You really did get here first.\"\n\"I was the one who made the appointment.\"\n\nAs the menu lay between them, a new work schedule lit up {name}'s phone. It asked for an answer by 6:30. Daeun saw the light and checked the wall clock. Their thirty minutes rested on the table as if they had not begun yet.",
+    "description": "“You got the tuna last time, right?” The clerk pointed to the fridge. “That was the first to go today.”\n“I’m {name}, by the way.”\n“Kim Daeun.” She took her hand off her badge case.\n\nThe convenience store was about to change shifts. Halfway to the fridge, {name} turned back. “I was thinking of getting gimbap. Want to come when you finish?”\n\n“Six ten. I have thirty minutes. If you’re late, I’m going.”\n\nAt 6:06 he took a table two blocks away. A few minutes later Daeun slid into the seat opposite in a gray hoodie. “You really did get here first.”\n\nAs the menu lay between them, a new work schedule lit up {name}'s phone. It asked for an answer by 6:30. Daeun saw the light and checked the wall clock. Their thirty minutes rested on the table as if they had not begun yet.",
     "choices": [
       {
-          "text": "Settle the work schedule first, then spend whatever time remains together",
-          "result_text": "{name} traded messages about start times and shift conditions. By the time the confirmation arrived, the wall clock read 6:24.\n\nDaeun unfolded the menu she had put away. \"You weren't late, exactly. But this is pretty close to not showing up, {name}.\"\n\n{name} had secured the shift and lost the time it took to order. For the few minutes left, they shared two cartons of convenience-store milk instead of a hot bowl of soup."
+        "text": "Settle the work schedule first, then spend whatever time remains together",
+        "result_text": "{name} traded messages about start times and shift conditions. By the time the confirmation arrived, the wall clock read 6:24.\n\nDaeun unfolded the menu she had put away. \"You weren't late, exactly. But this is pretty close to not showing up, {name}.\"\n\n{name} had secured the shift and lost the time it took to order. For the few minutes left, they shared two cartons of convenience-store milk instead of a hot bowl of soup."
       },
       {
-        "text": "Say it first: \"I asked because I wanted to see you\"",
+        "text": "Say, “I came because I wanted to see you.”",
         "result_text": "Daeun's hand stopped over her water glass. \"You're supposed to say things like that after we order, {name}. It's less startling.\"\n\nIt was not a refusal. She hid reddening ears behind the strings of her hood and pointed to two rolls of gimbap and one bowl of udon. At 6:30, the face-down phone buzzed once and the work standby list closed. An empty plate settled between them."
       },
       {
         "text": "Let Daeun choose the food and what they talk about first",
         "result_text": "\"Udon first, then. It tastes awful cold. We can talk after.\"\n\nDaeun chose what she wanted, not simply the cheapest thing on the menu. After the order slip went to the kitchen, the 6:30 alert appeared and the unanswered work slot went to someone else. {name} turned the phone facedown. Everything they had not asked stayed there until the steam rose."
       }
-    ]
+    ],
+    "description_if_known": {
+      "daeun_first_kind": "“{name}! You can just buy one today. The offer ended.”\n\nThe convenience store was about to change shifts. Halfway to the fridge, {name} turned back. “I was thinking of getting gimbap. Want to come when you finish?”\n\n“Six ten. I have thirty minutes. If you’re late, I’m going.”\n\nAt 6:06 he took a table two blocks away. A few minutes later Daeun slid into the seat opposite in a gray hoodie. “You really did get here first.”\n\nAs the menu lay between them, a new work schedule lit up {name}'s phone. It asked for an answer by 6:30. Daeun saw the light and checked the wall clock. Their thirty minutes rested on the table as if they had not begun yet."
+    }
   },
   {
     "id": "arc_daeun_02_regular",
     "title": "Forty Minutes Outside the Store",
-    "description": "At four on Sunday afternoon, Daeun was just ending her shift when {name} opened the convenience-store door. Another clerk took the register. Daeun pulled on a faded navy cardigan and placed tofu and eggs with discount stickers in her grocery bag. Today she was no longer the clerk, and {name} had not yet chosen anything to buy.\n\n\"It feels strange seeing you away from the counter, {name}.\"\n\nBeside the red chair outside, Daeun checked the arrival time for her bus. A notice for this month's housing payment remained on {name}'s phone. Beyond the store sign, a path followed the stream. If he said nothing now, Daeun would carry her bag to the stop. {name} wanted to spend a little more time with Daeun. How should he ask?",
+    "description": "At four on Sunday afternoon, Daeun was just ending her shift when {name} opened the convenience-store door. Another clerk took the register. Daeun pulled on a faded navy cardigan and placed tofu and eggs with discount stickers in her grocery bag. Today she was no longer the clerk, and {name} had not yet chosen anything to buy.\n\n\"It feels strange seeing you away from the counter.\"\n\nBeside the red chair outside, Daeun checked the arrival time for her bus. A notice for this month's housing payment remained on {name}'s phone. Beyond the store sign, a path followed the stream. If he said nothing now, Daeun would carry her bag to the stop. {name} wanted to spend a little more time with Daeun. How should he ask?",
     "description_memory_if_known": {
       "relationship_memory:daeun:daeun_tuesday_checkin_kept": "Before dawn last Tuesday, {name} had actually come at the time he named. That was why Daeun did not dismiss today's question as a courtesy. She looked up from the bus schedule."
     },
