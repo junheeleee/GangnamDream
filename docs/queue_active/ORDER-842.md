@@ -125,4 +125,4 @@ D6 플로어와 테이블은 92 BPM·16마디(41.739초)를 공유하고 입장�
 
 
 
-[~] [첫해 연출](../queue_archive/ORDER-842-Y1-OBJECT-CUTS.md) · 연말 회고와 첫 방문.
+[x] [첫해 연출](../queue_archive/ORDER-842-Y1-OBJECT-CUTS.md) · 연말 회고와 첫 방문.
