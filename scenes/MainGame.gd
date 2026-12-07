@@ -24140,7 +24140,7 @@ func _show_january_receipt(confirm: Button, snap: Dictionary, cash_lines: Dictio
 	var change_title := _tr("이번 달 현금 변화", "This month's cash change") if snap["complete_month"] else _tr("기록 이후 현금 변화", "Cash change since recorded")
 	receipt.cash_change = "%s  %s   ·   %s  %s" % [_tr("월말 현금", "Month-end cash"),
 		LocaleManager.format_whole_won(roundi(snap.closing_money)), change_title, _full_story_cash_signed(snap.cash_change)]
-	var closing_worth := roundi(snap.get("closing_net_worth", GameState.get_total_asset_value()))
+	var closing_worth: int = roundi(snap.get("closing_net_worth", GameState.get_total_asset_value()))
 	if float(snap.closing_money) < 0 or closing_worth < 0:
 		var next_income := float(snap.get("next_income", GameState.get_monthly_payable_income()))
 		var next_rent := float(snap.get("next_rent", GameState.get_housing_expense()))
