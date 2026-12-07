@@ -34,12 +34,14 @@ var balance: Label
 var market_only := false
 
 static func venue_available(key: String) -> bool:
-	if key == "trading" or key == "back":
+	if key == "back":
 		return true
 	if OS.is_debug_build() and OS.get_environment("FREE_ACTIVITY_CHECK") == "1" and OS.get_user_data_dir().get_file().begins_with("GangnamDream_StoryNameplateQA_"):
 		return GAMES.has(key)
 	var flags: Dictionary = GameState.flags
 	match key:
+		"trading":
+			return preload("res://systems/YearOneFilm.gd").has_opened_broker()
 		"race":
 			return flags.get("racetrack_visited", false) or not flags.get("horse_world", {}).is_empty()
 		"holdem":
@@ -48,6 +50,17 @@ static func venue_available(key: String) -> bool:
 		"casino":
 			return flags.get("jeongseon_first_visit", false) or flags.has("jeongseon_session_win") or flags.has("jeongseon_session_loss") or not preload("res://systems/YearOneFilm.gd").choice_receipt("arc_sangchul_casino_arrival").is_empty() or preload("res://systems/GambleSettlement.gd").sessions(flags, ["jeongseon_casino"]) > 0
 	return false
+
+static func has_available_venue() -> bool:
+	for key in GAMES:
+		if venue_available(key):
+			return true
+	return false
+
+
+func _can_visit(key: String) -> bool:
+	return key == "trading" if market_only else venue_available(key)
+
 
 static func menu_title() -> String:
 	if not (venue_available("race") or venue_available("holdem") or venue_available("casino")):
@@ -90,7 +103,7 @@ func _ready() -> void:
 		"back": LocaleManager.ui("돌아가기", "Back"),
 	}
 	for key in labels:
-		if not venue_available(key) or (market_only and key not in ["trading", "back"]):
+		if key != "back" and not _can_visit(key):
 			continue
 		var button := Button.new()
 		button.name = key
@@ -105,13 +118,13 @@ func _ready() -> void:
 	save_warning = UIStyle.make_label(LocaleManager.ui("저장에 실패했습니다.", "Save failed."), 16, UIStyle.C_TEXT_PRIMARY)
 	save_warning.hide()
 	column.add_child(save_warning)
-	buttons.trading.grab_focus()
+	(buttons.values()[0] as Button).grab_focus()
 	if market_only:
 		_visit("trading")
 
 
 func _visit(key: String) -> void:
-	if is_instance_valid(session) or not menu.visible or not GAMES.has(key) or not venue_available(key) or (market_only and key != "trading"):
+	if is_instance_valid(session) or not menu.visible or not GAMES.has(key) or not _can_visit(key):
 		return
 	if key == "casino" and not shift_source.is_empty() and int(GameState.flags.get("casino_shift_travel_week", -1)) != GameState.turn:
 		_offer_departure()

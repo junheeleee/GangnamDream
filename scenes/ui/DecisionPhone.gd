@@ -50,7 +50,7 @@ static func scene_opening(id: String, original: String) -> String:
 	return original
 
 static func cart_location() -> String:
-	return "seoul_bus_terminal_night" if missed_table() else "convenience_night_steps"
+	return "seoul_bus_terminal_night" if missed_table() else "convenience_delivery_cart"
 
 static func missed_table() -> bool:
 	return GameState.turn == 39 and GameState.flags.get("casino_cart_missed_week", 0) == GameState.turn

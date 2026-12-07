@@ -1334,7 +1334,7 @@ func _layout_story_header() -> void:
 		button.offset_top = safe_y
 		button.offset_bottom = safe_y + header_height
 	var left_edge := _dialogue_log_button.offset_left
-	if is_instance_valid(_activities_button):
+	if is_instance_valid(_activities_button) and _activities_button.visible:
 		_activities_button.offset_right = left_edge - 8
 		_activities_button.offset_left = _activities_button.offset_right - _activities_button.get_combined_minimum_size().x
 		_activities_button.offset_top = safe_y
@@ -1373,12 +1373,28 @@ func _build_dialogue_log_button() -> void:
 	add_child(_dialogue_log_button)
 	_refresh_dialogue_log_button(true)
 
+func _appointment_in_progress() -> bool:
+	return _current.get("id") == DECISION_PHONE.TABLE and not DECISION_PHONE.overlapping_evening().is_empty()
+
+
+func _broker_at_sangchul() -> bool:
+	return not _read_only_replay and FULL_STORY_FLOW.is_full_run() and _current.get("id") == YEAR_ONE_CONTINUITY.BROKER_CONVERSATION and _showing_choices and not _pending_after_result
+
+
 func _refresh_activities_label() -> void:
 	if is_instance_valid(_activities_button):
+		_activities_button.visible = not _appointment_in_progress() and FREE_ACTIVITIES.has_available_venue()
 		_activities_button.text = "%s  [%s]" % [FREE_ACTIVITIES.menu_title(), ControllerHints.shoulder_r()]
 
 
-func _open_free_activities() -> void:
+func _open_free_activities(broker_introduction := false) -> void:
+	if _appointment_in_progress():
+		return
+	if broker_introduction:
+		if not _broker_at_sangchul():
+			return
+	elif not FREE_ACTIVITIES.has_available_venue():
+		return
 	if not FULL_STORY_FLOW.is_full_run() or not FULL_STORY_FLOW.valid_session() or _read_only_replay or GameState.is_game_over \
 			or is_instance_valid(_activities) or is_instance_valid(_interaction_beat) \
 			or is_instance_valid(_audio_settings_popup) or is_instance_valid(_dialogue_log_popup) \
@@ -1388,10 +1404,9 @@ func _open_free_activities() -> void:
 	_pause_story_countdown_for_settings()
 	_reset_advance_hold()
 	_activities = FREE_ACTIVITIES.new()
+	_activities.market_only = broker_introduction
 	var scene_id := str(_current.get("id", ""))
 	if DECISION_PHONE.shift_at_dawn(scene_id, _pending_result_choice_index, _pending_after_result) and _story_source_paragraph_index(_para_index) == 0:
-		_activities.shift_source = scene_id
-	elif scene_id == DECISION_PHONE.TABLE and not _pending_after_result and not DECISION_PHONE.overlapping_evening().is_empty():
 		_activities.shift_source = scene_id
 	_activities.visit_finished.connect(_save_free_visit)
 	_activities.returned.connect(_return_from_free_activities)
@@ -3576,6 +3591,7 @@ func _sync_ward_home_page() -> void:
 	_show_portrait(_resolved_story_surface_portrait_id(), bool(_current.get("bg_focus", false)) or _current_uses_cg)
 
 func _refresh_hud():
+	_refresh_activities_label()
 	if _hud_label == null:
 		return
 	if _read_only_replay or _uses_dialogue_band():
@@ -6791,6 +6807,7 @@ func _render_current():
 
 
 func _start_first_paragraph() -> void:
+	_refresh_activities_label()
 	if SceneTransition.card_blocks_input() and _pending_restore_context.is_empty():
 		_first_paragraph_waiting_for_cover = true
 		_typing = false
@@ -10134,6 +10151,13 @@ func _show_choices():
 			reason.add_theme_color_override("font_color", Color("#c9bdad"))
 			reason.text = _blocked_choice_text(ch)
 			_choice_box.add_child(reason)
+	if _broker_at_sangchul():
+		var broker := Button.new()
+		broker.name = "SangchulBrokerage"
+		broker.text = YEAR_ONE_CONTINUITY.line("broker")
+		broker.custom_minimum_size.y = 48
+		broker.pressed.connect(_open_free_activities.bind(true))
+		_choice_box.add_child(broker)
 	var tw := create_tween()
 	tw.tween_property(_choice_box, "modulate:a", 1.0, 0.12)
 	for i in range(_choice_box.get_child_count()):

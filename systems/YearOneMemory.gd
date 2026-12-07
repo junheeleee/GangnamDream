@@ -42,6 +42,11 @@ static func selected_path(year: int = 1) -> String:
 	var cuts := _cuts(year)
 	var stored: Variant = cuts.get(id)
 	var path := str(stored.get("path", "")) if stored is Dictionary else ""
+	# Original delivery checkpoints stored the public shop entrance for the handcart.
+	if year == 1 and id == PHONE.TABLE and path in ["", ImageRegistry.get_background("convenience_night_steps")]:
+		var film := preload("res://systems/YearOneFilm.gd")
+		if film.keepsake_title(id) == film.LINES.data["handcart"]:
+			return ImageRegistry.get_background("convenience_delivery_cart")
 	if _valid_path(path) and ImageRegistry.has_texture(path):
 		return path
 	# Older checkpoints only recorded the event and decision. Reconstruct a

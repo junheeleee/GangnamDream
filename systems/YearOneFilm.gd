@@ -1,5 +1,6 @@
 extends RefCounted
 
+const BROKER_CONVERSATION := "arc_invest_guidance"
 const FLOW := preload("res://systems/FullStoryFlow.gd")
 const DAEUN_WARMTH := "callback_daeun_supportive_warmth"
 const DAEUN_REGULAR := "arc_daeun_02_regular"
@@ -55,11 +56,29 @@ static func race_return_text() -> String:
 		return line("race_watch")
 	return ""
 
+static func has_traded() -> bool:
+	if GameState.flags.get("full_story_market_purchase_completed", false):
+		return true
+	for legs in GameState.flags.get("free_trade_cash_legs", {}).values():
+		if legs.get("purchase", 0) != 0 or legs.get("sale", 0) != 0:
+			return true
+	for receipt in FLOW.snapshot().get("activity_receipts", {}).values():
+		if receipt.get("activity_id") == "trading_floor" and not receipt.get("trade_book", {}).get("orders", []).is_empty():
+			return true
+	return false
+
+
+static func has_opened_broker() -> bool:
+	if GameState.flags.get("trading_board_opened", false) or has_traded() or not GameState.portfolio.is_empty() or not GameState.flags.get("free_trade_cash_legs", {}).is_empty():
+		return true
+	return preload("res://systems/GambleSettlement.gd").sessions(GameState.flags, ["trading_floor"]) > 0
+
+
 static func first_broker_conversation(event_id: String, source: String) -> String:
-	if event_id != "arc_invest_guidance":
+	if event_id != BROKER_CONVERSATION:
 		return source
-	var filled: bool = GameState.flags.get("full_story_market_purchase_completed", false)
-	if not filled and not GameState.flags.get("trading_board_opened", false):
+	var filled := has_traded()
+	if not filled and not has_opened_broker():
 		return source
 	var paragraphs := source.split("\n\n")
 	return "\n\n".join(paragraphs.slice(0, 3)) + "\n\n" + line("advice_fill" if filled else "advice_quote")

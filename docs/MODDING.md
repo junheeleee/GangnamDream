@@ -339,6 +339,7 @@ python3 tools/generate_mod_manifest.py --check
 | background | `chuseok_highway` | `backgrounds/chuseok_highway.png` | 1672x941 |
 | background | `company_dinner_restaurant` | `backgrounds/company_dinner_restaurant.png` | 1672x941 |
 | background | `concert_hall_night` | `backgrounds/concert_hall_night.png` | 1280x800 |
+| background | `convenience_delivery_cart` | `backgrounds/convenience_delivery_cart_evening.png` | 1586x992 |
 | background | `convenience_rear_comparison` | `backgrounds/convenience_rear_comparison_v1.png` | 1584x990 |
 | background | `convenience_rear_table_clear` | `backgrounds/convenience_rear_table_clear_v1.png` | 1584x990 |
 | background | `convenience_afternoon` | `backgrounds/convenience_store_afternoon_v1.png` | 1586x992 |

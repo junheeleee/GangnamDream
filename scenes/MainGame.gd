@@ -7582,6 +7582,8 @@ func _full_story_habit_id() -> String:
 		not GameState.portfolio.is_empty(),
 		GameState.event_log,
 		func(event_id: String) -> bool:
+			if GameState.turn <= 48 and [event_id, 0] in FULL_STORY_FLOW.ACTIVITY_SOURCES["trading_floor"] and not YEAR_ONE_FILM.has_opened_broker():
+				return false
 			return not DataRegistry.find_event(event_id).is_empty())
 
 
@@ -24216,7 +24218,7 @@ func _show_january_receipt(confirm: Button, snap: Dictionary, cash_lines: Dictio
 	var home := GameState.get_presentation_home_background_id()
 	receipt.home_surface = str(snap.get("home_surface", GameState.housing if home.is_empty() else home))
 	receipt.salary_milestone = snap.get("salary_milestone", {})
-	receipt.offer_broker = closing_turn < 48 and not receipt.salary_milestone.is_empty()
+	receipt.offer_broker = closing_turn < 48 and (not receipt.salary_milestone.is_empty() or (float(snap.get("monthly_income", 0)) > 0 and not YEAR_ONE_FILM.has_opened_broker()))
 	var largest := 0.0
 	for title in cash_lines:
 		var magnitude := absf(cash_lines[title])
