@@ -39,6 +39,18 @@ static func with_investment_advice(id: String, choice: int, source: String) -> S
 			return line("save_first") + "\n\n" + source
 	return source
 
+static func with_last_weeks_visit(id: String, source: String, turn: int, history: Array) -> String:
+	var key := "return_" + id
+	if turn <= 48 or not LINES.data.has(key):
+		return source
+	# All four door scenes use choice zero for entering. An invitation or a
+	# visit to the free-activity menu alone does not establish this memory.
+	for row in history:
+		if row.get("event_id") == id and row.get("turn") == turn - 1 and row.get("choice_index") == 0:
+			var first_break := source.find("\n\n")
+			return line(key) + (source.substr(first_break) if first_break >= 0 else "")
+	return source
+
 static func with_busan_memory(id: String, source: String) -> String:
 	if id != "arc_daeun_year5_apart":
 		return source

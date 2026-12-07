@@ -8700,7 +8700,7 @@ func _next_arc_id(
 			if t >= 24 and not YEAR_ONE_FILM.read("racetrack_mentor_meet"):
 				var horse_world: Dictionary = f.get("horse_world", {})
 				var visited_track: bool = not horse_world.get("roster", []).is_empty()
-				var returned_to_shop := t >= 52 and YEAR_ONE_FILM.read(YEAR_ONE_FILM.DAEUN)
+				var returned_to_shop: bool = t >= 52 and YEAR_ONE_FILM.read(YEAR_ONE_FILM.DAEUN)
 				if visited_track or returned_to_shop:
 					return "racetrack_mentor_meet"
 		elif t >= 12 and f.get("gambling_tempted", false) and GameState.money >= 1_000_000:

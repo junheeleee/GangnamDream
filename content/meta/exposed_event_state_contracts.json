@@ -963,6 +963,7 @@
     ],
     "arc_jiyeon_year5_return": [
       "employment",
+      "housing",
       "location",
       "relationship"
     ],
@@ -1050,6 +1051,7 @@
     ],
     "arc_paycheck_reality": [
       "employment",
+      "housing",
       "location",
       "relationship"
     ],

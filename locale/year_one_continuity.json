@@ -89,5 +89,33 @@
     "ja": "今日は連絡しない",
     "zh-CN": "今天不联系",
     "zh-TW": "今天先不聯絡"
+  },
+  "return_habit_casino_regular": {
+    "ko": "지난주에는 셔틀에서 내리자마자 테이블로 갔다. 이번에는 차가 사북에 들어설 때 돌아오는 편부터 찾아봤다. 막차 시각을 읽고 나서야 창밖을 봤다.",
+    "en": "Last week he’d stepped off the shuttle and gone straight to a table. This time, as the bus entered Sabuk, he looked up the return service. Only after he’d read the last departure time did he look out the window.",
+    "ja": "先週はシャトルを降りて、そのままテーブルに向かった。今度は舎北に入るところで帰りの便を調べた。最終便の時刻を読んでから、ようやく窓の外を見た。",
+    "zh-CN": "上周他一下接驳车就直奔赌桌。这次车刚进舍北，他就先查了返程班次。看清末班车的时间，他才抬头望向窗外。",
+    "zh-TW": "上週他一下接駁車就直奔賭桌。這次車剛進舍北，他就先查了回程班次。看清末班車的時間，他才抬頭望向窗外。"
+  },
+  "return_habit_casino_trip": {
+    "ko": "회전문 유리에 셔틀이 비쳤다. 지난주엔 저 문을 밀고 들어가느라 버스가 어디서 차를 돌리는지도 못 봤다. 오늘은 버스가 돌아 나갈 때까지 가만히 서 있었다.",
+    "en": "The shuttle was reflected in the revolving door. Last week he’d pushed straight through without seeing where the bus turned around. Today he stood and watched it pull away.",
+    "ja": "回転ドアのガラスにシャトルが映った。先週はすぐ中に入ったから、バスがどこで向きを変えるのかも見なかった。今日は走り去るまで立っていた。",
+    "zh-CN": "旋转门的玻璃映着接驳车。上周他径直推门而入，连车在哪儿掉头都没看见。今天他站在原地，看着车开远。",
+    "zh-TW": "旋轉門的玻璃映著接駁車。上週他徑直推門而入，連車在哪裡迴轉都沒看見。今天他站在原地，看著車開遠。"
+  },
+  "return_habit_holdem_night": {
+    "ko": "계단 위까지 칩 소리가 올라왔다. 지난주에는 저 소리를 따라 내려가 빈 의자에 앉았다. 오늘은 난간에 손을 얹고, 아래층 철문이 한 번 닫히기를 기다렸다.",
+    "en": "The clack of chips carried up the stairs. Last week he’d followed it down and taken the empty chair. Today he rested a hand on the rail and waited for the steel door below to close.",
+    "ja": "階段の上までチップの音が届いた。先週はその音を追って下り、空いた椅子に座った。今日は手すりに手を置いて、下の鉄扉が一度閉まるのを待った。",
+    "zh-CN": "筹码声传到了楼梯口。上周他循着声音下去，坐进了那个空位。今天他扶着栏杆，等楼下的铁门关上。",
+    "zh-TW": "籌碼聲傳到了樓梯口。上週他循著聲音下去，坐進了那個空位。今天他扶著欄杆，等樓下的鐵門關上。"
+  },
+  "return_habit_race_regular": {
+    "ko": "지난주에는 경마공원역에서 문이 열리자 바로 내렸다. 오늘은 출주표를 보다가 휴대폰을 무릎 위에 내려놨다. 역 이름이 아직 두 칸 남아 있었다.",
+    "en": "Last week he’d stepped off as soon as the doors opened at Seoul Racecourse Park. Today he looked at the race card, then lowered the phone to his knee. Two stops to go.",
+    "ja": "先週は競馬公園駅でドアが開くとすぐに降りた。今日は出走表を見てからスマホを膝に置いた。駅まではまだ二つあった。",
+    "zh-CN": "上周列车一到赛马公园站，他便下了车。今天他看了看出赛表，把手机放在膝头。离那一站还有两站。",
+    "zh-TW": "上週列車一到賽馬公園站，他便下了車。今天他看了看出賽表，把手機放在膝上。離那一站還有兩站。"
   }
 }

@@ -18,6 +18,7 @@ func _ready() -> void:
 	_check_entry_and_cadence()
 	_check_habitual_variant()
 	_check_shuttle_revisit()
+	_check_return_openings()
 	_check_rest_quit_and_holding()
 	_check_rotation()
 	_check_streak_cap()
@@ -31,6 +32,19 @@ func _ready() -> void:
 	print("BRANCH_HABIT_CHECK_OK activities=%d events=%d cadence=3 streak=1 yearly=1 habitual=1 rest=1 quit=1 holding=1 rotation=1 json=1" % [
 		(HABIT.ledger().get("activities", []) as Array).size(), HABIT.HABIT_EVENT_IDS.size()])
 	get_tree().quit(0)
+
+
+func _check_return_openings() -> void:
+	var film := preload("res://systems/YearOneFilm.gd")
+	var source := "Opening\n\nNext"
+	for id: String in ["habit_casino_regular", "habit_casino_trip", "habit_holdem_night", "habit_race_regular"]:
+		var entered := [_log(id, 80, 0)]
+		var text: String = film.with_last_weeks_visit(id, source, 81, entered)
+		_expect(text != source and text.ends_with("\n\nNext"), id + ": change only the repeat opening")
+		for history in [[], [_log(id, 80, 1)], [_log(id, 79, 0)], [_log("elsewhere", 80, 0)]]:
+			_expect(film.with_last_weeks_visit(id, source, 81, history) == source, id + ": unearned visit")
+		_expect(film.with_last_weeks_visit(id, source, 30, [_log(id, 29, 0)]) == source,
+			id + ": first-year scene changed")
 
 
 func _expect(condition: bool, message: String) -> void:
