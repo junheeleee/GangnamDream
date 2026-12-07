@@ -16,7 +16,7 @@ import peak_scene_chain_audit as peaks
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST_PATH = ROOT / "assets" / "scene_audio_manifest.json"
 ACTING_PATH = ROOT / "assets" / "cg_acting_manifest.json"
-DYNAMIC_AMBIENCE_KEYS = {"current_housing", "current_workplace"}
+DYNAMIC_AMBIENCE_KEYS = {"current_housing", "current_workplace", "rendered_place"}
 W190_BELONGINGS = {
     "arc_y4_year_close_daeun": ("cg_father_belongings_cafe_w190", "cafe", "daeun_normal"),
     "arc_y4_year_close_unattached": ("cg_father_belongings_desk_w190", "current_housing", "player_determined"),
@@ -1660,6 +1660,16 @@ def main() -> int:
                         errors.append(
                             f"{event_id}: invalid result cue volume {volume!r}"
                         )
+
+    # Only the arrival branch crosses a bell. Both checkout replies buy the food.
+    for owner, sound, choices in (
+        ("arc_y1_jiyeon_last_table", "cafe_door_bell", ("0",)),
+        ("arc_daeun_01_meet", "register_scan", ("0", "1")),
+    ):
+        contract = event_contracts.get(owner, {})
+        expected = {choice: {"0": [{"sfx": sound, "volume_db": -6.0}]} for choice in choices}
+        if contract.get("result_paragraph_cues") != expected or contract.get("paragraph_cues"):
+            errors.append(f"{owner}: {sound} must play only on the physical action")
 
     demo_contracts = {
         event_id: event_contracts.get(event_id, {})

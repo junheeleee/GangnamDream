@@ -18,7 +18,7 @@ AUDIO = ROOT / "assets" / "audio"
 MANIFEST = AUDIO / "AUDIO_SOURCE_MANIFEST.json"
 NOTICES = AUDIO / "AUDIO_THIRD_PARTY_NOTICES.md"
 
-EXPECTED_COUNTS = {"bgm": 23, "ambience": 51, "sfx": 81}
+EXPECTED_COUNTS = {"bgm": 23, "ambience": 51, "sfx": 82}
 ALLOWED_PROVENANCE = {
     "field_recording",
     "object_recording",
@@ -151,7 +151,7 @@ STORY_FOLEY = set(
     """
 sfx_phone_vibrate.wav sfx_phone_notification.wav sfx_paper_handle.wav
 sfx_document_stamp.wav sfx_door_latch.wav sfx_footsteps_hall.wav
-sfx_register_scan.wav sfx_keyboard_short.wav sfx_keyboard_phone.wav sfx_cup_set.wav
+sfx_cafe_door_bell.wav sfx_register_scan.wav sfx_keyboard_short.wav sfx_keyboard_phone.wav sfx_cup_set.wav
 sfx_bicycle_impact.wav sfx_traffic_pass.wav sfx_kettle_pour.wav
 sfx_bus_arrival.wav sfx_queue_chime.wav sfx_pen_write.wav
 sfx_cloth_shift.wav sfx_page_turn.wav sfx_document_scan.wav sfx_pen_ballpoint.wav

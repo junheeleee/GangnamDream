@@ -16,6 +16,7 @@ const DEMO_CORE_LOOP_V2 := preload("res://systems/DemoCoreLoopV2.gd")
 const RHYTHM_RECALL := preload("res://systems/RhythmRecall.gd")
 const STORY_CASH_SLIP := preload("res://scenes/ui/StoryCashSlip.gd")
 const DECISION_PHONE := preload("res://scenes/ui/DecisionPhone.gd")
+var _object_insert := preload("res://scenes/ui/FirstYearObjectInsert.gd").new()
 var _decision_phone: Control
 
 const FREE_ACTIVITIES := preload("res://scenes/ui/FreeActivities.gd")
@@ -1011,6 +1012,7 @@ func _build_ui():
 	frame_style.set_content_margin_all(0)
 	_portrait_frame.add_theme_stylebox_override("panel", frame_style)
 	add_child(_portrait_frame)
+	add_child(_object_insert)
 
 	_portrait = TextureRect.new()
 	_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
@@ -3178,6 +3180,8 @@ func _restore_story_paragraph(context: Dictionary, result_phase: bool) -> void:
 		# It can't prove this one-shot was still ahead in the saved translation.
 		_w208_scan_consumed = true
 	_refresh_story_paragraph_presentation(source_paragraph_index)
+	if _current.get("id") == DECISION_PHONE.TABLE and not _pending_after_result and not _showing_choices:
+		_present_decision_phone("", "", true)
 	_sync_ward_home_page()
 	_sync_dialogue_band_speaker()
 	_apply_authored_result_location()
@@ -3253,6 +3257,14 @@ func _restore_story_paragraph(context: Dictionary, result_phase: bool) -> void:
 		# No contact, police, or navigation one-shot belongs to resume.
 		if result_phase or source_paragraph_index >= 2 or phase == "choices":
 			BGMPlayer.play_scene_paragraph_music(_current, "", 2)
+	elif _resume_first_year_room_only():
+		# Resume the room and score without performing an already-seen action again.
+		var music: Dictionary = BGMPlayer.scene_audio_contract(str(_current.id), _event_cg_id).get("music", {})
+		var entrance := int(music.get("start_paragraph", -1))
+		if entrance >= 0 and (result_phase or phase == "choices" or source_paragraph_index >= entrance):
+			BGMPlayer.play_scene_paragraph_music(_current, _event_cg_id, entrance)
+		if _current.id == DECISION_PHONE.TABLE and phase != "choices" and not result_phase:
+			_present_decision_phone("", "", true)
 	elif result_phase and str(_current.get("id", "")) == GOSHIWON_MOVEOUT:
 		# The street and its quiet bed are restored above. The passing car
 		# belongs only to the first live crossing, not opening a saved result.
@@ -6732,7 +6744,7 @@ func _render_current():
 	if str(_current.get("id", "")) == W117_JAEHYUK_COUNTER:
 		_apply_w117_counter_surface(false, true)
 	if _pending_restore_context.is_empty() \
-			or (not bool(audio_contract.get("sequence_mix", false)) and not _full_w19_reunion \
+			or (not bool(audio_contract.get("sequence_mix", false)) and not _full_w19_reunion and not _resume_first_year_room_only() \
 				and str(_current.get("id", "")) not in [W57_FATHER_MEDICATION, W216_REVIEW, W220_CONSENT_RECEIPT, W227_FILING, W230_CAFE, W235_NOTICE, W237_RECORD, W238_REMAINING, W239_FATHER_ALIVE, W239_FATHER_PASSED, W240_GENERAL_SACRIFICE, W240_GENERAL_OUTBOUND]):
 		_play_current_paragraph_audio(_story_source_paragraph_index(_para_index))
 	if not is_instance_valid(_time_card):
@@ -6747,6 +6759,9 @@ func _start_first_paragraph() -> void:
 		_continue_hint.hide()
 		return
 	_start_typing(_paragraphs[_para_index])
+
+func _resume_first_year_room_only() -> bool:
+	return _current.get("id") in [DECISION_PHONE.TABLE, _object_insert.BROKER, _object_insert.CLERK, _object_insert.HALLWAY_MEETING, M03_JIYEON_CRASH]
 
 func _play_current_paragraph_audio(paragraph_index: int) -> void:
 	var event_id := str(_current.get("id", ""))
@@ -7909,6 +7924,7 @@ func _sync_story_cash_slip(source_index: int) -> void:
 func _refresh_story_paragraph_presentation(
 		source_paragraph_index: int, force_refresh: bool = false) -> void:
 	var event_id := str(_current.get("id", ""))
+	_object_insert.present(event_id, source_paragraph_index, _pending_after_result)
 	_sync_shuttle_window(source_paragraph_index)
 	var call_end_source_index := -1
 	match event_id:
@@ -8327,7 +8343,7 @@ func _clear_decision_phone() -> void:
 	_choice_box.anchor_bottom = 1.0
 	_choice_box.offset_bottom = -48
 
-func _present_decision_phone(reply := "", answer := "") -> void:
+func _present_decision_phone(reply := "", answer := "", reading := false) -> void:
 	var id := str(_current.get("id", ""))
 	var wallet := ""
 	if id in PORTFOLIO_HABITS and not _read_only_replay and GameState.turn in range(37, 41):
@@ -8338,14 +8354,14 @@ func _present_decision_phone(reply := "", answer := "") -> void:
 	_decision_phone = DECISION_PHONE.new()
 	_decision_phone.name = "DecisionPhone"
 	add_child(_decision_phone)
-	move_child(_decision_phone, _choice_box.get_index())
+	move_child(_decision_phone, _text_panel.get_index() if reading else _choice_box.get_index())
 	if not wallet.is_empty():
 		_decision_phone.display_wallet(wallet)
 		return
-	_decision_phone.display(id, DECISION_PHONE.overlapping_evening() if not _read_only_replay else "", reply, answer)
-	if id == DECISION_PHONE.TABLE and reply.is_empty():
-		_choice_box.anchor_left = 0.335
-		_choice_box.anchor_right = 0.665
+	_decision_phone.display(id, DECISION_PHONE.overlapping_evening() if not _read_only_replay else "", reply, answer, reading)
+	if id == DECISION_PHONE.TABLE and reply.is_empty() and not reading:
+		_choice_box.anchor_left = 0.285
+		_choice_box.anchor_right = 0.715
 		_choice_box.anchor_bottom = 0.905
 		_choice_box.offset_bottom = -8
 
@@ -10734,6 +10750,8 @@ func _on_choice(idx: int):
 		_refresh_story_paragraph_presentation(
 			_story_source_paragraph_index(_para_index))
 		_apply_authored_result_location(true)
+		if current_event_id == _object_insert.CLERK:
+			_object_insert.scan()
 		if current_event_id == "arc_father_passing_hospital_room":
 			BGMPlayer.play_bedside_memory()
 		AudioManager.play_scene_result_paragraph_cues(

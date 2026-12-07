@@ -2,6 +2,7 @@ extends Control
 ## A story prop under the live choice rail. StoryMode still owns input and saves.
 const STRINGS := preload("res://locale/hands_on.json")
 const CHAIR := preload("res://assets/interaction/jiyeon_chair.jpg")
+const RENT_DESK := preload("res://assets/interaction/rent_offer_desk.jpg")
 const TABLE := "arc_y1_jiyeon_last_table"
 const OFFER := "arc_temptation_01"
 const SHIFT := "arc_temptation_clean"
@@ -92,18 +93,22 @@ func display_wallet(wallet: String) -> void:
 	var slip := _paper(self, "#ddd2b8", Rect2(0.09, 0.16, 0.66, 0.12), 2)
 	_caption(slip, wallet, "#302a22", Rect2(0.04, 0, 0.92, 1), 22)
 
-func display(event_id: String, conflict: String, reply: String = "", answer: String = "") -> void:
+func display(event_id: String, conflict: String, reply: String = "", answer: String = "", reading: bool = false) -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if event_id == OFFER:
-		var memo := _paper(self, "#ddd2b8", Rect2(0.09, 0.15, 0.32, 0.16), 2)
-		_caption(memo, line("rent_memo"), "#302a22", Rect2(0.07, 0, 0.88, 1), 23)
-		var sms := _paper(self, "#242b32", Rect2(0.44, 0.15, 0.45, 0.22), 12)
-		_caption(sms, line("offer_sms"), "#efece4", Rect2(0.06, 0, 0.89, 1), 22)
+		var desk := TextureRect.new()
+		add_child(desk)
+		_place(desk, 0, 0, 1, 1)
+		desk.texture = RENT_DESK
+		desk.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		desk.stretch_mode = TextureRect.STRETCH_SCALE
+		_caption(self, line("rent_memo"), "#322c24", Rect2(0.13, 0.34, 0.33, 0.17), 27)
+		_caption(self, line("offer_sms"), "#f1ede4", Rect2(0.607, 0.13, 0.134, 0.40), 19)
 		return
 	var phone := PhoneGlass.new()
 	add_child(phone)
-	_place(phone, 0.32, 0.07, 0.68, 0.95 if reply.is_empty() else 0.60)
+	_place(phone, 0.27, 0.045, 0.73, (0.73 if reading else 0.95) if reply.is_empty() else 0.60)
 	_caption(phone, (line("late") if event_id == TABLE and missed_table() else "18:47") + "     " + line("contact"), "#eee5d4", Rect2(0.06, 0.015, 0.88, 0.095), 21)
 	if not reply.is_empty():
 		_caption(phone, reply, "#e3d2b6", Rect2(0.16, 0.16, 0.76, 0.30), 21)
@@ -111,10 +116,10 @@ func display(event_id: String, conflict: String, reply: String = "", answer: Str
 		return
 	var image := TextureRect.new()
 	phone.add_child(image)
-	_place(image, 0.05, 0.12, 0.95, 0.48)
+	_place(image, 0.04, 0.13, 0.96, 0.70 if reading else 0.53)
 	image.texture = CHAIR
 	image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	_caption(phone, line("chair_invite"), "#f5eee0", Rect2(0.06, 0.50, 0.88, 0.11), 22)
-	if not conflict.is_empty():
-		_caption(phone, conflict, "#d8bb91", Rect2(0.06, 0.61, 0.88, 0.08), 17)
+	_caption(phone, line("chair_invite"), "#f5eee0", Rect2(0.06, 0.72 if reading else 0.54, 0.88, 0.11), 22)
+	if not reading and not conflict.is_empty():
+		_caption(phone, conflict, "#d8bb91", Rect2(0.06, 0.65, 0.88, 0.075), 17)

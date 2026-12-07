@@ -19,6 +19,10 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	focus_mode = Control.FOCUS_ALL
+	var desk := Control.new()
+	add_child(desk)
+	desk.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	desk.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var backdrop := TextureRect.new()
 	backdrop.texture = load(params.backdrop_path)
 	if has_meta("hands_on_grade"):
@@ -27,7 +31,7 @@ func _ready() -> void:
 	backdrop.stretch_mode = TextureRect.STRETCH_SCALE
 	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(backdrop)
+	desk.add_child(backdrop)
 	_screen.anchor_left = 0.387
 	_screen.anchor_right = 0.606
 	_screen.anchor_top = 0.205
@@ -45,7 +49,13 @@ func _ready() -> void:
 	_screen.clip_contents = true
 	_screen.alignment = BoxContainer.ALIGNMENT_CENTER
 	_screen.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(_screen)
+	desk.add_child(_screen)
+	if params.get("can_put_down", false):
+		backdrop.self_modulate = Color(0.77, 0.79, 0.82)
+		desk.scale = Vector2(1.27, 1.27)
+		var center := Vector2((_screen.anchor_left + _screen.anchor_right) * 0.5, 0.5)
+		desk.pivot_offset = desk.size * center
+		desk.resized.connect(func(): desk.pivot_offset = desk.size * center)
 	_photo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_photo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	_photo.size_flags_vertical = Control.SIZE_EXPAND_FILL

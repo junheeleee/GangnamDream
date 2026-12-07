@@ -849,6 +849,9 @@ func apply_ending_cg_ambience(cg_id: String) -> void:
 
 func _resolve_dynamic_ambience_key(key: String) -> String:
 	match key:
+		"rendered_place":
+			# A single event can change location when the player answers.
+			return ""
 		"current_housing":
 			match _active_housing_id():
 				"gangnam", "apartment":

@@ -200,6 +200,9 @@ PACKS: dict[str, dict[str, Any]] = {
         "source_url": "https://opengameart.org/content/crash-collision",
         "attribution_required": False,
     },
+    "freesound_cafe_door_bell_cc0": _freesound_pack(
+        "3bagbrew", "shop_door_bell.wav", 57743, "field_recording"
+    ),
     "freesound_barcode_cc0": _freesound_pack(
         "Eirikr", "barcode-reader.wav", 185888, "object_recording"
     ),
@@ -508,6 +511,7 @@ SOURCES: dict[str, tuple[str, str]] = {
         "344 Audio - Casino Cards Vol. 1",
         "GAMECas_Pick Up Multiple Cards At Once 5_344 Audio_Casino Cards Vol 1.wav",
     ),
+    "cafe_door_bell": ("freesound_cafe_door_bell_cc0", "57743_571436-hq.mp3"),
     "barcode_reader": (
         "freesound_barcode_cc0",
         "185888_barcode_reader_hq.mp3",
@@ -747,6 +751,7 @@ SFX_RECIPES: dict[str, dict[str, Any]] = {
     "sfx_footsteps_hall.wav": {"layers": [L("foot_hard_1"), L("foot_hard_3", -3)], "max": 1.45, "db": -23},
     "sfx_register_scan.wav": {"layers": [L("barcode_reader")], "max": 0.44, "db": -25},
     "sfx_keyboard_short.wav": {"layers": [L("typing")], "max": 1.15, "db": -24},
+    "sfx_cafe_door_bell.wav": {"layers": [L("cafe_door_bell")], "max": 1.2, "db": -24},
     "sfx_cup_set.wav": {"layers": [L("impact_tap")], "max": 0.36, "db": -24},
     "sfx_pen_write.wav": {"layers": [L("pencil")], "max": 0.82, "db": -25},
     "sfx_cloth_shift.wav": {"layers": [L("blanket_3")], "max": 0.78, "db": -27},

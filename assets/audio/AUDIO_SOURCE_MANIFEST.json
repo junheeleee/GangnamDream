@@ -227,6 +227,15 @@
       "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "source_url": "https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e",
       "attribution_required": false
+    },
+    "freesound_cafe_door_bell_cc0": {
+      "provider": "3bagbrew",
+      "title": "shop_door_bell.wav",
+      "source_type": "field_recording",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://freesound.org/s/57743/",
+      "attribution_required": false
     }
   },
   "assets": {
@@ -4288,6 +4297,19 @@
       ],
       "transform": "recorded one-shot edit; mono 44.1kHz; max 3.00s; RMS -23.0 dBFS",
       "output_sha256": "3adc31c3d1bbbaebd95f136c6a9a015cd8c31c93d51b4bf100039d284fd70121"
+    },
+    "sfx_cafe_door_bell.wav": {
+      "provenance": "field_recording",
+      "sources": [
+        {
+          "pack": "freesound_cafe_door_bell_cc0",
+          "original_file": "57743_571436-hq.mp3",
+          "sha256": "c63fab7749129465a5ab18635254fb8e3c87e160b35bd7df6082e48dff6b654b",
+          "source_type": "field_recording"
+        }
+      ],
+      "transform": "recorded one-shot edit; mono 44.1kHz; max 1.20s; RMS -24.0 dBFS",
+      "output_sha256": "8a618f03d1fafc11a09ff6464c54f8af6a08c874ede8d03d8c901f32f7a4915c"
     }
   }
 }

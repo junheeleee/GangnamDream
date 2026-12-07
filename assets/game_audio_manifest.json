@@ -107,6 +107,7 @@
     "document_scan": "res://assets/audio/sfx_document_scan.wav",
     "keyboard_short": "res://assets/audio/sfx_keyboard_short.wav",
     "keyboard_phone": "res://assets/audio/sfx_keyboard_phone.wav",
+    "cafe_door_bell": "res://assets/audio/sfx_cafe_door_bell.wav",
     "cup_set": "res://assets/audio/sfx_cup_set.wav",
     "bicycle_impact": "res://assets/audio/sfx_bicycle_impact.wav",
     "traffic_pass": "res://assets/audio/sfx_traffic_pass.wav",

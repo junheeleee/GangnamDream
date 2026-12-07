@@ -27,7 +27,9 @@ The sound must belong to the same work as the `Gangnam Ink` visual direction.
 | SFX | 81 | `autoloads/AudioManager.gd` |
 | **Total** | **155** | one provenance-tracked recording/sample master each |
 
-The 155 current masters include 23 scores (piano and bowed cello), 51 field-recorded ambience beds and 81 recorded physical, UI and gameplay effects. `assets/audio/AUDIO_SOURCE_MANIFEST.json` records the exact source and transform for every file, and `tools/audio_source_audit.py` rejects synthesized provenance, code, and known source-to-scene substitutions.
+The café doorbell uses the opening ring from 3bagbrew’s real shop entrance recording, cropped to 1.2 seconds. Source and CC0 terms are in the manifest. [shop_door_bell.wav](https://freesound.org/people/3bagbrew/sounds/57743/)
+
+The 156 current masters include 23 scores (piano and bowed cello), 51 field-recorded ambience beds and 82 recorded physical, UI and gameplay effects. `assets/audio/AUDIO_SOURCE_MANIFEST.json` records the exact source and transform for every file, and `tools/audio_source_audit.py` rejects synthesized provenance, code, and known source-to-scene substitutions.
 
 The first connected call at the rainy stop plays a short mono television cue through the handset. Its level drops within the first source paragraph. Advancing to Father's question cuts any remaining tail. The same rain stays under both lines.
 
