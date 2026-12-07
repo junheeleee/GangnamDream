@@ -177,7 +177,6 @@ INDOOR_BACKGROUNDS = {
     "hospital_outpatient_cashier_w161",
     "hospital_night_intake_w164",
     "changwon_hospital_room_empty",
-    "changwon_father_bedside",
     "gym",
     "exercise",
     "dad_house",

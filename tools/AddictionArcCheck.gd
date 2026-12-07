@@ -18,6 +18,7 @@ var _failures: Array[String] = []
 func _ready() -> void:
 	await get_tree().process_frame
 	_check_rock_bottom()
+	_check_wager_receipts()
 	_check_recovery_steps()
 	_check_exits_and_rest()
 	_check_habit_lock()
@@ -46,6 +47,28 @@ func _expect(condition: bool, message: String) -> void:
 
 func _open(_event_id: String) -> bool:
 	return true
+
+
+func _check_wager_receipts() -> void:
+	var initial: Dictionary = GameState.serialize().duplicate(true)
+	var year_four := preload("res://systems/YearFourChoices.gd")
+	for id in year_four.BOTTOM:
+		var event: Dictionary = DataRegistry.find_event(id)
+		var choice: Dictionary = event.choices[2]
+		for cash in [20_058_593, 12_345, 0]:
+			GameState.call("_restore_serialized_snapshot_exact", initial)
+			GameState.turn = 179
+			GameState.money = cash
+			var amount := mini(cash, 500_000)
+			_expect(GameState.choice_available(event, choice) == (amount > 0), "zero-cash wager gate")
+			_expect(GameState.apply_choice(event, choice) == (amount > 0), "wager commit gate")
+			_expect(GameState.money == cash - amount, "declared stake and debit differ")
+			if amount > 0:
+				var entry: Dictionary = GameState.event_log.back()
+				_expect(entry.get("wager", {}) == {"stake": amount, "remaining": cash - amount}, "wrong wager receipt")
+				_expect(LocaleManager.format_whole_won(amount) in entry.choice, "missing quoted stake")
+				_expect(year_four.wager_result(amount, cash - amount) == entry.result, "receipt and story disagree")
+	GameState.call("_restore_serialized_snapshot_exact", initial)
 
 
 func _check_rock_bottom() -> void:

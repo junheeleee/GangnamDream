@@ -5554,8 +5554,6 @@ func _resolved_event_portrait_id() -> String:
 	return portrait_id
 
 func _resolved_choice_result_portrait_id(choice: Dictionary) -> String:
-	if choice.get("result_background") == "changwon_father_bedside":
-		return ""
 	if str(_current.get("id", "")) == SINCHON_OFFER \
 			and str(choice.get("result_background", "")) == SINCHON_OFFER_STATION:
 		# Minjun is already walking alone when Jiyeon calls from behind him.
@@ -5565,6 +5563,8 @@ func _resolved_choice_result_portrait_id(choice: Dictionary) -> String:
 		else _resolved_event_portrait_id()
 
 func _resolved_story_surface_portrait_id() -> String:
+	if _current.get("id") == "arc_y4_father_final_contact_present" and _pending_after_result and _pending_result_choice_index == 0:
+		return ""
 	if _full_w19_reunion and _event_background_id.is_empty():
 		return ""
 	if _is_w53_network_scene() and _is_w53_invitation(_story_source_paragraph_index(_para_index)):
@@ -6852,7 +6852,7 @@ func _play_current_paragraph_audio(paragraph_index: int) -> void:
 # The original bedside composition places both hands under the dialogue band.
 # Cut in on the father's response; keep the wider shot while Minjun asks.
 func _frame_father_hands(close_up: bool) -> void:
-	var source := ImageRegistry.load_texture(ImageRegistry.get_background("changwon_father_bedside"))
+	var source := ImageRegistry.load_texture(ImageRegistry.get_cg("cg_ending_father"))
 	if source == null:
 		return
 	if not close_up:
