@@ -99,10 +99,10 @@ static func shop_visit() -> Dictionary:
 static func shift_booked(week: int) -> bool:
 	return week == SHIFT_WEEK and int(GameState.flags.get("warehouse_shift_week", 0)) == week
 
-static func outing_for(id: String, at_home: bool, after_result: bool) -> String:
+static func outing_for(id: String, free_evening: bool, after_result: bool) -> String:
 	if GameState.turn == SHIFT_WEEK and id == "arc_intro_02_dad_call" and read("story_pressure"):
 		return "dock"
-	if not at_home or not after_result or GameState.turn >= 48 or not shop_visit().is_empty():
+	if not free_evening or not after_result or GameState.turn >= 48 or not shop_visit().is_empty():
 		return ""
 	var met := choice_receipt("arc_daeun_01_meet")
 	if not met.is_empty() and GameState.turn > int(met.get("turn", GameState.turn)):

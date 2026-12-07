@@ -1399,9 +1399,9 @@ func _broker_at_sangchul() -> bool:
 func _available_outing() -> String:
 	if _read_only_replay or not FULL_STORY_FLOW.is_full_run() or _appointment_in_progress():
 		return ""
-	var home := str(_current.get("background", "")) in ["current_housing", "goshiwon_room", "goshiwon_hallway"]
+	var free_evening := str(_current.get("background", "")) in ["current_housing", "goshiwon_room", "goshiwon_hallway"] or _current.get("id") in ["arc_job_vs_invest", "arc_first_job_week"]
 	var finished := _pending_after_result and not _paragraphs.is_empty() and _para_index >= _paragraphs.size() - 1
-	return YEAR_ONE_CONTINUITY.outing_for(str(_current.get("id", "")), home, finished)
+	return YEAR_ONE_CONTINUITY.outing_for(str(_current.get("id", "")), free_evening, finished and _pending_follow_up.is_empty())
 
 
 func _refresh_activities_label() -> void:
@@ -3997,8 +3997,6 @@ func _decision_result(id: String, idx: int, source: String) -> String:
 			source += "\n\n" + YEAR_FIVE.line("filing_exit")
 		source = YEAR_FOUR.result(id, idx, YEAR_TWO.result(id, idx, source))
 		source = YEAR_ONE_CONTINUITY.with_investment_advice(id, idx, source)
-		if id == "story_pressure":
-			source += "\n\n" + YEAR_ONE_CONTINUITY.outing_line("dock_clue")
 		if id == "arc_daeun_01_meet":
 			source += "\n\n" + YEAR_ONE_CONTINUITY.line("store_hint")
 		if id == YEAR_ONE_CONTINUITY.DAEUN_REGULAR and idx < 3 and not YEAR_ONE_CONTINUITY.has_first_name():
@@ -5983,6 +5981,8 @@ func _resolved_story_description(event: Dictionary) -> String:
 	if not _read_only_replay and FULL_STORY_FLOW.is_full_run():
 		desc_raw = DECISION_PHONE.scene_opening(event_id, desc_raw)
 		desc_raw = YEAR_FIVE.description(event_id, desc_raw)
+		if event_id == "story_pressure":
+			desc_raw += "\n\n" + YEAR_ONE_CONTINUITY.outing_line("dock_clue")
 		if event_id == "arc_pre_ending_father_call" and not EventManager.father_death_is_monotonic():
 			if GameState.flags.get("father_crisis_contact_present", false):
 				desc_raw += "\n\n" + YEAR_FIVE.line("visited")
@@ -5993,7 +5993,12 @@ func _resolved_story_description(event: Dictionary) -> String:
 		desc_raw = YEAR_ONE_CONTINUITY.with_last_weeks_visit(event_id, desc_raw, GameState.turn, GameState.event_log)
 		if event_id in [YEAR_ONE_CONTINUITY.DAEUN, YEAR_ONE_CONTINUITY.DAEUN_REGULAR]:
 			var visit := YEAR_ONE_CONTINUITY.shop_visit()
-			if visit.has("eggs_paid"):
+			var other := YEAR_ONE_CONTINUITY.DAEUN_REGULAR if event_id == YEAR_ONE_CONTINUITY.DAEUN else YEAR_ONE_CONTINUITY.DAEUN
+			if int(YEAR_ONE_CONTINUITY.choice_receipt(other).get("turn", 0)) > int(visit.get("week", 0)):
+				visit = {}
+			if event_id == YEAR_ONE_CONTINUITY.DAEUN_REGULAR and visit.get("exchanged_names", false):
+				desc_raw = YEAR_ONE_CONTINUITY.line("remember_named") + "\n\n" + desc_raw
+			elif visit.has("eggs_paid"):
 				desc_raw = YEAR_ONE_CONTINUITY.line("remember_eggs") + "\n\n" + desc_raw
 			elif visit.get("spoke", false) and not YEAR_ONE_CONTINUITY.has_first_name():
 				desc_raw = YEAR_ONE_CONTINUITY.line("remember_hello") + "\n\n" + desc_raw

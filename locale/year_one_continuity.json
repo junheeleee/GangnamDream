@@ -196,11 +196,11 @@
     "zh-TW": "回程巴士"
   },
   "dock_clue": {
-    "ko": "다음 공고엔 창고 반장 번호가 있었다. ‘셋째 주 토요일, 오전 아홉 시부터 열두 시까지 상자 정리. 일당 {pay}. 그 주에 문자 주세요.’ 구인 앱의 연락처에 번호를 남겼다.",
-    "en": "The next listing had a warehouse foreman’s number. “Third Saturday, nine till noon. Sorting boxes. {pay}. Text me that week.” He saved it under Contacts in the jobs app.",
-    "ja": "次の求人に倉庫の班長の番号があった。「第3土曜、朝9時から正午まで箱の整理。日当{pay}。その週に連絡を」。求人アプリの連絡先に残した。",
-    "zh-CN": "下一条招工信息留了仓库领班的号码。“第三周周六，上午九点到中午整理纸箱，工钱{pay}。当周发短信。”他把号码存进了招工软件的联系人。",
-    "zh-TW": "下一則徵人訊息留了倉庫領班的號碼。「第三週週六，上午九點到中午整理紙箱，工錢{pay}。當週傳簡訊。」他把號碼存進了求職程式的聯絡人。"
+    "ko": "구인 앱 알림에 창고 반장 번호가 떴다. ‘셋째 주 토요일, 아침 아홉 시부터 열두 시까지 상자 정리. 일당 {pay}. 그 주에 문자 주세요.’ 연락처 옆 별표를 눌러 뒀다.",
+    "en": "A warehouse foreman had posted his number in the jobs app. “Third Saturday, nine till noon. Sorting boxes, {pay}. Text me that week.” He tapped the star beside the contact.",
+    "ja": "求人アプリの通知に倉庫の班長の番号が出た。「第3土曜、朝9時から正午まで箱の整理。日当{pay}。その週に連絡を」。連絡先の横の星を押した。",
+    "zh-CN": "招工软件弹出了仓库领班的号码。“第三周周六，上午九点到中午整理纸箱，工钱{pay}。当周发短信。”他点亮了联系人旁的星标。",
+    "zh-TW": "求職程式跳出了倉庫領班的號碼。「第三週週六，上午九點到中午整理紙箱，工錢{pay}。當週傳簡訊。」他點亮了聯絡人旁的星號。"
   },
   "dock": {
     "ko": "구인 앱 · 창고 반장",
@@ -230,19 +230,12 @@
     "zh-CN": "“给你留个位子，从仓库侧门进。”\n周六 09:00–12:00 · 整理纸箱 · {pay}",
     "zh-TW": "「幫你留個位子，從倉庫側門進。」\n週六 09:00–12:00 · 整理紙箱 · {pay}"
   },
-  "dock_paid": {
-    "ko": "토요일 정오, 마지막 상자를 접고 장갑을 벗었다. 통장에 창고 반장 이름으로 {pay}이 찍혔다.",
-    "en": "At noon on Saturday he flattened the last box and took off his gloves. A transfer for {pay} had come in from the foreman.",
-    "ja": "土曜の正午、最後の箱を畳み、手袋を外した。通帳に班長名義で{pay}の入金があった。",
-    "zh-CN": "周六正午，他叠好最后一个纸箱，摘下手套。账户里多了一笔{pay}，汇款人是领班。",
-    "zh-TW": "週六正午，他折好最後一個紙箱，脫下手套。帳戶多了一筆{pay}，匯款人是領班。"
-  },
   "dock_item": {
-    "ko": "창고 상자 정리",
-    "en": "Warehouse shift",
-    "ja": "倉庫の箱整理",
-    "zh-CN": "仓库整理纸箱",
-    "zh-TW": "倉庫整理紙箱"
+    "ko": "창고 상자 정리 · 토 09:00–12:00",
+    "en": "Warehouse shift · Sat 09:00–12:00",
+    "ja": "倉庫の箱整理・土曜 09:00–12:00",
+    "zh-CN": "仓库整理纸箱 · 周六 09:00–12:00",
+    "zh-TW": "倉庫整理紙箱 · 週六 09:00–12:00"
   },
   "nearby": {
     "ko": "연락 · 외출",
@@ -336,11 +329,11 @@
     "zh-TW": "道別後回家"
   },
   "store_hint": {
-    "ko": "돌아오는 골목에서 보니 편의점 간판은 고시원 창에서도 보일 만큼 가까웠다.",
-    "en": "On the way back he realized he could see the shop sign from his room.",
-    "ja": "帰り道に振り返ると、コンビニの看板は部屋の窓からも見えるほど近かった。",
-    "zh-CN": "回去时他才发现，那块店招近得从住处的窗户都能看见。",
-    "zh-TW": "回去時他才發現，那塊招牌近得從住處的窗戶都能看見。"
+    "ko": "골목을 꺾기 전에 한 번 돌아봤다. 편의점 유리문에서 새어 나온 빛이 보도블록 두 칸에 걸쳐 있었다.",
+    "en": "He looked back at the corner. Light from the shop door stretched across two paving stones.",
+    "ja": "角で振り返った。コンビニの戸から漏れる光が歩道のタイル二枚にまたがっていた。",
+    "zh-CN": "转弯前他回了回头。便利店门里透出的光横跨了两块地砖。",
+    "zh-TW": "轉彎前他回了回頭。便利商店門裡透出的光橫跨了兩塊地磚。"
   },
   "remember_eggs": {
     "ko": "“달걀은 안 깨졌죠?” 직원이 두 손으로 팩을 받치던 시늉을 했다.",
@@ -355,5 +348,12 @@
     "ja": "「ツナ、お探しですか」店員が冷蔵庫の方を向いた。",
     "zh-CN": "“找金枪鱼味吗？”店员朝冷柜那边转过头。",
     "zh-TW": "「在找鮪魚口味嗎？」店員朝冷藏櫃轉過頭。"
+  },
+  "remember_named": {
+    "ko": "“{name} 씨.” 다은이 먼저 알아보고 장바구니를 든 손을 조금 올렸다.",
+    "en": "“{name}.” Daeun recognized him first and lifted her shopping basket in greeting.",
+    "ja": "「{name}さん」ダウンの方が先に気づき、買い物かごを少し持ち上げた。",
+    "zh-CN": "“{name}。”多恩先认出了他，把手里的购物篮抬了抬。",
+    "zh-TW": "「{name}。」多恩先認出了他，把手裡的購物籃抬了抬。"
   }
 }
