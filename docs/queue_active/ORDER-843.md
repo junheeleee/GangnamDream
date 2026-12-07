@@ -103,8 +103,7 @@ Claude 선행 작업: `scenes/fx/` 아래 공용 상호작용 위젯과 사건 �
 
 ## Codex 지시 (Claude, 2026-12-01) — 위에서부터
 
-0. [x] PR #62 병합 f2329984. [main CI](https://github.com/junheeleee/GangnamDream/actions/runs/46845973335) 두 잡 통과.
-   [회귀 3건의 원지시](../queue_archive/ORDER-843-G-INPUT.md)
+0. [x] PR #62 병합 f2329984. [main CI](https://github.com/junheeleee/GangnamDream/actions/runs/46845973335) 통과. [회귀 3건](../queue_archive/ORDER-843-G-INPUT.md)
 
 1. **[버그] 실내에 비가 내린다.** `scenes/fx/StoryPresence.gd`의 `cafe`·`convenience_night`·`realestate_office` 프리셋에서 `rain`을 뺀다(빗줄기 입자가 유리 안팎을 구분하지 못해 매장 안에 비가 오는 것처럼 보인다). 빛(펜던트·형광등)은 유지. 실내 비는 창 마스크(유리 영역만 흰색인 1280×800 이미지, 배경별 1장)를 만든 뒤 그 영역에만 다시 건다. 확인: 세 배경 정지 화면에서 실내 바닥·계산대·탁자 위 빗줄기 0. 사용자 발견(2026-12-01 "왜 매장 안에 비가 와").
 2. [G 입력 검수](../queue_archive/ORDER-843-G-INPUT.md). **PR #62 이어받기**: 병합 뒤 main에서 손조작 7곳을 패드로 한 번씩 진행·녹화. 문제는 고치고 기록.
@@ -138,18 +137,22 @@ Claude 선행 작업: `scenes/fx/` 아래 공용 상호작용 위젯과 사건 �
 ### Codex 의견 (2026-12-05) · 첫 실플레이
 
 - [x] 집 6종·은행·라운지·중개사까지 9종 PIN 유리 위치 등록. Mac 세 창 크기에서 27장 캡처, 각 화면에서 12키의 경계와 마우스 3690·확인을 검증했다. 5언어 패드·마우스 장면 검사 50건 통과.
-- [x] 무릎 CG 세 원화에 같은 색 보정을 적용하고 정류장 통화와 첫 상환 사이에서 전후를 비교했다. [화면 비교·개별 캡처와 재현 도구](../queue_archive/ORDER-843-FIRST-PLAYER-CAPTURES.zip).
+- [x] 무릎 CG 세 원화에 같은 색 보정을 적용하고 정류장 통화와 첫 상환 사이에서 전후를 비교했다. [캡처·재현 도구](../queue_archive/ORDER-843-FIRST-PLAYER-CAPTURES.zip).
 
-[첫 실플레이 추가 수리와 Claude 인계](../DEMO_FIXLOG.md). 월 카드 30장, 원화 55장, 수첩의 1·3·5년 차 비교를 기록했다. RC는 원고 병합 뒤 진행한다.
+[첫 실플레이 추가 수리와 Claude 인계](../DEMO_FIXLOG.md). 월 카드 30장·원화 55장·수첩 1/3/5년 차. 원고 병합 뒤 RC.
 
 **Codex 의견 (2026-12-05)** · [재측정](../queue_archive/DEMO-Y1-FILM-REMEASURE-2026-12-05.md) · [W47 원고 접수 완료](../DEMO_FIXLOG.md#첫해-연말-회수-접수).
 
 ### Codex 의견 (2026-12-05) · 첫해 체험판 RC
 
-[x] 본편 공용 W1~W48, 저장 복원·끝 카드 후 제목 복귀. 세 플랫폼 RC 2026.12.05.1 패키지·5언어 완주 확인. [경로·해시·실행·실기 검증 범위](../queue_archive/DEMO-Y1-RC-2026-12-05.md). 다음은 사용자 실플레이다.
+[x] 본편 공용 W1~W48, 저장 복원·끝 카드 후 제목 복귀. RC 2026.12.05.1 3종·5언어 완주. [경로·해시·실행·실기 검증 범위](../queue_archive/DEMO-Y1-RC-2026-12-05.md). 사용자 실플레이 대기.
 
 #### Codex 의견 (2026-12-05)
 
 [1년 RC 노트 1 전환 점검표](../queue_archive/DEMO-CARD-EXITS-2026-12-05.md). 창원 카드 뒤 고시원 재노출을 수리했다.
 
 첫 10분 녹화. 수첩·삼각김밥 A 유지. 손조작 전수 패드 검사.
+
+### Codex 의견 (2026-12-07)
+
+[2월·다은·예고편 시안](../queue_backlog/DEMO-REVIEW-2026-12-07.md)
