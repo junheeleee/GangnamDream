@@ -424,6 +424,7 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 | Background | `assets/backgrounds/seoul_subway_stopped_w161_v1.png` | `seoul_subway_stopped_w161` | 1584x990 | no | `8e5d2b80ffc8` | PASS-B | W161 정차 두 위치만. 같은 승객·객실, 진입 가능한 열린 문과 노란 점자블록. 독립 원화 검수; 실화면 별도. |
 | Background | `assets/backgrounds/seoul_subway_platform_bench_w161_v1.png` | `seoul_subway_platform_bench_w161` | 1584x990 | no | `b6d8effd990a` | PASS-B | W161 하차·예약 갈래만. 같은 역 타일·점자블록, 통행을 막지 않는 역용 금속 벤치. 독립 원화 검수; 실화면 별도. |
 | Background | `assets/backgrounds/seoul_station_convenience_w161_v1.png` | `seoul_station_convenience_w161` | 1584x990 | no | `1bd338b8228b` | PASS-B | W161 역 안 커피 문단. 소형 매점과 이어지는 역사 동선, 그림 속 대화창·인물·구입 행동 없음. 실화면 별도. |
+| Background | `assets/backgrounds/convenience_delivery_cart_evening.png` | `convenience_delivery_cart` | 1586x992 | no | `87b037bfccec` | PASS-B | Codex가 960×600 제품 화면을 검수했다. 39주 납품과 48주 회고에서 앞쪽 손수레와 음료 상자, 뒤쪽 계단과 서비스 문이 구별된다. |
 | Background | `assets/backgrounds/convenience_store_night_steps_v1.png` | `convenience_night_steps` | 1584x990 | no | `55b4c85cba0e` | PASS-B | W69 첫 결과만. 마른 밤, 대화창에 가리지 않는 낮은 계단과 기존 실내 구조. |
 | Background | `assets/backgrounds/seoul_bus_terminal_departure_v1.png` | `seoul_bus_terminal_departure` | 1584x990 | no | `ad5182c25b97` | PASS-B | W82 승차 뒤 닫힌 버스 문, 창 너머 손 하나, 기존 터미널 구조. |
 | Background | `assets/backgrounds/changwon_station_arrival_gate_v1.png` | `changwon_station_arrival_gate` | 1584x990 | no | `a0254f1e490a` | PASS-B | W57 창원 방문의 실제 도착 문장부터. 공용 대합실 쪽 검표대, 아버지 초상은 분리. |
