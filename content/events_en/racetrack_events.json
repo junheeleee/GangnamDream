@@ -36,7 +36,7 @@
   {
     "id": "race_number_three",
     "title": "Number 3 Is a Sure Thing",
-    "description": "Back at Gwacheon.\n\nOut front, a man similar to the one before was waving printed sheets.\n\"Number 3 is a sure thing. Peak condition today.\"\n\nLast week, a different man had also said Number 3 was a sure thing.\n\n{name} paused.",
+    "description": "Back at Gwacheon.\n\nOut front, a man similar to the one before was waving printed sheets.\n\"Number 3 is a sure thing. Peak condition today.\"\n\nOnce before, a different man had also said Number 3 was a sure thing.\n\n{name} paused.",
     "choices": [
       {
         "text": "Number 3 to win — 10,000 won",
@@ -129,7 +129,7 @@
   {
     "id": "racetrack_mentor_meet",
     "title": "The Gwacheon Racing Man",
-    "description": "The man in the corner of the convenience store folded his paper in half and pulled his bag off the empty chair.\n\n“Have a seat. I only need this much room.”\n\nInside the line he had drawn were rows of horses’ names. An uncapped highlighter lay beside his cold coffee.\n\n“Going to Gwacheon on Saturday. Can you read one of these?”",
+    "description": "The man in the corner of the convenience store folded his paper in half and pulled his bag off the empty chair.\n\n“Have a seat. I only need this much room.”\n\nInside the line he had drawn were rows of horses’ names. An uncapped highlighter lay beside his cold coffee.\n\n“Going to Gwacheon on Saturday. Can you read one of these?”\n\n“Number three is a sure thing.” He tapped the number with his highlighter.",
     "choices": [
       {
         "text": "“Mind if I come along?” Arrange to meet on a Saturday.",

@@ -104120,8 +104120,8 @@
         "target_sha256": "9f8f3c653aeb9d0050a23630b620a321edf434abb8b6970610c6370a82ed4dbe"
       },
       "events:race_number_three:/description": {
-        "source_sha256": "1ad0b8f3fa3da244f9a0918d313cd85fe539489e38bb3e542f1ccc6bb4e9b3af",
-        "target_sha256": "ca90ca4cdb5e2e0521773294655173afe4c660fb00ca35d22ef03a0367a526f8"
+        "source_sha256": "8592429d1d98988e66cbd45d96f55e895646d699629b48625a6b9d9da4554a16",
+        "target_sha256": "2919bf856fc664ade960c464c2f3f206317e4b34d250a5ba50fe2458053de3dc"
       },
       "events:race_number_three:/title": {
         "source_sha256": "c1733e0af3edd5b2abea02c733cc22e752d01a96ddf3ff0680986751b010d6f7",
@@ -104192,8 +104192,8 @@
         "target_sha256": "e5dbd7ad637ebe410a83dd38dfdee0c92a8a12f0ea748c8835833c883dfb8c83"
       },
       "events:racetrack_mentor_meet:/description": {
-        "source_sha256": "d1d002a2875379322383c49d6efcfdbe0a07102e3da98be360fcaabfdabf34ab",
-        "target_sha256": "3d9c76e576544698ae936a67d33020ba98d45bc5cb81354c5178be41c3ef42d5"
+        "source_sha256": "cb0ff1f0b238bc8f4ab2a219ae344b97ce2d73abbf3e3cf6ded049ba1b97106d",
+        "target_sha256": "f59afbed85308088d164b3e3e183a9bdf5b5e6923a34deae3ff2ae0dc4f0f6c1"
       },
       "events:racetrack_mentor_meet:/title": {
         "source_sha256": "7130b735b289f5808aa3ba531185bc085094061602f91426b102afcd78022b82",
@@ -158562,8 +158562,8 @@
         "target_sha256": "01c2f7996b165bf5d851c0a3205981f0cb4a640157acf91f02b3834feaf749c2"
       },
       "events:race_number_three:/description": {
-        "source_sha256": "1ad0b8f3fa3da244f9a0918d313cd85fe539489e38bb3e542f1ccc6bb4e9b3af",
-        "target_sha256": "8e577a12eeb49ebbbd286bbf7e951e407397055f13eff4ca0007c9c0b68db26e"
+        "source_sha256": "8592429d1d98988e66cbd45d96f55e895646d699629b48625a6b9d9da4554a16",
+        "target_sha256": "6d3dc3ea4215807a089952380615292e35af2c59f9245c188c722173b88b5dda"
       },
       "events:race_number_three:/title": {
         "source_sha256": "c1733e0af3edd5b2abea02c733cc22e752d01a96ddf3ff0680986751b010d6f7",
@@ -158634,8 +158634,8 @@
         "target_sha256": "5804cf9da7b8689e88a1ba34daabea60fab7931add8391fdfcd59bbe47778d42"
       },
       "events:racetrack_mentor_meet:/description": {
-        "source_sha256": "d1d002a2875379322383c49d6efcfdbe0a07102e3da98be360fcaabfdabf34ab",
-        "target_sha256": "ffdee19c7392975cca1121c11a05a097f0bdbc24400979e129ae5c561354bbf5"
+        "source_sha256": "cb0ff1f0b238bc8f4ab2a219ae344b97ce2d73abbf3e3cf6ded049ba1b97106d",
+        "target_sha256": "c5af9b61bfefb53d825370f9891056980bd4e9e4205ac65573c4f124dd66a02d"
       },
       "events:racetrack_mentor_meet:/title": {
         "source_sha256": "7130b735b289f5808aa3ba531185bc085094061602f91426b102afcd78022b82",
@@ -219656,8 +219656,8 @@
         "target_sha256": "b9c18eb72689275e47cfd5c04b47e3bc501d9a49bebff1e6fb89c583144ff246"
       },
       "events:race_number_three:/description": {
-        "source_sha256": "1ad0b8f3fa3da244f9a0918d313cd85fe539489e38bb3e542f1ccc6bb4e9b3af",
-        "target_sha256": "051f976dc3030a54d476e12d55c4f7a6700168842199dc3317e49c548193c8ab"
+        "source_sha256": "8592429d1d98988e66cbd45d96f55e895646d699629b48625a6b9d9da4554a16",
+        "target_sha256": "58e5b188ae50d2d2f78cc80edd98579ef71daed234133d270e42667558ce78b9"
       },
       "events:race_number_three:/title": {
         "source_sha256": "c1733e0af3edd5b2abea02c733cc22e752d01a96ddf3ff0680986751b010d6f7",
@@ -219728,8 +219728,8 @@
         "target_sha256": "8516e0479060ca49b9568b40bd4a2349226becac15bbb54a687109d14c0b8f7f"
       },
       "events:racetrack_mentor_meet:/description": {
-        "source_sha256": "d1d002a2875379322383c49d6efcfdbe0a07102e3da98be360fcaabfdabf34ab",
-        "target_sha256": "1b1fdf5c57c8c3cd1c443c60a0112a26004711568b367465edead40593bf28a9"
+        "source_sha256": "cb0ff1f0b238bc8f4ab2a219ae344b97ce2d73abbf3e3cf6ded049ba1b97106d",
+        "target_sha256": "503814eb5b1c211af3ac8985d69a59d9da95cb2752229a54cbcae68303ac0c67"
       },
       "events:racetrack_mentor_meet:/title": {
         "source_sha256": "7130b735b289f5808aa3ba531185bc085094061602f91426b102afcd78022b82",
@@ -238965,7 +238965,7 @@
       }
     }
   },
-  "accepted_sha256": "1c4476c96fd1f772551d716e644052d84fc5ee66438543dfce473ed95d74156a",
+  "accepted_sha256": "645ff663675f97276c2321173bf263a24bf12468f915ee396a52fbd9a20e5b78",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {
