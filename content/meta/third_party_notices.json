@@ -4,7 +4,7 @@
   "generated_from": [
     {
       "path": "res://assets/audio/AUDIO_SOURCE_MANIFEST.json",
-      "sha256": "729149f525648f5b962270f81dec683463ba052f19a270e0a897055d03e2bfdf"
+      "sha256": "a0095196dda0485a646565d74c8bfff2a4c924d65b0a1e2c53b0cb06b9420c02"
     },
     {
       "path": "res://assets/fonts/FONT_LICENSE_LEDGER.md",
@@ -120,10 +120,10 @@
     "component_entries": 1,
     "font_families": 6,
     "font_files": 9,
-    "audio_sources": 25,
-    "audio_assets": 155,
+    "audio_sources": 26,
+    "audio_assets": 156,
     "attribution_required_audio_sources": 1,
-    "audio_source_assignments": 177
+    "audio_source_assignments": 178
   },
   "sections": [
     {
@@ -725,6 +725,22 @@
           "shipping_asset_count": 1,
           "shipping_assets": [
             "res://assets/audio/amb_hospital_room.wav"
+          ]
+        },
+        {
+          "id": "freesound_cafe_door_bell_cc0",
+          "kind": "audio_source",
+          "name": "shop_door_bell.wav",
+          "provider": "3bagbrew",
+          "license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "source_url": "https://freesound.org/s/57743/",
+          "source_type": "field_recording",
+          "source_collection": "shop_door_bell.wav",
+          "notice_status": "voluntary_credit",
+          "shipping_asset_count": 1,
+          "shipping_assets": [
+            "res://assets/audio/sfx_cafe_door_bell.wav"
           ]
         },
         {

@@ -1552,8 +1552,8 @@ def main(argv: list[str] | None = None) -> int:
         + 10  # opening score and reprise, three stings, four controls, rail bed
     )
     expected_count += 1  # first-kiss duet; the new casino entrance replaces an existing track
-    if expected_count != 155:
-        raise RuntimeError(f"release audio inventory must remain 155 assets, got {expected_count}")
+    if expected_count != 156:
+        raise RuntimeError(f"release audio inventory must remain 156 assets, got {expected_count}")
     if args.validate_only:
         print(
             "SAMPLE_AUDIO_SOURCES_OK "

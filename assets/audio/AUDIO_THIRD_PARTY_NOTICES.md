@@ -37,6 +37,7 @@ in AUDIO_SOURCE_MANIFEST.json.
 - OwlishMedia — Owlish Media Sound Effects — CC0 1.0 — https://opengameart.org/content/sound-effects-pack — https://creativecommons.org/publicdomain/zero/1.0/
 - mzui — Room Tone Office Quiet Distant Traffic.wav — CC0 1.0 — https://freesound.org/s/135097/ — https://creativecommons.org/publicdomain/zero/1.0/
 - Kinoton — Room Tone, Empty Hospital — CC0 1.0 — https://freesound.org/s/670070/ — https://creativecommons.org/publicdomain/zero/1.0/
+- 3bagbrew — shop_door_bell.wav — CC0 1.0 — https://freesound.org/s/57743/ — https://creativecommons.org/publicdomain/zero/1.0/
 - D4XX — Single Horse Galopp — CC0 1.0 — https://freesound.org/people/D4XX/sounds/564628/ — https://creativecommons.org/publicdomain/zero/1.0/
 - aghirlandaio — slot machine reels sound.m4a — CC0 1.0 — https://freesound.org/s/415074/ — https://creativecommons.org/publicdomain/zero/1.0/
 - takecoins — spin_sound.wav — CC0 1.0 — https://freesound.org/s/588351/ — https://creativecommons.org/publicdomain/zero/1.0/
