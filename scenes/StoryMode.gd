@@ -3888,7 +3888,7 @@ func _resolved_story_prose_pages() -> Dictionary:
 	var prose := _resolved_story_description(_current)
 	if not _read_only_replay and FULL_STORY_FLOW.is_full_run():
 		if _current.get("id") == DECISION_PHONE.JOB_APP and _current.choices.size() == 1:
-			var sole_result := _fmt(str(_current.choices[0].get("result_text", "")))
+			var sole_result: String = _fmt(str(_current.choices[0].get("result_text", "")))
 			if not sole_result.is_empty():
 				return _story_page_data(prose + "\n" + sole_result)
 		if _current.get("id") == _object_insert.CALCULATOR:

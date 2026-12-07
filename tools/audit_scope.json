@@ -2001,7 +2001,7 @@
     {
       "tool": "tools/run_year_one_demo.py",
       "godot": true,
-      "why": "첫해 RC 새 게임 5언어 W1–W48 결산·재개·두 쪽 끝 카드·제목 복귀",
+      "why": "첫해 RC 새 게임 5언어 W1–W48 결산·재개·회고 컷·부재중 전화·제목 복귀",
       "paths": ["tools/run_year_one_demo.py", "tools/build_year_one_demo.py", "tools/YearOneDemoCheck.*", "systems/FullStoryFlow.gd", "systems/BuildFlavor.gd", "systems/BuildInfo.gd", "scenes/MainGame.gd", "autoloads/SaveManager.gd"]
     },
     {

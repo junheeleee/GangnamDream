@@ -1,5 +1,5 @@
 extends "res://tools/FullStoryPolicyRun.gd"
-## Fresh-title playback of the published year, including the two-page exit.
+## Fresh-title playback of the published year, including the recalled cut and single-confirm exit.
 
 const FLAVOR = preload("res://systems/BuildFlavor.gd")
 const FLOW = preload("res://systems/FullStoryFlow.gd")
