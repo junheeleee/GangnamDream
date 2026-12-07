@@ -114,6 +114,13 @@ func _end_visit(key: String, area: Control) -> void:
 		var place := "racetrack" if key == "race" else key
 		GameState.register_action_axis("money", place, action[key])
 	var net := roundi(GameState.money - entry_cash)
+	if key == "trading" and result.has("trade_book"):
+		var by_week: Dictionary = GameState.flags.get("free_trade_cash_legs", {})
+		var week := str(GameState.turn)
+		var legs: Dictionary = by_week.get(week, {})
+		preload("res://systems/TradingSession.gd").add_cash_legs(legs, result.trade_book)
+		by_week[week] = legs
+		GameState.flags["free_trade_cash_legs"] = by_week
 	if net != 0:
 		var history: Dictionary = GameState.flags.get("free_activity_cash", {})
 		var week := str(GameState.turn)

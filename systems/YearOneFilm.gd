@@ -16,6 +16,7 @@ const LABELS := {
 	"jaehyuk": ["최재혁", "Choi Jaehyuk"],
 	"work": ["직장", "Work"],
 	"close": ["닫기", "Close"],
+	"skip_all": ["이번에는 어디에도 가지 않는다", "Skip all appointments this time"],
 }
 
 static func label(key: String) -> String:
@@ -76,7 +77,7 @@ static func options(root: String) -> Dictionary:
 				choices["arc_y1_jaehyuk_open_door"] = "jaehyuk"
 			if not GameState.current_job.is_empty():
 				choices["arc_y1_current_route_open_door"] = "work"
-			choices[DOOR] = "close"
+			choices[DOOR] = "skip_all"
 	return choices
 
 static func closing_call() -> bool:

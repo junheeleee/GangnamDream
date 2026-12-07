@@ -514,6 +514,7 @@ func _drive_trading(board: Node) -> void:
 			var button := _find_visible_meta_value_button(board, "trading_focus_key", "buy:mortgage")
 			if button != null:
 				await _activate_button(button)
+				await _activate_button(board._confirm)
 			if int(board.call("filled_orders")) > fills_before:
 				var boom: Dictionary = GameState.market_context.get("gangnam_boom", {})
 				_reader_home_booms[int(boom.get("count", 0))] = int(GameState.turn)

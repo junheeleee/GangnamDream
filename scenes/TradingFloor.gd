@@ -27,6 +27,12 @@ var _bank_borrowed := 0
 var _bank_repaid := 0
 var _entry_balance: float = 0.0
 var _focus_key: String = ""
+var _review: ColorRect
+var _review_title: Label
+var _review_amounts: Label
+var _confirm: Button
+var _cancel: Button
+var _pending_order: Dictionary = {}
 
 var inv                              # InvestmentSystem (MainGame 주입)
 var _selected: String = ""
@@ -258,6 +264,118 @@ func _build_ui() -> void:
 	_notice_timer.wait_time = 2.4
 	_notice_timer.timeout.connect(_toast.hide)
 	add_child(_notice_timer)
+	_build_order_review()
+
+func _build_order_review() -> void:
+	_review = ColorRect.new()
+	_review.name = "OrderReview"
+	_review.color = Color(0.025, 0.035, 0.05, 0.84)
+	add_child(_review)
+	_review.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var center := CenterContainer.new()
+	_review.add_child(center)
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var panel := PanelContainer.new()
+	center.add_child(panel)
+	UIStyle.beat_panel(panel, Color(UIStyle.C_BG_PANEL), Vector4(26, 24, 26, 24))
+	var column := VBoxContainer.new()
+	column.custom_minimum_size.x = 360
+	column.add_theme_constant_override("separation", 12)
+	panel.add_child(column)
+	_review_title = UIStyle.make_label("", 22, UIStyle.C_TEXT_PRIMARY, true)
+	column.add_child(_review_title)
+	column.add_child(HSeparator.new())
+	_review_amounts = UIStyle.make_label("", 18, UIStyle.C_TEXT_PRIMARY)
+	column.add_child(_review_amounts)
+	var actions := HBoxContainer.new()
+	actions.add_theme_constant_override("separation", 10)
+	column.add_child(actions)
+	_cancel = Button.new()
+	_confirm = Button.new()
+	for button in [_cancel, _confirm]:
+		actions.add_child(button)
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		button.custom_minimum_size.y = 46
+		_font_for(button)
+		button.focus_mode = Control.FOCUS_ALL
+		button.mouse_entered.connect(button.grab_focus)
+	_cancel.pressed.connect(_dismiss_order)
+	_confirm.pressed.connect(_confirm_order)
+	for button in [_cancel, _confirm]:
+		var other := _cancel if button == _confirm else _confirm
+		button.focus_neighbor_left = button.get_path_to(other)
+		button.focus_neighbor_right = button.get_path_to(other)
+		button.focus_next = button.get_path_to(other)
+		button.focus_previous = button.get_path_to(other)
+		button.focus_neighbor_top = NodePath(".")
+		button.focus_neighbor_bottom = NodePath(".")
+	_review.hide()
+
+
+func _order_quote(side: String, ratio: float) -> Dictionary:
+	var loan := 0
+	var spend := floori(GameState.money * ratio)
+	var cash_change := -spend
+	var gross := float(spend)
+	var fee := 0.0
+	var repaid := 0
+	if side == "sell":
+		var holding: Dictionary = GameState.portfolio.get(_selected, {})
+		gross = float(holding.get("quantity", 0.0)) * ratio * float(GameState.market_prices.get(_selected, 0.0))
+		cash_change = roundi(inv.sale_proceeds(gross))
+		fee = gross * 0.005
+		if _selected == "gangnam_share":
+			repaid = mini(ceili(float(GameState.loans.get("mortgage", 0.0)) * ratio), maxi(0, roundi(GameState.money) + cash_change))
+			cash_change -= repaid
+	else:
+		if side == "mortgage":
+			loan = mortgage_loan_for(spend)
+			gross += loan
+		fee = inv.buy_fee(gross)
+	return {"asset": _selected, "side": side, "ratio": ratio, "gross": gross,
+		"fee": fee, "cash_change": cash_change, "loan": loan, "repaid": repaid, "balance": GameState.money}
+
+
+func _open_order(side: String, ratio: float) -> void:
+	if _review.visible:
+		return
+	_pending_order = _order_quote(side, ratio)
+	var order := _pending_order
+	var selling := side == "sell"
+	var values := {"asset": _name_of(_selected), "amount": _quote_price(order.gross),
+		"fee": _quote_price(order.fee), "cash": LocaleManager.format_whole_won(order.cash_change, true),
+		"next": _quote_price(GameState.money + order.cash_change)}
+	_review_title.text = _bank_copy("trading.order.sell" if selling else "trading.order.buy", "", values)
+	_review_amounts.text = _bank_copy("trading.order.sale" if selling else "trading.order.purchase", "", values)
+	if order.loan > 0 or order.repaid > 0:
+		_review_amounts.text += "\n" + _bank_copy("trading.order.loan" if order.loan > 0 else "trading.order.repay", "",
+			{"amount": _quote_price(maxi(order.loan, order.repaid))})
+	_review_amounts.text += "\n" + _bank_copy("trading.order.balance", "", values)
+	_confirm.text = _bank_copy("trading.order.confirm_sell" if selling else "trading.order.confirm_buy", "", {})
+	_cancel.text = _tr("취소", "Cancel")
+	_review.show()
+	_confirm.grab_focus()
+
+
+func _dismiss_order() -> void:
+	_pending_order.clear()
+	_review.hide()
+	_restore_focus()
+
+
+func _confirm_order() -> void:
+	if not _review.visible or _pending_order.is_empty():
+		return
+	var order := _pending_order.duplicate()
+	_dismiss_order()
+	if _order_quote(order.side, order.ratio) != order:
+		_open_order(order.side, order.ratio)
+		return
+	match order.side:
+		"buy": _do_buy(roundi(order.gross))
+		"mortgage": _do_mortgage_buy(-int(order.cash_change), order.loan)
+		"sell": _do_sell(order.ratio)
+
 
 # ── 진입/종료 ─────────────────────────────────────────────────
 func open() -> void:
@@ -294,6 +412,9 @@ func _pick_default() -> String:
 
 func _on_close() -> void:
 	if not visible:
+		return
+	if _review.visible:
+		_dismiss_order()
 		return
 	BGMPlayer.leave_activity_ambience("office", true)
 	visible = false
@@ -469,7 +590,7 @@ func _wire_order_focus(first_asset: Button) -> void:
 				button.focus_neighbor_right = button.get_path_to(buttons[mini(buttons.size() - 1, i + 1)])
 
 func _restore_focus() -> void:
-	if not visible:
+	if not visible or _review.visible:
 		return
 	var fallback: Control = null
 	for node in find_children("*", "Control", true, false):
@@ -837,7 +958,7 @@ func _build_full_story_trade_controls(cash: float, qty: float, price: float) -> 
 		b.text = _tr("현금 %d%%", "%d%% of cash") % int(round(ratio * 100.0))
 		_style_btn(b, "#0e2018", "#1e7a52")
 		b.disabled = price <= 0.0 or cash * ratio < min_invest
-		b.pressed.connect(func(): _do_buy(int(floor(float(GameState.money) * ratio))))
+		b.pressed.connect(_open_order.bind("buy", ratio))
 		_make_focusable(b, "buy:%d" % i)
 		var order_amount := int(floor(cash * ratio))
 		var quote := _tr("%s 매수 · 주문 금액 %s", "Buy %s · Order amount %s") % [_name_of(_selected), _quote_price(order_amount)]
@@ -852,7 +973,7 @@ func _build_full_story_trade_controls(cash: float, qty: float, price: float) -> 
 		mb.text = _tr("현금 50%% + 대출 %s", "50%% of cash + loan %s") % GameState.format_money(float(loan))
 		_style_btn(mb, "#1a1630", "#5b4bb0")
 		mb.disabled = not can_fund_mortgage(own, loan)
-		mb.pressed.connect(func(): _do_mortgage_buy(own, loan))
+		mb.pressed.connect(_open_order.bind("mortgage", 0.5))
 		_make_focusable(mb, "buy:mortgage")
 		_buy_row.add_child(mb)
 	var sell_lbl := Label.new()
@@ -866,7 +987,7 @@ func _build_full_story_trade_controls(cash: float, qty: float, price: float) -> 
 		b.text = _tr("보유 %d%%", "%d%% of holding") % int(round(r * 100.0))
 		_style_btn(b, "#201012", "#7a2e2e")
 		b.disabled = qty <= 0.0
-		b.pressed.connect(func(): _do_sell(r))
+		b.pressed.connect(_open_order.bind("sell", r))
 		_make_focusable(b, "sell:%d" % i)
 		_sell_row.add_child(b)
 
@@ -988,7 +1109,7 @@ func _do_buy(krw: int) -> void:
 	if not full_run:
 		inv.buy_asset(_selected, float(krw))
 	_flash(_tr("매수 체결 · %s  %s", "Buy filled · %s  %s") % [
-		_name_of(_selected), GameState.format_money(float(krw))], "#97ddcb")
+		_name_of(_selected), _quote_price(krw)], "#97ddcb")
 	GameState.stats_changed.emit()
 	_refresh()
 
@@ -1017,7 +1138,7 @@ func _do_sell(ratio: float) -> void:
 	var cost := proceeds - profit
 	var return_percent := 100.0 * profit / cost if cost > 0.0 else 0.0
 	_flash(_tr("매도 체결 · %s  %s (%+.1f%%)", "Sell filled · %s  %s (%+.1f%%)") % [
-		_name_of(_selected), GameState.format_money(proceeds), return_percent], "#97ddcb" if profit >= 0 else "#efada6")
+		_name_of(_selected), _quote_price(proceeds), return_percent], "#97ddcb" if profit >= 0 else "#efada6")
 	GameState.stats_changed.emit()
 	_refresh()
 

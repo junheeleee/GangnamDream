@@ -445,7 +445,7 @@ func _focus_key() -> String:
 func _check_pad_order_path() -> void:
 	var pair := _fresh(true)
 	var board: Control = pair[1]
-	GameState.add_settled_cash(10_000_000.0 - GameState.money)
+	GameState.add_settled_cash(6_193_163.0 - GameState.money)
 	board.open()
 	await get_tree().process_frame
 	await get_tree().process_frame
@@ -461,11 +461,16 @@ func _check_pad_order_path() -> void:
 	await _pad_press(JOY_BUTTON_A)
 	await _pad_press(JOY_BUTTON_DPAD_RIGHT)
 	var note: Label = board.get("_trade_label")
-	_expect(_focus_key() == "buy:1" and note.text.contains(LocaleManager.format_whole_won(2_500_000)), "25% order preview missing")
-	_expect(GameState.money == 10_000_000 and board.filled_orders() == 0, "browsing placed an order")
+	_expect(_focus_key() == "buy:1" and note.text.contains(LocaleManager.format_whole_won(1_548_290)), "25% order preview missing")
+	_expect(GameState.money == 6_193_163 and board.filled_orders() == 0, "browsing placed an order")
+	await _pad_press(JOY_BUTTON_A)
+	_expect(board._review.visible and board._confirm.has_focus() and int(board.filled_orders()) == 0, "opening review placed an order")
+	await _pad_press(JOY_BUTTON_B)
+	_expect(board.visible and not board._review.visible and _focus_key() == "buy:1" and GameState.money == 6_193_163 and int(board.filled_orders()) == 0, "cancel changed wallet, fills or focus")
+	await _pad_press(JOY_BUTTON_A)
 	await _pad_press(JOY_BUTTON_A)
 	var orders: Array = board.get_session_summary().trade_book.orders
-	_expect(orders.size() == 1 and orders[0].asset_id == asset and orders[0].cash == -2_500_000 and GameState.money == 7_500_000 and GameState.portfolio.has(asset), "pad confirmation did not fill the selected stock exactly once")
+	_expect(orders.size() == 1 and orders[0].asset_id == asset and orders[0].cash == -1_548_290 and GameState.money == 4_644_873 and GameState.portfolio.has(asset), "pad confirmation did not fill the selected stock exactly once")
 	board.queue_free()
 	pair[0].queue_free()
 	await get_tree().process_frame
@@ -607,6 +612,7 @@ func _check_reader_mortgage_orders() -> void:
 		var pad := InputEventJoypadButton.new()
 		pad.button_index = JOY_BUTTON_A
 		await _bank_input(buy, pad)
+		await _pad_press(JOY_BUTTON_A)
 	_expect(GameState.money == 1_000_000 and GameState.loans.get("mortgage", 0) == 2_000_000
 			and board.call("filled_orders") == 1 and GameState.portfolio.has("gangnam_share"),
 			"minimum enabled mortgage order did not settle exactly once")

@@ -118,6 +118,17 @@ func process_month(news_items):
 	_check_margin_calls()
 	portfolio_updated.emit()
 
+func buy_fee(committed: float) -> float:
+	var surcharge := clampf(float(70 - GameState.mental) / 250.0, 0.0, 0.2)
+	if FULL_STORY_FLOW.is_full_run():
+		surcharge = minf(surcharge, FULL_RUN_MENTAL_FEE_CAP)
+	return committed * (0.003 + surcharge)
+
+
+func sale_proceeds(gross: float) -> float:
+	return GameState.settle_cash(gross * 0.995)
+
+
 ## `allow_below_min`: an authored story choice may name a smaller stake than the
 ## trading screen's minimum ("1만원을 입금했다"); fractional quantity is fine.
 func buy_asset(asset_id, amount_krw, allow_below_min: bool = false):
@@ -136,13 +147,7 @@ func buy_asset(asset_id, amount_krw, allow_below_min: bool = false):
 	if cash_committed > GameState.money:
 		return {"success": false, "message": LocaleManager.ui("잔액이 부족합니다.", "Insufficient balance.")}
 
-	var decision_penalty = clamp(float(70 - GameState.mental) / 250.0, 0.0, 0.2)
-	if FULL_STORY_FLOW.is_full_run():
-		# A tired mind still pays more, but the trading screen shows it as a
-		# sentence, not a number, so the hidden cost stays small (ORDER-839 T1).
-		decision_penalty = minf(decision_penalty, FULL_RUN_MENTAL_FEE_CAP)
-	var base_fee_rate = 0.003
-	var fee = cash_committed * (base_fee_rate + decision_penalty)
+	var fee := buy_fee(cash_committed)
 	var quantity = max(0.0, cash_committed - fee) / current_price
 	if GameState.portfolio.has(asset_id):
 		var holding: Dictionary = GameState.portfolio[asset_id]
@@ -185,8 +190,7 @@ func sell_asset(asset_id, sell_ratio):
 	if sell_quantity <= 0.0:
 		return {"success": false, "message": LocaleManager.ui("매도할 수 없습니다", "Cannot sell")}
 	var gross = sell_quantity * current_price
-	var raw_net = gross * 0.995
-	var proceeds := GameState.settle_cash(raw_net)
+	var proceeds := sale_proceeds(gross)
 	if proceeds < 1.0:
 		return {"success": false, "message": LocaleManager.ui("매도할 수 없습니다", "Cannot sell")}
 	var cost = sell_quantity * float(holding.get("avg_price", current_price))
@@ -462,6 +466,9 @@ func _apply_dividends():
 			var dividend_won := GameState.settle_cash(raw_dividend)
 			if dividend_won >= 1.0:
 				GameState.add_settled_cash(dividend_won)
+				var opening: Dictionary = GameState.flags.get("full_story_month_cash_view", {}).get("opening", {})
+				if opening.get("turn") == GameState.turn:
+					opening["dividends"] = int(opening.get("dividends", 0)) + roundi(dividend_won)
 
 func buy_asset_leveraged(asset_id: String, amount_krw: float) -> Dictionary:
 	var asset = DataRegistry.get_asset(asset_id)

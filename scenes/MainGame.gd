@@ -901,6 +901,23 @@ func _full_story_record_month_cash_closing(snap: Dictionary) -> void:
 	var first_activity_turn := first_turn if complete_month else baseline_turn + 1
 	var activity_receipts: Dictionary = FULL_STORY_FLOW.snapshot().get("activity_receipts", {})
 	view["pending"]["activity_cash"] = _month_activity_cash(activity_receipts, first_activity_turn, GameState.turn)
+	var trade_legs := {}
+	var free_legs: Dictionary = GameState.flags.get("free_trade_cash_legs", {})
+	for week in range(first_activity_turn, GameState.turn + 1):
+		var key := str(week)
+		var free_week: Dictionary = free_legs.get(key, {})
+		for leg in free_week:
+			trade_legs[leg] = int(trade_legs.get(leg, 0)) + int(free_week[leg])
+		var visit: Dictionary = activity_receipts.get(key, {})
+		if visit.get("status") == "closed" and visit.get("activity_id") == "trading_floor":
+			FULL_STORY_FLOW.TRADING_SESSION.add_cash_legs(trade_legs, visit.get("trade_book", {}))
+	view["pending"]["closing_net_worth"] = roundi(GameState.get_total_asset_value())
+	view["pending"]["closing_holdings"] = _month_holdings_snapshot()
+	view["pending"]["dividends"] = opening.get("dividends", 0) if complete_month else 0
+	view["pending"]["trade_legs"] = trade_legs
+	view["pending"]["salary_paid"] = snap.get("salary_paid", 0)
+	if complete_month and opening.has("cash_event"):
+		view["pending"]["cash_event"] = opening.cash_event
 	var side_cash := installment_cash
 	var first_side_payment := 0
 	var family_medical_cash := 0.0
@@ -917,6 +934,9 @@ func _full_story_record_month_cash_closing(snap: Dictionary) -> void:
 		view["pending"]["family_medical_cash"] = family_medical_cash
 	if side_cash > 0.0:
 		view["pending"]["side_cash"] = side_cash
+	view["pending"]["next_income"] = GameState.settle_cash(GameState.get_monthly_payable_income())
+	view["pending"]["next_rent"] = GameState.get_housing_expense()
+	view["pending"]["next_interest"] = GameState.get_monthly_loan_interest()
 	MONTH_CASH_RECALL.record_closing(view, view["pending"], first_side_payment,
 		int(GameState.settle_cash(GameState.get_total_asset_value())),
 		int(GameState.flags.get("negative_cash_months", 0)))
@@ -6961,7 +6981,12 @@ func _run_week_start_economy() -> void:
 			if _demo_pressure_enabled() and crisis_type in [
 					"emergency_expense", "ap_penalty", "market_shock", "health_crisis"]:
 				GameState.flags["demo_director_crisis_turn"] = GameState.turn
+			var cash_before: float = GameState.money
 			_apply_monthly_event(crisis)
+			if FULL_STORY_FLOW.is_full_run() and GameState.money != cash_before:
+				var view: Dictionary = GameState.flags.get("full_story_month_cash_view", {})
+				if view.get("opening", {}).get("turn") == GameState.turn:
+					view.opening["cash_event"] = {"type": crisis_type, "amount": GameState.money - cash_before}
 	var news = NewsManager.generate_monthly_news()
 	var had_margin_call_before: bool = GameState.flags.get("margin_called_happened", false)
 	investment_system.process_month(news)
@@ -9880,6 +9905,7 @@ func _run_month_end_transition(
 		"subsidy": subsidy_applied,
 	}
 	if FULL_STORY_FLOW.is_full_run():
+		snap["salary_paid"] = mini(roundi(GameState.get_payable_job_salary()), roundi(snap.monthly_income))
 		snap["housing_expense"] = GameState.get_housing_expense()
 		snap["loan_interest"] = GameState.get_monthly_loan_interest()
 
@@ -21655,6 +21681,9 @@ func _load_from_slot(slot: int):
 		SceneTransition.go(SaveManager.loaded_scene_path())
 
 func _unhandled_input(event):
+	if has_node("YearOneInvitation"):
+		get_viewport().set_input_as_handled()
+		return
 	# The 24-week reckoning is a full-screen terminal surface with its own
 	# summary/detail input grammar. Never let its North/LB/RB/East events fall
 	# through into the system menu or the hidden MainGame controls below it.
@@ -23888,11 +23917,11 @@ func _full_story_cash_signed(amount: float) -> String:
 func _full_story_cash_line(title: String, amount: float) -> HBoxContainer:
 	var row := HBoxContainer.new()
 	row.custom_minimum_size.y = 30
-	var name_label := _label(title, 14, "#c8d0df")
+	var name_label := _wrap_label(title, 16, "#c8d0df")
 	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(name_label)
 	var value := _label(_full_story_cash_signed(amount), 15,
-		"#00c896" if amount >= 0.0 else "#ff6b6b")
+		"#dce6ee")
 	# A clipped Label advertises a one-pixel minimum to HBoxContainer; reserve
 	# the real glyph width instead of allowing the expandable title to take it.
 	value.clip_text = false
@@ -23907,11 +23936,17 @@ func _month_cash_causes(snap: Dictionary) -> Dictionary:
 	if snap.has("night_shift_cash"):
 		lines[_tr("상하차 야간 근무", "Night loading shift")] = float(snap["night_shift_cash"])
 	lines[_tr("단기 일당", "Short-shift pay")] = float(snap["routine_cash"]) - float(snap.get("night_shift_cash", 0))
-	lines[_tr("월 수입", "Monthly income")] = float(snap["monthly_income"])
+	var wage := float(snap.get("salary_paid", snap.get("salary_milestone", {}).get("won", 0)))
+	lines[_tr("급여", "Salary")] = wage
+	lines[_tr("월 수입", "Monthly income")] = float(snap["monthly_income"]) - wage
 	lines[_tr("월세", "Rent")] = -float(snap["housing_expense"])
 	lines[_tr("대출 이자", "Loan interest")] = -float(snap["loan_interest"])
 	var activity_cash: Dictionary = snap.get("activity_cash", {})
 	var other_cash := float(snap["other_cash"])
+	var dividends := float(snap.get("dividends", 0))
+	if dividends > 0:
+		lines[_tr("배당 입금", "Dividends received")] = dividends
+		other_cash -= dividends
 	var family_cash := float(snap.get("family_medical_cash", 0.0))
 	if family_cash < 0.0:
 		lines[_tr("가족·의료 지출", "Family and medical expenses")] = family_cash
@@ -23920,10 +23955,27 @@ func _month_cash_causes(snap: Dictionary) -> Dictionary:
 	if side_cash > 0.0:
 		lines[_tr("부업 수입", "Side income")] = side_cash
 		other_cash -= side_cash
-	if activity_cash.has("trading"):
-		var trading := float(activity_cash["trading"])
-		lines[_tr("매매 계좌 입출금", "Trading cash flow")] = trading
-		other_cash -= trading
+	var trading := float(activity_cash.get("trading", 0))
+	other_cash -= trading
+	var trade_legs: Dictionary = snap.get("trade_legs", {})
+	var labels := {
+		"purchase": _tr("보유 자산으로 옮긴 매수 원금", "Cash moved into holdings"),
+		"sale": _tr("보유 자산 매도 대금", "Gross sale proceeds"),
+		"fees": _tr("매매 수수료", "Trading fees"),
+		"borrowed": _tr("대출 입금", "Loan proceeds"),
+		"repaid": _tr("대출 원금 상환", "Loan principal repaid"),
+	}
+	for leg in trade_legs:
+		if labels.has(leg):
+			lines[labels[leg]] = float(trade_legs[leg])
+			trading -= float(trade_legs[leg])
+	# Older free visits only retained their net movement.
+	lines[_tr("매매 계좌 입출금", "Trading cash flow")] = trading
+	var cash_event: Dictionary = snap.get("cash_event", {})
+	if cash_event.get("type") in ["bonus_income", "emergency_expense"]:
+		var event_label := _tr("뜻밖의 수입", "Unexpected Income") if cash_event.type == "bonus_income" else _tr("긴급 지출", "Emergency Expense")
+		lines[event_label] = float(cash_event.amount)
+		other_cash -= float(cash_event.amount)
 	if activity_cash.has("gambling"):
 		var gambling := float(activity_cash["gambling"])
 		lines[_tr("도박 순손익", "Net gambling result")] = gambling
@@ -23936,7 +23988,17 @@ func _month_cash_causes(snap: Dictionary) -> Dictionary:
 	for entry in GameState.event_log:
 		var week := int(entry.get("turn", 0))
 		var movement := float(entry.get("choice_cash", 0))
-		if movement == 0 or week < start_week or week > int(snap["closing_turn"]):
+		if week < start_week or week > int(snap["closing_turn"]):
+			continue
+		var story_trades: Dictionary = entry.get("trade_legs", {})
+		for leg in story_trades:
+			if labels.has(leg):
+				var title: String = labels[leg]
+				var cash := float(story_trades[leg])
+				lines[title] = float(lines.get(title, 0)) + cash
+				movement -= cash
+				other_cash -= cash
+		if movement == 0:
 			continue
 		var event: Dictionary = DataRegistry.find_event(str(entry.get("event_id", "")))
 		var choices: Array = event.get("choices", [])
@@ -23944,6 +24006,13 @@ func _month_cash_causes(snap: Dictionary) -> Dictionary:
 		if index < 0 or index >= choices.size():
 			continue
 		var label := str(choices[index].get("text", "")).strip_edges()
+		match str(entry.event_id):
+			"arc_temptation_01":
+				label = _tr("통장 대여 입금", "Payment for lending the account")
+			"arc_temptation_fallout":
+				label = _tr("피해금 반환", "Victim funds returned") if index == 0 else _tr("추가 제안 입금", "Payment for the second handover")
+			"cafe_00":
+				label = _tr("카페 음료", "Café drink")
 		if "{" in label:
 			label = str(event.get("title", ""))
 		if label.is_empty():
@@ -23998,6 +24067,8 @@ func _show_full_story_month_cash(snap: Dictionary) -> void:
 	causes.add_child(cause_rows)
 	var cash_lines := _month_cash_causes(snap)
 	for title in cash_lines:
+		if cash_lines[title] == 0 and not (snap.has("night_shift_cash") and title == _tr("상하차 야간 근무", "Night loading shift")):
+			continue
 		cause_rows.add_child(_full_story_cash_line(title, cash_lines[title]))
 		if title == _tr("부업 수입", "Side income") and snap.has("first_side") and float(snap["first_side"]) != float(snap.get("side_cash", 0)):
 			cause_rows.add_child(_full_story_cash_line(_tr("그중 첫 의뢰 입금", "Of which, first commission"), float(snap["first_side"])))
@@ -24027,8 +24098,8 @@ func _show_full_story_month_cash(snap: Dictionary) -> void:
 	SceneTransition.fade_in()
 
 
-func _month_holdings_rows() -> Array[String]:
-	var rows: Array[String] = []
+func _month_holdings_snapshot() -> Dictionary:
+	var holdings := {}
 	for asset_id in GameState.portfolio:
 		var holding: Dictionary = GameState.portfolio[asset_id]
 		var quantity := float(holding.get("quantity", 0))
@@ -24036,9 +24107,16 @@ func _month_holdings_rows() -> Array[String]:
 			continue
 		var average := float(holding.get("avg_price", 0))
 		var price := float(GameState.market_prices.get(asset_id, average))
+		holdings[asset_id] = {"value": roundi(quantity * price), "gain": roundi(quantity * (price - average))}
+	return holdings
+
+
+func _month_holdings_rows(holdings: Dictionary) -> Array[String]:
+	var rows: Array[String] = []
+	for asset_id in holdings:
+		var holding: Dictionary = holdings[asset_id]
 		rows.append("%s   ·   %s   ·   %s" % [_invest_asset_display_name(asset_id),
-			LocaleManager.format_whole_won(roundi(quantity * price)),
-			_full_story_cash_signed(roundi(quantity * (price - average)))])
+			LocaleManager.format_whole_won(roundi(holding.value)), _full_story_cash_signed(holding.gain)])
 	return rows
 
 
@@ -24053,22 +24131,31 @@ func _show_january_receipt(confirm: Button, snap: Dictionary, cash_lines: Dictio
 	var receipt := preload("res://scenes/ui/JanuaryReceipt.gd").new()
 	receipt.month_number = int(snap["month"])
 	receipt.salary_milestone = snap.get("salary_milestone", {})
-	var ranked := cash_lines.keys()
-	ranked.sort_custom(func(a, b): return absf(cash_lines[a]) > absf(cash_lines[b]))
-	if snap.has("night_shift_cash"):
-		var shift_title := _tr("상하차 야간 근무", "Night loading shift")
-		for pinned in [shift_title, _tr("월세", "Rent")]:
-			receipt.cash_causes[pinned] = _full_story_cash_signed(cash_lines[pinned])
-			ranked.erase(pinned)
-	for title in ranked.slice(0, 5 - receipt.cash_causes.size()):
-		if cash_lines[title] != 0:
-			receipt.cash_causes[title] = _full_story_cash_signed(cash_lines[title])
+	var largest := 0.0
+	for title in cash_lines:
+		var magnitude := absf(cash_lines[title])
+		if magnitude > largest and title != _tr("기타 현금 변화", "Other cash changes"):
+			largest = magnitude
+			receipt.cash_causes = {title: _full_story_cash_signed(cash_lines[title])}
 	var change_title := _tr("이번 달 현금 변화", "This month's cash change") if snap["complete_month"] else _tr("기록 이후 현금 변화", "Cash change since recorded")
-	receipt.cash_change = "%s  %s" % [change_title, _full_story_cash_signed(snap["cash_change"])]
-	if snap.has("night_shift_cash"):
-		receipt.cash_change += "\n%s  %s" % [_tr("월말 현금", "Month-end cash"), LocaleManager.format_whole_won(roundi(snap["closing_money"]))]
-	receipt.holdings = _month_holdings_rows()
-	receipt.net_worth_text = LocaleManager.format_whole_won(roundi(GameState.get_total_asset_value()))
+	receipt.cash_change = "%s  %s   ·   %s  %s" % [_tr("월말 현금", "Month-end cash"),
+		LocaleManager.format_whole_won(roundi(snap.closing_money)), change_title, _full_story_cash_signed(snap.cash_change)]
+	var closing_worth := roundi(snap.get("closing_net_worth", GameState.get_total_asset_value()))
+	if float(snap.closing_money) < 0 or closing_worth < 0:
+		var next_income := float(snap.get("next_income", GameState.get_monthly_payable_income()))
+		var next_rent := float(snap.get("next_rent", GameState.get_housing_expense()))
+		var next_interest := float(snap.get("next_interest", GameState.get_monthly_loan_interest()))
+		var upcoming: Array[String] = []
+		if next_income > 0:
+			upcoming.append("%s %s" % [_tr("월 수입", "Monthly income"), _full_story_cash_signed(next_income)])
+		else:
+			upcoming.append(_tr("확정 수입 없음", "No scheduled income"))
+		upcoming.append("%s %s" % [_tr("월세", "Rent"), _full_story_cash_signed(-next_rent)])
+		if next_interest > 0:
+			upcoming.append("%s %s" % [_tr("대출 이자", "Loan interest"), _full_story_cash_signed(-next_interest)])
+		receipt.next_cash = _tr("다음 월말 · 현재 계약 기준", "Next month-end · current terms") + "\n" + "   ·   ".join(upcoming)
+	receipt.holdings = _month_holdings_rows(snap.closing_holdings if snap.has("closing_holdings") else _month_holdings_snapshot())
+	receipt.net_worth_text = LocaleManager.format_whole_won(closing_worth)
 	modal_layer.add_child(receipt)
 	modal_panel.hide()
 	receipt.continue_button.set_meta("full_story_month_cash_confirm", closing_turn)

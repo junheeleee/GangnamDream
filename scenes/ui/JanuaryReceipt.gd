@@ -11,6 +11,7 @@ var details_button: Button
 var salary_milestone: Dictionary = {}
 var net_worth_text := ""
 var cash_change := ""
+var next_cash := ""
 var cash_causes: Dictionary = {}
 var holdings: Array[String] = []
 var holdings_button: Button
@@ -83,10 +84,6 @@ func _ready() -> void:
 		amount.name = "ReceiptNetWorth"
 		amount.clip_text = false
 		balance.add_child(amount)
-	if not cash_change.is_empty():
-		var total := UIStyle.make_label(cash_change, 21, UIStyle.C_TEXT_PRIMARY, true)
-		total.name = "ReceiptCashChange"
-		column.add_child(total)
 	if not cash_causes.is_empty():
 		var sources := GridContainer.new()
 		sources.name = "ReceiptCashSources"
@@ -95,12 +92,26 @@ func _ready() -> void:
 		column.add_child(sources)
 		for source in cash_causes:
 			var label := UIStyle.make_label(source, 19, UIStyle.C_TEXT_PRIMARY)
-			label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-			label.custom_minimum_size.x = minf(420, get_viewport_rect().size.x * 0.52)
+			label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			label.clip_text = false
+			var width := label.get_theme_font("font").get_string_size(str(source), HORIZONTAL_ALIGNMENT_LEFT, -1, label.get_theme_font_size("font_size")).x
+			label.custom_minimum_size.x = minf(ceilf(width) + 2, get_viewport_rect().size.x * 0.52)
 			sources.add_child(label)
 			var value := UIStyle.make_label(cash_causes[source], 19, UIStyle.C_TEXT_PRIMARY, false, HORIZONTAL_ALIGNMENT_RIGHT)
 			value.clip_text = false
 			sources.add_child(value)
+	if not cash_change.is_empty():
+		var total := UIStyle.make_label(cash_change, 21, UIStyle.C_TEXT_PRIMARY, true)
+		total.name = "ReceiptCashChange"
+		total.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		total.clip_text = false
+		column.add_child(total)
+	if not next_cash.is_empty():
+		var upcoming := UIStyle.make_label(next_cash, 18, UIStyle.C_TEXT_PRIMARY)
+		upcoming.name = "NextMonthTerms"
+		upcoming.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		upcoming.clip_text = false
+		column.add_child(upcoming)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 16)
 	column.add_child(row)
@@ -154,6 +165,7 @@ func _build_holdings_page() -> PanelContainer:
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.follow_focus = true
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	body.add_child(scroll)
 	var list := VBoxContainer.new()
 	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -163,8 +175,7 @@ func _build_holdings_page() -> PanelContainer:
 	else:
 		list.add_child(UIStyle.make_label(LocaleManager.ui("종목 · 평가액 · 평가손익", "Asset · Market value · Unrealized gain/loss"), 19, UIStyle.C_TEXT_PRIMARY))
 		for line in holdings:
-			var asset := UIStyle.make_label(line, 22, UIStyle.C_TEXT_PRIMARY)
-			asset.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			var asset := UIStyle.make_wrap_label(line, 22, UIStyle.C_TEXT_PRIMARY)
 			asset.focus_mode = Control.FOCUS_ALL
 			list.add_child(asset)
 	var back := Button.new()

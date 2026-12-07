@@ -1,6 +1,6 @@
 # ORDER-835 — 경제 순환: 수입원·지출 압박·월말 정산의 독자·빚의 결과
 
-[~] 체험판 결산·입력 검수. MainGame, JanuaryReceipt, FreeActivities, TradingSession, TradingFloor, 일정표, 번역과 해당 검사.
+[x] 1년판 결산·일정표·주문 수리. 증거는 WORK_LOG.
 
 #### [~] ORDER-835 · C1·C6 · 경제 순환
 

@@ -19,5 +19,68 @@
     "ja": "{amount}返す",
     "zh-CN": "偿还{amount}",
     "zh-TW": "償還{amount}"
+  },
+  "trading.order.buy": {
+    "ko": "{asset} 매수",
+    "en": "Buy {asset}",
+    "ja": "{asset}を買う",
+    "zh-CN": "买入{asset}",
+    "zh-TW": "買入{asset}"
+  },
+  "trading.order.sell": {
+    "ko": "{asset} 매도",
+    "en": "Sell {asset}",
+    "ja": "{asset}を売る",
+    "zh-CN": "卖出{asset}",
+    "zh-TW": "賣出{asset}"
+  },
+  "trading.order.purchase": {
+    "ko": "주문액  {amount}\n포함된 수수료  {fee}",
+    "en": "Order amount  {amount}\nFee included  {fee}",
+    "ja": "注文額  {amount}\nうち手数料  {fee}",
+    "zh-CN": "订单金额  {amount}\n内含手续费  {fee}",
+    "zh-TW": "訂單金額  {amount}\n內含手續費  {fee}"
+  },
+  "trading.order.sale": {
+    "ko": "매도 금액  {amount}\n차감 수수료  {fee}",
+    "en": "Gross sale  {amount}\nFee deducted  {fee}",
+    "ja": "売却額  {amount}\n差引手数料  {fee}",
+    "zh-CN": "卖出总额  {amount}\n扣除手续费  {fee}",
+    "zh-TW": "賣出總額  {amount}\n扣除手續費  {fee}"
+  },
+  "trading.order.balance": {
+    "ko": "현금 증감  {cash}\n거래 후 잔액  {next}",
+    "en": "Cash change  {cash}\nCash after trade  {next}",
+    "ja": "現金増減  {cash}\n取引後の残高  {next}",
+    "zh-CN": "现金变动  {cash}\n交易后余额  {next}",
+    "zh-TW": "現金變動  {cash}\n交易後餘額  {next}"
+  },
+  "trading.order.loan": {
+    "ko": "담보 대출  {amount}",
+    "en": "Mortgage borrowed  {amount}",
+    "ja": "担保借入  {amount}",
+    "zh-CN": "抵押贷款  {amount}",
+    "zh-TW": "抵押貸款  {amount}"
+  },
+  "trading.order.repay": {
+    "ko": "담보 대출 상환  {amount}",
+    "en": "Mortgage repayment  {amount}",
+    "ja": "担保借入返済  {amount}",
+    "zh-CN": "归还抵押贷款  {amount}",
+    "zh-TW": "償還抵押貸款  {amount}"
+  },
+  "trading.order.confirm_buy": {
+    "ko": "매수 확정",
+    "en": "Confirm buy",
+    "ja": "買い注文を確定",
+    "zh-CN": "确认买入",
+    "zh-TW": "確認買入"
+  },
+  "trading.order.confirm_sell": {
+    "ko": "매도 확정",
+    "en": "Confirm sale",
+    "ja": "売り注文を確定",
+    "zh-CN": "确认卖出",
+    "zh-TW": "確認賣出"
   }
 }

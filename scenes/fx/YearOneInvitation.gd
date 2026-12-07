@@ -3,6 +3,10 @@ extends ColorRect
 signal selected(event_id: String)
 const FILM := preload("res://systems/YearOneFilm.gd")
 var buttons := {}
+var dismiss_button: Button
+var reopen_button: Button
+var _list: VBoxContainer
+var _last_choice: Button
 
 func present(root: String, options: Dictionary) -> void:
 	name = "YearOneInvitation"
@@ -24,11 +28,28 @@ func present(root: String, options: Dictionary) -> void:
 	list.custom_minimum_size.x = 280
 	list.add_theme_constant_override("separation", 10)
 	center.add_child(list)
+	_list = list
+	var header := HBoxContainer.new()
+	list.add_child(header)
 	var title := Label.new()
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title.text = FILM.label("calendar" if root == FILM.DOOR else "contacts")
 	if root == FILM.DAEUN:
 		title.text = LocaleManager.ui("새벽 외출", "Out before dawn")
-	list.add_child(title)
+	header.add_child(title)
+	if root == FILM.DOOR:
+		dismiss_button = Button.new()
+		dismiss_button.text = FILM.label("close")
+		dismiss_button.flat = true
+		dismiss_button.custom_minimum_size.y = 44
+		header.add_child(dismiss_button)
+		dismiss_button.pressed.connect(_fold_calendar)
+		reopen_button = Button.new()
+		reopen_button.text = LocaleManager.ui("일정 다시 보기", "Reopen calendar")
+		reopen_button.custom_minimum_size = Vector2(220, 44)
+		center.add_child(reopen_button)
+		reopen_button.hide()
+		reopen_button.pressed.connect(_open_calendar)
 	for id: String in options:
 		var button := Button.new()
 		button.text = FILM.label(options[id])
@@ -43,7 +64,32 @@ func present(root: String, options: Dictionary) -> void:
 		var button: Button = values[index]
 		button.focus_neighbor_top = button.get_path_to(values[posmod(index - 1, values.size())])
 		button.focus_neighbor_bottom = button.get_path_to(values[(index + 1) % values.size()])
+	if is_instance_valid(dismiss_button):
+		var first: Button = values.front()
+		var last: Button = values.back()
+		first.focus_neighbor_top = first.get_path_to(dismiss_button)
+		last.focus_neighbor_bottom = last.get_path_to(dismiss_button)
+		dismiss_button.focus_neighbor_bottom = dismiss_button.get_path_to(first)
+		dismiss_button.focus_neighbor_top = dismiss_button.get_path_to(last)
 	values[0].grab_focus()
+
+func _input(event: InputEvent) -> void:
+	if is_instance_valid(dismiss_button) and not is_queued_for_deletion() and event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		if _list.visible:
+			_fold_calendar()
+
+func _fold_calendar() -> void:
+	var focused := get_viewport().gui_get_focus_owner() as Button
+	_last_choice = focused if focused in buttons.values() else buttons.values().front()
+	_list.hide()
+	reopen_button.show()
+	reopen_button.grab_focus()
+
+func _open_calendar() -> void:
+	reopen_button.hide()
+	_list.show()
+	_last_choice.grab_focus()
 
 func _choose(id: String) -> void:
 	if is_queued_for_deletion():

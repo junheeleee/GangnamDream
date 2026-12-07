@@ -3111,7 +3111,8 @@ func _ack_year_one_prompts(main_game: Control) -> void:
 			prelude.advance.pressed.emit()
 	var invitation := main_game.get_node_or_null("YearOneInvitation")
 	if is_instance_valid(invitation):
-		invitation.buttons["close"].pressed.emit()
+		var skip: Button = invitation.buttons.get("skip_all", invitation.buttons.get("close"))
+		skip.pressed.emit()
 
 
 func _production_fresh_start() -> void:

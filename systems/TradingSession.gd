@@ -18,6 +18,21 @@ static func fill(asset_id: String, side: String, result: Dictionary) -> Dictiona
 	return order
 
 
+## Both legs are in whole won; a sale credits an already rounded net amount.
+static func add_cash_legs(totals: Dictionary, book: Dictionary) -> void:
+	for order in book.get("orders", []):
+		var cash := roundi(order.cash)
+		var buying: bool = order.side == "buy"
+		var fee := roundi(order.fee) if buying else roundi(order.quantity * order.price) - cash
+		var leg := "purchase" if buying else "sale"
+		totals[leg] = int(totals.get(leg, 0)) + cash + fee
+		totals["fees"] = int(totals.get("fees", 0)) - fee
+	var bank: Dictionary = book.get("bank", {})
+	if not bank.is_empty():
+		totals["borrowed"] = int(totals.get("borrowed", 0)) + int(bank.borrowed_won)
+		totals["repaid"] = int(totals.get("repaid", 0)) - int(bank.repaid_won)
+
+
 static func closing(orders: Array, portfolio: Dictionary, prices: Dictionary) -> Dictionary:
 	var holdings := {}
 	for asset in portfolio:

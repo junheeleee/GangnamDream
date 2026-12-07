@@ -116666,6 +116666,62 @@
       "ui:첫 급여 · 한 달치 %s:/첫 급여 · 한 달치 %s": {
         "source_sha256": "b4fd4c6974685932b38eb91e113a6d068ea1a2ebce1d5fc162c7b18ebc30894b",
         "target_sha256": "91d1cee4fdd19141b28657056b196b173a267c6b5f7b07889ccb3dc49427fdde"
+      },
+      "ui:급여:/급여": {
+        "source_sha256": "fdd9946a73a13e264941c2872fe73ed0bd7a6a645ad2140a9c7783082df1607b",
+        "target_sha256": "02c00718e4bb51f612a092f604b1b8ac68d63e75905fd46c79d4f8deecd86bde"
+      },
+      "ui:다음 월말 · 현재 계약 기준:/다음 월말 · 현재 계약 기준": {
+        "source_sha256": "e7286265f2fbd0c1e672831a763c6e75b38bd207f17d58c7467a210d32b838a5",
+        "target_sha256": "6acc0c90c1a15344756d7dbb4a79bca65ff6161cb2e5263905ee33a31d15d6fa"
+      },
+      "ui:대출 원금 상환:/대출 원금 상환": {
+        "source_sha256": "fa39de0efcfe33f1727b561e19379d81c7d6ed5dd27b6f858475bd61cf3befec",
+        "target_sha256": "8681bee03c4d1938488ea5ac68d0755c4aacd973d3a2dd5348723f2d37cf5b3a"
+      },
+      "ui:대출 입금:/대출 입금": {
+        "source_sha256": "092a0fc43e8d9a3eb55872ccf46a93db2389bbb2885a7f0ca144a886302b6fcc",
+        "target_sha256": "c7f41b484aecb9cb728bbb0a545d7e5e90798ff91f0a24972224b4ab588519aa"
+      },
+      "ui:매매 수수료:/매매 수수료": {
+        "source_sha256": "8c0c9481a719efc316e3e64459acbf797cbd3f36baf2af443f6653889584c1c2",
+        "target_sha256": "0781bc9a641c80db8c93c9c0fc6b43cd16709d3abf35b2b8b6930d098c37c069"
+      },
+      "ui:배당 입금:/배당 입금": {
+        "source_sha256": "08efa0a8340bd6d7896f24d85ae62192967f5b781d422fd13d91f53227e09304",
+        "target_sha256": "d092754942116d6c2aa92d1c9cd48691308ad6a0c81a182371954bef8f46341f"
+      },
+      "ui:보유 자산 매도 대금:/보유 자산 매도 대금": {
+        "source_sha256": "081990742a7ccdc98d23811ff68bd8099fc01ccdd8a5e4c3c4d037955de9819a",
+        "target_sha256": "2d8724080f5359516874f2692ce8640e1d5888ab2feac80c68e9256b3f01944c"
+      },
+      "ui:보유 자산으로 옮긴 매수 원금:/보유 자산으로 옮긴 매수 원금": {
+        "source_sha256": "cf94226a972d8bf651000136beaeb62a78bd4a7617b1d35bb3b372d508d1ac21",
+        "target_sha256": "78bdb537eda5b9621b3bf80d92cf74fcf47aabd3097b017c3d955944b64e574c"
+      },
+      "ui:일정 다시 보기:/일정 다시 보기": {
+        "source_sha256": "effa2d3405ae9eafbb1749b7cd66cbfe4f4031cdb34ebbd5be2689d16681b685",
+        "target_sha256": "57775eef95917333a22e69c3e091622f88294848705639be1eb2cf3af1b71f5c"
+      },
+      "ui:추가 제안 입금:/추가 제안 입금": {
+        "source_sha256": "fccb5c16ce02d1c449b7bed2def37bc0692df121c23cd10275c6a10c473cab9b",
+        "target_sha256": "1eed70b0b5aecde8c32dd7c6cba36f5211ebcd61430e47a9f5dfefd1cc554331"
+      },
+      "ui:카페 음료:/카페 음료": {
+        "source_sha256": "116842c3771325ed342ee0f980f5e72136602291e830abd01df6bf3cf2a3133c",
+        "target_sha256": "7b13d1e44c365ca9746b3cae69602016fbd00f73b0e56a0993d8bdb80be314e6"
+      },
+      "ui:통장 대여 입금:/통장 대여 입금": {
+        "source_sha256": "98813d17cd00530586578ca55addf5612fcb83b82df9b6bfd39f2feb59cd1bfe",
+        "target_sha256": "4a67a7b46f27efde2ac259257e6374d0055475d071177f49ee7cf4f4b5f88c81"
+      },
+      "ui:피해금 반환:/피해금 반환": {
+        "source_sha256": "38b21e78365db9307d07e72047b0bd7d8133167eb48d5b78c5e2a848612dd527",
+        "target_sha256": "e1a94f13e57f81aad6db3fd66eff89324e0a538323d95bcc72f99937d6a811de"
+      },
+      "ui:확정 수입 없음:/확정 수입 없음": {
+        "source_sha256": "091e0624fc2d6a01a33946d20f50f6d3ba377bc690d26e10eb80811f97ec375c",
+        "target_sha256": "008466a9648bb81f2ea4241d065ac46a29264a5f28dd1d467c373a4811fa7903"
       }
     },
     "zh-CN": {
@@ -177652,6 +177708,62 @@
       "ui:첫 급여 · 한 달치 %s:/첫 급여 · 한 달치 %s": {
         "source_sha256": "b4fd4c6974685932b38eb91e113a6d068ea1a2ebce1d5fc162c7b18ebc30894b",
         "target_sha256": "065953753a42e9d55cee17a13a9c5c3e04896e4192b1619240fea1a3538688fb"
+      },
+      "ui:급여:/급여": {
+        "source_sha256": "fdd9946a73a13e264941c2872fe73ed0bd7a6a645ad2140a9c7783082df1607b",
+        "target_sha256": "910663419562e42fa833e327c23322793af62ff88033d3249514b3a763b1c91a"
+      },
+      "ui:다음 월말 · 현재 계약 기준:/다음 월말 · 현재 계약 기준": {
+        "source_sha256": "e7286265f2fbd0c1e672831a763c6e75b38bd207f17d58c7467a210d32b838a5",
+        "target_sha256": "8e2475fc5d5da270365ed552c14d573e92c4ab05ad514b61287fdba2e843575e"
+      },
+      "ui:대출 원금 상환:/대출 원금 상환": {
+        "source_sha256": "fa39de0efcfe33f1727b561e19379d81c7d6ed5dd27b6f858475bd61cf3befec",
+        "target_sha256": "bd07d10daa8ad56f1436f677c82082c968a1e9ed0c6ea1b545f7bfa72ae8754b"
+      },
+      "ui:대출 입금:/대출 입금": {
+        "source_sha256": "092a0fc43e8d9a3eb55872ccf46a93db2389bbb2885a7f0ca144a886302b6fcc",
+        "target_sha256": "2c2874dcd5202416d0fee4948ff4febd38b3153e2b1929f4a433cdf25b1dc7d0"
+      },
+      "ui:매매 수수료:/매매 수수료": {
+        "source_sha256": "8c0c9481a719efc316e3e64459acbf797cbd3f36baf2af443f6653889584c1c2",
+        "target_sha256": "8b0f7d2785c32e3c5fe59e324ffc12170621bd0f7613f5cac4d0a42b6104d82b"
+      },
+      "ui:배당 입금:/배당 입금": {
+        "source_sha256": "08efa0a8340bd6d7896f24d85ae62192967f5b781d422fd13d91f53227e09304",
+        "target_sha256": "c5e52ac1c6e8e68f45083b408bba9c890a3aa325ce86eba8f92b139dd30abd4e"
+      },
+      "ui:보유 자산 매도 대금:/보유 자산 매도 대금": {
+        "source_sha256": "081990742a7ccdc98d23811ff68bd8099fc01ccdd8a5e4c3c4d037955de9819a",
+        "target_sha256": "7067a63e26f54ad79550f5241d3749268dcc4bc7901f909a1be19f2d136e6dbb"
+      },
+      "ui:보유 자산으로 옮긴 매수 원금:/보유 자산으로 옮긴 매수 원금": {
+        "source_sha256": "cf94226a972d8bf651000136beaeb62a78bd4a7617b1d35bb3b372d508d1ac21",
+        "target_sha256": "d5522bda75681460f5c1253e6105dd116edc58dba909ffb1aef79066d7740d85"
+      },
+      "ui:일정 다시 보기:/일정 다시 보기": {
+        "source_sha256": "effa2d3405ae9eafbb1749b7cd66cbfe4f4031cdb34ebbd5be2689d16681b685",
+        "target_sha256": "640990d62053b300fa9b8b98847cab4a4ddec74c923887765f9962ce3a09eeeb"
+      },
+      "ui:추가 제안 입금:/추가 제안 입금": {
+        "source_sha256": "fccb5c16ce02d1c449b7bed2def37bc0692df121c23cd10275c6a10c473cab9b",
+        "target_sha256": "1c0b671d58e254a0bf1a7b3876187e886e4b8e87179ffba90fa656dc513fb8a2"
+      },
+      "ui:카페 음료:/카페 음료": {
+        "source_sha256": "116842c3771325ed342ee0f980f5e72136602291e830abd01df6bf3cf2a3133c",
+        "target_sha256": "dc53c8aa3a060e5eded41ce1111bad7484a9a592dd14fe43cc2af54e3e9a626b"
+      },
+      "ui:통장 대여 입금:/통장 대여 입금": {
+        "source_sha256": "98813d17cd00530586578ca55addf5612fcb83b82df9b6bfd39f2feb59cd1bfe",
+        "target_sha256": "feb769da9409a84f3bab7872dc8750616b2c17f02c6b96aa018197c812d341d0"
+      },
+      "ui:피해금 반환:/피해금 반환": {
+        "source_sha256": "38b21e78365db9307d07e72047b0bd7d8133167eb48d5b78c5e2a848612dd527",
+        "target_sha256": "917ac7f42615584f5c1c01ea13d948cc7925ef64d61d0972af224a6ee957d22f"
+      },
+      "ui:확정 수입 없음:/확정 수입 없음": {
+        "source_sha256": "091e0624fc2d6a01a33946d20f50f6d3ba377bc690d26e10eb80811f97ec375c",
+        "target_sha256": "f51de9d27ed6158c456196797e7059573e5927037f4f437876dc376259cc0667"
       }
     },
     "zh-TW": {
@@ -238638,10 +238750,66 @@
       "ui:첫 급여 · 한 달치 %s:/첫 급여 · 한 달치 %s": {
         "source_sha256": "b4fd4c6974685932b38eb91e113a6d068ea1a2ebce1d5fc162c7b18ebc30894b",
         "target_sha256": "894c4422c559d74c6d6631045e53de6941793757df1deb782b1a63a4227ec2f6"
+      },
+      "ui:급여:/급여": {
+        "source_sha256": "fdd9946a73a13e264941c2872fe73ed0bd7a6a645ad2140a9c7783082df1607b",
+        "target_sha256": "fa40f0a690ab03ce03640419237723b6f978cd7819fe36d9e74c48286596bc61"
+      },
+      "ui:다음 월말 · 현재 계약 기준:/다음 월말 · 현재 계약 기준": {
+        "source_sha256": "e7286265f2fbd0c1e672831a763c6e75b38bd207f17d58c7467a210d32b838a5",
+        "target_sha256": "edd51cf3330b54eb07de12599fa5244370b7bb246277613171758606d89d0a4f"
+      },
+      "ui:대출 원금 상환:/대출 원금 상환": {
+        "source_sha256": "fa39de0efcfe33f1727b561e19379d81c7d6ed5dd27b6f858475bd61cf3befec",
+        "target_sha256": "42b67b1c6a52746c399a1c308d1e463e06086076b1242a9612fe60b3453e1698"
+      },
+      "ui:대출 입금:/대출 입금": {
+        "source_sha256": "092a0fc43e8d9a3eb55872ccf46a93db2389bbb2885a7f0ca144a886302b6fcc",
+        "target_sha256": "9446299f4ab2c9feb2caec4e6f9fc283a9617052ad08f98583e1e4816dcb4777"
+      },
+      "ui:매매 수수료:/매매 수수료": {
+        "source_sha256": "8c0c9481a719efc316e3e64459acbf797cbd3f36baf2af443f6653889584c1c2",
+        "target_sha256": "f88978854cff81b6fe25621eb0691d412493154b6f3e006675cc02afacf6f491"
+      },
+      "ui:배당 입금:/배당 입금": {
+        "source_sha256": "08efa0a8340bd6d7896f24d85ae62192967f5b781d422fd13d91f53227e09304",
+        "target_sha256": "84bb16ca3f2dc463ca034a334abbee0e747e4e34c623df114895aa2a6e7a95fa"
+      },
+      "ui:보유 자산 매도 대금:/보유 자산 매도 대금": {
+        "source_sha256": "081990742a7ccdc98d23811ff68bd8099fc01ccdd8a5e4c3c4d037955de9819a",
+        "target_sha256": "87f5256a239672ec6b914d55a858ffa4902d129caa17ab5629b8ef7500f70a16"
+      },
+      "ui:보유 자산으로 옮긴 매수 원금:/보유 자산으로 옮긴 매수 원금": {
+        "source_sha256": "cf94226a972d8bf651000136beaeb62a78bd4a7617b1d35bb3b372d508d1ac21",
+        "target_sha256": "2f9b8221ada76a61cba474afe55feac3650228b9f047817eaa06eddf2ae72f05"
+      },
+      "ui:일정 다시 보기:/일정 다시 보기": {
+        "source_sha256": "effa2d3405ae9eafbb1749b7cd66cbfe4f4031cdb34ebbd5be2689d16681b685",
+        "target_sha256": "30e733aa2863fc0457daad9cd2e514da3b535974fe7edff92d9623623dff83e3"
+      },
+      "ui:추가 제안 입금:/추가 제안 입금": {
+        "source_sha256": "fccb5c16ce02d1c449b7bed2def37bc0692df121c23cd10275c6a10c473cab9b",
+        "target_sha256": "cf31de9c9500bb3bee883a5a55697587e3cb4b90d8d2ecc60e73dd7d40844435"
+      },
+      "ui:카페 음료:/카페 음료": {
+        "source_sha256": "116842c3771325ed342ee0f980f5e72136602291e830abd01df6bf3cf2a3133c",
+        "target_sha256": "6ff7330490a6e9b54dd62604c4ad9a010a9e35f8849d4d45a1f15fe0f4008de8"
+      },
+      "ui:통장 대여 입금:/통장 대여 입금": {
+        "source_sha256": "98813d17cd00530586578ca55addf5612fcb83b82df9b6bfd39f2feb59cd1bfe",
+        "target_sha256": "0265f033e04b5f3a39103a0af75cf3c91d910e725fc3dfda2ce126ce528a6d9b"
+      },
+      "ui:피해금 반환:/피해금 반환": {
+        "source_sha256": "38b21e78365db9307d07e72047b0bd7d8133167eb48d5b78c5e2a848612dd527",
+        "target_sha256": "5e43f9c6703268ee0a1d8c2dece6d617ea36361a99368aece9599e0439f03c9c"
+      },
+      "ui:확정 수입 없음:/확정 수입 없음": {
+        "source_sha256": "091e0624fc2d6a01a33946d20f50f6d3ba377bc690d26e10eb80811f97ec375c",
+        "target_sha256": "ce0e718a1b517057e71fd83b4dd0bbf5ed771a45251c3f772b6a3b8c4f015cd7"
       }
     }
   },
-  "accepted_sha256": "d136f64714882bbd766a72bfdc902af1cc6e4b7bea86b1bee4faa75b48998742",
+  "accepted_sha256": "76b382a40b38a6df500ae6b590411d6b678f0c887484953b0641f76b0a116c51",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {

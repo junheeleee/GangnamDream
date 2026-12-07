@@ -12,6 +12,7 @@ var checked_greeting := false
 var checked_shift_receipt := false
 var pages_read: Array[String] = []
 var reloaded_closing := false
+var checked_calendar_dismiss := false
 var closing_money: float
 var receipts_checked: Array[int] = []
 
@@ -141,6 +142,7 @@ func _check_free_visits(story: Node) -> bool:
 	await _press_pad(JOY_BUTTON_A)
 	for i in range(4):
 		await _press_pad(JOY_BUTTON_A)
+		await _press_pad(JOY_BUTTON_A)
 	if board.filled_orders() != 4 or GameState.money >= before:
 		_fail("free activities: four consecutive fills")
 		return false
@@ -213,6 +215,21 @@ func _check_free_visits(story: Node) -> bool:
 func _drive_main(main: Node) -> bool:
 	if SceneTransition.card_blocks_input():
 		return false
+	if GameState.turn == 45 and not checked_calendar_dismiss:
+		var calendar := main.get_node_or_null("YearOneInvitation")
+		if is_instance_valid(calendar):
+			var before: Array = FLOW.snapshot().read_receipts.get("45", []).duplicate(true)
+			await _send_key(KEY_ESCAPE)
+			if not is_instance_valid(calendar) or not calendar.reopen_button.is_visible_in_tree() \
+					or get_viewport().gui_get_focus_owner() != calendar.reopen_button:
+				_fail("closing the appointment calendar did not leave it available")
+				return false
+			await _send_key(KEY_ENTER)
+			if not calendar.buttons["skip_all"].is_visible_in_tree() or GameState.turn != 45 \
+					or FLOW.snapshot().read_receipts.get("45", []) != before:
+				_fail("reopening the appointment calendar committed a destination")
+				return false
+			checked_calendar_dismiss = true
 	if check_first_half and not checked_shift_receipt:
 		var february := main.modal_layer.get_node_or_null("JanuaryReceipt") as Control
 		if is_instance_valid(february) and february.is_visible_in_tree() and february.continue_button.get_meta("full_story_month_cash_confirm") == 8:
@@ -338,51 +355,57 @@ func _check_shift_receipt(receipt: Node) -> bool:
 	var causes := receipt.find_child("ReceiptCashSources", true, false) as GridContainer
 	if not cash or not causes or not cash.text.contains(LocaleManager.format_whole_won(roundi(GameState.money))):
 		return false
-	var visible_lines := {}
-	for i in range(0, causes.get_child_count(), 2):
-		visible_lines[causes.get_child(i).text] = causes.get_child(i + 1).text
 	var main := get_tree().current_scene
-	if visible_lines.get(LocaleManager.ui("월세", "Rent")) != main._full_story_cash_signed(-float(snap.housing_expense)):
+	var details := _rendered_cash_rows(main)
+	if details.get(LocaleManager.ui("월세", "Rent")) != main._full_story_cash_signed(-float(snap.housing_expense)):
 		return false
 	var expected := 0 if LocaleManager.language in ["en", "zh-CN"] else 70000
 	var actual_shift: Dictionary = FLOW.snapshot()["routine_receipts"]["8"]
 	var label := LocaleManager.ui("상하차 야간 근무", "Night loading shift")
 	var balance: float = GameState.money
-	if not shift_saved or snap.get("night_shift_cash", -1) != expected or actual_shift["units"][0]["effects"].get("money", 0) != expected or visible_lines.get(label) != main._full_story_cash_signed(expected):
+	if not shift_saved or snap.get("night_shift_cash", -1) != expected or actual_shift["units"][0]["effects"].get("money", 0) != expected or details.get(label) != main._full_story_cash_signed(expected):
 		return false
 	if not SaveManager.save_game(3) or not SaveManager.load_game(3) or GameState.money != balance or not FLOW.valid_session():
 		return false
 	print("FEBRUARY_SHIFT_OK pay=", expected, " closing_cash=", balance)
 	return true
 
+func _rendered_cash_rows(main: Node) -> Dictionary:
+	var result := {}
+	for amount in main.modal_body.find_children("FullStoryCashAmount", "Label", true, false):
+		result[amount.get_parent().get_child(0).text] = amount.text
+	return result
+
+
 func _check_receipt_details(main: Node, receipt: Node) -> bool:
 	var amount := receipt.find_child("ReceiptNetWorth", true, false) as Label
-	if amount == null or not amount.is_visible_in_tree() or amount.text != LocaleManager.format_whole_won(roundi(GameState.get_total_asset_value())):
-		return false
 	var snap: Dictionary = GameState.flags["full_story_month_cash_view"]["pending"]
+	if amount == null or not amount.is_visible_in_tree() or amount.text != LocaleManager.format_whole_won(roundi(snap.closing_net_worth)):
+		return false
 	var cash := receipt.find_child("ReceiptCashChange", true, false) as Label
 	var causes := receipt.find_child("ReceiptCashSources", true, false) as GridContainer
 	if not cash or not cash.text.contains(main._full_story_cash_signed(snap.cash_change)) or not causes:
 		return false
-	var visible_lines := {}
-	for i in range(0, causes.get_child_count(), 2):
-		visible_lines[causes.get_child(i).text] = causes.get_child(i + 1).text
+	var details := _rendered_cash_rows(main)
+	if causes.get_child_count() != 2:
+		return false
+	var headline := str(causes.get_child(0).text)
+	if causes.get_child(1).text != details.get(headline):
+		return false
 	if snap.closing_turn == 4 and free_visits_checked:
 		var played: Dictionary = GameState.flags["free_activity_cash"]["1"]
 		for kind in played:
 			if int(snap.activity_cash.get(kind, 0)) != int(played[kind]):
 				return false
 	if snap.closing_turn == 4:
-		if visible_lines.get(LocaleManager.ui("정착 지원금", "Settlement grant")) != main._full_story_cash_signed(GameState.INITIAL_SETTLEMENT_SUBSIDY):
+		if details.get(LocaleManager.ui("정착 지원금", "Settlement grant")) != main._full_story_cash_signed(GameState.INITIAL_SETTLEMENT_SUBSIDY):
 			return false
-		if visible_lines.get(LocaleManager.ui("단기 일당", "Short-shift pay")) != main._full_story_cash_signed(snap.routine_cash):
+		if details.get(LocaleManager.ui("단기 일당", "Short-shift pay")) != main._full_story_cash_signed(snap.routine_cash):
 			return false
 		for entry in GameState.event_log:
 			if entry.get("event_id") != "arc_temptation_01" or not entry.has("choice_cash"):
 				continue
-			var event: Dictionary = DataRegistry.find_event("arc_temptation_01")
-			var action := str(event.choices[int(entry.choice_index)].text).strip_edges()
-			if visible_lines.get(action) != main._full_story_cash_signed(entry.choice_cash):
+			if details.get(LocaleManager.ui("통장 대여 입금", "Payment for lending the account")) != main._full_story_cash_signed(entry.choice_cash):
 				return false
 		var sum := 0.0
 		for value in main._month_cash_causes(snap).values():
