@@ -22629,7 +22629,7 @@ func _ending_build_people_page() -> void:
 	if not signature_coda.is_empty():
 		var signature_card := _ending_epilogue_card(_ending_plain_text(_tr(
 			str(signature_coda.get("text", "")),
-			str(signature_coda.get("text_en", "")))))
+			str(signature_coda.get(LocaleManager.language, signature_coda.get("text_en", ""))))))
 		signature_card.set_meta(
 			"ending_signature_coda", str(signature_coda.get("kind", "")))
 		page.add_child(signature_card)

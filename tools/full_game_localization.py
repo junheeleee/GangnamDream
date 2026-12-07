@@ -495,7 +495,7 @@ def ending_coda_ui_leaves(
             if signature_coda.is_empty():
                 signature_coda = EndingSystem.final_signature_coda(_ending_id, GameState.flags)
             if not signature_coda.is_empty():
-                var signature_card := _ending_epilogue_card(_ending_plain_text(_tr(str(signature_coda.get("text", "")), str(signature_coda.get("text_en", "")))))
+                var signature_card := _ending_epilogue_card(_ending_plain_text(_tr(str(signature_coda.get("text", "")), str(signature_coda.get(LocaleManager.language, signature_coda.get("text_en", ""))))))
                 signature_card.set_meta("ending_signature_coda", str(signature_coda.get("kind", "")))
                 page.add_child(signature_card)
             var outbound_coda: Dictionary = EndingSystem.chapter5_finale_outbound_coda(_ending_id, GameState.chapter5_finale_state)

@@ -48,16 +48,25 @@ const FINAL_SIGNATURE_CODA_BY_FLAG := {
 		"kind": "owned",
 		"text": "마지막 서명 · 책임\n마지막 장에 자기 이름을 썼다. 책임을 누구에게도 넘기지 않았지만, 빌린 시간과 미뤄 둔 관계까지 그 서명 하나로 정리된 것은 아니었다.",
 		"text_en": "THE LAST SIGNATURE · RESPONSIBILITY\nHe wrote his own name on the last page. He handed responsibility to no one else, but one signature did not settle the time he had borrowed or the relationships he had postponed.",
+		"ja": "最後の署名 · 責任\n最後のページに自分の名前を書いた。責任は誰にも預けなかった。けれど、借りた時間も、後回しにした人とのことも、その署名ひとつで片がつくわけではなかった。",
+		"zh-CN": "最后的签名 · 责任\n他在最后一页写下自己的名字，没有把责任推给谁。可借来的时间、被他一拖再拖的关系，并没有因为这一个签名就结清。",
+		"zh-TW": "最後的簽名 · 責任\n他在最後一頁寫下自己的名字，沒有把責任推給誰。可借來的時間、被他一拖再拖的關係，並沒有因為這一個簽名就結清。",
 	},
 	"final_signature_collateral": {
 		"kind": "collateral",
 		"text": "마지막 서명 · 계산\n마지막 장에서 사람들의 이름과 시간은 비용 열에 함께 남았다. 한 열에 두어도 같은 단위가 되지 않는 항목은 그대로 보였다. 무엇을 계산했고 무엇을 계산할 수 없었는지도 같은 서명 아래 남았다.",
 		"text_en": "THE LAST SIGNATURE · ACCOUNTING\nOn the last page, people's names and time remained together in the cost column. Even there, entries that shared no unit stayed visibly unlike. What he calculated and what could not be calculated remained beneath the same signature.",
+		"ja": "最後の署名 · 勘定\n最後のページには、人の名前も時間も同じ費用欄に残った。同じ欄に並べても、単位は揃わない。勘定できたものも、できなかったものも、その署名の下に残っていた。",
+		"zh-CN": "最后的签名 · 核算\n最后一页上，人名和时间一起留在成本那一栏。写在同一栏里，单位却凑不到一起。他算清的、算不清的，都留在同一个签名下面。",
+		"zh-TW": "最後的簽名 · 核算\n最後一頁上，人名和時間一起留在成本那一欄。寫在同一欄裡，單位卻湊不到一起。他算清的、算不清的，都留在同一個簽名下面。",
 	},
 	"final_signature_people": {
 		"kind": "people",
 		"text": "마지막 서명 · 사람들\n마지막 장에 사람들의 이름을 먼저 적었다. 그것은 누구의 복귀나 용서도 약속하지 않았고, 먼저 연락할 책임만 자기 이름 옆에 남겼다.",
 		"text_en": "THE LAST SIGNATURE · PEOPLE\nHe wrote people's names first on the last page. It promised neither anyone's return nor forgiveness; it only left him responsible for reaching out first.",
+		"ja": "最後の署名 · 人びと\n最後のページには、まず人の名前を書いた。誰かが戻ってくる約束も、許してくれる保証もない。自分の名前の隣に残ったのは、先に連絡する自分の役目だった。",
+		"zh-CN": "最后的签名 · 那些人\n在最后一页，他先写下了那些人的名字。没人因此答应回来，也没人答应原谅他。他自己名字旁边留下的，是先开口联系的责任。",
+		"zh-TW": "最後的簽名 · 那些人\n在最後一頁，他先寫下了那些人的名字。沒人因此答應回來，也沒人答應原諒他。他自己名字旁邊留下的，是先開口聯絡的責任。",
 	},
 }
 
