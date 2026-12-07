@@ -731,7 +731,7 @@ static func _current_uncompleted_turn(state: Dictionary) -> bool:
 
 static func _property_share_due(state: Dictionary, week: int) -> bool:
 	var contract := _read_record(state, week - PROPERTY_TERM, PROPERTY_OFFER)
-	return contract.get("deferred_share") == true and contract.get("choice_index") in [0, 1]
+	return contract.get("deferred_share") == true and int(contract.get("choice_index", -1)) in [0, 1]
 
 
 static func _read_record(state: Dictionary, at_turn: int, event_id: String) -> Dictionary:
