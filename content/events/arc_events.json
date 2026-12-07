@@ -4663,6 +4663,7 @@
       {
         "cast_effects": {"jiyeon": {"affinity": 2}},
         "result_background": "cafe",
+        "result_portrait": "jiyeon_warm",
         "text": "“갑니다. 제 커피도 부탁해요.”",
         "result_text": "문에 달린 종이 울렸다. 지연이 의자에서 코트를 치웠다. “차가 나왔는데 설탕을 넣을지 몰라서요.” 젖은 잔받침 위에서 각설탕 모서리가 녹고 있었다. “다음엔 안 넣으셔도 돼요.” 지연이 제 잔에 하나를 옮겼다."
       },
