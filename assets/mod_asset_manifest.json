@@ -3270,6 +3270,13 @@
     },
     {
       "ids": [
+        "cafe_door_bell"
+      ],
+      "relative_path": "audio/sfx_cafe_door_bell.wav",
+      "bytes": 101478
+    },
+    {
+      "ids": [
         "card_deal"
       ],
       "relative_path": "audio/sfx_card_deal.wav",
