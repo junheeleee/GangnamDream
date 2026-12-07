@@ -1,6 +1,6 @@
 # ORDER-841 — 연애: 다은·지연 루트 완성 기준(초안)과 측정 계획
 
-[~] 첫해 만남 간격·재회·5년 영향. MainGame, YearOneFilm, 사건·번역·영수증·실행 검사.
+[x] [첫해 편성·5년 실측](../queue_archive/ORDER-841-FIRST-YEAR-PACING.md)
 
 #### [~] ORDER-841 · C6 · 연애 루트 깊이
 
