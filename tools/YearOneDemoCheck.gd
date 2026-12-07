@@ -3,6 +3,7 @@ extends "res://tools/FullStoryPolicyRun.gd"
 
 const FLAVOR = preload("res://systems/BuildFlavor.gd")
 const FLOW = preload("res://systems/FullStoryFlow.gd")
+var checked_warehouse_contact := false
 var checked_initial_venues := false
 var free_visits_checked := false
 var cash_beats_checked := {}
@@ -99,6 +100,19 @@ func _check_story_cash(story: Node) -> void:
 
 
 func _drive_story(story: Node) -> void:
+	if not checked_warehouse_contact and story._current.get("id") == "arc_intro_02_dad_call" and story.can_manual_save_story():
+		checked_warehouse_contact = true
+		var balance: float = GameState.money
+		await _send_key(KEY_E)
+		var hub: Node = story._activities
+		if not is_instance_valid(hub) or not hub.buttons.has("dock") or not hub.buttons.dock.has_focus():
+			_fail("the saved warehouse contact is missing on the third week")
+			return
+		await _send_key(KEY_ESCAPE)
+		if GameState.flags.has("warehouse_shift_week") or GameState.money != balance:
+			_fail("closing contacts booked or paid an unrequested shift")
+			return
+		return
 	if not checked_initial_venues and GameState.turn == 1 and OS.get_environment("FREE_ACTIVITY_CHECK") != "1":
 		var activities := preload("res://scenes/ui/FreeActivities.gd")
 		if activities.venue_available("trading") or activities.venue_available("race") or activities.venue_available("holdem") or activities.venue_available("casino"):
@@ -415,7 +429,7 @@ func _drive_main(main: Node) -> bool:
 		if device == "pad" and receipts_checked != [4, 8, 12]:
 			_fail("missing monthly pad checks")
 			return false
-		if pages_read != [LocaleManager.ui("알 수 없는 번호 · 부재중 전화 1통", "Unknown number · 1 missed call")] or not finished.get("compatible", false) or not finished.get("year_one_finished", false) or state.completed_turns.size() != 48 or state.routine_receipts.has("49"):
+		if not checked_warehouse_contact or pages_read != [LocaleManager.ui("알 수 없는 번호 · 부재중 전화 1통", "Unknown number · 1 missed call")] or not finished.get("compatible", false) or not finished.get("year_one_finished", false) or state.completed_turns.size() != 48 or state.routine_receipts.has("49"):
 			_fail("ending pages %s, finished %s, compatible %s, completed %d, week49 %s" % [pages_read, finished.get("year_one_finished"), finished.get("compatible"), state.completed_turns.size(), state.routine_receipts.has("49")])
 			return false
 		if check_first_half and (not checked_greeting or not checked_shift_receipt):
