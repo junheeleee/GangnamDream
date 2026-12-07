@@ -93,7 +93,7 @@ static func _door_memory(flags: Dictionary) -> String:
 		return preload("res://locale/year_five_choices.json").data.door_passed[LocaleManager.language]
 	for activity in _receipts(flags):
 		if activity is Dictionary and activity.get("source_event_id") == LAST_TABLE and activity.get("status") in ["closed", "cancelled"]:
-			var key := "door_played" if int(activity.get("rounds", 0)) > 0 else "door_watched"
+			var key: String = "door_played" if int(activity.get("rounds", 0)) > 0 else "door_watched"
 			return preload("res://locale/year_five_choices.json").data[key][LocaleManager.language]
 	return ""
 
