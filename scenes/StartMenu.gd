@@ -532,11 +532,13 @@ func _build_ui():
 	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	column.add_child(spacer)
 
+	SaveManager.import_year_one_demo_slots()
 	var latest_slot := _latest_save_slot()
-	if latest_slot >= 0 and BuildFlavorScript.is_year_one_demo() and SaveManager.get_save_info(latest_slot).get("year_one_finished", false):
+	var latest: Dictionary = SaveManager.get_save_info(latest_slot) if latest_slot >= 0 else {}
+	var finished_demo: bool = BuildFlavorScript.is_year_one_demo() and latest.get("year_one_finished", false)
+	if finished_demo:
 		latest_slot = -1
 	if latest_slot >= 0:
-		var latest: Dictionary = SaveManager.get_save_info(latest_slot)
 		var resume := Label.new()
 		resume.text = LocaleManager.ui_format(
 			"최근 기록  ·  %d년 %d월  ·  %s",
@@ -550,13 +552,19 @@ func _build_ui():
 		resume.add_theme_font_size_override("font_size", 14)
 		resume.add_theme_color_override("font_color", Color("#b8c1cd"))
 		column.add_child(resume)
+	elif finished_demo:
+		column.add_child(_label(_tr("정식판에서 이 기록으로 2년 차를 시작할 수 있습니다.",
+			"Continue this save in the full game to start year two."), 14, Color("#b8c1cd"), HORIZONTAL_ALIGNMENT_CENTER))
 
 	var menu := VBoxContainer.new()
 	menu.custom_minimum_size = Vector2(360, 0)
 	menu.add_theme_constant_override("separation", 5)
 	column.add_child(menu)
 
-	var continue_btn := _title_command_button(_tr("계속하기", "Continue"), false, latest_slot >= 0)
+	var continue_text := _tr("계속하기", "Continue")
+	if latest.get("from_year_one_demo", false):
+		continue_text = _tr("데모에서 이어하기", "Continue from demo")
+	var continue_btn := _title_command_button(continue_text, false, latest_slot >= 0)
 	continue_btn.disabled = latest_slot < 0
 	if latest_slot >= 0:
 		continue_btn.pressed.connect(func(): _load_slot(latest_slot))
@@ -781,6 +789,7 @@ func _title_command_button(text: String, quiet: bool = false, primary: bool = fa
 func _latest_save_slot() -> int:
 	var latest_slot := -1
 	var latest_stamp := ""
+	var latest_is_import := false
 	for slot in range(0, SaveManager.SLOT_COUNT + 1):
 		var info: Dictionary = SaveManager.get_save_info(slot)
 		if (
@@ -789,7 +798,10 @@ func _latest_save_slot() -> int:
 		):
 			continue
 		var stamp := str(info.get("saved_at", ""))
-		if latest_slot < 0 or stamp > latest_stamp:
+		var imported: bool = info.get("from_year_one_demo", false)
+		if latest_slot < 0 or (latest_is_import and not imported) \
+				or (latest_is_import == imported and stamp > latest_stamp):
+			latest_is_import = imported
 			latest_slot = slot
 			latest_stamp = stamp
 	return latest_slot
@@ -797,10 +809,14 @@ func _latest_save_slot() -> int:
 func _save_source_label(info: Dictionary) -> String:
 	var source: Dictionary = info.get("source_identity", {})
 	var flavor := str(source.get("build_flavor", "unknown"))
+	if info.get("from_year_one_demo", false):
+		return _tr("1년 데모", "Year One Demo")
 	var flavor_label := ""
 	match flavor:
 		"full":
 			flavor_label = _tr("정식판", "Full")
+		BuildFlavorScript.YEAR_ONE_DEMO:
+			flavor_label = _tr("1년 데모", "Year One Demo")
 		"demo":
 			flavor_label = _tr("24주 데모", "24-Week Demo")
 		"core_loop_v2_playtest":

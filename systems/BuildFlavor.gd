@@ -25,6 +25,8 @@ const _PLAYTEST_META_PATH := \
 const YEAR_ONE_DEMO := "year_one_demo"
 const YEAR_ONE_WEEKS := 48
 const YEAR_ONE_NAMESPACE := "year_one_story_v1"
+# Also used as the custom user directory by tools/build_year_one_demo.py.
+const YEAR_ONE_USER_DIR := "GangnamDream_YearOneDemo_RC"
 
 const _DEMO_FEATURE := "gangnam_demo"
 const _DEMO_TEST_ARG := "--demo-build"
@@ -77,6 +79,16 @@ static func meta_path() -> String:
 
 static func slot_path(slot: int) -> String:
 	return _slot_path_for(slot, is_core_loop_v2_playtest_build())
+
+
+static func year_one_import_directory() -> String:
+	if build_flavor_id() != "full":
+		return ""
+	# A custom profile (including pre-autoload QA) owns its whole data tree.
+	# Only the standard retail profile looks alongside the exported demo.
+	if ProjectSettings.get_setting("application/config/use_custom_user_dir", false):
+		return OS.get_user_data_dir().path_join(YEAR_ONE_USER_DIR)
+	return OS.get_data_dir().path_join(YEAR_ONE_USER_DIR)
 
 
 static func user_data_paths_for_playtest(playtest: bool) -> Dictionary:

@@ -75,6 +75,24 @@ def run(args):
         if result.returncode or marker not in logs or re.search(r"(?m)^(?:SCRIPT ERROR|ERROR):|Parse Error:|Compile Error:", logs):
             raise RuntimeError(f"{locale}: see {stdout}")
         print(marker, flush=True)
+        if args.pack or args.capture_transitions:
+            return
+        # Reopen the actual demo files in a different process, in an empty retail profile.
+        retail_env = dict(env, YEAR_ONE_SOURCE_QA=name,
+                          YEAR_ONE_TEST_MIDGAME="1" if args.first_half_choices and locale == "ja" else "0",
+                          STORY_NAMEPLATE_QA_NAMESPACE="GangnamDream_StoryNameplateQA_" + uuid.uuid4().hex)
+        retail_log = evidence / (locale + "-retail-engine.log")
+        retail_stdout = evidence / (locale + "-retail.log")
+        retail = [godot, "--path", str(ROOT), *display, "--log-file", retail_log,
+                  "--script", str(ROOT / "tools/StoryNameplateBootstrap.gd"),
+                  "--scene", "res://tools/YearOneRetailCheck.tscn"]
+        with retail_stdout.open("w") as stream:
+            result = subprocess.run(retail, cwd=evidence, env=retail_env, stdout=stream,
+                                    stderr=subprocess.STDOUT, timeout=120)
+        logs = retail_stdout.read_text() + retail_log.read_text()
+        if result.returncode or "YEAR_ONE_RETAIL_CONTINUE_OK" not in logs or re.search(r"(?m)^(?:SCRIPT ERROR|ERROR):|Parse Error:|Compile Error:", logs):
+            raise RuntimeError(f"{locale}: see {retail_stdout}")
+        print(f"YEAR_ONE_RETAIL_CONTINUE_OK locale={locale}", flush=True)
     with ThreadPoolExecutor(max_workers=3) as pool:
         list(pool.map(play, ("ko", "en") if args.capture_transitions else DEVICES))
     print(f"YEAR_ONE_DEMO_REPLAYS_OK locales={2 if args.capture_transitions else 5} evidence={evidence}")

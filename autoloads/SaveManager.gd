@@ -2,6 +2,7 @@ extends Node
 
 const BUILD_FLAVOR := preload("res://systems/BuildFlavor.gd")
 const BUILD_INFO := preload("res://systems/BuildInfo.gd")
+const FULL_STORY := preload("res://systems/FullStoryFlow.gd")
 
 signal save_completed(success: bool, slot: int)
 signal load_completed(success: bool, slot: int)
@@ -218,6 +219,7 @@ func get_save_info(slot: int) -> Dictionary:
 		"recovered_from_backup", false))
 	var recovery_reason := str(selection.get("recovery_reason", ""))
 	var info := {
+		"from_year_one_demo": parsed.has("year_one_demo_source_slot"),
 		"year_one_finished": BUILD_FLAVOR.is_year_one_demo() and turn == BUILD_FLAVOR.YEAR_ONE_WEEKS + 1 and _year_one_checkpoint(state) == "finished",
 		"slot": slot,
 		"empty": false,
@@ -245,6 +247,73 @@ func get_save_info(slot: int) -> Dictionary:
 	}
 	info.merge(compatibility, true)
 	return info
+
+## Import in the retail directory. The external primary and backup are read-only.
+func import_year_one_demo_slots() -> void:
+	var directory := BUILD_FLAVOR.year_one_import_directory()
+	if directory.is_empty() or not DirAccess.dir_exists_absolute(directory):
+		return
+	var saved_imports: Variant = get_setting("year_one_demo_imported_slots", {})
+	var imports: Dictionary = saved_imports.duplicate() if saved_imports is Dictionary else {}
+	var pending: Array[int] = []
+	for slot in range(SLOT_COUNT + 1):
+		var source := directory.path_join(_slot_path(slot).get_file())
+		if not imports.has(str(slot)) and (FileAccess.file_exists(source) or FileAccess.file_exists(_backup_path(source))):
+			pending.append(slot)
+	if pending.is_empty():
+		return
+
+	var occupied := {}
+	var previously_copied := {}
+	for slot in range(SLOT_COUNT + 1):
+		if not has_save(slot):
+			continue
+		occupied[slot] = true
+		# Recover a copy committed just before interruption of the settings write.
+		var local := _read_save_candidate(_slot_path(slot), slot)
+		var payload: Dictionary = local.get("payload", {})
+		var origin: Variant = payload.get("year_one_demo_source_slot")
+		if origin is float or origin is int:
+			previously_copied[str(int(origin))] = true
+
+	var updated := imports.duplicate()
+	var demo_identity := save_identity_fields()
+	demo_identity["build_flavor"] = BUILD_FLAVOR.YEAR_ONE_DEMO
+	demo_identity["save_namespace"] = BUILD_FLAVOR.YEAR_ONE_NAMESPACE
+	for slot in pending:
+		var key := str(slot)
+		if previously_copied.has(key):
+			updated[key] = true
+			continue
+		var source := directory.path_join(_slot_path(slot).get_file())
+		var candidate := _select_save_candidate(source, slot, demo_identity)
+		if not candidate.get("compatibility", {}).get("compatible", false):
+			continue
+		var payload: Dictionary = candidate.payload
+		var flags: Variant = candidate.state.get("flags", {})
+		var flow: Variant = flags.get(FULL_STORY.STATE_KEY) if flags is Dictionary else null
+		if not flow is Dictionary or flow.get("profile") != FULL_STORY.PROFILE_FULL:
+			continue
+		var target := slot
+		if occupied.has(target):
+			target = -1
+			for manual in range(SLOT_COUNT, 0, -1):
+				if not occupied.has(manual):
+					target = manual
+					break
+		if target < 0:
+			continue
+		var copy := payload.duplicate()
+		copy.merge(save_identity_fields(), true)
+		copy["slot"] = target
+		copy["version"] = SAVE_VERSION
+		copy["year_one_demo_source_slot"] = slot
+		if _write_save_payload(_slot_path(target), copy, target):
+			occupied[target] = true
+			updated[key] = true
+	if updated != imports:
+		set_setting("year_one_demo_imported_slots", updated)
+
 
 func slot_path(slot: int) -> String:
 	return _slot_path(slot)
@@ -395,7 +464,7 @@ func _year_one_checkpoint(state: Dictionary) -> String:
 	var flags: Variant = state.get("flags")
 	if not flags is Dictionary:
 		return ""
-	var flow: Variant = flags.get(preload("res://systems/FullStoryFlow.gd").STATE_KEY)
+	var flow: Variant = flags.get(FULL_STORY.STATE_KEY)
 	var view: Variant = flags.get("full_story_month_cash_view")
 	if not flow is Dictionary or flow.get("profile") != "full_story_flow" \
 			or flow.get("last_completed_turn") != BUILD_FLAVOR.YEAR_ONE_WEEKS or not view is Dictionary:
@@ -578,7 +647,7 @@ func _save_state_field_diagnostic(state: Dictionary) -> String:
 		return "is_game_over:expected_bool"
 	return ""
 
-func _select_save_candidate(path: String, slot: int) -> Dictionary:
+func _select_save_candidate(path: String, slot: int, target_identity: Dictionary = {}) -> Dictionary:
 	var candidate: Dictionary = _read_save_candidate(path, slot)
 	var recovered_from_backup := false
 	var recovery_reason := str(candidate.get("reason", "missing"))
@@ -595,7 +664,7 @@ func _select_save_candidate(path: String, slot: int) -> Dictionary:
 		}
 	var parsed: Dictionary = candidate.get("payload", {})
 	var state: Dictionary = candidate.get("state", {})
-	var compatibility: Dictionary = inspect_payload_compatibility(parsed, state)
+	var compatibility: Dictionary = inspect_payload_compatibility(parsed, state, target_identity)
 	if not bool(compatibility.get("compatible", false)) \
 			and not recovered_from_backup \
 			and _compatibility_failure_allows_backup(
@@ -606,7 +675,7 @@ func _select_save_candidate(path: String, slot: int) -> Dictionary:
 			var backup_payload: Dictionary = backup_candidate.get("payload", {})
 			var backup_state: Dictionary = backup_candidate.get("state", {})
 			var backup_compatibility: Dictionary = inspect_payload_compatibility(
-				backup_payload, backup_state)
+				backup_payload, backup_state, target_identity)
 			if bool(backup_compatibility.get("compatible", false)):
 				recovery_reason = str(compatibility.get(
 					"reason", "invalid_primary"))
