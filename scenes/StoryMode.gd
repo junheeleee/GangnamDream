@@ -1404,6 +1404,8 @@ func _return_from_free_activities() -> void:
 	_activities = null
 	_resume_story_countdown_after_settings()
 	_refresh_hud()
+	if _showing_choices and _current.get("id") in PORTFOLIO_HABITS and is_instance_valid(_decision_phone):
+		_present_decision_phone()
 	if _current.get("id") == DECISION_PHONE.TABLE and _showing_choices and DECISION_PHONE.missed_table():
 		for old in _choice_box.get_children():
 			_choice_box.remove_child(old)
