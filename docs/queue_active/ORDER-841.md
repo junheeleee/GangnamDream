@@ -135,4 +135,4 @@ M1·M2는 도구와 측정이라 먼저 한다. M3·M4는 M1 결과로 대상을
 
 [x] 2~5년 차 완료.
 
-[~] 첫해 일감·편의점 — YearOneFilm, FullStoryFlow, StoryMode, MainGame, FreeActivities, 첫해 문구·검수.
+[x] [첫해 일감·편의점](../queue_archive/ORDER-841-FIRST-YEAR-AGENCY.md#일감과-편의점).
