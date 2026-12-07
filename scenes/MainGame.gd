@@ -1078,10 +1078,9 @@ func _confirm_full_story_month_cash(closing_turn: int) -> void:
 		modal_layer.hide()
 		var card := preload("res://scenes/fx/YearOneReading.gd").new()
 		add_child(card)
-		card.set_meta("year_close", true)
 		var title := LocaleManager.ui("1년차 끝", "End of year one")
 		var missed := LocaleManager.ui("알 수 없는 번호 · 부재중 전화 1통", "Unknown number · 1 missed call")
-		card.present(title + "\n\n" + missed)
+		card.present_close(preload("res://systems/YearOneMemory.gd").selected_path(), title, missed)
 		SceneTransition.cover_card_exit()
 		SceneTransition.fade_in(true)
 		await card.finished

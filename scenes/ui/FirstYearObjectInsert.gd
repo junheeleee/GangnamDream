@@ -1,6 +1,8 @@
 extends TextureRect
 
 const HALLWAY_MEETING := "arc_intro_04_hyunsu"
+const CALCULATOR := "arc_sangchul_01_measure"
+const QUESTION := "arc_sangchul_01_answer"
 const BROKER := "arc_sangchul_01_meet"
 const CLERK := "arc_daeun_01_meet"
 const CUPS := preload("res://assets/interaction/sangchul_cups.jpg")

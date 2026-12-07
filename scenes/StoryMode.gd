@@ -17,6 +17,7 @@ const RHYTHM_RECALL := preload("res://systems/RhythmRecall.gd")
 const STORY_CASH_SLIP := preload("res://scenes/ui/StoryCashSlip.gd")
 const DECISION_PHONE := preload("res://scenes/ui/DecisionPhone.gd")
 var _object_insert := preload("res://scenes/ui/FirstYearObjectInsert.gd").new()
+const YEAR_MEMORY := preload("res://systems/YearOneMemory.gd")
 var _decision_phone: Control
 
 const FREE_ACTIVITIES := preload("res://scenes/ui/FreeActivities.gd")
@@ -3885,6 +3886,22 @@ func _has_result_location_cut(event_id: String, choice_index: int) -> bool:
 
 func _resolved_story_prose_pages() -> Dictionary:
 	var prose := _resolved_story_description(_current)
+	if not _read_only_replay and FULL_STORY_FLOW.is_full_run():
+		if _current.get("id") == DECISION_PHONE.JOB_APP and _current.choices.size() == 1:
+			var sole_result := _fmt(str(_current.choices[0].get("result_text", "")))
+			if not sole_result.is_empty():
+				return _story_page_data(prose + "\n" + sole_result)
+		if _current.get("id") == _object_insert.CALCULATOR:
+			var turns := prose.split("\n\n")
+			if turns.size() == 7:
+				# Keep both voices together in each exchange at the calculator.
+				var pairs := [turns[0], turns[1] + "\n" + turns[2], turns[3],
+					turns[4] + "\n" + turns[5], turns[6]]
+				var data := _story_page_data("\n\n".join(pairs))
+				var original_indices := [0, 1, 3, 4, 6]
+				for i in range(data.source_indices.size()):
+					data.source_indices[i] = original_indices[data.source_indices[i]]
+				return data
 	if _full_w19_reunion:
 		return _w19_reunion_prose_pages(prose)
 	if str(_current.get("id", "")) == W197_DEADLINE and not _read_only_replay:
@@ -3929,7 +3946,7 @@ func _decision_result(id: String, idx: int, source: String) -> String:
 			var answer := _quoted_reply(_current.choices[idx])
 			if not answer.is_empty():
 				if booked:
-					return answer + "\n\n" + DECISION_PHONE.line("cart_bus_missed" if DECISION_PHONE.missed_table() else "cart_kept")
+					return DECISION_PHONE.line("cart_bus_missed" if DECISION_PHONE.missed_table() else "cart_kept") + "\n\n" + answer
 				var after_reply := source.find(answer)
 				if after_reply >= 0:
 					var supper := source.substr(after_reply + answer.length() + 1).strip_edges()
@@ -6475,6 +6492,9 @@ func _story_page_for_source_progress(source_index: int, progress: float) -> int:
 
 func _story_restore_position_for_source_progress(
 		source_index: int, progress: float) -> Dictionary:
+	if _current.get("id") == _object_insert.CALCULATOR and not _pending_after_result and source_index in [2, 5] and source_index not in _paragraph_source_indices:
+		# Before the exchanges were paired, a reply had its own page.
+		source_index -= 1
 	var source_pages: Array[int] = []
 	for page_index in range(_paragraph_source_indices.size()):
 		if int(_paragraph_source_indices[page_index]) == source_index:
@@ -6900,17 +6920,20 @@ func _is_w192_door_result() -> bool:
 
 func _apply_authored_result_location(play_cut_cue: bool = false) -> void:
 	_sync_story_cash_slip(_story_source_paragraph_index(_para_index))
-	if not _read_only_replay and _pending_after_result and _current.get("id") == DECISION_PHONE.TABLE and _pending_result_choice_index == 1:
-		_text_panel.visible = _para_index != 0
-		if _para_index == 0:
-			var declined: Dictionary = _current.choices[1]
-			_present_decision_phone(str(declined.text), _quoted_reply(declined))
-		else:
-			_clear_decision_phone()
 	var background_id := _w8_result_background_for_page(_para_index)
 	var event_id := str(_current.get("id", ""))
-	if _pending_after_result and event_id == DECISION_PHONE.TABLE and _pending_result_choice_index == 1 and _story_source_paragraph_index(_para_index) > 0 and not DECISION_PHONE.overlapping_evening().is_empty():
-		background_id = DECISION_PHONE.cart_location()
+	if not _read_only_replay and _pending_after_result and event_id == DECISION_PHONE.TABLE and _pending_result_choice_index == 1:
+		var source := _story_source_paragraph_index(_para_index)
+		var had_booking := not DECISION_PHONE.overlapping_evening().is_empty()
+		var at_cart := had_booking and source == 0
+		background_id = DECISION_PHONE.cart_location() if at_cart else _resolve_story_background_id(CURRENT_HOUSING_ID)
+		if at_cart:
+			_clear_decision_phone()
+			_text_panel.show()
+		else:
+			_text_panel.visible = not had_booking and source > 0
+			var declined: Dictionary = _current.choices[1]
+			_present_decision_phone(str(declined.text), _quoted_reply(declined))
 	var page_locations: Array = []
 	if _pending_after_result:
 		var choices: Array = _current.get("choices", [])
@@ -8348,13 +8371,20 @@ func _present_decision_phone(reply := "", answer := "", reading := false) -> voi
 	var wallet := ""
 	if id in PORTFOLIO_HABITS and not _read_only_replay and GameState.turn in range(37, 41):
 		wallet = preload("res://scenes/TradingFloor.gd").october_wallet()
-	if wallet.is_empty() and id not in [DECISION_PHONE.TABLE, W4_TEMPTATION]:
+	if wallet.is_empty() and id not in [DECISION_PHONE.TABLE, W4_TEMPTATION, _object_insert.QUESTION]:
 		return
 	_clear_decision_phone()
 	_decision_phone = DECISION_PHONE.new()
 	_decision_phone.name = "DecisionPhone"
 	add_child(_decision_phone)
 	move_child(_decision_phone, _text_panel.get_index() if reading else _choice_box.get_index())
+	if id == _object_insert.QUESTION:
+		var lines := str(_paragraphs.back()).strip_edges().split("\n", false)
+		_decision_phone.display_question(lines[-1])
+		return
+	if id == DECISION_PHONE.TABLE and reading and _story_source_paragraph_index(_para_index) == 0:
+		_decision_phone.display_sender()
+		return
 	if not wallet.is_empty():
 		_decision_phone.display_wallet(wallet)
 		return
@@ -9505,7 +9535,24 @@ func _maybe_play_physical_cue(event_id: String) -> void:
 	var sound_id: String = str(contract.get("sfx", ""))
 	AudioManager.play(sound_id, float(contract.get("volume_db", -5.0)))
 
+func _remember_first_year_view() -> void:
+	if _read_only_replay or GameState.turn > 48 or not FULL_STORY_FLOW.is_full_run() or _is_chapter_card or not _pending_restore_context.is_empty():
+		return
+	var id := str(_current.get("id", ""))
+	if id == DECISION_PHONE.TABLE and is_instance_valid(_decision_phone) and not _pending_after_result and _story_source_paragraph_index(_para_index) > 0:
+		YEAR_MEMORY.remember(id, DECISION_PHONE.CHAIR, 4)
+	elif _object_insert.texture in [_object_insert.CUPS, _object_insert.TAG]:
+		YEAR_MEMORY.remember(id, _object_insert.texture, 4)
+	elif id == M03_JIYEON_CRASH and _event_background_id == M03_CRASH_IMPACT:
+		YEAR_MEMORY.remember(id, _bg_img.texture, 4)
+	else:
+		var priority := 2 if _current_uses_cg else int(_pending_after_result)
+		YEAR_MEMORY.remember(id, _bg_img.texture, priority)
+
 func _start_typing(full_text: String, live_advance: bool = false):
+	if _current.get("id") == DECISION_PHONE.TABLE and not _pending_after_result and not _showing_choices:
+		_present_decision_phone("", "", true)
+	_remember_first_year_view()
 	_sync_ward_home_page()
 	_sync_dialogue_band_speaker()
 	_sync_w125_cafe_nameplate()
@@ -10739,7 +10786,10 @@ func _on_choice(idx: int):
 		c.queue_free()
 	_apply_choice_result_visual(choice)
 
-	if result != "":
+	if (int(_current.get("year_scene_year", 0)) == 1 or (current_event_id == DECISION_PHONE.JOB_APP and choices.size() == 1)) and FULL_STORY_FLOW.is_full_run() and not _read_only_replay:
+		# The cut or single-action outcome already has a reading surface; the choice receipt still commits normally.
+		_after_result()
+	elif result != "":
 		if has_result_record:
 			_show_story_result_record(choice)
 		# Other events must keep their pre-effect formatted result.

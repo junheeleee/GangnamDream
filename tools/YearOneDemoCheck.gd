@@ -13,6 +13,9 @@ var checked_shift_receipt := false
 var pages_read: Array[String] = []
 var reloaded_closing := false
 var checked_calendar_dismiss := false
+var closing_memory: String
+var closing_cut: String
+var closing_events: int
 var closing_money: float
 var receipts_checked: Array[int] = []
 
@@ -336,6 +339,13 @@ func _drive_main(main: Node) -> bool:
 			_fail("demo admitted a post-year or foreign checkpoint")
 			return false
 		reloaded_closing = true
+		closing_memory = GameState.get_year_scene_selection(1)
+		closing_cut = preload("res://systems/YearOneMemory.gd").selected_path()
+		for candidate: Dictionary in GameState.get_year_scene_candidates(1):
+			if not GameState.flags.get(preload("res://systems/YearOneMemory.gd").KEY, {}).has(candidate.id):
+				_fail("Fresh game has no witnessed still for %s" % candidate.id)
+				return false
+		closing_events = GameState.event_log.size()
 		closing_money = GameState.money
 		if not SaveManager.load_game(0):
 			_fail("could not reload the frozen month closing from disk")
@@ -345,10 +355,12 @@ func _drive_main(main: Node) -> bool:
 		while is_instance_valid(main) and get_tree().current_scene == main:
 			await get_tree().process_frame
 		return false
+	if GameState.get_year_scene_selection(1) != closing_memory or preload("res://systems/YearOneMemory.gd").selected_path() != closing_cut or GameState.event_log.size() != closing_events:
+		_fail("W48 selected picture or choice history changed on resume")
+		return false
 	if GameState.money != closing_money:
 		_fail("W48 settlement changed on resume")
 		return false
-	var index := int(card.page_index)
 	var button: Button = card.advance
 	var device := OS.get_environment("YEAR_ONE_CHECK_CONFIRM")
 	if device == "mouse":
@@ -374,8 +386,6 @@ func _drive_main(main: Node) -> bool:
 		await _press_pad(JOY_BUTTON_A)
 	else:
 		await _send_key(KEY_ENTER)
-	if index == 0:
-		return false
 	for frame in range(240):
 		await get_tree().process_frame
 		var menu := get_tree().current_scene
@@ -398,7 +408,7 @@ func _drive_main(main: Node) -> bool:
 		if device == "pad" and receipts_checked != [4, 8, 12]:
 			_fail("missing monthly pad checks")
 			return false
-		if pages_read != [LocaleManager.ui("1년차 끝", "End of year one"), LocaleManager.ui("알 수 없는 번호 · 부재중 전화 1통", "Unknown number · 1 missed call")] or not finished.get("compatible", false) or not finished.get("year_one_finished", false) or state.completed_turns.size() != 48 or state.routine_receipts.has("49"):
+		if pages_read != [LocaleManager.ui("알 수 없는 번호 · 부재중 전화 1통", "Unknown number · 1 missed call")] or not finished.get("compatible", false) or not finished.get("year_one_finished", false) or state.completed_turns.size() != 48 or state.routine_receipts.has("49"):
 			_fail("ending pages %s, finished %s, compatible %s, completed %d, week49 %s" % [pages_read, finished.get("year_one_finished"), finished.get("compatible"), state.completed_turns.size(), state.routine_receipts.has("49")])
 			return false
 		if check_first_half and (not checked_greeting or not checked_shift_receipt):

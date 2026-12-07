@@ -5,6 +5,7 @@ const CHAIR := preload("res://assets/interaction/jiyeon_chair.jpg")
 const RENT_DESK := preload("res://assets/interaction/rent_offer_desk.jpg")
 const TABLE := "arc_y1_jiyeon_last_table"
 const OFFER := "arc_temptation_01"
+const JOB_APP := "story_pressure"
 const SHIFT := "arc_temptation_clean"
 
 static func line(key: String) -> String:
@@ -86,6 +87,18 @@ func _caption(parent: Control, value: String, color: String, rect: Rect2, font_s
 	_place(label, rect.position.x, rect.position.y, rect.end.x, rect.end.y)
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+
+func display_sender() -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var notice := _paper(self, "#202327", Rect2(0.33, 0.17, 0.34, 0.09), 12)
+	_caption(notice, "18:47     " + line("contact"), "#f1e9da", Rect2(0.08, 0, 0.84, 1), 22)
+
+func display_question(question: String) -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var band := _paper(self, "#1a1b1b", Rect2(0.08, 0.28, 0.48, 0.11), 3)
+	_caption(band, question, "#f4eade", Rect2(0.05, 0, 0.9, 1), 26)
 
 func display_wallet(wallet: String) -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
