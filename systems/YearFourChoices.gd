@@ -82,7 +82,10 @@ static func result(id: String, idx: int, original: String) -> String:
 	if not GameState.event_log.is_empty():
 		var entry: Dictionary = GameState.event_log.back()
 		if entry.get("turn") == GameState.turn and entry.get("event_id") == id and entry.get("choice_index") == idx:
-			if id == CONTRACT and entry.has("contract_terms"):
+			if id == CONTRACT:
+				# An already-issued quote in an older save has no negotiated annex.
+				if not entry.has("contract_terms"):
+					return original
 				return contract_result(idx, original, entry.contract_terms)
 			var wager: Dictionary = entry.get("wager", {})
 			if not wager.is_empty():
