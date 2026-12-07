@@ -1408,7 +1408,7 @@ func _refresh_activities_label() -> void:
 	if is_instance_valid(_activities_button):
 		var outing := _available_outing()
 		_activities_button.visible = not _appointment_in_progress() and (not outing.is_empty() or FREE_ACTIVITIES.has_available_venue())
-		var title := FREE_ACTIVITIES.menu_title() if outing.is_empty() else YEAR_ONE_CONTINUITY.line(outing)
+		var title := FREE_ACTIVITIES.menu_title(outing)
 		_activities_button.text = "%s  [%s]" % [title, ControllerHints.shoulder_r()]
 
 

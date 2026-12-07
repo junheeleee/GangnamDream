@@ -37,6 +37,7 @@ var outing_panel: TextureRect
 var outing_page: VBoxContainer
 var clerk: TextureRect
 var market_only := false
+var direct_entry := false
 
 static func venue_available(key: String) -> bool:
 	if key == "back":
@@ -67,10 +68,33 @@ func _can_visit(key: String) -> bool:
 	return key == "trading" if market_only else venue_available(key)
 
 
-static func menu_title() -> String:
-	if not (venue_available("race") or venue_available("holdem") or venue_available("casino")):
-		return preload("res://systems/YearOneFilm.gd").line("broker")
-	return LocaleManager.ui("투자 · 도박", "Investing & Gambling")
+static func _venue_label(key: String) -> String:
+	match key:
+		"trading": return FILM.line("broker")
+		"race": return LocaleManager.ui("경마장", "Racetrack")
+		"holdem": return LocaleManager.ui("홀덤", "Hold’em")
+		"casino": return LocaleManager.ui("정선 카지노", "Jeongseon Casino")
+	return FILM.line(key)
+
+
+static func destinations(outing_key: String, brokerage_only := false) -> Array[String]:
+	var available: Array[String] = []
+	if brokerage_only:
+		available.append("trading")
+		return available
+	if not outing_key.is_empty():
+		available.append(outing_key)
+	for key: String in GAMES:
+		if venue_available(key):
+			available.append(key)
+	return available
+
+
+static func menu_title(outing_key := "", brokerage_only := false) -> String:
+	var available := destinations(outing_key, brokerage_only)
+	if available.size() == 1:
+		return _venue_label(available[0])
+	return FILM.line("nearby") if not outing_key.is_empty() else LocaleManager.ui("투자 · 도박", "Investing & Gambling")
 
 
 func _cash_balance() -> String:
@@ -96,25 +120,18 @@ func _ready() -> void:
 	column.custom_minimum_size.x = 320
 	UIStyle.apply_notice_spacing(column, 12)
 	panel.add_child(column)
-	column.add_child(UIStyle.make_label(menu_title() if outing.is_empty() else FILM.line("nearby"), 28, UIStyle.C_TEXT_PRIMARY, true))
+	column.add_child(UIStyle.make_label(menu_title(outing, market_only), 28, UIStyle.C_TEXT_PRIMARY, true))
 	balance = UIStyle.make_label(_cash_balance(), 20, UIStyle.C_TEXT_PRIMARY)
 	column.add_child(balance)
 	column.add_child(HSeparator.new())
-	var labels := {
-		"trading": LocaleManager.ui("투자", "Investments"),
-		"race": LocaleManager.ui("경마장", "Racetrack"),
-		"holdem": LocaleManager.ui("홀덤", "Hold’em"),
-		"casino": LocaleManager.ui("정선 카지노", "Jeongseon Casino"),
-		"back": LocaleManager.ui("돌아가기", "Back"),
-	}
-	if not outing.is_empty():
-		labels = {outing: FILM.line(outing)}.merged(labels)
-	for key in labels:
-		if key != outing and key != "back" and not _can_visit(key):
-			continue
+	var available := destinations(outing, market_only)
+	direct_entry = available.size() == 1
+	var rows := available.duplicate()
+	rows.append("back")
+	for key: String in rows:
 		var button := Button.new()
 		button.name = key
-		button.text = labels[key]
+		button.text = LocaleManager.ui("돌아가기", "Back") if key == "back" else _venue_label(key)
 		button.custom_minimum_size.y = 48
 		column.add_child(button)
 		buttons[key] = button
@@ -128,8 +145,11 @@ func _ready() -> void:
 	save_warning.hide()
 	column.add_child(save_warning)
 	(buttons.values()[0] as Button).grab_focus()
-	if market_only:
-		_visit("trading")
+	if direct_entry:
+		if available[0] == outing:
+			_open_outing()
+		else:
+			_visit(available[0])
 
 
 func _open_outing() -> void:
@@ -278,6 +298,9 @@ func _answer_departure(go: bool) -> void:
 	departure.queue_free()
 	departure = null
 	if not go:
+		if direct_entry:
+			_leave()
+			return
 		menu.show()
 		buttons.casino.grab_focus()
 		return
@@ -345,7 +368,7 @@ func _end_visit(key: String, area: Control) -> void:
 	menu.show()
 	buttons[key].grab_focus()
 	visit_finished.emit()
-	if market_only and not save_warning.visible:
+	if direct_entry and not save_warning.visible:
 		_leave()
 
 
@@ -360,7 +383,7 @@ func _leave() -> void:
 	if outing == "store" and is_instance_valid(outing_panel):
 		FILM.shop_visit().erase("page")
 		visit_finished.emit()
-	if (market_only or is_instance_valid(outing_panel)) and save_warning.visible:
+	if (direct_entry or is_instance_valid(outing_panel)) and save_warning.visible:
 		visit_finished.emit()
 		if save_warning.visible:
 			return
