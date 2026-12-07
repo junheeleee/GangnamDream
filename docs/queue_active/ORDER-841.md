@@ -130,3 +130,5 @@ M1·M2는 도구와 측정이라 먼저 한다. M3·M4는 M1 결과로 대상을
 ### Codex 의견 (2026-12-07)
 
 [5년 정합성](../queue_archive/ORDER-841-YEARS-1-5-CONTINUITY.md) · [48주 선택과 생활](../queue_archive/ORDER-841-FIRST-YEAR-AGENCY.md)
+
+[~] 12.07.8 재현 — 39주 이동, 첫 증권 앱, 납품 손수레 원화와 저장 복원.
