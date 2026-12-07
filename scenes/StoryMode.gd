@@ -9562,7 +9562,7 @@ func _remember_run_view() -> void:
 		return
 	var id := str(_current.get("id", ""))
 	if id == DECISION_PHONE.TABLE and _pending_after_result and not DECISION_PHONE.overlapping_evening().is_empty():
-		var destination := "cafe" if _pending_result_choice_index == 0 else DECISION_PHONE.cart_location()
+		var destination := str(_current.choices[0].get("result_background", "")) if _pending_result_choice_index == 0 else DECISION_PHONE.cart_location()
 		if _bg_img.texture != null and _bg_img.texture.resource_path == ImageRegistry.get_background(destination):
 			YEAR_MEMORY.remember(id, _bg_img.texture, 5)
 			return
