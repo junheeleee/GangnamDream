@@ -4722,7 +4722,24 @@ func _paycheck_cold_main(main_game: Control, label: String) -> void:
 	SaveManager.clear_loaded_resume_context()
 
 
+func _check_property_maturity_after_load() -> void:
+	for index in [0, 1]:
+		var contract := {"event_id": FULL_STORY_FLOW.PROPERTY_OFFER, "choice_index": index, "deferred_share": true}
+		var reads := {"read_receipts": {"113": [contract]}}
+		var restored: Dictionary = JSON.parse_string(JSON.stringify(reads))
+		for week in [136, 137, 138]:
+			_expect(FULL_STORY_FLOW._property_share_due(restored, week) == (week == 137),
+				"reloaded property agreement paid on the wrong week")
+		contract.erase("deferred_share")
+		_expect(not FULL_STORY_FLOW._property_share_due(reads, 137),
+			"legacy immediate payout created another distribution")
+	var declined := {"event_id": FULL_STORY_FLOW.PROPERTY_OFFER, "choice_index": 2}
+	_expect(not FULL_STORY_FLOW._property_share_due({"read_receipts": {"113": [declined]}}, 137),
+		"declined property produced a distribution")
+
+
 func _check_full_story_flow() -> void:
+	_check_property_maturity_after_load()
 	# Synthetic, isolated production calls, not natural reading or M07 evidence.
 	await _free_story()
 	var previous_language := LocaleManager.language
