@@ -1432,7 +1432,7 @@ func _return_from_free_activities() -> void:
 	_refresh_hud()
 	if _showing_choices and _current.get("id") in PORTFOLIO_HABITS and is_instance_valid(_decision_phone):
 		_present_decision_phone()
-	if _showing_choices and (_current.get("id") == YEAR_TWO.LOSS or _current.get("id") in YEAR_FOUR.BOTTOM or (_current.get("id") == DECISION_PHONE.TABLE and DECISION_PHONE.missed_table())):
+	if _showing_choices and (_current.get("id") in [YEAR_TWO.LOSS, YEAR_FIVE.WEDDING, YEAR_FIVE.OFFER] or _current.get("id") in YEAR_FOUR.BOTTOM or (_current.get("id") == DECISION_PHONE.TABLE and DECISION_PHONE.missed_table())):
 		for old in _choice_box.get_children():
 			_choice_box.remove_child(old)
 			old.queue_free()
@@ -3963,12 +3963,14 @@ func _w19_reunion_prose_pages(prose: String) -> Dictionary:
 	data["result_location_cut_page"] = (data["source_indices"] as Array).find(arrival_source)
 	return data
 
+const YEAR_FIVE := preload("res://systems/YearFiveChoices.gd")
 const YEAR_FOUR := preload("res://systems/YearFourChoices.gd")
 const YEAR_TWO := preload("res://systems/YearTwoChoices.gd")
 const YEAR_ONE_CONTINUITY := preload("res://systems/YearOneFilm.gd")
 
 func _decision_result(id: String, idx: int, source: String) -> String:
 	if not _read_only_replay:
+		source = YEAR_FIVE.result(id, idx, source)
 		source = YEAR_FOUR.result(id, idx, YEAR_TWO.result(id, idx, source))
 		source = YEAR_ONE_CONTINUITY.with_investment_advice(id, idx, source)
 		if id == YEAR_ONE_CONTINUITY.DAEUN_REGULAR and idx < 3 and not YEAR_ONE_CONTINUITY.has_first_name():
@@ -5940,6 +5942,12 @@ func _resolved_story_description(event: Dictionary) -> String:
 		desc_raw = preload("res://systems/YearOneReadings.gd").with_departure(event_id, desc_raw)
 	if not _read_only_replay and FULL_STORY_FLOW.is_full_run():
 		desc_raw = DECISION_PHONE.scene_opening(event_id, desc_raw)
+		desc_raw = YEAR_FIVE.description(event_id, desc_raw)
+		if event_id == "arc_pre_ending_father_call" and not EventManager.father_death_is_monotonic():
+			if GameState.flags.get("father_crisis_contact_present", false):
+				desc_raw += "\n\n" + YEAR_FIVE.line("visited")
+			elif GameState.flags.get("father_crisis_contact_missed", false):
+				desc_raw += "\n\n" + YEAR_FIVE.line("deferred")
 		desc_raw = YEAR_FOUR.opening(event, desc_raw)
 		desc_raw = YEAR_ONE_CONTINUITY.with_busan_memory(event_id, desc_raw)
 		desc_raw = YEAR_ONE_CONTINUITY.with_last_weeks_visit(event_id, desc_raw, GameState.turn, GameState.event_log)
@@ -6342,6 +6350,7 @@ func _record_dialogue_choice(choice: Dictionary, choice_index: int) -> void:
 	var base_text := str(choice.get("text", _tr("선택", "Choose")))
 	if not _read_only_replay:
 		base_text = YEAR_FOUR.choice_text(_current, choice_index, YEAR_TWO.choice_text(str(_current.get("id")), choice_index, base_text))
+		base_text = YEAR_FIVE.quoted_choice(_current, choice_index, base_text)
 	var visible_text := _fmt(_moral_perception_text(
 		choice.get("text_if_moral", {}), base_text))
 	_append_dialogue_log_entry({
@@ -10185,6 +10194,7 @@ func _show_choices():
 		var base_text := str(ch.get("text", _tr("선택", "Choose")))
 		if not _read_only_replay:
 			base_text = YEAR_FOUR.choice_text(_current, i, YEAR_TWO.choice_text(str(_current.get("id")), i, base_text))
+			base_text = YEAR_FIVE.quoted_choice(_current, i, base_text)
 		var perceived_text: String = _moral_perception_text(ch.get("text_if_moral", {}), base_text)
 		var hold_seconds := 0.0 if _read_only_replay \
 			else _hold_choice_seconds(str(_current.get("id", "")), i)
@@ -10845,7 +10855,7 @@ func _on_choice(idx: int):
 					"_restore_serialized_snapshot_exact",
 					chapter5_finale_choice_snapshot)
 			return
-		if current_event_id in [YEAR_TWO.LOSS, YEAR_TWO.JANUARY] or current_event_id in YEAR_FOUR.BOTTOM:
+		if current_event_id in [YEAR_TWO.LOSS, YEAR_TWO.JANUARY, YEAR_FIVE.WEDDING, YEAR_FIVE.OFFER] or current_event_id in YEAR_FOUR.BOTTOM:
 			result = _fmt(_decision_result(current_event_id, idx, str(choice.get("result_text", ""))))
 		if record_offer:
 			GameState.event_log.back()["offered_decision"] = offered_decision

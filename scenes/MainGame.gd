@@ -22642,6 +22642,9 @@ func _ending_build_people_page() -> void:
 		outbound_card.set_meta(
 			"ending_finale_outbound_coda", str(outbound_coda.get("kind", "")))
 		page.add_child(outbound_card)
+	var sent := YEAR_FIVE.final_message()
+	if not sent.is_empty():
+		page.add_child(_ending_epilogue_card(sent))
 	_ending_cast_epilogue(page, _ending_id, true)
 	_ending_add_navigation(page, _tr("자세히", "Details"), _ending_show_page.bind(3), true)
 
@@ -22764,9 +22767,12 @@ func _gamble_ending_display(ending: Dictionary) -> Dictionary:
 	shown.erase("description_if_known")
 	return shown
 
+const YEAR_FIVE := preload("res://systems/YearFiveChoices.gd")
+
 func _resolved_ending_description(ending: Dictionary) -> String:
 	var ending_desc := str(ending.get("description", ""))
 	var ending_know = ending.get("description_if_known", null)
+	var jiyeon := YEAR_FIVE.jiyeon_status()
 	# empty_house also closes a run whose Father is alive but unreconciled
 	# (GameState finish_run). Its variants all remember his death, so a living
 	# Father keeps the base text, which never kills him.
@@ -22784,12 +22790,24 @@ func _resolved_ending_description(ending: Dictionary) -> String:
 						GameState.flags, false) \
 					and str(ending.get("id", "")) != "empty_house":
 				continue
-			if str(flag_id) == "jiyeon_romance_started" \
-					and GameState.flags.get("jiyeon_left", false):
+			if (str(flag_id) == "jiyeon_romance_started" and jiyeon != "together") or (str(flag_id) == "jiyeon_left" and jiyeon != "left"):
 				continue
 			if GameState.flags.get(str(flag_id), false):
-				return str(ending_know[flag_id])
+				if ending.get("id") == "ordinary_life" and str(flag_id) == "jiyeon_left":
+					# The original variant guessed who she married after leaving.
+					# Continue with Minjun's own life from the base ending.
+					return _ordinary_jiyeon_opening(ending_desc, "left_first")
+				ending_desc = str(ending_know[flag_id])
+				break
+	if ending.get("id") == "ordinary_life" and jiyeon == "together" and not GameState.flags.get("daeun_divorced", false):
+		return _ordinary_jiyeon_opening(ending_desc, "together_first")
 	return ending_desc
+
+
+func _ordinary_jiyeon_opening(prose: String, key: String) -> String:
+	var first_break := prose.find("\n\n")
+	return YEAR_FIVE.line(key) + (prose.substr(first_break) if first_break >= 0 else "")
+
 
 func _should_show_drawer_truth() -> bool:
 	var flags := GameState.flags
@@ -23291,11 +23309,7 @@ func _build_time_ledger_card(record_title: String, grade: String, is_demo: bool)
 	var money_color: Color = _moral_gray_accent(Color("#858d98"), palette, 0.02)
 	var people_color: Color = _moral_gray_accent(Color("#dce5ee"), palette, 0.04)
 	# 일반 결산은 달력이 넘어간 뒤 열리지만 보호 종막은 W240 안에서 닫힌다.
-	var record_turn: int = mini(int(GameState.turn), GameState.DEMO_TURN_LIMIT) \
-		if is_demo else mini(maxi(0, int(GameState.turn) - 1), GameState.RUN_TURN_LIMIT)
-	if not is_demo and GameState.turn == GameState.RUN_TURN_LIMIT \
-			and GameState.chapter5_finale_ending_consumed():
-		record_turn = GameState.RUN_TURN_LIMIT
+	var record_turn := _ending_weeks_lived(is_demo)
 	var money_only_weeks: int = GameState.money_only_weeks_total
 	var human_only_weeks: int = GameState.human_only_weeks_total
 	var both_weeks: int = GameState.both_axes_weeks_total
@@ -23664,7 +23678,10 @@ func _ending_cast_epilogue(parent: Control, ending_id: String, compact: bool = f
 
 	# 한지연 — 세계가 다른 사람과 어디까지 갔는가
 	var js := GameState.get_cast_stage("jiyeon")
-	if GameState.flags.get("jiyeon_romance_started", false):
+	var jiyeon := YEAR_FIVE.jiyeon_status()
+	if jiyeon in ["left", "apart"]:
+		lines.append(YEAR_FIVE.line(jiyeon))
+	elif jiyeon == "together":
 		if bad:
 			lines.append(_tr("다 무너진 날에도 한지연은 떠나지 않았다. 「처음부터 돈 보고 만난 거 아니잖아.」", "Even the day everything collapsed, Jiyeon didn't leave. \"I never came for the money in the first place.\""))
 		else:
@@ -23875,6 +23892,10 @@ func _ending_next_run_hints(parent: Control):
 		parent.add_child(_wrap_label(str(hints[i]), 12, "#5a7090"))
 
 ## 마지막 장에는 계산된 순위나 확률 대신 실제 출발점과 살아낸 시간만 남긴다.
+func _ending_weeks_lived(is_demo := false) -> int:
+	return clampi(int(GameState.turn), 0, GameState.DEMO_TURN_LIMIT if is_demo else GameState.RUN_TURN_LIMIT)
+
+
 func _ending_record_observation() -> String:
 	return _tr(
 		"서울에 들고 온 50만원과 지난 5년의 선택이 이 마지막 장에 함께 남았다.",
@@ -23906,7 +23927,7 @@ func _ending_stat_grid(parent: Control):
 			str(nights_metric.get("accent", "#9aa1b3"))],
 		[_tr("나이", "Age"), _tr("%d세", "%d") % GameState.age, "#aab3c5"],
 		[_tr("살아낸 시간", "Time Lived"),
-			_tr("%d주", "%d weeks") % GameState.turn, "#5a6075"],
+			_tr("%d주", "%d weeks") % _ending_weeks_lived(), "#5a6075"],
 	]
 	var grid = GridContainer.new()
 	grid.columns = 2

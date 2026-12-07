@@ -1,0 +1,296 @@
+{
+  "cash_gift": {
+    "ko": "예단 {cost}을 내 돈으로 낸다",
+    "en": "Pay {cost} for the wedding gifts from savings",
+    "ja": "結納品代{cost}を手持ちで払う",
+    "zh-CN": "用存款付{cost}礼金",
+    "zh-TW": "用存款付{cost}禮金"
+  },
+  "fund_gift": {
+    "ko": "예단 {cost} · 부족한 {gap}은 {bank}에서 빌린다",
+    "en": "Pay {cost} for gifts · borrow {gap} ({bank})",
+    "ja": "結納品代{cost} · 不足分{gap}を借りる（{bank}）",
+    "zh-CN": "礼金{cost} · 向{bank}借差额{gap}",
+    "zh-TW": "禮金{cost} · 向{bank}借差額{gap}"
+  },
+  "gift_debt": {
+    "ko": "예단 값 {cost}이 나갔다. 통장에 남은 돈은 {cash}. 민준은 {bank} 대출 내역을 다시 열었다. 이번에 빌린 {gap}에는 다음 달부터 이자가 붙는다.",
+    "en": "The gifts cost {cost}. Cash left, {cash}. He opened the {bank} statement again. Next month he would owe interest on the {gap} he had just borrowed.",
+    "ja": "結納品に{cost}を払い、残高は{cash}。もう一度{bank}の明細を開いた。今回借りた{gap}には来月から利息がつく。",
+    "zh-CN": "礼金付了{cost}，余额{cash}。他又打开{bank}的借款明细。刚借的{gap}，下个月就要付利息了。",
+    "zh-TW": "禮金付了{cost}，餘額{cash}。他又打開{bank}的借款明細。剛借的{gap}，下個月就要付利息了。"
+  },
+  "gift_paid": {
+    "ko": "예단 값 {cost}이 빠지고 통장에 {cash}이 남았다. 민준은 영수증을 접어 양복 안주머니에 넣고 식장으로 돌아갔다.",
+    "en": "The gifts cost {cost}, leaving {cash} in his account. He folded the receipt into his suit pocket and went back inside.",
+    "ja": "結納品に{cost}を払い、残高は{cash}。領収書を畳んで上着の内ポケットに入れ、式場に戻った。",
+    "zh-CN": "礼金付了{cost}，账户里还剩{cash}。他把收据折好放进西装内袋，回到婚宴厅。",
+    "zh-TW": "禮金付了{cost}，帳戶裡還剩{cash}。他把收據摺好放進西裝內袋，回到婚宴廳。"
+  },
+  "offer": {
+    "ko": "계약금 {stake}을 건다 · 실패하면 {loss} 손실",
+    "en": "Put down {stake} · lose {loss} if it falls through",
+    "ja": "申込金{stake}を出す · 失敗時の損失{loss}",
+    "zh-CN": "投入定金{stake} · 失败损失{loss}",
+    "zh-TW": "投入訂金{stake} · 失敗損失{loss}"
+  },
+  "gain": {
+    "ko": "분양 정산 · 순이익 {delta} / 남은 현금 {cash}",
+    "en": "Settlement · profit {delta} / cash left {cash}",
+    "ja": "分譲精算 · 純利益{delta}／残高{cash}",
+    "zh-CN": "结算 · 净赚{delta}／现金余额{cash}",
+    "zh-TW": "結算 · 淨賺{delta}／現金餘額{cash}"
+  },
+  "loss": {
+    "ko": "분양 정산 · 손실 {delta} / 남은 현금 {cash}",
+    "en": "Settlement · loss {delta} / cash left {cash}",
+    "ja": "分譲精算 · 損失{delta}／残高{cash}",
+    "zh-CN": "结算 · 损失{delta}／现金余额{cash}",
+    "zh-TW": "結算 · 損失{delta}／現金餘額{cash}"
+  },
+  "desk_cap": {
+    "ko": "상철이 큰 금액으로 뽑아 온 신청서 위에 지연이 어젯밤 대각선을 그은 종이를 얹었다. 두 장에서 마지막으로 일치하는 줄에 손가락을 댔다.",
+    "en": "He laid the sheet Jiyeon had crossed out over Sangchul’s larger application. His finger stopped at the last line the two still shared.",
+    "ja": "サンチョルが持ってきた大口の申請書に、昨夜ジヨンが斜線を引いた紙を重ねた。最後に一致する行に指を置いた。",
+    "zh-CN": "他把Jiyeon昨晚划过斜线的纸盖在Sangchul那张大额申请表上，手指停在两张纸最后相符的一行。",
+    "zh-TW": "他把Jiyeon昨晚劃過斜線的紙蓋在Sangchul那張大額申請表上，手指停在兩張紙最後相符的一行。"
+  },
+  "desk_review": {
+    "ko": "민서의 검토표에 네모 세 개가 비어 있었다. 창구로 보낼 봉투에는 아직 아무것도 넣지 않았다.",
+    "en": "Three boxes on Minseo’s review sheet were empty. The envelope for the filing desk was still empty too.",
+    "ja": "ミンソの確認表には空欄が三つ。窓口に出す封筒には、まだ何も入れなかった。",
+    "zh-CN": "Minseo的审核表上还空着三格。他把送往窗口的信封敞着，什么也没装。",
+    "zh-TW": "Minseo的審核表上還空著三格。他把送往窗口的信封敞著，什麼也沒裝。"
+  },
+  "desk_copies": {
+    "ko": "책상에 있던 종이를 펼쳤다. 지연 원본과 민서 검토본에는 표지가 있었다. 상철의 동일본 자리에는 폐기 표시 한 줄뿐이었다.",
+    "en": "He spread out the papers. Jiyeon’s original and Minseo’s review copy each had a cover. In place of Sangchul’s duplicate there was a single disposal entry.",
+    "ja": "ジヨンの原本とミンソの確認用控えには表紙がある。サンチョルの写しの場所には廃棄の記載だけが残っていた。",
+    "zh-CN": "Jiyeon的原件和Minseo的审核本都还有封面。Sangchul副本的位置只剩下一行销毁记录。",
+    "zh-TW": "Jiyeon的原件和Minseo的審核本都還有封面。Sangchul副本的位置只剩下一行銷毀紀錄。"
+  },
+  "file_cap": {
+    "ko": "지연이 그은 선까지만 신청서를 다시 쓴다 · 3억 원",
+    "en": "Redraw the application up to Jiyeon’s line · 300 million won",
+    "ja": "ジヨンが引いた線までで申請書を作り直す · 3億ウォン",
+    "zh-CN": "照Jiyeon划的线重填申请 · 3亿韩元",
+    "zh-TW": "照Jiyeon劃的線重填申請 · 3億韓元"
+  },
+  "file_review": {
+    "ko": "오늘 접수를 미루고 검토표를 민서에게 돌려준다",
+    "en": "Hold the filing and return the sheet to Minseo",
+    "ja": "今日は提出せず、確認表をミンソに返す",
+    "zh-CN": "今天暂不提交，把审核表还给Minseo",
+    "zh-TW": "今天暫不提交，把審核表還給Minseo"
+  },
+  "file_copies": {
+    "ko": "남은 두 부의 쪽번호를 맞춰 대조표를 만든다",
+    "en": "Match the two surviving copies page by page",
+    "ja": "残った二部のページを照合し、対照表を作る",
+    "zh-CN": "逐页核对留下的两份文件，做一张对照表",
+    "zh-TW": "逐頁核對留下的兩份文件，做一張對照表"
+  },
+  "filed_cap": {
+    "ko": "신청서의 큰 숫자를 지우고 지연이 자필로 쓴 한도를 옮겼다. 낮춘 금액 옆에만 접수용 꼬리표를 붙였다.",
+    "en": "He erased the larger figure and copied the limit in Jiyeon’s hand. Only the smaller amount got a filing tab.",
+    "ja": "大きな数字を消し、ジヨンが書いた上限を転記した。提出用の付箋を貼ったのは低い額の方だけだった。",
+    "zh-CN": "他擦掉大数目，抄下Jiyeon亲手写的上限。只有小的那笔贴上了提交标签。",
+    "zh-TW": "他擦掉大數目，抄下Jiyeon親手寫的上限。只有小的那筆貼上了提交標籤。"
+  },
+  "filed_review": {
+    "ko": "접수용 봉투를 서랍에 넣었다. 민서는 세 칸을 다 읽고 나면 직접 창구에 가져가겠다며 검토표를 챙겼다.",
+    "en": "He put the filing envelope away. Minseo took the sheet. She would bring it to the desk herself once she’d read all three clauses.",
+    "ja": "封筒を引き出しに戻した。ミンソは三項目を読み終えたら自分で窓口に持っていくと言って、確認表を持ち帰った。",
+    "zh-CN": "他把信封收进抽屉。Minseo拿走了审核表，说三条看完后会亲自带到窗口。",
+    "zh-TW": "他把信封收進抽屜。Minseo拿走了審核表，說三條看完後會親自帶到窗口。"
+  },
+  "filed_copies": {
+    "ko": "첫 장과 마지막 장의 번호를 둘씩 적고 두 부를 봉했다. 폐기한 사본의 서명 칸에는 짧은 빗금을 쳤다.",
+    "en": "He paired the first and last page numbers and sealed the two copies. He crossed out the signature line for the destroyed copy.",
+    "ja": "最初と最後のページ番号を二部ずつ書き留め、封をした。廃棄した写しの署名欄には斜線を引いた。",
+    "zh-CN": "他把首页和末页的页码成对记下，封好两份文件，在已销毁副本的签名栏上划了斜线。",
+    "zh-TW": "他把首頁和末頁的頁碼成對記下，封好兩份文件，在已銷毀副本的簽名欄上劃了斜線。"
+  },
+  "window_cap": {
+    "ko": "창구 직원이 큰 금액의 신청서를 먼저 내밀었다. 지연이 접수용 꼬리표를 가리켰다. 낮춰 쓴 신청서는 그 아래에 있었다.",
+    "en": "The clerk held out the larger application first. Jiyeon pointed to the filing tab on the smaller one beneath it.",
+    "ja": "窓口が先に出したのは大口の申請書だった。ジヨンはその下の、低い額に貼った付箋を指した。",
+    "zh-CN": "柜员先递出了金额大的申请表。Jiyeon指了指下面那张小额申请上的标签。",
+    "zh-TW": "行員先遞出了金額大的申請表。Jiyeon指了指下面那張小額申請上的標籤。"
+  },
+  "window_review": {
+    "ko": "창구 앞에서 민서가 검토표를 내밀었다. 지난번 비어 있던 세 칸마다 읽은 시각이 적혀 있었다. 지연의 서명란은 아직 비어 있었다.",
+    "en": "At the desk Minseo held out the review sheet. The three blank boxes now had times beside them. Jiyeon’s signature line was still empty.",
+    "ja": "窓口でミンソが確認表を差し出した。空いていた三つの欄には読んだ時刻がある。ジヨンの署名欄はまだ空白だった。",
+    "zh-CN": "Minseo在窗口递出审核表。之前空着的三格都写上了读完的时间，Jiyeon的签名栏仍空着。",
+    "zh-TW": "Minseo在窗口遞出審核表。之前空著的三格都寫上了讀完的時間，Jiyeon的簽名欄仍空著。"
+  },
+  "window_copies": {
+    "ko": "창구에서 세 부를 요구했다. 지연이 봉투에서 두 부를 꺼냈다. 세 번째 사본이 사라진 자리까지 대조표에 적혀 있었다.",
+    "en": "The desk asked for three copies. Jiyeon took two from the envelope. The comparison sheet accounted for the missing third.",
+    "ja": "窓口は三部を求めた。ジヨンが封筒から出したのは二部。三部目の廃棄も対照表に記録してある。",
+    "zh-CN": "窗口要求交三份。Jiyeon从信封里取出两份，对照表上记着第三份的去向。",
+    "zh-TW": "窗口要求交三份。Jiyeon從信封裡取出兩份，對照表上記著第三份的去向。"
+  },
+  "apply_cap": {
+    "ko": "낮춰 쓴 신청서로만 접수한다 · 3억 원",
+    "en": "File only the reduced application · 300 million won",
+    "ja": "減額した申請書だけを出す · 3億ウォン",
+    "zh-CN": "只提交降低额度的申请 · 3亿韩元",
+    "zh-TW": "只提交降低額度的申請 · 3億韓元"
+  },
+  "apply_review": {
+    "ko": "민서가 채운 세 칸을 지연과 확인한 뒤 제한 동의를 낸다",
+    "en": "Check all three review entries with Jiyeon, then file her limited consent",
+    "ja": "ミンソの三項目をジヨンと確かめ、限定同意を提出する",
+    "zh-CN": "与Jiyeon核对三项审核记录，再提交有限同意书",
+    "zh-TW": "與Jiyeon核對三項審核紀錄，再提交有限同意書"
+  },
+  "apply_copies": {
+    "ko": "남은 두 부를 직접 대조해 제한 동의를 접수한다",
+    "en": "Verify the two surviving copies and file the limited consent",
+    "ja": "残った二部を照合して限定同意を提出する",
+    "zh-CN": "核对剩余两份后提交有限同意书",
+    "zh-TW": "核對剩餘兩份後提交有限同意書"
+  },
+  "applied_cap": {
+    "ko": "직원이 높은 금액의 접수 칸을 닫았다. 접수 번호는 지연이 그은 선 아래 한 건에만 찍혔다.",
+    "en": "The clerk closed the larger application. Only the amount beneath Jiyeon’s line received a filing number.",
+    "ja": "大口の受付欄が閉じた。受付番号が付いたのはジヨンの線の内側の一件だけだった。",
+    "zh-CN": "柜员关闭了高额申请。只有Jiyeon划线以内的那一笔拿到了受理编号。",
+    "zh-TW": "行員關閉了高額申請。只有Jiyeon劃線以內的那一筆拿到了受理編號。"
+  },
+  "applied_review": {
+    "ko": "세 시각을 다 읽은 지연이 자기 문장 아래에 서명했다. 담당자는 민서가 적은 마지막 시각 뒤로 접수 시각을 찍었다.",
+    "en": "Jiyeon read all three times before signing under her own words. The filing stamp came after Minseo’s last entry.",
+    "ja": "三つの時刻を読み終えてからジヨンが自分の文の下に署名した。受付印の時刻はミンソの最後の記入より後だった。",
+    "zh-CN": "Jiyeon读完三个时间，才在自己的条款下签字。窗口盖下的受理时间晚于Minseo的最后一笔。",
+    "zh-TW": "Jiyeon讀完三個時間，才在自己的條款下簽字。窗口蓋下的受理時間晚於Minseo的最後一筆。"
+  },
+  "applied_copies": {
+    "ko": "담당자는 두 부의 첫 장과 끝 장을 대조표에 맞췄다. 폐기된 상철 사본 칸을 건너뛰고 지연 원본에 접수 도장을 찍었다.",
+    "en": "The clerk matched the first and last pages of both copies. He skipped the entry for Sangchul’s destroyed copy and stamped Jiyeon’s original.",
+    "ja": "担当者は二部の最初と最後のページを照合し、廃棄した写しの欄を飛ばしてジヨンの原本に受付印を押した。",
+    "zh-CN": "柜员核对了两份文件的首页和末页，跳过Sangchul已销毁的副本，在Jiyeon的原件上盖了章。",
+    "zh-TW": "行員核對了兩份文件的首頁和末頁，跳過Sangchul已銷毀的副本，在Jiyeon的原件上蓋了章。"
+  },
+  "old_counter": {
+    "ko": "자기 명의로 냈던 반대안 접수증은 따로 펼쳤다. 거기 찍힌 상한을 지연 앞으로 옮겨 쓰지는 않았다.",
+    "en": "He unfolded the receipt for his own counteroffer separately. Its cap belonged to him; he didn’t copy it under Jiyeon’s name.",
+    "ja": "自分名義の対案の控えは別に広げた。その上限をジヨンの名の下には写さなかった。",
+    "zh-CN": "他把自己反提案的回执单独摊开。那份上限留在他自己名下。",
+    "zh-TW": "他把自己反提案的回執單獨攤開。那份上限留在他自己名下。"
+  },
+  "old_annex": {
+    "ko": "예전에 중개소에 확인하고 따로 받기로 한 지분 목록, 그 빈 별지를 꺼냈다. 이번에도 보증금과 지분을 두 줄로 나눴다.",
+    "en": "He took out the blank annex he had requested after checking with the listing office. Again, he kept the shares and the deposit on separate lines.",
+    "ja": "以前仲介店に確認して求めた持分一覧の別紙を出した。今回も保証金と持分を二行に分けた。",
+    "zh-CN": "他拿出当初向中介核实后索要的空白附页。这回也把股份和押金分成两行。",
+    "zh-TW": "他拿出當初向中介核實後索要的空白附頁。這回也把股份和押金分成兩行。"
+  },
+  "left_first": {
+    "ko": "강남은 못 갔다. 지연과 마지막으로 마주 앉았던 날, 민준은 바꾸겠다는 말을 끝내 하지 않았다. 둘이 살던 방 창문을 이제는 혼자 닫는다.",
+    "en": "He never made it to Gangnam. The last time he sat across from Jiyeon, he couldn’t promise to change. Now he shuts the window of the room they shared by himself.",
+    "ja": "江南には届かなかった。最後に向かい合った日、変わるとは言えなかった。二人で暮らした部屋の窓を、今は一人で閉める。",
+    "zh-CN": "他没能去成江南。最后一次和Jiyeon面对面，他没能说出自己会改。曾经两个人住的房间，如今由他一个人关窗。",
+    "zh-TW": "他沒能去成江南。最後一次和Jiyeon面對面，他沒能說出自己會改。曾經兩個人住的房間，如今由他一個人關窗。"
+  },
+  "left": {
+    "ko": "지연과 마지막으로 주고받은 말은 아직 기억한다. 그 뒤 지연이 어디서 어떻게 지내는지는 모른다.",
+    "en": "He remembers the last words they exchanged. He doesn’t know where Jiyeon lives now.",
+    "ja": "ジヨンと最後に交わした言葉は覚えている。その後どこで暮らしているかは知らない。",
+    "zh-CN": "他记得和Jiyeon最后说过的话。至于她后来在哪里生活，他不知道。",
+    "zh-TW": "他記得和Jiyeon最後說過的話。至於她後來在哪裡生活，他不知道。"
+  },
+  "apart": {
+    "ko": "마지막으로 인사를 건넨 뒤, 민준은 지연에게 다시 만나자는 말을 보내지 않았다.",
+    "en": "After their goodbye, he never wrote to ask Jiyeon to meet again.",
+    "ja": "最後の挨拶を交わしてから、ジヨンにまた会おうとは送らなかった。",
+    "zh-CN": "道别后，他没有再给Jiyeon发消息约她见面。",
+    "zh-TW": "道別後，他沒有再給Jiyeon發訊息約她見面。"
+  },
+  "together_first": {
+    "ko": "강남은 못 갔다. 민준이 창문을 닫으려는데 지연이 손을 뻗었다. “조금만 더 열어 두자.” 민준은 손을 놓았다.",
+    "en": "Gangnam was still out of reach. As he went to shut the window, Jiyeon put out a hand. “Leave it open a little longer.” He let go.",
+    "ja": "江南には届かなかった。窓を閉めようとするとジヨンが手を伸ばした。「もう少し開けとこう」。手を離した。",
+    "zh-CN": "他没能去成江南。正要关窗，Jiyeon伸出手。“再开一会儿吧。”他松了手。",
+    "zh-TW": "他沒能去成江南。正要關窗，Jiyeon伸出手。「再開一會兒吧。」他鬆了手。"
+  },
+  "meal": {
+    "ko": "보낸 편지함 맨 위에는 다음 주에 밥 한 끼 할 날을 묻는 말이 남았다. 날짜 칸은 아직 비어 있다.",
+    "en": "At the top of his sent messages was his invitation to eat next week. The date was still open.",
+    "ja": "送信欄の一番上には来週食事をしようという誘いが残った。日付はまだ空いている。",
+    "zh-CN": "已发消息的第一条还在问下周哪天一起吃饭。日期仍空着。",
+    "zh-TW": "已傳訊息的第一條還在問下週哪天一起吃飯。日期仍空著。"
+  },
+  "sorry": {
+    "ko": "보낸 문장을 다시 읽었다. 사과 뒤에는 변명도, 답을 재촉하는 물음표도 없었다.",
+    "en": "He reread the message he’d sent. After the apology there was no excuse, no question pressing for a reply.",
+    "ja": "送った文を読み返した。謝罪のあとには、言い訳も返事を急かす疑問符もなかった。",
+    "zh-CN": "他重读了发出的消息。道歉后没有辩解，也没有催人回复的问号。",
+    "zh-TW": "他重讀了發出的訊息。道歉後沒有辯解，也沒有催人回覆的問號。"
+  },
+  "eight": {
+    "ko": "알람 목록 맨 위에 ‘여덟 시, 내가 먼저 연락’이 남았다. 민준은 소리가 켜져 있는지 확인했다.",
+    "en": "At the top of his alarms was “Eight. I’ll call first.” He checked that the sound was on.",
+    "ja": "アラームの一番上に「八時、自分から連絡」。音が出る設定か確かめた。",
+    "zh-CN": "闹钟列表顶上写着“八点，我先联系”。他确认了铃声开着。",
+    "zh-TW": "鬧鐘列表頂上寫著「八點，我先聯絡」。他確認了鈴聲開著。"
+  },
+  "visited": {
+    "ko": "전화기 너머로 아버지가 기침을 했다. 창원 병실에 갔던 날의 침대 곁이 문득 떠올랐다.",
+    "en": "His father coughed down the line. For a moment he was back beside the bed in Changwon.",
+    "ja": "受話器の向こうで父が咳をした。昌原で立ったベッドの脇がふと浮かんだ。",
+    "zh-CN": "电话里父亲咳了一声。他想起在昌原病房站过的床边。",
+    "zh-TW": "電話裡父親咳了一聲。他想起在昌原病房站過的床邊。"
+  },
+  "deferred": {
+    "ko": "아버지 번호가 떴다. 병동 연락을 미뤄 둔 날처럼 화면이 꺼지게 두지는 않았다.",
+    "en": "His father’s number lit up. This time he didn’t let the screen go dark as he had the day he put off calling the ward.",
+    "ja": "父の番号が光った。病棟への連絡を先送りした日と違い、今日は画面が消える前に出た。",
+    "zh-CN": "父亲的号码亮了。这一次，他没有像推迟联系病房那天一样等到屏幕暗下去。",
+    "zh-TW": "父親的號碼亮了。這一次，他沒有像推遲聯絡病房那天一樣等到螢幕暗下去。"
+  },
+  "lender_bank": {
+    "ko": "은행",
+    "en": "bank loan",
+    "ja": "銀行",
+    "zh-CN": "银行",
+    "zh-TW": "銀行"
+  },
+  "lender_second": {
+    "ko": "제2금융권",
+    "en": "non-bank loan",
+    "ja": "ノンバンク",
+    "zh-CN": "非银行金融机构",
+    "zh-TW": "非銀行金融機構"
+  },
+  "unfunded": {
+    "ko": "예단 값은 {cost}. 부족한 {gap}을 빌려줄 곳은 없었다.",
+    "en": "The gifts cost {cost}. Neither lender could cover the {gap} shortfall.",
+    "ja": "結納品代は{cost}。不足分の{gap}を借りられる先はなかった。",
+    "zh-CN": "礼金要{cost}。没有机构能贷出所缺的{gap}。",
+    "zh-TW": "禮金要{cost}。沒有機構能貸出所缺的{gap}。"
+  },
+  "old_window_cap": {
+    "ko": "창구에 신청서와 지연의 원본을 함께 펼쳤다. 신청서에는 지연이 자필로 그은 선보다 큰 금액이 찍혀 있었다.",
+    "en": "He opened the application beside Jiyeon’s original. The printed amount exceeded the limit she had written.",
+    "ja": "窓口で申請書と原本を並べた。印刷された額はジヨンが書いた上限を超えていた。",
+    "zh-CN": "他把申请表和Jiyeon的原件并排放好。表上的数额超过了她亲笔写的上限。",
+    "zh-TW": "他把申請表和Jiyeon的原件並排放好。表上的數額超過了她親筆寫的上限。"
+  },
+  "old_window_review": {
+    "ko": "민서가 창구로 검토표를 가져왔다. 세 조항의 확인 시각을 하나씩 짚었다. 지연의 서명은 아직이었다.",
+    "en": "Minseo brought her sheet to the desk and pointed out the review time for each clause. Jiyeon had yet to sign.",
+    "ja": "ミンソが窓口に確認表を持ってきて、三項目の確認時刻を順に指した。ジヨンの署名はまだだった。",
+    "zh-CN": "Minseo把审核表带到窗口，逐一指出三项条款的审核时间。Jiyeon还没签字。",
+    "zh-TW": "Minseo把審核表帶到窗口，逐一指出三項條款的審核時間。Jiyeon還沒簽字。"
+  },
+  "old_window_copies": {
+    "ko": "담당자가 사본 수를 물었다. 지연은 자기 원본과 민서 검토본, 그리고 클립에 끼워 둔 대조표를 펼쳤다.",
+    "en": "The clerk asked how many copies remained. Jiyeon unfolded her original, Minseo’s review copy and the comparison sheet from the clip.",
+    "ja": "窓口で部数を聞かれ、ジヨンは原本とミンソの確認用控え、それにクリップに挟んだ対照表を広げた。",
+    "zh-CN": "柜员问还剩几份。Jiyeon摊开了原件、Minseo的审核本，还有夹在一起的对照表。",
+    "zh-TW": "行員問還剩幾份。Jiyeon攤開了原件、Minseo的審核本，還有夾在一起的對照表。"
+  }
+}

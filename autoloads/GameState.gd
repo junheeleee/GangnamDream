@@ -2375,6 +2375,11 @@ func choice_available(event: Variant, choice: Variant) -> bool:
 	if DataRegistry.is_archived_property_execution(event_id) or (_r3_story_event(event_id) and not chapter5_finale_ingress_available(event_id)):
 		return false
 	var authored: Dictionary = choice
+	if event_id == YEAR_FIVE.WEDDING and int(authored.get("effects", {}).get("money", 0)) < 0:
+		var quote := YEAR_FIVE.wedding_quote(authored)
+		return quote.gap == 0 or quote.product != ""
+	if event_id == YEAR_FIVE.APPLY and event.choices.find(choice) == 2 and YEAR_FIVE.filed_condition() in ["cap", "review"]:
+		return false
 	if event_id in YEAR_FOUR.BOTTOM and "chose_deeper" in authored.get("flags", []):
 		return YEAR_FOUR.stake(authored) > 0
 	if event_id == YEAR_TWO.LOSS and (choice.has("market_sell") or choice.has("market_buy")):
@@ -2481,6 +2486,20 @@ func apply_choice(event, authored_choice) -> bool:
 		else:
 			choice.effects.money = -YEAR_FOUR.stake(authored_choice)
 	var cash_before_choice: float = money
+	var id := str(event.get("id", ""))
+	var payment := {}
+	if id in [YEAR_FIVE.WEDDING, YEAR_FIVE.OFFER, YEAR_FIVE.FILE, YEAR_FIVE.APPLY]:
+		choice = choice.duplicate(true)
+		choice.text = YEAR_FIVE.quoted_choice(event, receipt_choice_index, choice.text)
+		if id == YEAR_FIVE.FILE or id == YEAR_FIVE.APPLY:
+			choice.result_text = YEAR_FIVE.result(id, receipt_choice_index, choice.result_text)
+		elif receipt_choice_index == 0:
+			if id == YEAR_FIVE.WEDDING:
+				payment = YEAR_FIVE.wedding_quote(choice)
+				if payment.gap > 0 and not borrow(payment.product, payment.gap):
+					return false
+			else:
+				payment["stake"] = opportunity_stake(choice.opportunity)
 	if event.get("id") == "story_startup_bank_offer" and receipt_choice_index == 0:
 		if not borrow("bank", STARTUP_BANK_PRINCIPAL):
 			return false
@@ -2611,6 +2630,10 @@ func apply_choice(event, authored_choice) -> bool:
 	if event.get("id") in YEAR_FOUR.BOTTOM and receipt_choice_index == 2:
 		wager_receipt = {"stake": int(-cash_paid), "remaining": int(money)}
 		choice.result_text = YEAR_FOUR.wager_result(wager_receipt.stake, wager_receipt.remaining)
+	if not payment.is_empty():
+		payment["cash"] = int(money)
+		payment["delta"] = int(money - cash_before_choice)
+		choice.result_text = YEAR_FIVE.payment_text(id, choice.result_text, payment)
 	var event_entry := {
 		"turn": turn,
 		"event_id": event.get("id", ""),
@@ -2618,6 +2641,10 @@ func apply_choice(event, authored_choice) -> bool:
 		"choice": format_event_text(str(choice.get("text", ""))),
 		"result": format_event_text(str(choice.get("result_text", ""))),
 	}
+	if not payment.is_empty():
+		event_entry["year_five_payment"] = payment
+	if id == YEAR_FIVE.FILE and YEAR_FIVE.condition() != "":
+		event_entry["filed_condition"] = YEAR_FIVE.condition()
 	if not wager_receipt.is_empty():
 		event_entry["wager"] = wager_receipt
 	if not contract_terms.is_empty():
@@ -2874,6 +2901,7 @@ func apply_relationship_effect(effect):
 ##   "market_buy":  {"asset_id": "kospi_etf", "amount": 200000}
 ##                  or {"asset_id": ..., "cash_ratio": 0.3, "min": 35000, "max": 5000000}
 ## A buy never spends more than the cash on hand; an unaffordable one is skipped.
+const YEAR_FIVE := preload("res://systems/YearFiveChoices.gd")
 const YEAR_FOUR := preload("res://systems/YearFourChoices.gd")
 const YEAR_TWO := preload("res://systems/YearTwoChoices.gd")
 const INVESTMENT_SYSTEM_SCRIPT := "res://systems/InvestmentSystem.gd"
