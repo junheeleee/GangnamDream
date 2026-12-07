@@ -1,11 +1,13 @@
 # WORK_LOG.md — 강남드림 작업 기록
 
 - [첫해 일감·편의점](queue_archive/ORDER-841-FIRST-YEAR-AGENCY.md#일감과-편의점)
-- [2년 차 약속·주문](queue_archive/ORDER-841-YEARS-1-5-CONTINUITY.md#두-번째-해의-약속과-주문)
+- [2~4년 차 약속·주문과 협상](queue_archive/ORDER-841-YEARS-1-5-CONTINUITY.md)
 
 - [12.07.9 금요일 두 약속·증권 앱·카페와 납품 회고](queue_archive/ORDER-841-FIRST-YEAR-AGENCY.md#금요일의-두-약속과-증권-앱-첫-방문).
 
 ## 2026-12-07
+
+- [1년 데모](queue_active/ORDER-843.md)에서 저장한 8주 장면과 48주 결산을 본편에서 재개했다.
 
 - [48주 선택과 생활](queue_archive/ORDER-841-FIRST-YEAR-AGENCY.md). 달걀 심부름, 첫 급여의 매수 확인, 경마 관람과 베팅의 재방문, 각설탕과 납품 계단의 연말 회고를 원본 저장 네 개로 대조했다. macOS 2026.12.07.8.
 
