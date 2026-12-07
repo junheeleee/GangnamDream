@@ -215,5 +215,9 @@
     "ja": "ハン・ジヨン",
     "zh-CN": "Han Jiyeon",
     "zh-TW": "Han Jiyeon"
-  }
+  },
+  "decision.seoul_busan": {"ko": "서울 → 부산", "en": "Seoul → Busan", "ja": "ソウル → 釜山", "zh-CN": "首尔 → 釜山", "zh-TW": "首爾 → 釜山"},
+  "decision.one_way": {"ko": "편도 승차권", "en": "One-way ticket", "ja": "片道乗車券", "zh-CN": "单程车票", "zh-TW": "單程車票"},
+  "decision.voice_call": {"ko": "음성 통화 중", "en": "Voice call connected", "ja": "音声通話中", "zh-CN": "语音通话中", "zh-TW": "語音通話中"},
+  "decision.key_district": {"ko": "서울 강남구", "en": "Gangnam-gu, Seoul", "ja": "ソウル 江南区", "zh-CN": "首尔 江南区", "zh-TW": "首爾 江南區"}
 }

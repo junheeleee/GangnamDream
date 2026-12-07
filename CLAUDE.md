@@ -12,7 +12,7 @@
 | 상품 정의 | **"나는 민준이다. 눈앞의 사람·돈·몸 사이에서 실제로 무엇을 할지 고르고, 흐른 시간 속에서 그 대가를 산다."** 240주를 카드 목록이 아니라 한 편의 소설·영화처럼 인과·장면·연기·전환·여운으로 겪는다. 플레이어를 구경꾼으로 부르거나 숨은 도덕 점수를 설명하지 않는다. |
 | 현재 범위 | 1턴=1주, 240주·60개월(5년). 출시 데모는 M01~M12 본편을 공유하고 W48 끝 카드 뒤 종료한다. 옛 RC 빌드는 보존한다. 본편은 M01~M60 전체의 장면·선택·회수·정점 상승을 한 작품으로 관리한다. 저장 호환 AP 데이터·엔진 삭제 GO는 아니다. |
 | 품질 게이트 | 기존 출시 조건에 [이야기·사람/도박/투자 세 갈래](docs/DECISIONS.md#2026-11-15-정식판-세-갈래-필수--사용자-결정)와 [시스템 기준](docs/SYSTEMS_DESIGN.md) 추가. 12월 목표 철회, 새 날짜는 사용자. |
-| 최근 검증 | [연속 대표 플레이](docs/queue_active/ORDER-731.md): 31.3 slot1 W192c1 P2 정상 Load → W200 결과 보존 수리 → 31.4 같은 런 M60 엔딩 3쪽과 크레디트. 사람 플레이 승인과는 별도. |
+| 최근 검증 | [1~5년 차](docs/queue_archive/ORDER-841-YEARS-1-5-CONTINUITY.md). 첫해 18판·5언어 복원, 본편 6경로 240주 전후 비교. [731 연속 대표 기록](docs/queue_active/ORDER-731.md). 사람 플레이 판정은 별도. |
 | 바로 다음 | [844](docs/queue_active/ORDER-844.md) 본편 토대: 레인 통합(PR #64) → 사다리 1·2칸 → 부동산 실행 → 843 RC → 장별 손조작. |
 | 최근 수리 | [한빛](docs/queue_archive/ORDER-844-HANBIT.md) · [첫해 RC](docs/DEMO_FIXLOG.md) · [담보 매수](docs/queue_active/ORDER-835.md) · [자유 매매·도박](docs/queue_active/ORDER-839.md) |
 | 열려 있는 사람 게이트 | [`human_gates.json`](docs/human_gates.json)의 공개 GO1·역사 OPEN45와 [`agent_review_decisions.json`](docs/agent_review_decisions.json)의 내부 판정을 보존한다. OPEN45 전부 닫기는 현재 출시 조건이 아니다. 사람 1명 2~3시간 플레이·최종 출시 판정은 사용자이며 아직 발급하지 않았다. |

@@ -3821,6 +3821,16 @@
         "portrait_role": "remote"
       }
     },
+    "arc_jiyeon_year5_return": {
+      "presentation": {
+        "channel": "message",
+        "state": "received",
+        "scene_location": "current_housing",
+        "remote_location": "busan_realestate_office",
+        "remote_actor": "jiyeon",
+        "portrait_role": "none"
+      }
+    },
     "arc_jiyeon_narrow_room_1": {
       "presentation": {
         "channel": "in_person",

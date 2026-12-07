@@ -2,6 +2,7 @@ extends RefCounted
 
 const FLOW := preload("res://systems/FullStoryFlow.gd")
 const DAEUN_WARMTH := "callback_daeun_supportive_warmth"
+const DAEUN_REGULAR := "arc_daeun_02_regular"
 const DAEUN := "arc_y1_daeun_second_crossing"
 const JIYEON := "arc_y1_jiyeon_second_crossing"
 const PASS := "year_one_pass_invitation"
@@ -29,6 +30,24 @@ const LABELS := {
 	"work": ["직장", "Work"],
 	"close": ["닫기", "Close"],
 }
+
+static func with_investment_advice(id: String, choice: int, source: String) -> String:
+	if id == "arc_paycheck_reality" and choice == 1:
+		if GameState.flags.get("investment_lesson_1", false):
+			return line("lesson") + "\n\n" + source
+		if GameState.flags.get("arc_invest_guidance_seen", false) and not GameState.flags.get("invest_self_directed", false):
+			return line("save_first") + "\n\n" + source
+	return source
+
+static func with_busan_memory(id: String, source: String) -> String:
+	if id != "arc_daeun_year5_apart":
+		return source
+	var choice := int(choice_receipt("arc_daeun_year3_apart").get("choice_index", -1))
+	var paragraphs := source.split("\n\n")
+	if choice not in [0, 1] or paragraphs.size() < 3:
+		return source
+	paragraphs[1] = line("busan_heart" if choice == 0 else "busan_closed")
+	return "\n\n".join(paragraphs)
 
 static func label(key: String) -> String:
 	if key == "skip_all":
@@ -113,34 +132,38 @@ static func october_return() -> String:
 			continue
 		var destination := ""
 		match str(record.get("event_id")):
-			"arc_daeun_02_regular":
+			DAEUN_REGULAR:
 				destination = DAEUN_WARMTH
 			"arc_y1_jiyeon_relationship_reentry":
 				destination = "arc_y1_jiyeon_last_table"
 		if not destination.is_empty() and not read(destination):
 			return destination
-	var visit := _choice_read(FRIDAY)
+	var visit := choice_receipt(FRIDAY)
 	if visit.get("choice_index") == 0 and not read("arc_y1_jiyeon_last_table"):
 		return "arc_y1_jiyeon_last_table"
 	return ""
 
 # The old photo and cast record survive saves from before the weekly receipts.
-static func _choice_read(id: String) -> Dictionary:
+static func choice_receipt(id: String) -> Dictionary:
 	for rows in FLOW.snapshot().get("read_receipts", {}).values():
 		for row in rows:
 			if row.get("event_id") == id:
 				return row
+	# Earlier saves can have the event log but no per-week read receipt.
+	for row in GameState.event_log:
+		if row.get("event_id") == id:
+			return row
 	return {}
 
 
 static func appointment_week() -> int:
-	return int(_choice_read(JIYEON).get("turn", -10)) + 1
+	return int(choice_receipt(JIYEON).get("turn", -10)) + 1
 
 static func dinner_booked() -> bool:
-	return _choice_read(JIYEON).get("choice_index") == 2
+	return choice_receipt(JIYEON).get("choice_index") == 2
 
 static func _warm_reunion() -> bool:
-	var first := _choice_read(REUNION)
+	var first := choice_receipt(REUNION)
 	if not first.is_empty():
 		return first.get("choice_index") == 0
 	return GameState.cast_has_met("jaehyuk") and GameState.has_item("artifact_jaehyuk_photo") and not GameState.cast_has_flag("jaehyuk", "kept_distance")
@@ -149,13 +172,13 @@ static func _warm_reunion() -> bool:
 static func photo_due(week: int) -> bool:
 	if week < 33 or week > 44 or not _warm_reunion() or read(PHOTO):
 		return false
-	return week >= int(_choice_read(REUNION).get("turn", 0)) + 3
+	return week >= int(choice_receipt(REUNION).get("turn", 0)) + 3
 
 
 static func _office_visit_available() -> bool:
 	if GameState.flags.get("jaehyuk_office_invited", false):
 		return true
-	var photo := _choice_read(PHOTO)
+	var photo := choice_receipt(PHOTO)
 	if not photo.is_empty():
 		return photo.get("choice_index") == 0
 	# A player resuming beyond the photo week can still initiate the visit.
@@ -177,8 +200,8 @@ static func options(root: String) -> Dictionary:
 				choices[FRIDAY] = "jiyeon"
 				choices[PASS] = "close"
 		REENTRY:
-			if read("arc_daeun_01_meet") and not read("arc_daeun_02_regular"):
-				choices["arc_daeun_02_regular"] = "daeun"
+			if read("arc_daeun_01_meet") and not read(DAEUN_REGULAR):
+				choices[DAEUN_REGULAR] = "daeun"
 			if shared_number() and not read(FRIDAY):
 				choices[FRIDAY if read(JIYEON) else JIYEON] = "jiyeon"
 			if GameState.housing != "gosiwon" and read("arc_housing_new_life") and read("arc_hyunsu_night_talk"):

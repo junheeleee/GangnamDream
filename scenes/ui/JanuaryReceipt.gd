@@ -16,13 +16,24 @@ var cash_causes: Dictionary = {}
 var holdings: Array[String] = []
 var holdings_button: Button
 var month_number: int = 1
+var closing_turn := 0
+var calendar_year := 0
+var home_surface := ""
+const HOMES := preload("res://content/meta/hands_on_locations.json")
+
+func _desk_art() -> String:
+	if closing_turn > 48:
+		var notebooks: Dictionary = HOMES.data.home_surfaces.notebook
+		if notebooks.has(home_surface):
+			return ImageRegistry.notebook_art_for_year(notebooks[home_surface], ceili(float(closing_turn) / 48.0))
+	return ImageRegistry.get_background("v2_first_bill_desk_closeup")
 
 func _ready() -> void:
 	name = "JanuaryReceipt"
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	mouse_filter = MOUSE_FILTER_STOP
 	var desk := TextureRect.new()
-	desk.texture = ImageRegistry.load_texture(ImageRegistry.get_background("v2_first_bill_desk_closeup"))
+	desk.texture = ImageRegistry.load_texture(_desk_art())
 	desk.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	desk.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	desk.mouse_filter = MOUSE_FILTER_IGNORE
@@ -51,6 +62,8 @@ func _ready() -> void:
 	add_child(column)
 	var title := Label.new()
 	title.text = _month_title(clampi(month_number, 1, 12))
+	if closing_turn > 48:
+		title.text = "%d  ·  %s" % [calendar_year, title.text]
 	title.add_theme_font_override("font", FontKit.ui_bold())
 	title.add_theme_font_size_override("font_size", 32)
 	column.add_child(title)
@@ -58,7 +71,7 @@ func _ready() -> void:
 	caption.text = LocaleManager.ui("월세 메모가 영수증 밑으로 밀려 나와 있었다.", "The rent note poked out from under the receipts.")
 	caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	caption.add_theme_font_size_override("font_size", 20)
-	caption.visible = month_number == 1
+	caption.visible = month_number == 1 and closing_turn <= 48
 	if not salary_milestone.is_empty():
 		caption.name = "ReceiptSalary"
 		caption.visible = true

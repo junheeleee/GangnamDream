@@ -65,7 +65,7 @@ func _next_page() -> void:
 	else:
 		passage.text = pages[page_index]
 
-func present_close(texture_path: String, title: String, missed: String) -> void:
+func present_close(texture_path: String, title: String, missed: String, year: int = 1) -> void:
 	set_meta("year_close", true)
 	present(missed, "", false)
 	advance.hide()
@@ -78,9 +78,9 @@ func present_close(texture_path: String, title: String, missed: String) -> void:
 	image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	if not texture_path.is_empty():
 		image.texture = ImageRegistry.load_texture(texture_path)
-	var memory := GameState.get_year_scene_selection(1)
+	var memory := GameState.get_year_scene_selection(year)
 	var memory_title := ""
-	for choice: Dictionary in GameState.build_year_scene_choices(1):
+	for choice: Dictionary in GameState.build_year_scene_choices(year):
 		if choice.year_scene.scene_id == memory:
 			memory_title = str(choice.text)
 			break
@@ -94,6 +94,13 @@ func present_close(texture_path: String, title: String, missed: String) -> void:
 	caption.add_theme_color_override("font_outline_color", Color.BLACK)
 	var reduced := bool(SaveManager.get_setting("reduce_motion", SaveManager.get_setting("reduced_motion", false)))
 	await get_tree().create_timer(2.15).timeout
+	if year > 1:
+		# Keep the selected image until the player is ready. No new call or receipt.
+		pages = PackedStringArray([memory_title])
+		passage.text = memory_title
+		advance.show()
+		_arm_advance()
+		return
 	if not reduced:
 		var fade := create_tween().set_parallel(true)
 		fade.tween_property(image, "modulate:a", 0.0, 0.60)

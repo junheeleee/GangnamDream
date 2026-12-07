@@ -265,15 +265,15 @@
     "ending_ids_sha256": "3c26984721dc1ee6a18d472b854b30578982f43632d05a3d004ad99cb247c118",
     "ending_content_sha256": "94784d44dcab10943183368ddbdf84bb1d8d5656fc296f75379bdf93119357ea",
     "active_art_assets": 333,
-    "source_raster_assets": 460,
-    "packaged_raster_assets": 452,
-    "registry_external_source_raster_assets": 127,
-    "registry_external_packaged_raster_assets": 119,
+    "source_raster_assets": 461,
+    "packaged_raster_assets": 453,
+    "registry_external_source_raster_assets": 128,
+    "registry_external_packaged_raster_assets": 120,
     "source_only_gdignored_raster_assets": 8,
-    "registry_external_raster_paths_sha256": "f8e0e9ca1ef8779ee26bc180814b64bd9b49f21944324137cb2340e9656d2e85",
-    "registry_external_raster_content_sha256": "d4f5e8bb149475a637cd5f7bb30a4859e41799e0fa8b0238714c456b05b5b55e",
-    "registry_external_packaged_paths_sha256": "0339da0306987f322d36d48503aa8ab878f5eecf4726e6a69360ed3844aab232",
-    "registry_external_packaged_content_sha256": "864a22d816c5f2ee0bd1f63cd8838d6a77235df9bc55c50ab8c21f18c5160172",
+    "registry_external_raster_paths_sha256": "f72364f72aa629a46234df66644732fd4510a5c70664da8fa27e8595b30253d2",
+    "registry_external_raster_content_sha256": "dbcb5ef1531fa4360ef5bcb91f8cfe44222942fcc8abc7d64de2b06df0bbf3b0",
+    "registry_external_packaged_paths_sha256": "d030b5c82380e4ad39d0418581bc12d48ce759a57354ecce14f8e17ea5630a84",
+    "registry_external_packaged_content_sha256": "6a91a2fd345b074270051928aefcded29d9c6810310913bd0c66b0f8e06ad38f",
     "source_only_gdignored_paths_sha256": "f53a4433d398f59a1f71b77af81a840587083f9eca7a7d89ba4d6b1e46dfb2a4",
     "audio_source_assets": 156
   },
@@ -482,7 +482,8 @@
         "packaged": true,
         "review": "지연이 39주에 보낸 빈 카페 의자 사진. 게임용으로 생성한 원화를 답장 화면에서 확인했다.",
         "paths": [
-          "assets/interaction/jiyeon_chair.jpg"
+          "assets/interaction/jiyeon_chair.jpg",
+          "assets/interaction/jiyeon_office_key.jpg"
         ]
       },
       {
@@ -749,7 +750,7 @@
         "categories": ["anxiety"], "tags": ["anxiety"],
         "tokens_ko": ["공포", "두려", "무서", "겁이", "협박", "위협", "불안", "공황", "악몽", "위독", "돌아가셨", "사망", "임종", "애도"],
         "tokens_en": ["terror", "afraid", "fear", "threat", "anxiety", "panic", "nightmare", "critically ill", "passed away", "death", "grief"],
-        "expected_event_count": 132, "expected_file_count": 49, "expected_ids_sha256": "21d67ef73f0edec8b3e3dee95539b727b65ad34f6f700306fe214000d5d264c7", "expected_content_sha256": "7cdfd5fd76c4d21cbca5dddc74d4f48543577bcf3184145a72b2e3c230c2ee6e"
+        "expected_event_count": 132, "expected_file_count": 49, "expected_ids_sha256": "21d67ef73f0edec8b3e3dee95539b727b65ad34f6f700306fe214000d5d264c7", "expected_content_sha256": "37717d7ba363c656bb5e9f8bebe8d9852380c26830847a24a7547cd00430a041"
       },
       "facts": [
         {
@@ -819,7 +820,7 @@
         "tokens_ko": ["대포통장", "보이스피싱", "사기", "횡령", "절도", "내부자거래", "폰지", "공범", "돈세탁", "검거"],
         "tokens_en": ["money mule", "voice phishing", "fraud", "embezz", "theft", "insider trading", "ponzi", "accomplice", "money laundering", "arrested"],
         "reviewed_search_noise_ids": ["arc_y4_family_partner_collision_jiyeon", "callback_tried_to_go_father_echo"],
-        "expected_event_count": 74, "expected_file_count": 41, "expected_ids_sha256": "7c435ee075a9716d6fda2b9ea26307224b2e7aedccbf003fdcd8743f62b7fd8d", "expected_content_sha256": "c39c8f4fb4874fa26b4e8b6fc848ba19ccfc9f9299ccfab4d8dfc2f0d7e63850"
+        "expected_event_count": 74, "expected_file_count": 41, "expected_ids_sha256": "7c435ee075a9716d6fda2b9ea26307224b2e7aedccbf003fdcd8743f62b7fd8d", "expected_content_sha256": "4251130b5d2ade3fd1071727f90067eebdf9f98b38f5c3ea2b383d4b5e774394"
       },
       "facts": [
         {
@@ -877,7 +878,7 @@
         "tokens_ko": ["소주", "맥주", "와인", "위스키", "막걸리", "술집", "술잔", "술자리", "술을", "취했", "숙취", "담배", "흡연", "마약", "수면제", "진통제", "처방약", "복용"],
         "tokens_en": ["soju", "beer", "wine", "whiskey", "drinking", "drunk", "hangover", "cigarette", "smoking", "narcotic", "sleeping pill", "painkiller", "prescription"],
         "reviewed_search_noise_ids": ["arc_36_body_signal", "arc_year3_close"],
-        "expected_event_count": 81, "expected_file_count": 38, "expected_ids_sha256": "67adea23f0055bb271aeca4ada1837bb4a2713f5c5a20f178cc7baadbd2819cb", "expected_content_sha256": "5e9b30558b4527e4190bf5964248666415ff3e6d8d02df105551967e7ccf3a2e"
+        "expected_event_count": 81, "expected_file_count": 38, "expected_ids_sha256": "67adea23f0055bb271aeca4ada1837bb4a2713f5c5a20f178cc7baadbd2819cb", "expected_content_sha256": "0c146bb321340bd4d80253592ae317c8382a6e373a8e71134025c71d036189f8"
       },
       "facts": [
         {

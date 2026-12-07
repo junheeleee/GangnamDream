@@ -6,14 +6,16 @@ const WHEEL := "sinchon_crash_impact_rain_dusk"
 const INSERT := preload("res://scenes/ui/FirstYearObjectInsert.gd")
 const PHONE := preload("res://scenes/ui/DecisionPhone.gd")
 
-static func _cuts() -> Dictionary:
-	var stored: Variant = GameState.flags.get(KEY)
+static func _cuts(year: int) -> Dictionary:
+	var by_year: Dictionary = GameState.flags.get("later_year_memory_cuts", {})
+	var stored: Variant = GameState.flags.get(KEY) if year == 1 else by_year.get(str(year))
 	return stored if stored is Dictionary else {}
 
 static func remember(id: String, texture: Texture2D, priority: int) -> void:
 	if texture == null or id.is_empty():
 		return
-	var cuts := _cuts()
+	var year := GameState.get_run_year_index()
+	var cuts := _cuts(year)
 	var old: Variant = cuts.get(id)
 	if old is Dictionary and int(old.get("priority", -1)) >= priority:
 		return
@@ -21,18 +23,23 @@ static func remember(id: String, texture: Texture2D, priority: int) -> void:
 	if not _valid_path(path):
 		return
 	cuts[id] = {"path": path, "priority": priority}
-	GameState.flags[KEY] = cuts
+	if year == 1:
+		GameState.flags[KEY] = cuts
+	else:
+		var by_year: Dictionary = GameState.flags.get("later_year_memory_cuts", {})
+		by_year[str(year)] = cuts
+		GameState.flags["later_year_memory_cuts"] = by_year
 
 static func _valid_path(path: String) -> bool:
 	if path != path.simplify_path() or path.get_extension() not in ["jpg", "png", "webp"]:
 		return false
-	return ImageRegistry.BACKGROUNDS.find_key(path) != null or ImageRegistry.CG.find_key(path) != null or path in [INSERT.TAG.resource_path, INSERT.CUPS.resource_path, PHONE.CHAIR.resource_path]
+	return ImageRegistry.BACKGROUNDS.find_key(path) != null or ImageRegistry.CG.find_key(path) != null or path in [INSERT.TAG.resource_path, INSERT.CUPS.resource_path, PHONE.CHAIR.resource_path, PHONE.OFFICE_KEY.resource_path]
 
-static func selected_path() -> String:
-	var id := GameState.get_year_scene_selection(1)
-	if id.is_empty() or id not in GameState.run_seen_scenes_by_year.get("1", []):
+static func selected_path(year: int = 1) -> String:
+	var id := GameState.get_year_scene_selection(year)
+	if id.is_empty() or id not in GameState.run_seen_scenes_by_year.get(str(year), []):
 		return ""
-	var cuts := _cuts()
+	var cuts := _cuts(year)
 	var stored: Variant = cuts.get(id)
 	var path := str(stored.get("path", "")) if stored is Dictionary else ""
 	if _valid_path(path) and ImageRegistry.has_texture(path):
@@ -48,7 +55,7 @@ static func selected_path() -> String:
 	var place := str(event.get("background", ""))
 	for i in range(GameState.event_log.size() - 1, -1, -1):
 		var row: Dictionary = GameState.event_log[i]
-		if row.get("event_id") != id:
+		if row.get("event_id") != id or ceili(float(row.get("turn", 0)) / 48.0) != year:
 			continue
 		var index := int(row.get("choice_index", -1))
 		var choices: Array = event.get("choices", [])

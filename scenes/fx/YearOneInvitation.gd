@@ -35,7 +35,7 @@ func present(root: String, options: Dictionary) -> void:
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title.text = FILM.label("calendar" if root == FILM.DOOR else "contacts")
 	if root == FILM.DAEUN:
-		title.text = FILM.line("dawn_outing")
+		title.text = LocaleManager.ui("새벽 외출", "Out before dawn")
 	header.add_child(title)
 	if root == FILM.DOOR:
 		UIStyle.override_font_size(title, "font_size", 22)
@@ -57,7 +57,9 @@ func present(root: String, options: Dictionary) -> void:
 		var button := Button.new()
 		button.text = FILM.label(options[id])
 		if (root == FILM.DAEUN and id == FILM.DAEUN) or (root == FILM.REENTRY and id == "arc_daeun_02_regular" and not GameState.flags.get("daeun_first_kind", false) and not FILM.read(FILM.DAEUN)):
-			button.text = FILM.line("visit_shop")
+			button.text = LocaleManager.ui("편의점에 들른다", "Stop by the convenience store")
+		if options[id] == "close":
+			button.text = FILM.line("stay_home" if root == FILM.DAEUN else "leave_phone")
 		if root == FILM.FRIDAY:
 			button.text = FILM.line("decline_friday" if id == FILM.PASS else "keep_friday")
 		button.custom_minimum_size.y = 52 if root == FILM.DOOR else 44

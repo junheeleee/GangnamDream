@@ -350,6 +350,7 @@ SINCHON_OFFER_AUDIO = {
     "suppress_human_ambience": True,
     "suppress_season_ambience": True,
     "paragraph_cues": {"1": [{"sfx": "traffic_pass", "volume_db": -10.0}]},
+    "result_paragraph_cues": {"1": {"3": [{"sfx": "phone_vibrate", "volume_db": -10}]}},
 }
 M23_PARENTS_EVENT = "arc_34_parents_visit"
 M23_PARENTS_CONCOURSE = "seoul_station_parents_concourse"
@@ -513,9 +514,18 @@ FRESH_OPENING_CHAIN = (
 )
 
 
+def unique_manifest_keys(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"{MANIFEST_PATH.name}: duplicate key {key!r}")
+        result[key] = value
+    return result
+
+
 def load_json(path: Path):
     with path.open(encoding="utf-8") as handle:
-        return json.load(handle)
+        return json.load(handle, object_pairs_hook=unique_manifest_keys if path == MANIFEST_PATH else None)
 
 
 def load_events() -> dict[str, dict]:

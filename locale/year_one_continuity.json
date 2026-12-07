@@ -48,20 +48,6 @@
     "zh-CN": "上次周五他没去。这次他主动问了时间。智妍挪开杯子：“今天想聊什么？”",
     "zh-TW": "上次週五他沒去。這次他主動問了時間。智妍挪開杯子：「今天想聊什麼？」"
   },
-  "visit_shop": {
-    "ko": "편의점에 들른다",
-    "en": "Stop by the convenience store",
-    "ja": "コンビニに寄る",
-    "zh-CN": "去趟便利店",
-    "zh-TW": "去趟便利商店"
-  },
-  "dawn_outing": {
-    "ko": "새벽 외출",
-    "en": "Out before dawn",
-    "ja": "夜明け前の外出",
-    "zh-CN": "凌晨出门",
-    "zh-TW": "凌晨出門"
-  },
   "keep_friday": {
     "ko": "금요일 약속에 간다",
     "en": "Meet her on Friday",
@@ -75,5 +61,33 @@
     "ja": "今週の金曜は難しいと返す",
     "zh-CN": "回她这周五去不了",
     "zh-TW": "回她這週五去不了"
+  },
+  "busan_heart": {
+    "ko": "초록불이 되자 맞은편 유리에 빨간 점이 겹쳐 보였다. 부산 예식장 사진에서 자기가 눌렀던 하트가 꼭 저만 했다. 그날 다은에게 보낸 건 그 작은 표시뿐이었다.",
+    "en": "When the light went green, a red dot still hung in the glass opposite. The heart he had tapped beneath the Busan wedding photo had been just that small. It was all he had sent Daeun that day.",
+    "ja": "信号が青になっても、向かいのガラスには赤い点が残っていた。釜山の式場の写真に押したハートもあれくらい小さかった。あの日ダウンに送ったのはそれだけだった。",
+    "zh-CN": "绿灯亮了，对面的玻璃上还映着个红点。他在釜山婚礼照片下按过的爱心，也不过这么大。那天他送给 Daeun 的就这么一点。",
+    "zh-TW": "綠燈亮了，對面的玻璃上還映著一個紅點。他在釜山婚禮照片下按過的愛心，也不過這麼大。那天他送給 Daeun 的就這麼一點。"
+  },
+  "busan_closed": {
+    "ko": "흰 드레스 자락이 스쳤다. 부산 예식장 사진을 본 날 휴대폰을 엎어 두던 손이 먼저 떠올랐다. 그 뒤로 어떤 사진이 올라왔는지 그는 몰랐다.",
+    "en": "A white hem flashed past. What came back first was his hand turning the phone face down after the Busan wedding photo. He had never seen what was posted next.",
+    "ja": "白い裾が目をかすめた。釜山の式場の写真を見て、携帯を伏せた自分の手を先に思い出した。そのあとどんな写真が載ったのかは知らない。",
+    "zh-CN": "一抹白裙从眼前掠过。他先想起看见釜山婚礼照片时，自己把手机扣过去的那只手。后来又发过什么照片，他不知道。",
+    "zh-TW": "一抹白裙從眼前掠過。他先想起看見釜山婚禮照片時，自己將手機翻面朝下的那隻手。後來又發過什麼照片，他不知道。"
+  },
+  "stay_home": {
+    "ko": "오늘은 집에 있는다",
+    "en": "Stay home today",
+    "ja": "今日は家にいる",
+    "zh-CN": "今天留在家里",
+    "zh-TW": "今天留在家裡"
+  },
+  "leave_phone": {
+    "ko": "오늘은 연락하지 않는다",
+    "en": "Leave the phone for today",
+    "ja": "今日は連絡しない",
+    "zh-CN": "今天不联系",
+    "zh-TW": "今天先不聯絡"
   }
 }

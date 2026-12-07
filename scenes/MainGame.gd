@@ -889,6 +889,8 @@ func _full_story_record_month_cash_closing(snap: Dictionary) -> void:
 		"monthly_income": income, "housing_expense": housing, "loan_interest": interest,
 		"other_cash": change - routine_cash - income + housing + interest,
 	}
+	var presented_home := GameState.get_presentation_home_background_id()
+	view["pending"]["home_surface"] = GameState.housing if presented_home.is_empty() else presented_home
 	if snap.has("salary_milestone"):
 		view["pending"]["salary_milestone"] = snap["salary_milestone"]
 		if snap["salary_milestone"]["kind"] != "full":
@@ -1072,7 +1074,8 @@ func _confirm_full_story_month_cash(closing_turn: int) -> void:
 	# Duplicate queued presses cannot enter another week or acknowledge again.
 	if not _full_story_cash_has_pending():
 		return
-	if closing_turn == 48:
+	var year := ceili(float(closing_turn) / 48.0)
+	if closing_turn == 48 or (closing_turn in [96, 144, 192] and not GameState.get_year_scene_selection(year).is_empty()):
 		if has_node("YearOneReading"):
 			return
 		modal_layer.hide()
@@ -1080,7 +1083,7 @@ func _confirm_full_story_month_cash(closing_turn: int) -> void:
 		add_child(card)
 		var title := LocaleManager.ui("1년차 끝", "End of year one")
 		var missed := LocaleManager.ui("알 수 없는 번호 · 부재중 전화 1통", "Unknown number · 1 missed call")
-		card.present_close(preload("res://systems/YearOneMemory.gd").selected_path(), title, missed)
+		card.present_close(preload("res://systems/YearOneMemory.gd").selected_path(year), title, missed, year)
 		SceneTransition.cover_card_exit()
 		SceneTransition.fade_in(true)
 		await card.finished
@@ -9201,6 +9204,7 @@ func _next_arc_id(
 		return "arc_opp_jiyeon_win" if f.get("jiyeon_deal_won", false) else "arc_opp_jiyeon_lose"
 	# ── 지연의 고백 — 제안 이후, (임상철 경고 이후 OR t>=70 자연 발견) ──
 	if t >= 56 and f.get("arc_jiyeon_offer_seen", false) \
+			and (YEAR_ONE_FILM.shared_number() or f.get("jiyeon_had_coffee", false) or f.get("jiyeon_honest", false)) \
 			and (f.get("arc_sangchul_jiyeon_reveal_seen", false) or t >= 70) \
 			and not f.get("arc_jiyeon_truth_seen", false):
 		if f.get("warned_about_jiyeon", false):
@@ -24177,6 +24181,10 @@ func _show_january_receipt(confirm: Button, snap: Dictionary, cash_lines: Dictio
 		old.queue_free()
 	var receipt := preload("res://scenes/ui/JanuaryReceipt.gd").new()
 	receipt.month_number = int(snap["month"])
+	receipt.closing_turn = closing_turn
+	receipt.calendar_year = int(snap["year"])
+	var home := GameState.get_presentation_home_background_id()
+	receipt.home_surface = str(snap.get("home_surface", GameState.housing if home.is_empty() else home))
 	receipt.salary_milestone = snap.get("salary_milestone", {})
 	var largest := 0.0
 	for title in cash_lines:

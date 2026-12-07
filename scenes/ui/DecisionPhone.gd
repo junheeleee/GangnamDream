@@ -3,6 +3,11 @@ extends Control
 const STRINGS := preload("res://locale/hands_on.json")
 const CHAIR := preload("res://assets/interaction/jiyeon_chair.jpg")
 const RENT_DESK := preload("res://assets/interaction/rent_offer_desk.jpg")
+const OFFICE_KEY := preload("res://assets/interaction/jiyeon_office_key.jpg")
+const TICKET := "arc_y3_jiyeon_departure"
+const CALL := "arc_jiyeon_year4_call"
+const KEY_PHOTO := "arc_jiyeon_year5_return"
+const REMOTE_OBJECTS := [TICKET, CALL, KEY_PHOTO]
 const TABLE := "arc_y1_jiyeon_last_table"
 const OFFER := "arc_temptation_01"
 const JOB_APP := "story_pressure"
@@ -136,3 +141,25 @@ func display(event_id: String, conflict: String, reply: String = "", answer: Str
 	_caption(phone, line("chair_invite"), "#f5eee0", Rect2(0.06, 0.72 if reading else 0.54, 0.88, 0.11), 22)
 	if not reading and not conflict.is_empty():
 		_caption(phone, conflict, "#d8bb91", Rect2(0.06, 0.65, 0.88, 0.075), 17)
+
+func display_remote(id: String) -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var phone := PhoneGlass.new()
+	add_child(phone)
+	_place(phone, 0.33, 0.055, 0.67, 0.59)
+	_caption(phone, line("contact"), "#eee5d4", Rect2(0.08, 0.07, 0.84, 0.16), 24)
+	if id == KEY_PHOTO:
+		var photo := TextureRect.new()
+		phone.add_child(photo)
+		_place(photo, 0.045, 0.26, 0.955, 0.77)
+		photo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		photo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		photo.texture = OFFICE_KEY
+		_caption(phone, line("key_district"), "#e4dfd0", Rect2(0.08, 0.78, 0.86, 0.14), 18)
+	elif id == TICKET:
+		var ticket := _paper(phone, "#d7d6cb", Rect2(0.055, 0.29, 0.89, 0.50), 3)
+		_caption(ticket, line("seoul_busan"), "#202425", Rect2(0.07, 0.08, 0.88, 0.51), 28)
+		_caption(ticket, line("one_way"), "#495050", Rect2(0.08, 0.60, 0.84, 0.30), 19)
+	else:
+		_caption(phone, line("voice_call"), "#bac9c7", Rect2(0.08, 0.39, 0.84, 0.25), 23)

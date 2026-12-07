@@ -1647,8 +1647,11 @@
       "suppress_music": true,
       "suppress_human_ambience": true,
       "suppress_season_ambience": true,
-      "paragraph_cues": {"1": [{"sfx": "traffic_pass", "volume_db": -10.0}]}
+      "paragraph_cues": {"1": [{"sfx": "traffic_pass", "volume_db": -10.0}]},
+      "result_paragraph_cues": {"1": {"3": [{"sfx": "phone_vibrate", "volume_db": -10}]}}
     },
+    "arc_jiyeon_year4_call": {"ambience": "current_housing", "suppress_music": true, "suppress_human_ambience": true, "paragraph_cues": {"0": [{"sfx": "phone_vibrate", "volume_db": -8}], "2": [{"sfx": "paper_handle", "volume_db": -16}]}},
+    "arc_jiyeon_year5_return": {"ambience": "current_housing", "suppress_music": true, "suppress_human_ambience": true, "paragraph_cues": {"0": [{"sfx": "phone_vibrate", "volume_db": -8}]}},
     "arc_jiyeon_03b_lunch": {"ambience": "cafe", "music": {"key": "jiyeon", "start_paragraph": 2}},
     "arc_34_doors_open": {"ambience": "office", "suppress_music": true},
     "arc_34_parents_visit": {
@@ -1944,7 +1947,7 @@
     "arc_35_path_cost": {"ambience": "current_housing", "music": {"key": "reckoning", "start_paragraph": 1}},
     "arc_35_habit_check": {"ambience": "current_housing", "suppress_music": true},
     "arc_jiyeon_year3": {"ambience": "current_housing", "music": {"key": "intimate", "start_paragraph": 2}},
-    "arc_y3_jiyeon_departure": {"ambience": "current_housing", "music": {"key": "wonder", "start_paragraph": 2}},
+    "arc_y3_jiyeon_departure": {"ambience": "current_housing", "music": {"key": "wonder", "start_paragraph": 2}, "paragraph_cues": {"0": [{"sfx": "phone_vibrate", "volume_db": -8}]}},
     "arc_jaehyuk_wait": {"ambience": "current_housing", "music": {"key": "reckoning", "start_paragraph": 2}},
     "arc_jaehyuk_hyunsu_warning": {"ambience": "apartment", "suppress_human_ambience": true, "suppress_season_ambience": true, "music": {"key": "reckoning", "start_paragraph": 3}},
     "arc_jaehyuk_04b_counter": {"ambience": "apartment", "suppress_human_ambience": true, "suppress_season_ambience": true, "music": {"key": "reckoning", "start_paragraph": 2}},

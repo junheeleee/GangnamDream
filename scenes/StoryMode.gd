@@ -3181,7 +3181,7 @@ func _restore_story_paragraph(context: Dictionary, result_phase: bool) -> void:
 		# It can't prove this one-shot was still ahead in the saved translation.
 		_w208_scan_consumed = true
 	_refresh_story_paragraph_presentation(source_paragraph_index)
-	if _current.get("id") == DECISION_PHONE.TABLE and not _pending_after_result and not _showing_choices:
+	if (_current.get("id") == DECISION_PHONE.TABLE or _current.get("id") in DECISION_PHONE.REMOTE_OBJECTS) and not _pending_after_result and not _showing_choices:
 		_present_decision_phone("", "", true)
 	_sync_ward_home_page()
 	_sync_dialogue_band_speaker()
@@ -3942,11 +3942,8 @@ func _w19_reunion_prose_pages(prose: String) -> Dictionary:
 const YEAR_ONE_CONTINUITY := preload("res://systems/YearOneFilm.gd")
 
 func _decision_result(id: String, idx: int, source: String) -> String:
-	if id == "arc_paycheck_reality" and idx == 1 and not _read_only_replay:
-		if GameState.flags.get("investment_lesson_1", false):
-			return YEAR_ONE_CONTINUITY.line("lesson") + "\n\n" + source
-		if GameState.flags.get("arc_invest_guidance_seen", false) and not GameState.flags.get("invest_self_directed", false):
-			return YEAR_ONE_CONTINUITY.line("save_first") + "\n\n" + source
+	if not _read_only_replay:
+		source = YEAR_ONE_CONTINUITY.with_investment_advice(id, idx, source)
 	if id == DECISION_PHONE.TABLE and not _read_only_replay:
 		var booked := not DECISION_PHONE.overlapping_evening().is_empty()
 		if idx == 1:
@@ -5818,7 +5815,7 @@ func _resolved_story_description(event: Dictionary) -> String:
 	var desc_raw: String = str(event.get("description", ""))
 	var event_id := str(event.get("id", ""))
 	if not _read_only_replay:
-		if event_id == "arc_daeun_02_regular" and not GameState.flags.get("daeun_first_kind", false) and not YEAR_ONE_CONTINUITY.read(YEAR_ONE_CONTINUITY.DAEUN):
+		if event_id == YEAR_ONE_CONTINUITY.DAEUN_REGULAR and not GameState.flags.get("daeun_first_kind", false) and not YEAR_ONE_CONTINUITY.read(YEAR_ONE_CONTINUITY.DAEUN):
 			return _fmt(YEAR_ONE_CONTINUITY.line("introduce") + "\n\n" + desc_raw)
 		if event_id == YEAR_ONE_CONTINUITY.FRIDAY:
 			if YEAR_ONE_CONTINUITY.passed(YEAR_ONE_CONTINUITY.FRIDAY):
@@ -5909,6 +5906,7 @@ func _resolved_story_description(event: Dictionary) -> String:
 		desc_raw = preload("res://systems/YearOneReadings.gd").with_departure(event_id, desc_raw)
 	if not _read_only_replay and FULL_STORY_FLOW.is_full_run():
 		desc_raw = DECISION_PHONE.scene_opening(event_id, desc_raw)
+		desc_raw = YEAR_ONE_CONTINUITY.with_busan_memory(event_id, desc_raw)
 	var desc := _fmt(_full_story_meeting_description(event_id, desc_raw))
 	# The schema does not store a current-run action echo. Gallery roots are
 	# authored without one, so a later run must not invent a new preface.
@@ -7840,7 +7838,7 @@ func _configure_portrait_presentation() -> void:
 	_portrait_frame.offset_right = _portrait_base_right()
 	_portrait_frame.offset_top = REMOTE_PORTRAIT_OFFSET_TOP if _portrait_remote_inset else PORTRAIT_OFFSET_TOP
 	_portrait_frame.offset_bottom = REMOTE_PORTRAIT_OFFSET_BOTTOM if _portrait_remote_inset else PORTRAIT_OFFSET_BOTTOM
-	if _portrait.stretch_mode == TextureRect.STRETCH_KEEP_ASPECT_CENTERED:
+	if not _portrait_remote_inset and _portrait.stretch_mode == TextureRect.STRETCH_KEEP_ASPECT_CENTERED:
 		# 768:1024 within 402px, anchored at the same lower edge as other portraits.
 		_portrait_frame.offset_top = PORTRAIT_OFFSET_BOTTOM - 536
 	_portrait_frame.scale = Vector2.ONE
@@ -8386,13 +8384,16 @@ func _present_decision_phone(reply := "", answer := "", reading := false) -> voi
 	var wallet := ""
 	if id in PORTFOLIO_HABITS and not _read_only_replay and GameState.turn in range(37, 41):
 		wallet = preload("res://scenes/TradingFloor.gd").october_wallet()
-	if wallet.is_empty() and id not in [DECISION_PHONE.TABLE, W4_TEMPTATION, _object_insert.QUESTION]:
+	if wallet.is_empty() and id not in [DECISION_PHONE.TABLE, W4_TEMPTATION, _object_insert.QUESTION] and id not in DECISION_PHONE.REMOTE_OBJECTS:
 		return
 	_clear_decision_phone()
 	_decision_phone = DECISION_PHONE.new()
 	_decision_phone.name = "DecisionPhone"
 	add_child(_decision_phone)
 	move_child(_decision_phone, _text_panel.get_index() if reading else _choice_box.get_index())
+	if id in DECISION_PHONE.REMOTE_OBJECTS:
+		_decision_phone.display_remote(id)
+		return
 	if id == _object_insert.QUESTION:
 		var lines := str(_paragraphs.back()).strip_edges().split("\n", false)
 		_decision_phone.display_question(lines[-1])
@@ -9550,12 +9551,14 @@ func _maybe_play_physical_cue(event_id: String) -> void:
 	var sound_id: String = str(contract.get("sfx", ""))
 	AudioManager.play(sound_id, float(contract.get("volume_db", -5.0)))
 
-func _remember_first_year_view() -> void:
-	if _read_only_replay or GameState.turn > 48 or not FULL_STORY_FLOW.is_full_run() or _is_chapter_card or not _pending_restore_context.is_empty():
+func _remember_run_view() -> void:
+	if _read_only_replay or not FULL_STORY_FLOW.is_full_run() or _is_chapter_card or not _pending_restore_context.is_empty():
 		return
 	var id := str(_current.get("id", ""))
 	if id == DECISION_PHONE.TABLE and is_instance_valid(_decision_phone) and not _pending_after_result and _story_source_paragraph_index(_para_index) > 0:
 		YEAR_MEMORY.remember(id, DECISION_PHONE.CHAIR, 4)
+	elif id == DECISION_PHONE.KEY_PHOTO and is_instance_valid(_decision_phone):
+		YEAR_MEMORY.remember(id, DECISION_PHONE.OFFICE_KEY, 4)
 	elif _object_insert.texture in [_object_insert.CUPS, _object_insert.TAG]:
 		YEAR_MEMORY.remember(id, _object_insert.texture, 4)
 	elif id == M03_JIYEON_CRASH and _event_background_id == M03_CRASH_IMPACT:
@@ -9565,9 +9568,9 @@ func _remember_first_year_view() -> void:
 		YEAR_MEMORY.remember(id, _bg_img.texture, priority)
 
 func _start_typing(full_text: String, live_advance: bool = false):
-	if _current.get("id") == DECISION_PHONE.TABLE and not _pending_after_result and not _showing_choices:
+	if (_current.get("id") == DECISION_PHONE.TABLE or _current.get("id") in DECISION_PHONE.REMOTE_OBJECTS) and not _pending_after_result and not _showing_choices:
 		_present_decision_phone("", "", true)
-	_remember_first_year_view()
+	_remember_run_view()
 	_sync_ward_home_page()
 	_sync_dialogue_band_speaker()
 	_sync_w125_cafe_nameplate()
@@ -10528,6 +10531,14 @@ func _choice_result_background_id(choice: Dictionary) -> String:
 	return ""
 
 func _apply_choice_result_visual(choice: Dictionary) -> void:
+	# The fifth-year curation can precede W240. Keep its own result surface.
+	if int(_current.get("year_scene_year", 0)) == 5 and FULL_STORY_FLOW.is_full_run():
+		var still := YEAR_MEMORY.selected_path(5)
+		if not still.is_empty():
+			_bg_img.texture = ImageRegistry.load_texture(still)
+			_set_living_background_blur(false)
+			_show_portrait("", true)
+			return
 	if is_instance_valid(_shuttle_window):
 		_shuttle_window.hide()
 	# This visit changes location within results, not upon selecting a button.
@@ -10801,7 +10812,7 @@ func _on_choice(idx: int):
 		c.queue_free()
 	_apply_choice_result_visual(choice)
 
-	if (int(_current.get("year_scene_year", 0)) == 1 or (current_event_id == DECISION_PHONE.JOB_APP and choices.size() == 1)) and FULL_STORY_FLOW.is_full_run() and not _read_only_replay:
+	if (int(_current.get("year_scene_year", 0)) in [1, 2, 3, 4] or (current_event_id == DECISION_PHONE.JOB_APP and choices.size() == 1)) and FULL_STORY_FLOW.is_full_run() and not _read_only_replay:
 		# The cut or single-action outcome already has a reading surface; the choice receipt still commits normally.
 		_after_result()
 	elif result != "":
