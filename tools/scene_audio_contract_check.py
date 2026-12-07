@@ -1517,7 +1517,9 @@ def main() -> int:
             or profiles.get(DAEUN_CONVENIENCE_INSIDE) != "convenience"
             or profiles.get(DAEUN_CONVENIENCE_OUTSIDE) != "intentional_silence"
             or any(cg_contracts.get(key) != {"ambience": "intentional_silence"} for key in DAEUN_QUIET_RESULT_CGS)
-            or not isinstance(daeun_choices, list) or len(daeun_choices) != 3
+            or not isinstance(daeun_choices, list) or len(daeun_choices) != 4
+            or daeun_choices[3].get("result_background") != DAEUN_CONVENIENCE_INSIDE
+            or any(key in daeun_choices[3] for key in ("result_cg", "result_ambience", "follow_up_event"))
             or any(not isinstance(choice, dict) or choice.get("result_cg") != key
                    or choice.get("result_cg_reveal_paragraph") != cut
                    for choice, key, cut in zip(daeun_choices, DAEUN_QUIET_RESULT_CGS, (1, 1, 2)))

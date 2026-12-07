@@ -59,10 +59,10 @@ def errors(after):
     for asset_id in portfolio:
         var holding: Dictionary = portfolio[asset_id]
         total += float(holding.get("quantity", 0.0)) * float(market_prices.get(asset_id, holding.get("avg_price", 0.0)))
-    return total - get_loan_total()
+    return total + R3_PROPERTY.asset_value(r3_property_settlement) - get_loan_total()
 """)
     if total != expected:
-        failures.append("cash plus marked holdings minus loans net-worth producer differs")
+        failures.append("cash plus marked holdings and property minus loans net-worth producer differs")
     for locale, path in UI.items():
         current = _loads(after[path])
         if not isinstance(current, dict) or current.get(KEY) != TARGETS[locale]:
@@ -99,7 +99,8 @@ def self_test(after, script, scene):
         ("total_now >= 2_000_000_000", "total_now >= 1_900_000_000"),
         ('flags["asset_2b_reached"] = true', 'flags["asset_2b_reached"] = false'),
         ("total += float", "total -= float"),
-        ("return total - get_loan_total()", "return total + get_loan_total()"),
+        ("return total + R3_PROPERTY.asset_value(r3_property_settlement)", "return total"),
+        ("return total + R3_PROPERTY.asset_value(r3_property_settlement) -", "return total + R3_PROPERTY.asset_value(r3_property_settlement) +"),
         (EN, OLD_EN),
     ):
         source = after[GAME].decode("utf-8")

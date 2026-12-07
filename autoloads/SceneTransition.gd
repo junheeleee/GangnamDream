@@ -231,6 +231,9 @@ func fade_in(black_cut: bool = false):
 	else:
 		_overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_tween = create_tween()
+	# A destination such as the brokerage pauses the story as soon as it opens.
+	# Its reveal must still finish and release the input cover.
+	_tween.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	_tween.tween_method(_set_transition_alpha, 1.0, 0.0, duration)
 	_tween.tween_callback(func():
 		_texture_layer.visible = false

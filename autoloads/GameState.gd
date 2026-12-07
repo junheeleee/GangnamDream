@@ -1210,11 +1210,17 @@ func get_year_scene_candidates(year_index: int, limit: int = 4) -> Array:
 		var title := str(event.get("title", "")).strip_edges()
 		if title.is_empty():
 			continue
+		var english_title := DataRegistry.english_event_title(scene_id, title)
+		if year_index == 1:
+			var keepsake := preload("res://systems/YearOneFilm.gd").keepsake_title(scene_id)
+			if not keepsake.is_empty():
+				title = keepsake.get(LocaleManager.language, keepsake.en)
+				english_title = keepsake.en
 		families[family] = true
 		rows.append({
 			"id": scene_id,
 			"title": title,
-			"title_en": DataRegistry.english_event_title(scene_id, title),
+			"title_en": english_title,
 			"score": _year_scene_score(event, order),
 			"order": order,
 		})
@@ -1231,12 +1237,28 @@ func get_year_scene_candidates(year_index: int, limit: int = 4) -> Array:
 		var visit := _year_one_calendar_memory(rows)
 		if not visit.is_empty() and not candidates.has(visit):
 			candidates[-1] = visit
+		if candidates.size() >= 3:
+			var activity_ids := ["race_first_visit"]
+			if flags.get("trading_board_opened", false) or flags.get("full_story_market_purchase_completed", false):
+				activity_ids.append_array(["habit_portfolio_check", "habit_portfolio_regular", "arc_ch1_invest_first_chart"])
+			for row: Dictionary in rows:
+				if row.id not in activity_ids:
+					continue
+				if not candidates.has(row):
+					var slot := candidates.size() - 1
+					if candidates[slot] == visit:
+						slot -= 1
+					candidates[slot] = row
+				break
 	return candidates
 
 
 func _year_one_calendar_memory(rows: Array) -> Dictionary:
 	var visits := ["arc_y1_sangchul_open_door", "arc_y1_jaehyuk_open_door", "arc_y1_current_route_open_door"]
 	var returns := ["arc_y1_jiyeon_last_table", "callback_daeun_supportive_warmth", "arc_y1_hyunsu_relationship_reentry", "arc_y1_jiyeon_relationship_reentry", "arc_daeun_02_regular", "arc_y1_jaehyuk_photo_reply"]
+	for row: Dictionary in rows:
+		if row.id == "arc_y1_jiyeon_last_table" and not preload("res://systems/YearOneFilm.gd").keepsake_title(row.id).is_empty():
+			return row
 	var latest: Dictionary = {}
 	for row: Dictionary in rows:
 		if row.id in visits:

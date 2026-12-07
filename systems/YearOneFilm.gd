@@ -31,6 +31,42 @@ const LABELS := {
 	"close": ["닫기", "Close"],
 }
 
+static func shop_regular_can_meet_mentor(week: int) -> bool:
+	if week not in [28, 32, 33, 34, 41, 42] or not read("arc_daeun_01_meet"):
+		return false
+	for row in GameState.event_log:
+		if int(row.get("turn", 0)) >= week - 1 and row.get("event_id") in ["arc_jaehyuk_01_reunion", "arc_jiyeon_01_crash", "arc_daeun_01_meet", "arc_sangchul_01_meet"]:
+			return false
+	return true
+
+static func race_return_text() -> String:
+	var flags: Dictionary = GameState.flags
+	if flags.get("racetrack_bet_settled", false):
+		return line("race_bet")
+	for visit in FLOW.snapshot().get("activity_receipts", {}).values():
+		if visit.get("activity_id") == "racetrack" and visit.get("status") == "closed" and int(visit.get("rounds", 0)) > 0:
+			return line("race_bet")
+	# Earlier saves kept each completed race on the horses' form cards.
+	for horse in flags.get("horse_world", {}).get("roster", []):
+		if not horse.get("history", []).is_empty():
+			return line("race_bet")
+	var first := choice_receipt("race_first_visit")
+	if int(first.get("choice_index", -1)) in [0, 2]:
+		return line("race_watch")
+	return ""
+
+static func first_broker_conversation(event_id: String, source: String) -> String:
+	if event_id != "arc_invest_guidance":
+		return source
+	var filled: bool = GameState.flags.get("full_story_market_purchase_completed", false)
+	if not filled and not GameState.flags.get("trading_board_opened", false):
+		return source
+	var paragraphs := source.split("\n\n")
+	return "\n\n".join(paragraphs.slice(0, 3)) + "\n\n" + line("advice_fill" if filled else "advice_quote")
+
+static func has_first_name() -> bool:
+	return GameState.flags.get("daeun_first_kind", false) or read(DAEUN)
+
 static func with_investment_advice(id: String, choice: int, source: String) -> String:
 	if id == "arc_paycheck_reality" and choice == 1:
 		if GameState.flags.get("investment_lesson_1", false):
@@ -133,6 +169,28 @@ static func first_meeting_due(person: String, week: int) -> bool:
 static func week_has_choice(week: int) -> bool:
 	var records: Array = FLOW.snapshot().get("read_receipts", {}).get(str(week), [])
 	return not records.is_empty()
+
+static func keepsake_title(id: String) -> Dictionary:
+	var key := ""
+	if id == DAEUN_REGULAR and choice_receipt(id).get("choice_index") == 3:
+		key = "eggs"
+	elif id == "arc_y1_jiyeon_last_table":
+		var cart := choice_receipt("callback_accepted_job_grind_echo")
+		var table := choice_receipt(id)
+		if cart.get("turn") == 37 and cart.get("choice_index") == 2 and table.get("turn") == 39:
+			if table.get("choice_index") == 0:
+				key = "sugar"
+			elif table.get("choice_index") == 1:
+				key = "missed_bus" if GameState.flags.get("casino_cart_missed_week", 0) == 39 else "handcart"
+	return LINES.data.get(key, {})
+
+static func dated_october_scene() -> String:
+	var phone := preload("res://scenes/ui/DecisionPhone.gd")
+	if GameState.turn == 37 and GameState.flags.get("accepted_job_grind", false) and phone.can_book_cart() and not read("callback_accepted_job_grind_echo"):
+		return "callback_accepted_job_grind_echo"
+	if not phone.overlapping_evening().is_empty() and not read("arc_y1_jiyeon_last_table"):
+		return "arc_y1_jiyeon_last_table"
+	return ""
 
 # Only fill a free October evening after the actual September outing.
 static func october_return() -> String:

@@ -117,5 +117,82 @@
     "ja": "先週は競馬公園駅でドアが開くとすぐに降りた。今日は出走表を見てからスマホを膝に置いた。駅まではまだ二つあった。",
     "zh-CN": "上周列车一到赛马公园站，他便下了车。今天他看了看出赛表，把手机放在膝头。离那一站还有两站。",
     "zh-TW": "上週列車一到賽馬公園站，他便下了車。今天他看了看出賽表，把手機放在膝上。離那一站還有兩站。"
+  },
+  "errand_intro": {
+    "ko": "직원이 목례했다. 이번에는 둘 사이에 계산대가 없었다.",
+    "en": "The clerk nodded. This time there was no counter between them.",
+    "ja": "店員が会釈した。今日は二人の間にレジがなかった。",
+    "zh-CN": "店员点了点头。这回两人之间没有收银台。",
+    "zh-TW": "店員點了點頭。這回兩人之間沒有收銀台。"
+  },
+  "broker": {
+    "ko": "증권 앱 열기",
+    "en": "Open brokerage app",
+    "ja": "証券アプリを開く",
+    "zh-CN": "打开证券软件",
+    "zh-TW": "打開證券 App"
+  },
+  "keep_cash": {
+    "ko": "통장에 둔다",
+    "en": "Leave it in my account",
+    "ja": "口座に残す",
+    "zh-CN": "留在账户里",
+    "zh-TW": "留在帳戶裡"
+  },
+  "race_watch": {
+    "ko": "지난번엔 관람대 난간에서 경주를 봤다. 이번엔 계단을 내려오니 매표 창구가 먼저 보였다.",
+    "en": "Last time he watched from the rail. From the foot of the stairs he could see the ticket window.",
+    "ja": "前回は観覧席の柵から見た。今日は階段を下りたところで先に券売窓口が目に入った。",
+    "zh-CN": "上次他在看台栏杆旁观赛。这次走下楼梯，先看见了售票窗口。",
+    "zh-TW": "上次他在看臺欄杆旁看比賽。這次走下樓梯，先看見了售票窗口。"
+  },
+  "race_bet": {
+    "ko": "출주표를 펴고 지난번 마권에 찍혔던 번호부터 찾았다.",
+    "en": "He unfolded the race card and looked for the number on his last ticket.",
+    "ja": "出走表を広げて、この前の馬券に印字されていた番号を探した。",
+    "zh-CN": "他摊开出赛表，先找上次马票上的号码。",
+    "zh-TW": "他攤開出賽表，先找上次馬票上的號碼。"
+  },
+  "advice_quote": {
+    "ko": "{name}은 휴대폰 화면을 돌려 놓았다. “시세는 가끔 봐요. 주문 내역은 비어 있고요.”\n\n상철이 안경을 썼다. “그럼 어디서 손이 멈췄어요?”",
+    "en": "{name} turned his phone around. “I check prices sometimes. My order list is empty.”\n\nSangchul put on his glasses. “Where did you stop?”",
+    "ja": "{name}はスマホを向けた。「相場は時々見ます。注文履歴は空です」\n\nサンチョルが眼鏡をかけた。「どこで手が止まりました？」",
+    "zh-CN": "{name}把手机转过去。“行情偶尔看看。订单还是空的。”\n\n尚哲戴上眼镜。“看到哪一步停下的？”",
+    "zh-TW": "{name}把手機轉過去。「行情偶爾看看。訂單還是空的。」\n\n尚哲戴上眼鏡。「看到哪一步停下來的？」"
+  },
+  "advice_fill": {
+    "ko": "“제 돈으로 사 본 적은 있어요.” {name}은 보유 잔고 대신 체결 내역을 열었다.\n\n상철이 잔을 옆으로 밀었다. “그날은 왜 그 가격에 샀어요?”",
+    "en": "“I’ve bought with my own money.” {name} opened his fills instead of his holdings.\n\nSangchul slid his cup aside. “Why that price that day?”",
+    "ja": "「自分のお金で買ったことはあります」{name}は残高ではなく約定履歴を開いた。\n\nサンチョルが湯飲みを脇へ寄せた。「あの日、なぜその値段で？」",
+    "zh-CN": "“我用自己的钱买过。”{name}点开的是成交记录。\n\n尚哲挪开茶杯。“那天为什么按这个价买？”",
+    "zh-TW": "「我用自己的錢買過。」{name}點開的是成交紀錄。\n\n尚哲挪開茶杯。「那天為什麼照這個價買？」"
+  },
+  "eggs": {
+    "ko": "달걀 여섯 개",
+    "en": "Half a dozen eggs",
+    "ja": "六個入りの卵",
+    "zh-CN": "六个鸡蛋",
+    "zh-TW": "六個雞蛋"
+  },
+  "sugar": {
+    "ko": "각설탕",
+    "en": "The sugar cube",
+    "ja": "角砂糖",
+    "zh-CN": "方糖",
+    "zh-TW": "方糖"
+  },
+  "handcart": {
+    "ko": "편의점 뒷문",
+    "en": "The back door of the shop",
+    "ja": "コンビニの裏口",
+    "zh-CN": "便利店后门",
+    "zh-TW": "便利商店後門"
+  },
+  "missed_bus": {
+    "ko": "돌아오는 버스",
+    "en": "The bus back",
+    "ja": "帰りのバス",
+    "zh-CN": "返程巴士",
+    "zh-TW": "回程巴士"
   }
 }

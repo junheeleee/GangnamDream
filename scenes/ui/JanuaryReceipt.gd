@@ -1,5 +1,6 @@
 extends Control
 
+signal broker_requested
 signal continued
 signal details_requested
 
@@ -8,6 +9,7 @@ signal details_requested
 
 var continue_button: Button
 var details_button: Button
+var offer_broker := false
 var salary_milestone: Dictionary = {}
 var net_worth_text := ""
 var cash_change := ""
@@ -129,7 +131,7 @@ func _ready() -> void:
 	row.add_theme_constant_override("separation", 16)
 	column.add_child(row)
 	continue_button = Button.new()
-	continue_button.text = LocaleManager.ui("계속", "Continue")
+	continue_button.text = preload("res://systems/YearOneFilm.gd").line("keep_cash") if offer_broker else LocaleManager.ui("계속", "Continue")
 	continue_button.custom_minimum_size = Vector2(176, 48)
 	continue_button.pressed.connect(func(): continued.emit())
 	row.add_child(continue_button)
@@ -143,6 +145,16 @@ func _ready() -> void:
 	holdings_button.text = LocaleManager.ui("투자 잔고", "Portfolio")
 	holdings_button.custom_minimum_size = Vector2(140, 48)
 	row.add_child(holdings_button)
+	if offer_broker:
+		var broker := Button.new()
+		broker.name = "OpenBrokerage"
+		broker.text = preload("res://systems/YearOneFilm.gd").line("broker")
+		broker.custom_minimum_size.y = 48
+		column.add_child(broker)
+		broker.pressed.connect(func(): broker_requested.emit())
+		for button in [continue_button, details_button, holdings_button]:
+			button.focus_neighbor_bottom = button.get_path_to(broker)
+		broker.focus_neighbor_top = broker.get_path_to(continue_button)
 	var account := _build_holdings_page()
 	add_child(account)
 	var back := account.find_child("AccountBack", true, false) as Button

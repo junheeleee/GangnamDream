@@ -31,7 +31,27 @@ var owns_pause := false
 var save_warning: Label
 var balance: Label
 
+var market_only := false
+
+static func venue_available(key: String) -> bool:
+	if key == "trading" or key == "back":
+		return true
+	if OS.is_debug_build() and OS.get_environment("FREE_ACTIVITY_CHECK") == "1" and OS.get_user_data_dir().get_file().begins_with("GangnamDream_StoryNameplateQA_"):
+		return GAMES.has(key)
+	var flags: Dictionary = GameState.flags
+	match key:
+		"race":
+			return flags.get("racetrack_visited", false) or not flags.get("horse_world", {}).is_empty()
+		"holdem":
+			var regulars: Dictionary = flags.get(preload("res://systems/HoldemRegulars.gd").STATE_FLAG, {})
+			return flags.get("holdem_visited", false) or not regulars.get("visits", {}).is_empty() or preload("res://systems/GambleSettlement.gd").sessions(flags, ["holdem"]) > 0
+		"casino":
+			return flags.get("jeongseon_first_visit", false) or flags.has("jeongseon_session_win") or flags.has("jeongseon_session_loss") or not preload("res://systems/YearOneFilm.gd").choice_receipt("arc_sangchul_casino_arrival").is_empty() or preload("res://systems/GambleSettlement.gd").sessions(flags, ["jeongseon_casino"]) > 0
+	return false
+
 static func menu_title() -> String:
+	if not (venue_available("race") or venue_available("holdem") or venue_available("casino")):
+		return preload("res://systems/YearOneFilm.gd").line("broker")
 	return LocaleManager.ui("투자 · 도박", "Investing & Gambling")
 
 
@@ -70,6 +90,8 @@ func _ready() -> void:
 		"back": LocaleManager.ui("돌아가기", "Back"),
 	}
 	for key in labels:
+		if not venue_available(key) or (market_only and key not in ["trading", "back"]):
+			continue
 		var button := Button.new()
 		button.name = key
 		button.text = labels[key]
@@ -84,10 +106,12 @@ func _ready() -> void:
 	save_warning.hide()
 	column.add_child(save_warning)
 	buttons.trading.grab_focus()
+	if market_only:
+		_visit("trading")
 
 
 func _visit(key: String) -> void:
-	if is_instance_valid(session) or not menu.visible or not GAMES.has(key):
+	if is_instance_valid(session) or not menu.visible or not GAMES.has(key) or not venue_available(key) or (market_only and key != "trading"):
 		return
 	if key == "casino" and not shift_source.is_empty() and int(GameState.flags.get("casino_shift_travel_week", -1)) != GameState.turn:
 		_offer_departure()
@@ -189,16 +213,22 @@ func _end_visit(key: String, area: Control) -> void:
 	menu.show()
 	buttons[key].grab_focus()
 	visit_finished.emit()
+	if market_only and not save_warning.visible:
+		_leave()
 
 
 func _restore_menu_focus(key: String) -> void:
-	if menu.visible and session == null and not is_queued_for_deletion():
+	if is_instance_valid(menu) and menu.visible and session == null and not is_queued_for_deletion():
 		buttons[key].grab_focus()
 
 
 func _leave() -> void:
 	if session != null or is_queued_for_deletion():
 		return
+	if market_only and save_warning.visible:
+		visit_finished.emit()
+		if save_warning.visible:
+			return
 	if owns_pause:
 		get_tree().paused = false
 		owns_pause = false

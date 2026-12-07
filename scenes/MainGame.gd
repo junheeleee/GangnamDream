@@ -58,6 +58,7 @@ var modal_close_button: Button
 var next_button: Button
 var _modal_cancelable: bool = false
 var _modal_kind: String = ""
+var _payday_broker: CanvasLayer
 var _full_story_month_cash_ack_failed: bool = false
 var _save_load_page_idx: int = 0
 var _save_load_slot_list: VBoxContainer = null
@@ -1034,7 +1035,19 @@ func _full_story_pending_month_cash() -> Dictionary:
 
 
 func _full_story_show_pending_month_cash() -> bool:
-	if not FULL_STORY_FLOW.is_full_run() or not _full_story_cash_has_pending():
+	if not FULL_STORY_FLOW.is_full_run():
+		return false
+	var view: Variant = GameState.flags.get("full_story_month_cash_view", {})
+	if view is Dictionary and view.get("broker_requested", false) and FULL_STORY_FLOW.valid_session() and not GameState.flags.has("full_story_calendar_save_pending"):
+		if not is_instance_valid(_payday_broker):
+			_payday_broker = preload("res://scenes/ui/FreeActivities.gd").new()
+			_payday_broker.market_only = true
+			_payday_broker.visit_finished.connect(_save_payday_visit)
+			_payday_broker.returned.connect(_return_from_payday_visit)
+			add_child(_payday_broker)
+			SceneTransition.fade_in(true)
+		return true
+	if not _full_story_cash_has_pending():
 		return false
 	if not FULL_STORY_FLOW.valid_session():
 		return true
@@ -1052,7 +1065,22 @@ func _full_story_show_pending_month_cash() -> bool:
 	return true
 
 
-func _full_story_ack_month_cash(closing_turn: int) -> bool:
+func _save_payday_visit() -> void:
+	var view: Dictionary = GameState.flags["full_story_month_cash_view"]
+	view.erase("broker_requested")
+	if not SaveManager.autosave():
+		view["broker_requested"] = true
+		_payday_broker.save_warning.show()
+	else:
+		_payday_broker.save_warning.hide()
+
+
+func _return_from_payday_visit() -> void:
+	_payday_broker = null
+	_begin_month.call_deferred()
+
+
+func _full_story_ack_month_cash(closing_turn: int, open_broker := false) -> bool:
 	if not FULL_STORY_FLOW.is_full_run() or not FULL_STORY_FLOW.valid_session() \
 			or GameState.flags.has("full_story_calendar_save_pending"):
 		return false
@@ -1063,6 +1091,8 @@ func _full_story_ack_month_cash(closing_turn: int) -> bool:
 	var acknowledged: Dictionary = old_view.duplicate(true)
 	acknowledged["pending"] = {}
 	acknowledged["acknowledged_turn"] = closing_turn
+	if open_broker:
+		acknowledged["broker_requested"] = true
 	GameState.flags["full_story_month_cash_view"] = acknowledged
 	if not SaveManager.autosave():
 		GameState.flags["full_story_month_cash_view"] = old_view
@@ -1070,7 +1100,7 @@ func _full_story_ack_month_cash(closing_turn: int) -> bool:
 	return true
 
 
-func _confirm_full_story_month_cash(closing_turn: int) -> void:
+func _confirm_full_story_month_cash(closing_turn: int, open_broker := false) -> void:
 	# Duplicate queued presses cannot enter another week or acknowledge again.
 	if not _full_story_cash_has_pending():
 		return
@@ -1087,7 +1117,7 @@ func _confirm_full_story_month_cash(closing_turn: int) -> void:
 		SceneTransition.cover_card_exit()
 		SceneTransition.fade_in(true)
 		await card.finished
-	if not _full_story_ack_month_cash(closing_turn):
+	if not _full_story_ack_month_cash(closing_turn, open_broker):
 		_full_story_month_cash_ack_failed = true
 		var pending := _full_story_pending_month_cash()
 		if not pending.is_empty():
@@ -7122,6 +7152,11 @@ func _begin_month_story_and_render():
 	# 아크 이벤트 (인물 스토리) — 마일스톤보다 우선. 정식 구간에서는
 	# 한 주에 서로 다른 루트 장면을 하나만 열어 시간 인과를 보존한다.
 	if not _foreground_story_consumed_this_week():
+		if FULL_STORY_FLOW.is_full_run():
+			var dated_scene := YEAR_ONE_FILM.dated_october_scene()
+			if not dated_scene.is_empty():
+				_go_story_mode([dated_scene])
+				return
 		var arc_id = _next_arc_id(-1, false, true)
 		if arc_id != "":
 			_go_story_mode([arc_id] + _full_story_overdue_body_tail(str(arc_id)))
@@ -7141,11 +7176,6 @@ func _begin_month_story_and_render():
 		if body_id != "":
 			_go_story_mode([body_id])
 			return
-		if not preload("res://scenes/ui/DecisionPhone.gd").overlapping_evening().is_empty():
-			var booked_evening := YEAR_ONE_FILM.october_return()
-			if not booked_evening.is_empty():
-				_go_story_mode([booked_evening])
-				return
 		# 월초 건강 위기가 온 런은 다음 빈 주에 그 몸에 답하는 장면 하나(836 B2).
 		var crisis_id := _full_story_body_crisis_scene_id()
 		if crisis_id != "":
@@ -8701,7 +8731,7 @@ func _next_arc_id(
 				var horse_world: Dictionary = f.get("horse_world", {})
 				var visited_track: bool = not horse_world.get("roster", []).is_empty()
 				var returned_to_shop: bool = t >= 52 and YEAR_ONE_FILM.read(YEAR_ONE_FILM.DAEUN)
-				if visited_track or returned_to_shop:
+				if visited_track or returned_to_shop or YEAR_ONE_FILM.shop_regular_can_meet_mentor(t):
 					return "racetrack_mentor_meet"
 		elif t >= 12 and f.get("gambling_tempted", false) and GameState.money >= 1_000_000:
 			return "racetrack_mentor_meet"
@@ -24186,6 +24216,7 @@ func _show_january_receipt(confirm: Button, snap: Dictionary, cash_lines: Dictio
 	var home := GameState.get_presentation_home_background_id()
 	receipt.home_surface = str(snap.get("home_surface", GameState.housing if home.is_empty() else home))
 	receipt.salary_milestone = snap.get("salary_milestone", {})
+	receipt.offer_broker = closing_turn < 48 and not receipt.salary_milestone.is_empty()
 	var largest := 0.0
 	for title in cash_lines:
 		var magnitude := absf(cash_lines[title])
@@ -24215,6 +24246,7 @@ func _show_january_receipt(confirm: Button, snap: Dictionary, cash_lines: Dictio
 	modal_panel.hide()
 	receipt.continue_button.set_meta("full_story_month_cash_confirm", closing_turn)
 	receipt.continued.connect(_confirm_full_story_month_cash.bind(closing_turn))
+	receipt.broker_requested.connect(_confirm_full_story_month_cash.bind(closing_turn, true))
 	receipt.details_requested.connect(func():
 		receipt.hide()
 		_modal_cancelable = true

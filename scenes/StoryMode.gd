@@ -3944,6 +3944,8 @@ const YEAR_ONE_CONTINUITY := preload("res://systems/YearOneFilm.gd")
 func _decision_result(id: String, idx: int, source: String) -> String:
 	if not _read_only_replay:
 		source = YEAR_ONE_CONTINUITY.with_investment_advice(id, idx, source)
+		if id == YEAR_ONE_CONTINUITY.DAEUN_REGULAR and idx < 3 and not YEAR_ONE_CONTINUITY.has_first_name():
+			source = YEAR_ONE_CONTINUITY.line("introduce") + "\n\n" + source
 	if id == DECISION_PHONE.TABLE and not _read_only_replay:
 		var booked := not DECISION_PHONE.overlapping_evening().is_empty()
 		if idx == 1:
@@ -5815,8 +5817,11 @@ func _resolved_story_description(event: Dictionary) -> String:
 	var desc_raw: String = str(event.get("description", ""))
 	var event_id := str(event.get("id", ""))
 	if not _read_only_replay:
-		if event_id == YEAR_ONE_CONTINUITY.DAEUN_REGULAR and not GameState.flags.get("daeun_first_kind", false) and not YEAR_ONE_CONTINUITY.read(YEAR_ONE_CONTINUITY.DAEUN):
-			return _fmt(YEAR_ONE_CONTINUITY.line("introduce") + "\n\n" + desc_raw)
+		desc_raw = YEAR_ONE_CONTINUITY.first_broker_conversation(event_id, desc_raw)
+		if event_id == YEAR_ONE_CONTINUITY.DAEUN_REGULAR and not YEAR_ONE_CONTINUITY.has_first_name():
+			var paragraphs := desc_raw.split("\n\n")
+			paragraphs[1] = YEAR_ONE_CONTINUITY.line("errand_intro")
+			desc_raw = "\n\n".join(paragraphs)
 		if event_id == YEAR_ONE_CONTINUITY.FRIDAY:
 			if YEAR_ONE_CONTINUITY.passed(YEAR_ONE_CONTINUITY.FRIDAY):
 				return _fmt(YEAR_ONE_CONTINUITY.line("rescheduled"))
@@ -9556,6 +9561,11 @@ func _remember_run_view() -> void:
 	if _read_only_replay or not FULL_STORY_FLOW.is_full_run() or _is_chapter_card or not _pending_restore_context.is_empty():
 		return
 	var id := str(_current.get("id", ""))
+	if id == DECISION_PHONE.TABLE and _pending_after_result and not DECISION_PHONE.overlapping_evening().is_empty():
+		var destination := "cafe" if _pending_result_choice_index == 0 else DECISION_PHONE.cart_location()
+		if _bg_img.texture != null and _bg_img.texture.resource_path == ImageRegistry.get_background(destination):
+			YEAR_MEMORY.remember(id, _bg_img.texture, 5)
+			return
 	if id == DECISION_PHONE.TABLE and is_instance_valid(_decision_phone) and not _pending_after_result and _story_source_paragraph_index(_para_index) > 0:
 		YEAR_MEMORY.remember(id, DECISION_PHONE.CHAIR, 4)
 	elif id == DECISION_PHONE.KEY_PHOTO and is_instance_valid(_decision_phone):

@@ -38,6 +38,7 @@ var _hoof_sfx_t: float = 0.0
 var _final_stretch_sfx_played: bool = false
 var _last_lost: bool = false     # 직전 베팅 패배(추격 베팅 감지)
 var _races_today: int = 0
+var _arrival_memory := ""
 var _completed_races: int = 0
 var _entry_balance: float = 0.0
 var _world: Dictionary = {}      # 영속 로스터(GameState.flags["horse_world"] 참조)
@@ -207,6 +208,7 @@ func open() -> void:
 	TutorialOverlay.maybe_show("racetrack", self)
 	_races_today = 0
 	_completed_races = 0
+	_arrival_memory = preload("res://systems/YearOneFilm.gd").race_return_text() if GameState.turn <= 48 else ""
 	_entry_balance = GameState.money
 	_last_lost = false
 	_pad_navigation_active = false
@@ -448,6 +450,8 @@ func _value_pick() -> int:
 	return bi if best > 1.15 else -1
 
 func _render_betting() -> void:
+	if not _arrival_memory.is_empty() and _completed_races == 0:
+		_content.add_child(UIStyle.make_wrap_label(_arrival_memory, 16, UIStyle.C_TEXT_SECONDARY))
 	var hs: Array = _race["horses"]
 	if not hs.is_empty():
 		_pad_horse_idx = clampi(_pad_horse_idx, 0, hs.size() - 1)
@@ -1024,6 +1028,7 @@ func _finish_race() -> void:
 	_phase = Phase.RESULT
 	_pad_result_idx = 0
 	_completed_races += 1
+	GameState.flags["racetrack_bet_settled"] = true
 	_record_tip_outcome()
 	AudioManager.play("race_finish")
 	if is_instance_valid(_msg):

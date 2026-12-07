@@ -23,7 +23,7 @@ static func can_book_cart() -> bool:
 	if GameState.turn != 37:
 		return false
 	for row in GameState.event_log:
-		if row.get("turn", -1) == 35 and row.get("event_id", "") == "arc_y1_jiyeon_relationship_reentry" and row.get("choice_index", -1) == 0:
+		if int(row.get("turn", 0)) in range(1, 37) and row.get("event_id", "") == "arc_y1_jiyeon_relationship_reentry" and row.get("choice_index", -1) == 0:
 			return true
 	return false
 

@@ -514,7 +514,7 @@
         ],
         "deferred_follow_up": "callback_investment_lesson_echo",
         "deferred_delay": 16,
-        "result_text": "임상철이 한참을 생각하다 말했다.\n\"처음엔 작게 해. 잃어도 배울 수 있는 돈으로.\n잃으면서 시장이 눈에 들어오기 시작해.\"\n\n사무실을 나와, {name}은 투자 탭을 처음으로 열었다.",
+        "result_text": "임상철이 한참을 생각하다 말했다.\n\"처음엔 작게 해. 잃어도 배울 수 있는 돈으로.\n잃으면서 시장이 눈에 들어오기 시작해.\"",
         "bridge_summary": "상철의 말대로, 잃어도 배울 수 있는 만큼만 시장에 넣어 보기로 했다."
       },
       {

@@ -39,7 +39,7 @@
   {
     "id": "arc_daeun_02_regular",
     "title": "Forty Minutes Outside the Store",
-    "description": "At four on Sunday afternoon, Daeun was just ending her shift when {name} opened the convenience-store door. Another clerk took the register. Daeun pulled on a faded navy cardigan and placed tofu and eggs with discount stickers in her grocery bag. Today she was no longer the clerk, and {name} had not yet chosen anything to buy.\n\n\"It feels strange seeing you away from the counter.\"\n\nBeside the red chair outside, Daeun checked the arrival time for her bus. A notice for this month's housing payment remained on {name}'s phone. Beyond the store sign, a path followed the stream. If he said nothing now, Daeun would carry her bag to the stop. {name} wanted to spend a little more time with Daeun. How should he ask?",
+    "description": "At four on Sunday afternoon, Daeun was just ending her shift when {name} opened the convenience-store door. Another clerk took the register. Daeun pulled on a faded navy cardigan and placed tofu and eggs with discount stickers in her grocery bag. Today she was no longer the clerk, and {name} had not yet chosen anything to buy.\n\n\"It feels strange seeing you away from the counter.\"\n\nBeside the red chair outside, Daeun checked the arrival time for her bus. A notice for this month's housing payment remained on {name}'s phone. Beyond the store sign, a path followed the stream. If he said nothing now, Daeun would carry her bag to the stop.",
     "description_memory_if_known": {
       "relationship_memory:daeun:daeun_tuesday_checkin_kept": "Before dawn last Tuesday, {name} had actually come at the time he named. That was why Daeun did not dismiss today's question as a courtesy. She looked up from the bus schedule."
     },
@@ -55,6 +55,10 @@
       {
         "text": "Open the notebook and ask whether he may explain why he wrote down 3 billion won and Gangnam",
         "result_text": "{name} opened his worn notebook. Three billion won. Five years. Gangnam. Daeun studied the grooves pressed into the paper longer than the numbers themselves.\n\n\"I don't think this is a story we can finish before my bus arrives. Come to the store tonight. Tell me then why it has to be Gangnam.\"\n\nThat night, {name} waited outside the convenience-store doors with the notebook in his pocket until the customers thinned. Standing in front of the glass door, he knew what he'd rehearsed wasn't what he really wanted to tell her."
+      },
+      {
+        "text": "Say goodbye and get my groceries",
+        "result_text": "“There’s your bus. Take care.” Daeun lifted her bag in farewell. The doors slid shut. {name} put half a dozen eggs in his basket."
       }
     ]
   },

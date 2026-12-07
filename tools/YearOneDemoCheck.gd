@@ -3,6 +3,7 @@ extends "res://tools/FullStoryPolicyRun.gd"
 
 const FLAVOR = preload("res://systems/BuildFlavor.gd")
 const FLOW = preload("res://systems/FullStoryFlow.gd")
+var checked_initial_venues := false
 var free_visits_checked := false
 var cash_beats_checked := {}
 var check_cash := OS.get_environment("STORY_CASH_CHECK") == "1"
@@ -98,6 +99,12 @@ func _check_story_cash(story: Node) -> void:
 
 
 func _drive_story(story: Node) -> void:
+	if not checked_initial_venues and GameState.turn == 1 and OS.get_environment("FREE_ACTIVITY_CHECK") != "1":
+		var activities := preload("res://scenes/ui/FreeActivities.gd")
+		if not activities.venue_available("trading") or activities.venue_available("race") or activities.venue_available("holdem") or activities.venue_available("casino"):
+			_fail("fresh game must offer the brokerage and wait for a first visit to each gambling venue")
+			return
+		checked_initial_venues = true
 	if check_first_half and not shift_saved and story._current.get("id") == "arc_temptation_clean" and story._pending_after_result and story.can_manual_save_story():
 		var before: float = GameState.money
 		var resume: Dictionary = story.build_save_resume_context()
