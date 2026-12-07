@@ -274,7 +274,7 @@ func _check_streak_cap() -> void:
 	var flags := {"racetrack_visited": true}
 	var log: Array = []
 	var seen: Array = []
-	for turn in range(136, 144):
+	for turn in range(122, 130):
 		var scene := HABIT.take_scene(flags, turn, true, log, _always)
 		seen.append(scene)
 		if not scene.is_empty():
@@ -282,6 +282,9 @@ func _check_streak_cap() -> void:
 	var played: Array = seen.map(func(id): return 0 if str(id).is_empty() else 1)
 	_expect(played == [1, 1, 0, 0, 1, 1, 0, 0],
 		"the same habit ran more than twice in a row or the rest was wrong: %s" % str(seen))
+	var ledger_week := HABIT.take_scene({"racetrack_visited": true}, 140, false,
+		[_log("habit_race_saturday", 139, 0)], _always)
+	_expect(ledger_week.is_empty(), "a recent race should leave the year-three ledger evening free")
 	var skipped := {"racetrack_visited": true}
 	HABIT.take_scene(skipped, 30, false, [], _always)
 	HABIT.take_scene(skipped, 31, false, [_log("habit_race_saturday", 30, 0)], _always)
