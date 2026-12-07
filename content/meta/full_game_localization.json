@@ -69064,8 +69064,8 @@
         "target_sha256": "1594ba7492f417b7f69be47b30ac35fe7cd4ac70e5e974b42d5141e15f4b4116"
       },
       "events:arc_sangchul_confrontation:/choices/2/result_text": {
-        "source_sha256": "e1fd27e12f2cf12eed5cc68938c382d2ac74dde2bb87329979d32080256ce90e",
-        "target_sha256": "263fe51b4a245531a68d896436453002786e89695786d5293192d6d6755b1419"
+        "source_sha256": "e1e976dd6fa75554c96cdd31c414e32bdf498082560fa9fccaa9cd806309f99a",
+        "target_sha256": "9a862a0f8bbf66ac5697ba70c333dfae762337f6f6f20d71c29ebafbd6d2a26c"
       },
       "events:arc_sangchul_confrontation:/choices/2/text": {
         "source_sha256": "48689268378ec01d058aca4fe919ec5877f9af92afd9ad4a8048185a07934070",
@@ -123554,8 +123554,8 @@
         "target_sha256": "9cca85bab5e1b62115885cfaf7f7fccd7f21626869e97997f9dff76a0c8a0cb7"
       },
       "events:arc_sangchul_confrontation:/choices/2/result_text": {
-        "source_sha256": "e1fd27e12f2cf12eed5cc68938c382d2ac74dde2bb87329979d32080256ce90e",
-        "target_sha256": "5a2a6111e83531f34d4b90b0df9029c513c4fcebbbcd4d42147ff891956df76f"
+        "source_sha256": "e1e976dd6fa75554c96cdd31c414e32bdf498082560fa9fccaa9cd806309f99a",
+        "target_sha256": "ff7dd27bc3771d269a620d33a333224a2266f3313be38cbfa62fdc782499f3fe"
       },
       "events:arc_sangchul_confrontation:/choices/2/text": {
         "source_sha256": "48689268378ec01d058aca4fe919ec5877f9af92afd9ad4a8048185a07934070",
@@ -184696,8 +184696,8 @@
         "target_sha256": "e42f978512536644da231a5da0761c1197505d3831888223637b6bab3c2bfd99"
       },
       "events:arc_sangchul_confrontation:/choices/2/result_text": {
-        "source_sha256": "e1fd27e12f2cf12eed5cc68938c382d2ac74dde2bb87329979d32080256ce90e",
-        "target_sha256": "9da3b030c87309ff4883fd086762913392cbe3ab8fa884f21b0cf3c927060bf3"
+        "source_sha256": "e1e976dd6fa75554c96cdd31c414e32bdf498082560fa9fccaa9cd806309f99a",
+        "target_sha256": "4f8a4e0d43d8053d111a005b59bb2ed62f7cbf3e091606ad4879e8d49c734eac"
       },
       "events:arc_sangchul_confrontation:/choices/2/text": {
         "source_sha256": "48689268378ec01d058aca4fe919ec5877f9af92afd9ad4a8048185a07934070",
@@ -239109,7 +239109,7 @@
       }
     }
   },
-  "accepted_sha256": "90fc3132d13e3585ea60dbef07f357cd091d854e9c224ab9535a0f6328def4f3",
+  "accepted_sha256": "fd07fad07f98672c998166364fde464bec9f9a837411f4b29f66d10554b19873",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {

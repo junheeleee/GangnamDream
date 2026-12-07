@@ -723,7 +723,7 @@
         "tokens_ko": ["폭행", "폭력", "구타", "뺨", "주먹", "피투성이", "선혈", "살해", "칼로 찔", "목을 졸", "무릎에 피", "앞바퀴를 쳤", "충돌"],
         "tokens_en": ["assault", "violence", "beaten", "slapped", "punched", "bloodied", "murder", "stabbed", "strangled", "knee was bleeding", "clipped the front wheel"],
         "reviewed_search_noise_ids": ["amb_coin_00", "arc_daeun_first_night", "arc_sangchul_confrontation", "cafe_bluff_caught", "callback_ignored_hyunsu_warning_echo", "callback_recommitted_to_job_echo", "inv_portfolio_review", "job_colleague_conflict", "kx_coin_noraebang", "startup_team_conflict", "story_knee_choice"],
-        "expected_event_count": 15, "expected_file_count": 13, "expected_ids_sha256": "ee24e917905ad2edccae29a33e7f0c0dedf1814732a6ab6b73379d19e3778a86", "expected_content_sha256": "0bd88208e777fd743dd042206b6b5cea9e6bca2e8489888690f628606cdf3283"
+        "expected_event_count": 15, "expected_file_count": 13, "expected_ids_sha256": "ee24e917905ad2edccae29a33e7f0c0dedf1814732a6ab6b73379d19e3778a86", "expected_content_sha256": "994d4160317b2e1cbc1370fb5d0f9ca173246066e85dc9187b7c6dbcb4f33bed"
       },
       "facts": [
         {

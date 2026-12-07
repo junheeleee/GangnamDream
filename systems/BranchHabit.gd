@@ -34,6 +34,11 @@ const HABIT_EVENT_IDS := [
 	"habit_portfolio_check", "habit_portfolio_regular",
 ]
 
+const GAMBLING_HABITS := [
+	"habit_race_saturday", "habit_race_regular", "habit_holdem_night",
+	"habit_holdem_regular", "habit_casino_trip", "habit_casino_regular",
+]
+
 ## Set by the portfolio habit's delete-the-app choice (ORDER-839 T4).
 const TRADING_APP_DELETED_FLAG := "trading_app_deleted"
 ## Set by "I have my own way" in Sangchul's first investment talk.
@@ -176,10 +181,10 @@ static func take_scene(flags: Dictionary, turn: int, has_portfolio: bool, event_
 	var state := _state(flags)
 	_settle(state, source, turn, event_log)
 	flags[STATE_FLAG] = state
-	# Leave the ledger evening free after the preceding racetrack decision.
+	# Leave the ledger evening free after a recent gambling decision.
 	if turn == 140:
 		for row in event_log:
-			if row.get("turn") == 139 and row.get("event_id") in ["habit_race_saturday", "habit_race_regular"]:
+			if int(row.get("turn", 0)) in range(137, 140) and row.get("event_id") in GAMBLING_HABITS:
 				return ""
 	if _in_rest(source, turn):
 		return ""

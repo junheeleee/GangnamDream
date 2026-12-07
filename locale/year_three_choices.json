@@ -14,11 +14,11 @@
     "zh-TW": "帳本一打開，一張摺過的馬票掉了出來。他翻到去果川的那天，把票夾在當天的開銷旁。"
   },
   "turned": {
-    "ko": "과천으로 가다 돌아온 날, 장부에 적힌 건 왕복 차비뿐이었다. 민준은 그 줄에 자를 대고 이번 주 생활비를 더했다.",
-    "en": "On the day he turned back from Gwacheon, the only entry was his fare home and back. He laid a ruler under it and added up the week’s expenses.",
-    "ja": "果川に向かう途中で引き返した日の欄には、往復の電車賃だけ。そこに定規を当てて、今週の生活費を足した。",
-    "zh-CN": "去果川半路折返那天，只记了一笔来回车费。他把尺子压在那行下面，算起本周的生活费。",
-    "zh-TW": "去果川半路折返那天，只記了一筆來回車資。他把尺壓在那行下面，算起這週的生活費。"
+    "ko": "지난주 메모에는 말 이름을 한 줄도 적지 않았다. 민준은 그날 비워 둔 칸에 이번 주 장 볼 목록을 적었다.",
+    "en": "Last week’s page had no horses’ names on it. He used the space he’d left for this week’s shopping list.",
+    "ja": "先週のメモには馬の名前が一つもなかった。空けた欄に今週の買い物を書き込んだ。",
+    "zh-CN": "上周的笔记没写一匹马的名字。他在空下来的那栏写了这周的购物清单。",
+    "zh-TW": "上週的筆記沒寫一匹馬的名字。他在空下來的那欄寫了這週的購物清單。"
   },
   "watched": {
     "ko": "과천 다녀온 날을 장부에서 찾았다. 경주는 봤고 마권은 사지 않았다. 마권 칸에 짧은 줄을 그었다.",
@@ -68,5 +68,26 @@
     "ja": "サンチョルとのトークに「あの日聞きたかったのは」と打って消した。水を飲んで、もう聞かないと言ったのは自分だった。",
     "zh-CN": "他打开和Sangchul的聊天，打下“那天我想问的是”，又删掉了。端起水杯说不再追问的人是自己。",
     "zh-TW": "他打開和Sangchul的對話，打下「那天我想問的是」，又刪掉了。端起水杯說不再追問的人是自己。"
+  },
+  "table": {
+    "ko": "장부 맨 뒤에 칩을 바꾼 날이 적혀 있었다. 민준은 그날의 정산 액수를 생활비 칸 옆으로 옮겨 적었다.",
+    "en": "He found the day he’d bought chips at the back of his ledger and copied the settled amount beside his living expenses.",
+    "ja": "帳簿の最後にチップを買った日があった。その日の精算額を生活費の欄の横に書き写した。",
+    "zh-CN": "账本末尾记着换筹码的那天。他把当天的结算数抄到生活费一栏旁边。",
+    "zh-TW": "帳本末尾記著換籌碼的那天。他把當天的結算金額抄到生活費那一欄旁邊。"
+  },
+  "no_chips": {
+    "ko": "테이블에는 갔지만 한 판도 걸지 않았던 날. 민준은 장부의 판돈 칸에 짧은 줄을 그었다.",
+    "en": "He’d been to the table that day without placing a bet. He drew a dash in the stakes column.",
+    "ja": "テーブルまで行って、一度も賭けなかった日。帳簿の賭け金の欄に短い線を引いた。",
+    "zh-CN": "那天他去了牌桌，却一局也没下注。他在赌注那栏画了道短横。",
+    "zh-TW": "那天他去了牌桌，卻一局也沒下注。他在賭注那欄畫了道短橫。"
+  },
+  "passed": {
+    "ko": "지난번 빈자리는 그대로 두고 왔다. 민준은 그날 비워 둔 장부 한 칸에 이번 주 장 볼 목록을 썼다.",
+    "en": "He’d left the empty seat for somebody else. On the line he’d left blank that day he wrote this week’s shopping list.",
+    "ja": "あの空席には座らずに帰った。その日空けておいた帳簿の欄に、今週の買い物を書いた。",
+    "zh-CN": "他上次把那个空位留给了别人。在那天空着的账本格子里，他写下这周的购物清单。",
+    "zh-TW": "他上次把那個空位留給了別人。在那天空著的帳本格子裡，他寫下這週的購物清單。"
   }
 }
