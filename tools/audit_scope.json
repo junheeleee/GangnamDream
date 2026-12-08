@@ -4534,6 +4534,21 @@
       ]
     },
     {
+      "tool": "tools/YearFiveFilmCheck.tscn",
+      "godot": true,
+      "why": "5년차 영화 편성(목표에서 먼 판의 M53·M55와 다음 장면 독자)",
+      "paths": [
+        "content/events/**",
+        "content/events_en/**",
+        "content/events_ja/**",
+        "content/events_zh-CN/**",
+        "content/events_zh-TW/**",
+        "scenes/MainGame.gd",
+        "systems/YearFiveFilm.gd",
+        "systems/YearOneFilm.gd"
+      ]
+    },
+    {
       "tool": "tools/YearThreeFilmCheck.tscn",
       "godot": true,
       "why": "3년차 영화 편성(W132 대면 선택 영수증)",
