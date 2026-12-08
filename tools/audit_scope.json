@@ -4545,7 +4545,8 @@
         "content/events_zh-TW/**",
         "scenes/MainGame.gd",
         "systems/YearFiveFilm.gd",
-        "systems/YearOneFilm.gd"
+        "systems/YearOneFilm.gd",
+        "locale/year_five_choices.json"
       ]
     },
     {

@@ -9619,8 +9619,9 @@ func _next_arc_id(
 				and not f.get("arc_pre_ending_winter_seen", false) \
 				and not f.get("final_last_winter_seen", false):
 			return "arc_pre_ending_winter"
-		# 아버지와 화해한 경우 — 마지막 통화 (중간 궤적 커버)
-		if f.get("father_reconciled", false) \
+		# 아버지와 화해한 경우 — 마지막 통화 (중간 궤적 커버).
+		# 5년차 M55 병실을 거친 판도 그 선택을 이 통화의 첫 장이 읽는다.
+		if (f.get("father_reconciled", false) or YEAR_FIVE_FILM.tray_choice_made(f)) \
 				and not father_is_passed \
 				and not f.get("arc_pre_ending_father_call_seen", false):
 			return "arc_pre_ending_father_call"
@@ -22280,7 +22281,7 @@ func _show_ending(ending_id: String) -> void:
 	_ending_cg_path = _get_ending_cg_path(_ending_data)
 	_ending_finale_beat_index = 0
 	_ending_finale_beats = _ending_description_beats(
-			_fmt(_resolved_ending_description(_ending_data)))
+			_fmt(_ending_description_with_year_five(_ending_data)))
 	if not _ending_cg_path.is_empty() and ImageRegistry.has_texture(_ending_cg_path):
 		MetaProgression.record_cg_unlocked(ending_cg_id)
 	_ending_new_achievements = Array(MetaProgression.get_new_unlocks().get("achievements", [])).duplicate()
@@ -22790,6 +22791,14 @@ func _gamble_ending_display(ending: Dictionary) -> Dictionary:
 	return shown
 
 const YEAR_FIVE := preload("res://systems/YearFiveChoices.gd")
+
+# 5년차 M55 병실 선택은 결말 마지막 문단 앞 한 줄로 읽는다(라우팅·변주 해석은 그대로).
+func _ending_description_with_year_five(ending: Dictionary) -> String:
+	var prose := _resolved_ending_description(ending)
+	if FULL_STORY_FLOW.is_full_run():
+		prose = YEAR_FIVE_FILM.with_ending_coda(prose, GameState.flags)
+	return prose
+
 
 func _resolved_ending_description(ending: Dictionary) -> String:
 	var ending_desc := str(ending.get("description", ""))
