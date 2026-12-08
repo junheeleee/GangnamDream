@@ -2,6 +2,7 @@
 
 ## 2026-12-08
 
+- Claude(Codex 대행): main Godot 전체 감사 빨강 23건을 0건으로(PR #86). StoryMode 소품 컷 노드 누수(성공 표시 뒤 실패 10여 개), 엔딩 문구·최종 서명 5언어·물타기 손실 보유·현수 테마 시작 문단에 맞춘 검사 기준, 수동 저장 검사 프레임 상한. 게임 동작 변경은 누수 정리 한 곳. 2년차 보스 결산 장면은 `arc_year2_close`와 중복이라 켜지 않기로 판정했다.
 - Claude: [2년차 영화 2단계](queue_backlog/CLAUDE-Y2-FILM-PLAN-2026-12-08.md#6-진행-기록-12-08). 1년차 금요일 카페에 간 판의 M20에 지연 설명회 동행 `arc_y2_jiyeon_chosen_door`를 켜고(JA·ZH 원고, `{name} 씨` 호칭 수리), 그 기억을 M22 `arc_jiyeon_03_offer` 첫 변주가 읽게 했다(5언어). M20 문은 한 판에 하나(상철→지연→놓친 문). PR #85 정적 감사 수리: 상철 문 결정 플래그를 M21 청구가 읽고, 나머지는 표현 선택으로 표시해 inert 0을 지켰다. `arc_y2_jiyeon_relationship_fork`는 3년차 연애 시작 정본과 충돌해 켜지 않는다. M23 병실 주말의 토요일 방문을 W96 병실 장면이 두 번째 방문으로 읽게 했고(5언어), W89에 첫 차로 간 판에는 주말 문을 열지 않으며, ‘입원 사흘째’ 경과 오류를 고쳤다.
 - Claude: [2년차 영화 1단계](queue_backlog/CLAUDE-Y2-FILM-PLAN-2026-12-08.md). 보류 원고 7편을 켰다(상철 소개 확인 M14 → 두 번째 문 M20 → 선택별 청구 M21 3종, 문 없음 M20, 병실 주말 M23). 옛 월간 약속 대신 1년차 W45 문·2년차 선택 영수증으로 여는 `systems/YearTwoFilm.gd`를 만들었다. ‘유급 근무 확인 번호’처럼 이 판에서 생기지 않는 사실은 중립화했다. JA·ZH-CN·ZH-TW 원고와 접수 168건을 남기고, `YearTwoFilmCheck` 런타임 검사(MainGame W54 편성 포함)를 등록했다. 생명주기·등급·분량·감독 원장을 갱신했다. `arc_y2_daeun_relationship_fork`(활성 `arc_daeun_03_fork`와 중복)와 `arc_y2_casino_chosen_door`(M19 카지노와 겹침)는 켜지 않기로 판정했다.
 - Claude(Codex 토큰 소진 대행): main CI 빨강 5건 수리(PR #85). StoryMode 새 id 리터럴 11개를 연차 모듈 상수로 옮기고, W190 아버지 장면 배경 계약을 정렬했다. 2·4년차 돈 표시 호출을 번역 감사에 등록하고, 간격 재정의 2곳을 UIStyle로 옮겼다. 로컬에 Godot 4.6.2를 설치해 전체 감사를 병행했다.
