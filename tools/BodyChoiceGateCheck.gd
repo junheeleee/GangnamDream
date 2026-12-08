@@ -222,10 +222,22 @@ func _check_skill_trade_save(checkpoint: Dictionary) -> void:
 	_expect(SaveManager.load_game(TEST_SLOT), "skill trade load failed")
 	if not await _spawn_loaded_story():
 		return
-	_expect(_story.get("_pending_result_choice_index") == 2 and GameState.money == 300000 and GameState.portfolio == holdings, "settled purchase changed on reload")
+	_expect(_story.get("_pending_result_choice_index") == 2 and GameState.money == 300000 and _same_holdings(GameState.portfolio, holdings), "settled purchase changed on reload")
 	var luck_choice := {"effects": {"luck": 5}}
 	_expect(_story.call("_choice_effect_preview", luck_choice) == "" and not _story.call("_story_choice_has_visible_result", luck_choice), "luck leaked onto story results")
 	await _free_story()
+
+# 평균 단가는 기존 손실 보유분과 합쳐 긴 소수가 되므로, 저장 왕복의 마지막 자리 차이는 같은 보유로 본다.
+func _same_holdings(actual: Dictionary, expected: Dictionary) -> bool:
+	if actual.keys().size() != expected.keys().size():
+		return false
+	for asset_id in expected:
+		if not actual.has(asset_id):
+			return false
+		for key in ["quantity", "avg_price"]:
+			if not is_equal_approx(float(actual[asset_id].get(key, -1.0)), float(expected[asset_id].get(key, -2.0))):
+				return false
+	return true
 
 func _check_referral(checkpoint: Dictionary) -> void:
 	const TARGET := "callback_freelance_second_client"

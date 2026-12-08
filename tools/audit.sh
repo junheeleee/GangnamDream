@@ -1154,12 +1154,14 @@ if [ -x "$GODOT" ]; then
   MANUAL_SAVE_LOG="$MANUAL_SAVE_HOME/manual-save-godot.log"
   # Saved preview fixtures retain their original QA-only environment. Select
   # its fresh namespace before autoloads, without opting the full run into preview.
+  # The frame cap is generous: the case list grew past 3600 frames on fast CI
+  # runners, which ended the run before its marker. run_limited owns wall time.
   MANUAL_SAVE_RAW=$(run_limited env HOME="$MANUAL_SAVE_HOME" \
     XDG_DATA_HOME="$MANUAL_SAVE_HOME/data" \
     XDG_CONFIG_HOME="$MANUAL_SAVE_HOME/config" \
     XDG_CACHE_HOME="$MANUAL_SAVE_HOME/cache" \
     STORY_NAMEPLATE_QA_NAMESPACE="$MANUAL_SAVE_QA_NAMESPACE" \
-    "$GODOT" --headless --resolution 960x600 --quit-after 3600 \
+    "$GODOT" --headless --resolution 960x600 --quit-after 36000 \
     --log-file "$MANUAL_SAVE_LOG" \
     --script res://tools/StoryNameplateBootstrap.gd \
     --scene res://tools/ManualSaveCheck.tscn 2>&1)
