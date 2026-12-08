@@ -162,7 +162,7 @@ func _open_outing() -> void:
 	UIStyle.beat_panel(paper, Color(UIStyle.C_BG_PANEL), Vector4(24, 18, 24, 18))
 	outing_page = VBoxContainer.new()
 	outing_page.custom_minimum_size.x = minf(520.0, get_viewport().get_visible_rect().size.x - 84.0)
-	outing_page.add_theme_constant_override("separation", 10)
+	UIStyle.apply_notice_spacing(outing_page, 10)
 	var stack := VBoxContainer.new()
 	paper.add_child(stack)
 	stack.add_child(outing_page)

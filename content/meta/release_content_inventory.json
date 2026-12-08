@@ -252,14 +252,14 @@
     "scope": "current_worktree_full_and_legacy_profiles",
     "ko_event_files": 127,
     "en_event_files": 127,
-    "ko_events": 1837,
-    "en_events": 1837,
-    "event_ids_sha256": "e34ad47a40ad9a48d55918dac57d5dd0a7373a77cc7f8aae21232a473c214512",
-    "shipping_ko_events": 1744,
-    "shipping_en_events": 1744,
-    "shipping_event_ids_sha256": "6baec7a2b810b60bd3ce61b8f0906031a564819b8cf2ac7f19a575a52bfc2281",
-    "author_only_events": 93,
-    "author_only_event_ids_sha256": "964f1be4a2ceb0bb596638cd6edbf3b96785deda188ab4511fda20db55513a5c",
+    "ko_events": 1838,
+    "en_events": 1838,
+    "event_ids_sha256": "98f372ed8fef72e2b4f63aa1953077692195afe66d7bcb932d5d70a0b7640a16",
+    "shipping_ko_events": 1753,
+    "shipping_en_events": 1753,
+    "shipping_event_ids_sha256": "85ec839b3f3b89824fb212d8ae1df5cfec905c2228065affe1a622cb6f34830b",
+    "author_only_events": 85,
+    "author_only_event_ids_sha256": "0c5e0a7e6f03c11337cd52d31abf79c7874ade12e09519ad61b3f26bcbf5036b",
     "ko_endings": 35,
     "en_endings": 35,
     "ending_ids_sha256": "3c26984721dc1ee6a18d472b854b30578982f43632d05a3d004ad99cb247c118",
@@ -664,7 +664,7 @@
         "tokens_ko": ["키스", "입을 맞", "첫날밤", "첫밤", "침대 위", "밤의 나머지", "불을 껐", "서로를 원"],
         "tokens_en": ["kiss", "first night", "on the bed", "rest of the night", "turned off the light", "wanted each other"],
         "reviewed_search_noise_ids": ["callback_cut_sns_echo", "arc_y4_father_final_contact_present", "arc_final_week"],
-        "expected_event_count": 125, "expected_file_count": 25, "expected_ids_sha256": "6c41177e2947aa046c1bf9dd021448592bd8a355f8af3ca55717745405862bf0", "expected_content_sha256": "cf96f15fa24bdbcd7bf36057aeb71f2cc4627cb2df2521b9209b61152316a3fa"
+        "expected_event_count": 125, "expected_file_count": 25, "expected_ids_sha256": "6c41177e2947aa046c1bf9dd021448592bd8a355f8af3ca55717745405862bf0", "expected_content_sha256": "7998516389e5cfae09f7bc5854eef07c8c80136e1a2b8eb5e5d8c5b40c15d90c"
       },
       "facts": [
         {

@@ -17,7 +17,7 @@ const OUTCOME_KEYS := [
 	"effects", "flags", "cast_effects", "relationship_effects", "investment_effects",
 	"tendency", "route", "give_items", "clues", "market_buy", "market_sell",
 	"opportunity", "grant_job", "replace_current_job", "first_paycheck_ratio",
-	"housing_keepsake", "year_scene",
+	"housing_keepsake", "housing_upgrade", "year_scene",
 ]
 
 static var _ledger_cache: Array = []

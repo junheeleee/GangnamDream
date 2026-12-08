@@ -90,7 +90,7 @@ func _ready() -> void:
 	column.add_child(caption)
 	if not net_worth_text.is_empty():
 		var balance := HBoxContainer.new()
-		balance.add_theme_constant_override("separation", 16)
+		UIStyle.apply_notice_spacing(balance, 16)
 		column.add_child(balance)
 		var metric := UIStyle.make_label(LocaleManager.ui("순자산", "Net worth"), 20, UIStyle.C_TEXT_PRIMARY)
 		metric.clip_text = false

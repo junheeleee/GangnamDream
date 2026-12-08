@@ -77,6 +77,8 @@ func _check_story_gate(id: String, index: int, stat: String, threshold: int) -> 
 	if id == "arc_invest_first_loss":
 		GameState.money = 500000
 		GameState.market_prices["kospi_etf"] = 10000.0
+		# 물타기는 실제로 손실 중인 보유 종목이 있을 때만 열린다(YearTwoChoices.losses).
+		GameState.portfolio["kospi_etf"] = {"quantity": 30.0, "avg_price": 12000.0}
 	if id == "arc_year1_close_father_passed":
 		GameState.flags["father_passed"] = true
 	var event: Dictionary = DataRegistry.find_event(id)
@@ -205,6 +207,7 @@ func _check_skill_trade_save(checkpoint: Dictionary) -> void:
 	GameState.money = 500000.0
 	GameState.investment_skill = 15
 	GameState.market_prices["kospi_etf"] = 10000.0
+	GameState.portfolio["kospi_etf"] = {"quantity": 30.0, "avg_price": 12000.0}
 	_expect(FULL_STORY_FLOW.begin_chain([ID]), "skill save entry failed")
 	if not await _spawn_story(ID):
 		return

@@ -42,7 +42,7 @@ CHOICE_KEYS = {
     "tendency", "route", "grant_job", "grant_job_display",
     "first_paycheck_ratio", "replace_current_job", "conditions_note", "deferred_follow_up",
     "deferred_delay", "foreshadow", "bridge_summary", "clues", "give_items",
-    "requires_item", "requires_story_fact", "housing_keepsake", "year_scene",
+    "requires_item", "requires_story_fact", "housing_keepsake", "housing_upgrade", "year_scene",
     "opportunity_unavailable_fallback",
 }
 THEME_KEYS = {

@@ -88,7 +88,7 @@
     {"id": "arc_y4_father_crisis_stabilized", "background": "current_housing", "portrait": "player_tired"},
     {"id": "arc_y4_father_final_contact_called", "background": "current_housing", "portrait": "player_tired"},
     {"id": "arc_y4_father_final_contact_missed", "background": "current_housing", "portrait": "player_tired"},
-    {"id": "arc_y4_father_final_contact_present", "background": "hospital", "portrait": "father_hospitalized"},
+    {"id": "arc_y4_father_final_contact_present", "background": "changwon_hospital_room_empty", "portrait": "father_hospitalized"},
     {"id": "arc_y4_father_outcome_unknown", "background": "current_housing", "portrait": "player_tired"},
     {"id": "arc_y4_three_promises", "background": "meeting", "portrait": "player_tired"},
     {"id": "arc_y4_three_promises_deal_only", "background": "meeting", "portrait": "player_determined"},

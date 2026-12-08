@@ -2221,6 +2221,20 @@ def validate_ui_parameterized_contract(
             f"LocaleManager.format_whole_won({amount})" not in body for amount in amounts
         ):
             errors.append(f"source: {function} must display the quoted or settled order amounts in whole won")
+    for owner_source, function, amounts in (
+        ("systems/YearFourChoices.gd", "opening", ("cash", "int(GameState.get_loan_total())")),
+        ("systems/YearFourChoices.gd", "contract_text", ("terms_used.principal", "terms_used.loss_cap")),
+        ("systems/YearFourChoices.gd", "choice_text", ("stake(event.choices[idx])",)),
+        ("systems/YearFourChoices.gd", "wager_result", ("amount", "remaining")),
+        ("systems/YearOneFilm.gd", "outing_line", ("SHIFT_PAY", "EGG_PRICE")),
+    ):
+        owner = (owner_source, function)
+        money_owners.add(owner)
+        body = _gd_function_source((ROOT / owner_source).read_text(encoding="utf-8"), function)
+        if money_migrated_counts.get(owner, 0) < len(amounts) or any(
+            f"LocaleManager.format_whole_won({amount})" not in body for amount in amounts
+        ):
+            errors.append(f"source: {owner_source}:{function} must display its quoted amounts in whole won")
     final_year_source = "systems/YearFiveChoices.gd"
     final_year_owner = (final_year_source, "money")
     money_owners.add(final_year_owner)

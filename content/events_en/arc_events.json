@@ -204,6 +204,7 @@
     "title": "Let Me Make It Up to You",
     "description": "On a main road in the same neighborhood. Rain was falling again.\n\nA black sedan pulled up at the stop. Han Jiyeon paused halfway through opening her umbrella. “Waiting for the bus here?”\n\n\"Just let me buy you one coffee. If not that, then a meal. It's been weighing on me. That day was my fault.\"\n\nFor days, a message about his father's medication and job alerts had been piling up on the same phone screen. Now Jiyeon wanted to repay a debt of conscience.\n\nShe seemed sincere. But if one coffee became a beginning, the distance between their worlds would come into sharper focus.",
     "description_if_known": {
+      "arc_y2_jiyeon_door_seen": "At the main-road stop in Sinchon, rain was blurring the timetable. {name} reread Jiyeon’s message. “We never really talked about that briefing, did we?”\n\nThe black sedan pulled up. Jiyeon opened her umbrella and took a folded handout from the passenger seat. It was the sheet from the housing-briefing desk, the guest line still printed on it: ‘Han Jiyeon — one guest.’\n\n“I meant to throw it away and couldn’t. I still haven’t heard what the person standing beside my name was thinking that day.” Water ran off the tip of her umbrella.\n\n“Coffee? Today we talk about you, {name}, not my family.” She waited where she was.\n\nThe café lights shone across the crossing. {name} hadn’t said whether he’d step under the umbrella or stay at the stop.",
       "jiyeon_kept_cafe_appointment": "At the main-road stop in Sinchon, rain was blurring the timetable. {name} reread Jiyeon’s message. “My turn to ask you out today?”\n\nThe black sedan pulled up. Jiyeon opened her umbrella but left the car door ajar. She felt around the passenger seat until her fingers found her phone.\n\n“I passed that café on my way here. It occurred to me you always end up listening to me.” Water ran off the tip of her umbrella.\n\n“I’d like to listen today. Coffee?” She waited where she was.\n\nThe café lights shone across the crossing. {name} hadn’t said whether he’d step under the umbrella or stay at the stop."
     },
     "choices": [
@@ -1129,7 +1130,8 @@
     "title": "Changwon",
     "description": "Changwon Sungsim Hospital, Room 301. {name} checked Mother's message again in the third-floor corridor. The air smelled of disinfectant. Through the narrow window, Father sat at the edge of the bed and asked a nurse, \"Can I go back to the factory Monday?\" She shook her head before she answered. Father said nothing and looked toward the smokestacks outside.\n\nThe hands that had worked a factory floor all his life kept smoothing the blanket even here. {name} held the handle without moving. The time spent coming down and the six years he could no longer avoid overlapped across one palm.\n\nThe trip from Seoul had taken nearly three hours. Opening the door would take one second. Father still did not know his son was there.",
     "description_if_known": {
-      "arc_sangchul_03_seen": "Outside Room 301 at Changwon Sungsim Hospital, {name} checked his phone. A message sent by a contact he had met through Sangchul, when the train reached Daejeon on the way down, was still on the screen: \"A seat opened tonight. You can come straight back to Seoul, right?\"\n\nThe third-floor corridor smelled of disinfectant. Through the narrow window, Father asked a nurse, \"Can I go back to the factory Monday?\" She shook her head. Father said nothing and looked toward the smokestacks outside.\n\nWhen {name} touched the handle, the phone buzzed again: \"Please answer by seven.\" The trip from Seoul had taken nearly three hours. Opening the door would take one second. Father still did not know his son was there."
+      "arc_sangchul_03_seen": "Outside Room 301 at Changwon Sungsim Hospital, {name} checked his phone. A message sent by a contact he had met through Sangchul, when the train reached Daejeon on the way down, was still on the screen: \"A seat opened tonight. You can come straight back to Seoul, right?\"\n\nThe third-floor corridor smelled of disinfectant. Through the narrow window, Father asked a nurse, \"Can I go back to the factory Monday?\" She shook her head. Father said nothing and looked toward the smokestacks outside.\n\nWhen {name} touched the handle, the phone buzzed again: \"Please answer by seven.\" The trip from Seoul had taken nearly three hours. Opening the door would take one second. Father still did not know his son was there.",
+      "y2_hospital_weekend_visited": "Room 301 at Changwon Sungsim Hospital. The third-floor corridor smelled of the same disinfectant as that Saturday. Through the narrow window {name} could see the bedside cabinet. The ticket he had left was still on top, Father's reading glasses holding it down.\n\nFather sat at the edge of the bed and asked a nurse, \"Can I go back to the factory Monday?\" She shook her head before she answered. Father said nothing and looked toward the smokestacks outside.\n\nThat day, all Father had said was \"You came.\" {name} had managed to open the door. Today needed the words after that. He put his hand on the handle. Father did not yet know his son had come again."
     },
     "choices": [
       {
@@ -1469,6 +1471,21 @@
       {
         "text": "Close the chat without sending the photo",
         "result_text": "The picture shrank to a thumbnail. The last date in their chat was still the night at the tent bar."
+      }
+    ]
+  },
+  {
+    "id": "arc_y1_room_viewing",
+    "title": "Saturday Room Viewing",
+    "description": "At eleven on Saturday morning, {name} stood on the third floor of a studio building seven minutes' walk from the subway station. The agent entered the door code, went in first, and switched on the fluorescent light. The empty room was three times the size of a goshiwon room, and a window took up nearly one whole wall.\n\n\"Five million won deposit, and one point one million a month for rent and maintenance together.\"\n\nThe goshiwon cost 650,000 won a month. This would be 450,000 won more each month, 5.4 million won a year. But this room had its own refrigerator, and no stranger's cough came through the wall. When he turned on the sink tap, the water knocked once and then ran straight.",
+    "choices": [
+      {
+        "text": "\"I'll take this room.\" Sign the contract",
+        "result_text": "The agent spread two copies of the contract on the windowsill. {name} transferred the 5 million won deposit and picked up the pen only after the confirmation text arrived. The name box was narrower than he expected.\n\nThere were two door keys. He put one in his pocket and kept the other in his hand as he looked around the empty room once more. Four boxes would probably be enough for everything in the goshiwon room."
+      },
+      {
+        "text": "Stay at the goshiwon for now",
+        "result_text": "\"I'll save a little more and call you again.\" The agent nodded as if it were nothing and switched off the light. Only the light from the window stayed on the empty floor.\n\nOn the bus back, {name} typed \"5.4 million won\" into his phone notes and did not delete it. As he stepped into the goshiwon hallway, someone was putting water on for ramyeon. Today the sound felt a little less foreign."
       }
     ]
   }

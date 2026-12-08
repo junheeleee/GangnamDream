@@ -1335,10 +1335,10 @@ func _check_mother_table_audio() -> bool:
 	return true
 
 
-func _play_test_mood(event_id: String) -> void:
+func _play_test_mood(event_id: String, paragraph: int = 1) -> void:
 	var event: Dictionary = DataRegistry.find_event(event_id)
 	BGMPlayer.begin_story_event(event)
-	BGMPlayer.play_scene_paragraph_music(event, "", 1)
+	BGMPlayer.play_scene_paragraph_music(event, "", paragraph)
 
 
 func _check_mood_save_scope() -> bool:
@@ -1381,7 +1381,7 @@ func _check_mood_save_scope() -> bool:
 	if not BGMPlayer._current_key.is_empty():
 		_fail("the last gallery track crossed back into the capped live month")
 		return false
-	_play_test_mood("arc_intro_04_hyunsu")
+	_play_test_mood("arc_intro_04_hyunsu", 2)
 	if BGMPlayer._current_key != "hyunsu":
 		_fail("monthly mood limit silenced a character theme")
 		return false

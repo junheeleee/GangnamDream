@@ -3,6 +3,7 @@ extends RefCounted
 const WORDS := preload("res://locale/year_four_choices.json")
 const BOTTOM := ["gambling_rock_bottom", "gambling_rock_bottom_father_passed"]
 const CONTRACT := "arc_y4_borrowed_name_self"
+const FATHER_FINAL_PRESENT := "arc_y4_father_final_contact_present"
 const DOCUMENT_GAP := "arc_y4_borrowed_name_document_gap"
 const COUNTER_PRINCIPAL := 90_000_000
 const LOSS_CAP := 20_000_000

@@ -719,7 +719,7 @@ CHOICE_KEYS = {"text", "text_if_moral", "conditions", "body_blocked_cue", "skill
                "investment_effects", "market_buy", "market_sell", "tendency", "route", "grant_job",
                "grant_job_display", "first_paycheck_ratio", "replace_current_job",
                "conditions_note", "deferred_follow_up", "deferred_delay",
-               "foreshadow", "bridge_summary", "clues", "give_items", "requires_item", "requires_story_fact", "housing_keepsake",
+               "foreshadow", "bridge_summary", "clues", "give_items", "requires_item", "requires_story_fact", "housing_keepsake", "housing_upgrade",
                "year_scene", "choice_kind", "october_cart_appointment", "v2_obligation_id",
                "v2_player_initiated_character",
                "opportunity_unavailable_fallback"}
