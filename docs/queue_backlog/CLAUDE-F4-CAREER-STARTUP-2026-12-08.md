@@ -33,7 +33,7 @@
 | M59 | `arc_y5_contract_execution_career` → 발령·거절·퇴직 | `arc_y5_startup_contract_execution_c3` → 경보와 이체 |
 | M60 | `arc_final_countdown_career_executed` → 환승역 세 저녁 | `arc_final_countdown_startup_executed` → 세 문 |
 
-수진(고객사 담당)은 새 인물이 아니다. 창업 줄기의 첫 사용자 장면에 실제로 나오는지 먼저 확인하고, 나오지 않으면 원고에서 ‘첫 고객’으로 바꾼다. 현수는 직장 M60에서만 쓴다. 현수 관계가 끊긴 판(`arc_y3_hyunsu_verdict` 단절)에서는 국밥집 선택을 ‘오래 미룬 동기 모임’으로 바꾼 변주를 쓴다.
+수진(고객사 담당)은 새 인물이 아니다. 창업 줄기의 첫 사용자 장면에 실제로 나오는지 먼저 확인하고, 나오지 않으면 원고에서 ‘첫 고객’으로 바꾼다. 직장 M60의 현수는 그대로 둔다. 현수 관계를 끊는 플래그가 없어 모든 판에서 연락이 닿는다.
 
 ## 5. 작업 순서
 
