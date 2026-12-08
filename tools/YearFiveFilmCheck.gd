@@ -111,6 +111,8 @@ func _check_father_call_route() -> void:
 	var call := source.find("return \"%s\"" % FATHER_CALL)
 	if gate < 0 or call < gate or call - gate > 400:
 		_fail("W235 father call is not gated by the M55 ward choice")
+	if source.find("_fmt(_ending_description_with_year_five(_ending_data))") < 0:
+		_fail("the ending page does not read the M55 ward choice")
 
 
 func _check_readers() -> void:

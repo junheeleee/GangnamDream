@@ -22281,7 +22281,7 @@ func _show_ending(ending_id: String) -> void:
 	_ending_cg_path = _get_ending_cg_path(_ending_data)
 	_ending_finale_beat_index = 0
 	_ending_finale_beats = _ending_description_beats(
-			_fmt(_resolved_ending_description(_ending_data)))
+			_fmt(_ending_description_with_year_five(_ending_data)))
 	if not _ending_cg_path.is_empty() and ImageRegistry.has_texture(_ending_cg_path):
 		MetaProgression.record_cg_unlocked(ending_cg_id)
 	_ending_new_achievements = Array(MetaProgression.get_new_unlocks().get("achievements", [])).duplicate()
@@ -22792,14 +22792,15 @@ func _gamble_ending_display(ending: Dictionary) -> Dictionary:
 
 const YEAR_FIVE := preload("res://systems/YearFiveChoices.gd")
 
-func _resolved_ending_description(ending: Dictionary) -> String:
-	var prose := _resolved_ending_description_base(ending)
+# 5년차 M55 병실 선택은 결말 마지막 문단 앞 한 줄로 읽는다(라우팅·변주 해석은 그대로).
+func _ending_description_with_year_five(ending: Dictionary) -> String:
+	var prose := _resolved_ending_description(ending)
 	if FULL_STORY_FLOW.is_full_run():
 		prose = YEAR_FIVE_FILM.with_ending_coda(prose, GameState.flags)
 	return prose
 
 
-func _resolved_ending_description_base(ending: Dictionary) -> String:
+func _resolved_ending_description(ending: Dictionary) -> String:
 	var ending_desc := str(ending.get("description", ""))
 	var ending_know = ending.get("description_if_known", null)
 	var jiyeon := YEAR_FIVE.jiyeon_status()
