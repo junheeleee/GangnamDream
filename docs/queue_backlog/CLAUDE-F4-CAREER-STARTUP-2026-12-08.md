@@ -51,3 +51,13 @@
 - **직장 원고 완료.** M59 실행 장면에서 반려된 앞 장면을 부르던 문장(임시 직원의 조건부 약속, 현수의 거절, 민서의 저녁)을 M52 회의실과 ‘다섯 해 동안 회사에 내준 저녁’으로 바꿨다(KO·EN). M52 제안과 어긋나던 발령 수당(월 30만원)은 45만원으로 맞췄다. 세 장면(M52·M59·M60)의 JA·ZH-CN·ZH-TW 원고를 쓰고 접수 72건을 남겼다. 아직 `author_only`다.
 - **배선은 부동산과 같은 방식으로 한다(정정).** 부동산은 5장 피날레 장부(`Chapter5FinaleRoute`)가 아니라 `content/meta/r3_story.json`(장면 id 표) + `systems/R3PropertySettlement.gd`(정산) + GameState의 `_r3_final_event`(W235 예치 → W238 보증 → W239 아버지 → W240 서명/귀환)와 `r3_story_receipts`(저장 안전 영수증)로 편성한다. 5장 장부는 투자 안전판·일반판 두 프로필만 소유한다. 직장은 같은 틀로 `content/meta/career_contract_story.json`(M52 제안·M59 실행·M60 카운트다운 id), `systems/CareerContract.gd`(진입 판정 §3, 수당·이탈금 계산), GameState의 주차 라우터 한 곳(W207 제안, W235 실행, W240 카운트다운)과 영수증 키 하나로 만든다. 저장 복원은 `_restore_r3_story_reads`처럼 실제로 적용된 선택만 이어 준다. 런타임 검사는 `tools/R3PropertyFinanceCheck.gd`를 본떠 실행·거절·퇴직 세 판과 저장 왕복을 확인한다.
 - **엔딩 라우팅은 사전 승인 항목이다.** 실행 결과가 결말을 바꾸는 부분(844 F4 3번)은 사용자 12-02 ‘완성’ 판정을 근거로 하되, 바꾸는 결말 목록을 이 문서에 먼저 적고 착수한다. 직장 실행은 30억을 직접 만들지 않으므로, 결말은 기존 비강남 결말 안에서 변주(`description_if_known`)로 읽는 것을 기본으로 한다.
+
+## 8. Codex 구현 사양 (직장, 12-08)
+
+Claude가 원고·번역(§7)까지 마쳤다. 배선은 W195~W240의 5장 인과 경로(`CHAPTER5_CAUSAL_ROUTE`, 투자형 진입 W195), 5장 피날레 장부(투자 안전판 W221, 일반판 W224), 부동산 R3와 맞물려 저장 불변식이 많으므로 Codex가 맡는다.
+
+1. **데이터.** `content/meta/career_contract_story.json`: `{"offer": "arc_y5_contract_cover_career", "execution": "arc_y5_contract_execution_career", "countdown": "arc_final_countdown_career_executed", "offer_week": 207, "execution_week": 235, "countdown_week": 240}`.
+2. **진입(W207, 한 번).** §3 조건 + 5장 인과 경로·R3 예치·5장 피날레 진입이 없는 판. 진입 판정은 `systems/CareerContract.gd`의 순수 함수로 두고, GameState에 영수증 키 하나(`career_contract_receipts`, 주차별 `{event_id, choice_index}`)를 둔다. 플래그·출연진·구 저장으로 진입을 추론하지 않는다.
+3. **실행(W235).** M52 영수증이 있는 판만. 선택 0 발령 수락: `monthly_income` +450,000원 `[첫 실행 재조정]`, 12개월 안 퇴사 시 600만원 차감. 선택 1 거절: 변화 없음. 선택 2 퇴직: 기존 퇴직 함수 사용. 세 선택 모두 영수증만 남기고 새 플래그를 만들지 않는다.
+4. **카운트다운(W240).** 실행 선택 0을 고른 판만. 세 선택(회사·국밥집·집)은 결정 선택이며, 독자는 엔딩이다. 엔딩 변주(`description_if_known`) 원고는 Claude가 쓴다. 대상은 기존 비강남 결말(`stable_success`·`ordinary_life` 등) 안의 변주이며, `finish_run` 라우팅은 바꾸지 않는다. 변주 키와 결말 목록이 정해지면 Claude가 5언어로 쓴다.
+5. **검사.** `tools/R3PropertyFinanceCheck.gd`를 본떠 진입·비진입, 실행 3선택, 카운트다운 3선택, W235/W240 저장 왕복, 부동산 판과의 상호 배타를 확인한다. `event_lifecycle`에서 세 id를 빼고 inventory·volume·director·audio·direction 원장을 갱신한다(2년차 장면 활성화 때와 같은 목록).
