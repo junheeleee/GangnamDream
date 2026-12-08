@@ -26,7 +26,7 @@
 | 고조 | M20 | **`arc_y2_chosen_door_none`** | W45 ‘모두 지난 시각’을 읽은 판. 같은 실수가 다시 하루를 가져간다 |
 | 반전 | M21 | **`arc_y2_open_door_cost`** / `_explanation` / `_cancel_repeat` | M20 상철 문의 선택별: 한 구역만 들어감→정산서, 사람들 앞에서 물음→기다린 담당자, 출입증 반납→반복 초대 |
 | 반전 | M23 | **`arc_y2_hospital_door`** | 아버지 생존 판. 기존 W89 `arc_father_03_hospital` 다음 주말 |
-| 보스 | M24 | 기존 `arc_father_04_visit`. 이어 **`arc_y2_year_boss_receipts`**, 기존 `arc_year2_close` | 병실 문(M23)의 선택을 W96 병실 장면이 읽게 한다(미구현, §6) |
+| 보스 | M24 | 기존 `arc_father_04_visit`, 기존 `arc_year2_close` | 병실 문(M23) 토요일 방문을 W96 병실 장면이 읽는다(§6). 보스 결산 장면은 중복이라 켜지 않음 |
 
 재혁·근무지 문을 고른 판의 M20~21은 기존 `arc_jaehyuk_02b_favor`(W80), 근무지 장면이 맡는다. 지연 갈래(`arc_y2_jiyeon_chosen_door`, `_relationship_fork`)는 1년차 지연 금요일 영수증이 있는 판의 M20·M22로 넣는다(2단계). `arc_y2_daeun_relationship_fork`는 활성 `arc_daeun_03_fork`와 같은 갈림을 다시 연다. 그래서 켜지 않는다(중복 판정). `arc_y2_casino_chosen_door`는 M19 `arc_sangchul_casino_*`와 정선 도착이 겹친다. 이것도 켜지 않는다. `arc_y2_money_structure`는 열린 빚 영수증 생산자가 없어 보류한다.
 
@@ -50,4 +50,6 @@
 
 **병실 회수.** M23 병실 문의 ‘토요일 첫 차’는 기억 선택이 되어 `y2_hospital_weekend_visited`를 남긴다. W96 `arc_father_04_visit`가 이 기억을 읽어, 서랍 위 승차권과 “왔나” 한마디 다음 말을 해야 하는 두 번째 방문으로 연다(5언어, 상철 문자 변주가 있으면 그쪽이 먼저). W89 통화에서 첫 차로 달려간 판에는 주말 문을 열지 않는다. 원고의 ‘입원 사흘째’는 W89 통화 뒤 2주 이상 지나 열리므로 ‘아직 입원 중’으로 고쳤다.
 
-**남은 일.** ① `arc_y2_year_boss_receipts` 배치. ② §4-3 재측정.
+**보스 결산 장면은 켜지 않는다.** `arc_y2_year_boss_receipts`는 같은 W96 밤의 `arc_year2_close`와 구조가 같다(연말 밤, 종이 한 장에 일정·이름·숫자를 옮김). 연달아 두 번 나오면 결산이 반복된다. 원고도 ‘문 또는 남은 주소 기록’처럼 경로를 일반화해, 이번에 켠 상철 문·지연 동행·병실 토요일 같은 실제 장면 기록을 부르지 않는다. 2년차 보스 결정은 W96 병실 문이 소유하고, 그 장면이 M23 선택을 읽는다.
+
+**남은 일.** §4-3 재측정.
