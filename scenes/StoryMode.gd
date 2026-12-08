@@ -1399,7 +1399,7 @@ func _broker_at_sangchul() -> bool:
 func _available_outing() -> String:
 	if _read_only_replay or not FULL_STORY_FLOW.is_full_run() or _appointment_in_progress():
 		return ""
-	var free_evening: bool = str(_current.get("background", "")) in ["current_housing", "goshiwon_room", "goshiwon_hallway"] or _current.get("id") in ["arc_job_vs_invest", "arc_first_job_week"]
+	var free_evening: bool = str(_current.get("background", "")) in YEAR_ONE_CONTINUITY.FREE_EVENING_BACKGROUNDS or _current.get("id") in YEAR_ONE_CONTINUITY.FREE_EVENING_EVENTS
 	var finished := _pending_after_result and not _paragraphs.is_empty() and _para_index >= _paragraphs.size() - 1
 	return YEAR_ONE_CONTINUITY.outing_for(str(_current.get("id", "")), free_evening, finished and _pending_follow_up.is_empty())
 
@@ -3988,7 +3988,7 @@ const YEAR_ONE_CONTINUITY := preload("res://systems/YearOneFilm.gd")
 
 func _decision_result(id: String, idx: int, source: String) -> String:
 	if not _read_only_replay:
-		if id == "gamble_y5_last_table":
+		if id == YEAR_FIVE.LAST_TABLE:
 			var old := YEAR_FIVE.receipt(id, GameState.turn)
 			if not old.is_empty() and not old.has("casino_door") and not str(old.get("result", "")).is_empty():
 				return YEAR_FIVE.line("old_casino_result_" + str(idx))
@@ -3997,7 +3997,7 @@ func _decision_result(id: String, idx: int, source: String) -> String:
 			source += "\n\n" + YEAR_FIVE.line("filing_exit")
 		source = YEAR_FOUR.result(id, idx, YEAR_TWO.result(id, idx, source))
 		source = YEAR_ONE_CONTINUITY.with_investment_advice(id, idx, source)
-		if id == "arc_daeun_01_meet":
+		if id == YEAR_ONE_CONTINUITY.DAEUN_FIRST:
 			source += "\n\n" + YEAR_ONE_CONTINUITY.line("store_hint")
 		if id == YEAR_ONE_CONTINUITY.DAEUN_REGULAR and idx < 3 and not YEAR_ONE_CONTINUITY.has_first_name():
 			source = YEAR_ONE_CONTINUITY.line("introduce") + "\n\n" + source
@@ -5302,7 +5302,7 @@ func _load_next_event():
 			return
 		var previous_event_id := str(_current.get("id", "")).strip_edges()
 		event_id = str(_queue.pop_front())
-		if event_id == "gamble_y5_last_table" and not _read_only_replay and str(_pending_restore_context.get("phase", "")) != "result" \
+		if event_id == YEAR_FIVE.LAST_TABLE and not _read_only_replay and str(_pending_restore_context.get("phase", "")) != "result" \
 				and not preload("res://systems/GambleSettlement.gd").last_table_available(GameState.flags) and FULL_STORY_FLOW.drop_unearned_last_table():
 			dropped_casino_root = true
 			_pending_restore_context.clear()
@@ -5601,7 +5601,7 @@ func _resolved_choice_result_portrait_id(choice: Dictionary) -> String:
 		else _resolved_event_portrait_id()
 
 func _resolved_story_surface_portrait_id() -> String:
-	if _current.get("id") == "arc_y4_father_final_contact_present" and _pending_after_result and _pending_result_choice_index == 0:
+	if _current.get("id") == YEAR_FOUR.FATHER_FINAL_PRESENT and _pending_after_result and _pending_result_choice_index == 0:
 		return ""
 	if _full_w19_reunion and _event_background_id.is_empty():
 		return ""
@@ -5981,9 +5981,9 @@ func _resolved_story_description(event: Dictionary) -> String:
 	if not _read_only_replay and FULL_STORY_FLOW.is_full_run():
 		desc_raw = DECISION_PHONE.scene_opening(event_id, desc_raw)
 		desc_raw = YEAR_FIVE.description(event_id, desc_raw)
-		if event_id == "story_pressure":
+		if event_id == YEAR_ONE_CONTINUITY.DOCK_CLUE_EVENT:
 			desc_raw += "\n\n" + YEAR_ONE_CONTINUITY.outing_line("dock_clue")
-		if event_id == "arc_pre_ending_father_call" and not EventManager.father_death_is_monotonic():
+		if event_id == YEAR_FIVE.FATHER_CALL and not EventManager.father_death_is_monotonic():
 			if GameState.flags.get("father_crisis_contact_present", false):
 				desc_raw += "\n\n" + YEAR_FIVE.line("visited")
 			elif GameState.flags.get("father_crisis_contact_missed", false):
@@ -7068,7 +7068,7 @@ func _apply_authored_result_location(play_cut_cue: bool = false) -> void:
 			_text_panel.visible = not had_booking and source > 0
 			var declined: Dictionary = _current.choices[1]
 			_present_decision_phone(str(declined.text), _quoted_reply(declined))
-	if event_id == "arc_y4_father_final_contact_present" and _pending_after_result and _pending_result_choice_index == 0:
+	if event_id == YEAR_FOUR.FATHER_FINAL_PRESENT and _pending_after_result and _pending_result_choice_index == 0:
 		_frame_father_hands(_story_source_paragraph_index(_para_index) >= 1)
 	var page_locations: Array = []
 	if _pending_after_result:
@@ -7213,7 +7213,7 @@ func _apply_authored_result_location(play_cut_cue: bool = false) -> void:
 			and _story_source_paragraph_index(_para_index) == 1
 		background_id = "bank_loan_exit_day" if at_exit else "bank_loan_counter_day"
 	elif _pending_after_result and event_id == YEAR_FIVE.APPLY:
-		background_id = W177_WITHDRAWAL_CORRIDOR if _left_filing_counter() else "office"
+		background_id = W177_WITHDRAWAL_CORRIDOR if _left_filing_counter() else YEAR_FIVE.APPLY_RETURN_BACKGROUND
 		_refresh_activities_label()
 	elif _pending_after_result and event_id == W177_SELF_REVIEW and _pending_result_choice_index == 2:
 		# The confirmation stays in the room. Only the receipt is read outside.

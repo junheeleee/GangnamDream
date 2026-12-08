@@ -7,6 +7,9 @@ const OFFER := "arc_opp_jiyeon_bunyang"
 const TERMS := "arc_y5_three_in_room_decision_other_actor"
 const FILE := "arc_y5_room_consent_receipt_jiyeon"
 const APPLY := "arc_y5_name_on_line_jiyeon"
+const LAST_TABLE := "gamble_y5_last_table"
+const FATHER_CALL := "arc_pre_ending_father_call"
+const APPLY_RETURN_BACKGROUND := "office"
 const CONDITIONS := ["cap", "review", "copies"]
 
 
