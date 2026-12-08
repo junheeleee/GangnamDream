@@ -213,15 +213,16 @@ func _check_signature_payload(
 		ending_id: String, flag_id: String, coda: Dictionary) -> void:
 	var keys: Array = coda.keys()
 	keys.sort()
-	if keys != ["kind", "text", "text_en"]:
+	# 최종 서명 문단은 KO·EN 원문과 JA·ZH-CN·ZH-TW 번역을 함께 싣는다.
+	if keys != ["ja", "kind", "text", "text_en", "zh-CN", "zh-TW"]:
 		_failures.append("%s/%s returned payload keys %s" % [ending_id, flag_id, keys])
 		return
 	if str(coda.get("kind", "")) != str(FINAL_SIGNATURE_CASES[flag_id]):
 		_failures.append("%s/%s returned kind %s" % [ending_id, flag_id, coda.get("kind", "")])
-	if str(coda.get("text", "")).strip_edges().is_empty() \
-			or str(coda.get("text_en", "")).strip_edges().is_empty():
-		_failures.append("%s/%s returned an empty KO/EN coda" % [ending_id, flag_id])
-	var surface := "%s %s" % [coda.get("text", ""), coda.get("text_en", "")]
+	for key in ["text", "text_en", "ja", "zh-CN", "zh-TW"]:
+		if str(coda.get(key, "")).strip_edges().is_empty():
+			_failures.append("%s/%s returned an empty %s coda" % [ending_id, flag_id, key])
+	var surface := "%s %s %s %s %s" % [coda.get("text", ""), coda.get("text_en", ""), coda.get("ja", ""), coda.get("zh-CN", ""), coda.get("zh-TW", "")]
 	if "final_signature_" in surface:
 		_failures.append("%s/%s leaked an internal flag onto the player surface" % [ending_id, flag_id])
 
