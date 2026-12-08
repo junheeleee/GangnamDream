@@ -129,7 +129,8 @@
     "hidden": false,
     "conditions": {
       "flag": "hyunsu_reconnected",
-      "min_turn": 80
+      "min_turn": 80,
+      "max_turn": 120
     },
     "tags": ["callback", "hyunsu", "story"],
     "cooldown": 999,
