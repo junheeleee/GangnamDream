@@ -9,6 +9,7 @@ const SEOUL_MAP_STRIP_SCRIPT = preload("res://ui_components/SeoulMapStrip.gd")
 const DEMO_CORE_LOOP_V2 = preload("res://systems/DemoCoreLoopV2.gd")
 const HANBIT = preload("res://systems/HanbitRecruitment.gd")
 const YEAR_ONE_FILM := preload("res://systems/YearOneFilm.gd")
+const YEAR_TWO_FILM := preload("res://systems/YearTwoFilm.gd")
 const FULL_STORY_FLOW = preload("res://systems/FullStoryFlow.gd")
 const BODY_BAND_SCENES = preload("res://systems/BodyBandScenes.gd")
 const BODY_TIDE = preload("res://systems/BodyTide.gd")
@@ -8474,6 +8475,9 @@ func _next_arc_id(
 			var first_line := FULL_STORY_FLOW.year_one_first_line_callback()
 			if not first_line.is_empty() and EventManager.deferred_event_is_eligible(first_line):
 				return first_line
+		var year_two := YEAR_TWO_FILM.scheduled(t, father_is_passed)
+		if not year_two.is_empty():
+			return year_two
 
 	var consent_scene := _jiyeon_consent_scene(t, f)
 	if not consent_scene.is_empty():

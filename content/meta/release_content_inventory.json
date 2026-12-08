@@ -255,11 +255,11 @@
     "ko_events": 1838,
     "en_events": 1838,
     "event_ids_sha256": "98f372ed8fef72e2b4f63aa1953077692195afe66d7bcb932d5d70a0b7640a16",
-    "shipping_ko_events": 1745,
-    "shipping_en_events": 1745,
-    "shipping_event_ids_sha256": "2dbcf60c16963cf8d9bf474bd57db1e512e4bfd69536a875e47b7fed816ba6f2",
-    "author_only_events": 93,
-    "author_only_event_ids_sha256": "964f1be4a2ceb0bb596638cd6edbf3b96785deda188ab4511fda20db55513a5c",
+    "shipping_ko_events": 1752,
+    "shipping_en_events": 1752,
+    "shipping_event_ids_sha256": "488ce354a85d6f7aed66566505fed0223f8c9b16d6f9b7088b0093758403c813",
+    "author_only_events": 86,
+    "author_only_event_ids_sha256": "90589c3bf269d96b88440e1d6af391e10d7914ca344de279b06734c27b91b98b",
     "ko_endings": 35,
     "en_endings": 35,
     "ending_ids_sha256": "3c26984721dc1ee6a18d472b854b30578982f43632d05a3d004ad99cb247c118",
@@ -664,7 +664,7 @@
         "tokens_ko": ["키스", "입을 맞", "첫날밤", "첫밤", "침대 위", "밤의 나머지", "불을 껐", "서로를 원"],
         "tokens_en": ["kiss", "first night", "on the bed", "rest of the night", "turned off the light", "wanted each other"],
         "reviewed_search_noise_ids": ["callback_cut_sns_echo", "arc_y4_father_final_contact_present", "arc_final_week"],
-        "expected_event_count": 125, "expected_file_count": 25, "expected_ids_sha256": "6c41177e2947aa046c1bf9dd021448592bd8a355f8af3ca55717745405862bf0", "expected_content_sha256": "cf96f15fa24bdbcd7bf36057aeb71f2cc4627cb2df2521b9209b61152316a3fa"
+        "expected_event_count": 125, "expected_file_count": 25, "expected_ids_sha256": "6c41177e2947aa046c1bf9dd021448592bd8a355f8af3ca55717745405862bf0", "expected_content_sha256": "ebbb5fca5b5ec89c52ae59706ab38b6662be502fc68bf22aa3a72923909a2e30"
       },
       "facts": [
         {

@@ -2,6 +2,7 @@
 
 ## 2026-12-08
 
+- Claude: [2년차 영화 1단계](queue_backlog/CLAUDE-Y2-FILM-PLAN-2026-12-08.md). 보류 원고 7편을 켰다(상철 소개 확인 M14 → 두 번째 문 M20 → 선택별 청구 M21 3종, 문 없음 M20, 병실 주말 M23). 옛 월간 약속 대신 1년차 W45 문·2년차 선택 영수증으로 여는 `systems/YearTwoFilm.gd`를 만들었다. ‘유급 근무 확인 번호’처럼 이 판에서 생기지 않는 사실은 중립화했다. JA·ZH-CN·ZH-TW 원고와 접수 168건을 남기고, `YearTwoFilmCheck` 런타임 검사(MainGame W54 편성 포함)를 등록했다. 생명주기·등급·분량·감독 원장을 갱신했다. `arc_y2_daeun_relationship_fork`(활성 `arc_daeun_03_fork`와 중복)와 `arc_y2_casino_chosen_door`(M19 카지노와 겹침)는 켜지 않기로 판정했다.
 - Claude(Codex 토큰 소진 대행): main CI 빨강 5건 수리(PR #85). StoryMode 새 id 리터럴 11개를 연차 모듈 상수로 옮기고, W190 아버지 장면 배경 계약을 정렬했다. 2·4년차 돈 표시 호출을 번역 감사에 등록하고, 간격 재정의 2곳을 UIStyle로 옮겼다. 로컬에 Godot 4.6.2를 설치해 전체 감사를 병행했다.
 - Claude: [‘방 보러 가는 토요일’](queue_active/ORDER-845.md) `arc_y1_room_viewing`(5언어). 고시원 판이 원룸 자격(800만원)을 얻으면 W25~43 첫 빈 주에 열린다. 서명하면 새 선택 키 `housing_upgrade`로 기존 이사 함수를 호출하고, 퇴실·입주 장면이 이어진다. 거절은 유지된다. `RoomViewingCheck` 런타임 검사(제안·서명·거절·자격 없음·5언어)를 audit.sh에 등록했다. 접수 18건, 생명주기·등급·분량·감독 원장 갱신.
 

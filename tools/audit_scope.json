@@ -4534,6 +4534,17 @@
       ]
     },
     {
+      "tool": "tools/YearTwoFilmCheck.tscn",
+      "godot": true,
+      "why": "2년차 영화 편성(1년차 문·선택 영수증)",
+      "paths": [
+        "content/events/**",
+        "scenes/MainGame.gd",
+        "systems/YearTwoFilm.gd",
+        "systems/YearOneFilm.gd"
+      ]
+    },
+    {
       "tool": "tools/RoomViewingCheck.tscn",
       "godot": true,
       "why": "첫해 방 보러 가는 토요일·서명 이사",

@@ -5,17 +5,17 @@
   "hash_semantics": "sha256(UTF-8 sorted unique IDs joined by LF with one trailing LF)",
   "counts": {
     "packaged_events": 1838,
-    "shipping_events": 1745,
-    "author_only_events": 93,
-    "tagged_author_only_events": 83,
-    "ledger_only_author_only_events": 10
+    "shipping_events": 1752,
+    "author_only_events": 86,
+    "tagged_author_only_events": 77,
+    "ledger_only_author_only_events": 9
   },
   "sha256": {
     "packaged_event_ids": "e69e46a84fa268510b236632e490d42bbfb89a16b71cc8f6d5375ac3e5fe0f1e",
-    "shipping_event_ids": "2a2d65243b08b16b301e7b4d378220b260520c3fd70adfdc3b643942e3579c65",
-    "author_only_event_ids": "e30738a9b50d53c508dbcc4932c0172fd514a3c4fadef4324e63931467140729",
-    "tagged_author_only_event_ids": "7236b39db09eb4ef6b27f490b3ee6b34351a5ee6a5065857d1fd88166db22b56",
-    "ledger_only_author_only_event_ids": "711f207569c81fedbfdd2d820323c3dc18f304763167eafac0b2921f5d167a73"
+    "shipping_event_ids": "3ab384a7e6ef2ac1e0586109bb0720560c3a3b9ac52679ea48c5705adc02313a",
+    "author_only_event_ids": "eb401828f83c72781486a2cf4adcb15b9a6dcb06ca644ca7cc3254e3edccc93f",
+    "tagged_author_only_event_ids": "159d9dae674f8d96c6366b5522fb4f02ee71117157abfa729d1917159283067a",
+    "ledger_only_author_only_event_ids": "48249bce24242b990b64e0c66f8b3d79867c5eb0db8e029a12c7470e88d7a3f3"
   },
   "contract": {
     "weight": 0,
@@ -55,17 +55,10 @@
     "arc_y1_hyunsu_result_fail_after_move",
     "arc_y1_jiyeon_first_bill_date",
     "arc_y2_casino_chosen_door",
-    "arc_y2_chosen_door_none",
     "arc_y2_daeun_relationship_fork",
-    "arc_y2_hospital_door",
     "arc_y2_jiyeon_chosen_door",
     "arc_y2_jiyeon_relationship_fork",
     "arc_y2_money_structure",
-    "arc_y2_open_door_cost",
-    "arc_y2_open_door_cost_cancel_repeat",
-    "arc_y2_open_door_cost_explanation",
-    "arc_y2_sangchul_chosen_door",
-    "arc_y2_sangchul_source_review",
     "arc_y2_year_boss_receipts",
     "arc_y3_birthday_father_call",
     "arc_y3_cost_after_buried",

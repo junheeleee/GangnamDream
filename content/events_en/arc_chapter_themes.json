@@ -292,7 +292,7 @@
   {
     "id": "arc_y2_chosen_door_none",
     "title": "A Time Already Past",
-    "description": "One address remained inside a calendar alert that had faded gray. At 11:43 p.m., its visit time still marked the one place {name} could actually have reached today, but no arrival record carried his name.\n\nThe person who sent the address had left one short message: ‘Today's session has ended.’ Beneath it sat the end time and confirmation number for the paid shift {name} had kept instead. One side of the screen held an address he had not reached; the other held work he had actually finished on the same date.\n\nChoosing no door had still spent the day. Now he had to decide how to record the missed promise: apologize directly, keep the address and time as an open record, or keep only the completed shift and close the contact route too.",
+    "description": "One address remained inside a calendar alert that had faded gray. At 11:43 p.m., its visit time still marked the one place {name} could actually have reached today, but no arrival record carried his name.\n\nThe person who sent the address had left one short message: ‘Today's session has ended.’ Beneath it sat the record of the other work {name} had finished at that hour instead. One side of the screen held an address he had not reached; the other held work he had actually finished on the same date.\n\nChoosing no door had still spent the day. Now he had to decide how to record the missed promise: apologize directly, keep the address and time as an open record, or keep only the finished work and close the contact route too.",
     "choices": [
       {
         "text": "Contact one person and apologize for not going today",
@@ -300,11 +300,11 @@
       },
       {
         "text": "Record the missed address, time, and ‘did not arrive’",
-        "result_text": "{name} wrote ‘did not arrive’ beside that address and time. A blank that was neither profit nor expense became a record for the first time. No message went out, and the completed-shift confirmation remained on its separate line."
+        "result_text": "{name} wrote ‘did not arrive’ beside that address and time. A blank that was neither profit nor expense became a record for the first time. No message went out, and the record of the work he had finished instead remained on its separate line."
       },
       {
-      "text": "Keep only the completed shift and close the missed address and contact thread in the archive",
-      "result_text": "{name} attached only the paid-shift confirmation to the ledger. He moved the gray address notice and its conversation into an archive labeled ‘Closed Doors’ and removed them from the first screen.\n\nWhat he had missed on the day he protected his income survived only in the archive title. This month's record kept neither an address to revisit nor an open thread in which to apologize."
+      "text": "Keep only the finished work and close the missed address and contact thread in the archive",
+      "result_text": "{name} attached only the record of the work he had finished to the ledger. He moved the gray address notice and its conversation into an archive labeled ‘Closed Doors’ and removed them from the first screen.\n\nWhat he had missed on the day he finished other work survived only in the archive title. This month's record kept neither an address to revisit nor an open thread in which to apologize."
       }
     ]
   },

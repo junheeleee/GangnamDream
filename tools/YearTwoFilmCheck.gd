@@ -1,0 +1,112 @@
+extends Node
+## 2년차 영화 편성: 1년차·2년차에 실제로 읽은 장면과 선택만 다음 장면을 여는지 확인한다.
+
+const MainGameScript = preload("res://scenes/MainGame.gd")
+const FLOW := preload("res://systems/FullStoryFlow.gd")
+const Y2 := preload("res://systems/YearTwoFilm.gd")
+
+var _failures: Array[String] = []
+
+
+func _ready() -> void:
+	_check_sangchul_line()
+	_check_cost_by_choice()
+	_check_no_door_line()
+	_check_hospital()
+	_check_localized()
+	if not _failures.is_empty():
+		for failure in _failures:
+			push_error("YEAR_TWO_FILM_CHECK_FAIL " + failure)
+		get_tree().quit(1)
+		return
+	print("YEAR_TWO_FILM_CHECK_OK sangchul=3 cost=3 none=1 hospital=2 localized=28")
+	get_tree().quit(0)
+
+
+func _fresh() -> void:
+	LocaleManager.language = "ko"
+	DataRegistry.reload()
+	GameState.start_new_game()
+	if not FLOW.initialize_fresh_run():
+		_fail("full story run could not start")
+
+
+func _receipt(week: int, event_id: String, choice_index: int = 0) -> void:
+	var state: Dictionary = GameState.flags[FLOW.STATE_KEY]
+	var reads: Dictionary = state.get("read_receipts", {})
+	var rows: Array = reads.get(str(week), [])
+	rows.append({"event_id": event_id, "choice_index": choice_index})
+	reads[str(week)] = rows
+	state["read_receipts"] = reads
+	GameState.flags[FLOW.STATE_KEY] = state
+
+
+func _expect(week: int, expected: String, label: String, father_passed := false) -> void:
+	var actual := Y2.scheduled(week, father_passed)
+	if actual != expected:
+		_fail("%s: W%d expected %s, got %s" % [label, week, expected, actual])
+
+
+func _check_sangchul_line() -> void:
+	_fresh()
+	_expect(54, "", "no Y1 door")
+	_receipt(45, Y2.Y1_SANGCHUL_DOOR, 1)
+	_expect(53, "", "outside source window")
+	_expect(54, Y2.SOURCE_REVIEW, "Y1 Sangchul door opens the source review")
+	var game: Object = MainGameScript.new()
+	GameState.turn = 54
+	if game._next_arc_id(54, true) != Y2.SOURCE_REVIEW:
+		_fail("MainGame did not route W54 to the source review (got %s)" % game._next_arc_id(54, true))
+	game.free()
+	_receipt(54, Y2.SOURCE_REVIEW, 2)
+	_expect(55, "", "source review closes after reading")
+	_expect(78, Y2.SANGCHUL_DOOR, "source review opens the second Sangchul door")
+
+
+func _check_cost_by_choice() -> void:
+	for pair in [[0, Y2.COST_EXPLANATION], [1, Y2.COST], [2, Y2.COST_CANCEL]]:
+		_fresh()
+		_receipt(78, Y2.SANGCHUL_DOOR, int(pair[0]))
+		_expect(83, str(pair[1]), "M20 choice %d" % int(pair[0]))
+		_receipt(83, str(pair[1]))
+		_expect(84, "", "cost closes after reading")
+
+
+func _check_no_door_line() -> void:
+	_fresh()
+	_receipt(45, Y2.Y1_NO_DOOR, 2)
+	_expect(78, Y2.DOOR_NONE, "Y1 missed doors return in M20")
+	_receipt(78, Y2.DOOR_NONE)
+	_expect(79, "", "missed-door scene closes")
+
+
+func _check_hospital() -> void:
+	_fresh()
+	_expect(91, "", "no hospital stay read")
+	_receipt(89, Y2.FATHER_HOSPITAL)
+	_expect(91, Y2.HOSPITAL, "hospital weekend after the W89 stay")
+	_expect(91, "", "father passed", true)
+
+
+func _check_localized() -> void:
+	var ids := [Y2.SOURCE_REVIEW, Y2.SANGCHUL_DOOR, Y2.DOOR_NONE, Y2.COST, Y2.COST_EXPLANATION, Y2.COST_CANCEL, Y2.HOSPITAL]
+	LocaleManager.language = "ko"
+	DataRegistry.reload()
+	var korean := {}
+	for id in ids:
+		korean[id] = str(DataRegistry.find_event(id).get("title", ""))
+		if korean[id].is_empty():
+			_fail("%s missing in Korean" % id)
+	for lang in ["en", "ja", "zh-CN", "zh-TW"]:
+		LocaleManager.language = lang
+		DataRegistry.reload()
+		for id in ids:
+			var title := str(DataRegistry.find_event(id).get("title", ""))
+			if title.is_empty() or title == korean[id]:
+				_fail("%s not localized in %s" % [id, lang])
+	LocaleManager.language = "ko"
+	DataRegistry.reload()
+
+
+func _fail(message: String) -> void:
+	_failures.append(message)
