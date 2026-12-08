@@ -28,7 +28,7 @@ EXPECTED_BRIDGE_RANDOM = 19
 # Core V2's authored hidden beats include the First Bill fragments plus the
 # fresh-only application Send and pre-plan calculation. They are reached by
 # runtime substitution or bundle/story links, never by the random director.
-EXPECTED_REGISTERED_EVENTS = 1752
+EXPECTED_REGISTERED_EVENTS = 1753
 EXPECTED_DIRECT_ONLY_EVENTS = {
     "story_startup_bank_offer",
     "story_month_cash_note",

@@ -5,16 +5,16 @@
   "hash_semantics": "sha256(UTF-8 sorted unique IDs joined by LF with one trailing LF)",
   "counts": {
     "packaged_events": 1838,
-    "shipping_events": 1752,
-    "author_only_events": 86,
-    "tagged_author_only_events": 77,
+    "shipping_events": 1753,
+    "author_only_events": 85,
+    "tagged_author_only_events": 76,
     "ledger_only_author_only_events": 9
   },
   "sha256": {
     "packaged_event_ids": "e69e46a84fa268510b236632e490d42bbfb89a16b71cc8f6d5375ac3e5fe0f1e",
-    "shipping_event_ids": "3ab384a7e6ef2ac1e0586109bb0720560c3a3b9ac52679ea48c5705adc02313a",
-    "author_only_event_ids": "eb401828f83c72781486a2cf4adcb15b9a6dcb06ca644ca7cc3254e3edccc93f",
-    "tagged_author_only_event_ids": "159d9dae674f8d96c6366b5522fb4f02ee71117157abfa729d1917159283067a",
+    "shipping_event_ids": "92493ff1d51546babae61400b26b8d5e18b36e75ca0a9fc4c70f7d12ee35b734",
+    "author_only_event_ids": "965e569c97f97ce5d0381dad85bb59afbe6cba71464f347359854e4f5856b4ff",
+    "tagged_author_only_event_ids": "74a80d30f25576bc0c4dcb50b38dfa0bd93be97dcdaec63fdd83ddbc4031474a",
     "ledger_only_author_only_event_ids": "48249bce24242b990b64e0c66f8b3d79867c5eb0db8e029a12c7470e88d7a3f3"
   },
   "contract": {
@@ -56,7 +56,6 @@
     "arc_y1_jiyeon_first_bill_date",
     "arc_y2_casino_chosen_door",
     "arc_y2_daeun_relationship_fork",
-    "arc_y2_jiyeon_chosen_door",
     "arc_y2_jiyeon_relationship_fork",
     "arc_y2_money_structure",
     "arc_y2_year_boss_receipts",

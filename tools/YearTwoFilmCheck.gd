@@ -12,6 +12,7 @@ func _ready() -> void:
 	_check_sangchul_line()
 	_check_cost_by_choice()
 	_check_no_door_line()
+	_check_jiyeon_door()
 	_check_hospital()
 	_check_localized()
 	if not _failures.is_empty():
@@ -19,7 +20,7 @@ func _ready() -> void:
 			push_error("YEAR_TWO_FILM_CHECK_FAIL " + failure)
 		get_tree().quit(1)
 		return
-	print("YEAR_TWO_FILM_CHECK_OK sangchul=3 cost=3 none=1 hospital=2 localized=28")
+	print("YEAR_TWO_FILM_CHECK_OK sangchul=3 cost=3 none=1 jiyeon=4 hospital=4 localized=32")
 	get_tree().quit(0)
 
 
@@ -83,16 +84,51 @@ func _check_no_door_line() -> void:
 	_expect(79, "", "missed-door scene closes")
 
 
+func _check_jiyeon_door() -> void:
+	_fresh()
+	_receipt(40, Y2.Y1_JIYEON_TABLE, 1)
+	_expect(78, "", "declined Friday table does not open Jiyeon's door")
+	_fresh()
+	_receipt(40, Y2.Y1_JIYEON_TABLE, 0)
+	_receipt(45, Y2.Y1_NO_DOOR, 2)
+	_expect(78, Y2.JIYEON_DOOR, "Friday table opens Jiyeon's M20 door before the missed door")
+	var event: Dictionary = DataRegistry.find_event(Y2.JIYEON_DOOR)
+	GameState.apply_choice(event, event.choices[2])
+	_receipt(78, Y2.JIYEON_DOOR, 2)
+	_expect(79, "", "one M20 door per run")
+	if not bool(GameState.flags.get("arc_y2_jiyeon_door_seen", false)):
+		_fail("Jiyeon door choice did not leave its memory for M22")
+	var offer: Dictionary = DataRegistry.find_event("arc_jiyeon_03_offer")
+	var known: Dictionary = offer.get("description_if_known", {})
+	if str(known.keys()[0]) != "arc_y2_jiyeon_door_seen":
+		_fail("M22 coffee scene does not read the briefing memory first")
+	_fresh()
+	_receipt(40, Y2.Y1_JIYEON_TABLE, 0)
+	_receipt(45, Y2.Y1_SANGCHUL_DOOR, 1)
+	_receipt(54, Y2.SOURCE_REVIEW, 0)
+	_expect(78, Y2.SANGCHUL_DOOR, "Sangchul line keeps M20 priority")
+
+
 func _check_hospital() -> void:
 	_fresh()
 	_expect(91, "", "no hospital stay read")
-	_receipt(89, Y2.FATHER_HOSPITAL)
-	_expect(91, Y2.HOSPITAL, "hospital weekend after the W89 stay")
+	_receipt(89, Y2.FATHER_HOSPITAL, 0)
+	_expect(91, "", "first-train visit at W89 needs no weekend door")
+	_fresh()
+	_receipt(89, Y2.FATHER_HOSPITAL, 1)
+	_expect(91, Y2.HOSPITAL, "hospital weekend after the W89 promise")
 	_expect(91, "", "father passed", true)
+	var event: Dictionary = DataRegistry.find_event(Y2.HOSPITAL)
+	GameState.apply_choice(event, event.choices[0])
+	if not bool(GameState.flags.get("y2_hospital_weekend_visited", false)):
+		_fail("Saturday visit did not leave its memory for W96")
+	var visit: Dictionary = DataRegistry.find_event("arc_father_04_visit")
+	if not (visit.get("description_if_known", {}) as Dictionary).has("y2_hospital_weekend_visited"):
+		_fail("W96 visit does not read the Saturday visit")
 
 
 func _check_localized() -> void:
-	var ids := [Y2.SOURCE_REVIEW, Y2.SANGCHUL_DOOR, Y2.DOOR_NONE, Y2.COST, Y2.COST_EXPLANATION, Y2.COST_CANCEL, Y2.HOSPITAL]
+	var ids := [Y2.SOURCE_REVIEW, Y2.SANGCHUL_DOOR, Y2.JIYEON_DOOR, Y2.DOOR_NONE, Y2.COST, Y2.COST_EXPLANATION, Y2.COST_CANCEL, Y2.HOSPITAL]
 	LocaleManager.language = "ko"
 	DataRegistry.reload()
 	var korean := {}

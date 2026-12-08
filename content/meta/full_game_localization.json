@@ -116904,8 +116904,8 @@
         "target_sha256": "93c05ec17f7bdcd7056366c2540766331f682ccd0c213ed04b3b3a8b1b757f9f"
       },
       "events:arc_y2_hospital_door:/description": {
-        "source_sha256": "803f98d10d41b09d76fb86b2eaf9b37b5cca6e115d413675f7e8b87d16e0813d",
-        "target_sha256": "3d428e1a4058a30c666bdeb9f6a877999cfbbc43df1127d342db3fa5988170e2"
+        "source_sha256": "281f299fbff59733f5d35718365450ed4696b6607267220831dafb339a4677e6",
+        "target_sha256": "78e61e4609b3b8113dff2cda1367843a7f3fef63ddbd24354239732d7dd7c54a"
       },
       "events:arc_y2_hospital_door:/title": {
         "source_sha256": "cb4d7446224cfad83770e2c0c12ca8d19e59609439c6a297a1ac06b5f0ff92f3",
@@ -117070,6 +117070,46 @@
       "events:arc_y2_sangchul_source_review:/title": {
         "source_sha256": "cf7eb9afe65995b2f460940f9e200f15110ce6abb36a2654c1978148578b77b8",
         "target_sha256": "ddd11ede0d59b882c02dff3b8f7d39531a5ff449ebd7715c3267ee04cb9a9a53"
+      },
+      "events:arc_jiyeon_03_offer:/description_if_known/arc_y2_jiyeon_door_seen": {
+        "source_sha256": "7d00da4da414d1af99aaecd3e143897b615cea0eb040bec8b995ace80d3f090b",
+        "target_sha256": "04707d348cf57c619a8daf8f4645033c4b5090480cfe55fb7e9543f8cb59b0c4"
+      },
+      "events:arc_y2_jiyeon_chosen_door:/choices/0/result_text": {
+        "source_sha256": "57149bd33f8a7430dbc63a6a41cfc40f76992a779a7771af0b6b768f95bf56a5",
+        "target_sha256": "573e6fa7cc15dcc6c69500df83dac83de7b9783b47757ee0a68d891a8b242dba"
+      },
+      "events:arc_y2_jiyeon_chosen_door:/choices/0/text": {
+        "source_sha256": "c0589bf70a11bb07194b6cc01a86064d23c336671f3ec9639d2905849d2160d9",
+        "target_sha256": "18a7b870c0c7414e49a014c3d1c2a4c444471eddad6a695e9f0a91bffa0494d2"
+      },
+      "events:arc_y2_jiyeon_chosen_door:/choices/1/result_text": {
+        "source_sha256": "919f052e651e4a7a077ddf7e5d854d084c5584ec4faf42ea1573c7c58c1c2ff3",
+        "target_sha256": "50f6335d73fdf57a596e3dc2127fb3acf2301286e39567a3f1157855b12eb5c7"
+      },
+      "events:arc_y2_jiyeon_chosen_door:/choices/1/text": {
+        "source_sha256": "770326305a59c66c7c10f40326874660bee16a8b5b42e172fee762d04016763b",
+        "target_sha256": "4116f2efc181694cdb5c9420f9e398069438a51dc562f6e7ead557fdf20a9a38"
+      },
+      "events:arc_y2_jiyeon_chosen_door:/choices/2/result_text": {
+        "source_sha256": "846a263f0ac353a9d3a274bbbeb56082bd61266d0b30935f762ac679c8f48115",
+        "target_sha256": "fb9506404d42539ac5b09723470a0ba6f85db5c3e05b46e167c2f10916be78e0"
+      },
+      "events:arc_y2_jiyeon_chosen_door:/choices/2/text": {
+        "source_sha256": "bba09c03a822bbb990eced9d82a0148fac2631ff4aa094b86f2c3dc9238e8afc",
+        "target_sha256": "8c3ef8e960ac232cab1313fcd0bb3d3e1ab9c6281f950becf46666fca9a1a1f9"
+      },
+      "events:arc_y2_jiyeon_chosen_door:/description": {
+        "source_sha256": "b25fe14dcff158432c91d4a6b0a4aff4858a848711d243a7e6bd4e67f3146bf2",
+        "target_sha256": "30c137030f8f0f3d327e33bab454dfa9a4aaf96f9ac9b54db0e91c49144d4559"
+      },
+      "events:arc_y2_jiyeon_chosen_door:/title": {
+        "source_sha256": "2972d396674e0e6b011b47da48ebf717afdd05b23e7374e7abc624543396e0c7",
+        "target_sha256": "d7f39d8657b08bf52a04717a23bc51cc9d8bc075c235ce2da0b13f5f09af9f04"
+      },
+      "events:arc_father_04_visit:/description_if_known/y2_hospital_weekend_visited": {
+        "source_sha256": "fbb9269d01f24ce64e0b901ac206856ed32b10acd1b141db998a4fe40b6551f9",
+        "target_sha256": "53fe5159ca24ede5542b505d4205104e9deeae363d4b0516b2825c045356710f"
       }
     },
     "zh-CN": {
@@ -178294,8 +178334,8 @@
         "target_sha256": "4d0dbd29bbabcb12990ea2a992a517829ce597629cb8d1658fac6ac270fe7c4b"
       },
       "events:arc_y2_hospital_door:/description": {
-        "source_sha256": "803f98d10d41b09d76fb86b2eaf9b37b5cca6e115d413675f7e8b87d16e0813d",
-        "target_sha256": "da72389908df5927ecc9f34d287db9a133f3233447202324f15c67ed7c910215"
+        "source_sha256": "281f299fbff59733f5d35718365450ed4696b6607267220831dafb339a4677e6",
+        "target_sha256": "f7e5e84c683d2b395064e7e0e55d34fec7a7eda32d1365a0ef19e3604977972e"
       },
       "events:arc_y2_hospital_door:/title": {
         "source_sha256": "cb4d7446224cfad83770e2c0c12ca8d19e59609439c6a297a1ac06b5f0ff92f3",
@@ -178460,6 +178500,46 @@
       "events:arc_y2_sangchul_source_review:/title": {
         "source_sha256": "cf7eb9afe65995b2f460940f9e200f15110ce6abb36a2654c1978148578b77b8",
         "target_sha256": "8d91170442306254639d60d52997c48ff5452aeb83732a8dd13e6917960c0f59"
+      },
+      "events:arc_jiyeon_03_offer:/description_if_known/arc_y2_jiyeon_door_seen": {
+        "source_sha256": "7d00da4da414d1af99aaecd3e143897b615cea0eb040bec8b995ace80d3f090b",
+        "target_sha256": "f0df521177d58e2d4f35c21ca747327d9d8af3861a5d71063d09bfbb20a8edac"
+      },
+      "events:arc_y2_jiyeon_chosen_door:/choices/0/result_text": {
+        "source_sha256": "57149bd33f8a7430dbc63a6a41cfc40f76992a779a7771af0b6b768f95bf56a5",
+        "target_sha256": "bd99ebfb8b7d6250e8bf549e18376fb208cf3d5d06f040e40663752fefd9b6d5"
+      },
+      "events:arc_y2_jiyeon_chosen_door:/choices/0/text": {
+        "source_sha256": "c0589bf70a11bb07194b6cc01a86064d23c336671f3ec9639d2905849d2160d9",
+        "target_sha256": "11c17c1cc9a5bcb9058c66638c14bb761384c881ecf401c8506e1ad0cedc1cad"
+      },
+      "events:arc_y2_jiyeon_chosen_door:/choices/1/result_text": {
+        "source_sha256": "919f052e651e4a7a077ddf7e5d854d084c5584ec4faf42ea1573c7c58c1c2ff3",
+        "target_sha256": "3e9301fc6086a6395f73ec26798076af6ff82e587f4fecee6269f93ace686dec"
+      },
+      "events:arc_y2_jiyeon_chosen_door:/choices/1/text": {
+        "source_sha256": "770326305a59c66c7c10f40326874660bee16a8b5b42e172fee762d04016763b",
+        "target_sha256": "5cd9af2a3a18109dde4bcb894414f6918b3045b788d0d691c178ba6d88066961"
+      },
+      "events:arc_y2_jiyeon_chosen_door:/choices/2/result_text": {
+        "source_sha256": "846a263f0ac353a9d3a274bbbeb56082bd61266d0b30935f762ac679c8f48115",
+        "target_sha256": "f5ead7fd1f5133ca09b7a3db2a2e908e870750c25ccc58f1f6726956626f3570"
+      },
+      "events:arc_y2_jiyeon_chosen_door:/choices/2/text": {
+        "source_sha256": "bba09c03a822bbb990eced9d82a0148fac2631ff4aa094b86f2c3dc9238e8afc",
+        "target_sha256": "b0fb76ea783b40e07011b4316d151aecad7e017f30cd5f01d826c83ac48de969"
+      },
+      "events:arc_y2_jiyeon_chosen_door:/description": {
+        "source_sha256": "b25fe14dcff158432c91d4a6b0a4aff4858a848711d243a7e6bd4e67f3146bf2",
+        "target_sha256": "025f8c0b60c5604e433b03acce606dba6ffc8ad81a08fc3beb27bac35e4eba88"
+      },
+      "events:arc_y2_jiyeon_chosen_door:/title": {
+        "source_sha256": "2972d396674e0e6b011b47da48ebf717afdd05b23e7374e7abc624543396e0c7",
+        "target_sha256": "136613c15b2c2a6b1a5e09fd389ad851d1af7d14d88a51fc57ee97f12452cff9"
+      },
+      "events:arc_father_04_visit:/description_if_known/y2_hospital_weekend_visited": {
+        "source_sha256": "fbb9269d01f24ce64e0b901ac206856ed32b10acd1b141db998a4fe40b6551f9",
+        "target_sha256": "18a7d4c3126bfea5d999208813c8a6a1afe9a1a2eb033827475766f17d3cd002"
       }
     },
     "zh-TW": {
@@ -239684,8 +239764,8 @@
         "target_sha256": "71f95c1004bf23f8861e4bee6987716514a43226831c48eaafc8ed265fd90be2"
       },
       "events:arc_y2_hospital_door:/description": {
-        "source_sha256": "803f98d10d41b09d76fb86b2eaf9b37b5cca6e115d413675f7e8b87d16e0813d",
-        "target_sha256": "de6d5822bbf55e7ff11e980f4e7ca721cf371d61b7ca224800a6b883b8b1dbd2"
+        "source_sha256": "281f299fbff59733f5d35718365450ed4696b6607267220831dafb339a4677e6",
+        "target_sha256": "faea6067cd00abea1e1d2107fb9c2ca374d295191c47fa385f300fed17666747"
       },
       "events:arc_y2_hospital_door:/title": {
         "source_sha256": "cb4d7446224cfad83770e2c0c12ca8d19e59609439c6a297a1ac06b5f0ff92f3",
@@ -239850,10 +239930,50 @@
       "events:arc_y2_sangchul_source_review:/title": {
         "source_sha256": "cf7eb9afe65995b2f460940f9e200f15110ce6abb36a2654c1978148578b77b8",
         "target_sha256": "005b951b2e543970da59e84412b85fc3fdfd9999c49c16f1ecfa7c65fd3c5e15"
+      },
+      "events:arc_jiyeon_03_offer:/description_if_known/arc_y2_jiyeon_door_seen": {
+        "source_sha256": "7d00da4da414d1af99aaecd3e143897b615cea0eb040bec8b995ace80d3f090b",
+        "target_sha256": "7268d0ba99c16b3d96915d70b778af4faa2a0e27df75dac478a9942dc26d511f"
+      },
+      "events:arc_y2_jiyeon_chosen_door:/choices/0/result_text": {
+        "source_sha256": "57149bd33f8a7430dbc63a6a41cfc40f76992a779a7771af0b6b768f95bf56a5",
+        "target_sha256": "6c878a81151c9008cfd3991bf3d7082026f13b5c4bb7796086011f18f8dd0be8"
+      },
+      "events:arc_y2_jiyeon_chosen_door:/choices/0/text": {
+        "source_sha256": "c0589bf70a11bb07194b6cc01a86064d23c336671f3ec9639d2905849d2160d9",
+        "target_sha256": "687fa294842837cda2461a60bbe830471cd764d0468217d384a5368b09589d41"
+      },
+      "events:arc_y2_jiyeon_chosen_door:/choices/1/result_text": {
+        "source_sha256": "919f052e651e4a7a077ddf7e5d854d084c5584ec4faf42ea1573c7c58c1c2ff3",
+        "target_sha256": "a336062cdf6c297271732ab6092cff2d08e75e6b4aa850acf8bf4b908901a2e7"
+      },
+      "events:arc_y2_jiyeon_chosen_door:/choices/1/text": {
+        "source_sha256": "770326305a59c66c7c10f40326874660bee16a8b5b42e172fee762d04016763b",
+        "target_sha256": "385a195503b7f5719653ec5e57a5ded3072379e39a1340b39c02efde40ca68bd"
+      },
+      "events:arc_y2_jiyeon_chosen_door:/choices/2/result_text": {
+        "source_sha256": "846a263f0ac353a9d3a274bbbeb56082bd61266d0b30935f762ac679c8f48115",
+        "target_sha256": "78f9fcd0e6eedfe77c70784d6e3572bd99665e3e42b7b57ff4594d0671e375a1"
+      },
+      "events:arc_y2_jiyeon_chosen_door:/choices/2/text": {
+        "source_sha256": "bba09c03a822bbb990eced9d82a0148fac2631ff4aa094b86f2c3dc9238e8afc",
+        "target_sha256": "b3ed40bc9a87cf9a1ccd9768e52248003eac75ff3d8064542e41a54f50ba67e0"
+      },
+      "events:arc_y2_jiyeon_chosen_door:/description": {
+        "source_sha256": "b25fe14dcff158432c91d4a6b0a4aff4858a848711d243a7e6bd4e67f3146bf2",
+        "target_sha256": "41f32b9103c42e9ceff4fcde6e3cc8510bf022fab788e55fddd2e8645689baa0"
+      },
+      "events:arc_y2_jiyeon_chosen_door:/title": {
+        "source_sha256": "2972d396674e0e6b011b47da48ebf717afdd05b23e7374e7abc624543396e0c7",
+        "target_sha256": "136613c15b2c2a6b1a5e09fd389ad851d1af7d14d88a51fc57ee97f12452cff9"
+      },
+      "events:arc_father_04_visit:/description_if_known/y2_hospital_weekend_visited": {
+        "source_sha256": "fbb9269d01f24ce64e0b901ac206856ed32b10acd1b141db998a4fe40b6551f9",
+        "target_sha256": "f297c635853f8076096cb2c653396419379927520f0cc93795957b20d46a5732"
       }
     }
   },
-  "accepted_sha256": "d636ee5a122844ce6963a16c22d5b09d99fe886db4ce2c9bb0eb173eed6266ed",
+  "accepted_sha256": "4de899915fa2f782ba07ddba9d5f3d02c0955833b2326cbf64e3f5fdfb5927a6",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {

@@ -254,7 +254,7 @@
   {
     "id": "arc_y2_jiyeon_chosen_door",
     "title": "Under Her Name",
-    "description": "At the entrance to a private Gangnam housing briefing, the clerk checked the list twice and could not find {name}. Jiyeon showed the invitation on her phone, and the clerk took out one wristband.\n\n\"We can register him as one guest accompanying Han Jiyeon.\"\n\nThe desk screen displayed ‘Han Jiyeon — one guest’ first. Jiyeon did not sign for him. She pushed the pen toward {name}.\n\n\"I opened this door, Minjun. You decide what you say inside. Just don't pretend my name was never used to bring you here.\"\n\nEight minutes remained before the first session. {name} could reintroduce himself under his own name, ask what Jiyeon's family would expect to hear, or leave the wristband and keep only the conversation between them.",
+    "description": "At the entrance to a private Gangnam housing briefing, the clerk checked the list twice and could not find {name}. Jiyeon showed the invitation on her phone, and the clerk took out one wristband.\n\n\"We can register him as one guest accompanying Han Jiyeon.\"\n\nThe desk screen displayed ‘Han Jiyeon — one guest’ first. Jiyeon did not sign for him. She pushed the pen toward {name}.\n\n\"I opened this door, {name}. You decide what you say inside. Just don't pretend my name was never used to bring you here.\"\n\nEight minutes remained before the first session. {name} could reintroduce himself under his own name, ask what Jiyeon's family would expect to hear, or leave the wristband and keep only the conversation between them.",
     "choices": [
       {
         "text": "Erase the guest label and explain his own name and work",
@@ -262,11 +262,11 @@
       },
       {
         "text": "Ask what Jiyeon's family would expect before going in",
-        "result_text": "Jiyeon darkened her screen. \"Father doesn't know yet. When he does, he'll ask why you came here, Minjun.\" They did not rehearse an answer. The first session passed while the wristband stayed on the counter."
+        "result_text": "Jiyeon darkened her screen. \"Father doesn't know yet. When he does, he'll ask why you came here, {name}.\" They did not rehearse an answer. The first session passed while the wristband stayed on the counter."
       },
       {
         "text": "Decline the wristband and talk with Jiyeon outside",
-        "result_text": "{name} returned the guest wristband and moved to a bench beyond the lobby. He missed the presentation. When he asked why she had used her name, Jiyeon answered, \"I hated rooms filled only with Father's choices. If you came in, at least one person there would be someone I chose.\""
+        "result_text": "{name} returned the guest wristband and moved to a bench beyond the lobby. He missed the presentation. When he asked why she had used her name, Jiyeon answered, \"I hated rooms filled only with Father's choices. If you came in, {name}, at least one person there would be someone I chose.\""
       }
     ]
   },
