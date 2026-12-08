@@ -111,6 +111,7 @@
   "hospital_night_intake_w164": {"space": "indoor", "window": [], "lights": [], "dust": null, "phone": null, "rain": []},
   "changwon_hospital_room_empty": {"space": "indoor", "window": [], "lights": [], "dust": null, "phone": null, "rain": []},
   "police_evidence_reception": {"space": "indoor", "window": [], "lights": [], "dust": null, "phone": null, "rain": []},
+  "placeholder_gray": {"space": "indoor", "window": [], "lights": [], "dust": null, "phone": null, "rain": []},
   "gym": {"space": "indoor", "window": [], "lights": [], "dust": null, "phone": null, "rain": []},
   "exercise": {"space": "indoor", "window": [], "lights": [], "dust": null, "phone": null, "rain": []},
   "military": {"space": "outdoor", "window": [], "lights": [], "dust": null, "phone": null, "rain": []},

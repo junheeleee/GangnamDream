@@ -110,6 +110,7 @@
     "meeting": "office",
     "hotel_lounge_night": "cafe",
     "police_evidence_reception": "intentional_silence",
+    "placeholder_gray": "intentional_silence",
     "sangchul_private_dining": "apartment",
     "gangnam_day": "street",
     "gangnam_boulevard_winter_dusk": "intentional_silence",

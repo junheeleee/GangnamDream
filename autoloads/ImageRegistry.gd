@@ -324,6 +324,8 @@ const BACKGROUNDS = {
 	"hospital_night_intake_w164": "res://assets/backgrounds/hospital_night_intake_w164_v1.png",
 	"changwon_hospital_room_empty": "res://assets/backgrounds/changwon_hospital_room_empty.png",
 	"police_evidence_reception": "res://assets/backgrounds/police_evidence_reception.png",
+	# 전용 배경이 아직 없는 새 장면의 임시 화면. 교체 목록: content/meta/scene_asset_requests.json
+	"placeholder_gray": "res://assets/backgrounds/placeholder_gray.png",
 	"gym":               "res://assets/backgrounds/gym_interior.png",
 	"exercise":          "res://assets/backgrounds/gym_interior.png",
 	"military":          "res://assets/backgrounds/military_training_ground.png",

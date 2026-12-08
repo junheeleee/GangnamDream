@@ -767,6 +767,14 @@
     {
       "kind": "background",
       "ids": [
+        "placeholder_gray"
+      ],
+      "relative_path": "backgrounds/placeholder_gray.png",
+      "resolution": "1280x800"
+    },
+    {
+      "kind": "background",
+      "ids": [
         "pojangmacha"
       ],
       "relative_path": "backgrounds/pojangmacha.png",

@@ -904,6 +904,14 @@
       "intensity": 0.0,
       "weather_source": "none"
     },
+    "placeholder_gray": {
+      "environment": "indoor",
+      "depth": "near",
+      "effect": "none",
+      "camera": "none",
+      "intensity": 0.0,
+      "weather_source": "none"
+    },
     "gym": {
       "environment": "indoor",
       "depth": "near",

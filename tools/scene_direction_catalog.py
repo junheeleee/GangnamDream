@@ -129,6 +129,7 @@ INDOOR_BACKGROUNDS = {
     "ktx_changwon_winter_night_w188",
     "seoul_station_visitor_sticker",
     "police_evidence_reception",
+    "placeholder_gray",
     "sinchon_offer_cafe_two_coffees",
     "bank_service_counter_rainy_day",
     "bank_loan_counter_day",
