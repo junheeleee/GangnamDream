@@ -117110,6 +117110,102 @@
       "events:arc_father_04_visit:/description_if_known/y2_hospital_weekend_visited": {
         "source_sha256": "fbb9269d01f24ce64e0b901ac206856ed32b10acd1b141db998a4fe40b6551f9",
         "target_sha256": "53fe5159ca24ede5542b505d4205104e9deeae363d4b0516b2825c045356710f"
+      },
+      "events:arc_final_countdown_career_executed:/choices/0/result_text": {
+        "source_sha256": "7d32efb67e2c61cdb6572a60e72b2186873138fb4f79019e8a4dc7deb34146f8",
+        "target_sha256": "83cf4f6223a90df9044037dea186c30ebf2a71c5e1e4a7b64c94f76a219168df"
+      },
+      "events:arc_final_countdown_career_executed:/choices/0/text": {
+        "source_sha256": "17fb5fe98eb73b6c5ce9a40c80be8f4886112a5146eeea2104e79d97449877c6",
+        "target_sha256": "36d72cc1b0e6bf858ee7c3391694a5635a759fb5811e875b93598ec29e56b062"
+      },
+      "events:arc_final_countdown_career_executed:/choices/1/result_text": {
+        "source_sha256": "2734b7894111ba58c5a6f66fbfc595f57119ff040a90311f1c2a990384d20bbe",
+        "target_sha256": "27d8baa2a2af89de556f0539482a4261c1d2283c94688b20516ddf4a888b7f61"
+      },
+      "events:arc_final_countdown_career_executed:/choices/1/text": {
+        "source_sha256": "eb5e64aebac67d64aab7c06a7e47eab95226893b7845c7c26d6a8cea7126c7bc",
+        "target_sha256": "a773914b641b44361aacccfffa67e458ab0dfbe6d0de27572974469f0bc2351c"
+      },
+      "events:arc_final_countdown_career_executed:/choices/2/result_text": {
+        "source_sha256": "52b06d73ecbaa45e15f2473366f5cc2dd814602549895bd6d2b61154263e4fc0",
+        "target_sha256": "b60f015215d598b77f9d724f916d4d947988ea4a0bab213b0104d3c0f588fac6"
+      },
+      "events:arc_final_countdown_career_executed:/choices/2/text": {
+        "source_sha256": "216360c12c721c97c564fb3329e06a2bb35065504b8e2c21fc8e1b3f180aa9bf",
+        "target_sha256": "7c2b973f1855559251044597ef1ee7ca3914e4ec45b7574ded7c21a7aa4e560f"
+      },
+      "events:arc_final_countdown_career_executed:/description": {
+        "source_sha256": "d3b4dd4aee854d85f06ad1f8fdccdf17f2324fdd65e6199c230059b3d7b8cc55",
+        "target_sha256": "d241c29df9f42f9f76a621a0842a8a1ee6fb6e2612474561db9b2f5d5d20483e"
+      },
+      "events:arc_final_countdown_career_executed:/title": {
+        "source_sha256": "9d7de3adba4f0447a72d35fe5d6751e486518bb374336148d6417f8f84bfb08a",
+        "target_sha256": "1676360bc3cd0a340fa83b77a8afa2ceaa5bef414c46179f3ff209c9e0d1a896"
+      },
+      "events:arc_y5_contract_cover_career:/choices/0/result_text": {
+        "source_sha256": "2712cb197d3ab3a3d1d857d0856fe49da826c16167fb4de8ffeda707c953fc03",
+        "target_sha256": "400c4bd8adbb1032d201d831202dc5f84cecbebe8a5b8fe5dff6c4e0eba531a1"
+      },
+      "events:arc_y5_contract_cover_career:/choices/0/text": {
+        "source_sha256": "05dc505bdec01e132901202cd2ebc2ad30bb546d4b3142b7197233414f615091",
+        "target_sha256": "60c659ad8490066946ba0f61e578582f0afe4e9fdbdb4b7f82192ea773ebef06"
+      },
+      "events:arc_y5_contract_cover_career:/choices/1/result_text": {
+        "source_sha256": "b6a7ff3d6e411343094aa4bef1624c3421ba17c2110f248e8ebaac2629736776",
+        "target_sha256": "4e03462c98d3e3736f52ff5817aa26f9c396ca572bc8932d873290bcb5d9be5f"
+      },
+      "events:arc_y5_contract_cover_career:/choices/1/text": {
+        "source_sha256": "3b4f7df7c8b65d9b0422827de1307d7d053bbd71fc80f1719280aefa429bcdf3",
+        "target_sha256": "4b20342a8b85590b47508932a55406504eaf2cb38766047bff103e65c319b7df"
+      },
+      "events:arc_y5_contract_cover_career:/choices/2/result_text": {
+        "source_sha256": "4fd1f541beb27448e842119cc5707e8d7be47614e1b425b06a65fe2a791b52e3",
+        "target_sha256": "489bc7b9b3db4ec87fe3e68793768fbd0000d8a237e10696efa28f7c060ec629"
+      },
+      "events:arc_y5_contract_cover_career:/choices/2/text": {
+        "source_sha256": "ab00917f51fe82d0106ac313acb499cb2f042b9fbf523848cf5a0786fb0f4ea7",
+        "target_sha256": "3c54d21aea145b36b65ecadef18bcfe73ca926a09515ce6a7433033c6845c93b"
+      },
+      "events:arc_y5_contract_cover_career:/description": {
+        "source_sha256": "bbc804c86c2d156afefec0a624820cdba72c62b522a9deef13de8fff21f1f02c",
+        "target_sha256": "370eae2d52cb07bf3751958dda2849f62e1f3cddd79a3a08cfe2dab62ae92b3d"
+      },
+      "events:arc_y5_contract_cover_career:/title": {
+        "source_sha256": "793ee3e0efc3cbd313ed59146aaa608b95df03bad3478f7839308d46ba8187ec",
+        "target_sha256": "79fa658e6e25ee67542cd45b18dd7e9f90b046c823fb2f9033e08afa6cf5431f"
+      },
+      "events:arc_y5_contract_execution_career:/choices/0/result_text": {
+        "source_sha256": "3edd8b21a51493712b418aa0d03d798cdc1da03051f87e7ade55c980084ecfc9",
+        "target_sha256": "33928b12f69265e5458501ce5e17c3806f461ab5b5deded46fae0d0c5d57e33f"
+      },
+      "events:arc_y5_contract_execution_career:/choices/0/text": {
+        "source_sha256": "e102a2a6c26d0addf2f71824800afb08cbe21fdf15c6fe9786868c04734bc966",
+        "target_sha256": "5b4fab17ea9a19ee09614a621f692c52c2acf1500e646be28085b72f733a1890"
+      },
+      "events:arc_y5_contract_execution_career:/choices/1/result_text": {
+        "source_sha256": "fb4375967e6dd2bee3a565d1b5256a6137bcd55b675c6917dcc46d77b79a6def",
+        "target_sha256": "e538ab4dd1e4eb31d2281fd1da6bbed9dde11263261e0d17219d64460477544b"
+      },
+      "events:arc_y5_contract_execution_career:/choices/1/text": {
+        "source_sha256": "9071ef108feb4b429e9186e26e5c9793f36271efa262b34f6a80a52dd792ef0e",
+        "target_sha256": "b4894b4ec8c2bb45e5408437deb8d614badbdf77cbba437005478becbeb33753"
+      },
+      "events:arc_y5_contract_execution_career:/choices/2/result_text": {
+        "source_sha256": "d8ddc558adf2791ff101a83fcfe929bac449641a8c6d9dcf3562414d50f058fd",
+        "target_sha256": "e9c41bed8f0c6bf3511e433c38fc7467b8cbe65b903c7c44bc03c1c5dff6c939"
+      },
+      "events:arc_y5_contract_execution_career:/choices/2/text": {
+        "source_sha256": "412f6a42ee74695c44dd7ca2704b682a0b89fb328b44b2603bdf011ed087c77e",
+        "target_sha256": "79f9677c987bdf99131c17faa4f50f9e425245694f8da85978472f28ca655319"
+      },
+      "events:arc_y5_contract_execution_career:/description": {
+        "source_sha256": "197fd80d989acc1de0490fa5945ae407d717ab153710252889b4c766d6c6a08c",
+        "target_sha256": "eaa33a3ec77ca5b98719624e2c0a159d0c3dd2a01330a0b281a6a9e0fe8ae70a"
+      },
+      "events:arc_y5_contract_execution_career:/title": {
+        "source_sha256": "59e2cdf72745f6735744d2bf240e510e2c239c66e0e16885c7a801d574aad4b0",
+        "target_sha256": "a6fabb1d31a9448dff3344d314645cf7d3648bb2cfd91b62c245e13bf8ab3bec"
       }
     },
     "zh-CN": {
@@ -178540,6 +178636,102 @@
       "events:arc_father_04_visit:/description_if_known/y2_hospital_weekend_visited": {
         "source_sha256": "fbb9269d01f24ce64e0b901ac206856ed32b10acd1b141db998a4fe40b6551f9",
         "target_sha256": "18a7d4c3126bfea5d999208813c8a6a1afe9a1a2eb033827475766f17d3cd002"
+      },
+      "events:arc_final_countdown_career_executed:/choices/0/result_text": {
+        "source_sha256": "7d32efb67e2c61cdb6572a60e72b2186873138fb4f79019e8a4dc7deb34146f8",
+        "target_sha256": "759b32f1f47fbe5874fa2b7847cf97a9b6f5fdda52a1d040e521e6d8f7fd88db"
+      },
+      "events:arc_final_countdown_career_executed:/choices/0/text": {
+        "source_sha256": "17fb5fe98eb73b6c5ce9a40c80be8f4886112a5146eeea2104e79d97449877c6",
+        "target_sha256": "7ee4501112183cd7de8bc424c88133e613fca6f6c3095bd7d0dc6b932e6b2af1"
+      },
+      "events:arc_final_countdown_career_executed:/choices/1/result_text": {
+        "source_sha256": "2734b7894111ba58c5a6f66fbfc595f57119ff040a90311f1c2a990384d20bbe",
+        "target_sha256": "c68b4965f3c5a84e7e30c135c16bf72475b96ef1201637c6dfea8b5f3121cd50"
+      },
+      "events:arc_final_countdown_career_executed:/choices/1/text": {
+        "source_sha256": "eb5e64aebac67d64aab7c06a7e47eab95226893b7845c7c26d6a8cea7126c7bc",
+        "target_sha256": "9598ae619a531af26b47df5d87fb0bf21b0be798ba683cbda51b31b5bf6e82d6"
+      },
+      "events:arc_final_countdown_career_executed:/choices/2/result_text": {
+        "source_sha256": "52b06d73ecbaa45e15f2473366f5cc2dd814602549895bd6d2b61154263e4fc0",
+        "target_sha256": "a085563683f871b53f0428340b269980a15eea7dde6d370805425b5a051c3799"
+      },
+      "events:arc_final_countdown_career_executed:/choices/2/text": {
+        "source_sha256": "216360c12c721c97c564fb3329e06a2bb35065504b8e2c21fc8e1b3f180aa9bf",
+        "target_sha256": "204c02304e7f39b0b37172b1b472eae3abbcd4c19d4e2327208ab7852f492650"
+      },
+      "events:arc_final_countdown_career_executed:/description": {
+        "source_sha256": "d3b4dd4aee854d85f06ad1f8fdccdf17f2324fdd65e6199c230059b3d7b8cc55",
+        "target_sha256": "b80febdc28f202da93955c440cf3eeca5f8e5b7efa5bf8d9317a6634bc58a8d3"
+      },
+      "events:arc_final_countdown_career_executed:/title": {
+        "source_sha256": "9d7de3adba4f0447a72d35fe5d6751e486518bb374336148d6417f8f84bfb08a",
+        "target_sha256": "3ea109d3a3663024edf9f5eb43703bccfb5ce8c6556707e1ed642f3e5fb1e798"
+      },
+      "events:arc_y5_contract_cover_career:/choices/0/result_text": {
+        "source_sha256": "2712cb197d3ab3a3d1d857d0856fe49da826c16167fb4de8ffeda707c953fc03",
+        "target_sha256": "fdb61373fc15f69a42a2e78ec8c705cf44a14a7d89482fa08441f445bb5c96aa"
+      },
+      "events:arc_y5_contract_cover_career:/choices/0/text": {
+        "source_sha256": "05dc505bdec01e132901202cd2ebc2ad30bb546d4b3142b7197233414f615091",
+        "target_sha256": "e35930b5d7e87a335ef3a6ac271a58f015608fd8261f58f4f80dcf9ee29a6716"
+      },
+      "events:arc_y5_contract_cover_career:/choices/1/result_text": {
+        "source_sha256": "b6a7ff3d6e411343094aa4bef1624c3421ba17c2110f248e8ebaac2629736776",
+        "target_sha256": "3268bb3bd100c9e7695eb0a54d933d2689b8e9198391f8097361cea58b4dfcfb"
+      },
+      "events:arc_y5_contract_cover_career:/choices/1/text": {
+        "source_sha256": "3b4f7df7c8b65d9b0422827de1307d7d053bbd71fc80f1719280aefa429bcdf3",
+        "target_sha256": "526a5b1e194897522b635d9ce08a1c4f4139918a830d6f9ca86b4f5a72d90051"
+      },
+      "events:arc_y5_contract_cover_career:/choices/2/result_text": {
+        "source_sha256": "4fd1f541beb27448e842119cc5707e8d7be47614e1b425b06a65fe2a791b52e3",
+        "target_sha256": "21fdb724db9e80717d1daeb4666b5a7c98e10eaf7026ca5380a4b7be2a14d78d"
+      },
+      "events:arc_y5_contract_cover_career:/choices/2/text": {
+        "source_sha256": "ab00917f51fe82d0106ac313acb499cb2f042b9fbf523848cf5a0786fb0f4ea7",
+        "target_sha256": "2e43be6dfbebbc21435601d0392d8c41c41f713fa1a263942fe6c8f38aec13c7"
+      },
+      "events:arc_y5_contract_cover_career:/description": {
+        "source_sha256": "bbc804c86c2d156afefec0a624820cdba72c62b522a9deef13de8fff21f1f02c",
+        "target_sha256": "dc28f20e51cb7e777300622d374fda7c72d6141495329bac4e7c3e871490a1c7"
+      },
+      "events:arc_y5_contract_cover_career:/title": {
+        "source_sha256": "793ee3e0efc3cbd313ed59146aaa608b95df03bad3478f7839308d46ba8187ec",
+        "target_sha256": "bb6ce43b94ab4fb3bf332d3762aeaf286bd9b227552f69160234c11bc0f12bdf"
+      },
+      "events:arc_y5_contract_execution_career:/choices/0/result_text": {
+        "source_sha256": "3edd8b21a51493712b418aa0d03d798cdc1da03051f87e7ade55c980084ecfc9",
+        "target_sha256": "e222d53461cdbfe5790a8ebe430829b4f471c4296bd847c4f352c34d362048bd"
+      },
+      "events:arc_y5_contract_execution_career:/choices/0/text": {
+        "source_sha256": "e102a2a6c26d0addf2f71824800afb08cbe21fdf15c6fe9786868c04734bc966",
+        "target_sha256": "654793aabcfbed753de628325bd3625c0d51aea18813b651eb8819852f11b18f"
+      },
+      "events:arc_y5_contract_execution_career:/choices/1/result_text": {
+        "source_sha256": "fb4375967e6dd2bee3a565d1b5256a6137bcd55b675c6917dcc46d77b79a6def",
+        "target_sha256": "19e3d9a7f25555ac02dac52e6c1c2e4f314b07d57e8aa0ce06242b922c459f24"
+      },
+      "events:arc_y5_contract_execution_career:/choices/1/text": {
+        "source_sha256": "9071ef108feb4b429e9186e26e5c9793f36271efa262b34f6a80a52dd792ef0e",
+        "target_sha256": "a69c5e9bfbe7c679cc860377acd28ef30fd0011bbe63b1b229db1b188a0a0f8f"
+      },
+      "events:arc_y5_contract_execution_career:/choices/2/result_text": {
+        "source_sha256": "d8ddc558adf2791ff101a83fcfe929bac449641a8c6d9dcf3562414d50f058fd",
+        "target_sha256": "07d764bfffd5803d2a79cbdac54c90b77b6aadc6907fdfa1f00b2d4d1865b5a4"
+      },
+      "events:arc_y5_contract_execution_career:/choices/2/text": {
+        "source_sha256": "412f6a42ee74695c44dd7ca2704b682a0b89fb328b44b2603bdf011ed087c77e",
+        "target_sha256": "9374e4d7ba354c349d1abefdbcf11a398b334758d265753dbcba7e6ce417540c"
+      },
+      "events:arc_y5_contract_execution_career:/description": {
+        "source_sha256": "197fd80d989acc1de0490fa5945ae407d717ab153710252889b4c766d6c6a08c",
+        "target_sha256": "8cad719a3ab44c39c0d529f9faf7960042bd50cba16538f9dabdc4a3c88eb853"
+      },
+      "events:arc_y5_contract_execution_career:/title": {
+        "source_sha256": "59e2cdf72745f6735744d2bf240e510e2c239c66e0e16885c7a801d574aad4b0",
+        "target_sha256": "3a054ed78d685c8b943b1b83faa93ffa0837380a456a8f18003f12e2d8b2fa30"
       }
     },
     "zh-TW": {
@@ -239970,10 +240162,106 @@
       "events:arc_father_04_visit:/description_if_known/y2_hospital_weekend_visited": {
         "source_sha256": "fbb9269d01f24ce64e0b901ac206856ed32b10acd1b141db998a4fe40b6551f9",
         "target_sha256": "f297c635853f8076096cb2c653396419379927520f0cc93795957b20d46a5732"
+      },
+      "events:arc_final_countdown_career_executed:/choices/0/result_text": {
+        "source_sha256": "7d32efb67e2c61cdb6572a60e72b2186873138fb4f79019e8a4dc7deb34146f8",
+        "target_sha256": "bab407bc6b18d9eca481783d6224f6e32193def6156d79b0721cd4ed425214f7"
+      },
+      "events:arc_final_countdown_career_executed:/choices/0/text": {
+        "source_sha256": "17fb5fe98eb73b6c5ce9a40c80be8f4886112a5146eeea2104e79d97449877c6",
+        "target_sha256": "1487f460c394120615c241029dbf0670bb3e908d17458ed74652d9ff2a72a4c2"
+      },
+      "events:arc_final_countdown_career_executed:/choices/1/result_text": {
+        "source_sha256": "2734b7894111ba58c5a6f66fbfc595f57119ff040a90311f1c2a990384d20bbe",
+        "target_sha256": "df70a8968791687935007536bf83fc39ec25805d1f4ff98b6c9c4ee148170bf9"
+      },
+      "events:arc_final_countdown_career_executed:/choices/1/text": {
+        "source_sha256": "eb5e64aebac67d64aab7c06a7e47eab95226893b7845c7c26d6a8cea7126c7bc",
+        "target_sha256": "79a777413b4383e03a562d307da4270d2274665a112d201823acf8c363606519"
+      },
+      "events:arc_final_countdown_career_executed:/choices/2/result_text": {
+        "source_sha256": "52b06d73ecbaa45e15f2473366f5cc2dd814602549895bd6d2b61154263e4fc0",
+        "target_sha256": "30b6f16ff89aebfb13026383b09fdaaaab0340114a961d469294bc68ddd5145c"
+      },
+      "events:arc_final_countdown_career_executed:/choices/2/text": {
+        "source_sha256": "216360c12c721c97c564fb3329e06a2bb35065504b8e2c21fc8e1b3f180aa9bf",
+        "target_sha256": "8096b1cbff93442b096a973a6377650f52ef19392626b2b1c24ad7ae1ea633ec"
+      },
+      "events:arc_final_countdown_career_executed:/description": {
+        "source_sha256": "d3b4dd4aee854d85f06ad1f8fdccdf17f2324fdd65e6199c230059b3d7b8cc55",
+        "target_sha256": "52d267fcf18acdd8eba80a05ad92a343295f0b6c162bd2aa3238a3d8a8043bcb"
+      },
+      "events:arc_final_countdown_career_executed:/title": {
+        "source_sha256": "9d7de3adba4f0447a72d35fe5d6751e486518bb374336148d6417f8f84bfb08a",
+        "target_sha256": "53a43d4fd31394a59b234e826759da0b78b59af7d394dfd72f25bbf737e51fa3"
+      },
+      "events:arc_y5_contract_cover_career:/choices/0/result_text": {
+        "source_sha256": "2712cb197d3ab3a3d1d857d0856fe49da826c16167fb4de8ffeda707c953fc03",
+        "target_sha256": "49d047d1660729b99236eec95d0b071b5151d7762a1eecb31975036b98ab2a05"
+      },
+      "events:arc_y5_contract_cover_career:/choices/0/text": {
+        "source_sha256": "05dc505bdec01e132901202cd2ebc2ad30bb546d4b3142b7197233414f615091",
+        "target_sha256": "ddffdbc606fcd3136cba3922828b668cb4422f4e8fe7e86450facc462737da1a"
+      },
+      "events:arc_y5_contract_cover_career:/choices/1/result_text": {
+        "source_sha256": "b6a7ff3d6e411343094aa4bef1624c3421ba17c2110f248e8ebaac2629736776",
+        "target_sha256": "c28f7d348eaba9f8c3487e47e0624db6be0c0bcb9dfab3f81955b2f7962aa3f8"
+      },
+      "events:arc_y5_contract_cover_career:/choices/1/text": {
+        "source_sha256": "3b4f7df7c8b65d9b0422827de1307d7d053bbd71fc80f1719280aefa429bcdf3",
+        "target_sha256": "5cd3ecf0075327a94b689ead87df32940089b7bda238b451e5cca9e133959846"
+      },
+      "events:arc_y5_contract_cover_career:/choices/2/result_text": {
+        "source_sha256": "4fd1f541beb27448e842119cc5707e8d7be47614e1b425b06a65fe2a791b52e3",
+        "target_sha256": "46d67d668b596bd74a0618ffff7821cc59192625ffaa5fa44aed76b80e7cc2a5"
+      },
+      "events:arc_y5_contract_cover_career:/choices/2/text": {
+        "source_sha256": "ab00917f51fe82d0106ac313acb499cb2f042b9fbf523848cf5a0786fb0f4ea7",
+        "target_sha256": "26eba6dca0e648fb0897b7d2ca6838c2257285c4fa0ce09cd801bd31419140a6"
+      },
+      "events:arc_y5_contract_cover_career:/description": {
+        "source_sha256": "bbc804c86c2d156afefec0a624820cdba72c62b522a9deef13de8fff21f1f02c",
+        "target_sha256": "04ce69d01d19ea43d9c1754efed5f683ac66262720fb343ffefffb39a9e212b1"
+      },
+      "events:arc_y5_contract_cover_career:/title": {
+        "source_sha256": "793ee3e0efc3cbd313ed59146aaa608b95df03bad3478f7839308d46ba8187ec",
+        "target_sha256": "a623047276043651032fa83cb290bc3d2b95a82f4e988c9d77dc4b9bf29e2199"
+      },
+      "events:arc_y5_contract_execution_career:/choices/0/result_text": {
+        "source_sha256": "3edd8b21a51493712b418aa0d03d798cdc1da03051f87e7ade55c980084ecfc9",
+        "target_sha256": "be330a8977a70c7614816565c981db062c286e113a96481e8c615663544a0a43"
+      },
+      "events:arc_y5_contract_execution_career:/choices/0/text": {
+        "source_sha256": "e102a2a6c26d0addf2f71824800afb08cbe21fdf15c6fe9786868c04734bc966",
+        "target_sha256": "a6792bc95f484a553af9293a4b7f4eab32434cae1392743ce790c3f3bf49a769"
+      },
+      "events:arc_y5_contract_execution_career:/choices/1/result_text": {
+        "source_sha256": "fb4375967e6dd2bee3a565d1b5256a6137bcd55b675c6917dcc46d77b79a6def",
+        "target_sha256": "9dba4d0139f7e4f0255834b076ddabdd3d093fa1b0e7b35e269ccbf5b0d726e9"
+      },
+      "events:arc_y5_contract_execution_career:/choices/1/text": {
+        "source_sha256": "9071ef108feb4b429e9186e26e5c9793f36271efa262b34f6a80a52dd792ef0e",
+        "target_sha256": "c8d7cc94de5ae1c3b6ded333868c56e789744aad551ac4328ff5c24db6da030d"
+      },
+      "events:arc_y5_contract_execution_career:/choices/2/result_text": {
+        "source_sha256": "d8ddc558adf2791ff101a83fcfe929bac449641a8c6d9dcf3562414d50f058fd",
+        "target_sha256": "fd954861007ede15b9b98af09eec8551cc914f0d5557c9dbbd61694e0f7099aa"
+      },
+      "events:arc_y5_contract_execution_career:/choices/2/text": {
+        "source_sha256": "412f6a42ee74695c44dd7ca2704b682a0b89fb328b44b2603bdf011ed087c77e",
+        "target_sha256": "14cbfa7198e374d4581ae4fef568ce2ab9960333dada379874a8a95dfbcaf80d"
+      },
+      "events:arc_y5_contract_execution_career:/description": {
+        "source_sha256": "197fd80d989acc1de0490fa5945ae407d717ab153710252889b4c766d6c6a08c",
+        "target_sha256": "3ec29298a8ee6bf043af73cee01331d56dbe102e081993b8af42c8b272cc2767"
+      },
+      "events:arc_y5_contract_execution_career:/title": {
+        "source_sha256": "59e2cdf72745f6735744d2bf240e510e2c239c66e0e16885c7a801d574aad4b0",
+        "target_sha256": "1eafb2fdd3f04304801c0688aed4da9d83d7b0d41f3c70f4d46b8f69258ccb92"
       }
     }
   },
-  "accepted_sha256": "7786f2a650962932da457117e058337a44349589323d0c24208867d9333bdff6",
+  "accepted_sha256": "c212d090afadff09a3cbf97c9db493771821c0a68fa1b1ddf6f15d5520498527",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {

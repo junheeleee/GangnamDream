@@ -1359,7 +1359,13 @@ def production_runtime_sources(errors: list[str]) -> list[tuple[str, str]]:
             continue
         if rel == KERNEL_RELATIVE_PATH:
             continue
-        if rel.startswith("content/events/") or rel.startswith("content/events_en/"):
+        # Translation receipts record text hashes per locale; they schedule nothing.
+        if rel == "content/meta/full_game_localization.json":
+            continue
+        # Every locale directory is a text-only overlay of the same event
+        # objects; a target object there is translation, not a dispatcher.
+        if rel.startswith(("content/events/", "content/events_en/", "content/events_ja/",
+                           "content/events_zh-CN/", "content/events_zh-TW/")):
             try:
                 payload = load_json(path)
             except (OSError, ValueError) as exc:
