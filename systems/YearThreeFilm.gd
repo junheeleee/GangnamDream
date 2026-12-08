@@ -18,17 +18,33 @@ const COST_DISTANCED := "arc_y3_cost_after_distanced"
 const RECKONING_COSTS := [COST_REPORTED, COST_FORGIVEN, COST_LEVERAGED, COST_REPAID]
 const ALL_COSTS := [COST_REPORTED, COST_FORGIVEN, COST_LEVERAGED, COST_REPAID, COST_BURIED, COST_DISTANCED]
 
-# 대면 다음 달(M34)의 첫 빈 주.
+const NEWS := "arc_sangchul_year3"
+const TRUTH_FATHER := "arc_y3_truth_heard_by_father"
+const TRUTH_NONE := "arc_y3_truth_heard_by_none"
+
+# 대면 다음 달(M34)과 그다음 달(M35)의 첫 빈 주.
 const COST_WEEKS := [133, 134, 135, 136]
+const TRUTH_WEEKS := [137, 138, 139, 140]
 
 
-static func scheduled(week: int) -> String:
-	if FILM.week_has_choice(week) or not week in COST_WEEKS:
+static func scheduled(week: int, father_passed: bool) -> String:
+	if FILM.week_has_choice(week):
 		return ""
-	for id in ALL_COSTS:
-		if FILM.read(id):
-			return ""
-	return cost_scene()
+	if week in COST_WEEKS:
+		for id in ALL_COSTS:
+			if FILM.read(id):
+				return ""
+		return cost_scene()
+	if week in TRUTH_WEEKS and not FILM.read(TRUTH_FATHER) and not FILM.read(TRUTH_NONE) and confronted():
+		# W134 기사 뒤 아버지에게 전화한 판만, 아버지가 그 진실을 직접 듣는다.
+		if not father_passed and FILM.choice_receipt(NEWS).get("choice_index") == 1:
+			return TRUTH_FATHER
+		return TRUTH_NONE
+	return ""
+
+
+static func confronted() -> bool:
+	return FILM.read(RECKONING) or FILM.read(BURIED_SILENCE) or FILM.read(STAIRWELL)
 
 
 static func cost_scene() -> String:

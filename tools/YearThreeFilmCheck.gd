@@ -14,13 +14,14 @@ func _ready() -> void:
 	_check_no_confrontation()
 	_check_once()
 	_check_main_game_route()
+	_check_truth_listener()
 	_check_localized()
 	if not _failures.is_empty():
 		for failure in _failures:
 			push_error("YEAR_THREE_FILM_CHECK_FAIL " + failure)
 		get_tree().quit(1)
 		return
-	print("YEAR_THREE_FILM_CHECK_OK reckoning=4 silence=1 stairwell=1 none=1 once=1 route=1 localized=30")
+	print("YEAR_THREE_FILM_CHECK_OK reckoning=4 silence=1 stairwell=1 none=1 once=1 route=1 truth=4 localized=40")
 	get_tree().quit(0)
 
 
@@ -42,8 +43,8 @@ func _receipt(week: int, event_id: String, choice_index: int = 0) -> void:
 	GameState.flags[FLOW.STATE_KEY] = state
 
 
-func _expect(week: int, expected: String, label: String) -> void:
-	var actual := Y3.scheduled(week)
+func _expect(week: int, expected: String, label: String, father_passed := false) -> void:
+	var actual := Y3.scheduled(week, father_passed)
 	if actual != expected:
 		_fail("%s: W%d expected %s, got %s" % [label, week, expected, actual])
 
@@ -55,7 +56,7 @@ func _check_reckoning_choices() -> void:
 		_receipt(132, Y3.RECKONING, index)
 		_expect(132, "", "confrontation week itself")
 		_expect(133, str(Y3.RECKONING_COSTS[index]), "reckoning choice %d" % index)
-		_expect(137, "", "outside M34")
+		_expect(137, Y3.TRUTH_NONE, "M35 listener, not another cost")
 
 
 func _check_silence_and_stairwell() -> void:
@@ -94,20 +95,36 @@ func _check_localized() -> void:
 	LocaleManager.language = "ko"
 	DataRegistry.reload()
 	var korean := {}
-	for id in Y3.ALL_COSTS:
+	for id in Y3.ALL_COSTS + [Y3.TRUTH_FATHER, Y3.TRUTH_NONE]:
 		var event: Dictionary = DataRegistry.find_event(id)
 		korean[id] = str(event.get("title", ""))
-		if korean[id].is_empty() or event.get("choices", []).size() != 1:
+		if korean[id].is_empty() or event.get("choices", []).is_empty():
 			_fail("%s missing in Korean" % id)
 	for lang in ["en", "ja", "zh-CN", "zh-TW"]:
 		LocaleManager.language = lang
 		DataRegistry.reload()
-		for id in Y3.ALL_COSTS:
+		for id in Y3.ALL_COSTS + [Y3.TRUTH_FATHER, Y3.TRUTH_NONE]:
 			var title := str(DataRegistry.find_event(id).get("title", ""))
 			if title.is_empty() or title == korean[id]:
 				_fail("%s not localized in %s" % [id, lang])
 	LocaleManager.language = "ko"
 	DataRegistry.reload()
+
+
+func _check_truth_listener() -> void:
+	_fresh()
+	_expect(137, "", "no confrontation, no listener scene")
+	_receipt(132, Y3.RECKONING, 0)
+	_receipt(133, Y3.COST_REPORTED)
+	_receipt(134, Y3.NEWS, 1)
+	_expect(137, Y3.TRUTH_FATHER, "called Father after the news")
+	_expect(137, Y3.TRUTH_NONE, "Father passed", true)
+	_receipt(137, Y3.TRUTH_FATHER, 2)
+	_expect(138, "", "listener scene once")
+	_fresh()
+	_receipt(132, Y3.STAIRWELL, 0)
+	_receipt(134, Y3.NEWS, 0)
+	_expect(138, Y3.TRUTH_NONE, "closed the article")
 
 
 func _fail(message: String) -> void:

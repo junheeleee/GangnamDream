@@ -255,11 +255,11 @@
     "ko_events": 1838,
     "en_events": 1838,
     "event_ids_sha256": "98f372ed8fef72e2b4f63aa1953077692195afe66d7bcb932d5d70a0b7640a16",
-    "shipping_ko_events": 1759,
-    "shipping_en_events": 1759,
-    "shipping_event_ids_sha256": "269837c930c03c20163291e4c65c0a324f96350bb667626cfcd8c856e5093355",
-    "author_only_events": 79,
-    "author_only_event_ids_sha256": "f7d787b22b74a92b069f57e6314e43eba5e6ac000db399925dd360590987fa2b",
+    "shipping_ko_events": 1761,
+    "shipping_en_events": 1761,
+    "shipping_event_ids_sha256": "8613482afbf903b2222ebad2e3e1b6f788a6a708bd8800e50860b5206af03d9a",
+    "author_only_events": 77,
+    "author_only_event_ids_sha256": "a93d565100c61500b7ab2812b750661a26aade4a0e763e3d6fe8d9b6fbf4c98c",
     "ko_endings": 35,
     "en_endings": 35,
     "ending_ids_sha256": "3c26984721dc1ee6a18d472b854b30578982f43632d05a3d004ad99cb247c118",
@@ -750,7 +750,7 @@
         "categories": ["anxiety"], "tags": ["anxiety"],
         "tokens_ko": ["공포", "두려", "무서", "겁이", "협박", "위협", "불안", "공황", "악몽", "위독", "돌아가셨", "사망", "임종", "애도"],
         "tokens_en": ["terror", "afraid", "fear", "threat", "anxiety", "panic", "nightmare", "critically ill", "passed away", "death", "grief"],
-        "expected_event_count": 133, "expected_file_count": 49, "expected_ids_sha256": "d04b485e3dbe4f7cae60ef8848f6b290df160e2559ef1ebf50e40881695e76d2", "expected_content_sha256": "c8e7150f797944029c4205200d36419243048a9d2c9fa6327d78cc2fdf20d271"
+        "expected_event_count": 133, "expected_file_count": 49, "expected_ids_sha256": "d04b485e3dbe4f7cae60ef8848f6b290df160e2559ef1ebf50e40881695e76d2", "expected_content_sha256": "b06360c4ea9f8c8a5a71689f855cd7573724921d1bdc95cd8d42da9579b34828"
       },
       "facts": [
         {
@@ -878,7 +878,7 @@
         "tokens_ko": ["소주", "맥주", "와인", "위스키", "막걸리", "술집", "술잔", "술자리", "술을", "취했", "숙취", "담배", "흡연", "마약", "수면제", "진통제", "처방약", "복용"],
         "tokens_en": ["soju", "beer", "wine", "whiskey", "drinking", "drunk", "hangover", "cigarette", "smoking", "narcotic", "sleeping pill", "painkiller", "prescription"],
         "reviewed_search_noise_ids": ["arc_36_body_signal", "arc_year3_close"],
-        "expected_event_count": 81, "expected_file_count": 38, "expected_ids_sha256": "67adea23f0055bb271aeca4ada1837bb4a2713f5c5a20f178cc7baadbd2819cb", "expected_content_sha256": "bf216ecab0072370de082788c329b323bfc18b9c568b6c5c5f8470a3f75b355b"
+        "expected_event_count": 81, "expected_file_count": 38, "expected_ids_sha256": "67adea23f0055bb271aeca4ada1837bb4a2713f5c5a20f178cc7baadbd2819cb", "expected_content_sha256": "305777980c3c4f390de8956f947e12e66f803a97f1c5fddba0ae8bd54fb2105d"
       },
       "facts": [
         {

@@ -8479,7 +8479,7 @@ func _next_arc_id(
 		var year_two := YEAR_TWO_FILM.scheduled(t, father_is_passed)
 		if not year_two.is_empty():
 			return year_two
-		var year_three := YEAR_THREE_FILM.scheduled(t)
+		var year_three := YEAR_THREE_FILM.scheduled(t, father_is_passed)
 		if not year_three.is_empty():
 			return year_three
 

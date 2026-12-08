@@ -5,16 +5,16 @@
   "hash_semantics": "sha256(UTF-8 sorted unique IDs joined by LF with one trailing LF)",
   "counts": {
     "packaged_events": 1838,
-    "shipping_events": 1759,
-    "author_only_events": 79,
-    "tagged_author_only_events": 70,
+    "shipping_events": 1761,
+    "author_only_events": 77,
+    "tagged_author_only_events": 68,
     "ledger_only_author_only_events": 9
   },
   "sha256": {
     "packaged_event_ids": "e69e46a84fa268510b236632e490d42bbfb89a16b71cc8f6d5375ac3e5fe0f1e",
-    "shipping_event_ids": "5bd4459010a6d578fca672451a52116c2ad8509dc391766a0af0c8acdde0428e",
-    "author_only_event_ids": "d3c22a155d841f7cbea74bb800b334b1308f57f2271201b19f9f5fc7ef95b089",
-    "tagged_author_only_event_ids": "67e71b063246f2440f6394d4c2e451838492dc6662b6d34f0e6fbda93173cfb5",
+    "shipping_event_ids": "839dc488936ca234ada90b51114e1a0f39b8ac685d61069cfe15bd1a52d8aa7c",
+    "author_only_event_ids": "cfd5bb088008b4a0867f2543133b0a8c92b12a48b48ff1bc577cb1758673ae65",
+    "tagged_author_only_event_ids": "cb823a9aa96cef264f1d1b6655a4215987d72139a78557e78ace8f81b62df145",
     "ledger_only_author_only_event_ids": "48249bce24242b990b64e0c66f8b3d79867c5eb0db8e029a12c7470e88d7a3f3"
   },
   "contract": {
@@ -67,9 +67,7 @@
     "arc_y3_jaehyuk_waiting_screen",
     "arc_y3_jiyeon_departure_platform",
     "arc_y3_relationship_departure_unattached",
-    "arc_y3_truth_heard_by_father",
     "arc_y3_truth_heard_by_hyunsu",
-    "arc_y3_truth_heard_by_none",
     "arc_y3_truth_unproven",
     "arc_y4_bill_night_jiyeon",
     "arc_y4_body_witness_jiyeon",
