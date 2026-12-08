@@ -5,16 +5,16 @@
   "hash_semantics": "sha256(UTF-8 sorted unique IDs joined by LF with one trailing LF)",
   "counts": {
     "packaged_events": 1838,
-    "shipping_events": 1753,
-    "author_only_events": 85,
-    "tagged_author_only_events": 76,
+    "shipping_events": 1759,
+    "author_only_events": 79,
+    "tagged_author_only_events": 70,
     "ledger_only_author_only_events": 9
   },
   "sha256": {
     "packaged_event_ids": "e69e46a84fa268510b236632e490d42bbfb89a16b71cc8f6d5375ac3e5fe0f1e",
-    "shipping_event_ids": "92493ff1d51546babae61400b26b8d5e18b36e75ca0a9fc4c70f7d12ee35b734",
-    "author_only_event_ids": "965e569c97f97ce5d0381dad85bb59afbe6cba71464f347359854e4f5856b4ff",
-    "tagged_author_only_event_ids": "74a80d30f25576bc0c4dcb50b38dfa0bd93be97dcdaec63fdd83ddbc4031474a",
+    "shipping_event_ids": "5bd4459010a6d578fca672451a52116c2ad8509dc391766a0af0c8acdde0428e",
+    "author_only_event_ids": "d3c22a155d841f7cbea74bb800b334b1308f57f2271201b19f9f5fc7ef95b089",
+    "tagged_author_only_event_ids": "67e71b063246f2440f6394d4c2e451838492dc6662b6d34f0e6fbda93173cfb5",
     "ledger_only_author_only_event_ids": "48249bce24242b990b64e0c66f8b3d79867c5eb0db8e029a12c7470e88d7a3f3"
   },
   "contract": {
@@ -60,12 +60,6 @@
     "arc_y2_money_structure",
     "arc_y2_year_boss_receipts",
     "arc_y3_birthday_father_call",
-    "arc_y3_cost_after_buried",
-    "arc_y3_cost_after_distanced",
-    "arc_y3_cost_after_forgiven",
-    "arc_y3_cost_after_leveraged",
-    "arc_y3_cost_after_repaid",
-    "arc_y3_cost_after_reported",
     "arc_y3_daeun_hometown_departure",
     "arc_y3_father_after_visit_document",
     "arc_y3_jaehyuk_no_contact",

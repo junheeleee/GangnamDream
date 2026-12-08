@@ -4534,6 +4534,17 @@
       ]
     },
     {
+      "tool": "tools/YearThreeFilmCheck.tscn",
+      "godot": true,
+      "why": "3년차 영화 편성(W132 대면 선택 영수증)",
+      "paths": [
+        "content/events/**",
+        "scenes/MainGame.gd",
+        "systems/YearThreeFilm.gd",
+        "systems/YearOneFilm.gd"
+      ]
+    },
+    {
       "tool": "tools/YearTwoFilmCheck.tscn",
       "godot": true,
       "why": "2년차 영화 편성(1년차 문·선택 영수증)",

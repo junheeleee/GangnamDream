@@ -255,11 +255,11 @@
     "ko_events": 1838,
     "en_events": 1838,
     "event_ids_sha256": "98f372ed8fef72e2b4f63aa1953077692195afe66d7bcb932d5d70a0b7640a16",
-    "shipping_ko_events": 1753,
-    "shipping_en_events": 1753,
-    "shipping_event_ids_sha256": "85ec839b3f3b89824fb212d8ae1df5cfec905c2228065affe1a622cb6f34830b",
-    "author_only_events": 85,
-    "author_only_event_ids_sha256": "0c5e0a7e6f03c11337cd52d31abf79c7874ade12e09519ad61b3f26bcbf5036b",
+    "shipping_ko_events": 1759,
+    "shipping_en_events": 1759,
+    "shipping_event_ids_sha256": "269837c930c03c20163291e4c65c0a324f96350bb667626cfcd8c856e5093355",
+    "author_only_events": 79,
+    "author_only_event_ids_sha256": "f7d787b22b74a92b069f57e6314e43eba5e6ac000db399925dd360590987fa2b",
     "ko_endings": 35,
     "en_endings": 35,
     "ending_ids_sha256": "3c26984721dc1ee6a18d472b854b30578982f43632d05a3d004ad99cb247c118",
@@ -820,7 +820,7 @@
         "tokens_ko": ["대포통장", "보이스피싱", "사기", "횡령", "절도", "내부자거래", "폰지", "공범", "돈세탁", "검거"],
         "tokens_en": ["money mule", "voice phishing", "fraud", "embezz", "theft", "insider trading", "ponzi", "accomplice", "money laundering", "arrested"],
         "reviewed_search_noise_ids": ["arc_y4_family_partner_collision_jiyeon", "callback_tried_to_go_father_echo"],
-        "expected_event_count": 74, "expected_file_count": 41, "expected_ids_sha256": "7c435ee075a9716d6fda2b9ea26307224b2e7aedccbf003fdcd8743f62b7fd8d", "expected_content_sha256": "025652a1bee629cd23fea36ac202e4dfe9a027d24f7ed4f73fea625b1a5cb387"
+        "expected_event_count": 74, "expected_file_count": 41, "expected_ids_sha256": "7c435ee075a9716d6fda2b9ea26307224b2e7aedccbf003fdcd8743f62b7fd8d", "expected_content_sha256": "87bde2f9960ba4a473e204a7bd8201bbae0e60b08855ab7f56fa498df93a009b"
       },
       "facts": [
         {
