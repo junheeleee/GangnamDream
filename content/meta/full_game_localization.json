@@ -117462,6 +117462,58 @@
       "events:arc_pre_ending_father_call:/description_if_known/y5_far_father_unspoken": {
         "source_sha256": "f9014fedc13af9ad1f4e3a8c4ea83b489d1df99e1dcce06e5e2f02484e549106",
         "target_sha256": "8619720ec45c4a1ffae0e2f1e8f7715d9eaba51f8e70a1561f4cd69df3663a24"
+      },
+      "events:arc_y5_sangchul_petition:/choices/0/result_text": {
+        "source_sha256": "980fac4b525ca2c1c034c5e3ac333c4e107253ede57af8657b16706f7a8dce39",
+        "target_sha256": "891772af19827721a347f9fca829bc2cb10ae0c0325f57aba3b739a736df3403"
+      },
+      "events:arc_y5_sangchul_petition:/choices/0/text": {
+        "source_sha256": "236f720aa138b42cbdc98965c228384e28712d6915fe84d963d1e38199f8cea3",
+        "target_sha256": "a834615c33c326fede5a862f80bf659d701a239ac1443405e7b0e0c1e17c78ea"
+      },
+      "events:arc_y5_sangchul_petition:/choices/1/result_text": {
+        "source_sha256": "1940cda74b8fc697051a47b178609b652568482b97edb4ee99ebb12b2d86048c",
+        "target_sha256": "718d6050eef4ba311abf09eb34278eafc69c85a061fa95b86110a8d3d108fd2f"
+      },
+      "events:arc_y5_sangchul_petition:/choices/1/text": {
+        "source_sha256": "3fc9fbe17f1d807dd5ba5ea8be47014a6457e6c95b87eb21fb901b63d254129b",
+        "target_sha256": "5180c7e21a4c6eec2aea0e7d300537ac9085e448edbc3075012a3a4cea409f78"
+      },
+      "events:arc_y5_sangchul_petition:/choices/2/result_text": {
+        "source_sha256": "d15afa0a6542185767935098d73e9b7feebca7258eb22f7cb454bace3ca2df6a",
+        "target_sha256": "cdd92da90ea809a54f637f5a8719c541dd8c489446d41ab11d74e9987e9ecd17"
+      },
+      "events:arc_y5_sangchul_petition:/choices/2/text": {
+        "source_sha256": "f538008ddf25c70bdf25668ed378ba13ba4136cd7b9b58982cea82374d7a1fbd",
+        "target_sha256": "ae16f09bcc82bf52571d9bd7d35cf93eea3b8d1d0a29f2da1d0e81fe034f5523"
+      },
+      "events:arc_y5_sangchul_petition:/description": {
+        "source_sha256": "1be7324e71cf542312c32110c49d35f209541c5e250fdc1b17423cb988d3027a",
+        "target_sha256": "d76ddbe6de1ef2ba43566f8f2ea8b48d19c5d6fa6b604c91596f9375130dd920"
+      },
+      "events:arc_y5_sangchul_petition:/description_if_known/cleared_father_debt_from_sangchul": {
+        "source_sha256": "9ea927fced844be8c301895b4e5dffbfdcbc2b2f68f5218b8dc2f4cc1a0474b1",
+        "target_sha256": "13d94f61a7c796a9002e7e321957d739554d9108f52e16497b77cbb9369577d5"
+      },
+      "events:arc_y5_sangchul_petition:/description_if_known/sangchul_forgiven": {
+        "source_sha256": "43309dc5c615ceb5d759bfce403a6b8573da0ac6b51c40623c9b715962fbead2",
+        "target_sha256": "a6b7eb035933e78aa5ec35e6f7a035968f3e53b995335ca9f8246f59268958d1"
+      },
+      "events:arc_y5_sangchul_petition:/description_if_known/sangchul_leveraged": {
+        "source_sha256": "922ad8b422d6e81dc8160b957cf32c48f12ea11436dff792b794637e83af0778",
+        "target_sha256": "8e9564592be582f2217a2a5025f618718e93450e0d4869365a205a74330e7570"
+      },
+      "events:arc_y5_sangchul_petition:/description_if_known/sangchul_quietly_distanced": {
+        "source_sha256": "d6b34e702aa4186367ba413a26adb79b63b44d7767bef2efa20ef4bcb06c4d20",
+        "target_sha256": "33c46a32a7da745f79f12e15701545baf8a5eb619d568494588f0bd58f37ac68"
+      },
+      "events:arc_y5_sangchul_petition:/description_if_known/sangchul_truth_buried": {
+        "source_sha256": "f97df1c30609dc230834976d01b06d6ff748a16ec112c71c7ccfd52d53a832a4",
+        "target_sha256": "413415b8919c4f398c68eb4aabb152ac63f1262b53c1933e9def922c76dceab1"
+      },
+      "events:arc_y5_sangchul_petition:/title": {
+        "source_sha256": "fe108ff72eaee9132a107fe77242fccd00ad60a9d630081bd8960dfd77292a8d",
+        "target_sha256": "45ece3fe197a68a28a1a280982af067bdcc16d9a7e755001e92a1056c3fd717a"
       }
     },
     "zh-CN": {
@@ -179244,6 +179296,58 @@
       "events:arc_pre_ending_father_call:/description_if_known/y5_far_father_unspoken": {
         "source_sha256": "f9014fedc13af9ad1f4e3a8c4ea83b489d1df99e1dcce06e5e2f02484e549106",
         "target_sha256": "2cda0f9bb7504057ab9da52087a3fc918849e5787c9c0aae058e039cc2946169"
+      },
+      "events:arc_y5_sangchul_petition:/choices/0/result_text": {
+        "source_sha256": "980fac4b525ca2c1c034c5e3ac333c4e107253ede57af8657b16706f7a8dce39",
+        "target_sha256": "aafdc06a1817f5290988c137a233114d71f35427340ff45a80f15a01dad9cc81"
+      },
+      "events:arc_y5_sangchul_petition:/choices/0/text": {
+        "source_sha256": "236f720aa138b42cbdc98965c228384e28712d6915fe84d963d1e38199f8cea3",
+        "target_sha256": "000faf6fe807b5787a1faf34a646ff66fdee7a63b0224004546a312b643af30a"
+      },
+      "events:arc_y5_sangchul_petition:/choices/1/result_text": {
+        "source_sha256": "1940cda74b8fc697051a47b178609b652568482b97edb4ee99ebb12b2d86048c",
+        "target_sha256": "f671a8e1cbcc24f93cccd0b13fd4d54b9661a81c0d2b62a7fc1ac168b1636969"
+      },
+      "events:arc_y5_sangchul_petition:/choices/1/text": {
+        "source_sha256": "3fc9fbe17f1d807dd5ba5ea8be47014a6457e6c95b87eb21fb901b63d254129b",
+        "target_sha256": "c6b79176cec5b8cf36657721d3289a2dd194dba1a82293d204b0d7dc370d9439"
+      },
+      "events:arc_y5_sangchul_petition:/choices/2/result_text": {
+        "source_sha256": "d15afa0a6542185767935098d73e9b7feebca7258eb22f7cb454bace3ca2df6a",
+        "target_sha256": "1056940cecb7c3afd97724229f12413ff5023651b66afbabe63f8bb4f9a1193c"
+      },
+      "events:arc_y5_sangchul_petition:/choices/2/text": {
+        "source_sha256": "f538008ddf25c70bdf25668ed378ba13ba4136cd7b9b58982cea82374d7a1fbd",
+        "target_sha256": "d66f1c6d45e360280a055b39b8eeee006b29cbbcc549d1a37f1757e6ed9814f6"
+      },
+      "events:arc_y5_sangchul_petition:/description": {
+        "source_sha256": "1be7324e71cf542312c32110c49d35f209541c5e250fdc1b17423cb988d3027a",
+        "target_sha256": "7b0b1ee8e4fe40d209186162bd65b582d68a972eeb72eade926617dba12631a3"
+      },
+      "events:arc_y5_sangchul_petition:/description_if_known/cleared_father_debt_from_sangchul": {
+        "source_sha256": "9ea927fced844be8c301895b4e5dffbfdcbc2b2f68f5218b8dc2f4cc1a0474b1",
+        "target_sha256": "eacfa134b7cdf1b97b639160547d181f118876f33e1845ef1bec3c67045ac709"
+      },
+      "events:arc_y5_sangchul_petition:/description_if_known/sangchul_forgiven": {
+        "source_sha256": "43309dc5c615ceb5d759bfce403a6b8573da0ac6b51c40623c9b715962fbead2",
+        "target_sha256": "89281ed4e13ea04f176ef0e0e48beee323e022a756a0a59803436c3487ee352c"
+      },
+      "events:arc_y5_sangchul_petition:/description_if_known/sangchul_leveraged": {
+        "source_sha256": "922ad8b422d6e81dc8160b957cf32c48f12ea11436dff792b794637e83af0778",
+        "target_sha256": "640c7c1869070bcd8c3a7b32582d2c27bf225649acb16b73d6985687cf5b4a2c"
+      },
+      "events:arc_y5_sangchul_petition:/description_if_known/sangchul_quietly_distanced": {
+        "source_sha256": "d6b34e702aa4186367ba413a26adb79b63b44d7767bef2efa20ef4bcb06c4d20",
+        "target_sha256": "bf478674dcb1c02dab8afc439f524dae597648c15353bc6718b24d08789da6ce"
+      },
+      "events:arc_y5_sangchul_petition:/description_if_known/sangchul_truth_buried": {
+        "source_sha256": "f97df1c30609dc230834976d01b06d6ff748a16ec112c71c7ccfd52d53a832a4",
+        "target_sha256": "2c91b965934a5c4d68b07264764876ed67985d1635472a6cfc2b8aa44e65151d"
+      },
+      "events:arc_y5_sangchul_petition:/title": {
+        "source_sha256": "fe108ff72eaee9132a107fe77242fccd00ad60a9d630081bd8960dfd77292a8d",
+        "target_sha256": "a67490da8efebb6ba482bc5c2beac7f595c63a5f6a93de31207af15f8f8693b9"
       }
     },
     "zh-TW": {
@@ -241026,10 +241130,62 @@
       "events:arc_pre_ending_father_call:/description_if_known/y5_far_father_unspoken": {
         "source_sha256": "f9014fedc13af9ad1f4e3a8c4ea83b489d1df99e1dcce06e5e2f02484e549106",
         "target_sha256": "e7d2a5659976aac7c5bb2bce25a3428a2430193c8be1225cb65e2599e1e06861"
+      },
+      "events:arc_y5_sangchul_petition:/choices/0/result_text": {
+        "source_sha256": "980fac4b525ca2c1c034c5e3ac333c4e107253ede57af8657b16706f7a8dce39",
+        "target_sha256": "27f2e2eb4f46ee62df920e475ac4245bd036f8e441c04dd8ddd1a7a4f590e57f"
+      },
+      "events:arc_y5_sangchul_petition:/choices/0/text": {
+        "source_sha256": "236f720aa138b42cbdc98965c228384e28712d6915fe84d963d1e38199f8cea3",
+        "target_sha256": "8053b515e6e6a6e21b6bb31c14d27e1209ac14d558d5018a39409e2bf0738f12"
+      },
+      "events:arc_y5_sangchul_petition:/choices/1/result_text": {
+        "source_sha256": "1940cda74b8fc697051a47b178609b652568482b97edb4ee99ebb12b2d86048c",
+        "target_sha256": "5d75e202a38bcb3335673a5c3061e4435219df8c3b7aa9a5f078f8749cc54130"
+      },
+      "events:arc_y5_sangchul_petition:/choices/1/text": {
+        "source_sha256": "3fc9fbe17f1d807dd5ba5ea8be47014a6457e6c95b87eb21fb901b63d254129b",
+        "target_sha256": "b4c23d8b31a3e1a7844f0d4ad3aec185fe9ff447ac788d071844c661319283c9"
+      },
+      "events:arc_y5_sangchul_petition:/choices/2/result_text": {
+        "source_sha256": "d15afa0a6542185767935098d73e9b7feebca7258eb22f7cb454bace3ca2df6a",
+        "target_sha256": "005514df6d3774b30d1a02b4ccf05577d69c3e867eecc2a63080b2a4f02f9dbf"
+      },
+      "events:arc_y5_sangchul_petition:/choices/2/text": {
+        "source_sha256": "f538008ddf25c70bdf25668ed378ba13ba4136cd7b9b58982cea82374d7a1fbd",
+        "target_sha256": "1a0ac02f7903da5bf1bbc758ebd2bfa6846a54290eeabf63679d56f830f03dea"
+      },
+      "events:arc_y5_sangchul_petition:/description": {
+        "source_sha256": "1be7324e71cf542312c32110c49d35f209541c5e250fdc1b17423cb988d3027a",
+        "target_sha256": "555b6fa923eb77a404aef87c9677995ce3b733fce7a5e5833330ae6c4f599d7d"
+      },
+      "events:arc_y5_sangchul_petition:/description_if_known/cleared_father_debt_from_sangchul": {
+        "source_sha256": "9ea927fced844be8c301895b4e5dffbfdcbc2b2f68f5218b8dc2f4cc1a0474b1",
+        "target_sha256": "dc1f4e1be2ba8df0505efb5006db7a8c5866b6031a3eeed64b08c6639ee39901"
+      },
+      "events:arc_y5_sangchul_petition:/description_if_known/sangchul_forgiven": {
+        "source_sha256": "43309dc5c615ceb5d759bfce403a6b8573da0ac6b51c40623c9b715962fbead2",
+        "target_sha256": "0c3ac954b6f94b3f63df5cf312bd329def3c09899d8fae20dd994c70f114c040"
+      },
+      "events:arc_y5_sangchul_petition:/description_if_known/sangchul_leveraged": {
+        "source_sha256": "922ad8b422d6e81dc8160b957cf32c48f12ea11436dff792b794637e83af0778",
+        "target_sha256": "61b3760a1353463fcbdad6c64b8567ea8bc5dd663a1bb07b6e9f654868d7c389"
+      },
+      "events:arc_y5_sangchul_petition:/description_if_known/sangchul_quietly_distanced": {
+        "source_sha256": "d6b34e702aa4186367ba413a26adb79b63b44d7767bef2efa20ef4bcb06c4d20",
+        "target_sha256": "98de073bfeceefcbb00f01f8f97e237c3308b998e40a6a0f5ca25a0eecebe55d"
+      },
+      "events:arc_y5_sangchul_petition:/description_if_known/sangchul_truth_buried": {
+        "source_sha256": "f97df1c30609dc230834976d01b06d6ff748a16ec112c71c7ccfd52d53a832a4",
+        "target_sha256": "d2f48dd5f863ddd90e897882934845d39f4f404177e57b40b8cd8213aa63d8d0"
+      },
+      "events:arc_y5_sangchul_petition:/title": {
+        "source_sha256": "fe108ff72eaee9132a107fe77242fccd00ad60a9d630081bd8960dfd77292a8d",
+        "target_sha256": "9dea248abbb212fe2678859b3ad67c4a04149d975dd7f0b7d8d96c13aa252684"
       }
     }
   },
-  "accepted_sha256": "dd5cb0f0c55511454ae023ae62f1928257bf3c876e702be2f38e32329315fdb1",
+  "accepted_sha256": "ac16bc05b811af4d09997f15f3a4138bf52db5ee35ff15cc300e55a34f663e8c",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {

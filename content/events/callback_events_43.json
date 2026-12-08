@@ -439,7 +439,8 @@
     "hidden": false,
     "conditions": {
       "flag": "shared_with_sangchul",
-      "min_turn": 52
+      "min_turn": 52,
+      "max_turn": 131
     },
     "tags": ["callback", "sangchul", "story"],
     "cooldown": 999,
