@@ -10,6 +10,7 @@ const DEMO_CORE_LOOP_V2 = preload("res://systems/DemoCoreLoopV2.gd")
 const HANBIT = preload("res://systems/HanbitRecruitment.gd")
 const YEAR_ONE_FILM := preload("res://systems/YearOneFilm.gd")
 const YEAR_TWO_FILM := preload("res://systems/YearTwoFilm.gd")
+const YEAR_THREE_FILM := preload("res://systems/YearThreeFilm.gd")
 const FULL_STORY_FLOW = preload("res://systems/FullStoryFlow.gd")
 const BODY_BAND_SCENES = preload("res://systems/BodyBandScenes.gd")
 const BODY_TIDE = preload("res://systems/BodyTide.gd")
@@ -8478,6 +8479,9 @@ func _next_arc_id(
 		var year_two := YEAR_TWO_FILM.scheduled(t, father_is_passed)
 		if not year_two.is_empty():
 			return year_two
+		var year_three := YEAR_THREE_FILM.scheduled(t, father_is_passed)
+		if not year_three.is_empty():
+			return year_three
 
 	var consent_scene := _jiyeon_consent_scene(t, f)
 	if not consent_scene.is_empty():

@@ -576,7 +576,7 @@
   {
     "id": "arc_y2_sangchul_source_review",
     "title": "소개인의 맞은편",
-    "background": "office",
+    "background": "placeholder_gray",
     "portrait": "sangchul_normal",
     "category": "story",
     "rarity": "story",
@@ -616,7 +616,7 @@
   {
     "id": "arc_y2_sangchul_chosen_door",
     "title": "명함 뒤의 이름",
-    "background": "meeting",
+    "background": "placeholder_gray",
     "portrait": "sangchul_normal",
     "category": "story",
     "rarity": "story",
@@ -659,7 +659,7 @@
   {
     "id": "arc_y2_jiyeon_chosen_door",
     "title": "그녀의 이름 아래",
-    "background": "gangnam_apartment",
+    "background": "placeholder_gray",
     "portrait": "jiyeon_normal",
     "category": "relationship",
     "rarity": "story",
@@ -778,7 +778,7 @@
   {
     "id": "arc_y2_open_door_cost",
     "title": "소개의 두 번째 청구서",
-    "background": "seoul_bus_terminal_night",
+    "background": "current_housing",
     "portrait": "player_tired",
     "category": "story",
     "rarity": "story",

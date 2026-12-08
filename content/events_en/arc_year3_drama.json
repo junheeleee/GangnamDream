@@ -382,12 +382,12 @@
   },
   {
     "id": "arc_y3_cost_after_distanced",
-    "title": "The Unmarked Envelope at the Management Office",
-    "description": "A yellow document envelope waited on the storage rack in the management office of {name}'s current building. Only his name and unit appeared on the front; there was no sender, postal stamp, or tracking number. The manager opened the handover ledger. \"Someone from Im Sangchul's Sinchon office left it in person. They only asked us to confirm the resident.\"\n\nThe current address {name} had kept outside their contact after cutting ties was written carefully across the envelope. The corner of a rectangular document pressed through the thin paper, but no title showed. The elevator home stood beside the management-office door. The relationship he had ended was waiting neither by phone nor at Sangchul's office, but in the storage slot beside the entrance he crossed every day.",
+    "title": "The Unmarked Envelope by the Mailboxes",
+    "description": "A yellow document envelope waited on the storage rack beside the ground-floor mailboxes of {name}'s current building. Only his name and unit appeared on the front; there was no sender, postal stamp, or tracking number. The building manager opened the handover ledger. \"Someone from Im Sangchul's Sinchon office left it in person. They only asked us to confirm the resident.\"\n\nThe current address {name} had kept outside their contact after cutting ties was written carefully across the envelope. The corner of a rectangular document pressed through the thin paper, but no title showed. The stairs home rose right beside the mailboxes. The relationship he had ended was waiting neither by phone nor at Sangchul's office, but in the storage slot beside the entrance he crossed every day.",
     "choices": [
       {
-        "text": "Sign the management ledger and take the envelope with its seal intact",
-        "result_text": "{name} checked the unit and his name, then signed the receipt column. When the manager passed him the envelope, the paper inside slid once; the glued flap remained closed.\n\nThe elevator mirror reflected his current address on the front. The management ledger now held the received time, but its sender field was blank. As the doors closed, {name} did not break the seal. He held only the edges with both hands."
+        "text": "Sign the manager's ledger and take the envelope with its seal intact",
+        "result_text": "{name} checked the unit and his name, then signed the receipt column. When the manager passed him the envelope, the paper inside slid once; the glued flap remained closed.\n\nThe stairwell window reflected his current address on the front. The manager's ledger now held the received time, but its sender field was blank. As he climbed the stairs, {name} did not break the seal. He held only the edges with both hands."
       }
     ]
   },

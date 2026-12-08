@@ -4747,7 +4747,7 @@
   {
     "id": "arc_y1_room_viewing",
     "title": "방 보러 가는 토요일",
-    "background": "apartment",
+    "background": "placeholder_gray",
     "portrait": "player_normal",
     "category": "story",
     "rarity": "story",

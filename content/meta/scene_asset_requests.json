@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "purpose": "새로 켠 장면이 산문과 맞는 전용 배경·장소음 없이 회색 임시 화면(placeholder_gray)으로 표시되는 곳. Claude는 이미지·소리를 만들지 않으므로 기존 자산을 억지로 맞추지 않고 여기 적는다. Codex가 자산을 만들어 교체한 뒤 status를 replaced로 바꾸고 replaced_by에 새 id를 적는다.",
+  "owner_rule": "docs/DECISIONS.md 2026-12-08 (새 장면의 그림·소리는 목업으로 표시하고 Codex가 교체 — 사용자 지시)",
+  "requests": [
+    {
+      "event_id": "arc_y1_room_viewing",
+      "needs_background": "역에서 걸어 7분, 원룸 건물 3층의 비어 있는 방. 토요일 오전 11시, 창으로 드는 빛, 가구 없는 바닥과 붙박이 싱크대. 사람 없음.",
+      "needs_ambience": "빈 방 실내 정적, 복도 너머 생활음 약간.",
+      "status": "mockup",
+      "original_background": "apartment",
+      "placeholder_background": "placeholder_gray"
+    },
+    {
+      "event_id": "arc_y2_sangchul_source_review",
+      "needs_background": "상철의 부동산 사무실 안쪽 상담 탁자, 오후 5시. 식은 믹스커피 종이컵과 빈칸이 있는 서류 한 장. 사람 없음.",
+      "needs_ambience": "작은 사무실 실내, 바깥 도로음 약간.",
+      "status": "mockup",
+      "original_background": "office",
+      "placeholder_background": "placeholder_gray"
+    },
+    {
+      "event_id": "arc_y2_sangchul_chosen_door",
+      "needs_background": "철거를 앞둔 상가 2층 임시 현장 사무실. 벽의 재개발 도면, 접이식 탁자 위 구역별 출입증과 안전모. 사람 없음.",
+      "needs_ambience": "빈 상가 건물 울림, 공사 현장 먼 소리.",
+      "status": "mockup",
+      "original_background": "meeting",
+      "placeholder_background": "placeholder_gray"
+    },
+    {
+      "event_id": "arc_y2_jiyeon_chosen_door",
+      "needs_background": "강남 비공개 주거 설명회 입구 접수대. 명단 태블릿, 손목띠, 유리문 너머 모델하우스 조명. 사람 없음.",
+      "needs_ambience": "고급 로비 실내, 낮은 안내 음악.",
+      "status": "mockup",
+      "original_background": "gangnam_apartment",
+      "placeholder_background": "placeholder_gray"
+    },
+    {
+      "event_id": "arc_y3_cost_after_reported",
+      "needs_background": "경찰서 사건 접수 창구와 참고인 대기석. 형광등, 투명 가림막, 회색 플라스틱 의자, 대기번호 전광판. 사람 없음. 기존 증거 접수 배경으로 충분한지 Codex가 판정.",
+      "needs_ambience": "관공서 복도, 호출음, 복사기.",
+      "status": "verify",
+      "original_background": "police_evidence_reception",
+      "placeholder_background": "placeholder_gray"
+    },
+    {
+      "event_id": "arc_y3_cost_after_leveraged",
+      "needs_background": "금융상담센터 접수대. 배지 프린터, 우대선과 일반 대기선 바닥 표시, 번호표. 사람 없음.",
+      "needs_ambience": "상담 창구 실내, 호출기.",
+      "status": "mockup",
+      "original_background": "bank_loan_counter_day",
+      "placeholder_background": "placeholder_gray"
+    },
+    {
+      "event_id": "arc_y3_cost_after_repaid",
+      "needs_background": "은행 무인발급기 코너. 기계 위 흰 조명, 거래내역이 나오는 출력구. 사람 없음.",
+      "needs_ambience": "은행 자동화 코너, 기계 안내음.",
+      "status": "mockup",
+      "original_background": "bank_loan_counter_day",
+      "placeholder_background": "placeholder_gray"
+    },
+    {
+      "event_id": "arc_y3_cost_after_buried",
+      "needs_background": "소규모 재개발 설명회 입구. QR 배지 접수 태블릿, 닫힌 옆문, 안쪽에 접이식 의자 줄. 사람 없음.",
+      "needs_ambience": "설명회장 웅성거림, 의자 끄는 소리.",
+      "status": "mockup",
+      "original_background": "realestate_office",
+      "placeholder_background": "placeholder_gray"
+    },
+    {
+      "event_id": "arc_y3_cost_after_distanced",
+      "needs_background": "주거 건물 1층 우편함과 옆 보관대, 위로 오르는 계단. 고시원·원룸·아파트 판에서 모두 맞도록 주거별 3종이 필요할 수 있다. 사람 없음.",
+      "needs_ambience": "건물 현관, 계단 울림.",
+      "status": "mockup",
+      "original_background": "current_housing",
+      "placeholder_background": "placeholder_gray"
+    }
+  ]
+}
