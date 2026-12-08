@@ -270,7 +270,8 @@ def main() -> int:
         "if ending_know is Dictionary:",
         "for flag_id in ending_know.keys():",
         "if GameState.flags.get(str(flag_id), false):",
-        "return str(ending_know[flag_id])",
+        "ending_desc = str(ending_know[flag_id])",
+        "break",
         "return ending_desc",
     )
     positions = [resolver_source.find(token) for token in first_true_tokens]

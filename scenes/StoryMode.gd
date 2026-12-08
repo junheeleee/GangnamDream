@@ -11792,6 +11792,12 @@ func _finish_all(dropped_casino_root: bool = false):
 		SceneTransition.cover_card_exit()
 	SceneTransition.go(ret, true, 2.0 if ward_exit and not _living_reduced_motion() else -1.0)
 
+# 트리에 붙지 않은 채 해제된 화면(검사 하네스)은 미리 만든 소품 컷을 직접 정리한다.
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PREDELETE and is_instance_valid(_object_insert) and _object_insert.get_parent() == null:
+		_object_insert.free()
+
+
 func _exit_tree() -> void:
 	if str(_current.get("id", "")) == PROLOGUE_DAD:
 		AudioManager.stop_sound("handset_tv")
