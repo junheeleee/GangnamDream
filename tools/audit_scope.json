@@ -4534,6 +4534,17 @@
       ]
     },
     {
+      "tool": "tools/RoomViewingCheck.tscn",
+      "godot": true,
+      "why": "첫해 방 보러 가는 토요일·서명 이사",
+      "paths": [
+        "content/events/**",
+        "scenes/MainGame.gd",
+        "autoloads/GameState.gd",
+        "systems/YearOneFilm.gd"
+      ]
+    },
+    {
       "tool": "tools/I18nInfrastructureCheck.tscn",
       "godot": true,
       "why": "다국어 런타임",

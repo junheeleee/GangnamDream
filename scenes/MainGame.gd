@@ -8463,6 +8463,11 @@ func _next_arc_id(
 			return reunion
 		if t == 35 and not YEAR_ONE_FILM.week_has_choice(t):
 			return YEAR_ONE_FILM.REENTRY
+		# 원룸 자격이 생긴 뒤 첫 빈 주에 방을 직접 본다. 45주 절정과 연말은 비워 둔다.
+		if t >= 25 and t <= 43 and GameState.housing == "gosiwon" and GameState.can_upgrade_housing() \
+				and not GameState.uses_daeun_shared_home_presentation() \
+				and not f.get("arc_y1_room_viewing_seen", false) and not YEAR_ONE_FILM.week_has_choice(t):
+			return YEAR_ONE_FILM.ROOM_VIEWING
 		if t == 45 and not YEAR_ONE_FILM.week_has_choice(t) and not YEAR_ONE_FILM.options(YEAR_ONE_FILM.DOOR).is_empty():
 			return YEAR_ONE_FILM.DOOR
 		if t == 47:

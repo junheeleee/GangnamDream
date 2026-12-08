@@ -2560,6 +2560,9 @@ func apply_choice(event, authored_choice) -> bool:
 	# 이사 전 유물 비트 — 선택 결과와 원래 요청한 주거 상승을 한 원자적 장면으로 마친다.
 	if choice.has("housing_keepsake"):
 		resolve_housing_keepsake(str(choice["housing_keepsake"]))
+	# 방을 직접 보고 서명한 선택만 다음 주거로 올린다. 퇴실·입주 장면은 기존 주거 라우터가 잇는다.
+	if bool(choice.get("housing_upgrade", false)) and can_upgrade_housing():
+		upgrade_housing()
 	# 연말 큐레이션은 수치 효과 없이, 플레이어가 고른 실제 장면 ID만 런 기록에 남긴다.
 	var year_scene: Variant = choice.get("year_scene", null)
 	if year_scene is Dictionary:

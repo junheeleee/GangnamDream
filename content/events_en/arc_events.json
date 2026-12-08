@@ -1471,5 +1471,20 @@
         "result_text": "The picture shrank to a thumbnail. The last date in their chat was still the night at the tent bar."
       }
     ]
+  },
+  {
+    "id": "arc_y1_room_viewing",
+    "title": "Saturday Room Viewing",
+    "description": "At eleven on Saturday morning, {name} stood on the third floor of a studio building seven minutes' walk from the subway station. The agent entered the door code, went in first, and switched on the fluorescent light. The empty room was three times the size of a goshiwon room, and a window took up nearly one whole wall.\n\n\"Five million won deposit, and one point one million a month for rent and maintenance together.\"\n\nThe goshiwon cost 650,000 won a month. This would be 450,000 won more each month, 5.4 million won a year. But this room had its own refrigerator, and no stranger's cough came through the wall. When he turned on the sink tap, the water knocked once and then ran straight.",
+    "choices": [
+      {
+        "text": "\"I'll take this room.\" Sign the contract",
+        "result_text": "The agent spread two copies of the contract on the windowsill. {name} transferred the 5 million won deposit and picked up the pen only after the confirmation text arrived. The name box was narrower than he expected.\n\nThere were two door keys. He put one in his pocket and kept the other in his hand as he looked around the empty room once more. Four boxes would probably be enough for everything in the goshiwon room."
+      },
+      {
+        "text": "Stay at the goshiwon for now",
+        "result_text": "\"I'll save a little more and call you again.\" The agent nodded as if it were nothing and switched off the light. Only the light from the window stayed on the empty floor.\n\nOn the bus back, {name} typed \"5.4 million won\" into his phone notes and did not delete it. As he stepped into the goshiwon hallway, someone was putting water on for ramyeon. Today the sound felt a little less foreign."
+      }
+    ]
   }
 ]

@@ -2483,14 +2483,14 @@
   "schema_version": 1,
   "source_hashes": {
     "content/meta/event_director.json": "d0d38561e547983a5724dc0cdca6ffe401689f0ae6a87b97d1fee64f5f2336f0",
-    "content/meta/event_lifecycle.json": "6d185ed861a195bfb2cb35df20d204265463484cdc484c32bb031232e29ff38a",
+    "content/meta/event_lifecycle.json": "2cc2fd29ae19de5f14994a544c6d169a9ce786fa385b40ac495c1e6bf3a0eb1d",
     "content/meta/narrative_spine.json": "f8f87cfd809d954bc00e19c273866e978669540ad0f7c86f3b0a7eaca7df947c",
     "content/meta/story_map.json": "f7d20429163686edf2541da0ffadb3a7f3f0c802cf54673da0553634b6eb2b25",
     "content/meta/story_rules.json": "0dec09915bee499de5ee74fffa5b6a665f81eb59eea2d3f625803344180f118b",
     "content/meta/year5_reference_routes.json": "07c814ea5ea3b7c82157b1aaa3a5bdf15ef251cbb1b2ceda902d1ccc54b3442a",
     "graph:en_mapped_immediate": "6d11bcbbc02d653e48c93aee5d60b5397c2ef86cc320b57d4c279e9a70851408",
     "graph:ko_mapped_immediate": "9da953d06246ed98c5c33412c67848b605ad7f3a33811ea4117bdc944ab78b2d",
-    "lifecycle:product_event_ids": "bd5e2dd2b234896bddf2ade76ff9c84316e916600ba57c21177b963f91004b97",
+    "lifecycle:product_event_ids": "c14363f2f4cef7a1fdc0e182cd8c5e8f1eaf55dd2498e33b4445cf1aca765827",
     "story_map:root_refs": "a799e99ca5d15098ccf100aa8d9dde8a138c03f7bac032c3f78aca11c7c1e552"
   }
 }

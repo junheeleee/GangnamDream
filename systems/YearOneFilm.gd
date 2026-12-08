@@ -15,6 +15,7 @@ const PHOTO := "arc_y1_jaehyuk_photo_reply"
 const REUNION := "arc_jaehyuk_01_reunion"
 const DOOR := "arc_y1_open_door_none"
 const DAEUN_FIRST := "arc_daeun_01_meet"
+const ROOM_VIEWING := "arc_y1_room_viewing"
 const DOCK_CLUE_EVENT := "story_pressure"
 const FREE_EVENING_BACKGROUNDS := ["current_housing", "goshiwon_room", "goshiwon_hallway"]
 const FREE_EVENING_EVENTS := ["arc_job_vs_invest", "arc_first_job_week"]

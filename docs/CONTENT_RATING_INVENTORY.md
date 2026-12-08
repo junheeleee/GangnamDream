@@ -116,13 +116,13 @@ PCK의 디렉터리·전 payload MD5·JSON·raster/audio import target과 ZIP의
 
 ## 현재 개발 소스 코퍼스 (공개 후보 아님)
 
-- KO/EN 사건: 각각 127파일 · 1837건, ID 일치
-- 패키지 사건: 1837건 · 현재 shipping 사건: 1744건 · author-only reference 원고: 93건
+- KO/EN 사건: 각각 127파일 · 1838건, ID 일치
+- 패키지 사건: 1838건 · 현재 shipping 사건: 1745건 · author-only reference 원고: 93건
 - KO/EN 엔딩: 각각 35건
 - 활성 스토리 이미지: 334장 · source raster: 462장
 - 게임 pack 대상 raster: 454장 · ImageRegistry 외부 pack 대상: 120장
 - `.gdignore` source-only 상점 스크린샷: 8장 · 출처 원장 오디오: 156개
-- 사건 ID SHA-256: `e34ad47a40ad9a48d55918dac57d5dd0a7373a77cc7f8aae21232a473c214512`
+- 사건 ID SHA-256: `98f372ed8fef72e2b4f63aa1953077692195afe66d7bcb932d5d70a0b7640a16`
 - KO/EN 엔딩 본문 SHA-256: `94784d44dcab10943183368ddbdf84bb1d8d5656fc296f75379bdf93119357ea`
 
 아래 current-source fingerprint는 표현의 최종 등급이 아니라 개발 코퍼스가 조용히 바뀌는 것을

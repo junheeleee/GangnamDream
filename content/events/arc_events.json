@@ -4741,5 +4741,47 @@
         "result_background": "current_housing"
       }
     ]
+  },
+  {
+    "id": "arc_y1_room_viewing",
+    "title": "방 보러 가는 토요일",
+    "background": "apartment",
+    "portrait": "player_normal",
+    "category": "story",
+    "rarity": "story",
+    "weight": 0,
+    "hidden": true,
+    "one_time": true,
+    "conditions": {
+      "min_turn": 25,
+      "max_turn": 43
+    },
+    "cooldown": 9999,
+    "tags": [
+      "story",
+      "arc",
+      "housing",
+      "year_one"
+    ],
+    "description": "토요일 오전 열한 시, {name}은 지하철역에서 걸어서 칠 분 걸리는 원룸 건물 3층에 서 있었다. 중개인이 현관 비밀번호를 누르고 먼저 들어가 형광등을 켰다. 빈 방은 고시원 방보다 세 배는 넓었고, 창문이 벽 하나를 거의 다 차지했다.\n\n“보증금 500만원에, 월세랑 관리비 합쳐서 한 달 110만원이에요.”\n\n고시원은 한 달 65만원이었다. 한 달에 45만원, 일 년이면 540만원이 더 나간다. 대신 이 방에는 자기 냉장고가 있었고, 벽 너머로 남의 기침 소리가 들리지 않았다. 싱크대 수전을 틀자 물이 한 번 덜컹거리다 곧게 나왔다.",
+    "choices": [
+      {
+        "text": "“이 방으로 하겠습니다.” 계약서에 이름을 쓴다",
+        "choice_kind": "decision",
+        "housing_upgrade": true,
+        "flags": [
+          "arc_y1_room_viewing_seen"
+        ],
+        "result_text": "중개인이 계약서 두 장을 창틀 위에 펼쳤다. {name}은 보증금 500만원을 이체하고 확인 문자가 온 것을 본 뒤에야 펜을 들었다. 이름 칸이 생각보다 좁았다.\n\n현관 열쇠는 두 개였다. 하나는 주머니에 넣고, 하나는 손에 쥔 채 빈 방을 한 번 더 둘러봤다. 고시원 방의 짐은 상자 네 개에 다 들어갈 것 같았다."
+      },
+      {
+        "text": "아직은 고시원에 남는다",
+        "choice_kind": "decision",
+        "flags": [
+          "arc_y1_room_viewing_seen"
+        ],
+        "result_text": "“조금 더 모으고 다시 연락드리겠습니다.” 중개인은 대수롭지 않게 고개를 끄덕이고 형광등을 껐다. 창으로 들어온 빛만 빈 바닥에 남았다.\n\n돌아오는 버스에서 {name}은 휴대폰 메모에 ‘540만원’이라고 적었다가 지우지 않았다. 고시원 복도에 들어서자 누군가 라면 물을 올리는 소리가 들렸다. 그 소리가 오늘은 조금 덜 낯설었다."
+      }
+    ]
   }
 ]
