@@ -117450,6 +117450,18 @@
       "events:arc_y5_hospital_tray_father:/title": {
         "source_sha256": "72805b7290ab19040f7bf239c510744e9b7ec20eb7206b509579f32824f9bc53",
         "target_sha256": "55504abc32e0417a3f0d0000365156034141e936165c464e8881967081dfbfd2"
+      },
+      "events:arc_pre_ending_father_call:/description_if_known/y5_far_father_shown": {
+        "source_sha256": "273e871c7563d930c7d69d2b1282b6e841ed2a152d82b95c26b0ee2b3dc7fde8",
+        "target_sha256": "f5eea71e3287bdfda4b82cc7da17146c74028d373124ca062b39d13c754639c1"
+      },
+      "events:arc_pre_ending_father_call:/description_if_known/y5_far_father_told": {
+        "source_sha256": "71fcbf034c1cddbb304d7eb16f46cbf10d185315697440c9a45f02e8108f3d00",
+        "target_sha256": "a3b936b57fbfa6fd71d4245f4506aad81837593b17215a083fb1cd30eb7ba94a"
+      },
+      "events:arc_pre_ending_father_call:/description_if_known/y5_far_father_unspoken": {
+        "source_sha256": "f9014fedc13af9ad1f4e3a8c4ea83b489d1df99e1dcce06e5e2f02484e549106",
+        "target_sha256": "8619720ec45c4a1ffae0e2f1e8f7715d9eaba51f8e70a1561f4cd69df3663a24"
       }
     },
     "zh-CN": {
@@ -179220,6 +179232,18 @@
       "events:arc_y5_hospital_tray_father:/title": {
         "source_sha256": "72805b7290ab19040f7bf239c510744e9b7ec20eb7206b509579f32824f9bc53",
         "target_sha256": "a5ce47525414bb2550a7a10dbfabaff5e7f63a4c65afc563a43bb42abb736d2d"
+      },
+      "events:arc_pre_ending_father_call:/description_if_known/y5_far_father_shown": {
+        "source_sha256": "273e871c7563d930c7d69d2b1282b6e841ed2a152d82b95c26b0ee2b3dc7fde8",
+        "target_sha256": "a543f0e5b95224fa5c2f50fbc210d706352859295cd2b78b68122c4b8990a40e"
+      },
+      "events:arc_pre_ending_father_call:/description_if_known/y5_far_father_told": {
+        "source_sha256": "71fcbf034c1cddbb304d7eb16f46cbf10d185315697440c9a45f02e8108f3d00",
+        "target_sha256": "c05f86950ef94c2b97671a0c811682df15552a1ab43cdee227744c33f6258b23"
+      },
+      "events:arc_pre_ending_father_call:/description_if_known/y5_far_father_unspoken": {
+        "source_sha256": "f9014fedc13af9ad1f4e3a8c4ea83b489d1df99e1dcce06e5e2f02484e549106",
+        "target_sha256": "2cda0f9bb7504057ab9da52087a3fc918849e5787c9c0aae058e039cc2946169"
       }
     },
     "zh-TW": {
@@ -240990,10 +241014,22 @@
       "events:arc_y5_hospital_tray_father:/title": {
         "source_sha256": "72805b7290ab19040f7bf239c510744e9b7ec20eb7206b509579f32824f9bc53",
         "target_sha256": "b76b1031b121ae7b1028e3d55284ac21752742dc0a6a942f3bf403ab7857403f"
+      },
+      "events:arc_pre_ending_father_call:/description_if_known/y5_far_father_shown": {
+        "source_sha256": "273e871c7563d930c7d69d2b1282b6e841ed2a152d82b95c26b0ee2b3dc7fde8",
+        "target_sha256": "5a2e250b12a27681fe4db44527f2834435aa411c60be7d70c5fd41d0735138a0"
+      },
+      "events:arc_pre_ending_father_call:/description_if_known/y5_far_father_told": {
+        "source_sha256": "71fcbf034c1cddbb304d7eb16f46cbf10d185315697440c9a45f02e8108f3d00",
+        "target_sha256": "a2f8764d75d5411b94323df19f982308fc7a22bdd581369da55c9266663fb567"
+      },
+      "events:arc_pre_ending_father_call:/description_if_known/y5_far_father_unspoken": {
+        "source_sha256": "f9014fedc13af9ad1f4e3a8c4ea83b489d1df99e1dcce06e5e2f02484e549106",
+        "target_sha256": "e7d2a5659976aac7c5bb2bce25a3428a2430193c8be1225cb65e2599e1e06861"
       }
     }
   },
-  "accepted_sha256": "d3342ee824a2b1a48ee6b618a09e84a5af08aec4a9bf62128ca78f34d913413d",
+  "accepted_sha256": "dd5cb0f0c55511454ae023ae62f1928257bf3c876e702be2f38e32329315fdb1",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {
