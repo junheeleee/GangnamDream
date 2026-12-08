@@ -4,15 +4,15 @@
   "baseline_commit": "3b275a913053412a3e2ff52fc9588d71d3a9bb37",
   "hash_semantics": "sha256(UTF-8 sorted unique IDs joined by LF with one trailing LF)",
   "counts": {
-    "packaged_events": 1838,
-    "shipping_events": 1761,
+    "packaged_events": 1840,
+    "shipping_events": 1763,
     "author_only_events": 77,
     "tagged_author_only_events": 68,
     "ledger_only_author_only_events": 9
   },
   "sha256": {
-    "packaged_event_ids": "e69e46a84fa268510b236632e490d42bbfb89a16b71cc8f6d5375ac3e5fe0f1e",
-    "shipping_event_ids": "839dc488936ca234ada90b51114e1a0f39b8ac685d61069cfe15bd1a52d8aa7c",
+    "packaged_event_ids": "189e64dbda4ead3d694a7d57e0e101c0b0ede763d257163c00cde6bab60bd720",
+    "shipping_event_ids": "516382284a36fa47f281293b91419172e872e45ee0ee577443ee18377ad2dd36",
     "author_only_event_ids": "cfd5bb088008b4a0867f2543133b0a8c92b12a48b48ff1bc577cb1758673ae65",
     "tagged_author_only_event_ids": "cb823a9aa96cef264f1d1b6655a4215987d72139a78557e78ace8f81b62df145",
     "ledger_only_author_only_event_ids": "48249bce24242b990b64e0c66f8b3d79867c5eb0db8e029a12c7470e88d7a3f3"
