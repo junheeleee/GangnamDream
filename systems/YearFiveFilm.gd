@@ -3,6 +3,7 @@ extends RefCounted
 ## 그 판이 실제로 남긴 사람만 M53 국밥집과 M55 창원 병실에 앉힌다.
 
 const FILM := preload("res://systems/YearOneFilm.gd")
+const WORDS := preload("res://locale/year_five_choices.json")
 
 const GUKBAP := "arc_y5_gukbap_hyunsu"
 const TRAY := "arc_y5_hospital_tray_father"
@@ -30,6 +31,17 @@ static func scheduled(week: int, father_passed: bool) -> String:
 	return ""
 
 
+# M55 병실 선택은 W235 아버지 통화의 첫 장이 읽는다(description_if_known).
+const TRAY_FLAGS := ["y5_far_father_told", "y5_far_father_unspoken", "y5_far_father_shown"]
+
+
+static func tray_choice_made(flags: Dictionary) -> bool:
+	for flag in TRAY_FLAGS:
+		if bool(flags.get(flag, false)):
+			return true
+	return false
+
+
 static func hyunsu_ready(flags: Dictionary) -> bool:
 	# W200 영상통화를 받았고, 국밥집에서 실제로 마주 앉은 적이 있는 판(재취업 재회) 또는 합격 판.
 	return bool(flags.get("hyunsu_year5_call_seen", false)) \
@@ -45,3 +57,21 @@ static func far_from_goal() -> bool:
 		return false
 	var assets := float(GameState.get_total_asset_value())
 	return is_finite(assets) and assets < FAR_FROM_GOAL_WON
+
+
+# 결말은 M55 병실 선택을 마지막 문단 바로 앞의 한 줄로 읽는다. 엔딩 라우팅(finish_run)은 바꾸지 않는다.
+static func ending_coda(flags: Dictionary) -> String:
+	for flag in TRAY_FLAGS:
+		if bool(flags.get(flag, false)):
+			return str(WORDS.data["far_coda_" + flag][LocaleManager.language])
+	return ""
+
+
+static func with_ending_coda(prose: String, flags: Dictionary) -> String:
+	var coda := ending_coda(flags)
+	if coda.is_empty() or prose.strip_edges().is_empty():
+		return prose
+	var last := prose.rstrip("\n").rfind("\n\n")
+	if last < 0:
+		return prose + "\n\n" + coda
+	return prose.substr(0, last) + "\n\n" + coda + prose.substr(last)

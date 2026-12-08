@@ -47,4 +47,6 @@
 - 처음 안은 창원 집 식탁이었다. 4년차 위기 뒤 아버지 정본 상태가 입원이고 퇴원 상태가 없어 병실로 옮겼다. 공장 작업복·교대 문장은 넣지 않았다.
 - 결정의 독자: M53 선택 → M55 첫 장(`description_if_known`), M55 선택 → W235 아버지 통화 첫 장. 검사 `tools/YearFiveFilmCheck.tscn`.
 - 관찰한 낡은 회수: W221 `callback_hyunsu_reconnected_echo`(“현수가 취직했다”)와 W233 `callback_showed_room_parents_echo`(입원 중 창원 집 방문)는 5년차 시점과 어긋난다. 회수 경과 문장 수리 목록에 넣는다.
-- 다음: M58 사람들의 판정 설계, 엔딩 변주(라우팅 불변), 재측정.
+- [재측정](../queue_archive/DEMO-Y5-REMEASURE-2026-12-08.md): 세 판 모두 W209 국밥집·W217 병실이 열렸다. 관계 판은 W235 통화가 `father_reconciled`에만 묶여 빠졌으므로 M55 선택을 한 판도 열리게 고쳤다.
+- 결말은 M55 선택을 마지막 문단 앞 한 줄(`locale/year_five_choices.json` `far_coda_*`)로 읽는다. 엔딩 라우팅은 그대로다.
+- 다음: M58 사람들의 판정 설계.

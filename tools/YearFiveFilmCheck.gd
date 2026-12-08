@@ -16,14 +16,16 @@ func _ready() -> void:
 	_check_father()
 	_check_near_goal_excluded()
 	_check_main_game_route()
+	_check_father_call_route()
 	_check_readers()
+	_check_ending_coda()
 	_check_localized()
 	if not _failures.is_empty():
 		for failure in _failures:
 			push_error("YEAR_FIVE_FILM_CHECK_FAIL " + failure)
 		get_tree().quit(1)
 		return
-	print("YEAR_FIVE_FILM_CHECK_OK hyunsu=4 father=4 near_goal=1 route=1 readers=5 localized=10")
+	print("YEAR_FIVE_FILM_CHECK_OK hyunsu=4 father=4 near_goal=1 route=2 readers=5 coda=4 localized=10")
 	get_tree().quit(0)
 
 
@@ -97,6 +99,20 @@ func _check_main_game_route() -> void:
 	game.free()
 
 
+func _check_father_call_route() -> void:
+	# 화해 플래그가 없어도 M55 병실 선택을 한 판은 W235 통화가 그 선택을 읽는다.
+	for flag in Y5.TRAY_FLAGS:
+		if not Y5.tray_choice_made({flag: true}):
+			_fail("%s does not count as an M55 ward choice" % flag)
+	if Y5.tray_choice_made({}):
+		_fail("an empty run counts as an M55 ward choice")
+	var source := FileAccess.get_file_as_string("res://scenes/MainGame.gd")
+	var gate := source.find("YEAR_FIVE_FILM.tray_choice_made(f)")
+	var call := source.find("return \"%s\"" % FATHER_CALL)
+	if gate < 0 or call < gate or call - gate > 400:
+		_fail("W235 father call is not gated by the M55 ward choice")
+
+
 func _check_readers() -> void:
 	# 결정 선택의 플래그는 다음 장면이 실제로 읽는다: M53 → M55 첫 장, M55 → W235 아버지 통화.
 	for lang in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
@@ -112,6 +128,21 @@ func _check_readers() -> void:
 				_fail("%s: W235 call does not read %s" % [lang, key])
 	LocaleManager.language = "ko"
 	DataRegistry.reload()
+
+
+func _check_ending_coda() -> void:
+	# 결말은 M55 선택을 마지막 문단 바로 앞 한 줄로 읽는다. 병실을 거치지 않은 판은 그대로다.
+	var prose := "first\n\nmiddle\n\nlast line"
+	if Y5.with_ending_coda(prose, {}) != prose:
+		_fail("ending changed without an M55 ward choice")
+	for lang in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
+		LocaleManager.language = lang
+		for flag in Y5.TRAY_FLAGS:
+			var coda := Y5.ending_coda({flag: true})
+			var shown := Y5.with_ending_coda(prose, {flag: true})
+			if coda.is_empty() or shown != "first\n\nmiddle\n\n" + coda + "\n\nlast line":
+				_fail("%s: ending coda for %s is not placed before the last paragraph" % [lang, flag])
+	LocaleManager.language = "ko"
 
 
 func _check_localized() -> void:

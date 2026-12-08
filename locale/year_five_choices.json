@@ -341,5 +341,26 @@
     "ja": "換金窓口の係員がチップを数え、現金を押し出した。入ったときより少ない金だった。\n\n階段を上るあいだ、後ろでカードを切る音が続いていた。振り返らなかった。\n始発はがらがらだった。{name}は窓際に座り、日が昇るのを最初から最後まで見た。",
     "zh-CN": "兑换窗口的工作人员数好筹码，把现金推了过来。比进来时少。\n\n上楼梯的一路上，身后的洗牌声一直没停。他没有回头。\n首班车空荡荡的。{name}坐在窗边，从头到尾看完了日出。",
     "zh-TW": "兌換窗口的工作人員數好籌碼，把現金推了過來。比進來時少。\n\n上樓梯的一路上，身後的洗牌聲一直沒停。他沒有回頭。\n首班車空蕩蕩的。{name}坐在窗邊，從頭到尾看完了日出。"
+  },
+  "far_coda_y5_far_father_told": {
+    "ko": "그해 여름 창원 병실에서 아버지가 한 말이 가끔 떠올랐다. 그건 내가 못 산 집이다. 니 집이 아이다.",
+    "en": "Now and then he remembered what Father had said that summer in the Changwon ward. That's the house I couldn't buy. It's not yours.",
+    "ja": "あの夏、昌原の病室で父が言った言葉を、時々思い出した。あれは俺が買えなかった家だ。お前の家じゃない。",
+    "zh-CN": "那年夏天在昌原病房里父亲说的话，他偶尔会想起。那是我没买成的房子。不是你的。",
+    "zh-TW": "那年夏天在昌原病房裡父親說的話，他偶爾會想起。那是我沒買成的房子。不是你的。"
+  },
+  "far_coda_y5_far_father_shown": {
+    "ko": "그해 여름 창원 병실에서 아버지는 그 숫자를 오래 내려다보고 됐다고만 했다. 무엇이 됐다는 건지는 아직도 모른다. 그 말만 남았다.",
+    "en": "That summer in the Changwon ward, Father had looked down at the number for a long time and only said it would do. He still didn't know what would do. Only the words stayed.",
+    "ja": "あの夏、昌原の病室で、父はその数字を長いあいだ見下ろして、それでいいとだけ言った。何がいいのかは今もわからない。その言葉だけが残った。",
+    "zh-CN": "那年夏天在昌原病房里，父亲低头看了那个数字很久，只说了一句这就行了。什么行了，他到现在也不知道。只有那句话留了下来。",
+    "zh-TW": "那年夏天在昌原病房裡，父親低頭看了那個數字很久，只說了一句這樣就好了。什麼好了，他到現在也不知道。只有那句話留了下來。"
+  },
+  "far_coda_y5_far_father_unspoken": {
+    "ko": "그해 여름 창원 병실에서도 그 집 얘기는 끝내 나오지 않았다. 아버지가 엄지로 넘긴 뉴스 화면이 가끔 생각났다.",
+    "en": "Even that summer in the Changwon ward, that house had never come up. Now and then he thought of the news Father had swiped away with his thumb.",
+    "ja": "あの夏の昌原の病室でも、あの家の話は結局出なかった。父が親指で送ったニュース画面を、時々思い出した。",
+    "zh-CN": "那年夏天在昌原病房里，那栋房子的事也终究没有提。他偶尔会想起父亲用拇指划走的新闻画面。",
+    "zh-TW": "那年夏天在昌原病房裡，那棟房子的事也終究沒有提。他偶爾會想起父親用拇指滑走的新聞畫面。"
   }
 }

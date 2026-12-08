@@ -9619,8 +9619,9 @@ func _next_arc_id(
 				and not f.get("arc_pre_ending_winter_seen", false) \
 				and not f.get("final_last_winter_seen", false):
 			return "arc_pre_ending_winter"
-		# 아버지와 화해한 경우 — 마지막 통화 (중간 궤적 커버)
-		if f.get("father_reconciled", false) \
+		# 아버지와 화해한 경우 — 마지막 통화 (중간 궤적 커버).
+		# 5년차 M55 병실을 거친 판도 그 선택을 이 통화의 첫 장이 읽는다.
+		if (f.get("father_reconciled", false) or YEAR_FIVE_FILM.tray_choice_made(f)) \
 				and not father_is_passed \
 				and not f.get("arc_pre_ending_father_call_seen", false):
 			return "arc_pre_ending_father_call"
@@ -22792,6 +22793,13 @@ func _gamble_ending_display(ending: Dictionary) -> Dictionary:
 const YEAR_FIVE := preload("res://systems/YearFiveChoices.gd")
 
 func _resolved_ending_description(ending: Dictionary) -> String:
+	var prose := _resolved_ending_description_base(ending)
+	if FULL_STORY_FLOW.is_full_run():
+		prose = YEAR_FIVE_FILM.with_ending_coda(prose, GameState.flags)
+	return prose
+
+
+func _resolved_ending_description_base(ending: Dictionary) -> String:
 	var ending_desc := str(ending.get("description", ""))
 	var ending_know = ending.get("description_if_known", null)
 	var jiyeon := YEAR_FIVE.jiyeon_status()
