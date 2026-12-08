@@ -3,15 +3,18 @@ extends RefCounted
 ## 그 판이 실제로 남긴 사람만 M53 국밥집과 M55 창원 병실에 앉힌다.
 
 const FILM := preload("res://systems/YearOneFilm.gd")
+const Y3 := preload("res://systems/YearThreeFilm.gd")
 const WORDS := preload("res://locale/year_five_choices.json")
 
 const GUKBAP := "arc_y5_gukbap_hyunsu"
 const TRAY := "arc_y5_hospital_tray_father"
-const ALL := [GUKBAP, TRAY]
+const PETITION := "arc_y5_sangchul_petition"
+const ALL := [GUKBAP, TRAY, PETITION]
 
 # 기존 고정 장면이 없는 달의 첫 빈 주(12-08 세 정책 측정 기준).
 const GUKBAP_WEEKS := [209, 210, 211, 212]
 const TRAY_WEEKS := [217, 218, 219, 220]
+const PETITION_WEEKS := [229, 230, 231, 232]
 
 # 일반 판 5년차 장면(W211 이름의 경계 이후)은 25억 이상에서만 열린다. 그 아래가 목표에서 먼 판이다.
 const FAR_FROM_GOAL_WON := 2_500_000_000.0
@@ -28,7 +31,30 @@ static func scheduled(week: int, father_passed: bool) -> String:
 			and bool(flags.get("father_crisis_stabilized", false)) \
 			and not bool(flags.get("father_passed", false)):
 		return TRAY
+	if week in PETITION_WEEKS and not FILM.read(PETITION) and petition_ready(flags):
+		return PETITION
 	return ""
+
+
+# 3년차 W132 대면을 끝까지 치르고(신고 제외) M34 대가 장면을 거친 판만, W135 기사로
+# 입건된 상철이 선고 전 탄원서를 들고 온다. 그달에 지연 심판이 있었으면 열지 않는다.
+const PETITION_SOURCES := ["cleared_father_debt_from_sangchul", "sangchul_forgiven", "sangchul_leveraged", "sangchul_truth_buried", "sangchul_quietly_distanced"]
+const PETITION_COSTS := [Y3.COST_REPAID, Y3.COST_FORGIVEN, Y3.COST_LEVERAGED, Y3.COST_BURIED, Y3.COST_DISTANCED]
+
+
+static func petition_ready(flags: Dictionary) -> bool:
+	if not bool(flags.get("arc_sangchul_year3_seen", false)) or bool(flags.get("sangchul_reported", false)) \
+			or bool(flags.get("arc_jiyeon_verdict_seen", false)):
+		return false
+	var source := false
+	for flag in PETITION_SOURCES:
+		source = source or bool(flags.get(flag, false))
+	if not source:
+		return false
+	for id in PETITION_COSTS:
+		if FILM.read(id):
+			return true
+	return false
 
 
 # M55 병실 선택은 W235 아버지 통화의 첫 장이 읽는다(description_if_known).
@@ -60,11 +86,17 @@ static func far_from_goal() -> bool:
 
 
 # 결말은 M55 병실 선택을 마지막 문단 바로 앞의 한 줄로 읽는다. 엔딩 라우팅(finish_run)은 바꾸지 않는다.
+const PETITION_FLAGS := ["y5_far_signed_petition", "y5_far_refused_petition", "y5_far_petition_unanswered"]
+
+
 static func ending_coda(flags: Dictionary) -> String:
-	for flag in TRAY_FLAGS:
-		if bool(flags.get(flag, false)):
-			return str(WORDS.data["far_coda_" + flag][LocaleManager.language])
-	return ""
+	var lines: Array[String] = []
+	for group in [TRAY_FLAGS, PETITION_FLAGS]:
+		for flag in group:
+			if bool(flags.get(flag, false)):
+				lines.append(str(WORDS.data["far_coda_" + flag][LocaleManager.language]))
+				break
+	return "\n\n".join(lines)
 
 
 static func with_ending_coda(prose: String, flags: Dictionary) -> String:

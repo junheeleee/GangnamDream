@@ -2,6 +2,7 @@
 
 ## 2026-12-08
 
+- Claude(Codex 대행): 5년차 M58 [탄원서 한 장](queue_backlog/CLAUDE-Y5-FILM-PLAN-2026-12-08.md#5-진행-12-08) `arc_y5_sangchul_petition`(5언어). 선고를 앞둔 상철이 탄원서 이름 칸을 내민다. 3년차 대면 다섯 갈래를 문단으로 읽고, 결말이 그 선택을 한 줄로 읽는다. W229에 나오던 대면 이전 상철 회수는 W131까지로 닫았다.
 - Claude: 5년차 재측정에서 본 낡은 회수 3건. `callback_hyunsu_reconnected_echo`(“현수가 취직했다”)는 W120까지만, 창원 집에 아버지가 앉는 `callback_showed_room_parents_echo`·`callback_told_family_addiction_echo`는 4년차 위기(입원) 뒤 열리지 않게 했다.
 - Claude(Codex 대행): [5년차 재측정](queue_archive/DEMO-Y5-REMEASURE-2026-12-08.md). 세 판 모두 W209 국밥집·W217 병실이 열렸다. 관계 판의 W235 아버지 통화가 화해 기록에만 묶여 빠져 병실 선택을 한 판도 열리게 고쳤고, 결말이 병실 선택을 마지막 문단 앞 한 줄로 읽게 했다(라우팅 불변).
 - Claude(Codex 대행): [5년차 영화 1단계](queue_backlog/CLAUDE-Y5-FILM-PLAN-2026-12-08.md#5-진행-12-08). 목표에서 먼 판(측정 세 판 모두)의 빈 반년에 새 장면 두 편을 5언어로 썼다. M53 국밥집에서 현수에게 두 숫자를 말할지, M55 창원 병실에서 아버지에게 강남 집을 못 산다고 말할지. 앞 선택이 다음 장면 첫 장을 바꾸고, 병실 선택은 W235 아버지 통화 첫 장을 바꾼다. 아버지 정본이 입원 상태라 처음 안의 창원 집 식탁을 병실로 옮겼다. `YearFiveFilm.gd`·검사·원장·등록부 갱신.

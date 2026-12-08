@@ -14,6 +14,7 @@ var _failures: Array[String] = []
 func _ready() -> void:
 	_check_hyunsu()
 	_check_father()
+	_check_petition()
 	_check_near_goal_excluded()
 	_check_main_game_route()
 	_check_father_call_route()
@@ -25,7 +26,7 @@ func _ready() -> void:
 			push_error("YEAR_FIVE_FILM_CHECK_FAIL " + failure)
 		get_tree().quit(1)
 		return
-	print("YEAR_FIVE_FILM_CHECK_OK hyunsu=4 father=4 near_goal=1 route=2 readers=5 coda=4 localized=10")
+	print("YEAR_FIVE_FILM_CHECK_OK hyunsu=4 father=4 petition=5 near_goal=1 route=2 readers=5 coda=5 localized=15")
 	get_tree().quit(0)
 
 
@@ -77,6 +78,24 @@ func _check_father() -> void:
 	_expect(217, "", "father passed", true)
 	_receipt(217, Y5.TRAY, 1)
 	_expect(218, "", "ward scene once")
+
+
+func _check_petition() -> void:
+	_fresh()
+	GameState.flags["arc_sangchul_year3_seen"] = true
+	GameState.flags["cleared_father_debt_from_sangchul"] = true
+	_expect(229, "", "no M34 cost scene read")
+	_receipt(133, Y5.Y3.COST_REPAID)
+	_expect(228, "", "before M58")
+	_expect(229, Y5.PETITION, "repaid branch after the M34 cost scene")
+	GameState.flags["arc_jiyeon_verdict_seen"] = true
+	_expect(229, "", "Jiyeon's verdict already owns this stretch")
+	GameState.flags.erase("arc_jiyeon_verdict_seen")
+	GameState.flags["sangchul_reported"] = true
+	_expect(229, "", "reported branch never sits with Sangchul again")
+	GameState.flags.erase("sangchul_reported")
+	_receipt(229, Y5.PETITION, 1)
+	_expect(230, "", "petition scene once")
 
 
 func _check_near_goal_excluded() -> void:
@@ -144,6 +163,9 @@ func _check_ending_coda() -> void:
 			var shown := Y5.with_ending_coda(prose, {flag: true})
 			if coda.is_empty() or shown != "first\n\nmiddle\n\n" + coda + "\n\nlast line":
 				_fail("%s: ending coda for %s is not placed before the last paragraph" % [lang, flag])
+	var both := Y5.with_ending_coda(prose, {"y5_far_father_told": true, "y5_far_refused_petition": true})
+	if both.count("\n\n") != 4:
+		_fail("ward and petition codas do not both precede the last paragraph")
 	LocaleManager.language = "ko"
 
 
@@ -171,7 +193,11 @@ func _check_localized() -> void:
 
 
 func _first_key(id: String) -> String:
-	return "hyunsu_passed" if id == Y5.GUKBAP else TRAY_KEYS[0]
+	if id == Y5.GUKBAP:
+		return "hyunsu_passed"
+	if id == Y5.PETITION:
+		return Y5.PETITION_SOURCES[0]
+	return TRAY_KEYS[0]
 
 
 func _fail(message: String) -> void:
