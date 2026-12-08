@@ -190,7 +190,10 @@
     "conditions": {
       "flag": "showed_room_to_parents",
       "min_turn": 104,
-      "no_flag": "father_passed"
+      "no_flag": [
+        "father_passed",
+        "arc_y4_father_crisis_contact_seen"
+      ]
     },
     "tags": [
       "callback",

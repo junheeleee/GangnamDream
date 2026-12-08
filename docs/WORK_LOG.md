@@ -2,6 +2,7 @@
 
 ## 2026-12-08
 
+- Claude: 5년차 재측정에서 본 낡은 회수 3건. `callback_hyunsu_reconnected_echo`(“현수가 취직했다”)는 W120까지만, 창원 집에 아버지가 앉는 `callback_showed_room_parents_echo`·`callback_told_family_addiction_echo`는 4년차 위기(입원) 뒤 열리지 않게 했다.
 - Claude(Codex 대행): [5년차 재측정](queue_archive/DEMO-Y5-REMEASURE-2026-12-08.md). 세 판 모두 W209 국밥집·W217 병실이 열렸다. 관계 판의 W235 아버지 통화가 화해 기록에만 묶여 빠져 병실 선택을 한 판도 열리게 고쳤고, 결말이 병실 선택을 마지막 문단 앞 한 줄로 읽게 했다(라우팅 불변).
 - Claude(Codex 대행): [5년차 영화 1단계](queue_backlog/CLAUDE-Y5-FILM-PLAN-2026-12-08.md#5-진행-12-08). 목표에서 먼 판(측정 세 판 모두)의 빈 반년에 새 장면 두 편을 5언어로 썼다. M53 국밥집에서 현수에게 두 숫자를 말할지, M55 창원 병실에서 아버지에게 강남 집을 못 산다고 말할지. 앞 선택이 다음 장면 첫 장을 바꾸고, 병실 선택은 W235 아버지 통화 첫 장을 바꾼다. 아버지 정본이 입원 상태라 처음 안의 창원 집 식탁을 병실로 옮겼다. `YearFiveFilm.gd`·검사·원장·등록부 갱신.
 - Claude: 새 장면의 그림·소리는 억지로 맞추지 않고 `content/meta/scene_asset_requests.json`에 목업으로 올린다(DECISIONS 12-08). 오늘 켠 17장면 중 9곳을 Codex 교체 대상으로 올리고, 배경에 맞추려 바꿨던 3년차 묻음 장면의 장소를 5언어 원문대로 되돌렸다. 3년차 M34 대가 6종·M35 진실을 들은 사람 2종을 켰다(PR #92).

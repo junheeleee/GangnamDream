@@ -56,7 +56,10 @@
     "conditions": {
       "flag": "told_family_addiction",
       "min_turn": 30,
-      "no_flag": "father_passed"
+      "no_flag": [
+        "father_passed",
+        "arc_y4_father_crisis_contact_seen"
+      ]
     },
     "tags": [
       "callback",
