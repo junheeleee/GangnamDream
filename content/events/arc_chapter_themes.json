@@ -778,7 +778,7 @@
   {
     "id": "arc_y2_open_door_cost",
     "title": "소개의 두 번째 청구서",
-    "background": "seoul_bus_terminal_night",
+    "background": "current_housing",
     "portrait": "player_tired",
     "category": "story",
     "rarity": "story",
