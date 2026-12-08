@@ -34,7 +34,7 @@ static func scheduled(week: int, father_passed: bool) -> String:
 		if FILM.read(Y1_NO_DOOR) and not FILM.read(DOOR_NONE):
 			return DOOR_NONE
 	if week in COST_WEEKS and FILM.read(SANGCHUL_DOOR):
-		var cost := cost_for(int(FILM.choice_receipt(SANGCHUL_DOOR).get("choice_index", -1)))
+		var cost: String = door_cost(GameState.flags)
 		if not cost.is_empty() and not FILM.read(cost):
 			return cost
 	if week in HOSPITAL_WEEKS and not father_passed and FILM.read(FATHER_HOSPITAL) and not FILM.read(HOSPITAL):
@@ -42,13 +42,12 @@ static func scheduled(week: int, father_passed: bool) -> String:
 	return ""
 
 
-## M20 상철 현장에서 실제로 고른 문이 M21의 청구 형태를 정한다.
-static func cost_for(door_choice: int) -> String:
-	match door_choice:
-		0:
-			return COST_EXPLANATION  # 사람들 앞에서 물었고, 담당자와의 검토 약속이 남았다.
-		1:
-			return COST  # 한 구역에 실제로 들어갔고, 그 정산서가 온다.
-		2:
-			return COST_CANCEL  # 출입증을 돌려줬고, 같은 사람들의 다음 좌석이 온다.
+## M20 상철 현장에서 실제로 고른 문(선택 플래그)이 M21의 청구 형태를 정한다.
+static func door_cost(flags: Dictionary) -> String:
+	if flags.get("y2_sangchul_door_asked", false):
+		return COST_EXPLANATION  # 사람들 앞에서 물었고, 담당자와의 검토 약속이 남았다.
+	if flags.get("y2_sangchul_door_one_zone", false):
+		return COST  # 한 구역에 실제로 들어갔고, 그 정산서가 온다.
+	if flags.get("y2_sangchul_door_returned", false):
+		return COST_CANCEL  # 출입증을 돌려줬고, 같은 사람들의 다음 좌석이 온다.
 	return ""

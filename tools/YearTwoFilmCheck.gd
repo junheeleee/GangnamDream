@@ -64,8 +64,11 @@ func _check_sangchul_line() -> void:
 
 
 func _check_cost_by_choice() -> void:
+	var event: Dictionary = DataRegistry.find_event(Y2.SANGCHUL_DOOR)
 	for pair in [[0, Y2.COST_EXPLANATION], [1, Y2.COST], [2, Y2.COST_CANCEL]]:
 		_fresh()
+		event = DataRegistry.find_event(Y2.SANGCHUL_DOOR)
+		GameState.apply_choice(event, event.choices[int(pair[0])])
 		_receipt(78, Y2.SANGCHUL_DOOR, int(pair[0]))
 		_expect(83, str(pair[1]), "M20 choice %d" % int(pair[0]))
 		_receipt(83, str(pair[1]))
