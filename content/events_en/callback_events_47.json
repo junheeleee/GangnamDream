@@ -10,7 +10,7 @@
       },
       {
         "text": "Stop and review once more this time too",
-        "result_text": "The habit of regularly stopping to review.\n\nIt saved {name} from big mistakes several times."
+        "result_text": "The habit of regularly stopping to review."
       }
     ]
   },
@@ -40,7 +40,7 @@
       },
       {
         "text": "Anxiety as fuel — go more precisely",
-        "result_text": "Anxiety isn't to erase but to use.\n\nThat sense of distance made {name} more meticulous."
+        "result_text": "That sense of distance made {name} more meticulous."
       }
     ]
   },
@@ -70,7 +70,7 @@
       },
       {
         "text": "Rest a moment — then back to the desk",
-        "result_text": "Rest isn't stopping — it's recharging.\n\n{name} caught a short breath, then returned to their place."
+        "result_text": "{name} caught a short breath, then returned to their place."
       }
     ]
   },
@@ -111,7 +111,7 @@
     "choices": [
       {
         "text": "Like then: even if I stop, I walk again",
-        "result_text": "Stagnation isn't an end but a brief pause.\n\nLike walking again on that bridge four months in, he decided to walk again today.\n{name} knows that stopping and going again is stronger than giving up."
+        "result_text": "Like walking again on that bridge four months in, he decided to walk again today.\n{name} knows that stopping and going again is stronger than giving up."
       },
       {
         "text": "This time, change the method and go again",
@@ -141,7 +141,7 @@
     "choices": [
       {
         "text": "Admitting the fear — actually became strength",
-        "result_text": "Deny fear and it grows. Admit it and you can handle it.\n\nBecause they admitted it honestly then, {name} wasn't devoured by it.\nCourage isn't the absence of fear — it's going despite it."
+        "result_text": "Deny fear and it grows. Admit it and you can handle it.\n\nBecause they admitted it honestly then, {name} wasn't devoured by it."
       },
       {
         "text": "Afraid — but I trust the self that came this far",

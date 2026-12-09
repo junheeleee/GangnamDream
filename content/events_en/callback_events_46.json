@@ -81,7 +81,7 @@
     "choices": [
       {
         "text": "\"I held on because you picked up.\"",
-        "result_text": "'You did the same for me. That's what we are.'\n\nSomeone to call when he was falling apart.\nThat was the rope that held {name} through that night."
+        "result_text": "'You did the same for me. That's what we are.'"
       },
       {
         "text": "\"Alone, I couldn't have gotten up.\"",
@@ -111,7 +111,7 @@
     "choices": [
       {
         "text": "\"It's about you, Dad. Of course I'd ask you directly.\"",
-        "result_text": "'...Yeah. Thank you.'\n\nTreating him as the person concerned, not as a patient.\nMaybe that was what Dad needed more than the medication."
+        "result_text": "'...Yeah. Thank you.'"
       },
       {
         "text": "\"I'll always ask you directly from now on.\"",

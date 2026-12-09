@@ -6,11 +6,11 @@
     "choices": [
       {
         "text": "Asking for help — was the strongest choice",
-        "result_text": "Trying to win alone wasn't strength. Reaching out was the real courage.\n\nThat one call turned {name} onto a different road.\nAddiction was overcome not by willpower but by connection."
+        "result_text": "Trying to win alone wasn't strength. Reaching out was the real courage.\n\nThat one call turned {name} onto a different road."
       },
       {
         "text": "Whenever shaken — I dial that number again",
-        "result_text": "Recovery wasn't one resolution but a choice made each time.\n\n{name} isn't ashamed to ask for help whenever shaken."
+        "result_text": "{name} isn't ashamed to ask for help whenever shaken."
       }
     ]
   },
@@ -81,11 +81,11 @@
     "choices": [
       {
         "text": "That boundary — protected my time",
-        "result_text": "Only with time after work was there time for one's own goal.\n\n{name} spent the time saved by leaving on time studying investing.\nDrawing a boundary wasn't laziness, but a declaration of priorities."
+        "result_text": "Only with time after work was there time for one's own goal.\n\n{name} spent the time saved by leaving on time studying investing."
       },
       {
         "text": "Over face-saving — I prove it with results",
-        "result_text": "The work was producing results, not sitting long.\n\n{name} decided to speak with results over hours at the desk."
+        "result_text": "{name} decided to speak with results over hours at the desk."
       }
     ]
   },
@@ -111,7 +111,7 @@
     "choices": [
       {
         "text": "Honesty — was the strongest weapon",
-        "result_text": "Unadorned sincerity moved people more than any packaging.\n\n{name} knows showing yourself as you are works.\nConfidence came not from having much, but from believing in yourself."
+        "result_text": "Unadorned sincerity moved people more than any packaging.\n\n{name} knows showing yourself as you are works."
       },
       {
         "text": "Even now — I don't dress myself up",
@@ -141,7 +141,7 @@
     "choices": [
       {
         "text": "A learning posture — made for fast growth",
-        "result_text": "One who tries to learn grows faster than one who pretends to know.\n\n{name} knows that humility was a shortcut to skill.\nThe key was using that learning somewhere other than gambling."
+        "result_text": "One who tries to learn grows faster than one who pretends to know.\n\n{name} knows that humility was a shortcut to skill."
       },
       {
         "text": "Use that instinct — somewhere other than gambling",
@@ -171,7 +171,7 @@
     "choices": [
       {
         "text": "Reaching out first was to find closure",
-        "result_text": "{name} wanted to somehow tie off that relationship.\nNot forgiveness but closure. That was for himself."
+        "result_text": "{name} wanted to somehow tie off that relationship.\nNot forgiveness but closure."
       },
       {
         "text": "Now I'm no longer bound by that matter",

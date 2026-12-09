@@ -51,7 +51,7 @@
     "choices": [
       {
         "text": "Looking out first then — reduced regret",
-        "result_text": "Parents don't wait.\n\nGoing to the hospital together then eased later regret.\n{name} knows filial care isn't grand — it's timing."
+        "result_text": "Parents don't wait.\n\nGoing to the hospital together then eased later regret."
       },
       {
         "text": "I should check in more — it's not too late",
@@ -70,7 +70,7 @@
       },
       {
         "text": "Over urgency — steady preparation is the real escape",
-        "result_text": "Bolting out in a rush can be a fall, not an escape.\n\n{name} turned urgency into preparation rather than impatience."
+        "result_text": ""
       }
     ]
   },

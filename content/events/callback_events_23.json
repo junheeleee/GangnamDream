@@ -314,7 +314,7 @@
     "choices": [
       {
         "text": "결과를 확인하다",
-        "result_text": "먹혔다.\n숫자가 맞아들어갔을 때의 감각—직감이 아니라 논리가 작동하는 감각이었다.",
+        "result_text": "먹혔다.",
         "effects": {
           "mental": 4,
           "investment_skill": 2

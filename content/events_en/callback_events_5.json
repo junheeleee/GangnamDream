@@ -284,7 +284,7 @@
     "choices": [
       {
         "text": "Transfer it and call Mother",
-        "result_text": "After the transfer, {name} called Mother.\n\"Mom, I sent back what I borrowed then.\"\nShe was quiet for a moment. Then she said, \"If your father knew, he would have said it was settled.\"\nThe words were not absolution. They stayed as a line between the money still owed and the memory that could remain."
+        "result_text": "After the transfer, {name} called Mother.\n\"Mom, I sent back what I borrowed then.\"\nShe was quiet for a moment. Then she said, \"If your father knew, he would have said it was settled.\"\nThe words were not absolution."
       },
       {
         "text": "Save a little more and repay it all at once",

@@ -650,7 +650,7 @@ SOURCE_GOAL_FAMILY_ECHO_QUANTITIES = (
 )
 SOURCE_REPEATED_TOPIC_MENTION = "그 일을 한 번 더 꺼냈다"
 SOURCE_LATE_ECHO_QUANTITIES = (
-    ("정체는 끝이 아니라 잠깐의 멈춤이다.\n\n넉 달째 그 다리 위에서 다시 걸은 것처럼, 오늘도 다시 걷기로 했다.\n{name}은 멈췄다 다시 가는 게 포기보다 강하다는 걸 안다.", "넉 달째", 4, "stagnation_month_ordinal_resolve"),
+    ("넉 달째 그 다리 위에서 다시 걸은 것처럼, 오늘도 다시 걷기로 했다.\n{name}은 멈췄다 다시 가는 게 포기보다 강하다는 걸 안다.", "넉 달째", 4, "stagnation_month_ordinal_resolve"),
     ("서울살이 넉 달째, 한강 다리 위에서 정체감에 빠졌을 때 {name}은 '그래도 간다'며 다시 걷기 시작했었다.\n\n그 한 걸음이 여기까지 왔다.\n\n오늘 또 비슷한 정체의 순간이다.", "넉 달째", 4, "stagnation_month_ordinal_bridge"),
     ("서울살이 넉 달째, 정체감에 빠졌을 때 {name}은 '다른 방법이 있어야 한다'며 지름길을 생각했었다.\n\n그 유혹은 지금도 가끔 찾아온다.\n\n오늘 또 '더 빠른 길'이 머릿속을 스쳤다.", "넉 달째", 4, "stagnation_month_ordinal_shortcut"),
     ("최재혁에게 사기당한 다음 날, {name}은 하루 종일 아무것도 안 하고 누워 있었다.\n\n그 무너진 하루가 가끔 떠오른다.\n\n오늘 또 힘든 일을 겪고, 그날처럼 멈춰 있다.", "그 무너진 하루", 1, "collapsed_day_reference"),
@@ -1636,7 +1636,7 @@ def _source_counter_kind(
     if counter == "번" and match.group("number") == "한":
         if source.startswith('헤드헌터에게서 전화가 왔다.\n"현재 연봉 대비 ') and preceding.endswith('\n이직 의향이 있으시면 ') and following == '만나보시겠어요?"':
             return "headhunter_meeting_invitation"
-        if preceding.endswith('\n다음 날 또 문자가 왔다.\n레버리지는 ') and following == '물리면 스스로 끊기가 어렵다.\n그게 중독이었다.':
+        if preceding.endswith('\n다음 날 또 문자가 왔다.\n레버리지는 ') and following in {'물리면 스스로 끊기가 어렵다.', '물리면 스스로 끊기가 어렵다.\n그게 중독이었다.'}:
             return "leverage_trap_condition"
         if preceding == '상대가 요구를 꺼냈다.\n단순한 돈이 아니었다.\n회색지대에 ' and following == '발을 담그면 — 나오는 게 쉽지 않다.':
             return "gray_entry_condition"
@@ -3605,7 +3605,7 @@ def _late_echo_quantity_valid(kind: str, match: re.Match[str], target: str) -> b
         if fields.get("ordinal") != "第" or unit not in {"个月", "個月", "月"}:
             return False
         if kind == "stagnation_month_ordinal_resolve":
-            return bool(re.fullmatch(r"停[滯滞]不是(?:[終终][點点]|[結结]束)[，,]只是(?:短[暫暂]的停[頓顿]|[暫暂][時时]停下)。\n\n就像", before)) and bool(re.fullmatch(
+            return bool(re.fullmatch(r"(?:停[滯滞]不是(?:[終终][點点]|[結结]束)[，,]只是(?:短[暫暂]的停[頓顿]|[暫暂][時时]停下)。\n\n)?就像", before)) and bool(re.fullmatch(
                 r"[時时][，,]?(?:在那座[橋桥]上重新(?:[邁迈]步|[邁迈][開开]步伐)|在那座[橋桥]上[，,]重新[邁迈]步)[，,]?"
                 r"(?:一[樣样][，,])?今天[，,]?(?:他[，,]?)?也[決决]定(?:再走下去|再次往前走)。\n"
                 r"\{name\}知道[，,]停下(?:再走|[後后]再出[發发])[，,]比放[棄弃]更有力量。", after))
@@ -3903,7 +3903,7 @@ def _callback_quantity_valid(kind: str, match: re.Match[str], target: str) -> bo
     if kind == "leverage_trap_condition":
         return bool(fields.get("conditional")) and before.count("\n") == 2 \
             and bool(re.search(r"\n(?:槓桿|杠杆)$", before)) \
-            and bool(re.fullmatch(r"套住(?:人|了)，就很[難难](?:靠自己[掙挣][脫脱]|自己[斷断][開开])。\n(?:這|这)就是上[癮瘾]。", after))
+            and bool(re.fullmatch(r"套住(?:人|了)，就很[難难](?:靠自己[掙挣][脫脱]|自己[斷断][開开])。(?:\n(?:這|这)就是上[癮瘾]。)?", after))
     if kind == "gray_entry_condition":
         return bool(fields.get("conditional")) and before.count("\n") == 2 and before.endswith("\n") \
             and bool(re.fullmatch(r"踏[進进]灰色地[帶带]——(?:再出[來来]，就[沒没]那[麼么]容易|想出[來来]，就不容易了)。", after))
@@ -12679,7 +12679,7 @@ def _relationship_callback_parser_self_test() -> tuple[int, list[str]]:
 
 def _investment_callback_outcome_parser_self_test() -> tuple[int, list[str]]:
     """Four actual callback contexts: conditional traps, score, extra review."""
-    leverage = "300만원을 더 넣었다.\n다음 날 또 문자가 왔다.\n레버리지는 한 번 물리면 스스로 끊기가 어렵다.\n그게 중독이었다."
+    leverage = "300만원을 더 넣었다.\n다음 날 또 문자가 왔다.\n레버리지는 한 번 물리면 스스로 끊기가 어렵다."
     gray = "상대가 요구를 꺼냈다.\n단순한 돈이 아니었다.\n회색지대에 한 번 발을 담그면 — 나오는 게 쉽지 않다."
     score = "경마장에서 고수처럼 보이는 사람한테 팁을 물어봤던 게 세 달 전이다.\n그 이후 세 번 베팅했다.\n1승 2패."
     review = "세 가지를 더 검토했다.\n확신이 줄었다.\n그래서 비중을 낮췄다.\n그 대표의 파산이 — 이 결정을 바꿨다."
@@ -12693,8 +12693,8 @@ def _investment_callback_outcome_parser_self_test() -> tuple[int, list[str]]:
             failures.append(f"investment callback expected valid={valid}: {source!r} -> {target!r}: {errors}")
 
     conditional_rows = (
-        (leverage, "又投进了300万韩元。\n第二天，短信又来了。\n杠杆一旦套住人，就很难靠自己挣脱。\n这就是上瘾。", "套住人", "leverage_trap_condition"),
-        (leverage, "又投了300萬韓元。\n隔天，簡訊又來了。\n槓桿一旦套住了，就很難自己斷開。\n這就是上癮。", "套住了", "leverage_trap_condition"),
+        (leverage, "又投进了300万韩元。\n第二天，短信又来了。\n杠杆一旦套住人，就很难靠自己挣脱。", "套住人", "leverage_trap_condition"),
+        (leverage, "又投了300萬韓元。\n隔天，簡訊又來了。\n槓桿一旦套住了，就很難自己斷開。", "套住了", "leverage_trap_condition"),
         (gray, "对方提出了要求。\n不只是钱。\n一旦踏进灰色地带——再出来，就没那么容易。", "踏进灰色地带", "gray_entry_condition"),
         (gray, "對方說出了要求。\n不只是錢那麼簡單。\n一旦踏進灰色地帶——想出來，就不容易了。", "踏進灰色地帶", "gray_entry_condition"),
     )

@@ -6,7 +6,7 @@
     "choices": [
       {
         "text": "Verify it first",
-        "result_text": "Three days of digging. This one was pure markup.\n'Last time was luck — you can't spend it again.' You hung up.\nOne win doesn't mean the next one is certain."
+        "result_text": "Three days of digging. This one was pure markup.\n'Last time was luck — you can't spend it again.' You hung up."
       },
       {
         "text": "Go all-in again",
@@ -59,7 +59,7 @@
       },
       {
         "text": "Still too early — want to learn more",
-        "result_text": "'I appreciate it, but I want to study a bit more first.'\nHe said 'No rush.'\nNot delaying opportunity — just not using it before you're ready."
+        "result_text": "'I appreciate it, but I want to study a bit more first.'\nHe said 'No rush.'"
       }
     ]
   },

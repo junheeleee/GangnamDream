@@ -96,7 +96,7 @@
     "choices": [
       {
         "text": "I learned then — don't trust others' picks",
-        "result_text": "No one teaches you how to make money for free.\n\nThat tip-room experience gave {name} an expensive lesson.\nNow they buy by their own judgment, not others' picks."
+        "result_text": "No one teaches you how to make money for free.\n\nThat tip-room experience gave {name} an expensive lesson."
       },
       {
         "text": "Reference info — but the final call is mine",
@@ -126,7 +126,7 @@
     "choices": [
       {
         "text": "Surviving then was luck — now I cut leverage",
-        "result_text": "Surviving that day was closer to luck than skill.\n\n{name} decided never to stand at that cliff edge again.\nLeverage is a double-edged sword — to survive, you trim the blade."
+        "result_text": "{name} decided never to stand at that cliff edge again.\nLeverage is a double-edged sword — to survive, you trim the blade."
       },
       {
         "text": "Holding through it — built crisis resilience",
@@ -175,7 +175,7 @@
       },
       {
         "text": "Check if I paid and never watched",
-        "result_text": "Paying is consumption, not willpower.\n\n{name} honestly reviewed whether they had unwatched courses."
+        "result_text": "{name} honestly reviewed whether they had unwatched courses."
       }
     ]
   },

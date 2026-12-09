@@ -115,7 +115,7 @@
       },
       {
         "text": "Prepare steadily — without rushing",
-        "result_text": "A job switch should be the result of preparation, not impulse.\n\n{name} chose steady preparation over haste."
+        "result_text": "{name} chose steady preparation over haste."
       }
     ]
   },
@@ -156,11 +156,11 @@
     "choices": [
       {
         "text": "Keeping distance myself — protected me",
-        "result_text": "Addiction wasn't an inability to quit, but an inability to keep distance.\n\n{name} sensed the danger early and stopped themselves.\nThe ability to see one's state objectively was the most powerful brake."
+        "result_text": "{name} sensed the danger early and stopped themselves.\nThe ability to see one's state objectively was the most powerful brake."
       },
       {
         "text": "That sense of awareness — I still use",
-        "result_text": "The antenna that catches danger signals saved {name} several times.\n\nNot just gambling — the same sense worked before reckless investing or overwork."
+        "result_text": "The antenna that catches danger signals saved {name} several times."
       }
     ]
   },
@@ -175,7 +175,7 @@
       },
       {
         "text": "Check if I enrolled and never did it",
-        "result_text": "Enrolling is payment, not willpower.\n\n{name} honestly reviewed whether they'd finished what they started."
+        "result_text": "{name} honestly reviewed whether they'd finished what they started."
       }
     ]
   },

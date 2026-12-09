@@ -123,7 +123,7 @@
       },
       {
         "text": "\"Work comes first for me, still.\" Say it honestly.  (conviction / respect)",
-        "result_text": "Sangchul smiled. \"Good. I was the same.\"\nNot the wrong road — just heard that from the right person."
+        "result_text": "Sangchul smiled. \"Good. I was the same.\""
       }
     ]
   },
@@ -142,7 +142,7 @@
       },
       {
         "text": "Use the information to quietly prepare.  (pragmatic / moral discomfort)",
-        "result_text": "{name} moved quietly.\nNo bad intent — just prepared early.\nLeft a faint unease that didn't quite go away."
+        "result_text": "{name} moved quietly.\nNo bad intent — just prepared early."
       }
     ]
   },

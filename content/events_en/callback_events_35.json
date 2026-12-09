@@ -6,7 +6,7 @@
     "choices": [
       {
         "text": "Explain consistently — the same answer as before",
-        "result_text": "It matched. The interviewer nodded.\n\nTelling the truth doesn't mean the answer has to be polished. It means the answer is the same every time it gets checked.\nThe only story you never have to remember is the one you didn't make up."
+        "result_text": "It matched. The interviewer nodded."
       },
       {
         "text": "Try to soften it — the truth might come off wrong now",
@@ -47,7 +47,7 @@
   {
     "id": "callback_mindset_investor_echo",
     "title": "The Chart That Mattered",
-    "description": "The first real position. Not practice, not theory.\n\nWatched the price move.\n\n{name} felt something that wasn't in any book about investing.\nThe gap between knowing and doing.",
+    "description": "The first real position. Not practice, not theory.\n\nWatched the price move.\n\n{name} felt something that wasn't in any book about investing.",
     "choices": [
       {
         "text": "Let it run — trust the analysis",
@@ -66,7 +66,7 @@
     "choices": [
       {
         "text": "Set envy aside and find my own reason again",
-        "result_text": "{name} thought again that this was for {name}, not because of anyone else.\n\n{name} struck a line through the classmate's name in the notebook and wrote a new reason of {name}'s own beneath it."
+        "result_text": "{name} struck a line through the classmate's name in the notebook and wrote a new reason of {name}'s own beneath it."
       },
       {
         "text": "This tiredness will pass — keep going",

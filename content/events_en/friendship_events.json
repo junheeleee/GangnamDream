@@ -40,7 +40,7 @@
       },
       {
         "text": "\"Hey, how are things now?\" Steered to the present.",
-        "result_text": "A short pause. Then his friend started talking. About work, about what's been hard lately.\n\nStarted as nostalgia, ended as the real thing. That was the better call."
+        "result_text": "A short pause. Then his friend started talking. About work, about what's been hard lately.\n\nStarted as nostalgia, ended as the real thing."
       }
     ]
   },
@@ -70,7 +70,7 @@
       },
       {
         "text": "Texted congratulations. Acknowledged the complicated feeling.",
-        "result_text": "\"That's insane, seriously incredible.\" He sent it. Meant it. Still felt something.\n\nHis friend's success recalibrated something in him. Not in a bad way — more like a signal that he wasn't done yet."
+        "result_text": "\"That's insane, seriously incredible.\" He sent it. Meant it. Still felt something.\n\nHis friend's success recalibrated something in him."
       }
     ]
   },
@@ -81,7 +81,7 @@
     "choices": [
       {
         "text": "\"I'm good here. Right now isn't bad.\"",
-        "result_text": "His friend raised his glass. \"Yeah. Whatever.\"\n\nThey ended an unanswerable conversation without answering it. That was how the remaining ones did it."
+        "result_text": "His friend raised his glass. \"Yeah. Whatever.\"\n\nThey ended an unanswerable conversation without answering it."
       },
       {
         "text": "\"We'll probably drift apart too, eventually.\" (honest)",
