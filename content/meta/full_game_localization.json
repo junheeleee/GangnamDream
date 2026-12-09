@@ -62512,12 +62512,12 @@
         "target_sha256": "5cd2d1ebb04fc1a8ab07d080ea88a839788be3c0a00e8e756d2f0b1cbb5f22cf"
       },
       "events:arc_sangchul_03_network:/description": {
-        "source_sha256": "c5d06dc91d1424883b8796fa1b7d8cf35a0b40b8ba14756a1f405a40ddbc431d",
-        "target_sha256": "efdf5ae11e5be88e3ec974ccee1033a565960da6f27534e12d77c49afa272242"
+        "source_sha256": "0f448ee9be7ef1817ecab88ce1c0af2dc73225ca28b116e31c6bf869783386f8",
+        "target_sha256": "7181672a7ef1bc7e697a16383717f88f6eead32e005db77d4ffe708deb1ea159"
       },
       "events:arc_sangchul_03_network:/description_if_known/sangchul_truth_known": {
         "source_sha256": "acf63dd300d56cb83813144924faec719a8cd8f3b856a1f3dd399840f642656b",
-        "target_sha256": "7b62cc177fbd1152c64db263f53c74881852722dfe4dcaf6828e8fa0dbabf56a"
+        "target_sha256": "6b0f7a1f2baca2f55f85a86725e966f1ff30c5e7446ceee4ab5e3c7e1ab03761"
       },
       "events:arc_sangchul_03_network:/title": {
         "source_sha256": "5cd867e9bea2814a955ff20d26d8a46481b638dcbaa284778e634a035ffc32d5",
@@ -67660,7 +67660,7 @@
         "target_sha256": "04be02499867dbd58d2d171e53bf4c2b82457423dc790e29fb6b9df56e7b5362"
       },
       "events:arc_father_03_hospital:/choices/3/result_text": {
-        "source_sha256": "baf9ffcf748fcfa59451b319f4db7fd2f03b566f55c5cef7b0050beecb8ed3ca",
+        "source_sha256": "fe351cb8fd0172ea3967f6c72da8ce58a4e20d94d227e2311a682955a2131e46",
         "target_sha256": "f4a399036c297d4316acc0189f91348c36be2263b262000df9dfe83059d199d5"
       },
       "events:arc_father_03_hospital:/choices/3/text": {
@@ -67776,8 +67776,8 @@
         "target_sha256": "bc22b1a562a72f301952d1bc05b44a5ca33105162884f07151123f2d24e562f8"
       },
       "events:arc_sangchul_mirror:/choices/1/result_text": {
-        "source_sha256": "f862d1d0a67f08987cabff09594217ed0db19154a9c7383b6969bf1e1701a113",
-        "target_sha256": "f932ddccee405fefc2602f7d43f8779272c2d5022de82652410908034bb11974"
+        "source_sha256": "e77153363bacf039a67ac2d502115c93b53b4f18cfc763c06deff42d331bbea3",
+        "target_sha256": "f0bd58c7971779dfd952cb75018ed49e5d89c1aa59c846a7c70463a55fe78954"
       },
       "events:arc_sangchul_mirror:/choices/1/text": {
         "source_sha256": "ac25ffaf35170e3bac94d90918a4a4da656037566ea721f070caf6bdc3655d68",
@@ -67792,8 +67792,8 @@
         "target_sha256": "251c56f31cb7a87cce5e9447170ba10feab8bb987e780319aa35587a505b338f"
       },
       "events:arc_sangchul_mirror:/choices/2/result_text": {
-        "source_sha256": "f5c71f6378873646c07df4a6018ba159a5a089e817aaa8f573a97b14c518a193",
-        "target_sha256": "fa87b4582abcf3c81c022557d9b48800cb876ab1cf57974ef644f12e1463836c"
+        "source_sha256": "0ea9eadd8900c7762dd4c71768502c54ee36c3d62bffc1eb1934ae4a6aa5f9aa",
+        "target_sha256": "30757e54dbc6ccb4dce9ae97ca387de1641553a14386ec241363c0cff4ce370a"
       },
       "events:arc_sangchul_mirror:/choices/2/text": {
         "source_sha256": "e188b73c9912046fa4b47cd2f77bc0a69c94184f86717ace7faddcdc718cee71",
@@ -67808,16 +67808,16 @@
         "target_sha256": "2a412a8abd9b3be93ab47be3159b1f9f03d59ce97dc21495131014c2f6c26706"
       },
       "events:arc_sangchul_mirror:/description": {
-        "source_sha256": "068502ee0a4d83c2ba198cfa3d543c5018f8579ddad8b50f53039bb56be6b83a",
-        "target_sha256": "0c5c08360a922e86b7cc1065a6cb8e6573ba62aaf143fc6e899b113a81bbe9a9"
+        "source_sha256": "e6b0ac98e2cfedd09f25d2ce4e519b52f8469bbf0172d817ad9c51c523a8d38a",
+        "target_sha256": "2d200954c8c83094f380222fa171467f47a83dd63ead9befabeb2cfb9f380a57"
       },
       "events:arc_sangchul_mirror:/description_if_moral/black": {
-        "source_sha256": "bc9eac234cdb21e7bf6d146aea03d8cf54c70126ea29e833d64e5825679a2fa1",
-        "target_sha256": "ee8c469e17824adee629e0f751202b4d7ef0a8c16d9ac6da9d82b8187cb24395"
+        "source_sha256": "3a397258b78c6b35e81dbc16d418e4eae23b17d97ba0b450c8c03bc104d84fa5",
+        "target_sha256": "f00b0ce88fd6cda084e52a5e0979f8d2832885edc5b1c50b1d894fb2b35321e0"
       },
       "events:arc_sangchul_mirror:/description_if_moral/white": {
-        "source_sha256": "c09d7df3ec7ae80d3e8fbf84b4efea52e6e9aefe655778889a8149cb3daef3f0",
-        "target_sha256": "cd0765f1ec4eb22f152b6428b61f8c6102467eca2c4c8c20b48e1cc0c08c834f"
+        "source_sha256": "7e66870aa79f9303a6b51a8dac4ffedda8ebc6debd0a2d6be336c86da237f462",
+        "target_sha256": "d4266ece2b3ad556008503bff90c3212a5ff3ee8e15e749c6d35c155d3db0716"
       },
       "events:arc_sangchul_mirror:/title": {
         "source_sha256": "69ea4681ae899c6dada1b615e58f204246a42219946fcadbf2ea6ee5d3e2fad9",
@@ -67840,8 +67840,8 @@
         "target_sha256": "1cb1ecbf48606c828a90af4cce8f0537a977b51afe186014895a80001c2a71a8"
       },
       "events:arc_sangchul_mirror_receipt:/description": {
-        "source_sha256": "79f3308e8b545ed0aebe3e285882b970a43289ac7eec5a1847bf747a6cccbac8",
-        "target_sha256": "09192c8102cd1f496d6d11422b17953fa6c46604d75a837366e554f80ddaeb8e"
+        "source_sha256": "8a75bc0897eddec4852538e2d7b216320e2cbd9eb2bd613e1114f237d9585b06",
+        "target_sha256": "6feaa7b6c967b64b0fe8b3a25cc7655d243f3df4fd46cb6072ff70af62a529e1"
       },
       "events:arc_sangchul_mirror_receipt:/title": {
         "source_sha256": "339d735a41022ff35830269bc148a6431d728cd8593a66e451379669318c559f",
@@ -77388,56 +77388,56 @@
         "target_sha256": "521d57a12e664ad6bc3f05f71137cc3a2275362c6f9510671526682b7cd09a5a"
       },
       "events:sangchul_past:/choices/0/result_text": {
-        "source_sha256": "730cbdb4dda7cbcf69299a0fb41ea1ac2039d5197380852f26747185cc6fe178",
-        "target_sha256": "05b03d0a9cb7e3dc16baa1fd293061a81256a3fc4e139bb21f8706f29a31a82f"
+        "source_sha256": "f7a2db6c40215e84bd5ac35d1c775858aa6b504beebc3e7bd8be2b171991c2ad",
+        "target_sha256": "e4479ec33244d9b6baf3dca1f393a04a725150a1a46e8f6ea2928af6a274842b"
       },
       "events:sangchul_past:/choices/0/text": {
         "source_sha256": "019dd5fa812a6d6b6c2988458aca54d0a9b58b190ddcd637af1b1dcedca4ee5b",
         "target_sha256": "e0f3e6e0731a7ee8985c319ec5b4dca1fcccce2dfe0de9bc04b62ed4e4966c02"
       },
       "events:sangchul_past:/choices/1/result_text": {
-        "source_sha256": "85fff1c7e7da1afdfe6e81ff2d40b679fc6b4c902bd04675a4264208aa6375b2",
-        "target_sha256": "3ac5bdd46c266513a18827fd1f942a08a793b4f2692d8cb81ad34581c4e162da"
+        "source_sha256": "d567e2f96e095faf116a42aa73eef9de9b1b7e2ca3a750674a05227ea6a2b458",
+        "target_sha256": "17d65ce44be5b933e63b893f97f265e0d642f1adc4cdff7a10cb5e840c646845"
       },
       "events:sangchul_past:/choices/1/text": {
         "source_sha256": "e9307398d2b1aa09d4a54005680ba4041df370b8f68fe28294df9a26aeafb066",
         "target_sha256": "abf1a3ef51a2d55127ca0f435a388e242db7fe55a8788feffd446cdc2b9f7272"
       },
       "events:sangchul_past:/description": {
-        "source_sha256": "7652e58780ccfbec3aa1206e197d0001756403e63bdd9177fbaddbb0bb0f4973",
-        "target_sha256": "97f3cf87e5163a5c5d24c7359a859ba6f67477bee70223a4707d145dd9d52ce4"
+        "source_sha256": "9047f4fa61773d59f87a1b3bdd954aef877fd3cd2a4f033a86084c130e029998",
+        "target_sha256": "1e044f9e710882211312fd5976f531f7c1580af4f94758e57db52175c563b0a8"
       },
       "events:sangchul_past:/description_if_known/sangchul_truth_known": {
-        "source_sha256": "7d5c161437ae090f5132154493b71c608168a7839852cbb875023976d6eee316",
-        "target_sha256": "e46145ab8ef7dd3f4d308f3f2aa373e93739cf56f5f79e446f78f818d87a2879"
+        "source_sha256": "5c6d07eadf66905bfc4ddc827e8972235a0bab6d32b7d2f61ef88c8c4bc9dbdb",
+        "target_sha256": "3ac7349c4b0b8f4526bd986914964dedc68d03b9a7e5ce368080be4ae72366e3"
       },
       "events:sangchul_past:/title": {
         "source_sha256": "5cc8faf992b11e436e542cd408941d8108da6a83b4fc24fe66a58a50766b5d88",
         "target_sha256": "f63ebc81fe988d8a31e578664a824ba0c02dd5a07efa7be13079c66336f08bab"
       },
       "events:sangchul_why_gangnam:/choices/0/result_text": {
-        "source_sha256": "70c25987446a45bd34edfb0a9c0c887e1577766873103bf00bfb56e577024310",
-        "target_sha256": "550eabb6ad9b1d44dbdb5f92e91322648c7d50b8447f0c912eb282ef1e847d48"
+        "source_sha256": "0cc51077ab7dbc7f7630bc7c2653a56252541ed8b4850c2fed52613382e67a13",
+        "target_sha256": "886292811f1705b14828aee1f43cc5d9c37bfdfb9ad10c2d0cd8c69b829c38a9"
       },
       "events:sangchul_why_gangnam:/choices/0/text": {
         "source_sha256": "126456a6a14980c0dc3da168196ad7b2cff3a712a71766e82ef5da0f05b01b3d",
         "target_sha256": "34af3030b2ad7c83402dc5f0f46d51228ad3c17dd5a63a70288f7878dd25a89d"
       },
       "events:sangchul_why_gangnam:/choices/1/result_text": {
-        "source_sha256": "c574a57a4a5af9947f045deb41b8ac4b72e3f5d07f4460859a14e98feccb9a47",
-        "target_sha256": "a466066df90f91481c8644582d182a2608b90f4850a8aab76c1ebbf61920b223"
+        "source_sha256": "9dc106b20cc269fd21caf9654ca4ef2976f8de59d1f1cf05a0647c6e38054e51",
+        "target_sha256": "ba84c5aca5646d6d9957efb7e32cf12c07b04c8e1d08bf110de26bb8d9cf1c85"
       },
       "events:sangchul_why_gangnam:/choices/1/text": {
         "source_sha256": "04e4f098424e8ef822fc1c309fe774b6337d57e242136534bd12e55cb39cba7e",
         "target_sha256": "73a28d32246e5d2370f251c915deda838bdb8c6651be8fd3080913103cd08739"
       },
       "events:sangchul_why_gangnam:/description": {
-        "source_sha256": "c44c44e435fc714d2d9b6f12a51e27f4b58275f42c6a5da45eff2c7979ca2c27",
-        "target_sha256": "2007fe9d4f4036b76e675612fdabd04c566886f2cafde5ee2cab7d0cdcb91174"
+        "source_sha256": "7b9e5f694315aa5bd4e82617a6a4d2977dc2ad4ecabe315f600a17debb59703d",
+        "target_sha256": "db713d445e33a53fa4b8b67dee59d736034342db513efcce58d68d803182f27d"
       },
       "events:sangchul_why_gangnam:/description_if_known/sangchul_truth_known": {
-        "source_sha256": "b529b5f4347d45fa5d94deddf439fb5e8215534be65b125ab0f5ba0fbf1633f5",
-        "target_sha256": "7e044f43a1c1993edf325479d5c197e02328ac2c993773f0c5e7f3894fba8f42"
+        "source_sha256": "42ca7d36acf78d62e06a8ad2325816e7bab7d20b68330f82df6a4c7a03c8d08c",
+        "target_sha256": "ba2e0927b70039f39dd2700d4995b54fc223b1f3bb18bef6e8811e66714e6f47"
       },
       "events:sangchul_why_gangnam:/title": {
         "source_sha256": "122f37751fe0a08f099dc393888fafadf6999ef4fd08e0d203b51a51280e2167",
@@ -107556,7 +107556,7 @@
         "target_sha256": "5fe136454b7ab11047a8adcde682dd41456aec277ea00a4985b5391e3ae72b6a"
       },
       "events:arc_y2_sangchul_first_favor:/choices/1/result_text": {
-        "source_sha256": "c18b9a91168517741491e6b2af6048177853d70f31fb365145b0b3cc81d91e2c",
+        "source_sha256": "0d5a6ea6faf47f0de65619936491d777fa1864fbdac128c9642c403f666852ba",
         "target_sha256": "4be880d50743dccc8b8a2ecfaec848a8ca8e87dad7d35337435a8cb6f92862a2"
       },
       "events:arc_y2_sangchul_first_favor:/choices/1/text": {
@@ -107564,8 +107564,8 @@
         "target_sha256": "f4572cb5c8b6cc28f2d9a817121b8b74697aea429a20cc36d7736fad85752a6c"
       },
       "events:arc_y2_sangchul_first_favor:/description": {
-        "source_sha256": "d29490ded683484dbddb1cb86f902d1f785649f527c71869dd6c9cf62a714d18",
-        "target_sha256": "a1a8673bb0138d57def8b3c596b150b5ee380f9c0f965581b3c5efca53a601b7"
+        "source_sha256": "3f6b885015f398c3f705b73cae834796a52607fddffde18002ed43c5f21f01a3",
+        "target_sha256": "afa3a5877d293905740fd2d0a09a765a3bc0a6c35fa1da90ed155429aea670df"
       },
       "events:arc_y2_sangchul_first_favor:/title": {
         "source_sha256": "1fbdcdd7b045517b70f1ec123672bb98d205199f0fad8187b821d952cd92dfc4",
@@ -108904,12 +108904,12 @@
         "target_sha256": "c63524931b48da4dbb75d6a59144c1c5702beb8d4fa8d277e9ad98e43bcf6c99"
       },
       "events:arc_sangchul_casino_arrival:/description": {
-        "source_sha256": "963ff50fe3a4d43c57df9538a00b31426a5703e376e3a5153ba1e3dad470cff4",
-        "target_sha256": "4bdfa1f3768cdb80ab2da85aba59b4d30e1509753f5909dc302035b671012058"
+        "source_sha256": "c8d02552783595a677389c71ae2f589cd1c33483f068481a94528a91fd7abe33",
+        "target_sha256": "eb70189eeb9ba046d307930ed67b87e61e90c50dd04f986ce0bd69e9f8c50d1e"
       },
       "events:arc_sangchul_casino_arrival:/description_if_known/sangchul_truth_known": {
-        "source_sha256": "608915206ccc869419a5fc85c8a99112f3fd2216a50d798e60947e8778e6a13c",
-        "target_sha256": "e523567de434b215cd16bef3fad056c1b8a0a18a83f80b73fdf162179ead385b"
+        "source_sha256": "345752b0fd77a948f69184f20522281338946da8b30a761e8d71eda2b1982e1f",
+        "target_sha256": "5952702ef6489fd99a20c9589957540e0d6e9d7781219af0a12d9ea549e6163c"
       },
       "events:arc_sangchul_casino_arrival:/title": {
         "source_sha256": "9e2c22e4ada42828d18de118be52a9b369263a9f49a4a5b9bc30e135d7a9c692",
@@ -108924,20 +108924,20 @@
         "target_sha256": "b42a3dc53d54faa73ed2ed6c933345db57096a2b3d811e3b1735f3c7ea989cd4"
       },
       "events:arc_sangchul_casino_cost:/description": {
-        "source_sha256": "6171751e0ac8c8fdcb0cd1e6aef609faf7c054ffd226c14d780ee572415929c8",
-        "target_sha256": "d5583d6f368505a6b77326b17a37c47dad703a824851736373c44d9535f10b4e"
+        "source_sha256": "f3cc0bbcebee8ad2c9fa3cdd22331dbe662358a5846045284778602fb3c48ec0",
+        "target_sha256": "6215489c122b64f81f94a12bb6b3953412e9e3a52cbb5d5f3dd19646b072aaab"
       },
       "events:arc_sangchul_casino_cost:/description_if_known/sangchul_truth_known": {
-        "source_sha256": "ef571c29615a827f28ccfb027bc5512c26d080a267383b224e44caca0ace399c",
-        "target_sha256": "21782cc671afef3d273a0cbf36b2373ac93f1db5f51004595b0e515ef57a719b"
+        "source_sha256": "93cb26fdf0e30e0d4579abe64f355f01166072117123ac00c71fa744716171f0",
+        "target_sha256": "f30086fd37bbf08be3766fbb81d56b41450813ba89cf4569f435f2d30fd6b984"
       },
       "events:arc_sangchul_casino_cost:/title": {
         "source_sha256": "7ed57d07993b54e4922281419cc72eedc2beb98d4380a6762bc284473dc0e8fc",
         "target_sha256": "e5afea96fd24cd6cc31478dc6c6be649b02895a599f25b24112bb2abd1d7015c"
       },
       "events:arc_sangchul_casino_decision:/choices/0/result_text": {
-        "source_sha256": "8f79314ffd0edb2b3307a898f70b94ce028be7f57c05ef27f19bb57ed63ac723",
-        "target_sha256": "d9756e7918b53b441e9d2f77f52a8723c7d83dad9cc2ae88679c0ff4c6c84547"
+        "source_sha256": "1f0614c6bbbef805492e659a9693ef42d1143f9eef68e16889c9a8fc9fd4d400",
+        "target_sha256": "499f5eb0d3b5975c52d81dea8fce63ec2ed66a7c4ec25430ef524d8f595559e9"
       },
       "events:arc_sangchul_casino_decision:/choices/0/text": {
         "source_sha256": "3c142869eba5027a49777eb07242be08f673a3235ba171716255cecd05ba4622",
@@ -108964,8 +108964,8 @@
         "target_sha256": "2b358ff5e14475dadcaf5b56c14bae8b33724f02015bbd5dd150ddc25a54d5e4"
       },
       "events:arc_sangchul_casino_invite:/choices/0/result_text": {
-        "source_sha256": "74a3efe242bf0c6138fb6f9a0989daedefeb9e4c976331edc5046b8e88d06bde",
-        "target_sha256": "d425547abb6339dee2437e63b94975237e69a8064022c321dafa0aafbf068f5d"
+        "source_sha256": "690e238b5501f9d3ecda3ebf723cc2df2d2c446640a3f72149f0483a7d02116a",
+        "target_sha256": "2198066e5972ab83ecf24dd3a530cecaec95ec3dd0f4a5aef232b860d6db3c49"
       },
       "events:arc_sangchul_casino_invite:/choices/0/text": {
         "source_sha256": "4bb461dc71e6716c565376a66d707fbda53ade4ac0d475ad1481221c710d03a6",
@@ -108980,12 +108980,12 @@
         "target_sha256": "00f3a54dd28c19d2ee338647ccf7ae40205e025db2c29b08554bb745a1958486"
       },
       "events:arc_sangchul_casino_invite:/description": {
-        "source_sha256": "2d746c8b4ceaba6f70950184387b631f77da1c3ab8c0d16ee1de5f59957e15be",
-        "target_sha256": "21f1b2869cf93fa702a8c66a18293a14e3894e8b342c94182f8a1952b707ed5c"
+        "source_sha256": "1ff4adeaebf5cd0be13c70e78fd8759126aa5e0f57d6cf8a5f5d11c6fca72761",
+        "target_sha256": "35e144bbf1e411a205bc8bf05eae00d89e13bf9c35b10d8ff8f3ff6b4a62ac80"
       },
       "events:arc_sangchul_casino_invite:/description_if_known/sangchul_truth_known": {
-        "source_sha256": "72cc09f2e9935342ed6a57f92cb0dec26c1ba0f5a3fd1e83f286e00d3696c003",
-        "target_sha256": "248fd958573234b7cb9a957887cd1ee51a159571bc1bc0408038b5befa5d1c8c"
+        "source_sha256": "a6b4a5dc1f0475c60a697785de1e4861700d50d7588f76d1a498f7a75cd4e4dd",
+        "target_sha256": "1944acba4ca216843fd9f79d49fcf3a315f48bb3719ed4455ef7e1b287bdbbcb"
       },
       "events:arc_sangchul_casino_invite:/title": {
         "source_sha256": "599b8d858dd08bd952e015fbf09840de5d669e7c261d011bb5ea42cd976a0212",
@@ -109000,12 +109000,12 @@
         "target_sha256": "3700e7876b3cd03e9788c9eb9466211917ab947885a98a1dc9df2884ab5f66c2"
       },
       "events:arc_sangchul_casino_people:/description": {
-        "source_sha256": "30c1f18b3d0e7e9085226a9003c55f703c71e94a736a058ca43b8fd0c1fe0b52",
-        "target_sha256": "54a21a139470ebba1729b79ec44d73bfe5058ae9c765f1ab63f4110e16256f3e"
+        "source_sha256": "dc4041ccd0350674981dabf4c186682f406bcb83f02e87cdf2e8fcf571d23e55",
+        "target_sha256": "b02d37df61b8e145008d2dca7bc2a3b00ee9dde69ac46252035bfe41e992cb62"
       },
       "events:arc_sangchul_casino_people:/description_if_known/sangchul_truth_known": {
-        "source_sha256": "1b149499aa74ed049b530a768abe880231009a69030cf407a83c354bf9edad39",
-        "target_sha256": "461053c018f492dfdaea69c12f95a58e998baea5baccc1d477a6667c83debf3e"
+        "source_sha256": "e0a78f53beafebc9061c199e86fedda8630d6dd04d0dfd13cad9a90d106cb355",
+        "target_sha256": "e817fcf7023b074e3bf64f85bb1a73ff8dad1e167a225e4968fbfe4b41707fcd"
       },
       "events:arc_sangchul_casino_people:/title": {
         "source_sha256": "fc38633cacdc6bcf440a4d277f88fdfc571703b1d11ec3f4472fba9324537a06",
@@ -117032,8 +117032,8 @@
         "target_sha256": "63c15f99ac7df518b56d870b24a5689b9618a753d6b0cca366cca516cf0cc429"
       },
       "events:arc_y2_sangchul_chosen_door:/description": {
-        "source_sha256": "9ef57c855fb7ed50fbe052e0ba339f1a0fb7bf0c89ec292ca14c4f68869a8e37",
-        "target_sha256": "c5368e24fca5dc249f591a96afe4c89e3ae0924179c0c2706ca533fad11e119c"
+        "source_sha256": "a7bf244a7fd704858eadbc0ed5a7e31313e0afe15e18e847b8c0d76712522861",
+        "target_sha256": "60232510acaaa39e7f33ef2bac88887f130c0e4c95f9d0a7f292ac65c7fdda1b"
       },
       "events:arc_y2_sangchul_chosen_door:/title": {
         "source_sha256": "4568b994afab4704528f6c04cfbad76eaf76ef56cc19b8384f28d5ae5c997b10",
@@ -117064,8 +117064,8 @@
         "target_sha256": "00262c7c8cff91350123267f6f84505a976033050c2791f0538b998c7aea6d3f"
       },
       "events:arc_y2_sangchul_source_review:/description": {
-        "source_sha256": "282559a667133ab07487e4e6bac8c9d8d4db6f936b988b73a2b2133357a374e9",
-        "target_sha256": "83abda0ce469e88b46064e0e8aedb9502e3e65b729039780b7f7d88126e79bee"
+        "source_sha256": "335b1877e503457dd9426b7dc3d30b6af6a34a24c1fd20ae955c86ecd5a76bec",
+        "target_sha256": "a40a71a7033c7195a09d0b285a07bc34c02e17454532db1a460d94c94c19bcfc"
       },
       "events:arc_y2_sangchul_source_review:/title": {
         "source_sha256": "cf7eb9afe65995b2f460940f9e200f15110ce6abb36a2654c1978148578b77b8",
@@ -117248,8 +117248,8 @@
         "target_sha256": "78dbf5fe0e3bbf2a559d6ec3fb745b490784007db850d646796aac7d5337ef1c"
       },
       "events:arc_y3_cost_after_forgiven:/description": {
-        "source_sha256": "606366c83bd7dd232ec068ff84c58478cb7b61e456579095adc8f74fc351ac6a",
-        "target_sha256": "1f90a45129f88ec3fb516d391db7a94c8d7f7c73b6a7731957e986fbc9d4ccdf"
+        "source_sha256": "69bd3eafc197b1fe9543092357b4bae01df97e081e909dd7a46b5870fba86022",
+        "target_sha256": "27bbaa437e5c8b5bf463346074ca67c8ed841ad41a1ae0176909b898de3a8722"
       },
       "events:arc_y3_cost_after_forgiven:/title": {
         "source_sha256": "c817ad1d92199c8d19b20dd01697562416619247684b0d5ed8b3634b3f943870",
@@ -117464,52 +117464,52 @@
         "target_sha256": "8619720ec45c4a1ffae0e2f1e8f7715d9eaba51f8e70a1561f4cd69df3663a24"
       },
       "events:arc_y5_sangchul_petition:/choices/0/result_text": {
-        "source_sha256": "980fac4b525ca2c1c034c5e3ac333c4e107253ede57af8657b16706f7a8dce39",
-        "target_sha256": "891772af19827721a347f9fca829bc2cb10ae0c0325f57aba3b739a736df3403"
+        "source_sha256": "2dbbb72941697ebfae2cc24691f0d1f2921e656fc09af4ef124ac6c6d4d38fcc",
+        "target_sha256": "42facc147c853c41462b2f5a651398cabcb629a9a2698f8bca10f3adcc6fed7f"
       },
       "events:arc_y5_sangchul_petition:/choices/0/text": {
         "source_sha256": "236f720aa138b42cbdc98965c228384e28712d6915fe84d963d1e38199f8cea3",
         "target_sha256": "a834615c33c326fede5a862f80bf659d701a239ac1443405e7b0e0c1e17c78ea"
       },
       "events:arc_y5_sangchul_petition:/choices/1/result_text": {
-        "source_sha256": "1940cda74b8fc697051a47b178609b652568482b97edb4ee99ebb12b2d86048c",
-        "target_sha256": "718d6050eef4ba311abf09eb34278eafc69c85a061fa95b86110a8d3d108fd2f"
+        "source_sha256": "2275df419b425671ca5fbf1ddef9174af5901dfe4657f7ab03050ba043c80349",
+        "target_sha256": "64bb74952486b7417b96523ba1d913d066d75cbc3b852a07270a34c36a88aed7"
       },
       "events:arc_y5_sangchul_petition:/choices/1/text": {
         "source_sha256": "3fc9fbe17f1d807dd5ba5ea8be47014a6457e6c95b87eb21fb901b63d254129b",
         "target_sha256": "5180c7e21a4c6eec2aea0e7d300537ac9085e448edbc3075012a3a4cea409f78"
       },
       "events:arc_y5_sangchul_petition:/choices/2/result_text": {
-        "source_sha256": "e051441f7e5cda9d23d6dec590f51938b788f7d69f829b0984c285436e0dd63a",
-        "target_sha256": "5c85e1c635daf7e3b0764cc79e504d84ecde5d19568aa054505fc5023e20676f"
+        "source_sha256": "07abdb916ba26c5f6cf777481148f3c35f6f108f6e0f286b026d136cd3435b95",
+        "target_sha256": "8ebf0fa6f3447008dc6df41e5c207ffe238f5cdeb0064a3e349503c6e016d53e"
       },
       "events:arc_y5_sangchul_petition:/choices/2/text": {
         "source_sha256": "f538008ddf25c70bdf25668ed378ba13ba4136cd7b9b58982cea82374d7a1fbd",
         "target_sha256": "ae16f09bcc82bf52571d9bd7d35cf93eea3b8d1d0a29f2da1d0e81fe034f5523"
       },
       "events:arc_y5_sangchul_petition:/description": {
-        "source_sha256": "1be7324e71cf542312c32110c49d35f209541c5e250fdc1b17423cb988d3027a",
-        "target_sha256": "d76ddbe6de1ef2ba43566f8f2ea8b48d19c5d6fa6b604c91596f9375130dd920"
+        "source_sha256": "6c35d1d975a942cb9d1d79091db9c5e7404b0330d0088380cf6f5b1d6b9e898c",
+        "target_sha256": "bab40a306504599e7468b486996115a22be368f104b7ac2a12b93e9f47b4960c"
       },
       "events:arc_y5_sangchul_petition:/description_if_known/cleared_father_debt_from_sangchul": {
-        "source_sha256": "9ea927fced844be8c301895b4e5dffbfdcbc2b2f68f5218b8dc2f4cc1a0474b1",
-        "target_sha256": "13d94f61a7c796a9002e7e321957d739554d9108f52e16497b77cbb9369577d5"
+        "source_sha256": "6afae7597f1a98c0bf714849e92433fe8a052689fc3e91fa5b7f57257354c5eb",
+        "target_sha256": "79c68f52dccb8afb56ef7497d5eaf068adb0952807d99b6c1a2387420561d219"
       },
       "events:arc_y5_sangchul_petition:/description_if_known/sangchul_forgiven": {
-        "source_sha256": "43309dc5c615ceb5d759bfce403a6b8573da0ac6b51c40623c9b715962fbead2",
-        "target_sha256": "a6b7eb035933e78aa5ec35e6f7a035968f3e53b995335ca9f8246f59268958d1"
+        "source_sha256": "04fd01a8ff76fdb1056777cb5ee427095359e8e2376bd53ab0adc4f07136ba0b",
+        "target_sha256": "6d2218622ee1fb6f6c7786b71dacb49937c9791634f1b5c5bb206a91f06f9699"
       },
       "events:arc_y5_sangchul_petition:/description_if_known/sangchul_leveraged": {
-        "source_sha256": "922ad8b422d6e81dc8160b957cf32c48f12ea11436dff792b794637e83af0778",
-        "target_sha256": "8e9564592be582f2217a2a5025f618718e93450e0d4869365a205a74330e7570"
+        "source_sha256": "69c8a3199ab3bc877fbb83fc4ebd87da39a000e6e781c39a89be5836dcce1157",
+        "target_sha256": "27612091b93cc5543f91454b0fd0ed8e2e9e9d8ee35d7dbea23683fcedbe98fa"
       },
       "events:arc_y5_sangchul_petition:/description_if_known/sangchul_quietly_distanced": {
-        "source_sha256": "d6b34e702aa4186367ba413a26adb79b63b44d7767bef2efa20ef4bcb06c4d20",
-        "target_sha256": "33c46a32a7da745f79f12e15701545baf8a5eb619d568494588f0bd58f37ac68"
+        "source_sha256": "1cf318d1e4a9cee2732220aa6b5fb9700ca51208ce2b3a3de47bf00c5802f179",
+        "target_sha256": "8a0fe59b5c13ad6b2b040a86ba0c3ab6cd565dadf545e59ac77cc154815345d0"
       },
       "events:arc_y5_sangchul_petition:/description_if_known/sangchul_truth_buried": {
-        "source_sha256": "f97df1c30609dc230834976d01b06d6ff748a16ec112c71c7ccfd52d53a832a4",
-        "target_sha256": "413415b8919c4f398c68eb4aabb152ac63f1262b53c1933e9def922c76dceab1"
+        "source_sha256": "0d17fd12b417842e104e6f2e5ddc5d5e8dc589ce98b195cb2cd1d11c8ad5228d",
+        "target_sha256": "51c5dbeaf02cbff55dae8ebfd99737a17158a9b44798b129ae62c47052ce7990"
       },
       "events:arc_y5_sangchul_petition:/title": {
         "source_sha256": "fe108ff72eaee9132a107fe77242fccd00ad60a9d630081bd8960dfd77292a8d",
@@ -117694,7 +117694,7 @@
         "target_sha256": "515bd7ca77b46e961d2693d60d9731a2909378e989990144048ad1e484aa912f"
       },
       "events:arc_sangchul_03_network:/description": {
-        "source_sha256": "c5d06dc91d1424883b8796fa1b7d8cf35a0b40b8ba14756a1f405a40ddbc431d",
+        "source_sha256": "0f448ee9be7ef1817ecab88ce1c0af2dc73225ca28b116e31c6bf869783386f8",
         "target_sha256": "c1deed2b6600086d9efaf25efd28eabde9f2aaec89997ebea8e540f856169801"
       },
       "events:arc_sangchul_03_network:/description_if_known/sangchul_truth_known": {
@@ -122842,7 +122842,7 @@
         "target_sha256": "bdb84ae95e45cc85114142c05b3539064f9b1d54b5dfd45683f52ab247114a48"
       },
       "events:arc_father_03_hospital:/choices/3/result_text": {
-        "source_sha256": "baf9ffcf748fcfa59451b319f4db7fd2f03b566f55c5cef7b0050beecb8ed3ca",
+        "source_sha256": "fe351cb8fd0172ea3967f6c72da8ce58a4e20d94d227e2311a682955a2131e46",
         "target_sha256": "66a634ef5f03e0bc5598637766ba643538b19d49bcd9fef6b9c064fc93cf9bbd"
       },
       "events:arc_father_03_hospital:/choices/3/text": {
@@ -122958,7 +122958,7 @@
         "target_sha256": "802d1fb2b2c7bde326f18b858410560e28bb43beaada9b4df2240ad1801a9417"
       },
       "events:arc_sangchul_mirror:/choices/1/result_text": {
-        "source_sha256": "f862d1d0a67f08987cabff09594217ed0db19154a9c7383b6969bf1e1701a113",
+        "source_sha256": "e77153363bacf039a67ac2d502115c93b53b4f18cfc763c06deff42d331bbea3",
         "target_sha256": "7bd07533b5902212ab5589a13ad33dc0796a366fd8d0d28362841ad985ea53cd"
       },
       "events:arc_sangchul_mirror:/choices/1/text": {
@@ -122974,7 +122974,7 @@
         "target_sha256": "574fe5b0b27a068eb638d98bc048fc819a63a16ba41840805163cd4b712a7635"
       },
       "events:arc_sangchul_mirror:/choices/2/result_text": {
-        "source_sha256": "f5c71f6378873646c07df4a6018ba159a5a089e817aaa8f573a97b14c518a193",
+        "source_sha256": "0ea9eadd8900c7762dd4c71768502c54ee36c3d62bffc1eb1934ae4a6aa5f9aa",
         "target_sha256": "6dae64b4ec2b75e67560afef209b2a7f77f64a63dc264803905144cdcc823c21"
       },
       "events:arc_sangchul_mirror:/choices/2/text": {
@@ -122990,15 +122990,15 @@
         "target_sha256": "6eed7f60dbeb93255034f4cffe2e6f1183348639fa7e0a1a45d99e2a7c8bf4e8"
       },
       "events:arc_sangchul_mirror:/description": {
-        "source_sha256": "068502ee0a4d83c2ba198cfa3d543c5018f8579ddad8b50f53039bb56be6b83a",
+        "source_sha256": "e6b0ac98e2cfedd09f25d2ce4e519b52f8469bbf0172d817ad9c51c523a8d38a",
         "target_sha256": "cf341ef9373ce738348705748cff03327e2068c2498e24711d96c5fdb60c80fc"
       },
       "events:arc_sangchul_mirror:/description_if_moral/black": {
-        "source_sha256": "bc9eac234cdb21e7bf6d146aea03d8cf54c70126ea29e833d64e5825679a2fa1",
+        "source_sha256": "3a397258b78c6b35e81dbc16d418e4eae23b17d97ba0b450c8c03bc104d84fa5",
         "target_sha256": "cf58e21799a7b4d8ce5f468c6a21e45936917e3db03919de0ede523e4146ba04"
       },
       "events:arc_sangchul_mirror:/description_if_moral/white": {
-        "source_sha256": "c09d7df3ec7ae80d3e8fbf84b4efea52e6e9aefe655778889a8149cb3daef3f0",
+        "source_sha256": "7e66870aa79f9303a6b51a8dac4ffedda8ebc6debd0a2d6be336c86da237f462",
         "target_sha256": "d4dc23d84b378d223f8073684cda3af3ec4e0c8d640dfa413f9d58274d661c0d"
       },
       "events:arc_sangchul_mirror:/title": {
@@ -123022,7 +123022,7 @@
         "target_sha256": "a04108f4604a213226bd8503736128b07569870392b626fbb72017ee9959f181"
       },
       "events:arc_sangchul_mirror_receipt:/description": {
-        "source_sha256": "79f3308e8b545ed0aebe3e285882b970a43289ac7eec5a1847bf747a6cccbac8",
+        "source_sha256": "8a75bc0897eddec4852538e2d7b216320e2cbd9eb2bd613e1114f237d9585b06",
         "target_sha256": "ed41c575037e2df74f17d0f1ad43c01ecda8b4856295a31edeed42df16dcae69"
       },
       "events:arc_sangchul_mirror_receipt:/title": {
@@ -132570,7 +132570,7 @@
         "target_sha256": "0cdc87f122392e14b3a99f29d318714752bc6778fdf52ac7250fdbe848771ef4"
       },
       "events:sangchul_past:/choices/0/result_text": {
-        "source_sha256": "730cbdb4dda7cbcf69299a0fb41ea1ac2039d5197380852f26747185cc6fe178",
+        "source_sha256": "f7a2db6c40215e84bd5ac35d1c775858aa6b504beebc3e7bd8be2b171991c2ad",
         "target_sha256": "fe8c71334a00d480c11e46b11452fc61654529c31f02dd83bd3e2f61ee4f8a53"
       },
       "events:sangchul_past:/choices/0/text": {
@@ -132578,7 +132578,7 @@
         "target_sha256": "d68fee33e794aa15d1eab90e72eafbdfd411029122cb7af68522f287d264ef27"
       },
       "events:sangchul_past:/choices/1/result_text": {
-        "source_sha256": "85fff1c7e7da1afdfe6e81ff2d40b679fc6b4c902bd04675a4264208aa6375b2",
+        "source_sha256": "d567e2f96e095faf116a42aa73eef9de9b1b7e2ca3a750674a05227ea6a2b458",
         "target_sha256": "a944a58acf72e647dfba3ab492403a3957fcbb1cd0cb46c6fc9ca0d323655e83"
       },
       "events:sangchul_past:/choices/1/text": {
@@ -132586,11 +132586,11 @@
         "target_sha256": "4e57778d48322b3b3e6eeff780d8dfe632ba0da9e24f1b79a0464f470d3c1073"
       },
       "events:sangchul_past:/description": {
-        "source_sha256": "7652e58780ccfbec3aa1206e197d0001756403e63bdd9177fbaddbb0bb0f4973",
+        "source_sha256": "9047f4fa61773d59f87a1b3bdd954aef877fd3cd2a4f033a86084c130e029998",
         "target_sha256": "326c1581d9cf4fa0654c145b7af7d059113639502653769e69bcfb9ce1aea360"
       },
       "events:sangchul_past:/description_if_known/sangchul_truth_known": {
-        "source_sha256": "7d5c161437ae090f5132154493b71c608168a7839852cbb875023976d6eee316",
+        "source_sha256": "5c6d07eadf66905bfc4ddc827e8972235a0bab6d32b7d2f61ef88c8c4bc9dbdb",
         "target_sha256": "50c4b11434656e2774ffd3535301634e66f9922c81a3ba39f0d03b67953e0b5a"
       },
       "events:sangchul_past:/title": {
@@ -132598,7 +132598,7 @@
         "target_sha256": "2104611cd633e0a7157d01ec3c51bba5c9ea5886a8d300cb048b143dbf7302ef"
       },
       "events:sangchul_why_gangnam:/choices/0/result_text": {
-        "source_sha256": "70c25987446a45bd34edfb0a9c0c887e1577766873103bf00bfb56e577024310",
+        "source_sha256": "0cc51077ab7dbc7f7630bc7c2653a56252541ed8b4850c2fed52613382e67a13",
         "target_sha256": "060adc9bed2156d0214bb6d99513f677db91695133b16563883b942e659a7323"
       },
       "events:sangchul_why_gangnam:/choices/0/text": {
@@ -132606,7 +132606,7 @@
         "target_sha256": "673c5504b5d9f5240f463777b8c76bdc0d3cab4b4e28588459e3844b5b4840f5"
       },
       "events:sangchul_why_gangnam:/choices/1/result_text": {
-        "source_sha256": "c574a57a4a5af9947f045deb41b8ac4b72e3f5d07f4460859a14e98feccb9a47",
+        "source_sha256": "9dc106b20cc269fd21caf9654ca4ef2976f8de59d1f1cf05a0647c6e38054e51",
         "target_sha256": "f7fae084130f5962e75f1c80d8bac2e52d6801cf8e981df4ac694426e15f8f0d"
       },
       "events:sangchul_why_gangnam:/choices/1/text": {
@@ -132614,11 +132614,11 @@
         "target_sha256": "78db82f6accdb9eed875e63e17a5c7097adbee5bc06b5ee94af24a9acc50b51e"
       },
       "events:sangchul_why_gangnam:/description": {
-        "source_sha256": "c44c44e435fc714d2d9b6f12a51e27f4b58275f42c6a5da45eff2c7979ca2c27",
+        "source_sha256": "7b9e5f694315aa5bd4e82617a6a4d2977dc2ad4ecabe315f600a17debb59703d",
         "target_sha256": "2095439d724c57fbc58e1147ca1a5be9ac0255c628f20d1f07f33eb0a719ff19"
       },
       "events:sangchul_why_gangnam:/description_if_known/sangchul_truth_known": {
-        "source_sha256": "b529b5f4347d45fa5d94deddf439fb5e8215534be65b125ab0f5ba0fbf1633f5",
+        "source_sha256": "42ca7d36acf78d62e06a8ad2325816e7bab7d20b68330f82df6a4c7a03c8d08c",
         "target_sha256": "6404c34f9339e27cc5dec7f1ef65777c544ca13176579bc48e586fc95e036bb0"
       },
       "events:sangchul_why_gangnam:/title": {
@@ -162738,7 +162738,7 @@
         "target_sha256": "3021c03c4b8391cc3f93a0d599e26c4075f64abd5dfc5800ff6214b652570c20"
       },
       "events:arc_y2_sangchul_first_favor:/choices/1/result_text": {
-        "source_sha256": "c18b9a91168517741491e6b2af6048177853d70f31fb365145b0b3cc81d91e2c",
+        "source_sha256": "0d5a6ea6faf47f0de65619936491d777fa1864fbdac128c9642c403f666852ba",
         "target_sha256": "e37538a86e0ee9d8618c8d0574df56755e15b99b2d34225da37be49a5f5dc20e"
       },
       "events:arc_y2_sangchul_first_favor:/choices/1/text": {
@@ -162746,7 +162746,7 @@
         "target_sha256": "7a3a969a8d15f5c35934b74c09a9637e9977cb50e9d24dc2e4951e5708c2bd91"
       },
       "events:arc_y2_sangchul_first_favor:/description": {
-        "source_sha256": "d29490ded683484dbddb1cb86f902d1f785649f527c71869dd6c9cf62a714d18",
+        "source_sha256": "3f6b885015f398c3f705b73cae834796a52607fddffde18002ed43c5f21f01a3",
         "target_sha256": "53036c03a7138fca3606ce67ba7cc5af63ab318a81ac46c079caba1077fc2ee5"
       },
       "events:arc_y2_sangchul_first_favor:/title": {
@@ -164086,11 +164086,11 @@
         "target_sha256": "3fe71ca525f14e7e843aa0644396873cc11ebb8e2bd757bc287264406adba30b"
       },
       "events:arc_sangchul_casino_arrival:/description": {
-        "source_sha256": "963ff50fe3a4d43c57df9538a00b31426a5703e376e3a5153ba1e3dad470cff4",
+        "source_sha256": "c8d02552783595a677389c71ae2f589cd1c33483f068481a94528a91fd7abe33",
         "target_sha256": "a984d4473539b623912462e53458fcf78c443c9569bac557f56a115db1f7c95c"
       },
       "events:arc_sangchul_casino_arrival:/description_if_known/sangchul_truth_known": {
-        "source_sha256": "608915206ccc869419a5fc85c8a99112f3fd2216a50d798e60947e8778e6a13c",
+        "source_sha256": "345752b0fd77a948f69184f20522281338946da8b30a761e8d71eda2b1982e1f",
         "target_sha256": "fde7595191dcb4f4b618dbb31456c69ec1e3d6f63c116debf4f85fb370a291da"
       },
       "events:arc_sangchul_casino_arrival:/title": {
@@ -164106,11 +164106,11 @@
         "target_sha256": "6554869337a0bcc630ded5b3416f294b8a772bfb89da26668812bf9f443a001f"
       },
       "events:arc_sangchul_casino_cost:/description": {
-        "source_sha256": "6171751e0ac8c8fdcb0cd1e6aef609faf7c054ffd226c14d780ee572415929c8",
+        "source_sha256": "f3cc0bbcebee8ad2c9fa3cdd22331dbe662358a5846045284778602fb3c48ec0",
         "target_sha256": "050cafec604800562a44563bc7369edfdcf3f150e0bd9ece94e2329e1443ee3d"
       },
       "events:arc_sangchul_casino_cost:/description_if_known/sangchul_truth_known": {
-        "source_sha256": "ef571c29615a827f28ccfb027bc5512c26d080a267383b224e44caca0ace399c",
+        "source_sha256": "93cb26fdf0e30e0d4579abe64f355f01166072117123ac00c71fa744716171f0",
         "target_sha256": "67fea79d7df3c73fa25d1e019315656bc36eb3e89b54c860b93847f1465cbb92"
       },
       "events:arc_sangchul_casino_cost:/title": {
@@ -164118,7 +164118,7 @@
         "target_sha256": "d76def9bc2373db220a463eecdfb9d6ef5e58581af86d832cc1d77b2c845ab4a"
       },
       "events:arc_sangchul_casino_decision:/choices/0/result_text": {
-        "source_sha256": "8f79314ffd0edb2b3307a898f70b94ce028be7f57c05ef27f19bb57ed63ac723",
+        "source_sha256": "1f0614c6bbbef805492e659a9693ef42d1143f9eef68e16889c9a8fc9fd4d400",
         "target_sha256": "f93f7ffb5509fe4ab13e7fbbd3f16181c30bd70d664a2ff43209be41143cc5ec"
       },
       "events:arc_sangchul_casino_decision:/choices/0/text": {
@@ -164146,7 +164146,7 @@
         "target_sha256": "c4f91d19bff3109c4ffdfcbe760487e2652bf68ed979ec9f487b0a42c8fc892d"
       },
       "events:arc_sangchul_casino_invite:/choices/0/result_text": {
-        "source_sha256": "74a3efe242bf0c6138fb6f9a0989daedefeb9e4c976331edc5046b8e88d06bde",
+        "source_sha256": "690e238b5501f9d3ecda3ebf723cc2df2d2c446640a3f72149f0483a7d02116a",
         "target_sha256": "d9718a7b055911a433637df2eb28680ad414d96affe08d8767027c3eab0ab315"
       },
       "events:arc_sangchul_casino_invite:/choices/0/text": {
@@ -164162,11 +164162,11 @@
         "target_sha256": "0ffaef2034ffe545a1738ab602e7bc2921c93bda7e6474ff90f359b8c10a0e9c"
       },
       "events:arc_sangchul_casino_invite:/description": {
-        "source_sha256": "2d746c8b4ceaba6f70950184387b631f77da1c3ab8c0d16ee1de5f59957e15be",
+        "source_sha256": "1ff4adeaebf5cd0be13c70e78fd8759126aa5e0f57d6cf8a5f5d11c6fca72761",
         "target_sha256": "d175dea2b2d2bffd67e372c5117b37b15c7cd4052d6eb4ba26ad29cda10c6c3d"
       },
       "events:arc_sangchul_casino_invite:/description_if_known/sangchul_truth_known": {
-        "source_sha256": "72cc09f2e9935342ed6a57f92cb0dec26c1ba0f5a3fd1e83f286e00d3696c003",
+        "source_sha256": "a6b4a5dc1f0475c60a697785de1e4861700d50d7588f76d1a498f7a75cd4e4dd",
         "target_sha256": "de3426ba6fa4ba4835b543ee883c75d0ca2ebe6514e501818ddd86032b59e11f"
       },
       "events:arc_sangchul_casino_invite:/title": {
@@ -164182,11 +164182,11 @@
         "target_sha256": "b1fccda013b53c569b757e4a9bff9e64fa4527ab509344a1cfe7951fb1e8b647"
       },
       "events:arc_sangchul_casino_people:/description": {
-        "source_sha256": "30c1f18b3d0e7e9085226a9003c55f703c71e94a736a058ca43b8fd0c1fe0b52",
+        "source_sha256": "dc4041ccd0350674981dabf4c186682f406bcb83f02e87cdf2e8fcf571d23e55",
         "target_sha256": "e4b6fc15cf0090cd0f83022709ef1d232e359d6784079ae90ca93bf61c5754bc"
       },
       "events:arc_sangchul_casino_people:/description_if_known/sangchul_truth_known": {
-        "source_sha256": "1b149499aa74ed049b530a768abe880231009a69030cf407a83c354bf9edad39",
+        "source_sha256": "e0a78f53beafebc9061c199e86fedda8630d6dd04d0dfd13cad9a90d106cb355",
         "target_sha256": "df6d2495180b147dba872e12f43ef8da5424ff45c03cbe9c3d4314d83ea5b301"
       },
       "events:arc_sangchul_casino_people:/title": {
@@ -178866,7 +178866,7 @@
         "target_sha256": "4badd6f5a800b7acaf36f9319379178b3efcfd4e0fc4abc691f03b79caf8dcbe"
       },
       "events:arc_y2_sangchul_chosen_door:/description": {
-        "source_sha256": "9ef57c855fb7ed50fbe052e0ba339f1a0fb7bf0c89ec292ca14c4f68869a8e37",
+        "source_sha256": "a7bf244a7fd704858eadbc0ed5a7e31313e0afe15e18e847b8c0d76712522861",
         "target_sha256": "a5860c084270eec344542f604117af13e65fed5842f54eecd2337c404be2d349"
       },
       "events:arc_y2_sangchul_chosen_door:/title": {
@@ -178898,7 +178898,7 @@
         "target_sha256": "b02034f4c1aa232bfa6cb7d98b603737266f75d982d46f55e1ba252b4a20cf75"
       },
       "events:arc_y2_sangchul_source_review:/description": {
-        "source_sha256": "282559a667133ab07487e4e6bac8c9d8d4db6f936b988b73a2b2133357a374e9",
+        "source_sha256": "335b1877e503457dd9426b7dc3d30b6af6a34a24c1fd20ae955c86ecd5a76bec",
         "target_sha256": "4c0a67a42d86857b93d9de572d47f5480ee85133f598b540fd7fe73b66836f5d"
       },
       "events:arc_y2_sangchul_source_review:/title": {
@@ -179082,7 +179082,7 @@
         "target_sha256": "a095752b584617b8410124d99a4a713ddf8bb0683849af635eafc9c7d9fa84f4"
       },
       "events:arc_y3_cost_after_forgiven:/description": {
-        "source_sha256": "606366c83bd7dd232ec068ff84c58478cb7b61e456579095adc8f74fc351ac6a",
+        "source_sha256": "69bd3eafc197b1fe9543092357b4bae01df97e081e909dd7a46b5870fba86022",
         "target_sha256": "89f62a13c5d2e0adcb6430bcd782769cc61f03eeefd355f1fc3d5a00021f60d7"
       },
       "events:arc_y3_cost_after_forgiven:/title": {
@@ -179298,7 +179298,7 @@
         "target_sha256": "2cda0f9bb7504057ab9da52087a3fc918849e5787c9c0aae058e039cc2946169"
       },
       "events:arc_y5_sangchul_petition:/choices/0/result_text": {
-        "source_sha256": "980fac4b525ca2c1c034c5e3ac333c4e107253ede57af8657b16706f7a8dce39",
+        "source_sha256": "2dbbb72941697ebfae2cc24691f0d1f2921e656fc09af4ef124ac6c6d4d38fcc",
         "target_sha256": "aafdc06a1817f5290988c137a233114d71f35427340ff45a80f15a01dad9cc81"
       },
       "events:arc_y5_sangchul_petition:/choices/0/text": {
@@ -179306,7 +179306,7 @@
         "target_sha256": "000faf6fe807b5787a1faf34a646ff66fdee7a63b0224004546a312b643af30a"
       },
       "events:arc_y5_sangchul_petition:/choices/1/result_text": {
-        "source_sha256": "1940cda74b8fc697051a47b178609b652568482b97edb4ee99ebb12b2d86048c",
+        "source_sha256": "2275df419b425671ca5fbf1ddef9174af5901dfe4657f7ab03050ba043c80349",
         "target_sha256": "f671a8e1cbcc24f93cccd0b13fd4d54b9661a81c0d2b62a7fc1ac168b1636969"
       },
       "events:arc_y5_sangchul_petition:/choices/1/text": {
@@ -179314,7 +179314,7 @@
         "target_sha256": "c6b79176cec5b8cf36657721d3289a2dd194dba1a82293d204b0d7dc370d9439"
       },
       "events:arc_y5_sangchul_petition:/choices/2/result_text": {
-        "source_sha256": "e051441f7e5cda9d23d6dec590f51938b788f7d69f829b0984c285436e0dd63a",
+        "source_sha256": "07abdb916ba26c5f6cf777481148f3c35f6f108f6e0f286b026d136cd3435b95",
         "target_sha256": "f19735bcbcab45bbb96be204478174fc2945516407eb41ee3f095149fe9c8b06"
       },
       "events:arc_y5_sangchul_petition:/choices/2/text": {
@@ -179322,27 +179322,27 @@
         "target_sha256": "d66f1c6d45e360280a055b39b8eeee006b29cbbcc549d1a37f1757e6ed9814f6"
       },
       "events:arc_y5_sangchul_petition:/description": {
-        "source_sha256": "1be7324e71cf542312c32110c49d35f209541c5e250fdc1b17423cb988d3027a",
+        "source_sha256": "6c35d1d975a942cb9d1d79091db9c5e7404b0330d0088380cf6f5b1d6b9e898c",
         "target_sha256": "7b0b1ee8e4fe40d209186162bd65b582d68a972eeb72eade926617dba12631a3"
       },
       "events:arc_y5_sangchul_petition:/description_if_known/cleared_father_debt_from_sangchul": {
-        "source_sha256": "9ea927fced844be8c301895b4e5dffbfdcbc2b2f68f5218b8dc2f4cc1a0474b1",
+        "source_sha256": "6afae7597f1a98c0bf714849e92433fe8a052689fc3e91fa5b7f57257354c5eb",
         "target_sha256": "eacfa134b7cdf1b97b639160547d181f118876f33e1845ef1bec3c67045ac709"
       },
       "events:arc_y5_sangchul_petition:/description_if_known/sangchul_forgiven": {
-        "source_sha256": "43309dc5c615ceb5d759bfce403a6b8573da0ac6b51c40623c9b715962fbead2",
+        "source_sha256": "04fd01a8ff76fdb1056777cb5ee427095359e8e2376bd53ab0adc4f07136ba0b",
         "target_sha256": "89281ed4e13ea04f176ef0e0e48beee323e022a756a0a59803436c3487ee352c"
       },
       "events:arc_y5_sangchul_petition:/description_if_known/sangchul_leveraged": {
-        "source_sha256": "922ad8b422d6e81dc8160b957cf32c48f12ea11436dff792b794637e83af0778",
+        "source_sha256": "69c8a3199ab3bc877fbb83fc4ebd87da39a000e6e781c39a89be5836dcce1157",
         "target_sha256": "640c7c1869070bcd8c3a7b32582d2c27bf225649acb16b73d6985687cf5b4a2c"
       },
       "events:arc_y5_sangchul_petition:/description_if_known/sangchul_quietly_distanced": {
-        "source_sha256": "d6b34e702aa4186367ba413a26adb79b63b44d7767bef2efa20ef4bcb06c4d20",
+        "source_sha256": "1cf318d1e4a9cee2732220aa6b5fb9700ca51208ce2b3a3de47bf00c5802f179",
         "target_sha256": "bf478674dcb1c02dab8afc439f524dae597648c15353bc6718b24d08789da6ce"
       },
       "events:arc_y5_sangchul_petition:/description_if_known/sangchul_truth_buried": {
-        "source_sha256": "f97df1c30609dc230834976d01b06d6ff748a16ec112c71c7ccfd52d53a832a4",
+        "source_sha256": "0d17fd12b417842e104e6f2e5ddc5d5e8dc589ce98b195cb2cd1d11c8ad5228d",
         "target_sha256": "2c91b965934a5c4d68b07264764876ed67985d1635472a6cfc2b8aa44e65151d"
       },
       "events:arc_y5_sangchul_petition:/title": {
@@ -179528,7 +179528,7 @@
         "target_sha256": "bdbb84e9fe5b4471d116a27e2512a443be01ca672443dd3fd91680a2119c23de"
       },
       "events:arc_sangchul_03_network:/description": {
-        "source_sha256": "c5d06dc91d1424883b8796fa1b7d8cf35a0b40b8ba14756a1f405a40ddbc431d",
+        "source_sha256": "0f448ee9be7ef1817ecab88ce1c0af2dc73225ca28b116e31c6bf869783386f8",
         "target_sha256": "ed5c1396077742efe464b842d846cc2732900c7f9d7d8787d02649a8ec4e8f90"
       },
       "events:arc_sangchul_03_network:/description_if_known/sangchul_truth_known": {
@@ -184676,7 +184676,7 @@
         "target_sha256": "af3f7e6a56688a53446893d1ac4ed37877ece1b1a75090ce4496e800621d983b"
       },
       "events:arc_father_03_hospital:/choices/3/result_text": {
-        "source_sha256": "baf9ffcf748fcfa59451b319f4db7fd2f03b566f55c5cef7b0050beecb8ed3ca",
+        "source_sha256": "fe351cb8fd0172ea3967f6c72da8ce58a4e20d94d227e2311a682955a2131e46",
         "target_sha256": "4304d60f745f4e5ec051a22df53cc45e10b74dd616d72e006a6e1e6c6dc5adbb"
       },
       "events:arc_father_03_hospital:/choices/3/text": {
@@ -184792,7 +184792,7 @@
         "target_sha256": "48877906a2d8d33c7bf001042a2b6e285350c1fe6123ae120d90ba32db0430bd"
       },
       "events:arc_sangchul_mirror:/choices/1/result_text": {
-        "source_sha256": "f862d1d0a67f08987cabff09594217ed0db19154a9c7383b6969bf1e1701a113",
+        "source_sha256": "e77153363bacf039a67ac2d502115c93b53b4f18cfc763c06deff42d331bbea3",
         "target_sha256": "80da74b1624f4f854b70bc807b69ee89d80f1933dc4fa39ae510a40758725974"
       },
       "events:arc_sangchul_mirror:/choices/1/text": {
@@ -184808,7 +184808,7 @@
         "target_sha256": "7921941ba1600b52b7a1909bbbac28c18a4cd873612dae8228d7b296f4a0d2ee"
       },
       "events:arc_sangchul_mirror:/choices/2/result_text": {
-        "source_sha256": "f5c71f6378873646c07df4a6018ba159a5a089e817aaa8f573a97b14c518a193",
+        "source_sha256": "0ea9eadd8900c7762dd4c71768502c54ee36c3d62bffc1eb1934ae4a6aa5f9aa",
         "target_sha256": "011c4875769d1cce1745edf4d0fda97ed2ee79d0462861a8bb2d094ae1f488ee"
       },
       "events:arc_sangchul_mirror:/choices/2/text": {
@@ -184824,15 +184824,15 @@
         "target_sha256": "2384984763a7b1acd6564a34d0e5c4e9b41b4df049acfd808f33c5c8340ff48e"
       },
       "events:arc_sangchul_mirror:/description": {
-        "source_sha256": "068502ee0a4d83c2ba198cfa3d543c5018f8579ddad8b50f53039bb56be6b83a",
+        "source_sha256": "e6b0ac98e2cfedd09f25d2ce4e519b52f8469bbf0172d817ad9c51c523a8d38a",
         "target_sha256": "504039aca50eb9ff836016494159d6e6b9fc26ed9c16c34100013e944242b841"
       },
       "events:arc_sangchul_mirror:/description_if_moral/black": {
-        "source_sha256": "bc9eac234cdb21e7bf6d146aea03d8cf54c70126ea29e833d64e5825679a2fa1",
+        "source_sha256": "3a397258b78c6b35e81dbc16d418e4eae23b17d97ba0b450c8c03bc104d84fa5",
         "target_sha256": "3e2d9b5c739cbebdfd71a3366f0bb514eb9184553d9921e6a30947cc725a80a1"
       },
       "events:arc_sangchul_mirror:/description_if_moral/white": {
-        "source_sha256": "c09d7df3ec7ae80d3e8fbf84b4efea52e6e9aefe655778889a8149cb3daef3f0",
+        "source_sha256": "7e66870aa79f9303a6b51a8dac4ffedda8ebc6debd0a2d6be336c86da237f462",
         "target_sha256": "38d83900fd4724060332323e5bd96bb290e58db708515013fe27efe8a2901e8d"
       },
       "events:arc_sangchul_mirror:/title": {
@@ -184856,7 +184856,7 @@
         "target_sha256": "68b61c0d36ba8bd0146487b875a1d32c8c503790f40241a861a86c3542dd4d1d"
       },
       "events:arc_sangchul_mirror_receipt:/description": {
-        "source_sha256": "79f3308e8b545ed0aebe3e285882b970a43289ac7eec5a1847bf747a6cccbac8",
+        "source_sha256": "8a75bc0897eddec4852538e2d7b216320e2cbd9eb2bd613e1114f237d9585b06",
         "target_sha256": "1efa19d275c0a92345992f640fed86064d9afcbc6c075d419c59fc0e3e824d52"
       },
       "events:arc_sangchul_mirror_receipt:/title": {
@@ -194404,7 +194404,7 @@
         "target_sha256": "cbaaa50c3e8cb048dc1bf231301d922bca6159f6619d56ca1e725cd8d3dc42d2"
       },
       "events:sangchul_past:/choices/0/result_text": {
-        "source_sha256": "730cbdb4dda7cbcf69299a0fb41ea1ac2039d5197380852f26747185cc6fe178",
+        "source_sha256": "f7a2db6c40215e84bd5ac35d1c775858aa6b504beebc3e7bd8be2b171991c2ad",
         "target_sha256": "8986c8d1aacb09f4c19252a568d6fbf273751f9be6fea2a3774adf79a0df0b15"
       },
       "events:sangchul_past:/choices/0/text": {
@@ -194412,7 +194412,7 @@
         "target_sha256": "3a5cece0308967d20ca36a712d2799fe7303e3cd414e21cbc43609ba3af5dcfc"
       },
       "events:sangchul_past:/choices/1/result_text": {
-        "source_sha256": "85fff1c7e7da1afdfe6e81ff2d40b679fc6b4c902bd04675a4264208aa6375b2",
+        "source_sha256": "d567e2f96e095faf116a42aa73eef9de9b1b7e2ca3a750674a05227ea6a2b458",
         "target_sha256": "b8f2dbd1d24980549b206c8a551eed3701bf096924926d5eb98f9ce9180a7650"
       },
       "events:sangchul_past:/choices/1/text": {
@@ -194420,11 +194420,11 @@
         "target_sha256": "7044425d6841ce1f84550de7ce93ab9013645e5a01cdbd3822bba4db10b0dad7"
       },
       "events:sangchul_past:/description": {
-        "source_sha256": "7652e58780ccfbec3aa1206e197d0001756403e63bdd9177fbaddbb0bb0f4973",
+        "source_sha256": "9047f4fa61773d59f87a1b3bdd954aef877fd3cd2a4f033a86084c130e029998",
         "target_sha256": "64e459f91a38028312f7f7f0765ac0a04a4e4dd4c88335cdaeec32bc1f071dcc"
       },
       "events:sangchul_past:/description_if_known/sangchul_truth_known": {
-        "source_sha256": "7d5c161437ae090f5132154493b71c608168a7839852cbb875023976d6eee316",
+        "source_sha256": "5c6d07eadf66905bfc4ddc827e8972235a0bab6d32b7d2f61ef88c8c4bc9dbdb",
         "target_sha256": "01e74d4cdc64087326105f2a45f3249a013cf8da59b21ad8f2c32c6e67fde59f"
       },
       "events:sangchul_past:/title": {
@@ -194432,7 +194432,7 @@
         "target_sha256": "6ca3c434582211ccbd273adc02e2928957a228afb9cc02122b1d9cca68acada5"
       },
       "events:sangchul_why_gangnam:/choices/0/result_text": {
-        "source_sha256": "70c25987446a45bd34edfb0a9c0c887e1577766873103bf00bfb56e577024310",
+        "source_sha256": "0cc51077ab7dbc7f7630bc7c2653a56252541ed8b4850c2fed52613382e67a13",
         "target_sha256": "152531e491014839dcb640b20233ffe9b30131ead823eddf6acb5a8d3823e1a4"
       },
       "events:sangchul_why_gangnam:/choices/0/text": {
@@ -194440,7 +194440,7 @@
         "target_sha256": "88060d5da88857cbfd9c646ce7ee6ed2e67980eaf60ade6e0e26c972d09b13ad"
       },
       "events:sangchul_why_gangnam:/choices/1/result_text": {
-        "source_sha256": "c574a57a4a5af9947f045deb41b8ac4b72e3f5d07f4460859a14e98feccb9a47",
+        "source_sha256": "9dc106b20cc269fd21caf9654ca4ef2976f8de59d1f1cf05a0647c6e38054e51",
         "target_sha256": "6210dfeb7c893bc5aa86855af0902e394c90b59092c433a9e7b09bb3d3f3f4f7"
       },
       "events:sangchul_why_gangnam:/choices/1/text": {
@@ -194448,11 +194448,11 @@
         "target_sha256": "5c8b78cc78e514b5c19f6092d0a1b3ec9b8b80734816e0b4e57b5c596e19d6e3"
       },
       "events:sangchul_why_gangnam:/description": {
-        "source_sha256": "c44c44e435fc714d2d9b6f12a51e27f4b58275f42c6a5da45eff2c7979ca2c27",
+        "source_sha256": "7b9e5f694315aa5bd4e82617a6a4d2977dc2ad4ecabe315f600a17debb59703d",
         "target_sha256": "3f11406a784099008713d5321b7853e529e54c15e5a58226e25efe46cc7a0ec0"
       },
       "events:sangchul_why_gangnam:/description_if_known/sangchul_truth_known": {
-        "source_sha256": "b529b5f4347d45fa5d94deddf439fb5e8215534be65b125ab0f5ba0fbf1633f5",
+        "source_sha256": "42ca7d36acf78d62e06a8ad2325816e7bab7d20b68330f82df6a4c7a03c8d08c",
         "target_sha256": "21b627326167f3170a4aa5313df70d7b8a7498283a1f4cc78a436f90466b1920"
       },
       "events:sangchul_why_gangnam:/title": {
@@ -224572,7 +224572,7 @@
         "target_sha256": "fbe7aac13b8d379f2345bccadd48949979b51da96a08fb2460b2038a4b155152"
       },
       "events:arc_y2_sangchul_first_favor:/choices/1/result_text": {
-        "source_sha256": "c18b9a91168517741491e6b2af6048177853d70f31fb365145b0b3cc81d91e2c",
+        "source_sha256": "0d5a6ea6faf47f0de65619936491d777fa1864fbdac128c9642c403f666852ba",
         "target_sha256": "247d25fdf2bb132c55045cc2ca3211c75e4a17a40044b8828243672ba63b61c1"
       },
       "events:arc_y2_sangchul_first_favor:/choices/1/text": {
@@ -224580,7 +224580,7 @@
         "target_sha256": "9418374594abab6696d5bf68789f90a4ab8324f37b53cc7cd6f6e55e55272803"
       },
       "events:arc_y2_sangchul_first_favor:/description": {
-        "source_sha256": "d29490ded683484dbddb1cb86f902d1f785649f527c71869dd6c9cf62a714d18",
+        "source_sha256": "3f6b885015f398c3f705b73cae834796a52607fddffde18002ed43c5f21f01a3",
         "target_sha256": "80538e9512889c8158acec5522a95ff46b5399d410c7ffc6c23f76f87981575c"
       },
       "events:arc_y2_sangchul_first_favor:/title": {
@@ -225920,11 +225920,11 @@
         "target_sha256": "e37493fa7d72b32bcd3ed29be12ec553d06a7d2c6b95fcc0dfdb9998f9307240"
       },
       "events:arc_sangchul_casino_arrival:/description": {
-        "source_sha256": "963ff50fe3a4d43c57df9538a00b31426a5703e376e3a5153ba1e3dad470cff4",
+        "source_sha256": "c8d02552783595a677389c71ae2f589cd1c33483f068481a94528a91fd7abe33",
         "target_sha256": "f89d28c609a0fae1c35d0ea790bb251703acb8ffab05d9e79687580d8aeb7ee4"
       },
       "events:arc_sangchul_casino_arrival:/description_if_known/sangchul_truth_known": {
-        "source_sha256": "608915206ccc869419a5fc85c8a99112f3fd2216a50d798e60947e8778e6a13c",
+        "source_sha256": "345752b0fd77a948f69184f20522281338946da8b30a761e8d71eda2b1982e1f",
         "target_sha256": "721d489adcb58d9df8cf26c7ff23ddd44facb6b3774682dad4337e0129992252"
       },
       "events:arc_sangchul_casino_arrival:/title": {
@@ -225940,11 +225940,11 @@
         "target_sha256": "d3ca6e48a201743fd283df4d0404702c224ce1e25d86c398a71728a19c1ffc2d"
       },
       "events:arc_sangchul_casino_cost:/description": {
-        "source_sha256": "6171751e0ac8c8fdcb0cd1e6aef609faf7c054ffd226c14d780ee572415929c8",
+        "source_sha256": "f3cc0bbcebee8ad2c9fa3cdd22331dbe662358a5846045284778602fb3c48ec0",
         "target_sha256": "e7e862a4f7ed9895230cfb80acf0e83340855273c099dba14151e57818205751"
       },
       "events:arc_sangchul_casino_cost:/description_if_known/sangchul_truth_known": {
-        "source_sha256": "ef571c29615a827f28ccfb027bc5512c26d080a267383b224e44caca0ace399c",
+        "source_sha256": "93cb26fdf0e30e0d4579abe64f355f01166072117123ac00c71fa744716171f0",
         "target_sha256": "53413594cecd5e28f8665f1ec24d7d82b6f7b12a23078ca4b780f3fb99eea411"
       },
       "events:arc_sangchul_casino_cost:/title": {
@@ -225952,7 +225952,7 @@
         "target_sha256": "c6bd2940dc4206e3c35f3d01924b3f87e6b60d05d00110945053b458ec082473"
       },
       "events:arc_sangchul_casino_decision:/choices/0/result_text": {
-        "source_sha256": "8f79314ffd0edb2b3307a898f70b94ce028be7f57c05ef27f19bb57ed63ac723",
+        "source_sha256": "1f0614c6bbbef805492e659a9693ef42d1143f9eef68e16889c9a8fc9fd4d400",
         "target_sha256": "b42915ce7d6bb0cf7ff76e016d3dafad9052c50ed843c5c0bc66b000d1335d43"
       },
       "events:arc_sangchul_casino_decision:/choices/0/text": {
@@ -225980,7 +225980,7 @@
         "target_sha256": "462cc65e29120bdebf05e26a6d0a16401bd43c83bcb9698a82040cc81a70cfb5"
       },
       "events:arc_sangchul_casino_invite:/choices/0/result_text": {
-        "source_sha256": "74a3efe242bf0c6138fb6f9a0989daedefeb9e4c976331edc5046b8e88d06bde",
+        "source_sha256": "690e238b5501f9d3ecda3ebf723cc2df2d2c446640a3f72149f0483a7d02116a",
         "target_sha256": "18b845c0ed99d366eeee243c9ae2fbbe2d329ef8f36a0d15bcdb9b7ce78a8c1b"
       },
       "events:arc_sangchul_casino_invite:/choices/0/text": {
@@ -225996,11 +225996,11 @@
         "target_sha256": "9cac8903da3a683572f7d24bb074e2920373fb0a252174db1d97ea449b7c3876"
       },
       "events:arc_sangchul_casino_invite:/description": {
-        "source_sha256": "2d746c8b4ceaba6f70950184387b631f77da1c3ab8c0d16ee1de5f59957e15be",
+        "source_sha256": "1ff4adeaebf5cd0be13c70e78fd8759126aa5e0f57d6cf8a5f5d11c6fca72761",
         "target_sha256": "87fd2407c4189ec005a7d44bd9857ad125e116ead65262ae9e976b1550d41f23"
       },
       "events:arc_sangchul_casino_invite:/description_if_known/sangchul_truth_known": {
-        "source_sha256": "72cc09f2e9935342ed6a57f92cb0dec26c1ba0f5a3fd1e83f286e00d3696c003",
+        "source_sha256": "a6b4a5dc1f0475c60a697785de1e4861700d50d7588f76d1a498f7a75cd4e4dd",
         "target_sha256": "1148cdbb08ae15ea4f8f1e06450ed1b737b24b2a812be08323992c803e1183f8"
       },
       "events:arc_sangchul_casino_invite:/title": {
@@ -226016,11 +226016,11 @@
         "target_sha256": "869c6e83ac8b26e9964df0bc0334790f05573e9ce37fb6c2dce8580259bfcf4a"
       },
       "events:arc_sangchul_casino_people:/description": {
-        "source_sha256": "30c1f18b3d0e7e9085226a9003c55f703c71e94a736a058ca43b8fd0c1fe0b52",
+        "source_sha256": "dc4041ccd0350674981dabf4c186682f406bcb83f02e87cdf2e8fcf571d23e55",
         "target_sha256": "dc56f8d0e571ab0d8af79b47ec59d0592907e196920b3ef909039c7bbe4132c6"
       },
       "events:arc_sangchul_casino_people:/description_if_known/sangchul_truth_known": {
-        "source_sha256": "1b149499aa74ed049b530a768abe880231009a69030cf407a83c354bf9edad39",
+        "source_sha256": "e0a78f53beafebc9061c199e86fedda8630d6dd04d0dfd13cad9a90d106cb355",
         "target_sha256": "6613436e8a00eaefd6120526fad69cca93812bec8e00977775bf85c1ff996158"
       },
       "events:arc_sangchul_casino_people:/title": {
@@ -240700,7 +240700,7 @@
         "target_sha256": "d8113038aae0b2e1bcad012883dbc31bc9eadbd7b07ad56b4f939f6d9f54f26a"
       },
       "events:arc_y2_sangchul_chosen_door:/description": {
-        "source_sha256": "9ef57c855fb7ed50fbe052e0ba339f1a0fb7bf0c89ec292ca14c4f68869a8e37",
+        "source_sha256": "a7bf244a7fd704858eadbc0ed5a7e31313e0afe15e18e847b8c0d76712522861",
         "target_sha256": "76ef5ce4c8ff1be2d22a1f4c4667db718809fde23020d8ec2ed978f16f34b9e6"
       },
       "events:arc_y2_sangchul_chosen_door:/title": {
@@ -240732,7 +240732,7 @@
         "target_sha256": "0f764e36fe154c2ffa45a69f3d1f8dcdf31c750637d5721cb81380b375720757"
       },
       "events:arc_y2_sangchul_source_review:/description": {
-        "source_sha256": "282559a667133ab07487e4e6bac8c9d8d4db6f936b988b73a2b2133357a374e9",
+        "source_sha256": "335b1877e503457dd9426b7dc3d30b6af6a34a24c1fd20ae955c86ecd5a76bec",
         "target_sha256": "5c27ce298584b8a9d38bec09d7e409ece133344afb0c4a441599a4b3740c2b32"
       },
       "events:arc_y2_sangchul_source_review:/title": {
@@ -240916,7 +240916,7 @@
         "target_sha256": "03c5f054623a6cbf26582011f0434611a90824b8ab4c226ed2b2d51700307547"
       },
       "events:arc_y3_cost_after_forgiven:/description": {
-        "source_sha256": "606366c83bd7dd232ec068ff84c58478cb7b61e456579095adc8f74fc351ac6a",
+        "source_sha256": "69bd3eafc197b1fe9543092357b4bae01df97e081e909dd7a46b5870fba86022",
         "target_sha256": "ce91c510646ff481d4f3c9df9a5734b3ac6b50624bd7f7dec7d9ff62b30f301d"
       },
       "events:arc_y3_cost_after_forgiven:/title": {
@@ -241132,7 +241132,7 @@
         "target_sha256": "e7d2a5659976aac7c5bb2bce25a3428a2430193c8be1225cb65e2599e1e06861"
       },
       "events:arc_y5_sangchul_petition:/choices/0/result_text": {
-        "source_sha256": "980fac4b525ca2c1c034c5e3ac333c4e107253ede57af8657b16706f7a8dce39",
+        "source_sha256": "2dbbb72941697ebfae2cc24691f0d1f2921e656fc09af4ef124ac6c6d4d38fcc",
         "target_sha256": "27f2e2eb4f46ee62df920e475ac4245bd036f8e441c04dd8ddd1a7a4f590e57f"
       },
       "events:arc_y5_sangchul_petition:/choices/0/text": {
@@ -241140,7 +241140,7 @@
         "target_sha256": "8053b515e6e6a6e21b6bb31c14d27e1209ac14d558d5018a39409e2bf0738f12"
       },
       "events:arc_y5_sangchul_petition:/choices/1/result_text": {
-        "source_sha256": "1940cda74b8fc697051a47b178609b652568482b97edb4ee99ebb12b2d86048c",
+        "source_sha256": "2275df419b425671ca5fbf1ddef9174af5901dfe4657f7ab03050ba043c80349",
         "target_sha256": "5d75e202a38bcb3335673a5c3061e4435219df8c3b7aa9a5f078f8749cc54130"
       },
       "events:arc_y5_sangchul_petition:/choices/1/text": {
@@ -241148,7 +241148,7 @@
         "target_sha256": "b4c23d8b31a3e1a7844f0d4ad3aec185fe9ff447ac788d071844c661319283c9"
       },
       "events:arc_y5_sangchul_petition:/choices/2/result_text": {
-        "source_sha256": "e051441f7e5cda9d23d6dec590f51938b788f7d69f829b0984c285436e0dd63a",
+        "source_sha256": "07abdb916ba26c5f6cf777481148f3c35f6f108f6e0f286b026d136cd3435b95",
         "target_sha256": "7b36f5bddb18bcb5bc7d13ca7e6508a33f7365ba6acdf8c9d5f062c9df92ebc8"
       },
       "events:arc_y5_sangchul_petition:/choices/2/text": {
@@ -241156,27 +241156,27 @@
         "target_sha256": "1a0ac02f7903da5bf1bbc758ebd2bfa6846a54290eeabf63679d56f830f03dea"
       },
       "events:arc_y5_sangchul_petition:/description": {
-        "source_sha256": "1be7324e71cf542312c32110c49d35f209541c5e250fdc1b17423cb988d3027a",
+        "source_sha256": "6c35d1d975a942cb9d1d79091db9c5e7404b0330d0088380cf6f5b1d6b9e898c",
         "target_sha256": "555b6fa923eb77a404aef87c9677995ce3b733fce7a5e5833330ae6c4f599d7d"
       },
       "events:arc_y5_sangchul_petition:/description_if_known/cleared_father_debt_from_sangchul": {
-        "source_sha256": "9ea927fced844be8c301895b4e5dffbfdcbc2b2f68f5218b8dc2f4cc1a0474b1",
+        "source_sha256": "6afae7597f1a98c0bf714849e92433fe8a052689fc3e91fa5b7f57257354c5eb",
         "target_sha256": "dc1f4e1be2ba8df0505efb5006db7a8c5866b6031a3eeed64b08c6639ee39901"
       },
       "events:arc_y5_sangchul_petition:/description_if_known/sangchul_forgiven": {
-        "source_sha256": "43309dc5c615ceb5d759bfce403a6b8573da0ac6b51c40623c9b715962fbead2",
+        "source_sha256": "04fd01a8ff76fdb1056777cb5ee427095359e8e2376bd53ab0adc4f07136ba0b",
         "target_sha256": "0c3ac954b6f94b3f63df5cf312bd329def3c09899d8fae20dd994c70f114c040"
       },
       "events:arc_y5_sangchul_petition:/description_if_known/sangchul_leveraged": {
-        "source_sha256": "922ad8b422d6e81dc8160b957cf32c48f12ea11436dff792b794637e83af0778",
+        "source_sha256": "69c8a3199ab3bc877fbb83fc4ebd87da39a000e6e781c39a89be5836dcce1157",
         "target_sha256": "61b3760a1353463fcbdad6c64b8567ea8bc5dd663a1bb07b6e9f654868d7c389"
       },
       "events:arc_y5_sangchul_petition:/description_if_known/sangchul_quietly_distanced": {
-        "source_sha256": "d6b34e702aa4186367ba413a26adb79b63b44d7767bef2efa20ef4bcb06c4d20",
+        "source_sha256": "1cf318d1e4a9cee2732220aa6b5fb9700ca51208ce2b3a3de47bf00c5802f179",
         "target_sha256": "98de073bfeceefcbb00f01f8f97e237c3308b998e40a6a0f5ca25a0eecebe55d"
       },
       "events:arc_y5_sangchul_petition:/description_if_known/sangchul_truth_buried": {
-        "source_sha256": "f97df1c30609dc230834976d01b06d6ff748a16ec112c71c7ccfd52d53a832a4",
+        "source_sha256": "0d17fd12b417842e104e6f2e5ddc5d5e8dc589ce98b195cb2cd1d11c8ad5228d",
         "target_sha256": "d2f48dd5f863ddd90e897882934845d39f4f404177e57b40b8cd8213aa63d8d0"
       },
       "events:arc_y5_sangchul_petition:/title": {
@@ -241185,7 +241185,7 @@
       }
     }
   },
-  "accepted_sha256": "3e4bbd2fd1636e146c4c8620b5da017b252bf4cc88d4a7d7ddfb9d95135ee2ed",
+  "accepted_sha256": "2f656865ae432358757976f45f7be05064878481126f29c30e27dedf24489874",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {

@@ -7250,18 +7250,18 @@ SOURCE_EARLY_CONNECTIONS = {
         "{name}은 메모장에 두 줄을 적었다.\n\n갈 수 있는 돈.\n잃어도 되는 돈.\n\n첫 줄에는 통장 잔고가 들어갔다. 두 번째 줄에는"
         " 숫자보다 사람 이름이 먼저 떠올랐다. 아버지가 잃은 것은 원금만이 아니었다. 누군가를 믿어도 된다는 감각까지 함께 갚았다.\n\n카"
         "지노에 들어가는 데 필요한 것은 멈출 숫자일지도 모른다. 이번에는 그 숫자와 소개한 사람의 이름을 둘 다 기억해야 했다.\n\n휴대폰"
-        " 위에는 상철의 '편하게 와요'가 아직 켜져 있었다."
+        " 위에는 상철의 '편하게 와'가 아직 켜져 있었다."
     ),
     "invite": (
-        "전화가 아니라 문자였다. 임상철의 이름 아래 짧은 문장 두 개가 떠 있었다.\n\n\"이번 주말 어때요? 사람 몇이서 정선 카지노 갑니"
-        "다.\"\n\"차편은 내가 잡아둘게요. 테이블 쪽 자리도 봐뒀으니 편하게 와요.\"\n\n방 안의 소리는 그대로인데, 화면 속 문장만 다른 "
+        "전화가 아니라 문자였다. 임상철의 이름 아래 짧은 문장 두 개가 떠 있었다.\n\n\"이번 주말 어때? 사람 몇이서 정선 카지노 간"
+        "다.\"\n\"차편은 내가 잡아둘게. 테이블 쪽 자리도 봐뒀으니 편하게 와.\"\n\n방 안의 소리는 그대로인데, 화면 속 문장만 다른 "
         "온도를 가진 것 같았다. 정선. 칩. 사업하는 사람들. 상철이 열어주겠다고 했던 문과 비슷한 냄새가 났다.\n\n갈 수 있는 돈과 잃"
         "어도 되는 돈은 같은 금액이 아니었다. 누구와 같은 테이블에 앉는지도, 얼마를 거는지만큼 중요할 터였다.\n\n{name}은 답장을 "
         "쓰지 않은 채 통장 잔고를 확인했다."
     ),
     "invite_known": (
-        "전화가 아니라 문자였다. 임상철의 이름 아래 짧은 문장 두 개가 떠 있었다.\n\n\"이번 주말 어때요? 사람 몇이서 정선 카지노 갑니"
-        "다.\"\n\"차편은 내가 잡아둘게요. 테이블 쪽 자리도 봐뒀으니 편하게 와요.\"\n\n알고 있는 지금, 그 '편하게'라는 말이 걸렸다. "
+        "전화가 아니라 문자였다. 임상철의 이름 아래 짧은 문장 두 개가 떠 있었다.\n\n\"이번 주말 어때? 사람 몇이서 정선 카지노 간"
+        "다.\"\n\"차편은 내가 잡아둘게. 테이블 쪽 자리도 봐뒀으니 편하게 와.\"\n\n알고 있는 지금, 그 '편하게'라는 말이 걸렸다. "
         "아버지를 무너뜨린 일도 누군가가 자리를 마련하고, 믿을 만한 사람을 소개하면서 시작됐다.\n\n카지노. 자금. 네트워크. 상철이 살아"
         "온 세계. 이번에는 그 구조를 알고도 그의 손님으로 들어갈 것인지가 남았다.\n\n{name}은 답장을 쓰지 않은 채 통장 잔고를 확"
         "인했다."
@@ -20982,7 +20982,7 @@ def _early_connections_self_test() -> tuple[int, list[str]]:
     errors: list[str] = []
     checksum = hashlib.sha256(json.dumps(
         controls, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
-    if checksum != "050f6a4a8ae1a1d7f44a803981cc9f0151887c127176b9fcff80c6c70decc785":
+    if checksum != "bb833640fabba77fdf58ec809637ef62928c7af366ecd60c7b313664f59a2022":
         errors.append("early-connection immutable85 input/expectation changed")
     for cid, source, target, locale, leaf_id, category in controls:
         ss, ts, typed = _early_connections_slots(source, target)
@@ -21169,7 +21169,7 @@ def _early_connections_exposed_self_test() -> tuple[int, list[str]]:
         controls, ensure_ascii=False, separators=(",", ":")
     ).encode()).hexdigest()
     failures: list[str] = []
-    if checksum != "af9126d8a6202d8d402c0fd5f1f3b5b09e03a4e70b5c1c4b6aeff6dacfd31844" or len(controls) != 36:
+    if checksum != "f6e6d9ec911733ef99d192b8a272a1dbd0a96e560cde3b1556167cad5a87cfb9" or len(controls) != 36:
         failures.append("early-connection exposed36 immutable input/expectation mismatch")
     for case_id, source, target, locale, leaf_id, expected in controls:
         ss, ts, typed = _early_connections_slots(source, target)
@@ -21261,7 +21261,7 @@ def _early_connections_channel_self_test() -> tuple[int, list[str]]:
         controls, ensure_ascii=False, separators=(",", ":")
     ).encode()).hexdigest()
     failures: list[str] = []
-    if checksum != "e95180780a4147496d0077f990d775baef122545681fbf1544dae480aaadf932" or len(controls) != 12:
+    if checksum != "ee5043efe76d9135e0ddc98e24cc2cb67288dbdf3e99feeec5e46edc58b8d58f" or len(controls) != 12:
         failures.append("early-connection channel12 input/expectation mismatch")
     for case_id, source, target, locale, leaf_id, expected in controls:
         _, _, typed = _early_connections_slots(source, target)
