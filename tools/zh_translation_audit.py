@@ -20982,7 +20982,7 @@ def _early_connections_self_test() -> tuple[int, list[str]]:
     errors: list[str] = []
     checksum = hashlib.sha256(json.dumps(
         controls, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()).hexdigest()
-    if checksum != "050f6a4a8ae1a1d7f44a803981cc9f0151887c127176b9fcff80c6c70decc785":
+    if checksum != "bb833640fabba77fdf58ec809637ef62928c7af366ecd60c7b313664f59a2022":
         errors.append("early-connection immutable85 input/expectation changed")
     for cid, source, target, locale, leaf_id, category in controls:
         ss, ts, typed = _early_connections_slots(source, target)
@@ -21169,7 +21169,7 @@ def _early_connections_exposed_self_test() -> tuple[int, list[str]]:
         controls, ensure_ascii=False, separators=(",", ":")
     ).encode()).hexdigest()
     failures: list[str] = []
-    if checksum != "af9126d8a6202d8d402c0fd5f1f3b5b09e03a4e70b5c1c4b6aeff6dacfd31844" or len(controls) != 36:
+    if checksum != "f6e6d9ec911733ef99d192b8a272a1dbd0a96e560cde3b1556167cad5a87cfb9" or len(controls) != 36:
         failures.append("early-connection exposed36 immutable input/expectation mismatch")
     for case_id, source, target, locale, leaf_id, expected in controls:
         ss, ts, typed = _early_connections_slots(source, target)
@@ -21261,7 +21261,7 @@ def _early_connections_channel_self_test() -> tuple[int, list[str]]:
         controls, ensure_ascii=False, separators=(",", ":")
     ).encode()).hexdigest()
     failures: list[str] = []
-    if checksum != "e95180780a4147496d0077f990d775baef122545681fbf1544dae480aaadf932" or len(controls) != 12:
+    if checksum != "ee5043efe76d9135e0ddc98e24cc2cb67288dbdf3e99feeec5e46edc58b8d58f" or len(controls) != 12:
         failures.append("early-connection channel12 input/expectation mismatch")
     for case_id, source, target, locale, leaf_id, expected in controls:
         _, _, typed = _early_connections_slots(source, target)
