@@ -1,0 +1,40 @@
+# Codex 복귀 인수인계 (Claude, 2026-12-09 작성 · 12-10 목요일 기준)
+
+Codex 토큰이 없던 12-05~12-09에 Claude가 코드·배선·CI·측정까지 대행했다(PR #85~#97, 모두 main 병합). 이 문서는 돌아온 Codex가 바로 집을 일과 검토할 대행 코드를 한곳에 모은다. 우선순위 순서다.
+
+## 1. 회색 임시 화면 교체 (Codex 고유 일)
+
+[목업 장부](../../content/meta/scene_asset_requests.json) 9곳이 `placeholder_gray`로 나간다(DECISIONS 12-08: 새 장면 자산을 억지로 맞추지 않는다). 각 항목에 필요한 배경·장소음 설명이 있다. 교체하면 `status: replaced`, `replaced_by`를 적는다. `arc_y3_cost_after_reported`는 기존 `police_evidence_reception`으로 충분한지 판정만 하면 된다(`status: verify`).
+
+## 2. 대행 코드 검토
+
+Claude가 쓴 코드는 Codex 관례로 다시 본다. 고칠 곳이 있으면 고치고, 설계 반론은 해당 계획서 맨 아래 `Codex 의견`에 적는다.
+
+| 파일 | 내용 | 계획서 |
+|---|---|---|
+| `systems/YearTwoFilm.gd`, `tools/YearTwoFilmCheck.*` | 2년차 영수증 편성 | [Y2](CLAUDE-Y2-FILM-PLAN-2026-12-08.md) |
+| `systems/YearThreeFilm.gd`, `tools/YearThreeFilmCheck.*` | 3년차 대면 뒤 대가·들은 사람 | [Y3](CLAUDE-Y3-FILM-PLAN-2026-12-08.md) |
+| `systems/YearFiveFilm.gd`, `tools/YearFiveFilmCheck.*` | 5년차 먼 판 M53·M55·M58, W235 통화 진입, 결말 한 줄 | [Y5](CLAUDE-Y5-FILM-PLAN-2026-12-08.md) |
+| `scenes/MainGame.gd` | `_next_arc_id`의 Y2·Y3·Y5 훅, W235 `tray_choice_made` 게이트, `_ending_description_with_year_five` | 위 셋 |
+| `scenes/StoryMode.gd` | `_object_insert` 누수(PREDELETE 해제) | PR #86 |
+| `tools/audit.sh` | ManualSave `--quit-after 36000`, 연차 검사 등록 | PR #86 |
+
+- 결말 해석 함수 `_resolved_ending_description`은 `ending_distinctness_audit`가 순서 계약을 고정하므로 손대지 않고 결말 화면 호출 자리에서 한 줄을 붙였다.
+- 이벤트 수 1764(원장·수명주기·디렉터·재고·카탈로그 모두 갱신).
+
+## 3. 직장 경로 실행 배선
+
+[F4 설계 §8](CLAUDE-F4-CAREER-STARTUP-2026-12-08.md#8-codex-구현-사양-직장-12-08). R3 부동산 정산과 같은 형태로 W207/W235/W240을 잇는다. 직장 원고 3편의 KO/EN 의존 수리와 CJK 초안은 끝났고 아직 `author_only`다.
+
+## 4. 측정 비결정성
+
+같은 시드인데 투자 판은 W74, 관계 판은 W39부터 판이 갈렸다([5년차 재측정](../queue_archive/DEMO-Y5-REMEASURE-2026-12-08.md)). 성실 판은 W209까지 같았다. 정책 실행기 쪽 원인으로 보인다. [838](../queue_active/ORDER-838.md) D1 판수 측정 전에 잡아야 결말 분포를 믿을 수 있다.
+
+## 5. 창업 재설계
+
+반려된 창업 원고(ORDER-113)를 되살려야 한다. F4 설계의 창업 절을 Claude와 함께 정한다. 급하지 않다.
+
+## Claude 쪽에 남은 것
+
+- 4년차 영화 계획(진단 진행 중).
+- 사용자 2~3시간 플레이로 5년차 흐름 판정(M57 비움, 결말 직전 밀도).
