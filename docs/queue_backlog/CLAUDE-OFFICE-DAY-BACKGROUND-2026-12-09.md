@@ -1,4 +1,4 @@
-# 회사 장면이 늘 밤으로 보이는 문제 — 낮 사무실 배경 (Claude 진단 → Codex 자산·배선, 2026-12-09)
+# 회사·회의실 장면이 늘 밤으로 보이는 문제 — 낮 일터 배경 (Claude 진단 → Codex 자산·배선, 2026-12-09)
 
 > 사용자: “회사 장면들이 계속 밤인 거 같던데 왜 밤이지? 회사는 낮에 다니잖아.”
 
@@ -31,6 +31,27 @@
 
 나머지 77개는 낮이거나 시간 언급이 없다. 회의, 발표, 오전 8시 37분, 오후 4시 20분, 점심, 업무 중 등이다. 시간 언급이 없는 일반 직장 장면도 낮이 기본이다.
 
+## 같은 문제가 있는 다른 일터 배경 (사용자 추가 지적: “회의실도 밤이었던 거 같고”)
+
+| 배경 | 그림 | 쓰는 사건 | 산문상 밤 | 나머지 |
+|---|---|---|---|---|
+| `meeting` (`investment_meeting.png`) | 밤 야경 회의실 | 41 | 9 | 32 (오후 세미나·임원 회의 전 아침·연말 면담·계약 회의실) |
+| `realestate_office` | 비 오는 저녁 중개사무소 | 27 | 3 | 24 |
+| `scalping_room` (`scalping_trading_room.png`) | 한밤 트레이딩 책상 | 단타 미니게임 | — | 국내 단타는 장중(09:00~15:30)이라 낮이 맞다 |
+
+밤으로 남길 회의실 장면은 9개다.
+- `arc_34_doors_open`(밤 9시 설명회 뒤)
+- `arc_y5_career_reviewer_receipt_minseo`(막차)
+- `arc_y5_final_offer`
+- `arc_y5_startup_c2_sign_self`(새벽)
+- `arc_y5_three_in_room_career`(밤 8시 10분)
+- `arc_y5_three_in_room_decision`·`_blocked_review`·`_other_actor`(밤 9시 4x분)
+- `arc_y5_startup_final_offer_acquirer`(퇴근 불이 꺼지는 저녁)
+
+`arc_y5_final_offer`는 시각이 산문에 없다. 같은 묶음의 `three_in_room_decision`이 밤이라 밤으로 둔다.
+
+밤으로 남길 중개사무소 장면은 3개다: `arc_pre_ending_summit`, `arc_y5_general_pre_ending_summit_exact`, `arc_invest_guidance`.
+
 ## Codex 지시
 
 1. **자산:** `assets/backgrounds/office_day.png`, 1280×800. `office_desk`와 같은 층·같은 책상 배치의 오전~오후 버전이다.
@@ -42,6 +63,11 @@
    - 기존 밤 그림은 `"office_night"` 키로 보존한다.
    - 위 표 8개 사건의 `background`를 `"office_night"`로 바꾼다. `callback_hoesik_payoff`(회식 뒤)는 산문을 확인해 같이 판정한다.
    - `current_workplace` 기본값, 자동 배경, `BG_OFFICE`/`resume`, `ArubaGame`, `YearFiveChoices`는 낮 `office`를 따른다.
-3. **검증:** `godot --headless --import`, `scene_audio_contract_check`, `release_content_inventory`(배경 해시가 있으면), 그리고 `ScreenshotQA`에서 낮 사무실 장면 하나와 밤 장면 하나를 KO/EN으로 확인한다.
+3. **같은 방식으로 회의실·중개사무소·단타 방:**
+   - `meeting_day.png`·`realestate_office_day.png`를 같은 구도의 낮 버전으로 만든다.
+   - 기본 키 `meeting`·`realestate_office`는 낮을 가리키게 하고, 기존 그림은 `meeting_night`·`realestate_office_night`로 보존한다.
+   - 위 목록의 밤 장면만 `_night` 키로 바꾼다. `StoryMode.gd`의 W117·W177 회의실 고정 배경(5629·7220·7703~7734행)도 산문 시각을 확인해 맞춘다.
+   - 단타 방은 장중 낮 버전을 만들어 미니게임 기본으로 쓴다.
+4. **검증:** `godot --headless --import`, `scene_audio_contract_check`, `release_content_inventory`(배경 해시가 있으면), 그리고 `ScreenshotQA`에서 낮 사무실 장면 하나와 밤 장면 하나를 KO/EN으로 확인한다.
 
 산문은 바꾸지 않는다. 그림을 산문에 맞춘다.
