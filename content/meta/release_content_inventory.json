@@ -664,7 +664,7 @@
         "tokens_ko": ["키스", "입을 맞", "첫날밤", "첫밤", "침대 위", "밤의 나머지", "불을 껐", "서로를 원"],
         "tokens_en": ["kiss", "first night", "on the bed", "rest of the night", "turned off the light", "wanted each other"],
         "reviewed_search_noise_ids": ["callback_cut_sns_echo", "arc_y4_father_final_contact_present", "arc_final_week"],
-        "expected_event_count": 125, "expected_file_count": 25, "expected_ids_sha256": "6c41177e2947aa046c1bf9dd021448592bd8a355f8af3ca55717745405862bf0", "expected_content_sha256": "f5e8e86bbe97ad86cef76516dcab341617d8dab93d086b36c65a3217cba93e0d"
+        "expected_event_count": 125, "expected_file_count": 25, "expected_ids_sha256": "6c41177e2947aa046c1bf9dd021448592bd8a355f8af3ca55717745405862bf0", "expected_content_sha256": "99e1b6f3bd2afa55922f804ac6ac1197cb5fd0abfa344efda4dced40abfa917f"
       },
       "facts": [
         {
@@ -723,7 +723,7 @@
         "tokens_ko": ["폭행", "폭력", "구타", "뺨", "주먹", "피투성이", "선혈", "살해", "칼로 찔", "목을 졸", "무릎에 피", "앞바퀴를 쳤", "충돌"],
         "tokens_en": ["assault", "violence", "beaten", "slapped", "punched", "bloodied", "murder", "stabbed", "strangled", "knee was bleeding", "clipped the front wheel"],
         "reviewed_search_noise_ids": ["amb_coin_00", "arc_daeun_first_night", "arc_sangchul_confrontation", "cafe_bluff_caught", "callback_ignored_hyunsu_warning_echo", "callback_recommitted_to_job_echo", "inv_portfolio_review", "job_colleague_conflict", "kx_coin_noraebang", "startup_team_conflict", "story_knee_choice"],
-        "expected_event_count": 15, "expected_file_count": 13, "expected_ids_sha256": "ee24e917905ad2edccae29a33e7f0c0dedf1814732a6ab6b73379d19e3778a86", "expected_content_sha256": "994d4160317b2e1cbc1370fb5d0f9ca173246066e85dc9187b7c6dbcb4f33bed"
+        "expected_event_count": 15, "expected_file_count": 13, "expected_ids_sha256": "ee24e917905ad2edccae29a33e7f0c0dedf1814732a6ab6b73379d19e3778a86", "expected_content_sha256": "0d8e7e8fed4bdb74b8ab778fbc9e8d59a0dcf98e4c5c170d7ae848ff0c41c4c5"
       },
       "facts": [
         {
@@ -750,7 +750,7 @@
         "categories": ["anxiety"], "tags": ["anxiety"],
         "tokens_ko": ["공포", "두려", "무서", "겁이", "협박", "위협", "불안", "공황", "악몽", "위독", "돌아가셨", "사망", "임종", "애도"],
         "tokens_en": ["terror", "afraid", "fear", "threat", "anxiety", "panic", "nightmare", "critically ill", "passed away", "death", "grief"],
-        "expected_event_count": 130, "expected_file_count": 46, "expected_ids_sha256": "986ee9168012285b4ca7e4e9a01ee74094ba36e3c949a91d97ede448d203090c", "expected_content_sha256": "b9700bcebf6a57ecb780cda1416b7a75db6df5516ec2842a9be740e9e79a96a8"
+        "expected_event_count": 130, "expected_file_count": 46, "expected_ids_sha256": "986ee9168012285b4ca7e4e9a01ee74094ba36e3c949a91d97ede448d203090c", "expected_content_sha256": "53491f1fa896969bdbee022acf25473aa1a2390542bcc146e8d5dc9955453e1f"
       },
       "facts": [
         {
@@ -820,7 +820,7 @@
         "tokens_ko": ["대포통장", "보이스피싱", "사기", "횡령", "절도", "내부자거래", "폰지", "공범", "돈세탁", "검거"],
         "tokens_en": ["money mule", "voice phishing", "fraud", "embezz", "theft", "insider trading", "ponzi", "accomplice", "money laundering", "arrested"],
         "reviewed_search_noise_ids": ["arc_y4_family_partner_collision_jiyeon", "callback_tried_to_go_father_echo"],
-        "expected_event_count": 74, "expected_file_count": 41, "expected_ids_sha256": "7c435ee075a9716d6fda2b9ea26307224b2e7aedccbf003fdcd8743f62b7fd8d", "expected_content_sha256": "b5f3bbc1abf4be2c6b171a66d1c474b3f9b7c4a00e5d8db5fae5f8da43b5717e"
+        "expected_event_count": 74, "expected_file_count": 41, "expected_ids_sha256": "7c435ee075a9716d6fda2b9ea26307224b2e7aedccbf003fdcd8743f62b7fd8d", "expected_content_sha256": "b9ae18df9268b20335a7260be85303a62a2d5bc284f17f584151b02b952fa934"
       },
       "facts": [
         {
@@ -878,7 +878,7 @@
         "tokens_ko": ["소주", "맥주", "와인", "위스키", "막걸리", "술집", "술잔", "술자리", "술을", "취했", "숙취", "담배", "흡연", "마약", "수면제", "진통제", "처방약", "복용"],
         "tokens_en": ["soju", "beer", "wine", "whiskey", "drinking", "drunk", "hangover", "cigarette", "smoking", "narcotic", "sleeping pill", "painkiller", "prescription"],
         "reviewed_search_noise_ids": ["arc_36_body_signal", "arc_year3_close"],
-        "expected_event_count": 81, "expected_file_count": 38, "expected_ids_sha256": "67adea23f0055bb271aeca4ada1837bb4a2713f5c5a20f178cc7baadbd2819cb", "expected_content_sha256": "bc83c37beca4df317fbe6c83443c9c64e9180f286b8e41cde772a4f34dac2517"
+        "expected_event_count": 81, "expected_file_count": 38, "expected_ids_sha256": "67adea23f0055bb271aeca4ada1837bb4a2713f5c5a20f178cc7baadbd2819cb", "expected_content_sha256": "f1f6aa508b79cdb3f65ea72ccad75a03695a1e1df47229c787e3e3caf2a713ec"
       },
       "facts": [
         {

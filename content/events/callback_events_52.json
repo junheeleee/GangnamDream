@@ -389,7 +389,7 @@
   },
   {
     "id": "callback_daeun_reason_confirmed_echo",
-    "title": "이 길 끝에도 그녀가 있다던 것",
+    "title": "이 길 끝에도 다은이 있다던 것",
     "background": "gangnam_night",
     "portrait": "daeun_smile",
     "category": "relationship",
@@ -407,10 +407,10 @@
       "story"
     ],
     "cooldown": 999,
-    "description": "막바지에서, {name}은 '아직 함께다, 이 길 끝에도 그녀가 있다'며 다은과의 미래를 확인했었다.\n\n그 다짐이 가끔 떠오른다.\n\n오늘 또 다은과의 길을 생각한다.",
+    "description": "막바지에서, {name}은 '아직 함께다, 이 길 끝에도 다은이 있다'며 다은과의 미래를 확인했었다.\n\n그 다짐이 가끔 떠오른다.\n\n오늘 또 다은과의 길을 생각한다.",
     "choices": [
       {
-        "text": "그녀가 있어 — 이 길이 외롭지 않았다",
+        "text": "다은이 있어 — 이 길이 외롭지 않았다",
         "effects": {
           "mental": 7,
           "social_skill": 1
@@ -425,7 +425,7 @@
         "result_text": "혼자 가는 길과, 끝에 누가 기다리는 길은 다르다.\n\n{name}에게 다은은 목표가 아니라 이유의 일부였다.\n도착했을 때 함께 웃을 사람이 있다는 게, 큰 힘이 됐다."
       },
       {
-        "text": "그녀를 위해서가 아니라 — 함께이기 위해 간다",
+        "text": "다은을 위해서가 아니라 — 함께이기 위해 간다",
         "effects": {
           "mental": 6
         },
