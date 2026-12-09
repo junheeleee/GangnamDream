@@ -3175,11 +3175,13 @@ def _ja_korean_culture_address(source: str, target: str):
 
 def _ja_casino_reply_numbers(source: str, target: str):
     SOURCE = (
-        "답장을 보내자 1분도 지나지 않아 승차권 QR과 좌석 번호가 도착했다.\n\n\"내일 오전 6시 40분. 늦지 마요.\"\n\n방 안은 그대"
+        "답장을 보내자 1분도 지나지 않아 승차권 QR과 좌석 번호가 도착했다.\n\n\"내일 오전 6시 40분. 늦지 마.\"\n\n방 안은 그대"
         "로였지만, 내일 아침의 방향만 정선 쪽으로 바뀌었다."
     )
     """One witnessed reply owns elapsed-under-one-minute and next-day06:40."""
-    if source != SOURCE:
+    # 2026-12-09: Sangchul's reply moved to banmal (늦지 마요 -> 늦지 마); the
+    # earlier wording stays accepted so the frozen self-test corpus still binds.
+    if source not in (SOURCE, SOURCE.replace("늦지 마.", "늦지 마요.")):
         return None
     import unicodedata
     from zh_translation_audit import _chinese_cardinal_value, _has_numeric_sign_prefix

@@ -1710,7 +1710,7 @@ def validate_sangchul_casino_contract(events: dict[str, dict[str, Any]]) -> None
             "follow_up_event": arrival_id,
             "result_text": (
                 "답장을 보내자 1분도 지나지 않아 승차권 QR과 좌석 번호가 도착했다.\n\n"
-                '"내일 오전 6시 40분. 늦지 마요."\n\n'
+                '"내일 오전 6시 40분. 늦지 마."\n\n'
                 "방 안은 그대로였지만, 내일 아침의 방향만 정선 쪽으로 바뀌었다."
             ),
         },
@@ -1740,7 +1740,7 @@ def validate_sangchul_casino_contract(events: dict[str, dict[str, Any]]) -> None
     arrival_description = str(events[arrival_id].get("description", ""))
     if not arrival_description.startswith("정선행 버스가 산길 끝 정류장에 멈췄다."):
         raise ValueError("Sangchul casino arrival lost its explicit bus-arrival cue")
-    if '"이기는 게 목표가 아니야. 얼마나 잃지 않느냐가 전략이에요."' \
+    if '"이기는 게 목표가 아니야. 얼마나 잃지 않느냐가 전략이야."' \
             not in arrival_description:
         raise ValueError("Sangchul casino arrival lost the canonical baccarat warning")
 
