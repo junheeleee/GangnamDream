@@ -201,7 +201,7 @@
     "choices": [
       {
         "text": "Get up",
-        "result_text": "You got up.\nNo special reason.\nJust got up the next day.\nThat seems to be how you get through it."
+        "result_text": "You got up.\nNo special reason.\nJust got up the next day."
       },
       {
         "text": "Ten more minutes",

@@ -272,7 +272,7 @@
         ],
         "deferred_follow_up": "chain_banchan_reunion_declined",
         "deferred_delay": 8,
-        "result_text": "물건을 다 내려놓고 나왔다.\n\n빈손으로 나오는 길. 흐렸다.\n\n다음 월급날까지 버텨야 했다. 버틸 수 있었다.\n그게 지금 할 수 있는 전부였다.",
+        "result_text": "물건을 다 내려놓고 나왔다.\n\n빈손으로 나오는 길. 흐렸다.\n\n다음 월급날까지 버텨야 했다. 버틸 수 있었다.",
         "follow_up_event": ""
       }
     ]

@@ -150,7 +150,7 @@
     "choices": [
       {
         "text": "Accept the inheritance",
-        "result_text": "Five million won entered the account. Someone never met, yet a strange feeling lingered."
+        "result_text": "Five million won entered the account."
       },
       {
         "text": "Donate it all",
@@ -317,7 +317,7 @@
       },
       {
         "text": "Cash out half, keep half",
-        "result_text": "Mechanical partial realization. Not greed, not fear — just the plan. This is the right way."
+        "result_text": "Mechanical partial realization. Not greed, not fear — just the plan."
       }
     ]
   },
@@ -404,7 +404,7 @@
     "choices": [
       {
         "text": "Focus on surviving and work harder",
-        "result_text": "A pressure to do the work of those who are gone. That pressure pushed harder."
+        "result_text": "A pressure to do the work of those who are gone."
       },
       {
         "text": "Start preparing to change jobs",
@@ -525,7 +525,7 @@
   {
     "id": "creator_algorithm_penalty",
     "title": "The Algorithm Died",
-    "description": "Up until last month every video was pulling at least 50,000 views. A video posted this week has 300.\n\nSomeone commented 'Why aren't you getting traction lately.' Not sure if YouTube killed the channel, or the content is dying.\n\nNothing changed — and this happens. That's what an algorithm is.",
+    "description": "Up until last month every video was pulling at least 50,000 views. A video posted this week has 300.\n\nSomeone commented 'Why aren't you getting traction lately.' Not sure if YouTube killed the channel, or the content is dying.\n\nNothing changed — and this happens.",
     "choices": [
       {
         "text": "Post more often and overhaul the thumbnails.",
@@ -548,7 +548,7 @@
     "choices": [
       {
         "text": "Post a public apology and take down the video.",
-        "result_text": "Went quiet after the apology. Lost 5,000 subscribers, but the haters moved to the next target. This is crisis management."
+        "result_text": "Went quiet after the apology. Lost 5,000 subscribers, but the haters moved to the next target."
       },
       {
         "text": "Post a rebuttal. I'm right.",

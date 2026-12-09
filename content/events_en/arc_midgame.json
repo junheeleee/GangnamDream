@@ -383,7 +383,7 @@
       },
       {
         "text": "Think back to the goshiwon room",
-      "result_text": "Could that cramped room truly be missed? It had been hard, yet the signs of other people had vanished with it.\n\n{name} remembered the last words shared with Hyunsu. Perhaps what he missed was not the room, but the time left there."
+      "result_text": "Could that cramped room truly be missed? It had been hard, yet the signs of other people had vanished with it.\n\n{name} remembered the last words shared with Hyunsu."
       },
       {
         "text": "Set up the desk first",
@@ -869,7 +869,7 @@
       }
     ],
     "description_if_known": {
-      "envy_released": "Three years had passed. One afternoon at thirty-six, {name} waited at a Gangnam crosswalk while people poured between glass buildings.\n\nLess than two years remained. Was this the right path, or did he need to believe it was right because he had spent three years on it?\n\nOnce, he had set envy aside and rewritten his story in his own words. Now the shoes beside him stepped into the road first. {name} kept his feet at the curb and looked up at the signal. Silently, he said his reason for crossing today once.\n\nThe signal changed. This time he had to decide why to cross, not whom to beat.",
+      "envy_released": "Three years had passed. One afternoon at thirty-six, {name} waited at a Gangnam crosswalk while people poured between glass buildings.\n\nLess than two years remained. Was this the right path, or did he need to believe it was right because he had spent three years on it?\n\nOnce, he had set envy aside and rewritten his story in his own words. Now the shoes beside him stepped into the road first. {name} kept his feet at the curb and looked up at the signal. Silently, he said his reason for crossing today once.\n\nThe signal changed.",
       "envy_still_burning": "Three years had passed. One afternoon at thirty-six, {name} waited at a Gangnam crosswalk while people poured between glass buildings.\n\nLess than two years remained. Was this the right path, or did he need to believe it was right because he had spent three years on it?\n\nWhen he had chosen to keep going despite the fatigue, \"just watch me\" had stayed with him. Saying it silently now tightened his jaw. {name} parted his teeth and breathed out. Footsteps approached from behind and stopped at the curb.\n\nThe signal changed. {name} felt his weight on his leading foot. Before lifting the heel still on the pavement, he looked across once more.",
       "trusting_instinct": "Three years had passed. One afternoon at thirty-six, {name} waited at a Gangnam crosswalk while people poured between glass buildings.\n\nLess than two years remained. Was this the right path, or did he need to believe it was right because he had spent three years on it?\n\nOn a night that had felt like déjà vu, he chose to trust the answers his body knew first. Now his mind still counted probabilities and losses while his toes had already turned slightly toward one street.\n\nThe signal changed. {name} had to decide whether that lean was impulse to suppress or instinct earned over time."
     }
@@ -1056,7 +1056,7 @@
     "choices": [
       {
         "text": "He reached out first. To anyone.",
-        "result_text": "Scrolling through his contacts, {name} pressed a name he had not called in a long time. The other person answered after three rings. They spoke about weather, work, and getting together sometime.\n\nThe call was short. No date was set. Still, the café sounded different after it ended.\n\n{name} finished the cold coffee. One ordinary voice could not fill the empty chair, but it reminded him that he had not fallen out of the world."
+        "result_text": "Scrolling through his contacts, {name} pressed a name he had not called in a long time. The other person answered after three rings. They spoke about weather, work, and getting together sometime.\n\nThe call was short. No date was set. Still, the café sounded different after it ended.\n\n{name} finished the cold coffee."
       },
       {
         "text": "He went out alone and walked to the Han River.",
@@ -1122,7 +1122,7 @@
       },
       {
         "text": "Decided to start eating properly, at least.",
-        "result_text": "{name} got off one stop before home and opened the door of a baekban place. It was near closing. Half the side-dish trays were empty, and the owner reheated the soup before bringing it out.\n\nThe first spoonful filled his mouth with warm soup. As the warmth moved from his throat to his chest, the dry breath from the train began to loosen. His eyes stung over something this small.\n\nHe rested the spoon on the rim of the bowl and noted the restaurant's closing time and one evening next week when he could actually return. When he darkened the phone and picked up the spoon again, it still held the soup's warmth.\n\nBut when he paid with an empty bowl in front of him, one fact remained: he had answered his body with today, not later."
+        "result_text": "{name} got off one stop before home and opened the door of a baekban place. It was near closing. Half the side-dish trays were empty, and the owner reheated the soup before bringing it out.\n\nThe first spoonful filled his mouth with warm soup. As the warmth moved from his throat to his chest, the dry breath from the train began to loosen. His eyes stung over something this small.\n\nHe rested the spoon on the rim of the bowl and noted the restaurant's closing time and one evening next week when he could actually return. When he darkened the phone and picked up the spoon again, it still held the soup's warmth."
       },
       {
         "text": "Can't stop now. Will rest later.",
@@ -1175,7 +1175,7 @@
       },
       {
         "text": "He closed the calculator. Only the end could answer.",
-      "result_text": "{name} closed the calculator. Making the figures more precise would not make the ending arrive early. The greatest deviations of the last four years had come from beyond the calculation. So had the things that remained longest.\n\nHe left only the notebook on the desk and turned out the light. Not forcing an answer was also a choice.\n\nThe calculator display faded slowly in the dark."
+      "result_text": "{name} closed the calculator. Making the figures more precise would not make the ending arrive early. The greatest deviations of the last four years had come from beyond the calculation. So had the things that remained longest.\n\nHe left only the notebook on the desk and turned out the light.\n\nThe calculator display faded slowly in the dark."
       }
     ],
     "description_if_known": {
@@ -1333,11 +1333,11 @@
   {
     "id": "arc_y2_relationship_fork_unattached",
     "title": "Writing the Renewal Alone",
-    "description": "The new terms on the renewal notice overlap a fold in the first lease. At 5:34 p.m. on Friday, {name} spreads the two papers side by side on the desk in his current room. The notice gives the amount due now and a new end date one year away. The landlord wants an answer by six.\n\nThere is one signature box. With no one else to decide or compare for him, he has to price the cost of keeping this address against the cost of moving again. Accepting a year preserves the room but requires 300,000 won now. Asking for a shorter term changes the deposit. Refusing means beginning another room search tonight.\n\n{name} touches the renewal terms and the remaining cash with the tip of his pen. In twenty-six minutes, the thing he has to protect is not a relationship but his address for the next season.",
+    "description": "The new terms on the renewal notice overlap a fold in the first lease. At 5:34 p.m. on Friday, {name} spreads the two papers side by side on the desk in his current room. The notice gives the amount due now and a new end date one year away. The landlord wants an answer by six.\n\nThere is one signature box. With no one else to decide or compare for him, he has to price the cost of keeping this address against the cost of moving again. Accepting a year preserves the room but requires 300,000 won now. Asking for a shorter term changes the deposit. Refusing means beginning another room search tonight.\n\n{name} touches the renewal terms and the remaining cash with the tip of his pen.",
     "choices": [
       {
         "text": "Pay 300,000 won now and sign a one-year renewal",
-        "result_text": "{name} rereads the new terms and end date, then signs the one-year renewal. The landlord confirms it at 5:49, and {name} immediately transfers the 300,000 won required for this renewal.\n\nThe address stays. In the first line of his notebook, {name} writes the amount transferred today. Filling one empty signature box leaves a commitment to use this room for the next twelve months."
+        "result_text": "{name} rereads the new terms and end date, then signs the one-year renewal. The landlord confirms it at 5:49, and {name} immediately transfers the 300,000 won required for this renewal.\n\nThe address stays. In the first line of his notebook, {name} writes the amount transferred today."
       },
       {
         "text": "Ask for six months and compare the larger deposit",
@@ -1352,7 +1352,7 @@
   {
     "id": "arc_y2_hospital_door",
     "title": "The Weekend of the Changwon Hospital Room",
-    "description": "On Friday night, a photo from Mother shows the ward and room number at a Changwon hospital. Father is still an inpatient, with his discharge to be reviewed Monday afternoon. Father has sent nothing.\n\nThe KTX screen still offers the first train Saturday and a ticket arriving Monday morning. Going Saturday spends the weekend at the hospital. Going Monday leaves {name}'s own arrival two days later. Sending only money to the hospital account requires no ticket, but it also means not opening the room during this admission.\n\nMother's last line says, “If you're coming, just tell me the date.” {name} puts his ID into a bag, then takes it out again. The decision now is not whether some other promise counts as complete, but when his body will reach Father's hospital room.",
+    "description": "On Friday night, a photo from Mother shows the ward and room number at a Changwon hospital. Father is still an inpatient, with his discharge to be reviewed Monday afternoon. Father has sent nothing.\n\nThe KTX screen still offers the first train Saturday and a ticket arriving Monday morning. Going Saturday spends the weekend at the hospital. Going Monday leaves {name}'s own arrival two days later. Sending only money to the hospital account requires no ticket, but it also means not opening the room during this admission.\n\nMother's last line says, “If you're coming, just tell me the date.” {name} puts his ID into a bag, then takes it out again.",
     "choices": [
       {
         "text": "Buy the first KTX on Saturday and open the hospital-room door this weekend",
@@ -1379,7 +1379,7 @@
       },
       {
         "text": "Open and read only the exceptions to the loss cap",
-        "result_text": "{name} enlarged the fine print beneath the bold 320 million won figure. Dispute costs and early-recovery fees sat outside the cap. The largest number on the page was not the true edge of the loss.\n\nHe underlined both exceptions and saved one screenshot. The bold ceiling and the small exceptions glowed at different sizes inside the same image."
+        "result_text": "{name} enlarged the fine print beneath the bold 320 million won figure. Dispute costs and early-recovery fees sat outside the cap.\n\nHe underlined both exceptions and saved one screenshot. The bold ceiling and the small exceptions glowed at different sizes inside the same image."
       },
       {
         "text": "Keep Daeun's name field and the unsigned line in the same image",
@@ -1599,7 +1599,7 @@
       },
       {
         "text": "Dial Dad's number",
-        "result_text": "{name} tapped the name saved as Father. He even prepared a sentence for the amount. After a short signal, however, a recording said the number could not be reached.\n\nHe knew the recording and did not need to hear it through. When he ended the call, the outgoing log held one new timestamp. This was not an unanswered call. There was no one left who could answer.\n\nThe value on the screen hadn't changed. The sentence he had prepared never left his mouth."
+        "result_text": "{name} tapped the name saved as Father. He even prepared a sentence for the amount. After a short signal, however, a recording said the number could not be reached.\n\nHe knew the recording and did not need to hear it through. When he ended the call, the outgoing log held one new timestamp.\n\nThe value on the screen hadn't changed. The sentence he had prepared never left his mouth."
       },
       {
         "text": "Write 500 million won in the notebook",

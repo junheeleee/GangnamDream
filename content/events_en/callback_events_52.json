@@ -55,7 +55,7 @@
     "choices": [
       {
         "text": "Repaid the humiliation with growth",
-        "result_text": "That embarrassing moment made them grit their teeth and learn.\n\n{name} turned a former weakness into a strength.\nHumiliation wasn't the end, but a chance to learn properly."
+        "result_text": "That embarrassing moment made them grit their teeth and learn.\n\n{name} turned a former weakness into a strength."
       },
       {
         "text": "Now I'm not ashamed of not knowing",
@@ -164,7 +164,7 @@
       },
       {
         "text": "Refine the manner — but don't stay silent",
-        "result_text": "Speak up, but how you do it matters too.\n\n{name} refined arguing by fact, not emotion."
+        "result_text": "Speak up, but how you do it matters too."
       }
     ]
   },

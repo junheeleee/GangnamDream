@@ -21,11 +21,11 @@
     "choices": [
       {
         "text": "Tell Jiyeon how it turned out",
-        "result_text": "Jiyeon said 'See? What did I tell you.'\nConfidence spreads when you're around someone who has it.\nThat was her power."
+        "result_text": "Jiyeon said 'See? What did I tell you.'"
       },
       {
         "text": "Check it alone and decide whether to buy",
-        "result_text": "You analyzed it yourself.\nJiyeon was partly right, partly off.\nVerifying someone else's conviction — that's what investing is."
+        "result_text": "You analyzed it yourself.\nJiyeon was partly right, partly off."
       }
     ]
   },
@@ -126,7 +126,7 @@
     "choices": [
       {
         "text": "Respond",
-        "result_text": "'You handled that well. I wanted to do the same but couldn't.'\nThose words stayed for a long time."
+        "result_text": "'You handled that well. I wanted to do the same but couldn't.'"
       },
       {
         "text": "\"It was nothing special.\"",
@@ -175,7 +175,7 @@
       },
       {
         "text": "\"Probably overrated.\"",
-        "result_text": "The other person smiled. 'Humility is also reputation.'\nBeing modest and being low are different.\nThere were people who could see that."
+        "result_text": "The other person smiled. 'Humility is also reputation.'"
       }
     ]
   }

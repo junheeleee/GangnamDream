@@ -14,7 +14,7 @@
       },
       {
         "text": "Walk past. Don't touch it either way.  (do nothing / unease)",
-        "result_text": "{name} moved on without looking back.\n{name} took neither the money nor the burden of choosing.\nOn the bus, that wallet would not leave {name}'s mind.\nDoing nothing is also a choice."
+        "result_text": "{name} moved on without looking back.\n{name} took neither the money nor the burden of choosing.\nOn the bus, that wallet would not leave {name}'s mind."
       }
     ]
   },

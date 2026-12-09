@@ -51,11 +51,11 @@
     "choices": [
       {
         "text": "Call it tuition",
-        "result_text": "500,000 won.\n\nExpensive lesson. Still a lesson.\n\nBuying possibly illegal insider information was also wrong. He knew that and came anyway.\nIt wasn't being victimized. It was participating.\n\nThat thought was the bitterest part."
+        "result_text": "500,000 won.\n\nExpensive lesson. Still a lesson.\n\nBuying possibly illegal insider information was also wrong. He knew that and came anyway.\n\nThat thought was the bitterest part."
       },
       {
         "text": "Report him to the police",
-        "result_text": "Went to the station. Filed a statement.\n\nBut without better identifying information, tracking him would be difficult.\nSimilar cases on record, they said.\n\nGetting the 500,000 won back was unlikely.\nBut said something. That's all that could be done."
+        "result_text": "Went to the station. Filed a statement.\n\nBut without better identifying information, tracking him would be difficult.\nSimilar cases on record, they said.\n\nGetting the 500,000 won back was unlikely.\nBut said something."
       }
     ]
   },
@@ -81,7 +81,7 @@
     "choices": [
       {
         "text": "Meet him",
-        "result_text": "Three hours at a café.\n\nHe poured out everything from ten years — supplier negotiations, managing employees, investor meetings, and why it all fell apart.\n\n\"Learning from someone who failed is the cheapest education. Successful people don't tell you the real things.\"\n\nThis was worth more than that 500,000 won."
+        "result_text": "Three hours at a café.\n\nHe poured out everything from ten years — supplier negotiations, managing employees, investor meetings, and why it all fell apart.\n\n\"Learning from someone who failed is the cheapest education. Successful people don't tell you the real things.\""
       },
       {
         "text": "He was just drunk. Don't reach out.",

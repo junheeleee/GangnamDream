@@ -2,7 +2,7 @@
   {
     "id": "arc_y2_sangchul_first_favor",
     "title": "An Envelope",
-    "description": "Sangchul's office. As he set down the coffee, he slid a document envelope across the desk.\n\n\"Drop this off somewhere for me. An office in Yeoksam.\" A sticky note with the address was on it.\n\n\"It's easier for both of us if you don't ask what's inside.\" He smiled.\n\nIt was the first time. The first time this man had ever asked Minjun for anything. That the network hadn't been free — Minjun felt it now, in the weight of the envelope.",
+    "description": "Sangchul's office. As he set down the coffee, he slid a document envelope across the desk.\n\n\"Drop this off somewhere for me. An office in Yeoksam.\" A sticky note with the address was on it.\n\n\"It's easier for both of us if you don't ask what's inside.\" He smiled.\n\nIt was the first time. The first time this man had ever asked Minjun for anything.",
     "choices": [
       {
         "text": "Take the envelope and ask nothing",
@@ -10,7 +10,7 @@
       },
       {
         "text": "\"I can't do this kind of thing.\"",
-        "result_text": "Sangchul took the envelope back. He didn't get angry.\n\n\"Sure. That's an answer too.\" Long afterward, he still remembered Sangchul’s cool smile."
+        "result_text": "Sangchul took the envelope back. He didn't get angry.\n\n\"Sure. That's an answer too.\""
       }
     ]
   },
@@ -78,7 +78,7 @@
     "choices": [
       {
         "text": "Trust this pace",
-        "result_text": "That slow isn't the same as losing — for the first time, he believed it.\n\nHe hung the calendar back on the wall, straightening it once where it tilted.\n\nOutside the window was darkening, but his heart wasn't."
+        "result_text": "He hung the calendar back on the wall, straightening it once where it tilted.\n\nOutside the window was darkening, but his heart wasn't."
       },
       {
         "text": "\"Is this why I'm behind?\"",
@@ -100,7 +100,7 @@
       },
       {
         "text": "Turn back at the door",
-        "result_text": "\"Next time.\" He shut the door and stepped out into the hall.\n\nWalking out under the fluorescent lights, no sound came from behind him. Sangchul was not a man who held people back. That was his way.\n\nThe strength it takes to turn away gets written in no ledger anywhere."
+        "result_text": "\"Next time.\" He shut the door and stepped out into the hall.\n\nWalking out under the fluorescent lights, no sound came from behind him. Sangchul was not a man who held people back."
       }
     ]
   },
@@ -111,7 +111,7 @@
     "choices": [
       {
         "text": "\"I envy your pace.\"",
-        "result_text": "He meant it. Hyunsu went quiet a moment, then laughed. \"Look at you, saying things like that.\"\n\nBehind the laugh came the sound of a cup being set down.\n\nAfter hanging up, {name} doubted his own pace for the first time in a while. And for the first time, it occurred to him that doubt might not be an entirely bad thing."
+        "result_text": "He meant it. Hyunsu went quiet a moment, then laughed. \"Look at you, saying things like that.\"\n\nBehind the laugh came the sound of a cup being set down.\n\nAfter hanging up, {name} doubted his own pace for the first time in a while."
       },
       {
         "text": "Just comfort him, swallow my own unease",

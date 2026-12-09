@@ -820,6 +820,8 @@ CURRENT_CONTRACT_TEXT_PINS = (
     (39548, "b06ac17e7a35248bb2259b52ba5367e54c69c497f1ab4d262d61ca00a2885eed"),
     (39532, "d99b2a57ab4b8faf84a475c180123c0fd67f7da382df44ce21839f5119035b75"),
     (39700, '96d196f331c1d76da7ea011e01ba98dbce1ae1ad103e7c1cf54976785035751d'),
+    # 2026-12-09 user note: narrator summary/aphorism endings removed from demo prose (Claude text owner).
+    (39659, "3bc491860249c08eb085311f6fabd99429e189efd5b6f44d5d2280cc63bb876e"),
 )
 CURRENT_CONTRACT_EVENT_SEMANTICS_SHA256 = "4fc2e77e2bcf93327d9848dd37dfaafd676ac213530518edd40a6cee80105c0c"
 # Keep the pre-829 presentation transitions explicit instead of blessing an
@@ -850,6 +852,7 @@ CURRENT_CONTRACT_EVENT_SEMANTICS_PINS = (
     ("W8 shift or rest", "24795488d5f0ca89f7293b3d202860c7dd53b7e462f89af5f660c9b96af23b84"),
     ("W6 optional feed exit", "e299620c379e9ff1d53fc6907f2feac1009ce9935e8c5ef8f46b1766ec1869d4"),
     ('First-year choice continuity', '8e7dea9b4ba5b153b21489211241091b488cad76175f3818636521fb99380042'),
+    ("2026-12-09 narrator summary sweep", "a04af3d1b002b4881a2fdb741a38d2c06bf4e818b56d7d348b20c5477b9ede32"),
 )
 CURRENT_CONTRACT_PAIR_PINS = (
     (
@@ -1526,8 +1529,8 @@ def current_source_contract_self_test() -> tuple[list[str], int]:
           == set(CURRENT_CONTRACT_SOURCE_FIELDS) | {"event_text_count"}, "only approved source expectation fields")
     check(len(compare_contract(manifest["source_contract"], observed)) == 6,
           "generic comparator stays exact")
-    check(len(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS) == 21
-          and len(CURRENT_CONTRACT_TEXT_PINS) == 17
+    check(len(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS) == 22
+          and len(CURRENT_CONTRACT_TEXT_PINS) == 18
           and len(CURRENT_CONTRACT_PAIR_PINS) == 5,
           "reviewed pin histories stay explicit")
 
@@ -1597,6 +1600,18 @@ def current_source_contract_self_test() -> tuple[list[str], int]:
     crash_id, reunion_id = "arc_jiyeon_01_crash", "arc_jiyeon_02_store"
     stop, sedan = "sinchon_bus_stop_after_rain_night", "sinchon_bus_stop_sedan_night"
     previous_events = copy.deepcopy(runtime["events"])
+    # 2026-12-09: reverse the narrator-summary sweep first; the rest of the
+    # boundary chain then replays unchanged from the first-year snapshot.
+    for event_id, path, prior_value in read_json(ROOT / "tools/fixtures/narrator_sweep_previous_fields.json"):
+        target = previous_events[event_id]
+        for key in path[:-1]:
+            target = target[key]
+        target[path[-1]] = prior_value
+    check(sha_rows(
+        f"{eid}\0{runtime['owners'][eid]}\0{json.dumps(previous_events[eid], ensure_ascii=False, separators=(',', ':'))}"
+        for eid in runtime["event_ids"]
+    ) == dict(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS)["First-year choice continuity"],
+          "reversing only the narrator-summary sweep reproduces the first-year demo")
     # Reverse the reviewed name, contact and choice fields before testing older snapshots.
     previous_fields = read_json(ROOT / "tools/fixtures/year_one_continuity_previous_fields.json")
     for event_id, path, prior_value in previous_fields:

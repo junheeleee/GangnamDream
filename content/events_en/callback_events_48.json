@@ -51,7 +51,7 @@
     "choices": [
       {
         "text": "Married or single — it's my choice to make",
-        "result_text": "Envy another's decision too long and you fail to make your own.\n\n{name} settled that neither marriage nor singlehood is the answer — it's a personal choice.\nWhat matters isn't a path assigned by others, but one you choose."
+        "result_text": "Envy another's decision too long and you fail to make your own."
       },
       {
         "text": "Goal first for now — think about it after",
@@ -85,7 +85,7 @@
       },
       {
         "text": "Now I'm unshaken even seeing it — I've grown sturdy",
-        "result_text": "Deleting the app was training, not escape.\n\nNow {name}'s pace doesn't waver even seeing others' boasts."
+        "result_text": "Now {name}'s pace doesn't waver even seeing others' boasts."
       }
     ]
   },
@@ -96,7 +96,7 @@
     "choices": [
       {
         "text": "Now I know — comparison was more poison than motivation",
-        "result_text": "Believed it'd be stimulating, but mostly it just gnawed at the heart.\n\n{name} now knows comparison's real cost.\nMotivation lasted longer coming from within, not from others' feeds."
+        "result_text": "Believed it'd be stimulating, but mostly it just gnawed at the heart.\n\n{name} now knows comparison's real cost."
       },
       {
         "text": "I learned to turn comparison into fuel",
@@ -145,7 +145,7 @@
       },
       {
         "text": "My turn comes too — quietly prepare",
-        "result_text": "Instead of envying now, build silently.\n\n{name} knows it's a time to prepare, not to show off."
+        "result_text": "Instead of envying now, build silently."
       }
     ]
   },

@@ -47,7 +47,7 @@
   {
     "id": "amb_mlm_aftermath",
     "title": "The Card Bill",
-    "description": "The MLM product sits in storage. Unsold. Every last piece.\nAnd now — the 3 million won card bill has arrived. Debt collection calls coming in waves.\nThe classmate has gone silent. From the start, {name} wasn't a friend — just prey.\n\nThat 'once-in-a-lifetime opportunity' came back as a daily debt call.",
+    "description": "The MLM product sits in storage. Unsold. Every last piece.\nAnd now — the 3 million won card bill has arrived. Debt collection calls coming in waves.\nThe classmate has gone silent.\n\nThat 'once-in-a-lifetime opportunity' came back as a daily debt call.",
     "choices": [
       {
         "text": "Grind part-time jobs and pay it off.  (clear the debt / health + time)",
@@ -66,7 +66,7 @@
   {
     "id": "amb_mlm_aftermath_father_passed",
     "title": "The Card Bill",
-    "description": "The MLM product sits in storage. Unsold. Every last piece.\nAnd now — the 3 million won card bill has arrived. Debt collection calls are coming in waves.\nThe classmate has gone silent. From the start, {name} wasn't a friend — just prey.\n\nThat 'once-in-a-lifetime opportunity' came back as a daily debt call.",
+    "description": "The MLM product sits in storage. Unsold. Every last piece.\nAnd now — the 3 million won card bill has arrived. Debt collection calls are coming in waves.\nThe classmate has gone silent.\n\nThat 'once-in-a-lifetime opportunity' came back as a daily debt call.",
     "choices": [
       {
         "text": "Grind part-time jobs and pay it off.  (clear the debt / health + time)",
@@ -78,7 +78,7 @@
       },
       {
         "text": "Swallow pride and tell Mother the whole story.  (resolved / family + shame)",
-        "result_text": "{name} called Mother and told her everything from the beginning.\nShe sent 3 million won from the emergency money she and Father had set aside. \"Why did you stay alone until it got this bad?\"\nThe card bill was covered, but borrowing money that still carried a dead man's share stayed with {name} for a long time."
+        "result_text": "{name} called Mother and told her everything from the beginning.\nShe sent 3 million won from the emergency money she and Father had set aside. \"Why did you stay alone until it got this bad?\""
       }
     ]
   }

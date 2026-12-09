@@ -81,7 +81,7 @@
     "choices": [
       {
         "text": "Write it off as tuition and move on",
-        "result_text": "You moved on.\nYou wrote down how much you'd lost.\nFor this to be tuition — you couldn't go in the same way again."
+        "result_text": "You moved on.\nYou wrote down how much you'd lost."
       },
       {
         "text": "Try to recover it",

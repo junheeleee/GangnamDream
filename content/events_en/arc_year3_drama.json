@@ -264,7 +264,7 @@
       },
       {
         "text": "(Nodded. Nothing to say.)",
-        "result_text": "{name} only nodded. Congratulations reached his throat and stopped. It was not that he had nothing to say; something remained that was no longer his to say.\n\nAfter lunch, he stepped into the street alone. The signal changed and people crossed as always. Nothing in Seoul looked different.\n\nSomewhere unseen, a new season that had begun in Busan continued without him."
+        "result_text": "{name} only nodded. Congratulations reached his throat and stopped.\n\nAfter lunch, he stepped into the street alone. The signal changed and people crossed as always. Nothing in Seoul looked different.\n\nSomewhere unseen, a new season that had begun in Busan continued without him."
       }
     ],
     "description_if_known": {
@@ -383,7 +383,7 @@
   {
     "id": "arc_y3_cost_after_distanced",
     "title": "The Unmarked Envelope by the Mailboxes",
-    "description": "A yellow document envelope waited on the storage rack beside the ground-floor mailboxes of {name}'s current building. Only his name and unit appeared on the front; there was no sender, postal stamp, or tracking number. The building manager opened the handover ledger. \"Someone from Im Sangchul's Sinchon office left it in person. They only asked us to confirm the resident.\"\n\nThe current address {name} had kept outside their contact after cutting ties was written carefully across the envelope. The corner of a rectangular document pressed through the thin paper, but no title showed. The stairs home rose right beside the mailboxes. The relationship he had ended was waiting neither by phone nor at Sangchul's office, but in the storage slot beside the entrance he crossed every day.",
+    "description": "A yellow document envelope waited on the storage rack beside the ground-floor mailboxes of {name}'s current building. Only his name and unit appeared on the front; there was no sender, postal stamp, or tracking number. The building manager opened the handover ledger. \"Someone from Im Sangchul's Sinchon office left it in person. They only asked us to confirm the resident.\"\n\nThe current address {name} had kept outside their contact after cutting ties was written carefully across the envelope. The corner of a rectangular document pressed through the thin paper, but no title showed. The stairs home rose right beside the mailboxes.",
     "choices": [
       {
         "text": "Sign the manager's ledger and take the envelope with its seal intact",

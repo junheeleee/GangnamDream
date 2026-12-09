@@ -10,7 +10,7 @@
       },
       {
         "text": "Put in more and hold",
-        "result_text": "You put in 3 million won more.\nAnother text came the next day.\nOnce you're caught in leverage, it's hard to cut yourself free.\nThat's what addiction is."
+        "result_text": "You put in 3 million won more.\nAnother text came the next day.\nOnce you're caught in leverage, it's hard to cut yourself free."
       }
     ]
   },
@@ -21,7 +21,7 @@
     "choices": [
       {
         "text": "Be honest. \"It was luck.\"",
-        "result_text": "'It was luck. Do the same thing again and I could lose.'\nThe person looked thrown off.\nBut it was true.\nNot packaging one big win as skill — that's how you protect what comes next."
+        "result_text": "'It was luck. Do the same thing again and I could lose.'\nThe person looked thrown off.\nBut it was true."
       },
       {
         "text": "Tell them roughly what you did",
@@ -122,7 +122,7 @@
     "choices": [
       {
         "text": "Write down what happened since then",
-        "result_text": "You wrote what had changed since that day.\nA lot.\nYou need a floor to know which way is up.\nThat was true."
+        "result_text": "You wrote what had changed since that day.\nA lot.\nYou need a floor to know which way is up."
       },
       {
         "text": "Close it. Don't look back.",
@@ -197,7 +197,7 @@
     "choices": [
       {
         "text": "The straight path is right. Keep going.",
-        "result_text": "Slow, but it had accumulated.\nMoney made through speculation was lost through speculation — but this number remained.\nThe orthodox path isn't slow. Speculation's speed was an illusion."
+        "result_text": "Slow, but it had accumulated."
       },
       {
         "text": "Still unsure. There's probably a faster way.",

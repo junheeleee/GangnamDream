@@ -272,7 +272,7 @@
       },
       {
         "text": "Skim it and say 'looks fine'",
-        "result_text": "'Yeah, looks fine I think.' Your sibling asked 'really?' again. The feeling that there was more to look at lingered."
+        "result_text": "'Yeah, looks fine I think.' Your sibling asked 'really?' again."
       },
       {
         "text": "'I'm not sure honestly — maybe get a professional to look'",
@@ -572,7 +572,7 @@
   {
     "id": "rel_family_loan_request",
     "title": "Family Loan Request",
-    "description": "A KakaoTalk from your older sibling. 'Sorry to reach out suddenly, something came up. Can you lend me some money for a month?' The amount is 500,000 won. This isn't the first time they've asked, but repayment has always been vague. Your own account isn't exactly flush either. Family makes it harder, not easier.",
+    "description": "A KakaoTalk from your older sibling. 'Sorry to reach out suddenly, something came up. Can you lend me some money for a month?' The amount is 500,000 won. This isn't the first time they've asked, but repayment has always been vague. Your own account isn't exactly flush either.",
     "choices": [
       {
         "text": "Lend it",
@@ -728,7 +728,7 @@
       },
       {
         "text": "Pretend not to see them and leave",
-        "result_text": "Your mind settled only after you got on the subway. Pretending not to notice is also a choice."
+        "result_text": "Your mind settled only after you got on the subway."
       },
       {
         "text": "Greet them warmly and exchange contact info again",
@@ -888,7 +888,7 @@
       },
       {
         "text": "'Stay healthy.' You stay there with him.",
-        "result_text": "Neither of you spoke.\n\nLater Sangchul said:\n'Not many people sit with me like this.'\n\nThose words stayed a long time."
+        "result_text": "Neither of you spoke.\n\nLater Sangchul said:\n'Not many people sit with me like this.'"
       }
     ]
   },
@@ -925,7 +925,7 @@
     "choices": [
       {
         "text": "Reached out, late as it was",
-        "result_text": "\"Happy birthday. Sorry it's late.\"\nThe reply came the next day.\n\"Thanks.\"\nThat was all."
+        "result_text": "\"Happy birthday. Sorry it's late.\"\nThe reply came the next day.\n\"Thanks.\""
       },
       {
         "text": "Closed the notification",
@@ -955,7 +955,7 @@
       },
       {
         "text": "\"Not really sure these days\"",
-        "result_text": "Jiyeon glanced at him, then picked up her cup.\n\"I see.\"\nThat was all."
+        "result_text": "Jiyeon glanced at him, then picked up her cup.\n\"I see.\""
       },
       {
         "text": "Changed the subject",

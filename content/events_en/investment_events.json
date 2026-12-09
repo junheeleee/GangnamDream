@@ -609,7 +609,7 @@
   {
     "id": "fear_greed_index",
     "title": "Fear & Greed Index: 100",
-    "description": "A red alert appeared on the market analysis section of the investment app.\n\n'Fear & Greed Index: 98 — Extreme Greed'\n\nThey say you should sell when everyone wants to buy.\nBut if you don't buy now, maybe it goes higher.\n\nThe hardest thing in investing isn't numbers — it's emotions.",
+    "description": "A red alert appeared on the market analysis section of the investment app.\n\n'Fear & Greed Index: 98 — Extreme Greed'\n\nThey say you should sell when everyone wants to buy.\nBut if you don't buy now, maybe it goes higher.",
     "choices": [
       {
         "text": "Guard against greed. Realize some gains.",
@@ -772,7 +772,7 @@
       },
       {
         "text": "Thanks — sitting this one out.",
-        "result_text": "\"Right. Not going in is also a judgment call.\"\nSangchul didn't take it personally. That's what makes him different."
+        "result_text": "\"Right. Not going in is also a judgment call.\"\nSangchul didn't take it personally."
       }
     ]
   },

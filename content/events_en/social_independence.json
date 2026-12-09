@@ -124,7 +124,7 @@
       },
       {
         "text": "This should be shared. Friends need to see this.",
-        "result_text": "He posted it in the group chat. \"Calculated wedding costs btw.\"\n\nComments exploded. Half: \"Right, it really costs that much.\" Other half: \"Still gotta do it though.\"\n\nThis is our generation's marriage discourse."
+        "result_text": "He posted it in the group chat.\n\nComments exploded. Half: \"Right, it really costs that much.\" Other half: \"Still gotta do it though.\"\n\nThis is our generation's marriage discourse."
       }
     ]
   },
@@ -195,7 +195,7 @@
   {
     "id": "flex_imported_car",
     "title": "Foreign Car Keys",
-    "description": "A friend I hadn't seen in a while plopped his car keys on the table.\n\nA German logo. Couldn't tell if he placed it to be seen, or out of habit.\n\n\"It's a lease, just a lease. No big deal.\" He said it without being asked.\n\n{name} sipped his coffee and smiled. That 'no big deal' was a big deal.",
+    "description": "A friend I hadn't seen in a while plopped his car keys on the table.\n\nA German logo. Couldn't tell if he placed it to be seen, or out of habit.\n\n\"It's a lease, just a lease. No big deal.\" He said it without being asked.\n\n{name} sipped his coffee and smiled. That 'no big deal'",
     "choices": [
       {
         "text": "Congratulate him sincerely — I have my own pace",
@@ -218,7 +218,7 @@
       },
       {
         "text": "There's no tub at home… so just sleep",
-        "result_text": "350,000 won was a month of food.\n\n{name} washed up in the shared shower, turned on the fan, and lay down.\n\nInstead of a staycation, he looked at his bank balance. Strangely, it was a comfort.\nSpending a different summer from everyone else was also a choice."
+        "result_text": "350,000 won was a month of food.\n\n{name} washed up in the shared shower, turned on the fan, and lay down.\n\nInstead of a staycation, he looked at his bank balance. Strangely, it was a comfort."
       }
     ]
   },
@@ -240,7 +240,7 @@
   {
     "id": "flex_frugal_identity",
     "title": "Not Poor, Just Saving",
-    "description": "A gathering with friends. Everyone ordered pricey snacks and whiskey.\n\n{name} held out with one cheap beer.\n\n\"Why are you such a cheapskate?\" someone said, laughing.\n\nThe old him would've bristled. But today was different.\nHe wasn't poor — he was saving. And now he knew it himself.",
+    "description": "A gathering with friends. Everyone ordered pricey snacks and whiskey.\n\n{name} held out with one cheap beer.\n\n\"Why are you such a cheapskate?\" someone said, laughing.\n\nThe old him would've bristled. But today was different.",
     "choices": [
       {
         "text": "Say it proudly — \"I have a goal\"",

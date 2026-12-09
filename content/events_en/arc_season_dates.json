@@ -17,7 +17,7 @@
       },
       {
         "text": "\"Let's see them together next year too.\"",
-        "result_text": "Daeun's eyes went round, and then she smiled without hiding it.\n\"...That's a promise now. I remember all of these, you know.\"\nCherry blossoms last a week. The promise stayed."
+        "result_text": "Daeun's eyes went round, and then she smiled without hiding it.\n\"...That's a promise now. I remember all of these, you know.\""
       }
     ]
   },
@@ -61,7 +61,7 @@
   {
     "id": "arc_season_sea_daeun_years",
     "title": "Five Years of Not Going",
-    "description": "The train left the tunnel, and rice fields and low roofs began sliding past again. Daeun pressed her thumb against the corner of the folded route map.\n\n\"At first I told myself I'd go next month. Then, next summer.\"\n\"And then?\"\n\"Whenever I got a day off, I thought about the money I'd put off. Rent. My mother's hospital bills. Next month's groceries. The sea kept coming last.\"\n\nHer voice was calm, but the corner of the map had already worn round. For Daeun, five years had not been one great tragedy. They were the sum of small calculations that placed her own turn last every time.",
+    "description": "The train left the tunnel, and rice fields and low roofs began sliding past again. Daeun pressed her thumb against the corner of the folded route map.\n\n\"At first I told myself I'd go next month. Then, next summer.\"\n\"And then?\"\n\"Whenever I got a day off, I thought about the money I'd put off. Rent. My mother's hospital bills. Next month's groceries. The sea kept coming last.\"\n\nHer voice was calm, but the corner of the map had already worn round.",
     "choices": [
       {
         "text": "\"No calculations today. At least until we get there.\"",
@@ -187,7 +187,7 @@
   {
     "id": "arc_season_fireworks_daeun_decision",
     "title": "The First Firework",
-    "description": "When the countdown ended, the first trail of light rose from the middle of the river. The report had not reached them yet. For a moment the whole crowd seemed to draw the same breath.\n\nDaeun looked up, then turned toward {name}. Surprise and laughter shared the same face. The three long seconds from before began again inside that look.\n\nThe light reached the highest point of the night. While everyone else faced the sky, only enough space remained between them not to lose each other.",
+    "description": "When the countdown ended, the first trail of light rose from the middle of the river. The report had not reached them yet. For a moment the whole crowd seemed to draw the same breath.\n\nDaeun looked up, then turned toward {name}. Surprise and laughter shared the same face. The three long seconds from before began again inside that look.\n\nThe light reached the highest point of the night.",
     "choices": [
       {
         "text": "\"You look beautiful.\" — before the three seconds run out.",

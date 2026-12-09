@@ -114,7 +114,7 @@
     "choices": [
       {
         "text": "Listen. There is nothing useful to say.",
-        "result_text": "At the destination, {name} got out.\n'Take care,' the driver said.\n'You too.'\n\n{name} never learned his company or what he used to earn.\nBut one sentence lingered.\n\n'I used to be a division manager.'"
+        "result_text": "At the destination, {name} got out.\n'Take care,' the driver said.\n'You too.'\n\n{name} never learned his company or what he used to earn.\nBut one sentence lingered."
       },
       {
         "text": "Ask: how are things now?",
@@ -238,7 +238,7 @@
       },
       {
         "text": "Take a look. Then put them back.",
-        "result_text": "Put the box in a corner of the new place.\n\nSomeday, these things will come out again.\nWhat will this present moment look like from there?\n\nFor now, just have to live.\nThat was the only thought."
+        "result_text": "Put the box in a corner of the new place.\n\nSomeday, these things will come out again.\nWhat will this present moment look like from there?\n\nFor now, just have to live."
       }
     ]
   },
@@ -1344,7 +1344,7 @@
       },
       {
         "text": "Give up — restricting this much is too stressful.",
-        "result_text": "Decided not to. Frugality that kills morale isn't real frugality. Another way will present itself."
+        "result_text": "Decided not to. Frugality that kills morale isn't real frugality."
       }
     ]
   },
@@ -1570,7 +1570,7 @@
     "choices": [
       {
         "text": "Be honest. Say you're working toward a goal.",
-        "result_text": "A brief awkward silence.\n\nThen one person said 'That's impressive — I don't even have goals like that.' Everyone chimed in. Better than expected.\n\nYou told your story. That was it."
+        "result_text": "A brief awkward silence.\n\nThen one person said 'That's impressive — I don't even have goals like that.' Everyone chimed in. Better than expected.\n\nYou told your story."
       },
       {
         "text": "Say things are going well. Skip the details.",
@@ -1766,7 +1766,7 @@
     "choices": [
       {
         "text": "Put some distance between you and it. No visits for a month.",
-        "result_text": "You made the decision.\n\nNothing grand. Just one month.\n\nOne month was enough to create distance.\nHow hard that would be — you still didn't know."
+        "result_text": "You made the decision.\n\nNothing grand. Just one month.\n\nOne month was enough to create distance."
       },
       {
         "text": "It's still under control. I can stop whenever I want.",
@@ -1826,7 +1826,7 @@
       },
       {
         "text": "Delete the social media app — block the comparison",
-        "result_text": "You pressed the delete confirmation.\nQuiet settled in.\nNot looking at other people's success isn't defeat.\n{name} right now needed focus, not comparison."
+        "result_text": "You pressed the delete confirmation.\nQuiet settled in."
       }
     ]
   },
@@ -1940,7 +1940,7 @@
       },
       {
         "text": "You'll probably never finish it anyway. Don't buy.",
-        "result_text": "Didn't buy. There are already a few courses you've never finished. That's the reality."
+        "result_text": "Didn't buy. There are already a few courses you've never finished."
       }
     ]
   },

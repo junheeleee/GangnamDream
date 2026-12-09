@@ -36,11 +36,11 @@
     "choices": [
       {
         "text": "Build something nobody else has — product comes first  [Tech Founder]",
-        "result_text": "{name} covered the list of names and drafted his first product brief. Before listing features, he rewrote one sentence describing who faced what problem and when. Anything included merely because he could build it was deleted.\n\nBy dawn, one small problem remained on the screen instead of a grand introduction. If the problem was real, technology could become a tool.\n\nHe decided to shrink the idea until he could put it before a first user. The company would begin not with a finished product, but with a question that could be tested."
+        "result_text": "{name} covered the list of names and drafted his first product brief. Before listing features, he rewrote one sentence describing who faced what problem and when. Anything included merely because he could build it was deleted.\n\nBy dawn, one small problem remained on the screen instead of a grand introduction. If the problem was real, technology could become a tool.\n\nHe decided to shrink the idea until he could put it before a first user."
       },
       {
         "text": "Build a place where people gather — the network is the asset  [Social Entrepreneur]",
-        "result_text": "{name} covered the feature list and rearranged the names. Beside each arrow, he wrote what two strangers might offer one another if they met. Six people would be enough for the first gathering.\n\nHis business card carried no grand title, only one line giving people a reason to call. A structure in which one person brought the next would become the product's earliest form.\n\nAs he sent the invitations, read receipts appeared one by one. This business's first asset would not be code, but the trust of people willing to enter the same room."
+        "result_text": "{name} covered the feature list and rearranged the names. Beside each arrow, he wrote what two strangers might offer one another if they met. Six people would be enough for the first gathering.\n\nHis business card carried no grand title, only one line giving people a reason to call. A structure in which one person brought the next would become the product's earliest form.\n\nAs he sent the invitations, read receipts appeared one by one."
       }
     ]
   },
@@ -51,7 +51,7 @@
     "choices": [
       {
         "text": "Accept the recognition — this is my method",
-        "result_text": "The team lead cited {name}'s materials in the next quarter's presentation.\nIt was a quiet way to rise.\nNot flashy — but hard to argue with.\nThat was the nature of the weapon {name} had chosen."
+        "result_text": "The team lead cited {name}'s materials in the next quarter's presentation.\nIt was a quiet way to rise.\nNot flashy — but hard to argue with."
       },
       {
         "text": "But also know that you walked it alone — this loneliness was my choice too",
@@ -81,7 +81,7 @@
     "choices": [
       {
         "text": "Follow the model — trust the numbers, not the feeling",
-        "result_text": "He took the position. Three weeks later the market bounced back.\nHe'd bought when everyone else was selling.\nThe model was right. But he also understood how hard it was to actually pull the trigger knowing that.\nThe quant's real competitor isn't the market — it's yourself."
+        "result_text": "He took the position. Three weeks later the market bounced back.\nHe'd bought when everyone else was selling.\nThe model was right. But he also understood how hard it was to actually pull the trigger knowing that."
       },
       {
         "text": "The model might be wrong this time — hold off for now",

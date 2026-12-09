@@ -36,7 +36,7 @@
     "choices": [
       {
         "text": "The time to quit — isn't after winning",
-        "result_text": "'you'll stop when you win' was a trap. Winning makes you want more.\n\n{name} learned to quit by a set time.\nStopping by the clock, not the result — that was the only rule that worked."
+        "result_text": "'you'll stop when you win' was a trap. Winning makes you want more.\n\n{name} learned to quit by a set time."
       },
       {
         "text": "That dazed time scared me — never again",
@@ -62,7 +62,7 @@
   {
     "id": "callback_casino_accepted_comp_echo",
     "title": "The Offer That Drew Him In",
-    "description": "Setting down the phone at home, {name} remembers being drawn to the casino's earlier room offer. That time, he chose to entertain it.\n\nWhat comes back first is not the room, but his own schedule, pushed behind the word “free.”\n\nWhat does he want to examine in that choice?",
+    "description": "Setting down the phone at home, {name} remembers being drawn to the casino's earlier room offer. That time, he chose to entertain it.\n\nWhat does he want to examine in that choice?",
     "choices": [
       {
         "text": "Before asking if it is free, ask why I want to go",
@@ -100,7 +100,7 @@
       },
       {
         "text": "Use the eye for risk — in business judgment",
-        "result_text": "The gambling sense for risk was, in fact, useful in every decision.\n\n{name} applied that eye to life's judgments, not gambling."
+        "result_text": "The gambling sense for risk was, in fact, useful in every decision."
       }
     ]
   },

@@ -10,7 +10,7 @@
     "choices": [
       {
         "text": "잘 거절했다",
-        "result_text": "크게 빠졌다.\n거절이 맞았다.\n하지만 그때는 정보가 아니라 직감이었다.",
+        "result_text": "크게 빠졌다.\n거절이 맞았다.",
         "effects": {
           "mental": 3,
           "investment_skill": 2
@@ -18,7 +18,7 @@
       },
       {
         "text": "올랐다 내렸다—어떻게 됐는지 확인하다",
-        "result_text": "올랐다가 내렸다.\n거절이 결과적으로 맞았지만—타이밍을 맞춘 게 아니라 참여를 거절한 것이었다.",
+        "result_text": "올랐다가 내렸다.",
         "effects": {
           "mental": 2,
           "investment_skill": 1
