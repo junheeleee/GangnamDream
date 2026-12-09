@@ -117514,18 +117514,6 @@
       "events:arc_y5_sangchul_petition:/title": {
         "source_sha256": "fe108ff72eaee9132a107fe77242fccd00ad60a9d630081bd8960dfd77292a8d",
         "target_sha256": "45ece3fe197a68a28a1a280982af067bdcc16d9a7e755001e92a1056c3fd717a"
-      },
-      "events:arc_y4_bill_night_unattached:/description_if_known/arc_y4_three_promises_protected_deal": {
-        "source_sha256": "ac06c80aa71a2e0dd54a90d87eb2e17f6d4abc30e3e9f33dc65bf8c287ddeda5",
-        "target_sha256": "66a71c725e2f11fd550264fdd42629a96eeec2760d813d60a5c525854f1a4190"
-      },
-      "events:arc_y4_bill_night_unattached:/description_if_known/arc_y4_three_promises_protected_father": {
-        "source_sha256": "896daa817e84fc66f2749a65815f640a0d072c295e3391e271ad878edb0d181a",
-        "target_sha256": "85361c29ce53f04542c8ff6b1c3108d160d960d8fcadf05efcc7edfc1aa1ce0c"
-      },
-      "events:arc_y4_bill_night_unattached:/description_if_known/arc_y4_three_promises_protected_person": {
-        "source_sha256": "18d6d70ab6a7bc5b5d840a074459e66bacb2b697239473209c9f0eaeec497273",
-        "target_sha256": "d1e7626354c4c7af0417ecc491e38298bf62972d0adfae36e07ef31282b1e025"
       }
     },
     "zh-CN": {
@@ -179360,18 +179348,6 @@
       "events:arc_y5_sangchul_petition:/title": {
         "source_sha256": "fe108ff72eaee9132a107fe77242fccd00ad60a9d630081bd8960dfd77292a8d",
         "target_sha256": "a67490da8efebb6ba482bc5c2beac7f595c63a5f6a93de31207af15f8f8693b9"
-      },
-      "events:arc_y4_bill_night_unattached:/description_if_known/arc_y4_three_promises_protected_deal": {
-        "source_sha256": "ac06c80aa71a2e0dd54a90d87eb2e17f6d4abc30e3e9f33dc65bf8c287ddeda5",
-        "target_sha256": "3021ce70f645e08a7a127fdb36f8ca1b40a35ff0ef955aabc118ddb6e8fe3101"
-      },
-      "events:arc_y4_bill_night_unattached:/description_if_known/arc_y4_three_promises_protected_father": {
-        "source_sha256": "896daa817e84fc66f2749a65815f640a0d072c295e3391e271ad878edb0d181a",
-        "target_sha256": "7c034d5c14f99f347c3765748c6027ebb3f6bf63cfca07834e3ea03eed05ad97"
-      },
-      "events:arc_y4_bill_night_unattached:/description_if_known/arc_y4_three_promises_protected_person": {
-        "source_sha256": "18d6d70ab6a7bc5b5d840a074459e66bacb2b697239473209c9f0eaeec497273",
-        "target_sha256": "d6f181392d28033b8df5e60735254d70f137d3c34bbf4ce99b4ca5dd19a80ce6"
       }
     },
     "zh-TW": {
@@ -241206,22 +241182,10 @@
       "events:arc_y5_sangchul_petition:/title": {
         "source_sha256": "fe108ff72eaee9132a107fe77242fccd00ad60a9d630081bd8960dfd77292a8d",
         "target_sha256": "9dea248abbb212fe2678859b3ad67c4a04149d975dd7f0b7d8d96c13aa252684"
-      },
-      "events:arc_y4_bill_night_unattached:/description_if_known/arc_y4_three_promises_protected_deal": {
-        "source_sha256": "ac06c80aa71a2e0dd54a90d87eb2e17f6d4abc30e3e9f33dc65bf8c287ddeda5",
-        "target_sha256": "8b714f70778f775e34cc4d7e515e66f02543c2f623f0b32ff41692a567e4d296"
-      },
-      "events:arc_y4_bill_night_unattached:/description_if_known/arc_y4_three_promises_protected_father": {
-        "source_sha256": "896daa817e84fc66f2749a65815f640a0d072c295e3391e271ad878edb0d181a",
-        "target_sha256": "e6e9368817aceb59c4be2875ca2dda4a0977f037ace4e463d225101382fbc174"
-      },
-      "events:arc_y4_bill_night_unattached:/description_if_known/arc_y4_three_promises_protected_person": {
-        "source_sha256": "18d6d70ab6a7bc5b5d840a074459e66bacb2b697239473209c9f0eaeec497273",
-        "target_sha256": "85c3639ce5877d2eed7a916331a577f79eb0e018cd6dc4ff13751c704261d751"
       }
     }
   },
-  "accepted_sha256": "af18c70912bd2784b4e5d16a8f2a5e8ce25ae69ec6d27ac6b754edd6823b9333",
+  "accepted_sha256": "303200246ed8f3ec6b25d306daf07054788d642a83481be48970c11378004ed8",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {
