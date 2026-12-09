@@ -242,7 +242,7 @@
   {
     "id": "callback_rushed_to_father_moment_father_passed",
     "title": "What Remained After Running There",
-    "description": "The day {name} rushed there after hearing the news, Father was better than expected. On the way home, {name} assumed there would be another visit.\n\nThere will be no next visit now. What remains is the fact that {name} really went that day, alongside the dates that were left blank afterward.",
+    "description": "The day {name} rushed there after hearing the news, Dad was better than expected. On the way home, {name} assumed there would be another visit.\n\nThere will be no next visit now. What remains is the fact that {name} really went that day, alongside the dates that were left blank afterward.",
     "choices": [
       {
         "text": "Admit that no date was set for going more often",

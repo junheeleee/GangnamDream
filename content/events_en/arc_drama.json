@@ -24,8 +24,8 @@
     "description": "Minjun typed \"Han PD Construction\" into the search box. The name Sangchul had steered the conversation away from at the networking dinner.\nHis finger hovered above Enter.\n\nSomeone had asked, \"What about Han PD Construction?\"\nSangchul had changed the subject without a flicker of expression.\n\n1:47 a.m. Minjun pressed Enter. An old local-news PDF appeared. A guarantee scam from nearly a decade ago. Park Sang-jin. And an unnamed real-estate broker, identified only as Mr. Im, who had connected the victims to him.\n\nThe name was redacted. Only a case number remained at the bottom.\n\nMinjun knew the shape of those digits. The paid-in-full certificate he had received after six years of payments carried a number in the same format.\n\nHe zoomed in until the case number filled a whole line. His eyes moved slowly between the digits and the words \"Mr. Im.\"",
     "choices": [
       {
-        "text": "Pull Father's paid-in-full certificate from the drawer",
-        "result_text": "When he unfolded it, he saw the last payment date and the red PAID stamp first.\n\nBelow them: the case number. The first six digits, year, and court code matched the article. The rest had been redacted.\n\nFather's debt and Han PD Construction belonged to the same case. What remained was the identity of Mr. Im."
+        "text": "Pull Dad's paid-in-full certificate from the drawer",
+        "result_text": "When he unfolded it, he saw the last payment date and the red PAID stamp first.\n\nBelow them: the case number. The first six digits, year, and court code matched the article. The rest had been redacted.\n\nDad's debt and Han PD Construction belonged to the same case. What remained was the identity of Mr. Im."
       },
       {
         "text": "Retrace the road Sangchul said he took",
@@ -36,7 +36,7 @@
   {
     "id": "arc_sangchul_deduction_case",
     "title": "The Case Number",
-    "description": "Minjun placed the article and the paid-in-full certificate side by side.\n\nThe case number in the article. The case number on the certificate.\nThe same year, court, and opening digits.\n\nThe article said Park Sang-jin had bundled several people's guarantees and diverted the money. A real-estate broker identified as Mr. Im had introduced him to the victims as someone they could trust.\n\nFather had never told Minjun that part. But the certificate Minjun had spent six years earning pointed to the rest of the story.\n\nMr. Im's full name was still hidden. The article did reveal the old brokerage address.",
+    "description": "Minjun placed the article and the paid-in-full certificate side by side.\n\nThe case number in the article. The case number on the certificate.\nThe same year, court, and opening digits.\n\nThe article said Park Sang-jin had bundled several people's guarantees and diverted the money. A real-estate broker identified as Mr. Im had introduced him to the victims as someone they could trust.\n\nDad had never told Minjun that part. But the certificate Minjun had spent six years earning pointed to the rest of the story.\n\nMr. Im's full name was still hidden. The article did reveal the old brokerage address.",
     "choices": [
       {
         "text": "Match the brokerage address against old registrations",
@@ -47,10 +47,10 @@
   {
     "id": "arc_sangchul_deduction_career",
     "title": "The Road Up",
-    "description": "The old business record preserved Sangchul's full name. Second floor of an aging building in Mapo. Smaller than the office he had now, and closed in the year the Han PD case broke.\n\nSangchul had told Minjun the story on their first day: Chungcheong, manual labor, security work, then learning real estate.\n\nThat part was true. The birth year and opening date matched too.\n\nMinjun returned to the article. The address beside 'Mr. Im, real-estate broker' was partly redacted. What remained said Mapo, the same neighborhood.\n\nOne more match would turn suspicion into a name. Father's paid-in-full certificate carried the case number.",
+    "description": "The old business record preserved Sangchul's full name. Second floor of an aging building in Mapo. Smaller than the office he had now, and closed in the year the Han PD case broke.\n\nSangchul had told Minjun the story on their first day: Chungcheong, manual labor, security work, then learning real estate.\n\nThat part was true. The birth year and opening date matched too.\n\nMinjun returned to the article. The address beside 'Mr. Im, real-estate broker' was partly redacted. What remained said Mapo, the same neighborhood.\n\nOne more match would turn suspicion into a name. Dad's paid-in-full certificate carried the case number.",
     "choices": [
       {
-        "text": "Match it against the case number on Father's certificate",
+        "text": "Match it against the case number on Dad's certificate",
         "result_text": "The article and the certificate matched on the same year, court, and opening digits.\n\nPark Sang-jin. Han PD Construction. A Mapo brokerage. Registered owner: Im Sangchul.\n\nMinjun placed all four lines on one screen. The only choice left was whether to keep searching or stop here."
       }
     ]
@@ -58,7 +58,7 @@
   {
     "id": "arc_sangchul_deduction_decision",
     "title": "The Same Man",
-    "description": "The two records glowed side by side.\n\nThe case number matching Father's paid-in-full certificate.\nThe brokerage address matching the office of the unnamed Mr. Im.\nThe registered owner of that office: Im Sangchul.\n\nIt might not be enough to convict anyone in court. It was enough for a son to know who had been sitting across from him.\n\nThe man who had offered him coffee at the office on their first meeting. The man who had known whose son Minjun was even then.\n\n3:26 a.m. His finger hovered between the next page and the close button.",
+    "description": "The two records glowed side by side.\n\nThe case number matching Dad's paid-in-full certificate.\nThe brokerage address matching the office of the unnamed Mr. Im.\nThe registered owner of that office: Im Sangchul.\n\nIt might not be enough to convict anyone in court. It was enough for a son to know who had been sitting across from him.\n\nThe man who had offered him coffee at the office on their first meeting. The man who had known whose son Minjun was even then.\n\n3:26 a.m. His finger hovered between the next page and the close button.",
     "choices": [
       {
         "text": "Dig deeper — trace Sangchul's old transactions",
@@ -72,7 +72,7 @@
   },
   {
     "id": "arc_father_06_confession",
-    "title": "Father's Secret",
+    "title": "Dad's Secret",
     "description": "After the hospital visit, Dad started calling more often.\nShort calls. How's the weather. Have you eaten.\n\nToday was different.\nHe spoke slowly.\n\"Son, about that debt. It was... Park Sang-jin.\"\n\nHe had never heard that name before.\n\n\"Someone from the Gangnam real estate scene introduced us. A man named Im. He seemed decent at first... He said Park Sang-jin was someone you could trust.\"\n\nHe set down the cup he'd been holding.",
     "description_if_known": {
       "deduced_sangchul_truth": "After the hospital visit, Dad started calling more.\nShort calls. Weather. Have you eaten.\n\nToday was different.\nHe spoke slowly.\n\"Son, that debt. It was Park Sang-jin. A man named Im introduced us.\"\n\nHe already knew.\nHe'd pieced it together alone — in the small hours, from old articles and registry records.\nIm Sangchul.\n\nHearing it from his father's mouth was different.\n\nHe set his cup down slowly.",
@@ -232,7 +232,7 @@
       },
       {
         "text": "\"Pay it back. My father's debt. With your own hands.\"",
-        "result_text": "\"Pay it back. My father's debt. With your own hands.\" {name} said it, clear and even.\nSangchul looked at him a long time. \"...So that's what you want.\"\n\"An apology doesn't fill my father's bankbook.\"\n\nInstead of answering, Sangchul took out a notebook. A few days later, money entered Father's old account. The sum that had vanished back then returned, exact to the number.\nAnd yet even as he confirmed that number, something in {name} stayed unfilled. The debt was paid — but the time Father had lost did not come back."
+        "result_text": "\"Pay it back. My father's debt. With your own hands.\" {name} said it, clear and even.\nSangchul looked at him a long time. \"...So that's what you want.\"\n\"An apology doesn't fill my father's bankbook.\"\n\nInstead of answering, Sangchul took out a notebook. A few days later, money entered Dad's old account. The sum that had vanished back then returned, exact to the number.\nAnd yet even as he confirmed that number, something in {name} stayed unfilled. The debt was paid — but the time Dad had lost did not come back."
       }
     ],
     "description_if_known": {
@@ -245,15 +245,15 @@
   {
     "id": "arc_jaehyuk_mirror",
     "title": "The Same Question",
-    "description": "A message came from Jaehyuk. The chat that had gone silent after the fraud rose to the top of the screen.\n\n\"Minjun. I'm working on an investment deal. Could you co-sign for me, just this once?\"\n\nCo-sign. That word arrived before the rest of the sentence. Father had been ruined by someone's urgent request and a single signature.\n\n{name} understood that he was the one sitting in the requested seat now.",
+    "description": "A message came from Jaehyuk. The chat that had gone silent after the fraud rose to the top of the screen.\n\n\"Minjun. I'm working on an investment deal. Could you co-sign for me, just this once?\"\n\nCo-sign. That word arrived before the rest of the sentence. Dad had been ruined by someone's urgent request and a single signature.\n\n{name} understood that he was the one sitting in the requested seat now.",
     "choices": [
       {
         "text": "Open the chat and ask who needs the guarantee.",
         "result_text": "{name} typed, 'Who is this for?' The moment he sent it, Jaehyuk's typing indicator appeared. The reply came as if he had been waiting."
       },
       {
-        "text": "Set the phone down and remember the day Father signed.",
-        "result_text": "When the screen went dark, {name}'s face appeared in the glass. Behind it, he could almost see the table where Father first told him about the guarantee."
+        "text": "Set the phone down and remember the day Dad signed.",
+        "result_text": "When the screen went dark, {name}'s face appeared in the glass. Behind it, he could almost see the table where Dad first told him about the guarantee."
       }
     ]
   },
@@ -271,7 +271,7 @@
   {
     "id": "arc_jaehyuk_mirror_father",
     "title": "One Signature",
-    "description": "That day at the table, Father had kept rubbing the corner of the paper. \"My friend was desperate. I only lent him my name once.\"\n\nAt twenty-seven, {name} had asked, \"Why couldn't you say no to something like that?\" Father had taken a long time to answer.\n\nThe phone lit again. One more message from Jaehyuk: \"Minjun. You're seeing this, right?\"\n\nThere was almost no difference between the paper then and the screen now. Only the person holding the pen had changed.",
+    "description": "That day at the table, Dad had kept rubbing the corner of the paper. \"My friend was desperate. I only lent him my name once.\"\n\nAt twenty-seven, {name} had asked, \"Why couldn't you say no to something like that?\" Dad had taken a long time to answer.\n\nThe phone lit again. One more message from Jaehyuk: \"Minjun. You're seeing this, right?\"\n\nThere was almost no difference between the paper then and the screen now. Only the person holding the pen had changed.",
     "choices": [
       {
         "text": "Put the memory and the message on the same screen.",
@@ -282,20 +282,20 @@
   {
     "id": "arc_jaehyuk_mirror_decision",
     "title": "The Same Question",
-    "description": "The final page of Jaehyuk's guarantee agreement held an empty signature line.\n\nFather's downfall must have begun with a blank like this: goodwill, fear, and pride compressed into one line that would later be called debt.\n\nThree things remained on the screen: a sentence that refused, a question that kept the conversation alive, and the silence of pretending not to have read it. This time, {name} had to answer.",
+    "description": "The final page of Jaehyuk's guarantee agreement held an empty signature line.\n\nDad's downfall must have begun with a blank like this: goodwill, fear, and pride compressed into one line that would later be called debt.\n\nThree things remained on the screen: a sentence that refused, a question that kept the conversation alive, and the silence of pretending not to have read it. This time, {name} had to answer.",
     "choices": [
       {
         "text": "\"No.\"",
-        "result_text": "\"No.\" {name} sent only that. One more line and he might waver inside it.\nLong after the read receipt appeared, Jaehyuk answered: \"...Okay.\" No anger, no resentment. The word sat at the bottom of the chat for a long time.\n\n{name} laid the phone face down on the table. Father must have had an evening like this, an evening when refusing a friend felt like becoming a bad person. Father signed that evening. {name} turned the phone over."
+        "result_text": "\"No.\" {name} sent only that. One more line and he might waver inside it.\nLong after the read receipt appeared, Jaehyuk answered: \"...Okay.\" No anger, no resentment. The word sat at the bottom of the chat for a long time.\n\n{name} laid the phone face down on the table. Dad must have had an evening like this, an evening when refusing a friend felt like becoming a bad person. Dad signed that evening. {name} turned the phone over."
       },
       {
         "text": "\"What's the amount?\"",
-        "result_text": "\"What's the amount?\" {name} decided to hear him out.\nJaehyuk sent the amount and the terms. Reading them, {name} kept counting the gaps between the sentences. Was something being left out again, or was this one really sound? He never could tell.\n\nIn the end he traced his name across the signature line on the PDF's last page. Becoming someone who could not trust an old friend felt worse.\nBefore the stroke was finished, Father's hand came to mind. That hand must have opened first, just like this. Wanting to believe.",
+        "result_text": "\"What's the amount?\" {name} decided to hear him out.\nJaehyuk sent the amount and the terms. Reading them, {name} kept counting the gaps between the sentences. Was something being left out again, or was this one really sound? He never could tell.\n\nIn the end he traced his name across the signature line on the PDF's last page. Becoming someone who could not trust an old friend felt worse.\nBefore the stroke was finished, Dad's hand came to mind. That hand must have opened first, just like this. Wanting to believe.",
         "foreshadow": "Maybe Jaehyuk wasn’t so wrong. Gangnam needed people like him, he told himself."
       },
       {
         "text": "Close the message as if unread",
-        "result_text": "{name} closed the message as if he had never read it and opened another app.\nHe did not want to get tangled up with Jaehyuk again. Look away this once, and it would pass.\n\nOn the day Father signed, someone must have reached out to him exactly like this: bright, urgent, familiar.\nOver the other app, the messenger icon kept its small red 1. It was neither a refusal nor a yes. {name} never tapped it."
+        "result_text": "{name} closed the message as if he had never read it and opened another app.\nHe did not want to get tangled up with Jaehyuk again. Look away this once, and it would pass.\n\nOn the day Dad signed, someone must have reached out to him exactly like this: bright, urgent, familiar.\nOver the other app, the messenger icon kept its small red 1. It was neither a refusal nor a yes. {name} never tapped it."
       }
     ]
   },
@@ -304,17 +304,17 @@
     "title": "The Call from the Ward",
     "description": "The ward called. His father had taken a sudden turn before dawn, the nurse said. They had kept treating him, but he had died.\n\n{name} asked what time. The nurse repeated it slowly. “Come to the ward when you can.”\n\nThe call ended. As the screen dimmed, a meeting reminder lit it up again.",
     "description_if_moral": {
-      "black": "The ward called.\nThe nurse gave the acute-deterioration time, the treatment window, and the time Father died. A reminder for the deal about to start appeared over the call. The ward number and the calendar alert were rectangles of the same size.\n\nNo train could arrive before the confirmed time. He might still reach the meeting room. The fact that this calculation finished so quickly was another thing Minjun could not erase.",
-      "white": "The ward called.\nThe nurse said Father had suffered an acute deterioration before dawn. The staff had continued treatment, but his father had died. The word father reached {name} before the time of death.\n\n\"Please come to the ward when you are able.\"\n\nNo train could arrive before that time. But where he went from here was still his to choose."
+      "black": "The ward called.\nThe nurse gave the acute-deterioration time, the treatment window, and the time Dad died. A reminder for the deal about to start appeared over the call. The ward number and the calendar alert were rectangles of the same size.\n\nNo train could arrive before the confirmed time. He might still reach the meeting room. The fact that this calculation finished so quickly was another thing Minjun could not erase.",
+      "white": "The ward called.\nThe nurse said Dad had suffered an acute deterioration before dawn. The staff had continued treatment, but his father had died. The word father reached {name} before the time of death.\n\n\"Please come to the ward when you are able.\"\n\nNo train could arrive before that time. But where he went from here was still his to choose."
     },
     "description_if_known": {
-      "called_father_on_ktx": "The ward called.\nThe nurse said Father's condition had worsened sharply before dawn and that he had died.\n\n{name} remembered calling Father on the Seoul-bound KTX out of Changwon. That day, between short breaths, Father had listened to what Minjun said.\n\nHis grip tightened on the phone.",
-      "did_not_call_father_on_ktx": "The ward called.\nThe nurse said Father's condition had worsened sharply before dawn and that he had died.\n\n{name} remembered opening Father's number on the Seoul-bound KTX out of Changwon and not calling. No missed call had come in that day. There had only been a button he did not press.",
-      "father_heard_gangnam_reason": "The ward called.\n\nFather had not survived the acute deterioration before dawn.\n\nThere had been one conversation in which {name} spoke without hiding his life. Father listened and said he hoped things would work out. His father's voice saying he hoped things would work out came back, layered over the nurse's voice on the line.",
-      "father_knew_i_came": "The ward called.\n\nFather had not survived the acute deterioration before dawn.\n\nThe ticket and the medicine-bag photo he had saved in the family album came back to him. That day, instead of saying thank you, Father had put another piece of fish in his bowl.",
-      "father_calls_often": "The ward called.\n\nFather had not survived the acute deterioration before dawn.\n\nAt some point, he had started calling first. \"Hey, Minjun. Doing all right?\" Today, the screen showed not Father's name but the ward's number.",
-      "apologized_for_ignoring": "The ward called.\n\nFather had not survived the acute deterioration before dawn.\n\n{name} remembered the text apologizing to Mother for brushing aside the medication news. \"I treated it too lightly then. I'm sorry.\" After a long pause, Mother had replied, \"I know.\"",
-      "father_debt_felt": "The ward called.\n\nFather had not survived the acute deterioration before dawn. Every time the number grew, he had thought that someday he could pay it back. On the screen, a deal alert sat above the ward's number."
+      "called_father_on_ktx": "The ward called.\nThe nurse said Dad's condition had worsened sharply before dawn and that he had died.\n\n{name} remembered calling Dad on the Seoul-bound KTX out of Changwon. That day, between short breaths, Dad had listened to what Minjun said.\n\nHis grip tightened on the phone.",
+      "did_not_call_father_on_ktx": "The ward called.\nThe nurse said Dad's condition had worsened sharply before dawn and that he had died.\n\n{name} remembered opening Dad's number on the Seoul-bound KTX out of Changwon and not calling. No missed call had come in that day. There had only been a button he did not press.",
+      "father_heard_gangnam_reason": "The ward called.\n\nDad had not survived the acute deterioration before dawn.\n\nThere had been one conversation in which {name} spoke without hiding his life. Dad listened and said he hoped things would work out. His father's voice saying he hoped things would work out came back, layered over the nurse's voice on the line.",
+      "father_knew_i_came": "The ward called.\n\nDad had not survived the acute deterioration before dawn.\n\nThe ticket and the medicine-bag photo he had saved in the family album came back to him. That day, instead of saying thank you, Dad had put another piece of fish in his bowl.",
+      "father_calls_often": "The ward called.\n\nDad had not survived the acute deterioration before dawn.\n\nAt some point, he had started calling first. \"Hey, Minjun. Doing all right?\" Today, the screen showed not Dad's name but the ward's number.",
+      "apologized_for_ignoring": "The ward called.\n\nDad had not survived the acute deterioration before dawn.\n\n{name} remembered the text apologizing to Mother for brushing aside the medication news. \"I treated it too lightly then. I'm sorry.\" After a long pause, Mother had replied, \"I know.\"",
+      "father_debt_felt": "The ward called.\n\nDad had not survived the acute deterioration before dawn. Every time the number grew, he had thought that someday he could pay it back. On the screen, a deal alert sat above the ward's number."
     },
     "choices": [
       {
@@ -403,7 +403,7 @@
   {
     "id": "arc_father_passing_deal_morning",
     "title": "Five Million Won",
-    "description": "After the deal was over, {name} called the ward again from the meeting room. The person across the table put the contract in a bag and left.\n\nThe coordinator repeated the time of death from the earlier call. Father had died before {name} entered this meeting room.\n\nThe asset statement showed his current net worth: {assets}. He compared it with the fee of 5 million won on the settlement sheet. When the coordinator asked his name again, he opened his mouth to answer.",
+    "description": "After the deal was over, {name} called the ward again from the meeting room. The person across the table put the contract in a bag and left.\n\nThe coordinator repeated the time of death from the earlier call. Dad had died before {name} entered this meeting room.\n\nThe asset statement showed his current net worth: {assets}. He compared it with the fee of 5 million won on the settlement sheet. When the coordinator asked his name again, he opened his mouth to answer.",
     "choices": [
       {
         "text": "Check the deposit in the banking app.",
@@ -413,8 +413,8 @@
   },
   {
     "id": "arc_36_father_comes_to_seoul",
-    "title": "Father Comes to Seoul",
-    "description": "A message from Father: he's coming to Seoul.\n\n\"I'm not trying to bother you. Just want to see your face for a bit. This weekend.\"\n\nThat weekend. A critical investment timing — a decision that had to be made within days.\n\n{name} set down the phone.\n\nTime to see Father: if he wanted to make it, he could. The question was whether he wanted to.",
+    "title": "Dad Comes to Seoul",
+    "description": "A message from Dad: he's coming to Seoul.\n\n\"I'm not trying to bother you. Just want to see your face for a bit. This weekend.\"\n\nThat weekend. A critical investment timing — a decision that had to be made within days.\n\n{name} set down the phone.\n\nTime to see Dad: if he wanted to make it, he could. The question was whether he wanted to.",
     "choices": [
       {
         "text": "Make time for a meal with Dad.",
@@ -422,17 +422,17 @@
       },
       {
         "text": "Focus on the investment this weekend. Ask Dad to meet another time.",
-        "result_text": "The investment worked out. Money came in.\n\nFather said \"Alright, let's meet later.\"\n\nThat voice lingered for a moment after the call ended.\n{name} just opened the next chart."
+        "result_text": "The investment worked out. Money came in.\n\nDad said \"Alright, let's meet later.\"\n\nThat voice lingered for a moment after the call ended.\n{name} just opened the next chart."
       },
       {
         "text": "Meet Dad at Seoul Station for just an hour.",
-        "result_text": "Coffee in Seoul Station's waiting area.\nOne hour.\n\nFather said \"You must be busy.\" {name} said \"No, not really.\"\n\nWatched him get on the subway. Wished they'd stayed a little longer."
+        "result_text": "Coffee in Seoul Station's waiting area.\nOne hour.\n\nDad said \"You must be busy.\" {name} said \"No, not really.\"\n\nWatched him get on the subway. Wished they'd stayed a little longer."
       }
     ],
     "description_if_known": {
-      "father_promised_visit": "A message from Father: he's coming to Seoul.\n\n\"I'm not trying to bother you. Just want to see your face for a bit. This weekend.\"\n\nThat weekend. A critical investment timing — a decision that had to be made within days.\n\n{name} set down the phone.\n\nTime to see Father: if he wanted to make it, he could. The question was whether he wanted to.\n\nHe remembered the promise made when he skipped the holiday — next time, he'd go down.\nBefore that \"next time\" ever came, his father came up first.",
-      "visited_father_going_soon": "A message from Father: he's coming to Seoul.\n\n\"I'm not trying to bother you. Just want to see your face for a bit. This weekend.\"\n\nThat weekend. A critical investment timing — a decision that had to be made within days.\n\n{name} set down the phone.\n\nTime to see Father: if he wanted to make it, he could. The question was whether he wanted to.\n\nOnce, he had gone down to Changwon unannounced.\nThis time it was his father coming up unannounced. It took years for the direction to reverse.",
-      "family_gave_money": "A message from Father: he's coming to Seoul.\n\n\"I'm not trying to bother you. Just want to see your face for a bit. This weekend.\"\n\nThat weekend. A critical investment timing — a decision that had to be made within days.\n\n{name} set down the phone.\n\nTime to see Father: if he wanted to make it, he could. The question was whether he wanted to.\n\nOnce, he'd slid grocery money onto the hometown table before leaving.\nNow his father is coming up, fully intending to pay for dinner in Seoul.\nThe direction of giving kept switching."
+      "father_promised_visit": "A message from Dad: he's coming to Seoul.\n\n\"I'm not trying to bother you. Just want to see your face for a bit. This weekend.\"\n\nThat weekend. A critical investment timing — a decision that had to be made within days.\n\n{name} set down the phone.\n\nTime to see Dad: if he wanted to make it, he could. The question was whether he wanted to.\n\nHe remembered the promise made when he skipped the holiday — next time, he'd go down.\nBefore that \"next time\" ever came, his father came up first.",
+      "visited_father_going_soon": "A message from Dad: he's coming to Seoul.\n\n\"I'm not trying to bother you. Just want to see your face for a bit. This weekend.\"\n\nThat weekend. A critical investment timing — a decision that had to be made within days.\n\n{name} set down the phone.\n\nTime to see Dad: if he wanted to make it, he could. The question was whether he wanted to.\n\nOnce, he had gone down to Changwon unannounced.\nThis time it was his father coming up unannounced. It took years for the direction to reverse.",
+      "family_gave_money": "A message from Dad: he's coming to Seoul.\n\n\"I'm not trying to bother you. Just want to see your face for a bit. This weekend.\"\n\nThat weekend. A critical investment timing — a decision that had to be made within days.\n\n{name} set down the phone.\n\nTime to see Dad: if he wanted to make it, he could. The question was whether he wanted to.\n\nOnce, he'd slid grocery money onto the hometown table before leaving.\nNow his father is coming up, fully intending to pay for dinner in Seoul.\nThe direction of giving kept switching."
     }
   },
   {
@@ -445,7 +445,7 @@
         "result_text": "He turned off the light.\n\nThe net amount he'd seen today was {assets}. He hadn't said it out loud yet.\n\nHe set the phone face down and lay back.\nEven with his eyes shut, he could still see the number from the screen."
       },
       {
-        "text": "Call Father and tell him the number",
+        "text": "Call Dad and tell him the number",
         "result_text": "{name} called Dad. His first words, as always, were “Have you eaten?” They talked about the weather for a while before {name} said the net amount he'd seen today was {assets}.\n\nDad went quiet for a moment. “You've worked hard. Make sure you eat, though.” It was a brief word of congratulations, and all the more like him for it.\n\nAfter hanging up, he still held the phone. Dad telling him to eat stayed with him longer than the number he'd just said out loud."
       },
       {
@@ -464,7 +464,7 @@
         "result_text": "He turned off the light.\n\nThe net amount he'd seen today was {assets}. He hadn't said it out loud yet.\n\nHe set the phone face down and lay back.\nEven with his eyes shut, he could still see the number from the screen."
       },
       {
-        "text": "Imagine telling Father about the number",
+        "text": "Imagine telling Dad about the number",
         "result_text": "His first words would probably have been “Have you eaten?” Thinking of that put the number out of mind for a moment. They might have ended up talking only about the weather.\n\n{name} looked at the saved contact and opened Dad's photograph. While he looked at it, he thought to himself how he'd tell Dad about the net assets he'd seen today: {assets}.\n\nHe closed the photograph and put the phone down. He hadn't made a call."
       },
       {
@@ -476,10 +476,10 @@
   {
     "id": "arc_why_gangnam_real_father_passed",
     "title": "Why Gangnam",
-    "description": "Eleven at night.\n\nHe studied the number on the assets screen.\n{name} stood alone where he could see the lights in the direction of Gangnam.\n\nSomeone asked.\nIt might have been the memory of Father's voice, Hyunsu, or simply a voice carried from somewhere else.\n\n\"Why was it Gangnam in the first place?\"\n\nHaving come this far, {name} had an answer different from the one he would have given at the start.",
+    "description": "Eleven at night.\n\nHe studied the number on the assets screen.\n{name} stood alone where he could see the lights in the direction of Gangnam.\n\nSomeone asked.\nIt might have been the memory of Dad's voice, Hyunsu, or simply a voice carried from somewhere else.\n\n\"Why was it Gangnam in the first place?\"\n\nHaving come this far, {name} had an answer different from the one he would have given at the start.",
     "description_if_moral": {
-      "black": "Eleven at night.\n\nHe studied the number on the assets screen. Before looking toward Gangnam's lights, {name} reopened the assets screen. The number had not changed. He refreshed it once more.\n\nSomeone asked. It might have been the memory of Father's voice, Hyunsu, or simply a voice carried from somewhere else.\n\n\"Why was it Gangnam in the first place?\"\n\nThe next target came before the answer. What had changed since the start was less the reason than the speed of his calculation.",
-      "white": "Eleven at night.\n\nHe studied the number on the assets screen. {name} stood alone where he could see the lights in the direction of Gangnam. Below them were people waiting for the last bus and shops whose owners had not yet gone home.\n\nSomeone asked. It might have been the memory of Father's voice, Hyunsu, or simply a voice carried from somewhere else. Every voice had a face.\n\n\"Why was it Gangnam in the first place?\"\n\nFor the first time, the answer arrived with names instead of a number."
+      "black": "Eleven at night.\n\nHe studied the number on the assets screen. Before looking toward Gangnam's lights, {name} reopened the assets screen. The number had not changed. He refreshed it once more.\n\nSomeone asked. It might have been the memory of Dad's voice, Hyunsu, or simply a voice carried from somewhere else.\n\n\"Why was it Gangnam in the first place?\"\n\nThe next target came before the answer. What had changed since the start was less the reason than the speed of his calculation.",
+      "white": "Eleven at night.\n\nHe studied the number on the assets screen. {name} stood alone where he could see the lights in the direction of Gangnam. Below them were people waiting for the last bus and shops whose owners had not yet gone home.\n\nSomeone asked. It might have been the memory of Dad's voice, Hyunsu, or simply a voice carried from somewhere else. Every voice had a face.\n\n\"Why was it Gangnam in the first place?\"\n\nFor the first time, the answer arrived with names instead of a number."
     },
     "choices": [
       {
@@ -490,7 +490,7 @@
       {
         "text": "\"I think I wanted to answer Father's debt in my own way.\"",
         "text_if_moral": {"black": "\"To replace what Father lost with a number of my own.\"", "white": "\"I think I wanted to answer Father's debt in my own way.\""},
-        "result_text": "His throat loosened a little when he said it to himself.\n\nHe had not meant to repay it with money. What Father had lost before the world, he had wanted to answer by standing before the world again. Now there was no one left to hear it.\n\n{name} found 'Father' in his contacts and opened it, then drew his finger back from the call button. The lights of Gangnam stayed as they were."
+        "result_text": "His throat loosened a little when he said it to himself.\n\nHe had not meant to repay it with money. What Dad had lost before the world, he had wanted to answer by standing before the world again. Now there was no one left to hear it.\n\n{name} found 'Father' in his contacts and opened it, then drew his finger back from the call button. The lights of Gangnam stayed as they were."
       },
       {
         "text": "\"I thought Gangnam would make things different. Now I'm not sure.\"",
@@ -499,7 +499,7 @@
       }
     ],
     "description_if_known": {
-      "motive_clarified": "Eleven at night.\n\nHe studied the number on the assets screen. {name} stood alone where he could see the lights in the direction of Gangnam.\n\nSomeone asked. It might have been the memory of Father's voice, Hyunsu, or simply a voice carried from somewhere else.\n\n\"Why was it Gangnam in the first place?\"\n\nHaving come this far, {name} had an answer different from the one he would have given at the start.\n\nHe had asked himself this question once before. On a day when pride and purpose had blurred, he had sorted through his reasons. So this time, the answer came at once."
+      "motive_clarified": "Eleven at night.\n\nHe studied the number on the assets screen. {name} stood alone where he could see the lights in the direction of Gangnam.\n\nSomeone asked. It might have been the memory of Dad's voice, Hyunsu, or simply a voice carried from somewhere else.\n\n\"Why was it Gangnam in the first place?\"\n\nHaving come this far, {name} had an answer different from the one he would have given at the start.\n\nHe had asked himself this question once before. On a day when pride and purpose had blurred, he had sorted through his reasons. So this time, the answer came at once."
     }
   },
   {
@@ -528,7 +528,7 @@
         "result_text": "{name} wrote in the conversation with Minseo.\n\n\"I still remember the answer I gave you then. I won't keep putting off your next question by saying I have to get a home first.\"\n\nHe pressed send, and a small timestamp appeared beside the bubble. {name} watched it until the screen went dark."
       },
       {
-        "text": "Leave the empty-chair action and what he erased today on Father's envelope",
+        "text": "Leave the empty-chair action and what he erased today on Dad's envelope",
         "result_text": "On the outside of his father's envelope, {name} wrote once more what he had done in front of the empty chair. Beneath it, he wrote the name of what he had erased today.\n\n\"I won't write that I have a home. I won't grab back what I erased, and I won't call what I kept something I've already achieved.\"\n\nHe wrote today's date and turned the envelope over. The pen marks stood out through the back and caught on his fingertips."
       },
       {
@@ -600,12 +600,12 @@
         "result_text": "That answer came first.\nTo someone, or perhaps to nothing at all, he had wanted to say, 'I wasn't wrong.'\n\n{name} woke the assets screen again. The number had not changed. He tried to picture the face he wanted to show it to, but the faces had not yet narrowed to one."
       },
       {
-        "text": "Call Father and say, \"I wanted to answer that debt in my own way.\"",
+        "text": "Call Dad and say, \"I wanted to answer that debt in my own way.\"",
         "text_if_moral": {
-          "black": "Call Father and say, \"I wanted to replace what you lost with a number of my own.\"",
-          "white": "Call Father and say, \"I wanted to answer that debt in my own way.\""
+          "black": "Call Dad and say, \"I wanted to replace what you lost with a number of my own.\"",
+          "white": "Call Dad and say, \"I wanted to answer that debt in my own way.\""
         },
-        "result_text": "{name} called Father. At first he could mention neither Gangnam's lights nor the account balance, only the weather. Then he steadied his breath. \"I didn't mean I could repay your debt with money. I wanted to stand up again in my own way.\"\n\nOn the other end, the TV went quieter. Father said nothing for a long while, then answered low. \"All right. If you're living without hiding, that's enough. I hope it works out.\"\n\n{name} stood looking toward the lights of Gangnam until the call-ended screen went dark."
+        "result_text": "{name} called Dad. At first he could mention neither Gangnam's lights nor the account balance, only the weather. Then he steadied his breath. \"I didn't mean I could repay your debt with money. I wanted to stand up again in my own way.\"\n\nOn the other end, the TV went quieter. Dad said nothing for a long while, then answered low. \"All right. If you're living without hiding, that's enough. I hope it works out.\"\n\n{name} stood looking toward the lights of Gangnam until the call-ended screen went dark."
       },
       {
         "text": "\"I thought Gangnam would make things different. Now I'm not sure.\"",
@@ -623,37 +623,37 @@
   {
     "id": "arc_father_call_on_ktx",
     "title": "Eleven Minutes Ago",
-    "description": "The Seoul-bound KTX had pulled out of Changwon Jungang Station eleven minutes ago.\n{name} was returning from an errand in South Gyeongsang that might, eventually, turn into money. The hospital where Father had been admitted again was a fifteen-minute taxi ride from the station. {name} had paused on the platform, then taken his assigned seat for Seoul.\n\nThe phone on the tray table shifted a little whenever the train curved. On its screen was a call-log screenshot he had saved years ago.\nFather. Twenty-three seconds.\n\n\"You doing all right?\" \"Yeah.\" \"Okay. Hang up, then.\"\nSince moving to Seoul, every call between father and son could be cleared with a few strokes of a thumb. Who had hung up first had blurred. The number had not.\n\nAs the train neared a tunnel, {name}'s reflection deepened in the glass. His finger stopped between the screenshot and Father's contact.",
+    "description": "The Seoul-bound KTX had pulled out of Changwon Jungang Station eleven minutes ago.\n{name} was returning from an errand in South Gyeongsang that might, eventually, turn into money. The hospital where Dad had been admitted again was a fifteen-minute taxi ride from the station. {name} had paused on the platform, then taken his assigned seat for Seoul.\n\nThe phone on the tray table shifted a little whenever the train curved. On its screen was a call-log screenshot he had saved years ago.\nDad. Twenty-three seconds.\n\n\"You doing all right?\" \"Yeah.\" \"Okay. Hang up, then.\"\nSince moving to Seoul, every call between father and son could be cleared with a few strokes of a thumb. Who had hung up first had blurred. The number had not.\n\nAs the train neared a tunnel, {name}'s reflection deepened in the glass. His finger stopped between the screenshot and Father's contact.",
     "choices": [
       {
         "text": "Open the saved twenty-three-second screenshot",
-        "result_text": "{name} enlarged the screenshot. Beneath the contact name were only the time of the call and the number twenty-three.\n\nRubbing a thumb across the glass brought back none of the words he had failed to say. Instead, the goshiwon ceiling returned, along with Father's breath arriving one beat late through the phone."
+        "result_text": "{name} enlarged the screenshot. Beneath the contact name were only the time of the call and the number twenty-three.\n\nRubbing a thumb across the glass brought back none of the words he had failed to say. Instead, the goshiwon ceiling returned, along with Dad's breath arriving one beat late through the phone."
       },
       {
-        "text": "Close it and find Father's contact",
-        "result_text": "He closed the photo app and opened his contacts. Father was only a few swipes down.\n\nIt had taken eleven minutes to get from Changwon Jungang Station to this seat. It took less than a second to find the name again."
+        "text": "Close it and find Dad's contact",
+        "result_text": "He closed the photo app and opened his contacts. Dad was only a few swipes down.\n\nIt had taken eleven minutes to get from Changwon Jungang Station to this seat. It took less than a second to find the name again."
       }
     ]
   },
   {
     "id": "arc_father_call_on_ktx_memory",
     "title": "Twenty-Three Seconds",
-    "description": "The goshiwon ceiling from that night returned. The lights had been off; only the phone had lit his face. Father was at home in Changwon. {name} was in a one-pyeong room in Seoul.\n\n\"You doing all right?\"\n\"Yeah.\"\n\"You eating?\"\n\"I am.\"\n\nA television murmured somewhere behind Father's voice. While Father searched for something more to say, {name} had watched the end-call button. As if having no achievement to report meant having nothing to ask.\n\n\"Okay. Hang up, then.\"\n\nTwenty-three seconds was short. The last silence had been strangely long.",
+    "description": "The goshiwon ceiling from that night returned. The lights had been off; only the phone had lit his face. Dad was at home in Changwon. {name} was in a one-pyeong room in Seoul.\n\n\"You doing all right?\"\n\"Yeah.\"\n\"You eating?\"\n\"I am.\"\n\nA television murmured somewhere behind Dad's voice. While Dad searched for something more to say, {name} had watched the end-call button. As if having no achievement to report meant having nothing to ask.\n\n\"Okay. Hang up, then.\"\n\nTwenty-three seconds was short. The last silence had been strangely long.",
     "choices": [
       {
         "text": "Leave the memory and face the number now",
-        "result_text": "The train announcement stripped away the goshiwon ceiling. The KTX seat and {name}'s face returned in the window.\n\nFather's contact was still open. So was the call button beneath his name."
+        "result_text": "The train announcement stripped away the goshiwon ceiling. The KTX seat and {name}'s face returned in the window.\n\nDad's contact was still open. So was the call button beneath his name."
       }
     ]
   },
   {
     "id": "arc_father_call_on_ktx_number",
     "title": "Call",
-    "description": "Father's name sat at the center of the contact screen. Beneath it, the green call button trembled with the train.\n\n{name} tried the first words silently. \"Dad, it's me.\" Obvious words, yet no second sentence came. He wanted to ask if Dad had slept much since he was readmitted. Then how would {name} tell him he'd boarded the train to Seoul at Changwon Jungang without stopping by the hospital? What had he done in Seoul that was so important, anyway? Starting anywhere felt like avoiding everything else.\n\nThe train entered a tunnel. Hand, face, and call button appeared together in the black window. Saying he would think again after reaching Seoul was not yet a promise made to anyone. Whether to call was an action he could choose only here.",
+    "description": "Dad's name sat at the center of the contact screen. Beneath it, the green call button trembled with the train.\n\n{name} tried the first words silently. \"Dad, it's me.\" Obvious words, yet no second sentence came. He wanted to ask if Dad had slept much since he was readmitted. Then how would {name} tell him he'd boarded the train to Seoul at Changwon Jungang without stopping by the hospital? What had he done in Seoul that was so important, anyway? Starting anywhere felt like avoiding everything else.\n\nThe train entered a tunnel. Hand, face, and call button appeared together in the black window. Saying he would think again after reaching Seoul was not yet a promise made to anyone. Whether to call was an action he could choose only here.",
     "choices": [
       {
         "text": "Call him",
-        "result_text": "{name} pressed the number.\n\nIt rang twice. Between the vibration of wheels crossing rail joints came a short breath.\n\n\"Yeah. You on the train?\"\n\nFather had answered. The call timer began again at one second. The fact of the connection and everything still unsaid remained on the same screen."
+        "result_text": "{name} pressed the number.\n\nIt rang twice. Between the vibration of wheels crossing rail joints came a short breath.\n\n\"Yeah. You on the train?\"\n\nDad had answered. The call timer began again at one second. The fact of the connection and everything still unsaid remained on the same screen."
       },
       {
         "text": "Do not call",
@@ -664,7 +664,7 @@
   {
     "id": "arc_y3_truth_unproven",
     "title": "Leaving the Name Blank",
-    "description": "At 6:38 Wednesday evening, {name} opened Father's old guarantee PDF beside Jaehyuk's application and the search result for Han PD Construction. The signature boxes looked alike; the Mapo dates and addresses were close. But the article identified the introducer only as Mr. Im, and the court and bank fields he had tried to verify still held no full name.\n\nSangchul's old office had been nearby. Nearby was not proof. One extra letter would turn inference into accusation.\n\nSangchul's chat was still empty. Seven tomorrow evening was open on the calendar. {name}'s task was not to name a culprit. It was to state, once, what he had verified, what remained blank, and when he would ask in person.",
+    "description": "At 6:38 Wednesday evening, {name} opened Dad's old guarantee PDF beside Jaehyuk's application and the search result for Han PD Construction. The signature boxes looked alike; the Mapo dates and addresses were close. But the article identified the introducer only as Mr. Im, and the court and bank fields he had tried to verify still held no full name.\n\nSangchul's old office had been nearby. Nearby was not proof. One extra letter would turn inference into accusation.\n\nSangchul's chat was still empty. Seven tomorrow evening was open on the calendar. {name}'s task was not to name a culprit. It was to state, once, what he had verified, what remained blank, and when he would ask in person.",
     "choices": [
       {
         "text": "Send verified facts and blanks separately, then give him the seven o'clock meeting time",
@@ -683,19 +683,19 @@
   {
     "id": "arc_y4_father_call_answered_on_ktx",
     "title": "Twenty-Three Seconds Toward Seoul",
-    "description": "The Seoul-bound KTX had emerged from its first tunnel after leaving Changwon Jungang Station. The water bottle on the tray trembled at every rail joint. Father's call had been connected for twenty-three seconds.\n\n\"You on the train?\"\n\"Yes. I'm heading up to Seoul.\"\n\nA carriage announcement filled the pause. From Father's end came cloth shifting and a short breath. The hospital was a fifteen-minute taxi ride from the station. {name} had taken the train to Seoul instead.\n\n\"Say it if you have something to say,\" Father said. \"I'm listening.\" The call kept running, but {name} could give only one thing the whole of his attention.",
+    "description": "The Seoul-bound KTX had emerged from its first tunnel after leaving Changwon Jungang Station. The water bottle on the tray trembled at every rail joint. Dad's call had been connected for twenty-three seconds.\n\n\"You on the train?\"\n\"Yes. I'm heading up to Seoul.\"\n\nA carriage announcement filled the pause. From Dad's end came cloth shifting and a short breath. The hospital was a fifteen-minute taxi ride from the station. {name} had taken the train to Seoul instead.\n\n\"Say it if you have something to say,\" Dad said. \"I'm listening.\" The call kept running, but {name} could give only one thing the whole of his attention.",
     "choices": [
       {
-        "text": "Ask how Father's body feels now, and do not interrupt before the answer ends",
-        "result_text": "\"What hurts most right now?\"\n\nFather did not answer at once. As the next tunnel came into view, he said, \"A little short of breath today.\" {name} did not say it was fine or tell him what to do.\n\nListening to one answer left no room for the explanation {name} had prepared. In return, he heard exactly where Father's breathing shortened."
+        "text": "Ask how Dad's body feels now, and do not interrupt before the answer ends",
+        "result_text": "\"What hurts most right now?\"\n\nDad did not answer at once. As the next tunnel came into view, he said, \"A little short of breath today.\" {name} did not say it was fine or tell him what to do.\n\nListening to one answer left no room for the explanation {name} had prepared. In return, he heard exactly where Dad's breathing shortened."
       },
       {
         "text": "Tell Dad he took the train to Seoul without visiting him",
-        "result_text": "\"I knew how close the hospital was to the station, Dad. I got on the train to Seoul without coming to see you.\"\n\nSomething rang softly against Father's bed rail. After a long pause, he said only, \"All right.\" Forgiveness or acknowledgment—{name} could not tell.\n\n{name} did not explain how important the errand in South Gyeongsang had been. The Seoul arrival time did not change, but the face he could have saved until then was already gone."
+        "result_text": "\"I knew how close the hospital was to the station, Dad. I got on the train to Seoul without coming to see you.\"\n\nSomething rang softly against Dad's bed rail. After a long pause, he said only, \"All right.\" Forgiveness or acknowledgment—{name} could not tell.\n\n{name} did not explain how important the errand in South Gyeongsang had been. The Seoul arrival time did not change, but the face he could have saved until then was already gone."
       },
       {
         "text": "Give the Seoul arrival time to the exact minute and do not hide where he is",
-        "result_text": "\"I arrive at Seoul Station at 8:12. Right now I'm moving farther from Changwon.\"\n\nFather repeated, \"Eight twelve,\" slowly. A number describing the present route, not a feeling, became the clearest thing on the call screen.\n\n{name} left Father's condition and the hospital visit unspoken. He did not hide where he was going. That precision did not reduce the distance created by not being there."
+        "result_text": "\"I arrive at Seoul Station at 8:12. Right now I'm moving farther from Changwon.\"\n\nDad repeated, \"Eight twelve,\" slowly. A number describing the present route, not a feeling, became the clearest thing on the call screen.\n\n{name} left Dad's condition and the hospital visit unspoken. He did not hide where he was going. That precision did not reduce the distance created by not being there."
       }
     ]
   },
@@ -705,16 +705,16 @@
     "description": "The Seoul-bound KTX came out of a tunnel beyond Changwon Jungang Station. {name} still had his phone in his hand. He checked his call log. No call out just now. No missed call from Dad, either.\n\nDaylight washed his reflection off the glass. I can call when I get to Seoul. He mouthed the words.\n\nHis thumb found Dad’s name again. He opened his hand without tapping it.",
     "choices": [
       {
-        "text": "Save Father's contact screen and the Seoul-bound train number at the same time",
-        "result_text": "{name} saved Father's contact and the Seoul-bound train number in sequence, giving both the same time. Today's call log held no outgoing call."
+        "text": "Save Dad's contact screen and the Seoul-bound train number at the same time",
+        "result_text": "{name} saved Dad's contact and the Seoul-bound train number in sequence, giving both the same time. Today's call log held no outgoing call."
       },
       {
         "text": "Write only the Changwon departure time and the fact that he did not call",
         "result_text": "{name} wrote, \"After leaving Changwon Jungang Station, I opened Father's number and did not press call.\" He added neither reason nor forecast.\n\nThe sentence was short. The hospital's fifteen-minute taxi distance and the Seoul arrival time remained outside the note. Those blanks did not turn the choice into a better story."
       },
       {
-        "text": "Finish the line to Father, but do not send it",
-        "result_text": "{name} completed the line: \"Dad, I'm on a train from Changwon to Seoul. I opened your number and did not call.\" He added the time, then kept the send window closed.\n\nThe sentence was complete but did not reach Father. The original remained, preventing him from later claiming that he had sent it."
+        "text": "Finish the line to Dad, but do not send it",
+        "result_text": "{name} completed the line: \"Dad, I'm on a train from Changwon to Seoul. I opened your number and did not call.\" He added the time, then kept the send window closed.\n\nThe sentence was complete but did not reach Dad. The original remained, preventing him from later claiming that he had sent it."
       },
       {
         "text": "Look out the window",
@@ -745,7 +745,7 @@
         "result_text": "{name} paid for the 7:02 train to Changwon. To the person handling the plans he had to cancel, he sent only a text saying he couldn't make it. He didn't explain at length.\n\nHe replied to the ward with the train number and his expected arrival. A short reply came back: received. In the taxi to the station, {name} held the grab handle tight."
       },
       {
-        "text": "Call the ward now and ask whether he can be connected to Father",
+        "text": "Call the ward now and ask whether he can be connected to Dad",
         "result_text": "{name} dialed the ward number from the text. The nurse checked the patient's name and asked how he was related, then said she would carry the receiver over. When the sound of cart wheels and curtain rings died down, he heard his father take a short breath.\n\n{name} listened, unable to say a word. The oxygen machine hissed at regular intervals on the other end."
       },
       {
@@ -757,19 +757,19 @@
   {
     "id": "arc_y4_father_final_contact_present",
     "title": "Counting the Same Breath",
-    "description": "The hospital window was open the width of a palm. Late rain and antiseptic met above the bed. {name} had actually reached the room and pulled up a chair. Tape marks crossed Father's hand, and the fingers outside the blanket looked thinner than they had when he worked at the factory.\n\n\"You came.\"\n\"Yes.\"\n\nFather asked nothing else. Arriving did not erase the time before it or decide what came next. Beside the bed were only a hand whose permission could still be asked, one sentence left unsaid when they spoke of the guarantee, and breathing that would not keep a schedule.\n\n{name} sat at the edge of the chair, close enough for Father to notice whatever he chose.",
+    "description": "The hospital window was open the width of a palm. Late rain and antiseptic met above the bed. {name} had actually reached the room and pulled up a chair. Tape marks crossed Dad's hand, and the fingers outside the blanket looked thinner than they had when he worked at the factory.\n\n\"You came.\"\n\"Yes.\"\n\nDad asked nothing else. Arriving did not erase the time before it or decide what came next. Beside the bed were only a hand whose permission could still be asked, one sentence left unsaid when they spoke of the guarantee, and breathing that would not keep a schedule.\n\n{name} sat at the edge of the chair, close enough for Dad to notice whatever he chose.",
     "choices": [
       {
-        "text": "Ask Father for permission before holding his hand",
-        "result_text": "\"Can I hold your hand?\"\n\nFather opened his eyes, looked once at {name}, and turned his hand slightly. {name} rested his palm on only the space offered. He did not call it cold or tighten his grip.\n\nThe prepared sentence went unsaid while he asked permission. Instead, Father did not pull his fingers away."
+        "text": "Ask Dad for permission before holding his hand",
+        "result_text": "\"Can I hold your hand?\"\n\nDad opened his eyes, looked once at {name}, and turned his hand slightly. {name} rested his palm on only the space offered. He did not call it cold or tighten his grip.\n\nThe prepared sentence went unsaid while he asked permission. Instead, Dad did not pull his fingers away."
       },
       {
-        "text": "Say the one honest sentence he withheld when Father signed the guarantee",
-        "result_text": "\"When you signed the guarantee, I knew something was wrong and pretended I didn't.\"\n\nFather's gaze lowered slowly from the ceiling. \"Don't come now and say you'll settle it all with money.\"\n\nThat sentence closed the path to ending this as a number. {name} could not continue his explanation. He had to receive Father's answer without revising it."
+        "text": "Say the one honest sentence he withheld when Dad signed the guarantee",
+        "result_text": "\"When you signed the guarantee, I knew something was wrong and pretended I didn't.\"\n\nDad's gaze lowered slowly from the ceiling. \"Don't come now and say you'll settle it all with money.\"\n\nThat sentence closed the path to ending this as a number. {name} could not continue his explanation. He had to receive Dad's answer without revising it."
       },
       {
-        "text": "Add no words and count Father's breaths with him",
-        "result_text": "{name} folded his fingers over his knee. One, two, three. The seventh breath came late; the eighth ran long.\n\n\"What are you counting?\"\n\"I'm just here.\"\n\nHe did not explain. His questions and the guarantee remained untouched, but for those few minutes he did not force Father's breathing to match his schedule."
+        "text": "Add no words and count Dad's breaths with him",
+        "result_text": "{name} folded his fingers over his knee. One, two, three. The seventh breath came late; the eighth ran long.\n\n\"What are you counting?\"\n\"I'm just here.\"\n\nHe did not explain. His questions and the guarantee remained untouched, but for those few minutes he did not force Dad's breathing to match his schedule."
       }
     ]
   },
@@ -780,7 +780,7 @@
     "choices": [
       {
         "text": "Admit that he decided alone whether to make or postpone the hospital visit",
-        "result_text": "\"I decided alone whether to go to the hospital or postpone it. I didn't ask you.\"\n\nFather did not answer immediately. Only after the cart wheels receded did he say, \"Yes. You did.\"\n\nThey stayed on the line. {name} didn't try to brush it off by saying he'd been busy."
+        "result_text": "\"I decided alone whether to go to the hospital or postpone it. I didn't ask you.\"\n\nDad did not answer immediately. Only after the cart wheels receded did he say, \"Yes. You did.\"\n\nThey stayed on the line. {name} didn't try to brush it off by saying he'd been busy."
       },
       {
         "text": "State plainly that he cannot reach Changwon today",
@@ -788,7 +788,7 @@
       },
       {
         "text": "Listen to Dad without making excuses",
-        "result_text": "{name} said only, \"Go ahead.\"\n\nAfter taking two breaths, Father said, \"Don't hang up today. Stay a while.\"\n\n{name} asked nothing more. The timer on the screen kept counting. He didn't say what he'd been ready to say."
+        "result_text": "{name} said only, \"Go ahead.\"\n\nAfter taking two breaths, Dad said, \"Don't hang up today. Stay a while.\"\n\n{name} asked nothing more. The timer on the screen kept counting. He didn't say what he'd been ready to say."
       }
     ]
   },
@@ -803,11 +803,11 @@
       },
       {
         "text": "Record only the ward's confirmed sentence inside quotation marks",
-        "result_text": "\"The patient is not available for calls at present.\"\n\n{name} copied the message through its final period. He wrote neither critical nor fine.\n\nHe invented no outcome beyond what was known, but Father's voice was replaced by an institution's sentence. On the page, a person narrowed into one status line."
+        "result_text": "\"The patient is not available for calls at present.\"\n\n{name} copied the message through its final period. He wrote neither critical nor fine.\n\nHe invented no outcome beyond what was known, but Dad's voice was replaced by an institution's sentence. On the page, a person narrowed into one status line."
       },
       {
         "text": "Finish the unsent sentence, but do not send it",
-        "result_text": "{name} finished the line: \"Dad, I received the contact today and still chose to postpone it myself.\" He added the time and moved his hand away from send.\n\nThe sentence was complete but did not reach Father. What {name} had meant to say remained. The place for a response from the person who might hear it was blank for now."
+        "result_text": "{name} finished the line: \"Dad, I received the contact today and still chose to postpone it myself.\" He added the time and moved his hand away from send.\n\nThe sentence was complete but did not reach Dad. What {name} had meant to say remained. The place for a response from the person who might hear it was blank for now."
       },
       {
         "text": "Put the phone down",
@@ -818,11 +818,11 @@
   {
     "id": "arc_y4_father_crisis_stabilized",
     "title": "Until the Next Test",
-    "description": "The ward called again. After oxygen support and a medication adjustment, Father's acute respiratory deterioration had stopped getting worse. The doctor used the word stable, not discharge. The chronic illness remained, and Father would stay admitted for the next test and continued observation.\n\nThe nurse read out the current medications, the next oxygen check, and the next test time. Surviving one crisis had not finished the work of care. {name} still had to decide who would confirm what from this point forward.",
+    "description": "The ward called again. After oxygen support and a medication adjustment, Dad's acute respiratory deterioration had stopped getting worse. The doctor used the word stable, not discharge. The chronic illness remained, and Dad would stay admitted for the next test and continued observation.\n\nThe nurse read out the current medications, the next oxygen check, and the next test time. Surviving one crisis had not finished the work of care. {name} still had to decide who would confirm what from this point forward.",
     "choices": [
       {
         "text": "Read back the medications, oxygen-check time, and next test, then take the guardian contact",
-        "result_text": "{name} read back each medication name and administration time, the oxygen-check time, and the next test. The nurse corrected one time, and {name}'s number remained first on the guardian contact list.\n\nNo sentence said that Father was cured. What had been settled was who would answer the next call and what he would ask. {name} left the list open and set the first alarm."
+        "result_text": "{name} read back each medication name and administration time, the oxygen-check time, and the next test. The nurse corrected one time, and {name}'s number remained first on the guardian contact list.\n\nNo sentence said that Dad was cured. What had been settled was who would answer the next call and what he would ask. {name} left the list open and set the first alarm."
       },
       {
         "text": "Keep the next test time free on his calendar and make time to receive ward calls",
@@ -833,11 +833,11 @@
   {
     "id": "arc_y4_father_outcome_unknown",
     "title": "An Unconfirmed Course",
-    "description": "The ward connection ended during a staff handoff. The next notice contained only an intake time and an expected callback time. The records currently available could not establish whether Father had survived the acute deterioration or had not.\n\n{name} did not fill the blank with hope or bereavement. He kept only the ward number, the patient's name, and the time at which someone would call again on one screen. Until the next confirmation, those were all the facts he could state.",
+    "description": "The ward connection ended during a staff handoff. The next notice contained only an intake time and an expected callback time. The records currently available could not establish whether Dad had survived the acute deterioration or had not.\n\n{name} did not fill the blank with hope or bereavement. He kept only the ward number, the patient's name, and the time at which someone would call again on one screen. Until the next confirmation, those were all the facts he could state.",
     "choices": [
       {
         "text": "Keep only the confirmed times and ward number, and do not declare an outcome",
-        "result_text": "{name} copied the intake and expected callback times exactly. He wrote neither stable nor dead. No guess entered the record in place of Father's present condition.\n\nWhen he closed the screen, two times without an outcome remained in the notebook. Enduring what he did not know was different from inventing an ending that was not there."
+        "result_text": "{name} copied the intake and expected callback times exactly. He wrote neither stable nor dead. No guess entered the record in place of Dad's present condition.\n\nWhen he closed the screen, two times without an outcome remained in the notebook. Enduring what he did not know was different from inventing an ending that was not there."
       }
     ]
   },
@@ -880,14 +880,14 @@
     "chapter5_causal_reads": {
       "texts": [
         [
-          "The call note placed the debtor's corporate name, Jaehyuk's relationship to it, and his admission that his own name sat on the guarantee side beside the debtor field. {name} aligned that field first with the debtor-and-guarantor order in Father's document.",
-          "The call note marked the total and guarantee-cap lines ending at different places. {name} found the separate ends of total and liability in Father's document and set them at the same height.",
+          "The call note placed the debtor's corporate name, Jaehyuk's relationship to it, and his admission that his own name sat on the guarantee side beside the debtor field. {name} aligned that field first with the debtor-and-guarantor order in Dad's document.",
+          "The call note marked the total and guarantee-cap lines ending at different places. {name} found the separate ends of total and liability in Dad's document and set them at the same height.",
           "The call note preserved Jaehyuk's reason for choosing a friend's name verbatim beside the PDF. {name} opened a separate comparison so that sentence could not stand in for the guarantor field."
         ]
       ]
     },
     "choices": [
-      {"text": "Align the name fields and liability clauses in a separate comparison copy", "result_text": "{name} set the guarantor field on Father's document level with the empty signature line in Jaehyuk's PDF. On the next screen he marked only where each liability clause began and ended.\n\nHe added neither conclusion nor arrow. Father's settled name remained on the left; his own empty field remained on the right. The cursor blinked once between them and stopped."}
+      {"text": "Align the name fields and liability clauses in a separate comparison copy", "result_text": "{name} set the guarantor field on Dad's document level with the empty signature line in Jaehyuk's PDF. On the next screen he marked only where each liability clause began and ended.\n\nHe added neither conclusion nor arrow. Dad's settled name remained on the left; his own empty field remained on the right. The cursor blinked once between them and stopped."}
     ]
   },
   {
@@ -897,13 +897,13 @@
     "chapter5_causal_reads": {
       "texts": [
         [
-          "The separate comparison aligned Father's settled name, Jaehyuk's empty field, and only the beginnings and ends of both liability clauses. With neither conclusion nor arrow added, Daeun could ask what judgment the arrangement itself concealed."
+          "The separate comparison aligned Dad's settled name, Jaehyuk's empty field, and only the beginnings and ends of both liability clauses. With neither conclusion nor arrow added, Daeun could ask what judgment the arrangement itself concealed."
         ]
       ]
     },
     "choices": [
       {"text": "Open with the total and guarantee scope, showing the size of the money first", "result_text": "{name} enlarged the total and the line where guarantee liability ended. Daeun read both figures, then placed one finger in the gap between them.\n\n“Did Jaehyuk point out the difference himself, or did you have to ask?”\n\n{name} distinguished what Jaehyuk had volunteered from the line verified directly in the PDF. The shape of the money was clear. The reason for choosing a friend's name and the time he had kept the file alone remained on the screens behind it. Daeun did not look away from the figures."},
-      {"text": "Open with Jaehyuk's and Father's name fields and show the repeated structure", "result_text": "{name} brought the comparison forward. Daeun looked from Father's name on the left to the empty field on the right, then read the original request in which Jaehyuk had called him by name.\n\n“I see how the two boxes look alike. But they’re not for the same person to sign. You haven’t signed here, have you?”\n\n{name} showed her the blank. Two men's circumstances were now exposed; the numerical difference and the hours he had held the file remained behind them."},
+      {"text": "Open with Jaehyuk's and Father's name fields and show the repeated structure", "result_text": "{name} brought the comparison forward. Daeun looked from Dad's name on the left to the empty field on the right, then read the original request in which Jaehyuk had called him by name.\n\n“I see how the two boxes look alike. But they’re not for the same person to sign. You haven’t signed here, have you?”\n\n{name} showed her the blank. Two men's circumstances were now exposed; the numerical difference and the hours he had held the file remained behind them."},
       {"text": "Disclose first the time between the file's arrival and showing it to Daeun", "result_text": "{name} read the received time, the call time, and the time he opened the file before Daeun. He stated without defense why he had held it alone between those moments.\n\nDaeun did not immediately say it was all right. “Was my name beside this request during those hours too?”\n\n{name} reopened all three screens. The withheld time was exposed, but judgment over the amount and names had not been handed to Daeun. Three timestamps and one empty signature line remained in the room."}
     ]
   },

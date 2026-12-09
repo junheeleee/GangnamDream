@@ -87,7 +87,7 @@ W188_PRESERVED_PROSE_SHA256 = {
 # moral branch nor any of the five older recollections belongs to this repair.
 W188_PROTECTED_PROSE_SHA256 = {
     "ko": "8aa3ade52f43ab6aa436643b4567f18f7805df22f8f316b56aef1b98e1a516cd",
-    "en": "f79bb4531bb81651b523fa6abcbda428413b8ec3b8d1e305697d840f081f43b9",
+    "en": "16cc355348cba5230d0803f01764f100ae65582cf5c101c2cd4244555bd3d9d2",
     "ja": "b02c38430afbef3e57e4d30cfcf581338afda145ab9e299193acadfb2cb51009",
     "zh-CN": "ed500d7e88df039642f744eff43adadfcfa71cc718058189166f819f804e41db",
     "zh-TW": "61b9d664b16c2b35eab81e294ae02b6cd55f5bc7dbb3cc99aca159dbbd74c4d6",
@@ -96,7 +96,7 @@ W188_PROTECTED_PROSE_SHA256 = {
 # now accepted history too, not permission for this direct-progress edit.
 W188_ACCEPTED_KTX_KNOWN_SHA256 = {
     "ko": "321318385aa6ca769be1be266415ff851afdab780548bc875c362c1656fc30f6",
-    "en": "40fecb664a3b583f8efee0c4e653ba2f1533be76a3f995e2ec30fe233234062e",
+    "en": "2ef1e17f80b2bf212e28b9ddda1cad825b22b38fde4c0edc5f8361b7666ed3ab",
     "ja": "a70456c6c346e6397239d872ea7248d31c2fc0d3636cdc65746a9ecce309bdfe",
     "zh-CN": "4ff3dd33d264e42c5104d29be8776e192f026bf0b190293c34e65d13716b3714",
     "zh-TW": "30b476b5aae11b36a27ccc1177453a78df9a99d8b07a3b6f8eb396fd1f58149c",

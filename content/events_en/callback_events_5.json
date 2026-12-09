@@ -215,7 +215,7 @@
   },
   {
     "id": "callback_heard_father_young_echo",
-    "title": "Father at Twenty-Three",
+    "title": "Dad at Twenty-Three",
     "description": "Six months ago you heard the story of your father coming up to Seoul for the first time at twenty-three.\nToday mid-call, you just asked.\n'Dad, what was it like when you first came to Seoul back then?'",
     "choices": [
       {
@@ -280,7 +280,7 @@
   {
     "id": "callback_borrowed_parents_repay_moment_father_passed",
     "title": "Time to Pay Back",
-    "description": "Ten months have passed since {name} borrowed the MLM card debt from the family's emergency money.\nThe fact that part of it had been money Father left behind kept weighing on {name}.\nThe account balance was finally enough to repay 3 million won.",
+    "description": "Ten months have passed since {name} borrowed the MLM card debt from the family's emergency money.\nThe fact that part of it had been money Dad left behind kept weighing on {name}.\nThe account balance was finally enough to repay 3 million won.",
     "choices": [
       {
         "text": "Transfer it and call Mother",

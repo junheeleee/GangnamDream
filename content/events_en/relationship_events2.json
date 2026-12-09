@@ -50,12 +50,12 @@
   },
   {
     "id": "rel_father_silent",
-    "title": "Father's Silence",
-    "description": "Eating together, just the two of them, for the first time in a while.\nBoth quiet.\nFather glanced at {name} a few times over the rice, then looked away.\n\nLooked like something almost said.",
+    "title": "Dad's Silence",
+    "description": "Eating together, just the two of them, for the first time in a while.\nBoth quiet.\nDad glanced at {name} a few times over the rice, then looked away.\n\nLooked like something almost said.",
     "choices": [
       {
         "text": "Reach out first. \"How are you, Dad?\"  (approach / awkwardness)",
-        "result_text": "Father stopped.\n\"Same as always,\" he said.\nThen put down his spoon.\n\"You've been looking tired lately.\"\nThey talked for a long time after that — first real conversation in years."
+        "result_text": "Dad stopped.\n\"Same as always,\" he said.\nThen put down his spoon.\n\"You've been looking tired lately.\"\nThey talked for a long time after that — first real conversation in years."
       },
       {
         "text": "Just eat. This kind of quiet is familiar.  (comfortable distance / connection missed)",

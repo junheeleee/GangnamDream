@@ -13,7 +13,7 @@
   {
     "id": "v2_opening_return_math",
     "title": "125 Years",
-    "description": "That night, back at the goshiwon.\n\n{name} hangs his tie over the chair and opens the notebook. Beneath the first line, “five years, three billion won” is still there.\n\nHe enters the number from the interview into the phone calculator.\n\n3 billion won ÷ 2 million won gross per month = 1,500 months\n1,500 months ÷ 12 = 125 years\n\nThe number assumes he never spends a won of that pay. It is a simple division with no rent, food, taxes, or investment return built in. It is not a forecast. But the distance between the pay he has just heard and five years is clear.\n\nA notification drops over the calculator.\n[Missed Call · Father · 9:12 p.m.]\n\n{name} looks from 125 years to Father's name and back again.",
+    "description": "That night, back at the goshiwon.\n\n{name} hangs his tie over the chair and opens the notebook. Beneath the first line, “five years, three billion won” is still there.\n\nHe enters the number from the interview into the phone calculator.\n\n3 billion won ÷ 2 million won gross per month = 1,500 months\n1,500 months ÷ 12 = 125 years\n\nThe number assumes he never spends a won of that pay. It is a simple division with no rent, food, taxes, or investment return built in. It is not a forecast. But the distance between the pay he has just heard and five years is clear.\n\nA notification drops over the calculator.\n[Missed Call · Dad · 9:12 p.m.]\n\n{name} looks from 125 years to Dad's name and back again.",
     "choices": [
       {
         "text": "Say it aloud: “One hundred twenty-five years.”",
@@ -268,24 +268,24 @@
   {
     "id": "v2_father_health_signal",
     "title": "The Pharmacy Bag",
-    "description": "On Monday morning, June 1, a message arrives from Mr. Choi, Father's neighbor in Changwon.\n\n“Minjun, I've seen your father come home with a pharmacy bag a few times lately. It looks like he's been going to a hospital, but I couldn't ask what was wrong. Give him a call.”\n\n{name} calls Father immediately. The phone rings for a long time, but he does not answer. Eleven minutes later, a short text arrives from Father.\n\n“I'm fine. Don't worry about it.”",
+    "description": "On Monday morning, June 1, a message arrives from Mr. Choi, Dad's neighbor in Changwon.\n\n“Minjun, I've seen your father come home with a pharmacy bag a few times lately. It looks like he's been going to a hospital, but I couldn't ask what was wrong. Give him a call.”\n\n{name} calls Dad immediately. The phone rings for a long time, but he does not answer. Eleven minutes later, a short text arrives from Dad.\n\n“I'm fine. Don't worry about it.”",
     "description_memory_if_known": {
       "relationship_memory:father:father_gangnam_words_held_back": "On that call, he had stopped short of saying anything about Gangnam. Today, the unsaid words remain between a short text and the long stretch of ringing.",
-      "relationship_memory:father:father_quiet_call_ended": "On that call, he had let Father's “Yeah” be the last word and ended the call himself. Today, he keeps the phone to his ear until the ringing stops.",
+      "relationship_memory:father:father_quiet_call_ended": "On that call, he had let Dad's “Yeah” be the last word and ended the call himself. Today, he keeps the phone to his ear until the ringing stops.",
       "relationship_memory:father:father_asked_more": "On that call, one more question had brought a brief laugh from the other end. Today, the same number gives him only a long stretch of ringing."
     },
     "choices": [
       {
         "text": "Ask Mr. Choi which hospital it was",
-        "result_text": "{name}: “Did you happen to see which hospital it was?”\n\nMr. Choi replies that he does not know the name. Over the past ten days, he twice saw Father return from the nearby bus stop carrying a pharmacy bag. {name} writes two dates and “pharmacy bag” in his notebook."
+        "result_text": "{name}: “Did you happen to see which hospital it was?”\n\nMr. Choi replies that he does not know the name. Over the past ten days, he twice saw Dad return from the nearby bus stop carrying a pharmacy bag. {name} writes two dates and “pharmacy bag” in his notebook."
       },
       {
         "text": "Try calling again tonight",
-        "result_text": "That evening, {name} calls Father again. He waits until the ringing stops, but Father still does not answer. He writes down the morning text and the time of this second attempt."
+        "result_text": "That evening, {name} calls Dad again. He waits until the ringing stops, but Dad still does not answer. He writes down the morning text and the time of this second attempt."
       },
       {
         "text": "Close the message and check this month's calendar",
-        "result_text": "{name} closes the message and opens the calendar. Empty spaces and existing commitments share the same screen. The space for another call to Father is still blank."
+        "result_text": "{name} closes the message and opens the calendar. Empty spaces and existing commitments share the same screen. The space for another call to Dad is still blank."
       }
     ]
   },
@@ -488,12 +488,12 @@
     "description_memory_if_known": {
       "relationship_memory:father:father_neighbor_detail_checked": "The notebook still holds the two dates confirmed with Mr. Choi and the words “pharmacy bag.”",
       "relationship_memory:father:father_called_again_that_evening": "The notebook holds the morning text and, on the next line, the time he called again that evening.",
-      "relationship_memory:father:father_health_warning_postponed": "The space left for a call to Father on the June 1 calendar is still blank."
+      "relationship_memory:father:father_health_warning_postponed": "The space left for a call to Dad on the June 1 calendar is still blank."
     },
     "choices": [
       {
-        "text": "Read Father's last message again",
-        "result_text": "{name} opens the short message from Father.\n\n“I'm fine. Don't worry about it.”\n\nThere is no name of the medicine and no mention of where he went. The call button sits directly below the message. The clock at the top of the screen turns to 5:53."
+        "text": "Read Dad's last message again",
+        "result_text": "{name} opens the short message from Dad.\n\n“I'm fine. Don't worry about it.”\n\nThere is no name of the medicine and no mention of where he went. The call button sits directly below the message. The clock at the top of the screen turns to 5:53."
       },
       {
         "text": "Subtract this month's fixed costs from the balance",
@@ -511,8 +511,8 @@
     "description": "{name} listed what he could finish tonight.\n\n{v2_first_bill_tradeoffs}\n\nHe had to pick one thing to do now. The rest would have to wait. Anything due tonight would be lost.\n\n{name} circled the one thing he would finish.",
     "choices": [
       {
-        "text": "Call Father again",
-        "result_text": "{name} called Father. After several rings, he answered.\n\n“Yeah?”\n“I just wanted to hear your voice. Have you eaten?”\n“I did. Take care of yourself.”\n\nWhen {name} brought up the pharmacy bag, Father asked whether his room was cold. Neither answered the other's question. Long silences passed between talk of dinner, the weather, and buses to Changwon.\n\n{name}: “I'll call again Monday evening.”\nFather: “If you want.”\n\nAfter the call, {name} wrote “Father” in Monday's space in the notebook. By then, deadlines on the other lines had already passed."
+        "text": "Call Dad again",
+        "result_text": "{name} called Dad. After several rings, he answered.\n\n“Yeah?”\n“I just wanted to hear your voice. Have you eaten?”\n“I did. Take care of yourself.”\n\nWhen {name} brought up the pharmacy bag, Dad asked whether his room was cold. Neither answered the other's question. Long silences passed between talk of dinner, the weather, and buses to Changwon.\n\n{name}: “I'll call again Monday evening.”\nDad: “If you want.”\n\nAfter the call, {name} wrote “Father” in Monday's space in the notebook. By then, deadlines on the other lines had already passed."
       },
       {
         "text": "Finish Hanbit Distribution's month-end discrepancy sheet",

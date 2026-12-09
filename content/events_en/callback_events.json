@@ -2,11 +2,11 @@
   {
     "id": "callback_guarantee_default",
     "title": "Registered Mail",
-    "description": "Registered mail was waiting in the mailbox.\n\n○○ Bank. Addressee: {name}.\n\n'Due to delinquency on the loan of primary debtor Kim ○○,\npayment is hereby demanded from you as joint guarantor.\nAmount claimed: 32 million won.'\n\nIt was one stamp. At a drinking table. Between friends.\n\nThis is what Father spent his whole life repaying. Now it was {name}'s turn.",
+    "description": "Registered mail was waiting in the mailbox.\n\n○○ Bank. Addressee: {name}.\n\n'Due to delinquency on the loan of primary debtor Kim ○○,\npayment is hereby demanded from you as joint guarantor.\nAmount claimed: 32 million won.'\n\nIt was one stamp. At a drinking table. Between friends.\n\nThis is what Dad spent his whole life repaying. Now it was {name}'s turn.",
     "choices": [
       {
         "text": "Find the friend. First check if he ran",
-        "result_text": "The friend hadn't run. He was alone in a half-basement office.\n\n\"I'm sorry. Sorry is all I can say.\"\n\nHeard how the business collapsed. He'd been scammed. Him too.\n\nDrafted a installment repayment agreement together. {name} absorbed part of it.\n\nThought of Father. That man back then — did he have this same face?"
+        "result_text": "The friend hadn't run. He was alone in a half-basement office.\n\n\"I'm sorry. Sorry is all I can say.\"\n\nHeard how the business collapsed. He'd been scammed. Him too.\n\nDrafted a installment repayment agreement together. {name} absorbed part of it.\n\nThought of Dad. That man back then — did he have this same face?"
       },
       {
         "text": "Find a lawyer. Reduce it legally first",
@@ -133,7 +133,7 @@
   {
     "id": "callback_father_promise",
     "title": "What You Said That Day",
-    "description": "Sunday night. A call from Father.\n\n\"Nothing new. You eating properly?\"\n\nThe usual script. About to hang up when Father paused a beat.\n\n\"...That time at the hospital. You said when you make it to Gangnam, you'd bring me there.\"\n\n\"For me — those words were enough. You really don't have to go.\nI called because I was thankful you said it.\"",
+    "description": "Sunday night. A call from Dad.\n\n\"Nothing new. You eating properly?\"\n\nThe usual script. About to hang up when Dad paused a beat.\n\n\"...That time at the hospital. You said when you make it to Gangnam, you'd bring me there.\"\n\n\"For me — those words were enough. You really don't have to go.\nI called because I was thankful you said it.\"",
     "choices": [
       {
         "text": "\"I'm going. I'm keeping that promise.\"",

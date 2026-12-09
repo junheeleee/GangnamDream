@@ -155,9 +155,9 @@
   {
     "id": "arc_daeun_wedding_groom_side_father_passed",
     "title": "The Groom's Side",
-    "description": "One front-row seat closest to the aisle on the screen-right groom's side stood out more sharply than all the other empty chairs. It was where Father should have been.\n\nIf only he had been a little faster, Father could have sat there and seen this. Not even money could move time forward today.\n\n{name} looked at the empty chair back for a long time. No one sat there, yet the seat already belonged to someone.",
+    "description": "One front-row seat closest to the aisle on the screen-right groom's side stood out more sharply than all the other empty chairs. It was where Dad should have been.\n\nIf only he had been a little faster, Dad could have sat there and seen this. Not even money could move time forward today.\n\n{name} looked at the empty chair back for a long time. No one sat there, yet the seat already belonged to someone.",
     "description_if_known": {
-      "hyunsu_reconnected": "The front-row seat closest to the aisle on the screen-right groom's side—the seat where Father should have been—stood empty. Hyunsu sat alone one row behind it.\n\nHyunsu pushed up his glasses, then looked not at {name} but toward the still-closed doors. Someone who knew these five years was here. The person he most wanted to show this moment was not.\n\n{name} tried to smile, and his throat tightened. If money could have moved time forward, today he would have paid anything."
+      "hyunsu_reconnected": "The front-row seat closest to the aisle on the screen-right groom's side—the seat where Dad should have been—stood empty. Hyunsu sat alone one row behind it.\n\nHyunsu pushed up his glasses, then looked not at {name} but toward the still-closed doors. Someone who knew these five years was here. The person he most wanted to show this moment was not.\n\n{name} tried to smile, and his throat tightened. If money could have moved time forward, today he would have paid anything."
     },
     "choices": [
       {

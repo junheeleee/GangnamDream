@@ -3561,7 +3561,7 @@ func _check_actual_weeks_and_terminal_recap() -> void:
 		"Finish Hanbit Distribution's month-end discrepancy sheet")
 	var father_call := LocaleManager.ui(
 		"아버지에게 다시 전화한다",
-		"Call Father again")
+		"Call Dad again")
 	var city_work_sample := LocaleManager.ui(
 		"도시시설운영단 작업표를 제출한다",
 		"Submit the City Facilities worksheet")

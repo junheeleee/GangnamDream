@@ -2746,7 +2746,7 @@ def _validate_finale_meanings(
                 (r"no[^.]{0,80}registration receipt", r"not[^.]{0,20}registration"),
                 (r"no[^.]{0,100}(?:handed-over )?key", r"not[^.]{0,20}key"),
             ),
-            "summit.present_action": ((r"father[^.]{0,30}contacts",), (r"gangnam-daero",), (r"action|could open",)),
+            "summit.present_action": ((r"(?:father|dad)[^.]{0,30}contacts",), (r"gangnam-daero",), (r"action|could open",)),
         },
     }
     summit_route = {
@@ -2816,7 +2816,7 @@ def _validate_finale_meanings(
         ),
         "en": (
             {
-                "summit.father_contact": ((r"father",), (r"contact",)),
+                "summit.father_contact": ((r"(?:father|dad)",), (r"contact",)),
                 "summit.no_call_made": ((r"did not press",),),
                 "summit.no_reply_created": ((r"outgoing time",), (r"ring",), (r"no[^.]{0,40}answer",)),
                 "summit.truth_before_goal": ((r"had not bought a home",), (r"(?:had )?reached[^.]{0,30}2\.5[- ]billion[- ]won[^.]{0,20}threshold", r"at least 2\.5[- ]billion[- ]won"), (r"3[- ]billion[- ]won",)),
@@ -3147,7 +3147,7 @@ def _validate_finale_choice_and_chain_contract(
     }
     expected_en = {
         "arc_pre_ending_summit": (
-            "Open Father's name in his contacts",
+            "Open Dad's name in his contacts",
             "Walk Gangnam-daero alone, slowly",
         ),
         "arc_final_countdown": (

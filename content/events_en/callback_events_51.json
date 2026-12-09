@@ -182,7 +182,7 @@
   {
     "id": "callback_proactive_parent_care_echo_father_passed",
     "title": "The Hospital Visit We Made",
-    "description": "When {name} first felt the parents growing older, {name} said, 'Dad, let's go to the hospital together.'\n\nThe words became a real appointment and a day spent together. Even after Father died, that day of not putting it off did not disappear.\n\nToday, {name} thought about the family still here.",
+    "description": "When {name} first felt the parents growing older, {name} said, 'Dad, let's go to the hospital together.'\n\nThe words became a real appointment and a day spent together. Even after Dad died, that day of not putting it off did not disappear.\n\nToday, {name} thought about the family still here.",
     "choices": [
       {
         "text": "Acting first then — eased the regret a little",
