@@ -53,7 +53,7 @@
         "text": "방향이 흔들렸다. 다시 잡아야 한다.",
         "effects": { "mental": -2, "intelligence": 2 },
         "flags": ["vision_revised"],
-        "result_text": "수정했다. 비전은 고정된 게 아니었다."
+        "result_text": "수정했다."
       }
     ]
   },

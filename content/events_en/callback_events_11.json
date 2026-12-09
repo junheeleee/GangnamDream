@@ -235,7 +235,7 @@
       },
       {
         "text": "Too late now. Live with it.",
-        "result_text": "You called it too late.\nBut the moment you think it's too late — is actually the earliest moment."
+        "result_text": "You called it too late."
       }
     ]
   },
@@ -250,7 +250,7 @@
       },
       {
         "text": "Use this opportunity and leave it there",
-        "result_text": "You used the opportunity and didn't extend it further.\nConnections can also be closed by choice."
+        "result_text": "You used the opportunity and didn't extend it further."
       }
     ]
   }

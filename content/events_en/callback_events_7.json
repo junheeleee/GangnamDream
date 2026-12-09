@@ -21,7 +21,7 @@
     "choices": [
       {
         "text": "Tell Jiyeon how it turned out",
-        "result_text": "Jiyeon said 'See? What did I tell you.'\nConfidence spreads when you're around someone who has it."
+        "result_text": "Jiyeon said 'See? What did I tell you.'"
       },
       {
         "text": "Check it alone and decide whether to buy",
@@ -175,7 +175,7 @@
       },
       {
         "text": "\"Probably overrated.\"",
-        "result_text": "The other person smiled. 'Humility is also reputation.'\nBeing modest and being low are different."
+        "result_text": "The other person smiled. 'Humility is also reputation.'"
       }
     ]
   }

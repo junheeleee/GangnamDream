@@ -815,7 +815,7 @@
     "title": "The Reply",
     "description": "The cursor blinked in the reply box.\n\nHis balance sat on one side. On the other was the seat Sangchul had saved. It would take only seconds to say yes. Behind that answer waited a mountain road, a table, and the eyes of strangers.\n\nDeclining would not close the door. Accepting would not tell him what he would see before he came back through it.\n\n{name} read the message once without the words take it easy. What remained was the invitation.",
     "description_if_known": {
-      "sangchul_truth_known": "The cursor blinked in the reply box.\n\nHis balance sat on one side. On the other was the seat Sangchul had saved. Now {name} knew what kinds of doors this man had opened before. Accepting would not mean being tricked inside.\n\nDeclining would not erase what he knew. Accepting would not protect his boundary for him.\n\n{name} read the message once without the words take it easy. What remained was the choice."
+      "sangchul_truth_known": "The cursor blinked in the reply box.\n\nHis balance sat on one side. On the other was the seat Sangchul had saved. Now {name} knew what kinds of doors this man had opened before. Accepting would not mean being tricked inside.\n\nDeclining would not erase what he knew. Accepting would not protect his boundary for him.\n\n{name} read the message once without the words take it easy."
     },
     "choices": [
       {

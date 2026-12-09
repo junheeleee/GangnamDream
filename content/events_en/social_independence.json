@@ -240,7 +240,7 @@
   {
     "id": "flex_frugal_identity",
     "title": "Not Poor, Just Saving",
-    "description": "A gathering with friends. Everyone ordered pricey snacks and whiskey.\n\n{name} held out with one cheap beer.\n\n\"Why are you such a cheapskate?\" someone said, laughing.\n\nThe old him would've bristled. But today was different.\nHe wasn't poor — he was saving.",
+    "description": "A gathering with friends. Everyone ordered pricey snacks and whiskey.\n\n{name} held out with one cheap beer.\n\n\"Why are you such a cheapskate?\" someone said, laughing.\n\nThe old him would've bristled. But today was different.",
     "choices": [
       {
         "text": "Say it proudly — \"I have a goal\"",
