@@ -3582,7 +3582,7 @@ def _goal_family_echo_quantity_valid(kind: str, match: re.Match[str], target: st
                 r"(?:在空床[邊边]坐下|坐在空床旁)。\n那就是\{name\}所能做的一切。", after))
     if kind == "concrete_home_target":
         return unit in {"套", "間", "间"} \
-            and bool(re.fullmatch(r"不再是模糊的[‘『]江南[’』][，,]而是(?:具[體体]的)?", before)) \
+            and bool(re.fullmatch(r"不再是模糊的[‘『“]江南[’』”][，,]而是(?:具[體体]的)?", before)) \
             and bool(re.fullmatch(
                 r"。\n\n目[標标]有了[坐座][標标][，,]路就清楚了。\n"
                 r"\{name\}以那(?:套房[為为]准|[間间]房子[為为]基[準准])[，,]重新(?:丈量|衡量)剩下的距[離离]。", after))
