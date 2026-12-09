@@ -2732,7 +2732,7 @@ def _validate_finale_meanings(
                 (r"등기[^.]{0,80}없", r"등기[^.]{0,20}아니"),
                 (r"열쇠[^.]{0,40}없", r"열쇠[^.]{0,20}아니"),
             ),
-            "summit.present_action": ((r"아버지[^.]{0,30}연락처",), (r"강남대로",), (r"행동",)),
+            "summit.present_action": ((r"아버지[^.]{0,30}연락처",), (r"강남대로",), (r"행동|걸을 수 있었다",)),
         },
         "en": {
             "summit.location": ((r"real estate office",), (r"desk", r"listing")),
@@ -2746,7 +2746,7 @@ def _validate_finale_meanings(
                 (r"no[^.]{0,80}registration receipt", r"not[^.]{0,20}registration"),
                 (r"no[^.]{0,100}(?:handed-over )?key", r"not[^.]{0,20}key"),
             ),
-            "summit.present_action": ((r"father[^.]{0,30}contacts",), (r"gangnam-daero",), (r"action",)),
+            "summit.present_action": ((r"father[^.]{0,30}contacts",), (r"gangnam-daero",), (r"action|could open",)),
         },
     }
     summit_route = {
