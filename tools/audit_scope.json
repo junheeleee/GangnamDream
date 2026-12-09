@@ -3188,6 +3188,7 @@
         "tools/fixtures/year_one_continuity_previous_fields.json",
         "tools/fixtures/narrator_sweep_previous_fields.json",
         "tools/fixtures/minutes_digits_previous_fields.json",
+        "tools/fixtures/geunyeo_names_previous_fields.json",
         "content/meta/demo_localization_scope.json",
         "content/meta/demo_core_loop_v2.json",
         "content/meta/narrative_spine.json",

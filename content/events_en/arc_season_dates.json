@@ -24,7 +24,7 @@
   {
     "id": "arc_season_cherry_jiyeon",
     "title": "Cherry Blossom Road",
-    "description": "\"I even checked the bloom map. This is the peak.\" Jiyeon led the way.\nApril on the Han River cherry blossom road. The flowers were white.\nShe'd picked the route with data, but once under the canopy her steps slowed.\n\"...Better than I expected.\" The wind brought petals down, and one landed in her hair.",
+    "description": "\"I even checked the bloom map. This is the peak.\" Jiyeon led the way.\nApril on the Han River cherry blossom road. The flowers were white.\nShe'd picked the route with data, but once under the canopy her steps slowed.\n\"...Better than I expected.\" The wind brought petals down, and some landed in her hair.",
     "description_if_known": {
       "cherry_grey_view": "\"I even checked the bloom map. This is the peak.\" Jiyeon led the way.\nApril on the Han River cherry blossom road. {name} looked up.\nIt was the first time the cherry blossoms looked grey. He knew it wasn't the flowers that had changed.\n\"Oppa.\" Jiyeon turned around. \"...What's going on in your head these days.\" Her voice wasn't joking.\nA petal landed in her hair."
     },

@@ -233,7 +233,7 @@
   {
     "id": "callback_daeun_reconnected_echo",
     "title": "다은과 다시 이어진 뒤",
-    "description": "한동안 거리가 있었던 다은과 다시 이어진 지 두 달.\n처음엔 어색했다.\n오늘 그녀가 먼저 만나자고 했다.",
+    "description": "한동안 거리가 있었던 다은과 다시 이어진 지 두 달.\n처음엔 어색했다.\n오늘 다은이 먼저 만나자고 했다.",
     "conditions": {
       "flag": "daeun_reconnected",
       "min_turn": 8
@@ -253,7 +253,7 @@
       },
       {
         "text": "먼저 어떤 자리인지 물어보다",
-        "result_text": "어떤 자리냐고 먼저 물었다.\n그녀가 \"그냥\"이라고 했다.",
+        "result_text": "어떤 자리냐고 먼저 물었다.\n다은이 \"그냥\"이라고 했다.",
         "effects": {
           "mental": 2
         },

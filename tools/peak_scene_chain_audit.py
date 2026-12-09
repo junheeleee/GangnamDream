@@ -1062,7 +1062,7 @@ def validate_wedding_night_contracts(events: dict[str, dict[str, Any]]) -> None:
             "actor": "daeun",
             "texts": (
                 '그 손을 잡고, "천천히 해도 돼요. 저도… 떨려요."',
-                '긴장한 그녀를 웃게 한다. "그럼 나도 처음인 걸로 할게요."',
+                '긴장한 다은을 웃게 한다. "그럼 나도 처음인 걸로 할게요."',
             ),
         },
         {
@@ -1080,7 +1080,7 @@ def validate_wedding_night_contracts(events: dict[str, dict[str, Any]]) -> None:
             "actor": "jiyeon",
             "texts": (
                 "그 침묵을 존중하고, 먼저 손을 내민다.",
-                '긴장을 들킨 그녀를 살짝 놀린다. "천하의 한지연이 말이 없네요."',
+                '긴장을 들킨 지연을 살짝 놀린다. "천하의 한지연이 말이 없네요."',
             ),
         },
     )
@@ -1183,7 +1183,7 @@ def validate_home_peak_contracts(events: dict[str, dict[str, Any]]) -> None:
             "cg_mode": "continuous",
             "actor": "jiyeon",
             "texts": (
-                "말없이, 그녀를 안아준다.",
+                "말없이, 지연을 안아준다.",
                 "말없이, 라면을 마저 끓여 앞에 놓는다.",
             ),
             "effects": (
@@ -2235,9 +2235,9 @@ def validate_breakup_peak_contracts(events: dict[str, dict[str, Any]]) -> None:
             "portrait": "jiyeon_cold",
             "actor": "jiyeon",
             "texts": (
-                '"바뀔게요. 당신 세계에 맞출게요. 뭐든 할게요." (그녀를 붙잡는다)',
-                '"이게 나예요. 못 바꿔요. ...미안해요." (그녀를 보낸다)',
-                "(폰을 꺼낸다 — 그녀의 첫 문자를, 아직 지우지 않았다)",
+                '"바뀔게요. 당신 세계에 맞출게요. 뭐든 할게요." (지연을 붙잡는다)',
+                '"이게 나예요. 못 바꿔요. ...미안해요." (지연을 보낸다)',
+                "(폰을 꺼낸다 — 지연의 첫 문자를, 아직 지우지 않았다)",
             ),
             "effects": (
                 {"mental": -12, "tint": -8},

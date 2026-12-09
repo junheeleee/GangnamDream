@@ -40,7 +40,7 @@
   {
     "id": "callback_daeun_guarded_echo",
     "title": "경계가 풀리기까지",
-    "description": "다은이 거리를 둔 지 두 달.\n그사이 어쩌다 한 번씩은 마주쳤다.\n오늘은 그녀가 먼저 말을 걸었다.",
+    "description": "다은이 거리를 둔 지 두 달.\n그사이 어쩌다 한 번씩은 마주쳤다.\n오늘은 다은이 먼저 말을 걸었다.",
     "conditions": {
       "flag": "daeun_guarded",
       "min_turn": 8
@@ -78,7 +78,7 @@
   {
     "id": "callback_daeun_understood_echo",
     "title": "이해받은 뒤",
-    "description": "다은이 이해해준 지 두 달이 지났다.\n그 감각이 오래 남았다.\n오늘 처음으로—그녀가 자신의 이야기를 꺼냈다.",
+    "description": "다은이 이해해준 지 두 달이 지났다.\n그 감각이 오래 남았다.\n오늘 처음으로—다은이 자신의 이야기를 꺼냈다.",
     "conditions": {
       "flag": "daeun_understood",
       "min_turn": 10
