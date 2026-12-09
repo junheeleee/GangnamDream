@@ -95240,8 +95240,8 @@
         "target_sha256": "c9b4c1e1c7649e6ce16e156877ae2c721ff56e3faf832c0f8c7e53024ae11d70"
       },
       "events:callback_mindset_investor_echo:/description": {
-        "source_sha256": "2431f08e298e4d4b8690cd149df0f8f988df0b57631d218e923ae43e2ae93fac",
-        "target_sha256": "c00b46befd037a8dc9ffe79921ded80c628e1040798726d6c678dfab46b80ceb"
+        "source_sha256": "a5316a2970ba520b4a191463c5592756339faf4759171dee35da3a47f558c0f4",
+        "target_sha256": "7377351d8362562b0b6ea6aed2eb2405bc3e1e9502442f8fd6f8e411963d42b6"
       },
       "events:callback_mindset_investor_echo:/title": {
         "source_sha256": "a9a73bdf60f5d5a56c56966ee244f54790516a4ec9b67d56bb52dd8c75a9babb",
@@ -150422,8 +150422,8 @@
         "target_sha256": "b9064e81de0fee4f5d4783a88bfdfab47b66113256509b1410ad9caf43eb36d0"
       },
       "events:callback_mindset_investor_echo:/description": {
-        "source_sha256": "2431f08e298e4d4b8690cd149df0f8f988df0b57631d218e923ae43e2ae93fac",
-        "target_sha256": "c0e3aa58ef2e7c1bbe7a56ac18cbfbdc67db5bf58325a54bbf3edc9cfa8e9ad9"
+        "source_sha256": "a5316a2970ba520b4a191463c5592756339faf4759171dee35da3a47f558c0f4",
+        "target_sha256": "92e312d84e9158c8ff0e3a37af1b658e57ce67493a1b2b1fb3c9dfd9aa84d841"
       },
       "events:callback_mindset_investor_echo:/title": {
         "source_sha256": "a9a73bdf60f5d5a56c56966ee244f54790516a4ec9b67d56bb52dd8c75a9babb",
@@ -212256,8 +212256,8 @@
         "target_sha256": "0f79325776da366fabee027915a57c21caa1f796e28d8cc9db5213b93ddfe1b3"
       },
       "events:callback_mindset_investor_echo:/description": {
-        "source_sha256": "2431f08e298e4d4b8690cd149df0f8f988df0b57631d218e923ae43e2ae93fac",
-        "target_sha256": "5cf019aa0db1b02977fbdb41218087c6868040ea20808aac3ccc06d9cc176195"
+        "source_sha256": "a5316a2970ba520b4a191463c5592756339faf4759171dee35da3a47f558c0f4",
+        "target_sha256": "27154af78323f88c63791e81de2444feb99e028c35337f8c98bbf8ea3ac93d81"
       },
       "events:callback_mindset_investor_echo:/title": {
         "source_sha256": "a9a73bdf60f5d5a56c56966ee244f54790516a4ec9b67d56bb52dd8c75a9babb",
@@ -241185,7 +241185,7 @@
       }
     }
   },
-  "accepted_sha256": "9daacb7939614bc735112653681f3976375122d842495bfdb7fb04c21c080fbf",
+  "accepted_sha256": "d0c2654dee40708e0cd1210be0380a027729552c896d8c904ad248ae5c97458a",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {
