@@ -145,7 +145,7 @@
       },
       {
         "text": "Turn the phone face down, take the card for the next meeting, and order another drink",
-        "result_text": "{name} turned the phone over so the ward number disappeared. He pulled the card from beneath Sangchul's finger, put it in his pocket, and ordered another drink.\n\n\"What time tomorrow?\"\n\nSangchul wrote down a time and two names. The phone buzzed once more, but neither man turned it over. The compliment about being alike was no longer a sentence. It was the extra time {name} chose to leave on the table."
+        "result_text": "{name} turned the phone over so the ward number disappeared. He pulled the card from beneath Sangchul's finger, put it in his pocket, and ordered another drink.\n\n\"What time tomorrow?\"\n\nSangchul wrote down a time and two names. The phone buzzed once more, but neither man turned it over. The compliment about being alike was no longer a sentence."
       }
     ]
   },
@@ -706,7 +706,7 @@
     "choices": [
       {
         "text": "Save Father's contact screen and the Seoul-bound train number at the same time",
-        "result_text": "{name} saved Father's contact and the Seoul-bound train number in sequence, giving both the same time. Today's call log held no outgoing call.\n\nThe two images did not prove that he had called. They recorded that he had opened the number while moving away from Changwon."
+        "result_text": "{name} saved Father's contact and the Seoul-bound train number in sequence, giving both the same time. Today's call log held no outgoing call."
       },
       {
         "text": "Write only the Changwon departure time and the fact that he did not call",
@@ -761,7 +761,7 @@
     "choices": [
       {
         "text": "Ask Father for permission before holding his hand",
-        "result_text": "\"Can I hold your hand?\"\n\nFather opened his eyes, looked once at {name}, and turned his hand slightly. {name} rested his palm on only the space offered. He did not call it cold or tighten his grip.\n\nThe prepared sentence went unsaid while he asked permission. What remained was Father's present answer: he did not pull his fingers away."
+        "result_text": "\"Can I hold your hand?\"\n\nFather opened his eyes, looked once at {name}, and turned his hand slightly. {name} rested his palm on only the space offered. He did not call it cold or tighten his grip.\n\nThe prepared sentence went unsaid while he asked permission. Instead, Father did not pull his fingers away."
       },
       {
         "text": "Say the one honest sentence he withheld when Father signed the guarantee",
@@ -826,7 +826,7 @@
       },
       {
         "text": "Keep the next test time free on his calendar and make time to receive ward calls",
-        "result_text": "{name} marked the next test time on his calendar and kept that time free. He would not schedule anything else over it.\n\nHe disabled silent mode and exempted the ward number. The acute deterioration had stopped, but admission and chronic illness continued. The time he cleared was not a reward for a cure. It was space in which not to miss the next change."
+        "result_text": "{name} marked the next test time on his calendar and kept that time free. He would not schedule anything else over it.\n\nHe disabled silent mode and exempted the ward number. The acute deterioration had stopped, but admission and chronic illness continued."
       }
     ]
   },

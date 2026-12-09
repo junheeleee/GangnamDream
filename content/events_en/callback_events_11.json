@@ -55,7 +55,7 @@
       },
       {
         "text": "Watch a bit longer",
-        "result_text": "Watched one more month.\nSimilar results.\nIt wasn't that there are no good tip sheets — the approach of following picks blindly was the problem."
+        "result_text": "Watched one more month.\nSimilar results."
       }
     ]
   },
@@ -111,7 +111,7 @@
     "choices": [
       {
         "text": "It went up — small but it means something",
-        "result_text": "200,000 won/month increase.\nA number that wouldn't have existed if you hadn't asked.\nNo one raises it without you speaking up.\nThat wasn't negotiation — that was just how employment works."
+        "result_text": "200,000 won/month increase.\nA number that wouldn't have existed if you hadn't asked.\nNo one raises it without you speaking up."
       },
       {
         "text": "No — but asking was right",
@@ -235,7 +235,7 @@
       },
       {
         "text": "Too late now. Live with it.",
-        "result_text": "You called it too late.\nBut the moment you think it's too late — is actually the earliest moment.\nThis would keep nagging."
+        "result_text": "You called it too late.\nBut the moment you think it's too late — is actually the earliest moment."
       }
     ]
   },
@@ -250,7 +250,7 @@
       },
       {
         "text": "Use this opportunity and leave it there",
-        "result_text": "You used the opportunity and didn't extend it further.\nConnections can also be closed by choice.\nThat wasn't wrong."
+        "result_text": "You used the opportunity and didn't extend it further.\nConnections can also be closed by choice."
       }
     ]
   }

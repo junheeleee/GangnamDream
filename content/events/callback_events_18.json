@@ -289,7 +289,7 @@
       },
       {
         "text": "아직도 아쉽다",
-        "result_text": "아직도 아쉬웠다.\n그게 투자의 속성이다.",
+        "result_text": "아직도 아쉬웠다.",
         "effects": {
           "mental": 1,
           "investment_skill": 1

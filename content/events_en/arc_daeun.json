@@ -260,11 +260,11 @@
   {
     "id": "arc_daeun_05_uncertain",
     "title": "The In-Between Distance",
-    "description": "They'd been seeing each other less.\nNo clear starting point for when.\nNo plans made. No avoidance either.\nJust — both getting busy.\n\nToday he ran into her on the street.\n\"Oh, hey.\" A long silence after that.\nThis had become their default.\n\nThey never officially ended things, so things never ended.\nThey never tried to continue, so things never continued.",
+    "description": "They'd been seeing each other less.\nNo clear starting point for when.\nNo plans made. No avoidance either.\nJust — both getting busy.\n\nToday he ran into her on the street.\n\"Oh, hey.\" A long silence after that.\n\nThey never officially ended things, so things never ended.\nThey never tried to continue, so things never continued.",
     "choices": [
       {
         "text": "\"Where does this leave us?\" Ask her directly.",
-        "result_text": "She thought for a while. Then: \"...I don't know. Me neither.\"\n\nBoth of them not knowing — that was itself a kind of answer.\nAfter that day, neither reached out. That was the answer too."
+        "result_text": "She thought for a while. Then: \"...I don't know. Me neither.\"\n\nBoth of them not knowing — that was itself a kind of answer.\nAfter that day, neither reached out."
       },
       {
         "text": "\"You doing okay?\" Let it pass.",

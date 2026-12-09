@@ -245,7 +245,7 @@
     "choices": [
       {
         "text": "Confirm the date in Busan and cancel the overlapping Seoul schedule now",
-        "result_text": "{name} booked a seat to Busan for the date they had agreed on, then canceled the overlapping Seoul schedule. He placed the booking number and cancellation time on the same screen.\n\nJiyeon zoomed in. \"Don't use my name as collateral for time. If you can't come, correct the record before passing the loss to me.\"\n\nThe long-distance promise remained in timestamps from two different cities, not in a claim that distance did not matter."
+        "result_text": "{name} booked a seat to Busan for the date they had agreed on, then canceled the overlapping Seoul schedule. He placed the booking number and cancellation time on the same screen.\n\nJiyeon zoomed in. \"Don't use my name as collateral for time. If you can't come, correct the record before passing the loss to me.\""
       },
       {
         "text": "Book the physical follow-up in his own name and show the delayed work beside it",
@@ -253,7 +253,7 @@
       },
       {
         "text": "Verify the family bill and deadline, then answer the issuer with his own limit",
-        "result_text": "{name} called the issuer, verified the text, amount, and deadline, and sent the limit he could bear. He did not fill the shortfall with Jiyeon's name or their relationship.\n\nJiyeon pointed to the two timestamps. \"When you learned and when you answered are terms too. That part is accurate now.\"\n\nOnly facts that could be checked across Busan and Seoul remained."
+        "result_text": "{name} called the issuer, verified the text, amount, and deadline, and sent the limit he could bear. He did not fill the shortfall with Jiyeon's name or their relationship.\n\nJiyeon pointed to the two timestamps. \"When you learned and when you answered are terms too. That part is accurate now.\""
       }
     ]
   },

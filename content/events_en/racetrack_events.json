@@ -6,7 +6,7 @@
     "choices": [
       {
         "text": "Just watch for now",
-        "result_text": "Watched two races. From the stands, the horses rounding the corners were fast and quiet. More to see than expected.\nNo betting. That was a choice too."
+        "result_text": "Watched two races. From the stands, the horses rounding the corners were fast and quiet. More to see than expected.\nNo betting."
       },
       {
         "text": "Pick a win ticket for yourself",
@@ -55,7 +55,7 @@
     "choices": [
       {
         "text": "Crumple the ticket",
-        "result_text": "5th place.\n\nA 10,000 won bill became a scrap of paper.\nLooked for the tip guy. He was already selling a different number to someone else.\n\nWalking down the stairs, {name} checked the time for the next race.\nThat was the problem."
+        "result_text": "5th place.\n\nA 10,000 won bill became a scrap of paper.\nLooked for the tip guy. He was already selling a different number to someone else.\n\nWalking down the stairs, {name} checked the time for the next race."
       },
       {
         "text": "Just laugh. That's what gambling is",
@@ -85,7 +85,7 @@
     "choices": [
       {
         "text": "Smile and say hello first",
-        "result_text": "\"Oh, you come here too?\"\nThey smiled back. Awkwardly.\n\"Sometimes.\"\n\nNeither said more. Each went to a different window.\nMonday came and went like nothing had happened.\nThat was easier for both of them."
+        "result_text": "\"Oh, you come here too?\"\nThey smiled back. Awkwardly.\n\"Sometimes.\"\n\nNeither said more. Each went to a different window.\nMonday came and went like nothing had happened."
       },
       {
         "text": "Pretend not to see them and move away",
