@@ -822,6 +822,8 @@ CURRENT_CONTRACT_TEXT_PINS = (
     (39700, '96d196f331c1d76da7ea011e01ba98dbce1ae1ad103e7c1cf54976785035751d'),
     # 2026-12-09 user note: narrator summary/aphorism endings removed from demo prose (Claude text owner).
     (39659, "3bc491860249c08eb085311f6fabd99429e189efd5b6f44d5d2280cc63bb876e"),
+    # 2026-12-09 user note: durations in minutes are written as digits (20분, 30분).
+    (39657, "f7d809041a864e9ca828814a32fc318aa6a5e4f175c1664788b30f31fe572fef"),
 )
 CURRENT_CONTRACT_EVENT_SEMANTICS_SHA256 = "4fc2e77e2bcf93327d9848dd37dfaafd676ac213530518edd40a6cee80105c0c"
 # Keep the pre-829 presentation transitions explicit instead of blessing an
@@ -853,6 +855,7 @@ CURRENT_CONTRACT_EVENT_SEMANTICS_PINS = (
     ("W6 optional feed exit", "e299620c379e9ff1d53fc6907f2feac1009ce9935e8c5ef8f46b1766ec1869d4"),
     ('First-year choice continuity', '8e7dea9b4ba5b153b21489211241091b488cad76175f3818636521fb99380042'),
     ("2026-12-09 narrator summary sweep", "a04af3d1b002b4881a2fdb741a38d2c06bf4e818b56d7d348b20c5477b9ede32"),
+    ("2026-12-09 minutes as digits", "67bc0def0b18a7bf6ad1fb06d35b60a5b172eb29aa9fefc57861b19c6cc4b318"),
 )
 CURRENT_CONTRACT_PAIR_PINS = (
     (
@@ -1529,8 +1532,8 @@ def current_source_contract_self_test() -> tuple[list[str], int]:
           == set(CURRENT_CONTRACT_SOURCE_FIELDS) | {"event_text_count"}, "only approved source expectation fields")
     check(len(compare_contract(manifest["source_contract"], observed)) == 6,
           "generic comparator stays exact")
-    check(len(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS) == 22
-          and len(CURRENT_CONTRACT_TEXT_PINS) == 18
+    check(len(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS) == 23
+          and len(CURRENT_CONTRACT_TEXT_PINS) == 19
           and len(CURRENT_CONTRACT_PAIR_PINS) == 5,
           "reviewed pin histories stay explicit")
 
@@ -1600,7 +1603,18 @@ def current_source_contract_self_test() -> tuple[list[str], int]:
     crash_id, reunion_id = "arc_jiyeon_01_crash", "arc_jiyeon_02_store"
     stop, sedan = "sinchon_bus_stop_after_rain_night", "sinchon_bus_stop_sedan_night"
     previous_events = copy.deepcopy(runtime["events"])
-    # 2026-12-09: reverse the narrator-summary sweep first; the rest of the
+    # 2026-12-09: undo minute digits, then the narrator-summary sweep.
+    for event_id, path, prior_value in read_json(ROOT / "tools/fixtures/minutes_digits_previous_fields.json"):
+        target = previous_events[event_id]
+        for key in path[:-1]:
+            target = target[key]
+        target[path[-1]] = prior_value
+    check(sha_rows(
+        f"{eid}\0{runtime['owners'][eid]}\0{json.dumps(previous_events[eid], ensure_ascii=False, separators=(',', ':'))}"
+        for eid in runtime["event_ids"]
+    ) == dict(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS)["2026-12-09 narrator summary sweep"],
+          "reversing only the minute digits reproduces the narrator-sweep demo")
+    # Then reverse the narrator-summary sweep; the rest of the
     # boundary chain then replays unchanged from the first-year snapshot.
     for event_id, path, prior_value in read_json(ROOT / "tools/fixtures/narrator_sweep_previous_fields.json"):
         target = previous_events[event_id]
