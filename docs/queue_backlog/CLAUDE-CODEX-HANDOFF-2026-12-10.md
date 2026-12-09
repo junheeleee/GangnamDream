@@ -38,6 +38,10 @@ Claude가 쓴 코드는 Codex 관례로 다시 본다. 고칠 곳이 있으면 �
 
 회사 장면이 늘 밤으로 보인다. 사무실 기본 배경이 야근하는 밤 그림 한 장이기 때문이다. `office_day.png`를 생성하고, `office`를 낮으로, 밤 장면 8개를 `office_night`로 배선한다. 회의실(41개 중 밤 9)·중개사무소(27개 중 밤 3)·단타 방도 같은 문제라 함께 처리한다. 사건 목록과 검증 방법은 [진단서](CLAUDE-OFFICE-DAY-BACKGROUND-2026-12-09.md)에 있다. 사용자가 직접 본 문제라 1번(회색 임시 화면) 다음으로 먼저 한다.
 
+## 7. 카지노 용어 자가검사 빨강 (기존 결함)
+
+`python3 tools/zh_dice_title_consumer_self_test.py --casino-glossary-only`가 `ORDER485_CASINO_GLOSSARY_FAIL`로 실패한다. #99 병합 전 main(`e9f68c5f5^1`)부터 현재까지 확인한 네 시점에서 모두 같다. CI(`audit.sh`)에는 없고 영향 검사(`audit_select`)에서만 걸린다. 오류는 `double_down initial cards`의 장수(sheet 2 기대, 1·3 후보)다. 카지노 용어 원문과 자가검사 기대값 중 어느 쪽이 낡았는지 판정한다.
+
 ## Claude 쪽에 남은 것
 
 - 4년차 영화 계획(진단 진행 중).

@@ -1550,7 +1550,7 @@
   },
   {
     "id": "father_missed_chance",
-    "title": "Father Was Hospitalized",
+    "title": "Dad Was Hospitalized",
     "description": "A call from your mother.\n\nYour father had collapsed, she said. Nothing too serious, but could you come visit?\n\n{name} checked the calendar. This month was packed too.\nHe checked the balance in his banking app. The goal was still far away.\n\nMother was waiting.",
     "choices": [
       {
@@ -1686,7 +1686,7 @@
   },
   {
     "id": "father_health_call",
-    "title": "Father's Voice",
+    "title": "Dad's Voice",
     "description": "Sunday evening. A call from your father.\n\n'Are you eating properly?'\n\nThat was always the whole of it. But this time there was a longer silence after.\n\nSomething he wanted to say but didn't. His voice was slightly different.",
     "choices": [
       {
@@ -1702,7 +1702,7 @@
   {
     "id": "father_first_visit",
     "title": "Going Home",
-    "description": "You went home for the first time in a long while.\n\nFather's house was unchanged. The floral calendar over the refrigerator, the photo frames beside the TV.\n\nYour father had cooked. Doenjang jjigae and grilled mackerel.\n\n'Is it good?' he asked.\n'Yes.' You meant it.",
+    "description": "You went home for the first time in a long while.\n\nDad's house was unchanged. The floral calendar over the refrigerator, the photo frames beside the TV.\n\nYour father had cooked. Doenjang jjigae and grilled mackerel.\n\n'Is it good?' he asked.\n'Yes.' You meant it.",
     "choices": [
       {
         "text": "Spend a long time talking. Even bring up the scam.",
@@ -1716,7 +1716,7 @@
   },
   {
     "id": "father_reconcile",
-    "title": "Father's Words",
+    "title": "Dad's Words",
     "description": "After finishing the doenjang jjigae, your father brought it up for the first time.\n\n'I was being greedy. Wanting a Gangnam apartment — that was my greed.'\n\nA long silence.\n\n'But you... you're doing well. Better than I did.'",
     "choices": [
       {

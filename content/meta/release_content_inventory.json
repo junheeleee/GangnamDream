@@ -263,7 +263,7 @@
     "ko_endings": 35,
     "en_endings": 35,
     "ending_ids_sha256": "3c26984721dc1ee6a18d472b854b30578982f43632d05a3d004ad99cb247c118",
-    "ending_content_sha256": "7226b1950247a8c2d3e2a162efa5c85ddf14277aa3117a9676fc9a1baadc8933",
+    "ending_content_sha256": "54931ae703c6a0f139318c18e169d126e411958b950b88bb79e636e747e356d0",
     "active_art_assets": 335,
     "source_raster_assets": 463,
     "packaged_raster_assets": 455,
@@ -591,7 +591,7 @@
         "expected_event_count": 143,
         "expected_file_count": 42,
         "expected_ids_sha256": "d1d70edf1c79c3a5118ed5d1a81bd7e361841da70eca0bd159a8525805f851b1",
-        "expected_content_sha256": "6277bc206f6d445b38c4635c9efeec3de3fe86d7647722c0ae34d37ff679ec44"
+        "expected_content_sha256": "32afd2f54860aef83e7cdeb116f1e64be6a19e31ab3f28fcd7ea37e8d85f05d3"
       },
       "facts": [
         {
@@ -664,7 +664,7 @@
         "tokens_ko": ["키스", "입을 맞", "첫날밤", "첫밤", "침대 위", "밤의 나머지", "불을 껐", "서로를 원"],
         "tokens_en": ["kiss", "first night", "on the bed", "rest of the night", "turned off the light", "wanted each other"],
         "reviewed_search_noise_ids": ["callback_cut_sns_echo", "arc_y4_father_final_contact_present", "arc_final_week"],
-        "expected_event_count": 125, "expected_file_count": 25, "expected_ids_sha256": "6c41177e2947aa046c1bf9dd021448592bd8a355f8af3ca55717745405862bf0", "expected_content_sha256": "1b7806eac7829b14cce8e0343284907ff548c000440ad702645f6ea29255713e"
+        "expected_event_count": 125, "expected_file_count": 25, "expected_ids_sha256": "6c41177e2947aa046c1bf9dd021448592bd8a355f8af3ca55717745405862bf0", "expected_content_sha256": "b23473e4ba33bb209c9db94a7cd6c2d79cf8c1d3ffd3c16ec585ed78c011d699"
       },
       "facts": [
         {
@@ -750,7 +750,7 @@
         "categories": ["anxiety"], "tags": ["anxiety"],
         "tokens_ko": ["공포", "두려", "무서", "겁이", "협박", "위협", "불안", "공황", "악몽", "위독", "돌아가셨", "사망", "임종", "애도"],
         "tokens_en": ["terror", "afraid", "fear", "threat", "anxiety", "panic", "nightmare", "critically ill", "passed away", "death", "grief"],
-        "expected_event_count": 130, "expected_file_count": 46, "expected_ids_sha256": "986ee9168012285b4ca7e4e9a01ee74094ba36e3c949a91d97ede448d203090c", "expected_content_sha256": "de15e5ab015509cc407eebf4840b56860ca12e67e92ab4f126e3b83312373d9a"
+        "expected_event_count": 130, "expected_file_count": 46, "expected_ids_sha256": "986ee9168012285b4ca7e4e9a01ee74094ba36e3c949a91d97ede448d203090c", "expected_content_sha256": "9e380a7d78cd953093a26946442d91ca89316679b6b17bf84b19f4947bb4ffeb"
       },
       "facts": [
         {
@@ -820,7 +820,7 @@
         "tokens_ko": ["대포통장", "보이스피싱", "사기", "횡령", "절도", "내부자거래", "폰지", "공범", "돈세탁", "검거"],
         "tokens_en": ["money mule", "voice phishing", "fraud", "embezz", "theft", "insider trading", "ponzi", "accomplice", "money laundering", "arrested"],
         "reviewed_search_noise_ids": ["arc_y4_family_partner_collision_jiyeon", "callback_tried_to_go_father_echo"],
-        "expected_event_count": 74, "expected_file_count": 41, "expected_ids_sha256": "7c435ee075a9716d6fda2b9ea26307224b2e7aedccbf003fdcd8743f62b7fd8d", "expected_content_sha256": "b9ae18df9268b20335a7260be85303a62a2d5bc284f17f584151b02b952fa934"
+        "expected_event_count": 74, "expected_file_count": 41, "expected_ids_sha256": "7c435ee075a9716d6fda2b9ea26307224b2e7aedccbf003fdcd8743f62b7fd8d", "expected_content_sha256": "33f8e2fac9a77a866b1019e6d4754236c0f7b2e295fd5130bf7092b0e30ee587"
       },
       "facts": [
         {
@@ -878,7 +878,7 @@
         "tokens_ko": ["소주", "맥주", "와인", "위스키", "막걸리", "술집", "술잔", "술자리", "술을", "취했", "숙취", "담배", "흡연", "마약", "수면제", "진통제", "처방약", "복용"],
         "tokens_en": ["soju", "beer", "wine", "whiskey", "drinking", "drunk", "hangover", "cigarette", "smoking", "narcotic", "sleeping pill", "painkiller", "prescription"],
         "reviewed_search_noise_ids": ["arc_36_body_signal", "arc_year3_close"],
-        "expected_event_count": 81, "expected_file_count": 38, "expected_ids_sha256": "67adea23f0055bb271aeca4ada1837bb4a2713f5c5a20f178cc7baadbd2819cb", "expected_content_sha256": "f1f6aa508b79cdb3f65ea72ccad75a03695a1e1df47229c787e3e3caf2a713ec"
+        "expected_event_count": 81, "expected_file_count": 38, "expected_ids_sha256": "67adea23f0055bb271aeca4ada1837bb4a2713f5c5a20f178cc7baadbd2819cb", "expected_content_sha256": "a75031d2bd0dd724f7c1667cbdb00da9e65ce1063e861e839213d14ecc95181c"
       },
       "facts": [
         {

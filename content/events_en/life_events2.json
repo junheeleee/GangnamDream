@@ -135,7 +135,7 @@
     "choices": [
       {
         "text": "Take the parents out for dinner. Small gesture.  (filial duty / expense)",
-        "result_text": "A nearby BBQ place. The three of them ate.\nFather asked, \"How's the food?\" Same as always.\nOn the walk home, {name} nearly cried."
+        "result_text": "A nearby BBQ place. The three of them ate.\nDad asked, \"How's the food?\" Same as always.\nOn the walk home, {name} nearly cried."
       },
       {
         "text": "Just save it. That's the real gift.  (frugality / goal)",

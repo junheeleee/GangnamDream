@@ -490,11 +490,11 @@
   {
     "id": "story_hometown_nostalgia_father_passed",
     "title": "Thinking of Home",
-    "description": "On the evening before the holiday rush, the news showed long lines at the express bus terminal. People hurried beneath the departure board carrying gift boxes. {name} opened the booking app and stared at the seats.\n\nAt home, a table Mother had prepared alone would be waiting, along with the pauses where neither of them knew how to begin talking about Father. {name} still had no ready answer for how life in Seoul was going.\n\nSeoul was suffocating, and home felt too heavy to return to. As more buses turned red with SOLD OUT, the smell of Mother's soup came back with impossible clarity.",
+    "description": "On the evening before the holiday rush, the news showed long lines at the express bus terminal. People hurried beneath the departure board carrying gift boxes. {name} opened the booking app and stared at the seats.\n\nAt home, a table Mother had prepared alone would be waiting, along with the pauses where neither of them knew how to begin talking about Dad. {name} still had no ready answer for how life in Seoul was going.\n\nSeoul was suffocating, and home felt too heavy to return to. As more buses turned red with SOLD OUT, the smell of Mother's soup came back with impossible clarity.",
     "choices": [
       {
         "text": "Go down anyway. I don't want Mother to be alone.",
-        "result_text": "{name} caught a canceled seat and went home. Opening the door released the smell of sesame oil and the sound of the television. The table held too many dishes for the people eating.\n\nMother asked about Seoul, and both of them paused whenever Father's name surfaced. {name} answered that what he did not know, he did not know; what had not happened yet, had not happened yet.\n\nOn the bus back to Seoul, the bag of side dishes was heavy. His chest was somehow lighter than it had been on the way down."
+        "result_text": "{name} caught a canceled seat and went home. Opening the door released the smell of sesame oil and the sound of the television. The table held too many dishes for the people eating.\n\nMother asked about Seoul, and both of them paused whenever Dad's name surfaced. {name} answered that what he did not know, he did not know; what had not happened yet, had not happened yet.\n\nOn the bus back to Seoul, the bag of side dishes was heavy. His chest was somehow lighter than it had been on the way down."
       },
       {
         "text": "Stay in Seoul this year. This is the right call.",

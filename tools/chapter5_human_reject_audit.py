@@ -1555,7 +1555,7 @@ def _general_outbound_errors(
                 "Minseo entered this room", "Minseo sat beside him", "He sat with Minseo",
                 "Minseo replied", "Minseo smiled", "Minseo nodded", "A read receipt appeared",
                 "A reply came", "The meeting was confirmed", "They confirmed the meeting",
-                "They agreed to meet", "Father replied", "A reply came from his father",
+                "They agreed to meet", "Father replied", "Dad replied", "A reply came from his father",
             ),
             "record_forbidden": ("pressed send", "After sending", "sent Minseo", "sent it to Minseo"),
         },

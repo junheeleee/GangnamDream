@@ -966,7 +966,7 @@
   {
     "id": "rel_family_visit_seoul_father_passed",
     "title": "Mother Came to Seoul",
-    "description": "A text came from Mom: 'I'll come up to Seoul next week. I miss you.' It was sudden. {name} could not bring himself to show her the gosiwon room, so they agreed to meet at a café near Hongdae. Watching Mother step off the bus and look around alone brought a rush of warmth and a strange weight. How much of life in Seoul after Father should {name} show her?",
+    "description": "A text came from Mom: 'I'll come up to Seoul next week. I miss you.' It was sudden. {name} could not bring himself to show her the gosiwon room, so they agreed to meet at a café near Hongdae. Watching Mother step off the bus and look around alone brought a rush of warmth and a strange weight. How much of life in Seoul after Dad should {name} show her?",
     "choices": [
       {
         "text": "Show her the reality honestly",
@@ -978,7 +978,7 @@
       },
       {
         "text": "Say you're busy and postpone it",
-        "result_text": "'I have a project this week,' {name} said. Mom replied with a short, 'All right.' Thinking about the time she must have spent preparing to come to Seoul alone after Father, that brevity stayed for a long time."
+        "result_text": "'I have a project this week,' {name} said. Mom replied with a short, 'All right.' Thinking about the time she must have spent preparing to come to Seoul alone after Dad, that brevity stayed for a long time."
       }
     ]
   }

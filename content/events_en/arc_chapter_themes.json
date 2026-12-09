@@ -63,7 +63,7 @@
   {
     "id": "arc_36_trust_crack",
     "title": "The Bill from Someone You Trusted",
-    "description": "By year four, {name} thought he had learned to read people. The man across from him at the pojangmacha pushed the water glass aside.\n\nThe man pushed over a thin envelope. The papers asked {name} to cover his share for just one month.\n\n\"Just bridge it under your name, hyung.\"\n{name}: \"Why does it need my name?\"\n\"Don't you trust me?\"\n\nThe signature box brought back the blurred name on Father's guarantee PDF. This was no grand fraud and no amount that would ruin him overnight. That made it hurt more. A large betrayal lets you get angry; a hairline crack first makes you doubt your own judgment.\n\n{name} looked from the envelope to the man's face. When a relationship sends a bill, it usually arrives with trust written across the top.",
+    "description": "By year four, {name} thought he had learned to read people. The man across from him at the pojangmacha pushed the water glass aside.\n\nThe man pushed over a thin envelope. The papers asked {name} to cover his share for just one month.\n\n\"Just bridge it under your name, hyung.\"\n{name}: \"Why does it need my name?\"\n\"Don't you trust me?\"\n\nThe signature box brought back the blurred name on Dad's guarantee PDF. This was no grand fraud and no amount that would ruin him overnight. That made it hurt more. A large betrayal lets you get angry; a hairline crack first makes you doubt your own judgment.\n\n{name} looked from the envelope to the man's face. When a relationship sends a bill, it usually arrives with trust written across the top.",
     "choices": [
       {
         "text": "Cut them off. A crack never seals back.",
@@ -90,8 +90,8 @@
     },
     "choices": [
       {
-        "text": "Call the ward again and confirm a time to review Father's medication",
-        "result_text": "{name} called the ward and began with the medication check he’d missed that Saturday. The nurse gave him the next available call, Tuesday at 4:10, and he saved the time beside the ward number.\n\nHe did not hear Father's voice. Only the ward number stood out, bold, in Tuesday's square."
+        "text": "Call the ward again and confirm a time to review Dad's medication",
+        "result_text": "{name} called the ward and began with the medication check he’d missed that Saturday. The nurse gave him the next available call, Tuesday at 4:10, and he saved the time beside the ward number.\n\nHe did not hear Dad's voice. Only the ward number stood out, bold, in Tuesday's square."
       },
       {
         "text": "Set aside a time this week for the visit he missed that day",
@@ -105,7 +105,7 @@
     "description": "On Monday morning the ward number still had the time of the missed medication check beside it. The last text from the contract contact was the cancellation of that day’s seat.\n\nThere was time to reschedule one appointment this week.\n\nBeside the ward’s call time he pencilled in the trip to the review room and back. He wouldn’t be back in time for the call.",
     "choices": [
       {
-        "text": "Call the ward again and confirm a time to review Father's medication",
+        "text": "Call the ward again and confirm a time to review Dad's medication",
         "result_text": "{name} called the ward and began with the medication check he’d missed that Saturday. The nurse gave him the next available call, Tuesday at 4:10, and he saved the time beside the ward number.\n\nThe review seat closed. The only square that reopened on this week's calendar was the ward."
       },
       {
@@ -373,11 +373,11 @@
       "pivoted_to_safe": "As on the day he changed direction to cap the loss, he had to mark the channel he would surrender first. Safety did not mean writing that all three could still fit.",
       "plays_hand": "At the crosswalk, he had listed money, skills, and people to contact under separate headings. He still had to check which entries he could use this weekend."
     },
-    "description": "Saturday, 3:18 p.m. Three times overlapped on {name}'s phone. At four he had a call to reconcile the medication chart with the ward where Father had been admitted again; at four thirty, a review of the deal's source terms; at five, a promise with Daeun outside the convenience store where they first met. Once travel was included, he could keep only one.\n\nDaeun wrote, ‘I'll wait where we first agreed.’ The deal lead would hold the review seat only until 4:40. Father had limited access to the ward phone and would answer once, at four. No one canceled another promise for him.\n\n{name}'s thumb hovered over the three alerts. The clock at the top of the screen turned to 3:19.",
+    "description": "Saturday, 3:18 p.m. Three times overlapped on {name}'s phone. At four he had a call to reconcile the medication chart with the ward where Dad had been admitted again; at four thirty, a review of the deal's source terms; at five, a promise with Daeun outside the convenience store where they first met. Once travel was included, he could keep only one.\n\nDaeun wrote, ‘I'll wait where we first agreed.’ The deal lead would hold the review seat only until 4:40. Dad had limited access to the ward phone and would answer once, at four. No one canceled another promise for him.\n\n{name}'s thumb hovered over the three alerts. The clock at the top of the screen turned to 3:19.",
     "choices": [
       {
         "text": "Keep the four o'clock call and reconcile Father's medications",
-        "result_text": "{name} called the ward and matched each medication the nurse read against the times in Father's notebook. At the second drug, Father caught his breath. \"I missed the evening one.\" {name} did not switch screens before the call ended.\n\nAt 4:40, the deal seat was canceled. Daeun sent one photograph of the convenience store's refrigerator light. One call had been kept, and the timestamps of two empty places were stored with it."
+        "result_text": "{name} called the ward and matched each medication the nurse read against the times in Dad's notebook. At the second drug, Dad caught his breath. \"I missed the evening one.\" {name} did not switch screens before the call ended.\n\nAt 4:40, the deal seat was canceled. Daeun sent one photograph of the convenience store's refrigerator light. One call had been kept, and the timestamps of two empty places were stored with it."
       },
       {
         "text": "Cancel the review and go to where Daeun is waiting",
@@ -397,11 +397,11 @@
       "pivoted_to_safe": "As on the day he changed direction to cap the loss, he had to mark the channel he would surrender first. Safety did not mean writing that all three could still fit.",
       "plays_hand": "At the crosswalk, he had listed money, skills, and people to contact under separate headings. He still had to check which entries he could use this weekend."
     },
-    "description": "Saturday, 2:50 p.m. Three times overlapped beneath the departure board at Seoul Station. At four, {name} had a call to reconcile the medication chart with the ward where Father had been admitted again; at four thirty, a contract review in Seoul; at 6:10, a promise to meet Jiyeon at Busan Station. Twelve minutes remained before boarding closed.\n\nJiyeon wrote, ‘Do not turn this into a story where I came to Seoul. I am waiting in Busan today.’ The deal lead would hold the seat only until 4:40, and the ward could connect once at four.\n\n{name} had to buy the ticket, find a quiet place for the call, or remain in Seoul and go to the review room. Pressing one would make the other two times unrecoverable.",
+    "description": "Saturday, 2:50 p.m. Three times overlapped beneath the departure board at Seoul Station. At four, {name} had a call to reconcile the medication chart with the ward where Dad had been admitted again; at four thirty, a contract review in Seoul; at 6:10, a promise to meet Jiyeon at Busan Station. Twelve minutes remained before boarding closed.\n\nJiyeon wrote, ‘Do not turn this into a story where I came to Seoul. I am waiting in Busan today.’ The deal lead would hold the seat only until 4:40, and the ward could connect once at four.\n\n{name} had to buy the ticket, find a quiet place for the call, or remain in Seoul and go to the review room. Pressing one would make the other two times unrecoverable.",
     "choices": [
       {
-        "text": "Delay boarding and keep the four o'clock call with Father",
-        "result_text": "{name} entered a quiet call booth in the station and connected to the ward. The Busan train departed while he matched the nurse's medication names against Father's notebook. Father ended with, \"You heard it yourself. That's enough.\"\n\nThe review seat was canceled. Jiyeon received no invented photograph of an empty chair, only {name}'s sentence that he would not arrive. The kept call and two missed times remained on the same screen."
+        "text": "Delay boarding and keep the four o'clock call with Dad",
+        "result_text": "{name} entered a quiet call booth in the station and connected to the ward. The Busan train departed while he matched the nurse's medication names against Father's notebook. Dad ended with, \"You heard it yourself. That's enough.\"\n\nThe review seat was canceled. Jiyeon received no invented photograph of an empty chair, only {name}'s sentence that he would not arrive. The kept call and two missed times remained on the same screen."
       },
       {
         "text": "Board for Busan and arrive at the time promised to Jiyeon",
@@ -421,11 +421,11 @@
       "pivoted_to_safe": "As on the day he changed direction to cap the loss, he had to mark the channel he would surrender first. Safety did not mean writing that all three could still fit.",
       "plays_hand": "At the crosswalk, he had listed money, skills, and people to contact under separate headings. He still had to check which entries he could use this weekend."
     },
-    "description": "Saturday, 3:18 p.m. Three times overlapped on {name}'s phone: a four o'clock call with the ward where Father had been admitted again, a four-thirty review of the source terms, and the 5:10 cutoff for his own after-hours clinic. His fingertips had been trembling since morning.\n\nThe ward could connect once at four. The deal lead had already charged a seat deposit. The clinic instructions said intake existed only if the patient arrived and showed identification. No one else could enter any of the three windows for him.\n\n{name} pressed his shaking hands between his knees and scrolled the three alerts up and down.",
+    "description": "Saturday, 3:18 p.m. Three times overlapped on {name}'s phone: a four o'clock call with the ward where Dad had been admitted again, a four-thirty review of the source terms, and the 5:10 cutoff for his own after-hours clinic. His fingertips had been trembling since morning.\n\nThe ward could connect once at four. The deal lead had already charged a seat deposit. The clinic instructions said intake existed only if the patient arrived and showed identification. No one else could enter any of the three windows for him.\n\n{name} pressed his shaking hands between his knees and scrolled the three alerts up and down.",
     "choices": [
       {
-        "text": "Keep the ward call at four and verify Father's medications",
-        "result_text": "{name} connected to the ward and read the names and times on each medication packet. Father admitted missing one evening dose, and the nurse recorded the next check. {name} did not open another alert before the call ended.\n\nThe deal-seat deposit was lost, and after-hours intake closed. One person's medication had been verified; {name}'s trembling hand and the closed deal window remained."
+        "text": "Keep the ward call at four and verify Dad's medications",
+        "result_text": "{name} connected to the ward and read the names and times on each medication packet. Dad admitted missing one evening dose, and the nurse recorded the next check. {name} did not open another alert before the call ended.\n\nThe deal-seat deposit was lost, and after-hours intake closed. One person's medication had been verified; {name}'s trembling hand and the closed deal window remained."
       },
       {
         "text": "Go to after-hours intake and show someone his own symptoms",
@@ -442,7 +442,7 @@
     "title": "Daeun at Two A.M.",
     "description": "At 2:12 a.m., the bell rang for the third time. When {name} opened the door, Daeun saw his sweat-soaked shirt, shaking hand, and the cup on the floor. She stopped one step short. \"{name}, may I hold your arm? Or should I call emergency services first?\"\n\nThe laptop showed a file deadline of 2:30. After-hours intake was an eleven-minute taxi ride away; eighteen minutes remained to finish the file. He could not do both.\n\nDaeun stood in the entryway, looking only at {name}'s wrist.",
     "description_memory_if_known": {
-      "arc_y4_missed_cost_seen&arc_y4_missed_cost_repaired_father": "Just before this, {name} had called the ward and confirmed Tuesday's medication-review time with Father. That call did not decide the medical outcome, and tonight still left a real choice between his own body and the deadline.",
+      "arc_y4_missed_cost_seen&arc_y4_missed_cost_repaired_father": "Just before this, {name} had called the ward and confirmed Tuesday's medication-review time with Dad. That call did not decide the medical outcome, and tonight still left a real choice between his own body and the deadline.",
       "arc_y4_missed_cost_seen&arc_y4_missed_cost_repaired_person": "Earlier, {name} had allowed for travel time and set down a time to return in his calendar. Tonight he looked between the laptop's deadline and the late-night clinic information. Daeun was still waiting in front of him, watching his trembling wrist.",
       "arc_y4_missed_cost_seen&arc_y4_missed_cost_repaired_deal": "Just before this, {name} had confirmed another source-contract review seat and its added deposit. The recovered review time sharpened tonight's deadline but did not examine his trembling hand."
     },
@@ -466,7 +466,7 @@
     "title": "A Call Open from Busan",
     "description": "At 2:12 a.m., Jiyeon in Busan saw {name}'s hand slip twice on their video call. Only her own window and rain showed behind her. She had not arrived in his Seoul entryway and could not arrive soon.\n\n\"Minjun, set the phone on the floor and give only the onset time. I will not decide for you.\" His laptop showed a deadline of 2:30, and after-hours intake in Seoul was an eleven-minute taxi ride away.\n\nFrom Busan, Jiyeon could remain on the line while he contacted emergency services. In Seoul, {name} could open the door. Or he could return to the deadline, or end the call and remain alone.",
     "description_memory_if_known": {
-      "arc_y4_missed_cost_seen&arc_y4_missed_cost_repaired_father": "Just before this, {name} had called the ward and confirmed Tuesday's medication-review time with Father. The call did not decide the medical outcome, and Jiyeon in Busan could not open his own medical channel tonight.",
+      "arc_y4_missed_cost_seen&arc_y4_missed_cost_repaired_father": "Just before this, {name} had called the ward and confirmed Tuesday's medication-review time with Dad. The call did not decide the medical outcome, and Jiyeon in Busan could not open his own medical channel tonight.",
       "arc_y4_missed_cost_seen&arc_y4_missed_cost_repaired_person": "Just before this, {name} had sent Jiyeon in Busan two workable times and locked the confirmed one into his calendar. The distance remained, and tonight again demanded one choice between his body and the deadline.",
       "arc_y4_missed_cost_seen&arc_y4_missed_cost_repaired_deal": "Just before this, {name} had confirmed another source-contract review seat and its added deposit. The recovered review time sharpened tonight's deadline but did not open a clinic in Seoul."
     },
@@ -490,7 +490,7 @@
     "title": "The Door Still Shut",
     "description": "At 2:12 a.m., {name} sat on the entryway floor with an after-hours help page open. His fingertips shook, and a tight line ran from his left temple into his neck. The screen held an emergency-call button, a file deadline of 2:30, and the final intake time.\n\nThe corridor sensor light went off and on again. The cold of the floor tiles came up through his trousers, and the palm gripping his phone was slick. Only the laptop fan kept a steady hum deeper in the room.\n\nUnless {name} spoke, no one knew what was happening to his body.",
     "description_memory_if_known": {
-      "arc_y4_missed_cost_seen&arc_y4_missed_cost_repaired_father": "Just before this, {name} had called the ward and confirmed Tuesday's medication-review time with Father. The call did not decide the medical outcome, and no new person appeared to handle his own care tonight.",
+      "arc_y4_missed_cost_seen&arc_y4_missed_cost_repaired_father": "Just before this, {name} had called the ward and confirmed Tuesday's medication-review time with Dad. The call did not decide the medical outcome, and no new person appeared to handle his own care tonight.",
       "arc_y4_missed_cost_seen&arc_y4_missed_cost_repaired_person": "Earlier, {name} had allowed for travel time and set down a time to return in his calendar. Tonight the screen held a 2:30 deadline and the last intake time. His fingertips trembled as he read the same line again.",
       "arc_y4_missed_cost_seen&arc_y4_missed_cost_repaired_deal": "Just before this, {name} had confirmed another source-contract review seat and its added deposit. The recovered review time sharpened tonight's deadline but did not examine his trembling hand."
     },
@@ -519,26 +519,26 @@
     "choices": [
       {
         "text": "Send Daeun the address and open the restaurant door together",
-        "result_text": "{name} sent the address and reservation name, then waited outside for Daeun. At 6:02, they opened the door side by side. Looking at three bowls, Father asked Daeun, \"Will you stay in Seoul to fit Minjun's plan?\"\n\nDaeun set down her glass. \"I will speak for my own plan, sir.\" {name} did not answer for her. He had turned down the paid assignment, and the uncomfortable table truly began."
+        "result_text": "{name} sent the address and reservation name, then waited outside for Daeun. At 6:02, they opened the door side by side. Looking at three bowls, Dad asked Daeun, \"Will you stay in Seoul to fit Minjun's plan?\"\n\nDaeun set down her glass. \"I will speak for my own plan, sir.\" {name} did not answer for her. He had turned down the paid assignment, and the uncomfortable table truly began."
       },
       {
         "text": "Tell Daeun he will go alone and arrive at the family table",
-        "result_text": "{name} wrote to Daeun, ‘I will keep this as a place where I answer alone today.’ She did not call that an agreement. She replied, \"Do not say you chose it because of me.\"\n\n{name} entered the restaurant before six and sat across from Father. The chair beside him stayed empty. He missed the paid assignment; only the responsibility to explain why he came alone remained at the table."
+        "result_text": "{name} wrote to Daeun, ‘I will keep this as a place where I answer alone today.’ She did not call that an agreement. She replied, \"Do not say you chose it because of me.\"\n\n{name} entered the restaurant before six and sat across from Dad. The chair beside him stayed empty. He missed the paid assignment; only the responsibility to explain why he came alone remained at the table."
       },
       {
         "text": "Cancel the restaurant and go to the paid site at five",
-        "result_text": "{name} canceled two places at the restaurant and sent Daeun and Father the same line separately: ‘I have to go to the site today. I'm sorry.’\n\nHis site entry was recorded at five. He sent a request to confirm the fee. No soup was served at the restaurant. Daeun and Father remained people who had never seen each other's expression."
+        "result_text": "{name} canceled two places at the restaurant and sent Daeun and Dad the same line separately: ‘I have to go to the site today. I'm sorry.’\n\nHis site entry was recorded at five. He sent a request to confirm the fee. No soup was served at the restaurant. Daeun and Dad remained people who had never seen each other's expression."
       }
     ]
   },
   {
     "id": "arc_y4_family_partner_collision_jiyeon",
     "title": "Three People's Right to Correct",
-    "description": "At 12:40 on Saturday, Father had come to Seoul for the first time since leaving hospital. His restaurant reservation was for six, and the last train that gave Jiyeon comfortable time to travel from Busan left at 1:10. She wrote, \"If you confirm by 12:55 that you want me there, I will buy my own ticket.\" She was not described as already in Seoul.\n\nAt the same time, a notice offered {name} paid on-site work from five to ten. He could ask Jiyeon to travel and attend together, meet family alone, or go to the paid site.\n\nOne choice cost a Busan-Seoul round trip, one left an empty chair, and one spent the entire table.",
+    "description": "At 12:40 on Saturday, Dad had come to Seoul for the first time since leaving hospital. His restaurant reservation was for six, and the last train that gave Jiyeon comfortable time to travel from Busan left at 1:10. She wrote, \"If you confirm by 12:55 that you want me there, I will buy my own ticket.\" She was not described as already in Seoul.\n\nAt the same time, a notice offered {name} paid on-site work from five to ten. He could ask Jiyeon to travel and attend together, meet family alone, or go to the paid site.\n\nOne choice cost a Busan-Seoul round trip, one left an empty chair, and one spent the entire table.",
     "choices": [
       {
         "text": "Confirm with Jiyeon and let her book the trip from Busan to Seoul",
-        "result_text": "At 12:50, {name} wrote, ‘I want us to go together.’ Jiyeon bought a Busan departure under her own name and shared the seat number. At 6:03, they met outside the restaurant and entered together.\n\nWhen Father asked whether they would live in Seoul, Jiyeon corrected him first. \"I still live in Busan. I made a round trip today.\" The paid site was lost, but the table and travel cost became real records."
+        "result_text": "At 12:50, {name} wrote, ‘I want us to go together.’ Jiyeon bought a Busan departure under her own name and shared the seat number. At 6:03, they met outside the restaurant and entered together.\n\nWhen Dad asked whether they would live in Seoul, Jiyeon corrected him first. \"I still live in Busan. I made a round trip today.\" The paid site was lost, but the table and travel cost became real records."
       },
       {
         "text": "Do not ask Jiyeon to travel; go to the family table alone",
@@ -546,7 +546,7 @@
       },
       {
         "text": "Close the restaurant and travel plan; go to the paid site at five",
-        "result_text": "Before Jiyeon bought a ticket, {name} withdrew the travel request and canceled the restaurant. He separately told Jiyeon and Father that he would not speak as if they had met.\n\nHis site entry was recorded at five. He sent a request to confirm the fee. Neither the Busan departure nor the Seoul table opened. What remained was the site entry time and a cancellation sent to two people."
+        "result_text": "Before Jiyeon bought a ticket, {name} withdrew the travel request and canceled the restaurant. He separately told Jiyeon and Dad that he would not speak as if they had met.\n\nHis site entry was recorded at five. He sent a request to confirm the fee. Neither the Busan departure nor the Seoul table opened. What remained was the site entry time and a cancellation sent to two people."
       }
     ]
   },
@@ -701,7 +701,7 @@
       },
       {
         "text": "Confirm medications, transfer referral, and guardian contacts with the ward",
-        "result_text": "At 11:50, {name} connected to the ward and matched Father's packets against the nurse's list. He confirmed the next-day cardiology referral number, transfer hospital if symptoms worsened, and order of night guardian calls.\n\nAt midnight the payment deadline and {name}'s own clinic window closed. His father was not better. But if his breathing worsened tonight, it was settled now who would call whom first."
+        "result_text": "At 11:50, {name} connected to the ward and matched Dad's packets against the nurse's list. He confirmed the next-day cardiology referral number, transfer hospital if symptoms worsened, and order of night guardian calls.\n\nAt midnight the payment deadline and {name}'s own clinic window closed. His father was not better. But if his breathing worsened tonight, it was settled now who would call whom first."
       }
     ]
   },
@@ -753,7 +753,7 @@
       },
       {
         "text": "Confirm medications, transfer referral, and guardian contacts with the ward",
-        "result_text": "{name} connected to the ward and matched Father's medicine packets against the nursing record. He confirmed the next-day referral number, transfer hospital, and order of night guardian calls, then read each item back.\n\nAt midnight the payment deadline and {name}'s own clinic window closed. His father was not better. But if his breathing worsened tonight, it was settled now who would call whom first."
+        "result_text": "{name} connected to the ward and matched Dad's medicine packets against the nursing record. He confirmed the next-day referral number, transfer hospital, and order of night guardian calls, then read each item back.\n\nAt midnight the payment deadline and {name}'s own clinic window closed. His father was not better. But if his breathing worsened tonight, it was settled now who would call whom first."
       }
     ]
   }

@@ -250,7 +250,7 @@ W239_PAPER_ACTION_ANCHORS = {
     },
     "2": {
         "ko": "{name}은 아버지 보증 사본 뒤에 무이체 통지를 넣고",
-        "en": "{name} placed the non-transfer notice behind Father's guarantee",
+        "en": "{name} placed the non-transfer notice behind Dad's guarantee",
         "ja": "{name}は父の保証書のコピーの後ろに、振込をしなかったという通知を入れ",
         "zh-CN": "{name}把未转账通知放在父亲的担保副本后",
         "zh-TW": "{name}把未轉帳通知放到父親的保證副本後面",

@@ -1,7 +1,7 @@
 [
   {
     "id": "callback_father_going_soon_echo",
-    "title": "After Learning Father Doesn't Have Long",
+    "title": "After Learning Dad Doesn't Have Long",
     "description": "Two months since he learned his father didn't have much time left.\nHe'd been carrying that knowledge.\nToday a call came from his father.",
     "choices": [
       {
@@ -181,7 +181,7 @@
   },
   {
     "id": "callback_promised_father_gangnam_echo",
-    "title": "The Promise to Your Father",
+    "title": "The Promise to Your Dad",
     "description": "Three months since you promised your father you'd make it to Gangnam.\nThat promise had stayed heavy.\nToday a text came from him. 'How are you doing.'",
     "choices": [
       {
