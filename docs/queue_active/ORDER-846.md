@@ -78,12 +78,37 @@ story_facts = {
 | `block` | 그 사건을 예약·추첨 후보에서 뺀다 | 무작위·회수 사건만. 고정 일정 장면 금지 |
 
 - **첫 적용 대상(12-10 2년차 원장):** `arc_jiyeon_03_offer` 선택 1·2의 결과가 번호를 처음 주고받는다. 측정 판 대부분은 1년차에 이미 번호를 교환했다(`jiyeon_shared_phone`). 선택 결과 단위의 변형(`result_text_if_fact.<key>`)이 필요하다. 지금 엔진은 선택 결과 변형이 없다.
+- **적용 대기 목록(12-10, 1~3년차 원장에서 미룬 것).** 장부가 들어오면 아래를 원래 의도대로 되돌린다. 지금 원고는 “어느 판에도 맞는 중립 문장”으로 임시 처리돼 있다. 원래 문장은 각 커밋 직전 판에 있다.
+
+  | 사건 | 지금(임시) | 장부로 할 일 | 조건 |
+  |---|---|---|---|
+  | `arc_jiyeon_03_offer` 선택 1·2 결과 | 번호를 처음 주고받음(대부분 판에서 재교환) | `result_text_if_fact` 변형 | `jiyeon_shared_phone` 있음 |
+  | `arc_jaehyuk_aftermath` 선택 0 | “그때 모아 둔 자료를 꺼내 본다” | 원문 “경찰에 넘겼던 증거를 떠올린다”/“제출했던 자료의 사본” 복원 + `hide_choice:0` | `jaehyuk_reported` 없음이면 숨김 |
+  | `arc_jaehyuk_aftermath` 선택 2 | “기사를 끝까지 읽는다”, “사람들이 하나씩 잃은 돈” | 원문 “피해자로서…”, “{name}의 돈도 그 안에” 복원 + `hide_choice:2` | 투자한 판만(`jaehyuk_refused` 없음) |
+  | `arc_daeun_05_together` | “노트북 화면” | `variant`로 보유 종목 있는 판만 “투자 화면” | `holdings` 비어 있지 않음 |
+  | `story_three_year` 선택 2 | “장보기, 운동, 공부” | `variant`로 직업 판은 “출근, 운동, 공부” | `job` 있음 |
+  | `arc_daeun_hometown_2`, `…_table_daughter` | “반찬통에 담아 오던”, “{name}의 방으로” | `variant`로 그때 고시원이던 판만 “고시원으로” | 다은이 반찬을 가져오던 주의 `housing` |
+
+  주의: `tools/audit.py`(선택지 검사, 약 1053행)는 `choices[].conditions`를 돈·능력치·몸 임계로만 허용한다. 12-10에 `flag` 조건으로 숨기려다 CI가 막았다. `hide_choice`는 사건 JSON의 `conditions`가 아니라 원장 `on_fail`로 구현하고, 숨긴 선택의 원래 인덱스는 그대로 둔다(저장·영수증 호환).
 - 고정 장면은 절대 막지 않는다. 일정이 비면 이야기가 끊긴다. 고정 장면은 `variant`나 `hide_choice`만 쓴다.
 - 모름(옛 저장)은 `variant`면 대체 문단, `block`이면 막지 않음, `hide_choice`면 숨기지 않음.
 
 ### F4. 경과 시간 자리표시자
 
 글에 박힌 “10개월” 같은 숫자를 계산으로 바꾼다. `{since:arc_intro_03_sns}` → 한국어 “8개월”, 영어 “eight months”, 일본어 “8か月”, 중국어 “8个月/8個月”. 4주 미만은 “몇 주”, 4주 이상은 달, 48주 이상은 해 단위. 번역 원장 검사가 자리표시자를 숫자로 세지 않게 예외를 둔다.
+
+- **적용 대기 목록(12-10).** 지금 원고는 숫자를 빼거나 측정값으로 고정해 두었다. 장부가 들어오면 자리표시자로 바꾼다.
+
+  | 사건 | 지금 | 자리표시자 |
+  |---|---|---|
+  | `callback_medication_ignored_echo` | “그날 어머니가 보낸 문장”(원래 “석 달 전”, 실측 11주) | `{since:ignored_medication_signal}` |
+  | `callback_sent_money_instead_echo` | “두 달 반 전”(실측 9주에 맞춘 고정값) | `{since:sent_money_instead}` |
+  | `callback_daeun_married_echo` | “몇 달이 지났다” | `{since:arc_daeun_year3_apart}` |
+  | `arc_quit_job` | “그동안의 출근과 야근”(원래 “몇 달”, 실측 1년 반 이상) | `{since:첫 출근}` |
+  | `arc_35_alone` | “서울에 산 지 2년이 넘었다” | `{since:게임 시작}` |
+  | `egg_gambling_mirror` | “처음 서울에 올라와”(원래 “5년 전”, 실측 2년 8개월) | `{since:게임 시작}` |
+
+  시기 조건으로 막아 둔 회수도 장부의 경과로 바꿀 수 있다: `callback_jiyeon_took_money_weight`(“사고 다음 날”, 지금 `max_turn 30`) → 사고 뒤 1주 이내, `callback_jiyeon_got_angry_aftermath`(지금 `max_turn 30`) → 사고 뒤 몇 주 이내, `callback_shared_doubt_echo`(지금 `min_turn 76`) → 현수 재회 뒤.
 
 ### F5. 같은 장부를 읽는 곳 (뒤 단계)
 
