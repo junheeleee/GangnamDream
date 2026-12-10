@@ -465,6 +465,8 @@ def _condition_ok(state: SimState, conditions: dict, week: int) -> bool:
         if key == "max_job_tier" and int(JOBS.get(state.job_id, {}).get("tier", 999)) > int(req): return False
         if key == "job_category" and str(JOBS.get(state.job_id, {}).get("category", "")) != str(req): return False
         if key == "flag" and str(req) not in state.flags: return False
+        if key == "any_flag" and (not isinstance(req, list) or state.flags.isdisjoint(req)):
+            return False
         if key == "no_flag":
             values = req if isinstance(req, list) else [req]
             if any(str(value) in state.flags for value in values): return False
