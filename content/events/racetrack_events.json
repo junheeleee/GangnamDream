@@ -229,7 +229,7 @@
   },
   {
     "id": "race_big_win",
-    "title": "복승 적중",
+    "title": "쌍승 적중",
     "description": "연속 두 경주를 맞혔다.\n\n1등, 2등 마 두 마리 순서까지 맞히는 쌍승이었다.\n\n환급금이 화면에 떴다. 베팅금의 18배.\n\n주변 아저씨들이 박수를 쳤다. {name}은 마권을 손에 쥔 채 멍했다.",
     "category": "gambling",
     "rarity": "rare",

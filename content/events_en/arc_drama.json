@@ -47,7 +47,7 @@
   {
     "id": "arc_sangchul_deduction_career",
     "title": "The Road Up",
-    "description": "The old business record preserved Sangchul's full name. Second floor of an aging building in Mapo. Smaller than the office he had now, and closed in the year the Han PD case broke.\n\nSangchul had told Minjun the story on their first day: Chungcheong, manual labor, security work, then learning real estate.\n\nThat part was true. The birth year and opening date matched too.\n\nMinjun returned to the article. The address beside 'Mr. Im, real-estate broker' was partly redacted. What remained said Mapo, the same neighborhood.\n\nOne more match would turn suspicion into a name. Dad's paid-in-full certificate carried the case number.",
+    "description": "The old business record preserved Sangchul's full name. Second floor of an aging building in Mapo. Smaller than the office he had now, and closed in the year the Han PD case broke.\n\nSangchul had told him about coming up from Chungcheong with no connections, and about night school. He had never said what he did in the ten-odd years between night school and his first apartment.\n\nWhat he had said was true. The birth year matched. This office had opened and closed inside the years he left out.\n\nMinjun returned to the article. The address beside 'Mr. Im, real-estate broker' was partly redacted. What remained said Mapo, the same neighborhood.\n\nOne more match would turn suspicion into a name. Dad's paid-in-full certificate carried the case number.",
     "choices": [
       {
         "text": "Match it against the case number on Dad's certificate",
@@ -245,7 +245,10 @@
   {
     "id": "arc_jaehyuk_mirror",
     "title": "The Same Question",
-    "description": "A message came from Jaehyuk. The chat that had gone silent after the fraud rose to the top of the screen.\n\n\"Minjun. I'm working on an investment deal. Could you co-sign for me, just this once?\"\n\nCo-sign. That word arrived before the rest of the sentence. Dad had been ruined by someone's urgent request and a single signature.\n\n{name} understood that he was the one sitting in the requested seat now.",
+    "description": "A message came from Jaehyuk. The chat that had gone silent since the arrest story rose to the top of the screen. The first line was short. \"I'm out on bail.\"\n\n\"Minjun. I'm working on an investment deal. Could you co-sign for me, just this once?\"\n\nCo-sign. That word arrived before the rest of the sentence. Dad had been ruined by someone's urgent request and a single signature.\n\n{name} understood that he was the one sitting in the requested seat now.",
+    "description_if_known": {
+      "jaehyuk_reported": "A message came from Jaehyuk. The chat had gone silent the day {name} handed the files to the police. The first line was short. \"I'm out on bail.\"\n\n\"Minjun. I'm working on an investment deal. Could you co-sign for me, just this once?\"\n\nCo-sign. That word arrived before the rest of the sentence. Dad had been ruined by someone's urgent request and a single signature. {name} could not read what Jaehyuk meant by asking this of the man who had reported him.\n\n{name} understood that he was the one sitting in the requested seat now."
+    },
     "choices": [
       {
         "text": "Open the chat and ask who needs the guarantee.",

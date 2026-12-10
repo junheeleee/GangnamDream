@@ -65,7 +65,7 @@
   {
     "id": "callback_jiyeon_honest_referral",
     "title": "Han Jiyeon's Introduction",
-    "description": "A message from Han Jiyeon.\n'you know a tax accountant who manages personal portfolios.\nWant to meet them? You thought you'd click.'",
+    "description": "A message from Han Jiyeon.\n'Someone my tax accountant knows. They manage personal portfolios.\nWant to meet them? I think you two would get along.'",
     "choices": [
       {
         "text": "Meet them",
@@ -84,7 +84,7 @@
     "choices": [
       {
         "text": "Meet and talk directly",
-        "result_text": "A café for one hour.\nHer mother's expression never changed.\nComing out, he called Jiyeon. 'I talked to your mom.'\nA brief silence. '...I know. Thank you.'"
+        "result_text": "A café for one hour.\nHer mother's expression never changed.\nComing out, he called Jiyeon. 'I met your mother.'\nA brief silence. '...I know. Thank you.'"
       },
       {
         "text": "This is Jiyeon's choice to make",
@@ -110,7 +110,7 @@
   {
     "id": "callback_jaehyuk_exploited_retaliate",
     "title": "Jaehyuk's Counteroffer",
-    "description": "A call from Jaehyuk.\n'Hey. I thought about it. This isn't fair.\nI want some of what I paid you back. Don't forget I've got leverage on you too.'\nCan't tell if he's bluffing.",
+    "description": "A call from Jaehyuk, out on bail.\n'Hey. I thought about it. This isn't fair.\nI want some of what I paid you back. Don't forget I've got leverage on you too.'\nCan't tell if he's bluffing.",
     "choices": [
       {
         "text": "\"I'm keeping the evidence.\" Return 3 million won and refuse any further demands.",

@@ -846,6 +846,9 @@
     "id": "arc_sangchul_jiyeon_reveal",
     "title": "Where Two Worlds Sit Side by Side",
     "description": "With a decision looming, he went to see Sangchul.\nTo ask for advice.\n\nIn the course of the conversation, Jiyeon came up. He hadn't meant to, but\nit came naturally — that he'd gotten to know her, that he'd been offered something on a real-estate deal.\n\nSangchul's expression changed.\n\n\"Jiyeon. Her surname's Han?\" \"Yes.\"\n\"Whose family is she from?\" \"Construction, I heard...\"\nSangchul thought for a moment, then said, low,\n\n\"Han PD Construction.\"\n\nThat name. The very one that had slipped past at the last gathering.\nSangchul's face had gone rigid.\n\"She brought up a presale deal from that family, didn't she?\"",
+    "description_if_known": {
+      "arc_sangchul_deduction_seen": "He took the presale proposal Jiyeon had given him to Sangchul's office.\nNot because he needed advice. He wanted to see Sangchul's face when that name came up.\n\nPartway through, he mentioned Jiyeon. Only that she had offered him something on a real-estate deal.\n\nSangchul's expression changed.\n\n\"Jiyeon. Her surname's Han?\" \"Yes.\"\n\"Whose family is she from?\" \"Construction, I heard...\"\nSangchul thought for a moment, then said, low,\n\n\"Han PD Construction.\"\n\nThe same name he had matched against a case number in the small hours. Sangchul said it first, and still said nothing about his old Mapo office appearing in the article about that case.\n\"She brought up a presale deal from that family, didn't she?\""
+    },
     "choices": [
       {
         "text": "\"Yes. Is there a problem?\"",

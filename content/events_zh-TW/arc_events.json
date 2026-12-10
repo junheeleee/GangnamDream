@@ -519,6 +519,9 @@
     "id": "arc_sangchul_jiyeon_reveal",
     "title": "兩個世界相連的地方",
     "description": "做決定前，去找了 Im Sangchul。\n想聽聽他的意見。\n\n聊著聊著，提到了 Han Jiyeon。不是刻意的，\n只是很自然地——說認識了這個人，收到了不動產相關的提案。\n\nIm Sangchul 的表情變了。\n\n「Han Jiyeon。姓 Han？」 「對。」\n「誰家的女兒？」 「聽說是做營造的……」\nIm Sangchul 想了一下，壓低聲音。\n\n「HanPD 建設。」\n\n那個名字。正是上次聚會裡一閃而過的名字。\nIm Sangchul 的臉繃著。\n「她提起自家的預售案了吧？」",
+    "description_if_known": {
+      "arc_sangchul_deduction_seen": "他帶著 Jiyeon 給的預售提案，去了 Im Sangchul 的事務所。\n不是為了聽意見。他想看看那個名字擺在眼前時，Sangchul 會是什麼表情。\n\n聊到一半，他提起了 Han Jiyeon。只說收到了不動產相關的提案。\n\nIm Sangchul 的表情變了。\n\n「Han Jiyeon。姓韓？」 「對。」\n「誰家的女兒？」 「聽說是做營造的……」\nIm Sangchul 想了一下，壓低聲音。\n\n「HanPD 建設。」\n\n正是凌晨對著案號核對過的那個名字。Sangchul 自己先說出了這個名字，卻隻字未提麻浦的舊事務所出現在那件案子的報導裡。\n「她提起自家的預售案了吧？」"
+    },
     "choices": [
       {
         "text": "「對。有什麼問題嗎？」",

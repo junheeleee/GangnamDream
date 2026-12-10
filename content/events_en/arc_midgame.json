@@ -413,7 +413,7 @@
   {
     "id": "arc_quit_job",
     "title": "The Resignation",
-    "description": "The printed resignation was a single sheet of paper. Months of commutes, late nights, and cold lunches folded beneath one signature line. When {name} offered it across the table, his manager looked at the page, then at him.\n\n\"Why so suddenly?\"\n\nInvesting. Three billion won. The five-year plan. Any starting point would sound less like reality than an excuse inside this meeting room. {name} held down one corner of the page.\n\n\"Personal reasons.\"\n\nHis manager waited, then said, \"I see.\" The stamp made a small sound under the fluorescent lights. A decision meant to change his life was quieter than he expected.",
+    "description": "The printed resignation was a single sheet of paper. All those commutes, late nights, and cold lunches folded beneath one signature line. When {name} offered it across the table, his manager looked at the page, then at him.\n\n\"Why so suddenly?\"\n\nInvesting. Three billion won. The five-year plan. Any starting point would sound less like reality than an excuse inside this meeting room. {name} held down one corner of the page.\n\n\"Personal reasons.\"\n\nHis manager waited, then said, \"I see.\" The stamp made a small sound under the fluorescent lights. A decision meant to change his life was quieter than he expected.",
     "choices": [
       {
         "text": "\"I'm sorry for the short notice.\"",
@@ -421,7 +421,7 @@
       },
       {
         "text": "\"I have something I need to do now.\"",
-        "result_text": "\"Something has come up that I need to do now.\"\n\nHis manager looked ready to ask more, but only nodded. On the last day, clearing the desk exposed two pens, a ring from his mug, and a line in the dust where the cable had rested.\n\n{name} wiped the marks away. A place he had occupied every day for months became, in minutes, a place where no one had been. As he dropped the wipe in the bin, a messenger alert chimed on the next monitor. It wasn't his name."
+        "result_text": "\"Something has come up that I need to do now.\"\n\nHis manager looked ready to ask more, but only nodded. On the last day, clearing the desk exposed two pens, a ring from his mug, and a line in the dust where the cable had rested.\n\n{name} wiped the marks away. A place he had occupied every day became, in minutes, a place where no one had been. As he dropped the wipe in the bin, a messenger alert chimed on the next monitor. It wasn't his name."
       },
       {
         "text": "Say nothing. Set down the ID badge.",
@@ -589,7 +589,7 @@
   {
     "id": "arc_sangchul_known_reflex",
     "title": "The Habit",
-    "description": "He was sitting in a café with Hyunsu.\nHyunsu wanted to introduce a junior of his. Looking for work.\n\nAs Minjun listened to the kid's résumé, without meaning to, he was calculating.\nIs he useful. What can I extract. Does this help me.\n\nThen he stopped.\n\nWhen did he start seeing people like this.\n\nThe way Sangchul must have looked at him the first time.\nThat look that called him \"someone with drive.\"",
+    "description": "He was sitting in a café with Hyunsu.\nHyunsu wanted to introduce a junior of his. Looking for work.\n\nAs Minjun listened to the kid's résumé, without meaning to, he was calculating.\nIs he useful. What can I extract. Does this help me.\n\nThen he stopped.\n\nWhen did he start seeing people like this.\n\nThe way Sangchul must have looked at him the first time.\nThe look that had moved from his empty hands to his worn-out sneakers.",
     "choices": [
       {
         "text": "Pushed the thought away",

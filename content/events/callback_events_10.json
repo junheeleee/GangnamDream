@@ -9,7 +9,8 @@
     "hidden": false,
     "conditions": {
       "flag": "jiyeon_got_angry",
-      "min_turn": 6
+      "min_turn": 6,
+      "max_turn": 30
     },
     "tags": [
       "jiyeon",
