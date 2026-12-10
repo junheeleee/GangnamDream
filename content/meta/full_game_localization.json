@@ -72288,8 +72288,8 @@
         "target_sha256": "7edc51bc18deafe81d5d3d624d8b789b62f4864edf0255d40d77e04f17d39550"
       },
       "events:arc_jiyeon_verdict_decision:/choices/1/result_text": {
-        "source_sha256": "508987760ff704d426b6f24fd7d1c3a69b0a84c11e59c6a02a6ae124084a1ce0",
-        "target_sha256": "a2d570728e5af3e7cbfb7a31bed1b24980f06a821aa13a3cb81cc81405d04171"
+        "source_sha256": "c2360f1f8d3ea7dc027abae7c349ca4530b6b432a3a7fcd195c199570463763e",
+        "target_sha256": "1697bea675295bed5d4f08d449cd7dc3f201e771fdc0f1606d4d2b9448f32632"
       },
       "events:arc_jiyeon_verdict_decision:/choices/1/text": {
         "source_sha256": "6317302d8e8fa227b395c414e9c76429fd514584ac85de33088d20bef18cd2a7",
@@ -74872,8 +74872,8 @@
         "target_sha256": "e5d16e0c7d117a01c69fa69a0dd8f2b28babaed0ffcb5a168593c6bfd1b94c65"
       },
       "events:arc_jiyeon_wedding_gap_decision:/choices/1/result_text": {
-        "source_sha256": "aaa81fff5ffd08b482c5a030fb9b7842a728ea2ae8a159ddf48ef59bdab1d960",
-        "target_sha256": "87357324d6cd3b88c3803f3f4f124828a5d30a8ca8f249bd13796b3937d670cb"
+        "source_sha256": "c2b8e22069578fd1c1bb8ae36cbb8ab7a76eca6147e241bf898d4f2a2c75ac4e",
+        "target_sha256": "1d8e7dedd31bbc64eac499d4ebf7c3ec8eb265af2f41737082f89f3a2cf49fe5"
       },
       "events:arc_jiyeon_wedding_gap_decision:/choices/1/text": {
         "source_sha256": "12c46125d13c3a0264497019f2b8285136bd2705838f452486f0b4c63ee7d0fb",
@@ -74992,8 +74992,8 @@
         "target_sha256": "942c4ef6d0de990758c710deae6aff43f581f256fb63a0e5091cf289b06da3ef"
       },
       "events:arc_jiyeon_wedding_night:/description": {
-        "source_sha256": "a20dde00e9b120264c7930fafb01ee1b868eec54e2bbb0c3d0088b3425810a38",
-        "target_sha256": "cd4878d348fb7c99cec7eeb67d054f367a6251b0a3fb95ffd710fb1129e7efa4"
+        "source_sha256": "ac275bb2f59ecc440b24c6ed567b656a44978d6e3fd7740a0674dd745c74563f",
+        "target_sha256": "71b115fea8637fcd7a364029f0bc24712128ddb7b3dca705d7e143bc388f11e4"
       },
       "events:arc_jiyeon_wedding_night:/title": {
         "source_sha256": "2880b754b34b461617ca46fdcbb62632f3ae25567e43d2562c9490e98041828d",
@@ -127490,8 +127490,8 @@
         "target_sha256": "b37e816f040681af9518df20e486603b0182e64bdba7cbb11476628e8956f0b6"
       },
       "events:arc_jiyeon_verdict_decision:/choices/1/result_text": {
-        "source_sha256": "508987760ff704d426b6f24fd7d1c3a69b0a84c11e59c6a02a6ae124084a1ce0",
-        "target_sha256": "500d9f6a5fc4cdf2f4c0f47434f77e08e0fec5b98176b5af139639b9f524e103"
+        "source_sha256": "c2360f1f8d3ea7dc027abae7c349ca4530b6b432a3a7fcd195c199570463763e",
+        "target_sha256": "9041c5465eb8cc5839d2d194e70c1de4793782da65de553bce898effdbda44c3"
       },
       "events:arc_jiyeon_verdict_decision:/choices/1/text": {
         "source_sha256": "6317302d8e8fa227b395c414e9c76429fd514584ac85de33088d20bef18cd2a7",
@@ -130074,8 +130074,8 @@
         "target_sha256": "a95b6c161f8dfb2ad8ccb0aa9b6f9b666fcb5051f54c84a280fdafb213c69c6e"
       },
       "events:arc_jiyeon_wedding_gap_decision:/choices/1/result_text": {
-        "source_sha256": "aaa81fff5ffd08b482c5a030fb9b7842a728ea2ae8a159ddf48ef59bdab1d960",
-        "target_sha256": "340021366ef9949ee4e1473460b0a676d9ff22afd158b9ddee41e51b5812ab94"
+        "source_sha256": "c2b8e22069578fd1c1bb8ae36cbb8ab7a76eca6147e241bf898d4f2a2c75ac4e",
+        "target_sha256": "2bdd323de47f12ffe9e857983cf9661250b90692164d55f26876f971c7b9c9e9"
       },
       "events:arc_jiyeon_wedding_gap_decision:/choices/1/text": {
         "source_sha256": "12c46125d13c3a0264497019f2b8285136bd2705838f452486f0b4c63ee7d0fb",
@@ -130194,8 +130194,8 @@
         "target_sha256": "cc00677cd9a66b2d9176499ea9d15c845adcfa64224b4893932cd4d341913d63"
       },
       "events:arc_jiyeon_wedding_night:/description": {
-        "source_sha256": "a20dde00e9b120264c7930fafb01ee1b868eec54e2bbb0c3d0088b3425810a38",
-        "target_sha256": "7bbd057c02722e984ab430e6347798662fbc8c5b3ed7ca74bb13b820d6e865e5"
+        "source_sha256": "ac275bb2f59ecc440b24c6ed567b656a44978d6e3fd7740a0674dd745c74563f",
+        "target_sha256": "4189b7cd762abaf810beb046038026b0863835baa06af2cdd2fa3724e032aef8"
       },
       "events:arc_jiyeon_wedding_night:/title": {
         "source_sha256": "2880b754b34b461617ca46fdcbb62632f3ae25567e43d2562c9490e98041828d",
@@ -189344,8 +189344,8 @@
         "target_sha256": "7744da07e3164d06d63085ce1b33fa2fc9c1b7e8fbbf8406b49932ded99fa23c"
       },
       "events:arc_jiyeon_verdict_decision:/choices/1/result_text": {
-        "source_sha256": "508987760ff704d426b6f24fd7d1c3a69b0a84c11e59c6a02a6ae124084a1ce0",
-        "target_sha256": "aa700be7cef4da6ea23a897ec64d2bf88155353911f8dcdfc755ba2196dc1ddb"
+        "source_sha256": "c2360f1f8d3ea7dc027abae7c349ca4530b6b432a3a7fcd195c199570463763e",
+        "target_sha256": "827b6c0a6f1da6322668bf87d80b4f09e10738ca343507f82f4662c5490c5f35"
       },
       "events:arc_jiyeon_verdict_decision:/choices/1/text": {
         "source_sha256": "6317302d8e8fa227b395c414e9c76429fd514584ac85de33088d20bef18cd2a7",
@@ -191928,8 +191928,8 @@
         "target_sha256": "04d217868de37c5bb313e77ea5efc38d16298377cc1ef3e60e4702cfececcea7"
       },
       "events:arc_jiyeon_wedding_gap_decision:/choices/1/result_text": {
-        "source_sha256": "aaa81fff5ffd08b482c5a030fb9b7842a728ea2ae8a159ddf48ef59bdab1d960",
-        "target_sha256": "ce667a071975c80436bb8973eedce3891ce3b4363c1ad9a4049feb34727cd4b7"
+        "source_sha256": "c2b8e22069578fd1c1bb8ae36cbb8ab7a76eca6147e241bf898d4f2a2c75ac4e",
+        "target_sha256": "44901c379c514431c5d3b4bd87bd844ca3140b207db70ace34fb400021f3da44"
       },
       "events:arc_jiyeon_wedding_gap_decision:/choices/1/text": {
         "source_sha256": "12c46125d13c3a0264497019f2b8285136bd2705838f452486f0b4c63ee7d0fb",
@@ -192048,8 +192048,8 @@
         "target_sha256": "3a17cd806bb6f2909d3dfe5176c49a6867b852ffdb7112fdb9eb8be269926f5f"
       },
       "events:arc_jiyeon_wedding_night:/description": {
-        "source_sha256": "a20dde00e9b120264c7930fafb01ee1b868eec54e2bbb0c3d0088b3425810a38",
-        "target_sha256": "e8430c05ef29e0a9830721fa9bb02b269028e31e0220e3c64b34fccba9715458"
+        "source_sha256": "ac275bb2f59ecc440b24c6ed567b656a44978d6e3fd7740a0674dd745c74563f",
+        "target_sha256": "0aa0309b5815a278e54441c082f3c289e3fb9eff74bca2161aed9810f2998bc2"
       },
       "events:arc_jiyeon_wedding_night:/title": {
         "source_sha256": "2880b754b34b461617ca46fdcbb62632f3ae25567e43d2562c9490e98041828d",
@@ -241245,7 +241245,7 @@
       }
     }
   },
-  "accepted_sha256": "2f57d1187421c175b7d9d5195a8b64484a50b9183be779d81bbda967fd3c9b12",
+  "accepted_sha256": "4c8047203f37b641f97e37d8758a5bedb96cd493b9a4123020ee1e0a6f87d7e0",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {
