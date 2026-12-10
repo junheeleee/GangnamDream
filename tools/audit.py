@@ -2180,7 +2180,15 @@ def _self_test_chapter5_direct_wiring():
     jiyeon_wired = _jiyeon_direct_receipt_owned_ids()
     if len(jiyeon_wired) != 5 or jiyeon_wired & r3_wired:
         raise AssertionError("expected five distinct Jiyeon consent stages")
-    if len(r3_wired) != 8 or len(wired - r3_wired - jiyeon_wired) != 38:
+    career_wired = _career_direct_receipt_owned_ids()
+    if career_wired != {
+        "arc_y5_contract_cover_career",
+        "arc_y5_contract_execution_career",
+        "arc_final_countdown_career_executed",
+    }:
+        raise AssertionError("expected career offer, execution and countdown receipt owners")
+    dedicated = r3_wired | jiyeon_wired | career_wired
+    if len(r3_wired) != 8 or not dedicated.issubset(wired) or len(wired - dedicated) != 38:
         raise AssertionError("expected eight R3 roots beside the existing finale routes")
     with open(os.path.join(ROOT, "autoloads", "GameState.gd"), encoding="utf-8") as source:
         missing_commit = source.read().replace("return _r3_record_story_choice(event_id, choice_index)", "return {}")
@@ -2276,7 +2284,7 @@ def _self_test_chapter5_direct_wiring():
     if _legacy_save_only_flag_reader_allowed(
             "arbitrary_missing_flag", [legacy_reader]):
         raise AssertionError("arbitrary producerless flag remained exempt")
-    print("AUDIT_CHAPTER5_DIRECT_WIRING_SELF_TEST_OK cases=14")
+    print("AUDIT_CHAPTER5_DIRECT_WIRING_SELF_TEST_OK cases=15")
 
 # ══════════════════════════════════════════════════════════════
 # 8) EN/KR 조건 일치 검사 — events_en/ 파일의 conditions가
