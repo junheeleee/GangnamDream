@@ -43,11 +43,11 @@
     "description": "A message arrived on LinkedIn.\n\"I came across your profile and believe you'd be an excellent fit for a current opening.\"\n\nBenefits look good. Salary 15% above current.\nPresent job is familiar — that one is unknown.",
     "choices": [
       {
-        "text": "Set up a meeting. At least hear them out.  (information / focus split)",
+        "text": "Set up a meeting. At least hear them out.",
         "result_text": "Met the HR contact at a café.\nActually not bad terms. Whether to move — still unclear.\nBut {name} learned something: what the market thinks this experience is worth."
       },
       {
-        "text": "Politely decline. Current role is the right fit.  (stability / path closed)",
+        "text": "Politely decline. Current role is the right fit.",
         "result_text": "\"Appreciate the outreach, but I'm staying put for now.\"\nFocused on the present role."
       }
     ]
@@ -96,11 +96,11 @@
     "description": "Someone saw the work posted on social media and reached out.\n\"Could you do something similar for me? Budget is around 300,000 won.\"\n\nFirst time. No contract framework, no clear process.\nBut every first job is somebody's first job.",
     "choices": [
       {
-        "text": "Take it. Learn while doing.  (leap / uncertainty)",
+        "text": "Take it. Learn while doing.",
         "result_text": "A week of work. Three rounds of revisions.\nWhen 300,000 won landed — the most satisfying money earned so far."
       },
       {
-        "text": "Wait until more prepared.  (perfectionism / opportunity lost)",
+        "text": "Wait until more prepared.",
         "result_text": "\"I'll reach out when I'm more ready.\"\nThe client moved on.\nThe definition of 'ready' — {name} still isn't sure."
       }
     ]

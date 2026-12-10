@@ -266,7 +266,8 @@
     "hidden": false,
     "conditions": {
       "flag": "forgave_jiyeon",
-      "min_turn": 8
+      "min_turn": 8,
+      "max_turn": 110
     },
     "tags": [
       "jiyeon",

@@ -136,7 +136,8 @@
     "hidden": false,
     "conditions": {
       "flag": "sangchul_deflected",
-      "min_turn": 52
+      "min_turn": 52,
+      "max_turn": 130
     },
     "tags": [
       "callback",

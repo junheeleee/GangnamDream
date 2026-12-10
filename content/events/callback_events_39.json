@@ -227,7 +227,7 @@
   {
     "id": "callback_jiyeon_real_talk_echo",
     "title": "각자 찾아가는 중",
-    "background": "street",
+    "background": "current_housing",
     "portrait": "jiyeon_normal",
     "category": "story",
     "rarity": "uncommon",
