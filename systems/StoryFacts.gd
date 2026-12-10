@@ -77,6 +77,8 @@ static func context(at_turn: int, flags: Variant = null) -> Dictionary:
 	return {
 		"turn": at_turn, "week": at_turn, "month": floori(float(at_turn - 1) / 4.0) % 12 + 1,
 		"money": GameState.money, "assets": assets, "loans": GameState.loans,
+		"log": GameState.action_log.slice(maxi(0, GameState.action_log.size() - 8)).map(
+			func(entry): return "%s|%s" % [entry.get("turn", ""), entry.get("message", "")]),
 		"holdings": GameState.portfolio, "inventory": GameState.inventory, "housing": GameState.housing,
 		"job": GameState.current_job.get("id", ""), "health": GameState.health, "mental": GameState.mental,
 		"player": {"job": job, "investment_skill": GameState.investment_skill, "total_asset_value": assets},

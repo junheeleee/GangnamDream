@@ -47,7 +47,7 @@ func _drive_story(story: Node) -> void:
 		return
 	var event: Dictionary = story.get("_current")
 	if not event.is_empty():
-		var key := "%s#%d" % [str(event.id), int(story._dialogue_log_event_serial)]
+		var key := "%d:%s#%d" % [story.get_instance_id(), str(event.id), int(story._dialogue_log_event_serial)]
 		if key != _last_scene_key:
 			_last_scene_key = key
 			var holdings := {}

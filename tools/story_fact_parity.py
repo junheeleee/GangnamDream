@@ -12,12 +12,14 @@ def check_run(path, events):
     errors = []
     seen, chose = set(), set()
     indices = defaultdict(set)
+    weeks = defaultdict(list)
     lines = path.read_text().splitlines()
     books = [json.loads(line.removeprefix("FACT_BOOK ")) for line in lines if line.startswith("FACT_BOOK ")]
     if len(books) != 1 or not any(line == "Y1_DONE" or line.startswith("RUN_DONE week=") for line in lines):
         return counts, ["missing final ledger or completion marker"]
     for scene in audit.parse_run(path):
         eid = scene["id"]
+        weeks[eid].append(scene["week"])
         history = {"seen": seen, "chose": chose}
         results = []
         for check in events.get(eid, {}).get("checks", []):
@@ -32,10 +34,21 @@ def check_run(path, events):
             indices[eid].add(scene["choice"])
         counts["entries"] += 1
     facts = books[0].get("scenes", {})
+    for eid in sorted(facts.keys() - seen):
+        errors.append(f"unobserved scene in ledger: {eid}")
+    if not seen:
+        errors.append("no scene entries")
     for eid in seen:
         if eid not in facts:
             errors.append(f"missing visited scene {eid}")
-        elif not indices[eid].issubset(facts[eid].get("choices", [])):
+            continue
+        row = facts[eid]
+        dates = weeks[eid]
+        observed = (len(dates), dates[0], dates[-1])
+        stored = (row.get("count"), row.get("first_week"), row.get("last_week"))
+        if stored != observed:
+            errors.append(f"{eid}: observed visits/first/last {observed}, stored {stored}")
+        if not indices[eid].issubset(row.get("choices", [])):
             errors.append(f"{eid}: observed {sorted(indices[eid])}, stored {facts[eid]}")
     counts["choices"] += len(chose)
     return counts, errors

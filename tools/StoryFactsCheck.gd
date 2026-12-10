@@ -9,10 +9,23 @@ func _ready() -> void:
 	var old: Dictionary = GameState.serialize().duplicate(true)
 	old.erase("story_facts")
 	old.flags[id + "_seen"] = true
-	GameState.load_from_dict(old)
-	var row: Dictionary = GameState.story_facts.scenes[id]
-	if row.first_week != null or row.choice != null or row.count != 1:
-		_fail("legacy missing week and choice")
+	for week in [12, 30, 47]:
+		old.turn = week
+		GameState.load_from_dict(old)
+		var row: Dictionary = GameState.story_facts.scenes[id]
+		if GameState.turn != week or row.first_week != null or row.choice != null or row.count != 1:
+			_fail("legacy W%d inferred a date or choice" % week)
+			return
+	GameState.action_log.clear()
+	GameState.add_log("수입이 없다", "finance")
+	var clause := {"path": "log", "op": "not_contains", "value": "수입이 없다"}
+	if DataRegistry._story_clause_met(clause, FACTS.context(GameState.turn)):
+		_fail("unemployed run lost recent income message")
+		return
+	for i in range(8):
+		GameState.add_log("other %d" % i, "finance")
+	if not DataRegistry._story_clause_met(clause, FACTS.context(GameState.turn)):
+		_fail("income message persisted beyond last eight records")
 		return
 	var event := {"id": "fact_check", "title": "QA", "choices": [{"text": "A"}, {"text": "B"}]}
 	DataRegistry.story_rules_by_event[event.id] = {"choices": {"1": {

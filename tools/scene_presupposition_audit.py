@@ -105,8 +105,12 @@ def validate_clause(clause: Any, where: str, errors: list[str]) -> None:
         for i, sub in enumerate(clause.get("any") or []):
             validate_clause(sub, f"{where}.any[{i}]", errors)
         return
-    if not isinstance(clause.get("path"), str):
-        errors.append(f"{where}: missing path")
+    path = clause.get("path")
+    if not isinstance(path, str) or not re.fullmatch(
+        r"week|turn|month|money|assets|holdings|inventory|housing|job|health|mental|log|flags|seen|chose"
+        r"|loans\.[\w-]+|cast\.[\w-]+\.(met|stage)|(?:knows|since)\.[\w-]+", path
+    ):
+        errors.append(f"{where}: unknown fact path {path!r}")
     if clause.get("op") not in OPS:
         errors.append(f"{where}: unknown op {clause.get('op')!r}")
     if clause.get("op") not in {"truthy", "falsy"} and "value" not in clause:
@@ -332,7 +336,11 @@ def main() -> int:
     if not args.runs:
         print(f"SCENE_PRESUPPOSITION_AUDIT_OK events={len(ledger['events'])} checks={n_checks}")
         return 0
+    if not any(args.runs.glob("*.log")):
+        ap.error(f"no policy logs in {args.runs}")
     result = run_check(ledger, args.runs, events)
+    if not result["scenes_seen"]:
+        ap.error(f"policy logs contain no scene entries in {args.runs}")
     if args.json:
         args.json.write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
     for key, runs in dedupe(result["violations"], ("event", "kind", "quote", "failed")):
