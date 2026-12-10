@@ -241,7 +241,7 @@ reads this file.
   (120 checks); year 2 adds the 90 W49–W96 scenes that 54 runs reached
   (211 events / 176 checks); year 3 adds the 108 newly reached W97–W144
   scenes (323 events / 240 checks); year 4 adds 82 W145–W192 scenes
-  (405 events / 280 checks in total). Year 5 follows the same procedure.
+  (482 events / 289 checks in total, years 1–5, scope weeks 1–240).
 
 ## Runtime Visual Grammar
 

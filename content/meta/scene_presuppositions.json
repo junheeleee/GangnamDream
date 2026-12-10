@@ -5070,6 +5070,422 @@
   "arc_year4_scene": {
    "reviewed": "2026-12-10",
    "checks": []
+  },
+  "age_39_final": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "amb_headhunter_00": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_37_burn_or_light": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_37_ending_peace": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_37_reckoning": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_daeun_hometown_table_hands": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "happened",
+     "quote": "방 하나는 비어 있어요",
+     "require": [
+      {
+       "path": "seen",
+       "op": "lacks",
+       "value": "arc_daeun_wedding_day"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_daeun_wedding_aisle": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_daeun_wedding_day": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_daeun_wedding_groom_side": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_daeun_wedding_night": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_daeun_wedding_night_choice": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_daeun_wedding_night_honest": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_daeun_wedding_night_tea": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_daeun_wedding_walk": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_daeun_y5_feelings": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_daeun_year5_apart": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_endgame_sixmonths": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_father_legacy": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_final_countdown": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_final_countdown_career_executed": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_final_week": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_final_year_start": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_jiyeon_narrow_room_1": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_jiyeon_narrow_room_2": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_jiyeon_narrow_room_decision": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_jiyeon_narrow_room_silence": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_jiyeon_narrow_room_truth": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_jiyeon_verdict": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_jiyeon_verdict_decision": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_jiyeon_verdict_voice": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_jiyeon_wedding_gap": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_jiyeon_wedding_gap_decision": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_jiyeon_wedding_gap_father_passed": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_jiyeon_wedding_guest_list": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_jiyeon_wedding_guest_list_father_passed": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_jiyeon_wedding_night": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_jiyeon_wedding_night_choice": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_jiyeon_wedding_night_window": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_jiyeon_year5_news": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_jiyeon_year5_return": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_late_game_push": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_minseo_03b_not_arrived": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_money_loneliness_father_passed": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_pre_ending_father_call": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "alive",
+     "quote": "아버지에게서 전화가 왔다",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "father_passed"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_pre_ending_winter": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_y4_marriage_talk": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_y5_contract_cover_career": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_y5_contract_execution_career": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_y5_gukbap_hyunsu": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "happened",
+     "quote": "처음 복도에서 만났을 때요",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_intro_04_hyunsu"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_y5_hospital_tray_father": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "alive",
+     "quote": "창원 병동",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "father_passed"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_y5_sangchul_petition": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "relation",
+     "quote": "사흘 전, 상철에게서 한 번만 보자는 문자가 왔다",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "sangchul_reported"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_year5_scene": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "callback_asked_hyunsu_next_echo": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "time",
+     "quote": "다음 시험 날짜를 물었다",
+     "require": [
+      {
+       "path": "week",
+       "op": "lte",
+       "value": 100
+      }
+     ]
+    }
+   ]
+  },
+  "callback_avoided_comparison_echo": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "callback_birthday_rest_echo": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "callback_chose_money_father_echo": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "callback_cut_sns_echo": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "callback_daeun_committed_gangnam_eve": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "callback_daeun_guarded_distance": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "callback_daeun_knows_struggle_echo": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "callback_daeun_year3_stable_echo": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "callback_forgave_jiyeon_outcome": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "place",
+     "quote": "오늘 지연이 뭔가를 들고 나타났다",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "arc_y3_jiyeon_departure_seen"
+      }
+     ]
+    }
+   ]
+  },
+  "callback_hid_room_parents_echo": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "callback_honest_comparison_echo": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "callback_jaehyuk_felt_kindness_echo": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "relation",
+     "quote": "재혁이 먼저 고개를 까딱했다",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "jaehyuk_exploited"
+      }
+     ]
+    }
+   ]
+  },
+  "callback_jiyeon_real_talk_echo": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "callback_rushed_to_father_moment": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "callback_rushed_to_father_moment_father_passed": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "callback_sangchul_deflected_echo": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "relation",
+     "quote": "오늘 다시 임상철과 마주 앉았다",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "sangchul_confronted"
+      }
+     ]
+    }
+   ]
+  },
+  "chapter_card_37": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "gamble_y5_empty_hands": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "gamble_y5_last_table": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "gamble_y5_stop_ahead": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "gambling_rock_bottom_father_passed": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "hyunsu_year5_call": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "hyunsu_year5_call_father_passed": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "recovery_one_month_clean": {
+   "reviewed": "2026-12-10",
+   "checks": []
   }
  }
 }
