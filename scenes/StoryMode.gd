@@ -2190,7 +2190,7 @@ func _add_dialogue_log_entry_card(
 	number.text = "%02d" % display_index
 	number.custom_minimum_size = Vector2(34, 0)
 	_register_story_font(number, "font_size", 12)
-	number.add_theme_color_override("font_color", palette["dead"])
+	number.add_theme_color_override("font_color", Color(UIStyle.C_TEXT_SECONDARY))
 	if _font_bold:
 		number.add_theme_font_override("font", _font_bold)
 	row.add_child(number)
@@ -2211,7 +2211,7 @@ func _add_dialogue_log_entry_card(
 			"장면 정보 · %s", "Scene context · %s") % context
 		context_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		_register_story_font(context_label, "font_size", 12)
-		context_label.add_theme_color_override("font_color", palette["dead"])
+		context_label.add_theme_color_override("font_color", Color(UIStyle.C_TEXT_SECONDARY))
 		if _font:
 			context_label.add_theme_font_override("font", _font)
 		row.add_child(context_label)

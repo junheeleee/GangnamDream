@@ -23430,7 +23430,7 @@ func _build_time_ledger_card(record_title: String, grade: String, is_demo: bool)
 	time_col.size_flags_stretch_ratio = 1.25
 	time_col.add_theme_constant_override("separation", 4)
 	body.add_child(time_col)
-	time_col.add_child(_label(_tr("선택의 흔적", "CHOICE PATTERN"), 10, "#707987"))
+	time_col.add_child(_label(_tr("선택의 흔적", "CHOICE PATTERN"), 10, UIStyle.C_TEXT_SECONDARY))
 	var time_metrics := HBoxContainer.new()
 	time_metrics.add_theme_constant_override("separation", 10)
 	time_col.add_child(time_metrics)
@@ -23441,15 +23441,15 @@ func _build_time_ledger_card(record_title: String, grade: String, is_demo: bool)
 	time_metrics.add_child(_time_ledger_metric(
 		_tr("둘 다", "Both"), str(both_weeks), _tr("주", "weeks"), accent))
 	time_metrics.add_child(_time_ledger_metric(
-		_tr("어느 쪽도 아님", "Neither"), str(neither_weeks), _tr("주", "weeks"), Color("#737b87")))
+		_tr("어느 쪽도 아님", "Neither"), str(neither_weeks), _tr("주", "weeks"), Color(UIStyle.C_TEXT_SECONDARY)))
 	if unclassified_weeks > 0:
 		time_col.add_child(_label(
 			_tr("이전 저장의 {n}주는 어느 칸이었는지 되살릴 수 없다.", "An older save left {n} weeks that cannot be classified.").format({"n": unclassified_weeks}),
-			9, "#68717e"))
+			9, UIStyle.C_TEXT_SECONDARY))
 	else:
 		time_col.add_child(_label(
 			_tr("네 칸을 합치면 살아온 주 수가 된다.", "Together, the four columns equal the weeks lived."),
-			9, "#68717e"))
+			9, UIStyle.C_TEXT_SECONDARY))
 
 	var divider := VSeparator.new()
 	divider.add_theme_color_override("color", Color(accent.r, accent.g, accent.b, 0.20))
@@ -23462,7 +23462,7 @@ func _build_time_ledger_card(record_title: String, grade: String, is_demo: bool)
 	contact_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	contact_col.add_theme_constant_override("separation", 5)
 	body.add_child(contact_col)
-	contact_col.add_child(_label(_tr("연락 원장", "CONTACT LEDGER"), 10, "#707987"))
+	contact_col.add_child(_label(_tr("연락 원장", "CONTACT LEDGER"), 10, UIStyle.C_TEXT_SECONDARY))
 	var person_lbl: Label = _label(str(contact.get("name", _tr("기록 없음", "No record"))), 16, _moral_hex(_moral_text_accent(Color("#d9e0e8"), 0.03)))
 	if _font_bold:
 		person_lbl.add_theme_font_override("font", _font_bold)
@@ -23480,18 +23480,18 @@ func _build_time_ledger_card(record_title: String, grade: String, is_demo: bool)
 		var kept_col := VBoxContainer.new()
 		kept_col.add_theme_constant_override("separation", 3)
 		box.add_child(kept_col)
-		kept_col.add_child(_label(_tr("간직한 것들", "WHAT HE KEPT"), 10, "#707987"))
+		kept_col.add_child(_label(_tr("간직한 것들", "WHAT HE KEPT"), 10, UIStyle.C_TEXT_SECONDARY))
 		kept_col.add_child(_wrap_label(" · ".join(kept_names), 12, _moral_hex(people_color)))
 
 	var footer := HBoxContainer.new()
 	footer.add_theme_constant_override("separation", 12)
 	box.add_child(footer)
-	var ledger_label := _label(_tr("시간의 기록", "THE TIME LEDGER"), 10, "#5f6875")
+	var ledger_label := _label(_tr("시간의 기록", "THE TIME LEDGER"), 10, UIStyle.C_TEXT_SECONDARY)
 	ledger_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	footer.add_child(ledger_label)
 	var date_label := _label(
 		_tr("{date} · {weeks}주차", "{date} · WEEK {weeks}").format({"date": record_date, "weeks": record_turn}),
-		10, "#5f6875")
+		10, UIStyle.C_TEXT_SECONDARY)
 	date_label.custom_minimum_size = Vector2(210, 0)
 	date_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	footer.add_child(date_label)

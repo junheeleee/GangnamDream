@@ -127,5 +127,4 @@ D6 플로어와 테이블은 92 BPM·16마디(41.739초)를 공유하고 입장�
 
 ### Codex 의견 (2026-12-10)
 
-[~] D8 실제 매매·카지노 장면 재질. `autoloads/UIStyle.gd`, `tools/TextMaterialCheck.gd`에서 이야기 화면 안에 열린 활동과 바깥 종이 버튼을 구별하고 재생한다.
-`scenes/TradingFloor.gd` 닫기는 공용 키로 통일하고 `locale/ui_{ja,zh-CN,zh-TW}.json`의 옛 키만 걷는다.
+[x] D8 매매·카지노 버튼 재질과 결산·설정·기록 글자를 수정했다. [한국어·영어 두 크기, 표면 9곳·대비 측정](../queue_archive/ORDER-842-RECEIPT-EXIT.md#codex-의견--d8-화면-대비-2026-12-10).
