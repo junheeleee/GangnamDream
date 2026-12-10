@@ -117524,7 +117524,7 @@
         "target_sha256": "e04c311df78ec99fa954b43e1f9060fccbf2f5ce4c9ac9eac898e4dc453bdaa0"
       },
       "events:arc_sangchul_jiyeon_reveal:/description_if_known/arc_sangchul_deduction_seen": {
-        "source_sha256": "5831ad27a6a89b60f1fbefc39ce8a3799fd5805ebd1fb3aaba13ac3d8cb9724f",
+        "source_sha256": "b215eacaf3170733d04addfbbe409da28b1aa27f1cf83a550854480551aa0657",
         "target_sha256": "c7a34001ab41652d52916925795804fe1da88798d804f35eaa5de2d946414051"
       }
     },
@@ -179370,7 +179370,7 @@
         "target_sha256": "a69ed284240a8f1a9b403c2bb6a40c033157f657a650eefdf0658a6cee293174"
       },
       "events:arc_sangchul_jiyeon_reveal:/description_if_known/arc_sangchul_deduction_seen": {
-        "source_sha256": "5831ad27a6a89b60f1fbefc39ce8a3799fd5805ebd1fb3aaba13ac3d8cb9724f",
+        "source_sha256": "b215eacaf3170733d04addfbbe409da28b1aa27f1cf83a550854480551aa0657",
         "target_sha256": "131e965420d40cde2dfd3222f06a38b50c109590be23cf84acda0120104fc96f"
       }
     },
@@ -241216,12 +241216,12 @@
         "target_sha256": "0e58ca0b7684fab3be19a5a5b1371dd24d95dff1e97647761416de9f48ce66bd"
       },
       "events:arc_sangchul_jiyeon_reveal:/description_if_known/arc_sangchul_deduction_seen": {
-        "source_sha256": "5831ad27a6a89b60f1fbefc39ce8a3799fd5805ebd1fb3aaba13ac3d8cb9724f",
+        "source_sha256": "b215eacaf3170733d04addfbbe409da28b1aa27f1cf83a550854480551aa0657",
         "target_sha256": "505b5f117abe801d4a622a55dda1333c67e89ab5728da7a6b3aedd3bddc7d153"
       }
     }
   },
-  "accepted_sha256": "8b7e769def8104d5a89958e6060b6f3788928b237fd20588c8a151187fafbd8a",
+  "accepted_sha256": "356b5b9711dfd30f86725de47f7917e29e6b7a5ef076f8bf6d1f88402b0f364e",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {
