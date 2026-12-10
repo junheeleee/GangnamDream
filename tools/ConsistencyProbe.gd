@@ -5,6 +5,8 @@ extends "res://tools/FullStoryPolicyRun.gd"
 var _last_scene_key := ""
 var _surf_seen := {}
 var _completed_card := false
+## CONSISTENCY_END_WEEK (default 48): last week to play before quitting.
+var _end_week := maxi(48, int(OS.get_environment("CONSISTENCY_END_WEEK")) if OS.get_environment("CONSISTENCY_END_WEEK") != "" else 48)
 
 func _cast_snapshot() -> Dictionary:
 	var out := {}
@@ -72,14 +74,15 @@ func _drive_main(main: Node) -> bool:
 	var reading := main.get_node_or_null("YearOneReading")
 	if is_instance_valid(reading) and not reading.advance.disabled:
 		var id := "year_one_end" if reading.has_meta("year_close") else "breather_m%02d" % int(reading.get_meta("breather_month", 0))
-		var line := JSON.stringify({"week": mini(48, GameState.turn), "id": id, "page": reading.page_index, "text": reading.passage.text})
+		var line := JSON.stringify({"week": GameState.turn, "id": id, "page": reading.page_index, "text": reading.passage.text})
 		if not _surf_seen.has(line):
 			_surf_seen[line] = true
 			print("SURF ", line)
 		if id == "year_one_end" and reading.page_index == 1:
 			_completed_card = true
-	if GameState.turn > 48 or (not is_instance_valid(reading) and _completed_card):
-		print("Y1_DONE")
+	var year_one_done := _end_week == 48 and not is_instance_valid(reading) and _completed_card
+	if GameState.turn > _end_week or year_one_done:
+		print("Y1_DONE" if _end_week == 48 else "RUN_DONE week=%d" % _end_week)
 		get_tree().quit(0)
 		return true
 	return await super._drive_main(main)

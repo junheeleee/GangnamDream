@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Run ConsistencyProbe year-1 policy runs for the scene presupposition audit.
 
-usage: GODOT=/path/to/godot python3 tools/run_consistency_probe.py OUT_DIR [--jobs N] [--profiles a,b]
+usage: GODOT=/path/to/godot python3 tools/run_consistency_probe.py OUT_DIR [--jobs N] [--profiles a,b] [--end-week 96]
 Then:  python3 tools/scene_presupposition_audit.py --runs OUT_DIR
 
 Each run prints STATE (live state at scene entry), SURF (each visible page)
-and CHOICE lines to OUT_DIR/<profile>.log and stops after the W48 year card.
+and CHOICE lines to OUT_DIR/<profile>.log and stops after the W48 year card (or after --end-week).
 Default profiles: every profile in tools/full_story_policy_profiles.json.
 """
 from __future__ import annotations
@@ -29,6 +29,7 @@ def main() -> int:
     ap.add_argument("out", type=Path)
     ap.add_argument("--jobs", type=int, default=4)
     ap.add_argument("--profiles", default="")
+    ap.add_argument("--end-week", type=int, default=48)
     args = ap.parse_args()
     godot = os.environ.get("GODOT", "godot")
     args.out.mkdir(parents=True, exist_ok=True)
@@ -40,7 +41,8 @@ def main() -> int:
     def run(profile: str) -> tuple[str, object, int]:
         trace = args.out / f"{profile}.jsonl"
         trace.unlink(missing_ok=True)
-        env = dict(os.environ, STORY_NAMEPLATE_QA_NAMESPACE="GangnamDream_StoryNameplateQA_" + uuid.uuid4().hex)
+        env = dict(os.environ, STORY_NAMEPLATE_QA_NAMESPACE="GangnamDream_StoryNameplateQA_" + uuid.uuid4().hex,
+                   CONSISTENCY_END_WEEK=str(args.end_week))
         cmd = [godot, "--path", str(ROOT), "--headless", "--fixed-fps", "25",
                "--script", "res://tools/StoryNameplateBootstrap.gd",
                "--scene", "res://tools/ConsistencyProbe.tscn", "--",
