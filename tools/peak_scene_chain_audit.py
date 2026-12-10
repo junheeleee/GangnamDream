@@ -1806,7 +1806,7 @@ def validate_hyunsu_reunion_contract(events: dict[str, dict[str, Any]]) -> None:
 
     meet = events[meet_id]
     if not str(meet.get("description", "")).startswith(
-        "토요일 저녁, 예전 고시원 골목의 국밥집에서 현수가 먼저 와 있었다."
+        "토요일 저녁, 고시원 골목 끝 국밥집에서 현수가 먼저 와 있었다."
     ):
         raise ValueError("Hyunsu reunion lost its explicit in-person arrival cue")
     expected_final = (

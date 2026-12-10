@@ -36,7 +36,7 @@
   {
     "id": "race_number_three",
     "title": "Number 3 Is a Sure Thing",
-    "description": "Back at Gwacheon.\n\nOut front, a man similar to the one before was waving printed sheets.\n\"Number 3 is a sure thing. Peak condition today.\"\n\nOnce before, a different man had also said Number 3 was a sure thing.\n\n{name} paused.",
+    "description": "Back at Gwacheon.\n\nOut front, a man who looked like the newspaper man from the convenience store was waving printed sheets.\n\"Number 3 is a sure thing. Peak condition today.\"\n\nOnce before, a different man had also said Number 3 was a sure thing.\n\n{name} paused.",
     "choices": [
       {
         "text": "Number 3 to win — 10,000 won",
@@ -81,15 +81,15 @@
   {
     "id": "race_coworker_encounter",
     "title": "A Familiar Face",
-    "description": "Spotted a familiar face by the betting windows.\n\nA coworker. The quietest person on the team.\n\nEyes met. Both froze.\n\nNever expected to run into this person here.",
+    "description": "Spotted a familiar face by the betting windows.\n\nSomeone from work. The quietest person there.\n\nEyes met. Both froze.\n\nNever expected to run into this person here.",
     "choices": [
       {
         "text": "Smile and say hello first",
-        "result_text": "\"Oh, you come here too?\"\nThey smiled back. Awkwardly.\n\"Sometimes.\"\n\nNeither said more. Each went to a different window.\nMonday came and went like nothing had happened."
+        "result_text": "\"Oh, you come here too?\"\nThey smiled back. Awkwardly.\n\"Sometimes.\"\n\nNeither said more. Each went to a different window.\nThe next shift came and went like nothing had happened."
       },
       {
         "text": "Pretend not to see them and move away",
-        "result_text": "Turned away.\nThe coworker played along. Probably noticed anyway.\n\nMonday morning they made eye contact.\nBoth said good morning like always.\n\nSeoul has an unspoken rule — what you see on weekends, you didn't see."
+        "result_text": "Turned away.\nThe coworker played along. Probably noticed anyway.\n\nNext shift, they made eye contact.\nBoth said hello like always.\n\nSeoul has an unspoken rule — what you see on weekends, you didn't see."
       }
     ]
   },

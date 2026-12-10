@@ -17,7 +17,7 @@
   {
     "id": "callback_medication_visited_echo",
     "title": "A Train Ticket and a Medicine Bag",
-    "description": "While sorting photos on his phone, he found a train ticket to Changwon from three months ago.\nThe next photo showed a medicine bag on the table and an apple his father had peeled.\n\nThe man who told him not to come had been waiting by the door to take his bag.",
+    "description": "While sorting photos on his phone, he found a train ticket to Changwon from three months ago.\nThe next photo showed a medicine bag on the table and an apple his father had peeled.\n\nThe man who'd only written 'See you at the station' had been waiting past the ticket gate to take his bag.",
     "choices": [
       {
         "text": "Save the photos and date in the family album",
@@ -32,7 +32,7 @@
   {
     "id": "callback_medication_ignored_echo",
     "title": "The Time You Did Not Go",
-    "description": "He searched his messages for 'medication' and found his mother's text from three months ago.\n'Your father started blood pressure medicine.'\nBelow it sat his reply — 'Okay' — and the empty space where no call had followed.",
+    "description": "He searched his messages for 'medication' and found the text his mother had sent that day.\n'Your father started blood pressure medicine.'\nBelow it sat his reply — 'Okay' — and the empty space where no call had followed.",
     "choices": [
       {
         "text": "Apologize to your mother for brushing it aside",

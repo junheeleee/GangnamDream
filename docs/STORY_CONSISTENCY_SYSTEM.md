@@ -208,6 +208,39 @@ Demo-critical follow-up edges declare one of four modes:
 
 Every contract owns `from_location` and `to_location`. Non-local cuts also own exact `arrival_cue_ko` and `arrival_cue_en` strings that must occur in the destination event. The audit follows the real `follow_up_event` edge, resolves presentation locations before background fallbacks, and rejects undeclared demo jumps.
 
+## Scene Presupposition Ledger (2026-12-10)
+
+`content/meta/scene_presuppositions.json` records what each scene's prose takes
+for granted: who Minjun has met, what a speaker was told, what happened, who is
+alive, the relationship stage, money, possessions, housing, job, body and the
+calendar. Each check quotes a short Korean phrase from the event and states the
+live-state clause that must hold when that phrase is shown. The runtime never
+reads this file.
+
+- Static (CI, `tools/audit.sh`): `python3 tools/scene_presupposition_audit.py`.
+  Every quote must still exist in the Korean event text. Rewriting a quoted line
+  fails until the entry is reviewed with the edit.
+- Runs: `GODOT=... python3 tools/run_consistency_probe.py OUT` plays the policy
+  profiles through W48 with `tools/ConsistencyProbe.tscn`, then
+  `python3 tools/scene_presupposition_audit.py --runs OUT` checks every quote at
+  the moment it was shown, plus automatic rules that need no entry: a scene
+  repeated in one run (events with `cooldown` are exempt), the father present in
+  person after `father_passed`, season words against the month, and a paragraph
+  opening with a month name that is not the current month.
+- State paths: `week`, `month`, `money`, `assets`, `housing`, `job`, `health`,
+  `mental`, `loans.*`, `holdings`, `inventory`, `cast.<who>.met|stage`, `flags`
+  (`has`/`lacks`), `log` (last eight action-log lines), `seen` (events earlier in
+  the run) and `chose` (`event:index`). Operators: `eq`, `neq`, `in`, `not_in`,
+  `gte`, `lte`, `has`, `lacks`, `contains`, `not_contains`, `truthy`, `falsy`, and
+  `any` groups.
+- Off-screen routine (applying to other jobs, a gig through the warehouse
+  foreman) may be implied. A named person's words, a first meeting, a
+  relationship stage, a death, money spent and a past choice may not: those
+  must come from a scene the run actually played.
+- Coverage: year 1 is complete for the 113 scenes that 66 policy runs reached
+  (120 checks); year 2 adds the 90 W49–W96 scenes that 54 runs reached
+  (211 events / 176 checks in total). Years 3–5 follow the same procedure.
+
 ## Runtime Visual Grammar
 
 - `in_person`: full standing portrait over the physical location, no media badge.

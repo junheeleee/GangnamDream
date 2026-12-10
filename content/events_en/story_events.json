@@ -185,7 +185,7 @@
   {
     "id": "story_one_year",
     "title": "The Twelfth Month",
-    "description": "December had begun.\n\nAt the start of the year, {name} had woken in a goshiwon, a tiny rented room in Sinchon. By December, home meant {housing}.\n\nOnly after he shut the door did he notice how high he'd been holding his shoulders. He took off his shoes and stood there a while.\n\nHe thought of tomorrow. Should he write down one thing now, or call it a night?",
+    "description": "December had begun.\n\nAt the start of the year, {name} had woken in a goshiwon, a tiny rented room in Sinchon. In December, the door he came home to was {housing}.\n\nOnly after he shut the door did he notice how high he'd been holding his shoulders. He took off his shoes and stood there a while.\n\nHe thought of tomorrow. Should he write down one thing now, or call it a night?",
     "choices": [
       {
         "text": "Call it a night",

@@ -180,7 +180,8 @@
     "hidden": false,
     "conditions": {
       "flag": "jiyeon_repair_cash_received",
-      "min_turn": 8
+      "min_turn": 8,
+      "max_turn": 30
     },
     "tags": [
       "jiyeon",

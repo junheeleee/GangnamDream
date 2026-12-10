@@ -111,15 +111,15 @@
   {
     "id": "callback_rejected_rescue_job_echo",
     "title": "Saying I'll Just Take the Thought",
-    "description": "When the goshiwon owner offered a job, {name} declined — 'you'll just take the thought, you're looking for something better.'\n\nThat pride — or stubbornness — comes back sometimes.\n\nToday they stand at a similar fork of kindness.",
+    "description": "When the goshiwon owner offered a job, {name} declined — 'you'll just take the thought, you're looking for something better.'\n\nThat pride — or stubbornness — comes back sometimes.\n\nToday a text came from her number. 'Young man, are you working these days?'",
     "choices": [
       {
-        "text": "Declining then led to a better path",
-        "result_text": "{name} still remembered his own voice the day he turned down that job offer.\n\nThe stubbornness to find a better place hadn't moved."
+        "text": "I still trust that stubbornness",
+        "result_text": "{name} still remembered his own voice the day he turned down that job offer. He replied only, 'Yes, getting by.'\n\nThe stubbornness to find a better place hadn't moved."
       },
       {
         "text": "I have to know how to accept help too. I know that now",
-        "result_text": "{name} deleted the reply once, then wrote it again.\n\n\"Thank you. I'll come see you next week, then.\""
+        "result_text": "{name} deleted the reply once, then wrote it again.\n\n\"Thank you for thinking of me back then. I'll come by next week with a box of drinks.\""
       }
     ]
   },

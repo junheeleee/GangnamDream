@@ -42,6 +42,10 @@ Claude가 쓴 코드는 Codex 관례로 다시 본다. 고칠 곳이 있으면 �
 
 `python3 tools/zh_dice_title_consumer_self_test.py --casino-glossary-only`가 `ORDER485_CASINO_GLOSSARY_FAIL`로 실패한다. #99 병합 전 main(`e9f68c5f5^1`)부터 현재까지 확인한 네 시점에서 모두 같다. CI(`audit.sh`)에는 없고 영향 검사(`audit_select`)에서만 걸린다. 오류는 `double_down initial cards`의 장수(sheet 2 기대, 1·3 후보)다. 카지노 용어 원문과 자가검사 기대값 중 어느 쪽이 낡았는지 판정한다.
 
+## 8. 사실 장부 F1·F2 (사용자 지시 12-10, 큐 2순위)
+
+[ORDER-846](../queue_active/ORDER-846.md). 장면 전제를 게임 변수로 옮기는 토대다. 먼저 F1(본 장면·고른 선택·누가 아는가를 저장 호환으로 기록)과 F2(조건 맥락 한 곳으로)만 넣고 **행동 변화는 0**으로 둔다. 검증은 `tools/run_consistency_probe.py` 54판에서 런타임 판정이 `tools/scene_presupposition_audit.py --runs`와 같은지. 1번·빌드 뒤, 2번 이하와 병행 가능.
+
 ## 1번 다음: 사용자 플레이용 체험판 빌드
 
 1번(회색 임시 화면)을 마치면 12-09 글 수정(AI 말투·분 숫자·이름·상철 말투)이 들어간 1년 체험판을 맥으로 내보낸다. 사용자가 이 빌드로 [플레이 체크리스트](CLAUDE-PLAYTEST-CHECKLIST-2026-12-10.md)를 본다. 2번 이하는 그 뒤에 해도 된다.

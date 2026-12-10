@@ -25,12 +25,12 @@
     "description": "Goshiwon room. 3 AM. {name} couldn't sleep.\n\nOpened the calculator on the phone.\n\nAt 10,000 won an hour, a full month of work wouldn’t bring in 2 million won.\nThree billion won ÷ 2 million won = 1,500 months = 125 years.\n\n125 years.\n\n{name} stared at the screen. Laughed, because it was absurd.\nSalary alone — mathematically impossible. From the beginning.\n\nThen the phone rang.\nDad. At 3 AM.\n\n{name} didn't pick up. Not while staring at this number — there was no way to keep his voice steady.",
     "choices": [
       {
-        "text": "Keep searching job apps after the shift. Seed money first. [Saver mindset]",
-        "result_text": "Big money starts from small money.\nEven after work, {name} kept scanning job apps. Side work, temp work, two jobs.\n\nSeed money. That's the first gate.\nThe number 125 years kept drifting in front of the eyes."
+        "text": "Keep searching job apps until dawn. Seed money first. [Saver mindset]",
+        "result_text": "Big money starts from small money.\n{name} kept scanning job apps until dawn. Short shifts, temp work, weekend jobs.\n\nSeed money. That's the first gate.\nThe number 125 years kept drifting in front of the eyes."
       },
       {
-        "text": "Go to the library after work. Start studying investing. [Investor mindset]",
-        "result_text": "YouTube, books, finance forums.\nAfter work, {name} went to the library.\n\nIf salary won't work, money has to work instead.\nCompound interest. Leverage. Assets. {name} read those words seriously for the first time."
+        "text": "Go to the library once it's light. Start studying investing. [Investor mindset]",
+        "result_text": "YouTube, books, finance forums.\nOnce it was light, {name} went to the library.\n\nIf salary won't work, money has to work instead.\nCompound interest. Leverage. Assets. {name} read those words seriously for the first time."
       },
       {
         "text": "Write business ideas in the notebook. [Founder mindset]",
@@ -509,7 +509,7 @@
   {
     "id": "arc_invest_guidance",
     "title": "Make the Seed Money Work",
-    "description": "One evening after their first meeting, {name} returned to the Sinchon real-estate office. Im Sangchul held out a cup of tea.\n\n\"You thinking about investing?\"\n\nBefore answering, {name} looked at the man's hands. Hands that had worked.\nManual labor, night-guard shifts, real-estate gigs. Two buildings now.\n\n\"I am — but I don't know anything yet.\"\n\n\"That's the most honest answer there is.\" Im Sangchul smiled.\n\"Someone who knows nothing is the easiest to teach. It's the ones who pretend to know that are the problem.\"",
+    "description": "One evening after their first meeting, {name} returned to the Sinchon real-estate office. Im Sangchul held out a cup of tea.\n\n\"You thinking about investing?\"\n\nBefore answering, {name} looked at the man's hands. Hands that had worked.\nThick knuckles, an old callus beside the thumb.\n\n\"I am — but I don't know anything yet.\"\n\n\"That's the most honest answer there is.\" Im Sangchul smiled.\n\"Someone who knows nothing is the easiest to teach. It's the ones who pretend to know that are the problem.\"",
     "choices": [
       {
         "text": "\"How should I start?\" — ask in earnest",
@@ -1241,7 +1241,7 @@
   {
     "id": "arc_ch1_invest_first_chart",
     "title": "The chart on the desk",
-    "description": "A brokerage account confirmation appeared on the laptop over the goshiwon desk. After several rounds of identity checks, the first screen looked almost indifferent.\n\nRed and blue candles on the Korean stock chart changed without pause. Whenever one figure moved, someone gained and someone lost. Soon, {name}'s money could enter the same movement.\n\nAn admission ticket felt closer than fear. He had not bought anything, yet every flicker on the screen already seemed nearer than before.",
+    "description": "A brokerage account confirmation appeared on the laptop on his desk. After several rounds of identity checks, the first screen looked almost indifferent.\n\nRed and blue candles on the Korean stock chart changed without pause. Whenever one figure moved, someone gained and someone lost. Soon, {name}'s money could enter the same movement.\n\nAn admission ticket felt closer than fear. He had not bought anything, yet every flicker on the screen already seemed nearer than before.",
     "choices": [
       {
         "text": "Put in 10,000 won",
@@ -1447,7 +1447,7 @@
   {
     "id": "arc_y1_jiyeon_last_table",
     "title": "A Chair by the Window",
-    "description": "Friday evening. Jiyeon sent a photo of a coat on an empty chair by the café window. “I’m leaving at 7:10. If you’re coming I’ll save the seat.”\n\nLast time they left the café she had asked him to spare her the wait for a reply. His phone read 6:47.",
+    "description": "Friday evening. Jiyeon sent a photo of a coat on an empty chair by the café window. “I’m leaving at 7:10. If you’re coming I’ll save the seat.”\n\nThis time Jiyeon had saved the seat first. His phone read 6:47.",
     "choices": [
       {
         "text": "“On my way. Could you order my coffee too?”",

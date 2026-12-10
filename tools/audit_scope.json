@@ -2461,6 +2461,7 @@
         "tools/story_consistency_audit.py"
       ]
     },
+    {"tool": "tools/scene_presupposition_audit.py", "why": "장면 전제 원장: 인용 문구가 현재 한국어 원고에 남아 있는지와 원장 형식. 실제 판 기록 대조는 --runs", "paths": ["content/events/**", "content/meta/scene_presuppositions.json", "tools/scene_presupposition_audit.py"]},
     {
       "tool": "tools/story_graph_contract_audit.py --self-test",
       "why": "현행 제품 계약과 잘못된 입력 반례를 검증한다. 닫힌 오더의 Git·전체 파일 이력 고정/비용 도구는 ORDER-487에서 분리했다.",
@@ -3189,6 +3190,7 @@
         "tools/fixtures/narrator_sweep_previous_fields.json",
         "tools/fixtures/minutes_digits_previous_fields.json",
         "tools/fixtures/geunyeo_names_previous_fields.json",
+        "tools/fixtures/consistency_y1_previous_fields.json",
         "content/meta/demo_localization_scope.json",
         "content/meta/demo_core_loop_v2.json",
         "content/meta/narrative_spine.json",
