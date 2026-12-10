@@ -17,7 +17,7 @@
   {
     "id": "callback_asked_hyunsu_next_echo",
     "title": "Asking What's Next",
-    "description": "When Hyun-su failed the exam, instead of comfort {name} asked practically, 'What will you do next?'\n\nToday Hyun-su reached out.\n\n'Hyung, you didn't comfort me — you asked about my next plan. That actually snapped me out of it.'",
+    "description": "When Hyunsu failed the exam, instead of comfort {name} asked practically, 'What will you do next?'\n\nToday Hyunsu reached out.\n\n'Hyung, you didn't comfort me — you asked about my next plan. That actually snapped me out of it.'",
     "choices": [
       {
         "text": "\"Because I believed you'd get back up.\"",
@@ -25,14 +25,14 @@
       },
       {
         "text": "\"I wished someone had asked me that too.\"",
-        "result_text": "{name} had offered Hyun-su the words he'd wanted to hear."
+        "result_text": "{name} had offered Hyunsu the words he'd wanted to hear."
       }
     ]
   },
   {
     "id": "callback_asked_hyunsu_plan_echo",
     "title": "Asking About the Plan",
-    "description": "The day Hyun-su left the goshiwon, {name} asked, 'Do you have any idea what you'll do?'\n\nToday word came from Hyun-su.\n\n'Hyung, thinking about you asking me that, I actually made a real plan. I'm doing it now.'",
+    "description": "The day Hyunsu left the goshiwon, {name} asked, 'Do you have any idea what you'll do?'\n\nToday word came from Hyunsu.\n\n'Hyung, thinking about you asking me that, I actually made a real plan. I'm doing it now.'",
     "choices": [
       {
         "text": "\"Good. Seeing you plan, I know it'll work out.\"",
@@ -40,7 +40,7 @@
       },
       {
         "text": "\"Hearing your news fires me up too.\"",
-        "result_text": "On separate paths, each other's progress became fuel.\n\nNews that Hyun-su had found his way spurred {name} too."
+        "result_text": "On separate paths, each other's progress became fuel.\n\nNews that Hyunsu had found his way spurred {name} too."
       }
     ]
   },
@@ -76,8 +76,8 @@
   },
   {
     "id": "callback_called_hyunsu_scam_echo",
-    "title": "Calling Hyun-su After the Scam",
-    "description": "The day after being scammed by Jaehyuk, trying not to collapse, {name} called Hyun-su.\n\nToday Hyun-su brought up that day.\n\n'Hyung, you called me then. I remember your voice shaking. But you got back up the next day.'",
+    "title": "Calling Hyunsu After the Scam",
+    "description": "The day after being scammed by Jaehyuk, trying not to collapse, {name} called Hyunsu.\n\nToday Hyunsu brought up that day.\n\n'Hyung, you called me then. I remember your voice shaking. But you got back up the next day.'",
     "choices": [
       {
         "text": "\"I held on because you picked up.\"",

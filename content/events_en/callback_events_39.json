@@ -77,15 +77,15 @@
   {
     "id": "callback_jiyeon_real_talk_echo",
     "title": "Finding It",
-    "description": "Message from Ji-yeon.\n\n'Remember how we both said we were still figuring out our own way? I think I found mine.'\n\n{name} recalled the alley. That conversation about paths.",
+    "description": "Message from Jiyeon.\n\n'Remember how we both said we were still figuring out our own way? I think I found mine.'\n\n{name} recalled the alley. That conversation about paths.",
     "choices": [
       {
         "text": "\"Me too. Slowly.\"",
-        "result_text": "Ji-yeon sent a small emoji.\n\nNot deep friends, but people who knew they were headed the same way."
+        "result_text": "Jiyeon sent a small emoji.\n\nNot deep friends, but people who knew they were headed the same way."
       },
       {
         "text": "\"Still figuring mine out.\"",
-        "result_text": "'That's still figuring it out,' Ji-yeon replied.\n\nIt didn't sound like comfort, but it wasn't wrong either.\n{name} smiled a little and put the phone down."
+        "result_text": "'That's still figuring it out,' Jiyeon replied.\n\nIt didn't sound like comfort, but it wasn't wrong either.\n{name} smiled a little and put the phone down."
       }
     ]
   }

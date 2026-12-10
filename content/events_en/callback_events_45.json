@@ -126,7 +126,7 @@
   {
     "id": "callback_stayed_up_studying_echo",
     "title": "The Night I Studied Till 2 a.m.",
-    "description": "In the goshiwon days, even after Hyun-su went to sleep, {name} studied until 2 a.m.\n\nThose dawns stacked into the present.\n\nTonight too, sitting at the desk late.",
+    "description": "In the goshiwon days, even after Hyunsu went to sleep, {name} studied until 2 a.m.\n\nThose dawns stacked into the present.\n\nTonight too, sitting at the desk late.",
     "choices": [
       {
         "text": "Those dawns weren't wasted",
