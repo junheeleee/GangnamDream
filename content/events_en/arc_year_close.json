@@ -186,7 +186,7 @@
   {
     "id": "arc_year5_scene",
     "title": "Scene of the Final Year",
-    "description": "The end of the calendar was visible. The ending had not arrived, but the final year already had a shape.\n\n{name} chose the scene that would last longest — not to remember the ending, but the person who had reached it.",
+    "description": "The end of the calendar was in sight. {name} went back over the scenes of this year one by one.\n\nHis thoughts stopped on one of them for a long time.",
     "choices": [{"text": "Choose a scene to keep", "result_text": "One scene remained from the final year."}]
   },
   {

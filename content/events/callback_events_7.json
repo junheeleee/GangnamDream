@@ -310,7 +310,8 @@
     "hidden": false,
     "conditions": {
       "flag": "felt_jaehyuk_kindness",
-      "min_turn": 6
+      "min_turn": 6,
+      "max_turn": 104
     },
     "tags": [
       "jaehyuk",
@@ -327,7 +328,7 @@
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "재혁이 짧게 답했다. 여전히 어색했다.\n하지만 그게 전부가 아니라는 걸 이제는 알고 있었다.\n사람을 한 면만으로 보지 않게 됐다."
+        "result_text": "재혁이 짧게 답했다. 여전히 어색했다.\n하지만 그게 전부가 아니라는 걸 이제는 알고 있었다."
       },
       {
         "text": "그냥 지나친다",

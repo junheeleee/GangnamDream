@@ -186,11 +186,11 @@
     "choices": [
       {
         "text": "\"Honesty's easier. You doing well too?\"",
-        "result_text": "Stating his situation without dressing it up.\n\nThat actually drew out the other's respect.\n{name} wasn't ashamed of having been honest in the face of comparison."
+        "result_text": "The reply came quickly. \"Yeah, getting by. Let's grab a meal sometime. For real this time.\""
       },
       {
         "text": "\"Talking with you back then fired me up too.\"",
-        "result_text": "Turning comparison into fuel was possible only by facing it head-on."
+        "result_text": "The classmate wrote back. \"Same. I thought about it for a long time after I got home that day.\""
       }
     ]
   }
