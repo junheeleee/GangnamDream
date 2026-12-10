@@ -36,7 +36,7 @@
   {
     "id": "race_number_three",
     "title": "Number 3 Is a Sure Thing",
-    "description": "Back at Gwacheon.\n\nOut front, a man similar to the one before was waving printed sheets.\n\"Number 3 is a sure thing. Peak condition today.\"\n\nOnce before, a different man had also said Number 3 was a sure thing.\n\n{name} paused.",
+    "description": "Back at Gwacheon.\n\nOut front, a man who looked like the newspaper man from the convenience store was waving printed sheets.\n\"Number 3 is a sure thing. Peak condition today.\"\n\nOnce before, a different man had also said Number 3 was a sure thing.\n\n{name} paused.",
     "choices": [
       {
         "text": "Number 3 to win — 10,000 won",

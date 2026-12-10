@@ -271,8 +271,8 @@
   },
   {
     "id": "arc_gangnam_visit_alone",
-    "title": "First Time in Gangnam Alone",
-    "description": "It was his first solo trip to Gangnam.\n\nHis first glimpse of Gangnam had been a bus-stop ad the day he arrived in Seoul.\n[A city where your place is waiting.]\nToday he'd taken the subway here on his own.\n\nAt a café he saw the price of an Americano. 9,000 won. He ordered one anyway.\n\nThrough the window he watched people in good clothes hurry past without looking at one another.\n\n{name} took a sip. Was getting here the point? Or did he want to be one of the people outside?",
+    "title": "Gangnam, No Errand",
+    "description": "This time he came to Gangnam with no conversation to overhear and no résumé to fill in.\n\nHis first glimpse of Gangnam had been a bus-stop ad the day he arrived in Seoul.\n[A city where your place is waiting.]\nToday he'd taken the subway here on his own.\n\nAt a café he saw the price of an Americano. 9,000 won. He ordered one anyway.\n\nThrough the window he watched people in good clothes hurry past without looking at one another.\n\n{name} took a sip. Was getting here the point? Or did he want to be one of the people outside?",
     "choices": [
       {
         "text": "\"I will be back here.\"",
@@ -344,7 +344,7 @@
       },
       {
       "text": "Send a ramyeon voucher and, \"Eat. Then sleep.\"",
-      "result_text": "After three in the morning, Hyunsu replied, \"You too, hyung.\" The same words they had traded in the shared kitchen.\n\n{name} looked at them for a long time. The place had changed, but something between them had not broken."
+      "result_text": "After three in the morning, Hyunsu replied, \"You too, hyung.\" The same words they had traded in the shared kitchen.\n\n{name} looked at them for a long time."
       }
     ]
   },

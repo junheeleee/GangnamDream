@@ -1,5 +1,9 @@
 # WORK_LOG.md — 강남드림 작업 기록
 
+## 2026-12-10
+
+- Claude: [장면 전제 원장 1년차](queue_backlog/CLAUDE-CONSISTENCY-LEDGER-2026-12-10.md). 정책 54성향 W48 실제 판 기록(`tools/run_consistency_probe.py`)으로 1년차에 나온 장면 113개를 모두 읽고 전제 120개를 `content/meta/scene_presuppositions.json`에 적었다. 검사 `tools/scene_presupposition_audit.py`(정적은 CI, `--runs`는 판 대조). 찾은 어긋남 13곳(없는 알바, 말하지 않은 과거, 이혼한 부모의 동행, 지연이 한 적 없는 말, 처음이 아닌 “처음 강남”, 계획표 주차 등)을 5언어로 고치고 번역 원장 재접수, 체험판 고정값에 되돌리기 목록(`tools/fixtures/consistency_y1_previous_fields.json`) 추가.
+
 ## 2026-12-09
 
 - Claude: [다음 체험판 플레이 체크리스트](queue_backlog/CLAUDE-PLAYTEST-CHECKLIST-2026-12-10.md) 작성. [4년차 진단](queue_backlog/CLAUDE-Y4-FILM-PLAN-2026-12-09.md) 닫음. 인수인계에 “1번 뒤 사용자용 체험판 빌드” 추가.

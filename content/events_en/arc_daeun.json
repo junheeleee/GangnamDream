@@ -2,7 +2,7 @@
   {
     "id": "arc_daeun_01_meet",
     "title": "Buy One Get One",
-    "description": "{name} had been taking one short-term job after another to cover his living expenses. Unable to sleep before dawn, he stepped into a lit 24-hour convenience store.\n\nHe set a triangle gimbap on the counter and took out his card. He glanced at his name printed beside his thumb. Just your bank account and debit card. The text flashed through his mind. As he went to hand over the card, the clerk pointed to a small red sign on the shelf.\n\n\"That one's two-for-one today. You can grab another one.\"\n\n{name} set his card on the counter and went back to the fridge. The slot he’d just taken his from was empty. He held the fridge door and looked back. The clerk shook her head. “They don’t have to match. I’d take the tuna.” This time her finger landed on the little fish, not the red tag.",
+    "description": "Worry over living costs had been stretching on for weeks. Unable to sleep before dawn, he stepped into a lit 24-hour convenience store.\n\nHe set a triangle gimbap on the counter and took out his card. He glanced at his name printed beside his thumb. Just your bank account and debit card. The text flashed through his mind. As he went to hand over the card, the clerk pointed to a small red sign on the shelf.\n\n\"That one's two-for-one today. You can grab another one.\"\n\n{name} set his card on the counter and went back to the fridge. The slot he’d just taken his from was empty. He held the fridge door and looked back. The clerk shook her head. “They don’t have to match. I’d take the tuna.” This time her finger landed on the little fish, not the red tag.",
     "choices": [
       {
         "text": "Thank her, then ask her name",
@@ -17,7 +17,7 @@
   {
     "id": "arc_y1_daeun_second_crossing",
     "title": "6:10 A.M.",
-    "description": "“You got the tuna last time, right?” The clerk pointed to the fridge. “That was the first to go today.”\n“I’m {name}, by the way.”\n“Kim Daeun.” She took her hand off her badge case.\n\nThe convenience store was about to change shifts. Halfway to the fridge, {name} turned back. “I was thinking of getting gimbap. Want to come when you finish?”\n\n“Six ten. I have thirty minutes. If you’re late, I’m going.”\n\nAt 6:06 he took a table two blocks away. A few minutes later Daeun slid into the seat opposite in a gray hoodie. “You really did get here first.”\n\nAs the menu lay between them, a new work schedule lit up {name}'s phone. It asked for an answer by 6:30. Daeun saw the light and checked the wall clock. Their thirty minutes rested on the table as if they had not begun yet.",
+    "description": "“You got the tuna last time, right?” The clerk pointed to the fridge. “That was the first to go today.”\n“I’m {name}, by the way.”\n“Kim Daeun.” She took her hand off her badge case.\n\nThe convenience store was about to change shifts. Halfway to the fridge, {name} turned back. “I was thinking of getting gimbap. Want to come when you finish?”\n\n“Six ten. I have thirty minutes. If you’re late, I’m going.”\n\nAt 6:06 he took a table two blocks away. A few minutes later Daeun slid into the seat opposite in a gray hoodie. “You really did get here first.”\n\nAs the menu lay between them, a weekend gig offer lit up {name}'s phone. It asked for an answer by 6:30. Daeun saw the light and checked the wall clock. Their thirty minutes rested on the table as if they had not begun yet.",
     "choices": [
       {
         "text": "Settle the work schedule first, then spend whatever time remains together",
@@ -33,7 +33,7 @@
       }
     ],
     "description_if_known": {
-      "daeun_first_kind": "“{name}! You can just buy one today. The offer ended.”\n\nThe convenience store was about to change shifts. Halfway to the fridge, {name} turned back. “I was thinking of getting gimbap. Want to come when you finish?”\n\n“Six ten. I have thirty minutes. If you’re late, I’m going.”\n\nAt 6:06 he took a table two blocks away. A few minutes later Daeun slid into the seat opposite in a gray hoodie. “You really did get here first.”\n\nAs the menu lay between them, a new work schedule lit up {name}'s phone. It asked for an answer by 6:30. Daeun saw the light and checked the wall clock. Their thirty minutes rested on the table as if they had not begun yet."
+      "daeun_first_kind": "“{name}! You can just buy one today. The offer ended.”\n\nThe convenience store was about to change shifts. Halfway to the fridge, {name} turned back. “I was thinking of getting gimbap. Want to come when you finish?”\n\n“Six ten. I have thirty minutes. If you’re late, I’m going.”\n\nAt 6:06 he took a table two blocks away. A few minutes later Daeun slid into the seat opposite in a gray hoodie. “You really did get here first.”\n\nAs the menu lay between them, a weekend gig offer lit up {name}'s phone. It asked for an answer by 6:30. Daeun saw the light and checked the wall clock. Their thirty minutes rested on the table as if they had not begun yet."
     }
   },
   {

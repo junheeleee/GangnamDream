@@ -1,0 +1,1920 @@
+{
+ "schema_version": 1,
+ "owner": "docs/STORY_CONSISTENCY_SYSTEM.md",
+ "scope": {
+  "weeks": [
+   1,
+   48
+  ]
+ },
+ "events": {
+  "story_flashforward": {
+   "reviewed": "2026-12-10",
+   "checks": [],
+   "note": "W1 고정 프롤로그. 상태에 따라 달라지는 전제 없음."
+  },
+  "story_arrival": {
+   "reviewed": "2026-12-10",
+   "checks": [],
+   "note": "W1 고정 프롤로그. 상태에 따라 달라지는 전제 없음."
+  },
+  "story_knee_door": {
+   "reviewed": "2026-12-10",
+   "checks": [],
+   "note": "W1 고정 프롤로그. 상태에 따라 달라지는 전제 없음."
+  },
+  "story_knee_witness": {
+   "reviewed": "2026-12-10",
+   "checks": [],
+   "note": "W1 고정 프롤로그. 상태에 따라 달라지는 전제 없음."
+  },
+  "story_knee_choice": {
+   "reviewed": "2026-12-10",
+   "checks": [],
+   "note": "W1 고정 프롤로그. 상태에 따라 달라지는 전제 없음."
+  },
+  "story_last_payment_wait": {
+   "reviewed": "2026-12-10",
+   "checks": [],
+   "note": "W1 고정 프롤로그. 상태에 따라 달라지는 전제 없음."
+  },
+  "story_last_payment_word": {
+   "reviewed": "2026-12-10",
+   "checks": [],
+   "note": "W1 고정 프롤로그. 상태에 따라 달라지는 전제 없음."
+  },
+  "story_last_payment_exit": {
+   "reviewed": "2026-12-10",
+   "checks": [],
+   "note": "W1 고정 프롤로그. 상태에 따라 달라지는 전제 없음."
+  },
+  "story_prologue_dad": {
+   "reviewed": "2026-12-10",
+   "checks": [],
+   "note": "W1 고정 프롤로그. 상태에 따라 달라지는 전제 없음."
+  },
+  "story_prologue_goal": {
+   "reviewed": "2026-12-10",
+   "checks": [],
+   "note": "W1 고정 프롤로그. 상태에 따라 달라지는 전제 없음."
+  },
+  "story_prologue_meal": {
+   "reviewed": "2026-12-10",
+   "checks": [],
+   "note": "W1 고정 프롤로그. 상태에 따라 달라지는 전제 없음."
+  },
+  "story_pressure": {
+   "reviewed": "2026-12-10",
+   "checks": [],
+   "note": "W1 고정 프롤로그. 상태에 따라 달라지는 전제 없음."
+  },
+  "chapter_card_33": {
+   "reviewed": "2026-12-10",
+   "checks": [],
+   "note": "W1 고정 프롤로그. 상태에 따라 달라지는 전제 없음."
+  },
+  "arc_intro_02_dad_call": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "housing",
+     "quote": "고시원 책상에서 수첩에 아이디어를",
+     "require": [
+      {
+       "path": "housing",
+       "op": "eq",
+       "value": "gosiwon"
+      }
+     ]
+    },
+    {
+     "kind": "housing",
+     "quote": "고시원. 새벽 세 시.",
+     "require": [
+      {
+       "path": "housing",
+       "op": "eq",
+       "value": "gosiwon"
+      }
+     ]
+    },
+    {
+     "kind": "alive",
+     "quote": "폰이 울렸다. 아버지",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "father_passed"
+      }
+     ]
+    }
+   ],
+   "note": "12-10 수정: 선택지가 있지도 않은 알바·편의점 근무를 전제했다"
+  },
+  "arc_temptation_01": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "job",
+     "quote": "야간 상하차가 취소됐다는 문자",
+     "require": [
+      {
+       "any": [
+        {
+         "path": "job",
+         "op": "truthy"
+        },
+        {
+         "path": "log",
+         "op": "not_contains",
+         "value": "수입이 없다"
+        }
+       ]
+      }
+     ],
+     "note": "잡아 둔 상하차 근무를 전제"
+    },
+    {
+     "kind": "housing",
+     "quote": "고시원 새벽 2시",
+     "require": [
+      {
+       "path": "housing",
+       "op": "eq",
+       "value": "gosiwon"
+      }
+     ]
+    }
+   ]
+  },
+  "v2_hanbit_interview": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "happened",
+     "quote": "1월에 보낸 운영지원 지원서",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "story_pressure"
+      }
+     ]
+    },
+    {
+     "kind": "time",
+     "quote": "목요일 오후 2시. 한빛유통",
+     "require": [
+      {
+       "path": "month",
+       "op": "in",
+       "value": [
+        2
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "arc_intro_03_sns": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "housing",
+     "quote": "새벽 2시. 고시원 방.",
+     "require": [
+      {
+       "path": "housing",
+       "op": "eq",
+       "value": "gosiwon"
+      }
+     ]
+    },
+    {
+     "kind": "time",
+     "quote": "이 방에서 일곱 번째 달이었다",
+     "require": [
+      {
+       "path": "week",
+       "op": "gte",
+       "value": 25
+      }
+     ],
+     "note": "고시원 일곱 번째 달"
+    },
+    {
+     "kind": "choice_ref",
+     "quote": "넘겨준 통장에는 이제 누구의 돈이",
+     "require": [
+      {
+       "path": "chose",
+       "op": "has",
+       "value": "arc_temptation_01:1"
+      }
+     ]
+    },
+    {
+     "kind": "choice_ref",
+     "quote": "번호를 막던 날",
+     "require": [
+      {
+       "path": "chose",
+       "op": "has",
+       "value": "arc_temptation_01:0"
+      }
+     ]
+    }
+   ]
+  },
+  "cafe_00": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "cafe_mind_01": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_temptation_fallout": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "피해금 반환 절차로",
+     "require": [
+      {
+       "path": "chose",
+       "op": "has",
+       "value": "arc_temptation_01:1"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_intro_04_hyunsu": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "first_meeting",
+     "quote": "몇 번 마주쳤지만 인사는 처음이었다",
+     "require": [
+      {
+       "path": "cast.hyunsu.met",
+       "op": "falsy"
+      }
+     ]
+    },
+    {
+     "kind": "first_meeting",
+     "quote": "옆방인데 인사가 늦었네요",
+     "require": [
+      {
+       "path": "cast.hyunsu.met",
+       "op": "falsy"
+      }
+     ]
+    },
+    {
+     "kind": "housing",
+     "quote": "고시원 공용 주방 앞 복도",
+     "require": [
+      {
+       "path": "housing",
+       "op": "eq",
+       "value": "gosiwon"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_chapter1_close": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "happened",
+     "quote": "처음 들어가 본 강남의 어느 카페",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "cafe_00"
+      }
+     ]
+    },
+    {
+     "kind": "happened",
+     "quote": "현수의 라면",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_intro_04_hyunsu"
+      }
+     ]
+    },
+    {
+     "kind": "happened",
+     "quote": "대포통장 문자",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_temptation_01"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_job_first_rejection": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "job",
+     "quote": "구직 앱을 다시 열었다",
+     "require": [
+      {
+       "path": "job",
+       "op": "falsy"
+      }
+     ]
+    },
+    {
+     "kind": "job",
+     "quote": "6년 공백을 어떻게 설명할지",
+     "require": [
+      {
+       "path": "job",
+       "op": "falsy"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_money_check_mid": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "housing",
+     "quote": "신촌 원룸 매물을 보고",
+     "require": [
+      {
+       "path": "housing",
+       "op": "eq",
+       "value": "gosiwon"
+      }
+     ]
+    }
+   ],
+   "note": "들어온 돈에는 급여 밖의 입금(통장 대여 등)도 포함되므로 수입 없음 기록과 모순이 아니다"
+  },
+  "arc_ch1_startup_first_idea": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "housing",
+     "quote": "고시원 침대에 누운",
+     "require": [
+      {
+       "path": "housing",
+       "op": "eq",
+       "value": "gosiwon"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_hyunsu_night_talk": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "housing",
+     "quote": "고시원 공용 부엌",
+     "require": [
+      {
+       "path": "housing",
+       "op": "eq",
+       "value": "gosiwon"
+      }
+     ]
+    },
+    {
+     "kind": "met",
+     "quote": "현수를 봤다",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_intro_04_hyunsu"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_gosiwon_wall": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "housing",
+     "quote": "얇은 석고보드가",
+     "require": [
+      {
+       "path": "housing",
+       "op": "eq",
+       "value": "gosiwon"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_father_01_call": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "alive",
+     "quote": "전화가 왔다. 아버지.",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "father_passed"
+      }
+     ]
+    },
+    {
+     "kind": "alive",
+     "quote": "부재중 전화 목록에 아버지 이름이",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "father_passed"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_sangchul_01_meet": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "time",
+     "quote": "4월, 비가 막 그친 신촌 골목",
+     "require": [
+      {
+       "path": "month",
+       "op": "in",
+       "value": [
+        4
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "housing",
+     "quote": "고시원을 벗어날 수 있을지 보려고",
+     "require": [
+      {
+       "path": "housing",
+       "op": "eq",
+       "value": "gosiwon"
+      }
+     ]
+    },
+    {
+     "kind": "first_meeting",
+     "quote": "책상 건너 남자가",
+     "require": [
+      {
+       "path": "cast.sangchul.met",
+       "op": "falsy"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_sangchul_01_coffee": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_sangchul_01_answer": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_sangchul_01_measure": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_daeun_01_meet": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "happened",
+     "quote": "그때 그 문자가 잠깐 스쳤다",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_temptation_01"
+      }
+     ]
+    },
+    {
+     "kind": "first_meeting",
+     "quote": "직원이 진열대의 작은 빨간 표시를",
+     "require": [
+      {
+       "path": "cast.daeun.met",
+       "op": "falsy"
+      }
+     ]
+    }
+   ],
+   "note": "12-10 수정: 수입 없는 판에도 맞게 “단기 일을 이어오던”을 바꿨다"
+  },
+  "arc_spec_found": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_father_quiet_call": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "alive",
+     "quote": "아버지 번호를 눌렀다",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "father_passed"
+      }
+     ]
+    },
+    {
+     "kind": "knows",
+     "quote": "다은 씨가 삼각김밥 두 개에",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_daeun_01_meet"
+      }
+     ]
+    },
+    {
+     "kind": "choice_ref",
+     "quote": "첫 통화에서 겨우 되물었던",
+     "require": [
+      {
+       "path": "chose",
+       "op": "has",
+       "value": "arc_father_01_call:0"
+      }
+     ]
+    },
+    {
+     "kind": "choice_ref",
+     "quote": "잘될 것 같다고 말해 둔 뒤라",
+     "require": [
+      {
+       "path": "chose",
+       "op": "has",
+       "value": "arc_father_01_call:1"
+      }
+     ]
+    },
+    {
+     "kind": "choice_ref",
+     "quote": "지난 통화는 23초였다",
+     "require": [
+      {
+       "path": "chose",
+       "op": "has",
+       "value": "arc_father_01_call:2"
+      }
+     ]
+    }
+   ]
+  },
+  "v2_hanbit_offer_message": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "happened",
+     "quote": "2월 회의실의 재고표",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "v2_hanbit_interview"
+      }
+     ]
+    },
+    {
+     "kind": "job",
+     "quote": "월요일부터 출근 가능하신지",
+     "require": [
+      {
+       "path": "job",
+       "op": "falsy"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_first_job_week": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "job",
+     "quote": "첫 출근 주 목요일 아침",
+     "require": [
+      {
+       "path": "job",
+       "op": "eq",
+       "value": "job_03"
+      }
+     ]
+    }
+   ]
+  },
+  "story_month_cash_help": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_rescue_job": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "job",
+     "quote": "고정으로 다니는 일자리는 아직 없지",
+     "require": [
+      {
+       "path": "job",
+       "op": "falsy"
+      }
+     ]
+    },
+    {
+     "kind": "housing",
+     "quote": "고시원 주인 아주머니",
+     "require": [
+      {
+       "path": "housing",
+       "op": "eq",
+       "value": "gosiwon"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_y1_daeun_second_crossing": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "그날 참치 가져가셨죠",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_daeun_01_meet"
+      }
+     ]
+    },
+    {
+     "kind": "first_meeting",
+     "quote": "“김다은이요.” 다은이 빈 명찰 케이스에서",
+     "require": [
+      {
+       "path": "chose",
+       "op": "lacks",
+       "value": "arc_daeun_01_meet:0"
+      }
+     ],
+     "note": "첫 만남에서 이미 이름을 주고받은 판이면 다시 소개하면 안 된다"
+    }
+   ],
+   "note": "12-10 수정: 사무직 판에도 맞도록 교대 일정을 주말 단기 근무 제안으로 바꿨다"
+  },
+  "arc_first_job_week_convenience": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "job",
+     "quote": "야간 근무에 조금씩 익숙해졌다",
+     "require": [
+      {
+       "path": "job",
+       "op": "eq",
+       "value": "job_01"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_job_vs_invest": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "job",
+     "quote": "팀장이 불렀다",
+     "require": [
+      {
+       "path": "job",
+       "op": "eq",
+       "value": "job_03"
+      }
+     ]
+    },
+    {
+     "kind": "job",
+     "quote": "오전 회의 중에 주식 앱을",
+     "require": [
+      {
+       "path": "job",
+       "op": "eq",
+       "value": "job_03"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_invest_guidance": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "신촌 부동산 사무실을 다시 찾았다",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_sangchul_01_meet"
+      }
+     ]
+    }
+   ],
+   "note": "12-10 수정: 상철이 말한 적 없는 과거(막노동·경비)를 민준이 알던 문장을 손의 관찰로 바꿨다"
+  },
+  "arc_father_02_signal": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "alive",
+     "quote": "아버지에게 전화했다",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "father_passed"
+      }
+     ]
+    }
+   ]
+  },
+  "health_insomnia": {
+   "reviewed": "2026-12-10",
+   "checks": [],
+   "note": "일반 생활 장면. 상태 전제 없음."
+  },
+  "cafe_listen_01": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "happened",
+     "quote": "남자가 통화를 끊고 일어선다",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "cafe_00"
+      }
+     ]
+    }
+   ]
+  },
+  "cafe_peek_01": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "폴더가 열린다",
+     "require": [
+      {
+       "path": "chose",
+       "op": "has",
+       "value": "cafe_listen_01:0"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_temptation_clean": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "새벽 4시 20분 상하차를 마치고",
+     "require": [
+      {
+       "path": "chose",
+       "op": "has",
+       "value": "arc_temptation_01:0"
+      }
+     ]
+    }
+   ]
+  },
+  "story_month_cash_note": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_money_check_low": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "housing",
+     "quote": "고시원비, 통신비, 교통카드",
+     "require": [
+      {
+       "path": "housing",
+       "op": "eq",
+       "value": "gosiwon"
+      }
+     ]
+    },
+    {
+     "kind": "housing",
+     "quote": "신촌 원룸 매물을 보고",
+     "require": [
+      {
+       "path": "housing",
+       "op": "eq",
+       "value": "gosiwon"
+      }
+     ]
+    }
+   ]
+  },
+  "cafe_cb_stole_00": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "happened",
+     "quote": "그날 카페에서 훔쳐본 번호 하나가",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "cafe_peek_01"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_jiyeon_01_crash": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "time",
+     "quote": "봄비가 내리는 해 질 무렵",
+     "require": [
+      {
+       "path": "month",
+       "op": "in",
+       "value": [
+        3,
+        4,
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "time",
+     "quote": "봄비가 내리는 저녁",
+     "require": [
+      {
+       "path": "month",
+       "op": "in",
+       "value": [
+        3,
+        4,
+        5
+       ]
+      }
+     ]
+    },
+    {
+     "kind": "first_meeting",
+     "quote": "30대 초반으로 보이는 여자",
+     "require": [
+      {
+       "path": "cast.jiyeon.met",
+       "op": "falsy"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_paycheck_reality": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "job",
+     "quote": "이름으로 들어온 급여가 보였다",
+     "require": [
+      {
+       "path": "job",
+       "op": "truthy"
+      }
+     ]
+    },
+    {
+     "kind": "choice_ref",
+     "quote": "비 오던 날 손에 쥐었던 팔만 원",
+     "require": [
+      {
+       "path": "chose",
+       "op": "has",
+       "value": "arc_jiyeon_01_crash:1"
+      }
+     ]
+    }
+   ]
+  },
+  "callback_escaped_dirty_trace": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "남아 있던 150만원을 돌려보내고",
+     "require": [
+      {
+       "path": "chose",
+       "op": "has",
+       "value": "arc_temptation_fallout:0"
+      }
+     ]
+    },
+    {
+     "kind": "money",
+     "quote": "200만원을 쓰고 변호사를 선임했다",
+     "require": [
+      {
+       "path": "money",
+       "op": "gte",
+       "value": 2000000
+      }
+     ],
+     "note": "현금이 200만원 미만이면 낼 수 없다"
+    }
+   ]
+  },
+  "arc_jiyeon_02_store": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "자전거를 친 그 운전자였다",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_jiyeon_01_crash"
+      }
+     ]
+    },
+    {
+     "kind": "housing",
+     "quote": "휘어진 자전거는 아직 고시원 앞에",
+     "require": [
+      {
+       "path": "housing",
+       "op": "eq",
+       "value": "gosiwon"
+      }
+     ]
+    }
+   ]
+  },
+  "hyunsu_exam_day": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "housing",
+     "quote": "공용 주방에 나가 보니 현수 자리에",
+     "require": [
+      {
+       "path": "housing",
+       "op": "eq",
+       "value": "gosiwon"
+      }
+     ]
+    },
+    {
+     "kind": "met",
+     "quote": "현수였다. 오늘이 시험 날",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_intro_04_hyunsu"
+      }
+     ]
+    }
+   ]
+  },
+  "hyunsu_result_fail": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "housing",
+     "quote": "공용 주방에서도 라면 물 끓는 소리가",
+     "require": [
+      {
+       "path": "housing",
+       "op": "eq",
+       "value": "gosiwon"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_y1_jiyeon_second_crossing": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "knows",
+     "quote": "먼저 보냈다",
+     "require": [
+      {
+       "path": "chose",
+       "op": "has",
+       "value": "arc_jiyeon_02_store:1"
+      }
+     ],
+     "note": "지연 연락처를 받은 판이어야 메시지를 보낼 수 있다"
+    },
+    {
+     "kind": "possession",
+     "quote": "자전거를 아직 고치지 못했다고 답했다",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "bicycle_repaired_with_jiyeon_cash"
+      },
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "bicycle_repaired_after_delay"
+      }
+     ]
+    },
+    {
+     "kind": "met",
+     "quote": "자전거 얘기를 꺼내지 않겠다고",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_jiyeon_01_crash"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_sangchul_02_coffee": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "임상철이 반겼다",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_sangchul_01_meet"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_y1_jiyeon_relationship_reentry": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "happened",
+     "quote": "약속을 잡을 때 적어 둔 카페였다",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_y1_jiyeon_second_crossing"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_y1_room_viewing": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "housing",
+     "quote": "고시원은 한 달 65만원이었다",
+     "require": [
+      {
+       "path": "housing",
+       "op": "eq",
+       "value": "gosiwon"
+      }
+     ]
+    },
+    {
+     "kind": "money",
+     "quote": "보증금 500만원을 이체하고",
+     "require": [
+      {
+       "path": "money",
+       "op": "gte",
+       "value": 5000000
+      }
+     ],
+     "note": "보증금을 낼 현금이 있어야 한다"
+    }
+   ]
+  },
+  "arc_goshiwon_goodbye": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "housing",
+     "quote": "고시원 복도를 마지막으로 걸었다",
+     "require": [
+      {
+       "path": "housing",
+       "op": "neq",
+       "value": "gosiwon"
+      }
+     ],
+     "note": "이사 계약이 먼저 반영된 뒤 열린다"
+    },
+    {
+     "kind": "met",
+     "quote": "문을 열어 준 이웃은 현수였다",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_intro_04_hyunsu"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_housing_new_life": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "현수의 인강 소리도 없었다",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_intro_04_hyunsu"
+      }
+     ]
+    },
+    {
+     "kind": "met",
+     "quote": "현수와 마지막으로 나눈 말을",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_intro_04_hyunsu"
+      }
+     ]
+    },
+    {
+     "kind": "housing",
+     "quote": "오늘부터 이곳이 집이었다",
+     "require": [
+      {
+       "path": "housing",
+       "op": "neq",
+       "value": "gosiwon"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_jaehyuk_01_reunion": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "first_meeting",
+     "quote": "제대 뒤로 연락이 끊긴 지는 10년이었다",
+     "require": [
+      {
+       "path": "cast.jaehyuk.met",
+       "op": "falsy"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_hyunsu_exam_fail": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "happened",
+     "quote": "불합격 결과를 안 지 한 달쯤",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "hyunsu_result_fail"
+      }
+     ]
+    }
+   ]
+  },
+  "racetrack_mentor_meet": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "race_first_visit": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "경마공원역 개찰구 너머로 접힌 신문이",
+     "require": [
+      {
+       "path": "chose",
+       "op": "has",
+       "value": "racetrack_mentor_meet:0"
+      }
+     ]
+    }
+   ]
+  },
+  "race_tip_seller_02": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "설명 끝에 아저씨가 인쇄물",
+     "require": [
+      {
+       "path": "chose",
+       "op": "has",
+       "value": "race_first_visit:2"
+      }
+     ]
+    }
+   ]
+  },
+  "story_first_paycheck_feel": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "job",
+     "quote": "십만 원짜리 한 장",
+     "require": [
+      {
+       "path": "job",
+       "op": "truthy"
+      }
+     ]
+    },
+    {
+     "kind": "alive",
+     "quote": "한참 뒤 아버지에게서 답이 왔다",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "father_passed"
+      }
+     ]
+    },
+    {
+     "kind": "job",
+     "quote": "다음 날 출근길",
+     "require": [
+      {
+       "path": "job",
+       "op": "truthy"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_daeun_02_regular": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "다은은 막 교대를 끝내고",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_daeun_01_meet"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_daeun_02b_dream": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "바코드 스캐너를 정리하던 다은의",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_daeun_01_meet"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_y1_relationship_reentry_none": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "time",
+     "quote": "9월 셋째 토요일 저녁",
+     "require": [
+      {
+       "path": "month",
+       "op": "in",
+       "value": [
+        9
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "arc_hyunsu_drift": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "현수의 메시지는 새벽에만 왔다",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_intro_04_hyunsu"
+      }
+     ]
+    }
+   ],
+   "note": "12-10 수정: 둘 다 고시원인 판에서 “장소는 달라졌어도”가 틀렸다"
+  },
+  "arc_y1_new_room_first_month": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "housing",
+     "quote": "이 방에서 처음 낸 전기요금이었다",
+     "require": [
+      {
+       "path": "housing",
+       "op": "neq",
+       "value": "gosiwon"
+      }
+     ]
+    },
+    {
+     "kind": "alive",
+     "quote": "아버지에게 한 줄 보낸다",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "father_passed"
+      }
+     ]
+    }
+   ]
+  },
+  "callback_accepted_job_grind_echo": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "story_first_savings_milestone": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "health_sleep_debt": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "health_exercise_choice": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_spec_tech_result": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "몇 달을 만들었다",
+     "require": [
+      {
+       "path": "chose",
+       "op": "has",
+       "value": "arc_spec_found:0"
+      }
+     ]
+    }
+   ]
+  },
+  "race_early_lesson": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "callback_daeun_supportive_warmth": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "그날 분식집에서 제 얘기 다 들으셨잖아요",
+     "require": [
+      {
+       "path": "chose",
+       "op": "has",
+       "value": "arc_daeun_02_regular:0"
+      }
+     ]
+    }
+   ]
+  },
+  "habit_race_saturday": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "callback_deleted_sns_check": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "인스타를 지우고 나서",
+     "require": [
+      {
+       "path": "chose",
+       "op": "has",
+       "value": "arc_intro_03_sns:0"
+      }
+     ]
+    },
+    {
+     "kind": "time",
+     "quote": "봄과 여름이 지나갔다",
+     "require": [
+      {
+       "path": "month",
+       "op": "in",
+       "value": [
+        9,
+        10,
+        11,
+        12
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "arc_hyunsu_new_path": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "형, 저 고시원 나가요",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_intro_04_hyunsu"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_y1_jaehyuk_photo_reply": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "포장마차에서 찍은 사진",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_jaehyuk_01_reunion"
+      }
+     ]
+    }
+   ]
+  },
+  "race_number_three": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "happened",
+     "quote": "편의점의 그 신문 아저씨와 비슷한",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "racetrack_mentor_meet"
+      }
+     ]
+    }
+   ],
+   "note": "12-10 수정: 몇 주 전에 만난 사람을 “아까 그 아저씨”라고 했다"
+  },
+  "race_number_three_result": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "누군가 이름을 불렀다. 3번, 3번",
+     "require": [
+      {
+       "path": "chose",
+       "op": "has",
+       "value": "race_number_three:0"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_y1_current_route_open_door": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "job",
+     "quote": "현재 생계처의 회의실에는",
+     "require": [
+      {
+       "path": "job",
+       "op": "truthy"
+      }
+     ],
+     "note": "출근 기록·연장 계약은 고정 일자리를 전제"
+    },
+    {
+     "kind": "choice_ref",
+     "quote": "1월에 새벽 상하차를 맡겼던 반장이",
+     "require": [
+      {
+       "path": "chose",
+       "op": "has",
+       "value": "arc_temptation_01:0"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_y1_jaehyuk_open_door": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "저녁에 들러도 되냐고 먼저 물었더니",
+     "require": [
+      {
+       "path": "chose",
+       "op": "has",
+       "value": "arc_y1_jaehyuk_photo_reply:0"
+      }
+     ]
+    },
+    {
+     "kind": "happened",
+     "quote": "포장마차에서 군대 얘기는 실컷 했잖아",
+     "require": [
+      {
+       "path": "chose",
+       "op": "has",
+       "value": "arc_jaehyuk_01_reunion:0"
+      }
+     ],
+     "note": "재회 때 잔만 부딪친 판이면 군대 얘기를 실컷 하지 않았다"
+    }
+   ]
+  },
+  "arc_y1_open_door_none": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_y1_sangchul_open_door": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "상철이 보낸 지도 핀은",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_sangchul_01_meet"
+      }
+     ]
+    }
+   ]
+  },
+  "story_one_year": {
+   "reviewed": "2026-12-10",
+   "checks": [],
+   "note": "12-10 수정: 아직 고시원인 판에서 “지금 사는 곳은 고시원이다”가 어색하게 반복됐다"
+  },
+  "callback_crossed_line_early_echo": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "callback_escaped_dirty_money_echo": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "피해금 150만원 반환에 동의한",
+     "require": [
+      {
+       "path": "chose",
+       "op": "has",
+       "value": "arc_temptation_fallout:0"
+      }
+     ]
+    }
+   ]
+  },
+  "callback_refused_first_line_year_end": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "맨 아래에 그 번호가 열 달 넘게",
+     "require": [
+      {
+       "path": "chose",
+       "op": "has",
+       "value": "arc_temptation_01:0"
+      }
+     ]
+    },
+    {
+     "kind": "time",
+     "quote": "12월 셋째 주 목요일 오후",
+     "require": [
+      {
+       "path": "month",
+       "op": "in",
+       "value": [
+        12
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "arc_year1_close": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "alive",
+     "quote": "아버지의 연락처를 눌렀다",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "father_passed"
+      }
+     ]
+    }
+   ],
+   "note": "12-10 수정: 계획표용 24주차·28주차를 달력 말로 바꿨다"
+  },
+  "arc_year1_scene": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "cafe_talk_01": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "아까 말씀하신 거",
+     "require": [
+      {
+       "path": "chose",
+       "op": "has",
+       "value": "cafe_listen_01:1"
+      }
+     ]
+    }
+   ]
+  },
+  "cafe_bluff_01": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "이쪽 일을 하신다. 그래요?",
+     "require": [
+      {
+       "path": "chose",
+       "op": "has",
+       "value": "cafe_talk_01:1"
+      }
+     ]
+    }
+   ]
+  },
+  "cafe_bluff_recover": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "그냥, 너무 절박해서 아는 척했습니다",
+     "require": [
+      {
+       "path": "chose",
+       "op": "has",
+       "value": "cafe_bluff_01:1"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_four_months_in": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "time",
+     "quote": "서울에 온 지도 반년이 가까웠다",
+     "require": [
+      {
+       "path": "week",
+       "op": "gte",
+       "value": 20
+      },
+      {
+       "path": "week",
+       "op": "lte",
+       "value": 30
+      }
+     ]
+    }
+   ]
+  },
+  "arc_gangnam_visit_alone": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "happened",
+     "quote": "엿들을 대화도, 채울 이력서도 없이",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "cafe_00"
+      }
+     ]
+    }
+   ],
+   "note": "12-10 수정: 7주차에 이미 혼자 강남 카페에 갔는데 “처음 혼자 간 강남”이라고 했다"
+  },
+  "arc_spec_social_result": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "6개월 전에 만난 사람 A가",
+     "require": [
+      {
+       "path": "chose",
+       "op": "has",
+       "value": "arc_spec_found:1"
+      }
+     ]
+    }
+   ]
+  },
+  "health_checkup_00": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "amb_freelance_first": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_y1_jiyeon_last_table": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "지연이 사진을 한 장 보냈다",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_y1_jiyeon_second_crossing"
+      }
+     ]
+    }
+   ],
+   "note": "12-10 수정: 지연이 한 적 없는 말(답장을 기다리게 하지 말라)을 회상했다"
+  },
+  "egg_triangle_kimbap": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "callback_envy_fuel_cost": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "피드를 닫던 새벽에 적은 세 줄이",
+     "require": [
+      {
+       "path": "chose",
+       "op": "has",
+       "value": "arc_intro_03_sns:1"
+      }
+     ]
+    }
+   ],
+   "note": "12-10 수정: 2월 선택 뒤 8개월인데 “10개월”, 휴대폰 메모를 종이 메모로 기억했다"
+  },
+  "race_coworker_encounter": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "job",
+     "quote": "회사 동료였다",
+     "require": [
+      {
+       "path": "job",
+       "op": "eq",
+       "value": "job_03"
+      }
+     ],
+     "note": "편의점 야간 판이면 회사 동료가 없다"
+    }
+   ]
+  },
+  "race_last_train_home": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "callback_freelance_second_client": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "첫 프리랜서 의뢰를 완료한 뒤",
+     "require": [
+      {
+       "path": "chose",
+       "op": "has",
+       "value": "amb_freelance_first:0"
+      }
+     ]
+    }
+   ]
+  },
+  "health_burnout_signal": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "work_burnout_monday": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "job",
+     "quote": "출근 시간이 다가왔다",
+     "require": [
+      {
+       "path": "job",
+       "op": "truthy"
+      }
+     ]
+    }
+   ],
+   "note": "12-10 수정: 편의점 야간 판에도 “월요일 아침 지하철·회사”, 반년 근무에 “세 분기째”가 나왔다"
+  }
+ }
+}
