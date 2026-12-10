@@ -7565,6 +7565,25 @@ func _chapter5_finale_advance_to_event(
 	return false
 
 func _chapter5_finale_complete_current_typing(story: Node) -> void:
+	# The chosen result is covered until the player writes the amount or sends
+	# the reply. Deliver input to the story's viewport (including offscreen QA).
+	var beat := story.get("_interaction_beat") as Control
+	if is_instance_valid(beat):
+		if beat.get_script() == preload("res://scenes/fx/TraceWriteBeat.gd"):
+			await _chapter5_push_accept(story.get_viewport(), 2.6)
+		elif beat.get_script() == preload("res://scenes/fx/TypeReplyBeat.gd"):
+			var send := beat.get("_send") as Button
+			for _letter in str(beat.get("reply_text")).length():
+				if not send.disabled:
+					break
+				await _chapter5_push_accept(story.get_viewport(), 0.0)
+			await _chapter5_push_accept(story.get_viewport(), preload("res://scenes/fx/TypeReplyBeat.gd").SEND_SECONDS + 0.1)
+		var closing := get_tree().create_timer(3.0)
+		while is_instance_valid(story.get("_interaction_beat")) and closing.time_left > 0.0:
+			await get_tree().process_frame
+		if is_instance_valid(story.get("_interaction_beat")):
+			_fail("Finale result is still covered by %s." % beat.get_script().resource_path)
+			return
 	# Small windows may paginate one authored result into several source-relative
 	# visual pages. Complete only the currently visible page; never cross a
 	# result/follow-up boundary while preparing a screenshot.
@@ -7576,6 +7595,20 @@ func _chapter5_finale_complete_current_typing(story: Node) -> void:
 		else:
 			story.call("_on_advance")
 		await _settle(0.12)
+
+func _chapter5_push_accept(viewport: Viewport, hold_seconds: float) -> void:
+	var key := InputEventKey.new()
+	key.keycode = KEY_ENTER
+	key.physical_keycode = KEY_ENTER
+	key.pressed = true
+	viewport.push_input(key, true)
+	await get_tree().process_frame
+	if hold_seconds > 0.0:
+		await get_tree().create_timer(hold_seconds).timeout
+	var release := key.duplicate() as InputEventKey
+	release.pressed = false
+	viewport.push_input(release, true)
+	await get_tree().process_frame
 
 func _chapter5_finale_wait_for_stable_story_surface(
 		story: Node, event_id: String) -> bool:
@@ -7866,8 +7899,9 @@ func _assert_chapter5_finale_ending_people_surface(
 	var ending_viewport := _mg.get_viewport()
 	var focus_owner := ending_viewport.gui_get_focus_owner()
 	var nav := _find_visible_meta_button(page, "ending_nav")
-	if not is_instance_valid(nav) or focus_owner != nav:
-		_fail("Ending people page lost its visible controller focus.")
+	var menu := _find_button_with_any_text(page, [_tr("메인 메뉴", "Main Menu")])
+	if not is_instance_valid(nav) or not is_instance_valid(menu) or focus_owner != menu:
+		_fail("Ending people page lost its next-page button or its default Main Menu focus.")
 		return
 	var viewport := ending_viewport.get_visible_rect().grow(1.0)
 	for card in [signature_cards[0], outbound_cards[0]]:
@@ -8102,7 +8136,7 @@ func _assert_chapter5_w207_daeun_cafe_result(
 	var name_tag := story.get("_name_tag") as Label
 	var expected_name := str(
 		ImageRegistry.get_person_info("daeun_normal").get("name", ""))
-	if str(current.get("background", "")) != "meeting" \
+	if str(current.get("background", "")) != "meeting_night" \
 			or str(current.get("portrait", "")) != "sangchul_serious" \
 			or str(story.get("_event_background_id")) != expected_background \
 			or expected_background_path.is_empty() \
@@ -20878,7 +20912,7 @@ func _assert_chapter2_visual_state(story: Node, event_id: String, selected_choic
 		"arc_daeun_03_fork": "convenience_night",
 		"arc_father_medication": "seoul_subway_transfer_passage",
 		"arc_jiyeon_03_offer": "sinchon_offer_sedan_rain",
-		"arc_34_doors_open": "meeting",
+		"arc_34_doors_open": "meeting_night",
 		"arc_34_parents_visit": "restaurant",
 		"arc_father_03_hospital": "apartment",
 		"arc_sangchul_mirror": "pojangmacha",

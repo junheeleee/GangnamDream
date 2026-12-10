@@ -3057,7 +3057,7 @@ func _build_display_settings_menu(parent: Control) -> void:
 		"카메라·초상·날씨 움직임을 최소화합니다.",
 		"Minimizes camera, portrait, and weather movement.")
 	motion_hint.add_theme_font_size_override("font_size", 13)
-	motion_hint.add_theme_color_override("font_color", Color("#5a6075"))
+	motion_hint.add_theme_color_override("font_color", Color(UIStyle.C_TEXT_SECONDARY))
 	motion_copy.add_child(motion_hint)
 	var motion_toggle := CheckButton.new()
 	motion_toggle.custom_minimum_size = Vector2(54, 40)

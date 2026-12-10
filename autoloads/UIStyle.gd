@@ -52,9 +52,10 @@ const UI_INK_FOCUS := "#e9dfc6"
 const UI_MATERIAL_STYLE_NAMES: Array[String] = [
 	"panel", "normal", "hover", "pressed", "focus", "disabled", "hover_pressed",
 	"normal_mirrored", "hover_mirrored", "pressed_mirrored", "disabled_mirrored"]
-const UI_ACTIVITY_SCENE_HINTS: Array[String] = [
-	"Casino", "Holdem", "Blackjack", "Baccarat", "Roulette", "Slot", "BigWheel",
-	"DaiSai", "RaceTrack", "TradingFloor", "Aruba"]
+const UI_ACTIVITY_SCRIPTS: Array[String] = [
+	"TradingFloor", "JeongseonCasino", "HoldemClub", "BlackjackTable", "BaccaratTable",
+	"RouletteTable", "SlotMachineGame", "BigWheelGame", "DaiSaiTable", "RaceTrack", "ArubaGame"]
+const UI_ACTIVITY_GROUP := &"ui_activity_surface"
 var _paper_material: ShaderMaterial = null
 var _activity_material: ShaderMaterial = null
 
@@ -74,6 +75,12 @@ func _ready():
 ## 패널·버튼이 트리에 들어오면 재질을 입힌다. 스타일 덮어쓰기는 보통 add_child
 ## 앞뒤로 섞여 있으므로 지연 호출과 theme_changed에서 모서리를 다시 맞춘다.
 func _on_ui_node_added(node: Node) -> void:
+	# Tables and the market are embedded under the story or MainGame. Mark the
+	# actual venue so its siblings (including the activity menu) keep their paper.
+	if node is Control:
+		var script := node.get_script() as Script
+		if script != null and script.resource_path.get_file().get_basename() in UI_ACTIVITY_SCRIPTS:
+			node.add_to_group(UI_ACTIVITY_GROUP)
 	if not (node is Button or node is Panel or node is PanelContainer):
 		return
 	var control := node as Control
@@ -92,9 +99,10 @@ func _apply_ui_material_by_id(instance_id: int) -> void:
 func _apply_ui_material(control: Control) -> void:
 	if not is_instance_valid(control) or control.has_meta("ui_material_skip"):
 		return
-	if control.material == null:
-		control.material = _activity_material if _in_activity_scene() else _paper_material
-		control.set_meta("ui_material_family", "activity" if _in_activity_scene() else "paper")
+	if control.material == null or control.material == _paper_material or control.material == _activity_material:
+		var in_activity := _inside_activity_surface(control)
+		control.material = _activity_material if in_activity else _paper_material
+		control.set_meta("ui_material_family", "activity" if in_activity else "paper")
 	_normalize_ui_corners(control)
 
 func _normalize_ui_corners_by_id(instance_id: int) -> void:
@@ -106,7 +114,7 @@ func _normalize_ui_corners(control: Control) -> void:
 	if not is_instance_valid(control) or control.has_meta("ui_material_skip"):
 		return
 	var is_button := control is Button
-	var in_activity := _in_activity_scene()
+	var in_activity := _inside_activity_surface(control)
 	for style_name in UI_MATERIAL_STYLE_NAMES:
 		if not control.has_theme_stylebox_override(style_name):
 			continue
@@ -165,14 +173,12 @@ func _shape_paper_button_box(flat: StyleBoxFlat, style_name: String) -> void:
 	if flat.bg_color.a > 0.05 and flat.bg_color.get_luminance() < 0.12:
 		flat.bg_color = flat.bg_color.lightened(0.05)
 
-func _in_activity_scene() -> bool:
-	var scene := get_tree().current_scene
-	if scene == null:
-		return false
-	var path := scene.scene_file_path
-	for hint in UI_ACTIVITY_SCENE_HINTS:
-		if path.contains(hint):
+func _inside_activity_surface(control: Control) -> bool:
+	var owner_node: Node = control
+	while owner_node != null:
+		if owner_node.is_in_group(UI_ACTIVITY_GROUP):
 			return true
+		owner_node = owner_node.get_parent()
 	return false
 
 func ui_material_for(family: String = "paper") -> ShaderMaterial:

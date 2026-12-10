@@ -42,7 +42,10 @@ func _ready() -> void:
 	desk.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	add_child(desk)
 	var gradient := Gradient.new()
-	gradient.colors = PackedColorArray([Color.TRANSPARENT, Color("#06080beb")])
+	# Interpolate the ink's opacity, not white into black. The lower desk
+	# remains visible through the shade behind the cash figures.
+	gradient.offsets = PackedFloat32Array([0.0, 0.5, 1.0])
+	gradient.colors = PackedColorArray([Color("#06080b00"), Color("#06080b99"), Color("#06080beb")])
 	var fade := GradientTexture2D.new()
 	fade.gradient = gradient
 	fade.fill_from = Vector2(0.5, 0.4)

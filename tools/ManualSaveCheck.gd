@@ -5978,7 +5978,7 @@ func _assert_w207_result_presentation(
 		return
 	var current: Dictionary = _story.get("_current")
 	var expected_background_id := ImageRegistry.resolve_contextual_background_id(
-		"cafe" if choice_index == 2 else "meeting")
+		"cafe" if choice_index == 2 else "meeting_night")
 	var expected_background_path := ImageRegistry.get_background(
 		expected_background_id)
 	var background := _story.get("_bg_img") as TextureRect
@@ -6001,7 +6001,7 @@ func _assert_w207_result_presentation(
 		if choice_index == 2 else
 		("Im Sangchul" if language == "en" else "임상철"))
 	_expect(str(current.get("id", "")) == "arc_y5_final_offer" \
-			and str(current.get("background", "")) == "meeting" \
+			and str(current.get("background", "")) == "meeting_night" \
 			and str(current.get("portrait", "")) == "sangchul_serious" \
 			and bool(_story.get("_pending_after_result")) \
 			and int(_story.get("_pending_result_choice_index")) == choice_index \
@@ -6015,8 +6015,7 @@ func _assert_w207_result_presentation(
 			and is_instance_valid(portrait_frame) and portrait_frame.visible \
 			and is_instance_valid(name_panel) and name_panel.visible \
 			and is_instance_valid(name_tag) and name_tag.text == expected_name \
-			and (choice_index != 2 \
-				or str(BGMPlayer.get("_current_ambience_key")) == "cafe"),
+			and str(BGMPlayer.get("_current_ambience_key")) == ("cafe" if choice_index == 2 else "office"),
 		"W207 %s presentation drifted: %s" % [stage, str({
 			"background": _story.get("_event_background_id"),
 			"background_path": actual_background_path,

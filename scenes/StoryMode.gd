@@ -2190,7 +2190,7 @@ func _add_dialogue_log_entry_card(
 	number.text = "%02d" % display_index
 	number.custom_minimum_size = Vector2(34, 0)
 	_register_story_font(number, "font_size", 12)
-	number.add_theme_color_override("font_color", palette["dead"])
+	number.add_theme_color_override("font_color", Color(UIStyle.C_TEXT_SECONDARY))
 	if _font_bold:
 		number.add_theme_font_override("font", _font_bold)
 	row.add_child(number)
@@ -2211,7 +2211,7 @@ func _add_dialogue_log_entry_card(
 			"장면 정보 · %s", "Scene context · %s") % context
 		context_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 		_register_story_font(context_label, "font_size", 12)
-		context_label.add_theme_color_override("font_color", palette["dead"])
+		context_label.add_theme_color_override("font_color", Color(UIStyle.C_TEXT_SECONDARY))
 		if _font:
 			context_label.add_theme_font_override("font", _font)
 		row.add_child(context_label)
@@ -7197,7 +7197,7 @@ func _apply_authored_result_location(play_cut_cue: bool = false) -> void:
 			and _para_index < _result_location_cut_page
 		background_id = "subway_station_coin_lockers" if at_w4_locker else "goshiwon_room"
 	elif _pending_after_result and event_id == W234_SUMMIT:
-		background_id = "gangnam_boulevard_winter_dusk" if at_w234_boulevard else "realestate_office"
+		background_id = "gangnam_boulevard_winter_dusk" if at_w234_boulevard else str(_current.background)
 	elif _pending_after_result and event_id == GOSHIWON_MOVEOUT:
 		# Only the first reply crosses the entrance on the page. The other
 		# branches remain in the hall until the separate new-home scene.

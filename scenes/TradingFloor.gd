@@ -151,7 +151,7 @@ func _build_ui() -> void:
 
 	var close_btn := Button.new()
 	_close_button = close_btn
-	close_btn.text = _tr("✕  닫기", "✕  Close")
+	close_btn.text = _tr("닫기", "Close")
 	close_btn.set_anchors_preset(Control.PRESET_TOP_RIGHT)
 	close_btn.offset_left = -150
 	close_btn.offset_top = 8

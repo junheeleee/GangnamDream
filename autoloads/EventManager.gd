@@ -1134,6 +1134,9 @@ func _check_conditions(conditions):
 				if bool(req) and GameState.relationships.is_empty(): return false
 			"flag":
 				if not GameState.flags.get(str(req), false): return false
+			"any_flag":
+				if not req is Array or not req.any(func(flag): return GameState.flags.get(flag, false)):
+					return false
 			"no_flag":
 				# 단일 플래그 또는 배열 지원 (배열이면 하나라도 set이면 제외)
 				if req is Array:

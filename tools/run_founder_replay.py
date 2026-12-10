@@ -36,8 +36,10 @@ def read_result(folder):
         assert founded and after["choice"] == 0 and after["money"] - before["money"] == 3_200_000_000
         assert choices["startup_opportunity"]["week"] < before["week"]
     assert offered == exited
-    net_goal = max(last["peak_net_won"], max(row["total_assets"] for row in rows)) >= 3_000_000_000
+    peak = max(last["peak_net_won"], max(row["total_assets"] for row in rows))
+    net_goal = last["total_assets"] >= 3_000_000_000
     return {"seed":first["seed"], "founded":founded, "offered":offered, "startup_exit":exited,
+            "terminal_assets":last["total_assets"], "peak":peak, "peak_goal":peak >= 3_000_000_000,
             "goal":net_goal, "founder_goal":founded and net_goal, "ending":last["ending"], "week":last["week"]}
 
 
@@ -84,7 +86,7 @@ def main():
         rows = list(pool.map(lambda n:play(n,args,commit,tree,template),range(args.start,args.start+args.games)))
     totals = Counter()
     for r in rows:
-        totals.update(k for k in ["founded","offered","startup_exit","goal","founder_goal"] if r[k])
+        totals.update(k for k in ["founded","offered","startup_exit","goal","peak_goal","founder_goal"] if r[k])
     result = {"commit":commit,"first_seed":args.start,"new_games":len(rows),"counts":dict(totals),"rows":rows}
     (args.out/"summary.json").write_text(json.dumps(result,indent=2)+"\n")
     print("FOUNDER_REPLAY_OK",len(rows),dict(totals))

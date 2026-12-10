@@ -83,7 +83,7 @@ def main():
         "scenes/MainGame.gd", "scenes/StoryMode.gd", "tools/FounderSeries.gd", "tools/FounderReplay.gd",
         "autoloads/GameState.gd", "autoloads/EventManager.gd", "autoloads/SaveManager.gd",
         "systems/FullStoryFlow.gd", "content/events/arc_events.json", "content/events/arc_pre_ending.json",
-        "content/events/life_events.json", "content/meta/event_director.json")]
+        "content/events/life_events.json", "content/events/drama_events.json", "content/meta/event_director.json")]
     identity = {str(p.relative_to(args.project)) if args.project in p.parents else "profile":
                 hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs}
     stamp = args.out / "inputs.json"
@@ -108,8 +108,9 @@ def main():
                 counts["offered"] += row["offered"]
                 counts["startup_exit"] += row["ending"] == "startup_exit"
                 counts["startup_exit_founders"] += row["founded"] and row["ending"] == "startup_exit"
-                counts["goal_all"] += row["peak"] >= 3_000_000_000
-                counts["goal_founders"] += row["founded"] and row["peak"] >= 3_000_000_000
+                counts["peak_goal_all"] += row["peak"] >= 3_000_000_000
+                counts["goal_all"] += row["terminal_assets"] >= 3_000_000_000
+                counts["goal_founders"] += row["founded"] and row["terminal_assets"] >= 3_000_000_000
             next_seed += args.workers
             partial = args.out / "summary.tmp"
             partial.write_text(json.dumps({"first_seed":args.start, "last_seed":rows[-1]["seed"],
@@ -127,6 +128,10 @@ def main():
         if len(expected) != len(rows):
             raise ValueError("Seed prefix length differs")
         for before, after in zip(expected, rows):
+            # Old exports did not record terminal net worth. Compare the original
+            # fields, without treating their peak as a closing balance.
+            if "terminal_assets" not in before:
+                after = {k: v for k, v in after.items() if k != "terminal_assets"}
             # Run-level retry bookkeeping need not match between computers.
             if {k: v for k, v in before.items() if k != "retries"} != {
                 k: v for k, v in after.items() if k != "retries"
