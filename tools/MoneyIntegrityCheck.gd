@@ -565,7 +565,8 @@ func _check_startup_credit_choices() -> void:
 		GameState.reputation = 30
 		GameState.flags[flow.STATE_KEY] = {"profile": flow.PROFILE_FULL, "read_receipts": {
 			"30": [{"event_id": "arc_ch1_startup_first_idea", "choice_index": 0}],
-			"82": [{"event_id": "arc_spec_found", "choice_index": 0}]}}
+			"82": [{"event_id": "arc_spec_found", "choice_index": 0}],
+			"97": [{"event_id": "drama_startup_offer", "choice_index": 1}]}}
 		GameState.flags["arc_ch1_startup_idea_seen"] = true
 		GameState.flags["pending_spec_found_done"] = true
 		GameState.money = 1_999_999
@@ -592,6 +593,15 @@ func _check_startup_credit_choices() -> void:
 		var balance: float = 2_000_000 if sign_contract else 5_000_000
 		_expect(GameState.money == balance and GameState.flags.get("startup_founded", false) == sign_contract,
 			"contract signature and three million payment diverged")
+		var client := "startup_first_user_traction"
+		_expect(GameState.has_deferred_event(client) == sign_contract and EventManager.deferred_event_is_eligible(client) == sign_contract,
+			"first client did not follow the signed equity contract")
+		if sign_contract:
+			_expect({"event_id": client, "trigger_turn": GameState.turn + 8} in GameState.deferred_events,
+				"client was not scheduled eight weeks after signing")
+			GameState.flags["startup_exit"] = true
+			_expect(not EventManager.deferred_event_is_eligible(client), "sold company still generated traction")
+			GameState.flags.erase("startup_exit")
 		var interest := GameState.get_monthly_loan_interest()
 		var living_cost: float = GameState.get_housing_expense()
 		var income: float = GameState.get_monthly_payable_income()

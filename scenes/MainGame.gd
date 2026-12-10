@@ -7561,12 +7561,15 @@ func _full_story_startup_offer_id() -> String:
 		return ""
 	var capital_week := 0
 	var credit_week := 0
+	var declined_job := false
 	var reads: Dictionary = FULL_STORY_FLOW.snapshot().get("read_receipts", {})
 	for week in reads:
 		for entry in reads[week]:
 			match entry.get("event_id"):
 				"drama_startup_offer":
-					return ""
+					if entry.get("choice_index") != 1:
+						return ""
+					declined_job = true
 				"story_startup_bank_offer":
 					credit_week = int(week)
 				"startup_opportunity":
@@ -7577,7 +7580,7 @@ func _full_story_startup_offer_id() -> String:
 		return "startup_opportunity"
 	if capital_week == 0 and credit_week == 0 and GameState.can_finance_startup():
 		return "story_startup_bank_offer"
-	if not GameState.current_job.is_empty() and GameState.turn >= maxi(capital_week, credit_week) + 4 \
+	if not declined_job and not GameState.current_job.is_empty() and GameState.turn >= maxi(capital_week, credit_week) + 4 \
 			and EventManager.deferred_event_is_eligible("drama_startup_offer"):
 		return "drama_startup_offer"
 	return ""
