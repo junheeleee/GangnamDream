@@ -16,6 +16,9 @@ class Main extends "res://scenes/MainGame.gd":
 		_minigame_overlay_active = true
 	func _exit_minigame_overlay() -> void:
 		_minigame_overlay_active = false
+	# This calendar driver has no HUD or next-week button to hide.
+	func _full_story_seal_surface() -> void:
+		pass
 	func _full_story_route_week() -> bool:
 		return true
 	func _refresh_all():
@@ -88,6 +91,12 @@ func _play_calendar() -> void:
 			failure = "month cash acknowledgement"
 			return
 		main._begin_month()
+		# The UI replay presses Continue. The bulk run acknowledges the reading
+		# here so its normal completion handler resumes this same calendar week.
+		var reading := main.get_node_or_null("YearOneReading")
+		if reading:
+			reading.finished.emit()
+			reading.free()
 		# StoryMode returns through a different product router from week opening.
 		# Its first operation settles immediate endings (including the sale).
 		while not GameState.pending_story_queue.is_empty():
