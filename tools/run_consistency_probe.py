@@ -32,6 +32,7 @@ def main() -> int:
     ap.add_argument("--end-week", type=int, default=48)
     args = ap.parse_args()
     godot = os.environ.get("GODOT", "godot")
+    args.out = args.out.resolve()
     args.out.mkdir(parents=True, exist_ok=True)
     ids = [p for p in args.profiles.split(",") if p] or [
         p["id"] for p in json.loads(PROFILES.read_text(encoding="utf-8"))["profiles"]]
@@ -58,10 +59,12 @@ def main() -> int:
                 code = "timeout"
         return profile, code, int(time.time() - start)
 
+    failed = False
     with concurrent.futures.ThreadPoolExecutor(args.jobs) as pool:
         for profile, code, seconds in pool.map(run, ids):
             print(profile, code, seconds, flush=True)
-    return 0
+            failed |= code != 0
+    return int(failed)
 
 
 if __name__ == "__main__":
