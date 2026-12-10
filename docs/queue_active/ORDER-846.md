@@ -147,6 +147,18 @@ story_facts = {
 
 맥 후보 e7a0a2a65의 W1~48 54판에서 장면 진입 3,664회·회차별 고유 선택 합계 3,492건을 대조했다. 런타임 조건 4,123개 판정이 독립 검사와 일치했다. 원장의 서로 다른 전제 104개가 실제 노출됐고 위반은 0이었다. F3·F4는 후속이다. [검증 근거](../queue_archive/ORDER-844-DEC10-PLAYTEST.md).
 
-[~] F2·F6 재검증 — `systems/StoryFacts.gd`, `tools/StoryFactsCheck.gd`, `tools/scene_presupposition_audit.py`, `tools/story_fact_parity.py`. 최근 생활 기록을 판단하는 전제, 오타 경로·빈 실행 기록, W12·30·47 구 저장의 주차 미상을 확인한다. 전제 원장과 사건 문장은 Claude 소유다.
+[x] F2·F6 재검증 — `systems/StoryFacts.gd`, `tools/StoryFactsCheck.gd`, `tools/scene_presupposition_audit.py`, `tools/story_fact_parity.py`. 최근 생활 기록을 판단하는 전제, 오타 경로·빈 실행 기록, W12·30·47 구 저장의 주차 미상을 확인한다. 전제 원장과 사건 문장은 Claude 소유다.
 7개 판에서 연속 주에 같은 장소를 다시 찾으면 측정 로그가 두 번째 방문을 누락했다. `tools/ConsistencyProbe.gd`도 실제 장면 인스턴스를 구별하도록 수정한다.
 측정 실행기 `tools/run_consistency_probe.py`의 상대 경로와 실패 종료 코드도 함께 검증한다.
+
+54개 새 게임을 48주까지 다시 진행했다. 장면 진입 3,670회, 선택 3,493건, 장면 전제 조건 판정 4,125건을 별도 판독기와 대조했다. 서로 다른 111개 사건에서 전제 104개를 관찰했고 위반은 0건이다. 같은 장소 연속 방문, 빈 기록, 없는 경로, 발화자 지식 누락에 대한 실패 대조군도 확인했다. 원본은 `build/evidence/2026-12-10-846-runs/`에 있다.
+
+#### F5 독자 목록
+
+| 표면 | 현재 읽는 근거 | 장부를 연결할 때 지킬 점 |
+|---|---|---|
+| 연말 회고 후보와 이미지 | `GameState.build_year_scene_choices`, `_year_one_calendar_memory`의 실제 방문·선택, 연말에 저장한 선택 | 여러 번 만난 사람의 마지막 현장과 플레이어가 따로 고른 기억을 보존한다. |
+| 결말 첫 장과 사람들의 이후 | `MainGame._resolved_ending_description`, `_ending_description_with_year_five`, `_ending_cast_epilogue`의 최종 관계와 계약·가족 이력 | 예전 만남만으로 혼인·재회·사망 여부를 추론하지 않는다. |
+| 지난 선택을 읽는 장면과 갤러리 | `StoryMode._known_flag_condition_matches`, `_live_story_memory_condition_matches` 및 갤러리에 남긴 변주 | 처음 본 주와 선택이 미상인 옛 저장에서도 열 수 있어야 하며, 갤러리는 당시 문단을 복원한다. |
+
+F5는 목록 작성 범위다. 기존 독자 동작은 유지했다. 1년차 전제의 `on_fail` 판정과 5언어 대체 문단은 아직 main에 없다.
