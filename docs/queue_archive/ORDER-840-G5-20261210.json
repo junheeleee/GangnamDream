@@ -1,0 +1,253 @@
+[
+  {
+    "profile": "gamble_chase_s01",
+    "ending": "burnout",
+    "week": 158,
+    "save_turn": 159,
+    "visits": {
+      "racetrack": 6,
+      "holdem": 3
+    },
+    "rounds": 26,
+    "net_won": 971294,
+    "bank_won": 0,
+    "secondary_loan_won": 0,
+    "addiction": 17,
+    "terminal_assets_won": 7292076,
+    "four_week_gaps": 0,
+    "stopped_ahead": false,
+    "recovery": false,
+    "save_sha256": "88e70edc8c357172230498239d24618313ace23b527a15520a3dde2169c0c7e1",
+    "trace_sha256": "91112e2163e27265232049962b722ae0ddb5c0d8709b4d25b68794bf82f2ae3e"
+  },
+  {
+    "profile": "gamble_chase_s02",
+    "ending": "crypto_ghost",
+    "week": 172,
+    "save_turn": 173,
+    "visits": {
+      "racetrack": 12
+    },
+    "rounds": 36,
+    "net_won": 828646,
+    "bank_won": 0,
+    "secondary_loan_won": 0,
+    "addiction": 100,
+    "terminal_assets_won": 7361884,
+    "four_week_gaps": 0,
+    "stopped_ahead": false,
+    "recovery": false,
+    "save_sha256": "b9489f2468115cd1aa5cef4bba54ea872e07bb8aa5fd37a1ad952611916cef4c",
+    "trace_sha256": "ad6be6c2c17999dd739f6f56cc54fdbe07f36c56789c89b86d792923d01f2581"
+  },
+  {
+    "profile": "gamble_chase_s03",
+    "ending": "crypto_ghost",
+    "week": 178,
+    "save_turn": 179,
+    "visits": {
+      "holdem": 8,
+      "racetrack": 11
+    },
+    "rounds": 57,
+    "net_won": -1009077,
+    "bank_won": 0,
+    "secondary_loan_won": 0,
+    "addiction": 91,
+    "terminal_assets_won": 62903337,
+    "four_week_gaps": 0,
+    "stopped_ahead": false,
+    "recovery": false,
+    "save_sha256": "0f7a61e70237265e6ab972c6eee533641a2df3496a91bfced0f27af1cd0b6893",
+    "trace_sha256": "fd45ba277e57b3e0634fa5e9e0a736fc0427d5157d2b4752446a8f77eb064f6a"
+  },
+  {
+    "profile": "gamble_moderate_s01",
+    "ending": "late_call",
+    "week": 240,
+    "save_turn": 241,
+    "visits": {
+      "jeongseon_casino": 12
+    },
+    "rounds": 60,
+    "net_won": 215000,
+    "bank_won": 0,
+    "secondary_loan_won": 0,
+    "addiction": 0,
+    "terminal_assets_won": 118795677,
+    "four_week_gaps": 0,
+    "stopped_ahead": false,
+    "recovery": false,
+    "save_sha256": "e8c740a98593ff1c303732b779a852c652a07a8af59a5e62ab58bba5ccac0ccb",
+    "trace_sha256": "90ae526e76273e7c6ab8660c59b81f0c7e205e27a86861e1b4e7b8ffea116ffe"
+  },
+  {
+    "profile": "gamble_moderate_s02",
+    "ending": "crypto_ghost",
+    "week": 218,
+    "save_turn": 219,
+    "visits": {
+      "racetrack": 13,
+      "jeongseon_casino": 6
+    },
+    "rounds": 69,
+    "net_won": -60867088,
+    "bank_won": 0,
+    "secondary_loan_won": 0,
+    "addiction": 100,
+    "terminal_assets_won": 5904674,
+    "four_week_gaps": 0,
+    "stopped_ahead": false,
+    "recovery": true,
+    "save_sha256": "768254519db1b34bc2f43c14e715ce85b43e67c34592e310d82e453cd5f253ee",
+    "trace_sha256": "aee028660fb45ab49e404529c872376d0c07c29ec2c4f97bceff5137c43d37de"
+  },
+  {
+    "profile": "gamble_moderate_s03",
+    "ending": "crypto_ghost",
+    "week": 222,
+    "save_turn": 223,
+    "visits": {
+      "racetrack": 12,
+      "holdem": 7
+    },
+    "rounds": 57,
+    "net_won": 168224,
+    "bank_won": 0,
+    "secondary_loan_won": 0,
+    "addiction": 95,
+    "terminal_assets_won": 90113838,
+    "four_week_gaps": 0,
+    "stopped_ahead": false,
+    "recovery": true,
+    "save_sha256": "9030a7d40fd276273727aac8ea1a01941932a77ea178e5caca1c3163a42341d5",
+    "trace_sha256": "4210edbe171c99680d1711753575b77bf7e4287e2896d6f17a9f521ead98635f"
+  },
+  {
+    "profile": "gamble_random_s01",
+    "ending": "crypto_ghost",
+    "week": 206,
+    "save_turn": 207,
+    "visits": {
+      "racetrack": 10,
+      "holdem": 10
+    },
+    "rounds": 60,
+    "net_won": -3348794,
+    "bank_won": 0,
+    "secondary_loan_won": 0,
+    "addiction": 96,
+    "terminal_assets_won": 104306723,
+    "four_week_gaps": 0,
+    "stopped_ahead": false,
+    "recovery": false,
+    "save_sha256": "3ff0a08ddcc1785e76d6e22b6c43b2354c76af69c19b811ac220d63ec27b52b1",
+    "trace_sha256": "5a7e66a0e0c8cf73fb7edf6990e5b45eeb4acac8030f7a50c64cd704e6329277"
+  },
+  {
+    "profile": "gamble_random_s02",
+    "ending": "writer",
+    "week": 240,
+    "save_turn": 241,
+    "visits": {
+      "racetrack": 14
+    },
+    "rounds": 42,
+    "net_won": -4600488,
+    "bank_won": 0,
+    "secondary_loan_won": 0,
+    "addiction": 35,
+    "terminal_assets_won": -4139779,
+    "four_week_gaps": 0,
+    "stopped_ahead": false,
+    "recovery": true,
+    "save_sha256": "2f1f900151fc41d7314822eb945029fc8f0472f89fee98bdf63de47b8e67ecba",
+    "trace_sha256": "743133ffda0616acf334d328df91edddaa41459b734d99fec8050789550b0fed"
+  },
+  {
+    "profile": "gamble_random_s03",
+    "ending": "crypto_ghost",
+    "week": 167,
+    "save_turn": 168,
+    "visits": {
+      "racetrack": 12
+    },
+    "rounds": 35,
+    "net_won": -1934634,
+    "bank_won": 0,
+    "secondary_loan_won": 0,
+    "addiction": 96,
+    "terminal_assets_won": 632088,
+    "four_week_gaps": 0,
+    "stopped_ahead": false,
+    "recovery": false,
+    "save_sha256": "08e6282b2faa0290a27e35970ec21d27b6a72e0bb5bdbcc5d36678526b616f3d",
+    "trace_sha256": "c11e715f94fc7face8bb5732ee83a6afbe26ed484d2b8216e57b706a5adb7890"
+  },
+  {
+    "profile": "gamble_skilled_s01",
+    "ending": "crypto_ghost",
+    "week": 182,
+    "save_turn": 183,
+    "visits": {
+      "holdem": 9,
+      "racetrack": 10,
+      "jeongseon_casino": 7
+    },
+    "rounds": 92,
+    "net_won": 389809,
+    "bank_won": 0,
+    "secondary_loan_won": 0,
+    "addiction": 91,
+    "terminal_assets_won": 84291996,
+    "four_week_gaps": 0,
+    "stopped_ahead": false,
+    "recovery": true,
+    "save_sha256": "af825891cf8cf0686efd50803ed119a5b922c8a1952cae691890fdbe6883f163",
+    "trace_sha256": "d375af80a50b2e7a300fb3f4b3fed1c53e48bc27be39b4707f2bfb22b0153c5e"
+  },
+  {
+    "profile": "gamble_skilled_s02",
+    "ending": "burnout",
+    "week": 231,
+    "save_turn": 232,
+    "visits": {
+      "holdem": 6,
+      "jeongseon_casino": 6,
+      "racetrack": 8
+    },
+    "rounds": 72,
+    "net_won": -26495,
+    "bank_won": 0,
+    "secondary_loan_won": 0,
+    "addiction": 59,
+    "terminal_assets_won": 1454773,
+    "four_week_gaps": 0,
+    "stopped_ahead": false,
+    "recovery": true,
+    "save_sha256": "45e81d85b04cce6fdc191b6a7beb98dbd5e7ae3a4af77746654d1edd480c4ca5",
+    "trace_sha256": "724a5ee53e9c953c9da40127f3407eb05ef67cfd4151dccb2f9382b3a915d8ce"
+  },
+  {
+    "profile": "gamble_skilled_s03",
+    "ending": "crypto_ghost",
+    "week": 219,
+    "save_turn": 220,
+    "visits": {
+      "racetrack": 11,
+      "holdem": 7,
+      "jeongseon_casino": 7
+    },
+    "rounds": 88,
+    "net_won": -29732549,
+    "bank_won": 0,
+    "secondary_loan_won": 0,
+    "addiction": 100,
+    "terminal_assets_won": 76314442,
+    "four_week_gaps": 0,
+    "stopped_ahead": false,
+    "recovery": true,
+    "save_sha256": "b3837e1f19511849e4e5fd1188ee61929e6b3225ea2acc7f1383968d55c2b3b9",
+    "trace_sha256": "5ef9b43fa0957f010fa7f357a8b2e3ee954115426a8184fe6cca1d86c90d027d"
+  }
+]
