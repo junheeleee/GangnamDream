@@ -2,6 +2,10 @@
 
 ## 2026-12-10
 
+- [공개용 맥 데모 12.10.3 · 5언어 W48 · 정식판 W49](queue_archive/ORDER-844-DEC10-PLAYTEST.md#공개용-패키지).
+
+- [장소·맥 RC·사실 장부·4년차·직장 계약 4판](queue_active/ORDER-844.md#codex-의견-2026-12-10).
+
 - Claude: [장면 전제 원장 4년차](queue_backlog/CLAUDE-CONSISTENCY-LEDGER-2026-12-10.md#4년차-진행). 82장면을 읽어 원장 405사건·전제 280개, 어긋남 약 20곳 수리(5언어). Codex 몫 2건은 인수인계 0-1.
 - Claude: [장면 전제 원장 3년차](queue_backlog/CLAUDE-CONSISTENCY-LEDGER-2026-12-10.md#3년차-진행) 108장면, 약 25곳 수리(5언어), 54판 재측정 통과. 상철 상환금은 아버지 계좌로(사용자 결정).
 - Claude: [장면 전제 원장 2년차 완료](queue_backlog/CLAUDE-CONSISTENCY-LEDGER-2026-12-10.md#2년차-진행). 54판 전부(96주)에 나온 2년차 장면 90개를 모두 읽어 원장 211사건·전제 176개. 2차분 어긋남 7곳을 5언어로 고쳤다(카지노 차, 고시원 주인 회수, 약 회수 경과, 첫 손절 문자, 첫 계좌 고시원, SNS, 지연 수리비 회수 `max_turn 30`). 남은 판 위반은 846 F3 대상 번호 재교환뿐.
@@ -35,12 +39,9 @@
 - Claude(Codex 토큰 소진 대행): main CI 빨강 5건 수리(PR #85). StoryMode 새 id 리터럴 11개를 연차 모듈 상수로 옮기고, W190 아버지 장면 배경 계약을 정렬했다. 2·4년차 돈 표시 호출을 번역 감사에 등록하고, 간격 재정의 2곳을 UIStyle로 옮겼다. 로컬에 Godot 4.6.2를 설치해 전체 감사를 병행했다.
 - Claude: [‘방 보러 가는 토요일’](queue_active/ORDER-845.md) `arc_y1_room_viewing`(5언어). 고시원 판이 원룸 자격(800만원)을 얻으면 W25~43 첫 빈 주에 열린다. 서명하면 새 선택 키 `housing_upgrade`로 기존 이사 함수를 호출하고, 퇴실·입주 장면이 이어진다. 거절은 유지된다. `RoomViewingCheck` 런타임 검사(제안·서명·거절·자격 없음·5언어)를 audit.sh에 등록했다. 접수 18건, 생명주기·등급·분량·감독 원장 갱신.
 
-- [첫해 일감·편의점](queue_archive/ORDER-841-FIRST-YEAR-AGENCY.md#일감과-편의점)
-- [2년 차 약속·주문](queue_archive/ORDER-841-YEARS-1-5-CONTINUITY.md#두-번째-해의-약속과-주문)
-
-- [12.07.9 금요일 두 약속·증권 앱·카페와 납품 회고](queue_archive/ORDER-841-FIRST-YEAR-AGENCY.md#금요일의-두-약속과-증권-앱-첫-방문).
-
 ## 2026-12-07
+
+- [1년 데모](queue_active/ORDER-843.md)에서 저장한 8주 장면과 48주 결산을 본편에서 재개했다.
 
 - [48주 선택과 생활](queue_archive/ORDER-841-FIRST-YEAR-AGENCY.md). 달걀 심부름, 첫 급여의 매수 확인, 경마 관람과 베팅의 재방문, 각설탕과 납품 계단의 연말 회고를 원본 저장 네 개로 대조했다. macOS 2026.12.07.8.
 

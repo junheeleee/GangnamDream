@@ -37,7 +37,7 @@
     "heavy": 3.0,
     "severe": null
   },
-  "inventory_count": 336,
+  "inventory_count": 348,
   "counts": {
     "1080p": {
       "CG": {
@@ -56,7 +56,7 @@
       },
       "Background": {
         "native": 1,
-        "light": 149,
+        "light": 161,
         "medium": 0,
         "heavy": 0,
         "severe": 0
@@ -81,7 +81,7 @@
         "native": 1,
         "light": 0,
         "medium": 0,
-        "heavy": 149,
+        "heavy": 161,
         "severe": 0
       }
     }
@@ -251,6 +251,40 @@
       "scale": {
         "1080p": 1.5,
         "4k": 3.0
+      },
+      "band": {
+        "1080p": "light",
+        "4k": "heavy"
+      }
+    },
+    "assets/backgrounds/bank_statement_kiosk.png": {
+      "kind": "Background",
+      "ids": [
+        "bank_statement_kiosk"
+      ],
+      "width": 1536,
+      "height": 960,
+      "alpha": false,
+      "scale": {
+        "1080p": 1.25,
+        "4k": 2.5
+      },
+      "band": {
+        "1080p": "light",
+        "4k": "heavy"
+      }
+    },
+    "assets/backgrounds/broker_source_table.png": {
+      "kind": "Background",
+      "ids": [
+        "broker_source_table"
+      ],
+      "width": 1536,
+      "height": 960,
+      "alpha": false,
+      "scale": {
+        "1080p": 1.25,
+        "4k": 2.5
       },
       "band": {
         "1080p": "light",
@@ -768,6 +802,23 @@
         "4k": "heavy"
       }
     },
+    "assets/backgrounds/finance_badge_counter.png": {
+      "kind": "Background",
+      "ids": [
+        "finance_badge_counter"
+      ],
+      "width": 1536,
+      "height": 960,
+      "alpha": false,
+      "scale": {
+        "1080p": 1.25,
+        "4k": 2.5
+      },
+      "band": {
+        "1080p": "light",
+        "4k": "heavy"
+      }
+    },
     "assets/backgrounds/fine_dust_sky.png": {
       "kind": "Background",
       "ids": [
@@ -1233,7 +1284,7 @@
     "assets/backgrounds/investment_meeting.png": {
       "kind": "Background",
       "ids": [
-        "meeting"
+        "meeting_night"
       ],
       "width": 1280,
       "height": 800,
@@ -1436,6 +1487,23 @@
         "4k": "heavy"
       }
     },
+    "assets/backgrounds/meeting_day.png": {
+      "kind": "Background",
+      "ids": [
+        "meeting"
+      ],
+      "width": 1536,
+      "height": 960,
+      "alpha": false,
+      "scale": {
+        "1080p": 1.25,
+        "4k": 2.5
+      },
+      "band": {
+        "1080p": "light",
+        "4k": "heavy"
+      }
+    },
     "assets/backgrounds/military_base_gate.png": {
       "kind": "Background",
       "ids": [
@@ -1555,11 +1623,28 @@
         "4k": "heavy"
       }
     },
-    "assets/backgrounds/office_desk.png": {
+    "assets/backgrounds/office_day.png": {
       "kind": "Background",
       "ids": [
         "current_workplace",
         "office"
+      ],
+      "width": 1536,
+      "height": 960,
+      "alpha": false,
+      "scale": {
+        "1080p": 1.25,
+        "4k": 2.5
+      },
+      "band": {
+        "1080p": "light",
+        "4k": "heavy"
+      }
+    },
+    "assets/backgrounds/office_desk.png": {
+      "kind": "Background",
+      "ids": [
+        "office_night"
       ],
       "width": 1280,
       "height": 800,
@@ -1782,7 +1867,7 @@
     "assets/backgrounds/realestate_office.png": {
       "kind": "Background",
       "ids": [
-        "realestate_office"
+        "realestate_office_night"
       ],
       "width": 1280,
       "height": 800,
@@ -1790,6 +1875,57 @@
       "scale": {
         "1080p": 1.5,
         "4k": 3.0
+      },
+      "band": {
+        "1080p": "light",
+        "4k": "heavy"
+      }
+    },
+    "assets/backgrounds/realestate_office_day.png": {
+      "kind": "Background",
+      "ids": [
+        "realestate_office"
+      ],
+      "width": 1536,
+      "height": 960,
+      "alpha": false,
+      "scale": {
+        "1080p": 1.25,
+        "4k": 2.5
+      },
+      "band": {
+        "1080p": "light",
+        "4k": "heavy"
+      }
+    },
+    "assets/backgrounds/redevelopment_checkin.png": {
+      "kind": "Background",
+      "ids": [
+        "redevelopment_checkin"
+      ],
+      "width": 1536,
+      "height": 960,
+      "alpha": false,
+      "scale": {
+        "1080p": 1.25,
+        "4k": 2.5
+      },
+      "band": {
+        "1080p": "light",
+        "4k": "heavy"
+      }
+    },
+    "assets/backgrounds/redevelopment_site_office.png": {
+      "kind": "Background",
+      "ids": [
+        "redevelopment_site_office"
+      ],
+      "width": 1536,
+      "height": 960,
+      "alpha": false,
+      "scale": {
+        "1080p": 1.25,
+        "4k": 2.5
       },
       "band": {
         "1080p": "light",
@@ -1808,6 +1944,40 @@
       "scale": {
         "1080p": 1.5,
         "4k": 3.0
+      },
+      "band": {
+        "1080p": "light",
+        "4k": "heavy"
+      }
+    },
+    "assets/backgrounds/rental_viewing.png": {
+      "kind": "Background",
+      "ids": [
+        "rental_viewing"
+      ],
+      "width": 1536,
+      "height": 960,
+      "alpha": false,
+      "scale": {
+        "1080p": 1.25,
+        "4k": 2.5
+      },
+      "band": {
+        "1080p": "light",
+        "4k": "heavy"
+      }
+    },
+    "assets/backgrounds/residence_mailboxes.png": {
+      "kind": "Background",
+      "ids": [
+        "residence_mailboxes"
+      ],
+      "width": 1536,
+      "height": 960,
+      "alpha": false,
+      "scale": {
+        "1080p": 1.25,
+        "4k": 2.5
       },
       "band": {
         "1080p": "light",
@@ -1933,10 +2103,27 @@
         "4k": "heavy"
       }
     },
-    "assets/backgrounds/scalping_trading_room.png": {
+    "assets/backgrounds/scalping_room_day.png": {
       "kind": "Background",
       "ids": [
         "scalping_room"
+      ],
+      "width": 1536,
+      "height": 960,
+      "alpha": false,
+      "scale": {
+        "1080p": 1.25,
+        "4k": 2.5
+      },
+      "band": {
+        "1080p": "light",
+        "4k": "heavy"
+      }
+    },
+    "assets/backgrounds/scalping_trading_room.png": {
+      "kind": "Background",
+      "ids": [
+        "scalping_room_night"
       ],
       "width": 1280,
       "height": 800,
@@ -2199,6 +2386,23 @@
       "scale": {
         "1080p": 1.2121,
         "4k": 2.4242
+      },
+      "band": {
+        "1080p": "light",
+        "4k": "heavy"
+      }
+    },
+    "assets/backgrounds/showhome_reception.png": {
+      "kind": "Background",
+      "ids": [
+        "showhome_reception"
+      ],
+      "width": 1536,
+      "height": 960,
+      "alpha": false,
+      "scale": {
+        "1080p": 1.25,
+        "4k": 2.5
       },
       "band": {
         "1080p": "light",

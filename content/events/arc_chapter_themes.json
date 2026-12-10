@@ -437,7 +437,7 @@
   {
     "id": "arc_34_doors_open",
     "title": "문은 사람이 연다",
-    "background": "meeting",
+    "background": "meeting_night",
     "portrait": "player_normal",
     "category": "story",
     "rarity": "story",
@@ -576,7 +576,7 @@
   {
     "id": "arc_y2_sangchul_source_review",
     "title": "소개인의 맞은편",
-    "background": "placeholder_gray",
+    "background": "broker_source_table",
     "portrait": "sangchul_normal",
     "category": "story",
     "rarity": "story",
@@ -616,7 +616,7 @@
   {
     "id": "arc_y2_sangchul_chosen_door",
     "title": "명함 뒤의 이름",
-    "background": "placeholder_gray",
+    "background": "redevelopment_site_office",
     "portrait": "sangchul_normal",
     "category": "story",
     "rarity": "story",
@@ -659,7 +659,7 @@
   {
     "id": "arc_y2_jiyeon_chosen_door",
     "title": "지연의 이름 아래",
-    "background": "placeholder_gray",
+    "background": "showhome_reception",
     "portrait": "jiyeon_normal",
     "category": "relationship",
     "rarity": "story",

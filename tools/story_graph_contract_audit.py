@@ -396,6 +396,7 @@ class Inputs:
     fixture: dict[str, Any]
     fixture_bytes: bytes
     main_source: str
+    story_facts_source: str
     source_bytes: dict[str, bytes]
 
 
@@ -421,6 +422,7 @@ def load_inputs() -> Inputs:
         fixture=json.loads(fixture_bytes),
         fixture_bytes=fixture_bytes,
         main_source=open(MAIN_PATH, encoding="utf-8").read(),
+        story_facts_source=open(os.path.join(ROOT, "systems", "StoryFacts.gd"), encoding="utf-8").read(),
         source_bytes=source_bytes,
     )
 
@@ -1040,11 +1042,12 @@ def validate(data: Inputs) -> list[str]:
     ):
         if fragment not in causal_router:
             errors.append(f"M49 recovery loses causal-route priority: {fragment}")
+    if 'preload("res://systems/StoryFacts.gd").context(at_turn, f)' not in source:
+        errors.append("story-rule router lost shared context")
     for fragment in (
-        'job_context["tenure"] = GameState.job_tenure',
-        '"sangchul": {"affinity": GameState.get_cast_affinity("sangchul")}',
+        'job.tenure = GameState.job_tenure', '"job": job,', '"cast": GameState.cast',
     ):
-        if fragment not in source:
+        if fragment not in data.story_facts_source:
             errors.append(f"story-rule runtime context missing: {fragment}")
     if source.count("if t >= 133 and t <= 136") != 1:
         errors.append("M34 typed aftermath selector is duplicated or missing")
@@ -1388,8 +1391,8 @@ def run_self_test(base: Inputs) -> tuple[list[str], int]:
 
     @case("story_rule_tenure_context_lost")
     def _(data: Inputs) -> None:
-        data.main_source = data.main_source.replace(
-            'job_context["tenure"] = GameState.job_tenure', "pass # removed", 1
+        data.story_facts_source = data.story_facts_source.replace(
+            'job.tenure = GameState.job_tenure', "pass # removed", 1
         )
 
     @case("mirror_affinity_guard_drift")

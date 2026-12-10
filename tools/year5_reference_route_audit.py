@@ -2796,8 +2796,20 @@ def scan_runtime_consumers(
     extra_sources: Iterable[tuple[str, str]] = (),
 ) -> list[tuple[str, str]]:
     consumers: list[tuple[str, str]] = []
+    # Three manuscripts were released under the independent F4 contract. Only
+    # its scene-ID map and generated presentation catalogs may name them.
+    released_career = {
+        "arc_y5_contract_cover_career", "arc_y5_contract_execution_career",
+        "arc_final_countdown_career_executed",
+    }
+    career_sources = {
+        "content/meta/career_contract_story.json", "assets/scene_audio_manifest.json",
+        "assets/scene_direction_manifest.json",
+    }
     for owner, text in [*context.runtime_sources, *extra_sources]:
         for forbidden_token in RUNTIME_FORBIDDEN_TOKENS:
+            if owner in career_sources and forbidden_token in released_career:
+                continue
             if forbidden_token in text:
                 consumers.append((owner, forbidden_token))
     return consumers

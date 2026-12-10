@@ -2063,7 +2063,7 @@ def _r3_direct_receipt_owned_ids(state=None):
     with open(os.path.join(ROOT, "content", "meta", "r3_story.json"), encoding="utf-8") as source:
         r3 = json.load(source)
     required = ('preload("res://content/meta/r3_story.json")',
-                'return _r3_final_event(query_turn, original)',
+                'var assigned := _r3_final_event(query_turn, original)',
                 'return _r3_record_story_choice(event_id, choice_index)',
                 'commit_r3_deposit(event_id, r3_property_filing())',
                 'commit_r3_closing(event_id, index)', 'return str(ids.guarantee)',
@@ -2099,11 +2099,24 @@ def _jiyeon_direct_receipt_owned_ids():
             return set(stages.values())
     return set()
 
+def _career_direct_receipt_owned_ids():
+    with open(os.path.join(ROOT, "autoloads", "GameState.gd"), encoding="utf-8") as source:
+        state = source.read()
+    with open(os.path.join(ROOT, "systems", "CareerContract.gd"), encoding="utf-8") as source:
+        owner = source.read()
+    with open(os.path.join(ROOT, "content", "meta", "career_contract_story.json"), encoding="utf-8") as source:
+        stages = json.load(source)
+    if 'return CAREER_CONTRACT.next_event(' not in state or 'career_contract_receipts[str(int(turn))] =' not in state:
+        return set()
+    return {stages[key] for key in ("offer", "execution", "countdown") if "return spec." + key in owner}
+
+
 def _chapter5_direct_receipt_owned_ids():
     return _chapter5_causal_direct_receipt_owned_ids() \
         | _chapter5_finale_direct_receipt_owned_ids() \
         | _chapter5_general_finale_direct_receipt_owned_ids() \
         | _r3_direct_receipt_owned_ids() \
+        | _career_direct_receipt_owned_ids() \
         | _jiyeon_direct_receipt_owned_ids()
 
 def _inert_event_ids(event_rows, author_only_exempt=frozenset(),

@@ -440,7 +440,7 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 | Background | `assets/backgrounds/hospital_outpatient_cashier_w161_v1.png` | `hospital_outpatient_cashier_w161` | 1584x990 | no | `b34faf05ebea` | PASS-B | W161 진료 선택 마무리 한 문단. 기존 외래 재질의 낮은 수납대·빈 트레이·통행 가능한 짧은 복도. 독립 원화 검수; 실화면 별도. |
 | Background | `assets/backgrounds/hospital_night_intake_w164_v1.png` | `hospital_night_intake_w164` | 1584x990 | no | `451e566daecc` | PASS-B | W164 다은 동반 도착 이후. 접수대와 닫힌 진료실 문 옆 대기석, 밤·무인·무문자. 실화면 별도. |
 | Background | `assets/backgrounds/hospital_corridor.png` | `hospital` | 1280x800 | no | `093c49491ff5` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
-| Background | `assets/backgrounds/investment_meeting.png` | `meeting` | 1280x800 | no | `be5850434ab5` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
+| Background | `assets/backgrounds/investment_meeting.png` | `meeting_night` | 1280x800 | no | `be5850434ab5` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
 | Background | `assets/backgrounds/investment_phone.png` | `investment`, `investment_phone`, `trading` | 1280x800 | no | `aab6cac64486` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
 | Background | `assets/backgrounds/jeongseon_casino_entrance.png` | `jeongseon_casino_entrance` | 1280x800 | no | `f6f89679781e` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
 | Background | `assets/backgrounds/jeongseon_casino_exterior.png` | `jeongseon_casino_exterior` | 1280x800 | no | `9a75a100f407` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
@@ -457,7 +457,7 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 | Background | `assets/backgrounds/namsan_observation_deck_night.png` | `namsan_observation_deck` | 1280x800 | no | `06cc636a9026` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
 | Background | `assets/backgrounds/namsan_tonkatsu_restaurant_night.png` | `namsan_tonkatsu_restaurant` | 1280x800 | no | `2aa09e3a4d0f` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
 | Background | `assets/backgrounds/namsan_tower_view.png` | `namsan_tower` | 1280x800 | no | `c2a359611d16` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
-| Background | `assets/backgrounds/office_desk.png` | `office` | 1280x800 | no | `aee5532e04e8` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
+| Background | `assets/backgrounds/office_desk.png` | `office_night` | 1280x800 | no | `aee5532e04e8` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
 | Background | `assets/backgrounds/office_interview_day.png` | `office_interview_day` | 1280x800 | no | `cb0fd6d1bbe6` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
 | Background | `assets/backgrounds/oneroom_apartment.png` | `apartment`, `apartment_balcony` | 1280x800 | no | `02ad719e013e` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
 | Background | `assets/backgrounds/open_chat_screen.png` | `open_chat_screen` | 1672x941 | no | `0bef20ba2bdd` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
@@ -467,7 +467,7 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 | Background | `assets/backgrounds/pojangmacha.png` | `pojangmacha` | 1280x800 | no | `6d0a7f370d4d` | PASS-B | 주황 천막과 전구의 색상 및 테이블·출입구의 위치를 유지하고 채도를 낮춘 화면을 Codex가 전후 대조. |
 | Background | `assets/backgrounds/racetrack_betting_hall.png` | `racetrack_betting` | 1280x800 | no | `f9c63951e221` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
 | Background | `assets/backgrounds/racetrack_track_view.png` | `racetrack_track` | 1280x800 | no | `c227e7e5b95d` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
-| Background | `assets/backgrounds/realestate_office.png` | `realestate_office` | 1280x800 | no | `6812946f1d84` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
+| Background | `assets/backgrounds/realestate_office.png` | `realestate_office_night` | 1280x800 | no | `6812946f1d84` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
 | Background | `assets/backgrounds/regional_train_window_summer.png` | `ktx_window`, `regional_train_window` | 1280x800 | no | `72b77ff89bdb` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
 | Background | `assets/backgrounds/gukbap_restaurant_night.png` | `gukbap_restaurant_night` | 1280x800 | no | `b11e247d4bb9` | PASS-B | 빈 두 사람 식탁·물컵 2개·수저통, 열린 탕 주방, 옛 고시원 골목, 무그릴·무고기·무음식·무문자·무주연 대역 확인. |
 | Background | `assets/backgrounds/baekban_closing_meal_w161_v1.png` | `baekban_closing_meal_w161` | 1584x990 | no | `6125c159bcd8` | PASS-B | W161 마감 백반 한 사람 상. 대사창 위 실제 크기 국과 숟가락, 독립 원화 판정. |
@@ -477,7 +477,7 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 | Background | `assets/backgrounds/rooftop_night.png` | `rooftop_night` | 1280x800 | no | `4afecc8f14ce` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
 | Background | `assets/backgrounds/saju_cafe.png` | `saju_cafe` | 1672x941 | no | `f7a1ec7fbcd1` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
 | Background | `assets/backgrounds/sangchul_private_dining.png` | `sangchul_private_dining` | 1280x800 | no | `101f90adb67f` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
-| Background | `assets/backgrounds/scalping_trading_room.png` | `scalping_room` | 1280x800 | no | `bdc205e3ad1b` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
+| Background | `assets/backgrounds/scalping_trading_room.png` | `scalping_room_night` | 1280x800 | no | `bdc205e3ad1b` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
 | Background | `assets/backgrounds/demo_presence/street_rainy_bus_stop_wallet.jpg` | `street_rainy_bus_stop_wallet` | 1280x800 | no | `31949d3fb8fc` | PASS-B | Claude 844 원화 5절 채택. 현장·창·전경을 원본에서 대조했다. |
 | Background | `assets/backgrounds/seoul_bus_terminal_night.png` | `seoul_bus_terminal_night` | 1280x800 | no | `4d0fdbd04d29` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
 | Background | `assets/backgrounds/seoul_cold_snap_street.png` | `cold_snap_street` | 1280x800 | no | `9864aa265d41` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
@@ -544,4 +544,17 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 | CG | `assets/cg/story/yoon_landing.png` | `yoon_landing` | 1586x992 | no | `5f72e0a6c071` | PASS-B | 독립 제품 렌더 검수. 960 맨손목·손끝·하행 계단, 1280 맨손목·난간. |
 
 
-Inventory: 92 CG / 94 portraits / 149 backgrounds / 335 total.
+| Background | `assets/backgrounds/bank_statement_kiosk.png` | `bank_statement_kiosk` | 1536x960 | no | `f06a8873d886` | PASS-B | 12-10 장소 원화 대조. 인물 없는 공간·출입 동선·빛의 방향 확인. |
+| Background | `assets/backgrounds/broker_source_table.png` | `broker_source_table` | 1536x960 | no | `51ed06f61333` | PASS-B | 12-10 장소 원화 대조. 인물 없는 공간·출입 동선·빛의 방향 확인. |
+| Background | `assets/backgrounds/finance_badge_counter.png` | `finance_badge_counter` | 1536x960 | no | `3d4828c83f61` | PASS-B | 12-10 장소 원화 대조. 인물 없는 공간·출입 동선·빛의 방향 확인. |
+| Background | `assets/backgrounds/meeting_day.png` | `meeting` | 1536x960 | no | `5169ac94c14d` | PASS-B | 12-10 장소 원화 대조. 인물 없는 공간·출입 동선·빛의 방향 확인. |
+| Background | `assets/backgrounds/office_day.png` | `current_workplace, office` | 1536x960 | no | `513b8eaa4580` | PASS-B | 12-10 장소 원화 대조. 인물 없는 공간·출입 동선·빛의 방향 확인. |
+| Background | `assets/backgrounds/realestate_office_day.png` | `realestate_office` | 1536x960 | no | `2d34dd332a43` | PASS-B | 12-10 장소 원화 대조. 인물 없는 공간·출입 동선·빛의 방향 확인. |
+| Background | `assets/backgrounds/redevelopment_checkin.png` | `redevelopment_checkin` | 1536x960 | no | `84c8e7693420` | PASS-B | 12-10 장소 원화 대조. 인물 없는 공간·출입 동선·빛의 방향 확인. |
+| Background | `assets/backgrounds/redevelopment_site_office.png` | `redevelopment_site_office` | 1536x960 | no | `179a75ad304c` | PASS-B | 12-10 장소 원화 대조. 인물 없는 공간·출입 동선·빛의 방향 확인. |
+| Background | `assets/backgrounds/rental_viewing.png` | `rental_viewing` | 1536x960 | no | `9a300aa53ce9` | PASS-B | 12-10 장소 원화 대조. 인물 없는 공간·출입 동선·빛의 방향 확인. |
+| Background | `assets/backgrounds/residence_mailboxes.png` | `residence_mailboxes` | 1536x960 | no | `83bdf3ad28af` | PASS-B | 12-10 장소 원화 대조. 인물 없는 공간·출입 동선·빛의 방향 확인. |
+| Background | `assets/backgrounds/scalping_room_day.png` | `scalping_room` | 1536x960 | no | `2522d93029e1` | PASS-B | 12-10 장소 원화 대조. 인물 없는 공간·출입 동선·빛의 방향 확인. |
+| Background | `assets/backgrounds/showhome_reception.png` | `showhome_reception` | 1536x960 | no | `25b69fc15d92` | PASS-B | 12-10 장소 원화 대조. 인물 없는 공간·출입 동선·빛의 방향 확인. |
+
+Inventory: 92 CG / 94 portraits / 161 backgrounds / 347 total.

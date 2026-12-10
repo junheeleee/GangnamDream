@@ -968,7 +968,7 @@
         "scene_location": "meeting",
         "participants": ["player"],
         "portrait_role": "local",
-        "expected_background": "meeting",
+        "expected_background": "meeting_night",
         "expected_portrait": "player_normal"
       }
     },
@@ -4445,7 +4445,7 @@
         "scene_location": "realestate_office",
         "participants": ["player", "sangchul"],
         "portrait_role": "present",
-        "expected_background": "realestate_office",
+        "expected_background": "realestate_office_night",
         "expected_portrait": "sangchul_normal",
         "expected_ambience": "office"
       }

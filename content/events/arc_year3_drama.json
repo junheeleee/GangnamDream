@@ -1019,7 +1019,7 @@
   {
     "id": "arc_y3_cost_after_reported",
     "title": "참고인 대기번호",
-    "background": "placeholder_gray",
+    "background": "police_evidence_reception",
     "portrait": "player_tired",
     "category": "story",
     "rarity": "story",
@@ -1079,7 +1079,7 @@
   {
     "id": "arc_y3_cost_after_leveraged",
     "title": "소개자가 찍힌 우대 배지",
-    "background": "placeholder_gray",
+    "background": "finance_badge_counter",
     "portrait": "player_tired",
     "category": "story",
     "rarity": "story",
@@ -1109,7 +1109,7 @@
   {
     "id": "arc_y3_cost_after_repaid",
     "title": "두 장의 날짜",
-    "background": "placeholder_gray",
+    "background": "bank_statement_kiosk",
     "portrait": "player_tired",
     "category": "story",
     "rarity": "story",
@@ -1139,7 +1139,7 @@
   {
     "id": "arc_y3_cost_after_buried",
     "title": "명단 밖의 새 좌석",
-    "background": "placeholder_gray",
+    "background": "redevelopment_checkin",
     "portrait": "player_tired",
     "category": "story",
     "rarity": "story",
@@ -1169,7 +1169,7 @@
   {
     "id": "arc_y3_cost_after_distanced",
     "title": "우편함 옆 무표기 봉투",
-    "background": "placeholder_gray",
+    "background": "residence_mailboxes",
     "portrait": "player_normal",
     "category": "story",
     "rarity": "story",

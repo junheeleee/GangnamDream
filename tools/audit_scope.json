@@ -2002,7 +2002,7 @@
       "tool": "tools/run_year_one_demo.py",
       "godot": true,
       "why": "첫해 RC 새 게임 5언어 W1–W48 결산·재개·회고 컷·부재중 전화·제목 복귀",
-      "paths": ["tools/run_year_one_demo.py", "tools/build_year_one_demo.py", "tools/YearOneDemoCheck.*", "systems/FullStoryFlow.gd", "systems/BuildFlavor.gd", "systems/BuildInfo.gd", "scenes/MainGame.gd", "autoloads/SaveManager.gd"]
+      "paths": ["tools/run_year_one_demo.py", "tools/build_year_one_demo.py", "tools/public_year_one_package.py", "tools/public_year_one_scope.json", "tools/YearOneDemoCheck.*", "tools/YearOneRetailCheck.*", "scenes/StartMenu.gd", "systems/FullStoryFlow.gd", "systems/BuildFlavor.gd", "systems/BuildInfo.gd", "scenes/MainGame.gd", "autoloads/SaveManager.gd"]
     },
     {
       "tool": "tools/store_copy_export.py",
@@ -5017,6 +5017,20 @@
       "paths": [
         "tools/full_story_policy_run.py",
         "tools/full_story_policy_profiles.json"
+      ]
+    },
+    {
+      "tool": "tools/CareerContractCheck.tscn",
+      "godot": true,
+      "pre_autoload_qa": true,
+      "why": "5년 차 직장 제안·발령·퇴직·마지막 저녁과 저장 복원",
+      "paths": [
+        "systems/CareerContract.gd",
+        "content/meta/career_contract_story.json",
+        "content/events/arc_midgame.json",
+        "content/events/arc_pre_ending.json",
+        "autoloads/GameState.gd",
+        "tools/CareerContractCheck.*"
       ]
     },
     {

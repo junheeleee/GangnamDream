@@ -210,12 +210,12 @@ const ACTION_ILLUSTRATION_DATA := {
 	"money": ["res://assets/backgrounds/investment_phone.png", Rect2(0, 0, 1280, 800)],
 	"study": ["res://assets/backgrounds/library.png", Rect2(0, 0, 1280, 800)],
 	"rest": ["res://assets/backgrounds/goshiwon_room.png", Rect2(0, 0, 1280, 800)],
-	"resume": ["res://assets/backgrounds/office_desk.png", Rect2(0, 0, 1280, 800)],
+	"resume": ["res://assets/backgrounds/office_day.png", Rect2(0, 0, 1280, 800)],
 	"interview": ["res://assets/cg/demo/first_interview_v1.png", Rect2(0, 0, 1280, 800)],
 	"side_job": ["res://assets/backgrounds/aruba_delivery_street.png", Rect2(0, 0, 1280, 800)],
 	"saving": ["res://assets/backgrounds/convenience_store_night_v2.png", Rect2(0, 0, 1280, 800)],
 	"market": ["res://assets/backgrounds/trading_screen_night.png", Rect2(0, 0, 1280, 800)],
-	"startup": ["res://assets/backgrounds/investment_meeting.png", Rect2(0, 0, 1280, 800)],
+	"startup": ["res://assets/backgrounds/meeting_day.png", Rect2(0, 0, 1280, 800)],
 	"content": ["res://assets/backgrounds/pc_bang_interior.png", Rect2(0, 0, 1280, 800)],
 	"housing": ["res://assets/backgrounds/oneroom_apartment.png", Rect2(0, 0, 1280, 800)],
 	"reading": ["res://assets/backgrounds/library.png", Rect2(0, 0, 1280, 800)],
@@ -228,7 +228,7 @@ const ACTION_ILLUSTRATION_DATA := {
 	"date": ["res://assets/backgrounds/namsan_tower_view.png", Rect2(0, 0, 1280, 800)],
 	"racetrack": ["res://assets/backgrounds/racetrack_track_view.png", Rect2(0, 0, 1280, 800)],
 	"holdem": ["res://assets/backgrounds/holdem_club_interior.png", Rect2(0, 0, 1280, 800)],
-	"scalping": ["res://assets/backgrounds/scalping_trading_room.png", Rect2(0, 0, 1280, 800)],
+	"scalping": ["res://assets/backgrounds/scalping_room_day.png", Rect2(0, 0, 1280, 800)],
 	"casino_venue": ["res://assets/backgrounds/jeongseon_casino_entrance.png", Rect2(0, 0, 1280, 800)],
 }
 
@@ -240,7 +240,7 @@ const BG_PATHS = {
 	"gangnam":   "res://assets/backgrounds/gangnam_apartment.png",
 }
 const BG_DEFAULT        = "res://assets/backgrounds/seoul_rainy_street.png"
-const BG_OFFICE         = "res://assets/backgrounds/office_desk.png"
+const BG_OFFICE         = "res://assets/backgrounds/office_day.png"
 const BG_SUBWAY         = "res://assets/backgrounds/seoul_subway.png"
 const BG_CONVENIENCE    = "res://assets/backgrounds/convenience_store_night.png"
 const BG_CAFE           = "res://assets/backgrounds/cafe_seoul.png"
@@ -258,7 +258,7 @@ const BG_MILITARY       = "res://assets/backgrounds/military_training_ground.png
 const BG_TRADING        = "res://assets/backgrounds/trading_screen_night.png"
 const BG_RACETRACK      = "res://assets/backgrounds/racetrack_betting_hall.png"
 const BG_HOLDEM         = "res://assets/backgrounds/holdem_club_interior.png"
-const BG_SCALPING       = "res://assets/backgrounds/scalping_trading_room.png"
+const BG_SCALPING       = "res://assets/backgrounds/scalping_room_day.png"
 const BG_PC_BANG        = "res://assets/backgrounds/pc_bang_interior.png"
 const BG_GANGNAM_ST     = "res://assets/backgrounds/gangnam_station_exit.png"
 
@@ -1375,7 +1375,10 @@ func _route_chapter5_finale_week(keep_cover: bool = false) -> bool:
 	var event_id := GameState.chapter5_finale_next_event_for_turn()
 	if event_id.is_empty() or not GameState.chapter5_finale_is_owned_event(event_id):
 		return false
-	_go_story_mode([event_id], keep_cover)
+	if event_id == GameState.CAREER_CONTRACT.STORY.data.countdown and not GameState.flags.get("arc_final_week_seen", false):
+		_go_story_mode([event_id, "arc_final_week"], keep_cover)
+	else:
+		_go_story_mode([event_id], keep_cover)
 	return true
 
 func _complete_chapter5_finale_week_after_story() -> bool:
@@ -7244,6 +7247,10 @@ func _begin_month_story_and_render():
 		if YEAR_ONE_FILM.photo_due(GameState.turn):
 			_go_story_mode([YEAR_ONE_FILM.PHOTO])
 			return
+		var career_source := GameState.CAREER_CONTRACT.quiet_week_source()
+		if not career_source.is_empty():
+			_go_story_mode([career_source])
+			return
 		var month_index := ceili(float(GameState.turn) / 4.0)
 		if FULL_STORY_FLOW.is_full_run() and FULL_STORY_FLOW.ready_to_advance() and preload("res://systems/YearOneReadings.gd").available(month_index) and not FULL_STORY_FLOW.read_quiet_month(month_index):
 			if has_node("YearOneReading"):
@@ -7690,28 +7697,12 @@ func _office_routine_available(f: Dictionary, at_turn: int = -1) -> bool:
 			and GameState.job_tenure >= 3 \
 			and not f.get("arc_office_routine_seen", false)
 
-func _story_rule_context(at_turn: int, f: Dictionary) -> Dictionary:
-	var job_context: Dictionary = GameState.current_job.duplicate(true)
-	job_context["tenure"] = GameState.job_tenure
-	return {
-		"turn": at_turn,
-		"player": {
-			"job": job_context,
-			"investment_skill": GameState.investment_skill,
-			"total_asset_value": GameState.get_total_asset_value(),
-		},
-		"cast": {
-			"sangchul": {"affinity": GameState.get_cast_affinity("sangchul")},
-		},
-		"flags": f,
-	}
-
 func _story_event_prerequisites_met(event_id: String, at_turn: int,
 		f: Dictionary) -> bool:
 	if DataRegistry.find_story_rule(event_id).is_empty():
 		return false
 	return DataRegistry.story_prerequisites_met(
-		event_id, _story_rule_context(at_turn, f))
+		event_id, preload("res://systems/StoryFacts.gd").context(at_turn, f))
 
 func _demo_narrative_bridge_choice(event_id: String) -> int:
 	var f := GameState.flags
@@ -8890,6 +8881,7 @@ func _next_arc_id(
 	if t >= 182 and f.get("arc_daeun_our_home_seen", false) \
 			and not f.get("sangchul_reported", false) \
 			and not f.get("sangchul_cut_ties", false) \
+			and not f.get("cut_sangchul_network", false) \
 			and not f.get("arc_daeun_test_seen", false):
 		return "arc_daeun_the_test"
 	# ④ 최종 선택 — 돈이냐 배우자냐. 마감 임박 또는 30억 달성 시,
@@ -22796,6 +22788,11 @@ const YEAR_FIVE := preload("res://systems/YearFiveChoices.gd")
 func _ending_description_with_year_five(ending: Dictionary) -> String:
 	var prose := _resolved_ending_description(ending)
 	if FULL_STORY_FLOW.is_full_run():
+		var key: String = GameState.CAREER_CONTRACT.ending_key(str(ending.get("id", "")), GameState.career_contract_receipts)
+		if not key.is_empty():
+			var coda: String = ending.get("description_if_known", {}).get(key, "")
+			if not coda.is_empty():
+				prose += "\n\n" + coda
 		prose = YEAR_FIVE_FILM.with_ending_coda(prose, GameState.flags)
 	return prose
 
