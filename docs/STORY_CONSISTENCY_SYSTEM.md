@@ -240,7 +240,7 @@ reads this file.
 - Coverage: year 1 is complete for the 113 scenes that 66 policy runs reached
   (120 checks); year 2 adds the 90 W49–W96 scenes that 54 runs reached
   (211 events / 176 checks); year 3 adds the 108 newly reached W97–W144
-  scenes (319 events / 240 checks in total). Years 4–5 follow the same procedure.
+  scenes (323 events / 240 checks in total). Years 4–5 follow the same procedure.
 
 ## Runtime Visual Grammar
 

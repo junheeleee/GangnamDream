@@ -68792,8 +68792,8 @@
         "target_sha256": "17c0dd818dc105a0d8445cde83d2c2aca59cf5eaa706f85e255201ac6e854587"
       },
       "events:callback_jaehyuk_partnered_reckoning:/description": {
-        "source_sha256": "ab5afca51225bb5cffa05d77228daa7de1e0e6e3737310b4e067399776f6a871",
-        "target_sha256": "9d237df49030382d4f15af122ecee9025a8dbaae55a8f82ee5b639ad22317b48"
+        "source_sha256": "9933311ca19cc96bcf24dfa3d2f0b43b217e67ad82b6b133ee2e2b4e6b2f5744",
+        "target_sha256": "9516cf0509cc49be9cf3ec27337022cfba011637ebdaff52c2dcb650fd4b3b1e"
       },
       "events:callback_jaehyuk_partnered_reckoning:/title": {
         "source_sha256": "dea20b7434fe5a0b73c5f50a1a006a2f4ca1d55aa5963607afc7a2928cea4dd6",
@@ -123986,8 +123986,8 @@
         "target_sha256": "922bddea44313740bef4a691dc49d96bb742dc2e88aada7b0420ecc8b11e2d27"
       },
       "events:callback_jaehyuk_partnered_reckoning:/description": {
-        "source_sha256": "ab5afca51225bb5cffa05d77228daa7de1e0e6e3737310b4e067399776f6a871",
-        "target_sha256": "d9cf6b79666b6fc0c64b5fa9413c516ae6a5a4ad9419e70841e9f40026765f25"
+        "source_sha256": "9933311ca19cc96bcf24dfa3d2f0b43b217e67ad82b6b133ee2e2b4e6b2f5744",
+        "target_sha256": "79ba13e1240379ebc6ee07659f748276595c75307a34be6ed601fba3c042e3f9"
       },
       "events:callback_jaehyuk_partnered_reckoning:/title": {
         "source_sha256": "dea20b7434fe5a0b73c5f50a1a006a2f4ca1d55aa5963607afc7a2928cea4dd6",
@@ -185832,8 +185832,8 @@
         "target_sha256": "2ce296836dad2681e30f0fa7ab42af20c154e0120610823bcdf09004d8e65425"
       },
       "events:callback_jaehyuk_partnered_reckoning:/description": {
-        "source_sha256": "ab5afca51225bb5cffa05d77228daa7de1e0e6e3737310b4e067399776f6a871",
-        "target_sha256": "706df87d9d13be2eadd7f515421f851ddd41d53c91e765c53201720c2d20e7b5"
+        "source_sha256": "9933311ca19cc96bcf24dfa3d2f0b43b217e67ad82b6b133ee2e2b4e6b2f5744",
+        "target_sha256": "e9e68eb8bebe2733e4138b6bc6c3c0fdbdad9bc12e5d571161782b77f7c27521"
       },
       "events:callback_jaehyuk_partnered_reckoning:/title": {
         "source_sha256": "dea20b7434fe5a0b73c5f50a1a006a2f4ca1d55aa5963607afc7a2928cea4dd6",
@@ -241221,7 +241221,7 @@
       }
     }
   },
-  "accepted_sha256": "4d81a5fd2cb52e7a12e71301190a9a02fc4da29e4bc85a3ce223002803aed73d",
+  "accepted_sha256": "8b7e769def8104d5a89958e6060b6f3788928b237fd20588c8a151187fafbd8a",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {

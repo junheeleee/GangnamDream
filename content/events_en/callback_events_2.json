@@ -125,7 +125,7 @@
   {
     "id": "callback_jaehyuk_partnered_reckoning",
     "title": "End of the Partnership",
-    "description": "The scheme you ran with Jaehyuk wrapped up.\nYou made more than expected. But at the final settlement, Jaehyuk quoted a different number.\n'We agreed to split it this way.' Jaehyuk smiles. 'Hey, that's just how these things go.'",
+    "description": "The scheme {name} ran with Jaehyuk, now out on bail, wrapped up.\nYou made more than expected. But at the final settlement, Jaehyuk quoted a different number.\n'We agreed to split it this way.' Jaehyuk smiles. 'Hey, that's just how these things go.'",
     "choices": [
       {
         "text": "Show the evidence — take the agreed split",

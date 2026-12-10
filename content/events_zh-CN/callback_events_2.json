@@ -20,7 +20,7 @@
   {
     "id": "callback_jaehyuk_partnered_reckoning",
     "title": "合作的终点",
-    "description": "和 Jaehyuk 一起做的局收尾了。\n赚得比想象中多。可最后结算，Jaehyuk 拿出的数字有些不一样。\n“得按说好的分。”Jaehyuk 笑了。“喂，这种局本来就这样。”",
+    "description": "和保释出来的 Jaehyuk 一起做的局收尾了。\n赚得比想象中多。可最后结算，Jaehyuk 拿出的数字有些不一样。\n“得按说好的分。”Jaehyuk 笑了。“喂，这种局本来就这样。”",
     "choices": [
       {"text": "亮出证据，按原先比例拿钱", "result_text": "有录音。Jaehyuk 的脸冷下来。\n按原先比例拿到了。1500万韩元。\n和 Jaehyuk，就到这里。一开始就是迟早要结束的关系。"},
       {"text": "就拿这些。不想再纠缠", "result_text": "拿了800万韩元。比说好的少700万韩元。\n“行了。”Jaehyuk 拍了拍肩。\n出来的路上，洗了手。两次。"}
