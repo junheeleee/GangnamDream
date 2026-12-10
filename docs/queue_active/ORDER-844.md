@@ -173,3 +173,7 @@ Codex 의견 [§18~21 인계](../queue_backlog/ORDER-844-HANDS-ON-LOCATIONS.md)
 - [x] §17 [한빛 채용·급여·전후 각 1,000판](../queue_archive/ORDER-844-HANBIT.md).
 
 [x] 영수증 수명·공통 테마 수리.
+
+### Codex 의견 (2026-12-10)
+
+[~] 착수 — [복귀 인계 1번](../queue_backlog/CLAUDE-CODEX-HANDOFF-2026-12-10.md). 회색 장면 아홉 곳의 장소와 환경음을 연결하고 맥 48주 후보를 확인한다. 파일 범위는 요청 장부, 세 사건 파일의 background 키, ImageRegistry, 장소·음향·연출 원장, 배경 PNG와 import, 해상도·출시 검사 원장이다. 지난 후보의 직접 입장과 정식판 저장 승계도 새 후보에 포함한다.

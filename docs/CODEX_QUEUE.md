@@ -65,7 +65,7 @@
 
 | 순서 | 상태 | 항목 | 실행 사양 | 현재 게이트 |
 |---:|:---:|---|---|---|
-| 1 | [~] | ORDER-844 · 본편 토대 | [844](queue_active/ORDER-844.md) | 등록부·사다리·고지 |
+| 1 | [~] | ORDER-844 · 본편 토대 | [844](queue_active/ORDER-844.md) | 장소 원화 9곳·맥 체험판 |
 | 2 | [ ] | ORDER-846 · 사실 장부 | [846](queue_active/ORDER-846.md) | F1·F2 |
 | 3 | [~] | ORDER-843 · 체험판 패키징 | [843](queue_active/ORDER-843.md) | 첫해 RC · 실플레이 노트 |
 | 4 | [~] | ORDER-845 · 해마다 영화 | [845](queue_active/ORDER-845.md) | 측정 완료·RC 대기 |
