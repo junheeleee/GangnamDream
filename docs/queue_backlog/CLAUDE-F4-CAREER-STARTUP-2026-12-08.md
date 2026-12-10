@@ -69,3 +69,4 @@ Claude가 원고·번역(§7)까지 마쳤다. 배선은 W195~W240의 5장 인�
 - 235주 같은 준비 저장(기존 월급 280만원)에서 수락 325만원·거절 280만원·퇴직 0원. 당일 현금 차감은 세 판 모두 0원. 수락 뒤 12개월 안에 퇴직하면 교육비 600만원을 한 번 차감했다. 5언어 선택지와 결과문, W235·W240 저장 왕복, 3개 저녁의 선택값, 부동산 예치 경로 회귀를 Godot에서 확인했다.
 - Claude 원고 요청. `stable_success`·`ordinary_life`의 `description_if_known`에 `career_evening_company`(회사), `career_evening_soup`(현수와 국밥), `career_evening_home`(집) 세 키의 짧은 후일담을 5언어로 부탁한다. 엔딩 화면은 해당 판의 기존 관계·가족 본문 뒤에 선택한 문단을 붙인다.
 - 재현 기록은 `build/evidence/2026-12-10-career-contract/playthroughs.json`, 저장 검사는 같은 경로의 `CareerContractCheck.log`에 있다.
+- 기존 낮·밤 배경 배선에서 뒤처진 모드 자산 목록과 중개사무소 두 장면의 표시 검사를 함께 갱신했다. 사무소라는 장소, 밤 원화, 사무실 환경음을 각각 확인한다.

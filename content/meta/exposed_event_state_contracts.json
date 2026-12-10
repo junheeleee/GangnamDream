@@ -2527,7 +2527,7 @@
       "audio_ambience": "current_housing"
     },
     "arc_y5_general_pre_ending_summit_exact": {
-      "scene_location": "realestate_office_night",
+      "scene_location": "realestate_office",
       "visual_background": "realestate_office_night",
       "audio_ambience": "intentional_silence"
     },
@@ -2547,7 +2547,7 @@
       "audio_ambience": "apartment"
     },
     "arc_invest_guidance": {
-      "scene_location": "realestate_office_night",
+      "scene_location": "realestate_office",
       "visual_background": "realestate_office_night",
       "audio_ambience": "office"
     },
