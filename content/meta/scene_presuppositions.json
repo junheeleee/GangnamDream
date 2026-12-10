@@ -4,7 +4,7 @@
  "scope": {
   "weeks": [
    1,
-   192
+   240
   ]
  },
  "events": {
@@ -4507,9 +4507,23 @@
      "quote": "퇴원한 지 며칠 안 된 아버지가",
      "require": [
       {
-       "path": "seen",
-       "op": "has",
-       "value": "arc_y4_three_promises_deal_only"
+       "any": [
+        {
+         "path": "seen",
+         "op": "has",
+         "value": "arc_y4_three_promises"
+        },
+        {
+         "path": "seen",
+         "op": "has",
+         "value": "arc_y4_three_promises_deal_only"
+        },
+        {
+         "path": "seen",
+         "op": "has",
+         "value": "arc_y4_three_promises_jiyeon_and_deal"
+        }
+       ]
       }
      ]
     }

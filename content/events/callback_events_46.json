@@ -49,7 +49,8 @@
     "hidden": false,
     "conditions": {
       "flag": "asked_hyunsu_next_step",
-      "min_turn": 46
+      "min_turn": 46,
+      "max_turn": 100
     },
     "tags": ["callback", "hyunsu", "story"],
     "cooldown": 999,

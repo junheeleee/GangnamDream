@@ -35,6 +35,11 @@ Claude 몫(같은 밤, 이 순서): PR #110 병합 → 5년차 원장 PR(별도 
 - **연말 장면 카드 조사.** `autoloads/GameState.gd`의 "그 해를 접으면, 「%s」이 가장 먼저 남았다."는 제목 끝 받침에 따라 조사가 틀린다(「마지막이 될지도 모르는 통화」이). 조사 없는 문형으로: "그 해를 접으면, 「%s」부터 떠올랐다." 5언어 같은 키.
 - **자산은 1억이 넘는데 5년 내내 고시원.** 성실·투자 판 대부분이 240주까지 고시원에 산다(측정 판 34/54가 192주에도 고시원). AI 정책의 이사 판단 문제인지 경제 문제인지 확인.
 
+## 0-3. 5년차 판 11개에서 나온 Codex 몫 (Claude, 12-10 밤)
+
+- **다은 고향 방문이 결혼 뒤에 열린다.** people_s03: 상견례·결혼식(200주) 뒤 214주에 `arc_daeun_hometown_1 → _2 → _table_hands → _table_decision`이 처음 방문처럼 열린다(“체하면 자고 가면 되지. 방 하나는 비어 있어요”, 어머니의 사윗감 심사). 같은 판에서 `arc_daeun_the_test`도 결혼 뒤에 뜬다. 고향 방문·시험은 상견례(`arc_daeun_families_meet`) 전에만 편성하거나, 결혼 뒤면 건너뛴다.
+- **다은 결혼식 신랑석에 어머니가 없다.** `arc_daeun_wedding_groom_side`의 원화(`wedding_daeun_father_reaction_hyunsu_v1.png`)와 본문은 아버지·현수뿐이다. 정본(12-10 사용자 결정)은 부모가 창원에 함께 산다. 원화에 아버지와 한 뼘 떨어져 앉은 어머니를 넣으면 Claude가 본문 한 줄을 맞춘다.
+
 ## 1. 회색 임시 화면 교체 (Codex 고유 일)
 
 [목업 장부](../../content/meta/scene_asset_requests.json) 9곳이 `placeholder_gray`로 나간다(DECISIONS 12-08: 새 장면 자산을 억지로 맞추지 않는다). 각 항목에 필요한 배경·장소음 설명이 있다. 교체하면 `status: replaced`, `replaced_by`를 적는다. `arc_y3_cost_after_reported`는 기존 `police_evidence_reception`으로 충분한지 판정만 하면 된다(`status: verify`).

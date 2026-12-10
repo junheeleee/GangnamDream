@@ -62,15 +62,15 @@
   {
     "id": "callback_chose_money_father_echo",
     "title": "The Number and the Date",
-    "description": "The account number grew.\n\nSince that day, every time it goes up, there's a pause.\n\n'The number had gone up.'\n\nThat was everything, that day.",
+    "description": "The 5 million won that hit his trading screen on the day Dad died was still in the account, mixed in with everything else.\n\nEvery time the balance rose, {name}'s finger stopped on the line with that date.",
     "choices": [
       {
         "text": "This money has to pay something back",
-        "result_text": "Can't be paid back. Not with money.\n\nBut watching these numbers grow — the belief that doing better is the repayment is what keeps this moving forward.\n\nWanted to prove something to Dad. That reason has to stay alive."
+        "result_text": "{name} started to list in his notes what that 5 million won could repay, then put the pen down.\n\nNot a single name came to mind that he could write."
       },
       {
         "text": "This money doesn't fix what it didn't fix",
-        "result_text": "Knew it from the start.\n\nMade 5 million won that day. Understood the weight of the choice.\n\nWhat that money is worth — still no answer."
+        "result_text": "{name} split off the 5 million won and moved it into a new account. He left the account name blank."
       }
     ]
   },

@@ -141,15 +141,15 @@
   {
     "id": "callback_daeun_reason_confirmed_echo",
     "title": "She's at the End of This Road Too, I Said",
-    "description": "Near the end, {name} confirmed a future with Dae-un — 'we're still together; she's at the end of this road too.'\n\nThat resolve comes back sometimes.\n\nToday they think about the road with Dae-un.",
+    "description": "Near the end, {name} confirmed a future with Daeun — 'we're still together; she's at the end of this road too.'\n\nThat resolve comes back sometimes.\n\nToday they think about the road with Daeun.",
     "choices": [
       {
         "text": "Because she's there — this road wasn't lonely",
-        "result_text": "A road walked alone and one with someone waiting at the end are different.\n\nTo {name}, Dae-un wasn't the goal but part of the reason.\nHaving someone to smile with on arrival was a great strength."
+        "result_text": "A road walked alone and one with someone waiting at the end are different.\n\nTo {name}, Daeun wasn't the goal but part of the reason.\nHaving someone to smile with on arrival was a great strength."
       },
       {
         "text": "Not for her sake — but to be together, I go",
-        "result_text": "Not a life for someone, but a life together.\n\n{name} saw Dae-un as a companion, not a burden."
+        "result_text": "Not a life for someone, but a life together.\n\n{name} saw Daeun as a companion, not a burden."
       }
     ]
   },
