@@ -51,11 +51,16 @@ AUDIO_MIX_DRAIN_CRITICAL_BLOCK = (
     "\t_audio_mix_drain_timer.start(drain_seconds)\n"
     "\tawait _audio_mix_drain_timer.timeout\n"
 )
+IMMERSION_COMMAND = (
+    '    IMMERSION_RAW=$(run_limited env HOME="$IMMERSION_HOME" STORY_NAMEPLATE_QA_NAMESPACE="$IMMERSION_QA_NAMESPACE" \\\n'
+    '      "$GODOT" --headless --quit-after 3600 --script res://tools/StoryNameplateBootstrap.gd \\\n'
+    '      --scene res://tools/ImmersionLoopCheck.tscn 2>&1)\n'
+)
 IMMERSION_SUBPROCESS_CRITICAL_BLOCK = (
     '    IMMERSION_HOME=$(make_isolated_home "gangnam-immersion-loop")\n'
-    '    IMMERSION_RAW=$(run_limited env HOME="$IMMERSION_HOME" "$GODOT" '
-    '--headless --quit-after 3600 res://tools/ImmersionLoopCheck.tscn 2>&1)\n'
-    "    IMMERSION_STATUS=$?\n"
+    '    IMMERSION_QA_NAMESPACE="GangnamDream_StoryNameplateQA_$(python3 -c \'import secrets; print(secrets.token_hex(16))\')"\n'
+    + IMMERSION_COMMAND
+    + "    IMMERSION_STATUS=$?\n"
     '    cleanup_isolated_home "$IMMERSION_HOME"\n'
 )
 IMMERSION_STRESS_SECTION_BODY = (
@@ -3607,10 +3612,7 @@ def self_test() -> None:
         lambda: _validate_audit_runtime_guard(crlf_audit_runtime_source),
     )
     cases += 1
-    exact_immersion_command = (
-        '    IMMERSION_RAW=$(run_limited env HOME="$IMMERSION_HOME" "$GODOT" '
-        '--headless --quit-after 3600 res://tools/ImmersionLoopCheck.tscn 2>&1)\n'
-    )
+    exact_immersion_command = IMMERSION_COMMAND
     synthetic_immersion_success_source = audit_runtime_source.replace(
         exact_immersion_command,
         "    # " + exact_immersion_command.lstrip()

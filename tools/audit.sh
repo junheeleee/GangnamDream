@@ -1010,7 +1010,10 @@ if [ -x "$GODOT" ]; then
   IMMERSION_RUN_INDEX=1
   while [ "$IMMERSION_RUN_INDEX" -le "$IMMERSION_AUDIO_TEARDOWN_RUNS" ]; do
     IMMERSION_HOME=$(make_isolated_home "gangnam-immersion-loop")
-    IMMERSION_RAW=$(run_limited env HOME="$IMMERSION_HOME" "$GODOT" --headless --quit-after 3600 res://tools/ImmersionLoopCheck.tscn 2>&1)
+    IMMERSION_QA_NAMESPACE="GangnamDream_StoryNameplateQA_$(python3 -c 'import secrets; print(secrets.token_hex(16))')"
+    IMMERSION_RAW=$(run_limited env HOME="$IMMERSION_HOME" STORY_NAMEPLATE_QA_NAMESPACE="$IMMERSION_QA_NAMESPACE" \
+      "$GODOT" --headless --quit-after 3600 --script res://tools/StoryNameplateBootstrap.gd \
+      --scene res://tools/ImmersionLoopCheck.tscn 2>&1)
     IMMERSION_STATUS=$?
     cleanup_isolated_home "$IMMERSION_HOME"
     if godot_check_passed "$IMMERSION_RAW" "$IMMERSION_STATUS" \

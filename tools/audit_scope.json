@@ -4775,6 +4775,7 @@
     {
       "tool": "tools/ImmersionLoopCheck.tscn",
       "godot": true,
+      "pre_autoload_qa": true,
       "why": "주간 루프 몰입",
       "paths": [
         "scenes/MainGame.gd",
