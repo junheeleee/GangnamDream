@@ -3,7 +3,30 @@ extends RefCounted
 
 static func from_save(data: Dictionary) -> Dictionary:
 	if data.get("story_facts") is Dictionary:
-		return data.story_facts.duplicate(true)
+		var book: Dictionary = data.story_facts
+		if book.is_empty():
+			return {}
+		var scenes := {}
+		if book.get("scenes") is Dictionary:
+			for id in book.scenes:
+				var raw: Variant = book.scenes[id]
+				if not raw is Dictionary or not raw.get("count") is float and not raw.get("count") is int:
+					continue
+				var row: Dictionary = raw.duplicate(true)
+				var indices: Array = []
+				var stored: Variant = row.get("choices", [row.get("choice")])
+				if stored is Array:
+					for index in stored:
+						if (index is int or index is float) and index >= 0 and int(index) not in indices:
+							indices.append(int(index))
+				row.choices = indices
+				scenes[id] = row
+		var knows := {}
+		if book.get("knows") is Dictionary:
+			for person in book.knows:
+				if book.knows[person] is Dictionary:
+					knows[person] = book.knows[person].duplicate()
+		return {"scenes": scenes, "knows": knows}
 	var scenes := {}
 	var flags: Variant = data.get("flags", {})
 	if flags is Dictionary:
@@ -11,7 +34,7 @@ static func from_save(data: Dictionary) -> Dictionary:
 			if key is String and key.ends_with("_seen") and flags[key]:
 				var id: String = key.trim_suffix("_seen")
 				if not DataRegistry.find_event(id).is_empty():
-					scenes[id] = {"first_week": null, "last_week": null, "count": 1, "choice": null}
+					scenes[id] = {"first_week": null, "last_week": null, "count": 1, "choice": null, "choices": []}
 	return {} if scenes.is_empty() else {"scenes": scenes, "knows": {}}
 
 static func record(book: Dictionary, id: String, index: int, week: int) -> void:
