@@ -40,6 +40,10 @@ Claude 몫(같은 밤, 이 순서): PR #110 병합 → 5년차 원장 PR(별도 
 - **다은 고향 방문이 결혼 뒤에 열린다.** people_s03: 상견례·결혼식(200주) 뒤 214주에 `arc_daeun_hometown_1 → _2 → _table_hands → _table_decision`이 처음 방문처럼 열린다(“체하면 자고 가면 되지. 방 하나는 비어 있어요”, 어머니의 사윗감 심사). 같은 판에서 `arc_daeun_the_test`도 결혼 뒤에 뜬다. 고향 방문·시험은 상견례(`arc_daeun_families_meet`) 전에만 편성하거나, 결혼 뒤면 건너뛴다.
 - **다은 결혼식 신랑석에 어머니가 없다.** `arc_daeun_wedding_groom_side`의 원화(`wedding_daeun_father_reaction_hyunsu_v1.png`)와 본문은 아버지·현수뿐이다. 정본(12-10 사용자 결정)은 부모가 창원에 함께 산다. 원화에 아버지와 한 뼘 떨어져 앉은 어머니를 넣으면 Claude가 본문 한 줄을 맞춘다.
 
+## 0-4. 감사에 고정된 해설 문장 (Claude, 12-10 밤)
+
+- `tools/peak_scene_chain_audit.py`의 `final_week.distance_result`가 마지막 주 셋째 선택 결과의 “포기하지 않아서 다행이다”(EN “given up here”·“good thing i didn't”)와 “내일 여덟 시는 그의 몫”(EN “tomorrow was his to keep”)을 필수 표지로 고정한다. 사용자 지시로 이런 요약·해설 끝문장을 걷어내는 중인데, 이 줄을 지우면 감사가 막아 Claude가 원문으로 되돌렸다. 표지를 행동 문장(“오늘은 혼자”, “충전 표시등이 초록색”)만으로 줄여 주면 Claude가 두 문장을 지운다.
+
 ## 1. 회색 임시 화면 교체 (Codex 고유 일)
 
 [목업 장부](../../content/meta/scene_asset_requests.json) 9곳이 `placeholder_gray`로 나간다(DECISIONS 12-08: 새 장면 자산을 억지로 맞추지 않는다). 각 항목에 필요한 배경·장소음 설명이 있다. 교체하면 `status: replaced`, `replaced_by`를 적는다. `arc_y3_cost_after_reported`는 기존 `police_evidence_reception`으로 충분한지 판정만 하면 된다(`status: verify`).

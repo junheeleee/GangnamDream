@@ -5159,10 +5159,6 @@
    "reviewed": "2026-12-10",
    "checks": []
   },
-  "arc_final_countdown_career_executed": {
-   "reviewed": "2026-12-10",
-   "checks": []
-  },
   "arc_final_week": {
    "reviewed": "2026-12-10",
    "checks": []
@@ -5276,14 +5272,6 @@
    "checks": []
   },
   "arc_y4_marriage_talk": {
-   "reviewed": "2026-12-10",
-   "checks": []
-  },
-  "arc_y5_contract_cover_career": {
-   "reviewed": "2026-12-10",
-   "checks": []
-  },
-  "arc_y5_contract_execution_career": {
    "reviewed": "2026-12-10",
    "checks": []
   },
