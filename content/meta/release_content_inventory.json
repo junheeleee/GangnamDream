@@ -591,7 +591,7 @@
         "expected_event_count": 143,
         "expected_file_count": 42,
         "expected_ids_sha256": "d1d70edf1c79c3a5118ed5d1a81bd7e361841da70eca0bd159a8525805f851b1",
-        "expected_content_sha256": "136505a3f115ae227ad70440bf439f395a518f69f9cfc4440ddad329b7648b6f"
+        "expected_content_sha256": "b1d862ec6ab11cf2581c40007f94e22a93d0e04182f8771440e68b76cc21a6dc"
       },
       "facts": [
         {
@@ -750,7 +750,7 @@
         "categories": ["anxiety"], "tags": ["anxiety"],
         "tokens_ko": ["공포", "두려", "무서", "겁이", "협박", "위협", "불안", "공황", "악몽", "위독", "돌아가셨", "사망", "임종", "애도"],
         "tokens_en": ["terror", "afraid", "fear", "threat", "anxiety", "panic", "nightmare", "critically ill", "passed away", "death", "grief"],
-        "expected_event_count": 130, "expected_file_count": 46, "expected_ids_sha256": "986ee9168012285b4ca7e4e9a01ee74094ba36e3c949a91d97ede448d203090c", "expected_content_sha256": "8b1121e9dd9482350a25c91001557c210a6a93f80facb3302e377b53a5ceaa9e"
+        "expected_event_count": 130, "expected_file_count": 46, "expected_ids_sha256": "986ee9168012285b4ca7e4e9a01ee74094ba36e3c949a91d97ede448d203090c", "expected_content_sha256": "14f6ed4b8001ba162c8474450ee0400f2322b8135713ccfc49f2aa4af6afa74f"
       },
       "facts": [
         {

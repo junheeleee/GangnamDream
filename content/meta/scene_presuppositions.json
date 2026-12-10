@@ -1467,35 +1467,7 @@
   },
   "callback_deleted_sns_check": {
    "reviewed": "2026-12-10",
-   "checks": [
-    {
-     "kind": "choice_ref",
-     "quote": "인스타를 지우고 나서",
-     "require": [
-      {
-       "path": "chose",
-       "op": "has",
-       "value": "arc_intro_03_sns:0"
-      }
-     ]
-    },
-    {
-     "kind": "time",
-     "quote": "봄과 여름이 지나갔다",
-     "require": [
-      {
-       "path": "month",
-       "op": "in",
-       "value": [
-        9,
-        10,
-        11,
-        12
-       ]
-      }
-     ]
-    }
-   ]
+   "checks": []
   },
   "arc_hyunsu_new_path": {
    "reviewed": "2026-12-10",
@@ -2659,6 +2631,367 @@
    ]
   },
   "arc_year2_scene": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "habit_portfolio_check": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "inv_crypto_mania": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "race_addiction_warning": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_y2_bank_limit_review": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_y2_sangchul_source_review": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "상철의 사무실에서",
+     "require": [
+      {
+       "path": "cast.sangchul.met",
+       "op": "eq",
+       "value": true
+      }
+     ]
+    }
+   ]
+  },
+  "arc_invest_first_loss": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "knows",
+     "quote": "'팔았습니다'라고만 보냈다",
+     "require": [
+      {
+       "path": "cast.sangchul.met",
+       "op": "eq",
+       "value": true
+      }
+     ]
+    }
+   ],
+   "note": "12-10 수정: 상철이 민준의 첫 손절을 알 길이 없는데 먼저 문자했다. 민준이 먼저 알리는 것으로 바꿨다"
+  },
+  "callback_investment_lesson_echo": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "habit_race_regular": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "health_checkup_reminder": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "goshiwon_invest_night": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "housing",
+     "quote": "고시원 방에 노트북을",
+     "require": [
+      {
+       "path": "housing",
+       "op": "eq",
+       "value": "gosiwon"
+      }
+     ]
+    }
+   ]
+  },
+  "callback_cafe_awkward_echo": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "callback_cafe_kindness_reunion": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "callback_daeun_first_kind_memory": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "다은이 삼각김밥 진열대를",
+     "require": [
+      {
+       "path": "chose",
+       "op": "has",
+       "value": "arc_daeun_01_meet:0"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_ch1_invest_first_chart": {
+   "reviewed": "2026-12-10",
+   "checks": [],
+   "note": "12-10 수정: 이사한 판에도 “고시원 책상”이라 썼다"
+  },
+  "arc_spec_invest": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_spec_quant_result": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_spec_speculator_result": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "inv_ipo_hot_tip": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "job",
+     "quote": "직장 선배에게서 귀띔이 왔다",
+     "require": [
+      {
+       "path": "job",
+       "op": "truthy"
+      }
+     ],
+     "note": "조건에 직업이 없다. 측정 판은 모두 한빛 재직"
+    }
+   ]
+  },
+  "callback_rejected_rescue_job_echo": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "happened",
+     "quote": "고시원 주인이 일자리를 제안했을 때",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_rescue_job"
+      }
+     ]
+    }
+   ],
+   "note": "12-10 수정: 아무 일도 없는데 “오늘 또 비슷한 호의의 갈림길”이라 했고, 받는 사람이 없는 답장이 나왔다. 아주머니 문자로 바꿨다"
+  },
+  "callback_inv_ipo_hot_tip_lose_listing": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "callback_inv_ipo_hot_tip_win_listing": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "callback_medication_ignored_echo": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "alive",
+     "quote": "아버지 혈압약 시작했다",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "father_passed"
+      }
+     ]
+    }
+   ],
+   "note": "12-10 수정: “석 달 전”이 실제 경과(11주)와 달라 날짜 없는 “그날”로 바꿨다"
+  },
+  "sangchul_tip_redev": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "임상철이 손짓했다",
+     "require": [
+      {
+       "path": "cast.sangchul.met",
+       "op": "eq",
+       "value": true
+      }
+     ]
+    }
+   ]
+  },
+  "arc_first_real_win": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "alive",
+     "quote": "아버지에게 전화한다",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "father_passed"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_sangchul_casino_arrival": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "상철 씨는 바카라 기본 규칙을",
+     "require": [
+      {
+       "path": "cast.sangchul.met",
+       "op": "eq",
+       "value": true
+      }
+     ]
+    }
+   ]
+  },
+  "arc_y2_chosen_door_none": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "casino_chip_exchange": {
+   "reviewed": "2026-12-10",
+   "checks": [],
+   "note": "12-10 수정: 차가 없는데 “지갑은 차에 두고 왔다”"
+  },
+  "casino_no_clocks": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_y2_worn_face": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "야간 근무를 마치고 나온 다은이",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_daeun_01_meet"
+      }
+     ]
+    }
+   ]
+  },
+  "habit_casino_trip": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "habit_holdem_regular": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "casino_comp_offer": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "callback_doubted_job_echo": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "job",
+     "quote": "돈 때문에 시작한 일을",
+     "require": [
+      {
+       "path": "job",
+       "op": "truthy"
+      }
+     ]
+    }
+   ]
+  },
+  "callback_jiyeon_took_money_weight": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "time",
+     "quote": "사고 다음 날",
+     "require": [
+      {
+       "path": "week",
+       "op": "lte",
+       "value": 30
+      }
+     ]
+    }
+   ],
+   "note": "12-10 수정: 25주 사고 뒤 81주에 “사고 다음 날”로 뜬 판이 있었다. max_turn 30을 걸었다"
+  },
+  "callback_sangchul_tip_lose_awkward": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "상철을 다른 자리에서",
+     "require": [
+      {
+       "path": "cast.sangchul.met",
+       "op": "eq",
+       "value": true
+      }
+     ]
+    }
+   ]
+  },
+  "arc_daeun_03_fork_release_receipt": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_daeun_ghost": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_daeun_regret_draft": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "계산대 앞에서 다은이 돌아서며",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "daeun_let_her_go"
+      }
+     ]
+    }
+   ]
+  },
+  "drama_burnout_warning": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "job",
+     "quote": "월말 실적은 나왔다",
+     "require": [
+      {
+       "path": "job",
+       "op": "truthy"
+      }
+     ],
+     "note": "BodyBand NEEDS_JOB으로 직업 판에만 뜬다"
+    }
+   ]
+  },
+  "arc_daeun_05_breaking": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_daeun_05_uncertain": {
    "reviewed": "2026-12-10",
    "checks": []
   }

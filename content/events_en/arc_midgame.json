@@ -795,7 +795,7 @@
     "choices": [
       {
         "text": "Sold. His finger hesitated.",
-        "result_text": "His finger stopped once above Sell. Past the confirmation window, the loss became final, and the moving figure hardened into one line of trade history.\n\nA message from Sangchul arrived soon after. \"The first stop-loss is the hardest. Good job.\" {name} did not know whether it deserved praise, yet the sentence was strangely comforting.\n\nClosing the app did not return the money. It did leave his body with a memory of where to stop next time."
+        "result_text": "His finger stopped once above Sell. Past the confirmation window, the loss became final, and the moving figure hardened into one line of trade history.\n\n{name} texted Sangchul only \"Sold.\" A reply came soon after. \"The first stop-loss is the hardest. Good job.\" {name} did not know whether it deserved praise, yet the sentence was strangely comforting.\n\nClosing the app did not return the money. It did leave his body with a memory of where to stop next time."
       },
       {
         "text": "Closed the app. Sangchul's words came back.",

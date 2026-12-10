@@ -2,7 +2,8 @@
 
 ## 2026-12-10
 
-- Claude: [장면 전제 원장 2년차 1차](queue_backlog/CLAUDE-CONSISTENCY-LEDGER-2026-12-10.md#2년차-진행). 판 기록 장치에 `--end-week`(96주) 추가. 2년차 판 6개(54 중)에 나온 49~96주 장면 49개를 읽어 원장 170사건·전제 162개. 고친 어긋남 6곳(경마 아저씨의 “형”, 고시원에 남은 판의 “예전 동네”와 없던 “그 국밥집”, 주식 없는 판의 “차트”, 창원행 회상의 “현관·내려오지 말라던”, 편의점 판의 “회사 동료·월요일”). 1년차 첫 월급 수정은 STORY_BIBLE의 낡은 “이혼·수원” 한 줄을 근거로 했던 것이라 되돌림(장면 12개 이상이 창원 동거). 85주 지연 번호 재교환은 선택 결과 변형이 필요해 846 F3 첫 대상으로 등록.
+- Claude: [장면 전제 원장 2년차 완료](queue_backlog/CLAUDE-CONSISTENCY-LEDGER-2026-12-10.md#2년차-진행). 54판 전부(96주)에 나온 2년차 장면 90개를 모두 읽어 원장 211사건·전제 176개. 2차분 어긋남 7곳을 5언어로 고쳤다(카지노 차, 고시원 주인 회수, 약 회수 경과, 첫 손절 문자, 첫 계좌 고시원, SNS, 지연 수리비 회수 `max_turn 30`). 남은 판 위반은 846 F3 대상 번호 재교환뿐.
+- Claude: 장면 전제 원장 2년차 1차(49장면, 판 기록 장치 `--end-week` 추가). 2차와 합친 결과는 위 줄.
 - Claude: [장면 전제 원장 1년차](queue_backlog/CLAUDE-CONSISTENCY-LEDGER-2026-12-10.md). 정책 54성향 W48 실제 판 기록(`tools/run_consistency_probe.py`)으로 1년차에 나온 장면 113개를 모두 읽고 전제 120개를 `content/meta/scene_presuppositions.json`에 적었다. 검사 `tools/scene_presupposition_audit.py`(정적은 CI, `--runs`는 판 대조). 찾은 어긋남 12곳(없는 알바, 말하지 않은 과거, 지연이 한 적 없는 말, 처음이 아닌 “처음 강남”, 계획표 주차 등)을 5언어로 고치고 번역 원장 재접수, 체험판 고정값에 되돌리기 목록(`tools/fixtures/consistency_y1_previous_fields.json`) 추가.
 
 ## 2026-12-09

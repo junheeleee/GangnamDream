@@ -238,7 +238,8 @@ reads this file.
   relationship stage, a death, money spent and a past choice may not: those
   must come from a scene the run actually played.
 - Coverage: year 1 is complete for the 113 scenes that 66 policy runs reached
-  (120 checks). Years 2–5 follow the same procedure.
+  (120 checks); year 2 adds the 90 W49–W96 scenes that 54 runs reached
+  (211 events / 176 checks in total). Years 3–5 follow the same procedure.
 
 ## Runtime Visual Grammar
 

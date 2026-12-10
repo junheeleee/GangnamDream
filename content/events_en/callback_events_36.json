@@ -32,7 +32,7 @@
   {
     "id": "callback_medication_ignored_echo",
     "title": "The Time You Did Not Go",
-    "description": "He searched his messages for 'medication' and found his mother's text from three months ago.\n'Your father started blood pressure medicine.'\nBelow it sat his reply — 'Okay' — and the empty space where no call had followed.",
+    "description": "He searched his messages for 'medication' and found the text his mother had sent that day.\n'Your father started blood pressure medicine.'\nBelow it sat his reply — 'Okay' — and the empty space where no call had followed.",
     "choices": [
       {
         "text": "Apologize to your mother for brushing it aside",
