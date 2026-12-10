@@ -17,7 +17,8 @@ live state. This tool has two modes:
       a dead father physically present, season words against the calendar).
       Weekly GATE_WEEK snapshots separately measure authored event prerequisites
       even for events the scheduler never displayed. --all-profiles requires the
-      full policy roster. A fully sampled zero and a proved contradiction fail;
+      full policy roster. Older logs retain their quote audits without gate rates;
+      --all-profiles and --require-gates reject missing gate evidence. A fully sampled zero and a proved contradiction fail;
       zero in a partial window or a positive rate below 5% warn.
 
 The ledger is audit data only; the runtime never reads it.
@@ -469,12 +470,22 @@ def week_ranges(weeks: set[int]) -> list[list[int]]:
     return ranges
 
 
-def gate_observations(path: Path, ids: set[str], digest: str) -> tuple[dict, set, set]:
+def gate_observations(path: Path, ids: set[str], digest: str) -> tuple[dict | None, set, set]:
     scope = None
-    opened, seen, sampled, done = defaultdict(set), set(), set(), set()
+    opened, seen, sampled, done = defaultdict(set), set(), set(), []
+    has_surface = False
+    last_scene_week = 0
     with path.open(encoding="utf-8") as stream:
         for line in stream:
-            if line.startswith(("ERROR:", "SCRIPT ERROR:", "FULL_STORY_POLICY_WATCHDOG")):
+            # Older native probes sometimes released sound resources after a valid end
+            # marker. This specific shutdown diagnostic cannot affect the recorded prose.
+            if scope is None and done and re.fullmatch(
+                r"ERROR: \d+ resources? still in use at exit \(run with --verbose for details\)\.", line.strip()
+            ):
+                continue
+            if done and line.startswith(("GATE_", "STATE ", "SURF ", "CHOICE ")):
+                raise ValueError("gameplay after completion marker")
+            if line.startswith(("ERROR:", "SCRIPT ERROR:", "FULL_STORY_POLICY_WATCHDOG", "FULL_GAME_RUNTIME_TRACE_RUN_FAIL")):
                 raise ValueError(f"engine error: {line.strip()}")
             if line.startswith("GATE_SCOPE "):
                 if scope is not None:
@@ -490,15 +501,37 @@ def gate_observations(path: Path, ids: set[str], digest: str) -> tuple[dict, set
                 sampled.add(week)
                 for eid in sample["open"]:
                     opened[eid].add(week)
+            elif line.startswith("GATE_"):
+                raise ValueError("unrecognized gate record")
             elif line.startswith("STATE "):
-                seen.add(json.loads(line[6:])["id"])
+                state = json.loads(line[6:])
+                if not isinstance(state["id"], str) or not state["id"] or type(state["week"]) is not int:
+                    raise ValueError("invalid state record")
+                if not max(1, last_scene_week) <= state["week"] <= 241:
+                    raise ValueError("invalid scene week order")
+                last_scene_week = state["week"]
+                seen.add(state["id"])
+            elif line.startswith("SURF "):
+                surf = json.loads(line[5:])
+                if not isinstance(surf["id"], str) or not isinstance(surf["text"], str):
+                    raise ValueError("invalid surface record")
+                has_surface |= surf["id"] in seen
             elif line.strip() == "Y1_DONE":
-                done.add(48)
+                done.append(48)
             elif line.startswith("RUN_DONE week="):
-                done.add(int(line.split("=")[1]))
-    if not scope:
-        raise ValueError("no weekly gate observations; rerun ConsistencyProbe")
-    if done != {scope["end_week"]}:
+                done.append(int(line.split("=")[1]))
+            elif line.startswith("FULL_GAME_RUNTIME_TRACE_RUN_OK "):
+                terminal = re.search(r"\bending=\S+.*\bterminal_week=(\d+)\s*$", line)
+                if not terminal:
+                    raise ValueError("invalid terminal ending marker")
+                done.append(int(terminal[1]))
+    if not seen or not has_surface:
+        raise ValueError("log lacks scene and surface evidence")
+    if scope is None:
+        if len(done) != 1 or not last_scene_week <= done[0] <= 241:
+            raise ValueError("legacy log lacks scene evidence or a valid completion marker")
+        return None, seen, set()
+    if done != [scope["end_week"]]:
         raise ValueError("missing or mismatched completion marker")
     missing = set(range(1, scope["end_week"] + 1)) - sampled
     if missing:
@@ -516,8 +549,8 @@ def gate_status(observed_weeks: set[int], hits: int, complete: int, total: int) 
     return "observed_open"
 
 
-def measure_gates(rules: dict, runs_dir: Path, require_roster: bool) -> dict:
-    errors, runs = [], {}
+def measure_gates(rules: dict, runs_dir: Path, require_roster: bool, require_gates: bool = False) -> dict:
+    errors, runs, legacy = [], {}, []
     ids = set(rules)
     digest = hashlib.sha256((ROOT / "content/meta/story_rules.json").read_bytes()).hexdigest()
     paths = sorted(runs_dir.glob("*.log"))
@@ -528,9 +561,18 @@ def measure_gates(rules: dict, runs_dir: Path, require_roster: bool) -> dict:
             errors.append(f"roster mismatch: missing={sorted(roster - actual)} extra={sorted(actual - roster)}")
     for path in paths:
         try:
-            runs[path.stem] = gate_observations(path, ids, digest)
-        except (ValueError, KeyError, TypeError) as error:
+            observation = gate_observations(path, ids, digest)
+            if observation[0] is None:
+                legacy.append(path.stem)
+            else:
+                runs[path.stem] = observation
+        except (ValueError, KeyError, TypeError, AttributeError) as error:
             errors.append(f"{path.stem}: {error}")
+    if legacy and (runs or require_roster or require_gates):
+        errors.append(f"{len(legacy)} logs lack gate evidence; mixed or strict cohorts require GATE_SCOPE in every log")
+    if legacy or errors:
+        return {"status": "invalid_input" if errors else "no_gate_evidence", "total_runs": len(paths),
+                "validated_runs": len(runs), "legacy_profiles": legacy, "events": {}, "errors": errors}
     rows = {}
     for eid, rule in rules.items():
         calendar, _ = candidate_calendar(rule)
@@ -555,7 +597,7 @@ def measure_gates(rules: dict, runs_dir: Path, require_roster: bool) -> dict:
                      "opened_runs": len(opened) if observed else None, "entered_runs": len(seen),
                      "open_weeks_by_run": opened, "entered_profiles": seen}
     all_weeks = {w for _, _, weeks in runs.values() for w in weeks}
-    return {"predicate": "story_rules.events.*.logic.prerequisites", "rules_sha256": digest,
+    return {"status": "measured", "predicate": "story_rules.events.*.logic.prerequisites", "rules_sha256": digest,
             "sample_points": ["turn_advanced", "main_drive", "story_entry"],
             "observed_weeks": week_ranges(all_weeks), "total_runs": len(paths),
             "validated_runs": len(runs), "events": rows, "errors": errors}
@@ -589,20 +631,40 @@ def gate_self_test() -> None:
         path = Path(directory) / "policy.log"
         scope = 'GATE_SCOPE {"events":["candidate"],"end_week":2,"rules_sha256":"test"}'
         sample = 'GATE_WEEK {"week":1,"open":["candidate"]}'
-        seen = 'STATE {"id":"higher_priority"}'
+        seen = 'STATE {"id":"higher_priority","week":1}'
+        surface = 'SURF {"id":"higher_priority","text":"sample","week":1}'
         second = 'GATE_WEEK {"week":2,"open":[]}'
         def write(*lines):
             path.write_text("\n".join(lines) + "\n")
-        write(scope, sample, seen, second, "RUN_DONE week=2")
+        write(scope, sample, seen, surface, second, "RUN_DONE week=2")
         opened, exposed, weeks = gate_observations(path, {"candidate"}, "test")
         assert opened["candidate"] == {1} and exposed == {"higher_priority"} and weeks == {1, 2}
-        write(scope, sample, "RUN_DONE week=2")
+        write(scope, sample, seen, surface, "RUN_DONE week=2")
         try:
             gate_observations(path, {"candidate"}, "test")
         except ValueError as error:
             assert "missing sampled weeks" in str(error)
         else:
             raise AssertionError("a missing week was counted as a closed condition")
+        write(seen, surface, "RUN_DONE week=96")
+        assert gate_observations(path, {"candidate"}, "test")[0] is None
+        rules = {"candidate": {"all": [week3]}}
+        assert measure_gates(rules, path.parent, False)["status"] == "no_gate_evidence"
+        exit_leak = "ERROR: 2 resources still in use at exit (run with --verbose for details)."
+        write(seen, surface, "FULL_GAME_RUNTIME_TRACE_RUN_OK profile=test ending=burnout terminal_week=159", exit_leak)
+        assert measure_gates(rules, path.parent, False)["status"] == "no_gate_evidence"
+        write(seen, surface, exit_leak, "RUN_DONE week=96")
+        assert measure_gates(rules, path.parent, False)["errors"]
+        write(seen, surface, "RUN_DONE week=96")
+        assert measure_gates(rules, path.parent, False, require_gates=True)["errors"]
+        digest = hashlib.sha256((ROOT / "content/meta/story_rules.json").read_bytes()).hexdigest()
+        fresh = path.with_name("fresh.log")
+        fresh.write_text("\n".join([scope.replace("test", digest), sample, seen, surface, second, "RUN_DONE week=2"]))
+        assert any("mixed" in error for error in measure_gates(rules, path.parent, False)["errors"])
+        fresh.unlink()
+        write(seen, surface)
+        assert measure_gates(rules, path.parent, False)["status"] == "invalid_input"
+
 
 
 def main() -> int:
@@ -610,10 +672,11 @@ def main() -> int:
     ap.add_argument("--runs", type=Path)
     ap.add_argument("--json", type=Path)
     ap.add_argument("--all-profiles", action="store_true", help="require the complete policy roster")
+    ap.add_argument("--require-gates", action="store_true", help="require weekly gate evidence even for a subset of profiles")
     ap.add_argument("--self-test", action="store_true", help="exercise contradictory, alternative and missing observations")
     args = ap.parse_args()
-    if args.all_profiles and not args.runs:
-        ap.error("--all-profiles requires --runs DIR")
+    if (args.require_gates or args.all_profiles) and not args.runs:
+        ap.error("--require-gates and --all-profiles require --runs DIR")
     if args.self_test:
         gate_self_test()
         print("GATE_REACHABILITY_SELF_TEST_OK")
@@ -636,13 +699,18 @@ def main() -> int:
         return 0
     if not any(args.runs.glob("*.log")):
         ap.error(f"no policy logs in {args.runs}")
-    result = run_check(ledger, args.runs, events)
+    try:
+        result = run_check(ledger, args.runs, events)
+    except (ValueError, KeyError, TypeError, AttributeError) as error:
+        ap.error(f"invalid scene evidence: {error}")
     if not result["scenes_seen"]:
         ap.error(f"policy logs contain no scene entries in {args.runs}")
-    gates = measure_gates(rules, args.runs, args.all_profiles)
+    gates = measure_gates(rules, args.runs, args.all_profiles, args.require_gates)
     result["gate_reachability"] = gates
     print("GATE_SCOPE_RESULT predicate=story_rules.logic.prerequisites "
-          f"rules={len(rules)} validated_runs={gates['validated_runs']}/{gates['total_runs']}")
+          f"status={gates['status']} rules={len(rules)} validated_runs={gates['validated_runs']}/{gates['total_runs']}")
+    if gates["status"] == "no_gate_evidence":
+        print("GATE_EVIDENCE_UNAVAILABLE legacy logs contain no weekly gate samples; quote and automatic audits retained")
     for error in gates["errors"]:
         print("GATE_INPUT_ERROR", error)
     for eid, row in gates["events"].items():
