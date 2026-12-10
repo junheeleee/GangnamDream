@@ -62,6 +62,7 @@ CORE_LOOP_V2_KEYS = {"requires_flags", "forbids_flags", "produces_all", "produce
 PREREQUISITE_GROUP_KEYS = {"all", "any"}
 PREREQUISITE_CLAUSE_KEYS = {"path", "op", "value"}
 PREREQUISITE_OPERATORS = {
+    "has", "lacks", "contains", "not_contains",
     "eq",
     "neq",
     "in",
@@ -72,6 +73,8 @@ PREREQUISITE_OPERATORS = {
     "falsy",
 }
 PREREQUISITE_STATIC_PATHS = {
+    "week", "month", "money", "assets", "holdings", "inventory", "housing",
+    "job", "health", "mental", "flags", "seen", "chose", "loans.bank", "loans.second",
     "turn",
     "player.job.id",
     "player.investment_skill",
@@ -79,7 +82,7 @@ PREREQUISITE_STATIC_PATHS = {
     "cast.sangchul.affinity",
     "player.job.tenure",
 }
-PREREQUISITE_DYNAMIC_PREFIXES = ("flags.",)
+PREREQUISITE_DYNAMIC_PREFIXES = ("flags.", "since.", "knows.")
 PRESENTATION_KEYS = {
     "channel",
     "state",
@@ -401,6 +404,7 @@ def validate_prerequisite_clause(
         errors.append(f"{owner}: path is required")
     elif (
         path not in PREREQUISITE_STATIC_PATHS
+        and not re.fullmatch(r"cast\.[a-z_]+\.(met|stage|affinity)", path)
         and not any(path.startswith(prefix) and len(path) > len(prefix)
                     for prefix in PREREQUISITE_DYNAMIC_PREFIXES)
     ):
@@ -812,6 +816,8 @@ def main() -> int:
         if isinstance(choice, dict)
         for flag in choice_flags(choice)
     }
+    producers = set()
+    required_knowledge = set()
     for event_id, rule in rules.items():
         owner = f"events.{event_id}"
         event = events.get(str(event_id))
@@ -821,9 +827,27 @@ def main() -> int:
         if not isinstance(rule, dict):
             errors.append(f"{owner}: rule must be an object")
             continue
-        unknown_rule_keys = set(rule) - {"logic", "presentation", "speech"}
+        unknown_rule_keys = set(rule) - {"logic", "presentation", "speech", "choices"}
         if unknown_rule_keys:
             errors.append(f"{owner}: unknown keys {sorted(unknown_rule_keys)}")
+
+        choices = rule.get("choices", {})
+        if not isinstance(choices, dict):
+            errors.append(f"{owner}.choices: must be keyed by authored choice index")
+        else:
+            for key, item in choices.items():
+                if not key.isdecimal() or str(int(key)) != key or int(key) >= len(event.get("choices", [])):
+                    errors.append(f"{owner}.choices: invalid authored index {key!r}")
+                facts = item.get("facts", {}) if isinstance(item, dict) else None
+                establishes = facts.get("establish") if isinstance(facts, dict) else None
+                if not isinstance(establishes, list) or not establishes:
+                    errors.append(f"{owner}.choices.{key}: missing facts.establish array")
+                    continue
+                for pair in establishes:
+                    if not isinstance(pair, dict) or not all(isinstance(pair.get(k), str) and pair[k].strip() for k in ("who", "fact")):
+                        errors.append(f"{owner}.choices.{key}: invalid knowledge producer")
+                    else:
+                        producers.add((pair["who"], pair["fact"]))
 
         logic = rule.get("logic")
         if logic is not None:
@@ -890,6 +914,8 @@ def main() -> int:
                                 errors.append(f"{group_owner}: must not be empty")
                             clause_count += len(clauses)
                             for index, clause in enumerate(clauses):
+                                if isinstance(clause, dict) and str(clause.get("path", "")).startswith("knows."):
+                                    required_knowledge.add((str(clause["path"])[6:], str(clause.get("value", ""))))
                                 validate_prerequisite_clause(
                                     clause,
                                     f"{group_owner}[{index}]",
@@ -1364,6 +1390,8 @@ def main() -> int:
             f"{len(unclassified_suspects)} > {suspect_ceiling} ({', '.join(unclassified_suspects)})"
         )
 
+    for who, fact in sorted(required_knowledge - producers):
+        errors.append(f"knows.{who}: no choice establishes {fact!r}")
     if errors:
         print(f"STORY_CONSISTENCY_AUDIT_FAIL errors={len(errors)}")
         for message in errors:

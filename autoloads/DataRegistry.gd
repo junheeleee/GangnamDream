@@ -511,15 +511,38 @@ func story_prerequisites_met(event_id: String, context: Dictionary) -> bool:
 func _story_clause_met(clause: Dictionary, context: Dictionary) -> bool:
 	var actual: Variant = _story_context_value(context, str(clause.get("path", "")))
 	var expected: Variant = clause.get("value")
-	match str(clause.get("op", "eq")):
+	if clause.get("any") is Array:
+		for sub in clause.any:
+			if sub is Dictionary and _story_clause_met(sub, context):
+				return true
+		return false
+	var op := str(clause.get("op", "eq"))
+	match op:
+		"has", "lacks":
+			var present := false
+			if actual is Dictionary:
+				present = actual.has(expected)
+				if present and clause.path == "flags":
+					present = _story_value_truthy(actual[expected])
+			elif actual is Array:
+				present = _story_array_has(actual, expected)
+			elif actual is String:
+				present = str(expected) in actual
+			return present if op == "has" else not present
+		"contains", "not_contains":
+			var values: Array = actual if actual is Array else [actual if actual != null else ""]
+			for item in values:
+				if str(expected) in str(item):
+					return op == "contains"
+			return op == "not_contains"
 		"eq":
 			return actual == expected
 		"neq":
 			return actual != expected
 		"in":
-			return expected is Array and (expected as Array).has(actual)
+			return expected is Array and _story_array_has(expected, actual)
 		"not_in":
-			return expected is Array and not (expected as Array).has(actual)
+			return expected is Array and not _story_array_has(expected, actual)
 		"gte":
 			return (actual is int or actual is float) \
 					and (expected is int or expected is float) \
@@ -533,6 +556,15 @@ func _story_clause_met(clause: Dictionary, context: Dictionary) -> bool:
 		"falsy":
 			return not _story_value_truthy(actual)
 	return false
+
+func _story_array_has(items: Array, value: Variant) -> bool:
+	# Godot JSON parses numbers as floats. Array.has treats 2 and 2.0 as different keys.
+	if value is int or value is float:
+		for item in items:
+			if (item is int or item is float) and item == value:
+				return true
+		return false
+	return items.has(value)
 
 func _story_value_truthy(value: Variant) -> bool:
 	match typeof(value):

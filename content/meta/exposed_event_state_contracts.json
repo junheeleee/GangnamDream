@@ -2528,7 +2528,7 @@
     },
     "arc_y5_general_pre_ending_summit_exact": {
       "scene_location": "realestate_office",
-      "visual_background": "realestate_office",
+      "visual_background": "realestate_office_night",
       "audio_ambience": "intentional_silence"
     },
     "arc_y5_general_final_record_seal": {
@@ -2548,7 +2548,7 @@
     },
     "arc_invest_guidance": {
       "scene_location": "realestate_office",
-      "visual_background": "realestate_office",
+      "visual_background": "realestate_office_night",
       "audio_ambience": "office"
     },
     "arc_job_first_rejection": {

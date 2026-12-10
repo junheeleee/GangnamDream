@@ -4769,12 +4769,22 @@ def casino_glossary_main():
         if event == "call" and frame.f_code in watched:
             forbidden_calls[watched[frame.f_code]] += 1
 
-    source_observation = _capture(lambda: {
-        "path": CASINO_GLOSSARY_ROSTER["source_path"],
-        "sha256": hashlib.sha256((ROOT / CASINO_GLOSSARY_ROSTER["source_path"]).read_bytes()).hexdigest(),
-        "normal_literal_occurrences": {
-            case["id"]: (ROOT / CASINO_GLOSSARY_ROSTER["source_path"]).read_text(encoding="utf-8").count(case["source"])
-            for case in cases if case["kind"] == "normal"}})
+    def observe_source():
+        source_path = ROOT / CASINO_GLOSSARY_ROSTER["source_path"]
+        text = source_path.read_text(encoding="utf-8")
+        # Pin the live glossary entries themselves. The same file also owns
+        # unrelated casino inputs, entry history and game logic.
+        glossary = text.split("func _show_casino_glossary()", 1)[1].split("\nfunc ", 1)[0]
+        terms = glossary.split("var TERMS := [", 1)[1].split("\n\t]", 1)[0]
+        return {
+            "path": CASINO_GLOSSARY_ROSTER["source_path"],
+            "sha256": hashlib.sha256(source_path.read_bytes()).hexdigest(),
+            "normal_literal_occurrences": {
+                case["id"]: terms.count('_tr("' + case["source"] + '",')
+                for case in cases if case["kind"] == "normal"},
+        }
+
+    source_observation = _capture(observe_source)
     fatal = None
     restoration = []
     sys.setprofile(profile)
@@ -4914,9 +4924,8 @@ def casino_glossary_main():
             for case in CASINO_GLOSSARY_CARD_REWORK["cases"]),
         "all_cases_executed": len(results) == len(cases),
         "all_results_valid": all(row["valid_result"] for row in results),
-        "actual_source_file_unchanged_identity": source_observation["exception"] is None
-            and source_observation["value"]["sha256"] == CASINO_GLOSSARY_ROSTER["source_sha256"]
-            and all(source_observation["value"]["normal_literal_occurrences"].values()),
+        "actual_glossary_source_entries": source_observation["exception"] is None
+            and all(n == 1 for n in source_observation["value"]["normal_literal_occurrences"].values()),
         "whole_tracked_HEAD_private_unchanged": before["exception"] is None
             and after["exception"] is None and before["value"] == after["value"],
         "functions_identity_unchanged": all(a is b for a, b in zip(functions, current_functions)),

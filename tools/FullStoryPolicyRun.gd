@@ -13,9 +13,44 @@ extends "res://tools/FullGameRuntimeTrace.gd"
 
 const POLICY_MONEY_UNIT := 100000.0
 
+const MEASURED_ACTIVITIES := [
+	"res://scenes/ArubaGame.gd",
+	"res://scenes/RaceTrack.gd",
+	"res://scenes/HoldemClub.gd",
+	"res://scenes/DaiSaiTable.gd",
+	"res://scenes/BaccaratTable.gd",
+	"res://scenes/RouletteTable.gd",
+	"res://scenes/BlackjackTable.gd",
+	"res://scenes/SlotMachineGame.gd",
+	"res://scenes/BigWheelGame.gd",
+	"res://scenes/ScalpingGame.gd",
+]
+
 var _policy_rng := RandomNumberGenerator.new()
 var _policy_seeded := false
 var _policy_pick_by_occurrence: Dictionary = {}
+
+
+var _measured_activity_instances := {}
+
+func _ready() -> void:
+	get_tree().node_added.connect(_on_activity_added)
+	await super._ready()
+
+func _on_activity_added(node: Node) -> void:
+	var script: Script = node.get_script()
+	if script == null or script.resource_path not in MEASURED_ACTIVITIES:
+		return
+	# Activities normally randomize in _ready(). Set their private generator after
+	# initialization and before the first visit, without changing the product.
+	node.ready.connect(_seed_ready_activity.bind(node), CONNECT_ONE_SHOT)
+
+func _seed_ready_activity(node: Node) -> void:
+	var path: String = node.get_script().resource_path
+	var occurrence := int(_measured_activity_instances.get(path, 0)) + 1
+	_measured_activity_instances[path] = occurrence
+	var rng: RandomNumberGenerator = node.get("_rng")
+	rng.seed = ("%d:%s:%d" % [int(_profile.seed), path, occurrence]).hash()
 
 
 func _market_snapshot() -> Dictionary:

@@ -117,10 +117,10 @@ PCK의 디렉터리·전 payload MD5·JSON·raster/audio import target과 ZIP의
 ## 현재 개발 소스 코퍼스 (공개 후보 아님)
 
 - KO/EN 사건: 각각 127파일 · 1841건, ID 일치
-- 패키지 사건: 1841건 · 현재 shipping 사건: 1764건 · author-only reference 원고: 77건
+- 패키지 사건: 1841건 · 현재 shipping 사건: 1767건 · author-only reference 원고: 74건
 - KO/EN 엔딩: 각각 35건
-- 활성 스토리 이미지: 335장 · source raster: 463장
-- 게임 pack 대상 raster: 455장 · ImageRegistry 외부 pack 대상: 120장
+- 활성 스토리 이미지: 347장 · source raster: 475장
+- 게임 pack 대상 raster: 467장 · ImageRegistry 외부 pack 대상: 120장
 - `.gdignore` source-only 상점 스크린샷: 8장 · 출처 원장 오디오: 156개
 - 사건 ID SHA-256: `58bcdfcd9e9d635a2a102d207366870133e7b73c6e4470074114f7b8b3d62474`
 - KO/EN 엔딩 본문 SHA-256: `54931ae703c6a0f139318c18e169d126e411958b950b88bb79e636e747e356d0`
@@ -133,11 +133,11 @@ PCK의 디렉터리·전 payload MD5·JSON·raster/audio import target과 ZIP의
 |---|---:|---|---|---|
 | 사행성·도박 | 143 / 42 | `d1d70edf1c79c3a5118ed5d1a81bd7e361841da70eca0bd159a8525805f851b1` | `852d359d0c46f7b71166f5e835634660bcbec976e66607f03d65aae804da3bf0` | strong, moderate |
 | 선정성·성적 내용 | 125 / 25 | `6c41177e2947aa046c1bf9dd021448592bd8a355f8af3ca55717745405862bf0` | `d6c1e9b5a39a3fc1c00fe37c9e60b1e4ebe54fd699728c1904039150cfb66d1e` | moderate, mild |
-| 폭력성 | 15 / 13 | `ee24e917905ad2edccae29a33e7f0c0dedf1814732a6ab6b73379d19e3778a86` | `b2269809aa004660f9885aab1c0198991efa8b655d2576b6c3796b87a636c751` | mild |
+| 폭력성 | 15 / 13 | `ee24e917905ad2edccae29a33e7f0c0dedf1814732a6ab6b73379d19e3778a86` | `0f63ddf016c1f53da2afe74eafb80c3a5a9dd0bb17b3cfcd15a86c05c73cc8fe` | mild |
 | 공포 | 130 / 46 | `986ee9168012285b4ca7e4e9a01ee74094ba36e3c949a91d97ede448d203090c` | `9c9f77982249eb8c4d6ad69b7b6e0811825484cb38a6ba8a619087738b502982` | moderate |
 | 언어 | 2 / 2 | `09cf036c8dac9dcefd776b9cf27b96efa7ed0ee396e74264bea545b480c8eca1` | `266be45cbf50123295ac1925a6aaa3820ecdcc8de721bde0e4104ecc111f5b00` | mild |
-| 범죄 | 74 / 41 | `7c435ee075a9716d6fda2b9ea26307224b2e7aedccbf003fdcd8743f62b7fd8d` | `ed0ec5d952f5f4d54a640a7e855f57ef444129b10046aea8a9422891f14dc5a8` | moderate, strong |
-| 음주·흡연·약물 | 81 / 38 | `67adea23f0055bb271aeca4ada1837bb4a2713f5c5a20f178cc7baadbd2819cb` | `3ed09314d22206ebc62d7debaf7659a5d9d1021bfd89687ab4016e474a9cd5eb` | moderate, mild |
+| 범죄 | 74 / 41 | `7c435ee075a9716d6fda2b9ea26307224b2e7aedccbf003fdcd8743f62b7fd8d` | `a305f92e6ffb37cf284824f644f34b16c6110eb797e753eed3db8f50120fe275` | moderate, strong |
+| 음주·흡연·약물 | 81 / 38 | `67adea23f0055bb271aeca4ada1837bb4a2713f5c5a20f178cc7baadbd2819cb` | `272184117e8ffa0c9476dd4aaa0fa5f0d8535eda4efdde6e8e3b6099e16486c0` | moderate, mild |
 | 생성형 AI | 기술 축 | — | — | disclosure_required, none |
 | 온라인 기능 | 기술 축 | — | — | none, external_link_only |
 

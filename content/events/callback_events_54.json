@@ -236,7 +236,7 @@
   {
     "id": "callback_overtime_boundary_echo",
     "title": "정시 퇴근을 택한 것",
-    "background": "office",
+    "background": "office_night",
     "portrait": "player_normal",
     "category": "jobs",
     "rarity": "uncommon",

@@ -131,7 +131,7 @@ DEFAULT_REQUIRED_LAYER_CONTRACTS = {
     },
     "arc_invest_guidance": {
         "scene_location": "realestate_office",
-        "visual_background": "realestate_office",
+        "visual_background": "realestate_office_night",
         "audio_ambience": "office",
     },
     "arc_job_first_rejection": {
@@ -629,10 +629,10 @@ def validate_contract(
             scene_location = str(layer_contract.get("scene_location", ""))
             visual_background = str(layer_contract.get("visual_background", ""))
             audio_ambience = str(layer_contract.get("audio_ambience", ""))
-            if background != scene_location:
+            if background != visual_background:
                 errors.append(
                     f"{event_id}: event background {background!r} != required "
-                    f"{scene_location!r}"
+                    f"{visual_background!r}"
                 )
             if str(presentation.get("scene_location", "")) != scene_location:
                 errors.append(

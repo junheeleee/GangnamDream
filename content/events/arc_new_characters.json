@@ -470,7 +470,7 @@
   {
     "id": "arc_y5_startup_after_goal_cofounder",
     "title": "외투를 다시 벗는 밤",
-    "background": "office",
+    "background": "office_night",
     "portrait": "player_tired",
     "category": "relationship",
     "rarity": "story",

@@ -105,7 +105,10 @@ func _drive_story(story: Node) -> void:
 		var balance: float = GameState.money
 		await _send_key(KEY_E)
 		var hub: Node = story._activities
-		if not is_instance_valid(hub) or not hub.buttons.has("dock") or not hub.buttons.dock.has_focus():
+		if not is_instance_valid(hub) or not hub.buttons.has("dock"):
+			_fail("warehouse contact is missing")
+			return
+		if hub.buttons.size() == 2 and (not is_instance_valid(hub.outing_page) or not hub.outing_page.get_node("dock_text").has_focus()):
 			_fail("the saved warehouse contact is missing on the third week")
 			return
 		await _send_key(KEY_ESCAPE)

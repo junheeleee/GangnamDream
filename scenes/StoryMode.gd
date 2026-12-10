@@ -1408,7 +1408,7 @@ func _refresh_activities_label() -> void:
 	if is_instance_valid(_activities_button):
 		var outing := _available_outing()
 		_activities_button.visible = not _appointment_in_progress() and (not outing.is_empty() or FREE_ACTIVITIES.has_available_venue())
-		var title := FREE_ACTIVITIES.menu_title() if outing.is_empty() else YEAR_ONE_CONTINUITY.line(outing)
+		var title := FREE_ACTIVITIES.menu_title(outing)
 		_activities_button.text = "%s  [%s]" % [title, ControllerHints.shoulder_r()]
 
 
@@ -10202,6 +10202,8 @@ func _show_choices():
 		return
 	var choices: Array = _current.get("choices", [])
 	if choices.is_empty():
+		if not _read_only_replay:
+			GameState.record_scene_fact(str(_current.id), -1)
 		# 선택지 없는 이벤트 → 바로 다음
 		_load_next_event()
 		return
