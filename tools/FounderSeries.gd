@@ -217,6 +217,9 @@ func _chain() -> bool:
 			return false
 		if not expr:
 			GameState.event_log.back()["offered_decision"] = eligible_decision
+			var lesson_chart := Flow.append_lesson_chart(id, idx)
+			if not lesson_chart.is_empty():
+				story._queue.push_front(lesson_chart)
 		story._pending_result_choice_index = idx
 		if not expr and Causal.is_owned_event(id):
 			if not GameState.record_chapter5_causal_choice(id, idx).get("ok"):
