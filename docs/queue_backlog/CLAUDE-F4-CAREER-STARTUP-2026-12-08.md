@@ -78,3 +78,5 @@ Claude가 원고·번역(§7)까지 마쳤다. 배선은 W195~W240의 5장 인�
 [~] F 레인 우선 수리 — `tools/ManualSaveCheck.gd`의 W207 불러오기에서 실제 밤 회의실 원화와 장소음을 대조한다.
 같은 밤 회의실의 선택·전환 확인은 `tools/Chapter5CausalRouteCheck.gd`와 `tools/ScreenshotQA.gd`에서 함께 고친다. D1 병행 재측정은 `docs/queue_archive/ORDER-838-D1-RUNS.md`에 남긴다.
 경제 모형 `tools/convergence_sim.py`도 실제 사건과 같은 첫 고객 조건을 읽게 한다.
+
+[~] 835 E5 · 창업 30억 측정. `tools/FounderSeries.gd`, `tools/run_founder_series.py`, `tools/run_founder_replay.py`, `tools/founder_offer_cohort.py`의 성공 판정이 생애 최고 순자산을 사용하고 있었다. 12월 8일 결정대로 결말 시점 순자산으로 집계하고 생애 최고는 별도 열에 둔다. 기존 1,516판의 원본은 보존한다.
