@@ -67,7 +67,7 @@
     "title": "Jaehyuk 的另一面",
     "description": "Choi Jaehyuk 意外帮了忙的那件事。\n此后，看 Jaehyuk 的眼光有了一点变化。\n今天，又碰到了 Jaehyuk。\n他还是让人不自在，但这次是他先点了点头。",
     "choices": [
-      {"text": "先开口打招呼", "result_text": "Jaehyuk 简短地应了一声。还是别扭。\n但现在知道了，那不是他的全部。\n不再只看一个人的一面。"},
+      {"text": "先开口打招呼", "result_text": "Jaehyuk 简短地应了一声。还是别扭。\n但现在知道了，那不是他的全部。"},
       {"text": "直接走过去", "result_text": "走了过去。\nJaehyuk 也走了过去。\n{name}没有回头看Jaehyuk的背影。"}
     ]
   },

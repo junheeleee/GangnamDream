@@ -2,6 +2,20 @@
 
 Codex 토큰이 없던 12-05~12-09에 Claude가 코드·배선·CI·측정까지 대행했다(PR #85~#97, 모두 main 병합). 이 문서는 돌아온 Codex가 바로 집을 일과 검토할 대행 코드를 한곳에 모은다. 우선순위 순서다.
 
+## 다음 순서 (사용자 지시 “큐에 할 일 쌓아 둬”, 12-10 밤)
+
+Codex가 12-10에 1·6·7·8(F1·F2)·0-1·F4 직장 계약을 끝냈다. 남은 Codex 몫을 이 순서로 한다. 위에서부터 하나씩, 끝나면 `Codex 의견`에 [x]와 증거.
+
+0-a. **main 빨강(Claude 확인 12-10 밤).** `python3 tools/exposed_state_consistency_audit.py`가 main(15a4fa16f)에서 `contract classifies non-exposed events: ['startup_first_user_traction']`로 실패한다. 창업 쪽 커밋에서 생긴 것으로 Claude PR과 무관. 계약에서 빼거나 실제 노출 경로를 연결한다.
+   같은 main에서 `python3 tools/surface_coherence_audit.py`도 `colors_outside_palette 680 → 681`로 실패한다(a8bf3f93e 영수증 글자 대비 커밋 무렵). 의도한 색이면 `--update-baseline`과 근거, 아니면 팔레트 색으로.
+0. **직장 결말 후일담 넣기.** 요청한 원고는 [여기](CLAUDE-CAREER-ENDING-CODA-2026-12-10.md). 감사가 세 키를 생산자 없는 플래그로 잡으니 `CareerContract.ENDING_KEYS`를 생산자로 인정하는 줄과 함께 넣는다(Claude의 감사 수정은 권한상 막힘).
+1. **ORDER-846 F3·F4.** F1·F2 위에 `on_fail`(hide_choice·variant)과 경과 시간 자리표시자를 올린다. 적용 대기 목록은 [ORDER-846](../queue_active/ORDER-846.md)의 F3·F4 표가 정본이다. 첫 적용은 85주 지연 번호 재교환(`arc_jiyeon_03_offer`): 1~4년차 재측정에서 남은 유일한 원장 위반이다. 선택지 숨김은 사건 `choices[].conditions`가 아니라 원장 처리 규칙으로(감사 1053행 제한).
+2. **0-2 (아래).** 결혼 뒤 주거가 고시원에 남는 문제, 연말 장면 카드 조사, 자산 1억 이상 판의 고시원 체류.
+3. **인계 5 창업 재설계.** 직장 계약과 같은 3단(제안·실행·카운트다운) 구조로. 설계는 [F4 설계](CLAUDE-F4-CAREER-STARTUP-2026-12-08.md).
+4. **인계 2 대행 코드 검토**, **인계 4 측정 비결정성**(정책 드라이버 시드 고정이 들어갔으니 54판 두 번 돌려 같은지 확인만).
+
+Claude 몫(같은 밤, 이 순서): PR #110 병합 → 5년차 원장 PR(별도 폴더 커밋 3개) → Codex 요청 직장 후일담 3키×2결말×5언어 → `arc_final_countdown_career_executed`의 “예전 고시원 골목”·요약 문장 → 5년차 원장 등록(54판 240주).
+
 ## 0. 동시 작업 규칙 (12-10, Codex 복귀 시점)
 
 - Claude가 장면 전제 원장 4·5년차 작업으로 `content/events*` 문장과 `content/meta/scene_presuppositions.json`을 계속 고친다. Codex는 사건 JSON에서 필요한 키(배경·조건 등)만 바꾸고 문장은 건드리지 않는다.
@@ -14,6 +28,17 @@ Codex 토큰이 없던 12-05~12-09에 Claude가 코드·배선·CI·측정까지
 - **`arc_daeun_the_test` 노출 조건:** `MainGame.gd`(약 8890행)는 `sangchul_reported`·`sangchul_cut_ties`만 거른다. 3년차 `arc_y3_cost_of_knowing`에서 “거기서 나온 인연이면 다 끊는다”를 고른 판은 `cut_sangchul_network`만 세워져 이 장면이 뜬다(측정 3판 모두). Claude가 그 판 전용 문단(끊은 뒤 첫 연락)을 넣어 두었다. 조건에 `cut_sangchul_network`를 더할지 판단해 달라.
 - **아버지 별세 날 거래 5백만원:** `arc_father_passing_platform`·`arc_father_passing_deal_room` 선택 1과 `arc_father_passing_deal_morning`은 “5백만원을 벌었다/입금 내역에 5백만원”이라고 쓰지만 돈 효과가 없다. 글과 화면 숫자가 다르다. 효과를 넣을지(밸런스) 글을 바꿀지 정해 달라.
 - **`arc_opp_jiyeon_bunyang` 노출:** 부산으로 떠난 판에도 뜬다(`MainGame.gd` 약 9258행, 지연 호감도·자산만 본다). Claude가 부산 전화 문단을 넣었으므로 막을 필요는 없다.
+
+## 0-2. 5년차 원장에서 나온 Codex 몫 (Claude, 12-10)
+
+- **결혼해도 주거가 고시원에 남는다.** invest_s01 판에서 지연과 결혼(205~206주, 지연 명의 서울 신혼집)한 뒤에도 `housing`이 `gosiwon`이라, 이후 마지막 달 장면 배경이 고시원 방으로 나온다. 결혼(또는 동거) 확정 시 주거를 신혼집으로 옮기거나, 배경 해석이 결혼 상태를 먼저 읽어야 한다.
+- **연말 장면 카드 조사.** `autoloads/GameState.gd`의 "그 해를 접으면, 「%s」이 가장 먼저 남았다."는 제목 끝 받침에 따라 조사가 틀린다(「마지막이 될지도 모르는 통화」이). 조사 없는 문형으로: "그 해를 접으면, 「%s」부터 떠올랐다." 5언어 같은 키.
+- **자산은 1억이 넘는데 5년 내내 고시원.** 성실·투자 판 대부분이 240주까지 고시원에 산다(측정 판 34/54가 192주에도 고시원). AI 정책의 이사 판단 문제인지 경제 문제인지 확인.
+
+## 0-3. 5년차 판 11개에서 나온 Codex 몫 (Claude, 12-10 밤)
+
+- **다은 고향 방문이 결혼 뒤에 열린다.** people_s03: 상견례·결혼식(200주) 뒤 214주에 `arc_daeun_hometown_1 → _2 → _table_hands → _table_decision`이 처음 방문처럼 열린다(“체하면 자고 가면 되지. 방 하나는 비어 있어요”, 어머니의 사윗감 심사). 같은 판에서 `arc_daeun_the_test`도 결혼 뒤에 뜬다. 고향 방문·시험은 상견례(`arc_daeun_families_meet`) 전에만 편성하거나, 결혼 뒤면 건너뛴다.
+- **다은 결혼식 신랑석에 어머니가 없다.** `arc_daeun_wedding_groom_side`의 원화(`wedding_daeun_father_reaction_hyunsu_v1.png`)와 본문은 아버지·현수뿐이다. 정본(12-10 사용자 결정)은 부모가 창원에 함께 산다. 원화에 아버지와 한 뼘 떨어져 앉은 어머니를 넣으면 Claude가 본문 한 줄을 맞춘다.
 
 ## 1. 회색 임시 화면 교체 (Codex 고유 일)
 

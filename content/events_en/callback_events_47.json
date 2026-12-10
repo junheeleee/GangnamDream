@@ -167,7 +167,7 @@
   {
     "id": "callback_almost_messaged_daeun_echo",
     "title": "The Message I Didn't Send",
-    "description": "After letting Dae-un go, one night running into a trace of her, {name} wrote her a message, then deleted it without sending.\n\nThat unsent message comes back sometimes.\n\nToday they opened that chat window again.",
+    "description": "After letting Daeun go, one night running into a trace of her, {name} wrote her a message, then deleted it without sending.\n\nThat unsent message comes back sometimes.\n\nToday they opened that chat window again.",
     "choices": [
       {
         "text": "This time too — don't send. It's the past",
@@ -182,7 +182,7 @@
   {
     "id": "callback_lingered_for_daeun_echo",
     "title": "Standing in That Spot",
-    "description": "After letting Dae-un go, one night running into a trace of her, {name} stood still in that spot for a while.\n\nThat moment of pausing comes back sometimes.\n\nPassing a similar place today, their feet stopped again.",
+    "description": "After letting Daeun go, one night running into a trace of her, {name} stood still in that spot for a while.\n\nThat moment of pausing comes back sometimes.\n\nPassing a similar place today, their feet stopped again.",
     "choices": [
       {
         "text": "Acknowledge the feeling — and walk again",

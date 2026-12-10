@@ -32,15 +32,15 @@
   {
     "id": "callback_daeun_daily_life_echo",
     "title": "Salty Again",
-    "description": "Dae-un came over again.\n\nOpened the fridge, said 'no eggs,' went out — came back with tofu.\n\n'Where are the eggs?'\n'I don't know. The tofu just ended up in my hand.' She laughed.\n\nThis had become the routine. Wrong ingredients and all.",
+    "description": "Daeun came over again.\n\nOpened the fridge, said 'no eggs,' went out — came back with tofu.\n\n'Where are the eggs?'\n'I don't know. The tofu just ended up in my hand.' She laughed.\n\nThis had become the routine. Wrong ingredients and all.",
     "choices": [
       {
         "text": "Cook together tonight — that's enough for today",
-        "result_text": "Salty again. Dae-un blamed {name}. {name} blamed Dae-un.\nBoth were lying. Both laughed.\n\nThe 3 billion won could wait until tomorrow."
+        "result_text": "Salty again. Daeun blamed {name}. {name} blamed Daeun.\nBoth were lying. Both laughed.\n\nThe 3 billion won could wait until tomorrow."
       },
       {
         "text": "After she's asleep — keep working",
-        "result_text": "The screen lit up the room. Dae-un's breathing was steady.\n\n{name} looked at charts, numbers, tomorrow's plan.\nWhether keeping her in this room was fair, he didn't know. He went on anyway."
+        "result_text": "The screen lit up the room. Daeun's breathing was steady.\n\n{name} looked at charts, numbers, tomorrow's plan.\nWhether keeping her in this room was fair, he didn't know. He went on anyway."
       }
     ]
   },
@@ -77,7 +77,7 @@
   {
     "id": "callback_daeun_let_drift_echo",
     "title": "She's Doing Fine",
-    "description": "Convenience store. Part-timer mentioned something offhand.\n\n'You know Dae-un? She used to work here. Said she's at a café now.'\n\n{name} paused.\n\n'Yeah. I know her.'\n\n'She's doing well, apparently.'",
+    "description": "Convenience store. Part-timer mentioned something offhand.\n\n'You know Daeun? She used to work here. Said she's at a café now.'\n\n{name} paused.\n\n'Yeah. I know her.'\n\n'She's doing well, apparently.'",
     "choices": [
       {
         "text": "Think about reaching out — later",

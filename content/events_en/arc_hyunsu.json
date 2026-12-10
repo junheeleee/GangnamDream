@@ -211,7 +211,7 @@
     "choices": [
       {
         "text": "\"I made it through because of you.\"",
-        "result_text": "\"What are you talking about, hyung, you did all of it.\"\n\nHe hadn't. It was because someone had held on beside him in that 2 AM kitchen that he didn't fold halfway. Enduring alone and enduring with someone in the next room are different things.\n\nHe never quite got the whole thing out. Only after hanging up did the unsaid part linger in the room, a long while."
+        "result_text": "\"What are you talking about, hyung, you did all of it.\"\n\nHe hadn't. It was because someone had held on beside him in that 2 AM kitchen that he didn't fold halfway.\n\nHe never quite got the whole thing out. After hanging up, {name} held on to the phone for a long while."
       },
       {
         "text": "Smile, say \"I'll have good news soon,\" and hang up",
@@ -230,7 +230,7 @@
     "choices": [
       {
         "text": "\"I made it through because of you.\"",
-        "result_text": "\"What are you talking about, hyung, you did all of it.\"\n\nHe hadn't. It was because someone had held on beside him in that 2 AM kitchen that he didn't fold halfway. Enduring alone and enduring with someone in the next room are different things.\n\nHe never quite got the whole thing out. Only after hanging up did the unsaid part linger in the room, a long while."
+        "result_text": "\"What are you talking about, hyung, you did all of it.\"\n\nHe hadn't. It was because someone had held on beside him in that 2 AM kitchen that he didn't fold halfway.\n\nHe never quite got the whole thing out. After hanging up, {name} held on to the phone for a long while."
       },
       {
         "text": "Smile, say \"I'll have good news soon,\" and hang up",

@@ -2,7 +2,7 @@
   {
     "id": "callback_daeun_knows_struggle_echo",
     "title": "같이 힘들고 싶어서요",
-    "background": "goshiwon_room",
+    "background": "park_bench_day",
     "portrait": "daeun_smile",
     "category": "story",
     "rarity": "uncommon",
@@ -14,7 +14,7 @@
     },
     "tags": ["callback", "daeun", "romance", "story"],
     "cooldown": 999,
-    "description": "또 힘든 날이었다.\n\n다은이 들어오더니 아무것도 묻지 않고 옆에 앉았다.\n\n\"오늘 어때요?\"\n\n그 말 한마디에, 처음으로 털어놓았던 날이 생각났다.\n\"솔직히 요즘 많이 힘들어요.\"",
+    "description": "또 힘든 날이었다.\n\n퇴근길 공원 벤치에 앉아 있는데, 다은이 와서 아무것도 묻지 않고 옆에 앉았다.\n\n\"오늘 어때요?\"\n\n그 말 한마디에, 처음으로 털어놓았던 날이 생각났다.\n\"솔직히 요즘 많이 힘들어요.\"",
     "choices": [
       {
         "text": "\"아직 힘들어. 근데 너 있으니까 괜찮아.\"",
@@ -227,7 +227,7 @@
   {
     "id": "callback_jiyeon_real_talk_echo",
     "title": "각자 찾아가는 중",
-    "background": "street",
+    "background": "current_housing",
     "portrait": "jiyeon_normal",
     "category": "story",
     "rarity": "uncommon",

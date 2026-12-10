@@ -109,7 +109,7 @@
   {
     "id": "callback_daeun_year3_stable_echo",
     "title": "같이 가는 거라던 것",
-    "background": "apartment",
+    "background": "current_housing",
     "portrait": "daeun_smile",
     "category": "relationship",
     "rarity": "uncommon",
@@ -140,7 +140,7 @@
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "혼자였다면 몇 번은 무너졌을 길이었다.\n\n곁에서 같이 걸어준 사람이 있어, {name}은 끝까지 갈 힘을 냈다."
+        "result_text": "{name}은 그날도 다은에게 오늘 하루를 짧게 보냈다. 답장에는 다은의 퇴근길 사진이 붙어 왔다."
       },
       {
         "text": "이 길의 끝을 함께 보고 싶다",
@@ -155,7 +155,7 @@
         },
         "flags": [],
         "follow_up_event": "",
-        "result_text": "도착이 가까워질수록, 함께 본 풍경이 더 선명해진다.\n\n{name}은 그 끝을 다은과 함께 보겠다는 마음으로 더 갔다."
+        "result_text": "{name}은 달력의 마지막 장을 넘겨 보다가, 다은에게 그달 주말에 시간이 되는지 물었다."
       }
     ]
   },
