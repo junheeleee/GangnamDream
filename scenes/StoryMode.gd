@@ -10202,6 +10202,8 @@ func _show_choices():
 		return
 	var choices: Array = _current.get("choices", [])
 	if choices.is_empty():
+		if not _read_only_replay:
+			GameState.record_scene_fact(str(_current.id), -1)
 		# 선택지 없는 이벤트 → 바로 다음
 		_load_next_event()
 		return

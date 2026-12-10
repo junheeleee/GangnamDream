@@ -2,6 +2,19 @@ extends "res://tools/FullStoryPolicyRun.gd"
 ## Consistency probe for tools/scene_presupposition_audit.py (2026-12-10). On every
 ## new story scene, print the live state the scene is entered with (STATE), every
 ## visible page (SURF) and the chosen option (CHOICE). Stops after the W48 year card.
+var _fact_checks: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(
+	"res://content/meta/scene_presuppositions.json")).events
+
+func _runtime_verdicts(id: String) -> Array:
+	var context := preload("res://systems/StoryFacts.gd").context(GameState.turn)
+	var results := []
+	for check in _fact_checks.get(id, {}).get("checks", []):
+		var clauses := []
+		for clause in check.require:
+			clauses.append(DataRegistry._story_clause_met(clause, context))
+		results.append(clauses)
+	return results
+
 var _last_scene_key := ""
 var _surf_seen := {}
 var _completed_card := false
@@ -42,6 +55,7 @@ func _drive_story(story: Node) -> void:
 				holdings[k] = GameState.portfolio[k]
 			print("STATE ", JSON.stringify({
 				"week": int(GameState.turn), "id": str(event.id),
+				"fact_verdicts": _runtime_verdicts(str(event.id)),
 				"money": GameState.money, "assets": GameState.get_total_asset_value(),
 				"housing": GameState.housing, "job": str(GameState.current_job.get("id", "")),
 				"job_title": str(GameState.current_job.get("title", GameState.current_job.get("name", ""))),
@@ -82,6 +96,7 @@ func _drive_main(main: Node) -> bool:
 			_completed_card = true
 	var year_one_done := _end_week == 48 and not is_instance_valid(reading) and _completed_card
 	if GameState.turn > _end_week or year_one_done:
+		print("FACT_BOOK ", JSON.stringify(GameState.story_facts))
 		print("Y1_DONE" if _end_week == 48 else "RUN_DONE week=%d" % _end_week)
 		get_tree().quit(0)
 		return true

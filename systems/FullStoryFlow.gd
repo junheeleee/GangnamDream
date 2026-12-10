@@ -449,6 +449,10 @@ static func close_result(
 	var turn_key := str(GameState.turn)
 	var reads: Dictionary = state["read_receipts"]
 	var turn_reads: Array = reads.get(turn_key, [])
+	# Expression previews are state-free. Remember their authored index only once the
+	# player leaves the result, alongside the existing read receipt.
+	if expression:
+		GameState.record_scene_fact(event_id, choice_index)
 	turn_reads.append(receipt.duplicate(true))
 	reads[turn_key] = turn_reads
 	(chain["closed_results"] as Array).append(receipt.duplicate(true))

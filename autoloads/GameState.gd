@@ -1154,6 +1154,9 @@ func note_contact(person_id: String) -> void:
 func get_run_year_index() -> int:
 	return clampi(floori(float(maxi(turn, 1) - 1) / 48.0) + 1, 1, 5)
 
+func record_scene_fact(event_id: String, authored_index: int) -> void:
+	STORY_FACTS.record(story_facts, event_id, authored_index, turn)
+
 func record_run_scene_seen(scene_id: String) -> bool:
 	if scene_id.is_empty():
 		return false
@@ -1373,6 +1376,8 @@ var inventory: Array = []
 var news_log: Array = []
 var event_log: Array = []
 var action_log: Array = []
+const STORY_FACTS = preload("res://systems/StoryFacts.gd")
+var story_facts: Dictionary = {}
 var flags: Dictionary = {}
 # 발견 레이어 — 단서/생각정리 (추리·분석의 재미)
 var clues: Array = []              # 획득한 단서 id 목록
@@ -1468,6 +1473,7 @@ func start_new_game(chosen_name: String = "김민준", chosen_background: String
 	event_log = []
 	action_log = []
 	flags = {}
+	story_facts = {}
 	deferred_events = []
 	events_seen = 0
 	random_event_counts = {}
@@ -2682,6 +2688,7 @@ func apply_choice(event, authored_choice) -> bool:
 	var choice_cash: float = money - cash_before_choice - float(event_entry.get("side_payment", 0)) - float(event_entry.get("family_medical_cash", 0))
 	if choice_cash != 0 and _full_story_run():
 		event_entry["choice_cash"] = choice_cash
+	record_scene_fact(id, receipt_choice_index)
 	event_log.append(event_entry)
 	var cash_event := str(event.get("id", ""))
 	if cash_event in [MONTH_CASH_RECALL.NOTE, MONTH_CASH_RECALL.HELP] and MONTH_CASH_RECALL.due_id(flags, turn) == cash_event:
@@ -5462,6 +5469,7 @@ func serialize():
 		"event_log": event_log,
 		"action_log": action_log,
 		"flags": flags,
+		"story_facts": story_facts,
 		"clues": clues,
 		"thoughts_done": thoughts_done,
 		"active_thought": active_thought,
@@ -5518,12 +5526,13 @@ func load_from_dict(data):
 		"moral_band_last", "tendency_evidence_version",
 	]
 	r3_property_settlement = R3_PROPERTY.from_save(data.get("r3_property_settlement", {}), data.get("turn"), data.get("event_log"))
+	story_facts = STORY_FACTS.from_save(data)
 	var allowed = serialize().keys()
 	for key in data:
 		if not allowed.has(key):
 			continue
 		var value = data[key]
-		if key == "r3_property_settlement":
+		if key in ["r3_property_settlement", "story_facts"]:
 			continue
 		if key == "tendency_evidence_version":
 			# Keep malformed direct migration input away from the typed property;

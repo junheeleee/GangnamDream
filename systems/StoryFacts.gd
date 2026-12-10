@@ -1,0 +1,62 @@
+extends RefCounted
+## Facts observed during one run. A missing week or choice in a legacy save stays unknown.
+
+static func from_save(data: Dictionary) -> Dictionary:
+	if data.get("story_facts") is Dictionary:
+		return data.story_facts.duplicate(true)
+	var scenes := {}
+	var flags: Variant = data.get("flags", {})
+	if flags is Dictionary:
+		for key in flags:
+			if key is String and key.ends_with("_seen") and flags[key]:
+				var id: String = key.trim_suffix("_seen")
+				if not DataRegistry.find_event(id).is_empty():
+					scenes[id] = {"first_week": null, "last_week": null, "count": 1, "choice": null}
+	return {} if scenes.is_empty() else {"scenes": scenes, "knows": {}}
+
+static func record(book: Dictionary, id: String, index: int, week: int) -> void:
+	if id.is_empty():
+		return
+	if not book.has("scenes"):
+		book.scenes = {}
+	if not book.has("knows"):
+		book.knows = {}
+	var row: Dictionary = book.scenes.get(id, {"first_week": week, "count": 0})
+	row.last_week = week
+	row.count = int(row.count) + 1
+	row.choice = index if index >= 0 else null
+	var choices: Array = row.get("choices", [])
+	if index >= 0 and index not in choices:
+		choices.append(index)
+	row.choices = choices
+	book.scenes[id] = row
+	var rules: Dictionary = DataRegistry.find_story_rule(id).get("choices", {})
+	var facts: Dictionary = rules.get(str(index), {}).get("facts", {})
+	for item in facts.get("establish", []):
+		var known: Dictionary = book.knows.get(item.who, {})
+		if not known.has(item.fact):
+			known[item.fact] = week
+		book.knows[item.who] = known
+
+static func context(at_turn: int, flags: Variant = null) -> Dictionary:
+	var job := GameState.current_job.duplicate()
+	job.tenure = GameState.job_tenure
+	var assets: float = GameState.get_total_asset_value()
+	var scenes: Dictionary = GameState.story_facts.get("scenes", {})
+	var chose := {}
+	var since := {}
+	for id in scenes:
+		var scene: Dictionary = scenes[id]
+		for index in scene.get("choices", [scene.get("choice")]):
+			if index != null:
+				chose["%s:%d" % [id, int(index)]] = true
+		since[id] = null if scene.get("first_week") == null else at_turn - int(scene.first_week)
+	return {
+		"turn": at_turn, "week": at_turn, "month": floori(float(at_turn - 1) / 4.0) % 12 + 1,
+		"money": GameState.money, "assets": assets, "loans": GameState.loans,
+		"holdings": GameState.portfolio, "inventory": GameState.inventory, "housing": GameState.housing,
+		"job": GameState.current_job.get("id", ""), "health": GameState.health, "mental": GameState.mental,
+		"player": {"job": job, "investment_skill": GameState.investment_skill, "total_asset_value": assets},
+		"cast": GameState.cast, "flags": GameState.flags if flags == null else flags,
+		"seen": scenes, "chose": chose, "since": since, "knows": GameState.story_facts.get("knows", {})
+	}

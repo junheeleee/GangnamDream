@@ -7690,28 +7690,12 @@ func _office_routine_available(f: Dictionary, at_turn: int = -1) -> bool:
 			and GameState.job_tenure >= 3 \
 			and not f.get("arc_office_routine_seen", false)
 
-func _story_rule_context(at_turn: int, f: Dictionary) -> Dictionary:
-	var job_context: Dictionary = GameState.current_job.duplicate(true)
-	job_context["tenure"] = GameState.job_tenure
-	return {
-		"turn": at_turn,
-		"player": {
-			"job": job_context,
-			"investment_skill": GameState.investment_skill,
-			"total_asset_value": GameState.get_total_asset_value(),
-		},
-		"cast": {
-			"sangchul": {"affinity": GameState.get_cast_affinity("sangchul")},
-		},
-		"flags": f,
-	}
-
 func _story_event_prerequisites_met(event_id: String, at_turn: int,
 		f: Dictionary) -> bool:
 	if DataRegistry.find_story_rule(event_id).is_empty():
 		return false
 	return DataRegistry.story_prerequisites_met(
-		event_id, _story_rule_context(at_turn, f))
+		event_id, preload("res://systems/StoryFacts.gd").context(at_turn, f))
 
 func _demo_narrative_bridge_choice(event_id: String) -> int:
 	var f := GameState.flags
