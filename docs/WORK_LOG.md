@@ -2,6 +2,8 @@
 
 ## 2026-12-10
 
+- Codex: [회색 장소 9곳·낮 일터 4곳·맥 후보](queue_active/ORDER-844.md#codex-의견-2026-12-10).
+
 - Claude: [장면 전제 원장 3년차](queue_backlog/CLAUDE-CONSISTENCY-LEDGER-2026-12-10.md#3년차-진행). 54판 144주 기록에 새로 나온 장면 108개를 모두 읽어 원장 323사건·전제 240개(54판 재측정 통과). 어긋남 약 25곳을 5언어로 고쳤다(재혁 검거 뒤 선택지 숨김·보석, 상철이 하지 않은 말 회상 2곳, 정체를 아는 판의 상철 조언 장면, 현수·지연 회수 시기, 말투). 상철 상환금 입금 계좌는 사용자 결정으로 아버지 계좌로 통일.
 - Claude: [장면 전제 원장 2년차 완료](queue_backlog/CLAUDE-CONSISTENCY-LEDGER-2026-12-10.md#2년차-진행). 54판 전부(96주)에 나온 2년차 장면 90개를 모두 읽어 원장 211사건·전제 176개. 2차분 어긋남 7곳을 5언어로 고쳤다(카지노 차, 고시원 주인 회수, 약 회수 경과, 첫 손절 문자, 첫 계좌 고시원, SNS, 지연 수리비 회수 `max_turn 30`). 남은 판 위반은 846 F3 대상 번호 재교환뿐.
 - Claude: [장면 전제 원장 1년차](queue_backlog/CLAUDE-CONSISTENCY-LEDGER-2026-12-10.md). 정책 54성향 W48 실제 판 기록(`tools/run_consistency_probe.py`)으로 1년차에 나온 장면 113개를 모두 읽고 전제 120개를 `content/meta/scene_presuppositions.json`에 적었다. 검사 `tools/scene_presupposition_audit.py`(정적은 CI, `--runs`는 판 대조). 찾은 어긋남 12곳(없는 알바, 말하지 않은 과거, 지연이 한 적 없는 말, 처음이 아닌 “처음 강남”, 계획표 주차 등)을 5언어로 고치고 번역 원장 재접수, 체험판 고정값에 되돌리기 목록(`tools/fixtures/consistency_y1_previous_fields.json`) 추가.
@@ -33,11 +35,6 @@
 - Claude: [2년차 영화 1단계](queue_backlog/CLAUDE-Y2-FILM-PLAN-2026-12-08.md). 보류 원고 7편을 켰다(상철 소개 확인 M14 → 두 번째 문 M20 → 선택별 청구 M21 3종, 문 없음 M20, 병실 주말 M23). 옛 월간 약속 대신 1년차 W45 문·2년차 선택 영수증으로 여는 `systems/YearTwoFilm.gd`를 만들었다. ‘유급 근무 확인 번호’처럼 이 판에서 생기지 않는 사실은 중립화했다. JA·ZH-CN·ZH-TW 원고와 접수 168건을 남기고, `YearTwoFilmCheck` 런타임 검사(MainGame W54 편성 포함)를 등록했다. 생명주기·등급·분량·감독 원장을 갱신했다. `arc_y2_daeun_relationship_fork`(활성 `arc_daeun_03_fork`와 중복)와 `arc_y2_casino_chosen_door`(M19 카지노와 겹침)는 켜지 않기로 판정했다.
 - Claude(Codex 토큰 소진 대행): main CI 빨강 5건 수리(PR #85). StoryMode 새 id 리터럴 11개를 연차 모듈 상수로 옮기고, W190 아버지 장면 배경 계약을 정렬했다. 2·4년차 돈 표시 호출을 번역 감사에 등록하고, 간격 재정의 2곳을 UIStyle로 옮겼다. 로컬에 Godot 4.6.2를 설치해 전체 감사를 병행했다.
 - Claude: [‘방 보러 가는 토요일’](queue_active/ORDER-845.md) `arc_y1_room_viewing`(5언어). 고시원 판이 원룸 자격(800만원)을 얻으면 W25~43 첫 빈 주에 열린다. 서명하면 새 선택 키 `housing_upgrade`로 기존 이사 함수를 호출하고, 퇴실·입주 장면이 이어진다. 거절은 유지된다. `RoomViewingCheck` 런타임 검사(제안·서명·거절·자격 없음·5언어)를 audit.sh에 등록했다. 접수 18건, 생명주기·등급·분량·감독 원장 갱신.
-
-- [첫해 일감·편의점](queue_archive/ORDER-841-FIRST-YEAR-AGENCY.md#일감과-편의점)
-- [2~4년 차 약속·주문과 협상](queue_archive/ORDER-841-YEARS-1-5-CONTINUITY.md)
-
-- [12.07.9 금요일 두 약속·증권 앱·카페와 납품 회고](queue_archive/ORDER-841-FIRST-YEAR-AGENCY.md#금요일의-두-약속과-증권-앱-첫-방문).
 
 ## 2026-12-07
 

@@ -394,7 +394,7 @@ func open(shift_context: Dictionary = {}) -> void:
 				else "Delivery Route Planning")
 			_start_delivery()
 		Mode.CARDS:
-			_set_scene_surface("res://assets/backgrounds/office_desk.png", "office")
+			_set_scene_surface("res://assets/backgrounds/office_day.png", "office")
 			_header_lbl.text = LocaleManager.ui("알바 근무", "Part-Time Shift")
 			_start_cards()
 

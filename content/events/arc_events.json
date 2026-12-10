@@ -484,7 +484,7 @@
   {
     "id": "arc_invest_guidance",
     "title": "종잣돈을 굴려라",
-    "background": "realestate_office",
+    "background": "realestate_office_night",
     "portrait": "sangchul_normal",
     "category": "story",
     "rarity": "story",
@@ -2121,7 +2121,7 @@
   {
     "id": "arc_y1_jaehyuk_open_door",
     "title": "술잔 다음의 일터",
-    "background": "office",
+    "background": "office_night",
     "portrait": "jaehyuk_friendly",
     "category": "story",
     "rarity": "story",
@@ -4750,7 +4750,7 @@
   {
     "id": "arc_y1_room_viewing",
     "title": "방 보러 가는 토요일",
-    "background": "placeholder_gray",
+    "background": "rental_viewing",
     "portrait": "player_normal",
     "category": "story",
     "rarity": "story",

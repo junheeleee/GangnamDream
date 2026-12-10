@@ -210,12 +210,12 @@ const ACTION_ILLUSTRATION_DATA := {
 	"money": ["res://assets/backgrounds/investment_phone.png", Rect2(0, 0, 1280, 800)],
 	"study": ["res://assets/backgrounds/library.png", Rect2(0, 0, 1280, 800)],
 	"rest": ["res://assets/backgrounds/goshiwon_room.png", Rect2(0, 0, 1280, 800)],
-	"resume": ["res://assets/backgrounds/office_desk.png", Rect2(0, 0, 1280, 800)],
+	"resume": ["res://assets/backgrounds/office_day.png", Rect2(0, 0, 1280, 800)],
 	"interview": ["res://assets/cg/demo/first_interview_v1.png", Rect2(0, 0, 1280, 800)],
 	"side_job": ["res://assets/backgrounds/aruba_delivery_street.png", Rect2(0, 0, 1280, 800)],
 	"saving": ["res://assets/backgrounds/convenience_store_night_v2.png", Rect2(0, 0, 1280, 800)],
 	"market": ["res://assets/backgrounds/trading_screen_night.png", Rect2(0, 0, 1280, 800)],
-	"startup": ["res://assets/backgrounds/investment_meeting.png", Rect2(0, 0, 1280, 800)],
+	"startup": ["res://assets/backgrounds/meeting_day.png", Rect2(0, 0, 1280, 800)],
 	"content": ["res://assets/backgrounds/pc_bang_interior.png", Rect2(0, 0, 1280, 800)],
 	"housing": ["res://assets/backgrounds/oneroom_apartment.png", Rect2(0, 0, 1280, 800)],
 	"reading": ["res://assets/backgrounds/library.png", Rect2(0, 0, 1280, 800)],
@@ -228,7 +228,7 @@ const ACTION_ILLUSTRATION_DATA := {
 	"date": ["res://assets/backgrounds/namsan_tower_view.png", Rect2(0, 0, 1280, 800)],
 	"racetrack": ["res://assets/backgrounds/racetrack_track_view.png", Rect2(0, 0, 1280, 800)],
 	"holdem": ["res://assets/backgrounds/holdem_club_interior.png", Rect2(0, 0, 1280, 800)],
-	"scalping": ["res://assets/backgrounds/scalping_trading_room.png", Rect2(0, 0, 1280, 800)],
+	"scalping": ["res://assets/backgrounds/scalping_room_day.png", Rect2(0, 0, 1280, 800)],
 	"casino_venue": ["res://assets/backgrounds/jeongseon_casino_entrance.png", Rect2(0, 0, 1280, 800)],
 }
 
@@ -240,7 +240,7 @@ const BG_PATHS = {
 	"gangnam":   "res://assets/backgrounds/gangnam_apartment.png",
 }
 const BG_DEFAULT        = "res://assets/backgrounds/seoul_rainy_street.png"
-const BG_OFFICE         = "res://assets/backgrounds/office_desk.png"
+const BG_OFFICE         = "res://assets/backgrounds/office_day.png"
 const BG_SUBWAY         = "res://assets/backgrounds/seoul_subway.png"
 const BG_CONVENIENCE    = "res://assets/backgrounds/convenience_store_night.png"
 const BG_CAFE           = "res://assets/backgrounds/cafe_seoul.png"
@@ -258,7 +258,7 @@ const BG_MILITARY       = "res://assets/backgrounds/military_training_ground.png
 const BG_TRADING        = "res://assets/backgrounds/trading_screen_night.png"
 const BG_RACETRACK      = "res://assets/backgrounds/racetrack_betting_hall.png"
 const BG_HOLDEM         = "res://assets/backgrounds/holdem_club_interior.png"
-const BG_SCALPING       = "res://assets/backgrounds/scalping_trading_room.png"
+const BG_SCALPING       = "res://assets/backgrounds/scalping_room_day.png"
 const BG_PC_BANG        = "res://assets/backgrounds/pc_bang_interior.png"
 const BG_GANGNAM_ST     = "res://assets/backgrounds/gangnam_station_exit.png"
 

@@ -4232,7 +4232,7 @@
   {
     "id": "arc_y5_startup_offer_c0",
     "title": "제안서 너머의 벨소리",
-    "background": "office",
+    "background": "office_night",
     "portrait": "player_tired",
     "category": "finance",
     "rarity": "story",
@@ -4290,7 +4290,7 @@
   {
     "id": "arc_y5_startup_boundary_cofounder",
     "title": "문 앞에 남은 사람들",
-    "background": "office",
+    "background": "office_night",
     "portrait": "player_tired",
     "category": "finance",
     "rarity": "story",

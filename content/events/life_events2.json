@@ -405,7 +405,7 @@
   {
     "id": "overtime_delivery_00",
     "title": "야근 배달",
-    "background": "office",
+    "background": "office_night",
     "portrait": "player_tired",
     "category": "health",
     "rarity": "common",
