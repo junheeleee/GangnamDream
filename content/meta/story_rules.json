@@ -677,15 +677,15 @@
       "mode": "explicit_move",
       "from_location": "current_housing",
       "to_location": "gukbap_restaurant_night",
-      "arrival_cue_ko": "토요일 저녁, 예전 고시원 골목의 국밥집에서 현수가 먼저 와 있었다.",
-      "arrival_cue_en": "On Saturday evening, Hyunsu was already waiting at a gukbap place in the alley by their old goshiwon."
+      "arrival_cue_ko": "토요일 저녁, 고시원 골목 끝 국밥집에서 현수가 먼저 와 있었다.",
+      "arrival_cue_en": "On Saturday evening, Hyunsu was already waiting at the gukbap place at the end of the goshiwon alley."
     },
     "hyunsu_reunion_memory->hyunsu_reunion_meet": {
       "mode": "explicit_move",
       "from_location": "current_housing",
       "to_location": "gukbap_restaurant_night",
-      "arrival_cue_ko": "토요일 저녁, 예전 고시원 골목의 국밥집에서 현수가 먼저 와 있었다.",
-      "arrival_cue_en": "On Saturday evening, Hyunsu was already waiting at a gukbap place in the alley by their old goshiwon."
+      "arrival_cue_ko": "토요일 저녁, 고시원 골목 끝 국밥집에서 현수가 먼저 와 있었다.",
+      "arrival_cue_en": "On Saturday evening, Hyunsu was already waiting at the gukbap place at the end of the goshiwon alley."
     },
     "arc_goshiwon_goodbye->arc_housing_new_life": {
       "mode": "explicit_move",
