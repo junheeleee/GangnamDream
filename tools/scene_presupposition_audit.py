@@ -15,15 +15,21 @@ live state. This tool has two modes:
       policy runs) and evaluate each check at the moment its quote was shown.
       Also runs automatic checks that need no ledger entry (repeat scenes,
       a dead father physically present, season words against the calendar).
+      Weekly GATE_WEEK snapshots separately measure authored event prerequisites
+      even for events the scheduler never displayed. --all-profiles requires the
+      full policy roster. A fully sampled zero and a proved contradiction fail;
+      zero in a partial window or a positive rate below 5% warn.
 
 The ledger is audit data only; the runtime never reads it.
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import sys
+import tempfile
 from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
@@ -117,6 +123,8 @@ def validate_clause(clause: Any, where: str, errors: list[str], known_facts=None
         fact = clause.get("value")
         if clause.get("op") in {"has", "lacks"} and (not isinstance(fact, str) or (who, fact) not in known_facts):
             errors.append(f"{where}: no authored producer for {who}.{fact}")
+    if clause.get("op") in ("in", "not_in") and not isinstance(clause.get("value"), list):
+        errors.append(f"{where}: membership choices must be a list")
     if clause.get("op") not in OPS:
         errors.append(f"{where}: unknown op {clause.get('op')!r}")
     if clause.get("op") not in {"truthy", "falsy"} and "value" not in clause:
@@ -156,8 +164,13 @@ def static_check(ledger: dict[str, Any], events: dict[str, dict[str, Any]]) -> l
             if not isinstance(req, list) or not req:
                 errors.append(f"{where}: require must be a non-empty list")
             else:
+                before = len(errors)
                 for j, clause in enumerate(req):
                     validate_clause(clause, f"{where}.require[{j}]", errors, known_facts)
+                if len(errors) == before:
+                    weeks, reasons = candidate_calendar({"all": req})
+                    if not weeks:
+                        errors.append(f"{where}: contradictory quote prerequisite: {', '.join(dict.fromkeys(reasons))}")
     return errors
 
 
@@ -352,14 +365,266 @@ def dedupe(rows: list[dict[str, Any]], keys: tuple[str, ...]) -> list[tuple[tupl
     return sorted(grouped.items(), key=lambda kv: -len(kv[1]))
 
 
+def gate_rules() -> dict[str, dict]:
+    doc = json.loads((ROOT / "content/meta/story_rules.json").read_text())
+    return {eid: event["logic"]["prerequisites"] for eid, event in doc["events"].items()
+            if event.get("logic", {}).get("prerequisites")}
+
+
+def alternative_branches(all_clauses: list, any_clauses: list) -> list[list[dict]]:
+    """One conjunction per alternative. A nested any cannot contradict its siblings."""
+    branches = [[]]
+    groups = list(all_clauses)
+    if any_clauses:
+        groups.append({"any": any_clauses})
+    for clause in groups:
+        alternatives = [[clause]]
+        # Expand the alternatives individually instead of treating all as mandatory.
+        if "any" in clause:
+            alternatives = [branch for sub in clause["any"] for branch in alternative_branches([sub], [])]
+        branches = [prior + option for prior in branches for option in alternatives]
+    return branches
+
+
+def scalar_test(value: Any, clause: dict) -> bool:
+    op = clause.get("op", "eq")
+    expected = clause.get("value")
+    if op == "eq":
+        return value == expected
+    if op == "neq":
+        return value != expected
+    if op in ("in", "not_in") and isinstance(expected, list):
+        return (value in expected) == (op == "in")
+    if op in ("gte", "lte"):
+        if type(value) not in (int, float) or type(expected) not in (int, float):
+            return False
+        return value >= expected if op == "gte" else value <= expected
+    if op in ("truthy", "falsy"):
+        return bool(value) == (op == "truthy")
+    return True  # No static deduction for other operand types.
+
+
+def possible_week(branch: list[dict], week: int) -> bool:
+    return all(scalar_test(month_of(week) if c["path"] == "month" else week, c) for c in branch
+               if c["path"] in ("week", "turn", "month"))
+
+
+def contradictory(branch: list[dict]) -> str:
+    by_path = defaultdict(list)
+    for clause in branch:
+        path, op = clause["path"], clause.get("op")
+        if path == "flags" and op in ("has", "lacks") and isinstance(clause.get("value"), str):
+            # The live evaluator treats membership in flags as a truthy stored flag.
+            path = "flags." + clause["value"]
+            clause = {"path": path, "op": "truthy" if op == "has" else "falsy"}
+        by_path[path].append(clause)
+    for path, clauses in by_path.items():
+        ops = {c.get("op", "eq") for c in clauses}
+        if {"truthy", "falsy"} <= ops:
+            return f"{path}: both truthy and falsy"
+        for positive, negative in [("has", "lacks"), ("contains", "not_contains")]:
+            required = [c["value"] for c in clauses if c.get("op") == positive]
+            if any(c["value"] in required for c in clauses if c.get("op") == negative):
+                return f"{path}: opposite {positive}/{negative} for the same value"
+        values = [c for c in clauses if c.get("op", "eq") in ("eq", "in")]
+        if values:
+            first = values[0]
+            candidates = first["value"] if first.get("op") == "in" else [first["value"]]
+            if not isinstance(candidates, list):
+                return f"{path}: in requires a list of literal values"
+            if not any(all(scalar_test(v, c) for c in clauses) for v in candidates):
+                return f"{path}: no compatible literal value"
+        lows = [c["value"] for c in clauses if c.get("op") == "gte" and type(c["value"]) in (int, float)]
+        highs = [c["value"] for c in clauses if c.get("op") == "lte" and type(c["value"]) in (int, float)]
+        if lows and highs:
+            lower, upper = max(lows), min(highs)
+            if lower > upper:
+                return f"{path}: incompatible lower and upper bounds"
+            if lower == upper and not all(scalar_test(lower, c) for c in clauses):
+                return f"{path}: the only value within bounds is excluded"
+    return ""
+
+
+def candidate_calendar(rule: dict) -> tuple[set[int], list[str]]:
+    weeks, reasons = set(), []
+    for branch in alternative_branches(rule.get("all", []), rule.get("any", [])):
+        reason = contradictory(branch)
+        if reason:
+            reasons.append(reason)
+            continue
+        calendar = {w for w in range(1, 241) if possible_week(branch, w)}
+        if not calendar:
+            reasons.append("no matching week in W1–240")
+        weeks.update(calendar)
+    return weeks, reasons
+
+
+def week_ranges(weeks: set[int]) -> list[list[int]]:
+    ranges = []
+    for week in sorted(weeks):
+        if ranges and week == ranges[-1][1] + 1:
+            ranges[-1][1] = week
+        else:
+            ranges.append([week, week])
+    return ranges
+
+
+def gate_observations(path: Path, ids: set[str], digest: str) -> tuple[dict, set, set]:
+    scope = None
+    opened, seen, sampled, done = defaultdict(set), set(), set(), set()
+    with path.open(encoding="utf-8") as stream:
+        for line in stream:
+            if line.startswith(("ERROR:", "SCRIPT ERROR:", "FULL_STORY_POLICY_WATCHDOG")):
+                raise ValueError(f"engine error: {line.strip()}")
+            if line.startswith("GATE_SCOPE "):
+                if scope is not None:
+                    raise ValueError("duplicate gate scope")
+                scope = json.loads(line[len("GATE_SCOPE "):])
+                if scope.get("rules_sha256") != digest or scope.get("events") != sorted(ids):
+                    raise ValueError("gate scope differs from current rules")
+            elif line.startswith("GATE_WEEK "):
+                sample = json.loads(line[len("GATE_WEEK "):])
+                week = sample["week"]
+                if not scope or not 1 <= week <= scope["end_week"] or not set(sample["open"]) <= ids:
+                    raise ValueError("invalid gate observation")
+                sampled.add(week)
+                for eid in sample["open"]:
+                    opened[eid].add(week)
+            elif line.startswith("STATE "):
+                seen.add(json.loads(line[6:])["id"])
+            elif line.strip() == "Y1_DONE":
+                done.add(48)
+            elif line.startswith("RUN_DONE week="):
+                done.add(int(line.split("=")[1]))
+    if not scope:
+        raise ValueError("no weekly gate observations; rerun ConsistencyProbe")
+    if done != {scope["end_week"]}:
+        raise ValueError("missing or mismatched completion marker")
+    missing = set(range(1, scope["end_week"] + 1)) - sampled
+    if missing:
+        raise ValueError(f"missing sampled weeks {week_ranges(missing)}")
+    return opened, seen, sampled
+
+
+def gate_status(observed_weeks: set[int], hits: int, complete: int, total: int) -> str:
+    if not observed_weeks:
+        return "outside_observation"
+    if hits == 0:
+        return "zero" if complete == total else "zero_in_sampled_window"
+    if hits * 100 < 5 * total:
+        return "under_5_percent"
+    return "observed_open"
+
+
+def measure_gates(rules: dict, runs_dir: Path, require_roster: bool) -> dict:
+    errors, runs = [], {}
+    ids = set(rules)
+    digest = hashlib.sha256((ROOT / "content/meta/story_rules.json").read_bytes()).hexdigest()
+    paths = sorted(runs_dir.glob("*.log"))
+    if require_roster:
+        roster = {p["id"] for p in json.loads((ROOT / "tools/full_story_policy_profiles.json").read_text())["profiles"]}
+        actual = {p.stem for p in paths}
+        if actual != roster:
+            errors.append(f"roster mismatch: missing={sorted(roster - actual)} extra={sorted(actual - roster)}")
+    for path in paths:
+        try:
+            runs[path.stem] = gate_observations(path, ids, digest)
+        except (ValueError, KeyError, TypeError) as error:
+            errors.append(f"{path.stem}: {error}")
+    rows = {}
+    for eid, rule in rules.items():
+        calendar, _ = candidate_calendar(rule)
+        opened, seen, observed = {}, [], set()
+        observed_runs = full_window_runs = 0
+        for name, (gates, events, weeks) in runs.items():
+            samples = weeks & calendar
+            observed |= samples
+            observed_runs += bool(samples)
+            full_window_runs += samples == calendar
+            if eid in events:
+                seen.append(name)
+            if gates.get(eid, set()) - calendar:
+                errors.append(f"{name}/{eid}: live gate outside calculated calendar")
+            if gates.get(eid):
+                opened[name] = week_ranges(gates[eid])
+        # A zero sample outside the recorded calendar cannot demonstrate a locked condition.
+        status = gate_status(observed, len(opened), full_window_runs, len(paths))
+        rows[eid] = {"candidate_weeks": week_ranges(calendar), "observed_weeks": week_ranges(observed),
+                     "unsampled_weeks": week_ranges(calendar - observed), "status": status,
+                     "observed_runs": observed_runs, "full_window_runs": full_window_runs,
+                     "opened_runs": len(opened) if observed else None, "entered_runs": len(seen),
+                     "open_weeks_by_run": opened, "entered_profiles": seen}
+    all_weeks = {w for _, _, weeks in runs.values() for w in weeks}
+    return {"predicate": "story_rules.events.*.logic.prerequisites", "rules_sha256": digest,
+            "sample_points": ["turn_advanced", "main_drive", "story_entry"],
+            "observed_weeks": week_ranges(all_weeks), "total_runs": len(paths),
+            "validated_runs": len(runs), "events": rows, "errors": errors}
+
+
+def gate_self_test() -> None:
+    def clause(path, op, value):
+        return {"path": path, "op": op, "value": value}
+
+    high = clause("money", "gte", 100)
+    low = clause("money", "lte", 99)
+    yes = clause("flags", "has", "contact")
+    no = clause("flags", "lacks", "contact")
+    jan = clause("month", "eq", 1)
+    week5 = clause("turn", "eq", 5)
+    week3 = clause("week", "eq", 3)
+    assert not candidate_calendar({"all": [high, low]})[0]
+    assert not candidate_calendar({"all": [high, clause("money", "lte", 100), clause("money", "neq", 100)]})[0]
+    assert not candidate_calendar({"all": [yes, no]})[0]
+    assert not candidate_calendar({"all": [yes, clause("flags.contact", "eq", False)]})[0]
+    assert not candidate_calendar({"all": [jan, week5]})[0]
+    assert candidate_calendar({"all": [high, week3], "any": [low, yes]})[0] == {3}
+    assert candidate_calendar({"all": [jan, {"any": [week5, week3]}]})[0] == {3}
+    assert gate_status({37}, 0, 54, 54) == "zero"
+    assert gate_status({37}, 2, 54, 54) == "under_5_percent"
+    assert gate_status({37}, 1, 20, 20) == "observed_open"  # Exactly 5%.
+    assert gate_status({37}, 0, 0, 54) == "zero_in_sampled_window"
+    assert gate_status(set(), 0, 0, 54) == "outside_observation"
+    # A scene that loses scheduler priority still has a measured, open gate.
+    with tempfile.TemporaryDirectory() as directory:
+        path = Path(directory) / "policy.log"
+        scope = 'GATE_SCOPE {"events":["candidate"],"end_week":2,"rules_sha256":"test"}'
+        sample = 'GATE_WEEK {"week":1,"open":["candidate"]}'
+        seen = 'STATE {"id":"higher_priority"}'
+        second = 'GATE_WEEK {"week":2,"open":[]}'
+        def write(*lines):
+            path.write_text("\n".join(lines) + "\n")
+        write(scope, sample, seen, second, "RUN_DONE week=2")
+        opened, exposed, weeks = gate_observations(path, {"candidate"}, "test")
+        assert opened["candidate"] == {1} and exposed == {"higher_priority"} and weeks == {1, 2}
+        write(scope, sample, "RUN_DONE week=2")
+        try:
+            gate_observations(path, {"candidate"}, "test")
+        except ValueError as error:
+            assert "missing sampled weeks" in str(error)
+        else:
+            raise AssertionError("a missing week was counted as a closed condition")
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", type=Path)
     ap.add_argument("--json", type=Path)
+    ap.add_argument("--all-profiles", action="store_true", help="require the complete policy roster")
+    ap.add_argument("--self-test", action="store_true", help="exercise contradictory, alternative and missing observations")
     args = ap.parse_args()
+    if args.all_profiles and not args.runs:
+        ap.error("--all-profiles requires --runs DIR")
+    if args.self_test:
+        gate_self_test()
+        print("GATE_REACHABILITY_SELF_TEST_OK")
     ledger = json.loads(LEDGER.read_text(encoding="utf-8"))
     events = load_events()
     errors = static_check(ledger, events)
+    rules = gate_rules()
+    for eid, rule in rules.items():
+        weeks, reasons = candidate_calendar(rule)
+        if not weeks:
+            errors.append(f"{eid}: contradictory event prerequisite: {', '.join(dict.fromkeys(reasons))}")
     if errors:
         for e in errors:
             print("ERROR", e)
@@ -374,6 +639,19 @@ def main() -> int:
     result = run_check(ledger, args.runs, events)
     if not result["scenes_seen"]:
         ap.error(f"policy logs contain no scene entries in {args.runs}")
+    gates = measure_gates(rules, args.runs, args.all_profiles)
+    result["gate_reachability"] = gates
+    print("GATE_SCOPE_RESULT predicate=story_rules.logic.prerequisites "
+          f"rules={len(rules)} validated_runs={gates['validated_runs']}/{gates['total_runs']}")
+    for error in gates["errors"]:
+        print("GATE_INPUT_ERROR", error)
+    for eid, row in gates["events"].items():
+        count = "unobserved" if row["opened_runs"] is None else f"{row['opened_runs']}/{gates['total_runs']}"
+        level = {"zero": "ERROR", "zero_in_sampled_window": "WARN", "under_5_percent": "WARN"}.get(row["status"], "INFO")
+        print(f"GATE {eid} level={level} status={row['status']} open={count} "
+              f"entered={row['entered_runs']} candidate={row['candidate_weeks']} "
+              f"sampled={row['observed_weeks']} observed_runs={row['observed_runs']} "
+              f"full_window_runs={row['full_window_runs']}")
     if args.json:
         args.json.write_text(json.dumps(result, ensure_ascii=False, indent=1), encoding="utf-8")
     for key, runs in dedupe(result["violations"], ("event", "kind", "quote", "failed")):
@@ -383,7 +661,8 @@ def main() -> int:
     print(f"SCENE_PRESUPPOSITION_RUNS events={len(ledger['events'])} checks={n_checks} "
           f"fired={result['fired']} scenes_seen={result['scenes_seen']} "
           f"unreviewed={len(result['unreviewed'])} violations={len(result['violations'])} auto={len(result['auto'])}")
-    return 1 if result["violations"] else 0
+    return int(bool(result["violations"] or gates["errors"] or any(
+        row["status"] == "zero" for row in gates["events"].values())))
 
 
 if __name__ == "__main__":

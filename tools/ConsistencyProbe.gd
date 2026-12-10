@@ -21,6 +21,41 @@ var _completed_card := false
 ## CONSISTENCY_END_WEEK (default 48): last week to play before quitting.
 var _end_week := maxi(48, int(OS.get_environment("CONSISTENCY_END_WEEK")) if OS.get_environment("CONSISTENCY_END_WEEK") != "" else 48)
 
+# Read the authored gate itself even when a higher-priority scene wins the week.
+# A true verdict establishes the prerequisite, not scheduling or scene exposure.
+var _prerequisite_ids: Array[String] = []
+var _last_gate_week := -1
+var _last_open_ids: Array[String] = []
+
+
+func _ready() -> void:
+	for id in DataRegistry.story_rules_by_event:
+		var logic: Dictionary = DataRegistry.find_story_rule(id).get("logic", {})
+		if not logic.get("prerequisites", {}).is_empty():
+			_prerequisite_ids.append(str(id))
+	_prerequisite_ids.sort()
+	print("GATE_SCOPE ", JSON.stringify({
+		"events": _prerequisite_ids, "end_week": _end_week,
+		"rules_sha256": FileAccess.get_sha256("res://content/meta/story_rules.json")}))
+	GameState.turn_advanced.connect(_sample_prerequisites)
+	await super._ready()
+
+
+func _sample_prerequisites(week: int) -> void:
+	if week < 1 or week > _end_week:
+		return
+	var context := preload("res://systems/StoryFacts.gd").context(week)
+	var open_ids: Array[String] = []
+	for id in _prerequisite_ids:
+		if DataRegistry.story_prerequisites_met(id, context):
+			open_ids.append(id)
+	if week == _last_gate_week and open_ids == _last_open_ids:
+		return
+	_last_gate_week = week
+	_last_open_ids = open_ids
+	print("GATE_WEEK ", JSON.stringify({"week": week, "open": open_ids}))
+
+
 func _cast_snapshot() -> Dictionary:
 	var out := {}
 	for k in GameState.cast.keys():
@@ -50,6 +85,7 @@ func _drive_story(story: Node) -> void:
 		var key := "%d:%s#%d" % [story.get_instance_id(), str(event.id), int(story._dialogue_log_event_serial)]
 		if key != _last_scene_key:
 			_last_scene_key = key
+			_sample_prerequisites(GameState.turn)
 			var holdings := {}
 			for k in GameState.portfolio.keys():
 				holdings[k] = GameState.portfolio[k]
@@ -85,6 +121,7 @@ func _drive_story(story: Node) -> void:
 	await super._drive_story(story)
 
 func _drive_main(main: Node) -> bool:
+	_sample_prerequisites(GameState.turn)
 	var reading := main.get_node_or_null("YearOneReading")
 	if is_instance_valid(reading) and not reading.advance.disabled:
 		var id := "year_one_end" if reading.has_meta("year_close") else "breather_m%02d" % int(reading.get_meta("breather_month", 0))
@@ -97,6 +134,7 @@ func _drive_main(main: Node) -> bool:
 	var year_one_done := _end_week == 48 and not is_instance_valid(reading) and _completed_card
 	if GameState.turn > _end_week or year_one_done:
 		print("FACT_BOOK ", JSON.stringify(GameState.story_facts))
+		await preload("res://tools/AudioMixClock.gd").stop_and_drain(get_tree())
 		print("Y1_DONE" if _end_week == 48 else "RUN_DONE week=%d" % _end_week)
 		get_tree().quit(0)
 		return true
