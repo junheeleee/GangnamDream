@@ -17,7 +17,7 @@
   {
     "id": "callback_daeun_asked_finally_echo",
     "title": "Asking Where We're Going",
-    "description": "When things were uncertain, {name} asked Dae-un first, 'Where are we going with this?'\n\nThat courageous question comes back sometimes.\n\nToday they think about the two of them's future again.",
+    "description": "When things were uncertain, {name} asked Daeun first, 'Where are we going with this?'\n\nThat courageous question comes back sometimes.\n\nToday they think about the two of them's future again.",
     "choices": [
       {
         "text": "Asking then — set our direction",
@@ -32,15 +32,15 @@
   {
     "id": "callback_daeun_year3_stable_echo",
     "title": "We're Going Together, We Said",
-    "description": "A few years in, {name} and Dae-un steadied each other — 'we're going together.'\n\nThat promise of companionship comes back sometimes.\n\nToday is the end of another day endured together.",
+    "description": "A few years in, {name} and Daeun steadied each other — 'we're going together.'\n\nThat promise of companionship comes back sometimes.\n\nToday is the end of another day endured together.",
     "choices": [
       {
         "text": "Because we're together, I could come this far",
-        "result_text": "Alone, it was a road that would have broken him several times.\n\nWith someone walking beside, {name} found the strength to go all the way."
+        "result_text": "That day too, {name} sent Daeun a short note about his day. Her reply came with a photo from her commute home."
       },
       {
         "text": "I want to see the end of this road together",
-        "result_text": "The closer the arrival, the clearer the scenery seen together.\n\n{name} went further wanting to see that end with Dae-un."
+        "result_text": "{name} flipped to the last page of the calendar, then asked Daeun if she had time on a weekend that month."
       }
     ]
   },

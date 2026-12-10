@@ -3821,6 +3821,16 @@
         "portrait_role": "remote"
       }
     },
+    "callback_jiyeon_real_talk_echo": {
+      "presentation": {
+        "channel": "message",
+        "state": "received",
+        "scene_location": "current_housing",
+        "remote_actor": "jiyeon",
+        "remote_location": "off_scene",
+        "portrait_role": "none"
+      }
+    },
     "arc_jiyeon_year5_return": {
       "presentation": {
         "channel": "message",

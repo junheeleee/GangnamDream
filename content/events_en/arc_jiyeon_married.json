@@ -47,7 +47,7 @@
       },
       {
         "text": "\"I can't do that. I want to do it within my means.\"",
-        "result_text": "His father-in-law's face hardened. Jiyeon looked at {name} without a word.\n\n\"You're the one I'm marrying, oppa.\" She paused, then added one more thing. \"But let's not stop here.\"\n\nIt was neither comfort nor a vow, but a promise in Jiyeon's own language. {name} stood at his own height. Only — the distance between her world and his became visible for the first time that day."
+        "result_text": "His father-in-law's face hardened. Jiyeon looked at {name} without a word.\n\n\"You're the one I'm marrying, oppa.\" She paused, then added one more thing. \"But let's not stop here.\"\n\n{name} stood at his own height."
       }
     ]
   },
@@ -104,7 +104,7 @@
       },
       {
         "text": "\"This is me. I can't change it. ...I'm sorry.\" (Let her go)",
-        "result_text": "Jiyeon looked at him for a long time. She didn't get angry. She wasn't the type.\n\n\"...I know. You're a good person, oppa. You're just not from my world.\"\n\nShe went back to her world. To a life that suited it, with someone who suited it.\n\n{name} never reached Gangnam, and lost her too. But the face in the mirror was still his.\nSmall and whole, and traded for nothing."
+        "result_text": "Jiyeon looked at him for a long time. She didn't get angry. She wasn't the type.\n\n\"...I know. You're a good person, oppa. You're just not from my world.\"\n\nShe went back to her world.\n\nThat night, back in a room he returned to alone, {name} sat a long while without turning on the light."
       },
       {
         "text": "(Take out the phone — her first text, never deleted.)",

@@ -407,7 +407,7 @@
     "portrait": "player_cold_snap",
     "background": "gangnam_night",
     "year_scene_year": 5,
-    "description": "달력의 끝이 보였다. 결말은 아직 오지 않았지만, 마지막 해의 모양은 이미 생겨 있었다.\n\n{name}은 가장 오래 남을 장면 하나를 골랐다. 엔딩이 아니라, 그곳까지 온 사람을 기억하기 위해.",
+    "description": "달력의 끝이 보였다. {name}은 올해 있었던 장면들을 하나씩 떠올렸다.\n\n그중 하나에서 생각이 오래 멈췄다.",
     "choices": [{"text": "기록할 장면을 고른다", "effects": {}, "year_scene": {"year": 5, "scene_id": ""}, "result_text": "마지막 해의 한 장면을 남겼다."}]
   },
   {
