@@ -64,6 +64,9 @@ def build(args):
     args.work.mkdir(parents=True)
     stage = args.work / "project"
     stage_project(stage, source, version)
+    if args.public_year_one:
+        from public_year_one_package import project
+        project(stage)
     packages = args.work / "packages"
     packages.mkdir()
     executable = str(args.godot.resolve())
@@ -97,11 +100,17 @@ def build(args):
             with zipfile.ZipFile(package, "x", compression=zipfile.ZIP_DEFLATED, compresslevel=3) as bundle:
                 for file in sorted(files.iterdir()):
                     bundle.write(file, file.name)
-        checked = pck_inventory(pack, stage)
+        if args.public_year_one:
+            from public_year_one_package import verify
+            checked = verify(pack, stage)
+        else:
+            checked = pck_inventory(pack, stage)
         artifacts[platform] = {"file": package.name, "bytes": package.stat().st_size,
                                "sha256": digest(package), "pck_sha256": digest(pack), "pck_entries": checked["entries"]}
     manifest = {"version": version, "source_commit": source, "feature": "year_one_demo",
                 "save_scope": NAMESPACE, "last_playable_week": 48, "packages": artifacts}
+    if args.public_year_one:
+        manifest["distribution"] = "public-year-one"
     (packages / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
     (packages / "SHA256SUMS.txt").write_text("".join(f'{v["sha256"]}  {v["file"]}\n' for v in artifacts.values()))
     args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -115,4 +124,5 @@ if __name__ == "__main__":
     parser.add_argument("--version", required=True)
     parser.add_argument("--work", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--public-year-one", action="store_true", help="export the reviewed public W1–W48 content scope")
     build(parser.parse_args())
