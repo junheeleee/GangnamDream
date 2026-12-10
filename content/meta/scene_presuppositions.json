@@ -4,7 +4,7 @@
  "scope": {
   "weeks": [
    1,
-   96
+   144
   ]
  },
  "events": {
@@ -2992,6 +2992,1241 @@
    "checks": []
   },
   "arc_daeun_05_uncertain": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "callback_enjoyed_work_echo": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "job",
+     "quote": "맡은 일을 끝낸 표를 저장하다가",
+     "require": [
+      {
+       "path": "job",
+       "op": "truthy"
+      }
+     ]
+    }
+   ]
+  },
+  "callback_invest_mindset_echo": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "job",
+     "quote": "첫 월급을 받던 날",
+     "require": [
+      {
+       "path": "job",
+       "op": "truthy"
+      }
+     ]
+    }
+   ]
+  },
+  "callback_pride_motive_check": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "chapter_card_35": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "gamble_high_room_invite": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "상철이 보낸 주소는",
+     "require": [
+      {
+       "path": "cast.sangchul.met",
+       "op": "eq",
+       "value": true
+      }
+     ]
+    }
+   ]
+  },
+  "sangchul_tip_warning": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "임상철이 숟가락을 내려놓고",
+     "require": [
+      {
+       "path": "cast.sangchul.met",
+       "op": "eq",
+       "value": true
+      }
+     ]
+    }
+   ]
+  },
+  "market_crash_panic": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_daeun_05_together": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "다은이 자주 들렀다",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_daeun_01_meet"
+      }
+     ]
+    }
+   ],
+   "note": "12-10 수정: 주식이 없는 판(측정 판 절반 이상)에도 “투자 화면”이라 썼다 → 노트북 화면"
+  },
+  "drama_startup_offer": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "job",
+     "quote": "지금 직장을 그만두고",
+     "require": [
+      {
+       "path": "job",
+       "op": "truthy"
+      }
+     ]
+    }
+   ]
+  },
+  "race_big_win": {
+   "reviewed": "2026-12-10",
+   "checks": [],
+   "note": "12-10 수정: 제목 “복승”과 본문 “쌍승(순서까지)”이 달랐다. JA·ZH 제목도 연승식 이름이었다"
+  },
+  "callback_sent_money_instead_echo": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "alive",
+     "quote": "아버지께서 짧은 문자를",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "father_passed"
+      }
+     ]
+    }
+   ],
+   "note": "“두 달 반 전”: 측정 판 90주 송금 → 99주(9주). 경과 경로(since)는 846 F2에서 검사"
+  },
+  "arc_quit_job": {
+   "reviewed": "2026-12-10",
+   "checks": [],
+   "note": "12-10 수정: 1년 반 넘게 다닌 판에도 “몇 달의 출근”"
+  },
+  "arc_y3_father_avoidance_document": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "병실 문 앞에서 돌아선 뒤로",
+     "require": [
+      {
+       "path": "chose",
+       "op": "has",
+       "value": "arc_father_04_visit:3"
+      }
+     ]
+    },
+    {
+     "kind": "alive",
+     "quote": "아버지 번호가 뜨자",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "father_passed"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_father_05_after_visit": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "happened",
+     "quote": "창원에 다녀온 뒤에도",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "father_visit_deferred"
+      }
+     ]
+    },
+    {
+     "kind": "alive",
+     "quote": "아버지가 먼저 전화를 걸었다",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "father_passed"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_35_birthday": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "alive",
+     "quote": "아버지한테서 문자가 왔다",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "father_passed"
+      }
+     ]
+    }
+   ]
+  },
+  "callback_jiyeon_honest_referral": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "한지연에게서 연락이 왔다",
+     "require": [
+      {
+       "path": "cast.jiyeon.met",
+       "op": "eq",
+       "value": true
+      }
+     ]
+    }
+   ],
+   "note": "12-10 수정: KO “당신이라면” 번역투, EN 문장 깨짐"
+  },
+  "callback_daeun_deferred_silence": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "다은에게서 문자가 왔다",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_daeun_01_meet"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_jiyeon_year3": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "한지연이라는 이름이 떴다",
+     "require": [
+      {
+       "path": "cast.jiyeon.met",
+       "op": "eq",
+       "value": true
+      }
+     ]
+    }
+   ]
+  },
+  "arc_daeun_year3_together": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "happened",
+     "quote": "삼각김밥 1+1이었다",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_daeun_01_meet"
+      }
+     ]
+    }
+   ]
+  },
+  "holdem_big_pot": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "callback_jiyeon_together_pressure": {
+   "reviewed": "2026-12-10",
+   "checks": [],
+   "note": "12-10 수정: 민준이 지연에게 그 어머니를 “엄마”라 불렀다"
+  },
+  "arc_daeun_year3_apart": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "happened",
+     "quote": "다은의 친구가 올린 부산 예식장 사진",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "arc_daeun_fork_seen"
+      }
+     ]
+    }
+   ]
+  },
+  "callback_rushed_to_father_echo": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "alive",
+     "quote": "아버지가 {name}의 이름을 부르고는",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "father_passed"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_sangchul_deduction": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "happened",
+     "quote": "강남 모임에서 임상철이 화제를 돌렸던",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_sangchul_03_network"
+      }
+     ]
+    },
+    {
+     "kind": "knows",
+     "quote": "상철이 들려준 가난과 야간대 이야기",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_sangchul_human"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_sangchul_deduction_case": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_sangchul_deduction_career": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "knows",
+     "quote": "충청도에서 연줄 없이 올라온 얘기와 야간대 얘기",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_sangchul_human"
+      }
+     ]
+    }
+   ],
+   "note": "12-10 수정: 상철이 한 적 없는 “막노동과 경비” 이야기를 처음 만난 날 들었다고 했다. 실제로 들은 것(충청도·야간대)과 그가 비워 둔 십몇 년으로 바꿨다"
+  },
+  "arc_sangchul_deduction_decision": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_jaehyuk_03_pitch": {
+   "reviewed": "2026-12-10",
+   "checks": [],
+   "note": "송금 선택은 choices[].conditions가 돈으로 막는다"
+  },
+  "arc_year_two_pressure": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "callback_daeun_breakup_begged_echo": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "지금이라도 나 바뀔 수 있어요",
+     "require": [
+      {
+       "path": "chose",
+       "op": "has",
+       "value": "arc_daeun_05_breaking:1"
+      }
+     ]
+    }
+   ],
+   "note": "12-10 수정: 다은의 대답을 원래 장면과 다르게 인용했다"
+  },
+  "startup_first_user_traction": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "callback_told_daeun_investing_echo": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "오늘 다은 씨가 조심스레 물었다",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_daeun_01_meet"
+      }
+     ]
+    }
+   ]
+  },
+  "callback_told_daeun_everything_echo": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "다은 씨가 먼저 그 얘기를",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_daeun_01_meet"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_jaehyuk_wait": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "orthodox_institutional_access": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_35_orthodox_weight": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_35_unorthodox_weight": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "unorthodox_gray_zone_tip": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_jaehyuk_hyunsu_warning": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "현수에게서 카카오톡이 왔다",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "hyunsu_reunion_meet"
+      }
+     ]
+    }
+   ]
+  },
+  "holdem_bad_beat": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_y3_jiyeon_departure": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "한지연에게서 기차표 사진과",
+     "require": [
+      {
+       "path": "cast.jiyeon.met",
+       "op": "eq",
+       "value": true
+      }
+     ]
+    }
+   ]
+  },
+  "callback_daeun_daily_life_echo": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "오늘도 다은이 왔다",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_daeun_01_meet"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_father_06_confession": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "happened",
+     "quote": "병원 방문 이후 아버지의 전화가 늘었다",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "father_visit_deferred"
+      }
+     ]
+    },
+    {
+     "kind": "alive",
+     "quote": "아버지가 천천히 말했다",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "father_passed"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_sangchul_known_offer": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "knows",
+     "quote": "이 사람이 누구인지 알고 있었다",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "sangchul_truth_known"
+      }
+     ]
+    }
+   ],
+   "note": "12-10 수정: 2년차 이후 반말 정본인데 첫 대사만 “민준 씨”(같은 장면 끝은 “자네”)"
+  },
+  "callback_gangnam_vow_echo": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_why_gangnam_real": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "holdem_losing_streak": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "callback_daeun_married_echo": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "time",
+     "quote": "몇 달이 지났다",
+     "require": [
+      {
+       "path": "week",
+       "op": "gte",
+       "value": 112
+      }
+     ]
+    }
+   ],
+   "note": "측정 판 103→115주 등 12주 간격"
+  },
+  "arc_35_alone": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "time",
+     "quote": "서울에 산 지 2년이 넘었다",
+     "require": [
+      {
+       "path": "week",
+       "op": "gte",
+       "value": 105
+      }
+     ]
+    }
+   ]
+  },
+  "arc_jaehyuk_04b_counter": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "재혁을 다시 만났다. 이번엔",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "jaehyuk_refused"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_daeun_first_night": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "문밖에는 다은이 서 있었다",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_daeun_01_meet"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_daeun_first_night_decision": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_daeun_first_night_truth": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_jaehyuk_04a_ghost": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "재혁의 대화창에는 {name}이 보낸 물음표만",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "jaehyuk_refused"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_jaehyuk_photo_in_dark": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_jaehyuk_ghost_read": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "age_35_checkpoint": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_jaehyuk_aftermath": {
+   "reviewed": "2026-12-10",
+   "checks": [],
+   "note": "12-10 수정: 네 선택지가 54판 모두에 보여, 돈을 넣지 않은 판에 “피해자로서”, 신고하지 않은 판에 “경찰에 넘겼던 증거”가 떴다. 선택지 플래그 조건은 audit.py가 금지(돈·능력치만)하므로 문장을 어느 판에도 맞게 바꿨다. 판별 선택지 숨김은 846 F3"
+  },
+  "arc_jaehyuk_ghost_decision": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "돈을 잃었다는 사실은 이미 확정됐다",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "jaehyuk_refused"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_jaehyuk_ghost_message": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_jaehyuk_mirror": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "happened",
+     "quote": "검거 기사 뒤로 끊겼던 대화방",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_jaehyuk_aftermath"
+      }
+     ]
+    }
+   ],
+   "note": "12-10 수정: 54판 모두 재혁 검거 기사 뒤에 이 부탁이 왔는데 구속된 사람이 설명 없이 연락했다. “보석으로 나왔어” 한 줄과, 직접 신고한 판(3판) 전용 문단을 넣었다"
+  },
+  "arc_jaehyuk_mirror_reply": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_jaehyuk_mirror_father": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_jaehyuk_mirror_decision": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_daeun_hometown_1": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "다은이 조심스럽게 부탁을 꺼냈다",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_daeun_01_meet"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_midpoint_reckoning": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_year_two_half": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_after_scam": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "재혁에게 보낸 이체 내역을",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "jaehyuk_refused"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_sangchul_known_reflex": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "happened",
+     "quote": "빈손과 낡은 운동화를 차례로 훑던",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_sangchul_01_meet"
+      }
+     ]
+    }
+   ],
+   "note": "12-10 수정: 측정 판 어디서도 나오지 않은 장면(arc_sangchul_mirror)의 대사 “의지 있는 사람”을 회상했다"
+  },
+  "egg_gosiwon_sage": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "housing",
+     "quote": "고시원에 산 지 30개월이 넘었다",
+     "require": [
+      {
+       "path": "housing",
+       "op": "eq",
+       "value": "gosiwon"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_jaehyuk_sangchul_echo": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "happened",
+     "quote": "포장마차에서 재혁이 했던 말이었다",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_jaehyuk_01b_real_face"
+      }
+     ]
+    }
+   ]
+  },
+  "callback_father_confession_echo": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "knows",
+     "quote": "아버지한테 박상진을 소개했던 사람이었다",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "sangchul_truth_known"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_jaehyuk_04c_stand_up": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "잃은 돈의 액수를",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "jaehyuk_refused"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_sangchul_jiyeon_reveal": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "knows",
+     "quote": "지난번 모임에서 스쳐 지나간 바로 그 이름",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "arc_sangchul_deduction_seen"
+      }
+     ]
+    },
+    {
+     "kind": "knows",
+     "quote": "조언을 구하려고",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "sangchul_truth_known"
+      }
+     ]
+    }
+   ],
+   "note": "12-10 수정: 상철의 정체·한PD건설 사건을 다 알아낸 판(23판 중 22판)에도 조언을 구하러 가고 한PD건설을 처음 듣는 듯했다. 추적한 판 전용 문단을 넣었다"
+  },
+  "arc_goal_vertigo": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_daeun_hometown_2": {
+   "reviewed": "2026-12-10",
+   "checks": [],
+   "note": "12-10 수정: 원룸으로 옮긴 판(3판 중 2판)에도 “고시원으로 반찬통”"
+  },
+  "arc_daeun_hometown_table_daughter": {
+   "reviewed": "2026-12-10",
+   "checks": [],
+   "note": "위와 같음 → “{name}의 방으로”"
+  },
+  "arc_daeun_hometown_table_decision": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_jiyeon_father_records": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "knows",
+     "quote": "그 시절 기사 맨 아래, 관련 업체 목록",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_sangchul_deduction"
+      }
+     ]
+    }
+   ],
+   "note": "12-10 수정: 민준→지연 존댓말 정본인데 “네 아버지 회사가… 얽혀 있어” 반말"
+  },
+  "callback_jaehyuk_exploited_retaliate": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "happened",
+     "quote": "보석으로 풀려났다는 재혁",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_jaehyuk_aftermath"
+      }
+     ]
+    }
+   ],
+   "note": "12-10 수정: 검거 기사 뒤(측정 31판 전부)에 구속된 재혁이 설명 없이 전화했다"
+  },
+  "arc_y3_sangchul_deeper_room": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "상철이 복도 끝 방으로",
+     "require": [
+      {
+       "path": "cast.sangchul.met",
+       "op": "eq",
+       "value": true
+      }
+     ]
+    }
+   ]
+  },
+  "arc_minjun_first_call": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "alive",
+     "quote": "아버지한테 전화했다",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "father_passed"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_sangchul_confrontation": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "knows",
+     "quote": "박상진, 아세요",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "sangchul_truth_known"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_sangchul_buried_silence": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_sangchul_stairwell": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_sangchul_reckoning": {
+   "reviewed": "2026-12-10",
+   "checks": [],
+   "note": "12-10 수정: 거울 변주가 인용한 상철 대사 “나랑 비슷해요”를 원래 장면(반말 “나랑 비슷해”)에 맞췄다"
+  },
+  "arc_sangchul_card_at_confrontation": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "happened",
+     "quote": "처음 만난 날 상철이 직접 건넨 것",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_sangchul_01_meet"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_y3_cost_after_reported": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "신고 접수번호",
+     "require": [
+      {
+       "path": "chose",
+       "op": "has",
+       "value": "arc_sangchul_reckoning:0"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_y3_cost_after_buried": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "진실을 더 묻지 않겠다고 한 침묵",
+     "require": [
+      {
+       "path": "chose",
+       "op": "has",
+       "value": "arc_sangchul_buried_silence:0"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_y3_cost_after_forgiven": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "용서한 뒤 처음 다시 마주한 상철",
+     "require": [
+      {
+       "path": "chose",
+       "op": "has",
+       "value": "arc_sangchul_reckoning:1"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_y3_cost_after_repaid": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "입금자 임상철",
+     "require": [
+      {
+       "path": "chose",
+       "op": "has",
+       "value": "arc_sangchul_reckoning:3"
+      }
+     ]
+    }
+   ],
+   "note": "12-10 사용자 결정: 상철이 갚은 돈은 아버지 계좌로 들어온다. 민준이 6년 상환 동안 들고 다닌 아버지 명의 통장을 정리해 거래내역을 본다"
+  },
+  "arc_y3_cost_after_leveraged": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_y3_cost_after_distanced": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_y3_cost_of_knowing": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_sangchul_year3": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_money_loneliness": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "alive",
+     "quote": "아버지에게 전화했다. 자산 얘기는",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "father_passed"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_y3_truth_heard_by_none": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_y3_truth_heard_by_father": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "alive",
+     "quote": "아버지가 전화를 받자",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "father_passed"
+      }
+     ]
+    }
+   ]
+  },
+  "callback_jiyeon_got_angry_aftermath": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "time",
+     "quote": "지연에게 화를 냈던 그날",
+     "require": [
+      {
+       "path": "week",
+       "op": "lte",
+       "value": 30
+      }
+     ]
+    }
+   ],
+   "note": "12-10 수정: 20주 사고 뒤 138주에 “생각해봤어요” 답장이 왔다. max_turn 30"
+  },
+  "callback_shared_doubt_echo": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "time",
+     "quote": "그때 고시원에서 라면 먹으면서",
+     "require": [
+      {
+       "path": "week",
+       "op": "gte",
+       "value": 76
+      }
+     ]
+    }
+   ],
+   "note": "12-10 수정: 현수가 27주 낙방·43주 진로 변경 뒤 고시원을 떠났는데, 40주 이후 “복도에서 불러세웠다”·“공부하다”. 재회(73주) 뒤 문자로 바꾸고 min_turn 76"
+  },
+  "callback_hyunsu_drift_ignored_echo": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "habit_casino_regular": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "drama_addiction_mirror": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "egg_gambling_mirror": {
+   "reviewed": "2026-12-10",
+   "checks": [],
+   "note": "12-10 수정: 140주(약 2년 8개월)에 “5년 전 강남을 꿈꾸던”"
+  },
+  "story_three_year": {
+   "reviewed": "2026-12-10",
+   "checks": [],
+   "note": "12-10 수정: 백수 판(9판)에도 “출근, 운동, 공부”"
+  },
+  "drama_addiction_warning": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "alive",
+     "quote": "오랜만에 아버지와 통화했다",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "father_passed"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_year3_scene": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_year3_close": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "knows",
+     "quote": "그 말을 듣고 {name}이 알아본 이름은 임상철",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "father_confession_heard"
+      }
+     ]
+    }
+   ],
+   "note": "판별 문단은 description_if_known(아버지 고백·상철 진실·지연 출발·재혁 잠적 등)이 고른다"
+  },
+  "callback_called_about_medication_echo": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "alive",
+     "quote": "오늘 아버지가 그 통화를 꺼내셨다",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "father_passed"
+      }
+     ]
+    }
+   ]
+  },
+  "callback_hyunsu_drift_ramen_echo": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "callback_jaehyuk_partnered_reckoning": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "happened",
+     "quote": "보석으로 나온 재혁과",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_jaehyuk_aftermath"
+      }
+     ]
+    }
+   ],
+   "note": "12-10 수정: 검거 기사(119주) 뒤 131주에 재혁과 웃으며 정산했다. 보석 한 줄"
+  },
+  "startup_opportunity": {
    "reviewed": "2026-12-10",
    "checks": []
   }

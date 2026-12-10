@@ -179,7 +179,7 @@
   {
     "id": "callback_jiyeon_honest_referral",
     "title": "한지연의 소개",
-    "description": "한지연에게서 연락이 왔다.\n'제 세무사 아는 분인데, 개인 포트폴리오 관리해주는 분이에요.\n한번 만나보실래요? 당신이라면 얘기 잘 맞을 것 같아서.'",
+    "description": "한지연에게서 연락이 왔다.\n'제 세무사 아는 분인데, 개인 포트폴리오 관리해주는 분이에요.\n한번 만나보실래요? 얘기 잘 통하실 것 같아서요.'",
     "category": "relationship",
     "rarity": "uncommon",
     "weight": 1.0,
@@ -250,7 +250,7 @@
           "jiyeon_mother_direct"
         ],
         "follow_up_event": "",
-        "result_text": "카페에서 한 시간.\n어머니는 끝까지 표정을 안 바꿨다.\n나오면서 한지연에게 전화했다. '엄마랑 얘기했어요.'\n잠시 침묵. '...알고 있었어요. 고마워요.'"
+        "result_text": "카페에서 한 시간.\n어머니는 끝까지 표정을 안 바꿨다.\n나오면서 한지연에게 전화했다. '어머님 만나 뵙고 왔어요.'\n잠시 침묵. '...알고 있었어요. 고마워요.'"
       },
       {
         "text": "한지연 스스로 결정할 문제다",
@@ -308,7 +308,7 @@
   {
     "id": "callback_jaehyuk_exploited_retaliate",
     "title": "재혁의 역제안",
-    "description": "재혁에게서 전화가 왔다.\n'야. 나 생각해봤는데. 이게 공평하지 않다.\n너한테 준 돈, 일부는 돌려받아야겠어. 너도 나한테 약점 잡힌 거 잊지 마.'\n블러핑인지 진짜인지 알 수 없다.",
+    "description": "보석으로 풀려났다는 보석으로 풀려났다는 재혁에게서 전화가 왔다.\n'야. 나 생각해봤는데. 이게 공평하지 않다.\n너한테 준 돈, 일부는 돌려받아야겠어. 너도 나한테 약점 잡힌 거 잊지 마.'\n블러핑인지 진짜인지 알 수 없다.",
     "background": "current_housing",
     "portrait": "jaehyuk_cornered",
     "category": "social",
@@ -352,7 +352,7 @@
   {
     "id": "callback_jaehyuk_partnered_reckoning",
     "title": "파트너십의 끝",
-    "description": "재혁과 같이 짠 판이 마무리됐다.\n생각보다 크게 벌었다. 근데 마지막 정산에서 재혁이 숫자를 좀 다르게 제시했다.\n\"합의한 대로 나눠야지.\" 재혁이 웃는다. \"야, 원래 이런 판이 다 그래.\"",
+    "description": "보석으로 나온 재혁과 같이 짠 판이 마무리됐다.\n생각보다 크게 벌었다. 근데 마지막 정산에서 재혁이 숫자를 좀 다르게 제시했다.\n\"합의한 대로 나눠야지.\" 재혁이 웃는다. \"야, 원래 이런 판이 다 그래.\"",
     "background": "meeting",
     "portrait": "jaehyuk_cornered",
     "category": "social",

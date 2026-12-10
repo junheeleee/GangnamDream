@@ -62,7 +62,7 @@
   {
     "id": "egg_gambling_mirror",
     "title": "The Gambler in the Mirror",
-    "description": "He stood in front of the bathroom mirror.\n\nHis eyes were bloodshot.\nHe'd slept badly yesterday, the day before. Because of charts, bets, the next hand.\n\nThe man in the mirror looked at {name}.\nNot the gaze that dreamed of Gangnam five years ago.\nA gaze chased by something.\n\nWhen did the goal become 'the next hand' instead of Gangnam.\n\nThe man in the mirror didn't answer.",
+    "description": "He stood in front of the bathroom mirror.\n\nHis eyes were bloodshot.\nHe'd slept badly yesterday, the day before. Because of charts, bets, the next hand.\n\nThe man in the mirror looked at {name}.\nNot the gaze that had dreamed of Gangnam when he first came up to Seoul.\nA gaze chased by something.\n\nWhen did the goal become 'the next hand' instead of Gangnam.\n\nThe man in the mirror didn't answer.",
     "choices": [
       {
         "text": "Stop now. Delete every gambling app.",

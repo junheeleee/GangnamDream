@@ -17,7 +17,7 @@
   {
     "id": "callback_jaehyuk_exploited_retaliate",
     "title": "Jaehyuk 的反提案",
-    "description": "Jaehyuk 打來電話。\n「欸，我想過了。這樣不公平。\n給你的錢，我得拿回一部分。別忘了，你也有把柄在我手上。」\n不知道是在虛張聲勢，還是真的。",
+    "description": "聽說已經交保的 Jaehyuk 打來電話。\n「欸，我想過了。這樣不公平。\n給你的錢，我得拿回一部分。別忘了，你也有把柄在我手上。」\n不知道是在虛張聲勢，還是真的。",
     "choices": [
       {
         "text": "「證據我會留著。」匯回300萬韓元，拒絕追加要求",
@@ -32,7 +32,7 @@
   {
     "id": "callback_jaehyuk_partnered_reckoning",
     "title": "合夥的終點",
-    "description": "和 Jaehyuk 一起布的局收尾了。\n賺得比想像中多。但最後結算時，Jaehyuk 拿出的數字不太一樣。\n「該照說好的分吧。」Jaehyuk 笑了。「欸，這種局本來就都這樣。」",
+    "description": "和交保出來的 Jaehyuk 一起布的局收尾了。\n賺得比想像中多。但最後結算時，Jaehyuk 拿出的數字不太一樣。\n「該照說好的分吧。」Jaehyuk 笑了。「欸，這種局本來就都這樣。」",
     "choices": [
       {
         "text": "拿出證據，照原本的比例收款",
@@ -114,7 +114,7 @@
     "choices": [
       {
         "text": "約好日期",
-        "result_text": "在咖啡廳待了一個小時。\n她母親的表情，從頭到尾都沒變。\n離開時，打給 Han Jiyeon。「和妳媽媽談過了。」\n短暫的沉默。「……我知道。謝謝你。」"
+        "result_text": "在咖啡廳待了一個小時。\n她母親的表情，從頭到尾都沒變。\n離開時，打給 Han Jiyeon。「我見過妳母親了。」\n短暫的沉默。「……我知道。謝謝你。」"
       },
       {
         "text": "這是 Han Jiyeon 該自己決定的事",

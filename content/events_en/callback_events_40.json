@@ -2,15 +2,15 @@
   {
     "id": "callback_shared_doubt_echo",
     "title": "That Scary Line",
-    "description": "Hyun-su stopped {name} in the hallway.\n\n'Hey — remember what you said at the ramyeon table?'\n\n'If you don't try, it definitely won't happen.'\n\n'That line. Still in my head. When I want to quit studying.'",
+    "description": "A message from Hyunsu.\n\n'Hey — remember what you said over ramyeon back at the goshiwon?'\n\n'If you don't try, it definitely won't happen.'\n\n'That line. Still in my head. Whenever I want to quit.'",
     "choices": [
       {
         "text": "\"That line is still in mine too.\"",
-        "result_text": "Hyunsu nodded. Neither had made it yet; both were still at it.\n\nNeither had expected that dawn ramyeon to stay with them like this.\nIn Seoul, someone holding on alongside was right there."
+        "result_text": "Hyunsu sent back a grinning emoji. Neither had made it yet; both were still at it.\n\nNeither had expected that dawn ramyeon to stay with them like this.\nSomewhere in Seoul, someone was holding on too."
       },
       {
-        "text": "\"You still keeping at it? The exams?\"",
-        "result_text": "'Obviously. If you don't, it definitely won't happen.' He echoed it back.\n\nHad to laugh.\nTwo people chasing different things in the same building — holding each other's words."
+        "text": "\"How about you these days? The work?\"",
+        "result_text": "'Getting by. If you don't, it definitely won't happen.' He echoed it back.\n\nHad to laugh.\nTwo people chasing different things in different places — still holding words from a goshiwon hallway."
       }
     ]
   },
