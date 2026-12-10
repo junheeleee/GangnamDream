@@ -19093,28 +19093,30 @@ func _check_sinchon_offer() -> bool:
 	await _remove_story()
 	await _stop_audio()
 	_context = "Sinchon-offer/prepare"
-	if not _prepare_sinchon_offer():
-		return false
-	var prepared: Dictionary = GameState.serialize().duplicate(true)
+	var histories := [false, true] if _offer_capture_dir.is_empty() else [false]
 	var paths := 0
-	for language in languages:
-		LocaleManager.set_language(language)
-		for choice in range(3):
-			await _remove_story()
-			GameState.call("_restore_serialized_snapshot_exact", prepared)
-			_context = "%s/Sinchon-offer/c%d" % [language, choice]
-			if await _play_sinchon_offer(choice):
-				paths += 1
-	if _offer_capture_dir.is_empty():
-		await _remove_story()
-		LocaleManager.set_language("ko")
-		GameState.call("_restore_serialized_snapshot_exact", prepared)
-		_context = "ko/Sinchon-offer/prechoice-restore"
-		if not await _check_offer_prechoice_resume():
+	for known: bool in histories:
+		if not _prepare_sinchon_offer(known):
 			return false
+		var prepared: Dictionary = GameState.serialize().duplicate(true)
+		for language in languages:
+			LocaleManager.set_language(language)
+			for choice in range(3):
+				await _remove_story()
+				GameState.call("_restore_serialized_snapshot_exact", prepared)
+				_context = "%s/Sinchon-offer/known=%s/c%d" % [language, known, choice]
+				if await _play_sinchon_offer(choice, known):
+					paths += 1
+		if _offer_capture_dir.is_empty():
+			await _remove_story()
+			LocaleManager.set_language("ko")
+			GameState.call("_restore_serialized_snapshot_exact", prepared)
+			_context = "ko/Sinchon-offer/prechoice-restore"
+			if not await _check_offer_prechoice_resume():
+				return false
 	await _remove_story()
 	await _stop_audio()
-	if paths != languages.size() * 3:
+	if paths != languages.size() * histories.size() * 3:
 		_fail("Sinchon offer path inventory incomplete: %d" % paths)
 	if not _offer_capture_dir.is_empty():
 		var expected := ["intro_p0", "intro_p1", "choices", "c0_p0", "c0_p1", "c1_p0", "c2_p0"]
@@ -19125,11 +19127,11 @@ func _check_sinchon_offer() -> bool:
 		return false
 	print("SINCHON_OFFER_OK paths=%d cold_results=%d cold_prechoice=%d full_owner=1 prepared_history=1 capture=%s" % [
 		paths, paths if _offer_capture_dir.is_empty() else 0,
-		2 if _offer_capture_dir.is_empty() else 0, not _offer_capture_dir.is_empty()])
+		2 * histories.size() if _offer_capture_dir.is_empty() else 0, not _offer_capture_dir.is_empty()])
 	return true
 
-func _prepare_sinchon_offer() -> bool:
-	if not _prepare_full_owner_history(85, [[17, M03_EVENT], [34, REUNION], [49, "chapter_card_34"]]):
+func _prepare_sinchon_offer(known: bool) -> bool:
+	if not _prepare_full_owner_history(85, [[17, M03_EVENT], [34, REUNION, int(known)], [49, "chapter_card_34"]]):
 		return false
 	GameState.mental = 60
 	GameState.social_skill = 40
@@ -19237,7 +19239,7 @@ func _open_full_fixture_event(expected_id: String, expected_continuation: Array 
 	await _wait_stable()
 	return true
 
-func _play_sinchon_offer(choice: int) -> bool:
+func _play_sinchon_offer(choice: int, known: bool) -> bool:
 	if not await _open_sinchon_offer():
 		return false
 	var intro: Array = (_story.get("_paragraphs") as Array).duplicate()
@@ -19265,6 +19267,11 @@ func _play_sinchon_offer(choice: int) -> bool:
 		return false
 	if choice == 0 and not _offer_capture_dir.is_empty():
 		await _save_offer_frame("choices")
+	if _offer_capture_dir.is_empty() and not await _reload_offer_prechoice("choices"):
+		return false
+	if bool(GameState.flags.get("jiyeon_shared_phone", false)) != known:
+		_fail("restored offer did not preserve the store choice")
+		return false
 	var expected := [float(GameState.money), GameState.mental + [5, 2, 8][choice],
 		GameState.social_skill + (3 if choice == 1 else 0),
 		GameState.get_cast_affinity("jiyeon") + [6, 15, 20][choice],
@@ -19275,19 +19282,30 @@ func _play_sinchon_offer(choice: int) -> bool:
 	var whitespace := RegEx.new()
 	whitespace.compile("\\s+")
 	var authored: String = _story.call("_fmt", str(current["choices"][choice].get("result_text", "")))
-	if int(_story.call("_story_source_paragraph_count")) != [3, 3, 2][choice] \
-			or whitespace.sub("".join(PackedStringArray(results)), "", true) != whitespace.sub(authored, "", true) \
-			or not _expect_offer_choice(choice, expected):
-		_fail("Sinchon offer choice lost original result prose or effects")
+	var paragraphs := authored.split("\n\n")
+	if known and choice in [1, 2]:
+		var exchange := paragraphs[paragraphs.size() - 1]
+		paragraphs.remove_at(paragraphs.size() - 1)
+		if choice == 1:
+			var stop := "." if LocaleManager.language in ["en", "ko"] else "。"
+			paragraphs.append(exchange.substr(exchange.find(stop) + 1).strip_edges())
+	var expected_text := "\n\n".join(paragraphs)
+	var compact := whitespace.sub(expected_text, "", true)
+	var receipt: Dictionary = GameState.event_log.back()
+	if whitespace.sub("".join(PackedStringArray(results)), "", true) != compact \
+			or receipt.result != expected_text or not _expect_offer_choice(choice, expected):
+		_fail("Sinchon offer prior contact mismatch: expected %s / shown %s" % [paragraphs[-1], results[-1]])
 		return false
+	print("SINCHON_PHONE_RESULT locale=%s prior=%s choice=%d ending=%s" % [
+		LocaleManager.language, known, choice, paragraphs[-1].get_slice("\n", paragraphs[-1].count("\n"))])
 	var background: String = [OFFER_STATION, OFFER_CAFE, OFFER_SEDAN][choice]
 	var portrait_id: String = ["", "jiyeon_warm", OFFER_UMBRELLA][choice]
-	var cold := false
+	var cold := _offer_capture_dir.is_empty()
 	for page in range(results.size()):
 		var source := int(_story.call("_story_source_paragraph_index", page))
 		if page == 0 and choice in [0, 1]:
 			_story.call("_refresh_story_speaker_language")
-		if not _expect_offer_surface(background, portrait_id, not cold):
+		if not _expect_offer_surface(background, portrait_id, not cold, choice == 1 and source == 3):
 			return false
 		await _finish_page()
 		if not _offer_capture_dir.is_empty() and (page == 0 or (choice == 0 and source == 1 \
@@ -19298,6 +19316,9 @@ func _play_sinchon_offer(choice: int) -> bool:
 				return false
 			await _wait_stable()
 			if not _expect_offer_surface(background, portrait_id, false) or not _expect_offer_choice(choice, expected):
+				return false
+			if whitespace.sub("".join(PackedStringArray(_story.get("_paragraphs"))), "", true) != compact:
+				_fail("Sinchon offer changed prose after result restore")
 				return false
 			cold = true
 		if page + 1 < results.size():
@@ -19399,7 +19420,7 @@ func _expect_offer_choice(choice: int, expected: Array) -> bool:
 			followups, FULL_STORY_FLOW.valid_session()])
 	return valid
 
-func _expect_offer_surface(background: String, portrait_id: String, car_cue: bool) -> bool:
+func _expect_offer_surface(background: String, portrait_id: String, car_cue: bool, message_cue := false) -> bool:
 	var rain := background != OFFER_CAFE
 	if not _expect_surface(background, "rain" if rain else "", "Sinchon offer"):
 		return false
@@ -19411,6 +19432,8 @@ func _expect_offer_surface(background: String, portrait_id: String, car_cue: boo
 		if str(key).begins_with(OFFER + ":"):
 			observed.append(str(key))
 	var expected_cues: Array = [OFFER + "::description:1:0:traffic_pass"] if car_cue else []
+	if message_cue:
+		expected_cues.append(OFFER + "::result:1:3:0:phone_vibrate")
 	var weather: Dictionary = _story.get_meta("living_scene_profile", {})
 	var expect_name := not portrait_id.is_empty() and not bool(_story.get("_showing_choices"))
 	var expected_stretch := TextureRect.STRETCH_KEEP_ASPECT_CENTERED if portrait_id == OFFER_UMBRELLA \

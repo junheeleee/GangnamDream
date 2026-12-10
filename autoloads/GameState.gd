@@ -2495,6 +2495,8 @@ func apply_choice(event, authored_choice) -> bool:
 		return false
 	if is_expression_choice(choice):
 		return true
+	var offer_phone_choice: bool = event.get("id") == YEAR_TWO.OFFER and receipt_choice_index in [1, 2]
+	var offer_had_number: bool = offer_phone_choice and YEAR_TWO.FILM.shared_number()
 	var loss_choice_label := ""
 	if event.get("id") == YEAR_TWO.LOSS:
 		loss_choice_label = YEAR_TWO.choice_text(YEAR_TWO.LOSS, receipt_choice_index, str(choice.get("text", "")))
@@ -2678,6 +2680,9 @@ func apply_choice(event, authored_choice) -> bool:
 		"choice": format_event_text(str(choice.get("text", ""))),
 		"result": format_event_text(str(choice.get("result_text", ""))),
 	}
+	if offer_phone_choice:
+		event_entry["offer_had_number"] = offer_had_number
+		event_entry["result"] = format_event_text(YEAR_TWO.offer_result(receipt_choice_index, str(choice.get("result_text", "")), offer_had_number))
 	if id == "gamble_y5_last_table":
 		event_entry["casino_door"] = true
 		if receipt_choice_index == 1:

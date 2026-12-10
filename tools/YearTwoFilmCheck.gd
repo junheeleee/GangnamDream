@@ -13,6 +13,7 @@ func _ready() -> void:
 	_check_cost_by_choice()
 	_check_no_door_line()
 	_check_jiyeon_door()
+	_check_legacy_phone_exchange()
 	_check_hospital()
 	_check_localized()
 	if not _failures.is_empty():
@@ -20,7 +21,7 @@ func _ready() -> void:
 			push_error("YEAR_TWO_FILM_CHECK_FAIL " + failure)
 		get_tree().quit(1)
 		return
-	print("YEAR_TWO_FILM_CHECK_OK sangchul=3 cost=3 none=1 jiyeon=4 hospital=4 localized=32")
+	print("YEAR_TWO_FILM_CHECK_OK sangchul=3 cost=3 none=1 jiyeon=4 hospital=4 localized=32 legacy_phone=2")
 	get_tree().quit(0)
 
 
@@ -107,6 +108,22 @@ func _check_jiyeon_door() -> void:
 	_receipt(45, Y2.Y1_SANGCHUL_DOOR, 1)
 	_receipt(54, Y2.SOURCE_REVIEW, 0)
 	_expect(78, Y2.SANGCHUL_DOOR, "Sangchul line keeps M20 priority")
+
+
+func _check_legacy_phone_exchange() -> void:
+	const Choices := preload("res://systems/YearTwoChoices.gd")
+	_fresh()
+	GameState.turn = 85
+	# The old first invitation included the exchange but wrote no phone flag.
+	_receipt(39, Choices.FILM.JIYEON)
+	var event: Dictionary = DataRegistry.find_event(Choices.OFFER)
+	var original: String = event.choices[2].result_text
+	if Choices.result(Choices.OFFER, 2, original) != original.rsplit("\n\n", true, 1)[0]:
+		_fail("old invitation receipt did not preserve the earlier phone exchange")
+	# An already-completed result without the new field must reopen as shown.
+	GameState.event_log.append({"turn": 85, "event_id": Choices.OFFER, "choice_index": 2})
+	if Choices.result(Choices.OFFER, 2, original) != original:
+		_fail("old completed offer was rewritten on resume")
 
 
 func _check_hospital() -> void:

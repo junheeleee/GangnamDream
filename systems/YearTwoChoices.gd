@@ -2,6 +2,7 @@ extends RefCounted
 
 const WORDS := preload("res://locale/year_two_choices.json")
 const FILM := preload("res://systems/YearOneFilm.gd")
+const OFFER := "arc_jiyeon_03_offer"
 const LOSS := "arc_invest_first_loss"
 const JANUARY := "arc_year_one_mark"
 const DINNER := "arc_sangchul_human"
@@ -101,15 +102,31 @@ static func fill_text(order: Dictionary) -> String:
 		return line("sold") % [name, units, LocaleManager.format_whole_won(roundi(order.cash))]
 	return line("bought") % [name, units, LocaleManager.format_whole_won(roundi(order.old_average)), LocaleManager.format_whole_won(roundi(order.average)), LocaleManager.format_whole_won(roundi(-order.cash))]
 
+static func offer_result(index: int, original: String, had_number: bool) -> String:
+	if not had_number or index not in [1, 2]:
+		return original
+	# The final paragraph stages the first number exchange. Coffee still ends
+	# with the message the player actually sends after this meeting.
+	var ending := original.rfind("\n\n")
+	if ending < 0:
+		return original
+	var conversation := original.left(ending)
+	if index == 1:
+		return conversation + "\n\n" + line("offer_coffee_known")
+	return conversation
+
 static func result(id: String, index: int, original: String) -> String:
 	if id == "habit_race_saturday" and GameState.get_run_year_index() == 2 and not last_race_visit().is_empty():
 		return line("line_again" if index == 0 else "home_again")
-	if id not in [LOSS, JANUARY]:
+	if id not in [LOSS, JANUARY, OFFER]:
 		return original
 	for i in range(GameState.event_log.size() - 1, -1, -1):
 		var row: Dictionary = GameState.event_log[i]
 		if row.get("turn") != GameState.turn or row.get("event_id") != id or row.get("choice_index") != index:
 			continue
+		if id == OFFER:
+			# Old completed saves showed the full exchange. Preserve that result.
+			return offer_result(index, original, bool(row.get("offer_had_number", false)))
 		if row.has("loss_fill"):
 			return fill_text(row.loss_fill)
 		if row.has("contact_action"):
@@ -117,4 +134,6 @@ static func result(id: String, index: int, original: String) -> String:
 		if row.get("closed_without_loss", false):
 			return line("flat_end")
 		break
+	if id == OFFER:
+		return offer_result(index, original, FILM.shared_number())
 	return original
