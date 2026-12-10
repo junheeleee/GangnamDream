@@ -86,6 +86,22 @@
     {
       "kind": "background",
       "ids": [
+        "bank_statement_kiosk"
+      ],
+      "relative_path": "backgrounds/bank_statement_kiosk.png",
+      "resolution": "1536x960"
+    },
+    {
+      "kind": "background",
+      "ids": [
+        "broker_source_table"
+      ],
+      "relative_path": "backgrounds/broker_source_table.png",
+      "resolution": "1536x960"
+    },
+    {
+      "kind": "background",
+      "ids": [
         "burnout"
       ],
       "relative_path": "backgrounds/burnout_hospital_room.png",
@@ -327,6 +343,14 @@
     {
       "kind": "background",
       "ids": [
+        "finance_badge_counter"
+      ],
+      "relative_path": "backgrounds/finance_badge_counter.png",
+      "resolution": "1536x960"
+    },
+    {
+      "kind": "background",
+      "ids": [
         "fine_dust_sky"
       ],
       "relative_path": "backgrounds/fine_dust_sky.png",
@@ -546,7 +570,7 @@
     {
       "kind": "background",
       "ids": [
-        "meeting"
+        "meeting_night"
       ],
       "relative_path": "backgrounds/investment_meeting.png",
       "resolution": "1280x800"
@@ -644,6 +668,14 @@
     {
       "kind": "background",
       "ids": [
+        "meeting"
+      ],
+      "relative_path": "backgrounds/meeting_day.png",
+      "resolution": "1536x960"
+    },
+    {
+      "kind": "background",
+      "ids": [
         "military_base_gate"
       ],
       "relative_path": "backgrounds/military_base_gate.png",
@@ -702,6 +734,14 @@
       "ids": [
         "current_workplace",
         "office"
+      ],
+      "relative_path": "backgrounds/office_day.png",
+      "resolution": "1536x960"
+    },
+    {
+      "kind": "background",
+      "ids": [
+        "office_night"
       ],
       "relative_path": "backgrounds/office_desk.png",
       "resolution": "1280x800"
@@ -807,10 +847,34 @@
     {
       "kind": "background",
       "ids": [
-        "realestate_office"
+        "realestate_office_night"
       ],
       "relative_path": "backgrounds/realestate_office.png",
       "resolution": "1280x800"
+    },
+    {
+      "kind": "background",
+      "ids": [
+        "realestate_office"
+      ],
+      "relative_path": "backgrounds/realestate_office_day.png",
+      "resolution": "1536x960"
+    },
+    {
+      "kind": "background",
+      "ids": [
+        "redevelopment_checkin"
+      ],
+      "relative_path": "backgrounds/redevelopment_checkin.png",
+      "resolution": "1536x960"
+    },
+    {
+      "kind": "background",
+      "ids": [
+        "redevelopment_site_office"
+      ],
+      "relative_path": "backgrounds/redevelopment_site_office.png",
+      "resolution": "1536x960"
     },
     {
       "kind": "background",
@@ -820,6 +884,22 @@
       ],
       "relative_path": "backgrounds/regional_train_window_summer.png",
       "resolution": "1280x800"
+    },
+    {
+      "kind": "background",
+      "ids": [
+        "rental_viewing"
+      ],
+      "relative_path": "backgrounds/rental_viewing.png",
+      "resolution": "1536x960"
+    },
+    {
+      "kind": "background",
+      "ids": [
+        "residence_mailboxes"
+      ],
+      "relative_path": "backgrounds/residence_mailboxes.png",
+      "resolution": "1536x960"
     },
     {
       "kind": "background",
@@ -881,6 +961,14 @@
       "kind": "background",
       "ids": [
         "scalping_room"
+      ],
+      "relative_path": "backgrounds/scalping_room_day.png",
+      "resolution": "1536x960"
+    },
+    {
+      "kind": "background",
+      "ids": [
+        "scalping_room_night"
       ],
       "relative_path": "backgrounds/scalping_trading_room.png",
       "resolution": "1280x800"
@@ -1004,6 +1092,14 @@
       ],
       "relative_path": "backgrounds/seoul_subway_transfer_passage_v1.png",
       "resolution": "1584x990"
+    },
+    {
+      "kind": "background",
+      "ids": [
+        "showhome_reception"
+      ],
+      "relative_path": "backgrounds/showhome_reception.png",
+      "resolution": "1536x960"
     },
     {
       "kind": "background",

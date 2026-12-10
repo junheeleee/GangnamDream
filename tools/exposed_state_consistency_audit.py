@@ -130,8 +130,8 @@ DEFAULT_REQUIRED_LAYER_CONTRACTS = {
         "audio_ambience": "current_housing",
     },
     "arc_invest_guidance": {
-        "scene_location": "realestate_office",
-        "visual_background": "realestate_office",
+        "scene_location": "realestate_office_night",
+        "visual_background": "realestate_office_night",
         "audio_ambience": "office",
     },
     "arc_job_first_rejection": {

@@ -328,6 +328,8 @@ python3 tools/generate_mod_manifest.py --check
 | background | `bank_loan_counter_day` | `backgrounds/bank_loan_counter_day.png` | 1280x800 |
 | background | `bank_loan_exit_day` | `backgrounds/bank_loan_exit_day.png` | 1280x800 |
 | background | `bank_service_counter_rainy_day` | `backgrounds/bank_service_counter_rainy_day.png` | 1280x800 |
+| background | `bank_statement_kiosk` | `backgrounds/bank_statement_kiosk.png` | 1536x960 |
+| background | `broker_source_table` | `backgrounds/broker_source_table.png` | 1536x960 |
 | background | `burnout` | `backgrounds/burnout_hospital_room.png` | 1280x800 |
 | background | `cafe` | `backgrounds/cafe_seoul.png` | 1280x800 |
 | background | `casino` | `backgrounds/casino_interior.png` | 1280x800 |
@@ -358,6 +360,7 @@ python3 tools/generate_mod_manifest.py --check
 | background | `finale_cafe_rear_papers` | `backgrounds/finale_cafe_rear_papers_v1.png` | 1584x990 |
 | background | `finale_intake_blue_pen` | `backgrounds/finale_intake_blue_pen_v1.png` | 1584x990 |
 | background | `finale_notice_desk` | `backgrounds/finale_notice_desk_v1.png` | 1584x990 |
+| background | `finance_badge_counter` | `backgrounds/finance_badge_counter.png` | 1536x960 |
 | background | `fine_dust_sky` | `backgrounds/fine_dust_sky.png` | 1672x941 |
 | background | `first_savings_bank_overview` | `backgrounds/first_savings_bank_overview_v1.png` | 1584x990 |
 | background | `gangnam_apartment` | `backgrounds/gangnam_apartment.png` | 1280x800 |
@@ -385,7 +388,7 @@ python3 tools/generate_mod_manifest.py --check
 | background | `hospital_outpatient_cashier_w161` | `backgrounds/hospital_outpatient_cashier_w161_v1.png` | 1584x990 |
 | background | `hotel_lounge_night` | `backgrounds/hotel_lounge_night.png` | 1584x990 |
 | background | `hyunsu_exam_room` | `backgrounds/hyunsu_exam_room_v2.png` | 1584x990 |
-| background | `meeting` | `backgrounds/investment_meeting.png` | 1280x800 |
+| background | `meeting_night` | `backgrounds/investment_meeting.png` | 1280x800 |
 | background | `investment`, `investment_phone`, `trading` | `backgrounds/investment_phone.png` | 1280x800 |
 | background | `jeongseon_casino_entrance` | `backgrounds/jeongseon_casino_entrance.png` | 1280x800 |
 | background | `jeongseon_casino_exterior` | `backgrounds/jeongseon_casino_exterior.png` | 1280x800 |
@@ -397,6 +400,7 @@ python3 tools/generate_mod_manifest.py --check
 | background | `ktx_changwon_winter_night_w188` | `backgrounds/ktx_changwon_winter_night_w188_v1.png` | 1584x990 |
 | background | `late_night` | `backgrounds/late_night_room.png` | 1280x800 |
 | background | `library` | `backgrounds/library.png` | 1280x800 |
+| background | `meeting` | `backgrounds/meeting_day.png` | 1536x960 |
 | background | `military_base_gate` | `backgrounds/military_base_gate.png` | 1672x941 |
 | background | `military` | `backgrounds/military_training_ground.png` | 1280x800 |
 | background | `moving_truck_loading_dusk` | `backgrounds/moving_truck_loading_dusk.png` | 1280x800 |
@@ -404,7 +408,8 @@ python3 tools/generate_mod_manifest.py --check
 | background | `namsan_observation_deck` | `backgrounds/namsan_observation_deck_night.png` | 1280x800 |
 | background | `namsan_tonkatsu_restaurant` | `backgrounds/namsan_tonkatsu_restaurant_night.png` | 1280x800 |
 | background | `namsan_tower` | `backgrounds/namsan_tower_view.png` | 1280x800 |
-| background | `current_workplace`, `office` | `backgrounds/office_desk.png` | 1280x800 |
+| background | `current_workplace`, `office` | `backgrounds/office_day.png` | 1536x960 |
+| background | `office_night` | `backgrounds/office_desk.png` | 1280x800 |
 | background | `office_interview_day` | `backgrounds/office_interview_day.png` | 1280x800 |
 | background | `apartment`, `apartment_balcony` | `backgrounds/oneroom_apartment.png` | 1280x800 |
 | background | `open_chat_screen` | `backgrounds/open_chat_screen.png` | 1672x941 |
@@ -417,8 +422,13 @@ python3 tools/generate_mod_manifest.py --check
 | background | `police_evidence_reception` | `backgrounds/police_evidence_reception.png` | 1280x800 |
 | background | `racetrack_betting` | `backgrounds/racetrack_betting_hall.png` | 1280x800 |
 | background | `racetrack_track` | `backgrounds/racetrack_track_view.png` | 1280x800 |
-| background | `realestate_office` | `backgrounds/realestate_office.png` | 1280x800 |
+| background | `realestate_office_night` | `backgrounds/realestate_office.png` | 1280x800 |
+| background | `realestate_office` | `backgrounds/realestate_office_day.png` | 1536x960 |
+| background | `redevelopment_checkin` | `backgrounds/redevelopment_checkin.png` | 1536x960 |
+| background | `redevelopment_site_office` | `backgrounds/redevelopment_site_office.png` | 1536x960 |
 | background | `ktx_window`, `regional_train_window` | `backgrounds/regional_train_window_summer.png` | 1280x800 |
+| background | `rental_viewing` | `backgrounds/rental_viewing.png` | 1536x960 |
+| background | `residence_mailboxes` | `backgrounds/residence_mailboxes.png` | 1536x960 |
 | background | `restaurant` | `backgrounds/restaurant_korean.png` | 1280x800 |
 | background | `rooftop_day` | `backgrounds/rooftop_daytime.png` | 1280x800 |
 | background | `rooftop_night` | `backgrounds/rooftop_night.png` | 1280x800 |
@@ -426,7 +436,8 @@ python3 tools/generate_mod_manifest.py --check
 | background | `sangchul_cafe_stairs` | `backgrounds/sangchul_cafe_stairs_v2.png` | 1584x990 |
 | background | `sangchul_old_office_landing_w216` | `backgrounds/sangchul_old_office_landing_w216_v1.png` | 1584x990 |
 | background | `sangchul_private_dining` | `backgrounds/sangchul_private_dining.png` | 1280x800 |
-| background | `scalping_room` | `backgrounds/scalping_trading_room.png` | 1280x800 |
+| background | `scalping_room` | `backgrounds/scalping_room_day.png` | 1536x960 |
+| background | `scalping_room_night` | `backgrounds/scalping_trading_room.png` | 1280x800 |
 | background | `seoul_bus_terminal_departure` | `backgrounds/seoul_bus_terminal_departure_v1.png` | 1584x990 |
 | background | `seoul_bus_terminal_night` | `backgrounds/seoul_bus_terminal_night.png` | 1280x800 |
 | background | `cold_snap_street` | `backgrounds/seoul_cold_snap_street.png` | 1280x800 |
@@ -442,6 +453,7 @@ python3 tools/generate_mod_manifest.py --check
 | background | `seoul_subway_platform_bench_w161` | `backgrounds/seoul_subway_platform_bench_w161_v1.png` | 1584x990 |
 | background | `seoul_subway_stopped_w161` | `backgrounds/seoul_subway_stopped_w161_v1.png` | 1584x990 |
 | background | `seoul_subway_transfer_passage` | `backgrounds/seoul_subway_transfer_passage_v1.png` | 1584x990 |
+| background | `showhome_reception` | `backgrounds/showhome_reception.png` | 1536x960 |
 | background | `sinchon_bus_stop_after_rain_night` | `backgrounds/sinchon_bus_stop_after_rain_night.png` | 1280x800 |
 | background | `sinchon_bus_stop_distant_bus_night` | `backgrounds/sinchon_bus_stop_distant_bus_night.png` | 1280x800 |
 | background | `sinchon_bus_stop_sedan_night` | `backgrounds/sinchon_bus_stop_sedan_night.png` | 1280x800 |
