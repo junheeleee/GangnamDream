@@ -80,3 +80,4 @@ Claude가 원고·번역(§7)까지 마쳤다. 배선은 W195~W240의 5장 인�
 경제 모형 `tools/convergence_sim.py`도 실제 사건과 같은 첫 고객 조건을 읽게 한다.
 
 [~] 835 E5 · 창업 30억 측정. `tools/FounderSeries.gd`, `tools/run_founder_series.py`, `tools/run_founder_replay.py`, `tools/founder_offer_cohort.py`의 성공 판정이 생애 최고 순자산을 사용하고 있었다. 12월 8일 결정대로 결말 시점 순자산으로 집계하고 생애 최고는 별도 열에 둔다. 기존 1,516판의 원본은 보존한다.
+[~] W234 밤 사무소 검수에서 결과를 고르면 제품이 낮 원화로 바뀌었다. `scenes/StoryMode.gd`, `tools/StoryBackgroundContextCheck.gd`에서 실제 퇴장 전까지 도입부 사무소를 유지하고 강남대로로 나가는 문단을 대조한다.
