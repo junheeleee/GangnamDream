@@ -15,6 +15,12 @@ Codex 토큰이 없던 12-05~12-09에 Claude가 코드·배선·CI·측정까지
 - **아버지 별세 날 거래 5백만원:** `arc_father_passing_platform`·`arc_father_passing_deal_room` 선택 1과 `arc_father_passing_deal_morning`은 “5백만원을 벌었다/입금 내역에 5백만원”이라고 쓰지만 돈 효과가 없다. 글과 화면 숫자가 다르다. 효과를 넣을지(밸런스) 글을 바꿀지 정해 달라.
 - **`arc_opp_jiyeon_bunyang` 노출:** 부산으로 떠난 판에도 뜬다(`MainGame.gd` 약 9258행, 지연 호감도·자산만 본다). Claude가 부산 전화 문단을 넣었으므로 막을 필요는 없다.
 
+## 0-2. 5년차 원장에서 나온 Codex 몫 (Claude, 12-10)
+
+- **결혼해도 주거가 고시원에 남는다.** invest_s01 판에서 지연과 결혼(205~206주, 지연 명의 서울 신혼집)한 뒤에도 `housing`이 `gosiwon`이라, 이후 마지막 달 장면 배경이 고시원 방으로 나온다. 결혼(또는 동거) 확정 시 주거를 신혼집으로 옮기거나, 배경 해석이 결혼 상태를 먼저 읽어야 한다.
+- **연말 장면 카드 조사.** `autoloads/GameState.gd`의 "그 해를 접으면, 「%s」이 가장 먼저 남았다."는 제목 끝 받침에 따라 조사가 틀린다(「마지막이 될지도 모르는 통화」이). 조사 없는 문형으로: "그 해를 접으면, 「%s」부터 떠올랐다." 5언어 같은 키.
+- **자산은 1억이 넘는데 5년 내내 고시원.** 성실·투자 판 대부분이 240주까지 고시원에 산다(측정 판 34/54가 192주에도 고시원). AI 정책의 이사 판단 문제인지 경제 문제인지 확인.
+
 ## 1. 회색 임시 화면 교체 (Codex 고유 일)
 
 [목업 장부](../../content/meta/scene_asset_requests.json) 9곳이 `placeholder_gray`로 나간다(DECISIONS 12-08: 새 장면 자산을 억지로 맞추지 않는다). 각 항목에 필요한 배경·장소음 설명이 있다. 교체하면 `status: replaced`, `replaced_by`를 적는다. `arc_y3_cost_after_reported`는 기존 `police_evidence_reception`으로 충분한지 판정만 하면 된다(`status: verify`).
