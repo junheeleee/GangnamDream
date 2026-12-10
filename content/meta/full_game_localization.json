@@ -117112,32 +117112,32 @@
         "target_sha256": "53fe5159ca24ede5542b505d4205104e9deeae363d4b0516b2825c045356710f"
       },
       "events:arc_final_countdown_career_executed:/choices/0/result_text": {
-        "source_sha256": "7d32efb67e2c61cdb6572a60e72b2186873138fb4f79019e8a4dc7deb34146f8",
-        "target_sha256": "83cf4f6223a90df9044037dea186c30ebf2a71c5e1e4a7b64c94f76a219168df"
+        "source_sha256": "f24afe5c9fb4331ee2da283a5bd10b66b7e60dcefb312c36519eba5ca7a03be5",
+        "target_sha256": "a72d0e7a763edf9b1fd83b00c12af6fa3a10ac2f8532208d0f63204abbbb3966"
       },
       "events:arc_final_countdown_career_executed:/choices/0/text": {
         "source_sha256": "17fb5fe98eb73b6c5ce9a40c80be8f4886112a5146eeea2104e79d97449877c6",
         "target_sha256": "36d72cc1b0e6bf858ee7c3391694a5635a759fb5811e875b93598ec29e56b062"
       },
       "events:arc_final_countdown_career_executed:/choices/1/result_text": {
-        "source_sha256": "2734b7894111ba58c5a6f66fbfc595f57119ff040a90311f1c2a990384d20bbe",
-        "target_sha256": "27d8baa2a2af89de556f0539482a4261c1d2283c94688b20516ddf4a888b7f61"
+        "source_sha256": "21cf0b8a003671cfeca24c49786af5d7c6f44337eab443f3bc185817717bce6c",
+        "target_sha256": "26261d91696a3b5ba631c95b9caf5368191e297cbcaff97b85aab40d0badabac"
       },
       "events:arc_final_countdown_career_executed:/choices/1/text": {
         "source_sha256": "eb5e64aebac67d64aab7c06a7e47eab95226893b7845c7c26d6a8cea7126c7bc",
         "target_sha256": "a773914b641b44361aacccfffa67e458ab0dfbe6d0de27572974469f0bc2351c"
       },
       "events:arc_final_countdown_career_executed:/choices/2/result_text": {
-        "source_sha256": "52b06d73ecbaa45e15f2473366f5cc2dd814602549895bd6d2b61154263e4fc0",
-        "target_sha256": "b60f015215d598b77f9d724f916d4d947988ea4a0bab213b0104d3c0f588fac6"
+        "source_sha256": "80f851e373a66192703f1d671a0347e13b48794f847a100dde0b1fd9b960bbfa",
+        "target_sha256": "5b929f1afab77eb5d95579c5ad22cfe2d0cac8f72a7fa26aa40372981c4e71e3"
       },
       "events:arc_final_countdown_career_executed:/choices/2/text": {
         "source_sha256": "216360c12c721c97c564fb3329e06a2bb35065504b8e2c21fc8e1b3f180aa9bf",
         "target_sha256": "7c2b973f1855559251044597ef1ee7ca3914e4ec45b7574ded7c21a7aa4e560f"
       },
       "events:arc_final_countdown_career_executed:/description": {
-        "source_sha256": "d3b4dd4aee854d85f06ad1f8fdccdf17f2324fdd65e6199c230059b3d7b8cc55",
-        "target_sha256": "d241c29df9f42f9f76a621a0842a8a1ee6fb6e2612474561db9b2f5d5d20483e"
+        "source_sha256": "7c860a4f4dfc759cc8def3a0033cf69c2dc6274d7fe454395e3618f735155825",
+        "target_sha256": "a34c437bbf205a5b02993a6f9805a3fa11495cbab3712cc5e008714ef0c06d6c"
       },
       "events:arc_final_countdown_career_executed:/title": {
         "source_sha256": "9d7de3adba4f0447a72d35fe5d6751e486518bb374336148d6417f8f84bfb08a",
@@ -178966,32 +178966,32 @@
         "target_sha256": "18a7d4c3126bfea5d999208813c8a6a1afe9a1a2eb033827475766f17d3cd002"
       },
       "events:arc_final_countdown_career_executed:/choices/0/result_text": {
-        "source_sha256": "7d32efb67e2c61cdb6572a60e72b2186873138fb4f79019e8a4dc7deb34146f8",
-        "target_sha256": "759b32f1f47fbe5874fa2b7847cf97a9b6f5fdda52a1d040e521e6d8f7fd88db"
+        "source_sha256": "f24afe5c9fb4331ee2da283a5bd10b66b7e60dcefb312c36519eba5ca7a03be5",
+        "target_sha256": "604b1d93a585fd024f1fafc5c5a3663592b01a0a4eae168331be56afeecaeee4"
       },
       "events:arc_final_countdown_career_executed:/choices/0/text": {
         "source_sha256": "17fb5fe98eb73b6c5ce9a40c80be8f4886112a5146eeea2104e79d97449877c6",
         "target_sha256": "7ee4501112183cd7de8bc424c88133e613fca6f6c3095bd7d0dc6b932e6b2af1"
       },
       "events:arc_final_countdown_career_executed:/choices/1/result_text": {
-        "source_sha256": "2734b7894111ba58c5a6f66fbfc595f57119ff040a90311f1c2a990384d20bbe",
-        "target_sha256": "c68b4965f3c5a84e7e30c135c16bf72475b96ef1201637c6dfea8b5f3121cd50"
+        "source_sha256": "21cf0b8a003671cfeca24c49786af5d7c6f44337eab443f3bc185817717bce6c",
+        "target_sha256": "4721d4c4ab4e0bf1374444d6d9b1900c9b7eae3b3a949efee61ddd4232bbd827"
       },
       "events:arc_final_countdown_career_executed:/choices/1/text": {
         "source_sha256": "eb5e64aebac67d64aab7c06a7e47eab95226893b7845c7c26d6a8cea7126c7bc",
         "target_sha256": "9598ae619a531af26b47df5d87fb0bf21b0be798ba683cbda51b31b5bf6e82d6"
       },
       "events:arc_final_countdown_career_executed:/choices/2/result_text": {
-        "source_sha256": "52b06d73ecbaa45e15f2473366f5cc2dd814602549895bd6d2b61154263e4fc0",
-        "target_sha256": "a085563683f871b53f0428340b269980a15eea7dde6d370805425b5a051c3799"
+        "source_sha256": "80f851e373a66192703f1d671a0347e13b48794f847a100dde0b1fd9b960bbfa",
+        "target_sha256": "8a34be4afb920447e933fe7d2a4739cf97bf03a8fe8467c119a951fc8bc60b27"
       },
       "events:arc_final_countdown_career_executed:/choices/2/text": {
         "source_sha256": "216360c12c721c97c564fb3329e06a2bb35065504b8e2c21fc8e1b3f180aa9bf",
         "target_sha256": "204c02304e7f39b0b37172b1b472eae3abbcd4c19d4e2327208ab7852f492650"
       },
       "events:arc_final_countdown_career_executed:/description": {
-        "source_sha256": "d3b4dd4aee854d85f06ad1f8fdccdf17f2324fdd65e6199c230059b3d7b8cc55",
-        "target_sha256": "b80febdc28f202da93955c440cf3eeca5f8e5b7efa5bf8d9317a6634bc58a8d3"
+        "source_sha256": "7c860a4f4dfc759cc8def3a0033cf69c2dc6274d7fe454395e3618f735155825",
+        "target_sha256": "a5664614662634c36a1eb0d31be510176b8853f2bdac2961c01902d628757b95"
       },
       "events:arc_final_countdown_career_executed:/title": {
         "source_sha256": "9d7de3adba4f0447a72d35fe5d6751e486518bb374336148d6417f8f84bfb08a",
@@ -240820,32 +240820,32 @@
         "target_sha256": "f297c635853f8076096cb2c653396419379927520f0cc93795957b20d46a5732"
       },
       "events:arc_final_countdown_career_executed:/choices/0/result_text": {
-        "source_sha256": "7d32efb67e2c61cdb6572a60e72b2186873138fb4f79019e8a4dc7deb34146f8",
-        "target_sha256": "bab407bc6b18d9eca481783d6224f6e32193def6156d79b0721cd4ed425214f7"
+        "source_sha256": "f24afe5c9fb4331ee2da283a5bd10b66b7e60dcefb312c36519eba5ca7a03be5",
+        "target_sha256": "ac4ed6597ff9d4b9349c2537f7d2a32b5609e823af7e50bd8a748c27c7edfd4b"
       },
       "events:arc_final_countdown_career_executed:/choices/0/text": {
         "source_sha256": "17fb5fe98eb73b6c5ce9a40c80be8f4886112a5146eeea2104e79d97449877c6",
         "target_sha256": "1487f460c394120615c241029dbf0670bb3e908d17458ed74652d9ff2a72a4c2"
       },
       "events:arc_final_countdown_career_executed:/choices/1/result_text": {
-        "source_sha256": "2734b7894111ba58c5a6f66fbfc595f57119ff040a90311f1c2a990384d20bbe",
-        "target_sha256": "df70a8968791687935007536bf83fc39ec25805d1f4ff98b6c9c4ee148170bf9"
+        "source_sha256": "21cf0b8a003671cfeca24c49786af5d7c6f44337eab443f3bc185817717bce6c",
+        "target_sha256": "c648c8db7a3006c2dd4951fbfebaa02778511a23326f502a4086370aa690c280"
       },
       "events:arc_final_countdown_career_executed:/choices/1/text": {
         "source_sha256": "eb5e64aebac67d64aab7c06a7e47eab95226893b7845c7c26d6a8cea7126c7bc",
         "target_sha256": "79a777413b4383e03a562d307da4270d2274665a112d201823acf8c363606519"
       },
       "events:arc_final_countdown_career_executed:/choices/2/result_text": {
-        "source_sha256": "52b06d73ecbaa45e15f2473366f5cc2dd814602549895bd6d2b61154263e4fc0",
-        "target_sha256": "30b6f16ff89aebfb13026383b09fdaaaab0340114a961d469294bc68ddd5145c"
+        "source_sha256": "80f851e373a66192703f1d671a0347e13b48794f847a100dde0b1fd9b960bbfa",
+        "target_sha256": "f0e178aae2b13dd2a6731129d5e659d97e5aec829efe58d19183abacbb521b0b"
       },
       "events:arc_final_countdown_career_executed:/choices/2/text": {
         "source_sha256": "216360c12c721c97c564fb3329e06a2bb35065504b8e2c21fc8e1b3f180aa9bf",
         "target_sha256": "8096b1cbff93442b096a973a6377650f52ef19392626b2b1c24ad7ae1ea633ec"
       },
       "events:arc_final_countdown_career_executed:/description": {
-        "source_sha256": "d3b4dd4aee854d85f06ad1f8fdccdf17f2324fdd65e6199c230059b3d7b8cc55",
-        "target_sha256": "52d267fcf18acdd8eba80a05ad92a343295f0b6c162bd2aa3238a3d8a8043bcb"
+        "source_sha256": "7c860a4f4dfc759cc8def3a0033cf69c2dc6274d7fe454395e3618f735155825",
+        "target_sha256": "5511b82d81f0f8295abe2e5579dfa79ff8e9d36a379881ccc58afff80b27d094"
       },
       "events:arc_final_countdown_career_executed:/title": {
         "source_sha256": "9d7de3adba4f0447a72d35fe5d6751e486518bb374336148d6417f8f84bfb08a",
@@ -241245,7 +241245,7 @@
       }
     }
   },
-  "accepted_sha256": "4c8047203f37b641f97e37d8758a5bedb96cd493b9a4123020ee1e0a6f87d7e0",
+  "accepted_sha256": "123f8f306e5f2bb4c340212f8e70611c8ead12047d1492e20bdc07da4cea0428",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {
