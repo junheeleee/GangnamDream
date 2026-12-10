@@ -76,7 +76,8 @@ def measure(root, folders, count, seed, founder_only=False):
             rng = random.Random(seed + index)
             stats["new_games"] += 1
             stats["founded"] += int(founded)
-            reached_goal = max(final["peak_net_won"], final["total_assets"]) >= 3_000_000_000
+            terminal_assets = final["total_assets"]
+            peak = max(terminal_assets, final["peak_net_won"])
             for row in draws:
                 chances = {float(k): v for k, v in row["alternatives"].items()}
                 if weight not in chances:
@@ -86,10 +87,13 @@ def measure(root, folders, count, seed, founder_only=False):
                     continue
                 stats["offered"] += 1
                 stats["startup_exit"] += 1
-                reached_goal = max(row["peak"], row["net"] + payout) >= 3_000_000_000
+                terminal_assets = row["net"] + payout
+                peak = max(row["peak"], terminal_assets)
                 break
             else:
                 stats["startup_exit"] += int(final["ending"] == "startup_exit")
+            reached_goal = terminal_assets >= 3_000_000_000
+            stats["peak_goal"] += int(peak >= 3_000_000_000)
             stats["goal"] += int(reached_goal)
             stats["founder_goal"] += int(founded and reached_goal)
         results[str(weight)] = dict(stats)

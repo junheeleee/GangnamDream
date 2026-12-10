@@ -65,7 +65,8 @@ func _run() -> void:
 		return
 	result.ending = ending
 	result.terminal_week = GameState.turn
-	result.peak = maxf(result.peak, GameState.peak_asset)
+	result.terminal_assets = GameState.get_total_asset_value()
+	result.peak = maxf(result.terminal_assets, maxf(result.peak, GameState.peak_asset))
 	print("FOUNDER_SERIES ", JSON.stringify(result))
 	story.free()
 	print("FOUNDER_SERIES_MS ", Time.get_ticks_msec() - started)
