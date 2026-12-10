@@ -319,6 +319,27 @@ static func append_finale_ingress(
 	return _insert_owned_successor(state, source_event_id, event_id)
 
 
+## Only a newly applied answer may add this root. A closed old save keeps
+## its original chain, even if today's lesson would have led to the chart.
+static func append_lesson_chart(event_id: String, choice_index: int) -> String:
+	if event_id != "arc_invest_guidance" or choice_index != 0 or not is_full_run():
+		return ""
+	if GameState.is_game_over or not valid_session() \
+			or _applied_choice_witness(event_id, choice_index, GameState.turn).is_empty():
+		return ""
+	var state := snapshot()
+	if not _current_uncompleted_turn(state) or state.routine_receipts.has(str(GameState.turn)):
+		return ""
+	if state.chain.is_empty() or state.chain.closed:
+		return ""
+	var admit := func(chart: String) -> bool:
+		return not DataRegistry.find_event(chart).is_empty() \
+				and _read_record(state, GameState.turn, chart).is_empty() \
+				and _insert_owned_successor(state, event_id, chart)
+	return preload("res://systems/InvestBranchBeats.gd").take_lesson_chart(
+			GameState.flags, GameState.turn, GameState.housing, admit)
+
+
 static func _insert_owned_successor(state: Dictionary, source_event_id: String, event_id: String) -> bool:
 	var chain: Dictionary = state["chain"]
 	var pending: Array = chain["pending_event_ids"]

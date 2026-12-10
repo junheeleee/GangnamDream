@@ -10906,6 +10906,9 @@ func _on_choice(idx: int):
 			result = _fmt(_decision_result(current_event_id, idx, str(choice.get("result_text", ""))))
 		if record_offer:
 			GameState.event_log.back()["offered_decision"] = offered_decision
+		var lesson_chart := FULL_STORY_FLOW.append_lesson_chart(current_event_id, idx)
+		if not lesson_chart.is_empty():
+			_queue.push_front(lesson_chart)
 		if v2_choice_transaction:
 			var story_recorded := DEMO_CORE_LOOP_V2.note_story_choice(
 				current_event_id, idx, _queue)

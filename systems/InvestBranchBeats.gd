@@ -18,6 +18,7 @@ extends RefCounted
 const ENGINE := preload("res://systems/BranchBeats.gd")
 const LEDGER_PATH := "res://content/meta/invest_branch_ledger.json"
 const STATE_FLAG := "invest_branch_state"
+const FIRST_CHART := "arc_ch1_invest_first_chart"
 
 static var _ledger_cache: Dictionary = {}
 
@@ -42,3 +43,11 @@ static func take_scene(flags: Dictionary, turn: int, housing: String, portfolio:
 	var ctx := {"turn": turn, "housing": housing, "portfolio": portfolio, "prices": prices}
 	ctx.merge(extra)
 	return ENGINE.take(source, STATE_FLAG, flags, ctx, event_exists)
+
+## The lesson can end at home before another scheduled week starts. Use the
+## same admission, housing, date, cooldown and used list as a free-week beat.
+static func take_lesson_chart(flags: Dictionary, week: int, housing: String, admit: Callable) -> String:
+	if flags.get("arc_ch1_invest_chart_seen", false):
+		return ""
+	var only_chart := func(id: String) -> bool: return id == FIRST_CHART and admit.call(id)
+	return take_scene(flags, week, housing, {}, {}, only_chart)

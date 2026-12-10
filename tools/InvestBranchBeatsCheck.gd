@@ -15,6 +15,7 @@ func _ready() -> void:
 	_check_ledger()
 	_check_gate_order_gap()
 	_check_housing_and_window()
+	_check_lesson_successor()
 	_check_loss_beat()
 	_check_json_round_trip()
 	_check_market_choices()
@@ -90,6 +91,21 @@ func _check_loss_beat() -> void:
 	down["invest_branch_state"] = {"used": ["arc_ch1_invest_first_chart", "arc_ch1_theme_invest_deep"], "last_turn": 20}
 	_expect(BEATS.take_scene(down, 30, "villa", holding, {"kospi_etf": 30000.0}, _always) == "arc_invest_first_loss",
 		"the first-loss scene missed a real loss")
+
+
+func _check_lesson_successor() -> void:
+	var gate := _gate()
+	for blocked in [[16, "gosiwon"], [35, "gosiwon"], [22, "studio"]]:
+		_expect(BEATS.take_lesson_chart(gate, blocked[0], blocked[1], _always).is_empty(), "lesson ignored housing or calendar")
+	_expect(BEATS.take_lesson_chart({}, 22, "gosiwon", _always).is_empty(), "declined lesson admitted chart")
+	_expect(BEATS.take_lesson_chart(gate, 22, "gosiwon", func(_id): return false).is_empty(), "unowned chart was consumed")
+	var already_read := _gate()
+	already_read["arc_ch1_invest_chart_seen"] = true
+	_expect(BEATS.take_lesson_chart(already_read, 22, "gosiwon", _always).is_empty(), "old read chart replayed")
+	_expect(BEATS.take_lesson_chart(gate, 22, "gosiwon", _always) == BEATS.FIRST_CHART, "accepted lesson did not admit the home chart")
+	var loaded: Dictionary = JSON.parse_string(JSON.stringify(gate))
+	_expect(BEATS.take_lesson_chart(loaded, 22, "gosiwon", _always).is_empty(), "restored lesson duplicated chart")
+	_expect(BEATS.take_scene(loaded, 25, "gosiwon", {}, {}, _always) == "arc_ch1_theme_invest_deep", "following week's study did not remember chart")
 
 
 func _check_json_round_trip() -> void:

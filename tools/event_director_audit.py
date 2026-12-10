@@ -258,18 +258,46 @@ def follow_up_targets(events: list[dict[str, Any]]) -> set[str]:
 
 @lru_cache(maxsize=1)
 def deferred_choice_edges() -> dict[str, set[str]]:
-    """Reservations made inside an event-specific GameState.apply_choice branch."""
     source = (ROOT / "autoloads" / "GameState.gd").read_text(encoding="utf-8")
-    body = source.split("func apply_choice(", 1)[1].split("\nfunc ", 1)[0]
-    edges: dict[str, set[str]] = {}
-    for source_id, branch in re.findall(
-        r'^\tif event\.get\("id"\) == "([a-z0-9_]+)"[^\n]*:\n((?:\t\t[^\n]*\n)+)',
-        body, re.MULTILINE,
-    ):
-        targets = re.findall(r'^\t\tadd_deferred_event\("([a-z0-9_]+)",', branch, re.MULTILINE)
-        edges.setdefault(source_id, set()).update(targets)
-    return edges
+    return parse_deferred_choice_edges(source)
 
+
+def parse_deferred_choice_edges(source: str) -> dict[str, set[str]]:
+    """Attribute literal reservations to positive event-ID guards in apply_choice."""
+    body = source.split("func apply_choice(", 1)[1].split("\nfunc ", 1)[0]
+    event_id = r'event\.get\("id"(?:, "")?\)'
+    identity = event_id
+    if re.search(r'^\tvar id := str\(' + event_id + r'\)$', body, re.MULTILINE):
+        identity = f"(?:{event_id}|id)"
+    literal = r'"[a-z0-9_]+"'
+    selector = re.compile(
+        rf'{identity} (?:== ({literal})|in \[({literal}(?:,\s*{literal})*)\])'
+    )
+    guards: list[tuple[int, set[str]]] = []
+    edges: dict[str, set[str]] = {}
+    for line in body.splitlines():
+        statement = line.lstrip("\t")
+        if not statement or statement.startswith("#"):
+            continue
+        indent = len(line) - len(statement)
+        while guards and guards[-1][0] >= indent:
+            guards.pop()
+        if statement.startswith(("if ", "elif ")) and statement.endswith(":"):
+            condition = statement.split(" ", 1)[1][:-1]
+            if " or " not in condition:
+                for term in condition.split(" and "):
+                    match = selector.fullmatch(term)
+                    if match:
+                        sources = set(re.findall(r'"([a-z0-9_]+)"', match.group(1) or match.group(2)))
+                        if guards:
+                            sources &= guards[-1][1]
+                        guards.append((indent, sources))
+        elif guards:
+            target = re.match(r'add_deferred_event\("([a-z0-9_]+)",', statement)
+            if target:
+                for source_id in guards[-1][1]:
+                    edges.setdefault(source_id, set()).add(target.group(1))
+    return edges
 
 def event_follow_up_targets(event: dict[str, Any]) -> set[str]:
     targets = set(deferred_choice_edges().get(str(event.get("id", "")), set()))
@@ -1028,6 +1056,10 @@ def main() -> int:
     ]
 
     errors = validate_manifest(manifest, events)
+    reservations = deferred_choice_edges()
+    for founder_event in ("drama_startup_offer", "startup_opportunity"):
+        if "startup_first_user_traction" not in reservations.get(founder_event, set()):
+            errors.append(f"{founder_event} lost its deferred first-customer visit")
     errors.extend(lifecycle_errors)
     catalog_random = [event for event in events if is_catalog_random(event)]
     direct_targets = follow_up_targets(events)

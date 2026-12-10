@@ -7,17 +7,46 @@ from pathlib import Path
 import scene_presupposition_audit as audit
 
 
+def chapter_acknowledgements(path, scenes):
+    # Chapter title cards consume an authored "Start" action without opening the
+    # normal choice UI. Verify that action against the weekly save's event log.
+    pending = {(s["week"], s["id"]) for s in scenes
+               if s["choice"] is None and s["id"].startswith("chapter_card_")}
+    found = {}
+    trace = path.with_suffix(".jsonl")
+    if not pending or not trace.is_file():
+        return found
+    with trace.open() as stream:
+        for line in stream:
+            if '"week_open"' not in line:
+                continue
+            record = json.loads(line)
+            if record["record_type"] != "week_open":
+                continue
+            for entry in record["payload"]["state"].get("event_log", []):
+                key = (entry.get("turn"), entry.get("event_id"))
+                if key in pending and isinstance(entry.get("choice_index"), int):
+                    found[key] = entry["choice_index"]
+                    pending.remove(key)
+            if not pending:
+                break
+    return found
+
+
 def check_run(path, events, sources):
     counts = Counter()
     errors = []
     history = {"seen": {}, "chose": set(), "knows": {}}
     indices = defaultdict(set)
     weeks = defaultdict(list)
+    last_choice = {}
     lines = path.read_text().splitlines()
     books = [json.loads(line.removeprefix("FACT_BOOK ")) for line in lines if line.startswith("FACT_BOOK ")]
     if len(books) != 1 or not any(line == "Y1_DONE" or line.startswith("RUN_DONE week=") for line in lines):
         return counts, ["missing final ledger or completion marker"]
-    for scene in audit.parse_run(path):
+    scenes = audit.parse_run(path)
+    cards = chapter_acknowledgements(path, scenes)
+    for scene in scenes:
         eid = scene["id"]
         weeks[eid].append(scene["week"])
         results = []
@@ -27,6 +56,13 @@ def check_run(path, events, sources):
             counts["clauses"] += len(verdicts)
         if results != scene["state"].get("fact_verdicts"):
             errors.append(f"W{scene['week']} {eid}: expected {results}, runtime {scene['state'].get('fact_verdicts')}")
+        if scene["choice"] is None and eid.startswith("chapter_card_"):
+            scene["choice"] = cards.get((scene["week"], eid))
+            if scene["choice"] is None:
+                errors.append(f"W{scene['week']} {eid}: missing chapter start receipt")
+            else:
+                counts["chapter_starts"] += 1
+        last_choice[eid] = scene["choice"]
         audit.observe(history, scene, sources)
         if scene["choice"] is not None:
             indices[eid].add(scene["choice"])
@@ -49,8 +85,8 @@ def check_run(path, events, sources):
         stored = (row.get("count"), row.get("first_week"), row.get("last_week"))
         if stored != observed:
             errors.append(f"{eid}: observed visits/first/last {observed}, stored {stored}")
-        if not indices[eid].issubset(row.get("choices", [])):
-            errors.append(f"{eid}: observed {sorted(indices[eid])}, stored {facts[eid]}")
+        if set(row.get("choices", [])) != indices[eid] or row.get("choice") != last_choice[eid]:
+            errors.append(f"{eid}: observed choices {sorted(indices[eid])}, last {last_choice[eid]}; stored {row}")
     counts["choices"] += len(history["chose"])
     return counts, errors
 

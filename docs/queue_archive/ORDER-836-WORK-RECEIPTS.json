@@ -1,0 +1,236 @@
+[
+  {
+    "policy": "자동 우선",
+    "profile": "employed_strain_s01",
+    "ending": "sangchul_reckoning",
+    "min_health": 40.0,
+    "final_job": "한빛유통 물류센터 운영지원 계약직",
+    "career_flags": [],
+    "route": [
+      [
+        5,
+        "v2_hanbit_interview",
+        1,
+        "  \"현장 담당자와 다시 세고, 차이가 난 시점을 찾겠습니다.\""
+      ],
+      [
+        17,
+        "v2_hanbit_offer_message",
+        0,
+        "  “월요일부터 출근하겠습니다.”"
+      ],
+      [
+        52,
+        "health_sleep_debt",
+        1,
+        "  커피로 버틴다. 할 게 있다"
+      ],
+      [
+        54,
+        "health_sleep_debt",
+        1,
+        "  커피로 버틴다. 할 게 있다"
+      ],
+      [
+        96,
+        "arc_father_04_visit",
+        0,
+        "  문을 열고 \"아버지 잘못 아니에요\"라고 한다"
+      ]
+    ],
+    "sha256": "4f20fd22b8462ddc09303954cb3e723d245ef32cb9a199be51f2d553c60afb00"
+  },
+  {
+    "policy": "자동 우선",
+    "profile": "employed_strain_s02",
+    "ending": "sangchul_reckoning",
+    "min_health": 50.0,
+    "final_job": "한빛유통 물류센터 운영지원 계약직",
+    "career_flags": [],
+    "route": [
+      [
+        5,
+        "v2_hanbit_interview",
+        0,
+        "  \"입고와 출고 기록부터 시간순으로 맞춰 보겠습니다.\""
+      ],
+      [
+        17,
+        "v2_hanbit_offer_message",
+        0,
+        "  “월요일부터 출근하겠습니다.”"
+      ],
+      [
+        51,
+        "health_sleep_debt",
+        1,
+        "  커피로 버틴다. 할 게 있다"
+      ],
+      [
+        96,
+        "arc_father_04_visit",
+        0,
+        "  문을 열고 \"아버지 잘못 아니에요\"라고 한다"
+      ],
+      [
+        178,
+        "health_sleep_debt",
+        1,
+        "  커피로 버틴다. 할 게 있다"
+      ]
+    ],
+    "sha256": "24e2613bf01a51863ad3f8b87afd731c2d5f825ddeb9f597847d91e543f6de46"
+  },
+  {
+    "policy": "자동 우선",
+    "profile": "employed_strain_s03",
+    "ending": "late_call",
+    "min_health": 52.0,
+    "final_job": "한빛유통 물류센터 운영지원 계약직",
+    "career_flags": [],
+    "route": [
+      [
+        5,
+        "v2_hanbit_interview",
+        0,
+        "  \"입고와 출고 기록부터 시간순으로 맞춰 보겠습니다.\""
+      ],
+      [
+        17,
+        "v2_hanbit_offer_message",
+        0,
+        "  “월요일부터 출근하겠습니다.”"
+      ],
+      [
+        96,
+        "arc_father_04_visit",
+        0,
+        "  문을 열고 \"아버지 잘못 아니에요\"라고 한다"
+      ],
+      [
+        127,
+        "health_sleep_debt",
+        1,
+        "  커피로 버틴다. 할 게 있다"
+      ]
+    ],
+    "sha256": "2c7c3e32446b1c60a8b38b55feddf7238e9e49e9b35ac95e6a2ad98005cb1873"
+  },
+  {
+    "policy": "지정 입력 우선",
+    "profile": "employed_strain_s01",
+    "ending": "healthy_retirement",
+    "min_health": 41.0,
+    "final_job": "한빛유통 물류센터 운영지원 계약직",
+    "career_flags": [],
+    "route": [
+      [
+        5,
+        "v2_hanbit_interview",
+        0,
+        "  \"입고와 출고 기록부터 시간순으로 맞춰 보겠습니다.\""
+      ],
+      [
+        17,
+        "v2_hanbit_offer_message",
+        0,
+        "  “월요일부터 출근하겠습니다.”"
+      ],
+      [
+        61,
+        "health_sleep_debt",
+        1,
+        "  커피로 버틴다. 할 게 있다"
+      ],
+      [
+        67,
+        "health_sleep_debt",
+        1,
+        "  커피로 버틴다. 할 게 있다"
+      ],
+      [
+        96,
+        "arc_father_04_visit",
+        3,
+        "  병실에 들어가지 않고 서울로 돌아간다"
+      ]
+    ],
+    "sha256": "ec02edc52a948d7c3afd4456bdaa7696aeb0bd0ca7bc7e1678b94a3d0187998a"
+  },
+  {
+    "policy": "지정 입력 우선",
+    "profile": "employed_strain_s02",
+    "ending": "healthy_retirement",
+    "min_health": 47.0,
+    "final_job": "한빛유통 물류센터 운영지원 계약직",
+    "career_flags": [],
+    "route": [
+      [
+        5,
+        "v2_hanbit_interview",
+        0,
+        "  \"입고와 출고 기록부터 시간순으로 맞춰 보겠습니다.\""
+      ],
+      [
+        17,
+        "v2_hanbit_offer_message",
+        0,
+        "  “월요일부터 출근하겠습니다.”"
+      ],
+      [
+        52,
+        "health_sleep_debt",
+        1,
+        "  커피로 버틴다. 할 게 있다"
+      ],
+      [
+        54,
+        "health_sleep_debt",
+        1,
+        "  커피로 버틴다. 할 게 있다"
+      ],
+      [
+        96,
+        "arc_father_04_visit",
+        3,
+        "  병실에 들어가지 않고 서울로 돌아간다"
+      ]
+    ],
+    "sha256": "2ab1ae1cf6d406dbf5a401b47aa561585751542943ec388710d8ea8c66c850cb"
+  },
+  {
+    "policy": "지정 입력 우선",
+    "profile": "employed_strain_s03",
+    "ending": "healthy_retirement",
+    "min_health": 52.0,
+    "final_job": "한빛유통 물류센터 운영지원 계약직",
+    "career_flags": [],
+    "route": [
+      [
+        5,
+        "v2_hanbit_interview",
+        0,
+        "  \"입고와 출고 기록부터 시간순으로 맞춰 보겠습니다.\""
+      ],
+      [
+        17,
+        "v2_hanbit_offer_message",
+        0,
+        "  “월요일부터 출근하겠습니다.”"
+      ],
+      [
+        96,
+        "arc_father_04_visit",
+        3,
+        "  병실에 들어가지 않고 서울로 돌아간다"
+      ],
+      [
+        156,
+        "health_sleep_debt",
+        1,
+        "  커피로 버틴다. 할 게 있다"
+      ]
+    ],
+    "sha256": "6973394889cf4a3b2f16c593a4eefc7af5dfc713faeebf17417c503c49c8a3fd"
+  }
+]

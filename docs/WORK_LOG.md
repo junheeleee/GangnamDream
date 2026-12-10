@@ -2,9 +2,7 @@
 
 ## 2026-12-10
 
-- [공개용 맥 데모 12.10.3 · 5언어 W48 · 정식판 W49](queue_archive/ORDER-844-DEC10-PLAYTEST.md#공개용-패키지).
-
-- [장소·맥 RC·사실 장부·4년차·직장 계약 4판](queue_active/ORDER-844.md#codex-의견-2026-12-10).
+- [공개 맥 데모·창업·장면 장부 54판·UI 9화면·손조작 500회](queue_archive/ORDER-844-DEC10-PLAYTEST.md).
 
 - Claude: [장면 전제 원장 4년차](queue_backlog/CLAUDE-CONSISTENCY-LEDGER-2026-12-10.md#4년차-진행). 82장면을 읽어 원장 405사건·전제 280개, 어긋남 약 20곳 수리(5언어). Codex 몫 2건은 인수인계 0-1.
 - Claude: [장면 전제 원장 3년차](queue_backlog/CLAUDE-CONSISTENCY-LEDGER-2026-12-10.md#3년차-진행) 108장면, 약 25곳 수리(5언어), 54판 재측정 통과. 상철 상환금은 아버지 계좌로(사용자 결정).

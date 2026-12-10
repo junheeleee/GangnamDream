@@ -82,7 +82,8 @@ def main():
     inputs = [args.profile] + [args.project / s for s in (
         "scenes/MainGame.gd", "scenes/StoryMode.gd", "tools/FounderSeries.gd", "tools/FounderReplay.gd",
         "autoloads/GameState.gd", "autoloads/EventManager.gd", "autoloads/SaveManager.gd",
-        "systems/FullStoryFlow.gd", "content/events/arc_events.json", "content/events/arc_pre_ending.json",
+        "systems/FullStoryFlow.gd", "systems/InvestBranchBeats.gd", "systems/BranchBeats.gd",
+        "content/meta/invest_branch_ledger.json", "content/events/arc_events.json", "content/events/arc_pre_ending.json",
         "content/events/life_events.json", "content/events/drama_events.json", "content/meta/event_director.json")]
     identity = {str(p.relative_to(args.project)) if args.project in p.parents else "profile":
                 hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs}
