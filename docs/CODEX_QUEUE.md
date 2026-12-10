@@ -65,17 +65,17 @@
 
 | 순서 | 상태 | 항목 | 실행 사양 | 현재 게이트 |
 |---:|:---:|---|---|---|
-| 1 | [~] | ORDER-844 · 본편 토대 | [844](queue_active/ORDER-844.md) | 맥 RC 검수 완료 |
-| 2 | [~] | ORDER-846 · 사실 장부 | [846](queue_active/ORDER-846.md) | F1·F2 |
+| 1 | [~] | ORDER-844 · 본편 토대 | [844](queue_active/ORDER-844.md) | 맥 공개 후보 검수 · 창업 후속 원고 |
+| 2 | [~] | ORDER-846 · 사실 장부 | [846](queue_active/ORDER-846.md) | F1·F2·F6 실측 · F3·F4 원고 |
 | 3 | [~] | ORDER-843 · 체험판 패키징 | [843](queue_active/ORDER-843.md) | 첫해 RC · 실플레이 노트 |
 | 4 | [~] | ORDER-845 · 해마다 영화 | [845](queue_active/ORDER-845.md) | 측정 완료·RC 대기 |
-| 5 | [~] | ORDER-842 · 전체 연출 확산 | [842](queue_active/ORDER-842.md) | D8 재질 · D3 후속·D7 감상 |
+| 5 | [~] | ORDER-842 · 전체 연출 확산 | [842](queue_active/ORDER-842.md) | D8 아홉 화면 검수 · D3 후속·D7 감상 |
 | 6 | [~] | ORDER-833 ·원고 | [833](queue_active/ORDER-833.md) | 영어 감수·CJK·회상 · 후반 경로 |
-| 7 | [~] | ORDER-834 · 투자·도박 갈래 챕터 연결 | [834](queue_active/ORDER-834.md) | B5 갈래별 3판·주간 저장 · 연차 선택 공백·W32 첫 매매 |
+| 7 | [~] | ORDER-834 · 투자·도박 갈래 챕터 연결 | [834](queue_active/ORDER-834.md) | W22 수업·W52 책 경로 확인 · 연차 선택 공백 |
 | 8 | [~] | ORDER-835 · 경제 순환 | [835](queue_active/ORDER-835.md) | 체험판 월말 원인·일정 취소·주문 실플레이 |
 | 9 | [~] | ORDER-836 · 몸·마음 독자 | [836](queue_active/ORDER-836.md) | 능력 선택·W8 정신 붕괴 · 직장 번아웃 실런·835 E1·사람 판단 |
-| 10 | [~] | ORDER-838 · 엔딩 도달·재플레이 | [838](queue_active/ORDER-838.md) | D1 종료 주차·18판 8결말 · D2~4는 834~837 뒤 |
-| 11 | [~] | ORDER-839 · 투자 매매 | [839](queue_active/ORDER-839.md) | 투자 4쌍 완주 · 30억 0/8 · Deck·플레이어 검수 |
+| 10 | [~] | ORDER-838 · 엔딩 도달·재플레이 | [838](queue_active/ORDER-838.md) | D1 이번 18판 6결말 · D2~4는 834~837 뒤 |
+| 11 | [~] | ORDER-839 · 투자 매매 | [839](queue_active/ORDER-839.md) | 투자 4쌍·첫 수업 변경 전후 2쌍 완주 · Deck·플레이어 검수 |
 | 12 | [~] | ORDER-840 · 도박 | [840](queue_active/ORDER-840.md) | 경마 정보·분할 정산·회상 검수 · 추격 난이도·사람 플레이 |
 | 13 | [~] | ORDER-841 · 연애 | [841](queue_active/ORDER-841.md) | 급여·과천·39주 약속·연말 기억 · M5 사람 플레이 |
 | 14 | [~] | ORDER-829 · 체험판 M01~M06 품질 | [829](queue_active/ORDER-829.md) | 맥 데모 12.01.2 · 감상은 843 |
