@@ -95,15 +95,16 @@ def norm(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
-def validate_clause(clause: Any, where: str, errors: list[str]) -> None:
+def validate_clause(clause: Any, where: str, errors: list[str], known_facts=None) -> None:
     if not isinstance(clause, dict):
         errors.append(f"{where}: clause must be an object")
         return
     if "any" in clause:
         if not isinstance(clause["any"], list) or not clause["any"]:
             errors.append(f"{where}: any must be a non-empty list")
-        for i, sub in enumerate(clause.get("any") or []):
-            validate_clause(sub, f"{where}.any[{i}]", errors)
+            return
+        for i, sub in enumerate(clause["any"]):
+            validate_clause(sub, f"{where}.any[{i}]", errors, known_facts)
         return
     path = clause.get("path")
     if not isinstance(path, str) or not re.fullmatch(
@@ -111,6 +112,11 @@ def validate_clause(clause: Any, where: str, errors: list[str]) -> None:
         r"|loans\.[\w-]+|cast\.[\w-]+\.(met|stage)|(?:knows|since)\.[\w-]+", path
     ):
         errors.append(f"{where}: unknown fact path {path!r}")
+    elif path.startswith("knows.") and known_facts is not None:
+        who = path.split(".", 1)[1]
+        fact = clause.get("value")
+        if clause.get("op") in {"has", "lacks"} and (not isinstance(fact, str) or (who, fact) not in known_facts):
+            errors.append(f"{where}: no authored producer for {who}.{fact}")
     if clause.get("op") not in OPS:
         errors.append(f"{where}: unknown op {clause.get('op')!r}")
     if clause.get("op") not in {"truthy", "falsy"} and "value" not in clause:
@@ -124,6 +130,7 @@ def static_check(ledger: dict[str, Any], events: dict[str, dict[str, Any]]) -> l
     entries = ledger.get("events")
     if not isinstance(entries, dict):
         return errors + ["events must be an object"]
+    known_facts = {pair for pairs in knowledge_sources().values() for pair in pairs}
     for event_id, entry in entries.items():
         event = events.get(event_id)
         if event is None:
@@ -150,7 +157,7 @@ def static_check(ledger: dict[str, Any], events: dict[str, dict[str, Any]]) -> l
                 errors.append(f"{where}: require must be a non-empty list")
             else:
                 for j, clause in enumerate(req):
-                    validate_clause(clause, f"{where}.require[{j}]", errors)
+                    validate_clause(clause, f"{where}.require[{j}]", errors, known_facts)
     return errors
 
 
@@ -182,11 +189,38 @@ def parse_run(path: Path) -> list[dict[str, Any]]:
     return scenes
 
 
+def knowledge_sources() -> dict[tuple[str, int], list[tuple[str, str]]]:
+    rules = json.loads((ROOT / "content/meta/story_rules.json").read_text())["events"]
+    return {
+        (eid, int(index)): [(fact["who"], fact["fact"]) for fact in choice["facts"]["establish"]]
+        for eid, event in rules.items()
+        for index, choice in event.get("choices", {}).items()
+        if choice.get("facts", {}).get("establish")
+    }
+
+
+def observe(history, scene, sources):
+    eid, week, choice = scene["id"], scene["week"], scene["choice"]
+    history["seen"].setdefault(eid, week)
+    if choice is None or choice < 0:
+        return
+    history["chose"].add(f"{eid}:{choice}")
+    for who, fact in sources.get((eid, choice), []):
+        history["knows"].setdefault(who, {}).setdefault(fact, week)
+
+
 def resolve(path: str, state: dict[str, Any], history: dict[str, Any]) -> Any:
     if path == "seen":
         return history["seen"]
     if path == "chose":
         return history["chose"]
+    if path == "turn":
+        return state["week"]
+    if path.startswith("since."):
+        first = history["seen"].get(path[6:])
+        return None if first is None else state["week"] - first
+    if path.startswith("knows."):
+        return history["knows"].get(path[6:], {})
     if path == "month":
         return month_of(int(state["week"]))
     if path == "flags":
@@ -265,9 +299,10 @@ def run_check(ledger: dict[str, Any], runs_dir: Path,
     auto: list[dict[str, Any]] = []
     fired = Counter()
     seen_events: Counter = Counter()
+    sources = knowledge_sources()
     for log in sorted(runs_dir.glob("*.log")):
         scenes = parse_run(log)
-        history = {"seen": set(), "chose": set()}
+        history = {"seen": {}, "chose": set(), "knows": {}}
         count = Counter()
         for scene in scenes:
             eid, state = scene["id"], scene["state"]
@@ -304,9 +339,7 @@ def run_check(ledger: dict[str, Any], runs_dir: Path,
                     if not ok:
                         violations.append({"run": log.stem, "week": scene["week"], "event": eid,
                                            "kind": check["kind"], "quote": check["quote"], "failed": note})
-            history["seen"].add(eid)
-            if scene["choice"] is not None and scene["choice"] >= 0:
-                history["chose"].add(f"{eid}:{scene['choice']}")
+            observe(history, scene, sources)
     unreviewed = sorted(e for e in seen_events if e not in entries)
     return {"violations": violations, "auto": auto, "fired": len(fired),
             "scenes_seen": len(seen_events), "unreviewed": unreviewed}
