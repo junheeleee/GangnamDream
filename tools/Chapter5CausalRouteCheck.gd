@@ -956,7 +956,7 @@ func _check_opening_receipt_audio_alignment() -> void:
 				"source_count": 6, "result_counts": [3, 3, 3],
 			},
 			{
-				"index": 7, "producer": 6, "background": "meeting",
+				"index": 7, "producer": 6, "background": "meeting_night",
 				"source_count": 6, "result_counts": [4, 3, 2],
 			},
 			{
@@ -1236,7 +1236,7 @@ func _check_w219_decision_audio_alignment() -> void:
 			_expect(not resolved.is_empty() and description == _expected_read_description(raw_event, state) \
 				and sources.size() == 5 and source_indices == [0, 1, 2, 3, 4] \
 				and sources[0] == str((rows[0] as Array)[meeting_choice]).strip_edges() \
-				and str(resolved.get("background", "")) == "meeting" \
+				and str(resolved.get("background", "")) == "meeting_night" \
 				and str(resolved.get("portrait", "")).is_empty() and str(resolved.get("cg", "")) == cg_id \
 				and _same(resolved.get("choices", []), raw_event.get("choices", [])),
 				"%s W219 receipt%d changed its selected prefix, five sources or ensemble choices" % [language, meeting_choice])
