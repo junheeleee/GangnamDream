@@ -2,22 +2,22 @@
   {
     "id": "callback_hyunsu_passed_echo",
     "title": "After the Posting",
-    "description": "Hyun-su passed.\n\nThat day when he knocked: 'Hyung. I passed.'\nFour years. In one room. One path.\n\n{name} pulled up the calculator.\nFrom this room — how many years in?",
+    "description": "Hyunsu passed.\n\nThat day when he knocked: 'Hyung. I passed.'\nFour years. In one room. One path.\n\n{name} pulled up the calculator.\nFrom this room — how many years in?",
     "choices": [
       {
-        "text": "If Hyun-su did it, this is possible too",
-        "result_text": "Four years. Held to one thing.\n{name}'s five years, three billion — not impossible.\n\nHyun-su became a small proof. One that stayed."
+        "text": "If Hyunsu did it, this is possible too",
+        "result_text": "Four years. Held to one thing.\n{name}'s five years, three billion — not impossible.\n\nHyunsu became a small proof. One that stayed."
       },
       {
         "text": "Different road, different math",
-        "result_text": "Hyun-su had one clear target for four years.\n{name} is solving something more complicated.\n\nHarder — or just different. Either way: still going."
+        "result_text": "Hyunsu had one clear target for four years.\n{name} is solving something more complicated.\n\nHarder — or just different. Either way: still going."
       }
     ]
   },
   {
     "id": "callback_hyunsu_comforted_echo",
     "title": "Two Drinks",
-    "description": "Another hard day.\n\nPassing the hallway — sound from Room 202. New tenant.\n\nThe three days when Hyun-su didn't come out. How {name} brought two drinks from the convenience store and knocked.\nHis eyes were swollen. Didn't say much. That was enough.",
+    "description": "Another hard day.\n\nPassing the hallway — sound from Room 202. New tenant.\n\nThe three days when Hyunsu didn't come out. How {name} brought two drinks from the convenience store and knocked.\nHis eyes were swollen. Didn't say much. That was enough.",
     "choices": [
       {
         "text": "That was the right call — it helped him",
@@ -47,7 +47,7 @@
   {
     "id": "callback_hyunsu_reconnected_echo",
     "title": "Because You Knocked",
-    "description": "Hyun-su got placed.\n\n'Hyung, I got a job at an accounting firm.'\n\nA photo: suit, business card.\n\n'Thank you. For knocking that day.'\n\n{name} held the screen for a while.",
+    "description": "Hyunsu got placed.\n\n'Hyung, I got a job at an accounting firm.'\n\nA photo: suit, business card.\n\n'Thank you. For knocking that day.'\n\n{name} held the screen for a while.",
     "choices": [
       {
         "text": "\"Nice. Keep going out there.\"",

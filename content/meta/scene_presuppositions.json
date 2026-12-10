@@ -4,7 +4,7 @@
  "scope": {
   "weeks": [
    1,
-   144
+   192
   ]
  },
  "events": {
@@ -4227,6 +4227,833 @@
    "note": "12-10 수정: 검거 기사(119주) 뒤 131주에 재혁과 웃으며 정산했다. 보석 한 줄"
   },
   "startup_opportunity": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_opp_jiyeon_bunyang": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "place",
+     "quote": "한지연이 조용히 불렀다",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "arc_y3_jiyeon_departure_seen"
+      }
+     ]
+    }
+   ],
+   "note": "12-10 수정: 부산으로 떠난 판(측정 2판 모두)에도 서울에서 “조용히 불렀다”·“표정이 굳었다”. 부산 전화 문단을 넣고 표정 묘사를 전화로도 맞게. 노출 조건은 MainGame(Codex) 몫"
+  },
+  "chapter_card_36": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "callback_sangchul_truth_buried_echo": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "됐어요, 잊어버려요",
+     "require": [
+      {
+       "path": "chose",
+       "op": "has",
+       "value": "arc_sangchul_confrontation:1"
+      }
+     ]
+    }
+   ],
+   "note": "12-10 수정: 말을 거둔 판(선택 1)인데 상철이 “어떻게 알았어?”라고 물었다고 회상(그 대사는 선택 0). 실제 대사 “네가 꺼낸 이름이야”로"
+  },
+  "callback_sangchul_leveraged_cost": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "그 덕분에 내가 여기 있는 거잖아요",
+     "require": [
+      {
+       "path": "chose",
+       "op": "has",
+       "value": "arc_sangchul_reckoning:2"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_jiyeon_year4_call": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "happened",
+     "quote": "괴정동 소형 빌라 매매요",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_y3_jiyeon_departure"
+      }
+     ]
+    }
+   ],
+   "note": "12-10 수정: 선택지 “당신이” → “지연씨가”"
+  },
+  "callback_used_sangchul_after_echo": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_minseo_01_meet": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_daeun_year4_together": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "다은에게서 사진 한 장이 왔다",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_daeun_01_meet"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_35_path_cost": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "callback_jiyeon_busan_postcard": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "happened",
+     "quote": "부산 골목 어딘가",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_y3_jiyeon_departure"
+      }
+     ]
+    }
+   ],
+   "note": "12-10 수정: “당신 것” → “지연씨 것”"
+  },
+  "callback_hyunsu_comforted_echo": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "gambling_rock_bottom": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "alive",
+     "quote": "아버지에게 모든 걸 털어놓는다",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "father_passed"
+      }
+     ]
+    }
+   ],
+   "note": "아버지 별세 판에서도 선택 1이 보일 수 있다. 846 F3 hide_choice 후보(측정 판은 모두 생존)"
+  },
+  "arc_almost_there": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_35_habit_check": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_daeun_proposal": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "다은은 맞은편에 앉아",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_daeun_01_meet"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_daeun_proposal_last_cup": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_daeun_proposal_answer": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "recovery_first_week": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "recovery_relapse_test": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "hyunsu_year4_echo": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "오랜만에 현수에게서 연락이 왔다",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_intro_04_hyunsu"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_36_trust_crack": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_y4_three_promises_deal_only": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "alive",
+     "quote": "다시 입원한 아버지의 병동 통화",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "father_passed"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_y4_three_promises": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "alive",
+     "quote": "다시 입원한 아버지의 병동",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "father_passed"
+      }
+     ]
+    },
+    {
+     "kind": "met",
+     "quote": "다은과 처음 만난 편의점 앞 약속",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_daeun_01_meet"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_36_reality_check": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_year_three_crossroads": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "callback_daeun_gangnam_first_echo": {
+   "reviewed": "2026-12-10",
+   "checks": [],
+   "note": "12-10 수정: 민준→다은 존댓말인데 선택지만 반말"
+  },
+  "arc_daeun_our_home": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "alive",
+     "quote": "아버님 방으로 어때요",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "father_passed"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_36_father_comes_to_seoul": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "happened",
+     "quote": "퇴원한 지 며칠 안 된 아버지가",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_y4_three_promises_deal_only"
+      }
+     ]
+    }
+   ],
+   "note": "12-10 수정: 153주 “다시 입원한 아버지” 2주 뒤 설명 없이 서울에 올라왔다(측정 51판 전부). “퇴원한 지 며칠 안 된”. 세 약속 변형(지연·다은)을 본 판도 같은 전제"
+  },
+  "arc_1b_isolation": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "alive",
+     "quote": "아버지에게 전화해 이 숫자를 말한다",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "father_passed"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_36_unexpected_hand_father_deal": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_36_unexpected_hand": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_36_unexpected_hand_person_deal": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_final_stretch": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_minseo_02_real": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "happened",
+     "quote": "그날 오셨던 분이죠",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_minseo_01_meet"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_36_body_signal": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_gangnam_real_estate": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "alive",
+     "quote": "방 하나는 아버지가 올라오면",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "father_passed"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_y4_body_witness_hyunsu": {
+   "reviewed": "2026-12-10",
+   "checks": [],
+   "note": "12-10 수정: 고시원 판(48판 중 30판)에도 “현관 바닥·현관 잠금” → 방문·문 잠금"
+  },
+  "arc_y4_body_witness": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "다은은 땀에 젖은 셔츠와",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_daeun_01_meet"
+      }
+     ]
+    }
+   ]
+  },
+  "callback_asked_hyunsu_plan_echo": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_jiyeon_year4_seoul": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "happened",
+     "quote": "다음 날 부산으로 내려가는 KTX 표",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_y3_jiyeon_departure"
+      }
+     ]
+    }
+   ],
+   "note": "12-10 수정: 선택지 “당신이” → “지연씨가”"
+  },
+  "callback_asked_father_more_echo": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "alive",
+     "quote": "아버지가 먼저 조금 더 말씀하셨다",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "father_passed"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_y4_family_table_missed": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "happened",
+     "quote": "서울에 올라온 아버지가 잡은 예약",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "father_passed"
+      }
+     ]
+    }
+   ],
+   "note": "12-10 수정: 형제 장면(partner_collision)은 서울에 온 아버지의 식사인데 이 장면만 “가족이 잡은 예약”이라 창원 가족이 택시 거리에 있는 듯 읽혔다. 155주 방문과 겹치지 않게 collision_jiyeon의 “퇴원 뒤 처음 서울에”도 “다시 서울에”로"
+  },
+  "arc_y4_family_commitment_none": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "happened",
+     "quote": "서울에 올라온 아버지가 잡은 식당 예약",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "father_passed"
+      }
+     ]
+    }
+   ],
+   "note": "12-10 수정: “가족이 잡은 예약”을 형제 장면과 같은 서울에 온 아버지의 식사로 명시"
+  },
+  "arc_y4_family_partner_collision": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "alive",
+     "quote": "서울에서 아버지와 식사 약속",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "father_passed"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_daeun_families_meet": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "alive",
+     "quote": "{name}의 아버지는 평생 공장에",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "father_passed"
+      }
+     ]
+    }
+   ],
+   "note": "12-10 수정: 부모가 함께 사는 정본인데 상견례에 어머니가 없었다. 아버지와 한 뼘 떨어져 앉은 어머니(벽) 한 줄. 선택 0 “아버지가 그 빚 다 갚으셨어요”는 사돈 앞에서 아버지 체면을 세우는 민준의 말로 둔다"
+  },
+  "arc_year_three_half": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_daeun_year4_quiet": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "점심때 다은에게서 사진이 왔다",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_daeun_01_meet"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_y4_network_bill": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "callback_sangchul_personal_echo": {
+   "reviewed": "2026-12-10",
+   "checks": [],
+   "note": "12-10 수정: 비문 “공백한 얼굴” → “넋 나간 얼굴”"
+  },
+  "callback_gangnam_doubt_echo": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "callback_jiyeon_walked_away_echo": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "time",
+     "quote": "그날 이후, 휘어진 앞바퀴를",
+     "require": [
+      {
+       "path": "week",
+       "op": "lte",
+       "value": 30
+      }
+     ]
+    }
+   ],
+   "note": "12-10 수정: 20주 사고 뒤 173주에 “수리점에 바퀴 견적”. max_turn 30(같은 계열 두 회수와 같게)"
+  },
+  "callback_declared_dream_check": {
+   "reviewed": "2026-12-10",
+   "checks": [],
+   "note": "12-10 수정: 민준→현수 반말, 현수→민준 존댓말이 뒤바뀌어 있었다"
+  },
+  "arc_y4_father_call_answered_on_ktx": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "alive",
+     "quote": "아버지와 연결된 통화가",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "father_passed"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_y4_father_call_missed_on_ktx": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "alive",
+     "quote": "아버지에게서 온 부재중 전화도 없었다",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "father_passed"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_father_call_on_ktx": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "alive",
+     "quote": "아버지가 다시 입원한 병원은",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "father_passed"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_father_call_on_ktx_memory": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_father_call_on_ktx_number": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "alive",
+     "quote": "연락처 화면 한가운데 아버지 이름이",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "father_passed"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_daeun_wedding_prep": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "다은이 견적서를 슬쩍 보더니",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_daeun_01_meet"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_y4_borrowed_name_document_gap": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_y4_borrowed_name_self": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_y4_borrowed_name": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "다은의 이름이 들어갈 칸",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_daeun_01_meet"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_y4_folded_time": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_36_night_doubt": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_y4_bill_night_unattached": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "alive",
+     "quote": "아버지 병동의 야간 간호사",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "father_passed"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_y4_bill_night": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "alive",
+     "quote": "아버지 병동의 야간 간호사",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "father_passed"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_daeun_the_test": {
+   "reviewed": "2026-12-10",
+   "checks": [],
+   "note": "12-10 수정: 상철 인맥을 다 끊겠다고 정한 판(측정 3판 모두, cut_sangchul_network)에도 상철이 카페에서 꼼수를 권했다. MainGame 노출 조건은 sangchul_reported·sangchul_cut_ties만 거른다(Codex 몫). 끊은 판 전용 문단(끊은 뒤 첫 연락에 결국 나갔다)을 넣었다"
+  },
+  "arc_y4_father_final_contact_called": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "alive",
+     "quote": "아버지의 짧은 숨이",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "father_passed"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_y4_father_crisis_contact": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "alive",
+     "quote": "아버지의 호흡이 갑자기 나빠져",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "father_passed"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_y4_father_final_contact_missed": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_y4_father_final_contact_present": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "alive",
+     "quote": "\"왔나.\"",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "father_passed"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_father_passing_platform": {
+   "reviewed": "2026-12-10",
+   "checks": [],
+   "note": "미해결(경제): 선택 1 “그 딜에서 5백만원을 벌었다”에 돈 효과가 없다. 화면 숫자와 글이 다르다. Codex 인수인계에 기록"
+  },
+  "arc_father_passing_deal_room": {
+   "reviewed": "2026-12-10",
+   "checks": [],
+   "note": "위와 같음(선택 1)"
+  },
+  "arc_father_passing_deal_morning": {
+   "reviewed": "2026-12-10",
+   "checks": [],
+   "note": "“입금 내역에 5백만원”인데 실제 입금 효과 없음. 위와 같음"
+  },
+  "arc_y4_father_crisis_stabilized": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "alive",
+     "quote": "아버지의 급성 호흡 악화는",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "father_passed"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_father_passing_hospital_room": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_father_passing": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "story_four_year": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_y4_year_close_daeun": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "다은은 코트를 입은 채",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_daeun_01_meet"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_y4_year_close_unattached": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_year4_close": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_year4_close_father_passed": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "alive",
+     "quote": "더는 걸 수 없는 아버지의 이름",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "father_passed"
+      }
+     ]
+    }
+   ],
+   "note": "12-10 수정: 아버지 별세 판(측정 11판)에서 “강남 가면 제일 먼저 모시겠다고 했던 약속”을 회상했는데, 그 약속(arc_father_04_visit 선택 1)을 고른 판은 0판. “아버지에게 끝내 하지 못한 말들”로. “어머니의 마지막 연락”이 JA·EN에서 어머니도 별세한 듯 읽혀 “최근 연락”으로"
+  },
+  "arc_year4_scene": {
    "reviewed": "2026-12-10",
    "checks": []
   }

@@ -18,11 +18,11 @@
   {
     "id": "arc_daeun_ng_meet",
     "title": "Different This Time",
-    "description": "He ran into Da-eun at the convenience store again. Last time he barely noticed her and moved on, but this time he knows how it ends. He knows what happened then, and what could have happened instead. If he doesn't want to repeat the same mistake, he has to decide right now.",
+    "description": "He ran into Daeun at the convenience store again. Last time he barely noticed her and moved on, but this time he knows how it ends. He knows what happened then, and what could have happened instead. If he doesn't want to repeat the same mistake, he has to decide right now.",
     "choices": [
       {
         "text": "(This time, he was genuine from the start)",
-        "result_text": "Minjun didn't pretend to be busy this time. Da-eun seemed caught off guard. People don't usually get this real with strangers they've just met. But Minjun knows how much this beginning matters."
+        "result_text": "Minjun didn't pretend to be busy this time. Daeun seemed caught off guard. People don't usually get this real with strangers they've just met. But Minjun knows how much this beginning matters."
       },
       {
         "text": "(He walked past her, just like before)",

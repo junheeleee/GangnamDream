@@ -87,6 +87,7 @@ story_facts = {
   | `arc_jaehyuk_aftermath` 선택 2 | “기사를 끝까지 읽는다”, “사람들이 하나씩 잃은 돈” | 원문 “피해자로서…”, “{name}의 돈도 그 안에” 복원 + `hide_choice:2` | 투자한 판만(`jaehyuk_refused` 없음) |
   | `arc_daeun_05_together` | “노트북 화면” | `variant`로 보유 종목 있는 판만 “투자 화면” | `holdings` 비어 있지 않음 |
   | `story_three_year` 선택 2 | “장보기, 운동, 공부” | `variant`로 직업 판은 “출근, 운동, 공부” | `job` 있음 |
+  | `gambling_rock_bottom` 선택 1 | “아버지에게 모든 걸 털어놓는다”(별세 판에도 보일 수 있음, 측정 판은 모두 생존) | `hide_choice:1` | `father_passed` 있음이면 숨김 |
   | `arc_daeun_hometown_2`, `…_table_daughter` | “반찬통에 담아 오던”, “{name}의 방으로” | `variant`로 그때 고시원이던 판만 “고시원으로” | 다은이 반찬을 가져오던 주의 `housing` |
 
   주의: `tools/audit.py`(선택지 검사, 약 1053행)는 `choices[].conditions`를 돈·능력치·몸 임계로만 허용한다. 12-10에 `flag` 조건으로 숨기려다 CI가 막았다. `hide_choice`는 사건 JSON의 `conditions`가 아니라 원장 `on_fail`로 구현하고, 숨긴 선택의 원래 인덱스는 그대로 둔다(저장·영수증 호환).

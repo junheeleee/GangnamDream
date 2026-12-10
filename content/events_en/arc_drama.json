@@ -417,7 +417,7 @@
   {
     "id": "arc_36_father_comes_to_seoul",
     "title": "Dad Comes to Seoul",
-    "description": "A message from Dad: he's coming to Seoul.\n\n\"I'm not trying to bother you. Just want to see your face for a bit. This weekend.\"\n\nThat weekend. A critical investment timing — a decision that had to be made within days.\n\n{name} set down the phone.\n\nTime to see Dad: if he wanted to make it, he could. The question was whether he wanted to.",
+    "description": "A message from Dad, only days out of the hospital: he's coming to Seoul.\n\n\"I'm not trying to bother you. Just want to see your face for a bit. This weekend.\"\n\nThat weekend. A critical investment timing — a decision that had to be made within days.\n\n{name} set down the phone.\n\nTime to see Dad: if he wanted to make it, he could. The question was whether he wanted to.",
     "choices": [
       {
         "text": "Make time for a meal with Dad.",
@@ -433,9 +433,9 @@
       }
     ],
     "description_if_known": {
-      "father_promised_visit": "A message from Dad: he's coming to Seoul.\n\n\"I'm not trying to bother you. Just want to see your face for a bit. This weekend.\"\n\nThat weekend. A critical investment timing — a decision that had to be made within days.\n\n{name} set down the phone.\n\nTime to see Dad: if he wanted to make it, he could. The question was whether he wanted to.\n\nHe remembered the promise made when he skipped the holiday — next time, he'd go down.\nBefore that \"next time\" ever came, his father came up first.",
-      "visited_father_going_soon": "A message from Dad: he's coming to Seoul.\n\n\"I'm not trying to bother you. Just want to see your face for a bit. This weekend.\"\n\nThat weekend. A critical investment timing — a decision that had to be made within days.\n\n{name} set down the phone.\n\nTime to see Dad: if he wanted to make it, he could. The question was whether he wanted to.\n\nOnce, he had gone down to Changwon unannounced.\nThis time it was his father coming up unannounced. It took years for the direction to reverse.",
-      "family_gave_money": "A message from Dad: he's coming to Seoul.\n\n\"I'm not trying to bother you. Just want to see your face for a bit. This weekend.\"\n\nThat weekend. A critical investment timing — a decision that had to be made within days.\n\n{name} set down the phone.\n\nTime to see Dad: if he wanted to make it, he could. The question was whether he wanted to.\n\nOnce, he'd slid grocery money onto the hometown table before leaving.\nNow his father is coming up, fully intending to pay for dinner in Seoul.\nThe direction of giving kept switching."
+      "father_promised_visit": "A message from Dad, only days out of the hospital: he's coming to Seoul.\n\n\"I'm not trying to bother you. Just want to see your face for a bit. This weekend.\"\n\nThat weekend. A critical investment timing — a decision that had to be made within days.\n\n{name} set down the phone.\n\nTime to see Dad: if he wanted to make it, he could. The question was whether he wanted to.\n\nHe remembered the promise made when he skipped the holiday — next time, he'd go down.\nBefore that \"next time\" ever came, his father came up first.",
+      "visited_father_going_soon": "A message from Dad, only days out of the hospital: he's coming to Seoul.\n\n\"I'm not trying to bother you. Just want to see your face for a bit. This weekend.\"\n\nThat weekend. A critical investment timing — a decision that had to be made within days.\n\n{name} set down the phone.\n\nTime to see Dad: if he wanted to make it, he could. The question was whether he wanted to.\n\nOnce, he had gone down to Changwon unannounced.\nThis time it was his father coming up unannounced. It took years for the direction to reverse.",
+      "family_gave_money": "A message from Dad, only days out of the hospital: he's coming to Seoul.\n\n\"I'm not trying to bother you. Just want to see your face for a bit. This weekend.\"\n\nThat weekend. A critical investment timing — a decision that had to be made within days.\n\n{name} set down the phone.\n\nTime to see Dad: if he wanted to make it, he could. The question was whether he wanted to.\n\nOnce, he'd slid grocery money onto the hometown table before leaving.\nNow his father is coming up, fully intending to pay for dinner in Seoul.\nThe direction of giving kept switching."
     }
   },
   {

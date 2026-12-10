@@ -17,7 +17,7 @@
   {
     "id": "callback_said_bye_hyunsu_echo",
     "title": "The Door You Knocked On",
-    "description": "On the day {name} left the goshiwon, they knocked on Hyun-su's door before leaving.\n\nToday a KakaoTalk came from Hyun-su.\n\n'Hyung — when you left, you knocked on my door. I remember that. I was kind of lonely that day.'",
+    "description": "On the day {name} left the goshiwon, they knocked on Hyunsu's door before leaving.\n\nToday a KakaoTalk came from Hyunsu.\n\n'Hyung — when you left, you knocked on my door. I remember that. I was kind of lonely that day.'",
     "choices": [
       {
         "text": "\"Of course I'd say goodbye. How are you?\"",

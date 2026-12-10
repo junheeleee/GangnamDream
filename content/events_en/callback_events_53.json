@@ -47,11 +47,11 @@
   {
     "id": "callback_hyunsu_talked_candidly_echo",
     "title": "Saying Four Years Is a Long Time",
-    "description": "While studying together, {name} shared candid feelings with Hyun-su — 'four years is a long time.'\n\nThat sincere talk comes back sometimes.\n\nThoughts of Hyun-su came today.",
+    "description": "While studying together, {name} shared candid feelings with Hyunsu — 'four years is a long time.'\n\nThat sincere talk comes back sometimes.\n\nThoughts of Hyunsu came today.",
     "choices": [
       {
         "text": "That candid talk — brought us close",
-        "result_text": "A conversation showing your insides without pretense deepens a relationship.\n\n{name} and Hyun-su became real friends that way.\nEven in a tiny goshiwon, honesty was a bridge between people."
+        "result_text": "A conversation showing your insides without pretense deepens a relationship.\n\n{name} and Hyunsu became real friends that way.\nEven in a tiny goshiwon, honesty was a bridge between people."
       },
       {
         "text": "Grateful — to who we were back then",
@@ -61,8 +61,8 @@
   },
   {
     "id": "callback_hyunsu_relationship_close_echo",
-    "title": "Celebrating Hyun-su's Pass",
-    "description": "When Hyun-su passed, {name} celebrated genuinely.\n\nThat moment of joy comes back sometimes.\n\nToday Hyun-su checked in.",
+    "title": "Celebrating Hyunsu's Pass",
+    "description": "When Hyunsu passed, {name} celebrated genuinely.\n\nThat moment of joy comes back sometimes.\n\nToday Hyunsu checked in.",
     "choices": [
       {
         "text": "\"Your passing — felt like my own.\"",

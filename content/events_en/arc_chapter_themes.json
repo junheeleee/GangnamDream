@@ -488,7 +488,7 @@
   {
     "id": "arc_y4_body_witness_hyunsu",
     "title": "The Door Still Shut",
-    "description": "At 2:12 a.m., {name} sat on the entryway floor with an after-hours help page open. His fingertips shook, and a tight line ran from his left temple into his neck. The screen held an emergency-call button, a file deadline of 2:30, and the final intake time.\n\nThe corridor sensor light went off and on again. The cold of the floor tiles came up through his trousers, and the palm gripping his phone was slick. Only the laptop fan kept a steady hum deeper in the room.\n\nUnless {name} spoke, no one knew what was happening to his body.",
+    "description": "At 2:12 a.m., {name} sat on the floor by his door with an after-hours help page open. His fingertips shook, and a tight line ran from his left temple into his neck. The screen held an emergency-call button, a file deadline of 2:30, and the final intake time.\n\nThe corridor sensor light went off and on again. The cold of the floor tiles came up through his trousers, and the palm gripping his phone was slick. Only the laptop fan kept a steady hum deeper in the room.\n\nUnless {name} spoke, no one knew what was happening to his body.",
     "description_memory_if_known": {
       "arc_y4_missed_cost_seen&arc_y4_missed_cost_repaired_father": "Just before this, {name} had called the ward and confirmed Tuesday's medication-review time with Dad. The call did not decide the medical outcome, and no new person appeared to handle his own care tonight.",
       "arc_y4_missed_cost_seen&arc_y4_missed_cost_repaired_person": "Earlier, {name} had allowed for travel time and set down a time to return in his calendar. Tonight the screen held a 2:30 deadline and the last intake time. His fingertips trembled as he read the same line again.",
@@ -500,7 +500,7 @@
     "choices": [
       {
         "text": "Read the address and onset time to emergency services, then unlock the door",
-        "result_text": "{name} read the address, onset time, and location of the pain in separate sentences. He kept the call open, unlocked the entryway, and let the corridor light into the room.\n\nThe file closed unsubmitted. A little later, paramedics' footsteps sounded in the corridor."
+        "result_text": "{name} read the address, onset time, and location of the pain in separate sentences. He kept the call open, unlocked his door, and let the corridor light into the room.\n\nThe file closed unsubmitted. A little later, paramedics' footsteps sounded in the corridor."
       },
       {
         "text": "Close the help screen and submit the file by 2:30",
@@ -508,7 +508,7 @@
       },
       {
         "text": "Close the call and file, lock the door, and endure alone",
-        "result_text": "{name} shut every screen and checked the entryway lock. He lay back against the floor and waited for the shaking to ease.\n\nThe file was not sent, and no medical intake was created. Until morning, the only evidence was the time the work log stopped."
+        "result_text": "{name} shut every screen and checked the lock on his door. He lay back against the floor and waited for the shaking to ease.\n\nThe file was not sent, and no medical intake was created. Until morning, the only evidence was the time the work log stopped."
       }
     ]
   },
@@ -534,7 +534,7 @@
   {
     "id": "arc_y4_family_partner_collision_jiyeon",
     "title": "Three People's Right to Correct",
-    "description": "At 12:40 on Saturday, Dad had come to Seoul for the first time since leaving hospital. His restaurant reservation was for six, and the last train that gave Jiyeon comfortable time to travel from Busan left at 1:10. She wrote, \"If you confirm by 12:55 that you want me there, I will buy my own ticket.\" She was not described as already in Seoul.\n\nAt the same time, a notice offered {name} paid on-site work from five to ten. He could ask Jiyeon to travel and attend together, meet family alone, or go to the paid site.\n\nOne choice cost a Busan-Seoul round trip, one left an empty chair, and one spent the entire table.",
+    "description": "At 12:40 on Saturday, Dad had come up to Seoul again. His restaurant reservation was for six, and the last train that gave Jiyeon comfortable time to travel from Busan left at 1:10. She wrote, \"If you confirm by 12:55 that you want me there, I will buy my own ticket.\" She was not described as already in Seoul.\n\nAt the same time, a notice offered {name} paid on-site work from five to ten. He could ask Jiyeon to travel and attend together, meet family alone, or go to the paid site.\n\nOne choice cost a Busan-Seoul round trip, one left an empty chair, and one spent the entire table.",
     "choices": [
       {
         "text": "Confirm with Jiyeon and let her book the trip from Busan to Seoul",
@@ -553,11 +553,11 @@
   {
     "id": "arc_y4_family_commitment_none",
     "title": "Soup Set for Two",
-    "description": "At three on Saturday afternoon, the family restaurant reservation was for six. At the same time, a notice offered {name} paid on-site work from five to ten.\n\nThe reservation text read: six o'clock, two people. {name} switched between that message and the site notice. The phone's glow spread across a cup of cold barley tea on the desk. A delivery motorbike passed the window twice; three hours remained until six. The battery icon in the corner of the screen had quietly turned red.",
+    "description": "At three on Saturday afternoon, the restaurant reservation Dad had made on his trip up to Seoul was for six. At the same time, a notice offered {name} paid on-site work from five to ten.\n\nThe reservation text read: six o'clock, two people. {name} switched between that message and the site notice. The phone's glow spread across a cup of cold barley tea on the desk. A delivery motorbike passed the window twice; three hours remained until six. The battery icon in the corner of the screen had quietly turned red.",
     "choices": [
       {
         "text": "Decline the paid site and arrive alone at the family table",
-        "result_text": "{name} declined the site and entered the restaurant before six. The family member looked once at the empty chair and said only, \"You came alone.\"\n\nTwo bowls arrived. He did not go to the paid site."
+        "result_text": "{name} declined the site and entered the restaurant before six. Dad looked once at the empty chair and said only, \"You came alone.\"\n\nTwo bowls arrived. He did not go to the paid site."
       },
       {
         "text": "Confirm next Saturday with family, then go to the paid site",
@@ -572,9 +572,9 @@
   {
     "id": "arc_y4_family_table_missed",
     "title": "The Table Never Set",
-    "description": "At 7:20 on Saturday evening, {name} still had not left for the restaurant. The family reservation closed at eight. His phone held one line: ‘Are you coming today?’\n\nA taxi could still get him there alone before the last order. He could call and set a new date the other side confirmed.\n\nForty minutes remained.",
+    "description": "At 7:20 on Saturday evening, {name} still had not left for the restaurant. The reservation Dad had made on his trip up to Seoul closed at eight. His phone held one line: ‘Are you coming today?’\n\nA taxi could still get him there alone before the last order. He could call and set a new date the other side confirmed.\n\nForty minutes remained.",
     "description_if_known": {
-      "jiyeon_lovers_acknowledged": "At 7:20 on Saturday evening, {name} still had not left for the restaurant. The family reservation closed at eight. His phone held one line: ‘Are you coming today?’\nHe started asking Jiyeon when she’d be up from Busan again, then erased it. He was the one who’d asked her to come more often.\n\nA taxi could still get him there alone before the last order. He could call and set a new date the other side confirmed.\n\nForty minutes remained."
+      "jiyeon_lovers_acknowledged": "At 7:20 on Saturday evening, {name} still had not left for the restaurant. The reservation Dad had made on his trip up to Seoul closed at eight. His phone held one line: ‘Are you coming today?’\nHe started asking Jiyeon when she’d be up from Busan again, then erased it. He was the one who’d asked her to come more often.\n\nA taxi could still get him there alone before the last order. He could call and set a new date the other side confirmed.\n\nForty minutes remained."
     },
     "choices": [
       {
