@@ -76,6 +76,10 @@ static func has_traded() -> bool:
 static func has_opened_broker() -> bool:
 	if GameState.flags.get("trading_board_opened", false) or has_traded() or not GameState.portfolio.is_empty() or not GameState.flags.get("free_trade_cash_legs", {}).is_empty():
 		return true
+	# The salary scene can show quotes and close the app without placing an order.
+	# Both flags are existing choice effects, including in pre-ledger saves.
+	if GameState.flags.get("arc_paycheck_reality_seen", false) and GameState.flags.get("invest_mindset", false):
+		return true
 	return preload("res://systems/GambleSettlement.gd").sessions(GameState.flags, ["trading_floor"]) > 0
 
 

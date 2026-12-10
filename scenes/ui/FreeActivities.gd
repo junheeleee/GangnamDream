@@ -47,7 +47,7 @@ static func venue_available(key: String) -> bool:
 	var flags: Dictionary = GameState.flags
 	match key:
 		"trading":
-			return preload("res://systems/YearOneFilm.gd").has_opened_broker()
+			return not flags.get("trading_app_deleted", false) and FILM.has_opened_broker()
 		"race":
 			return flags.get("racetrack_visited", false) or not flags.get("horse_world", {}).is_empty()
 		"holdem":

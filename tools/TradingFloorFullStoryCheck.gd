@@ -23,6 +23,7 @@ func _ready() -> void:
 	await get_tree().process_frame
 	_check_ledger()
 	_check_activity_source()
+	_check_paycheck_quote_access()
 	_check_unlocks()
 	await _check_full_run_session()
 	await _check_pad_order_path()
@@ -291,6 +292,26 @@ func _check_activity_source() -> void:
 	var regular: Dictionary = DataRegistry.find_event("habit_portfolio_regular")
 	var leave: Array = ((regular.get("choices", []) as Array)[1] as Dictionary).get("flags", [])
 	_expect(leave.has("trading_app_deleted"), "the delete-the-app choice does not record it")
+
+
+func _check_paycheck_quote_access() -> void:
+	var venues := preload("res://scenes/ui/FreeActivities.gd")
+	var film := preload("res://systems/YearOneFilm.gd")
+	var previous_flags := GameState.flags.duplicate(true)
+	var previous_portfolio := GameState.portfolio.duplicate(true)
+	var cash: float = GameState.money
+	var event: Dictionary = DataRegistry.find_event("arc_paycheck_reality")
+	GameState.portfolio.clear()
+	for index in event.choices.size():
+		GameState.flags.clear()
+		for flag_id in event.choices[index].flags:
+			GameState.flags[flag_id] = true
+		_expect(venues.venue_available("trading") == (index == 1), "paycheck choice %d gave the wrong brokerage access" % index)
+		_expect(not film.has_traded() and GameState.money == cash, "reading a quote created a purchase")
+	GameState.flags = {"trading_board_opened": true, "trading_app_deleted": true}
+	_expect(film.has_opened_broker() and not venues.venue_available("trading"), "deleting the app erased history or left the shortcut open")
+	GameState.flags = previous_flags
+	GameState.portfolio = previous_portfolio
 
 
 func _check_unlocks() -> void:
