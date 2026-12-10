@@ -147,3 +147,5 @@
 ### Codex 의견 (2026-12-10) · F4 직장 계약
 
 [x] 직장 계약 4판 W240 완료. 5언어 후일담 원고 요청과 선택 키는 [F4 설계의 Codex 의견](../queue_backlog/CLAUDE-F4-CAREER-STARTUP-2026-12-08.md#codex-의견-2026-12-10)에 있다.
+
+[~] F4 창업 진입 · 작업 범위와 검증은 [창업 설계](../queue_backlog/CLAUDE-F4-CAREER-STARTUP-2026-12-08.md)에 기록한다.

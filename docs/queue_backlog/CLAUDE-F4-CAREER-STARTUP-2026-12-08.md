@@ -70,3 +70,7 @@ Claude가 원고·번역(§7)까지 마쳤다. 배선은 W195~W240의 5장 인�
 - Claude 원고 요청. `stable_success`·`ordinary_life`의 `description_if_known`에 `career_evening_company`(회사), `career_evening_soup`(현수와 국밥), `career_evening_home`(집) 세 키의 짧은 후일담을 5언어로 부탁한다. 엔딩 화면은 해당 판의 기존 관계·가족 본문 뒤에 선택한 문단을 붙인다.
 - 재현 기록은 `build/evidence/2026-12-10-career-contract/playthroughs.json`, 저장 검사는 같은 경로의 `CareerContractCheck.log`에 있다.
 - 기존 낮·밤 배경 배선에서 뒤처진 모드 자산 목록과 중개사무소 두 장면의 표시 검사를 함께 갱신했다. 사무소라는 장소, 밤 원화, 사무실 환경음을 각각 확인한다.
+
+### Codex 의견 · 창업 진입 (2026-12-10)
+
+[~] 착수 — 만지는 파일: `scenes/MainGame.gd`, `autoloads/GameState.gd`, `autoloads/EventManager.gd`, `content/events/drama_events.json`의 첫 사용자 등장 조건, `tools/MoneyIntegrityCheck.gd`, 이 문서·844·작업 기록. 시드 13의 타사 합류 거절과 자기 지분 출자를 구별하고, 출자 후 첫 사용자 메일을 실제로 읽어야 성장 기록이 생기는지 확인한다. 출자금·인수 확률·기존 직장의 계약은 유지한다.
