@@ -74,3 +74,5 @@ Claude가 원고·번역(§7)까지 마쳤다. 배선은 W195~W240의 5장 인�
 ### Codex 의견 · 창업 진입 (2026-12-10)
 
 [~] 착수 — 만지는 파일: `scenes/MainGame.gd`, `autoloads/GameState.gd`, `autoloads/EventManager.gd`, `content/events/drama_events.json`의 첫 사용자 등장 조건, `tools/MoneyIntegrityCheck.gd`, 이 문서·844·작업 기록. 시드 13의 타사 합류 거절과 자기 지분 출자를 구별하고, 출자 후 첫 사용자 메일을 실제로 읽어야 성장 기록이 생기는지 확인한다. 출자금·인수 확률·기존 직장의 계약은 유지한다.
+
+[~] F 레인 우선 수리 — `tools/ManualSaveCheck.gd`의 W207 불러오기에서 실제 밤 회의실 원화와 장소음을 대조한다.
