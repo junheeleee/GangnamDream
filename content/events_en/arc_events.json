@@ -534,6 +534,9 @@
     "id": "arc_opp_jiyeon_bunyang",
     "title": "The Presale Right",
     "description": "Jiyeon called him aside, quietly.\n\n\"My father's company is putting up a presale development in Gangnam. It hasn't gone public yet.\nIf you just put down the deposit, the premium will be enormous. I'm only telling you, oppa.\"\n\n{name} hesitated. This was an opportunity Jiyeon's world was offering him.\nTake it, and he'd close in on Gangnam. But in that same moment, he'd be in her debt.\nHe'd be setting one foot inside her world.\n\n\"Why are you giving this to me?\"\n\"...You really have to ask?\" She smiled.\n\nMoney and feelings, both on the line.",
+    "description_if_known": {
+      "arc_y3_jiyeon_departure_seen": "A call came from Jiyeon in Busan. First came the rattle of her office shutter coming down.\n\n\"My father's company is putting up a presale development in Gangnam. It hasn't gone public yet. I don't do that side of things anymore, but I thought of you, oppa.\nIf you just put down the deposit, the premium will be enormous. I'm only telling you.\"\n\n{name} hesitated. The woman who had gone down to Busan to work under her own name was calling with her father's company's opportunity.\nTake it, and he'd close in on Gangnam. But in that same moment, he'd be in her debt.\n\n\"Why are you giving this to me?\"\n\"...You really have to ask?\" She laughed on the other end of the line.\n\nMoney and feelings, both on the line."
+    },
     "choices": [
       {
         "text": "Take the chance — to get closer to Gangnam",
@@ -541,7 +544,7 @@
       },
       {
         "text": "Turn it down — I want to get there under my own power",
-        "result_text": "\"Thank you. But I want to do this on my own.\"\nJiyeon’s expression tightened.\n\"...You really are a strange one, oppa. You're turning this down?\"\n\nShe didn't understand. Still, {name} was glad he didn't owe her anything.\nGangnam slipped further away, but he could hold his head up."
+        "result_text": "\"Thank you. But I want to do this on my own.\"\nJiyeon went quiet for a moment.\n\"...You really are a strange one, oppa. You're turning this down?\"\n\nShe didn't understand. Still, {name} was glad he didn't owe her anything.\nGangnam slipped further away, but he could hold his head up."
       }
     ]
   },

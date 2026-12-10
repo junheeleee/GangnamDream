@@ -17,7 +17,7 @@
   {
     "id": "arc_daeun_families_meet",
     "title": "The Families Meet",
-    "description": "The introductions. A quiet Korean restaurant.\n\n{name}'s father had spent a lifetime in the factory: stooped shoulders, a borrowed suit. Daeun's mother had come up on the dawn bus from the countryside, her knuckles thick from work.\n\nNeither of them had anything. It showed at a glance.\n\nHis father spoke, with effort.\n\"I... once did a terrible thing to my child, over a debt. A shameful father...\"\n\nSilence settled over the table. Daeun's mother looked at {name}.\nWhatever {name} said next, his father's remaining pride hung on it.",
+    "description": "The introductions. A quiet Korean restaurant.\n\n{name}'s father had spent a lifetime in the factory: stooped shoulders, a borrowed suit. Mom sat a hand's width away from him, touching only her water glass. Daeun's mother had come up on the dawn bus from the countryside, her knuckles thick from work.\n\nNeither of them had anything. It showed at a glance.\n\nHis father spoke, with effort.\n\"I... once did a terrible thing to my child, over a debt. A shameful father...\"\n\nSilence settled over the table. Daeun's mother looked at {name}.\nWhatever {name} said next, his father's remaining pride hung on it.",
     "choices": [
       {
         "text": "\"My father paid off every won of that debt. Everything I am, I owe to him.\"",
@@ -33,6 +33,9 @@
     "id": "arc_daeun_the_test",
     "title": "The Shortcut",
     "description": "Sangchul hadn't touched his coffee.\n\nSangchul pushed a coffee across the table.\n\"There is one way. Take out a loan on Daeun's side, hold the property under Daeun's name — and you skip the taxes, the regulations, all of it.\"\n\n\"Daeun doesn't even need to know. Just get her stamp on the papers.\"\n\nIt wasn't Sangchul's name that would go on the papers. It wasn't his own, either.\nSangchul smiled. It was a smile he'd seen somewhere before.",
+    "description_if_known": {
+      "cut_sangchul_network": "It was the first word from Sangchul since {name} had decided to cut that whole circle off. He had heard about the wedding somehow and asked {name} to a café, saying he had something to celebrate. {name} spent a while choosing how to refuse, and went anyway.\n\nSangchul hadn't touched his coffee.\n\nSangchul pushed a coffee across the table.\n\"There is one way. Take out a loan on Daeun's side, hold the property under Daeun's name — and you skip the taxes, the regulations, all of it.\"\n\n\"Daeun doesn't even need to know. Just get her stamp on the papers.\"\n\nIt wasn't Sangchul's name that would go on the papers. It wasn't his own, either.\nSangchul smiled. It was a smile he'd seen somewhere before."
+    },
     "choices": [
       {
         "text": "\"Forget it. Daeun isn't a document.\"",

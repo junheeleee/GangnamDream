@@ -53,7 +53,8 @@
     "hidden": false,
     "conditions": {
       "flag": "jiyeon_walked_away",
-      "min_turn": 8
+      "min_turn": 8,
+      "max_turn": 30
     },
     "tags": [
       "jiyeon",

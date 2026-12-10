@@ -9,6 +9,12 @@ Codex 토큰이 없던 12-05~12-09에 Claude가 코드·배선·CI·측정까지
 - ORDER-846에서 `scene_presuppositions.json`은 읽기만 한다. 형식을 바꿔야 하면 ORDER-846 맨 아래 `Codex 의견`에 먼저 적는다.
 - Claude는 커밋 전마다 main을 받아 합치고, 코드·도구·자산은 건드리지 않는다.
 
+## 0-1. 4년차 원장에서 나온 Codex 몫 (12-10)
+
+- **`arc_daeun_the_test` 노출 조건:** `MainGame.gd`(약 8890행)는 `sangchul_reported`·`sangchul_cut_ties`만 거른다. 3년차 `arc_y3_cost_of_knowing`에서 “거기서 나온 인연이면 다 끊는다”를 고른 판은 `cut_sangchul_network`만 세워져 이 장면이 뜬다(측정 3판 모두). Claude가 그 판 전용 문단(끊은 뒤 첫 연락)을 넣어 두었다. 조건에 `cut_sangchul_network`를 더할지 판단해 달라.
+- **아버지 별세 날 거래 5백만원:** `arc_father_passing_platform`·`arc_father_passing_deal_room` 선택 1과 `arc_father_passing_deal_morning`은 “5백만원을 벌었다/입금 내역에 5백만원”이라고 쓰지만 돈 효과가 없다. 글과 화면 숫자가 다르다. 효과를 넣을지(밸런스) 글을 바꿀지 정해 달라.
+- **`arc_opp_jiyeon_bunyang` 노출:** 부산으로 떠난 판에도 뜬다(`MainGame.gd` 약 9258행, 지연 호감도·자산만 본다). Claude가 부산 전화 문단을 넣었으므로 막을 필요는 없다.
+
 ## 1. 회색 임시 화면 교체 (Codex 고유 일)
 
 [목업 장부](../../content/meta/scene_asset_requests.json) 9곳이 `placeholder_gray`로 나간다(DECISIONS 12-08: 새 장면 자산을 억지로 맞추지 않는다). 각 항목에 필요한 배경·장소음 설명이 있다. 교체하면 `status: replaced`, `replaced_by`를 적는다. `arc_y3_cost_after_reported`는 기존 `police_evidence_reception`으로 충분한지 판정만 하면 된다(`status: verify`).
