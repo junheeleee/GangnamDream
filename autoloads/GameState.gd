@@ -625,6 +625,9 @@ func _chapter5_finale_father_snapshot() -> Dictionary:
 
 ## The W235 tender and W240 signature replace the nontransaction receipt.
 ## The ordered payment pair is published together with its authored outcomes.
+const CAREER_CONTRACT := preload("res://systems/CareerContract.gd")
+var career_contract_receipts: Dictionary = {}
+
 const R3_STORY = preload("res://content/meta/r3_story.json")
 const R3_DECLINE := "r3_story_declined_event"
 const R3_READS := "r3_story_receipts"
@@ -754,7 +757,7 @@ func _r3_record_story_choice(event_id: String, index: int) -> Dictionary:
 	return {"ok": true}
 
 func chapter5_finale_is_owned_event(event_id: String) -> bool:
-	return CHAPTER5_FINALE_ROUTE.is_owned_event(event_id) or _r3_story_event(event_id)
+	return CAREER_CONTRACT.owns(event_id) or CHAPTER5_FINALE_ROUTE.is_owned_event(event_id) or _r3_story_event(event_id)
 
 func prepare_chapter5_finale_route_entry() -> bool:
 	# Once either profile is locked, later asset/relationship movement cannot
@@ -762,6 +765,8 @@ func prepare_chapter5_finale_route_entry() -> bool:
 	# candidate when a restored result page asks again.
 	if not chapter5_finale_entry_snapshot().is_empty():
 		return true
+	if career_contract_receipts.has(str(int(CAREER_CONTRACT.STORY.data.offer_week))) and not current_job.is_empty() and int(flags.get("job_started_turn", 0)) <= CAREER_CONTRACT.STORY.data.offer_week:
+		return false
 	var profile_id := ""
 	var source_choices: Dictionary = {}
 	var father := _chapter5_finale_father_snapshot()
@@ -958,14 +963,20 @@ func commit_r3_closing(event_id: String, choice_index: int) -> bool:
 func chapter5_finale_next_event_for_turn(at_turn: int = -1) -> String:
 	var query_turn: int = int(turn) if at_turn < 0 else at_turn
 	var original := CHAPTER5_FINALE_ROUTE.next_event_for_turn(chapter5_finale_state, query_turn)
-	return _r3_final_event(query_turn, original)
+	var assigned := _r3_final_event(query_turn, original)
+	var spec: Dictionary = CAREER_CONTRACT.STORY.data
+	if query_turn != turn or query_turn not in [int(spec.offer_week), int(spec.execution_week), int(spec.countdown_week)] or not assigned.is_empty():
+		return assigned
+	if not _full_story_run() or not r3_property_settlement.is_empty() or not chapter5_finale_entry_snapshot().is_empty() or not chapter5_causal_entry_snapshot().is_empty() or not r3_property_filing().is_empty():
+		return ""
+	return CAREER_CONTRACT.next_event(query_turn, career_contract_receipts, flags, event_log, not current_job.is_empty() and flags.get("has_job", false))
 
 func chapter5_finale_ingress_available(event_id: String) -> bool:
 	return not event_id.is_empty() and chapter5_finale_next_event_for_turn() == event_id
 
 func chapter5_finale_choice_available(
 		event_id: String, choice_index: int) -> bool:
-	if _r3_story_event(event_id):
+	if CAREER_CONTRACT.owns(event_id) or _r3_story_event(event_id):
 		var event: Dictionary = DataRegistry.find_event(event_id)
 		return chapter5_finale_ingress_available(event_id) and choice_index >= 0 and choice_index < event.get("choices", []).size()
 	if _r3_paid_story() or (turn == 235 and not chapter5_finale_ingress_available(event_id)):
@@ -975,6 +986,8 @@ func chapter5_finale_choice_available(
 
 func record_chapter5_finale_choice(
 		event_id: String, choice_index: int) -> Dictionary:
+	if CAREER_CONTRACT.owns(event_id):
+		return {"ok": chapter5_finale_receipt_matches(event_id, choice_index)}
 	if _r3_story_event(event_id):
 		return _r3_record_story_choice(event_id, choice_index)
 	if _r3_paid_story():
@@ -1000,6 +1013,8 @@ func close_chapter5_finale_route(reason: String) -> Dictionary:
 func chapter5_finale_receipt_matches(
 		event_id: String, choice_index: int, at_turn: int = -1) -> bool:
 	var query_turn: int = int(turn) if at_turn < 0 else at_turn
+	if CAREER_CONTRACT.owns(event_id):
+		return career_contract_receipts.get(str(query_turn), {}) == {"event_id": event_id, "choice_index": choice_index}
 	if _r3_story_event(event_id):
 		return _r3_story_receipt(event_id, choice_index, query_turn)
 	return CHAPTER5_FINALE_ROUTE.receipt_matches(
@@ -1007,6 +1022,8 @@ func chapter5_finale_receipt_matches(
 
 func chapter5_finale_week_completed(at_turn: int = -1) -> bool:
 	var query_turn: int = int(turn) if at_turn < 0 else at_turn
+	if career_contract_receipts.has(str(query_turn)):
+		return true
 	if _r3_paid_story() and query_turn >= 235:
 		var reads: Dictionary = flags.get(R3_READS, {})
 		return query_turn == 235 or reads.has(str(query_turn)) or (query_turn == 240 and reads.has("outbound"))
@@ -1504,6 +1521,7 @@ func start_new_game(chosen_name: String = "김민준", chosen_background: String
 	chapter5_causal_state = CHAPTER5_CAUSAL_ROUTE.default_state()
 	r3_property_settlement = {}
 	chapter5_finale_state = CHAPTER5_FINALE_ROUTE.default_state()
+	career_contract_receipts = {}
 	phone_state = PHONE_SYSTEM.default_state()
 	contact_counts = {}
 	last_contact_turn = {}
@@ -1672,6 +1690,9 @@ func leave_current_job(voluntary: bool) -> bool:
 	var eff := float(current_job.get("effective_salary",
 		current_job.get("base_salary", 0.0)))
 	monthly_income -= eff
+	var fee := CAREER_CONTRACT.exit_fee(turn, current_job)
+	if fee > 0:
+		add_settled_cash(-fee)
 	add_log(LocaleManager.ui("%s 퇴사", "Quit %s") % get_job_display_name(), "job")
 	current_job = {}
 	job_tenure = 0
@@ -2378,7 +2399,7 @@ func choice_available(event: Variant, choice: Variant) -> bool:
 	if not event is Dictionary or not choice is Dictionary:
 		return false
 	var event_id := str(event.get("id", ""))
-	if DataRegistry.is_archived_property_execution(event_id) or (_r3_story_event(event_id) and not chapter5_finale_ingress_available(event_id)):
+	if DataRegistry.is_archived_property_execution(event_id) or ((_r3_story_event(event_id) or CAREER_CONTRACT.owns(event_id)) and not chapter5_finale_ingress_available(event_id)):
 		return false
 	var authored: Dictionary = choice
 	if event_id == YEAR_FIVE.WEDDING and int(authored.get("effects", {}).get("money", 0)) < 0:
@@ -2470,6 +2491,8 @@ func apply_choice(event, authored_choice) -> bool:
 	# Expression choices only shape the current conversation. They must leave
 	# the complete serialized run state untouched, including event counters,
 	# logs, deferred callbacks, flags, and every stat/relationship surface.
+	if CAREER_CONTRACT.owns(str(event.get("id", ""))) and receipt_choice_index not in [0, 1, 2]:
+		return false
 	if is_expression_choice(choice):
 		return true
 	var loss_choice_label := ""
@@ -2589,6 +2612,9 @@ func apply_choice(event, authored_choice) -> bool:
 				var previous_salary := float(previous_job.get(
 					"effective_salary", previous_job.get("base_salary", 0.0)))
 				monthly_income = maxf(0.0, monthly_income - previous_salary)
+				var exit_fee := CAREER_CONTRACT.exit_fee(turn, previous_job)
+				if exit_fee > 0:
+					add_settled_cash(-exit_fee)
 			current_job    = gj.duplicate(true)
 			job_tenure     = 0
 			work_performance = 50
@@ -2690,6 +2716,15 @@ func apply_choice(event, authored_choice) -> bool:
 		event_entry["choice_cash"] = choice_cash
 	record_scene_fact(id, receipt_choice_index)
 	event_log.append(event_entry)
+	if CAREER_CONTRACT.owns(id):
+		career_contract_receipts[str(int(turn))] = {"event_id": id, "choice_index": receipt_choice_index}
+		if id == CAREER_CONTRACT.STORY.data.execution:
+			if receipt_choice_index == 0:
+				current_job["career_contract_start"] = int(turn)
+				current_job["effective_salary"] = float(current_job.get("effective_salary", current_job.get("base_salary", 0))) + CAREER_CONTRACT.ALLOWANCE
+				monthly_income += CAREER_CONTRACT.ALLOWANCE
+			elif receipt_choice_index == 2:
+				leave_current_job(true)
 	var cash_event := str(event.get("id", ""))
 	if cash_event in [MONTH_CASH_RECALL.NOTE, MONTH_CASH_RECALL.HELP] and MONTH_CASH_RECALL.due_id(flags, turn) == cash_event:
 		if flags[MONTH_CASH_RECALL.VIEW]["followup"].has("overdrawn"):
@@ -5443,6 +5478,7 @@ func serialize():
 		"chapter5_causal_state": chapter5_causal_state,
 		"chapter5_finale_state": chapter5_finale_state,
 		"r3_property_settlement": r3_property_settlement,
+		"career_contract_receipts": career_contract_receipts,
 		"phone_state": phone_state,
 		"contact_counts": contact_counts,
 		"last_contact_turn": last_contact_turn,
@@ -5532,7 +5568,7 @@ func load_from_dict(data):
 		if not allowed.has(key):
 			continue
 		var value = data[key]
-		if key in ["r3_property_settlement", "story_facts"]:
+		if key in ["r3_property_settlement", "story_facts", "career_contract_receipts"]:
 			continue
 		if key == "tendency_evidence_version":
 			# Keep malformed direct migration input away from the typed property;
@@ -5570,6 +5606,7 @@ func load_from_dict(data):
 	chapter5_finale_state = CHAPTER5_FINALE_ROUTE.state_from_save(
 		data.get("chapter5_finale_state", null),
 		data.has("chapter5_finale_state"), int(turn))
+	career_contract_receipts = CAREER_CONTRACT.from_save(data.get("career_contract_receipts"), event_log, turn)
 	_restore_r3_story_reads()
 	# Older saves used an internal-only reflection flag for the authored phone
 	# conversation in which Father actually heard why Gangnam mattered. Preserve

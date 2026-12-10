@@ -5,16 +5,16 @@
   "hash_semantics": "sha256(UTF-8 sorted unique IDs joined by LF with one trailing LF)",
   "counts": {
     "packaged_events": 1841,
-    "shipping_events": 1764,
-    "author_only_events": 77,
-    "tagged_author_only_events": 68,
+    "shipping_events": 1767,
+    "author_only_events": 74,
+    "tagged_author_only_events": 65,
     "ledger_only_author_only_events": 9
   },
   "sha256": {
     "packaged_event_ids": "2624ebfbf67f0235f8a25377311f90023c3305600ee18ed4ac50a71f1ade96cc",
-    "shipping_event_ids": "720966248a09582e6ecdf7b4bd636ed603f9d9326b2f2fa5a385ecc933dde685",
-    "author_only_event_ids": "cfd5bb088008b4a0867f2543133b0a8c92b12a48b48ff1bc577cb1758673ae65",
-    "tagged_author_only_event_ids": "cb823a9aa96cef264f1d1b6655a4215987d72139a78557e78ace8f81b62df145",
+    "shipping_event_ids": "1628fbd96e1b0895da9788cf6c0fe8a84e4384869ffbc4a351b257003072b5c0",
+    "author_only_event_ids": "aeca2e4393574433e8cd3d456f18ebf32f76b837f5f77c1321452f88fe9c8e2e",
+    "tagged_author_only_event_ids": "35f627ec7a8e6be88736831663ed81059d2590d00d3c26c7b862df5471d6ad62",
     "ledger_only_author_only_event_ids": "48249bce24242b990b64e0c66f8b3d79867c5eb0db8e029a12c7470e88d7a3f3"
   },
   "contract": {
@@ -48,7 +48,6 @@
     ]
   },
   "author_only_event_ids": [
-    "arc_final_countdown_career_executed",
     "arc_final_countdown_filed_not_executed",
     "arc_final_countdown_not_executed",
     "arc_final_countdown_startup_executed",
@@ -77,8 +76,6 @@
     "arc_y4_year_close_jiyeon",
     "arc_y5_after_goal_hyunsu_career",
     "arc_y5_career_reviewer_receipt_minseo",
-    "arc_y5_contract_cover_career",
-    "arc_y5_contract_execution_career",
     "arc_y5_contract_not_executed_notice",
     "arc_y5_contract_result_delivered_hyunsu_career",
     "arc_y5_contract_result_delivered_jiyeon",
