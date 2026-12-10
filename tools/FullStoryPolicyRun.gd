@@ -29,6 +29,7 @@ const MEASURED_ACTIVITIES := [
 var _policy_rng := RandomNumberGenerator.new()
 var _policy_seeded := false
 var _policy_pick_by_occurrence: Dictionary = {}
+var _declared_choice_ids: Array = []
 
 
 var _measured_activity_instances := {}
@@ -101,6 +102,7 @@ func _index_only() -> bool:
 func _prepare_contract() -> bool:
 	if not super():
 		return false
+	_declared_choice_ids = _profile.get("choice_overrides", {}).keys()
 	if _salary_only() or _index_only():
 		for key in ["race_bets_per_visit", "casino_spins_per_visit", "holdem_hands_per_visit"]:
 			_profile[key] = 0
@@ -362,7 +364,7 @@ func _activate_button(button_raw: Variant) -> void:
 
 
 func _drive_story_choices(story: Node, current: Dictionary) -> void:
-	if not _story_occurrence_id.is_empty() \
+	if not _story_occurrence_id.is_empty() and current.get("id") not in _declared_choice_ids \
 			and not _story_choice_recorded.has(_story_occurrence_id):
 		var visible_indices: Array[int] = []
 		for button in _visible_choice_buttons(story):
@@ -379,7 +381,7 @@ func _drive_story_choices(story: Node, current: Dictionary) -> void:
 
 func _drive_story_direct_choice(
 		story: Node, current: Dictionary, direct_choice_index: int) -> void:
-	if direct_choice_index >= 0:
+	if direct_choice_index >= 0 and current.get("id") not in _declared_choice_ids:
 		var overrides: Dictionary = _profile.get("choice_overrides", {})
 		overrides[str(current.get("id", ""))] = {
 			"index": direct_choice_index, "selection_mode": "direct",
