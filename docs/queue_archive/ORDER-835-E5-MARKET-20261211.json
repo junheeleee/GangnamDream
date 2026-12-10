@@ -1,0 +1,303 @@
+{
+  "story": {
+    "current": {
+      "trade_mania_reader_s01": {
+        "ending": "with_daeun",
+        "terminal": 138279131,
+        "peak": 138279131,
+        "board_weeks": [
+          60,
+          67,
+          111,
+          136,
+          142,
+          162,
+          166,
+          173,
+          179,
+          183,
+          187,
+          195,
+          199,
+          206,
+          211,
+          215,
+          219
+        ],
+        "fills": {
+          "buy": 15,
+          "mortgage": 2,
+          "sell": 1
+        },
+        "sha256": "8bbb344faa988718d6c31e5fba10d029370c5178196bd2cf87449ab540edfbcf"
+      },
+      "trade_mania_reader_s28": {
+        "ending": "late_call",
+        "terminal": 115312064,
+        "peak": 1439363624,
+        "board_weeks": [
+          55,
+          66,
+          78,
+          83,
+          131,
+          136,
+          140,
+          162,
+          166,
+          172,
+          176,
+          182,
+          186,
+          194,
+          198,
+          202,
+          206,
+          210,
+          214
+        ],
+        "fills": {
+          "buy": 18,
+          "sell": 1
+        },
+        "sha256": "5131b71e0b8d8fd6a23fa41097588666de28a19d52bd6761abc86baf5bb69be9"
+      },
+      "trade_mania_reader_s59": {
+        "ending": "with_daeun",
+        "terminal": 54532617,
+        "peak": 68323184,
+        "board_weeks": [
+          54,
+          59,
+          67,
+          81,
+          94,
+          103,
+          109,
+          115,
+          129,
+          136,
+          140,
+          159,
+          163,
+          168,
+          172,
+          176,
+          182,
+          207,
+          211,
+          218,
+          223,
+          227,
+          231
+        ],
+        "fills": {
+          "buy": 19,
+          "sell": 3,
+          "mortgage": 1
+        },
+        "sha256": "c28f714d1a94737055b3bd8910ae07312832fcb158420506d42c818ce81b347b"
+      },
+      "trade_meme_allin_s01": {
+        "ending": "late_call",
+        "terminal": 126173697,
+        "peak": 127123697,
+        "board_weeks": [],
+        "fills": {},
+        "sha256": "3caa312aaffa885f159c75c01f85c28e5a7423958c644d96182b7703723f2e6d"
+      }
+    },
+    "trial": {
+      "trade_mania_reader_s01": {
+        "ending": "with_daeun",
+        "terminal": 138279131,
+        "peak": 138279131,
+        "board_weeks": [
+          60,
+          67,
+          111,
+          136,
+          142,
+          162,
+          166,
+          173,
+          179,
+          183,
+          187,
+          195,
+          199,
+          206,
+          211,
+          215,
+          219
+        ],
+        "fills": {
+          "buy": 15,
+          "mortgage": 2,
+          "sell": 1
+        },
+        "sha256": "55b148ad01517bd9cbe4f0d7f049943ada022594a0b015c045296ceff74dddc7"
+      },
+      "trade_mania_reader_s28": {
+        "ending": "late_call",
+        "terminal": 178557859,
+        "peak": 2703900721,
+        "board_weeks": [
+          55,
+          66,
+          94,
+          111,
+          131,
+          136,
+          140,
+          162,
+          166,
+          172,
+          176,
+          183,
+          187,
+          195,
+          199,
+          203,
+          208,
+          212,
+          218
+        ],
+        "fills": {
+          "buy": 17,
+          "sell": 2
+        },
+        "sha256": "3c0481536bd0c2942e0cf45e0e61fe8586cb24d53d54e0a9e1a66c3b0dc8ea07"
+      },
+      "trade_mania_reader_s59": {
+        "ending": "with_daeun",
+        "terminal": 46330925,
+        "peak": 57392089,
+        "board_weeks": [
+          54,
+          59,
+          67,
+          81,
+          94,
+          109,
+          115,
+          129,
+          136,
+          140,
+          158,
+          162,
+          166,
+          172,
+          176,
+          182,
+          207,
+          211,
+          218,
+          223,
+          227,
+          231
+        ],
+        "fills": {
+          "buy": 21,
+          "mortgage": 1,
+          "sell": 1
+        },
+        "sha256": "6f3db87618f74fbdfbfd1620ba1a1aa0af7611a38a54ddd2487774c823d8b839"
+      },
+      "trade_meme_allin_s01": {
+        "ending": "ordinary_life",
+        "terminal": 132278797,
+        "peak": 132278797,
+        "board_weeks": [],
+        "fills": {},
+        "sha256": "f58edb6e728f3017b69b9c97e5db5995f999acdbf061118c3d3ed36ae1c94565"
+      }
+    }
+  },
+  "market": {
+    "market-one_signal_before_92-5000": {
+      "allin_30": 0.01,
+      "allin_med": 66293282.1725913,
+      "allin_month_hits": 69,
+      "index_med": 94227226.9670103,
+      "reader_30": 0.051,
+      "reader_5": 0.211,
+      "reader_med": 127991731.966918,
+      "reader_month_hits": 74,
+      "rotator_30": 0.063,
+      "rotator_5": 0.292,
+      "rotator_med": 265102124.697264,
+      "rotator_month_hits": 79
+    },
+    "market-one_signal_before_92-65000": {
+      "allin_30": 0.015,
+      "allin_med": 64183774.3248542,
+      "allin_month_hits": 69,
+      "index_med": 96043947.7795072,
+      "reader_30": 0.052,
+      "reader_5": 0.219,
+      "reader_med": 122707188.621711,
+      "reader_month_hits": 70,
+      "rotator_30": 0.064,
+      "rotator_5": 0.329,
+      "rotator_med": 267916368.948937,
+      "rotator_month_hits": 81
+    },
+    "market-current-5000": {
+      "allin_30": 0.01,
+      "allin_med": 65001079.3034331,
+      "allin_month_hits": 60,
+      "index_med": 91687281.0779551,
+      "reader_30": 0.026,
+      "reader_5": 0.133,
+      "reader_med": 84315123.9938474,
+      "reader_month_hits": 47,
+      "rotator_30": 0.037,
+      "rotator_5": 0.212,
+      "rotator_med": 208502415.628861,
+      "rotator_month_hits": 52
+    },
+    "market-current-65000": {
+      "allin_30": 0.009,
+      "allin_med": 63765338.2781598,
+      "allin_month_hits": 42,
+      "index_med": 94202935.026654,
+      "reader_30": 0.02,
+      "reader_5": 0.119,
+      "reader_med": 81300964.5004333,
+      "reader_month_hits": 37,
+      "rotator_30": 0.029,
+      "rotator_5": 0.217,
+      "rotator_med": 193244311.43443,
+      "rotator_month_hits": 43
+    },
+    "market-trial-5000": {
+      "allin_30": 0.006,
+      "allin_med": 66216822.198906,
+      "allin_month_hits": 43,
+      "index_med": 90820463.7132293,
+      "reader_30": 0.095,
+      "reader_5": 0.293,
+      "reader_med": 189637977.666129,
+      "reader_month_hits": 107,
+      "rotator_30": 0.091,
+      "rotator_5": 0.393,
+      "rotator_med": 351600885.489667,
+      "rotator_month_hits": 102
+    },
+    "market-trial-65000": {
+      "allin_30": 0.005,
+      "allin_med": 64970442.0272827,
+      "allin_month_hits": 38,
+      "index_med": 92163590.4083731,
+      "reader_30": 0.09,
+      "reader_5": 0.308,
+      "reader_med": 200504874.303077,
+      "reader_month_hits": 107,
+      "rotator_30": 0.097,
+      "rotator_5": 0.405,
+      "rotator_med": 359674665.33337,
+      "rotator_month_hits": 108
+    }
+  }
+}

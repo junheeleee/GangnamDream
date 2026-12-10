@@ -45,7 +45,8 @@ func _ready() -> void:
 	# Interpolate the ink's opacity, not white into black. The lower desk
 	# remains visible through the shade behind the cash figures.
 	gradient.offsets = PackedFloat32Array([0.0, 0.5, 1.0])
-	gradient.colors = PackedColorArray([Color("#06080b00"), Color("#06080b99"), Color("#06080beb")])
+	var ink := Color("#06080beb")
+	gradient.colors = PackedColorArray([Color(ink, 0.0), Color(ink, 0.6), ink])
 	var fade := GradientTexture2D.new()
 	fade.gradient = gradient
 	fade.fill_from = Vector2(0.5, 0.4)
