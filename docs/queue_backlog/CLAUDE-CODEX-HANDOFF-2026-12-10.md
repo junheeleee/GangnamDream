@@ -2,6 +2,13 @@
 
 Codex 토큰이 없던 12-05~12-09에 Claude가 코드·배선·CI·측정까지 대행했다(PR #85~#97, 모두 main 병합). 이 문서는 돌아온 Codex가 바로 집을 일과 검토할 대행 코드를 한곳에 모은다. 우선순위 순서다.
 
+## 0. 동시 작업 규칙 (12-10, Codex 복귀 시점)
+
+- Claude가 장면 전제 원장 4·5년차 작업으로 `content/events*` 문장과 `content/meta/scene_presuppositions.json`을 계속 고친다. Codex는 사건 JSON에서 필요한 키(배경·조건 등)만 바꾸고 문장은 건드리지 않는다.
+- `content/meta/full_game_localization.json`, `content/meta/release_content_inventory.json`, `tools/full_game_volume_baseline.json`이 충돌하면 손으로 합치지 말고 도구로 다시 생성한다(`--write`/`--write-report`/`--write-baseline`).
+- ORDER-846에서 `scene_presuppositions.json`은 읽기만 한다. 형식을 바꿔야 하면 ORDER-846 맨 아래 `Codex 의견`에 먼저 적는다.
+- Claude는 커밋 전마다 main을 받아 합치고, 코드·도구·자산은 건드리지 않는다.
+
 ## 1. 회색 임시 화면 교체 (Codex 고유 일)
 
 [목업 장부](../../content/meta/scene_asset_requests.json) 9곳이 `placeholder_gray`로 나간다(DECISIONS 12-08: 새 장면 자산을 억지로 맞추지 않는다). 각 항목에 필요한 배경·장소음 설명이 있다. 교체하면 `status: replaced`, `replaced_by`를 적는다. `arc_y3_cost_after_reported`는 기존 `police_evidence_reception`으로 충분한지 판정만 하면 된다(`status: verify`).
