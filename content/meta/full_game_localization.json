@@ -117280,8 +117280,8 @@
         "target_sha256": "9ffed885810bd7e6d945135c54d2110ba4d1810e36826cce02884d2016a44dac"
       },
       "events:arc_y3_cost_after_repaid:/description": {
-        "source_sha256": "421f01355ce18192a13ef08a7e7f1da7e35e21108a057950699549ba15e754db",
-        "target_sha256": "133b132375a00f7feed09823dd125aa36eba6a9d49a3549ddeb9206827f02f48"
+        "source_sha256": "88a063a03161eb98bf5b70687f5d5272e64d9b99fdd199ca213a260a37a95c24",
+        "target_sha256": "7d1ef9de56310c23b291b07be4681eefc35356edf44bfa7c5ea5d0bd0680e574"
       },
       "events:arc_y3_cost_after_repaid:/title": {
         "source_sha256": "1c8c260c2b5d99871318d253bd908482ff47ab79bcd4ea87a9b099e562bb2757",
@@ -179126,8 +179126,8 @@
         "target_sha256": "3d7d69b319242af4f6e3b888684285216d3b65e3d9a604a99c1e541c242d33bd"
       },
       "events:arc_y3_cost_after_repaid:/description": {
-        "source_sha256": "421f01355ce18192a13ef08a7e7f1da7e35e21108a057950699549ba15e754db",
-        "target_sha256": "c2ca90de360e21a6c96c1a3027e9f4e787475464945e77e7636b37c1beb69530"
+        "source_sha256": "88a063a03161eb98bf5b70687f5d5272e64d9b99fdd199ca213a260a37a95c24",
+        "target_sha256": "45c7bd4157c62977102c0aff75c9467d6413bb2691bfe137772f9ac13d1ae5e4"
       },
       "events:arc_y3_cost_after_repaid:/title": {
         "source_sha256": "1c8c260c2b5d99871318d253bd908482ff47ab79bcd4ea87a9b099e562bb2757",
@@ -240972,8 +240972,8 @@
         "target_sha256": "65d2430e64b70c14a07c7db31b6c602e66ec81d4813e8097518131d78628e674"
       },
       "events:arc_y3_cost_after_repaid:/description": {
-        "source_sha256": "421f01355ce18192a13ef08a7e7f1da7e35e21108a057950699549ba15e754db",
-        "target_sha256": "4ffde4d091c4254698b1782904841f575047754b8b19ada2999ca004294893de"
+        "source_sha256": "88a063a03161eb98bf5b70687f5d5272e64d9b99fdd199ca213a260a37a95c24",
+        "target_sha256": "0afd1e68b00cd9ec5fa21adcf2bcc572c71f2cca3ddbb9ab26c8c65a57535c82"
       },
       "events:arc_y3_cost_after_repaid:/title": {
         "source_sha256": "1c8c260c2b5d99871318d253bd908482ff47ab79bcd4ea87a9b099e562bb2757",
@@ -241221,7 +241221,7 @@
       }
     }
   },
-  "accepted_sha256": "9c85967aaf63237ed561896d027201576a851944922995857d20544a71492781",
+  "accepted_sha256": "4d81a5fd2cb52e7a12e71301190a9a02fc4da29e4bc85a3ce223002803aed73d",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {
