@@ -19,4 +19,4 @@
 
 ### Codex 의견 · D8 화면 대비 (2026-12-10)
 
-[~] 재생한 화면에서 대화 기록·엔딩 날짜·월말 잔액의 명암을 확인했다. 만지는 파일은 `scenes/StoryMode.gd`의 대화 기록, `scenes/MainGame.gd`의 시간 기록 카드, `scenes/fx/JanuaryReceipt.gd`의 영수증 배경이다. 장면 본문과 숫자는 유지한다.
+[~] 재생한 화면에서 대화 기록·엔딩 날짜·월말 잔액의 명암을 확인했다. 만지는 파일은 `scenes/StoryMode.gd`의 대화 기록, `scenes/MainGame.gd`의 시간 기록 카드, `scenes/ui/JanuaryReceipt.gd`의 영수증 배경이다. 장면 본문과 숫자는 유지한다.
