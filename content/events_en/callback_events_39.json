@@ -2,7 +2,7 @@
   {
     "id": "callback_daeun_knows_struggle_echo",
     "title": "Hard Times, Together",
-    "description": "Another hard day.\n\nDaeun came in and sat down beside {name} without asking anything.\n\n\"How was today?\"\n\nThose few words brought back the day {name} first said it out loud.\n\"Honestly, things have been really hard lately.\"",
+    "description": "Another hard day.\n\nHe was sitting on a park bench on the way home when Daeun came and sat down beside him without asking anything.\n\n\"How was today?\"\n\nThose few words brought back the day {name} first said it out loud.\n\"Honestly, things have been really hard lately.\"",
     "choices": [
       {
         "text": "\"Still hard. But better with you here.\"",
