@@ -7197,7 +7197,7 @@ func _apply_authored_result_location(play_cut_cue: bool = false) -> void:
 			and _para_index < _result_location_cut_page
 		background_id = "subway_station_coin_lockers" if at_w4_locker else "goshiwon_room"
 	elif _pending_after_result and event_id == W234_SUMMIT:
-		background_id = "gangnam_boulevard_winter_dusk" if at_w234_boulevard else "realestate_office"
+		background_id = "gangnam_boulevard_winter_dusk" if at_w234_boulevard else str(_current.background)
 	elif _pending_after_result and event_id == GOSHIWON_MOVEOUT:
 		# Only the first reply crosses the entrance on the page. The other
 		# branches remain in the hall until the separate new-home scene.

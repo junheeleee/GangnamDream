@@ -413,7 +413,7 @@ const M14_BANK := "arc_y2_bank_limit_review"
 const M14_COUNTER := "bank_loan_counter_day"
 const M14_EXIT := "bank_loan_exit_day"
 const W234_SUMMIT := "arc_y5_general_pre_ending_summit_exact"
-const W234_OFFICE := "realestate_office"
+const W234_OFFICE := "realestate_office_night"
 const W234_BOULEVARD := "gangnam_boulevard_winter_dusk"
 const W234_DOOR := {
 	"ko": "유리문이 등 뒤에서", "en": "The glass door eased shut", "ja": "背後でガラス戸が",
