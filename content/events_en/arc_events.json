@@ -965,16 +965,16 @@
     },
     "choices": [
       {
-        "text": "Remember the evidence I handed to the police",
-        "result_text": "{name} took out copies of the papers he had submitted.\nHe set the phone beside the creased paper.\nLosses: 2.3 billion won. His finger stopped over the screen.\nHe folded the papers again and put them in the envelope."
+        "text": "Take out the papers I kept from back then",
+        "result_text": "{name} took the papers he had kept from back then out of the drawer.\nHe set the phone beside the creased paper.\nLosses: 2.3 billion won. His finger stopped over the screen.\nHe folded the papers again and put them in the envelope."
       },
       {
         "text": "Remember what Jaehyuk and I said to each other",
         "result_text": "He closed the article.\n{name} kept holding the phone for a while after the screen went dark.\nHe thought of the words he and Jaehyuk had exchanged back then.\nWhen he set the phone down, its warmth lingered in his palm."
       },
       {
-        "text": "Read the whole article as one of the victims",
-        "result_text": "2.3 billion won. {name}'s money is in there somewhere too.\nHe won't get it all back. He won't know until the trial's over.\nBut strangely, closing the article, he could breathe a little easier.\nThat bastard got caught in the end. That's enough. For now."
+        "text": "Read the whole article",
+        "result_text": "2.3 billion won. Inside that number was money people had lost one by one.\nHow much would go back, no one would know until the trial was over.\nBut strangely, closing the article, he could breathe a little easier.\nThat bastard got caught in the end. That's enough. For now."
       },
       {
         "text": "Close the article and get back to what needs doing",

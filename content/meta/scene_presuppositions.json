@@ -3649,31 +3649,8 @@
   },
   "arc_jaehyuk_aftermath": {
    "reviewed": "2026-12-10",
-   "checks": [
-    {
-     "kind": "choice_ref",
-     "quote": "경찰에 넘겼던 증거를 떠올린다",
-     "require": [
-      {
-       "path": "flags",
-       "op": "has",
-       "value": "jaehyuk_reported"
-      }
-     ]
-    },
-    {
-     "kind": "choice_ref",
-     "quote": "피해자로서 기사를 끝까지 읽는다",
-     "require": [
-      {
-       "path": "flags",
-       "op": "lacks",
-       "value": "jaehyuk_refused"
-      }
-     ]
-    }
-   ],
-   "note": "12-10 수정: 네 선택지가 54판 모두에 보여, 돈을 넣지 않은 판에 “피해자로서”, 신고하지 않은 판에 “경찰에 넘겼던 증거”가 떴다. 기존 choices[].conditions로 숨김"
+   "checks": [],
+   "note": "12-10 수정: 네 선택지가 54판 모두에 보여, 돈을 넣지 않은 판에 “피해자로서”, 신고하지 않은 판에 “경찰에 넘겼던 증거”가 떴다. 선택지 플래그 조건은 audit.py가 금지(돈·능력치만)하므로 문장을 어느 판에도 맞게 바꿨다. 판별 선택지 숨김은 846 F3"
   },
   "arc_jaehyuk_ghost_decision": {
    "reviewed": "2026-12-10",
