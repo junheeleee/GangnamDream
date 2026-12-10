@@ -148,3 +148,4 @@ story_facts = {
 맥 후보 e7a0a2a65의 W1~48 54판에서 장면 진입 3,664회·회차별 고유 선택 합계 3,492건을 대조했다. 런타임 조건 4,123개 판정이 독립 검사와 일치했다. 원장의 서로 다른 전제 104개가 실제 노출됐고 위반은 0이었다. F3·F4는 후속이다. [검증 근거](../queue_archive/ORDER-844-DEC10-PLAYTEST.md).
 
 [~] F2·F6 재검증 — `systems/StoryFacts.gd`, `tools/StoryFactsCheck.gd`, `tools/scene_presupposition_audit.py`, `tools/story_fact_parity.py`. 최근 생활 기록을 판단하는 전제, 오타 경로·빈 실행 기록, W12·30·47 구 저장의 주차 미상을 확인한다. 전제 원장과 사건 문장은 Claude 소유다.
+7개 판에서 연속 주에 같은 장소를 다시 찾으면 측정 로그가 두 번째 방문을 누락했다. `tools/ConsistencyProbe.gd`도 실제 장면 인스턴스를 구별하도록 수정한다.
