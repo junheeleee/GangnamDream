@@ -162,3 +162,5 @@ story_facts = {
 | 지난 선택을 읽는 장면과 갤러리 | `StoryMode._known_flag_condition_matches`, `_live_story_memory_condition_matches` 및 갤러리에 남긴 변주 | 처음 본 주와 선택이 미상인 옛 저장에서도 열 수 있어야 하며, 갤러리는 당시 문단을 복원한다. |
 
 F5는 목록 작성 범위다. 기존 독자 동작은 유지했다. 1년차 전제의 `on_fail` 판정과 5언어 대체 문단은 아직 main에 없다.
+
+[~] F6-5 조건 도달성 측정 — 만지는 파일: `tools/ConsistencyProbe.gd`, `tools/scene_presupposition_audit.py`, `docs/queue_active/ORDER-846.md`. 새 게임 54판에서 주차별 사건 전제의 실제 엔진 판정과 실제 노출을 구분하고, 조건의 후보 주 및 관찰하지 못한 기간을 함께 기록한다. 원장과 F3 실패 처리는 이 배치 밖이다.
