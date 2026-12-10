@@ -234,11 +234,11 @@
   {
     "id": "story_first_paycheck_feel",
     "title": "Recipient",
-    "description": "He picked out a gift voucher on his phone. One hundred thousand won. The recipient field was still blank.\n\nWhenever he called, his father's first question was always, “You eating?” This time {name} slid past the call button and opened the gift menu.",
+    "description": "He picked out a gift voucher on his phone. One hundred thousand won. The recipient field was still blank.\n\nWhen he called home the first question was always, “Got enough to eat?” This time {name} slid past the call button and opened the gift menu.",
     "choices": [
       {
-        "text": "Send a 100,000-won voucher to his father",
-        "result_text": "Much later, his father replied: ‘What's this for.’ The next morning a photo followed—Korean melons in a shopping basket.\n\n{name} opened his sent gifts again. Where the list had always been empty, it now showed one hundred thousand won sent to Changwon."
+        "text": "Send a 100,000-won voucher to his parents",
+        "result_text": "His mother replied, “Your dad and I will use it for groceries.” A little later she sent a photo of Korean melons in their shopping basket.\n\n{name} opened his sent gifts again. Where the list had always been empty, it now showed one hundred thousand won sent home."
       },
       {
         "text": "Leave the money for rent today",
@@ -471,11 +471,11 @@
   {
     "id": "story_first_paycheck_feel_father_passed",
     "title": "Recipient",
-    "description": "He picked out a gift voucher on his phone. One hundred thousand won. The recipient field was still blank.\n\nWhenever he called, his mother's first question was always, “Are you eating properly?” This time {name} slid past the call button and opened the gift menu.",
+    "description": "He picked out a gift voucher on his phone. One hundred thousand won. The recipient field was still blank.\n\nWhen he called home the first question was always, “Got enough to eat?” This time {name} slid past the call button and opened the gift menu.",
     "choices": [
       {
         "text": "Send a 100,000-won voucher to his mother",
-        "result_text": "His mother replied, “I’ll put it to good use.” Much later a photo came through. There were Korean melons from the market on her table.\n\n{name} opened his sent gifts again. Where the list had always been empty, it now showed one hundred thousand won sent to Suwon."
+        "result_text": "His mother replied, “I’ll put it to good use.” Much later a photo came through. There were Korean melons from the market on her table.\n\n{name} opened his sent gifts again. Where the list had always been empty, it now showed one hundred thousand won sent home."
       },
       {
         "text": "Leave the money for rent today",

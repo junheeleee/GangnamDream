@@ -4,7 +4,7 @@
  "scope": {
   "weeks": [
    1,
-   48
+   96
   ]
  },
  "events": {
@@ -1293,7 +1293,7 @@
     },
     {
      "kind": "alive",
-     "quote": "한참 뒤 아버지에게서 답이 왔다",
+     "quote": "아버지랑 장 보러 갈 때 쓸게",
      "require": [
       {
        "path": "flags",
@@ -1312,7 +1312,8 @@
       }
      ]
     }
-   ]
+   ],
+   "note": "12-10 재판정: 부모는 창원에 함께 산다(장면 12개 이상). STORY_BIBLE의 이혼·수원 한 줄이 낡았다. 한때 고쳤던 원고를 원래대로 되돌렸다"
   },
   "arc_daeun_02_regular": {
    "reviewed": "2026-12-10",
@@ -1864,17 +1865,16 @@
    "checks": [
     {
      "kind": "job",
-     "quote": "회사 동료였다",
+     "quote": "같은 일터 사람이었다",
      "require": [
       {
        "path": "job",
-       "op": "eq",
-       "value": "job_03"
+       "op": "truthy"
       }
-     ],
-     "note": "편의점 야간 판이면 회사 동료가 없다"
+     ]
     }
-   ]
+   ],
+   "note": "12-10 수정: 편의점 야간 판(2년차 측정 2판)에도 “회사 동료·팀·월요일 아침”"
   },
   "race_last_train_home": {
    "reviewed": "2026-12-10",
@@ -1915,6 +1915,752 @@
     }
    ],
    "note": "12-10 수정: 편의점 야간 판에도 “월요일 아침 지하철·회사”, 반년 근무에 “세 분기째”가 나왔다"
+  },
+  "chapter_card_34": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_year_one_mark": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_34_money_attracts_money": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_sangchul_03_network": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "임상철에게서 연락이 왔다",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_sangchul_01_meet"
+      }
+     ]
+    },
+    {
+     "kind": "time",
+     "quote": "첫해 장부를 덮고 한 달이 지났을 무렵",
+     "require": [
+      {
+       "path": "month",
+       "op": "in",
+       "value": [
+        1,
+        2,
+        3
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "arc_jaehyuk_01b_real_face": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "포장마차 주인이 빈 접시를 포갤 때까지",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_jaehyuk_01_reunion"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_father_medication": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "alive",
+     "quote": "아버지 요즘 약 드시기 시작했어",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "father_passed"
+      }
+     ]
+    },
+    {
+     "kind": "choice_ref",
+     "quote": "다은에게 서울을 떠날지 답했던 대화가",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_daeun_fork"
+      }
+     ]
+    }
+   ],
+   "note": "정본(STORY_BIBLE): 이혼한 어머니가 아버지의 약을 알린다. 함께 산다는 뜻은 아니다"
+  },
+  "race_mentor_truth": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "경마 아저씨가 오늘은 술이",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "racetrack_mentor_meet"
+      }
+     ]
+    }
+   ],
+   "note": "12-10 수정: 20년 다닌 50~60대 아저씨가 민준을 “형”이라 불렀다(영어는 kid로 맞았음)"
+  },
+  "holdem_first_visit": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "habit_holdem_night": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "leverage_temptation": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_34_routine_trap": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "race_last_bettor": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "holdem_read_people": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_sangchul_offguard": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "임상철 씨 사무소",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_sangchul_01_meet"
+      }
+     ]
+    }
+   ]
+  },
+  "callback_shadow_investors_proposal": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "구석의 수익 보장 그룹에 다가갔던 적이 있다",
+     "require": [
+      {
+       "path": "chose",
+       "op": "has",
+       "value": "arc_sangchul_03_network:1"
+      }
+     ]
+    },
+    {
+     "kind": "money",
+     "quote": "300만원을 넣었다",
+     "require": [
+      {
+       "path": "money",
+       "op": "gte",
+       "value": 3000000
+      }
+     ],
+     "note": "현금이 300만원 미만이면 넣을 수 없다"
+    }
+   ]
+  },
+  "arc_jaehyuk_02_bond": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "그 뒤로 재혁은 자주 연락했다",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_jaehyuk_01_reunion"
+      }
+     ]
+    }
+   ]
+  },
+  "callback_medication_visited_echo": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "개찰구 밖에서 먼저 가방을 받아 들었던",
+     "require": [
+      {
+       "path": "chose",
+       "op": "has",
+       "value": "arc_father_medication:2"
+      }
+     ]
+    },
+    {
+     "kind": "alive",
+     "quote": "아버지가 깎아 둔 사과",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "father_passed"
+      }
+     ]
+    }
+   ],
+   "note": "12-10 수정: 실제 장면은 “역 앞에서 보자”와 개찰구였는데 “내려오지 말라던 사람·현관 앞”으로 회상했다"
+  },
+  "arc_year_one_half": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "story_one_half_year": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "time",
+     "quote": "18개월.",
+     "require": [
+      {
+       "path": "week",
+       "op": "gte",
+       "value": 68
+      },
+      {
+       "path": "week",
+       "op": "lte",
+       "value": 76
+      }
+     ]
+    }
+   ]
+  },
+  "holdem_regular": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_sangchul_human": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "상철이 저녁을 사겠다고 한 날",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_sangchul_01_meet"
+      }
+     ]
+    }
+   ]
+  },
+  "hyunsu_reunion_later": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "happened",
+     "quote": "실패 소식을 들은 날 그 문 앞에서",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "hyunsu_result_fail"
+      }
+     ]
+    }
+   ]
+  },
+  "hyunsu_reunion_memory": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "캔 따는 소리까지요",
+     "require": [
+      {
+       "path": "chose",
+       "op": "has",
+       "value": "hyunsu_result_fail:0"
+      }
+     ]
+    },
+    {
+     "kind": "choice_ref",
+     "quote": "안 두드린 것도요",
+     "require": [
+      {
+       "path": "chose",
+       "op": "has",
+       "value": "hyunsu_result_fail:1"
+      }
+     ]
+    }
+   ],
+   "note": "12-10 수정: 민준이 아직 고시원인 판에도 “예전 동네”, 함께 간 적 없는 “그 국밥집”"
+  },
+  "hyunsu_reunion_photo": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "고시원 공용 주방에서 라면이 익기를",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_intro_04_hyunsu"
+      }
+     ]
+    }
+   ]
+  },
+  "hyunsu_reunion_meet": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "고시원 골목 끝 국밥집에서",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_intro_04_hyunsu"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_y2_sangchul_first_favor": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "상철 사무소",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_sangchul_01_meet"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_sangchul_casino_invite": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "임상철의 이름 아래",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_sangchul_01_meet"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_sangchul_casino_people": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_sangchul_casino_decision": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_sangchul_casino_cost": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_34_doors_open": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_y2_sangchul_chosen_door": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "이 친구는 내가 데리고 왔습니다",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_sangchul_01_meet"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_jaehyuk_02b_favor": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "재혁이 좋은 소식이 있다고 했다",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_jaehyuk_01_reunion"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_y2_hyunsu_night_bus": {
+   "reviewed": "2026-12-10",
+   "checks": [],
+   "note": "12-10 수정: 주식이 없는 판에도 “모니터의 차트”"
+  },
+  "arc_y2_open_door_cost_cancel_repeat": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "상철이 보낸 좌석 번호",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_sangchul_01_meet"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_y2_open_door_cost_explanation": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "habit_portfolio_regular": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_daeun_03_fork": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "다은에게 고향에서 연락이 왔다",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_daeun_01_meet"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_daeun_03_fork_hold_receipt": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "다은이 서울 쪽 종이를",
+     "require": [
+      {
+       "path": "chose",
+       "op": "has",
+       "value": "arc_daeun_03_fork:0"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_jiyeon_03_offer": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "first_meeting",
+     "quote": "두 사람은 휴대폰 화면에 뜬 번호를 맞춰 보았다",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "jiyeon_shared_phone"
+      }
+     ],
+     "note": "1년차에 이미 번호를 주고받은 판(측정 판 대부분)에서 다시 교환한다. 선택 결과 변형이 필요해 ORDER-846 F3 첫 적용 대상"
+    },
+    {
+     "kind": "first_meeting",
+     "quote": "지연이 휴대폰에 자기 번호를 띄워 보였다",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "jiyeon_shared_phone"
+      }
+     ],
+     "note": "위와 같음"
+    }
+   ]
+  },
+  "arc_daeun_03b_date": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "다은이 물었다",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_daeun_01_meet"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_jiyeon_03b_lunch": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "한지연에게서 다시 연락이 왔다",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_jiyeon_03_offer"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_jiyeon_truth_moment": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "한지연에게서 먼저 연락이 왔다",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_jiyeon_02_store"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_daeun_04_morning": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_34_two_years_in": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_jiyeon_05_epilogue": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "happened",
+     "quote": "지연이 모든 걸 솔직하게 털어놓은 다음 날",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_jiyeon_truth_moment"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_34_parents_visit": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "alive",
+     "quote": "엄마도 같이",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "father_passed"
+      }
+     ]
+    }
+   ],
+   "note": "부모는 창원에 함께 산다(콘텐츠 정본)"
+  },
+  "arc_father_03_hospital": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "happened",
+     "quote": "부모님이 서울에서 내려간 지 나흘째",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_34_parents_visit"
+      }
+     ]
+    },
+    {
+     "kind": "alive",
+     "quote": "아버지가 쓰러졌다",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "father_passed"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_daeun_04b_future": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "방 안 의자에서 졸던 다은이",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_daeun_01_meet"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_jiyeon_real_reason": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "arc_y2_hospital_door": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "happened",
+     "quote": "아버지는 아직 입원 중이었고",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_father_03_hospital"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_social_comparison": {
+   "reviewed": "2026-12-10",
+   "checks": []
+  },
+  "story_two_year": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "time",
+     "quote": "서울에서 맞는 두 번째 12월이었다",
+     "require": [
+      {
+       "path": "month",
+       "op": "in",
+       "value": [
+        12
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "arc_daeun_money_gap": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "다은이 커피 값을 내려고 했다",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_daeun_01_meet"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_father_04_visit": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "alive",
+     "quote": "창원 성심병원 301호",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "father_passed"
+      }
+     ]
+    },
+    {
+     "kind": "happened",
+     "quote": "창원 성심병원 301호",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_father_03_hospital"
+      }
+     ]
+    }
+   ]
+  },
+  "arc_year2_close": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "time",
+     "quote": "두 번째 12월의 마지막 밤",
+     "require": [
+      {
+       "path": "month",
+       "op": "in",
+       "value": [
+        12
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  "arc_year2_scene": {
+   "reviewed": "2026-12-10",
+   "checks": []
   }
  }
 }

@@ -44,15 +44,15 @@
   {
     "id": "arc_y2_hyunsu_night_bus",
     "title": "The Last Bus",
-    "description": "Eleven at night, Hyunsu called. He was at the terminal. Through the receiver came boarding announcements mixed with the sound of suitcase wheels.\n\n\"Heading down to my folks'. My father's memorial rite.\" Not much time before the bus, he said.\n\nAfter a silence Hyunsu asked, \"You're staying in Seoul, aren't you.\"\n\nIt sounded less like a question than a confirmation. Holidays, memorial rites — the one who stays in Seoul. Hyunsu's voice said he already knew that was {name}.\n\nOn the desk, the monitor still glowed with charts.",
+    "description": "Eleven at night, Hyunsu called. He was at the terminal. Through the receiver came boarding announcements mixed with the sound of suitcase wheels.\n\n\"Heading down to my folks'. My father's memorial rite.\" Not much time before the bus, he said.\n\nAfter a silence Hyunsu asked, \"You're staying in Seoul, aren't you.\"\n\nIt sounded less like a question than a confirmation. Holidays, memorial rites — the one who stays in Seoul. Hyunsu's voice said he already knew that was {name}.\n\nOn the desk, the laptop was still open on unfinished work.",
     "choices": [
       {
         "text": "Go to the terminal to see him off",
-        "result_text": "He closed the charts and caught a cab. Under the terminal lights Hyunsu grinned, startled. \"What'd you come all the way here for.\"\n\nAs the bus backed out, Hyunsu raised a hand behind the window. {name} stood there until the taillights disappeared.\n\nThe way back, strangely, wasn't cold. Apparently the night wind had never been the problem."
+        "result_text": "He shut the laptop and caught a cab. Under the terminal lights Hyunsu grinned, startled. \"What'd you come all the way here for.\"\n\nAs the bus backed out, Hyunsu raised a hand behind the window. {name} stood there until the taillights disappeared.\n\nThe way back, strangely, wasn't cold. Apparently the night wind had never been the problem."
       },
       {
         "text": "\"I've got work.\"",
-        "result_text": "\"Oh, okay. Get home safe.\" He hung up and opened the charts again.\n\nThe numbers hadn't moved. Nothing had changed in those few minutes, and somehow that was what nagged at him.\n\n{name} only imagined the terminal lights."
+        "result_text": "\"Oh, okay. Get home safe.\" He hung up and sat back down at the laptop.\n\nThe screen hadn't changed. Nothing had changed in those few minutes, and somehow that was what nagged at him.\n\n{name} only imagined the terminal lights."
       }
     ]
   },
