@@ -14,7 +14,8 @@ func _run() -> void:
 	_check_shared_tokens()
 	_check_main_game_materials()
 	await _check_story_materials()
-	await _stop_audio()
+	await _check_embedded_activity_materials()
+	await preload("res://tools/AudioMixClock.gd").stop_and_drain(get_tree())
 	if _failures.is_empty():
 		print("TEXT_MATERIAL_CHECK_OK text_depth=1 surface_depth=2 body_shadow=0 result_card=0 press_travel=1 motion_ms=55")
 		call_deferred("_quit", 0)
@@ -135,6 +136,36 @@ func _check_story_materials() -> void:
 	story.free()
 	await get_tree().process_frame
 
+## The story and MainGame create activity scripts as children of the running
+## scene. Inspect their actual buttons after UIStyle's deferred material pass.
+func _check_embedded_activity_materials() -> void:
+	var page := PanelContainer.new()
+	add_child(page)
+	var layer := CanvasLayer.new()
+	page.add_child(layer)
+	var board := preload("res://scenes/TradingFloor.gd").new()
+	var table := preload("res://scenes/RouletteTable.gd").new()
+	layer.add_child(board)
+	layer.add_child(table)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	_expect(board._close_button.text == LocaleManager.ui("닫기", "Close"),
+		"the trade board should use the same localized close label as the story menus")
+	for venue: Control in [board, table]:
+		var buttons := venue.find_children("*", "Button", true, false)
+		var matching := 0
+		for item: Button in buttons:
+			if item.material == UIStyle.ui_material_for("activity"):
+				matching += 1
+		var venue_name: String = venue.get_script().resource_path.get_file()
+		print("TEXT_MATERIAL_VENUE %s activity_buttons=%d/%d" % [venue_name, matching, buttons.size()])
+		_expect(not buttons.is_empty() and matching == buttons.size(),
+			"%s embedded activity buttons did not receive their activity material" % venue_name)
+	_expect(page.material == UIStyle.ui_material_for("paper"),
+		"the paper surface outside the activity changed material")
+	page.free()
+	await get_tree().process_frame
+
 func _demo_material_fixture() -> Button:
 	var button := Button.new()
 	button.set_meta("demo_decision_card", true)
@@ -176,21 +207,6 @@ func _is_body_shadow_clear(control: Control) -> bool:
 	return color.a <= 0.001 and _text_shadow_y(control) == 0 \
 		and _text_shadow_outline(control) == 0
 
-func _stop_audio() -> void:
-	for player_value in AudioManager.get("_pool"):
-		var player := player_value as AudioStreamPlayer
-		if player != null:
-			player.stop()
-			player.stream = null
-	BGMPlayer.stop()
-	for player_key in ["_player_a", "_player_b", "_ambience_player", "_season_player",
-			"_human_ambience_player"]:
-		var bgm_player := BGMPlayer.get(player_key) as AudioStreamPlayer
-		if bgm_player != null:
-			bgm_player.stop()
-			bgm_player.stream = null
-	await get_tree().process_frame
-	await get_tree().create_timer(0.08).timeout
 func _quit(exit_code: int) -> void:
 	await get_tree().process_frame
 	get_tree().quit(exit_code)
