@@ -77,3 +77,4 @@ Claude가 원고·번역(§7)까지 마쳤다. 배선은 W195~W240의 5장 인�
 
 [~] F 레인 우선 수리 — `tools/ManualSaveCheck.gd`의 W207 불러오기에서 실제 밤 회의실 원화와 장소음을 대조한다.
 같은 밤 회의실의 선택·전환 확인은 `tools/Chapter5CausalRouteCheck.gd`와 `tools/ScreenshotQA.gd`에서 함께 고친다. D1 병행 재측정은 `docs/queue_archive/ORDER-838-D1-RUNS.md`에 남긴다.
+경제 모형 `tools/convergence_sim.py`도 실제 사건과 같은 첫 고객 조건을 읽게 한다.
