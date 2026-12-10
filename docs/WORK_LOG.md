@@ -1,5 +1,9 @@
 # WORK_LOG.md — 강남드림 작업 기록
 
+## 2026-12-11
+
+- [창업 80/1,000·도박 12판](queue_archive/ORDER-844-DEC10-PLAYTEST.md#12월-11일-야간-결과).
+
 ## 2026-12-10
 
 - [공개 맥 데모·창업·장면 장부 54판·UI 9화면·손조작 500회](queue_archive/ORDER-844-DEC10-PLAYTEST.md).
