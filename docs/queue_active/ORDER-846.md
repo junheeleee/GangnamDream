@@ -146,3 +146,5 @@ story_facts = {
 [x] F1·F2·F6-1. 장면 선택을 공용 해결 경로에서 기록하고 표현 선택은 본편에서 결과를 닫은 뒤 기존 읽기 영수증과 함께 기록한다. 옛 저장의 방문 플래그는 첫 주·선택 미상으로 복원한다. 장면 전제 원장 형식 변경은 필요하지 않았다.
 
 맥 후보 e7a0a2a65의 W1~48 54판에서 장면 진입 3,664회·회차별 고유 선택 합계 3,492건을 대조했다. 런타임 조건 4,123개 판정이 독립 검사와 일치했다. 원장의 서로 다른 전제 104개가 실제 노출됐고 위반은 0이었다. F3·F4는 후속이다. [검증 근거](../queue_archive/ORDER-844-DEC10-PLAYTEST.md).
+
+[~] F2·F6 재검증 — `systems/StoryFacts.gd`, `tools/StoryFactsCheck.gd`, `tools/scene_presupposition_audit.py`, `tools/story_fact_parity.py`. 최근 생활 기록을 판단하는 전제, 오타 경로·빈 실행 기록, W12·30·47 구 저장의 주차 미상을 확인한다. 전제 원장과 사건 문장은 Claude 소유다.
