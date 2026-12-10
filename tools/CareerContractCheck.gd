@@ -80,12 +80,19 @@ func _ready() -> void:
 			_expect(GameState.chapter5_finale_next_event_for_turn() != CAREER.STORY.data.countdown, "unappointed countdown")
 			continue
 		var appointment: Dictionary = GameState.serialize().duplicate(true)
+		var game: Object = load("res://scenes/MainGame.gd").new()
 		for evening in range(3):
 			GameState.load_from_dict(appointment.duplicate(true))
 			_choose("countdown", evening)
 			_cold_load()
 			_expect(CAREER.ending_key("ordinary_life", GameState.career_contract_receipts) == CAREER.ENDING_KEYS[evening], "ending lost last evening")
 			_expect(CAREER.ending_key("gangnam_dream", GameState.career_contract_receipts).is_empty(), "success ending rewritten")
+			var ending := {"id": "stable_success", "description": "BASE", "description_if_known": {}}
+			for key: String in CAREER.ENDING_KEYS:
+				ending.description_if_known[key] = key
+			var rendered: String = game._ending_description_with_year_five(ending)
+			_expect(rendered.begins_with("BASE") and CAREER.ENDING_KEYS[evening] in rendered, "ending did not read the applied evening")
+		game.free()
 		GameState.leave_current_job(true)
 		_expect(GameState.money == before - CAREER.EARLY_EXIT_FEE and GameState.monthly_income == 0, "early exit did not settle the contract")
 		_cold_load()

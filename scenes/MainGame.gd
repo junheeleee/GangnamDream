@@ -1375,10 +1375,10 @@ func _route_chapter5_finale_week(keep_cover: bool = false) -> bool:
 	var event_id := GameState.chapter5_finale_next_event_for_turn()
 	if event_id.is_empty() or not GameState.chapter5_finale_is_owned_event(event_id):
 		return false
-	var queue := [event_id]
 	if event_id == GameState.CAREER_CONTRACT.STORY.data.countdown and not GameState.flags.get("arc_final_week_seen", false):
-		queue.append("arc_final_week")
-	_go_story_mode(queue, keep_cover)
+		_go_story_mode([event_id, "arc_final_week"], keep_cover)
+	else:
+		_go_story_mode([event_id], keep_cover)
 	return true
 
 func _complete_chapter5_finale_week_after_story() -> bool:
@@ -22788,9 +22788,11 @@ const YEAR_FIVE := preload("res://systems/YearFiveChoices.gd")
 func _ending_description_with_year_five(ending: Dictionary) -> String:
 	var prose := _resolved_ending_description(ending)
 	if FULL_STORY_FLOW.is_full_run():
-		var key := GameState.CAREER_CONTRACT.ending_key(str(ending.get("id", "")), GameState.career_contract_receipts)
-		if not key.is_empty() and ending.get("description_if_known", {}).has(key):
-			prose = str(ending.description_if_known[key])
+		var key: String = GameState.CAREER_CONTRACT.ending_key(str(ending.get("id", "")), GameState.career_contract_receipts)
+		if not key.is_empty():
+			var coda: String = ending.get("description_if_known", {}).get(key, "")
+			if not coda.is_empty():
+				prose += "\n\n" + coda
 		prose = YEAR_FIVE_FILM.with_ending_coda(prose, GameState.flags)
 	return prose
 
