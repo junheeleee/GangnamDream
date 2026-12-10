@@ -8874,6 +8874,7 @@ func _next_arc_id(
 	if t >= 182 and f.get("arc_daeun_our_home_seen", false) \
 			and not f.get("sangchul_reported", false) \
 			and not f.get("sangchul_cut_ties", false) \
+			and not f.get("cut_sangchul_network", false) \
 			and not f.get("arc_daeun_test_seen", false):
 		return "arc_daeun_the_test"
 	# ④ 최종 선택 — 돈이냐 배우자냐. 마감 임박 또는 30억 달성 시,
