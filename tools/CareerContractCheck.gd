@@ -87,11 +87,15 @@ func _ready() -> void:
 			_cold_load()
 			_expect(CAREER.ending_key("ordinary_life", GameState.career_contract_receipts) == CAREER.ENDING_KEYS[evening], "ending lost last evening")
 			_expect(CAREER.ending_key("gangnam_dream", GameState.career_contract_receipts).is_empty(), "success ending rewritten")
-			var ending := {"id": "stable_success", "description": "BASE", "description_if_known": {}}
-			for key: String in CAREER.ENDING_KEYS:
-				ending.description_if_known[key] = key
-			var rendered: String = game._ending_description_with_year_five(ending)
-			_expect(rendered.begins_with("BASE") and CAREER.ENDING_KEYS[evening] in rendered, "ending did not read the applied evening")
+			for lang in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
+				LocaleManager.set_language(lang)
+				for id in ["stable_success", "ordinary_life"]:
+					var ending: Dictionary = EndingSystem.get_ending(id)
+					var rendered: String = game._ending_description_with_year_five(ending)
+					for variant in range(CAREER.ENDING_KEYS.size()):
+						var paragraph: String = ending.get("description_if_known", {}).get(CAREER.ENDING_KEYS[variant], "")
+						_expect(not paragraph.is_empty() and rendered.count(paragraph) == int(variant == evening), "%s/%s evening %d" % [lang, id, evening])
+			LocaleManager.set_language("ko")
 		game.free()
 		GameState.leave_current_job(true)
 		_expect(GameState.money == before - CAREER.EARLY_EXIT_FEE and GameState.monthly_income == 0, "early exit did not settle the contract")

@@ -117534,6 +117534,30 @@
       "events:arc_opp_jiyeon_bunyang:/description_if_known/arc_y3_jiyeon_departure_seen": {
         "source_sha256": "21d601aba5131deffd72c26bae6bb3503aa01674540faf320d978b93365dab6d",
         "target_sha256": "e170a76fa656431f7591dc780db5e3679ba80f4034258abd3671d695f3d9fd08"
+      },
+      "endings:ordinary_life:/description_if_known/career_evening_company": {
+        "source_sha256": "0974bb369064526d88c76666dae3d088981d27a72dd8527546b210cd8ad297d2",
+        "target_sha256": "500e7ed60acb957254ce1742b4eaeb5b60d2622f5c3d7785108f03d21a6e1671"
+      },
+      "endings:ordinary_life:/description_if_known/career_evening_home": {
+        "source_sha256": "54e5cf19cbeb7bd22747978fe77b12f4a9ee32c591a6851a7d7a96f837afef84",
+        "target_sha256": "74d8d6e11b4cbd56c9219408e736091ab9b2264563f2799ac87c043bd6645b28"
+      },
+      "endings:ordinary_life:/description_if_known/career_evening_soup": {
+        "source_sha256": "56a07d76eb1b9c1624aeed438833423faa9f2d9e520a5156b0da2307c0344147",
+        "target_sha256": "8c9d06b58b3bec411e54d9b0600a5bf9251bc94e367161a278cc149c9eaa3fa7"
+      },
+      "endings:stable_success:/description_if_known/career_evening_company": {
+        "source_sha256": "215902b65f84c5d05f56883774b79514a551d055a027c17da24e4adbdcf4ed36",
+        "target_sha256": "ce2fcefc89c6577750a99889192ebe34a884eadc6b37416f09940bebf2a74dcf"
+      },
+      "endings:stable_success:/description_if_known/career_evening_home": {
+        "source_sha256": "e942c93faf839b5e64cd2e145dfa31947e7d18f67f6f82b9412a4c03367bc9e3",
+        "target_sha256": "d8ff90585a4741f156e418a090a65121137456d19f4f6a7a12a6556f7faf414a"
+      },
+      "endings:stable_success:/description_if_known/career_evening_soup": {
+        "source_sha256": "4e3aa09029ba0e26c38ec6969dd837f7d26c414cf9883217df5f9f4322c3bf29",
+        "target_sha256": "6c65d76e2564e71f14753338c083371e58cd54a41a3b48c635c1aa20b83e3c61"
       }
     },
     "zh-CN": {
@@ -179388,6 +179412,30 @@
       "events:arc_opp_jiyeon_bunyang:/description_if_known/arc_y3_jiyeon_departure_seen": {
         "source_sha256": "21d601aba5131deffd72c26bae6bb3503aa01674540faf320d978b93365dab6d",
         "target_sha256": "a81f0c3c1c2d9cec42448c171c41717af38b8fc4bfe849c38bad0db62365e314"
+      },
+      "endings:ordinary_life:/description_if_known/career_evening_company": {
+        "source_sha256": "0974bb369064526d88c76666dae3d088981d27a72dd8527546b210cd8ad297d2",
+        "target_sha256": "aecfafe35f6ca14abcce90994a8a88f2b013877ab3114ac24e4b48672a0e007c"
+      },
+      "endings:ordinary_life:/description_if_known/career_evening_home": {
+        "source_sha256": "54e5cf19cbeb7bd22747978fe77b12f4a9ee32c591a6851a7d7a96f837afef84",
+        "target_sha256": "e238ea1c5d941e4e3ae6683a7159cdc8bbfe0c457db6bd04b807787c78e0aaa9"
+      },
+      "endings:ordinary_life:/description_if_known/career_evening_soup": {
+        "source_sha256": "56a07d76eb1b9c1624aeed438833423faa9f2d9e520a5156b0da2307c0344147",
+        "target_sha256": "a7fca97f8f0c1a1c3e204416a7a225c0defd24d140a72e9c7226251ed56e03b3"
+      },
+      "endings:stable_success:/description_if_known/career_evening_company": {
+        "source_sha256": "215902b65f84c5d05f56883774b79514a551d055a027c17da24e4adbdcf4ed36",
+        "target_sha256": "4b01ff87ce680e92cfc311416c35e4786800ad3c4f0ae6463875f1ed01bf7c01"
+      },
+      "endings:stable_success:/description_if_known/career_evening_home": {
+        "source_sha256": "e942c93faf839b5e64cd2e145dfa31947e7d18f67f6f82b9412a4c03367bc9e3",
+        "target_sha256": "256904040642b37123657e61f4bcd9e4741c71687f25128a2b8b30c4481002f5"
+      },
+      "endings:stable_success:/description_if_known/career_evening_soup": {
+        "source_sha256": "4e3aa09029ba0e26c38ec6969dd837f7d26c414cf9883217df5f9f4322c3bf29",
+        "target_sha256": "87d1216bac80781d93d40850015d2818f4b56ad973ddc08b3869fa3758e52c33"
       }
     },
     "zh-TW": {
@@ -241242,10 +241290,34 @@
       "events:arc_opp_jiyeon_bunyang:/description_if_known/arc_y3_jiyeon_departure_seen": {
         "source_sha256": "21d601aba5131deffd72c26bae6bb3503aa01674540faf320d978b93365dab6d",
         "target_sha256": "9ebdf418a545f3494839f35c04d4647198ebad6d265cc0b289d4b2916ef963e8"
+      },
+      "endings:ordinary_life:/description_if_known/career_evening_company": {
+        "source_sha256": "0974bb369064526d88c76666dae3d088981d27a72dd8527546b210cd8ad297d2",
+        "target_sha256": "f3ffc1f6c89a8919d236e5373dd468bbc5a95740bcf25fd50cf73ad51f4a7afe"
+      },
+      "endings:ordinary_life:/description_if_known/career_evening_home": {
+        "source_sha256": "54e5cf19cbeb7bd22747978fe77b12f4a9ee32c591a6851a7d7a96f837afef84",
+        "target_sha256": "1fdc69afa865c6d6cad159e3f67819f5e4777caae7a048076d73d4085a36f016"
+      },
+      "endings:ordinary_life:/description_if_known/career_evening_soup": {
+        "source_sha256": "56a07d76eb1b9c1624aeed438833423faa9f2d9e520a5156b0da2307c0344147",
+        "target_sha256": "77328b962031d779b233c9d8aaa7f97c1b9811a262ff6fd5a43aa15bce468675"
+      },
+      "endings:stable_success:/description_if_known/career_evening_company": {
+        "source_sha256": "215902b65f84c5d05f56883774b79514a551d055a027c17da24e4adbdcf4ed36",
+        "target_sha256": "591196a90f0bf2165be08799d8f18effacb3bd3ad8a49bc94acfb3ff7184a4c7"
+      },
+      "endings:stable_success:/description_if_known/career_evening_home": {
+        "source_sha256": "e942c93faf839b5e64cd2e145dfa31947e7d18f67f6f82b9412a4c03367bc9e3",
+        "target_sha256": "ef93d4f0a00d1deacf730494f52b7061f2a5ec6fcde7f93daab2c06947c65af0"
+      },
+      "endings:stable_success:/description_if_known/career_evening_soup": {
+        "source_sha256": "4e3aa09029ba0e26c38ec6969dd837f7d26c414cf9883217df5f9f4322c3bf29",
+        "target_sha256": "d58a1b08b77d995b253b072c593833b03fa26e03ce64ee6299ae8d845290bdbd"
       }
     }
   },
-  "accepted_sha256": "63eb4cbb23ead44a0166d2c2556d5b252489feeb7282accc6666c65b24f0f323",
+  "accepted_sha256": "c4bcf1bc416d6b2cf499345f30a8bcbb02613ce1e231ee7ca8680a72c9d30bd2",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {

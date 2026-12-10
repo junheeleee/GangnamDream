@@ -2,6 +2,8 @@
 
 ## 2026-12-11
 
+- PR #111의 [직장 후일담](queue_backlog/CLAUDE-CAREER-ENDING-CODA-2026-12-10.md)을 두 결말에 연결. 5언어에서 마지막 저녁 선택 3가지·저장 복원 확인.
+
 - [창업 80/1,000·도박 12판](queue_archive/ORDER-844-DEC10-PLAYTEST.md#12월-11일-야간-결과).
 
 ## 2026-12-10

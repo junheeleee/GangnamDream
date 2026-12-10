@@ -599,6 +599,9 @@ def check_flags():
     flag_files = glob.glob(os.path.join(content_dir, "events*", "*.json"))
     flag_files.extend(glob.glob(os.path.join(content_dir, "endings*.json")))
     flag_files.append(os.path.join(content_dir, "meta", "thoughts.json"))
+    # The countdown receipt selects these ending paragraphs by index.
+    with open(os.path.join(ROOT, "systems", "CareerContract.gd"), encoding="utf-8") as f:
+        career_keys = json.loads(re.search(r"^const ENDING_KEYS := (\[.*?\])$", f.read(), re.M)[1])
     for p in flag_files:
         try:
             evs = load_events(p)
@@ -608,6 +611,9 @@ def check_flags():
             if not isinstance(ev, dict):
                 continue
             where = "%s [%s]" % (rel(p), ev.get("id", "?"))
+            if os.path.dirname(p) == content_dir and ev.get("id") in ("stable_success", "ordinary_life"):
+                variants = ev.get("description_if_known", {})
+                ev = {**ev, "description_if_known": {k: v for k, v in variants.items() if k not in career_keys}}
             _walk_event_flags(ev, game_sets, game_reads_json,
                               cast_sets, cast_reads_json, where)
 

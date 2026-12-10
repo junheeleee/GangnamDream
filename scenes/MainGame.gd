@@ -22812,6 +22812,8 @@ func _resolved_ending_description(ending: Dictionary) -> String:
 		ending_know = null
 	if ending_know is Dictionary:
 		for flag_id in ending_know.keys():
+			if flag_id in GameState.CAREER_CONTRACT.ENDING_KEYS:
+				continue
 			# Reconciliation remains a historical fact after Father dies. Most
 			# ending variants keyed by it depict a live call or visit, so terminal
 			# evidence must suppress them. empty_house is the one authored

@@ -1633,6 +1633,8 @@ def _source_counter_kind(
 ) -> str:
     following = source[match.end():].lstrip()
     preceding = source[max(0, match.start() - 120):match.start()]
+    if counter == "달" and re.match(r"한 달에 한 번", source[match.start():]):
+        return "monthly_interval"
     if counter == "번" and match.group("number") == "한":
         if source.startswith('헤드헌터에게서 전화가 왔다.\n"현재 연봉 대비 ') and preceding.endswith('\n이직 의향이 있으시면 ') and following == '만나보시겠어요?"':
             return "headhunter_meeting_invitation"
@@ -2600,6 +2602,8 @@ def _source_counter_quantities(source: str) -> list[CounterQuantity]:
             and re.search(r"그\s+$", source[:match.start()])
             and re.match(r"의\s+경계", source[match.end():])
         ) else "entity"
+        if match.group("number") == "둘" and re.search(r"두 통화[^.!?]*,\s*$", source[:match.start()]) and source[match.end():].startswith(" 다"):
+            kind = "phone_occurrence"
         if match.group("number") == "둘" and source[:match.start()].endswith("서로 노출이 되면 ") \
                 and source[match.end():].startswith(" 다 좋죠."):
             kind = "collab_both"
@@ -3337,6 +3341,8 @@ def _target_pattern_for_kind(kind: str) -> re.Pattern[str]:
         return re.compile(rf"(?P<number>{CHINESE_CARDINAL})(?:者|邊|边)|(?P<either_side>任何一[邊边])")
     if kind == "per_line":
         return re.compile(rf"(?P<number>{CHINESE_CARDINAL})\s*行|(?P<per_line>逐行)")
+    if kind == "monthly_interval":
+        return re.compile(rf"(?P<number>{CHINESE_CARDINAL}|每)\s*(?:个|個)?月")
     if kind == "phone_occurrence":
         return re.compile(rf"(?P<number>{CHINESE_CARDINAL})\s*(?:通|次)(?:電話|电话|通話|通话)")
     if kind == "case_number_digits":
@@ -4555,6 +4561,8 @@ def _match_target_counter_quantities(
                 # 一眼 is a glance after a seeing verb, not one physical eye.
                 continue
             value = _chinese_cardinal_value(match.group("number") or "")
+            if expected.kind == "monthly_interval" and match.group("number") == "每":
+                value = Decimal(1)
             if expected.kind == "kept_gangnam_family_pair":
                 if re.search(r"(?:不|沒有|没有|並非|并非|不是)\s*$", target[:match.start()]):
                     continue
