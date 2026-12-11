@@ -174,10 +174,10 @@ static func _eligible(activity: Dictionary, flags: Dictionary, has_portfolio: bo
 ## Read the saved choices, including durable receipts after the recent log rolls over.
 ## A free visit made after declining in the same week starts a new sequence.
 static func race_history(flags: Dictionary, turn: int, event_log: Array) -> Dictionary:
-	var flow: Dictionary = flags.get("full_story_flow_preview", {})
+	var flow: Dictionary = flags.get(preload("res://systems/FullStoryFlow.gd").STATE_KEY, {})
 	var reads: Dictionary = flow.get("read_receipts", {})
 	var activities: Dictionary = flow.get("activity_receipts", {})
-	var visits_by_week: Dictionary = flags.get("free_gamble_visits", {}).get("weeks", {})
+	var visits_by_week: Dictionary = flags.get(preload("res://systems/GambleSettlement.gd").FREE_VISITS, {}).get("weeks", {})
 	var choices := {}
 	for row: Dictionary in event_log:
 		if row.get("event_id") in ["habit_race_saturday", "habit_race_regular"]:
