@@ -45,13 +45,12 @@ var _font_bold: Font
 const FEATURED := ["samsung", "kospi_etf", "sp500", "nvidia", "ai_chip",
 	"bitcoin", "ethereum", "meme_coin", "gangnam_share", "reits", "officetel", "kospi_3x"]
 
-const MA_FAST := 5
-const MA_SLOW := 20
+const MonthlyChart := preload("res://scenes/ui/MonthlyCloseChart.gd")
+const APP_COPY := preload("res://locale/brokerage.json")
 
-# 노드
 var _hud: RichTextLabel
 var _list_head: Label
-var _chart: Control
+var _chart: MonthlyChart
 var _chart_head: RichTextLabel
 var _list_box: VBoxContainer
 var _close_button: Button
@@ -64,20 +63,32 @@ var _bank_borrow: Button
 var _bank_repay: Button
 var _toast: Label
 var _notice_timer: Timer
-
-# 차트 내부 상태 (드로우 시 사용)
-var _chart_candles: Array = []   # [{o,h,l,c}]
-var _chart_ma_fast: Array = []
-var _chart_ma_slow: Array = []
-
-# _draw_chart() 중 헬퍼에 넘기는 레이아웃 파라미터
-var _dc_lo: float = 0.0
-var _dc_hi: float = 1.0
-var _dc_pad_t: float = 0.0
-var _dc_chart_h: float = 0.0
-var _dc_pad_l: float = 0.0
-var _dc_chart_w: float = 0.0
-var _dc_n: int = 1
+var _title_label: Label
+var _week_label: Label
+var _asset_title: Label
+var _order_title: Label
+var _basis: Label
+var _tabs: HBoxContainer
+var _body: HBoxContainer
+var _middle: VBoxContainer
+var _quotes_panel: PanelContainer
+var _chart_panel: PanelContainer
+var _news_panel: PanelContainer
+var _order_panel: PanelContainer
+var _side_tabs: HBoxContainer
+var _quote_grid: GridContainer
+var _news_heading: Label
+var _news_box: VBoxContainer
+var _account_button: Button
+var _account: ColorRect
+var _account_title: Label
+var _account_close: Button
+var _macro: Label
+var _review_order_button: Button
+var _mortgage_button: Button
+var _side := "buy"
+var _tab := "quotes"
+var _ratio_index := 0
 
 func setup(investment_system) -> void:
 	inv = investment_system
@@ -106,176 +117,234 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_build_ui()
 	ControllerHints.input_mode_changed.connect(func(_mode, _brand):
-		if visible: _refresh_headlines())
+		if visible: _layout())
 	visible = false
 
-func _build_ui() -> void:
-	# 배경
-	var bg := ColorRect.new()
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	bg.color = Color("#070a10")
-	add_child(bg)
+func _word(key: String, values: Dictionary = {}) -> String:
+	return str(APP_COPY.data[key][LocaleManager.language]).format(values)
 
-	# 상단 HUD
-	var hud_panel := Panel.new()
-	hud_panel.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	hud_panel.offset_bottom = 46
-	var hs := StyleBoxFlat.new()
-	hs.bg_color = Color("#0e1420")
-	hs.border_color = Color("#1e2840")
-	hs.border_width_bottom = 1
-	hud_panel.add_theme_stylebox_override("panel", hs)
-	add_child(hud_panel)
+func _button(caption: String, key: String, callback: Callable) -> Button:
+	var b := Button.new()
+	_style_btn(b, "#202629", "#41484a")
+	b.text = caption
+	b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	b.custom_minimum_size.y = 38
+	_make_focusable(b, key)
+	b.pressed.connect(callback)
+	return b
+
+func _label(text: String, points: int, bold: bool = false) -> Label:
+	var label := UIStyle.make_label(text, points, UIStyle.C_TEXT_PRIMARY, bold)
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.clip_text = false
+	return label
+
+func _panel(parent: Container) -> VBoxContainer:
+	var panel := PanelContainer.new()
+	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	var style := UIStyle.beat_surface(Color("#1b2022"), Vector4(16, 14, 16, 14))
+	style.border_color = Color("#394042")
+	style.set_border_width_all(1)
+	panel.add_theme_stylebox_override("panel", style)
+	parent.add_child(panel)
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 10)
+	panel.add_child(box)
+	return box
+
+func _scroll(parent: Container) -> VBoxContainer:
+	var scroll := ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.follow_focus = true
+	parent.add_child(scroll)
+	var box := VBoxContainer.new()
+	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	box.add_theme_constant_override("separation", 5)
+	scroll.add_child(box)
+	return box
+
+func _build_ui() -> void:
+	var bg := ColorRect.new()
+	bg.color = UIStyle.Brand.INK
+	add_child(bg)
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var margin := MarginContainer.new()
+	add_child(margin)
+	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	for side in ["left", "right", "top", "bottom"]:
+		margin.add_theme_constant_override("margin_" + side, 20)
+	var page := VBoxContainer.new()
+	page.add_theme_constant_override("separation", 12)
+	margin.add_child(page)
+	var top := HBoxContainer.new()
+	top.add_theme_constant_override("separation", 12)
+	page.add_child(top)
+	_title_label = _label("", 26, true)
+	_title_label.autowrap_mode = TextServer.AUTOWRAP_OFF
+	top.add_child(_title_label)
+	_week_label = _label("", 16)
+	_week_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	top.add_child(_week_label)
+	_account_button = _button("", "account", _open_account)
+	_account_button.autowrap_mode = TextServer.AUTOWRAP_OFF
+	top.add_child(_account_button)
+	_close_button = _button("", "close", _on_close)
+	_close_button.autowrap_mode = TextServer.AUTOWRAP_OFF
+	top.add_child(_close_button)
+	page.add_child(HSeparator.new())
+	_tabs = HBoxContainer.new()
+	page.add_child(_tabs)
+	for id: String in ["quotes", "orders", "news"]:
+		var button := _button("", "tab:" + id, _choose_tab.bind(id))
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_tabs.add_child(button)
+	_body = HBoxContainer.new()
+	_body.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_body.add_theme_constant_override("separation", 12)
+	page.add_child(_body)
+	var quotes := _panel(_body)
+	_quotes_panel = quotes.get_parent()
+	_quotes_panel.size_flags_stretch_ratio = 0.94
+	_list_head = _label("", 20, true)
+	quotes.add_child(_list_head)
+	_list_box = _scroll(quotes)
+	_middle = VBoxContainer.new()
+	_middle.size_flags_stretch_ratio = 1.58
+	_middle.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_middle.add_theme_constant_override("separation", 12)
+	_body.add_child(_middle)
+	var chart_box := _panel(_middle)
+	_chart_panel = chart_box.get_parent()
+	_chart_panel.size_flags_stretch_ratio = 1.5
+	_asset_title = _label("", 22, true)
+	chart_box.add_child(_asset_title)
+	_chart_head = RichTextLabel.new()
+	_chart_head.bbcode_enabled = true
+	_chart_head.fit_content = true
+	_chart_head.scroll_active = false
+	_font_for(_chart_head)
+	chart_box.add_child(_chart_head)
+	_chart = MonthlyChart.new()
+	_chart.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	chart_box.add_child(_chart)
+	var news := _panel(_middle)
+	_news_panel = news.get_parent()
+	_news_heading = _label("", 19, true)
+	news.add_child(_news_heading)
+	_news_box = _scroll(news)
+	var order_shell := _panel(_body)
+	_order_panel = order_shell.get_parent()
+	_order_panel.size_flags_stretch_ratio = 1.05
+	var order := _scroll(order_shell)
+	_order_title = _label("", 21, true)
+	order.add_child(_order_title)
+	_side_tabs = HBoxContainer.new()
+	order.add_child(_side_tabs)
+	for id: String in ["buy", "sell"]:
+		var button := _button("", "side:" + id, _choose_side.bind(id))
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_side_tabs.add_child(button)
+	_basis = _label("", 16)
+	order.add_child(_basis)
+	_buy_row = HBoxContainer.new()
+	order.add_child(_buy_row)
+	_sell_row = HBoxContainer.new()
+	order.add_child(_sell_row)
+	_trade_label = _label("", 16)
+	order.add_child(_trade_label)
+	order.add_child(HSeparator.new())
+	_quote_grid = GridContainer.new()
+	_quote_grid.columns = 2
+	_quote_grid.add_theme_constant_override("h_separation", 8)
+	_quote_grid.add_theme_constant_override("v_separation", 9)
+	order.add_child(_quote_grid)
+	for key: String in ["amount", "fee", "left", "rent", "after_rent"]:
+		var label := _label("", 15)
+		label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_quote_grid.add_child(label)
+		var value := _label("", 16, key == "left")
+		value.autowrap_mode = TextServer.AUTOWRAP_OFF
+		value.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		_quote_grid.add_child(value)
+	_review_order_button = _button("", "review_order", _review_current)
+	order.add_child(_review_order_button)
+	_mortgage_button = _button("", "buy:mortgage", _open_order.bind("mortgage", 0.5))
+	order.add_child(_mortgage_button)
+	_previous_button = _button("", "last_decision", _read_price_review)
+	order.add_child(_previous_button)
+	_macro = _label("", 15)
+	page.add_child(_macro)
+	_build_account()
+	_toast = _label("", 18, true)
+	_toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_toast.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_toast)
+	_toast.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
+	_toast.offset_top = -62
+	_toast.offset_bottom = -12
+	_toast.z_index = 10
+	_toast.add_theme_stylebox_override("normal", UIStyle.beat_surface(UIStyle.Brand.INK, Vector4(8, 6, 8, 6)))
+	_toast.hide()
+	_notice_timer = Timer.new()
+	_notice_timer.one_shot = true
+	_notice_timer.wait_time = 2.7
+	_notice_timer.timeout.connect(_toast.hide)
+	add_child(_notice_timer)
+	_build_order_review()
+	get_viewport().size_changed.connect(_layout)
+
+func _build_account() -> void:
+	_account = ColorRect.new()
+	_account.color = Color(0.035, 0.04, 0.05, 0.94)
+	add_child(_account)
+	_account.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var center := CenterContainer.new()
+	_account.add_child(center)
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var box := _panel(center)
+	box.custom_minimum_size.x = 420
+	_account_title = _label("", 23, true)
+	box.add_child(_account_title)
 	_hud = RichTextLabel.new()
 	_hud.bbcode_enabled = true
 	_hud.fit_content = true
 	_hud.scroll_active = false
-	_hud.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_hud.offset_left = 22
-	_hud.offset_top = 12
-	_hud.offset_right = -180
 	_font_for(_hud)
-	_hud.add_theme_font_size_override("normal_font_size", 15)
-	hud_panel.add_child(_hud)
-	# 규칙/닫기
-	var help_btn := Button.new()
-	help_btn.text = "❓"
-	help_btn.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	help_btn.offset_left = -196
-	help_btn.offset_top = 8
-	help_btn.offset_right = -158
-	help_btn.offset_bottom = 38
-	_style_btn(help_btn, "#0a0a1a", "#5a4510")
-	help_btn.pressed.connect(func(): TutorialOverlay.force_show("trading", self))
-	help_btn.visible = not FULL_STORY_FLOW.is_full_run()
-	help_btn.set_meta("full_story_hidden", true)
-	add_child(help_btn)
-
-	var close_btn := Button.new()
-	_close_button = close_btn
-	close_btn.text = _tr("닫기", "Close")
-	close_btn.set_anchors_preset(Control.PRESET_TOP_RIGHT)
-	close_btn.offset_left = -150
-	close_btn.offset_top = 8
-	close_btn.offset_right = -16
-	close_btn.offset_bottom = 38
-	_style_btn(close_btn, "#2a1518", "#a04040")
-	close_btn.pressed.connect(_on_close)
-	_make_focusable(close_btn, "close")
-	add_child(close_btn)
-
-	# ── 차트 영역 (상단) ──
-	var chart_title := RichTextLabel.new()
-	chart_title.bbcode_enabled = true
-	chart_title.fit_content = true
-	chart_title.scroll_active = false
-	chart_title.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	chart_title.offset_left = 24
-	chart_title.offset_top = 58
-	chart_title.offset_right = -24
-	chart_title.offset_bottom = 92
-	_font_for(chart_title)
-	chart_title.add_theme_font_size_override("normal_font_size", 18)
-	add_child(chart_title)
-	_chart_head = chart_title
-
-	_chart = Control.new()
-	_chart.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	_chart.offset_left = 24
-	_chart.offset_top = 98
-	_chart.offset_right = -24
-	_chart.offset_bottom = 310
-	_chart.draw.connect(_draw_chart)
-	add_child(_chart)
-
-	# ── 거래 컨트롤 ──
-	var orders := VBoxContainer.new()
-	orders.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	orders.offset_left = 24
-	orders.offset_top = 322
-	orders.offset_right = -24
-	orders.offset_bottom = -48
-	add_child(orders)
-
-	var market_note := HBoxContainer.new()
-	orders.add_child(market_note)
-	_trade_label = Label.new()
-	_trade_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_trade_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_font_for(_trade_label)
-	_trade_label.add_theme_font_size_override("font_size", 12)
-	_trade_label.add_theme_color_override("font_color", Color("#9aa4b8"))
-	market_note.add_child(_trade_label)
-	_previous_button = Button.new()
-	_style_btn(_previous_button, "#162436", "#4d6887")
-	_make_focusable(_previous_button, "last_decision")
-	_previous_button.pressed.connect(_read_price_review)
-	market_note.add_child(_previous_button)
-	_previous_button.hide()
-
-	_buy_row = HBoxContainer.new()
-	_buy_row.add_theme_constant_override("separation", 6)
-	orders.add_child(_buy_row)
-
-	_sell_row = HBoxContainer.new()
-	_sell_row.add_theme_constant_override("separation", 6)
-	orders.add_child(_sell_row)
-
+	box.add_child(_hud)
+	box.add_child(HSeparator.new())
+	_bank_terms = _label("", 16)
+	box.add_child(_bank_terms)
 	_bank_row = HBoxContainer.new()
-	orders.add_child(_bank_row)
-	_bank_terms = Label.new()
-	_bank_terms.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_bank_terms.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_font_for(_bank_terms)
-	UIStyle.override_font_size(_bank_terms, "font_size", 12)
-	_bank_row.add_child(_bank_terms)
+	box.add_child(_bank_row)
 	_bank_borrow = _bank_step_button(true)
 	_bank_repay = _bank_step_button(false)
+	_account_close = _button("", "account_close", _close_account)
+	box.add_child(_account_close)
+	_account.hide()
 
-	# ── 자산 목록 (스크롤) ──
-	var list_head := Label.new()
-	list_head.text = _tr("──  종목  ──  (눌러서 선택)", "──  Assets  ──  (click to select)")
-	_font_for(list_head)
-	list_head.add_theme_font_size_override("font_size", 14)
-	list_head.add_theme_color_override("font_color", Color("#9aa4b8"))
-	list_head.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	orders.add_child(list_head)
-	_list_head = list_head
+func _open_account() -> void:
+	_account.show()
+	_account_close.grab_focus()
+	var available: Array[Control] = []
+	for b in [_bank_borrow, _bank_repay, _account_close]:
+		if b.is_visible_in_tree() and not b.disabled:
+			available.append(b)
+	for i in available.size():
+		var control := available[i]
+		var next := control.get_path_to(available[(i + 1) % available.size()])
+		var prev := control.get_path_to(available[posmod(i - 1, available.size())])
+		control.focus_next = next
+		control.focus_previous = prev
+		control.focus_neighbor_bottom = next
+		control.focus_neighbor_right = next
+		control.focus_neighbor_top = prev
+		control.focus_neighbor_left = prev
 
-	var scroll := ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	scroll.follow_focus = true
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	orders.add_child(scroll)
-	_list_box = VBoxContainer.new()
-	_list_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_list_box.add_theme_constant_override("separation", 4)
-	scroll.add_child(_list_box)
-	# Keep the selected row in view when the warning or headlines grow.
-	scroll.get_v_scroll_bar().changed.connect(_reveal_focused_asset, CONNECT_DEFERRED)
-
-	# 토스트
-	_toast = Label.new()
-	_toast.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-	_toast.offset_top = -60
-	_toast.offset_bottom = -10
-	_toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_font_for(_toast)
-	_toast.add_theme_font_size_override("font_size", 16)
-	_toast.visible = false
-	_toast.z_index = 60
-	add_child(_toast)
-	var notice := StyleBoxFlat.new()
-	notice.bg_color = Color("#111a22")
-	notice.border_color = Color("#5a7080")
-	notice.border_width_top = 1
-	_toast.add_theme_stylebox_override("normal", notice)
-	_notice_timer = Timer.new()
-	_notice_timer.one_shot = true
-	_notice_timer.wait_time = 3.4
-	_notice_timer.timeout.connect(_toast.hide)
-	add_child(_notice_timer)
-	_build_order_review()
+func _close_account() -> void:
+	_account.hide()
+	_account_button.grab_focus()
 
 func _build_order_review() -> void:
 	_review = ColorRect.new()
@@ -349,7 +418,7 @@ func _order_quote(side: String, ratio: float) -> Dictionary:
 
 
 func _open_order(side: String, ratio: float) -> void:
-	if _review.visible:
+	if _review.visible or _account.visible:
 		return
 	_pending_order = _order_quote(side, ratio)
 	var order := _pending_order
@@ -357,6 +426,9 @@ func _open_order(side: String, ratio: float) -> void:
 	var values := {"asset": _name_of(_selected), "amount": _quote_price(order.gross),
 		"fee": _quote_price(order.fee), "cash": LocaleManager.format_whole_won(order.cash_change, true),
 		"next": _quote_price(GameState.money + order.cash_change)}
+	_review_amounts.clip_text = false
+	_review_amounts.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_review_amounts.custom_minimum_size.x = minf(470.0, size.x - 96.0)
 	_review_title.text = _bank_copy("trading.order.sell" if selling else "trading.order.buy", "", values)
 	_review_amounts.text = _bank_copy("trading.order.sale" if selling else "trading.order.purchase", "", values)
 	if selling and order.sale.get("success", false):
@@ -367,6 +439,8 @@ func _open_order(side: String, ratio: float) -> void:
 		_review_amounts.text += "\n" + _bank_copy("trading.order.loan" if order.loan > 0 else "trading.order.repay", "",
 			{"amount": _quote_price(maxi(order.loan, order.repaid))})
 	_review_amounts.text += "\n" + _bank_copy("trading.order.balance", "", values)
+	if side == "mortgage":
+		_review_amounts.text += "\n" + _word("monthly_interest") + " %.2f%% · " % (100 * GameState.get_loan_rate("mortgage")) + _word("repayment")
 	_confirm.text = _bank_copy("trading.order.confirm_sell" if selling else "trading.order.confirm_buy", "", {})
 	_cancel.text = _tr("취소", "Cancel")
 	_review.show()
@@ -416,6 +490,7 @@ func open() -> void:
 	if _selected == "" or not ids.has(_selected):
 		_selected = _pick_default()
 	_focus_key = "asset:" + _selected
+	_tab = "quotes"
 	if FULL_STORY_FLOW.is_full_run():
 		# Read by BranchHabit: the board stays reachable while all in cash.
 		GameState.flags["trading_board_opened"] = true
@@ -424,7 +499,11 @@ func open() -> void:
 	for child in get_children():
 		if child is Control and bool((child as Control).get_meta("full_story_hidden", false)):
 			(child as Control).visible = not FULL_STORY_FLOW.is_full_run()
-	if not FULL_STORY_FLOW.is_full_run():
+	var product := FULL_STORY_FLOW.is_full_run()
+	for control in [_side_tabs, _basis, _quote_grid, _review_order_button]:
+		control.visible = product
+	_mortgage_button.hide()
+	if not product:
 		TutorialOverlay.maybe_show("trading", self)
 	_refresh()
 
@@ -441,9 +520,12 @@ func _on_close() -> void:
 	if _review.visible:
 		_dismiss_order()
 		return
+	if _account.visible:
+		_close_account()
+		return
 	if FULL_STORY_FLOW.is_full_run():
 		var watched_asset: String = _selected if _session_orders.is_empty() else str(_session_orders.back().asset_id)
-		FULL_STORY_FLOW.TRADING_SESSION.remember_decision(watched_asset, _session_orders, _shown_evidence(watched_asset))
+		FULL_STORY_FLOW.TRADING_SESSION.remember_decision(watched_asset, _session_orders, {})
 	BGMPlayer.leave_activity_ambience("office", true)
 	visible = false
 	closed.emit()
@@ -510,6 +592,14 @@ static func unlocked_asset_ids(flags: Dictionary, portfolio: Dictionary,
 func _unhandled_input(event: InputEvent) -> void:
 	if not visible:
 		return
+	if _tabs.visible and not _review.visible and not _account.visible and event is InputEventJoypadButton and event.pressed and event.button_index in [JOY_BUTTON_LEFT_SHOULDER, JOY_BUTTON_RIGHT_SHOULDER]:
+		var pages := ["quotes", "orders", "news"]
+		var offset := 1 if event.button_index == JOY_BUTTON_RIGHT_SHOULDER else -1
+		_choose_tab(pages[posmod(pages.find(_tab) + offset, pages.size())])
+		_focus_key = "tab:" + _tab
+		_restore_focus()
+		get_viewport().set_input_as_handled()
+		return
 	if event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		_on_close()
@@ -520,16 +610,19 @@ func _make_focusable(control: Control, key: String) -> void:
 		control.focus_mode = Control.FOCUS_NONE
 		return
 	control.focus_mode = Control.FOCUS_ALL
+	if control is Button:
+		control.add_theme_stylebox_override("focus", UIStyle.btn_focus_style())
 	# Hover and pad focus point at the same control.
 	control.mouse_entered.connect(func():
-		if is_instance_valid(control) and control.is_visible_in_tree() \
+		if is_instance_valid(control) and control.is_visible_in_tree() and not _review.visible \
+				and (not _account.visible or _account.is_ancestor_of(control)) \
 				and control.focus_mode != Control.FOCUS_NONE:
 			control.grab_focus())
 	control.focus_entered.connect(func(): _focus_key = key)
 
 func _bank_step_button(borrowing: bool) -> Button:
 	var button := Button.new()
-	_style_btn(button, "#162436", "#4d6887")
+	_style_btn(button, "#202629", "#41484a")
 	_make_focusable(button, "bank:borrow" if borrowing else "bank:repay")
 	button.pressed.connect(transact_bank_step.bind(borrowing))
 	_bank_row.add_child(button)
@@ -594,33 +687,10 @@ func _enabled_order_buttons(row: HBoxContainer) -> Array[Button]:
 			buttons.append(child)
 	return buttons
 
-func _wire_order_focus(first_asset: Button) -> void:
-	var rows: Array = [[_close_button]]
-	if _previous_button.visible:
-		rows.append([_previous_button])
-	for row in [_buy_row, _sell_row, _bank_row]:
-		if not row.visible:
-			continue
-		var buttons := _enabled_order_buttons(row)
-		if not buttons.is_empty():
-			rows.append(buttons)
-	rows.append([first_asset])
-	for r in range(rows.size()):
-		var buttons: Array = rows[r]
-		for i in buttons.size():
-			var button: Button = buttons[i]
-			if r > 0:
-				var above: Array = rows[r - 1]
-				button.focus_neighbor_top = button.get_path_to(above[mini(i, above.size() - 1)])
-			if r < rows.size() - 1:
-				var below: Array = rows[r + 1]
-				button.focus_neighbor_bottom = button.get_path_to(below[mini(i, below.size() - 1)])
-			if r > 0 and r < rows.size() - 1:
-				button.focus_neighbor_left = button.get_path_to(buttons[maxi(0, i - 1)])
-				button.focus_neighbor_right = button.get_path_to(buttons[mini(buttons.size() - 1, i + 1)])
+
 
 func _restore_focus() -> void:
-	if not visible or _review.visible:
+	if not visible or _review.visible or _account.visible:
 		return
 	var fallback: Control = null
 	for node in find_children("*", "Control", true, false):
@@ -676,123 +746,135 @@ func _quote_change(aid: String) -> String:
 static func _quote_price(amount: float) -> String:
 	return LocaleManager.format_whole_won(roundi(amount))
 
+func _layout() -> void:
+	if not visible or _tabs == null:
+		return
+	var compact := minf(size.x, get_window().size.x) < 1100 or OS.get_environment("SteamDeck") == "1"
+	_tabs.visible = compact
+	_quotes_panel.visible = not compact or _tab == "quotes"
+	_order_panel.visible = not compact or _tab == "orders"
+	_middle.visible = not compact or _tab != "orders"
+	_chart_panel.visible = not compact or _tab == "quotes"
+	_news_panel.visible = not compact or _tab == "news"
+	_news_heading.text = _word("news") + ("   ·   " + _name_of(_selected) if compact else "")
+	for button: Button in _tabs.get_children():
+		var key := str(button.get_meta("trading_focus_key")).trim_prefix("tab:")
+		button.text = _word(key)
+		_mark(button, key == _tab)
+
+func _choose_tab(id: String) -> void:
+	_tab = id
+	_layout()
+
+func _mark(button: Button, selected: bool) -> void:
+	var normal: StyleBoxFlat = button.get_theme_stylebox("normal").duplicate()
+	normal.bg_color = Color("#303e3a") if selected else Color("#202629")
+	button.add_theme_stylebox_override("normal", normal)
+
+func _choose_side(id: String) -> void:
+	_side = id
+	_ratio_index = 0
+	_refresh_ticket()
+
+func _review_current() -> void:
+	var ratios := BUY_RATIOS if _side == "buy" else SELL_RATIOS
+	_open_order(_side, ratios[_ratio_index])
+
 func _refresh() -> void:
 	if not visible:
 		return
-
-	# HUD
 	var cash: float = GameState.money
-	var assets: float = GameState.get_total_asset_value()
-	var fg: int = int(GameState.market_context.get("fear_greed", 50))
-	var cyc: String = str(GameState.market_context.get("cycle", "neutral"))
-	var cyc_label: String = {
-		"bull": _tr("🟢 상승장", "🟢 Bull"),
-		"bear": _tr("🔴 하락장", "🔴 Bear"),
-		"neutral": _tr("⚪ 횡보", "⚪ Sideways"),
-	}.get(cyc, _tr("⚪ 횡보", "⚪ Sideways"))
-	var full_run := FULL_STORY_FLOW.is_full_run()
-	if full_run:
-		# ORDER-835 E5: the full run does not name the phase. The chart's
-		# moving averages, the headlines and people's talk are what a reader reads.
-		cyc_label = ""
-		_refresh_headlines()
-	var ap: int = GameState.action_points
-	var target_text := _tr("30억", GameState.format_money(GameState.GANGNAM_TARGET))
-	var ap_col: String = "#4adfaa" if ap > 0 else "#ff6060"
-	if full_run:
-		_hud.offset_top = 7
-		_hud.text = _tr(
-			"순자산  [font_size=22][b]%s[/b][/font_size] [color=#94a0b4]/ %s[/color]    현금  [b]%s[/b]    [color=#b1bed0]공포·탐욕 %d[/color]",
-			"Net worth  [font_size=22][b]%s[/b][/font_size] [color=#94a0b4]/ %s[/color]    Cash  [b]%s[/b]    [color=#b1bed0]Fear/Greed %d[/color]"
-		) % [_quote_price(assets), target_text, _quote_price(cash),
-			fg]
-	else:
-		_hud.offset_top = 12
-		var pct := clampi(int(assets / GameState.GANGNAM_TARGET * 100.0), 0, 100)
-		_hud.text = _tr(
-			"[b]💰 현금 %s[/b]    📊 총자산 [b]%s[/b] / %s [color=#aaa](%d%%)[/color]    %s  공포·탐욕 %d    [color=%s]⚡%d[/color]",
-			"[b]💰 Cash %s[/b]    📊 Net Worth [b]%s[/b] / %s [color=#aaa](%d%%)[/color]    %s  Fear/Greed %d    [color=%s]⚡%d[/color]"
-		) % [GameState.format_money(cash), GameState.format_money(assets), target_text, pct, cyc_label, fg, ap_col, ap]
-
-	# 차트 헤더 — 현재가 + 변동 + 포지션 P&L
-	var price: float = float(GameState.market_prices.get(_selected, 0.0))
+	var price := float(GameState.market_prices.get(_selected, 0))
 	var owned: Dictionary = GameState.portfolio.get(_selected, {})
-	var qty: float = float(owned.get("quantity", 0.0))
-	var hold_val: float = qty * price
-	var avg: float = float(owned.get("avg_price", 0.0))
-	var pl_str: String = ""
-	if qty > 0 and avg > 0:
-		var pl: float = (price - avg) / avg * 100.0
-		var rate := "%+.1f%%" % pl if roundi(pl * 10) != 0 else "0.0%"
-		var price_label := _bank_copy("trading.position.price", "", {"rate": rate})
-		pl_str = "   [color=#c8a050]%s %s[/color]   %s" % [
-			_tr("보유", "Holdings"), GameState.format_money(hold_val), price_label]
-
-	_chart_head.text = "[b]%s[/b]   [b]%s[/b]   %s%s" % [
-		_name_of(_selected), _quote_price(price), _quote_change(_selected), pl_str]
-
-	# 캔들 & MA 데이터 계산
-	_prepare_chart_data()
-	_chart.queue_redraw()
-
-	# 거래 컨트롤
-	if not full_run:
-		_previous_button.hide()
-	_build_trade_controls(cash, qty, price, ap)
-	_refresh_bank_row()
-
-	# 자산 목록
-	for c in _list_box.get_children():
-		_list_box.remove_child(c)
-		c.queue_free()
-	var previous_row: Button = null
-	for aid in _asset_ids():
-		var row := _make_asset_row(str(aid))
-		_list_box.add_child(row)
-		if previous_row != null:
-			previous_row.focus_neighbor_bottom = previous_row.get_path_to(row)
-			row.focus_neighbor_top = row.get_path_to(previous_row)
-		previous_row = row
-	if full_run and _list_box.get_child_count() > 0:
-		_wire_order_focus(_list_box.get_child(0) as Button)
-		for asset_button: Button in _list_box.get_children():
-			if asset_button.get_meta("trading_focus_key") == "asset:" + _selected:
-				for order_row in [_buy_row, _sell_row]:
-					var available := _enabled_order_buttons(order_row)
-					if not available.is_empty():
-						available[0].focus_neighbor_left = available[0].get_path_to(asset_button)
-				break
-	call_deferred("_restore_focus")
-
-func _prepare_chart_data() -> void:
+	var qty := float(owned.get("quantity", 0))
+	_title_label.text = _word("title")
+	_week_label.text = _word("week", {"n": GameState.turn})
+	_account_button.text = _word("account")
+	_account_title.text = _word("account")
+	_close_button.text = _tr("닫기", "Close")
+	_account_close.text = _close_button.text
+	_hud.text = "%s   [b]%s[/b]\n%s   %s\n%s   %s" % [_word("net"), _quote_price(GameState.get_total_asset_value()), _word("cash"), _quote_price(cash), _word("debt"), _quote_price(GameState.get_loan_total())]
+	_list_head.text = "%s    %d" % [_word("watch"), _asset_ids().size()]
+	_asset_title.text = _name_of(_selected)
 	var hist: Array = GameState.price_history.get(_selected, [])
-	_chart_candles = []
-	_chart_ma_fast = []
-	_chart_ma_slow = []
-	if hist.size() < 2:
-		return
+	var change := _quote_change(_selected) + "  " + _word("month_change") if hist.size() >= 2 else _word("no_history")
+	_chart_head.text = "[font_size=29][b]%s[/b][/font_size]   %s" % [_quote_price(price), change]
+	if qty > 0:
+		var estimated := bool(owned.get("cost_estimated", not owned.has("cost_won")))
+		var pnl := roundi(qty * price) - MARKET.position_cost(owned)
+		_chart_head.text += "\n%s %s   ·   %s %s" % [_word("positions"), _quote_price(qty * price), _word("estimated" if estimated else "since"), LocaleManager.format_whole_won(pnl, true)]
+	_chart.refresh(_selected)
+	_build_trade_controls(cash, qty, price, GameState.action_points)
+	_refresh_bank_row()
+	_bank_terms.visible = _bank_row.visible
+	if GameState.turn >= 37 and GameState.turn <= 40:
+		_hud.text += "\n" + october_wallet()
+	_refresh_headlines()
+	var scroll := _list_box.get_parent() as ScrollContainer
+	var scroll_position := scroll.scroll_vertical
+	for child in _list_box.get_children():
+		_list_box.remove_child(child)
+		child.queue_free()
+	for aid in _asset_ids():
+		_list_box.add_child(_make_asset_row(str(aid)))
+	scroll.set_deferred("scroll_vertical", scroll_position)
+	_layout()
+	if not _account.visible:
+		call_deferred("_restore_focus")
 
-	# Only monthly closes are recorded. Show each change from the preceding
-	# close without inventing intramonth extremes or a trading volume.
-	for i in range(hist.size()):
-		var closing := float(hist[i])
-		var opening := float(hist[maxi(0, i - 1)])
-		_chart_candles.append({"o": opening, "h": maxf(opening, closing),
-			"l": minf(opening, closing), "c": closing})
-	_chart_ma_fast = _calc_ma(hist, MA_FAST)
-	_chart_ma_slow = _calc_ma(hist, MA_SLOW)
-
-func _calc_ma(prices: Array, period: int) -> Array:
-	var result: Array = []
-	for i in range(prices.size()):
-		if i < period - 1:
-			result.append(NAN)
-			continue
-		var sum := 0.0
-		for j in range(period):
-			sum += float(prices[i - j])
-		result.append(sum / float(period))
-	return result
+func _refresh_ticket() -> void:
+	var buying := _side == "buy"
+	var ratios := BUY_RATIOS if buying else SELL_RATIOS
+	var ratio := float(ratios[_ratio_index])
+	var order := _order_quote(_side, ratio)
+	var cash := float(GameState.money)
+	var price := float(GameState.market_prices.get(_selected, 0))
+	var qty := float(GameState.portfolio.get(_selected, {}).get("quantity", 0))
+	var minimum := _min_invest(_selected, price)
+	var reason := ""
+	if price <= 0:
+		reason = _word("noquote")
+	elif buying and floori(cash * ratio) < minimum:
+		reason = _word("minimum", {"amount": _quote_price(minimum)})
+	elif not buying and qty <= 0:
+		reason = _word("empty")
+	_order_title.text = _word("orders") + "   ·   " + _name_of(_selected)
+	for button: Button in _side_tabs.get_children():
+		var side := str(button.get_meta("trading_focus_key")).trim_prefix("side:")
+		button.text = _word(side)
+		_mark(button, side == _side)
+	_buy_row.visible = buying
+	_sell_row.visible = not buying
+	var ratio_row := _buy_row if buying else _sell_row
+	for i in ratio_row.get_child_count():
+		_mark(ratio_row.get_child(i), i == _ratio_index)
+	_basis.text = "%s   %s" % [_word("cash_share") if buying else _word("holding_share"), _quote_price(cash) if buying else String.num(qty, 6)]
+	var after := cash + float(order.cash_change)
+	var rent := float(GameState.get_housing_expense())
+	var amounts := [order.gross, order.fee, after, rent, after - rent]
+	var keys := ["amount", "fee", "left", "rent", "after_rent"]
+	for i in keys.size():
+		var caption: Label = _quote_grid.get_child(i * 2)
+		var value: Label = _quote_grid.get_child(i * 2 + 1)
+		caption.text = _word(keys[i])
+		value.text = _quote_price(float(amounts[i])) if reason.is_empty() or i == 3 else "—"
+		value.modulate = Color("#f3a69d") if reason.is_empty() and float(amounts[i]) < 0 else Color.WHITE
+	var rates := _bank_copy("trading.review.rates", "", {"buy": "%.1f%%" % inv.buy_fee(100)})
+	_trade_label.text = rates if reason.is_empty() else reason + "\n" + rates
+	_review_order_button.text = _word("review_buy" if buying else "review_sell")
+	_review_order_button.disabled = not reason.is_empty()
+	_review_order_button.focus_mode = Control.FOCUS_NONE if _review_order_button.disabled else Control.FOCUS_ALL
+	_mortgage_button.visible = buying and _selected == "gangnam_share"
+	if _mortgage_button.visible:
+		var own := floori(cash * 0.5)
+		var loan := mortgage_loan_for(own)
+		_mortgage_button.text = _word("mortgage") + "\n" + _word("leverage") + " " + _quote_price(loan)
+		_mortgage_button.disabled = not can_fund_mortgage(own, loan)
+		_mortgage_button.focus_mode = Control.FOCUS_NONE if _mortgage_button.disabled else Control.FOCUS_ALL
+	var review: Dictionary = GameState.market_context.get("desk_review", {})
+	_previous_button.visible = not review.is_empty()
+	if _previous_button.visible:
+		_previous_button.text = _bank_copy("trading.review.button", "", {"week": int(review.updated)})
 
 func _build_trade_controls(cash: float, qty: float, price: float, ap: int) -> void:
 	for c in _buy_row.get_children():
@@ -805,7 +887,7 @@ func _build_trade_controls(cash: float, qty: float, price: float, ap: int) -> vo
 		_build_full_story_trade_controls(cash, qty, price)
 		return
 	var can_trade: bool = ap > 0
-	_trade_label.text = (_tr("매수/매도 시 시간(⚡) 1 소비  |  캔들 MA5=5개월 MA20=20개월 평균", "Buy/Sell consumes 1 time (⚡)  |  Candles use MA5=5-month, MA20=20-month averages") if can_trade
+	_trade_label.text = (_tr("매수/매도 시 시간(⚡) 1 소비", "Buy/Sell consumes 1 time (⚡)") if can_trade
 		else _tr("⚡ 시간이 없다 — 이번 달은 관망만. (닫고 다음 달)", "⚡ No time left — observe this month. Close and advance."))
 
 	# ── 매수 ──
@@ -873,22 +955,55 @@ func _build_trade_controls(cash: float, qty: float, price: float, ap: int) -> vo
 ## next month's prices; some are wrong and move them the other way. No impact
 ## number or rumour tag: reading them is the skill.
 func _refresh_headlines() -> void:
-	if _list_head == null:
+	if _list_head == null or not visible:
 		return
-	var head := _tr("──  종목  ──", "──  Assets  ──")
-	if FULL_STORY_FLOW.is_full_run():
-		head = _tr("투자 계좌   ·   [%s] 종목 선택", "Investment account   ·   [%s] Select asset") % ControllerHints.south()
+	for child in _news_box.get_children():
+		_news_box.remove_child(child)
+		child.queue_free()
+	var articles: Array = NewsManager.current_articles(_selected)
+	var macro := MARKET.gangnam_bulletin(GameState.market_context.get("gangnam_boom", {}))
+	if macro.is_empty():
+		macro = MARKET.crypto_bulletin(GameState.market_context.get("crypto_bubble", {}))
+	if macro.is_empty():
+		for row in NewsManager.current_articles():
+			if row.get("source_id") == "policy" or row.get("impact_note") in ["mortgage", "rent", "indices", "housing"]:
+				macro = NewsManager.headline(row)
+				break
+	if macro.is_empty():
+		var broad: Array = GameState.price_history.get("kospi_etf", [])
+		if broad.size() >= 2 and float(broad[-2]) > 0:
+			macro = "%s   %s %+.1f%%" % [_name_of("kospi_etf"), _word("month_change"), 100.0 * (float(broad[-1]) / float(broad[-2]) - 1)]
+	_macro.text = _word("market") + "   " + macro if not macro.is_empty() else ""
+	_macro.visible = not macro.is_empty()
+	var next_week: int = GameState.turn + 5 - GameState.week_of_month
+	_week_label.text = _word("week", {"n": GameState.turn}) + "    ·    " + (_word("week_next", {"n": next_week}) if next_week <= GameState.RUN_TURN_LIMIT else _word("closed"))
+	for row: Dictionary in articles:
+		var related := NewsManager.is_related(row, _selected)
+		var context := _word("related" if related else "general")
+		var caption := "%s   ·   %s\n%s" % [context, NewsManager.source_label(row), NewsManager.headline(row)]
+		var button := _button(caption, "article:" + str(row.id), _open_article.bind(row))
+		button.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		_news_box.add_child(button)
 	var talk := overheard_line()
-	var headlines := latest_headlines(1 if not talk.is_empty() else 2)
-	if headlines.is_empty() and talk.is_empty():
-		_list_head.text = head
-		return
-	if not headlines.is_empty():
-		head += _tr("    뉴스: ", "    News: ") + "  /  ".join(headlines)
 	if not talk.is_empty():
-		head += "\n" + _tr("들은 말: ", "Overheard: ") + talk
-	_list_head.text = head
+		_news_box.add_child(_label(_word("talk") + "   ·   " + talk, 15))
+	if articles.is_empty() and talk.is_empty():
+		_news_box.add_child(_label(_word("no_news"), 15))
 
+func _open_article(row: Dictionary) -> void:
+	if _review.visible:
+		return
+	FULL_STORY_FLOW.TRADING_SESSION.note_article_read(_selected, row)
+	_review_title.text = NewsManager.source_label(row)
+	_review_amounts.clip_text = false
+	_review_amounts.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_review_amounts.custom_minimum_size.x = minf(520, size.x - 110)
+	_review_amounts.text = NewsManager.headline(row) + "\n\n" + NewsManager.details(row)
+	_reading_previous = true
+	_cancel.hide()
+	_confirm.text = _tr("닫기", "Close")
+	_review.show()
+	_confirm.grab_focus()
 
 ## ORDER-835 E5: what people around Minjun say while a crypto mania runs. It
 ## turns as greed climbs; the last stage is the top a reader sells into.
@@ -913,54 +1028,22 @@ static func overheard_line(context: Dictionary = GameState.market_context) -> St
 		"The work chat was picking a lunch spot when someone posted a screenshot of their crypto gains.")
 
 
-# JSON slot loads can turn 2026 and 6 into 2026.0 and 6.0. The month also
-# seeds the headline topic, so it must have the same spelling after a load.
-static func _headline_month_key(row: Dictionary) -> String:
-	var year: Variant = row.get("year", "")
-	var month: Variant = row.get("month", "")
-	return "%s-%s" % [int(year) if year is float else year, int(month) if month is float else month]
-
-
-## Show this month's real market bulletins first, then fill the remaining room
-## with regular news. Both resolve in the current language after a load.
+## Old printed desk receipts contain only an id and calendar month. Fresh editions
+## carry the persisted topic and source which the price engine actually consumed.
 static func latest_headlines(limit: int) -> Array:
-	var labels: Array = []
-	for fact in _headline_sources(limit):
-		labels.append(_review_evidence(fact))
-	return labels
-
-
-static func _headline_sources(limit: int) -> Array[Dictionary]:
-	var stories: Array[Dictionary] = []
+	var result := []
 	if limit <= 0:
-		return stories
-	var boom: Variant = GameState.market_context.get("gangnam_boom")
-	if not MARKET.gangnam_bulletin(boom).is_empty():
-		stories.append({"kind": "gangnam", "category": "real_estate",
-			"started_now": boom.get("started_now", false), "ended_now": boom.get("ended_now", false)})
-	var mania: Variant = GameState.market_context.get("crypto_bubble")
-	if stories.size() < limit and not MARKET.crypto_bulletin(mania).is_empty():
-		stories.append({"kind": "crypto", "category": "crypto",
-			"started_now": mania.get("started_now", false), "burst_now": mania.get("burst_now", false)})
-	var news: Array = GameState.news_log
-	if stories.size() >= limit or news.is_empty() or not news.back() is Dictionary:
-		return stories
-	var month_key := _headline_month_key(news.back())
-	for i in range(news.size() - 1, -1, -1):
-		if not news[i] is Dictionary:
-			continue
-		var row: Dictionary = news[i]
-		if _headline_month_key(row) != month_key:
+		return result
+	for bulletin in [MARKET.gangnam_bulletin(GameState.market_context.get("gangnam_boom")), MARKET.crypto_bulletin(GameState.market_context.get("crypto_bubble"))]:
+		if not bulletin.is_empty():
+			result.append(bulletin)
+			if result.size() == limit:
+				return result
+	for article in NewsManager.current_articles():
+		result.append(NewsManager.headline(article))
+		if result.size() == limit:
 			break
-		var effect: Dictionary = row.get("market_effect", row.get("market_effects", {}))
-		var fact: Dictionary = {"kind": "news", "category": str(effect.get("category", "")), "id": row.get("id", ""), "month": month_key}
-		if _current_template(str(fact.id)).is_empty():
-			fact["fallback"] = {"headline": row.get("headline", ""), "topics": row.get("topics", [])}
-			fact["locale"] = LocaleManager.language
-		stories.append(fact)
-		if stories.size() == limit:
-			break
-	return stories
+	return result
 
 
 static func _headline_text(row: Dictionary, month_key: String) -> String:
@@ -974,21 +1057,9 @@ static func _headline_text(row: Dictionary, month_key: String) -> String:
 	return str(row.get("headline", "")).format({"topic": topic})
 
 
-static func _shown_evidence(asset: String) -> Dictionary:
-	var context: Dictionary = GameState.market_context
-	var mania: Variant = context.get("crypto_bubble")
-	if asset in ["bitcoin", "ethereum", "meme_coin"] and not overheard_line().is_empty():
-		return {"kind": "talk", "crypto_bubble": {"active": mania.get("active", false), "burst_now": mania.get("burst_now", false)},
-			"fear_greed": context.get("fear_greed", 50)}
-	var shown := _headline_sources(2 if overheard_line().is_empty() else 1)
-	var category: String = str(DataRegistry.get_asset(asset).get("category", ""))
-	for fact in shown:
-		if fact.get("category", "") == category:
-			return fact
-	return {} if shown.is_empty() else shown[0]
-
-
 static func _review_evidence(fact: Dictionary) -> String:
+	if fact.has("source_id") or fact.has("topic_index"):
+		return NewsManager.source_label(fact) + " · " + NewsManager.headline(fact)
 	match fact.get("kind", ""):
 		"talk": return overheard_line(fact)
 		"gangnam": return MARKET.gangnam_bulletin(fact)
@@ -1015,13 +1086,18 @@ func _read_price_review() -> void:
 	var lines := PackedStringArray([_bank_copy("trading.review.decision", "", values)])
 	var evidence := _review_evidence(row.evidence)
 	if not evidence.is_empty():
-		lines.append(_bank_copy("trading.review.evidence", "", {"text": evidence}))
+		var evidence_key := "trading.review.read" if row.get("article_opened", false) else "trading.review.evidence"
+		lines.append(_bank_copy(evidence_key, "", {"text": evidence}))
 	lines.append(_bank_copy("trading.review.quote", "", values))
 	if row.holding:
 		lines.append(_bank_copy("trading.review.position", "", values))
 	else:
 		lines.append(_bank_copy("trading.review.no_position", "", {}))
 	lines.append(_bank_copy("trading.review.costs", "", values))
+	if row.has("cash_at_decision") and row.has("housing_at_decision"):
+		lines.append(_bank_copy("trading.review.bills", "", {
+			"cash": _quote_price(row.cash_at_decision), "housing": _quote_price(row.housing_at_decision),
+			"now": _quote_price(row.cash_at_update)}))
 	if row.estimated:
 		lines.append(_bank_copy("trading.review.estimate", "", {}))
 	_review_amounts.clip_text = false
@@ -1050,65 +1126,19 @@ static func october_wallet() -> String:
 		_quote_price(GameState.get_housing_expense())]
 
 ## Full story: ratio buttons only, spent against this session's orders.
-func _build_full_story_trade_controls(cash: float, qty: float, price: float) -> void:
-	var next_week: int = GameState.turn + 5 - GameState.week_of_month
-	var update_key: String = "trading.review.next" if next_week <= GameState.RUN_TURN_LIMIT else "trading.review.final"
-	var update_text := _bank_copy(update_key, "", {"week": next_week})
-	var review: Dictionary = GameState.market_context.get("desk_review", {})
-	_previous_button.visible = not review.is_empty()
-	if _previous_button.visible:
-		_previous_button.text = _bank_copy("trading.review.button", "", {"week": int(review.updated)})
-	var note := update_text + "  ·  " + _bank_copy("trading.review.rates", "", {"buy": "%.1f%%" % inv.buy_fee(100)})
-	if GameState.turn >= 37 and GameState.turn <= 40:
-		note = october_wallet() + "\n" + note
-	if int(GameState.mental) < 70:
-		note += _tr("\n손끝이 자꾸 엇나간다. 주문을 넣을 때마다 조금 비싸게 산 기분이 든다.",
-			"\nHis fingers keep slipping. Every order feels like it filled a little too high.")
-	_trade_label.text = note
-	var buy_lbl := Label.new()
-	buy_lbl.text = _tr("  매수 ", "  Buy ")
-	_font_for(buy_lbl, true)
-	buy_lbl.add_theme_color_override("font_color", Color("#00c896"))
-	_buy_row.add_child(buy_lbl)
-	var min_invest := _min_invest(_selected, price)
-	for i in range(BUY_RATIOS.size()):
-		var ratio: float = float(BUY_RATIOS[i])
-		var b := Button.new()
-		b.text = _tr("현금 %d%%", "%d%% of cash") % int(round(ratio * 100.0))
-		_style_btn(b, "#0e2018", "#1e7a52")
-		b.disabled = price <= 0.0 or cash * ratio < min_invest
-		b.pressed.connect(_open_order.bind("buy", ratio))
-		_make_focusable(b, "buy:%d" % i)
-		var order_amount := int(floor(cash * ratio))
-		var quote := _tr("%s 매수 · 주문 금액 %s", "Buy %s · Order amount %s") % [_name_of(_selected), _quote_price(order_amount)]
-		b.focus_entered.connect(func(): _trade_label.text = quote + "\n" + note)
-		b.focus_exited.connect(func(): _trade_label.text = note)
-		_buy_row.add_child(b)
-	if _selected == "gangnam_share":
-		# ORDER-835 E5 3: half the cash plus up to twice that as a mortgage.
-		var own: int = int(floor(cash * 0.5))
-		var loan: int = mortgage_loan_for(own)
-		var mb := Button.new()
-		mb.text = _tr("현금 50%% + 대출 %s", "50%% of cash + loan %s") % GameState.format_money(float(loan))
-		_style_btn(mb, "#1a1630", "#5b4bb0")
-		mb.disabled = not can_fund_mortgage(own, loan)
-		mb.pressed.connect(_open_order.bind("mortgage", 0.5))
-		_make_focusable(mb, "buy:mortgage")
-		_buy_row.add_child(mb)
-	var sell_lbl := Label.new()
-	sell_lbl.text = _tr("  매도 ", "  Sell ")
-	_font_for(sell_lbl, true)
-	sell_lbl.add_theme_color_override("font_color", Color("#ff6b6b"))
-	_sell_row.add_child(sell_lbl)
-	for i in range(SELL_RATIOS.size()):
-		var r: float = float(SELL_RATIOS[i])
-		var b := Button.new()
-		b.text = _tr("보유 %d%%", "%d%% of holding") % int(round(r * 100.0))
-		_style_btn(b, "#201012", "#7a2e2e")
-		b.disabled = qty <= 0.0
-		b.pressed.connect(_open_order.bind("sell", r))
-		_make_focusable(b, "sell:%d" % i)
-		_sell_row.add_child(b)
+func _build_full_story_trade_controls(_cash: float, _qty: float, _price: float) -> void:
+	for side: String in ["buy", "sell"]:
+		var ratios := BUY_RATIOS if side == "buy" else SELL_RATIOS
+		var row := _buy_row if side == "buy" else _sell_row
+		for i in ratios.size():
+			var button := _button("%d%%" % roundi(100 * float(ratios[i])), "%s:%d" % [side, i], _choose_ratio.bind(i))
+			button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			row.add_child(button)
+	_refresh_ticket()
+
+func _choose_ratio(index: int) -> void:
+	_ratio_index = index
+	_refresh_ticket()
 
 func _min_invest(aid: String, price: float) -> float:
 	for a in DataRegistry.assets:
@@ -1117,69 +1147,51 @@ func _min_invest(aid: String, price: float) -> float:
 	return price
 
 func _make_asset_row(aid: String) -> Button:
-	var price: float = float(GameState.market_prices.get(aid, 0.0))
-	var owned: Dictionary = GameState.portfolio.get(aid, {})
-	var qty: float = float(owned.get("quantity", 0.0))
-	var avg: float = float(owned.get("avg_price", 0.0))
-	var hold_str: String = ""
-	if qty > 0 and avg > 0:
-		var pl_pct: float = (price - avg) / avg * 100.0
-		var pl_col: String = "#00c896" if pl_pct >= 0 else "#ff5252"
-		hold_str = "  [color=#c8a050]● %s[/color]  [color=%s]%+.1f%%[/color]" % [
-			GameState.format_money(qty * price), pl_col, pl_pct]
-		if roundi(pl_pct * 10) == 0:
-			hold_str = "  [color=#c8a050]● %s[/color]  [color=#94a0b4]0.0%%[/color]" % GameState.format_money(qty * price)
-	var rt := RichTextLabel.new()
-	rt.bbcode_enabled = true
-	rt.fit_content = true
-	rt.scroll_active = false
-	rt.custom_minimum_size = Vector2(0, 34)
-	rt.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_font_for(rt)
-	rt.add_theme_font_size_override("normal_font_size", 13)
-	var mark: String = "▸ " if aid == _selected else "   "
-	rt.text = "%s[b]%s[/b]   %s   %s%s" % [
-		mark, _name_of(aid), _quote_price(price), _quote_change(aid), hold_str]
-	var btn := Button.new()
-	btn.custom_minimum_size = Vector2(0, 36)
-	btn.flat = true
-	var st := StyleBoxFlat.new()
-	st.bg_color = Color("#11161f") if aid == _selected else Color("#0b0f16")
-	st.border_color = Color("#3a4a6a") if aid == _selected else Color("#161c28")
-	st.border_width_left = 3
-	st.set_corner_radius_all(4)
-	st.content_margin_left = 10
-	btn.add_theme_stylebox_override("normal", st)
-	var hov := st.duplicate()
-	hov.bg_color = Color("#161d2a")
-	btn.add_theme_stylebox_override("hover", hov)
-	btn.add_theme_stylebox_override("pressed", st)
-	var cap: String = aid
-	btn.pressed.connect(func(): _select(cap, true))
-	if FULL_STORY_FLOW.is_full_run():
-		_make_focusable(btn, "asset:" + aid)
-		var focus_st := st.duplicate()
-		focus_st.border_color = Color("#8fb4ff")
-		btn.add_theme_stylebox_override("focus", focus_st)
-	btn.add_child(rt)
-	rt.set_anchors_preset(Control.PRESET_FULL_RECT)
-	rt.offset_left = 12
-	rt.offset_top = 7
-	return btn
+	var price := float(GameState.market_prices.get(aid, 0))
+	var button := _button("", "asset:" + aid, _select.bind(aid, true))
+	button.custom_minimum_size.y = 64
+	_mark(button, aid == _selected)
+	var row := HBoxContainer.new()
+	button.add_child(row)
+	row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	row.offset_left = 9
+	row.offset_right = -9
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var name_label := _label(_name_of(aid), 16, true)
+	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(name_label)
+	var numbers := VBoxContainer.new()
+	numbers.add_theme_constant_override("separation", 0)
+	numbers.alignment = BoxContainer.ALIGNMENT_CENTER
+	numbers.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(numbers)
+	var price_label := _label(_quote_price(price), 15, true)
+	price_label.autowrap_mode = TextServer.AUTOWRAP_OFF
+	price_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	numbers.add_child(price_label)
+	var hist: Array = GameState.price_history.get(aid, [])
+	var pct := 0.0
+	var delta := "—"
+	if hist.size() >= 2 and float(hist[-2]) > 0:
+		pct = (float(hist[-1]) / float(hist[-2]) - 1.0) * 100
+		delta = "%+.1f%%" % pct if roundi(pct * 10) != 0 else "0.0%"
+	var change := _label(delta, 14)
+	change.autowrap_mode = TextServer.AUTOWRAP_OFF
+	change.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	change.modulate = Color("#86d8ba") if pct > 0 else Color("#eea696") if pct < 0 else Color.WHITE
+	numbers.add_child(change)
+	return button
 
 func _select(aid: String, enter_orders: bool = false) -> void:
 	_selected = aid
+	_ratio_index = 0
+	_focus_key = "asset:" + aid
 	AudioManager.play("click", -6.0)
-	_pulse_node(_chart, 1.01, 0.16)
 	_refresh()
-	if enter_orders and FULL_STORY_FLOW.is_full_run():
-		for row in [_buy_row, _sell_row]:
-			var buttons := _enabled_order_buttons(row)
-			if not buttons.is_empty():
-				buttons[0].grab_focus()
-				break
+	if enter_orders and FULL_STORY_FLOW.is_full_run() and not _tabs.visible:
+		_focus_key = _side + ":0"
+		_restore_focus()
 
-# ── 거래 ──────────────────────────────────────────────────────
 ## The mortgage that buying with `own` cash may carry: twice `own` at most,
 ## within the loan-to-value limit after the purchase.
 static func mortgage_loan_for(own: int) -> int:
@@ -1266,151 +1278,8 @@ func _flash(msg: String, color: String) -> void:
 	_toast.visible = true
 	_notice_timer.start()
 
-func _draw_chart() -> void:
-	var sz: Vector2 = _chart.size
-	if sz.x < 40.0 or sz.y < 40.0:
-		return
-	_chart.draw_rect(Rect2(Vector2.ZERO, sz), Color("#0a0e16"))
 
-	var pad_l: float = 64.0   # Y축 레이블 공간
-	var pad_r: float = 12.0
-	var pad_t: float = 12.0
-	var pad_b: float = 12.0
 
-	if _chart_candles.is_empty():
-		_chart.draw_string(_font if _font else ThemeDB.fallback_font,
-			Vector2(pad_l + 8.0, sz.y * 0.5),
-			_tr("가격 기록 축적 중", "Price history building"),
-			HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color("#5a6478"))
-		return
-
-	# 가격 범위
-	var lo: float = INF
-	var hi: float = -INF
-	for candle in _chart_candles:
-		lo = min(lo, float(candle["l"]))
-		hi = max(hi, float(candle["h"]))
-	if hi <= lo:
-		hi = lo + lo * 0.01
-	# MA 포함 범위
-	for v in _chart_ma_fast:
-		if not is_nan(float(v)):
-			lo = min(lo, float(v))
-			hi = max(hi, float(v))
-	for v in _chart_ma_slow:
-		if not is_nan(float(v)):
-			lo = min(lo, float(v))
-			hi = max(hi, float(v))
-	var margin: float = (hi - lo) * 0.08
-	lo -= margin
-	hi += margin
-
-	var axis_font: Font = _font if _font else ThemeDB.fallback_font
-	var axis_labels := PackedStringArray()
-	for tick in range(5):
-		var tick_label := _quote_price(lerpf(lo, hi, tick / 4.0))
-		axis_labels.append(tick_label)
-		pad_l = maxf(pad_l, ceilf(axis_font.get_string_size(tick_label, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x) + 10.0)
-	var chart_w: float = sz.x - pad_l - pad_r
-	var chart_h: float = sz.y - pad_t - pad_b
-
-	var n: int = _chart_candles.size()
-
-	# 드로우 레이아웃 상태 저장 (헬퍼 메서드에서 참조)
-	_dc_lo = lo; _dc_hi = hi
-	_dc_pad_t = pad_t; _dc_chart_h = chart_h
-	_dc_pad_l = pad_l; _dc_chart_w = chart_w
-	_dc_n = n
-
-	# ── 그리드 & Y축 ──
-	for gi in range(5):
-		var price_at: float = lo + (hi - lo) * float(gi) / 4.0
-		var gy: float = _dc_px(price_at)
-		_chart.draw_line(Vector2(pad_l, gy), Vector2(sz.x - pad_r, gy),
-			Color(1, 1, 1, 0.04), 1.0)
-		_chart.draw_string(axis_font, Vector2(2.0, gy + 4.0), axis_labels[gi],
-			HORIZONTAL_ALIGNMENT_RIGHT, pad_l - 8.0, 12, Color("#98a8bc"))
-
-	var candle_w: float = maxf(chart_w / float(n) * 0.7, 2.0)
-
-	for i in range(n):
-		var candle: Dictionary = _chart_candles[i]
-		var o: float = float(candle["o"])
-		var c: float = float(candle["c"])
-		var body_col := Color("#94a0b4")
-		if c > o:
-			body_col = Color("#00c896")
-		elif c < o:
-			body_col = Color("#ff5252")
-		var cx: float = _dc_cx(i)
-		var oy: float = _dc_px(o)
-		var cy: float = _dc_px(c)
-		# 몸통
-		var body_top: float = min(oy, cy)
-		var body_bot: float = max(oy, cy)
-		var body_height: float = max(body_bot - body_top, 1.5)
-		_chart.draw_rect(
-			Rect2(cx - candle_w * 0.5, body_top, candle_w, body_height),
-			body_col
-		)
-
-	# ── MA 선 ──
-	_draw_ma_line(_chart_ma_fast, Color("#f0c040", 0.85), 1.5)
-	_draw_ma_line(_chart_ma_slow, Color("#4a90e8", 0.75), 1.5)
-
-	# ── MA 범례 ──
-	_chart.draw_string(_font if _font else ThemeDB.fallback_font,
-		Vector2(pad_l + 4.0, pad_t + 14.0), "MA%d" % MA_FAST,
-		HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("#f0c040", 0.85))
-	_chart.draw_string(_font if _font else ThemeDB.fallback_font,
-		Vector2(pad_l + 46.0, pad_t + 14.0), "MA%d" % MA_SLOW,
-		HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color("#4a90e8", 0.75))
-
-	# ── 현재가 수평선 ──
-	if n > 0:
-		var last_c: float = float(_chart_candles[-1]["c"])
-		var ly_line: float = _dc_px(last_c)
-		_chart.draw_dashed_line(
-			Vector2(pad_l, ly_line), Vector2(sz.x - pad_r, ly_line),
-			Color("#00c896" if float(_chart_candles[-1]["c"]) >= float(_chart_candles[0]["c"]) else "#ff5252", 0.5),
-			1.0, 4.0
-		)
-
-	# ── 내 평균단가 ──
-	var owned: Dictionary = GameState.portfolio.get(_selected, {})
-	var qty: float = float(owned.get("quantity", 0.0))
-	var avg: float = float(owned.get("avg_price", 0.0))
-	if qty > 0.0 and avg > 0.0 and avg >= lo and avg <= hi:
-		var avg_y: float = _dc_px(avg)
-		_chart.draw_dashed_line(Vector2(pad_l, avg_y), Vector2(sz.x - pad_r, avg_y),
-			Color("#f0b429", 0.7), 1.0, 6.0)
-		_chart.draw_string(_font if _font else ThemeDB.fallback_font,
-			Vector2(pad_l + 4.0, avg_y - 4.0),
-			_tr("평단 ", "Avg ") + _quote_price(avg),
-			HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("#f0b429"))
-
-func _dc_px(v: float) -> float:
-	return _dc_pad_t + _dc_chart_h * (1.0 - (v - _dc_lo) / max(_dc_hi - _dc_lo, 0.001))
-
-func _dc_cx(i: int) -> float:
-	return _dc_pad_l + _dc_chart_w * (float(i) + 0.5) / float(max(_dc_n, 1))
-
-func _draw_ma_line(ma: Array, col: Color, width: float) -> void:
-	if ma.is_empty():
-		return
-	var prev_valid: Vector2 = Vector2(-1.0, -1.0)
-	for i in range(ma.size()):
-		var v = ma[i]
-		if v == null or is_nan(float(v)):
-			prev_valid = Vector2(-1.0, -1.0)
-			continue
-		var cx: float = _dc_cx(i)
-		var cy: float = _dc_px(float(v))
-		if prev_valid.x >= 0.0:
-			_chart.draw_line(prev_valid, Vector2(cx, cy), col, width)
-		prev_valid = Vector2(cx, cy)
-
-# ── 버튼 스타일 ───────────────────────────────────────────────
 func _style_btn(b: Button, bg: String, border: String) -> void:
 	var st := StyleBoxFlat.new()
 	st.bg_color = Color(bg)
@@ -1430,9 +1299,9 @@ func _style_btn(b: Button, bg: String, border: String) -> void:
 	b.add_theme_stylebox_override("hover", hov)
 	b.add_theme_stylebox_override("pressed", st)
 	b.add_theme_stylebox_override("disabled", dis)
-	b.add_theme_color_override("font_color", Color("#dce4f0"))
+	b.add_theme_color_override("font_color", UIStyle.Brand.PAPER)
 	b.add_theme_color_override("font_disabled_color", Color("#4a4a58"))
-	b.add_theme_font_size_override("font_size", 14)
+	b.add_theme_font_size_override("font_size", 16)
 	_font_for(b)
 	b.focus_mode = Control.FOCUS_NONE
 

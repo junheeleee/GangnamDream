@@ -11118,31 +11118,13 @@ func _render_news():
 	for child in news_box.get_children():
 		child.queue_free()
 	news_box.add_child(_info_section_title(_tr("시장 뉴스", "Market News"), "#f97316"))
-	var items = GameState.news_log.slice(max(0, GameState.news_log.size() - 4))
+	var items := NewsManager.current_articles()
 	if items.is_empty():
 		news_box.add_child(_info_empty_card(_tr("아직 들어온 뉴스가 없습니다.", "No news yet."), "#64748b"))
 	for news in items:
-		var text = str(news.get("headline", "")).format({"topic": _random_topic(news)})
-		var misleading = bool(news.get("misleading", false))
-		var effect: Dictionary = news.get("market_effect", news.get("market_effects", {}))
-		var power = float(effect.get("power", 0.0))
-		var color = "#8892a4"
-		var label_text = _tr("중립", "Neutral")
-		if misleading:
-			color = "#5a6075"
-			label_text = _tr("루머", "Rumor")
-		elif power >= 0.04:
-			color = "#00c896"
-			label_text = _tr("강한 호재", "Strong Up")
-		elif power >= 0.01:
-			color = "#6ee7b7"
-			label_text = _tr("호재", "Up")
-		elif power <= -0.04:
-			color = "#ff6b6b"
-			label_text = _tr("강한 악재", "Strong Down")
-		elif power <= -0.01:
-			color = "#fca5a5"
-			label_text = _tr("악재", "Down")
+		var text := NewsManager.headline(news)
+		var label_text := NewsManager.source_label(news)
+		var color := "#8892a4"
 		var muted_color := _info_signal_hex(color)
 		var card: PanelContainer = _info_card(color, "#0b0f16")
 		var box: VBoxContainer = VBoxContainer.new()
@@ -11157,31 +11139,20 @@ func _render_news():
 			tag.add_theme_font_override("font", _font_bold)
 		tag.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		row.add_child(tag)
-		var impact: Label = _label("%+.1f%%" % (power * 100.0), 13, muted_color)
-		impact.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-		row.add_child(impact)
 		box.add_child(_wrap_label(text, 14, "#c8d0df"))
 		news_box.add_child(card)
 
 func _current_market_news_map() -> Dictionary:
 	var out: Dictionary = {}
-	var items: Array = NewsManager.last_news
-	if items.is_empty():
-		items = GameState.news_log.slice(maxi(0, GameState.news_log.size() - 5))
-	for news_v in items:
-		var news: Dictionary = news_v
-		var effect: Dictionary = news.get("market_effect", news.get("market_effects", {}))
-		var category: String = str(effect.get("category", ""))
-		if category.is_empty():
-			continue
-		var power: float = float(effect.get("power", 0.0))
-		var current: float = float(out.get(category, 0.0))
-		if absf(power) > absf(current):
-			out[category] = power
+	for article in NewsManager.current_articles():
+		for asset_id in article.asset_effects:
+			var power := float(article.asset_effects[asset_id])
+			if absf(power) > absf(float(out.get(asset_id, 0.0))):
+				out[asset_id] = power
 	return out
 
-func _market_news_marker(category: String, news_map: Dictionary) -> String:
-	var power: float = float(news_map.get(category, 0.0))
+func _market_news_marker(asset_id: String, news_map: Dictionary) -> String:
+	var power: float = float(news_map.get(asset_id, 0.0))
 	if absf(power) < 0.001:
 		return ""
 	var color: String = "#00c896" if power >= 0.0 else "#ff6b6b"
@@ -11234,7 +11205,7 @@ func _render_sidebars():
 			var mini_spark = ""
 			if spark_hist.size() >= 2:
 				mini_spark = "  " + _price_sparkline(spark_hist.slice(max(0, spark_hist.size() - 6)))
-			var marker: String = _market_news_marker(str(row.get("category", "")), news_map)
+			var marker: String = _market_news_marker(str(asset_id), news_map)
 			lines.append("%s[color=%s]%s  %s%s%s  %s%s[/color]" % [marker, _info_signal_hex(color), row["name"], GameState.format_money(price), pct_str, owned_str, risk_dots, mini_spark])
 		ticker_rtl.clear()
 		ticker_rtl.append_text("\n".join(lines))
@@ -20794,7 +20765,7 @@ func _build_market_mover_card(row: Dictionary, delta: float, news_map: Dictionar
 	var hist: Array = GameState.price_history.get(asset_id, [])
 	var spark_hist: Array = hist.slice(maxi(0, hist.size() - 8))
 	var sparkline: String = _price_sparkline(spark_hist)
-	var has_news: bool = absf(float(news_map.get(category, 0.0))) >= 0.001
+	var has_news: bool = absf(float(news_map.get(asset_id, 0.0))) >= 0.001
 	var owned_value: float = float(row.get("owned_value", 0.0))
 
 	var panel := PanelContainer.new()
@@ -25355,17 +25326,6 @@ func _hint_box() -> StyleBoxFlat:
 	s.content_margin_bottom = 8
 	return s
 
-func _random_topic(news):
-	var topics: Array = news.get("topics", [_tr("시장", "market")])
-	if topics.is_empty():
-		return _tr("시장", "market")
-	# Repainting a paused preview (including after a failed save) is not an
-	# economic roll. Keep this display-only choice off the gameplay RNG stream.
-	if FULL_STORY_FLOW.owns_session():
-		return topics[_presentation_rng.randi_range(0, topics.size() - 1)]
-	return topics.pick_random()
-
-# ── 다음 마일스톤 힌트 ────────────────────────────────
 func _next_milestone_hint(total: float) -> String:
 	# `total` is retained for call compatibility; the canonical rung also knows
 	# whether cash has fallen back below this month's bills or the reserve floor.

@@ -1,4 +1,39 @@
 {
+  "trading.chart.title": {
+    "ko": "월별 종가",
+    "en": "Monthly close",
+    "ja": "月ごとの終値",
+    "zh-CN": "月度收盘价",
+    "zh-TW": "每月收盤價"
+  },
+  "trading.chart.span": {
+    "ko": "%d개월",
+    "en": "%d months",
+    "ja": "%dか月間",
+    "zh-CN": "%d个月",
+    "zh-TW": "%d個月"
+  },
+  "trading.chart.ma": {
+    "ko": "%d개월 평균",
+    "en": "%d-month MA",
+    "ja": "%dか月移動平均",
+    "zh-CN": "%d个月均线",
+    "zh-TW": "%d個月均線"
+  },
+  "trading.chart.cost": {
+    "ko": "내 평단 %s",
+    "en": "Cost basis %s",
+    "ja": "平均取得単価 %s",
+    "zh-CN": "持仓均价 %s",
+    "zh-TW": "持倉均價 %s"
+  },
+  "trading.chart.next": {
+    "ko": "다음 시세 갱신 · %d주차",
+    "en": "Next quote · Week %d",
+    "ja": "次回更新・第%d週",
+    "zh-CN": "下次报价 · 第%d周",
+    "zh-TW": "下次報價 · 第%d週"
+  },
   "trading.bank.terms": {
     "ko": "{name} · 연 {annual_rate} · 빌린 돈 {principal} / 한도 {limit} · 이번 달 이자 {interest}",
     "en": "{name} · {annual_rate} a year · Owed {principal} / Limit {limit} · Interest this month {interest}",
@@ -201,6 +236,20 @@
     "ja": "あの時の取引画面   {text}",
     "zh-CN": "当时交易屏上的消息   {text}",
     "zh-TW": "當時交易畫面上的消息   {text}"
+  },
+  "trading.review.read": {
+    "ko": "그날 읽은 소식   {text}",
+    "en": "Read that day   {text}",
+    "ja": "あの日読んだ情報   {text}",
+    "zh-CN": "当时读过的消息   {text}",
+    "zh-TW": "當時讀過的消息   {text}"
+  },
+  "trading.review.bills": {
+    "ko": "당시 현금 {cash} · 월 주거비 {housing}\n갱신일 현금 {now}",
+    "en": "Cash then {cash} · Monthly housing then {housing}\nCash at update {now}",
+    "ja": "当時の現金 {cash}・月の住居費 {housing}\n更新時の現金 {now}",
+    "zh-CN": "当时现金 {cash} · 每月住房费 {housing}\n行情更新时现金 {now}",
+    "zh-TW": "當時現金 {cash} · 每月住房費 {housing}\n行情更新時現金 {now}"
   },
   "trading.review.quote": {
     "ko": "종목 시세   {from} → {to} ({change})",

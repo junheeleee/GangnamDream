@@ -21,6 +21,16 @@ static func sale_line(sale: Dictionary) -> String:
 		"profit": LocaleManager.format_whole_won(profit, true), "rate": rate})
 
 
+## A displayed headline becomes evidence only when the player opens its story.
+## Keep the publication with the viewed symbol across visits until quotes refresh.
+static func note_article_read(asset: String, publication: Dictionary) -> void:
+	if asset.is_empty() or publication.is_empty():
+		return
+	var reads: Dictionary = GameState.market_context.get("desk_article_reads", {})
+	reads[asset] = publication.duplicate(true)
+	GameState.market_context["desk_article_reads"] = reads
+
+
 ## Closing a desk visit remembers one decision. A monthly price publication
 ## consumes it once, even when the player sees that publication much later.
 static func remember_decision(asset: String, orders: Array, evidence: Dictionary) -> void:
@@ -48,12 +58,17 @@ static func remember_decision(asset: String, orders: Array, evidence: Dictionary
 			estimated = estimated or bool(fill_row.get("cost_estimated", true))
 		else:
 			fees += roundi(fill_row.fee)
+	var reads: Dictionary = context.get("desk_article_reads", {})
+	var read: Dictionary = reads.get(asset, evidence)
 	context["desk_decision"] = {"turn": GameState.turn, "asset": asset, "entry": quote,
-		"action": action, "fees": fees, "realized": realized, "estimated": estimated, "evidence": evidence}
+		"action": action, "fees": fees, "realized": realized, "estimated": estimated,
+		"article_opened": reads.has(asset), "evidence": read.duplicate(true),
+		"cash_at_decision": roundi(GameState.money), "housing_at_decision": GameState.get_housing_expense()}
 
 
 static func settle_price_review() -> void:
 	var context: Dictionary = GameState.market_context
+	context.erase("desk_article_reads")
 	var decision: Dictionary = context.get("desk_decision", {})
 	if decision.is_empty() or int(decision.turn) >= GameState.turn:
 		return
@@ -66,6 +81,7 @@ static func settle_price_review() -> void:
 	var cost := int(position.get("cost_won", roundi(quantity * float(position.get("avg_price", 0)))))
 	var review: Dictionary = decision.duplicate(true)
 	review["updated"] = GameState.turn
+	review["cash_at_update"] = roundi(GameState.money)
 	review["price"] = price
 	review["value"] = roundi(price * quantity)
 	review["cost"] = cost

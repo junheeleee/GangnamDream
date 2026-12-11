@@ -111,7 +111,7 @@ func process_month(news_items):
 	# sector the other way, at a third of the strength (as fear/greed does).
 	var price_news: Array = news_items
 	if FULL_STORY_FLOW.is_full_run():
-		price_news = GameState.market_context.get("news_lead", [])
+		price_news = _restore_published_lead(GameState.market_context.get("news_lead", []))
 		GameState.market_context["news_lead"] = _lead_items(news_items)
 	for asset in DataRegistry.assets:
 		_update_asset(asset, price_news)
@@ -295,6 +295,10 @@ func _update_asset(asset, news_items):
 	var greed_bias = (fear_greed - 50.0) / 1000.0 * float(asset.get("fear_greed_sensitivity", 0.1))
 	var random_move = (randf() + randf() + randf() - 1.5) * volatility
 	var news_bias = _news_bias_for_asset(asset, news_items)
+	# Independent market-wide centring is not an article's direct effect.
+	var market_drift := 0.0
+	if FULL_STORY_FLOW.is_full_run():
+		market_drift = -float(_news_expectations().power.get(id, 0.0)) * news_items.size()
 	var bubble_bonus = 0.0
 	if GameState.market_context.get("bubble_assets", []).has(id):
 		bubble_bonus = volatility * 0.6
@@ -321,37 +325,59 @@ func _update_asset(asset, news_items):
 			drift += float(GANGNAM_BOOM_RISE[id])
 		elif int(boom.get("cool", 0)) > 0:
 			drift += float(GANGNAM_COOL_DRIFT[id])
-	var total_change = clamp(cycle_bias + greed_bias + random_move + news_bias + bubble_bonus + crash + drift, -0.65, 0.95)
+	var total_change = clamp(cycle_bias + greed_bias + random_move + news_bias + market_drift + bubble_bonus + crash + drift, -0.65, 0.95)
 	if not burst_range.is_empty():
 		total_change = -randf_range(float(burst_range[0]), float(burst_range[1]))
 	var new_price = max(10.0, old_price * (1.0 + total_change))
 	GameState.market_prices[id] = new_price
 	price_updated.emit(id, new_price, (new_price - old_price) / max(old_price, 0.01))
 
-func _news_bias_for_asset(asset, news_items):
-	var bias = 0.0
+func _news_bias_for_asset(asset, news_items) -> float:
+	var bias := 0.0
 	for news in news_items:
-		var effect: Dictionary = news.get("market_effect", news.get("market_effects", {}))
-		if effect.get("category", "") == asset.get("category", ""):
-			bias += float(effect.get("power", 0.0))
-	if FULL_STORY_FLOW.is_full_run():
-		bias -= float(_news_expectations()["power"].get(str(asset.get("category", "")), 0.0)) \
-			* float(news_items.size())
+		if news.has("asset_effects") and not news.has("market_effect"):
+			bias += float(news.asset_effects.get(asset.id, 0.0))
+		else:
+			# An old lead with no surviving edition can only reproduce its sector.
+			var effect: Dictionary = news.get("market_effect", news.get("market_effects", {}))
+			if effect.get("category", "") == asset.get("category", ""):
+				bias += float(effect.get("power", 0.0))
 	return bias
 
 
-## ORDER-835 E5: the part of this month's news that moves next month's prices.
+## Publish now, price next month. The hidden error scales the resolved exposures
+## once; it is never disclosed in the reader's source or headline.
 static func _lead_items(news_items: Array) -> Array:
 	var out: Array = []
 	for raw in news_items:
 		if not raw is Dictionary:
 			continue
-		var effect: Dictionary = (raw as Dictionary).get("market_effect", (raw as Dictionary).get("market_effects", {}))
-		var power := float(effect.get("power", 0.0))
-		if bool((raw as Dictionary).get("misleading", false)):
-			power *= -0.35
-		out.append({"market_effect": {"category": str(effect.get("category", "")), "power": power}})
+		var article := NewsManager.resolve_article(raw)
+		var effects: Dictionary = article.asset_effects.duplicate()
+		if bool(raw.get("misleading", false)):
+			for asset_id in effects:
+				effects[asset_id] = float(effects[asset_id]) * -0.35
+		out.append({"id": article.id, "topic_index": article.topic_index,
+			"source_id": article.source_id, "price_week": article.price_week, "asset_effects": effects})
 	return out
+
+
+## Before publications stored their subjects the pending queue contained just
+## category/power. The original issue is still in the dated log of a normal
+## save. Preserve unidentified archived queues without inventing a subject.
+func _restore_published_lead(lead: Array) -> Array:
+	if lead.is_empty() or not lead[0] is Dictionary or lead[0].has("asset_effects"):
+		return lead
+	var month := int(GameState.month) - 1
+	var year := int(GameState.year)
+	if month == 0:
+		month = 12
+		year -= 1
+	var previous := []
+	for article in GameState.news_log:
+		if article is Dictionary and int(article.get("month", -1)) == month and int(article.get("year", -1)) == year:
+			previous.append(article)
+	return _lead_items(previous) if previous.size() == lead.size() else lead
 
 
 static func gangnam_bulletin(state: Variant) -> String:
@@ -445,7 +471,7 @@ func _steady_full_run_market(news_items: Array) -> void:
 
 
 ## Expected fear/greed delta of one drawn news item, and expected price effect
-## per category of one drawn item, over the shipped templates.
+## per quoted asset of one drawn item, over the shipped templates.
 static func _news_expectations() -> Dictionary:
 	if not _news_expectation_cache.is_empty():
 		return _news_expectation_cache
@@ -459,9 +485,13 @@ static func _news_expectations() -> Dictionary:
 		var chance := float(item.get("misleading_chance", 0.15))
 		fear += (1.0 - chance) * float(NewsManager.fear_delta(item, false)) \
 			+ chance * float(NewsManager.fear_delta(item, true))
-		var effect: Dictionary = item.get("market_effect", item.get("market_effects", {}))
-		var category := str(effect.get("category", ""))
-		power[category] = float(power.get(category, 0.0)) + float(effect.get("power", 0.0))
+		var topics: Array = item.get("topics", [])
+		var topic_count := maxi(1, topics.size())
+		for index in range(topic_count):
+			var article := NewsManager.published_article(item, index, 2026, 1, 1)
+			for asset_id in article.asset_effects:
+				var expected := float(article.asset_effects[asset_id]) * (1.0 - 1.35 * chance)
+				power[asset_id] = float(power.get(asset_id, 0.0)) + expected / topic_count
 	var count := float(maxi(templates.size(), 1))
 	for category in power:
 		power[category] = float(power[category]) / count

@@ -1,0 +1,282 @@
+{
+  "title": {
+    "ko": "민준의 증권계좌",
+    "en": "Minjun Securities",
+    "ja": "ミンジュンの証券口座",
+    "zh-CN": "敏俊的证券账户",
+    "zh-TW": "敏俊的證券帳戶"
+  },
+  "week": {
+    "ko": "{n}주차",
+    "en": "Week {n}",
+    "ja": "第{n}週",
+    "zh-CN": "第{n}周",
+    "zh-TW": "第{n}週"
+  },
+  "quotes": {
+    "ko": "시세",
+    "en": "Quotes",
+    "ja": "相場",
+    "zh-CN": "行情",
+    "zh-TW": "行情"
+  },
+  "orders": {
+    "ko": "주문",
+    "en": "Order",
+    "ja": "注文",
+    "zh-CN": "委托",
+    "zh-TW": "委託"
+  },
+  "news": {
+    "ko": "뉴스",
+    "en": "News",
+    "ja": "ニュース",
+    "zh-CN": "资讯",
+    "zh-TW": "資訊"
+  },
+  "account": {
+    "ko": "내 계좌",
+    "en": "My account",
+    "ja": "口座",
+    "zh-CN": "我的账户",
+    "zh-TW": "我的帳戶"
+  },
+  "watch": {
+    "ko": "종목",
+    "en": "Instruments",
+    "ja": "銘柄",
+    "zh-CN": "标的",
+    "zh-TW": "標的"
+  },
+  "buy": {
+    "ko": "매수",
+    "en": "Buy",
+    "ja": "買付",
+    "zh-CN": "买入",
+    "zh-TW": "買入"
+  },
+  "sell": {
+    "ko": "매도",
+    "en": "Sell",
+    "ja": "売却",
+    "zh-CN": "卖出",
+    "zh-TW": "賣出"
+  },
+  "cash_share": {
+    "ko": "주문 가능 현금",
+    "en": "Available cash",
+    "ja": "買付余力",
+    "zh-CN": "可用现金",
+    "zh-TW": "可用現金"
+  },
+  "holding_share": {
+    "ko": "보유 수량",
+    "en": "Units held",
+    "ja": "保有数量",
+    "zh-CN": "持有数量",
+    "zh-TW": "持有數量"
+  },
+  "amount": {
+    "ko": "주문액",
+    "en": "Order value",
+    "ja": "注文額",
+    "zh-CN": "委托金额",
+    "zh-TW": "委託金額"
+  },
+  "fee": {
+    "ko": "수수료",
+    "en": "Fee",
+    "ja": "手数料",
+    "zh-CN": "手续费",
+    "zh-TW": "手續費"
+  },
+  "left": {
+    "ko": "체결 후 현금",
+    "en": "Cash after fill",
+    "ja": "約定後の現金",
+    "zh-CN": "成交后现金",
+    "zh-TW": "成交後現金"
+  },
+  "rent": {
+    "ko": "다음 주거비",
+    "en": "Next housing cost",
+    "ja": "次の住居費",
+    "zh-CN": "下次住房支出",
+    "zh-TW": "下次住房支出"
+  },
+  "after_rent": {
+    "ko": "주거비를 남기면",
+    "en": "After housing cost",
+    "ja": "住居費を確保後",
+    "zh-CN": "预留住房支出后",
+    "zh-TW": "預留住房支出後"
+  },
+  "review_buy": {
+    "ko": "매수 주문 확인",
+    "en": "Review buy order",
+    "ja": "買付注文の確認",
+    "zh-CN": "核对买单",
+    "zh-TW": "核對買單"
+  },
+  "review_sell": {
+    "ko": "매도 주문 확인",
+    "en": "Review sale",
+    "ja": "売却注文の確認",
+    "zh-CN": "核对卖单",
+    "zh-TW": "核對賣單"
+  },
+  "minimum": {
+    "ko": "최소 주문액 {amount}",
+    "en": "Minimum order {amount}",
+    "ja": "最低注文額 {amount}",
+    "zh-CN": "最低委托额 {amount}",
+    "zh-TW": "最低委託額 {amount}"
+  },
+  "empty": {
+    "ko": "이 종목을 보유하고 있지 않습니다.",
+    "en": "You hold no units of this asset.",
+    "ja": "この銘柄は保有していません。",
+    "zh-CN": "尚未持有该标的。",
+    "zh-TW": "尚未持有該標的。"
+  },
+  "noquote": {
+    "ko": "아직 시세가 없습니다.",
+    "en": "No quote yet.",
+    "ja": "価格はまだありません。",
+    "zh-CN": "暂无报价。",
+    "zh-TW": "暫無報價。"
+  },
+  "mortgage": {
+    "ko": "담보 매수 · 내 현금 50%",
+    "en": "Mortgage order · 50% of cash",
+    "ja": "担保買付・現金の50%",
+    "zh-CN": "抵押买入 · 50%现金",
+    "zh-TW": "抵押買入 · 50%現金"
+  },
+  "net": {
+    "ko": "순자산",
+    "en": "Net worth",
+    "ja": "純資産",
+    "zh-CN": "净资产",
+    "zh-TW": "淨資產"
+  },
+  "cash": {
+    "ko": "현금",
+    "en": "Cash",
+    "ja": "現金",
+    "zh-CN": "现金",
+    "zh-TW": "現金"
+  },
+  "general": {
+    "ko": "시장 일반",
+    "en": "Market-wide",
+    "ja": "市場全体",
+    "zh-CN": "市场综合",
+    "zh-TW": "市場綜合"
+  },
+  "related": {
+    "ko": "종목 관련",
+    "en": "Asset news",
+    "ja": "銘柄関連",
+    "zh-CN": "相关资讯",
+    "zh-TW": "相關資訊"
+  },
+  "talk": {
+    "ko": "들은 말",
+    "en": "Overheard",
+    "ja": "街の声",
+    "zh-CN": "听闻",
+    "zh-TW": "聽聞"
+  },
+  "no_news": {
+    "ko": "아직 발행된 기사가 없습니다.",
+    "en": "No articles published yet.",
+    "ja": "まだ記事はありません。",
+    "zh-CN": "暂无已发布报道。",
+    "zh-TW": "暫無已發布報導。"
+  },
+  "month_change": {
+    "ko": "전월 대비",
+    "en": "Monthly change",
+    "ja": "前月比",
+    "zh-CN": "环比",
+    "zh-TW": "月變動"
+  },
+  "no_history": {
+    "ko": "첫 시세",
+    "en": "First quote",
+    "ja": "初値",
+    "zh-CN": "首次报价",
+    "zh-TW": "首次報價"
+  },
+  "leverage": {
+    "ko": "담보 차입",
+    "en": "Mortgage borrowing",
+    "ja": "担保借入",
+    "zh-CN": "抵押借款",
+    "zh-TW": "抵押借款"
+  },
+  "monthly_interest": {
+    "ko": "월 이자",
+    "en": "Monthly interest",
+    "ja": "月利",
+    "zh-CN": "月息",
+    "zh-TW": "月息"
+  },
+  "week_next": {
+    "ko": "다음 시세 {n}주",
+    "en": "Next quote · W{n}",
+    "ja": "次回更新 第{n}週",
+    "zh-CN": "下次更新 第{n}周",
+    "zh-TW": "下次更新 第{n}週"
+  },
+  "closed": {
+    "ko": "마지막 시세",
+    "en": "Final quote",
+    "ja": "最終更新",
+    "zh-CN": "最终报价",
+    "zh-TW": "最終報價"
+  },
+  "positions": {
+    "ko": "보유 평가액",
+    "en": "Holdings value",
+    "ja": "保有評価額",
+    "zh-CN": "持仓市值",
+    "zh-TW": "持倉市值"
+  },
+  "since": {
+    "ko": "평가손익",
+    "en": "Unrealized P/L",
+    "ja": "評価損益",
+    "zh-CN": "浮动盈亏",
+    "zh-TW": "未實現損益"
+  },
+  "repayment": {
+    "ko": "매도 시 지분만큼 원금 상환",
+    "en": "Selling repays the same share of principal",
+    "ja": "売却割合に応じて元本を返済",
+    "zh-CN": "卖出时按卖出比例偿还本金",
+    "zh-TW": "賣出時按賣出比例償還本金"
+  },
+  "market": {
+    "ko": "시장",
+    "en": "Market",
+    "ja": "市況",
+    "zh-CN": "市场",
+    "zh-TW": "市場"
+  },
+  "debt": {
+    "ko": "대출 잔액",
+    "en": "Loans outstanding",
+    "ja": "借入残高",
+    "zh-CN": "贷款余额",
+    "zh-TW": "貸款餘額"
+  },
+  "estimated": {
+    "ko": "추정 평가손익",
+    "en": "Estimated P/L",
+    "ja": "推定評価損益",
+    "zh-CN": "估算浮动盈亏",
+    "zh-TW": "估算未實現損益"
+  }
+}
