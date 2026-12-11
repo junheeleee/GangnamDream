@@ -278,7 +278,7 @@ Implementation status: first pass complete in `scenes/BaccaratTable.gd`.
 
 - D-pad left/right: Player / Banker / Tie.
 - D-pad up/down or LB/RB: side bets.
-- LT/RT: decrease/increase stake.
+- West opens chip amounts. Left/right decreases/increases the next chip. RT/R2/ZR deals the prepared wager. LT still reduces the chip value.
 - A: place chip on highlighted zone; on the Deal target, start the round.
 - Y: rules.
 - B: clear current bets, then exit if no bet is pending.
@@ -436,7 +436,7 @@ All on controller only.
 
 ## Current Automated Evidence
 
-`InputMatrixCheck.tscn` executes the shared West/North secondary routes for the casino hub, Blackjack, Baccarat, Slots, Roulette, Big Wheel, Dai Sai, Holdem, and RaceTrack in both keyboard and gamepad modes. It also drives ten keyboard core tasks through real input dispatch, including the eight direct games, casino hub launch, and resume-assessment return. For every direct game it sends raw LT/RT or L2/R2 press, held jitter, and release: a valid setup changes exactly one stake/buy-in step, while an in-flight/result phase preserves value, money, session count, focus, phase, and visibility.
+`InputMatrixCheck.tscn` executes the shared West/North secondary routes for the casino hub, Blackjack, Baccarat, Slots, Roulette, Big Wheel, Dai Sai, Holdem, and RaceTrack in both keyboard and gamepad modes. It also drives ten keyboard core tasks through real input dispatch, including the eight direct games, casino hub launch, and resume-assessment return. For the direct games it sends raw LT/RT or L2/R2 press, held jitter, and release: a valid setup changes one stake/buy-in step or deals the prepared baccarat total, while an in-flight/result phase preserves value, money, session count, focus, phase, and visibility.
 
 `ControllerSemanticCheck.tscn` owns the cross-surface trigger contract. It drives title load/archive pages, Story save/settings, the six-month completion ledger, and MainGame save/ending pages; checks the `0.55` press and `0.35` release gate; and rejects modal leakage, prose advance, finishing, exiting, saving, loading, or any other destructive trigger fallthrough. `GameAudioContractCheck.tscn` rejects ordinary-UI vibration, raw scene motor numbers, unused profile IDs, and output after Off or 0% strength.
 

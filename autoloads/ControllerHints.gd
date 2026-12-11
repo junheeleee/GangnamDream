@@ -62,6 +62,7 @@ var _stick_device := -1
 var _stick_axes := Vector2.ZERO
 var _stick_action: StringName = &""
 var _stick_wait := 0.0
+var _stick_needs_neutral := false
 
 func route_table_stick(event: InputEvent, table: Control) -> void:
 	if not table.is_visible_in_tree() or not event is InputEventJoypadMotion:
@@ -74,6 +75,10 @@ func route_table_stick(event: InputEvent, table: Control) -> void:
 		_stick_owner = weakref(table)
 		_stick_device = motion.device
 	_stick_axes[motion.axis] = motion.axis_value
+	if _stick_needs_neutral:
+		_stick_needs_neutral = maxf(absf(_stick_axes.x), absf(_stick_axes.y)) >= STICK_RELEASE
+		table.get_viewport().set_input_as_handled()
+		return
 	var horizontal := absf(_stick_axes.x) >= absf(_stick_axes.y)
 	# Around a diagonal keep the current axis until the other clearly dominates.
 	if not _stick_action.is_empty() and absf(absf(_stick_axes.x) - absf(_stick_axes.y)) < 0.15:
@@ -112,6 +117,7 @@ func _process(delta: float) -> void:
 		_send_table_step(table)
 
 func _reset_table_stick() -> void:
+	_stick_needs_neutral = false
 	_stick_owner = null
 	_stick_axes = Vector2.ZERO
 	_stick_action = &""
@@ -372,8 +378,9 @@ func brand_name() -> String:
 
 ## 패드 조작 시 마우스 커서 자동 숨김 / 마우스 이동 시 다시 표시
 func _input(event: InputEvent) -> void:
-	if event.is_pressed() and (event is InputEventJoypadButton or event is InputEventKey or event is InputEventMouseButton):
-		_reset_table_stick()
+	if not _stick_action.is_empty() and event.is_pressed() and (event is InputEventJoypadButton or event is InputEventKey or event is InputEventMouseButton):
+		_stick_needs_neutral = true
+		_stick_action = &""
 	_process_major_event(event)
 	track_input_source(event)
 

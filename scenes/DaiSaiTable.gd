@@ -79,6 +79,7 @@ func _ready() -> void:
 	z_index = 100
 	visible = false
 	_build_ui()
+	ControllerHints.input_mode_changed.connect(_refresh_pad_hint.unbind(2))
 	set_process(false)
 
 func _load_fonts() -> void:
@@ -807,7 +808,8 @@ func _refresh() -> void:
 		]
 	if _roll_btn:
 		_roll_btn.disabled = _phase != Phase.IDLE
-		_roll_btn.text = "ROLLING..." if _phase == Phase.ROLLING else "ROLL"
+		_roll_btn.text = "ROLLING..." if _phase == Phase.ROLLING else _tr("[%s] %s 걸고 굴림", "[%s] Wager %s and roll") % [
+			DAI_SAI.label_for_bet(_bet_type, _selected), GameState.format_money(_stake)]
 	_update_bet_buttons()
 	_update_stake_buttons()
 	_refresh_pad_hint()

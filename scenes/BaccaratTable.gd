@@ -1031,10 +1031,10 @@ func _add_pad_hint(parent: VBoxContainer) -> void:
 	if _choosing_chip:
 		hint.text = _tr("칩 %s · ← → 금액 · [%s] 완료", "Chip %s · ← → amount · [%s] Done") % [GameState.format_money(_active_stake), ControllerHints.south()]
 	else:
-		hint.text = _tr("%s · [%s] 칩 놓기/딜 · [%s] 칩 %s · [%s] 딜 %s · [%s] 규칙 · [%s] 취소",
-			"%s · [%s] Bet/Deal · [%s] Chip %s · [%s] Deal %s · [%s] Rules · [%s] Undo") % [
+		hint.text = _tr("%s · [%s] 칩 놓기/딜 · [%s] 칩 %s · %s딜 %s · [%s] 규칙 · [%s] 취소",
+			"%s · [%s] Bet/Deal · [%s] Chip %s · %sDeal %s · [%s] Rules · [%s] Undo") % [
 			_pad_target_label(), ControllerHints.south(), ControllerHints.west(), GameState.format_money(_active_stake),
-			ControllerHints.trigger_r() if ControllerHints.is_pad_active() else _tr("딜", "Deal"),
+			("[%s] " % ControllerHints.trigger_r()) if ControllerHints.is_pad_active() else "",
 			GameState.format_money(_total_bet()), ControllerHints.north(), ControllerHints.east()]
 	parent.add_child(hint)
 
