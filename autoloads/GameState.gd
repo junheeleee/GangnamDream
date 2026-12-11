@@ -624,6 +624,7 @@ func _chapter5_finale_father_snapshot() -> Dictionary:
 
 ## The W235 tender and W240 signature replace the nontransaction receipt.
 ## The ordered payment pair is published together with its authored outcomes.
+const FOUNDER_CONTRACT := preload("res://systems/FounderContract.gd")
 const CAREER_CONTRACT := preload("res://systems/CareerContract.gd")
 var career_contract_receipts: Dictionary = {}
 
@@ -756,7 +757,7 @@ func _r3_record_story_choice(event_id: String, index: int) -> Dictionary:
 	return {"ok": true}
 
 func chapter5_finale_is_owned_event(event_id: String) -> bool:
-	return CAREER_CONTRACT.owns(event_id) or CHAPTER5_FINALE_ROUTE.is_owned_event(event_id) or _r3_story_event(event_id)
+	return event_id in FOUNDER_CONTRACT.WEEKS.values() or CAREER_CONTRACT.owns(event_id) or CHAPTER5_FINALE_ROUTE.is_owned_event(event_id) or _r3_story_event(event_id)
 
 func prepare_chapter5_finale_route_entry() -> bool:
 	# Once either profile is locked, later asset/relationship movement cannot
@@ -764,6 +765,8 @@ func prepare_chapter5_finale_route_entry() -> bool:
 	# candidate when a restored result page asks again.
 	if not chapter5_finale_entry_snapshot().is_empty():
 		return true
+	if FOUNDER_CONTRACT.reserved():
+		return false
 	if career_contract_receipts.has(str(int(CAREER_CONTRACT.STORY.data.offer_week))) and not current_job.is_empty() and int(flags.get("job_started_turn", 0)) <= CAREER_CONTRACT.STORY.data.offer_week:
 		return false
 	var profile_id := ""
@@ -964,10 +967,13 @@ func chapter5_finale_next_event_for_turn(at_turn: int = -1) -> String:
 	var original := CHAPTER5_FINALE_ROUTE.next_event_for_turn(chapter5_finale_state, query_turn)
 	var assigned := _r3_final_event(query_turn, original)
 	var spec: Dictionary = CAREER_CONTRACT.STORY.data
-	if query_turn != turn or query_turn not in [int(spec.offer_week), int(spec.execution_week), int(spec.countdown_week)] or not assigned.is_empty():
+	if query_turn != turn or query_turn not in [int(spec.offer_week), int(spec.execution_week), int(spec.countdown_week), 219] or not assigned.is_empty():
 		return assigned
 	if not _full_story_run() or not r3_property_settlement.is_empty() or not chapter5_finale_entry_snapshot().is_empty() or not chapter5_causal_entry_snapshot().is_empty() or not r3_property_filing().is_empty():
 		return ""
+	var founder_event := FOUNDER_CONTRACT.next_event(query_turn)
+	if not founder_event.is_empty():
+		return founder_event
 	return CAREER_CONTRACT.next_event(query_turn, career_contract_receipts, flags, event_log, not current_job.is_empty() and flags.get("has_job", false))
 
 func chapter5_finale_ingress_available(event_id: String) -> bool:
@@ -975,7 +981,7 @@ func chapter5_finale_ingress_available(event_id: String) -> bool:
 
 func chapter5_finale_choice_available(
 		event_id: String, choice_index: int) -> bool:
-	if CAREER_CONTRACT.owns(event_id) or _r3_story_event(event_id):
+	if event_id in FOUNDER_CONTRACT.WEEKS.values() or CAREER_CONTRACT.owns(event_id) or _r3_story_event(event_id):
 		var event: Dictionary = DataRegistry.find_event(event_id)
 		return chapter5_finale_ingress_available(event_id) and choice_index >= 0 and choice_index < event.get("choices", []).size()
 	if _r3_paid_story() or (turn == 235 and not chapter5_finale_ingress_available(event_id)):
@@ -985,7 +991,7 @@ func chapter5_finale_choice_available(
 
 func record_chapter5_finale_choice(
 		event_id: String, choice_index: int) -> Dictionary:
-	if CAREER_CONTRACT.owns(event_id):
+	if event_id in FOUNDER_CONTRACT.WEEKS.values() or CAREER_CONTRACT.owns(event_id):
 		return {"ok": chapter5_finale_receipt_matches(event_id, choice_index)}
 	if _r3_story_event(event_id):
 		return _r3_record_story_choice(event_id, choice_index)
@@ -1012,6 +1018,8 @@ func close_chapter5_finale_route(reason: String) -> Dictionary:
 func chapter5_finale_receipt_matches(
 		event_id: String, choice_index: int, at_turn: int = -1) -> bool:
 	var query_turn: int = int(turn) if at_turn < 0 else at_turn
+	if event_id in FOUNDER_CONTRACT.WEEKS.values():
+		return FOUNDER_CONTRACT.WEEKS.get(query_turn) == event_id and FOUNDER_CONTRACT.choice(query_turn) == choice_index
 	if CAREER_CONTRACT.owns(event_id):
 		return career_contract_receipts.get(str(query_turn), {}) == {"event_id": event_id, "choice_index": choice_index}
 	if _r3_story_event(event_id):
@@ -1021,7 +1029,7 @@ func chapter5_finale_receipt_matches(
 
 func chapter5_finale_week_completed(at_turn: int = -1) -> bool:
 	var query_turn: int = int(turn) if at_turn < 0 else at_turn
-	if career_contract_receipts.has(str(query_turn)):
+	if FOUNDER_CONTRACT.choice(query_turn) >= 0 or career_contract_receipts.has(str(query_turn)):
 		return true
 	if _r3_paid_story() and query_turn >= 235:
 		var reads: Dictionary = flags.get(R3_READS, {})
@@ -1030,6 +1038,8 @@ func chapter5_finale_week_completed(at_turn: int = -1) -> bool:
 		chapter5_finale_state, query_turn)
 
 func chapter5_finale_holds_ending() -> bool:
+	if FOUNDER_CONTRACT.awaiting_last_evening():
+		return true
 	if _r3_paid_story():
 		return not chapter5_finale_ending_consumed()
 	return CHAPTER5_FINALE_ROUTE.holds_ending(chapter5_finale_state)
@@ -2411,7 +2421,7 @@ func choice_available(event: Variant, choice: Variant) -> bool:
 	if not event is Dictionary or not choice is Dictionary:
 		return false
 	var event_id := str(event.get("id", ""))
-	if DataRegistry.is_archived_property_execution(event_id) or ((_r3_story_event(event_id) or CAREER_CONTRACT.owns(event_id)) and not chapter5_finale_ingress_available(event_id)):
+	if DataRegistry.is_archived_property_execution(event_id) or ((event_id in FOUNDER_CONTRACT.WEEKS.values() or _r3_story_event(event_id) or CAREER_CONTRACT.owns(event_id)) and not chapter5_finale_ingress_available(event_id)):
 		return false
 	var authored: Dictionary = choice
 	if event_id == YEAR_FIVE.WEDDING and int(authored.get("effects", {}).get("money", 0)) < 0:
@@ -2503,6 +2513,8 @@ func apply_choice(event, authored_choice) -> bool:
 	# Expression choices only shape the current conversation. They must leave
 	# the complete serialized run state untouched, including event counters,
 	# logs, deferred callbacks, flags, and every stat/relationship surface.
+	if str(event.get("id", "")) in FOUNDER_CONTRACT.WEEKS.values() and receipt_choice_index < 0:
+		return false
 	if CAREER_CONTRACT.owns(str(event.get("id", ""))) and receipt_choice_index not in [0, 1, 2]:
 		return false
 	if is_expression_choice(choice):
@@ -2739,6 +2751,9 @@ func apply_choice(event, authored_choice) -> bool:
 	# Keep actual settled cash; a conditional fill or refused loan cannot be inferred from authored effects.
 	if housing_deposit(housing) != deposit_before_choice:
 		event_entry["lease_cash"] = deposit_before_choice - housing_deposit(housing)
+	if id == FOUNDER_CONTRACT.SALE and receipt_choice_index == 0:
+		flags["startup_exit"] = true
+		add_settled_cash(FOUNDER_CONTRACT.PROCEEDS)
 	var choice_cash: float = money - cash_before_choice - float(event_entry.get("side_payment", 0)) - float(event_entry.get("family_medical_cash", 0))
 	if choice_cash != 0 and _full_story_run():
 		event_entry["choice_cash"] = choice_cash

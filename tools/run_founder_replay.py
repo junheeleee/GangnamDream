@@ -29,10 +29,11 @@ def read_result(folder):
         before, after = seen["startup_opportunity"], choices["startup_opportunity"]
         assert after["founded"] and after["money"] - before["money"] == -3_000_000
         assert 97 <= after["week"] <= 144
-    offered = "startup_acquisition_offer" in seen
+    sale = "arc_y5_startup_contract_execution_c3" if "arc_y5_startup_offer_c0" in seen else "startup_acquisition_offer"
+    offered = sale in seen
     exited = last["ending"] == "startup_exit"
     if offered:
-        before, after = seen["startup_acquisition_offer"], choices["startup_acquisition_offer"]
+        before, after = seen[sale], choices[sale]
         assert founded and after["choice"] == 0 and after["money"] - before["money"] == 3_200_000_000
         assert choices["startup_opportunity"]["week"] < before["week"]
     assert offered == exited

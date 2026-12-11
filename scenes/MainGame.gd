@@ -1379,7 +1379,7 @@ func _route_chapter5_finale_week(keep_cover: bool = false) -> bool:
 	var event_id := GameState.chapter5_finale_next_event_for_turn()
 	if event_id.is_empty() or not GameState.chapter5_finale_is_owned_event(event_id):
 		return false
-	if event_id == GameState.CAREER_CONTRACT.STORY.data.countdown and not GameState.flags.get("arc_final_week_seen", false):
+	if event_id in [GameState.CAREER_CONTRACT.STORY.data.countdown, GameState.FOUNDER_CONTRACT.DINNER] and not GameState.flags.get("arc_final_week_seen", false):
 		_go_story_mode([event_id, "arc_final_week"], keep_cover)
 	else:
 		_go_story_mode([event_id], keep_cover)
@@ -7546,13 +7546,18 @@ func _full_story_easter_egg_id() -> String:
 func _full_story_draw_acquisition_offer() -> bool:
 	if not FULL_STORY_FLOW.is_full_run() or not GameState.flags.get("startup_founded", false):
 		return false
-	if int(GameState.flags.get("startup_foreground_draw_week", 0)) == GameState.turn \
+	if GameState.FOUNDER_CONTRACT.reserved() or int(GameState.flags.get("startup_foreground_draw_week", 0)) == GameState.turn \
 			or int(GameState.random_event_counts.get("startup_acquisition_offer", 0)) > 0:
 		return false
 	GameState.flags["startup_foreground_draw_week"] = GameState.turn
 	# Compete with the ordinary foreground pool. Other picks leave this free week quiet.
 	var drawn: Dictionary = EventManager.select_random_event()
-	return drawn.get("id") == "startup_acquisition_offer"
+	if drawn.get("id") != "startup_acquisition_offer":
+		return false
+	if GameState.FOUNDER_CONTRACT.can_reserve():
+		GameState.flags[GameState.FOUNDER_CONTRACT.RESERVED] = int(GameState.turn)
+		return false
+	return true
 
 
 func _full_story_startup_offer_id() -> String:

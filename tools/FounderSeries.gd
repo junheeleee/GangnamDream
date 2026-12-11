@@ -253,9 +253,13 @@ func _chain() -> bool:
 			if not GameState.flags.get("startup_founded") or GameState.money != money - 3_000_000:
 				failure = "founder capital transaction"
 				return false
-		if id == "startup_acquisition_offer":
+		if id == GameState.FOUNDER_CONTRACT.OFFER:
 			result.offered = true
 			result.offer_week = GameState.turn
+		if id in ["startup_acquisition_offer", GameState.FOUNDER_CONTRACT.SALE]:
+			result.offered = true
+			if id == "startup_acquisition_offer":
+				result.offer_week = GameState.turn
 			if idx != 0 or GameState.money != money + 3_200_000_000:
 				failure = "acquisition transaction"
 				return false

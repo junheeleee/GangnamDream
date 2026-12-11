@@ -15,6 +15,7 @@
 ERROR가 하나라도 있으면 exit code 1.  WARNING은 통과(코드 0)하되 보고만 한다.
 """
 import json, os, re, sys, glob
+from pathlib import Path
 
 from event_director_audit import MAIN_GAME, year_one_receipt_owned_ids
 from event_lifecycle import audit_author_only
@@ -2117,11 +2118,20 @@ def _career_direct_receipt_owned_ids():
     return {stages[key] for key in ("offer", "execution", "countdown") if "return spec." + key in owner}
 
 
+def _founder_direct_receipt_owned_ids():
+    state = (Path(ROOT) / "autoloads/GameState.gd").read_text()
+    owner = (Path(ROOT) / "systems/FounderContract.gd").read_text()
+    if "FOUNDER_CONTRACT.next_event(query_turn)" not in state or "add_settled_cash(FOUNDER_CONTRACT.PROCEEDS)" not in state:
+        return set()
+    return set(re.findall(r'^const (?:OFFER|TEAM|SALE|DINNER) := "([^"]+)"', owner, re.M))
+
+
 def _chapter5_direct_receipt_owned_ids():
     return _chapter5_causal_direct_receipt_owned_ids() \
         | _chapter5_finale_direct_receipt_owned_ids() \
         | _chapter5_general_finale_direct_receipt_owned_ids() \
         | _r3_direct_receipt_owned_ids() \
+        | _founder_direct_receipt_owned_ids() \
         | _career_direct_receipt_owned_ids() \
         | _jiyeon_direct_receipt_owned_ids()
 
@@ -2193,7 +2203,10 @@ def _self_test_chapter5_direct_wiring():
         "arc_final_countdown_career_executed",
     }:
         raise AssertionError("expected career offer, execution and countdown receipt owners")
-    dedicated = r3_wired | jiyeon_wired | career_wired
+    founder_wired = _founder_direct_receipt_owned_ids()
+    if len(founder_wired) != 4:
+        raise AssertionError("expected all four late founder stages")
+    dedicated = r3_wired | jiyeon_wired | career_wired | founder_wired
     if len(r3_wired) != 8 or not dedicated.issubset(wired) or len(wired - dedicated) != 38:
         raise AssertionError("expected eight R3 roots beside the existing finale routes")
     with open(os.path.join(ROOT, "autoloads", "GameState.gd"), encoding="utf-8") as source:

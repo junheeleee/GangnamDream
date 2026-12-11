@@ -5035,6 +5035,20 @@
       ]
     },
     {
+      "tool": "tools/FounderContractCheck.tscn",
+      "godot": true,
+      "pre_autoload_qa": true,
+      "why": "창업 지분 인수·거절·마지막 저녁과 복원 후 이중 지급 방지",
+      "paths": [
+        "systems/FounderContract.gd",
+        "tools/FounderContractCheck.*",
+        "autoloads/GameState.gd",
+        "scenes/MainGame.gd",
+        "content/events/arc_midgame.json",
+        "content/events/arc_pre_ending.json"
+      ]
+    },
+    {
       "tool": "tools/R3PropertyFinanceCheck.tscn",
       "godot": true,
       "why": "844 F4 실제 계약금·잔금과 한도 경계, 몰취·등기·저장 재개 회계",

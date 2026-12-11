@@ -5,16 +5,16 @@
   "hash_semantics": "sha256(UTF-8 sorted unique IDs joined by LF with one trailing LF)",
   "counts": {
     "packaged_events": 1841,
-    "shipping_events": 1767,
-    "author_only_events": 74,
-    "tagged_author_only_events": 65,
+    "shipping_events": 1771,
+    "author_only_events": 70,
+    "tagged_author_only_events": 61,
     "ledger_only_author_only_events": 9
   },
   "sha256": {
     "packaged_event_ids": "2624ebfbf67f0235f8a25377311f90023c3305600ee18ed4ac50a71f1ade96cc",
-    "shipping_event_ids": "1628fbd96e1b0895da9788cf6c0fe8a84e4384869ffbc4a351b257003072b5c0",
-    "author_only_event_ids": "aeca2e4393574433e8cd3d456f18ebf32f76b837f5f77c1321452f88fe9c8e2e",
-    "tagged_author_only_event_ids": "35f627ec7a8e6be88736831663ed81059d2590d00d3c26c7b862df5471d6ad62",
+    "shipping_event_ids": "5a35898352a732383d35bdbd0c617c1f50f4fefd536284117157d43b18092d39",
+    "author_only_event_ids": "d3580971b9cd3452ab2170e2fb1779b1ce576939692f57bc53a6254f905006e1",
+    "tagged_author_only_event_ids": "fecfdc20f5a4cf5da65cebb20d370dffa196599ecbbb8a30b9dd05facc647dfc",
     "ledger_only_author_only_event_ids": "48249bce24242b990b64e0c66f8b3d79867c5eb0db8e029a12c7470e88d7a3f3"
   },
   "contract": {
@@ -50,7 +50,6 @@
   "author_only_event_ids": [
     "arc_final_countdown_filed_not_executed",
     "arc_final_countdown_not_executed",
-    "arc_final_countdown_startup_executed",
     "arc_y1_hyunsu_result_fail_after_move",
     "arc_y1_jiyeon_first_bill_date",
     "arc_y2_casino_chosen_door",
@@ -105,15 +104,12 @@
     "arc_y5_returned_documents_hyunsu",
     "arc_y5_room_consent_receipt_blocked_review",
     "arc_y5_startup_after_goal_cofounder",
-    "arc_y5_startup_boundary_cofounder",
     "arc_y5_startup_c0_reviewer_delivery_minseo",
     "arc_y5_startup_c2_copy_delivered_cofounder",
     "arc_y5_startup_c2_sign_self",
     "arc_y5_startup_c3_copy_delivered_cofounder",
-    "arc_y5_startup_contract_execution_c3",
     "arc_y5_startup_final_offer_acquirer",
     "arc_y5_startup_minseo_goal_cost",
-    "arc_y5_startup_offer_c0",
     "arc_y5_startup_people_verdict_cofounder",
     "arc_y5_startup_reviewer_receipt_minseo",
     "arc_y5_startup_three_in_room",

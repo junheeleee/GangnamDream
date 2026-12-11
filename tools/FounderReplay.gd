@@ -7,7 +7,7 @@ func _policy_index(current: Dictionary, visible_indices: Array[int]) -> int:
 	match id:
 		"arc_intro_02_dad_call": wanted = 2
 		"arc_ch1_startup_first_idea": wanted = 0
-		"startup_opportunity", "story_startup_bank_offer", "startup_acquisition_offer": wanted = 0
+		"startup_opportunity", "story_startup_bank_offer", "startup_acquisition_offer", GameState.FOUNDER_CONTRACT.SALE: wanted = 0
 	if wanted in visible_indices:
 		return wanted
 	return super(current, visible_indices)
@@ -49,7 +49,7 @@ func _record(record_type: String, occurrence_id: String, payload: Dictionary,
 	if _trace_file == null:
 		return
 	_sequence += 1
-	var contract: bool = payload.get("event_id") in ["startup_opportunity", "startup_acquisition_offer"]
+	var contract: bool = payload.get("event_id") in ["startup_opportunity", "startup_acquisition_offer", GameState.FOUNDER_CONTRACT.SALE]
 	if record_type == "story_enter" and contract:
 		pass
 	elif record_type not in ["run_start", "story_choice", "run_end", "ending_page", "week_open", "founder_ending_text"]:

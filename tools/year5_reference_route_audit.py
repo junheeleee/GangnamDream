@@ -2806,9 +2806,15 @@ def scan_runtime_consumers(
         "content/meta/career_contract_story.json", "assets/scene_audio_manifest.json",
         "assets/scene_direction_manifest.json",
     }
+    released_founder = {
+        "arc_y5_startup_offer_c0", "arc_y5_startup_boundary_cofounder",
+        "arc_y5_startup_contract_execution_c3", "arc_final_countdown_startup_executed",
+    }
+    founder_sources = {"systems/FounderContract.gd", "assets/scene_audio_manifest.json",
+                      "assets/scene_direction_manifest.json"}
     for owner, text in [*context.runtime_sources, *extra_sources]:
         for forbidden_token in RUNTIME_FORBIDDEN_TOKENS:
-            if owner in career_sources and forbidden_token in released_career:
+            if (owner in career_sources and forbidden_token in released_career) or (owner in founder_sources and forbidden_token in released_founder):
                 continue
             if forbidden_token in text:
                 consumers.append((owner, forbidden_token))
