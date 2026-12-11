@@ -146,3 +146,5 @@ Godot에서 같은 `crypto_ghost` 엔딩을 도박 이력과 매매 이력으로
 [실행별 수치·원본 지문](../queue_archive/ORDER-835-POLICY-EVIDENCE-20261201.md)에서 무경기 퇴장·플레이한 판 수·실제 결산 사건을 대조한다.
 
 [x] G5 네 성향 12판 정산·종료 저장 대조. [실제 손익·주차와 정선에서 사용한 테이블](../queue_archive/ORDER-840-G5-20261210.md). 블랙잭 전략 입력도 간격 두기 01에서 전후 완주했다. 활동 전부를 합친 손익은 60판 +215,000원에서 70판 −45,000원이었다. 원장은 `build/evidence/2026-12-11-g5-blackjack/comparison.json`에 있다.
+
+[12월 11일 실플레이 수리](../queue_archive/ORDER-840-MARKET-PLAYTEST-20261211.md).
