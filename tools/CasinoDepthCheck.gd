@@ -28,6 +28,7 @@ func _ready() -> void:
 	await _check_baccarat()
 	await _check_tipster()
 	await _check_table_reads()
+	await _check_slot_result()
 	GameState.flags.erase(FLOW.STATE_KEY)
 	await preload("res://tools/AudioMixClock.gd").stop_and_drain(get_tree())
 	if not _failures.is_empty():
@@ -35,7 +36,7 @@ func _ready() -> void:
 			push_error("CASINO_DEPTH_CHECK_FAIL " + failure)
 		get_tree().quit(1)
 		return
-	print("CASINO_DEPTH_CHECK_OK ledger=1 blackjack=1 baccarat=1 tipster=1")
+	print("CASINO_DEPTH_CHECK_OK ledger=1 blackjack=1 baccarat=1 tipster=1 slot_motion=2")
 	get_tree().quit(0)
 
 
@@ -79,6 +80,38 @@ func _fresh(full: bool, flags: Dictionary, turn: int, cash: float) -> void:
 		GameState.flags[FLOW.STATE_KEY] = {"profile": FLOW.PROFILE_FULL}
 	GameState.turn = turn
 	GameState.add_settled_cash(cash - float(GameState.money))
+
+
+func _check_slot_result() -> void:
+	_fresh(true, {}, 60, 500_000.0)
+	var slot := preload("res://scenes/SlotMachineGame.gd").new()
+	add_child(slot)
+	await get_tree().process_frame
+	# Exercise the same outcome twice; keep the test preference in memory.
+	SaveManager.get_setting("reduce_motion", false)
+	var saved_settings: Dictionary = SaveManager._settings.duplicate()
+	for reduced in [false, true]:
+		SaveManager._settings["reduce_motion"] = reduced
+		slot.show()
+		var balance := float(GameState.money)
+		var stake := int(slot._active_stake)
+		var count := int(slot._rounds)
+		slot._start_spin()
+		slot._on_stake_select(stake * 2)
+		slot._start_spin()
+		slot._on_exit()
+		_expect(slot.visible and slot._active_stake == stake and GameState.money == balance - stake,
+			"A pending slot spin changed its stake, left early or charged twice.")
+		slot._pending_result = {"reels": [0, 0, 0], "is_win": true, "multiplier": 200, "win_type": "777"}
+		slot._process(slot.SPIN_DURATION + 0.01)
+		_expect(slot._rounds == count + 1 and GameState.money == balance + 199 * stake,
+			"The 777 result did not settle the debited stake exactly once.")
+		_expect(slot._win_flash.visible == (not reduced), "777 ignored the motion preference.")
+		slot._on_exit()
+		_expect(not slot.visible and not slot._win_flash.visible, "777 highlight survived leaving the table.")
+	SaveManager._settings = saved_settings
+	slot.queue_free()
+	await get_tree().process_frame
 
 
 func _check_blackjack() -> void:

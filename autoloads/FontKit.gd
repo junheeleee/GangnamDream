@@ -162,6 +162,12 @@ static func configure_language(language: String) -> void:
 static func active_language() -> String:
 	return _active_language
 
+## An endonym on the first-run picker is written in its own language.
+static func language_name_font(language: String) -> Font:
+	if _normalize_language(language) in ["ja", "zh-CN", "zh-TW"]:
+		return _get_locale_variation(language, WEIGHT_REGULAR)
+	return ui_regular()
+
 static func ui_regular() -> Font:
 	_ensure_ui_fonts()
 	return _ui_fonts[WEIGHT_REGULAR] as Font

@@ -2,7 +2,7 @@ extends RefCounted
 ## Title and demo home write the same preferences that StoryMode reads on entry.
 
 static func add_reading(parent: Control) -> OptionButton:
-	var text_size := _reading_option(parent, LocaleManager.ui("글자 크기", "Text Size"), "story_text_size",
+	var text_size := _reading_option(parent, LocaleManager.ui("이야기 본문 크기", "Story text size"), "story_text_size",
 		["small", "standard", "large"], [LocaleManager.ui("작게", "Small"),
 		LocaleManager.ui("기본", "Default"), LocaleManager.ui("크게", "Large")])
 	_reading_option(parent, LocaleManager.ui("출력 속도", "Text Speed"), "story_text_speed",

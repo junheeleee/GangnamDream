@@ -903,7 +903,7 @@ func _refresh_seg_btns() -> void:
 			st.set_border_width_all(3)
 		else:
 			st.bg_color = seg_col.darkened(0.60)
-			st.border_color = seg_col.darkened(0.1)
+			st.border_color = seg_col.lerp(Color("#45444a"), 0.78)
 			st.set_border_width_all(1)
 		st.set_corner_radius_all(8)
 		st.content_margin_left = 8; st.content_margin_right = 8
@@ -1049,7 +1049,7 @@ func _make_seg_btn(label_text: String, seg: int) -> Button:
 	btn.focus_mode = Control.FOCUS_NONE
 	var st := StyleBoxFlat.new()
 	st.bg_color = seg_col.darkened(0.60)
-	st.border_color = seg_col.darkened(0.1)
+	st.border_color = seg_col.lerp(Color("#45444a"), 0.78)
 	st.set_border_width_all(1)
 	st.set_corner_radius_all(8)
 	st.content_margin_left = 8; st.content_margin_right = 8

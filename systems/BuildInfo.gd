@@ -52,7 +52,7 @@ static func _run_mode_label(core_loop_v2: bool) -> String:
 
 
 static func identity_label(core_loop_v2: bool = false) -> String:
-	var label := "v%s  ·  BUILD %s" % [GAME_VERSION, current_build_id()]
+	var label := "BUILD %s" % current_build_id()
 	var artifact_channel := _artifact_channel_label()
 	if not artifact_channel.is_empty():
 		label += "  ·  %s" % artifact_channel

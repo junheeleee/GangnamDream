@@ -46,6 +46,21 @@ func _run() -> void:
 	_expect(ThemeDB.fallback_font == UIStyle.font_regular,
 		"ThemeDB fallback stopped sharing UIStyle's locale-aware regular font.")
 
+	var option := OptionButton.new()
+	add_child(option)
+	option.add_item("日本語")
+	_expect(option.get_theme_font("font") == FontKit.ui_semibold(),
+		"OptionButton is using the engine typeface.")
+	_expect(option.get_popup().get_theme_font("font") == FontKit.ui_semibold(),
+		"Dropdown does not share the button's localized font role.")
+	for language in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
+		LocaleManager.language_changed.emit(language)
+		var sample: String = {"ko": "설정", "en": "Menu", "ja": "画面モード", "zh-CN": "显示模式", "zh-TW": "顯示模式"}[language]
+		var role := option.get_popup().get_theme_font("font")
+		var primary := role.get_rids()[0]
+		for rid in _shape_font_rids(sample, role, language):
+			_expect(rid == primary, "Unexpected menu glyph fallback: " + language)
+	option.queue_free()
 	LocaleManager.language = original_language
 	LocaleManager.language_changed.emit(original_language)
 	await get_tree().process_frame

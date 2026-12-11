@@ -30,7 +30,7 @@ READER_FUNCTIONS = {
         "_localized_slide": "641fb1af660cb01ea5f1589034329f3dbbd49bc43d4a79f6459bb0c038f2fb72",
         "_clean_body_for_surface": "37e850ef1dfe28ac9a22bc988ef7e7a7a108c04743f3af279d92a8653b3903ab",
         "_ready": "35f06d88fc2a89e0ea52d96e19c8bdb815b07257d5ca2e6001457bdab844fdbe",
-        "_build_ui": "fcb76cf117c5bc7a59fd127d4dfe22fc9a9bd4b0f2b63c286b572678bcb0121b",
+        "_build_ui": "66dcc9e702d758cecce088fd657740366a045bb5baac2a4d31e9c4ce03eb87d3",
         "_show_slide": "a82e972f416360c8cb115d6c4f6dd2f44acb8b2f28cc85a6e01d11f3e1839195",
         "_on_next": "2f89695449028bf18625b42e9afab2ad08d53bd4a439e67eb08f73a2230e31cd",
     },

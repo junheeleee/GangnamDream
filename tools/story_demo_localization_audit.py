@@ -61,7 +61,7 @@ STORY_MODE_PATH = ROOT / "scenes/StoryMode.gd"
 EXPECTED_EVENT_LEAVES = 102
 EXPECTED_CONTROLLER_UI_KEYS = 37
 EXPECTED_STORY_UI_KEYS = 84
-EXPECTED_TARGET_UI_KEYS = 123
+EXPECTED_TARGET_UI_KEYS = 126
 HANGUL = re.compile(r"[\u1100-\u11ff\u3130-\u318f\uac00-\ud7a3]")
 ASCII_WORD = re.compile(r"[A-Za-z]{3,}")
 CHINESE_EXACT_NAMES = {
@@ -261,6 +261,17 @@ def ui_pairs() -> tuple[dict[str, Pair], list[str], dict[str, int]]:
                                   json.loads(parts[offset + 1])))
     if len(guide) != 6:
         errors.append("three guide pages must expose six text pairs")
+    # The opening Baccarat card contains two literal controls; the following
+    # multi-paragraph rules retain their separate localization ownership.
+    baccarat = re.search(r'^\t\t"baccarat":(.*?)(?=^\t\t")', tutorial, re.M | re.S)
+    intro = next(_call_bodies(baccarat.group(1), "_localized_slide("), "") if baccarat else ""
+    parts = _call_args(intro)
+    if len(parts) == 5:
+        for field, offset in (("title", 1), ("body", 3)):
+            guide.append(Pair(f"baccarat[0].{field}", json.loads(parts[offset]),
+                              json.loads(parts[offset + 1])))
+    else:
+        errors.append("first Baccarat action must expose its localized title and instruction")
     merged: dict[str, Pair] = {}
     for pair in controller + story + preferences + guide:
         previous = merged.get(pair.korean)

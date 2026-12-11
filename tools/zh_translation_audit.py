@@ -41,7 +41,7 @@ from ja_translation_pipeline import (  # noqa: E402
 
 
 LANGUAGES = ("zh-CN", "zh-TW")
-EXPECTED_STORY_DEMO_EXCLUSIVE_UI_KEYS = 31
+EXPECTED_STORY_DEMO_EXCLUSIVE_UI_KEYS = 33
 STORY_GUIDE_UI_SHA256 = "013be1443db0a2b7d8d66d5f2692a85647e6642d369a6ff17166f740ace12696"
 CURRENT_STORY_DEMO_BASE_UI_KEYS = 23
 CURRENT_STORY_DEMO_BASE_UI_SHA256 = (
@@ -146,6 +146,8 @@ STORY_DEMO_BASE_SUCCESSOR_ROW_SHA256 = (
      "626e0242fc126fb673342a2d1c306b8cdb5ce8fb72b549524599355e998b6eb0"),
 )
 APPROVED_STORY_DEMO_UI_ADDITIONS = {
+    "첫 베팅": ("Your first bet", False),
+    "칩 금액과 베팅할 쪽을 고르고 딜을 누르세요.": ("Choose a chip amount and a side, then deal.", False),
     "순자산 %s · 목표 30억 원까지 %s 남음": (
         "Net worth %s · %s to the 3 billion won goal", True,
     ),

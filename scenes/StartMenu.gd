@@ -54,7 +54,7 @@ var _splash_active: bool = true
 var _title_hint: Label
 var _splash_prompt: Label
 var _archive_hint: Label
-var _splash_prompt_tween: Tween = null
+var _title_commands: VBoxContainer
 
 # ── 내부 시작 기본값 ─────────────────────────────────────────────
 # 시작 화면에서는 선택 UI를 노출하지 않는다. 플레이어의 성향은 런 중 선택으로 갈린다.
@@ -204,7 +204,11 @@ func _ready():
 		"release_v2_entry_count", release_v2_entry_count(playtest_build))
 	BuildInfoScript.apply_window_title(get_window(), false, not LocaleManager.is_korean())
 	_build_ui()
-	_build_splash()
+	if get_tree().has_meta("title_entered"):
+		_splash_active = false
+		set_meta("launch_required_input_gates", 0)
+	else:
+		_build_splash()
 	BGMPlayer.enter_ambient_bed(0)
 	BGMPlayer.set_ambience("rain")
 	SceneTransition.fade_in()
@@ -238,9 +242,6 @@ func _format_start_money(amount: float) -> String:
 	return "KRW %.0f" % amount
 
 func _rebuild_language_ui(show_splash: bool = false, reopen_settings: bool = false) -> void:
-	if _splash_prompt_tween and _splash_prompt_tween.is_running():
-		_splash_prompt_tween.kill()
-	_splash_prompt_tween = null
 	_settings_overlay = null
 	_load_overlay = null
 	_archive_overlay = null
@@ -265,52 +266,25 @@ func _rebuild_language_ui(show_splash: bool = false, reopen_settings: bool = fal
 			_open_settings_popup(true)
 
 func _build_splash():
+	# The painting and wordmark already belong to the live menu. The first
+	# press reveals the commands in place, without activating the focused one.
 	_splash_layer = Control.new()
 	_splash_layer.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_splash_layer.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(_splash_layer)
-	_build_title_backdrop(_splash_layer, true)
-
-	var margin := MarginContainer.new()
-	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
-	margin.add_theme_constant_override("margin_left", 58)
-	margin.add_theme_constant_override("margin_right", 58)
-	margin.add_theme_constant_override("margin_top", 56)
-	margin.add_theme_constant_override("margin_bottom", 60)
-	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_splash_layer.add_child(margin)
-
-	var column := VBoxContainer.new()
-	column.custom_minimum_size = Vector2(410, 0)
-	column.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	column.add_theme_constant_override("separation", 8)
-	margin.add_child(column)
-
-	var upper_spacer := Control.new()
-	upper_spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	column.add_child(upper_spacer)
-
-	column.add_child(_title_wordmark(74))
-
-	var rule := HSeparator.new()
-	rule.custom_minimum_size = Vector2(320, 1)
-	rule.add_theme_color_override("color", Color("#d8dee8", 0.34))
-	column.add_child(rule)
-
-	var press_lbl := Label.new()
-	_splash_prompt = press_lbl
+	_title_commands.modulate.a = 0.0
+	_title_hint.modulate.a = 0.0
+	_splash_prompt = Label.new()
+	_splash_prompt.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+	_splash_prompt.offset_left = 56
+	_splash_prompt.offset_top = -78
+	_splash_prompt.offset_bottom = -46
+	_splash_prompt.add_theme_font_size_override("font_size", 18)
+	_splash_prompt.add_theme_color_override("font_color", Color("#d8dee8"))
+	_splash_layer.add_child(_splash_prompt)
 	_refresh_input_hints()
-	press_lbl.add_theme_font_size_override("font_size", 15)
-	press_lbl.add_theme_color_override("font_color", Color("#d8dee8"))
-	press_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-	column.add_child(press_lbl)
 
-	_splash_prompt_tween = create_tween()
-	_splash_prompt_tween.set_loops()
-	_splash_prompt_tween.tween_property(press_lbl, "modulate:a", 0.12, 0.75)
-	_splash_prompt_tween.tween_property(press_lbl, "modulate:a", 1.0, 0.75)
-
-func _build_title_backdrop(parent: Control, splash: bool = false) -> void:
+func _build_title_backdrop(parent: Control) -> void:
 	var base := ColorRect.new()
 	base.color = Color("#08090c")
 	base.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -322,8 +296,8 @@ func _build_title_backdrop(parent: Control, splash: bool = false) -> void:
 	# layered portrait cards and gives every Steam crop the same visual identity.
 	var key_art := _title_texture(TITLE_KEY_ART)
 	key_art.set_anchors_preset(Control.PRESET_FULL_RECT)
-	key_art.modulate = Color(1, 1, 1, 0.88 if splash else 0.94)
-	_apply_title_grade(key_art, 0.18, 0.84 if splash else 0.91, 0.08, 3.0)
+	key_art.modulate = Color(1, 1, 1, 0.94)
+	_apply_title_grade(key_art, 0.18, 0.91, 0.08, 3.0)
 	parent.add_child(key_art)
 
 	var atmosphere: LivingSceneLayer = LivingSceneLayerScript.new()
@@ -332,7 +306,7 @@ func _build_title_backdrop(parent: Control, splash: bool = false) -> void:
 	atmosphere.configure(
 		{
 			"id": "start_menu_title",
-			"living_scene": {"effect": "city_light", "intensity": 0.09 if splash else 0.06},
+			"living_scene": {"effect": "city_light", "intensity": 0.06},
 		},
 		"gangnam_night_street",
 		"",
@@ -481,13 +455,14 @@ func _dismiss_splash():
 	_splash_active = false
 	set_meta("launch_required_input_gates", 0)
 	set_meta("launch_gate_dismissed", true)
-	if _splash_prompt_tween and _splash_prompt_tween.is_running():
-		_splash_prompt_tween.kill()
-	_splash_prompt_tween = null
-	AudioManager.play("ink_confirm", -7.0)
-	var tween = create_tween()
-	tween.tween_property(_splash_layer, "modulate:a", 0.0, 0.25)
-	tween.tween_callback(_splash_layer.queue_free)
+	if is_instance_valid(_splash_layer):
+		_splash_layer.hide()
+		_splash_layer.queue_free()
+		_splash_layer = null
+		AudioManager.play("ink_confirm", -7.0)
+	_title_commands.modulate.a = 1.0
+	_title_hint.modulate.a = 1.0
+	get_tree().set_meta("title_entered", true)
 
 func _build_ui():
 	var playtest_build := BuildFlavorScript.is_core_loop_v2_playtest_build()
@@ -560,6 +535,7 @@ func _build_ui():
 		column.add_child(handoff_note)
 
 	var menu := VBoxContainer.new()
+	_title_commands = menu
 	menu.custom_minimum_size = Vector2(360, 0)
 	menu.add_theme_constant_override("separation", 5)
 	column.add_child(menu)
@@ -658,7 +634,7 @@ func _build_ui():
 	var hint := Label.new()
 	_title_hint = hint
 	_refresh_input_hints()
-	hint.add_theme_font_size_override("font_size", 13)
+	hint.add_theme_font_size_override("font_size", 17)
 	hint.add_theme_color_override("font_color", Color("#a4adb9"))
 	hint.custom_minimum_size = Vector2(0, 18)
 	column.add_child(hint)
@@ -1313,6 +1289,18 @@ func _archive_cg_card(cg_id: String, catalog_index: int) -> Button:
 	if path != "" and ImageRegistry.has_texture(path):
 		var preview := TextureRect.new()
 		preview.texture = ImageRegistry.load_texture(path)
+		# These two rooms read alike at card size. Frame the chart and handset
+		# or the documents on the desk; opening the card retains the entire CG.
+		var region := Rect2()
+		match cg_id:
+			"cg_ending_crypto_ghost": region = Rect2(0.24, 0.35, 0.56, 0.65)
+			"cg_ending_bankruptcy": region = Rect2(0.23, 0.52, 0.60, 0.48)
+		if region.has_area():
+			var crop := AtlasTexture.new()
+			crop.atlas = preview.texture
+			var pixels := crop.atlas.get_size()
+			crop.region = Rect2(region.position * pixels, region.size * pixels)
+			preview.texture = crop
 		preview.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 		preview.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -2062,6 +2050,7 @@ func _show_content_warning():
 	if has_node("ContentNotice"):
 		return
 	var origin := get_viewport().gui_get_focus_owner()
+	var origin_id := origin.get_instance_id() if is_instance_valid(origin) else 0
 	var notice := preload("res://scenes/ui/OpeningContentNotice.gd").new()
 	notice.accepted.connect(func():
 		MetaProgression.data["content_warning_seen"] = true
@@ -2071,8 +2060,9 @@ func _show_content_warning():
 	notice.dismissed.connect(func():
 		notice.queue_free()
 		BGMPlayer.set_ambience("rain")
-		if is_instance_valid(origin):
-			origin.call_deferred("grab_focus"))
+		var target := instance_from_id(origin_id) as Control if origin_id else null
+		if is_instance_valid(target) and target.is_visible_in_tree():
+			target.call_deferred("grab_focus"))
 	add_child(notice)
 
 func _do_start_run():
@@ -3066,15 +3056,16 @@ func _build_display_settings_menu(parent: Control) -> void:
 	motion_row.add_child(motion_copy)
 	var motion_label := Label.new()
 	motion_label.text = _tr("동작 감소", "Reduce Motion")
-	motion_label.add_theme_font_size_override("font_size", 13)
+	motion_label.add_theme_font_size_override("font_size", 17)
 	motion_label.add_theme_color_override("font_color", Color("#8892a4"))
 	motion_copy.add_child(motion_label)
 	var motion_hint := Label.new()
 	motion_hint.text = _tr(
 		"카메라·초상·날씨 움직임을 최소화합니다.",
 		"Minimizes camera, portrait, and weather movement.")
-	motion_hint.add_theme_font_size_override("font_size", 13)
+	motion_hint.add_theme_font_size_override("font_size", 17)
 	motion_hint.add_theme_color_override("font_color", Color(UIStyle.C_TEXT_SECONDARY))
+	motion_hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	motion_copy.add_child(motion_hint)
 	var motion_toggle := CheckButton.new()
 	motion_toggle.custom_minimum_size = Vector2(54, 40)

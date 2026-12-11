@@ -6996,10 +6996,13 @@ func _build_toast_layer():
 	_toast_container.offset_bottom = -60
 	add_child(_toast_container)
 
-func _show_toast(message: String, color: Color = Color("#8892a4")):
+func _show_toast(message: String, color: Color = Color(UIStyle.C_TEXT_PRIMARY)):
+	_show_notice(message, color, &"info")
+
+func _show_notice(message: String, color: Color, severity: StringName):
 	var toast = load("res://ui_components/NotificationToast.gd").new()
 	_toast_container.add_child(toast)
-	toast.show_message(_clean_surface_message(message), color)
+	toast.show_message(_clean_surface_message(message), color, severity)
 
 func _clean_surface_message(message: String) -> String:
 	var out := str(message)
@@ -21275,12 +21278,12 @@ func _build_investment_asset_card(row: Dictionary) -> Control:
 
 func _on_save_pressed():
 	if not SaveManager.save_game(1):
-		_show_toast(_tr(
+		_show_notice(_tr(
 			"저장에 실패했습니다. 다시 시도해 주세요.",
-			"Save failed. Please try again."), Color("#ff7070"))
+			"Save failed. Please try again."), Color(UIStyle.C_TEXT_PRIMARY), &"danger")
 		return
 	GameState.add_log(_tr("게임 저장 완료", "Game saved"), "system")
-	_show_toast(_tr("저장 완료", "Saved"), Color("#00c896"))
+	_show_toast(_tr("저장 완료", "Saved"))
 
 func _on_job_selected(job_id):
 	var selected_job: Dictionary = {}
@@ -21289,7 +21292,7 @@ func _on_job_selected(job_id):
 			selected_job = row
 			break
 	if selected_job.is_empty() or not _job_can_apply(selected_job):
-		_show_toast(_tr("지원 조건을 다시 확인하세요", "Check the application requirements"), Color("#ff7070"))
+		_show_notice(_tr("지원 조건을 다시 확인하세요", "Check the application requirements"), Color(UIStyle.C_TEXT_PRIMARY), &"warning")
 		return
 	var had_resume = GameState.flags.get("resume_polished", false)
 	var had_interview = GameState.flags.get("interview_practiced", false)
@@ -21814,12 +21817,12 @@ func _focus_first_system_save_control() -> void:
 
 func _save_to_slot(slot: int):
 	if not SaveManager.save_game(slot):
-		_show_toast(_tr(
+		_show_notice(_tr(
 			"저장에 실패했습니다. 다시 시도해 주세요.",
-			"Save failed. Please try again."), Color("#ff7070"))
+			"Save failed. Please try again."), Color(UIStyle.C_TEXT_PRIMARY), &"danger")
 		return
 	_close_modal()
-	_show_toast(_tr("슬롯 %d에 저장했습니다", "Saved to slot %d") % slot, Color("#c9a227"))
+	_show_toast(_tr("슬롯 %d에 저장했습니다", "Saved to slot %d") % slot)
 
 func _load_from_slot(slot: int):
 	if SaveManager.load_game(slot):
@@ -22653,7 +22656,7 @@ func _ending_build_credits_page() -> void:
 		"JUNPAC GAMES",
 		_tr("Godot Engine으로 제작", "MADE WITH GODOT ENGINE"),
 	]:
-		var credit := _label(str(line), 13 if str(line) != "JUNPAC GAMES" else 20, "#aab3bf")
+		var credit := _label(str(line), 17 if str(line) != "JUNPAC GAMES" else 20, "#aab3bf")
 		credit.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		page.add_child(credit)
 	var thanks_line := _tr("그리고 지금, 이 화면의 불빛 앞에 있는 당신에게.", "And to you, here in the light of this screen.")
@@ -24685,12 +24688,21 @@ func _check_addiction_warnings():
 
 
 func _show_addiction_warning_popup():
+	var origin := get_viewport().gui_get_focus_owner()
+	var origin_id := origin.get_instance_id() if is_instance_valid(origin) else 0
 	_open_modal(_tr("경고", "Warning"))
 	modal_body.add_child(_wrap_label(
-		_tr("당신은 지금 문제가 생기고 있습니다.\n\n도박 의존도가 위험 수위에 달했습니다. 매달 정신력이 추가로 감소하고, 상태가 악화되면 되돌리기 어렵습니다.\n\n지금 멈출 수 있습니다.", "Something is going wrong right now.\n\nYour gambling dependence has reached a dangerous level. Your Mental drops further each month, and once it worsens it's hard to reverse.\n\nYou can stop now."), 14, "#ff6b6b"))
+		_tr("당신은 지금 문제가 생기고 있습니다.\n\n도박 의존도가 위험 수위에 달했습니다. 매달 정신력이 추가로 감소하고, 상태가 악화되면 되돌리기 어렵습니다.\n\n지금 멈출 수 있습니다.", "Something is going wrong right now.\n\nYour gambling dependence has reached a dangerous level. Your Mental drops further each month, and once it worsens it's hard to reverse.\n\nYou can stop now."), 17, UIStyle.C_TEXT_PRIMARY))
 	var ok_btn = _button(_tr("확인했습니다", "I Understand"), "#7a1a1a")
-	ok_btn.pressed.connect(_close_modal)
+	ok_btn.pressed.connect(func():
+		_close_modal()
+		var previous := instance_from_id(origin_id) as Control if origin_id else null
+		if is_instance_valid(previous) and previous.is_visible_in_tree() and not modal_layer.visible:
+			previous.grab_focus())
 	modal_body.add_child(ok_btn)
+	for direction in ["focus_neighbor_left", "focus_neighbor_right", "focus_neighbor_top", "focus_neighbor_bottom", "focus_next", "focus_previous"]:
+		ok_btn.set(direction, NodePath("."))
+	ok_btn.grab_focus()
 
 
 ## A-6: 현재 상태 기반 월말 서사 1줄

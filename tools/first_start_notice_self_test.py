@@ -13,9 +13,10 @@ import ja_translation_pipeline as pipeline
 ROOT = Path(__file__).resolve().parents[1]
 START = "scenes/StartMenu.gd"
 DELIVERY = "scenes/ArubaGame.gd"
-NOTICE_KO = "이 게임에는 다음과 같은 내용이 포함됩니다:\n\n• 재정적 어려움과 부채\n• 가족·사회적 압박과 비교\n• 직장 스트레스와 번아웃\n• 정신건강 관련 묘사\n\n강남드림은 현실적인 삶을 다룹니다. 어려운 상황들은 이야기의 일부이며, 권장하는 내용이 아닙니다."
-NOTICE_EN = "This game contains depictions of:\n\n• Financial hardship and debt\n• Family pressure and social comparison\n• Workplace stress and burnout\n• Mental health struggles\n\nGangnam Dream is a realistic portrayal of life. Difficult situations are part of the story — not endorsements."
-NOTICE = (START, "_show_content_warning", "legacy", NOTICE_KO, NOTICE_EN, "")
+NOTICE_PATH = "scenes/ui/OpeningContentNotice.gd"
+NOTICE_KO = "이 이야기에는 빚, 가족의 죽음, 도박과 정신적 고통에 관한 묘사가 있습니다."
+NOTICE_EN = "This story depicts debt, the death of a parent, gambling, and mental distress."
+NOTICE = (NOTICE_PATH, "_ready", "legacy", NOTICE_KO, NOTICE_EN, "")
 HEADER_PAIRS = (("비 오는 저녁 배달", "Rainy Evening Delivery"),
                 ("배달 루트 설정", "Delivery Route Planning"))
 
@@ -25,20 +26,18 @@ def selector(call):
 
 
 def notice_errors(calls, source):
-    owned = [c for c in calls if c.korean.startswith("이 게임에는")
-             or c.english.startswith("This game contains")]
+    owned = [c for c in calls if c.korean.startswith("이 이야기에는")
+             or c.english.startswith("This story depicts")]
     errors = []
     if Counter(map(selector, owned)) != Counter((NOTICE,)):
         errors.append("notice owner, API, context or full bilingual body differs")
-    if any(c.korean.count("\n") != 7 or c.english.count("\n") != 7 for c in owned):
-        errors.append("notice paragraph layout differs")
     request = pipeline._normalize_gd_expression(pipeline._gd_function_source(source, "_request_new_run"))
     gate = 'ifnotMetaProgression.data.get("content_warning_seen",false):_show_content_warning()return_do_start_run()'
     if gate not in request or request.count("_do_start_run()") != 1:
         errors.append("unseen notice must precede starting the run")
     warning = pipeline._normalize_gd_expression(pipeline._gd_function_source(source, "_show_content_warning"))
-    accepted = ('ok_btn.pressed.connect(func():MetaProgression.data["content_warning_seen"]=true'
-                'MetaProgression.save_meta()overlay.queue_free()_do_start_run())')
+    accepted = ('notice.accepted.connect(func():MetaProgression.data["content_warning_seen"]=true'
+                'MetaProgression.save_meta()notice.queue_free()_do_start_run())')
     if accepted not in warning or warning.count("_do_start_run()") != 1:
         errors.append("acceptance must persist the notice and start the run")
     return errors
@@ -69,18 +68,19 @@ def notice_self_test():
             failures.append(label)
 
     source = (ROOT / START).read_text(encoding="utf-8")
-    calls, errors = pipeline.parse_ui_calls(START, source)
+    notice_source = (ROOT / NOTICE_PATH).read_text(encoding="utf-8")
+    calls, errors = pipeline.parse_ui_calls(NOTICE_PATH, notice_source)
     inventory = pipeline.collect_ui_inventory()
     check(not errors and not inventory.errors, "current source/collector is clean")
-    check(Counter(map(selector, calls)) == Counter(map(selector, (c for c in inventory.calls if c.path == START))),
-          "direct collector retains actual StartMenu calls")
+    check(Counter(map(selector, calls)) == Counter(map(selector, (c for c in inventory.calls if c.path == NOTICE_PATH))),
+          "direct collector retains actual notice calls")
     check(not notice_errors(calls, source), "notice text and first-start delivery")
     index = next(i for i, c in enumerate(calls) if selector(c) == NOTICE)
     for field, value in (
         ("path", "scenes/MainGame.gd"), ("function", "_request_new_run"),
         ("api", "format"), ("context_id", "unexpected.notice"),
         ("korean", NOTICE_KO + " "), ("english", NOTICE_EN + " "),
-        ("korean", NOTICE_KO.replace("\n", " ")),
+        ("korean", NOTICE_KO.replace("도박과 ", "")),
     ):
         changed = list(calls)
         changed[index] = replace(changed[index], **{field: value})

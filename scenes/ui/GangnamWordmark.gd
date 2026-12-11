@@ -1,7 +1,7 @@
 class_name GangnamWordmark
 extends VBoxContainer
 
-var _title_color := Color("#edf0f3")
+var _title_color := Color("#ecdbb6")
 var _detail_color := Color("#8e98a4")
 
 
@@ -46,7 +46,7 @@ func _make_letter_row(text: String, font_size: int, row_index: int) -> HBoxConta
 		glyph.add_theme_constant_override("shadow_offset_y", 2)
 		glyph.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		if row_index == 1 and index == text.length() - 1:
-			glyph.add_theme_color_override("font_color", Color("#d7dce2"))
+			glyph.add_theme_color_override("font_color", Color("#dac295"))
 		row.add_child(glyph)
 	return row
 
@@ -55,7 +55,7 @@ func _make_window_rule(font_size: int) -> HBoxContainer:
 	var rule := HBoxContainer.new()
 	rule.add_theme_constant_override("separation", 6)
 	rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	rule.add_child(_segment(maxi(20, font_size / 2), 2, Color("#aeb6c0")))
+	rule.add_child(_segment(maxi(20, font_size / 2), 2, Color("#b49a70")))
 	rule.add_child(_segment(5, 2, Color("#535d69")))
 	rule.add_child(_segment(maxi(42, font_size), 2, Color("#697480")))
 	return rule

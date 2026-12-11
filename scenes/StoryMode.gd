@@ -2141,7 +2141,7 @@ func _create_dialogue_log_popup() -> void:
 		"↑↓ Scroll · [%s] Close") % ControllerHints.east()
 	hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hint.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_register_story_font(hint, "font_size", 13)
+	_register_story_font(hint, "font_size", 17)
 	hint.add_theme_color_override("font_color", palette["dim"])
 	if _font:
 		hint.add_theme_font_override("font", _font)

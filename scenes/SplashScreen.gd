@@ -1,11 +1,9 @@
 extends Control
 
-const GangnamWordmarkScript := preload("res://scenes/ui/GangnamWordmark.gd")
-const LivingSceneLayerScript := preload("res://scenes/ui/LivingSceneLayer.gd")
 const BuildInfoScript := preload("res://systems/BuildInfo.gd")
 
 const NEXT_SCENE := "res://scenes/StartMenu.tscn"
-const BRAND_SEQUENCE_SECONDS := 3.1
+const BRAND_SEQUENCE_SECONDS := 1.43
 const LAUNCH_REQUIRED_INPUT_GATES := 0
 const JUNPAC_LOGO_PATH := "res://assets/logos/junpac_games_logo_v2.png"
 const JUNPAC_LOGO_REGION := Rect2(132.0, 300.0, 760.0, 360.0)
@@ -16,21 +14,14 @@ var _language_gate: Control = null
 var _language_gate_active: bool = false
 var _language_choice_locked: bool = false
 var _language_buttons: Dictionary = {}
-var _community_language_selector: OptionButton = null
 var _force_language_gate_for_qa: bool = false
 var _qa_disable_auto_transition: bool = false
 var _qa_disable_auto_advance: bool = false
 var _sequence_generation: int = 0
 var _transition_request_count: int = 0
 
-var _bg_img:     TextureRect
 var _publisher_backdrop: ColorRect
 var _publisher_logo: Control
-var _wordmark: VBoxContainer
-var _tagline_lbl: Label
-var _context_lbl: Label
-var _press_lbl:  Label
-var _living_scene: LivingSceneLayer
 
 var _font: Font
 var _font_bold: Font
@@ -70,7 +61,6 @@ func _build_language_gate(saved_language: String = "") -> void:
 	_language_gate_active = true
 	_language_choice_locked = false
 	_language_buttons.clear()
-	_community_language_selector = null
 
 	_language_gate = Control.new()
 	_language_gate.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -83,21 +73,6 @@ func _build_language_gate(saved_language: String = "") -> void:
 	black.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_language_gate.add_child(black)
 
-	var keyart := TextureRect.new()
-	keyart.set_anchors_preset(Control.PRESET_FULL_RECT)
-	keyart.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	keyart.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	keyart.modulate = Color(0.34, 0.36, 0.40, 0.14)
-	keyart.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	keyart.texture = load("res://assets/keyart/gangnam_dream_keyart_cast_v1.png")
-	_language_gate.add_child(keyart)
-
-	var shade := ColorRect.new()
-	shade.set_anchors_preset(Control.PRESET_FULL_RECT)
-	shade.color = Color(0.0, 0.0, 0.0, 0.58)
-	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_language_gate.add_child(shade)
-
 	var center := CenterContainer.new()
 	center.set_anchors_preset(Control.PRESET_FULL_RECT)
 	center.offset_left = 32
@@ -108,7 +83,7 @@ func _build_language_gate(saved_language: String = "") -> void:
 
 	var panel := PanelContainer.new()
 	var community_languages := LocaleManager.get_selectable_languages().filter(
-		func(code: String): return code not in ["ko", "en"])
+		func(code: String): return code in ["ja", "zh-CN", "zh-TW"])
 	panel.custom_minimum_size = Vector2(670, 420 if not community_languages.is_empty() else 330)
 	var panel_style := StyleBoxFlat.new()
 	panel_style.bg_color = Color("#0a0c11", 0.96)
@@ -177,26 +152,30 @@ func _build_language_gate(saved_language: String = "") -> void:
 		community_row.alignment = BoxContainer.ALIGNMENT_CENTER
 		community_row.add_theme_constant_override("separation", 10)
 		content.add_child(community_row)
-		var community_label := Label.new()
-		community_label.text = "COMMUNITY"
-		community_label.add_theme_font_size_override("font_size", 11)
-		community_label.add_theme_color_override("font_color", Color("#7c8795"))
-		_apply_font(community_label, true)
-		community_row.add_child(community_label)
-		_community_language_selector = OptionButton.new()
-		_community_language_selector.custom_minimum_size = Vector2(230, 42)
-		for code in community_languages:
-			var index := _community_language_selector.item_count
-			_community_language_selector.add_item(LocaleManager.get_language_display_name(code))
-			_community_language_selector.set_item_metadata(index, code)
-			if code == saved_language:
-				_community_language_selector.select(index)
-		community_row.add_child(_community_language_selector)
-		var use_button := Button.new()
-		use_button.text = "USE"
-		use_button.custom_minimum_size = Vector2(82, 42)
-		use_button.pressed.connect(_select_community_language)
-		community_row.add_child(use_button)
+		for code: String in community_languages:
+			var language_button := _language_choice_button(LocaleManager.get_language_display_name(code), code)
+			language_button.custom_minimum_size = Vector2(166, 62)
+			match code:
+				"ja": language_button.text = "日本語 — AI支援翻訳"
+				"zh-CN": language_button.text = "简体中文 — AI 辅助翻译"
+				"zh-TW": language_button.text = "繁體中文 — AI 輔助翻譯"
+			language_button.add_theme_font_override("font", FontKit.language_name_font(code))
+			language_button.pressed.connect(_select_language.bind(code))
+			community_row.add_child(language_button)
+			_language_buttons[code] = language_button
+
+	var extra_languages := LocaleManager.get_selectable_languages().filter(
+		func(code: String): return code not in ["ko", "en", "ja", "zh-CN", "zh-TW"])
+	if not extra_languages.is_empty():
+		var packs := MenuButton.new()
+		packs.text = "＋  언어 팩 / Language packs"
+		# Native names let the player find a pack before the UI language is set.
+		for code: String in extra_languages:
+			packs.get_popup().add_item(LocaleManager.get_language_display_name(code))
+			_language_buttons[code] = packs
+		packs.get_popup().id_pressed.connect(func(id: int): _select_language(extra_languages[id]))
+		packs.focus_mode = Control.FOCUS_ALL
+		content.add_child(packs)
 
 	var note := Label.new()
 	note.text = "설정에서 언제든 변경할 수 있습니다.  /  You can change this later in Settings."
@@ -244,14 +223,6 @@ func _focus_language_button(lang: String) -> void:
 	var button: Button = _language_buttons.get(lang) as Button
 	if button != null and is_instance_valid(button):
 		button.grab_focus()
-	elif is_instance_valid(_community_language_selector):
-		_community_language_selector.grab_focus()
-
-func _select_community_language() -> void:
-	if not is_instance_valid(_community_language_selector) or _community_language_selector.item_count == 0:
-		return
-	var index := _community_language_selector.selected
-	_select_language(str(_community_language_selector.get_item_metadata(index)))
 
 func _select_language(lang: String) -> void:
 	if _language_choice_locked or lang not in LocaleManager.get_selectable_languages():
@@ -285,44 +256,6 @@ func _build_ui():
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 
-	# 2. 키아트 배경 (시작 시 투명)
-	_bg_img = TextureRect.new()
-	_bg_img.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_bg_img.stretch_mode = TextureRect.STRETCH_SCALE
-	_bg_img.expand_mode  = TextureRect.EXPAND_IGNORE_SIZE
-	_bg_img.modulate     = Color(1, 1, 1, 0.0)
-	_bg_img.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_bg_img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	var keyart = load("res://assets/keyart/gangnam_dream_keyart_cast_v1.png")
-	if keyart:
-		_bg_img.texture = keyart
-	add_child(_bg_img)
-
-	_living_scene = LivingSceneLayerScript.new()
-	_living_scene.name = "LaunchAtmosphere"
-	add_child(_living_scene)
-	_living_scene.configure(
-		{
-			"id": "launch_title",
-			"living_scene": {"effect": "city_light", "intensity": 0.11},
-		},
-		"gangnam_night_street",
-		"",
-		{"channel": "memory", "portrait_role": "none"},
-		0.0,
-		false,
-		_reduced_motion())
-
-	# 3. The painting already owns its left safe area; this only keeps the
-	# publisher and wordmark readable without burying the cast.
-	var overlay = ColorRect.new()
-	overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
-	overlay.color        = Color(0.0, 0.0, 0.0, 0.30)
-	overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(overlay)
-
-	# 4. The approved navy JUNPAC wordmark owns a pure-white publisher card.
-	# This must sit above every dark title-grade layer so white stays white.
 	_publisher_backdrop = ColorRect.new()
 	_publisher_backdrop.name = "PublisherBackdrop"
 	_publisher_backdrop.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -338,56 +271,6 @@ func _build_ui():
 	add_child(publisher_center)
 	_publisher_logo = _build_junpac_logo()
 	publisher_center.add_child(_publisher_logo)
-
-	# 6. Shared poster lockup in the art's reserved left third.
-	var margin := MarginContainer.new()
-	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
-	margin.add_theme_constant_override("margin_left", 58)
-	margin.add_theme_constant_override("margin_right", 58)
-	margin.add_theme_constant_override("margin_top", 52)
-	margin.add_theme_constant_override("margin_bottom", 58)
-	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(margin)
-
-	var column := VBoxContainer.new()
-	column.custom_minimum_size = Vector2(410, 0)
-	column.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	column.add_theme_constant_override("separation", 10)
-	margin.add_child(column)
-
-	var upper_spacer := Control.new()
-	upper_spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	column.add_child(upper_spacer)
-
-	_wordmark = GangnamWordmarkScript.new(68,
-		"GANGNAM DREAM" if not LocaleManager.is_english() else "A KOREAN SOCIAL-REALITY DRAMA")
-	_wordmark.modulate = Color(1, 1, 1, 0.0)
-	column.add_child(_wordmark)
-
-	_tagline_lbl = Label.new()
-	_tagline_lbl.text = LocaleManager.ui("통장 50만원. 남은 시간 5년.", "KRW 500K. Five years left.")
-	_tagline_lbl.add_theme_font_size_override("font_size", 17)
-	_tagline_lbl.add_theme_color_override("font_color", Color("#aab2bc"))
-	_tagline_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-	_tagline_lbl.modulate = Color(1, 1, 1, 0.0)
-	_apply_font(_tagline_lbl, true)
-	column.add_child(_tagline_lbl)
-
-	_context_lbl = Label.new()
-	_context_lbl.text = LocaleManager.ui("서울, 2026. 정답도 보장도 없다.", "Seoul, 2026. No guarantees.")
-	_context_lbl.add_theme_font_size_override("font_size", 13)
-	_context_lbl.add_theme_color_override("font_color", Color("#687381"))
-	_context_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-	_context_lbl.modulate = Color(1, 1, 1, 0.0)
-	_apply_font(_context_lbl)
-	column.add_child(_context_lbl)
-
-	var lower_spacer := Control.new()
-	lower_spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	column.add_child(lower_spacer)
-
-	# The splash has no input prompt. StartMenu owns the launch flow's only gate.
-	# Do not allocate a detached Label here; an orphaned Control leaks its font RID.
 
 func _build_junpac_logo() -> Control:
 	var mark := TextureRect.new()
@@ -427,27 +310,6 @@ func _run_sequence():
 	if generation != _sequence_generation or _transitioning:
 		return
 
-	set_meta("launch_stage", "title")
-	_fade_in(_bg_img, 0.55, 0.68)
-
-	await get_tree().create_timer(0.18).timeout
-	if generation != _sequence_generation or _transitioning:
-		return
-	_fade_in(_wordmark, 0.45)
-
-	await get_tree().create_timer(0.30).timeout
-	if generation != _sequence_generation or _transitioning:
-		return
-	_fade_in(_tagline_lbl, 0.35)
-
-	await get_tree().create_timer(0.25).timeout
-	if generation != _sequence_generation or _transitioning:
-		return
-	_fade_in(_context_lbl, 0.35)
-
-	await get_tree().create_timer(0.65).timeout
-	if generation != _sequence_generation or _transitioning:
-		return
 	set_meta("launch_stage", "title_complete")
 	if _qa_disable_auto_advance:
 		return
@@ -475,10 +337,6 @@ func _go_to_start():
 	if _qa_disable_auto_advance:
 		return
 	SceneTransition.go(NEXT_SCENE)
-
-func _reduced_motion() -> bool:
-	return bool(SaveManager.get_setting(
-		"reduce_motion", SaveManager.get_setting("reduced_motion", false)))
 
 func _input(event):
 	if _transitioning:

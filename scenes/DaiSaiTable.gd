@@ -144,7 +144,9 @@ func _process(delta: float) -> void:
 	_roll_tick_elapsed += delta
 	if _roll_tick_elapsed >= ROLL_TICK:
 		_roll_tick_elapsed = 0.0
-		_dice = DAI_SAI.roll(_rng)
+		var tick_dice := DAI_SAI.roll(_rng)
+		if not bool(SaveManager.get_setting("reduce_motion", false)):
+			_dice = tick_dice
 		AudioManager.play_varied("dice_roll", -3.0, 0.86, 1.14)
 		if is_instance_valid(_dice_ctrl):
 			_dice_ctrl.queue_redraw()
@@ -754,13 +756,13 @@ func _apply_button_style(btn: Button, bg_hex: String, accent_hex: String, select
 	var base := Color.html(bg_hex)
 	var accent := Color.html(accent_hex)
 	var sb := StyleBoxFlat.new()
-	sb.bg_color = base.lightened(0.16) if selected else base
+	sb.bg_color = base.lightened(0.16) if selected else base.lerp(Color("#202029"), 0.32)
 	if pad_cursor:
 		sb.bg_color = sb.bg_color.lightened(0.08)
 		sb.border_color = Color("#f2c45f")
 		sb.set_border_width_all(3)
 	else:
-		sb.border_color = accent if selected else accent.darkened(0.25)
+		sb.border_color = accent if selected else accent.lerp(Color("#45444a"), 0.78)
 		sb.set_border_width_all(2 if selected else 1)
 	sb.set_corner_radius_all(7)
 	var hover := sb.duplicate()
@@ -991,8 +993,9 @@ func _draw_dice() -> void:
 	_dice_ctrl.draw_arc(Vector2.ZERO, 53.0, PI * 1.12, PI * 1.70, 32, Color(1.0, 1.0, 1.0, 0.20), 2.0)
 	_dice_ctrl.draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)
 
-	_draw_dice_cup(cup_center, _phase == Phase.ROLLING)
-	if _phase == Phase.ROLLING:
+	var animate_roll := _phase == Phase.ROLLING and not bool(SaveManager.get_setting("reduce_motion", false))
+	_draw_dice_cup(cup_center, animate_roll)
+	if animate_roll:
 		_draw_roll_motion(Vector2(x + total_w * 0.5, y + dice_size * 0.5), total_w)
 
 	for i in range(3):
@@ -1078,14 +1081,14 @@ func _flash_msg(text: String, color_hex: String) -> void:
 	_msg_lbl.add_theme_color_override("font_color", Color.html(color_hex))
 
 func _pulse_dice() -> void:
-	if not is_instance_valid(_dice_ctrl):
+	if not is_instance_valid(_dice_ctrl) or bool(SaveManager.get_setting("reduce_motion", false)):
 		return
 	var tw := create_tween()
 	tw.tween_property(_dice_ctrl, "scale", Vector2(1.06, 1.06), 0.12)
 	tw.tween_property(_dice_ctrl, "scale", Vector2.ONE, 0.16)
 
 func _shake_dice() -> void:
-	if not is_instance_valid(_dice_ctrl):
+	if not is_instance_valid(_dice_ctrl) or bool(SaveManager.get_setting("reduce_motion", false)):
 		return
 	var base := _dice_ctrl.position
 	var tw := create_tween()

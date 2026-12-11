@@ -62,6 +62,9 @@ var _reel_bottom_labels: Array = []
 var _reel_faces: Array = []
 var _reel_panels: Array   = []   # Array[PanelContainer] — 3개
 var _win_line_lbl: RichTextLabel
+var _flash_tween: Tween
+var _tray_tween: Tween
+var _reel_tweens: Array[Tween] = []
 var _win_flash: ColorRect
 var _spin_btn: Button
 var _stake_btns: Array    = []   # Array[Button]
@@ -135,6 +138,9 @@ func open() -> void:
 		_cabinet_overlay.queue_redraw()
 
 func _on_exit() -> void:
+	if _phase == Phase.SPINNING:
+		return
+	_clear_result_effects()
 	set_process(false)
 	visible = false
 	closed.emit()
@@ -203,8 +209,6 @@ func _pad_spin() -> bool:
 	return true
 
 func _pad_exit() -> bool:
-	if _phase == Phase.SPINNING:
-		return true
 	_on_exit()
 	return true
 
@@ -226,6 +230,7 @@ func _start_spin() -> void:
 		_flash_msg(_tr("잔액 부족!", "Insufficient balance"), "#e74c3c")
 		return
 
+	_clear_result_effects()
 	# 베팅 즉시 차감
 	GameState.add_money(-float(_active_stake))
 
@@ -259,7 +264,7 @@ func _process(delta: float) -> void:
 	_shuffle_acc  += delta
 
 	# 릴 심볼 스크롤 — SHUFFLE_EVERY마다 각 릴을 _ALL_SYMBOLS 순서대로 순환
-	if _shuffle_acc >= SHUFFLE_EVERY:
+	if _shuffle_acc >= SHUFFLE_EVERY and not _reduced_motion():
 		_shuffle_acc = 0.0
 		var sz: int = _ALL_SYMBOLS.size()
 		for i in range(3):
@@ -344,17 +349,17 @@ func _finish_spin() -> void:
 	if is_win:
 		if win_type.begins_with("777"):
 			_set_win_line(_tr("[color=#ff0][b]JACKPOT 200배[/b][/color]", "[color=#ff0][b]JACKPOT 200x[/b][/color]"))
-			_play_jackpot_celebration()
+			_play_reel_highlight(0.24)
 			_play_payout_tray(gain, multiplier)
 			AudioManager.play_casino_result(float(net_round), float(_active_stake), true)
 		elif multiplier >= 20.0:
 			_set_win_line("[color=#f0b429][b]%s[/b][/color]" % win_type)
-			_play_big_win_flash()
+			_play_reel_highlight(0.18)
 			_play_payout_tray(gain, multiplier)
 			AudioManager.play_casino_result(float(net_round), float(_active_stake), true)
 		else:
 			_set_win_line("[color=#f0b429]%s[/color]" % win_type)
-			_play_win_flash()
+			_play_reel_highlight(0.12)
 			_play_payout_tray(gain, multiplier)
 			AudioManager.play_casino_result(float(net_round), float(_active_stake))
 	else:
@@ -439,57 +444,32 @@ func _set_win_line(bbtext: String) -> void:
 		else:
 			_win_line_lbl.text = "[center]%s[/center]" % bbtext
 
-func _play_win_flash() -> void:
-	if not is_instance_valid(_win_flash):
-		return
-	_win_flash.color = Color(1.0, 0.85, 0.0, 0.3)
-	_win_flash.modulate.a = 0.0
-	_win_flash.visible = true
-	var tw := create_tween()
-	tw.tween_property(_win_flash, "modulate:a", 0.3, 0.18)
-	tw.tween_property(_win_flash, "modulate:a", 0.0, 0.28)
-	tw.tween_callback(func(): _win_flash.visible = false)
+func _clear_result_effects() -> void:
+	if _flash_tween:
+		_flash_tween.kill()
+	if is_instance_valid(_win_flash):
+		_win_flash.hide()
+	if _tray_tween:
+		_tray_tween.kill()
+	_payout_anim = 0.0
+	_payout_coin_count = 0
+	for tween in _reel_tweens:
+		tween.kill()
+	_reel_tweens.clear()
+	if not _reel_panels.is_empty():
+		(_reel_panels[0].get_parent() as Container).queue_sort()
 
-func _play_big_win_flash() -> void:
-	if not is_instance_valid(_win_flash):
+func _play_reel_highlight(strength: float) -> void:
+	if _reduced_motion():
 		return
-	_win_flash.color = Color(1.0, 0.7, 0.0, 0.5)
-	_win_flash.modulate.a = 0.0
-	_win_flash.visible = true
-	var tw := create_tween()
-	tw.tween_property(_win_flash, "modulate:a", 0.6, 0.12)
-	tw.tween_property(_win_flash, "modulate:a", 0.0, 0.2)
-	tw.tween_property(_win_flash, "modulate:a", 0.5, 0.12)
-	tw.tween_property(_win_flash, "modulate:a", 0.0, 0.25)
-	tw.tween_callback(func(): _win_flash.visible = false)
+	_win_flash.modulate.a = strength
+	_win_flash.show()
+	_flash_tween = create_tween()
+	_flash_tween.tween_property(_win_flash, "modulate:a", 0.0, 0.32)
+	_flash_tween.tween_callback(_win_flash.hide)
 
-func _play_jackpot_celebration() -> void:
-	if not is_instance_valid(_win_flash):
-		return
-	# 강렬한 금색 배경 — 0.5초 ON, 0.5초 OFF, 3회 반복
-	_win_flash.color = Color(1.0, 0.85, 0.0, 1.0)
-	_win_flash.modulate.a = 0.0
-	_win_flash.visible = true
-	var tw := create_tween()
-	for _i in range(3):
-		tw.tween_property(_win_flash, "modulate:a", 0.85, 0.5)
-		tw.tween_property(_win_flash, "modulate:a", 0.0,  0.5)
-	tw.tween_callback(func(): _win_flash.visible = false)
-	# 릴 패널 골드 테두리 강조
-	for raw_panel in _reel_panels:
-		var panel := raw_panel as PanelContainer
-		if is_instance_valid(panel):
-			var sty: StyleBoxFlat = panel.get_theme_stylebox("panel") as StyleBoxFlat
-			if sty:
-				sty.border_color = Color("#ffd700")
-				sty.border_width_left   = 4
-				sty.border_width_right  = 4
-				sty.border_width_top    = 4
-				sty.border_width_bottom = 4
-				get_tree().create_timer(3.5).timeout.connect(func():
-					if is_instance_valid(panel):
-						sty.border_color = COLOR_BORDER
-						sty.set_border_width_all(1))
+func _reduced_motion() -> bool:
+	return bool(SaveManager.get_setting("reduce_motion", SaveManager.get_setting("reduced_motion", false)))
 
 func _play_payout_tray(amount: int, multiplier: float) -> void:
 	if amount <= 0:
@@ -499,14 +479,14 @@ func _play_payout_tray(amount: int, multiplier: float) -> void:
 	_refresh_payout_tray_lbl()
 	if is_instance_valid(_cabinet_overlay):
 		_cabinet_overlay.queue_redraw()
-	var tw := create_tween()
-	tw.tween_method(_set_payout_anim, 0.0, 1.0, 0.58).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
-	tw.tween_interval(1.1)
-	tw.tween_method(_set_payout_anim, 1.0, 0.35, 0.42).set_trans(Tween.TRANS_SINE)
+	_tray_tween = create_tween().set_parallel(true)
 	for i in range(mini(_payout_coin_count, 8)):
-		get_tree().create_timer(0.08 + float(i) * 0.055).timeout.connect(func():
-			if is_instance_valid(self):
-				AudioManager.play("casino_coin", -5.0))
+		_tray_tween.tween_callback(func(): AudioManager.play("casino_coin", -5.0)).set_delay(0.08 + i * 0.055)
+	if _reduced_motion():
+		_set_payout_anim(1.0)
+		return
+	_tray_tween.tween_method(_set_payout_anim, 0.0, 1.0, 0.58).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_tray_tween.tween_method(_set_payout_anim, 1.0, 0.35, 0.42).set_delay(1.68).set_trans(Tween.TRANS_SINE)
 
 func _set_payout_anim(value: float) -> void:
 	_payout_anim = value
@@ -514,7 +494,7 @@ func _set_payout_anim(value: float) -> void:
 		_cabinet_overlay.queue_redraw()
 
 func _play_near_miss_shake() -> void:
-	if _reel_panels.is_empty():
+	if _reduced_motion() or _reel_panels.is_empty():
 		return
 	# 결과 영역(릴 패널들의 부모 행)을 ±4px 좌우로 6번 흔들기
 	# _reel_panels[0]의 부모 컨테이너(reel_row)를 직접 참조할 수 없으므로
@@ -525,6 +505,7 @@ func _play_near_miss_shake() -> void:
 			continue
 		var origin: Vector2 = panel.position
 		var tw: Tween = create_tween()
+		_reel_tweens.append(tw)
 		tw.set_trans(Tween.TRANS_SINE)
 		tw.set_ease(Tween.EASE_IN_OUT)
 		for _i in range(3):
@@ -542,8 +523,11 @@ func _bump_reel(index: int) -> void:
 	# the tactile beat instead of starting a stop pulse that is immediately replaced.
 	if index < _reel_panels.size() - 1:
 		AudioManager.play_haptic(&"physical_reel_stop")
+	if _reduced_motion():
+		return
 	var base: Vector2 = panel.position
 	var tw := create_tween()
+	_reel_tweens.append(tw)
 	tw.tween_property(panel, "position:y", base.y + 5.0, 0.045)
 	tw.tween_property(panel, "position:y", base.y - 2.0, 0.055)
 	tw.tween_property(panel, "position:y", base.y, 0.055)
@@ -581,7 +565,7 @@ func _draw_reel_face(face: Control) -> void:
 	var safe: int = 0
 	if reel_idx >= 0 and reel_idx < _reel_current_symbols.size():
 		safe = clampi(int(_reel_current_symbols[reel_idx]), 0, _SYMBOL_LABELS.size() - 1)
-	var spinning: bool = _phase == Phase.SPINNING and reel_idx < _reel_stopped.size() and not bool(_reel_stopped[reel_idx])
+	var spinning: bool = _phase == Phase.SPINNING and not _reduced_motion() and reel_idx < _reel_stopped.size() and not bool(_reel_stopped[reel_idx])
 	var tile_h: float = sz.y * 0.40
 	var strip_offset: float = 0.0
 	if spinning:
@@ -1045,13 +1029,10 @@ func _build_ui() -> void:
 	# 당첨 플래시 오버레이 (릴 위에 겹침)
 	_win_flash = ColorRect.new()
 	_win_flash.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_win_flash.color = Color(1.0, 0.85, 0.0, 0.3)
+	_win_flash.color = Color("#ffdc85")
 	_win_flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_win_flash.visible = false
-	# reel_row에 자식으로 추가하되 레이아웃 무시하도록 CanvasItem 방식 대신
-	# 부모를 inner로 해서 씬 위에 올림 — 단순하게 inner에 붙이고 reel_row 크기 추종
-	# 실용적으로는 full_rect로 전체 오버레이에 살짝 띄움
-	add_child(_win_flash)
+	_cabinet_overlay.add_child(_win_flash)
 
 	# ── 당첨 라인 ──────────────────────────────────────────────
 	_win_line_lbl = RichTextLabel.new()
@@ -1383,6 +1364,8 @@ func _refresh_history() -> void:
 
 # ── 베팅 선택 ─────────────────────────────────────────────────
 func _on_stake_select(s: int) -> void:
+	if _phase != Phase.IDLE:
+		return
 	_active_stake = s
 	AudioManager.play("casino_coin")
 	_refresh_ui()

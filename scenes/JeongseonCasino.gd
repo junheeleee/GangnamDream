@@ -226,8 +226,8 @@ func _apply_game_card_style(panel: PanelContainer, bg_hex: String, accent_hex: S
 		return
 	var ps := StyleBoxFlat.new()
 	ps.bg_color = Color.html(bg_hex).lightened(0.05) if selected else Color.html(bg_hex)
-	ps.border_color = COLOR_GOLD if selected else Color.html(accent_hex).lerp(Color("#64616a"), 0.55)
-	ps.set_border_width_all(4 if selected else 2)
+	ps.border_color = COLOR_GOLD if selected else Color.html(accent_hex).lerp(Color("#64616a"), 0.82)
+	ps.set_border_width_all(4 if selected else 1)
 	ps.corner_radius_top_left = 8
 	ps.corner_radius_top_right = 8
 	ps.corner_radius_bottom_left = 8

@@ -37,7 +37,7 @@ func _run() -> void:
 			push_error("FIRST_30_SECONDS_CHECK_FAIL " + failure)
 		get_tree().quit(1)
 		return
-	print("FIRST_30_SECONDS_CHECK_OK gates=1 beats=3 budget=17.1s logo=image audio=1 reduced_motion=1 pad=1 notices=ledger")
+	print("FIRST_30_SECONDS_CHECK_OK gates=1 beats=3 budget=15.43s logo=image audio=1 reduced_motion=1 pad=1 notices=ledger")
 	get_tree().quit(0)
 
 
@@ -77,9 +77,8 @@ func _check_splash() -> void:
 		"Launch title did not become interactive within the brand budget.")
 	_expect(int(splash.get_meta("publisher_sting_play_count", 0)) == 1,
 		"Publisher sting must play exactly once.")
-	var title_image := splash.get("_bg_img") as TextureRect
-	_expect(is_instance_valid(title_image) and title_image.modulate.a >= 0.62,
-		"Launch key art remains too dark after the title reveal.")
+	_expect(not _tree_uses_texture(splash, "gangnam_dream_keyart_cast_v1.png"),
+		"Publisher sequence repeats the live menu painting.")
 	splash.call("_go_to_start")
 	_expect(int(splash.get_meta("launch_transition_requests", 0)) == 1,
 		"Launch skip requested more than one scene transition.")
@@ -244,6 +243,7 @@ func _check_third_party_notices(menu: Control) -> void:
 
 
 func _check_pad_title_menu() -> void:
+	get_tree().remove_meta("title_entered")
 	ControllerHints.force_brand_for_qa(ControllerHints.Brand.PLAYSTATION)
 	LocaleManager.set_language("en")
 	var menu := MENU_SCENE.instantiate()

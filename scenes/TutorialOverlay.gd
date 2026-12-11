@@ -85,6 +85,10 @@ static func _get_slides(game_id: String) -> Array:
 	match game_id:
 		"baccarat":
 			return [_localized_slide(
+				"🃏", "첫 베팅", "Your first bet",
+				"칩 금액과 베팅할 쪽을 고르고 딜을 누르세요.",
+				"Choose a chip amount and a side, then deal."),
+				_localized_slide(
 				"🃏",
 				"바카라 — 기본 규칙",
 				"Baccarat — Basic Rules",
@@ -823,7 +827,7 @@ func _build_ui() -> void:
 
 	_page_lbl = Label.new()
 	_page_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_page_lbl.add_theme_font_size_override("font_size", 13)
+	_page_lbl.add_theme_font_size_override("font_size", 17)
 	_page_lbl.add_theme_color_override("font_color", Color("#7d8794"))
 	_f(_page_lbl)
 	bottom_row.add_child(_page_lbl)

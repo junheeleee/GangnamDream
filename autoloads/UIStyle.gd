@@ -193,6 +193,17 @@ func _load_fonts():
 		ThemeDB.fallback_font      = font_regular
 		ThemeDB.fallback_font_size = 15
 
+	# CanvasLayers and Node-based popup hosts start new theme inheritance
+	# chains. Set the built-in Control defaults once for every such chain.
+	var theme := ThemeDB.get_default_theme()
+	theme.default_font = font_regular
+	for type_name in [&"Label", &"LineEdit", &"TextEdit", &"Tree", &"ItemList"]:
+		theme.set_font(&"font", type_name, font_regular)
+	for type_name in [&"Button", &"OptionButton", &"PopupMenu"]:
+		theme.set_font(&"font", type_name, font_semibold)
+	theme.set_font(&"normal_font", &"RichTextLabel", font_regular)
+	theme.set_font(&"bold_font", &"RichTextLabel", font_bold)
+
 func _bind_locale_font_route() -> void:
 	var locale_manager := get_node_or_null("/root/LocaleManager")
 	if locale_manager == null:
