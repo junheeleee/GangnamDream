@@ -14,7 +14,7 @@ static func sale_line(sale: Dictionary) -> String:
 	var profit := roundi(sale.profit)
 	var received := float(sale.get("proceeds", sale.get("cash", 0)))
 	var cost := int(sale.get("cost_won", roundi(received - float(sale.profit))))
-	var key := "trading.fill.estimated" if sale.get("cost_estimated", not sale.has("cost_won")) else "trading.fill.realized"
+	var key: String = "trading.fill.estimated" if sale.get("cost_estimated", not sale.has("cost_won")) else "trading.fill.realized"
 	var rate := "%+.2f%%" % (100.0 * profit / cost) if cost > 0 else "—"
 	return str(COPY.data[key][LocaleManager.language]).format({
 		"profit": LocaleManager.format_whole_won(profit, true), "rate": rate})

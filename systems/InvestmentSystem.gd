@@ -181,7 +181,7 @@ static func position_cost(holding: Dictionary) -> int:
 func _add_position(asset_id: String, units: float, price: float, paid: float) -> void:
 	var holding: Dictionary = GameState.portfolio.get(asset_id, {})
 	var previous_units := float(holding.get("quantity", 0))
-	var previous_gross := previous_units * float(holding.get("avg_price", price))
+	var previous_gross: float = previous_units * float(holding.get("avg_price", price))
 	var estimated := previous_units > 0 and not holding.has("cost_won")
 	holding["cost_won"] = position_cost(holding) + roundi(paid)
 	if estimated:
@@ -228,7 +228,7 @@ func sell_asset(asset_id, sell_ratio):
 		holding["quantity"] = float(holding.quantity) - float(sale.quantity)
 	GameState.add_settled_cash(sale.proceeds)
 	var asset: Dictionary = DataRegistry.get_asset(asset_id)
-	var heading := TRADING_SESSION.sale_heading(str(asset.get("name", asset_id)), sale.proceeds)
+	var heading: String = TRADING_SESSION.sale_heading(str(asset.get("name", asset_id)), sale.proceeds)
 	GameState.add_log(heading + " · " + TRADING_SESSION.sale_line(sale), "trade")
 	trade_executed.emit(asset_id, "sell", sale.quantity, sale.price)
 	portfolio_updated.emit()
@@ -552,7 +552,7 @@ func _check_margin_calls():
 			var sale := {"proceeds": liquidation_value, "cost_won": cost, "profit": liquidation_value - cost,
 				"cost_estimated": holding.get("cost_estimated", not holding.has("cost_won"))}
 			GameState.flags["margin_called_happened"] = true
-			var heading := TRADING_SESSION.sale_heading(str(asset.get("name", asset_id)), liquidation_value, true)
+			var heading: String = TRADING_SESSION.sale_heading(str(asset.get("name", asset_id)), liquidation_value, true)
 			GameState.add_log(heading + " · " + TRADING_SESSION.sale_line(sale), "trade")
 			GameState.modify_stat("mental", -20)
 	for id in to_erase:

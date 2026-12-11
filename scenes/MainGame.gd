@@ -13180,7 +13180,7 @@ func _weekly_commitment_settlement_label(record: Dictionary) -> String:
 					"price": GameState.format_money(price),
 				})
 			"sell":
-				var sold_share := "%s (%d%%)" % [asset_name, roundi(float(details.get("ratio", 0)) * 100)]
+				var sold_share: String = "%s (%d%%)" % [asset_name, roundi(float(details.get("ratio", 0)) * 100)]
 				return FULL_STORY_FLOW.TRADING_SESSION.sale_heading(sold_share, details.get("proceeds", 0)) \
 					+ " · " + FULL_STORY_FLOW.TRADING_SESSION.sale_line(details)
 			"leverage_buy":
