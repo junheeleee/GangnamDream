@@ -1379,7 +1379,7 @@ func _build_dialogue_log_button() -> void:
 
 func _appointment_in_progress() -> bool:
 	var id := str(_current.get("id", ""))
-	if _at_departure_gate():
+	if _at_departure_gate() or id in [LATER_OUTINGS.Y5.GUKBAP, LATER_OUTINGS.Y5.TRAY]:
 		return true
 	if id == YEAR_FIVE.APPLY:
 		return not _left_filing_counter()
@@ -6036,6 +6036,10 @@ func _resolved_story_description(event: Dictionary) -> String:
 	if not _read_only_replay and FULL_STORY_FLOW.is_full_run():
 		desc_raw = DECISION_PHONE.scene_opening(event_id, desc_raw)
 		desc_raw = YEAR_FIVE.description(event_id, desc_raw)
+		if event_id == LATER_OUTINGS.Y5.GUKBAP and LATER_OUTINGS.Y5.booked("soup"):
+			var second := desc_raw.find("\n\n")
+			if second >= 0:
+				desc_raw = LATER_OUTINGS.line("soup_table") + desc_raw.substr(second)
 		if event_id == YEAR_FOUR.CONTRACT and LATER_OUTINGS.stage("copy") == 3:
 			desc_raw += "\n\n" + LATER_OUTINGS.line("copy_compare")
 		if event_id == YEAR_ONE_CONTINUITY.DOCK_CLUE_EVENT:

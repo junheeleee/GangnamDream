@@ -276,6 +276,10 @@ func _follow(row: Array, acted: bool) -> bool:
 	if not FLOW.begin_chain([ids[key]]):
 		return false
 	await _fixture(ids[key])
+	if key in ["soup", "ward"] and (not story._appointment_in_progress() or story._activities_button.visible):
+		return false
+	if key == "soup" and not _runtime_story_pages(story).contains(OUT.line("soup_table")):
+		return false
 	if key == "coffee":
 		if not await _pick(0):
 			return false
