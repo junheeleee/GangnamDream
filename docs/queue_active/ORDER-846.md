@@ -193,3 +193,5 @@ F5는 독자 목록이다.
 [x] PR #112 전제 수리. 89주 입원 뒤 93주 상철 두 판 모두 실제 입원 기록을 읽는다. 여섯 판 위반 2→0. 다은의 갈림길 ID도 바로잡고 존재하지 않는 `seen` 사건을 정적 검사에서 거른다. `build/evidence/2026-12-11-pr112-w93-final/`.
 
 [F3·F4 인계](../queue_archive/ORDER-844-DEC11-FINAL.md).
+
+[서사 검수](../queue_archive/STORY-REVIEW-1211.md)
