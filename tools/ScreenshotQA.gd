@@ -9704,6 +9704,7 @@ func _assert_commitment_visual_state(story: Node, event_id: String, selected_cho
 	var daeun_wedding_events := [
 		"arc_daeun_wedding_day",
 		"arc_daeun_wedding_groom_side",
+		"arc_daeun_wedding_groom_side_father_passed",
 		"arc_daeun_wedding_walk",
 		"arc_daeun_wedding_aisle",
 	]
@@ -9712,7 +9713,7 @@ func _assert_commitment_visual_state(story: Node, event_id: String, selected_cho
 		var expected_id := ""
 		if event_id == "arc_daeun_wedding_day":
 			expected_id = "cg_romance_wedding_daeun_mother_reaction"
-		elif event_id == "arc_daeun_wedding_groom_side":
+		elif event_id in ["arc_daeun_wedding_groom_side", "arc_daeun_wedding_groom_side_father_passed"]:
 			var includes_hyunsu: bool = bool(GameState.flags.get("hyunsu_reconnected", false))
 			var father_passed: bool = bool(GameState.flags.get("father_passed", false))
 			if father_passed and includes_hyunsu:
@@ -9822,6 +9823,11 @@ func _assert_story_cg(story: Node, expected_cg_id: String, context: String, allo
 	var portrait_frame := story.get("_portrait_frame") as Control
 	if is_instance_valid(portrait_frame) and portrait_frame.visible:
 		_fail("%s portrait frame should be hidden while full-scene CG is active." % context)
+		return
+	var grade := bg_img.material as ShaderMaterial
+	var ceremony := expected_cg_id.begins_with("cg_romance_wedding_daeun_")
+	if grade == null or bool(grade.get_shader_parameter("use_authored_exposure")) != ceremony:
+		_fail("%s has the wrong exposure for %s." % [context, expected_cg_id])
 		return
 	if not allow_result_record and story.find_child("StoryResultRecord", true, false) != null:
 		_fail("%s delayed CG should clear the result record from its focal frame." % context)
@@ -19724,11 +19730,11 @@ func _shot_commitment_surfaces(lang: String = "en", prefix: String = "commitment
 	await _shot_story_event("arc_daeun_wedding_groom_side", prefix + "28_wedding_father_hyunsu", "", 0.45, true)
 	_prepare_commitment_qa_state("daeun")
 	GameState.flags["father_passed"] = true
-	await _shot_story_event("arc_daeun_wedding_groom_side", prefix + "29_wedding_father_seat_empty", "", 0.45, true)
+	await _shot_story_event("arc_daeun_wedding_groom_side_father_passed", prefix + "29_wedding_father_seat_empty", "", 0.45, true)
 	_prepare_commitment_qa_state("daeun")
 	GameState.flags["father_passed"] = true
 	GameState.flags["hyunsu_reconnected"] = true
-	await _shot_story_event("arc_daeun_wedding_groom_side", prefix + "30_wedding_empty_father_hyunsu_alone", "", 0.45, true)
+	await _shot_story_event("arc_daeun_wedding_groom_side_father_passed", prefix + "30_wedding_empty_father_hyunsu_alone", "", 0.45, true)
 	_prepare_commitment_qa_state("daeun")
 	GameState.flags["father_reconciled"] = true
 	GameState.flags["hyunsu_reconnected"] = true

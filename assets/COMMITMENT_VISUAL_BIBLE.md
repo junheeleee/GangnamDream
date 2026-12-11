@@ -31,7 +31,7 @@ This document owns the visual continuity for proposal and wedding-choice scenes.
 
 ## Daeun Wedding Day
 
-The wedding-prep choice must survive into the wedding-day image. Both variants share Daeun and Minjun identity, aisle direction, and the social cost in the seating.
+The wedding-prep choice must survive into the wedding-day image. Both variants share Daeun and Minjun identity, aisle direction, and the social cost in the seating. Preserve the painted exposure so the dress reads as ivory, charcoal suits retain fabric detail, and the warm highlights come from the hall lights.
 
 ### Invariant Staging
 

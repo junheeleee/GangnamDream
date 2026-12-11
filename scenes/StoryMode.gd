@@ -713,6 +713,8 @@ func _apply_story_surface_palette(has_cg: bool = false, immediate: bool = false)
 	if _story_bg_material:
 		# Reusable locations stay documentary. One-off CGs are the emotional
 		# reward surface, so they keep color until Black-route damage earns its removal.
+		_story_bg_material.set_shader_parameter("use_authored_exposure",
+			has_cg and _event_cg_id.begins_with("cg_romance_wedding_daeun_"))
 		var base_desaturation := 0.12 if has_cg else 0.68
 		var black_desaturation := 0.76 if has_cg else 0.32
 		var white_clearance := 0.08 if has_cg else 0.38

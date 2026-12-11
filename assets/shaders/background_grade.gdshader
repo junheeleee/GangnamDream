@@ -1,6 +1,10 @@
 shader_type canvas_item;
 render_mode unshaded;
 
+// Ceremony art has its shadows and practical lighting painted into the plate.
+uniform bool use_authored_exposure = false;
+varying vec4 canvas_modulate;
+
 uniform float desaturation : hint_range(0.0, 1.0) = 0.82;
 uniform float brightness : hint_range(0.0, 1.4) = 0.88;
 uniform float contrast : hint_range(0.4, 1.6) = 0.92;
@@ -23,6 +27,10 @@ float hash(vec2 p) {
 	return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453123);
 }
 
+void vertex() {
+	canvas_modulate = COLOR;
+}
+
 void fragment() {
 	vec4 tex;
 	if (blur_px < 0.01) {
@@ -43,7 +51,9 @@ void fragment() {
 		vec4 glass = texture(pane_overlay, UV);
 		tex.rgb = mix(tex.rgb, glass.rgb, glass.a);
 	}
-	tex *= COLOR;
+	// Fragment COLOR already contains the texture. Use only the canvas tint
+	// for a plate at authored exposure, including while the shot fades.
+	tex *= use_authored_exposure ? canvas_modulate : COLOR;
 	float lum = dot(tex.rgb, vec3(0.299, 0.587, 0.114));
 	vec3 graded = mix(tex.rgb, vec3(lum), desaturation);
 	graded = (graded - vec3(0.5)) * contrast + vec3(0.5);
