@@ -1,0 +1,935 @@
+{
+  "market": {
+    "5000": {
+      "n": 1000,
+      "allin": 8,
+      "reader": 63,
+      "rotator": 68,
+      "index_median": 90734156
+    },
+    "65000": {
+      "n": 1000,
+      "allin": 3,
+      "reader": 53,
+      "rotator": 64,
+      "index_median": 91870812
+    },
+    "115000": {
+      "n": 1000,
+      "allin": 8,
+      "reader": 77,
+      "rotator": 87,
+      "index_median": 96440670
+    },
+    "225000": {
+      "n": 10000,
+      "allin": 63,
+      "reader": 689,
+      "rotator": 725,
+      "index_median": 91633749
+    }
+  },
+  "story": {
+    "trade_mania_reader_s01": {
+      "existing": {
+        "ending": "late_call",
+        "trace_sha256": "ad82735c48943377992676e7763c37d720e001afafed9e9817490c641f2313ac",
+        "terminal_receipt": {},
+        "finale_route": {
+          "w195_open": {
+            "route": "투자형",
+            "net_assets": 88847479.5915856
+          },
+          "property_entry": null,
+          "receipts": {}
+        },
+        "capital_checkpoints": {
+          "12": {
+            "net_assets": 10398837.9600427,
+            "loans": {
+              "bank": 0.0,
+              "second": 0.0
+            },
+            "decisions": []
+          },
+          "24": {
+            "net_assets": 23549034.7829732,
+            "loans": {
+              "bank": 0.0,
+              "second": 0.0
+            },
+            "decisions": []
+          },
+          "36": {
+            "net_assets": 41979038.2189242,
+            "loans": {
+              "bank": 0.0,
+              "mortgage": 0.0,
+              "second": 0.0
+            },
+            "decisions": [
+              "W111 mortgage"
+            ]
+          },
+          "44": {
+            "net_assets": 58789080.3249088,
+            "loans": {
+              "bank": 22000000.0,
+              "mortgage": 35619110.0,
+              "second": 0.0
+            },
+            "decisions": [
+              "W175 mortgage"
+            ]
+          },
+          "48": {
+            "net_assets": 85160151.6984463,
+            "loans": {
+              "bank": 22000000.0,
+              "mortgage": 35619110.0,
+              "second": 0.0
+            },
+            "decisions": [
+              "W177 arc_y4_borrowed_name_document_gap[1]"
+            ]
+          },
+          "52": {
+            "net_assets": 106543727.521636,
+            "loans": {
+              "bank": 22000000.0,
+              "mortgage": 35619110.0,
+              "second": 0.0
+            },
+            "decisions": []
+          },
+          "60": {
+            "net_assets": 112308277.135741,
+            "loans": {
+              "bank": 22000000.0,
+              "mortgage": 35619110.0,
+              "second": 0.0
+            },
+            "decisions": [
+              "W209 arc_jaehyuk_mirror_decision[2]",
+              "W235 arc_y5_contract_execution_career[2]"
+            ]
+          }
+        },
+        "closing_net_assets": 112308277,
+        "peak": 120828698,
+        "boards": 23,
+        "fills": {
+          "buy": 21,
+          "mortgage": 2,
+          "sell": 1
+        }
+      },
+      "warning": {
+        "ending": "late_call",
+        "trace_sha256": "d921c88bd97d378f7a16cc490ba5709897897be352b5f0e0573bf69cfd7605c7",
+        "terminal_receipt": {},
+        "finale_route": {
+          "w195_open": {
+            "route": "투자형",
+            "net_assets": 88847479.5915856
+          },
+          "property_entry": null,
+          "receipts": {}
+        },
+        "capital_checkpoints": {
+          "12": {
+            "net_assets": 10398837.9600427,
+            "loans": {
+              "bank": 0.0,
+              "second": 0.0
+            },
+            "decisions": []
+          },
+          "24": {
+            "net_assets": 23549034.7829732,
+            "loans": {
+              "bank": 0.0,
+              "second": 0.0
+            },
+            "decisions": []
+          },
+          "36": {
+            "net_assets": 41979038.2189242,
+            "loans": {
+              "bank": 0.0,
+              "mortgage": 0.0,
+              "second": 0.0
+            },
+            "decisions": [
+              "W111 mortgage"
+            ]
+          },
+          "44": {
+            "net_assets": 58789080.3249088,
+            "loans": {
+              "bank": 22000000.0,
+              "mortgage": 35619110.0,
+              "second": 0.0
+            },
+            "decisions": [
+              "W175 mortgage"
+            ]
+          },
+          "48": {
+            "net_assets": 85160151.6984463,
+            "loans": {
+              "bank": 22000000.0,
+              "mortgage": 35619110.0,
+              "second": 0.0
+            },
+            "decisions": [
+              "W177 arc_y4_borrowed_name_document_gap[1]"
+            ]
+          },
+          "52": {
+            "net_assets": 106543727.521636,
+            "loans": {
+              "bank": 22000000.0,
+              "mortgage": 35619110.0,
+              "second": 0.0
+            },
+            "decisions": []
+          },
+          "60": {
+            "net_assets": 112308277.135741,
+            "loans": {
+              "bank": 22000000.0,
+              "mortgage": 35619110.0,
+              "second": 0.0
+            },
+            "decisions": [
+              "W209 arc_jaehyuk_mirror_decision[2]",
+              "W235 arc_y5_contract_execution_career[2]"
+            ]
+          }
+        },
+        "closing_net_assets": 112308277,
+        "peak": 120828698,
+        "boards": 23,
+        "fills": {
+          "buy": 21,
+          "mortgage": 2,
+          "sell": 1
+        }
+      }
+    },
+    "trade_mania_reader_s25": {
+      "existing": {
+        "ending": "healthy_retirement",
+        "trace_sha256": "9c6159c48f10355956f4d7281fafe70d39e1fad6b2620167afd5e81f967815d9",
+        "terminal_receipt": {},
+        "finale_route": {
+          "w195_open": {
+            "route": "투자형",
+            "net_assets": 68246005.6682485
+          },
+          "property_entry": null,
+          "receipts": {}
+        },
+        "capital_checkpoints": {
+          "12": {
+            "net_assets": 6133514.44351504,
+            "loans": {
+              "bank": 0.0,
+              "second": 0.0
+            },
+            "decisions": []
+          },
+          "24": {
+            "net_assets": 21598691.4045646,
+            "loans": {
+              "bank": 0.0,
+              "second": 0.0
+            },
+            "decisions": []
+          },
+          "36": {
+            "net_assets": 44222780.2913179,
+            "loans": {
+              "bank": 0.0,
+              "mortgage": 0.0,
+              "second": 0.0
+            },
+            "decisions": [
+              "W107 mortgage"
+            ]
+          },
+          "44": {
+            "net_assets": 47303851.0955377,
+            "loans": {
+              "bank": 0.0,
+              "mortgage": 0.0,
+              "second": 0.0
+            },
+            "decisions": []
+          },
+          "48": {
+            "net_assets": 70538849.8855036,
+            "loans": {
+              "bank": 0.0,
+              "mortgage": 0.0,
+              "second": 0.0
+            },
+            "decisions": [
+              "W177 arc_y4_borrowed_name_document_gap[1]"
+            ]
+          },
+          "52": {
+            "net_assets": 65042791.9298471,
+            "loans": {
+              "bank": 0.0,
+              "mortgage": 0.0,
+              "second": 0.0
+            },
+            "decisions": []
+          },
+          "60": {
+            "net_assets": 71211659.8399,
+            "loans": {
+              "bank": 17000000.0,
+              "mortgage": 22206338.0,
+              "second": 0.0
+            },
+            "decisions": [
+              "W209 arc_jaehyuk_mirror_decision[2]",
+              "W210 mortgage",
+              "W235 arc_y5_contract_execution_career[2]"
+            ]
+          }
+        },
+        "closing_net_assets": 71211660,
+        "peak": 72070609,
+        "boards": 22,
+        "fills": {
+          "buy": 19,
+          "sell": 2,
+          "mortgage": 2
+        }
+      },
+      "warning": {
+        "ending": "healthy_retirement",
+        "trace_sha256": "ae6a0dcf0aa6692a73775ffcdf85b7713f6045521d71fc617be3c6a8ac397978",
+        "terminal_receipt": {},
+        "finale_route": {
+          "w195_open": {
+            "route": "투자형",
+            "net_assets": 68246005.6682485
+          },
+          "property_entry": null,
+          "receipts": {}
+        },
+        "capital_checkpoints": {
+          "12": {
+            "net_assets": 6133514.44351504,
+            "loans": {
+              "bank": 0.0,
+              "second": 0.0
+            },
+            "decisions": []
+          },
+          "24": {
+            "net_assets": 21598691.4045646,
+            "loans": {
+              "bank": 0.0,
+              "second": 0.0
+            },
+            "decisions": []
+          },
+          "36": {
+            "net_assets": 44222780.2913179,
+            "loans": {
+              "bank": 0.0,
+              "mortgage": 0.0,
+              "second": 0.0
+            },
+            "decisions": [
+              "W107 mortgage"
+            ]
+          },
+          "44": {
+            "net_assets": 47303851.0955377,
+            "loans": {
+              "bank": 0.0,
+              "mortgage": 0.0,
+              "second": 0.0
+            },
+            "decisions": []
+          },
+          "48": {
+            "net_assets": 70538849.8855036,
+            "loans": {
+              "bank": 0.0,
+              "mortgage": 0.0,
+              "second": 0.0
+            },
+            "decisions": [
+              "W177 arc_y4_borrowed_name_document_gap[1]"
+            ]
+          },
+          "52": {
+            "net_assets": 65042791.9298471,
+            "loans": {
+              "bank": 0.0,
+              "mortgage": 0.0,
+              "second": 0.0
+            },
+            "decisions": []
+          },
+          "60": {
+            "net_assets": 71211659.8399,
+            "loans": {
+              "bank": 17000000.0,
+              "mortgage": 22206338.0,
+              "second": 0.0
+            },
+            "decisions": [
+              "W209 arc_jaehyuk_mirror_decision[2]",
+              "W210 mortgage",
+              "W235 arc_y5_contract_execution_career[2]"
+            ]
+          }
+        },
+        "closing_net_assets": 71211660,
+        "peak": 72070609,
+        "boards": 22,
+        "fills": {
+          "buy": 19,
+          "sell": 2,
+          "mortgage": 2
+        }
+      }
+    },
+    "trade_mania_reader_s28": {
+      "existing": {
+        "ending": "late_call",
+        "trace_sha256": "a2271fbfc51bd1875c99a5270023e69dd079b9f203b190e271a99b2ab1aaca33",
+        "terminal_receipt": {},
+        "finale_route": {
+          "w195_open": {
+            "route": "창업형",
+            "net_assets": 266317313.468572
+          },
+          "property_entry": null,
+          "receipts": {}
+        },
+        "capital_checkpoints": {
+          "12": {
+            "net_assets": 5644054.07205158,
+            "loans": {
+              "bank": 0.0,
+              "second": 0.0
+            },
+            "decisions": []
+          },
+          "24": {
+            "net_assets": 22113710.4955751,
+            "loans": {
+              "bank": 0.0,
+              "second": 0.0
+            },
+            "decisions": []
+          },
+          "36": {
+            "net_assets": 166799692.368697,
+            "loans": {
+              "bank": 0.0,
+              "second": 0.0
+            },
+            "decisions": [
+              "W118 arc_jaehyuk_mirror_decision[2]"
+            ]
+          },
+          "44": {
+            "net_assets": 260040267.133563,
+            "loans": {
+              "bank": 0.0,
+              "second": 0.0
+            },
+            "decisions": []
+          },
+          "48": {
+            "net_assets": 272500560.35926,
+            "loans": {
+              "bank": 0.0,
+              "second": 0.0
+            },
+            "decisions": [
+              "W177 arc_y4_borrowed_name_self[0]"
+            ]
+          },
+          "52": {
+            "net_assets": 286189266.032656,
+            "loans": {
+              "bank": 0.0,
+              "second": 0.0
+            },
+            "decisions": []
+          },
+          "60": {
+            "net_assets": 365080912.938699,
+            "loans": {
+              "bank": 0.0,
+              "second": 0.0
+            },
+            "decisions": [
+              "W235 arc_y5_contract_execution_career[2]"
+            ]
+          }
+        },
+        "closing_net_assets": 365080913,
+        "peak": 381428579,
+        "boards": 24,
+        "fills": {
+          "buy": 22,
+          "sell": 2
+        }
+      },
+      "warning": {
+        "ending": "late_call",
+        "trace_sha256": "0527d37f780429eed11dd82838a5caba563a73431dd31480a5a7ae6258919cba",
+        "terminal_receipt": {},
+        "finale_route": {
+          "w195_open": {
+            "route": "창업형",
+            "net_assets": 30797881.0377885
+          },
+          "property_entry": null,
+          "receipts": {}
+        },
+        "capital_checkpoints": {
+          "12": {
+            "net_assets": 5644054.07205158,
+            "loans": {
+              "bank": 0.0,
+              "second": 0.0
+            },
+            "decisions": []
+          },
+          "24": {
+            "net_assets": 21881505.2329018,
+            "loans": {
+              "bank": 0.0,
+              "second": 0.0
+            },
+            "decisions": []
+          },
+          "36": {
+            "net_assets": 42869940.2768471,
+            "loans": {
+              "bank": 0.0,
+              "second": 0.0
+            },
+            "decisions": [
+              "W118 arc_jaehyuk_mirror_decision[2]"
+            ]
+          },
+          "44": {
+            "net_assets": 36104363.3762217,
+            "loans": {
+              "bank": 0.0,
+              "second": 0.0
+            },
+            "decisions": []
+          },
+          "48": {
+            "net_assets": 31653417.4003937,
+            "loans": {
+              "bank": 0.0,
+              "second": 0.0
+            },
+            "decisions": [
+              "W177 arc_y4_borrowed_name_document_gap[1]"
+            ]
+          },
+          "52": {
+            "net_assets": 32431667.0389341,
+            "loans": {
+              "bank": 0.0,
+              "second": 0.0
+            },
+            "decisions": []
+          },
+          "60": {
+            "net_assets": 34286130.8549138,
+            "loans": {
+              "bank": 0.0,
+              "second": 0.0
+            },
+            "decisions": [
+              "W235 arc_y5_contract_execution_career[0]"
+            ]
+          }
+        },
+        "closing_net_assets": 34286131,
+        "peak": 44229655,
+        "boards": 25,
+        "fills": {
+          "buy": 24,
+          "sell": 1
+        }
+      }
+    },
+    "trade_mania_reader_s59": {
+      "existing": {
+        "ending": "late_call",
+        "trace_sha256": "7cb84adeb73227ff40118e6559e31d9e4c704dcaf0fba28c7b8803e42d0dc807",
+        "terminal_receipt": {},
+        "finale_route": {
+          "w195_open": {
+            "route": "투자형",
+            "net_assets": 33294669.3005996
+          },
+          "property_entry": null,
+          "receipts": {}
+        },
+        "capital_checkpoints": {
+          "12": {
+            "net_assets": 4759266.800975,
+            "loans": {
+              "bank": 0.0,
+              "second": 0.0
+            },
+            "decisions": []
+          },
+          "24": {
+            "net_assets": 15093180.0237393,
+            "loans": {
+              "bank": 0.0,
+              "second": 0.0
+            },
+            "decisions": []
+          },
+          "36": {
+            "net_assets": 29543602.5323456,
+            "loans": {
+              "bank": 10000000.0,
+              "mortgage": 17633382.0,
+              "second": 0.0
+            },
+            "decisions": [
+              "W126 mortgage"
+            ]
+          },
+          "44": {
+            "net_assets": 38129574.411876,
+            "loans": {
+              "bank": 0.0,
+              "mortgage": 0.0,
+              "second": 0.0
+            },
+            "decisions": []
+          },
+          "48": {
+            "net_assets": 38182879.1265974,
+            "loans": {
+              "bank": 0.0,
+              "mortgage": 0.0,
+              "second": 0.0
+            },
+            "decisions": [
+              "W177 arc_y4_borrowed_name_document_gap[1]"
+            ]
+          },
+          "52": {
+            "net_assets": 38281290.2952443,
+            "loans": {
+              "bank": 0.0,
+              "mortgage": 0.0,
+              "second": 0.0
+            },
+            "decisions": []
+          },
+          "60": {
+            "net_assets": 63955084.8849755,
+            "loans": {
+              "bank": 0.0,
+              "mortgage": 0.0,
+              "second": 0.0
+            },
+            "decisions": [
+              "W209 arc_jaehyuk_mirror_decision[2]",
+              "W235 arc_y5_contract_execution_career[2]"
+            ]
+          }
+        },
+        "closing_net_assets": 63955085,
+        "peak": 64535085,
+        "boards": 25,
+        "fills": {
+          "buy": 24,
+          "mortgage": 1,
+          "sell": 1
+        }
+      },
+      "warning": {
+        "ending": "late_call",
+        "trace_sha256": "5fc1629750435edfb6fc20036a89bb0c95b1cdd1421d3ee3b8b0c2db70f7901c",
+        "terminal_receipt": {},
+        "finale_route": {
+          "w195_open": {
+            "route": "투자형",
+            "net_assets": 33294669.3005996
+          },
+          "property_entry": null,
+          "receipts": {}
+        },
+        "capital_checkpoints": {
+          "12": {
+            "net_assets": 4759266.800975,
+            "loans": {
+              "bank": 0.0,
+              "second": 0.0
+            },
+            "decisions": []
+          },
+          "24": {
+            "net_assets": 15093180.0237393,
+            "loans": {
+              "bank": 0.0,
+              "second": 0.0
+            },
+            "decisions": []
+          },
+          "36": {
+            "net_assets": 29543602.5323456,
+            "loans": {
+              "bank": 10000000.0,
+              "mortgage": 17633382.0,
+              "second": 0.0
+            },
+            "decisions": [
+              "W126 mortgage"
+            ]
+          },
+          "44": {
+            "net_assets": 38129574.411876,
+            "loans": {
+              "bank": 0.0,
+              "mortgage": 0.0,
+              "second": 0.0
+            },
+            "decisions": []
+          },
+          "48": {
+            "net_assets": 38182879.1265974,
+            "loans": {
+              "bank": 0.0,
+              "mortgage": 0.0,
+              "second": 0.0
+            },
+            "decisions": [
+              "W177 arc_y4_borrowed_name_document_gap[1]"
+            ]
+          },
+          "52": {
+            "net_assets": 38281290.2952443,
+            "loans": {
+              "bank": 0.0,
+              "mortgage": 0.0,
+              "second": 0.0
+            },
+            "decisions": []
+          },
+          "60": {
+            "net_assets": 63955084.8849755,
+            "loans": {
+              "bank": 0.0,
+              "mortgage": 0.0,
+              "second": 0.0
+            },
+            "decisions": [
+              "W209 arc_jaehyuk_mirror_decision[2]",
+              "W235 arc_y5_contract_execution_career[2]"
+            ]
+          }
+        },
+        "closing_net_assets": 63955085,
+        "peak": 64535085,
+        "boards": 25,
+        "fills": {
+          "buy": 24,
+          "mortgage": 1,
+          "sell": 1
+        }
+      }
+    },
+    "trade_meme_allin_s01": {
+      "existing": {
+        "ending": "late_call",
+        "trace_sha256": "cce7d778eabbb6464e2a64077d5070b2e71c43e68fc771ec5ed27c34ea2cd6ba",
+        "terminal_receipt": {},
+        "finale_route": {
+          "w195_open": {
+            "route": "none",
+            "net_assets": 100095647.0
+          },
+          "property_entry": null,
+          "receipts": {}
+        },
+        "capital_checkpoints": {
+          "12": {
+            "net_assets": 15748364.0,
+            "loans": {
+              "bank": 0.0,
+              "second": 0.0
+            },
+            "decisions": []
+          },
+          "24": {
+            "net_assets": 36504792.0,
+            "loans": {
+              "bank": 0.0,
+              "second": 0.0
+            },
+            "decisions": []
+          },
+          "36": {
+            "net_assets": 71640647.0,
+            "loans": {
+              "bank": 0.0,
+              "second": 0.0
+            },
+            "decisions": [
+              "W119 arc_jaehyuk_mirror_decision[2]"
+            ]
+          },
+          "44": {
+            "net_assets": 91415647.0,
+            "loans": {
+              "bank": 0.0,
+              "second": 0.0
+            },
+            "decisions": []
+          },
+          "48": {
+            "net_assets": 100095647.0,
+            "loans": {
+              "bank": 0.0,
+              "second": 0.0
+            },
+            "decisions": [
+              "W177 arc_y4_borrowed_name_document_gap[0]"
+            ]
+          },
+          "52": {
+            "net_assets": 108775647.0,
+            "loans": {
+              "bank": 0.0,
+              "second": 0.0
+            },
+            "decisions": []
+          },
+          "60": {
+            "net_assets": 127589068.0,
+            "loans": {
+              "bank": 0.0,
+              "second": 0.0
+            },
+            "decisions": [
+              "W235 arc_y5_contract_execution_career[0]"
+            ]
+          }
+        },
+        "closing_net_assets": 127589068,
+        "peak": 127589068,
+        "boards": 0,
+        "fills": {}
+      },
+      "warning": {
+        "ending": "late_call",
+        "trace_sha256": "bbbaf364570cdf9bf5a3772fb0320fc42db8ed3e2b1b16ca961c03c8253c2697",
+        "terminal_receipt": {},
+        "finale_route": {
+          "w195_open": {
+            "route": "none",
+            "net_assets": 100095647.0
+          },
+          "property_entry": null,
+          "receipts": {}
+        },
+        "capital_checkpoints": {
+          "12": {
+            "net_assets": 15748364.0,
+            "loans": {
+              "bank": 0.0,
+              "second": 0.0
+            },
+            "decisions": []
+          },
+          "24": {
+            "net_assets": 36504792.0,
+            "loans": {
+              "bank": 0.0,
+              "second": 0.0
+            },
+            "decisions": []
+          },
+          "36": {
+            "net_assets": 71640647.0,
+            "loans": {
+              "bank": 0.0,
+              "second": 0.0
+            },
+            "decisions": [
+              "W119 arc_jaehyuk_mirror_decision[2]"
+            ]
+          },
+          "44": {
+            "net_assets": 91415647.0,
+            "loans": {
+              "bank": 0.0,
+              "second": 0.0
+            },
+            "decisions": []
+          },
+          "48": {
+            "net_assets": 100095647.0,
+            "loans": {
+              "bank": 0.0,
+              "second": 0.0
+            },
+            "decisions": [
+              "W177 arc_y4_borrowed_name_document_gap[0]"
+            ]
+          },
+          "52": {
+            "net_assets": 108775647.0,
+            "loans": {
+              "bank": 0.0,
+              "second": 0.0
+            },
+            "decisions": []
+          },
+          "60": {
+            "net_assets": 127589068.0,
+            "loans": {
+              "bank": 0.0,
+              "second": 0.0
+            },
+            "decisions": [
+              "W235 arc_y5_contract_execution_career[0]"
+            ]
+          }
+        },
+        "closing_net_assets": 127589068,
+        "peak": 127589068,
+        "boards": 0,
+        "fills": {}
+      }
+    }
+  },
+  "market_patch": "--- base/systems/InvestmentSystem.gd\n+++ candidate/systems/InvestmentSystem.gd\n@@ -392,14 +392,18 @@\n \t\t\t\tand randf() < CRYPTO_BUBBLE_START_CHANCE:\n \t\t\tmania[\"active\"] = true\n \t\t\tmania[\"started_now\"] = true\n+\t\t\tmania[\"exit_window_seen\"] = false\n \t\t\tmania[\"count\"] = int(mania.get(\"count\", 0)) + 1\n \t\t\tGameState.add_log(crypto_bulletin(mania), \"market\")\n \tif bool(mania.get(\"active\", false)):\n \t\tvar fear_greed: int = mini(100, int(GameState.market_context.get(\"fear_greed\", 50)) + CRYPTO_BUBBLE_GREED_PUSH)\n \t\tGameState.market_context[\"fear_greed\"] = fear_greed\n \t\tvar hazard := CRYPTO_BUBBLE_HAZARD + maxf(0.0, float(fear_greed - 75)) * CRYPTO_BUBBLE_HAZARD_PER_GREED\n-\t\tif fear_greed >= CRYPTO_BUBBLE_TOP_GREED:\n+\t\tif fear_greed >= CRYPTO_BUBBLE_TOP_GREED or bool(mania.get(\"exit_window_seen\", false)):\n \t\t\thazard = 1.0\n+\t\telif fear_greed >= 80:\n+\t\t\thazard = 0.0\n+\t\t\tmania[\"exit_window_seen\"] = true\n \t\tif not bool(mania[\"started_now\"]) and randf() < hazard:\n \t\t\tmania[\"active\"] = false\n \t\t\tmania[\"burst_now\"] = true\n",
+  "base": [
+    "bf9ffdd9bffa6f27a503fc7b85d4880530c5524e",
+    "5ad600022742008359c9fdad781d94652bedc690"
+  ],
+  "candidate": [
+    "2b796d497ae7a6f317b2fe03d0cb125151007557",
+    "4fdefbff4cd30825cf369c434aec02991af90a92"
+  ]
+}
