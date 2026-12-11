@@ -375,6 +375,7 @@ func _open_order(side: String, ratio: float) -> void:
 
 func _dismiss_order() -> void:
 	_reading_previous = false
+	_review_amounts.clip_text = true
 	_review_amounts.custom_minimum_size.x = 0
 	_review_amounts.autowrap_mode = TextServer.AUTOWRAP_OFF
 	_cancel.show()
@@ -1023,6 +1024,7 @@ func _read_price_review() -> void:
 	lines.append(_bank_copy("trading.review.costs", "", values))
 	if row.estimated:
 		lines.append(_bank_copy("trading.review.estimate", "", {}))
+	_review_amounts.clip_text = false
 	_review_amounts.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_review_amounts.custom_minimum_size.x = minf(520.0, get_viewport_rect().size.x - 96)
 	_review_amounts.text = "\n".join(lines)

@@ -452,6 +452,11 @@ func _check_last_decision_review() -> void:
 		LocaleManager.set_language(lang)
 		board.open()
 		board._read_price_review()
+		for frame in 3:
+			await get_tree().process_frame
+		var body: Label = board._review_amounts
+		_expect(body.get_visible_line_count() >= 5 and body.size.y >= 5 * body.get_line_height(),
+			"price review body did not allocate all decision rows in %s" % lang)
 		var shown := str(board._review_amounts.text)
 		_expect("-30,210" in shown and "69,790" in shown and "300" in shown and "{text}" not in shown
 			and board._review.visible and not board._cancel.visible,
