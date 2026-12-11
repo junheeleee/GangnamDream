@@ -992,14 +992,6 @@ DIRECT_BRANCH_ALLOWLIST = {
         "_quote_ui": ('return "\\\"%s\\\"" % text if LocaleManager.is_english()',),
         "_open_title_collection": ("if LocaleManager.is_english():",),
     },
-    "scenes/ui/GangnamWordmark.gd": {
-        "_init": (
-            'var rows: Array = ["GANGNAM", "DREAM"] if LocaleManager.is_english()',
-        ),
-        "_make_letter_row": (
-            "var max_spacing := 5 if LocaleManager.is_english() else 8",
-        ),
-    },
 }
 
 

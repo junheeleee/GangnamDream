@@ -34,7 +34,11 @@ func _ready() -> void:
 	if master == null or master.get_size() != Vector2(1920, 1080):
 		_fail("approved master texture missing or wrong size")
 		return
-	LocaleManager.language = "en"
+	var language := OS.get_environment("GANGNAM_CAPSULE_LANGUAGE")
+	if language not in ["ko", "en"]:
+		_fail("select ko or en for the store artwork")
+		return
+	LocaleManager.language = language
 	var ids := ["main", "header", "small", "vertical"]
 	var dimensions := [Vector2i(1232, 706), Vector2i(920, 430),
 		Vector2i(462, 174), Vector2i(748, 896)]
@@ -116,7 +120,10 @@ func _build_surface(parent: Control, master: Texture2D, spec: Dictionary,
 	title_safe.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	parent.add_child(title_safe)
 	# Empty subtitle is intentional: Steam capsules contain the game title only.
-	var wordmark: VBoxContainer = WordmarkScript.new(int(spec["font_size"]), "")
+	var wordmark := WordmarkScript.new(int(spec["font_size"]), "")
+	var bounds := title_safe.size
+	bounds.y = minf(bounds.y, float(spec["font_size"]) * 2.24)
+	wordmark.fit_inside(bounds)
 	title_safe.add_child(wordmark)
 
 

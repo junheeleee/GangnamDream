@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="2084" height="896" viewBox="0 0 521 224">
+  <title>GANGNAM DREAM</title>
+  <g fill="#ecdbb6" fill-rule="evenodd">
+    <path id="gangnam-1-g" transform="translate(0 0)" d="M63 27H50C48 16 43 12 33 12C19 12 14 19 14 34V65C14 81 19 88 33 88C40 88 46 86 50 82V61H32L34 49H64V89C57 96 46 100 33 100C10 100 0 88 0 66V34C0 12 11 0 33 0C51 0 61 9 63 27Z"/>
+    <path id="gangnam-2-a" transform="translate(73 0)" d="M0 100L24 0H42L66 100H52L46 75H20L14 100ZM23 63H43L33 17Z"/>
+    <path id="gangnam-3-n" transform="translate(148 0)" d="M0 100V0H14L51 72V0H64V100H51L13 26V100Z"/>
+    <path id="gangnam-4-g" transform="translate(221 0)" d="M63 27H50C48 16 43 12 33 12C19 12 14 19 14 34V65C14 81 19 88 33 88C40 88 46 86 50 82V61H32L34 49H64V89C57 96 46 100 33 100C10 100 0 88 0 66V34C0 12 11 0 33 0C51 0 61 9 63 27Z"/>
+    <path id="gangnam-5-n" transform="translate(294 0)" d="M0 100V0H14L51 72V0H64V100H51L13 26V100Z"/>
+    <path id="gangnam-6-a" transform="translate(367 0)" d="M0 100L24 0H42L66 100H52L46 75H20L14 100ZM23 63H43L33 17Z"/>
+    <path id="gangnam-7-m" transform="translate(442 0)" d="M0 100V0H15L40 56L65 0H79V100H66V28L43 79H36L13 28V100Z"/>
+    <path id="dream-1-d" transform="translate(0 124)" d="M0 0H28C51 0 63 12 63 36V64C63 89 51 100 28 100H0ZM14 12V88H28C43 88 49 81 49 64V35C49 19 43 12 28 12Z"/>
+    <path id="dream-2-r" transform="translate(72 124)" d="M0 0H31C51 0 61 10 61 28V32C61 45 55 54 44 58L64 100H48L30 61H14V100H0ZM14 12V49H29C41 49 47 44 47 32V28C47 17 42 12 30 12Z"/>
+    <path id="dream-3-e" transform="translate(145 124)" d="M0 0H53L51 12H14V42H48L46 54H14V88H53L51 100H0Z"/>
+    <path id="dream-4-a" transform="translate(207 124)" d="M0 100L24 0H42L66 100H52L46 75H20L14 100ZM23 63H43L33 17Z"/>
+    <path id="dream-5-m" transform="translate(282 124)" d="M0 100V0H15L40 56L65 0H79V100H66V28L43 79H36L13 28V100Z"/>
+  </g>
+</svg>

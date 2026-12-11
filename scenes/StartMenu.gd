@@ -484,7 +484,7 @@ func _build_ui():
 	column.add_theme_constant_override("separation", 10)
 	margin.add_child(column)
 
-	var wordmark := VBoxContainer.new()
+	var wordmark := MarginContainer.new()
 	column.add_child(wordmark)
 	var fit_title := func():
 		var compact := get_viewport_rect().size.y <= 680
@@ -494,6 +494,9 @@ func _build_ui():
 		for part in wordmark.get_children():
 			wordmark.remove_child(part)
 			part.queue_free()
+		# Anchor the first ink stroke where it sat in the original composition.
+		wordmark.add_theme_constant_override("margin_left", 2)
+		wordmark.add_theme_constant_override("margin_top", 13 if compact else 22)
 		wordmark.add_child(_title_wordmark(39 if compact else 64))
 		margin.add_theme_constant_override("margin_top", 20 if compact else 48)
 		margin.add_theme_constant_override("margin_bottom", 16 if compact else 46)

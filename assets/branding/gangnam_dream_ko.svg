@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="828" height="892" viewBox="0 0 207 223">
+  <title>강남드림</title>
+  <g fill="#ecdbb6">
+    <g id="gang">
+      <path d="M0 4H54V13C53 33 36 49 7 59L2 49C24 40 38 28 40 15H0Z"/>
+      <path d="M65 0H78V23H95L93 34H78V60H65Z"/>
+      <path fill-rule="evenodd" d="M50 58C73 58 86 66 86 79C86 92 72 100 50 100C28 100 14 92 14 79C14 66 28 58 50 58ZM50 69C36 69 28 73 28 79C28 85 36 89 50 89C64 89 72 85 72 79C72 73 64 69 50 69Z"/>
+    </g>
+    <g id="nam" transform="translate(112)">
+      <path d="M0 4H13V43C27 43 41 42 54 39L56 50C40 54 18 55 0 55Z"/>
+      <path d="M64 0H77V21H95L93 32H77V56H64Z"/>
+      <path fill-rule="evenodd" d="M8 62H78V100H8ZM21 73V89H65V73Z"/>
+    </g>
+    <g id="deu" transform="translate(0 123)">
+      <path d="M7 0H83L81 12H21V49H84V61H7Z"/>
+      <path d="M0 84H95L93 97H0Z"/>
+    </g>
+    <g id="rim" transform="translate(112 123)">
+      <path d="M0 0H54V32H14V43H57L55 54H1V22H41V11H0Z"/>
+      <path d="M68 0H81V56H68Z"/>
+      <path id="window-sill" d="M52 100H8V63H81V100H58V89H68V74H21V89H53Z"/>
+    </g>
+  </g>
+</svg>

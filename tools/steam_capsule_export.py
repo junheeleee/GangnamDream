@@ -33,6 +33,7 @@ TARGETS = (
     ("vertical", "steam_capsule_vertical.png", (748, 896)),
 )
 CONTRACT_FILE = "tools/steam_capsules.json"
+LOGOS = ("assets/branding/gangnam_dream_ko.svg", "assets/branding/gangnam_dream_en.svg")
 RENDERER = "tools/SteamCapsuleExport.gd"
 SCENE = "tools/SteamCapsuleExport.tscn"
 FAILURE = re.compile(r"SCRIPT ERROR|Parse Error|Compile Error|Failed to load script|"
@@ -66,7 +67,7 @@ def rectangle(value, bounds, label):
 def load_contract(root: Path = ROOT) -> tuple[dict, list[dict]]:
     """Read-only schema/source binding, not a GDScript compile or art judgment."""
     root = plain_directory(root)
-    paths = (CONTRACT_FILE, RENDERER, SCENE, MASTER_FILE,
+    paths = (CONTRACT_FILE, RENDERER, SCENE, MASTER_FILE, *LOGOS,
              "scenes/ui/GangnamWordmark.gd", "tools/StoryNameplateBootstrap.gd")
     for name in paths:
         path = root / name
@@ -177,7 +178,9 @@ def validate_images(output: Path) -> list[dict]:
     return images
 
 
-def render(output_parent: Path, godot: str, timeout: int, root: Path = ROOT) -> Path:
+def render(output_parent: Path, godot: str, timeout: int, root: Path = ROOT, language: str = "en") -> Path:
+    if language not in ("ko", "en"):
+        raise ValueError("unsupported capsule language")
     if type(timeout) is not int or not 1 <= timeout <= 1800:
         raise ValueError("timeout must be 1..1800 seconds")
     for key in OVERRIDES:
@@ -207,12 +210,12 @@ def render(output_parent: Path, godot: str, timeout: int, root: Path = ROOT) -> 
     source_bytes = json_bytes(before)
     write_new(output / "source-manifest.json", source_bytes)
     env = os.environ.copy()
-    env.update(STORY_NAMEPLATE_QA_NAMESPACE=namespace, GANGNAM_QA_OUT=str(output))
+    env.update(GANGNAM_CAPSULE_LANGUAGE=language, STORY_NAMEPLATE_QA_NAMESPACE=namespace, GANGNAM_QA_OUT=str(output))
     command = [str(engine), "--path", str(root), "--rendering-driver", "opengl3",
                "--audio-driver", "Dummy", "--resolution", "1280x800", "--max-fps", "60",
                "--log-file", str(output / "godot.log"), "--script",
                "res://tools/StoryNameplateBootstrap.gd", "--scene", "res://" + SCENE]
-    record = {"schema_version": 1, "scope": "isolated_capsule_source_render",
+    record = {"schema_version": 1, "scope": "isolated_capsule_source_render", "language": language,
               "candidate": before["candidate"], "command": command, "engine": engine_pin,
               "console": console, "expected_user_dir": str(user_dir), "input_pins": contract_pins,
               "source_manifest_sha256": sha(source_bytes), "native_play": False,
@@ -274,7 +277,7 @@ def render(output_parent: Path, godot: str, timeout: int, root: Path = ROOT) -> 
     write_new(output / "render-result.json", result_bytes)
     if errors:
         raise ValueError(f"render incomplete; preserve raw evidence at {output}: {'; '.join(errors)}")
-    manifest = {"schema_version": 1, "scope": "capsule_render_contract_only",
+    manifest = {"schema_version": 1, "scope": "capsule_render_contract_only", "language": language,
                 "candidate": before["candidate"], "images": images,
                 "render_record": {"file": "render-result.json", "sha256": sha(result_bytes)},
                 "input_pins": contract_pins, "unverified": ["visual_quality", "title_readability",
@@ -290,6 +293,7 @@ def main() -> int:
     modes.add_argument("--check", action="store_true", help="source-only check (default); no engine")
     modes.add_argument("--render", action="store_true", help="explicit graphical render; unlocked macOS only")
     parser.add_argument("--godot", help="trusted official Godot executable")
+    parser.add_argument("--language", choices=("en", "ko"), default="en")
     parser.add_argument("--output-parent", type=Path)
     parser.add_argument("--timeout", type=int, default=600)
     args = parser.parse_args()
@@ -303,7 +307,7 @@ def main() -> int:
         else:
             if not args.godot or args.output_parent is None:
                 raise ValueError("--render requires --godot and --output-parent")
-            output = render(args.output_parent, args.godot, args.timeout)
+            output = render(args.output_parent, args.godot, args.timeout, language=args.language)
             print(f"STEAM_CAPSULE_RENDER_OK count=4 scope=capsule_render_contract_only dir={output}")
     except (OSError, ValueError, ImportError, SyntaxError, subprocess.SubprocessError) as exc:
         print(f"STEAM_CAPSULE_EXPORT_ERROR {exc}", file=sys.stderr)

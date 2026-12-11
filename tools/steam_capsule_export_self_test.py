@@ -27,7 +27,7 @@ class CapsuleTests(unittest.TestCase):
         self.root = self.base / "source"
         self.root.mkdir()
         self.input_paths = (exporter.CONTRACT_FILE, exporter.RENDERER, exporter.SCENE,
-                            exporter.MASTER_FILE, "scenes/ui/GangnamWordmark.gd",
+                            exporter.MASTER_FILE, *exporter.LOGOS, "scenes/ui/GangnamWordmark.gd",
                             "tools/StoryNameplateBootstrap.gd")
         for name in self.input_paths:
             target = self.root / name
