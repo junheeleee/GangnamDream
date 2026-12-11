@@ -9753,6 +9753,9 @@ func _upcoming_arc_foreshadow_line() -> String:
 	return ""
 
 func _hometown_special_arc_id(t: int, f: Dictionary) -> String:
+	# Her mother is sizing up a potential son-in-law on this first visit.
+	if f.get("arc_daeun_families_seen", false) or f.get("arc_daeun_wedding_day_seen", false):
+		return ""
 	if f.get("arc_daeun_hometown_1_seen", false) \
 			and not f.get("arc_daeun_hometown_2_seen", false):
 		return "arc_daeun_hometown_2"

@@ -45,6 +45,20 @@ func _ready() -> void:
 	_check_divorce_ending_route_contract()
 	_check_gambling_recovery_chain_contract()
 	await _check_ending_cg()
+	# The last scene queued its nodes for deletion. Let the mixer release their
+	# one-shots and music streams before quitting the standalone check.
+	await get_tree().process_frame
+	await AudioManager.drain_pending_timers_for_exit()
+	BGMPlayer.stop()
+	for owner in [AudioManager, BGMPlayer]:
+		for child in owner.get_children():
+			if child is AudioStreamPlayer:
+				child.stop()
+				child.stream = null
+	var mix_period := AudioServer.get_time_since_last_mix() + AudioServer.get_time_to_next_mix()
+	var deadline := Time.get_ticks_msec() + ceili(1000.0 * maxf(0.1, mix_period * 3.0))
+	while Time.get_ticks_msec() < deadline:
+		await get_tree().process_frame
 	if _failures.is_empty():
 		print("CG_RUNTIME_CHECK_OK")
 		get_tree().quit(0)
@@ -490,6 +504,14 @@ func _check_special_story_season_contract() -> void:
 	GameState.month = 9
 	if str(main.call("_hometown_special_arc_id", 181, hometown_flags)) != "arc_daeun_hometown_2":
 		_failures.append("Daeun hometown continuation must finish after its summer start")
+
+	for milestone in ["arc_daeun_families_seen", "arc_daeun_wedding_day_seen"]:
+		for started in [false, true]:
+			var late_flags := {"daeun_romance_started": true, "arc_daeun_hometown_1_seen": started}
+			late_flags[milestone] = true
+			GameState.month = 7
+			if not str(main.call("_hometown_special_arc_id", 214, late_flags)).is_empty():
+				_failures.append("Hometown introduction after %s, started=%s" % [milestone, started])
 
 	var narrow_flags := {
 		"jiyeon_romance_started": true,

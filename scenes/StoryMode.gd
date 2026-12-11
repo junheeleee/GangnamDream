@@ -4908,6 +4908,12 @@ func _w157_recorded_selector(id: String) -> String:
 			selected = "daeun_romance_started" if store else "description"  # No relationship flag for the clinic.
 	return selected
 
+func _live_description_selector_allowed(id: String, selector: String) -> bool:
+	# The invitation and the meal on the next visit have separate receipts.
+	if id == YEAR_THREE.WEDDING_NIGHT and selector == "daeun_hometown_visited":
+		return bool(GameState.flags.get("arc_daeun_hometown_2_seen", false))
+	return true
+
 func _live_gallery_selector_matches(event: Dictionary) -> Array[String]:
 	var matches: Array[String] = []
 	var id := str(event.get("id", ""))
@@ -4918,6 +4924,8 @@ func _live_gallery_selector_matches(event: Dictionary) -> Array[String]:
 			continue
 		for raw_selector in (raw_map as Dictionary).keys():
 			var selector_id := str(raw_selector)
+			if map_key == "description_if_known" and not _live_description_selector_allowed(id, selector_id):
+				continue
 			if map_key == "description_if_known" and (id == W157_WARD or id == W157_REVIEW):
 				if not recorded.is_empty():
 					if selector_id == recorded:
@@ -5913,6 +5921,8 @@ func _resolved_story_description(event: Dictionary) -> String:
 	var know_map = event.get("description_if_known", null)
 	if know_map is Dictionary:
 		for condition_key in know_map.keys():
+			if not _read_only_replay and not _live_description_selector_allowed(event_id, str(condition_key)):
+				continue
 			if _known_flag_condition_matches(str(condition_key)):
 				know_variant = str(know_map[condition_key])
 				break

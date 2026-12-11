@@ -17852,6 +17852,7 @@ func _check_hometown_food() -> bool:
 				GameState.housing = "oneroom" if history == "gosiwon" else "gosiwon"
 				GameState.flags["father_passed"] = id == YEAR.FAMILY_TABLE_PASSED
 				GameState.flags["daeun_hometown_visited"] = id == YEAR.WEDDING_NIGHT
+				GameState.flags["arc_daeun_hometown_2_seen"] = id == YEAR.WEDDING_NIGHT
 				if not await _open_full_fixture_event(id, [], true, false):
 					return false
 				var words: Dictionary = YEAR.WORDS.data.daeun_home_memories[lang]
@@ -17887,6 +17888,13 @@ func _check_hometown_food() -> bool:
 						return false
 					if reload:
 						print("FAMILY_TABLE_PAGE ", JSON.stringify({"case": _context, "text": shown}))
+				if id == YEAR.WEDDING_NIGHT:
+					GameState.flags.erase("arc_daeun_hometown_2_seen")
+					var wedding := str(_story.call("_resolved_story_description", event))
+					var selectors: Array = _story.call("_live_gallery_selector_matches", event)
+					if wedding != _story.call("_fmt", event.description) or "daeun_hometown_visited" in selectors:
+						_fail("wedding recalled a meal after only the first visit")
+						return false
 	return _failures == 0
 
 func _check_family_disclosure() -> bool:
