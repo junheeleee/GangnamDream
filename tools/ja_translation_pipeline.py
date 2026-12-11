@@ -2172,7 +2172,6 @@ def validate_ui_parameterized_contract(
         ("scenes/HoldemClub.gd", "_fmt"),
         ("scenes/TradingFloor.gd", "_quote_price"),
         ("scenes/TradingFloor.gd", "_open_order"),
-        ("scenes/ui/FreeActivities.gd", "_cash_balance"),
         ("scenes/ui/StoryCashSlip.gd", "present"),
         ("autoloads/GameState.gd", "format_event_text"),
     ):
@@ -2220,12 +2219,23 @@ def validate_ui_parameterized_contract(
             normalized.count(_normalize_gd_expression(value)) != 1 for value in amounts
         ):
             errors.append("source: monthly receipt must display closing cash and net worth in whole won")
-    wage_owner = ("scenes/ui/JanuaryReceipt.gd", "_ready")
-    wage_source = _gd_function_source((ROOT / wage_owner[0]).read_text(encoding="utf-8"), wage_owner[1])
-    money_owners.add(wage_owner)
-    wage_call = "LocaleManager.format_whole_won(int(salary_milestone.won))"
-    if money_migrated_counts.get(wage_owner, 0) != 1 or wage_call not in wage_source:
-        errors.append("source: salary milestone must display the settled wage in whole won")
+    # Each money figure in an activity, sale or monthly comparison must come
+    # from the corresponding wallet, position or settled receipt.
+    for path, function, amounts in (
+        ("scenes/ui/JanuaryReceipt.gd", "_ready", ("int(salary_milestone.won)", "reserve_rent")),
+        ("scenes/ui/FreeActivities.gd", "_cash_balance", ("roundi(GameState.money)", "int(goal.amount)")),
+        ("systems/RentReserve.gd", "result", ("amount", "absi(gap)")),
+        ("systems/TradingSession.gd", "sale_heading", ("roundi(proceeds)",)),
+        ("systems/TradingSession.gd", "sale_line", ("profit,true",)),
+        ("scenes/TradingFloor.gd", "_read_price_review", ("int(row.value)-int(row.cost),true", "int(row.realized),true")),
+    ):
+        owner = (path, function)
+        money_owners.add(owner)
+        body = _normalize_gd_expression(_gd_function_source((ROOT / path).read_text(encoding="utf-8"), function))
+        if money_migrated_counts.get(owner, 0) != len(amounts) or any(
+            body.count(f"LocaleManager.format_whole_won({amount})") != 1 for amount in amounts
+        ):
+            errors.append(f"source: settled money formatter arguments differ: {owner!r}")
     holdings_owner = ("scenes/MainGame.gd", "_month_holdings_rows")
     holdings_source = _gd_function_source((ROOT / holdings_owner[0]).read_text(encoding="utf-8"), holdings_owner[1])
     if holdings_source:
