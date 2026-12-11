@@ -131,4 +131,4 @@ D6 플로어와 테이블은 92 BPM·16마디(41.739초)를 공유하고 입장�
 
 [x] [12월 11일 공개 UI 검수 및 앞선 인계](../queue_archive/ORDER-842-UI-20261211.md)
 
-[~] 공식 로고 · 시작 화면/Steam 두 언어, 획 간격과 Mac 실행 검수.
+[x] [공식 로고·Steam·Mac](../queue_archive/ORDER-842-LOGO-20261211.md)

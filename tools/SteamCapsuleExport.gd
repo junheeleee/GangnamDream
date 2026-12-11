@@ -93,16 +93,18 @@ func _build_surface(parent: Control, master: Texture2D, spec: Dictionary,
 	base.size = Vector2(output_size)
 	base.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	parent.add_child(base)
-	var region := AtlasTexture.new()
-	region.atlas = master
-	region.region = _rect(spec["source_crop"])
-	var art := TextureRect.new()
-	art.texture = region
-	art.position = _rect(spec["art_rect"]).position
-	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	art.size = _rect(spec["art_rect"]).size
-	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var crop := _rect(spec["source_crop"])
+	var destination := _rect(spec["art_rect"])
+	var cover := maxf(destination.size.x / crop.size.x, destination.size.y / crop.size.y)
+	var visible_size := destination.size / cover
+	var art := Sprite2D.new()
+	art.texture = master
+	art.centered = false
+	art.region_enabled = true
+	art.region_rect = Rect2(crop.get_center() - visible_size * 0.5, visible_size)
+	art.region_filter_clip_enabled = true
+	art.position = destination.position
+	art.scale = Vector2.ONE * cover
 	parent.add_child(art)
 	if str(spec["id"]) in ["main", "header"]:
 		var scrim := TextureRect.new()

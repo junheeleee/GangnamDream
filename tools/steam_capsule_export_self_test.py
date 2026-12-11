@@ -227,6 +227,13 @@ class CapsuleTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "binding"):
             exporter.load_contract(self.root)
 
+    def test_store_language_reaches_engine_and_output_receipt(self):
+        for language in ("ko", "en"):
+            output = exporter.render(self.outputs, str(self.engine), 10, self.root, language)
+            self.assertEqual(self.commands[-1][1]["env"]["GANGNAM_CAPSULE_LANGUAGE"], language)
+            receipt = json.loads((output / "render-result.json").read_bytes())
+            self.assertEqual(receipt["language"], language)
+
     def test_success_fresh_storage_all_sizes_raw_receipts_and_no_old_writes(self):
         before_inputs = {name: (self.root / name).read_bytes() for name in self.input_paths}
         output = self.run_render()
