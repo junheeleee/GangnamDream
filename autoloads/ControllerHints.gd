@@ -45,6 +45,8 @@ const _MAJOR_TRIGGER_AXES: Dictionary = {
 }
 
 func _ready() -> void:
+	# Free activities pause the week while their controls remain interactive.
+	process_mode = PROCESS_MODE_ALWAYS
 	_ensure_keyboard_actions()
 	_ensure_pad_buttons()
 	_ensure_major_trigger_actions()

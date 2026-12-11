@@ -514,6 +514,12 @@ func _exercise_major_stake_route(test_case: Dictionary) -> void:
 		await _press_key(KEY_ENTER)
 		var wager := int(surface.call("_total_bet"))
 		var chip := int(surface.get("_active_stake"))
+		GameState.money = float(wager - 1)
+		await _major_axis_value(JOY_AXIS_TRIGGER_RIGHT, 0.8)
+		await _major_axis_value(JOY_AXIS_TRIGGER_RIGHT, 0.0)
+		_expect(surface.get("_phase") == 0 and GameState.money == wager - 1,
+			"Baccarat charged a staged total above the available balance")
+		GameState.money = cash
 		await _major_axis_value(JOY_AXIS_TRIGGER_RIGHT, 0.8)
 		await _major_axis_value(JOY_AXIS_TRIGGER_RIGHT, 0.9)
 		await _major_axis_value(JOY_AXIS_TRIGGER_RIGHT, 0.0)

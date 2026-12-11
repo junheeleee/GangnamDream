@@ -12,6 +12,8 @@ var _success_summary: String
 
 func _ready() -> void:
 	await _check_settings()
+	if not _success_summary.is_empty():
+		await _check_first_choice_modal_input()
 	if is_instance_valid(_story):
 		_story.queue_free()
 		await get_tree().process_frame
@@ -398,6 +400,62 @@ func _check_settings() -> void:
 
 	_success_summary = "STORY_AUDIO_SETTINGS_CHECK_OK text=3 speed=3 locale=ko/en timer_pause=%d result_replay=0 music_pos=%.3f ambience_pos=%.3f" % [
 		paused_remaining, music_pos, ambience_pos]
+
+func _pad_press(button: JoyButton) -> void:
+	for down in [true, false]:
+		var event := InputEventJoypadButton.new()
+		event.button_index = button
+		event.pressed = down
+		Input.parse_input_event(event)
+		Input.flush_buffered_events()
+		await get_tree().process_frame
+		await get_tree().process_frame
+
+func _choice_checkpoint() -> Array:
+	return [GameState.turn, GameState.money, GameState.event_log.size(),
+		_story.get("_current").get("id"), _story.get("_para_index"), _story.get("_showing_choices")]
+
+func _check_first_choice_modal_input() -> void:
+	_story.queue_free()
+	await get_tree().process_frame
+	GameState.start_new_game()
+	GameState.pending_story_queue = ["story_knee_choice"]
+	_story = load("res://scenes/StoryMode.tscn").instantiate()
+	add_child(_story)
+	for attempt in 100:
+		await get_tree().process_frame
+		if _story.get("_showing_choices"):
+			break
+		await _pad_press(JOY_BUTTON_A)
+	if not _story.get("_showing_choices"):
+		_fail("could not reach the first story decision with South")
+		return
+	var expected := _choice_checkpoint()
+	var choice := get_viewport().gui_get_focus_owner()
+	for open_button in [JOY_BUTTON_X, JOY_BUTTON_START]:
+		await _pad_press(open_button)
+		var popup := _story.get("_dialogue_log_popup" if open_button == JOY_BUTTON_X else "_audio_settings_popup") as Control
+		if not is_instance_valid(popup):
+			_fail("first decision did not open the requested modal")
+			return
+		var moves := [JOY_BUTTON_DPAD_LEFT] if open_button == JOY_BUTTON_X else [JOY_BUTTON_DPAD_UP, JOY_BUTTON_DPAD_RIGHT]
+		for direction in moves:
+			await _pad_press(direction)
+		var owner := get_viewport().gui_get_focus_owner()
+		if not is_instance_valid(owner) or not popup.is_ancestor_of(owner):
+			_fail("first decision took focus behind the active modal")
+			return
+		await _pad_press(JOY_BUTTON_A)
+		if _choice_checkpoint() != expected:
+			_fail("modal confirmation committed the first story choice")
+			return
+		for layer in 2:
+			if not _story.call("_story_popup_open"):
+				break
+			await _pad_press(JOY_BUTTON_B)
+		if get_viewport().gui_get_focus_owner() != choice or _choice_checkpoint() != expected:
+			_fail("modal close did not restore the original first decision")
+			return
 
 func _assert_audio_continuity(
 		music_stream: AudioStream,

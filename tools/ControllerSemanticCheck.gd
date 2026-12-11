@@ -235,8 +235,12 @@ func _check_story_surface() -> void:
 		"Story L2 did not return to save slots 1-5")
 	await _axis_value(JOY_AXIS_TRIGGER_LEFT, 0.0)
 	await _press_key(KEY_ESCAPE)
+	var settings := story.get("_audio_settings_popup") as Control
+	_expect(is_instance_valid(settings) and settings.get_meta("story_settings_surface", "") == "settings",
+		"Story East must return from save slots to their parent settings")
+	await _press_joy(JOY_BUTTON_B)
 	_expect(not is_instance_valid(story.get("_audio_settings_popup")),
-		"Story East did not close the save/settings modal")
+		"Story East did not close the parent settings")
 
 	story.set("_typing", false)
 	story.set("_auto_mode", false)
