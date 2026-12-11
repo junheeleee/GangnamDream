@@ -30,6 +30,7 @@ func _ready() -> void:
 	_check_ending()
 	_check_aftermath()
 	_check_pace()
+	_check_free_visits()
 	GameState.flags.erase(FLOW.STATE_KEY)
 	if not _failures.is_empty():
 		for failure in _failures:
@@ -227,3 +228,26 @@ func _check_pace() -> void:
 	_expect(source.contains("GameState.turn_advanced.connect(_on_turn_advanced_gamble_pace)")
 		and source.contains("if not FULL_STORY_FLOW.is_full_run():\n\t\treturn\n\tvar kept := GAMBLE_SETTLEMENT.weekly_pace("),
 		"the week close does not apply the full-run pace")
+
+func _check_free_visits() -> void:
+	var flags := _receipts([-100000])
+	flags["free_activity_cash"] = {"95": {"gambling": 20000, "trading": 500000}}
+	flags["free_casino_rounds"] = 12
+	_expect(SET.gamble_net(flags) == -80000 and not SET.gambled_in_week(flags, 95)
+		and SET.casino_rounds(flags) == 12, "legacy cash or casino rounds inferred a week's bets")
+	_expect(SET.close_free_visit(flags, 98, "casino", 1, 12, 0)
+		and SET.gambled_in_week(flags, 98) and SET.sessions(flags, ["jeongseon_casino"]) == 1
+		and SET.gamble_net(flags) == -80000, "twelve even-money rounds were lost")
+	_expect(SET.close_free_visit(flags, 98, "casino", 2, 0, 0)
+		and SET.sessions(flags, ["jeongseon_casino"]) == 1, "walking out counted as play")
+	_expect(SET.close_free_visit(flags, 98, "holdem", 1, 4, 7000)
+		and SET.close_free_visit(flags, 98, "race", 1, 1, -2000), "venues shared a receipt")
+	# The cash report can include e.g. a separate loan to a hold'em regular.
+	flags["free_activity_cash"]["98"] = {"gambling": -2995000}
+	var loaded: Dictionary = JSON.parse_string(JSON.stringify(flags))
+	_expect(not SET.close_free_visit(loaded, 98, "holdem", 1, 4, 7000)
+		and SET.gamble_net(loaded) == -75000 and SET.sessions(loaded, SET.GAMBLE_ACTIVITIES) == 4
+		and not SET.gambled_in_week(loaded, 99), "restoring posted a second visit or mistook a loan for a loss")
+	loaded[SET.PACE_FLAG] = {"start": 10, "quiet": 1}
+	_expect(SET.weekly_pace(loaded, 98, 10) == 10 and loaded[SET.PACE_FLAG].quiet == 0,
+		"a free visit counted as a quiet week")

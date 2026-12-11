@@ -13,6 +13,10 @@ extends RefCounted
 
 const FLOW := preload("res://systems/FullStoryFlow.gd")
 const GAMBLE_ACTIVITIES := ["racetrack", "holdem", "jeongseon_casino"]
+# Story receipts belong to the calendar (one per scheduled week). Free visits
+# can repeat in the same week, so their counters live outside that contract.
+const FREE_VISITS := "free_gamble_visits"
+const FREE_VENUES := {"race": "racetrack", "holdem": "holdem", "casino": "jeongseon_casino"}
 const GAMBLE_VISIT_FLAGS := ["racetrack_visited", "holdem_visited", "casino_club_introduced"]
 
 ## Year-5 decisions (content/events/gamble_settlement_events.json).
@@ -56,8 +60,50 @@ static func last_table_available(flags: Dictionary) -> bool:
 		or flags.get(KEPT_GOING_FLAG, false) or casino_rounds(flags) > 0
 
 
-static func gamble_net(flags: Dictionary) -> int:
+static func _free_week(flags: Dictionary, week: int) -> Dictionary:
+	return flags.get(FREE_VISITS, {}).get("weeks", {}).get(str(week), {})
+
+
+static func free_visit_number(flags: Dictionary, week: int, venue: String) -> int:
+	var row: Dictionary = _free_week(flags, week).get(FREE_VENUES.get(venue, ""), {})
+	return int(row.get("closed", 0)) + 1
+
+
+static func _previous_free_cash(flags: Dictionary) -> int:
+	# Old saves have classified weekly cash but no hand counts or venue for it.
 	var total := 0
+	for week in flags.get("free_activity_cash", {}).values():
+		total += int(week.get("gambling", 0))
+	return total
+
+
+static func close_free_visit(flags: Dictionary, week: int, venue: String, number: int, rounds: int, net: int) -> bool:
+	if week < 1 or rounds < 0 or not FREE_VENUES.has(venue) or number != free_visit_number(flags, week, venue):
+		return false
+	var ledger: Dictionary = flags.get(FREE_VISITS, {})
+	if ledger.is_empty():
+		ledger = {"previous_cash": _previous_free_cash(flags), "weeks": {}}
+		flags[FREE_VISITS] = ledger
+	var weeks: Dictionary = ledger.weeks
+	var venues: Dictionary = weeks.get(str(week), {})
+	var activity: String = FREE_VENUES[venue]
+	var row: Dictionary = venues.get(activity, {"closed": 0, "played": 0, "rounds": 0, "net": 0})
+	row.closed = number
+	if rounds > 0:
+		row.played = int(row.played) + 1
+		row.rounds = int(row.rounds) + rounds
+		row.net = int(row.net) + net
+	venues[activity] = row
+	weeks[str(week)] = venues
+	return true
+
+
+static func gamble_net(flags: Dictionary) -> int:
+	var free: Dictionary = flags.get(FREE_VISITS, {})
+	var total := _previous_free_cash(flags) if free.is_empty() else int(free.previous_cash)
+	for venues in free.get("weeks", {}).values():
+		for row in venues.values():
+			total += int(row.net)
 	for raw in _receipts(flags):
 		var r: Dictionary = raw if raw is Dictionary else {}
 		if GAMBLE_ACTIVITIES.has(str(r.get("activity_id", ""))) and str(r.get("status", "")) == "closed":
@@ -67,6 +113,9 @@ static func gamble_net(flags: Dictionary) -> int:
 
 static func sessions(flags: Dictionary, activities: Array) -> int:
 	var n := 0
+	for venues in flags.get(FREE_VISITS, {}).get("weeks", {}).values():
+		for activity in activities:
+			n += int(venues.get(activity, {}).get("played", 0))
 	for raw in _receipts(flags):
 		var r: Dictionary = raw if raw is Dictionary else {}
 		if activities.has(str(r.get("activity_id", ""))) and str(r.get("status", "")) == "closed":
@@ -75,13 +124,14 @@ static func sessions(flags: Dictionary, activities: Array) -> int:
 
 
 static func is_gamble_run(flags: Dictionary) -> bool:
-	var visited := false
+	var played := sessions(flags, GAMBLE_ACTIVITIES)
+	var visited := played > 0
 	for flag_id in GAMBLE_VISIT_FLAGS:
 		if bool(flags.get(flag_id, false)):
 			visited = true
 	if not visited:
 		return false
-	return sessions(flags, GAMBLE_ACTIVITIES) >= sessions(flags, ["trading_floor"])
+	return played >= sessions(flags, ["trading_floor"])
 
 
 static func _tr(ko: String, en: String) -> String:
@@ -159,6 +209,9 @@ static func pace() -> Dictionary:
 
 
 static func gambled_in_week(flags: Dictionary, week: int) -> bool:
+	for row in _free_week(flags, week).values():
+		if int(row.get("rounds", 0)) > 0:
+			return true
 	for raw in _receipts(flags):
 		var r: Dictionary = raw if raw is Dictionary else {}
 		if int(r.get("turn", -1)) == week and GAMBLE_ACTIVITIES.has(str(r.get("activity_id", ""))) \

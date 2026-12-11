@@ -4,6 +4,7 @@ extends CanvasLayer
 signal returned
 signal visit_finished
 
+const SETTLEMENT := preload("res://systems/GambleSettlement.gd")
 const MARKET := preload("res://systems/InvestmentSystem.gd")
 const GAMES := {
 	"trading": preload("res://scenes/TradingFloor.gd"),
@@ -27,6 +28,8 @@ var menu: ColorRect
 var session: Control
 var buttons := {}
 var entry_cash := 0.0
+var entry_week := 0
+var visit_number := 0
 var owns_pause := false
 var save_warning: Label
 var balance: Label
@@ -56,9 +59,9 @@ static func venue_available(key: String) -> bool:
 			return flags.get("racetrack_visited", false) or not flags.get("horse_world", {}).is_empty()
 		"holdem":
 			var regulars: Dictionary = flags.get(preload("res://systems/HoldemRegulars.gd").STATE_FLAG, {})
-			return flags.get("holdem_visited", false) or not regulars.get("visits", {}).is_empty() or preload("res://systems/GambleSettlement.gd").sessions(flags, ["holdem"]) > 0
+			return flags.get("holdem_visited", false) or not regulars.get("visits", {}).is_empty() or SETTLEMENT.sessions(flags, ["holdem"]) > 0
 		"casino":
-			return flags.get("jeongseon_first_visit", false) or flags.has("jeongseon_session_win") or flags.has("jeongseon_session_loss") or not preload("res://systems/YearOneFilm.gd").choice_receipt("arc_sangchul_casino_arrival").is_empty() or preload("res://systems/GambleSettlement.gd").sessions(flags, ["jeongseon_casino"]) > 0
+			return flags.get("jeongseon_first_visit", false) or flags.has("jeongseon_session_win") or flags.has("jeongseon_session_loss") or not preload("res://systems/YearOneFilm.gd").choice_receipt("arc_sangchul_casino_arrival").is_empty() or SETTLEMENT.sessions(flags, ["jeongseon_casino"]) > 0
 	return false
 
 static func has_available_venue() -> bool:
@@ -357,35 +360,20 @@ func _open_venue(key: String) -> void:
 			session.set(property, table)
 	area.add_child(session)
 	entry_cash = GameState.money
+	entry_week = GameState.turn
+	if SETTLEMENT.FREE_VENUES.has(key):
+		visit_number = SETTLEMENT.free_visit_number(GameState.flags, entry_week, key)
 	session.closed.connect(_end_visit.bind(key, area), CONNECT_ONE_SHOT)
 	session.open()
 
 
 func _end_visit(key: String, area: Control) -> void:
+	if not is_instance_valid(session) or session.get_parent() != area:
+		return
 	var result: Dictionary = session.get_session_summary()
-	preload("res://systems/YearThreeChoices.gd").record_free_visit(key, int(result.get("rounds", 0)))
-	if key == "casino" and int(result.get("rounds", 0)) > 0:
-		GameState.flags["free_casino_rounds"] = int(GameState.flags.get("free_casino_rounds", 0)) + int(result.rounds)
-	if int(result.get("rounds", 0)) > 0:
-		var action := {"trading": "invest_trading", "race": "gamble_racetrack", "casino": "gamble_casino", "holdem": "gamble_holdem"}
-		var place := "racetrack" if key == "race" else key
-		GameState.register_action_axis("money", place, action[key])
-	var net := roundi(GameState.money - entry_cash)
-	if key == "trading" and result.has("trade_book"):
-		var by_week: Dictionary = GameState.flags.get("free_trade_cash_legs", {})
-		var week := str(GameState.turn)
-		var legs: Dictionary = by_week.get(week, {})
-		preload("res://systems/TradingSession.gd").add_cash_legs(legs, result.trade_book)
-		by_week[week] = legs
-		GameState.flags["free_trade_cash_legs"] = by_week
-	if net != 0:
-		var history: Dictionary = GameState.flags.get("free_activity_cash", {})
-		var week := str(GameState.turn)
-		var totals: Dictionary = history.get(week, {})
-		var category := "trading" if key == "trading" else "gambling"
-		totals[category] = int(totals.get(category, 0)) + net
-		history[week] = totals
-		GameState.flags["free_activity_cash"] = history
+	if not SETTLEMENT.FREE_VENUES.has(key) or SETTLEMENT.close_free_visit(
+			GameState.flags, entry_week, key, visit_number, int(result.rounds), roundi(result.net)):
+		_post_visit(key, result)
 	session = null
 	# First-visit tutorials own focus until their last frame is gone.
 	area.process_mode = Node.PROCESS_MODE_DISABLED
@@ -398,6 +386,32 @@ func _end_visit(key: String, area: Control) -> void:
 	visit_finished.emit()
 	if direct_entry and not save_warning.visible:
 		_leave()
+
+
+func _post_visit(key: String, result: Dictionary) -> void:
+	preload("res://systems/YearThreeChoices.gd").record_free_visit(key, int(result.get("rounds", 0)))
+	if key == "casino" and int(result.get("rounds", 0)) > 0:
+		GameState.flags["free_casino_rounds"] = int(GameState.flags.get("free_casino_rounds", 0)) + int(result.rounds)
+	if int(result.get("rounds", 0)) > 0:
+		var action := {"trading": "invest_trading", "race": "gamble_racetrack", "casino": "gamble_casino", "holdem": "gamble_holdem"}
+		var place := "racetrack" if key == "race" else key
+		GameState.register_action_axis("money", place, action[key])
+	var net := roundi(GameState.money - entry_cash)
+	if key == "trading" and result.has("trade_book"):
+		var by_week: Dictionary = GameState.flags.get("free_trade_cash_legs", {})
+		var week := str(entry_week)
+		var legs: Dictionary = by_week.get(week, {})
+		preload("res://systems/TradingSession.gd").add_cash_legs(legs, result.trade_book)
+		by_week[week] = legs
+		GameState.flags["free_trade_cash_legs"] = by_week
+	if net != 0:
+		var history: Dictionary = GameState.flags.get("free_activity_cash", {})
+		var week := str(entry_week)
+		var totals: Dictionary = history.get(week, {})
+		var category := "trading" if key == "trading" else "gambling"
+		totals[category] = int(totals.get(category, 0)) + net
+		history[week] = totals
+		GameState.flags["free_activity_cash"] = history
 
 
 func _restore_menu_focus(key: String) -> void:
