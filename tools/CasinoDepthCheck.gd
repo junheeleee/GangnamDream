@@ -174,6 +174,7 @@ func _check_tipster() -> void:
 	add_child(track)
 	await get_tree().process_frame
 	_expect(str(track.call("_tip_record_line")).length() > 0, "no record line before any tip")
+	track._rng.seed = 840
 	track.open()
 	track.skip_countdown_for_smoke = true
 	var cash := float(GameState.money)
@@ -184,6 +185,7 @@ func _check_tipster() -> void:
 		"leaving after buying a tip charges once and records no finish")
 	track.open()
 	track._rng.seed = 840
+	_expect(not track._world.has("last_finished_ticket"), "an abandoned card must not invent a ticket")
 	var asked := 0
 	var right := 0
 	for attempt in 24:
@@ -205,6 +207,12 @@ func _check_tipster() -> void:
 			asked += 1
 			if int(picked.rid) == int(winner.rid):
 				right += 1
+		var ticket: Dictionary = track._world.get("last_finished_ticket", {})
+		var ranked: Dictionary = track._finish[int(ticket.rank) - 1]
+		_expect(int(ticket.rid) == int(picked.rid) and int(ranked.rid) == int(picked.rid)
+			and int(ticket.distance) == int(track._race.distance)
+			and str(ticket.form) == ("" if picked.history.is_empty() else str(picked.recent)),
+			"the ticket must recall the chosen horse, observed form and actual finish")
 		var record: Dictionary = GameState.flags.get(TRACK.TIP_RECORD_FLAG, {})
 		_expect(int(record.get("asked", 0)) == asked and int(record.get("right", 0)) == right,
 			"wrong tip ledger after finishing the race: %s" % record)

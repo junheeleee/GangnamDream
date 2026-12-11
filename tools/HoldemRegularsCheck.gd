@@ -24,6 +24,7 @@ func _ready() -> void:
 	_check_tells()
 	_check_notebook_and_stories()
 	await _check_club()
+	await preload("res://tools/AudioMixClock.gd").stop_and_drain(get_tree())
 	GameState.flags.erase(FLOW.STATE_KEY)
 	if not _failures.is_empty():
 		for failure in _failures:
@@ -186,6 +187,12 @@ func _check_club() -> void:
 	_expect(REG.is_gone(GameState.flags, "yoon_boss"), "Boss Yoon still comes after the stairs")
 	var seated: Array = club.get("_seated")
 	_expect(seated.size() == 2 and not seated.has("yoon_boss"), "the table still seats Boss Yoon")
+	var preview := club.find_child("SeatedRegularNotes", true, false) as Label
+	_expect(preview != null and preview.is_visible_in_tree(), "earned tells are missing before the buy-in")
+	if preview != null:
+		for rid in seated:
+			_expect(preview.text.contains(REG.tell_note(str(rid), 1)), "the returning regular's latest note is missing")
+		_expect(not preview.text.contains(REG.display_name("yoon_boss")), "an absent regular appears at the table")
 	var names := [str(club.call("_opp_name", 0)), str(club.call("_opp_name", 1))]
 	_expect(names.has(REG.display_name(str(seated[0]))), "the seats do not carry the regulars' names: %s" % str(names))
 	_expect(absf(float((club.call("get_session_summary") as Dictionary).get("net", 1.0))) < 1.0,

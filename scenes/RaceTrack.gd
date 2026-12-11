@@ -450,8 +450,6 @@ func _value_pick() -> int:
 	return bi if best > 1.15 else -1
 
 func _render_betting() -> void:
-	if not _arrival_memory.is_empty() and _completed_races == 0:
-		_content.add_child(UIStyle.make_wrap_label(_arrival_memory, 16, UIStyle.C_TEXT_SECONDARY))
 	var hs: Array = _race["horses"]
 	if not hs.is_empty():
 		_pad_horse_idx = clampi(_pad_horse_idx, 0, hs.size() - 1)
@@ -479,6 +477,20 @@ func _render_betting() -> void:
 	vb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	vb.add_theme_constant_override("separation", 5)
 	scroll.add_child(vb)
+
+	var ticket: Dictionary = _world.get("last_finished_ticket", {})
+	if not ticket.is_empty():
+		var form := str(ticket["form"])
+		if form.is_empty():
+			form = _tr("신마", "Debut")
+		var line := _tr("직전 마권 · %s, %dm에서 %d착 · 출발 전 전적 %s",
+			"Last ticket · %s, %dm, finish #%d · pre-race form: %s")
+		line = line % [_horse_name(ticket), int(ticket["distance"]), int(ticket["rank"]), form]
+		var memory := UIStyle.make_wrap_label(line, 16, UIStyle.C_TEXT_PRIMARY)
+		memory.name = "LastFinishedTicket"
+		vb.add_child(memory)
+	elif not _arrival_memory.is_empty() and _completed_races == 0:
+		vb.add_child(UIStyle.make_wrap_label(_arrival_memory, 16, UIStyle.C_TEXT_SECONDARY))
 
 	for i in range(hs.size()):
 		var h: Dictionary = hs[i]
@@ -1033,6 +1045,17 @@ func _finish_race() -> void:
 	_completed_races += 1
 	GameState.flags["racetrack_bet_settled"] = true
 	_record_tip_outcome()
+	# The first horse on the player's ticket is also defined for multi-horse bets.
+	# Save only what was printed on the card and the rank at the finish.
+	var horse: Dictionary = _race.horses[_picks[0]]
+	for rank in _finish.size():
+		if int(_finish[rank].rid) == int(horse.rid):
+			_world["last_finished_ticket"] = {
+				"rid": int(horse.rid), "name_id": int(horse.name_id), "name": str(horse.name),
+				"rank": rank + 1, "distance": int(_race.distance),
+				"form": "" if horse.history.is_empty() else str(horse.recent),
+			}
+			break
 	AudioManager.play("race_finish")
 	if is_instance_valid(_msg):
 		_msg.visible = false

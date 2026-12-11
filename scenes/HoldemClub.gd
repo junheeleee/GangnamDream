@@ -333,6 +333,17 @@ func _show_buyin_screen() -> void:
 
 	vb.add_child(_sep())
 
+	var seated_notes: Array[String] = []
+	for rid in _seated:
+		for k in REGULARS.tells_known(GameState.flags, str(rid)):
+			seated_notes.append(REGULARS.tell_note(str(rid), k))
+	if not seated_notes.is_empty():
+		var heading := UIStyle.make_wrap_label(_tr("맞은편 단골 · 지난번 수첩", "Across the table · from your notebook"), 16, UIStyle.C_TEXT_PRIMARY)
+		vb.add_child(heading)
+		var notes := UIStyle.make_wrap_label("\n".join(seated_notes), 15, UIStyle.C_TEXT_SECONDARY)
+		notes.name = "SeatedRegularNotes"
+		vb.add_child(notes)
+
 	var info := RichTextLabel.new()
 	info.bbcode_enabled = true
 	info.text = _tr("[color=#7a8a9a]• 상대방 2명과 1:1:1 대결\n• 상금은 모두 테이블 위로\n• 언제든 자리를 뜰 수 있습니다[/color]", "[color=#7a8a9a]• Play 1:1:1 against two opponents\n• The prize pool stays on the table\n• You can leave the seat anytime[/color]")
@@ -340,7 +351,8 @@ func _show_buyin_screen() -> void:
 	info.scroll_active = false
 	_f(info)
 	vb.add_child(info)
-	if not _seated.is_empty():
+	info.visible = seated_notes.is_empty()
+	if not _seated.is_empty() and seated_notes.is_empty():
 		_add_regulars_notebook(vb)
 
 	var spacer := Control.new()
@@ -373,6 +385,8 @@ func _show_buyin_screen() -> void:
 
 	vb.add_child(_sep())
 
+	if not seated_notes.is_empty():
+		_add_regulars_notebook(vb, seated_notes)
 	var rules_btn := _make_btn(_tr("게임 규칙 보기", "View Rules"), func(): TutorialOverlay.force_show("holdem", self), "#0a0a1a")
 	rules_btn.custom_minimum_size = Vector2(0, 38)
 	vb.add_child(rules_btn)
@@ -1938,7 +1952,7 @@ func _apply_seated() -> void:
 		_opp[i]["aggression"] = float(r.get("aggression", 0.4))
 		_opp[i]["bluff_rate"] = float(r.get("bluff_rate", -1.0))
 
-func _add_regulars_notebook(vb: VBoxContainer) -> void:
+func _add_regulars_notebook(vb: VBoxContainer, shown: Array[String] = []) -> void:
 	var lines: Array = []
 	if _debt_after != "":
 		lines.append("[color=#c9a227]%s[/color]" % _debt_after)
@@ -1964,9 +1978,12 @@ func _add_regulars_notebook(vb: VBoxContainer) -> void:
 		if reason != "":
 			notes.append(REGULARS.gone_line(rid, reason))
 		for k in range(REGULARS.tells_known(GameState.flags, rid)):
-			notes.append(REGULARS.tell_note(rid, k))
-	lines.append("[color=#c0c8d0]" + _tr("수첩", "Notebook") + "[/color]")
-	if notes.is_empty():
+			var note := REGULARS.tell_note(rid, k)
+			if not shown.has(note):
+				notes.append(note)
+	if shown.is_empty() or not notes.is_empty():
+		lines.append("[color=#c0c8d0]" + _tr("수첩", "Notebook") + "[/color]")
+	if notes.is_empty() and shown.is_empty():
 		lines.append("[color=#6a7485]" + _tr("아직 적은 게 없다.", "Nothing written yet.") + "[/color]")
 	else:
 		for n in notes:
