@@ -131,5 +131,117 @@
     "ja": "{asset}を強制決済・受取額 {amount}",
     "zh-CN": "{asset}强制平仓 · 实收 {amount}",
     "zh-TW": "{asset}強制平倉 · 實收 {amount}"
+  },
+  "trading.review.next": {
+    "ko": "다음 시세 W{week} · 월초",
+    "en": "Next quotes W{week} · month opens",
+    "ja": "次の更新 W{week}・月初",
+    "zh-CN": "下次行情 W{week} · 月初",
+    "zh-TW": "下次行情 W{week} · 月初"
+  },
+  "trading.review.final": {
+    "ko": "마지막 달 시세",
+    "en": "Final month’s quotes",
+    "ja": "最終月の相場",
+    "zh-CN": "最后一个月的行情",
+    "zh-TW": "最後一個月的行情"
+  },
+  "trading.review.button": {
+    "ko": "W{week} 시세 · 지난 판단 보기",
+    "en": "W{week} quotes · Review last decision",
+    "ja": "W{week} 相場・前回の判断",
+    "zh-CN": "W{week} 行情 · 回看上次决定",
+    "zh-TW": "W{week} 行情 · 回看上次決定"
+  },
+  "trading.review.title": {
+    "ko": "{asset} · W{updated} 시세",
+    "en": "{asset} · W{updated} quotes",
+    "ja": "{asset}・W{updated} の相場",
+    "zh-CN": "{asset} · W{updated} 行情",
+    "zh-TW": "{asset} · W{updated} 行情"
+  },
+  "trading.review.buy": {
+    "ko": "매수",
+    "en": "Bought",
+    "ja": "買付",
+    "zh-CN": "买入",
+    "zh-TW": "買入"
+  },
+  "trading.review.sell": {
+    "ko": "매도",
+    "en": "Sold",
+    "ja": "売却",
+    "zh-CN": "卖出",
+    "zh-TW": "賣出"
+  },
+  "trading.review.hold": {
+    "ko": "보유 유지",
+    "en": "Held",
+    "ja": "保有継続",
+    "zh-CN": "继续持有",
+    "zh-TW": "繼續持有"
+  },
+  "trading.review.cash": {
+    "ko": "매수 보류",
+    "en": "Stayed in cash",
+    "ja": "買付を見送り",
+    "zh-CN": "暂不买入",
+    "zh-TW": "暫不買入"
+  },
+  "trading.review.decision": {
+    "ko": "W{week}의 결정   {action}",
+    "en": "W{week} decision   {action}",
+    "ja": "W{week} の判断   {action}",
+    "zh-CN": "W{week} 的决定   {action}",
+    "zh-TW": "W{week} 的決定   {action}"
+  },
+  "trading.review.evidence": {
+    "ko": "그날 매매판에 뜬 말   {text}",
+    "en": "On the board that day   {text}",
+    "ja": "あの時の取引画面   {text}",
+    "zh-CN": "当时交易屏上的消息   {text}",
+    "zh-TW": "當時交易畫面上的消息   {text}"
+  },
+  "trading.review.quote": {
+    "ko": "종목 시세   {from} → {to} ({change})",
+    "en": "Market price   {from} → {to} ({change})",
+    "ja": "相場   {from} → {to} ({change})",
+    "zh-CN": "市场价格   {from} → {to} ({change})",
+    "zh-TW": "市場價格   {from} → {to} ({change})"
+  },
+  "trading.review.position": {
+    "ko": "보유분 평가액   {value} · 평가손익 {pnl}",
+    "en": "Position value   {value} · Unrealized P/L {pnl}",
+    "ja": "保有分評価額   {value}・評価損益 {pnl}",
+    "zh-CN": "持仓市值   {value} · 浮动盈亏 {pnl}",
+    "zh-TW": "持倉市值   {value} · 未實現損益 {pnl}"
+  },
+  "trading.review.no_position": {
+    "ko": "갱신 당시 보유 수량 0",
+    "en": "No units held at the update",
+    "ja": "更新時の保有数 0",
+    "zh-CN": "更新时持仓为 0",
+    "zh-TW": "更新時持倉為 0"
+  },
+  "trading.review.costs": {
+    "ko": "그날 이 종목 거래   수수료 {fees} · 실현손익 {realized}",
+    "en": "That visit, this asset   Fees {fees} · Realized P/L {realized}",
+    "ja": "当日のこの銘柄   手数料 {fees}・実現損益 {realized}",
+    "zh-CN": "当次该资产交易   手续费 {fees} · 已实现盈亏 {realized}",
+    "zh-TW": "當次該資產交易   手續費 {fees} · 已實現損益 {realized}"
+  },
+  "trading.review.estimate": {
+    "ko": "예전 매수 원가가 남지 않아 손익은 추정치다.",
+    "en": "P/L is estimated where the original entry cost is missing.",
+    "ja": "過去の取得費用が不明な分の損益は推定値。",
+    "zh-CN": "以往买入成本不详的部分按估算盈亏显示。",
+    "zh-TW": "以往買入成本不詳的部分按估算損益顯示。"
+  },
+  "trading.review.rates": {
+    "ko": "수수료 매수 {buy} · 매도 0.5%",
+    "en": "Fees  Buy {buy} · Sell 0.5%",
+    "ja": "手数料  買付 {buy}・売却 0.5%",
+    "zh-CN": "手续费  买入 {buy} · 卖出 0.5%",
+    "zh-TW": "手續費  買入 {buy} · 賣出 0.5%"
   }
 }

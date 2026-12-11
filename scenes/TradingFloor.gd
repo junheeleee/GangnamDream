@@ -33,6 +33,8 @@ var _review_amounts: Label
 var _confirm: Button
 var _cancel: Button
 var _pending_order: Dictionary = {}
+var _previous_button: Button
+var _reading_previous := false
 
 var inv                              # InvestmentSystem (MainGame 주입)
 var _selected: String = ""
@@ -195,12 +197,21 @@ func _build_ui() -> void:
 	orders.offset_bottom = -48
 	add_child(orders)
 
+	var market_note := HBoxContainer.new()
+	orders.add_child(market_note)
 	_trade_label = Label.new()
+	_trade_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_trade_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_font_for(_trade_label)
 	_trade_label.add_theme_font_size_override("font_size", 12)
 	_trade_label.add_theme_color_override("font_color", Color("#9aa4b8"))
-	orders.add_child(_trade_label)
+	market_note.add_child(_trade_label)
+	_previous_button = Button.new()
+	_style_btn(_previous_button, "#162436", "#4d6887")
+	_make_focusable(_previous_button, "last_decision")
+	_previous_button.pressed.connect(_read_price_review)
+	market_note.add_child(_previous_button)
+	_previous_button.hide()
 
 	_buy_row = HBoxContainer.new()
 	_buy_row.add_theme_constant_override("separation", 6)
@@ -363,12 +374,20 @@ func _open_order(side: String, ratio: float) -> void:
 
 
 func _dismiss_order() -> void:
+	_reading_previous = false
+	_review_amounts.custom_minimum_size.x = 0
+	_review_amounts.autowrap_mode = TextServer.AUTOWRAP_OFF
+	_cancel.show()
+	_confirm.show()
 	_pending_order.clear()
 	_review.hide()
 	_restore_focus()
 
 
 func _confirm_order() -> void:
+	if _reading_previous:
+		_dismiss_order()
+		return
 	if not _review.visible or _pending_order.is_empty():
 		return
 	var order := _pending_order.duplicate()
@@ -421,6 +440,9 @@ func _on_close() -> void:
 	if _review.visible:
 		_dismiss_order()
 		return
+	if FULL_STORY_FLOW.is_full_run():
+		var watched_asset: String = _selected if _session_orders.is_empty() else str(_session_orders.back().asset_id)
+		FULL_STORY_FLOW.TRADING_SESSION.remember_decision(watched_asset, _session_orders, _shown_evidence(watched_asset))
 	BGMPlayer.leave_activity_ambience("office", true)
 	visible = false
 	closed.emit()
@@ -573,6 +595,8 @@ func _enabled_order_buttons(row: HBoxContainer) -> Array[Button]:
 
 func _wire_order_focus(first_asset: Button) -> void:
 	var rows: Array = [[_close_button]]
+	if _previous_button.visible:
+		rows.append([_previous_button])
 	for row in [_buy_row, _sell_row, _bank_row]:
 		if not row.visible:
 			continue
@@ -711,6 +735,8 @@ func _refresh() -> void:
 	_chart.queue_redraw()
 
 	# 거래 컨트롤
+	if not full_run:
+		_previous_button.hide()
 	_build_trade_controls(cash, qty, price, ap)
 	_refresh_bank_row()
 
@@ -866,14 +892,16 @@ func _refresh_headlines() -> void:
 ## ORDER-835 E5: what people around Minjun say while a crypto mania runs. It
 ## turns as greed climbs; the last stage is the top a reader sells into.
 ## After the break the room goes quiet. No number, no advice.
-static func overheard_line() -> String:
-	var mania: Dictionary = GameState.market_context.get("crypto_bubble", {})
+static func overheard_line(context: Dictionary = GameState.market_context) -> String:
+	var mania: Variant = context.get("crypto_bubble")
+	if not mania is Dictionary:
+		return ""
 	if bool(mania.get("burst_now", false)):
 		return LocaleManager.ui("밤에 단톡방을 열었다. 어제 올라온 코인 얘기가 아직 맨 아래다.",
 			"I open the group chat that night. Yesterday’s message about the coin is still the last one.")
 	if not bool(mania.get("active", false)):
 		return ""
-	var greed := int(GameState.market_context.get("fear_greed", 50))
+	var greed := int(context.get("fear_greed", 50))
 	if greed >= 85:
 		return LocaleManager.ui("택시 기사와 백미러로 눈이 마주친다. “손님도 그 코인 하시죠?”",
 			"The cabby catches my eye in the mirror. “You’re in on that coin too, right?”")
@@ -895,40 +923,114 @@ static func _headline_month_key(row: Dictionary) -> String:
 ## Show this month's real market bulletins first, then fill the remaining room
 ## with regular news. Both resolve in the current language after a load.
 static func latest_headlines(limit: int) -> Array:
-	var out: Array = []
+	var labels: Array = []
+	for fact in _headline_sources(limit):
+		labels.append(_review_evidence(fact))
+	return labels
+
+
+static func _headline_sources(limit: int) -> Array[Dictionary]:
+	var stories: Array[Dictionary] = []
 	if limit <= 0:
-		return out
-	var context: Dictionary = GameState.market_context
-	for headline in [MARKET.gangnam_bulletin(context.get("gangnam_boom")),
-			MARKET.crypto_bulletin(context.get("crypto_bubble"))]:
-		if not str(headline).is_empty():
-			out.append(headline)
-			if out.size() == limit:
-				return out
+		return stories
+	var boom: Variant = GameState.market_context.get("gangnam_boom")
+	if not MARKET.gangnam_bulletin(boom).is_empty():
+		stories.append({"kind": "gangnam", "category": "real_estate",
+			"started_now": boom.get("started_now", false), "ended_now": boom.get("ended_now", false)})
+	var mania: Variant = GameState.market_context.get("crypto_bubble")
+	if stories.size() < limit and not MARKET.crypto_bulletin(mania).is_empty():
+		stories.append({"kind": "crypto", "category": "crypto",
+			"started_now": mania.get("started_now", false), "burst_now": mania.get("burst_now", false)})
 	var news: Array = GameState.news_log
-	if news.is_empty() or not news.back() is Dictionary:
-		return out
+	if stories.size() >= limit or news.is_empty() or not news.back() is Dictionary:
+		return stories
 	var month_key := _headline_month_key(news.back())
 	for i in range(news.size() - 1, -1, -1):
-		var item: Variant = news[i]
-		if not item is Dictionary:
+		if not news[i] is Dictionary:
 			continue
-		var row: Dictionary = item
+		var row: Dictionary = news[i]
 		if _headline_month_key(row) != month_key:
 			break
-		# The log keeps the language it was drawn in; show the current one
-		# (Codex QA 2026-11-30: KO news stayed Korean after switching to EN).
-		var current: Dictionary = _current_template(str(row.get("id", "")))
-		if not current.is_empty():
-			row = current
-		var topics: Array = row.get("topics", [])
-		var topic := ""
-		if not topics.is_empty():
-			topic = str(topics[absi(hash(str(row.get("id", "")) + month_key)) % topics.size()])
-		out.append(str(row.get("headline", "")).format({"topic": topic}))
-		if out.size() >= limit:
+		var effect: Dictionary = row.get("market_effect", row.get("market_effects", {}))
+		var fact: Dictionary = {"kind": "news", "category": str(effect.get("category", "")), "id": row.get("id", ""), "month": month_key}
+		if _current_template(str(fact.id)).is_empty():
+			fact["fallback"] = {"headline": row.get("headline", ""), "topics": row.get("topics", [])}
+			fact["locale"] = LocaleManager.language
+		stories.append(fact)
+		if stories.size() == limit:
 			break
-	return out
+	return stories
+
+
+static func _headline_text(row: Dictionary, month_key: String) -> String:
+	var current: Dictionary = _current_template(str(row.get("id", "")))
+	if not current.is_empty():
+		row = current
+	var topics: Array = row.get("topics", [])
+	var topic := ""
+	if not topics.is_empty():
+		topic = str(topics[absi(hash(str(row.get("id", "")) + month_key)) % topics.size()])
+	return str(row.get("headline", "")).format({"topic": topic})
+
+
+static func _shown_evidence(asset: String) -> Dictionary:
+	var context: Dictionary = GameState.market_context
+	var mania: Variant = context.get("crypto_bubble")
+	if asset in ["bitcoin", "ethereum", "meme_coin"] and not overheard_line().is_empty():
+		return {"kind": "talk", "crypto_bubble": {"active": mania.get("active", false), "burst_now": mania.get("burst_now", false)},
+			"fear_greed": context.get("fear_greed", 50)}
+	var shown := _headline_sources(2 if overheard_line().is_empty() else 1)
+	var category: String = str(DataRegistry.get_asset(asset).get("category", ""))
+	for fact in shown:
+		if fact.get("category", "") == category:
+			return fact
+	return {} if shown.is_empty() else shown[0]
+
+
+static func _review_evidence(fact: Dictionary) -> String:
+	match fact.get("kind", ""):
+		"talk": return overheard_line(fact)
+		"gangnam": return MARKET.gangnam_bulletin(fact)
+		"crypto": return MARKET.crypto_bulletin(fact)
+		"news":
+			var row: Dictionary = fact.get("fallback", {}).duplicate() if fact.get("locale") == LocaleManager.language else {}
+			row["id"] = fact.id
+			return _headline_text(row, str(fact.month))
+	return ""
+
+
+func _read_price_review() -> void:
+	var row: Dictionary = GameState.market_context.get("desk_review", {})
+	if row.is_empty() or _review.visible:
+		return
+	var values := {
+		"asset": _name_of(str(row.asset)), "week": int(row.turn), "updated": int(row.updated),
+		"from": _quote_price(row.entry), "to": _quote_price(row.price),
+		"change": "%+.2f%%" % (100.0 * (float(row.price) / float(row.entry) - 1.0)),
+		"action": _bank_copy("trading.review." + str(row.action), "", {}),
+		"value": _quote_price(row.value), "pnl": LocaleManager.format_whole_won(int(row.value) - int(row.cost), true),
+		"fees": _quote_price(row.fees), "realized": LocaleManager.format_whole_won(int(row.realized), true)}
+	_review_title.text = _bank_copy("trading.review.title", "", values)
+	var lines := PackedStringArray([_bank_copy("trading.review.decision", "", values)])
+	var evidence := _review_evidence(row.evidence)
+	if not evidence.is_empty():
+		lines.append(_bank_copy("trading.review.evidence", "", {"text": evidence}))
+	lines.append(_bank_copy("trading.review.quote", "", values))
+	if row.holding:
+		lines.append(_bank_copy("trading.review.position", "", values))
+	else:
+		lines.append(_bank_copy("trading.review.no_position", "", {}))
+	lines.append(_bank_copy("trading.review.costs", "", values))
+	if row.estimated:
+		lines.append(_bank_copy("trading.review.estimate", "", {}))
+	_review_amounts.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_review_amounts.custom_minimum_size.x = minf(520.0, get_viewport_rect().size.x - 96)
+	_review_amounts.text = "\n".join(lines)
+	_reading_previous = true
+	_cancel.hide()
+	_confirm.text = _tr("닫기", "Close")
+	_review.show()
+	_confirm.grab_focus()
 
 
 static func _current_template(news_id: String) -> Dictionary:
@@ -947,7 +1049,14 @@ static func october_wallet() -> String:
 
 ## Full story: ratio buttons only, spent against this session's orders.
 func _build_full_story_trade_controls(cash: float, qty: float, price: float) -> void:
-	var note := _tr("매수 수수료 0.3%  ·  매도 수수료 0.5%  ·  시세는 매월 갱신", "Buy fee 0.3%  ·  Sell fee 0.5%  ·  Prices update monthly")
+	var next_week: int = GameState.turn + 5 - GameState.week_of_month
+	var update_key: String = "trading.review.next" if next_week <= GameState.RUN_TURN_LIMIT else "trading.review.final"
+	var update_text := _bank_copy(update_key, "", {"week": next_week})
+	var review: Dictionary = GameState.market_context.get("desk_review", {})
+	_previous_button.visible = not review.is_empty()
+	if _previous_button.visible:
+		_previous_button.text = _bank_copy("trading.review.button", "", {"week": int(review.updated)})
+	var note := update_text + "  ·  " + _bank_copy("trading.review.rates", "", {"buy": "%.1f%%" % inv.buy_fee(100)})
 	if GameState.turn >= 37 and GameState.turn <= 40:
 		note = october_wallet() + "\n" + note
 	if int(GameState.mental) < 70:

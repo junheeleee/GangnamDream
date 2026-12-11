@@ -20,6 +20,60 @@ static func sale_line(sale: Dictionary) -> String:
 		"profit": LocaleManager.format_whole_won(profit, true), "rate": rate})
 
 
+## Closing a desk visit remembers one decision. A monthly price publication
+## consumes it once, even when the player sees that publication much later.
+static func remember_decision(asset: String, orders: Array, evidence: Dictionary) -> void:
+	if asset.is_empty():
+		return
+	var context: Dictionary = GameState.market_context
+	var old: Dictionary = context.get("desk_decision", {})
+	if orders.is_empty() and int(old.get("turn", -1)) == GameState.turn:
+		return
+	var quote := float(GameState.market_prices.get(asset, 0))
+	if quote <= 0:
+		return
+	var action: String = "hold" if GameState.portfolio.has(asset) else "cash"
+	var fees := 0
+	var realized := 0
+	var estimated := false
+	for fill_row in orders:
+		if fill_row.asset_id != asset:
+			continue
+		action = str(fill_row.side)
+		var cash := roundi(fill_row.cash)
+		if action == "sell":
+			fees += roundi(fill_row.quantity * fill_row.price) - cash
+			realized += roundi(fill_row.profit)
+			estimated = estimated or bool(fill_row.get("cost_estimated", true))
+		else:
+			fees += roundi(fill_row.fee)
+	context["desk_decision"] = {"turn": GameState.turn, "asset": asset, "entry": quote,
+		"action": action, "fees": fees, "realized": realized, "estimated": estimated, "evidence": evidence}
+
+
+static func settle_price_review() -> void:
+	var context: Dictionary = GameState.market_context
+	var decision: Dictionary = context.get("desk_decision", {})
+	if decision.is_empty() or int(decision.turn) >= GameState.turn:
+		return
+	var asset := str(decision.asset)
+	var price := float(GameState.market_prices.get(asset, 0))
+	if price <= 0:
+		return
+	var position: Dictionary = GameState.portfolio.get(asset, {})
+	var quantity := float(position.get("quantity", 0))
+	var cost := int(position.get("cost_won", roundi(quantity * float(position.get("avg_price", 0)))))
+	var review: Dictionary = decision.duplicate(true)
+	review["updated"] = GameState.turn
+	review["price"] = price
+	review["value"] = roundi(price * quantity)
+	review["cost"] = cost
+	review["holding"] = quantity > 0
+	review["estimated"] = bool(review.estimated) or (quantity > 0 and position.get("cost_estimated", not position.has("cost_won")))
+	context["desk_review"] = review
+	context.erase("desk_decision")
+
+
 const BANK_STEP := 1_000_000
 const SELECTORS := ["last_board_gain", "last_board_loss", "last_board_concentrated"]
 

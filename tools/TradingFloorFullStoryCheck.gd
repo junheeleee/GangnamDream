@@ -26,6 +26,7 @@ func _ready() -> void:
 	_check_paycheck_quote_access()
 	_check_unlocks()
 	_check_sale_cost_basis()
+	await _check_last_decision_review()
 	await _check_full_run_session()
 	await _check_pad_order_path()
 	await _check_bank_steps()
@@ -409,6 +410,73 @@ func _check_sale_cost_basis() -> void:
 	print("TRADING_COST_WITNESS %s" % JSON.stringify({"basis": basis, "partial": partial, "remaining":old_basis,
 		"final":final, "legacy":old, "round_trip":exact, "lev_sale":leveraged_sale}))
 	market.free()
+
+
+func _check_last_decision_review() -> void:
+	var previously_closed := _closed
+	var pair: Array = _fresh(true)
+	var board: Control = pair[1]
+	GameState.turn = 21
+	GameState.week_of_month = 1
+	GameState.mental = 100
+	GameState.money = 5342300
+	GameState.flags["crypto_seen"] = true
+	GameState.market_context["crypto_bubble"] = {"active":true}
+	GameState.market_context["fear_greed"] = 86
+	GameState.market_prices["meme_coin"] = 100
+	board.open()
+	board._selected = "meme_coin"
+	board._do_buy(100000)
+	board._on_close()
+	var pending: Dictionary = GameState.market_context.desk_decision.duplicate(true)
+	_expect(pending.action == "buy" and pending.fees == 300 and pending.evidence.kind == "talk"
+		and not GameState.market_context.has("desk_review"), "the buy did not retain the quote and heard rumour")
+	board.open()
+	board._on_close()
+	_expect(pending == GameState.market_context.desk_decision, "same-week revisit replaced an actual order")
+	GameState.turn = 25
+	GameState.market_prices["meme_coin"] = 70
+	GameState.market_context["crypto_bubble"] = {}
+	GameState.add_settled_cash(2500000)
+	FLOW.TRADING_SESSION.settle_price_review()
+	var first: Dictionary = GameState.market_context.desk_review.duplicate(true)
+	_expect(first.turn == 21 and first.updated == 25 and first.price == 70 and first.entry == 100
+		and first.cost == 100000 and first.value == 69790 and first.realized == 0 and first.fees == 300,
+		"an unrelated deposit or an incorrect rumour changed the position return")
+	var archive: Dictionary = JSON.parse_string(JSON.stringify(GameState.serialize(), "", true, true))
+	GameState.load_from_dict(archive)
+	FLOW.TRADING_SESSION.settle_price_review()
+	_expect(FLOW.TRADING_SESSION.same_persisted_book(first, GameState.market_context.desk_review), "reloading or settling again issued another review")
+	var prior_language := str(LocaleManager.language)
+	for lang in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
+		LocaleManager.set_language(lang)
+		board.open()
+		board._read_price_review()
+		var shown := str(board._review_amounts.text)
+		_expect("-30,210" in shown and "69,790" in shown and "300" in shown and "{text}" not in shown
+			and board._review.visible and not board._cancel.visible,
+			"incorrect or unformatted review in %s" % lang)
+		print("TRADING_REVIEW_LOCALE %s %s" % [lang, shown.replace("\n", " | ")])
+		board._on_close()
+		board._selected = "meme_coin"
+		board._on_close()
+	LocaleManager.set_language(prior_language)
+	_expect(GameState.market_context.desk_decision.action == "hold", "holding a position produced a trade")
+	GameState.turn = 29
+	FLOW.TRADING_SESSION.settle_price_review()
+	_expect(GameState.market_context.desk_review.action == "hold" and GameState.market_context.desk_review.fees == 0,
+		"holding incurred a fee")
+	board.open()
+	board._selected = "samsung"
+	board._on_close()
+	GameState.turn = 33
+	FLOW.TRADING_SESSION.settle_price_review()
+	_expect(GameState.market_context.desk_review.action == "cash" and not GameState.market_context.desk_review.holding
+		and GameState.market_context.desk_review.value == 0, "staying in cash invented a holding")
+	for node: Node in pair:
+		node.queue_free()
+	await get_tree().process_frame
+	_closed = previously_closed
 
 
 func _check_settled_fills(summary: Dictionary) -> void:

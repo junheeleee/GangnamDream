@@ -118,6 +118,8 @@ func process_month(news_items):
 	_record_price_history()
 	_apply_dividends()
 	_check_margin_calls()
+	if FULL_STORY_FLOW.is_full_run():
+		TRADING_SESSION.settle_price_review()
 	portfolio_updated.emit()
 
 func buy_fee(committed: float) -> float:
