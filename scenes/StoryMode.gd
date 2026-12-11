@@ -1873,6 +1873,7 @@ func _add_story_volume_row(
 		label.add_theme_font_override("font", _font)
 	row.add_child(label)
 	var slider := HSlider.new()
+	UIStyle.apply_slider_accent(slider)
 	slider.min_value = 0.0
 	slider.max_value = 1.0
 	slider.step = 0.05
@@ -10674,7 +10675,7 @@ func _make_choice_button(text: String, idx: int, display_num: int = -1,
 	normal.set_border_width_all(0)
 	focus.set_border_width_all(0)
 	focus.border_width_bottom = 2
-	focus.border_color = Color(UIStyle.UI_INK_FOCUS)
+	focus.border_color = UIStyle.Brand.GOLD
 	var pressed = normal.duplicate()
 	pressed.bg_color = veil_focus.darkened(0.2)
 	pressed.border_color = focus_col.darkened(0.12)
@@ -10746,7 +10747,7 @@ func _arm_hold_choice(btn: Button, idx: int, seconds: float) -> void:
 	var ink := ColorRect.new()
 	ink.name = "HoldInk"
 	ink.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	ink.color = Color(UIStyle.UI_INK_FOCUS)
+	ink.color = UIStyle.Brand.GOLD
 	ink.anchor_left = 0.0
 	ink.anchor_right = 0.0
 	ink.anchor_top = 1.0

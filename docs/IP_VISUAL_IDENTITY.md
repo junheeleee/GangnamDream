@@ -152,13 +152,8 @@ rules and keep its title clear of all faces. No current render is implied here.
 
 ## Wordmark Contract
 
-The current gold skyline logo is a concept asset, not production identity.
+The approved Korean and English gold skyline wordmarks live in `assets/branding/`. Both use the same Seoul skyline and N Seoul Tower. The English lockup stacks GANGNAM over DREAM. The [UI palette](UI_ART_DIRECTION.md#팔레트) defines how the title gold carries into controls.
 
-- Build a custom squared Hangul wordmark from the proportions of a goshiwon window and a high-rise facade.
-- Keep one imperfect or interrupted horizontal stroke to suggest a life that does not align cleanly.
-- Primary wordmark is pale concrete on dark glass. Black and light monochrome variants are required.
-- English `GANGNAM DREAM` is a compact secondary lockup, not a larger separate brand.
-- No coin, crown, stock arrow, luxury-car badge, or gold gradient.
 - The wordmark must remain readable in the current 462x174 capsule and its 120x45/184x69 reductions, and as a monochrome enamel-pin silhouette. Historical 231x87 proof remains historical.
 
 ## Start Screen Contract

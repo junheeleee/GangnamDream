@@ -1,6 +1,7 @@
 extends Control
 
 const TITLE_PANEL_INSET := 18
+const TITLE_LOGO_WIDTH_RATIO := 0.90
 const LaunchPreferences := preload("res://scenes/ui/LaunchPreferences.gd")
 const GangnamWordmarkScript := preload("res://scenes/ui/GangnamWordmark.gd")
 const LivingSceneLayerScript := preload("res://scenes/ui/LivingSceneLayer.gd")
@@ -376,13 +377,18 @@ func _horizontal_scrim_texture() -> GradientTexture2D:
 	texture.fill_to = Vector2(1.0, 0.5)
 	return texture
 
-func _title_wordmark(font_size: int = 66) -> VBoxContainer:
-	return GangnamWordmarkScript.new(font_size)
+func _title_wordmark() -> GangnamWordmarkScript:
+	return GangnamWordmarkScript.new()
+
 
 func _center_title_above_menu(slot: Control) -> void:
 	if slot.get_child_count() == 0:
 		return
-	var mark := slot.get_child(0) as Control
+	var mark := slot.get_child(0) as GangnamWordmarkScript
+	if slot.size.x <= 0.0 or slot.size.y <= 12.0:
+		return
+	mark.fit_inside(Vector2(slot.size.x * TITLE_LOGO_WIDTH_RATIO, slot.size.y - 12.0))
+	mark.reset_size()
 	var origin := slot.get_global_rect().position
 	# The commands keep their layout even while the press-any-key layer hides them.
 	# Use the first occupied row (including a save note when present) as the lower edge.
@@ -502,6 +508,7 @@ func _build_ui():
 	wordmark.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	wordmark.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	column.add_child(wordmark)
+	wordmark.add_child(_title_wordmark())
 	wordmark.resized.connect(_center_title_above_menu.bind(wordmark))
 	var fit_title := func():
 		var canvas := get_viewport_rect().size
@@ -510,18 +517,6 @@ func _build_ui():
 		var panel_right := canvas.x * 0.5 + (624.0 - 960.0) * art_scale
 		margin.add_theme_constant_override("margin_right", roundi(canvas.x - panel_right) + TITLE_PANEL_INSET)
 		var compact := canvas.y <= 680
-		if wordmark.has_meta("compact") and wordmark.get_meta("compact") == compact:
-			_center_title_above_menu(wordmark)
-			return
-		wordmark.set_meta("compact", compact)
-		for part in wordmark.get_children():
-			wordmark.remove_child(part)
-			part.queue_free()
-		var mark := _title_wordmark(39 if compact else 64)
-		wordmark.add_child(mark)
-		mark.reset_size()
-		wordmark.custom_minimum_size.y = mark.size.y
-		_center_title_above_menu(wordmark)
 		margin.add_theme_constant_override("margin_top", 20 if compact else 48)
 		margin.add_theme_constant_override("margin_bottom", 16 if compact else 46)
 		column.add_theme_constant_override("separation", 5 if compact else 10)
@@ -752,9 +747,9 @@ func _title_command_button(text: String, quiet: bool = false, primary: bool = fa
 	button.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	button.mouse_entered.connect(button.grab_focus)
 	button.add_theme_font_size_override("font_size", 17)
-	button.add_theme_color_override("font_color", Color("#cbd1d8") if quiet else Color("#eef1f4"))
-	button.add_theme_color_override("font_hover_color", Color("#ffffff"))
-	button.add_theme_color_override("font_focus_color", Color("#ffffff"))
+	button.add_theme_color_override("font_color", Color("#cbd1d8") if quiet else UIStyle.Brand.PAPER)
+	button.add_theme_color_override("font_hover_color", UIStyle.Brand.GOLD)
+	button.add_theme_color_override("font_focus_color", UIStyle.Brand.GOLD)
 	button.add_theme_color_override("font_disabled_color", Color("#4e5661"))
 
 	var normal := StyleBoxFlat.new()
@@ -767,7 +762,7 @@ func _title_command_button(text: String, quiet: bool = false, primary: bool = fa
 
 	var hover := normal.duplicate()
 	hover.bg_color = Color(0.075, 0.085, 0.102, 0.76)
-	hover.border_color = Color("#c8d0d9", 0.74)
+	hover.border_color = UIStyle.Brand.GOLD
 	hover.border_width_left = 4
 
 	var pressed := hover.duplicate()
@@ -775,20 +770,15 @@ func _title_command_button(text: String, quiet: bool = false, primary: bool = fa
 
 	var focus := hover.duplicate()
 	focus.bg_color = Color(0.095, 0.107, 0.124, 0.86)
-	focus.border_color = Color("#f0f3f6")
+	focus.border_color = UIStyle.Brand.GOLD
 	focus.border_width_left = 5
 	focus.border_width_top = 1
 	focus.border_width_right = 1
 	focus.border_width_bottom = 1
 
+	button.add_theme_color_override("font_pressed_color", UIStyle.Brand.PAPER)
 	if primary:
-		normal.bg_color = Color("#e4e8ed")
-		hover.bg_color = Color("#f6f8fa")
-		focus.bg_color = Color("#f6f8fa")
-		focus.border_color = Color("#87919d")
-		pressed.bg_color = Color("#b8c2ce")
-		for state in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
-			button.add_theme_color_override(state, Color("#10151b"))
+		normal.bg_color = UIStyle.Brand.INK
 		button.add_theme_font_override("font", FontKit.ui_bold())
 	var disabled := normal.duplicate()
 	disabled.bg_color = Color(0.02, 0.024, 0.031, 0.24)
@@ -3125,6 +3115,7 @@ func _build_display_settings_menu(parent: Control) -> void:
 	intensity_label.custom_minimum_size = Vector2(132, 0)
 	intensity_row.add_child(intensity_label)
 	var intensity_slider := HSlider.new()
+	UIStyle.apply_slider_accent(intensity_slider)
 	intensity_slider.min_value = 0.0
 	intensity_slider.max_value = 1.0
 	intensity_slider.step = 0.10

@@ -46,6 +46,7 @@ var font_bold:     Font = null
 # 패널·버튼은 배경과 같은 종이 입자를 입는다. 셰이더는 글자·아이콘·그림을
 # 건드리지 않고 스타일박스 면과 테두리에만 결을 준다. 모서리는 종이 가장자리처럼
 # 거의 각지게 둔다. 원본 질감이 생기면 이 한 곳에서 교체한다.
+const Brand := preload("res://assets/branding/GangnamPalette.gd")
 const UI_MATERIAL_SHADER := preload("res://assets/shaders/ui_material.gdshader")
 const UI_MATERIAL_MAX_RADIUS := 2
 const UI_INK_FOCUS := "#e9dfc6"
@@ -132,7 +133,7 @@ func _normalize_ui_corners(control: Control) -> void:
 				if flat.get_corner_radius(corner) > UI_MATERIAL_MAX_RADIUS:
 					flat.set_corner_radius(corner, UI_MATERIAL_MAX_RADIUS)
 			if is_button and not in_activity:
-				_shape_paper_button_box(flat, style_name)
+				_shape_paper_button_box(flat, style_name, control)
 			flat.set_block_signals(false)
 			if _flat_shape_signature(flat) != before:
 				flat.emit_changed()
@@ -147,17 +148,23 @@ func _flat_shape_signature(flat: StyleBoxFlat) -> Array:
 
 ## 평면 웹 버튼의 1px 테두리를 걷고 종이 탭처럼 아랫변 그림자만 남긴다.
 ## 포커스는 같은 대상에 찍는 잉크 밑줄이다(호버와 포커스는 같은 대상).
-func _shape_paper_button_box(flat: StyleBoxFlat, style_name: String) -> void:
+func _shape_paper_button_box(flat: StyleBoxFlat, style_name: String, control: Control) -> void:
 	if style_name == "focus" or style_name == "hover":
 		var bordered := flat.border_width_left > 0 or flat.border_width_top > 0 \
 				or flat.border_width_right > 0 or flat.border_width_bottom > 0
 		if style_name == "hover" and not bordered:
 			return
-		flat.border_color = Color(UI_INK_FOCUS)
+		var surface := Brand.INK
+		var normal := control.get_theme_stylebox("normal") as StyleBoxFlat
+		if normal != null:
+			surface = surface.blend(normal.bg_color)
+		if flat != normal and flat.draw_center:
+			surface = surface.blend(flat.bg_color)
+		flat.border_color = Brand.focus_on(surface)
 		flat.border_width_left = 0
 		flat.border_width_top = 0
 		flat.border_width_right = 0
-		flat.border_width_bottom = 2
+		flat.border_width_bottom = 3
 		return
 	var uniform_thin := flat.border_width_left <= 1 and flat.border_width_top <= 1 \
 			and flat.border_width_right <= 1 and flat.border_width_bottom <= 1
@@ -272,6 +279,12 @@ func btn_style(bg: String, radius: int = 6) -> StyleBoxFlat:
 	s.set_corner_radius_all(radius)
 	return s
 
+## Settings sliders use the same accent for the active track and keyboard/pad thumb.
+func apply_slider_accent(slider: Slider) -> void:
+	var rest := slider.self_modulate
+	slider.focus_entered.connect(func(): slider.self_modulate = rest * Brand.GOLD)
+	slider.focus_exited.connect(func(): slider.self_modulate = rest)
+
 func btn_disabled_style() -> StyleBoxFlat:
 	var s = StyleBoxFlat.new()
 	s.bg_color = Color(C_BTN_DISABLED)
@@ -326,7 +339,7 @@ func apply_notice_panel(panel: PanelContainer, compact: bool = false) -> void:
 
 func apply_notice_scroll_frame(frame: Panel, focused: bool) -> void:
 	var style := btn_focus_style()
-	style.border_color = Color(C_TEXT_PRIMARY if focused else C_BORDER_ACCENT)
+	style.border_color = Brand.GOLD if focused else Color(C_BORDER_ACCENT)
 	style.set_border_width_all(2 if focused else 1)
 	style.set_corner_radius_all(4)
 	frame.add_theme_stylebox_override("panel", style)

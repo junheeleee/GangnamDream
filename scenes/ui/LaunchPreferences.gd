@@ -44,6 +44,7 @@ static func _volume_row(parent: Control, caption: String, value: float, change: 
 	label.custom_minimum_size.x = 150
 	row.add_child(label)
 	var slider := HSlider.new()
+	UIStyle.apply_slider_accent(slider)
 	slider.max_value = 1.0
 	slider.step = 0.05
 	slider.value = value
