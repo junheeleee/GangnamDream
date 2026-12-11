@@ -2,6 +2,8 @@
 
 ## 2026-12-11
 
+- [공식 영문 로고 확정](queue_archive/ORDER-842-LOGO-20261211.md). 서울의 능선을 따른 두 줄안, macOS .15.
+
 - [금빛 스카이라인](queue_archive/ORDER-842-LOGO-20261211.md). 기존 한글 원화와 새 영문 한 줄 로고, macOS .14·상점 8장 검수.
 
 - [공식 로고](queue_archive/ORDER-842-LOGO-20261211.md). 한글 두 줄 간격 31→11px. 시작 화면 5언어, Steam 8장, macOS 2026.12.11.13.

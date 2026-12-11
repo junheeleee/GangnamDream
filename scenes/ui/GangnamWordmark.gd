@@ -18,7 +18,7 @@ func _init(font_size: int = 66, subtitle: String = "", language: String = "") ->
 	_mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_mark.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	add_child(_mark)
-	var width := font_size * (3.8 if korean else 4.65)
+	var width := font_size * (3.8 if korean else 3.97)
 	var natural := _mark.texture.get_size()
 	_mark.custom_minimum_size = Vector2(width, width * natural.y / natural.x)
 	if not subtitle.is_empty():
