@@ -130,7 +130,8 @@ func _check_event_sound_boundaries() -> void:
 	for label in ["포장마차", "장마를 기억했다", "a monsoon last year", "civil defense siren"]:
 		_expect(AudioManager._event_cue_key({"id": "other", "description": label}) == "",
 			"localized prose selected a weather or siren effect")
-	for pair in [["kx_monsoon", "monsoon_rain"], ["kx_civil_defense_siren", "civil_defense_siren"]]:
+	for pair in [["kx_monsoon", "monsoon_rain"], ["season_rainy_commute", "monsoon_rain"],
+			["kx_civil_defense_siren", "civil_defense_siren"], ["kx_reserve_duty", ""], ["military_007", ""]]:
 		_expect(AudioManager._event_cue_key({"id": pair[0]}) == pair[1], "authored event cue missing")
 	var old_month: int = GameState.month
 	for month_case in [[1, "winter"], [7, "summer"]]:

@@ -514,7 +514,7 @@ func _event_cue_key(ev: Dictionary) -> String:
 	var event_id := str(ev.get("id", "")).to_lower()
 	if event_id == "kx_civil_defense_siren":
 		return "civil_defense_siren"
-	if event_id == "kx_monsoon":
+	if event_id in ["kx_monsoon", "season_rainy_commute"]:
 		return "monsoon_rain"
 	return ""
 
