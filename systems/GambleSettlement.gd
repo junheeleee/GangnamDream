@@ -77,7 +77,7 @@ static func _previous_free_cash(flags: Dictionary) -> int:
 	return total
 
 
-static func close_free_visit(flags: Dictionary, week: int, venue: String, number: int, rounds: int, net: int) -> bool:
+static func close_free_visit(flags: Dictionary, week: int, venue: String, number: int, rounds: int, net: int, recent_choices: Array = []) -> bool:
 	if week < 1 or rounds < 0 or not FREE_VENUES.has(venue) or number != free_visit_number(flags, week, venue):
 		return false
 	var ledger: Dictionary = flags.get(FREE_VISITS, {})
@@ -92,7 +92,12 @@ static func close_free_visit(flags: Dictionary, week: int, venue: String, number
 		row["last_rounds"] = rounds
 		row["last_net"] = net
 		var after_decline := false
-		for read: Dictionary in flags.get(FLOW.STATE_KEY, {}).get("read_receipts", {}).get(str(week), []):
+		var flow: Dictionary = flags.get(FLOW.STATE_KEY, {})
+		var scheduled: Dictionary = flow.get("activity_receipts", {}).get(str(week), {})
+		row["after_scheduled"] = scheduled.get("activity_id") == "racetrack" and scheduled.get("status") in ["closed", "cancelled"]
+		for read: Dictionary in recent_choices + flow.get("read_receipts", {}).get(str(week), []):
+			if int(read.get("turn", week)) != week:
+				continue
 			if read.get("event_id") in ["habit_race_saturday", "habit_race_regular"] and int(read.get("choice_index", -1)) == 1:
 				after_decline = true
 		row["after_decline"] = int(after_decline)

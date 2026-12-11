@@ -176,6 +176,11 @@ func _check_two_declines() -> void:
 	settlement.close_free_visit(restored, 109, "race", 3, 0, 0)
 	_expect(int(HABIT.race_history(restored, 110, []).declines) == 0, "return after refusal did not reset it")
 
+	restored[FLOW.STATE_KEY]["activity_receipts"] = {"109": {"activity_id": "racetrack", "status": "closed", "rounds": 1, "net": -1500}}
+	_expect(HABIT.race_history(restored, 110, []).get("net") == -1500, "scheduled race followed the free visit")
+	settlement.close_free_visit(restored, 109, "race", 4, 0, 0)
+	_expect(HABIT.race_history(restored, 110, []).last == "watch", "free spectator visit followed the scheduled bet")
+
 
 func _check_habitual_variant() -> void:
 	var flags := {"holdem_visited": true}

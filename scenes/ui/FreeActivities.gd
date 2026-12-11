@@ -376,7 +376,7 @@ func _end_visit(key: String, area: Control) -> void:
 		return
 	var result: Dictionary = session.get_session_summary()
 	if not SETTLEMENT.FREE_VENUES.has(key) or SETTLEMENT.close_free_visit(
-			GameState.flags, entry_week, key, visit_number, int(result.rounds), roundi(result.net)):
+			GameState.flags, entry_week, key, visit_number, int(result.rounds), roundi(result.net), GameState.event_log):
 		_post_visit(key, result)
 	session = null
 	# First-visit tutorials own focus until their last frame is gone.
