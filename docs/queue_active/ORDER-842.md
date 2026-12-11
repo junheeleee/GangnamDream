@@ -127,4 +127,4 @@ D6 플로어와 테이블은 92 BPM·16마디(41.739초)를 공유하고 입장�
 
 ### Codex 의견 (2026-12-11)
 
-[~] [D8 표면 검수·수첩·채팅·다은·정선 원화 비교](../queue_archive/ORDER-842-ART-CONTINUITY.md)
+[x] [D8 표면 검수·수첩·채팅·다은·정선 원화 비교](../queue_archive/ORDER-842-ART-CONTINUITY.md)
