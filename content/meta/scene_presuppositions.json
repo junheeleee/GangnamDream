@@ -5474,6 +5474,100 @@
   "recovery_one_month_clean": {
    "reviewed": "2026-12-10",
    "checks": []
+  },
+  "arc_sangchul_mirror": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "happened",
+     "quote": "아버지가 쓰러진 뒤에도",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_father_03"
+      }
+     ]
+    },
+    {
+     "kind": "alive",
+     "quote": "병동 번호가 잠금 화면에",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "father_passed"
+      }
+     ]
+    }
+   ],
+   "note": "12-11 Codex 요청(93주). 측정 54판에서 미노출이라 정적 등록"
+  },
+  "arc_career_ceiling": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "job",
+     "quote": "월급명세서와 계산기를",
+     "require": [
+      {
+       "path": "job",
+       "op": "truthy"
+      }
+     ]
+    },
+    {
+     "kind": "happened",
+     "quote": "임상철에게서 자신과 닮았다는 말을 들은 뒤",
+     "require": [
+      {
+       "path": "seen",
+       "op": "has",
+       "value": "arc_sangchul_mirror"
+      }
+     ]
+    }
+   ],
+   "note": "12-11 Codex 요청(94주). 변형 두 개는 93주 명함 앞면 선택을 읽는다"
+  },
+  "arc_y3_father_deferred_call": {
+   "reviewed": "2026-12-10",
+   "checks": [
+    {
+     "kind": "alive",
+     "quote": "세 번째 신호에 아버지가 받았다",
+     "require": [
+      {
+       "path": "flags",
+       "op": "lacks",
+       "value": "father_passed"
+      }
+     ]
+    },
+    {
+     "kind": "happened",
+     "quote": "주말 내내 병실 방문을 미뤘어요",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "father_visit_deferred"
+      }
+     ]
+    },
+    {
+     "kind": "happened",
+     "quote": "이번 주에 끝낸 대조표",
+     "require": [
+      {
+       "path": "flags",
+       "op": "has",
+       "value": "arc_y3_father_avoidance_document_seen"
+      }
+     ]
+    }
+   ],
+   "note": "12-11 Codex 요청(112주). 커피를 번호 없이 거절한 판 포함"
   }
  }
 }

@@ -73044,8 +73044,8 @@
         "target_sha256": "db88060fb71efe23eda802e808cee5ea0ec9efe05eecd7059f40c78963066ede"
       },
       "events:arc_final_week:/choices/2/result_text": {
-        "source_sha256": "3b0ab70336364e5ebc55624779eda7804eb36ba045ce64ec1b89109763274cce",
-        "target_sha256": "5086313997c9af584a9b6cf074d1c789aea633f5a5449a30ea1e5b81296e7fcc"
+        "source_sha256": "5ae98f621e940c59b698ea84ce5bb66f008ee6a1e13ed8adf42ec0780f8a4729",
+        "target_sha256": "72359f7b2611a868bea5f94ff0350fd8d90863f7d497bdf903cec82928194723"
       },
       "events:arc_final_week:/choices/2/text": {
         "source_sha256": "55b1e223cadffccf275f2e4a18b5d5e8e49483f1a520b10965cc65c08ebed350",
@@ -74476,20 +74476,20 @@
         "target_sha256": "b8efe306261f208656cf389346809cdce7f6021827f59088ef3b405b018b83eb"
       },
       "events:arc_daeun_wedding_groom_side:/description": {
-        "source_sha256": "ec97b8f7871d9e981848a76fb2de4d709cd89ec6fce432772d6a831a19a59299",
-        "target_sha256": "d153a4ae274a0d36ecda1486a072b3fcfe85c9195acc03083be65a32de665161"
+        "source_sha256": "756efaf2e5b175482a719abd0ecc62165bf44e1d38fad2f307aeada966bcf2cd",
+        "target_sha256": "fcdbd333fbe00b3f49ecff0d40df7d6adac8eeed398a5209f50af03b9b98de20"
       },
       "events:arc_daeun_wedding_groom_side:/description_if_known/father_reconciled": {
-        "source_sha256": "28f95640a4d188b3f8076a74fcd0543196234ee2e0fe6542339c2407e80497b3",
-        "target_sha256": "a67c1db5ae6afb2535ebd33be1641520d20383f69213bdea6524e65614368278"
+        "source_sha256": "81a1e2cbe06c01de6c42d6ef4266474b8c5c070011cb8341358822dc0241a314",
+        "target_sha256": "acc5e3a26c12b7275a6c3c6d13b80dfad249db112916a7eaa7f1a96b2fe14158"
       },
       "events:arc_daeun_wedding_groom_side:/description_if_known/father_reconciled&hyunsu_reconnected": {
-        "source_sha256": "c495353b3a6fb2d1d43eef722dffb44e4b676ac0644039cac6b3387afeae4115",
-        "target_sha256": "c178bc32f368ee68a6ce0ad3f072cdaefd9d17645cee574766900f22e400bc40"
+        "source_sha256": "7e93af998fef6f7d760b8fcc6e2384ad5411775dd1e60522089272bb6acd8489",
+        "target_sha256": "e8390c805d71489f6ea60c13046772ea8a525c2d60266a61d5584ab6c205d65d"
       },
       "events:arc_daeun_wedding_groom_side:/description_if_known/hyunsu_reconnected": {
-        "source_sha256": "f068f4e066d24455d28094dc60b7f3e53e39e2503397a2e2059993ae9a9f675c",
-        "target_sha256": "235672777b8b2f876529b9303b8ede7628673a83167a6d62b315901acdf53300"
+        "source_sha256": "a074a129aa75b08062b28f69b8f8167cedcc0f82a1919219c730d09362e8ad74",
+        "target_sha256": "0098d63483adec325f79c270a5fb5dd770cf1734d05a4ad489bccee8129a9634"
       },
       "events:arc_daeun_wedding_groom_side:/title": {
         "source_sha256": "e4882b1abc3428550ff08b95a6ab413cbc840866cb681e727ad891f03af8067c",
@@ -128270,8 +128270,8 @@
         "target_sha256": "fbaad1ebaafa2d6156ca42032299750f3d9628793f342710c4657b11f037d72c"
       },
       "events:arc_final_week:/choices/2/result_text": {
-        "source_sha256": "3b0ab70336364e5ebc55624779eda7804eb36ba045ce64ec1b89109763274cce",
-        "target_sha256": "3db499794863afbcc879f2bcf33d828940151eaf3e3e2a9cae9f748d33879a05"
+        "source_sha256": "5ae98f621e940c59b698ea84ce5bb66f008ee6a1e13ed8adf42ec0780f8a4729",
+        "target_sha256": "a9339b8d1fe690dd5434bd9e7adb40ef79d72d324882b117ad0ba82b8f605d40"
       },
       "events:arc_final_week:/choices/2/text": {
         "source_sha256": "55b1e223cadffccf275f2e4a18b5d5e8e49483f1a520b10965cc65c08ebed350",
@@ -129702,20 +129702,20 @@
         "target_sha256": "da6c48f7e054d4b90c5171a19b4e28baf7e956b89b25a40752444d6478082202"
       },
       "events:arc_daeun_wedding_groom_side:/description": {
-        "source_sha256": "ec97b8f7871d9e981848a76fb2de4d709cd89ec6fce432772d6a831a19a59299",
-        "target_sha256": "78242ca9530cd6dfb168c6ba85f62d072ff2af93713851f80bbb4b69f482f9b5"
+        "source_sha256": "756efaf2e5b175482a719abd0ecc62165bf44e1d38fad2f307aeada966bcf2cd",
+        "target_sha256": "68c947e6111fd9a644b5e8d6295c990adcd7abe1d194f04c4e9c1b3e02c0b226"
       },
       "events:arc_daeun_wedding_groom_side:/description_if_known/father_reconciled": {
-        "source_sha256": "28f95640a4d188b3f8076a74fcd0543196234ee2e0fe6542339c2407e80497b3",
-        "target_sha256": "65ccd5e2a93c5600c03911c0189015fd2c979df872bfa2491062a2d1ec9c7a4a"
+        "source_sha256": "81a1e2cbe06c01de6c42d6ef4266474b8c5c070011cb8341358822dc0241a314",
+        "target_sha256": "7a502e2d56edb48ea6525e4a5f3cfe2ca6ff64debc9b39d3d7c49ba347d1b7ef"
       },
       "events:arc_daeun_wedding_groom_side:/description_if_known/father_reconciled&hyunsu_reconnected": {
-        "source_sha256": "c495353b3a6fb2d1d43eef722dffb44e4b676ac0644039cac6b3387afeae4115",
-        "target_sha256": "b84f58da7d2230d333ca31b76fc7c4a780ecb00eff0cca6e2be11af127bd7e15"
+        "source_sha256": "7e93af998fef6f7d760b8fcc6e2384ad5411775dd1e60522089272bb6acd8489",
+        "target_sha256": "4f3af8d58d63376e6727b4274b5efe5b2eae71ff47ad136a380a9524460984a3"
       },
       "events:arc_daeun_wedding_groom_side:/description_if_known/hyunsu_reconnected": {
-        "source_sha256": "f068f4e066d24455d28094dc60b7f3e53e39e2503397a2e2059993ae9a9f675c",
-        "target_sha256": "4f0dc11072c47b665d7788036d52379e158366706ea2d8f6c743e05447fdddab"
+        "source_sha256": "a074a129aa75b08062b28f69b8f8167cedcc0f82a1919219c730d09362e8ad74",
+        "target_sha256": "37e8c260495ac8293ae2a12dafea578f29490380d1c71585c0d20750cd318348"
       },
       "events:arc_daeun_wedding_groom_side:/title": {
         "source_sha256": "e4882b1abc3428550ff08b95a6ab413cbc840866cb681e727ad891f03af8067c",
@@ -190148,8 +190148,8 @@
         "target_sha256": "276a552a34e8fdba1d91382cc50866d36a1fa48be25345382e219fe62d03e68d"
       },
       "events:arc_final_week:/choices/2/result_text": {
-        "source_sha256": "3b0ab70336364e5ebc55624779eda7804eb36ba045ce64ec1b89109763274cce",
-        "target_sha256": "084dc1aa43fab8f6a727c7891dcadb3765cd59d1461dcd47ae074a405a80392b"
+        "source_sha256": "5ae98f621e940c59b698ea84ce5bb66f008ee6a1e13ed8adf42ec0780f8a4729",
+        "target_sha256": "555a2a5c7fbe9f880e38a92481c2be2a4906984a9bd98621c925d7a333b73ae0"
       },
       "events:arc_final_week:/choices/2/text": {
         "source_sha256": "55b1e223cadffccf275f2e4a18b5d5e8e49483f1a520b10965cc65c08ebed350",
@@ -191580,20 +191580,20 @@
         "target_sha256": "0ed02fc14464ec591a9ac76ded8774828113d10b0a62918e5445cf68ee362101"
       },
       "events:arc_daeun_wedding_groom_side:/description": {
-        "source_sha256": "ec97b8f7871d9e981848a76fb2de4d709cd89ec6fce432772d6a831a19a59299",
-        "target_sha256": "f13a380b181fa9f2ba3ace9eca87e14b96b0f5466f2bf92ae169700c35e8875f"
+        "source_sha256": "756efaf2e5b175482a719abd0ecc62165bf44e1d38fad2f307aeada966bcf2cd",
+        "target_sha256": "c52c532e12a0a3af0dff4289ed034d0c1be3a1fe161c606d4eacda53c5695233"
       },
       "events:arc_daeun_wedding_groom_side:/description_if_known/father_reconciled": {
-        "source_sha256": "28f95640a4d188b3f8076a74fcd0543196234ee2e0fe6542339c2407e80497b3",
-        "target_sha256": "09b71bccb6dd102d6e1ec7855b5af7331254273db4962257929ffd666b5bfa4e"
+        "source_sha256": "81a1e2cbe06c01de6c42d6ef4266474b8c5c070011cb8341358822dc0241a314",
+        "target_sha256": "9ef5545081c3a00046b80dd13adfeb6975a2cd7799a5dbc8ed32c3930bce8190"
       },
       "events:arc_daeun_wedding_groom_side:/description_if_known/father_reconciled&hyunsu_reconnected": {
-        "source_sha256": "c495353b3a6fb2d1d43eef722dffb44e4b676ac0644039cac6b3387afeae4115",
-        "target_sha256": "658fd134f2fb3ea61519b6f1e2afc1a7deed9af9c65728cb859ab13245669d68"
+        "source_sha256": "7e93af998fef6f7d760b8fcc6e2384ad5411775dd1e60522089272bb6acd8489",
+        "target_sha256": "b266fc91aa27e71637d2569ce084a2c4a44dfc6b05f7436343af1dddea0a91d7"
       },
       "events:arc_daeun_wedding_groom_side:/description_if_known/hyunsu_reconnected": {
-        "source_sha256": "f068f4e066d24455d28094dc60b7f3e53e39e2503397a2e2059993ae9a9f675c",
-        "target_sha256": "4af5b4f8553da55b34d093a114794be1908eef79847fc4cd74a5d7f34fee01ac"
+        "source_sha256": "a074a129aa75b08062b28f69b8f8167cedcc0f82a1919219c730d09362e8ad74",
+        "target_sha256": "f8a68ec3e25c8e6f50c5f2237c73542cd98ca8cc5a7a608a204e9ee27fec182f"
       },
       "events:arc_daeun_wedding_groom_side:/title": {
         "source_sha256": "e4882b1abc3428550ff08b95a6ab413cbc840866cb681e727ad891f03af8067c",
@@ -241317,7 +241317,7 @@
       }
     }
   },
-  "accepted_sha256": "c4bcf1bc416d6b2cf499345f30a8bcbb02613ce1e231ee7ca8680a72c9d30bd2",
+  "accepted_sha256": "737a63ac6bf1c024cde6966e76ad9cb9e8bd11338a067b79dccd60bcd1572df2",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {
