@@ -211,6 +211,10 @@ func _chain() -> bool:
 			failure = "bind " + id
 			return false
 		story._current = event
+		var records_scene: bool = "continuous_scene_fragment" not in event.get("tags", [])
+		var first_bill: bool = id == story.DEMO_CORE_LOOP_V2.FIRST_BILL_OPENING_ID
+		if records_scene and not first_bill:
+			GameState.record_run_scene_seen(id)
 		var visible := story._visible_choice_indices(event)
 		_story_occurrence_id = "%s:%s" % [GameState.turn, id]
 		var idx := story._direct_continue_choice_index()
@@ -257,6 +261,8 @@ func _chain() -> bool:
 		if not Flow.close_result(id, idx, expr):
 			failure = "result " + id
 			return false
+		if records_scene and first_bill:
+			GameState.record_run_scene_seen(id)
 		if not follow.is_empty():
 			story._queue.push_front(follow)
 		if trace_choices:
