@@ -1,17 +1,29 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="2084" height="896" viewBox="0 0 521 224">
+<svg xmlns="http://www.w3.org/2000/svg" width="2274" height="612" viewBox="0 0 758 204">
   <title>GANGNAM DREAM</title>
-  <g fill="#ecdbb6" fill-rule="evenodd">
-    <path id="gangnam-1-g" transform="translate(0 0)" d="M63 27H50C48 16 43 12 33 12C19 12 14 19 14 34V65C14 81 19 88 33 88C40 88 46 86 50 82V61H32L34 49H64V89C57 96 46 100 33 100C10 100 0 88 0 66V34C0 12 11 0 33 0C51 0 61 9 63 27Z"/>
-    <path id="gangnam-2-a" transform="translate(73 0)" d="M0 100L24 0H42L66 100H52L46 75H20L14 100ZM23 63H43L33 17Z"/>
-    <path id="gangnam-3-n" transform="translate(148 0)" d="M0 100V0H14L51 72V0H64V100H51L13 26V100Z"/>
-    <path id="gangnam-4-g" transform="translate(221 0)" d="M63 27H50C48 16 43 12 33 12C19 12 14 19 14 34V65C14 81 19 88 33 88C40 88 46 86 50 82V61H32L34 49H64V89C57 96 46 100 33 100C10 100 0 88 0 66V34C0 12 11 0 33 0C51 0 61 9 63 27Z"/>
-    <path id="gangnam-5-n" transform="translate(294 0)" d="M0 100V0H14L51 72V0H64V100H51L13 26V100Z"/>
-    <path id="gangnam-6-a" transform="translate(367 0)" d="M0 100L24 0H42L66 100H52L46 75H20L14 100ZM23 63H43L33 17Z"/>
-    <path id="gangnam-7-m" transform="translate(442 0)" d="M0 100V0H15L40 56L65 0H79V100H66V28L43 79H36L13 28V100Z"/>
-    <path id="dream-1-d" transform="translate(0 124)" d="M0 0H28C51 0 63 12 63 36V64C63 89 51 100 28 100H0ZM14 12V88H28C43 88 49 81 49 64V35C49 19 43 12 28 12Z"/>
-    <path id="dream-2-r" transform="translate(72 124)" d="M0 0H31C51 0 61 10 61 28V32C61 45 55 54 44 58L64 100H48L30 61H14V100H0ZM14 12V49H29C41 49 47 44 47 32V28C47 17 42 12 30 12Z"/>
-    <path id="dream-3-e" transform="translate(145 124)" d="M0 0H53L51 12H14V42H48L46 54H14V88H53L51 100H0Z"/>
-    <path id="dream-4-a" transform="translate(207 124)" d="M0 100L24 0H42L66 100H52L46 75H20L14 100ZM23 63H43L33 17Z"/>
-    <path id="dream-5-m" transform="translate(282 124)" d="M0 100V0H15L40 56L65 0H79V100H66V28L43 79H36L13 28V100Z"/>
+  <defs><linearGradient id="foil" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="204"><stop stop-color="#f8d16c"/><stop offset=".56" stop-color="#edbb51"/><stop offset="1" stop-color="#d7a03b"/></linearGradient></defs>
+  <g fill="url(#foil)" fill-rule="evenodd">
+    <path id="roof-0" d="M 123 105 V 84 H 128 V 78 H 134 V 83 H 138 V 105 Z"/>
+    <path id="roof-1" d="M 162 105 V 66 L 170 60 L 178 66 V 105 Z"/>
+    <path id="roof-2" d="M 200 106 V 67 H 205 V 56 H 212 V 66 H 216 V 77 H 222 V 105 Z"/>
+    <path id="roof-3" d="M 245 105 V 2 L 249 0 L 253 2 L 255 24 L 257 18 L 261 44 V 105 Z"/>
+    <path id="roof-4" d="M 284 105 V 68 H 287 V 62 H 296 V 68 H 300 V 105 Z"/>
+    <path id="roof-5" d="M 326 106 V 69 H 330 V 61 H 340 V 69 H 343 V 106 Z"/>
+    <path id="roof-6" d="M 368 105 V 84 H 372 V 79 H 381 V 84 H 384 V 105 Z"/>
+    <path id="roof-7" d="M 416 105 V 79 H 421 V 68 H 423 V 44 H 419 V 39 L 423 34 L 424 17 H 426 L 427 34 L 431 39 V 44 H 428 V 68 H 430 V 80 H 432 V 105 Z"/>
+    <path id="roof-8" d="M 458 105 V 80 H 462 V 74 H 471 V 80 H 474 V 105 Z"/>
+    <path id="roof-9" d="M 478 105 V 88 H 490 V 105 Z"/>
+    <path id="roof-10" d="M 518 105 V 91 H 522 V 85 H 532 V 91 H 534 V 105 Z"/>
+    <path id="letter-1-G" d="M 13 104 H 43 L 55 116 V 132 H 39 V 121 H 16 V 187 H 39 V 166 H 28 V 151 H 55 V 192 L 43 204 H 12 L 0 192 V 117 Z"/>
+    <path id="letter-2-A" d="M 80 104 H 98 L 117 204 H 101 L 98 186 H 79 L 76 204 H 61 Z M 81 170 H 96 L 89 126 Z"/>
+    <path id="letter-3-N" d="M 123 104 H 138 L 162 164 V 104 H 178 V 204 H 163 L 139 145 V 204 H 123 Z"/>
+    <path id="letter-4-G" d="M 197 104 H 227 L 239 116 V 132 H 223 V 121 H 200 V 187 H 223 V 166 H 212 V 151 H 239 V 192 L 227 204 H 196 L 184 192 V 117 Z"/>
+    <path id="letter-5-N" d="M 245 104 H 260 L 284 164 V 104 H 300 V 204 H 285 L 261 145 V 204 H 245 Z"/>
+    <path id="letter-6-A" d="M 325 104 H 343 L 362 204 H 346 L 343 186 H 324 L 321 204 H 306 Z M 326 170 H 341 L 334 126 Z"/>
+    <path id="letter-7-M" d="M 368 104 H 384 L 400 148 L 416 104 H 432 V 204 H 416 V 146 L 404 179 H 396 L 384 146 V 204 H 368 Z"/>
+    <path id="letter-9-D" d="M 458 104 H 495 L 512 120 V 187 L 495 204 H 458 Z M 474 120 V 188 H 488 L 496 180 V 128 L 488 120 Z"/>
+    <path id="letter-10-R" d="M 518 104 H 559 L 571 116 V 151 L 560 163 L 573 204 H 556 L 544 167 H 534 V 204 H 518 Z M 534 120 V 151 H 550 L 555 146 V 125 L 550 120 Z"/>
+    <path id="letter-11-E" d="M 579 104 H 626 V 120 H 595 V 145 H 621 V 161 H 595 V 188 H 626 V 204 H 579 Z"/>
+    <path id="letter-12-A" d="M 651 104 H 669 L 688 204 H 672 L 669 186 H 650 L 647 204 H 632 Z M 652 170 H 667 L 660 126 Z"/>
+    <path id="letter-13-M" d="M 694 104 H 710 L 726 148 L 742 104 H 758 V 204 H 742 V 146 L 730 179 H 722 L 710 146 V 204 H 694 Z"/>
   </g>
 </svg>

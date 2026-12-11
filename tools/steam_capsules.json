@@ -21,7 +21,7 @@
     {
       "id": "small", "file": "steam_capsule_small.png", "size": [462, 174],
       "font_size": 72, "source_crop": [820, 60, 560, 440],
-      "art_rect": [252, 0, 210, 174], "title_rect": [10, 6, 238, 162],
+      "art_rect": [342, 0, 120, 174], "title_rect": [8, 6, 326, 162],
       "subjects": ["minjun"]
     },
     {
