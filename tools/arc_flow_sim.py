@@ -2139,6 +2139,7 @@ credit_offer_cases = [(181, None, False), (182, None, True)]
 credit_offer_cases.extend((201, flag, False) for flag in (
     "arc_daeun_wedding_day_seen", "arc_daeun_test_seen", "sangchul_reported",
     "sangchul_quietly_distanced", "sangchul_cut_ties", "cut_sangchul_network",
+    "sangchul_network_final_use", "sangchul_network_finally_cut", "sangchul_network_fully_cut",
 ))
 for week, blocker, expected in credit_offer_cases:
     flags = {"daeun_married": True, "arc_daeun_our_home_seen": True}
