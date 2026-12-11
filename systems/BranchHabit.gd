@@ -199,12 +199,20 @@ static func race_history(flags: Dictionary, turn: int, event_log: Array) -> Dict
 				break
 		if not free.is_empty():
 			if history.last == "":
-				history.last = "bet" if int(free.get("last_rounds", free.get("rounds", 0))) > 0 else "watch"
+				if free.has("last_rounds") or int(free.get("closed", 0)) == 1:
+					history.last = "bet" if int(free.get("last_rounds", free.get("rounds", 0))) > 0 else "watch"
+					if free.has("last_net") or int(free.get("closed", 0)) == 1:
+						history["net"] = int(free.get("last_net", free.get("net", 0)))
+				else:
+					# Older multi-visit rows only know the week's totals.
+					history.last = "visited"
 			break
 		var venue: Dictionary = activities.get(key, {})
 		if venue.get("activity_id") == "racetrack" and venue.get("status") in ["closed", "cancelled"]:
 			if history.last == "":
 				history.last = "bet" if int(venue.get("rounds", 0)) > 0 else "watch"
+				if venue.has("net"):
+					history["net"] = int(venue.net)
 			break
 		if picked == 0:
 			break

@@ -6101,7 +6101,9 @@ func _resolved_story_description(event: Dictionary) -> String:
 			desc_raw = YEAR_THREE.opening(event_id, desc_raw)
 		if event_id in ["habit_race_saturday", "habit_race_regular"]:
 			var history := preload("res://systems/BranchHabit.gd").race_history(GameState.flags, GameState.turn, GameState.event_log)
-			if history.last != "":
+			if history.last == "bet" and history.has("net"):
+				desc_raw = YEAR_ONE_CONTINUITY.line("race_ticket").format({"net": LocaleManager.format_whole_won(int(history.net), true)})
+			elif history.last != "":
 				desc_raw = YEAR_ONE_CONTINUITY.line("race_return_" + str(history.last))
 	var desc := _fmt(_full_story_meeting_description(event_id, desc_raw))
 	# The schema does not store a current-run action echo. Gallery roots are
