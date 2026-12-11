@@ -8204,14 +8204,12 @@ func _story_graph_contract_event_id(
 				or bool(f.get("arc_daeun_fork_seen", false)) \
 				or bool(f.get("daeun_close_bond", false)) \
 				or bool(f.get("daeun_together_path", false)) \
-				or bool(f.get("arc_jiyeon_offer_seen", false)) \
 				or bool(f.get("arc_jiyeon_epilogue_seen", false)) \
 				or bool(f.get("arc_jiyeon_real_reason_seen", false)) \
 				or GameState.has_deferred_event("arc_y3_jiyeon_departure")
 		if not father_is_passed \
 				and f.get("father_visit_deferred", false) \
 				and not f.get("visited_father", false) \
-				and f.get("arc_y2_relationship_fork_unattached_seen", false) \
 				and not has_m28_relationship_path \
 				and m25_father_contact_receipts == 1 \
 				and _story_event_prerequisites_met(

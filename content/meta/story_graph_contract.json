@@ -233,9 +233,9 @@
       "root": "arc_y3_father_deferred_call",
       "requires_flags": [
         "father_visit_deferred",
-        "arc_y3_father_avoidance_document_seen",
-        "arc_y2_relationship_fork_unattached_seen"
+        "arc_y3_father_avoidance_document_seen"
       ],
+      "requires_context": "w112_unattached",
       "requires_exactly_one": [
         "y3_father_avoidance_voicemail",
         "y3_father_avoidance_source_message",
@@ -250,7 +250,6 @@
         "arc_daeun_fork_seen",
         "daeun_close_bond",
         "daeun_together_path",
-        "arc_jiyeon_offer_seen",
         "arc_jiyeon_epilogue_seen",
         "arc_jiyeon_real_reason_seen",
         "arc_y3_father_deferred_call_seen"

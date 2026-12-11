@@ -70,8 +70,8 @@ EXPECTED_CHAPTER3_FATHER_BRIDGE = {
         "requires_flags": [
             "father_visit_deferred",
             "arc_y3_father_avoidance_document_seen",
-            "arc_y2_relationship_fork_unattached_seen",
         ],
+        "requires_context": "w112_unattached",
         "requires_exactly_one": [
             "y3_father_avoidance_voicemail",
             "y3_father_avoidance_source_message",
@@ -81,7 +81,7 @@ EXPECTED_CHAPTER3_FATHER_BRIDGE = {
             "father_passed", "visited_father", "daeun_romance_started",
             "jiyeon_romance_started", "daeun_chose_her",
             "arc_daeun_fork_seen", "daeun_close_bond",
-            "daeun_together_path", "arc_jiyeon_offer_seen",
+            "daeun_together_path",
             "arc_jiyeon_epilogue_seen", "arc_jiyeon_real_reason_seen",
             "arc_y3_father_deferred_call_seen",
         ],
@@ -842,7 +842,7 @@ def validate(data: Inputs) -> list[str]:
         {"path": "turn", "op": "eq", "value": 112},
         {"path": "flags.father_visit_deferred", "op": "eq", "value": True},
         {"path": f"flags.{m25_common}", "op": "eq", "value": True},
-        {"path": "flags.arc_y2_relationship_fork_unattached_seen", "op": "eq", "value": True},
+        {"path": "w112_unattached", "op": "eq", "value": True},
         {"path": "flags.father_passed", "op": "neq", "value": True},
         {"path": "flags.visited_father", "op": "neq", "value": True},
         {"path": "flags.daeun_romance_started", "op": "neq", "value": True},
@@ -851,7 +851,6 @@ def validate(data: Inputs) -> list[str]:
         {"path": "flags.arc_daeun_fork_seen", "op": "neq", "value": True},
         {"path": "flags.daeun_close_bond", "op": "neq", "value": True},
         {"path": "flags.daeun_together_path", "op": "neq", "value": True},
-        {"path": "flags.arc_jiyeon_offer_seen", "op": "neq", "value": True},
         {"path": "flags.arc_jiyeon_epilogue_seen", "op": "neq", "value": True},
         {"path": "flags.arc_jiyeon_real_reason_seen", "op": "neq", "value": True},
         {"path": "flags.arc_y3_father_deferred_call_seen", "op": "neq", "value": True},
@@ -987,7 +986,6 @@ def validate(data: Inputs) -> list[str]:
         'return "arc_y3_father_avoidance_document"',
         "if t == 112:",
         "m25_father_contact_receipts == 1",
-        'f.get("arc_y2_relationship_fork_unattached_seen", false)',
         'GameState.has_deferred_event("arc_y3_jiyeon_departure")',
         '"arc_y3_father_deferred_call", t, f',
         'return "arc_y3_father_deferred_call"',
@@ -997,7 +995,7 @@ def validate(data: Inputs) -> list[str]:
     for blocker in (
         "daeun_romance_started", "jiyeon_romance_started",
         "daeun_chose_her", "arc_daeun_fork_seen", "daeun_close_bond",
-        "daeun_together_path", "arc_jiyeon_offer_seen",
+        "daeun_together_path",
         "arc_jiyeon_epilogue_seen", "arc_jiyeon_real_reason_seen",
     ):
         if f'f.get("{blocker}", false)' not in helper:
@@ -1263,7 +1261,7 @@ def run_self_test(base: Inputs) -> tuple[list[str], int]:
         rows = data.rules["events"]["arc_y3_father_deferred_call"]["logic"][
             "prerequisites"]["all"]
         rows[:] = [row for row in rows if row.get("path") \
-            != "flags.arc_y2_relationship_fork_unattached_seen"]
+            != "w112_unattached"]
 
     @case("m28_choice_reader_lost")
     def _(data: Inputs) -> None:

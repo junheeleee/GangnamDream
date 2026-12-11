@@ -1095,6 +1095,15 @@ func _check_m25_m28_father_bridge() -> void:
 	_expect(game._story_graph_contract_event_id(
 			112, GameState.flags, false).is_empty(),
 		"W112 Father call fabricated an unattached M22 path")
+	GameState.flags["arc_jiyeon_offer_seen"] = true
+	GameState.flags["jiyeon_refused_coffee"] = true
+	_expect(game._next_arc_id(112, true, false) == "arc_y3_father_deferred_call",
+		"W112 lost the W100 contact after walking away without exchanging numbers")
+	for continued in ["jiyeon_shared_phone", "jiyeon_had_coffee", "jiyeon_honest", "jiyeon_kept_cafe_appointment"]:
+		GameState.flags[continued] = true
+		_expect(game._story_graph_contract_event_id(112, GameState.flags, false).is_empty(),
+			"W112 misread a continued contact as a refusal: %s" % continued)
+		GameState.flags.erase(continued)
 	_expect(game._story_graph_contract_event_id(
 			112, GameState.flags, true).is_empty(),
 		"terminal Father evidence reopened the W112 call")

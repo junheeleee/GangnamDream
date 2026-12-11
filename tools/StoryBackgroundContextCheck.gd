@@ -335,7 +335,7 @@ const W96_YEAR_CLOSE := "arc_year2_close"
 const W100_DOCUMENT := "arc_y3_father_avoidance_document"
 const W100_CONTACT_FLAGS := ["y3_father_avoidance_voicemail", "y3_father_avoidance_source_message", "y3_father_avoidance_scheduled_call"]
 const W112_PHONE := "arc_y3_father_deferred_call"
-const W112_ANSWER := {"ko": "세 번째 신호에 아버지가 받았다.", "en": "Father answered on the third ring.",
+const W112_ANSWER := {"ko": "세 번째 신호에 아버지가 받았다.", "en": "Dad answered on the third ring.",
 	"ja": "三度目の呼び出し音で父が出た。", "zh-CN": "第三声铃，父亲接了。", "zh-TW": "第三聲鈴響，父親接了。"}
 const M27_PITCH := "arc_jaehyuk_03_pitch"
 const M27_FLAGS := ["jaehyuk_trusted_fully", "jaehyuk_partial", "jaehyuk_refused"]

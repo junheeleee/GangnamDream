@@ -3408,7 +3408,7 @@
             {"path": "turn", "op": "eq", "value": 112},
             {"path": "flags.father_visit_deferred", "op": "eq", "value": true},
             {"path": "flags.arc_y3_father_avoidance_document_seen", "op": "eq", "value": true},
-            {"path": "flags.arc_y2_relationship_fork_unattached_seen", "op": "eq", "value": true},
+            {"path": "w112_unattached", "op": "eq", "value": true},
             {"path": "flags.father_passed", "op": "neq", "value": true},
             {"path": "flags.visited_father", "op": "neq", "value": true},
             {"path": "flags.daeun_romance_started", "op": "neq", "value": true},
@@ -3417,7 +3417,6 @@
             {"path": "flags.arc_daeun_fork_seen", "op": "neq", "value": true},
             {"path": "flags.daeun_close_bond", "op": "neq", "value": true},
             {"path": "flags.daeun_together_path", "op": "neq", "value": true},
-            {"path": "flags.arc_jiyeon_offer_seen", "op": "neq", "value": true},
             {"path": "flags.arc_jiyeon_epilogue_seen", "op": "neq", "value": true},
             {"path": "flags.arc_jiyeon_real_reason_seen", "op": "neq", "value": true},
             {"path": "flags.arc_y3_father_deferred_call_seen", "op": "neq", "value": true}
@@ -3431,8 +3430,7 @@
         "legacy": {
           "requires_flags": [
             "father_visit_deferred",
-            "arc_y3_father_avoidance_document_seen",
-            "arc_y2_relationship_fork_unattached_seen"
+            "arc_y3_father_avoidance_document_seen"
           ],
           "forbids_flags": [
             "father_passed",
@@ -3443,7 +3441,6 @@
             "arc_daeun_fork_seen",
             "daeun_close_bond",
             "daeun_together_path",
-            "arc_jiyeon_offer_seen",
             "arc_jiyeon_epilogue_seen",
             "arc_jiyeon_real_reason_seen",
             "arc_y3_father_deferred_call_seen"

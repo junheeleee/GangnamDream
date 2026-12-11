@@ -61,6 +61,20 @@ static func record(book: Dictionary, id: String, index: int, week: int) -> void:
 			known[item.fact] = week
 		book.knows[item.who] = known
 
+# M22 may end at the bus stop without exchanging numbers. Older saves may
+# instead have completed the lease-renewal scene on the unattached route.
+static func _m22_ended_without_contact(flags: Dictionary) -> bool:
+	if not flags.get("arc_jiyeon_offer_seen", false):
+		return bool(flags.get("arc_y2_relationship_fork_unattached_seen", false))
+	if not flags.get("jiyeon_refused_coffee", false):
+		return false
+	if flags.get("jiyeon_shared_phone", false) or flags.get("jiyeon_had_coffee", false) \
+			or flags.get("jiyeon_honest", false) or flags.get("jiyeon_kept_cafe_appointment", false):
+		return false
+	# Old first-year invitations could exchange numbers before the flag existed.
+	return not preload("res://systems/YearOneFilm.gd").read("arc_y1_jiyeon_second_crossing")
+
+
 static func context(at_turn: int, flags: Variant = null) -> Dictionary:
 	var job := GameState.current_job.duplicate()
 	job.tenure = GameState.job_tenure
@@ -74,7 +88,9 @@ static func context(at_turn: int, flags: Variant = null) -> Dictionary:
 			if index != null:
 				chose["%s:%d" % [id, int(index)]] = true
 		since[id] = null if scene.get("first_week") == null else at_turn - int(scene.first_week)
+	var current_flags: Dictionary = GameState.flags if flags == null else flags
 	return {
+		"w112_unattached": at_turn == 112 and _m22_ended_without_contact(current_flags),
 		"turn": at_turn, "week": at_turn, "month": floori(float(at_turn - 1) / 4.0) % 12 + 1,
 		"money": GameState.money, "assets": assets, "loans": GameState.loans,
 		"log": GameState.action_log.slice(maxi(0, GameState.action_log.size() - 8)).map(
@@ -82,6 +98,6 @@ static func context(at_turn: int, flags: Variant = null) -> Dictionary:
 		"holdings": GameState.portfolio, "inventory": GameState.inventory, "housing": GameState.housing,
 		"job": GameState.current_job.get("id", ""), "health": GameState.health, "mental": GameState.mental,
 		"player": {"job": job, "investment_skill": GameState.investment_skill, "total_asset_value": assets},
-		"cast": GameState.cast, "flags": GameState.flags if flags == null else flags,
+		"cast": GameState.cast, "flags": current_flags,
 		"seen": scenes, "chose": chose, "since": since, "knows": GameState.story_facts.get("knows", {})
 	}
