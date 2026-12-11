@@ -24,6 +24,8 @@ func _ready() -> void:
 	GameState.flags[FLOW.STATE_KEY] = {"profile": FLOW.PROFILE_FULL}
 	GameState.flags["startup_founded"] = true
 	GameState.flags["startup_growing"] = true
+	GameState.turn = 194
+	_expect(not CONTRACT.can_reserve(), "reserved an offer before the investment route lock")
 	GameState.turn = 207
 	_expect(CONTRACT.next_event(207) == "", "unearned acquisition")
 	GameState.flags[CONTRACT.RESERVED] = 199
