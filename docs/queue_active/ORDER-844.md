@@ -157,3 +157,5 @@
 [x] 본편 승계·장부·전화·반복·산책. [네 경로와 5언어 결과](../queue_archive/ORDER-844-DEC10-PLAYTEST.md#codex-의견-2026-12-11--첫해-262판-공개-검토).
 
 [공개 후보·창업 경로](../queue_archive/ORDER-844-DEC11-FINAL.md).
+
+[~] 12-11 표적 감사의 엔진 종료 제한을 전체 감사에 맞춘다. 대상은 `tools/audit_select.py`와 `tools/audit_scope.json`이다.
