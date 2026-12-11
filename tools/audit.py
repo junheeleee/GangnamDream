@@ -730,6 +730,11 @@ CHOICE_KEYS = {"text", "text_if_moral", "conditions", "body_blocked_cue", "skill
                "year_scene", "choice_kind", "october_cart_appointment", "v2_obligation_id",
                "v2_player_initiated_character",
                "opportunity_unavailable_fallback"}
+# StoryMode reads these location overrides only on the specified result.
+RESULT_LOCATION_KEYS = {
+    ("arc_year_one_mark", 2): {"contact_backgrounds"},
+    ("arc_sangchul_human", 3): {"shift_background"},
+}
 CHOICE_KINDS = {"expression", "memory", "decision"}
 EXPRESSION_CHOICE_KEYS = {
     "text", "choice_kind", "follow_up_event", "result_text",
@@ -1051,7 +1056,7 @@ def check_event_keys():
                 if not isinstance(ch, dict):
                     continue
                 for k in ch.keys():
-                    if k not in CHOICE_KEYS:
+                    if k not in CHOICE_KEYS and k not in RESULT_LOCATION_KEYS.get((eid, ci), ()):
                         warn('%s  [%s] 선택지%d 모르는 키 "%s"' % (rel(p), eid, ci, k))
                 if "cash_purpose" in ch:
                     charge = ch.get("effects", {}).get("money") if isinstance(ch.get("effects"), dict) else None
