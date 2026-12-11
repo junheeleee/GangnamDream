@@ -349,7 +349,8 @@ func _open_order(side: String, ratio: float) -> void:
 	_review_title.text = _bank_copy("trading.order.sell" if selling else "trading.order.buy", "", values)
 	_review_amounts.text = _bank_copy("trading.order.sale" if selling else "trading.order.purchase", "", values)
 	if selling and order.sale.get("success", false):
-		_review_amounts.text += "\n" + _bank_copy("trading.order.cost", "", {"amount": _quote_price(order.sale.cost_won)})
+		var cost_key := "trading.order.estimated_cost" if order.sale.cost_estimated else "trading.order.cost"
+		_review_amounts.text += "\n" + _bank_copy(cost_key, "", {"amount": _quote_price(order.sale.cost_won)})
 		_review_amounts.text += "\n" + FULL_STORY_FLOW.TRADING_SESSION.sale_line(order.sale)
 	if order.loan > 0 or order.repaid > 0:
 		_review_amounts.text += "\n" + _bank_copy("trading.order.loan" if order.loan > 0 else "trading.order.repay", "",

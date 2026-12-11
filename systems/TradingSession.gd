@@ -3,8 +3,9 @@ extends RefCounted
 const COPY := preload("res://locale/trading_bank.json")
 
 
-static func sale_heading(asset_name: String, proceeds: float) -> String:
-	return str(COPY.data["trading.fill.sold"][LocaleManager.language]).format({
+static func sale_heading(asset_name: String, proceeds: float, margin_call: bool = false) -> String:
+	var key := "trading.fill.margin" if margin_call else "trading.fill.sold"
+	return str(COPY.data[key][LocaleManager.language]).format({
 		"asset": asset_name, "amount": LocaleManager.format_whole_won(roundi(proceeds))})
 
 

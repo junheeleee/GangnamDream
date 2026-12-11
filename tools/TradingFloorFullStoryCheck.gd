@@ -357,8 +357,21 @@ func _check_sale_cost_basis() -> void:
 	GameState.market_prices[symbol] = 40000
 	var buy: Dictionary = market.buy_asset(symbol, basis)
 	var partial: Dictionary = market.sell_asset(symbol, 0.25)
-	var duplicate: Dictionary = JSON.parse_string(JSON.stringify(GameState.serialize(), "", true, true))
-	GameState.load_from_dict(duplicate)
+	if "--stock-save-on-disk" in OS.get_cmdline_user_args():
+		var isolated_name := OS.get_environment("STORY_NAMEPLATE_QA_NAMESPACE")
+		if not isolated_name.begins_with("GangnamDream_StoryNameplateQA_") or OS.get_user_data_dir().get_file() != isolated_name:
+			_expect(false, "disk save requires a fresh isolated namespace")
+			market.free()
+			return
+		var before_reload: float = GameState.money
+		_expect(SaveManager.save_game(1), "partial sale could not be saved")
+		GameState.portfolio.clear()
+		_expect(SaveManager.load_game(1) and GameState.money == before_reload
+			and GameState.portfolio.has(symbol), "save did not restore the sale and its single cash movement")
+		print("TRADING_COST_DISK_RESTORE cash=%s position=%s" % [GameState.money, GameState.portfolio.get(symbol)])
+	else:
+		var duplicate: Dictionary = JSON.parse_string(JSON.stringify(GameState.serialize(), "", true, true))
+		GameState.load_from_dict(duplicate)
 	var old_basis := int(GameState.portfolio[symbol].cost_won)
 	_expect(partial.cost_won + old_basis == basis, "partial and disk-restored remaining basis disagree")
 	GameState.market_prices[symbol] = 42100
@@ -383,6 +396,16 @@ func _check_sale_cost_basis() -> void:
 	var leveraged_sale: Dictionary = market.sell_asset(symbol, 1)
 	_expect(leveraged.success and leveraged_sale.cost_won == 100000
 		and leveraged_sale.profit == leveraged_sale.proceeds - 100000, "leveraged cost is actual money paid")
+	market.buy_asset_leveraged(symbol, 100000)
+	market.buy_asset(symbol, 90000)
+	GameState.market_prices[symbol] = 4000
+	var before_call: float = GameState.money
+	market._check_margin_calls()
+	var received := roundi(GameState.money - before_call)
+	var log_line := str(GameState.action_log.back())
+	_expect(not GameState.portfolio.has(symbol) and received > 0
+		and LocaleManager.format_whole_won(received - 190000, true) in log_line,
+		"forced liquidation must use both spot and leveraged cash in the same position")
 	print("TRADING_COST_WITNESS %s" % JSON.stringify({"basis": basis, "partial": partial, "remaining":old_basis,
 		"final":final, "legacy":old, "round_trip":exact, "lev_sale":leveraged_sale}))
 	market.free()

@@ -117,5 +117,19 @@
     "ja": "{asset}を売却・受取額 {amount}",
     "zh-CN": "卖出{asset} · 实收 {amount}",
     "zh-TW": "賣出{asset} · 實收 {amount}"
+  },
+  "trading.order.estimated_cost": {
+    "ko": "매도분 추정 원가  {amount}",
+    "en": "Estimated entry cost  {amount}",
+    "ja": "売却分の推定取得費用  {amount}",
+    "zh-CN": "估算买入成本  {amount}",
+    "zh-TW": "估算買入成本  {amount}"
+  },
+  "trading.fill.margin": {
+    "ko": "{asset} 강제 청산 · 수령 {amount}",
+    "en": "Margin call · {asset} · Received {amount}",
+    "ja": "{asset}を強制決済・受取額 {amount}",
+    "zh-CN": "{asset}强制平仓 · 实收 {amount}",
+    "zh-TW": "{asset}強制平倉 · 實收 {amount}"
   }
 }

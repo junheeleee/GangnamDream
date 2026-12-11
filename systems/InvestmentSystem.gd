@@ -548,10 +548,12 @@ func _check_margin_calls():
 				GameState.add_settled_cash(liquidation_value)
 			to_erase.append(asset_id)
 			var asset = DataRegistry.get_asset(asset_id)
-			var loss = leveraged_amount - liquidation_value
+			var cost := position_cost(holding)
+			var sale := {"proceeds": liquidation_value, "cost_won": cost, "profit": liquidation_value - cost,
+				"cost_estimated": holding.get("cost_estimated", not holding.has("cost_won"))}
 			GameState.flags["margin_called_happened"] = true
-			GameState.add_log(LocaleManager.ui("💥 마진콜! %s 강제청산 — 손실 %s", "💥 Margin call! %s liquidated — loss %s") % [
-				asset.get("name", asset_id), GameState.format_money(loss)], "trade")
+			var heading := TRADING_SESSION.sale_heading(str(asset.get("name", asset_id)), liquidation_value, true)
+			GameState.add_log(heading + " · " + TRADING_SESSION.sale_line(sale), "trade")
 			GameState.modify_stat("mental", -20)
 	for id in to_erase:
 		GameState.portfolio.erase(id)
