@@ -66,6 +66,7 @@ var _notice_timer: Timer
 var _title_label: Label
 var _week_label: Label
 var _asset_title: Label
+var _asset_scope: Label
 var _order_title: Label
 var _basis: Label
 var _tabs: HBoxContainer
@@ -220,6 +221,9 @@ func _build_ui() -> void:
 	_chart_panel.size_flags_stretch_ratio = 1.5
 	_asset_title = _label("", 22, true)
 	chart_box.add_child(_asset_title)
+	_asset_scope = _label("", 15)
+	_asset_scope.modulate = Color("#b7bfbb")
+	chart_box.add_child(_asset_scope)
 	_chart_head = RichTextLabel.new()
 	_chart_head.bbcode_enabled = true
 	_chart_head.fit_content = true
@@ -796,6 +800,9 @@ func _refresh() -> void:
 	_hud.text = "%s   [b]%s[/b]\n%s   %s\n%s   %s" % [_word("net"), _quote_price(GameState.get_total_asset_value()), _word("cash"), _quote_price(cash), _word("debt"), _quote_price(GameState.get_loan_total())]
 	_list_head.text = "%s    %d" % [_word("watch"), _asset_ids().size()]
 	_asset_title.text = _name_of(_selected)
+	var asset_tags: Array = DataRegistry.get_asset(_selected).get("tags", [])
+	_asset_scope.text = str(asset_tags.back()) if not asset_tags.is_empty() else ""
+	_asset_scope.visible = not _asset_scope.text.is_empty()
 	var hist: Array = GameState.price_history.get(_selected, [])
 	var change := _quote_change(_selected) + "  " + _word("month_change") if hist.size() >= 2 else _word("no_history")
 	_chart_head.text = "[font_size=29][b]%s[/b][/font_size]   %s" % [_quote_price(price), change]
@@ -1087,6 +1094,8 @@ func _read_price_review() -> void:
 	var evidence := _review_evidence(row.evidence)
 	if not evidence.is_empty():
 		var evidence_key := "trading.review.read" if row.get("article_opened", false) else "trading.review.evidence"
+		if row.get("article_opened", false) and row.evidence.has("asset_effects") and not row.evidence.asset_effects.has(row.asset):
+			evidence_key = "trading.review.read_market"
 		lines.append(_bank_copy(evidence_key, "", {"text": evidence}))
 	lines.append(_bank_copy("trading.review.quote", "", values))
 	if row.holding:

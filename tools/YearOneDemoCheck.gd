@@ -211,7 +211,19 @@ func _check_free_visits(story: Node) -> bool:
 		_fail("free activities: open board")
 		return false
 	await _press_pad(JOY_BUTTON_A)
+	var tab := _find_visible_meta_value_button(board, "trading_focus_key", "tab:orders")
+	if tab != null:
+		tab.grab_focus()
+		await _press_pad(JOY_BUTTON_A)
 	for i in range(4):
+		var ratio := _find_visible_meta_value_button(board, "trading_focus_key", "buy:0")
+		var review := _find_visible_meta_value_button(board, "trading_focus_key", "review_order")
+		if ratio == null or review == null:
+			_fail("free activities: order form or review button unavailable")
+			return false
+		ratio.grab_focus()
+		await _press_pad(JOY_BUTTON_A)
+		review.grab_focus()
 		await _press_pad(JOY_BUTTON_A)
 		await _press_pad(JOY_BUTTON_A)
 	if board.filled_orders() != 4 or GameState.money >= before:

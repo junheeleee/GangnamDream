@@ -552,7 +552,7 @@
   {
     "id": "news_056",
     "category": "us_stocks",
-    "headline": "달러 강세 지속에 {topic} 하락 — 원화 투자자 이중 손실 경고",
+    "headline": "{topic} 하락폭, 달러 상승폭 웃돌아 — 원화 환산 가격도 내려",
     "topics": ["나스닥", "S&P500", "해외 성장주", "미국 기술주", "볼턴", "엔코어", "빅테크 ETF"],
     "legacy_market_effect": {"category": "startup", "power": -0.08},
     "coverage": {"source": "press", "power": -0.08, "topic_profiles": ["nasdaq", "sp500", "nasdaq", "nasdaq", "us_tech_member", "nvidia", "nasdaq"]},

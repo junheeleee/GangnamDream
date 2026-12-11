@@ -66216,8 +66216,8 @@
         "target_sha256": "a000894dffbfe1312e3dc3a38b3b49813b20397915d7426517ca0fd158791f4a"
       },
       "catalog:news:news_056:/news/news_056/headline": {
-        "source_sha256": "28715f9383821ae27d776146005a844b7bc563e695b76f62be6b54d432dc84c8",
-        "target_sha256": "35e190982ed92d68cdc40de19aee4ac68ab5a23525d90215cff14145018c4c53"
+        "source_sha256": "b0b6c9a1b2829d820f2488c330b76a09cc6cdf54b52807dd379c4a5ded881889",
+        "target_sha256": "e52beb307bdba8fad161e1083a3b6f014e98f7ae9f17ff69b7ad8eb32d839467"
       },
       "catalog:news:news_056:/news/news_056/topics/0": {
         "source_sha256": "b4bd9830d309552aa3e4e91b1b404ca2f7a752fc5f688420fd4bad3cc5fa16b9",
@@ -117682,6 +117682,118 @@
       "events:arc_y5_startup_offer_c0:/title": {
         "source_sha256": "b2bc8711dbc52f441b5d4e14e582c3d79cec089af783f472df910816c93c31bd",
         "target_sha256": "05ff6f13d040b2cc9aadfa4d94ff51d5baad7c294254f4ffe39917cdc90670fb"
+      },
+      "ui:AI 사업 전망이 달라지면 서버에 들어갈 칩 주문 예상치도 바뀐다.:/AI 사업 전망이 달라지면 서버에 들어갈 칩 주문 예상치도 바뀐다.": {
+        "source_sha256": "ed535028d6680631689fe51742b21bb122bc68b19be9ce078b51bbc91486c5d0",
+        "target_sha256": "67e50f3b5674a5ec7c4b9d27f9c95a24514e0d01e26ecac8cbe249ba5de660d1"
+      },
+      "ui:거래 제도나 시장 전체의 수급 변화는 여러 코인 주문장에 함께 닿는다.:/거래 제도나 시장 전체의 수급 변화는 여러 코인 주문장에 함께 닿는다.": {
+        "source_sha256": "67a605924459812a36922179ce96a18d783c995686ac5d3031cb77c9a932997e",
+        "target_sha256": "e8ae8be1b4132fa840fe242a6bab189c52c5669fdcf06e3e2ae7761072195fbf"
+      },
+      "ui:거래소로 드나드는 자금이 달라지면 다른 거래소의 코인 호가에도 파장이 번진다.:/거래소로 드나드는 자금이 달라지면 다른 거래소의 코인 호가에도 파장이 번진다.": {
+        "source_sha256": "7da5adfab82303150c9077a2660f0d30d61edd64c7065ee201cc715365228a43",
+        "target_sha256": "40a26f030e0e8a88530f8629a4fc362330c58f1c10610fedb6f7fe05ca9cd6a9"
+      },
+      "ui:국내 메모리 업체의 수주 전망이 달라졌다. 한성전자를 담은 지수와 AI 칩 테마에도 그 비중만큼 영향이 간다.:/국내 메모리 업체의 수주 전망이 달라졌다. 한성전자를 담은 지수와 AI 칩 테마에도 그 비중만큼 영향이 간다.": {
+        "source_sha256": "09c9fcbfaf91cc556e6db8fcc7eaefdd262bd74d87a372723748bba1ec57b372",
+        "target_sha256": "1160e44b7b25a3b40e505a08e1591b6482c311d8686ef228bcfca544d86ff40a"
+      },
+      "ui:기사 속 코인이 움직였다. 다른 코인은 각자의 호가로 거래된다.:/기사 속 코인이 움직였다. 다른 코인은 각자의 호가로 거래된다.": {
+        "source_sha256": "6e5f4883d911de3e8798d54eac264605fa4e88103ce587262bcebb205176be6d",
+        "target_sha256": "d2dd4b03c22a7e6d12edf35319daee514dc85e6c1faee19f109d00bd853fbdc9"
+      },
+      "ui:기업 공시:/기업 공시": {
+        "source_sha256": "049b0c9f3320b1bcca31ecb3cb44000c68243984afb5c65810b56c2b4522283f",
+        "target_sha256": "d946eeaa4507e08bbdef16624c0309b95a35389c84ab1ba1ab47fbe94c36edeb"
+      },
+      "ui:다른 신생 기업의 투자·회수 조건은 다음 투자 라운드의 비교 사례가 된다.:/다른 신생 기업의 투자·회수 조건은 다음 투자 라운드의 비교 사례가 된다.": {
+        "source_sha256": "9087ad88892c77d271a0269736bfb80a646a028455cb2526c887029d683b5e43",
+        "target_sha256": "b5c719b18b1fc79ee0e451ffdb5e7f3fa2a673967abfb2e2e85efe9d18dde6c0"
+      },
+      "ui:미국의 큰 기업은 여러 지수에 겹쳐 들어간다. 지수마다 비중은 다르다.:/미국의 큰 기업은 여러 지수에 겹쳐 들어간다. 지수마다 비중은 다르다.": {
+        "source_sha256": "f9d67a2c23623f84769984112165e3725462864dbce3e919ed1cb722fd7980f6",
+        "target_sha256": "c4fa1da8bc5985d0d58ef24dfbd19d0d098b753806f7ae5684efed401cda2492"
+      },
+      "ui:비슷한 AI 기업의 평가액은 다음 투자 라운드에서 SAFE의 전환 조건을 협상할 때 참고가 된다.:/비슷한 AI 기업의 평가액은 다음 투자 라운드에서 SAFE의 전환 조건을 협상할 때 참고가 된다.": {
+        "source_sha256": "40b7ec6167b48e6c75274c0df002d1415d23aa5a56ee8f6775dffc08b1cfbd16",
+        "target_sha256": "714e5795b262de15fb768371123b58c2fa843911a3d96d76b3fd6bf060be43bd"
+      },
+      "ui:시장 소문:/시장 소문": {
+        "source_sha256": "61eafbe40b41ce07019e7c717d738f8dd84567ffe8225b710e8b1f97f3e71355",
+        "target_sha256": "f392a95c18f2ab9a7cea0b583db9dc33edb25238a8ef7ef1e7e05b3764dea17a"
+      },
+      "ui:알트코인 수급에 관한 소식이다. 코어코인의 주문장은 별개다.:/알트코인 수급에 관한 소식이다. 코어코인의 주문장은 별개다.": {
+        "source_sha256": "0ea91e076ebeb072558fc9802f9166290507f97483481a309a8035009347478d",
+        "target_sha256": "fcaac709387bed9f03620ec1fb9c75fe57e421b16c5930745fe8e4ece6729c11"
+      },
+      "ui:언론 보도:/언론 보도": {
+        "source_sha256": "9097ce93739c1a7a8bf4971fad212c0298cd06a7bb27cb7dfc6060da66a262d2",
+        "target_sha256": "f7de2df428ee0daeee8650a3e2b6a62bac1ab36d1e44b789995dde09ec7d7d2d"
+      },
+      "ui:오피스텔 거래 가격은 지분 가치에 닿고, 임대용 부동산을 보는 리츠 투자자도 참고한다.:/오피스텔 거래 가격은 지분 가치에 닿고, 임대용 부동산을 보는 리츠 투자자도 참고한다.": {
+        "source_sha256": "eca1a7ef8f881e35713e4fed7a68751f211df0e8a22aa8e1205bffac75a13412",
+        "target_sha256": "213e37192e64194c65f70146de2c8483efabe310c9d037e962a8fb24ef482514"
+      },
+      "ui:이 기업을 담은 지수나 테마 펀드는 여러 종목으로 나뉘어 있다. 개별주와 움직임의 폭이 다를 수 있다.:/이 기업을 담은 지수나 테마 펀드는 여러 종목으로 나뉘어 있다. 개별주와 움직임의 폭이 다를 수 있다.": {
+        "source_sha256": "5670a5774a3d4fdd23366b3f6b2fefe1486f8cc2fb8eb5e481c2d1b39725cb4b",
+        "target_sha256": "2f2a63ce93163915ae16641d8bbe775eef1a887f2e2f8b4c6f1ffebf8306c523"
+      },
+      "ui:이 코인은 민준의 앱에 상장되어 있지 않다.:/이 코인은 민준의 앱에 상장되어 있지 않다.": {
+        "source_sha256": "df19593641aca90223c71621c65293acfd6ad9aa565bd5f5e63fc78893ea0122",
+        "target_sha256": "2f37cc6119cf661e9dba869334761b422bf0d5a77561dd03a5dbcec4069e2534"
+      },
+      "ui:이 회사는 코스피200 구성 종목이다. 지수에서는 다른 기업들과 비중을 나눈다.:/이 회사는 코스피200 구성 종목이다. 지수에서는 다른 기업들과 비중을 나눈다.": {
+        "source_sha256": "495e2bac4f6fe076dfe2dcca13d0fe3503c90c2065b02eda992538e171276f8e",
+        "target_sha256": "ff39631b5561784fb360ad7cb6a3ccfadb473b3cb32f9e1573a0d7c133af1571"
+      },
+      "ui:이번 달 시장 동향을 전하는 기사다.:/이번 달 시장 동향을 전하는 기사다.": {
+        "source_sha256": "2f80389a1934fad72b8e186662336541daba21990877bedfe2efc4094c2da9d6",
+        "target_sha256": "631f570bd4e7a362761de72332c1d0809ad69482ab198d313ce0cd65e759bdea"
+      },
+      "ui:이자가 올라가면 대출로 살 수 있는 집의 가격도 낮아진다. 지분 투자자에게는 매수자 자금 사정이 관건이다.:/이자가 올라가면 대출로 살 수 있는 집의 가격도 낮아진다. 지분 투자자에게는 매수자 자금 사정이 관건이다.": {
+        "source_sha256": "50272538e20951e6ba3e82bd5e8f2db38ed01ab6e3379216ddffebfc49ebc9da",
+        "target_sha256": "3b1367be32ba69c0b387f87941e17df1b1ce9c82caf93f0a51c00d5f1414bd3e"
+      },
+      "ui:인근 단지의 호가는 강남 아파트 지분을 평가할 때 비교하는 가격이다.:/인근 단지의 호가는 강남 아파트 지분을 평가할 때 비교하는 가격이다.": {
+        "source_sha256": "1bfd2999a3e341632b371ba170d77f418273a65db5086ae9f3f81709ef945e15",
+        "target_sha256": "2007982340cf91c65f2c7a10b09a414c41b0d48c96c0beb13a33658549789083"
+      },
+      "ui:전력비가 오르면 서버를 늘리는 비용도 든다. 칩을 살 고객사의 예산에 부담이다.:/전력비가 오르면 서버를 늘리는 비용도 든다. 칩을 살 고객사의 예산에 부담이다.": {
+        "source_sha256": "ab7c25b225245ed877c4c642ea121da0d9a2317e8e3ff6241e941f59cf8a1e4d",
+        "target_sha256": "20da03acef9e0e718f3bc175dfa31ab17091efa97c58d1dfedbafdb9a8fe2c13"
+      },
+      "ui:전세에서 월세로 옮기는 세입자는 소형 임대주택과 임대 수입을 받는 펀드에도 영향을 준다.:/전세에서 월세로 옮기는 세입자는 소형 임대주택과 임대 수입을 받는 펀드에도 영향을 준다.": {
+        "source_sha256": "c152f297a83206703615520beb7a115f2d77367c5c13b1319cb9d7a097d3f082",
+        "target_sha256": "b8d7c3caa31560f77396ba7a7d9e3d458c44456fab59f84fb3edcfb27bb798c8"
+      },
+      "ui:정책 발표:/정책 발표": {
+        "source_sha256": "a97fff0160ec423738f98992bb1fb0260b6c8648274203c00755ceca5ec86e11",
+        "target_sha256": "03bdf9b0010d79d239df7099b38a494d39fdf34775253066a3023ca1afa3936a"
+      },
+      "ui:주택 가격이 움직이면 보유 지분의 평가액과 부동산 펀드가 자금을 모으는 여건도 달라진다.:/주택 가격이 움직이면 보유 지분의 평가액과 부동산 펀드가 자금을 모으는 여건도 달라진다.": {
+        "source_sha256": "25cdf02c1deb17e7dbeac5908a941315d8b1dd95537d402616ced2f6c03cdfd6",
+        "target_sha256": "133dca483bcdfdc4bb373b8e40961da7df863c8766d59198352f35a0c0d81e7e"
+      },
+      "ui:증권사 보고서:/증권사 보고서": {
+        "source_sha256": "4796c2164aaae021db431d7357d2be58e47739685a3e97765fae660e41a0eb06",
+        "target_sha256": "612552f87385e1e007e0549ea3b90cf38c3bd857f0474a901c2afc8421cacbd3"
+      },
+      "ui:지수를 추종하는 상품은 지수의 움직임을 따른다. 레버리지 상품이라면 같은 움직임도 더 크게 반영된다.:/지수를 추종하는 상품은 지수의 움직임을 따른다. 레버리지 상품이라면 같은 움직임도 더 크게 반영된다.": {
+        "source_sha256": "f7877710dc8e5b46df86f20f3c8b7cda3187305005adaa819d85bbe024296072",
+        "target_sha256": "e421ffa4e1ff2ea15e50a501245c402aae380056540373b5bbf42b0a8a4c499d"
+      },
+      "ui:커뮤니티 동향:/커뮤니티 동향": {
+        "source_sha256": "f8b7df30c0b8f134bef646a178180376f6a2718d4df5b69c01ad60fc1ec8f79d",
+        "target_sha256": "13aaf8569b50a5eaa2e5b32dddd48655a758debff45ffd1e263d7601eb107585"
+      },
+      "ui:코어코인 ETF 기대감이 다른 코인 매수세로 번졌다는 보도다.:/코어코인 ETF 기대감이 다른 코인 매수세로 번졌다는 보도다.": {
+        "source_sha256": "1b25d4143bb74cd65ea205ecc9ff94e614d538bb386d524de77f735bfb3d4a1b",
+        "target_sha256": "1eee21c2ddfe4e2627648d6edc23ec4177cd557ddc181ec2c7ee7a206d9952a8"
+      },
+      "ui:한 지역의 주택 소식이다. 리츠 시장에서는 투자금이 부동산으로 더 들어올지 가늠하는 참고 자료로 본다.:/한 지역의 주택 소식이다. 리츠 시장에서는 투자금이 부동산으로 더 들어올지 가늠하는 참고 자료로 본다.": {
+        "source_sha256": "df288164fdd8396865747b284242c3ecec71096ce56d8729230f2eaad356732d",
+        "target_sha256": "5fe4e7669f424254b763557dd70c49ba7a7bf4c02ed374911eb12f4398bb65d1"
       }
     },
     "zh-CN": {
@@ -121566,8 +121678,8 @@
         "target_sha256": "37365415073c3ac2c319530060f4e9eda63ab511754309723278d68f459bdf58"
       },
       "catalog:news:news_056:/news/news_056/headline": {
-        "source_sha256": "28715f9383821ae27d776146005a844b7bc563e695b76f62be6b54d432dc84c8",
-        "target_sha256": "bcd0c444361636f33fc8a05f72151c3c7ba43c29f47240a110fc25ab5da346af"
+        "source_sha256": "b0b6c9a1b2829d820f2488c330b76a09cc6cdf54b52807dd379c4a5ded881889",
+        "target_sha256": "57d3698ee6b277c3e7ef9ef1fe3855bccdafed6832f3488146dc58543897425e"
       },
       "catalog:news:news_056:/news/news_056/topics/0": {
         "source_sha256": "b4bd9830d309552aa3e4e91b1b404ca2f7a752fc5f688420fd4bad3cc5fa16b9",
@@ -179684,6 +179796,118 @@
       "events:arc_y5_startup_offer_c0:/title": {
         "source_sha256": "b2bc8711dbc52f441b5d4e14e582c3d79cec089af783f472df910816c93c31bd",
         "target_sha256": "e141e1bf58aedecfc953080d7a477fed9741398c6b744ca58e419cd6955e2843"
+      },
+      "ui:AI 사업 전망이 달라지면 서버에 들어갈 칩 주문 예상치도 바뀐다.:/AI 사업 전망이 달라지면 서버에 들어갈 칩 주문 예상치도 바뀐다.": {
+        "source_sha256": "ed535028d6680631689fe51742b21bb122bc68b19be9ce078b51bbc91486c5d0",
+        "target_sha256": "ddda09ef8283a54c7a8eb40401761ba689117ed0ae2bcfe5c9100b98d99ed792"
+      },
+      "ui:거래 제도나 시장 전체의 수급 변화는 여러 코인 주문장에 함께 닿는다.:/거래 제도나 시장 전체의 수급 변화는 여러 코인 주문장에 함께 닿는다.": {
+        "source_sha256": "67a605924459812a36922179ce96a18d783c995686ac5d3031cb77c9a932997e",
+        "target_sha256": "d0a6bb69161bc0d3ddc4b1bd3000c1b878f137256060f8d48462f72d29698c75"
+      },
+      "ui:거래소로 드나드는 자금이 달라지면 다른 거래소의 코인 호가에도 파장이 번진다.:/거래소로 드나드는 자금이 달라지면 다른 거래소의 코인 호가에도 파장이 번진다.": {
+        "source_sha256": "7da5adfab82303150c9077a2660f0d30d61edd64c7065ee201cc715365228a43",
+        "target_sha256": "4f1689bf0ac2886bc9890e1b20a36219ab00d83497356d2599d51be468e7afaa"
+      },
+      "ui:국내 메모리 업체의 수주 전망이 달라졌다. 한성전자를 담은 지수와 AI 칩 테마에도 그 비중만큼 영향이 간다.:/국내 메모리 업체의 수주 전망이 달라졌다. 한성전자를 담은 지수와 AI 칩 테마에도 그 비중만큼 영향이 간다.": {
+        "source_sha256": "09c9fcbfaf91cc556e6db8fcc7eaefdd262bd74d87a372723748bba1ec57b372",
+        "target_sha256": "77d6e87cfcbf4df4d220908d78f9e6b9bb88b6ffa82007a2f1d731457a621567"
+      },
+      "ui:기사 속 코인이 움직였다. 다른 코인은 각자의 호가로 거래된다.:/기사 속 코인이 움직였다. 다른 코인은 각자의 호가로 거래된다.": {
+        "source_sha256": "6e5f4883d911de3e8798d54eac264605fa4e88103ce587262bcebb205176be6d",
+        "target_sha256": "8353e2d0c94b8201a41e0b70a2380d9a4e85e31e1ee3d7c7dc2df32b2e154ac4"
+      },
+      "ui:기업 공시:/기업 공시": {
+        "source_sha256": "049b0c9f3320b1bcca31ecb3cb44000c68243984afb5c65810b56c2b4522283f",
+        "target_sha256": "85f5fb1d182fb2a1a74b1f522edd6d69c6c9f31dea2babed6361eb370fdd1763"
+      },
+      "ui:다른 신생 기업의 투자·회수 조건은 다음 투자 라운드의 비교 사례가 된다.:/다른 신생 기업의 투자·회수 조건은 다음 투자 라운드의 비교 사례가 된다.": {
+        "source_sha256": "9087ad88892c77d271a0269736bfb80a646a028455cb2526c887029d683b5e43",
+        "target_sha256": "70c99118d40d458ccb2b7f97defba430821d732826461ac9dbe6c0c7280de8ff"
+      },
+      "ui:미국의 큰 기업은 여러 지수에 겹쳐 들어간다. 지수마다 비중은 다르다.:/미국의 큰 기업은 여러 지수에 겹쳐 들어간다. 지수마다 비중은 다르다.": {
+        "source_sha256": "f9d67a2c23623f84769984112165e3725462864dbce3e919ed1cb722fd7980f6",
+        "target_sha256": "f8e2e45ae8543e90b1784b9fa61ba691c12fcac046bdde89c4fc3aad5763acd2"
+      },
+      "ui:비슷한 AI 기업의 평가액은 다음 투자 라운드에서 SAFE의 전환 조건을 협상할 때 참고가 된다.:/비슷한 AI 기업의 평가액은 다음 투자 라운드에서 SAFE의 전환 조건을 협상할 때 참고가 된다.": {
+        "source_sha256": "40b7ec6167b48e6c75274c0df002d1415d23aa5a56ee8f6775dffc08b1cfbd16",
+        "target_sha256": "757ed0e376590ea9d0889a0346dd77da9d55c16cf94767c8da095bc6bb1239b7"
+      },
+      "ui:시장 소문:/시장 소문": {
+        "source_sha256": "61eafbe40b41ce07019e7c717d738f8dd84567ffe8225b710e8b1f97f3e71355",
+        "target_sha256": "cdde84ff0091a31d508274a6bf33c6db5214b5c8ee46d8b4bcb6d18a3879eb6a"
+      },
+      "ui:알트코인 수급에 관한 소식이다. 코어코인의 주문장은 별개다.:/알트코인 수급에 관한 소식이다. 코어코인의 주문장은 별개다.": {
+        "source_sha256": "0ea91e076ebeb072558fc9802f9166290507f97483481a309a8035009347478d",
+        "target_sha256": "829bb7421fa09dc2f82231e61fc33ff9a97208e4cfe1484a15d58c991b6e6e67"
+      },
+      "ui:언론 보도:/언론 보도": {
+        "source_sha256": "9097ce93739c1a7a8bf4971fad212c0298cd06a7bb27cb7dfc6060da66a262d2",
+        "target_sha256": "643c7cac51ad5a41fd368894cb90831dd1d47622d4302ed2db10404b15a24559"
+      },
+      "ui:오피스텔 거래 가격은 지분 가치에 닿고, 임대용 부동산을 보는 리츠 투자자도 참고한다.:/오피스텔 거래 가격은 지분 가치에 닿고, 임대용 부동산을 보는 리츠 투자자도 참고한다.": {
+        "source_sha256": "eca1a7ef8f881e35713e4fed7a68751f211df0e8a22aa8e1205bffac75a13412",
+        "target_sha256": "ad24e8c2ef6b094a0aae7081be213a3dc5f68ed55a7ce09173ef4fc42078bd7d"
+      },
+      "ui:이 기업을 담은 지수나 테마 펀드는 여러 종목으로 나뉘어 있다. 개별주와 움직임의 폭이 다를 수 있다.:/이 기업을 담은 지수나 테마 펀드는 여러 종목으로 나뉘어 있다. 개별주와 움직임의 폭이 다를 수 있다.": {
+        "source_sha256": "5670a5774a3d4fdd23366b3f6b2fefe1486f8cc2fb8eb5e481c2d1b39725cb4b",
+        "target_sha256": "99864809d94fc15319ac16062bb14a77a3b220d2484432be5bad8631bc5ba099"
+      },
+      "ui:이 코인은 민준의 앱에 상장되어 있지 않다.:/이 코인은 민준의 앱에 상장되어 있지 않다.": {
+        "source_sha256": "df19593641aca90223c71621c65293acfd6ad9aa565bd5f5e63fc78893ea0122",
+        "target_sha256": "d2d7ad69ba016b3f036f1748dacf65a1ac7b8e3fc6c9cb18fa03268b39f10411"
+      },
+      "ui:이 회사는 코스피200 구성 종목이다. 지수에서는 다른 기업들과 비중을 나눈다.:/이 회사는 코스피200 구성 종목이다. 지수에서는 다른 기업들과 비중을 나눈다.": {
+        "source_sha256": "495e2bac4f6fe076dfe2dcca13d0fe3503c90c2065b02eda992538e171276f8e",
+        "target_sha256": "4c2e26720a1e49855f230697516db678f74209ab6788bb5c3c4d4929cdddcea3"
+      },
+      "ui:이번 달 시장 동향을 전하는 기사다.:/이번 달 시장 동향을 전하는 기사다.": {
+        "source_sha256": "2f80389a1934fad72b8e186662336541daba21990877bedfe2efc4094c2da9d6",
+        "target_sha256": "e2130fb7d1e40fb98111b9053bb9c81f5a2368ec405918c7923607f1f1fa9351"
+      },
+      "ui:이자가 올라가면 대출로 살 수 있는 집의 가격도 낮아진다. 지분 투자자에게는 매수자 자금 사정이 관건이다.:/이자가 올라가면 대출로 살 수 있는 집의 가격도 낮아진다. 지분 투자자에게는 매수자 자금 사정이 관건이다.": {
+        "source_sha256": "50272538e20951e6ba3e82bd5e8f2db38ed01ab6e3379216ddffebfc49ebc9da",
+        "target_sha256": "152eae964c8b09457437713ac4d7394c44b57bcbfe7bc30485c0011a85d18bfe"
+      },
+      "ui:인근 단지의 호가는 강남 아파트 지분을 평가할 때 비교하는 가격이다.:/인근 단지의 호가는 강남 아파트 지분을 평가할 때 비교하는 가격이다.": {
+        "source_sha256": "1bfd2999a3e341632b371ba170d77f418273a65db5086ae9f3f81709ef945e15",
+        "target_sha256": "f72bb9a10a6ba75a1ea092fa604fabf0e9c3e17e4461386fe5da2a9b8e6f16c8"
+      },
+      "ui:전력비가 오르면 서버를 늘리는 비용도 든다. 칩을 살 고객사의 예산에 부담이다.:/전력비가 오르면 서버를 늘리는 비용도 든다. 칩을 살 고객사의 예산에 부담이다.": {
+        "source_sha256": "ab7c25b225245ed877c4c642ea121da0d9a2317e8e3ff6241e941f59cf8a1e4d",
+        "target_sha256": "32065e986550f11610a750e8640e4bc5cc4bd3a9c4d020c5e7281d76a9b0c38c"
+      },
+      "ui:전세에서 월세로 옮기는 세입자는 소형 임대주택과 임대 수입을 받는 펀드에도 영향을 준다.:/전세에서 월세로 옮기는 세입자는 소형 임대주택과 임대 수입을 받는 펀드에도 영향을 준다.": {
+        "source_sha256": "c152f297a83206703615520beb7a115f2d77367c5c13b1319cb9d7a097d3f082",
+        "target_sha256": "f4c08fc4d9d098c22c809aea72b753aae0232caf5b54e116c4c77ecd9a849c5c"
+      },
+      "ui:정책 발표:/정책 발표": {
+        "source_sha256": "a97fff0160ec423738f98992bb1fb0260b6c8648274203c00755ceca5ec86e11",
+        "target_sha256": "a6bd18f42234b0c0dd9a594e1912a86acd287ecd7a232015ca7757014db1992b"
+      },
+      "ui:주택 가격이 움직이면 보유 지분의 평가액과 부동산 펀드가 자금을 모으는 여건도 달라진다.:/주택 가격이 움직이면 보유 지분의 평가액과 부동산 펀드가 자금을 모으는 여건도 달라진다.": {
+        "source_sha256": "25cdf02c1deb17e7dbeac5908a941315d8b1dd95537d402616ced2f6c03cdfd6",
+        "target_sha256": "728f9c9b09d2fb80711c943529c5860770723748dc0ebb8e02b160e47f637f0d"
+      },
+      "ui:증권사 보고서:/증권사 보고서": {
+        "source_sha256": "4796c2164aaae021db431d7357d2be58e47739685a3e97765fae660e41a0eb06",
+        "target_sha256": "fbe5cad7e50c13430cfc3422b95b4cecb2f0e4ea0111ba3dd8e11085810fc635"
+      },
+      "ui:지수를 추종하는 상품은 지수의 움직임을 따른다. 레버리지 상품이라면 같은 움직임도 더 크게 반영된다.:/지수를 추종하는 상품은 지수의 움직임을 따른다. 레버리지 상품이라면 같은 움직임도 더 크게 반영된다.": {
+        "source_sha256": "f7877710dc8e5b46df86f20f3c8b7cda3187305005adaa819d85bbe024296072",
+        "target_sha256": "561ea167f01fe1bf553c45deb30168f00bffdd217e4abbc3d751cc5fe48232e1"
+      },
+      "ui:커뮤니티 동향:/커뮤니티 동향": {
+        "source_sha256": "f8b7df30c0b8f134bef646a178180376f6a2718d4df5b69c01ad60fc1ec8f79d",
+        "target_sha256": "5fcc649534c7313661adfe219ecd0306615cedb8d1ba63483d4e46b03a5ea892"
+      },
+      "ui:코어코인 ETF 기대감이 다른 코인 매수세로 번졌다는 보도다.:/코어코인 ETF 기대감이 다른 코인 매수세로 번졌다는 보도다.": {
+        "source_sha256": "1b25d4143bb74cd65ea205ecc9ff94e614d538bb386d524de77f735bfb3d4a1b",
+        "target_sha256": "08ff003f57a9a3e8bf1b8b57335c657a5ca94a80a051a24648fd3485fe719469"
+      },
+      "ui:한 지역의 주택 소식이다. 리츠 시장에서는 투자금이 부동산으로 더 들어올지 가늠하는 참고 자료로 본다.:/한 지역의 주택 소식이다. 리츠 시장에서는 투자금이 부동산으로 더 들어올지 가늠하는 참고 자료로 본다.": {
+        "source_sha256": "df288164fdd8396865747b284242c3ecec71096ce56d8729230f2eaad356732d",
+        "target_sha256": "1c38b9b5a8976c9c8605e3c46bc6a564a64d79218982cbfb9640385608252f2b"
       }
     },
     "zh-TW": {
@@ -183568,8 +183792,8 @@
         "target_sha256": "37365415073c3ac2c319530060f4e9eda63ab511754309723278d68f459bdf58"
       },
       "catalog:news:news_056:/news/news_056/headline": {
-        "source_sha256": "28715f9383821ae27d776146005a844b7bc563e695b76f62be6b54d432dc84c8",
-        "target_sha256": "57edb2cca6196d52325b93ee5714d69c84be800a30185c1316f00ecab04e2577"
+        "source_sha256": "b0b6c9a1b2829d820f2488c330b76a09cc6cdf54b52807dd379c4a5ded881889",
+        "target_sha256": "5972b6d31fce6f859b8fa695a4e39b4e89e4eb2f81d0d02dfe0319bdc10d05bb"
       },
       "catalog:news:news_056:/news/news_056/topics/0": {
         "source_sha256": "b4bd9830d309552aa3e4e91b1b404ca2f7a752fc5f688420fd4bad3cc5fa16b9",
@@ -241686,10 +241910,122 @@
       "events:arc_y5_startup_offer_c0:/title": {
         "source_sha256": "b2bc8711dbc52f441b5d4e14e582c3d79cec089af783f472df910816c93c31bd",
         "target_sha256": "dd1334a9666c85c075cec06be0ae67339a6c23bf0733ab6df3b74f50c7410687"
+      },
+      "ui:AI 사업 전망이 달라지면 서버에 들어갈 칩 주문 예상치도 바뀐다.:/AI 사업 전망이 달라지면 서버에 들어갈 칩 주문 예상치도 바뀐다.": {
+        "source_sha256": "ed535028d6680631689fe51742b21bb122bc68b19be9ce078b51bbc91486c5d0",
+        "target_sha256": "4cfce87535733a2d737a4eadc7c83ce8f5640bfd91a381067ca911907ce3077d"
+      },
+      "ui:거래 제도나 시장 전체의 수급 변화는 여러 코인 주문장에 함께 닿는다.:/거래 제도나 시장 전체의 수급 변화는 여러 코인 주문장에 함께 닿는다.": {
+        "source_sha256": "67a605924459812a36922179ce96a18d783c995686ac5d3031cb77c9a932997e",
+        "target_sha256": "25e0f2c7a73a672198e58dcd81e254a5e5d99746635ba4c30d47b08092c175b4"
+      },
+      "ui:거래소로 드나드는 자금이 달라지면 다른 거래소의 코인 호가에도 파장이 번진다.:/거래소로 드나드는 자금이 달라지면 다른 거래소의 코인 호가에도 파장이 번진다.": {
+        "source_sha256": "7da5adfab82303150c9077a2660f0d30d61edd64c7065ee201cc715365228a43",
+        "target_sha256": "a67da936fe012294133c86fc682a1464faeb871db7a327d0e84dd8254978b0a5"
+      },
+      "ui:국내 메모리 업체의 수주 전망이 달라졌다. 한성전자를 담은 지수와 AI 칩 테마에도 그 비중만큼 영향이 간다.:/국내 메모리 업체의 수주 전망이 달라졌다. 한성전자를 담은 지수와 AI 칩 테마에도 그 비중만큼 영향이 간다.": {
+        "source_sha256": "09c9fcbfaf91cc556e6db8fcc7eaefdd262bd74d87a372723748bba1ec57b372",
+        "target_sha256": "f9e612fee6665b6f9e6a757960559951873acad9f90b7946003789c35a7243aa"
+      },
+      "ui:기사 속 코인이 움직였다. 다른 코인은 각자의 호가로 거래된다.:/기사 속 코인이 움직였다. 다른 코인은 각자의 호가로 거래된다.": {
+        "source_sha256": "6e5f4883d911de3e8798d54eac264605fa4e88103ce587262bcebb205176be6d",
+        "target_sha256": "9a126c46a539ab8526e89ff77f6858d5290cb3c0101ae64156f213391a323f07"
+      },
+      "ui:기업 공시:/기업 공시": {
+        "source_sha256": "049b0c9f3320b1bcca31ecb3cb44000c68243984afb5c65810b56c2b4522283f",
+        "target_sha256": "85f5fb1d182fb2a1a74b1f522edd6d69c6c9f31dea2babed6361eb370fdd1763"
+      },
+      "ui:다른 신생 기업의 투자·회수 조건은 다음 투자 라운드의 비교 사례가 된다.:/다른 신생 기업의 투자·회수 조건은 다음 투자 라운드의 비교 사례가 된다.": {
+        "source_sha256": "9087ad88892c77d271a0269736bfb80a646a028455cb2526c887029d683b5e43",
+        "target_sha256": "b2ba916010f2377f75f5684659a5a762cc7c7691e588d87ee59324c065996edb"
+      },
+      "ui:미국의 큰 기업은 여러 지수에 겹쳐 들어간다. 지수마다 비중은 다르다.:/미국의 큰 기업은 여러 지수에 겹쳐 들어간다. 지수마다 비중은 다르다.": {
+        "source_sha256": "f9d67a2c23623f84769984112165e3725462864dbce3e919ed1cb722fd7980f6",
+        "target_sha256": "bf848807114bb5f76bb10c68e168663f27882a58345faf197f1b23e2e9ae0e1e"
+      },
+      "ui:비슷한 AI 기업의 평가액은 다음 투자 라운드에서 SAFE의 전환 조건을 협상할 때 참고가 된다.:/비슷한 AI 기업의 평가액은 다음 투자 라운드에서 SAFE의 전환 조건을 협상할 때 참고가 된다.": {
+        "source_sha256": "40b7ec6167b48e6c75274c0df002d1415d23aa5a56ee8f6775dffc08b1cfbd16",
+        "target_sha256": "25a152cc8a038668ec02d355c711d4bd37388d8cc959c1d5af5f275c0585bbbe"
+      },
+      "ui:시장 소문:/시장 소문": {
+        "source_sha256": "61eafbe40b41ce07019e7c717d738f8dd84567ffe8225b710e8b1f97f3e71355",
+        "target_sha256": "7b81e2da99f4ca15d1f0f3e92470c0b316fd1c74bdd03ba1d04bcb20aaef7022"
+      },
+      "ui:알트코인 수급에 관한 소식이다. 코어코인의 주문장은 별개다.:/알트코인 수급에 관한 소식이다. 코어코인의 주문장은 별개다.": {
+        "source_sha256": "0ea91e076ebeb072558fc9802f9166290507f97483481a309a8035009347478d",
+        "target_sha256": "62934113f128783c3f2abc88d88b415d5d083923a341b9c94e5ba8a53da1d839"
+      },
+      "ui:언론 보도:/언론 보도": {
+        "source_sha256": "9097ce93739c1a7a8bf4971fad212c0298cd06a7bb27cb7dfc6060da66a262d2",
+        "target_sha256": "6aebee6216afb05f3329cbdd1586a0bab157b1713289fc17128049a8c66e7cde"
+      },
+      "ui:오피스텔 거래 가격은 지분 가치에 닿고, 임대용 부동산을 보는 리츠 투자자도 참고한다.:/오피스텔 거래 가격은 지분 가치에 닿고, 임대용 부동산을 보는 리츠 투자자도 참고한다.": {
+        "source_sha256": "eca1a7ef8f881e35713e4fed7a68751f211df0e8a22aa8e1205bffac75a13412",
+        "target_sha256": "a8c5b4b2663ed51ce483b0892069cfba235b78432840e34b43aae7a32fb9c30a"
+      },
+      "ui:이 기업을 담은 지수나 테마 펀드는 여러 종목으로 나뉘어 있다. 개별주와 움직임의 폭이 다를 수 있다.:/이 기업을 담은 지수나 테마 펀드는 여러 종목으로 나뉘어 있다. 개별주와 움직임의 폭이 다를 수 있다.": {
+        "source_sha256": "5670a5774a3d4fdd23366b3f6b2fefe1486f8cc2fb8eb5e481c2d1b39725cb4b",
+        "target_sha256": "c781a09e387a2eb41dc271b1e69351ba345b6dafd412aa224efad414e5e590b0"
+      },
+      "ui:이 코인은 민준의 앱에 상장되어 있지 않다.:/이 코인은 민준의 앱에 상장되어 있지 않다.": {
+        "source_sha256": "df19593641aca90223c71621c65293acfd6ad9aa565bd5f5e63fc78893ea0122",
+        "target_sha256": "0c88326fee8b07dd184a594e399aff6330fd5bc4d532f70624a077636ac20037"
+      },
+      "ui:이 회사는 코스피200 구성 종목이다. 지수에서는 다른 기업들과 비중을 나눈다.:/이 회사는 코스피200 구성 종목이다. 지수에서는 다른 기업들과 비중을 나눈다.": {
+        "source_sha256": "495e2bac4f6fe076dfe2dcca13d0fe3503c90c2065b02eda992538e171276f8e",
+        "target_sha256": "4a3ef2efa4819ada9f94fac9dbc6b27df687d71a7a5f4910c078aa4a22b4b3d5"
+      },
+      "ui:이번 달 시장 동향을 전하는 기사다.:/이번 달 시장 동향을 전하는 기사다.": {
+        "source_sha256": "2f80389a1934fad72b8e186662336541daba21990877bedfe2efc4094c2da9d6",
+        "target_sha256": "5ce5adc403398771415cddbfa235a0fff5b62b3ba8cf6c0c9bf2adc738edc8d2"
+      },
+      "ui:이자가 올라가면 대출로 살 수 있는 집의 가격도 낮아진다. 지분 투자자에게는 매수자 자금 사정이 관건이다.:/이자가 올라가면 대출로 살 수 있는 집의 가격도 낮아진다. 지분 투자자에게는 매수자 자금 사정이 관건이다.": {
+        "source_sha256": "50272538e20951e6ba3e82bd5e8f2db38ed01ab6e3379216ddffebfc49ebc9da",
+        "target_sha256": "c7bd3d279bed5cfe991c2e9097bffcf5607bbf569596759cfe5da378b5c5283e"
+      },
+      "ui:인근 단지의 호가는 강남 아파트 지분을 평가할 때 비교하는 가격이다.:/인근 단지의 호가는 강남 아파트 지분을 평가할 때 비교하는 가격이다.": {
+        "source_sha256": "1bfd2999a3e341632b371ba170d77f418273a65db5086ae9f3f81709ef945e15",
+        "target_sha256": "8f86390391ed0acec6e3f863311fc4d8b0a32ffe8d1a56944feb7150d9132209"
+      },
+      "ui:전력비가 오르면 서버를 늘리는 비용도 든다. 칩을 살 고객사의 예산에 부담이다.:/전력비가 오르면 서버를 늘리는 비용도 든다. 칩을 살 고객사의 예산에 부담이다.": {
+        "source_sha256": "ab7c25b225245ed877c4c642ea121da0d9a2317e8e3ff6241e941f59cf8a1e4d",
+        "target_sha256": "1c9950fbbe1ee66264c9523649ce469e45603928708262a6093a68a3ecf39da6"
+      },
+      "ui:전세에서 월세로 옮기는 세입자는 소형 임대주택과 임대 수입을 받는 펀드에도 영향을 준다.:/전세에서 월세로 옮기는 세입자는 소형 임대주택과 임대 수입을 받는 펀드에도 영향을 준다.": {
+        "source_sha256": "c152f297a83206703615520beb7a115f2d77367c5c13b1319cb9d7a097d3f082",
+        "target_sha256": "e7ab467be7f06dca1407c3908dabbd495939b2d885aa0a55f1fa8da085a09896"
+      },
+      "ui:정책 발표:/정책 발표": {
+        "source_sha256": "a97fff0160ec423738f98992bb1fb0260b6c8648274203c00755ceca5ec86e11",
+        "target_sha256": "eab512adaca11b27524dd6cc87495992e68dbdbddbbc04786aa155bbc9c2e12d"
+      },
+      "ui:주택 가격이 움직이면 보유 지분의 평가액과 부동산 펀드가 자금을 모으는 여건도 달라진다.:/주택 가격이 움직이면 보유 지분의 평가액과 부동산 펀드가 자금을 모으는 여건도 달라진다.": {
+        "source_sha256": "25cdf02c1deb17e7dbeac5908a941315d8b1dd95537d402616ced2f6c03cdfd6",
+        "target_sha256": "2f99435c1fa9eb48640f2cef67e7ddf47db14741948feacec5cd8427debdb486"
+      },
+      "ui:증권사 보고서:/증권사 보고서": {
+        "source_sha256": "4796c2164aaae021db431d7357d2be58e47739685a3e97765fae660e41a0eb06",
+        "target_sha256": "ede52626748107a9f25976008aa9a80f7a85cb7e47f74e80e0c3aae1a6934362"
+      },
+      "ui:지수를 추종하는 상품은 지수의 움직임을 따른다. 레버리지 상품이라면 같은 움직임도 더 크게 반영된다.:/지수를 추종하는 상품은 지수의 움직임을 따른다. 레버리지 상품이라면 같은 움직임도 더 크게 반영된다.": {
+        "source_sha256": "f7877710dc8e5b46df86f20f3c8b7cda3187305005adaa819d85bbe024296072",
+        "target_sha256": "f63eee1a488b90686fa2d81178cb85ae8724d1dd92ba387b49c46274c3d05723"
+      },
+      "ui:커뮤니티 동향:/커뮤니티 동향": {
+        "source_sha256": "f8b7df30c0b8f134bef646a178180376f6a2718d4df5b69c01ad60fc1ec8f79d",
+        "target_sha256": "e08aac4a479d755b37d274c8c68a925f1c2bacd86221240bd7a007462892bccb"
+      },
+      "ui:코어코인 ETF 기대감이 다른 코인 매수세로 번졌다는 보도다.:/코어코인 ETF 기대감이 다른 코인 매수세로 번졌다는 보도다.": {
+        "source_sha256": "1b25d4143bb74cd65ea205ecc9ff94e614d538bb386d524de77f735bfb3d4a1b",
+        "target_sha256": "45160f4b7a5ecc49d6af466d2b0b214549057a4d06149ed3e4982f2ff145e5f2"
+      },
+      "ui:한 지역의 주택 소식이다. 리츠 시장에서는 투자금이 부동산으로 더 들어올지 가늠하는 참고 자료로 본다.:/한 지역의 주택 소식이다. 리츠 시장에서는 투자금이 부동산으로 더 들어올지 가늠하는 참고 자료로 본다.": {
+        "source_sha256": "df288164fdd8396865747b284242c3ecec71096ce56d8729230f2eaad356732d",
+        "target_sha256": "a8a0689c88d51e00d7cac5b18a523779d917d75a7f512dfc4072fa6ac3e5b27c"
       }
     }
   },
-  "accepted_sha256": "bcd4d4b9afa5e41117d420a1af75dc886df0f0eefd914ff364f3c6551441fb12",
+  "accepted_sha256": "576813e71f3052a7732e4a68128eb49b2fe69c221f72ba9545741e3a71c5d18b",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {

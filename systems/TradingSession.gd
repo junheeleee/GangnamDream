@@ -27,7 +27,12 @@ static func note_article_read(asset: String, publication: Dictionary) -> void:
 	if asset.is_empty() or publication.is_empty():
 		return
 	var reads: Dictionary = GameState.market_context.get("desk_article_reads", {})
-	reads[asset] = publication.duplicate(true)
+	var opened := publication.duplicate(true)
+	reads[asset] = opened
+	# An article opened on a company page can also inform a purchase of its ETF.
+	# Only the published exposure connects another symbol to that same reading.
+	for related in opened.get("asset_effects", {}):
+		reads[related] = opened
 	GameState.market_context["desk_article_reads"] = reads
 
 

@@ -86,7 +86,7 @@ func _apply_news_pressure(item):
 	var fear_delta_now: int = fear_delta(item, bool(item.get("misleading", false)))
 	GameState.market_context["fear_greed"] = clamp(int(GameState.market_context.get("fear_greed", 50)) + fear_delta_now, 0, 100)
 
-	# 카테고리 가격 영향은 InvestmentSystem._news_bias_for_asset()가 처리 (market_effect 필드)
+	# The monthly price step consumes this edition’s frozen asset exposures.
 	if item.get("bubble_asset", "") != "":
 		var bubble_assets: Array = GameState.market_context.get("bubble_assets", [])
 		if not bubble_assets.has(item["bubble_asset"]):

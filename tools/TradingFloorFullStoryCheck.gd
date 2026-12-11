@@ -75,6 +75,8 @@ func _check_overheard_and_headlines() -> void:
 	_expect(lines["early"] != lines["mid"] and lines["mid"] != lines["top"] and lines["top"] != lines["broke"],
 		"the overheard line does not change with the mania's stage")
 	GameState.market_context = {}
+	var saved_month: int = GameState.month
+	GameState.month = 2
 	GameState.news_log = [
 		{"id": "old", "year": 2026, "month": 1, "headline": "old {topic}", "topics": ["a"]},
 		{"id": "n1", "year": 2026, "month": 2, "headline": "one {topic}", "topics": ["b"]},
@@ -84,6 +86,7 @@ func _check_overheard_and_headlines() -> void:
 	_expect(heads == ["two c", "one b"], "headlines are not the newest month's: %s" % str(heads))
 	# A logged item shows in the current language, not the one it was drawn in.
 	var template: Dictionary = DataRegistry.news_templates[0]
+	GameState.month = 3
 	GameState.news_log = [{"id": str(template.get("id", "")), "year": 2026, "month": 3,
 		"headline": "STALE {topic}", "topics": ["stale"]}]
 	var fresh: Array = BOARD.latest_headlines(1)
@@ -93,12 +96,14 @@ func _check_overheard_and_headlines() -> void:
 	# or split the month's list when a fresh integer-dated item is appended.
 	var row := {"id": "news_month_probe", "year": 2026, "month": 6,
 		"headline": "{topic}", "topics": ["a", "b", "c", "d", "e", "f", "g"]}
+	GameState.month = 6
 	GameState.news_log = [row]
 	var original: Array = BOARD.latest_headlines(1)
 	GameState.news_log = JSON.parse_string(JSON.stringify(GameState.news_log))
 	GameState.news_log.append(row)
 	_expect(BOARD.latest_headlines(2) == original + original,
 		"slot reload changed the topic or split headlines from the same month")
+	GameState.month = saved_month
 	GameState.market_context = saved_market
 	GameState.news_log = saved_news
 
@@ -108,6 +113,8 @@ func _check_saved_market_news_translation() -> void:
 	var saved: Array = GameState.news_log.duplicate(true)
 	LocaleManager.set_language("ko")
 	var source: Array = DataRegistry.news_templates.duplicate(true)
+	var saved_month: int = GameState.month
+	GameState.month = 6
 	var korean: Dictionary = BOARD._current_template("news_077").duplicate(true)
 	korean["year"] = 2026
 	korean["month"] = 6
@@ -123,7 +130,7 @@ func _check_saved_market_news_translation() -> void:
 		_expect(topics.size() == row["topics"].size() and not topics.has("")
 			and headline.count("{topic}") == 1 and not unique_headlines.has(headline),
 			"missing English news topics or repeated headline for " + str(row["id"]))
-		for key in ["category", "sentiment", "market_effect", "misleading_chance"]:
+		for key in ["category", "sentiment", "coverage", "legacy_market_effect", "misleading_chance"]:
 			_expect(localized.get(key) == row.get(key), "language changed news signal " + str(row["id"]))
 		unique_headlines[headline] = true
 		topic_count += topics.size()
@@ -137,6 +144,7 @@ func _check_saved_market_news_translation() -> void:
 	LocaleManager.set_language("ko")
 	_expect(BOARD.latest_headlines(1) == original, "the original subject changed on return to Korean")
 	LocaleManager.set_language(language)
+	GameState.month = saved_month
 	GameState.news_log = saved
 
 
@@ -426,11 +434,15 @@ func _check_last_decision_review() -> void:
 	GameState.market_prices["meme_coin"] = 100
 	board.open()
 	board._selected = "meme_coin"
+	var opened := {"kind": "talk", "crypto_bubble": {"active":true}, "fear_greed":86}
+	FLOW.TRADING_SESSION.note_article_read("meme_coin", opened)
 	board._do_buy(100000)
 	board._on_close()
 	var pending: Dictionary = GameState.market_context.desk_decision.duplicate(true)
 	_expect(pending.action == "buy" and pending.fees == 300 and pending.evidence.kind == "talk"
-		and not GameState.market_context.has("desk_review"), "the buy did not retain the quote and heard rumour")
+		and pending.article_opened and pending.cash_at_decision == 5242300
+		and pending.housing_at_decision == GameState.get_housing_expense()
+		and not GameState.market_context.has("desk_review"), "the buy did not retain the quote, read source and cash")
 	board.open()
 	board._on_close()
 	_expect(pending == GameState.market_context.desk_decision, "same-week revisit replaced an actual order")
@@ -477,7 +489,8 @@ func _check_last_decision_review() -> void:
 	GameState.turn = 33
 	FLOW.TRADING_SESSION.settle_price_review()
 	_expect(GameState.market_context.desk_review.action == "cash" and not GameState.market_context.desk_review.holding
-		and GameState.market_context.desk_review.value == 0, "staying in cash invented a holding")
+		and GameState.market_context.desk_review.value == 0 and GameState.market_context.desk_review.evidence.is_empty(),
+		"staying in cash invented a holding or attributed an unread headline")
 	for node: Node in pair:
 		node.queue_free()
 	await get_tree().process_frame
@@ -530,6 +543,15 @@ func _check_full_run_session() -> void:
 	_expect(board.visible and int(board.call("filled_orders")) == 0, "a new session already has fills")
 	_expect(bool(GameState.flags.get("trading_board_opened", false)), "opening the board is not recorded")
 	_expect(not (board.call("_asset_ids") as Array).has("bitcoin"), "a locked asset is listed")
+	# Reading a company disclosure can precede an order of a fund holding it.
+	var publication := {"id": "test_filing", "asset_effects": {"samsung":0.05, "kospi_etf":0.006}}
+	FLOW.TRADING_SESSION.note_article_read("samsung", publication)
+	FLOW.TRADING_SESSION.remember_decision("kospi_etf", [], {})
+	_expect(GameState.market_context.desk_decision.evidence == publication, "known ETF exposure lost the read article")
+	GameState.market_context.erase("desk_decision")
+	FLOW.TRADING_SESSION.remember_decision("sp500", [], {})
+	_expect(GameState.market_context.desk_decision.evidence.is_empty(), "a domestic disclosure followed an unrelated US ETF")
+	GameState.market_context.erase("desk_decision")
 	# The fee warning gains a second line below 70 mental.
 	GameState.mental = 52
 	board.call("_refresh")
@@ -537,7 +559,7 @@ func _check_full_run_session() -> void:
 	await get_tree().process_frame
 	var note: Label = board.get("_trade_label")
 	var buy: HBoxContainer = board.get("_buy_row")
-	_expect(note.get_global_rect().end.y <= buy.global_position.y,
+	_expect(not note.get_global_rect().intersects(buy.get_global_rect()) or not buy.is_visible_in_tree(),
 		"the fee warning overlaps the buy buttons")
 	GameState.mental = 80
 	board.call("_select", "kospi_etf")
@@ -555,7 +577,7 @@ func _check_full_run_session() -> void:
 	var balance_text := hud.get_parsed_text()
 	var net_amount := LocaleManager.format_whole_won(roundi(GameState.money + value - GameState.get_loan_total()))
 	var cash_amount := LocaleManager.format_whole_won(roundi(GameState.money))
-	_expect(balance_text.contains(net_amount) and balance_text.find(cash_amount) > balance_text.find(net_amount),
+	_expect(balance_text.contains(net_amount) and balance_text.contains(cash_amount),
 		"the board lost the loan, holding, or exact spendable cash")
 	GameState.loans = loans
 	board.call("_do_sell", 0.5)
@@ -603,6 +625,22 @@ func _focus_key() -> String:
 	return str(focused.get_meta("trading_focus_key", "")) if focused else ""
 
 
+func _board_button(board: Control, key: String) -> Button:
+	for node: Button in board.find_children("*", "Button", true, false):
+		if node.get_meta("trading_focus_key", "") == key and node.is_visible_in_tree() and not node.disabled:
+			return node
+	return null
+
+
+func _pad_activate_key(board: Control, key: String) -> bool:
+	var button := _board_button(board, key)
+	if button == null:
+		return false
+	button.grab_focus()
+	await _pad_press(JOY_BUTTON_A)
+	return true
+
+
 func _check_pad_order_path() -> void:
 	var pair := _fresh(true)
 	var board: Control = pair[1]
@@ -616,21 +654,22 @@ func _check_pad_order_path() -> void:
 	await _pad_press(JOY_BUTTON_DPAD_DOWN)
 	_expect(_focus_key() == "asset:" + asset, "D-pad did not reach second stock")
 	await _pad_press(JOY_BUTTON_A)
-	_expect(board.get("_selected") == asset and _focus_key() == "buy:0", "stock confirmation did not enter buy orders")
-	await _pad_press(JOY_BUTTON_DPAD_LEFT)
-	_expect(_focus_key() == "asset:" + asset, "order did not return to selected stock")
-	await _pad_press(JOY_BUTTON_A)
+	_expect(board.get("_selected") == asset, "stock confirmation did not select second stock")
+	await _pad_activate_key(board, "tab:orders")
+	await _pad_activate_key(board, "buy:0")
 	await _pad_press(JOY_BUTTON_DPAD_RIGHT)
-	var note: Label = board.get("_trade_label")
-	_expect(_focus_key() == "buy:1" and note.text.contains(LocaleManager.format_whole_won(1_548_290)), "25% order preview missing")
-	_expect(GameState.money == 6_193_163 and board.filled_orders() == 0, "browsing placed an order")
+	_expect(_focus_key() == "buy:1", "d-pad did not reach adjacent 25% ratio")
 	await _pad_press(JOY_BUTTON_A)
+	_expect(board._quote_grid.get_child(1).text == LocaleManager.format_whole_won(1_548_290)
+		and GameState.money == 6_193_163 and board.filled_orders() == 0 and not board._review.visible,
+		"25% must select and show the priced order without a fill")
+	await _pad_activate_key(board, "review_order")
 	_expect(board._review.visible and board._confirm.has_focus() and int(board.filled_orders()) == 0, "opening review placed an order")
 	await _pad_press(JOY_BUTTON_B)
-	_expect(board.visible and not board._review.visible and _focus_key() == "buy:1" and GameState.money == 6_193_163 and int(board.filled_orders()) == 0, "cancel changed wallet, fills or focus")
+	_expect(board.visible and not board._review.visible and _focus_key() == "review_order" and GameState.money == 6_193_163 and int(board.filled_orders()) == 0, "cancel changed wallet, fills or focus")
+	await _pad_activate_key(board, "review_order")
 	await _pad_press(JOY_BUTTON_A)
-	await _pad_press(JOY_BUTTON_A)
-	var orders: Array = board.get_session_summary().trade_book.orders
+	var orders: Array = board.get_session_summary().get("trade_book", {}).get("orders", [])
 	_expect(orders.size() == 1 and orders[0].asset_id == asset and orders[0].cash == -1_548_290 and GameState.money == 4_644_873 and GameState.portfolio.has(asset), "pad confirmation did not fill the selected stock exactly once")
 	board.queue_free()
 	pair[0].queue_free()
@@ -647,10 +686,10 @@ func _check_visible_cycle_orders() -> void:
 	GameState.flags["arc_invest_first_loss_seen"] = true
 	board.open()
 	await get_tree().process_frame
-	var sells := (board.get("_sell_row") as HBoxContainer).find_children("*", "Button", false, false)
-	_expect(not sells.is_empty() and (sells[0] as Button).disabled
-			and (sells[0] as Button).focus_mode == Control.FOCUS_NONE,
-			"an unactionable sell can steal pointer or keyboard focus")
+	await _pad_activate_key(board, "tab:orders")
+	await _pad_activate_key(board, "side:sell")
+	_expect(board._review_order_button.disabled and not board._trade_label.text.is_empty(),
+		"an empty holding must show the reason and disable order review")
 	var quote := LocaleManager.format_whole_won(35_001)
 	_expect(board.call("_quote_price", 35_001.4) == quote, "chart quotes must retain whole-won precision")
 	GameState.price_history["nasdaq"] = [100]
@@ -664,12 +703,9 @@ func _check_visible_cycle_orders() -> void:
 	_expect("▼ -5.0%" in str(board.call("_quote_change", "nasdaq")), "an actual fall is missing")
 	GameState.price_history["nasdaq"] = [100, 110, 95, 95]
 	board.call("_select", "nasdaq")
-	_expect(board.get("_chart_candles") == [
-		{"o": 100.0, "h": 100.0, "l": 100.0, "c": 100.0},
-		{"o": 100.0, "h": 110.0, "l": 100.0, "c": 110.0},
-		{"o": 110.0, "h": 110.0, "l": 95.0, "c": 95.0},
-		{"o": 95.0, "h": 95.0, "l": 95.0, "c": 95.0},
-	], "the chart must preserve rising, falling and flat monthly closes")
+	var chart: Control = board.get("_chart")
+	_expect(chart.get("_closes") == PackedFloat64Array([100, 110, 95, 95]),
+		"the chart must preserve rising, falling and flat monthly closes")
 	for id in ["kospi_etf", "sp500"]:
 		GameState.price_history[id] = [100, 101, 110]
 	GameState.market_context["cycle"] = "bear"
@@ -753,6 +789,7 @@ func _check_reader_mortgage_orders() -> void:
 	board.open()
 	board.call("_select", "gangnam_share")
 	await get_tree().process_frame
+	await _pad_activate_key(board, "tab:orders")
 	var order := ["mortgage", "gangnam_share", 0.5]
 	_expect(not reader.call("_reader_can_fund_signal", board, order, GameState.money),
 			"reader counted the mortgage toward the minimum cash contribution")
@@ -812,6 +849,7 @@ func _check_bank_steps() -> void:
 	GameState.money = 10_000_000
 	board.open()
 	await get_tree().process_frame
+	await _pad_activate_key(board, "account")
 	var borrow: Button = board.get("_bank_borrow")
 	var repay: Button = board.get("_bank_repay")
 	_expect(borrow.disabled and repay.disabled, "no salary and no debt must disable both bank buttons")

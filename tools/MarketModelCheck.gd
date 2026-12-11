@@ -39,6 +39,12 @@ var _failures: Array[String] = []
 
 func _ready() -> void:
 	await get_tree().process_frame
+	if "--published-news" in OS.get_cmdline_user_args():
+		_check_published_articles()
+		for failure in _failures:
+			push_error("PUBLISHED_NEWS_CHECK_FAIL " + failure)
+		get_tree().quit(int(not _failures.is_empty()))
+		return
 	if "--paired-market-orders" in OS.get_cmdline_user_args():
 		_check_cycle_price_effect()
 		_compare_visible_orders()
@@ -75,6 +81,118 @@ func _ready() -> void:
 func _expect(condition: bool, message: String) -> void:
 	if not condition:
 		_failures.append(message)
+
+
+func _check_published_articles() -> void:
+	seed(121233)
+	var market := _fresh_market(true)
+	var saved_language := LocaleManager.language
+	LocaleManager.set_language("ko")
+	var known := {}
+	for asset in DataRegistry.assets:
+		known[asset.id] = true
+	var subjects := 0
+	var publications := []
+	for template in DataRegistry.news_templates:
+		for index in range(template.topics.size()):
+			var article := NewsManager.published_article(template, index, 2026, 9, 33)
+			var title := NewsManager.headline(article)
+			_expect(title.contains(str(template.topics[index])), "headline subject: %s/%d" % [template.id, index])
+			_expect(not NewsManager.source_label(article).is_empty() and not NewsManager.details(article).is_empty(), "missing source or detail")
+			for asset_id in article.asset_effects:
+				_expect(known.has(asset_id), "unknown news target: " + str(asset_id))
+			_expect(article.price_week == 37, "price response is not the following month")
+			if "--dump-news-coverage" in OS.get_cmdline_user_args():
+				print("PUBLISHED_NEWS_EDITION ", JSON.stringify({"id": template.id, "index": index,
+					"headline": title, "source": NewsManager.source_label(article), "direct": article.direct_assets,
+					"effects": article.asset_effects, "details": NewsManager.details(article), "week": article.price_week,
+					"old_category": template.legacy_market_effect.category, "old_power": template.legacy_market_effect.power}))
+			publications.append(article)
+			subjects += 1
+	_expect(subjects == 553, "published news coverage: %d" % subjects)
+	for language in ["en", "ja", "zh-CN", "zh-TW", "ko"]:
+		LocaleManager.set_language(language)
+		var rendered := {}
+		for article in publications:
+			var loaded: Dictionary = JSON.parse_string(JSON.stringify(article))
+			var translated := NewsManager.headline(loaded)
+			_expect(translated != "" and not translated.contains("{topic}"), "unresolved headline " + language)
+			_expect(loaded.asset_effects.size() == article.asset_effects.size() and loaded.source_id == article.source_id,
+				"save changed news exposure or source")
+			for asset_id in article.asset_effects:
+				_expect(loaded.asset_effects.has(asset_id) and is_equal_approx(loaded.asset_effects[asset_id], article.asset_effects[asset_id]), "saved effect drifted")
+			rendered[translated] = true
+		_expect(rendered.size() == subjects, "missing news subject in %s" % language)
+	for row in [
+		["news_010", 0, "samsung", -0.056, "sp500", "kospi_etf", -0.00896],
+		["news_010", 2, "kakao", -0.056, "samsung", "kospi_etf", -0.00896],
+		["news_012", 1, "gangnam_share", 0.00975, "bitcoin", "ethereum", 0.0],
+		["news_047", 0, "nvidia", 0.05, "samsung", "nasdaq", 0.0095],
+	]:
+		var template := NewsManager._catalog_entry(row[0])
+		var issue := NewsManager.published_article(template, row[1], 2026, 9, 33)
+		var lead: Array = INV._lead_items([issue])
+		var empty := [{"asset_effects": {}}]
+		var former := {}
+		for asset in DataRegistry.assets:
+			var old_bias: float = market._news_bias_for_asset(asset, [{"market_effect": template.legacy_market_effect}])
+			if not is_zero_approx(old_bias):
+				former[asset.id] = old_bias * 100.0
+		print("PUBLISHED_NEWS_BEFORE ", issue.id, " ", JSON.stringify(former))
+		var results := {}
+		for id in [row[2], row[4], row[5]]:
+			var asset: Dictionary = DataRegistry.get_asset(id)
+			var direct: float = market._news_bias_for_asset(asset, lead)
+			var quotes := []
+			for items in [empty, lead]:
+				GameState.market_prices[id] = 100_000.0
+				seed(121233)
+				market._update_asset(asset, items)
+				quotes.append(float(GameState.market_prices[id]))
+			_expect(is_equal_approx((quotes[1] - quotes[0]) / 100_000.0, direct), "counterfactual close: " + str(id))
+			results[id] = {"article_pp": direct * 100, "without": quotes[0], "with": quotes[1]}
+		_expect(is_equal_approx(float(results[row[2]].article_pp), float(row[3]) * 100.0)
+			and is_zero_approx(float(results[row[4]].article_pp)) and is_equal_approx(float(results[row[5]].article_pp), float(row[6]) * 100.0),
+			"unexpected news attribution " + str(issue.id))
+		print("PUBLISHED_NEWS_PRICES ", issue.id, " ", NewsManager.headline(issue), " ", JSON.stringify(results))
+		issue["misleading"] = true
+		var rumour: Array = INV._lead_items([issue])
+		_expect(is_equal_approx(float(rumour[0].asset_effects[row[2]]), float(row[3]) * -0.35), "misleading news wasn't inverted once")
+	var selected: Dictionary = NewsManager.published_article(NewsManager._catalog_entry("news_010"), 2, 2026, 9, 33)
+	market.process_month([selected])
+	var pending: Array = GameState.market_context.news_lead
+	_expect(pending.size() == 1 and int(pending[0].topic_index) == 2 and not pending[0].asset_effects.has("samsung"), "lost publication in month lead")
+	var pending_slot: Array = JSON.parse_string(JSON.stringify(pending))
+	_expect(market._restore_published_lead(pending_slot) == pending_slot and is_equal_approx(float(pending_slot[0].asset_effects.kakao), -0.056), "published lead drifted on slot load")
+	# A pre-publication slot held an anonymous sector queue and a dated
+	# article with all seven possible names. Its old trade screen used id - month.
+	GameState.year = 2026
+	GameState.month = 10
+	GameState.turn = 37
+	var previous := NewsManager._catalog_entry("news_010").duplicate(true)
+	previous["year"] = 2026
+	previous["month"] = 9
+	previous["market_effect"] = previous.legacy_market_effect
+	previous.erase("coverage")
+	previous.erase("legacy_market_effect")
+	var old_queue := [{"market_effect": previous.market_effect}]
+	GameState.news_log = [previous]
+	GameState.market_context["news_lead"] = old_queue
+	var old_title := NewsManager.headline(previous)
+	_expect(SaveManager.save_game(2), "could not write old market save")
+	GameState.market_context["news_lead"] = []
+	_expect(SaveManager.load_game(2), "could not reopen old market save")
+	var restored: Array = market._restore_published_lead(GameState.market_context.news_lead)
+	var original: Dictionary = NewsManager.resolve_article(GameState.news_log[0])
+	_expect(restored[0].id == previous.id and restored[0].topic_index == original.topic_index
+		and NewsManager.headline(GameState.news_log[0]) == old_title and restored[0].asset_effects == original.asset_effects,
+		"old slot did not restore its dated publication")
+	print("PUBLISHED_NEWS_OLD_SLOT slot=2 repaired=", restored[0].id, " ", old_title, " ", restored[0].asset_effects)
+	GameState.news_log = []
+	_expect(market._restore_published_lead(old_queue) == old_queue, "unidentified old leads were fabricated")
+	LocaleManager.set_language(saved_language)
+	market.queue_free()
+	print("PUBLISHED_NEWS_CHECK templates=", DataRegistry.news_templates.size(), " subjects=", subjects, " languages=5 unrelated=0%p")
 
 
 func _check_cycle_price_effect() -> void:
@@ -415,8 +533,6 @@ func _rotate(rot: Dictionary, mania: Dictionary, fear_greed: int, meme: float, s
 ## month's headlines lean toward, by their visible tone) against a saver who
 ## only buys the index. Rumours are not marked; the news reader is fooled by them.
 func _reading_edges() -> Dictionary:
-	var sector_asset := {"korean_stock": "kospi_etf", "us_stock": "nasdaq", "crypto": "bitcoin",
-		"real_estate": "reits"}
 	var chart_end: Array = []
 	var news_end: Array = []
 	var index_end: Array = []
@@ -436,15 +552,19 @@ func _reading_edges() -> Dictionary:
 			_rebalance(chart, want_chart)
 			var lean := {}
 			for item in NewsManager.last_news:
-				var effect: Dictionary = (item as Dictionary).get("market_effect", {})
-				var category := str(effect.get("category", ""))
-				lean[category] = float(lean.get(category, 0.0)) + signf(float(effect.get("power", 0.0)))
+				for asset_id in item.asset_effects:
+					# A reader sees the subject, the direction of the story
+					# and whether a fund holds it, never a hidden coefficient.
+					var weight := 1.0 if item.direct_assets.has(asset_id) else 0.25
+					lean[asset_id] = float(lean.get(asset_id, 0.0)) + weight * signf(float(item.asset_effects[asset_id]))
 			var want_news := "sp500"
-			var best := 0.5
-			for category in lean:
-				if sector_asset.has(category) and float(lean[category]) > best:
-					best = float(lean[category])
-					want_news = str(sector_asset[category])
+			var best := 0.0
+			# The article can name a single stock. The model measures a reader
+			# with these listed markets open, using its public subject and tone.
+			for asset_id in ["kospi_etf", "sp500", "samsung", "reits", "nasdaq", "hyundai", "kakao", "nvidia", "bitcoin", "ethereum"]:
+				if float(lean.get(asset_id, 0.0)) > best:
+					best = float(lean[asset_id])
+					want_news = asset_id
 			_rebalance(reader, want_news)
 			inv.process_month(NewsManager.generate_monthly_news())
 		index_end.append(index_units * float(GameState.market_prices.get("sp500", 0.0)))

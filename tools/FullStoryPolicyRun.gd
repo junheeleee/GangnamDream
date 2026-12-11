@@ -545,25 +545,26 @@ func _drive_trading(board: Node) -> void:
 	if not plan.is_empty():
 		var order: Array = plan.pop_front()
 		board.set_meta(plan_key, plan)
-		board.call("_select", str(order[1]))
-		await get_tree().process_frame
+		await _board_press(board, "tab:quotes")
+		await _board_press(board, "asset:" + str(order[1]))
+		await _board_press(board, "tab:orders")
 		var before := _market_snapshot()
 		var fills_before := int(board.call("filled_orders"))
-		if str(order[0]) == "mortgage":
-			var button := _find_visible_meta_value_button(board, "trading_focus_key", "buy:mortgage")
-			if button != null:
-				await _activate_button(button)
+		var side := str(order[0])
+		if side == "mortgage":
+			await _board_press(board, "side:buy")
+			if await _board_press(board, "buy:mortgage"):
 				await _activate_button(board._confirm)
 			if int(board.call("filled_orders")) > fills_before:
 				var boom: Dictionary = GameState.market_context.get("gangnam_boom", {})
 				_reader_home_booms[int(boom.get("count", 0))] = int(GameState.turn)
-		elif str(order[0]) == "buy":
-			var amount := int(floor(float(GameState.money) * float(order[2])))
-			var price := float(GameState.market_prices.get(str(order[1]), 0.0))
-			if amount >= int(ceil(float(board.call("_min_invest", str(order[1]), price)))):
-				board.call("_do_buy", amount)
 		else:
-			board.call("_do_sell", float(order[2]))
+			await _board_press(board, "side:" + side)
+			var ratios := [0.1, 0.25, 0.5] if side == "buy" else [0.25, 0.5, 1.0]
+			var ratio_index := ratios.find(order[2])
+			if ratio_index >= 0 and await _board_press(board, "%s:%d" % [side, ratio_index]):
+				if await _board_press(board, "review_order"):
+					await _activate_button(board._confirm)
 		_record("trading_order", "%s:%d" % [plan_key, _sequence + 1], {
 			"asset": order[1], "side": order[0],
 			"filled": int(board.call("filled_orders")) > fills_before,
@@ -573,6 +574,14 @@ func _drive_trading(board: Node) -> void:
 		return
 	await _send_key(KEY_ESCAPE)
 	await get_tree().create_timer(0.05).timeout
+
+
+func _board_press(board: Node, focus_key: String) -> bool:
+	var button := _find_visible_meta_value_button(board, "trading_focus_key", focus_key)
+	if button == null:
+		return false
+	await _activate_button(button)
+	return true
 
 
 ## Finance an eligible Gangnam purchase through the same visible control a
@@ -593,14 +602,17 @@ func _drive_reader_bank(board: Node) -> bool:
 	elif has_home or debt <= 0.0:
 		return false
 	var key := "bank:borrow" if borrowing else "bank:repay"
+	await _board_press(board, "account")
 	var button := _find_visible_meta_value_button(board, "trading_focus_key", key)
 	if button == null:
+		await _board_press(board, "account_close")
 		return false
 	var cash := float(GameState.money)
 	var limit := float(GameState.get_loan_limit("bank"))
 	var interest := float(GameState.get_monthly_loan_interest())
 	var previous_fills := int(board.call("filled_orders"))
 	await _activate_button(button)
+	await _board_press(board, "account_close")
 	var new_debt := float(GameState.loans.get("bank", 0.0))
 	var change := new_debt - debt
 	if is_zero_approx(change) or GameState.money - cash != change or int(board.call("filled_orders")) != previous_fills:

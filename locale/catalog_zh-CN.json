@@ -471,7 +471,7 @@
       "topics": ["Hanseong Electronics", "Haesol Semiconductor", "Daehyeon Motor", "Nuri Battery", "Hanseong Bio", "Daon Pay", "Byeolbit Games"]
     },
     "news_056": {
-      "headline": "美元持续走强，{topic}下跌——以韩元投资者面临双重损失警告",
+      "headline": "{topic}跌幅超过美元涨幅，折算成韩元后价格仍下跌",
       "topics": ["纳斯达克", "S&P500", "海外成长股", "美国科技股", "Bolton", "Encore", "大型科技股ETF"]
     },
     "news_057": {
