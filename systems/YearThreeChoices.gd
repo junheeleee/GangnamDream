@@ -40,7 +40,9 @@ static func food_visit_home() -> String:
 
 
 static func family_table_memory(id: String, source: String, home: String) -> String:
-	var words: Dictionary = WORDS.data["daeun_home_memories"][LocaleManager.language]
+	var words: Dictionary = WORDS.data.get("daeun_home_memories", {}).get(LocaleManager.language, {})
+	if not words.has(id):
+		return source
 	var edit: Dictionary = words[id]
 	var replacement: String = edit.ending
 	# At the visit Daeun brought eggs, spinach and tofu. The omelet is on her mother's table.
