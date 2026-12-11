@@ -8,7 +8,7 @@ LOCALES = ("", "_en", "_ja", "_zh-CN", "_zh-TW")
 MEDIA = {".webp", ".png", ".jpg", ".ogg", ".wav", ".mp3"}
 
 
-# Both crisis variants can use these strings before week 48.
+# The shared crisis scene can run before week 48.
 CRISIS_FORMATS = {"account": 1, "empty": 0, "loan": 1, "stake": 1, "lost": 2, "spent": 0, "again": 0}
 CRISIS_LANGUAGES = {"ko", "en", "ja", "zh-CN", "zh-TW"}
 
