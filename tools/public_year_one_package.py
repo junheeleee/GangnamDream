@@ -92,6 +92,7 @@ def project(stage):
     }.items():
         path = stage / f"locale/year_{year}_choices.json"
         write(path, subset(read(path), keys.split()))
+    write(stage / "locale/later_outings.json", {})
     story_mode = stage / "scenes/StoryMode.gd"
     script = story_mode.read_text()
     placeholder = stage / "assets/year_one_unused_cut.tres"

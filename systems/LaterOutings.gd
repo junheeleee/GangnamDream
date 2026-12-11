@@ -11,6 +11,7 @@ const STEPS := {
 	"pitch": ["note_pitch", "ask_pitch"],
 	"ticket": ["ask_station", "go_station"],
 	"copy": ["ask_copy", "receive_copy", "open_copy"],
+	"clinic": ["ask_clinic"],
 	"soup": ["ask_soup", "book_soup"],
 	"ward": ["ask_ward", "book_ward"],
 }
@@ -22,7 +23,8 @@ static func stage(key: String) -> int:
 	return int(GameState.flags.get(STATE, {}).get(key, {}).get("stage", 0))
 
 static func recorded_week(key: String) -> int:
-	return int(GameState.flags.get(STATE, {}).get(key, {}).get("week", 0))
+	var entry: Dictionary = GameState.flags.get(STATE, {}).get(key, {})
+	return int(entry.get("first_week", entry.get("week", 0)))
 
 static func available(id: String, choices: bool, finished: bool, idx: int, free_evening: bool) -> String:
 	var week := int(GameState.turn)
@@ -41,6 +43,8 @@ static func available(id: String, choices: bool, finished: bool, idx: int, free_
 			return "pitch"
 		if id == "arc_y3_jiyeon_departure" and not FILM.read("arc_y3_jiyeon_departure_platform"):
 			return "ticket"
+	elif id == "arc_y4_body_witness" and week > 144 and week <= 192 and finished and idx == 0:
+		return "clinic"
 	elif week == 153 and finished and idx == 2 and id in REVIEW:
 		return "copy"
 	elif week >= 200 and week <= 216 and finished and Y5.far_from_goal():
@@ -62,7 +66,8 @@ static func advance(key: String, step: String) -> bool:
 	if step.is_empty() or step != next_step(key):
 		return false
 	var state: Dictionary = GameState.flags.get(STATE, {})
-	state[key] = {"stage": stage(key) + 1, "week": GameState.turn}
+	var first := recorded_week(key) if stage(key) > 0 else int(GameState.turn)
+	state[key] = {"stage": stage(key) + 1, "week": GameState.turn, "first_week": first}
 	GameState.flags[STATE] = state
 	return true
 
@@ -74,6 +79,8 @@ static func location(key: String, source: String) -> String:
 		return "seoul_station_parents_concourse"
 	if key == "coffee" and stage(key) == 3:
 		return "cafe"
+	if key == "clinic":
+		return "hospital"
 	return source
 
 static func choice(id: String, idx: int, original: String) -> String:

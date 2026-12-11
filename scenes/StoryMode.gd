@@ -1443,7 +1443,7 @@ func _open_free_activities(broker_introduction := false) -> void:
 	_activities.market_only = broker_introduction
 	_activities.outing = "" if broker_introduction else outing
 	_activities.scene_place = _event_background_id if not _event_background_id.is_empty() else _opening_background_id()
-	_activities.local_only = _appointment_in_progress() or outing in ["ticket", "copy", "fees"]
+	_activities.local_only = _appointment_in_progress() or outing in ["ticket", "copy", "fees", "clinic"]
 	var scene_id := str(_current.get("id", ""))
 	if DECISION_PHONE.shift_at_dawn(scene_id, _pending_result_choice_index, _pending_after_result) and _story_source_paragraph_index(_para_index) == 0:
 		_activities.shift_source = scene_id
@@ -1462,6 +1462,8 @@ func _return_from_free_activities() -> void:
 	if _at_departure_gate():
 		_event_background_id = _opening_background_id()
 		_bg_img.texture = ImageRegistry.load_texture(ImageRegistry.get_background(_event_background_id))
+		if _showing_choices:
+			_body_lbl.text = LATER_OUTINGS.page("ticket")
 	_resume_story_countdown_after_settings()
 	_refresh_hud()
 	if _showing_choices and _current.get("id") in PORTFOLIO_HABITS and is_instance_valid(_decision_phone):
@@ -10265,6 +10267,8 @@ func _show_choices():
 		return
 	_apply_story_surface_palette(_current_uses_cg)
 	_showing_choices = true
+	if _at_departure_gate():
+		_body_lbl.text = LATER_OUTINGS.page("ticket")
 	_refresh_activities_label()
 	_sync_ward_home_page()
 	_sync_dialogue_band_speaker()

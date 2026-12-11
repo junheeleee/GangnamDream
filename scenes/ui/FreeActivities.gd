@@ -39,6 +39,7 @@ var outing := ""
 var outing_panel: TextureRect
 var outing_page: VBoxContainer
 var clerk: TextureRect
+var outing_center: CenterContainer
 var market_only := false
 var direct_entry := false
 
@@ -174,17 +175,18 @@ func _open_outing() -> void:
 	if LATER.STEPS.has(outing):
 		location = LATER.location(outing, scene_place)
 	outing_panel.texture = ImageRegistry.load_texture(ImageRegistry.get_background(location))
-	if outing == "store":
+	if outing in ["store", "ticket", "coffee", "clinic"]:
 		clerk = TextureRect.new()
 		clerk.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		clerk.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		clerk.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		clerk.texture = load(ImageRegistry.get_portrait("daeun_normal"))
+		clerk.texture = ImageRegistry.load_texture(ImageRegistry.get_portrait("jiyeon_normal" if outing in ["ticket", "coffee"] else "daeun_normal"))
 		outing_panel.add_child(clerk)
 		clerk.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		clerk.anchor_left = 0.48
 	var center := CenterContainer.new()
 	outing_panel.add_child(center)
+	outing_center = center
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	if outing == "store":
 		center.anchor_right = 0.60
@@ -217,7 +219,8 @@ func _show_outing(page: String) -> void:
 		outing_page.remove_child(child)
 		child.queue_free()
 	if is_instance_valid(clerk):
-		clerk.visible = page in ["shop_reply", "named_reply", "names_done"]
+		clerk.visible = page in ["shop_reply", "named_reply", "names_done", "clinic"] or (outing == "ticket" and LATER.stage(outing) == 2) or (outing == "coffee" and LATER.stage(outing) == 3)
+		outing_center.anchor_right = 0.60 if clerk.visible or outing == "store" else 1.0
 	var text := UIStyle.make_wrap_label(LATER.page(outing) if LATER.STEPS.has(outing) else FILM.outing_line(page), 23, UIStyle.C_TEXT_PRIMARY)
 	outing_page.add_child(text)
 	var steps: Array = []
