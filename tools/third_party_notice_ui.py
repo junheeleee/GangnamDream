@@ -29,7 +29,7 @@ READER_FUNCTIONS = {
     READER_PATH: {
         "_notice_localized": "52c9129eb3f589b2b770a2a1b86478fa1890b90328c0f9688abd98354008fc43",
         "_load_third_party_notice_data": "61995f627752e45e150670a45175833bafc3fe6f761713e18a93c31d5cc0f65f",
-        "_open_third_party_notices": "c12512f1abd6ccf545384e8d650b512d3e5bc369ee79f14e4df01931e7f0b404",
+        "_open_third_party_notices": "8f2d945c7fe25a8c31522c9ba6c2dd56094c6f5c319762dd12acf1ddd7088371",
         "_set_third_party_notice_section": "8c10aab0145e7143eeace16267d4e59d93d4dedef29d8c5ee76c9c9c3d71f70d",
         "_third_party_notice_entry": "1fe6c9fc23c452c817a462fac18ff18e0aa416264e22050145583ecba734da30",
     },

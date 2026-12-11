@@ -123,6 +123,30 @@ RETIRED_FINANCE_HUD_UI_KEYS = frozenset((
     "자산 %s / 30억 (%d%%)      현금 %s      건강 %d  정신 %d      남은 %d개월",
     "현금 %s  |  자산 %s",
     "거래가 쌓이면 캔들 차트가 그려집니다",
+    # Persisted translations from the flat trading board, replaced by the brokerage UI.
+    "\n손끝이 자꾸 엇나간다. 주문을 넣을 때마다 조금 비싸게 산 기분이 든다.",
+    "    뉴스: ",
+    "%s 매수 · 주문 금액 %s",
+    "[b]💰 현금 %s[/b]    📊 총자산 [b]%s[/b] / %s [color=#aaa](%d%%)[/color]    %s  공포·탐욕 %d    [color=%s]⚡%d[/color]",
+    "──  종목  ──",
+    "──  종목  ──  (눌러서 선택)",
+    "⚪ 횡보",
+    "강한 악재",
+    "강한 호재",
+    "들은 말: ",
+    "루머",
+    "매수/매도 시 시간(⚡) 1 소비  |  캔들 MA5=5개월 MA20=20개월 평균",
+    "보유 %d%%",
+    "순자산  [font_size=22][b]%s[/b][/font_size] [color=#94a0b4]/ %s[/color]    현금  [b]%s[/b]    [color=#b1bed0]공포·탐욕 %d[/color]",
+    "악재",
+    "중립",
+    "투자 계좌   ·   [%s] 종목 선택",
+    "평단 ",
+    "현금 %d%%",
+    "현금 50%% + 대출 %s",
+    "호재",
+    "🔴 하락장",
+    "🟢 상승장",
     # Retained receipt and trading UI translations from before fee-inclusive cost basis.
     "   [color=#c8a050]보유 %s[/color]  [color=%s]%s %+.1f%%  %s[/color]",
     "%s 매도: %s / 손익 %s",
@@ -2232,6 +2256,9 @@ def validate_ui_parameterized_contract(
         ("scenes/ui/JanuaryReceipt.gd", "_ready", ("int(salary_milestone.won)", "reserve_rent")),
         ("scenes/ui/FreeActivities.gd", "_cash_balance", ("roundi(GameState.money)", "int(goal.amount)")),
         ("systems/RentReserve.gd", "result", ("amount", "absi(gap)")),
+        ("scenes/TradingFloor.gd", "_refresh", ("pnl,true",)),
+        ("scenes/ui/MonthlyCloseChart.gd", "_price", ("roundi(value)",)),
+        ("systems/TradingSession.gd", "regular_opening", ("roundi(largest)-cost,true",)),
         ("systems/TradingSession.gd", "sale_heading", ("roundi(proceeds)",)),
         ("systems/TradingSession.gd", "sale_line", ("profit,true",)),
         ("scenes/TradingFloor.gd", "_read_price_review", ("int(row.value)-int(row.cost),true", "int(row.realized),true")),
@@ -2278,7 +2305,7 @@ def validate_ui_parameterized_contract(
     story_path = "scenes/StoryMode.gd"
     story_source = (ROOT / story_path).read_text(encoding="utf-8")
     for function, key, arguments in (
-        ("_resolved_story_description", "spend_arrears", ("0", "roundi(GameState.get_arrears())")),
+        ("_resolved_story_description", "spend_arrears", ("0", "roundi(GameState.get_arrears())", "int(history.net),true")),
         ("_show_choices", "room_quote", ("int(next.deposit)-int(home.deposit)", "int(next.expense)-int(home.expense)")),
     ):
         body = _normalize_gd_expression(_gd_function_source(story_source, function))
