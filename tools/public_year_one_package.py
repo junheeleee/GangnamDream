@@ -3,7 +3,7 @@ from pathlib import Path
 import json
 import re
 
-SCOPE = Path(__file__).with_name("public_year_one_scope.json")
+SCOPE = Path("tools/public_year_one_scope.json")
 LOCALES = ("", "_en", "_ja", "_zh-CN", "_zh-TW")
 MEDIA = {".webp", ".png", ".jpg", ".ogg", ".wav", ".mp3"}
 
@@ -45,7 +45,7 @@ def project(stage):
     if ((stage / ".godot").exists() or any((p / ".git").exists() for p in [stage, *stage.parents])
             or 'config/year_one_demo=true' not in (stage / "project.godot").read_text()):
         raise ValueError("year-one staging directory required before import")
-    policy = read(SCOPE)
+    policy = read(stage / SCOPE)
     events = set(policy["events"])
     media = set(policy["media"])
     endings = set(policy["early_endings"])
@@ -172,7 +172,7 @@ def verify(pack, stage):
     header, entries, errors = parse_pck_directory(pack)
     if errors:
         raise ValueError(errors)
-    policy = read(SCOPE)
+    policy = read(stage / SCOPE)
     paths = set(entries)
     expected_media = {p for p in policy["media"] if Path(p).suffix in MEDIA}
     actual_media = {p[:-7] for p in paths if p.startswith("assets/") and p.endswith(".import")
