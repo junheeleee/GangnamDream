@@ -146,7 +146,7 @@ story_facts = {
 
 [x] F1·F2·F6-1. 장면 선택을 공용 해결 경로에서 기록하고 표현 선택은 본편에서 결과를 닫은 뒤 기존 읽기 영수증과 함께 기록한다. 옛 저장의 방문 플래그는 첫 주·선택 미상으로 복원한다. 장면 전제 원장 형식 변경은 필요하지 않았다.
 
-맥 후보 e7a0a2a65의 W1~48 54판에서 장면 진입 3,664회·회차별 고유 선택 합계 3,492건을 대조했다. 런타임 조건 4,123개 판정이 독립 검사와 일치했다. 원장의 서로 다른 전제 104개가 실제 노출됐고 위반은 0이었다. F3·F4는 후속이다. [검증 근거](../queue_archive/ORDER-844-DEC10-PLAYTEST.md).
+맥 후보 e7a0a2a65: 54판·전제 104개·위반 0. [첫 검증](../queue_archive/ORDER-844-DEC10-PLAYTEST.md).
 
 [x] F2·F6 재검증 — `systems/StoryFacts.gd`, `tools/StoryFactsCheck.gd`, `tools/scene_presupposition_audit.py`, `tools/story_fact_parity.py`. 최근 생활 기록을 판단하는 전제, 오타 경로·빈 실행 기록, W12·30·47 구 저장의 주차 미상을 확인한다. 전제 원장과 사건 문장은 Claude 소유다.
 7개 판에서 연속 주에 같은 장소를 다시 찾으면 측정 로그가 두 번째 방문을 누락했다. `tools/ConsistencyProbe.gd`도 실제 장면 인스턴스를 구별하도록 수정한다.
@@ -162,7 +162,7 @@ story_facts = {
 | 결말 첫 장과 사람들의 이후 | `MainGame._resolved_ending_description`, `_ending_description_with_year_five`, `_ending_cast_epilogue`의 최종 관계와 계약·가족 이력 | 예전 만남만으로 혼인·재회·사망 여부를 추론하지 않는다. |
 | 지난 선택을 읽는 장면과 갤러리 | `StoryMode._known_flag_condition_matches`, `_live_story_memory_condition_matches` 및 갤러리에 남긴 변주 | 처음 본 주와 선택이 미상인 옛 저장에서도 열 수 있어야 하며, 갤러리는 당시 문단을 복원한다. |
 
-F5는 목록 작성 범위다. 기존 독자 동작은 유지했다. 1년차 전제의 `on_fail` 판정과 5언어 대체 문단은 아직 main에 없다.
+F5는 독자 목록이다.
 
 [x] F6-5 첫해 조건 도달성 — 주차별 실제 성립과 화면 노출을 분리했다. 도구는 `tools/ConsistencyProbe.gd`·`tools/scene_presupposition_audit.py`.
 
@@ -187,3 +187,5 @@ F5는 목록 작성 범위다. 기존 독자 동작은 유지했다. 1년차 전
 [x] 고향 밥상. 달걀·시금치·두부를 들고 온 저녁의 거처만 기록. 5언어 4장면·4이력 복원.
 
 [x] 상견례·혼례 뒤 첫 고향 방문 편성 종료. 첫날밤은 실제 밥상을 마친 판만 회상.
+
+[~] 37주·93~95주·112주 실경로 대조. 지연의 초대 거절과 연락 유지 구분, 영어 통화 검사. 범위는 `systems/StoryFacts.gd`, `scenes/MainGame.gd`, `content/meta/story_{rules,graph_contract}.json`, `tools/{CoreChoiceSliceCheck,StoryBackgroundContextCheck}.gd`, `tools/story_graph_contract_audit.py`, 해당 볼륨 기준선·큐·일지다.

@@ -66,7 +66,7 @@
 | 순서 | 상태 | 항목 | 실행 사양 | 현재 게이트 |
 |---:|:---:|---|---|---|
 | 1 | [~] | ORDER-844 · 본편 토대 | [844](queue_active/ORDER-844.md) | 맥 공개 후보 검수 · 창업 후속 원고 |
-| 2 | [~] | ORDER-846 · 사실 장부 | [846](queue_active/ORDER-846.md) | F1·F2·F6 실측 · F3·F4 원고 |
+| 2 | [~] | ORDER-846 · 사실 장부 | [846](queue_active/ORDER-846.md) | 37·93~95·112주 경로 대조 · F3·F4 원고 |
 | 3 | [~] | ORDER-843 · 체험판 패키징 | [843](queue_active/ORDER-843.md) | 첫해 RC · 실플레이 노트 |
 | 4 | [~] | ORDER-845 · 해마다 영화 | [845](queue_active/ORDER-845.md) | 측정 완료·RC 대기 |
 | 5 | [~] | ORDER-842 · 전체 연출 확산 | [842](queue_active/ORDER-842.md) | D8 아홉 화면 검수 · D3 후속·D7 감상 |
