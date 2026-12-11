@@ -467,7 +467,12 @@ func _drive_main(main: Node) -> bool:
 			_fail("completed title did not focus the year-two handoff")
 			return false
 		if FLAVOR.full_game_store_url().is_empty():
-			await _send_key(KEY_ENTER)
+			for wait_frame in 360:
+				if not SceneTransition.card_blocks_input():
+					break
+				await get_tree().process_frame
+			if menu._splash_active:
+				await _send_key(KEY_ENTER)
 			for frame_after_splash in 60:
 				await get_tree().process_frame
 			if device == "pad":
@@ -479,7 +484,7 @@ func _drive_main(main: Node) -> bool:
 				if label.is_visible_in_tree() and label.text == preload("res://systems/YearOneFilm.gd").line("transfer_steps"):
 					found_instructions = true
 			if not found_instructions:
-				_fail("missing save handoff instructions")
+				_fail("missing save handoff instructions, splash=%s transition=%s screen=%s" % [menu._splash_active, SceneTransition.card_blocks_input(), _collect_control_text(menu)])
 				return false
 		print("YEAR_ONE_HANDOFF_OK locale=", LocaleManager.language)
 		print("YEAR_ONE_DEMO_CHECK_OK locale=%s confirm=%s settled=48 opening49=0 resumed=1 pages=%s" % [LocaleManager.language, device, JSON.stringify(pages_read)])

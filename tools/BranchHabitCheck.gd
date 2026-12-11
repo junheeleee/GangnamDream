@@ -139,16 +139,18 @@ func _check_entry_and_cadence() -> void:
 	_expect(HABIT.take_scene(flags, 30, false, [_log("habit_race_saturday", 30, 0)], _always) == "",
 		"the same week offered a second habit scene")
 	var went_log := [_log("habit_race_saturday", 30, 0)]
-	_expect(HABIT.take_scene(flags, 31, false, went_log, _always) == "habit_race_saturday",
-		"after going, the track did not call on the next free week")
+	_expect(HABIT.take_scene(flags, 31, false, went_log, _always) == "",
+		"year one repeated the same track invitation in consecutive weeks")
+	_expect(HABIT.take_scene(flags, 32, false, went_log, _always) == "habit_race_saturday",
+		"the track did not return after a quiet week")
 	_expect(HABIT.visits(flags, "racetrack") == 1, "a week the player went was not counted")
-	var skipped_log := went_log + [_log("habit_race_saturday", 31, 1)]
+	var skipped_log := went_log + [_log("habit_race_saturday", 32, 1)]
 	var quiet := true
-	for turn in range(32, 35):
+	for turn in range(33, 36):
 		if HABIT.take_scene(flags, turn, false, skipped_log, _always) != "":
 			quiet = false
 	_expect(quiet, "a refusal did not buy quiet weeks")
-	_expect(HABIT.take_scene(flags, 35, false, skipped_log, _always) == "habit_race_saturday",
+	_expect(HABIT.take_scene(flags, 36, false, skipped_log, _always) == "habit_race_saturday",
 		"the track did not call again after the quiet weeks")
 	_expect(HABIT.visits(flags, "racetrack") == 1, "a refusal was counted as a visit")
 
