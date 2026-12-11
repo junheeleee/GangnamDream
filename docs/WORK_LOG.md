@@ -2,7 +2,7 @@
 
 ## 2026-12-11
 
-- [자발 행동 8곳](queue_backlog/CODEX-Y2-Y5-INITIATIVE.md).
+- [자발 행동 8곳](queue_backlog/CODEX-Y2-Y5-INITIATIVE.md)·844 데모5건.
 - #112 [혼례 9컷](queue_archive/ORDER-844-DEC10-PLAYTEST.md#다은-결혼식)·W240 충전등. 5언어 25화면, 관계·투자 각 2판 완주. W93 6판 2→0건.
 
 - [846](queue_active/ORDER-846.md) W37·93~94·112 6판. 커피 거절→부친 통화. 5언어 복원 45건. `build/evidence/2026-12-11-four-followups/`.
