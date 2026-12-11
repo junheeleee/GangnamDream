@@ -75,7 +75,7 @@ def run(args):
         if result.returncode or marker not in logs or re.search(r"(?m)^(?:SCRIPT ERROR|ERROR):|Parse Error:|Compile Error:", logs):
             raise RuntimeError(f"{locale}: see {stdout}")
         print(marker, flush=True)
-        if args.pack or args.capture_transitions:
+        if args.capture_transitions:
             return
         # Reopen the actual demo files in a different process, in an empty retail profile.
         retail_env = dict(env, YEAR_ONE_SOURCE_QA=name,
