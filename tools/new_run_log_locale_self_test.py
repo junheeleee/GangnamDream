@@ -124,10 +124,10 @@ def check_month_cash_collectors(check, contract, inventory):
               "actual collector supports current whole-feature absence")
         return
     check(not inventory.errors and
-          inventory.stats.get("parameter_supplemental_month_cash_money_calls") == 2 and
+          inventory.stats.get("parameter_supplemental_month_cash_money_calls") == (5 if 'line("spend_arrears")' in balances else 2) and
           inventory.stats.get("parameter_raw_candidates") == 55 and
           inventory.stats.get("parameter_money_formatter_migrations") == 2,
-          "actual collector registers two later money calls outside the shared UI expression registry")
+          "actual collector registers the later cash and arrears calls outside the shared UI expression registry")
 
     def collect(changed):
         with month_cash_source_view(changed):
@@ -166,6 +166,11 @@ def check_month_cash_collectors(check, contract, inventory):
         ("balance consumer outside key loop", '\t\tcolumn.add_child(_label(' + balance_call,
          '\tcolumn.add_child(_label(' + balance_call),
     )
+    if 'line("spend_arrears")' in balances:
+        mutants += (
+            ("wrong arrears sign", "format_whole_won(-int(snap[key]))", "format_whole_won(int(snap[key]))"),
+            ("wrong held deposit", "format_whole_won(snap.lease_deposit)", "format_whole_won(snap.closing_money)"),
+        )
     for label, before, after in mutants:
         changed = source.replace(before, after, 1)
         check(bool(before) and changed != source and bool(collect(changed).errors),

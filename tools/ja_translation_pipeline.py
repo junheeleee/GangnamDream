@@ -1004,9 +1004,17 @@ def _month_cash_money_errors(
         # An older source without the entire feature is a valid source view.
         return []
     errors: list[str] = []
+    balance_source = _gd_function_source(source, "_show_full_story_month_cash")
+    detailed = 'line("spend_arrears")' in balance_source or 'line("lease_held")' in balance_source
     for owner in MONTH_CASH_MONEY_OWNERS:
-        if functions.count(owner[1]) != 1 or observed.get(owner, 0) != 1:
+        expected = 4 if detailed and owner[1] == "_show_full_story_month_cash" else 1
+        if functions.count(owner[1]) != 1 or observed.get(owner, 0) != expected:
             errors.append(f"source: month cash whole-won owner/count differs {owner!r}")
+    if detailed:
+        for expression in ("format_whole_won(-int(snap[key]))", "format_whole_won(0)",
+                           "format_whole_won(snap.lease_deposit)"):
+            if _normalize_gd_expression(balance_source).count("LocaleManager." + expression) != 1:
+                errors.append("source: arrears or lease deposit differs from month snapshot")
     signed = _normalize_gd_expression(
         _gd_function_source(source, "_full_story_cash_signed")
     )
@@ -1015,7 +1023,6 @@ def _month_cash_money_errors(
         "returnLocaleManager.format_whole_won(int(amount),true)"
     ):
         errors.append("source: month cash signed whole-won amount/sign contract differs")
-    balance_source = _gd_function_source(source, "_show_full_story_month_cash")
     balances = _normalize_gd_expression(balance_source)
     if not balances.startswith(
         "func_show_full_story_month_cash(snap:Dictionary)->void:"
@@ -1040,6 +1047,19 @@ def _month_cash_money_errors(
                     break
             children.append(child)
         loop_body = _normalize_gd_expression("\n".join(children))
+    if detailed:
+        # A nonnegative balance belongs inside the else branch. An outdent
+        # would print the negative amount again beneath the arrears label.
+        content = [line.expandtabs(4) for line in lines if line.strip() and not line.lstrip().startswith("#")]
+        cash_label = 'column.add_child(_label(LocaleManager.format_whole_won(int(snap[key]))'
+        guarded = any(
+            _normalize_gd_expression(line).startswith(cash_label)
+            and previous.strip() == "else:"
+            and len(line) - len(line.lstrip()) > len(previous) - len(previous.lstrip())
+            for previous, line in zip(content, content[1:])
+        )
+        if not guarded:
+            errors.append("source: nonnegative balance must be in the alternate branch")
     reassigned_key = re.search(r"(?<![A-Za-z0-9_])key(?:[+*/%-]?=|:=)(?!=)", balances)
     if balances.count(producer) != 1 or balances.count(consumer) != 1 \
             or loop_body.count(consumer) != 1 or reassigned_key:
@@ -2193,8 +2213,11 @@ def validate_ui_parameterized_contract(
         assignment = "receipt.net_worth_text = LocaleManager.format_whole_won(closing_worth)"
         balance = 'LocaleManager.format_whole_won(roundi(snap.closing_money))'
         normalized = _normalize_gd_expression(receipt_source)
-        if money_migrated_counts.get(receipt_owner, 0) != 2 or any(
-            normalized.count(_normalize_gd_expression(value)) != 1 for value in (balance, assignment)
+        amounts = [balance, assignment]
+        if 'line("spend_arrears")' in receipt_source:
+            amounts.extend(["LocaleManager.format_whole_won(0)", "LocaleManager.format_whole_won(-roundi(snap.closing_money))"])
+        if money_migrated_counts.get(receipt_owner, 0) != len(amounts) or any(
+            normalized.count(_normalize_gd_expression(value)) != 1 for value in amounts
         ):
             errors.append("source: monthly receipt must display closing cash and net worth in whole won")
     wage_owner = ("scenes/ui/JanuaryReceipt.gd", "_ready")
@@ -2235,6 +2258,20 @@ def validate_ui_parameterized_contract(
             f"LocaleManager.format_whole_won({amount})" not in body for amount in amounts
         ):
             errors.append(f"source: {owner_source}:{function} must display its quoted amounts in whole won")
+    story_path = "scenes/StoryMode.gd"
+    story_source = (ROOT / story_path).read_text(encoding="utf-8")
+    for function, key, arguments in (
+        ("_resolved_story_description", "spend_arrears", ("0", "roundi(GameState.get_arrears())")),
+        ("_show_choices", "room_quote", ("int(next.deposit)-int(home.deposit)", "int(next.expense)-int(home.expense)")),
+    ):
+        body = _normalize_gd_expression(_gd_function_source(story_source, function))
+        if f'line("{key}")' in body:
+            owner = (story_path, function)
+            money_owners.add(owner)
+            if money_migrated_counts.get(owner, 0) != len(arguments) or any(
+                body.count(f"LocaleManager.format_whole_won({argument})") != 1 for argument in arguments
+            ):
+                errors.append(f"source: {key} must quote the current whole-won amounts")
     final_year_source = "systems/YearFiveChoices.gd"
     final_year_owner = (final_year_source, "money")
     money_owners.add(final_year_owner)
