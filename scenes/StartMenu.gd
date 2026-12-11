@@ -378,7 +378,7 @@ func _horizontal_scrim_texture() -> GradientTexture2D:
 func _title_wordmark(font_size: int = 66) -> VBoxContainer:
 	return GangnamWordmarkScript.new(font_size)
 
-func _center_title_in_panel(slot: Control) -> void:
+func _center_title_above_menu(slot: Control) -> void:
 	if slot.get_child_count() == 0:
 		return
 	var mark := slot.get_child(0) as Control
@@ -386,8 +386,12 @@ func _center_title_in_panel(slot: Control) -> void:
 	# The window jamb is at x=624 in the 1920×1080 title painting.
 	var art_scale := maxf(canvas.x / 1920.0, canvas.y / 1080.0)
 	var panel_right := canvas.x * 0.5 + (624.0 - 960.0) * art_scale
-	var target := Vector2(panel_right * 0.5, canvas.y * 0.5)
 	var origin := slot.get_global_rect().position
+	# The commands keep their layout even while the press-any-key layer hides them.
+	# Use the first occupied row (including a save note when present) as the lower edge.
+	var column := slot.get_parent() as VBoxContainer
+	var menu_top := origin.y + slot.size.y + column.get_theme_constant("separation")
+	var target := Vector2(panel_right * 0.5, menu_top * 0.5)
 	var top_left := target - origin - mark.size * 0.5
 	top_left.x = maxf(12.0 - origin.x, top_left.x)
 	top_left.y = clampf(top_left.y, 0.0, maxf(0.0, slot.size.y - mark.size.y - 12.0))
@@ -504,11 +508,11 @@ func _build_ui():
 	wordmark.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	wordmark.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	column.add_child(wordmark)
-	wordmark.resized.connect(_center_title_in_panel.bind(wordmark))
+	wordmark.resized.connect(_center_title_above_menu.bind(wordmark))
 	var fit_title := func():
 		var compact := get_viewport_rect().size.y <= 680
 		if wordmark.has_meta("compact") and wordmark.get_meta("compact") == compact:
-			_center_title_in_panel(wordmark)
+			_center_title_above_menu(wordmark)
 			return
 		wordmark.set_meta("compact", compact)
 		for part in wordmark.get_children():
@@ -518,7 +522,7 @@ func _build_ui():
 		wordmark.add_child(mark)
 		mark.reset_size()
 		wordmark.custom_minimum_size.y = mark.size.y
-		_center_title_in_panel(wordmark)
+		_center_title_above_menu(wordmark)
 		margin.add_theme_constant_override("margin_top", 20 if compact else 48)
 		margin.add_theme_constant_override("margin_bottom", 16 if compact else 46)
 		column.add_theme_constant_override("separation", 5 if compact else 10)
