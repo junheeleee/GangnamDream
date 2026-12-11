@@ -1549,14 +1549,21 @@
   },
   {
     "id": "arc_y5_startup_offer_c0",
-    "title": "A Ring Beyond the Offer",
-    "description": "On Friday evening, failure alerts spread down one side of the startup office monitors. The co-founder said the acquirer valued the company at 16 billion won and had offered 3.2 billion won for {name}'s twenty-percent stake. They had not imagined that number on the day {name} put in 3 million won and said he would start with the co-founder. As the team looked toward the offer between them, {name}'s phone rang again. The screen showed Sujin, a current customer who had been reporting the same failure. The acquirer was waiting for an answer, and the team was waiting to see whom the founders would face first. “You're taking it, right?” the co-founder asked. The offer stayed on paper while Sujin's time was already being lost.",
+    "title": "The Offer in the Drawer",
+    "description": "At seven on Friday evening, the office desktop still showed the screenshot from the day they first passed 400 real users. In the tab beside it, the first customer who had ever written to them was still open: \"The table I deleted last Friday is back.\"\n\nThe co-founder came in, shut the meeting-room door, and laid a single page on the desk. An acquisition offer. The company valued at 16 billion won; {name}'s 20% stake, 3.2 billion won.\n\n{name} read his own name above the number before he read the number. On the day he put in 3 million won and stamped the co-founder agreement, that money had been close to everything in his account.\n\n\"They want an answer within the month,\" the co-founder said. Outside, the umbrellas of people heading home were opening one by one.",
     "choices": [
       {
-        "text": "Turn the offer face-down and answer Sujin with the co-founder and team listening",
-        "result_text": "{name} turned the offer face-down so 3.2 billion won disappeared and switched on the speaker. “Sujin, I'm listening.” She described when the login had dropped and which screen had failed again. The team returned to their monitors, and the co-founder told the acquirer to wait.\n\nThey still had not found the cause, and Sujin did not say the service was fine. Everyone listened for her next words until another missed call from the acquirer appeared. The time Minseo had agreed to meet at the cafe was drawing just as close."
+        "text": "Fold the offer into the drawer and reread the first customer's email",
+        "result_text": "{name} folded the offer in half and put it in the drawer. Scrolling to the bottom of the email, he found only the client company's main number in the signature. No name.\n\nHe opened a reply, typed \"Did Monday's meeting go well?\", and saved it without sending."
+      },
+      {
+        "text": "Take the offer to the team members still here",
+        "result_text": "{name} carried the offer over to the team's desks. The people still at their monitors turned their chairs. When he read the number aloud, someone whistled softly, and someone else asked, \"What happens to our work?\"\n\n{name} said he didn't have an answer to that yet. The office lights went off an hour later than usual that night."
       }
-    ]
+    ],
+    "description_if_known": {
+      "startup_going_solo": "At seven on Friday evening, only {name} and a few of the team were still in the office. Since the co-founder had left with part of his stake, one meeting-room chair had stayed pushed against the wall. On the desktop, the screenshot from the day they first passed 400 real users sat next to the first customer's email: \"The table I deleted last Friday is back.\"\n\nAn acquisition offer landed at the top of the inbox. The company valued at 16 billion won; {name}'s 20% stake, 3.2 billion won.\n\n{name} read his own name above the number before he read the number. On the day he put in 3 million won and stamped the co-founder agreement, that money had been close to everything in his account.\n\nThe offer asked for an answer within the month. Outside, the umbrellas of people heading home were opening one by one."
+    }
   },
   {
     "id": "arc_y5_startup_c0_reviewer_delivery_minseo",
@@ -1571,22 +1578,25 @@
   },
   {
     "id": "arc_y5_startup_boundary_cofounder",
-    "title": "The People Left at the Door",
-    "description": "Late at the office, the team learned that the acquirer's name had circulated in the meeting room before anyone spoke to them. People stopped at the door with their coats on. Looking toward the window, the co-founder told {name}, “Don't cast me as the one you protected, then make me face the team for you.” The acquirer wanted both founders on a call shortly and would not hold the time for long. Calling the team back could cost that meeting and the remaining secrecy. If {name} stayed while the co-founder took the call alone, he would lose control of his own terms and leave one person carrying both voices. If both founders went, the team would go home unanswered. Whom they faced first had become the cost they were choosing.",
+    "title": "The People at the Door",
+    "description": "At ten on Tuesday night, the team stopped at the office door with their coats already on. A meeting with the acquirer's name on it had gone up on the shared calendar by mistake and been deleted. Someone had taken a screenshot.\n\nThe co-founder stood by the window and spoke to {name} briefly. \"I'll speak for my own stake. But the team has to hear it from both of us.\" At the same moment a message came from the acquirer's contact: they wanted a short call with both founders before the night was out.\n\nThe people at the door hadn't asked anything yet. Their waiting, unasking faces were reflected in the meeting-room glass.",
     "choices": [
       {
-        "text": "Call the team back and explain everything together from the beginning",
-        "result_text": "Instead of stopping people at the door, {name} set the meeting-room chairs back out. The co-founder sat beside him, not across from him. They took turns explaining that an acquisition offer had arrived and that neither had decided what to do.\n\nQuestions continued past the acquirer's call slot, and the request for secrecy could no longer mean the same thing. The team's faces did not soften. Still, no one had hidden behind the other while speaking tonight."
+        "text": "Sit the team back down and start with what he knows and what he doesn't",
+        "result_text": "{name} unfolded the meeting-room chairs again. One by one, the people at the door took off their coats. That an offer had come, the amount, and that nothing had been decided yet: {name} told them in that order.\n\nWhile the questions kept coming, the acquirer's message showed only a read mark. The call slid to next week. When the meeting ended, one of the team said, \"Tell us first like this next time too.\""
       },
       {
-        "text": "Stay with the team and send the co-founder alone to the acquirer call",
-        "result_text": "{name} asked the team to sit while the co-founder took the call. He heard fragments of the co-founder's voice through the closed meeting-room door, but not which conditions the acquirer was changing. {name} answered the team's questions only as far as he knew.\n\nThey were not left alone, but {name} missed the first discussion of his own stake and future role. The co-founder carried both founders' voices alone. After the call, one expression could not show everything it had cost."
+        "text": "Tell the team he'll explain tomorrow morning, and take the acquirer's call first",
+        "result_text": "\"Let's all talk at nine tomorrow morning.\" When {name} said it, the people at the door nodded and went to the elevator. No one asked why not now.\n\nThe call with the acquirer ended in twenty minutes. For the first time he heard the price and his role afterward directly. When he hung up, the team chat had no new messages."
       },
       {
-        "text": "Go to the acquirer together and send the team home unanswered",
-        "result_text": "{name} said he could not answer tonight and left with the co-founder. The people at the door folded their questions and scattered toward the elevator. With the acquirer, both founders heard the price and future roles in the same room.\n\nWhen they returned, the office was dark and no one had spoken first in the team chat. “Tomorrow, you go first,” the co-founder said. They kept the fast meeting, but the years in which the team trusted the founders to speak first had not remained untouched."
+        "text": "Ask the acquirer to push the call, and meet the co-founder first",
+        "result_text": "{name} sent the acquirer, \"I'll get back to you tomorrow.\" He told the team to head home first.\n\nHe and the co-founder sat down across from each other under the parasol outside the convenience store in front of the office. Neither brought up the stake until they had both finished the canned coffee in their hands. The next morning, the team chat showed only the times people had left the night before."
       }
-    ]
+    ],
+    "description_if_known": {
+      "startup_going_solo": "At ten on Tuesday night, the team stopped at the office door with their coats already on. A meeting with the acquirer's name on it had gone up on the shared calendar by mistake and been deleted. Someone had taken a screenshot.\n\nThen his phone rang. It was the co-founder who had left the company with part of his stake. \"I heard. My share goes along with it, right? Let's talk face to face once before that.\" At the same moment a message came from the acquirer's contact too: they wanted a short call before the night was out.\n\nThe people at the door hadn't asked anything yet. Their waiting, unasking faces were reflected in the meeting-room glass."
+    }
   },
   {
     "id": "arc_first_real_win_father_passed",
