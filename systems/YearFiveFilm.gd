@@ -24,12 +24,12 @@ static func scheduled(week: int, father_passed: bool) -> String:
 	if not far_from_goal() or FILM.week_has_choice(week):
 		return ""
 	var flags: Dictionary = GameState.flags
-	if week in GUKBAP_WEEKS and not FILM.read(GUKBAP) and hyunsu_ready(flags):
+	if week in GUKBAP_WEEKS and not FILM.read(GUKBAP) and hyunsu_ready(flags) and booked("soup"):
 		return GUKBAP
 	# 4년차 위기 뒤 아버지는 계속 입원 중이다(정본 father.life: hospitalized). 그 판만 병실로 간다.
 	if week in TRAY_WEEKS and not FILM.read(TRAY) and not father_passed \
 			and bool(flags.get("father_crisis_stabilized", false)) \
-			and not bool(flags.get("father_passed", false)):
+			and not bool(flags.get("father_passed", false)) and booked("ward"):
 		return TRAY
 	if week in PETITION_WEEKS and not FILM.read(PETITION) and petition_ready(flags):
 		return PETITION
@@ -40,6 +40,10 @@ static func scheduled(week: int, father_passed: bool) -> String:
 # 입건된 상철이 선고 전 탄원서를 들고 온다. 그달에 지연 심판이 있었으면 열지 않는다.
 const PETITION_SOURCES := ["cleared_father_debt_from_sangchul", "sangchul_forgiven", "sangchul_leveraged", "sangchul_truth_buried", "sangchul_quietly_distanced"]
 const PETITION_COSTS := [Y3.COST_REPAID, Y3.COST_FORGIVEN, Y3.COST_LEVERAGED, Y3.COST_BURIED, Y3.COST_DISTANCED]
+
+
+static func booked(key: String) -> bool:
+	return GameState.flags.get("later_outings", {}).get(key, {}).get("stage", 0) == 2
 
 
 static func petition_ready(flags: Dictionary) -> bool:

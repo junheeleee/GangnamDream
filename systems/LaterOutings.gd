@@ -1,0 +1,91 @@
+extends RefCounted
+## Optional actions on a specific live clue. A preview has no receipt.
+const FILM := preload("res://systems/YearOneFilm.gd")
+const Y5 := preload("res://systems/YearFiveFilm.gd")
+const WORDS := preload("res://locale/later_outings.json")
+const STATE := "later_outings"
+const REVIEW := ["arc_y4_three_promises", "arc_y4_three_promises_deal_only", "arc_y4_three_promises_jiyeon_and_deal"]
+const STEPS := {
+	"coffee": ["ask_coffee", "read_coffee", "visit_coffee"],
+	"fees": ["ask_fees", "read_fees"],
+	"pitch": ["note_pitch", "ask_pitch"],
+	"ticket": ["ask_station", "go_station"],
+	"copy": ["ask_copy", "receive_copy", "open_copy"],
+	"soup": ["ask_soup", "book_soup"],
+	"ward": ["ask_ward", "book_ward"],
+}
+
+static func line(key: String) -> String:
+	return str(WORDS.data[key][LocaleManager.language])
+
+static func stage(key: String) -> int:
+	return int(GameState.flags.get(STATE, {}).get(key, {}).get("stage", 0))
+
+static func recorded_week(key: String) -> int:
+	return int(GameState.flags.get(STATE, {}).get(key, {}).get("week", 0))
+
+static func available(id: String, choices: bool, finished: bool, idx: int, free_evening: bool) -> String:
+	var week := int(GameState.turn)
+	if week <= 48:
+		return ""
+	if week <= 96:
+		if id == "arc_y2_sangchul_source_review" and finished and idx in [0, 1]:
+			return "fees"
+		if FILM.shared_number():
+			if id == "arc_jiyeon_03_offer" and finished and idx == 1:
+				return "coffee"
+			if finished and free_evening and FILM.choice_receipt("arc_jiyeon_03_offer").get("choice_index") == 1 and stage("coffee") > 0 and stage("coffee") < 3:
+				return "coffee"
+	elif week <= 144 and choices:
+		if id == "arc_jaehyuk_03_pitch":
+			return "pitch"
+		if id == "arc_y3_jiyeon_departure" and not FILM.read("arc_y3_jiyeon_departure_platform"):
+			return "ticket"
+	elif week == 153 and finished and idx == 2 and id in REVIEW:
+		return "copy"
+	elif week >= 200 and week <= 216 and finished and Y5.far_from_goal():
+		if week <= 208 and (id == "hyunsu_year5_call" or free_evening) and Y5.hyunsu_ready(GameState.flags) and stage("soup") < 2:
+			return "soup"
+		if week >= 209 and free_evening and GameState.flags.get("father_crisis_stabilized", false) and not GameState.flags.get("father_passed", false) and stage("ward") < 2:
+			return "ward"
+	return ""
+
+static func next_step(key: String) -> String:
+	var n := stage(key)
+	if n >= STEPS[key].size():
+		return ""
+	if key == "coffee" and n == 2 and GameState.turn <= recorded_week(key):
+		return ""
+	return str(STEPS[key][n])
+
+static func advance(key: String, step: String) -> bool:
+	if step.is_empty() or step != next_step(key):
+		return false
+	var state: Dictionary = GameState.flags.get(STATE, {})
+	state[key] = {"stage": stage(key) + 1, "week": GameState.turn}
+	GameState.flags[STATE] = state
+	return true
+
+static func page(key: String) -> String:
+	return line(key + "_" + str(stage(key)))
+
+static func location(key: String, source: String) -> String:
+	if key == "ticket" and stage(key) == 2:
+		return "seoul_station_parents_concourse"
+	if key == "coffee" and stage(key) == 3:
+		return "cafe"
+	return source
+
+static func choice(id: String, idx: int, original: String) -> String:
+	if id == "arc_y2_sangchul_chosen_door" and idx == 0 and stage("fees") == 2:
+		return line("fee_question")
+	return original
+
+static func result(id: String, idx: int, original: String) -> String:
+	if id == "arc_y3_jiyeon_departure" and stage("ticket") == 2:
+		return line("gate_text_" + str(idx))
+	if id == "arc_y2_sangchul_chosen_door" and idx == 0 and stage("fees") == 2:
+		return line("fee_answer") + "\n\n" + original
+	if id == "arc_y4_borrowed_name_self" and stage("copy") == 3:
+		return line("copy_compare") + "\n\n" + original
+	return original

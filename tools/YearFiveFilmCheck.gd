@@ -60,6 +60,8 @@ func _check_hyunsu() -> void:
 	_expect(209, "", "no reunion and no pass: never sat at the gukbap table")
 	GameState.flags["hyunsu_reconnected"] = true
 	_expect(208, "", "before M53")
+	_expect(209, "", "no booking")
+	GameState.flags["later_outings"] = {"soup": {"stage": 2}}
 	_expect(209, Y5.GUKBAP, "reunited Hyunsu after the W200 call")
 	_receipt(209, Y5.GUKBAP, 0)
 	_expect(210, "", "gukbap scene once")
@@ -67,6 +69,8 @@ func _check_hyunsu() -> void:
 	GameState.flags["hyunsu_passed"] = true
 	_expect(211, "", "passed Hyunsu without the W200 call")
 	GameState.flags["hyunsu_year5_call_seen"] = true
+	_expect(211, "", "no booking")
+	GameState.flags["later_outings"] = {"soup": {"stage": 2}}
 	_expect(211, Y5.GUKBAP, "passed Hyunsu after the W200 call")
 
 
@@ -74,6 +78,8 @@ func _check_father() -> void:
 	_fresh()
 	_expect(217, "", "father never hospitalized")
 	GameState.flags["father_crisis_stabilized"] = true
+	_expect(217, "", "no booking")
+	GameState.flags["later_outings"] = {"ward": {"stage": 2}}
 	_expect(217, Y5.TRAY, "father still in the Changwon ward")
 	_expect(217, "", "father passed", true)
 	_receipt(217, Y5.TRAY, 1)
@@ -110,6 +116,7 @@ func _check_main_game_route() -> void:
 	_fresh()
 	GameState.flags["hyunsu_year5_call_seen"] = true
 	GameState.flags["hyunsu_reconnected"] = true
+	GameState.flags["later_outings"] = {"soup": {"stage": 2}}
 	var game: Object = MainGameScript.new()
 	GameState.turn = 209
 	var routed: String = game._next_arc_id(209, false)

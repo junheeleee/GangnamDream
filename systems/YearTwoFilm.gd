@@ -32,7 +32,7 @@ static func scheduled(week: int, father_passed: bool) -> String:
 		return SOURCE_REVIEW
 	# M20 문은 한 판에 하나다. 상철 갈래가 먼저, 다음이 1년차 금요일 자리에 간 지연, 마지막이 놓친 문이다.
 	if week in DOOR_WEEKS and not _m20_door_read():
-		if FILM.read(SOURCE_REVIEW):
+		if FILM.choice_receipt(SOURCE_REVIEW).get("choice_index") in [0, 1]:
 			return SANGCHUL_DOOR
 		if FILM.choice_receipt(Y1_JIYEON_TABLE).get("choice_index") == 0 \
 				and not bool(GameState.flags.get("daeun_romance_started", false)):

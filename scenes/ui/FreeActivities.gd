@@ -32,6 +32,9 @@ var save_warning: Label
 var balance: Label
 
 const FILM := preload("res://systems/YearOneFilm.gd")
+const LATER := preload("res://systems/LaterOutings.gd")
+var local_only := false
+var scene_place := ""
 var outing := ""
 var outing_panel: TextureRect
 var outing_page: VBoxContainer
@@ -69,6 +72,8 @@ func _can_visit(key: String) -> bool:
 
 
 static func _venue_label(key: String) -> String:
+	if LATER.STEPS.has(key):
+		return LATER.line(key)
 	match key:
 		"trading": return FILM.line("broker")
 		"race": return LocaleManager.ui("경마장", "Racetrack")
@@ -77,13 +82,15 @@ static func _venue_label(key: String) -> String:
 	return FILM.line(key)
 
 
-static func destinations(outing_key: String, brokerage_only := false) -> Array[String]:
+static func destinations(outing_key: String, brokerage_only := false, only_local := false) -> Array[String]:
 	var available: Array[String] = []
 	if brokerage_only:
 		available.append("trading")
 		return available
 	if not outing_key.is_empty():
 		available.append(outing_key)
+	if only_local:
+		return available
 	for key: String in GAMES:
 		if venue_available(key):
 			available.append(key)
@@ -91,6 +98,8 @@ static func destinations(outing_key: String, brokerage_only := false) -> Array[S
 
 
 static func menu_title(outing_key := "", brokerage_only := false) -> String:
+	if LATER.STEPS.has(outing_key):
+		return LATER.line(outing_key)
 	var available := destinations(outing_key, brokerage_only)
 	if available.size() == 1:
 		return _venue_label(available[0])
@@ -124,7 +133,7 @@ func _ready() -> void:
 	balance = UIStyle.make_label(_cash_balance(), 20, UIStyle.C_TEXT_PRIMARY)
 	column.add_child(balance)
 	column.add_child(HSeparator.new())
-	var available := destinations(outing, market_only)
+	var available := destinations(outing, market_only, local_only)
 	direct_entry = available.size() == 1
 	var rows := available.duplicate()
 	rows.append("back")
@@ -162,7 +171,9 @@ func _open_outing() -> void:
 	outing_panel.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	outing_panel.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	var location := "convenience_night" if outing == "store" else "current_housing"
-	outing_panel.texture = load(ImageRegistry.get_background(location))
+	if LATER.STEPS.has(outing):
+		location = LATER.location(outing, scene_place)
+	outing_panel.texture = ImageRegistry.load_texture(ImageRegistry.get_background(location))
 	if outing == "store":
 		clerk = TextureRect.new()
 		clerk.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -187,7 +198,9 @@ func _open_outing() -> void:
 	paper.add_child(stack)
 	stack.add_child(outing_page)
 	save_warning.reparent(stack)
-	if outing == "dock":
+	if LATER.STEPS.has(outing):
+		_show_outing(outing)
+	elif outing == "dock":
 		_show_outing("dock_booked" if FILM.shift_booked(GameState.turn) else "dock_details")
 	else:
 		var visit := FILM.shop_visit()
@@ -205,9 +218,13 @@ func _show_outing(page: String) -> void:
 		child.queue_free()
 	if is_instance_valid(clerk):
 		clerk.visible = page in ["shop_reply", "named_reply", "names_done"]
-	var text := UIStyle.make_wrap_label(FILM.outing_line(page), 23, UIStyle.C_TEXT_PRIMARY)
+	var text := UIStyle.make_wrap_label(LATER.page(outing) if LATER.STEPS.has(outing) else FILM.outing_line(page), 23, UIStyle.C_TEXT_PRIMARY)
 	outing_page.add_child(text)
 	var steps: Array = []
+	if LATER.STEPS.has(outing):
+		var next := LATER.next_step(outing)
+		if not next.is_empty():
+			steps.append(next)
 	match page:
 		"dock_details": steps.append("dock_text")
 		"shelf":
@@ -219,7 +236,7 @@ func _show_outing(page: String) -> void:
 	for step: String in steps:
 		var button := Button.new()
 		button.name = step
-		button.text = LocaleManager.ui("돌아가기", "Back") if step == "back" else FILM.outing_line(step)
+		button.text = LocaleManager.ui("돌아가기", "Back") if step == "back" else (LATER.line(step) if LATER.STEPS.has(outing) else FILM.outing_line(step))
 		button.custom_minimum_size.y = 48
 		outing_page.add_child(button)
 		button.pressed.connect(_outing_action.bind(step))
@@ -229,6 +246,12 @@ func _show_outing(page: String) -> void:
 
 func _outing_action(step: String) -> void:
 	if is_queued_for_deletion():
+		return
+	if LATER.STEPS.has(outing) and step != "back":
+		if LATER.advance(outing, step):
+			outing_panel.texture = ImageRegistry.load_texture(ImageRegistry.get_background(LATER.location(outing, scene_place)))
+			visit_finished.emit()
+			_show_outing(outing)
 		return
 	var visit := FILM.shop_visit()
 	var page := ""

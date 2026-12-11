@@ -1399,24 +1399,32 @@ func _broker_at_sangchul() -> bool:
 	return not _read_only_replay and FULL_STORY_FLOW.is_full_run() and _current.get("id") == YEAR_ONE_CONTINUITY.BROKER_CONVERSATION and _showing_choices and not _pending_after_result
 
 
+const LATER_OUTINGS := preload("res://systems/LaterOutings.gd")
+
 func _available_outing() -> String:
-	if _read_only_replay or not FULL_STORY_FLOW.is_full_run() or _appointment_in_progress():
+	if _read_only_replay or not FULL_STORY_FLOW.is_full_run():
 		return ""
 	var free_evening: bool = str(_current.get("background", "")) in YEAR_ONE_CONTINUITY.FREE_EVENING_BACKGROUNDS or _current.get("id") in YEAR_ONE_CONTINUITY.FREE_EVENING_EVENTS
 	var finished := _pending_after_result and not _paragraphs.is_empty() and _para_index >= _paragraphs.size() - 1
+	var local := LATER_OUTINGS.available(str(_current.get("id", "")), _showing_choices and not _pending_after_result, finished, _pending_result_choice_index, free_evening)
+	if not local.is_empty():
+		return local
+	if _appointment_in_progress():
+		return ""
 	return YEAR_ONE_CONTINUITY.outing_for(str(_current.get("id", "")), free_evening, finished and _pending_follow_up.is_empty())
 
 
 func _refresh_activities_label() -> void:
 	if is_instance_valid(_activities_button):
 		var outing := _available_outing()
-		_activities_button.visible = not _appointment_in_progress() and (not outing.is_empty() or FREE_ACTIVITIES.has_available_venue())
+		_activities_button.visible = not outing.is_empty() or (not _appointment_in_progress() and FREE_ACTIVITIES.has_available_venue())
 		var title := FREE_ACTIVITIES.menu_title(outing)
 		_activities_button.text = "%s  [%s]" % [title, ControllerHints.shoulder_r()]
 
 
 func _open_free_activities(broker_introduction := false) -> void:
-	if _appointment_in_progress():
+	var outing := _available_outing()
+	if _appointment_in_progress() and not LATER_OUTINGS.STEPS.has(outing):
 		return
 	if broker_introduction:
 		if not _broker_at_sangchul():
@@ -1433,7 +1441,9 @@ func _open_free_activities(broker_introduction := false) -> void:
 	_reset_advance_hold()
 	_activities = FREE_ACTIVITIES.new()
 	_activities.market_only = broker_introduction
-	_activities.outing = "" if broker_introduction else _available_outing()
+	_activities.outing = "" if broker_introduction else outing
+	_activities.scene_place = _event_background_id if not _event_background_id.is_empty() else _opening_background_id()
+	_activities.local_only = _appointment_in_progress() or outing in ["ticket", "copy", "fees"]
 	var scene_id := str(_current.get("id", ""))
 	if DECISION_PHONE.shift_at_dawn(scene_id, _pending_result_choice_index, _pending_after_result) and _story_source_paragraph_index(_para_index) == 0:
 		_activities.shift_source = scene_id
@@ -1449,6 +1459,9 @@ func _save_free_visit() -> void:
 
 func _return_from_free_activities() -> void:
 	_activities = null
+	if _at_departure_gate():
+		_event_background_id = _opening_background_id()
+		_bg_img.texture = ImageRegistry.load_texture(ImageRegistry.get_background(_event_background_id))
 	_resume_story_countdown_after_settings()
 	_refresh_hud()
 	if _showing_choices and _current.get("id") in PORTFOLIO_HABITS and is_instance_valid(_decision_phone):
@@ -4010,6 +4023,7 @@ func _decision_result(id: String, idx: int, source: String) -> String:
 		if id == YEAR_FIVE.APPLY:
 			source += "\n\n" + YEAR_FIVE.line("filing_exit")
 		source = YEAR_FOUR.result(id, idx, YEAR_TWO.result(id, idx, source))
+		source = LATER_OUTINGS.result(id, idx, source)
 		source = YEAR_ONE_CONTINUITY.with_investment_advice(id, idx, source)
 		if id == YEAR_ONE_CONTINUITY.DAEUN_FIRST:
 			source += "\n\n" + YEAR_ONE_CONTINUITY.line("store_hint")
@@ -4636,7 +4650,7 @@ func _direct_continue_action_text() -> String:
 	var choice: Dictionary = choices[choice_index]
 	var base_text := str(choice.get("text", _tr("계속", "Continue")))
 	if not _read_only_replay:
-		base_text = YEAR_FIVE.quoted_choice(_current, choice_index, base_text)
+		base_text = LATER_OUTINGS.choice(str(_current.get("id")), choice_index, YEAR_FIVE.quoted_choice(_current, choice_index, base_text))
 	return _fmt(_moral_perception_text(choice.get("text_if_moral", {}), base_text))
 
 
@@ -6426,7 +6440,7 @@ func _record_dialogue_choice(choice: Dictionary, choice_index: int) -> void:
 	var base_text := str(choice.get("text", _tr("선택", "Choose")))
 	if not _read_only_replay:
 		base_text = YEAR_FOUR.choice_text(_current, choice_index, YEAR_TWO.choice_text(str(_current.get("id")), choice_index, base_text))
-		base_text = YEAR_FIVE.quoted_choice(_current, choice_index, base_text)
+		base_text = LATER_OUTINGS.choice(str(_current.get("id")), choice_index, YEAR_FIVE.quoted_choice(_current, choice_index, base_text))
 	var visible_text := _fmt(_moral_perception_text(
 		choice.get("text_if_moral", {}), base_text))
 	_append_dialogue_log_entry({
@@ -6952,7 +6966,13 @@ func _frame_father_hands(close_up: bool) -> void:
 	_show_portrait("", true)
 
 
+func _at_departure_gate() -> bool:
+	return not _read_only_replay and _current.get("id") == "arc_y3_jiyeon_departure" and LATER_OUTINGS.stage("ticket") == 2
+
+
 func _opening_background_id() -> String:
+	if _at_departure_gate():
+		return "seoul_station_parents_concourse"
 	if _uses_first_savings_bank_overview():
 		return FIRST_SAVINGS_BANK_OVERVIEW
 	var backgrounds: Variant = _current.get("paragraph_backgrounds", [])
@@ -10245,6 +10265,7 @@ func _show_choices():
 		return
 	_apply_story_surface_palette(_current_uses_cg)
 	_showing_choices = true
+	_refresh_activities_label()
 	_sync_ward_home_page()
 	_sync_dialogue_band_speaker()
 	_sync_w125_cafe_nameplate()
@@ -10277,7 +10298,7 @@ func _show_choices():
 		var base_text := str(ch.get("text", _tr("선택", "Choose")))
 		if not _read_only_replay:
 			base_text = YEAR_FOUR.choice_text(_current, i, YEAR_TWO.choice_text(str(_current.get("id")), i, base_text))
-			base_text = YEAR_FIVE.quoted_choice(_current, i, base_text)
+			base_text = LATER_OUTINGS.choice(str(_current.get("id")), i, YEAR_FIVE.quoted_choice(_current, i, base_text))
 		var perceived_text: String = _moral_perception_text(ch.get("text_if_moral", {}), base_text)
 		var hold_seconds := 0.0 if _read_only_replay \
 			else _hold_choice_seconds(str(_current.get("id", "")), i)

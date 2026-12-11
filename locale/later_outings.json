@@ -1,0 +1,366 @@
+{
+  "coffee": {
+    "ko": "지연의 연락처",
+    "en": "Jiyeon’s number",
+    "ja": "ジヨンの連絡先",
+    "zh-CN": "智妍的号码",
+    "zh-TW": "智妍的號碼"
+  },
+  "coffee_0": {
+    "ko": "지난번 커피는 지연이 샀다. 연락처에 엄지가 멈췄다.",
+    "en": "Jiyeon bought the last coffee. My thumb rested on her name.",
+    "ja": "この前のコーヒーはジヨンのおごりだった。連絡先で指が止まった。",
+    "zh-CN": "上次的咖啡是智妍请的。拇指停在她名字上。",
+    "zh-TW": "上次的咖啡是智妍請的。拇指停在她名字上。"
+  },
+  "ask_coffee": {
+    "ko": "“다음 잔은 제가 살까요?” 보내기",
+    "en": "Send “Next cup’s on me?”",
+    "ja": "「次は僕がおごっても？」と送る",
+    "zh-CN": "发“下次我请？”",
+    "zh-TW": "傳「下次我請？」"
+  },
+  "coffee_1": {
+    "ko": "전송한 말 아래에 답장 한 통이 접혀 있다.",
+    "en": "A reply sits folded beneath my message.",
+    "ja": "送った文の下に返信が一通。",
+    "zh-CN": "发出的消息下有一条未读回复。",
+    "zh-TW": "送出的訊息下有一則未讀回覆。"
+  },
+  "read_coffee": {
+    "ko": "지연의 답장 열기",
+    "en": "Open her reply",
+    "ja": "返信を開く",
+    "zh-CN": "打开回复",
+    "zh-TW": "打開回覆"
+  },
+  "coffee_2": {
+    "ko": "“다음 주부터는 저녁 일곱 시면 가게 앞이에요. 오실 때 연락 주세요.”",
+    "en": "“From next week I’m by the café at seven in the evening. Text me when you come.”",
+    "ja": "「来週から夜七時には店の前にいます。来る時は連絡ください」",
+    "zh-CN": "“下周起我晚上七点都在店门口。来的时候给我发消息。”",
+    "zh-TW": "「下週起我晚上七點都在店門口。來的時候傳訊息給我。」"
+  },
+  "visit_coffee": {
+    "ko": "저녁 일곱 시, 카페로 간다",
+    "en": "Meet at the café at seven",
+    "ja": "夜七時に喫茶店へ行く",
+    "zh-CN": "晚上七点去咖啡店",
+    "zh-TW": "晚上七點去咖啡店"
+  },
+  "coffee_3": {
+    "ko": "지연은 먼저 일어나 빈 잔 두 개를 포갰다. “다음엔 제 차례네요.” 문밖에서 서로 반대쪽으로 걸었다.",
+    "en": "Jiyeon stacked the two empty cups. “My turn next time.” Outside, we went our separate ways.",
+    "ja": "ジヨンが空のカップを二つ重ねた。「次は私ですね」。店先で別々の方へ歩いた。",
+    "zh-CN": "智妍把两个空杯叠起来。“下次轮到我了。”出了门，我们各自走向不同的方向。",
+    "zh-TW": "智妍把兩個空杯疊起來。「下次輪到我了。」出了門，我們各自走向不同的方向。"
+  },
+  "fees": {
+    "ko": "소개비 수취인",
+    "en": "Fee recipient",
+    "ja": "紹介料の受取人",
+    "zh-CN": "介绍费收款人",
+    "zh-TW": "介紹費收款人"
+  },
+  "fees_0": {
+    "ko": "소개인의 손가락이 두 번 두드리던 칸. 누가 받는 돈인지는 아직 듣지 못했다.",
+    "en": "The introducer tapped that box twice. He never said who would collect the fee.",
+    "ja": "紹介人が二度たたいた欄。誰が受け取るかはまだ聞いていない。",
+    "zh-CN": "介绍人敲了两下那一栏。钱归谁，他没说。",
+    "zh-TW": "介紹人敲了兩下那一欄。錢歸誰，他沒說。"
+  },
+  "ask_fees": {
+    "ko": "상철에게 수취인 내역을 청한다",
+    "en": "Ask Sangchul who collects each fee",
+    "ja": "サンチョルに受取人の内訳を頼む",
+    "zh-CN": "请尚哲写明收款人",
+    "zh-TW": "請尚哲寫明收款人"
+  },
+  "fees_1": {
+    "ko": "보낸 지 잠깐 지나 상철이 짧은 답을 보냈다.",
+    "en": "A moment later, Sangchul sent a short reply.",
+    "ja": "少したってサンチョルから短い返事が来た。",
+    "zh-CN": "过了一会儿，尚哲回了一句。",
+    "zh-TW": "過了一會兒，尚哲回了一句。"
+  },
+  "read_fees": {
+    "ko": "상철의 답장 열기",
+    "en": "Read Sangchul’s reply",
+    "ja": "サンチョルの返信を読む",
+    "zh-CN": "读尚哲的回复",
+    "zh-TW": "讀尚哲的回覆"
+  },
+  "fees_2": {
+    "ko": "“소개비는 소개한 사람이 받아. 자료비는 현장 담당자한테 물어봐.”",
+    "en": "“The introducer gets the introduction fee. Ask the site manager about the paperwork fee.”",
+    "ja": "「紹介料は紹介人だ。資料代は現場の担当に聞け」",
+    "zh-CN": "“介绍费归介绍人。资料费你问现场负责人。”",
+    "zh-TW": "「介紹費歸介紹人。資料費你問現場負責人。」"
+  },
+  "fee_question": {
+    "ko": "상철의 답장을 펴고 자료비는 누가 받는지 묻는다",
+    "en": "Show the reply and ask who gets the paperwork fee",
+    "ja": "返信を開き、資料代の受取人を聞く",
+    "zh-CN": "打开回复，问资料费归谁",
+    "zh-TW": "打開回覆，問資料費歸誰"
+  },
+  "fee_answer": {
+    "ko": "담당자가 화면을 읽고 출석부에 ‘자료비’라고 따로 썼다.",
+    "en": "The manager read the message and wrote “paperwork fee” on a separate line.",
+    "ja": "担当者は画面を読み、名簿に「資料代」と別に書いた。",
+    "zh-CN": "负责人看过消息，在签到簿上另写了一行“资料费”。",
+    "zh-TW": "負責人看過訊息，在簽到簿上另寫了一行「資料費」。"
+  },
+  "pitch": {
+    "ko": "수첩의 빈 줄",
+    "en": "A blank line in my notebook",
+    "ja": "手帳の空いた一行",
+    "zh-CN": "本子上的空行",
+    "zh-TW": "本子上的空行"
+  },
+  "pitch_0": {
+    "ko": "재혁이 잔을 들었다. 원금의 세 배라고 했다.",
+    "en": "Jaehyuk picked up his glass. Three times the principal, he’d said.",
+    "ja": "ジェヒョクがグラスを持った。元手の三倍、と言った。",
+    "zh-CN": "载赫端起杯子。他说的是本金的三倍。",
+    "zh-TW": "載赫端起杯子。他說的是本金的三倍。"
+  },
+  "note_pitch": {
+    "ko": "‘원금의 세 배’를 적는다",
+    "en": "Write down “three times the principal”",
+    "ja": "「元手の三倍」と書く",
+    "zh-CN": "写下“本金的三倍”",
+    "zh-TW": "寫下「本金的三倍」"
+  },
+  "pitch_1": {
+    "ko": "원금의 세 배. 그 밑에는 계산을 적을 자리가 남았다.",
+    "en": "Three times the principal. There was room below for the arithmetic.",
+    "ja": "元手の三倍。その下に計算を書く余白がある。",
+    "zh-CN": "本金的三倍。下面还空着一行，能写算式。",
+    "zh-TW": "本金的三倍。下面還空著一行，能寫算式。"
+  },
+  "ask_pitch": {
+    "ko": "수첩을 돌려 세 배의 근거를 묻는다",
+    "en": "Turn the notebook around. Ask how he got three.",
+    "ja": "手帳を向け、三倍の根拠を聞く",
+    "zh-CN": "把本子转过去，问三倍是怎么算的",
+    "zh-TW": "把本子轉過去，問三倍是怎麼算的"
+  },
+  "pitch_2": {
+    "ko": "재혁은 펜을 받지 않았다. “내가 계산한 건 아니야.” 수첩에는 내가 쓴 한 줄만 남았다.",
+    "en": "He didn’t take the pen. “I didn’t run the numbers myself.” My line was still the only one on the page.",
+    "ja": "彼はペンを取らなかった。「俺が計算したわけじゃない」。手帳には自分の字だけが残った。",
+    "zh-CN": "他没接笔。“不是我算的。”本子上还是只有我写的那一行。",
+    "zh-TW": "他沒接筆。「不是我算的。」本子上還是只有我寫的那一行。"
+  },
+  "ticket": {
+    "ko": "부산행 표",
+    "en": "Ticket to Busan",
+    "ja": "釜山行きの切符",
+    "zh-CN": "去釜山的车票",
+    "zh-TW": "去釜山的車票"
+  },
+  "ticket_0": {
+    "ko": "사진에 서울역 출발 시각이 찍혀 있다. 지연이 아직 역에 있는지 물을 수 있다.",
+    "en": "The photo shows the departure from Seoul Station. I could ask if she’s still there.",
+    "ja": "写真にはソウル駅の発車時刻。まだ駅にいるか聞ける。",
+    "zh-CN": "照片上有首尔站的发车时间。可以问她还在不在车站。",
+    "zh-TW": "照片上有首爾站的發車時間。可以問她還在不在車站。"
+  },
+  "ask_station": {
+    "ko": "“역으로 가도 돼요?” 보내기",
+    "en": "Text “Can I come see you off?”",
+    "ja": "「見送りに行っても？」と送る",
+    "zh-CN": "发“我能去送你吗？”",
+    "zh-TW": "傳「我能去送妳嗎？」"
+  },
+  "ticket_1": {
+    "ko": "“아직 한 시간 남았어요. 개찰구 앞에 있을게요.”",
+    "en": "“I’ve got an hour. I’ll be by the gate.”",
+    "ja": "「あと一時間あります。改札の前にいますね」",
+    "zh-CN": "“还有一小时。我在检票口前等。”",
+    "zh-TW": "「還有一小時。我在驗票口前等。」"
+  },
+  "go_station": {
+    "ko": "서울역 개찰구로 간다",
+    "en": "Go to the gate at Seoul Station",
+    "ja": "ソウル駅の改札へ行く",
+    "zh-CN": "去首尔站检票口",
+    "zh-TW": "去首爾站驗票口"
+  },
+  "ticket_2": {
+    "ko": "개찰구 앞에서 지연이 손을 들었다. 휴대폰에서 보던 표가 지금은 그 손에 들려 있었다.",
+    "en": "Jiyeon waved by the gate. The ticket I’d seen on my phone was in her hand.",
+    "ja": "改札前でジヨンが手を上げた。画面で見た切符がその手にあった。",
+    "zh-CN": "智妍在检票口前举起了手。手机里那张票就在她手上。",
+    "zh-TW": "智妍在驗票口前舉起了手。手機裡那張票就在她手上。"
+  },
+  "gate_text_0": {
+    "ko": "“잘 가요. 진심으로.” 지연이 표를 접어 쥐었다. “와 줘서 고마워요.” 개찰구 너머로 손이 한 번 더 올라왔다.",
+    "en": "“Take care. I mean it.” She folded her ticket. “Thanks for coming.” Beyond the gate she waved again.",
+    "ja": "「元気で。本当に」。彼女は切符を折った。「来てくれてありがとう」。改札の向こうでもう一度手が上がった。",
+    "zh-CN": "“一路顺风。真心的。”她折起车票。“谢谢你来。”过了闸机她又挥了挥手。",
+    "zh-TW": "「一路順風。真心的。」她折起車票。「謝謝你來。」過了閘門她又揮了揮手。"
+  },
+  "gate_text_1": {
+    "ko": "“그거 진작에 했어야 했네요.” 지연이 웃으며 표를 내밀었다. “그럼 지금 가는 게 맞죠.”",
+    "en": "“You should’ve done it sooner.” She smiled and held out her ticket. “Then it’s time I went.”",
+    "ja": "「もっと早くそうすればよかった」。彼女は笑って切符を出した。「なら今行かなきゃね」",
+    "zh-CN": "“早就该这么做了。”她笑着递出票。“那现在就该走了。”",
+    "zh-TW": "「早就該這麼做了。」她笑著遞出票。「那現在就該走了。」"
+  },
+  "gate_text_2": {
+    "ko": "“여기 있어도 될 텐데요.” 지연은 고개를 저었다. “제 이름으로 열고 싶어요.” 이번에는 내가 먼저 길을 비켰다.",
+    "en": "“You could stay.” She shook her head. “I want my own name on the door.” This time I stepped aside first.",
+    "ja": "「ここにいてもいいのに」。首を振った。「自分の名前で店を開きたいんです」。今度は僕が先に道を空けた。",
+    "zh-CN": "“你也可以留下。”她摇头。“我想挂自己的招牌。”这次是我先让开了。",
+    "zh-TW": "「妳也可以留下。」她搖頭。「我想掛自己的招牌。」這次是我先讓開了。"
+  },
+  "copy": {
+    "ko": "검토실 사본",
+    "en": "Review-room copy",
+    "ja": "閲覧室の控え",
+    "zh-CN": "审阅室副本",
+    "zh-TW": "審閱室副本"
+  },
+  "copy_0": {
+    "ko": "담당자가 원문을 거두려 한다. 아까 표시한 쪽이 맨 위에 있다.",
+    "en": "The reviewer is gathering the originals. The page I marked is on top.",
+    "ja": "担当者が原本を片付け始めた。印をつけたページが一番上だ。",
+    "zh-CN": "负责人正收起原件。我标过的那页在最上面。",
+    "zh-TW": "負責人正收起原件。我標過的那頁在最上面。"
+  },
+  "ask_copy": {
+    "ko": "담당자에게 표시한 쪽의 사본을 청한다",
+    "en": "Ask for a copy of the marked page",
+    "ja": "印のあるページの控えを頼む",
+    "zh-CN": "请对方复印标过的那页",
+    "zh-TW": "請對方影印標過的那頁"
+  },
+  "copy_1": {
+    "ko": "“한 장이면 되죠?” 복사기가 멎었다.",
+    "en": "“Just the one page?” The copier went quiet.",
+    "ja": "「一枚でいいですね？」コピー機が止まった。",
+    "zh-CN": "“一张就行吧？”复印机停了。",
+    "zh-TW": "「一張就行吧？」影印機停了。"
+  },
+  "receive_copy": {
+    "ko": "사본을 받는다",
+    "en": "Take the copy",
+    "ja": "控えを受け取る",
+    "zh-CN": "接过副本",
+    "zh-TW": "接過副本"
+  },
+  "copy_2": {
+    "ko": "종이가 아직 따뜻했다. 인쇄된 쪽은 아래로 가 있다.",
+    "en": "The paper was still warm, printed side down.",
+    "ja": "まだ温かい。印刷面は下になっている。",
+    "zh-CN": "纸还是热的，印字的一面朝下。",
+    "zh-TW": "紙還是熱的，印字的一面朝下。"
+  },
+  "open_copy": {
+    "ko": "뒤집어 발행처를 확인한다",
+    "en": "Turn it over and check the issuer",
+    "ja": "裏返して発行元を見る",
+    "zh-CN": "翻过来核对出具方",
+    "zh-TW": "翻過來核對出具方"
+  },
+  "copy_3": {
+    "ko": "발행처 옆에 내가 남긴 펜 자국까지 복사돼 있었다.",
+    "en": "My pen mark had copied through beside the issuer’s name.",
+    "ja": "発行元の横には自分のペン跡まで写っていた。",
+    "zh-CN": "出具方旁边，连我的笔迹都印了出来。",
+    "zh-TW": "出具方旁邊，連我的筆跡都印了出來。"
+  },
+  "copy_compare": {
+    "ko": "검토실에서 받아 둔 쪽을 겹쳤다. 발행처 옆 펜 자국이 같은 줄에 왔다.",
+    "en": "I laid the review copy over the page. My mark beside the issuer fell on the same line.",
+    "ja": "閲覧室の控えを重ねた。発行元の横の印が同じ行に来た。",
+    "zh-CN": "我把审阅室拿的那页叠上去，出具方旁的笔迹落在了同一行。",
+    "zh-TW": "我把審閱室拿的那頁疊上去，出具方旁的筆跡落在了同一行。"
+  },
+  "soup": {
+    "ko": "현수의 연락처",
+    "en": "Hyunsu’s number",
+    "ja": "ヒョンスの連絡先",
+    "zh-CN": "贤秀的号码",
+    "zh-TW": "賢秀的號碼"
+  },
+  "soup_0": {
+    "ko": "통화목록에 현수 얼굴이 남아 있다. 골목 끝 국밥집은 아직 같은 자리에 있다.",
+    "en": "Hyunsu’s face is in my call history. The soup place is still at the end of the alley.",
+    "ja": "着信履歴にヒョンスの顔。路地の奥にはまだあのクッパ屋がある。",
+    "zh-CN": "通话记录里是贤秀的脸。巷子尽头那家汤饭店还在。",
+    "zh-TW": "通話紀錄裡是賢秀的臉。巷子盡頭那家湯飯店還在。"
+  },
+  "ask_soup": {
+    "ko": "“현수야, 거기서 국밥 한 그릇 할까?”",
+    "en": "Text “Hyunsu, soup at our old place?”",
+    "ja": "「ヒョンス、あそこでクッパ食べないか？」",
+    "zh-CN": "发“贤秀，去老地方吃汤饭吗？”",
+    "zh-TW": "傳「賢秀，去老地方吃湯飯嗎？」"
+  },
+  "soup_1": {
+    "ko": "“토요일 일곱 시 어때요, 형?”",
+    "en": "“Saturday at seven sound good?”",
+    "ja": "「兄さん、土曜の七時はどうです？」",
+    "zh-CN": "“哥，周六七点行吗？”",
+    "zh-TW": "「哥，週六七點行嗎？」"
+  },
+  "book_soup": {
+    "ko": "“일곱 시에 보자.” 약속을 잡는다",
+    "en": "Confirm Saturday at seven",
+    "ja": "「七時に会おう」と約束する",
+    "zh-CN": "回“七点见”，约好时间",
+    "zh-TW": "回「七點見」，約好時間"
+  },
+  "soup_2": {
+    "ko": "대화창에 국밥집 위치와 일곱 시가 나란히 남았다.",
+    "en": "The address and the time sat together in our chat.",
+    "ja": "トークに店の場所と七時の文字が並んだ。",
+    "zh-CN": "聊天里留下店址和七点两个字。",
+    "zh-TW": "對話裡留下店址和七點兩個字。"
+  },
+  "ward": {
+    "ko": "창원 병동 번호",
+    "en": "Changwon ward number",
+    "ja": "昌原の病棟の番号",
+    "zh-CN": "昌原病房电话",
+    "zh-TW": "昌原病房電話"
+  },
+  "ward_0": {
+    "ko": "전화기에는 창원 병동 번호가 남아 있다. 토요일 면회 시간을 물어볼까.",
+    "en": "The Changwon ward number is still on my phone. I could ask about Saturday visiting hours.",
+    "ja": "電話には昌原の病棟の番号がある。土曜の面会時間を聞いてみようか。",
+    "zh-CN": "手机里还存着昌原病房电话。问问周六的探视时间吧。",
+    "zh-TW": "手機裡還存著昌原病房電話。問問週六的探視時間吧。"
+  },
+  "ask_ward": {
+    "ko": "병동에 면회 시간을 묻는다",
+    "en": "Call about visiting hours",
+    "ja": "病棟に面会時間を聞く",
+    "zh-CN": "打电话问探视时间",
+    "zh-TW": "打電話問探視時間"
+  },
+  "ward_1": {
+    "ko": "“저녁 식판 들어가고 여섯 시에 오시면 돼요.” 수화기 너머로 그릇이 부딪혔다.",
+    "en": "“Six in the evening, once the dinner trays are in.” Dishes clinked on the line.",
+    "ja": "「夕食が届く六時にどうぞ」。電話の向こうで食器が鳴った。",
+    "zh-CN": "“晚饭送到以后，六点过来吧。”电话那头响起碗盘声。",
+    "zh-TW": "「晚飯送到以後，六點過來吧。」電話那頭響起碗盤聲。"
+  },
+  "book_ward": {
+    "ko": "토요일 여섯 시에 가겠다고 한다",
+    "en": "Arrange to visit Saturday at six",
+    "ja": "土曜日の六時に行くと伝える",
+    "zh-CN": "约周六六点去探视",
+    "zh-TW": "約週六六點去探視"
+  },
+  "ward_2": {
+    "ko": "통화 기록 옆에 ‘토요일 여섯 시’라고 적었다.",
+    "en": "I wrote “Saturday, six” beside the call record.",
+    "ja": "通話履歴の横に「土曜六時」と書いた。",
+    "zh-CN": "我在通话记录旁写下“周六六点”。",
+    "zh-TW": "我在通話紀錄旁寫下「週六六點」。"
+  }
+}

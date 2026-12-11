@@ -60,9 +60,12 @@ func _check_sangchul_line() -> void:
 	if game._next_arc_id(54, true) != Y2.SOURCE_REVIEW:
 		_fail("MainGame did not route W54 to the source review (got %s)" % game._next_arc_id(54, true))
 	game.free()
-	_receipt(54, Y2.SOURCE_REVIEW, 2)
+	_receipt(54, Y2.SOURCE_REVIEW, 0)
 	_expect(55, "", "source review closes after reading")
 	_expect(78, Y2.SANGCHUL_DOOR, "source review opens the second Sangchul door")
+	_fresh()
+	_receipt(54, Y2.SOURCE_REVIEW, 2)
+	_expect(78, "", "declining undocumented terms keeps the next door closed")
 
 
 func _check_cost_by_choice() -> void:
