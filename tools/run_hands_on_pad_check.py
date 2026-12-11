@@ -13,6 +13,15 @@ import uuid
 ROOT = Path(__file__).resolve().parents[1]
 
 
+# A choice button gives focus back to the pointer when the mouse actually moves.
+# Remove only a focus-only callback; a drag elsewhere in the same file still counts.
+HOVER_FOCUS_ONLY = re.compile(
+    r"(?m)^([ \t]*)(\w+)\.gui_input\.connect\(func\(event: InputEvent\):\n"
+    r"\1\tif event is InputEventMouseMotion and event\.relative != Vector2\.ZERO \\\n"
+    r"\s*and not _story_popup_open\(\) and not \2\.disabled and not \2\.has_focus\(\):\n"
+    r"\1\t\t\2\.grab_focus\(\)\n\1\)$"
+)
+
 def main():
     rows = json.loads((ROOT / "content/meta/hands_on_beats.json").read_text())
     expected = Counter()
@@ -28,7 +37,7 @@ def main():
     # filename. Decorative mouse hover alone is not an action that needs a pad.
     for folder in ("scenes", "ui_components"):
         for path in (ROOT / folder).rglob("*.gd"):
-            source = path.read_text()
+            source = HOVER_FOCUS_ONLY.sub("", path.read_text())
             if ("InputEventScreenDrag" in source or
                     ("InputEventMouseMotion" in source and re.search(r"\.relative\b", source))):
                 widgets.add(path)
