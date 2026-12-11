@@ -906,9 +906,9 @@ weather, romance, and historical portraits remain fixed.
 - `assets/cg/romance/wedding_daeun_mother_reaction_v1.png`
   - Bride-side parent reaction: Daeun's mother is grounded in the screen-left front-row aisle seat, wears the fixed dusty-rose/raspberry honju hanbok, and looks toward the closed doors; every guest behind her is a low-contrast faceless silhouette.
 - `assets/cg/romance/wedding_daeun_father_reaction_v1.png`
-  - Living-Father groom-side reaction: he occupies the screen-right front-row aisle seat in a charcoal honju suit and turns his face and eyes toward the unseen bride rather than the viewer.
+  - Living-Father groom-side reaction: he occupies the screen-right front-row aisle seat in a charcoal honju suit. Minjun’s mother sits a handspan away, a folded handkerchief in her lap. Both face the aisle.
 - `assets/cg/romance/wedding_daeun_father_reaction_hyunsu_v1.png`
-  - `hyunsu_reconnected`: Father keeps the front row and Hyunsu attends alone one full row behind him; no spouse or child is invented.
+  - `hyunsu_reconnected`: Minjun’s parents keep their seats in the front row. Hyunsu sits one full row behind them.
 - `assets/cg/romance/wedding_daeun_father_reaction_passed_v1.png`
   - `father_passed`: the front-row aisle chair remains completely empty, with no portrait, prop, or replacement guest.
 - `assets/cg/romance/wedding_daeun_father_reaction_passed_hyunsu_v1.png`

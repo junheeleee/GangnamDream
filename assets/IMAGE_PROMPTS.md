@@ -920,14 +920,14 @@ Isolate Daeun's mother in a bride-side reaction shot inside one contemporary Seo
 ### wedding_daeun_father_reaction_v1.png 계열
 
 - **최종 경로/원본**:
-  - `wedding_daeun_father_reaction_v1.png` — `exec-2899fc0a-f2f3-4b48-b43f-13708bb6cbb9.png`
-  - `wedding_daeun_father_reaction_hyunsu_v1.png` — `exec-592d5ad6-d99e-4e73-bcba-d6510e097ad8.png`
+  - `wedding_daeun_father_reaction_v1.png` — `exec-b50ffa00-33d0-4738-a28d-5d498d0c6f99.png`
+  - `wedding_daeun_father_reaction_hyunsu_v1.png` — `exec-e87d8f96-c364-4195-9989-9a27248a633c.png`
   - `wedding_daeun_father_reaction_passed_v1.png` — `exec-c3f5a5b0-efcd-4071-824d-8ab1ff7f4bc8.png`
   - `wedding_daeun_father_reaction_passed_hyunsu_v1.png` — `exec-8b20a907-d551-4fec-b3dd-c656ae19ad8b.png`
 - **최종 프롬프트**:
 
 ```text
-Isolate the screen-right groom-side front row. In the living-Father state, Minjun's father sits in a dark charcoal formal honju suit and looks screen-left toward the unseen aisle without lens contact. The reconnected state adds only canonical Hyunsu one full row behind Father: youthful stocky build, broad soft round face, full cheeks, low gentle almond eyes, rounded jaw, medium tousled wavy black hair, thin round metal glasses, navy guest suit, white shirt, and muted burgundy tie. His head and pupils turn screen-left toward the unseen bride rather than the lens. In father-passed states, Father's reserved front-row aisle chair is completely empty; the combined state keeps it empty while Hyunsu remains alone behind it. All unnamed guests are low-contrast faceless silhouettes. No generic stocky substitute, sharp or middle-aged face, mother, couple, spouse, child, memorial portrait, ghost, replacement guest, text, logo, or mismatched chair axis.
+Isolate the screen-right groom-side front row. In the living-Father state, Minjun's father sits in a dark charcoal formal honju suit and looks screen-left toward the unseen aisle without lens contact. For the living-father variants use npc_mother.png for Minjun’s mother. Seat her one handspan from Father, in a slate-blue hanbok with a folded handkerchief. Keep the lamps and aisle fixed when removing Hyunsu for the two-parent variant. The reconnected state adds canonical Hyunsu one full row behind Father: youthful stocky build, broad soft round face, full cheeks, low gentle almond eyes, rounded jaw, medium tousled wavy black hair, thin round metal glasses, navy guest suit, white shirt, and muted burgundy tie. His head and pupils turn screen-left toward the unseen bride rather than the lens. In father-passed states, Father's reserved front-row aisle chair is completely empty; the combined state keeps it empty while Hyunsu remains alone behind it. All unnamed guests are low-contrast faceless silhouettes. No generic stocky substitute, sharp or middle-aged face, mother, couple, spouse, child, memorial portrait, ghost, replacement guest, text, logo, or mismatched chair axis.
 ```
 
 ### daeun_regular_night_wait_v2.png — 2026-11-14

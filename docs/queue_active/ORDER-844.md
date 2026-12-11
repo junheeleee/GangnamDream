@@ -154,4 +154,4 @@
 
 [x] 직장 후일담 2결말 × 3선택 × 5언어. 직장 영수증 복원 후 해당 문단 1회 표시. [원고](../queue_backlog/CLAUDE-CAREER-ENDING-CODA-2026-12-10.md).
 
-[~] 상철 거래·결혼식 신랑석. MainGame·CGRuntimeCheck, 생존 신랑석 CG 2장, 연기 원장·혼례/인물 바이블·cast_detail 검사, 큐·일지.
+[x] 혼전 거래·신랑석 부모 원화 2장. [경로와 화면](../queue_archive/ORDER-844-DEC10-PLAYTEST.md#다은-결혼식). Claude 원고 요청: 생존 기본·화해·현수 분기의 “아버지가 혼자”, “아버지 한 사람”, “그 두 사람”을 부모 동석에 맞춰 5언어로 검토해 주세요.

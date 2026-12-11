@@ -2,6 +2,8 @@
 
 ## 2026-12-11
 
+- [다은 혼례](queue_archive/ORDER-844-DEC10-PLAYTEST.md#다은-결혼식) 상철 거래·신랑석 부모.
+
 - [846](queue_active/ORDER-846.md) 37·93~94·112주 6판. 커피 거절 뒤 아버지 통화, 5언어 복원 45건. `build/evidence/2026-12-11-four-followups/`.
 - 같은 오더: 고향 밥상·첫날밤 80쪽, 상견례 뒤 첫 방문 종료. 직업 회고·가족 고백 25경로 복원.
 
@@ -11,7 +13,7 @@
 
 - [846](queue_active/ORDER-846.md) 지연 번호·커피 답장·우산 대화 5언어 30경로 복원. `build/evidence/2026-12-11-w85-phone/`.
 
-- PR #111의 [직장 후일담](queue_backlog/CLAUDE-CAREER-ENDING-CODA-2026-12-10.md)을 두 결말에 연결. 5언어에서 마지막 저녁 선택 3가지·저장 복원 확인. macOS에서 몰입 검사가 기존 보너스를 읽어 초기 현금이 65만원이 되던 문제도 고쳤다. 독립 저장으로 표적·전체 감사 실행 경로 각 3회 통과.
+- PR #111 [직장 후일담](queue_backlog/CLAUDE-CAREER-ENDING-CODA-2026-12-10.md) 2결말·5언어·마지막 저녁 3선택 복원. macOS 몰입 검사 초기 현금 65만원 오류 수리. 독립 저장 표적·전체 각 3회 통과.
 
 - [창업 80/1,000·도박 12판](queue_archive/ORDER-844-DEC10-PLAYTEST.md#12월-11일-야간-결과).
 
