@@ -17960,7 +17960,7 @@ func _shot_trailer_timer_sequence() -> void:
 		story.call("_tick_story_choice_countdown")
 		await get_tree().process_frame
 		var timer_label := story.get("_choice_countdown_label") as Label
-		var expected := _tr("남은 시간  %d", "TIME LEFT  %d") % seconds_left
+		var expected: String = preload("res://systems/YearOneFilm.gd").line("next_phone_notification") % seconds_left
 		if timer_label == null or timer_label.text != expected:
 			_fail("Trailer timer expected '%s'." % expected)
 			return

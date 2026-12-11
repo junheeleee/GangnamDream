@@ -4543,7 +4543,7 @@ func _refresh_story_choice_language() -> void:
 	if is_instance_valid(_choice_countdown_label) and _choice_countdown_deadline_msec > 0:
 		var remaining := maxf(
 			0.0, float(_choice_countdown_deadline_msec - Time.get_ticks_msec()) / 1000.0)
-		_choice_countdown_label.text = _tr("남은 시간  %d", "TIME LEFT  %d") % ceili(remaining)
+		_choice_countdown_label.text = _countdown_caption(ceili(remaining))
 
 func _refresh_story_speaker_language() -> void:
 	if _is_chapter_card:
@@ -10440,7 +10440,7 @@ func _start_story_choice_countdown_msec(
 
 	_choice_countdown_label = Label.new()
 	_choice_countdown_label.name = "CountdownLabel"
-	_choice_countdown_label.text = _tr("남은 시간  %d", "TIME LEFT  %d") % ceili(duration_seconds)
+	_choice_countdown_label.text = _countdown_caption(ceili(duration_seconds))
 	_choice_countdown_label.custom_minimum_size = Vector2(168, 0)
 	_choice_countdown_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_choice_countdown_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -10456,6 +10456,11 @@ func _start_story_choice_countdown_msec(
 
 func _patient_phone() -> bool:
 	return _current.get("id") in ["arc_temptation_01", "arc_rescue_job"]
+
+func _countdown_caption(seconds: int) -> String:
+	if _patient_phone():
+		return YEAR_ONE_CONTINUITY.line("next_phone_notification") % seconds
+	return _tr("남은 시간  %d", "TIME LEFT  %d") % seconds
 
 func _show_phone_reminder() -> void:
 	var reminder := Label.new()
@@ -10474,7 +10479,7 @@ func _tick_story_choice_countdown() -> void:
 		_choice_countdown_bar.value = remaining
 	if is_instance_valid(_choice_countdown_label):
 		var seconds_left := maxi(0, ceili(remaining))
-		_choice_countdown_label.text = _tr("남은 시간  %d", "TIME LEFT  %d") % seconds_left
+		_choice_countdown_label.text = _countdown_caption(seconds_left)
 		if seconds_left <= 3:
 			_choice_countdown_label.add_theme_color_override("font_color", Color("#ff7070"))
 			if is_instance_valid(_choice_countdown_bar):

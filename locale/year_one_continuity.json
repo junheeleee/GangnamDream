@@ -405,6 +405,13 @@
     "zh-CN": "%s（12月结算前）",
     "zh-TW": "%s（12月結算前）"
   },
+  "next_phone_notification": {
+    "ko": "다음 알림까지 %d초",
+    "en": "Next notification in %ds",
+    "ja": "次の通知まで%d秒",
+    "zh-CN": "%d秒后再次提醒",
+    "zh-TW": "%d秒後再次提醒"
+  },
   "offer_reminder": {
     "ko": "지금 통화 가능하세요?",
     "en": "Can you talk now?",
