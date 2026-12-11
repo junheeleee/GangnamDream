@@ -384,17 +384,19 @@
     "cg_romance_wedding_daeun_father_reaction": {
       "path": "assets/cg/romance/wedding_daeun_father_reaction_v1.png",
       "camera_role": "groom_side_parent_reaction_medium",
-      "story_action": "Minjun's living father occupies the groom-side front-row aisle seat alone, turning toward the unseen bride instead of staring at the player.",
+      "story_action": "Minjun’s parents watch the aisle from adjacent front-row chairs, a handspan apart.",
       "actors": [
-        {"id": "father", "gaze_target": "The unseen bride entering along the screen-left aisle", "pose_support": "His charcoal honju suit, seated legs, grounded shoes, and hands on both knees follow the front-row chair perspective while his head and pupils turn screen-left."}
+        {"id": "father", "gaze_target": "The unseen bride entering along the screen-left aisle", "pose_support": "His charcoal honju suit, seated legs, grounded shoes, and hands on both knees follow the front-row chair perspective while his head and pupils turn screen-left."},
+        {"id": "mother", "gaze_target": "The aisle to screen left", "pose_support": "Seated a handspan from Father, her hands hold a folded handkerchief in the lap of her slate-blue hanbok."}
       ]
     },
     "cg_romance_wedding_daeun_father_reaction_hyunsu": {
       "path": "assets/cg/romance/wedding_daeun_father_reaction_hyunsu_v1.png",
       "camera_role": "groom_side_parent_reaction_medium",
-      "story_action": "Father keeps the front-row aisle seat and reconnected Hyunsu attends alone one row behind him; the sparse groom side invents no spouse or child.",
+      "story_action": "Minjun’s parents sit a handspan apart in the front row. Reconnected Hyunsu watches from one row behind.",
       "actors": [
         {"id": "father", "gaze_target": "The unseen bride entering along the screen-left aisle", "pose_support": "His seated charcoal-suited body remains the front-row anchor while his face and pupils turn screen-left."},
+        {"id": "mother", "gaze_target": "The aisle to screen left", "pose_support": "Seated a handspan from Father, her hands hold a folded handkerchief in the lap of her slate-blue hanbok."},
         {"id": "hyunsu", "gaze_target": "The unseen bride entering along the screen-left aisle", "pose_support": "Round glasses, soft broad face, navy suit, burgundy tie, grounded feet, and folded hands sit one complete row behind Father without blocking him."}
       ]
     },

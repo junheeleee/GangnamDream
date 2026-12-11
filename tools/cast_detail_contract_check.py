@@ -71,8 +71,8 @@ def main() -> int:
 
     wedding_actor_contracts = {
         "cg_romance_wedding_daeun_mother_reaction": {"daeun_mother"},
-        "cg_romance_wedding_daeun_father_reaction": {"father"},
-        "cg_romance_wedding_daeun_father_reaction_hyunsu": {"father", "hyunsu"},
+        "cg_romance_wedding_daeun_father_reaction": {"father", "mother"},
+        "cg_romance_wedding_daeun_father_reaction_hyunsu": {"father", "mother", "hyunsu"},
         "cg_romance_wedding_daeun_father_reaction_passed": set(),
         "cg_romance_wedding_daeun_father_reaction_passed_hyunsu": {"hyunsu"},
         "cg_romance_wedding_daeun_small": {"minjun", "daeun"},

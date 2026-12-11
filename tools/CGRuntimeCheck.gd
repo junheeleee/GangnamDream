@@ -535,6 +535,15 @@ func _check_special_story_season_contract() -> void:
 func _check_wedding_night_reachability_contract() -> void:
 	var main_script := load("res://scenes/MainGame.gd") as GDScript
 	var main: Node = main_script.new()
+	var engaged := {"daeun_married": true, "arc_daeun_our_home_seen": true}
+	if not main.call("_daeun_credit_offer_available", 182, engaged) or main.call("_daeun_credit_offer_available", 181, engaged):
+		_failures.append("Daeun's pre-wedding credit offer lost its opening week")
+	for blocker in ["arc_daeun_wedding_day_seen", "arc_daeun_test_seen", "sangchul_reported",
+			"sangchul_quietly_distanced", "sangchul_cut_ties", "cut_sangchul_network"]:
+		var history := engaged.duplicate()
+		history[blocker] = true
+		if main.call("_daeun_credit_offer_available", 201, history):
+			_failures.append("Daeun's pre-wedding credit offer resurfaced after %s" % blocker)
 	if str(main.call("_wedding_night_arc_id", "daeun", {})) != "":
 		_failures.append("Daeun wedding night must wait for the wedding day")
 	var daeun_flags := {"arc_daeun_wedding_day_seen": true}
