@@ -8,6 +8,25 @@ LOCALES = ("", "_en", "_ja", "_zh-CN", "_zh-TW")
 MEDIA = {".webp", ".png", ".jpg", ".ogg", ".wav", ".mp3"}
 
 
+# Both crisis variants can use these strings before week 48.
+CRISIS_FORMATS = {"account": 1, "empty": 0, "loan": 1, "stake": 1, "lost": 2, "spent": 0, "again": 0}
+CRISIS_LANGUAGES = {"ko", "en", "ja", "zh-CN", "zh-TW"}
+
+
+def verify_crisis_words(rows):
+    if set(rows) != set(CRISIS_FORMATS):
+        raise ValueError(f"packed gambling crisis keys differ: {set(rows) ^ set(CRISIS_FORMATS)}")
+    for key, count in CRISIS_FORMATS.items():
+        translations = rows[key]
+        if set(translations) != CRISIS_LANGUAGES:
+            raise ValueError(f"gambling crisis languages differ: {key}")
+        for language, template in translations.items():
+            if (not isinstance(template, str) or not template.strip()
+                    or re.findall(r"%[%a-zA-Z]?", template) != ["%s"] * count
+                    or "<null>" in template):
+                raise ValueError(f"invalid gambling crisis format: {key}/{language}")
+
+
 def read(path):
     return json.loads(path.read_text())
 
@@ -88,10 +107,13 @@ def project(stage):
     # Shared code preloads these containers. Keep only text that the first year can display.
     for year, keys in {
         "two": "sell buy bought sold flat close flat_end watch bet line_again home_again",
-        "three": "", "four": "", "five": "offer gain loss left apart door_passed door_watched door_played",
+        "three": "", "four": " ".join(CRISIS_FORMATS), "five": "offer gain loss left apart door_passed door_watched door_played",
     }.items():
         path = stage / f"locale/year_{year}_choices.json"
-        write(path, subset(read(path), keys.split()))
+        rows = subset(read(path), keys.split())
+        if year == "four":
+            verify_crisis_words(rows)
+        write(path, rows)
     write(stage / "locale/later_outings.json", {})
     story_mode = stage / "scenes/StoryMode.gd"
     script = story_mode.read_text()
@@ -163,6 +185,7 @@ def verify(pack, stage):
     with pack.open("rb") as f:
         def payload(name):
             return pck_entry_bytes(f, header["base_offset"], entries[name])
+        verify_crisis_words(json.loads(payload("locale/year_four_choices.json")))
         for p in expected_locale:
             if payload(p) != (stage / p).read_bytes():
                 raise ValueError(f"packed locale differs: {p}")
