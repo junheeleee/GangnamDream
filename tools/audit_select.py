@@ -36,6 +36,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SCOPE = ROOT / "tools" / "audit_scope.json"
 AUDIT_SH = ROOT / "tools" / "audit.sh"
+GODOT_TIMEOUT_SECONDS = 720  # Same wall-clock limit as audit.sh run_limited.
 GODOT_SUCCESS_RE = re.compile(r"(?m)^[A-Z][A-Z0-9_]*_OK(?:\s|$)")
 GODOT_FATAL_RE = re.compile(
     r"SCRIPT ERROR|Parse Error|Compile Error|Failed to load script|\bERROR:",
@@ -145,9 +146,11 @@ def audit_sh_tools() -> set[str]:
     return found
 
 
-def godot_failure_reason(exit_status: int, output: str) -> str | None:
+def godot_failure_reason(exit_status: int, output: str, marker: str | None = None) -> str | None:
     if exit_status != 0:
         return f"Godot 종료코드 {exit_status}"
+    if marker and not re.search(r"(?m)^" + re.escape(marker) + r"(?:\s|$)", output):
+        return f"Godot 완료 마커 없음: {marker}"
     if not GODOT_SUCCESS_RE.search(output):
         return "Godot 성공 마커 없음"
     fatal_lines = [
@@ -176,7 +179,14 @@ def godot_guard_self_test() -> bool:
                 f"exit={exit_status} expected={int(expected)} output={output!r}"
             )
             return False
-    print(f"AUDIT_SELECT_GODOT_GUARD_OK cases={len(cases)}")
+    partial = "MANUAL_SAVE_ACTIVITY_SESSION_CHECK_OK"
+    marker = "MANUAL_SAVE_CHECK_OK"
+    if godot_failure_reason(0, partial, marker) is None or godot_failure_reason(
+        0, partial + "\n" + marker + " slots=10", marker
+    ) is not None:
+        print("AUDIT_SELECT_GODOT_GUARD_FAIL partial manual save receipts")
+        return False
+    print(f"AUDIT_SELECT_GODOT_GUARD_OK cases={len(cases) + 2}")
     return True
 
 
@@ -200,7 +210,7 @@ def run_check(check: dict, godot: str | None) -> int:
             godot,
             "--headless",
             "--quit-after",
-            "3600",
+            str(check.get("quit_after_frames", 3600)),
             "--log-file",
             str(godot_log_path),
         ]
@@ -235,9 +245,15 @@ def run_check(check: dict, godot: str | None) -> int:
                 "APPDATA": str(home / "appdata"), "LOCALAPPDATA": str(home / "localappdata"),
                 "STORY_NAMEPLATE_QA_NAMESPACE": "GangnamDream_StoryNameplateQA_" + secrets.token_hex(16),
             })
-        proc = subprocess.run(
-            cmd, cwd=ROOT, capture_output=True, text=True,
-            check=False, env=child_env)
+        try:
+            proc = subprocess.run(
+                cmd, cwd=ROOT, capture_output=True, text=True, check=False, env=child_env,
+                timeout=GODOT_TIMEOUT_SECONDS if godot_log_path else None,
+            )
+        except subprocess.TimeoutExpired:
+            # Keep the engine log and its last completed case for investigation.
+            print(f"  ✗ {tool} 제한 시간 {GODOT_TIMEOUT_SECONDS}초 초과 · 로그 {godot_log_path}")
+            return 1
     displayed_output = "\n".join(
         part for part in (proc.stdout, proc.stderr) if part
     )
@@ -254,10 +270,12 @@ def run_check(check: dict, godot: str | None) -> int:
     for line in tail[-3:]:
         print(f"    {line}")
     if tool_path.endswith(".tscn"):
-        reason = godot_failure_reason(proc.returncode, combined_output)
+        reason = godot_failure_reason(proc.returncode, combined_output, check.get("success_marker"))
         if reason is not None:
             print(f"  ✗ {tool} 실패 — {reason}")
             return 1
+        if check.get("success_marker"):
+            print(f"    {check['success_marker']} 확인")
     if proc.returncode != 0:
         print(f"  ✗ {tool} 실패 (exit {proc.returncode})")
     return proc.returncode

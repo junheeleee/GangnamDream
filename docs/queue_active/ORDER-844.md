@@ -158,4 +158,4 @@
 
 [공개 후보·창업 경로](../queue_archive/ORDER-844-DEC11-FINAL.md).
 
-[~] 12-11 표적 감사의 엔진 종료 제한을 전체 감사에 맞춘다. 대상은 `tools/audit_select.py`와 `tools/audit_scope.json`이다.
+[x] 표적 감사에 엔진 720초 제한과 저장 검사 완료 표식을 적용했다. 10슬롯 검증.

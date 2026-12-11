@@ -4059,6 +4059,8 @@
     },
     {
       "tool": "tools/ManualSaveCheck.tscn",
+      "quit_after_frames": 36000,
+      "success_marker": "MANUAL_SAVE_CHECK_OK",
       "pre_autoload_qa": true,
       "godot": true,
       "why": "10슬롯·결과 재개·월초 once·기존 full8/12·정상 fresh full의 장면/직접 경마/자동 정산·저장 실패·연말/종결 경계·본편 첫 월급/데모/V2 보존",
