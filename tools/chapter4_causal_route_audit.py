@@ -419,6 +419,7 @@ def validate_person_deal_source(source: str, story_source: str) -> list[str]:
         errors.append("person_deal: StoryMode no longer dispatches to the live flag consumer")
     first_match = ('var know_map = event.get("description_if_known", null) '
                    'if know_map is Dictionary: for condition_key in know_map.keys(): '
+                   'if not _read_only_replay and not _live_description_selector_allowed(event_id, str(condition_key)): continue '
                    'if _known_flag_condition_matches(str(condition_key)): '
                    'know_variant = str(know_map[condition_key]) break')
     resolver = compact_source(source_function_block(story_source, "_resolved_story_description"))
@@ -1482,6 +1483,8 @@ func _resolved_story_description(event: Dictionary) -> String:
     var know_map = event.get("description_if_known", null)
     if know_map is Dictionary:
         for condition_key in know_map.keys():
+            if not _read_only_replay and not _live_description_selector_allowed(event_id, str(condition_key)):
+                continue
             if _known_flag_condition_matches(str(condition_key)):
                 know_variant = str(know_map[condition_key])
                 break
