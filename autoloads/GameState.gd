@@ -1173,6 +1173,10 @@ func get_run_year_index() -> int:
 
 func record_scene_fact(event_id: String, authored_index: int) -> void:
 	STORY_FACTS.record(story_facts, event_id, authored_index, turn)
+	if event_id == YEAR_THREE.DAEUN_EVENING and authored_index in [0, 1]:
+		var visit: Dictionary = story_facts.scenes[event_id]
+		if not visit.has("food_visit_home"):
+			visit.food_visit_home = "newlywed" if uses_daeun_shared_home_presentation() else housing
 
 func record_run_scene_seen(scene_id: String) -> bool:
 	if scene_id.is_empty():

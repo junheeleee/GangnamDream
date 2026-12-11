@@ -3,6 +3,11 @@ extends RefCounted
 const FLOW := preload("res://systems/FullStoryFlow.gd")
 const THREE_YEAR := "story_three_year"
 const DAEUN_EVENING := "arc_daeun_05_together"
+const FAMILY_TABLE := "arc_daeun_hometown_2"
+const FAMILY_TABLE_PASSED := "arc_daeun_hometown_2_father_passed"
+const FAMILY_DAUGHTER := "arc_daeun_hometown_table_daughter"
+const WEDDING_NIGHT := "arc_daeun_wedding_night"
+const FOOD_MEMORIES := [FAMILY_TABLE, FAMILY_TABLE_PASSED, FAMILY_DAUGHTER, WEDDING_NIGHT]
 const FREE_VISIT := "year_three_free_visit"
 const WORDS := preload("res://locale/year_three_choices.json")
 const CAFE_CONVERSATION := [
@@ -26,6 +31,23 @@ static func holds_investment(portfolio: Dictionary) -> bool:
 
 static func evening_investment_line(description: String) -> String:
 	return _with_phrase(description, "daeun_evening_investment")
+
+
+static func food_visit_home() -> String:
+	var visit: Dictionary = GameState.story_facts.get("scenes", {}).get(DAEUN_EVENING, {})
+	var home: Variant = visit.get("food_visit_home")
+	return str(home) if home == "newlywed" or GameState.HOUSING_DATA.has(home) else ""
+
+
+static func family_table_memory(id: String, source: String, home: String) -> String:
+	var words: Dictionary = WORDS.data["daeun_home_memories"][LocaleManager.language]
+	var edit: Dictionary = words[id]
+	var replacement: String = edit.ending
+	# At the visit Daeun brought eggs, spinach and tofu. The omelet is on her mother's table.
+	if id != WEDDING_NIGHT and not home.is_empty():
+		var memory: Dictionary = words.visits if id == FAMILY_DAUGHTER else words.eggs
+		replacement += "\n" + str(memory["gosiwon" if home == "gosiwon" else "room"])
+	return source.replace(edit.clause, replacement)
 
 
 static func workday_text(source: String, employed: bool) -> String:

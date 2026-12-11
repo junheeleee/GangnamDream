@@ -5972,6 +5972,9 @@ func _resolved_story_description(event: Dictionary) -> String:
 		desc_raw = str(event["description_unorthodox"])
 	if event_id == YEAR_THREE.DAEUN_EVENING and _daeun_evening_investment and not _read_only_replay:
 		desc_raw = YEAR_THREE.evening_investment_line(desc_raw)
+	if event_id in YEAR_THREE.FOOD_MEMORIES:
+		var home := "" if _read_only_replay else YEAR_THREE.food_visit_home()
+		desc_raw = YEAR_THREE.family_table_memory(event_id, desc_raw, home)
 	var memory_map = event.get("description_memory_if_known", null)
 	if memory_map is Dictionary:
 		var ordinary_memory_added := false

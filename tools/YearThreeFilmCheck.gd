@@ -91,9 +91,20 @@ func _check_main_game_route() -> void:
 	game.free()
 
 
+func _check_food_memory_clauses() -> void:
+	const MEMORIES := preload("res://systems/YearThreeChoices.gd")
+	for id in MEMORIES.FOOD_MEMORIES:
+		var event: Dictionary = DataRegistry.find_event(id)
+		var source: String = event.get("description_if_known", {}).get("daeun_hometown_visited", "") if id == MEMORIES.WEDDING_NIGHT else event.get("description", "")
+		var clause: String = MEMORIES.WORDS.data.daeun_home_memories[LocaleManager.language][id].clause
+		if clause.is_empty() or source.count(clause) != 1:
+			_fail("%s: update %s food-memory clause to match the authored prose" % [LocaleManager.language, id])
+
+
 func _check_localized() -> void:
 	LocaleManager.language = "ko"
 	DataRegistry.reload()
+	_check_food_memory_clauses()
 	var korean := {}
 	for id in Y3.ALL_COSTS + [Y3.TRUTH_FATHER, Y3.TRUTH_NONE]:
 		var event: Dictionary = DataRegistry.find_event(id)
@@ -103,6 +114,7 @@ func _check_localized() -> void:
 	for lang in ["en", "ja", "zh-CN", "zh-TW"]:
 		LocaleManager.language = lang
 		DataRegistry.reload()
+		_check_food_memory_clauses()
 		for id in Y3.ALL_COSTS + [Y3.TRUTH_FATHER, Y3.TRUTH_NONE]:
 			var title := str(DataRegistry.find_event(id).get("title", ""))
 			if title.is_empty() or title == korean[id]:

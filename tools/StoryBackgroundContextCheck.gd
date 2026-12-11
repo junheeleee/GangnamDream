@@ -997,6 +997,14 @@ func _ready() -> void:
 			print("STORY_BACKGROUND_CONTEXT_CHECK_OK scope=daeun_store")
 		get_tree().quit(0 if daeun_ok else 1)
 		return
+	if OS.has_environment("GANGNAM_FAMILY_TABLE_CHECK"):
+		var ok := await _check_hometown_food()
+		await _remove_story()
+		await _stop_audio()
+		if ok:
+			print("FAMILY_TABLE_OK languages=5 histories=4 readers=4 restored_pages=80")
+		get_tree().quit(0 if ok else 1)
+		return
 	if OS.has_environment("GANGNAM_FAMILY_DISCLOSURE_CHECK"):
 		var ok := await _check_family_disclosure()
 		if ok:
@@ -17799,6 +17807,87 @@ func _w116_final_receipts(ids: Array, indices: Array, base: Array, closed: bool)
 		_fail("W116 changed choice/read receipt, branch outcome or W117 reservation: closed=%s events=%d reads=%s" % [
 			closed, GameState.event_log.size() - int(base[5]), reads])
 	return valid
+
+func _check_hometown_food() -> bool:
+	const YEAR := preload("res://systems/YearThreeChoices.gd")
+	var homes := {"ko": "고시원", "en": "goshiwon", "ja": "コシウォン", "zh-CN": "考试院", "zh-TW": "考試院"}
+	# Resolve the meal at the earlier visit, then advance the fixture calendar.
+	var visits := {}
+	for home: String in ["gosiwon", "oneroom"]:
+		await _remove_story()
+		if not _prepare_full_owner_history(98, []):
+			return false
+		GameState.housing = home
+		if not await _open_full_fixture_event(YEAR.DAEUN_EVENING, [], true, false):
+			return false
+		for page in range((_story.get("_paragraphs") as Array).size()):
+			await _finish_page()
+			_story.call("_on_advance")
+			await _wait_stable()
+		if not await _reload_prechoice("choices", YEAR.DAEUN_EVENING):
+			return false
+		var index := 0 if home == "gosiwon" else 1
+		_story.call("_on_choice", index)
+		await _wait_stable()
+		await _finish_page()
+		if not await _reload_cut_result(index, 0, false):
+			return false
+		var recorded: Dictionary = GameState.story_facts.scenes[YEAR.DAEUN_EVENING]
+		if recorded.get("food_visit_home") != home or recorded.get("first_week") != 98 or recorded.get("choice") != index:
+			_fail("the food visit lost its housing or choice on restore")
+			return false
+		visits[home] = recorded.duplicate(true)
+	visits["legacy"] = visits.gosiwon.duplicate(true)
+	visits.legacy.erase("food_visit_home")
+	for lang: String in homes:
+		LocaleManager.set_language(lang)
+		for history: String in ["unseen", "legacy", "gosiwon", "oneroom"]:
+			for id: String in YEAR.FOOD_MEMORIES:
+				_context = "%s/%s/%s" % [lang, history, id]
+				await _remove_story()
+				if not _prepare_full_owner_history(200 if id == YEAR.WEDDING_NIGHT else 180, []):
+					return false
+				if visits.has(history):
+					GameState.story_facts.scenes[YEAR.DAEUN_EVENING] = visits[history].duplicate(true)
+				GameState.housing = "oneroom" if history == "gosiwon" else "gosiwon"
+				GameState.flags["father_passed"] = id == YEAR.FAMILY_TABLE_PASSED
+				GameState.flags["daeun_hometown_visited"] = id == YEAR.WEDDING_NIGHT
+				if not await _open_full_fixture_event(id, [], true, false):
+					return false
+				var words: Dictionary = YEAR.WORDS.data.daeun_home_memories[lang]
+				var event: Dictionary = _story.get("_current")
+				var authored: String = event.description_if_known.daeun_hometown_visited if id == YEAR.WEDDING_NIGHT else event.description
+				var paragraphs := authored.split("\n\n")
+				var target := -1
+				for i in range(paragraphs.size()):
+					if paragraphs[i].contains(words[id].clause):
+						target = i
+						break
+				if target < 0:
+					_fail("localization anchor missing")
+					return false
+				for page in range((_story.get("_paragraphs") as Array).size()):
+					await _finish_page()
+					if int(_story.call("_story_source_paragraph_index", page)) == target:
+						break
+					_story.call("_on_advance")
+					await _wait_stable()
+				for reload in [false, true]:
+					if reload and not await _reload_prechoice("prose", id):
+						return false
+					var shown := (_story.get("_body_lbl") as RichTextLabel).get_parsed_text()
+					var location_known := history in ["gosiwon", "oneroom"] and id != YEAR.WEDDING_NIGHT
+					var replacement: String = words[id].ending
+					if location_known:
+						var cue: Dictionary = words.visits if id == YEAR.FAMILY_DAUGHTER else words.eggs
+						replacement += "\n" + str(cue["gosiwon" if history == "gosiwon" else "room"])
+					var expected: String = _story.call("_fmt", paragraphs[target].replace(words[id].clause, replacement))
+					if shown != expected or shown.contains(homes[lang]) != (location_known and history == "gosiwon"):
+						_fail("family memory expected %s; saw %s" % [expected, shown])
+						return false
+					if reload:
+						print("FAMILY_TABLE_PAGE ", JSON.stringify({"case": _context, "text": shown}))
+	return _failures == 0
 
 func _check_family_disclosure() -> bool:
 	var kin := {"ko": ["아버지", "어머니"], "en": ["father", "mother"], "ja": ["父", "母"],

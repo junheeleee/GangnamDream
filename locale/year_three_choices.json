@@ -168,5 +168,137 @@
     "zh-TW": {
       "買菜、運動": "上班、運動"
     }
+  },
+  "daeun_home_memories": {
+    "ko": {
+      "arc_daeun_hometown_2": {
+        "clause": "\n{name}은 그 모양을 알았다. 다은이 반찬통에 담아 오던, 바로 그 계란말이였다.",
+        "ending": ""
+      },
+      "arc_daeun_hometown_2_father_passed": {
+        "clause": " 다은이 고시원으로 담아 오던, 바로 그 계란말이였다.",
+        "ending": ""
+      },
+      "arc_daeun_hometown_table_daughter": {
+        "clause": ", 다시 {name}의 방으로.",
+        "ending": "."
+      },
+      "arc_daeun_wedding_night": {
+        "clause": " 딸이 고시원까지 반찬통에 담아 오던 바로 그 맛.",
+        "ending": ""
+      },
+      "eggs": {
+        "gosiwon": "다은이 고시원에 들를 때 손에 들고 오던 달걀이 떠올랐다.",
+        "room": "다은이 방에 들를 때 손에 들고 오던 달걀이 떠올랐다."
+      },
+      "visits": {
+        "gosiwon": "다은도 고시원에 올 때면 빈손으로 오는 법이 없었다.",
+        "room": "다은도 그의 방에 올 때면 빈손으로 오는 법이 없었다."
+      }
+    },
+    "en": {
+      "arc_daeun_hometown_2": {
+        "clause": "\n{name} knew that shape. It was the very same rolled omelet Daeun used to bring over in a side-dish container.",
+        "ending": ""
+      },
+      "arc_daeun_hometown_2_father_passed": {
+        "clause": " — the very same one Daeun used to bring to his goshiwon.",
+        "ending": "."
+      },
+      "arc_daeun_hometown_table_daughter": {
+        "clause": ", then daughter to {name}'s room.",
+        "ending": "."
+      },
+      "arc_daeun_wedding_night": {
+        "clause": ", those hands rolling a thick gyeran-mari, and her daughter carrying that same taste back to a goshiwon in a side-dish container.",
+        "ending": " and the thick slices of rolled omelet on the table."
+      },
+      "eggs": {
+        "gosiwon": "He remembered the eggs Daeun used to bring to his goshiwon.",
+        "room": "He remembered the eggs Daeun used to bring to his room."
+      },
+      "visits": {
+        "gosiwon": "Daeun never showed up at his goshiwon empty-handed, either.",
+        "room": "Daeun never showed up at his place empty-handed, either."
+      }
+    },
+    "ja": {
+      "arc_daeun_hometown_2": {
+        "clause": "\n{name}はその形を知っていた。ダウンがおかず入れに詰めて持ってきた、まさにあの卵焼きだった。",
+        "ending": ""
+      },
+      "arc_daeun_hometown_2_father_passed": {
+        "clause": "ダウンがコシウォンへ詰めて持ってきた、まさにあの卵焼きだった。",
+        "ending": ""
+      },
+      "arc_daeun_hometown_table_daughter": {
+        "clause": "、そして{name}の部屋へ。",
+        "ending": "。"
+      },
+      "arc_daeun_wedding_night": {
+        "clause": "娘がコシウォンまでおかず入れに詰めて持ってきた、まさにあの味。",
+        "ending": ""
+      },
+      "eggs": {
+        "gosiwon": "ダウンがコシウォンに寄るたびに持ってきた卵を思い出した。",
+        "room": "ダウンが部屋に寄るたびに持ってきた卵を思い出した。"
+      },
+      "visits": {
+        "gosiwon": "ダウンも、コシウォンに来るときはいつも何か手に提げていた。",
+        "room": "ダウンも、彼の部屋に来るときはいつも何か手に提げていた。"
+      }
+    },
+    "zh-CN": {
+      "arc_daeun_hometown_2": {
+        "clause": "\n{name}认得那个样子。就是 Daeun 装在饭盒里带来的鸡蛋卷。",
+        "ending": ""
+      },
+      "arc_daeun_hometown_2_father_passed": {
+        "clause": "就是 Daeun 装好，带到考试院来的鸡蛋卷。",
+        "ending": ""
+      },
+      "arc_daeun_hometown_table_daughter": {
+        "clause": "，又到了{name}的屋里。",
+        "ending": "。"
+      },
+      "arc_daeun_wedding_night": {
+        "clause": "正是女儿装进饭盒，一路带到考试院的那个味道。",
+        "ending": ""
+      },
+      "eggs": {
+        "gosiwon": "他想起 Daeun 来考试院看他时手里拿的那几颗鸡蛋。",
+        "room": "他想起 Daeun 来他住处时手里拿的那几颗鸡蛋。"
+      },
+      "visits": {
+        "gosiwon": "Daeun 来考试院找他时，手里也总提着点什么。",
+        "room": "Daeun 来他住处时，手里也总提着点什么。"
+      }
+    },
+    "zh-TW": {
+      "arc_daeun_hometown_2": {
+        "clause": "\n{name}認得那個形狀。正是 Daeun 用保鮮盒裝著帶來的煎蛋捲。",
+        "ending": ""
+      },
+      "arc_daeun_hometown_2_father_passed": {
+        "clause": "正是 Daeun 裝著帶到考試院的煎蛋捲。",
+        "ending": ""
+      },
+      "arc_daeun_hometown_table_daughter": {
+        "clause": "，再到{name}的屋裡。",
+        "ending": "。"
+      },
+      "arc_daeun_wedding_night": {
+        "clause": "正是女兒用保鮮盒裝著，帶到考試院的味道。",
+        "ending": ""
+      },
+      "eggs": {
+        "gosiwon": "他想起 Daeun 來考試院看他時手裡拿的那幾顆雞蛋。",
+        "room": "他想起 Daeun 來他住處時手裡拿的那幾顆雞蛋。"
+      },
+      "visits": {
+        "gosiwon": "Daeun 來考試院找他時，手上也總拎著點什麼。",
+        "room": "Daeun 來他住處時，手上也總拎著點什麼。"
+      }
+    }
   }
 }
