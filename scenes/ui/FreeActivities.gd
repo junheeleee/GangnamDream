@@ -69,6 +69,8 @@ static func has_available_venue() -> bool:
 
 
 func _can_visit(key: String) -> bool:
+	if local_only:
+		return false
 	return key == "trading" if market_only else venue_available(key)
 
 

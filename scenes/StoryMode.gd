@@ -1379,6 +1379,8 @@ func _build_dialogue_log_button() -> void:
 
 func _appointment_in_progress() -> bool:
 	var id := str(_current.get("id", ""))
+	if _at_departure_gate():
+		return true
 	if id == YEAR_FIVE.APPLY:
 		return not _left_filing_counter()
 	if YEAR_FOUR.held_at_scene(id, _pending_after_result, _pending_result_choice_index, _story_source_paragraph_index(_para_index)):
@@ -1406,7 +1408,7 @@ func _available_outing() -> String:
 		return ""
 	var free_evening: bool = str(_current.get("background", "")) in YEAR_ONE_CONTINUITY.FREE_EVENING_BACKGROUNDS or _current.get("id") in YEAR_ONE_CONTINUITY.FREE_EVENING_EVENTS
 	var finished := _pending_after_result and not _paragraphs.is_empty() and _para_index >= _paragraphs.size() - 1
-	var local := LATER_OUTINGS.available(str(_current.get("id", "")), _showing_choices and not _pending_after_result, finished, _pending_result_choice_index, free_evening)
+	var local: String = LATER_OUTINGS.available(str(_current.get("id", "")), _showing_choices and not _pending_after_result, finished, _pending_result_choice_index, free_evening)
 	if not local.is_empty():
 		return local
 	if _appointment_in_progress():
@@ -1460,6 +1462,8 @@ func _save_free_visit() -> void:
 func _return_from_free_activities() -> void:
 	_activities = null
 	if _at_departure_gate():
+		_current_presentation = _initial_story_presentation(_current)
+		_show_portrait("jiyeon_normal")
 		_event_background_id = _opening_background_id()
 		_bg_img.texture = ImageRegistry.load_texture(ImageRegistry.get_background(_event_background_id))
 		if _showing_choices:
@@ -6032,6 +6036,8 @@ func _resolved_story_description(event: Dictionary) -> String:
 	if not _read_only_replay and FULL_STORY_FLOW.is_full_run():
 		desc_raw = DECISION_PHONE.scene_opening(event_id, desc_raw)
 		desc_raw = YEAR_FIVE.description(event_id, desc_raw)
+		if event_id == YEAR_FOUR.CONTRACT and LATER_OUTINGS.stage("copy") == 3:
+			desc_raw += "\n\n" + LATER_OUTINGS.line("copy_compare")
 		if event_id == YEAR_ONE_CONTINUITY.DOCK_CLUE_EVENT:
 			desc_raw += "\n\n" + YEAR_ONE_CONTINUITY.outing_line("dock_clue")
 		if event_id == YEAR_FIVE.FATHER_CALL and not EventManager.father_death_is_monotonic():
@@ -8060,6 +8066,8 @@ func _w133_listing_is_public(event: Dictionary) -> bool:
 	return choices.size() == 5 and GameState.choice_available(event, choices[3])
 
 func _initial_story_presentation(event: Dictionary) -> Dictionary:
+	if event.get("id") == "arc_y3_jiyeon_departure" and _at_departure_gate():
+		return {"channel": "in_person", "participants": ["player", "jiyeon"], "portrait_role": "present", "scene_location": "seoul_station_parents_concourse"}
 	var event_id := str(event.get("id", ""))
 	var presentation := DataRegistry.get_story_presentation(event_id)
 	if event_id != W133_LISTING or not _w133_listing_is_public(event):

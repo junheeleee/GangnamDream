@@ -3,8 +3,8 @@ extends RefCounted
 const FILM := preload("res://systems/YearOneFilm.gd")
 const Y5 := preload("res://systems/YearFiveFilm.gd")
 const WORDS := preload("res://locale/later_outings.json")
-const STATE := "later_outings"
-const REVIEW := ["arc_y4_three_promises", "arc_y4_three_promises_deal_only", "arc_y4_three_promises_jiyeon_and_deal"]
+const STATE := Y5.OUTING_STATE
+const REVIEW := ["arc_y4_three_promises", "arc_y4_three_promises_deal_only"]
 const STEPS := {
 	"coffee": ["ask_coffee", "read_coffee", "visit_coffee"],
 	"fees": ["ask_fees", "read_fees"],
@@ -41,7 +41,7 @@ static func available(id: String, choices: bool, finished: bool, idx: int, free_
 	elif week <= 144 and choices:
 		if id == "arc_jaehyuk_03_pitch":
 			return "pitch"
-		if id == "arc_y3_jiyeon_departure" and not FILM.read("arc_y3_jiyeon_departure_platform"):
+		if id == "arc_y3_jiyeon_departure" and not FILM.read(id):
 			return "ticket"
 	elif id == "arc_y4_body_witness" and week > 144 and week <= 192 and finished and idx == 0:
 		return "clinic"
@@ -93,6 +93,6 @@ static func result(id: String, idx: int, original: String) -> String:
 		return line("gate_text_" + str(idx))
 	if id == "arc_y2_sangchul_chosen_door" and idx == 0 and stage("fees") == 2:
 		return line("fee_answer") + "\n\n" + original
-	if id == "arc_y4_borrowed_name_self" and stage("copy") == 3:
-		return line("copy_compare") + "\n\n" + original
+	if id == "arc_jaehyuk_03_pitch" and idx == 2 and stage("pitch") == 2:
+		return original + "\n\n" + line("pitch_home")
 	return original

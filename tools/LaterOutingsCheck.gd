@@ -7,7 +7,7 @@ const CASES := [
 	["fees", 54, "arc_y2_sangchul_source_review", 0],
 	["coffee", 85, "arc_jiyeon_03_offer", 1],
 	["pitch", 105, "arc_jaehyuk_03_pitch", -1],
-	["ticket", 125, "arc_y3_jiyeon_departure", -1],
+	["ticket", 111, "arc_y3_jiyeon_departure", -1],
 	["copy", 153, "arc_y4_three_promises", 2],
 	["clinic", 164, "arc_y4_body_witness", 0],
 	["soup", 200, "hyunsu_year5_call", 0],
@@ -33,6 +33,10 @@ func _ready() -> void:
 			push_error("LATER_OUTINGS_CHECK_FAIL %s %s stage=%s" % [str(row), lang, str(GameState.flags.get(OUT.STATE, {}))])
 			get_tree().quit(1)
 			return
+	if not _missing_clues_stay_closed():
+		push_error("LATER_OUTINGS_CHECK_FAIL missing clue")
+		get_tree().quit(1)
+		return
 	print("LATER_OUTINGS_CHECK_OK ", lang)
 	await _graceful_shutdown(0)
 
@@ -95,6 +99,14 @@ func _close() -> void:
 func _capture(tag: String) -> void:
 	if DisplayServer.get_name() == "headless":
 		return
+	for frame in 240:
+		if is_instance_valid(story._activities):
+			await get_tree().create_timer(0.28).timeout
+			break
+		if not story._transitioning and not story._story_scene_transition_active and not story._typing and not is_instance_valid(story._time_card):
+			break
+		await get_tree().process_frame
+	await get_tree().create_timer(0.22).timeout
 	await RenderingServer.frame_post_draw
 	get_viewport().get_texture().get_image().save_png(directory.path_join(tag + ".png"))
 
@@ -172,6 +184,14 @@ func _case(row: Array) -> bool:
 		if OUT.stage(key) != old + 1 or menu.save_warning.visible:
 			return false
 		print("INPUT ", key, " ", step, " -> ", OUT.page(key))
+		if old == 0 and not OUT.next_step(key).is_empty():
+			await _close()
+			await _drop()
+			if not SaveManager.load_game(0) or OUT.stage(key) != old + 1:
+				return false
+			await _fixture(id)
+			if not await _resume_open(key):
+				return false
 	await _capture(key + "-after")
 	var end := OUT.stage(key)
 	DirAccess.copy_absolute(SaveManager.slot_path(0), directory.path_join(key + "-after.json"))
@@ -180,4 +200,122 @@ func _case(row: Array) -> bool:
 	if not SaveManager.load_game(0) or OUT.stage(key) != end or not is_equal_approx(cash, GameState.money):
 		return false
 	print("RELOAD ", key, " ", end, " cash=", cash)
+	for acted in [false, true]:
+		if not await _follow(row, acted):
+			print("FOLLOW FAILED ", key, " acted=", acted)
+			return false
+	return true
+
+func _resume_open(key: String) -> bool:
+	for frame in 200:
+		if story.can_manual_save_story() and story._available_outing() == key:
+			return await _open(key)
+		await get_tree().process_frame
+	return false
+
+func _pick(idx: int) -> bool:
+	for frame in 700:
+		if story._pending_after_result:
+			return story._pending_result_choice_index == idx
+		if is_instance_valid(story._interaction_beat):
+			await _drive_story_beat(story._interaction_beat)
+		elif story._showing_choices:
+			for button in _visible_choice_buttons(story):
+				if int(button.get_meta("choice_index")) == idx:
+					await _activate_button(button)
+					break
+		elif not story._transitioning and not story._story_scene_transition_active:
+			await _send_key(KEY_ENTER)
+		await get_tree().create_timer(0.025).timeout
+	return false
+
+func _follow(row: Array, acted: bool) -> bool:
+	var key := str(row[0])
+	var filename := key + ("-after.json" if acted else "-before.json")
+	var slot := 0 if acted else 1
+	if DirAccess.copy_absolute(directory.path_join(filename), SaveManager.slot_path(slot)) != OK or not SaveManager.load_game(slot):
+		return false
+	var id := str(row[2])
+	var suffix := "-acted" if acted else "-skipped"
+	if key in ["ticket", "pitch"]:
+		await _fixture(id)
+		var idx := 0 if key == "ticket" else 2
+		if not await _pick(idx):
+			return false
+		if key == "ticket" and (story._current_presentation.get("channel") == "in_person") != acted:
+			return false
+		var result_text := _runtime_story_pages(story)
+		var expected := OUT.line("gate_text_0" if key == "ticket" else "pitch_home")
+		print("FOLLOW ",key,suffix," ",result_text)
+		await _capture(key + suffix)
+		await _drop()
+		return result_text.contains(expected) == acted
+	if key == "clinic":
+		return (OUT.stage(key) == 1) == acted and GameState.flags.get("arc_y4_body_chose_care", false)
+	SaveManager.clear_loaded_resume_context()
+	if not FLOW.close_result(id, int(row[3]), GameState.is_expression_choice(DataRegistry.find_event(id).choices[int(row[3])])) or not FLOW.close_chain():
+		print("chain refused ", FLOW.snapshot().chain)
+		return false
+	var dates := {"coffee": 88, "fees": 78, "copy": 177, "soup": 209, "ward": 217}
+	var ids := {"coffee": "arc_34_two_years_in", "fees": "arc_y2_sangchul_chosen_door",
+		"copy": "arc_y4_borrowed_name_self", "soup": OUT.Y5.GUKBAP, "ward": OUT.Y5.TRAY}
+	while GameState.turn < dates[key]:
+		var previous := int(GameState.turn)
+		if not FLOW.apply_background_for_turn(previous):
+			return false
+		GameState.advance_calendar()
+		if not FLOW.complete_turn(previous):
+			return false
+	if key in ["soup", "ward"]:
+		var scheduled := OUT.Y5.scheduled(GameState.turn, false)
+		print("FOLLOW ",key,suffix," W",GameState.turn," event=",scheduled)
+		if not acted:
+			return scheduled != ids[key]
+		if scheduled != ids[key]:
+			return false
+	if not FLOW.begin_chain([ids[key]]):
+		return false
+	await _fixture(ids[key])
+	if key == "coffee":
+		if not await _pick(0):
+			return false
+		for frame in 400:
+			if story._para_index >= story._paragraphs.size() - 1 and not story._typing:
+				break
+			await _send_key(KEY_ENTER)
+			await get_tree().create_timer(0.035).timeout
+		if (story._available_outing() == "coffee") != acted:
+			return false
+		if acted:
+			if not await _resume_open(key):
+				return false
+			await _press(story._activities.outing_page.get_node("visit_coffee"))
+			if OUT.stage(key) != 3:
+				return false
+			print("FOLLOW coffee ", OUT.page(key))
+			await _capture("coffee-meeting")
+			await _close()
+	elif key == "fees":
+		if not await _pick(0) or _runtime_story_pages(story).contains(OUT.line("fee_answer")) != acted:
+			return false
+	elif key == "copy":
+		if _runtime_story_pages(story).contains(OUT.line("copy_compare")) != acted:
+			return false
+	await _capture(key + suffix)
+	await _drop()
+	print("FOLLOW ", key, suffix," W",GameState.turn," ",ids[key])
+	return true
+
+func _missing_clues_stay_closed() -> bool:
+	GameState.start_new_game()
+	for entry in [[54, "arc_y2_sangchul_source_review", 2], [85, "arc_jiyeon_03_offer", 0],
+			[153, "arc_y4_three_promises", 0], [164, "arc_y4_body_witness_hyunsu", 0],
+			[164, "arc_y4_body_witness", 1], [200, "hyunsu_year5_call", 0], [216, "arc_endgame_sixmonths", 0]]:
+		GameState.turn = entry[0]
+		if not OUT.available(entry[1], false, true, entry[2], true).is_empty():
+			return false
+	GameState.turn = 48
+	if not OUT.available("arc_y2_sangchul_source_review", false, true, 0, true).is_empty():
+		return false
+	print("ABSENT clues and first-year boundary: 8 closed")
 	return true

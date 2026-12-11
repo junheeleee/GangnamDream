@@ -6,6 +6,7 @@ const FILM := preload("res://systems/YearOneFilm.gd")
 const Y3 := preload("res://systems/YearThreeFilm.gd")
 const WORDS := preload("res://locale/year_five_choices.json")
 
+const OUTING_STATE := "later_outings"
 const GUKBAP := "arc_y5_gukbap_hyunsu"
 const TRAY := "arc_y5_hospital_tray_father"
 const PETITION := "arc_y5_sangchul_petition"
@@ -21,7 +22,7 @@ const FAR_FROM_GOAL_WON := 2_500_000_000.0
 
 
 static func scheduled(week: int, father_passed: bool) -> String:
-	if not far_from_goal() or FILM.week_has_choice(week):
+	if FILM.week_has_choice(week):
 		return ""
 	var flags: Dictionary = GameState.flags
 	if week in GUKBAP_WEEKS and not FILM.read(GUKBAP) and hyunsu_ready(flags) and booked("soup"):
@@ -31,7 +32,7 @@ static func scheduled(week: int, father_passed: bool) -> String:
 			and bool(flags.get("father_crisis_stabilized", false)) \
 			and not bool(flags.get("father_passed", false)) and booked("ward"):
 		return TRAY
-	if week in PETITION_WEEKS and not FILM.read(PETITION) and petition_ready(flags):
+	if week in PETITION_WEEKS and far_from_goal() and not FILM.read(PETITION) and petition_ready(flags):
 		return PETITION
 	return ""
 
@@ -43,7 +44,7 @@ const PETITION_COSTS := [Y3.COST_REPAID, Y3.COST_FORGIVEN, Y3.COST_LEVERAGED, Y3
 
 
 static func booked(key: String) -> bool:
-	return GameState.flags.get("later_outings", {}).get(key, {}).get("stage", 0) == 2
+	return GameState.flags.get(OUTING_STATE, {}).get(key, {}).get("stage", 0) == 2
 
 
 static func petition_ready(flags: Dictionary) -> bool:
