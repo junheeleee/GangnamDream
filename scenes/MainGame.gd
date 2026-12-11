@@ -13180,15 +13180,9 @@ func _weekly_commitment_settlement_label(record: Dictionary) -> String:
 					"price": GameState.format_money(price),
 				})
 			"sell":
-				return _tr(
-					"{asset} {ratio}% 매도 · 대금 {proceeds} · 손익 {profit}",
-					"{asset} SELL {ratio}% · proceeds {proceeds} · P/L {profit}"
-				).format({
-					"asset": asset_name,
-					"ratio": roundi(float(details.get("ratio", 0.0)) * 100.0),
-					"proceeds": GameState.format_money(float(details.get("proceeds", 0.0))),
-					"profit": _weekly_commitment_signed_money(float(details.get("profit", 0.0))),
-				})
+				var sold_share := "%s (%d%%)" % [asset_name, roundi(float(details.get("ratio", 0)) * 100)]
+				return FULL_STORY_FLOW.TRADING_SESSION.sale_heading(sold_share, details.get("proceeds", 0)) \
+					+ " · " + FULL_STORY_FLOW.TRADING_SESSION.sale_line(details)
 			"leverage_buy":
 				return _tr(
 					"{asset} 2배 매수 · 투입 현금 {amount} · 포지션 규모 {exposure}",
@@ -21407,7 +21401,7 @@ func _on_sell_asset(asset_id, ratio):
 	if not has_pending_owner:
 		_show_ap_action_commit(_tr("투자 매도", "Sell Asset"), "invest", "#d73a49", false, _action_thumb_texture("_ap_invest", "invest"))
 	_refresh_all()
-	_show_toast(_tr("매도 완료", "Sold"), Color("#ff4444"))
+	_show_toast(FULL_STORY_FLOW.TRADING_SESSION.sale_line(result), Color("#ff4444"))
 
 func _weekly_investment_mutation(
 		trade: String, asset_id: String, amount_or_ratio: float) -> Dictionary:
@@ -21444,8 +21438,8 @@ func _weekly_investment_mutation(
 				"ratio": float(result.get("ratio", amount_or_ratio)),
 				"price": float(result.get("price", 0.0)),
 				"quantity": float(result.get("quantity", 0.0)),
-				"proceeds": float(result.get("proceeds", 0.0)),
-				"profit": float(result.get("profit", 0.0)),
+				"proceeds": result.proceeds, "profit": result.profit,
+				"cost_won": result.cost_won, "cost_estimated": result.cost_estimated,
 			}
 		"leverage_buy":
 			result["details"] = {

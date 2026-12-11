@@ -1,5 +1,7 @@
 extends Node
 
+const TRADING_SESSION := preload("res://systems/TradingSession.gd")
+
 const FULL_STORY_FLOW := preload("res://systems/FullStoryFlow.gd")
 
 signal price_updated(asset_id: String, new_price: float, change_pct: float)
@@ -149,14 +151,7 @@ func buy_asset(asset_id, amount_krw, allow_below_min: bool = false, market_owner
 
 	var fee := buy_fee(cash_committed)
 	var quantity = max(0.0, cash_committed - fee) / current_price
-	if GameState.portfolio.has(asset_id):
-		var holding: Dictionary = GameState.portfolio[asset_id]
-		var total_quantity = float(holding.get("quantity", 0.0)) + quantity
-		var total_cost = float(holding.get("quantity", 0.0)) * float(holding.get("avg_price", current_price)) + quantity * current_price
-		holding["quantity"] = total_quantity
-		holding["avg_price"] = total_cost / max(total_quantity, 0.0001)
-	else:
-		GameState.portfolio[asset_id] = {"quantity": quantity, "avg_price": current_price}
+	_add_position(asset_id, quantity, current_price, cash_committed)
 	_record_full_story_market_purchase(market_owner_at_choice_start)
 	GameState.add_settled_cash(-cash_committed)
 	if randf() < 0.35:
@@ -175,43 +170,70 @@ func buy_asset(asset_id, amount_krw, allow_below_min: bool = false, market_owner
 		"net_invested": maxf(0.0, cash_committed - fee),
 	}
 
-func sell_asset(asset_id, sell_ratio):
+## Cash paid, including entry fees. Older saves only kept the average fill price.
+## Their pre-fee value is an estimate until the old position has been sold.
+static func position_cost(holding: Dictionary) -> int:
+	if holding.has("cost_won"):
+		return int(holding.cost_won)
+	return roundi(float(holding.get("quantity", 0)) * float(holding.get("avg_price", 0)))
+
+
+func _add_position(asset_id: String, units: float, price: float, paid: float) -> void:
+	var holding: Dictionary = GameState.portfolio.get(asset_id, {})
+	var previous_units := float(holding.get("quantity", 0))
+	var previous_gross := previous_units * float(holding.get("avg_price", price))
+	var estimated := previous_units > 0 and not holding.has("cost_won")
+	holding["cost_won"] = position_cost(holding) + roundi(paid)
+	if estimated:
+		holding["cost_estimated"] = true
+	holding["quantity"] = previous_units + units
+	holding["avg_price"] = (previous_gross + units * price) / (previous_units + units)
+	GameState.portfolio[asset_id] = holding
+
+
+func sale_quote(asset_id: String, sell_ratio: float) -> Dictionary:
 	if not GameState.portfolio.has(asset_id):
 		return {"success": false, "message": LocaleManager.ui("보유하지 않은 자산입니다.", "You do not own this asset.")}
-	var resolved_ratio := clampf(float(sell_ratio), 0.0, 1.0)
-	if resolved_ratio <= 0.0:
-		return {"success": false, "message": LocaleManager.ui("매도할 수 없습니다", "Cannot sell")}
-	var asset = DataRegistry.get_asset(asset_id)
 	var holding: Dictionary = GameState.portfolio[asset_id]
-	var current_price = float(GameState.market_prices.get(asset_id, holding.get("avg_price", 10_000.0)))
-	if current_price <= 0.0:
-		current_price = float(holding.get("avg_price", 10_000.0))
-	var sell_quantity = float(holding.get("quantity", 0.0)) * resolved_ratio
-	if sell_quantity <= 0.0:
-		return {"success": false, "message": LocaleManager.ui("매도할 수 없습니다", "Cannot sell")}
-	var gross = sell_quantity * current_price
+	var ratio := clampf(sell_ratio, 0.0, 1.0)
+	var average := float(holding.get("avg_price", 0))
+	var price := float(GameState.market_prices.get(asset_id, average))
+	if price <= 0.0:
+		price = average
+	var units := float(holding.get("quantity", 0)) * ratio
+	var gross := units * price
 	var proceeds := sale_proceeds(gross)
-	if proceeds < 1.0:
+	if units <= 0 or proceeds < 1:
 		return {"success": false, "message": LocaleManager.ui("매도할 수 없습니다", "Cannot sell")}
-	var cost = sell_quantity * float(holding.get("avg_price", current_price))
-	var profit = proceeds - cost
-	holding["quantity"] = float(holding.get("quantity", 0.0)) - sell_quantity
-	if float(holding["quantity"]) <= 0.0001:
-		GameState.portfolio.erase(asset_id)
-	GameState.add_settled_cash(proceeds)
-	GameState.add_log(LocaleManager.ui("%s 매도: %s / 손익 %s", "Sold %s: %s / P/L %s") % [asset.get("name", asset_id), GameState.format_money(proceeds), GameState.format_money(profit)], "trade")
-	trade_executed.emit(asset_id, "sell", sell_quantity, current_price)
-	portfolio_updated.emit()
+	# Assign whole won proportionally. A final sale takes the exact remainder.
+	var cost := roundi(position_cost(holding) * ratio)
 	return {
-		"success": true,
-		"message": LocaleManager.ui("매도 완료", "Sale complete"),
-		"quantity": sell_quantity,
-		"price": current_price,
-		"gross": gross,
-		"proceeds": proceeds,
-		"profit": profit,
-		"ratio": resolved_ratio,
+		"success": true, "message": LocaleManager.ui("매도 완료", "Sale complete"),
+		"quantity": units, "price": price, "gross": gross, "proceeds": proceeds,
+		"cost_won": cost, "cost_estimated": holding.get("cost_estimated", not holding.has("cost_won")),
+		"profit": roundi(proceeds) - cost, "ratio": ratio,
 	}
+
+
+func sell_asset(asset_id, sell_ratio):
+	var sale := sale_quote(asset_id, sell_ratio)
+	if not sale.success:
+		return sale
+	var holding: Dictionary = GameState.portfolio[asset_id]
+	if sale.ratio == 1.0:
+		GameState.portfolio.erase(asset_id)
+	else:
+		holding["cost_won"] = position_cost(holding) - int(sale.cost_won)
+		holding["cost_estimated"] = sale.cost_estimated
+		holding["quantity"] = float(holding.quantity) - float(sale.quantity)
+	GameState.add_settled_cash(sale.proceeds)
+	var asset: Dictionary = DataRegistry.get_asset(asset_id)
+	var heading := TRADING_SESSION.sale_heading(str(asset.get("name", asset_id)), sale.proceeds)
+	GameState.add_log(heading + " · " + TRADING_SESSION.sale_line(sale), "trade")
+	trade_executed.emit(asset_id, "sell", sale.quantity, sale.price)
+	portfolio_updated.emit()
+	return sale
+
 
 func _record_full_story_market_purchase(market_owner_at_choice_start: bool = false) -> void:
 	# Advice, background flags and a current holding cannot prove a purchase.
@@ -485,20 +507,9 @@ func buy_asset_leveraged(asset_id: String, amount_krw: float) -> Dictionary:
 	var fee = cash_committed * 0.015
 	# 2배 수량으로 매수 (레버리지 효과)
 	var quantity = (cash_committed * 2.0 - fee) / current_price
-	if GameState.portfolio.has(asset_id):
-		var holding: Dictionary = GameState.portfolio[asset_id]
-		var prev_q = float(holding.get("quantity", 0.0))
-		var prev_cost = prev_q * float(holding.get("avg_price", current_price))
-		var new_total_q = prev_q + quantity
-		holding["quantity"] = new_total_q
-		holding["avg_price"] = (prev_cost + quantity * current_price) / max(new_total_q, 0.0001)
-		holding["leveraged_amount"] = float(holding.get("leveraged_amount", 0.0)) + cash_committed
-	else:
-		GameState.portfolio[asset_id] = {
-			"quantity": quantity,
-			"avg_price": current_price,
-			"leveraged_amount": cash_committed,
-		}
+	_add_position(asset_id, quantity, current_price, cash_committed)
+	var holding: Dictionary = GameState.portfolio[asset_id]
+	holding["leveraged_amount"] = float(holding.get("leveraged_amount", 0.0)) + cash_committed
 	_record_full_story_market_purchase()
 	GameState.add_settled_cash(-cash_committed)
 	GameState.modify_stat("investment_skill", 1)

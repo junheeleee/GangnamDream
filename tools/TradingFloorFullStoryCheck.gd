@@ -25,6 +25,7 @@ func _ready() -> void:
 	_check_activity_source()
 	_check_paycheck_quote_access()
 	_check_unlocks()
+	_check_sale_cost_basis()
 	await _check_full_run_session()
 	await _check_pad_order_path()
 	await _check_bank_steps()
@@ -346,6 +347,47 @@ func _fresh(full_run: bool) -> Array:
 	return [inv, board]
 
 
+func _check_sale_cost_basis() -> void:
+	GameState.start_new_game()
+	GameState.mental = 100
+	GameState.money = 5342300
+	var market := INV.new()
+	var basis := 1335575
+	var symbol := "kospi_etf"
+	GameState.market_prices[symbol] = 40000
+	var buy: Dictionary = market.buy_asset(symbol, basis)
+	var partial: Dictionary = market.sell_asset(symbol, 0.25)
+	var duplicate: Dictionary = JSON.parse_string(JSON.stringify(GameState.serialize(), "", true, true))
+	GameState.load_from_dict(duplicate)
+	var old_basis := int(GameState.portfolio[symbol].cost_won)
+	_expect(partial.cost_won + old_basis == basis, "partial and disk-restored remaining basis disagree")
+	GameState.market_prices[symbol] = 42100
+	market.buy_asset(symbol, 222223)
+	var other: Dictionary = market.buy_asset("samsung", 200000)
+	var sale_preview := market.sale_quote(symbol, 1)
+	var final: Dictionary = market.sell_asset(symbol, 1)
+	_expect(buy.success and other.success and final == sale_preview and final.cost_won == old_basis + 222223
+		and partial.profit + final.profit == partial.proceeds + final.proceeds - basis - 222223
+		and GameState.portfolio.samsung.cost_won == 200000 and not GameState.portfolio.has(symbol),
+		"mixed prices and partial liquidation must conserve each asset's whole-won entry costs")
+	GameState.market_prices[symbol] = 40000
+	GameState.portfolio[symbol] = {"quantity": 2, "avg_price": 39000}
+	market.buy_asset(symbol, 200000)
+	var old: Dictionary = market.sell_asset(symbol, 1)
+	_expect(old.cost_estimated and old.cost_won == 278000, "legacy costs lost their estimate on a mixed buy")
+	market.buy_asset(symbol, basis)
+	var exact: Dictionary = market.sell_asset(symbol, 1)
+	_expect(exact.proceeds == 1324910 and exact.profit == -10665 and not exact.cost_estimated,
+		"unchanged-price purchase and sale must match the wallet")
+	var leveraged: Dictionary = market.buy_asset_leveraged(symbol, 100000)
+	var leveraged_sale: Dictionary = market.sell_asset(symbol, 1)
+	_expect(leveraged.success and leveraged_sale.cost_won == 100000
+		and leveraged_sale.profit == leveraged_sale.proceeds - 100000, "leveraged cost is actual money paid")
+	print("TRADING_COST_WITNESS %s" % JSON.stringify({"basis": basis, "partial": partial, "remaining":old_basis,
+		"final":final, "legacy":old, "round_trip":exact, "lev_sale":leveraged_sale}))
+	market.free()
+
+
 func _check_settled_fills(summary: Dictionary) -> void:
 	var book: Dictionary = summary["trade_book"]
 	_expect(FLOW.TRADING_SESSION.valid(book, 3), "a filled book did not have three valid orders")
@@ -360,7 +402,9 @@ func _check_settled_fills(summary: Dictionary) -> void:
 	_expect(FLOW.TRADING_SESSION.previous_selector(history, 40).is_empty(), "a visit recalled itself")
 	var restored: Dictionary = JSON.parse_string(JSON.stringify(history))
 	_expect(FLOW.TRADING_SESSION.previous_selector(restored, 41) == "last_board_loss", "saved orders lost their sign")
-	restored["40"]["trade_book"]["orders"][1]["profit"] = 12000
+	var gain: Dictionary = restored["40"]["trade_book"]["orders"][1]
+	gain["profit"] = 12000
+	gain["cost_won"] = gain.cash - gain.profit
 	_expect(FLOW.TRADING_SESSION.previous_selector(restored, 41) == "last_board_gain", "a sale gain disappeared")
 	restored["40"]["trade_book"]["orders"].remove_at(1)
 	_expect(FLOW.TRADING_SESSION.previous_selector(restored, 41).is_empty(), "a torn order book was trusted")

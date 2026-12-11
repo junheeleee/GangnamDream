@@ -82,5 +82,40 @@
     "ja": "売り注文を確定",
     "zh-CN": "确认卖出",
     "zh-TW": "確認賣出"
+  },
+  "trading.fill.realized": {
+    "ko": "비용 포함 실현손익  {profit} ({rate})",
+    "en": "Realized after fees  {profit} ({rate})",
+    "ja": "手数料込の実現損益  {profit} ({rate})",
+    "zh-CN": "含费已实现盈亏  {profit} ({rate})",
+    "zh-TW": "含費已實現損益  {profit} ({rate})"
+  },
+  "trading.fill.estimated": {
+    "ko": "추정 실현손익  {profit} ({rate}) · 과거 매수 비용 미상",
+    "en": "Est. realized P/L  {profit} ({rate}) · old entry costs unknown",
+    "ja": "推定実現損益  {profit} ({rate})・過去の買付費用は不明",
+    "zh-CN": "估算已实现盈亏  {profit} ({rate}) · 历史买入成本不详",
+    "zh-TW": "估算已實現損益  {profit} ({rate}) · 歷史買入成本不詳"
+  },
+  "trading.order.cost": {
+    "ko": "매도분 투입금 (매수 비용 포함)  {amount}",
+    "en": "Entry cost incl. fees  {amount}",
+    "ja": "売却分の取得費用（手数料込）  {amount}",
+    "zh-CN": "卖出份额的买入成本（含费）  {amount}",
+    "zh-TW": "賣出份額的買入成本（含費）  {amount}"
+  },
+  "trading.position.price": {
+    "ko": "평단 대비 시세 {rate}",
+    "en": "Price vs. avg fill {rate}",
+    "ja": "平均約定価格比 {rate}",
+    "zh-CN": "较平均成交价 {rate}",
+    "zh-TW": "較平均成交價 {rate}"
+  },
+  "trading.fill.sold": {
+    "ko": "{asset} 매도 체결 · 수령 {amount}",
+    "en": "Sold {asset} · Received {amount}",
+    "ja": "{asset}を売却・受取額 {amount}",
+    "zh-CN": "卖出{asset} · 实收 {amount}",
+    "zh-TW": "賣出{asset} · 實收 {amount}"
   }
 }

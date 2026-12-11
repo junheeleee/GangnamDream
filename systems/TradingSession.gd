@@ -1,5 +1,24 @@
 extends RefCounted
 ## Settled fills and closing positions for the next visit to the brokerage app.
+const COPY := preload("res://locale/trading_bank.json")
+
+
+static func sale_heading(asset_name: String, proceeds: float) -> String:
+	return str(COPY.data["trading.fill.sold"][LocaleManager.language]).format({
+		"asset": asset_name, "amount": LocaleManager.format_whole_won(roundi(proceeds))})
+
+
+## A legacy sale without a cash basis keeps its original profit as an estimate.
+static func sale_line(sale: Dictionary) -> String:
+	var profit := roundi(sale.profit)
+	var received := float(sale.get("proceeds", sale.get("cash", 0)))
+	var cost := int(sale.get("cost_won", roundi(received - float(sale.profit))))
+	var key := "trading.fill.estimated" if sale.get("cost_estimated", not sale.has("cost_won")) else "trading.fill.realized"
+	var rate := "%+.2f%%" % (100.0 * profit / cost) if cost > 0 else "—"
+	return str(COPY.data[key][LocaleManager.language]).format({
+		"profit": LocaleManager.format_whole_won(profit, true), "rate": rate})
+
+
 const BANK_STEP := 1_000_000
 const SELECTORS := ["last_board_gain", "last_board_loss", "last_board_concentrated"]
 
@@ -15,6 +34,9 @@ static func fill(asset_id: String, side: String, result: Dictionary) -> Dictiona
 		order["cash"] = result["proceeds"]
 		order["fee"] = float(result["gross"]) * 0.005
 		order["profit"] = result["profit"]
+		if result.has("cost_won"):
+			order["cost_won"] = result.cost_won
+			order["cost_estimated"] = result.cost_estimated
 	return order
 
 
@@ -77,6 +99,10 @@ static func valid(book: Variant, rounds: int) -> bool:
 			return false
 		var gross := float(row["quantity"]) * float(row["price"])
 		if row["side"] == "sell":
+			if row.has("cost_won") and (not _number(row.cost_won) or row.cost_won < 0 \
+					or floorf(row.cost_won) != float(row.cost_won) or not row.get("cost_estimated") is bool \
+					or row.cash - row.cost_won != row.get("profit")):
+				return false
 			if row["cash"] <= 0 or not _number(row.get("profit")) or row["profit"] > row["cash"] \
 					or roundf(gross - float(row["fee"])) != float(row["cash"]):
 				return false

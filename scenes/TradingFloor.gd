@@ -246,7 +246,7 @@ func _build_ui() -> void:
 	# 토스트
 	_toast = Label.new()
 	_toast.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-	_toast.offset_top = -40
+	_toast.offset_top = -60
 	_toast.offset_bottom = -10
 	_toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_font_for(_toast)
@@ -261,7 +261,7 @@ func _build_ui() -> void:
 	_toast.add_theme_stylebox_override("normal", notice)
 	_notice_timer = Timer.new()
 	_notice_timer.one_shot = true
-	_notice_timer.wait_time = 2.4
+	_notice_timer.wait_time = 3.4
 	_notice_timer.timeout.connect(_toast.hide)
 	add_child(_notice_timer)
 	_build_order_review()
@@ -319,11 +319,12 @@ func _order_quote(side: String, ratio: float) -> Dictionary:
 	var gross := float(spend)
 	var fee := 0.0
 	var repaid := 0
+	var sale: Dictionary = {}
 	if side == "sell":
-		var holding: Dictionary = GameState.portfolio.get(_selected, {})
-		gross = float(holding.get("quantity", 0.0)) * ratio * float(GameState.market_prices.get(_selected, 0.0))
-		cash_change = roundi(inv.sale_proceeds(gross))
-		fee = gross * 0.005
+		sale = inv.sale_quote(_selected, ratio)
+		gross = float(sale.get("gross", 0))
+		cash_change = roundi(sale.get("proceeds", 0))
+		fee = roundi(gross) - cash_change
 		if _selected == "gangnam_share":
 			repaid = mini(ceili(float(GameState.loans.get("mortgage", 0.0)) * ratio), maxi(0, roundi(GameState.money) + cash_change))
 			cash_change -= repaid
@@ -333,7 +334,7 @@ func _order_quote(side: String, ratio: float) -> Dictionary:
 			gross += loan
 		fee = inv.buy_fee(gross)
 	return {"asset": _selected, "side": side, "ratio": ratio, "gross": gross,
-		"fee": fee, "cash_change": cash_change, "loan": loan, "repaid": repaid, "balance": GameState.money}
+		"fee": fee, "cash_change": cash_change, "loan": loan, "repaid": repaid, "balance": GameState.money, "sale": sale}
 
 
 func _open_order(side: String, ratio: float) -> void:
@@ -347,6 +348,9 @@ func _open_order(side: String, ratio: float) -> void:
 		"next": _quote_price(GameState.money + order.cash_change)}
 	_review_title.text = _bank_copy("trading.order.sell" if selling else "trading.order.buy", "", values)
 	_review_amounts.text = _bank_copy("trading.order.sale" if selling else "trading.order.purchase", "", values)
+	if selling and order.sale.get("success", false):
+		_review_amounts.text += "\n" + _bank_copy("trading.order.cost", "", {"amount": _quote_price(order.sale.cost_won)})
+		_review_amounts.text += "\n" + FULL_STORY_FLOW.TRADING_SESSION.sale_line(order.sale)
 	if order.loan > 0 or order.repaid > 0:
 		_review_amounts.text += "\n" + _bank_copy("trading.order.loan" if order.loan > 0 else "trading.order.repay", "",
 			{"amount": _quote_price(maxi(order.loan, order.repaid))})
@@ -693,15 +697,11 @@ func _refresh() -> void:
 	var pl_str: String = ""
 	if qty > 0 and avg > 0:
 		var pl: float = (price - avg) / avg * 100.0
-		var pl_abs: float = (price - avg) * qty
-		var pl_col: String = "#00c896" if pl >= 0 else "#ff5252"
-		var pl_arrow: String = "▲" if pl >= 0 else "▼"
-		if roundi(pl * 10) == 0:
-			pl_str = "   [color=#c8a050]%s %s[/color]  [color=#94a0b4]0.0%%  %s[/color]" % [
-				_tr("보유", "Holdings"), GameState.format_money(hold_val), _signed_money(pl_abs)]
-		else:
-			pl_str = _tr("   [color=#c8a050]보유 %s[/color]  [color=%s]%s %+.1f%%  %s[/color]", "   [color=#c8a050]Holding %s[/color]  [color=%s]%s %+.1f%%  %s[/color]") % [
-				GameState.format_money(hold_val), pl_col, pl_arrow, pl, _signed_money(pl_abs)]
+		var rate := "%+.1f%%" % pl if roundi(pl * 10) != 0 else "0.0%"
+		var price_label := _bank_copy("trading.position.price", "", {"rate": rate})
+		pl_str = "   [color=#c8a050]%s %s[/color]   %s" % [
+			_tr("보유", "Holdings"), GameState.format_money(hold_val), price_label]
+
 	_chart_head.text = "[b]%s[/b]   [b]%s[/b]   %s%s" % [
 		_name_of(_selected), _quote_price(price), _quote_change(_selected), pl_str]
 
@@ -1140,12 +1140,9 @@ func _do_sell(ratio: float) -> void:
 		if _selected == "gangnam_share" and owed_home > 0.0:
 			GameState.repay("mortgage", ceilf(owed_home * clampf(ratio, 0.0, 1.0)))
 		_session_orders.append(FULL_STORY_FLOW.TRADING_SESSION.fill(_selected, "sell", sold))
-	var proceeds := float(sold["proceeds"])
-	var profit := float(sold["profit"])
-	var cost := proceeds - profit
-	var return_percent := 100.0 * profit / cost if cost > 0.0 else 0.0
-	_flash(_tr("매도 체결 · %s  %s (%+.1f%%)", "Sell filled · %s  %s (%+.1f%%)") % [
-		_name_of(_selected), _quote_price(proceeds), return_percent], "#97ddcb" if profit >= 0 else "#efada6")
+	var filled := FULL_STORY_FLOW.TRADING_SESSION.sale_heading(_name_of(_selected), sold.proceeds)
+	_flash(filled + "\n" + FULL_STORY_FLOW.TRADING_SESSION.sale_line(sold), "#97ddcb" if sold.profit >= 0 else "#efada6")
+
 	GameState.stats_changed.emit()
 	_refresh()
 
