@@ -383,5 +383,54 @@
     "ja": "内ポケットの嘆願書は判決の日までそのままだった。折り目だけが深くなった。",
     "zh-CN": "内袋里的求情书一直放到宣判那天。只有折痕越来越深。",
     "zh-TW": "內袋裡的陳情書一直放到宣判那天。只有摺痕越來越深。"
+  },
+  "dad_goal_open": {
+    "ko": "수첩 첫 장의 30억 밑에 오늘 자산을 적었다. 목표 옆 날짜 칸은 비워 뒀다.\n\n왜 강남이냐고 물었을 때 처음 떠올린 건 아버지 빚이었다.",
+    "en": "Under the three billion won on the first page, I wrote what I had today. I left the date beside the target blank.\n\nWhen someone asked why Gangnam, it was Dad’s debt that came to mind first.",
+    "ja": "手帳の最初のページ、30億ウォンの下に今日の資産を書いた。目標の横の日付は空けておいた。\n\nなぜ江南なのか。最初に思い浮かんだのは父の借金だった。",
+    "zh-CN": "我在本子第一页的三十亿韩元下面写上今天的资产。目标旁的日期留着没填。\n\n有人问为什么是江南，我最先想到的是父亲的债。",
+    "zh-TW": "我在本子第一頁的三十億韓元下面寫上今天的資產。目標旁的日期留著沒填。\n\n有人問為什麼是江南，我最先想到的是父親的債。"
+  },
+  "dad_goal_met": {
+    "ko": "수첩 첫 장, 30억 옆의 빈칸에 오늘 날짜를 적었다. 잉크가 마르길 기다렸다.\n\n처음 그 숫자를 쓸 때 떠올린 건 아버지 빚이었다.",
+    "en": "I dated the space beside the three-billion-won target on page one and waited for the ink to dry.\n\nWhen I first wrote that figure, I was thinking of Dad’s debt.",
+    "ja": "最初のページの30億ウォンの横に今日の日付を書き、インクが乾くのを待った。\n\nこの数字を書いたとき、頭にあったのは父の借金だった。",
+    "zh-CN": "我在第一页三十亿韩元旁写下今天的日期，等墨迹干透。\n\n当初写下这个数时，我心里想的是父亲的债。",
+    "zh-TW": "我在第一頁三十億韓元旁寫下今天的日期，等墨跡乾透。\n\n當初寫下這個數時，我心裡想的是父親的債。"
+  },
+  "dad_write": {
+    "ko": "아버지께 하고 싶던 말을 적는다",
+    "en": "Write what I wanted to tell Dad",
+    "ja": "父に伝えたかったことを書く",
+    "zh-CN": "写下想对父亲说的话",
+    "zh-TW": "寫下想對父親說的話"
+  },
+  "dad_tell": {
+    "ko": "아버지께 이 페이지를 어떻게 읽어 드릴까",
+    "en": "How would I read this page to Dad?",
+    "ja": "父にこのページをどう読もう",
+    "zh-CN": "怎么把这一页念给父亲听呢",
+    "zh-TW": "怎麼把這一頁唸給父親聽呢"
+  },
+  "dad_notebook": {
+    "ko": "“아버지, 그때 쓰던 수첩이에요.” 그 한 줄은 숫자 밑에 썼다. 종이를 뜯지 않고 수첩을 덮었다.",
+    "en": "“Dad, this is the notebook I had back then.” I wrote that below the figures and closed the book with the page still in it.",
+    "ja": "「父さん、あの時の手帳だよ」数字の下にそう書いた。ページを破らず、手帳を閉じた。",
+    "zh-CN": "“爸，这是我那时用的本子。”我把这句写在数字下方，没撕那页就合上了本子。",
+    "zh-TW": "「爸，這是我那時用的本子。」我把這句寫在數字下方，沒撕那頁就闔上了本子。"
+  },
+  "dad_phone": {
+    "ko": "전화기를 수첩 옆에 놓고 첫마디를 작게 연습했다. “아버지, 저 아직 그 수첩 써요.”",
+    "en": "I set the phone beside the notebook and tried the first words under my breath. “Dad, I still use that notebook.”",
+    "ja": "手帳の隣に電話を置いて、小声で最初のひと言を練習した。「父さん、まだあの手帳を使ってるよ」",
+    "zh-CN": "我把手机放在本子旁，轻声练了一遍开头：“爸，我还在用那个本子。”",
+    "zh-TW": "我把手機放在本子旁，輕聲練了一遍開頭：「爸，我還在用那個本子。」"
+  },
+  "dad_goal_past": {
+    "ko": "한 번은 수첩의 30억을 넘겼다. 오늘 자산을 적으니 다시 그 아래였다.\n\n왜 강남이냐고 물었을 때 처음 떠올린 건 아버지 빚이었다.",
+    "en": "I had passed the three billion won in my notebook once. Today’s figure went underneath it again.\n\nWhen someone asked why Gangnam, I first thought of Dad’s debt.",
+    "ja": "手帳の30億ウォンを一度は超えた。今日の資産を書けば、またその下だ。\n\nなぜ江南なのか。最初に浮かんだのは父の借金だった。",
+    "zh-CN": "我曾超过本子上写的三十亿韩元。今天记下资产，又在它之下了。\n\n有人问为什么是江南，我先想到的是父亲的债。",
+    "zh-TW": "我曾超過本子上寫的三十億韓元。今天記下資產，又在它之下了。\n\n有人問為什麼是江南，我先想到的是父親的債。"
   }
 }

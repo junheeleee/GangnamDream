@@ -74,6 +74,35 @@ static func settle_price_review() -> void:
 	context.erase("desk_decision")
 
 
+## Show the largest current holding by market value. Cash is not a holding.
+static func regular_opening() -> String:
+	var total := 0.0
+	var largest := 0.0
+	var asset := ""
+	var ids := GameState.portfolio.keys()
+	ids.sort()
+	for id: String in ids:
+		var quantity := float(GameState.portfolio[id].get("quantity", 0))
+		if quantity <= 0:
+			continue
+		var quote := float(GameState.market_prices.get(id, 0))
+		if quote <= 0:
+			return str(COPY.data["habit.wait"][LocaleManager.language])
+		var value := quantity * quote
+		total += value
+		if value > largest:
+			asset = id
+			largest = value
+	if asset.is_empty():
+		return str(COPY.data["habit.cash"][LocaleManager.language])
+	var held: Dictionary = GameState.portfolio[asset]
+	var cost := int(held.get("cost_won", roundi(float(held.quantity) * float(held.get("avg_price", 0)))))
+	return str(COPY.data["habit.holding"][LocaleManager.language]).format({
+		"asset": DataRegistry.get_asset(asset).get("name", asset),
+		"weight": roundi(100.0 * largest / total),
+		"profit": LocaleManager.format_whole_won(roundi(largest) - cost, true)})
+
+
 const BANK_STEP := 1_000_000
 const SELECTORS := ["last_board_gain", "last_board_loss", "last_board_concentrated"]
 

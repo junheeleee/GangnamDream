@@ -171,6 +171,46 @@ static func _eligible(activity: Dictionary, flags: Dictionary, has_portfolio: bo
 	return false
 
 
+## Read the saved choices, including durable receipts after the recent log rolls over.
+## A free visit made after declining in the same week starts a new sequence.
+static func race_history(flags: Dictionary, turn: int, event_log: Array) -> Dictionary:
+	var flow: Dictionary = flags.get("full_story_flow_preview", {})
+	var reads: Dictionary = flow.get("read_receipts", {})
+	var activities: Dictionary = flow.get("activity_receipts", {})
+	var visits_by_week: Dictionary = flags.get("free_gamble_visits", {}).get("weeks", {})
+	var choices := {}
+	for row: Dictionary in event_log:
+		if row.get("event_id") in ["habit_race_saturday", "habit_race_regular"]:
+			choices[int(row.turn)] = int(row.get("choice_index", -1))
+	var history := {"declines": 0, "last": ""}
+	for week in range(turn - 1, 0, -1):
+		var key := str(week)
+		var picked := int(choices.get(week, -1))
+		if picked == -1:
+			for read: Dictionary in reads.get(key, []):
+				if read.get("event_id") in ["habit_race_saturday", "habit_race_regular"]:
+					picked = int(read.get("choice_index", -1))
+		var free: Dictionary = visits_by_week.get(key, {}).get("racetrack", {})
+		if picked == 1 and (free.is_empty() or int(free.get("after_decline", -1)) == 0):
+			if history.last == "":
+				history.last = "passed"
+			history.declines += 1
+			if history.declines == 2:
+				break
+		if not free.is_empty():
+			if history.last == "":
+				history.last = "bet" if int(free.get("last_rounds", free.get("rounds", 0))) > 0 else "watch"
+			break
+		var venue: Dictionary = activities.get(key, {})
+		if venue.get("activity_id") == "racetrack" and venue.get("status") in ["closed", "cancelled"]:
+			if history.last == "":
+				history.last = "bet" if int(venue.get("rounds", 0)) > 0 else "watch"
+			break
+		if picked == 0:
+			break
+	return history
+
+
 ## Returns this free week's habit scene ("" for none) and records the offer.
 ## `event_exists` filters ids the data registry cannot resolve.
 static func take_scene(flags: Dictionary, turn: int, has_portfolio: bool, event_log: Array,
@@ -196,6 +236,8 @@ static func take_scene(flags: Dictionary, turn: int, has_portfolio: bool, event_
 			continue
 		var activity: Dictionary = raw
 		var activity_id := str(activity.get("id", ""))
+		if activity_id == "racetrack" and int(race_history(flags, turn, event_log).declines) >= 2:
+			continue
 		var last := -100
 		var gap := 0
 		var offer: Variant = offers.get(activity_id, null)

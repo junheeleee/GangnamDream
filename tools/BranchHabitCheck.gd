@@ -16,6 +16,7 @@ func _ready() -> void:
 	await get_tree().process_frame
 	_check_ledger_and_sources()
 	_check_entry_and_cadence()
+	_check_two_declines()
 	_check_habitual_variant()
 	_check_shuttle_revisit()
 	_check_return_openings()
@@ -153,6 +154,27 @@ func _check_entry_and_cadence() -> void:
 	_expect(HABIT.take_scene(flags, 36, false, skipped_log, _always) == "habit_race_saturday",
 		"the track did not call again after the quiet weeks")
 	_expect(HABIT.visits(flags, "racetrack") == 1, "a refusal was counted as a visit")
+
+
+func _check_two_declines() -> void:
+	var id := "habit_race_saturday"
+	var flags := {"racetrack_visited": true}
+	flags[FLOW.STATE_KEY] = {"read_receipts": {"54": [_log(id, 54, 1)], "59": [_log(id, 59, 1)]}}
+	var restored: Dictionary = JSON.parse_string(JSON.stringify(flags))
+	_expect(HABIT.take_scene(restored, 103, false, [], _always) == "", "old receipts lost two refusals")
+	var settlement := preload("res://systems/GambleSettlement.gd")
+	settlement.close_free_visit(restored, 103, "race", 1, 0, 0)
+	restored = JSON.parse_string(JSON.stringify(restored))
+	_expect(HABIT.take_scene(restored, 109, false, [], _always) == id, "voluntary spectator visit did not reopen invitations")
+	_expect(HABIT.race_history(restored, 109, []).last == "watch", "spectator got a betting memory")
+	settlement.close_free_visit(restored, 109, "race", 1, 1, -1000)
+	_expect(HABIT.race_history(restored, 110, []).last == "bet", "lost real ticket")
+	settlement.close_free_visit(restored, 109, "race", 2, 0, 0)
+	_expect(HABIT.race_history(restored, 110, []).last == "watch", "last visit borrowed the earlier bet")
+	restored[FLOW.STATE_KEY].read_receipts["109"] = [_log(id, 109, 1)]
+	_expect(int(HABIT.race_history(restored, 110, []).declines) == 1, "visit preceding refusal cleared it")
+	settlement.close_free_visit(restored, 109, "race", 3, 0, 0)
+	_expect(int(HABIT.race_history(restored, 110, []).declines) == 0, "return after refusal did not reset it")
 
 
 func _check_habitual_variant() -> void:

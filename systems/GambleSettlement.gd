@@ -88,6 +88,13 @@ static func close_free_visit(flags: Dictionary, week: int, venue: String, number
 	var venues: Dictionary = weeks.get(str(week), {})
 	var activity: String = FREE_VENUES[venue]
 	var row: Dictionary = venues.get(activity, {"closed": 0, "played": 0, "rounds": 0, "net": 0})
+	if activity == "racetrack":
+		row["last_rounds"] = rounds
+		var after_decline := false
+		for read: Dictionary in flags.get(FLOW.STATE_KEY, {}).get("read_receipts", {}).get(str(week), []):
+			if read.get("event_id") in ["habit_race_saturday", "habit_race_regular"] and int(read.get("choice_index", -1)) == 1:
+				after_decline = true
+		row["after_decline"] = int(after_decline)
 	row.closed = number
 	if rounds > 0:
 		row.played = int(row.played) + 1

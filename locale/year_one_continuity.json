@@ -432,5 +432,68 @@
     "ja": "敷金 %s · 毎月 %s 増",
     "zh-CN": "押金 %s · 每月多付 %s",
     "zh-TW": "押金 %s · 每月多付 %s"
+  },
+  "work_record": {
+    "ko": "출근 기록 맨 위에 찍힌 글자부터 눈에 들어왔다. {job}. 내 이름 옆에 오늘 날짜가 적혀 있었다.",
+    "en": "I saw the heading on my attendance sheet first. {job}. Beside my name was today’s date.",
+    "ja": "出勤簿の見出しが目に入った。{job}。自分の名前の横に今日の日付があった。",
+    "zh-CN": "我先看见了考勤表的抬头。{job}。名字旁边写着今天的日期。",
+    "zh-TW": "我先看見了出勤表的抬頭。{job}。名字旁邊寫著今天的日期。"
+  },
+  "work_papers": {
+    "ko": "맞은편 사람이 볼펜으로 종이 두 장을 벌려 놓았다. “이쪽은 하던 일을 더 하는 거예요. 이쪽은 조장 후보. 다음 사람 근무표까지 짜야 해요.”\n\n조장 쪽에는 승인 도장이 비어 있었다. 급여도 권한도 아직 빈칸이었다. “오늘은 어느 쪽을 검토할지만요.” 펜이 내 쪽으로 굴러왔다.",
+    "en": "A pen slid two sheets apart. “This one extends your current work. This one puts you up for team lead. You’d draw up the shifts too.”\n\nThe approval box on the second sheet was empty. So were pay and authority. “Today I just need to know which one you want to look at.” The pen rolled my way.",
+    "ja": "向かいの人がペンで紙を二枚に分けた。「こっちは今の仕事の延長。こっちは班長候補。シフトも組んでもらいます」\n\n班長の欄に承認印はない。賃金も権限も空欄だ。「今日は、どちらを検討するかだけで」ペンがこちらへ転がってきた。",
+    "zh-CN": "对面的人用笔把两张纸拨开。“这张是续做现在的活。这张是班组长候选，还得给别人排班。”\n\n第二张没盖批准章，工资和权限也空着。“今天只问你想先看哪张。”笔滚到我面前。",
+    "zh-TW": "對面的人用筆把兩張紙撥開。「這張是續做現在的活。這張是組長候選，還得替別人排班。」\n\n第二張沒蓋核准章，薪資和權限也空著。「今天只問你想先看哪張。」筆滾到我面前。"
+  },
+  "work_warehouse": {
+    "ko": "종이 사이로 창고 근무 확인서가 보였다. 토요일 아홉 시부터 열두 시까지, 상자 정리. 이름 칸에 내 이름이 있었다.",
+    "en": "Between the sheets was a warehouse shift record. Saturday, nine till noon, sorting boxes. My name was on it.",
+    "ja": "紙の間に倉庫の勤務記録があった。土曜の九時から正午まで、箱の整理。氏名欄には自分の名前があった。",
+    "zh-CN": "两张纸间夹着仓库的出勤记录。周六九点到中午，整理纸箱。姓名栏里是我的名字。",
+    "zh-TW": "兩張紙間夾著倉庫的出勤紀錄。週六九點到中午，整理紙箱。姓名欄裡是我的名字。"
+  },
+  "work_paper_0": {
+    "ko": "“몇 명을 맡아요? 급여는 언제 정해져요? 제가 결정할 수 있는 건요?” 답이 없는 칸마다 상대가 확인 날짜를 적고 서명했다. 나는 그 사본을 챙겼다.",
+    "en": "“How many people? When is the pay set? What can I sign off on?” For each open question they wrote a date and signed. I took the copy.",
+    "ja": "「何人ですか。給与はいつ決まりますか。僕に決められることは？」空欄ごとに確認日と署名が入った。控えを受け取った。",
+    "zh-CN": "“要管几个人？工资几时定？我能拍板什么？”对方在每个空栏填上确认日期并签名。我收下副本。",
+    "zh-TW": "「要管幾個人？薪資何時定？我能決定什麼？」對方在每個空欄填上確認日期並簽名。我收下副本。"
+  },
+  "work_paper_1": {
+    "ko": "연장안의 근무지와 기간을 읽고 검토 칸에 날짜를 적었다. 조장 쪽 서류가 걷혔다. 내 주머니엔 아직 서명하지 않은 연장안이 반으로 접혀 있었다.",
+    "en": "I read the place and term on the extension and dated the review box. The team lead sheet went away. In my pocket was the unsigned extension, folded in half.",
+    "ja": "延長案の勤務地と期間を読み、検討欄に日付を入れた。班長の書類は下げられた。ポケットには署名前の延長案を二つ折りにした。",
+    "zh-CN": "我读完续约的地点和期限，在考虑栏写上日期。组长那张被收走了。我把还没签字的续约书对折放进口袋。",
+    "zh-TW": "我讀完續約的地點和期限，在考慮欄寫上日期。組長那張被收走了。我把還沒簽名的續約書對摺放進口袋。"
+  },
+  "work_paper_2": {
+    "ko": "두 장을 돌려주고 경력증명서 발급 신청서에만 서명했다. 밖에서 접수증을 폈다. 오른쪽 귀퉁이에 발급 날짜가 찍혀 있었다.",
+    "en": "I handed both sheets back and signed only the request for proof of employment. Outside I unfolded the receipt. The issue date was stamped in the corner.",
+    "ja": "二枚とも返し、就業証明の申請書だけに署名した。外で控えを開くと、隅に発行日が押してあった。",
+    "zh-CN": "我退回两张纸，只在工作证明申请书上签了字。出门展开回执，角落盖着签发日期。",
+    "zh-TW": "我退回兩張紙，只在工作證明申請書上簽了名。出門展開收據，角落蓋著核發日期。"
+  },
+  "race_return_passed": {
+    "ko": "지난번엔 전광판만 보고 돌아왔다. 오늘 첫 경주가 아직 시작 전이다.",
+    "en": "Last time I left after a look at the board. Today’s first race hasn’t started yet.",
+    "ja": "この前は掲示板だけ見て帰った。今日はまだ第一レースの前だ。",
+    "zh-CN": "上回我只看了眼大屏就走了。今天的第一场还没开始。",
+    "zh-TW": "上回我只看了眼大螢幕就走了。今天的第一場還沒開始。"
+  },
+  "race_return_bet": {
+    "ko": "지난번엔 내 돈이 걸린 번호를 따라갔다. 오늘 출주표에서 같은 번호를 먼저 찾았다.",
+    "en": "Last time I followed the number I’d put money on. It was the first number I looked for on today’s card.",
+    "ja": "前回は自分が賭けた番号を目で追った。今日の出走表でもまずその番号を探した。",
+    "zh-CN": "上回我一直盯着自己下注的号码。今天拿到出马表，先找的也是它。",
+    "zh-TW": "上回我一直盯著自己下注的號碼。今天拿到出馬表，先找的也是它。"
+  },
+  "race_return_watch": {
+    "ko": "지난번엔 마권 없이 경주를 봤다. 오늘은 출주표 옆에 빈 구매표가 놓여 있다.",
+    "en": "Last time I watched without a ticket. Today a blank betting slip lies beside the race card.",
+    "ja": "前回は馬券を買わずに見た。今日は出走表の横に白い投票用紙がある。",
+    "zh-CN": "上回我没买马票，只看了比赛。今天出马表旁放着一张空白投注单。",
+    "zh-TW": "上回我沒買馬票，只看了比賽。今天出馬表旁放著一張空白投注單。"
   }
 }

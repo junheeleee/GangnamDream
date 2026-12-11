@@ -8,6 +8,7 @@ const TERMS := "arc_y5_three_in_room_decision_other_actor"
 const FILE := "arc_y5_room_consent_receipt_jiyeon"
 const APPLY := "arc_y5_name_on_line_jiyeon"
 const LAST_TABLE := "gamble_y5_last_table"
+const FATHER_ECHO := "callback_gangnam_reason_father_echo"
 const FATHER_CALL := "arc_pre_ending_father_call"
 const APPLY_RETURN_BACKGROUND := "office"
 const CONDITIONS := ["cap", "review", "copies"]
@@ -73,6 +74,8 @@ static func money(amount: int) -> String:
 
 static func quoted_choice(event: Dictionary, idx: int, original: String) -> String:
 	var id := str(event.get("id", ""))
+	if id == FATHER_ECHO and idx == 0:
+		return line("dad_write" if EventManager.father_death_is_monotonic() else "dad_tell")
 	if id == WEDDING and idx == 0:
 		var quote := wedding_quote(event.choices[idx])
 		if quote.gap == 0:
@@ -90,6 +93,10 @@ static func quoted_choice(event: Dictionary, idx: int, original: String) -> Stri
 
 
 static func description(id: String, original: String) -> String:
+	if id == FATHER_ECHO:
+		if GameState.get_total_asset_value() >= GameState.GANGNAM_TARGET:
+			return line("dad_goal_met")
+		return line("dad_goal_past" if GameState.peak_asset >= GameState.GANGNAM_TARGET else "dad_goal_open")
 	if id == "gamble_y5_last_table" and preload("res://systems/GambleSettlement.gd").casino_rounds(GameState.flags) >= 2:
 		return line("casino_return")
 	if id == WEDDING:
@@ -110,6 +117,8 @@ static func description(id: String, original: String) -> String:
 
 
 static func result(id: String, idx: int, original: String) -> String:
+	if id == FATHER_ECHO and idx == 0:
+		return line("dad_notebook" if EventManager.father_death_is_monotonic() else "dad_phone")
 	if idx == 0 and id in [WEDDING, OFFER]:
 		var paid: Dictionary = receipt(id, GameState.turn).get("year_five_payment", {})
 		if not paid.is_empty():

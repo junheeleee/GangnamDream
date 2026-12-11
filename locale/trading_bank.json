@@ -243,5 +243,26 @@
     "ja": "手数料  買付 {buy}・売却 0.5%",
     "zh-CN": "手续费  买入 {buy} · 卖出 0.5%",
     "zh-TW": "手續費  買入 {buy} · 賣出 0.5%"
+  },
+  "habit.holding": {
+    "ko": "보유 목록에서 {asset}에 손이 멎었다. 보유 종목 평가액의 {weight}%. 이 종목의 평가손익 {profit}.",
+    "en": "My finger stopped at {asset}. It made up {weight}% of my holdings by value. Unrealized P/L on it: {profit}.",
+    "ja": "保有一覧で{asset}に指が止まった。保有銘柄の評価額の{weight}%。この銘柄の評価損益は{profit}。",
+    "zh-CN": "手指停在{asset}上。占持仓市值的{weight}%。这笔持仓的浮动盈亏为{profit}。",
+    "zh-TW": "手指停在{asset}上。占持倉市值的{weight}%。這筆持倉的未實現損益為{profit}。"
+  },
+  "habit.cash": {
+    "ko": "보유 목록은 비어 있었다. 시세 탭은 그대로 열렸다.",
+    "en": "My holdings list was empty. I could still open the quotes tab.",
+    "ja": "保有一覧は空だった。相場のタブは開けた。",
+    "zh-CN": "持仓列表是空的。行情页照样能打开。",
+    "zh-TW": "持倉清單是空的。行情頁照樣能打開。"
+  },
+  "habit.wait": {
+    "ko": "시세가 아직 다 들어오지 않았다. 보유 목록을 열어 뒀다.",
+    "en": "Some quotes hadn’t come in. I left the holdings list open.",
+    "ja": "まだ届いていない相場がある。保有一覧を開いたままにした。",
+    "zh-CN": "行情还没报齐。我没关持仓列表。",
+    "zh-TW": "行情還沒報齊。我沒關持倉清單。"
   }
 }

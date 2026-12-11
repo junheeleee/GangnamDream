@@ -203,6 +203,15 @@ static func line(key: String) -> String:
 	var translations: Dictionary = LINES.data[key]
 	return translations.get(LocaleManager.language, translations.en)
 
+static func work_opening() -> String:
+	var text := line("work_papers")
+	if not GameState.current_job.is_empty():
+		text = line("work_record").format({"job": GameState.get_job_display_name()}) + "\n\n" + text
+	if int(FLOW.snapshot().get("routine_receipts", {}).get(str(SHIFT_WEEK), {}).get("warehouse_pay", 0)) > 0:
+		text += "\n\n" + line("work_warehouse")
+	return text
+
+
 static func passed(root: String) -> bool:
 	return GameState.flags.get("year_one_passed_invitations", {}).get(root, false)
 

@@ -4048,6 +4048,8 @@ func _decision_result(id: String, idx: int, source: String) -> String:
 			var old := YEAR_FIVE.receipt(id, GameState.turn)
 			if not old.is_empty() and not old.has("casino_door") and not str(old.get("result", "")).is_empty():
 				return YEAR_FIVE.line("old_casino_result_" + str(idx))
+		if id == "arc_y1_current_route_open_door" and idx in [0, 1, 2]:
+			source = YEAR_ONE_CONTINUITY.line("work_paper_" + str(idx))
 		source = YEAR_FIVE.result(id, idx, source)
 		if id == YEAR_FIVE.APPLY:
 			source += "\n\n" + YEAR_FIVE.line("filing_exit")
@@ -6068,6 +6070,10 @@ func _resolved_story_description(event: Dictionary) -> String:
 			desc_raw = desc_raw.replace("{assets}", YEAR_ONE_CONTINUITY.line("before_closing") % "{assets}")
 		desc_raw = DECISION_PHONE.scene_opening(event_id, desc_raw)
 		desc_raw = YEAR_FIVE.description(event_id, desc_raw)
+		if event_id == "arc_y1_current_route_open_door":
+			desc_raw = YEAR_ONE_CONTINUITY.work_opening()
+		if event_id == "habit_portfolio_regular":
+			desc_raw = preload("res://systems/TradingSession.gd").regular_opening()
 		if event_id == LATER_OUTINGS.Y5.GUKBAP and LATER_OUTINGS.Y5.booked("soup"):
 			var second := desc_raw.find("\n\n")
 			if second >= 0:
@@ -6089,6 +6095,10 @@ func _resolved_story_description(event: Dictionary) -> String:
 			desc_raw = YEAR_TWO.opening(event_id, desc_raw)
 		elif GameState.get_run_year_index() == 3:
 			desc_raw = YEAR_THREE.opening(event_id, desc_raw)
+		if event_id in ["habit_race_saturday", "habit_race_regular"]:
+			var history := preload("res://systems/BranchHabit.gd").race_history(GameState.flags, GameState.turn, GameState.event_log)
+			if history.last != "":
+				desc_raw = YEAR_ONE_CONTINUITY.line("race_return_" + str(history.last))
 	var desc := _fmt(_full_story_meeting_description(event_id, desc_raw))
 	# The schema does not store a current-run action echo. Gallery roots are
 	# authored without one, so a later run must not invent a new preface.
