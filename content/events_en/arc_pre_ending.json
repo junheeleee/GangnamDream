@@ -989,12 +989,21 @@
   },
   {
     "id": "arc_y5_startup_contract_execution_c3",
-    "title": "The Alert Before the Transfer",
-    "description": "In the acquirer's closing room, the lead was about to transfer 3.2 billion won for {name}'s 20% stake. The lead calmly explained the one transition meeting after the deal and the line that would be hard to cross back over that day. Then Sujin's service alert sounded on both founders' phones.\n\nThe cofounder checked the screen and stood. “I'm going to the customer. Your twenty percent is yours to decide.” The lead did not stop them, only said leaving would close that day's transfer window. If {name} stayed, the money would move while his last independent response and founder's path went out the door. If he left, he would keep his stake, but no one promised the same chance again. {name}'s chair remained between the closing door and lit alert.",
+    "title": "The Alarm Before the Transfer",
+    "description": "Four on Monday afternoon, the acquirer's meeting room. The head of the acquisition squared the final papers on the table: {name}'s 20% stake for 3.2 billion won. Sign, he said, and the transfer would clear today, and the one transition meeting after the deal would go on the calendar.\n\nThe co-founder had already signed his own papers and set down his pen. Then a service alarm went off on {name}'s phone. The account of the client who had sent their first email was throwing connection errors, one after another. A message appeared in the team chat: \"Looking at it now.\"\n\nThe head of the acquisition didn't press. He only said again that past five o'clock, the transfer would move to next quarter.",
     "choices": [
-      {"text": "Stay in the room and finish the sale.", "result_text": "The alert sounded once more after the cofounder left. {name} turned his phone facedown and answered the acquisition lead's final question. A bank alert appeared a moment later, and the access he had used as a founder ended. The lead gave the time of the one transition meeting after the acquisition but promised no success.\n\nBeyond the glass door, the cofounder's chair was empty. {name} had sold his stake and crossed a line he could not retrace. His last response as an independent founder, and the road on which the two of them might have left together as independent founders, closed as the price of remaining in the room."},
-      {"text": "Leave the room and go to the cofounder and Sujin.", "result_text": "When {name} stood, the acquisition lead took a hand from the confirmation button. “Today's window closes here. I can't promise the same terms again.” There was no anger in the voice. The lead simply closed the screen.\n\n{name} took the stairs before the elevator arrived. His stake remained his, but the money available that day and the road beyond the acquisition were gone. When he reached the cofounder and Sujin, the alert was still active. No one asked first about the money he had left behind."}
-    ]
+      {
+        "text": "Sign, and leave the alarm to the team",
+        "result_text": "{name} wrote his name on the signature line. As he set the pen down, the alarm sounded once more. He sent only \"Please handle it\" to the team chat.\n\nAt 5:02, a bank alert came up. 3,200,000,000 won. The head of the acquisition stood and offered his hand. Leaving the room, {name} opened the team chat again and found a message saying the error was fixed. It had been posted seven minutes after he signed."
+      },
+      {
+        "text": "Close the papers and go to the office where the team is",
+        "result_text": "{name} laid the pen sideways across the papers and stood. The head of the acquisition didn't stop him. \"We'll close today's schedule here. I can't promise the same terms again.\"\n\nHe took the stairs instead of the elevator and caught a taxi. By the time he reached the office, the team had about half the error pinned down. No one asked why he had come. Someone rolled an empty chair over to his spot."
+      }
+    ],
+    "description_if_known": {
+      "startup_going_solo": "Four on Monday afternoon, and {name} sat alone in the acquirer's meeting room. The papers for the co-founder who had left the company had been handled separately the day before, he was told. The head of the acquisition squared the final papers on the table: {name}'s 20% stake for 3.2 billion won. Sign, he said, and the transfer would clear today, and the one transition meeting after the deal would go on the calendar.\n\nThen a service alarm went off on {name}'s phone. The account of the client who had sent their first email was throwing connection errors, one after another. A message appeared in the team chat: \"Looking at it now.\"\n\nThe head of the acquisition didn't press. He only said again that past five o'clock, the transfer would move to next quarter."
+    }
   },
   {
     "id": "arc_y5_startup_c3_copy_delivered_cofounder",
@@ -1006,12 +1015,21 @@
   },
   {
     "id": "arc_final_countdown_startup_executed",
-    "title": "Three Doors Closing in One Night",
-    "description": "Seven days before his thirty-eighth birthday, Seoul's night doubled in the old startup office windows. A notebook lay open: “Age thirty-three. Cash: 500,000. won” Three doors would close that evening. The team held {name}'s place at its last independent dinner. The cofounder would spend the current customer's night with Sujin, leaving a chair by the blocked screen. The acquirer reserved him a seat at a one-off transition dinner.\n\nAll began together. The team wanted a shared meal, not a speech. Sujin wanted to see a face before Monday's operation. The acquisition lead said the transition talk would start without {name}. Choosing one place put his absence in the other two. Five years had taught {name} money could not lengthen time. Only three directions remained.",
+    "title": "Three Seats at Seven",
+    "description": "Seven days until he turned thirty-eight. A week had passed since he sold his stake. On the window desk of the old office lay a worn notebook, open to the first page: \"33, money on hand: 500,000 won.\"\n\nAt seven that same evening, three places were waiting for him. The team had saved seats at a neighborhood restaurant for their last dinner as an independent company. The acquirer had set his name card at the first dinner after the transition meeting. And at the top of his inbox was a short note from the customer who had sent their very first email: \"I heard the company name is changing. I can keep opening that table, right?\"\n\nThe clock was already past 6:40.",
     "choices": [
-      {"text": "Stay for the team's last dinner as an independent company.", "result_text": "{name} turned off the old office lights with the team and went to the small restaurant. The cofounder's chair was empty, and the place Sujin had held beside the blocked screen never received him. The team told stories about meals they had missed across five years, and {name} heard laughter available only at that table.\n\nAt the same time, the acquirer's transition dinner began with other people's voices. The cofounder and Sujin faced Monday's customer operation without him. Neither empty place filled when the meal ended. {name} gained the team's last dinner. The other two doors did not reopen that night."},
-      {"text": "Go to the customer's night where the cofounder and Sujin are waiting.", "result_text": "{name} went to Sujin's workplace and sat beside the cofounder before Monday's service check. The three shared cold coffee in silence before they opened the blocked screen. When Sujin called both founders' names, both answered her that night.\n\nAt the team's restaurant, {name}'s and the cofounder's chairs remained empty side by side. The acquirer's transition dinner also began without him. A late team photo showed two untouched plates. In exchange for the customer's night, he lost the last independent dinner and the buyer's transition table. Neither promised another chance."},
-      {"text": "Take the seat at the acquirer's transition dinner.", "result_text": "{name} passed through a glass door in the opposite direction from the old office and took the reserved chair. The acquisition lead began the one-off transition discussion. No one congratulated his choice or promised the company would thrive after the acquisition. The people at this table did not know the two places he had just left empty.\n\n{name}'s phone showed a photo from the team's last dinner, then a short missed call from Sujin. The photo held {name}'s empty plate; the customer's workplace held the unused chair. While he took the buyer's transition seat, the independent company's last night and the current customer's time closed without him."}
+      {
+        "text": "Go to the team's last dinner",
+        "result_text": "{name} opened the door of the neighborhood restaurant. Instead of the menu, the team was trading stories about everyone's first day. When he sat down someone said, \"The CEO's here,\" then stopped, unsure whether that was still true, and everyone laughed.\n\nThe acquirer's dinner began without him, and the customer's email went unanswered that night. On the way out, the youngest on the team grabbed the bill first. {name} didn't stop him."
+      },
+      {
+        "text": "Go to the acquirer's first dinner",
+        "result_text": "{name} sat in the chair with his name card. The head of the acquisition walked through next quarter's schedule, and no one at the table knew about the other seats he had left empty that night.\n\nPartway through the meal, a photo from the team popped up on his phone. At the end of the restaurant's long table, one set of spoon and chopsticks lay neatly in place. The customer's email didn't get a reply until ten the next morning."
+      },
+      {
+        "text": "Stay at the office and answer the first customer's email",
+        "result_text": "{name} turned on a single light in the office and wrote back. Yes, the table would keep opening; what would change was the company name and the invoice format. On the last line he wrote the date their first email had arrived.\n\nWhen he hit send it was 7:30. Too late now for the team's restaurant, and for the acquirer's dinner. On his phone, missed calls from both places sat side by side."
+      }
     ]
   },
   {
