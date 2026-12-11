@@ -234,6 +234,14 @@ def check_events():
             if cat and cat not in VALID_CATEGORIES:
                 warn('%s  [%s] 미등록 category → "%s"' % (rel(p), eid, cat))
             # 이미지 참조 검증 (없으면 placeholder로 폴백되지만 오타 가능성)
+            if "portrait_cut" in e:
+                cut = e["portrait_cut"]
+                paragraphs = str(e.get("description", "")).split("\n\n")
+                if (not isinstance(cut, dict)
+                        or type(cut.get("source_paragraph")) is not int
+                        or not 0 <= cut["source_paragraph"] < len(paragraphs)
+                        or cut.get("portrait") not in VALID_PORTRAITS):
+                    err('%s [%s] portrait_cut requires a source paragraph and registered portrait' % (rel(p), eid))
             port = e.get("portrait")
             if port and VALID_PORTRAITS and port not in VALID_PORTRAITS:
                 warn('%s  [%s] 모르는 portrait id → "%s"' % (rel(p), eid, port))
@@ -697,7 +705,7 @@ CAST_EFFECT_KEYS = {"affinity", "stage", "met", "flags"}
 # 이벤트 루트에서 허용되는 키 (스키마)
 EVENT_ROOT_KEYS = {"id", "title", "description", "category", "rarity", "weight",
                    "hidden", "conditions", "tags", "cooldown", "choices",
-                   "portrait", "portrait_if_known", "portrait_reveal_paragraph", "background", "paragraph_backgrounds", "cg", "cg_if_known", "cg_reveal_paragraph", "speaker", "one_time", "_file",
+                   "portrait", "portrait_if_known", "portrait_cut", "portrait_reveal_paragraph", "background", "paragraph_backgrounds", "cg", "cg_if_known", "cg_reveal_paragraph", "speaker", "one_time", "_file",
                    "result_cg", "result_cg_reveal_paragraph", "result_background",
                    "timed", "timer_seconds",
                    "description_orthodox", "description_unorthodox",

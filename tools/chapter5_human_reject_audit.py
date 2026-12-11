@@ -171,7 +171,8 @@ ECONOMIC_HOUSING_FUNCTION_SHA256 = {
     # The entire function, including every economic calculation, stays pinned.
     "apply_monthly_pressure":
         # 51006d2 also observes the settled cash for the next month’s credit grade.
-        "f38dd7fbe854089bdd7a875eeac3db1a377816730664b5ab0e658d9ccb501413",
+        # Married wardrobe records consecutive safe months from the computed reserve band.
+        "556bba64f21ec368552e138b6b7b0161af0b3ced2053611262f248fcd06fd1b9",
 }
 
 EXPECTED_INSTANT_LEGEND_SHA256 = (
