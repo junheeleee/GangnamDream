@@ -1,6 +1,6 @@
 # CODEX_QUEUE.md — Codex 작업 대기열·실행 스펙
 
-[~] 민준의 증권계좌 · 기사 대상 79건, 월별 종가, 주문과 복기 ([835](queue_active/ORDER-835.md)).
+[x] [증권계좌](queue_active/ORDER-835.md)
 
 ---
 
