@@ -22,6 +22,13 @@ const _PLAYTEST_DISPLAY_SETTINGS_PATH := \
 const _PLAYTEST_META_PATH := \
 	"user://gangnam_dream_v2_playtest_v1_meta.json"
 
+static func full_game_store_url() -> String:
+	var id := str(ProjectSettings.get_setting("application/config/full_game_steam_app_id", "")).strip_edges()
+	if not id.is_valid_int() or id.to_int() <= 0 or str(id.to_int()) != id:
+		return ""
+	return "https://store.steampowered.com/app/%s/" % id
+
+
 const YEAR_ONE_DEMO := "year_one_demo"
 const YEAR_ONE_WEEKS := 48
 const YEAR_ONE_NAMESPACE := "year_one_story_v1"

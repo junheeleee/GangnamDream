@@ -208,6 +208,8 @@ static func take_scene(flags: Dictionary, turn: int, has_portfolio: bool, event_
 					_gap_after_go(source, activity))
 			else:
 				gap = _gap_after_go(source, activity)
+		if turn <= 48 and activity_id == "racetrack":
+			gap = maxi(gap, 2)
 		if turn - last < gap or turn == last:
 			continue
 		if _calls_this_year(state, activity_id, turn) >= int(source.get("max_calls_per_year", 6)):

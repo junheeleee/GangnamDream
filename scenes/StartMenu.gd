@@ -536,6 +536,7 @@ func _build_ui():
 	var latest_slot := _latest_save_slot()
 	var latest: Dictionary = SaveManager.get_save_info(latest_slot) if latest_slot >= 0 else {}
 	var finished_demo: bool = BuildFlavorScript.is_year_one_demo() and latest.get("year_one_finished", false)
+	var handoff_note: Label
 	if finished_demo:
 		latest_slot = -1
 	if latest_slot >= 0:
@@ -553,13 +554,27 @@ func _build_ui():
 		resume.add_theme_color_override("font_color", Color("#b8c1cd"))
 		column.add_child(resume)
 	elif finished_demo:
-		column.add_child(_label(_tr("정식판에서 이 기록으로 2년 차를 시작할 수 있습니다.",
-			"Continue this save in the full game to start year two."), 14, Color("#b8c1cd"), HORIZONTAL_ALIGNMENT_CENTER))
+		handoff_note = _label(_tr("정식판에서 이 기록으로 2년 차를 시작할 수 있습니다.",
+			"Continue this save in the full game to start year two."), 14, Color("#b8c1cd"), HORIZONTAL_ALIGNMENT_CENTER)
+		handoff_note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		column.add_child(handoff_note)
 
 	var menu := VBoxContainer.new()
 	menu.custom_minimum_size = Vector2(360, 0)
 	menu.add_theme_constant_override("separation", 5)
 	column.add_child(menu)
+
+	var handoff: Button
+	if finished_demo:
+		var film := preload("res://systems/YearOneFilm.gd")
+		var url := BuildFlavorScript.full_game_store_url()
+		handoff = _title_command_button(film.line("transfer_help" if url.is_empty() else "full_store"), false, true)
+		handoff.name = "YearTwoHandoff"
+		handoff.pressed.connect(func():
+			handoff_note.text = film.line("transfer_steps")
+			if not url.is_empty() and OS.shell_open(url) == OK:
+				SaveManager.set_setting("full_game_store_opens", int(SaveManager.get_setting("full_game_store_opens", 0)) + 1))
+		menu.add_child(handoff)
 
 	var continue_text := _tr("계속하기", "Continue")
 	if latest.get("from_year_one_demo", false):
@@ -576,7 +591,7 @@ func _build_ui():
 		LocaleManager.ui_format(
 			"%d주 데모 시작", "Start %d-Week Demo",
 			core_loop_cap_week, core_loop_cap_week)
-		if playtest_build else _tr("새 이야기", "New Story"), false, latest_slot < 0)
+		if playtest_build else _tr("새 이야기", "New Story"), false, latest_slot < 0 and not finished_demo)
 	if playtest_build:
 		new_btn.tooltip_text = LocaleManager.ui_format(
 			"1~%d주 V2 데모를 별도 테스트 저장으로 시작합니다.",
@@ -649,7 +664,9 @@ func _build_ui():
 	column.add_child(hint)
 
 	_wire_title_command_focus()
-	if latest_slot >= 0:
+	if finished_demo:
+		handoff.call_deferred("grab_focus")
+	elif latest_slot >= 0:
 		continue_btn.call_deferred("grab_focus")
 	else:
 		new_btn.call_deferred("grab_focus")

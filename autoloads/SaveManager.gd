@@ -880,4 +880,7 @@ func _estimate_total_assets(state: Dictionary) -> float:
 	for asset_id in portfolio:
 		var holding: Dictionary = portfolio[asset_id]
 		total += float(holding.get("quantity", 0.0)) * float(prices.get(asset_id, holding.get("avg_price", 0.0)))
-	return total
+	var loans: Dictionary = state.get("loans", {})
+	for amount in loans.values():
+		total -= float(amount)
+	return total + GameState.housing_deposit(str(state.get("housing", ""))) + GameState.R3_PROPERTY.asset_value(state.get("r3_property_settlement", {}))

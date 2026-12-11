@@ -419,6 +419,7 @@ var _choice_countdown_label: Label = null
 var _choice_countdown_deadline_msec: int = 0
 var _choice_countdown_total_msec: int = 0
 var _choice_countdown_default_index: int = 0
+var _reminder_event := ""
 
 var _font: Font
 var _font_bold: Font
@@ -1379,6 +1380,8 @@ func _build_dialogue_log_button() -> void:
 
 func _appointment_in_progress() -> bool:
 	var id := str(_current.get("id", ""))
+	if id == YEAR_ONE_CONTINUITY.DAEUN_REGULAR:
+		return true
 	if _at_departure_gate() or id in [LATER_OUTINGS.Y5.GUKBAP, LATER_OUTINGS.Y5.TRAY]:
 		return true
 	if id == YEAR_FIVE.APPLY:
@@ -2831,7 +2834,7 @@ func build_save_resume_context() -> Dictionary:
 		"current_transition_mode": _current_transition_mode,
 		"next_transition_contract": _next_transition_contract.duplicate(true),
 		"current_transition_contract": _current_transition_contract.duplicate(true),
-		"timer_remaining_msec": timer_remaining,
+		"timer_remaining_msec": 0 if _reminder_event == _current.get("id") else timer_remaining,
 		"timer_total_msec": timer_total,
 		"timer_default_choice": _choice_countdown_default_index,
 		"dialogue_log": {
@@ -3035,6 +3038,8 @@ func _apply_story_resume_context(context: Dictionary) -> void:
 			elif str(_current.get("id", "")) in [SINCHON_REUNION, SINCHON_OFFER]:
 				_maybe_change_event_background(1)
 				_maybe_reveal_event_portrait(1)
+			if _patient_phone() and int(context.get("timer_remaining_msec", -1)) == 0:
+				_reminder_event = str(_current.id)
 			_show_choices()
 			if bool(_current.get("timed", false)) and not _read_only_replay:
 				var remaining := int(context.get("timer_remaining_msec", -1))
@@ -6034,6 +6039,15 @@ func _resolved_story_description(event: Dictionary) -> String:
 	if not _read_only_replay:
 		desc_raw = preload("res://systems/YearOneReadings.gd").with_departure(event_id, desc_raw)
 	if not _read_only_replay and FULL_STORY_FLOW.is_full_run():
+		if event_id == "arc_money_check_low" and GameState.get_arrears() > 0:
+			var blocks := desc_raw.split("\n\n")
+			for index in blocks.size():
+				if blocks[index].contains("{money}"):
+					blocks[index] = YEAR_ONE_CONTINUITY.line("spend_arrears") % [LocaleManager.format_whole_won(0), LocaleManager.format_whole_won(roundi(GameState.get_arrears()))]
+					break
+			desc_raw = "\n\n".join(blocks)
+		if event_id in FIRST_YEAR_CLOSE_LIGHTS_OUT_EVENTS:
+			desc_raw = desc_raw.replace("{assets}", YEAR_ONE_CONTINUITY.line("before_closing") % "{assets}")
 		desc_raw = DECISION_PHONE.scene_opening(event_id, desc_raw)
 		desc_raw = YEAR_FIVE.description(event_id, desc_raw)
 		if event_id == LATER_OUTINGS.Y5.GUKBAP and LATER_OUTINGS.Y5.booked("soup"):
@@ -10315,6 +10329,13 @@ func _show_choices():
 		if not _read_only_replay:
 			base_text = YEAR_FOUR.choice_text(_current, i, YEAR_TWO.choice_text(str(_current.get("id")), i, base_text))
 			base_text = LATER_OUTINGS.choice(str(_current.get("id")), i, YEAR_FIVE.quoted_choice(_current, i, base_text))
+		if not _read_only_replay and _current.get("id") == YEAR_ONE_CONTINUITY.ROOM_VIEWING and ch.get("housing_upgrade", false):
+			var home: Dictionary = GameState.get_housing_info()
+			var next: Dictionary = GameState.HOUSING_DATA.get(home.get("next", ""), {})
+			if not next.is_empty():
+				base_text += "\n" + YEAR_ONE_CONTINUITY.line("room_quote") % [
+					LocaleManager.format_whole_won(int(next.deposit) - int(home.deposit)),
+					LocaleManager.format_whole_won(int(next.expense) - int(home.expense))]
 		var perceived_text: String = _moral_perception_text(ch.get("text_if_moral", {}), base_text)
 		var hold_seconds := 0.0 if _read_only_replay \
 			else _hold_choice_seconds(str(_current.get("id", "")), i)
@@ -10370,7 +10391,9 @@ func _show_choices():
 	# 컨트롤러: 첫 번째 그룹의 버튼에 포커스 (A 버튼으로 즉시 선택 가능)
 	if first_choice != null:
 		first_choice.grab_focus()
-	if bool(_current.get("timed", false)) and not _read_only_replay:
+	if _patient_phone() and _reminder_event == _current.id and not _read_only_replay:
+		_show_phone_reminder()
+	elif bool(_current.get("timed", false)) and not _read_only_replay:
 		_start_story_choice_countdown(
 			maxi(1, int(_current.get("timer_seconds", 12))),
 			int(_current.get("timer_default_choice", 0)))
@@ -10431,6 +10454,17 @@ func _start_story_choice_countdown_msec(
 	add_child(_choice_countdown_timer)
 	_choice_countdown_timer.timeout.connect(_tick_story_choice_countdown)
 
+func _patient_phone() -> bool:
+	return _current.get("id") in ["arc_temptation_01", "arc_rescue_job"]
+
+func _show_phone_reminder() -> void:
+	var reminder := Label.new()
+	reminder.text = YEAR_ONE_CONTINUITY.line("offer_reminder" if _current.id == "arc_temptation_01" else "shift_reminder")
+	reminder.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_register_story_font(reminder, "font_size", 16)
+	_choice_box.add_child(reminder)
+	_choice_box.move_child(reminder, 0)
+
 func _tick_story_choice_countdown() -> void:
 	if not _showing_choices or _transitioning:
 		_stop_story_choice_countdown()
@@ -10450,7 +10484,13 @@ func _tick_story_choice_countdown() -> void:
 	if remaining <= 0.0:
 		var default_index := _choice_countdown_default_index
 		_stop_story_choice_countdown()
-		_on_choice(default_index)
+		if _patient_phone():
+			_reminder_event = str(_current.id)
+			AudioManager.play("phone_vibrate", -8.0)
+			AudioManager.play_haptic(&"commit_choice")
+			_show_phone_reminder()
+		else:
+			_on_choice(default_index)
 
 func _stop_story_choice_countdown() -> void:
 	if is_instance_valid(_choice_countdown_timer):

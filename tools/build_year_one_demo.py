@@ -28,7 +28,7 @@ def digest(path):
     return value.hexdigest()
 
 
-def stage_project(stage, source, version):
+def stage_project(stage, source, version, full_game_app_id=None):
     stage.mkdir()
     # git archive omits local caches, player edits and untracked playtest fixtures.
     with tempfile.TemporaryFile() as archive:
@@ -38,6 +38,10 @@ def stage_project(stage, source, version):
     project = stage / "project.godot"
     text = project.read_text()
     settings = f'[application]\nconfig/year_one_demo=true\nconfig/version="{version}"\nconfig/use_custom_user_dir=true\nconfig/custom_user_dir_name="{NAMESPACE}"'
+    if full_game_app_id is not None:
+        if not re.fullmatch(r"[1-9][0-9]*", full_game_app_id):
+            raise ValueError("expected a positive Steam App ID for the full game")
+        settings += f'\nconfig/full_game_steam_app_id="{full_game_app_id}"'
     assert text.count("[application]") == 1 and "config/year_one_demo" not in text
     assert "locale/include_text_server_data" not in text and "[internationalization]" not in text
     # Use an ASCII bundle and executable name so macOS signs the same normalized resource paths after extraction.
@@ -63,7 +67,7 @@ def build(args):
         raise FileExistsError("use fresh output and staging directories")
     args.work.mkdir(parents=True)
     stage = args.work / "project"
-    stage_project(stage, source, version)
+    stage_project(stage, source, version, args.full_game_app_id)
     if args.public_year_one:
         from public_year_one_package import project
         project(stage)
@@ -124,5 +128,6 @@ if __name__ == "__main__":
     parser.add_argument("--version", required=True)
     parser.add_argument("--work", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--full-game-app-id", help="Steam App ID of the retail game for the completed-demo title")
     parser.add_argument("--public-year-one", action="store_true", help="export the reviewed public W1–W48 content scope")
     build(parser.parse_args())

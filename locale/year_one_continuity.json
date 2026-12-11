@@ -355,5 +355,75 @@
     "ja": "「{name}さん」ダウンの方が先に気づき、買い物かごを少し持ち上げた。",
     "zh-CN": "“{name}。”多恩先认出了他，把手里的购物篮抬了抬。",
     "zh-TW": "「{name}。」多恩先認出了他，把手裡的購物籃抬了抬。"
+  },
+  "full_store": {
+    "ko": "본편 보기 · 2년 차 이어가기",
+    "en": "View full game · Continue into year two",
+    "ja": "本編を見る · 2年目へ",
+    "zh-CN": "查看正式版 · 继续第二年",
+    "zh-TW": "查看正式版 · 繼續第二年"
+  },
+  "transfer_help": {
+    "ko": "2년 차 이어가는 방법",
+    "en": "How to continue into year two",
+    "ja": "2年目への引き継ぎ方法",
+    "zh-CN": "如何继续第二年",
+    "zh-TW": "如何繼續第二年"
+  },
+  "transfer_steps": {
+    "ko": "이 컴퓨터에서 정식판을 실행하고 타이틀의 ‘데모에서 이어하기’를 고르세요. 이 저장으로 49주부터 시작합니다.",
+    "en": "Open the full game on this computer and select “Continue from demo” on the title screen. This save starts at week 49.",
+    "ja": "この端末で本編を起動し、タイトルで体験版からの引き継ぎを選ぶと、このセーブの49週目から始まります。",
+    "zh-CN": "在这台电脑上打开正式版，在标题画面选择从试玩版继续，即可用此存档开始第49周。",
+    "zh-TW": "在這台電腦上開啟正式版，在標題畫面選擇從試玩版繼續，即可用此存檔開始第49週。"
+  },
+  "lease_held": {
+    "ko": "임차보증금",
+    "en": "Refundable housing deposit",
+    "ja": "敷金",
+    "zh-CN": "租房押金",
+    "zh-TW": "租屋押金"
+  },
+  "lease_transfer": {
+    "ko": "보증금으로 옮긴 현금",
+    "en": "Cash moved into the housing deposit",
+    "ja": "敷金に充てた現金",
+    "zh-CN": "转为押金的现金",
+    "zh-TW": "轉為押金的現金"
+  },
+  "spend_arrears": {
+    "ko": "쓸 수 있는 돈 %s · 밀린 비용 %s",
+    "en": "Available %s · Unpaid costs %s",
+    "ja": "使えるお金 %s · 未払い %s",
+    "zh-CN": "可用现金 %s · 未付费用 %s",
+    "zh-TW": "可用現金 %s · 未付費用 %s"
+  },
+  "before_closing": {
+    "ko": "%s (12월 결산 전)",
+    "en": "%s (before December settlement)",
+    "ja": "%s（12月の精算前）",
+    "zh-CN": "%s（12月结算前）",
+    "zh-TW": "%s（12月結算前）"
+  },
+  "offer_reminder": {
+    "ko": "지금 통화 가능하세요?",
+    "en": "Can you talk now?",
+    "ja": "今、お電話できますか？",
+    "zh-CN": "现在方便通话吗？",
+    "zh-TW": "現在方便通話嗎？"
+  },
+  "shift_reminder": {
+    "ko": "야간 자리, 어떻게 하실래요?",
+    "en": "Are you taking the night shift?",
+    "ja": "夜勤、どうしますか？",
+    "zh-CN": "夜班，你来吗？",
+    "zh-TW": "夜班，你來嗎？"
+  },
+  "room_quote": {
+    "ko": "보증금 %s · 매달 %s 추가",
+    "en": "Deposit %s · %s more each month",
+    "ja": "敷金 %s · 毎月 %s 増",
+    "zh-CN": "押金 %s · 每月多付 %s",
+    "zh-TW": "押金 %s · 每月多付 %s"
   }
 }

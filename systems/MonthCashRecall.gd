@@ -43,6 +43,13 @@ static func record_closing(
 			note["closing_balance"] = int(pending["closing_money"])
 	if negative_months == 0 and assets > -50000000:
 		view.erase("help_offered_this_spell")
+	# Keep the loss on the receipt. Reopen the notebook only for a new circumstance.
+	if int(pending["closing_turn"]) <= 48 and note.has("net_loss"):
+		var signature := [note.net_loss, GameState.current_job.get("id", ""), pending.get("monthly_income", 0)]
+		if signature == view.get("last_read_cash_loss", []) and note.size() == 2:
+			view.erase("followup")
+			return
+		note["loss_signature"] = signature
 	if note.size() > 1:
 		view["followup"] = note
 	else:
@@ -54,6 +61,8 @@ static func complete(flags: Dictionary, event_id: String, turn: int) -> void:
 		return
 	var view: Dictionary = flags[VIEW]
 	view["followup"]["played"] = true
+	if view.followup.has("loss_signature"):
+		view["last_read_cash_loss"] = view.followup.loss_signature
 	if event_id == HELP:
 		view["help_offered_this_spell"] = true
 

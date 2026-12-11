@@ -33,7 +33,30 @@ func _prepare_contract() -> bool:
 
 # Keep the normal release replay deterministic. The cash check exercises both
 # alternatives using real choice buttons with a fresh game in each language.
+var review_clock_cases := {}
+var check_review := OS.get_environment("YEAR_ONE_REVIEW") != ""
+
+func _drive_story_choices(story: Node, current: Dictionary) -> void:
+	var id := str(current.get("id", ""))
+	if check_review and id in ["arc_temptation_01", "arc_rescue_job"] and not review_clock_cases.has(id):
+		review_clock_cases[id] = true
+		var start := Time.get_ticks_msec()
+		while story._choice_countdown_deadline_msec > 0 and Time.get_ticks_msec() - start < 17000:
+			OS.delay_msec(18)
+			await get_tree().process_frame
+		for frame in 4:
+			await get_tree().process_frame
+		print("REVIEW_IDLE ", id, " elapsed_ms=", Time.get_ticks_msec()-start, " awaiting_choice=", story._showing_choices)
+		if OS.get_environment("YEAR_ONE_REVIEW") == "before" or not story._showing_choices:
+			if OS.get_environment("YEAR_ONE_REVIEW") != "before":
+				_fail("timeout made a player decision: " + id)
+			return
+	await super(story, current)
+
+
 func _policy_index(current: Dictionary, visible_indices: Array[int]) -> int:
+	if check_review and current.get("id") == "v2_hanbit_offer_message" and 1 in visible_indices:
+		return 1
 	if check_first_half:
 		match current.get("id"):
 			"arc_money_check_low", "arc_money_check_mid", "arc_money_check_high":

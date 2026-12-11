@@ -57,8 +57,7 @@ var is_game_over = false
 const HOUSING_DATA = {
 	# 주거 = '삶의 질' 단계 (스트레스/건강에 영향). 강남 입성과는 별개.
 	# 진짜 목표는 자산 30억 달성 → 강남 아파트 매매 엔딩.
-	# 주거는 월세/전세 개념이라 보증금은 나중에 돌려받지만, 여기선 단순화해
-	# 이사 시점에 보증금만큼 묶이는 비용으로 처리.
+	# 임차보증금은 계약에 묶인 자산이다. 이사할 때 이전 보증금과의 차액만 낸다.
 	"gosiwon":   {"name": "고시원",     "emoji": "🏚", "expense": 650_000.0,   "deposit": 0.0,          "next": "oneroom",   "req_cash": 0.0},
 	"oneroom":   {"name": "원룸",       "emoji": "🏠", "expense": 1_100_000.0, "deposit": 5_000_000.0,  "next": "villa",     "req_cash": 8_000_000.0},
 	"villa":     {"name": "빌라 전세",  "emoji": "🏡", "expense": 900_000.0,   "deposit": 30_000_000.0, "next": "apartment", "req_cash": 40_000_000.0},
@@ -4849,12 +4848,15 @@ func cash_position_sentence() -> String:
 		"The account balance was %s"
 	) % format_money(get_available_cash())
 
+static func housing_deposit(home: String) -> int:
+	return int(HOUSING_DATA.get(home, {}).get("deposit", 0))
+
 func get_total_asset_value():
 	var total = money
 	for asset_id in portfolio:
 		var holding: Dictionary = portfolio[asset_id]
 		total += float(holding.get("quantity", 0.0)) * float(market_prices.get(asset_id, holding.get("avg_price", 0.0)))
-	return total + R3_PROPERTY.asset_value(r3_property_settlement) - get_loan_total()
+	return total + housing_deposit(housing) + R3_PROPERTY.asset_value(r3_property_settlement) - get_loan_total()
 
 ## ── 경제 런 궤적/페이스 — 척추(경제 런)의 심장 ──────────────────
 ## 30억까지 얼마나 왔고, "우승 궤적" 대비 앞서/뒤처져 있는가.
