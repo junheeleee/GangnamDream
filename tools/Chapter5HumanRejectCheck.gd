@@ -421,6 +421,8 @@ func _check_shared_home_living_runtime() -> void:
 		for housing_value in localized_fragments:
 			var housing_id := str(housing_value)
 			GameState.housing = housing_id
+			# Keep net assets constant so wealth narration cannot mask the room.
+			GameState.loans["bank"] = float(GameState.housing_deposit(housing_id))
 			GameState.flags = {}
 			var raw_narration := str(main_game.call("_month_narration"))
 			var raw_fragment := str(localized_fragments.get(housing_id, ""))
