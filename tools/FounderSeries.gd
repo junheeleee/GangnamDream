@@ -49,6 +49,8 @@ func _run() -> void:
 	trace_choices = "--trace-choices" in args
 	var template: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(args[1])).profiles[0]
 	var started := Time.get_ticks_msec()
+	_profile_id = str(template.id)
+	_set_language(str(template.locale))
 	seed(run_seed)
 	GameState.start_new_game()
 	main.investment_system.initialize()
@@ -97,6 +99,19 @@ func _play_calendar() -> void:
 		if reading:
 			reading.finished.emit()
 			reading.free()
+		var invitation := main.get_node_or_null("YearOneInvitation")
+		if invitation:
+			var button := _invitation_button(invitation)
+			if not button or button.disabled:
+				failure = "no available invitation choice at W%d" % week
+				return
+			button.pressed.emit()
+			if not invitation.is_queued_for_deletion():
+				failure = "invitation did not close at W%d" % week
+				return
+			# The calendar runs without idle frames. Retire the closed prompt
+			# before the next invitation checks whether one is already open.
+			invitation.free()
 		# StoryMode returns through a different product router from week opening.
 		# Its first operation settles immediate endings (including the sale).
 		while not GameState.pending_story_queue.is_empty():

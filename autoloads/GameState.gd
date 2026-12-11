@@ -2519,6 +2519,10 @@ func apply_choice(event, authored_choice) -> bool:
 		return false
 	if is_expression_choice(choice):
 		return true
+	# Applying a choice can change its flags before its read receipt is closed.
+	# Verify the calendar owner while both sides of that receipt still agree.
+	var market_owner_at_choice_start := choice.get("market_buy") is Dictionary \
+			and _full_story_run() and bool(load("res://systems/FullStoryFlow.gd").valid_session())
 	var workday_employed: bool = event.get("id") == YEAR_THREE.THREE_YEAR and receipt_choice_index == 2 and not str(current_job.get("id", "")).is_empty()
 	if workday_employed:
 		choice = choice.duplicate()
@@ -2602,7 +2606,7 @@ func apply_choice(event, authored_choice) -> bool:
 			if investment_effect is Dictionary:
 				apply_investment_effect(investment_effect)
 	var loss_fill := {}
-	var market_legs := _apply_market_choice(choice, loss_fill)
+	var market_legs := _apply_market_choice(choice, loss_fill, market_owner_at_choice_start)
 	# 발견 레이어 — 선택지가 단서를 줄 수 있다: "clues": ["clue_x"]
 	for clue_id in choice.get("clues", []):
 		add_clue(str(clue_id))
@@ -3009,7 +3013,7 @@ static func market_buy_amount(spec: Dictionary, cash: float) -> float:
 	amount = floorf(minf(amount, maxf(cash, 0.0)))
 	return amount if amount >= 1.0 else 0.0
 
-func _apply_market_choice(choice: Dictionary, loss_fill: Dictionary) -> Dictionary:
+func _apply_market_choice(choice: Dictionary, loss_fill: Dictionary, market_owner_at_choice_start: bool) -> Dictionary:
 	var orders := []
 	var legs := {}
 	var sell: Variant = choice.get("market_sell", null)
@@ -3035,7 +3039,7 @@ func _apply_market_choice(choice: Dictionary, loss_fill: Dictionary) -> Dictiona
 			asset_id = YEAR_TWO.instrument()
 			old_average = float(portfolio.get(asset_id, {}).get("avg_price", 0))
 		if amount > 0.0 and not asset_id.is_empty():
-			var bought: Dictionary = market.buy_asset(asset_id, amount, true)
+			var bought: Dictionary = market.buy_asset(asset_id, amount, true, market_owner_at_choice_start)
 			if bought.success:
 				orders.append(preload("res://systems/TradingSession.gd").fill(asset_id, "buy", bought))
 				if buy.get("target") == "loss_position":

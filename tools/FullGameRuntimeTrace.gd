@@ -643,18 +643,24 @@ func _record_story_result(story: Node, current: Dictionary) -> void:
 	_story_result_recorded[_story_occurrence_id] = true
 
 
+func _invitation_button(invitation: Node) -> Button:
+	var preferences: Array = ["work", "daeun", "jiyeon", "skip_all", "close"]
+	if _profile_id.begins_with("invest"):
+		preferences = ["sangchul", "jiyeon", "skip_all", "close"]
+	elif _profile_id.begins_with("people"):
+		preferences = ["jaehyuk", "hyunsu", "jiyeon", "daeun", "skip_all", "close"]
+	for key in preferences:
+		if invitation.buttons.has(key):
+			return invitation.buttons[key]
+	return null
+
+
 func _drive_main(main: Node) -> bool:
 	var invitation := main.get_node_or_null("YearOneInvitation")
 	if is_instance_valid(invitation) and not invitation.is_queued_for_deletion():
-		var preferences: Array = ["work", "daeun", "jiyeon", "skip_all", "close"]
-		if _profile_id.begins_with("invest"):
-			preferences = ["sangchul", "jiyeon", "skip_all", "close"]
-		elif _profile_id.begins_with("people"):
-			preferences = ["jaehyuk", "hyunsu", "jiyeon", "daeun", "skip_all", "close"]
-		for key in preferences:
-			if invitation.buttons.has(key):
-				await _activate_button(invitation.buttons[key])
-				break
+		var button := _invitation_button(invitation)
+		if button:
+			await _activate_button(button)
 		return false
 	var reading := main.get_node_or_null("YearOneReading")
 	if is_instance_valid(reading):

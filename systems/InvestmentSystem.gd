@@ -131,7 +131,7 @@ func sale_proceeds(gross: float) -> float:
 
 ## `allow_below_min`: an authored story choice may name a smaller stake than the
 ## trading screen's minimum ("1만원을 입금했다"); fractional quantity is fine.
-func buy_asset(asset_id, amount_krw, allow_below_min: bool = false):
+func buy_asset(asset_id, amount_krw, allow_below_min: bool = false, market_owner_at_choice_start: bool = false):
 	var asset = DataRegistry.get_asset(asset_id)
 	if asset.is_empty():
 		return {"success": false, "message": LocaleManager.ui("존재하지 않는 자산입니다.", "Asset does not exist.")}
@@ -157,7 +157,7 @@ func buy_asset(asset_id, amount_krw, allow_below_min: bool = false):
 		holding["avg_price"] = total_cost / max(total_quantity, 0.0001)
 	else:
 		GameState.portfolio[asset_id] = {"quantity": quantity, "avg_price": current_price}
-	_record_full_story_market_purchase()
+	_record_full_story_market_purchase(market_owner_at_choice_start)
 	GameState.add_settled_cash(-cash_committed)
 	if randf() < 0.35:
 		GameState.modify_stat("investment_skill", 1)
@@ -213,11 +213,11 @@ func sell_asset(asset_id, sell_ratio):
 		"ratio": resolved_ratio,
 	}
 
-func _record_full_story_market_purchase() -> void:
+func _record_full_story_market_purchase(market_owner_at_choice_start: bool = false) -> void:
 	# Advice, background flags and a current holding cannot prove a purchase.
 	# Keep this durable witness scoped to the full owner, before cash observers
 	# run; failed buys and sells never call it. Existing v4 flags persist it.
-	if FULL_STORY_FLOW.is_full_run() and FULL_STORY_FLOW.valid_session():
+	if market_owner_at_choice_start or (FULL_STORY_FLOW.is_full_run() and FULL_STORY_FLOW.valid_session()):
 		GameState.flags["full_story_market_purchase_completed"] = true
 
 func get_asset_rows():
