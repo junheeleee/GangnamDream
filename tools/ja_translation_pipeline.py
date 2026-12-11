@@ -123,6 +123,13 @@ RETIRED_FINANCE_HUD_UI_KEYS = frozenset((
     "자산 %s / 30억 (%d%%)      현금 %s      건강 %d  정신 %d      남은 %d개월",
     "현금 %s  |  자산 %s",
     "거래가 쌓이면 캔들 차트가 그려집니다",
+    # Retained receipt and trading UI translations from before fee-inclusive cost basis.
+    "   [color=#c8a050]보유 %s[/color]  [color=%s]%s %+.1f%%  %s[/color]",
+    "%s 매도: %s / 손익 %s",
+    "{asset} {ratio}% 매도 · 대금 {proceeds} · 손익 {profit}",
+    "매도 체결 · %s  %s (%+.1f%%)",
+    "매수 수수료 0.3%  ·  매도 수수료 0.5%  ·  시세는 매월 갱신",
+    "💥 마진콜! %s 강제청산 — 손실 %s",
 ))
 # Retained translations from removed lookup sites. Each group identifies the
 # release change that removed those calls. Live source collectors still own
