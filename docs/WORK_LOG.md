@@ -2,12 +2,11 @@
 
 ## 2026-12-11
 
-- W240 연락 약속 KO·EN 해설 삭제본 검사 통과. [844](queue_active/ORDER-844.md).
-
-- [다은 혼례](queue_archive/ORDER-844-DEC10-PLAYTEST.md#다은-결혼식) 상철 거래·신랑석 부모.
+- PR #112 후보: 혼례·W240 연락 5언어 25화면, [W93 오류](queue_active/ORDER-846.md). 관계·투자 각 2판 W240 일치.
+- [다은 혼례](queue_archive/ORDER-844-DEC10-PLAYTEST.md#다은-결혼식)·W240 해설 삭제본 검수.
 
 - [846](queue_active/ORDER-846.md) 37·93~94·112주 6판. 커피 거절 뒤 아버지 통화, 5언어 복원 45건. `build/evidence/2026-12-11-four-followups/`.
-- 같은 오더: 고향 밥상·첫날밤 80쪽, 상견례 뒤 첫 방문 종료. 직업 회고·가족 고백 25경로 복원.
+- 고향 밥상·첫날밤 80쪽, 상견례 뒤 첫 방문 종료. 직업·가족 회고 25경로 복원.
 
 - [다은과 함께 보내는 저녁](queue_active/ORDER-846.md). 보유 중에만 투자 화면. 친구·연인 5언어 30건·옛 저장 복원. `build/evidence/2026-12-11-daeun-evening/`.
 
