@@ -1,0 +1,37 @@
+{
+  "choose": {
+    "ko": "다음 결산 때 월세 %s 남기기",
+    "en": "Keep %s in cash for rent at the next statement",
+    "ja": "次の月末に家賃 %s を残す",
+    "zh-CN": "下次月末结算时留出 %s 房租",
+    "zh-TW": "下次月底結算時留出 %s 房租"
+  },
+  "active": {
+    "ko": "월말에 남길 돈 · 월세 %s",
+    "en": "Month-end cash goal · %s for rent",
+    "ja": "月末に残すお金 · 家賃 %s",
+    "zh-CN": "月底预留 · 房租 %s",
+    "zh-TW": "月底預留 · 房租 %s"
+  },
+  "above": {
+    "ko": "월세 목표 %s · %s 더 남았다",
+    "en": "Rent goal %s · %s above target",
+    "ja": "家賃の目標 %s · %s 多く残った",
+    "zh-CN": "房租目标 %s · 多留了 %s",
+    "zh-TW": "房租目標 %s · 多留了 %s"
+  },
+  "below": {
+    "ko": "월세 목표 %s · %s 모자랐다",
+    "en": "Rent goal %s · %s short",
+    "ja": "家賃の目標 %s · %s 足りなかった",
+    "zh-CN": "房租目标 %s · 还差 %s",
+    "zh-TW": "房租目標 %s · 還差 %s"
+  },
+  "exact": {
+    "ko": "월세 목표 %s · 꼭 그만큼 남았다",
+    "en": "Rent goal %s · exactly on target",
+    "ja": "家賃の目標 %s · ちょうど残った",
+    "zh-CN": "房租目标 %s · 刚好留够",
+    "zh-TW": "房租目標 %s · 剛好留夠"
+  }
+}

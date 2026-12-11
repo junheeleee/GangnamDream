@@ -113,7 +113,11 @@ static func menu_title(outing_key := "", brokerage_only := false) -> String:
 
 
 func _cash_balance() -> String:
-	return LocaleManager.ui("계좌 잔액 %s", "BALANCE %s") % LocaleManager.format_whole_won(roundi(GameState.money))
+	var balance_text := LocaleManager.ui("계좌 잔액 %s", "BALANCE %s") % LocaleManager.format_whole_won(roundi(GameState.money))
+	var goal: Dictionary = GameState.flags.get("full_story_month_cash_view", {}).get("rent_reserve", {})
+	if not goal.is_empty():
+		balance_text += "\n" + preload("res://systems/RentReserve.gd").line("active") % LocaleManager.format_whole_won(int(goal.amount))
+	return balance_text
 
 
 func _ready() -> void:

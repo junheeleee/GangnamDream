@@ -29,6 +29,23 @@ func _prepare_contract() -> bool:
 		_errors.append("year-one release configuration or locale missing")
 		return false
 	_profile["locale"] = locale
+	return _check_rent_reserve_replay()
+
+
+func _check_rent_reserve_replay() -> bool:
+	var reserve := preload("res://systems/RentReserve.gd")
+	var view := {"rent_reserve": {"due": 8, "amount": 650000}}
+	var pending := {"closing_turn": 8, "closing_money": 52300}
+	reserve.close_month(view, pending)
+	var expected := {"closing_turn": 8, "cash": 52300, "amount": 650000}
+	var retry := {"closing_turn": 8, "closing_money": 900000}
+	reserve.close_month(view, retry)
+	var next := {"closing_turn": 12, "closing_money": 900000}
+	reserve.close_month(view, next)
+	if pending.get("rent_reserve") != expected or retry.get("rent_reserve") != expected \
+			or next.has("rent_reserve") or reserve.offer(view, 12, 48, 650000) or reserve.offer({}, 48, 48, 650000):
+		_errors.append("rent reserve was lost, recomputed or offered beyond the demo")
+		return false
 	return true
 
 # Keep the normal release replay deterministic. The cash check exercises both

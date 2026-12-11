@@ -15,6 +15,7 @@ const YEAR_FIVE_FILM := preload("res://systems/YearFiveFilm.gd")
 const FULL_STORY_FLOW = preload("res://systems/FullStoryFlow.gd")
 const BODY_BAND_SCENES = preload("res://systems/BodyBandScenes.gd")
 const BODY_TIDE = preload("res://systems/BodyTide.gd")
+const RENT_RESERVE := preload("res://systems/RentReserve.gd")
 const MONTH_CASH_RECALL := preload("res://systems/MonthCashRecall.gd")
 const RHYTHM_RECALL = preload("res://systems/RhythmRecall.gd")
 const INVEST_BRANCH_BEATS = preload("res://systems/InvestBranchBeats.gd")
@@ -959,6 +960,7 @@ func _full_story_record_month_cash_closing(snap: Dictionary) -> void:
 		view["pending"]["side_cash"] = side_cash
 	view["pending"]["next_income"] = GameState.settle_cash(GameState.get_monthly_payable_income())
 	view["pending"]["next_rent"] = GameState.get_housing_expense()
+	RENT_RESERVE.close_month(view, view["pending"])
 	view["pending"]["next_interest"] = GameState.get_monthly_loan_interest()
 	MONTH_CASH_RECALL.record_closing(view, view["pending"], first_side_payment,
 		int(GameState.settle_cash(GameState.get_total_asset_value())),
@@ -1098,6 +1100,30 @@ func _save_payday_visit() -> void:
 func _return_from_payday_visit() -> void:
 	_payday_broker = null
 	_begin_month.call_deferred()
+
+
+func _set_month_rent_goal(closed: int, button: CheckBox, selected: bool) -> void:
+	var pending := _full_story_pending_month_cash()
+	if int(pending.get("closing_turn", -1)) != closed:
+		return
+	var view: Dictionary = GameState.flags["full_story_month_cash_view"]
+	var prior: Dictionary = view.get("rent_reserve", {})
+	var rent := int(pending.get("next_rent", GameState.get_housing_expense()))
+	if not RENT_RESERVE.offer(view, closed, FULL_STORY_FLOW.last_turn(), rent):
+		return
+	if selected:
+		view["rent_reserve"] = {"due": closed + 4, "amount": rent}
+	else:
+		view.erase("rent_reserve")
+	if not SaveManager.autosave():
+		if prior.is_empty():
+			view.erase("rent_reserve")
+		else:
+			view["rent_reserve"] = prior
+		button.set_pressed_no_signal(not prior.is_empty())
+		button.get_node("../ReserveSaveError").show()
+	else:
+		button.get_node("../ReserveSaveError").hide()
 
 
 func _full_story_ack_month_cash(closing_turn: int, open_broker := false) -> bool:
@@ -24310,6 +24336,13 @@ func _show_january_receipt(confirm: Button, snap: Dictionary, cash_lines: Dictio
 	receipt.month_number = int(snap["month"])
 	receipt.closing_turn = closing_turn
 	receipt.calendar_year = int(snap["year"])
+	var view: Dictionary = GameState.flags.get("full_story_month_cash_view", {})
+	var rent := int(snap.get("next_rent", GameState.get_housing_expense()))
+	if RENT_RESERVE.offer(view, closing_turn, FULL_STORY_FLOW.last_turn(), rent):
+		receipt.reserve_rent = rent
+		receipt.reserve_selected = not view.get("rent_reserve", {}).is_empty()
+	if snap.has("rent_reserve"):
+		receipt.reserve_result = RENT_RESERVE.result(snap.rent_reserve)
 	var home := GameState.get_presentation_home_background_id()
 	receipt.home_surface = str(snap.get("home_surface", GameState.housing if home.is_empty() else home))
 	receipt.salary_milestone = snap.get("salary_milestone", {})
@@ -24345,6 +24378,9 @@ func _show_january_receipt(confirm: Button, snap: Dictionary, cash_lines: Dictio
 	modal_layer.add_child(receipt)
 	modal_panel.hide()
 	receipt.continue_button.set_meta("full_story_month_cash_confirm", closing_turn)
+	if receipt.reserve_button != null:
+		receipt.reserve_button.toggled.connect(func(selected: bool):
+			_set_month_rent_goal(closing_turn, receipt.reserve_button, selected))
 	receipt.continued.connect(_confirm_full_story_month_cash.bind(closing_turn))
 	receipt.broker_requested.connect(_confirm_full_story_month_cash.bind(closing_turn, true))
 	receipt.details_requested.connect(func():

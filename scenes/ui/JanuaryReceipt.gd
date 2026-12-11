@@ -14,6 +14,10 @@ var salary_milestone: Dictionary = {}
 var net_worth_text := ""
 var cash_change := ""
 var next_cash := ""
+var reserve_rent := 0
+var reserve_selected := false
+var reserve_result := ""
+var reserve_button: CheckBox
 var cash_causes: Dictionary = {}
 var holdings: Array[String] = []
 var holdings_button: Button
@@ -131,6 +135,21 @@ func _ready() -> void:
 		upcoming.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		upcoming.clip_text = false
 		column.add_child(upcoming)
+	if not reserve_result.is_empty():
+		var result := UIStyle.make_wrap_label(reserve_result, 19, UIStyle.C_TEXT_PRIMARY)
+		result.name = "RentReserveResult"
+		column.add_child(result)
+	if reserve_rent > 0:
+		reserve_button = CheckBox.new()
+		reserve_button.name = "RentReserve"
+		reserve_button.text = preload("res://systems/RentReserve.gd").line("choose") % LocaleManager.format_whole_won(reserve_rent)
+		reserve_button.button_pressed = reserve_selected
+		reserve_button.custom_minimum_size.y = 44
+		column.add_child(reserve_button)
+		var error := UIStyle.make_wrap_label(LocaleManager.ui("저장에 실패했습니다.", "Save failed."), 17, UIStyle.C_TEXT_PRIMARY)
+		error.name = "ReserveSaveError"
+		error.hide()
+		column.add_child(error)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 16)
 	column.add_child(row)
@@ -149,6 +168,10 @@ func _ready() -> void:
 	holdings_button.text = LocaleManager.ui("투자 잔고", "Portfolio")
 	holdings_button.custom_minimum_size = Vector2(140, 48)
 	row.add_child(holdings_button)
+	if reserve_button != null:
+		for button in [continue_button, details_button, holdings_button]:
+			button.focus_neighbor_top = button.get_path_to(reserve_button)
+		reserve_button.focus_neighbor_bottom = reserve_button.get_path_to(continue_button)
 	if offer_broker:
 		var broker := Button.new()
 		broker.name = "OpenBrokerage"
