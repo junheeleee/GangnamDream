@@ -395,7 +395,8 @@ func _center_title_above_menu(slot: Control) -> void:
 	var column := slot.get_parent() as VBoxContainer
 	var menu_top := origin.y + slot.size.y + column.get_theme_constant("separation")
 	var target := Vector2(origin.x + slot.size.x * 0.5, menu_top * 0.5)
-	var top_left := target - origin - mark.size * 0.5
+	# The thin skyline sits above the heavier lettering in both wordmarks.
+	var top_left := target - origin - Vector2(mark.size.x * 0.5, mark.size.y * 0.58)
 	top_left.x = maxf(12.0 - origin.x, top_left.x)
 	top_left.y = clampf(top_left.y, 0.0, maxf(0.0, slot.size.y - mark.size.y - 12.0))
 	mark.position = top_left.round()
