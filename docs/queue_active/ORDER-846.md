@@ -188,4 +188,4 @@ F5는 독자 목록이다.
 
 [x] 상견례·혼례 뒤 첫 고향 방문 편성 종료. 첫날밤은 실제 밥상을 마친 판만 회상.
 
-[~] 37주·93~95주·112주 실경로 대조. 지연의 초대 거절과 연락 유지 구분, 영어 통화 검사. 범위는 `systems/StoryFacts.gd`, `scenes/MainGame.gd`, `content/meta/story_{rules,graph_contract}.json`, `tools/{CoreChoiceSliceCheck,StoryBackgroundContextCheck}.gd`, `tools/story_graph_contract_audit.py`, 해당 볼륨 기준선·큐·일지다.
+[x] 37주 주거, 93주 병동·명함과 94주 명세서, 112주 통화 대조. 번호 없이 커피를 거절한 판은 100주 음성 사서함을 회수한다. 새 게임 6판·5언어 저장 복원 45건. Claude 검토 요청: 93주 대화·명함, 94주 직장, 112주 통화는 전제 원장 미등록. [검수 기록](../WORK_LOG.md).

@@ -76,6 +76,7 @@ PREREQUISITE_STATIC_PATHS = {
     "week", "month", "money", "assets", "holdings", "inventory", "housing",
     "job", "health", "mental", "flags", "seen", "chose", "loans.bank", "loans.second",
     "turn",
+    "w112_unattached",
     "player.job.id",
     "player.investment_skill",
     "player.total_asset_value",
