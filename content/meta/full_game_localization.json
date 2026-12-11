@@ -172075,7 +172075,7 @@
       },
       "ui:끝까지 썼지만 네 답 옆에는 근거를 다시 채울 표시가 남았다.:/끝까지 썼지만 네 답 옆에는 근거를 다시 채울 표시가 남았다.": {
         "source_sha256": "b97267a30a66394826ef4339bccd03448fe8ac1e4c0a92240078823f9992f3c1",
-        "target_sha256": "05ab47c803b5644187f044220783254a1c76e59e76d1750de0bfff82ae346122"
+        "target_sha256": "2a483788ac5530b2144c77218ef4ce6933adfbc95c375e3c70da3c446e44cef5"
       },
       "ui:끝까지 쓴 한 장:/끝까지 쓴 한 장": {
         "source_sha256": "3d1b53e6d9f1afca49503df30529d72407c5b9f21456fe2f381a69bf8e7caffb",
@@ -234193,7 +234193,7 @@
       },
       "ui:끝까지 썼지만 네 답 옆에는 근거를 다시 채울 표시가 남았다.:/끝까지 썼지만 네 답 옆에는 근거를 다시 채울 표시가 남았다.": {
         "source_sha256": "b97267a30a66394826ef4339bccd03448fe8ac1e4c0a92240078823f9992f3c1",
-        "target_sha256": "d1bb31bf13c1c8b3cc110f21a7d8d606aead51f2502c0142456a69d0a22ed870"
+        "target_sha256": "b1e8ed00ffb880c1cd15323bb5298bdea6da94c9526a35d701fe2d34922a91a8"
       },
       "ui:끝까지 쓴 한 장:/끝까지 쓴 한 장": {
         "source_sha256": "3d1b53e6d9f1afca49503df30529d72407c5b9f21456fe2f381a69bf8e7caffb",
@@ -242041,7 +242041,7 @@
       }
     }
   },
-  "accepted_sha256": "068726867f5e00fed3fe5b16aa930d7733cff2e3ecbb104deb1a6b72faab6518",
+  "accepted_sha256": "2821ca0d47a838264519d282ca1c58abb893b8a0693fc573aac2892bac92d469",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {
