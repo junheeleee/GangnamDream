@@ -173,5 +173,12 @@
     "ja": "{name}の「次は僕がおごります」がジヨンの画面に届いた。",
     "zh-CN": "{name}发的“下次我请”出现在 Jiyeon 的屏幕上。",
     "zh-TW": "{name}傳的「下次我請」出現在 Jiyeon 的螢幕上。"
+  },
+  "mother_ticket": {
+    "ko": "어머니가 두 장을 포개 쥐고 웃었다. “오는 표는 네 아버지가, 내려가는 표는 내가 끊었지. 하나 앞 기차였으면 국 식기도 전에 일어날 뻔했다.”",
+    "en": "Mother held the tickets together and smiled. “Your dad booked the ride up. I booked the ride home. One train earlier and we’d be getting up before our soup had cooled.”",
+    "ja": "母は切符を二枚重ねて笑った。「行きはお父さん、帰りは私が取ったのよ。一本早かったら、スープが冷める前に席を立つところよ」",
+    "zh-CN": "母亲把两张票叠在手里，笑了。“来的票你爸订的，回去的票我订。要是早一班，汤还没凉我们就得起身了。”",
+    "zh-TW": "母親把兩張票疊在手裡，笑了。「來的票你爸訂的，回去的票我訂。要是早一班，湯還沒涼我們就得起身了。」"
   }
 }

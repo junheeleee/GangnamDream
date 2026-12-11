@@ -207,7 +207,9 @@ static func work_opening() -> String:
 	var text := line("work_papers")
 	if not GameState.current_job.is_empty():
 		text = line("work_record").format({"job": GameState.get_job_display_name()}) + "\n\n" + text
-	if int(FLOW.snapshot().get("routine_receipts", {}).get(str(SHIFT_WEEK), {}).get("warehouse_pay", 0)) > 0:
+	if int(choice_receipt("arc_temptation_01").get("choice_index", -1)) == 0:
+		text += "\n\n" + line("work_early_call")
+	elif int(FLOW.snapshot().get("routine_receipts", {}).get(str(SHIFT_WEEK), {}).get("warehouse_pay", 0)) > 0:
 		text += "\n\n" + line("work_warehouse")
 	return text
 

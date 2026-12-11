@@ -4058,6 +4058,10 @@ func _decision_result(id: String, idx: int, source: String) -> String:
 		source = YEAR_ONE_CONTINUITY.with_investment_advice(id, idx, source)
 		if id == YEAR_ONE_CONTINUITY.DAEUN_FIRST:
 			source += "\n\n" + YEAR_ONE_CONTINUITY.line("store_hint")
+		if id == YEAR_ONE_CONTINUITY.DAEUN_REGULAR and idx == 0:
+			var meal := source.find("\n\n")
+			if meal >= 0:
+				source = YEAR_ONE_CONTINUITY.line("daeun_now") + source.substr(meal)
 		if id == YEAR_ONE_CONTINUITY.DAEUN_REGULAR and idx < 3 and not YEAR_ONE_CONTINUITY.has_first_name():
 			source = YEAR_ONE_CONTINUITY.line("introduce") + "\n\n" + source
 	if id == DECISION_PHONE.TABLE and not _read_only_replay:

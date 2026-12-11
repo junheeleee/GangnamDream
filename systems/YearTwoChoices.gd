@@ -58,6 +58,10 @@ static func opening(id: String, source: String) -> String:
 			var action := contact()
 			if action != "" and GameState.get_year_scene_selection(1) == TABLE:
 				return line("cart_memory" if action == "cart" else "cafe_memory") + "\n\n" + source
+		"arc_34_parents_visit":
+			var table := source.rfind("\n\n")
+			if table >= 0:
+				return source.substr(0, table) + "\n\n" + line("mother_ticket") + source.substr(table)
 		"arc_34_money_attracts_money":
 			var action := str(contact_receipt().get("contact_action", ""))
 			if action in ["text", "counter", "cart"]:
