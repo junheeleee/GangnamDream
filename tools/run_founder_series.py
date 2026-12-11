@@ -81,6 +81,8 @@ def main():
     args.out.mkdir(exist_ok=True, parents=True)
     inputs = [args.profile] + [args.project / s for s in (
         "scenes/MainGame.gd", "scenes/StoryMode.gd", "tools/FounderSeries.gd", "tools/FounderReplay.gd",
+        "tools/FullGameRuntimeTrace.gd", "tools/FullStoryPolicyRun.gd", "systems/InvestmentSystem.gd",
+        "systems/YearOneFilm.gd", "scenes/ui/YearOneInvitation.gd",
         "autoloads/GameState.gd", "autoloads/EventManager.gd", "autoloads/SaveManager.gd",
         "systems/FounderContract.gd", "systems/FullStoryFlow.gd", "systems/InvestBranchBeats.gd", "systems/BranchBeats.gd",
         "content/meta/invest_branch_ledger.json", "content/events/arc_events.json", "content/events/arc_pre_ending.json",
