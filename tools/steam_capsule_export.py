@@ -111,7 +111,7 @@ def load_contract(root: Path = ROOT) -> tuple[dict, list[dict]]:
     for token in ("res://tools/steam_capsules.json", "res://scenes/ui/GangnamWordmark.gd",
                   "STEAM_CAPSULE_EXPORT_DONE count=4 dir=%s", "GANGNAM_QA_OUT",
                   "STORY_NAMEPLATE_QA_NAMESPACE", "get_combined_minimum_size()",
-                  'WordmarkScript.new(int(spec["font_size"]), "")'):
+                  'WordmarkScript.new(int(spec["font_size"]), "", language)'):
         if token not in script:
             raise ValueError(f"renderer source binding absent: {token}")
     if scene.count('path="res://tools/SteamCapsuleExport.gd"') != 1:

@@ -7,17 +7,18 @@ const LATIN := preload("res://assets/branding/gangnam_dream_en.svg")
 var _mark := TextureRect.new()
 
 
-func _init(font_size: int = 66, subtitle: String = "") -> void:
+func _init(font_size: int = 66, subtitle: String = "", language: String = "") -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
-	_mark.texture = KOREAN if LocaleManager.language == "ko" else LATIN
+	var korean := (LocaleManager.language if language.is_empty() else language) == "ko"
+	_mark.texture = KOREAN if korean else LATIN
 	_mark.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_mark.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	_mark.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	_mark.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_mark.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	add_child(_mark)
-	var cap_height := font_size * (0.875 if LocaleManager.language == "ko" else 0.77)
+	var cap_height := font_size * (0.875 if korean else 0.77)
 	_mark.custom_minimum_size = _mark.texture.get_size() * (cap_height / 400.0)
 	if not subtitle.is_empty():
 		var caption := Label.new()

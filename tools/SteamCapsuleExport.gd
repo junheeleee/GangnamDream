@@ -38,7 +38,6 @@ func _ready() -> void:
 	if language not in ["ko", "en"]:
 		_fail("select ko or en for the store artwork")
 		return
-	LocaleManager.language = language
 	var ids := ["main", "header", "small", "vertical"]
 	var dimensions := [Vector2i(1232, 706), Vector2i(920, 430),
 		Vector2i(462, 174), Vector2i(748, 896)]
@@ -62,7 +61,7 @@ func _ready() -> void:
 		surface.size = Vector2(expected)
 		surface.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		viewport.add_child(surface)
-		_build_surface(surface, master, spec, expected)
+		_build_surface(surface, master, spec, expected, language)
 		await get_tree().process_frame
 		await get_tree().process_frame
 		var title := surface.get_node("CapsuleTitle") as CenterContainer
@@ -88,7 +87,7 @@ func _rect(values: Array) -> Rect2:
 
 
 func _build_surface(parent: Control, master: Texture2D, spec: Dictionary,
-		output_size: Vector2i) -> void:
+		output_size: Vector2i, language: String) -> void:
 	var base := ColorRect.new()
 	base.color = Color("#08090c")
 	base.size = Vector2(output_size)
@@ -100,8 +99,8 @@ func _build_surface(parent: Control, master: Texture2D, spec: Dictionary,
 	var art := TextureRect.new()
 	art.texture = region
 	art.position = _rect(spec["art_rect"]).position
-	art.size = _rect(spec["art_rect"]).size
 	art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	art.size = _rect(spec["art_rect"]).size
 	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	art.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	parent.add_child(art)
@@ -120,7 +119,7 @@ func _build_surface(parent: Control, master: Texture2D, spec: Dictionary,
 	title_safe.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	parent.add_child(title_safe)
 	# Empty subtitle is intentional: Steam capsules contain the game title only.
-	var wordmark := WordmarkScript.new(int(spec["font_size"]), "")
+	var wordmark := WordmarkScript.new(int(spec["font_size"]), "", language)
 	var bounds := title_safe.size
 	bounds.y = minf(bounds.y, float(spec["font_size"]) * 2.24)
 	wordmark.fit_inside(bounds)
