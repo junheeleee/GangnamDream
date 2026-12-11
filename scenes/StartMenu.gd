@@ -405,7 +405,7 @@ func _title_wordmark(font_size: int = 66) -> VBoxContainer:
 	return GangnamWordmarkScript.new(font_size)
 
 func _input(event):
-	if SceneTransition.card_blocks_input():
+	if SceneTransition.blocks_transition_event(event):
 		get_viewport().set_input_as_handled()
 		return
 	ControllerHints.track_input_source(event)
@@ -2106,7 +2106,7 @@ func _load_slot(slot):
 		BuildInfoScript.apply_window_title(
 			get_window(), DemoCoreLoopV2Script.requested(),
 			not LocaleManager.is_korean())
-		SceneTransition.go(SaveManager.loaded_scene_path())
+		SceneTransition.go(SaveManager.loaded_scene_path(), false, -1.0, true)
 
 # ── UI 헬퍼 ────────────────────────────────────────────────────
 func _label(text, size, color, align) -> Label:

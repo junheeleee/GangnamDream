@@ -15,13 +15,13 @@ const DIRECT_INPUT_SCENES: Array[String] = [
 ]
 const DIRECT_INPUT_CASES: Array[Dictionary] = [
 	{"path": "res://scenes/BlackjackTable.gd", "state": "_stake"},
-	{"path": "res://scenes/BaccaratTable.gd", "state": "_active_stake"},
+	{"path": "res://scenes/BaccaratTable.gd", "state": "_choosing_chip"},
 	{"path": "res://scenes/SlotMachineGame.gd", "state": "_active_stake"},
 	{"path": "res://scenes/RouletteTable.gd", "state": "_stake"},
 	{"path": "res://scenes/BigWheelGame.gd", "state": "_stake"},
 	{"path": "res://scenes/DaiSaiTable.gd", "state": "_stake"},
 	{"path": "res://scenes/HoldemClub.gd", "state": "_buy_in"},
-	{"path": "res://scenes/RaceTrack.gd", "state": "_pad_stake_idx"},
+	{"path": "res://scenes/RaceTrack.gd", "state": "_race_tools"},
 	{"path": "res://scenes/JeongseonCasino.gd", "state": "_glossary_overlay"},
 ]
 const MAJOR_INPUT_CASES: Array[Dictionary] = [
@@ -506,6 +506,20 @@ func _exercise_major_stake_route(test_case: Dictionary) -> void:
 		tutorial.call("_dismiss", false)
 		await get_tree().process_frame
 		await get_tree().process_frame
+	if tutorial_id == "baccarat":
+		var cash := float(GameState.money)
+		await _major_axis_value(JOY_AXIS_TRIGGER_RIGHT, 0.8)
+		await _major_axis_value(JOY_AXIS_TRIGGER_RIGHT, 0.0)
+		_expect(surface.get("_phase") == 0 and float(GameState.money) == cash, "Empty baccarat deal charged cash")
+		await _press_key(KEY_ENTER)
+		var wager := int(surface.call("_total_bet"))
+		var chip := int(surface.get("_active_stake"))
+		await _major_axis_value(JOY_AXIS_TRIGGER_RIGHT, 0.8)
+		await _major_axis_value(JOY_AXIS_TRIGGER_RIGHT, 0.9)
+		await _major_axis_value(JOY_AXIS_TRIGGER_RIGHT, 0.0)
+		_expect(wager > 0 and surface.get("_phase") == 1 and float(GameState.money) == cash - wager and int(surface.get("_active_stake")) == chip, "Prepared baccarat trigger must deal exactly once")
+		await _dispose_keyboard_surface(surface)
+		return
 	var initial_value := int(surface.get(state_name))
 	var initial_index := initial_value if bool(test_case.get("index_state", false)) \
 			else options.find(initial_value)
@@ -688,7 +702,9 @@ func _check_baccarat_keyboard() -> void:
 		return
 	var first_stake := int(table.get("_active_stake"))
 	await _press_key(KEY_X)
-	_expect(int(table.get("_active_stake")) != first_stake, "baccarat X did not change stake")
+	await _press_key(KEY_RIGHT)
+	await _press_key(KEY_ENTER)
+	_expect(int(table.get("_active_stake")) != first_stake, "baccarat chip picker did not change stake")
 	await _press_key(KEY_ENTER)
 	_expect(int(table.get("_bet_p")) > 0, "baccarat Enter did not place a Player bet")
 	await _press_key(KEY_DOWN)
@@ -774,7 +790,9 @@ func _check_racetrack_keyboard() -> void:
 	track.call("open")
 	await get_tree().process_frame
 	await _press_key(KEY_X)
-	_expect(int(track.get("_pad_stake_idx")) == 1, "racetrack X did not change stake")
+	_expect(int(track.get("_race_tools")) == 0, "racetrack X did not select the tipster")
+	await _press_key(KEY_ESCAPE)
+	await _press_key(KEY_PAGEDOWN)
 	await _press_key(KEY_ENTER)
 	var picks: Array = track.get("_picks")
 	_expect(picks.size() == 1, "racetrack Enter did not select a horse")

@@ -84,6 +84,9 @@ func open() -> void:
 	_refresh_balance()
 	_refresh_pad_cursor()
 
+func _input(event: InputEvent) -> void:
+	ControllerHints.route_table_stick(event, self)
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not visible:
 		return

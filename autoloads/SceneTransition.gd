@@ -25,6 +25,31 @@ var _tween: Tween
 var _transition_alpha: float = 0.0
 var _black_cut := false
 var _card_handoff := false
+var _pending_destination := ""
+var _menu_handoff := false
+var _confirm_quiet := 0.0
+
+func _process(delta: float) -> void:
+	_confirm_quiet = maxf(0.0, _confirm_quiet - delta)
+
+func blocks_transition_event(event: InputEvent) -> bool:
+	var transitioning := not _pending_destination.is_empty()
+	if event.is_action("ui_accept") and ((_menu_handoff and transitioning) or _confirm_quiet > 0.0):
+		_confirm_quiet = 0.22
+		return true
+	return transitioning or card_blocks_input()
+
+func _destination_ready() -> void:
+	var scene := get_tree().current_scene
+	if scene and scene.scene_file_path == _pending_destination:
+		_pending_destination = ""
+		_menu_handoff = false
+
+func _change_scene(path: String) -> void:
+	if path == _pending_destination and get_tree().change_scene_to_file(path) != OK:
+		_pending_destination = ""
+		_menu_handoff = false
+		fade_in()
 
 ## A full-screen reading has finished. Keep its black boundary across deferred
 ## week routing and scene replacement until the actual destination is ready.
@@ -41,8 +66,8 @@ func card_blocks_input() -> bool:
 	return _card_handoff and _transition_alpha > 0.0
 
 
-func _input(_event: InputEvent) -> void:
-	if card_blocks_input():
+func _input(event: InputEvent) -> void:
+	if blocks_transition_event(event):
 		get_viewport().set_input_as_handled()
 
 const FADE_TIME := 0.35
@@ -67,6 +92,8 @@ func is_ward_home_return(event: Dictionary) -> bool:
 	return ImageRegistry.resolve_contextual_background_id(background) == "goshiwon_room"
 
 func _ready():
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	get_tree().scene_changed.connect(_destination_ready)
 	layer = 128  # 최상단 (모달 등 위)
 	_overlay = ColorRect.new()
 	_overlay.color = Color(0, 0, 0, 0)
@@ -186,10 +213,14 @@ func _refresh_playtest_marker() -> void:
 		)
 
 # 씬 전환: 페이드아웃 → 씬 변경
-func go(scene_path: String, black_cut: bool = false, fade_seconds: float = -1.0):
+func go(scene_path: String, black_cut: bool = false, fade_seconds: float = -1.0, title_continue := false):
+	if scene_path == _pending_destination:
+		return
 	if _card_handoff:
 		go_covered(scene_path)
 		return
+	_menu_handoff = title_continue or scene_path.ends_with("/StartMenu.tscn")
+	_pending_destination = scene_path
 	_black_cut = black_cut or scene_path == "res://scenes/StoryMode.tscn"
 	if _tween:
 		_tween.kill()
@@ -199,19 +230,22 @@ func go(scene_path: String, black_cut: bool = false, fade_seconds: float = -1.0)
 	_tween.tween_method(_set_transition_alpha, _transition_alpha, 1.0,
 		fade_seconds if fade_seconds >= 0.0 else _fade_time_for_state())
 	_tween.tween_callback(func():
-		get_tree().change_scene_to_file(scene_path)
+		_change_scene(scene_path)
 	)
 
 ## 이미 화면이 완전히 덮인 상태에서 중간 씬을 노출하지 않고 다음 씬으로 넘긴다.
 ## 연속 StoryMode 큐가 MainGame/AP 화면을 한 프레임 비추는 것을 막는 용도다.
 func go_covered(scene_path: String) -> void:
+	if scene_path == _pending_destination:
+		return
+	_pending_destination = scene_path
 	_black_cut = _black_cut or scene_path == "res://scenes/StoryMode.tscn"
 	if _tween:
 		_tween.kill()
 		_tween = null
 	_overlay.mouse_filter = Control.MOUSE_FILTER_STOP
 	_set_transition_alpha(1.0)
-	get_tree().call_deferred("change_scene_to_file", scene_path)
+	_change_scene.call_deferred(scene_path)
 
 # 새 씬 로드 후 페이드인 — 각 씬의 _ready() 마지막에 호출
 func fade_in(black_cut: bool = false):

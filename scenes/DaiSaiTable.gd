@@ -152,6 +152,9 @@ func _process(delta: float) -> void:
 		set_process(false)
 		_finish_roll()
 
+func _input(event: InputEvent) -> void:
+	ControllerHints.route_table_stick(event, self)
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not visible:
 		return
@@ -909,7 +912,7 @@ func _refresh_pad_hint() -> void:
 	_pad_hint_lbl.visible = show_hint
 	if not show_hint:
 		return
-	_pad_hint_lbl.bbcode_text = _tr(
+	_pad_hint_lbl.text = _tr(
 		"[b]%s[/b] · %s  [%s/%s] 모드  [%s] 선택/굴림  [%s/%s] 칩 −/+  [%s] 칩 +  [%s] 규칙  [%s] 뒤로",
 		"[b]%s[/b] · %s  [%s/%s] Mode  [%s] Select/Roll  [%s/%s] Stake −/+  [%s] Stake +  [%s] Rules  [%s] Back"
 	) % [
@@ -924,6 +927,12 @@ func _refresh_pad_hint() -> void:
 		ControllerHints.north(),
 		ControllerHints.east(),
 	]
+	if _phase == Phase.IDLE:
+		var bet := _pad_current_bet()
+		if _bet_type == int(bet.type) and _selected == int(bet.selected):
+			_pad_hint_lbl.text = _tr("[%s] %s 걸고 굴림", "[%s] Wager %s and roll") % [
+				ControllerHints.south(), GameState.format_money(_stake)] + "  ·  " + _pad_hint_lbl.text
+
 
 func _refresh_history() -> void:
 	if not is_instance_valid(_history_box):

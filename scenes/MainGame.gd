@@ -21858,6 +21858,11 @@ func _unhandled_input(event):
 		get_viewport().set_input_as_handled()
 		return
 	if GameState.is_game_over:
+		if modal_layer and modal_layer.visible and _modal_kind == "ending":
+			var ending_direction := ControllerHints.major_direction(event)
+			if ending_direction != 0:
+				_ending_change_major(ending_direction)
+				get_viewport().set_input_as_handled()
 		return
 	# Mini-games own their own cancel/pause semantics. Opening the global save
 	# menu after a V2 action has been armed but before it resolves would persist

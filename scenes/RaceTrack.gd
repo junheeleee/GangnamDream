@@ -46,6 +46,7 @@ var _tip: Dictionary = {}        # 이번 경주 정보상 팁
 var _tip_seen: bool = false      # 이번 경주 팁을 샀는가
 var skip_countdown_for_smoke: bool = false
 var _pad_navigation_active: bool = false
+var _race_tools := -1 # -1 horses, 0 tipster, 1 skip
 var _pad_horse_idx: int = 0
 var _pad_stake_idx: int = 0
 var _pad_result_idx: int = 0
@@ -228,6 +229,9 @@ func open() -> void:
 	HW.ensure(_world, _rng)
 	_new_race()
 
+func _input(event: InputEvent) -> void:
+	ControllerHints.route_table_stick(event, self)
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not visible:
 		return
@@ -254,6 +258,27 @@ func _unhandled_input(event: InputEvent) -> void:
 	var handled := false
 	match _phase:
 		Phase.BETTING:
+			if _race_tools >= 0:
+				if event.is_action_pressed("ui_cancel") or ControllerHints.secondary_pressed(event):
+					_race_tools = -1
+				elif event.is_action_pressed("ui_down") or event.is_action_pressed("ui_right"):
+					_race_tools = 1
+				elif event.is_action_pressed("ui_up") or event.is_action_pressed("ui_left"):
+					_race_tools = 0 if not _tip_seen else 1
+				elif event.is_action_pressed("ui_accept"):
+					if _race_tools == 1:
+						_new_race()
+					else:
+						_consult_dealer()
+					get_viewport().set_input_as_handled()
+					return
+				elif ControllerHints.details_pressed(event):
+					_pad_show_rules()
+				else:
+					return
+				_render()
+				get_viewport().set_input_as_handled()
+				return
 			if major_direction != 0:
 				handled = _pad_cycle_stake(major_direction)
 			elif event.is_action_pressed("ui_up"):
@@ -265,7 +290,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			elif event.is_action_pressed("gd_tab_next") or event.is_action_pressed("ui_right"):
 				handled = _pad_cycle_bet_type(1)
 			elif ControllerHints.secondary_pressed(event):
-				handled = _pad_cycle_stake(1)
+				_race_tools = 1 if _tip_seen else 0
+				_render()
+				handled = true
 			elif event.is_action_pressed("ui_accept"):
 				handled = _pad_accept_betting()
 			elif event.is_action_pressed("ui_cancel"):
@@ -360,6 +387,7 @@ func _pad_show_rules() -> bool:
 	return true
 
 func _new_race() -> void:
+	_race_tools = -1
 	_set_background(BG_BETTING_PATH, 0.35, 0.75)
 	var info: float = float(GameState.intelligence)
 	_race = HW.make_card(_world, _rng, info)
@@ -508,7 +536,7 @@ func _render_betting() -> void:
 		var badge: String = ""
 		if sel:
 			badge = ("[color=#ffe14d]%s[/color] " % PICK_BADGE[pos]) if ordered else _tr("[color=#ffe14d]선택[/color] ", "[color=#ffe14d]PICK[/color] ")
-		if show_pad and i == _pad_horse_idx:
+		if show_pad and _race_tools < 0 and i == _pad_horse_idx:
 			badge = "[color=#f0b429]▶[/color] " + badge
 		# 2줄: 1) 이름·★·배당  2) 최근전적·통산·선호
 		var line2: String = _tr("[color=#5a6478]    최근 %s · %s · 선호 %dm/%s/%s[/color]", "[color=#5a6478]    Recent %s · %s · Prefers %dm/%s/%s[/color]") % [
@@ -528,7 +556,7 @@ func _render_betting() -> void:
 		st.border_width_left = 4
 		st.set_corner_radius_all(5)
 		st.content_margin_left = 12
-		if show_pad and i == _pad_horse_idx:
+		if show_pad and _race_tools < 0 and i == _pad_horse_idx:
 			st.bg_color = st.bg_color.lightened(0.08)
 			st.border_color = Color("#f0b429")
 			st.set_border_width_all(2)
@@ -559,8 +587,8 @@ func _render_betting() -> void:
 	# 정보상 (오늘의 한 마리 — 진짜일까 함정일까)
 	_build_dealer_row(bet_panel)
 	_add_pad_hint(bet_panel, _tr(
-		"[b]패드[/b]  ↑↓ 말 · ←→/%s/%s 종류 · %s/%s 금액 −/+ · %s 금액 + · %s 선택/베팅 · %s 취소 · %s 규칙",
-		"[b]Pad[/b]  ↑↓ Horse · ←→/%s/%s Type · %s/%s Stake −/+ · %s Stake + · %s Pick/Bet · %s Undo · %s Rules"
+		"[b]패드[/b]  ↑↓ 말 · ←→/%s/%s 종류 · %s/%s 금액 −/+ · %s 제보/패스 · %s 선택/베팅 · %s 취소 · %s 규칙",
+		"[b]Pad[/b]  ↑↓ Horse · ←→/%s/%s Type · %s/%s Stake −/+ · %s Tip/Skip · %s Pick/Bet · %s Undo · %s Rules"
 	) % [
 		ControllerHints.shoulder_l(), ControllerHints.shoulder_r(),
 		ControllerHints.trigger_l(), ControllerHints.trigger_r(),
@@ -608,13 +636,15 @@ func _render_betting() -> void:
 		b.disabled = (not ready) or (GameState.money < float(amt))
 		var a: int = amt
 		b.pressed.connect(func(): _place_bet(float(a)))
-		if show_pad and stake_i == _pad_stake_idx:
+		if show_pad and _race_tools < 0 and stake_i == _pad_stake_idx:
 			_mark_pad_button(b)
 		row.add_child(b)
 	var skip := Button.new()
 	skip.text = _tr("이 경주 패스 ▷", "Skip Race ▷")
 	_style(skip, "#1a1a22", "#3a3a4a")
 	skip.pressed.connect(_new_race)
+	if _race_tools == 1:
+		_mark_pad_button(skip)
 	row.add_child(skip)
 
 func _set_bet_type(t: int) -> void:
@@ -635,6 +665,8 @@ func _build_dealer_row(parent) -> void:
 			b.text = _tr("정보상에게 듣기   -3,000   (오늘의 한 마리...)", "Ask Tipster   -3,000   (today's one horse...)")
 			_style(b, "#1c1726", "#5a4a7a")
 			b.pressed.connect(_consult_dealer)
+		if _race_tools == 0:
+			_mark_pad_button(b)
 		parent.add_child(b)
 		if FULL_STORY_FLOW.is_full_run():
 			var history := Label.new()
@@ -672,6 +704,7 @@ func _consult_dealer() -> void:
 	GameState.stats_changed.emit()
 	_tip = HW.gen_tip(_race, _rng, float(GameState.intelligence), MetaProgression.get_mastery("racetrack") >= 2)
 	_tip_seen = true
+	_race_tools = -1
 	AudioManager.play("open_modal")
 	_render()
 

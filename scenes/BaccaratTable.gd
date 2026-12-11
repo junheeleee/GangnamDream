@@ -47,6 +47,7 @@ const STAKE_LADDER := preload("res://systems/GambleStakeLadder.gd")
 var _session_stakes: Array = STAKE_OPTIONS.duplicate()
 var _vip := false
 var _commission: float = 0.0      # 누적 미납 커미션(뱅커 승)
+var _choosing_chip := false
 var _pad_cursor_idx: int = 0
 var _pad_navigation_active: bool = false
 
@@ -104,6 +105,7 @@ func _tr(ko: String, en: String) -> String:
 
 # ── 진입/종료 ──────────────────────────────────────────────────
 func open() -> void:
+	_choosing_chip = false
 	_shoe = BAC.new_shoe(_rng)
 	_road = []
 	_rounds = 0; _net = 0.0; _p_wins = 0; _b_wins = 0; _ties = 0
@@ -166,6 +168,9 @@ func _process(delta: float) -> void:
 	_render()
 	_screen_flash(Color("#d4a020") if step["side"] == "player" else Color("#e85d5d"), 0.06, 0.14)
 
+func _input(event: InputEvent) -> void:
+	ControllerHints.route_table_stick(event, self)
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not visible:
 		return
@@ -191,10 +196,19 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	var handled := false
 	if major_direction != 0:
-		if _phase == Phase.BETTING:
-			handled = _pad_cycle_stake(major_direction)
-		else:
-			handled = true
+		handled = true
+		if _phase == Phase.BETTING and not _choosing_chip:
+			if major_direction > 0 and not event is InputEventKey:
+				_deal()
+			else:
+				_pad_cycle_stake(major_direction)
+	elif _choosing_chip:
+		handled = true
+		if event.is_action_pressed("ui_left") or event.is_action_pressed("ui_right"):
+			_pad_cycle_stake(-1 if event.is_action_pressed("ui_left") else 1)
+		elif event.is_action_pressed("ui_cancel") or event.is_action_pressed("ui_accept") or ControllerHints.secondary_pressed(event):
+			_choosing_chip = false
+			_render()
 	elif event.is_action_pressed("gd_tab_prev"):
 		handled = _pad_cycle_target(-1)
 	elif event.is_action_pressed("gd_tab_next"):
@@ -212,7 +226,10 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("ui_cancel"):
 		handled = _pad_cancel()
 	elif ControllerHints.secondary_pressed(event):
-		handled = _pad_cycle_stake(1)
+		handled = true
+		if _phase == Phase.BETTING:
+			_choosing_chip = true
+			_render()
 	elif ControllerHints.details_pressed(event):
 		handled = _pad_show_rules()
 
@@ -1011,20 +1028,14 @@ func _add_pad_hint(parent: VBoxContainer) -> void:
 	hint.add_theme_font_size_override("normal_font_size", 11)
 	hint.add_theme_color_override("default_color", Color("#aeb6ca"))
 	_f(hint, true)
-	hint.bbcode_text = _tr(
-		"[b]%s[/b]  [%s/%s] 존  [%s] 칩/딜  [%s/%s] 단위 −/+  [%s] 단위 +  [%s] 규칙  [%s] 취소",
-		"[b]%s[/b]  [%s/%s] Zone  [%s] Bet/Deal  [%s/%s] Unit −/+  [%s] Unit +  [%s] Rules  [%s] Cancel"
-	) % [
-		_pad_target_label(),
-		ControllerHints.shoulder_l(),
-		ControllerHints.shoulder_r(),
-		ControllerHints.south(),
-		ControllerHints.trigger_l(),
-		ControllerHints.trigger_r(),
-		ControllerHints.west(),
-		ControllerHints.north(),
-		ControllerHints.east(),
-	]
+	if _choosing_chip:
+		hint.text = _tr("칩 %s · ← → 금액 · [%s] 완료", "Chip %s · ← → amount · [%s] Done") % [GameState.format_money(_active_stake), ControllerHints.south()]
+	else:
+		hint.text = _tr("%s · [%s] 칩 놓기/딜 · [%s] 칩 %s · [%s] 딜 %s · [%s] 규칙 · [%s] 취소",
+			"%s · [%s] Bet/Deal · [%s] Chip %s · [%s] Deal %s · [%s] Rules · [%s] Undo") % [
+			_pad_target_label(), ControllerHints.south(), ControllerHints.west(), GameState.format_money(_active_stake),
+			ControllerHints.trigger_r() if ControllerHints.is_pad_active() else _tr("딜", "Deal"),
+			GameState.format_money(_total_bet()), ControllerHints.north(), ControllerHints.east()]
 	parent.add_child(hint)
 
 func _get_bet_for_type(type: String) -> int:

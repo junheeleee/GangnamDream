@@ -215,6 +215,9 @@ func _process(delta: float) -> void:
 				return
 			_spin_phase_count = SPIN_PHASES[_spin_phase_idx]["count"]
 
+func _input(event: InputEvent) -> void:
+	ControllerHints.route_table_stick(event, self)
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not visible:
 		return

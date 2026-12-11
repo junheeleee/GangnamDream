@@ -1528,6 +1528,15 @@ func _build_story_audio_settings_button() -> void:
 	_audio_settings_button.pressed.connect(_open_audio_settings)
 	add_child(_audio_settings_button)
 
+# A modal owns both GUI navigation and story callbacks. Setting this on the
+# scene root also covers controls the story rebuilds while a modal is open.
+func _contain_story_popup(overlay: Control) -> void:
+	overlay.focus_behavior_recursive = Control.FOCUS_BEHAVIOR_ENABLED
+	focus_behavior_recursive = Control.FOCUS_BEHAVIOR_DISABLED
+
+func _story_popup_open() -> bool:
+	return is_instance_valid(_audio_settings_popup) or is_instance_valid(_dialogue_log_popup)
+
 func _open_audio_settings() -> void:
 	if is_instance_valid(_audio_settings_popup) \
 			or is_instance_valid(_dialogue_log_popup):
@@ -1544,6 +1553,7 @@ func _create_story_settings_popup(focus_key: String, play_open_sound: bool) -> v
 	overlay.z_index = 120
 	add_child(overlay)
 	_audio_settings_popup = overlay
+	_contain_story_popup(overlay)
 	overlay.tree_exited.connect(func():
 		if _audio_settings_popup == overlay:
 			_audio_settings_popup = null)
@@ -1968,7 +1978,9 @@ func _close_audio_settings() -> void:
 	_story_text_size_buttons.clear()
 	_story_text_speed_buttons.clear()
 	_story_language_buttons.clear()
+	popup.hide()
 	popup.queue_free()
+	focus_behavior_recursive = Control.FOCUS_BEHAVIOR_INHERITED
 	_resume_story_countdown_after_settings()
 	_play_story_control("close", -14.0)
 	if is_instance_valid(_audio_settings_previous_focus):
@@ -2010,6 +2022,7 @@ func _create_dialogue_log_popup() -> void:
 	overlay.z_index = 120
 	add_child(overlay)
 	_dialogue_log_popup = overlay
+	_contain_story_popup(overlay)
 	overlay.tree_exited.connect(func():
 		if _dialogue_log_popup == overlay:
 			_dialogue_log_popup = null)
@@ -2323,7 +2336,9 @@ func _close_dialogue_log() -> void:
 	_dialogue_log_popup = null
 	_dialogue_log_scroll = null
 	_dialogue_log_close_button = null
+	popup.hide()
 	popup.queue_free()
+	focus_behavior_recursive = Control.FOCUS_BEHAVIOR_INHERITED
 	_resume_story_countdown_after_settings()
 	_play_story_control("close", -14.0)
 	if is_instance_valid(_dialogue_log_previous_focus):
@@ -2344,6 +2359,7 @@ func _rebuild_story_settings_popup(focus_key: String) -> void:
 	_story_text_size_buttons.clear()
 	_story_text_speed_buttons.clear()
 	_story_language_buttons.clear()
+	old_popup.hide()
 	old_popup.queue_free()
 	_create_story_settings_popup(focus_key, false)
 
@@ -2367,6 +2383,7 @@ func _replace_story_popup_with_save_page() -> void:
 		_story_text_size_buttons.clear()
 		_story_text_speed_buttons.clear()
 		_story_language_buttons.clear()
+		old_popup.hide()
 		old_popup.queue_free()
 	_create_story_save_popup()
 
@@ -2378,6 +2395,7 @@ func _create_story_save_popup() -> void:
 	overlay.z_index = 120
 	add_child(overlay)
 	_audio_settings_popup = overlay
+	_contain_story_popup(overlay)
 	overlay.set_meta("story_settings_surface", "save")
 	overlay.tree_exited.connect(func():
 		if _audio_settings_popup == overlay:
@@ -2745,6 +2763,7 @@ func _return_to_story_settings() -> void:
 	if is_instance_valid(_audio_settings_popup):
 		var old_popup := _audio_settings_popup
 		_audio_settings_popup = null
+		old_popup.hide()
 		old_popup.queue_free()
 	_create_story_settings_popup("save", false)
 
@@ -10037,8 +10056,10 @@ func _hands_on_text(key: String) -> String:
 
 
 func _input(event: InputEvent) -> void:
-	if SceneTransition.card_blocks_input():
+	if SceneTransition.blocks_transition_event(event):
 		get_viewport().set_input_as_handled()
+		return
+	if _story_popup_open() or is_instance_valid(_activities):
 		return
 	# Intercept confirmation before the focused keypad button or writing surface
 	# owns it. Consume its release too, even if completing reveals choices.
@@ -10106,7 +10127,10 @@ func _unhandled_input(event: InputEvent):
 			get_viewport().set_input_as_handled()
 			return
 		if event.is_action_pressed("gd_menu") or event.is_action_pressed("ui_cancel"):
-			_close_audio_settings()
+			if _audio_settings_popup.get_meta("story_settings_surface", "") == "save":
+				_return_to_story_settings()
+			else:
+				_close_audio_settings()
 		get_viewport().set_input_as_handled()
 		return
 	if major_direction != 0:
@@ -10628,30 +10652,25 @@ func _make_choice_button(text: String, idx: int, display_num: int = -1,
 	var veil_focus := choice_hover.darkened(0.35)
 	veil_focus.a = 0.72
 	var normal = _story_panel_style(veil, panel_border, 6, 18, 9, 3)
-	var hover = normal.duplicate()
-	hover.bg_color = veil_focus
-	hover.border_color = focus_col
 	var focus = normal.duplicate()
 	focus.bg_color = veil_focus
 	focus.border_color = focus_col
 	normal.set_border_width_all(0)
-	for lit in [hover, focus]:
-		lit.set_border_width_all(0)
-		lit.border_width_bottom = 2
-		lit.border_color = Color(UIStyle.UI_INK_FOCUS)
+	focus.set_border_width_all(0)
+	focus.border_width_bottom = 2
+	focus.border_color = Color(UIStyle.UI_INK_FOCUS)
 	var pressed = normal.duplicate()
 	pressed.bg_color = veil_focus.darkened(0.2)
 	pressed.border_color = focus_col.darkened(0.12)
 	UIStyle.apply_ink_surface_depth(normal, 1, 0.32, 1)
-	UIStyle.apply_ink_surface_depth(hover, 2, 0.42, 1)
 	UIStyle.apply_ink_surface_depth(focus, 2, 0.46, 1)
 	UIStyle.apply_ink_pressed_depth(pressed, 1)
 	btn.add_theme_stylebox_override("normal", normal)
-	btn.add_theme_stylebox_override("hover", hover)
+	btn.add_theme_stylebox_override("hover", normal)
 	btn.add_theme_stylebox_override("pressed", pressed)
 	btn.add_theme_stylebox_override("focus", focus)
 	btn.add_theme_color_override("font_color", text_col)
-	btn.add_theme_color_override("font_hover_color", focus_col)
+	btn.add_theme_color_override("font_hover_color", text_col)
 	btn.add_theme_color_override("font_focus_color", focus_col)
 	_register_story_font(btn, "font_size", 18)
 	btn.set_meta("choice_index", idx)
@@ -10659,7 +10678,11 @@ func _make_choice_button(text: String, idx: int, display_num: int = -1,
 	if _font:
 		btn.add_theme_font_override("font", _font)
 	UIStyle.apply_ink_text_depth(btn, "choice")
-	btn.mouse_entered.connect(btn.grab_focus)
+	btn.gui_input.connect(func(event: InputEvent):
+		if event is InputEventMouseMotion and event.relative != Vector2.ZERO \
+				and not _story_popup_open() and not btn.disabled and not btn.has_focus():
+			btn.grab_focus()
+	)
 	if hold_seconds > 0.0:
 		_arm_hold_choice(btn, idx, hold_seconds)
 	else:
@@ -10903,6 +10926,8 @@ func _apply_choice_result_visual(choice: Dictionary) -> void:
 		BGMPlayer.update_event_ambience(result_event, "", result_background_id)
 
 func _on_choice(idx: int):
+	if _story_popup_open() or is_instance_valid(_activities):
+		return
 	if _transitioning or _story_scene_transition_active \
 			or _pending_after_result:
 		return

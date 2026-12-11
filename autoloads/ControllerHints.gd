@@ -52,7 +52,73 @@ func _ready() -> void:
 	_detect()
 	_input_mode = InputMode.GAMEPAD if not Input.get_connected_joypads().is_empty() else InputMode.KEYBOARD_MOUSE
 
+# The five custom table cursors use digital steps, not raw axis sample frequency.
+const STICK_PRESS := 0.55
+const STICK_RELEASE := 0.35
+const STICK_REPEAT_DELAY := 0.38
+const STICK_REPEAT_INTERVAL := 0.12
+var _stick_owner: WeakRef
+var _stick_device := -1
+var _stick_axes := Vector2.ZERO
+var _stick_action: StringName = &""
+var _stick_wait := 0.0
+
+func route_table_stick(event: InputEvent, table: Control) -> void:
+	if not table.is_visible_in_tree() or not event is InputEventJoypadMotion:
+		return
+	var motion := event as InputEventJoypadMotion
+	if motion.axis != JOY_AXIS_LEFT_X and motion.axis != JOY_AXIS_LEFT_Y:
+		return
+	if not _stick_owner or _stick_owner.get_ref() != table or motion.device != _stick_device:
+		_reset_table_stick()
+		_stick_owner = weakref(table)
+		_stick_device = motion.device
+	_stick_axes[motion.axis] = motion.axis_value
+	var horizontal := absf(_stick_axes.x) >= absf(_stick_axes.y)
+	# Around a diagonal keep the current axis until the other clearly dominates.
+	if not _stick_action.is_empty() and absf(absf(_stick_axes.x) - absf(_stick_axes.y)) < 0.15:
+		horizontal = _stick_action in [&"ui_left", &"ui_right"]
+	var value := _stick_axes.x if horizontal else _stick_axes.y
+	var direction: StringName = (&"ui_right" if value > 0 else &"ui_left") if horizontal else (&"ui_down" if value > 0 else &"ui_up")
+	if absf(value) < STICK_RELEASE or (absf(value) < STICK_PRESS and direction != _stick_action):
+		_stick_action = &""
+	elif absf(value) >= STICK_PRESS and direction != _stick_action:
+		track_input_source(event)
+		_stick_action = direction
+		_stick_wait = STICK_REPEAT_DELAY
+		_send_table_step(table)
+	table.get_viewport().set_input_as_handled()
+
+func _send_table_step(table: Control) -> void:
+	var step := InputEventAction.new()
+	step.action = _stick_action
+	step.device = _stick_device
+	step.pressed = true
+	table.get_viewport().push_input(step, true)
+	var release := step.duplicate() as InputEventAction
+	release.pressed = false
+	table.get_viewport().push_input(release, true)
+
+func _process(delta: float) -> void:
+	if _stick_action.is_empty():
+		return
+	var table := _stick_owner.get_ref() as Control if _stick_owner else null
+	if not is_instance_valid(table) or not table.is_visible_in_tree() or not table.can_process():
+		_reset_table_stick()
+		return
+	_stick_wait -= delta
+	if _stick_wait <= 0:
+		_stick_wait = STICK_REPEAT_INTERVAL
+		_send_table_step(table)
+
+func _reset_table_stick() -> void:
+	_stick_owner = null
+	_stick_axes = Vector2.ZERO
+	_stick_action = &""
+
 func _on_joy_changed(device: int, connected: bool) -> void:
+	if not connected and device == _stick_device:
+		_reset_table_stick()
 	if connected:
 		# Seed from the physical state instead of assuming both triggers are held.
 		# A held reconnect remains suppressed until release, while a neutral
@@ -306,6 +372,8 @@ func brand_name() -> String:
 
 ## 패드 조작 시 마우스 커서 자동 숨김 / 마우스 이동 시 다시 표시
 func _input(event: InputEvent) -> void:
+	if event.is_pressed() and (event is InputEventJoypadButton or event is InputEventKey or event is InputEventMouseButton):
+		_reset_table_stick()
 	_process_major_event(event)
 	track_input_source(event)
 

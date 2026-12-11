@@ -2,11 +2,15 @@
 
 Updated: 2026-11-30
 
+## Table controls
+
+In baccarat, RT/R2/ZR deals the displayed total once when chips are on the table. Release before dealing again. West opens the chip selector, Left/Right changes its value, and South or East returns. The Deal row remains available with South. At the track, West selects Tip/Skip, directions move between them, South buys the displayed tip or skips the race, and North opens rules. Trifecta uses South to buy after three picks. Dai Sai displays the wager for the highlighted roll. Roulette retains LB then South for the outside-bet spin.
+
 ## Release Position
 
 Gangnam Dream is designed around one semantic command model rather than literal focus traversal. Keyboard, mouse, and gamepad may present different labels, but they must reach the same decisions and never change simulation results.
 
-The current public release demo is `story_demo_rc` M01-M06 (24 internal weeks),
+The current public release demo is `story_demo_rc` M01-M12 (48 internal weeks),
 whose structure and scope have user GO. The recorded 24-week keyboard, mouse,
 planner, AP, and CTA runs below belong to the legacy/internal `demo_rc` W1-W24 V2
 compatibility and regression lane; they are not the identity or public-candidate
@@ -35,7 +39,7 @@ time.
 | Casino hub and direct games | Q/E, PageUp/PageDown, X, Y, Enter, Esc | Direct click | LB/RB group, LT/RT stake, X/Y, A/B | L1/R1 group, L2/R2 stake, Square/Triangle, Cross/Circle | L/R group, ZL/ZR stake, Y/X, B/A | Nine scenes, 18 secondary routes, eight reversible major routes |
 | Vibration | N/A | N/A | On/off + strength | On/off + strength | On/off + strength | Title/Main/Story persistence, immediate stop, named cue profiles; physical feel pending |
 
-Physical-position names are canonical: South confirms, East cancels, West performs the contextual secondary action, and North opens details/rules. L1/R1 move between sibling tabs, groups, or action families; L2/R2 move a page or reversibly decrease/increase a coarse value. Triggers never confirm, save, load, buy, commit, advance time, exit, or delete. `ControllerHints` owns all visible labels. No game scene may hardcode Xbox letters.
+Physical-position names are canonical: South confirms, East cancels, West performs the contextual secondary action, and North opens details/rules. L1/R1 move between sibling tabs, groups, or action families; L2/R2 move a page or reversibly decrease/increase a coarse value. Except for a prepared baccarat deal, triggers never confirm, save, load, buy, commit, advance time, exit, or delete. `ControllerHints` owns all visible labels. No game scene may hardcode Xbox letters.
 
 The keyboard equivalent is equally semantic: `Enter` confirms, `Esc` backs out, `X` performs the contextual secondary action, `Y` opens rules/details, `Q/E` change groups, `PageUp/PageDown` move pages or coarse values, `F10` opens settings, and `N` advances a finished week. Analog triggers press at `0.55`, re-arm only below `0.35`, and produce exactly one change per press. Keyboard input immediately replaces pad letters in visible hints.
 

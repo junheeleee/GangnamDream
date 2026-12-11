@@ -2,10 +2,14 @@
 
 Updated: 2026-09-01
 
-> **Release scope:** the current public demo is `story_demo_rc` M01-M06 (24
+> **Release scope:** the current public demo is `story_demo_rc` M01-M12 (48
 > internal weeks). The `demo_rc` W1-W24 Core Loop V2 planner, AP, CTA, and their
 > automated routes are retained only as legacy/internal compatibility and
 > regression contracts. They never identify the current public candidate.
+
+## Table controls
+
+In baccarat, RT/R2/ZR deals the displayed total once when chips are on the table. Release before dealing again. West opens the chip selector, Left/Right changes its value, and South or East returns. The Deal row remains available with South. At the track, West selects Tip/Skip, directions move between them, South buys the displayed tip or skips the race, and North opens rules. Trifecta uses South to buy after three picks. Dai Sai displays the wager for the highlighted roll. Roulette retains LB then South for the outside-bet spin.
 
 ## Why This Exists
 
@@ -46,7 +50,7 @@ Focus routing is a fallback safety net. It is not the design.
 Keyboard uses the same semantic layer instead of pretending to be an Xbox pad: `Enter` confirms, `Esc` cancels, `X` is the contextual secondary action, `Y` opens details/rules, `Q/E` switch groups, `PageUp/PageDown` change major page or coarse value, `F10` opens settings, and `N` advances an empty week. Visible hints must switch with the last active device.
 
 Not every screen uses every input. A surface without pages or a coarse reversible value
-must leave LT/RT inert instead of inventing a shortcut. Triggers never confirm, save,
+must leave LT/RT inert instead of inventing a shortcut. Except for a prepared baccarat deal, triggers never confirm, save,
 load, buy, commit a schedule, advance time, or exit. An analog trigger crossing the
 press threshold produces exactly one action and cannot fire again until it crosses the
 release threshold.
