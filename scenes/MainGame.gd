@@ -8042,6 +8042,7 @@ func _story_graph_contract_event_id(
 	if t >= 53 and t <= 56 \
 			and f.get("arc_34_money_attracts_seen", false):
 		var network_eligible: bool = bool(f.get("arc_sangchul_02_seen", false)) \
+				and YEAR_ONE_FILM.choice_receipt("arc_sangchul_02_coffee").get("choice_index") != 1 \
 				and GameState.get_total_asset_value() >= 1_000_000.0
 		if network_eligible:
 			if not f.get("arc_sangchul_03_seen", false) \
