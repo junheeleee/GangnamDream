@@ -145,7 +145,7 @@ func _topic_index(template: Dictionary, year: int, month: int) -> int:
 func resolve_article(row: Dictionary) -> Dictionary:
 	if row.has("asset_effects") and row.has("topic_index"):
 		return row
-	var template := _catalog_entry(str(row.get("id", "")))
+	var template: Dictionary = _catalog_entry(str(row.get("id", "")))
 	if template.is_empty():
 		template = row
 	var year := int(row.get("year", GameState.year))
@@ -180,7 +180,7 @@ func is_related(article: Dictionary, asset_id: String) -> bool:
 
 
 func headline(article: Dictionary) -> String:
-	var template := _catalog_entry(str(article.get("id", "")))
+	var template: Dictionary = _catalog_entry(str(article.get("id", "")))
 	if template.is_empty():
 		if article.get("locale", LocaleManager.language) != LocaleManager.language:
 			return ""

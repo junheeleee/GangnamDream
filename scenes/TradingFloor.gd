@@ -968,7 +968,7 @@ func _refresh_headlines() -> void:
 		_news_box.remove_child(child)
 		child.queue_free()
 	var articles: Array = NewsManager.current_articles(_selected)
-	var macro := MARKET.gangnam_bulletin(GameState.market_context.get("gangnam_boom", {}))
+	var macro: String = MARKET.gangnam_bulletin(GameState.market_context.get("gangnam_boom", {}))
 	if macro.is_empty():
 		macro = MARKET.crypto_bulletin(GameState.market_context.get("crypto_bubble", {}))
 	if macro.is_empty():
@@ -1093,7 +1093,7 @@ func _read_price_review() -> void:
 	var lines := PackedStringArray([_bank_copy("trading.review.decision", "", values)])
 	var evidence := _review_evidence(row.evidence)
 	if not evidence.is_empty():
-		var evidence_key := "trading.review.read" if row.get("article_opened", false) else "trading.review.evidence"
+		var evidence_key: String = "trading.review.read" if row.get("article_opened", false) else "trading.review.evidence"
 		if row.get("article_opened", false) and row.evidence.has("asset_effects") and not row.evidence.asset_effects.has(row.asset):
 			evidence_key = "trading.review.read_market"
 		lines.append(_bank_copy(evidence_key, "", {"text": evidence}))
