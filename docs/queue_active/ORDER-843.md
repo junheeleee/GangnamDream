@@ -158,3 +158,5 @@ Claude 선행 작업: `scenes/fx/` 아래 공용 상호작용 위젯과 사건 �
 [x] 공개 2026.12.11.3 세 패키지. 5언어 W48, 편의점 세 경로 W49 승계. [증거](../queue_archive/ORDER-844-DEC11-FINAL.md).
 
 [x] 공개 2026.12.11.7 세 플랫폼. 매매 복기·도박 위기·다음 월세 목표, 5언어 W48과 정식판 W49 승계. [플레이 기록](../queue_archive/ORDER-840-MARKET-PLAYTEST-20261211.md).
+
+[~] 패드 재생: StoryMode 창·강조, ControllerHints 스틱, 경마·카지노 5면, 엔딩·전환, 입력 정본과 검수.
