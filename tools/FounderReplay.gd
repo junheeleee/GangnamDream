@@ -49,7 +49,7 @@ func _record(record_type: String, occurrence_id: String, payload: Dictionary,
 	if _trace_file == null:
 		return
 	_sequence += 1
-	var contract: bool = payload.get("event_id") in ["startup_opportunity", "startup_acquisition_offer", GameState.FOUNDER_CONTRACT.SALE]
+	var contract: bool = payload.get("event_id") in GameState.FOUNDER_CONTRACT.WEEKS.values() or payload.get("event_id") in ["startup_opportunity", "startup_acquisition_offer"]
 	if record_type == "story_enter" and contract:
 		pass
 	elif record_type not in ["run_start", "story_choice", "run_end", "ending_page", "week_open", "founder_ending_text"]:
