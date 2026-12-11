@@ -652,7 +652,7 @@ func _build_dealer_row(parent) -> void:
 	parent.add_child(rt)
 
 func _consult_dealer() -> void:
-	if _tip_seen: return
+	if _phase != Phase.BETTING or _tip_seen: return
 	if GameState.money < 3000:
 		_flash(_tr("현금이 부족하다", "Not enough cash"), "#e85d5d"); return
 	GameState.add_money(-3000)
@@ -709,6 +709,7 @@ func _bet_info_text() -> String:
 		_bet_name(_bet_type), joiner.join(names), _current_odds()]
 
 func _place_bet(stake: float) -> void:
+	if _phase != Phase.BETTING: return
 	if _picks.size() < BET_PICKS[_bet_type]: return
 	if GameState.money < stake:
 		_flash(_tr("현금이 부족하다", "Not enough cash"), "#e85d5d"); return
@@ -1025,6 +1026,8 @@ func _draw_jockey(dst: Rect2, lane_color: Color, index: int) -> void:
 	_track.draw_line(helmet + Vector2(hsz * 0.01, -hsz * 0.02), helmet + Vector2(hsz * 0.18, -hsz * 0.03), silk, max(1.0, hsz * 0.025))
 
 func _finish_race() -> void:
+	if _phase != Phase.RACE or not visible:
+		return
 	_phase = Phase.RESULT
 	_pad_result_idx = 0
 	_completed_races += 1
@@ -1189,8 +1192,7 @@ func _render_result() -> void:
 
 	# 정보상 팁을 샀다면 진위 공개 — 다음엔 안목을 믿을지 학습
 	if _tip_seen:
-		var won_h: Dictionary = _finish[0] if not _finish.is_empty() else {}
-		var hit: bool = (not won_h.is_empty()) and int(won_h.get("rid", -99)) == int(_race["horses"][int(_tip["target"])]["rid"])
+		var hit := _tip_finished_first()
 		var verdict := Label.new()
 		_f(verdict); verdict.add_theme_font_size_override("font_size", 14)
 		if bool(_tip.get("is_true", false)):
@@ -1468,13 +1470,18 @@ func _mark_pad_button(btn: Button) -> void:
 ## tipped horse won; the tip panel says how often he was right before.
 const TIP_RECORD_FLAG := "racetrack_tipster_record"
 
+func _tip_finished_first() -> bool:
+	var pick: Dictionary = _race["horses"][int(_tip["target"])]
+	var winner: Dictionary = _finish[0]
+	return int(pick["rid"]) == int(winner["rid"])
+
 func _record_tip_outcome() -> void:
 	if not FULL_STORY_FLOW.is_full_run() or not _tip_seen or _finish.is_empty():
 		return
 	var raw: Variant = GameState.flags.get(TIP_RECORD_FLAG, {})
 	var record: Dictionary = raw if raw is Dictionary else {}
 	record["asked"] = int(record.get("asked", 0)) + 1
-	if int(_finish[0]) == int(_tip.get("target", -1)):
+	if _tip_finished_first():
 		record["right"] = int(record.get("right", 0)) + 1
 	GameState.flags[TIP_RECORD_FLAG] = record
 

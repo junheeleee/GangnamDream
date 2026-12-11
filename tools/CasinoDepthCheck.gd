@@ -29,12 +29,7 @@ func _ready() -> void:
 	await _check_tipster()
 	await _check_table_reads()
 	GameState.flags.erase(FLOW.STATE_KEY)
-	BGMPlayer.stop()
-	await AudioManager.drain_pending_timers_for_exit()
-	for player in get_tree().root.find_children("*", "AudioStreamPlayer", true, false):
-		player.stop()
-		player.stream = null
-	await get_tree().create_timer(1.2).timeout
+	await preload("res://tools/AudioMixClock.gd").stop_and_drain(get_tree())
 	if not _failures.is_empty():
 		for failure in _failures:
 			push_error("CASINO_DEPTH_CHECK_FAIL " + failure)
@@ -179,22 +174,50 @@ func _check_tipster() -> void:
 	add_child(track)
 	await get_tree().process_frame
 	_expect(str(track.call("_tip_record_line")).length() > 0, "no record line before any tip")
-	track.set("_tip_seen", true)
-	track.set("_tip", {"target": 2, "cred": 0.6})
-	track.set("_finish", [2, 0, 1])
-	track.call("_record_tip_outcome")
-	track.set("_finish", [0, 2, 1])
-	track.call("_record_tip_outcome")
-	var record: Dictionary = GameState.flags.get(TRACK.TIP_RECORD_FLAG, {})
-	_expect(int(record.get("asked", 0)) == 2 and int(record.get("right", 0)) == 1, "the tipster record is %s" % str(record))
-	track.set("_tip_seen", false)
-	track.call("_record_tip_outcome")
-	_expect(int((GameState.flags.get(TRACK.TIP_RECORD_FLAG, {}) as Dictionary).get("asked", 0)) == 2,
-		"a race without a tip is counted")
-	var round_trip: Dictionary = JSON.parse_string(JSON.stringify(GameState.flags[TRACK.TIP_RECORD_FLAG]))
-	GameState.flags[TRACK.TIP_RECORD_FLAG] = round_trip
-	_expect(str(track.call("_tip_record_line")).contains("2") and str(track.call("_tip_record_line")).contains("1"),
-		"the record line does not read the saved record")
+	track.open()
+	track.skip_countdown_for_smoke = true
+	var cash := float(GameState.money)
+	track._consult_dealer()
+	track._consult_dealer()
+	track._on_exit()
+	_expect(GameState.money == cash - 3000 and not GameState.flags.has(TRACK.TIP_RECORD_FLAG),
+		"leaving after buying a tip charges once and records no finish")
+	track.open()
+	track._rng.seed = 840
+	var asked := 0
+	var right := 0
+	for attempt in 24:
+		track._new_race()
+		var paid := attempt > 0
+		if paid:
+			track._consult_dealer()
+		var pick: int = int(track._tip.target) if paid else 0
+		var picked: Dictionary = track._race.horses[pick]
+		track._toggle_pick(pick)
+		cash = GameState.money
+		var stake := float(track._session_stakes[0])
+		track._place_bet(stake)
+		track._place_bet(stake)
+		var winner: Dictionary = track._finish[0]
+		track._finish_race()
+		track._finish_race()
+		if paid:
+			asked += 1
+			if int(picked.rid) == int(winner.rid):
+				right += 1
+		var record: Dictionary = GameState.flags.get(TRACK.TIP_RECORD_FLAG, {})
+		_expect(int(record.get("asked", 0)) == asked and int(record.get("right", 0)) == right,
+			"wrong tip ledger after finishing the race: %s" % record)
+		_expect(GameState.money == cash - stake + GameState.settle_cash(float(track._payout_amt)) and track._completed_races == attempt + 1,
+			"one race must charge and pay exactly once")
+		if right > 0 and asked > right: break
+	_expect(right > 0 and asked > right, "the test must see an actual hit and miss")
+	track._on_exit()
+	track.open()
+	var persisted: Dictionary = JSON.parse_string(JSON.stringify(GameState.flags[TRACK.TIP_RECORD_FLAG]))
+	GameState.flags[TRACK.TIP_RECORD_FLAG] = persisted
+	_expect(track._tip_record_line().contains(str(asked)) and track._tip_record_line().contains(str(right)),
+		"the next visit did not read the saved tips")
 	var source := FileAccess.get_file_as_string("res://scenes/RaceTrack.gd")
 	var full_line := source.find("\"[color=#6cc5ff]\\\"%s\\\"[/color]   느낌 %s%s\"")
 	_expect(full_line >= 0, "the full-run tip line is missing or shows a number")
@@ -204,8 +227,9 @@ func _check_tipster() -> void:
 	add_child(legacy)
 	await get_tree().process_frame
 	legacy.set("_tip_seen", true)
-	legacy.set("_tip", {"target": 2})
-	legacy.set("_finish", [2, 0, 1])
+	legacy.set("_race", {"horses": [{"rid": 41}]})
+	legacy.set("_tip", {"target": 0})
+	legacy.set("_finish", [{"rid": 41}])
 	legacy.call("_record_tip_outcome")
 	_expect(not GameState.flags.has(TRACK.TIP_RECORD_FLAG), "outside a full run the record is kept")
 	legacy.queue_free()
