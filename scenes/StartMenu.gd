@@ -378,6 +378,22 @@ func _horizontal_scrim_texture() -> GradientTexture2D:
 func _title_wordmark(font_size: int = 66) -> VBoxContainer:
 	return GangnamWordmarkScript.new(font_size)
 
+func _center_title_in_panel(slot: Control) -> void:
+	if slot.get_child_count() == 0:
+		return
+	var mark := slot.get_child(0) as Control
+	var canvas := get_viewport_rect().size
+	# The window jamb is at x=624 in the 1920×1080 title painting.
+	var art_scale := maxf(canvas.x / 1920.0, canvas.y / 1080.0)
+	var panel_right := canvas.x * 0.5 + (624.0 - 960.0) * art_scale
+	var target := Vector2(panel_right * 0.5, canvas.y * 0.5)
+	var origin := slot.get_global_rect().position
+	var top_left := target - origin - mark.size * 0.5
+	top_left.x = maxf(12.0 - origin.x, top_left.x)
+	top_left.y = clampf(top_left.y, 0.0, maxf(0.0, slot.size.y - mark.size.y - 12.0))
+	mark.position = top_left.round()
+
+
 func _input(event):
 	if SceneTransition.blocks_transition_event(event):
 		get_viewport().set_input_as_handled()
@@ -484,20 +500,25 @@ func _build_ui():
 	column.add_theme_constant_override("separation", 10)
 	margin.add_child(column)
 
-	var wordmark := MarginContainer.new()
+	var wordmark := Control.new()
+	wordmark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	wordmark.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	column.add_child(wordmark)
+	wordmark.resized.connect(_center_title_in_panel.bind(wordmark))
 	var fit_title := func():
 		var compact := get_viewport_rect().size.y <= 680
 		if wordmark.has_meta("compact") and wordmark.get_meta("compact") == compact:
+			_center_title_in_panel(wordmark)
 			return
 		wordmark.set_meta("compact", compact)
 		for part in wordmark.get_children():
 			wordmark.remove_child(part)
 			part.queue_free()
-		# Anchor the first ink stroke where it sat in the original composition.
-		wordmark.add_theme_constant_override("margin_left", 2)
-		wordmark.add_theme_constant_override("margin_top", 13 if compact else 22)
-		wordmark.add_child(_title_wordmark(39 if compact else 64))
+		var mark := _title_wordmark(39 if compact else 64)
+		wordmark.add_child(mark)
+		mark.reset_size()
+		wordmark.custom_minimum_size.y = mark.size.y
+		_center_title_in_panel(wordmark)
 		margin.add_theme_constant_override("margin_top", 20 if compact else 48)
 		margin.add_theme_constant_override("margin_bottom", 16 if compact else 46)
 		column.add_theme_constant_override("separation", 5 if compact else 10)
@@ -505,10 +526,6 @@ func _build_ui():
 	margin.resized.connect(fit_title)
 
 	_add_mod_status_label(column)
-
-	var spacer := Control.new()
-	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	column.add_child(spacer)
 
 	SaveManager.import_year_one_demo_slots()
 	var latest_slot := _latest_save_slot()
