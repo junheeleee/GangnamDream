@@ -52,6 +52,7 @@ const AMBIENCE_TRACKS = {
 	"hangang":     "res://assets/audio/amb_hangang_riverside.wav",
 	"office":      "res://assets/audio/amb_office_room.wav",
 	"casino":      "res://assets/audio/amb_casino_floor.wav",
+	"holdem":      "res://assets/audio/amb_library_room.wav",
 	"street":      "res://assets/audio/amb_seoul_street.wav",
 	"subway":      "res://assets/audio/amb_subway_platform.wav",
 	"racetrack":   "res://assets/audio/amb_racetrack_crowd.wav",
@@ -634,7 +635,7 @@ func update_idle_ambience() -> void:
 			set_ambience("oneroom")
 		_:
 			set_ambience("room")
-	set_season_ambience(_calendar_season_key())
+	_stop_season_ambience_immediate()
 
 func enter_activity_ambience(key: String) -> void:
 	if key.is_empty() or not AMBIENCE_TRACKS.has(key):
@@ -937,13 +938,15 @@ func _load_scene_audio_manifest() -> void:
 			_scene_audio_intents[str(event_id)] = "intentional_silence"
 
 func set_ambience(key: String, include_human_ambience: bool = true) -> void:
+	var same_world := key == _current_ambience_key
+	var previous_trim := _crowd_distance_trim()
+	_current_ambience_key = key
 	if include_human_ambience:
-		_set_human_ambience_for_world(key)
+		_set_human_ambience_for_world(key, previous_trim != _crowd_distance_trim())
 	else:
 		_stop_human_ambience_immediate()
-	if key == _current_ambience_key and _ambience_player and _ambience_player.playing:
+	if same_world and _ambience_player and _ambience_player.playing:
 		return
-	_current_ambience_key = key
 	if _ambience_tween and _ambience_tween.is_running():
 		_ambience_tween.kill()
 	if key == "" or not AMBIENCE_TRACKS.has(key):
@@ -961,10 +964,15 @@ func set_ambience(key: String, include_human_ambience: bool = true) -> void:
 	_ambience_tween = create_tween()
 	_ambience_tween.tween_property(_ambience_player, "volume_db", _ambience_target_db(), 0.65)
 
-func _set_human_ambience_for_world(world_key: String) -> void:
+func _set_human_ambience_for_world(world_key: String, distance_changed: bool = false) -> void:
 	var human_key := str(HUMAN_AMBIENCE_BY_WORLD.get(world_key, ""))
 	if human_key == _current_human_ambience_key \
 			and _human_ambience_player and _human_ambience_player.playing:
+		if distance_changed:
+			if _human_ambience_tween and _human_ambience_tween.is_running():
+				_human_ambience_tween.kill()
+			_human_ambience_tween = create_tween()
+			_human_ambience_tween.tween_property(_human_ambience_player, "volume_db", _human_ambience_target_db(), 0.4)
 		return
 	_current_human_ambience_key = human_key
 	if _human_ambience_tween and _human_ambience_tween.is_running():
@@ -1015,10 +1023,7 @@ func set_season_ambience(key: String) -> void:
 	if _season_tween and _season_tween.is_running():
 		_season_tween.kill()
 	if key == "" or not AMBIENCE_TRACKS.has(key):
-		if _season_player and _season_player.playing:
-			_season_tween = create_tween()
-			_season_tween.tween_property(_season_player, "volume_db", -80.0, 0.45)
-			_season_tween.tween_callback(_season_player.stop)
+		_stop_season_ambience_immediate()
 		return
 	var stream := _load_ambience(key)
 	if stream == null:
@@ -1098,9 +1103,12 @@ func _season_target_db() -> float:
 	return _db(volume * _SEASON_VOLUME) + _SEASON_TRIM_DB \
 			+ _ambience_duck_db + _moral_ambience_gain_db
 
+func _crowd_distance_trim() -> float:
+	return -7.0 if _current_ambience_key in ["cafe", "saju"] else 0.0
+
 func _human_ambience_target_db() -> float:
 	return _db(volume * _HUMAN_AMBIENCE_VOLUME) + _HUMAN_AMBIENCE_TRIM_DB \
-			+ _ambience_duck_db + _moral_human_gain_db
+			+ _ambience_duck_db + _moral_human_gain_db + _crowd_distance_trim()
 
 func _calendar_season_key() -> String:
 	var calendar_month := _active_calendar_month()
@@ -1111,12 +1119,11 @@ func _calendar_season_key() -> String:
 	return ""
 
 func _event_season_key(ambience_key: String) -> String:
-	if ambience_key in ["rain", "rain_room", "heatwave", "fine_dust", "casino", "office", "cafe", \
-			"pc_bang", "gym", "convenience", "library", "school", "public_office", \
-			"jjimjilbang", "open_chat", "room", "goshiwon_hallway", "oneroom", "apartment", "wedding_hall", \
-			"hospital", "seaside", "amusement", "car", "night_bus", "train", "seoul_subway_onboard"]:
-		return ""
-	return _calendar_season_key()
+	# Only exposed outdoor locations share the calendar bed. Weather-specific
+	# places already carry their own recording.
+	if ambience_key in ["street", "hangang", "hagwon", "cherry", "military_gate", "highway"]:
+		return _calendar_season_key()
+	return ""
 
 func _pick_ambience(ev: Dictionary, resolved_background_id: String = "") -> String:
 	var bg_id := resolved_background_id.strip_edges().to_lower()

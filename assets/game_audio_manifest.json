@@ -117,7 +117,7 @@
   },
   "activity_ambience": {
     "casino_hub": {"file": "scenes/JeongseonCasino.gd", "key": "casino"},
-    "holdem": {"file": "scenes/HoldemClub.gd", "key": "casino"},
+    "holdem": {"file": "scenes/HoldemClub.gd", "key": "holdem"},
     "racetrack": {"file": "scenes/RaceTrack.gd", "key": "racetrack"},
     "trading": {"file": "scenes/TradingFloor.gd", "key": "office"},
     "scalping": {"file": "scenes/ScalpingGame.gd", "key": "office"},
@@ -133,6 +133,7 @@
       "table_path": "res://assets/audio/bgm_casino_table.ogg",
       "shared_bpm": 92,
       "shared_bars": 16,
+      "table_bars": 32,
       "phase_locked_crossfade": true,
       "exit_mode": "ambient"
     }

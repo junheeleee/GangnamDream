@@ -4,7 +4,7 @@
   "generated_from": [
     {
       "path": "res://assets/audio/AUDIO_SOURCE_MANIFEST.json",
-      "sha256": "a0095196dda0485a646565d74c8bfff2a4c924d65b0a1e2c53b0cb06b9420c02"
+      "sha256": "e5ca575063b02c04dbdf7ff64f36317fe4a0ca5ca2f46ed7b3ac814bcd0c85d4"
     },
     {
       "path": "res://assets/fonts/FONT_LICENSE_LEDGER.md",
@@ -123,7 +123,7 @@
     "audio_sources": 26,
     "audio_assets": 156,
     "attribution_required_audio_sources": 1,
-    "audio_source_assignments": 178
+    "audio_source_assignments": 179
   },
   "sections": [
     {
@@ -471,9 +471,8 @@
           "source_type": "object_recording",
           "source_collection": "Casino Audio 1.1",
           "notice_status": "voluntary_credit",
-          "shipping_asset_count": 18,
+          "shipping_asset_count": 15,
           "shipping_assets": [
-            "res://assets/audio/sfx_buy.wav",
             "res://assets/audio/sfx_card_flip.wav",
             "res://assets/audio/sfx_card_shuffle.wav",
             "res://assets/audio/sfx_casino_bet.wav",
@@ -486,8 +485,6 @@
             "res://assets/audio/sfx_dice_cup_shake.wav",
             "res://assets/audio/sfx_dice_roll.wav",
             "res://assets/audio/sfx_money_big.wav",
-            "res://assets/audio/sfx_roulette_ball.wav",
-            "res://assets/audio/sfx_roulette_land.wav",
             "res://assets/audio/sfx_sell.wav",
             "res://assets/audio/sfx_success.wav",
             "res://assets/audio/sfx_tab_open.wav"
@@ -569,7 +566,7 @@
           "source_type": "field_recording",
           "source_collection": "GDC 2026 Game Audio Bundle",
           "notice_status": "voluntary_credit",
-          "shipping_asset_count": 61,
+          "shipping_asset_count": 62,
           "shipping_assets": [
             "res://assets/audio/amb_amusement_park.wav",
             "res://assets/audio/amb_cafe_room.wav",
@@ -616,6 +613,7 @@
             "res://assets/audio/sfx_choice_made.wav",
             "res://assets/audio/sfx_close.wav",
             "res://assets/audio/sfx_distant_fireworks.wav",
+            "res://assets/audio/sfx_document_stamp.wav",
             "res://assets/audio/sfx_door_latch.wav",
             "res://assets/audio/sfx_game_over.wav",
             "res://assets/audio/sfx_handset_tv.wav",
@@ -645,11 +643,12 @@
           "source_type": "object_recording",
           "source_collection": "Keyboard Soundpack #1",
           "notice_status": "voluntary_credit",
-          "shipping_asset_count": 5,
+          "shipping_asset_count": 6,
           "shipping_assets": [
             "res://assets/audio/amb_office_room.wav",
             "res://assets/audio/amb_open_chat_room.wav",
             "res://assets/audio/amb_pc_bang.wav",
+            "res://assets/audio/sfx_buy.wav",
             "res://assets/audio/sfx_keyboard_phone.wav",
             "res://assets/audio/sfx_keyboard_short.wav"
           ]
@@ -788,9 +787,11 @@
           "source_type": "object_recording",
           "source_collection": "spin_sound.wav",
           "notice_status": "voluntary_credit",
-          "shipping_asset_count": 2,
+          "shipping_asset_count": 4,
           "shipping_assets": [
             "res://assets/audio/sfx_casino_spin.wav",
+            "res://assets/audio/sfx_roulette_ball.wav",
+            "res://assets/audio/sfx_roulette_land.wav",
             "res://assets/audio/sfx_roulette_wheel.wav"
           ]
         },

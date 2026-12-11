@@ -134,7 +134,7 @@ def main() -> int:
                     errors.append(f"{activity}:{layer} music must loop")
                 if f'bpm={int(contract.get("shared_bpm", 0))}' not in import_text:
                     errors.append(f"{activity}:{layer} BPM metadata drifted")
-                expected_beats = int(contract.get("shared_bars", 0)) * 4
+                expected_beats = int(contract.get(f"{layer}_bars", contract.get("shared_bars", 0))) * 4
                 if f"beat_count={expected_beats}" not in import_text:
                     errors.append(f"{activity}:{layer} beat metadata drifted")
             if f'enter_casino_music("{layer}")' not in source:

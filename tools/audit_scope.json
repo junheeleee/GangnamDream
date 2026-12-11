@@ -4401,14 +4401,14 @@
       ]
     },
     {
-      "tool": "tools/generate_gangnam_ui_sfx.py",
+      "tool": "tools/generate_gangnam_ui_sfx.py --check",
       "why": "UI SFX 생성물 검증",
       "paths": [
         "assets/audio/**"
       ]
     },
     {
-      "tool": "tools/generate_launch_audio.py",
+      "tool": "tools/generate_launch_audio.py --check",
       "why": "런치 오디오 생성물 검증",
       "paths": [
         "assets/audio/**"

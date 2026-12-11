@@ -41,6 +41,7 @@ func _ready() -> void:
 	_original_vibration_intensity = AudioManager.vibration_intensity()
 	GameState.start_new_game()
 	_check_manifest_assets()
+	_check_event_sound_boundaries()
 	_check_varied_playback()
 	_check_haptic_contract()
 	await _check_activity_ambience()
@@ -122,8 +123,30 @@ func _check_manifest_assets() -> void:
 	if floor_stream == null or table_stream == null:
 		_failures.append("casino floor/table music could not load")
 	elif floor_stream.get_length() <= 10.0 \
-			or absf(floor_stream.get_length() - table_stream.get_length()) > 0.05:
+			or absf(2.0 * floor_stream.get_length() - table_stream.get_length()) > 0.05:
 		_failures.append("casino variations must be substantial and phase-compatible")
+
+func _check_event_sound_boundaries() -> void:
+	for label in ["포장마차", "장마를 기억했다", "a monsoon last year", "civil defense siren"]:
+		_expect(AudioManager._event_cue_key({"id": "other", "description": label}) == "",
+			"localized prose selected a weather or siren effect")
+	for pair in [["kx_monsoon", "monsoon_rain"], ["kx_civil_defense_siren", "civil_defense_siren"]]:
+		_expect(AudioManager._event_cue_key({"id": pair[0]}) == pair[1], "authored event cue missing")
+	var old_month: int = GameState.month
+	for month_case in [[1, "winter"], [7, "summer"]]:
+		GameState.month = month_case[0]
+		for event_id in ["work_lunch_alone", "kx_saju_cafe", "amb_quit_impulse"]:
+			BGMPlayer.update_event_ambience({"id": "arc_first_job_week_delivery"}, "", "aruba_delivery")
+			_expect(BGMPlayer._current_season_key == month_case[1] and BGMPlayer._season_player.playing,
+				"outdoor delivery lost its calendar ambience")
+			var bg := str({"work_lunch_alone": "restaurant", "kx_saju_cafe": "saju_cafe",
+				"amb_quit_impulse": "seoul_subway_commuters_w57"}[event_id])
+			BGMPlayer.update_event_ambience({"id": event_id}, "", bg)
+			_expect(not BGMPlayer._season_player.playing, "outdoor season leaked into " + event_id)
+		BGMPlayer.update_event_ambience({"id": "arc_first_job_week_delivery"}, "", "aruba_delivery")
+		BGMPlayer.update_idle_ambience()
+		_expect(not BGMPlayer._season_player.playing, "idle housing retained the outdoor season")
+	GameState.month = old_month
 
 func _check_varied_playback() -> void:
 	AudioManager.play_varied("card_deal", 0.0, 0.88, 0.88)
@@ -349,13 +372,16 @@ func _check_casino_music() -> void:
 		return
 
 	await get_tree().create_timer(BGMPlayer._FADE_TIME + 0.12).timeout
-	var phase_before_floor := BGMPlayer._player_a.get_playback_position()
+	# Return during the sparse second chorus, beyond the end of the floor loop.
+	BGMPlayer._player_a.seek(floor_stream.get_length() + 3.0)
+	await get_tree().create_timer(0.1).timeout
+	var phase_before_floor := fmod(BGMPlayer._player_a.get_playback_position(), floor_stream.get_length())
 	BGMPlayer.enter_casino_music("floor")
 	await get_tree().process_frame
 	if BGMPlayer._current_key != "casino_floor" or not BGMPlayer._player_b.playing:
 		_failures.append("casino floor return did not crossfade")
 		return
-	if BGMPlayer._player_b.get_playback_position() + 0.08 < phase_before_floor:
+	if absf(BGMPlayer._player_b.get_playback_position() - phase_before_floor) > 0.18:
 		_failures.append("casino floor return did not inherit motif phase")
 		return
 

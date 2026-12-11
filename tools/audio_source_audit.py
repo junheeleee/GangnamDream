@@ -390,7 +390,20 @@ def check_source_semantics(payload: dict[str, Any], errors: list[str]) -> None:
     if assets.get("sfx_pen_ballpoint.wav") != BALLPOINT_ASSET_RECORD:
         errors.append("sfx_pen_ballpoint.wav: retain the reviewed 1.000-2.000s ballpoint edit")
 
+    for names in [
+        ("sfx_buy.wav", "sfx_chip_place.wav", "sfx_roulette_land.wav"),
+        ("sfx_dice_roll.wav", "sfx_roulette_ball.wav", "sfx_roulette_land.wav"),
+        ("sfx_cup_set.wav", "sfx_document_stamp.wav"),
+    ]:
+        hashes = [assets.get(name, {}).get("output_sha256") for name in names]
+        if None in hashes or len(set(hashes)) != len(names):
+            errors.append("distinct recorded actions share a master: " + ", ".join(names))
+
     required_any = {
+        "sfx_buy.wav": ("keyboard", "typing"),
+        "sfx_roulette_ball.wav": ("roulette",),
+        "sfx_roulette_land.wav": ("roulette",),
+        "sfx_document_stamp.wav": ("paper",),
         "amb_goshiwon_room.wav": ("apartment", "room"),
         "amb_family_home.wav": ("apartment", "room"),
         "amb_office_room.wav": ("office",),

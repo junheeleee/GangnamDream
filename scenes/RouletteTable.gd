@@ -37,8 +37,8 @@ const SPIN_PHASES := [
 	{"interval": 0.12, "count": 7},
 	{"interval": 0.25, "count": 3},
 ]
-# tick SFX 재생 간격 (0.15초마다)
-const SFX_TICK_INTERVAL := 0.15
+# Keep the recorded roll clear even at its slowest playback pitch.
+const SFX_TICK_INTERVAL := 0.64
 
 # ── 상태 ──────────────────────────────────────────────────────
 var _roulette: Roulette
@@ -192,7 +192,6 @@ func _process(delta: float) -> void:
 	if is_instance_valid(_wheel_display):
 		_wheel_display.queue_redraw()
 
-	# tick SFX: 0.15초마다
 	if _sfx_tick_timer >= SFX_TICK_INTERVAL:
 		_sfx_tick_timer = 0.0
 		AudioManager.play_varied("roulette_ball", -2.0, 0.88, 1.16)
@@ -517,6 +516,7 @@ func _do_spin() -> void:
 	_refresh()
 
 func _finish_spin() -> void:
+	AudioManager.stop_sound("roulette_ball")
 	AudioManager.play("roulette_land")
 	var result: int       = _result_number
 	var won: bool         = _roulette.check_win(_bet_type, _chosen_number, result)

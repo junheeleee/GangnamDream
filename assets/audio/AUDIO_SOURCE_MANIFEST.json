@@ -1428,107 +1428,53 @@
       "output_sha256": "401b62f10df47fc8a1b278492163788ca8b48cf63b8a9f0c1b230e2f3eabed52"
     },
     "bgm_casino_table.ogg": {
-      "provenance": "real_instrument_sample",
+      "provenance": "sample_derived_mix",
       "sources": [
         {
           "pack": "salamander_piano",
-          "original_file": "A2v6.wav",
-          "sha256": "e27fefa61af3f973782cf88a32e85161e71a54d0bdfa37f2bdecab535d28c3aa",
+          "original_file": "Samples/A2v6.flac",
+          "sha256": "5f4c946e63b95631d7cf014335cdc8bd1c9d8f08c0f15d81e7744a1b8bf5594a",
           "source_type": "real_instrument_sample"
         },
         {
           "pack": "salamander_piano",
-          "original_file": "A2v7.wav",
-          "sha256": "17695ea8ec19f2f6c86d01ce953bf1ab7e86771c6ea3a841fa2c8f4b52affe0d",
+          "original_file": "Samples/C3v6.flac",
+          "sha256": "ba2fc308c3a6cd20797df32cc67b786be510178f0e36e8906165fa0f56d89bc2",
           "source_type": "real_instrument_sample"
         },
         {
           "pack": "salamander_piano",
-          "original_file": "A3v7.wav",
-          "sha256": "6accf61b4f9b4a36e370bd255581f633d611b8febab94594b623c0445e0821ba",
+          "original_file": "Samples/C4v6.flac",
+          "sha256": "34483e5fc6aff00789419747af639bca5ac0e2d0740dd320ca009e0fb7795c31",
           "source_type": "real_instrument_sample"
         },
         {
           "pack": "salamander_piano",
-          "original_file": "A4v6.wav",
-          "sha256": "471f3c3e09ad15047f71cf56955256d5ce2a09810b3eac578a509e37c52fb8ff",
+          "original_file": "Samples/D#3v6.flac",
+          "sha256": "85b680ac6a5c723991400442bdb0f4d7f2c4034fcbb7150d7c65462026cc5daa",
           "source_type": "real_instrument_sample"
         },
         {
           "pack": "salamander_piano",
-          "original_file": "C3v6.wav",
-          "sha256": "1b234c209c8fc7909aca08f110ef4a534f032a63953b66d3f0f047a615b0f3ae",
+          "original_file": "Samples/D#4v6.flac",
+          "sha256": "ce4e5efbc6a9c4901d671f1ac8157428b17759167fd90120a479d1483d2f9891",
           "source_type": "real_instrument_sample"
         },
         {
           "pack": "salamander_piano",
-          "original_file": "C4v7.wav",
-          "sha256": "2aaedcf9ea997f2ac2e9f4c9b3186d82726e74ad60ae83b673b3f4942e2ec27c",
+          "original_file": "Samples/F#3v6.flac",
+          "sha256": "74450756324f4bd405dcb576c483349af159cf0f9e4696d75b1c0a5e222f107c",
           "source_type": "real_instrument_sample"
         },
         {
           "pack": "salamander_piano",
-          "original_file": "C5v6.wav",
-          "sha256": "099cc2ca1d1955de4901a430ff1ff92c0ff82056d75816447936dc4f80d60865",
-          "source_type": "real_instrument_sample"
-        },
-        {
-          "pack": "salamander_piano",
-          "original_file": "D#2v7.wav",
-          "sha256": "c885a2548ecfba7fa85cdc06e11f6c3e768bd0842959f62e129c149f9eff69ba",
-          "source_type": "real_instrument_sample"
-        },
-        {
-          "pack": "salamander_piano",
-          "original_file": "D#3v6.wav",
-          "sha256": "ec442c536c4429305fd41d74c3ca5e2b7513328685278d4e6af3c146c8ec7f34",
-          "source_type": "real_instrument_sample"
-        },
-        {
-          "pack": "salamander_piano",
-          "original_file": "D#3v7.wav",
-          "sha256": "f1b52e18fbd7f3e361e7cf16361eb0dd11ca405291811819897bb4d037de7d2c",
-          "source_type": "real_instrument_sample"
-        },
-        {
-          "pack": "salamander_piano",
-          "original_file": "D#4v7.wav",
-          "sha256": "4c99d2d1ceb9f52fdebf664c3ac65280dc9c6f2047a66496bccdca29e64f888f",
-          "source_type": "real_instrument_sample"
-        },
-        {
-          "pack": "salamander_piano",
-          "original_file": "F#2v7.wav",
-          "sha256": "5c5f96a8abe57451c97137fb6f078d5139a5557b3837aec5ec3075e43994b973",
-          "source_type": "real_instrument_sample"
-        },
-        {
-          "pack": "salamander_piano",
-          "original_file": "F#3v6.wav",
-          "sha256": "9462b72c760fea7bf539eae3c91683e68326c4c3f1d276c9f2f1c9735508ec95",
-          "source_type": "real_instrument_sample"
-        },
-        {
-          "pack": "salamander_piano",
-          "original_file": "F#3v7.wav",
-          "sha256": "09d9d92501cc0fedcee5c0feffe820dc0ddc751649a23e01de758b57ae5c8716",
-          "source_type": "real_instrument_sample"
-        },
-        {
-          "pack": "salamander_piano",
-          "original_file": "F#4v6.wav",
-          "sha256": "9bc512fe8a9351fd9ae5555e82279eac5ebbad052e5d1651c93d0dbe7cb7765d",
-          "source_type": "real_instrument_sample"
-        },
-        {
-          "pack": "salamander_piano",
-          "original_file": "F#4v7.wav",
-          "sha256": "24e4b46c82ff5fa0462412cbd061e0f7abf0c51a7a9d8330b3c550fef47109fd",
+          "original_file": "Samples/F#4v6.flac",
+          "sha256": "c46b4f43f2dc73671c8636c3aafd6ec9c3a23411afd03d968511bd0e3b58e62c",
           "source_type": "real_instrument_sample"
         }
       ],
-      "transform": "original score rendered only from recorded Yamaha C5 samples; 92 BPM; 16 bars; seamless loop; humanized timing and dynamics; Ogg Vorbis q5; filename-derived deterministic stream serial and page CRC",
-      "output_sha256": "b532af4e51d0468faf515bfe5e42212dd80df0300446e665f630292192ce0eeb"
+      "transform": "Two 16-bar choruses at 92 BPM on the floor chord cycle. Second chorus omits the walking fifth and rests for five measures. https://github.com/sfzinstruments/SalamanderGrandPiano/tree/3382bf9496bba2486f5ab0de55a264d1dfc38404",
+      "output_sha256": "b4e22b3a8c257845ec8301cdbdb39510dc4180db804a36374cd78faf844ee562"
     },
     "bgm_crisis.ogg": {
       "provenance": "real_instrument_sample",
@@ -3179,17 +3125,34 @@
       "output_sha256": "69eeed2500086e30943d95fa1cefd2a0f0432d79920fa9cb21d94dd6a6872d44"
     },
     "sfx_buy.wav": {
-      "provenance": "object_recording",
+      "provenance": "sample_derived_mix",
       "sources": [
         {
-          "pack": "kenney_casino_cc0",
-          "original_file": "Audio/chip-lay-2.ogg",
-          "sha256": "8ca8b2d450741c04ed7b4ba51ed3f73c2400c8b3dbe83b974be4fe4774a76712",
+          "pack": "unicae_keyboard_cc0",
+          "original_file": "Human Typing/human_vel-004.wav",
+          "sha256": "1a322e04198305b03bac46765771519bfed8572495abef53cbaae19d63e16c3f",
           "source_type": "object_recording"
         }
       ],
-      "transform": "recorded one-shot edit; mono 44.1kHz; max 0.30s; RMS -22.0 dBFS",
-      "output_sha256": "3c55c941fe27111233e9d8596e7fd3cee8842d52c5351800f609dc4fa566810b"
+      "transform": "Recorded keyboard_short contacts (start, length, offset, gain): [(0.0, 0.15, 0.0, 1)]",
+      "output_sha256": "834026c094994027f83c6b6a74f66fe525a1c58495ac661e1f9ca0b44701fd79",
+      "derived_from": {
+        "file": "sfx_keyboard_short.wav",
+        "sha256": "d63ff253fb845c254db874e1400334e08768c4221eccf60e1eccc0508c1fb85e"
+      }
+    },
+    "sfx_cafe_door_bell.wav": {
+      "provenance": "field_recording",
+      "sources": [
+        {
+          "pack": "freesound_cafe_door_bell_cc0",
+          "original_file": "57743_571436-hq.mp3",
+          "sha256": "c63fab7749129465a5ab18635254fb8e3c87e160b35bd7df6082e48dff6b654b",
+          "source_type": "field_recording"
+        }
+      ],
+      "transform": "recorded one-shot edit; mono 44.1kHz; max 1.20s; RMS -24.0 dBFS",
+      "output_sha256": "8a618f03d1fafc11a09ff6464c54f8af6a08c874ede8d03d8c901f32f7a4915c"
     },
     "sfx_card_deal.wav": {
       "provenance": "field_recording",
@@ -3497,8 +3460,14 @@
       "output_sha256": "14b341776333278712349cde9452799172afd12c500836dd15d4f8fda0b23f2f"
     },
     "sfx_document_stamp.wav": {
-      "provenance": "field_recording",
+      "provenance": "sample_derived_mix",
       "sources": [
+        {
+          "pack": "sonniss_gdc_2026",
+          "original_file": "Cinematic Sound Design - Paper Foley/A4 Printing Paper Rattle Page Turn Tail.wav",
+          "sha256": "53d11746d55b55a2629ad7148828ed899b12b58aeb4a5957826b3106c9894425",
+          "source_type": "field_recording"
+        },
         {
           "pack": "owlish_cc0",
           "original_file": "Impacts/tap.wav",
@@ -3506,8 +3475,8 @@
           "source_type": "field_recording"
         }
       ],
-      "transform": "recorded one-shot edit; mono 44.1kHz; max 0.42s; RMS -21.0 dBFS",
-      "output_sha256": "e3b8622f92c63aa71a8a671ff3aeebcafe62f3382b7ada760d931edf12394b03"
+      "transform": "Paper compression from paper_handle at .12-.46s with low-passed cup contact at .072s.",
+      "output_sha256": "49c640e6ad87c6a326e88f98beeb2a2194f1efff4c142bff2aae5ae2c6ab8a80"
     },
     "sfx_door_latch.wav": {
       "provenance": "field_recording",
@@ -4085,30 +4054,38 @@
       "output_sha256": "621141d07218866f869b857efc87d338fa733f4a96c37f05d923aa2472cd5e5d"
     },
     "sfx_roulette_ball.wav": {
-      "provenance": "object_recording",
+      "provenance": "sample_derived_mix",
       "sources": [
         {
-          "pack": "kenney_casino_cc0",
-          "original_file": "Audio/dice-throw-2.ogg",
-          "sha256": "e0b8c370503b2c5c2a72d311cccae30fe63a6afd48f2be32e771fcf1a98585d6",
+          "pack": "freesound_roulette_cc0",
+          "original_file": "588351_roulette_spin_hq.mp3",
+          "sha256": "923ee9995b22788fd869576f7ef3016afeb92f21954dac33cba3b2a9a8a4d0e2",
           "source_type": "object_recording"
         }
       ],
-      "transform": "recorded one-shot edit; mono 44.1kHz; max 0.30s; RMS -23.0 dBFS",
-      "output_sha256": "f3abbb262b8fcc4ac30568bfe2e2e1e8f7752f044690ba9bcd0a892344d710ce"
+      "transform": "Recorded roulette_wheel contacts (start, length, offset, gain): [(0.12, 0.54, 0.0, 1)]",
+      "output_sha256": "58ad0c8c86f4fbdc6dbc570c279167dbea2378b603f76597da34b71d19bfa6ea",
+      "derived_from": {
+        "file": "sfx_roulette_wheel.wav",
+        "sha256": "8a903dde52973fdaee1556a0cb02bcc8362ab2c6672c11c1efce6da7e57e2f20"
+      }
     },
     "sfx_roulette_land.wav": {
-      "provenance": "object_recording",
+      "provenance": "sample_derived_mix",
       "sources": [
         {
-          "pack": "kenney_casino_cc0",
-          "original_file": "Audio/chip-lay-2.ogg",
-          "sha256": "8ca8b2d450741c04ed7b4ba51ed3f73c2400c8b3dbe83b974be4fe4774a76712",
+          "pack": "freesound_roulette_cc0",
+          "original_file": "588351_roulette_spin_hq.mp3",
+          "sha256": "923ee9995b22788fd869576f7ef3016afeb92f21954dac33cba3b2a9a8a4d0e2",
           "source_type": "object_recording"
         }
       ],
-      "transform": "recorded one-shot edit; mono 44.1kHz; max 0.30s; RMS -21.0 dBFS",
-      "output_sha256": "3c55c941fe27111233e9d8596e7fd3cee8842d52c5351800f609dc4fa566810b"
+      "transform": "Recorded roulette_wheel contacts (start, length, offset, gain): [(0.38, 0.065, 0.0, 1), (0.53, 0.045, 0.082, 0.68), (0.67, 0.036, 0.15, 0.42), (0.56, 0.029, 0.197, 0.25)]",
+      "output_sha256": "ad7574727f66f7dbbe00c5ab339df8a174f9b0969fce5f4364e097412d9c5b87",
+      "derived_from": {
+        "file": "sfx_roulette_wheel.wav",
+        "sha256": "8a903dde52973fdaee1556a0cb02bcc8362ab2c6672c11c1efce6da7e57e2f20"
+      }
     },
     "sfx_roulette_wheel.wav": {
       "provenance": "object_recording",
@@ -4297,19 +4274,6 @@
       ],
       "transform": "recorded one-shot edit; mono 44.1kHz; max 3.00s; RMS -23.0 dBFS",
       "output_sha256": "3adc31c3d1bbbaebd95f136c6a9a015cd8c31c93d51b4bf100039d284fd70121"
-    },
-    "sfx_cafe_door_bell.wav": {
-      "provenance": "field_recording",
-      "sources": [
-        {
-          "pack": "freesound_cafe_door_bell_cc0",
-          "original_file": "57743_571436-hq.mp3",
-          "sha256": "c63fab7749129465a5ab18635254fb8e3c87e160b35bd7df6082e48dff6b654b",
-          "source_type": "field_recording"
-        }
-      ],
-      "transform": "recorded one-shot edit; mono 44.1kHz; max 1.20s; RMS -24.0 dBFS",
-      "output_sha256": "8a618f03d1fafc11a09ff6464c54f8af6a08c874ede8d03d8c901f32f7a4915c"
     }
   }
 }

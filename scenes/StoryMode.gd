@@ -3311,9 +3311,8 @@ func _restore_story_paragraph(context: Dictionary, result_phase: bool) -> void:
 		# A saved result has already passed the score's prose entrance.
 		BGMPlayer.play_scene_paragraph_music(_current, "", 2)
 	elif str(_current.get("id", "")) == W197_DEADLINE:
-		# The folder is a live one-shot; only the already-admitted score resumes.
-		if result_phase or phase == "choices" or source_paragraph_index >= 1:
-			BGMPlayer.play_scene_paragraph_music(_current, "", 1)
+		# The folder belongs to live reading. Reload directly into the unscored room.
+		BGMPlayer.enter_ambient_bed(0.0)
 	elif str(_current.get("id", "")) == W216_REVIEW:
 		# The papers were opened before this save. Restore the score, not the
 		# live source0 handling cue, even when resuming another prose page.

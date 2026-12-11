@@ -3025,6 +3025,7 @@
     },
     {
       "ids": [
+        "holdem",
         "library"
       ],
       "relative_path": "audio/amb_library_room.wav",
@@ -3196,7 +3197,7 @@
         "casino_table"
       ],
       "relative_path": "audio/bgm_casino_table.ogg",
-      "bytes": 704520
+      "bytes": 708002
     },
     {
       "ids": [
@@ -3378,7 +3379,7 @@
         "buy"
       ],
       "relative_path": "audio/sfx_buy.wav",
-      "bytes": 17234
+      "bytes": 13274
     },
     {
       "ids": [
@@ -3553,7 +3554,7 @@
         "document_stamp"
       ],
       "relative_path": "audio/sfx_document_stamp.wav",
-      "bytes": 19618
+      "bytes": 30032
     },
     {
       "ids": [
@@ -3819,14 +3820,14 @@
         "roulette_ball"
       ],
       "relative_path": "audio/sfx_roulette_ball.wav",
-      "bytes": 26194
+      "bytes": 47672
     },
     {
       "ids": [
         "roulette_land"
       ],
       "relative_path": "audio/sfx_roulette_land.wav",
-      "bytes": 17234
+      "bytes": 19978
     },
     {
       "ids": [

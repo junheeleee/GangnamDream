@@ -1455,7 +1455,7 @@ func _close_session() -> void:
 		_debt_scene_open = false
 		_clear_landing()
 		BGMPlayer.update_idle_ambience()
-	BGMPlayer.leave_activity_ambience("casino", true)
+	BGMPlayer.leave_activity_ambience("holdem", true)
 	visible = false
 	AudioManager.play_ui_close()
 	closed.emit()
@@ -1866,7 +1866,7 @@ func open() -> void:
 		AudioManager.play("tab_open")
 
 func _enter_table_setup() -> void:
-	BGMPlayer.enter_activity_ambience("casino")
+	BGMPlayer.enter_activity_ambience("holdem")
 	_show_buyin_screen()
 	TutorialOverlay.maybe_show("holdem", self)
 

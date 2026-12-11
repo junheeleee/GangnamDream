@@ -516,14 +516,6 @@ func _event_cue_key(ev: Dictionary) -> String:
 		return "civil_defense_siren"
 	if event_id == "kx_monsoon":
 		return "monsoon_rain"
-	var hay := (
-		str(ev.get("title", "")) + " " +
-		str(ev.get("description", ""))
-	).to_lower()
-	if "민방위" in hay or "civil defense siren" in hay:
-		return "civil_defense_siren"
-	if "장마" in hay or "monsoon" in hay:
-		return "monsoon_rain"
 	return ""
 
 func play_ui_click(volume_mod: float = -4.0) -> void:

@@ -13835,7 +13835,7 @@ func _check_w197_folder_audio() -> bool:
 	var contract: Dictionary = BGMPlayer.scene_audio_contract(W197_PUSH)
 	if contract.has("paragraph_cues") or contract.has("result_paragraph_cues") \
 			or str(contract.get("ambience", "")) != "current_housing" \
-			or contract.get("music", {}) != {"key": "reckoning", "start_paragraph": 1.0}:
+			or contract.has("music") or not bool(contract.get("suppress_music", false)):
 		_fail("W197 retained an opening paper cue or changed its room/score contract")
 		return false
 	var paths := 0

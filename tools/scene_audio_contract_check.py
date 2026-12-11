@@ -82,7 +82,7 @@ W195_W196_ELECTRONIC_AUDIO = {"ambience": "current_housing", "suppress_music": T
 W197_DEADLINE_EVENT = "arc_y5_final_push_deadline_investment"
 W197_DEADLINE_AUDIO = {
     "ambience": "current_housing",
-    "music": {"key": "reckoning", "start_paragraph": 1},
+    "suppress_music": True,
 }
 W216_LANDING_EVENT = "arc_y5_sangchul_review_receipt"
 W216_LANDING_BACKGROUND = "sangchul_old_office_landing_w216"
@@ -1315,7 +1315,7 @@ def main() -> int:
     if (event_contracts.get(W197_DEADLINE_EVENT) != W197_DEADLINE_AUDIO
             or events.get(W197_DEADLINE_EVENT, {}).get("background") != "current_housing"):
         errors.append(
-            f"{W197_DEADLINE_EVENT}: keep the room and music; only the live folder sentence can play paper"
+            f"{W197_DEADLINE_EVENT}: keep the room unscored; only the live folder sentence can play paper"
         )
     mother_call = events.get(M23_MOTHER_CALL_EVENT, {})
     mother_choices = mother_call.get("choices", [])

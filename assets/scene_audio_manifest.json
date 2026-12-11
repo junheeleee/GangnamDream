@@ -172,7 +172,7 @@
     "convenience_store": "convenience",
     "racetrack_betting": "racetrack",
     "racetrack_track": "racetrack",
-    "holdem_club": "casino",
+    "holdem_club": "holdem",
     "casino": "casino",
     "jeongseon_casino_exterior": "street",
     "jeongseon_casino_entrance": "street",
@@ -183,6 +183,7 @@
   },
   "event_intents": {
     "event_contract": [
+          "work_lunch_alone",
           "age_39_final", "amb_hoesik_drink", "anxiety_child_cost_calc", "anxiety_pension_crisis",
           "arc_1b_isolation", "arc_1b_isolation_father_passed", "arc_34_doors_open", "arc_34_money_attracts_money",
           "arc_34_parents_visit", "arc_34_routine_trap", "arc_34_two_years_in", "arc_35_birthday",
@@ -629,7 +630,7 @@
           "subway_hell_9", "sunday_night_00", "survival_convenience_meal", "survival_friend_sns",
           "survival_job_portal_night", "survival_rent_due", "unorthodox_gray_zone_tip", "unorthodox_underground_network",
           "wedding_invitation_flood", "work_burnout_monday", "work_chat_typo", "work_credit_stolen",
-          "work_headhunter_call", "work_lunch_alone", "work_overtime_bomb", "work_peer_salary_slip",
+          "work_headhunter_call", "work_overtime_bomb", "work_peer_salary_slip",
           "work_year_review", "yolo_spend_moment"
         ],
     "intentional_silence": []
@@ -729,6 +730,10 @@
     "cg_ending_writer": {"ambience": "room"}
   },
   "events": {
+    "work_lunch_alone": {
+      "ambience": "cafe",
+      "suppress_human_ambience": true
+    },
     "arc_y3_cost_after_reported": {"ambience": "public_office"},
     "habit_casino_trip": {
       "ambience": "street",
@@ -760,11 +765,14 @@
     },
     "arc_y5_final_push_deadline_investment": {
       "ambience": "current_housing",
-      "music": {"key": "reckoning", "start_paragraph": 1}
+      "suppress_music": true
     },
     "arc_y5_protection_boundary_daeun": {
       "ambience": "cafe",
-      "music": {"key": "reckoning", "start_paragraph": 2}
+      "music": {
+        "key": "daeun",
+        "start_paragraph": 2
+      }
     },
     "arc_y5_burnout_check_reference": {
       "ambience": "hospital",

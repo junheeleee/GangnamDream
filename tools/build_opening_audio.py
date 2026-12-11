@@ -232,6 +232,62 @@ class Render:
                    'Original 32-bar duet in 6/8. A six-beat phrase passed between bowed cello '
                    'and felt-soft Yamaha attacks, with the answer withdrawn in the last refrain.', -26)
 
+    def casino_table(self):
+        beat = 60 / 92
+        mix = np.zeros((round(32 * 4 * beat * RATE), 2), dtype='float32')
+        roots = ('Eb2', 'Ab2', 'F2', 'Bb2')
+        fifths = ('Bb2', 'Eb3', 'C3', 'F3')
+        answers = ('G4', 'C4', 'A3', 'D4')
+        for bar in range(32):
+            chord = bar % 4
+            start = bar * 4 * beat
+            # In the second chorus leave whole measures to the actual table.
+            if bar in (19, 23, 26, 27, 31):
+                continue
+            self.note(mix, 'piano', roots[chord], start, beat * 2.2, .51)
+            if bar < 16:
+                self.note(mix, 'piano', fifths[chord], start + beat * 1.5, beat * .88, .40)
+                if chord in (1, 3):
+                    self.note(mix, 'piano', answers[chord], start + beat * 2.75, beat, .48)
+            elif chord == 0:
+                self.note(mix, 'piano', answers[chord], start + beat * 2, beat * 1.7, .36)
+        self.write('bgm_casino_table.ogg', mix, self.instrument_rows(),
+                   'Two 16-bar choruses at 92 BPM on the floor chord cycle. '
+                   'Second chorus omits the walking fifth and rests for five measures. '
+                   + PIANO_REPO, -24)
+
+    def table_foley(self):
+        # All offsets are seconds into a shipped recording. Four short spaced
+        # contacts resolve the wheel; the rolling bed is a continuous excerpt.
+        edits = (
+            ('buy', 'keyboard_short', [(0.0, .15, 0.0, 1)], -23),
+            ('roulette_ball', 'roulette_wheel', [(.12, .54, 0.0, 1)], -25),
+            ('roulette_land', 'roulette_wheel', [
+                (.38, .065, 0.0, 1), (.53, .045, .082, .68),
+                (.67, .036, .15, .42), (.56, .029, .197, .25)], -23),
+        )
+        for name, master, contacts, rms in edits:
+            src = self.output / ('sfx_' + master + '.wav')
+            take = decode(src)
+            frames = max(round(offset * RATE) + round(length * RATE)
+                         for _, length, offset, _ in contacts)
+            body = np.zeros((frames, 2), dtype='float32')
+            for start, length, offset, gain in contacts:
+                clip = take[round(start * RATE):round(start * RATE) + round(length * RATE)].copy()
+                index = round(offset * RATE)
+                body[index:index + len(clip)] += gain * envelope(clip, .002, .012)
+            self.write('sfx_' + name + '.wav', body, self.manifest['assets'][src.name]['sources'],
+                       f'Recorded {master} contacts (start, length, offset, gain): {contacts}', rms, src)
+        paper = self.output / 'sfx_paper_handle.wav'
+        contact = self.output / 'sfx_cup_set.wav'
+        body = envelope(decode(paper, 'lowpass=f=2600')[round(.12*RATE):round(.46*RATE)].copy(), .012, .09)
+        tap = envelope(decode(contact, 'lowpass=f=900')[:round(.09*RATE)].copy(), .002, .035)
+        start = round(.072 * RATE)
+        body[start:start+len(tap)] += tap * 1.8
+        sources = [row for master in (paper, contact) for row in self.manifest['assets'][master.name]['sources']]
+        self.write('sfx_document_stamp.wav', body, sources,
+                   'Paper compression from paper_handle at .12-.46s with low-passed cup contact at .072s.', -23)
+
     def save(self):
         self.manifest['assets'] = dict(sorted(self.manifest['assets'].items()))
         (self.output/'AUDIO_SOURCE_MANIFEST.json').write_text(json.dumps(self.manifest,indent=2,ensure_ascii=False)+'\n')
@@ -241,12 +297,16 @@ if __name__ == '__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--sources',type=Path,required=True)
     scores=parser.add_mutually_exclusive_group()
+    scores.add_argument('--sound-review',action='store_true')
     scores.add_argument('--score',action='store_true')
     scores.add_argument('--branch-scores',action='store_true')
     parser.add_argument('--output-root', type=Path, default=AUDIO)
     args=parser.parse_args()
     r=Render(args.sources,args.output_root)
-    if args.branch_scores:
+    if args.sound_review:
+        r.table_foley()
+        r.casino_table()
+    elif args.branch_scores:
         r.branch_scores()
     elif args.score:
         r.score()

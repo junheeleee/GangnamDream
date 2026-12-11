@@ -35,11 +35,11 @@ func _ready() -> void:
 	if BGMPlayer._music_mode != "ambient" or not BGMPlayer._current_key.is_empty():
 		_fail("weekly hub started with continuous music instead of ambience")
 		return
-	if BGMPlayer._current_ambience_key != "room" or BGMPlayer._current_season_key != "winter":
-		_fail("January goshiwon did not start with room+winter layers")
+	if BGMPlayer._current_ambience_key != "room" or not BGMPlayer._current_season_key.is_empty():
+		_fail("January goshiwon retained outdoor winter wind")
 		return
-	if not BGMPlayer._ambience_player.playing or not BGMPlayer._season_player.playing:
-		_fail("weekly ambience layers are not playing")
+	if not BGMPlayer._ambience_player.playing or BGMPlayer._season_player.playing:
+		_fail("weekly indoor room tone or season-player state is incorrect")
 		return
 	var neutral_room_db := BGMPlayer._ambience_target_db()
 	var neutral_human_db := BGMPlayer._human_ambience_target_db()
@@ -152,7 +152,7 @@ func _ready() -> void:
 	GameState.housing = "apartment"
 	GameState.month = 7
 	BGMPlayer.update_idle_ambience()
-	if BGMPlayer._current_ambience_key != "apartment" or BGMPlayer._current_season_key != "summer":
+	if BGMPlayer._current_ambience_key != "apartment" or not BGMPlayer._current_season_key.is_empty():
 		_fail("summer apartment ambience mapping failed")
 		return
 	GameState.housing = "villa"

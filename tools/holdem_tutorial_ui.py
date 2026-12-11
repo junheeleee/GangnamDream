@@ -39,7 +39,7 @@ READER_FUNCTIONS = {
         "_lookup_legacy_ui": "509e2cc7c662d1a634eb7dd54a4ee22df1959fc4856532005cbbb976ea19a8d6",
     },
     HOLDEM_PATH: {
-        "_enter_table_setup": "3acdb17d5dbc25ad92367f8ea537d684340548c4932822b6c98b2680b477a45f",
+        "_enter_table_setup": "d6579a7faafe4821ad8c0d996563e630db085e436ff0bc8a2cbeba4fafb41046",
         "_pad_show_rules": "9ed12fb694a72fd4d0500b3de95787c8e9b204b89aa3f59a4d0b2655b5573cdf",
     },
 }

@@ -15,5 +15,5 @@ dest_files=["res://.godot/imported/bgm_casino_table.ogg-e9828d385b0496a2a13d489a
 loop=true
 loop_offset=0
 bpm=92
-beat_count=64
+beat_count=128
 bar_beats=4
