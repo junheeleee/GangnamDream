@@ -1,5 +1,6 @@
 extends Control
 
+const TITLE_PANEL_INSET := 18
 const LaunchPreferences := preload("res://scenes/ui/LaunchPreferences.gd")
 const GangnamWordmarkScript := preload("res://scenes/ui/GangnamWordmark.gd")
 const LivingSceneLayerScript := preload("res://scenes/ui/LivingSceneLayer.gd")
@@ -276,7 +277,7 @@ func _build_splash():
 	_title_hint.modulate.a = 0.0
 	_splash_prompt = Label.new()
 	_splash_prompt.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
-	_splash_prompt.offset_left = 56
+	_splash_prompt.offset_left = TITLE_PANEL_INSET
 	_splash_prompt.offset_top = -78
 	_splash_prompt.offset_bottom = -46
 	_splash_prompt.add_theme_font_size_override("font_size", 18)
@@ -382,16 +383,12 @@ func _center_title_above_menu(slot: Control) -> void:
 	if slot.get_child_count() == 0:
 		return
 	var mark := slot.get_child(0) as Control
-	var canvas := get_viewport_rect().size
-	# The window jamb is at x=624 in the 1920×1080 title painting.
-	var art_scale := maxf(canvas.x / 1920.0, canvas.y / 1080.0)
-	var panel_right := canvas.x * 0.5 + (624.0 - 960.0) * art_scale
 	var origin := slot.get_global_rect().position
 	# The commands keep their layout even while the press-any-key layer hides them.
 	# Use the first occupied row (including a save note when present) as the lower edge.
 	var column := slot.get_parent() as VBoxContainer
 	var menu_top := origin.y + slot.size.y + column.get_theme_constant("separation")
-	var target := Vector2(panel_right * 0.5, menu_top * 0.5)
+	var target := Vector2(origin.x + slot.size.x * 0.5, menu_top * 0.5)
 	var top_left := target - origin - mark.size * 0.5
 	top_left.x = maxf(12.0 - origin.x, top_left.x)
 	top_left.y = clampf(top_left.y, 0.0, maxf(0.0, slot.size.y - mark.size.y - 12.0))
@@ -491,16 +488,13 @@ func _build_ui():
 
 	var margin := MarginContainer.new()
 	margin.set_anchors_preset(Control.PRESET_FULL_RECT)
-	margin.add_theme_constant_override("margin_left", 56)
-	margin.add_theme_constant_override("margin_right", 44)
+	margin.add_theme_constant_override("margin_left", TITLE_PANEL_INSET)
 	margin.add_theme_constant_override("margin_top", 48)
 	margin.add_theme_constant_override("margin_bottom", 46)
 	add_child(margin)
 	_add_build_identity_label()
 
 	var column := VBoxContainer.new()
-	column.custom_minimum_size = Vector2(400, 0)
-	column.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	column.add_theme_constant_override("separation", 10)
 	margin.add_child(column)
 
@@ -510,7 +504,12 @@ func _build_ui():
 	column.add_child(wordmark)
 	wordmark.resized.connect(_center_title_above_menu.bind(wordmark))
 	var fit_title := func():
-		var compact := get_viewport_rect().size.y <= 680
+		var canvas := get_viewport_rect().size
+		# Match the centered cover crop of the title painting; the jamb is at source x=624.
+		var art_scale := maxf(canvas.x / 1920.0, canvas.y / 1080.0)
+		var panel_right := canvas.x * 0.5 + (624.0 - 960.0) * art_scale
+		margin.add_theme_constant_override("margin_right", roundi(canvas.x - panel_right) + TITLE_PANEL_INSET)
+		var compact := canvas.y <= 680
 		if wordmark.has_meta("compact") and wordmark.get_meta("compact") == compact:
 			_center_title_above_menu(wordmark)
 			return
@@ -540,6 +539,7 @@ func _build_ui():
 		latest_slot = -1
 	if latest_slot >= 0:
 		var resume := Label.new()
+		resume.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		resume.text = LocaleManager.ui_format(
 			"최근 기록  ·  %d년 %d월  ·  %s",
 			"LAST RECORD  ·  %d / %02d  ·  %s",
@@ -560,7 +560,6 @@ func _build_ui():
 
 	var menu := VBoxContainer.new()
 	_title_commands = menu
-	menu.custom_minimum_size = Vector2(360, 0)
 	menu.add_theme_constant_override("separation", 5)
 	column.add_child(menu)
 
@@ -656,9 +655,10 @@ func _build_ui():
 	menu.add_child(quit_btn)
 
 	var hint := Label.new()
+	hint.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_title_hint = hint
 	_refresh_input_hints()
-	hint.add_theme_font_size_override("font_size", 17)
+	hint.add_theme_font_size_override("font_size", 16)
 	hint.add_theme_color_override("font_color", Color("#a4adb9"))
 	hint.custom_minimum_size = Vector2(0, 18)
 	column.add_child(hint)
