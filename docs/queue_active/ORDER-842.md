@@ -125,6 +125,6 @@ D6 플로어와 테이블은 92 BPM·16마디(41.739초)를 공유하고 입장�
 
 [x] [첫해 연출](../queue_archive/ORDER-842-Y1-OBJECT-CUTS.md) · 연말 회고와 첫 방문.
 
-### Codex 의견 (2026-12-10)
+### Codex 의견 (2026-12-11)
 
-[x] D8 매매·카지노 버튼 재질과 결산·설정·기록 글자를 수정했다. [한국어·영어 두 크기, 표면 9곳·대비 측정](../queue_archive/ORDER-842-RECEIPT-EXIT.md#codex-의견--d8-화면-대비-2026-12-10).
+[~] [D8 표면 검수·수첩·채팅·다은·정선 원화 비교](../queue_archive/ORDER-842-ART-CONTINUITY.md)
