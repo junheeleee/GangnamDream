@@ -392,6 +392,7 @@ func reload():
 		for event in _load_array(path):
 			events.append(event)
 			events_by_id[event.get("id", "")] = event
+	_apply_jaehyuk_article_text("ko")
 	_rebuild_english_event_titles()
 
 	# 비한국어는 완성된 EN을 안전망으로 먼저 적용한다. 준비 언어 오버레이가
@@ -1148,8 +1149,19 @@ func _overlay_english_event_titles(overlay_dir: String) -> void:
 		file_name = directory.get_next()
 	directory.list_dir_end()
 
+# The article's two conditional choices use their original localized text.
+# Apply each language before community translations and data-mod overrides.
+func _apply_jaehyuk_article_text(lang: String) -> void:
+	var event: Dictionary = events_by_id.get("arc_jaehyuk_aftermath", {})
+	var words: Dictionary = preload("res://locale/year_three_choices.json").data
+	for choice: Dictionary in event.get("choices", []):
+		var marker: String = choice.get("requires_story_fact", "")
+		if marker in ["jaehyuk_reported", "jaehyuk_victim"] and words.get(marker, {}).has(lang):
+			choice.merge(words[marker][lang], true)
+
 func _apply_event_overlay(lang: String) -> void:
 	_apply_event_overlay_dir(EVENT_LOCALE_DIR % lang, false)
+	_apply_jaehyuk_article_text(lang)
 	var community_dir := ModLoader.language_events_dir(lang)
 	if not community_dir.is_empty():
 		_apply_event_overlay_dir(community_dir, true)

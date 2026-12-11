@@ -83,8 +83,8 @@ story_facts = {
   | 사건 | 지금(임시) | 장부로 할 일 | 조건 |
   |---|---|---|---|
   | `arc_jiyeon_03_offer` 선택 1·2 결과 | 번호를 처음 주고받음(대부분 판에서 재교환) | `result_text_if_fact` 변형 | `jiyeon_shared_phone` 있음 |
-  | `arc_jaehyuk_aftermath` 선택 0 | “그때 모아 둔 자료를 꺼내 본다” | 원문 “경찰에 넘겼던 증거를 떠올린다”/“제출했던 자료의 사본” 복원 + `hide_choice:0` | `jaehyuk_reported` 없음이면 숨김 |
-  | `arc_jaehyuk_aftermath` 선택 2 | “기사를 끝까지 읽는다”, “사람들이 하나씩 잃은 돈” | 원문 “피해자로서…”, “{name}의 돈도 그 안에” 복원 + `hide_choice:2` | 투자한 판만(`jaehyuk_refused` 없음) |
+  | `arc_jaehyuk_aftermath` 선택 0 | 완료 | 경찰에 제출한 자료의 사본 | 실제 신고 이력 |
+  | `arc_jaehyuk_aftermath` 선택 2 | 완료 | 기사 속 피해액에 포함된 자기 돈 | 105주 송금 이력 |
   | `arc_daeun_05_together` | “노트북 화면” | `variant`로 보유 종목 있는 판만 “투자 화면” | `holdings` 비어 있지 않음 |
   | `story_three_year` 선택 2 | “장보기, 운동, 공부” | `variant`로 직업 판은 “출근, 운동, 공부” | `job` 있음 |
   | `gambling_rock_bottom` 선택 1 | “아버지에게 모든 걸 털어놓는다”(별세 판에도 보일 수 있음, 측정 판은 모두 생존) | `hide_choice:1` | `father_passed` 있음이면 숨김 |
@@ -178,4 +178,4 @@ F5는 목록 작성 범위다. 기존 독자 동작은 유지했다. 1년차 전
 
 [x] W85 번호 교환 이력에 따라 커피 문자·우산 아래 결말 분기. 5언어 30경로 복원.
 
-[~] 재혁 기사: GameState·DataRegistry·3년차 번역·선택 검사.
+[x] 재혁 기사. 5언어 35개 선택 전후 저장 복원. 신고·송금 별도 판정, 옛 저장과 선택 번호 보존.

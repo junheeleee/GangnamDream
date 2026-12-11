@@ -82,6 +82,10 @@ func _check_facts(story: Node, aftermath: Dictionary, echo: Dictionary) -> void:
 			expected.append(3)
 		_visible(story, aftermath, prepared, expected, "Jaehyuk mask %d" % mask)
 	_visible(story, aftermath, {}, [3], "unknown")
+	for paid_flag in ["jaehyuk_trusted_fully", "jaehyuk_partial"]:
+		_visible(story, aftermath, {paid_flag: true}, [2], "legacy transfer")
+		_visible(story, aftermath, {paid_flag: true, "jaehyuk_reported": true}, [0, 2], "transfer and report")
+	_visible(story, aftermath, {"jaehyuk_refused": true, "jaehyuk_scammed": true}, [3], "refusal outweighs indirect victim flag")
 	_visible(story, aftermath, {"crossed_line": true}, [3], "unrelated moral history")
 	_visible(story, aftermath, {"take_high_road": true}, [3], "nonexistent alias")
 	for flag_id: String in JAEHYUK_FLAGS:

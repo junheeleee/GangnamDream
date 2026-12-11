@@ -997,6 +997,14 @@ func _ready() -> void:
 			print("STORY_BACKGROUND_CONTEXT_CHECK_OK scope=daeun_store")
 		get_tree().quit(0 if daeun_ok else 1)
 		return
+	if OS.has_environment("GANGNAM_JAEHYUK_ARTICLE_CHECK"):
+		var ok := await _check_jaehyuk_article()
+		await _remove_story()
+		await _stop_audio()
+		if ok:
+			print("JAEHYUK_ARTICLE_OK locales=5 paths=35")
+		get_tree().quit(0 if ok else 1)
+		return
 	if OS.has_environment("GANGNAM_W117_COUNTER_CHECK"):
 		var w117_ok := await _check_w117_counter()
 		if w117_ok:
@@ -17764,6 +17772,61 @@ func _w116_final_receipts(ids: Array, indices: Array, base: Array, closed: bool)
 			closed, GameState.event_log.size() - int(base[5]), reads])
 	return valid
 
+func _check_jaehyuk_article() -> bool:
+	# Independent decisions: no transfer, both transfer amounts, police report,
+	# and a combined receipt fixture for histories outside the normal calendar.
+	for language in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
+		LocaleManager.set_language(language)
+		for route in [[2, -1, [3]], [2, 0, [0]], [0, -1, [2]], [1, -1, [2]],
+				[1, 0, [0, 2]], [2, 1, [1]]]:
+			var choices: Array = route[2]
+			for selected: int in choices:
+				var prior := [[105, M27_PITCH, route[0]]]
+				if route[1] >= 0:
+					prior.append([117, W117_COUNTER, route[1]])
+				await _remove_story()
+				_context = "%s/article/pitch%d/counter%d/choice%d" % [language, route[0], route[1], selected]
+				if not _prepare_full_owner_history(118, prior, 4000000) or not await _open_full_fixture_event(W116_AFTERMATH, [], true, false):
+					return false
+				for page in range((_story.get("_paragraphs") as Array).size()):
+					await _finish_page()
+					_story.call("_on_advance")
+					await _wait_stable()
+				for restored in [false, true]:
+					if restored and not await _reload_prechoice("choices", W116_AFTERMATH):
+						return false
+					var event: Dictionary = _story.get("_current")
+					var buttons := _story.get("_choice_box") as Control
+					if not _story.get("_showing_choices") or _story.call("_visible_choice_indices", event) != choices or buttons.get_child_count() != choices.size():
+						_fail("article restore=%s expected %s saw %s" % [restored, choices, _story.call("_visible_choice_indices", event)])
+						return false
+					var button := buttons.get_child(choices.find(selected)).get_child(0) as Button
+					var label: String = event.choices[selected].text
+					var result: String = _story.call("_fmt", event.choices[selected].result_text)
+					if selected in [0, 2]:
+						var marker: String = event.choices[selected].requires_story_fact
+						var original: Dictionary = preload("res://locale/year_three_choices.json").data[marker][language]
+						if label != original.text or result != _story.call("_fmt", original.result_text):
+							_fail("article lost original localized choice or result")
+							return false
+					if button.text.strip_edges() != _story.call("_fmt", label):
+						_fail("article button differs from available action")
+						return false
+					if restored:
+						var count := GameState.event_log.size()
+						button.pressed.emit()
+						await _wait_stable()
+						await _finish_page()
+						var receipt: Dictionary = GameState.event_log.back()
+						if GameState.event_log.size() != count + 1 or receipt.get("choice_index") != selected or receipt.result != result:
+							_fail("article committed a different action or result")
+							return false
+						if not await _reload_cut_result(selected, 0, false):
+							return false
+						print("ARTICLE_RESULT %s label=%s result=%s" % [_context, label, str(receipt.result).get_slice("\n", 0)])
+	await _remove_story()
+	return _failures == 0
+
 func _check_w117_counter() -> bool:
 	_w117_capture_dir = OS.get_environment("GANGNAM_W117_COUNTER_CAPTURE_DIR")
 	var capture := not _w117_capture_dir.is_empty()
@@ -19150,7 +19213,7 @@ func _prepare_sinchon_offer(known: bool) -> bool:
 		_fail("Sinchon offer routing did not match full calendar, reunion witness or competing Daeun route")
 	return eligible
 
-func _prepare_full_owner_history(at_turn: int, extra_prior: Array) -> bool:
+func _prepare_full_owner_history(at_turn: int, extra_prior: Array, fixture_cash := -1) -> bool:
 	# Prepared elapsed weeks, not played weeks; bind scene witnesses to actual
 	# choice application. The scoped test exercises real routing at at_turn.
 	GameState.start_new_game()
@@ -19158,6 +19221,8 @@ func _prepare_full_owner_history(at_turn: int, extra_prior: Array) -> bool:
 		_fail("could not initialize a pristine full owner")
 		return false
 	var owner := FULL_STORY_FLOW.snapshot()
+	if fixture_cash >= 0:
+		GameState.money = fixture_cash
 	for prior in [[1, "story_flashforward"], [1, "chapter_card_33"],
 			[4, W4_EVENT], [8, "arc_temptation_clean"], [9, "arc_intro_04_hyunsu"],
 			[9, "arc_chapter1_close"]] + extra_prior:

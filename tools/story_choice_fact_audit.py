@@ -29,7 +29,7 @@ STORY_FACT_SLOTS = {
 }
 JAEHYUK_FLAGS = (
     "jaehyuk_reported", "took_high_road", "jaehyuk_exploited",
-    "jaehyuk_partnered", "jaehyuk_scammed",
+    "jaehyuk_partnered", "jaehyuk_scammed", "jaehyuk_trusted_fully", "jaehyuk_partial", "jaehyuk_refused",
 )
 DAEUN_SEPARATION_FLAGS = (
     "daeun_let_her_go", "daeun_breakup_accepted", "daeun_breakup_begged",
@@ -98,13 +98,12 @@ def story_fact_available(flags: dict[str, Any], event: Any, choice: Any) -> bool
     if marker == "daeun_together":
         return flags.get("daeun_romance_started", False) and not any(
             flags.get(flag, False) for flag in DAEUN_SEPARATION_FLAGS)
-    if marker == "jaehyuk_reported":
-        return flags.get("jaehyuk_reported", False) or flags.get("took_high_road", False)
-    if marker == "jaehyuk_used":
-        return flags.get("jaehyuk_exploited", False) or flags.get("jaehyuk_partnered", False)
-    if marker == "jaehyuk_victim":
-        return flags.get("jaehyuk_scammed", False)
-    return not any(flags.get(flag, False) for flag in JAEHYUK_FLAGS)
+    reported = flags.get("jaehyuk_reported", False) or flags.get("took_high_road", False)
+    used = flags.get("jaehyuk_exploited", False) or flags.get("jaehyuk_partnered", False)
+    paid = not flags.get("jaehyuk_refused", False) and any(
+        flags.get(key, False) for key in ("jaehyuk_trusted_fully", "jaehyuk_partial", "jaehyuk_scammed"))
+    return {"jaehyuk_reported": reported, "jaehyuk_used": used, "jaehyuk_victim": paid,
+            "jaehyuk_unknown": not (reported or used or paid)}[marker]
 
 
 def legacy_aftermath_override(base: dict, choices: Any) -> bool:
@@ -241,10 +240,11 @@ def self_test() -> int:
         return [index for index, choice in enumerate(row["choices"])
                 if story_fact_available(flags, row, choice)]
 
-    for mask in range(32):
+    for mask in range(1 << len(JAEHYUK_FLAGS)):
         flags = {flag: bool(mask & (1 << index)) for index, flag in enumerate(JAEHYUK_FLAGS)}
+        paid = bool(mask & 112) and not mask & 128
         expected = [index for index, truth in enumerate((
-            bool(mask & 3), bool(mask & 12), bool(mask & 16), mask == 0)) if truth]
+            bool(mask & 3), bool(mask & 12), paid, not (mask & 15 or paid))) if truth]
         check(visible(flags) == expected, f"Jaehyuk mask {mask}")
     check(visible({"crossed_line": True}) == [3], "generic moral flag invented a Jaehyuk fact")
     for flag in JAEHYUK_FLAGS:
@@ -336,7 +336,7 @@ def self_test() -> int:
 
     from convergence_sim import SimState, _choice_available
     state = SimState()
-    for mask in range(32):
+    for mask in range(1 << len(JAEHYUK_FLAGS)):
         state.flags = {flag for index, flag in enumerate(JAEHYUK_FLAGS) if mask & (1 << index)}
         actual = [index for index, choice in enumerate(event["choices"])
                   if _choice_available(state, event, choice)]

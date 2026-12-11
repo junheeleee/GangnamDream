@@ -2294,7 +2294,7 @@ func _opportunity_choice_available(choice: Dictionary) -> bool:
 
 const JAEHYUK_CHOICE_FACT_FLAGS := [
 	"jaehyuk_reported", "took_high_road", "jaehyuk_exploited",
-	"jaehyuk_partnered", "jaehyuk_scammed",
+	"jaehyuk_partnered", "jaehyuk_scammed", "jaehyuk_trusted_fully", "jaehyuk_partial", "jaehyuk_refused",
 ]
 const DAEUN_CHOICE_SEPARATION_FLAGS := [
 	"daeun_let_her_go", "daeun_breakup_accepted", "daeun_breakup_begged",
@@ -2335,18 +2335,27 @@ func _story_choice_fact_available(event: Dictionary, choice: Dictionary) -> bool
 	for flag_id: String in JAEHYUK_CHOICE_FACT_FLAGS:
 		if not flags.get(flag_id, false) is bool:
 			return false
+	var reported: bool = flags.get("jaehyuk_reported", false) or flags.get("took_high_road", false)
+	var used_network: bool = flags.get("jaehyuk_exploited", false) or flags.get("jaehyuk_partnered", false)
+	var scenes: Dictionary = story_facts.get("scenes", {})
+	var counter: Variant = scenes.get("arc_jaehyuk_04b_counter", {}).get("choice")
+	if counter != null:
+		reported = counter == 0
+		used_network = counter == 1 or counter == 2
+	var pitch: Variant = scenes.get("arc_jaehyuk_03_pitch", {}).get("choice")
+	var paid: bool = pitch == 0 or pitch == 1
+	if pitch == null and not flags.get("jaehyuk_refused", false):
+		# Saves predating scene receipts keep the transfer or its victim follow-up.
+		paid = flags.get("jaehyuk_trusted_fully", false) or flags.get("jaehyuk_partial", false) or flags.get("jaehyuk_scammed", false)
 	match marker:
 		"jaehyuk_reported":
-			return flags.get("jaehyuk_reported", false) or flags.get("took_high_road", false)
+			return reported
 		"jaehyuk_used":
-			return flags.get("jaehyuk_exploited", false) or flags.get("jaehyuk_partnered", false)
+			return used_network
 		"jaehyuk_victim":
-			return flags.get("jaehyuk_scammed", false)
+			return paid
 		"jaehyuk_unknown":
-			for flag_id: String in JAEHYUK_CHOICE_FACT_FLAGS:
-				if flags.get(flag_id, false):
-					return false
-			return true
+			return not reported and not used_network and not paid
 	return false
 
 
