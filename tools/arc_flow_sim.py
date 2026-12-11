@@ -2134,6 +2134,23 @@ if story_graph_failures:
 else:
     print(f"  ✓ ORDER-143 typed selector 반례 {len(story_graph_cases)}개")
 
+# daeun_married is set at engagement. The ceremony closes an unclaimed offer.
+credit_offer_cases = [(181, None, False), (182, None, True)]
+credit_offer_cases.extend((201, flag, False) for flag in (
+    "arc_daeun_wedding_day_seen", "arc_daeun_test_seen", "sangchul_reported",
+    "sangchul_quietly_distanced", "sangchul_cut_ties", "cut_sangchul_network",
+))
+for week, blocker, expected in credit_offer_cases:
+    flags = {"daeun_married": True, "arc_daeun_our_home_seen": True}
+    if blocker:
+        flags[blocker] = True
+    state = graph_contract_fixture(week, flags)
+    available = any(evalconds(conditions, state) for event_id, conditions in triggers
+                    if event_id == "arc_daeun_the_test")
+    if available != expected:
+        fail += 1
+        print(f"  ✗ spouse-credit offer W{week} {blocker}: {available} != {expected}")
+
 shared_home_ingress_cases = []
 for name, flags, expected in (
     ("raw housing upgrade enters goodbye", {}, True),
