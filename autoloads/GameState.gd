@@ -2521,7 +2521,7 @@ func apply_choice(event, authored_choice) -> bool:
 		return true
 	# Applying a choice can change its flags before its read receipt is closed.
 	# Verify the calendar owner while both sides of that receipt still agree.
-	var market_owner_at_choice_start := choice.get("market_buy") is Dictionary \
+	var market_owner_at_choice_start: bool = choice.get("market_buy") is Dictionary \
 			and _full_story_run() and bool(load("res://systems/FullStoryFlow.gd").valid_session())
 	var workday_employed: bool = event.get("id") == YEAR_THREE.THREE_YEAR and receipt_choice_index == 2 and not str(current_job.get("id", "")).is_empty()
 	if workday_employed:
