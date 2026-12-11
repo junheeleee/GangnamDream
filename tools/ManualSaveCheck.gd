@@ -2184,6 +2184,7 @@ func _check_full_story_purchase() -> void:
 			await _free_monthly_economy_main(resumed)
 			await _free_monthly_economy_main(main_game)
 			SaveManager.clear_loaded_resume_context()
+		_check_chart_purchase_receipt(fresh)
 		_check_purchase_deferred_reader(fresh)
 	else:
 		_expect(not FULL_STORY_FLOW.owns_session(), "purchase excluded entry acquired an owner")
@@ -2341,6 +2342,25 @@ func _check_monthly_recall_save() -> void:
 	probe.free()
 	if _failures.is_empty():
 		print("MANUAL_SAVE_MONTHLY_RECALL_CHECK_OK offered=1/2 same-refusal=1 disk-reloads=4")
+
+
+func _check_chart_purchase_receipt(fresh: Dictionary) -> void:
+	var lesson: Dictionary = DataRegistry.find_event("arc_invest_guidance")
+	var chart: Dictionary = DataRegistry.find_event("arc_ch1_invest_first_chart")
+	for pick in [1, 0]:
+		_purchase_prepared_reader(fresh)
+		GameState.flags.erase("investment_lesson_1")
+		_expect(FULL_STORY_FLOW.begin_chain([lesson.id]) and GameState.apply_choice(lesson, lesson.choices[0]),
+			"investment lesson did not open")
+		_expect(FULL_STORY_FLOW.append_lesson_chart(lesson.id, 0) == chart.id
+				and FULL_STORY_FLOW.close_result(lesson.id, 0), "lesson did not offer the first chart")
+		_expect(FULL_STORY_FLOW.bind_current_live_root(chart.id), "chart did not bind to the lesson receipt")
+		var cash: float = GameState.money
+		_expect(GameState.apply_choice(chart, chart.choices[pick]) and FULL_STORY_FLOW.close_result(chart.id, pick),
+			"could not settle chart choice")
+		_expect(GameState.flags.get(FULL_STORY_PURCHASE_FLAG, false) == (pick == 0)
+				and GameState.money == cash - (10000 if pick == 0 else 0),
+			"chart purchase witness or cash did not match the chosen action")
 
 
 func _check_purchase_deferred_reader(fresh: Dictionary) -> void:
