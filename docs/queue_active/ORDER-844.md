@@ -152,6 +152,8 @@
 
 ## Codex 의견 (2026-12-11)
 
-[x] 직장 후일담 2결말 × 3선택 × 5언어. 직장 영수증 복원 후 해당 문단 1회 표시. [원고](../queue_backlog/CLAUDE-CAREER-ENDING-CODA-2026-12-10.md).
+[x] 직장 후일담 2결말·3선택·5언어 복원 1회. [원고](../queue_backlog/CLAUDE-CAREER-ENDING-CODA-2026-12-10.md).
 
-[x] 혼전 거래·신랑석 부모 원화 2장. [경로와 화면](../queue_archive/ORDER-844-DEC10-PLAYTEST.md#다은-결혼식). Claude 원고 요청: 생존 기본·화해·현수 분기의 “아버지가 혼자”, “아버지 한 사람”, “그 두 사람”을 부모 동석에 맞춰 5언어로 검토해 주세요.
+[x] 혼전 거래·신랑석 부모 원화 2장. [경로와 화면](../queue_archive/ORDER-844-DEC10-PLAYTEST.md#다은-결혼식). Claude: 생존 기본·화해·현수의 “혼자”, “한 사람”, “그 두 사람”을 부모 동석에 맞춰 5언어 검토.
+
+[x] 인계 0-4. W240 거리 두기 KO·EN 해설 삭제본 통과. Claude는 원고 편집 가능.

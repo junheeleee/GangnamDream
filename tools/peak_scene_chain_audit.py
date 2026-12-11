@@ -3019,7 +3019,10 @@ def _validate_finale_meanings(
                 "final_week.apology_result": ((r"무엇을 잘못했는지",), (r"늦은 이유는 붙이지",), (r"이뤘는지도 쓰지",), (r"뭘 더 덧붙여도 변명처럼 들릴 것 같았다",), (r"답하지 않아도 괜찮",), (r"두 번 지웠다가 다시 썼",), (r"전송[^.]{0,35}휴대폰을 엎어",), (r"스탠드 불빛",)),
             },
             {
-                "final_week.distance_result": ((r"포기하지",), (r"다행",), (r"고마",), (r"오늘은 혼자",), (r"내일 저녁 여덟 시에 자기가 먼저 연락",), (r"충전선에 꽂고 불을 껐",), (r"충전 표시등이 초록색",), (r"내일 여덟 시는 그의 몫",)),
+                "final_week.distance_result": (
+                    (r"오늘은 혼자",), (r"내일 저녁 여덟 시에 자기가 먼저 연락하겠",),
+                    (r"충전 표시등이 초록색",),
+                ),
             },
         ),
         "en": (
@@ -3030,7 +3033,10 @@ def _validate_finale_meanings(
                 "final_week.apology_result": ((r"what he had done wrong",), (r"didn't add why he was late",), (r"didn't mention what he had achieved",), (r"anything more would sound like an excuse",), (r"didn't have to answer",), (r"deleted that line twice and wrote it again",), (r"pressing send[^.]{0,35}phone face down",), (r"lamplight",)),
             },
             {
-                "final_week.distance_result": ((r"given up here",), (r"good thing i didn't",), (r"grateful",), (r"alone tonight",), (r"reach out first, tomorrow at eight",), (r"plugged in the phone and turned off the light",), (r"charging light turned green",), (r"tomorrow was his to keep",)),
+                "final_week.distance_result": (
+                    (r"alone tonight",), (r"would reach out first, tomorrow at eight",),
+                    (r"charging light turned green",),
+                ),
             },
         ),
     }
@@ -3203,6 +3209,15 @@ def run_finale_mutation_self_test(
     """Prove semantic, shape, parity, chain, and false-fact mutations fail closed."""
     validate_finale_function_contracts(ko_events, en_events)
     validate_order143_peak_repairs(ko_events)
+    # Removing the narrator's verdict must leave a valid message and closing shot.
+    edited_ko, edited_en = copy.deepcopy(ko_events), copy.deepcopy(en_events)
+    edited_ko["arc_final_week"]["choices"][2]["result_text"] = (
+        "오늘은 혼자 있고 싶다고. 내일 저녁 여덟 시에 자기가 먼저 연락하겠다고.\n\n"
+        "어둠 속에서 충전 표시등이 초록색으로 바뀌었다.")
+    edited_en["arc_final_week"]["choices"][2]["result_text"] = (
+        "That he wanted to be alone tonight. That he would reach out first, tomorrow at eight "
+        "in the evening.\n\nIn the dark, the charging light turned green.")
+    validate_finale_function_contracts(edited_ko, edited_en)
     mutations: list[tuple[str, str, Any]] = []
 
     def add(label: str, expected: str, mutate: Any) -> None:
@@ -3300,10 +3315,15 @@ def run_finale_mutation_self_test(
             "result_text", str(ko["arc_final_week"]["choices"][0]["result_text"])
             .replace("잘했다", "여기까지 왔다")))
     add(
-        "gratitude receipt erased", "final_week.distance_result",
+        "tomorrow's contact time changed", "final_week.distance_result",
         lambda ko, _en: ko["arc_final_week"]["choices"][2].__setitem__(
-            "result_text", str(ko["arc_final_week"]["choices"][2]["result_text"])
-            .replace("포기하지", "멈추지")))
+            "result_text", ko["arc_final_week"]["choices"][2]["result_text"]
+            .replace("내일 저녁 여덟 시", "내일 저녁 아홉 시")))
+    add(
+        "promise to initiate contact reversed", "final_week.distance_result",
+        lambda _ko, en: en["arc_final_week"]["choices"][2].__setitem__(
+            "result_text", en["arc_final_week"]["choices"][2]["result_text"]
+            .replace("reach out first, tomorrow at eight", "wait for their call")))
     add(
         "moral variant key removed", "description_if_moral keys changed",
         lambda ko, _en: ko["arc_final_countdown"]["description_if_moral"].pop(

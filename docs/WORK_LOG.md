@@ -2,6 +2,8 @@
 
 ## 2026-12-11
 
+- W240 연락 약속 KO·EN 해설 삭제본 검사 통과. [844](queue_active/ORDER-844.md).
+
 - [다은 혼례](queue_archive/ORDER-844-DEC10-PLAYTEST.md#다은-결혼식) 상철 거래·신랑석 부모.
 
 - [846](queue_active/ORDER-846.md) 37·93~94·112주 6판. 커피 거절 뒤 아버지 통화, 5언어 복원 45건. `build/evidence/2026-12-11-four-followups/`.
@@ -9,7 +11,7 @@
 
 - [다은과 함께 보내는 저녁](queue_active/ORDER-846.md). 보유 중에만 투자 화면. 친구·연인 5언어 30건·옛 저장 복원. `build/evidence/2026-12-11-daeun-evening/`.
 
-- [재혁 검거 기사](queue_active/ORDER-846.md). 신고자는 제출 사본, 송금자는 자기 돈을 회상. 5언어 35개 선택 전후 복원. W120까지 새 게임 4판 중 3판 기사 도달. W117 낮 회의실·입금 내역 읽기 시간 검증. `build/evidence/2026-12-11-jaehyuk-article/`.
+- [재혁 검거 기사](queue_active/ORDER-846.md) 신고자 사본·송금자 돈 회상. 5언어 35건 복원. W120 4판 중 3판 기사. W117 낮 회의실·입금 내역 읽기 검증. `build/evidence/2026-12-11-jaehyuk-article/`.
 
 - [846](queue_active/ORDER-846.md) 지연 번호·커피 답장·우산 대화 5언어 30경로 복원. `build/evidence/2026-12-11-w85-phone/`.
 
