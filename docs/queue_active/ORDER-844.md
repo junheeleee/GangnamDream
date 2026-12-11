@@ -157,3 +157,7 @@
 [x] 혼전 거래·신랑석 2장·예식 색감 9컷. [비교](../queue_archive/ORDER-844-DEC10-PLAYTEST.md#다은-결혼식). Claude: 생존 기본·화해·현수의 “혼자”, “한 사람”, “그 두 사람”을 부모 동석에 맞춰 5언어 검토.
 
 [x] W240 마지막 연락. 5언어 소등·충전등, 옛 문단 저장 복원.
+
+## Codex 의견 (2026-12-11) · 첫해 262판 공개 검토
+
+[~] 완료 저장의 본편 동선, 임차보증금·체납·마감 표시, 두 전화의 무입력 처리, 반복 수첩·과천, 다은과의 산책 선택을 순서대로 확인한다. 범위는 StartMenu·StoryMode·MainGame, GameState·SaveManager, MonthCashRecall·BranchHabit, 표시 번역과 표적 검사다.
