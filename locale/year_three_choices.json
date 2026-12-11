@@ -133,5 +133,23 @@
       "text": "以受害者的身分，把報導讀完",
       "result_text": "23億韓元。{name}的錢，大概也在裡面。\n沒辦法全拿回來吧。得等審判結束才知道吧。\n但奇怪的是，關掉報導後，好像比較能呼吸了。\n那混蛋，終究被抓了。這樣就夠了。至少目前。"
     }
+  },
+  "daeun_evening_investment": {
+    "ko": {
+      "노트북 화면": "투자 화면"
+    },
+    "en": {
+      "staring at his laptop screen": "staring at an investment screen",
+      "stares at his laptop screen": "stares at the trading screen"
+    },
+    "ja": {
+      "ノートパソコンの画面": "投資の画面"
+    },
+    "zh-CN": {
+      "盯着笔记本电脑屏幕": "看着投资页面"
+    },
+    "zh-TW": {
+      "盯著筆電螢幕": "看投資畫面"
+    }
   }
 }

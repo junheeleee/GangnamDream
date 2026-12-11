@@ -389,6 +389,7 @@ var _settings_focus_key: String = ""
 var _story_save_page: int = 0
 var _story_save_notice: String = ""
 var _pending_restore_context: Dictionary = {}
+var _daeun_evening_investment := false
 var _name_panel_visible_before_choices: bool = false
 var _choice_countdown_timer: Timer = null
 var _choice_countdown_row: HBoxContainer = null
@@ -2829,6 +2830,8 @@ func build_save_resume_context() -> Dictionary:
 			return {}
 		resume_context["story_demo_controller_session"] = story_demo_session
 	var current_event_id := str(_current.get("id", ""))
+	if current_event_id == YEAR_THREE.DAEUN_EVENING:
+		resume_context["daeun_evening_investment"] = _daeun_evening_investment
 	if current_event_id in [
 		DEMO_CORE_LOOP_V2.FIRST_BILL_OPENING_ID,
 		DEMO_CORE_LOOP_V2.FIRST_BILL_DECISION_ID,
@@ -5489,6 +5492,12 @@ func _load_next_event():
 		break
 	var restoring_current_event := not _pending_restore_context.is_empty() \
 			and str(_pending_restore_context.get("event_id", "")) == event_id
+	if event_id == YEAR_THREE.DAEUN_EVENING and not _read_only_replay:
+		# Freeze the detail at entry. Saves from before this variant showed the laptop.
+		if restoring_current_event:
+			_daeun_evening_investment = is_same(_pending_restore_context.get("daeun_evening_investment"), true)
+		else:
+			_daeun_evening_investment = YEAR_THREE.holds_investment(GameState.portfolio)
 	if restoring_current_event and _dialogue_log_event_serial > 0:
 		_dialogue_log_next_serial = maxi(
 			_dialogue_log_next_serial, _dialogue_log_event_serial)
@@ -5955,6 +5964,8 @@ func _resolved_story_description(event: Dictionary) -> String:
 			if _read_only_replay else int(GameState.route_unorthodox) \
 				> int(GameState.route_orthodox) + 15):
 		desc_raw = str(event["description_unorthodox"])
+	if event_id == YEAR_THREE.DAEUN_EVENING and _daeun_evening_investment and not _read_only_replay:
+		desc_raw = YEAR_THREE.evening_investment_line(desc_raw)
 	var memory_map = event.get("description_memory_if_known", null)
 	if memory_map is Dictionary:
 		var ordinary_memory_added := false

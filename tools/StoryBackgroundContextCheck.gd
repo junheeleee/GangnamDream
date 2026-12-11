@@ -997,6 +997,16 @@ func _ready() -> void:
 			print("STORY_BACKGROUND_CONTEXT_CHECK_OK scope=daeun_store")
 		get_tree().quit(0 if daeun_ok else 1)
 		return
+	if OS.has_environment("GANGNAM_DAEUN_EVENING_CHECK"):
+		var passed := await _check_daeun_evening()
+		if passed:
+			await _finish_page()
+		await _remove_story()
+		await _stop_audio()
+		if passed:
+			print("DAEUN_EVENING_OK locales=5 histories=3 relationship_paths=2 cold_loads=30 sale_after_entry=1 legacy=1")
+		get_tree().quit(0 if passed else 1)
+		return
 	if OS.has_environment("GANGNAM_JAEHYUK_ARTICLE_CHECK"):
 		var ok := await _check_jaehyuk_article()
 		await _remove_story()
@@ -17772,6 +17782,81 @@ func _w116_final_receipts(ids: Array, indices: Array, base: Array, closed: bool)
 			closed, GameState.event_log.size() - int(base[5]), reads])
 	return valid
 
+func _check_daeun_evening() -> bool:
+	var words := {
+		"ko": ["노트북 화면", "투자 화면", "투자 화면"],
+		"en": ["his laptop screen", "an investment screen", "the trading screen"],
+		"ja": ["ノートパソコンの画面", "投資の画面", "投資の画面"],
+		"zh-CN": ["盯着笔记本电脑屏幕", "看着投资页面", "看着投资页面"],
+		"zh-TW": ["盯著筆電螢幕", "看投資畫面", "看投資畫面"],
+	}
+	var event_id := "arc_daeun_05_together"
+	for language in words:
+		LocaleManager.set_language(language)
+		for romance: bool in [false, true]:
+			for history: String in ["never", "sold", "holding"]:
+				await _remove_story()
+				_context = "%s/evening/romance=%s/%s" % [language, romance, history]
+				if not _prepare_full_owner_history(98, [[15, "arc_daeun_01_meet", 0],
+						[93, "arc_daeun_04b_future", 3 if romance else 0]], 300000):
+					return false
+				var market := preload("res://systems/InvestmentSystem.gd").new()
+				var ok := true
+				if history != "never":
+					ok = market.buy_asset("samsung", 70000).success
+				if history == "sold":
+					ok = ok and market.sell_asset("samsung", 1.0).success
+				market.free()
+				if not ok or bool(GameState.flags.get("had_first_investment", false)) != (history != "never"):
+					_fail("could not prepare the market history")
+					return false
+				if not await _open_full_fixture_event(event_id, [], true, false):
+					return false
+				for page in range((_story.get("_paragraphs") as Array).size()):
+					await _finish_page()
+					if int(_story.call("_story_source_paragraph_index", page)) == 1:
+						break
+					_story.call("_on_advance")
+					await _wait_stable()
+				var source: Dictionary = DataRegistry.find_event(event_id)
+				var original: String = source.description_if_known.daeun_romance_started if romance else source.description
+				var expected: String = _story.call("_fmt", original)
+				var screen: String = words[language][0]
+				if history == "holding":
+					screen = words[language][2 if romance else 1]
+					expected = expected.replace(words[language][0], screen)
+				var cash: float = GameState.money
+				var holdings: Dictionary = GameState.portfolio.duplicate(true)
+				for restored in [false, true]:
+					if restored and not await _reload_prechoice("prose", event_id):
+						return false
+					var shown: String = (_story.get("_body_lbl") as RichTextLabel).get_parsed_text()
+					if not _m23_same_prose(_story.get("_paragraphs"), expected) or not shown.contains(screen):
+						_fail("evening text after restore=%s: %s" % [restored, shown])
+						return false
+					if GameState.portfolio != holdings or GameState.money != cash:
+						_fail("reading the dinner changed cash or holdings")
+						return false
+					if restored:
+						print("DAEUN_EVENING_PAGE %s %s" % [_context, shown.get_slice("\n", 0)])
+				if language == "ko" and romance and history == "holding":
+					# An older save at this paragraph always showed the neutral line.
+					var legacy: Dictionary = _story.call("build_save_resume_context")
+					legacy.erase("daeun_evening_investment")
+					var seller := preload("res://systems/InvestmentSystem.gd").new()
+					var sold: bool = seller.sell_asset("samsung", 1.0).success
+					seller.free()
+					if not sold or not await _reload_prechoice("prose", event_id) or not _m23_same_prose(_story.get("_paragraphs"), expected):
+						_fail("selling after scene entry changed the restored page")
+						return false
+					# Restore the old save with a positive holding. Its page predated the variant.
+					GameState.portfolio = holdings.duplicate(true)
+					GameState.money = cash
+					if not await _reload_prechoice("prose", event_id, true, legacy) or not _m23_same_prose(_story.get("_paragraphs"), _story.call("_fmt", original)):
+						_fail("old save with holdings lost the original laptop paragraph")
+						return false
+	return _failures == 0
+
 func _check_jaehyuk_article() -> bool:
 	# Independent decisions: no transfer, both transfer amounts, police report,
 	# and a combined receipt fixture for histories outside the normal calendar.
@@ -19420,8 +19505,8 @@ func _reload_offer_prechoice(phase: String) -> bool:
 		return false
 	return _expect_offer_surface(OFFER_SEDAN, OFFER_UMBRELLA, false)
 
-func _reload_prechoice(phase: String, event_id: String, require_full_owner: bool = true) -> bool:
-	var saved_context: Dictionary = _story.call("build_save_resume_context")
+func _reload_prechoice(phase: String, event_id: String, require_full_owner: bool = true, old_context: Dictionary = {}) -> bool:
+	var saved_context: Dictionary = _story.call("build_save_resume_context") if old_context.is_empty() else old_context
 	var count := GameState.event_log.size()
 	if saved_context.get("phase") != phase or not SaveManager.save_game(W8_QA_SLOT, saved_context, {"qa_fixture": true}):
 		_fail("%s could not save %s" % [event_id, phase])

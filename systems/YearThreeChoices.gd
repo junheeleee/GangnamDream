@@ -1,6 +1,7 @@
 extends RefCounted
 
 const FLOW := preload("res://systems/FullStoryFlow.gd")
+const DAEUN_EVENING := "arc_daeun_05_together"
 const FREE_VISIT := "year_three_free_visit"
 const WORDS := preload("res://locale/year_three_choices.json")
 const CAFE_CONVERSATION := [
@@ -11,6 +12,23 @@ const CAFE_CONVERSATION := [
 
 static func line(key: String) -> String:
 	return str(WORDS.data[key][LocaleManager.language])
+
+
+static func holds_investment(portfolio: Dictionary) -> bool:
+	for position in portfolio.values():
+		if position is Dictionary:
+			var quantity: Variant = position.get("quantity")
+			if (quantity is float or quantity is int) and quantity > 0:
+				return true
+	return false
+
+
+static func evening_investment_line(description: String) -> String:
+	var variants: Dictionary = WORDS.data["daeun_evening_investment"].get(LocaleManager.language, {})
+	for phrase: String in variants:
+		if description.contains(phrase):
+			return description.replace(phrase, variants[phrase])
+	return description
 
 
 static func left_cafe(id: String, result: bool, choice: int, paragraph: int) -> bool:
