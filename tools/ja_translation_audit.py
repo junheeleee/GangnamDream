@@ -411,13 +411,13 @@ def check_demo_scope(strict: bool, errors: list[str]) -> int:
     )
 
 
-def check_beta_visibility(errors: list[str]) -> None:
+def check_shipping_visibility(errors: list[str]) -> None:
     source = (ROOT / "autoloads/LocaleManager.gd").read_text(encoding="utf-8")
     match = re.search(r"SHIPPING_LANGUAGES[^=]*=\s*\[([^\]]*)\]", source)
     if not match:
         errors.append("LocaleManager: SHIPPING_LANGUAGES declaration not found")
-    elif re.search(r'["\']ja["\']', match.group(1)):
-        errors.append("LocaleManager: Japanese exposed before native spotcheck approval")
+    elif not re.search(r'["\']ja["\']', match.group(1)):
+        errors.append("LocaleManager: Japanese missing from built-in language selector")
 
 
 def main() -> int:
@@ -454,7 +454,7 @@ def main() -> int:
             read_json(ROOT / "locale/catalog_ja.json"),
             errors,
         )
-    check_beta_visibility(errors)
+    check_shipping_visibility(errors)
     if errors:
         print(f"JA translation audit errors: {len(errors)}")
         for error in errors[:300]:

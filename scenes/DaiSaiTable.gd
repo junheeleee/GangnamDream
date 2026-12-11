@@ -57,6 +57,10 @@ var _font_bold: Font
 var _hud_lbl: RichTextLabel
 var _dice_ctrl: Control
 var _call_ctrl: Control
+var _call_bet: Label
+var _call_payout: Label
+var _call_amount: Label
+var _call_chip: Control
 var _msg_lbl: Label
 var _balance_lbl: Label
 var _roll_btn: Button
@@ -596,6 +600,29 @@ func _build_ui() -> void:
 	_call_ctrl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_call_ctrl.draw.connect(_draw_call_panel)
 	info_v.add_child(_call_ctrl)
+	var summary := HBoxContainer.new()
+	summary.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	summary.offset_left = 20
+	summary.offset_right = -20
+	summary.add_theme_constant_override("separation", 12)
+	_call_ctrl.add_child(summary)
+	var selection := VBoxContainer.new()
+	selection.alignment = BoxContainer.ALIGNMENT_CENTER
+	selection.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	selection.add_theme_constant_override("separation", 0)
+	summary.add_child(selection)
+	selection.add_child(_summary_label("SELECTED BET", 10, Color("#aebbb5")))
+	_call_bet = _summary_label("", 19, Color("#f2c45f"), true)
+	selection.add_child(_call_bet)
+	_call_payout = _summary_label("", 13, Color("#bdc9c3"))
+	summary.add_child(_call_payout)
+	_call_chip = Control.new()
+	_call_chip.custom_minimum_size.x = 40
+	_call_chip.draw.connect(func(): _draw_daisai_chip(_call_chip, _call_chip.size * 0.5, _stake, 34.0))
+	summary.add_child(_call_chip)
+	_call_amount = _summary_label("", 16, Color("#d8f7dc"), true)
+	_call_amount.name = "SelectedStake"
+	summary.add_child(_call_amount)
 
 	_msg_lbl = Label.new()
 	_msg_lbl.text = _tr("BIG, SMALL 또는 원하는 조합에 베팅하세요.", "Choose BIG, SMALL, or any dice combination.")
@@ -822,7 +849,10 @@ func _refresh() -> void:
 	if is_instance_valid(_dice_ctrl):
 		_dice_ctrl.queue_redraw()
 	if is_instance_valid(_call_ctrl):
-		_call_ctrl.queue_redraw()
+		_call_bet.text = DAI_SAI.label_for_bet(_bet_type, _selected)
+		_call_payout.text = _payout_text()
+		_call_amount.text = GameState.format_money(float(_stake))
+		_call_chip.queue_redraw()
 
 func _draw_call_panel() -> void:
 	if not is_instance_valid(_call_ctrl):
@@ -830,22 +860,19 @@ func _draw_call_panel() -> void:
 	var sz := _call_ctrl.size
 	if sz.x <= 8.0 or sz.y <= 8.0:
 		return
-	var font: Font = _font if _font else ThemeDB.fallback_font
-	var bold: Font = _font_bold if _font_bold else font
 	var rect := Rect2(Vector2(6, 4), sz - Vector2(12, 8))
 	_call_ctrl.draw_rect(Rect2(rect.position + Vector2(0, 4), rect.size), Color(0, 0, 0, 0.28), true)
 	_call_ctrl.draw_rect(rect, Color("#07120f"), true)
 	_call_ctrl.draw_rect(rect, Color("#2fc776"), false, 1.2)
-	_call_ctrl.draw_string(font, rect.position + Vector2(14, 17), "SELECTED BET",
-		HORIZONTAL_ALIGNMENT_LEFT, 120, 9, Color(1, 1, 1, 0.42))
-	_call_ctrl.draw_string(bold, rect.position + Vector2(14, 42), DAI_SAI.label_for_bet(_bet_type, _selected),
-		HORIZONTAL_ALIGNMENT_LEFT, 190, 19, Color("#f2c45f"))
-	_draw_daisai_chip(_call_ctrl, rect.position + Vector2(rect.size.x - 142, rect.size.y * 0.5), _stake, 34.0)
-	_call_ctrl.draw_string(bold, rect.position + Vector2(rect.size.x - 112, 38), GameState.format_money(float(_stake)),
-		HORIZONTAL_ALIGNMENT_LEFT, 100, 14, Color("#d8f7dc"))
-	var payout_text := _payout_text()
-	_call_ctrl.draw_string(font, rect.position + Vector2(rect.size.x * 0.50 - 92, 22), payout_text,
-		HORIZONTAL_ALIGNMENT_CENTER, 184, 12, Color(1, 1, 1, 0.48))
+
+func _summary_label(value: String, font_size: int, color: Color, bold: bool = false) -> Label:
+	var label := Label.new()
+	label.text = value
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	label.add_theme_font_size_override("font_size", font_size)
+	label.add_theme_color_override("font_color", color)
+	_f(label, bold)
+	return label
 
 func _payout_text() -> String:
 	match _bet_type:

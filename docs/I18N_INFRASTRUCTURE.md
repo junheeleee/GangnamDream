@@ -1,6 +1,6 @@
 # Multilingual Infrastructure
 
-Updated: 2026-09-07
+Updated: 2026-12-12
 
 ## Status
 
@@ -11,8 +11,7 @@ review OPENs below are preserved historical observations, not additional first-l
 blockers. The required AI-assisted translation notice is distinct from those reviews;
 its [copy owner](STEAM_PAGE.md#ai-보조-번역-고지) supplies the store draft and the
 in-game language-selection notice. Disclosure is not a claim of native review,
-completed localization, or legal certification. Retail still exposing only KO/EN
-is an implementation gap, not permission to reduce the intended launch to two languages.
+completed localization, or legal certification. The retail game and year-one demo both offer the five built-in languages on first launch and in Settings. Community packs can add further languages.
 The earlier status and wave-gate requirements below remain dated evidence under this
 new launch-policy boundary. Actual Steam publication remains separately authorized.
 
@@ -76,7 +75,7 @@ shipping-eligible, and dormant-authoring denominators are reported separately;
 none is a runtime exposure or native-quality claim. The remaining work map is
 [`queue_backlog/FULL_GAME_LOCALIZATION.md`](queue_backlog/FULL_GAME_LOCALIZATION.md).
 
-Retail and the legacy V2 demo still expose only Korean and English through
+Historical ORDER-126 scope (prior to the shared five-language selector): retail and the legacy V2 demo exposed only Korean and English through
 `LocaleManager.SHIPPING_LANGUAGES`. ORDER-126 adds one deliberately narrow
 exception: the staged M01-M06 story-demo namespace
 `GangnamDream_StoryDemo_v1` exposes Korean, English, Japanese, Simplified

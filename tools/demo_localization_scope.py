@@ -1272,6 +1272,11 @@ def empty_chinese_event_coverage_fixture(
         return language_coverage("zh-CN", runtime, True)
 
 
+def shipping_visibility_errors(codes: list[str]) -> list[str]:
+    expected = ["ko", "en", *PREPARED_LANGUAGES]
+    return [] if codes == expected else [f"built-in language menu {codes} != {expected}"]
+
+
 def shipping_languages() -> list[str]:
     source = LOCALE_MANAGER_PATH.read_text(encoding="utf-8")
     match = re.search(
@@ -1442,10 +1447,9 @@ def run_self_test(
     if not mutation_errors:
         failures.append("extra-choice mutation was not rejected")
 
-    changed_shipping = list(manifest["shipping_languages"]) + ["ja"]
     cases += 1
-    if not set(changed_shipping) & set(PREPARED_LANGUAGES):
-        failures.append("prepared-language visibility mutation was not rejected")
+    if not shipping_visibility_errors(["ko", "en"]):
+        failures.append("missing built-in languages were not rejected")
 
     overlays, overlay_errors = load_overlay_events("ja")
     source_event = runtime["events"]["story_prologue_goal"]
@@ -1880,14 +1884,8 @@ def main() -> int:
     routes, bypasses = route_errors()
     errors.extend(routes)
 
-    actual_shipping = shipping_languages()
-    if actual_shipping != manifest.get("shipping_languages"):
-        errors.append(
-            f"shipping languages {actual_shipping} != {manifest.get('shipping_languages')}"
-        )
-    exposed = sorted(set(actual_shipping) & set(PREPARED_LANGUAGES))
-    if exposed:
-        errors.append(f"prepared languages exposed before approval: {exposed}")
+    shipping = shipping_languages()
+    errors.extend(shipping_visibility_errors(shipping))
 
     print(
         "DEMO_I18N_SCOPE "
@@ -1912,7 +1910,7 @@ def main() -> int:
         print(
             "DEMO_I18N_ROUTE "
             f"language={lang} translated_lookup={result['dynamic']} "
-            f"direct_english_bypass={bypasses} shipping=0"
+            f"direct_english_bypass={bypasses} shipping={int(lang in shipping)}"
         )
 
     if args.self_test:

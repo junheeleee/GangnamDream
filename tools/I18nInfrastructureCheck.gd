@@ -110,7 +110,7 @@ func _check_language_codes() -> void:
 	_expect(LocaleManager.normalize_language("zh_hant") == "zh-TW", "zh_hant alias did not normalize.")
 	for lang in TARGET_LANGUAGES:
 		_expect(LocaleManager.is_supported(lang), "%s is not registered as supported." % lang)
-		_expect(not LocaleManager.is_shipping_language(lang), "%s became selectable before translation freeze." % lang)
+		_expect(LocaleManager.is_shipping_language(lang) and lang in LocaleManager.get_selectable_languages(), "%s missing from built-in language selector." % lang)
 
 func _check_existing_translated_overlay() -> void:
 	var expected := _locale_event_overlay_text(

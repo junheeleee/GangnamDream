@@ -697,6 +697,22 @@ func _add_baccarat_betting_mat(parent: VBoxContainer) -> void:
 	mat.draw.connect(func(): _draw_baccarat_betting_mat(mat))
 	parent.add_child(mat)
 
+	var note := Label.new()
+	note.name = "CommissionNote"
+	note.text = _tr("뱅커 베팅 적중 시 수수료 5%", "Winning Banker bets: 5% fee")
+	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	note.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	note.anchor_right = 1.0
+	# Both pair strips end 284 px from their respective edges.
+	note.offset_left = 292
+	note.offset_right = -292
+	note.offset_top = 123
+	note.offset_bottom = 153
+	note.add_theme_font_size_override("font_size", 17)
+	note.add_theme_color_override("font_color", Color("#e9dfc6"))
+	_f(note, true)
+	mat.add_child(note)
+
 func _draw_baccarat_betting_mat(ctrl: Control) -> void:
 	var sz: Vector2 = ctrl.size
 	var font: Font = _font if _font else ThemeDB.fallback_font
@@ -728,8 +744,6 @@ func _draw_baccarat_betting_mat(ctrl: Control) -> void:
 				_draw_pad_cursor_zone(ctrl, pp_zone)
 			"BP":
 				_draw_pad_cursor_zone(ctrl, bp_zone)
-	ctrl.draw_string(bold, Vector2(sz.x * 0.5 - 54, 145), "NO COMMISSION ON TABLE UNTIL BANKER WINS",
-		HORIZONTAL_ALIGNMENT_CENTER, 108, 8, Color(1, 1, 1, 0.26))
 
 func _draw_pad_cursor_zone(ctrl: Control, rect: Rect2) -> void:
 	var cursor_rect := rect.grow(5.0)

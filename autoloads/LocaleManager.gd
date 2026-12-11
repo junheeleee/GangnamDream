@@ -1,11 +1,10 @@
 extends Node
-## 언어 설정 관리자. 출시 언어와 번역 준비 언어를 분리하고, 준비 언어의
-## 미번역 표면은 영어로 안전하게 폴백한다.
+## 본편과 데모가 기본 언어 목록과 미번역 문구의 영어 대체 경로를 공유한다.
 
 var language: String = "en"
 
-const SUPPORTED_LANGUAGES: Array[String] = ["ko", "en", "ja", "zh-CN", "zh-TW"]
-const SHIPPING_LANGUAGES: Array[String] = ["ko", "en"]
+const SHIPPING_LANGUAGES: Array[String] = ["ko", "en", "ja", "zh-CN", "zh-TW"]
+const SUPPORTED_LANGUAGES: Array[String] = SHIPPING_LANGUAGES
 const UI_TABLE_PATH := "res://locale/ui_%s.json"
 const UI_FORMAT_ERROR := "[I18N FORMAT ERROR]"
 const UI_FORMAT_MAX_WIDTH := 64
@@ -76,10 +75,10 @@ func is_supported(lang: String) -> bool:
 	return normalized in SUPPORTED_LANGUAGES or ModLoader.has_language_pack(normalized)
 
 func is_shipping_language(lang: String) -> bool:
-	return normalize_language(lang) in (SUPPORTED_LANGUAGES if BUILD_FLAVOR.is_year_one_demo() else SHIPPING_LANGUAGES)
+	return normalize_language(lang) in SHIPPING_LANGUAGES
 
 func get_selectable_languages() -> Array[String]:
-	var result: Array[String] = SUPPORTED_LANGUAGES.duplicate() if BUILD_FLAVOR.is_year_one_demo() else SHIPPING_LANGUAGES.duplicate()
+	var result: Array[String] = SHIPPING_LANGUAGES.duplicate()
 	for code in ModLoader.discover_language_codes():
 		if code not in result:
 			result.append(code)

@@ -23523,13 +23523,7 @@ def main() -> int:
         errors.extend(runtime_errors)
 
     shipping = demo_scope.shipping_languages()
-    if shipping != manifest.get("shipping_languages"):
-        errors.append(
-            f"shipping languages {shipping} != {manifest.get('shipping_languages')}"
-        )
-    exposed = sorted(set(shipping) & set(LANGUAGES))
-    if exposed:
-        errors.append(f"Chinese prepared languages exposed: {exposed}")
+    errors.extend(demo_scope.shipping_visibility_errors(shipping))
 
     languages = LANGUAGES if args.lang == "all" else (args.lang,)
     stats = _static_ui_inventory().stats
@@ -23571,7 +23565,7 @@ def main() -> int:
             f"dynamic={result['dynamic']}/{result['total_dynamic']} "
             f"catalog={result['catalog']}/{result['total_catalog']} "
             f"font={'ready' if route.ready else 'blocked'} "
-            f"direct_english_bypass={bypasses} shipping=0"
+            f"direct_english_bypass={bypasses} shipping={int(lang in shipping)}"
         )
         print(
             "ZH_FONT_ROUTE "
