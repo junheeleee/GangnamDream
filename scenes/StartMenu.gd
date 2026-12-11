@@ -679,7 +679,7 @@ func _refresh_input_hints() -> void:
 		_title_hint.text = ControllerHints.navigation_hint() \
 			if ControllerHints.is_pad_active() else _tr(
 				"방향키 이동  ·  Enter 선택  ·  Esc 뒤로",
-				"Arrow keys move  ·  Enter selects  ·  Esc goes back")
+				"Arrows move  ·  Enter selects  ·  Esc back")
 	if is_instance_valid(_load_prev_button) and is_instance_valid(_load_next_button):
 		_load_prev_button.text = "[%s]  %s" % [ControllerHints.trigger_l(), _tr("‹  슬롯 1–5", "‹  Slots 1–5")]
 		_load_next_button.text = "%s  [%s]" % [_tr("슬롯 6–10  ›", "Slots 6–10  ›"), ControllerHints.trigger_r()]
