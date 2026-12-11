@@ -72,7 +72,7 @@
 | 5 | [~] | ORDER-842 · 전체 연출 확산 | [842](queue_active/ORDER-842.md) | D8 아홉 화면 검수 · D3 후속·D7 감상 |
 | 6 | [~] | ORDER-833 ·원고 | [833](queue_active/ORDER-833.md) | 영어 감수·CJK·회상 · 후반 경로 |
 | 7 | [~] | ORDER-834 · 투자·도박 갈래 챕터 연결 | [834](queue_active/ORDER-834.md) | W22 수업·W52 책 경로 확인 · 연차 선택 공백 |
-| 8 | [~] | ORDER-835 · 경제 순환 | [835](queue_active/ORDER-835.md) | 창업 80/1000 · 투자 상한·체험판 실플레이 |
+| 8 | [~] | ORDER-835 · 경제 순환 | [835](queue_active/ORDER-835.md) | 창업 77/1000 · 투자 상한·체험판 실플레이 |
 | 9 | [~] | ORDER-836 · 몸·마음 독자 | [836](queue_active/ORDER-836.md) | W240 직장 소진·은퇴 실런 · E1·감상 |
 | 10 | [~] | ORDER-838 · 엔딩 도달·재플레이 | [838](queue_active/ORDER-838.md) | D1 18판 7결말 · D3 2회차 guardian |
 | 11 | [~] | ORDER-839 · 투자 매매 | [839](queue_active/ORDER-839.md) | 투자 4쌍·첫 수업 변경 전후 2쌍 완주 · Deck·플레이어 검수 |

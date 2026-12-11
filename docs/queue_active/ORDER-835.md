@@ -175,4 +175,4 @@ E5 1~3(국면 숨김, 강남 상승기 대출 매수)은 완료했다. [요약�
 
 ### Codex 의견 (2026-12-06)
 
-[담보 주문·실제 12판·시장 비교](../queue_archive/ORDER-835-E5-CAPITAL-LADDER.md#12-06--담보-주문과-열풍-매도-시점-대조). [창업 80/1000](../queue_archive/ORDER-835-E5-CAPITAL-LADDER.md#창업-1000판). [숙련 판 첫 매매 수리](ORDER-839.md).
+[담보 주문·실제 12판·시장 비교](../queue_archive/ORDER-835-E5-CAPITAL-LADDER.md#12-06--담보-주문과-열풍-매도-시점-대조). [창업 77/1000](../queue_archive/ORDER-835-E5-CAPITAL-LADDER.md#12월-11일--창업과-인수-계약-재측정). [숙련 판 첫 매매 수리](ORDER-839.md).
