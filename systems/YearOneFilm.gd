@@ -1,5 +1,7 @@
 extends RefCounted
 
+const CASH_CHECK_LOW := "arc_money_check_low"
+const SHIFT_OFFER := "arc_rescue_job"
 const BROKER_CONVERSATION := "arc_invest_guidance"
 const FLOW := preload("res://systems/FullStoryFlow.gd")
 const DAEUN_WARMTH := "callback_daeun_supportive_warmth"

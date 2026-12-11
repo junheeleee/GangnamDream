@@ -6039,7 +6039,7 @@ func _resolved_story_description(event: Dictionary) -> String:
 	if not _read_only_replay:
 		desc_raw = preload("res://systems/YearOneReadings.gd").with_departure(event_id, desc_raw)
 	if not _read_only_replay and FULL_STORY_FLOW.is_full_run():
-		if event_id == "arc_money_check_low" and GameState.get_arrears() > 0:
+		if event_id == YEAR_ONE_CONTINUITY.CASH_CHECK_LOW and GameState.get_arrears() > 0:
 			var blocks := desc_raw.split("\n\n")
 			for index in blocks.size():
 				if blocks[index].contains("{money}"):
@@ -6993,12 +6993,12 @@ func _frame_father_hands(close_up: bool) -> void:
 
 
 func _at_departure_gate() -> bool:
-	return not _read_only_replay and _current.get("id") == "arc_y3_jiyeon_departure" and LATER_OUTINGS.stage("ticket") == 2
+	return not _read_only_replay and _current.get("id") == LATER_OUTINGS.JIYEON_DEPARTURE and LATER_OUTINGS.stage("ticket") == 2
 
 
 func _opening_background_id() -> String:
 	if _at_departure_gate():
-		return "seoul_station_parents_concourse"
+		return M23_STATION
 	if _uses_first_savings_bank_overview():
 		return FIRST_SAVINGS_BANK_OVERVIEW
 	var backgrounds: Variant = _current.get("paragraph_backgrounds", [])
@@ -8084,8 +8084,8 @@ func _w133_listing_is_public(event: Dictionary) -> bool:
 	return choices.size() == 5 and GameState.choice_available(event, choices[3])
 
 func _initial_story_presentation(event: Dictionary) -> Dictionary:
-	if event.get("id") == "arc_y3_jiyeon_departure" and _at_departure_gate():
-		return {"channel": "in_person", "participants": ["player", "jiyeon"], "portrait_role": "present", "scene_location": "seoul_station_parents_concourse"}
+	if event.get("id") == LATER_OUTINGS.JIYEON_DEPARTURE and _at_departure_gate():
+		return {"channel": "in_person", "participants": ["player", "jiyeon"], "portrait_role": "present", "scene_location": M23_STATION}
 	var event_id := str(event.get("id", ""))
 	var presentation := DataRegistry.get_story_presentation(event_id)
 	if event_id != W133_LISTING or not _w133_listing_is_public(event):
@@ -10455,7 +10455,7 @@ func _start_story_choice_countdown_msec(
 	_choice_countdown_timer.timeout.connect(_tick_story_choice_countdown)
 
 func _patient_phone() -> bool:
-	return _current.get("id") in ["arc_temptation_01", "arc_rescue_job"]
+	return _current.get("id") in [W4_TEMPTATION, YEAR_ONE_CONTINUITY.SHIFT_OFFER]
 
 func _countdown_caption(seconds: int) -> String:
 	if _patient_phone():
@@ -10464,7 +10464,7 @@ func _countdown_caption(seconds: int) -> String:
 
 func _show_phone_reminder() -> void:
 	var reminder := Label.new()
-	reminder.text = YEAR_ONE_CONTINUITY.line("offer_reminder" if _current.id == "arc_temptation_01" else "shift_reminder")
+	reminder.text = YEAR_ONE_CONTINUITY.line("offer_reminder" if _current.id == W4_TEMPTATION else "shift_reminder")
 	reminder.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_register_story_font(reminder, "font_size", 16)
 	_choice_box.add_child(reminder)

@@ -1,5 +1,6 @@
 extends RefCounted
 ## Optional actions on a specific live clue. A preview has no receipt.
+const JIYEON_DEPARTURE := "arc_y3_jiyeon_departure"
 const FILM := preload("res://systems/YearOneFilm.gd")
 const Y5 := preload("res://systems/YearFiveFilm.gd")
 const WORDS := preload("res://locale/later_outings.json")
@@ -41,7 +42,7 @@ static func available(id: String, choices: bool, finished: bool, idx: int, free_
 	elif week <= 144 and choices:
 		if id == "arc_jaehyuk_03_pitch":
 			return "pitch"
-		if id == "arc_y3_jiyeon_departure" and not FILM.read(id):
+		if id == JIYEON_DEPARTURE and not FILM.read(id):
 			return "ticket"
 	elif id == "arc_y4_body_witness" and week > 144 and week <= 192 and finished and idx == 0:
 		return "clinic"
@@ -89,7 +90,7 @@ static func choice(id: String, idx: int, original: String) -> String:
 	return original
 
 static func result(id: String, idx: int, original: String) -> String:
-	if id == "arc_y3_jiyeon_departure" and stage("ticket") == 2:
+	if id == JIYEON_DEPARTURE and stage("ticket") == 2:
 		return line("gate_text_" + str(idx))
 	if id == "arc_y2_sangchul_chosen_door" and idx == 0 and stage("fees") == 2:
 		return line("fee_answer") + "\n\n" + original
