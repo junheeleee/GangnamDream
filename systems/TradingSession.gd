@@ -1,5 +1,6 @@
 extends RefCounted
 ## Settled fills and closing positions for the next visit to the brokerage app.
+const REGULAR := "habit_portfolio_regular"
 const COPY := preload("res://locale/trading_bank.json")
 
 

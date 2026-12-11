@@ -4031,6 +4031,7 @@ func _w19_reunion_prose_pages(prose: String) -> Dictionary:
 	data["result_location_cut_page"] = (data["source_indices"] as Array).find(arrival_source)
 	return data
 
+const HABITS := preload("res://systems/BranchHabit.gd")
 const YEAR_FIVE := preload("res://systems/YearFiveChoices.gd")
 const YEAR_FOUR := preload("res://systems/YearFourChoices.gd")
 const YEAR_TWO := preload("res://systems/YearTwoChoices.gd")
@@ -4048,7 +4049,7 @@ func _decision_result(id: String, idx: int, source: String) -> String:
 			var old := YEAR_FIVE.receipt(id, GameState.turn)
 			if not old.is_empty() and not old.has("casino_door") and not str(old.get("result", "")).is_empty():
 				return YEAR_FIVE.line("old_casino_result_" + str(idx))
-		if id == "arc_y1_current_route_open_door" and idx in [0, 1, 2]:
+		if id == YEAR_ONE_CONTINUITY.WORK_DOOR and idx in [0, 1, 2]:
 			source = YEAR_ONE_CONTINUITY.line("work_paper_" + str(idx))
 		source = YEAR_FIVE.result(id, idx, source)
 		if id == YEAR_FIVE.APPLY:
@@ -5746,7 +5747,7 @@ func _known_flag_condition_matches(condition_key: String) -> bool:
 		return condition_key == _last_shuttle_selector()
 	return _live_known_flag_condition_matches(condition_key)
 
-const PORTFOLIO_HABITS := ["habit_portfolio_check", "habit_portfolio_regular"]
+const PORTFOLIO_HABITS := ["habit_portfolio_check", FULL_STORY_FLOW.TRADING_SESSION.REGULAR]
 
 func _previous_portfolio_selector() -> String:
 	if not FULL_STORY_FLOW.is_full_run():
@@ -6074,10 +6075,10 @@ func _resolved_story_description(event: Dictionary) -> String:
 			desc_raw = desc_raw.replace("{assets}", YEAR_ONE_CONTINUITY.line("before_closing") % "{assets}")
 		desc_raw = DECISION_PHONE.scene_opening(event_id, desc_raw)
 		desc_raw = YEAR_FIVE.description(event_id, desc_raw)
-		if event_id == "arc_y1_current_route_open_door":
+		if event_id == YEAR_ONE_CONTINUITY.WORK_DOOR:
 			desc_raw = YEAR_ONE_CONTINUITY.work_opening()
-		if event_id == "habit_portfolio_regular":
-			desc_raw = preload("res://systems/TradingSession.gd").regular_opening()
+		if event_id == FULL_STORY_FLOW.TRADING_SESSION.REGULAR:
+			desc_raw = FULL_STORY_FLOW.TRADING_SESSION.regular_opening()
 		if event_id == LATER_OUTINGS.Y5.GUKBAP and LATER_OUTINGS.Y5.booked("soup"):
 			var second := desc_raw.find("\n\n")
 			if second >= 0:
@@ -6099,8 +6100,8 @@ func _resolved_story_description(event: Dictionary) -> String:
 			desc_raw = YEAR_TWO.opening(event_id, desc_raw)
 		elif GameState.get_run_year_index() == 3:
 			desc_raw = YEAR_THREE.opening(event_id, desc_raw)
-		if event_id in ["habit_race_saturday", "habit_race_regular"]:
-			var history := preload("res://systems/BranchHabit.gd").race_history(GameState.flags, GameState.turn, GameState.event_log)
+		if event_id in HABITS.RACE_EVENTS:
+			var history := HABITS.race_history(GameState.flags, GameState.turn, GameState.event_log)
 			if history.last == "bet" and history.has("net"):
 				desc_raw = YEAR_ONE_CONTINUITY.line("race_ticket").format({"net": LocaleManager.format_whole_won(int(history.net), true)})
 			elif history.last != "":

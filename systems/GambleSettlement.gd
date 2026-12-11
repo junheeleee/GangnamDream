@@ -98,7 +98,7 @@ static func close_free_visit(flags: Dictionary, week: int, venue: String, number
 		for read: Dictionary in recent_choices + flow.get("read_receipts", {}).get(str(week), []):
 			if int(read.get("turn", week)) != week:
 				continue
-			if read.get("event_id") in ["habit_race_saturday", "habit_race_regular"] and int(read.get("choice_index", -1)) == 1:
+			if read.get("event_id") in preload("res://systems/BranchHabit.gd").RACE_EVENTS and int(read.get("choice_index", -1)) == 1:
 				after_decline = true
 		row["after_decline"] = int(after_decline)
 	row.closed = number

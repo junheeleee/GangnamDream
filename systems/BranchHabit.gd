@@ -34,6 +34,8 @@ const HABIT_EVENT_IDS := [
 	"habit_portfolio_check", "habit_portfolio_regular",
 ]
 
+const RACE_EVENTS := ["habit_race_saturday", "habit_race_regular"]
+
 const GAMBLING_HABITS := [
 	"habit_race_saturday", "habit_race_regular", "habit_holdem_night",
 	"habit_holdem_regular", "habit_casino_trip", "habit_casino_regular",
@@ -180,7 +182,7 @@ static func race_history(flags: Dictionary, turn: int, event_log: Array) -> Dict
 	var visits_by_week: Dictionary = flags.get(preload("res://systems/GambleSettlement.gd").FREE_VISITS, {}).get("weeks", {})
 	var choices := {}
 	for row: Dictionary in event_log:
-		if row.get("event_id") in ["habit_race_saturday", "habit_race_regular"]:
+		if row.get("event_id") in RACE_EVENTS:
 			choices[int(row.turn)] = int(row.get("choice_index", -1))
 	var history := {"declines": 0, "last": ""}
 	for week in range(turn - 1, 0, -1):
@@ -188,7 +190,7 @@ static func race_history(flags: Dictionary, turn: int, event_log: Array) -> Dict
 		var picked := int(choices.get(week, -1))
 		if picked == -1:
 			for read: Dictionary in reads.get(key, []):
-				if read.get("event_id") in ["habit_race_saturday", "habit_race_regular"]:
+				if read.get("event_id") in RACE_EVENTS:
 					picked = int(read.get("choice_index", -1))
 		var free: Dictionary = visits_by_week.get(key, {}).get("racetrack", {})
 		if picked == 1 and (free.is_empty() or int(free.get("after_decline", -1)) == 0):

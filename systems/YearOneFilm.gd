@@ -15,6 +15,7 @@ const LINES := preload("res://locale/year_one_continuity.json")
 const REENTRY := "arc_y1_relationship_reentry_none"
 const PHOTO := "arc_y1_jaehyuk_photo_reply"
 const REUNION := "arc_jaehyuk_01_reunion"
+const WORK_DOOR := "arc_y1_current_route_open_door"
 const DOOR := "arc_y1_open_door_none"
 const DAEUN_FIRST := "arc_daeun_01_meet"
 const ROOM_VIEWING := "arc_y1_room_viewing"
@@ -383,7 +384,7 @@ static func options(root: String) -> Dictionary:
 				choices["arc_y1_jaehyuk_open_door"] = "jaehyuk"
 			# Founders and solo creators have no manager offering a shift contract.
 			if not GameState.current_job.is_empty() and GameState.current_job.get("id", "") not in ["job_11", "job_13"]:
-				choices["arc_y1_current_route_open_door"] = "work"
+				choices[WORK_DOOR] = "work"
 			if not choices.is_empty():
 				choices[DOOR] = "skip_all"
 	return choices
