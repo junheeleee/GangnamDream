@@ -3991,6 +3991,12 @@ const YEAR_ONE_CONTINUITY := preload("res://systems/YearOneFilm.gd")
 
 func _decision_result(id: String, idx: int, source: String) -> String:
 	if not _read_only_replay:
+		if id == YEAR_THREE.THREE_YEAR and idx == 2:
+			var employed := not str(GameState.current_job.get("id", "")).is_empty()
+			if _pending_after_result:
+				var receipt := YEAR_FIVE.receipt(id, GameState.turn)
+				employed = is_same(receipt.get("workday_employed"), true)
+			return YEAR_THREE.workday_text(source, employed)
 		if id == YEAR_FIVE.LAST_TABLE:
 			var old := YEAR_FIVE.receipt(id, GameState.turn)
 			if not old.is_empty() and not old.has("casino_door") and not str(old.get("result", "")).is_empty():

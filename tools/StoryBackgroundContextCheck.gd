@@ -997,6 +997,24 @@ func _ready() -> void:
 			print("STORY_BACKGROUND_CONTEXT_CHECK_OK scope=daeun_store")
 		get_tree().quit(0 if daeun_ok else 1)
 		return
+	if OS.has_environment("GANGNAM_FAMILY_DISCLOSURE_CHECK"):
+		var ok := await _check_family_disclosure()
+		if ok:
+			await _finish_page()
+		await _remove_story()
+		await _stop_audio()
+		if ok:
+			print("FAMILY_DISCLOSURE_OK languages=5 paths=2")
+		get_tree().quit(0 if ok else 1)
+		return
+	if OS.has_environment("GANGNAM_YEAR_THREE_WORKDAY_CHECK"):
+		var ok := await _check_year_three_workday()
+		await _remove_story()
+		await _stop_audio()
+		if ok:
+			print("YEAR_THREE_WORKDAY_OK languages=5 histories=3 old_result=1")
+		get_tree().quit(0 if ok else 1)
+		return
 	if OS.has_environment("GANGNAM_DAEUN_EVENING_CHECK"):
 		var passed := await _check_daeun_evening()
 		if passed:
@@ -17782,6 +17800,97 @@ func _w116_final_receipts(ids: Array, indices: Array, base: Array, closed: bool)
 			closed, GameState.event_log.size() - int(base[5]), reads])
 	return valid
 
+func _check_family_disclosure() -> bool:
+	var kin := {"ko": ["아버지", "어머니"], "en": ["father", "mother"], "ja": ["父", "母"],
+		"zh-CN": ["父亲", "母亲"], "zh-TW": ["父親", "母親"]}
+	var base := "gambling_rock_bottom"
+	for lang in kin:
+		LocaleManager.set_language(lang)
+		for passed in [false, true]:
+			await _remove_story()
+			_context = "%s/family_disclosure/passed=%s" % [lang, passed]
+			if not _prepare_full_owner_history(200, []):
+				return false
+			GameState.flags["father_passed"] = passed
+			var event_id := base + "_father_passed" if passed else base
+			if not await _open_full_fixture_event(event_id, [], true, false, base):
+				return false
+			if _story.get("_current").get("id") != event_id:
+				_fail("family disclosure opened the wrong event")
+				return false
+			for page in range((_story.get("_paragraphs") as Array).size()):
+				await _finish_page()
+				_story.call("_on_advance")
+				await _wait_stable()
+			if not await _reload_prechoice("choices", event_id):
+				return false
+			var opts := _story.get("_choice_box") as Control
+			var button := opts.get_child(1).get_child(0) as Button
+			if not button.text.contains(kin[lang][int(passed)]) or button.text.contains(kin[lang][int(not passed)]):
+				_fail("family disclosure button selected wrong parent: " + button.text)
+				return false
+			print("FAMILY_DISCLOSURE %s %s" % [_context, button.text])
+			button.pressed.emit()
+			await _wait_stable()
+			await _finish_page()
+			if not GameState.flags.get("told_family_addiction", false) or not await _reload_cut_result(1, 0, false):
+				return false
+	return _failures == 0
+
+func _check_year_three_workday() -> bool:
+	var event_id := "story_three_year"
+	var words := {"ko": ["장보기", "출근"], "en": ["groceries", "work"], "ja": ["買い出し", "出勤"],
+		"zh-CN": ["买菜", "上班"], "zh-TW": ["買菜", "上班"]}
+	for lang in words:
+		LocaleManager.set_language(lang)
+		for history in ["never", "employed", "left"]:
+			await _remove_story()
+			_context = "%s/workday/%s" % [lang, history]
+			if not _prepare_full_owner_history(141, []):
+				return false
+			if history != "never":
+				GameState.current_job = {"id": "job_01"}
+				if history == "left" and not GameState.leave_current_job(true):
+					_fail("could not prepare former worker")
+					return false
+			if not await _open_full_fixture_event(event_id, [], true, false):
+				return false
+			for page in range((_story.get("_paragraphs") as Array).size()):
+				await _finish_page()
+				_story.call("_on_advance")
+				await _wait_stable()
+			if not await _reload_prechoice("choices", event_id):
+				return false
+			var options := _story.get("_choice_box") as Control
+			var index := 2
+			var button := options.get_child(index).get_child(0) as Button
+			button.pressed.emit()
+			await _wait_stable()
+			await _finish_page()
+			var current: Dictionary = _story.get("_current")
+			var source := str(_story.call("_fmt", current.choices[index].result_text))
+			var expected := source
+			if history == "employed":
+				expected = expected.replace(words[lang][0], words[lang][1])
+			for resume in [false, true]:
+				if resume and not await _reload_cut_result(index, 0, false):
+					return false
+				var receipt: Dictionary = GameState.event_log.back()
+				var shown := (_story.get("_body_lbl") as RichTextLabel).get_parsed_text()
+				if receipt.get("event_id") != event_id or receipt.get("choice_index") != index or receipt.result != expected or not shown.contains(expected.get_slice("\n", 0)):
+					_fail("workday resume=%s screen=%s receipt=%s" % [resume, shown, receipt.get("result")])
+					return false
+				if resume:
+					print("WORKDAY_PAGE %s %s" % [_context, shown.get_slice("\n", 0)])
+			if history == "employed" and lang == "ko":
+				# Before this variant existed, an employed character also saw groceries.
+				GameState.event_log.back().erase("workday_employed")
+				GameState.event_log.back().result = source
+				if not await _reload_cut_result(index, 0, false) or not (_story.get("_body_lbl") as RichTextLabel).get_parsed_text().contains(source.get_slice("\n", 0)):
+					_fail("old result changed on restore")
+					return false
+	return _failures == 0
+
 func _check_daeun_evening() -> bool:
 	var words := {
 		"ko": ["노트북 화면", "투자 화면", "투자 화면"],
@@ -19358,7 +19467,7 @@ func _open_sinchon_offer() -> bool:
 	return await _open_full_fixture_event(OFFER)
 
 func _open_full_fixture_event(expected_id: String, expected_continuation: Array = [],
-		presentation_only: bool = false, seed_ambience: bool = true) -> bool:
+		presentation_only: bool = false, seed_ambience: bool = true, requested_id: String = "") -> bool:
 	var ingress := load("res://scenes/MainGame.tscn").instantiate() as Control
 	ingress.set_meta("_screenshot_qa_static_surface", true)
 	var event_id: String = expected_id if presentation_only else ingress.call("_next_arc_id", -1, true)
@@ -19370,7 +19479,7 @@ func _open_full_fixture_event(expected_id: String, expected_continuation: Array 
 			_fail("Daeun is missing from the September contact list")
 			return false
 		event_id = expected_id
-	ingress.call("_go_story_mode", [event_id])
+	ingress.call("_go_story_mode", [event_id if requested_id.is_empty() else requested_id])
 	ingress.free()
 	var queue: Array = GameState.pending_story_queue
 	if event_id != expected_id or queue.slice(0, expected_continuation.size() + 1) != [expected_id] + expected_continuation \

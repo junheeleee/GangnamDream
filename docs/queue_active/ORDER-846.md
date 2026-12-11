@@ -86,8 +86,8 @@ story_facts = {
   | `arc_jaehyuk_aftermath` 선택 0 | 완료 | 경찰에 제출한 자료의 사본 | 실제 신고 이력 |
   | `arc_jaehyuk_aftermath` 선택 2 | 완료 | 기사 속 피해액에 포함된 자기 돈 | 105주 송금 이력 |
   | `arc_daeun_05_together` | 완료 | 종목을 보유한 판만 “투자 화면” | 장면 진입 시 보유 수량 > 0 |
-  | `story_three_year` 선택 2 | “장보기, 운동, 공부” | `variant`로 직업 판은 “출근, 운동, 공부” | `job` 있음 |
-  | `gambling_rock_bottom` 선택 1 | “아버지에게 모든 걸 털어놓는다”(별세 판에도 보일 수 있음, 측정 판은 모두 생존) | `hide_choice:1` | `father_passed` 있음이면 숨김 |
+  | `story_three_year` 선택 2 | 완료 | 선택 당시 재직은 출근, 미취업·퇴사는 장보기 | 실제 직장 id |
+  | `gambling_rock_bottom` 선택 1 | 기존 분기 검증 | 생존은 아버지, 별세는 어머니에게 고백 | 가족 회복 선택 유지 |
   | `arc_daeun_hometown_2`, `…_table_daughter` | “반찬통에 담아 오던”, “{name}의 방으로” | `variant`로 그때 고시원이던 판만 “고시원으로” | 다은이 반찬을 가져오던 주의 `housing` |
 
   주의: `tools/audit.py`(선택지 검사, 약 1053행)는 `choices[].conditions`를 돈·능력치·몸 임계로만 허용한다. 12-10에 `flag` 조건으로 숨기려다 CI가 막았다. `hide_choice`는 사건 JSON의 `conditions`가 아니라 원장 `on_fail`로 구현하고, 숨긴 선택의 원래 인덱스는 그대로 둔다(저장·영수증 호환).
@@ -182,4 +182,4 @@ F5는 목록 작성 범위다. 기존 독자 동작은 유지했다. 1년차 전
 
 [x] 다은 저녁. 5언어 × 친구·연인 × 미거래·보유·전량 매도 30건과 장면 도중 매도·옛 저장 복원 확인.
 
-[~] 3년 회고 직업 분기. StoryMode·YearThreeChoices·번역·저장 검사.
+[x] 직업 회고 15경로·옛 결과, 가족 고백 10경로의 선택 전후 복원.

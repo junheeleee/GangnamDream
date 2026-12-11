@@ -1,6 +1,7 @@
 extends RefCounted
 
 const FLOW := preload("res://systems/FullStoryFlow.gd")
+const THREE_YEAR := "story_three_year"
 const DAEUN_EVENING := "arc_daeun_05_together"
 const FREE_VISIT := "year_three_free_visit"
 const WORDS := preload("res://locale/year_three_choices.json")
@@ -24,7 +25,15 @@ static func holds_investment(portfolio: Dictionary) -> bool:
 
 
 static func evening_investment_line(description: String) -> String:
-	var variants: Dictionary = WORDS.data["daeun_evening_investment"].get(LocaleManager.language, {})
+	return _with_phrase(description, "daeun_evening_investment")
+
+
+static func workday_text(source: String, employed: bool) -> String:
+	return _with_phrase(source, "workday_list") if employed else source
+
+
+static func _with_phrase(description: String, key: String) -> String:
+	var variants: Dictionary = WORDS.data[key].get(LocaleManager.language, {})
 	for phrase: String in variants:
 		if description.contains(phrase):
 			return description.replace(phrase, variants[phrase])
@@ -39,7 +48,7 @@ static func left_cafe(id: String, result: bool, choice: int, paragraph: int) -> 
 
 
 static func opening(id: String, source: String) -> String:
-	if id != "story_three_year" or GameState.turn != 141:
+	if id != THREE_YEAR or GameState.turn != 141:
 		return source
 	var state := FLOW.snapshot()
 	var reads: Dictionary = state.get("read_receipts", {})
