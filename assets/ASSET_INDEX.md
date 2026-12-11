@@ -472,7 +472,7 @@ weather, romance, and historical portraits remain fixed.
   - Status: approved for first in-game QA. No readable plates/signs/logos; traffic direction and highway structure are clear.
 
 - `assets/backgrounds/open_chat_screen.png`
-  - Goshiwon desk with smartphone chat bubbles for anonymous open-chat / group-chat scenes.
+  - Housing-neutral close-up of Minjun reading anonymous group messages, with the phone held above the dialogue area.
   - Use for `open_chat_screen` inferred/explicit backgrounds, `kx_open_chat`, and `geojibang_chat`.
   - Status: approved for first in-game QA. Brand-free abstract chat UI only; no readable fake text, no app logo, no wall note text.
 

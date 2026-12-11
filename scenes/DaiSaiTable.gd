@@ -457,6 +457,9 @@ func _build_ui() -> void:
 	var bg_img := TextureRect.new()
 	bg_img.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	bg_img.texture = CASINO_BG_TEX
+	var floor_material := ShaderMaterial.new()
+	floor_material.shader = preload("res://assets/shaders/casino_floor.gdshader")
+	bg_img.material = floor_material
 	bg_img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bg_img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	bg_img.modulate = Color(0.95, 0.90, 0.85, 1.0)

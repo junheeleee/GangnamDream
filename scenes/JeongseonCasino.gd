@@ -226,7 +226,7 @@ func _apply_game_card_style(panel: PanelContainer, bg_hex: String, accent_hex: S
 		return
 	var ps := StyleBoxFlat.new()
 	ps.bg_color = Color.html(bg_hex).lightened(0.05) if selected else Color.html(bg_hex)
-	ps.border_color = COLOR_GOLD if selected else Color.html(accent_hex)
+	ps.border_color = COLOR_GOLD if selected else Color.html(accent_hex).lerp(Color("#64616a"), 0.55)
 	ps.set_border_width_all(4 if selected else 2)
 	ps.corner_radius_top_left = 8
 	ps.corner_radius_top_right = 8
@@ -245,6 +245,9 @@ func _build_ui() -> void:
 	var bg_img := TextureRect.new()
 	bg_img.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	bg_img.texture = CASINO_BG_TEX
+	var floor_material := ShaderMaterial.new()
+	floor_material.shader = preload("res://assets/shaders/casino_floor.gdshader")
+	bg_img.material = floor_material
 	bg_img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bg_img.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	bg_img.modulate = Color(0.92, 0.88, 0.96, 1.0)

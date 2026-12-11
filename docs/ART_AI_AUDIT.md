@@ -191,12 +191,12 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 
 | Kind | Asset | Registry IDs | Raster | Alpha | Hash | Verdict | Review |
 |---|---|---|---:|:---:|:---:|:---:|---|
-| CG | `assets/cg/story/notebook_first_line_v1.png` | `cg_notebook_first_line` | 1586x992 | no | `fa7fb0e9d662` | PASS-B | 새 비닐 수첩과 검정 소매, 첫 줄에 펜을 든 민준의 오른손. Codex 화면 대조. 이번 첫 실플레이 수리 4컷의 Claude 화풍 판정은 대기 중. |
+| CG | `assets/cg/story/notebook_first_line_v1.png` | `cg_notebook_first_line` | 1586x992 | no | `797bff60ee90` | PASS-B | Codex · KO 수첩 문단/첫 청구서 1280×800 대조. 오른쪽 검은 관절등과 왼쪽 침구, 첫 줄의 오른손 펜끝을 확인. |
 | Portrait | `assets/characters/npc_daeun_regular_offduty_v1.png` | `daeun_regular_offduty` | 1024x1536 | yes | `24d7188524df` | PASS-B | ORDER-547 비저자 원본/KO·EN 두 크기 크롭: 동일 얼굴·남색 사복·투명 경계. native KO 선택0 한정 확인. |
 | Background | `assets/backgrounds/convenience_store_afternoon_v1.png` | `convenience_afternoon` | 1586x992 | no | `0b2c0d1cbdbf` | PASS-B | ORDER-547 비저자 원본/KO·EN 크롭: 오후 실내·익명 직원·동선. native KO 본문 확인. |
 | Background | `assets/backgrounds/convenience_store_exterior_afternoon_v1.png` | `convenience_afternoon_exterior` | 1586x992 | no | `ffe34676416a` | PASS-B | ORDER-547 비저자 원본/KO·EN 크롭: 동일 가게·마른 오후·붉은 의자. native KO 본문/결과 전 확인. |
-| CG | `assets/cg/romance/daeun_regular_bunsik_v1.png` | `cg_daeun_regular_bunsik` | 1280x800 | no | `dda2e6e09a01` | PASS-A | ORDER-547 비저자 원본/KO·EN 크롭: 얼굴·손·상호시선·물컵/계산서 위 UI 경계. native KO 결과 확인. |
-| CG | `assets/cg/romance/daeun_regular_walk_v1.png` | `cg_daeun_regular_walk` | 1280x800 | no | `3e8d87f3695e` | PASS-A | ORDER-547 비저자 원본/KO·EN 크롭: 얼굴·손·알람폰·하천/같은 가게. 가방 하단 UI 뒤, 전량 무가림 주장은 없음. native 선택1 미관측. |
+| CG | `assets/cg/romance/daeun_regular_bunsik_v1.png` | `cg_daeun_regular_bunsik` | 1280x800 | no | `0177d05c5e0a` | PASS-A | Codex · KO 편의점 정면은 본인 왼쪽 핀, 분식집은 오른쪽 귀 위 모발. 36×27px 밖은 원본 픽셀과 일치. |
+| CG | `assets/cg/romance/daeun_regular_walk_v1.png` | `cg_daeun_regular_walk` | 1280x800 | no | `251b7e2e0ca5` | PASS-A | Codex · 휴일 산책 선택의 본인 오른쪽 귀 위 핀을 모발로 복원. 알람·장바구니·시선과 하단 대화창을 대조. |
 | CG | `assets/cg/romance/daeun_regular_night_wait_v2.png` | `cg_daeun_regular_night_wait` | 1280x800 | no | `2424bb667cfc` | REPAIRED-A | 문 밖 민준과 유리 안 POS 뒤 근무 중인 다은. 독립 원본 대조 및 실제 KO 선택2의 낮·밤·다음 장면 검수. v1은 이전 원화로 보존. |
 | CG | `assets/cg/demo/daeun_first_kindness_v2.png` | `cg_demo_daeun_first_kindness` | 1280x800 | no | `f3e0f629c069` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
 | CG | `assets/cg/demo/father_first_call_v1.png` | `cg_demo_father_first_call` | 1280x800 | no | `974db28ea9ac` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
@@ -460,7 +460,7 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 | Background | `assets/backgrounds/office_desk.png` | `office_night` | 1280x800 | no | `aee5532e04e8` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
 | Background | `assets/backgrounds/office_interview_day.png` | `office_interview_day` | 1280x800 | no | `cb0fd6d1bbe6` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
 | Background | `assets/backgrounds/oneroom_apartment.png` | `apartment`, `apartment_balcony` | 1280x800 | no | `02ad719e013e` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
-| Background | `assets/backgrounds/open_chat_screen.png` | `open_chat_screen` | 1672x941 | no | `0bef20ba2bdd` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
+| Background | `assets/backgrounds/open_chat_screen.png` | `open_chat_screen` | 1672x941 | no | `b82c82204d9b` | PASS-B | Codex · KO 6개 주거 표시에서 대조. 대화창 위에 양손과 채팅 화면, 배경에는 주거를 식별할 가구가 없음. |
 | Background | `assets/backgrounds/park_bench_day.png` | `park_bench_day` | 1280x800 | no | `0b817aece624` | PASS-B | 서울 생활공원·빈 벤치·연결된 보행/식재/배수 동선·원경 비식별 보행자·무문자/무상표·하단 UI 안전을 원본과 런타임본에서 확인. W216 6월 B+ 후보이며 P1 master 아님. |
 | Background | `assets/backgrounds/pc_bang_interior.png` | `pc_bang` | 1280x800 | no | `952b5aece3f5` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
 | Background | `assets/backgrounds/penthouse_view.png` | `gangnam_penthouse`, `penthouse` | 1280x800 | no | `9f60451b3797` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
