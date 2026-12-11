@@ -1373,6 +1373,7 @@ func _show_result_screen() -> void:
 
 	vb.alignment = BoxContainer.ALIGNMENT_CENTER
 	var receipt := PanelContainer.new()
+	receipt.material = UIStyle.ui_material_for("document")
 	receipt.custom_minimum_size.x = 360
 	receipt.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	var paper := _holdem_panel_style("#ded3bc", "#a9997c", 1.0, 1, 2)

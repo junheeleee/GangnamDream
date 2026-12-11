@@ -4,6 +4,8 @@ shader_type canvas_item;
 // (StyleBox fills and borders) receive grain; glyphs, icons and images keep
 // their pixels so text contrast does not change.
 
+// Only grain, fibres and mottling vary between interface and physical paper.
+uniform float texture_strength : hint_range(0.0, 1.0) = 0.35;
 uniform float grain_amount : hint_range(0.0, 0.2) = 0.065;
 uniform float fiber_amount : hint_range(0.0, 0.2) = 0.08;
 uniform float blotch_amount : hint_range(0.0, 0.2) = 0.022;
@@ -48,7 +50,7 @@ void fragment() {
 		float fiber = smoothstep(0.80, 0.97, fiber_a) * 0.7 + smoothstep(0.84, 0.98, fiber_b) * 0.5;
 		vec3 rgb = base.rgb;
 		float lum = dot(rgb, vec3(0.299, 0.587, 0.114));
-		float strength = mix(1.0, 0.55, smoothstep(0.35, 0.9, lum));
+		float strength = texture_strength * mix(1.0, 0.55, smoothstep(0.35, 0.9, lum));
 		rgb += vec3(fine * 0.6 + coarse * 0.4) * grain_amount * strength;
 		rgb += vec3(blotch) * blotch_amount * strength;
 		rgb = mix(rgb, rgb + fiber_tint.rgb * 0.18, fiber * fiber_amount * 4.0 * strength);

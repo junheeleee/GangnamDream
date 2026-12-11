@@ -101,6 +101,7 @@ func display_wallet(wallet: String) -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var slip := _paper(self, "#ddd2b8", Rect2(0.09, 0.16, 0.66, 0.12), 2)
+	slip.material = UIStyle.ui_material_for("document")
 	_caption(slip, wallet, "#302a22", Rect2(0.04, 0, 0.92, 1), 22)
 
 func display(event_id: String, conflict: String, reply: String = "", answer: String = "", reading: bool = false) -> void:

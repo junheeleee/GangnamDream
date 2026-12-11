@@ -79,6 +79,7 @@ func _ready() -> void:
 func _build_page() -> void:
 	var page := PanelContainer.new()
 	page.name = "NotebookPage"
+	page.material = UIStyle.ui_material_for("document")
 	page.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var painted := not backdrop_path.is_empty() and ResourceLoader.exists(backdrop_path)
 	if painted:

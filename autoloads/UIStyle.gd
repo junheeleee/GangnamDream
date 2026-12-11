@@ -5,14 +5,15 @@ extends Node
 ## MainGame, StartMenu 등 모든 씬에서 UIStyle.font_regular 등으로 접근.
 
 # ── 색상 팔레트 ──────────────────────────────────────────────────
+const Brand := preload("res://assets/branding/GangnamPalette.gd")
 const C_BG_BASE       := "#0c0c10"
-const C_BG_PANEL      := "#0d0d14"
+const C_BG_PANEL      := Brand.INK_HEX
 const C_BG_PANEL_ALT  := "#13131f"
 const C_BORDER        := "#1e1e2e"
 const C_BORDER_SUBTLE := "#252535"
 const C_BORDER_ACCENT := "#2e2e4a"
 
-const C_TEXT_PRIMARY   := "#e8eaf0"
+const C_TEXT_PRIMARY   := Brand.PAPER_HEX
 const C_TEXT_SECONDARY := "#a0aec0"
 const C_TEXT_MUTED     := "#5a6075"
 const C_TEXT_DISABLED  := "#3a3a50"
@@ -46,7 +47,6 @@ var font_bold:     Font = null
 # 패널·버튼은 배경과 같은 종이 입자를 입는다. 셰이더는 글자·아이콘·그림을
 # 건드리지 않고 스타일박스 면과 테두리에만 결을 준다. 모서리는 종이 가장자리처럼
 # 거의 각지게 둔다. 원본 질감이 생기면 이 한 곳에서 교체한다.
-const Brand := preload("res://assets/branding/GangnamPalette.gd")
 const UI_MATERIAL_SHADER := preload("res://assets/shaders/ui_material.gdshader")
 const UI_MATERIAL_MAX_RADIUS := 2
 const UI_INK_FOCUS := "#e9dfc6"
@@ -57,6 +57,7 @@ const UI_ACTIVITY_SCRIPTS: Array[String] = [
 	"TradingFloor", "JeongseonCasino", "HoldemClub", "BlackjackTable", "BaccaratTable",
 	"RouletteTable", "SlotMachineGame", "BigWheelGame", "DaiSaiTable", "RaceTrack", "ArubaGame"]
 const UI_ACTIVITY_GROUP := &"ui_activity_surface"
+var _document_material: ShaderMaterial = null
 var _paper_material: ShaderMaterial = null
 var _activity_material: ShaderMaterial = null
 
@@ -66,6 +67,8 @@ func _ready():
 	call_deferred("_bind_locale_font_route")
 	_paper_material = ShaderMaterial.new()
 	_paper_material.shader = UI_MATERIAL_SHADER
+	_document_material = _paper_material.duplicate()
+	_document_material.set_shader_parameter("texture_strength", 1.0)
 	_activity_material = ShaderMaterial.new()
 	_activity_material.shader = UI_MATERIAL_SHADER
 	_activity_material.set_shader_parameter("fiber_amount", 0.0)
@@ -177,7 +180,7 @@ func _shape_paper_button_box(flat: StyleBoxFlat, style_name: String, control: Co
 	# Keep the authored border colour: screens use it as a category signal
 	# (e.g. the planner's cafe card must match ordinary recovery). Only the
 	# box outline becomes a paper-edge line.
-	if flat.bg_color.a > 0.05 and flat.bg_color.get_luminance() < 0.12:
+	if flat.bg_color != Brand.INK and flat.bg_color.a > 0.05 and flat.bg_color.get_luminance() < 0.12:
 		flat.bg_color = flat.bg_color.lightened(0.05)
 
 func _inside_activity_surface(control: Control) -> bool:
@@ -189,6 +192,8 @@ func _inside_activity_surface(control: Control) -> bool:
 	return false
 
 func ui_material_for(family: String = "paper") -> ShaderMaterial:
+	if family == "document":
+		return _document_material
 	return _activity_material if family == "activity" else _paper_material
 
 func _load_fonts():

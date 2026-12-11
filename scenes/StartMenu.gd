@@ -749,12 +749,15 @@ func _title_command_button(text: String, quiet: bool = false, primary: bool = fa
 	button.mouse_entered.connect(button.grab_focus)
 	button.add_theme_font_size_override("font_size", 17)
 	button.add_theme_color_override("font_color", Color("#cbd1d8") if quiet else UIStyle.Brand.PAPER)
-	button.add_theme_color_override("font_hover_color", UIStyle.Brand.GOLD)
+	var resting_ink := button.get_theme_color("font_color")
+	button.add_theme_color_override("font_hover_color", resting_ink)
+	button.focus_entered.connect(func(): button.add_theme_color_override("font_hover_color", UIStyle.Brand.GOLD))
+	button.focus_exited.connect(func(): button.add_theme_color_override("font_hover_color", resting_ink))
 	button.add_theme_color_override("font_focus_color", UIStyle.Brand.GOLD)
 	button.add_theme_color_override("font_disabled_color", Color("#4e5661"))
 
 	var normal := StyleBoxFlat.new()
-	normal.bg_color = Color(0.035, 0.041, 0.052, 0.46)
+	normal.bg_color = Color(UIStyle.Brand.INK, 0.46)
 	normal.border_color = Color("#68727e", 0.34)
 	normal.border_width_left = 2
 	normal.content_margin_left = 17
@@ -786,7 +789,7 @@ func _title_command_button(text: String, quiet: bool = false, primary: bool = fa
 	disabled.border_color = Color("#343b45", 0.30)
 
 	button.add_theme_stylebox_override("normal", normal)
-	button.add_theme_stylebox_override("hover", hover)
+	button.add_theme_stylebox_override("hover", normal)
 	button.add_theme_stylebox_override("pressed", pressed)
 	button.add_theme_stylebox_override("focus", focus)
 	button.add_theme_stylebox_override("disabled", disabled)
@@ -2129,23 +2132,25 @@ func _sep() -> HSeparator:
 	s.add_theme_color_override("color", Color("#1e1e2a"))
 	return s
 
-func _button(text, color) -> Button:
+func _button(text: String) -> Button:
 	var button = Button.new()
 	button.text = text
 	button.custom_minimum_size = Vector2(0, 48)
 	button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var normal = StyleBoxFlat.new()
-	normal.bg_color = Color(color)
+	normal.bg_color = UIStyle.Brand.INK
 	normal.set_corner_radius_all(6)
 	var hover = normal.duplicate()
-	hover.bg_color = Color(color).lightened(0.12)
+	hover.bg_color = UIStyle.Brand.INK.lightened(0.12)
 	var focus_st = normal.duplicate()
 	focus_st.border_color = Color(MENU_BORDER_ACTIVE)
 	focus_st.set_border_width_all(2)
 	button.add_theme_stylebox_override("normal", normal)
 	button.add_theme_stylebox_override("hover", hover)
 	button.add_theme_stylebox_override("focus", focus_st)
-	button.add_theme_color_override("font_color", Color("#ffffff"))
+	button.add_theme_color_override("font_color", UIStyle.Brand.PAPER)
+	button.add_theme_color_override("font_focus_color", UIStyle.Brand.PAPER)
+	button.add_theme_color_override("font_hover_color", UIStyle.Brand.PAPER)
 	button.add_theme_font_size_override("font_size", 15)
 	return button
 
@@ -2255,7 +2260,7 @@ func _open_settings_popup(return_to_language: bool = false):
 		panel.custom_minimum_size = Vector2(minf(size.x - 48, 640), minf(size.y - 64, 630))
 	resize_panel.call()
 	var pst := StyleBoxFlat.new()
-	pst.bg_color = Color("#101319")
+	pst.bg_color = UIStyle.Brand.INK
 	pst.border_color = Color("#555e69")
 	pst.set_border_width_all(1)
 	pst.set_corner_radius_all(4)
@@ -2291,7 +2296,7 @@ func _open_settings_popup(return_to_language: bool = false):
 	_build_language_toggle(vbox)
 	_build_moral_palette_selector(vbox)
 	_build_mod_settings_entry(vbox)
-	var notices_btn = _button(_tr("제3자 고지", "Third-Party Notices"), "#1b2430")
+	var notices_btn = _button(_tr("제3자 고지", "Third-Party Notices"))
 	notices_btn.set_meta("third_party_notices_control", true)
 	_third_party_notices_control = notices_btn
 	notices_btn.tooltip_text = _tr(
@@ -2301,7 +2306,7 @@ func _open_settings_popup(return_to_language: bool = false):
 	notices_btn.mouse_entered.connect(notices_btn.grab_focus)
 	vbox.add_child(notices_btn)
 
-	var close_btn = _button(_tr("닫기", "Close"), "#1e2a3a")
+	var close_btn = _button(_tr("닫기", "Close"))
 	close_btn.pressed.connect(_close_settings_popup)
 	frame.add_child(close_btn)
 	_wire_settings_controls(frame, close_btn)
@@ -2441,7 +2446,7 @@ func _open_third_party_notices() -> void:
 		BuildInfoScript.identity_label(false), 12, "#8b95a1",
 		HORIZONTAL_ALIGNMENT_LEFT)
 	heading.add_child(identity)
-	var close_button := _button(_tr("닫기", "Close"), "#1e2a3a")
+	var close_button := _button(_tr("닫기", "Close"))
 	close_button.custom_minimum_size = Vector2(120, 46)
 	close_button.size_flags_horizontal = Control.SIZE_SHRINK_END
 	close_button.set_meta("third_party_notice_close", true)
@@ -2484,7 +2489,7 @@ func _open_third_party_notices() -> void:
 	for index in range(sections.size()):
 		var section: Dictionary = sections[index]
 		var tab := _button(
-			_notice_localized(section.get("title", {})), "#171e28")
+			_notice_localized(section.get("title", {})))
 		tab.toggle_mode = true
 		tab.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		tab.custom_minimum_size = Vector2(0, 46)
@@ -2859,7 +2864,7 @@ func _build_mod_settings_entry(parent: Control) -> void:
 	var mods := ModLoader.discover_data_mods()
 	if mods.is_empty():
 		return
-	var button := _button(_tr("모드 관리", "Manage Mods"), "#1b2430")
+	var button := _button(_tr("모드 관리", "Manage Mods"))
 	button.set_meta("mod_manager_control", true)
 	button.tooltip_text = _tr(
 		"데이터 모드의 활성화와 로드 순서를 변경합니다.",
@@ -2925,7 +2930,7 @@ func _open_mod_manager() -> void:
 	for index in range(mods.size()):
 		list.add_child(_mod_manager_row(mods[index], index, mods.size()))
 
-	var close_button := _button(_tr("닫기", "Close"), "#1e2a3a")
+	var close_button := _button(_tr("닫기", "Close"))
 	close_button.pressed.connect(_close_settings_popup)
 	body.add_child(close_button)
 	close_button.call_deferred("grab_focus")
@@ -2962,13 +2967,13 @@ func _mod_manager_row(info: Dictionary, index: int, count: int) -> Control:
 	kind_label.add_theme_color_override("font_color", Color("#768291"))
 	copy.add_child(kind_label)
 
-	var up := _button("↑", "#18212c")
+	var up := _button("↑")
 	up.custom_minimum_size = Vector2(44, 42)
 	up.disabled = index <= 0
 	up.tooltip_text = _tr("먼저 로드", "Load earlier")
 	up.pressed.connect(func(): _move_mod_entry(str(info.get("id", "")), -1))
 	row.add_child(up)
-	var down := _button("↓", "#18212c")
+	var down := _button("↓")
 	down.custom_minimum_size = Vector2(44, 42)
 	down.disabled = index >= count - 1
 	down.tooltip_text = _tr("나중에 로드", "Load later")

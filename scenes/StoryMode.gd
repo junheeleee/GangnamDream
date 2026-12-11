@@ -1689,7 +1689,7 @@ func _create_story_settings_popup(focus_key: String, play_open_sound: bool) -> v
 	close_button.add_theme_font_size_override("font_size", 16)
 	if _font_bold:
 		close_button.add_theme_font_override("font", _font_bold)
-	var close_normal := _story_panel_style(palette["choice_bg"], palette["panel_border"], 5, 16, 8)
+	var close_normal := _story_panel_style(UIStyle.Brand.INK, palette["panel_border"], 5, 16, 8)
 	var close_focus := close_normal.duplicate()
 	close_focus.bg_color = palette["choice_hover"]
 	close_focus.border_color = palette["focus"]
@@ -2041,7 +2041,7 @@ func _create_dialogue_log_popup() -> void:
 	panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	var palette := _story_palette()
 	panel.add_theme_stylebox_override("panel", _story_panel_style(
-		palette["panel_bg"], palette["panel_border"], 8, 28, 22, 3))
+		UIStyle.Brand.INK, palette["panel_border"], 8, 28, 22, 3))
 	overlay.add_child(panel)
 
 	var column := VBoxContainer.new()
@@ -2059,7 +2059,7 @@ func _create_dialogue_log_popup() -> void:
 	var title := Label.new()
 	title.text = _tr("대화 기록", "Dialogue History")
 	_register_story_font(title, "font_size", 23)
-	title.add_theme_color_override("font_color", palette["focus"])
+	title.add_theme_color_override("font_color", UIStyle.Brand.PAPER)
 	if _font_bold:
 		title.add_theme_font_override("font", _font_bold)
 	titles.add_child(title)
@@ -2098,7 +2098,7 @@ func _create_dialogue_log_popup() -> void:
 	_dialogue_log_scroll.gui_input.connect(_on_dialogue_log_scroll_input)
 	var scroll_focus := StyleBoxFlat.new()
 	scroll_focus.bg_color = Color(0, 0, 0, 0)
-	scroll_focus.border_color = palette["focus"]
+	scroll_focus.border_color = UIStyle.Brand.focus_on(UIStyle.Brand.INK)
 	scroll_focus.set_border_width_all(2)
 	scroll_focus.set_corner_radius_all(5)
 	scroll_focus.content_margin_left = 4
@@ -2157,7 +2157,7 @@ func _create_dialogue_log_popup() -> void:
 	if _font_bold:
 		close_button.add_theme_font_override("font", _font_bold)
 	var close_normal := _story_panel_style(
-		palette["choice_bg"], palette["panel_border"], 5, 16, 7)
+		UIStyle.Brand.INK, palette["panel_border"], 5, 16, 7)
 	var close_focus := close_normal.duplicate()
 	close_focus.bg_color = palette["choice_hover"]
 	close_focus.border_color = palette["focus"]
@@ -2214,7 +2214,7 @@ func _add_dialogue_log_entry_card(
 	var border_color: Color = (
 		palette["focus"] if kind == "choice" else palette["panel_border"])
 	var style := _story_panel_style(
-		palette["choice_bg"], border_color, 6, 16, 11,
+		UIStyle.Brand.INK.lightened(0.025), border_color, 6, 16, 11,
 		4 if kind == "choice" else 2)
 	card.add_theme_stylebox_override("panel", style)
 	parent.add_child(card)
@@ -2264,7 +2264,7 @@ func _add_dialogue_log_entry_card(
 	body.custom_minimum_size = Vector2(0, 28)
 	body.text = str(entry.get("text", ""))
 	_register_story_font(body, "normal_font_size", 17)
-	body.add_theme_color_override("default_color", palette["text"])
+	body.add_theme_color_override("default_color", UIStyle.Brand.PAPER)
 	if _font:
 		body.add_theme_font_override("normal_font", _font)
 	body.mouse_filter = Control.MOUSE_FILTER_PASS
@@ -10646,6 +10646,16 @@ func _suppress_choice_sound() -> bool:
 	var contract: Dictionary = BGMPlayer.scene_audio_contract(str(_current.get("id", "")), _event_cg_id)
 	return bool(contract.get("suppress_choice_sound", false))
 
+## Use the displayed plate, since a bright insert can replace a dark location.
+func _choice_backing_alpha() -> float:
+	if is_instance_valid(_bg_img) and _bg_img.texture != null:
+		var plate := _bg_img.texture.resource_path.get_file().get_basename()
+		if plate in ["goshiwon_room", "late_night_room", "rooftop_night",
+				"gangnam_night_street", "hotel_lounge_night", "jiyeon_sedan_night_interior",
+				"sinchon_bus_stop_sedan_night", "year2_winter_last_night", "year3_hangang_winter_night"]:
+			return 0.52
+	return 0.78
+
 func _make_choice_button(text: String, idx: int, display_num: int = -1,
 		hold_seconds: float = 0.0) -> Button:
 	var btn = Button.new()
@@ -10661,21 +10671,20 @@ func _make_choice_button(text: String, idx: int, display_num: int = -1,
 	var choice_hover: Color = palette["choice_hover"]
 	var panel_border: Color = palette["panel_border"]
 	var focus_col: Color = palette["focus"]
-	var text_col: Color = palette["text"]
+	var text_col := UIStyle.Brand.PAPER
 	# Choices sit on the scene like a subtitle band, not an opaque web card:
 	# a dark translucent veil that keeps the moral palette's hue.
 	var veil := choice_bg.darkened(0.55)
-	veil.a = 0.52
+	veil.a = _choice_backing_alpha()
 	var veil_focus := choice_hover.darkened(0.35)
 	veil_focus.a = 0.72
 	var normal = _story_panel_style(veil, panel_border, 6, 18, 9, 3)
 	var focus = normal.duplicate()
 	focus.bg_color = veil_focus
-	focus.border_color = focus_col
 	normal.set_border_width_all(0)
 	focus.set_border_width_all(0)
 	focus.border_width_bottom = 2
-	focus.border_color = UIStyle.Brand.GOLD
+	focus.border_color = UIStyle.Brand.focus_on(UIStyle.Brand.INK.blend(veil_focus))
 	var pressed = normal.duplicate()
 	pressed.bg_color = veil_focus.darkened(0.2)
 	pressed.border_color = focus_col.darkened(0.12)
@@ -10688,7 +10697,7 @@ func _make_choice_button(text: String, idx: int, display_num: int = -1,
 	btn.add_theme_stylebox_override("focus", focus)
 	btn.add_theme_color_override("font_color", text_col)
 	btn.add_theme_color_override("font_hover_color", text_col)
-	btn.add_theme_color_override("font_focus_color", focus_col)
+	btn.add_theme_color_override("font_focus_color", text_col)
 	_register_story_font(btn, "font_size", 18)
 	btn.set_meta("choice_index", idx)
 	btn.set_meta("choice_display_num", shown)

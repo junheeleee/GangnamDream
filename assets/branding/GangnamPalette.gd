@@ -1,8 +1,10 @@
 extends RefCounted
 ## sRGB. Gold is the middle stop of both official skyline wordmarks.
 const GOLD := Color("#edbb51")
-const INK := Color("#111216")
-const PAPER := Color("#e9dfc6")
+const INK_HEX := "#111216"
+const INK := Color(INK_HEX)
+const PAPER_HEX := "#e9dfc6"
+const PAPER := Color(PAPER_HEX)
 const GOLD_ON_PAPER := Color("#765321")
 
 ## Use the gold ink that is most legible on the painted surface.
