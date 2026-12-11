@@ -190,4 +190,4 @@ F5는 독자 목록이다.
 
 [x] 37·93·94·112주 새 게임 6판·5언어 복원 45건. [기록](../WORK_LOG.md).
 
-Claude 요청(PR #112): 93주 `arc_sangchul_mirror`의 seen 값을 `arc_father_03_hospital`로 수정. `office_deal`·`office_hospital`은 W89 입원 뒤 W93 오류. 교정 사본은 6판 위반 0. 기존 `arc_father_medication`의 `arc_daeun_fork`도 실제 사건 ID 확인 필요.
+[x] PR #112 전제 수리. 89주 입원 뒤 93주 상철 두 판 모두 실제 입원 기록을 읽는다. 여섯 판 위반 2→0. 다은의 갈림길 ID도 바로잡고 존재하지 않는 `seen` 사건을 정적 검사에서 거른다. `build/evidence/2026-12-11-pr112-w93-final/`.

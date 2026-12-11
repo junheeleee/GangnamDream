@@ -102,7 +102,8 @@ def norm(text: str) -> str:
     return re.sub(r"\s+", " ", text).strip()
 
 
-def validate_clause(clause: Any, where: str, errors: list[str], known_facts=None) -> None:
+def validate_clause(clause: Any, where: str, errors: list[str],
+                    known_facts: set[tuple[str, str]], events: dict[str, dict[str, Any]]) -> None:
     if not isinstance(clause, dict):
         errors.append(f"{where}: clause must be an object")
         return
@@ -111,7 +112,7 @@ def validate_clause(clause: Any, where: str, errors: list[str], known_facts=None
             errors.append(f"{where}: any must be a non-empty list")
             return
         for i, sub in enumerate(clause["any"]):
-            validate_clause(sub, f"{where}.any[{i}]", errors, known_facts)
+            validate_clause(sub, f"{where}.any[{i}]", errors, known_facts, events)
         return
     path = clause.get("path")
     if not isinstance(path, str) or not re.fullmatch(
@@ -119,7 +120,11 @@ def validate_clause(clause: Any, where: str, errors: list[str], known_facts=None
         r"|loans\.[\w-]+|cast\.[\w-]+\.(met|stage)|(?:knows|since)\.[\w-]+", path
     ):
         errors.append(f"{where}: unknown fact path {path!r}")
-    elif path.startswith("knows.") and known_facts is not None:
+    elif path == "seen" and clause.get("op") in {"has", "lacks"}:
+        event_id = clause.get("value")
+        if not isinstance(event_id, str) or event_id not in events:
+            errors.append(f"{where}: unknown seen event {event_id!r}")
+    elif path.startswith("knows."):
         who = path.split(".", 1)[1]
         fact = clause.get("value")
         if clause.get("op") in {"has", "lacks"} and (not isinstance(fact, str) or (who, fact) not in known_facts):
@@ -167,7 +172,7 @@ def static_check(ledger: dict[str, Any], events: dict[str, dict[str, Any]]) -> l
             else:
                 before = len(errors)
                 for j, clause in enumerate(req):
-                    validate_clause(clause, f"{where}.require[{j}]", errors, known_facts)
+                    validate_clause(clause, f"{where}.require[{j}]", errors, known_facts, events)
                 if len(errors) == before:
                     weeks, reasons = candidate_calendar({"all": req})
                     if not weeks:
