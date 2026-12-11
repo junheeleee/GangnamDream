@@ -45,7 +45,7 @@ static func record_closing(
 		view.erase("help_offered_this_spell")
 	# Keep the loss on the receipt. Reopen the notebook only for a new circumstance.
 	if int(pending["closing_turn"]) <= 48 and note.has("net_loss"):
-		var signature := [note.net_loss, GameState.current_job.get("id", ""), pending.get("monthly_income", 0)]
+		var signature: Array = [note.net_loss, GameState.current_job.get("id", ""), pending.get("monthly_income", 0)]
 		if signature == view.get("last_read_cash_loss", []) and note.size() == 2:
 			view.erase("followup")
 			return
