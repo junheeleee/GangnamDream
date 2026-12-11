@@ -5661,6 +5661,9 @@ func _render_story_entry() -> void:
 		_apply_story_resume_context(post_ledger_resume)
 
 func _resolved_event_portrait_id() -> String:
+	var cut: Dictionary = _current.get("portrait_cut", {})
+	if not cut.is_empty() and (_showing_choices or _story_source_paragraph_index(_para_index) >= int(cut["source_paragraph"])):
+		return str(cut["portrait"])
 	var portrait_id := str(_current.get("portrait", ""))
 	var known_map: Variant = _current.get("portrait_if_known", null)
 	if known_map is Dictionary:
@@ -8209,6 +8212,11 @@ func _refresh_story_paragraph_presentation(
 	_object_insert.present(event_id, source_paragraph_index, _pending_after_result)
 	_sync_shuttle_window(source_paragraph_index)
 	var call_end_source_index := -1
+	var portrait_cut: Dictionary = _current.get("portrait_cut", {})
+	if not _pending_after_result and not portrait_cut.is_empty() and source_paragraph_index == int(portrait_cut["source_paragraph"]):
+		var id := str(portrait_cut["portrait"])
+		if _portrait.texture == null or _portrait.texture.resource_path != ImageRegistry.get_portrait(id):
+			_show_portrait(id)
 	match event_id:
 		W132_RECKONING:
 			_current_presentation = DataRegistry.get_story_presentation(event_id).duplicate(true)

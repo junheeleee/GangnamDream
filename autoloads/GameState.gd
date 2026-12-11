@@ -2238,6 +2238,11 @@ func apply_monthly_pressure():
 		reserve_band = "thin"
 		modify_stat("mental", -1)
 	var previous_reserve_band := str(flags.get("cash_reserve_band", ""))
+	# A garment acquired during married life persists through later drawdowns.
+	if reserve_band == "safe" and flags.get("arc_daeun_wedding_night_seen", false):
+		if int(flags.get("daeun_last_comfortable_month", -100)) == turn - 4:
+			flags["daeun_anniversary_outfit"] = true
+		flags["daeun_last_comfortable_month"] = turn
 	flags["cash_reserve_band"] = reserve_band
 	if reserve_band != previous_reserve_band:
 		if reserve_band == "thin":

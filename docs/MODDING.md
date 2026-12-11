@@ -531,6 +531,7 @@ python3 tools/generate_mod_manifest.py --check
 | cg | `cg_daeun_regular_bunsik` | `cg/romance/daeun_regular_bunsik_v1.png` | 1280x800 |
 | cg | `cg_daeun_regular_night_wait` | `cg/romance/daeun_regular_night_wait_v2.png` | 1280x800 |
 | cg | `cg_daeun_regular_walk` | `cg/romance/daeun_regular_walk_v1.png` | 1280x800 |
+| cg | `cg_romance_family_table` | `cg/romance/family_table.png` | 1280x800 |
 | cg | `cg_romance_fireworks_daeun` | `cg/romance/fireworks_daeun.png` | 1280x800 |
 | cg | `cg_romance_fireworks_jiyeon` | `cg/romance/fireworks_jiyeon.png` | 1280x800 |
 | cg | `cg_romance_first_kiss_daeun` | `cg/romance/first_kiss_daeun.png` | 1280x800 |
@@ -538,6 +539,8 @@ python3 tools/generate_mod_manifest.py --check
 | cg | `cg_romance_first_snow_daeun` | `cg/romance/first_snow_daeun_v1.png` | 1280x800 |
 | cg | `cg_romance_first_snow_jiyeon` | `cg/romance/first_snow_jiyeon_v1.png` | 1280x800 |
 | cg | `cg_romance_hometown_night_bus_daeun` | `cg/romance/hometown_night_bus_daeun_v1.png` | 1280x800 |
+| cg | `cg_romance_married_dinner` | `cg/romance/married_dinner.png` | 1280x800 |
+| cg | `cg_romance_married_window` | `cg/romance/married_window.png` | 1280x800 |
 | cg | `cg_romance_namsan_lock_daeun` | `cg/romance/namsan_lock_daeun_v1.png` | 1280x800 |
 | cg | `cg_romance_namsan_lock_jiyeon` | `cg/romance/namsan_lock_jiyeon_v1.png` | 1280x800 |
 | cg | `cg_romance_narrow_room_jiyeon` | `cg/romance/narrow_room_jiyeon_v1.png` | 1280x800 |
@@ -600,13 +603,19 @@ python3 tools/generate_mod_manifest.py --check
 | portrait | `hyunsu`, `hyunsu_normal` | `characters/npc_close_friend.png` | 512x768 |
 | portrait | `daeun_amusement` | `characters/npc_daeun_amusement.png` | 512x768 |
 | portrait | `daeun_cherry` | `characters/npc_daeun_cherry.png` | 512x768 |
+| portrait | `daeun_date_laugh` | `characters/npc_daeun_date_laugh.png` | 1024x1536 |
+| portrait | `daeun_family` | `characters/npc_daeun_family.png` | 1024x1536 |
 | portrait | `daeun_fireworks` | `characters/npc_daeun_fireworks.png` | 512x768 |
 | portrait | `daeun_first_snow` | `characters/npc_daeun_first_snow.png` | 512x768 |
+| portrait | `daeun_home_calculator` | `characters/npc_daeun_home_calculator.png` | 1024x1536 |
+| portrait | `daeun_home_glow` | `characters/npc_daeun_home_glow.png` | 1024x1536 |
+| portrait | `daeun_home_hurt` | `characters/npc_daeun_home_hurt.png` | 1024x1536 |
 | portrait | `daeun_hometown_warm` | `characters/npc_daeun_hometown_warm.png` | 512x768 |
 | portrait | `daeun_hometown_worried` | `characters/npc_daeun_hometown_worried.png` | 512x768 |
 | portrait | `daeun_namsan` | `characters/npc_daeun_namsan.png` | 512x768 |
 | portrait | `daeun_normal_y3` | `characters/npc_daeun_normal_y3.png` | 1024x1536 |
 | portrait | `daeun_normal_y5` | `characters/npc_daeun_normal_y5.png` | 1024x1536 |
+| portrait | `daeun_office` | `characters/npc_daeun_office.png` | 1024x1536 |
 | portrait | `daeun_proposal` | `characters/npc_daeun_proposal.png` | 512x768 |
 | portrait | `daeun_regular_offduty` | `characters/npc_daeun_regular_offduty_v1.png` | 1024x1536 |
 | portrait | `daeun_sad` | `characters/npc_daeun_sad.png` | 512x768 |
@@ -616,6 +625,7 @@ python3 tools/generate_mod_manifest.py --check
 | portrait | `daeun_smile` | `characters/npc_daeun_smile.png` | 512x768 |
 | portrait | `daeun_smile_y3` | `characters/npc_daeun_smile_y3.png` | 1024x1536 |
 | portrait | `daeun_smile_y5` | `characters/npc_daeun_smile_y5.png` | 1024x1536 |
+| portrait | `daeun_venue_relief` | `characters/npc_daeun_venue_relief.png` | 1024x1536 |
 | portrait | `daeun_wedding_night` | `characters/npc_daeun_wedding_night.png` | 512x768 |
 | portrait | `father_normal`, `father_proud` | `characters/npc_father.png` | 512x768 |
 | portrait | `father_home` | `characters/npc_father_home.png` | 512x768 |
@@ -644,6 +654,9 @@ python3 tools/generate_mod_manifest.py --check
 | portrait | `jiyeon_cold_y5` | `characters/npc_jiyeon_cold_y5.png` | 1024x1536 |
 | portrait | `jiyeon_fireworks` | `characters/npc_jiyeon_fireworks.png` | 512x768 |
 | portrait | `jiyeon_first_snow` | `characters/npc_jiyeon_first_snow.png` | 512x768 |
+| portrait | `jiyeon_home_boundary` | `characters/npc_jiyeon_home_boundary.png` | 1024x1536 |
+| portrait | `jiyeon_home_hesitate` | `characters/npc_jiyeon_home_hesitate.png` | 1024x1536 |
+| portrait | `jiyeon_home_window` | `characters/npc_jiyeon_home_window.png` | 1024x1536 |
 | portrait | `jiyeon_namsan` | `characters/npc_jiyeon_namsan.png` | 512x768 |
 | portrait | `jiyeon_narrow_door` | `characters/npc_jiyeon_narrow_door.png` | 512x768 |
 | portrait | `jiyeon_narrow_room` | `characters/npc_jiyeon_narrow_room.png` | 512x768 |

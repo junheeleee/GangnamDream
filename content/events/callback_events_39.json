@@ -89,7 +89,7 @@
     "id": "callback_daeun_gangnam_first_echo",
     "title": "거기 카페 약속",
     "background": "street",
-    "portrait": "daeun_smile",
+    "portrait": "daeun_office",
     "category": "story",
     "rarity": "uncommon",
     "weight": 1.0,
@@ -117,6 +117,7 @@
           "daeun_shared_first_work_cafe"
         ],
         "follow_up_event": "",
+        "result_background": "cafe",
         "result_text": "강남 카페. 다은이 창밖을 내다보면서 말했다.\n\"저 여기서 일하게 될 줄 몰랐어요.\"\n\n{name}은 거기 있는 사람들 사이에서 아직 자기는 바깥에 있다는 걸 알았다.\n그래도 여기서 커피를 마시는 건 처음이다."
       },
       {

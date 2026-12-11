@@ -535,7 +535,8 @@
     "id": "arc_daeun_03b_date",
     "title": "처음 나간 날",
     "background": "pojangmacha",
-    "portrait": "daeun_smile",
+    "portrait": "daeun_regular_offduty",
+    "portrait_cut": {"source_paragraph": 4, "portrait": "daeun_date_laugh"},
     "category": "story",
     "rarity": "story",
     "weight": 0,
@@ -567,6 +568,7 @@
         "flags": [
           "arc_daeun_03b_seen"
         ],
+        "result_portrait": "daeun_date_laugh",
         "result_text": "다은이 김치전 가장자리를 떼어 {name}의 앞접시에 놓았다. “아까부터 바삭한 데만 먹던데.” 이번엔 가운데를 집자 다은이 웃었다."
       },
       {
@@ -584,6 +586,7 @@
         "flags": [
           "arc_daeun_03b_seen"
         ],
+        "result_portrait": "daeun_regular_offduty",
         "result_text": "“여기 김치전 맛있는데.” 다은이 접시에 붙은 마지막 조각을 젓가락으로 떼었다. “다음에도 이거 먹어요.”"
       }
     ]
@@ -592,7 +595,7 @@
     "id": "arc_daeun_04b_future",
     "title": "당신과 강남",
     "background": "current_housing",
-    "portrait": "daeun_sad",
+    "portrait": "daeun_wedding_night",
     "category": "story",
     "rarity": "story",
     "weight": 0,
@@ -646,6 +649,7 @@
         ],
         "deferred_follow_up": "callback_daeun_deferred_silence",
         "deferred_delay": 12,
+        "result_portrait": "daeun_home_calculator",
         "result_text": "다은이 웃었다. 입꼬리는 올라갔는데 눈은 계산기 화면에 머물러 있었다.\n\n\"그래요. 참을게요.\"\n\n다은이 의자에서 일어나 겉옷을 챙기는 동안, {name}은 '지금은'이라는 말을 괜히 붙였다고 생각했다."
       },
       {

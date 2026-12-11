@@ -2232,7 +2232,12 @@ def validate_breakup_peak_contracts(events: dict[str, dict[str, Any]]) -> None:
             ),
             "final": "arc_jiyeon_verdict_decision",
             "background": "jiyeon_newlywed_home",
-            "portrait": "jiyeon_cold",
+            "portrait": "jiyeon_home_boundary",
+            "branch_portraits": {
+                "arc_jiyeon_verdict_voice": "jiyeon_home_hesitate",
+                "arc_jiyeon_verdict_fear": "jiyeon_home_window",
+            },
+            "buildup_cgs": {"arc_jiyeon_verdict_voice": "cg_romance_married_window"},
             "actor": "jiyeon",
             "texts": (
                 '"바뀔게요. 당신 세계에 맞출게요. 뭐든 할게요." (지연을 붙잡는다)',
@@ -2269,10 +2274,11 @@ def validate_breakup_peak_contracts(events: dict[str, dict[str, Any]]) -> None:
 
         for event_id in (root_id, *branches):
             event = events[event_id]
+            portrait = contract.get("branch_portraits", {}).get(event_id, contract["portrait"])
             if event.get("background") != contract["background"] \
-                    or event.get("portrait") != contract["portrait"]:
+                    or event.get("portrait") != portrait:
                 raise ValueError(f"{contract['label']} buildup visual changed at {event_id}")
-            if event.get("cg") or event.get("result_cg"):
+            if event.get("cg") != contract.get("buildup_cgs", {}).get(event_id) or event.get("result_cg"):
                 raise ValueError(f"{contract['label']} breakup CG appeared before commitment")
             for choice in event.get("choices") or []:
                 for forbidden in (

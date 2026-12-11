@@ -450,6 +450,57 @@
         {"id": "daeun", "gaze_target": "Minjun's eyes", "pose_support": "Her canonical short-haired adult face, pupils, shoulders, and two naturally clasped bouquet hands align toward Minjun without lens contact; richer flowers do not obscure her hands."}
       ]
     },
+    "cg_romance_family_table": {
+      "path": "assets/cg/romance/family_table.png",
+      "camera_role": "observational_two_shot",
+      "story_action": "At the Korean set-meal table the couple turn to hear the father speak.",
+      "actors": [
+        {
+          "id": "daeun",
+          "gaze_target": "The father seated outside the frame",
+          "pose_support": "She keeps her hands together above her own place setting."
+        },
+        {
+          "id": "minjun",
+          "gaze_target": "His father beside the table",
+          "pose_support": "His borrowed jacket bunches at his elbows as he clasps his hands."
+        }
+      ]
+    },
+    "cg_romance_married_dinner": {
+      "path": "assets/cg/romance/married_dinner.png",
+      "camera_role": "observational_two_shot",
+      "story_action": "At their home table Daeun and Minjun share the omelette she remembered.",
+      "actors": [
+        {
+          "id": "daeun",
+          "gaze_target": "Minjun across the dish",
+          "pose_support": "She looks up from her chopsticks and rests one hand beside his."
+        },
+        {
+          "id": "minjun",
+          "gaze_target": "Daeun at his side",
+          "pose_support": "He leans towards her across the front of the table."
+        }
+      ]
+    },
+    "cg_romance_married_window": {
+      "path": "assets/cg/romance/married_window.png",
+      "camera_role": "observational_two_shot",
+      "story_action": "On the sofa Jiyeon tries to separate her own words from her father’s.",
+      "actors": [
+        {
+          "id": "jiyeon",
+          "gaze_target": "The seam of their sofa",
+          "pose_support": "She drops her shoulders and traces the upholstery with her fingers."
+        },
+        {
+          "id": "minjun",
+          "gaze_target": "Her hand on the sofa seam",
+          "pose_support": "He sits alongside her with his hands together and waits."
+        }
+      ]
+    },
     "cg_romance_wedding_gap_jiyeon": {
       "path": "assets/cg/romance/wedding_gap_jiyeon_v1.png",
       "camera_role": "behind_father_negotiation_wide",

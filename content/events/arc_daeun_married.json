@@ -7,7 +7,7 @@
     "weight": 0,
     "hidden": true,
     "background": "current_housing",
-    "portrait": "daeun_smile",
+    "portrait": "daeun_wedding_night",
     "conditions": {
       "min_turn": 9999
     },
@@ -35,6 +35,7 @@
             "affinity": 12
           }
         },
+        "result_portrait": "daeun_home_glow",
         "result_text": "다은이 환하게 웃었다.\n\n그날 밤 {name}은 처음으로, 강남을 '내가 도착하는 곳'이 아니라 '우리가 사는 곳'으로 생각했다.\n휴대폰에는 다은이 보낸 매물 사진 세 장이 나란히 저장돼 있었다."
       },
       {
@@ -51,6 +52,7 @@
             "affinity": -4
           }
         },
+        "result_portrait": "daeun_home_hurt",
         "result_text": "다은이 잠깐 말이 없다가 화면을 닫았다.\n\"...그래요. 숫자가 먼저겠죠.\"\n\n{name}은 그 목소리의 온도가 반 도쯤 내려간 걸 느꼈지만, 매물 계산으로 이미 머리가 돌아가 있었다.\n방이 몇 개인지는 나중 문제였다."
       }
     ]
@@ -62,8 +64,10 @@
     "rarity": "story",
     "weight": 0,
     "hidden": true,
-    "background": "cafe",
-    "portrait": "daeun_normal",
+    "background": "hanjeongsik_restaurant_day",
+    "cg": "cg_romance_family_table",
+    "cg_reveal_paragraph": 4,
+    "portrait": "daeun_family",
     "conditions": {
       "min_turn": 9999
     },
@@ -378,7 +382,7 @@
     "weight": 0,
     "hidden": true,
     "background": "cafe",
-    "portrait": "daeun_normal",
+    "portrait": "daeun_proposal",
     "conditions": {
       "min_turn": 9999
     },
@@ -409,6 +413,7 @@
             "affinity": 12
           }
         },
+        "result_portrait": "daeun_venue_relief",
         "result_text": "다은이 안도한 얼굴로 웃었다.\n\"사실 나도 그 드레스 하루 입자고 몇백만원 쓰는 거, 아까웠어요.\"\n\n작은 예식장, 가족과 가까운 친구 몇. 스튜디오 대신 한강에서 셀프 촬영.\n초대 명단을 줄이는 일은 생각보다 어려웠다. 두 사람은 부르지 못한 이들에게 전화를 돌렸고, 몇몇 서운한 대답을 오래 들었다.\n\n식을 마치고 남은 것은 여유 자금과 가까운 얼굴들이었다. 대신 끝내 한 장에 담기지 못한 사람들도 있었다."
       },
       {
@@ -664,7 +669,7 @@
     "weight": 0,
     "hidden": true,
     "background": "current_housing",
-    "portrait": "daeun_smile",
+    "portrait": "daeun_wedding_night",
     "conditions": {
       "min_turn": 9999
     },
@@ -692,6 +697,7 @@
             "affinity": 12
           }
         },
+        "result_portrait": "daeun_home_glow",
         "result_text": "다은이 환하게 웃었다.\n\n그날 밤 {name}은 처음으로, 강남을 '내가 도착하는 곳'이 아니라 '우리가 사는 곳'으로 생각했다.\n휴대폰에는 다은이 보낸 매물 사진 세 장이 나란히 저장돼 있었다."
       },
       {
@@ -708,6 +714,7 @@
             "affinity": -4
           }
         },
+        "result_portrait": "daeun_home_hurt",
         "result_text": "다은이 잠깐 말이 없다가 화면을 닫았다.\n\"...그래요. 숫자가 먼저겠죠.\"\n\n{name}은 그 목소리의 온도가 반 도쯤 내려간 걸 느꼈지만, 매물 계산으로 이미 머리가 돌아가 있었다.\n방이 몇 개인지는 나중 문제였다."
       }
     ]

@@ -281,16 +281,16 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 | CG | `assets/cg/story/knee_help_v1.png` | `cg_story_knee_help` | 1280x800 | no | `795269bf289f` | REPAIRED-A | 붙잡은 팔꿈치와 57세 아버지가 민준을 올려다보는 결과만. |
 | Portrait | `assets/characters/main_character_cold_snap.png` | `player_cold_snap` | 512x768 | yes | `360c41abe06e` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |
 | Portrait | `assets/characters/main_character_corporate.png` | `player_corporate`, `player_suit` | 512x768 | yes | `6227f9bca2fd` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |
-| Portrait | `assets/characters/main_character_determined.png` | `player_determined`, `player_moral_black` | 512x768 | yes | `60bb8ad42d3d` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |
-| Portrait | `assets/characters/main_character_first_bill_decision.png` | `player_first_bill_decision` | 512x768 | yes | `3a0a0dc3ea0c` | PASS-B | 33세 y1 민준·검은 크루넥·수첩 방향 하향 시선·절제된 결정 연기, 무소품 투명 분리와 게임 크롭 확인. |
-| Portrait | `assets/characters/main_character_happy.png` | `player_happy`, `player_moral_white` | 512x768 | yes | `a27c702ee031` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |
+| Portrait | `assets/characters/main_character_determined.png` | `player_determined`, `player_moral_black` | 512x768 | yes | `d45056bb709c` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
+| Portrait | `assets/characters/main_character_first_bill_decision.png` | `player_first_bill_decision` | 512x768 | yes | `275695d04cbc` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
+| Portrait | `assets/characters/main_character_happy.png` | `player_happy`, `player_moral_white` | 512x768 | yes | `31ada22e9f7c` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
 | Portrait | `assets/characters/main_character_heatwave.png` | `player_heatwave` | 512x768 | yes | `a56eaa417459` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |
 | Portrait | `assets/characters/main_character_monsoon.png` | `player_monsoon` | 512x768 | yes | `d0eefc17bbce` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |
-| Portrait | `assets/characters/main_character_neutral_goshiwon.png` | `player_moral_gray`, `player_normal`, `player_offduty_neutral` | 512x768 | yes | `9080eb3a812d` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |
+| Portrait | `assets/characters/main_character_neutral_goshiwon.png` | `player_moral_gray`, `player_normal`, `player_offduty_neutral` | 512x768 | yes | `18cf528d8ff9` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
 | Portrait | `assets/characters/main_character_office.png` | `player_office` | 512x768 | yes | `8ed1dd5e17f2` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |
 | Portrait | `assets/characters/main_character_part_time.png` | `player_part_time` | 512x768 | yes | `75fe48972ea7` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |
-| Portrait | `assets/characters/main_character_shocked.png` | `player_shocked` | 512x768 | yes | `1253c6e5204e` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |
-| Portrait | `assets/characters/main_character_tired.png` | `player_hollow`, `player_sad`, `player_tired` | 512x768 | yes | `8882315c4a63` | PASS-B | 동일 민준·검은 크루넥·투명 분리 유지. 두 눈을 분명히 뜬 하향 시선, 병색·충혈 없는 피로, 척추는 세우고 어깨만 이완한 실루엣을 원본과 실제 화면에서 확인. |
+| Portrait | `assets/characters/main_character_shocked.png` | `player_shocked` | 512x768 | yes | `4c456b8ae0cf` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
+| Portrait | `assets/characters/main_character_tired.png` | `player_hollow`, `player_sad`, `player_tired` | 512x768 | yes | `5b3f5394800f` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
 | Portrait | `assets/characters/main_character_unemployed.png` | `player_romance_casual`, `player_unemployed` | 512x768 | yes | `cb6f640c2d92` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |
 | Portrait | `assets/characters/npc_boss.png` | `sangchul_normal` | 512x768 | yes | `33348d66a94c` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |
 | Portrait | `assets/characters/npc_cafe_broker_kim.png` | `cafe_broker_kim` | 512x768 | yes | `68ffd6b2068c` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |
@@ -304,9 +304,9 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 | Portrait | `assets/characters/npc_daeun_hometown_worried.png` | `daeun_hometown_worried` | 512x768 | yes | `635ba1882608` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |
 | Portrait | `assets/characters/npc_daeun_namsan.png` | `daeun_namsan` | 512x768 | yes | `bfac0b7f75b0` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |
 | Portrait | `assets/characters/npc_daeun_proposal.png` | `daeun_proposal` | 512x768 | yes | `b6a9563b240b` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |
-| Portrait | `assets/characters/npc_daeun_sad.png` | `daeun_sad` | 512x768 | yes | `fd17a68a8110` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |
+| Portrait | `assets/characters/npc_daeun_sad.png` | `daeun_sad` | 512x768 | yes | `156a2ecfa25f` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
 | Portrait | `assets/characters/npc_daeun_sea_v2.png` | `daeun_sea` | 512x768 | yes | `ca33b0f7a63b` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |
-| Portrait | `assets/characters/npc_daeun_smile.png` | `daeun_smile` | 512x768 | yes | `4b2a7a626482` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |
+| Portrait | `assets/characters/npc_daeun_smile.png` | `daeun_smile` | 512x768 | yes | `84c628e1a982` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
 | Portrait | `assets/characters/npc_daeun_wedding_night.png` | `daeun_wedding_night` | 512x768 | yes | `311a9a02444a` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |
 | Portrait | `assets/characters/npc_father.png` | `father_normal`, `father_proud` | 512x768 | yes | `a7c592cba2c8` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |
 | Portrait | `assets/characters/npc_father_past.png` | `father_past` | 512x768 | yes | `07f2ea3cd19e` | PASS-B | 2020년 57세 상태. 현재 63세 정본과 얼굴·작업복을 유지하고 흰머리·깊은 주름만 줄였으며, 채무 굴욕 장면의 하향 시선과 투명 가장자리를 원본 및 실제 화면에서 확인. |
@@ -332,10 +332,10 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 | Portrait | `assets/characters/npc_jiyeon_warm.png` | `jiyeon_warm` | 512x768 | yes | `9d09b4c52ccc` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |
 | Portrait | `assets/characters/npc_jiyeon_wedding_night.png` | `jiyeon_wedding_night` | 512x768 | yes | `befbef49d00a` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |
 | Portrait | `assets/characters/npc_mentor.png` | `jiyeon_normal` | 512x768 | yes | `d0b0fd4c0956` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |
-| Portrait | `assets/characters/jiyeon_offer_umbrella.png` | `jiyeon_offer_umbrella` | 768x1024 | yes | `7e4a9982d9c8` | PASS-B | 신촌 제안 실외 전용. 긴 웨이브·연한 재킷·검은 상의·금색 장신구와 우산 잡는 손. |
+| Portrait | `assets/characters/jiyeon_offer_umbrella.png` | `jiyeon_offer_umbrella` | 768x1024 | yes | `0d1a85aa1270` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
 | Portrait | `assets/characters/npc_minseo.png` | `minseo`, `minseo_normal` | 512x768 | yes | `3f402386bae0` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |
 | Portrait | `assets/characters/npc_mother.png` | `mother` | 512x768 | yes | `c84b6204b4b9` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |
-| Portrait | `assets/characters/npc_romantic_interest.png` | `daeun_normal` | 512x768 | yes | `f79d2c89dafb` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |
+| Portrait | `assets/characters/npc_romantic_interest.png` | `daeun_normal` | 512x768 | yes | `365240e125ae` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
 | Portrait | `assets/characters/npc_sangchul_serious.png` | `sangchul_serious` | 512x768 | yes | `6cd4c705e3c1` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |
 | Portrait | `assets/characters/npc_seongjun.png` | `seongjun` | 512x768 | yes | `2cab47234ec6` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |
 | Portrait | `assets/characters/npc_team_lead.png` | `boss` | 512x768 | yes | `2abc6ffd61c2` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |
@@ -348,12 +348,12 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 | Portrait | `assets/characters/main_character_part_time_y5.png` | `player_part_time_y5` | 1024x1536 | yes | `d0ee67bc3cfc` | PASS-B | 투명 분리·민준 정체성·최종 연차 생존복과 게임 크롭 확인. |
 | Portrait | `assets/characters/main_character_unemployed_y3.png` | `player_unemployed_y3` | 1024x1536 | yes | `9d9e6189a969` | PASS-B | 투명 분리·민준 정체성·중간 연차 피로/자세와 게임 크롭 확인. |
 | Portrait | `assets/characters/main_character_unemployed_y5.png` | `player_unemployed_y5` | 1024x1536 | yes | `148e2d8d2712` | PASS-B | 투명 분리·민준 정체성·최종 연차 피로/자세와 게임 크롭 확인. |
-| Portrait | `assets/characters/npc_daeun_normal_y3.png` | `daeun_normal_y3` | 1024x1536 | yes | `40b5a42168ca` | PASS-B | 다은 얼굴·단발·왼쪽 핀·중간 연차 자세와 투명 가장자리 확인. |
-| Portrait | `assets/characters/npc_daeun_normal_y5.png` | `daeun_normal_y5` | 1024x1536 | yes | `16d810da57ea` | PASS-B | 다은 얼굴·단발·왼쪽 핀·최종 연차 자세와 투명 가장자리 확인. |
-| Portrait | `assets/characters/npc_daeun_sad_y3.png` | `daeun_sad_y3` | 1024x1536 | yes | `0a3425fcc131` | PASS-B | 다은 정체성·억제된 슬픔·중간 연차 표정과 게임 크롭 확인. |
-| Portrait | `assets/characters/npc_daeun_sad_y5.png` | `daeun_sad_y5` | 1024x1536 | yes | `f084fcb64342` | PASS-B | 다은 정체성·억제된 슬픔·최종 연차 표정과 게임 크롭 확인. |
-| Portrait | `assets/characters/npc_daeun_smile_y3.png` | `daeun_smile_y3` | 1024x1536 | yes | `5b4189348834` | PASS-B | 다은 정체성·자연스러운 미소·중간 연차 표정과 게임 크롭 확인. |
-| Portrait | `assets/characters/npc_daeun_smile_y5.png` | `daeun_smile_y5` | 1024x1536 | yes | `6a3b2efdec45` | PASS-B | 다은 정체성·자연스러운 미소·최종 연차 표정과 게임 크롭 확인. |
+| Portrait | `assets/characters/npc_daeun_normal_y3.png` | `daeun_normal_y3` | 1024x1536 | yes | `01447b5d9e4d` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
+| Portrait | `assets/characters/npc_daeun_normal_y5.png` | `daeun_normal_y5` | 1024x1536 | yes | `4df00c45fc76` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
+| Portrait | `assets/characters/npc_daeun_sad_y3.png` | `daeun_sad_y3` | 1024x1536 | yes | `20b609e2512e` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
+| Portrait | `assets/characters/npc_daeun_sad_y5.png` | `daeun_sad_y5` | 1024x1536 | yes | `6247fae4df80` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
+| Portrait | `assets/characters/npc_daeun_smile_y3.png` | `daeun_smile_y3` | 1024x1536 | yes | `b598b0a296d2` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
+| Portrait | `assets/characters/npc_daeun_smile_y5.png` | `daeun_smile_y5` | 1024x1536 | yes | `64319e1198b4` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
 | Portrait | `assets/characters/npc_father_home_y3.png` | `father_home_y3` | 1024x1536 | yes | `88192f37088c` | PASS-B | 아버지 얼굴·세대감 있는 생활복·중간 연차 노화와 투명 가장자리 확인. |
 | Portrait | `assets/characters/npc_father_home_y5.png` | `father_home_y5` | 1024x1536 | yes | `5c1d65242400` | PASS-B | 아버지 얼굴·세대감 있는 생활복·최종 연차 노화와 투명 가장자리 확인. |
 | Portrait | `assets/characters/npc_hyunsu_normal_y3.png` | `hyunsu_normal_y3` | 1024x1536 | yes | `26afe50c8c60` | PASS-B | 현수 둥근 안경·통통한 체형·올리브/버건디 실루엣과 중간 연차 확인. |
@@ -557,4 +557,19 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 | Background | `assets/backgrounds/scalping_room_day.png` | `scalping_room` | 1536x960 | no | `2522d93029e1` | PASS-B | 12-10 장소 원화 대조. 인물 없는 공간·출입 동선·빛의 방향 확인. |
 | Background | `assets/backgrounds/showhome_reception.png` | `showhome_reception` | 1536x960 | no | `25b69fc15d92` | PASS-B | 12-10 장소 원화 대조. 인물 없는 공간·출입 동선·빛의 방향 확인. |
 
-Inventory: 92 CG / 94 portraits / 161 backgrounds / 347 total.
+| CG | `assets/cg/romance/family_table.png` | `cg_romance_family_table` | 1280x800 | no | `bc100cb3e411` | REPAIRED-A | 한정식집에서 다은·민준의 옷과 두 사람 몫의 수저·물잔·시선을 확인. |
+| CG | `assets/cg/romance/married_dinner.png` | `cg_romance_married_dinner` | 1280x800 | no | `c9a48ac03768` | PASS-A | 다은의 니트 옷과 민준의 셔츠, 식탁 위 계란말이와 손의 원근을 확인. |
+| CG | `assets/cg/romance/married_window.png` | `cg_romance_married_window` | 1280x800 | no | `e433e77b5c98` | PASS-A | 신혼집 소파의 솔기, 지연이 거둔 눈과 민준의 자세를 확인. |
+| Portrait | `assets/characters/npc_daeun_date_laugh.png` | `daeun_date_laugh` | 1024x1536 | yes | `9f2726e2aecc` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
+| Portrait | `assets/characters/npc_daeun_family.png` | `daeun_family` | 1024x1536 | yes | `44613c1afadb` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
+| Portrait | `assets/characters/npc_daeun_home_glow.png` | `daeun_home_glow` | 1024x1536 | yes | `cf4767cc3e25` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
+| Portrait | `assets/characters/npc_daeun_home_hurt.png` | `daeun_home_hurt` | 1024x1536 | yes | `f5193e272e74` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
+| Portrait | `assets/characters/npc_daeun_office.png` | `daeun_office` | 1024x1536 | yes | `901193bd9ad4` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
+| Portrait | `assets/characters/npc_jiyeon_home_boundary.png` | `jiyeon_home_boundary` | 1024x1536 | yes | `6c3ee5de421f` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
+| Portrait | `assets/characters/npc_jiyeon_home_hesitate.png` | `jiyeon_home_hesitate` | 1024x1536 | yes | `28ebdbaa7a40` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
+| Portrait | `assets/characters/npc_jiyeon_home_window.png` | `jiyeon_home_window` | 1024x1536 | yes | `55816eb80386` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
+
+| Portrait | `assets/characters/npc_daeun_home_calculator.png` | `daeun_home_calculator` | 1024x1536 | yes | `c67d1eadb701` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
+| Portrait | `assets/characters/npc_daeun_venue_relief.png` | `daeun_venue_relief` | 1024x1536 | yes | `25e3722acb84` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
+
+Inventory: 95 CG / 104 portraits / 161 backgrounds / 360 total.

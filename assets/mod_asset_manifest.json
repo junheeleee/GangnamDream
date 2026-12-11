@@ -1721,6 +1721,14 @@
     {
       "kind": "cg",
       "ids": [
+        "cg_romance_family_table"
+      ],
+      "relative_path": "cg/romance/family_table.png",
+      "resolution": "1280x800"
+    },
+    {
+      "kind": "cg",
+      "ids": [
         "cg_romance_fireworks_daeun"
       ],
       "relative_path": "cg/romance/fireworks_daeun.png",
@@ -1772,6 +1780,22 @@
         "cg_romance_hometown_night_bus_daeun"
       ],
       "relative_path": "cg/romance/hometown_night_bus_daeun_v1.png",
+      "resolution": "1280x800"
+    },
+    {
+      "kind": "cg",
+      "ids": [
+        "cg_romance_married_dinner"
+      ],
+      "relative_path": "cg/romance/married_dinner.png",
+      "resolution": "1280x800"
+    },
+    {
+      "kind": "cg",
+      "ids": [
+        "cg_romance_married_window"
+      ],
+      "relative_path": "cg/romance/married_window.png",
       "resolution": "1280x800"
     },
     {
@@ -2282,6 +2306,22 @@
     {
       "kind": "portrait",
       "ids": [
+        "daeun_date_laugh"
+      ],
+      "relative_path": "characters/npc_daeun_date_laugh.png",
+      "resolution": "1024x1536"
+    },
+    {
+      "kind": "portrait",
+      "ids": [
+        "daeun_family"
+      ],
+      "relative_path": "characters/npc_daeun_family.png",
+      "resolution": "1024x1536"
+    },
+    {
+      "kind": "portrait",
+      "ids": [
         "daeun_fireworks"
       ],
       "relative_path": "characters/npc_daeun_fireworks.png",
@@ -2294,6 +2334,30 @@
       ],
       "relative_path": "characters/npc_daeun_first_snow.png",
       "resolution": "512x768"
+    },
+    {
+      "kind": "portrait",
+      "ids": [
+        "daeun_home_calculator"
+      ],
+      "relative_path": "characters/npc_daeun_home_calculator.png",
+      "resolution": "1024x1536"
+    },
+    {
+      "kind": "portrait",
+      "ids": [
+        "daeun_home_glow"
+      ],
+      "relative_path": "characters/npc_daeun_home_glow.png",
+      "resolution": "1024x1536"
+    },
+    {
+      "kind": "portrait",
+      "ids": [
+        "daeun_home_hurt"
+      ],
+      "relative_path": "characters/npc_daeun_home_hurt.png",
+      "resolution": "1024x1536"
     },
     {
       "kind": "portrait",
@@ -2333,6 +2397,14 @@
         "daeun_normal_y5"
       ],
       "relative_path": "characters/npc_daeun_normal_y5.png",
+      "resolution": "1024x1536"
+    },
+    {
+      "kind": "portrait",
+      "ids": [
+        "daeun_office"
+      ],
+      "relative_path": "characters/npc_daeun_office.png",
       "resolution": "1024x1536"
     },
     {
@@ -2405,6 +2477,14 @@
         "daeun_smile_y5"
       ],
       "relative_path": "characters/npc_daeun_smile_y5.png",
+      "resolution": "1024x1536"
+    },
+    {
+      "kind": "portrait",
+      "ids": [
+        "daeun_venue_relief"
+      ],
+      "relative_path": "characters/npc_daeun_venue_relief.png",
       "resolution": "1024x1536"
     },
     {
@@ -2633,6 +2713,30 @@
       ],
       "relative_path": "characters/npc_jiyeon_first_snow.png",
       "resolution": "512x768"
+    },
+    {
+      "kind": "portrait",
+      "ids": [
+        "jiyeon_home_boundary"
+      ],
+      "relative_path": "characters/npc_jiyeon_home_boundary.png",
+      "resolution": "1024x1536"
+    },
+    {
+      "kind": "portrait",
+      "ids": [
+        "jiyeon_home_hesitate"
+      ],
+      "relative_path": "characters/npc_jiyeon_home_hesitate.png",
+      "resolution": "1024x1536"
+    },
+    {
+      "kind": "portrait",
+      "ids": [
+        "jiyeon_home_window"
+      ],
+      "relative_path": "characters/npc_jiyeon_home_window.png",
+      "resolution": "1024x1536"
     },
     {
       "kind": "portrait",

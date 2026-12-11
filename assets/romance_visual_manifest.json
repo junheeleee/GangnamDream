@@ -243,8 +243,12 @@
       "choice_index": 1,
       "cg_placement": "choice_result",
       "cg": "cg_romance_breakup_jiyeon",
-      "heroine_portrait": "jiyeon_cold",
-      "heroine_outfit": "Ivory tailored blazer over a black blouse and black trousers with geometric earrings, structured black handbag, and canonical waist-length waves.",
+      "heroine_portrait": "jiyeon_home_boundary",
+      "chain_portraits": {
+        "arc_jiyeon_verdict_voice": "jiyeon_home_hesitate",
+        "arc_jiyeon_verdict_fear": "jiyeon_home_window"
+      },
+      "heroine_outfit": "Dark wrap blouse at the sofa. She has put on her ivory jacket and picked up her handbag by the time she crosses the threshold.",
       "season_scope": "indoor_all_season",
       "player_visibility": "visible_right",
       "eye_line": "Jiyeon looks into the cool apartment corridor and crosses the threshold without turning to the lens; Minjun remains seated behind her and watches without reaching."

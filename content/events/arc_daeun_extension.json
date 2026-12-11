@@ -3,7 +3,7 @@
     "id": "arc_daeun_year3_together",
     "title": "곁에 있는 사람",
     "background": "current_housing",
-    "portrait": "daeun_smile",
+    "portrait": "daeun_regular_offduty",
     "category": "story",
     "rarity": "story",
     "weight": 0,
@@ -137,8 +137,7 @@
   {
     "id": "arc_daeun_year4_together",
     "title": "강남에서 일하게 됐어요",
-    "background": "street",
-    "portrait": "daeun_smile",
+    "background": "subway",
     "category": "story",
     "rarity": "story",
     "weight": 0,
@@ -201,7 +200,10 @@
     "id": "arc_daeun_year5_ending",
     "title": "30억 전날 밤",
     "background": "apartment",
-    "portrait": "daeun_smile",
+    "portrait": "daeun_regular_offduty",
+    "cg_if_known": {
+      "daeun_anniversary_outfit": "cg_romance_married_dinner"
+    },
     "category": "story",
     "rarity": "story",
     "weight": 0,

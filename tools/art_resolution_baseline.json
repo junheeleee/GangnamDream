@@ -37,18 +37,18 @@
     "heavy": 3.0,
     "severe": null
   },
-  "inventory_count": 348,
+  "inventory_count": 361,
   "counts": {
     "1080p": {
       "CG": {
         "native": 0,
-        "light": 92,
+        "light": 95,
         "medium": 0,
         "heavy": 0,
         "severe": 0
       },
       "Portrait": {
-        "native": 94,
+        "native": 104,
         "light": 0,
         "medium": 0,
         "heavy": 0,
@@ -67,11 +67,11 @@
         "native": 0,
         "light": 0,
         "medium": 0,
-        "heavy": 92,
+        "heavy": 95,
         "severe": 0
       },
       "Portrait": {
-        "native": 33,
+        "native": 43,
         "light": 2,
         "medium": 59,
         "heavy": 0,
@@ -3702,6 +3702,23 @@
         "4k": "heavy"
       }
     },
+    "assets/cg/romance/family_table.png": {
+      "kind": "CG",
+      "ids": [
+        "cg_romance_family_table"
+      ],
+      "width": 1280,
+      "height": 800,
+      "alpha": false,
+      "scale": {
+        "1080p": 1.5,
+        "4k": 3.0
+      },
+      "band": {
+        "1080p": "light",
+        "4k": "heavy"
+      }
+    },
     "assets/cg/romance/fireworks_daeun.png": {
       "kind": "CG",
       "ids": [
@@ -3808,6 +3825,40 @@
       "kind": "CG",
       "ids": [
         "cg_romance_hometown_night_bus_daeun"
+      ],
+      "width": 1280,
+      "height": 800,
+      "alpha": false,
+      "scale": {
+        "1080p": 1.5,
+        "4k": 3.0
+      },
+      "band": {
+        "1080p": "light",
+        "4k": "heavy"
+      }
+    },
+    "assets/cg/romance/married_dinner.png": {
+      "kind": "CG",
+      "ids": [
+        "cg_romance_married_dinner"
+      ],
+      "width": 1280,
+      "height": 800,
+      "alpha": false,
+      "scale": {
+        "1080p": 1.5,
+        "4k": 3.0
+      },
+      "band": {
+        "1080p": "light",
+        "4k": "heavy"
+      }
+    },
+    "assets/cg/romance/married_window.png": {
+      "kind": "CG",
+      "ids": [
+        "cg_romance_married_window"
       ],
       "width": 1280,
       "height": 800,
@@ -4884,6 +4935,40 @@
         "4k": "medium"
       }
     },
+    "assets/characters/npc_daeun_date_laugh.png": {
+      "kind": "Portrait",
+      "ids": [
+        "daeun_date_laugh"
+      ],
+      "width": 1024,
+      "height": 1536,
+      "alpha": true,
+      "scale": {
+        "1080p": 0.5,
+        "4k": 1.0
+      },
+      "band": {
+        "1080p": "native",
+        "4k": "native"
+      }
+    },
+    "assets/characters/npc_daeun_family.png": {
+      "kind": "Portrait",
+      "ids": [
+        "daeun_family"
+      ],
+      "width": 1024,
+      "height": 1536,
+      "alpha": true,
+      "scale": {
+        "1080p": 0.5,
+        "4k": 1.0
+      },
+      "band": {
+        "1080p": "native",
+        "4k": "native"
+      }
+    },
     "assets/characters/npc_daeun_fireworks.png": {
       "kind": "Portrait",
       "ids": [
@@ -4916,6 +5001,57 @@
       "band": {
         "1080p": "native",
         "4k": "medium"
+      }
+    },
+    "assets/characters/npc_daeun_home_calculator.png": {
+      "kind": "Portrait",
+      "ids": [
+        "daeun_home_calculator"
+      ],
+      "width": 1024,
+      "height": 1536,
+      "alpha": true,
+      "scale": {
+        "1080p": 0.5,
+        "4k": 1.0
+      },
+      "band": {
+        "1080p": "native",
+        "4k": "native"
+      }
+    },
+    "assets/characters/npc_daeun_home_glow.png": {
+      "kind": "Portrait",
+      "ids": [
+        "daeun_home_glow"
+      ],
+      "width": 1024,
+      "height": 1536,
+      "alpha": true,
+      "scale": {
+        "1080p": 0.5,
+        "4k": 1.0
+      },
+      "band": {
+        "1080p": "native",
+        "4k": "native"
+      }
+    },
+    "assets/characters/npc_daeun_home_hurt.png": {
+      "kind": "Portrait",
+      "ids": [
+        "daeun_home_hurt"
+      ],
+      "width": 1024,
+      "height": 1536,
+      "alpha": true,
+      "scale": {
+        "1080p": 0.5,
+        "4k": 1.0
+      },
+      "band": {
+        "1080p": "native",
+        "4k": "native"
       }
     },
     "assets/characters/npc_daeun_hometown_warm.png": {
@@ -4990,6 +5126,23 @@
       "kind": "Portrait",
       "ids": [
         "daeun_normal_y5"
+      ],
+      "width": 1024,
+      "height": 1536,
+      "alpha": true,
+      "scale": {
+        "1080p": 0.5,
+        "4k": 1.0
+      },
+      "band": {
+        "1080p": "native",
+        "4k": "native"
+      }
+    },
+    "assets/characters/npc_daeun_office.png": {
+      "kind": "Portrait",
+      "ids": [
+        "daeun_office"
       ],
       "width": 1024,
       "height": 1536,
@@ -5143,6 +5296,23 @@
       "kind": "Portrait",
       "ids": [
         "daeun_smile_y5"
+      ],
+      "width": 1024,
+      "height": 1536,
+      "alpha": true,
+      "scale": {
+        "1080p": 0.5,
+        "4k": 1.0
+      },
+      "band": {
+        "1080p": "native",
+        "4k": "native"
+      }
+    },
+    "assets/characters/npc_daeun_venue_relief.png": {
+      "kind": "Portrait",
+      "ids": [
+        "daeun_venue_relief"
       ],
       "width": 1024,
       "height": 1536,
@@ -5633,6 +5803,57 @@
       "band": {
         "1080p": "native",
         "4k": "medium"
+      }
+    },
+    "assets/characters/npc_jiyeon_home_boundary.png": {
+      "kind": "Portrait",
+      "ids": [
+        "jiyeon_home_boundary"
+      ],
+      "width": 1024,
+      "height": 1536,
+      "alpha": true,
+      "scale": {
+        "1080p": 0.5,
+        "4k": 1.0
+      },
+      "band": {
+        "1080p": "native",
+        "4k": "native"
+      }
+    },
+    "assets/characters/npc_jiyeon_home_hesitate.png": {
+      "kind": "Portrait",
+      "ids": [
+        "jiyeon_home_hesitate"
+      ],
+      "width": 1024,
+      "height": 1536,
+      "alpha": true,
+      "scale": {
+        "1080p": 0.5,
+        "4k": 1.0
+      },
+      "band": {
+        "1080p": "native",
+        "4k": "native"
+      }
+    },
+    "assets/characters/npc_jiyeon_home_window.png": {
+      "kind": "Portrait",
+      "ids": [
+        "jiyeon_home_window"
+      ],
+      "width": 1024,
+      "height": 1536,
+      "alpha": true,
+      "scale": {
+        "1080p": 0.5,
+        "4k": 1.0
+      },
+      "band": {
+        "1080p": "native",
+        "4k": "native"
       }
     },
     "assets/characters/npc_jiyeon_namsan.png": {

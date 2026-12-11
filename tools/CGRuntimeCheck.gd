@@ -777,13 +777,15 @@ func _check_romance_visual_manifest() -> void:
 					_failures.append("%s portrait drifted from its romance prelude" % branch_event_id)
 				if str(branch_event.get("background", "")) != str(prelude_event.get("background", "")):
 					_failures.append("%s background drifted from its romance prelude" % branch_event_id)
+		var chain_portraits: Dictionary = row.get("chain_portraits", {})
 		for raw_chain_id in row.get("chain_event_ids", []):
 			var chain_event_id := str(raw_chain_id)
 			var chain_event: Dictionary = DataRegistry.find_event(chain_event_id)
 			if chain_event.is_empty():
 				_failures.append("romance visual manifest chain event is missing: %s" % chain_event_id)
 				continue
-			if str(chain_event.get("portrait", "")) != str(event.get("portrait", "")):
+			var expected_portrait := str(chain_portraits.get(chain_event_id, portrait_id))
+			if str(chain_event.get("portrait", "")) != expected_portrait:
 				_failures.append("%s portrait drifted inside its peak chain" % chain_event_id)
 			if str(chain_event.get("background", "")) != str(event.get("background", "")):
 				_failures.append("%s background drifted inside its peak chain" % chain_event_id)
@@ -794,8 +796,8 @@ func _check_romance_portrait(portrait_id: String, owner: String) -> void:
 		_failures.append("%s references missing romance portrait %s" % [owner, portrait_id])
 		return
 	var texture := load(path) as Texture2D
-	if texture == null or texture.get_width() != 512 or texture.get_height() != 768:
-		_failures.append("%s romance portrait must be exactly 512x768: %s" % [owner, path])
+	if texture == null or Vector2i(texture.get_size()) not in [Vector2i(512, 768), Vector2i(1024, 1536)]:
+		_failures.append("%s romance portrait must be 512x768 or 1024x1536: %s" % [owner, path])
 		return
 	var image: Image = Image.load_from_file(ProjectSettings.globalize_path(path))
 	if image == null or image.is_empty():

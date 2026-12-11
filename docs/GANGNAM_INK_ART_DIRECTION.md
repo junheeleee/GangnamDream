@@ -156,6 +156,12 @@ For White-route variants add:
 - `assets/shaders/background_grade.gdshader` owns the bounded background-only focus blur; portraits keep `blur_px = 0`.
 - `scenes/MainGame.gd` drives those parameters from `GameState.moral_tint_norm()` so the same background changes with the player.
 
+## Scale and perspective
+
+For every portrait, CG, background and interaction insert, compare the drawing with its established character or location reference at the same crop. On a portrait, align the eyes and compare the crown, chin, shoulder points and waist. Check the whole silhouette once more in the game frame. A closer camera can crop the torso, but must preserve the underlying anatomy. Resize uniformly. Review Minjun and supporting characters by the same method. For a new expression, compare against the same person at the same age and in the same clothes. Check the top of the hair, outer sleeves and any held prop against the transparent canvas edges before import. Use the portrait sheets from `tools/art_ai_audit.py --contact-sheets DIR` to find framing jumps, then inspect the actual StoryMode frame.
+
+For objects that someone handles, draw the supporting palm, the grip and the contact surface at the same perspective as the object. Check a phone against the fingers that wrap around it, and a noodle cup against the hand at its rim. For buildings, use a doorway and a person on the same ground plane to check floor height, windows and street furniture. Compare adjoining cuts for a change of scale when the object or person has not moved. Keep a paired reference and rendered frame for suspect assets.
+
 ## QA Checklist
 
 - Does the space physically work: road/sidewalk/curb direction, bus stop bench/glass/boarding side, doors, windows, tables, cards, chips, and UI-safe center alignment?

@@ -143,7 +143,7 @@
     "weight": 0,
     "hidden": true,
     "background": "jiyeon_newlywed_home",
-    "portrait": "jiyeon_cold",
+    "portrait": "jiyeon_home_boundary",
     "conditions": {
       "min_turn": 9999
     },
@@ -161,11 +161,13 @@
       {
         "text": "\"그 '멈췄다'는 말, 네 말이야? 아버지 말이야?\"",
         "follow_up_event": "arc_jiyeon_verdict_voice",
+        "result_portrait": "jiyeon_home_hesitate",
         "result_text": "지연의 입술이 열렸다가 닫혔다. 단정하던 문장에 처음으로 틈이 생겼다."
       },
       {
         "text": "\"지금 네가 제일 무서운 게 뭔데?\"",
         "follow_up_event": "arc_jiyeon_verdict_fear",
+        "result_portrait": "jiyeon_home_window",
         "result_text": "지연은 대답하지 않고 창밖을 봤다. 화려한 불빛 사이로, 말하지 않던 두려움이 천천히 얼굴을 드러냈다."
       }
     ],
@@ -187,7 +189,9 @@
     "weight": 0,
     "hidden": true,
     "background": "jiyeon_newlywed_home",
-    "portrait": "jiyeon_cold",
+    "cg": "cg_romance_married_window",
+    "cg_reveal_paragraph": 1,
+    "portrait": "jiyeon_home_hesitate",
     "conditions": {
       "min_turn": 9999
     },
@@ -221,7 +225,7 @@
     "weight": 0,
     "hidden": true,
     "background": "jiyeon_newlywed_home",
-    "portrait": "jiyeon_cold",
+    "portrait": "jiyeon_home_window",
     "conditions": {
       "min_turn": 9999
     },
@@ -256,7 +260,7 @@
     "weight": 0,
     "hidden": true,
     "background": "jiyeon_newlywed_home",
-    "portrait": "jiyeon_cold",
+    "portrait": "jiyeon_home_boundary",
     "conditions": {
       "min_turn": 9999
     },

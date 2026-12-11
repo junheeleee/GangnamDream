@@ -4409,7 +4409,7 @@
         "participants": ["player", "daeun"],
         "portrait_role": "present",
         "expected_background": "current_housing",
-        "expected_portrait": "daeun_sad",
+        "expected_portrait": "daeun_wedding_night",
         "expected_ambience": "current_housing"
       }
     },
@@ -4431,7 +4431,7 @@
         "participants": ["player", "daeun"],
         "portrait_role": "present",
         "expected_background": "current_housing",
-        "expected_portrait": "daeun_smile",
+        "expected_portrait": "daeun_wedding_night",
         "expected_ambience": "current_housing"
       }
     },
@@ -4442,7 +4442,7 @@
         "participants": ["player", "daeun"],
         "portrait_role": "present",
         "expected_background": "current_housing",
-        "expected_portrait": "daeun_smile",
+        "expected_portrait": "daeun_wedding_night",
         "expected_ambience": "current_housing"
       }
     },
