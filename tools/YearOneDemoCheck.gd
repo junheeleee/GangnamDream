@@ -461,6 +461,27 @@ func _drive_main(main: Node) -> bool:
 		if check_first_half and (not checked_greeting or not checked_shift_receipt):
 			_fail("the first-year reunion never presented its greeting")
 			return false
+		await get_tree().process_frame
+		var handoff := menu.find_child("YearTwoHandoff", true, false) as Button
+		if not is_instance_valid(handoff) or menu.get_viewport().gui_get_focus_owner() != handoff:
+			_fail("completed title did not focus the year-two handoff")
+			return false
+		if FLAVOR.full_game_store_url().is_empty():
+			await _send_key(KEY_ENTER)
+			for frame_after_splash in 60:
+				await get_tree().process_frame
+			if device == "pad":
+				await _press_pad(JOY_BUTTON_A)
+			else:
+				await _activate_button(handoff)
+			var found_instructions := false
+			for label in menu.find_children("*", "Label", true, false):
+				if label.is_visible_in_tree() and label.text == preload("res://systems/YearOneFilm.gd").line("transfer_steps"):
+					found_instructions = true
+			if not found_instructions:
+				_fail("missing save handoff instructions")
+				return false
+		print("YEAR_ONE_HANDOFF_OK locale=", LocaleManager.language)
 		print("YEAR_ONE_DEMO_CHECK_OK locale=%s confirm=%s settled=48 opening49=0 resumed=1 pages=%s" % [LocaleManager.language, device, JSON.stringify(pages_read)])
 		await _graceful_shutdown(0)
 		return true

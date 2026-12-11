@@ -2533,6 +2533,7 @@ func apply_choice(event, authored_choice) -> bool:
 		else:
 			choice.effects.money = -YEAR_FOUR.stake(authored_choice)
 	var cash_before_choice: float = money
+	var deposit_before_choice := housing_deposit(housing)
 	var id := str(event.get("id", ""))
 	var payment := {}
 	if id in [YEAR_FIVE.WEDDING, YEAR_FIVE.OFFER, YEAR_FIVE.FILE, YEAR_FIVE.APPLY]:
@@ -2736,6 +2737,8 @@ func apply_choice(event, authored_choice) -> bool:
 	if choice.get("cash_purpose") == "family_medical" and cash_paid < 0.0:
 		event_entry["family_medical_cash"] = cash_paid
 	# Keep actual settled cash; a conditional fill or refused loan cannot be inferred from authored effects.
+	if housing_deposit(housing) != deposit_before_choice:
+		event_entry["lease_cash"] = deposit_before_choice - housing_deposit(housing)
 	var choice_cash: float = money - cash_before_choice - float(event_entry.get("side_payment", 0)) - float(event_entry.get("family_medical_cash", 0))
 	if choice_cash != 0 and _full_story_run():
 		event_entry["choice_cash"] = choice_cash

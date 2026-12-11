@@ -24162,6 +24162,8 @@ func _month_cash_causes(snap: Dictionary) -> Dictionary:
 		var movement := float(entry.get("choice_cash", 0))
 		if week < start_week or week > int(snap["closing_turn"]):
 			continue
+		if snap.has("deposit_change"):
+			movement -= float(entry.get("lease_cash", 0))
 		var story_trades: Dictionary = entry.get("trade_legs", {})
 		for leg in story_trades:
 			if labels.has(leg):
