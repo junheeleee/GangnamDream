@@ -74,7 +74,7 @@
 | 7 | [~] | ORDER-834 · 투자·도박 갈래 챕터 연결 | [834](queue_active/ORDER-834.md) | W22 수업·W52 책 경로 확인 · 연차 선택 공백 |
 | 8 | [~] | ORDER-835 · 경제 순환 | [835](queue_active/ORDER-835.md) | 창업 80/1000 · 투자 상한·체험판 실플레이 |
 | 9 | [~] | ORDER-836 · 몸·마음 독자 | [836](queue_active/ORDER-836.md) | W240 직장 소진·은퇴 실런 · E1·감상 |
-| 10 | [~] | ORDER-838 · 엔딩 도달·재플레이 | [838](queue_active/ORDER-838.md) | D1 18판 6결말 · D3 2회차 guardian · 분포 재측정 |
+| 10 | [~] | ORDER-838 · 엔딩 도달·재플레이 | [838](queue_active/ORDER-838.md) | D1 18판 7결말 · D3 2회차 guardian |
 | 11 | [~] | ORDER-839 · 투자 매매 | [839](queue_active/ORDER-839.md) | 투자 4쌍·첫 수업 변경 전후 2쌍 완주 · Deck·플레이어 검수 |
 | 12 | [~] | ORDER-840 · 도박 | [840](queue_active/ORDER-840.md) | 4성향 12판·블랙잭 재생 · 추격 난이도·사람 플레이 |
 | 13 | [~] | ORDER-841 · 연애 | [841](queue_active/ORDER-841.md) | 급여·과천·39주 약속·연말 기억 · M5 사람 플레이 |
