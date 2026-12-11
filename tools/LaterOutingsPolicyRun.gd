@@ -13,6 +13,9 @@ func _policy_index(current: Dictionary, visible: Array[int]) -> int:
 			"arc_daeun_01_meet": 1, "arc_daeun_03_fork": 1, "arc_jiyeon_01_crash": 0,
 			"arc_jiyeon_03_offer": 0, "arc_invest_guidance": 1, "arc_jaehyuk_03_pitch": 2,
 			"arc_y2_hospital_door": 0, "arc_y4_three_promises_deal_only": 1,
+			"arc_jiyeon_02_store": 0, "arc_jiyeon_year4_seoul": 1, "arc_jaehyuk_04b_counter": 0,
+			"arc_jaehyuk_mirror_decision": 0, "callback_used_sangchul_after_echo": 1,
+			"arc_36_unexpected_hand_father_deal": 0, "arc_y4_borrowed_name_document_gap": 2,
 			"arc_sangchul_02_coffee": 1, "arc_sangchul_01_meet": 1, "arc_minseo_01_meet": 1}
 		if everyday.has(id) and int(everyday[id]) in visible:
 			return int(everyday[id])
