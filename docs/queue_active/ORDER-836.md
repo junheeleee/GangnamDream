@@ -150,3 +150,5 @@
 [18판 기준선](../queue_archive/ORDER-835-POLICY-EVIDENCE-20261201.md). 번아웃 2판에 경고가 있었다.
 
 [~] 한빛·야간직·소모 11판. 직장 번아웃 자연 결말 미관측: [결말 대조](../queue_archive/ORDER-836-WORK-STRAIN.md).
+
+[12월 11일 · 직장 소진 실경로](../queue_archive/ORDER-844-DEC11-FINAL.md).
