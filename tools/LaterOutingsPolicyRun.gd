@@ -8,6 +8,14 @@ func _policy_index(current: Dictionary, visible: Array[int]) -> int:
 	var picks := {"arc_jiyeon_03_offer": 1, "arc_y2_sangchul_source_review": 0,
 		"arc_y2_sangchul_chosen_door": 0, "arc_jaehyuk_03_pitch": 2,
 		"arc_y3_jiyeon_departure": 0, "arc_y4_body_witness": 0}
+	if OS.get_environment("LATER_OUTINGS_EVERYDAY") == "1":
+		var everyday := {"racetrack_mentor_meet": 1, "holdem_first_visit": 1, "casino_comp_offer": 0,
+			"arc_daeun_01_meet": 1, "arc_daeun_03_fork": 1, "arc_jiyeon_01_crash": 0,
+			"arc_jiyeon_03_offer": 0, "arc_invest_guidance": 1, "arc_jaehyuk_03_pitch": 2,
+			"arc_y2_hospital_door": 0, "arc_y4_three_promises_deal_only": 1,
+			"arc_sangchul_01_meet": 1, "arc_minseo_01_meet": 1}
+		if everyday.has(id) and int(everyday[id]) in visible:
+			return int(everyday[id])
 	if id in LATER.REVIEW:
 		picks[id] = 2
 	if picks.has(id) and int(picks[id]) in visible:
