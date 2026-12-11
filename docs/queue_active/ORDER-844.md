@@ -155,3 +155,5 @@
 ## Codex 의견 (2026-12-11) · 첫해 262판 공개 검토
 
 [x] 본편 승계·장부·전화·반복·산책. [네 경로와 5언어 결과](../queue_archive/ORDER-844-DEC10-PLAYTEST.md#codex-의견-2026-12-11--첫해-262판-공개-검토).
+
+[공개 후보·창업 경로](../queue_archive/ORDER-844-DEC11-FINAL.md).
