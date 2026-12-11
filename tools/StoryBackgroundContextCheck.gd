@@ -571,7 +571,7 @@ const EXACT_PATHS := {
 	M14_COUNTER: "res://assets/backgrounds/bank_loan_counter_day.png",
 	M14_EXIT: "res://assets/backgrounds/bank_loan_exit_day.png",
 	"cafe": "res://assets/backgrounds/cafe_seoul.png",
-	"meeting": "res://assets/backgrounds/investment_meeting.png",
+	"meeting": "res://assets/backgrounds/meeting_day.png",
 	W117_POLICE: "res://assets/backgrounds/police_evidence_reception.png",
 	"gangnam_apartment": "res://assets/backgrounds/gangnam_apartment.png",
 	"apartment": "res://assets/backgrounds/oneroom_apartment.png",
@@ -18013,6 +18013,7 @@ func _play_w117_counter(choice: int) -> bool:
 	# the meeting (cold initializes the intro on the locationless P0).
 	if not await _w117_restore(ending, language, "meeting" if choice == 2 else "", choice, before, true):
 		return false
+	await _finish_page()
 	_story.set_meta("_screenshot_qa_static_surface", true)
 	_story.call("_on_advance")
 	await _wait_stable()
