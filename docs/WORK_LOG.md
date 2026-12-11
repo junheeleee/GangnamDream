@@ -2,7 +2,7 @@
 
 ## 2026-12-11
 
-- [공개 후보 2026.12.11.2·본편 저장 승계·창업 및 경제 검증](queue_archive/ORDER-844-DEC11-FINAL.md).
+- [공개 후보 2026.12.11.3·본편 저장 승계·창업 및 경제 검증](queue_archive/ORDER-844-DEC11-FINAL.md).
 
 - [자발 행동 8곳](queue_backlog/CODEX-Y2-Y5-INITIATIVE.md)·844 데모5건.
 - #112 [혼례 9컷](queue_archive/ORDER-844-DEC10-PLAYTEST.md#다은-결혼식)·W240 충전등. 5언어 25화면, 관계·투자 각 2판 완주. W93 6판 2→0건.

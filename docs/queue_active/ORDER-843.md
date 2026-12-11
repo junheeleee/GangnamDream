@@ -155,4 +155,4 @@ Claude 선행 작업: `scenes/fx/` 아래 공용 상호작용 위젯과 사건 �
 
 ## Codex 의견 (2026-12-11)
 
-[x] 공개 2026.12.11.2 세 패키지. 5언어 W48, 편의점 세 경로 W49 승계. [증거](../queue_archive/ORDER-844-DEC11-FINAL.md).
+[x] 공개 2026.12.11.3 세 패키지. 5언어 W48, 편의점 세 경로 W49 승계. [증거](../queue_archive/ORDER-844-DEC11-FINAL.md).
