@@ -2,6 +2,8 @@
 
 ## 2026-12-11
 
+- [공개 .10 패드 입력과 본편 엔딩](queue_archive/ORDER-843-CONTROLLER-20261211.md). W1 창·포인터, W98 테이블, W48·W240 타이틀 복귀.
+
 - 공개 .7 [투자·도박 4건과 다음 시세·재방문·월세 목표](queue_archive/ORDER-840-MARKET-PLAYTEST-20261211.md). 5언어 W48, 정식판 3경로 W49. [창업 매각 77/1,000판](queue_archive/ORDER-835-E5-CAPITAL-LADDER.md).
 
 - [공개 후보 2026.12.11.3·본편 저장 승계·창업 및 경제 검증](queue_archive/ORDER-844-DEC11-FINAL.md).
