@@ -7147,7 +7147,7 @@ func _check_w240_final_week_lights() -> bool:
 		paths, dark, green, silent, homes.size(), cold, hot, replay,
 		_w240_final_capture_frames])
 	return paths == 15 and dark == 5 and green == 5 and silent == 10 \
-		and homes.size() == 7 and cold == 6 and hot == 6 and replay == 1 \
+		and homes.size() == 7 and cold == 7 and hot == 6 and replay == 1 \
 		and _w240_final_capture_frames <= 5 and _failures == 0
 
 
@@ -7241,14 +7241,14 @@ func _w240_final_prepare_result(
 	var active := bool(_story.call("_w240_final_week_lights_active"))
 	if not bool(_story.get("_pending_after_result")) \
 			or int(_story.get("_pending_result_choice_index")) != choice \
-			or int(_story.call("_story_source_paragraph_count")) != 3 \
+			or int(_story.call("_story_source_paragraph_count")) != (2 if choice == 2 else 3) \
 			or pages.is_empty() or not _m23_same_prose(pages, authored) \
 			or active != (choice == 2) \
 			or int(_story.call("_w240_final_week_lights_stage")) \
 				!= (0 if choice == 2 else -1) \
 			or not _w240_final_surface(
 				0, home_case, "W240 final-week result entry", choice == 2):
-		_fail("W240 final-week c%d lost its exact three-source result" % choice)
+		_fail("W240 final-week c%d lost its authored result or initial lights" % choice)
 		return false
 	return true
 
@@ -7358,10 +7358,10 @@ func _w240_final_boundaries_valid(raw_boundaries: Array) -> bool:
 			or dark.y <= 0 or green.y <= 0 \
 			or dark.y > str(pages[dark.x]).length() \
 			or green.y > str(pages[green.x]).length() \
-			or int(_story.call("_story_source_paragraph_index", dark.x)) != 2 \
-			or int(_story.call("_story_source_paragraph_index", green.x)) != 2 \
+			or int(_story.call("_story_source_paragraph_index", dark.x)) != 1 \
+			or int(_story.call("_story_source_paragraph_index", green.x)) != 1 \
 			or (dark.x == green.x and dark.y >= green.y):
-		_fail("W240 final-week boundaries lost ordered source2 viewport positions")
+		_fail("W240 final-week boundaries lost ordered closing paragraph viewport positions")
 		return false
 	return true
 
@@ -7405,17 +7405,19 @@ func _w240_final_skip_case(home_case: Dictionary) -> bool:
 
 func _w240_final_cold_matrix(home_case: Dictionary) -> int:
 	var specs: Array[Dictionary] = [
-		{"label": "source1", "source": 1, "stage": 0,
+		{"label": "old_prose", "source": 0, "stage": 0,
 			"target": "ko", "legacy": false},
-		{"label": "before", "source": 2, "stage": 0,
+		{"label": "message", "source": 0, "stage": 0,
 			"target": "ko", "legacy": false},
-		{"label": "between", "source": 2, "stage": 1,
+		{"label": "before", "source": 1, "stage": 0,
 			"target": "ko", "legacy": false},
-		{"label": "after", "source": 2, "stage": 2,
+		{"label": "between", "source": 1, "stage": 1,
 			"target": "ko", "legacy": false},
-		{"label": "cross", "source": 2, "stage": 1,
+		{"label": "after", "source": 1, "stage": 2,
+			"target": "ko", "legacy": false},
+		{"label": "cross", "source": 1, "stage": 1,
 			"target": "en", "legacy": false},
-		{"label": "legacy", "source": 2, "stage": 1,
+		{"label": "legacy", "source": 1, "stage": 1,
 			"target": "ko", "legacy": true},
 	]
 	var count := 0
@@ -7424,13 +7426,17 @@ func _w240_final_cold_matrix(home_case: Dictionary) -> int:
 			return -1
 		var source := int(spec["source"])
 		var expected_stage := int(spec["stage"])
-		if source == 1:
-			if not await _w240_final_seek_source(1):
+		if source == 0:
+			if not await _w240_final_seek_source(0):
 				return -1
 		else:
 			if not await _w240_final_place_stage(expected_stage):
 				return -1
 		var context: Dictionary = _story.call("build_save_resume_context")
+		if spec["label"] == "old_prose":
+			context["source_paragraph_count"] = 3
+			context["source_paragraph_index"] = 1
+			context["source_text_progress"] = 0.9
 		if bool(spec["legacy"]):
 			context.erase("story_locale")
 			context.erase("source_paragraph_index")
@@ -7495,7 +7501,7 @@ func _w240_final_cold_load(
 			!= W240_FINAL_WEEK \
 			or not bool(_story.get("_pending_after_result")) \
 			or int(_story.get("_pending_result_choice_index")) != 2 \
-			or int(_story.call("_story_source_paragraph_count")) != 3 \
+			or int(_story.call("_story_source_paragraph_count")) != 2 \
 			or not bool(_story.call("_w240_final_week_lights_active")) \
 			or not _w227_state_matches(
 				applied, label, allow_default_name_projection, "W240LIGHTS"):

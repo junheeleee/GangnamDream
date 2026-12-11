@@ -3182,7 +3182,10 @@ func _restore_story_paragraph(context: Dictionary, result_phase: bool) -> void:
 				or saved_source_count != current_source_count)
 	var legacy_position_is_unsafe := not has_source_position \
 			and phase in ["prose", "result"]
-	if locale_structure_changed or legacy_position_is_unsafe:
+	# Early copies put a deleted monologue before the sent message. Resume the
+	# committed result at its start so the old cursor cannot skip the sent message.
+	var old_final_message := _w240_final_week_lights_active() and saved_source_count == 3 and current_source_count == 2
+	if locale_structure_changed or legacy_position_is_unsafe or old_final_message:
 		# Localized overlays do not all share the same blank-line boundaries.
 		# Rewinding the current phase is conservative but cannot reveal a line
 		# that was still in the future in the language used for the save.
@@ -4282,7 +4285,7 @@ func _restore_localized_story_text(
 	var old_source := _story_source_paragraph_index(_para_index)
 	var old_cut_progress := _story_source_page_progress(old_cut, 0.0) if old_cut >= 0 else 0.0
 	var old_final_lights_stage := -1
-	if _w240_final_week_lights_active() and source_paragraph_index == 2:
+	if _w240_final_week_lights_active() and source_paragraph_index == _story_source_paragraph_index(_paragraphs.size() - 1):
 		# Language has already changed, so the existing picture owns the old side.
 		var dark_cg: String = str(W240_FINAL_WEEK_LIGHTS.get_meta("dark_cg", ""))
 		var green_cg: String = str(W240_FINAL_WEEK_LIGHTS.get_meta("green_cg", ""))
@@ -8960,9 +8963,10 @@ func _w240_final_week_lights_boundaries() -> Array[Vector2i]:
 		return boundaries
 	var prose: String = _fmt(str((choices[2] as Dictionary).get("result_text", "")))
 	var sources := prose.split("\n\n")
-	if sources.size() != 3:
+	if sources.is_empty():
 		return boundaries
-	var source: String = sources[2]
+	var source_index := sources.size() - 1
+	var source: String = sources[source_index]
 	var prior_end := -1
 	for key: String in ["lights_out_anchors", "charging_green_anchors"]:
 		var anchors: Dictionary = W240_FINAL_WEEK_LIGHTS.get_meta(key, {})
@@ -8977,7 +8981,7 @@ func _w240_final_week_lights_boundaries() -> Array[Vector2i]:
 		var cursor := 0
 		var boundary := Vector2i(-1, -1)
 		for page_index in range(_paragraphs.size()):
-			if _story_source_paragraph_index(page_index) != 2:
+			if _story_source_paragraph_index(page_index) != source_index:
 				continue
 			var page := str(_paragraphs[page_index])
 			var page_start := source.find(page, cursor)

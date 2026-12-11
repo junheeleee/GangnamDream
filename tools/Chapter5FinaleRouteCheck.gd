@@ -3663,7 +3663,8 @@ func _check_w240_final_week_lights_alignment() -> void:
 				var indices: Array[int] = []
 				indices.assign(_father_trace_source_indices(
 					story, formatted_result))
-				_expect(indices == [0, 1, 2],
+				var expected_sources := [0, 1] if choice_index == 2 else [0, 1, 2]
+				_expect(indices == expected_sources,
 					context + " changed result sources for choice%d" % choice_index)
 				result_sources.append(indices)
 				_check_w240_final_week_result_lights(
@@ -3699,28 +3700,26 @@ func _check_w240_final_week_result_lights(
 			and formatted_result.count(green_anchor) == 0,
 			context + " choice%d gained the c2 light transition" % choice_index)
 		return
-	var source2 := str(sources[2]) if sources.size() == 3 else ""
-	var dark_at := source2.find(dark_anchor)
-	var green_at := source2.find(green_anchor)
+	var final_page := str(sources[-1])
+	var dark_at := final_page.find(dark_anchor)
+	var green_at := final_page.find(green_anchor)
 	var dark_end := dark_at + dark_anchor.length()
 	var green_end := green_at + green_anchor.length()
-	var gap := source2.substr(dark_end, green_at - dark_end) \
+	var gap := final_page.substr(dark_end, green_at - dark_end) \
 		if dark_at >= 0 and green_at >= dark_end else "not-adjacent"
-	_expect(sources.size() == 3 \
+	_expect(sources.size() == 2 \
 		and not dark_anchor.is_empty() and not green_anchor.is_empty() \
 		and formatted_result.count(dark_anchor) == 1 \
 		and formatted_result.count(green_anchor) == 1 \
 		and str(sources[0]).count(dark_anchor) == 0 \
 		and str(sources[0]).count(green_anchor) == 0 \
-		and str(sources[1]).count(dark_anchor) == 0 \
-		and str(sources[1]).count(green_anchor) == 0 \
-		and source2.count(dark_anchor) == 1 \
-		and source2.count(green_anchor) == 1 \
+		and final_page.count(dark_anchor) == 1 \
+		and final_page.count(green_anchor) == 1 \
 		and dark_at >= 0 and dark_end <= green_at \
 		and dark_end < green_end \
 		and gap.strip_edges().is_empty() \
-		and green_end < source2.length(),
-		context + " c2 lost its ordered source2 dark-to-green sentence endpoints")
+		and green_end == final_page.length(),
+		context + " c2 lost its ordered closing dark-to-green sentences")
 
 
 func _assert_w239_manifest_audio(

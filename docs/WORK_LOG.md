@@ -3,7 +3,7 @@
 ## 2026-12-11
 
 - #112 혼례·W240 5언어 25화면. [W93 6판 2→0건](queue_active/ORDER-846.md). 관계·투자 각 2판 W240 일치.
-- [다은 혼례 9컷 색감](queue_archive/ORDER-844-DEC10-PLAYTEST.md#다은-결혼식)·W240 해설 삭제 검수.
+- [다은 혼례 9컷 색감](queue_archive/ORDER-844-DEC10-PLAYTEST.md#다은-결혼식)·W240 충전등 복원.
 
 - [846](queue_active/ORDER-846.md) 37·93~94·112주 6판. 커피 거절 뒤 아버지 통화, 5언어 복원 45건. `build/evidence/2026-12-11-four-followups/`.
 - 고향 밥상·첫날밤 80쪽, 상견례 뒤 첫 방문 종료. 직업·가족 회고 25경로 복원.
