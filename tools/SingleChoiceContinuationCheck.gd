@@ -100,7 +100,12 @@ func _ready() -> void:
 		else:
 			_fail("Choice did not commit its authored result for " + id)
 			return
-	if event_ids.size() < 141:
+	# The founder can now keep the offer private or take it to the team.
+	var founder_offer: Dictionary = DataRegistry.find_event("arc_y5_startup_offer_c0")
+	if founder_offer.get("choices", []).size() != 2:
+		_fail("Founder offer must let the player choose whether to tell the team.")
+		return
+	if event_ids.size() < 140:
 		_fail("Lost single-choice cases: %d" % event_ids.size())
 		return
 	if not await _check_hint_and_timer():
