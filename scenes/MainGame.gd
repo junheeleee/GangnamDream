@@ -7176,7 +7176,7 @@ func _begin_month_story_and_render():
 		_full_story_seal_surface()
 		var ticket := preload("res://scenes/fx/YearOneReading.gd").new()
 		add_child(ticket)
-		ticket.present(YEAR_ONE_FILM.line(message), "current_housing" if message == "father_wait" else "changwon_station_arrival_gate")
+		ticket.present(GameState.format_event_text(YEAR_ONE_FILM.line(message)), "current_housing" if message == "father_wait" else "changwon_station_arrival_gate")
 		SceneTransition.fade_in()
 		await ticket.finished
 		GameState.flags["year_one_father_ticket_read"] = true
