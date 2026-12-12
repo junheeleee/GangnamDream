@@ -13,7 +13,9 @@
 
 - 추가 사용자 제보. scenes/ui/ChoiceClickGuard.gd, scenes/fx/YearOneReading.gd와 위 입력 검사에서 대화→선택 연타를 다룬다.
 
-- 사용자 추가 요청에 따른 전 인물 5년 재편집. scenes/MainGame.gd, systems/YearOneFilm.gd, systems/YearOneReadings.gd, locale/minjun_thoughts.json, locale/quiet_scenes.json, docs/STORY_BIBLE.md, 기존 사건 5언어 원문과 해당 번역 원장. 대조 대상은 전체 사건과 엔딩, 본편 4경로. 약속·선택 귀속과 기존 저장은 유지한다.
+- 사용자 추가 요청에 따른 전 인물 5년 재편집. scenes/MainGame.gd, systems/YearOneFilm.gd, systems/ChapterStory.gd, locale/minjun_thoughts.json, locale/chapter_story.json, docs/STORY_BIBLE.md, 기존 사건 5언어 원문과 해당 번역 원장. 대조 대상은 전체 사건과 엔딩, 본편 4경로. 약속·선택 귀속과 기존 저장은 유지한다.
+
+- 연차별 서사와 재혁·지연 시점 검토. systems/YearTwoChoices.gd, scenes/ui/DecisionPhone.gd, scenes/fx/YearOneInvitation.gd, locale/ui_*.json, tools/ChapterStoryCheck.*. 첫해 승계 시 이미 만난 상대와 한 약속을 유지한다.
 
 ## 완료 조건 (패키징 출구)
 
