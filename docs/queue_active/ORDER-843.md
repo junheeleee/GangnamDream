@@ -19,6 +19,8 @@
 
 - 사용자 추가 지시. 알바와 취업 준비, 생계비를 직접 다룰 시간, 최소 두 배 목표. systems/{HanbitRecruitment,FullStoryFlow,LivingBudget}.gd, scenes/{ArubaGame,JobHuntMiniGame}.gd, scenes/ui/LivingPlan.gd, locale/living_plan.json, tools/{FullGameRuntimeTrace,YearOneDemoCheck}.gd. 구버전 수신함과 새 지원 기록은 나눈다. 소요 시간은 새 게임 진행 기록과 실제 사람 측정을 구분한다.
 
+- [~] 첫 달 정착금과 사용 가능액 대조. autoloads/GameState.gd의 지급 조건을 미리보기와 공유. docs/{BALANCE,DECISIONS,DEMO_FIXLOG,STORY_BIBLE}.md와 docs/history/WORK_LOG_2026-12-05_night.md에 근거 보존.
+
 ## 완료 조건 (패키징 출구)
 
 1. 체험판 RC 1개: Windows·macOS·Steam Deck(Linux) Demo 프리셋, 5언어, 새 저장으로 1년 완주.
