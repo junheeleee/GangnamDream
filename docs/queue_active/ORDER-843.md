@@ -17,6 +17,8 @@
 
 - 연차별 서사와 재혁·지연 시점 검토. systems/YearTwoChoices.gd, scenes/ui/DecisionPhone.gd, scenes/fx/YearOneInvitation.gd, locale/ui_*.json, tools/ChapterStoryCheck.*. 첫해 승계 시 이미 만난 상대와 한 약속을 유지한다.
 
+- 사용자 추가 지시. 알바와 취업 준비, 생계비를 직접 다룰 시간, 최소 두 배 목표. systems/{HanbitRecruitment,FullStoryFlow,LivingBudget}.gd, scenes/{ArubaGame,JobHuntMiniGame}.gd, scenes/ui/LivingPlan.gd, locale/living_plan.json, tools/{FullGameRuntimeTrace,YearOneDemoCheck}.gd. 구버전 수신함과 새 지원 기록은 나눈다. 소요 시간은 새 게임 진행 기록과 실제 사람 측정을 구분한다.
+
 ## 완료 조건 (패키징 출구)
 
 1. 체험판 RC 1개: Windows·macOS·Steam Deck(Linux) Demo 프리셋, 5언어, 새 저장으로 1년 완주.
