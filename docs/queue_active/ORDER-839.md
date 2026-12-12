@@ -1,6 +1,6 @@
 # ORDER-839 — 투자 매매 화면: 장면에서 여는 월간 운용
 
-[~] 첫해 경마 · 착수 — 만지는 파일: 빌드별 장소 판정, 자유 활동·이야기 진입, 경마 후속·결산, 패키지 및 플레이 검증.
+[x] 첫해 경마 · macOS 2026.12.12.5. W33 관전 0원/마권 −1만원, W34 한 방문 3경주, W41 3번 말. W48 「3번 마권」·「전적 게시판」·「분식집 창가」. 홀덤·정선 기록 보존. 5언어 W48→본편 W49. ~/Downloads/GangnamDream-YearOne-Racing-2026-12-12/playthroughs-final/index.html.
 
 
 #### [~] ORDER-839 · C6 · 투자 매매 화면 — T0 완료, 착수 T1·T2(Claude, 브랜치 `claude/market-trading-depth`·PR #45) — 만지는 파일: `scenes/TradingFloor.gd`, `scenes/MainGame.gd`(매매 활동 열기·닫기·복귀), `systems/FullStoryFlow.gd`(활동 `trading_floor` 등록), `content/events/investment_events.json`+`events_en/ja/zh-CN/zh-TW`(계좌 습관 선택지), `content/meta/branch_habit_ledger.json`, `locale/ui_*.json`, `tools/FullStoryPolicyRun.gd`, 신규 `tools/TradingFloorFullStoryCheck.gd/.tscn`, `tools/audit_scope.json`, 문서

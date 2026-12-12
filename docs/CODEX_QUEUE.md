@@ -1,6 +1,6 @@
 # CODEX_QUEUE.md — Codex 작업 대기열·실행 스펙
 
-[~] [첫해 경마](queue_active/ORDER-839.md)
+[x] [첫해 경마](queue_active/ORDER-839.md)
 
 ---
 
