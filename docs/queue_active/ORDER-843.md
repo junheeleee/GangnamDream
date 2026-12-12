@@ -11,6 +11,10 @@
 
 [~] 착수 — 만지는 파일: scenes/StoryMode.gd, locale/minjun_thoughts.json, tools/public_year_one_package.py, tools/StoryDialogueHistoryCheck.gd, CLAUDE.md, docs/WORK_LOG.md, docs/CODEX_QUEUE.md, 이 절과 docs/queue_archive/MINJUN-VOICE-1212.md. 사용자 요청에 따른 로컬 검토본. 기존 장면 안의 T3 내면 비트다. 첫해 상환과 통장 제안, 재혁의 권유, 병실 등 정점의 기존 등급·선택·배경·초상·음향·direction을 그대로 쓴다. 새 사건·보상·전환 없이 읽고 넘기는 문단을 더한다. 기록에는 현재 화면에 드러난 부분과 실제 확정한 답만 보인다.
 
+- 추가 사용자 제보. scenes/ui/ChoiceClickGuard.gd, scenes/fx/YearOneReading.gd와 위 입력 검사에서 대화→선택 연타를 다룬다.
+
+- 사용자 추가 요청에 따른 전 인물 5년 재편집. scenes/MainGame.gd, systems/YearOneFilm.gd, systems/YearOneReadings.gd, locale/minjun_thoughts.json, locale/quiet_scenes.json, docs/STORY_BIBLE.md, 기존 사건 5언어 원문과 해당 번역 원장. 대조 대상은 전체 사건과 엔딩, 본편 4경로. 약속·선택 귀속과 기존 저장은 유지한다.
+
 ## 완료 조건 (패키징 출구)
 
 1. 체험판 RC 1개: Windows·macOS·Steam Deck(Linux) Demo 프리셋, 5언어, 새 저장으로 1년 완주.
