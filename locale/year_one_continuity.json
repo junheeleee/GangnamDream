@@ -28,11 +28,11 @@
     "zh-TW": "「儲蓄是基礎。」他又看了一眼餘額。"
   },
   "father_book": {
-    "ko": "창원중앙역 개찰구를 지나자 아버지에게 전화가 왔다. “병원으로 오지 마라. 오늘은 집에 있다.” {name}은 병원 이름을 지우고 집 앞 정류장을 검색했다.",
-    "en": "Just past the gate at Changwon Jungang, his father called. “Don’t come to the hospital. I’m home today.” He erased the hospital name and looked up the stop by the house.",
-    "ja": "昌原中央駅の改札を出ると父から電話が来た。「病院には来るな。今日は家だ」病院名を消し、実家の前の停留所を調べた。",
-    "zh-CN": "刚出昌原中央站，父亲就打来了电话。“别往医院跑，我今天在家。”他删掉医院名字，搜了家门口的车站。",
-    "zh-TW": "剛出昌原中央站，父親就打來電話。「別往醫院跑，我今天在家。」他刪掉醫院名稱，查了家門口的車站。"
+    "ko": "창원중앙역 개찰구를 지나자 아버지에게 전화가 왔다.\n“병원으로 오지 마라. 오늘은 집에 있다.”\n{name}은 병원 이름을 지우고 집 앞 정류장을 검색했다.",
+    "en": "Just past the gate at Changwon Jungang, his father called.\n“Don’t come to the hospital. I’m home today.”\nHe erased the hospital name and looked up the stop by the house.",
+    "ja": "昌原中央駅の改札を出ると父から電話が来た。\n「病院には来るな。今日は家だ」\n病院名を消し、実家の前の停留所を調べた。",
+    "zh-CN": "刚出昌原中央站，父亲就打来了电话。\n“别往医院跑，我今天在家。”\n他删掉医院名字，搜了家门口的车站。",
+    "zh-TW": "剛出昌原中央站，父親就打來電話。「別往醫院跑，我今天在家。」\n他刪掉醫院名稱，查了家門口的車站。"
   },
   "father_wait": {
     "ko": "창원행 검색 기록이 맨 위에 남아 있었다. “이번 주는 서울에 있어요.” 문자를 보내자 아버지에게서 “알았다. 밥 먹어라” 하고 답이 왔다. 승차권 목록은 비어 있었다.",
@@ -579,5 +579,299 @@
     "ja": "ガラス戸の前で",
     "zh-CN": "站在玻璃门前",
     "zh-TW": "站在玻璃門前"
+  },
+  "month_journal": {
+    "ko": "이번 달 돌아보기",
+    "en": "Look back on the month",
+    "ja": "今月を振り返る",
+    "zh-CN": "回顾这个月",
+    "zh-TW": "回顧這個月"
+  },
+  "month_visit": {
+    "ko": "월말 자유시간",
+    "en": "Month-end free time",
+    "ja": "月末の自由時間",
+    "zh-CN": "月末自由时间",
+    "zh-TW": "月底自由時間"
+  },
+  "month_start": {
+    "ko": "다음 달 시작",
+    "en": "Start next month",
+    "ja": "翌月を始める",
+    "zh-CN": "开始下个月",
+    "zh-TW": "開始下個月"
+  },
+  "month_close_year": {
+    "ko": "한 해 마무리",
+    "en": "Close the year",
+    "ja": "一年を締めくくる",
+    "zh-CN": "结束这一年",
+    "zh-TW": "結束這一年"
+  },
+  "month_now": {
+    "ko": "정산 후 현재 현금",
+    "en": "Cash now, after settlement",
+    "ja": "精算後の現在の現金",
+    "zh-CN": "结算后当前现金",
+    "zh-TW": "結算後目前現金"
+  },
+  "month_week": {
+    "ko": "{n}주차",
+    "en": "Week {n}",
+    "ja": "第{n}週",
+    "zh-CN": "第{n}周",
+    "zh-TW": "第{n}週"
+  },
+  "echo_arc_temptation_01_0": {
+    "ko": "새벽에 신발을 신다가 알람을 확인했다. 아직 세 시 오십 분이었다. 그날 이후로 몸이 휴대폰보다 먼저 깨는 날이 생겼다. 다시 누우면 잠들 것 같아서, 앉은 채 운동화 끈을 한 번 풀었다 맸다.",
+    "en": "He was tying his shoes before he checked the alarm. It was only 3:50. Since that shift, his body sometimes woke before his phone. Afraid he’d fall asleep again, he sat there and retied a lace.",
+    "ja": "靴を履いてから目覚ましを見た。まだ三時五十分だ。あの仕事以来、体のほうが先に起きる朝がある。横になると寝そうで、座ったまま靴ひもを結び直した。",
+    "zh-CN": "鞋带都系好了，他才看闹钟。三点五十。自打上过那个早班，有时身体比手机先醒。他怕躺下又睡着，便坐着把鞋带拆了重系。",
+    "zh-TW": "鞋帶都綁好了，他才看鬧鐘。三點五十。自從上過那次早班，有時身體比手機先醒。他怕躺下又睡著，便坐著把鞋帶解開重綁。"
+  },
+  "echo_arc_temptation_01_1": {
+    "ko": "역 물품보관함 앞에서 누군가 문을 세게 닫았다. 발이 먼저 멎었다. 돌아보니 여행 가방 바퀴가 문틈에 걸려 있었다. 주인이 가방을 옆으로 눕히자 문은 조용히 닫혔다. 그는 다음 열차를 탔다.",
+    "en": "A locker slammed at the station. He stopped before he knew why. A suitcase wheel had caught in the door. Its owner turned the case sideways and closed it quietly. He took the next train.",
+    "ja": "駅のロッカーが大きな音を立てた。考えるより先に足が止まった。スーツケースの車輪が挟まっていた。持ち主が横に倒すと扉は静かに閉まった。彼は次の電車に乗った。",
+    "zh-CN": "车站寄存柜砰地响了一声。他下意识停住脚。原来是行李箱的轮子卡住了。主人把箱子侧过来，轻轻关上门。他坐了下一班车。",
+    "zh-TW": "車站置物櫃砰地響了一聲。他下意識停下腳步。原來是行李箱的輪子卡住了。主人把箱子側過來，輕輕關上門。他搭了下一班車。"
+  },
+  "echo_arc_jaehyuk_02b_favor_0": {
+    "ko": "지갑에서 명함이 교통카드와 함께 딸려 나왔다. 재혁이 건네줬을 때는 연락처부터 봤다. 이번에는 회사 이름 아래 작게 적힌 ‘채용’ 두 글자가 보였다. 집에 돌아와 이력서를 열고, 추천인 칸을 채우기 전에 한참 커서를 세워 뒀다.",
+    "en": "The business card slipped out with his transit card. When Jaehyuk handed it over, he’d looked straight at the number. Now he noticed the small word “Recruitment.” At home he opened his résumé. The cursor lingered over the referral field.",
+    "ja": "交通カードに名刺がくっついてきた。ジェヒョクから受け取った日は番号しか見ていなかった。今は社名の下の小さな「採用」が目に入る。家で履歴書を開き、紹介者の欄にしばらくカーソルを置いた。",
+    "zh-CN": "掏交通卡时，那张名片也跟了出来。Jaehyuk 递给他时，他只顾着看号码。现在才注意到公司名下小小的“招聘”二字。回家打开简历，光标在推荐人一栏停了很久。",
+    "zh-TW": "掏交通卡時，那張名片也跟了出來。Jaehyuk 遞給他時，他光顧著看號碼。現在才注意到公司名下小小的「招募」二字。回家打開履歷，游標在推薦人那欄停了很久。"
+  },
+  "echo_arc_jaehyuk_02b_favor_1": {
+    "ko": "재혁에게 문자를 쓰다 첫 줄을 세 번 고쳤다. ‘그날 왜 그랬냐면’으로 시작하면 또 변명 같았다. 결국 ‘밥은 먹었냐’라고 썼다. 전송하기 전에도 그 문장은 꼭 대답을 기다리는 사람 말처럼 보였다.",
+    "en": "He rewrote the first line to Jaehyuk three times. “The reason I asked” sounded like another excuse. In the end he typed “Have you eaten?” Even before he sent it, it read like a question from someone waiting for an answer.",
+    "ja": "ジェヒョクへの一行目を三度直した。「あの日なぜ聞いたかというと」ではまた言い訳になる。結局「飯食ったか」と打った。送る前から、返事を待っている人の言葉に見えた。",
+    "zh-CN": "给 Jaehyuk 的短信，第一句改了三次。“那天我之所以问”，听着又像找借口。最后他写了句“吃了吗”。还没发出去，那几个字就像是在等人回复。",
+    "zh-TW": "給 Jaehyuk 的訊息，第一句改了三次。「那天我之所以問」，聽起來又像找藉口。最後他打了句「吃了嗎」。還沒送出，那幾個字就像在等人回覆。"
+  },
+  "echo_arc_midpoint_reckoning_0": {
+    "ko": "지난번 열어 둔 창을 다시 띄웠다. 어젯밤에 유난히 커 보이던 숫자가 낮에는 작게 읽혔다. 화면 밝기는 어제와 같았다. 그는 저장한 시각을 확인했다. 새벽 두 시 십칠 분이었다.",
+    "en": "He reopened the window. The figure that had loomed so large at night looked smaller in daylight. The brightness setting was the same. He checked when he’d saved it. 2:17 a.m.",
+    "ja": "あの画面を開き直した。夜には大きく見えた数字が昼には小さい。画面の明るさは同じだ。保存時刻を確かめた。午前二時十七分。",
+    "zh-CN": "他重新打开那个窗口。昨晚大得扎眼的数字，白天看起来小了。屏幕亮度没变。他看了眼保存时间，凌晨两点十七分。",
+    "zh-TW": "他重新打開那個視窗。昨晚大得刺眼的數字，白天看起來小了。螢幕亮度沒變。他看了眼儲存時間，凌晨兩點十七分。"
+  },
+  "echo_arc_midpoint_reckoning_1": {
+    "ko": "오늘 할 일 하나를 긋고 나니 다음 줄이 비었다. 전 같으면 뭔가 더 적었을 텐데, 그는 펜을 뚜껑부터 닫았다. 저녁을 먹는 동안 그 빈칸은 아무 일도 만들지 않았다.",
+    "en": "He crossed off today’s one task. The line below it was empty. Once he’d have filled it. He capped the pen. Nothing happened to that empty line while he ate dinner.",
+    "ja": "今日の用を一つ消した。次の行が空いた。以前なら何か書き足しただろう。ペンのふたを閉めた。夕飯の間、空欄は空欄のままだった。",
+    "zh-CN": "勾掉今天的一件事，下一行空着。以前他总要再添点什么。这次他盖上笔帽。吃完一顿晚饭，那一行依旧空着。",
+    "zh-TW": "勾掉今天的一件事，下一行空著。以前他總要再添點什麼。這次他蓋上筆蓋。吃完一頓晚飯，那一行依舊空著。"
+  },
+  "echo_arc_midpoint_reckoning_2": {
+    "ko": "새로 쓴 계획을 예전 장 위에 겹쳤다. 다 바꾼 줄 알았는데 두 장의 같은 자리에 같은 숫자가 있었다. 그 숫자에만 동그라미를 치고 두 장을 함께 접었다.",
+    "en": "He laid the new plan over the old one. He thought he’d changed everything, but one number sat in exactly the same spot. He circled it and folded the pages together.",
+    "ja": "新しい計画を古い紙に重ねた。全部変えたつもりが、同じ場所に同じ数字があった。そこだけ丸をつけ、二枚一緒に折った。",
+    "zh-CN": "他把新计划叠在旧页上。以为什么都改了，两张纸上却有个数字落在同一个位置。他只圈了它，把两页一起折好。",
+    "zh-TW": "他把新計畫疊在舊頁上。以為什麼都改了，兩張紙上卻有個數字落在同一個位置。他只圈了它，把兩頁一起摺好。"
+  },
+  "echo_arc_36_trust_crack_0": {
+    "ko": "전화번호를 지워도 지난 문자 맨 위에는 숫자 열한 자리가 남았다. 누구 번호인지 한눈에 알았다. 대화까지 지울까 하다가 화면을 닫았다. 연락을 끊는 일과 기억에서 지우는 일은 다른 손동작이었다.",
+    "en": "Deleting the contact left eleven digits above the old messages. He recognized them at a glance. His thumb hovered over the thread, then closed the screen. Cutting contact and erasing a conversation took two different gestures.",
+    "ja": "連絡先を消してもメッセージの上には十一桁が残った。誰の番号か一目で分かった。履歴も消そうか迷い、画面を閉じた。縁を切るのと会話を消すのは別の指の動きだった。",
+    "zh-CN": "删了联系人，旧短信上方还留着十一位数字。他一眼就认出来了。要不要连对话也删掉？他关了屏幕。不再联系和抹掉一段话，手指做的是两个动作。",
+    "zh-TW": "刪了聯絡人，舊訊息上方還留著十一位數字。他一眼就認出來了。要不要連對話也刪掉？他關了螢幕。不再聯絡和抹掉一段話，手指做的是兩個動作。"
+  },
+  "echo_arc_36_trust_crack_1": {
+    "ko": "그 사람이 말했던 사정을 집에서 한 번 더 적어 봤다. 들은 얘기는 두 줄이었다. 그 사람이 자기 이름으로는 왜 안 되는지, 그 다음 줄에 쓸 말은 없었다. 펜을 내려놨다.",
+    "en": "At home he tried writing down the explanation. What the man had told him filled two lines. Why couldn’t the man use his own name? He had nothing for the next line. He put the pen down.",
+    "ja": "家でもう一度、聞いた事情を書いた。二行になった。なぜ本人の名前ではだめなのか。次の行に書けることはなかった。ペンを置いた。",
+    "zh-CN": "回家后他把那人的难处写了一遍。听到的话占了两行。为什么不能用那人自己的名字？下一行没什么可写。他放下笔。",
+    "zh-TW": "回家後他把那人的難處寫了一遍。聽到的話占了兩行。為什麼不能用那人自己的名字？下一行沒什麼可寫。他放下筆。"
+  },
+  "echo_arc_36_trust_crack_2": {
+    "ko": "포장마차 앞을 다시 지날 때 빈자리가 하나 보였다. 지난번 자리가 아닌 옆 의자였다. 손님이 겉옷을 치워 자리를 내줬다. 그는 고개를 숙여 인사하고 집 쪽으로 계속 걸었다.",
+    "en": "Passing the stall again, he saw an empty seat beside the one he remembered. A diner moved a coat to make room. He nodded his thanks and kept walking home.",
+    "ja": "また屋台の前を通った。覚えている席の隣が空いていた。客が上着をどけて場所を作ってくれた。会釈して、そのまま家へ歩いた。",
+    "zh-CN": "又经过小吃摊时，他看到上回座位旁空了一张凳子。有个客人把外套挪开给他让座。他点头道谢，继续往家走。",
+    "zh-TW": "又經過小吃攤時，他看到上回座位旁空了一張凳子。有個客人挪開外套給他讓座。他點頭道謝，繼續往家走。"
+  },
+  "echo_arc_endgame_sixmonths_0": {
+    "ko": "계획 파일을 열 때마다 커서는 마지막에 비워 둔 칸으로 갔다. 거기서 멈추기로 한 적이 없어서, 멈추지 못한 날도 표에는 남지 않았다. 오늘 날짜만 여백에 적었다.",
+    "en": "Each time he opened the plan, the cursor landed in the field he’d left blank. With no stopping rule, the days he failed to stop never showed up in the table. He wrote today’s date in the margin.",
+    "ja": "計画を開くたびカーソルは空けた欄に戻った。やめる条件がないから、やめられなかった日も表に残らない。余白に今日の日付だけ書いた。",
+    "zh-CN": "每次打开计划，光标都落在留白的那格。没定何时收手，没能收手的日子也不会出现在表里。他只在页边写下今天的日期。",
+    "zh-TW": "每次打開計畫，游標都落在留白的那格。沒定何時收手，沒能收手的日子也不會出現在表裡。他只在頁邊寫下今天的日期。"
+  },
+  "echo_arc_endgame_sixmonths_1": {
+    "ko": "같은 숫자를 종이에 손으로 더했다. 끝자리가 같았다. 계산기를 다시 누를 핑계가 없어졌다. 남은 종이를 반으로 접어 수첩에 끼웠다.",
+    "en": "He added the figures again by hand. Even the last digit matched. He was out of excuses to pick up the calculator. He folded the paper and slipped it into the notebook.",
+    "ja": "同じ数字を紙で足した。一の位まで合った。もう一度電卓を押す口実がなくなった。紙を半分に折り、手帳に挟んだ。",
+    "zh-CN": "他又在纸上把那些数字加了一遍，连个位都一样。再按一遍计算器的借口也没了。他把纸对折，夹进本子里。",
+    "zh-TW": "他又在紙上把那些數字加了一遍，連個位都一樣。再按一遍計算機的藉口也沒了。他把紙對摺，夾進本子裡。"
+  },
+  "echo_arc_endgame_sixmonths_2": {
+    "ko": "비가 들어와 창문을 닫았다. 유리에 비친 방을 보다가, 강남 야경 사진을 보던 그날도 자기가 등진 쪽 풍경은 한 번도 안 봤다는 걸 깨달았다. 몸을 돌렸다. 오늘 입은 옷이 의자에 걸려 있었다.",
+    "en": "Rain came in and he shut the window. Looking at the reflected room, he remembered studying that photo of Gangnam without once looking behind him. He turned. Today’s clothes hung over the chair.",
+    "ja": "雨が吹き込んで窓を閉めた。ガラスに映る部屋を見て、江南の夜景の写真を見た日も背後は一度も見なかったと思った。振り向くと今日着た服が椅子に掛かっていた。",
+    "zh-CN": "雨飘进来，他关了窗。看着玻璃映出的房间，他想起看江南夜景照片那天，也没回头看过身后的风景。他转过身，今天穿过的衣服搭在椅子上。",
+    "zh-TW": "雨飄進來，他關了窗。看著玻璃映出的房間，他想起看江南夜景照片那天，也沒回頭看過身後的風景。他轉過身，今天穿過的衣服搭在椅子上。"
+  },
+  "counter_clock_0": {
+    "ko": "유리문 손잡이 옆에서 시계 그림 한 귀퉁이가 들떠 있었다. {name}은 문을 열면서 그 귀퉁이를 엄지로 눌러 줬다.",
+    "en": "A corner of the paper clock had lifted beside the handle. Opening the door, {name} smoothed it down with his thumb.",
+    "ja": "取っ手の脇で紙の時計の角が浮いていた。{name}は扉を開けながら親指で押さえた。",
+    "zh-CN": "把手旁，画着钟的那张纸翘起了一角。{name}开门时顺手用拇指把它抹平了。",
+    "zh-TW": "把手旁，畫著鐘的紙翹起了一角。{name}開門時順手用拇指把它壓平。"
+  },
+  "counter_clock_1": {
+    "ko": "냉장고 유리에 그때 그 시계가 붙어 있었다. 긴바늘만 잉크 색이 진했다.",
+    "en": "The clock was still taped to the chiller. The minute hand alone was a deeper shade of ink.",
+    "ja": "冷蔵ケースにはあの時計が貼ってあった。長針だけインクの色が濃かった。",
+    "zh-CN": "那张钟还贴在冷柜上，只有分针的墨色深一些。",
+    "zh-TW": "那張鐘還貼在冷藏櫃上，只有分針的墨色深一些。"
+  },
+  "counter_clock_2": {
+    "ko": "지난번에 직원이 건너가서 보던 시계 그림이 한 뼘쯤 옆으로 옮겨져 있었다. 이번에는 문밖에서도 보였다.",
+    "en": "The paper clock the clerk had gone to inspect had moved a handspan. This time he could see it from outside.",
+    "ja": "この前店員が見に行った紙の時計は、手の幅ほど横に移っていた。今度は店の外からも見えた。",
+    "zh-CN": "上次店员绕过去看的那张钟，往旁边挪了一掌宽。这次在门外都看得见。",
+    "zh-TW": "上次店員繞過去看的那張鐘，往旁邊挪了一個手掌寬。這次在門外也看得見。"
+  },
+  "note_arc_temptation_01_0": {
+    "ko": "그날의 시각을 적는다",
+    "en": "Write down the time",
+    "ja": "あの日の時刻を書く",
+    "zh-CN": "记下那天的时间",
+    "zh-TW": "記下那天的時間"
+  },
+  "note_arc_temptation_01_1": {
+    "ko": "오늘 쓴 돈부터 적는다",
+    "en": "Start with today’s spending",
+    "ja": "今日の出費から書く",
+    "zh-CN": "先写今天的花销",
+    "zh-TW": "先寫今天的開銷"
+  },
+  "note_arc_temptation_01_2": {
+    "ko": "지난달에 적은 시각 옆에는 금액이 없었다. 이번 달 영수증을 정리하다가 그 빈자리에 손목시계를 잠깐 올려놨다. 오래된 유리 위로 초침이 한 바퀴 돌았다. 그날 얼마였는지는 기억이 안 나도 몇 시였는지는 잊기 어려웠다.",
+    "en": "There was no amount beside the time he’d written last month. Sorting receipts, he set his watch on that empty space. The second hand went around once. The sum was hard to recall. The hour wasn’t.",
+    "ja": "先月書いた時刻の横に金額はなかった。領収書を整理する手を止め、余白に腕時計を置いた。秒針が一周した。金額は思い出せなくても、時刻は忘れそうになかった。",
+    "zh-CN": "上个月记下的时间旁没有金额。整理小票时，他把手表搁在空白处，看秒针转了一圈。那天花了多少已经想不起来，几点钟却忘不掉。",
+    "zh-TW": "上個月記下的時間旁沒有金額。整理收據時，他把手錶放在空白處，看秒針轉了一圈。那天花了多少已想不起來，幾點鐘卻忘不了。"
+  },
+  "note_arc_temptation_01_3": {
+    "ko": "지난달 적은 지출을 다시 보니 맨 아래 한 줄만 품목이 빠져 있었다. 영수증을 뒤져도 알아낼 수 없었다. 그는 오늘 산 물건 옆에 금액보다 먼저 물건 이름을 썼다.",
+    "en": "Only the last expense on last month’s page had no item beside it. The receipts offered no clue. For today’s purchase he wrote the name before the price.",
+    "ja": "先月の出費は最後の一行だけ品名がなかった。レシートを探しても分からない。今日買ったものは金額より先に品名を書いた。",
+    "zh-CN": "上个月的开销，只有最后一笔没写品名。翻过小票也想不起来。今天他先写下买了什么，再写价钱。",
+    "zh-TW": "上個月的開銷，只有最後一筆沒寫品名。翻過收據也想不起來。今天他先寫下買了什麼，再寫價錢。"
+  },
+  "note_arc_jaehyuk_02b_favor_0": {
+    "ko": "재혁과 돈 이야기가 없던 일을 적는다",
+    "en": "Recall a day with Jaehyuk before money came up",
+    "ja": "金の話をしなかった日のことを書く",
+    "zh-CN": "记下和 Jaehyuk 没谈钱的一天",
+    "zh-TW": "記下和 Jaehyuk 沒談錢的一天"
+  },
+  "note_arc_jaehyuk_02b_favor_1": {
+    "ko": "부탁받기 전에 물을 말을 적는다",
+    "en": "Write what to ask before agreeing",
+    "ja": "頼みを引き受ける前に聞くことを書く",
+    "zh-CN": "写下答应帮忙前要问的话",
+    "zh-TW": "寫下答應幫忙前要問的話"
+  },
+  "note_arc_jaehyuk_02b_favor_2": {
+    "ko": "군대에서 재혁과 함께 다 먹지 못한 복숭아 통조림. 지난달에는 그 말만 적었다. 오늘은 누가 숟가락을 가지러 갔는지까지 떠올랐다. 부탁 하나를 두고 망설이는 사이에도 그런 날은 그대로 있었다.",
+    "en": "A tin of peaches he and Jaehyuk never finished in the army. Last month that was all he wrote. Today he even remembered who went for spoons. That afternoon still belonged to them, however he felt about the favor.",
+    "ja": "兵役中、ジェヒョクと食べきれなかった桃の缶詰。先月はそうとだけ書いた。今日はどちらがスプーンを取りに行ったかまで思い出した。頼みを迷っていても、あの日は消えない。",
+    "zh-CN": "在部队时，和 Jaehyuk 没吃完的一罐桃子。上个月只写了这几个字。今天连是谁去拿勺子都想起来了。即使还在为人情犹豫，那段日子也还在。",
+    "zh-TW": "在部隊時，和 Jaehyuk 沒吃完的一罐桃子。上個月只寫了這幾個字。今天連是誰去拿湯匙都想起來了。即使還在為人情猶豫，那段日子也還在。"
+  },
+  "note_arc_jaehyuk_02b_favor_3": {
+    "ko": "‘내가 안 해도 돼?’ 지난달 수첩에 적은 질문을 소리 내 읽었다. 종이에 적었을 때보다 모질게 들렸다. 한 줄 아래에 ‘언제까지 답하면 돼?’를 적었다. 두 질문 중 어느 쪽도 지우지 않았다.",
+    "en": "“Can I say no?” He read last month’s question aloud. It sounded harsher than it looked. On the next line he wrote “When do you need an answer?” He kept both.",
+    "ja": "「断ってもいいか」先月の問いを声に出すと、紙の上よりきつく聞こえた。次の行に「返事はいつまで？」と書いた。どちらも消さなかった。",
+    "zh-CN": "“我可以不答应吗？”上个月写下的问题，念出来比看着更生硬。他另起一行写“最迟什么时候答复？”两句都留着。",
+    "zh-TW": "「我可以不答應嗎？」上個月寫下的問題，唸出來比看著更生硬。他另起一行寫「最晚什麼時候答覆？」兩句都留著。"
+  },
+  "note_arc_midpoint_reckoning_0": {
+    "ko": "다음 달 달력에서 저녁 하나를 비운다",
+    "en": "Leave one evening free next month",
+    "ja": "来月の夜を一つ空ける",
+    "zh-CN": "给下个月留一个晚上",
+    "zh-TW": "給下個月留一個晚上"
+  },
+  "note_arc_midpoint_reckoning_1": {
+    "ko": "이번 주에 끝낼 일 하나만 적는다",
+    "en": "Write one thing to finish this week",
+    "ja": "今週終える用事を一つ書く",
+    "zh-CN": "写一件本周要做完的事",
+    "zh-TW": "寫一件本週要做完的事"
+  },
+  "note_arc_midpoint_reckoning_2": {
+    "ko": "지난달 동그라미를 친 저녁에는 아무 약속도 없었다. 빈칸을 메울 필요가 없다는 게 이상해서, 밥이 다 될 때까지 밥솥 옆에 그대로 서 있었다. 뜸이 드는 데 그렇게 오래 걸리는 줄 몰랐다.",
+    "en": "The evening he’d circled had no appointment in it. Oddly unsure how to leave it empty, he stood by the rice cooker until it was done. He’d forgotten how long the rice took to steam.",
+    "ja": "先月丸をつけた夜には何の約束もなかった。埋めなくていいのが妙で、炊き上がるまで炊飯器の隣に立っていた。蒸らす時間は思ったより長かった。",
+    "zh-CN": "上个月圈出的那个晚上，一个约也没有。不必填满它，反倒有些不习惯。他站在电饭锅旁等饭好，才发现焖饭要这么久。",
+    "zh-TW": "上個月圈出的那個晚上，一個約也沒有。不必填滿它，反倒有些不習慣。他站在電鍋旁等飯好，才發現燜飯要這麼久。"
+  },
+  "note_arc_midpoint_reckoning_3": {
+    "ko": "지난달 해야 할 일에는 ‘동사무소 봉투 정리’라고만 적혀 있었다. 안을 비우니 오래된 주소가 적힌 종이가 나왔다. 그 주소를 보고서야 그때 무엇부터 해결하려 했는지 기억났다.",
+    "en": "The task he’d written was just “sort the district office envelope.” Inside was a slip bearing an old address. Seeing it brought back the first thing he’d once been trying to put right.",
+    "ja": "先月の用事は「役所の封筒を整理」とだけあった。中から昔の住所を書いた紙が出てきた。それを見てようやく、あの頃まず何を片づけたかったかを思い出した。",
+    "zh-CN": "上个月只写了“整理街道办的信封”。掏空信封，里面有张纸写着旧地址。他这才想起，那时自己最先想解决什么。",
+    "zh-TW": "上個月只寫了「整理公所的信封」。掏空信封，裡頭有張紙寫著舊地址。他這才想起，那時自己最先想解決什麼。"
+  },
+  "note_arc_36_trust_crack_0": {
+    "ko": "다음번 부탁에 할 대답을 연습한다",
+    "en": "Practice an answer for next time",
+    "ja": "次に頼まれた時の返事を練習する",
+    "zh-CN": "练习下次怎么回答",
+    "zh-TW": "練習下次怎麼回答"
+  },
+  "note_arc_36_trust_crack_1": {
+    "ko": "아버지 서류의 서명란을 다시 본다",
+    "en": "Look again at the signature on Dad’s papers",
+    "ja": "父の書類の署名欄を見直す",
+    "zh-CN": "再看一眼父亲文件上的签名栏",
+    "zh-TW": "再看一眼父親文件上的簽名欄"
+  },
+  "note_arc_36_trust_crack_2": {
+    "ko": "‘오늘은 답 못 해.’ 지난달에는 집에서만 해 보던 말이었다. 이번에 전화로 사소한 부탁을 받았을 때 그 문장이 먼저 나왔다. 상대는 “그럼 내일” 하고 끊었다. 한 박자 버는 일에 이렇게 짧은 말이면 됐다.",
+    "en": "“I can’t answer today.” Last month he’d only said it to an empty room. When a small favor came up by phone, it came out on its own. “Tomorrow, then.” The caller hung up. That was all it took to buy a day.",
+    "ja": "「今日は答えられない」先月は家でしか言えなかった。電話で小さな頼みをされたとき、口から出た。「じゃあ明日」と相手は切った。一日待ってもらうにはこれだけでよかった。",
+    "zh-CN": "“今天没法答复。”上个月只在没人的屋里练过。这回接电话有人托他帮个小忙，他顺口就说出来了。“那就明天。”对方挂了。原来只要这么一句，就能多一天。",
+    "zh-TW": "「今天沒辦法答覆。」上個月只在沒人的屋裡練過。這回電話裡有人託他幫個小忙，他順口就說出來了。「那就明天。」對方掛了。原來只要這麼一句，就能多一天。"
+  },
+  "note_arc_36_trust_crack_3": {
+    "ko": "화면을 확대하자 아버지 서명의 마지막 획이 네모난 점들로 부서졌다. 더 크게 본다고 그날 사정까지 읽히지는 않았다. 그는 배율을 원래대로 돌렸다. 이번에는 빈 서명란 쪽을 오래 봤다.",
+    "en": "Zooming in broke the last stroke of his father’s signature into squares. Magnification couldn’t explain the day he signed. He reset the zoom. This time he studied the empty signature line.",
+    "ja": "拡大すると父の署名の最後の一画が四角い点になった。大きくしてもあの日の事情は読めない。倍率を戻した。今度は空の署名欄を長く見た。",
+    "zh-CN": "放大后，父亲签名的最后一笔碎成小方块。再放大也看不出当时的处境。他恢复原来的比例，这次看了空的签名栏很久。",
+    "zh-TW": "放大後，父親簽名的最後一筆碎成小方塊。再放大也看不出當時的處境。他恢復原來的比例，這次看了空的簽名欄很久。"
+  },
+  "note_arc_endgame_sixmonths_0": {
+    "ko": "마지막 날 스스로에게 물을 것을 적는다",
+    "en": "Write a question for the last day",
+    "ja": "最後の日に自分に聞くことを書く",
+    "zh-CN": "写下最后一天要问自己的话",
+    "zh-TW": "寫下最後一天要問自己的話"
+  },
+  "note_arc_endgame_sixmonths_1": {
+    "ko": "수첩 첫 장 옆을 비워 둔다",
+    "en": "Leave the facing page empty",
+    "ja": "手帳の最初の見開きを空けておく",
+    "zh-CN": "给本子第一页旁留白",
+    "zh-TW": "給本子第一頁旁留白"
+  },
+  "note_arc_endgame_sixmonths_2": {
+    "ko": "‘그때로 돌아가도?’ 지난달 쓴 질문은 주어도 목적어도 없었다. 그는 마침표를 찍으려다가 물음표만 한 번 더 진하게 그렸다. 마지막 날에 어떤 대답이 나올지는 아직 적고 싶지 않았다.",
+    "en": "“If I went back?” Last month’s question didn’t say where, or to what. His pen hovered, then darkened the question mark. He didn’t want to write the last day’s answer yet.",
+    "ja": "「あの時に戻っても？」先月の問いには何をするか書いていない。句点を打ちかけて、疑問符だけ濃くした。最後の日の答えはまだ書きたくなかった。",
+    "zh-CN": "“如果回到那时候呢？”上个月写的问题没说要回到哪一刻。他提笔想收句，只把问号描重。最后一天怎么答，他还不想写。",
+    "zh-TW": "「如果回到那時候呢？」上個月寫的問題沒說要回到哪一刻。他提筆想收句，只把問號描重。最後一天怎麼答，他還不想寫。"
+  },
+  "note_arc_endgame_sixmonths_3": {
+    "ko": "첫 장 맞은편은 여전히 비어 있었다. 첫날 적은 문장은 한쪽 종이에서만 눌러 썼는데, 반대쪽에도 자국이 남아 있었다. 손끝으로 그 자국을 따라가다 수첩을 덮었다.",
+    "en": "The facing page was still empty. He’d pressed hard on day one. Though he’d written on only one side, the marks had reached the other. He traced them with his finger and closed the notebook.",
+    "ja": "最初のページの向かいはまだ白かった。初日に片側だけに書いたはずの文字が、反対にも跡を残していた。指でなぞり、手帳を閉じた。",
+    "zh-CN": "第一页对面依然空白。第一天落笔太重，明明只写了一面，另一面也留了印。他沿着印子摸过去，合上本子。",
+    "zh-TW": "第一頁對面依然空白。第一天落筆太重，明明只寫了一面，另一面也留了印。他沿著印子摸過去，闔上本子。"
   }
 }

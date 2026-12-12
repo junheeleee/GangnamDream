@@ -1,5 +1,6 @@
 extends Control
 
+signal note_chosen(index: int)
 signal broker_requested
 signal continued
 signal details_requested
@@ -8,6 +9,7 @@ signal details_requested
 ## 1월은 작성된 캡션을 쓰고, 다른 달은 캡션 없이 달 이름만 둔다(캡션 원고는 Codex).
 
 var continue_button: Button
+var journal_button: Button
 var details_button: Button
 var offer_broker := false
 var salary_milestone: Dictionary = {}
@@ -19,6 +21,15 @@ var reserve_selected := false
 var reserve_result := ""
 var reserve_button: CheckBox
 var cash_causes: Dictionary = {}
+var afterword := ""
+var notebook_return := ""
+var note_choices: Array[String] = []
+var note_index := -1
+var note_buttons: Array[Button] = []
+var journal_opening: Label
+var note_error: Label
+var memories: Array[String] = []
+var live_cash := ""
 var holdings: Array[String] = []
 var holdings_button: Button
 var month_number: int = 1
@@ -95,6 +106,17 @@ func _ready() -> void:
 				caption.text = LocaleManager.ui("처음으로 한 달치가 다 찍혔다. %s.", "For the first time, a whole month’s pay. %s.") % wage
 		if salary_milestone.kind != "full":
 			caption.text += "\n" + LocaleManager.ui("보낸 사람 칸에 회사 이름이 있었다. 화면을 끄고도 엄지가 그 자리에 남았다.", "The sender was his employer. His thumb stayed on the name even after the screen went dark.")
+	var excerpt := afterword if not afterword.is_empty() else notebook_return
+	if not excerpt.is_empty() and salary_milestone.is_empty():
+		caption.text = excerpt.get_slice(". ", 0)
+		if caption.text.length() < excerpt.length():
+			caption.text += "."
+		else:
+			for stop in ["。", "！", "？"]:
+				if stop in excerpt:
+					caption.text = excerpt.get_slice(stop, 0) + stop
+					break
+		caption.visible = true
 	column.add_child(caption)
 	if not net_worth_text.is_empty():
 		var balance := HBoxContainer.new()
@@ -129,6 +151,8 @@ func _ready() -> void:
 		total.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		total.clip_text = false
 		column.add_child(total)
+	if not live_cash.is_empty():
+		column.add_child(UIStyle.make_wrap_label(live_cash, 19, UIStyle.C_TEXT_PRIMARY))
 	if not next_cash.is_empty():
 		var upcoming := UIStyle.make_label(next_cash, 18, UIStyle.C_TEXT_PRIMARY)
 		upcoming.name = "NextMonthTerms"
@@ -154,7 +178,7 @@ func _ready() -> void:
 	row.add_theme_constant_override("separation", 16)
 	column.add_child(row)
 	continue_button = Button.new()
-	continue_button.text = preload("res://systems/YearOneFilm.gd").line("keep_cash") if offer_broker else LocaleManager.ui("계속", "Continue")
+	continue_button.text = preload("res://systems/YearOneFilm.gd").line("month_close_year" if closing_turn % 48 == 0 else "month_start")
 	continue_button.custom_minimum_size = Vector2(176, 48)
 	continue_button.pressed.connect(func(): continued.emit())
 	row.add_child(continue_button)
@@ -175,14 +199,38 @@ func _ready() -> void:
 	if offer_broker:
 		var broker := Button.new()
 		broker.name = "OpenBrokerage"
-		broker.text = preload("res://systems/YearOneFilm.gd").line("broker")
+		broker.text = preload("res://systems/YearOneFilm.gd").line("month_visit")
 		broker.custom_minimum_size.y = 48
 		column.add_child(broker)
 		broker.pressed.connect(func(): broker_requested.emit())
 		for button in [continue_button, details_button, holdings_button]:
 			button.focus_neighbor_bottom = button.get_path_to(broker)
 		broker.focus_neighbor_top = broker.get_path_to(continue_button)
-	var account := _build_holdings_page()
+	journal_button = Button.new()
+	journal_button.text = preload("res://systems/YearOneFilm.gd").line("month_journal")
+	journal_button.custom_minimum_size.y = 48
+	journal_button.visible = not memories.is_empty() or not afterword.is_empty() or not notebook_return.is_empty()
+	row.add_child(journal_button)
+	var journal := _build_record_page(true)
+	add_child(journal)
+	var journal_back := journal.find_child("AccountBack", true, false) as Button
+	journal_button.pressed.connect(func():
+		column.hide()
+		journal.show()
+		if is_instance_valid(journal_opening):
+			journal_opening.grab_focus()
+		else:
+			journal_back.grab_focus())
+	journal_back.pressed.connect(func():
+		journal.hide()
+		column.show()
+		journal_button.grab_focus())
+	if journal_button.visible:
+		holdings_button.focus_neighbor_right = holdings_button.get_path_to(journal_button)
+		journal_button.focus_neighbor_left = journal_button.get_path_to(holdings_button)
+		journal_button.focus_neighbor_right = journal_button.get_path_to(continue_button)
+		continue_button.focus_neighbor_left = continue_button.get_path_to(journal_button)
+	var account := _build_record_page(false)
 	add_child(account)
 	var back := account.find_child("AccountBack", true, false) as Button
 	holdings_button.pressed.connect(func():
@@ -199,10 +247,10 @@ func _ready() -> void:
 	details_button.focus_neighbor_left = details_button.get_path_to(continue_button)
 
 
-func _build_holdings_page() -> PanelContainer:
+func _build_record_page(journal: bool) -> PanelContainer:
 	var page := PanelContainer.new()
 	UIStyle.beat_panel(page, Color(UIStyle.C_BG_PANEL), Vector4(24, 20, 24, 20))
-	page.name = "MonthPortfolio"
+	page.name = "MonthJournal" if journal else "MonthPortfolio"
 	page.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	page.offset_left = 56
 	page.offset_right = -56
@@ -212,7 +260,7 @@ func _build_holdings_page() -> PanelContainer:
 	UIStyle.apply_notice_spacing(body, 12)
 	page.add_child(body)
 	page.hide()
-	var title := UIStyle.make_label(LocaleManager.ui("투자 잔고", "Portfolio"), 32, UIStyle.C_TEXT_PRIMARY, true)
+	var title := UIStyle.make_label(preload("res://systems/YearOneFilm.gd").line("month_journal") if journal else LocaleManager.ui("투자 잔고", "Portfolio"), 32, UIStyle.C_TEXT_PRIMARY, true)
 	body.add_child(title)
 	var scroll := ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -222,11 +270,40 @@ func _build_holdings_page() -> PanelContainer:
 	var list := VBoxContainer.new()
 	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(list)
-	if holdings.is_empty():
+	UIStyle.apply_notice_spacing(list, 12)
+	if journal and not notebook_return.is_empty():
+		var returned := UIStyle.make_wrap_label(notebook_return, 23, UIStyle.C_TEXT_PRIMARY)
+		journal_opening = returned
+		returned.focus_mode = Control.FOCUS_ALL
+		list.add_child(returned)
+		list.add_child(HSeparator.new())
+	if journal and not afterword.is_empty():
+		var note := UIStyle.make_wrap_label(afterword, 23, UIStyle.C_TEXT_PRIMARY)
+		if not is_instance_valid(journal_opening):
+			journal_opening = note
+		note.focus_mode = Control.FOCUS_ALL
+		list.add_child(note)
+		for i in note_choices.size():
+			var choice := Button.new()
+			choice.text = note_choices[i]
+			UIStyle.override_font_size(choice, "font_size", 19)
+			choice.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			choice.custom_minimum_size.y = 44
+			choice.toggle_mode = true
+			choice.set_pressed_no_signal(i == note_index)
+			choice.pressed.connect(func():
+				show_note_choice(note_index)
+				note_chosen.emit(i))
+			list.add_child(choice)
+			note_buttons.append(choice)
+		note_error = UIStyle.make_wrap_label(LocaleManager.ui("저장에 실패했습니다.", "Save failed."), 16, UIStyle.C_TEXT_PRIMARY)
+		note_error.hide()
+		list.add_child(note_error)
+		list.add_child(HSeparator.new())
+	if not journal and holdings.is_empty():
 		list.add_child(UIStyle.make_label(LocaleManager.ui("보유 종목 없음", "No holdings"), 22, UIStyle.C_TEXT_PRIMARY))
 	else:
-		list.add_child(UIStyle.make_label(LocaleManager.ui("종목 · 평가액 · 평가손익", "Asset · Market value · Unrealized gain/loss"), 19, UIStyle.C_TEXT_PRIMARY))
-		for line in holdings:
+		for line in (memories if journal else holdings):
 			var asset := UIStyle.make_wrap_label(line, 22, UIStyle.C_TEXT_PRIMARY)
 			asset.focus_mode = Control.FOCUS_ALL
 			list.add_child(asset)
@@ -239,11 +316,21 @@ func _build_holdings_page() -> PanelContainer:
 	return page
 
 
+func show_note_choice(index: int) -> void:
+	note_index = index
+	for i in note_buttons.size():
+		note_buttons[i].set_pressed_no_signal(i == index)
+	note_error.hide()
+
+
 func _unhandled_input(event: InputEvent) -> void:
-	var account := get_node_or_null("MonthPortfolio") as Control
-	if account and account.is_visible_in_tree() and event.is_action_pressed("ui_cancel"):
-		get_viewport().set_input_as_handled()
-		(account.find_child("AccountBack", true, false) as Button).pressed.emit()
+	if event.is_action_pressed("ui_cancel"):
+		for path in ["MonthPortfolio", "MonthJournal"]:
+			var page := get_node_or_null(NodePath(path)) as Control
+			if page and page.is_visible_in_tree():
+				get_viewport().set_input_as_handled()
+				(page.find_child("AccountBack", true, false) as Button).pressed.emit()
+				return
 
 
 ## Literal calls keep each month visible to the translation inventory.

@@ -180,6 +180,23 @@ static func position_cost(holding: Dictionary) -> int:
 	return roundi(float(holding.get("quantity", 0)) * float(holding.get("avg_price", 0)))
 
 
+static func position_summary(holding: Dictionary, price: float) -> Dictionary:
+	var cost := position_cost(holding)
+	var value := roundi(float(holding.get("quantity", 0)) * price)
+	return {"cost": cost, "value": value, "gain": value - cost,
+		"estimated": holding.get("cost_estimated", not holding.has("cost_won"))}
+
+
+static func position_text(row: Dictionary) -> String:
+	var words := preload("res://locale/brokerage.json").data
+	var lang: String = LocaleManager.language
+	var estimate := (" · " + str(words.approx[lang])) if row.get("estimated", false) else ""
+	var rate := "%+.1f%%" % (100.0 * float(row.gain) / float(row.cost)) if int(row.cost) > 0 else "—"
+	return str(words.basis_value[lang]).format({"cost": LocaleManager.format_whole_won(int(row.cost)) + estimate,
+		"value": LocaleManager.format_whole_won(int(row.value))}) + "\n" + str(words.open_gain[lang]).format({
+		"gain": LocaleManager.format_whole_won(int(row.gain), true), "rate": rate}) + estimate
+
+
 func _add_position(asset_id: String, units: float, price: float, paid: float) -> void:
 	var holding: Dictionary = GameState.portfolio.get(asset_id, {})
 	var previous_units := float(holding.get("quantity", 0))

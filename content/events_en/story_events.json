@@ -2,11 +2,11 @@
   {
     "id": "story_flashforward",
     "title": "2031",
-    "description": "Before dawn in Gangnam, blue window light catches the cuff of a man standing in an unlit living room.\n\nA phone buzzes on the table. By the time he turns, it has stopped. One more missed call.",
+    "description": "Before dawn in Gangnam, blue window light catches the cuff of a man standing in an unlit living room.\n\nA phone buzzes on the table.",
     "choices": [
       {
-        "text": "Go back five years",
-        "result_text": "Five years earlier. Seoul."
+        "text": "Turn toward the phone",
+        "result_text": "By the time he turns, the buzzing has stopped. One more missed call."
       }
     ]
   },
@@ -16,7 +16,7 @@
     "description": "He opened his eyes and stretched. His knuckles brushed the ceiling. Shinchon, a rented room. At thirty-three, {name} tucked his hand back under the covers.\n\nYesterday's message was still open on the phone on his desk. Paid in full. Six years.",
     "choices": [
       {
-        "text": "Close your eyes. Go back six years.",
+        "text": "Close your eyes.",
         "result_text": "He shut his eyes. Cold vinyl under his feet, in the doorway back home in Changwon."
       }
     ]

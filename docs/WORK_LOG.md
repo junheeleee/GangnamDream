@@ -2,6 +2,8 @@
 
 ## 2026-12-12
 
+- [월별 서사 검토](queue_archive/STORY-MONTH-REVIEW-1212.md). 월말 수첩·자유시간, 편의점 재회, 5년 차 신촌 길 세 장면.
+
 - [첫해 경마](queue_active/ORDER-839.md) W48→W49. 창원역 이름 표시 수정.
 
 - [증권계좌 .3](queue_archive/ORDER-835-E5-CAPITAL-LADDER.md#증권계좌-202612123). 79건·553주제, W36 매수→W37 복기.

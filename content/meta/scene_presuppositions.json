@@ -668,11 +668,11 @@
    ]
   },
   "arc_y1_daeun_second_crossing": {
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-12",
    "checks": [
     {
      "kind": "met",
-     "quote": "그날 참치 가져가셨죠",
+     "quote": "그때 참치 가져가신 분이죠",
      "require": [
       {
        "path": "seen",
@@ -683,7 +683,7 @@
     },
     {
      "kind": "first_meeting",
-     "quote": "“김다은이요.” 다은이 빈 명찰 케이스에서",
+     "quote": "“저 {name}이에요.” “저는 김다은이요.”",
      "require": [
       {
        "path": "chose",
@@ -694,7 +694,7 @@
      "note": "첫 만남에서 이미 이름을 주고받은 판이면 다시 소개하면 안 된다"
     }
    ],
-   "note": "12-10 수정: 사무직 판에도 맞도록 교대 일정을 주말 단기 근무 제안으로 바꿨다"
+   "note": "첫 재회는 영수증 뒤에 입고 시각을 그리는 계산대 장면이다. 이름을 아는 판에는 이름을 다시 묻지 않는다."
   },
   "arc_first_job_week_convenience": {
    "reviewed": "2026-12-10",

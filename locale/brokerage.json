@@ -278,5 +278,26 @@
     "ja": "推定評価損益",
     "zh-CN": "估算浮动盈亏",
     "zh-TW": "估算未實現損益"
+  },
+  "basis_value": {
+    "ko": "보유 원금 {cost}   ·   평가액 {value}",
+    "en": "Cost basis {cost}   ·   Value {value}",
+    "ja": "取得額 {cost}   ·   評価額 {value}",
+    "zh-CN": "持仓成本 {cost}   ·   市值 {value}",
+    "zh-TW": "持倉成本 {cost}   ·   市值 {value}"
+  },
+  "open_gain": {
+    "ko": "평가손익 {gain} ({rate})",
+    "en": "Unrealized P/L {gain} ({rate})",
+    "ja": "評価損益 {gain}（{rate}）",
+    "zh-CN": "浮动盈亏 {gain}（{rate}）",
+    "zh-TW": "未實現損益 {gain}（{rate}）"
+  },
+  "approx": {
+    "ko": "추정",
+    "en": "est.",
+    "ja": "概算",
+    "zh-CN": "估算",
+    "zh-TW": "估算"
   }
 }

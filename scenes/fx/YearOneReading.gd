@@ -4,7 +4,11 @@ signal finished
 
 var pages: PackedStringArray
 var page_index := 0
+var choices: Array[String] = []
+var choice_buttons: Array[Button] = []
+var selected_option := -1
 var passage := Label.new()
+var mat := PanelContainer.new()
 var advance := Button.new()
 var close_timer: Timer
 
@@ -22,17 +26,30 @@ func present(text: String, background: String = "", arm_immediately: bool = true
 		image.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		add_child(image)
 		image.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		image.modulate = Color(0.48, 0.48, 0.48)
-	add_child(passage)
-	passage.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	passage.anchor_left = 0.12
-	passage.anchor_right = 0.88
+		image.modulate = Color(0.79, 0.79, 0.79)
+	var center := CenterContainer.new()
+	add_child(center)
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	center.offset_bottom = -48
+	center.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	center.add_child(mat)
+	mat.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var paper := UIStyle.beat_surface(Color("#151619e8"), Vector4(32, 24, 32, 24))
+	paper.border_color = Color("#a79b8185")
+	paper.border_width_top = 1
+	paper.shadow_color = Color(0, 0, 0, 0.25)
+	paper.shadow_size = 8
+	mat.add_theme_stylebox_override("panel", paper)
+	mat.add_child(passage)
+	passage.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	resized.connect(_fit_passage)
+	_fit_passage()
 	passage.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	passage.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	passage.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	passage.add_theme_font_size_override("font_size", 26)
-	passage.add_theme_constant_override("outline_size", 4)
-	passage.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.8))
+	passage.add_theme_font_override("font", FontKit.ui_regular())
+	passage.add_theme_color_override("font_color", Color("#f4eee4"))
+	passage.add_theme_constant_override("line_spacing", 5)
 	passage.text = pages[0]
 	add_child(advance)
 	advance.set_anchors_and_offsets_preset(Control.PRESET_CENTER_BOTTOM)
@@ -48,6 +65,12 @@ func present(text: String, background: String = "", arm_immediately: bool = true
 	if arm_immediately:
 		_arm_advance()
 
+func _fit_passage() -> void:
+	var viewport_width := get_viewport_rect().size.x
+	mat.custom_minimum_size.x = minf(850.0, viewport_width * 0.86)
+	passage.add_theme_font_size_override("font_size", 24 if viewport_width >= 1100 else 21)
+
+
 func _arm_advance() -> void:
 	await get_tree().process_frame
 	while Input.is_action_pressed("ui_accept") or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
@@ -61,16 +84,59 @@ func _next_page() -> void:
 	page_index += 1
 	if page_index >= pages.size():
 		advance.disabled = true
+		if not choices.is_empty():
+			_offer_choices()
+			return
 		queue_free()
 		finished.emit()
 	else:
 		passage.text = pages[page_index]
 
+func _offer_choices() -> void:
+	advance.hide()
+	var row := HBoxContainer.new()
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	add_child(row)
+	row.set_anchors_and_offsets_preset(PRESET_BOTTOM_WIDE)
+	row.offset_left = 30
+	row.offset_right = -30
+	row.offset_bottom = -24
+	row.grow_vertical = GROW_DIRECTION_BEGIN
+	row.add_theme_constant_override("separation", 12)
+	for i in choices.size():
+		var button := Button.new()
+		button.text = choices[i]
+		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		button.custom_minimum_size = Vector2(minf(440, (get_viewport_rect().size.x - 80) / 2.0), 64)
+		UIStyle.override_font_size(button, "font_size", 18)
+		button.disabled = true
+		row.add_child(button)
+		choice_buttons.append(button)
+		button.pressed.connect(func():
+			if selected_option >= 0:
+				return
+			selected_option = i
+			queue_free()
+			finished.emit())
+	row.offset_top = -24 - row.get_combined_minimum_size().y
+	await get_tree().process_frame
+	while Input.is_action_pressed("ui_accept") or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		await get_tree().process_frame
+	for i in choice_buttons.size():
+		var button := choice_buttons[i]
+		button.disabled = false
+		button.focus_neighbor_left = button.get_path_to(choice_buttons[posmod(i - 1, choice_buttons.size())])
+		button.focus_neighbor_right = button.get_path_to(choice_buttons[(i + 1) % choice_buttons.size()])
+		button.focus_neighbor_top = NodePath(".")
+		button.focus_neighbor_bottom = NodePath(".")
+	choice_buttons[0].grab_focus()
+
+
 func present_close(texture_path: String, title: String, missed: String, year: int = 1) -> void:
 	set_meta("year_close", true)
 	present(missed, "", false)
 	advance.hide()
-	passage.hide()
+	mat.hide()
 	var image := TextureRect.new()
 	add_child(image)
 	image.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -124,7 +190,7 @@ func present_close(texture_path: String, title: String, missed: String, year: in
 	caption.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	UIStyle.override_color(caption, "font_color", Color("#9ea6ad"))
 	caption.show()
-	passage.show()
+	mat.show()
 	AudioManager.play("phone_vibrate", -8.0)
 	advance.show()
 	_arm_advance()

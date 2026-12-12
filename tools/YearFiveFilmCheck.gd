@@ -21,12 +21,13 @@ func _ready() -> void:
 	_check_readers()
 	_check_ending_coda()
 	_check_localized()
+	_check_sinchon_walk()
 	if not _failures.is_empty():
 		for failure in _failures:
 			push_error("YEAR_FIVE_FILM_CHECK_FAIL " + failure)
 		get_tree().quit(1)
 		return
-	print("YEAR_FIVE_FILM_CHECK_OK hyunsu=4 father=4 petition=5 near_goal=1 route=2 readers=5 coda=5 localized=15")
+	print("YEAR_FIVE_FILM_CHECK_OK hyunsu=4 father=4 petition=5 near_goal=1 route=2 readers=5 coda=5 localized=15 walk_endings=20")
 	get_tree().quit(0)
 
 
@@ -197,6 +198,33 @@ func _check_localized() -> void:
 				_fail("%s variant missing in %s" % [id, lang])
 	LocaleManager.language = "ko"
 	DataRegistry.reload()
+
+
+func _check_sinchon_walk() -> void:
+	_fresh()
+	for language in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
+		LocaleManager.language = language
+		GameState.flags.erase("sinchon_walk")
+		if Y5.walk_beat(53).get("options", []).size() != 2 or not Y5.walk_beat(55).is_empty() or not Y5.walk_beat(58).is_empty():
+			_fail("late save invented an earlier trip in " + language)
+		var endings: Array[String] = []
+		for route in 2:
+			GameState.flags["sinchon_walk"] = {"route": route}
+			var next := Y5.walk_beat(55)
+			if not Y5.walk_beat(53).is_empty() or next.get("options", []).size() != 2:
+				_fail("return visit did not use the first choice")
+			for memory in 2:
+				GameState.flags["sinchon_walk"]["memory"] = memory
+				var ending := Y5.walk_beat(58)
+				var body := str(ending.get("text", ""))
+				if body.is_empty() or body in endings:
+					_fail("missing distinct walk ending in " + language)
+				endings.append(body)
+				GameState.flags["sinchon_walk"]["finished"] = true
+				if not Y5.walk_beat(58).is_empty():
+					_fail("completed trip reopened")
+				GameState.flags["sinchon_walk"].erase("finished")
+	LocaleManager.language = "ko"
 
 
 func _first_key(id: String) -> String:

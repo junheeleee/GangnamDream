@@ -43,6 +43,7 @@ var outing_panel: TextureRect
 var outing_page: VBoxContainer
 var clerk: TextureRect
 var outing_center: CenterContainer
+var offer_first_broker := false
 var market_only := false
 var direct_entry := false
 
@@ -55,6 +56,8 @@ static func venue_available(key: String) -> bool:
 	if OS.is_debug_build() and OS.get_environment("FREE_ACTIVITY_CHECK") == "1" and OS.get_user_data_dir().get_file().begins_with("GangnamDream_StoryNameplateQA_"):
 		return GAMES.has(key)
 	var flags: Dictionary = GameState.flags
+	if flags.get("month_end_venues", {}).get(activity_id, false) and (key != "trading" or not flags.get("trading_app_deleted", false)):
+		return true
 	match key:
 		"trading":
 			return not flags.get("trading_app_deleted", false) and FILM.has_opened_broker()
@@ -77,7 +80,7 @@ static func has_available_venue() -> bool:
 func _can_visit(key: String) -> bool:
 	if local_only:
 		return false
-	return key == "trading" if market_only else venue_available(key)
+	return key == "trading" if market_only else (venue_available(key) or (key == "trading" and offer_first_broker))
 
 
 static func _venue_label(key: String) -> String:
@@ -91,7 +94,7 @@ static func _venue_label(key: String) -> String:
 	return FILM.line(key)
 
 
-static func destinations(outing_key: String, brokerage_only := false, only_local := false) -> Array[String]:
+static func destinations(outing_key: String, brokerage_only := false, only_local := false, first_broker := false) -> Array[String]:
 	var available: Array[String] = []
 	if brokerage_only:
 		available.append("trading")
@@ -101,15 +104,15 @@ static func destinations(outing_key: String, brokerage_only := false, only_local
 	if only_local:
 		return available
 	for key: String in GAMES:
-		if venue_available(key):
+		if venue_available(key) or (key == "trading" and first_broker):
 			available.append(key)
 	return available
 
 
-static func menu_title(outing_key := "", brokerage_only := false) -> String:
+static func menu_title(outing_key := "", brokerage_only := false, only_local := false) -> String:
 	if LATER.STEPS.has(outing_key):
 		return LATER.line(outing_key)
-	var available := destinations(outing_key, brokerage_only)
+	var available := destinations(outing_key, brokerage_only, only_local)
 	if available.size() == 1:
 		return _venue_label(available[0])
 	return FILM.line("nearby") if not outing_key.is_empty() else LocaleManager.ui("투자 · 도박", "Investing & Gambling")
@@ -142,11 +145,11 @@ func _ready() -> void:
 	column.custom_minimum_size.x = 320
 	UIStyle.apply_notice_spacing(column, 12)
 	panel.add_child(column)
-	column.add_child(UIStyle.make_label(menu_title(outing, market_only), 28, UIStyle.C_TEXT_PRIMARY, true))
+	column.add_child(UIStyle.make_label(menu_title(outing, market_only, local_only) if not outing.is_empty() or market_only else FILM.line("month_visit"), 28, UIStyle.C_TEXT_PRIMARY, true))
 	balance = UIStyle.make_label(_cash_balance(), 20, UIStyle.C_TEXT_PRIMARY)
 	column.add_child(balance)
 	column.add_child(HSeparator.new())
-	var available := destinations(outing, market_only, local_only)
+	var available := destinations(outing, market_only, local_only, offer_first_broker)
 	direct_entry = available.size() == 1
 	var rows := available.duplicate()
 	rows.append("back")
@@ -436,7 +439,7 @@ func _leave() -> void:
 	if outing == "store" and is_instance_valid(outing_panel):
 		FILM.shop_visit().erase("page")
 		visit_finished.emit()
-	if (direct_entry or is_instance_valid(outing_panel)) and save_warning.visible:
+	if save_warning.visible:
 		visit_finished.emit()
 		if save_warning.visible:
 			return

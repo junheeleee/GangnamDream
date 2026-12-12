@@ -1400,10 +1400,6 @@ func _left_filing_counter() -> bool:
 		and _story_source_paragraph_index(_para_index) == _story_source_paragraph_index(_paragraphs.size() - 1)
 
 
-func _broker_at_sangchul() -> bool:
-	return not _read_only_replay and FULL_STORY_FLOW.is_full_run() and _current.get("id") == YEAR_ONE_CONTINUITY.BROKER_CONVERSATION and _showing_choices and not _pending_after_result
-
-
 const LATER_OUTINGS := preload("res://systems/LaterOutings.gd")
 
 func _available_outing() -> String:
@@ -1422,19 +1418,16 @@ func _available_outing() -> String:
 func _refresh_activities_label() -> void:
 	if is_instance_valid(_activities_button):
 		var outing := _available_outing()
-		_activities_button.visible = not outing.is_empty() or (not _appointment_in_progress() and FREE_ACTIVITIES.has_available_venue())
-		var title := FREE_ACTIVITIES.menu_title(outing)
+		_activities_button.visible = not outing.is_empty()
+		var title := FREE_ACTIVITIES.menu_title(outing, false, true) if not outing.is_empty() else ""
 		_activities_button.text = "%s  [%s]" % [title, ControllerHints.shoulder_r()]
 
 
-func _open_free_activities(broker_introduction := false) -> void:
+func _open_free_activities() -> void:
 	var outing := _available_outing()
 	if _appointment_in_progress() and not LATER_OUTINGS.STEPS.has(outing):
 		return
-	if broker_introduction:
-		if not _broker_at_sangchul():
-			return
-	elif _available_outing().is_empty() and not FREE_ACTIVITIES.has_available_venue():
+	if outing.is_empty():
 		return
 	if not FULL_STORY_FLOW.is_full_run() or not FULL_STORY_FLOW.valid_session() or _read_only_replay or GameState.is_game_over \
 			or is_instance_valid(_activities) or is_instance_valid(_interaction_beat) \
@@ -1445,10 +1438,9 @@ func _open_free_activities(broker_introduction := false) -> void:
 	_pause_story_countdown_for_settings()
 	_reset_advance_hold()
 	_activities = FREE_ACTIVITIES.new()
-	_activities.market_only = broker_introduction
-	_activities.outing = "" if broker_introduction else outing
+	_activities.outing = outing
 	_activities.scene_place = _event_background_id if not _event_background_id.is_empty() else _opening_background_id()
-	_activities.local_only = _appointment_in_progress() or outing in ["ticket", "copy", "fees", "clinic"]
+	_activities.local_only = true
 	var scene_id := str(_current.get("id", ""))
 	if DECISION_PHONE.shift_at_dawn(scene_id, _pending_result_choice_index, _pending_after_result) and _story_source_paragraph_index(_para_index) == 0:
 		_activities.shift_source = scene_id
@@ -10435,13 +10427,6 @@ func _show_choices():
 					var idx := int(button.get_meta("choice_index"))
 					button.text = "%d.  %s" % [button.get_meta("choice_display_num"), YEAR_TWO.choice_text(YEAR_TWO.LOSS, idx, _current.choices[idx].text)])
 		_choice_box.add_child(picker)
-	if _broker_at_sangchul():
-		var broker := Button.new()
-		broker.name = "SangchulBrokerage"
-		broker.text = YEAR_ONE_CONTINUITY.line("broker")
-		broker.custom_minimum_size.y = 48
-		broker.pressed.connect(_open_free_activities.bind(true))
-		_choice_box.add_child(broker)
 	var tw := create_tween()
 	tw.tween_property(_choice_box, "modulate:a", 1.0, 0.12)
 	for i in range(_choice_box.get_child_count()):

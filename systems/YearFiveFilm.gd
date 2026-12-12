@@ -21,6 +21,47 @@ const PETITION_WEEKS := [229, 230, 231, 232]
 const FAR_FROM_GOAL_WON := 2_500_000_000.0
 
 
+# An evening of the player's own on an otherwise empty week. A save entering
+# later in the year only receives the parts for which it has an actual choice.
+static func walk_beat(month_index: int) -> Dictionary:
+	if month_index not in [53, 55, 58]:
+		return {}
+	var book: Dictionary = GameState.flags.get("sinchon_walk", {})
+	var route := int(book.get("route", -1))
+	var memory := int(book.get("memory", -1))
+	var key := ""
+	var options: Array[String] = []
+	var place := "current_housing"
+	var entry := ""
+	match month_index:
+		53:
+			if book.has("route"):
+				return {}
+			entry = "route"
+			key = "route_first"
+			options.assign(["route_walk", "route_voice"])
+		55:
+			if route not in [0, 1] or book.has("memory"):
+				return {}
+			entry = "memory"
+			if route == 0:
+				key = "route_street"
+				place = "sinchon_bus_stop_distant_bus_night"
+				options.assign(["route_corner", "route_bus"])
+			else:
+				key = "route_record"
+				options.assign(["route_keep", "route_short"])
+		58:
+			if route not in [0, 1] or memory not in [0, 1] or book.has("finished"):
+				return {}
+			entry = "finished"
+			key = "route_end_%d%d" % [route, memory]
+	var labels: Array[String] = []
+	for option in options:
+		labels.append(str(WORDS.data[option][LocaleManager.language]))
+	return {"entry": entry, "text": str(WORDS.data[key][LocaleManager.language]), "place": place, "options": labels}
+
+
 static func scheduled(week: int, father_passed: bool) -> String:
 	if FILM.week_has_choice(week):
 		return ""

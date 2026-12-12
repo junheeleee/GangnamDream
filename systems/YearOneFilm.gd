@@ -24,6 +24,10 @@ const FREE_EVENING_BACKGROUNDS := ["current_housing", "goshiwon_room", "goshiwon
 const FREE_EVENING_EVENTS := ["arc_job_vs_invest", "arc_first_job_week"]
 const CALL := "arc_y1_close_hyunsu_call"
 const FIRST_MEETINGS := {
+	"jiyeon": ["arc_jiyeon_01_crash"],
+	"jaehyuk": ["arc_jaehyuk_01_reunion"],
+	"hyunsu": ["arc_intro_04_hyunsu"],
+	"mentor": ["racetrack_mentor_meet"],
 	"sangchul": ["arc_sangchul_01_meet", "arc_sangchul_ng_meet", "sangchul_meet"],
 	"daeun": ["arc_daeun_01_meet", "arc_daeun_ng_meet"],
 }
@@ -39,6 +43,34 @@ const LABELS := {
 	"work": ["직장", "Work"],
 	"close": ["닫기", "Close"],
 }
+
+# At the next month-end the notebook returns to exactly what this player did.
+static func month_afterword(closed: int) -> Dictionary:
+	for entry: Dictionary in GameState.event_log:
+		var elapsed := closed - int(entry.get("turn", 0))
+		if elapsed < 4 or elapsed > 7:
+			continue
+		var key := "echo_%s_%d" % [entry.get("event_id", ""), int(entry.get("choice_index", -1))]
+		if LINES.data.has(key):
+			return {"event": entry.event_id, "body": GameState.format_event_text(line(key))}
+	return {}
+
+
+static func notebook_return(closed: int) -> String:
+	var note: Dictionary = GameState.flags.get("month_notebook", {}).get(str(closed - 4), {})
+	if int(note.get("closed", 0)) != closed - 4:
+		return ""
+	var key := "note_%s_%d" % [note.get("event", ""), 2 + int(note.get("index", -3))]
+	return line(key) if LINES.data.has(key) else ""
+
+
+static func ready_for_daeun_invitation() -> bool:
+	var visit := shop_visit()
+	var counter_week := int(choice_receipt(DAEUN).get("turn", 0))
+	if counter_week > 0:
+		return GameState.turn >= counter_week + 4
+	return int(visit.get("week", 0)) > 0 and GameState.turn >= int(visit.week) + 4 and (visit.get("spoke", false) or visit.has("eggs_paid"))
+
 
 static func shop_regular_can_meet_mentor(week: int) -> bool:
 	if week not in [28, 32, 33, 34, 41, 42] or not read("arc_daeun_01_meet"):
@@ -170,6 +202,14 @@ static func outing_for(id: String, free_evening: bool, after_result: bool) -> St
 static func with_store_greeting(id: String, source: String) -> String:
 	if id not in [DAEUN, DAEUN_REGULAR]:
 		return source
+	if id == DAEUN_REGULAR:
+		var last := -1
+		for entry: Dictionary in GameState.event_log:
+			if entry.get("event_id") == DAEUN and entry.get("counter_clock", false):
+				last = int(entry.get("choice_index", -1))
+				break
+		if last >= 0 and last < 3:
+			return line("counter_clock_%d" % last) + "\n\n" + source
 	var visit := shop_visit()
 	var other := DAEUN_REGULAR if id == DAEUN else DAEUN
 	if visit.is_empty() or int(choice_receipt(other).get("turn", 0)) > int(visit.week):
@@ -288,8 +328,16 @@ static func meeting_week(person: String) -> int:
 	return 0
 
 
+static func room_for_introduction(week: int) -> bool:
+	for person: String in FIRST_MEETINGS:
+		var previous := meeting_week(person)
+		if previous > 0 and week >= previous and week - previous < 5:
+			return false
+	return true
+
+
 static func first_meeting_due(person: String, week: int) -> bool:
-	if week < 15 or GameState.cast_has_met(person):
+	if week < 15 or GameState.cast_has_met(person) or not room_for_introduction(week):
 		return false
 	var other := "daeun" if person == "sangchul" else "sangchul"
 	var other_week := meeting_week(other)
@@ -408,8 +456,8 @@ static func _office_visit_available() -> bool:
 static func options(root: String) -> Dictionary:
 	var choices := {}
 	match root:
-		DAEUN:
-			choices[DAEUN] = "daeun"
+		DAEUN, DAEUN_REGULAR:
+			choices[root] = "daeun"
 			choices[PASS] = "close"
 		JIYEON:
 			if shared_number():
@@ -421,7 +469,7 @@ static func options(root: String) -> Dictionary:
 				choices[PASS] = "close"
 		REENTRY:
 			if read("arc_daeun_01_meet") and not read(DAEUN_REGULAR):
-				choices[DAEUN_REGULAR] = "daeun"
+				choices[DAEUN_REGULAR if ready_for_daeun_invitation() else DAEUN] = "daeun"
 			if shared_number() and not read(FRIDAY):
 				choices[FRIDAY if read(JIYEON) else JIYEON] = "jiyeon"
 			if GameState.housing != "gosiwon" and read("arc_housing_new_life") and read("arc_hyunsu_night_talk"):

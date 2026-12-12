@@ -807,9 +807,7 @@ func _refresh() -> void:
 	var change := _quote_change(_selected) + "  " + _word("month_change") if hist.size() >= 2 else _word("no_history")
 	_chart_head.text = "[font_size=29][b]%s[/b][/font_size]   %s" % [_quote_price(price), change]
 	if qty > 0:
-		var estimated := bool(owned.get("cost_estimated", not owned.has("cost_won")))
-		var pnl := roundi(qty * price) - MARKET.position_cost(owned)
-		_chart_head.text += "\n%s %s   ·   %s %s" % [_word("positions"), _quote_price(qty * price), _word("estimated" if estimated else "since"), LocaleManager.format_whole_won(pnl, true)]
+		_chart_head.text += "\n" + MARKET.position_text(MARKET.position_summary(owned, price))
 	_chart.refresh(_selected)
 	_build_trade_controls(cash, qty, price, GameState.action_points)
 	_refresh_bank_row()
@@ -856,6 +854,8 @@ func _refresh_ticket() -> void:
 	for i in ratio_row.get_child_count():
 		_mark(ratio_row.get_child(i), i == _ratio_index)
 	_basis.text = "%s   %s" % [_word("cash_share") if buying else _word("holding_share"), _quote_price(cash) if buying else String.num(qty, 6)]
+	if qty > 0.0 and _tabs.visible:
+		_basis.text += "\n" + MARKET.position_text(MARKET.position_summary(GameState.portfolio[_selected], price))
 	var after := cash + float(order.cash_change)
 	var rent := float(GameState.get_housing_expense())
 	var amounts := [order.gross, order.fee, after, rent, after - rent]

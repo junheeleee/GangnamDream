@@ -664,7 +664,9 @@ func _drive_main(main: Node) -> bool:
 		return false
 	var reading := main.get_node_or_null("YearOneReading")
 	if is_instance_valid(reading):
-		if not reading.advance.disabled:
+		if not reading.choice_buttons.is_empty() and not reading.choice_buttons[0].disabled:
+			await _activate_button(reading.choice_buttons[0])
+		elif not reading.advance.disabled:
 			await _send_key(KEY_ENTER)
 		return false
 	var current_turn := int(GameState.turn)

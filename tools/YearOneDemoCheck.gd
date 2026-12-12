@@ -186,22 +186,19 @@ func _drive_story(story: Node) -> void:
 		await _check_story_cash(story)
 		if _fatal:
 			return
-	if OS.get_environment("FREE_ACTIVITY_CHECK") == "1" and not free_visits_checked \
-			and story._current.get("id", "") == "story_pressure" and story.can_manual_save_story():
-		free_visits_checked = true
-		if not await _check_free_visits(story):
-			_fail("first-week activity entry, repeated settlement, save or return differs")
-			return
+	if story.can_manual_save_story() and story._available_outing().is_empty() and is_instance_valid(story._activities_button) and story._activities_button.visible:
+		_fail("free venues interrupted a story")
+		return
 	await super(story)
 
 
-func _check_free_visits(story: Node) -> bool:
+func _check_free_visits(main: Node, desk: Node) -> bool:
 	var week: int = GameState.turn
 	var before: float = GameState.money
 	var ap: int = GameState.action_points
-	var paragraph: int = story._para_index
-	await _press_pad(JOY_BUTTON_RIGHT_SHOULDER)
-	var hub: Node = story._activities
+	desk.find_child("OpenBrokerage", true, false).grab_focus()
+	await _press_pad(JOY_BUTTON_A)
+	var hub: Node = main._payday_broker
 	if not is_instance_valid(hub) or not hub.buttons.trading.has_focus():
 		_fail("free activities: menu focus")
 		return false
@@ -216,18 +213,41 @@ func _check_free_visits(story: Node) -> bool:
 		tab.grab_focus()
 		await _press_pad(JOY_BUTTON_A)
 	for i in range(4):
-		var ratio := _find_visible_meta_value_button(board, "trading_focus_key", "buy:0")
-		var review := _find_visible_meta_value_button(board, "trading_focus_key", "review_order")
-		if ratio == null or review == null:
-			_fail("free activities: order form or review button unavailable")
+		var ratio := _find_visible_meta_value_button(board, "trading_focus_key", "buy:1")
+		if ratio == null:
+			_fail("free activities: buy ratio unavailable")
 			return false
 		ratio.grab_focus()
 		await _press_pad(JOY_BUTTON_A)
+		var review := _find_visible_meta_value_button(board, "trading_focus_key", "review_order")
+		if review == null:
+			_fail("free activities: purchase below minimum or review unavailable")
+			return false
 		review.grab_focus()
 		await _press_pad(JOY_BUTTON_A)
 		await _press_pad(JOY_BUTTON_A)
 	if board.filled_orders() != 4 or GameState.money >= before:
 		_fail("free activities: four consecutive fills")
+		return false
+	var market := preload("res://systems/InvestmentSystem.gd")
+	var position: Dictionary = GameState.portfolio.get("kospi_etf", {})
+	var quoted := market.position_summary(position, GameState.market_prices.kospi_etf)
+	if quoted.cost != roundi(before - GameState.money) or not board._chart_head.text.contains(market.position_text(quoted)):
+		_fail("brokerage basis differs from actual settled cash")
+		return false
+	var sell := _find_visible_meta_value_button(board, "trading_focus_key", "side:sell")
+	sell.grab_focus()
+	await _press_pad(JOY_BUTTON_A)
+	var sale: Dictionary = board.inv.sale_quote("kospi_etf", board.SELL_RATIOS[0])
+	var sale_review := _find_visible_meta_value_button(board, "trading_focus_key", "review_order")
+	sale_review.grab_focus()
+	await _press_pad(JOY_BUTTON_A)
+	if not board._review_amounts.text.contains(FLOW.TRADING_SESSION.sale_line(sale)):
+		_fail("sell review differs from the fee-adjusted realized gain")
+		return false
+	await _press_pad(JOY_BUTTON_A)
+	if int(GameState.portfolio.kospi_etf.cost_won) != int(quoted.cost) - int(sale.cost_won):
+		_fail("partial sale left the wrong cost basis")
 		return false
 	var trading_net: float = GameState.money - before
 	await _press_pad(JOY_BUTTON_B)
@@ -253,12 +273,14 @@ func _check_free_visits(story: Node) -> bool:
 			_fail("demo admitted an excluded venue: " + excluded)
 			return false
 	await _press_pad(JOY_BUTTON_B)
-	if get_tree().paused or story._para_index != paragraph or GameState.turn != week or GameState.action_points != ap:
+	if get_tree().paused or main._full_story_pending_month_cash().is_empty() or GameState.turn != week or GameState.action_points != ap:
 		_fail("free activities: story position")
 		return false
-	await _press_pad(JOY_BUTTON_RIGHT_SHOULDER)
+	var reopened := main.modal_layer.get_node_or_null("JanuaryReceipt") as Control
+	reopened.find_child("OpenBrokerage", true, false).grab_focus()
 	await _press_pad(JOY_BUTTON_A)
-	if not is_instance_valid(story._activities.session) or not GameState.portfolio.has("kospi_etf"):
+	await _press_pad(JOY_BUTTON_A)
+	if not is_instance_valid(main._payday_broker.session) or not GameState.portfolio.has("kospi_etf"):
 		_fail("free activities: second visit")
 		return false
 	await _press_pad(JOY_BUTTON_B)
@@ -270,7 +292,7 @@ func _check_free_visits(story: Node) -> bool:
 			or save.state.flags.free_activity_cash[str(week)].get("gambling", 0) != totals.get("gambling", 0):
 		_fail("free activities: disk cash ledger wallet=%s saved=%s observed=%s / %s totals=%s" % [GameState.money, save.state.money, trading_net, GameState.money - before - trading_net, totals])
 		return false
-	print("FREE_ACTIVITIES_CHECK_OK week=%d orders=4 watched=1 venues=2 blocked=2 reopen=1 save=1" % week)
+	print("FREE_ACTIVITIES_CHECK_OK week=%d orders=5 watched=1 venues=2 blocked=2 reopen=1 save=1" % week)
 	return true
 
 
@@ -327,6 +349,12 @@ func _check_first_meeting_pace() -> bool:
 
 
 func _drive_main(main: Node) -> bool:
+	var desk = main.modal_layer.get_node_or_null("JanuaryReceipt")
+	if OS.get_environment("FREE_ACTIVITY_CHECK") == "1" and not free_visits_checked and is_instance_valid(desk) and desk.is_visible_in_tree() and desk.offer_broker and not desk.continue_button.disabled:
+		free_visits_checked = true
+		if not await _check_free_visits(main, desk):
+			_fail("month-end visit, settlement, save or return differs")
+		return false
 	if SceneTransition.card_blocks_input():
 		return false
 	if GameState.turn == 45 and not checked_calendar_dismiss:
@@ -368,7 +396,16 @@ func _drive_main(main: Node) -> bool:
 		if is_instance_valid(receipt) and receipt.is_visible_in_tree():
 			var closing_week := int(receipt.continue_button.get_meta("full_story_month_cash_confirm"))
 			if closing_week in [4, 8, 12] and closing_week not in receipts_checked:
-				if receipt.continue_button.disabled or not receipt.continue_button.has_focus():
+				if receipt.continue_button.disabled:
+					return false
+				if receipt.journal_button.visible and receipt.journal_button.has_focus():
+					await _press_pad(JOY_BUTTON_A)
+					if not receipt.get_node("MonthJournal").is_visible_in_tree():
+						_fail("month journal is not accessible from initial focus")
+						return false
+					await _press_pad(JOY_BUTTON_B)
+					await _press_pad(JOY_BUTTON_DPAD_RIGHT)
+				if not receipt.continue_button.has_focus():
 					return false
 				if not await _check_receipt_details(main, receipt):
 					_fail("receipt value or pad return differs at W%d" % closing_week)
@@ -559,8 +596,8 @@ func _check_receipt_details(main: Node, receipt: Node) -> bool:
 	var headline := str(causes.get_child(0).text)
 	if causes.get_child(1).text != details.get(headline):
 		return false
-	if snap.closing_turn == 4 and free_visits_checked:
-		var played: Dictionary = GameState.flags["free_activity_cash"]["1"]
+	if snap.closing_turn == 8 and free_visits_checked:
+		var played: Dictionary = GameState.flags["free_activity_cash"]["5"]
 		for kind in played:
 			if int(snap.activity_cash.get(kind, 0)) != int(played[kind]):
 				return false

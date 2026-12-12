@@ -34,7 +34,7 @@ func present(root: String, options: Dictionary) -> void:
 	var title := Label.new()
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	title.text = FILM.label("calendar" if root == FILM.DOOR else "contacts")
-	if root == FILM.DAEUN:
+	if root in [FILM.DAEUN, FILM.DAEUN_REGULAR]:
 		title.text = LocaleManager.ui("새벽 외출", "Out before dawn")
 	header.add_child(title)
 	if root == FILM.DOOR:
@@ -56,10 +56,10 @@ func present(root: String, options: Dictionary) -> void:
 	for id: String in options:
 		var button := Button.new()
 		button.text = FILM.label(options[id])
-		if (root == FILM.DAEUN and id == FILM.DAEUN) or (root == FILM.REENTRY and id == "arc_daeun_02_regular" and not FILM.has_first_name()):
+		if id in [FILM.DAEUN, FILM.DAEUN_REGULAR] or (root == FILM.REENTRY and id == "arc_daeun_02_regular" and not FILM.has_first_name()):
 			button.text = LocaleManager.ui("편의점에 들른다", "Stop by the convenience store")
 		if options[id] == "close":
-			button.text = FILM.line("stay_home" if root == FILM.DAEUN else "leave_phone")
+			button.text = FILM.line("stay_home" if root in [FILM.DAEUN, FILM.DAEUN_REGULAR] else "leave_phone")
 		if root == FILM.FRIDAY:
 			button.text = FILM.line("decline_friday" if id == FILM.PASS else "keep_friday")
 		button.custom_minimum_size.y = 52 if root == FILM.DOOR else 44

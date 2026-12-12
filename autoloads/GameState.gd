@@ -2730,6 +2730,7 @@ func apply_choice(event, authored_choice) -> bool:
 		"event_id": event.get("id", ""),
 		"choice_index": receipt_choice_index,
 		"choice": format_event_text(str(choice.get("text", ""))),
+		"language": LocaleManager.language,
 		"result": format_event_text(str(choice.get("result_text", ""))),
 	}
 	if workday_employed:
@@ -2781,6 +2782,8 @@ func apply_choice(event, authored_choice) -> bool:
 	if choice_cash != 0 and _full_story_run():
 		event_entry["choice_cash"] = choice_cash
 	record_scene_fact(id, receipt_choice_index)
+	if id == "arc_y1_daeun_second_crossing":
+		event_entry["counter_clock"] = true
 	event_log.append(event_entry)
 	if CAREER_CONTRACT.owns(id):
 		career_contract_receipts[str(int(turn))] = {"event_id": id, "choice_index": receipt_choice_index}

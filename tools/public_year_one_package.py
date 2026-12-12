@@ -114,6 +114,9 @@ def project(stage):
         if year == "four":
             verify_crisis_words(rows)
         write(path, rows)
+    path = stage / "locale/year_one_continuity.json"
+    write(path, {key: value for key, value in read(path).items()
+                 if not key.startswith(("echo_arc_", "note_arc_")) or key.rsplit("_", 1)[0][5:] in events})
     write(stage / "locale/later_outings.json", {})
     story_mode = stage / "scenes/StoryMode.gd"
     script = story_mode.read_text()

@@ -432,5 +432,96 @@
     "ja": "手帳の30億ウォンを一度は超えた。今日の資産を書けば、またその下だ。\n\nなぜ江南なのか。最初に浮かんだのは父の借金だった。",
     "zh-CN": "我曾超过本子上写的三十亿韩元。今天记下资产，又在它之下了。\n\n有人问为什么是江南，我先想到的是父亲的债。",
     "zh-TW": "我曾超過本子上寫的三十億韓元。今天記下資產，又在它之下了。\n\n有人問為什麼是江南，我先想到的是父親的債。"
+  },
+  "route_first": {
+    "ko": "휴대폰 지도의 저장 목록 맨 밑에 별 하나가 남아 있었다. ‘신촌. 큰길에서 왼쪽.’ 서울에 온 첫날 길을 잃지 않으려고 붙여 둔 이름이었다. 지금 지도에는 출구 번호가 또렷한데 그때의 그는 왼쪽이라는 말 하나가 더 필요했다.\n\n손가락으로 골목을 따라가다 정류장에서 멈췄다. 지도가 기억하는 길과 자기가 기억하는 길이 여기서 갈렸다.",
+    "en": "At the bottom of his saved places was a single star. “Sinchon. Left off the main road.” He’d named it on his first day in Seoul so he wouldn’t get lost. The exit number was perfectly clear on the map. Back then he’d needed the word “left.”\n\nHis finger followed the alley as far as the bus stop. Here the route on the map parted ways with the one he remembered.",
+    "ja": "地図の保存リストの底に星が一つ残っていた。「新村。大通りから左」。ソウルに来た日、迷わないよう自分でつけた名前だ。出口番号は地図にはっきりある。あの日は「左」の二文字が必要だった。\n\n指で路地をたどり、バス停で止めた。地図の道と記憶の道はここで分かれた。",
+    "zh-CN": "地图收藏的最下面剩着一颗星。“新村。大路左转。”来首尔的第一天，他怕迷路，亲手取了这个名字。地图上的出口编号很清楚，那时的他却还需要“左转”两个字。\n\n手指沿着巷子划到车站停下。地图里的路和他记得的路，从这里分开了。",
+    "zh-TW": "地圖收藏最底下留著一顆星。「新村。大路左轉。」來首爾的第一天，他怕迷路，親手取了這個名字。地圖上的出口編號很清楚，那時的他卻還需要「左轉」兩個字。\n\n手指沿著巷子滑到公車站停下。地圖上的路和他記得的路，從這裡分開了。"
+  },
+  "route_walk": {
+    "ko": "그 길을 다시 걸을 저녁을 달력에 표시한다",
+    "en": "Set aside an evening to walk the route",
+    "ja": "あの道を歩く夜に丸をつける",
+    "zh-CN": "在日历上留个晚上，重走那条路",
+    "zh-TW": "在行事曆上留個晚上，重走那條路"
+  },
+  "route_voice": {
+    "ko": "지도는 덮고 기억나는 길을 녹음한다",
+    "en": "Close the map and record the route from memory",
+    "ja": "地図を閉じ、覚えている道順を録音する",
+    "zh-CN": "关掉地图，凭记忆录下路线",
+    "zh-TW": "關掉地圖，憑記憶錄下路線"
+  },
+  "route_street": {
+    "ko": "표시해 둔 저녁, 신촌 큰길에서 왼쪽으로 돌았다. 돌아보니 버스정류장 유리에 제 등이 잠깐 비쳤다. 첫날엔 이쯤에서 가방을 길바닥에 놓고 두 손으로 휴대폰을 들었었다.\n\n지금은 정류장 이름을 읽기 전에 발이 다음 모퉁이를 알고 있었다. 집 쪽으로 가는 버스가 멀리서 들어오고 있었다.",
+    "en": "On the evening he’d marked, he turned left off the main road. His back flickered in the glass of the bus shelter. On that first day he’d put his bag on the pavement to hold his phone with both hands.\n\nNow his feet knew the next corner before he could read the stop’s name. A bus heading toward home was coming.",
+    "ja": "印をつけた夜、新村の大通りを左に曲がった。バス停のガラスに背中が映った。最初の日はこの辺で鞄を地面に置き、両手で携帯を持った。\n\n今は停留所の名を読む前に足が次の角を覚えていた。家の方へ行くバスが近づいてくる。",
+    "zh-CN": "在标好的那个晚上，他从新村的大路向左拐。车站玻璃上映出他的后背。头一回来时，他在这附近把包放在地上，好腾出两只手拿手机。\n\n如今还没看清站名，脚就认出了下一个拐角。开往家那边的公交车正从远处驶来。",
+    "zh-TW": "在圈好的那個晚上，他從新村的大路左轉。站牌玻璃映出他的背影。頭一回來時，他在這附近把包放在地上，好空出兩隻手拿手機。\n\n如今還沒看清站名，雙腳就認出了下一個轉角。往家那邊去的公車正從遠處駛來。"
+  },
+  "route_corner": {
+    "ko": "다음 정류장까지 더 걷는다",
+    "en": "Walk to the next stop",
+    "ja": "次の停留所まで歩く",
+    "zh-CN": "再走到下一站",
+    "zh-TW": "再走到下一站"
+  },
+  "route_bus": {
+    "ko": "여기서 버스를 타고 창밖으로 길을 본다",
+    "en": "Take the bus and watch the street through the window",
+    "ja": "ここで乗り、窓から道を見る",
+    "zh-CN": "在这里上车，隔窗看那条路",
+    "zh-TW": "在這裡上車，隔窗看那條路"
+  },
+  "route_record": {
+    "ko": "자기 목소리로 길을 듣는 건 낯설었다. “왼쪽으로 가서….” 이어폰에서 신호음 같은 게 들렸다. 다시 들어 보니 길을 떠올리는 동안 자기가 입으로 낸 소리였다.\n\n녹음은 정류장 이름이 나오기 전에 뚝 끊겨 있었다. 편집 막대 왼쪽에는 아는 길이, 오른쪽에는 한참 동안 말을 고르는 숨소리가 있었다.",
+    "en": "It was strange to hear directions in his own voice. “Turn left and…” Something in his earphones sounded like a signal. Listening again, he realized he’d made the sound while trying to remember.\n\nThe recording stopped short of the stop’s name. On the left of the edit bar were the directions. On the right was a long breath as he searched for a word.",
+    "ja": "自分の声で道順を聞くのは変な感じだった。「左に行って……」信号のような音がした。聞き返すと、思い出そうとして自分が口で出した音だった。\n\n録音は停留所の名の手前で切れていた。編集バーの左に道順があり、右には言葉を探す長い息があった。",
+    "zh-CN": "听自己的声音指路，有点陌生。“左转，然后……”耳机里像是响了一声提示音。又听一遍，才发现是自己回想时嘴里发出的声音。\n\n还没说到站名，录音就断了。剪辑条左边是记得的路，右边是一段找不到词的呼吸声。",
+    "zh-TW": "聽自己的聲音指路，有點陌生。「左轉，然後……」耳機裡像是響了一聲提示音。又聽一遍，才發現是自己回想時嘴裡發出的聲音。\n\n還沒說到站名，錄音就斷了。剪輯列左邊是記得的路，右邊是一段找不到詞的呼吸聲。"
+  },
+  "route_keep": {
+    "ko": "말을 고르는 숨까지 남긴다",
+    "en": "Keep the breath between words",
+    "ja": "言葉を探した息も残す",
+    "zh-CN": "把犹豫时的呼吸也留下",
+    "zh-TW": "把猶豫時的呼吸也留下"
+  },
+  "route_short": {
+    "ko": "처음 오는 사람이 들을 한 문장만 다시 녹음한다",
+    "en": "Record one sentence for someone arriving for the first time",
+    "ja": "初めて来る人に向けて一文だけ録り直す",
+    "zh-CN": "给第一次来的人重录一句话",
+    "zh-TW": "給第一次來的人重錄一句話"
+  },
+  "route_end_00": {
+    "ko": "정류장 이름을 지도에 덧붙이려다 말았다. 다음 정류장까지 걸어가서야 알았던 건 이름이 아니었다. 첫날 그렇게 멀게만 보였던 두 지붕 사이가 이제 노래 한 곡보다 짧았다. 별표의 이름은 ‘신촌. 큰길에서 왼쪽.’ 그대로 뒀다.",
+    "en": "He almost added the stop’s name to the map. The name wasn’t what the walk had taught him. Those two roofs had seemed so far apart on his first day. Now the space between them took less than a song. He kept the star’s old name.",
+    "ja": "地図に停留所名を足しかけてやめた。歩いて分かったのは名前ではなかった。初日には遠く見えた二つの屋根の間が今では一曲より短い。星の名前はそのままにした。",
+    "zh-CN": "他差点在地图上补写站名。走到下一站才明白的并不是名字。第一天显得很遥远的两处屋顶，如今走过去还不到一首歌。他没改星标的名字。",
+    "zh-TW": "他差點在地圖上補寫站名。走到下一站才明白的並不是名字。第一天顯得很遙遠的兩處屋頂，如今走過去還不到一首歌。他沒改星號的名字。"
+  },
+  "route_end_01": {
+    "ko": "버스 창에 비친 자신과 정류장 유리에 비쳤던 자신이 자꾸 겹쳤다. 처음 서울에 온 날에는 탄 버스가 제대로 가는지만 봤다. 이번엔 내릴 곳을 아니까 지나치는 골목도 볼 수 있었다. 지도에 별 하나를 더 찍었다. 내릴 곳보다 하나 앞선 정류장이었다.",
+    "en": "He kept picturing himself in the bus window and in the shelter glass. On his first day he’d watched only to see if the bus was going the right way. Knowing where to get off had freed him to see the alleys. He starred the stop just before his own.",
+    "ja": "車窓とバス停のガラスに映った自分が重なった。初日は正しい方向へ行くかしか見ていなかった。今は降りる場所を知っているから路地まで見えた。一つ手前の停留所に星をつけた。",
+    "zh-CN": "他总想起车窗里和站台玻璃上的自己。刚来那天，只顾看车有没有坐反。这次知道在哪下，才看得到经过的小巷。他又标了一颗星，是要下车的前一站。",
+    "zh-TW": "他總想起車窗裡和站牌玻璃上的自己。剛來那天，只顧看車有沒有坐反。這次知道在哪下，才看得到經過的巷子。他又標了一顆星，是要下車的前一站。"
+  },
+  "route_end_10": {
+    "ko": "녹음을 다시 틀어 놓고 이번에는 같이 숨을 쉬어 봤다. 그때의 숨이 지금 자기보다 조금 길었다. 서둘러 끊지 않길 잘했다. 파일 이름을 날짜에서 ‘신촌 가는 길’로 바꾸고 이어폰을 뺐다.",
+    "en": "This time he tried breathing along with the recording. His breath back then lasted a little longer than it did today. He was glad he’d kept it. He renamed the file “The way to Sinchon” and took out his earphones.",
+    "ja": "録音に合わせて息をしてみた。あの時の息は今より少し長かった。切らなくてよかった。日付だったファイル名を「新村への道」に変え、イヤホンを外した。",
+    "zh-CN": "重放录音时，他试着跟里面的自己一起呼吸。那时的气息比现在长一点。幸好没剪掉。他把文件名从日期改成“去新村的路”，摘下耳机。",
+    "zh-TW": "重播錄音時，他試著跟裡面的自己一起呼吸。那時的氣息比現在長一點。幸好沒剪掉。他把檔名從日期改成「去新村的路」，摘下耳機。"
+  },
+  "route_end_11": {
+    "ko": "새로 녹음한 한 문장은 길을 한 번도 틀리지 않았다. 다만 다 듣고 나면 그 말을 한 사람이 보이지 않았다. 이번엔 지우지 않고 그 뒤에 덧붙였다. “나도 처음엔 거기서 한참 서 있었어요.”",
+    "en": "The new sentence gave flawless directions. But by the end, the person giving them had disappeared. He kept the sentence and added something after it. “My first time, I stood there a long while too.”",
+    "ja": "録り直した一文は一度も道を間違えなかった。でも最後まで聞くと声の主が見えなかった。消さずに言葉を添えた。「僕も最初は、そこでずいぶん立っていました」",
+    "zh-CN": "重录的那一句把路说得一点没错。可听到最后，指路的人反倒不见了。这次他没删，只在后面补了一句：“我第一次也在那里站了很久。”",
+    "zh-TW": "重錄的那一句把路說得一點沒錯。可聽到最後，指路的人反倒不見了。這次他沒刪，只在後面補了一句：「我第一次也在那裡站了很久。」"
   }
 }

@@ -1089,9 +1089,11 @@ func _full_story_show_pending_month_cash() -> bool:
 
 func _save_payday_visit() -> void:
 	var view: Dictionary = GameState.flags["full_story_month_cash_view"]
+	var legacy: bool = view.get("broker_requested", false)
 	view.erase("broker_requested")
 	if not SaveManager.autosave():
-		view["broker_requested"] = true
+		if legacy:
+			view["broker_requested"] = true
 		_payday_broker.save_warning.show()
 	else:
 		_payday_broker.save_warning.hide()
@@ -1099,7 +1101,21 @@ func _save_payday_visit() -> void:
 
 func _return_from_payday_visit() -> void:
 	_payday_broker = null
-	_begin_month.call_deferred()
+	var pending := _full_story_pending_month_cash()
+	if not pending.is_empty():
+		_show_month_summary(pending)
+	else:
+		_begin_month.call_deferred()
+
+
+func _open_month_free_time(closed: int, first_broker: bool) -> void:
+	if is_instance_valid(_payday_broker) or _full_story_pending_month_cash().get("closing_turn") != closed:
+		return
+	_payday_broker = preload("res://scenes/ui/FreeActivities.gd").new()
+	_payday_broker.offer_first_broker = first_broker
+	_payday_broker.visit_finished.connect(_save_payday_visit)
+	_payday_broker.returned.connect(_return_from_payday_visit)
+	add_child(_payday_broker)
 
 
 func _set_month_rent_goal(closed: int, button: CheckBox, selected: bool) -> void:
@@ -1126,7 +1142,7 @@ func _set_month_rent_goal(closed: int, button: CheckBox, selected: bool) -> void
 		button.get_node("../ReserveSaveError").hide()
 
 
-func _full_story_ack_month_cash(closing_turn: int, open_broker := false) -> bool:
+func _full_story_ack_month_cash(closing_turn: int) -> bool:
 	if not FULL_STORY_FLOW.is_full_run() or not FULL_STORY_FLOW.valid_session() \
 			or GameState.flags.has("full_story_calendar_save_pending"):
 		return false
@@ -1137,8 +1153,6 @@ func _full_story_ack_month_cash(closing_turn: int, open_broker := false) -> bool
 	var acknowledged: Dictionary = old_view.duplicate(true)
 	acknowledged["pending"] = {}
 	acknowledged["acknowledged_turn"] = closing_turn
-	if open_broker:
-		acknowledged["broker_requested"] = true
 	GameState.flags["full_story_month_cash_view"] = acknowledged
 	if not SaveManager.autosave():
 		GameState.flags["full_story_month_cash_view"] = old_view
@@ -1146,7 +1160,7 @@ func _full_story_ack_month_cash(closing_turn: int, open_broker := false) -> bool
 	return true
 
 
-func _confirm_full_story_month_cash(closing_turn: int, open_broker := false) -> void:
+func _confirm_full_story_month_cash(closing_turn: int) -> void:
 	# Duplicate queued presses cannot enter another week or acknowledge again.
 	if not _full_story_cash_has_pending():
 		return
@@ -1163,7 +1177,7 @@ func _confirm_full_story_month_cash(closing_turn: int, open_broker := false) -> 
 		SceneTransition.cover_card_exit()
 		SceneTransition.fade_in(true)
 		await card.finished
-	if not _full_story_ack_month_cash(closing_turn, open_broker):
+	if not _full_story_ack_month_cash(closing_turn):
 		_full_story_month_cash_ack_failed = true
 		var pending := _full_story_pending_month_cash()
 		if not pending.is_empty():
@@ -1176,7 +1190,7 @@ func _confirm_full_story_month_cash(closing_turn: int, open_broker := false) -> 
 	_begin_month()
 
 
-func _arm_full_story_month_confirm(button: Button) -> void:
+func _arm_full_story_month_confirm(button: Button, initial_focus: Button = null) -> void:
 	button.disabled = true
 	# Let the old queued children and _open_modal's deferred focus complete.
 	# Otherwise a rerender can focus the old button after this new one, then
@@ -1192,7 +1206,10 @@ func _arm_full_story_month_confirm(button: Button) -> void:
 			return
 	if is_instance_valid(button) and button.is_inside_tree():
 		button.disabled = false
-		button.grab_focus()
+		if is_instance_valid(initial_focus) and initial_focus.is_visible_in_tree():
+			initial_focus.grab_focus()
+		else:
+			button.grab_focus()
 
 
 func _full_story_pending_save_is_valid() -> bool:
@@ -1279,16 +1296,16 @@ func _full_story_continue_activity(expected_turn: int, phase: String) -> void:
 		_full_story_advancing = false
 		push_error("Full story could not reserve its authored activity return")
 		return
-	# An older demo slot may already have committed to the next venue. Finish
-	# that pending handoff as an empty visit before saving the next story step.
 	if phase == "entry":
-		var activity_id := FULL_STORY_FLOW.pending_activity_id()
-		if not FULL_STORY_FLOW.BuildFlavorScript.venue_available_in_build(activity_id):
-			if not FULL_STORY_FLOW.close_activity(activity_id, 0, 0.0):
-				_full_story_advancing = false
-				push_error("Full story could not close an unavailable venue")
-				return
-			phase = "closed"
+		var venue := FULL_STORY_FLOW.pending_activity_id()
+		if not FULL_STORY_FLOW.close_activity(venue, 0, 0.0):
+			_full_story_advancing = false
+			return
+		if FULL_STORY_FLOW.BuildFlavorScript.venue_available_in_build(venue):
+			var venues: Dictionary = GameState.flags.get("month_end_venues", {})
+			venues[venue] = true
+			GameState.flags["month_end_venues"] = venues
+		phase = "closed"
 	var saved := _full_story_save_activity(expected_turn, phase)
 	_full_story_advancing = false
 	if saved:
@@ -7295,6 +7312,23 @@ func _begin_month_story_and_render():
 			_go_story_mode([career_source])
 			return
 		var month_index := ceili(float(GameState.turn) / 4.0)
+		if FULL_STORY_FLOW.is_full_run() and month_index in [53, 55, 58] and FULL_STORY_FLOW.ready_to_advance():
+			var walk := YEAR_FIVE_FILM.walk_beat(month_index)
+			if not walk.is_empty():
+				if has_node("YearOneReading"):
+					return
+				_full_story_seal_surface()
+				var evening := preload("res://scenes/fx/YearOneReading.gd").new()
+				add_child(evening)
+				evening.set_meta("sinchon_walk", walk.entry)
+				evening.choices.assign(walk.options)
+				evening.present(walk.text, walk.place)
+				SceneTransition.fade_in()
+				await evening.finished
+				var book: Dictionary = GameState.flags.get("sinchon_walk", {})
+				book[walk.entry] = true if walk.entry == "finished" else evening.selected_option
+				GameState.flags["sinchon_walk"] = book
+				SceneTransition.cover_card_exit()
 		if FULL_STORY_FLOW.is_full_run() and FULL_STORY_FLOW.ready_to_advance() and preload("res://systems/YearOneReadings.gd").available(month_index) and not FULL_STORY_FLOW.read_quiet_month(month_index):
 			if has_node("YearOneReading"):
 				return
@@ -7658,6 +7692,8 @@ func _full_story_habit_id() -> String:
 		not GameState.portfolio.is_empty(),
 		GameState.event_log,
 		func(event_id: String) -> bool:
+			if not YEAR_ONE_FILM.choice_receipt(event_id).is_empty():
+				return false
 			if GameState.turn <= 48 and [event_id, 0] in FULL_STORY_FLOW.ACTIVITY_SOURCES["trading_floor"] and not YEAR_ONE_FILM.has_opened_broker():
 				return false
 			return not DataRegistry.find_event(event_id).is_empty())
@@ -8462,7 +8498,7 @@ func _first_year_reunion(week: int, flags: Dictionary) -> String:
 					if week >= mini(12, first + 4) and GameState.housing == "gosiwon" and flags.get("arc_intro_hyunsu_seen", false) and not flags.get("arc_hyunsu_night_seen", false):
 						return "arc_hyunsu_night_talk"
 				"arc_daeun_01_meet":
-					if week >= mini(19, first + 4) and flags.get("arc_daeun_met", false) and not flags.get("arc_daeun_regular_seen", false) and not YEAR_ONE_FILM.passed(YEAR_ONE_FILM.DAEUN) and not YEAR_ONE_FILM.read(YEAR_ONE_FILM.DAEUN):
+					if week >= first + 4 and flags.get("arc_daeun_met", false) and not flags.get("arc_daeun_regular_seen", false) and not YEAR_ONE_FILM.passed(YEAR_ONE_FILM.DAEUN) and not YEAR_ONE_FILM.read(YEAR_ONE_FILM.DAEUN):
 						return YEAR_ONE_FILM.DAEUN
 				"arc_jiyeon_01_crash":
 					if week >= mini(24, first + 4) and flags.get("arc_jiyeon_crash_seen", false) and not flags.get("arc_jiyeon_store_seen", false) and not YEAR_ONE_FILM.read(YEAR_ONE_FILM.JIYEON):
@@ -8804,7 +8840,7 @@ func _next_arc_id(
 	# run into the same regular in year two, even with an empty wallet.
 	if not f.get("racetrack_mentor_done", false) and not f.get("racetrack_guide_met", false):
 		if FULL_STORY_FLOW.is_full_run():
-			if t >= 24 and not YEAR_ONE_FILM.read("racetrack_mentor_meet"):
+			if t >= 24 and YEAR_ONE_FILM.room_for_introduction(t) and not YEAR_ONE_FILM.read("racetrack_mentor_meet"):
 				var horse_world: Dictionary = f.get("horse_world", {})
 				var visited_track: bool = not horse_world.get("roster", []).is_empty()
 				var returned_to_shop: bool = t >= 52 and YEAR_ONE_FILM.read(YEAR_ONE_FILM.DAEUN)
@@ -8872,7 +8908,7 @@ func _next_arc_id(
 		return "arc_daeun_01_meet"
 	if t >= 34 and f.get("arc_daeun_met", false) \
 			and GameState.get_cast_affinity("daeun") >= 8 \
-			and not f.get("arc_daeun_regular_seen", false) and not (FULL_STORY_FLOW.is_full_run() and (YEAR_ONE_FILM.read(YEAR_ONE_FILM.DAEUN) or YEAR_ONE_FILM.passed(YEAR_ONE_FILM.DAEUN))):
+			and not f.get("arc_daeun_regular_seen", false) and (not FULL_STORY_FLOW.is_full_run() or (YEAR_ONE_FILM.ready_for_daeun_invitation() and not YEAR_ONE_FILM.passed(YEAR_ONE_FILM.DAEUN_REGULAR) and not YEAR_ONE_FILM.passed(YEAR_ONE_FILM.DAEUN))):
 		return "arc_daeun_02_regular"
 	# ── 다은 결말 — 붙잡은 경우 ──
 	if t >= 68 and f.get("daeun_chose_her", false) \
@@ -8991,7 +9027,7 @@ func _next_arc_id(
 
 	# ══ 3구간: 여주인공 (턴 17+) ═══════════════════════
 	if t >= 17 and not f.get("arc_jiyeon_crash_seen", false) \
-			and (not FULL_STORY_FLOW.is_full_run() or t >= maxi(YEAR_ONE_FILM.meeting_week("sangchul"), YEAR_ONE_FILM.meeting_week("daeun")) + 2):
+			and (not FULL_STORY_FLOW.is_full_run() or YEAR_ONE_FILM.room_for_introduction(t)):
 		return "arc_jiyeon_01_crash"
 	if f.get("arc_jiyeon_crash_seen", false) and not f.get("arc_jiyeon_store_seen", false) and t >= 34 \
 			and not (FULL_STORY_FLOW.is_full_run() and YEAR_ONE_FILM.read(YEAR_ONE_FILM.JIYEON)):
@@ -9195,7 +9231,7 @@ func _next_arc_id(
 			and not f.get("hyunsu_year5_call_seen", false):
 		return "hyunsu_year5_call"
 
-	if t >= 19 and not f.get("arc_jaehyuk_reunion_seen", false):
+	if t >= 19 and not f.get("arc_jaehyuk_reunion_seen", false) and (not FULL_STORY_FLOW.is_full_run() or YEAR_ONE_FILM.room_for_introduction(t)):
 		return "arc_jaehyuk_01_reunion"
 	if t >= 56 and f.get("arc_jaehyuk_reunion_seen", false) \
 			and not f.get("arc_jaehyuk_01b_seen", false) \
@@ -24305,6 +24341,38 @@ func _show_full_story_month_cash(snap: Dictionary) -> void:
 	SceneTransition.fade_in()
 
 
+func _month_memories(closed: int) -> Array[String]:
+	var weeks := {}
+	for entry: Dictionary in GameState.event_log:
+		var week := int(entry.get("turn", 0))
+		if week <= closed - 4 or week > closed:
+			continue
+		var id := str(entry.get("event_id", ""))
+		if id.begins_with("chapter_card") or id.begins_with("story_month_cash") or id.begins_with("arc_year"):
+			continue
+		var text := str(entry.get("choice", "")).strip_edges()
+		var event: Dictionary = DataRegistry.find_event(id)
+		var title := str(event.get("title", "")).strip_edges()
+		var index := int(entry.get("choice_index", -1))
+		var choices: Array = event.get("choices", [])
+		var same_language: bool = entry.get("language", "") == LocaleManager.language
+		if not same_language and index >= 0 and index < choices.size():
+			var translated := str(choices[index].get("text", ""))
+			text = translated if not "{" in translated else title
+		if same_language and not entry.get("result", "").is_empty():
+			var first_paragraph := str(entry.result).get_slice("\n", 0).strip_edges()
+			if not first_paragraph.is_empty() and not "{" in first_paragraph:
+				text += "\n" + first_paragraph
+		if text.is_empty() or title.is_empty() or weeks.has(week):
+			continue
+		weeks[week] = YEAR_ONE_FILM.line("month_week").format({"n": posmod(week - 1, 4) + 1}) + "   ·   " + GameState.format_event_text(title) + "\n" + GameState.format_event_text(text)
+	var memories: Array[String] = []
+	for week in range(closed - 3, closed + 1):
+		if weeks.has(week):
+			memories.append(weeks[week])
+	return memories
+
+
 func _month_holdings_snapshot() -> Dictionary:
 	var holdings := {}
 	for asset_id in GameState.portfolio:
@@ -24314,7 +24382,7 @@ func _month_holdings_snapshot() -> Dictionary:
 			continue
 		var average := float(holding.get("avg_price", 0))
 		var price := float(GameState.market_prices.get(asset_id, average))
-		holdings[asset_id] = {"value": roundi(quantity * price), "gain": roundi(quantity * (price - average))}
+		holdings[asset_id] = preload("res://systems/InvestmentSystem.gd").position_summary(holding, price)
 	return holdings
 
 
@@ -24322,8 +24390,10 @@ func _month_holdings_rows(holdings: Dictionary) -> Array[String]:
 	var rows: Array[String] = []
 	for asset_id in holdings:
 		var holding: Dictionary = holdings[asset_id]
-		rows.append("%s   ·   %s   ·   %s" % [_invest_asset_display_name(asset_id),
-			LocaleManager.format_whole_won(roundi(holding.value)), _full_story_cash_signed(holding.gain)])
+		# Old frozen bills retained gross gain but omitted the entry commission.
+		if not holding.has("cost"):
+			holding = {"value": holding.value, "gain": holding.gain, "cost": holding.value - holding.gain, "estimated": true}
+		rows.append(_invest_asset_display_name(asset_id) + "\n" + preload("res://systems/InvestmentSystem.gd").position_text(holding))
 	return rows
 
 
@@ -24350,7 +24420,35 @@ func _show_january_receipt(confirm: Button, snap: Dictionary, cash_lines: Dictio
 	receipt.home_surface = str(snap.get("home_surface", GameState.housing if home.is_empty() else home))
 	receipt.salary_milestone = snap.get("salary_milestone", {})
 	var earned_income := float(snap.get("monthly_income", 0)) > 0 or float(snap.get("night_shift_cash", 0)) > 0
-	receipt.offer_broker = closing_turn < 48 and (not receipt.salary_milestone.is_empty() or (earned_income and not YEAR_ONE_FILM.has_opened_broker()))
+	var first_broker: bool = closing_turn < 48 and not GameState.flags.get("trading_app_deleted", false) and (not receipt.salary_milestone.is_empty() or (earned_income and not YEAR_ONE_FILM.has_opened_broker()))
+	receipt.offer_broker = closing_turn < FULL_STORY_FLOW.last_turn() and (first_broker or preload("res://scenes/ui/FreeActivities.gd").has_available_venue())
+	receipt.memories = _month_memories(closing_turn)
+	var afterword := YEAR_ONE_FILM.month_afterword(closing_turn)
+	receipt.afterword = str(afterword.get("body", ""))
+	receipt.notebook_return = YEAR_ONE_FILM.notebook_return(closing_turn)
+	if not afterword.is_empty():
+		for i in 2:
+			receipt.note_choices.append(YEAR_ONE_FILM.line("note_%s_%d" % [afterword.event, i]))
+		var note: Dictionary = GameState.flags.get("month_notebook", {}).get(str(closing_turn), {})
+		if note.get("closed") == closing_turn and note.get("event") == afterword.event:
+			receipt.note_index = int(note.get("index", -1))
+		receipt.note_chosen.connect(func(index: int):
+			if index not in [0, 1] or _full_story_pending_month_cash().get("closing_turn") != closing_turn:
+				return
+			var prior: Dictionary = GameState.flags.get("month_notebook", {})
+			var book := prior.duplicate()
+			book[str(closing_turn)] = {"closed": closing_turn, "event": afterword.event, "index": index}
+			GameState.flags["month_notebook"] = book
+			if SaveManager.autosave():
+				receipt.show_note_choice(index)
+			else:
+				if prior.is_empty():
+					GameState.flags.erase("month_notebook")
+				else:
+					GameState.flags["month_notebook"] = prior
+				receipt.note_error.show())
+	if roundi(GameState.money) != roundi(snap.closing_money):
+		receipt.live_cash = YEAR_ONE_FILM.line("month_now") + "  " + LocaleManager.format_whole_won(roundi(GameState.money))
 	var largest := 0.0
 	for title in cash_lines:
 		var magnitude := absf(cash_lines[title])
@@ -24376,7 +24474,7 @@ func _show_january_receipt(confirm: Button, snap: Dictionary, cash_lines: Dictio
 		if next_interest > 0:
 			upcoming.append("%s %s" % [_tr("대출 이자", "Loan interest"), _full_story_cash_signed(-next_interest)])
 		receipt.next_cash = _tr("다음 월말 · 현재 계약 기준", "Next month-end · current terms") + "\n" + "   ·   ".join(upcoming)
-	receipt.holdings = _month_holdings_rows(snap.closing_holdings if snap.has("closing_holdings") else _month_holdings_snapshot())
+	receipt.holdings = _month_holdings_rows(_month_holdings_snapshot())
 	receipt.net_worth_text = LocaleManager.format_whole_won(closing_worth)
 	modal_layer.add_child(receipt)
 	modal_panel.hide()
@@ -24385,14 +24483,14 @@ func _show_january_receipt(confirm: Button, snap: Dictionary, cash_lines: Dictio
 		receipt.reserve_button.toggled.connect(func(selected: bool):
 			_set_month_rent_goal(closing_turn, receipt.reserve_button, selected))
 	receipt.continued.connect(_confirm_full_story_month_cash.bind(closing_turn))
-	receipt.broker_requested.connect(_confirm_full_story_month_cash.bind(closing_turn, true))
+	receipt.broker_requested.connect(_open_month_free_time.bind(closing_turn, first_broker))
 	receipt.details_requested.connect(func():
 		receipt.hide()
 		_modal_cancelable = true
 		modal_close_button.show()
 		modal_panel.show()
 		_arm_full_story_month_confirm(confirm))
-	_arm_full_story_month_confirm(receipt.continue_button)
+	_arm_full_story_month_confirm(receipt.continue_button, receipt.journal_button if receipt.journal_button.visible else receipt.continue_button)
 	AudioManager.play("paper_handle", -8.0)
 
 

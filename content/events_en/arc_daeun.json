@@ -16,24 +16,24 @@
   },
   {
     "id": "arc_y1_daeun_second_crossing",
-    "title": "6:10 A.M.",
-    "description": "“You got the tuna last time, right?” The clerk pointed to the fridge. “That was the first to go today.”\n“I’m {name}, by the way.”\n“Kim Daeun.” She took her hand off her badge case.\n\nThe convenience store was about to change shifts. Halfway to the fridge, {name} turned back. “I was thinking of getting gimbap. Want to come when you finish?”\n\n“Six ten. I have thirty minutes. If you’re late, I’m going.”\n\nAt 6:06 he took a table two blocks away. A few minutes later Daeun slid into the seat opposite in a gray hoodie. “You really did get here first.”\n\nAs the menu lay between them, a weekend gig offer lit up {name}'s phone. It asked for an answer by 6:30. Daeun saw the light and checked the wall clock. Their thirty minutes rested on the table as if they had not begun yet.",
+    "title": "The back of a receipt",
+    "description": "“You had the tuna last time, right?” The clerk turned over a receipt.\n“I’m {name}.” “Kim Daeun.”\n\nA black marker lay beside a stack of receipts. Someone had drawn a clock on the top one. Its short hand sat halfway between five and six.\n\n“People ask when the rice rolls come in. Write it down and nobody reads it.” Daeun taped the drawing to the chiller and stepped back. “Can you see it from there?”",
     "choices": [
       {
-        "text": "Settle the work schedule first, then spend whatever time remains together",
-        "result_text": "{name} traded messages about start times and shift conditions. By the time the confirmation arrived, the wall clock read 6:24.\n\nDaeun unfolded the menu she had put away. \"You weren't late, exactly. But this is pretty close to not showing up, {name}.\"\n\n{name} had secured the shift and lost the time it took to order. For the few minutes left, they shared two cartons of convenience-store milk instead of a hot bowl of soup."
+        "text": "Go and read it from the chiller",
+        "result_text": "Opening the door hid the paper behind the handle. {name} pointed. Daeun moved it a handspan, opened the door twice, and pressed the tape down. “There. Still visible.”"
       },
       {
-        "text": "Say, “I came because I wanted to see you.”",
-        "result_text": "Daeun's hand stopped over her water glass. \"You're supposed to say things like that after we order, {name}. It's less startling.\"\n\nIt was not a refusal. She hid reddening ears behind the strings of her hood and pointed to two rolls of gimbap and one bowl of udon. At 6:30, the face-down phone buzzed once and the work standby list closed. An empty plate settled between them."
+        "text": "Suggest adding a minute hand",
+        "result_text": "“It looks like five,” {name} said. Daeun peeled it off. “No wonder they start asking at five.” They laughed. She added a long hand, then wrote “delivery” in small letters underneath."
       },
       {
-        "text": "Let Daeun choose the food and what they talk about first",
-        "result_text": "\"Udon first, then. It tastes awful cold. We can talk after.\"\n\nDaeun chose what she wanted, not simply the cheapest thing on the menu. After the order slip went to the kitchen, the 6:30 alert appeared and the unanswered work slot went to someone else. {name} turned the phone facedown. Everything they had not asked stayed there until the steam rose."
+        "text": "Nod and pay",
+        "result_text": "The next customer put down a carton of milk. {name} pocketed his card and stepped aside. As he left, he saw Daeun walk over to look at her drawing from the customers’ side."
       }
     ],
     "description_if_known": {
-      "daeun_first_kind": "“{name}! You can just buy one today. The offer ended.”\n\nThe convenience store was about to change shifts. Halfway to the fridge, {name} turned back. “I was thinking of getting gimbap. Want to come when you finish?”\n\n“Six ten. I have thirty minutes. If you’re late, I’m going.”\n\nAt 6:06 he took a table two blocks away. A few minutes later Daeun slid into the seat opposite in a gray hoodie. “You really did get here first.”\n\nAs the menu lay between them, a weekend gig offer lit up {name}'s phone. It asked for an answer by 6:30. Daeun saw the light and checked the wall clock. Their thirty minutes rested on the table as if they had not begun yet."
+      "daeun_first_kind": "“The offer’s over, {name}.” Daeun peeled the sign off the counter.\n\nA black marker lay beside a stack of receipts. Someone had drawn a clock on the top one. Its short hand sat halfway between five and six.\n\n“People ask when the rice rolls come in. Write it down and nobody reads it.” Daeun taped the drawing to the chiller and stepped back. “Can you see it from there?”"
     }
   },
   {
