@@ -7,19 +7,7 @@
 총괄·판정: Claude. 실행: Codex(장면 이미지·효과음·글 초안·빌드). Claude는 상호작용 시스템 코드와 통합, 검수를 맡는다.
 현행 데모 M01~M12. [x] 본편에서 같은 저장 재개. [844 본편 토대](ORDER-844.md)가 PR #62 뒤를 잇는다. 새 손조작·장면 층은 844 등록부의 행으로만 넣는다. 지시 1(실내 비)은 844 F1b가 흡수한다.
 
-### 12월 12일 민준 시점과 대화 기록
-
-[~] 착수 — 만지는 파일: scenes/StoryMode.gd, locale/minjun_thoughts.json, tools/public_year_one_package.py, tools/StoryDialogueHistoryCheck.gd, CLAUDE.md, docs/WORK_LOG.md, docs/CODEX_QUEUE.md, 이 절과 docs/queue_archive/MINJUN-VOICE-1212.md. 사용자 요청에 따른 로컬 검토본. 기존 장면 안의 T3 내면 비트다. 첫해 상환과 통장 제안, 재혁의 권유, 병실 등 정점의 기존 등급·선택·배경·초상·음향·direction을 그대로 쓴다. 새 사건·보상·전환 없이 읽고 넘기는 문단을 더한다. 기록에는 현재 화면에 드러난 부분과 실제 확정한 답만 보인다.
-
-- 추가 사용자 제보. scenes/ui/ChoiceClickGuard.gd, scenes/fx/YearOneReading.gd와 위 입력 검사에서 대화→선택 연타를 다룬다.
-
-- 사용자 추가 요청에 따른 전 인물 5년 재편집. scenes/MainGame.gd, systems/YearOneFilm.gd, systems/ChapterStory.gd, locale/minjun_thoughts.json, locale/chapter_story.json, docs/STORY_BIBLE.md, 기존 사건 5언어 원문과 해당 번역 원장. 대조 대상은 전체 사건과 엔딩, 본편 4경로. 약속·선택 귀속과 기존 저장은 유지한다.
-
-- 연차별 서사와 재혁·지연 시점 검토. systems/YearTwoChoices.gd, scenes/ui/DecisionPhone.gd, scenes/fx/YearOneInvitation.gd, locale/ui_*.json, tools/ChapterStoryCheck.*. 첫해 승계 시 이미 만난 상대와 한 약속을 유지한다.
-
-- 사용자 추가 지시. 알바와 취업 준비, 생계비를 직접 다룰 시간, 최소 두 배 목표. systems/{HanbitRecruitment,FullStoryFlow,LivingBudget}.gd, scenes/{ArubaGame,JobHuntMiniGame}.gd, scenes/ui/LivingPlan.gd, locale/living_plan.json, tools/{FullGameRuntimeTrace,YearOneDemoCheck}.gd. 구버전 수신함과 새 지원 기록은 나눈다. 소요 시간은 새 게임 진행 기록과 실제 사람 측정을 구분한다.
-
-- [~] 첫 달 정착금과 사용 가능액 대조. autoloads/GameState.gd의 지급 조건을 미리보기와 공유. docs/{BALANCE,DECISIONS,DEMO_FIXLOG,STORY_BIBLE}.md와 docs/history/WORK_LOG_2026-12-05_night.md에 근거 보존.
+[x] [12.12 생활비·취준·인물](../queue_archive/MINJUN-VOICE-1212.md) Mac .10. 시간 실측 대기.
 
 ## 완료 조건 (패키징 출구)
 

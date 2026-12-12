@@ -14,6 +14,7 @@ const STOP := "arc_jiyeon_02_store"
 const LINES := preload("res://locale/year_one_continuity.json")
 const REENTRY := "arc_y1_relationship_reentry_none"
 const PHOTO := "arc_y1_jaehyuk_photo_reply"
+const OFFICE := "arc_y1_jaehyuk_open_door"
 const REUNION := "arc_jaehyuk_01_reunion"
 const WORK_DOOR := "arc_y1_current_route_open_door"
 const DOOR := "arc_y1_open_door_none"
@@ -328,6 +329,17 @@ static func meeting_week(person: String) -> int:
 	return 0
 
 
+static func spring_meeting(week: int, flags: Dictionary) -> String:
+	if week < 58 or week > 80 or week_has_choice(week) or flags.get("arc_jiyeon_store_seen", false) or read(JIYEON):
+		return ""
+	if not flags.get("arc_jiyeon_crash_seen", false):
+		if not read("arc_jiyeon_01_crash") and not GameState.cast_has_met("jiyeon") and room_for_introduction(week):
+			return "arc_jiyeon_01_crash"
+	elif week >= 63 and week - meeting_week("jiyeon") >= 3:
+		return STOP
+	return ""
+
+
 static func room_for_introduction(week: int) -> bool:
 	for person: String in FIRST_MEETINGS:
 		var previous := meeting_week(person)
@@ -375,18 +387,19 @@ static func keepsake_title(id: String) -> Dictionary:
 	elif id == "arc_y1_jiyeon_last_table":
 		var cart := choice_receipt("callback_accepted_job_grind_echo")
 		var table := choice_receipt(id)
-		if cart.get("turn") == 37 and cart.get("choice_index") == 2 and table.get("turn") == 39:
+		if cart.get("turn") in [37, 69] and cart.get("choice_index") == 2 and table.get("turn") == int(cart.turn) + 2:
 			if table.get("choice_index") == 0:
 				key = "sugar"
 			elif table.get("choice_index") == 1:
-				key = "missed_bus" if GameState.flags.get("casino_cart_missed_week", 0) == 39 else "handcart"
+				key = "missed_bus" if GameState.flags.get("casino_cart_missed_week", 0) == table.turn else "handcart"
 	return LINES.data.get(key, {})
 
 static func dated_october_scene() -> String:
 	var phone := preload("res://scenes/ui/DecisionPhone.gd")
-	if GameState.turn == 37 and GameState.flags.get("accepted_job_grind", false) and phone.can_book_cart() and not read("callback_accepted_job_grind_echo"):
+	if GameState.turn in [37, 69] and GameState.flags.get("accepted_job_grind", false) and phone.can_book_cart() and not read("callback_accepted_job_grind_echo"):
 		return "callback_accepted_job_grind_echo"
-	if not phone.overlapping_evening().is_empty() and not read("arc_y1_jiyeon_last_table"):
+	var promised_seat: bool = GameState.turn == 71 and choice_receipt(FRIDAY).get("choice_index") == 0 and int(choice_receipt(FRIDAY).get("turn", 0)) > 48
+	if (promised_seat or not phone.overlapping_evening().is_empty()) and not read("arc_y1_jiyeon_last_table"):
 		return "arc_y1_jiyeon_last_table"
 	return ""
 
@@ -438,9 +451,24 @@ static func _warm_reunion() -> bool:
 
 
 static func photo_due(week: int) -> bool:
-	if week < 33 or week > 44 or not _warm_reunion() or read(PHOTO):
+	if not (week in range(33, 45) or week in range(53, 57)) or not _warm_reunion() or read(PHOTO):
 		return false
-	return week >= int(choice_receipt(REUNION).get("turn", 0)) + 3
+	var reunion := int(choice_receipt(REUNION).get("turn", 0))
+	return (week <= 44 or reunion >= 49) and week >= reunion + 3
+
+
+static func reunion_evening(week: int, flags: Dictionary) -> String:
+	if week < 50 or week > 57 or week_has_choice(week):
+		return ""
+	if week <= 52 and not flags.get("arc_jaehyuk_reunion_seen", false) and not read(REUNION) and room_for_introduction(week):
+		return REUNION
+	if week in [55, 56] and photo_due(week):
+		return PHOTO
+	if week == 57 and not read(OFFICE) and not passed(OFFICE):
+		var reply := choice_receipt(PHOTO)
+		if int(reply.get("turn", 0)) >= 49 and reply.get("choice_index") == 0:
+			return OFFICE
+	return ""
 
 
 static func _office_visit_available() -> bool:
@@ -475,6 +503,10 @@ static func options(root: String) -> Dictionary:
 			if GameState.housing != "gosiwon" and read("arc_housing_new_life") and read("arc_hyunsu_night_talk"):
 				choices["arc_y1_hyunsu_relationship_reentry"] = "hyunsu"
 			choices[REENTRY] = "close"
+		OFFICE:
+			if _office_visit_available():
+				choices[OFFICE] = "jaehyuk"
+				choices[PASS] = "close"
 		DOOR:
 			if GameState.cast_has_met("sangchul") or read("arc_sangchul_01_meet") or read("sangchul_meet"):
 				choices["arc_y1_sangchul_open_door"] = "sangchul"

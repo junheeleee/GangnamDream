@@ -20,18 +20,18 @@ static func shift_at_dawn(event_id: String, choice: int, result: bool) -> bool:
 	return result and choice == 0 and event_id in [OFFER, SHIFT]
 
 static func can_book_cart() -> bool:
-	if GameState.turn != 37:
+	if GameState.turn not in [37, 69]:
 		return false
 	for row in GameState.event_log:
-		if int(row.get("turn", 0)) in range(1, 37) and row.get("event_id", "") == "arc_y1_jiyeon_relationship_reentry" and row.get("choice_index", -1) == 0:
+		if int(row.get("turn", 0)) in range(1 if GameState.turn == 37 else 49, GameState.turn) and row.get("event_id", "") == "arc_y1_jiyeon_relationship_reentry" and row.get("choice_index", -1) == 0:
 			return true
 	return false
 
 static func overlapping_evening() -> String:
-	if GameState.turn != 39:
+	if GameState.turn not in [39, 71]:
 		return ""
 	for row in GameState.event_log:
-		if row.get("turn", -1) == 37 and row.get("event_id", "") == "callback_accepted_job_grind_echo" and row.get("choice_index", -1) == 2:
+		if row.get("turn", -1) == GameState.turn - 2 and row.get("event_id", "") == "callback_accepted_job_grind_echo" and row.get("choice_index", -1) == 2:
 			return line("evening_booking")
 	return ""
 
@@ -53,7 +53,7 @@ static func cart_location() -> String:
 	return "seoul_bus_terminal_night" if missed_table() else "convenience_delivery_cart"
 
 static func missed_table() -> bool:
-	return GameState.turn == 39 and GameState.flags.get("casino_cart_missed_week", 0) == GameState.turn
+	return GameState.turn in [39, 71] and GameState.flags.get("casino_cart_missed_week", 0) == GameState.turn
 
 func _place(node: Control, left: float, top: float, right: float, bottom: float) -> void:
 	node.anchor_left = left

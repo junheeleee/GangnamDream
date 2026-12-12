@@ -1,5 +1,5 @@
 extends ColorRect
-## An illustrated, player-paced reading with no choice or result transaction.
+## Illustrated reading with optional closing choices.
 signal finished
 
 var pages: PackedStringArray
@@ -11,6 +11,8 @@ var passage := Label.new()
 var mat := PanelContainer.new()
 var advance := Button.new()
 var close_timer: Timer
+var _choice_click_guard := preload("res://scenes/ui/ChoiceClickGuard.gd").new()
+var _choice_row: HBoxContainer
 
 func present(text: String, background: String = "", arm_immediately: bool = true) -> void:
 	name = "YearOneReading"
@@ -87,14 +89,30 @@ func _next_page() -> void:
 		if not choices.is_empty():
 			_offer_choices()
 			return
-		queue_free()
-		finished.emit()
+		_release_page()
 	else:
 		passage.text = pages[page_index]
+
+# A second reading can open synchronously during finished.emit(). Free up
+# its node name before invoking the next owner, not at the end of the frame.
+func _release_page() -> void:
+	hide()
+	name = "FinishedReading" + str(get_instance_id())
+	queue_free()
+	finished.emit()
+
+
+func _input(event: InputEvent) -> void:
+	if is_instance_valid(_choice_row) and is_visible_in_tree() \
+			and _choice_click_guard.consumes(event, _choice_row.get_global_rect()):
+		get_viewport().set_input_as_handled()
+
 
 func _offer_choices() -> void:
 	advance.hide()
 	var row := HBoxContainer.new()
+	_choice_row = row
+	_choice_click_guard.open(get_viewport().get_mouse_position())
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	add_child(row)
 	row.set_anchors_and_offsets_preset(PRESET_BOTTOM_WIDE)
@@ -116,8 +134,7 @@ func _offer_choices() -> void:
 			if selected_option >= 0:
 				return
 			selected_option = i
-			queue_free()
-			finished.emit())
+			_release_page())
 	row.offset_top = -24 - row.get_combined_minimum_size().y
 	await get_tree().process_frame
 	while Input.is_action_pressed("ui_accept") or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):

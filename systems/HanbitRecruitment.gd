@@ -14,6 +14,15 @@ const RECEIPT := {
 
 
 static func scheduled_event(week: int, flags: Dictionary) -> String:
+	if flags.has(PREP):
+		var work: Dictionary = flags[PREP]
+		if not flags.get(RECEIPT[OFFER], false) and GameState.current_job.get("id", "") in ["", "job_01", "job_02"] and not flags.get("startup_founded", false):
+			for dates in ROUNDS:
+				if week == dates[2] and work.get("submitted") == dates[0] and work.get("practiced") == dates[1]:
+					return INTERVIEW
+				if week == dates[3] and work.get("interviewed") == dates[2]:
+					return OFFER
+		return ""
 	if week == WEEK[INTERVIEW] and flags.get(RECEIPT[APPLICATION], false):
 		return INTERVIEW
 	if week == WEEK[OFFER] and flags.get(RECEIPT[INTERVIEW], false):
@@ -38,3 +47,76 @@ static func allows_rescue(flags: Dictionary, full_session: Dictionary) -> bool:
 			if read.get("event_id") == OFFER and read.get("choice_index") == 1:
 				return true
 	return false
+
+
+# Only a fresh W1 opts into this hiring calendar. Keep legacy submitted
+# applications on their original dates, even across a demo-to-full handoff.
+const PREP := "hanbit_fieldwork"
+const ROUNDS := [[13, 17, 18, 25], [29, 33, 38, 41]]
+const BUDGET := preload("res://systems/LivingBudget.gd")
+
+
+static func opportunity(week: int, flags: Dictionary) -> String:
+	if not flags.has(PREP) or flags.get(RECEIPT[OFFER], false) or week > 33:
+		return ""
+	var job: String = GameState.current_job.get("id", "")
+	if job not in ["", "job_01", "job_02"] or flags.get("startup_founded", false):
+		return ""
+	var book: Dictionary = flags.get(BUDGET.BOOK, {})
+	for dates in ROUNDS:
+		if week == dates[0]:
+			if not job.is_empty():
+				return "apply"
+			for row in book.values():
+				if int(row.get("earned", 0)) > 0:
+					return "apply"
+			if flags.get("warehouse_shift_week", 0) == 3:
+				return "apply"
+			return "need"
+		if week == dates[1] and int(flags[PREP].get("submitted", 0)) == dates[0]:
+			return "practice"
+	return ""
+
+
+static func record_training(week: int, action: String, quality: int) -> String:
+	var flags := GameState.flags
+	if action not in ["apply", "practice"] or opportunity(week, flags) != action:
+		return ""
+	if quality < 2:
+		return BUDGET.line("failed") + (" " + BUDGET.line("later") % 8 if week < 29 else "")
+	if action == "apply":
+		flags[PREP]["submitted"] = week
+		flags[RECEIPT[APPLICATION]] = true
+		return BUDGET.line("sent")
+	flags[PREP]["practiced"] = week
+	return BUDGET.line("invite")
+
+
+static func completed(id: String, week: int, flags: Dictionary, index: int) -> void:
+	if id == APPLICATION and week == 1:
+		flags[PREP] = {}
+	elif id in [INTERVIEW, OFFER]:
+		# The accept choice has already changed the job by result close.
+		var eligible := scheduled_event(week, flags) == id
+		if id == OFFER and flags.has(PREP) and index == 0:
+			for dates in ROUNDS:
+				if week == dates[3] and flags[PREP].get("interviewed") == dates[2] and GameState.current_job.get("id") == "job_03":
+					eligible = true
+					flags[PREP]["started"] = week
+		if not eligible:
+			return
+		flags[RECEIPT[id]] = true
+		if id == INTERVIEW and flags.has(PREP):
+			flags[PREP]["interviewed"] = week
+
+
+static func prose(id: String, original: String, result: bool) -> String:
+	if id == APPLICATION and result:
+		return BUDGET.line("jobstart")
+	if not GameState.flags.has(PREP) or result:
+		return original
+	if id == INTERVIEW:
+		return BUDGET.line("intro") + "\n\n" + original.split("\n\n", true, 1)[1]
+	if id == OFFER:
+		return original.left(original.rfind("\n\n")) + "\n\n" + BUDGET.line("offer")
+	return original

@@ -2,6 +2,7 @@ extends ColorRect
 
 signal selected(event_id: String)
 const FILM := preload("res://systems/YearOneFilm.gd")
+var _guard := preload("res://scenes/ui/ChoiceClickGuard.gd").new()
 var buttons := {}
 var dismiss_button: Button
 var reopen_button: Button
@@ -80,9 +81,13 @@ func present(root: String, options: Dictionary) -> void:
 		last.focus_neighbor_bottom = last.get_path_to(dismiss_button)
 		dismiss_button.focus_neighbor_bottom = dismiss_button.get_path_to(first)
 		dismiss_button.focus_neighbor_top = dismiss_button.get_path_to(last)
+	_guard.open(get_viewport().get_mouse_position())
 	values[0].grab_focus()
 
 func _input(event: InputEvent) -> void:
+	if is_instance_valid(_list) and _list.visible and _guard.consumes(event, _list.get_global_rect()):
+		get_viewport().set_input_as_handled()
+		return
 	if is_instance_valid(dismiss_button) and not is_queued_for_deletion() and event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		if _list.visible:

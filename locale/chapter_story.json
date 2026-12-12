@@ -1,0 +1,1263 @@
+{
+  "1": {
+    "body": {
+      "ko": "엄마한테 방 주소를 보냈다. 몇 호인지는 두 번 물어보셨다.",
+      "en": "I sent Mom my address. She asked twice for the room number.",
+      "ja": "母に住所を送った。部屋番号を二度聞かれた。",
+      "zh-CN": "我把地址发给了妈。她问了两次房号。",
+      "zh-TW": "我把地址傳給了媽。她問了兩次房號。"
+    }
+  },
+  "2": {
+    "week": 7,
+    "body": {
+      "ko": "창원에서 택배가 왔다. 뚜껑에 내 이름을 쓴 반찬통이 두 개. 하나는 멸치볶음, 하나는 비었다.\n\n“엄마, 하나는 뚜껑만 닫아 보냈네.” “그건 네가 채워서 보내.”\n\n농담인 줄 알고 웃었는데 엄마가 크기를 잘못 골랐느냐고 물었다.",
+      "en": "The parcel from Changwon held two tubs with my name on the lids. One full of fried anchovies, one empty.\n\n“Mom, did you forget something?” “That one’s for you to fill and send back.”\n\nI laughed. She asked, quite seriously, if it was the wrong size.",
+      "ja": "昌原から僕の名前入りの容器が二つ。一つは煮干し炒め、もう一つは空だ。\n\n「母さん、入れ忘れた？」「そっちはあんたが詰めて送り返すの」\n\n笑ったら、母は真面目な声で、大きすぎたかと聞いた。",
+      "zh-CN": "昌原寄来的包裹里有两个写着我名字的饭盒。一个装着炒小鱼，一个空着。\n\n“妈，少装了一盒吧？”“那盒你装了寄回来。”\n\n我笑了。妈却认真地问，是不是买大了。",
+      "zh-TW": "昌原寄來的包裹裡有兩個寫著我名字的餐盒。一個裝著炒小魚，一個空著。\n\n「媽，少裝了一盒吧？」「那盒你裝了寄回來。」\n\n我笑了。媽卻認真地問，是不是買大了。"
+    }
+  },
+  "3": {
+    "previous": 2,
+    "body": {
+      "ko": "빈 통에 서울에서 먹어 본 것 중 제일 맛있는 걸 보내기로 했다.",
+      "en": "I’ll send her the best thing I’ve eaten in Seoul.",
+      "ja": "ソウルで一番うまかったものを送ろう。",
+      "zh-CN": "我要把在首尔吃过最好吃的东西寄回去。",
+      "zh-TW": "我要把在首爾吃過最好吃的東西寄回去。"
+    }
+  },
+  "4": {
+    "week": 14,
+    "previous": 2,
+    "body": {
+      "ko": "“형, 멸치에 설탕 넣어요?” 현수가 사진 한 장을 보냈다. 프라이팬 가운데 갈색 덩어리가 한 개였다.\n\n엄마한테 물어보니 불을 언제 끄느냐가 중요하단다. 수화기를 옮겨 드는 소리가 났다. “누구한테 해 주게?”",
+      "en": "“Do you put sugar in anchovies?” Hyunsu sent a picture of a single brown lump in a frying pan.\n\nMom said the trick was when to turn off the heat. I heard her switch ears. “Who are you cooking for?”",
+      "ja": "「兄さん、煮干しに砂糖入れます？」ヒョンスの写真には、フライパンの真ん中に茶色い塊が一つ。\n\n母は火を止める時が肝心だと言って、受話器を持ち替えた。「誰に作るの？」",
+      "zh-CN": "“哥，小鱼干要放糖吗？”贤洙发来一张照片，锅里只有一个褐色的球。\n\n妈说关键是关火的时机。我听见她换了只手接电话。“给谁做啊？”",
+      "zh-TW": "「哥，小魚乾要放糖嗎？」賢洙傳來一張照片，鍋裡只有一個褐色的球。\n\n媽說關鍵是關火的時機。我聽見她換了隻手接電話。「給誰做啊？」"
+    },
+    "left": {
+      "ko": "현수를 통화에 초대한다",
+      "en": "Add Hyunsu to the call",
+      "ja": "ヒョンスを通話に誘う",
+      "zh-CN": "拉他一起通话",
+      "zh-TW": "邀他一起通話"
+    },
+    "right": {
+      "ko": "내가 배워서 가르쳐 준다",
+      "en": "Learn it and teach him myself",
+      "ja": "僕が習って教える",
+      "zh-CN": "我学会了再教他",
+      "zh-TW": "我學會了再教他"
+    },
+    "solo": {
+      "ko": "멸치볶음을 처음 만들어 봤다. 설탕이 엉겨 붙었다. 전화기 너머 엄마가 웃었다. “불부터 꺼.”",
+      "en": "The sugar stuck to the anchovies on my first try. Mom laughed over the phone. “Turn the heat off first.”",
+      "ja": "初めての煮干し炒め。砂糖が固まった。電話の向こうで母が笑う。「まず火を止めて」",
+      "zh-CN": "头一次炒小鱼，糖结成了块。妈在电话里笑了。“先关火。”",
+      "zh-TW": "頭一次炒小魚，糖結成了塊。媽在電話裡笑了。「先關火。」"
+    },
+    "solo_left": {
+      "ko": "엄마랑 통화하며 다시 해 본다",
+      "en": "Try again with Mom on the line",
+      "ja": "母と電話しながらやり直す",
+      "zh-CN": "让妈在线教我",
+      "zh-TW": "請媽在線上教我"
+    },
+    "solo_right": {
+      "ko": "끊고 혼자 해 본다",
+      "en": "Hang up and try alone",
+      "ja": "切って一人でやり直す",
+      "zh-CN": "挂了自己试",
+      "zh-TW": "掛了自己試"
+    }
+  },
+  "5": {
+    "previous": 4,
+    "a": {
+      "ko": "엄마는 불을 끄라고 세 번이나 외쳤다. 옆집까지 들렸을 거다.",
+      "en": "Mom yelled “Heat off!” three times. Even the neighbors must have heard.",
+      "ja": "母が三度も「火を止めて！」と叫んだ。隣にも聞こえたはずだ。",
+      "zh-CN": "妈喊了三回关火。隔壁肯定都听见了。",
+      "zh-TW": "媽喊了三回關火。隔壁肯定都聽見了。"
+    },
+    "b": {
+      "ko": "엄마 말을 적어 둔 종이에 기름이 튀어 ‘약불’이 지워졌다.",
+      "en": "Oil spattered my notes and washed out “low heat.”",
+      "ja": "油がはねて、母のレシピの「弱火」が消えた。",
+      "zh-CN": "油溅到纸上，糊掉了“小火”两个字。",
+      "zh-TW": "油濺到紙上，糊掉了「小火」兩個字。"
+    }
+  },
+  "6": {
+    "week": 23,
+    "previous": 4,
+    "a": {
+      "ko": "엄마가 전화로 불러 준 대로 해 봤다. 식을 때까지 기다렸다가 하나 집어 먹었다. 집에서 먹던 맛이 났다.\n\n이걸 집으로 보내면, 엄마가 만든 걸 도로 보낸 줄 알겠네.",
+      "en": "I followed Mom’s instructions and waited for it to cool. One bite and I was home.\n\nIf I sent this back she’d think it was hers.",
+      "ja": "母の言う通りに作って、冷めてから一匹。家の味だ。\n\nこれを送ったら自分のが戻ってきたと思うだろうな。",
+      "zh-CN": "照妈说的做，放凉后尝了一条。是家里的味道。\n\n这要寄回家，妈会以为我把她做的又退回去了吧。",
+      "zh-TW": "照媽說的做，放涼後嚐了一條。是家裡的味道。\n\n這要寄回家，媽會以為我把她做的又退回去了吧。"
+    },
+    "b": {
+      "ko": "불을 줄이는 대신 아예 껐다. 팬에 남은 열로 설탕이 녹았다. 마지막에 후추를 쳤다.\n\n엄마는 후추를 안 넣는다. 두 번쯤 씹어야 차이를 알겠다.",
+      "en": "I turned the burner off entirely. The hot pan melted the sugar. I finished with pepper.\n\nMom never uses pepper. It takes two bites to tell.",
+      "ja": "火を消した。余熱で砂糖を溶かして胡椒を振った。\n\n母は胡椒を使わない。二口目でやっと違いがわかる。",
+      "zh-CN": "我关了火。用余温化开糖，最后撒了胡椒。\n\n妈不放胡椒。得嚼两口才尝得出区别。",
+      "zh-TW": "我關了火。用餘溫化開糖，最後撒了胡椒。\n\n媽不放胡椒。得嚼兩口才嚐得出差別。"
+    }
+  },
+  "7": {
+    "previous": 6,
+    "body": {
+      "ko": "집에 보낼 한 통을 사흘 만에 내가 다 먹었다.",
+      "en": "In three days I ate the whole batch meant for home.",
+      "ja": "家に送る分を三日で食べ切った。",
+      "zh-CN": "预备寄回家的那盒，三天就被我吃光了。",
+      "zh-TW": "預備寄回家的那盒，三天就被我吃光了。"
+    }
+  },
+  "8": {
+    "week": 30,
+    "previous": 6,
+    "body": {
+      "ko": "“아직 서울에서 맛있는 걸 못 찾았나?”\n\n엄마한테 반찬 사진을 보낸 걸 잊고 있었다. 빈 통도 사진 구석에 나왔다. 이번 달 식비를 적은 종이가 뚜껑 너머로 비쳤다.\n\n“너 저 돈으로 몇 끼 먹니?”",
+      "en": "“Still haven’t found anything good in Seoul?”\n\nI’d forgotten the photo I’d sent. Through the empty lid in one corner she could read my food budget.\n\n“How many meals does that cover?”",
+      "ja": "「まだソウルでうまいもの見つからない？」\n\n送った写真の隅に空の容器が写っていた。蓋越しに食費のメモが透けている。\n\n「あれで何食分なの？」",
+      "zh-CN": "“还没找到首尔的好东西？”\n\n我忘了发过一张照片。角落里空盒子的盖子是透明的，底下压着这个月的伙食账。\n\n“那点钱要吃几顿啊？”",
+      "zh-TW": "「還沒找到首爾的好東西？」\n\n我忘了傳過一張照片。角落裡空盒子的蓋子是透明的，底下壓著這個月的伙食帳。\n\n「那點錢要吃幾頓啊？」"
+    },
+    "left": {
+      "ko": "먹은 끼니를 같이 세어 본다",
+      "en": "Count my meals with her",
+      "ja": "一緒に食べた回数を数える",
+      "zh-CN": "跟妈数一遍",
+      "zh-TW": "跟媽數一遍"
+    },
+    "right": {
+      "ko": "“그거 간식값이야.”",
+      "en": "“That’s just snacks.”",
+      "ja": "「おやつ代だよ」",
+      "zh-CN": "“那是零食钱。”",
+      "zh-TW": "「那是零食錢。」"
+    }
+  },
+  "9": {
+    "previous": 8,
+    "a": {
+      "ko": "엄마가 아침을 빼먹었다고 했다. 내 계산에서만.",
+      "en": "Mom spotted the missing breakfast. I’d only skipped it on paper.",
+      "ja": "朝が抜けてると母に言われた。帳面の上だけだ。",
+      "zh-CN": "妈发现我少算了早餐。只是在账上。",
+      "zh-TW": "媽發現我少算了早餐。只是在帳上。"
+    },
+    "b": {
+      "ko": "간식값이라니. 우리 집은 과일도 식비에 넣는데.",
+      "en": "Snacks, of all things. At home even fruit went under groceries.",
+      "ja": "おやつ代だなんて。うちは果物まで食費なのに。",
+      "zh-CN": "还零食钱呢。我家连水果都算在伙食费里。",
+      "zh-TW": "還零食錢呢。我家連水果都算在伙食費裡。"
+    }
+  },
+  "10": {
+    "week": 40,
+    "previous": 8,
+    "a": {
+      "ko": "“오늘은 내가 적을게. 엄마, 아침 뭐 먹었어?”\n\n엄마가 어제 끓인 국 이름을 세 번 댔다. 아침, 점심, 저녁이었다. 내일은 뭘 드시느냐고 물으려다 말았다.",
+      "en": "“My turn to write. What did you have for breakfast?”\n\nShe named yesterday’s soup three times. Breakfast, lunch, dinner. I nearly asked about tomorrow.",
+      "ja": "「今日は僕が書くよ。母さん、朝は何食べた？」\n\n母は昨日作ったスープの名前を三度言った。朝、昼、晩。明日は、と聞きかけてやめた。",
+      "zh-CN": "“今天我来记。妈，早上吃了什么？”\n\n妈把昨天煮的汤名说了三遍。早、午、晚。我差点问明天呢。",
+      "zh-TW": "「今天我來記。媽，早上吃了什麼？」\n\n媽把昨天煮的湯名說了三遍。早、午、晚。我差點問明天呢。"
+    },
+    "b": {
+      "ko": "엄마가 과자 봉지 사진을 보냈다. ‘서울에도 이거 파나.’\n\n그 아래에 깔린 전단지를 확대했다. 계란 한 판에 동그라미가 네 겹이었다. 엄마도 사진 모서리까지는 안 보나 보다.",
+      "en": "Mom sent a picture of crackers. “Do they sell these in Seoul?”\n\nI zoomed in on the flyer underneath. Eggs, circled four times. She forgets to check the corners too.",
+      "ja": "母から菓子袋の写真。「ソウルにもある？」\n\n下のチラシを拡大した。卵の値段に四重の丸。母も写真の隅までは見ないらしい。",
+      "zh-CN": "妈拍了袋饼干。“首尔也卖这个吗？”\n\n放大下面的传单。一盘鸡蛋的价格画了四层圈。妈也不看照片的边角。",
+      "zh-TW": "媽拍了袋餅乾。「首爾也賣這個嗎？」\n\n放大下面的傳單。一盤雞蛋的價格畫了四層圈。媽也不看照片的邊角。"
+    }
+  },
+  "11": {
+    "previous": 10,
+    "body": {
+      "ko": "반찬통 모서리에 테이프를 감았다. 받는 사람 칸에 엄마 이름을 썼다.",
+      "en": "I taped the corners and wrote Mom’s name on the parcel.",
+      "ja": "容器の角にテープを貼り、宛名に母の名前を書いた。",
+      "zh-CN": "我封好盒角，收件人写上妈的名字。",
+      "zh-TW": "我封好盒角，收件人寫上媽的名字。"
+    }
+  },
+  "12": {
+    "week": 46,
+    "previous": 10,
+    "aa": {
+      "ko": "“이거 내 거잖아.” “아니야. 전화로 배운 거야.”\n\n“그럼 됐다. 아침에 이거 하나 꺼내 놓으면 되겠다.”",
+      "en": "“These are mine!” “I made them. You taught me over the phone.”\n\n“Good. That’s breakfast sorted.”",
+      "ja": "「これ、私のじゃない」「電話で習って僕が作ったんだよ」\n\n「よかった。明日の朝はこれでいいね」",
+      "zh-CN": "“这是我做的吧？”“电话里你教我的。”\n\n“那就好。明早有菜了。”",
+      "zh-TW": "「這是我做的吧？」「電話裡妳教我的。」\n\n「那就好。明早有菜了。」"
+    },
+    "ab": {
+      "ko": "“이거 내 거잖아.” “내가 했어. 엄마, 그때 그 돈 간식값 아니야.”\n\n“알아. 네가 무슨 과자를 그렇게 먹어.”",
+      "en": "“Aren’t these mine?” “I made them. Mom, that wasn’t snack money.”\n\n“I know. You don’t eat that many crackers.”",
+      "ja": "「これ私の？」「僕が作った。あれ、おやつ代じゃないよ」\n\n「知ってる。そんなにお菓子食べないでしょ」",
+      "zh-CN": "“这不是我做的吗？”“是我做的。妈，那不是零食钱。”\n\n“知道，你哪吃那么多饼干。”",
+      "zh-TW": "「這不是我做的嗎？」「是我做的。媽，那不是零食錢。」\n\n「知道，你哪吃那麼多餅乾。」"
+    },
+    "ba": {
+      "ko": "“후추 넣었네.” 한 입에 아셨다. “그럼 내일 아침은 국 말고 이걸로 적어 줘.”",
+      "en": "“You used pepper.” One bite. “Put this down for breakfast tomorrow instead of soup.”",
+      "ja": "「胡椒入れたね」一口でばれた。「明日の朝はスープじゃなくてこれって書いて」",
+      "zh-CN": "“放胡椒了啊。”一口就尝出来了。“明早别记汤了，记这个。”",
+      "zh-TW": "「放胡椒了啊。」一口就嚐出來了。「明早別記湯了，記這個。」"
+    },
+    "bb": {
+      "ko": "“후추 넣었네.” 한 입에 아셨다. “엄마, 사실 간식값이 아니라…”\n\n“내가 후추도 아는데 그걸 모르겠니.”",
+      "en": "“You used pepper.” One bite. “Mom, the snack money was actually…”\n\n“I can taste the pepper. Think I missed that?”",
+      "ja": "「胡椒入れたね」一口でばれた。「母さん、おやつ代って本当は…」\n\n「胡椒だってわかるのよ。それくらいわかるわ」",
+      "zh-CN": "“放胡椒了。”一口就尝出来了。“妈，零食钱其实……”\n\n“胡椒我都吃得出来，那个还看不出？”",
+      "zh-TW": "「放胡椒了。」一口就嚐出來了。「媽，零食錢其實……」\n\n「胡椒我都吃得出來，那個還看不出？」"
+    },
+    "tail": {
+      "ko": "“통은 됐고, 다음엔 그냥 저녁 먹을 때 전화해.”\n\n통화를 끊고 일요일 저녁 여섯 시에 알람을 맞췄다. 출근 말고 다른 일로 맞춘 건 처음이었다.",
+      "en": "“Enough with the tubs. Next time just call me at dinner.”\n\nI set an alarm for six on Sunday evening. My first one that wasn’t for work.",
+      "ja": "「容器はもういいから、今度は夕飯の時に電話して」\n\n日曜の夕方六時にアラームをかけた。仕事以外では初めてだ。",
+      "zh-CN": "“不用再寄了。下回吃晚饭时打电话吧。”\n\n我把闹钟定在星期天傍晚六点。第一次不是为了上班。",
+      "zh-TW": "「不用再寄了。下回吃晚餐時打電話吧。」\n\n我把鬧鐘定在星期天傍晚六點。第一次不是為了上班。"
+    }
+  },
+  "13": {
+    "week": 51,
+    "shop": {
+      "ko": "일요일 여섯 시. 편의점에서 엄마랑 통화하는데 다은 씨가 손으로 사각형을 그렸다. 냉장고에 붙이던 그 시계였다.\n\n“다섯 시 반이라고 그렸는데 자꾸 새벽에 와요. 난 오후를 그렸거든요.”\n\n종이 뒷면에도 시계가 있었다. 바늘이 없는 건 자기 퇴근 시간이라고 했다.",
+      "en": "Sunday at six. I was calling Mom when Daeun traced a rectangle. The clock she used to draw for the fridge.\n\n“I drew five thirty. They keep coming at dawn. I meant the afternoon.”\n\nOn the back she’d drawn a clock without hands. “That’s when I get off.”",
+      "ja": "日曜六時。母と通話中、ダウンさんが手で四角を描いた。冷蔵庫に貼っていた時計だ。\n\n「五時半って描いたら、みんな明け方に来るの。午後なのに」\n\n裏には針のない時計。「こっちは私の退勤時間」",
+      "zh-CN": "周日六点。我在便利店给妈打电话，Daeun 比了个方框，是原来贴在冰柜上的钟。\n\n“画了五点半，大家老是凌晨来。我说的是下午。”\n\n背面还画了一只没有指针的钟。“这是我的下班时间。”",
+      "zh-TW": "周日六點。我在便利店給媽打電話，Daeun 比了個方框，是原來貼在冰櫃上的鐘。\n\n“畫了五點半，大家老是凌晨來。我說的是下午。”\n\n背面還畫了一隻沒有指針的鐘。“這是我的下班時間。”"
+    },
+    "shop_left": {
+      "ko": "“그럼 해를 하나 그리죠.”",
+      "en": "“Let’s draw a sun.”",
+      "ja": "「太陽を描きましょう」",
+      "zh-CN": "“画个太阳吧。”",
+      "zh-TW": "“畫個太陽吧。”"
+    },
+    "shop_right": {
+      "ko": "“뒷면 시계도 붙여요?”",
+      "en": "“Will you put yours up too?”",
+      "ja": "「裏のも貼りますか？」",
+      "zh-CN": "“背面的钟也贴吗？”",
+      "zh-TW": "“背面的鐘也貼嗎？”"
+    },
+    "home": {
+      "ko": "일요일 여섯 시. 저녁 먹을 때 전화하겠다고 했더니 엄마는 다섯 시부터 밥을 차리고 있었다.\n\n“식는데 왜 안 먹어?” “네 아버지가 너랑 맨날 그 소리 하더라.”",
+      "en": "Sunday at six. I’d promised a dinner call. Mom had set the table at five.\n\n“Why let it go cold?” “You sound just like your father.”",
+      "ja": "日曜六時。夕飯時に電話すると言ったら、母は五時から膳を整えていた。\n\n「冷めるよ」「お父さんと同じこと言うね」",
+      "zh-CN": "周日六点。说好晚饭时打电话，妈从五点就摆好了碗筷。\n\n“怎么不先吃啊，都凉了。”“你跟你爸说话一个样。”",
+      "zh-TW": "周日六點。說好晚飯時打電話，媽從五點就擺好了碗筷。\n\n“怎麼不先吃啊，都涼了。”“你跟你爸說話一個樣。”"
+    },
+    "home_left": {
+      "ko": "매주 여섯 시로 정한다",
+      "en": "Set a weekly time",
+      "ja": "毎週六時に決める",
+      "zh-CN": "约好每周六点",
+      "zh-TW": "約好每週六點"
+    },
+    "home_right": {
+      "ko": "밥 먹기 전 먼저 문자를 달라고 한다",
+      "en": "Ask her to text before dinner",
+      "ja": "食べる前に連絡を頼む",
+      "zh-CN": "请她饭前发消息",
+      "zh-TW": "請她飯前發消息"
+    }
+  },
+  "14": {
+    "previous": 13,
+    "shopa": {
+      "ko": "다은 씨가 해를 노른자처럼 그렸다.",
+      "en": "Daeun’s sun looked like an egg yolk.",
+      "ja": "ダウンさんの太陽は黄身みたいだ。",
+      "zh-CN": "Daeun 画的太阳像蛋黄。",
+      "zh-TW": "Daeun 畫的太陽像蛋黃。"
+    },
+    "shopb": {
+      "ko": "다은 씨는 빈 시계를 자기 명찰 뒤에 끼웠다.",
+      "en": "She tucked the blank clock behind her badge.",
+      "ja": "彼女は空の時計を名札の裏に挟んだ。",
+      "zh-CN": "她把没指针的钟塞进了工牌背面。",
+      "zh-TW": "她把沒指針的鐘塞進了工牌背面。"
+    },
+    "homea": {
+      "ko": "휴대폰에 일요일 여섯 시가 줄줄이 찍혔다.",
+      "en": "A whole column of Sundays at six.",
+      "ja": "日曜六時がずらっと並んだ。",
+      "zh-CN": "手机里整整一列周日六点。",
+      "zh-TW": "手機里整整一列周日六點。"
+    },
+    "homeb": {
+      "ko": "엄마가 매번 ‘밥’ 한 글자만 보낸다.",
+      "en": "Mom texts a single word. “Dinner.”",
+      "ja": "母のメールはいつも「ご飯」だけ。",
+      "zh-CN": "妈每回只发一个“饭”字。",
+      "zh-TW": "媽每回只發一個“飯”字。"
+    }
+  },
+  "15": {
+    "week": 59,
+    "previous": 13,
+    "shopa": {
+      "ko": "냉장고에서 해 그림이 사라졌다. “아침에도 해가 뜬대요. 꼬마한테 졌어요.”\n\n다은 씨가 웃다가 내 장바구니의 달걀을 보더니 다시 웃었다. 이번엔 나도 같이 웃었다.",
+      "en": "The sun was gone. “A kid said the sun comes up in the morning too. He got me.”\n\nShe saw the eggs in my basket and laughed again. This time I joined her.",
+      "ja": "太陽が消えた。「朝も日が昇るって。子供に負けちゃった」\n\n僕のかごの卵を見てまた笑った。今度は僕も。",
+      "zh-CN": "太阳不见了。“小朋友说早上也有太阳。输给他了。”\n\n看见我篮子里的鸡蛋，她又笑了。这回我也笑了。",
+      "zh-TW": "太陽不見了。“小朋友說早上也有太陽。輸給他了。”\n\n看見我籃子里的雞蛋，她又笑了。這回我也笑了。"
+    },
+    "shopb": {
+      "ko": "명찰 뒤에 끼운 시계가 반쯤 삐져나왔다. 작은 바늘이 하나 생겼다.\n\n“한 시에 가고 싶다는 뜻이에요. 두 시가 되면 다시 그려요.” 지우개 끝에 검은 가루가 뭉쳤다.",
+      "en": "One hand now poked out behind her badge.\n\n“It means I’d like to leave at one. At two I draw it again.” Black crumbs clung to her eraser.",
+      "ja": "名札の裏の時計に針が一本。\n\n「一時に帰りたいって意味。二時になったら描き直します」消しゴムの端が黒かった。",
+      "zh-CN": "工牌后面露出的钟上多了一根指针。\n\n“意思是想一点走。到两点再重画。”橡皮上粘着黑屑。",
+      "zh-TW": "工牌後面露出的鐘上多了一根指針。\n\n“意思是想一點走。到兩點再重畫。”橡皮上粘著黑屑。"
+    },
+    "homea": {
+      "ko": "일요일 여섯 시, 전화를 못 받았다. 여섯 시 이 분에 걸었더니 통화 중이었다.\n\n두 사람 다 늦었다고 생각해서 서로에게 전화를 걸고 있었다.",
+      "en": "I missed six by two minutes. The line was busy.\n\nWe both thought we were late. We were calling each other.",
+      "ja": "二分遅れてかけたら話し中だった。\n\n二人とも遅れたと思って同時にかけていた。",
+      "zh-CN": "晚两分钟打过去，占线。\n\n我们都以为自己迟到了，同时拨了电话。",
+      "zh-TW": "晚兩分鐘打過去，佔線。\n\n我們都以為自己遲到了，同時撥了電話。"
+    },
+    "homeb": {
+      "ko": "‘밥’이 왔을 때는 열 시였다. 왜 이렇게 늦었냐고 물었더니 영화가 길었다고 했다.\n\n엄마가 극장 다니는 걸 처음 알았다.",
+      "en": "“Dinner” came at ten. The movie ran long, she said.\n\nI hadn’t known Mom went to the movies.",
+      "ja": "「ご飯」が来たのは十時。映画が長かったそうだ。\n\n母が映画館に行くなんて初耳だ。",
+      "zh-CN": "十点才收到“饭”。妈说电影太长了。\n\n我才知道妈还去电影院。",
+      "zh-TW": "十點才收到“飯”。媽說電影太長了。\n\n我才知道媽還去電影院。"
+    }
+  },
+  "16": {
+    "previous": 15,
+    "body": {
+      "ko": "전화를 끊고 나서야 생각났다. 오늘 재밌었던 걸 하나도 말 안 했네.",
+      "en": "Only after hanging up did I remember the funny part of my day.",
+      "ja": "切ってから、今日の面白い話をし忘れたと気づいた。",
+      "zh-CN": "挂了才想起，今天的趣事一件也没说。",
+      "zh-TW": "掛了才想起，今天的趣事一件也沒說。"
+    }
+  },
+  "17": {
+    "week": 65,
+    "previous": 15,
+    "shopa": {
+      "ko": "“오늘은 꼬마 손님 안 왔어요?” 내가 묻자 다은 씨가 냉장고를 열었다. 종이 한 귀퉁이에 삐뚤빼뚤 ‘학교 끝나고’라고 적혀 있었다.",
+      "en": "“Has the kid been back?” Daeun opened the fridge. A child’s scrawl in one corner read “after school.”",
+      "ja": "「あの子来ました？」冷蔵庫を開けてくれた。紙の隅に子供の字で「学校のあと」。",
+      "zh-CN": "“那个小朋友来了吗？”Daeun 打开冰柜。纸角用歪歪扭扭的字写着“放学后”。",
+      "zh-TW": "“那個小朋友來了嗎？”Daeun 打開冰櫃。紙角用歪歪扭扭的字寫著“放學後”。"
+    },
+    "shopb": {
+      "ko": "“오늘은 몇 시예요?” 다은 씨가 시계를 꺼내 보여 줬다. 바늘 두 개가 나란히 위를 보고 있었다.\n\n“오늘은 진짜예요. 교대할 분이 벌써 오셨거든요.”",
+      "en": "“What time today?” She showed me two hands pointing straight up.\n\n“It’s real this time. My cover’s already here.”",
+      "ja": "「今日は何時ですか？」二本の針が真上を指していた。\n\n「今日は本当。交代の人がもう来てるんです」",
+      "zh-CN": "“今天几点？”两根针都朝上。\n\n“今天是真的。接班的人已经到了。”",
+      "zh-TW": "“今天幾點？”兩根針都朝上。\n\n“今天是真的。接班的人已經到了。”"
+    },
+    "homea": {
+      "ko": "이번 주엔 다섯 시 오십팔 분에 걸었다. 엄마가 말했다. “밥 먹을 때까지 이 분만 있어 봐라.” 귀 옆에서 젓가락 찾는 소리가 났다.",
+      "en": "I called at 5:58. “Stay there two minutes.” I heard her hunt for chopsticks.",
+      "ja": "五時五十八分にかけた。「二分待って」箸を探す音がした。",
+      "zh-CN": "五点五十八打过去。“等我两分钟。”耳边响起找筷子的声音。",
+      "zh-TW": "五點五十八打過去。“等我兩分鐘。”耳邊響起找筷子的聲音。"
+    },
+    "homeb": {
+      "ko": "영화 제목을 물었다. 엄마가 결말까지 다 말하고 나서 다음에 같이 보자고 했다.",
+      "en": "I asked the title. Mom told me the entire ending, then asked if we could go together.",
+      "ja": "題名を聞いた。母は結末まで話してから、一緒に観ようと言った。",
+      "zh-CN": "我问片名。妈讲完结局，才说下次一起去看。",
+      "zh-TW": "我問片名。媽講完結局，才說下次一起去看。"
+    }
+  },
+  "18": {
+    "previous": 17,
+    "body": {
+      "ko": "사람 만나기 좋은 시간과 돈 벌기 좋은 시간이 자꾸 겹친다.",
+      "en": "The good hours for company are the good hours for earning.",
+      "ja": "人に会える時間と稼げる時間が重なる。",
+      "zh-CN": "适合见面的时间总和赚钱的时间撞上。",
+      "zh-TW": "適合見面的時間總和賺錢的時間撞上。"
+    }
+  },
+  "19": {
+    "week": 74,
+    "previous": 17,
+    "shop": {
+      "ko": "“손님, 오늘 마감입니다.” 다은 씨가 청소 팻말을 내 앞에 세웠다. “농담이에요. 아까부터 시계만 보시길래.”\n\n엄마가 저녁이라고 문자를 보냈다. 다은 씨도 휴대폰을 뒤집었다. 화면에 ‘엄마’가 떴다가 사라졌다.",
+      "en": "“We’re closing, sir.” She planted the cleaning sign in front of me. “Kidding. You keep checking the time.”\n\nMom texted about dinner. Daeun turned her phone over. I caught a glimpse of “Mom” on hers too.",
+      "ja": "「閉店ですよ。冗談です。時計ばかり見るから」彼女が清掃中の札を立てた。\n\n母から夕飯の連絡。彼女が伏せた画面にも「お母さん」と見えた。",
+      "zh-CN": "“客人，打烊了。开玩笑的，看你老看表。”她立起清洁牌。\n\n妈催我吃饭。Daeun 翻过手机，她屏幕上也是一个“妈”字。",
+      "zh-TW": "“客人，打烊了。開玩笑的，看你老看表。”她立起清潔牌。\n\n媽催我吃飯。Daeun 翻過手機，她畫面上也是一個“媽”字。"
+    },
+    "shop_left": {
+      "ko": "“저도 엄마 전화예요.”",
+      "en": "“My mom too.”",
+      "ja": "「僕も母です」",
+      "zh-CN": "“我也是我妈。”",
+      "zh-TW": "“我也是我媽。”"
+    },
+    "shop_right": {
+      "ko": "밖에서 통화를 끝내고 다시 들어온다",
+      "en": "Take the call outside, then return",
+      "ja": "外で電話を済ませて戻る",
+      "zh-CN": "去外面打完再回来",
+      "zh-TW": "去外面打完再回來"
+    },
+    "home": {
+      "ko": "오늘은 엄마가 전화를 안 받았다. 여섯 시 십 분, 이십 분. 세 번째 전화 버튼 위에서 엄지가 멎었다.",
+      "en": "Today Mom didn’t pick up. Ten past six. Twenty past. I stopped before the third try.",
+      "ja": "今日は母が出ない。六時十分、二十分。三度目で指が止まった。",
+      "zh-CN": "今天妈没接。六点十分、二十分。拨第三次前手指停住了。",
+      "zh-TW": "今天媽沒接。六點十分、二十分。撥第三次前手指停住了。"
+    },
+    "home_left": {
+      "ko": "안부를 묻는 문자를 남긴다",
+      "en": "Leave a message",
+      "ja": "様子を聞くメールを送る",
+      "zh-CN": "发消息问好",
+      "zh-TW": "發消息問好"
+    },
+    "home_right": {
+      "ko": "내 밥부터 먹고 다시 건다",
+      "en": "Eat first, call again",
+      "ja": "先に食べてかけ直す",
+      "zh-CN": "先吃饭再打",
+      "zh-TW": "先吃飯再打"
+    }
+  },
+  "20": {
+    "previous": 19,
+    "shopa": {
+      "ko": "“어머니한텐 존댓말 쓰세요?” 다은 씨가 물었다.",
+      "en": "“Do you speak formally to your mom?” she asked.",
+      "ja": "「お母さんには敬語ですか？」と聞かれた。",
+      "zh-CN": "她问我跟妈妈说话也用敬语吗。",
+      "zh-TW": "她問我跟媽媽說話也用敬語嗎。"
+    },
+    "shopb": {
+      "ko": "돌아오니까 계산대 밑에서 통화하는 소리가 났다.",
+      "en": "When I came back I heard her on the phone behind the till.",
+      "ja": "戻るとレジの下から話し声がした。",
+      "zh-CN": "我回来时听见收银台下打电话的声音。",
+      "zh-TW": "我回來時聽見收銀台下打電話的聲音。"
+    },
+    "homea": {
+      "ko": "엄마가 콩나물을 다듬다 잠들었다고 했다.",
+      "en": "Mom fell asleep trimming bean sprouts.",
+      "ja": "母はもやしのひげを取りながら寝てしまった。",
+      "zh-CN": "妈说摘豆芽时睡着了。",
+      "zh-TW": "媽說摘豆芽時睡著了。"
+    },
+    "homeb": {
+      "ko": "밥을 다 먹자마자 전화가 왔다.",
+      "en": "My phone rang with the last bite.",
+      "ja": "最後の一口で電話が鳴った。",
+      "zh-CN": "刚吃完最后一口电话就响了。",
+      "zh-TW": "剛吃完最後一口電話就響了。"
+    }
+  },
+  "21": {
+    "week": 82,
+    "previous": 19,
+    "shopa": {
+      "ko": "“엄마한테 가끔 존댓말이 나와요. 괜찮습니다. 걱정 마세요. 그런 거.”\n\n다은 씨가 계산대 밑에서 종이를 꺼냈다 다시 넣었다. “저도요. 거짓말할 때.”",
+      "en": "“Sometimes I get formal. ‘I’m quite all right, Mother.’ That sort of thing.”\n\nShe pulled a sheet from under the counter and put it back. “Me too. When I lie.”",
+      "ja": "「大丈夫です、ご心配なくって、たまに敬語になります」\n\n彼女はレジの下から紙を出して戻した。「私も。嘘をつく時」",
+      "zh-CN": "“有时会用。‘我很好，您别担心。’这种。”\n\n她从柜台下抽出一张纸又放回去。“我也是。撒谎的时候。”",
+      "zh-TW": "“有時會用。‘我很好，您別擔心。’這種。”\n\n她從櫃台下抽出一張紙又放回去。“我也是。撒謊的時候。”"
+    },
+    "shopb": {
+      "ko": "이번엔 내가 다은 씨가 통화를 끝낼 때까지 기다렸다. “어머니는요?”\n\n“자꾸 일자리를 알아보세요. 당신 거 말고 제 거요.” 다은 씨가 계산대 밑에 종이 한 장을 밀어 넣었다.",
+      "en": "This time I waited for her to hang up. “Your mom?”\n\n“She keeps looking for work. For me.” Daeun slid a sheet under the counter.",
+      "ja": "今度は彼女の電話が終わるまで待った。「お母さんは？」\n\n「仕事を探してるんです。私の」レジの下に紙をしまった。",
+      "zh-CN": "这次我等她打完。“阿姨呢？”\n\n“一直在找工作。给我找的。”她把一张纸塞到柜台下面。",
+      "zh-TW": "這次我等她打完。“阿姨呢？”\n\n“一直在找工作。給我找的。”她把一張紙塞到櫃台下面。"
+    },
+    "homea": {
+      "ko": "엄마가 그러셨다. “네가 괜찮냐고 써 놓으니까 괜찮은가 한참 생각해 보게 되더라.”\n\n대답이 늦어진 이유를 그제야 알았다.",
+      "en": "“You asked if I was okay. I had to think about that one.”\n\nSo that’s why it took her so long to answer.",
+      "ja": "「大丈夫かって聞かれて、しばらく考えたよ」\n\n返事が遅かったわけがやっとわかった。",
+      "zh-CN": "“你问我好不好。我还真得想一会儿。”\n\n我才明白她为什么回得晚。",
+      "zh-TW": "“你問我好不好。我還真得想一會兒。”\n\n我才明白她為什麼回得晚。"
+    },
+    "homeb": {
+      "ko": "“밥 먹었어?” “응. 엄마는?”\n\n늘 하던 인사를 거꾸로 받으니 아주 잠깐 내가 집에 있는 것 같았다.",
+      "en": "“Did you eat?” “Yes. You?”\n\nHearing my own greeting come back at me, I was home for a moment.",
+      "ja": "「ご飯食べた？」「うん。母さんは？」\n\nいつもの挨拶が逆になって、少しだけ実家にいる気がした。",
+      "zh-CN": "“吃饭了吗？”“嗯。妈呢？”\n\n平时的问候倒过来，像是回了趟家。",
+      "zh-TW": "“吃飯了嗎？”“嗯。媽呢？”\n\n平時的問候倒過來，像是回了趟家。"
+    }
+  },
+  "22": {
+    "previous": 21,
+    "stay": {
+      "ko": "둘이 남는다고 하루가 길어지지는 않았다.",
+      "en": "Staying together didn’t put more hours in the day.",
+      "ja": "二人で残っても一日は長くならない。",
+      "zh-CN": "两个人留下来，一天也没变长。",
+      "zh-TW": "兩個人留下來，一天也沒變長。"
+    },
+    "part": {
+      "ko": "편의점에서 엄마한테 전화하려다 골목으로 나왔다.",
+      "en": "I stepped outside the store to call Mom.",
+      "ja": "母に電話しようと店の外に出た。",
+      "zh-CN": "我走出便利店给妈打了电话。",
+      "zh-TW": "我走出便利店給媽打了電話。"
+    },
+    "rain": {
+      "ko": "비가 오면 정류장에 서 있는 시간이 조금 길어진다.",
+      "en": "When it rains I linger at the bus stop.",
+      "ja": "雨の日はバス停で少し長居する。",
+      "zh-CN": "下雨时我总在车站多站一会儿。",
+      "zh-TW": "下雨時我總在車站多站一會兒。"
+    },
+    "home": {
+      "ko": "일요일엔 문 닫는 가게가 부러웠다.",
+      "en": "I envied stores that closed on Sundays.",
+      "ja": "日曜定休の店が羨ましい。",
+      "zh-CN": "真羡慕周日歇业的店。",
+      "zh-TW": "真羨慕周日歇業的店。"
+    }
+  },
+  "23": {
+    "previous": 21,
+    "body": {
+      "ko": "이번에는 엄마가 먼저 전화를 끊었다.",
+      "en": "This time Mom hung up first.",
+      "ja": "今回は母が先に切った。",
+      "zh-CN": "这次是妈先挂的电话。",
+      "zh-TW": "這次是媽先掛的電話。"
+    }
+  },
+  "24": {
+    "week": 95,
+    "previous": 21,
+    "stay": {
+      "ko": "다은 씨에게 일요일 여섯 시는 비워 둘 수 없다고 말했다. 이유를 듣더니 달력을 내 쪽으로 돌렸다. “그럼 여섯 시 반은요?”",
+      "en": "I told Daeun why I couldn’t give her six on Sunday. She turned the calendar to me. “Six thirty?”",
+      "ja": "日曜六時を空けられない理由を話すと、ダウンさんが暦をこちらに向けた。「六時半は？」",
+      "zh-CN": "我告诉 Daeun 周日六点不行的原因。她转过日历。“六点半呢？”",
+      "zh-TW": "我告訴 Daeun 周日六點不行的原因。她轉過日曆。“六點半呢？”"
+    },
+    "part": {
+      "ko": "이젠 일요일 여섯 시에 편의점 앞을 지날 일이 없어졌다. 그 시간에 어디 있었냐고 엄마가 물었다. 처음으로 다은 씨 이야기를 했다.",
+      "en": "I no longer passed the store on Sunday at six. Mom asked where I used to go. I told her about Daeun for the first time.",
+      "ja": "日曜六時に店の前を通らなくなった。母に聞かれて初めてダウンさんの話をした。",
+      "zh-CN": "周日六点我不再路过便利店。妈问起，我第一次说起 Daeun。",
+      "zh-TW": "周日六點我不再路過便利店。媽問起，我第一次說起 Daeun。"
+    },
+    "rain": {
+      "ko": "정류장에서 엄마한테 지연 씨 얘기를 꺼냈다. 비가 그쳐도 집에 들어가지 않고 한참을 서 있었다.",
+      "en": "At the bus stop I told Mom about Jiyeon. I stayed there long after the rain stopped.",
+      "ja": "バス停で母にジヨンさんの話をした。雨が上がってもそこにいた。",
+      "zh-CN": "在车站跟妈提起 Jiyeon。雨停了，我还站在那里。",
+      "zh-TW": "在車站跟媽提起 Jiyeon。雨停了，我還站在那裡。"
+    },
+    "home": {
+      "ko": "일요일 여섯 시에 혼자 밥을 먹다가 엄마한테 오늘은 엄마 목소리가 듣고 싶어서 걸었다고 했다.",
+      "en": "Eating alone at six, I told Mom I’d called because I wanted to hear her voice.",
+      "ja": "日曜六時、一人で食べながら、今日は声が聞きたかったと母に言った。",
+      "zh-CN": "周日六点，我一个人吃饭，告诉妈今天打电话是想听她的声音。",
+      "zh-TW": "周日六點，我一個人吃飯，告訴媽今天打電話是想聽她的聲音。"
+    },
+    "tail": {
+      "ko": "“이제 그 알람 좀 꺼라. 나 일요일 저녁에 친구들하고 수영 배운다.”\n\n처음 듣는 얘기였다. 엄마가 물을 무서워하는 건 나도 아는데. “엄마, 그 얘기부터 해 봐.”",
+      "en": "“Turn off that alarm. I’m taking swimming lessons with friends on Sundays.”\n\nMom was terrified of water. “Wait, Mom. Start there.”",
+      "ja": "「もうアラームはいいよ。日曜は友達と水泳習うから」\n\n母は水が怖いはずだ。「母さん、その話から聞かせてよ」",
+      "zh-CN": "“关了闹钟吧。周日晚我要和朋友学游泳。”\n\n妈最怕水了。“等等，妈。先讲这个。”",
+      "zh-TW": "“關了鬧鐘吧。周日晚我要和朋友學游泳。”\n\n媽最怕水了。“等等，媽。先講這個。”"
+    }
+  },
+  "25": {
+    "week": 99,
+    "body": {
+      "ko": "이사할 때마다 버리려다 도로 챙기는 군용 수첩이 있다. 맨 뒤에는 제대하면 받을 돈, 줄 돈이 적혀 있다.\n\n‘재혁. 물 한 컵.’ 취침 점호 뒤 기침을 참던 밤이었다. 돈 빌린 애들 이름엔 다 줄이 그어져 있는데 거기만 깨끗했다.",
+      "en": "In my old army notebook I kept a list of debts to settle after discharge.\n\n“Jaehyuk. A glass of water.” The night I tried not to cough after lights out. The only entry never crossed out.",
+      "ja": "兵役中の手帳の最後に、除隊後に返すものを書いていた。\n\n「ジェヒョク、水一杯」消灯後、咳をこらえた夜だ。そこだけ線が引いてない。",
+      "zh-CN": "旧军用本子最后一页，记着退伍后要还的债。\n\n“Jaehyuk，一杯水。”熄灯后忍着咳嗽的那夜。只有这行没划掉。",
+      "zh-TW": "舊軍用本子最後一頁，記著退伍後要還的債。\n\n“Jaehyuk，一杯水。”熄燈後忍著咳嗽的那夜。只有這行沒划掉。"
+    },
+    "left": {
+      "ko": "값 옆에 그날 일을 써 둔다",
+      "en": "Write down that night",
+      "ja": "その夜のことを書き足す",
+      "zh-CN": "写下那一夜",
+      "zh-TW": "寫下那一夜"
+    },
+    "right": {
+      "ko": "물 한 컵에 줄을 긋는다",
+      "en": "Cross out the glass",
+      "ja": "水一杯に線を引く",
+      "zh-CN": "划掉那杯水",
+      "zh-TW": "划掉那杯水"
+    }
+  },
+  "26": {
+    "previous": 25,
+    "body": {
+      "ko": "재혁이 웃을 때 한쪽 눈만 작아지는 버릇은 그대로다.",
+      "en": "Only one eye narrows when he laughs. That hasn’t changed.",
+      "ja": "笑うと片目だけ細くなる癖は変わらない。",
+      "zh-CN": "他笑时只有一只眼睛眯起来。还是老样子。",
+      "zh-TW": "他笑時只有一隻眼睛眯起來。還是老樣子。"
+    }
+  },
+  "27": {
+    "week": 107,
+    "previous": 25,
+    "0": {
+      "ko": "이체 내역을 열었다. 삼백만 원. 받는 사람보다 보낸 사람 이름을 더 오래 봤다.",
+      "en": "I checked the transfer. Three million won. I stared longer at the sender’s name than the recipient’s.",
+      "ja": "送金履歴を開いた。三百万ウォン。受取人より送金人の名を長く見た。",
+      "zh-CN": "转账记录，三百万韩元。我盯着汇款人的名字看得更久。",
+      "zh-TW": "轉帳記錄，三百萬韓元。我盯著匯款人的名字看得更久。"
+    },
+    "1": {
+      "ko": "백만 원 뒤에 붙은 동그라미를 하나씩 짚었다. “이만큼만.” 그 ‘만’이 왜 그렇게 쉬웠지.",
+      "en": "I counted the zeros after the one. “Just a million.” How easily I’d said “just.”",
+      "ja": "百万のゼロを数えた。「百万だけ」あの「だけ」がよく言えたな。",
+      "zh-CN": "我数了一百万后面的零。“就一百万。”那个“就”怎么说得那么轻巧。",
+      "zh-TW": "我數了一百萬後面的零。“就一百萬。”那個“就”怎麼說得那麼輕巧。"
+    },
+    "2": {
+      "ko": "검색 기록을 지우려는데 회사 이름 아래로 어젯밤 내가 찾은 문장이 떴다. ‘친구가 모를 수도 있나요.’",
+      "en": "I went to clear my searches. Under the company name I’d typed “Could my friend not know?”",
+      "ja": "検索履歴を消そうとした。会社名の下に「友達も知らない可能性」とあった。",
+      "zh-CN": "想清空搜索记录，公司名下面还有昨晚搜的“朋友有没有可能也不知情”。",
+      "zh-TW": "想清空搜索記錄，公司名下面還有昨晚搜的“朋友有沒有可能也不知情”。"
+    },
+    "body": {
+      "ko": "군용 수첩을 폈다. 제대 뒤 주소는 벌써 두 번 바뀌었다.",
+      "en": "The address in my army notebook is two moves out of date.",
+      "ja": "手帳の住所からもう二度引っ越した。",
+      "zh-CN": "军用本上的地址已经过时两次了。",
+      "zh-TW": "軍用本上的地址已經過時兩次了。"
+    },
+    "tail": {
+      "ko": "종이 한 장을 반으로 접었다. 왼쪽은 들은 말. 오른쪽은 내가 직접 본 것. 같은 문장을 양쪽에 쓰다가 멈췄다.",
+      "en": "I folded a sheet in half. What I was told on the left. What I’d seen on the right. I caught myself writing the same sentence twice.",
+      "ja": "紙を二つ折りにした。左に聞いた話、右に自分で見たこと。同じ文を両方に書きかけた。",
+      "zh-CN": "纸对折。左边写听来的，右边写亲眼见的。同一句话差点抄了两遍。",
+      "zh-TW": "紙對折。左邊寫聽來的，右邊寫親眼見的。同一句話差點抄了兩遍。"
+    }
+  },
+  "28": {
+    "previous": 27,
+    "a": {
+      "ko": "물컵 이야기는 오른쪽에 썼다. 그날 옆에 있었으니까.",
+      "en": "The water went on the right. I was there.",
+      "ja": "水の話は右。あの日僕もいたから。",
+      "zh-CN": "水杯写在右边。那天我在场。",
+      "zh-TW": "水杯寫在右邊。那天我在場。"
+    },
+    "b": {
+      "ko": "물컵을 지운 자리에 종이가 일어났다.",
+      "en": "The paper frayed where I’d crossed out the water.",
+      "ja": "水の字を消した跡が毛羽立った。",
+      "zh-CN": "划掉水杯的地方纸起毛了。",
+      "zh-TW": "划掉水杯的地方紙起毛了。"
+    }
+  },
+  "29": {
+    "week": 115,
+    "previous": 27,
+    "a": {
+      "ko": "기억을 끝까지 써 보니 재혁이 컵을 두 개 가져왔다. 하나는 내가 마시고 하나는 자기가 마셨다.\n\n우린 그날 밤 둘 다 감기였다. 그동안 내가 혼자 아팠던 것처럼 기억했다.",
+      "en": "When I wrote it all out, there were two cups. One for me, one for him.\n\nWe both had colds. All these years I’d remembered only mine.",
+      "ja": "最後まで書くとコップは二つあった。一つは僕、もう一つはあいつの。\n\n二人とも風邪だった。ずっと僕だけだと思っていた。",
+      "zh-CN": "写到最后才想起来有两杯。一杯给我，一杯给他。\n\n我们都感冒了。这些年我只记得自己生病。",
+      "zh-TW": "寫到最後才想起來有兩杯。一杯給我，一杯給他。\n\n我們都感冒了。這些年我只記得自己生病。"
+    },
+    "b": {
+      "ko": "수첩 뒷장에 글자가 눌려 있었다. 물 한 컵 아래에도 뭐라고 적었었나 보다.\n\n휴대폰 불빛을 비스듬히 비추자 ‘쟤도 기침’이라고 읽혔다.",
+      "en": "I tilted my phone light over the next page. Under the dent left by “water” I could just make out “he’s coughing too.”",
+      "ja": "次の紙にスマホの光を斜めに当てた。「水」の下に「あいつも咳」と跡が残っていた。",
+      "zh-CN": "用手机斜照下一页。“一杯水”的压痕下面还有“他也在咳”。",
+      "zh-TW": "用手機斜照下一頁。“一杯水”的壓痕下面還有“他也在咳”。"
+    }
+  },
+  "30": {
+    "previous": 29,
+    "body": {
+      "ko": "아버지가 여섯 해 전에 들은 말도 왼쪽에 옮겼다.",
+      "en": "I copied what Dad had been told six years ago onto the left.",
+      "ja": "父がかつて聞いた話も左に写した。",
+      "zh-CN": "父亲当年听来的话，我也抄在左边。",
+      "zh-TW": "父親當年聽來的話，我也抄在左邊。"
+    }
+  },
+  "31": {
+    "week": 123,
+    "previous": 29,
+    "body": {
+      "ko": "접어 둔 종이를 펴니 먹지가 번진 것처럼 양쪽에 같은 이름이 비쳤다. 왼쪽을 사진으로 찍어 엄마에게 보내려다가 멎었다.\n\n엄마는 오래전에 그 사람들을 뭐라고 불렀을까. 이름을 지우고 물어도 알아볼까.",
+      "en": "The names showed through both halves of the paper. I stopped before sending Mom a picture of the left.\n\nWhat did she call those people back then? Would she know without the names?",
+      "ja": "折った紙の両側に名前が透けた。左を撮って母に送ろうとして止まった。\n\n当時母はあの人たちを何と呼んだろう。名前なしでもわかるか。",
+      "zh-CN": "纸一展开，两边都透出同样的名字。我拍了左边，没发出去。\n\n当年妈怎么称呼那些人？遮住名字她还认得吗？",
+      "zh-TW": "紙一展開，兩邊都透出同樣的名字。我拍了左邊，沒發出去。\n\n當年媽怎麼稱呼那些人？遮住名字她還認得嗎？"
+    },
+    "left": {
+      "ko": "이름을 가리고 엄마한테 읽어 준다",
+      "en": "Read it to Mom without the names",
+      "ja": "名前を伏せて母に読む",
+      "zh-CN": "隐去姓名念给妈听",
+      "zh-TW": "隱去姓名念給媽聽"
+    },
+    "right": {
+      "ko": "아버지 서류와 날짜부터 맞춘다",
+      "en": "Check dates against Dad’s papers",
+      "ja": "父の書類と日付を照合する",
+      "zh-CN": "先核对父亲文件上的日期",
+      "zh-TW": "先核對父親文件上的日期"
+    }
+  },
+  "32": {
+    "previous": 31,
+    "a": {
+      "ko": "엄마는 이름 대신 그해 처음 눈이 내린 날을 댔다.",
+      "en": "Instead of a name, Mom gave me the date of the first snow.",
+      "ja": "母は名前の代わりに初雪の日を挙げた。",
+      "zh-CN": "妈没说名字，说了初雪的日子。",
+      "zh-TW": "媽沒說名字，說了初雪的日子。"
+    },
+    "b": {
+      "ko": "서류 날짜보다 봉투에 찍힌 소인이 이틀 빨랐다.",
+      "en": "The postmark came two days before the date on the papers.",
+      "ja": "消印は書類の日付より二日早い。",
+      "zh-CN": "信封邮戳比文件日期早了两天。",
+      "zh-TW": "信封郵戳比文件日期早了兩天。"
+    }
+  },
+  "33": {
+    "previous": 31,
+    "body": {
+      "ko": "머릿속에서 벌써 범인까지 정해 놓고 있었다.",
+      "en": "I’d already picked a culprit in my head.",
+      "ja": "頭の中ではもう犯人を決めていた。",
+      "zh-CN": "我心里已经认定了凶手。",
+      "zh-TW": "我心裡已經認定了兇手。"
+    }
+  },
+  "34": {
+    "week": 135,
+    "previous": 31,
+    "a": {
+      "ko": "그해 첫눈 사진을 찾았다. 아버지는 목도리를 하고 손에 봉투를 들었다. 엄마가 화면을 확대하라고 했다.\n\n“그 안에 붕어빵이야. 너 올 때까지 기다리다 식은 거.”",
+      "en": "I found a photo from that snowfall. Dad in a scarf, holding an envelope. Mom told me to zoom in.\n\n“Fish-shaped buns. Cold by the time you came home.”",
+      "ja": "初雪の写真。父がマフラーを巻いて封筒を持っていた。母が拡大しろと言う。\n\n「中はたい焼き。あんたを待って冷めたの」",
+      "zh-CN": "找到初雪照片。父亲围着围巾，手里一个纸袋。妈让我放大。\n\n“里面是鲫鱼饼。等你回来都凉了。”",
+      "zh-TW": "找到初雪照片。父親圍著圍巾，手裡一個紙袋。媽讓我放大。\n\n“裡面是鯽魚餅。等你回來都涼了。”"
+    },
+    "b": {
+      "ko": "봉투를 뒤집으니 낯익은 내 글씨가 보였다. ‘이면지.’ 아버지가 서류를 모아 달라고 했을 때 내가 아무 봉투에나 넣었던 것이다.\n\n이틀을 붙잡고 열흘을 보냈다.",
+      "en": "On the back, my own handwriting. “Scrap paper.” I’d grabbed the nearest envelope when Dad asked me to file his papers.\n\nI’d spent ten days chasing two.",
+      "ja": "裏に僕の字で「裏紙用」。父に頼まれて適当な封筒に入れたのは僕だ。\n\n二日の差に十日も費やした。",
+      "zh-CN": "背面是我的字。“废纸。”父亲托我收文件时，我随手抓了个信封。\n\n为了那两天，我耗了十天。",
+      "zh-TW": "背面是我的字。“廢紙。”父親托我收文件時，我隨手抓了個信封。\n\n為了那兩天，我耗了十天。"
+    }
+  },
+  "35": {
+    "previous": 34,
+    "body": {
+      "ko": "오른쪽에 적은 것 중 세 줄을 지웠다.",
+      "en": "I struck three lines off the right.",
+      "ja": "右から三行消した。",
+      "zh-CN": "右边划了三行。",
+      "zh-TW": "右邊划了三行。"
+    }
+  },
+  "36": {
+    "week": 142,
+    "previous": 34,
+    "aa": {
+      "ko": "엄마한테 물컵 두 개 얘기를 들려줬다. 엄마가 물었다. “그래서 너도 걔한테 물 떠다 준 적 있어?”",
+      "en": "I told Mom about the two cups. “Did you ever bring him water?”",
+      "ja": "二つのコップの話をした。「あんたもあの子に水を持ってった？」",
+      "zh-CN": "我说起两杯水。妈问：“你给他倒过水吗？”",
+      "zh-TW": "我說起兩杯水。媽問：“你給他倒過水嗎？”"
+    },
+    "ab": {
+      "ko": "봉투에 ‘모름’이라고 썼다. 재혁이 아팠던 밤, 내가 걔한테 뭘 해 줬는지도 그랬다.",
+      "en": "I wrote “unknown” on the envelope. What had I done for Jaehyuk that night? Also unknown.",
+      "ja": "封筒に「不明」。あの夜あいつに何をしてやったかも不明だ。",
+      "zh-CN": "我在信封上写“不详”。那晚我为他做了什么，也不详。",
+      "zh-TW": "我在信封上寫“不詳”。那晚我為他做了什麼，也不詳。"
+    },
+    "ba": {
+      "ko": "엄마한테 첫눈 사진을 보냈다. “아버지 옆에 너야. 잘린 쪽에.” 사진을 원래 크기로 돌렸다.",
+      "en": "I sent Mom the snow photo. “That’s you beside Dad, in the part you cropped.” I zoomed out.",
+      "ja": "母に初雪の写真を送った。「お父さんの隣、切れてるのがあんた」元の大きさに戻した。",
+      "zh-CN": "我发去初雪照片。“你在你爸旁边，被裁掉的那边。”我恢复了原图。",
+      "zh-TW": "我發去初雪照片。“你在你爸旁邊，被裁掉的那邊。”我恢復了原圖。"
+    },
+    "bb": {
+      "ko": "그어진 줄 때문에 수첩이 찢어져 테이프로 붙였다. 봉투와 수첩, 둘 다 내가 손댄 자국이 제일 컸다.",
+      "en": "I taped the torn page. On both the envelope and the notebook, the biggest marks were mine.",
+      "ja": "破れた手帳をテープで直した。封筒も手帳も一番大きな跡は僕のものだ。",
+      "zh-CN": "我用胶带粘好划破的本子。信封和本子上，最显眼的都是我的痕迹。",
+      "zh-TW": "我用膠帶粘好划破的本子。信封和本子上，最顯眼的都是我的痕跡。"
+    },
+    "tail": {
+      "ko": "새 종이에 날짜를 쓰고 주어부터 바꿨다. ‘나는 그때.’\n\n뒤에 쓸 동사를 고르느라 새벽이 됐다.",
+      "en": "On a clean sheet I put the date and changed the subject. “I…”\n\nIt was dawn before I found the verb.",
+      "ja": "新しい紙に日付を書き、主語を変えた。「あの時、僕は」\n\n動詞を選ぶうちに夜が明けた。",
+      "zh-CN": "换张纸，写上日期，换了主语。“当时我……”\n\n等想好后面的动词，天亮了。",
+      "zh-TW": "換張紙，寫上日期，換了主語。“當時我……”\n\n等想好後面的動詞，天亮了。"
+    }
+  },
+  "37": {
+    "week": 148,
+    "body": {
+      "ko": "휴대폰을 바꾸니 비상 연락처가 비었다. 아버지 번호를 누르다가 지웠다. 전화를 받으려고 아픈 무릎으로 일어날 사람이었다.\n\n나는 누구 번호에 뜨는 사람이지?",
+      "en": "My new phone asked for an emergency contact. I nearly put Dad. He’d get up on that bad knee just to answer.\n\nWhose phone am I in?",
+      "ja": "新しい携帯の緊急連絡先。父の番号を消した。出ようとしてあの膝で立つ人だ。\n\n僕は誰の連絡先だろう。",
+      "zh-CN": "新手机的紧急联系人空着。我删掉刚按的父亲号码。他会撑着病膝起身接电话。\n\n谁的手机里填的是我？",
+      "zh-TW": "新手機的緊急聯絡人空著。我刪掉剛按的父親號碼。他會撐著病膝起身接電話。\n\n誰的手機里填的是我？"
+    }
+  },
+  "38": {
+    "previous": 37,
+    "body": {
+      "ko": "엄마는 내 번호를 종이에 써서 지갑에 넣고 다녔다.",
+      "en": "Mom carried my number on paper in her wallet.",
+      "ja": "母は僕の番号を紙に書き財布に入れていた。",
+      "zh-CN": "妈把我的号码写在纸上放在钱包里。",
+      "zh-TW": "媽把我的號碼寫在紙上放在錢包里。"
+    }
+  },
+  "39": {
+    "week": 154,
+    "previous": 37,
+    "body": {
+      "ko": "“밤에 전화하면 네가 받겠나?”\n\n엄마가 내 번호를 잘못 적었다. 끝자리 둘의 순서가 바뀌었다. 내가 고쳐 읽어 드리자 한참 뒤에 연필 깎는 소리가 들렸다.\n\n“내가 잘못 쓴 거는 고치면 되는데.”",
+      "en": "“Will you pick up at night?”\n\nMom had reversed the last two digits. I corrected her. After a pause I heard a pencil sharpener.\n\n“Well, I can fix my mistake.”",
+      "ja": "「夜中にかけたら出る？」\n\n母は最後の二桁を逆に書いていた。訂正すると鉛筆を削る音がした。\n\n「私の間違いは直せるけどね」",
+      "zh-CN": "“半夜打给你，你会接吗？”\n\n妈把末两位记反了。我念了一遍，半晌听到削铅笔声。\n\n“我写错的倒能改。”",
+      "zh-TW": "“半夜打給你，你會接嗎？”\n\n媽把末兩位記反了。我念了一遍，半晌聽到削鉛筆聲。\n\n“我寫錯的倒能改。”"
+    },
+    "left": {
+      "ko": "가족 전화는 무음에서도 울리게 한다",
+      "en": "Let family calls ring through",
+      "ja": "家族だけ消音を解除",
+      "zh-CN": "家人来电照常响铃",
+      "zh-TW": "家人來電照常響鈴"
+    },
+    "right": {
+      "ko": "못 받으면 두 번 걸어 달라고 한다",
+      "en": "Ask her to call twice",
+      "ja": "出なければ二度頼む",
+      "zh-CN": "请她连打两次",
+      "zh-TW": "請她連打兩次"
+    }
+  },
+  "40": {
+    "previous": 39,
+    "body": {
+      "ko": "엄마가 새 종이 사진을 보냈다. 번호 밑에 내 출근 시간이 물음표로 남았다.",
+      "en": "In Mom’s new photo my work hours were a question mark.",
+      "ja": "新しい紙の写真。僕の出勤時間だけが疑問符だ。",
+      "zh-CN": "新纸条的照片上，我的上班时间是个问号。",
+      "zh-TW": "新紙條的照片上，我的上班時間是個問號。"
+    }
+  },
+  "41": {
+    "week": 164,
+    "previous": 39,
+    "a": {
+      "ko": "새벽 한 시에 전화가 울렸다. “아이고, 누르기만 해도 걸리네.”\n\n다시 잠이 오지 않았다. 한 번만 더 잘못 걸어 주면 좋겠다고 생각했다. 아까 목소리가 너무 퉁명스러웠다.",
+      "en": "At one in the morning she called. “Oh, one touch is enough?”\n\nI lay awake wishing she’d do it again. I’d sounded so cross.",
+      "ja": "深夜一時。「あら、触っただけでつながるの」\n\n眠れない。もう一度間違えてほしかった。冷たい声を出してしまった。",
+      "zh-CN": "凌晨一点。“哎呀，碰一下就拨出去了？”\n\n我没再睡着。真希望她再打错一次，刚才我太凶了。",
+      "zh-TW": "凌晨一點。“哎呀，碰一下就撥出去了？”\n\n我沒再睡著。真希望她再打錯一次，剛才我太凶了。"
+    },
+    "b": {
+      "ko": "부재중 한 통. 두 번째는 오지 않았다. 기다리다 내가 걸었다.\n\n“한 번 걸면 네가 먼저 거는가 싶어서.” 엄마가 작게 웃었다. 그러고 보니 내가 먼저 건 게 얼마 만이지.",
+      "en": "One missed call. No second one. I called back.\n\n“I wondered if you’d call first for once.” She chuckled. How long had it been?",
+      "ja": "不在着信一件。二度目を待ちきれずかけた。\n\n「一度なら、そっちからかけるかと思って」母が笑った。僕からはいつ以来だろう。",
+      "zh-CN": "一个未接。第二次没来，我拨了回去。\n\n“就打一次，看你会不会主动打过来。”妈笑了。我多久没主动打了？",
+      "zh-TW": "一個未接。第二次沒來，我撥了回去。\n\n“就打一次，看你會不會主動打過來。”媽笑了。我多久沒主動打了？"
+    }
+  },
+  "42": {
+    "previous": 41,
+    "a": {
+      "ko": "새벽 벨소리를 한 칸 줄였다. 꺼 두지는 않았다.",
+      "en": "I lowered the ring one notch and left it on.",
+      "ja": "着信音を一つ下げた。切らずにおいた。",
+      "zh-CN": "铃声调低一格，没关。",
+      "zh-TW": "鈴聲調低一格，沒關。"
+    },
+    "b": {
+      "ko": "부재중 표시가 없어도 먼저 눌러 봤다.",
+      "en": "I called without a missed call to return.",
+      "ja": "不在着信がなくてもかけてみた。",
+      "zh-CN": "没有未接电话，我也主动拨了。",
+      "zh-TW": "沒有未接電話，我也主動撥了。"
+    }
+  },
+  "43": {
+    "week": 170,
+    "previous": 41,
+    "body": {
+      "ko": "엄마한테 전화했는데 수화기 너머에서 물소리가 났다. “수영장 가려고. 오늘은 발이 바닥에 안 닿는 데서 한대.”\n\n아버지 얘기부터 하려던 나는 신발장 앞에서 열쇠를 돌렸다 놓았다. 엄마가 가르쳐 준 수영장 이름을 처음으로 검색했다.",
+      "en": "I heard splashing. “Swimming today. We’re going where my feet can’t touch.”\n\nI’d called about Dad. I stood turning my key and looked up Mom’s pool for the first time.",
+      "ja": "水音がした。「今日は足がつかない所で泳ぐの」\n\n父の話をするつもりだった。玄関で鍵を回しながら初めて母のプールを検索した。",
+      "zh-CN": "电话那头有水声。“今天要去脚够不到底的地方游了。”\n\n本想先谈父亲。我在门口转着钥匙，第一次搜了妈的游泳馆。",
+      "zh-TW": "電話那頭有水聲。“今天要去腳夠不到底的地方游了。”\n\n本想先談父親。我在門口轉著鑰匙，第一次搜了媽的游泳館。"
+    },
+    "left": {
+      "ko": "“끝날 때까지 내가 전화 볼게.”",
+      "en": "“I’ll take calls till you’re done.”",
+      "ja": "「終わるまで僕が電話を見る」",
+      "zh-CN": "“游完前我来接电话。”",
+      "zh-TW": "“游完前我來接電話。”"
+    },
+    "right": {
+      "ko": "“오늘 무섭지 않아?”",
+      "en": "“Are you scared?”",
+      "ja": "「今日は怖くない？」",
+      "zh-CN": "“今天怕不怕？”",
+      "zh-TW": "“今天怕不怕？”"
+    }
+  },
+  "44": {
+    "previous": 43,
+    "a": {
+      "ko": "수업이 끝날 때까지 벨은 안 울렸다. 한 시간이 길었다.",
+      "en": "No calls during class. That hour lasted forever.",
+      "ja": "授業中、電話は鳴らなかった。長い一時間だ。",
+      "zh-CN": "一堂课没来电话。那一小时真长。",
+      "zh-TW": "一堂課沒來電話。那一小時真長。"
+    },
+    "b": {
+      "ko": "엄마가 무섭다고 했다. 한 번도 들어 본 적 없는 대답이었다.",
+      "en": "“Yes.” I’d never heard her admit that.",
+      "ja": "母は怖いと言った。初めて聞いた。",
+      "zh-CN": "妈说怕。第一次听她这么说。",
+      "zh-TW": "媽說怕。第一次聽她這麼說。"
+    }
+  },
+  "45": {
+    "previous": 43,
+    "body": {
+      "ko": "지갑에 넣을 종이에 내 이름도 하나 썼다. 뒷장엔 내 약 이름을 적을 자리를 뒀다.",
+      "en": "I made my own card and left room for my medicines on the back.",
+      "ja": "自分用にも紙を作った。裏に薬の名前を書く場所を空けた。",
+      "zh-CN": "我也写了张卡片，背面留给自己的药名。",
+      "zh-TW": "我也寫了張卡片，背面留給自己的藥名。"
+    }
+  },
+  "46": {
+    "week": 183,
+    "previous": 43,
+    "a": {
+      "ko": "엄마가 다음 수업은 쉬겠다고 했다. 나는 저번처럼 한 시간은 비울 수 있다고 했다.\n\n“그 한 시간 비우느라고 너 밥은 먹었나?” 냉장고를 열었다. 대답할 때까지 엄마는 끊지 않았다.",
+      "en": "Mom was going to miss class. I offered to cover the hour again.\n\n“Did you manage to eat that time?” I opened the fridge. She waited for an answer.",
+      "ja": "母は次を休むと言う。また一時間なら空けられると答えた。\n\n「あの一時間、あんたは食べたの？」冷蔵庫を開けた。母は返事を待った。",
+      "zh-CN": "妈说下次不去了。我说还能腾出一小时。\n\n“你腾出那一小时，自己吃饭了吗？”我拉开冰箱。她等我回答。",
+      "zh-TW": "媽說下次不去了。我說還能騰出一小時。\n\n“你騰出那一小時，自己吃飯了嗎？”我拉開冰箱。她等我回答。"
+    },
+    "b": {
+      "ko": "“오늘은 나도 무서워.”\n\n두 번을 삼키고 말했다. 수화기 너머로 플라스틱 뚜껑 네 귀퉁이를 여는 소리가 차례로 났다. 엄마가 말했다. “말해 봐. 나 밥 먹으면서 들을게.”",
+      "en": "“I’m scared too.”\n\nIt took two tries. I heard the four snaps of a plastic lid. “Tell me. I’ll listen while I eat.”",
+      "ja": "「今日は僕も怖い」\n\n二度飲み込んで言った。蓋を四隅から外す音。「話して。食べながら聞くから」",
+      "zh-CN": "“今天我也怕。”\n\n咽了两次才说出来。那边啪嗒四声，掀开饭盒。“说吧，我边吃边听。”",
+      "zh-TW": "“今天我也怕。”\n\n咽了兩次才說出來。那邊啪嗒四聲，掀開飯盒。“說吧，我邊吃邊聽。”"
+    }
+  },
+  "47": {
+    "previous": 46,
+    "body": {
+      "ko": "종이가 젖으면 글씨가 번져서 지갑 안에 투명한 봉투를 넣었다.",
+      "en": "I slipped the card into a clear sleeve so the ink wouldn’t run.",
+      "ja": "文字が滲まないように透明な袋に入れた。",
+      "zh-CN": "怕字迹洇开，我把纸条套进透明袋。",
+      "zh-TW": "怕字跡洇開，我把紙條套進透明袋。"
+    }
+  },
+  "48": {
+    "week": 191,
+    "previous": 46,
+    "aa": {
+      "ko": "새벽 벨이 울려 받자마자 말했다. “나 밥 먹었어. 이번엔 따뜻할 때.”",
+      "en": "At the first ring I said, “I ate. While it was hot this time.”",
+      "ja": "最初の一音で出た。「食べたよ。今日は温かいうちに」",
+      "zh-CN": "铃一响我就说：“吃过了，这回是趁热吃的。”",
+      "zh-TW": "鈴一響我就說：“吃過了，這回是趁熱吃的。”"
+    },
+    "ab": {
+      "ko": "새벽 벨에 겁부터 났다. “엄마, 나 또 겁났어.” 엄마가 말했다. “나도.”",
+      "en": "The ring scared me. “Mom, it happened again.” “Me too.”",
+      "ja": "着信音に怯えた。「母さん、また怖くなった」「私も」",
+      "zh-CN": "铃一响我就害怕。“妈，我又怕了。”“我也是。”",
+      "zh-TW": "鈴一響我就害怕。“媽，我又怕了。”“我也是。”"
+    },
+    "ba": {
+      "ko": "두 번째 전화를 기다리지 않고 내가 걸었다. 밥 공기를 두드려 밥 먹는 소리부터 들려줬다.",
+      "en": "I called before the second ring and tapped my rice bowl so she’d hear me eating.",
+      "ja": "二度目の前にかけた。茶碗を叩いて食べている音を聞かせた。",
+      "zh-CN": "没等第二通我就拨回去，敲敲饭碗让她听见我在吃饭。",
+      "zh-TW": "沒等第二通我就撥回去，敲敲飯碗讓她聽見我在吃飯。"
+    },
+    "bb": {
+      "ko": "두 번 걸어 달라던 약속을 바꿨다. “겁나면 그냥 아무 때나 해. 나도 그럴게.”",
+      "en": "I changed our two-call rule. “Call whenever you’re scared. I will too.”",
+      "ja": "二度の約束を変えた。「怖かったらいつでもかけて。僕もそうする」",
+      "zh-CN": "我改了连打两次的约定。“怕的时候随时打，我也一样。”",
+      "zh-TW": "我改了連打兩次的約定。“怕的時候隨時打，我也一樣。”"
+    },
+    "tail": {
+      "ko": "엄마가 비상 연락처를 한 줄 더 적었다고 했다. 수영장 옆 사물함 쓰는 친구. 집에서 뛰면 삼 분이라고 했다.\n\n내 이름이 두 번째로 밀렸다. 그날은 벨소리를 켜 놓고도 잤다.",
+      "en": "Mom added the woman with the next locker at the pool. Three minutes away on foot.\n\nI’d slipped to second. That night I slept with the ringer on.",
+      "ja": "母はプールで隣のロッカーの友達も書いた。家から走って三分だそうだ。\n\n僕は二番になった。その夜は着信音を切らずに眠れた。",
+      "zh-CN": "妈加了泳池邻柜的朋友。跑过来只要三分钟。\n\n我排到了第二。那晚开着铃声也睡着了。",
+      "zh-TW": "媽加了泳池鄰櫃的朋友。跑過來只要三分鐘。\n\n我排到了第二。那晚開著鈴聲也睡著了。"
+    }
+  },
+  "49": {
+    "week": 196,
+    "body": {
+      "ko": "엄마가 물었다. “생일 되면 제일 먼저 뭐 할 거니?”\n\n강남 얘기를 하려다 냉장고를 열었다. 뚜껑에 내 이름이 남은 낡은 통이 있었다. 엄마가 서울에서 제일 맛있는 걸 보내라던 그해 생각이 났다.",
+      "en": "“What’s the first thing you’ll do on your birthday?” Mom asked.\n\nI nearly said Gangnam. I opened the fridge and saw my name on an old lid. I thought of the year I wanted to send her the best thing in Seoul.",
+      "ja": "「誕生日、最初に何をするの？」\n\n江南と答えかけて冷蔵庫を開けた。古い蓋に僕の名前。ソウルで一番うまいものを送りたかった年を思い出した。",
+      "zh-CN": "妈问：“生日那天第一件事想干什么？”\n\n我差点说江南。冰箱里旧盒盖上还有我的名字。想起那年想把首尔最好吃的寄回家。",
+      "zh-TW": "媽問：“生日那天第一件事想幹什麼？”\n\n我差點說江南。冰箱里舊盒蓋上還有我的名字。想起那年想把首爾最好吃的寄回家。"
+    },
+    "left": {
+      "ko": "“이번엔 내가 밥할게.”",
+      "en": "“I’ll cook this year.”",
+      "ja": "「今年は僕が作る」",
+      "zh-CN": "“今年我做饭。”",
+      "zh-TW": "“今年我做飯。”"
+    },
+    "right": {
+      "ko": "“엄마 먹고 싶은 것부터 골라.”",
+      "en": "“You pick the menu, Mom.”",
+      "ja": "「母さんが献立を決めて」",
+      "zh-CN": "“妈先点菜。”",
+      "zh-TW": "“媽先點菜。”"
+    }
+  },
+  "50": {
+    "previous": 49,
+    "body": {
+      "ko": "수첩에 열두 칸을 그렸다. 마지막 칸에만 저녁 여섯 시라고 썼다.",
+      "en": "Twelve boxes. Only the last one said “Dinner at six.”",
+      "ja": "十二の枠を描いた。最後だけ「夕方六時」。",
+      "zh-CN": "画了十二格。只在最后一格写下傍晚六点。",
+      "zh-TW": "畫了十二格。只在最後一格寫下傍晚六點。"
+    }
+  },
+  "51": {
+    "week": 203,
+    "previous": 49,
+    "a": {
+      "ko": "처음 끓인 미역국을 한 숟갈 떴다. 바닷물 같았다. 물을 부을수록 국이 늘어 결국 사흘을 먹었다.\n\n세 번째 저녁에야 마늘이 빠진 걸 알았다.",
+      "en": "My first seaweed soup tasted like the sea. Diluting it gave me three days of soup.\n\nOn the third evening I remembered the garlic.",
+      "ja": "初めてのわかめスープは海水みたいだった。薄めたら三日分になった。\n\n三日目にニンニクを忘れたと気づいた。",
+      "zh-CN": "第一次煮海带汤，像海水。越兑越多，喝了三天。\n\n第三晚才发现忘了放蒜。",
+      "zh-TW": "第一次煮海帶湯，像海水。越兌越多，喝了三天。\n\n第三晚才發現忘了放蒜。"
+    },
+    "b": {
+      "ko": "엄마가 메뉴를 보냈다. ‘김밥 꼬다리.’\n\n맨 끝을 좋아하시냐고 물었다. “네가 맨날 가운데만 쏙쏙 집어가니까 내가 뭘 좋아하는지 나도 모르겠다.”",
+      "en": "Mom’s request was the end pieces of a gimbap roll.\n\n“Are those your favorite?” “You always took the middle. I never got to find out.”",
+      "ja": "母の注文はキンパの端。\n\n「端が好きなの？」「あんたが真ん中ばかり取るから自分でもわからないよ」",
+      "zh-CN": "妈点了紫菜包饭的边角。\n\n“你喜欢吃两头？”“你总把中间挑光，我自己也不知道。”",
+      "zh-TW": "媽點了紫菜包飯的邊角。\n\n“你喜歡吃兩頭？”“你總把中間挑光，我自己也不知道。”"
+    }
+  },
+  "52": {
+    "previous": 51,
+    "body": {
+      "ko": "버스 안에서 엄마한테 물어볼 것을 하나씩 적었다.",
+      "en": "On the bus I made a list of questions for Mom.",
+      "ja": "バスで母に聞きたいことを書いた。",
+      "zh-CN": "在公交上列了想问妈的问题。",
+      "zh-TW": "在公交上列了想問媽的問題。"
+    }
+  },
+  "53": {
+    "previous": 51,
+    "body": {
+      "ko": "다 적어 보니 질문이 전부 내 얘기였다.",
+      "en": "Every question turned out to be about me.",
+      "ja": "どの質問も僕のことだった。",
+      "zh-CN": "一看，问的全是我自己。",
+      "zh-TW": "一看，問的全是我自己。"
+    }
+  },
+  "54": {
+    "week": 214,
+    "previous": 51,
+    "daeun": {
+      "ko": "다은이 장바구니 손잡이를 바꿔 잡았다. “왜 어머니랑 먹을 건 다 정하면서 당신 먹고 싶은 건 하나도 안 물어봐요?”\n\n“나는 참치.” 대답이 너무 빨라 둘 다 웃었다.",
+      "en": "Daeun switched hands on the grocery bag. “You planned dinner with your mom. What do you want?”\n\n“Tuna.” I answered so fast we both laughed.",
+      "ja": "ダウンが袋を持ち替えた。「お母さんとの献立は決めて、あなたは何が食べたいの？」\n\n「ツナ」即答に二人で笑った。",
+      "zh-CN": "Daeun 换了只手拎袋子。“跟妈妈吃什么都想好了，你想吃什么？”\n\n“金枪鱼。”答得太快，两个人都笑了。",
+      "zh-TW": "Daeun 換了只手拎袋子。“跟媽媽吃什麼都想好了，你想吃什麼？”\n\n“金槍魚。”答得太快，兩個人都笑了。"
+    },
+    "jiyeon": {
+      "ko": "지연이 내 질문지를 읽더니 맨 아래 한 줄을 보탰다. “어머니도 서른일곱이었을 때가 있잖아요.”\n\n나는 엄마가 그 나이일 때 내가 몇 살이었는지부터 셌다. 또 내 얘기네.",
+      "en": "Jiyeon added a line to my list. “Your mother was thirty-seven once too.”\n\nI started working out how old I’d been then. There I went again.",
+      "ja": "ジヨンが一行足した。「お母さんも三十七だったことがあるでしょう」\n\n当時の自分の歳を数えた。また僕の話だ。",
+      "zh-CN": "Jiyeon 添了一行。“妈妈也有过三十七岁啊。”\n\n我先算那时我几岁。又是我。",
+      "zh-TW": "Jiyeon 添了一行。“媽媽也有過三十七歲啊。”\n\n我先算那時我幾歲。又是我。"
+    },
+    "body": {
+      "ko": "엄마가 서른일곱이던 해 사진을 찾았다. 소풍 전날 밤이었다. 식탁 끝에 김밥 한 줄이 잘리지 않은 채 남아 있었다.\n\n사진을 뒤집었다. ‘내일은 나도 놀러 가야지.’",
+      "en": "A photo of Mom at thirty-seven, the night before a school picnic. One uncut roll of gimbap lay on the table.\n\nOn the back, “Tomorrow I’m going out too.”",
+      "ja": "母が三十七の写真。遠足前夜、食卓に切っていないキンパが一本。\n\n裏には「明日は私も出かけよう」。",
+      "zh-CN": "翻出妈三十七岁那年的照片。春游前夜，桌边留着一整卷紫菜包饭。\n\n背面写着“明天我也去玩”。",
+      "zh-TW": "翻出媽三十七歲那年的照片。春遊前夜，桌邊留著一整卷紫菜包飯。\n\n背面寫著“明天我也去玩”。"
+    }
+  },
+  "55": {
+    "previous": 54,
+    "body": {
+      "ko": "첫 질문을 고쳤다. ‘엄마는 서른일곱에 뭘 했어?’",
+      "en": "I rewrote the first question. “Mom, what did you do at thirty-seven?”",
+      "ja": "一問目を書き直した。「三十七で何をしてた？」",
+      "zh-CN": "重写第一问。“妈，你三十七岁时做什么？”",
+      "zh-TW": "重寫第一問。“媽，你三十七歲時做什麼？”"
+    }
+  },
+  "56": {
+    "week": 222,
+    "previous": 54,
+    "daeun": {
+      "ko": "다은이 참치 캔을 내려놓았다. “어머니가 대답하실 때 당신 먼저 답 정해 놓지 않기.”\n\n그 말이 어쩐지 우리 얘기 같았다.",
+      "en": "Daeun put down the tuna. “Let her answer before you decide what she means.”\n\nIt sounded like she meant us too.",
+      "ja": "ダウンがツナ缶を置いた。「お母さんの答え、先に決めないでね」\n\n僕らの話にも聞こえた。",
+      "zh-CN": "Daeun 放下罐头。“别替妈妈先想好答案。”\n\n像是在说我们俩。",
+      "zh-TW": "Daeun 放下罐頭。“別替媽媽先想好答案。”\n\n像是在說我們倆。"
+    },
+    "jiyeon": {
+      "ko": "지연이 질문지 끝을 접었다. “어머니 대답 듣고 나면 나한테도 그거 물어봐요.”\n\n우리 둘은 내 나이에 대해 더 많이 얘기해 왔다.",
+      "en": "Jiyeon folded the corner. “When your mom answers, ask me too.”\n\nWe’d spent far more time talking about my age.",
+      "ja": "ジヨンが紙の角を折った。「お母さんの後で私にも聞いて」\n\n僕らは僕の年齢の話ばかりしてきた。",
+      "zh-CN": "Jiyeon 折起纸角。“问完妈妈，也问问我。”\n\n我们更多时候都在谈我的年纪。",
+      "zh-TW": "Jiyeon 折起紙角。“問完媽媽，也問問我。”\n\n我們更多時候都在談我的年紀。"
+    },
+    "body": {
+      "ko": "“서른일곱?” 엄마가 웃었다. “그 얘길 하려면 밥 한 끼론 안 돼.”\n\n전화기 너머 서랍 여는 소리가 났다.",
+      "en": "“Thirty-seven? We’ll need more than one dinner for that.”\n\nA drawer opened on the other end.",
+      "ja": "「三十七？一食じゃ話し足りないよ」\n\n電話の向こうで引き出しが開いた。",
+      "zh-CN": "“三十七？一顿饭可讲不完。”\n\n那边传来拉抽屉的声音。",
+      "zh-TW": "“三十七？一頓飯可講不完。”\n\n那邊傳來拉抽屜的聲音。"
+    },
+    "tail": {
+      "ko": "서울과 창원. 식탁을 하나로 만들 방법을 생각했다.",
+      "en": "Seoul and Changwon. How could we share a table?",
+      "ja": "ソウルと昌原。食卓を一つにするには。",
+      "zh-CN": "首尔和昌原。怎样才能同桌吃饭？",
+      "zh-TW": "首爾和昌原。怎樣才能同桌吃飯？"
+    },
+    "left": {
+      "ko": "같은 음식을 놓고 영상 통화를 한다",
+      "en": "Eat the same menu on video",
+      "ja": "同じ料理でビデオ通話",
+      "zh-CN": "吃一样的菜，打视频",
+      "zh-TW": "吃一樣的菜，打影片"
+    },
+    "right": {
+      "ko": "서로의 저녁 소리를 녹음해 보낸다",
+      "en": "Exchange recordings of dinner",
+      "ja": "夕飯の音を録って交換する",
+      "zh-CN": "交换晚餐录音",
+      "zh-TW": "交換晚餐錄音"
+    }
+  },
+  "57": {
+    "previous": 56,
+    "a": {
+      "ko": "휴대폰 받침대를 대신해 두꺼운 책을 세웠다.",
+      "en": "A thick book became a phone stand.",
+      "ja": "厚い本を携帯立てにした。",
+      "zh-CN": "拿厚书当手机架。",
+      "zh-TW": "拿厚書當手機架。"
+    },
+    "b": {
+      "ko": "첫 녹음에는 냉장고 돌아가는 소리만 들렸다.",
+      "en": "The first recording was all fridge hum.",
+      "ja": "最初の録音は冷蔵庫の音だけ。",
+      "zh-CN": "第一次只录到冰箱嗡嗡声。",
+      "zh-TW": "第一次只錄到冰箱嗡嗡聲。"
+    }
+  },
+  "58": {
+    "previous": 56,
+    "body": {
+      "ko": "연습하는 걸 들키고 엄마가 한참 웃었다.",
+      "en": "Mom caught me practicing and couldn’t stop laughing.",
+      "ja": "練習がばれて母に笑われた。",
+      "zh-CN": "被妈发现我在练习，笑了半天。",
+      "zh-TW": "被媽發現我在練習，笑了半天。"
+    }
+  },
+  "59": {
+    "week": 234,
+    "previous": 56,
+    "a": {
+      "ko": "시험 삼아 연결해 보니 엄마 얼굴이 안 나왔다. 화면에 식탁만 가득했다.\n\n“밥 먹는 거 보여 달랬잖아.” 나는 내 카메라도 아래로 기울였다.",
+      "en": "On our test call all I saw was her table.\n\n“You said you wanted to see me eat.” I tilted my camera down too.",
+      "ja": "試しにつなぐと食卓しか映らない。\n\n「ご飯を見せろって言ったでしょ」僕もカメラを下に向けた。",
+      "zh-CN": "试接时画面只有桌子。\n\n“你不是要看我吃什么吗？”我也把镜头往下移。",
+      "zh-TW": "試接時畫面只有桌子。\n\n“你不是要看我吃什麼嗎？”我也把鏡頭往下移。"
+    },
+    "b": {
+      "ko": "파일 이름이 ‘저녁 진짜 마지막 7’이었다. 엄마는 연습하지 말라더니 일곱 번이나 다시 하셨다.\n\n재생 버튼을 누르지 않고 내일 들을 목록 맨 위로 옮겼다.",
+      "en": "The file said “Dinner final really final 7.” She’d told me not to rehearse.\n\nI put it first in tomorrow’s queue without listening.",
+      "ja": "「夕飯 本当の最後 7」。練習するなと言った母が七回も。\n\n再生せず明日のリストの先頭に置いた。",
+      "zh-CN": "文件名叫“晚餐真的最后一版7”。叫我别练的人自己录了七次。\n\n没按播放，留到明天第一个听。",
+      "zh-TW": "文件名叫“晚餐真的最後一版7”。叫我別練的人自己錄了七次。\n\n沒按播放，留到明天第一個聽。"
+    }
+  },
+  "60": {
+    "week": 239,
+    "previous": 59,
+    "aa": {
+      "ko": "화면 양쪽에서 미역국이 끓었다. 엄마가 내 냄비를 보더니 웃었다. “또 사흘 치네.”",
+      "en": "Two pots of seaweed soup bubbled on screen. “Three days’ worth again,” Mom laughed.",
+      "ja": "画面の両側でスープが煮えた。「また三日分ね」",
+      "zh-CN": "屏幕两头都煮着海带汤。“又是三天的量。”妈笑了。",
+      "zh-TW": "畫面兩頭都煮著海帶湯。“又是三天的量。”媽笑了。"
+    },
+    "ab": {
+      "ko": "내가 녹음한 국 끓는 소리 뒤로 엄마가 보낸 숟가락 소리가 이어졌다. 아주 잠깐 같은 부엌 같았다.",
+      "en": "My soup boiled on the recording. Her spoon came in right on cue. For a moment we shared a kitchen.",
+      "ja": "録ったスープの音に母の匙の音が続いた。一瞬同じ台所だった。",
+      "zh-CN": "我的汤声接上妈的汤匙声。一瞬间像在同一间厨房。",
+      "zh-TW": "我的湯聲接上媽的湯匙聲。一瞬間像在同一間廚房。"
+    },
+    "ba": {
+      "ko": "엄마가 화면 앞에서 김밥 한가운데를 집어 드셨다. 나는 양쪽 끝을 내 접시에 올려놓았다.",
+      "en": "Mom picked the middle piece on camera. I took both ends.",
+      "ja": "画面の母は真ん中を取った。僕は両端を皿に載せた。",
+      "zh-CN": "妈当着镜头拿走正中间的一块。我把两头放进自己的盘子。",
+      "zh-TW": "媽當著鏡頭拿走正中間的一塊。我把兩頭放進自己的盤子。"
+    },
+    "bb": {
+      "ko": "일곱 번째 녹음은 김밥 써는 소리로 시작했다. “가운데도 먹어 봤는데 난 꼬다리가 더 맛있다.”",
+      "en": "Take seven began with a knife slicing gimbap. “I tried the middle. I do like the ends better.”",
+      "ja": "七度目の録音は包丁の音。「真ん中も食べたけど、端の方が好きだわ」",
+      "zh-CN": "第七段从切紫菜包饭的声音开始。“中间也吃了，还是两头更香。”",
+      "zh-TW": "第七段從切紫菜包飯的聲音開始。“中間也吃了，還是兩頭更香。”"
+    },
+    "tail": {
+      "ko": "“나 서른일곱엔 수영장 앞에서 수건만 팔다 왔다. 들어가 보고 싶어서.”\n\n엄마가 웃었다. “지금은 저쪽 끝까지 가.”\n\n나는 밥을 한 숟갈 더 떴다. 다 먹고 나면 내 얘기도 처음부터 해 봐야지.",
+      "en": "“At thirty-seven I sold towels outside the pool. I wanted to go in.”\n\nMom laughed. “Now I swim all the way across.”\n\nI took another bite. When I finished I’d tell her my story from the beginning.",
+      "ja": "「三十七の時はプールの前でタオルを売ってた。中に入りたくて」\n\n母が笑った。「今は向こうの端まで泳げるよ」\n\nもう一口食べた。食べ終えたら僕の話も最初からしよう。",
+      "zh-CN": "“我三十七岁时，在泳池门口卖毛巾。真想进去。”\n\n妈笑了。“现在我能游到对岸了。”\n\n我又吃了一口。吃完，也从头讲讲我的事吧。",
+      "zh-TW": "“我三十七歲時，在泳池門口賣毛巾。真想進去。”\n\n媽笑了。“現在我能游到對岸了。”\n\n我又吃了一口。吃完，也從頭講講我的事吧。"
+    }
+  }
+}

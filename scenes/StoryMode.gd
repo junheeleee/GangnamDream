@@ -217,6 +217,7 @@ var _paragraphs: Array = []     # 화면 높이에 맞춰 나눈 현재 이벤�
 var _paragraph_source_indices: Array = []  # 각 페이지가 속한 원문 문단 번호
 var _result_location_cut_page := -1
 var _first_ktx_cut_pages: Array = []
+var _thought_source := -1
 var _para_index: int = 0
 var _typing: bool = false
 var _type_full: String = ""     # 현재 문단 전체 텍스트
@@ -243,6 +244,7 @@ var _w240_outbound_pen_reveal_at := -1
 var _w240_outbound_pen_consumed := false
 var _type_pos: int = 0
 var _showing_choices: bool = false
+var _choice_click_guard := preload("res://scenes/ui/ChoiceClickGuard.gd").new()
 var _transitioning: bool = false
 var _pending_after_result: bool = false
 var _pending_result_choice_index: int = -1
@@ -307,6 +309,9 @@ var _continue_hint: Label
 var _text_rule: ColorRect
 var _choice_box: VBoxContainer
 var _toast_layer: VBoxContainer
+const LIVING := preload("res://systems/LivingBudget.gd")
+const RECRUIT := preload("res://systems/HanbitRecruitment.gd")
+var _budget_strip: Label
 var _hud_panel: Panel      # 챕터 카드 시 전체 HUD 바를 숨기기 위한 상단 패널 참조
 var _hud_metrics: HBoxContainer
 var _hud_asset_caption: Label
@@ -1275,6 +1280,15 @@ func _build_ui():
 	_hud_label = _hud_line(condition, 14)
 	_hud_label.clip_text = true
 	_hud_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	_budget_strip = Label.new()
+	_budget_strip.name = "LivingBudget"
+	_budget_strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_budget_strip.add_theme_font_override("font", FontKit.ui_regular())
+	_budget_strip.add_theme_stylebox_override("normal", UIStyle.beat_surface(Color("#151619df"), Vector4(13, 6, 13, 6)))
+	_budget_strip.add_theme_constant_override("line_spacing", 3)
+	_budget_strip.z_index = 65
+	add_child(_budget_strip)
+	_budget_strip.hide()
 	_build_dialogue_log_button()
 	_build_story_audio_settings_button()
 	if FULL_STORY_FLOW.is_full_run() and not _read_only_replay:
@@ -1345,6 +1359,15 @@ func _layout_story_header() -> void:
 		_activities_button.offset_top = safe_y
 		_activities_button.offset_bottom = safe_y + header_height
 		left_edge = _activities_button.offset_left
+	if is_instance_valid(_budget_strip):
+		_budget_strip.position = Vector2(safe_x, safe_y)
+		var span := viewport_size.x + left_edge - safe_x - 14
+		var px := 16
+		for part in _budget_strip.text.split("\n"):
+			while px > 11 and FontKit.ui_regular().get_string_size(part, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x + 28 > span:
+				px -= 1
+		_budget_strip.add_theme_font_size_override("font_size", px)
+		_budget_strip.reset_size()
 	# The legacy-only badge still docks at x18..118; keep its HUD reservation.
 	_hud_metrics.offset_left = maxf(safe_x, 128.0) \
 		if BUILD_FLAVOR.is_core_loop_v2_playtest_build() else safe_x
@@ -1421,6 +1444,7 @@ func _refresh_activities_label() -> void:
 		_activities_button.visible = not outing.is_empty()
 		var title := FREE_ACTIVITIES.menu_title(outing, false, true) if not outing.is_empty() else ""
 		_activities_button.text = "%s  [%s]" % [title, ControllerHints.shoulder_r()]
+		_layout_story_header()
 
 
 func _open_free_activities() -> void:
@@ -1996,7 +2020,9 @@ func _refresh_dialogue_log_button(force: bool = false) -> void:
 		"Review earlier dialogue and scene narration (%s)") % shortcut
 
 func _open_dialogue_log() -> void:
-	if is_instance_valid(_dialogue_log_popup) \
+	if is_instance_valid(_interaction_beat) or is_instance_valid(_time_card) \
+			or SceneTransition.card_blocks_input() or _first_paragraph_waiting_for_cover \
+			or is_instance_valid(_dialogue_log_popup) \
 			or is_instance_valid(_audio_settings_popup) \
 			or _transitioning or _story_scene_transition_active \
 			or (_is_chapter_card and not _uses_dialogue_band()) or _current.is_empty():
@@ -2264,16 +2290,15 @@ func _add_dialogue_log_entry_card(
 
 func _dialogue_log_entry_heading(entry: Dictionary) -> String:
 	var kind := str(entry.get("kind", "prose"))
-	var title := str(entry.get("title", "")).strip_edges()
+	# The authored title is hidden on the story surface. Even old saves can
+	# contain a year, an identity or a consequence the player has not seen.
 	if kind == "choice":
 		var player := str(entry.get(
 			"speaker", _story_player_display_name())).strip_edges()
 		return "%s · %s" % [_tr("내 선택", "My Choice"), player]
 	if kind == "result":
-		return "%s · %s" % [
-			title if not title.is_empty() else _tr("장면", "Scene"),
-			_tr("선택 결과", "Choice Result")]
-	return title if not title.is_empty() else _tr("장면", "Scene")
+		return _tr("선택 결과", "Choice Result")
+	return _tr("장면", "Scene")
 
 func _focus_dialogue_log() -> void:
 	if is_instance_valid(_dialogue_log_scroll):
@@ -2816,9 +2841,13 @@ func build_save_resume_context() -> Dictionary:
 	var saved_paragraph_index := clampi(
 		_para_index, 0, maxi(0, _paragraphs.size() - 1))
 	var saved_paragraph_length := maxi(1, _type_full.length())
+	var waiting_for_text := _direction_beat_waiting or (is_instance_valid(_interaction_beat) \
+			and _pending_after_result and _para_index == 0)
 	var paragraph_type_ratio := (
 		clampf(float(_type_pos) / float(saved_paragraph_length), 0.0, 1.0)
 		if _typing else 1.0)
+	if waiting_for_text:
+		paragraph_type_ratio = 0.0
 	var source_paragraph_index := _story_source_paragraph_index(
 		saved_paragraph_index)
 	var source_text_progress := _story_source_page_progress(
@@ -2833,7 +2862,7 @@ func build_save_resume_context() -> Dictionary:
 		"queue": _queue.duplicate(true),
 		"phase": _story_resume_phase(),
 		"paragraph_index": saved_paragraph_index,
-		"paragraph_was_typing": _typing,
+		"paragraph_was_typing": _typing or waiting_for_text,
 		"type_pos": _type_pos,
 		"paragraph_type_ratio": paragraph_type_ratio,
 		"source_paragraph_index": source_paragraph_index,
@@ -3373,7 +3402,8 @@ func _restore_story_paragraph(context: Dictionary, result_phase: bool) -> void:
 		float(context.get("source_text_progress", 1.0)))
 	_type_full = paragraph
 	_auto_wait = -1.0
-	if (was_typing or (_is_wedding_night_result() and source_paragraph_index == 0)) \
+	# Repagination can merge the next unread page into a finished page.
+	if (was_typing or restored_type_ratio < 1.0 or (_is_wedding_night_result() and source_paragraph_index == 0)) \
 			and saved_type_pos < paragraph.length():
 		_start_typing(paragraph)
 		_type_pos = saved_type_pos
@@ -3661,6 +3691,15 @@ func _sync_ward_home_page() -> void:
 
 func _refresh_hud():
 	_refresh_activities_label()
+	if is_instance_valid(_budget_strip):
+		var id := str(_current.get("id", ""))
+		_budget_strip.visible = not _read_only_replay and FULL_STORY_FLOW.is_full_run() and not id.is_empty() and not id.begins_with("chapter_card_") and not id.begins_with("story_flashforward") and (GameState.turn > 1 or id == RECRUIT.APPLICATION)
+		if _budget_strip.visible:
+			var view := LIVING.position()
+			var date := LIVING.line("date") % [GameState.month, (GameState.turn - 1) % 4 + 1]
+			_budget_strip.text = LIVING.summary(view) + "\n" + date + "      " + LIVING.status(view)
+			_budget_strip.add_theme_color_override("font_color", Color("#ffceac") if view.left < view.reserve else Color("#f1e8d5"))
+			_layout_story_header()
 	if _hud_label == null:
 		return
 	if _read_only_replay or _uses_dialogue_band():
@@ -3783,11 +3822,8 @@ func _set_story_text_size(level: String) -> void:
 	if not _current.is_empty() and not _is_chapter_card and not _showing_choices:
 		var raw_text := _current_story_phase_text()
 		if not raw_text.is_empty():
-			var page_data := _story_page_data(raw_text)
-			if _pending_after_result:
-				page_data = _localized_result_page_data(_pending_result_choice_index)
-			elif _full_w19_reunion or str(_current.get("id", "")) == W197_DEADLINE:
-				page_data = _resolved_story_prose_pages()
+			var page_data := _localized_result_page_data(_pending_result_choice_index) \
+					if _pending_after_result else _resolved_story_prose_pages()
 			_restore_localized_story_text(
 				page_data, source_paragraph_index,
 				source_page_progress, was_typing, type_ratio,
@@ -3969,11 +4005,42 @@ func _has_result_location_cut(event_id: String, choice_index: int) -> bool:
 		or (event_id == HYUNSU_EXAM_FAILURE and choice_index == 1) \
 		or (event_id == M23_PARENTS and choice_index == 1)
 
+const MINJUN_THOUGHTS := preload("res://locale/minjun_thoughts.json")
+
+# A thought is a final, separately paginated source within the same scene.
+# Keep every existing cue index and the choice transaction on its original side.
+func _with_minjun_thought(data: Dictionary, choice := -1) -> Dictionary:
+	var id := str(_current.get("id", ""))
+	if _read_only_replay or not MINJUN_THOUGHTS.data.has(id) or not FULL_STORY_FLOW.is_full_run():
+		return data
+	var scene: Dictionary = MINJUN_THOUGHTS.data[id]
+	var key := "before" if choice < 0 else str(choice)
+	if choice < 0 and scene.has("recall"):
+		var prior := YEAR_ONE_CONTINUITY.choice_receipt(str(scene.recall))
+		var memory := "recall_" + str(int(prior.get("choice_index", -1)))
+		if scene.has(memory) and int(prior.get("turn", 0)) < GameState.turn:
+			key = memory
+	var words: String = scene.get(key, {}).get(LocaleManager.language, "")
+	if words.is_empty():
+		return data
+	var source := int(data.source_indices.back()) + 1
+	data["thought_source"] = source
+	for page in _paginate_story_paragraph(words):
+		data.pages.append(page)
+		data.source_indices.append(source)
+	return data
+
+
 func _resolved_story_prose_pages() -> Dictionary:
+	return _with_minjun_thought(_story_prose_page_data())
+
+
+func _story_prose_page_data() -> Dictionary:
 	var prose := _resolved_story_description(_current)
 	if not _read_only_replay and FULL_STORY_FLOW.is_full_run():
 		if _current.get("id") == DECISION_PHONE.JOB_APP and _current.choices.size() == 1:
 			var sole_result: String = _fmt(str(_current.choices[0].get("result_text", "")))
+			sole_result = RECRUIT.prose(RECRUIT.APPLICATION, sole_result, true)
 			if not sole_result.is_empty():
 				return _story_page_data(prose + "\n" + sole_result)
 		if _current.get("id") == _object_insert.CALCULATOR:
@@ -4032,6 +4099,8 @@ const YEAR_ONE_CONTINUITY := preload("res://systems/YearOneFilm.gd")
 
 func _decision_result(id: String, idx: int, source: String) -> String:
 	if not _read_only_replay:
+		if id == RECRUIT.OFFER and idx == 0 and GameState.flags.has(RECRUIT.PREP):
+			return source.get_slice("\n\n", 0) + "\n\n" + LIVING.line("hired")
 		if id == YEAR_THREE.THREE_YEAR and idx == 2:
 			var employed: bool = not str(GameState.current_job.get("id", "")).is_empty()
 			if _pending_after_result:
@@ -4076,6 +4145,10 @@ func _decision_result(id: String, idx: int, source: String) -> String:
 	return source
 
 func _localized_result_page_data(choice_index: int) -> Dictionary:
+	return _with_minjun_thought(_result_page_data(choice_index), choice_index)
+
+
+func _result_page_data(choice_index: int) -> Dictionary:
 	var choices: Array = _current.get("choices", [])
 	if choice_index < 0 or choice_index >= choices.size():
 		return {
@@ -4503,8 +4576,8 @@ func _restore_localized_story_text(
 		_continue_hint.visible = false
 		return
 	_type_full = str(_paragraphs[_para_index])
-	if was_typing or (_is_wedding_night_result() and source_paragraph_index == 0 \
-			and source_page_progress < 1.0):
+	if was_typing or (not _showing_choices and localized_type_ratio < 1.0) \
+			or (_is_wedding_night_result() and source_paragraph_index == 0 and source_page_progress < 1.0):
 		_type_pos = clampi(
 			int(roundf(float(_type_full.length()) * localized_type_ratio)),
 			0, _type_full.length())
@@ -4668,14 +4741,17 @@ func _w188_direct_choice_is_valid(event: Dictionary = {}) -> bool:
 		and typeof(choice.get("result_text")) == TYPE_STRING \
 		and not str(choice.get("result_text")).strip_edges().is_empty()
 
+func _uses_plain_continue(event_id: String) -> bool:
+	return event_id in [
+		PROLOGUE_FLASHFORWARD, "story_arrival", "story_knee_door", "story_knee_witness",
+		"story_last_payment_wait", "story_last_payment_exit", "story_pressure",
+		"arc_father_passing_hospital_room", "arc_father_passing_deal_morning"]
+
 func _direct_continue_action_text() -> String:
 	var choice_index := _direct_continue_choice_index()
 	if choice_index < 0:
 		return ""
-	if str(_current.get("id", "")) in [
-			PROLOGUE_FLASHFORWARD, "story_arrival", "story_knee_door", "story_knee_witness",
-			"story_last_payment_wait", "story_last_payment_exit", "story_pressure",
-			"arc_father_passing_hospital_room", "arc_father_passing_deal_morning"]:
+	if _uses_plain_continue(str(_current.get("id", ""))):
 		return _tr("계속", "Continue")
 	var choices: Array = _current.get("choices", [])
 	var choice: Dictionary = choices[choice_index]
@@ -6113,6 +6189,8 @@ func _resolved_story_description(event: Dictionary) -> String:
 				desc_raw = YEAR_ONE_CONTINUITY.line("race_ticket").format({"net": LocaleManager.format_whole_won(int(history.net), true)})
 			elif history.last != "":
 				desc_raw = YEAR_ONE_CONTINUITY.line("race_return_" + str(history.last))
+	if not _read_only_replay and FULL_STORY_FLOW.is_full_run():
+		desc_raw = RECRUIT.prose(event_id, desc_raw, false)
 	var desc := _fmt(_full_story_meeting_description(event_id, desc_raw))
 	# The schema does not store a current-run action echo. Gallery roots are
 	# authored without one, so a later run must not invent a new preface.
@@ -6185,6 +6263,7 @@ func _story_page_data(text: String) -> Dictionary:
 	}
 
 func _apply_story_page_data(page_data: Dictionary) -> void:
+	_thought_source = int(page_data.get("thought_source", -1))
 	_result_location_cut_page = int(page_data.get("result_location_cut_page", -1))
 	_first_ktx_cut_pages = (page_data.get("first_ktx_cut_pages", []) as Array).duplicate()
 	_paragraphs = (page_data.get("pages", [""]) as Array).duplicate()
@@ -6561,9 +6640,15 @@ func _dialogue_log_source_text(
 		if _story_source_paragraph_index(page_index) != source_index:
 			continue
 		var page_text := str(_paragraphs[page_index])
-		if use_visible_current and page_index == through_page_index \
-				and is_instance_valid(_body_lbl):
-			page_text = _body_lbl.text
+		if use_visible_current and page_index == through_page_index:
+			# The next page is prepared before the typewriter starts. Never
+			# substitute the script when a cover or a hands-on beat owns input.
+			if not is_instance_valid(_body_lbl) or not _body_lbl.is_visible_in_tree():
+				break
+			var shown := _body_lbl.text
+			if not page_text.begins_with(shown):
+				break
+			page_text = shown
 		var visible := _dialogue_log_plain_text(page_text).strip_edges()
 		if not visible.is_empty():
 			pieces.append(visible)
@@ -6589,7 +6674,29 @@ func _dialogue_log_screen_context() -> String:
 	return ""
 
 func _dialogue_log_display_entries() -> Array:
-	var entries := _dialogue_log_entries.duplicate(true)
+	var entries: Array = []
+	var active_page := not _showing_choices and not _is_chapter_card \
+			and _para_index >= 0 and _para_index < _paragraphs.size()
+	var current_source := _story_source_paragraph_index(_para_index) if active_page else -1
+	for entry: Dictionary in _dialogue_log_entries:
+		var kind := str(entry.kind)
+		# Keep the internal choice receipt for save migration, but never show
+		# the unpublished action behind a plain Continue prompt.
+		if kind == "choice" and _uses_plain_continue(str(entry.event_id)):
+			continue
+		if int(entry.event_serial) > _dialogue_log_event_serial:
+			continue
+		if int(entry.event_serial) == _dialogue_log_event_serial:
+			if not _pending_after_result and (active_page or _showing_choices) and kind != "prose":
+				continue
+			if kind == "result" and _pending_after_result and int(entry.choice_index) != _pending_result_choice_index:
+				continue
+			# A locale change or an older save can rewind a source. Rebuild
+			# that source only from the actual pages up to the live cursor.
+			if active_page and kind == ("result" if _pending_after_result else "prose") \
+					and int(entry.source_paragraph_index) >= current_source:
+				continue
+		entries.append(entry.duplicate(true))
 	var transient := _dialogue_log_transient_entry()
 	if not transient.is_empty():
 		if entries.is_empty() \
@@ -6599,13 +6706,16 @@ func _dialogue_log_display_entries() -> Array:
 	return entries
 
 func _dialogue_log_transient_entry() -> Dictionary:
-	if _current.is_empty() or _is_chapter_card or _direction_beat_waiting \
+	if _current.is_empty() or _is_chapter_card or _direction_beat_waiting or _showing_choices \
+			or is_instance_valid(_time_card) or is_instance_valid(_interaction_beat) \
+			or _first_paragraph_waiting_for_cover or SceneTransition.card_blocks_input() \
+			or _transitioning or _story_scene_transition_active \
 			or _paragraphs.is_empty() or _para_index < 0 \
 			or _para_index >= _paragraphs.size():
 		return {}
 	var source_index := _story_source_paragraph_index(_para_index)
 	var text := _dialogue_log_source_text(
-		source_index, _para_index, _typing)
+		source_index, _para_index, true)
 	if text.is_empty():
 		return {}
 	var kind := "result" if _pending_after_result else "prose"
@@ -6750,6 +6860,7 @@ func _story_restore_position_for_source_progress(
 	return {"page_index": int(source_pages[-1]), "type_ratio": 1.0}
 
 func _render_current():
+	_thought_source = -1
 	_sync_shuttle_window(0)
 	_ward_home_return = not _read_only_replay and SceneTransition.is_ward_home_return(_current)
 	_ward_home_first_page = _ward_home_return
@@ -8429,6 +8540,13 @@ func _sync_dialogue_band_speaker() -> bool:
 	if not is_instance_valid(_story_handset):
 		return false
 	_story_handset.hide()
+	if _thought_source >= 0 and not _showing_choices and _para_index < _paragraphs.size() \
+			and _story_source_paragraph_index(_para_index) == _thought_source:
+		_name_tag.text = "%s  ·  %s" % [LocaleManager.localize_player_name(_story_player_display_name()),
+			MINJUN_THOUGHTS.data.label[LocaleManager.language]]
+		_name_panel.show()
+		_communication_badge.hide()
+		return true
 	if not _uses_dialogue_band():
 		var portrait_id := _resolved_story_surface_portrait_id()
 		if not _current.is_empty() and portrait_id.begins_with("player"):
@@ -10019,6 +10137,8 @@ func _on_advance():
 	# 다음 문단
 	var previous_source_index := _story_source_paragraph_index(_para_index)
 	_para_index += 1
+	if _thought_source == previous_source_index and _para_index == _paragraphs.size():
+		_refresh_story_speaker_language()
 	if _para_index < _paragraphs.size():
 		var source_index := _story_source_paragraph_index(_para_index)
 		_apply_authored_result_location(true)
@@ -10088,6 +10208,9 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		return
 	if _story_popup_open() or is_instance_valid(_activities):
+		return
+	if _showing_choices and _choice_click_guard.consumes(event, _choice_box.get_global_rect()):
+		get_viewport().set_input_as_handled()
 		return
 	# Intercept confirmation before the focused keypad button or writing surface
 	# owns it. Consume its release too, even if completing reveals choices.
@@ -10362,6 +10485,7 @@ func _show_choices():
 	_continue_hint.visible = false
 	_choice_box.visible = true
 	_choice_box.modulate = Color(1, 1, 1, 0)
+	_choice_click_guard.open(get_viewport().get_mouse_position())
 	_set_portrait_choice_focus(true)
 	# 유물 제시(역전재판식): requires_item 게이팅 — 보유한 유물만 선택지로 노출.
 	# 표시 번호는 순차, 바인딩은 원래 인덱스 유지(_on_choice가 choices[idx]를 씀).
@@ -11161,7 +11285,7 @@ func _on_choice(idx: int):
 			_show_story_result_record(choice)
 		# Other events must keep their pre-effect formatted result.
 		_apply_story_page_data(_localized_result_page_data(idx) if _has_result_location_cut(current_event_id, idx) \
-			else _story_page_data(result))
+			else _with_minjun_thought(_story_page_data(result), idx))
 		_para_index = 0
 		_pending_after_result = true
 		_refresh_story_paragraph_presentation(

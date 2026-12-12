@@ -220,6 +220,7 @@ const INTERVIEW_QUESTION_POOL = [
 const INTERVIEW_QUESTIONS_PER_SESSION: int = 5
 
 # ── 상태 ─────────────────────────────────────────────────────────
+var _guard := preload("res://scenes/ui/ChoiceClickGuard.gd").new()
 var current_mode: Mode = Mode.RESUME  # MainGame이 closed 핸들러에서 읽음
 var application_submission_mode: bool = false
 var _mode: Mode = Mode.RESUME
@@ -514,6 +515,7 @@ func _show_question() -> void:
 		)
 		_choice_vb.add_child(btn)
 		choice_buttons.append(btn)
+	_guard.open(get_viewport().get_mouse_position())
 	_configure_horizontal_focus(choice_buttons)
 
 	# 면접 타이머 설정
@@ -534,6 +536,11 @@ func _show_question() -> void:
 			var fill := StyleBoxFlat.new()
 			fill.bg_color = Color("#565d55")
 			_timer_bar.add_theme_stylebox_override("fill", fill)
+
+func _input(event: InputEvent) -> void:
+	if visible and is_instance_valid(_choice_vb) and _choice_vb.is_visible_in_tree() and _guard.consumes(event, _choice_vb.get_global_rect()):
+		get_viewport().set_input_as_handled()
+
 
 func _on_choose(choice_idx: int) -> void:
 	if _waiting:

@@ -3489,14 +3489,19 @@ func has_pending_weekly_commitment(commitment_turn: int = -1) -> bool:
 	return commitment_turn < 0 \
 		or int(pending_weekly_commitment.get("turn", -1)) == commitment_turn
 
-func claim_initial_settlement_subsidy() -> bool:
+func pending_initial_settlement_subsidy() -> float:
 	# This is a one-time opening buffer, not a January benefit. `month == 1`
 	# becomes true again in every chapter year, so both the absolute turn gate
 	# and a durable receipt are required for the 240-week ledger.
-	if turn > 4 or bool(flags.get("settlement_subsidy_received", false)):
+	return INITIAL_SETTLEMENT_SUBSIDY if turn <= 4 and not bool(flags.get("settlement_subsidy_received", false)) else 0.0
+
+
+func claim_initial_settlement_subsidy() -> bool:
+	var amount := pending_initial_settlement_subsidy()
+	if amount <= 0.0:
 		return false
 	flags["settlement_subsidy_received"] = true
-	add_money(INITIAL_SETTLEMENT_SUBSIDY)
+	add_money(amount)
 	return true
 
 ## Complete a deterministic foreground action as one state transaction.

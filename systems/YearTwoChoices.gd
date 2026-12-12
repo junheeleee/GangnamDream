@@ -35,11 +35,11 @@ static func asset_name(id: String) -> String:
 static func contact() -> String:
 	var booking := FILM.choice_receipt("callback_accepted_job_grind_echo")
 	var friday := FILM.choice_receipt(TABLE)
-	if friday.get("turn") != 39:
+	if friday.get("turn") not in [39, 71]:
 		return ""
 	if friday.get("choice_index") == 0:
 		return "text" if GameState.flags.get("jiyeon_shared_phone", false) else "counter"
-	if friday.get("choice_index") == 1 and booking.get("turn") == 37 and booking.get("choice_index") == 2 and GameState.flags.get("casino_cart_missed_week", 0) != 39:
+	if friday.get("choice_index") == 1 and booking.get("turn") == int(friday.turn) - 2 and booking.get("choice_index") == 2 and GameState.flags.get("casino_cart_missed_week", 0) != friday.turn:
 		return "cart"
 	return ""
 

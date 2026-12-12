@@ -36,6 +36,8 @@ func _ready() -> void:
 		return
 	if not await _check_seen_only_contract():
 		return
+	if not await _check_pointer_burst():
+		return
 	if not await _check_timed_choice_focus_restore():
 		return
 	if not await _check_choice_result_and_resume_payload():
@@ -120,6 +122,33 @@ func _check_partial_text_and_toggle() -> bool:
 				!= expected_prefix:
 		_fail("partial prose was missing or exposed unseen text")
 		return false
+	# Cover preparation and interactive actions can have a complete script
+	# ready while the label is empty or still holds the previous sentence.
+	var label := _story.get("_body_lbl") as RichTextLabel
+	_story.set("_typing", false)
+	for previous in ["", "QA previous page"]:
+		label.text = previous
+		if not (_story.call("_dialogue_log_display_entries") as Array).is_empty():
+			_fail("a prepared but unrevealed page appeared in history")
+			return false
+	label.text = prefix
+	var stale: Dictionary = display_entries[0].duplicate(true)
+	stale.text = full_text
+	stale.title = "QA hidden title"
+	var later := stale.duplicate(true)
+	later.source_paragraph_index += 1
+	later.text = "QA next page"
+	var other := stale.duplicate(true)
+	other.kind = "result"
+	other.text = "QA future result"
+	_story.set("_dialogue_log_entries", [stale, later, other])
+	var safe: Array = _story.call("_dialogue_log_display_entries")
+	if safe.size() != 1 or safe[0].text != expected_prefix \
+			or "QA hidden title" in str(_story.call("_dialogue_log_entry_heading", stale)):
+		_fail("a rewound cursor exposed a hidden heading, full page or result")
+		return false
+	_story.set("_dialogue_log_entries", [])
+	_story.set("_typing", true)
 	var type_pos_before := int(_story.get("_type_pos"))
 	var toggle := InputEventAction.new()
 	toggle.action = "gd_secondary"
@@ -188,6 +217,34 @@ func _check_seen_only_contract() -> bool:
 		var choice_text := str((choice as Dictionary).get("text", ""))
 		if not choice_text.is_empty() and choice_text in combined:
 			_fail("an unchosen option leaked into Dialogue History")
+			return false
+	return true
+
+func _click(point: Vector2, double := false) -> void:
+	for down in [true, false]:
+		var click := InputEventMouseButton.new()
+		click.button_index = MOUSE_BUTTON_LEFT
+		click.position = point
+		click.global_position = point
+		click.pressed = down
+		click.double_click = double and down
+		get_viewport().push_input(click, true)
+
+func _check_pointer_burst() -> bool:
+	await get_tree().process_frame
+	var box := _story.get("_choice_box") as VBoxContainer
+	var button := box.get_child(1).get_child(0) as Button
+	var point := button.get_global_rect().get_center()
+	var guard = _story.get("_choice_click_guard")
+	guard.open(point)
+	var entries: int = _story._dialogue_log_entries.size()
+	for i in 6:
+		# Simulate repeated presses that outlive the initial fade by a full second.
+		guard._opened -= 220
+		guard._last_press -= 220
+		_click(point + Vector2(i, 0), i == 1)
+		if not _story._showing_choices or _story._dialogue_log_entries.size() != entries:
+			_fail("a prose click burst committed a choice")
 			return false
 	return true
 
@@ -288,7 +345,10 @@ func _check_choice_result_and_resume_payload() -> bool:
 		selected_choice.get("text_if_moral", {}),
 		str(selected_choice.get("text", ""))))
 	expected_choice_text = str(_story.call("_fmt", expected_choice_text)).strip_edges()
-	_story.call("_on_choice", 1)
+	await get_tree().process_frame
+	var selected := get_viewport().gui_get_focus_owner() as Button
+	_story._choice_click_guard._last_press -= 600
+	_click(selected.get_global_rect().get_center())
 	var entries: Array = _story.get("_dialogue_log_entries")
 	if entries.is_empty():
 		_fail("chosen option was not recorded")

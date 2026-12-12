@@ -413,7 +413,7 @@ func _drive_main(main: Node) -> bool:
 				return false
 	var card := main.get_node_or_null("YearOneReading")
 	var film := preload("res://systems/YearOneFilm.gd")
-	if is_instance_valid(card) and not card.has_meta("breather_month") and not card.get_meta("year_close", false):
+	if is_instance_valid(card) and not card.has_meta("chapter_month") and not card.has_meta("breather_month") and not card.get_meta("year_close", false):
 		var message := film.father_message()
 		if not message.is_empty() and card.passage.text != GameState.format_event_text(film.line(message)):
 			_fail("Father's phone call showed an unresolved name at W%d" % GameState.turn)

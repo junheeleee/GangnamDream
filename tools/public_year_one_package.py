@@ -117,6 +117,10 @@ def project(stage):
     path = stage / "locale/year_one_continuity.json"
     write(path, {key: value for key, value in read(path).items()
                  if not key.startswith(("echo_arc_", "note_arc_")) or key.rsplit("_", 1)[0][5:] in events})
+    thoughts = stage / "locale/minjun_thoughts.json"
+    write(thoughts, subset(read(thoughts), events | {"label"}))
+    thread = stage / "locale/chapter_story.json"
+    write(thread, {k: v for k, v in read(thread).items() if 1 <= int(k) <= 12})
     write(stage / "locale/later_outings.json", {})
     story_mode = stage / "scenes/StoryMode.gd"
     script = story_mode.read_text()
@@ -189,6 +193,10 @@ def verify(pack, stage):
         def payload(name):
             return pck_entry_bytes(f, header["base_offset"], entries[name])
         verify_crisis_words(json.loads(payload("locale/year_four_choices.json")))
+        if set(json.loads(payload("locale/minjun_thoughts.json"))) - set(policy["events"]) - {"label"}:
+            raise ValueError("demo includes thoughts from a later year")
+        if set(json.loads(payload("locale/chapter_story.json"))) != {str(i) for i in range(1, 13)}:
+            raise ValueError("demo must include just the first twelve months of the chapter story")
         for p in expected_locale:
             if payload(p) != (stage / p).read_bytes():
                 raise ValueError(f"packed locale differs: {p}")

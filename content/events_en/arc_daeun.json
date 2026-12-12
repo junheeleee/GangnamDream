@@ -80,7 +80,7 @@
   {
     "id": "arc_daeun_03_fork",
     "title": "Fork in the Road",
-    "description": "At the convenience store before dawn, Daeun got a call from home. Her mother was unwell, and a stable position had opened at a grocery store back home.\n\n\"...I think I may pack up here and go back. Seoul is just too much.\"\n\nShe looked at {name}. She did not ask him to become her reason to stay, or to let her go. Only the unasked question remained in her eyes.\n\n{name} thought Daeun would be the only name he had to answer that week. For now.",
+    "description": "At the convenience store before dawn, Daeun got a call from home. Her mother was unwell, and a stable position had opened at a grocery store back home.\n\n\"...I think I may pack up here and go back. Seoul is just too much.\"\n\nShe looked at {name}. She did not ask him to become her reason to stay, or to let her go. Only the unasked question remained in her eyes.\n\nUnder the counter, Daeun folded and unfolded a sheet of paper. By the time {name} could speak, the corner had worn white.",
     "choices": [
       {
         "text": "\"Don't go. Let's hold on here, together.\"",

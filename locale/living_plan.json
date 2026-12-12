@@ -1,0 +1,527 @@
+{
+  "cash": {
+    "ko": "현금",
+    "en": "Cash",
+    "ja": "現金",
+    "zh-CN": "现金",
+    "zh-TW": "現金"
+  },
+  "owed": {
+    "ko": "밀린 돈",
+    "en": "Arrears",
+    "ja": "滞納",
+    "zh-CN": "欠款",
+    "zh-TW": "欠款"
+  },
+  "due": {
+    "ko": "월세·이자",
+    "en": "Rent + interest",
+    "ja": "家賃・利息",
+    "zh-CN": "房租和利息",
+    "zh-TW": "房租和利息"
+  },
+  "income": {
+    "ko": "입금 예정",
+    "en": "Pay due",
+    "ja": "入金予定",
+    "zh-CN": "预计收入",
+    "zh-TW": "預計收入"
+  },
+  "short": {
+    "ko": "월말 부족",
+    "en": "Shortfall",
+    "ja": "月末の不足",
+    "zh-CN": "月底缺口",
+    "zh-TW": "月底缺口"
+  },
+  "left": {
+    "ko": "월말 여유",
+    "en": "Month-end surplus",
+    "ja": "月末の余裕",
+    "zh-CN": "月底结余",
+    "zh-TW": "月底結餘"
+  },
+  "week": {
+    "ko": "이번 주 여윳돈",
+    "en": "Free this week",
+    "ja": "今週の自由分",
+    "zh-CN": "本周可支配",
+    "zh-TW": "本週可支配"
+  },
+  "date": {
+    "ko": "%d월 %d주",
+    "en": "M%d · W%d",
+    "ja": "%d月 第%d週",
+    "zh-CN": "%d月 第%d周",
+    "zh-TW": "%d月 第%d周"
+  },
+  "title": {
+    "ko": "%d년 %d월   ·   %d주차",
+    "en": "%d / %02d   ·   Week %d",
+    "ja": "%d年%d月   ·   第%d週",
+    "zh-CN": "%d年%d月   ·   第%d周",
+    "zh-TW": "%d年%d月   ·   第%d周"
+  },
+  "hint": {
+    "ko": "이번 달 계약 수입과 월세·이자만 반영했다. 일당은 일을 마친 뒤에 더한다.",
+    "en": "Based on scheduled pay, rent and interest. Shift pay counts once earned.",
+    "ja": "今月の契約収入と家賃・利息で計算。日当は仕事を終えてから加算。",
+    "zh-CN": "仅计入本月合同收入、房租和利息。日结工资完工后入账。",
+    "zh-TW": "僅計入本月合同收入、房租和利息。日結工資完工後入帳。"
+  },
+  "living": {
+    "ko": "식비와 교통비   ·   두 주치",
+    "en": "Meals and transport   ·   Two weeks",
+    "ja": "食費と交通費   ·   2週間分",
+    "zh-CN": "餐费和交通费   ·   两周",
+    "zh-TW": "餐費和交通費   ·   兩周"
+  },
+  "food0": {
+    "ko": "도시락과 도보",
+    "en": "Packed lunches, walk",
+    "ja": "弁当と徒歩",
+    "zh-CN": "带饭步行",
+    "zh-TW": "帶飯步行"
+  },
+  "food1": {
+    "ko": "동네 백반과 버스",
+    "en": "Set meals, bus",
+    "ja": "定食とバス",
+    "zh-CN": "快餐和公交",
+    "zh-TW": "快餐和公交"
+  },
+  "food2": {
+    "ko": "장 보고 푹 쉬기",
+    "en": "Stock up and rest",
+    "ja": "買い出しと休養",
+    "zh-CN": "采购后休息",
+    "zh-TW": "採購後休息"
+  },
+  "food3": {
+    "ko": "비상식량으로 버티기",
+    "en": "Use emergency supplies",
+    "ja": "備蓄でしのぐ",
+    "zh-CN": "吃应急存粮",
+    "zh-TW": "吃應急存糧"
+  },
+  "health": {
+    "ko": "체력",
+    "en": "Health",
+    "ja": "体力",
+    "zh-CN": "体力",
+    "zh-TW": "體力"
+  },
+  "stress": {
+    "ko": "스트레스",
+    "en": "Stress",
+    "ja": "ストレス",
+    "zh-CN": "压力",
+    "zh-TW": "壓力"
+  },
+  "balance": {
+    "ko": "결제 후 현금",
+    "en": "Cash after purchase",
+    "ja": "支払後の現金",
+    "zh-CN": "支付后现金",
+    "zh-TW": "支付後現金"
+  },
+  "choice": {
+    "ko": "남은 저녁   ·   이번에 할 일 하나",
+    "en": "One free evening",
+    "ja": "空いた夜の予定",
+    "zh-CN": "一个空闲的晚上",
+    "zh-TW": "一個空閒的晚上"
+  },
+  "delivery": {
+    "ko": "배달 동선 짜고 뛰기",
+    "en": "Take a delivery run",
+    "ja": "配達に出る",
+    "zh-CN": "规划配送路线",
+    "zh-TW": "規劃配送路線"
+  },
+  "store": {
+    "ko": "편의점 대타 뛰기",
+    "en": "Cover a store shift",
+    "ja": "コンビニの代勤",
+    "zh-CN": "便利店代班",
+    "zh-TW": "便利店代班"
+  },
+  "rest": {
+    "ko": "오늘은 집에서 쉰다",
+    "en": "Stay in tonight",
+    "ja": "今夜は家で休む",
+    "zh-CN": "今晚在家休息",
+    "zh-TW": "今晚在家休息"
+  },
+  "apply": {
+    "ko": "한빛유통 지원서 작성·제출",
+    "en": "Apply to Hanbit",
+    "ja": "ハンビッに応募",
+    "zh-CN": "申请Hanbit 流通岗位",
+    "zh-TW": "申請Hanbit 流通崗位"
+  },
+  "practice": {
+    "ko": "한빛유통 모의 면접",
+    "en": "Practice for Hanbit",
+    "ja": "ハンビッの模擬面接",
+    "zh-CN": "Hanbit 模拟面试",
+    "zh-TW": "Hanbit 模擬面試"
+  },
+  "practice_note": {
+    "ko": "서류 통과. 알바 대신 모의 면접에 시간을 쓸 수 있다. 준비를 건너뛰면 이번 모집은 포기한다.",
+    "en": "Your résumé made the cut. Use this evening to practice or let this opening pass.",
+    "ja": "書類通過。模擬面接を見送ると今回の応募は辞退になる。",
+    "zh-CN": "已通过简历筛选。今晚若放弃模拟面试，本轮就此结束。",
+    "zh-TW": "已通過履歷篩選。今晚若放棄模擬面試，本輪就此結束。"
+  },
+  "apply_note": {
+    "ko": "한빛유통 물류센터 운영지원 계약직 모집. 이번 저녁을 쓰면 이력서에 쓸 경험을 정리해 지원할 수 있다.",
+    "en": "Hanbit needs contract staff at its warehouse. Spend tonight writing up your experience and applying.",
+    "ja": "ハンビッ物流センターで契約社員募集。今夜、現場経験をまとめて応募できる。",
+    "zh-CN": "Hanbit 流通中心招聘合同工。今晚可以整理工作经历，提交简历。",
+    "zh-TW": "Hanbit 流通中心招聘合同工。今晚可以整理工作經歷，提交履歷。"
+  },
+  "need": {
+    "ko": "다음 공고 전에 대타나 배달을 한 번 마쳐 보자. 이력서에 쓸 현장 경험이 필요하다.",
+    "en": "Finish a store or delivery shift. I need something concrete to put on the next application.",
+    "ja": "次の募集までに代勤か配達を一度やろう。履歴書に書ける経験が要る。",
+    "zh-CN": "下次招聘前，先代一次班或送一次货。简历上得有实际经验。",
+    "zh-TW": "下次招聘前，先代一次班或送一次貨。履歷上得有實際經驗。"
+  },
+  "sent": {
+    "ko": "보낸 편지함에 내 이름이 떴다. 다음 달엔 면접 연습을 할 저녁을 비워 두자.",
+    "en": "My name is in the sent folder. I’ll keep an evening free for practice next month.",
+    "ja": "送信済みに僕の名前。来月は面接練習の夜を空けよう。",
+    "zh-CN": "已发送里有我的名字。下月留个晚上练习面试。",
+    "zh-TW": "已發送里有我的名字。下月留個晚上練習面試。"
+  },
+  "failed": {
+    "ko": "이번 공고는 여기까지였다. 다음에는 ‘열심히 했다’는 말 대신 내 손으로 확인한 숫자를 써 보자.",
+    "en": "This opening is gone. Next time I’ll give them a number I checked myself instead of “I worked hard.”",
+    "ja": "今回はここまで。「頑張った」より、次は自分で確かめた数字を出そう。",
+    "zh-CN": "这次到此为止。下次别只说“我很努力”，说个自己核对过的数字。",
+    "zh-TW": "這次到此為止。下次別只說“我很努力”，說個自己核對過的數字。"
+  },
+  "invite": {
+    "ko": "모의 면접에서 자꾸 틀리던 질문에 끝내 답을 했다. 실제 면접일을 달력에 옮겨 적었다.",
+    "en": "I finally answered the question that kept tripping me up. I marked the real interview on my calendar.",
+    "ja": "練習で何度もつまずいた質問にやっと答えた。本番の日を手帳に書いた。",
+    "zh-CN": "终于答出了老让我卡壳的问题。我把正式面试的日子记到日历上。",
+    "zh-TW": "終於答出了老讓我卡殼的問題。我把正式面試的日子記到日曆上。"
+  },
+  "later": {
+    "ko": "다음 모집은 %d월이다.",
+    "en": "The next intake is in month %d.",
+    "ja": "次の募集は%d月。",
+    "zh-CN": "下次招聘在%d月。",
+    "zh-TW": "下次招聘在%d月。"
+  },
+  "send": {
+    "ko": "지원서를 보냈다. 돌아오는 길에 편의점 야간 근무표를 다시 확인했다.",
+    "en": "I sent the application and checked my shifts on the way home.",
+    "ja": "応募を済ませ、帰り道にシフトを確認した。",
+    "zh-CN": "我交了简历，回家路上又看了看排班表。",
+    "zh-TW": "我交了履歷，回家路上又看了看排班表。"
+  },
+  "book": {
+    "ko": "이번 주 선택",
+    "en": "This week’s plan",
+    "ja": "今週の予定",
+    "zh-CN": "本周安排",
+    "zh-TW": "本週安排"
+  },
+  "paid": {
+    "ko": "대타·배달·마감 수당",
+    "en": "Extra shifts",
+    "ja": "代勤・配達・締め",
+    "zh-CN": "代班、配送和收工补贴",
+    "zh-TW": "代班、配送和收工補貼"
+  },
+  "expenses": {
+    "ko": "식비·교통비",
+    "en": "Food and fares",
+    "ja": "食費・交通費",
+    "zh-CN": "餐费和交通费",
+    "zh-TW": "餐費和交通費"
+  },
+  "jobstart": {
+    "ko": "창고 정리, 편의점 대타, 배달. 경력란이 없는 공고부터 골라 저장했다. 경력란을 여섯 해나 비워 둔 이력서로 대한유통을 비롯한 세 곳에도 지원했다.",
+    "en": "Stockroom, store cover, deliveries. I saved the shifts that didn’t ask for experience. I also sent my résumé, six-year gap and all, to Daehan Distribution and two other firms.",
+    "ja": "倉庫整理、コンビニの代勤、配達。職歴欄のない募集を保存した。六年の空白がある履歴書を大韓流通など三社にも送った。",
+    "zh-CN": "仓库整理、便利店代班、送货。我先收藏了不问工作经历的零工。我还把有六年空窗的简历投给了包括大韩流通在内的三家公司。",
+    "zh-TW": "倉庫整理、便利店代班、送貨。我先收藏了不問工作經歷的零工。我還把有六年空窗的履歷投給了包括大韓流通在內的三家公司。"
+  },
+  "intro": {
+    "ko": "한빛유통 물류센터 2층. 면접관이 내가 고쳐 쓴 이력서에서 단기 근무에 밑줄을 그었다. “여기서 물건 세는 일도 해 보셨어요?”",
+    "en": "At Hanbit’s warehouse, the interviewer underlined the short shifts on my revised résumé. “Did you count stock there too?”",
+    "ja": "ハンビッ物流センターの二階。面接官が書き直した履歴書の短期勤務に線を引いた。「棚卸しもしましたか」",
+    "zh-CN": "Hanbit 流通中心二楼。面试官在我改过的简历上给短工经历画了线。“盘点也做过吗？” ",
+    "zh-TW": "Hanbit 流通中心二樓。面試官在我改過的履歷上給短工經歷畫了線。“盤點也做過嗎？” "
+  },
+  "offer": {
+    "ko": "세어 본 물건보다 면접관이 펜으로 짚던 그 줄이 먼저 생각났다. 경력이라고 써도 되나 싶어 몇 번이나 지웠던 줄이었다.",
+    "en": "I remembered the line the interviewer had underlined. I’d erased it so often, wondering if it counted as experience.",
+    "ja": "面接官が線を引いた一行を思い出した。職歴にしていいのか、何度も消した行だった。",
+    "zh-CN": "我先想起面试官画线的那一行。我不确定那算不算工作经验，删了好几次。",
+    "zh-TW": "我先想起面試官畫線的那一行。我不確定那算不算工作經驗，刪了好幾次。"
+  },
+  "hired": {
+    "ko": "월요일부터 세 주치 급여 168만 원. 온전한 한 달은 224만 원이다. 다음 근무표에서 이름을 확인했다.",
+    "en": "Three weeks from Monday pay ₩1,680,000. A full month pays ₩2,240,000. I found my name on the next roster.",
+    "ja": "月曜からの3週間分は168万ウォン。一か月分は224万ウォン。次の勤務表に僕の名前があった。",
+    "zh-CN": "周一起三周工资168万韩元，整月224万韩元。下张排班表上有了我的名字。",
+    "zh-TW": "週一起三周工資168萬韓元，整月224萬韓元。下張排班表上有了我的名字。"
+  },
+  "first": {
+    "ko": "정착금은 월말에 딱 한 번 들어온다. 다음 달엔 내 힘으로 방세를 내야 한다.",
+    "en": "The grant comes just once, at the end of this month. Next month I cover the rent myself.",
+    "ja": "月末の支援金は一度きりだ。来月からは自分で家賃を払わないと。",
+    "zh-CN": "月底的安家补助只发一次。下个月的房租就得靠自己了。",
+    "zh-TW": "月底的安家補助只發一次。下個月的房租就得靠自己了。"
+  },
+  "ready": {
+    "ko": "이대로 정한다",
+    "en": "Confirm plan",
+    "ja": "この予定で決める",
+    "zh-CN": "确认安排",
+    "zh-TW": "確認安排"
+  },
+  "pay": {
+    "ko": "일당 기준 %s   ·   체력 소모",
+    "en": "Base %s   ·   Costs health",
+    "ja": "基本日当%s   ·   体力消費",
+    "zh-CN": "基本日薪%s   ·   消耗体力",
+    "zh-TW": "基本日薪%s   ·   消耗體力"
+  },
+  "rested": {
+    "ko": "체력 +2   ·   스트레스 −3",
+    "en": "Health +2   ·   Stress −3",
+    "ja": "体力 +2   ·   ストレス −3",
+    "zh-CN": "体力 +2   ·   压力 −3",
+    "zh-TW": "體力 +2   ·   壓力 −3"
+  },
+  "cv": {
+    "ko": "단기 근무 경험을 적는다",
+    "en": "Write up my shift experience",
+    "ja": "短期勤務の実績を書く",
+    "zh-CN": "整理短工经历",
+    "zh-TW": "整理短工經歷"
+  },
+  "qa": {
+    "ko": "공백기와 인수인계 질문",
+    "en": "Gap and handover questions",
+    "ja": "空白期間と引き継ぎ",
+    "zh-CN": "空窗期和交接问题",
+    "zh-TW": "空窗期和交接問題"
+  },
+  "hour": {
+    "ko": "이번 주 여윳돈은 고정비와 남은 식비·교통비를 빼고, 지금 쓸 수 있는 돈을 남은 주로 나눈 값이다.",
+    "en": "Free this week is the cash left after bills, food and fares, divided by the weeks remaining.",
+    "ja": "固定費と残りの食費・交通費を除き、今使えるお金を残りの週数で割ったのが今週の自由分。",
+    "zh-CN": "先预留固定开支和剩余餐费、交通费，再把可用现金平摊到剩下的每一周。",
+    "zh-TW": "先預留固定支出和剩餘餐費、交通費，再將可用現金平分到剩下的每一週。"
+  },
+  "reserve": {
+    "ko": "남은 식비·교통비 최소 %s",
+    "en": "Later meals and fares ≥ %s",
+    "ja": "残りの食費・交通費 最低%s",
+    "zh-CN": "待留餐费交通费至少%s",
+    "zh-TW": "待留餐費交通費至少%s"
+  },
+  "living3": {
+    "ko": "식비와 교통비   ·   남은 세 주치",
+    "en": "Meals and transport   ·   Three weeks left",
+    "ja": "食費と交通費   ·   残り3週間分",
+    "zh-CN": "餐费和交通费   ·   剩余三周",
+    "zh-TW": "餐費和交通費   ·   剩餘三周"
+  },
+  "duty0": {
+    "ko": "마감 보조",
+    "en": "Help close",
+    "ja": "締め作業の補助",
+    "zh-CN": "协助收工",
+    "zh-TW": "協助收工"
+  },
+  "duty1": {
+    "ko": "입출고 대조",
+    "en": "Reconcile stock",
+    "ja": "入出庫照合",
+    "zh-CN": "核对出入库",
+    "zh-TW": "核對出入庫"
+  },
+  "duty2": {
+    "ko": "인수인계 담당",
+    "en": "Lead handover",
+    "ja": "引き継ぎ担当",
+    "zh-CN": "交接负责人",
+    "zh-TW": "交接負責人"
+  },
+  "duty3": {
+    "ko": "마감 검수 책임",
+    "en": "Sign off the close",
+    "ja": "締めの最終確認",
+    "zh-CN": "收工复核",
+    "zh-TW": "收工復核"
+  },
+  "duty_cash": {
+    "ko": "%s 기본급 + 검수 수당",
+    "en": "%s + accuracy bonus",
+    "ja": "%s＋検品手当",
+    "zh-CN": "%s加核对奖金",
+    "zh-TW": "%s加核對獎金"
+  },
+  "duty_begin": {
+    "ko": "“면접에서 봤던 표 기억나죠? 그건 답이 정해져 있었어요. 여기서는 틀리면 다음 조 사람이 다시 세야 돼요.”\n\n작업표를 받았다. 한 장씩 대조하고 어긋난 줄만 돌려보내면 된다.",
+    "en": "“Remember the interview sheets? Those had an answer key. Here, if you’re wrong, the next shift counts everything again.”\n\nCheck each slip. Return only those with discrepancies.",
+    "ja": "「面接の表、覚えてる？ここで間違えたら次の人が数え直すんだ」\n\n票を一枚ずつ照合し、合わないものだけ返そう。",
+    "zh-CN": "“记得面试时的表吗？那里有标准答案。这儿错了，下一班得重数。”\n\n逐张核对，只退回有差错的单子。",
+    "zh-TW": "“記得面試時的表嗎？那裡有標準答案。這兒錯了，下一班得重數。”\n\n逐張核對，只退回有差錯的單子。"
+  },
+  "desk0": {
+    "ko": "창고에 %d개가 있었다. 오늘 입고 %d개, 출고 %d개. 마감표에는 %d개라고 적혔다.",
+    "en": "Opening stock %d. Received %d, shipped %d. Closing slip says %d.",
+    "ja": "在庫%d個。入庫%d個、出庫%d個。締めの記録は%d個。",
+    "zh-CN": "原有%d件，入库%d件，出库%d件。结存单写着%d件。",
+    "zh-TW": "原有%d件，入庫%d件，出庫%d件。結存單寫著%d件。"
+  },
+  "desk1": {
+    "ko": "반품 %d개 중 %d개가 파손됐다. 나머지에서 %d개를 검사대에 남겼다. 바로 팔 수 있는 수량으로 %d개가 올라왔다.",
+    "en": "Of %d returns, %d are damaged. Another %d are held for inspection. The system lists %d ready for sale.",
+    "ja": "返品%d個中、破損%d個、別に検査中%d個。販売可能の登録は%d個。",
+    "zh-CN": "退回%d件，损坏%d件，另有%d件待检。系统显示可售%d件。",
+    "zh-TW": "退回%d件，損壞%d件，另有%d件待檢。系統顯示可售%d件。"
+  },
+  "desk2": {
+    "ko": "%d상자에 %d개씩 담겼다. 낱개 %d개도 같이 보냈다. 거래처는 %d개를 받았다고 했다.",
+    "en": "%d cartons, %d units each, plus %d loose. The buyer reports receiving %d.",
+    "ja": "%d箱に各%d個、ばらで%d個。先方の受取数は%d個。",
+    "zh-CN": "%d箱，每箱%d件，另有散件%d件。客户签收%d件。",
+    "zh-TW": "%d箱，每箱%d件，另有散件%d件。客戶簽收%d件。"
+  },
+  "desk3": {
+    "ko": "출차까지 %d분. 상차에 %d분, 운송장 재발행에 %d분이 차례로 든다. 검수 %d분까지 마치고 제시간에 출발할 수 있을까?",
+    "en": "Truck leaves in %d min. Loading takes %d, reprinting labels another %d. Will a final %d-minute check fit?",
+    "ja": "出発まで%d分。積込%d分、送り状再発行%d分の順。検品%d分も間に合うか。",
+    "zh-CN": "发车前还有%d分钟。装货%d分钟，再补打单据%d分钟。还来得及复核%d分钟吗？",
+    "zh-TW": "發車前還有%d分鐘。裝貨%d分鐘，再補打單據%d分鐘。還來得及復核%d分鐘嗎？"
+  },
+  "desk4": {
+    "ko": "어제 남은 주문 %d건, 새 주문 %d건. 한 차에 %d건씩 싣는다. 차 %d대로 전부 실을 수 있을까?",
+    "en": "%d orders carried over, %d new. Capacity %d per van. Are %d vans enough?",
+    "ja": "残り%d件、新規%d件。一台%d件まで。%d台で足りるか。",
+    "zh-CN": "昨天剩%d单，新增%d单。每车装%d单。%d辆车够吗？",
+    "zh-TW": "昨天剩%d單，新增%d單。每車裝%d單。%d輛車夠嗎？"
+  },
+  "desk5": {
+    "ko": "창고 열쇠를 %d개 내줬다. 오전에 %d개, 저녁에 %d개를 돌려받았다. 반납이 안 된 열쇠 %d개 전부에 담당자 이름이 남아 있다. 수가 맞나?",
+    "en": "%d keys issued. %d returned before lunch, %d this evening. The log names holders for %d outstanding keys. Do the counts match?",
+    "ja": "鍵を%d本貸した。午前に%d本、夕方%d本返却。未返却%d本の担当者名がある。数は合うか。",
+    "zh-CN": "借出%d把钥匙。上午归还%d把，晚上归还%d把。还有%d把登记了责任人。数量相符吗？",
+    "zh-TW": "借出%d把鑰匙。上午歸還%d把，晚上歸還%d把。還有%d把登記了責任人。數量相符嗎？"
+  },
+  "desk6": {
+    "ko": "야간 대타 %d명에게 식권을 %d장씩 줘야 한다. 서랍에 %d장, 봉투에 %d장이 있다. 새로 신청하지 않아도 될까?",
+    "en": "%d night workers need %d meal vouchers each. %d in the drawer, %d in an envelope. Enough for everyone?",
+    "ja": "夜勤%d人に一人%d枚の食券。引き出しに%d枚、封筒に%d枚。足りるか。",
+    "zh-CN": "夜班%d人，每人要%d张餐券。抽屉里%d张，信封里%d张。够吗？",
+    "zh-TW": "夜班%d人，每人要%d張餐券。抽屜里%d張，信封里%d張。夠嗎？"
+  },
+  "desk7": {
+    "ko": "지각으로 빠진 %d분을 보충해야 한다. 교대 전 %d분, 마감 후 %d분을 더 일했다. 추가로 %d분을 더 채우라는 근무표가 맞을까?",
+    "en": "A late arrival cost %d minutes. They made up %d before handover and %d after closing. The sheet still claims %d minutes owed. Correct?",
+    "ja": "遅刻%d分。交代前に%d分、締め後に%d分延長した。残り%d分の勤務表は正しいか。",
+    "zh-CN": "迟到%d分钟。交班前补了%d分钟，收工后补了%d分钟。还要补%d分钟，对吗？",
+    "zh-TW": "遲到%d分鐘。交班前補了%d分鐘，收工後補了%d分鐘。還要補%d分鐘，對嗎？"
+  },
+  "approve": {
+    "ko": "맞다. 넘긴다",
+    "en": "Yes, pass it on",
+    "ja": "はい。次へ回す",
+    "zh-CN": "是，交接",
+    "zh-TW": "是，交接"
+  },
+  "review": {
+    "ko": "아니다. 다시 확인한다",
+    "en": "No, recheck",
+    "ja": "いいえ。再確認",
+    "zh-CN": "否，复核",
+    "zh-TW": "否，復核"
+  },
+  "clear": {
+    "ko": "수정 없이 다음 조가 받았다.",
+    "en": "The next shift accepted it as written.",
+    "ja": "修正なしで引き継いだ。",
+    "zh-CN": "下一班直接接收。",
+    "zh-TW": "下一班直接接收。"
+  },
+  "catch": {
+    "ko": "출발 전에 바로잡았다.",
+    "en": "We caught it before dispatch.",
+    "ja": "出発前に修正できた。",
+    "zh-CN": "出发前改正了。",
+    "zh-TW": "出發前改正了。"
+  },
+  "miss": {
+    "ko": "다음 조가 다시 계산해서 돌려보냈다.",
+    "en": "The next shift sent it back after checking.",
+    "ja": "次の班が計算し直し、返してきた。",
+    "zh-CN": "下一班重算后退回。",
+    "zh-TW": "下一班重算後退回。"
+  },
+  "proof": {
+    "ko": "검산",
+    "en": "Check",
+    "ja": "検算",
+    "zh-CN": "验算",
+    "zh-TW": "驗算"
+  },
+  "accuracy": {
+    "ko": "검수 %d/%d   ·   지급 %s",
+    "en": "Checked %d/%d   ·   Paid %s",
+    "ja": "照合 %d/%d   ·   支給 %s",
+    "zh-CN": "核对 %d/%d   ·   实发%s",
+    "zh-TW": "核對 %d/%d   ·   實發%s"
+  },
+  "promote": {
+    "ko": "“다음번엔 여기까지 맡아 주세요.”   %s",
+    "en": "“Next time, handle this too.”   %s",
+    "ja": "「次はここまでお願いします」   %s",
+    "zh-CN": "“下回这部分也拜托你了。”   %s",
+    "zh-TW": "“下回這部分也拜託你了。”   %s"
+  },
+  "perfect": {
+    "ko": "다음 조가 올 때까지 남아 있던 사람은 나 하나였다. 오늘은 아무도 되돌아오지 않았다.",
+    "en": "I waited for the next shift. Today nobody had to come back.",
+    "ja": "次の班を待った。今日は誰も戻ってこなかった。",
+    "zh-CN": "我等到交班。今天没人折回来。",
+    "zh-TW": "我等到交班。今天沒人折回來。"
+  },
+  "late": {
+    "ko": "아직 마감표를 놓지 못한 사람이 있었다. 나도 외투를 도로 벗었다.",
+    "en": "Someone was still holding the slip. I took my coat off again.",
+    "ja": "まだ票を持った人がいた。僕も上着を脱いだ。",
+    "zh-CN": "还有人拿着单子没走。我又脱下了外套。",
+    "zh-TW": "還有人拿著單子沒走。我又脫下了外套。"
+  },
+  "estimate": {
+    "ko": "기본급 %s을 받는다면     %s     ·     근무 결과에 따라 달라진다.",
+    "en": "With base pay of %s     %s     ·     Actual pay depends on the shift.",
+    "ja": "基本給%sを受け取ると     %s     ·     実際の金額は勤務結果で変わる。",
+    "zh-CN": "按基本工资%s估算     %s     ·     实际收入取决于工作表现。",
+    "zh-TW": "按基本薪資%s估算     %s     ·     實際收入視工作表現而定。"
+  },
+  "grant": {
+    "ko": "첫 달 정착금 예정",
+    "en": "One-time grant due",
+    "ja": "初月支援金の予定",
+    "zh-CN": "首月补助待发",
+    "zh-TW": "首月補助待發"
+  },
+  "without": {
+    "ko": "정착금을 빼면     %s     ·     다음 달부터는 이 지원이 없다.",
+    "en": "Without the grant     %s     ·     The grant ends this month.",
+    "ja": "支援金なしでは     %s     ·     来月から支援はない。",
+    "zh-CN": "扣除补助后     %s     ·     下月起不再发放。",
+    "zh-TW": "扣除補助後     %s     ·     下月起不再發放。"
+  }
+}

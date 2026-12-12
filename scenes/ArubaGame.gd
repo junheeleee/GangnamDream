@@ -281,6 +281,7 @@ var _del_selected: Array = []
 var _del_order_btns: Array = []
 var _del_status_lbl: Label = null
 var _del_confirm_btn: Button = null
+var _orders: Array = []
 var _shift_context: Dictionary = {}
 var _last_shift_receipt: Dictionary = {}
 
@@ -341,6 +342,10 @@ func _process(delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not visible:
 		return
+	if _mode == Mode.DELIVERY and event is InputEventJoypadMotion and is_instance_valid(_del_confirm_btn) and _del_confirm_btn.is_visible_in_tree() and not _del_confirm_btn.disabled and ControllerHints.major_direction(event) == 1:
+		get_viewport().set_input_as_handled()
+		_del_confirm()
+		return
 	if event.is_action_pressed("ui_cancel"):
 		if _mode == Mode.CONVENIENCE and _conv_selected >= 0:
 			_conv_reset_selection()
@@ -372,7 +377,7 @@ func open(shift_context: Dictionary = {}) -> void:
 	_conv_slot_patience = [0.0, 0.0, 0.0]
 	_conv_queue = []
 
-	var job_id: String = GameState.current_job.get("id", "")
+	var job_id: String = shift_context.get("cover_job", GameState.current_job.get("id", ""))
 	match job_id:
 		"job_01": _mode = Mode.CONVENIENCE
 		"job_02": _mode = Mode.DELIVERY
@@ -1029,6 +1034,17 @@ func _conv_update_score_lbl() -> void:
 # ══════════════════════════════════════════════════════════════════
 func _start_delivery() -> void:
 	set_process(false)
+	_orders = DEL_ORDERS_DATA.duplicate(true)
+	if _shift_context.get("cover_job") == "job_02":
+		# The same evening survives a reload, but the best route changes
+		# across weeks. Other activity contracts keep their original board.
+		var route_rng := RandomNumberGenerator.new()
+		route_rng.seed = 729 * GameState.turn
+		for order: Dictionary in _orders:
+			var old := int(order.time)
+			order.time = maxi(6, old + route_rng.randi_range(-5, 12))
+			order.tip = 500 * route_rng.randi_range(4, 35)
+			order["estimate"] = old
 	_progress_lbl.text = LocaleManager.ui("루트 설정", "Route")
 
 	var guide := Label.new()
@@ -1050,8 +1066,8 @@ func _start_delivery() -> void:
 	orders_vb.add_theme_constant_override("separation", 5)
 	_content_vb.add_child(orders_vb)
 
-	for i in range(DEL_ORDERS_DATA.size()):
-		var o: Dictionary = DEL_ORDERS_DATA[i]
+	for i in range(_orders.size()):
+		var o: Dictionary = _orders[i]
 		var btn := _make_btn(
 			_delivery_label(o),
 			"#0e1a2e", 15)
@@ -1089,13 +1105,13 @@ func _del_toggle(idx: int) -> void:
 func _del_refresh_ui() -> void:
 	var time_used := 0
 	for i in _del_selected:
-		time_used += int(DEL_ORDERS_DATA[i]["time"])
+		time_used += int(_orders[i]["time"])
 
 	for i in range(_del_order_btns.size()):
 		var btn: Button = _del_order_btns[i]
 		if not is_instance_valid(btn):
 			continue
-		var o: Dictionary = DEL_ORDERS_DATA[i]
+		var o: Dictionary = _orders[i]
 		var sel_pos := _del_selected.find(i)
 		var would_exceed := (time_used + int(o["time"])) > DEL_TIME_BUDGET and sel_pos < 0
 
@@ -1129,7 +1145,7 @@ func _del_refresh_ui() -> void:
 	var bonus_preview := 0
 	var surge_preview := 0
 	for i in _del_selected:
-		tip_preview += int(DEL_ORDERS_DATA[i]["tip"])
+		tip_preview += int(_orders[i]["tip"])
 		bonus_preview += DEL_BASE_BONUS
 		if _is_rain_surge_shift():
 			surge_preview += DEL_RAIN_SURGE_PER_ORDER
@@ -1174,8 +1190,8 @@ func _del_confirm() -> void:
 	var tip_total := 0
 	var route_minutes := 0
 	for i in _del_selected:
-		tip_total += int(DEL_ORDERS_DATA[i]["tip"])
-		route_minutes += int(DEL_ORDERS_DATA[i]["time"])
+		tip_total += int(_orders[i]["tip"])
+		route_minutes += int(_orders[i]["time"])
 	var delivery_count := _del_selected.size()
 	var surge_total := (
 		delivery_count * DEL_RAIN_SURGE_PER_ORDER
@@ -1371,6 +1387,6 @@ func _loc(data: Dictionary, key: String, fallback := "") -> String:
 func _delivery_label(order: Dictionary) -> String:
 	return LocaleManager.ui("%s  [%s]  팁 +%s", "%s  [%s]  Tip +%s") % [
 		_loc(order, "name"),
-		_loc(order, "info"),
+		_loc(order, "info").replace(str(order.estimate), str(order.time)) if order.has("estimate") else _loc(order, "info"),
 		_fmt(int(order.get("tip", 0))),
 	]

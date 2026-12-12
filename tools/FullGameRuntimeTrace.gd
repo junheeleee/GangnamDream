@@ -656,6 +656,42 @@ func _invitation_button(invitation: Node) -> Button:
 
 
 func _drive_main(main: Node) -> bool:
+	var living := main.get_node_or_null("LivingPlan")
+	if is_instance_valid(living) and living.visible:
+		if not living.active or SceneTransition.card_blocks_input():
+			return false
+		if living.selected_action == "":
+			var key := "delivery" if GameState.turn <= 11 else "rest"
+			if living.actions.has("duty") and GameState.turn % 8 == 3:
+				key = "duty"
+			for work in ["apply", "practice"]:
+				if living.actions.has(work):
+					key = work
+			await _activate_button(living.actions[key])
+		else:
+			await _activate_button(living.confirm)
+		return false
+	if main.get("_planning") and main.get("_minigame_overlay_active"):
+		var job: Node = main.job_hunt_game
+		var shift: Node = main.aruba_game
+		if job.visible and job._q_idx < job._active_questions.size():
+			if not job._waiting:
+				var opts: Array = job._choices_for_question(job._q_idx)
+				for i in opts.size():
+					if opts[i].score == 3:
+						await _activate_button(job._choice_vb.get_child(i))
+						break
+			return false
+		if shift.visible and is_instance_valid(shift._del_confirm_btn) and shift._del_confirm_btn.is_visible_in_tree():
+			if shift._del_selected.is_empty():
+				await _activate_button(shift._del_order_btns[0])
+			else:
+				await _activate_button(shift._del_confirm_btn)
+			return false
+		var current := get_viewport().gui_get_focus_owner()
+		if current is Button and (job.is_ancestor_of(current) or shift.is_ancestor_of(current)):
+			await _activate_button(current)
+		return false
 	var invitation := main.get_node_or_null("YearOneInvitation")
 	if is_instance_valid(invitation) and not invitation.is_queued_for_deletion():
 		var button := _invitation_button(invitation)

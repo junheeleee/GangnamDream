@@ -899,6 +899,8 @@ func _full_story_record_month_cash_closing(snap: Dictionary) -> void:
 		"monthly_income": income, "housing_expense": housing, "loan_interest": interest,
 		"other_cash": change - routine_cash - income + housing + interest,
 	}
+	if complete_month:
+		view.pending["living"] = LIVING.totals(first_turn, GameState.turn)
 	if property_share > 0:
 		view["pending"]["property_share"] = property_share
 	if GameState.turn == 4 and receipts.get(str(YEAR_ONE_FILM.SHIFT_WEEK), {}).has("warehouse_pay"):
@@ -7170,6 +7172,44 @@ func _begin_month():
 	_run_week_start_economy()
 	_begin_month_story_and_render()
 
+const LIVING := preload("res://systems/LivingBudget.gd")
+var _planning := false
+
+
+func _living_plan() -> void:
+	_planning = true
+	_full_story_seal_surface()
+	var week: int = GameState.turn
+	var plan := preload("res://scenes/ui/LivingPlan.gd").new()
+	add_child(plan)
+	SceneTransition.fade_in()
+	var answer: Array = await plan.committed
+	var action := str(answer[1])
+	var result: Array = []
+	if action == "duty":
+		result = await LIVING.check_shift(self, week)
+	elif action in ["apply", "practice"]:
+		_enter_minigame_overlay(job_hunt_game)
+		job_hunt_game.open(0 if action == "apply" else 1)
+		result = await job_hunt_game.closed
+		_exit_minigame_overlay()
+	elif action in ["store", "delivery"]:
+		_enter_minigame_overlay(aruba_game)
+		aruba_game.open({"cover_job": "job_01" if action == "store" else "job_02"})
+		result = await aruba_game.closed
+		_exit_minigame_overlay()
+	LIVING.apply(week, int(answer[0]), action, result)
+	if action in ["apply", "practice"]:
+		var reply := HANBIT.record_training(week, action, int(result[1]))
+		if not reply.is_empty():
+			var mail := preload("res://scenes/fx/YearOneReading.gd").new()
+			add_child(mail)
+			mail.present(reply, "current_housing")
+			await mail.finished
+	_planning = false
+	SceneTransition.cover_card_exit()
+
+
 ## _begin_month의 스토리 트리거 + 화면 렌더 꼬리 부분.
 ## 몽타주 종료 후 재개도 이 경로를 쓴다(주-시작 경제는 이미 처리됐으므로 재실행하지 않음).
 func _begin_month_story_and_render():
@@ -7186,6 +7226,24 @@ func _begin_month_story_and_render():
 			or FULL_STORY_FLOW.at_boundary()):
 		_full_story_route_week()
 		return
+	if _planning:
+		return
+	if FULL_STORY_FLOW.is_full_run() and LIVING.due(GameState.turn) and not _foreground_story_consumed_this_week() and _full_story_pending_month_cash().is_empty():
+		await _living_plan()
+	# One brief interlude on its actual date. A reload after the choice must
+	# not replay it or consume the week's dated story, wages or calendar.
+	if FULL_STORY_FLOW.is_full_run() and not _foreground_story_consumed_this_week() and _full_story_pending_month_cash().is_empty():
+		var chapter := preload("res://systems/ChapterStory.gd")
+		var beat := chapter.scene(GameState.turn)
+		if not beat.is_empty():
+			if has_node("YearOneReading"):
+				return
+			_full_story_seal_surface()
+			var interlude := chapter.present(self, beat)
+			SceneTransition.fade_in()
+			await interlude.finished
+			chapter.finish(beat, interlude.selected_option)
+			SceneTransition.cover_card_exit()
 	var message := YEAR_ONE_FILM.father_message()
 	if not message.is_empty():
 		if has_node("YearOneReading"):
@@ -8524,6 +8582,10 @@ func _next_arc_id(
 		return generic_finale_id
 
 	if FULL_STORY_FLOW.is_full_run():
+		if t == 7 and f.has(HANBIT.PREP) and not f.get("arc_job_rejection_seen", false) and GameState.current_job.is_empty():
+			return "arc_job_first_rejection"
+		if t == 10 and f.has(HANBIT.PREP) and GameState.current_job.is_empty() and not f.get("arc_rescue_job_seen", false) and not f.get("startup_intent", false) and not f.get("creator_started", false):
+			return "arc_rescue_job"
 		var recruitment := HANBIT.scheduled_event(t, f)
 		if not recruitment.is_empty() and not f.get(HANBIT.RECEIPT[recruitment], false):
 			return recruitment
@@ -8536,7 +8598,15 @@ func _next_arc_id(
 					return "hyunsu_result_pass"
 				if not _core_loop_v2_hyunsu_result_evidence():
 					return "hyunsu_result_fail"
-		if t >= 20 and t < 35 and YEAR_ONE_FILM.shared_number() and not YEAR_ONE_FILM.read(YEAR_ONE_FILM.JIYEON) and not YEAR_ONE_FILM.passed(YEAR_ONE_FILM.JIYEON):
+		# Preserve promises already made on older saves. In new runs the
+		# accident, the bus stop and the first voluntary contact land in Y2.
+		var friend := YEAR_ONE_FILM.reunion_evening(t, f)
+		if not friend.is_empty():
+			return friend
+		var spring := YEAR_ONE_FILM.spring_meeting(t, f)
+		if not spring.is_empty():
+			return spring
+		if ((t >= 20 and t < 35) or t in [66, 67]) and YEAR_ONE_FILM.shared_number() and not YEAR_ONE_FILM.read(YEAR_ONE_FILM.JIYEON) and not YEAR_ONE_FILM.passed(YEAR_ONE_FILM.JIYEON):
 			return YEAR_ONE_FILM.JIYEON
 		if t == YEAR_ONE_FILM.appointment_week() and not YEAR_ONE_FILM.read(YEAR_ONE_FILM.FRIDAY) and not YEAR_ONE_FILM.passed(YEAR_ONE_FILM.FRIDAY):
 			return YEAR_ONE_FILM.FRIDAY
@@ -8840,11 +8910,11 @@ func _next_arc_id(
 	# run into the same regular in year two, even with an empty wallet.
 	if not f.get("racetrack_mentor_done", false) and not f.get("racetrack_guide_met", false):
 		if FULL_STORY_FLOW.is_full_run():
-			if t >= 24 and YEAR_ONE_FILM.room_for_introduction(t) and not YEAR_ONE_FILM.read("racetrack_mentor_meet"):
+			if t >= 24 and t not in range(46, 64) and YEAR_ONE_FILM.room_for_introduction(t) and not YEAR_ONE_FILM.read("racetrack_mentor_meet"):
 				var horse_world: Dictionary = f.get("horse_world", {})
 				var visited_track: bool = not horse_world.get("roster", []).is_empty()
 				var returned_to_shop: bool = t >= 52 and YEAR_ONE_FILM.read(YEAR_ONE_FILM.DAEUN)
-				if visited_track or returned_to_shop or YEAR_ONE_FILM.shop_regular_can_meet_mentor(t):
+				if visited_track or (returned_to_shop and f.get("gambling_tempted", false)):
 					return "racetrack_mentor_meet"
 		elif t >= 12 and f.get("gambling_tempted", false) and GameState.money >= 1_000_000:
 			return "racetrack_mentor_meet"
@@ -9026,10 +9096,10 @@ func _next_arc_id(
 		return "arc_father_06_confession"
 
 	# ══ 3구간: 여주인공 (턴 17+) ═══════════════════════
-	if t >= 17 and not f.get("arc_jiyeon_crash_seen", false) \
-			and (not FULL_STORY_FLOW.is_full_run() or YEAR_ONE_FILM.room_for_introduction(t)):
+	if t >= 17 and not FULL_STORY_FLOW.is_full_run() and not f.get("arc_jiyeon_crash_seen", false):
 		return "arc_jiyeon_01_crash"
 	if f.get("arc_jiyeon_crash_seen", false) and not f.get("arc_jiyeon_store_seen", false) and t >= 34 \
+			and (not FULL_STORY_FLOW.is_full_run() or t < 49 or t >= 63) \
 			and not (FULL_STORY_FLOW.is_full_run() and YEAR_ONE_FILM.read(YEAR_ONE_FILM.JIYEON)):
 		return "arc_jiyeon_02_store"
 	if _story_event_prerequisites_met("arc_jiyeon_03b_lunch", t, f):
@@ -9201,7 +9271,7 @@ func _next_arc_id(
 	# ── 현수 — 시험 날 (턴 24~28, 밤 대화 이후) ──
 	# 주 22의 강남 방문→반년 문턱, 주 23의 첫 저축 이정표를 지나
 	# 데모 마지막 밤에 결과를 기다리는 감정으로 닫는다.
-	if t >= 24 and t <= 28 \
+	if t >= 24 and t <= 28 and (not FULL_STORY_FLOW.is_full_run() or t >= 26) \
 			and f.get("arc_hyunsu_night_seen", false) \
 			and not f.get("hyunsu_exam_day_seen", false):
 		return "hyunsu_exam_day"
@@ -9231,9 +9301,9 @@ func _next_arc_id(
 			and not f.get("hyunsu_year5_call_seen", false):
 		return "hyunsu_year5_call"
 
-	if t >= 19 and not f.get("arc_jaehyuk_reunion_seen", false) and (not FULL_STORY_FLOW.is_full_run() or YEAR_ONE_FILM.room_for_introduction(t)):
+	if t >= 19 and not f.get("arc_jaehyuk_reunion_seen", false) and (not FULL_STORY_FLOW.is_full_run() or (t >= 50 and YEAR_ONE_FILM.room_for_introduction(t))):
 		return "arc_jaehyuk_01_reunion"
-	if t >= 56 and f.get("arc_jaehyuk_reunion_seen", false) \
+	if t >= (60 if FULL_STORY_FLOW.is_full_run() else 56) and f.get("arc_jaehyuk_reunion_seen", false) \
 			and not f.get("arc_jaehyuk_01b_seen", false) \
 			and not f.get("arc_jaehyuk_bond_seen", false):
 		return "arc_jaehyuk_01b_real_face"
@@ -11442,16 +11512,16 @@ func _refresh_arc_box() -> void:
 			"active": f.get("arc_jiyeon_crash_seen", false),
 			"done": f.get("arc_jiyeon_truth_seen", false) or f.get("arc_jiyeon_epilogue_seen", false),
 			"stages": [
-				{"label": _tr("접촉 (5개월차+)", "Contact (month 5+)"), "done": f.get("arc_jiyeon_crash_seen", false)},
-				{"label": _tr("재회 (7개월차+)", "Reunion (month 7+)"), "done": bool(f.get("arc_jiyeon_store_seen", false)) or YEAR_ONE_FILM.read(YEAR_ONE_FILM.JIYEON)},
-				{"label": _tr("연결 (9개월차+)", "Connection (month 9+)"), "done": f.get("arc_jiyeon_offer_seen", false)},
-				{"label": _tr("그녀의 세계 (10개월차+)", "Her World (month 10+)"), "done": f.get("arc_jiyeon_03b_seen", false)},
+				{"label": _tr("빗길의 사고", "The accident"), "done": f.get("arc_jiyeon_crash_seen", false)},
+				{"label": _tr("정류장의 재회", "The bus stop"), "done": bool(f.get("arc_jiyeon_store_seen", false)) or YEAR_ONE_FILM.read(YEAR_ONE_FILM.JIYEON)},
+				{"label": _tr("커피 한 잔", "Coffee"), "done": f.get("arc_jiyeon_offer_seen", false)},
+				{"label": _tr("그녀의 세계", "Her world"), "done": f.get("arc_jiyeon_03b_seen", false)},
 				{"label": _tr("진실", "Truth"), "done": f.get("arc_jiyeon_truth_seen", false)},
 				{"label": _tr("Y4 부산 전화", "Y4 Busan Call"), "done": f.get("arc_jiyeon_year4_call_seen", false)},
 				{"label": _tr("Y4 서울 방문", "Y4 Seoul Visit"), "done": f.get("arc_jiyeon_year4_seoul_seen", false)},
 				{"label": _tr("Y5 마지막", "Y5 Finale"), "done": f.get("arc_jiyeon_year5_return_seen", false) or f.get("arc_jiyeon_year5_news_seen", false)},
 			],
-			"hint": _tr("5개월차 이후 자동 등장", "Auto-appears after month 5") if not f.get("arc_jiyeon_crash_seen", false) else "",
+			"hint": _tr("둘째 해 봄", "Spring of year two") if not f.get("arc_jiyeon_crash_seen", false) else "",
 		},
 		{
 			"name": _tr("아버지", "Father"),
@@ -17476,6 +17546,8 @@ func _ap_side_job():
 	aruba_game.open()
 
 func _on_aruba_closed(earned: int, stress_delta: int, health_delta: int) -> void:
+	if _planning:
+		return
 	_exit_minigame_overlay()
 	var has_pending_owner := not GameState.pending_weekly_commitment.is_empty()
 	var side_shift_job_id := _core_loop_v2_side_shift_job_id
@@ -19580,6 +19652,8 @@ func _ap_interview_prep(allow_committed_week: bool = false):
 	job_hunt_game.open(1)  # Mode.INTERVIEW = 1
 
 func _on_job_hunt_closed(stress_delta: int, quality: int) -> void:
+	if _planning:
+		return
 	_exit_minigame_overlay()
 	var has_pending_owner := not GameState.pending_weekly_commitment.is_empty()
 	# quality: 0=재작성필요, 1=무난, 2=양호, 3=우수
@@ -24172,6 +24246,11 @@ func _month_cash_causes(snap: Dictionary) -> Dictionary:
 	lines[_tr("대출 이자", "Loan interest")] = -float(snap["loan_interest"])
 	var activity_cash: Dictionary = snap.get("activity_cash", {})
 	var other_cash := float(snap["other_cash"])
+	var living: Dictionary = snap.get("living", {})
+	if not living.is_empty():
+		lines[LIVING.line("paid")] = int(living.earned)
+		lines[LIVING.line("expenses")] = -int(living.cost)
+		other_cash -= int(living.earned) - int(living.cost)
 	var deposit_change := int(snap.get("deposit_change", 0))
 	if deposit_change != 0:
 		lines[YEAR_ONE_FILM.line("lease_transfer")] = -deposit_change
@@ -24426,6 +24505,9 @@ func _show_january_receipt(confirm: Button, snap: Dictionary, cash_lines: Dictio
 	var afterword := YEAR_ONE_FILM.month_afterword(closing_turn)
 	receipt.afterword = str(afterword.get("body", ""))
 	receipt.notebook_return = YEAR_ONE_FILM.notebook_return(closing_turn)
+	var entry := preload("res://systems/ChapterStory.gd").journal(closing_turn)
+	if not entry.is_empty():
+		receipt.notebook_return = (receipt.notebook_return + "\n\n" + entry).strip_edges()
 	if not afterword.is_empty():
 		for i in 2:
 			receipt.note_choices.append(YEAR_ONE_FILM.line("note_%s_%d" % [afterword.event, i]))
