@@ -828,6 +828,8 @@ CURRENT_CONTRACT_TEXT_PINS = (
     (39653, "3e904963383b0bdd796f29ef67983226e7ef89009e9d7905d9cd9fd063fa9873"),
     # 2026-12-10 consistency ledger: the first Daeun night no longer claims short-term work runs without income.
     (39647, "214e92f2fe9f5c565ca68086295c146d1d9bbbd4ea9b331a57c58741814703c3"),
+    # 2026-12-12: the phone turns silent on input, without a second time card.
+    (39620, "befe8b8d9a9f44a54ec93090a537ad81a8b989227cee1e6896e81f744d09d505"),
 )
 CURRENT_CONTRACT_EVENT_SEMANTICS_SHA256 = "4fc2e77e2bcf93327d9848dd37dfaafd676ac213530518edd40a6cee80105c0c"
 # Keep the pre-829 presentation transitions explicit instead of blessing an
@@ -862,6 +864,7 @@ CURRENT_CONTRACT_EVENT_SEMANTICS_PINS = (
     ("2026-12-09 minutes as digits", "67bc0def0b18a7bf6ad1fb06d35b60a5b172eb29aa9fefc57861b19c6cc4b318"),
     ("2026-12-09 names instead of 그녀", "ccb4701a22ee6eef8b7a6b12ee4564d5eb8d6f21851e6cb5e10eb810e9bd5b34"),
     ("2026-12-10 consistency ledger", "5a428020f31c2419fd9d58fb76afa0b775be97b553a3f74af40ff2767740cebb"),
+    ("2026-12-12 opening phone handoff", "1e720fb3204608435e5e9c740765e6a240769cee9e1f92aba77b52127eb2e4fc"),
 )
 CURRENT_CONTRACT_PAIR_PINS = (
     (
@@ -1542,8 +1545,8 @@ def current_source_contract_self_test() -> tuple[list[str], int]:
           == set(CURRENT_CONTRACT_SOURCE_FIELDS) | {"event_text_count"}, "only approved source expectation fields")
     check(len(compare_contract(manifest["source_contract"], observed)) == 6,
           "generic comparator stays exact")
-    check(len(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS) == 25
-          and len(CURRENT_CONTRACT_TEXT_PINS) == 21
+    check(len(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS) == 26
+          and len(CURRENT_CONTRACT_TEXT_PINS) == 22
           and len(CURRENT_CONTRACT_PAIR_PINS) == 5,
           "reviewed pin histories stay explicit")
 
@@ -1613,7 +1616,19 @@ def current_source_contract_self_test() -> tuple[list[str], int]:
     crash_id, reunion_id = "arc_jiyeon_01_crash", "arc_jiyeon_02_store"
     stop, sedan = "sinchon_bus_stop_after_rain_night", "sinchon_bus_stop_sedan_night"
     previous_events = copy.deepcopy(runtime["events"])
-    # 2026-12-10: undo the consistency-ledger fixes first.
+    # Reverse precisely the four reviewed opening strings. Any additional
+    # change to story flags, choices, ordering or prose must still fail.
+    opening = previous_events["story_flashforward"]
+    opening["description"] += " 남자가 고개를 돌릴 때쯤 진동이 멎는다. 화면에 부재중 전화가 하나 더 쌓인다."
+    opening["choices"][0]["text"] = "5년 전으로 돌아간다"
+    opening["choices"][0]["result_text"] = "5년 전, 서울."
+    previous_events["story_arrival"]["choices"][0]["text"] = "눈을 감는다. 여섯 해 전으로 돌아간다"
+    check(sha_rows(
+        f"{eid}\0{runtime['owners'][eid]}\0{json.dumps(previous_events[eid], ensure_ascii=False, separators=(',', ':'))}"
+        for eid in runtime["event_ids"]
+    ) == dict(CURRENT_CONTRACT_EVENT_SEMANTICS_PINS)["2026-12-10 consistency ledger"],
+          "reversing only the opening phone handoff reproduces the consistency ledger")
+    # 2026-12-10: undo the consistency-ledger fixes.
     for event_id, path, prior_value in read_json(ROOT / "tools/fixtures/consistency_y1_previous_fields.json"):
         target = previous_events[event_id]
         for key in path[:-1]:
