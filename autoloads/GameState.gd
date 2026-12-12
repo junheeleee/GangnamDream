@@ -1320,7 +1320,8 @@ func build_year_scene_choices(year_index: int) -> Array:
 				"「%s」", "“%s”", title, english_title),
 			"effects": {},
 			"year_scene": {"year": year_index, "scene_id": str(row.get("id", ""))},
-			"result_text": LocaleManager.ui_format(
+			# Foreign packs use the original Korean sentence as a stable lookup key.
+			"result_text": ("그 해를 접으면, 「%s」부터 떠올랐다." % title) if LocaleManager.language == "ko" else LocaleManager.ui_format(
 				"그 해를 접으면, 「%s」이 가장 먼저 남았다.",
 				"When that year folded shut, “%s” was the scene that remained.",
 				title, english_title),
@@ -1347,10 +1348,14 @@ func get_selected_year_scenes() -> Array:
 		if scene_id.is_empty():
 			continue
 		var event: Dictionary = DataRegistry.find_event(scene_id)
+		var title := str(event.get("title", scene_id))
+		if year_index == 1:
+			var keepsake := preload("res://systems/YearOneFilm.gd").keepsake_title(scene_id)
+			title = str(keepsake.get(LocaleManager.language, title))
 		selected.append({
 			"year": year_index,
 			"id": scene_id,
-			"title": str(event.get("title", scene_id)),
+			"title": title,
 		})
 	return selected
 

@@ -316,7 +316,7 @@ static func week_has_choice(week: int) -> bool:
 static func keepsake_title(id: String) -> Dictionary:
 	var key := ""
 	if id == DAEUN_REGULAR:
-		key = {0: "daeun_dinner_window", 2: "daeun_glass_door", 3: "eggs"}.get(choice_receipt(id).get("choice_index"), "")
+		key = {0: "daeun_dinner_window", 2: "daeun_glass_door", 3: "eggs"}.get(int(choice_receipt(id).get("choice_index", -1)), "")
 	elif id == "race_number_three":
 		key = "race_ticket_three" if choice_receipt(id).get("choice_index") == 0 else "race_form_board"
 	elif id == "race_first_visit":

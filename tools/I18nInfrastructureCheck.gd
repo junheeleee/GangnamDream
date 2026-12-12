@@ -359,7 +359,7 @@ func _check_year_scene_templates() -> void:
 		titles_by_locale[lang] = titles
 		var templates: Array[String] = []
 		if lang == "ko":
-			templates = ko_templates.duplicate()
+			templates = ["「%s」", "그 해를 접으면, 「%s」부터 떠올랐다."]
 		elif lang == "en":
 			templates = en_templates.duplicate()
 		else:

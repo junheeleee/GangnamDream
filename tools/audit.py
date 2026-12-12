@@ -481,6 +481,8 @@ def check_romance_visual_manifest():
 #   READ: cast_has_flag("pid","flag"), conditions.cast_flag {person,flag}
 FLAG_SET_GD   = re.compile(
     r'\b(?:flags|flag_updates)\["([A-Za-z0-9_]+)"\]\s*=\s*[^=]')
+FLAG_KEY_CONSTANT = re.compile(r'^const\s+(\w+)\s*(?::=|=)\s*"([A-Za-z0-9_]+)"', re.M)
+FLAG_SET_CONSTANT_GD = re.compile(r'\b(?:flags|flag_updates)\[(\w+)\]\s*=(?!=)')
 FLAG_READ_GD  = [
     re.compile(r'\bf\.get\("([A-Za-z0-9_]+)"'),
     re.compile(r'\bflags\.get\("([A-Za-z0-9_]+)"'),
@@ -638,11 +640,16 @@ def check_flags():
     # ── GDScript 수집 ──
     for d in GD_DIRS:
         for f in glob.glob(os.path.join(ROOT, d, "**", "*.gd"), recursive=True):
-            for ln_no, line in enumerate(open(f, encoding="utf-8").read().splitlines(), 1):
+            source = Path(f).read_text(encoding="utf-8")
+            flag_constants = dict(FLAG_KEY_CONSTANT.findall(source))
+            for ln_no, line in enumerate(source.splitlines(), 1):
                 if "audit-ignore" in line:
                     continue
                 for m in FLAG_SET_GD.finditer(line):
                     game_sets.add(m.group(1))
+                for key in FLAG_SET_CONSTANT_GD.findall(line):
+                    if key in flag_constants:
+                        game_sets.add(flag_constants[key])
                 for pat in FLAG_READ_GD:
                     for name in pat.findall(line):
                         game_reads_gd.setdefault(name, []).append("%s:%d" % (rel(f), ln_no))
