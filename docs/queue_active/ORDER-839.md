@@ -1,5 +1,8 @@
 # ORDER-839 — 투자 매매 화면: 장면에서 여는 월간 운용
 
+[~] 첫해 경마 · 착수 — 만지는 파일: 빌드별 장소 판정, 자유 활동·이야기 진입, 경마 후속·결산, 패키지 및 플레이 검증.
+
+
 #### [~] ORDER-839 · C6 · 투자 매매 화면 — T0 완료, 착수 T1·T2(Claude, 브랜치 `claude/market-trading-depth`·PR #45) — 만지는 파일: `scenes/TradingFloor.gd`, `scenes/MainGame.gd`(매매 활동 열기·닫기·복귀), `systems/FullStoryFlow.gd`(활동 `trading_floor` 등록), `content/events/investment_events.json`+`events_en/ja/zh-CN/zh-TW`(계좌 습관 선택지), `content/meta/branch_habit_ledger.json`, `locale/ui_*.json`, `tools/FullStoryPolicyRun.gd`, 신규 `tools/TradingFloorFullStoryCheck.gd/.tscn`, `tools/audit_scope.json`, 문서
 
 2026-11-27 사용자 지시("투자 매매 화면부터 설계해줘"). 11-24 결정 ③("투자는 매매 화면 없이")을 바꾼다. 근거와 결정은 [DECISIONS 2026-11-27](../DECISIONS.md)이 소유한다.
