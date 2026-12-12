@@ -7,6 +7,10 @@
 총괄·판정: Claude. 실행: Codex(장면 이미지·효과음·글 초안·빌드). Claude는 상호작용 시스템 코드와 통합, 검수를 맡는다.
 현행 데모 M01~M12. [x] 본편에서 같은 저장 재개. [844 본편 토대](ORDER-844.md)가 PR #62 뒤를 잇는다. 새 손조작·장면 층은 844 등록부의 행으로만 넣는다. 지시 1(실내 비)은 844 F1b가 흡수한다.
 
+### 12월 12일 민준 시점과 대화 기록
+
+[~] 착수 — 만지는 파일: scenes/StoryMode.gd, locale/minjun_thoughts.json, tools/public_year_one_package.py, tools/StoryDialogueHistoryCheck.gd, CLAUDE.md, docs/WORK_LOG.md, docs/CODEX_QUEUE.md, 이 절과 docs/queue_archive/MINJUN-VOICE-1212.md. 사용자 요청에 따른 로컬 검토본. 기존 장면 안의 T3 내면 비트다. 첫해 상환과 통장 제안, 재혁의 권유, 병실 등 정점의 기존 등급·선택·배경·초상·음향·direction을 그대로 쓴다. 새 사건·보상·전환 없이 읽고 넘기는 문단을 더한다. 기록에는 현재 화면에 드러난 부분과 실제 확정한 답만 보인다.
+
 ## 완료 조건 (패키징 출구)
 
 1. 체험판 RC 1개: Windows·macOS·Steam Deck(Linux) Demo 프리셋, 5언어, 새 저장으로 1년 완주.
