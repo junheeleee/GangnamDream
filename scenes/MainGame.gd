@@ -1279,6 +1279,16 @@ func _full_story_continue_activity(expected_turn: int, phase: String) -> void:
 		_full_story_advancing = false
 		push_error("Full story could not reserve its authored activity return")
 		return
+	# An older demo slot may already have committed to the next venue. Finish
+	# that pending handoff as an empty visit before saving the next story step.
+	if phase == "entry":
+		var activity_id := FULL_STORY_FLOW.pending_activity_id()
+		if not FULL_STORY_FLOW.BuildFlavorScript.venue_available_in_build(activity_id):
+			if not FULL_STORY_FLOW.close_activity(activity_id, 0, 0.0):
+				_full_story_advancing = false
+				push_error("Full story could not close an unavailable venue")
+				return
+			phase = "closed"
 	var saved := _full_story_save_activity(expected_turn, phase)
 	_full_story_advancing = false
 	if saved:
@@ -7528,6 +7538,8 @@ func _full_story_invest_beat_id() -> String:
 
 
 func _full_story_branch_event_open(event_id: String) -> bool:
+	if not GAMBLE_BRANCH_BEATS.story_available_in_build(event_id) or not YEAR_ONE_FILM.race_story_matches_history(event_id):
+		return false
 	# Older routes and the random pool may already have played a beat.
 	if DataRegistry.find_event(event_id).is_empty():
 		return false
@@ -8508,6 +8520,8 @@ func _next_arc_id(
 			var first_line := FULL_STORY_FLOW.year_one_first_line_callback()
 			if not first_line.is_empty() and EventManager.deferred_event_is_eligible(first_line):
 				return first_line
+		if YEAR_ONE_FILM.race_form_return_due(t):
+			return "race_number_three"
 		var year_two := YEAR_TWO_FILM.scheduled(t, father_is_passed)
 		if not year_two.is_empty():
 			return year_two
@@ -8819,7 +8833,7 @@ func _next_arc_id(
 		return "arc_father_ng_call"
 	# 도박 중독 회귀 구원 서사 (NG+: 전생에서 중독 극복 경험)
 	# 카지노 첫 입장 장면 교체 — 몸이 기억하는 공포
-	if t >= 14 and _mp.get("beat_addiction_ever", false) \
+	if t >= 14 and GAMBLE_BRANCH_BEATS.story_available_in_build("ng_gambling_premonition") and _mp.get("beat_addiction_ever", false) \
 			and f.get("arc_sangchul_met_seen", false) \
 			and not f.get("gambling_tempted", false):
 		return "ng_gambling_premonition"
@@ -17117,6 +17131,8 @@ func _gambling_option_available() -> bool:
 	if bool(GameState.flags.get("racetrack_guide_met", false)) \
 			or bool(GameState.flags.get("racetrack_visited", false)):
 		return true
+	if FULL_STORY_FLOW.BuildFlavorScript.is_year_one_demo():
+		return false
 	if bool(GameState.flags.get("entered_network", false)) and GameState.money >= 50_000.0:
 		return true
 	if bool(GameState.flags.get("scalping_introduced", false)) \
@@ -17138,6 +17154,8 @@ func _open_cat_gambling():
 	if GameState.flags.get("racetrack_guide_met", false) or GameState.flags.get("racetrack_visited", false):
 		var rt_badge: String = _mastery_badge("racetrack")
 		_cat_modal_button(_tr("경마장", "Racetrack") + rt_badge + _tr("  —  폼을 읽고 베팅한다", "  —  read the form and bet"), "#9a5a3a", "_open_racetrack")
+	if FULL_STORY_FLOW.BuildFlavorScript.is_year_one_demo():
+		return
 	if GameState.flags.get("entered_network", false) and GameState.money >= 50000:
 		var hm_badge: String = _mastery_badge("holdem")
 		_cat_modal_button(_tr("지하 홀덤 클럽", "Underground Hold'em") + hm_badge + _tr("  —  인맥 있는 자만의 고위험 테이블", "  —  high-stakes, connections only"), "#6d4bd4", "_open_holdem")
@@ -19112,6 +19130,8 @@ func _on_racetrack_closed():
 	_render_ap_actions()
 
 func _open_holdem():
+	if not FULL_STORY_FLOW.BuildFlavorScript.venue_available_in_build("holdem"):
+		return
 	if FULL_STORY_FLOW.is_full_run():
 		if not _full_story_activity_can_open("holdem"):
 			return
@@ -19159,6 +19179,8 @@ func _on_holdem_closed():
 
 
 func _open_scalping():
+	if not FULL_STORY_FLOW.BuildFlavorScript.venue_available_in_build("scalping"):
+		return
 	if not _can_open_gamble_session():
 		return
 	_enter_minigame_overlay(scalping_game)
@@ -19172,6 +19194,8 @@ func _on_scalping_closed():
 	_render_ap_actions()
 
 func _open_jeongseon_casino():
+	if not FULL_STORY_FLOW.BuildFlavorScript.venue_available_in_build("jeongseon_casino"):
+		return
 	if FULL_STORY_FLOW.is_full_run():
 		if not _full_story_activity_can_open("jeongseon_casino"):
 			return

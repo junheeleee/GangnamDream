@@ -523,5 +523,61 @@
     "ja": "また果川だ。今日の出走表を開いた。",
     "zh-CN": "又到了果川。我展开今天的出马表。",
     "zh-TW": "又到了果川。我展開今天的出馬表。"
+  },
+  "race_ticket_three": {
+    "ko": "3번 마권",
+    "en": "The No. 3 ticket",
+    "ja": "3番の馬券",
+    "zh-CN": "3号马票",
+    "zh-TW": "3號馬票"
+  },
+  "race_form_board": {
+    "ko": "전적 게시판",
+    "en": "The form board",
+    "ja": "戦績掲示板",
+    "zh-CN": "战绩栏",
+    "zh-TW": "戰績欄"
+  },
+  "race_first_ticket": {
+    "ko": "첫 마권",
+    "en": "My first ticket",
+    "ja": "初めての馬券",
+    "zh-CN": "第一张马票",
+    "zh-TW": "第一張馬票"
+  },
+  "race_rail": {
+    "ko": "관람대 난간",
+    "en": "The grandstand rail",
+    "ja": "観覧席の手すり",
+    "zh-CN": "看台栏杆",
+    "zh-TW": "看台欄杆"
+  },
+  "race_mentor_wager": {
+    "ko": "남아서 경주에 3만 원을 건다",
+    "en": "Stay and bet ₩30,000 on the race",
+    "ja": "残ってレースに3万ウォンを賭ける",
+    "zh-CN": "留下来，押3万韩元",
+    "zh-TW": "留下來，押3萬韓元"
+  },
+  "race_slip_loss": {
+    "ko": "8만 원. 계단을 내려오다 잔액을 확인했다. 지운 화면에 손가락 자국이 남았다.",
+    "en": "₩80,000 gone. Halfway down the steps, he checked his balance. His thumbprint stayed on the dark screen.",
+    "ja": "8万ウォン。階段の途中で残高を確かめた。消した画面に指の跡が残っていた。",
+    "zh-CN": "8万韩元。下台阶时他看了眼余额。屏幕暗下来，留下一枚指印。",
+    "zh-TW": "8萬韓元。下台階時他看了眼餘額。螢幕暗下來，留下一枚指印。"
+  },
+  "daeun_dinner_window": {
+    "ko": "분식집 창가",
+    "en": "The snack bar window",
+    "ja": "軽食屋の窓辺",
+    "zh-CN": "小吃店的窗边",
+    "zh-TW": "小吃店的窗邊"
+  },
+  "daeun_glass_door": {
+    "ko": "유리문 앞에서",
+    "en": "At the glass door",
+    "ja": "ガラス戸の前で",
+    "zh-CN": "站在玻璃门前",
+    "zh-TW": "站在玻璃門前"
   }
 }

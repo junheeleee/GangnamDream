@@ -46,6 +46,12 @@ static func is_year_one_demo() -> bool:
 		"application/config/year_one_demo", false))
 
 
+## Permission to enter a playable venue is owned by the installed product.
+## Narrative unlocks and settlement histories belong to the save.
+static func venue_available_in_build(activity_id: String) -> bool:
+	return not is_year_one_demo() or activity_id in ["racetrack", "trading_floor"]
+
+
 static func is_core_loop_v2_playtest_build() -> bool:
 	if is_year_one_demo():
 		return false

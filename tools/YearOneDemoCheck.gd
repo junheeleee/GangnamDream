@@ -242,37 +242,16 @@ func _check_free_visits(story: Node) -> bool:
 	hub.session._on_exit()
 	await get_tree().process_frame
 	await get_tree().process_frame
-	await _press_pad(JOY_BUTTON_DPAD_DOWN)
-	await _press_pad(JOY_BUTTON_A)
-	if not is_instance_valid(hub.session) or not hub.session.has_method("_close_session"):
-		_fail("free activities: holdem entry, focus=%s session=%s" % [get_viewport().gui_get_focus_owner(), hub.session])
+	if hub.buttons.keys() != ["trading", "race", "back"] or not hub.buttons.race.has_focus():
+		_fail("demo venue list or returned racetrack focus differs")
 		return false
-	hub.session._close_session()
-	await get_tree().process_frame
-	await get_tree().process_frame
-	await _press_pad(JOY_BUTTON_DPAD_DOWN)
-	await _press_pad(JOY_BUTTON_A)
-	var casino: Node = hub.session
-	if not is_instance_valid(casino) or not is_instance_valid(casino.roulette_table):
-		_fail("free activities: casino tables")
-		return false
-	casino._launch_roulette()
-	var wheel: Node = casino.roulette_table
-	var casino_entry: float = GameState.money
-	for i in range(5):
-		wheel._select_bet_type(1)
-		wheel._select_stake(10000)
-		wheel._do_bet()
-		wheel._do_spin()
-		for frame in range(1200):
-			await get_tree().process_frame
-			if wheel._phase == 0:
-				break
-		if wheel._phase != 0 or wheel.get_session_summary().rounds != i + 1:
-			_fail("free activities: roulette round")
+	# Exercise stale/direct callbacks as well as the visible controller path.
+	for excluded: String in ["holdem", "casino"]:
+		hub._visit(excluded)
+		hub._open_venue(excluded)
+		if is_instance_valid(hub.session) or not hub.menu.visible:
+			_fail("demo admitted an excluded venue: " + excluded)
 			return false
-	wheel._on_exit()
-	casino._close()
 	await _press_pad(JOY_BUTTON_B)
 	if get_tree().paused or story._para_index != paragraph or GameState.turn != week or GameState.action_points != ap:
 		_fail("free activities: story position")
@@ -286,12 +265,12 @@ func _check_free_visits(story: Node) -> bool:
 	await _press_pad(JOY_BUTTON_B)
 	var totals: Dictionary = GameState.flags["free_activity_cash"][str(week)]
 	var save: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(SaveManager.slot_path(0)))
-	if not SaveManager.get_save_info(0).get("compatible", false) or totals.trading != trading_net or totals.get("gambling", 0) != GameState.money - casino_entry \
+	if not SaveManager.get_save_info(0).get("compatible", false) or totals.trading != trading_net or totals.get("gambling", 0) != 0 \
 			or save.state.money != GameState.money or save.state.flags.free_activity_cash[str(week)].trading != trading_net \
 			or save.state.flags.free_activity_cash[str(week)].get("gambling", 0) != totals.get("gambling", 0):
-		_fail("free activities: disk cash ledger wallet=%s saved=%s observed=%s / %s totals=%s" % [GameState.money, save.state.money, trading_net, GameState.money-casino_entry, totals])
+		_fail("free activities: disk cash ledger wallet=%s saved=%s observed=%s / %s totals=%s" % [GameState.money, save.state.money, trading_net, GameState.money - before - trading_net, totals])
 		return false
-	print("FREE_ACTIVITIES_CHECK_OK week=%d orders=4 roulette=5 venues=3 reopen=1 save=1" % week)
+	print("FREE_ACTIVITIES_CHECK_OK week=%d orders=4 watched=1 venues=2 blocked=2 reopen=1 save=1" % week)
 	return true
 
 

@@ -497,14 +497,30 @@ static func drop_unearned_last_table() -> bool:
 		return false
 	if not _applied_choice_witness(ID, 0, GameState.turn).is_empty() or not _applied_choice_witness(ID, 1, GameState.turn).is_empty():
 		return false
+	return _drop_unanswered_root(ID)
+
+
+## Old demo saves may stop on either side of a venue choice. Preserve the
+## applied result witness and cash, or release only the still-unanswered root.
+static func finish_unavailable_venue_root(id: String) -> bool:
+	if preload("res://systems/GambleBranchBeats.gd").story_available_in_build(id) or not is_full_run() or not valid_session():
+		return false
+	var choices: Array = DataRegistry.find_event(id).get("choices", [])
+	for i in choices.size():
+		if not _applied_choice_witness(id, i, GameState.turn).is_empty():
+			return close_result(id, i, GameState.is_expression_choice(choices[i]))
+	return _drop_unanswered_root(id)
+
+
+static func _drop_unanswered_root(id: String) -> bool:
 	var state := snapshot()
 	var chain: Dictionary = state.chain
 	if chain.is_empty() or chain.closed or chain.pending_event_ids.is_empty():
 		return false
-	if chain.pending_event_ids.front() != ID or not chain.roots.has(ID):
+	if chain.pending_event_ids.front() != id or not chain.roots.has(id):
 		return false
 	chain.pending_event_ids.pop_front()
-	chain.roots.erase(ID)
+	chain.roots.erase(id)
 	if chain.roots.is_empty():
 		state.chain = {}
 	_store(state)

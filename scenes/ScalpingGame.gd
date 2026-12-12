@@ -70,6 +70,8 @@ func _f(n: Control, bold := false) -> void:
 
 # ── 진입 ──────────────────────────────────────────────────────────
 func open() -> void:
+	if not preload("res://systems/BuildFlavor.gd").venue_available_in_build("scalping"):
+		return
 	BGMPlayer.enter_activity_ambience("office")
 	_runs_completed = 0
 	_session_trades = 0

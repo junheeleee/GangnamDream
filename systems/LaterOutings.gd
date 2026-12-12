@@ -85,6 +85,8 @@ static func location(key: String, source: String) -> String:
 	return source
 
 static func choice(id: String, idx: int, original: String) -> String:
+	if id == "race_mentor_truth" and idx == 1:
+		return preload("res://systems/YearOneFilm.gd").line("race_mentor_wager")
 	if id == "arc_y2_sangchul_chosen_door" and idx == 0 and stage("fees") == 2:
 		return line("fee_question")
 	return original

@@ -247,6 +247,8 @@ static func take_scene(flags: Dictionary, turn: int, has_portfolio: bool, event_
 			continue
 		var activity: Dictionary = raw
 		var activity_id := str(activity.get("id", ""))
+		if activity_id in ["holdem", "jeongseon_casino"] and not preload("res://systems/BuildFlavor.gd").venue_available_in_build(activity_id):
+			continue
 		if activity_id == "racetrack" and int(race_history(flags, turn, event_log).declines) >= 2:
 			continue
 		var last := -100

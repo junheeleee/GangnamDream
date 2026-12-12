@@ -853,6 +853,9 @@ func live_event_variant_id(event_id: String) -> String:
 	return variant_id
 
 func _event_passes_hard_state_contracts(event: Dictionary) -> bool:
+	var id := str(event.get("id", ""))
+	if not preload("res://systems/GambleBranchBeats.gd").story_available_in_build(id) or not YEAR_ONE_FILM.race_story_matches_history(id):
+		return false
 	# October may have already paid off the dinner invitation. Old saves can
 	# still hold its original reservation; only an actual read spends it.
 	if event.get("id") == YEAR_ONE_FILM.DAEUN_WARMTH and YEAR_ONE_FILM.read(YEAR_ONE_FILM.DAEUN_WARMTH):

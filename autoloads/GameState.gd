@@ -1271,18 +1271,27 @@ func get_year_scene_candidates(year_index: int, limit: int = 4) -> Array:
 		if not visit.is_empty() and not candidates.has(visit):
 			candidates[-1] = visit
 		if candidates.size() >= 3:
-			var activity_ids := ["race_first_visit"]
+			var groups := [["race_number_three", "race_first_visit"]]
 			if flags.get("trading_board_opened", false) or flags.get("full_story_market_purchase_completed", false):
-				activity_ids.append_array(["habit_portfolio_check", "habit_portfolio_regular", "arc_ch1_invest_first_chart"])
-			for row: Dictionary in rows:
-				if row.id not in activity_ids:
+				groups.append(["habit_portfolio_regular", "habit_portfolio_check", "arc_ch1_invest_first_chart"])
+			var reserved := [visit]
+			for group: Array in groups:
+				var witnessed: Dictionary = {}
+				for id in group:
+					for row: Dictionary in rows:
+						if row.id == id:
+							witnessed = row
+							break
+					if not witnessed.is_empty():
+						break
+				if witnessed.is_empty():
 					continue
-				if not candidates.has(row):
-					var slot := candidates.size() - 1
-					if candidates[slot] == visit:
-						slot -= 1
-					candidates[slot] = row
-				break
+				if not candidates.has(witnessed):
+					for slot in range(candidates.size() - 1, -1, -1):
+						if candidates[slot] not in reserved:
+							candidates[slot] = witnessed
+							break
+				reserved.append(witnessed)
 	return candidates
 
 

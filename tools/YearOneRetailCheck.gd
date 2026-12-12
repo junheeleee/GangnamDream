@@ -90,6 +90,8 @@ func _check_transfer() -> bool:
 		if not FLOW.valid_session() or FLOW.last_turn() != 240 or GameState.turn != 49 \
 				or flow.last_completed_turn != 48 or flow.completed_turns != old.completed_turns \
 				or flow.read_receipts.get("48") != old.read_receipts.get("48") \
+				or GameState.flags.get("free_gamble_visits") != original.state.flags.get("free_gamble_visits") \
+				or GameState.flags.get("free_activity_cash") != original.state.flags.get("free_activity_cash") \
 				or GameState.flags.full_story_month_cash_view.acknowledged_turn != 48 \
 				or FileAccess.get_sha256(demo_file) != original_hash:
 			return false

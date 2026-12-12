@@ -119,6 +119,8 @@ func _tr(ko: String, en: String) -> String:
 
 # ── 진입/종료 ─────────────────────────────────────────────────
 func open() -> void:
+	if not preload("res://systems/BuildFlavor.gd").venue_available_in_build("jeongseon_casino"):
+		return
 	_rounds = 0
 	_net = 0
 	_last_win_amount = 0

@@ -111,6 +111,8 @@ func _tr(ko: String, en: String) -> String:
 
 # ── 진입/종료 ──────────────────────────────────────────────────
 func open() -> void:
+	if not preload("res://systems/BuildFlavor.gd").venue_available_in_build("jeongseon_casino"):
+		return
 	_phase               = Phase.IDLE
 	_bet_segment         = -1
 	_pad_seg_idx         = 0

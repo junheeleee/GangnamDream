@@ -81,7 +81,6 @@
         },
         "flags": [
           "racetrack_visited",
-          "racetrack_bet_first",
           "open_racetrack_after_story"
         ],
         "result_text": "{name}은 마권 발매기 앞에 섰다.\n\n출전표에는 최근 전적, 기수, 부담 중량, 배당이 빼곡했다. 숫자를 하나 고르는 순간 돈이 걸린다는 사실이 이제야 실감났다.\n\n구경은 여기까지였다. 직접 말을 고르고 베팅할 차례였다.",

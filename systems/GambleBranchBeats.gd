@@ -18,6 +18,15 @@ const STATE_FLAG := "gamble_branch_state"
 static var _ledger_cache: Dictionary = {}
 
 
+static func story_available_in_build(id: String) -> bool:
+	if id.begins_with("holdem_") or id.begins_with("habit_holdem_"):
+		return preload("res://systems/BuildFlavor.gd").venue_available_in_build("holdem")
+	if id.begins_with("casino_") or id.begins_with("jeongseon_") or id.begins_with("habit_casino_") \
+			or id.begins_with("arc_sangchul_casino_") or id in ["ng_gambling_premonition", "gamble_y5_last_table", "gamble_high_room_invite"]:
+		return preload("res://systems/BuildFlavor.gd").venue_available_in_build("jeongseon_casino")
+	return true
+
+
 static func ledger() -> Dictionary:
 	if _ledger_cache.is_empty():
 		_ledger_cache = ENGINE.load_ledger(LEDGER_PATH)

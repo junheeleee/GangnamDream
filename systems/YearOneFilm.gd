@@ -48,21 +48,64 @@ static func shop_regular_can_meet_mentor(week: int) -> bool:
 			return false
 	return true
 
-static func race_return_text() -> String:
-	var flags: Dictionary = GameState.flags
-	if flags.get("racetrack_bet_settled", false):
-		return line("race_bet")
+## A return the player initiated earns the form-board scene on a later
+## open week. Dated appointments and a player's earlier refusal still win.
+static func race_form_return_due(week: int) -> bool:
+	if week not in [41, 42, 43, 44, 46] or read("race_number_three") or week_has_choice(week):
+		return false
+	var first := choice_receipt("race_first_visit")
+	if first.is_empty() or week - int(first.get("turn", 0)) < 3:
+		return false
+	var weeks: Dictionary = GameState.flags.get("free_gamble_visits", {}).get("weeks", {})
+	for key in weeks:
+		if int(key) >= int(first.get("turn", 0)) and int(key) < week and int(weeks[key].get("racetrack", {}).get("closed", 0)) > 0:
+			return true
+	return false
+
+
+static func race_story_matches_history(id: String) -> bool:
+	match id:
+		"callback_racetrack_bet_first_reflection":
+			return _has_race_bet()
+		"race_addiction_warning", "race_last_bettor":
+			for week in GameState.flags.get("free_gamble_visits", {}).get("weeks", {}).values():
+				if int(week.get("racetrack", {}).get("net", 0)) < 0:
+					return true
+			for visit in FLOW.snapshot().get("activity_receipts", {}).values():
+				if visit.get("activity_id") == "racetrack" and visit.get("status") == "closed" and int(visit.get("net", 0)) < 0:
+					return true
+			return choice_receipt("race_number_three").get("choice_index") == 0 or choice_receipt("race_early_lesson").get("choice_index") == 1
+		"callback_racetrack_asked_tip_result":
+			# This particular callback recalls checking a tip three times.
+			var tips: Dictionary = GameState.flags.get("racetrack_tipster_record", {})
+			return int(tips.get("asked", 0)) == 3 and int(tips.get("right", 0)) == 1
+	return true
+
+
+static func _has_race_bet() -> bool:
+	if GameState.flags.get("racetrack_bet_settled", false):
+		return true
 	for visit in FLOW.snapshot().get("activity_receipts", {}).values():
 		if visit.get("activity_id") == "racetrack" and visit.get("status") == "closed" and int(visit.get("rounds", 0)) > 0:
-			return line("race_bet")
-	# Earlier saves kept each completed race on the horses' form cards.
-	for horse in flags.get("horse_world", {}).get("roster", []):
+			return true
+	for week in GameState.flags.get("free_gamble_visits", {}).get("weeks", {}).values():
+		if int(week.get("racetrack", {}).get("rounds", 0)) > 0:
+			return true
+	# Before per-visit receipts, a paid race updated the horses' form cards.
+	for horse in GameState.flags.get("horse_world", {}).get("roster", []):
 		if not horse.get("history", []).is_empty():
-			return line("race_bet")
+			return true
+	return false
+
+
+static func race_return_text() -> String:
+	if _has_race_bet():
+		return line("race_bet")
 	var first := choice_receipt("race_first_visit")
-	if int(first.get("choice_index", -1)) in [0, 2]:
-		return line("race_watch")
-	return ""
+	if first.is_empty() or (first.get("turn") == GameState.turn and FLOW.pending_activity_id() == "racetrack"):
+		return ""
+	return line("race_watch")
+
 
 static func has_traded() -> bool:
 	if GameState.flags.get("full_story_market_purchase_completed", false):
@@ -272,8 +315,15 @@ static func week_has_choice(week: int) -> bool:
 
 static func keepsake_title(id: String) -> Dictionary:
 	var key := ""
-	if id == DAEUN_REGULAR and choice_receipt(id).get("choice_index") == 3:
-		key = "eggs"
+	if id == DAEUN_REGULAR:
+		key = {0: "daeun_dinner_window", 2: "daeun_glass_door", 3: "eggs"}.get(choice_receipt(id).get("choice_index"), "")
+	elif id == "race_number_three":
+		key = "race_ticket_three" if choice_receipt(id).get("choice_index") == 0 else "race_form_board"
+	elif id == "race_first_visit":
+		var first := choice_receipt(id)
+		var session: Dictionary = FLOW.snapshot().get("activity_receipts", {}).get(str(first.get("turn", 0)), {})
+		var bought: bool = session.get("activity_id") == "racetrack" and session.get("status") == "closed" and int(session.get("rounds", 0)) > 0
+		key = "race_first_ticket" if bought else "race_rail"
 	elif id == "arc_y1_jiyeon_last_table":
 		var cart := choice_receipt("callback_accepted_job_grind_echo")
 		var table := choice_receipt(id)

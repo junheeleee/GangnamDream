@@ -1854,6 +1854,8 @@ func _can_process_betting() -> bool:
 	return visible and not _action_busy and _phase in [Phase.PREFLOP, Phase.FLOP, Phase.TURN, Phase.RIVER]
 
 func open() -> void:
+	if not preload("res://systems/BuildFlavor.gd").venue_available_in_build("holdem"):
+		return
 	if visible: return
 	_invalidate_action_flow()
 	_apply_stake_ladder()

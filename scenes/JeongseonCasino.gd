@@ -65,6 +65,8 @@ func _tr(ko: String, en: String) -> String:
 	return LocaleManager.ui(ko, en)
 
 func open() -> void:
+	if not preload("res://systems/BuildFlavor.gd").venue_available_in_build("jeongseon_casino"):
+		return
 	GameState.flags["jeongseon_first_visit"] = true
 	visible = true
 	BGMPlayer.enter_activity_ambience("casino")

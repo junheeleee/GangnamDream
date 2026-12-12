@@ -4057,6 +4057,8 @@ func _decision_result(id: String, idx: int, source: String) -> String:
 			source += "\n\n" + YEAR_FIVE.line("filing_exit")
 		source = YEAR_FOUR.result(id, idx, YEAR_TWO.result(id, idx, source))
 		source = LATER_OUTINGS.result(id, idx, source)
+		if id == "race_addiction_warning" and idx == 1:
+			source = YEAR_ONE_CONTINUITY.line("race_slip_loss")
 		source = YEAR_ONE_CONTINUITY.with_investment_advice(id, idx, source)
 		if id == YEAR_ONE_CONTINUITY.DAEUN_FIRST:
 			source += "\n\n" + YEAR_ONE_CONTINUITY.line("store_hint")
@@ -5375,6 +5377,15 @@ func _load_next_event():
 			return
 		var previous_event_id := str(_current.get("id", "")).strip_edges()
 		event_id = str(_queue.pop_front())
+		if not preload("res://systems/GambleBranchBeats.gd").story_available_in_build(event_id):
+			if _read_only_replay:
+				_fail_closed_gallery_replay()
+				return
+			dropped_casino_root = FULL_STORY_FLOW.finish_unavailable_venue_root(event_id) or dropped_casino_root
+			_pending_restore_context.clear()
+			_next_transition_mode = ""
+			_next_transition_contract = {}
+			continue
 		if event_id == YEAR_FIVE.LAST_TABLE and not _read_only_replay and str(_pending_restore_context.get("phase", "")) != "result" \
 				and not preload("res://systems/GambleSettlement.gd").last_table_available(GameState.flags) and FULL_STORY_FLOW.drop_unearned_last_table():
 			dropped_casino_root = true

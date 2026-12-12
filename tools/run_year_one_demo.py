@@ -15,7 +15,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 DEVICES = {"ko": "pad", "en": "keyboard", "ja": "mouse", "zh-CN": "pad", "zh-TW": "keyboard"}
 HARNESS = ("YearOneDemoCheck.gd", "YearOneDemoCheck.tscn", "FullGameRuntimeTrace.gd",
-           "FullStoryPolicyRun.gd", "AudioMixClock.gd")
+           "FullStoryPolicyRun.gd", "AudioMixClock.gd", "YearOneRetailCheck.gd", "YearOneRetailCheck.tscn")
 
 
 def run(args):
@@ -30,6 +30,8 @@ def run(args):
     bootstrap = setup.rstrip() + "\n"
     if args.capture_transitions and args.pack:
         raise ValueError("Transition recording uses the source project")
+    if args.retail_pack and not args.pack:
+        raise ValueError("--retail-pack requires the matching --pack demo")
     if args.pack:
         # Test code lives in a separate read-only overlay. No product path is replaced.
         overlay = evidence / "year-one-tests.zip"
@@ -83,8 +85,10 @@ def run(args):
                           STORY_NAMEPLATE_QA_NAMESPACE="GangnamDream_StoryNameplateQA_" + uuid.uuid4().hex)
         retail_log = evidence / (locale + "-retail-engine.log")
         retail_stdout = evidence / (locale + "-retail.log")
-        retail = [godot, "--path", str(ROOT), *display, "--log-file", retail_log,
-                  "--script", str(ROOT / "tools/StoryNameplateBootstrap.gd"),
+        retail_source = ["--main-pack", str(args.retail_pack.resolve())] if args.retail_pack else ["--path", str(ROOT)]
+        retail_boot = script if args.retail_pack else ROOT / "tools/StoryNameplateBootstrap.gd"
+        retail = [godot, *retail_source, *display, "--log-file", retail_log,
+                  "--script", str(retail_boot),
                   "--scene", "res://tools/YearOneRetailCheck.tscn"]
         with retail_stdout.open("w") as stream:
             result = subprocess.run(retail, cwd=evidence, env=retail_env, stdout=stream,
@@ -102,6 +106,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--capture-transitions", action="store_true", help="record the Korean and English rendered first-year card exits at 1280×800")
     parser.add_argument("--pack", type=Path)
+    parser.add_argument("--retail-pack", type=Path, help="verify the demo save through the matching exported full game")
     parser.add_argument("--evidence", type=Path)
     choices = parser.add_mutually_exclusive_group()
     choices.add_argument("--first-half-choices", action="store_true", help="verify both loading-shift and first-meeting choices in five fresh games")

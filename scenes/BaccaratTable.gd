@@ -105,6 +105,8 @@ func _tr(ko: String, en: String) -> String:
 
 # ── 진입/종료 ──────────────────────────────────────────────────
 func open() -> void:
+	if not preload("res://systems/BuildFlavor.gd").venue_available_in_build("jeongseon_casino"):
+		return
 	_choosing_chip = false
 	_shoe = BAC.new_shoe(_rng)
 	_road = []

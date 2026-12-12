@@ -49,6 +49,9 @@ var direct_entry := false
 static func venue_available(key: String) -> bool:
 	if key == "back":
 		return true
+	var activity_id := str(SETTLEMENT.FREE_VENUES.get(key, "trading_floor" if key == "trading" else ""))
+	if not preload("res://systems/BuildFlavor.gd").venue_available_in_build(activity_id):
+		return false
 	if OS.is_debug_build() and OS.get_environment("FREE_ACTIVITY_CHECK") == "1" and OS.get_user_data_dir().get_file().begins_with("GangnamDream_StoryNameplateQA_"):
 		return GAMES.has(key)
 	var flags: Dictionary = GameState.flags
@@ -303,6 +306,8 @@ func _visit(key: String) -> void:
 	_open_venue(key)
 
 func _offer_departure() -> void:
+	if not _can_visit("casino"):
+		return
 	menu.hide()
 	departure = PanelContainer.new()
 	add_child(departure)
@@ -347,6 +352,8 @@ func _answer_departure(go: bool) -> void:
 	_open_venue("casino")
 
 func _open_venue(key: String) -> void:
+	if not GAMES.has(key) or not _can_visit(key):
+		return
 	menu.hide()
 	var area := Control.new()
 	add_child(area)

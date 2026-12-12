@@ -150,6 +150,8 @@ func _result_panel_footer() -> String:
 
 # ── 진입/종료 ──────────────────────────────────────────────────
 func open() -> void:
+	if not preload("res://systems/BuildFlavor.gd").venue_available_in_build("jeongseon_casino"):
+		return
 	_phase        = Phase.IDLE
 	_bet_type     = -1
 	_chosen_number = 0

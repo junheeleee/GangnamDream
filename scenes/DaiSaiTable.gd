@@ -102,6 +102,8 @@ func _tr(ko: String, en: String) -> String:
 	return LocaleManager.ui(ko, en)
 
 func open() -> void:
+	if not preload("res://systems/BuildFlavor.gd").venue_available_in_build("jeongseon_casino"):
+		return
 	_phase = Phase.IDLE
 	_bet_type = DAI_SAI.BET_BIG
 	_selected = -1

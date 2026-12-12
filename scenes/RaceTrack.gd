@@ -1077,6 +1077,7 @@ func _finish_race() -> void:
 	_pad_result_idx = 0
 	_completed_races += 1
 	GameState.flags["racetrack_bet_settled"] = true
+	GameState.flags["racetrack_bet_first"] = true
 	_record_tip_outcome()
 	# The first horse on the player's ticket is also defined for multi-horse bets.
 	# Save only what was printed on the card and the rank at the finish.
