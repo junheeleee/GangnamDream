@@ -720,6 +720,8 @@ func _full_story_continue_week(expected_turn: int) -> void:
 	if FULL_STORY_FLOW.is_full_run() and GameState.turn == expected_turn \
 			and not GameState.flags.has("full_story_calendar_save_pending") \
 			and FULL_STORY_FLOW.ready_to_advance() and not _full_story_cash_has_pending():
+		if expected_turn in [91, 139, 187, 227] and not FULL_STORY_FLOW.snapshot().routine_receipts.has(str(expected_turn)):
+			await _career_openings(expected_turn)
 		var day := CAREER_LIFE.scene(expected_turn)
 		if not day.is_empty() and not FULL_STORY_FLOW.snapshot().routine_receipts.has(str(expected_turn)):
 			_planning = true
@@ -742,6 +744,42 @@ func _full_story_continue_week(expected_turn: int) -> void:
 		if _full_story_show_pending_month_cash():
 			return
 		_begin_month()
+
+
+# A dated, opt-in application, outside dialogue and without consuming AP.
+# Declining a vacancy never resigns from the position the player already has.
+func _career_openings(week: int) -> void:
+	var current: Dictionary = GameState.current_job
+	if current.is_empty() or current.has("career_contract_start") or CAREER_LIFE.founder() or current.get("work_title") == "owner":
+		return
+	if GameState.flags.get("career_fair_week", 0) == week: return
+	var tier := int(current.get("tier", 1)) + 1
+	var openings: Array = []
+	for job in job_system.get_available_jobs():
+		if job.tier == tier and job.eligible and not job.locked: openings.append(job)
+	if openings.is_empty(): return
+	_planning = true
+	var stay := CAREER_LIFE.line("stay")
+	var intro: String = CAREER_LIFE.line("next_grade") % [GameState.get_job_display_name(), int(GameState.flags.get("career_months_total", 0)), openings.size()]
+	if await _field_reading(intro, [stay, CAREER_LIFE.line("browse")], "office") == 1:
+		for job: Dictionary in openings:
+			var wage := int(job.base_salary)
+			var difference := int(DataRegistry.get_job(job.id).base_salary) - wage
+			var page := CAREER_LIFE.line("vacancy") % [job.name, LIVING.won(wage), LIVING.won(roundi(GameState.get_payable_job_salary()))]
+			page += "\n" + CAREER_LIFE.line("review") % LIVING.won(difference)
+			var next := stay if job == openings.back() else CAREER_LIFE.line("next_offer")
+			if await _field_reading(page, [next, CAREER_LIFE.line("change_job")], "office") == 1:
+				if GameState.turn != week or current != GameState.current_job: break
+				var hired: Dictionary = job_system.apply_for_job(job.id)
+				var result: String = hired.message
+				if hired.success:
+					result = GameState.get_job_display_name() + "\n" + CAREER_LIFE.line("salary") % LIVING.won(wage)
+					GameState.stats_changed.emit()
+				await _field_reading(result, [], "office")
+				break
+	GameState.flags["career_fair_week"] = week
+	_planning = false
+	SceneTransition.cover_card_exit()
 
 
 func _full_story_advance_week(expected_turn: int) -> bool:

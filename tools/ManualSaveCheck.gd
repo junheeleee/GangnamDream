@@ -2735,6 +2735,21 @@ func _check_full_story_date_prose(event: Dictionary, locale: String) -> void:
 				"date actual KO/EN language consumer changed body/history/economy %s" % language)
 
 
+# These fixtures enter the calendar boundary directly. Complete the same
+# scheduled loads as MainGame._finish_fieldwork before testing disk retries.
+func _complete_scheduled_shifts(week: int) -> void:
+	const B := preload("res://systems/LivingBudget.gd")
+	if not FULL_STORY_FLOW.is_full_run() or GameState.turn != week:
+		return
+	if week == 2 and not GameState.flags.has("extra_dispatch_pair"):
+		GameState.flags["extra_dispatch_pair"] = false
+	var kind := FULL_STORY_FLOW.fieldwork_due(week)
+	if B.shift_record(week).is_empty() and FULL_STORY_FLOW.booked_work(week) > int(not kind.is_empty()):
+		_expect(B.record_shift(week, "base", B.load_size("base", B.passes()), 0), "base shift W%d" % week)
+	if not kind.is_empty():
+		_expect(B.record_shift(week, kind, B.load_size(kind, B.passes()), 0), "scheduled shift W%d" % week)
+
+
 func _check_full_story_production() -> void:
 	# Actual product methods with deterministic choices, not native input,
 	# natural M07 observation, or a 240-week playthrough. Old preview fixtures
@@ -2796,8 +2811,6 @@ func _check_full_story_production() -> void:
 				begin_month_expected_random = randi()
 				seed(542_000 + expected_turn)
 			main_game.call("_begin_month")
-			await _ack_year_one_prompts(main_game)
-
 			if not saved_month_opening.is_empty():
 				var begin_month_actual_random: int = randi()
 				_expect(_json_round_trip_dictionary(_monthly_economy_snapshot()) \
@@ -2812,6 +2825,7 @@ func _check_full_story_production() -> void:
 					"normal W%d begin-month reran its saved economy" % expected_turn)
 				_expect_monthly_economy_inert(
 					main_game, "normal W%d saved opening" % expected_turn)
+			await _ack_year_one_prompts(main_game)
 			var handoffs: int = 0
 			while not GameState.pending_story_queue.is_empty() and handoffs < 12:
 				if not await _spawn_full_story_fixture():
@@ -2828,11 +2842,18 @@ func _check_full_story_production() -> void:
 				"normal W%d did not close the actual roots or exposed AP fallback" % expected_turn)
 			if not FULL_STORY_FLOW.ready_to_advance():
 				break
+			_complete_scheduled_shifts(expected_turn)
 			var before: Dictionary = GameState.serialize().duplicate(true)
 			var payable: float = GameState.get_monthly_payable_income()
 			var required: float = GameState.get_monthly_required_cash()
 			var expected_cash: float = GameState.money \
 				+ (70_000.0 if GameState.current_job.is_empty() else 0.0)
+			var scheduled: Dictionary = preload("res://systems/LivingBudget.gd").shift_record(expected_turn)
+			if scheduled.get("kind") == "dock": expected_cash += 30_000.0
+			if scheduled.get("kind") == "relief": expected_cash += 70_000.0
+			if expected_turn == 8 and scheduled.is_empty(): expected_cash = GameState.money
+			if expected_turn >= 2:
+				expected_cash -= minf(maxf(0, expected_cash), 50_000.0)
 			if expected_turn % 4 == 0:
 				expected_cash += payable - required
 				if expected_turn == 4:
@@ -2936,7 +2957,7 @@ func _check_full_story_production() -> void:
 		_expect(reads.has("story_flashforward") and reads.has("chapter_card_33") \
 				and reads.has("arc_temptation_01") and reads.has("arc_temptation_clean") \
 				and reads.has("v2_hanbit_interview") and reads.has("v2_hanbit_offer_message") \
-				and not reads.has("arc_rescue_job") and reads.has("arc_first_job_week") \
+				and reads.has("arc_rescue_job") and reads.has("arc_first_job_week_convenience") \
 				and reads.has("arc_paycheck_reality") \
 				and str(GameState.current_job.get("id", "")) == "job_03" \
 				and bool(GameState.flags.get("has_received_paycheck", false)),
@@ -3025,6 +3046,7 @@ func _check_full_story_cash_summary() -> void:
 			"cash fixture could not close actual W%d readers" % at_turn)
 		if not FULL_STORY_FLOW.ready_to_advance():
 			break
+		_complete_scheduled_shifts(at_turn)
 		if at_turn == 2:
 			GameState.add_money(-12_345) # Known non-routine cash must stay residual.
 		if at_turn == 4:
@@ -3057,6 +3079,7 @@ func _check_full_story_cash_summary() -> void:
 	if GameState.turn == 13 and FULL_STORY_FLOW.valid_session():
 		var reads_before := (FULL_STORY_FLOW.snapshot()["read_receipts"] as Dictionary).duplicate(true)
 		for quiet_turn in range(13, 17):
+			_complete_scheduled_shifts(quiet_turn)
 			_expect(bool(main_game.call("_full_story_advance_week", quiet_turn)),
 				"prepared quiet month could not advance W%d" % quiet_turn)
 		var quiet_pending: Dictionary = main_game.call("_full_story_pending_month_cash")
@@ -3132,17 +3155,31 @@ func _check_full_story_cash_summary() -> void:
 
 
 func _ack_year_one_prompts(main_game: Control) -> void:
-	var prelude := main_game.get_node_or_null("YearOneReading")
-	if is_instance_valid(prelude):
-		# The close card arms after the memory hold and the previous input release.
-		for frame in range(480):
-			if not is_instance_valid(prelude) or prelude.is_queued_for_deletion():
-				break
-			if prelude.advance.is_visible_in_tree() and not prelude.advance.disabled:
+	# A confirmation can open the next reading or the actual job exercise
+	# synchronously. Drive through the visible choices and scored answers.
+	var hunt: Control = main_game.get("job_hunt_game")
+	for frame in range(1200):
+		var prelude := main_game.get_node_or_null("YearOneReading")
+		if is_instance_valid(prelude) and not prelude.is_queued_for_deletion():
+			if not prelude.choice_buttons.is_empty() and not prelude.choice_buttons[0].disabled:
+				prelude.choice_buttons[0].pressed.emit()
+			elif prelude.advance.is_visible_in_tree() and not prelude.advance.disabled:
 				prelude.advance.pressed.emit()
-			await get_tree().process_frame
-		_expect(not is_instance_valid(prelude) or prelude.is_queued_for_deletion(),
-			"year reading did not accept the visible Continue button")
+		elif is_instance_valid(hunt) and hunt.is_visible_in_tree():
+			if not hunt.is_processing():
+				var confirm: Button = hunt._content_vb.get_child(-1)
+				confirm.pressed.emit()
+			elif not hunt._waiting:
+				var answers: Array = hunt._choices_for_question(hunt._q_idx)
+				var best := 0
+				for index in answers.size():
+					if answers[index].score > answers[best].score: best = index
+				hunt._on_choose(best)
+		else:
+			break
+		await get_tree().process_frame
+	_expect(not main_game.has_node("YearOneReading") and not (is_instance_valid(hunt) and hunt.is_visible_in_tree()),
+		"reading or recruitment did not finish at W%d" % GameState.turn)
 	var invitation := main_game.get_node_or_null("YearOneInvitation")
 	if is_instance_valid(invitation):
 		var skip: Button = invitation.buttons.get("skip_all", invitation.buttons.get("close"))
@@ -3363,6 +3400,39 @@ func _production_cold_checkpoint(main_game: Control, label: String, meta_total_a
 	SaveManager.clear_loaded_resume_context()
 
 
+# Current story choices promise a month-end visit. The former entry checkpoint
+# remains a separate persistence regression for pending receipts and real tables.
+func _check_month_visit(main_game: Control, venue: String, week: int) -> void:
+	var original: Dictionary = GameState.serialize().duplicate(true)
+	var disk := FileAccess.get_file_as_bytes(SaveManager.slot_path(SaveManager.AUTOSAVE_SLOT))
+	SaveManager.set_meta("_qa_fail_next_primary_replacement", true)
+	main_game.call("_full_story_continue_activity", week, "entry")
+	var pending: Dictionary = GameState.flags.get("full_story_activity_save_pending", {})
+	_expect(pending.get("phase") == "closed" and pending.get("activity_id") == venue \
+			and bool(main_game.call("_full_story_pending_activity_save_is_valid")) \
+			and FileAccess.get_file_as_bytes(SaveManager.slot_path(SaveManager.AUTOSAVE_SLOT)) == disk \
+			and not bool(main_game.call("_full_story_advance_week", week)), "visit retry checkpoint " + venue)
+	main_game.call("_full_story_continue_activity", week, "closed")
+	_expect(SaveManager.load_game(SaveManager.AUTOSAVE_SLOT), "visit load " + venue)
+	var receipt := _activity_session_receipt(week)
+	_expect(GameState.turn == week and GameState.money == original.money \
+			and GameState.action_points == original.action_points and FULL_STORY_FLOW.pending_activity_id().is_empty() \
+			and not GameState.flags.has("full_story_activity_save_pending") and not bool(main_game.get("_minigame_overlay_active")) \
+			and receipt.get("activity_id") == venue and receipt.get("status") == "cancelled" \
+			and receipt.get("rounds") == 0 and receipt.get("net") == 0 \
+			and GameState.flags.get("month_end_venues", {}).get(venue, false) and FULL_STORY_FLOW.ready_to_advance(),
+			"visit must defer play and preserve the calendar, AP and wallet " + venue)
+	GameState.call("_restore_serialized_snapshot_exact", original)
+	_expect(SaveManager.autosave(), "restore pre-visit fixture " + venue)
+
+
+func _exercise_saved_activity(main_game: Control, week: int) -> void:
+	if main_game.get("_minigame_overlay_active"): return
+	_expect(FULL_STORY_FLOW.begin_activity(FULL_STORY_FLOW.pending_activity_id()), "reserve legacy receipt")
+	if main_game.call("_full_story_save_activity", week, "entry"):
+		main_game.call("_full_story_after_activity_saved", "entry")
+
+
 func _check_production_activity(checkpoint: Dictionary) -> void:
 	# W29's genuine W1-W28 prefix is preserved. The extra activity root is an
 	# explicitly prepared method fixture, not proof of natural mentor eligibility.
@@ -3403,11 +3473,12 @@ func _check_production_activity(checkpoint: Dictionary) -> void:
 		var stored_ap: int = GameState.action_points
 		var money_before: float = GameState.money
 		_expect(SaveManager.autosave(), "activity pre-entry checkpoint failed")
+		_check_month_visit(main_game, "racetrack", at_turn)
 		var prior_disk: PackedByteArray = FileAccess.get_file_as_bytes(
 			SaveManager.slot_path(SaveManager.AUTOSAVE_SLOT))
 		if mode == "cancel":
 			SaveManager.set_meta("_qa_fail_next_primary_replacement", true)
-			main_game.call("_full_story_continue_activity", at_turn, "entry")
+			_exercise_saved_activity(main_game, at_turn)
 			_expect(bool(main_game.call("_full_story_pending_activity_save_is_valid")) \
 					and not bool(main_game.get("_minigame_overlay_active")) \
 					and GameState.money == money_before and GameState.action_points == stored_ap \
@@ -3422,7 +3493,7 @@ func _check_production_activity(checkpoint: Dictionary) -> void:
 					and FULL_STORY_FLOW.pending_activity_id() == "racetrack",
 				"failed entry cold restore did not use the successful pre-entry checkpoint")
 			GameState.call("_restore_serialized_snapshot_exact", failed)
-		main_game.call("_full_story_continue_activity", at_turn, "entry")
+		_exercise_saved_activity(main_game, at_turn)
 		_expect(bool(main_game.get("_minigame_overlay_active")) \
 				and not GameState.flags.has("full_story_activity_save_pending") \
 				and GameState.money == money_before and GameState.action_points == stored_ap,
@@ -3450,7 +3521,7 @@ func _check_production_activity(checkpoint: Dictionary) -> void:
 			# The real model selects the winner; horse zero and stake stay fixed.
 			var race_rng: RandomNumberGenerator = (main_game.get("racetrack") as Control).get("_rng")
 			race_rng.seed = 3 if mode == "round-win" else 1
-		main_game.call("_full_story_continue_activity", at_turn, "entry")
+		_exercise_saved_activity(main_game, at_turn)
 		var race: Control = main_game.get("racetrack") as Control
 		_expect(is_instance_valid(race) and race.visible and GameState.turn == at_turn,
 			"pending cold activity could not reopen its actual Racetrack overlay")
@@ -3602,11 +3673,12 @@ func _check_activity_session_case(checkpoint: Dictionary, fixture: Dictionary,
 	var money_before: float = GameState.money
 	var portfolio_before: Dictionary = GameState.portfolio.duplicate(true)
 	_expect(SaveManager.autosave(), "activity pre-entry disk failed: " + label)
+	_check_month_visit(main_game, activity_id, at_turn)
 	var prior_disk: PackedByteArray = FileAccess.get_file_as_bytes(
 		SaveManager.slot_path(SaveManager.AUTOSAVE_SLOT))
 	if not played:
 		SaveManager.set_meta("_qa_fail_next_primary_replacement", true)
-		main_game.call("_full_story_continue_activity", at_turn, "entry")
+		_exercise_saved_activity(main_game, at_turn)
 		_expect(bool(main_game.call("_full_story_pending_activity_save_is_valid")) \
 			and not bool(main_game.get("_minigame_overlay_active")) \
 			and GameState.money == money_before and GameState.portfolio == portfolio_before \
@@ -3623,7 +3695,7 @@ func _check_activity_session_case(checkpoint: Dictionary, fixture: Dictionary,
 			and FULL_STORY_FLOW.pending_activity_id() == activity_id,
 			"activity entry failure lost last successful cold checkpoint: " + label)
 		GameState.call("_restore_serialized_snapshot_exact", failed)
-	main_game.call("_full_story_continue_activity", at_turn, "entry")
+	_exercise_saved_activity(main_game, at_turn)
 	var pending_receipt: Dictionary = _activity_session_receipt(at_turn)
 	valid = bool(main_game.get("_minigame_overlay_active")) \
 		and not GameState.flags.has("full_story_activity_save_pending") \
@@ -3660,7 +3732,7 @@ func _check_activity_session_case(checkpoint: Dictionary, fixture: Dictionary,
 		and not bool(main_game.get("_minigame_overlay_active")) \
 		and not bool(main_game.call("_full_story_advance_week", at_turn)),
 		"activity pending cold Main bypassed its owner: " + label)
-	main_game.call("_full_story_continue_activity", at_turn, "entry")
+	_exercise_saved_activity(main_game, at_turn)
 	var overlay: Control = main_game.get(str(fixture["node"])) as Control
 	valid = is_instance_valid(overlay) and overlay.visible \
 		and bool(main_game.get("_minigame_overlay_active"))
@@ -3669,7 +3741,7 @@ func _check_activity_session_case(checkpoint: Dictionary, fixture: Dictionary,
 		await _free_monthly_economy_main(main_game)
 		return false
 	var opened: Dictionary = GameState.serialize().duplicate(true)
-	main_game.call("_full_story_continue_activity", at_turn, "entry")
+	_exercise_saved_activity(main_game, at_turn)
 	_expect(GameState.serialize() == opened,
 		"activity duplicate entry changed the opened session: " + label)
 	money_before = GameState.money

@@ -346,6 +346,19 @@ def year_one_receipt_owned_ids(main_source: str) -> set[str]:
         for symbol, literal in re.findall(r'choices\[(?:(\w+)|"(arc_y1_[a-z0-9_]+)")\] =', film):
             if literal or symbol in constants:
                 owned.add(literal or constants[symbol])
+    # W17–28 is scheduled outside the invitation menu. Only count it if the
+    # three answers are persisted and actually read on the next shop visit.
+    crossing = constants.get("DAEUN")
+    state = (ROOT / "autoloads/GameState.gd").read_text(encoding="utf-8")
+    story = (ROOT / "scenes/StoryMode.gd").read_text(encoding="utf-8")
+    if (crossing and "return YEAR_ONE_FILM.DAEUN\n" in main_source
+            and f'if id == "{crossing}":\n\t\tevent_entry["counter_clock"] = true' in state
+            and 'event_log.append(event_entry)' in state
+            and 'YEAR_ONE_CONTINUITY.with_store_greeting(event_id, desc_raw)' in story
+            and '== DAEUN and entry.get("counter_clock", false)' in film
+            and 'last = int(entry.get("choice_index", -1))' in film
+            and 'line("counter_clock_%d" % last)' in film):
+        owned.add(crossing)
     if "YEAR_ONE_FILM.closing_call()" in main_source and "story_queue.append(YEAR_ONE_FILM.CALL)" in main_source:
         owned.add(constants["CALL"])
     if "FULL_STORY_FLOW.year_one_first_line_callback()" in main_source and "return first_line" in main_source:

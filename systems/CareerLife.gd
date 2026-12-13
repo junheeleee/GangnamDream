@@ -6,9 +6,27 @@ const BOOK := "career_decisions"
 const SHOP_PRICE := 12000000
 const WEDDING := "arc_daeun_wedding_prep"
 const BUDGET := preload("res://systems/LivingBudget.gd")
-const DATES := [54, 68, 83, 98, 113, 126, 142, 157, 174, 191, 204, 222, 234]
+const DATES := [60, 118, 164, 211, 54, 68, 83, 98, 113, 126, 142, 157, 174, 191, 204, 222, 234]
 const BG := {"store": "convenience_night", "office": "office", "field": "warehouse_inventory_night",
 	"rider": "convenience_night_steps", "found": "office_night", "money": "current_housing"}
+
+
+const START_PERCENT := [100, 100, 85, 75, 65]
+
+
+static func starting_salary(job: Dictionary) -> int:
+	return roundi(float(job.get("base_salary", 0)) * START_PERCENT[int(job.get("tier", 1))] / 100.0)
+
+
+static func start_contract(job: Dictionary) -> int:
+	var wage := starting_salary(job)
+	var balance := int(job.get("base_salary", 0)) - wage
+	if balance > 0:
+		job["review_balance"] = balance
+		job["review_months"] = 0
+		GameState.add_log(line("review") % BUDGET.won(balance), "job")
+	job["effective_salary"] = wage
+	return wage
 
 
 static func line(key: String) -> String:
@@ -82,8 +100,46 @@ static func founder() -> bool:
 	return GameState.flags.get("startup_founded", false) or GameState.current_job.get("work_title", "") in ["options", "builder", "partner"]
 
 
+const PROJECT_WEEKS := [60, 118, 164, 211]
+const RETURNS := ["arc_year2_scene", "arc_year3_scene", "arc_year4_scene", "arc_year5_scene"]
+
+
+static func project(week: int, track: String) -> String:
+	if founder(): return "support" if not GameState.flags.get("startup_exit", false) and week == 164 and answer("invoice") == 1 and answer("hiring") >= 0 else ""
+	if track in ["store", "office", "rider", "field"]: return track + "_case" + str(PROJECT_WEEKS.find(week))
+	if not GameState.current_job.is_empty(): return "case" + str(PROJECT_WEEKS.find(week))
+	return ""
+
+
+static func context(key: String, track: String) -> String:
+	var subject: String = GameState.current_job.get("id", "")
+	if key.begins_with("case") and WORDS.data.has(subject):
+		return line(subject) + "\n"
+	if key == "support": return line("team" + str(answer("hiring"))) + "\n"
+	if GameState.turn in PROJECT_WEEKS:
+		var previous := PROJECT_WEEKS.find(GameState.turn) - 1
+		if previous >= 0:
+			var old := project(PROJECT_WEEKS[previous], track)
+			var entry: Dictionary = book().get(old, {})
+			if entry.get("job") == subject and entry.has("pick"):
+				return "「" + line(old + ("_a" if int(entry.pick) == 0 else "_b")) + "」\n"
+	return ""
+
+
+static func year_memory(event_id: String, text: String) -> String:
+	var i := RETURNS.find(event_id)
+	if i < 0 or not GameState._full_story_run(): return text
+	for id in book():
+		var row: Dictionary = book()[id]
+		if int(row.week) != PROJECT_WEEKS[i] or int(row.week) > GameState.turn: continue
+		var key := str(id) + "_echo" + str(int(row.pick))
+		if WORDS.data.has(key): return text + "\n" + line(key)
+	return text
+
+
 static func _due(week: int, track: String) -> String:
 	var f := GameState.flags
+	if week in PROJECT_WEEKS: return project(week, track)
 	match week:
 		54:
 			if track in ["office", "store"]:
@@ -141,14 +197,20 @@ static func scene(week: int) -> Dictionary:
 	var track := field()
 	var key := _due(week, track)
 	if key.is_empty() or book().has(key): return {}
-	var where := "found" if founder() else track
+	var where := "found" if founder() else ("office" if track.is_empty() else track)
 	if key in ["table", "ledger", "reserve"]: where = "money"
-	var prompt := line(key)
+	var prompt := context(key, track) + line(key)
+	if key == "shop_books" and _breakfast(): prompt += "\n" + line("breakfast")
+	if key == "office_offer" and answer("office_case2") == 1: prompt += "\n" + line("route_credit")
 	if key == "buy_shop": prompt += "\n" + line("payback")
 	if key == "invoice":
-		prompt += "\n" + line("wage" if track.is_empty() else "dividend")
+		prompt += "\n" + line("wage" if GameState.current_job.get("work_title") == "options" else "dividend")
 	if key == "renew":
-		prompt += "\n" + line("renew_wage" if track.is_empty() else "renew_pay") % line("invoice_" + ("a" if answer("invoice") == 0 else "b"))
+		prompt += "\n" + line("renew_wage" if _on_product_payroll() else "renew_pay") % line("invoice_" + ("a" if answer("invoice") == 0 else "b"))
+	if key == "renew" and answer("support") >= 0:
+		prompt += "\n" + line("quote" + str(answer("support")) + ("_salary" if _on_product_payroll() else "_share"))
+	if key == "support" and answer("refund") >= 0:
+		prompt = line("referral" + str(answer("refund"))) + "\n" + prompt
 	var echo := ""
 	match key:
 		"store_letter", "office_letter":
@@ -173,15 +235,24 @@ static func scene(week: int) -> Dictionary:
 			if answer(lead) >= 0: echo = line("lead" + str(answer(lead)))
 		"ledger", "reserve", "buy_shop", "table":
 			echo = line("liquid") % BUDGET.won(roundi(GameState.money))
+	if week in PROJECT_WEEKS and key != "support": prompt += "\n" + line("work_terms")
 	if not echo.is_empty(): prompt = echo + "\n\n" + prompt
 	return {"id": key, "text": prompt, "bg": BG[where], "choices": [line(key+"_a"), line(key+"_b")]}
+
+
+static func _breakfast() -> bool:
+	return field() == "store" and answer("buy_shop") == 0 and answer("store_case1") >= 0 and answer("store_case2") >= 0
+
+
+static func _on_product_payroll() -> bool:
+	return GameState.current_job.get("work_title") == "builder"
 
 
 static func commit(week: int, id: String, pick: int) -> String:
 	if pick not in [0, 1] or id.is_empty() or scene(week).get("id") != id:
 		return ""
 	var records := book()
-	records[id] = {"week": week, "pick": pick}
+	records[id] = {"week": week, "pick": pick, "job": GameState.current_job.get("id", "")}
 	GameState.flags[BOOK] = records
 	var a := pick == 0
 	var gain := 0
@@ -195,6 +266,11 @@ static func commit(week: int, id: String, pick: int) -> String:
 				GameState.add_settled_cash(-SHOP_PRICE)
 				GameState.current_job["max_promotions"] = 0
 				set_role("owner", 600000)
+		"shop_books":
+			if a and _breakfast():
+				set_role("owner", 550000)
+				GameState.modify_stat("mental", -5)
+			elif not a: GameState.modify_stat("mental", 3)
 		"office_transfer":
 			if not a: set_role("planner", 120000)
 		"rider_dispatch":
@@ -206,27 +282,46 @@ static func commit(week: int, id: String, pick: int) -> String:
 				gain = 240000 if a else 120000
 		"renew":
 			var fee := 900000 if answer("invoice") == pick else 450000
-			if GameState.current_job.get("work_title") == "builder":
+			if not a and answer("invoice") == 1 and answer("support") >= 0:
+				var support_cost := 350000 if answer("support") == 0 else 100000
+				records[id]["client_fee"] = 950000
+				records[id]["support_cost"] = support_cost
+				fee += 950000 - support_cost
+				if answer("support") == 1: GameState.modify_stat("mental", -5)
+			if _on_product_payroll():
 				set_role("partner", fee)
 			else: gain = fee
+		"support":
+			pass # Quote only. Second client pays on renewal, never before.
 		"refund":
 			if not a: gain = 100000
 		"office_offer", "store_offer", "rider_offer":
 			if a: set_role("mentor_" + field(), 150000)
+			elif id == "office_offer" and answer("office_case2") == 1: gain = 900000
 		"field_offer":
 			if not a: appoint("job_02", "courier", 1780000)
 		"ledger", "table", "reserve":
 			if a: GameState.modify_stat("mental", 3)
 			else: GameState.modify_stat("investment_skill", 1)
 		_:
+			if week in PROJECT_WEEKS:
+				if a:
+					gain = 180000
+					GameState.modify_stat("mental", -3)
+				else:
+					GameState.modify_stat("mental", 3)
+					GameState.modify_stat("intelligence", 2)
 			if not GameState.current_job.is_empty():
 				GameState.work_performance = clampi(GameState.work_performance + (4 if a else 1), 0, 100)
-			if not a: GameState.modify_stat("mental", 2)
+			if not a and week not in PROJECT_WEEKS: GameState.modify_stat("mental", 2)
 	if gain > 0: GameState.add_settled_cash(gain)
 	records[id]["gain"] = gain
 	var selected := id + ("_a" if a else "_b")
 	var result := "result_" + selected
 	var outcome := line(result) if WORDS.data.has(result) else line(selected)
+	if id == "shop_books" and a and _breakfast(): outcome = line("breakfast_result")
+	if id == "renew" and records[id].has("client_fee"):
+		outcome += "\n" + line("second") % BUDGET.won(int(records[id].support_cost))
 	if gain > 0: outcome += "  +" + BUDGET.won(gain)
 	if not GameState.current_job.is_empty():
 		outcome += "\n" + GameState.get_job_display_name() + "  ·  " + line("salary") % BUDGET.won(roundi(GameState.monthly_income))

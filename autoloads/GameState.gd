@@ -2683,8 +2683,7 @@ func apply_choice(event, authored_choice) -> bool:
 			current_job    = gj.duplicate(true)
 			job_tenure     = 0
 			work_performance = 50
-			var new_salary := float(gj.get("base_salary", 0.0))
-			current_job["effective_salary"] = new_salary
+			var new_salary: float = preload("res://systems/CareerLife.gd").start_contract(current_job)
 			var display_names: Variant = choice.get("grant_job_display", {})
 			if display_names is Dictionary:
 				for language_key in ["ko", "en"]:

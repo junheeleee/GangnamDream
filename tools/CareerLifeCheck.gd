@@ -33,12 +33,15 @@ func _ready() -> void:
 		_wedding()
 		_shop()
 		_startup()
+		_work_history()
+		_work_years()
+		_second_shop()
 		_ending()
 	await _holdem()
 	for failure in failures:
 		push_error(failure)
 	if failures.is_empty():
-		print("CAREER_LIFE_OK languages=5 wedding store startup save shortage holdem")
+		print("CAREER_LIFE_OK languages=5 wedding store startup save shortage holdem annual=15x4 second_shop=8 tiers=3")
 	get_tree().quit(0 if failures.is_empty() else 1)
 
 
@@ -97,6 +100,96 @@ func _startup() -> void:
 		LIFE.commit(week, day.id, 0 if week < 174 else 1)
 	check(GameState.get_payable_job_salary() == 1350000, "pivot renewal salary")
 	check(GameState.leave_current_job(false) and GameState.monthly_income == 0, "residual pay")
+
+
+func _work_history() -> void:
+	begin(1, 10000000)
+	var jobs := preload("res://systems/JobSystem.gd").new()
+	GameState.intelligence = 85
+	GameState.appearance = 60
+	check(jobs.apply_for_job("job_01").success, "first job")
+	for tier in [2, 3, 4]:
+		var id := ["", "", "job_06", "job_12", "job_15"][tier] as String
+		var months: int = jobs.EXPERIENCE[tier]
+		var before: Dictionary = GameState.current_job.duplicate(true)
+		var old_pay: float = GameState.monthly_income
+		GameState.flags["career_months_total"] = months
+		GameState.flags["paid_job_tier"] = tier - 2
+		check(not jobs.apply_for_job(id).success, "skipped tier " + id)
+		GameState.flags["paid_job_tier"] = tier - 1
+		GameState.flags["career_months_total"] = months - 1
+		check(not jobs.apply_for_job(id).success and GameState.current_job == before and GameState.monthly_income == old_pay, "premature application " + id)
+		GameState.flags["career_months_total"] = months
+		var job: Dictionary = DataRegistry.get_job(id)
+		var quoted: Dictionary = jobs.get_available_jobs().filter(func(j): return j.id == id)[0]
+		check(quoted.eligible and not quoted.locked and jobs.apply_for_job(id).success, "eligible experience " + id)
+		check(GameState.get_payable_job_salary() == quoted.base_salary and quoted.base_salary < job.base_salary, "starting pay " + id)
+		GameState.current_job["max_promotions"] = 0
+		for month in range(6):
+			GameState.work_performance = 0 if month == 5 else 100
+			jobs.process_monthly_job()
+			check(GameState.monthly_income == quoted.base_salary, "review awarded early " + id)
+		var state: Dictionary = GameState.serialize().duplicate(true)
+		GameState.load_from_dict(state)
+		GameState.work_performance = 100
+		jobs.process_monthly_job()
+		jobs.process_monthly_job()
+		check(GameState.monthly_income == job.base_salary and not GameState.current_job.has("review_balance"), "review not paid exactly once " + id)
+	jobs.free()
+
+
+func _work_years() -> void:
+	for j in range(1, 16):
+		begin(60, 30000000)
+		var job := "job_%02d" % j
+		LIFE.appoint(job, "", 1500000)
+		if j == 3: GameState.flags["hanbit_fieldwork"] = {"started": 60}
+		for i in LIFE.PROJECT_WEEKS.size():
+			var week: int = LIFE.PROJECT_WEEKS[i]
+			GameState.turn = week
+			var beat := LIFE.scene(week)
+			check(not beat.is_empty(), "missing work year " + job)
+			if beat.is_empty(): break
+			var pick := i % 2
+			var state: Dictionary = GameState.serialize().duplicate(true)
+			var before: float = GameState.money
+			var reply := LIFE.commit(week, beat.id, pick)
+			check(not reply.is_empty() and GameState.money == before + (180000 if pick == 0 else 0), "wrong work pay " + job)
+			check(LIFE.commit(week, beat.id, pick).is_empty(), "duplicate shift " + job)
+			var memory := LIFE.year_memory(LIFE.RETURNS[i], "...")
+			check(memory != "...", "missing return " + job)
+			GameState.load_from_dict(state)
+			LIFE.commit(week, beat.id, 1 - pick)
+			check(LIFE.year_memory(LIFE.RETURNS[i], "...") != memory, "same return " + job)
+
+
+func _second_shop() -> void:
+	for split in [true, false]:
+		for support in [0, 1]:
+			for renew in [0, 1]:
+				begin(113, 10000000)
+				if split:
+					GameState.flags["startup_founded"] = true
+					LIFE.appoint("job_03", "", 2200000)
+				else:
+					LIFE.appoint("job_11", "options", 0)
+				GameState.flags["startup_growing"] = true
+				for week in [113, 126, 142, 157, 164]:
+					GameState.turn = week
+					var day := LIFE.scene(week)
+					check(not day.is_empty(), "second shop " + str(week))
+					if day.is_empty(): return
+					LIFE.commit(week, day.id, support if week == 164 else 1)
+				GameState.turn = 174
+				var restored: Dictionary = GameState.serialize().duplicate(true)
+				GameState.load_from_dict(restored)
+				var cash: float = GameState.money
+				var pay: float = GameState.monthly_income
+				var fee := 450000 if renew == 0 else 900000 + (600000 if support == 0 else 850000)
+				check(not LIFE.commit(174, "renew", renew).is_empty(), "renewal missing")
+				check(LIFE.commit(174, "renew", renew).is_empty(), "duplicated renewal")
+				check(GameState.money == cash + (fee if split else 0) and GameState.monthly_income == pay + (0 if split else fee), "support ledger")
+				check(LIFE.book().renew.has("support_cost") == (renew == 1), "pivot still charged support")
 
 
 func _ending() -> void:

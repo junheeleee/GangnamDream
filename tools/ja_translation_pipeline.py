@@ -2243,7 +2243,7 @@ def validate_ui_parameterized_contract(
         assignment = "receipt.net_worth_text = LocaleManager.format_whole_won(closing_worth)"
         balance = 'LocaleManager.format_whole_won(roundi(snap.closing_money))'
         normalized = _normalize_gd_expression(receipt_source)
-        amounts = [balance, assignment]
+        amounts = [balance, assignment, "LocaleManager.format_whole_won(roundi(GameState.money))"]
         if 'line("spend_arrears")' in receipt_source:
             amounts.extend(["LocaleManager.format_whole_won(0)", "LocaleManager.format_whole_won(-roundi(snap.closing_money))"])
         if money_migrated_counts.get(receipt_owner, 0) != len(amounts) or any(
@@ -2256,7 +2256,9 @@ def validate_ui_parameterized_contract(
         ("scenes/ui/JanuaryReceipt.gd", "_ready", ("int(salary_milestone.won)", "reserve_rent")),
         ("scenes/ui/FreeActivities.gd", "_cash_balance", ("roundi(GameState.money)", "int(goal.amount)")),
         ("systems/RentReserve.gd", "result", ("amount", "absi(gap)")),
-        ("scenes/TradingFloor.gd", "_refresh", ("pnl,true",)),
+        ("scenes/ui/Passbook.gd", "_ready", ("view.income,true",)),
+        ("systems/LivingBudget.gd", "won", ("value",)),
+        ("systems/InvestmentSystem.gd", "position_text", ("int(row.cost)", "int(row.value)", "int(row.gain),true")),
         ("scenes/ui/MonthlyCloseChart.gd", "_price", ("roundi(value)",)),
         ("systems/TradingSession.gd", "regular_opening", ("roundi(largest)-cost,true",)),
         ("systems/TradingSession.gd", "sale_heading", ("roundi(proceeds)",)),
@@ -2270,12 +2272,15 @@ def validate_ui_parameterized_contract(
             body.count(f"LocaleManager.format_whole_won({amount})") != 1 for amount in amounts
         ):
             errors.append(f"source: settled money formatter arguments differ: {owner!r}")
-    holdings_owner = ("scenes/MainGame.gd", "_month_holdings_rows")
-    holdings_source = _gd_function_source((ROOT / holdings_owner[0]).read_text(encoding="utf-8"), holdings_owner[1])
-    if holdings_source:
-        money_owners.add(holdings_owner)
-        if money_migrated_counts.get(holdings_owner, 0) != 1 or "LocaleManager.format_whole_won(roundi(holding.value))" not in holdings_source:
-            errors.append("source: month portfolio must display whole-won market value")
+    # The same position presenter now owns exact cost, value and P&L in all three views.
+    for path, function, call in (
+        ("scenes/MainGame.gd", "_month_holdings_rows", 'preload("res://systems/InvestmentSystem.gd").position_text(holding)'),
+        ("scenes/TradingFloor.gd", "_refresh", "MARKET.position_text(MARKET.position_summary(owned,price))"),
+        ("scenes/TradingFloor.gd", "_refresh_ticket", "MARKET.position_text(MARKET.position_summary(GameState.portfolio[_selected],price))"),
+    ):
+        body = _gd_function_source((ROOT / path).read_text(encoding="utf-8"), function)
+        if _normalize_gd_expression(body).count(_normalize_gd_expression(call)) != 1:
+            errors.append(f"source: whole-won portfolio position presenter missing: {function}")
     order_source = "systems/YearTwoChoices.gd"
     for function, amounts in {
         "choice_text": ("proceeds", "BUDGET"),

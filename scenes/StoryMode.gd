@@ -6200,6 +6200,7 @@ func _resolved_story_description(event: Dictionary) -> String:
 			desc_raw = YEAR_TWO.opening(event_id, desc_raw)
 		elif GameState.get_run_year_index() == 3:
 			desc_raw = YEAR_THREE.opening(event_id, desc_raw)
+		desc_raw = preload("res://systems/CareerLife.gd").year_memory(event_id, desc_raw)
 		if event_id in HABITS.RACE_EVENTS:
 			var history := HABITS.race_history(GameState.flags, GameState.turn, GameState.event_log)
 			if history.last == "bet" and history.has("net"):

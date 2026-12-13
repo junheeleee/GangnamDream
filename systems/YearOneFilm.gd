@@ -48,10 +48,10 @@ const LABELS := {
 # At the next month-end the notebook returns to exactly what this player did.
 static func month_afterword(closed: int) -> Dictionary:
 	for entry: Dictionary in GameState.event_log:
-		var elapsed := closed - int(entry.get("turn", 0))
+		var elapsed: int = closed - int(entry.get("turn", 0))
 		if elapsed < 4 or elapsed > 7:
 			continue
-		var key := "echo_%s_%d" % [entry.get("event_id", ""), int(entry.get("choice_index", -1))]
+		var key: String = "echo_%s_%d" % [entry.get("event_id", ""), int(entry.get("choice_index", -1))]
 		if LINES.data.has(key):
 			return {"event": entry.event_id, "body": GameState.format_event_text(line(key))}
 	return {}
