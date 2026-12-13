@@ -307,6 +307,13 @@
     "zh-CN": "最后一户光听脚步声就认出我，开了楼下门。",
     "zh-TW": "最後一戶光聽腳步聲就認出我，開了樓下門。"
   },
+  "work": {
+    "ko": "내가 일하던 곳",
+    "en": "Where I worked",
+    "ja": "働いていた場所",
+    "zh-CN": "我工作过的地方",
+    "zh-TW": "我工作過的地方"
+  },
   "job_01_signature": {
     "ko": "공장 야간조가 네 명에서 다섯이 됐다. 도시락은 네 개다. 계산대 전화가 울린다.",
     "en": "Five on the factory night shift now. Four lunch boxes. The phone rings.",

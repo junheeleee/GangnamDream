@@ -22615,9 +22615,10 @@ func _show_ending(ending_id: String) -> void:
 		_ending_work = GameState.CAREER_AFTERWORD.read()
 	_ending_finale_beats = _ending_description_beats(
 			_fmt(_ending_description_with_year_five(_ending_data)))
-	# Keep the original last image and line, including romance and hospital codas.
-	for beat in _ending_work.get("beats", []):
-		_ending_finale_beats.insert(_ending_finale_beats.size() - 1, beat)
+	# Play the notebook first so that the relationship finale, its CG and
+	# the final hospital line stay together. The six page controls are unchanged.
+	if not _ending_work.is_empty():
+		_ending_finale_beats = _ending_work.beats + _ending_finale_beats
 	if not _ending_cg_path.is_empty() and ImageRegistry.has_texture(_ending_cg_path):
 		MetaProgression.record_cg_unlocked(ending_cg_id)
 	_ending_new_achievements = Array(MetaProgression.get_new_unlocks().get("achievements", [])).duplicate()
@@ -22703,7 +22704,13 @@ func _ending_add_navigation(
 	var row := HBoxContainer.new()
 	row.custom_minimum_size = Vector2(0, 48)
 	row.add_theme_constant_override("separation", 10)
-	parent.add_child(row)
+	# Leave room for the focused button's scale tween inside the clipped panel.
+	var inset := MarginContainer.new()
+	inset.add_theme_constant_override("margin_left", 6)
+	inset.add_theme_constant_override("margin_right", 6)
+	inset.add_theme_constant_override("margin_bottom", 2)
+	parent.add_child(inset)
+	inset.add_child(row)
 	if allow_back:
 		var back_btn := _button(
 			"[%s] %s" % [ControllerHints.trigger_l(), _tr("이전", "Back")], "#11131a")
@@ -22816,8 +22823,13 @@ func _ending_add_finale_stage(parent: VBoxContainer) -> void:
 	canvas.clip_contents = true
 	canvas.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	frame.add_child(canvas)
-	if not _ending_cg_path.is_empty() and ImageRegistry.has_texture(_ending_cg_path):
-		_ending_add_finale_cg(canvas)
+	var art := _ending_cg_path
+	var title := _fmt(str(_ending_data.get("title", _tr("엔딩", "Ending"))))
+	if _ending_finale_beat_index < _ending_work.get("beats", []).size():
+		art = ImageRegistry.get_background(_ending_work.images[_ending_finale_beat_index])
+		title = _ending_work.titles[_ending_finale_beat_index]
+	if not art.is_empty() and ImageRegistry.has_texture(art):
+		_ending_add_finale_cg(canvas, art)
 	else:
 		var missing_backdrop := ColorRect.new()
 		missing_backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -22846,7 +22858,7 @@ func _ending_add_finale_stage(parent: VBoxContainer) -> void:
 	text_box.add_theme_constant_override("separation", 7)
 	caption.add_child(text_box)
 	var title_label := _label(
-			_fmt(str(_ending_data.get("title", _tr("엔딩", "Ending")))), 28,
+			title, 28,
 			_moral_hex(_moral_text_accent(Color("#eef3f8"), 0.06)))
 	if _font_bold:
 		title_label.add_theme_font_override("font", _font_bold)
@@ -22862,7 +22874,7 @@ func _ending_caption_scrim_material() -> ShaderMaterial:
 	material.shader = ENDING_CAPTION_SCRIM_SHADER
 	return material
 
-func _ending_add_finale_cg(canvas: Control) -> void:
+func _ending_add_finale_cg(canvas: Control, art: String) -> void:
 	var crop_host := Control.new()
 	crop_host.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	crop_host.clip_contents = true
@@ -22870,7 +22882,7 @@ func _ending_add_finale_cg(canvas: Control) -> void:
 	canvas.add_child(crop_host)
 	var img := TextureRect.new()
 	img.custom_minimum_size = Vector2(0, 430)
-	img.texture = ImageRegistry.load_texture(_ending_cg_path)
+	img.texture = ImageRegistry.load_texture(art)
 	img.stretch_mode = TextureRect.STRETCH_SCALE
 	img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	img.mouse_filter = Control.MOUSE_FILTER_IGNORE

@@ -100,37 +100,69 @@ static func _cost(years: Array[Dictionary]) -> String:
 	return " ".join(pieces)
 
 
+const BACKDROPS := {
+	"job_01": "convenience_night", "job_02": "aruba_delivery",
+	"job_03": "warehouse_inventory_night", "job_04": "office",
+	"job_05": "hagwon_street", "job_06": "office_night",
+	"job_07": "warehouse_inventory_night", "job_08": "meeting",
+	"job_09": "finale_notice_desk", "job_10": "rental_viewing",
+	"job_11": "convenience_rear_table_clear", "job_12": "warehouse_inventory_night",
+	"job_13": "convenience_night_steps", "job_14": "office_interview_day",
+	"job_15": "office_night"
+}
+
+
 static func read() -> Dictionary:
 	var beats: Array[String] = []
 	var people := PackedStringArray()
+	var images: Array[String] = []
+	var titles: Array[String] = []
 	var years := _years()
 	for key in ["store_case0", "office_case0", "rider_case0", "field_case0"]:
 		var early := _choice(key, 60)
 		if not early.is_empty():
+			images.append(str(BACKDROPS.get(early.job, "warehouse_inventory_night")))
+			titles.append(_line("work"))
 			beats.append(LIFE.data[key + "_echo" + str(int(early.pick))][LocaleManager.language])
 			break
 	if not years.is_empty():
 		beats.append(_notebook(years))
+		images.append("gangnam_boulevard_final_notebook")
+		titles.append(_line("work"))
 		var cost := _cost(years)
 		var last: Dictionary = years.back()
 		var id: String = last.start.job
 		var signed: bool = last.i == 2 and last.close.get("chapter") == id + "_signature"
 		if signed:
 			cost = (cost + " " + _line("own" if last.task.pick == 0 else "sent")).strip_edges()
-		if not cost.is_empty(): beats.append(cost)
+		var title := str(DataRegistry.get_job(id).get("name", _line("work")))
+		if not cost.is_empty():
+			beats.append(cost)
+			images.append(BACKDROPS[id])
+			titles.append(title)
 		if signed:
 			var which := str(int(last.close.pick))
 			beats.append(_line(id + "_end" + which))
+			images.append(BACKDROPS[id])
+			titles.append(YEARS.label(last.close.chapter, int(last.close.pick)))
 			people.append(_line(id + "_after" + which))
 			if years.any(func(y): return y.task.get("covered", false) and not y.close.is_empty()):
 				people.append(_line("shelter"))
 		elif not last.task.is_empty() and not last.close.is_empty():
 			beats.append(YEARS.words(str(last.start.chapter) + "_end0"))
+			images.append(BACKDROPS[id])
+			titles.append(title)
 			people.append(_line("carry"))
 	var founder := _founder()
-	if not founder.is_empty(): beats.append(founder)
+	if not founder.is_empty():
+		beats.append(founder)
+		images.append("office_night")
+		titles.append(_line("work"))
 	var field := _last("field_last")
-	if not field.is_empty(): beats.append(field)
+	if not field.is_empty():
+		beats.append(field)
+		images.append("warehouse_inventory_night")
+		titles.append(_line("work"))
 	for line in [_last("shop_last"), _last("office_last"), _last("store_last"), _last("rider_last"), _last("team"), _last("field_last", "field_after")]:
 		if not line.is_empty(): people.append(line)
 	if founder.is_empty() and not _choice("team").is_empty():
@@ -139,4 +171,6 @@ static func read() -> Dictionary:
 		if not note.is_empty():
 			var choice: String = LIFE.data[key + ("_a" if note.pick == 0 else "_b")][LocaleManager.language]
 			beats.append(_line("slip") % choice)
-	return {"beats": beats, "people": " ".join(people)}
+			images.append("office_night")
+			titles.append(_line("work"))
+	return {"beats": beats, "images": images, "titles": titles, "people": " ".join(people)}
