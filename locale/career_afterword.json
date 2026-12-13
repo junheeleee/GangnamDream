@@ -126,11 +126,11 @@
     "zh-TW": "拿到整整十週津貼那天，我看了好幾遍存摺上的數字。"
   },
   "gave": {
-    "ko": "열 주를 넘긴 뒤에도 자꾸 먼저 손이 갔다. 이번엔 묻기 전까지 기다렸다.",
-    "en": "After handing over the ten weeks I kept wanting to step in. This time I waited to be asked.",
-    "ja": "十週を任せても手が出そうになった。今度は聞かれるまで待った。",
-    "zh-CN": "交出十周的工作后还是忍不住想插手。这次我等到有人来问。",
-    "zh-TW": "交出十週的工作後還是忍不住想插手。這次我等到有人來問。"
+    "ko": "처음 일을 넘긴 날엔 괜히 두 번이나 전화를 꺼냈다.",
+    "en": "The first day I handed work over, I took out my phone twice for no reason.",
+    "ja": "初めて仕事を任せた日、用もないのに二度も携帯を取り出した。",
+    "zh-CN": "第一次把活交出去那天，我没来由地掏了两次手机。",
+    "zh-TW": "第一次把活交出去那天，我沒來由地掏了兩次手機。"
   },
   "carry": {
     "ko": "그때 맡은 일을 끝까지 해 보니, 어디서 손을 빌려야 하는지 겨우 보였다.",
@@ -140,11 +140,11 @@
     "zh-TW": "那次做到底，纔看清哪裏需要別人幫忙。"
   },
   "split": {
-    "ko": "내가 건넨 열 주가 끝난 날, 먼저 전화를 걸어 어땠냐고 물었다.",
-    "en": "When the ten weeks I’d handed over were up, I called to ask how it went.",
-    "ja": "任せた十週が終わり、こちらから電話して様子を聞いた。",
-    "zh-CN": "交出去的十周结束了。我主动打电话问过得怎么样。",
-    "zh-TW": "交出去的十週結束了。我主動打電話問過得怎麼樣。"
+    "ko": "다음 해엔 일이 끝날 때까지 기다렸다가 밥 먹자는 문자만 보냈다.",
+    "en": "The next year I waited until the work was done and just sent a dinner invitation.",
+    "ja": "翌年は仕事が終わるのを待って、一緒にご飯をとだけ送った。",
+    "zh-CN": "第二年，我等到收工才发了条消息，约对方一起吃饭。",
+    "zh-TW": "第二年，我等到收工才傳了則訊息，約對方一起吃飯。"
   },
   "ladder": {
     "ko": "통장 첫 장에는 그달을 버티려면 얼마가 모자라는지 깨알같이 써 놨다. 맨 뒤엔 처음으로 내 시간의 값을 적었다.",
@@ -252,11 +252,11 @@
     "zh-TW": "辦公室單據相框的背面也密密寫上了新人的首個發薪日。"
   },
   "sent": {
-    "ko": "열 주를 맡아 준 사람은 내 대답을 듣고 나서야 자기 생각을 말했다.",
-    "en": "The person who took those ten weeks waited for my answer before giving theirs.",
-    "ja": "十週を引き受けた人は私の答えを待ってから自分の考えを話した。",
-    "zh-CN": "接手十周工作的人听完我的回答才说出自己的想法。",
-    "zh-TW": "接手十週工作的人聽完我的回答才說出自己的想法。"
+    "ko": "이번엔 일을 맡아 준 쪽에서 먼저 물었다. “어떻게 했으면 좋겠어요?”",
+    "en": "This time the person who took over asked me first. “What would you do?”",
+    "ja": "今度は引き受けてくれた人が先に聞いた。「どうしたらいいと思います？」",
+    "zh-CN": "这次接手的人先问了我。“您觉得该怎么做？”",
+    "zh-TW": "這次接手的人先問了我。「您覺得該怎麼做？」"
   },
   "own": {
     "ko": "열 주 동안 쥐고 있던 일을 끝내고 나니, 내 쪽에서 먼저 안부를 묻게 됐다.",
