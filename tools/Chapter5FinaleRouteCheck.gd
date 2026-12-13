@@ -76,6 +76,12 @@ const PRE_W190_GALLERY_COUNT := 81
 # This independent prefix must not be regenerated from the current registry.
 const PRE_W190_GALLERY_SHA256 := \
 	"6e3f9b8b03e5be7879f5fca84d23769f188a5745eb5ecd71fc4cbdb407dc9766"
+# a0e7590ee inserted three collected frames inside the original sequence.
+# Verify that exact insertion, then hash only the unchanged 81 original IDs.
+const MARRIED_AT := 74
+const MARRIED_IDS: Array[String] = [
+	"cg_romance_family_table", "cg_romance_married_dinner", "cg_romance_married_window",
+]
 const GALLERY_ADDITIONS: Array[String] = [
 	"cg_father_belongings_cafe_w190",
 	"cg_father_belongings_desk_w190",
@@ -3391,7 +3397,7 @@ func _check_w240_outbound_result_anchor(
 
 func _gallery_cg_inventory_matches(
 		registry_ids: Array, gallery_ids: Array, timing_ids: Array) -> bool:
-	if registry_ids.size() != 92 or gallery_ids.size() != 84 \
+	if registry_ids.size() != 95 or gallery_ids.size() != 87 \
 			or timing_ids != GALLERY_NONCOLLECTIBLE_CG_IDS:
 		return false
 	var unique_registry_ids: Dictionary = {}
@@ -3410,11 +3416,15 @@ func _gallery_cg_inventory_matches(
 			return false
 	if gallery_ids != registered_gallery_ids:
 		return false
+	var tail := PRE_W190_GALLERY_COUNT + MARRIED_IDS.size()
+	var resume_at := MARRIED_AT + MARRIED_IDS.size()
+	if gallery_ids.slice(MARRIED_AT, resume_at) != MARRIED_IDS: return false
+	var original := gallery_ids.slice(0, MARRIED_AT) + gallery_ids.slice(resume_at, tail)
 	var prefix_lines := ""
 	for index in range(PRE_W190_GALLERY_COUNT):
-		prefix_lines += str(gallery_ids[index]) + "\n"
+		prefix_lines += str(original[index]) + "\n"
 	return prefix_lines.sha256_text() == PRE_W190_GALLERY_SHA256 \
-		and gallery_ids.slice(PRE_W190_GALLERY_COUNT) == GALLERY_ADDITIONS
+		and gallery_ids.slice(tail) == GALLERY_ADDITIONS
 
 
 func _check_gallery_cg_inventory_negatives(
@@ -3450,8 +3460,9 @@ func _check_gallery_cg_inventory_negatives(
 		changed.push_front(new_id)
 		gallery_mutants["new-prepended-%d" % tail_index] = changed
 	changed = gallery_ids.duplicate()
-	changed[81] = GALLERY_ADDITIONS[1]
-	changed[82] = GALLERY_ADDITIONS[0]
+	var tail := PRE_W190_GALLERY_COUNT + MARRIED_IDS.size()
+	changed[tail] = GALLERY_ADDITIONS[1]
+	changed[tail + 1] = GALLERY_ADDITIONS[0]
 	gallery_mutants["new-tail-swapped"] = changed
 	changed = gallery_ids.duplicate()
 	changed[0] = timing_ids[0]
@@ -3538,9 +3549,28 @@ func _check_gallery_cg_inventory_negatives(
 		"registry": changed_registry, "gallery": changed,
 	}
 
-	_expect(gallery_mutants.size() == 18 and registry_mutants.size() == 13 \
-		and timing_mutants.size() == 13 and paired_mutants.size() == 2,
-		"CG inventory negative corpus lost its exact 18/13/13/2 cases")
+	for i in MARRIED_IDS.size():
+		var id: String = MARRIED_IDS[i]
+		changed = gallery_ids.duplicate()
+		changed.erase(id)
+		gallery_mutants["married-missing-%d" % i] = changed
+		changed_registry = registry_ids.duplicate()
+		changed_registry.erase(id)
+		registry_mutants["married-missing-%d" % i] = changed_registry
+		changed = timing_ids.duplicate()
+		changed.append(id)
+		timing_mutants["married-excluded-%d" % i] = changed
+		# Preserve counts and registry/gallery agreement while moving the card.
+		changed_registry = registry_ids.duplicate()
+		changed_registry.erase(id)
+		changed_registry.push_front(id)
+		changed = gallery_ids.duplicate()
+		changed.erase(id)
+		changed.push_front(id)
+		paired_mutants["married-moved-%d" % i] = {"registry": changed_registry, "gallery": changed}
+	_expect(gallery_mutants.size() == 21 and registry_mutants.size() == 16 \
+		and timing_mutants.size() == 16 and paired_mutants.size() == 5,
+		"CG inventory negative corpus lost its exact 21/16/16/5 cases")
 	for label: String in gallery_mutants:
 		_expect(not _gallery_cg_inventory_matches(
 			registry_ids, gallery_mutants[label] as Array, timing_ids),
@@ -3559,7 +3589,7 @@ func _check_gallery_cg_inventory_negatives(
 			paired["registry"] as Array, paired["gallery"] as Array, timing_ids),
 			"CG independent-prefix guard accepted " + label)
 	if _failures.size() == failures_before:
-		print("CHAPTER5_GALLERY_INVENTORY_GUARD_OK negatives=39 gallery=15 registry=11 timing=11 paired=2")
+		print("CHAPTER5_GALLERY_INVENTORY_GUARD_OK negatives=58 gallery=21 registry=16 timing=16 paired=5")
 
 
 func _check_w240_final_week_lights_alignment() -> void:
@@ -3594,7 +3624,7 @@ func _check_w240_final_week_lights_alignment() -> void:
 	var actual_gallery_cgs: Array = ImageRegistry.get_gallery_cg_ids()
 	_expect(_gallery_cg_inventory_matches(registry_cg_ids, actual_gallery_cgs,
 		ImageRegistry.NARRATIVE_ONLY_CG_IDS),
-		"CG gallery lost its ordered 81-card prefix, W190 and notebook additions, or in-scene/ending-only exclusions")
+		"CG gallery lost its ordered 81 original cards, married insertions, W190 and notebook additions, or in-scene/ending-only exclusions")
 	_check_gallery_cg_inventory_negatives(
 		registry_cg_ids, actual_gallery_cgs, narrative_only_cgs)
 	for cg_id: String in registry_cg_ids:
