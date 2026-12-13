@@ -57,3 +57,5 @@
 [~] 착수 — 만지는 파일: systems/LivingBudget.gd, systems/FullStoryFlow.gd, systems/HanbitRecruitment.gd, systems/YearOneFilm.gd, scenes/MainGame.gd, scenes/StoryMode.gd, scenes/ui/WorkShift.gd, scenes/ui/ServiceShift.gd, scenes/ui/LivingPlan.gd, scenes/ui/Passbook.gd, locale/first_shifts.json, locale/living_plan.json, tools/ChapterStoryCheck.gd, tools/YearOneDemoCheck.gd, tools/SceneDirectionCheck.gd, tools/FullGameRuntimeTrace.gd, tools/FounderSeries.gd, CLAUDE.md, docs/BALANCE.md, docs/DECISIONS.md, docs/INPUT_MATRIX.md, docs/CODEX_QUEUE.md, docs/WORK_LOG.md 및 이 사양.
 
 사용자가 미취업 주 5일로 3개월 만에 쓰러지는 현상을 반려하고 개선을 지시했다. 직종과 숙련, 본업 유무를 실제 근무로 계산한다. 주 5회와 기본 일당을 유지하고 생계비·통장 예고를 재검토한다. 기존 공채와 사람을 만나러 가는 저녁에 한해 T3 일정 안내와 비용을 연결한다. 새 AP판과 강제 실패는 두지 않는다. 월말, 한 해, 겸업과 무직, 선택의 손익, 저장과 재개를 대조한다.
+
+[~] 착수 — 만지는 파일 추가: tools/HanbitCalendarReplay.gd. 5주 면접·17주 합격을 요구하던 과거 재생 검사를 새 저장의 실제 지원·연습·면접·회신, 10주 고정직 선후와 월급으로 대조한다. 옛 저장의 날짜 검사는 유지한다.
