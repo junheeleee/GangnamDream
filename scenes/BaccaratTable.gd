@@ -1027,8 +1027,6 @@ func _add_bet_btn(parent: HBoxContainer, header: String, label: String, type: St
 	vb.add_child(btn)
 
 func _add_pad_hint(parent: VBoxContainer) -> void:
-	if not _should_show_pad_cursor():
-		return
 	var hint := RichTextLabel.new()
 	hint.bbcode_enabled = true
 	hint.fit_content = true
@@ -1037,18 +1035,22 @@ func _add_pad_hint(parent: VBoxContainer) -> void:
 	hint.add_theme_font_size_override("normal_font_size", 11)
 	hint.add_theme_color_override("default_color", Color("#aeb6ca"))
 	_f(hint, true)
+	parent.add_child(hint)
+	ControllerHints.bind_table_hint(hint, _chip_legend, _should_show_pad_cursor)
+
+
+func _chip_legend() -> String:
 	if _choosing_chip:
-		hint.text = _tr("칩 %s · ← → 금액 · [%s] 완료", "Chip %s · ← → amount · [%s] Done") % [GameState.format_money(_active_stake), ControllerHints.south()]
+		return _tr("칩 %s · ← → 금액 · [%s] 완료", "Chip %s · ← → amount · [%s] Done") % [GameState.format_money(_active_stake), ControllerHints.south()]
 	else:
 		var chip_amount: String = GameState.format_money(_active_stake)
 		if ControllerHints.is_pad_active():
 			chip_amount += " [%s −]" % ControllerHints.trigger_l()
-		hint.text = _tr("%s · [%s] 칩 놓기/딜 · [%s] 칩 %s · %s딜 %s · [%s] 규칙 · [%s] 취소",
+		return _tr("%s · [%s] 칩 놓기/딜 · [%s] 칩 %s · %s딜 %s · [%s] 규칙 · [%s] 취소",
 			"%s · [%s] Bet/Deal · [%s] Chip %s · %sDeal %s · [%s] Rules · [%s] Undo") % [
 			_pad_target_label(), ControllerHints.south(), ControllerHints.west(), chip_amount,
 			("[%s] " % ControllerHints.trigger_r()) if ControllerHints.is_pad_active() else "",
 			GameState.format_money(_total_bet()), ControllerHints.north(), ControllerHints.east()]
-	parent.add_child(hint)
 
 func _get_bet_for_type(type: String) -> int:
 	match type:

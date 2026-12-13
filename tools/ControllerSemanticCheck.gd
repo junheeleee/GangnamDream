@@ -38,6 +38,7 @@ func _run() -> void:
 	await _check_story_surface()
 	await _check_completion_pages()
 	await _check_main_game_pages()
+	await _check_open_legends()
 	await _restore_state()
 	ControllerHints.reset_major_input_state()
 	ControllerHints.clear_qa_override()
@@ -515,3 +516,40 @@ func _restore_state() -> void:
 func _expect(condition: bool, message: String) -> void:
 	if not condition:
 		_failures.append(message)
+
+# A hot swap must re-label the already open controls. Reopening or pressing
+# a bet/navigation key first would conceal stale legends.
+func _check_open_legends() -> void:
+	GameState.start_new_game()
+	GameState.money = 10000000.0
+	var seen := TutorialOverlay._seen.duplicate(true)
+	var cases := preload("res://tools/InputMatrixCheck.gd").MAJOR_INPUT_CASES.duplicate(true)
+	cases.append({"path": "res://scenes/JeongseonCasino.gd", "state": "_pad_game_idx", "tutorial": "casino"})
+	for row in cases:
+		TutorialOverlay._seen[row.tutorial] = true
+		ControllerHints.clear_qa_override()
+		var surface := (load(row.path) as Script).new() as Control
+		add_child(surface)
+		surface.call("open")
+		await get_tree().process_frame
+		var amount: Variant = surface.get(row.state)
+		var cash := float(GameState.money)
+		for brand in [ControllerHints.Brand.XBOX, ControllerHints.Brand.PLAYSTATION, ControllerHints.Brand.NINTENDO]:
+			ControllerHints.force_brand_for_qa(brand)
+			var found := false
+			var token := "[" + ControllerHints.south() + "]"
+			for control in surface.find_children("*", "RichTextLabel", true, false):
+				if control.is_visible_in_tree() and token in control.text:
+					found = true
+			for control in surface.find_children("*", "Label", true, false):
+				if control.is_visible_in_tree() and token in control.text:
+					found = true
+			_expect(found, "%s: no open %s legend" % [row.path, token])
+			_expect(surface.get(row.state) == amount and GameState.money == cash, "input swap changed stake or selection")
+		ControllerHints.clear_qa_override()
+		surface.queue_free()
+		await get_tree().process_frame
+	TutorialOverlay._seen.clear()
+	TutorialOverlay._seen.merge(seen, true)
+	await AudioManager.drain_pending_timers_for_exit()
+	if _failures.is_empty(): print("LIVE_LEGENDS_OK venues=9 brands=3")

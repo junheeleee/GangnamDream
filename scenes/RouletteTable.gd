@@ -100,6 +100,7 @@ var _stake_btns: Array = []          # Array of {btn, amount}
 
 # ── 초기화 ────────────────────────────────────────────────────
 func _ready() -> void:
+	ControllerHints.input_mode_changed.connect(_refresh_roulette_legend.unbind(2))
 	_rng.randomize()
 	_roulette = ROULETTE.new()
 	_load_fonts()
@@ -1302,6 +1303,11 @@ func _refresh_stake_btns() -> void:
 		btn.add_theme_stylebox_override("focus", focus)
 		btn.add_theme_color_override("font_color", Color("#f0b429") if selected else Color("#c8d8c8"))
 
+func _refresh_roulette_legend() -> void:
+	_refresh_pad_hint()
+	if visible and is_instance_valid(_bet_info_lbl):
+		_refresh_bet_info()
+
 func _refresh_pad_hint() -> void:
 	if not is_instance_valid(_pad_hint_lbl):
 		return
@@ -1309,7 +1315,7 @@ func _refresh_pad_hint() -> void:
 	_pad_hint_lbl.visible = show_hint
 	if not show_hint:
 		return
-	_pad_hint_lbl.bbcode_text = _tr(
+	_pad_hint_lbl.text = _tr(
 		"[b]%s[/b] · %s  [%s/%s] 모드  [%s] 칩/스핀  [%s/%s] 금액 −/+  [%s] 금액 +  [%s] 규칙  [%s] 취소",
 		"[b]%s[/b] · %s  [%s/%s] Mode  [%s] Bet/Spin  [%s/%s] Stake −/+  [%s] Stake +  [%s] Rules  [%s] Cancel"
 	) % [

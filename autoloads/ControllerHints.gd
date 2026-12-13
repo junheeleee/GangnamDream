@@ -414,3 +414,16 @@ func _set_input_mode(mode: InputMode) -> void:
 	_input_mode = mode
 	_published_brand = brand
 	input_mode_changed.emit(mode, brand)
+
+# Betting panels are frequently replaced. Reformat just the live label on a
+# hot swap and drop its subscription as soon as the panel leaves the tree.
+func bind_table_hint(label: RichTextLabel, caption: Callable, visible_now: Callable) -> void:
+	var refresh := func(_mode, _brand):
+		if not is_instance_valid(label) or not caption.is_valid() or not visible_now.is_valid():
+			return
+		label.visible = visible_now.call()
+		if label.visible:
+			label.text = caption.call()
+	input_mode_changed.connect(refresh)
+	label.tree_exiting.connect(input_mode_changed.disconnect.bind(refresh), CONNECT_ONE_SHOT)
+	refresh.call(_input_mode, _active_brand())

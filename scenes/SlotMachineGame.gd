@@ -91,6 +91,7 @@ const _SYMBOL_COLORS: Array = ["#ffd84d", "#d8dbe8", "#e85d5d", "#f0b429", "#75d
 
 # ── 초기화 ─────────────────────────────────────────────────────
 func _ready() -> void:
+	ControllerHints.input_mode_changed.connect(_refresh_pad_hint.unbind(2))
 	_rng.randomize()
 	_slot_machine = SLOT.new()
 	_load_fonts()
@@ -1293,7 +1294,7 @@ func _refresh_pad_hint() -> void:
 	_pad_hint_lbl.visible = show_hint
 	if not show_hint:
 		return
-	_pad_hint_lbl.bbcode_text = _tr(
+	_pad_hint_lbl.text = _tr(
 		"[b]SPIN[/b]  [%s] 돌리기  [%s/%s] 금액 −/+  [%s] 금액 +  [%s] 규칙  [%s] 나가기",
 		"[b]SPIN[/b]  [%s] Spin  [%s/%s] Stake −/+  [%s] Stake +  [%s] Rules  [%s] Exit"
 	) % [

@@ -68,6 +68,7 @@ func _ready() -> void:
 	_font = FontKit.ui_regular()
 	_font_bold = FontKit.ui_bold()
 	_build_ui()
+	ControllerHints.input_mode_changed.connect(_refresh_footer_hint.unbind(2))
 	resized.connect(_update_geometry)
 	LocaleManager.language_changed.connect(_on_language_changed)
 	visible = false
@@ -322,6 +323,12 @@ func _rebuild() -> void:
 		_build_conversation_list()
 	else:
 		_build_contact_list()
+	_refresh_footer_hint()
+	_body_scroll.scroll_vertical = 0
+	call_deferred("_refresh_focus_cycle")
+
+
+func _refresh_footer_hint() -> void:
 	_footer_hint.text = LocaleManager.ui_format(
 		"%s/%s 탭 · %s 뒤로 · P/%s 닫기",
 		"%s/%s Tabs · %s Back · P/%s Close",
@@ -331,8 +338,8 @@ func _rebuild() -> void:
 		[
 			ControllerHints.shoulder_l(), ControllerHints.shoulder_r(),
 			ControllerHints.east(), ControllerHints.north()])
-	_body_scroll.scroll_vertical = 0
-	call_deferred("_refresh_focus_cycle")
+	if ControllerHints.is_pad_active():
+		_footer_hint.text = _footer_hint.text.replace("P/", "")
 
 
 func _update_tab_copy_and_style() -> void:

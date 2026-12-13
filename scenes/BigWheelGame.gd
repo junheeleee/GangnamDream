@@ -87,6 +87,7 @@ var _history_box: HBoxContainer
 
 # ── 초기화 ────────────────────────────────────────────────────
 func _ready() -> void:
+	ControllerHints.input_mode_changed.connect(_refresh_pad_hint.unbind(2))
 	_rng.randomize()
 	_load_fonts()
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -954,7 +955,7 @@ func _refresh_pad_hint() -> void:
 	if not show_hint:
 		return
 	var target := "SPIN" if _pad_focus_spin else _segment_display_label(_pad_seg_idx)
-	_pad_hint_lbl.bbcode_text = _tr(
+	_pad_hint_lbl.text = _tr(
 		"[b]%s[/b]  [%s/%s] 구역  [%s] 선택/스핀  [%s/%s] 금액 −/+  [%s] 금액 +  [%s] 규칙  [%s] 취소",
 		"[b]%s[/b]  [%s/%s] Segment  [%s] Select/Spin  [%s/%s] Stake −/+  [%s] Stake +  [%s] Rules  [%s] Cancel"
 	) % [

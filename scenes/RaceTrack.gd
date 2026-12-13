@@ -590,15 +590,7 @@ func _render_betting() -> void:
 
 	# 정보상 (오늘의 한 마리 — 진짜일까 함정일까)
 	_build_dealer_row(bet_panel)
-	_add_pad_hint(bet_panel, _tr(
-		"[b]패드[/b]  ↑↓ 말 · ←→/%s/%s 종류 · %s/%s 금액 −/+ · %s 제보/패스 · %s 선택/베팅 · %s 취소 · %s 규칙",
-		"[b]Pad[/b]  ↑↓ Horse · ←→/%s/%s Type · %s/%s Stake −/+ · %s Tip/Skip · %s Pick/Bet · %s Undo · %s Rules"
-	) % [
-		ControllerHints.shoulder_l(), ControllerHints.shoulder_r(),
-		ControllerHints.trigger_l(), ControllerHints.trigger_r(),
-		ControllerHints.west(), ControllerHints.south(),
-		ControllerHints.east(), ControllerHints.north(),
-	])
+	_add_pad_hint(bet_panel, _race_legend)
 
 	# 베팅종류 선택 (연승/단승/복승/삼쌍승)
 	var type_row := HBoxContainer.new()
@@ -1286,10 +1278,7 @@ func _render_result() -> void:
 		warn.add_theme_color_override("font_color", Color("#e8a05d"))
 		box.add_child(warn)
 
-	_add_pad_hint(box, _tr(
-		"[b]패드[/b]  %s 다음 경주 · %s 나가기 · %s 규칙",
-		"[b]Pad[/b]  %s Next Race · %s Leave · %s Rules"
-	) % [ControllerHints.south(), ControllerHints.east(), ControllerHints.north()])
+	_add_pad_hint(box, _result_legend)
 
 	var row := HBoxContainer.new()
 	row.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
@@ -1505,19 +1494,34 @@ func _style(b: Button, bg: String, border: String) -> void:
 	b.add_theme_font_size_override("font_size", 14)
 	_f(b)
 
-func _add_pad_hint(parent: Container, text: String) -> void:
-	if not _should_show_pad_cursor():
-		return
+func _race_legend() -> String:
+	return _tr(
+		"[b]패드[/b]  ↑↓ 말 · ←→/%s/%s 종류 · %s/%s 금액 −/+ · %s 제보/패스 · %s 선택/베팅 · %s 취소 · %s 규칙",
+		"[b]Pad[/b]  ↑↓ Horse · ←→/%s/%s Type · %s/%s Stake −/+ · %s Tip/Skip · %s Pick/Bet · %s Undo · %s Rules"
+	) % [
+		ControllerHints.shoulder_l(), ControllerHints.shoulder_r(),
+		ControllerHints.trigger_l(), ControllerHints.trigger_r(),
+		ControllerHints.west(), "[%s]" % ControllerHints.south(),
+		ControllerHints.east(), ControllerHints.north(),
+	]
+
+func _result_legend() -> String:
+	return _tr(
+		"[b]패드[/b]  %s 다음 경주 · %s 나가기 · %s 규칙",
+		"[b]Pad[/b]  %s Next Race · %s Leave · %s Rules"
+	) % ["[%s]" % ControllerHints.south(), ControllerHints.east(), ControllerHints.north()]
+
+func _add_pad_hint(parent: Container, caption: Callable) -> void:
 	var hint := RichTextLabel.new()
 	hint.bbcode_enabled = true
 	hint.fit_content = true
 	hint.scroll_active = false
-	hint.text = text
 	hint.add_theme_font_size_override("normal_font_size", 11)
 	hint.add_theme_color_override("default_color", Color("#aeb6ca"))
 	hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_f(hint, true)
 	parent.add_child(hint)
+	ControllerHints.bind_table_hint(hint, caption, _should_show_pad_cursor)
 
 func _mark_pad_button(btn: Button) -> void:
 	var base := btn.get_theme_stylebox("normal")

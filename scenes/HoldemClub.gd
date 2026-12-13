@@ -421,17 +421,7 @@ func _show_buyin_screen() -> void:
 	var leave := _make_btn(_tr("자리를 뜬다", "Leave Seat"), _leave, "#2a1818")
 	leave.custom_minimum_size.y = 40
 	vb.add_child(leave)
-	_add_pad_hint(vb, _tr(
-		"[%s] 시작  [%s/%s] 바이인 −/+  [%s] 바이인 +  [%s] 규칙  [%s] 나가기",
-		"[%s] Start  [%s/%s] Buy-In −/+  [%s] Buy-In +  [%s] Rules  [%s] Leave"
-	) % [
-		ControllerHints.south(),
-		ControllerHints.trigger_l(),
-		ControllerHints.trigger_r(),
-		ControllerHints.west(),
-		ControllerHints.north(),
-		ControllerHints.east(),
-	])
+	_add_pad_hint(vb, _buyin_legend)
 
 # ── 핸드 시작 ─────────────────────────────────────────────────────
 func _deal_next_hand() -> void:
@@ -1113,18 +1103,7 @@ func _show_player_actions() -> void:
 	var leave_btn := _make_btn(_tr("자리를\n뜬다", "Leave\nSeat"), _leave_mid, "#2a1a1a")
 	leave_btn.custom_minimum_size = Vector2(70, 40)
 	btn_row.add_child(leave_btn)
-	_add_pad_hint(vbox, _tr(
-		"[%s/%s/%s/%s] 액션  [%s] 확정  [%s] 규칙  [%s] 나가기",
-		"[%s/%s/%s/%s] Action  [%s] Confirm  [%s] Rules  [%s] Leave"
-	) % [
-		"D-pad",
-		ControllerHints.shoulder_l(),
-		ControllerHints.shoulder_r(),
-		ControllerHints.west(),
-		ControllerHints.south(),
-		ControllerHints.north(),
-		ControllerHints.east(),
-	])
+	_add_pad_hint(vbox, _action_legend)
 
 func _player_action(action: String, amount: int) -> void:
 	if not _begin_player_action(): return
@@ -1389,10 +1368,7 @@ func _show_showdown_buttons() -> void:
 	var leave_btn := _make_btn(_tr("자리를 뜬다", "Leave Seat"), _leave_mid, "#2a1a1a")
 	leave_btn.custom_minimum_size = Vector2(100, 36)
 	btn_row.add_child(leave_btn)
-	_add_pad_hint(vbox, _tr(
-		"[%s] 다음 핸드  [%s] 규칙  [%s] 나가기",
-		"[%s] Next Hand  [%s] Rules  [%s] Leave"
-	) % [ControllerHints.south(), ControllerHints.north(), ControllerHints.east()])
+	_add_pad_hint(vbox, _showdown_legend)
 
 # ── 결과 화면 ─────────────────────────────────────────────────────
 func _show_result_screen() -> void:
@@ -1469,10 +1445,7 @@ func _show_result_screen() -> void:
 	if _should_show_pad_cursor():
 		_mark_pad_button(close_btn)
 	vb.add_child(close_btn)
-	_add_pad_hint(vb, _tr(
-		"[%s] 돌아가기  [%s] 나가기",
-		"[%s] Return  [%s] Exit"
-	) % [ControllerHints.south(), ControllerHints.east()])
+	_add_pad_hint(vb, _result_legend)
 
 func _leave_mid() -> void:
 	_show_result_screen()
@@ -1677,19 +1650,56 @@ func _make_btn(text: String, callback: Callable, bg_color: String) -> Button:
 	btn.pressed.connect(callback)
 	return btn
 
-func _add_pad_hint(parent: Container, text: String) -> void:
-	if not _should_show_pad_cursor():
-		return
+func _buyin_legend() -> String:
+	return _tr(
+		"[%s] 시작  [%s/%s] 바이인 −/+  [%s] 바이인 +  [%s] 규칙  [%s] 나가기",
+		"[%s] Start  [%s/%s] Buy-In −/+  [%s] Buy-In +  [%s] Rules  [%s] Leave"
+	) % [
+		ControllerHints.south(),
+		ControllerHints.trigger_l(),
+		ControllerHints.trigger_r(),
+		ControllerHints.west(),
+		ControllerHints.north(),
+		ControllerHints.east(),
+	]
+
+func _action_legend() -> String:
+	return _tr(
+		"[%s/%s/%s/%s] 액션  [%s] 확정  [%s] 규칙  [%s] 나가기",
+		"[%s/%s/%s/%s] Action  [%s] Confirm  [%s] Rules  [%s] Leave"
+	) % [
+		"D-pad",
+		ControllerHints.shoulder_l(),
+		ControllerHints.shoulder_r(),
+		ControllerHints.west(),
+		ControllerHints.south(),
+		ControllerHints.north(),
+		ControllerHints.east(),
+	]
+
+func _showdown_legend() -> String:
+	return _tr(
+		"[%s] 다음 핸드  [%s] 규칙  [%s] 나가기",
+		"[%s] Next Hand  [%s] Rules  [%s] Leave"
+	) % [ControllerHints.south(), ControllerHints.north(), ControllerHints.east()]
+
+func _result_legend() -> String:
+	return _tr(
+		"[%s] 돌아가기  [%s] 나가기",
+		"[%s] Return  [%s] Exit"
+	) % [ControllerHints.south(), ControllerHints.east()]
+
+func _add_pad_hint(parent: Container, caption: Callable) -> void:
 	var hint := RichTextLabel.new()
 	hint.bbcode_enabled = true
 	hint.fit_content = true
 	hint.scroll_active = false
-	hint.text = text
 	hint.add_theme_font_size_override("normal_font_size", 11)
 	hint.add_theme_color_override("default_color", Color("#aeb6ca"))
 	hint.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_f(hint, true)
 	parent.add_child(hint)
+	ControllerHints.bind_table_hint(hint, caption, _should_show_pad_cursor)
 
 func _mark_pad_button(btn: Button) -> void:
 	var base := btn.get_theme_stylebox("normal")

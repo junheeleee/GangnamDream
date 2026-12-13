@@ -626,17 +626,7 @@ func _render_betting() -> void:
 	exit_btn.custom_minimum_size = Vector2(0, 44)
 	vb.add_child(exit_btn)
 
-	_add_pad_hint(vb, _tr(
-		"[%s] 딜  [%s/%s] 금액 −/+  [%s] 금액 +  [%s] 규칙  [%s] 나가기",
-		"[%s] Deal  [%s/%s] Stake −/+  [%s] Stake +  [%s] Rules  [%s] Exit"
-	) % [
-		ControllerHints.south(),
-		ControllerHints.trigger_l(),
-		ControllerHints.trigger_r(),
-		ControllerHints.west(),
-		ControllerHints.north(),
-		ControllerHints.east(),
-	])
+	_add_pad_hint(vb, _stake_legend)
 
 func _set_stake_and_deal(s: int) -> void:
 	_stake = s
@@ -713,18 +703,7 @@ func _render_game() -> void:
 		exit_btn.custom_minimum_size = Vector2(70, 40)
 		btn_row.add_child(exit_btn)
 
-		_add_pad_hint(vb, _tr(
-			"[%s/%s/%s/%s] 액션  [%s] 확정  [%s] 규칙  [%s] 나가기",
-			"[%s/%s/%s/%s] Action  [%s] Confirm  [%s] Rules  [%s] Exit"
-		) % [
-			"D-pad",
-			ControllerHints.shoulder_l(),
-			ControllerHints.shoulder_r(),
-			ControllerHints.west(),
-			ControllerHints.south(),
-			ControllerHints.north(),
-			ControllerHints.east(),
-		])
+		_add_pad_hint(vb, _hand_legend)
 
 func _render_result() -> void:
 	var vb := _make_vbox(14)
@@ -756,10 +735,7 @@ func _render_result() -> void:
 	var exit_btn := _make_btn(_tr("나가기", "Exit"), _on_exit, "#1a0e0e", "#5a2a2a")
 	exit_btn.custom_minimum_size = Vector2(90, 48)
 	btn_row.add_child(exit_btn)
-	_add_pad_hint(vb, _tr(
-		"[%s] 다음 핸드  [%s] 규칙  [%s] 나가기",
-		"[%s] Next Hand  [%s] Rules  [%s] Exit"
-	) % [ControllerHints.south(), ControllerHints.north(), ControllerHints.east()])
+	_add_pad_hint(vb, _result_legend)
 
 func _add_blackjack_betting_mat(parent: VBoxContainer) -> void:
 	var mat := Control.new()
@@ -1204,18 +1180,49 @@ func _make_btn(label: String, cb: Callable, bg: String, border: String) -> Butto
 	btn.pressed.connect(cb)
 	return btn
 
-func _add_pad_hint(parent: VBoxContainer, text: String) -> void:
-	if not _should_show_pad_cursor():
-		return
+func _stake_legend() -> String:
+	return _tr(
+		"[%s] 딜  [%s/%s] 금액 −/+  [%s] 금액 +  [%s] 규칙  [%s] 나가기",
+		"[%s] Deal  [%s/%s] Stake −/+  [%s] Stake +  [%s] Rules  [%s] Exit"
+	) % [
+		ControllerHints.south(),
+		ControllerHints.trigger_l(),
+		ControllerHints.trigger_r(),
+		ControllerHints.west(),
+		ControllerHints.north(),
+		ControllerHints.east(),
+	]
+
+func _hand_legend() -> String:
+	return _tr(
+		"[%s/%s/%s/%s] 액션  [%s] 확정  [%s] 규칙  [%s] 나가기",
+		"[%s/%s/%s/%s] Action  [%s] Confirm  [%s] Rules  [%s] Exit"
+	) % [
+		"D-pad",
+		ControllerHints.shoulder_l(),
+		ControllerHints.shoulder_r(),
+		ControllerHints.west(),
+		ControllerHints.south(),
+		ControllerHints.north(),
+		ControllerHints.east(),
+	]
+
+func _result_legend() -> String:
+	return _tr(
+		"[%s] 다음 핸드  [%s] 규칙  [%s] 나가기",
+		"[%s] Next Hand  [%s] Rules  [%s] Exit"
+	) % [ControllerHints.south(), ControllerHints.north(), ControllerHints.east()]
+
+func _add_pad_hint(parent: VBoxContainer, caption: Callable) -> void:
 	var hint := RichTextLabel.new()
 	hint.bbcode_enabled = true
 	hint.fit_content = true
 	hint.scroll_active = false
-	hint.text = text
 	hint.add_theme_font_size_override("normal_font_size", 11)
 	hint.add_theme_color_override("default_color", Color("#aeb6ca"))
 	_f(hint, true)
 	parent.add_child(hint)
+	ControllerHints.bind_table_hint(hint, caption, _should_show_pad_cursor)
 
 func _mark_pad_button(btn: Button) -> void:
 	var base := btn.get_theme_stylebox("normal")

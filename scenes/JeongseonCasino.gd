@@ -41,6 +41,7 @@ var _glossary_overlay: Control
 
 # ── 초기화 ─────────────────────────────────────────────────────────
 func _ready() -> void:
+	ControllerHints.input_mode_changed.connect(_refresh_pad_cursor.bind(false).unbind(2))
 	_load_fonts()
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	z_index = 90
@@ -199,7 +200,7 @@ func _refresh_balance() -> void:
 			_session_lbl.text = _tr("±0원", "±KRW 0")
 			_session_lbl.add_theme_color_override("font_color", Color(0.55, 0.55, 0.6))
 
-func _refresh_pad_cursor() -> void:
+func _refresh_pad_cursor(update_selection := true) -> void:
 	var show_cursor := _should_show_pad_cursor()
 	_pad_game_idx = clampi(_pad_game_idx, 0, maxi(_game_cards.size() - 1, 0))
 	for i in range(_game_cards.size()):
@@ -221,7 +222,7 @@ func _refresh_pad_cursor() -> void:
 				ControllerHints.west(),
 				ControllerHints.east(),
 			]
-	if show_cursor and is_instance_valid(_msg_lbl) and not _game_entries.is_empty():
+	if update_selection and show_cursor and is_instance_valid(_msg_lbl) and not _game_entries.is_empty():
 		var entry: Dictionary = _game_entries[_pad_game_idx]
 		_msg_lbl.text = _tr("선택: %s", "Selected: %s") % str(entry.get("name", ""))
 
