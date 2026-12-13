@@ -1,6 +1,7 @@
 extends Node
 ## Fixtures check gates and settlement. The separate product runs start at the title.
 const LIFE := preload("res://systems/CareerLife.gd")
+const YEARS := preload("res://systems/CareerYears.gd")
 const FLOW := preload("res://systems/FullStoryFlow.gd")
 const CONTRACT := preload("res://systems/CareerContract.gd")
 const CLUB := preload("res://scenes/HoldemClub.gd")
@@ -36,12 +37,13 @@ func _ready() -> void:
 		_work_history()
 		_work_years()
 		_second_shop()
+		_career_years()
 		_ending()
 	await _holdem()
 	for failure in failures:
 		push_error(failure)
 	if failures.is_empty():
-		print("CAREER_LIFE_OK languages=5 wedding store startup save shortage holdem annual=15x4 second_shop=8 tiers=3")
+		print("CAREER_LIFE_OK languages=5 wedding store startup save shortage holdem annual=15x4 second_shop=8 tiers=3 cases=45x2 night=recurring")
 	get_tree().quit(0 if failures.is_empty() else 1)
 
 
@@ -190,6 +192,116 @@ func _second_shop() -> void:
 				check(LIFE.commit(174, "renew", renew).is_empty(), "duplicated renewal")
 				check(GameState.money == cash + (fee if split else 0) and GameState.monthly_income == pay + (0 if split else fee), "support ledger")
 				check(LIFE.book().renew.has("support_cost") == (renew == 1), "pivot still charged support")
+				var self_support: bool = not split and support == 1 and renew == 1
+				check(YEARS.pressure(178) == (Vector2i(1, 4) if self_support else Vector2i.ZERO), "support duration")
+				GameState.turn = 184
+				check(LIFE.scene(184).is_empty() != self_support, "unearned relief")
+				if self_support:
+					var prior: float = GameState.monthly_income
+					LIFE.commit(184, "relief_184", 1)
+					check(GameState.monthly_income == prior and YEARS.active_support(195), "coverage switched early")
+					GameState.turn = 208
+					LIFE.commit(208, "relief_208", 0)
+					var snapshot: Dictionary = GameState.serialize().duplicate(true)
+					GameState.load_from_dict(snapshot)
+					check(GameState.monthly_income == prior - 250000 and GameState.get_payable_job_salary() == prior - 250000, "night payroll")
+					check(not YEARS.active_support(208) and LIFE.scene(208).is_empty(), "repeat relief")
+					GameState.turn = 232
+					check(LIFE.scene(232).is_empty(), "night call after handoff")
+
+
+func _career_years() -> void:
+	var seen := {}
+	for n in range(1, 16):
+		var id := "job_%02d" % n
+		for route in [0, 1]:
+			begin(118, 30000000)
+			LIFE.appoint(id, "", 1800000)
+			for y in 3:
+				var first: int = YEARS.OPEN[y]
+				var start: int = YEARS.TAKE[y]
+				var finish: int = YEARS.CLOSE[y]
+				GameState.turn = first
+				var day := LIFE.scene(first)
+				if day.is_empty():
+					check(false, "career absent " + id)
+					continue
+				var key := id + "_" + str(y + 1)
+				check(day.id == key and day.chapter == key, "wrong employer " + key)
+				if not route:
+					var question: String = day.text.split("\n")[0]
+					check(not seen.has(question), "repeated job scene " + question)
+					seen[question] = true
+				check(not LIFE.commit(first, key, route).is_empty(), "choice " + key)
+				GameState.turn = start
+				day = LIFE.scene(start)
+				if day.is_empty():
+					check(false, "missing callback " + key)
+					continue
+				check(day.text.contains(YEARS.words(key + "_reply" + str(route))), "wrong reply " + key)
+				check(day.choices[0] == YEARS.words(key + "_take" + str(route)), "wrong offer " + key)
+				check(day.choices[0] != YEARS.words(key + "_take" + str(1 - route)), "identical offers " + key)
+				var before: float = GameState.money
+				LIFE.commit(start, day.id, 0)
+				check(before == GameState.money, "premature pay")
+				var duty := Vector2i(3, 6) if route == 0 else Vector2i(2, 5)
+				for week in range(start, finish):
+					check(YEARS.pressure(week) == duty, "missing duty " + id)
+				check(YEARS.pressure(finish) == Vector2i.ZERO, "endless duty " + id)
+				var plan := LIFE.BUDGET.workload(start, 0, false)
+				check(plan.health == -duty.x and plan.stress == duty.y, "wrong estimate")
+				var paid := LIFE.BUDGET.settle_week(start)
+				check(paid.health == plan.health and paid.stress == plan.stress and LIFE.BUDGET.settle_week(start).is_empty(), "weekly settlement")
+				GameState.turn = finish
+				day = LIFE.scene(finish)
+				if day.is_empty():
+					check(false, "unpaid " + key)
+					continue
+				var fee: int = YEARS.assignment(y).pay
+				before = GameState.money
+				GameState.mental = 42
+				GameState.health = 53
+				LIFE.commit(finish, day.id, route)
+				check(GameState.money == before + (fee if not route else fee / 2), "fee " + key)
+				check(GameState.mental == 42 + 12 * route and GameState.health == 53 + 10 * route, "leave " + key)
+				check(LIFE.commit(finish, day.id, route).is_empty(), "duplicate salary " + key)
+				check(YEARS.memory(key).contains(YEARS.words(key + "_take" + str(route))), "lost recollection " + key)
+	check(seen.size() == 45, "unique prompts")
+	begin(118, 30000000)
+	LIFE.appoint("job_06", "", 3000000)
+	LIFE.commit(118, "job_06_1", 1)
+	GameState.turn = 128
+	LIFE.commit(128, "job_06_1_take1", 1)
+	GameState.turn = 138
+	check(LIFE.scene(138).is_empty() and YEARS.pressure(132) == Vector2i.ZERO, "handed off")
+	GameState.turn = 164
+	LIFE.commit(164, "job_06_2", 0)
+	GameState.turn = 176
+	check(YEARS.conditions(1).shared, "handover lost")
+	LIFE.commit(176, "job_06_2_take0", 0)
+	var save: Dictionary = GameState.serialize().duplicate(true)
+	GameState.load_from_dict(save)
+	check(YEARS.pressure(182) == Vector2i(2, 5), "restored coverage")
+	GameState.turn = 182
+	LIFE.appoint("job_06", "", 3500000)
+	check(YEARS.pressure(182) == Vector2i.ZERO, "same id rehire kept night duty")
+	GameState.turn = 186
+	check(LIFE.scene(186).is_empty(), "rehire claimed assignment")
+	GameState.turn = 211
+	LIFE.appoint("job_13", "", 5000000)
+	var intro := LIFE.scene(211)
+	check(intro.get("chapter") == "job_13_1", "late hire inherits strangers")
+	if not intro.has("id"): return
+	LIFE.commit(211, intro.id, 0)
+	check(LIFE.label(intro.id, 0) == intro.choices[0], "late hire month replay")
+	GameState.turn = 216
+	var request := LIFE.scene(216)
+	check(request.get("chapter") == "job_13_1_take0", "late hire sequel")
+	if not request.has("id"): return
+	LIFE.commit(216, request.id, 0)
+	GameState.turn = 226
+	LIFE.commit(226, "job_13_3_close", 1)
+	check(LIFE.year_memory("arc_year5_scene", "").contains(YEARS.words("job_13_1_take0")), "late year memory")
 
 
 func _ending() -> void:
