@@ -700,13 +700,13 @@ func _check_automatic_terminal_reveal() -> void:
 		prepared = FULL_STORY_FLOW.complete_turn(prior_turn)
 	prepared = prepared and _close_prepared_story_root("arc_temptation_01")
 	prepared = prepared and labor.record_shift(4, "base", labor.load_size("base", 0), 0)
-	for i in 2:
+	for i in 4:
 		prepared = prepared and labor.add_cover(4, 1, labor.load_size("cover", 0), 0)
 	_expect(prepared and GameState.turn == 4 and FULL_STORY_FLOW.ready_to_advance(),
 			"terminal reveal fixture could not prepare the real automatic W4 boundary")
 	if prepared:
 		await _check_full_story_shell(GameState.serialize().duplicate(true))
-		# Start alive. Three completed W4 shifts take one point; the existing
+		# Start alive. Five trained warehouse shifts take one point; the existing
 		# month-end pressure then selects burnout. No ending is forced by this test.
 		GameState.health = 3
 		GameState.mental = 80

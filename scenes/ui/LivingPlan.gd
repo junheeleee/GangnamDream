@@ -69,7 +69,8 @@ func _select_job(index: int) -> void:
 		trades[i].add_theme_color_override("font_color", GOLD if i == index else MUTED)
 	var kind: String = jobs[index]
 	var title := B.line("duty%d" % B.rank_for(B.passes())) if kind == "duty" else B.phrase(kind)
-	terms.text = title + "    ·    " + B.quote_pay(kind, B.passes()) + "    ·    " + B.phrase("strain") % [B.load_size(kind, B.passes()), GameState.health]
+	var qty := B.load_size(kind, B.passes())
+	terms.text = "  ·  ".join([title, B.quote_pay(kind, B.passes()), B.phrase("strain") % [qty, GameState.health], B.strain_note(kind, qty)])
 
 
 func _request(delta: int) -> void:

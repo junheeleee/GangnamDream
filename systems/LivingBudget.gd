@@ -32,25 +32,53 @@ static func price(index: int) -> int:
 
 const WORK := "field_shifts"
 const COPY := preload("res://locale/first_shifts.json")
-const WEEKLY := 35000
+const WEEKLY := 50000
+const SHORT_PAY := 40000
 const EXTRA_PAY := 120000
 const COVER_PAY := 70000
 const MAX_SHIFTS := 5
 const COVER := "dispatch_cover"
 const REQUESTS := "dispatch_requests"
-const PIECES := {"base": 5, "relief": 9, "intro": 7, "dock": 10, "night": 24, "extra": 14, "regular": 12, "cover": 9, "store": 8, "delivery": 4}
+const PIECES := {"base": 5, "relief": 9, "intro": 7, "dock": 10, "night": 24, "extra": 14, "regular": 12, "cover": 9, "store": 8, "day": 10, "early": 4, "delivery": 4}
 # Only finished, error-free shifts qualify. Old receipts remain valid as-is.
 const BASE_WORK := "warehouse_basics"
 const CLEAN_REQUIRED := 3
-const BATCH := {"base": 3, "relief": 5, "dock": 6, "night": 9, "extra": 7, "regular": 6, "cover": 5, "store": 5, "delivery": 2}
-const HEALTH_BY_LOAD := [2, 2, 1, -1, -3, -6, -8]
-const STRESS_BY_LOAD := [0, 0, 1, 2, 4, 7, 9]
-const GIGS := ["cover", "store", "delivery", "duty"]
+const BATCH := {"base": 3, "relief": 5, "dock": 6, "night": 9, "extra": 7, "regular": 6, "cover": 5, "store": 5, "day": 7, "early": 2, "delivery": 2}
+# The regular weekly routine already grants recovery and charges its base
+# shift. A salaried worker gives up evenings in addition to that routine.
+const REST := [2, 2, 1, 1, 1, 0]
+const OVERTIME := [0, -1, -2, -3, -5, -7]
+const STRAIN_GIG := [0, 0, 0, 1, 1, 1]
+const STRAIN_STAFF := [0, 1, 2, 3, 5, 7]
+const GIGS := ["cover", "store", "delivery", "duty", "day", "early"]
 const CHECK_BONUS := 6000
 
 
 static func jobs() -> Array:
-	return GIGS if on_staff() else GIGS.slice(0, 3)
+	var options := ["cover", "store", "delivery"]
+	if on_staff():
+		options.append("duty")
+	options.append("day")
+	return options
+
+
+# Only an evening the player actually spent can displace the last full shift.
+# No dated booking, unresolved offer or old dinner may take away an option.
+static func evening(week: int) -> String:
+	var prep: Dictionary = GameState.flags.get("hanbit_fieldwork", {})
+	if int(prep.get("study_week", -1)) == week:
+		return "study"
+	var reads: Dictionary = GameState.flags.get("full_story_flow_preview", {}).get("read_receipts", {})
+	for row in reads.get(str(week), []):
+		if row.get("event_id") == "arc_daeun_02_regular" and int(row.get("choice_index", -1)) in [0, 2]:
+			return "dinner"
+	return ""
+
+
+static func available(week: int, number: int) -> Array:
+	if number == MAX_SHIFTS and not evening(week).is_empty():
+		return ["early"]
+	return jobs()
 
 
 static func passes() -> int:
@@ -58,7 +86,9 @@ static func passes() -> int:
 
 
 static func trade(kind: String) -> String:
-	return kind if kind in GIGS else "cover"
+	if kind == "day":
+		return "store"
+	return kind if kind in ["store", "delivery", "duty"] else "cover"
 
 
 # The receipt is rendered before MainGame records this shift. Pass its result
@@ -108,6 +138,8 @@ static func load_size(kind: String, passed: int, pending := "", errors := 0) -> 
 
 
 static func wage(kind: String, passed: int, correct := 0) -> int:
+	if kind == "early":
+		return SHORT_PAY
 	return base_pay(rank_for(passed)) + correct * CHECK_BONUS if kind == "duty" else COVER_PAY
 
 
@@ -164,11 +196,18 @@ static func choice_note(choice: Dictionary) -> String:
 		won(missing if missing else view.free)]
 
 
+static func extra_due(week: int) -> bool:
+	return (week in [2, 6] and GameState.flags.get("extra_dispatch_pair", false) == true) \
+		or (week in [17, 33] and int(GameState.flags.get("hanbit_fieldwork", {}).get("dispatch_week", 0)) == week)
+
+
 static func shift_record(week: int) -> Dictionary:
 	return GameState.flags.get(WORK, {}).get(str(week), {})
 
 
 static func record_shift(week: int, kind: String, sorted_count: int, returns: int) -> bool:
+	if kind == "extra" and not extra_due(week):
+		return false
 	if week != GameState.turn or not PIECES.has(kind) or sorted_count != load_size(kind, passes()) or returns < 0:
 		return false
 	if cover_count(week) + int(GameState.flags.get(BASE_WORK, {}).has(str(week))) >= MAX_SHIFTS:
@@ -190,7 +229,7 @@ static func request_kind(week: int) -> String:
 	var value: Variant = GameState.flags.get(REQUESTS, {}).get(str(week), "")
 	if value is bool:
 		return "cover" if value else "" # First-shift prototype
-	return value if value is String and value in GIGS else ""
+	return value if value is String and value in GIGS and value != "early" else ""
 
 
 static func requested(week: int) -> bool:
@@ -224,8 +263,9 @@ static func cover_pay(week: int) -> int:
 # and derives pay again from validated quantities, never from a UI amount.
 static func add_cover(week: int, booked: int, count: int, returns: int, kind := "cover", correct := 0) -> bool:
 	var done := int(GameState.flags.get(BASE_WORK, {}).has(str(week))) + int(not shift_record(week).is_empty())
-	if week != GameState.turn or booked < 0 or maxi(done, booked) + cover_count(week) >= MAX_SHIFTS \
-			or kind not in jobs() or returns < 0 or count != load_size(kind, passes()) \
+	var number := maxi(done, booked) + cover_count(week) + 1
+	if week != GameState.turn or booked < 0 or number > MAX_SHIFTS \
+			or kind not in available(week, number) or returns < 0 or count != load_size(kind, passes()) \
 			or GameState.flags.get(BOOK, {}).has(str(week)):
 		return false
 	if kind == "duty":
@@ -246,15 +286,49 @@ static func add_cover(week: int, booked: int, count: int, returns: int, kind := 
 	return true
 
 
-# Weekly costs apply once after the ordinary livelihood/recovery receipt.
-# A salary still leaves less time to recover when moonlighting.
-static func workload(week: int, worked: int, short: bool) -> Dictionary:
+# Packed loads prove which shifts started with the shortcut. A third clean
+# finish never discounts its own effort retroactively. A spot check still
+# has fewer items than the original load. Office checks use the earned rank.
+static func effort(kind: String, quantity: int) -> Vector2i:
+	var skilled := quantity > 0 and quantity < int(PIECES.get(kind, 0))
+	match kind:
+		"early": return Vector2i(1, 0)
+		"night", "extra": return Vector2i(3 if skilled else 4, 2)
+		"day": return Vector2i(0, 1 if skilled else 2)
+		"store": return Vector2i(1, 2 if skilled else 3)
+		"delivery": return Vector2i(1 if skilled else 2, 1)
+		"duty": return Vector2i(0, 2 if quantity > 3 else 3)
+		_: return Vector2i(2 if skilled else 3, 0)
+
+
+static func strain_note(kind: String, quantity: int) -> String:
+	var burden := effort(kind, quantity)
+	return phrase("effort") % ["●".repeat(burden.x) if burden.x > 0 else "–", "●".repeat(burden.y) if burden.y > 0 else "–"]
+
+
+static func week_effort(week: int, worked: int, pending: Array) -> Vector2i:
+	var key := str(week)
+	var rows: Array = GameState.flags.get(COVER, {}).get(key, []).duplicate()
+	for book in [BASE_WORK, WORK]:
+		var shift: Dictionary = GameState.flags.get(book, {}).get(key, {})
+		if not shift.is_empty():
+			rows.append(shift)
+	rows.append_array(pending)
+	# Older calendar saves need not have an itemized base shift.
+	var load := effort("base", 0) * maxi(0, worked - rows.size())
+	for row in rows:
+		load += effort(str(row.get("kind", "cover")), int(row.get("sorted", 0)))
+	return load
+
+
+static func workload(week: int, worked: int, short: bool, pending: Array = []) -> Dictionary:
 	var employed := not GameState.current_job.is_empty()
-	var load_index := clampi(worked + int(employed), 0, MAX_SHIFTS + 1)
-	var hp := int(HEALTH_BY_LOAD[load_index])
-	var stress := int(STRESS_BY_LOAD[load_index])
-	if employed:
-		hp = mini(hp, 0)
+	var shifts := clampi(worked, 0, MAX_SHIFTS)
+	var load := week_effort(week, shifts, pending)
+	var hp := int(OVERTIME[shifts] if employed else REST[shifts])
+	var stress := int(STRAIN_STAFF[shifts] if employed else STRAIN_GIG[shifts])
+	hp -= int(load.x >= 9) + int(load.x >= 12)
+	stress += int(load.y >= 4) + int(load.y >= 6) + int(load.y >= 8) + int(load.y >= 11)
 	var streak := 0
 	if short:
 		var prior: Dictionary = GameState.flags.get(BOOK, {}).get(str(week - 1), {})
@@ -272,12 +346,12 @@ static func workload(week: int, worked: int, short: bool) -> Dictionary:
 
 # Estimate the cash left after reserving all remaining basics, even if they
 # cannot be paid. Health covers this week only. Do not draw a random event.
-static func forecast(worked: int, earnings: int, routine: Dictionary = {}) -> Dictionary:
+static func forecast(worked: int, earnings: int, routine: Dictionary = {}, pending: Array = []) -> Dictionary:
 	var week := int(GameState.turn)
 	var view := position()
 	var available := earnings + int(routine.get("money", 0))
 	var short := basic_cost(week) > maxi(0, roundi(GameState.money) + available)
-	var impact := workload(week, worked, short)
+	var impact := workload(week, worked, short, pending)
 	var health := clampi(int(GameState.health) + int(routine.get("health", 0)), 0, 100)
 	health = clampi(health + int(impact.health), 0, 100)
 	var tide := preload("res://systems/BodyTide.gd").take_week(GameState.flags.duplicate(), week, GameState.event_log)
@@ -307,7 +381,7 @@ static func settle_week(week: int, scheduled := 0) -> Dictionary:
 	if week != GameState.turn or history.has(str(week)):
 		return {}
 	var shift := shift_record(week)
-	var extra := EXTRA_PAY if week in [2, 6] and shift.get("kind") == "extra" else 0
+	var extra := EXTRA_PAY if (week in [2, 6] or extra_due(week)) and shift.get("kind") == "extra" else 0
 	var covers := cover_count(week)
 	extra += cover_pay(week)
 	var due_now := basic_cost(week)

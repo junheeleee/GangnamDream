@@ -59,14 +59,24 @@ func _ready() -> void:
 	GameState.turn = 1
 	GameState.money = 498800
 	var opening := B.position()
-	check(B.balance(opening, -opening.grant).ends_with(B.won(256200)), "month one gap")
-	check(B.balance(opening).ends_with(B.won(43800)) and opening.week == 10950, "grant after rent")
+	check(B.balance(opening, -opening.grant).ends_with(B.won(301200)), "month one gap")
+	check(B.balance(opening).ends_with(B.won(1200)) and opening.shortfall == 1200 and opening.week == 0, "grant after rent")
 	check(GameState.money == 498800 and GameState.claim_initial_settlement_subsidy(), "preview paid early")
-	check(B.position().grant == 0 and B.position().week == 10950 and not GameState.claim_initial_settlement_subsidy(), "double grant")
+	check(B.position().grant == 0 and B.position().week == 0 and B.position().shortfall == 1200 and not GameState.claim_initial_settlement_subsidy(), "double grant")
 	GameState.money = 498800
-	check(B.position().reserve == 105000 and B.position().week == 0, "first groceries")
+	check(B.position().reserve == 150000 and B.position().week == 0, "first groceries")
 	check(H.scheduled_event(5, {H.RECEIPT[H.APPLICATION]: true}) == H.INTERVIEW, "legacy interview")
 	check(H.scheduled_event(17, {H.RECEIPT[H.INTERVIEW]: true}) == H.OFFER, "legacy offer")
+	var old_flags := {H.RECEIPT[H.INTERVIEW]: true, H.RECEIPT[H.OFFER]: true}
+	var declined := {"event_id": H.OFFER, "choice_index": 1}
+	var replies := {"read_receipts": {"17": [declined]}}
+	check(H.allows_rescue(old_flags, replies), "legacy refusal")
+	for dates in H.ROUNDS:
+		var current := old_flags.duplicate(true)
+		current[H.PREP] = {"interviewed": dates[2]}
+		check(not H.allows_rescue(current, replies), "old date must not reopen current rescue")
+		var dated := {"read_receipts": {str(dates[3]): [declined]}}
+		check(H.allows_rescue(current, dated), "current dated refusal")
 	H.completed(H.APPLICATION, 1, GameState.flags, 0)
 	check(H.scheduled_event(5, GameState.flags).is_empty() and H.scheduled_event(17, GameState.flags).is_empty(), "auto hire")
 	GameState.turn = 2
@@ -110,10 +120,10 @@ func _ready() -> void:
 	check(not B.add_cover(5, 0, B.load_size("cover", 0), 0), "understated scheduled shifts")
 	check(GameState.money == 1500000, "money before close")
 	var closed := B.settle_week(5, 1)
-	check(closed.cost == 35000 and closed.earned == 280000 and B.cover_count(5) == 4, "close ledger")
-	check(B.settle_week(5, 1).is_empty() and GameState.money == 1745000 and not B.requested(5), "replay")
+	check(closed.cost == 50000 and closed.earned == 280000 and B.cover_count(5) == 4, "close ledger")
+	check(B.settle_week(5, 1).is_empty() and GameState.money == 1730000 and not B.requested(5), "replay")
 	GameState.turn = 6
-	check(B.cover_count(6) == 0 and B.position().reserve == 105000, "new week")
+	check(B.cover_count(6) == 0 and B.position().reserve == 150000, "new week")
 	for i in 5:
 		check(B.add_cover(6, 0, B.load_size("cover", 0), 0), "missing unscheduled shift")
 	check(not B.add_cover(6, 0, B.load_size("cover", 0), 0), "six covers")
@@ -125,6 +135,7 @@ func _ready() -> void:
 	await _live_shift()
 	await _service_shifts()
 	await _check_shift_rhythm()
+	await _check_evenings()
 	await preload("res://tools/AudioMixClock.gd").stop_and_drain(get_tree())
 	print("CHAPTER_STORY_TEST failures=", failures, " chapter_ends=", combinations.size(), " pad=", committed)
 	get_tree().quit(1 if failures else 0)
@@ -202,13 +213,13 @@ func _service_shifts() -> void:
 	GameState.turn = 26
 	GameState.money = -842700
 	GameState.flags = {B.REQUESTS: {"26": true}}
-	check(B.position().gap == 947700, "missed debt before payday")
+	check(B.position().gap == 992700, "missed debt before payday")
 	check(B.request_kind(26) == "cover", "old reservation")
 	B.toggle_request(26, "store")
 	check(B.request_kind(26) == "store", "replace without pay")
 	B.toggle_request(26, "store")
 	B.toggle_request(26, "duty")
-	check(not B.requested(26) and B.jobs().size() == 3, "duty before hiring")
+	check(not B.requested(26) and B.jobs() == ["cover", "store", "delivery", "day"], "duty before hiring")
 	GameState.flags[H.PREP] = {"started": 25}
 	GameState.current_job = {"id": "job_03"}
 	GameState.flags["job_started_turn"] = 25
@@ -270,7 +281,7 @@ func _service_shifts() -> void:
 		check(panel.pay == (60000 if job == "duty" else 70000), "bonus paid for correction")
 		check(B.add_cover(26, 0, panel.index, panel.returns, job, panel.correct), "service receipt")
 		await _tap(panel, panel.NEXT_JOB.get_center())
-		check(panel.next_kind == ("delivery" if job == "store" else "cover"), "mouse job picker")
+		check(panel.next_kind == ("delivery" if job == "store" else "day"), "mouse job picker")
 		await _press(JOY_BUTTON_B)
 		check(not is_instance_valid(panel), "service closure")
 	check(B.cover_pay(26) == 130000 and GameState.money == -842700, "receipt before settlement")
@@ -313,8 +324,8 @@ func _check_shift_rhythm() -> void:
 	check(B.add_cover(9, 1, 5, 1, "store"), "checkout correction")
 	check(B.load_size("store", 0) == 6, "one spot check after correction")
 	var row := B.settle_week(9, 1)
-	check(row.worked == 5 and GameState.health == 44 and GameState.mental == 53, "health and real stress")
-	check(B.settle_week(9).is_empty() and GameState.health == 44 and GameState.mental == 53, "double fatigue")
+	check(row.worked == 5 and GameState.health == 50 and GameState.mental == 55, "health and real stress")
+	check(B.settle_week(9).is_empty() and GameState.health == 50 and GameState.mental == 55, "double fatigue")
 	GameState.turn = 10
 	check(B.add_cover(10, 0, 6, 0, "store") and B.load_size("store", 0) == 5, "clear spot check")
 	GameState.flags = {B.BOOK: {"9": {"short": true, "streak": 4}}, "short_week_plan": "meal"}
@@ -324,7 +335,8 @@ func _check_shift_rhythm() -> void:
 	check(meal.health == -4 and walk.health == -5 and walk.stress + 2 == meal.stress, "hunger choice")
 	check(B.workload(10, 1, false).streak == 0, "paid week clears streak")
 	GameState.flags = {}
-	GameState.health = 5
+	GameState.current_job = {"id": "job_03"}
+	GameState.health = 7
 	for confirm in [false, true]:
 		var panel := Service.new()
 		panel.shift_number = 4
@@ -347,3 +359,74 @@ func _check_shift_rhythm() -> void:
 		await _press(JOY_BUTTON_A)
 		check(closed == [confirm], "warning confirmation")
 	print("SHIFT_RHYTHM_CHECKED weekly=5 forecast=1 risk=2")
+
+
+func _check_evenings() -> void:
+	GameState.current_job = {}
+	GameState.flags = {H.PREP: {}, B.WORK: {"1": {"kind": "intro", "sorted": 7, "returns": 0}}}
+	GameState.turn = 13
+	GameState.money = 2400000
+	GameState.health = 60
+	GameState.mental = 60
+	check(B.available(13, 5).has("delivery") and not B.jobs().has("early"), "unspent evening")
+	H.record_training(13, "apply", 3)
+	check(B.available(13, 4) == B.jobs() and B.available(13, 5) == ["early"], "study only trades the fifth shift")
+	check(B.available(14, 5) == B.jobs(), "last week's study")
+	check(B.record_shift(13, "base", 5, 0), "normal morning")
+	check(not B.add_cover(13, 1, 4, 0, "early"), "no early shift on demand")
+	for i in 3:
+		check(B.add_cover(13, 1, B.load_size("store", 0), 0, "store"), "night till")
+	check(B.load_size("day", 0) == 7 and B.load_size("store", 0) == 5, "shared till training")
+	check(not B.add_cover(13, 1, B.load_size("day", 0), 0, "day"), "booked evening full shift")
+	var size := B.load_size("early", 0)
+	var quote := B.forecast(5, 320000, {}, [{"kind": "early", "sorted": size}])
+	check(B.add_cover(13, 1, size, 0, "early"), "midnight handover")
+	check(not B.add_cover(13, 1, size, 0, "early"), "no sixth handover")
+	GameState.add_settled_cash(B.COVER_PAY)
+	var closed := B.settle_week(13, 1)
+	check(closed.earned == 250000 and closed.cost == 50000 and GameState.money == 2670000, "partial pay once")
+	check(quote.health == GameState.health and quote.stress == closed.stress and quote.left == B.position().left - B.position().reserve, "quote equal at close")
+	var receipt := {"event_id": FILM.DAEUN_REGULAR, "choice_index": 0}
+	GameState.flags["full_story_flow_preview"] = {"read_receipts": {"14": [receipt]}}
+	GameState.turn = 14
+	for i in 4:
+		receipt.choice_index = i
+		check((B.available(14, 5) == ["early"]) == (i in [0, 2]), "only the two evening visits")
+	var panel := Service.new()
+	panel.setup("day", 70000, 14)
+	check(panel.auto_scan and panel.boxes.size() == 7 and panel.boxes[0].now < 900, "afternoon till")
+	panel.free()
+	receipt.choice_index = 2
+	var counter := Service.new()
+	counter.shift_number = 4
+	counter.setup("store", 70000, 14)
+	add_child(counter)
+	await get_tree().process_frame
+	check(counter.options == ["early"] and counter.next_kind == "early", "no ghost full shift after dinner")
+	counter._select_next(1)
+	check(counter.next_kind == "early" and not counter.more_focus, "no hidden job selection")
+	counter.queue_free()
+	await get_tree().process_frame
+	GameState.flags = {}
+	var mixed := [{"kind": "base", "sorted": 3}, {"kind": "store", "sorted": 5}, {"kind": "delivery", "sorted": 2}, {"kind": "cover", "sorted": 5}, {"kind": "day", "sorted": 7}]
+	var normal := B.workload(14, 5, false, mixed)
+	var heavy: Array = []
+	for i in 5:
+		heavy.append({"kind": "cover", "sorted": 5})
+	check(B.workload(14, 5, false, heavy).health < normal.health, "heavy work")
+	check(B.effort("cover", 9).x > B.effort("cover", 5).x and B.effort("store", 8).y > B.effort("store", 5).y, "mastery relieves real burden")
+	check(normal.health >= 0 and normal.stress <= 2, "ordinary week")
+	GameState.current_job = {"id": "job_03"}
+	check(B.workload(14, 5, false, mixed).health < normal.health, "full-time job with five shifts")
+	GameState.current_job = {}
+	GameState.turn = 17
+	GameState.flags = {H.PREP: {"submitted": 13}}
+	var opening := int(GameState.money)
+	check(H.take_dispatch(17) and not H.take_dispatch(17), "single foreman booking")
+	check(H.record_training(17, "practice", 3).is_empty() and H.scheduled_event(18, GameState.flags).is_empty(), "interview and dispatch overlap")
+	check(B.extra_due(17) and not B.extra_due(18) and GameState.money == opening, "no wage for booking")
+	check(B.record_shift(17, "base", 5, 0) and B.record_shift(17, "extra", 14, 0), "dawn then late shift")
+	var pay := B.settle_week(17, 2)
+	check(pay.worked == 2 and pay.earned == 120000 and GameState.money == opening + 70000, "dispatch wage less groceries")
+	check(B.settle_week(17, 2).is_empty() and H.opportunity(29, GameState.flags) == "apply", "no duplicate pay or permanent lockout")
+	print("SHIFT_EVENINGS_OK nights=2 short=40000 day=7")

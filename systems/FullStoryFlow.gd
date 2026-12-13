@@ -601,8 +601,8 @@ static func booked_work(week: int) -> int:
 		var answer := _read_record(state, week, "arc_temptation_clean")
 		if not answer.is_empty():
 			regular = int(int(answer.choice_index) == 0)
-	var pair: bool = week in [2, 6] and GameState.flags.get("extra_dispatch_pair", false) == true
-	return regular + int(pair) + int(preload("res://systems/YearOneFilm.gd").shift_booked(week)) + int(_dinner_shift_worked(state, week))
+	var extra := HANBIT.BUDGET.extra_due(week)
+	return regular + int(extra) + int(preload("res://systems/YearOneFilm.gd").shift_booked(week)) + int(_dinner_shift_worked(state, week))
 
 
 static func fieldwork_due(week: int) -> String:
@@ -616,7 +616,7 @@ static func fieldwork_due(week: int) -> String:
 		return "dock"
 	if week == 8 and _integer_equals(_read_record(state, 8, "arc_temptation_clean").get("choice_index"), 0):
 		return "night"
-	if week in [2, 6] and GameState.flags.get("extra_dispatch_pair", false):
+	if HANBIT.BUDGET.extra_due(week):
 		return "extra"
 	if _dinner_shift_worked(state, week):
 		return "relief"

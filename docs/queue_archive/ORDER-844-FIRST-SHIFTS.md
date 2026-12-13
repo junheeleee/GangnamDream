@@ -54,8 +54,21 @@
 
 ## 2026-12-13 주 5일 생계와 시간 충돌
 
-[~] 착수 — 만지는 파일: systems/LivingBudget.gd, systems/FullStoryFlow.gd, systems/HanbitRecruitment.gd, systems/YearOneFilm.gd, scenes/MainGame.gd, scenes/StoryMode.gd, scenes/ui/WorkShift.gd, scenes/ui/ServiceShift.gd, scenes/ui/LivingPlan.gd, scenes/ui/Passbook.gd, locale/first_shifts.json, locale/living_plan.json, tools/ChapterStoryCheck.gd, tools/YearOneDemoCheck.gd, tools/SceneDirectionCheck.gd, tools/FullGameRuntimeTrace.gd, tools/FounderSeries.gd, CLAUDE.md, docs/BALANCE.md, docs/DECISIONS.md, docs/INPUT_MATRIX.md, docs/CODEX_QUEUE.md, docs/WORK_LOG.md 및 이 사양.
+[x] 구현·검증 — 수정 파일: systems/LivingBudget.gd, systems/FullStoryFlow.gd, systems/HanbitRecruitment.gd, scenes/MainGame.gd, scenes/StoryMode.gd, scenes/ui/WorkShift.gd, scenes/ui/ServiceShift.gd, scenes/ui/LivingPlan.gd, locale/first_shifts.json, tools/ChapterStoryCheck.gd, tools/YearOneDemoCheck.gd, tools/SceneDirectionCheck.gd, CLAUDE.md, docs/BALANCE.md, docs/DECISIONS.md, docs/INPUT_MATRIX.md, docs/CODEX_QUEUE.md, docs/WORK_LOG.md 및 이 사양.
 
 사용자가 미취업 주 5일로 3개월 만에 쓰러지는 현상을 반려하고 개선을 지시했다. 직종과 숙련, 본업 유무를 실제 근무로 계산한다. 주 5회와 기본 일당을 유지하고 생계비·통장 예고를 재검토한다. 기존 공채와 사람을 만나러 가는 저녁에 한해 T3 일정 안내와 비용을 연결한다. 새 AP판과 강제 실패는 두지 않는다. 월말, 한 해, 겸업과 무직, 선택의 손익, 저장과 재개를 대조한다.
 
-[~] 착수 — 만지는 파일 추가: tools/HanbitCalendarReplay.gd. 5주 면접·17주 합격을 요구하던 과거 재생 검사를 새 저장의 실제 지원·연습·면접·회신, 10주 고정직 선후와 월급으로 대조한다. 옛 저장의 날짜 검사는 유지한다.
+[x] 검증 범위 추가: tools/HanbitCalendarReplay.gd. 5주 면접·17주 합격을 요구하던 과거 재생 검사를 새 저장의 실제 지원·연습·면접·회신, 10주 고정직 선후와 월급으로 대조한다. 옛 저장의 날짜 검사는 유지한다.
+
+### Mac 2026.12.13.5 검증
+
+- 도달 경로 — SHIFT_EVENINGS_OK nights=2 short=40000 day=7 · HANBIT_CALENDAR_REPLAYS_OK · YEAR_ONE_DEMO_CHECK_OK ×5 · FULL_GAME_RUNTIME_TRACE_RUN_OK weeks=240 story_occurrences=230 ending=jiyeon_man
+- 생산자 ↔ 독자 — systems/HanbitRecruitment.gd:92,102 ↔ systems/LivingBudget.gd:67,199,379 · scenes/StoryMode.gd:10545 ↔ scenes/ui/WorkShift.gd:213 · systems/LivingBudget.gd:324 ↔ tools/ChapterStoryCheck.gd:364
+- 바꾸는 상태 — 미취업 주 5회 혼합 .4 5/5 12주 과로 → .5 15/15 48주 통과, 연말 건강 34~58·생활비 부족 0주. 같은 대표 설정에서 창고 위주 건강 25, 혼합 55, 낮 계산대 59.
+- 포기 시 잃는 것 — 17주 특근 → 18주 v2_hanbit_interview 없음. 29주 재지원·33주 연습 → 38주 면접·41주 입사. 35주 arc_daeun_02_regular 저녁과 산책의 주간 잔액 차이 60,000원.
+- 서사 위치와 계층 — 1년 차 공채·편의점의 기존 선택에 붙는 T3 일정 안내. 새 사건·AP·CG 0. 현재 거처에서 녹음·반장 연락, 기존 편의점 오후·밤 배경과 출고 연출을 사용했다.
+- 닫는 것 — 취업 준비나 다은과 긴 저녁을 보낸 주의 5번째 일반 일감. 단축 근무와 퇴근은 남긴다. 주 5회에 고정 적용하던 건강 −6을 철회했다.
+- 한빛 재생 검사의 첫 대상은 5주·17주 구 달력이었다. 새 달력에서는 10주 야간 고정직 거절 뒤 25주 입사 시 7월 168만·8월 224만, 유지 시 132만과 실제 승진 1회 뒤 147만 원을 관측했다. 옛 17주와 새 25·41주 회신을 분리했다. 이전 마감은 재계산하지 않는다.
+- 일회성 자동 검증 — 44회·2,078주·직접 근무 8,262건. 48주 완주 41회, 과로 3회. 혼합 주 5회 대표 경로의 방향키와 확인 2,734회. 마지막 예고와 관측을 비교한 1,998주 중 14주의 건강 차이는 월 경계에서 발생했다. 급여·통장·접근성·영어·몸의 여파·연속성·전체 경제 밴드를 표적 검사했다. 5언어 3해상도 180장 자동 배치 검사, 5언어 데모 저장 재개와 승계, 본편 240주 한 경로를 따로 확인했다.
+- 한계 — experience_grammar_check의 기존 StoryMode 리터럴 7개는 변경 전 파일로도 동일하다. ControllerSemanticCheck의 입력 판정은 통과했으나 이전과 같이 종료 시 자원 2개가 남았다. 전체 감사·실제 패드 피로·원어민·출시 승인은 미판정이다.
+- 승격은 BALANCE의 주 5일의 생계와 숙련, DECISIONS의 미취업 근무와 약속한 시간, INPUT_MATRIX의 Paid shifts. 다음 확인은 주간·야간 부담을 처음 구분하는 순간과 17주 대타 제안의 실제 체감이다.

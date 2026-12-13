@@ -30,13 +30,13 @@ func setup(id: String, wage: int, week: int) -> void:
 	rng.seed = 7193 * serial
 	var amount := B.load_size(kind, B.passes())
 	match kind:
-		"store":
+		"store", "day":
 			# The scanner feeds the next item after three clean shifts.
-			auto_scan = amount < B.PIECES.store
+			auto_scan = amount < B.PIECES[kind]
 			held = auto_scan
 			var expired := rng.randi_range(2, 3)
 			for n in amount:
-				var now := 1150 + n * 9 + rng.randi_range(0, 6)
+				var now := (810 if kind == "day" else 1150) + n * 9 + rng.randi_range(0, 6)
 				var life := rng.randi_range(1, 94)
 				var discard := rng.randi_range(1, amount - n) <= expired
 				expired -= int(discard)
@@ -69,7 +69,7 @@ func setup(id: String, wage: int, week: int) -> void:
 
 
 func _background() -> String:
-	return {"store": "convenience_night", "delivery": "aruba_delivery", "duty": "office_night"}[kind]
+	return {"store": "convenience_night", "day": "convenience_afternoon", "delivery": "aruba_delivery", "duty": "office_night"}[kind]
 
 
 func _on_land() -> void:
@@ -90,7 +90,7 @@ func _on_land() -> void:
 
 func _closing_line() -> String:
 	match kind:
-		"store": return B.phrase("store_end") % [counts[0], counts[1]]
+		"store", "day": return B.phrase("store_end") % [counts[0], counts[1]]
 		"delivery": return B.phrase("delivery_end")
 	var next := B.rank_for(_next_passes())
 	var line := B.line("promote") % B.line("duty%d" % next) if next > rank else B.line("perfect" if not returns else "late")
@@ -134,7 +134,7 @@ func _alternate() -> Vector2i:
 
 
 func _confirm() -> void:
-	if kind == "store" and not held:
+	if kind in ["store", "day"] and not held:
 		_pick()
 		return
 	blocked = false
@@ -164,7 +164,7 @@ func _hit(at: Vector2) -> int:
 				var cell := Vector2i(x, y)
 				if at.distance_to(_map_point(cell)) < 50.0:
 					return 10 + y * GRID.x + x
-	elif kind == "store" and not held:
+	elif kind in ["store", "day"] and not held:
 		if SCANNER.has_point(at):
 			return 2
 	else:
@@ -207,7 +207,7 @@ func _service_input(event: InputEvent) -> bool:
 	elif event.is_action_pressed("ui_accept"):
 		ControllerHints.track_input_source(event)
 		_confirm()
-	elif event.is_action_pressed("ui_cancel") and kind == "store" and not auto_scan:
+	elif event.is_action_pressed("ui_cancel") and kind in ["store", "day"] and not auto_scan:
 		held = false
 		wrong = false
 		queue_redraw()
@@ -235,8 +235,8 @@ func _draw_service() -> bool:
 	if kind == "delivery":
 		_draw_map(row.stop)
 		return true
-	var scanning := kind == "store" and not held
-	if kind == "store":
+	var scanning := kind in ["store", "day"] and not held
+	if kind in ["store", "day"]:
 		_draw_counter(row)
 	else:
 		_draw_slip(row)

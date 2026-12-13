@@ -10539,6 +10539,10 @@ func _show_choices():
 		group.add_child(btn)
 		if not _read_only_replay and FULL_STORY_FLOW.is_full_run():
 			var note := LIVING.choice_note(ch)
+			if _current.get("id") == YEAR_ONE_CONTINUITY.DAEUN_REGULAR and i in [0, 2] and LIVING.evening(GameState.turn).is_empty():
+				if not note.is_empty():
+					note += "   ·   "
+				note += LIVING.phrase("dinner_time") % LIVING.won(LIVING.SHORT_PAY)
 			if not note.is_empty():
 				var price := UIStyle.make_label(note, 16, "#e4c794")
 				price.clip_text = false

@@ -43,7 +43,14 @@ static func allows_rescue(flags: Dictionary, full_session: Dictionary) -> bool:
 		return true
 	if flags.get(RECEIPT[OFFER], false):
 		var reads: Dictionary = full_session.get("read_receipts", {})
-		for read in reads.get(str(WEEK[OFFER]), []):
+		var reply_week: int = WEEK[OFFER]
+		if flags.has(PREP):
+			reply_week = 0
+			for dates in ROUNDS:
+				if int(flags[PREP].get("interviewed", 0)) == dates[2]:
+					reply_week = dates[3]
+					break
+		for read in reads.get(str(reply_week), []):
 			if read.get("event_id") == OFFER and read.get("choice_index") == 1:
 				return true
 	return false
@@ -82,10 +89,22 @@ static func opportunity(week: int, flags: Dictionary) -> String:
 	return ""
 
 
+static func take_dispatch(week: int) -> bool:
+	if GameState.turn != week or not GameState.current_job.is_empty() or opportunity(week, GameState.flags) != "practice":
+		return false
+	var prep: Dictionary = GameState.flags[PREP]
+	if int(prep.get("study_week", 0)) == week or int(prep.get("last_mail", 0)) == week or BUDGET.extra_due(week):
+		return false
+	prep["dispatch_week"] = week
+	return true
+
+
 static func record_training(week: int, action: String, quality: int) -> String:
 	var flags := GameState.flags
-	if action not in ["apply", "practice"] or opportunity(week, flags) != action:
+	if action not in ["apply", "practice"] or opportunity(week, flags) != action or BUDGET.extra_due(week):
 		return ""
+	# The evening was spent even when the application fell through.
+	flags[PREP]["study_week"] = week
 	if quality < 2:
 		return BUDGET.line("failed") + (" " + BUDGET.line("later") % 8 if week < 29 else "")
 	if action == "apply":

@@ -8,7 +8,7 @@ During a story, LB or Q opens the passbook. Select a job and then a week. Select
 
 At clock-out, South continues booked work or leaves by default. Up and Down change the next optional job. RT or Page Down accepts the displayed job directly. Right and South are equivalent. East exits optional work. A fifth completion closes admission until the next week.
 
-When a further shift risks exhausting Health or Mental, the first acceptance displays a warning and selects Clock out. RT cannot confirm it. Choose Right, then South to proceed, or make a separate deliberate click. An unsafe roster booking can be declined before the work starts. The next two highlighted delivery stops can be served in either order. After three clean store shifts the scanner presents the expiry time directly.
+When a further shift risks exhausting Health or Mental, the first acceptance displays a warning and selects Clock out. RT cannot confirm it. Choose Right, then South to proceed, or make a separate deliberate click. An unsafe roster booking can be declined before the work starts. The next two highlighted delivery stops can be served in either order. Day and night shifts share checkout experience. After three clean shifts the scanner presents the expiry time directly. The passbook and the next job show relative physical and mental effort. When an evening commitment leaves only the short midnight load for shift five, the arrows disappear and Up or Down cannot change focus. RT still takes the quoted job. The overnight offer during hiring needs an explicit reply and work completion.
 
 ## Table controls
 

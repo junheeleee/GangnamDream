@@ -7248,16 +7248,22 @@ func _finish_fieldwork(week: int) -> bool:
 		var wage := _scheduled_pay(kind)
 		# A calendar request predates the week's story costs. Give the player
 		# a safe exit even when no regular shift precedes the reservation.
-		if kind == request and LIVING.cover_count(week) == 0 and LIVING.forecast(count + 1, total + wage, routine).risk:
+		var dispatch := kind == "extra" and int(GameState.flags.get(HANBIT.PREP, {}).get("dispatch_week", 0)) == week
+		if (dispatch or (kind == request and LIVING.cover_count(week) == 0)) and LIVING.forecast(
+				count + 1, total + wage, routine, [{"kind": kind, "sorted": LIVING.load_size(kind, LIVING.passes())}]).risk:
 			var proceed := await _field_reading(LIVING.phrase("reserved_risk"),
 				[LIVING.phrase("clock"), LIVING.phrase("risk_yes")])
 			SceneTransition.cover_card_exit()
 			if proceed != 1:
 				_planning = false
+				if dispatch:
+					GameState.flags[HANBIT.PREP].erase("dispatch_week")
+					booked -= 1
+					continue
 				break
 		if kind == "intro":
 			await _field_reading(LIVING.phrase("call") % LIVING.won(wage))
-		var work: SHIFT_SCENE = SERVICE_SCENE.new() if kind in ["store", "delivery", "duty"] else SHIFT_SCENE.new()
+		var work: SHIFT_SCENE = SERVICE_SCENE.new() if kind in ["store", "day", "delivery", "duty"] else SHIFT_SCENE.new()
 		work.shift_number = count + 1
 		work.week_total = total + wage
 		work.routine = routine
@@ -7288,16 +7294,20 @@ func _scheduled_pay(kind: String) -> int:
 	match kind:
 		"extra": return LIVING.EXTRA_PAY
 		"dock": return YEAR_ONE_FILM.SHIFT_PAY
-		"duty": return LIVING.wage(kind, LIVING.passes())
+		"duty", "early": return LIVING.wage(kind, LIVING.passes())
 	return FULL_STORY_FLOW.APPROVED_UNEMPLOYED.money
 
 
 func _recruitment_mail(week: int, action: String) -> void:
 	_planning = true
 	_full_story_seal_surface()
-	var prompt := LIVING.phrase(action)
+	var prompt := LIVING.phrase("recording" if action == "practice" else "apply")
 	if action == "apply" and week == 13 and GameState.flags.get("extra_dispatch_pair") == false:
 		prompt += "\n\n" + LIVING.phrase("history")
+	var offer := action == "practice" and GameState.current_job.is_empty()
+	if offer:
+		prompt += "\n\n" + LIVING.phrase("night_call") % LIVING.won(LIVING.EXTRA_PAY)
+	prompt += "\n\n" + LIVING.phrase("study_time") % LIVING.won(LIVING.SHORT_PAY)
 	var submit := LIVING.phrase("submit" if action == "apply" else "rehearse")
 	var reply := await _field_reading(prompt, [submit, LIVING.phrase("skip")])
 	var quality := -1
@@ -7306,11 +7316,16 @@ func _recruitment_mail(week: int, action: String) -> void:
 		job_hunt_game.open(0 if action == "apply" else 1)
 		var result: Array = await job_hunt_game.closed
 		_exit_minigame_overlay()
-		GameState.modify_stat("stress", int(result[0]))
+		GameState.modify_hidden_stat("stress", int(result[0]))
 		quality = int(result[1])
 		var mail := HANBIT.record_training(week, action, quality)
 		if not mail.is_empty():
 			await _field_reading(mail)
+	elif offer:
+		var answer := await _field_reading(LIVING.phrase("night_reply") % LIVING.won(LIVING.EXTRA_PAY),
+			[LIVING.phrase("pass_night"), LIVING.phrase("take_night")])
+		if answer == 1 and not HANBIT.take_dispatch(week):
+			push_error("The dated shift no longer matches the open interview")
 	GameState.flags[HANBIT.PREP]["last_mail"] = week
 	_planning = false
 	SceneTransition.cover_card_exit()

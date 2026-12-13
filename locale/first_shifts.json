@@ -448,11 +448,11 @@
     "zh-TW": "倉庫"
   },
   "tab_store": {
-    "ko": "편의점",
-    "en": "Store",
-    "ja": "コンビニ",
-    "zh-CN": "便利店",
-    "zh-TW": "便利商店"
+    "ko": "야간 계산",
+    "en": "Night till",
+    "ja": "夜レジ",
+    "zh-CN": "夜班",
+    "zh-TW": "夜班"
   },
   "tab_delivery": {
     "ko": "배달",
@@ -915,5 +915,96 @@
     "ja": "歩いて交通費を浮かす  ·  ストレスを2軽減",
     "zh-CN": "步行省车费  ·  压力少增2",
     "zh-TW": "步行省車費  ·  壓力少增2"
+  },
+  "day": {
+    "ko": "편의점  ·  주간 계산대",
+    "en": "Store  ·  Day shift",
+    "ja": "コンビニ  ·  昼のレジ",
+    "zh-CN": "便利店  ·  白班收银",
+    "zh-TW": "便利商店  ·  白班收銀"
+  },
+  "tab_day": {
+    "ko": "주간 계산",
+    "en": "Day till",
+    "ja": "昼レジ",
+    "zh-CN": "白班",
+    "zh-TW": "白班"
+  },
+  "early": {
+    "ko": "출고  ·  자정 퇴근",
+    "en": "Dispatch  ·  Off at midnight",
+    "ja": "出荷  ·  0時上がり",
+    "zh-CN": "出库  ·  零点下班",
+    "zh-TW": "出貨  ·  午夜下班"
+  },
+  "recording": {
+    "ko": "한빛유통 서류 전형에 붙었다. 휴대폰에 대고 첫 답변을 녹음했다. “저는……”\n\n네 번을 들어도 그 뒤엔 냉장고 돌아가는 소리뿐이었다.",
+    "en": "I made it past the Hanbit résumé screen. I recorded my first answer on my phone. “I…”\n\nI played it four times. All I could hear after that was the fridge.",
+    "ja": "ハンビット流通の書類選考を通過した。スマホに最初の答えを吹き込んだ。「私は……」\n\n四度聞き直しても、そのあとは冷蔵庫の音しかしなかった。",
+    "zh-CN": "我通过了Hanbit 流通的简历筛选。我对着手机录下第一句回答。“我……”\n\n听了四遍，后面都只有冰箱的嗡嗡声。",
+    "zh-TW": "我通過了Hanbit 流通的書面審查。我對著手機錄下第一句回答。「我……」\n\n聽了四遍，後面都只有冰箱的嗡嗡聲。"
+  },
+  "study_time": {
+    "ko": "오늘 저녁을 취업 준비에 쓰면 이번 주 다섯 번째 일은 자정에 끝나는 출고 대타(%s)만 가능하다.",
+    "en": "If I study tonight, the only fifth shift I can fit in this week ends at midnight. Dispatch pays %s for it.",
+    "ja": "今晩を就活に使うと、今週の5回目は深夜0時までの出荷の代勤（%s）しか入れない。",
+    "zh-CN": "今晚用来准备求职的话，本周第五班只能接零点下班的出库短班（%s）。",
+    "zh-TW": "今晚用來準備求職的話，本週第五班只能接午夜下班的出貨短班（%s）。"
+  },
+  "dinner_time": {
+    "ko": "이 저녁을 비우면 5번째 근무는 단축 출고만 가능  ·  %s",
+    "en": "Evening booked  ·  Shift 5 limited to short dispatch (%s)",
+    "ja": "夜の予定を入れると5回目は短時間の出荷のみ（%s）",
+    "zh-CN": "留出今晚，第五班只能接出库短班（%s）",
+    "zh-TW": "留出今晚，第五班只能接出貨短班（%s）"
+  },
+  "early_study": {
+    "ko": "취업 준비에 쓴 저녁  ·  자정까지 %d건",
+    "en": "Job preparation  ·  %d parcels by midnight",
+    "ja": "就活の夜  ·  0時までに%d件",
+    "zh-CN": "晚上准备求职  ·  零点前%d件",
+    "zh-TW": "晚上準備求職  ·  午夜前%d件"
+  },
+  "early_dinner": {
+    "ko": "다은과 보낸 저녁  ·  자정까지 %d건",
+    "en": "Evening with Daeun  ·  %d parcels by midnight",
+    "ja": "ダウンと過ごした夜  ·  0時までに%d件",
+    "zh-CN": "和多恩共度的夜晚  ·  零点前%d件",
+    "zh-TW": "和多恩共度的夜晚  ·  午夜前%d件"
+  },
+  "effort": {
+    "ko": "몸 %s  마음 %s",
+    "en": "Body %s  Mind %s",
+    "ja": "体 %s  心 %s",
+    "zh-CN": "体力 %s  精力 %s",
+    "zh-TW": "體力 %s  精力 %s"
+  },
+  "night_call": {
+    "ko": "녹음 위로 반장 문자가 떴다. “오늘 밤 한 차만 더 받아 줄래요? %s.”\n연습을 마칠 때쯤이면 막차는 벌써 창고를 떠나고 없을 거다.",
+    "en": "The foreman’s text slid over the recording. “One more truck tonight? %s.”\nBy the time I finished practicing, the last truck would be gone.",
+    "ja": "録音画面に班長のメッセージが重なった。「今夜もう一台頼める？　%s」\n練習が終わる頃には、最後のトラックはもう倉庫を出ている。",
+    "zh-CN": "录音界面上跳出班长的短信。“今晚再接一车？%s。”\n等我练完，最后一辆车早就开走了。",
+    "zh-TW": "錄音畫面上跳出班長的簡訊。「今晚再接一車？%s。」\n等我練完，最後一輛車早就開走了。"
+  },
+  "night_reply": {
+    "ko": "녹음 파일을 닫았다. “오늘 밤, 아직 자리 있어요?”\n“네. 마지막 차까지 맡아 주면 %s예요.”",
+    "en": "I closed the recording. “Still need someone tonight?”\n“Yes. Stay for the last truck and it’s %s.”",
+    "ja": "録音を閉じた。「今夜、まだ空いてますか」\n「うん、最後のトラックまでで%sだよ」",
+    "zh-CN": "我关掉录音。“今晚还缺人吗？”\n“缺。干到最后一车，给你%s。”",
+    "zh-TW": "我關掉錄音。「今晚還缺人嗎？」\n「缺。做到最後一車，給你%s。」"
+  },
+  "take_night": {
+    "ko": "마지막 차까지 맡는다",
+    "en": "Take the late shift",
+    "ja": "最後の便まで働く",
+    "zh-CN": "接下夜班",
+    "zh-TW": "接下夜班"
+  },
+  "pass_night": {
+    "ko": "오늘은 쉰다",
+    "en": "Take the night off",
+    "ja": "今夜は休む",
+    "zh-CN": "今晚休息",
+    "zh-TW": "今晚休息"
   }
 }

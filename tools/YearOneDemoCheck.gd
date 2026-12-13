@@ -378,7 +378,8 @@ func _book_shifts(story: Node, staff: bool) -> void:
 	var old := get_viewport().gui_get_focus_owner()
 	await _send_key(KEY_Q)
 	var sheet := story.get_node_or_null("Passbook")
-	if not sheet or not sheet.close_button.has_focus() or sheet.roster.trades.size() != (4 if staff else 3):
+	if not sheet or not sheet.close_button.has_focus() or sheet.roster.trades.size() != (5 if staff else 4) \
+			or sheet.roster.jobs.back() != "day" or sheet.roster.jobs.has("duty") != staff:
 		_fail("passbook opening or staff eligibility")
 		return
 	for i in 2:

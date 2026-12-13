@@ -27,6 +27,7 @@ var risk_armed := false
 var risk_frame := 0
 var auto_scan := false
 var next_kind := "cover"
+var options: Array = []
 var correct := 0
 var picker_down := 0
 var shift_number := 1
@@ -79,6 +80,9 @@ func setup(id: String, wage: int, week: int) -> void:
 
 
 func _ready() -> void:
+	options = B.available(GameState.turn, shift_number + 1)
+	if next_kind not in options:
+		next_kind = options[0]
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	z_index = 220
 	mouse_filter = MOUSE_FILTER_STOP
@@ -194,7 +198,8 @@ func _put(cart: int, pos: Vector2) -> void:
 func _select_next(direction: int) -> void:
 	if not _can_add() or risk_armed:
 		return
-	var options := B.jobs()
+	if options.size() < 2:
+		return
 	next_kind = options[posmod(options.find(next_kind) + direction, options.size())]
 	more_focus = true
 	AudioManager.play("paper_handle", -12.0)
@@ -208,7 +213,10 @@ func _can_add() -> bool:
 func projection(again: bool) -> Dictionary:
 	# Future Hanbit bonuses aren't earned yet. Quote the guaranteed rate.
 	var amount := week_total + (B.wage(next_kind, _next_passes()) if again else 0)
-	return B.forecast(shift_number + int(again), amount, routine)
+	var pending := [{"kind": kind, "sorted": boxes.size()}]
+	if again:
+		pending.append({"kind": next_kind, "sorted": B.load_size(next_kind, _next_passes(), kind, returns)})
+	return B.forecast(shift_number + int(again), amount, routine, pending)
 
 
 func _finish(again := false) -> void:
@@ -389,7 +397,7 @@ func _draw() -> void:
 	draw_rect(Rect2(0, 660, 1280, 140), Color(INK, 0.87))
 	_text(B.phrase(kind), 76, 56, 500, 27, PAPER, HORIZONTAL_ALIGNMENT_LEFT, true)
 	_text(B.phrase("assigned") % B.won(pay), 595, 55, 318, 21, GOLD, HORIZONTAL_ALIGNMENT_RIGHT)
-	_text("%s   %02d / %02d" % [B.phrase("progress" if kind in ["store", "delivery", "duty"] else "job"), index, boxes.size()], 932, 55, 266, 22, PAPER, HORIZONTAL_ALIGNMENT_RIGHT, true)
+	_text("%s   %02d / %02d" % [B.phrase("progress" if kind in ["store", "day", "delivery", "duty"] else "job"), index, boxes.size()], 932, 55, 266, 22, PAPER, HORIZONTAL_ALIGNMENT_RIGHT, true)
 	draw_rect(Rect2(76, 78, 1128, 3), METAL.darkened(0.45))
 	draw_rect(Rect2(76, 78, 1128.0 * index / boxes.size(), 3), GOLD)
 	if _draw_service():
@@ -574,14 +582,18 @@ func _draw_receipt() -> void:
 	_forecast_row(B.phrase("month_left"), B.won(now.left), B.won(after.left), 457, after.left < 0)
 	if _can_add():
 		var passed := _next_passes()
-		if not risk_armed:
+		if not risk_armed and options.size() > 1:
 			for r in [PREV_JOB, NEXT_JOB]:
 				draw_rect(r, INK.lerp(PAPER, 0.15))
 				draw_rect(r, GOLD.darkened(0.48), false, 2)
 				_text("↑" if r == PREV_JOB else "↓", r.position.x, 543, r.size.x, 25, GOLD)
 		_text(B.phrase(next_kind) + "    ·    " + B.quote_pay(next_kind, passed), 366, 526, 548, 21, GOLD, HORIZONTAL_ALIGNMENT_CENTER, true)
 		if not risk_armed:
-			_text(B.phrase("load") % B.load_size(next_kind, passed, kind, returns), 366, 560, 548, 17, PAPER)
+			var qty := B.load_size(next_kind, passed, kind, returns)
+			var terms := B.phrase("load") % qty + "   ·   " + B.strain_note(next_kind, qty)
+			if next_kind == "early":
+				terms = B.phrase("early_" + B.evening(GameState.turn)) % qty
+			_text(terms, 323, 560, 634, 17, PAPER)
 	elif shift_number >= B.MAX_SHIFTS:
 		_text(B.phrase("limit"), 256, 544, 768, 21, GOLD)
 	else:
