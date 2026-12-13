@@ -201,6 +201,7 @@ func _second_shop() -> void:
 				check(GameState.money == cash + (fee if split else 0) and GameState.monthly_income == pay + (0 if split else fee), "support ledger")
 				check(LIFE.book().renew.has("support_cost") == (renew == 1), "pivot still charged support")
 				var self_support: bool = not split and support == 1 and renew == 1
+				check(offer.has("night") == self_support, "night terms on wrong card")
 				check(YEARS.pressure(178) == (Vector2i(1, 4) if self_support else Vector2i.ZERO), "support duration")
 				GameState.turn = 184
 				check(LIFE.scene(184).is_empty() != self_support, "unearned relief")

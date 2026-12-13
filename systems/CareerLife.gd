@@ -225,7 +225,6 @@ static func scene(week: int) -> Dictionary:
 	if key == "buy_shop": prompt += "\n" + line("payback")
 	if key == "support":
 		prompt += "\n" + YEARS.CLOCK.card("estimate")
-		if _on_product_payroll(): prompt += "\n" + YEARS.words("oncall")
 	if key == "invoice":
 		prompt += "\n" + line("wage" if GameState.current_job.get("work_title") == "options" else "dividend")
 	if key == "renew":
@@ -262,9 +261,12 @@ static func scene(week: int) -> Dictionary:
 	var cards := []
 	if key == "support" or key == "renew":
 		cards = _shop_terms(key)
+		if key == "support" and _on_product_payroll():
+			story += "\n" + YEARS.CLOCK.card("cycle")
+			prompt += "\n" + YEARS.words("oncall")
 		if key == "renew":
 			story = line(key) + "\n" + YEARS.CLOCK.card("first") % line("invoice_" + ("a" if answer("invoice") == 0 else "b"))
-			if _on_product_payroll() and answer("support") == 1: story += "\n" + YEARS.words("oncall")
+			if _on_product_payroll() and answer("support") == 1: story += "\n" + YEARS.CLOCK.card("cycle")
 	elif week in PROJECT_WEEKS:
 		prompt += "\n" + line("work_terms")
 		cards = YEARS.CLOCK.first_terms()
@@ -298,6 +300,7 @@ static func _shop_terms(key: String) -> Array:
 		if duty == 1:
 			item["when"] = YEARS.CLOCK.card("start")
 			item["mind"] = -5
+			if _on_product_payroll(): item["night"] = YEARS.NIGHT_DUTY
 		else:
 			item["when"] = YEARS.CLOCK.card("external" if duty == 0 else "no_call")
 		result.append(item)

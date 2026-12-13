@@ -88,7 +88,16 @@ static func _cost(parent: HBoxContainer, terms: Dictionary, key: String) -> void
 
 static func height(terms: Array) -> int:
 	if terms.size() != 2: return 76
-	return 192 if terms[0].has("dates") or terms[1].has("dates") else 158
+	for item in terms:
+		if item.has("dates") or item.has("night"): return 192
+	return 158
+
+
+static func _night_mind(shifts: Array) -> String:
+	var losses := PackedStringArray()
+	for shift in shifts:
+		if shift != Vector2i.ZERO: losses.append("−" + str(shift.y))
+	return title("mind") + " " + " · ".join(losses)
 
 
 static func decorate(button: Button, terms: Dictionary, width: float, card_height: int) -> void:
@@ -117,7 +126,7 @@ static func decorate(button: Button, terms: Dictionary, width: float, card_heigh
 	details.offset_top = -inset + 3
 	details.offset_bottom = -11
 	_line(details, Vector2(0, 1))
-	if card_height == 192:
+	if card_height == 192 and not terms.has("night"):
 		_label(details, terms.get("dates", ""), 18, MUTED).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	var costs := HBoxContainer.new()
 	costs.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -126,6 +135,13 @@ static func decorate(button: Button, terms: Dictionary, width: float, card_heigh
 	elif terms.has("when"): _label(costs, terms.when, 18, MUTED)
 	for key in ["hp", "mind", "intel"]:
 		_cost(costs, terms, key)
+	if terms.has("night"):
+		var duty := HBoxContainer.new()
+		duty.alignment = BoxContainer.ALIGNMENT_CENTER
+		_box(details, duty, 17)
+		_label(duty, title("on_duty"), 18, MUTED)
+		_label(duty, _delta("hp", -terms.night[0].x), 19, LOSS, true)
+		_label(duty, _night_mind(terms.night), 19, LOSS, true)
 	var reward := HBoxContainer.new()
 	reward.alignment = BoxContainer.ALIGNMENT_CENTER
 	_box(details, reward, 14)
@@ -143,6 +159,8 @@ static func describe(terms: Dictionary) -> String:
 	elif terms.has("when"): lines.append(terms.when)
 	for key in ["hp", "mind", "intel"]:
 		if terms.has(key): lines.append(_delta(key, int(terms[key])))
+	if terms.has("night"):
+		lines.append(title("on_duty") + " " + _delta("hp", -terms.night[0].x) + " " + _night_mind(terms.night))
 	if terms.has("note"): lines.append(terms.note)
 	if terms.has("won"): lines.append(Budget.won(int(terms.won)))
 	return " · ".join(lines)

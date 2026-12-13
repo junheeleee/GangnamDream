@@ -146,12 +146,14 @@ static func conditions(year: int) -> Dictionary:
 		"strain": (6 if independent else 5) - int(shared), "shared": shared, "covered": covered(year)}
 
 
+const NIGHT_DUTY := [Vector2i(1, 4), Vector2i(1, 3), Vector2i(1, 3), Vector2i.ZERO]
+
+
 static func pressure(week: int) -> Vector2i:
 	if active_support(week):
 		# Three weeks on, one off. Keep the payroll contract active over rest.
 		var slot := (week - int(row("renew").week)) % 4
-		if slot == 3: return Vector2i.ZERO
-		return Vector2i(1, 4 if slot == 0 else 3)
+		return NIGHT_DUTY[slot]
 	if week < 97 or week > 226: return Vector2i.ZERO
 	var y := floori(float(week - 97) / 48)
 	var task := assignment(y)
@@ -252,9 +254,9 @@ static func scene(week: int, key: String, terms: String, bg: String) -> Dictiona
 				elif plan.relay: body += CLOCK.text("relay_pay") % LocaleManager.format_whole_won(task.get("pay", 0))
 				else: body += CLOCK.text("paid_back") if task.get("pay", 0) > 0 else extra("no_fee")
 	else:
-		story = words(key) + "\n" + CLOCK.card("cycle")
+		story = words(key)
 		cards = [{"when": CLOCK.card("hand"), "note": CLOCK.card("month"), "won": -SWITCH},
-			{"when": CLOCK.card("rest"), "note": CLOCK.card("rotation")}]
+			{"when": CLOCK.card("rest"), "night": NIGHT_DUTY, "note": CLOCK.card("rotation")}]
 		body = words(key) + "\n" + words("switch")
 		bg = "office_night"
 	if cards.is_empty(): story = body
