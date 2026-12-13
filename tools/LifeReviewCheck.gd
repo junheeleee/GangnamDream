@@ -24,6 +24,7 @@ func _ready() -> void:
 	_check_couple()
 	_check_markets()
 	_check_contract()
+	_check_paths()
 	await _release_audio_for_exit()
 	for failure in _failures: push_error(failure)
 	if _failures.is_empty():
@@ -136,3 +137,93 @@ func _check_contract() -> void:
 			var edition := REVIEW.edition({"id": "ordinary_life"}, work)
 			var key := "train" if i == 0 else "deal"
 			_expect(edition.title == LIFE.line(key + "Title") and work.beats[0] == LIFE.line(key) and work.aftermath.has(LIFE.line(key + "After")), "father receipt")
+
+
+const PATHS := preload("res://systems/LifePaths.gd")
+
+
+func _path_choice(week: int, id: String, option: int) -> void:
+	GameState.turn = week
+	var cash: int = BUDGET.position().free
+	var offer := PATHS.scene(week,cash)
+	_expect(offer.get("id","") == id, "expected %s at %d, got %s" % [id,week,offer.get("id","none")])
+	if offer.is_empty(): return
+	_expect(not PATHS.commit(offer,option,cash).is_empty(), "empty response " + id)
+	var paid: float = GameState.money
+	_expect(PATHS.commit(offer,option,cash) == "" and GameState.money == paid, "duplicate " + id)
+
+
+func _check_paths() -> void:
+	for lang in ["ko","en","ja","zh-CN","zh-TW"]:
+		LocaleManager.set_language(lang)
+		for key in PATHS.TEXT.data:
+			# A literal percent (or the words “fifteen percent”) is not a placeholder.
+			for token in ["%s", "%d"]:
+				_expect(PATHS.line(key) != "" and PATHS.line(key).count(token) == PATHS.TEXT.data[key].ko.count(token),"path translation "+key)
+		for k in PATHS.OPEN:
+			for suffix in ["Start","End"]:
+				for which in ["","A","B","0","1"]:
+					_expect(not PATHS.line(k+suffix+which).is_empty(), k+suffix+which)
+			for i in 2:
+				_expect(PATHS.line(k+"End"+str(i)+"Title") != PATHS.line(k+"End"+str(1-i)+"Title"),k+" endings")
+		for trade in PATHS.TRADES:
+			reset_life(39)
+			GameState.money = 24000000.0
+			var covers := {}
+			var paid := {}
+			for i in 37:
+				var date := str(i+1)
+				covers[date] = [{"kind":trade,"returns":0}]
+				paid[date] = {"worked":4,"settled":true}
+			GameState.flags[BUDGET.COVER] = covers
+			_expect(PATHS.scene(39,10000000).is_empty(),"unconfirmed labor opened a route")
+			GameState.flags[BUDGET.BOOK] = paid
+			_path_choice(39,"trial",0)
+			_expect(PATHS.trade() == trade,"wrong trade")
+			_path_choice(74,"training",0)
+			GameState.turn = 102
+			_expect(PATHS.scene(102,0).is_empty(), "sold without room for rent")
+			var offer := PATHS.scene(102,BUDGET.position().free)
+			_expect(PATHS.commit(offer,0,0) == "","accepted stale price")
+			_path_choice(102,"bid",0)
+			_expect(PATHS.working() and PATHS.margin(trade,2) == 16000 and PATHS.equity_value() > 0,"owner")
+			var value: float = GameState.get_total_asset_value()
+			_cold_load()
+			_expect(GameState.get_total_asset_value() == value and PATHS.working() and PATHS.scene(102,99999999).is_empty(),"ownership after reload")
+			_path_choice(161,"staff",int(trade=="cover"))
+			_path_choice(200,"risk",int(trade=="cover"))
+			if trade != "cover": _path_choice(224,"exit",int(trade=="delivery"))
+			if trade != "store":
+				_expect(PATHS.equity_value() == 0 and not PATHS.working() and PATHS.margin(trade,4)==0,"disposed business still pays")
+			GameState.turn = 240
+			var work := GameState.CAREER_AFTERWORD.read()
+			var edition := REVIEW.edition({"id":"ordinary_life","title":"initial"},work)
+			_expect(edition.title == PATHS.title(trade) and edition.id == "ordinary_life" and work.beats[0]==PATHS.line(PATHS._page(trade)+"After"),"route echo")
+		reset_life(53)
+		GameState.money = 8200000
+		var assets: float = GameState.get_total_asset_value()
+		_path_choice(53,"moveoneroom",0)
+		_expect(GameState.housing=="oneroom" and GameState.get_total_asset_value()==assets and GameState.money==3200000,"move should preserve net assets")
+		reset_life(61)
+		GameState.flags.notebook_motive_family = true
+		_path_choice(61,"family1",0)
+		GameState.flags.father_passed = true
+		GameState.turn = 182
+		_expect(PATHS.scene(182,0).get("road","")!="family","contacted deceased parent")
+		for mode in 3:
+			reset_life(236)
+			GameState.flags[GameState.FOUNDER_CONTRACT.RESERVED]=201
+			GameState.event_log.append({"event_id":GameState.FOUNDER_CONTRACT.SALE,"turn":235,"choice_index":1})
+			var before: float = GameState.money
+			_path_choice(236,"equity",int(mode>0))
+			if mode>0: _path_choice(238,"transfer",int(mode==2))
+			_cold_load()
+			_expect(GameState.money==before+[800000000,160000000,0][mode] and not GameState.flags.get("startup_exit",false),"alternative sale")
+		reset_life(230)
+		var archived := {}
+		for k in ["bet","trade","crew"]: archived[k+"2"]={"week":217,"pick":1}
+		GameState.flags[PATHS.BOOK]=archived
+		_path_choice(230,"pin",2)
+		_expect(PATHS._chosen()==PATHS.book().pin.road, "ignored pinned memory")
+	LocaleManager.set_language("ko")
+	print("LIFE_PATHS_CHECKED languages=5 industries=3 alternatives=3")
