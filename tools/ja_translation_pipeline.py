@@ -2258,6 +2258,7 @@ def validate_ui_parameterized_contract(
         ("systems/RentReserve.gd", "result", ("amount", "absi(gap)")),
         ("scenes/ui/Passbook.gd", "_ready", ("view.income,true",)),
         ("systems/LivingBudget.gd", "won", ("value",)),
+        ("systems/CareerYears.gd", "scene", ("detail.pay", "task.pay", "int(task.pay)/2")),
         ("systems/InvestmentSystem.gd", "position_text", ("int(row.cost)", "int(row.value)", "int(row.gain),true")),
         ("scenes/ui/MonthlyCloseChart.gd", "_price", ("roundi(value)",)),
         ("systems/TradingSession.gd", "regular_opening", ("roundi(largest)-cost,true",)),
