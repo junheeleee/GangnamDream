@@ -2,7 +2,7 @@
 
 #### [~] ORDER-844 · C6 · 본편 토대
 
-사용자 지시 2026-12-01: "너는 틀만 잡으면서 일단 게임 전체 토대를 다져". 결정: [DECISIONS 2026-12-01](../DECISIONS.md).
+사용자 지시 [DECISIONS 2026-12-01](../DECISIONS.md).
 
 설계·판정: Claude(이 문서). 구현·데이터·자산·빌드: Codex.
 선행: [843 Codex 지시 0](ORDER-843.md)(PR #62 회귀 3건 수리·병합). 그 뒤 이 오더가 843보다 먼저 간다.
@@ -153,7 +153,7 @@
 
 ## 2026-12-14 · 다섯 해의 기억
 
-[x] 구현 — 범위 fbb5b6476, d61a2d7d9, f04d87710. 결말·생계·창업. [기준](../BALANCE.md) · [실측](../WORK_LOG.md).
+[x] 범위 fbb5b6476, d61a2d7d9, f04d87710. 결말·생계·창업. [기준](../BALANCE.md) · [실측](../WORK_LOG.md).
 [~] 초면 관찰 — 월세, 네 번째 근무, 지원, 결산, 결말의 이유. 관찰지 준비, 미수집.
 
-[~] 착수 — 만지는 파일: systems/{DispatchCrew,LivingBudget,LifeReview}.gd, scenes/{MainGame,ui/{WorkShift,DispatchBoard}}.gd, locale/dispatch_crew.json, tools/{DispatchCrewCheck.gd,DispatchCrewCheck.tscn,audit_scope.json}, CLAUDE.md, docs/{CODEX_QUEUE,WORK_LOG,BALANCE,DECISIONS,queue_active/ORDER-844}.md
+[~] 착수 — 만지는 파일: systems/{DispatchCrew,LivingBudget,LifeReview}.gd, scenes/{MainGame,ui/{WorkShift,ServiceShift,DispatchBoard}}.gd, locale/{dispatch_crew,career_life,life_review,first_shifts}.json, tools/{LifeReviewCheck.gd,DispatchCrewCheck.gd,DispatchCrewCheck.tscn,audit_scope.json}, CLAUDE.md, docs/{CODEX_QUEUE,WORK_LOG,BALANCE,DECISIONS,queue_active/ORDER-844}.md
