@@ -154,4 +154,4 @@
 
 [x] [직업과 다섯 해 · 33경로 중 29완주, 기존 전체 저장 검사 실패](../queue_archive/ORDER-844-CAREER-LIVES.md)
 
-[~] 착수 — 만지는 파일: [직업 서사·판로·경력·잔여 검사](../queue_archive/ORDER-844-CAREER-DEPTH.md)
+[x] [직업 37경로·15직종·저장](../queue_archive/ORDER-844-CAREER-DEPTH.md) 다음은 수습·당번·공동점주의 체감 확인.
