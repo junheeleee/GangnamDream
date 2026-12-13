@@ -772,6 +772,7 @@ func _layout() -> void:
 		return
 	var compact := minf(size.x, get_window().size.x) < 1100 or OS.get_environment("SteamDeck") == "1"
 	_tabs.visible = compact
+	_order_position.visible = compact and _basis.visible and _position.visible
 	_quotes_panel.visible = not compact or _tab == "quotes"
 	_order_panel.visible = not compact or _tab == "orders"
 	_middle.visible = not compact or _tab != "orders"
@@ -878,7 +879,7 @@ func _refresh_ticket() -> void:
 	_basis.text = "%s   %s" % [_word("cash_share") if buying else _word("holding_share"), _quote_price(cash) if buying else String.num(qty, 6)]
 	_basis.add_theme_color_override("font_color", Readout.cash_color(cash) if buying else Readout.Brand.PAPER)
 	_order_position.visible = qty > 0.0 and _tabs.visible
-	if _order_position.visible:
+	if qty > 0.0:
 		Readout.position_rows(_order_position, MARKET.position_values(MARKET.position_summary(GameState.portfolio[_selected], price)))
 	var after := cash + float(order.cash_change)
 	var rent := float(GameState.get_housing_expense())
