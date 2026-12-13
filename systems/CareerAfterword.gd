@@ -7,7 +7,9 @@ const LIFE := preload("res://locale/career_life.json")
 
 static func _choice(key: String, week: int = 0) -> Dictionary:
 	var note: Dictionary = YEARS.records().get(key, {})
-	if note.get("pick", -1) not in [0, 1]: return {}
+	# JSON reloads 0 and 1 as floats. Array.has is type-sensitive.
+	var pick: Variant = note.get("pick")
+	if typeof(pick) not in [TYPE_INT, TYPE_FLOAT] or (pick != 0 and pick != 1): return {}
 	var date := int(note.get("week", 0))
 	if date < 1 or date > GameState.turn or (week > 0 and date != week): return {}
 	return note

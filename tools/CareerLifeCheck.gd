@@ -38,12 +38,13 @@ func _ready() -> void:
 		_work_years()
 		_second_shop()
 		_career_years()
+		_afterword()
 		_ending()
 	await _holdem()
 	for failure in failures:
 		push_error(failure)
 	if failures.is_empty():
-		print("CAREER_LIFE_OK languages=5 wedding store startup save shortage holdem annual=15x4 second_shop=8 tiers=3 cases=45x2 night=recurring duty_save=disk")
+		print("CAREER_LIFE_OK languages=5 wedding store startup save shortage holdem annual=15x4 second_shop=8 tiers=3 cases=45x2 night=recurring duty_save=disk signature=15x2 legacy handoff history")
 	get_tree().quit(0 if failures.is_empty() else 1)
 
 
@@ -340,6 +341,86 @@ func _career_years() -> void:
 	check(LIFE.label(intro.id, 0) == YEARS.words("job_13_1_a"), "month after switching language")
 	check(LIFE.year_memory("arc_year5_scene", "").contains(YEARS.words("job_13_1_take0")), "year after switching language")
 	LocaleManager.set_language(original)
+
+
+func _afterword() -> void:
+	for key in YEARS.CODA.data:
+		check(not YEARS.extra(key).strip_edges().is_empty(), "missing work translation " + key)
+	# A handover cannot erase the final say or collect the other person's pay.
+	begin(118, 130000000)
+	LIFE.appoint("job_06", "", 3000000)
+	for week in [118, 128, 138, 164, 176, 211, 216]:
+		GameState.turn = week
+		var day := LIFE.scene(week)
+		check(not day.is_empty(), "no date " + str(week))
+		if day.is_empty(): return
+		LIFE.commit(week, day.id, int(week in [138, 176, 216]))
+	var before: float = GameState.money
+	GameState.turn = 226
+	var sign := LIFE.scene(226)
+	check(sign.get("chapter") == "job_06_signature" and sign.text.contains(YEARS.extra("no_fee")), "handoff final say")
+	var save: Dictionary = GameState.serialize().duplicate(true)
+	LIFE.commit(226, sign.id, 1)
+	check(before == GameState.money and LIFE.scene(226).is_empty(), "unearned pay")
+	check(SaveManager.save_game(10, {}, {"qa_fixture": true}), "save signature")
+	GameState.start_new_game()
+	check(SaveManager.load_game(10) and LIFE.scene(226).is_empty(), "signature replay on disk")
+	GameState.turn = 240
+	var work := GameState.CAREER_AFTERWORD.read()
+
+	check(work.people == YEARS.extra("job_06_after1") and work.beats.has(YEARS.extra("job_06_end1")), "wrong delegate")
+	check(work.images.size() == work.beats.size() and work.titles.size() == work.beats.size(), "lost background")
+	check(GameState.CAREER_AFTERWORD.route().is_empty(), "handoff claimed duty")
+	GameState.load_from_dict(save)
+	LIFE.commit(226, sign.id, 0)
+	GameState.turn = 240
+	var other := GameState.CAREER_AFTERWORD.read()
+	check(before == GameState.money and other.beats != work.beats and other.people != work.people, "cosmetic signature")
+	# The first two covered shifts follow the next accepted task, even after
+	# an intervening year was passed. Neither the old contract nor a rehire pays.
+	GameState.load_from_dict(save)
+	LIFE.book().erase("job_06_3_take0")
+	GameState.turn = 216
+	LIFE.commit(216, "job_06_3_take0", 0)
+	check(YEARS.pressure(216) == Vector2i.ZERO and YEARS.pressure(217) == Vector2i(2, 5) and YEARS.pressure(225) == Vector2i.ZERO, "carry to fifth year")
+	GameState.turn = 226
+	LIFE.commit(226, sign.id, 0)
+	GameState.turn = 240
+	check(GameState.CAREER_AFTERWORD.read().people.contains(YEARS.extra("shelter")), "no return after leave")
+	GameState.load_from_dict(save)
+	LIFE.book()["job_06_1_close"].erase("cover")
+	LIFE.book().erase("job_06_3_take0")
+	GameState.turn = 216
+	LIFE.commit(216, "job_06_3_take0", 0)
+	check(YEARS.pressure(216) != Vector2i.ZERO, "legacy retroactive paid leave")
+	GameState.turn = 226
+	LIFE.commit(226, sign.id, 0)
+	var old := LIFE.book()
+	old[sign.id].chapter = sign.id
+	old[sign.id].pick = 1
+	GameState.turn = 240
+	check(LIFE.label(sign.id, 1) == YEARS.words("leave"), "legacy label")
+	check(not GameState.CAREER_AFTERWORD.read().people.contains(YEARS.extra("job_06_after1")), "invented signature")
+	check(GameState.CAREER_AFTERWORD.route().is_empty(), "invented ending")
+	# Three employers. Earlier entries should survive without being assigned
+	# to the final hire. A subsequent rehire cannot earn the signed route.
+	begin(118, 150000000)
+	for i in 3:
+		GameState.turn = YEARS.OPEN[i]
+		LIFE.appoint(["job_01", "job_06", "job_14"][i], "", 3000000)
+		for week in [YEARS.OPEN[i], YEARS.TAKE[i], YEARS.CLOSE[i]]:
+			GameState.turn = week
+			LIFE.commit(week, LIFE.scene(week).id, 0)
+	GameState.turn = 240
+	var changed := GameState.CAREER_AFTERWORD.read()
+	var notes := "\n".join(changed.beats)
+	for job in ["job_01", "job_06", "job_14"]:
+		check(notes.contains(YEARS.words(job + "_1_a")), "missing former work " + job)
+	check(not notes.contains(YEARS.words("job_14_3_a")), "inherited third incident")
+	check(GameState.CAREER_AFTERWORD.route().is_empty(), "combined two employers")
+	GameState.turn = 210
+	var earlier := GameState.CAREER_AFTERWORD.read()
+	check(not "\n".join(earlier.beats).contains(YEARS.words("job_14_1_a")) and not earlier.people.contains(YEARS.extra("job_14_after0")), "future revealed")
 
 
 func _ending() -> void:
