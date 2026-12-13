@@ -177,7 +177,7 @@ static func scene(week: int, free: int) -> Dictionary:
 		if not _active(k): continue
 		if k in ["office","pro"] and log[start].job != GameState.current_job.get("id",""): continue
 		if k == "crew" and int(CREW.state().get("links",0)) < 2: continue
-		var needs := k in ["office","pro","crew","found","free","trade"] and pick(start)==1
+		var needs: bool = k in ["office","pro","crew","found","free","trade"] and pick(start)==1
 		var quote := 380000 if k=="found" else 90000
 		var end := _offer(k+"2",k,k+"End",quote if needs and free >= quote else 0)
 		if needs:
