@@ -1,0 +1,142 @@
+extends RefCounted
+## Rebuild from dated receipts at read time. A change of language, job or
+## employment term must never turn an earlier decision into a new one.
+const YEARS := preload("res://systems/CareerYears.gd")
+const LIFE := preload("res://locale/career_life.json")
+
+
+static func _choice(key: String, week: int = 0) -> Dictionary:
+	var note: Dictionary = YEARS.records().get(key, {})
+	if note.get("pick", -1) not in [0, 1]: return {}
+	var date := int(note.get("week", 0))
+	if date < 1 or date > GameState.turn or (week > 0 and date != week): return {}
+	return note
+
+
+static func _same(a: Dictionary, b: Dictionary) -> bool:
+	return not a.is_empty() and not b.is_empty() and a.job == b.job and a.get("started", 0) == b.get("started", 0)
+
+
+static func _years() -> Array[Dictionary]:
+	var years: Array[Dictionary] = []
+	var book := YEARS.records()
+	for i in YEARS.OPEN.size():
+		for key in book:
+			var start := _choice(key, YEARS.OPEN[i])
+			if start.is_empty() or key != str(start.job) + "_" + str(i + 1): continue
+			var chapter: String = start.get("chapter", key)
+			if not YEARS.TEXT.data.has(chapter) or not chapter.begins_with(str(start.job) + "_"): continue
+			var task := _choice(key + "_take" + str(int(start.pick)), YEARS.TAKE[i])
+			if not _same(start, task): task = {}
+			var close := _choice(key + "_close", YEARS.CLOSE[i])
+			if not _same(task, close): close = {}
+			years.append({"i": i, "start": start, "task": task, "close": close,
+				"line": YEARS.label(chapter, int(start.pick))})
+			break
+	return years
+
+
+# Only newly signed decisions can qualify. Preserve family, health crises,
+# investment and other established routes above the general health fallback.
+static func route() -> String:
+	if GameState.turn < 240 or not GameState._full_story_run(): return ""
+	var id: String = GameState.current_job.get("id", "")
+	var fourth := YEARS.row(id + "_2_close")
+	var fifth := YEARS.row(id + "_3_close")
+	if fourth.get("chapter") != "mentor" or fifth.get("chapter") != id + "_signature": return ""
+	if fourth.get("week") != 186 or fifth.get("week") != 226: return ""
+	if YEARS.assignment(1).get("pick") != 0 or YEARS.assignment(2).get("pick") != 0: return ""
+	if fourth.pick == 0 and fifth.pick == 0: return "career_climber"
+	if fourth.pick == 1 and fifth.pick == 1 and YEARS.assignment(2).get("shared", false):
+		return "balanced_life"
+	return ""
+
+
+static func _line(key: String) -> String:
+	return YEARS.extra(key)
+
+
+static func _last(key: String, text: String = "") -> String:
+	var entry := _choice(key)
+	if entry.is_empty(): return ""
+	return _line((key if text.is_empty() else text) + str(int(entry.pick)))
+
+
+static func _founder() -> String:
+	var renewed := _choice("renew")
+	if renewed.get("support_cost") == 350000: return _line("hired")
+	if renewed.get("support_cost") == 100000:
+		for week in YEARS.RELIEF:
+			var relief := _choice("relief_" + str(week), week)
+			if _same(renewed, relief) and relief.pick == 0: return _line("changed")
+		return _line("night")
+	return ""
+
+
+static func _notebook(years: Array[Dictionary]) -> String:
+	var first := years.front() as Dictionary
+	var last := years.back() as Dictionary
+	var notes := PackedStringArray()
+	for item in years:
+		if not _same(item.start, last.start):
+			var job: Dictionary = DataRegistry.get_job(item.start.job)
+			notes.append(_line("moved") % [str(job.get("name", "")), item.line])
+		elif item == first or item.i < 2 or not _same(first.start, last.start):
+			notes.append(_line("slip" if notes.is_empty() else "next") % item.line)
+	return "\n".join(notes)
+
+
+static func _cost(years: Array[Dictionary]) -> String:
+	var pieces := PackedStringArray()
+	for item in years:
+		if item.i == 0:
+			if not item.close.is_empty():
+				pieces.append(_line("all" if item.close.pick == 0 else "trade"))
+			elif item.task.get("pick") == 1: pieces.append(_line("gave"))
+		if item.i == 1:
+			if item.close.get("chapter") == "mentor":
+				pieces.append(_line("phone" if item.close.pick == 0 else "pupil"))
+			elif item.task.get("pick") == 1: pieces.append(_line("split"))
+	return " ".join(pieces)
+
+
+static func read() -> Dictionary:
+	var beats: Array[String] = []
+	var people := PackedStringArray()
+	var years := _years()
+	for key in ["store_case0", "office_case0", "rider_case0", "field_case0"]:
+		var early := _choice(key, 60)
+		if not early.is_empty():
+			beats.append(LIFE.data[key + "_echo" + str(int(early.pick))][LocaleManager.language])
+			break
+	if not years.is_empty():
+		beats.append(_notebook(years))
+		var cost := _cost(years)
+		var last: Dictionary = years.back()
+		var id: String = last.start.job
+		var signed: bool = last.i == 2 and last.close.get("chapter") == id + "_signature"
+		if signed:
+			cost = (cost + " " + _line("own" if last.task.pick == 0 else "sent")).strip_edges()
+		if not cost.is_empty(): beats.append(cost)
+		if signed:
+			var which := str(int(last.close.pick))
+			beats.append(_line(id + "_end" + which))
+			people.append(_line(id + "_after" + which))
+			if years.any(func(y): return y.task.get("covered", false) and not y.close.is_empty()):
+				people.append(_line("shelter"))
+		elif not last.task.is_empty() and not last.close.is_empty():
+			beats.append(YEARS.words(str(last.start.chapter) + "_end0"))
+			people.append(_line("carry"))
+	var founder := _founder()
+	if not founder.is_empty(): beats.append(founder)
+	var field := _last("field_last")
+	if not field.is_empty(): beats.append(field)
+	for line in [_last("shop_last"), _last("office_last"), _last("store_last"), _last("rider_last"), _last("team"), _last("field_last", "field_after")]:
+		if not line.is_empty(): people.append(line)
+	if founder.is_empty() and not _choice("team").is_empty():
+		var key := "key"
+		var note := _choice(key)
+		if not note.is_empty():
+			var choice: String = LIFE.data[key + ("_a" if note.pick == 0 else "_b")][LocaleManager.language]
+			beats.append(_line("slip") % choice)
+	return {"beats": beats, "people": " ".join(people)}

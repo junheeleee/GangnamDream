@@ -1,6 +1,9 @@
 extends RefCounted
 ## The first choice leaves evidence. A second request depends on that evidence,
 ## and only the person who stayed for the assignment can take pay or time off.
+## The final decision belongs to both the lead and the person who handed over.
+const CODA := preload("res://locale/career_afterword.json")
+const PREMIUM := 180000
 const TEXT := preload("res://locale/career_years.json")
 const OPEN := [118, 164, 211]
 const TAKE := [128, 176, 216]
@@ -12,6 +15,10 @@ const SWITCH := 250000
 
 static func words(key: String) -> String:
 	return TEXT.data[key][LocaleManager.language]
+
+
+static func extra(key: String) -> String:
+	return CODA.data[key][LocaleManager.language]
 
 
 static func records() -> Dictionary:
@@ -47,8 +54,10 @@ static func memory(key: String) -> String:
 	var follow := "_take" + str(int(opening.pick))
 	var task: Dictionary = records().get(key + follow, {})
 	if task.is_empty() or task.week > GameState.turn: return label(stem, int(opening.pick))
-	if int(task.pick) == 1: return words("passed") % words(stem + "_pass")
 	var paid: Dictionary = records().get(key + "_close", {})
+	if paid.get("week", 999) <= GameState.turn and paid.get("chapter", "") != key + "_close" and paid.has("chapter"):
+		return " · ".join([label(task.chapter, task.pick), label(paid.chapter, paid.pick)])
+	if int(task.pick) == 1: return words("passed") % words(stem + "_pass")
 	if paid.is_empty() or paid.week > GameState.turn: return words(stem + follow)
 	return words("remember" + str(int(paid.pick))) % words(stem + follow)
 
@@ -72,7 +81,7 @@ static func due(week: int) -> String:
 	year = CLOSE.find(week)
 	if year >= 0:
 		var base := prefix(year)
-		if base != "" and assignment(year).get("pick") == 0:
+		if base != "" and (assignment(year).get("pick") == 0 or (year == 2 and assignment(year).get("pick") == 1)):
 			return base + "_close"
 	return ""
 
@@ -84,26 +93,41 @@ static func assignment(year: int) -> Dictionary:
 	return row(base + "_take" + str(int(row(base).pick)))
 
 
+# Two shifts on the next assignment, once per contract. Old saves that
+# received only two days off retain their original terms.
+static func covered(year: int) -> bool:
+	if year < 1 or not row(prefix(0) + "_close").get("cover", false): return false
+	return year == 1 or not assignment(1).get("covered", false)
+
+
 static func conditions(year: int) -> Dictionary:
 	# Colleagues who took the last handover can cover part of the next one.
 	var shared: bool = assignment(year - 1).get("pick") == 1
+	if year == 2 and row(prefix(1) + "_close").get("chapter") == "mentor":
+		shared = row(prefix(1) + "_close").pick == 1
 	var independent: bool = row(prefix(year)).get("pick") == 0
 	var grade := int(GameState.current_job.get("tier", 1))
 	var gross := 450000 + 150000 * grade + (150000 if independent else 0)
 	return {"pay": gross, "hp": 3 if independent and not shared else 2,
-		"strain": (6 if independent else 5) - int(shared), "shared": shared}
+		"strain": (6 if independent else 5) - int(shared), "shared": shared, "covered": covered(year)}
 
 
 static func pressure(week: int) -> Vector2i:
 	if active_support(week): return Vector2i(1, 4)
+	if CLOSE[1] <= week and week < CLOSE[1] + 4:
+		var call := row(prefix(1) + "_close")
+		if call.get("chapter") == "mentor" and call.pick == 0: return Vector2i(1, 2)
 	for year in TAKE.size():
 		if week < TAKE[year] or week >= CLOSE[year]: continue
 		var job := assignment(year)
+		if job.get("covered", false) and week in [TAKE[year], CLOSE[year] - 1]: return Vector2i.ZERO
 		if job.get("pick") == 0: return Vector2i(job.hp, job.strain)
 	return Vector2i.ZERO
 
 
 static func label(key: String, pick: int) -> String:
+	if key == "mentor" or key.ends_with("_signature"):
+		return extra(key + ("_a" if pick == 0 else "_b"))
 	if key.begins_with("relief_"): return words("swap" if pick == 0 else "stay")
 	if key.ends_with("_close"): return words("cash" if pick == 0 else "leave")
 	if key.contains("_take"):
@@ -127,11 +151,22 @@ static func scene(week: int, key: String, terms: String, bg: String) -> Dictiona
 		prose = chapter(year) + "_take" + str(int(row(prefix(year)).pick))
 		body = words(chapter(year) + "_reply" + str(int(row(prefix(year)).pick)))
 		if detail.shared: body += "\n" + words("shared")
+		if detail.covered: body += "\n" + extra("covered")
 		body += "\n" + words("quote") % [LocaleManager.format_whole_won(detail.pay), detail.hp, detail.strain]
 	elif week in CLOSE:
 		var year := CLOSE.find(week)
 		var task := assignment(year)
-		body = closing(year, task) + "\n" + words("balance") % [LocaleManager.format_whole_won(task.pay), LocaleManager.format_whole_won(int(task.pay) / 2)]
+		var amount := LocaleManager.format_whole_won(task.pay) if task.pick == 0 else ""
+		if task.pick == 0: body = closing(year, task) + "\n"
+		match year:
+			0:
+				body += words("balance") % [amount, LocaleManager.format_whole_won(int(task.pay) / 2)] + "\n" + extra("cover")
+			1:
+				prose = "mentor"
+				body += extra("mentor") % amount
+			2:
+				prose = str(task.job) + "_signature"
+				body += extra(prose) + "\n" + (extra("fee") % amount if task.pick == 0 else extra("no_fee"))
 	else:
 		body = words(key) + "\n" + words("switch")
 		bg = "office_night"
@@ -149,13 +184,21 @@ static func resolve(week: int, pick: int, entry: Dictionary) -> String:
 	elif week in TAKE:
 		if a:
 			entry.merge(conditions(TAKE.find(week)))
-			result += "\n" + words("start") % CLOSE[TAKE.find(week)]
+			result += "\n" + (words("start") if week == TAKE[0] else extra("deadline")) % CLOSE[TAKE.find(week)]
+			if entry.covered: result += "\n" + extra("covered")
 		else:
 			GameState.modify_stat("mental", 4)
 			result = closing(TAKE.find(week), entry)
 	elif week in CLOSE:
-		var pay: int = assignment(CLOSE.find(week)).pay
+		var pay: int = assignment(CLOSE.find(week)).get("pay", 0)
+		if week == CLOSE[2]:
+			entry["gain"] = pay
+			return result
+		if week == CLOSE[1]:
+			entry["gain"] = pay + (PREMIUM if a else 0)
+			return extra("ring" if a else "taught")
 		entry["gain"] = pay if a else pay / 2
+		entry["cover"] = not a
 		if not a:
 			GameState.modify_stat("health", 10)
 			GameState.modify_stat("mental", 12)

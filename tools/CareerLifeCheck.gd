@@ -245,10 +245,14 @@ func _career_years() -> void:
 				LIFE.commit(start, day.id, 0)
 				check(before == GameState.money, "premature pay")
 				var duty := Vector2i(3, 6) if route == 0 else Vector2i(2, 5)
+				if route == 1 and y == 2: duty = Vector2i(2, 4)
+				var relief: bool = y == 1 and route == 1
 				for week in range(start, finish):
-					check(YEARS.pressure(week) == duty, "missing duty " + id)
+					var expected := Vector2i.ZERO if relief and week in [start, finish - 1] else duty
+					check(YEARS.pressure(week) == expected, "missing duty " + id)
 				check(YEARS.pressure(finish) == Vector2i.ZERO, "endless duty " + id)
 				var plan := LIFE.BUDGET.workload(start, 0, false)
+				if relief: duty = Vector2i.ZERO
 				check(plan.health == -duty.x and plan.stress == duty.y, "wrong estimate")
 				var paid := LIFE.BUDGET.settle_week(start)
 				check(paid.health == plan.health and paid.stress == plan.stress and LIFE.BUDGET.settle_week(start).is_empty(), "weekly settlement")
@@ -262,8 +266,23 @@ func _career_years() -> void:
 				GameState.mental = 42
 				GameState.health = 53
 				LIFE.commit(finish, day.id, route)
-				check(GameState.money == before + (fee if not route else fee / 2), "fee " + key)
-				check(GameState.mental == 42 + 12 * route and GameState.health == 53 + 10 * route, "leave " + key)
+				var expected_pay: int = fee / 2 if route == 1 and y == 0 else fee
+				if y == 1 and route == 0: expected_pay += 180000
+				check(GameState.money == before + expected_pay, "fee " + key)
+				if y == 1:
+					for date in range(186, 191):
+						check(YEARS.pressure(date) == (Vector2i(1, 2) if route == 0 and date < 190 else Vector2i.ZERO), "call window")
+				if y == 2:
+					check(GameState.CAREER_AFTERWORD.route().is_empty(), "early work ending")
+					GameState.turn = 240
+					var work := GameState.CAREER_AFTERWORD.read()
+					check(YEARS.extra(id + "_end" + str(route)) in work.beats, "missing final beat " + id)
+					check(work.people.contains(YEARS.extra(id + "_after" + str(route))), "missing aftermath " + id)
+					check(work.people.contains(YEARS.extra("shelter")) == (route == 1), "lost cover")
+					check(GameState.CAREER_AFTERWORD.route() == ("career_climber" if not route else "balanced_life"), "route")
+					GameState.turn = finish
+				var leave := int(y == 0 and route == 1)
+				check(GameState.mental == 42 + 12 * leave and GameState.health == 53 + 10 * leave, "leave " + key)
 				check(LIFE.commit(finish, day.id, route).is_empty(), "duplicate salary " + key)
 				check(YEARS.memory(key).contains(YEARS.words(key + "_take" + str(route))), "lost recollection " + key)
 	check(seen.size() == 45, "unique prompts")
@@ -291,10 +310,10 @@ func _career_years() -> void:
 	check(payment.get("id") == "job_06_2_close" and payment.text.contains(LIFE.BUDGET.won(900000)), "loaded quote")
 	var previous_cash: float = GameState.money
 	LIFE.commit(186, "job_06_2_close", 1)
-	check(GameState.money == previous_cash + 450000, "restored leave pay")
+	check(GameState.money == previous_cash + 900000, "restored training pay")
 	check(SaveManager.save_game(10, {}, {"qa_fixture": true}), "save paid")
 	GameState.start_new_game()
-	check(SaveManager.load_game(10) and LIFE.scene(186).is_empty() and GameState.money == previous_cash + 450000, "repeat payment on disk")
+	check(SaveManager.load_game(10) and LIFE.scene(186).is_empty() and GameState.money == previous_cash + 900000, "repeat payment on disk")
 	GameState.load_from_dict(save)
 	GameState.turn = 182
 	LIFE.appoint("job_06", "", 3500000)

@@ -625,6 +625,7 @@ func _chapter5_finale_father_snapshot() -> Dictionary:
 ## The W235 tender and W240 signature replace the nontransaction receipt.
 ## The ordered payment pair is published together with its authored outcomes.
 const FOUNDER_CONTRACT := preload("res://systems/FounderContract.gd")
+const CAREER_AFTERWORD := preload("res://systems/CareerAfterword.gd")
 const CAREER_CONTRACT := preload("res://systems/CareerContract.gd")
 var career_contract_receipts: Dictionary = {}
 
@@ -5469,6 +5470,10 @@ func check_game_over():
 		# 건강한 삶보다 먼저: 루틴이 건강·정신을 거의 늘 70+로 유지해 그 아래에선 가려졌다.
 		if flags.get("father_reconciled", false) and not flags.get("father_passed", false):
 			finish_run("late_call"); return           # 늦은 전화 (화해)
+		if total >= 100_000_000:
+			var work_route := CAREER_AFTERWORD.route()
+			if not work_route.is_empty():
+				finish_run(work_route); return
 		# 건강한 삶 (건강+정신 양호, 관계 있음)
 		if health >= 70 and mental >= 70 and has_any_close_relationship():
 			finish_run("healthy_retirement"); return

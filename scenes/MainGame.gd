@@ -163,6 +163,7 @@ var _ending_cg_path: String = ""
 var _ending_page_index: int = 0
 var _ending_finale_beat_index: int = 0
 var _ending_finale_beats: Array[String] = []
+var _ending_work: Dictionary = {}
 var _ending_new_achievements: Array = []
 var _ending_new_titles: Array = []
 var _presentation_rng := RandomNumberGenerator.new()
@@ -22609,8 +22610,14 @@ func _show_ending(ending_id: String) -> void:
 	AudioManager.play_ending_stinger(ending_id)
 	_ending_cg_path = _get_ending_cg_path(_ending_data)
 	_ending_finale_beat_index = 0
+	_ending_work = {}
+	if FULL_STORY_FLOW.is_full_run() and GameState.turn >= 240:
+		_ending_work = GameState.CAREER_AFTERWORD.read()
 	_ending_finale_beats = _ending_description_beats(
 			_fmt(_ending_description_with_year_five(_ending_data)))
+	# Keep the original last image and line, including romance and hospital codas.
+	for beat in _ending_work.get("beats", []):
+		_ending_finale_beats.insert(_ending_finale_beats.size() - 1, beat)
 	if not _ending_cg_path.is_empty() and ImageRegistry.has_texture(_ending_cg_path):
 		MetaProgression.record_cg_unlocked(ending_cg_id)
 	_ending_new_achievements = Array(MetaProgression.get_new_unlocks().get("achievements", [])).duplicate()
@@ -23134,6 +23141,12 @@ const YEAR_FIVE := preload("res://systems/YearFiveChoices.gd")
 func _ending_description_with_year_five(ending: Dictionary) -> String:
 	var prose := _resolved_ending_description(ending)
 	if FULL_STORY_FLOW.is_full_run():
+		if GameState.turn >= 240:
+			var family: String = ending.get("id", "")
+			if family == "career_climber" and (GameState.CAREER_AFTERWORD.route() == family or prose == ending.get("description")):
+				prose = CAREER_LIFE.YEARS.extra("ladder") + "\n\n" + CAREER_LIFE.YEARS.extra("climb")
+			elif family == "balanced_life" and GameState.CAREER_AFTERWORD.route() == family and GameState.get_total_asset_value() >= 100_000_000:
+				prose = CAREER_LIFE.YEARS.extra("space") + "\n\n" + CAREER_LIFE.YEARS.extra("balance_end")
 		var key: String = GameState.CAREER_CONTRACT.ending_key(str(ending.get("id", "")), GameState.career_contract_receipts)
 		if not key.is_empty():
 			var coda: String = ending.get("description_if_known", {}).get(key, "")
@@ -24148,6 +24161,8 @@ func _ending_cast_epilogue(parent: Control, ending_id: String, compact: bool = f
 	# ORDER-840 G4: the year-5 gambling choices and the hold'em regulars.
 	if FULL_STORY_FLOW.is_full_run():
 		lines.append_array(GAMBLE_SETTLEMENT.aftermath(GameState.flags))
+		if compact and not str(_ending_work.get("people", "")).is_empty():
+			lines.push_front(_ending_work.people)
 
 	if compact:
 		var grid := GridContainer.new()
