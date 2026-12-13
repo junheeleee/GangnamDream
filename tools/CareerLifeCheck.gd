@@ -37,6 +37,8 @@ func _ready() -> void:
 		_work_history()
 		_work_years()
 		_second_shop()
+		_calendars()
+		_saved_calendar()
 		_career_years()
 		_afterword()
 		_ending()
@@ -44,7 +46,7 @@ func _ready() -> void:
 	for failure in failures:
 		push_error(failure)
 	if failures.is_empty():
-		print("CAREER_LIFE_OK languages=5 wedding store startup save shortage holdem annual=15x4 second_shop=8 tiers=3 cases=45x2 night=recurring duty_save=disk signature=15x2 legacy handoff history")
+		print("CAREER_LIFE_OK languages=5 wedding store startup save shortage holdem annual=15x4 second_shop=8 tiers=3 cases=45x2 night=recurring duty_save=disk signature=15x2 calendars=15x4x5 patterns=6 legacy handoff history")
 	get_tree().quit(0 if failures.is_empty() else 1)
 
 
@@ -148,7 +150,7 @@ func _work_years() -> void:
 		LIFE.appoint(job, "", 1500000)
 		if j == 3: GameState.flags["hanbit_fieldwork"] = {"started": 60}
 		for i in LIFE.PROJECT_WEEKS.size():
-			var week: int = LIFE.PROJECT_WEEKS[i]
+			var week: int = 60 if i == 0 else YEARS.first_week(i - 1)
 			GameState.turn = week
 			var beat := LIFE.scene(week)
 			check(not beat.is_empty(), "missing work year " + job)
@@ -211,6 +213,150 @@ func _second_shop() -> void:
 					check(LIFE.scene(232).is_empty(), "night call after handoff")
 
 
+func _saved_calendar() -> void:
+	begin(97, 20000000)
+	LIFE.appoint("job_06", "", 2100000)
+	# Open with another person, then hand over: the second request moves a week.
+	for w in [109, 119, 153, 161, 163]:
+		GameState.turn = w
+		var day := LIFE.scene(w)
+		check(day.has("chapter"), "delivery missing at " + str(w))
+		if not day.has("chapter"): return
+		LIFE.commit(w, day.id, int(w < 145))
+		if w == 119:
+			GameState.turn = 152
+			check(LIFE.scene(152).is_empty(), "ignored prior handover")
+	var amount := int(GameState.money)
+	check(SaveManager.save_game(10, {}, {"qa_fixture": true}), "disk mid-review")
+	GameState.start_new_game()
+	check(SaveManager.load_game(10), "load mid-review")
+	check(LIFE.scene(163).is_empty() and YEARS.pressure(163) == Vector2i(3, 8), "duplicate or lost audit")
+	check(YEARS.pressure(164) == Vector2i(3, 8) and YEARS.pressure(165) == Vector2i(2, 5), "audit window")
+	check(YEARS.pressure(168) == Vector2i.ZERO and YEARS.pressure(169) == Vector2i(2, 5), "scheduled break")
+	GameState.turn = 172
+	var pay := LIFE.scene(172)
+	check(pay.get("id") == "job_06_2_close" and pay.text.contains(LIFE.BUDGET.won(1020000)), "audit fee on disk")
+	LIFE.commit(172, "job_06_2_close", 1)
+	check(GameState.money == amount + 1020000 and LIFE.scene(172).is_empty(), "audit paid once")
+	GameState.turn = 197
+	LIFE.commit(197, "job_06_3", 1)
+	GameState.turn = 207
+	LIFE.commit(207, "job_06_3_take1", 1)
+	GameState.turn = 210
+	var back := LIFE.scene(210)
+	check(back.get("id") == "job_06_3_review", "missing check-in")
+	LIFE.commit(210, "job_06_3_review", 0)
+	check(SaveManager.save_game(10, {}, {"qa_fixture": true}), "save paid check-in")
+	GameState.start_new_game()
+	check(SaveManager.load_game(10) and LIFE.scene(210).is_empty(), "repeat check-in")
+	check(YEARS.pressure(214) == Vector2i(3, 5) and YEARS.pressure(216) == Vector2i(3, 5), "two extra visits")
+	var state: Dictionary = GameState.serialize().duplicate(true)
+	var prior := int(GameState.money)
+	GameState.turn = 216
+	LIFE.appoint("job_06", "", 2200000)
+	check(YEARS.pressure(216) == Vector2i.ZERO, "new employer inherited check-in")
+	GameState.turn = 221
+	check(LIFE.scene(221).is_empty(), "new employer paid previous visit")
+	GameState.load_from_dict(state)
+	GameState.turn = 221
+	LIFE.commit(221, "job_06_3_close", 1)
+	check(GameState.money == prior + 150000, "missing check-in pay")
+	GameState.turn = 240
+	var work := GameState.CAREER_AFTERWORD.read()
+	check(work.people.contains(YEARS.CLOCK.text("echo0")) and GameState.CAREER_AFTERWORD.route().is_empty(), "lost visit or false lead")
+
+
+# Receipts saved before individual calendars carried no calendar version.
+func _old_open(key: String) -> void:
+	check(LIFE.book().has(key), "v9 opening absent " + key)
+	if LIFE.book().has(key): LIFE.book()[key].erase("calendar")
+
+
+func _calendars() -> void:
+	var calendars := {}
+	var types := {}
+	for key in YEARS.CLOCK.TEXT.data:
+		check(not YEARS.CLOCK.text(key).strip_edges().is_empty(), "missing clock translation " + key)
+	for n in range(1, 16):
+		var id := "job_%02d" % n
+		for route in 4:
+			begin(97, 130000000)
+			LIFE.appoint(id, "", 1800000)
+			var first_answer := route % 2
+			var handoff := route >= 2
+			var slots: Array[int] = []
+			var fees := 0
+			var checks := 0
+			var delta := 0
+			var roles := 0
+			var from := 0
+			var finish := 0
+			for week in range(97, 241):
+				GameState.turn = week
+				var y := floori(float(week - 97) / 48)
+				var day := LIFE.scene(week)
+				if day.get("id", "").begins_with("job_"):
+					var key: String = day.id
+					var is_start := key == YEARS.prefix(y)
+					var is_offer := key.contains("_take")
+					var is_review := key.ends_with("_review")
+					var pick := int(handoff) if is_offer else first_answer
+					check(week not in [98, 113, 126, 139, 142, 157, 174, 187, 188, 191, 192, 204, 222, 227, 234], "conflict " + key)
+					check(day.choices[0] != day.choices[1] and not day.text.contains("%d"), "copy " + key)
+					slots.append(week)
+					var before: float = GameState.money
+					var reply := LIFE.commit(week, key, pick)
+					check(not reply.is_empty() and LIFE.scene(week).is_empty(), "uncommitted " + key)
+					check(LIFE.commit(week, key, pick).is_empty() and LIFE.label(key, pick) == day.choices[pick], "replayed " + key)
+					var expect := 0
+					if is_start:
+						if not pick: expect = 180000
+						var plan := YEARS.schedule(y)
+						from = plan.start
+						finish = plan.finish
+						check(week < from and finish <= [138, 178, 226][y], "late " + key)
+						check(plan.shifts.size() == 10 and plan.shifts[9] == finish - 1, "hours " + key)
+						types[plan.pattern] = true
+						delta = 0
+					elif is_offer:
+						check(from == week and day.text.contains(str(finish)), "callback " + key)
+					elif is_review:
+						var kind: String = "return" if handoff else YEARS.CLOCK.ROSTER[id][0]
+						if kind == "audit" and not pick: delta = 120000
+						if kind == "split" and pick: delta = -150000
+						if kind == "return" and not pick: delta = 150000
+						check(YEARS.memory(YEARS.prefix(y)).contains(day.choices[pick]), "review not remembered " + key)
+						check(YEARS.pressure(week) != Vector2i.ZERO, "free adjustment")
+						checks += 1
+						if n == 6:
+							var save: Dictionary = JSON.parse_string(JSON.stringify(GameState.serialize()))
+							GameState.load_from_dict(save)
+							check(LIFE.scene(week).is_empty() and YEARS.pressure(week) != Vector2i.ZERO, "replay after reload")
+					else:
+						check(week == finish and key.ends_with("_close"), "deadline " + key)
+						expect = delta
+						if not handoff:
+							expect += 450000 + int(GameState.current_job.tier) * 150000 + (0 if first_answer else 150000)
+							if y == 0 and pick: expect /= 2
+							if y == 1 and not pick: expect += 180000
+						fees += 1
+					check(GameState.money == before + expect, "wrong pay " + key)
+				if week in [186, 187, 188, 189]:
+					check(YEARS.pressure(week) == Vector2i.ZERO, "crisis overlap " + id)
+				if week >= 193 and YEARS.pressure(week) != Vector2i.ZERO: roles += 1
+			check(checks == 1 and fees == (1 if handoff else 3), "review count " + id)
+			check(roles == ((5 if first_answer else 7) if handoff else 10), "unbalanced handover " + id)
+			var work := GameState.CAREER_AFTERWORD.read()
+			check(work.people.contains(YEARS.extra(id + "_after" + str(first_answer))), "wrong signer " + id)
+			if handoff:
+				check(work.people.contains(YEARS.CLOCK.text("echo" + str(first_answer))), "missing return " + id)
+				check(GameState.CAREER_AFTERWORD.route().is_empty(), "paid route after handoff")
+			else:
+				check(GameState.CAREER_AFTERWORD.route() == ("balanced_life" if first_answer else "career_climber"), "missing signed route " + id)
+			calendars[str(slots)] = true
+	check(types.size() == 6 and calendars.size() == 60, "calendar variety")
+
+
 func _career_years() -> void:
 	var seen := {}
 	for n in range(1, 16):
@@ -234,6 +380,7 @@ func _career_years() -> void:
 					check(not seen.has(question), "repeated job scene " + question)
 					seen[question] = true
 				check(not LIFE.commit(first, key, route).is_empty(), "choice " + key)
+				_old_open(key)
 				GameState.turn = start
 				day = LIFE.scene(start)
 				if day.is_empty():
@@ -291,12 +438,14 @@ func _career_years() -> void:
 	begin(118, 30000000)
 	LIFE.appoint("job_06", "", 3000000)
 	LIFE.commit(118, "job_06_1", 1)
+	_old_open("job_06_1")
 	GameState.turn = 128
 	LIFE.commit(128, "job_06_1_take1", 1)
 	GameState.turn = 138
 	check(LIFE.scene(138).is_empty() and YEARS.pressure(132) == Vector2i.ZERO, "handed off")
 	GameState.turn = 164
 	LIFE.commit(164, "job_06_2", 0)
+	_old_open("job_06_2")
 	GameState.turn = 176
 	check(YEARS.conditions(1).shared, "handover lost")
 	LIFE.commit(176, "job_06_2_take0", 0)
@@ -328,6 +477,7 @@ func _career_years() -> void:
 	check(intro.get("chapter") == "job_13_1", "late hire inherits strangers")
 	if not intro.has("id"): return
 	LIFE.commit(211, intro.id, 0)
+	_old_open(intro.id)
 	check(LIFE.label(intro.id, 0) == intro.choices[0], "late hire month replay")
 	GameState.turn = 216
 	var request := LIFE.scene(216)
@@ -356,6 +506,7 @@ func _afterword() -> void:
 		check(not day.is_empty(), "no date " + str(week))
 		if day.is_empty(): return
 		LIFE.commit(week, day.id, int(week in [138, 176, 216]))
+		if week in YEARS.OPEN: _old_open(day.id)
 	var before: float = GameState.money
 	GameState.turn = 226
 	var sign := LIFE.scene(226)
@@ -411,7 +562,9 @@ func _afterword() -> void:
 		LIFE.appoint(["job_01", "job_06", "job_14"][i], "", 3000000)
 		for week in [YEARS.OPEN[i], YEARS.TAKE[i], YEARS.CLOSE[i]]:
 			GameState.turn = week
-			LIFE.commit(week, LIFE.scene(week).id, 0)
+			var current := LIFE.scene(week)
+			LIFE.commit(week, current.id, 0)
+			if week in YEARS.OPEN: _old_open(current.id)
 	GameState.turn = 240
 	var changed := GameState.CAREER_AFTERWORD.read()
 	var notes := "\n".join(changed.beats)
