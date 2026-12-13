@@ -1,7 +1,5 @@
 # CODEX_QUEUE.md — Codex 작업 대기열·실행 스펙
 
-[~] 착수 — [다섯 해의 기억](queue_active/ORDER-844.md) · 만지는 파일은 844의 12월 14일 범위 참조.
-
 [x] [음악](AUDIO_QA.md)
 
 [x] [첫해 경마](queue_active/ORDER-839.md)
@@ -71,7 +69,7 @@
 
 | 순서 | 상태 | 항목 | 실행 사양 | 현재 게이트 |
 |---:|:---:|---|---|---|
-| 1 | [~] | ORDER-844 · 본편 토대 | [844](queue_active/ORDER-844.md) | 실기 가독성 |
+| 1 | [~] | ORDER-844 · 본편 토대 | [844](queue_active/ORDER-844.md) | 다섯 해의 기억 |
 | 2 | [~] | ORDER-846 · 사실 장부 | [846](queue_active/ORDER-846.md) | W93 후속 대조 · F3 판정·F4 원고 |
 | 3 | [~] | ORDER-843 · 체험판 패키징 | [843](queue_active/ORDER-843.md) | Mac .4 근무 4종 · 12.11.7 세 플랫폼 · 외부 플레이 |
 | 4 | [~] | ORDER-845 · 해마다 영화 | [845](queue_active/ORDER-845.md) | 10월 8판 · 사람 감상 |

@@ -138,19 +138,8 @@
 
 ### Codex 의견 (2026-12-10)
 
-[x] 인계 1·6. 회색 9곳·낮 일터 4곳. 맥 12.10.2 5언어 W48 복원. [기록](../queue_archive/ORDER-844-DEC10-PLAYTEST.md).
-
-[x] 0-1. 절연 후 배우자 명의 거래 차단. 별세 날 500만원은 거래 다음 날 한 번, 병실은 0원. 부산 전화 보존.
-
-[x] 인계 7. 중국어 더블다운 카드 2+1 및 카지노 번역 호출 3개, 260건 통과.
-
-## Codex 의견 (2026-12-11)
-
-[x] 직장 후일담 2결말·3선택·5언어 복원 1회. [원고](../queue_backlog/CLAUDE-CAREER-ENDING-CODA-2026-12-10.md).
-
-[x] 혼전 거래·신랑석 2장·예식 색감 9컷. [비교](../queue_archive/ORDER-844-DEC10-PLAYTEST.md#다은-결혼식). Claude: 생존 기본·화해·현수의 “혼자”, “한 사람”, “그 두 사람”을 부모 동석에 맞춰 5언어 검토.
-
-[x] W240 마지막 연락. 5언어 소등·충전등, 옛 문단 저장 복원.
+[x] [12.10 인계](../queue_archive/ORDER-844-DEC10-PLAYTEST.md) 1·6·7, 절연 후 거래 차단, 부친·예식 9컷 및 번역. 신랑석 부모 동석 문구 5언어 검토 대기.
+[x] [직장 후일담](../queue_backlog/CLAUDE-CAREER-ENDING-CODA-2026-12-10.md), W240 연락 복원.
 
 [x] [직업 15종과 후반 압박](../queue_archive/ORDER-844-CAREER-YEARS.md). 연차별 후속은 아래 기록 참조.
 
@@ -164,7 +153,4 @@
 
 ## 2026-12-14 · 다섯 해의 기억
 
-[~] 착수 — 사용자 10유형 실측 뒤 여섯 과제 승인. C1·C2·C6. 직장 발령·귀향·관계·손익이 결말과 후일담에 남도록 하고, 후반 일정·자본·피로·교제 간격을 함께 대조한다. 제품 저장을 재사용하지 않는다.
-
-만지는 파일 — scenes/MainGame.gd, scenes/ui/{FreeActivities,WorkShift,LivingPlan}.gd, systems/{LifeReview,LifeDecisions,CareerAfterword,CareerLife,LivingBudget,FounderContract,TradingSession,YearFiveFilm}.gd, autoloads/GameState.gd, locale/life_review.json, tools/LifeReviewCheck.{gd,tscn}, tools/public_year_one_scope.json, CLAUDE.md, docs/{CODEX_QUEUE,WORK_LOG,DECISIONS,BALANCE,ROMANCE_SYSTEM,CHOICE_CONSEQUENCE_SYSTEM}.md, 이 문서.
-검증 — 기본 10유형 240주와 반대 선택, 조기 결말·저장·번역·주간 정산, 5언어 표면과 기존 경로. 이전 2b92ded01.
+[~] 착수 — C1·C2·C6 10유형 검증 및 결말·생활 개선. 범위 fbb5b6476. 추가 — tools/{arc_flow_sim.py,audit_scope.json}, content/events*/arc_pre_ending.json, content/meta/full_game_localization.json. W235→240 시간과 교제 간격 검증.
