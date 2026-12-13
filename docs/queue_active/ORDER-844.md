@@ -138,7 +138,7 @@
 
 ### Codex 의견 (2026-12-10)
 
-[x] [12.10 인계](../queue_archive/ORDER-844-DEC10-PLAYTEST.md) 1·6·7, 절연 후 거래 차단, 부친·예식 9컷 및 번역. 신랑석 부모 동석 문구 5언어 검토 대기.
+[x] [12.10 인계](../queue_archive/ORDER-844-DEC10-PLAYTEST.md) 1·6·7. 신랑석 5언어 검토 대기.
 [x] [직장 후일담](../queue_backlog/CLAUDE-CAREER-ENDING-CODA-2026-12-10.md), W240 연락 복원.
 
 [x] [직업 15종과 후반 압박](../queue_archive/ORDER-844-CAREER-YEARS.md).
@@ -154,7 +154,9 @@
 ## 2026-12-14 · 다섯 해의 기억
 
 [x] 범위 fbb5b6476, d61a2d7d9, f04d87710. 결말·생계·창업. [기준](../BALANCE.md) · [실측](../WORK_LOG.md).
-[~] 초면 관찰 — 월세, 네 번째 근무, 지원, 결산, 결말의 이유. 관찰지 준비, 미수집.
+[~] 초면 관찰 — 월세·추가 근무·지원·결산·결말.
 
 [x] 숙련·배송단·입력 (410cce153, 2f550af15, 199ef9939).
-[x] 전환 추가 031d4d08b → 2f6e2fc44. 9화면×3종·노동 5언어·240주×3. 승격 [조작](../DECISIONS.md)·[수당](../BALANCE.md). 실물 패드 대기.
+[x] 전환 031d4d08b → 2f6e2fc44. [조작](../DECISIONS.md). 실기 대기.
+
+[~] 착수 — 만지는 파일: systems/{LifePaths,LifeReview,LivingBudget,LifeDecisions,FounderContract,InvestmentSystem,GambleStakeLadder}.gd, scenes/{MainGame,StoryMode,TutorialOverlay,fx/YearOneReading}.gd, autoloads/GameState.gd, locale/life_paths.json, tools/{LifeReviewCheck.gd,audit_scope.json}, CLAUDE.md, docs/{DECISIONS,BALANCE,WORK_LOG,CODEX_QUEUE,SYSTEMS_DESIGN,queue_active/ORDER-844}.md.
