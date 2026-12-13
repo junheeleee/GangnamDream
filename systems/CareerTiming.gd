@@ -26,6 +26,35 @@ const ROSTER := {
 	"job_14": ["split", 0, 4, [112, 114, 120, 0, 123, 4], [155, 156, 162, 0, 165, 4], [205, 206, 211, 0, 213, 4]],
 	"job_15": ["front", 1, 3, [110, 111, 116, 5, 119, 1], [148, 149, 152, 2, 155, 4], [197, 198, 203, 5, 206, 1]],
 }
+# Handovers in new fifth-year calendars. Before the decision, only the listed
+# shifts cost 3/5. After it, each option owns its dates, effort and closing pay.
+# Dates index the booked shifts, never the calendar gaps between them.
+const HANDOVER := {
+	"job_01": [[0,1], [[2,3,4,5,6], 3,5,150000], [[2,3,4], 3,5,0]],
+	"job_02": [[1,2], [[3,4,6,8], 4,4,180000], [[3,5,7], 2,6,60000]],
+	"job_03": [[0,3], [[4,5,6], 5,4,120000], [[4,6,8,9], 2,5,80000]],
+	"job_04": [[0,1,2], [[3,4,5,6,7], 3,7,220000], [[3,5,6,8], 4,5,100000]],
+	"job_05": [[2,4], [[5,7,9], 3,5,60000], [[5,6], 2,8,90000]],
+	"job_06": [[0,1], [[2,3,4,6,7], 4,6,210000], [[2,3,5,7,8,9], 3,5,130000]],
+	"job_07": [[0,1,3], [[4,5,7,8], 3,7,140000], [[4,5,6,7,9], 4,5,180000]],
+	"job_08": [[1], [[2,3,7,8,9], 3,5,160000], [[2,4,6,8], 2,6,90000]],
+	"job_09": [[0,2], [[3,4,5,6], 4,4,120000], [[3,6,9], 2,6,50000]],
+	"job_10": [[0,1,2,4], [[5,7,9], 5,5,170000], [[5,6,7,8], 3,6,120000]],
+	"job_11": [[0,1], [[2,3,4,5,6,7], 3,6,200000], [[2,4,5,7,9], 4,5,110000]],
+	"job_12": [[0,2,4], [[5,6,7,8], 3,5,160000], [[5,7,9], 2,7,100000]],
+	"job_13": [[1,2], [[4,6,9], 2,7,70000], [[4,5,6,7], 3,5,130000]],
+	"job_14": [[0,3], [[4,5,7,8], 3,6,140000], [[4,5,6], 2,5,40000]],
+	"job_15": [[0,2], [[3,4,7,9], 4,5,180000], [[3,5,6,8], 2,6,90000]],
+}
+# One course uncovers another problem. Prior answer, shift, additional
+# effort *this week* and fee due on completion for taking the intervention.
+const INCIDENT := {
+	"job_04": [1, 6, 2, 4, 80000],
+	"job_06": [0, 4, 1, 5, 100000],
+	"job_07": [0, 7, 3, 3, 70000],
+	"job_10": [1, 7, 4, 2, 90000],
+	"job_11": [1, 9, 2, 5, 120000],
+}
 const SHARE := 150000
 const EXTRA := 120000
 const COVER := 150000
@@ -42,7 +71,7 @@ static func opening(id: String, year: int, delegated: bool) -> int:
 static func valid_start(note: Dictionary, year: int) -> bool:
 	if not ROSTER.has(note.get("job", "")): return false
 	if note.week == OPEN[year]: return true
-	if note.get("calendar") != 1: return false
+	if note.get("calendar") != 1 and note.get("calendar") != 2: return false
 	return note.week == opening(note.job, year, false) or note.week == opening(note.job, year, true)
 
 
@@ -53,7 +82,7 @@ static func plan(note: Dictionary, year: int) -> Dictionary:
 	var season: Array = rules[3 + year]
 	var pattern := 0
 	var start: int = TAKE[year]
-	var fresh: bool = note.get("calendar") == 1
+	var fresh: bool = note.get("calendar") == 1 or note.get("calendar") == 2
 	if fresh:
 		if note.week == OPEN[year]:
 			# Late entry or a save that passed its new opening before migration.
@@ -70,6 +99,7 @@ static func plan(note: Dictionary, year: int) -> Dictionary:
 		shifts.append(date)
 	var mid: int = rules[2]
 	return {"start": start, "finish": shifts[9] + 1, "shifts": shifts, "pattern": pattern,
+		"relay": year == 2 and note.get("calendar") == 2, "job": id,
 		"review": shifts[mid], "mid": mid, "fresh": fresh,
 		"mode": rules[0] if fresh and rules[1] == year else ""}
 
@@ -84,13 +114,46 @@ static func review_label(key: String, pick: int) -> String:
 	return text(key + ("_a" if pick == 0 else "_b"))
 
 
+static func incident_week(calendar: Dictionary, task: Dictionary, review: Dictionary) -> int:
+	if not calendar.get("relay", false) or task.get("pick") != 1 or not INCIDENT.has(calendar.job): return -1
+	var incident: Array = INCIDENT[calendar.job]
+	if review.get("week") != calendar.review or review.get("pick") != incident[0]: return -1
+	return calendar.shifts[incident[1]]
+
+
+static func _dates(calendar: Dictionary, slots: Array) -> String:
+	var dates := PackedStringArray()
+	for i in slots: dates.append(str(calendar.shifts[i]))
+	return "·".join(dates)
+
+
+static func preview(calendar: Dictionary) -> String:
+	return text("relay_due") % [_dates(calendar, HANDOVER[calendar.job][0]), calendar.review]
+
+
+static func terms(calendar: Dictionary, pick: int) -> String:
+	var option: Array = HANDOVER[calendar.job][pick + 1]
+	return text("relay_terms") % [_dates(calendar, option[0]), option[1], option[2], LocaleManager.format_whole_won(option[3])]
+
+
+static func incident_scene(id: String, job: String, bg: String, stats: String) -> Dictionary:
+	var key := job + "_incident"
+	var rule: Array = INCIDENT[job]
+	return {"id": id, "bg": bg, "chapter": key, "choices": [review_label(key, 0), review_label(key, 1)],
+		"text": text(job + "_left" + str(rule[0])) + "\n" + text(key) + "\n" + text("incident_terms") % [rule[2], rule[3], LocaleManager.format_whole_won(rule[4])] + "\n" + stats}
+
+
 static func question(id: String, job: String, kind: String, bg: String, stats: String, calendar: Dictionary) -> Dictionary:
 	var key := job + ("_back" if kind == "return" else "_work")
-	var terms := text(kind)
+	var detail := text(kind)
 	if kind == "return":
-		terms = terms % [calendar.shifts[calendar.mid + 3], calendar.shifts[calendar.mid + 4]]
+		if calendar.relay:
+			if INCIDENT.has(job): key = job + "_relay"
+			detail = "① " + terms(calendar, 0) + "\n② " + terms(calendar, 1)
+		else:
+			detail = detail % [calendar.shifts[calendar.mid + 3], calendar.shifts[calendar.mid + 4]]
 	return {"id": id, "chapter": key, "bg": bg,
-		"text": text(key) + "\n" + terms + "\n" + stats,
+		"text": text(key) + "\n" + detail + "\n" + stats,
 		"choices": [review_label(key, 0), review_label(key, 1)]}
 
 
@@ -101,6 +164,12 @@ static func effort(plan_data: Dictionary, task: Dictionary, review: Dictionary, 
 	var answer: int = int(review.pick) if review.get("week", 999) <= week else -1
 	var kind := review_kind(plan_data, year, task)
 	if task.pick == 1:
+		if kind == "return" and plan_data.relay:
+			var shifts: Array = HANDOVER[plan_data.job]
+			if i < mid: return Vector2i(3, 5) if i in shifts[0] else Vector2i.ZERO
+			if answer < 0: return Vector2i.ZERO
+			var option: Array = shifts[answer + 1]
+			return Vector2i(option[1], option[2]) if i in option[0] else Vector2i.ZERO
 		if kind == "return" and i >= mid - 2 and i <= mid + (4 if answer == 0 else 2):
 			return Vector2i(3, 5)
 		return Vector2i.ZERO

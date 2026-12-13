@@ -34,9 +34,11 @@ static func _years() -> Array[Dictionary]:
 			if not _same(start, task): task = {}
 			var review := _choice(key + "_review", calendar.review)
 			if not _same(task, review): review = {}
+			var incident := _choice(key + "_incident", YEARS.CLOCK.incident_week(calendar, task, review))
+			if not _same(task, incident) or incident.get("chapter") != str(start.job) + "_incident": incident = {}
 			var close := _choice(key + "_close", calendar.finish)
 			if not _same(task, close): close = {}
-			years.append({"i": i, "start": start, "task": task, "close": close, "review": review,
+			years.append({"i": i, "start": start, "task": task, "close": close, "review": review, "incident": incident, "relay": calendar.relay,
 				"line": YEARS.label(chapter, int(start.pick))})
 			break
 	return years
@@ -159,7 +161,12 @@ static func read() -> Dictionary:
 				people.append(_line(id + "_trace" + str(int(last.start.pick))))
 			people.append(_line(id + "_after" + which))
 			if not last.review.is_empty():
-				people.append(YEARS.CLOCK.text("echo" + str(int(last.review.pick))))
+				if not last.incident.is_empty():
+					people.append(YEARS.CLOCK.text(id + "_later" + str(int(last.incident.pick))))
+				elif last.relay:
+					people.append(YEARS.CLOCK.text(id + "_left" + str(int(last.review.pick))))
+				else:
+					people.append(YEARS.CLOCK.text("echo" + str(int(last.review.pick))))
 			if years.any(func(y): return y.task.get("covered", false) and not y.close.is_empty()):
 				people.append(_line("shelter"))
 		elif not last.task.is_empty() and not last.close.is_empty():

@@ -199,6 +199,11 @@ static func _remaining_team() -> String:
 	return "team" if answer("team") < 0 else ""
 
 
+static func _annual(key: String) -> bool:
+	return YEARS.TEXT.data.has(key) or (key.begins_with("job_") and (
+		key.ends_with("_close") or key.ends_with("_review") or key.ends_with("_incident")))
+
+
 static func scene(week: int) -> Dictionary:
 	if week != GameState.turn or not GameState._full_story_run():
 		return {}
@@ -212,7 +217,7 @@ static func scene(week: int) -> Dictionary:
 	if key.is_empty() or book().has(key): return {}
 	var where := "found" if founder() else ("office" if track.is_empty() else track)
 	if key in ["table", "ledger", "reserve"]: where = "money"
-	if YEARS.TEXT.data.has(key) or key.ends_with("_close") or key.ends_with("_review") and key.begins_with("job_"):
+	if _annual(key):
 		return YEARS.scene(week, key, line("work_terms"), BG[where])
 	var prompt := context(key, track) + line(key)
 	if key == "shop_books" and _breakfast(): prompt += "\n" + line("breakfast")
@@ -321,7 +326,7 @@ static func commit(week: int, id: String, pick: int) -> String:
 		"ledger", "table", "reserve":
 			if a: GameState.modify_stat("mental", 3)
 			else: GameState.modify_stat("investment_skill", 1)
-		_ when YEARS.TEXT.data.has(id) or id.ends_with("_close") or id.ends_with("_review") and id.begins_with("job_"):
+		_ when _annual(id):
 			records[id]["chapter"] = day.chapter
 			personal = YEARS.resolve(week, pick, records[id])
 			gain = records[id].get("gain", 0)
@@ -354,7 +359,7 @@ static func commit(week: int, id: String, pick: int) -> String:
 
 
 static func label(key: String, pick: int) -> String:
-	if YEARS.TEXT.data.has(key) or key.ends_with("_close") or key.ends_with("_review") and key.begins_with("job_"): return YEARS.label(book().get(key, {}).get("chapter", key), pick)
+	if _annual(key): return YEARS.label(book().get(key, {}).get("chapter", key), pick)
 	return line(key + ("_a" if pick == 0 else "_b"))
 
 

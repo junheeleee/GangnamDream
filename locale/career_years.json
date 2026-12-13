@@ -1,10 +1,10 @@
 {
   "oncall": {
-    "ko": "직접 맡으면 갱신 때부터 매주 체력 −1·멘탈 −4. 나중에 당번에게 넘길 수 있다.",
-    "en": "From renewal, covering calls costs 1 health and 4 morale weekly. You can hand over later.",
-    "ja": "自分で受けると更新から毎週体力−1・メンタル−4。後で交代可。",
-    "zh-CN": "续签后自己值班每周体力−1、心态−4。之后可交班。",
-    "zh-TW": "續簽後自己值班每週體力−1、心態−4。之後可交班。"
+    "ko": "갱신하면 3주 당번, 1주 휴식. 당번 주마다 체력 −1, 멘탈은 차례로 −4·−3·−3. 중간에 넘길 수 있다.",
+    "en": "After renewal, three weeks on and one off. Each duty week costs 1 health. Mental costs are 4, 3 and 3. You can hand over later.",
+    "ja": "更新後は当番3週、休み1週。当番は毎週体力−1、メンタルは順に−4・−3・−3。途中で交代できる。",
+    "zh-CN": "续约后值三周、休一周。值班每周体力−1，心态依次−4、−3、−3。中途可换人。",
+    "zh-TW": "續約後值三週、休一週。值班每週體力−1，心態依序−4、−3、−3。中途可換人。"
   },
   "passed": {
     "ko": "‘%s.’ 남에게 맡기고도 한동안 그 일이 궁금했다.",
@@ -105,11 +105,11 @@
     "zh-TW": "店主在我號碼旁寫了“凌晨也接”。原來這就是我的頭銜。"
   },
   "switch": {
-    "ko": "당번을 맡기면 이번 달부터 월급이 25만원 줄고 이번 주부터 밤에 잘 수 있다. 직접 받으면 매주 체력 −1·멘탈 −4.",
-    "en": "Hand over tonight for ₩250,000 less a month starting now. Stay on call for health −1 and morale −4 per week.",
-    "ja": "今夜から任せると今月から月給が25万ウォン減る。続けると毎週体力−1・メンタル−4。",
-    "zh-CN": "今晚交班，本月起月薪少25万韩元。继续值班每周体力−1、心态−4。",
-    "zh-TW": "今晚交班，本月起月薪少25萬韓元。繼續值班每週體力−1、心態−4。"
+    "ko": "넘기면 이달부터 월급이 25만원 줄고 오늘 밤부터 쉰다. 계속 맡으면 다음 주는 비번이다. 이후 3주 당번, 1주 휴식. 당번 주마다 체력 −1, 멘탈 −4·−3·−3.",
+    "en": "Hand over tonight for 250,000 won less a month starting this month. Stay on and next week is off. Then three weeks on, one off. Each duty week costs 1 health and 4, 3 or 3 mental in order.",
+    "ja": "今夜から任せると今月から月給が25万ウォン減る。続けても来週は休み。その後は当番3週、休み1週。当番は毎週体力−1、メンタルは順に−4・−3・−3。",
+    "zh-CN": "交班后今晚就能休息，本月起月薪少25万韩元。留下来下周也轮休。之后值三周、休一周，每次体力−1，心态依次−4、−3、−3。",
+    "zh-TW": "交班後今晚就能休息，本月起月薪少25萬韓元。留下來下週也輪休。之後值三週、休一週，每次體力−1，心態依序−4、−3、−3。"
   },
   "swap": {
     "ko": "당번에게 전화를 돌린다",

@@ -60,6 +60,9 @@ static func memory(key: String) -> String:
 	var followup := ""
 	if review.get("week", 999) <= GameState.turn:
 		followup = " · " + label(review.chapter, review.pick)
+	var incident: Dictionary = records().get(key + "_incident", {})
+	if incident.get("week", 999) <= GameState.turn:
+		followup += " · " + label(incident.chapter, incident.pick)
 	if paid.get("week", 999) <= GameState.turn and paid.get("chapter", "") != key + "_close" and paid.has("chapter"):
 		return " · ".join([label(task.chapter, task.pick), label(paid.chapter, paid.pick)]) + followup
 	if int(task.pick) == 1: return words("passed") % words(stem + "_pass") + followup
@@ -109,6 +112,8 @@ static func due(week: int) -> String:
 	if task.is_empty(): return ""
 	if week == plan.review and not CLOCK.review_kind(plan, year, task).is_empty():
 		return base + "_review"
+	if week == CLOCK.incident_week(plan, task, row(base + "_review")):
+		return base + "_incident"
 	if week == plan.finish and (task.pick == 0 or year == 2): return base + "_close"
 	return ""
 
@@ -142,7 +147,11 @@ static func conditions(year: int) -> Dictionary:
 
 
 static func pressure(week: int) -> Vector2i:
-	if active_support(week): return Vector2i(1, 4)
+	if active_support(week):
+		# Three weeks on, one off. Keep the payroll contract active over rest.
+		var slot := (week - int(row("renew").week)) % 4
+		if slot == 3: return Vector2i.ZERO
+		return Vector2i(1, 4 if slot == 0 else 3)
 	if week < 97 or week > 226: return Vector2i.ZERO
 	var y := floori(float(week - 97) / 48)
 	var task := assignment(y)
@@ -152,11 +161,18 @@ static func pressure(week: int) -> Vector2i:
 		var call := row(prefix(1) + "_close")
 		if call.get("chapter") == "mentor" and call.week == plan.finish and call.pick == 0:
 			return Vector2i(1, 2)
-	return CLOCK.effort(plan, task, row(prefix(y) + "_review"), week, y)
+	var review := row(prefix(y) + "_review")
+	var load := CLOCK.effort(plan, task, review, week, y)
+	if week == CLOCK.incident_week(plan, task, review):
+		var follow := row(prefix(y) + "_incident")
+		if follow.get("week") == week and follow.get("pick") == 0:
+			var rule: Array = CLOCK.INCIDENT[task.job]
+			load += Vector2i(rule[2], rule[3])
+	return load
 
 
 static func label(key: String, pick: int) -> String:
-	if key.ends_with("_work") or key.ends_with("_back"): return CLOCK.review_label(key, pick)
+	if CLOCK.TEXT.data.has(key + "_a"): return CLOCK.review_label(key, pick)
 	if key == "mentor" or key.ends_with("_signature"):
 		return extra(key + ("_a" if pick == 0 else "_b"))
 	if key.begins_with("relief_"): return words("swap" if pick == 0 else "stay")
@@ -175,6 +191,8 @@ static func scene(week: int, key: String, terms: String, bg: String) -> Dictiona
 	var prose := key
 	var year := floori(float(week - 97) / 48)
 	var plan := schedule(year) if not key.begins_with("relief_") else {}
+	if key.ends_with("_incident"):
+		return CLOCK.incident_scene(key, plan.job, bg, words("body") % [GameState.health, GameState.mental])
 	if key.ends_with("_review"):
 		var kind := CLOCK.review_kind(plan, year, assignment(year))
 		return CLOCK.question(key, GameState.current_job.id, kind, bg, words("body") % [GameState.health, GameState.mental], plan)
@@ -190,7 +208,7 @@ static func scene(week: int, key: String, terms: String, bg: String) -> Dictiona
 		var fee := LocaleManager.format_whole_won(detail.pay)
 		if plan.fresh:
 			body += "\n" + CLOCK.text("pattern" + str(plan.pattern)) + " · " + CLOCK.text("quote") % [plan.finish, fee, detail.hp, detail.strain]
-			body += "\n" + CLOCK.text("delegate" if year == 2 else "pass")
+			body += "\n" + (CLOCK.preview(plan) if plan.relay else CLOCK.text("delegate" if year == 2 else "pass"))
 		else:
 			body += "\n" + words("quote") % [fee, detail.hp, detail.strain]
 	elif key.ends_with("_close"):
@@ -198,7 +216,13 @@ static func scene(week: int, key: String, terms: String, bg: String) -> Dictiona
 		var amount := LocaleManager.format_whole_won(task.pay) if task.pick == 0 else ""
 		if task.pick == 0: body = closing(year, task) + "\n"
 		var review := row(prefix(year) + "_review")
-		if not review.is_empty() and task.pick == 1: body = closing(year, task) + "\n"
+		if not review.is_empty() and task.pick == 1:
+			body = closing(year, task) + "\n"
+			if plan.relay:
+				var incident := row(prefix(year) + "_incident")
+				if not incident.is_empty():
+					body = CLOCK.text(incident.chapter + str(int(incident.pick))) + "\n"
+
 		match year:
 			0:
 				body += words("balance") % [amount, LocaleManager.format_whole_won(int(task.pay) / 2)] + "\n" + extra("cover")
@@ -207,7 +231,10 @@ static func scene(week: int, key: String, terms: String, bg: String) -> Dictiona
 				body += extra("mentor") % amount
 			2:
 				prose = str(task.job) + "_signature"
-				body += extra(prose) + "\n" + (extra("fee") % amount if task.pick == 0 else (CLOCK.text("paid_back") if task.get("pay", 0) > 0 else extra("no_fee")))
+				body += extra(prose) + "\n"
+				if task.pick == 0: body += extra("fee") % amount
+				elif plan.relay: body += CLOCK.text("relay_pay") % LocaleManager.format_whole_won(task.get("pay", 0))
+				else: body += CLOCK.text("paid_back") if task.get("pay", 0) > 0 else extra("no_fee")
 	else:
 		body = words(key) + "\n" + words("switch")
 		bg = "office_night"
@@ -220,16 +247,23 @@ static func resolve(week: int, pick: int, entry: Dictionary) -> String:
 	var result := label(entry.chapter, pick)
 	var year := floori(float(week - 97) / 48)
 	var plan := schedule(year) if not entry.chapter.begins_with("relief_") else {}
-	if entry.chapter.ends_with("_work") or entry.chapter.ends_with("_back"):
+	if entry.chapter.ends_with("_incident"):
+		var task := assignment(year)
+		if a: task.pay += CLOCK.INCIDENT[entry.job][4]
+		return result + "\n" + CLOCK.text("relay_pay") % LocaleManager.format_whole_won(task.pay)
+	if entry.chapter.ends_with("_work") or entry.chapter.ends_with("_back") or entry.chapter.ends_with("_relay"):
 		var task := assignment(year)
 		var kind := CLOCK.review_kind(plan, year, task)
+		if plan.relay and task.pick == 1:
+			task["pay"] = CLOCK.HANDOVER[entry.job][pick + 1][3]
+			return result + "\n" + CLOCK.terms(plan, pick)
 		var change := CLOCK.adjustment(kind, pick)
 		if task.pick == 0: task.pay += change
 		else: task["pay"] = change
 		entry["result"] = kind + str(pick)
 		return result + "\n" + CLOCK.text(entry.result)
 	if TEXT.data.has(entry.chapter + "_reply0"):
-		entry["calendar"] = 1
+		entry["calendar"] = 2 if year == 2 else 1
 		if a: entry["gain"] = 180000
 		GameState.modify_stat("mental", -3 if a else 3)
 		if not a: GameState.modify_stat("intelligence", 2)
@@ -239,6 +273,7 @@ static func resolve(week: int, pick: int, entry: Dictionary) -> String:
 			result += "\n" + (words("start") if year == 0 else extra("deadline")) % plan.finish
 			if entry.covered: result += "\n" + extra("covered")
 		else:
+			if plan.relay: return result + "\n" + CLOCK.preview(plan)
 			if plan.fresh and year == 2:
 				var dates := PackedStringArray()
 				for i in range(plan.mid - 2, plan.mid + 3):
