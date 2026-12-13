@@ -4935,6 +4935,7 @@
       "success_marker": "CAREER_LIFE_OK",
       "why": "직업별 결정과 저장, 창업 급여, 다은 예식비, 생활비 부족과 홀덤 위험 확인",
       "paths": [
+        "systems/CareerYears.gd", "locale/career_years.json", "systems/LivingBudget.gd",
         "systems/CareerLife.gd", "locale/career_life.json", "systems/CareerContract.gd",
         "systems/LivingBudget.gd", "systems/JobSystem.gd", "systems/GambleStakeLadder.gd",
         "scenes/HoldemClub.gd", "content/events*/arc_daeun_married.json",

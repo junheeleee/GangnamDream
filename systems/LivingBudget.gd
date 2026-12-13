@@ -334,6 +334,9 @@ static func workload(week: int, worked: int, short: bool, pending: Array = []) -
 	var stress := int(STRAIN_STAFF[shifts] if employed else STRAIN_GIG[shifts])
 	hp -= int(load.x >= 9) + int(load.x >= 12)
 	stress += int(load.y >= 4) + int(load.y >= 6) + int(load.y >= 8) + int(load.y >= 11)
+	var duty := preload("res://systems/CareerYears.gd").pressure(week)
+	hp -= duty.x
+	stress += duty.y
 	var streak := 0
 	if short:
 		var prior: Dictionary = GameState.flags.get(BOOK, {}).get(str(week - 1), {})

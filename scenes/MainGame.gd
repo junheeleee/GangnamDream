@@ -24648,7 +24648,7 @@ func _month_memories(closed: int) -> Array[String]:
 	for week in range(closed - 3, closed + 1):
 		for key: String in records:
 			if records[key].week == week:
-				var label := CAREER_LIFE.line(key + ("_a" if records[key].pick == 0 else "_b"))
+				var label := CAREER_LIFE.label(key, int(records[key].pick))
 				memories.append(YEAR_ONE_FILM.line("month_week").format({"n": posmod(week - 1, 4) + 1}) + "   ·   " + label)
 		if weeks.has(week):
 			memories.append(weeks[week])

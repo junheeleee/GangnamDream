@@ -1,6 +1,7 @@
 extends RefCounted
 ## Paid responsibilities grow out of dated decisions. Keep the original job id
 ## and start date across promotions so payroll, Hanbit duty and saves agree.
+const YEARS := preload("res://systems/CareerYears.gd")
 const WORDS := preload("res://locale/career_life.json")
 const BOOK := "career_decisions"
 const SHOP_PRICE := 12000000
@@ -38,6 +39,9 @@ static func book() -> Dictionary:
 
 
 static func answer(key: String) -> int:
+	if key in ["store_case1", "store_case2", "office_case2"]:
+		var current := ("job_01_" if key.begins_with("store") else "job_03_") + key.right(1)
+		if not YEARS.row(current).is_empty(): return int(YEARS.row(current).pick)
 	return int(book().get(key, {}).get("pick", -1))
 
 
@@ -106,6 +110,9 @@ const RETURNS := ["arc_year2_scene", "arc_year3_scene", "arc_year4_scene", "arc_
 
 static func project(week: int, track: String) -> String:
 	if founder(): return "support" if not GameState.flags.get("startup_exit", false) and week == 164 and answer("invoice") == 1 and answer("hiring") >= 0 else ""
+	if week in YEARS.OPEN:
+		var id := YEARS.prefix(YEARS.OPEN.find(week))
+		if not id.is_empty(): return id
 	if track in ["store", "office", "rider", "field"]: return track + "_case" + str(PROJECT_WEEKS.find(week))
 	if not GameState.current_job.is_empty(): return "case" + str(PROJECT_WEEKS.find(week))
 	return ""
@@ -132,6 +139,12 @@ static func year_memory(event_id: String, text: String) -> String:
 	for id in book():
 		var row: Dictionary = book()[id]
 		if int(row.week) != PROJECT_WEEKS[i] or int(row.week) > GameState.turn: continue
+		if YEARS.TEXT.data.has(id):
+			for side in ["0", "1"]:
+				var task: Dictionary = book().get(id + "_take" + side, {})
+				if not task.is_empty() and int(task.week) <= GameState.turn:
+					return text + "\n" + YEARS.words(id + "_end" + str(int(task.pick)))
+			return text + "\n" + YEARS.label(id, int(row.pick))
 		var key := str(id) + "_echo" + str(int(row.pick))
 		if WORDS.data.has(key): return text + "\n" + line(key)
 	return text
@@ -190,15 +203,20 @@ static func _remaining_team() -> String:
 
 
 static func scene(week: int) -> Dictionary:
-	if week != GameState.turn or week not in DATES or not GameState._full_story_run():
+	if week != GameState.turn or not GameState._full_story_run():
 		return {}
 	for entry in book().values():
 		if entry.week == week: return {}
 	var track := field()
-	var key := _due(week, track)
+	var key := YEARS.due(week) if (not founder() or week in YEARS.RELIEF) else ""
+	if key.is_empty():
+		if week not in DATES: return {}
+		key = _due(week, track)
 	if key.is_empty() or book().has(key): return {}
 	var where := "found" if founder() else ("office" if track.is_empty() else track)
 	if key in ["table", "ledger", "reserve"]: where = "money"
+	if YEARS.TEXT.data.has(key) or key.ends_with("_close"):
+		return YEARS.scene(week, key, line("work_terms"), BG[where])
 	var prompt := context(key, track) + line(key)
 	if key == "shop_books" and _breakfast(): prompt += "\n" + line("breakfast")
 	if key == "office_offer" and answer("office_case2") == 1: prompt += "\n" + line("route_credit")
@@ -252,10 +270,11 @@ static func commit(week: int, id: String, pick: int) -> String:
 	if pick not in [0, 1] or id.is_empty() or scene(week).get("id") != id:
 		return ""
 	var records := book()
-	records[id] = {"week": week, "pick": pick, "job": GameState.current_job.get("id", "")}
+	records[id] = {"started": GameState.flags.get("job_started_turn", 0), "week": week, "pick": pick, "job": GameState.current_job.get("id", "")}
 	GameState.flags[BOOK] = records
 	var a := pick == 0
 	var gain := 0
+	var personal := ""
 	match id:
 		"route":
 			if not a: appoint("job_02", "courier", 1780000)
@@ -303,6 +322,10 @@ static func commit(week: int, id: String, pick: int) -> String:
 		"ledger", "table", "reserve":
 			if a: GameState.modify_stat("mental", 3)
 			else: GameState.modify_stat("investment_skill", 1)
+		_ when YEARS.TEXT.data.has(id) or id.ends_with("_close"):
+			personal = YEARS.resolve(week, id, pick, records[id])
+			gain = records[id].get("gain", 0)
+			GameState.work_performance = clampi(GameState.work_performance + (4 if a else 1), 0, 100)
 		_:
 			if week in PROJECT_WEEKS:
 				if a:
@@ -318,7 +341,7 @@ static func commit(week: int, id: String, pick: int) -> String:
 	records[id]["gain"] = gain
 	var selected := id + ("_a" if a else "_b")
 	var result := "result_" + selected
-	var outcome := line(result) if WORDS.data.has(result) else line(selected)
+	var outcome := personal if not personal.is_empty() else (line(result) if WORDS.data.has(result) else line(selected))
 	if id == "shop_books" and a and _breakfast(): outcome = line("breakfast_result")
 	if id == "renew" and records[id].has("client_fee"):
 		outcome += "\n" + line("second") % BUDGET.won(int(records[id].support_cost))
@@ -328,6 +351,11 @@ static func commit(week: int, id: String, pick: int) -> String:
 	GameState.add_log(outcome, "job")
 	GameState.stats_changed.emit()
 	return outcome
+
+
+static func label(key: String, pick: int) -> String:
+	if YEARS.TEXT.data.has(key) or key.ends_with("_close"): return YEARS.label(key, pick)
+	return line(key + ("_a" if pick == 0 else "_b"))
 
 
 static func wedding_label(event: Dictionary, index: int, original: String) -> String:
