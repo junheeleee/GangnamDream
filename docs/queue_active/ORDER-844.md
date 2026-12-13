@@ -157,4 +157,4 @@
 [~] 초면 관찰 — 월세, 네 번째 근무, 지원, 결산, 결말의 이유. 관찰지 준비, 미수집.
 
 [x] 숙련·배송단·입력 (410cce153, 2f550af15, 199ef9939).
-[~] 착수 — 만지는 파일: autoloads/ControllerHints.gd, scenes/{BaccaratTable,BlackjackTable,RaceTrack,HoldemClub,BigWheelGame,SlotMachineGame,RouletteTable,JeongseonCasino,CommunicationPhone}.gd, tools/ControllerSemanticCheck.gd 및 위 마감 문서.
+[x] 전환 추가 031d4d08b → 2f6e2fc44. 9화면×3종·노동 5언어·240주×3. 승격 [조작](../DECISIONS.md)·[수당](../BALANCE.md). 실물 패드 대기.
