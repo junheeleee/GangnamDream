@@ -4914,7 +4914,8 @@ func get_total_asset_value():
 	for asset_id in portfolio:
 		var holding: Dictionary = portfolio[asset_id]
 		total += float(holding.get("quantity", 0.0)) * float(market_prices.get(asset_id, holding.get("avg_price", 0.0)))
-	return total + housing_deposit(housing) + R3_PROPERTY.asset_value(r3_property_settlement) - get_loan_total()
+	return total + housing_deposit(housing) + R3_PROPERTY.asset_value(r3_property_settlement) \
+		+ preload("res://systems/LifePaths.gd").equity_value() - get_loan_total()
 
 ## ── 경제 런 궤적/페이스 — 척추(경제 런)의 심장 ──────────────────
 ## 30억까지 얼마나 왔고, "우승 궤적" 대비 앞서/뒤처져 있는가.

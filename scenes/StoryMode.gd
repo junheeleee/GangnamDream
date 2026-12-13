@@ -3734,13 +3734,12 @@ func _refresh_hud():
 		return
 	var core_loop_v2_active := DEMO_CORE_LOOP_V2.is_active()
 	var assets: float = GameState.get_total_asset_value()
-	var pct := clampi(int(assets / GameState.GANGNAM_TARGET * 100.0), 0, 100)
+	const Paths := preload("res://systems/LifePaths.gd")
 	var months_left := maxi(0, (38 - GameState.age) * 12 - GameState.month + 1)
-	_hud_asset_caption.text = _tr("순자산 · 목표 30억", "Net worth · 3B won goal")
+	_hud_asset_caption.text = Paths.target()
 	_hud_assets.text = GameState.format_money(assets)
 	_hud_assets.mouse_filter = Control.MOUSE_FILTER_PASS
-	_hud_assets.tooltip_text = "%s  ·  %s  (%d%%)" % [
-		LocaleManager.format_whole_won(roundi(assets)), _tr("목표 30억원", "Goal: 3 billion won"), pct]
+	_hud_assets.tooltip_text = LocaleManager.format_whole_won(roundi(assets)) + "\n" + Paths.tooltip()
 	var cash := float(GameState.money)
 	var arrears := core_loop_v2_active and GameState.get_arrears() > 0.0
 	if core_loop_v2_active:

@@ -423,9 +423,8 @@ static func _get_slides(game_id: String) -> Array:
 				_localized_slide("ap", "장면에서 선택하기", "Choosing in a scene",
 					"대사가 나오면 확인 버튼을 한 번 눌러 문장을 끝까지 펼치세요. 다시 누르면 다음 대사로 넘어갑니다.\n\n선택지가 나타나면 방향키나 방향 패드로 답을 고르고 확인하세요. 지난 대사는 상단의 대화 기록에서 다시 읽을 수 있습니다.",
 					"Press confirm once to reveal the rest of a line, then again to advance.\n\nWhen choices appear, use the arrows or D-pad to highlight an answer and confirm it. Open Dialogue History at the top to reread an earlier line."),
-				_localized_slide("invest", "순자산과 현금", "Net worth and cash",
-					"순자산은 현금과 투자 평가액을 더하고 대출을 뺀 금액입니다. 강남의 목표액은 30억 원입니다.\n\n현금은 지금 쓸 수 있는 돈입니다. 투자한 돈은 순자산에 포함되며, 그만큼을 당장 쓸 수 있는 것은 아닙니다.",
-					"Net worth is your cash plus the current value of your investments, less your loans. The Gangnam goal is 3 billion won.\n\nCash is the money you can spend now. Your investments count toward net worth until you sell them for cash."),
+				{"icon":"invest","title":LocaleManager.ui("순자산과 현금","Net worth and cash"),
+					"body":preload("res://systems/LifePaths.gd").line("moneyHelp")},
 				_localized_slide("health", "건강과 정신력", "Health and mental state",
 					"건강은 민준의 몸 상태, 정신력은 마음의 여력을 보여 줍니다. 시간이 흐르거나 선택의 대가를 치르면 수치가 달라집니다.\n\n장면 설정에서 글자 크기와 출력 속도를 조절할 수 있습니다.",
 					"Health shows how Minjun is doing physically. Mental state shows how much strain he can bear. Both can change as time passes and choices take their toll.\n\nOpen Scene Settings to adjust text size and reading speed."),
@@ -485,109 +484,11 @@ static func _get_slides(game_id: String) -> Array:
 				)
 			]
 		"main_game":
+			const Paths := preload("res://systems/LifePaths.gd")
 			return [
-				_localized_slide(
-					"🏙",
-					"강남드림 — 게임 목표",
-					"Gangnam Dream — Your Goal",
-					(
-						"당신은 [b]김민준, 33세, 백수[/b].\n"
-						+ "통장에 [b]50만원[/b]이 전부예요.\n\n"
-						+ "목표는 딱 하나 —\n"
-						+ "[color=#f0c040][b]5년 안에 자산 30억을 모아\n강남에 입성하는 것![/b][/color]\n\n"
-						+ "매주(= 1턴) 세 가지 길 중 [b]하나[/b]를 고릅니다.\n"
-						+ "그 선택에 한 주를 맡기면 나머지 두 길은 닫힙니다.\n\n"
-						+ "[color=#aaffaa]💡 38세(240턴)가 되면 게임이 끝나요.\n"
-						+ "   1달 = 4주 = 4턴. 5년 = 60달 = 240턴.[/color]"
-					),
-					(
-						"You are [b]Kim Minjun, 33, unemployed[/b].\n"
-							+ "Your bank account holds [b]KRW 500,000[/b]. That's it.\n\n"
-							+ "One goal —\n"
-							+ "[color=#f0c040][b]Build KRW 3 billion in assets\nwithin 5 years and reach Gangnam.[/b][/color]\n\n"
-						+ "Every week (= 1 turn), choose [b]one[/b] of three paths.\n"
-						+ "That commitment takes the week; the other two paths close.\n\n"
-						+ "[color=#aaffaa]💡 The game ends when you turn 38 (240 turns).\n"
-						+ "   1 month = 4 weeks = 4 turns. 5 years = 240 turns.[/color]"
-					)
-				),
-				_localized_slide(
-					"📊",
-					"대시보드 읽는 법",
-					"Reading the Dashboard",
-					(
-						"[b]상단 스탯 바[/b]를 항상 확인하세요:\n\n"
-						+ "  💰 [b]자산[/b] — 현금 + 포트폴리오 총합\n"
-						+ "  ❤ [b]건강[/b] — 0이 되면 몸이 무너져 이번 삶이 끝남\n"
-						+ "  🧠 [b]정신력[/b] — 0이 되면 번아웃·멘탈 붕괴\n\n"
-						+ "건강·정신력은 매달 자동으로 줄어요.\n"
-						+ "무직이면 더 빨리 떨어지니 주의!\n\n"
-						+ "[color=#aaffaa]💡 첫 주에는 [b]구직활동[/b]으로\n"
-						+ "   일자리부터 구하는 게 안전해요.[/color]"
-					),
-					(
-						"Watch the [b]stat bar at the top[/b] at all times:\n\n"
-						+ "  💰 [b]Assets[/b] — cash + portfolio total\n"
-						+ "  ❤ [b]Health[/b] — hits 0: physical collapse ends this life\n"
-						+ "  🧠 [b]Mental[/b] — hits 0: burnout, breakdown\n\n"
-						+ "Both drain automatically each month.\nUnemployed? They drain faster.\n\n"
-						+ "[color=#aaffaa]💡 Your first week: use [b]Job Search[/b]\n"
-						+ "   to find work before anything else.[/color]"
-					)
-				),
-				_localized_slide(
-					"⚡",
-					"한 주의 흐름",
-					"The Weekly Loop",
-					(
-						"매주 이렇게 진행돼요:\n\n"
-						+ "1️⃣  [b]이번 주 상황[/b] — 지금 벌어진 일을 확인\n"
-						+ "2️⃣  [b]세 가지 길[/b] — 이번 주에 가능한 선택을 비교\n"
-						+ "3️⃣  [b]하나를 확정[/b] — 한 주가 흐르고 결과를 감당\n\n"
-						+ "구직·수입·준비·휴식·관계·투자는\n"
-						+ "그 주의 형편에 따라 서로 다른 카드로 나타납니다.\n\n"
-						+ "[color=#aaffaa]💡 선택하지 않은 두 길은 그 주에 닫힙니다.\n"
-						+ "   다음 주에는 상황과 선택지가 달라질 수 있어요.[/color]"
-					),
-					(
-						"Each week goes like this:\n\n"
-						+ "1️⃣  [b]This Week[/b] — see what is happening now\n"
-						+ "2️⃣  [b]Three Paths[/b] — compare the choices this week allows\n"
-						+ "3️⃣  [b]Commit to One[/b] — let the week pass and face the result\n\n"
-						+ "Work, income, preparation, rest, relationships, and investing\n"
-						+ "appear as different cards when your circumstances allow them.\n\n"
-						+ "[color=#aaffaa]💡 The two paths you leave close for that week.\n"
-						+ "   Next week may bring a different situation and different choices.[/color]"
-					)
-				),
-				_localized_slide(
-					"⚖",
-					"선택이 쌓이면 삶이 된다",
-					"Choices Become a Life",
-					(
-						"어떤 길을 거듭 선택하느냐가\n"
-						+ "당신이 [b]어떤 사람인지[/b]를 결정합니다.\n\n"
-						+ "[color=#a78bfa]💼 안정을 쌓으면[/color]\n"
-						+ "  취업·승진·저축·자기계발이 길이 됩니다.\n"
-						+ "  느리지만 무너지지 않는다.\n\n"
-						+ "[color=#f0b429]📈 속도를 쌓으면[/color]\n"
-						+ "  투자·레버리지·사업·도박이 길이 됩니다.\n"
-						+ "  빠르지만 한 번에 무너진다.\n\n"
-						+ "[color=#aaffaa]둘 다 강남에 갈 수 있고, 둘 다 망할 수 있다.[/color]\n"
-						+ "쌓인 선택에 따라 [b]다른 이벤트와 다른 엔딩[/b]이 열립니다."
-					),
-					(
-						"The paths you choose again and again\ndetermine [b]who you become[/b].\n\n"
-						+ "[color=#a78bfa]💼 Build stability[/color]\n"
-						+ "  Jobs, promotions, savings, self-improvement.\n"
-						+ "  Slow — but you don't collapse.\n\n"
-						+ "[color=#f0b429]📈 Build speed[/color]\n"
-						+ "  Investing, leverage, startups, gambling.\n"
-						+ "  Fast — but one bad break ends it all.\n\n"
-						+ "[color=#aaffaa]Both paths can reach Gangnam. Both can fail.[/color]\n"
-						+ "Your pattern of choices unlocks [b]different events\nand different endings[/b]."
-					)
-				)
+				{"icon":"goal","title":Paths.line("onfile"),"body":Paths.line("intro")+"\n\n"+Paths.line("years")},
+				{"icon":"invest","title":Paths.line("now"),"body":Paths.line("moneyHelp")},
+				{"icon":"ap","title":Paths.line("record"),"body":Paths.line("weekHelp")},
 			]
 	return []
 

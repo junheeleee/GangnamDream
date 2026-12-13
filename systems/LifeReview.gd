@@ -171,6 +171,7 @@ static func edition(ending: Dictionary, work: Dictionary) -> Dictionary:
 		shown.description_if_known["daeun_married"] = LIFE.line("waiting")
 	if id == "healthy_retirement" and contract() >= 0:
 		shown.description = LIFE.line("bank") + "\n\n" + LIFE.line("jog")
+	preload("res://systems/LifePaths.gd").present(shown,work)
 	return shown
 
 

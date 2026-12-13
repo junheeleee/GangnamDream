@@ -46,6 +46,7 @@ const CLEAN_REQUIRED := 3
 const CREW := preload("res://systems/DispatchCrew.gd")
 const CERTIFIED := [0, 6, 12, 24, 48]
 const PREMIUM := [0, 5000, 10000, 16000, 24000]
+const PATHS := preload("res://systems/LifePaths.gd")
 const EVENINGS := preload("res://systems/LifeDecisions.gd")
 const BATCH := {"base": 3, "relief": 5, "dock": 6, "night": 9, "extra": 7, "regular": 6, "cover": 5, "store": 5, "day": 7, "early": 2, "delivery": 2}
 # The regular weekly routine already grants recovery and charges its base
@@ -154,7 +155,7 @@ static func trained(kind: String) -> bool:
 static func premium(kind: String, level: int, errors: int) -> int:
 	if level <= 0 or (not CREW.accepts(kind) and kind != "duty"):
 		return 0
-	var extra: int = PREMIUM[level] + (2000 if trained(kind) else 0)
+	var extra: int = PREMIUM[level] + PATHS.margin(kind, level) + (2000 if trained(kind) else 0)
 	return extra * maxi(0, 2 - errors) / 2
 
 
@@ -443,6 +444,14 @@ static func settle_week(week: int, scheduled := 0) -> Dictionary:
 	var recorded := int(not shift.is_empty()) + int(GameState.flags.get(BASE_WORK, {}).has(str(week)))
 	var worked := maxi(scheduled, recorded) + covers
 	var impact := workload(week, worked, skipped)
+	if PATHS.working():
+		var active: Array = GameState.flags.get(COVER, {}).get(str(week), []).duplicate()
+		active.append(GameState.flags.get(BASE_WORK, {}).get(str(week), {}))
+		active.append(shift)
+		var margin := 0
+		for item in active:
+			margin += PATHS.margin(item.get("kind",""), item.get("grade",0)) * maxi(0,2-int(item.get("returns",0))) / 2
+		row["margin"] = margin
 	row["worked"] = worked
 	row.merge(impact)
 	history[str(week)] = row

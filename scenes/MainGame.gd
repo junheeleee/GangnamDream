@@ -744,6 +744,18 @@ func _full_story_continue_week(expected_turn: int) -> void:
 					await _field_reading(answer, [], evening.bg)
 				_planning = false
 				SceneTransition.cover_card_exit()
+			elif day.is_empty():
+				var path := LIVING.PATHS.scene(expected_turn, LIVING.position().free)
+				if not path.is_empty():
+					_planning = true
+					BGMPlayer.update_event_ambience(path, "", path.bg)
+					var choice := await _path_choice(path)
+					var answer := LIVING.PATHS.commit(path, choice, LIVING.position().free)
+					if answer != "":
+						await _field_reading(answer, [], path.bg)
+					_planning = false
+					BGMPlayer.update_idle_ambience()
+					SceneTransition.cover_card_exit()
 		if not await _finish_fieldwork(expected_turn):
 			_full_story_advancing = false
 			return
@@ -6869,14 +6881,7 @@ func _refresh_goal_bar() -> void:
 		_goal_time_lbl.add_theme_color_override("font_color", Color(str(time_display.get("color", "#5a6a7a"))))
 
 func _financial_rung_tooltip(rung: Dictionary) -> String:
-	var detail := _tr(
-		"현재 단계: {label}\n{current} / {target}\n최종 목표: 자산 30억\n수첩: {motive}",
-		"Current rung: {label}\n{current} / {target}\nFinal horizon: KRW 3B in assets\nNotebook: {motive}").format({
-			"label": str(rung.get("label", "")),
-			"current": GameState.format_money(float(rung.get("current", 0.0))),
-			"target": GameState.format_money(float(rung.get("target", 0.0))),
-			"motive": _notebook_motive_sentence(),
-		})
+	var detail := "%s    %s / %s\n%s" % [rung.label,GameState.format_money(rung.current),GameState.format_money(rung.target),_notebook_motive_sentence()]
 	if str(rung.get("kind", "")) in ["bills", "reserve"]:
 		detail += _tr(
 			"\n월 고정비 {bills} · 주거 {housing} · 대출이자 {interest}",
@@ -6960,15 +6965,13 @@ func _show_tutorial() -> void:
 	if modal_scroll:
 		modal_scroll.custom_minimum_size = Vector2(0, 300)
 
-	var intro_lbl := _wrap_label(
-	_tr("33세, 통장 50만 원. 5년 안에 자산 30억을 만들고 강남에 입성하세요.",
-		"Age 33, KRW 500K in the bank. Build KRW 3B in assets within 5 years and make it to Gangnam, Seoul's status district."),
+	var intro_lbl := _wrap_label(LIVING.PATHS.line("intro"),
 	14, "#d8deea")
 	if _font_bold:
 		intro_lbl.add_theme_font_override("font", _font_bold)
 	modal_body.add_child(intro_lbl)
-	modal_body.add_child(_tutorial_card("goal", _tr("목표", "Goal"), _tr("자산 30억. 시간은 60개월뿐입니다.", "KRW 3B in assets. Gangnam is the status symbol. You have only 60 months."), "#f0b429"))
-	modal_body.add_child(_tutorial_card("ap", _tr("행동", "Actions"), _tr("매주 AP로 구직, 투자, 자기계발, 휴식, 미니게임을 선택합니다.", "Each week, spend AP on Job Hunt, Invest, Self-Dev, Rest, or mini-games."), "#5b9cf6"))
+	modal_body.add_child(_tutorial_card("goal", LIVING.PATHS.line("now"), LIVING.PATHS.line("moneyHelp"), "#f0b429"))
+	modal_body.add_child(_tutorial_card("ap", _tr("행동", "Actions"), LIVING.PATHS.line("weekHelp"), "#5b9cf6"))
 	modal_body.add_child(_tutorial_card("invest", _tr("방향", "Approach"), _tr("안정적인 방법은 느리지만 버팁니다. 빠른 방법은 앞서가지만 한 번에 무너질 수 있습니다.", "A steady method is slow but durable. A fast method moves ahead quickly but can collapse in one blow."), "#00c896"))
 	modal_body.add_child(_tutorial_card(
 		"health",
@@ -7271,6 +7274,21 @@ const FIELD_READING := preload("res://scenes/fx/YearOneReading.gd")
 
 
 const CAREER_LIFE := preload("res://systems/CareerLife.gd")
+
+
+func _path_choice(path: Dictionary) -> int:
+	if path.id == "pin" and path.choices.size() > 2:
+		var index := 0
+		while true:
+			var fragment := LIVING.PATHS.preview(path.options[index])
+			var pick := await _field_reading(path.text + "\n\n" + fragment, [path.choices[index],LIVING.PATHS.line("next")],path.bg)
+			if pick == 0: return index
+			if pick < 0: return -1
+			index = (index+1) % path.choices.size()
+	var passage: String = path.text
+	if path.costs.max() > 0:
+		passage += "\n" + LIVING.PATHS.line("balance") % LocaleManager.format_whole_won(LIVING.position().free)
+	return await _field_reading(passage,path.choices,path.bg)
 
 
 func _field_reading(text: String, options: Array = [], backdrop := "current_housing", work: Dictionary = {}) -> int:
@@ -12045,7 +12063,7 @@ func _render_ap_actions():
 			hint_text = _tr("첫 월급 수령 — 이제 투자 메뉴가 열렸습니다.", "First paycheck received — Invest is now available.")
 		hint_color = "#c8cdd4"
 	elif GameState.tutorial_step == 0 and GameState.turn <= 4:
-		hint_text = _tr("목표: 자산 30억 → 강남 입성 (남은 시간 %d년)", "Goal: KRW 3B assets → reach Seoul's status district (%d years left)") % max(0, 38 - GameState.age)
+		hint_text = LIVING.PATHS.line("firstGoal")
 		hint_color = "#b9bec7"
 
 	_render_week_focus_panel(ap, net, total, has_warning, hint_text, hint_color)
@@ -12657,11 +12675,7 @@ func _recommend_action() -> String:
 
 	# ── 후반 마무리 힌트 ──
 	if me >= 48:
-		var remaining: int = maxi(0, (38 - GameState.age) * 12 - GameState.month + 1)
-		if total < 1_000_000_000:
-			return _tr("남은 %d개월  →  투자 레버리지나 고수익 방법이 필요한 시점입니다", "%d months left  →  Time for investment leverage or another high-yield method") % remaining
-		if total < 3_000_000_000:
-			return _tr("남은 %d개월  →  30억까지 %s. 지금 방식을 유지하면 보입니다", "%d months left  →  %s to KRW 3B. Keep your current approach and it's in reach") % [remaining, GameState.format_money(3_000_000_000.0 - total)]
+		return LIVING.PATHS.tooltip()
 
 	if total < 1_000_000:
 		return _tr("구직활동  →  자산 %s. 수입부터 늘려야 합니다", "Job Hunt  →  Assets %s. You need to grow income first") % GameState.format_money(total)
@@ -13834,8 +13848,7 @@ func _contextual_week_pressure(person_id: String, person_name: String) -> Dictio
 	var job_name := GameState.get_job_display_name()
 	var housing_name := GameState.get_presentation_home_name()
 	var weeks_left := maxi(1, GameState.RUN_TURN_LIMIT - GameState.turn + 1)
-	var total_assets := float(GameState.get_total_asset_value())
-	var goal_gap := maxf(0.0, GameState.GANGNAM_TARGET - total_assets)
+	var goal_gap := float(GameState.get_financial_rung().remaining)
 	match family:
 		"career":
 			var threshold := int(GameState.current_job.get("promotion_threshold", 12))
@@ -13891,10 +13904,7 @@ func _contextual_week_pressure(person_id: String, person_name: String) -> Dictio
 				"title": _tr("통장 밖의 돈도 시간을 먹는다", "Money outside the bank also consumes time"),
 				"question": _tr("투자할까, 승부를 걸까, 현금을 지킬까?", "Invest, gamble, or protect the cash?") \
 					if market_actions.has("gamble") else _tr("움직일까, 현금으로 남길까, 판단부터 가다듬을까?", "Move it, keep cash, or sharpen your judgment first?"),
-				"detail": _tr("총자산 {assets} · 강남까지 {gap}", "Assets {assets} · {gap} to Gangnam").format({
-					"assets": GameState.format_money(total_assets),
-					"gap": GameState.format_money(goal_gap),
-				}),
+				"detail": LIVING.PATHS.tooltip(),
 				"urgent": false,
 				"person_id": person_id,
 				"action_ids": market_actions,
@@ -13906,10 +13916,7 @@ func _contextual_week_pressure(person_id: String, person_name: String) -> Dictio
 				"family": "reckoning",
 				"title": _tr("남은 {weeks}주는 다시 오지 않는다", "The remaining {weeks} weeks will not return").format({"weeks": weeks_left}),
 				"question": _tr("돈을 움직일까, 사람을 붙잡을까, 현금을 지킬까?", "Move money, hold on to someone, or protect cash?"),
-				"detail": _tr("강남까지 {gap} · 곁에는 {name}", "{gap} to Gangnam · beside you: {name}").format({
-					"gap": GameState.format_money(goal_gap),
-					"name": person_name if not person_name.is_empty() else _tr("아무도 없다", "no one"),
-				}),
+				"detail": LIVING.PATHS.target() + " · " + GameState.format_money(goal_gap) + "   " + person_name,
 				"urgent": weeks_left <= 12,
 				"person_id": person_id,
 				"action_ids": [first_action, contact_or_study, "save"],
@@ -21972,8 +21979,7 @@ func _show_demo_ending():
 	metrics.add_child(_demo_record_metric(_tr("총자산", "Assets"), GameState.format_money(total_assets), _tr("6개월 결과", "6-month result"), asset_color))
 	metrics.add_child(_demo_record_metric(_tr("남은 거리", "Distance"), GameState.format_money(maxf(0.0, 3_000_000_000.0 - total_assets)), _tr("강남까지", "To Gangnam"), "#aeb8c8"))
 
-	var progress_pct := clampf(total_assets / 3_000_000_000.0 * 100.0, 0.0, 100.0)
-	modal_body.add_child(_make_progress_row(_tr("강남드림 (30억)", "Gangnam Dream (3 billion won)"), progress_pct / 100.0, asset_color, _tr("%.3f%% 달성", "%.3f%% reached") % progress_pct))
+	modal_body.add_child(_wrap_label(LIVING.PATHS.tooltip(), 14, asset_color))
 
 	var echo := PanelContainer.new()
 	echo.set_meta("moral_role", "info_card")
@@ -22903,7 +22909,7 @@ func _add_ending_mood_card(parent: Control, ending: Dictionary, ending_id: Strin
 	var title_lbl: Label = _label(_fmt(str(ending.get("title", ending_id))), 26, _moral_hex(_moral_text_accent(Color("#eef2f8"), 0.06)))
 	title_lbl.clip_text = false
 	title_col.add_child(title_lbl)
-	title_col.add_child(_wrap_label(_ending_card_signal_line(ending_id, str(ending.get("grade", "?"))), 13, _moral_hex(_moral_text_accent(Color("#aeb7c2"), 0.03))))
+	title_col.add_child(_wrap_label(_ending_card_signal_line(ending_id), 13, _moral_hex(_moral_text_accent(Color("#aeb7c2"), 0.03))))
 
 	var meta_row := HBoxContainer.new()
 	meta_row.add_theme_constant_override("separation", 8)
@@ -22911,12 +22917,8 @@ func _add_ending_mood_card(parent: Control, ending: Dictionary, ending_id: Strin
 	_add_ending_card_chip(meta_row, _tr("마지막 거처", "Last Home"), _ending_last_home_label(), "#cbd5df")
 	_add_ending_card_chip(meta_row, _tr("최종 자산", "Final Assets"), GameState.format_money(GameState.get_total_asset_value()), "#d9ffe8" if stage <= -1 else "#cbd5df")
 
-	var bars := HBoxContainer.new()
-	bars.add_theme_constant_override("separation", 5)
-	bars.custom_minimum_size = Vector2(0, 16)
-	box.add_child(bars)
-	var goal_fill := clampf(GameState.get_total_asset_value() / GameState.GANGNAM_TARGET, 0.02, 1.0)
-	_add_ending_card_bar(bars, goal_fill, accent)
+	var wish := GameState.notebook_motive_sentence()
+	if not wish.is_empty(): box.add_child(_wrap_label(wish, 14, "#cbd5df"))
 
 func _add_ending_card_scene(parent: Control, ending_id: String, accent: Color, black: float, white: float) -> void:
 	var scene := Panel.new()
@@ -23028,32 +23030,6 @@ func _add_ending_card_chip(parent: Control, label_text: String, value_text: Stri
 	value_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	box.add_child(value_lbl)
 
-func _add_ending_card_bar(parent: Control, ratio: float, color: Color) -> void:
-	var holder := Control.new()
-	holder.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	holder.custom_minimum_size = Vector2(0, 12)
-	holder.clip_contents = true
-	parent.add_child(holder)
-
-	var track := ColorRect.new()
-	track.color = Color("#15171b")
-	track.set_anchors_preset(Control.PRESET_FULL_RECT)
-	track.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	holder.add_child(track)
-
-	var fill := ColorRect.new()
-	fill.color = _moral_gray_accent(color, _moral_ui_palette(), 0.03)
-	fill.anchor_left = 0.0
-	fill.anchor_top = 0.0
-	fill.anchor_right = clampf(ratio, 0.02, 1.0)
-	fill.anchor_bottom = 1.0
-	fill.offset_left = 0
-	fill.offset_top = 0
-	fill.offset_right = 0
-	fill.offset_bottom = 0
-	fill.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	holder.add_child(fill)
-
 func _ending_last_home_label() -> String:
 	return GameState.get_presentation_home_display_name()
 
@@ -23064,7 +23040,7 @@ func _ending_plain_text(text: String) -> String:
 		cleaned = cleaned.replace(token + " ", "")
 	return cleaned.strip_edges()
 
-func _ending_card_signal_line(ending_id: String, grade: String = "?") -> String:
+func _ending_card_signal_line(ending_id: String) -> String:
 	match ending_id:
 		"jaehyuk_way":
 			return _tr("강남은 왔지만, 화면은 닫힌다.", "He reached Gangnam, but the screen closes in.")
@@ -23078,19 +23054,7 @@ func _ending_card_signal_line(ending_id: String, grade: String = "?") -> String:
 			return _tr("마지막 사다리를 치우고, 빚보다 무거운 것을 내려놓았다.", "He removed the last ladder and laid down something heavier than debt.")
 		"gambling_recovery":
 			return _tr("오늘도 동그라미 하나. 작지만 가장 어려운 승리.", "One more circle today. Small, and the hardest victory.")
-	match grade:
-		"S+", "S":
-			return _tr("강남은 끝이 아니라, 무엇을 남겼는지 묻는 장면이 되었다.", "Gangnam is not the end. It asks what survived the climb.")
-		"A+", "A":
-			return _tr("성공은 도착했다. 이제 남은 것은 그 성공의 모양이다.", "Success arrived. What remains is the shape it took.")
-		"B":
-			return _tr("강남드림은 모양을 바꾸었다. 그래도 삶은 여기까지 왔다.", "The Gangnam Dream changed shape. Life still made it this far.")
-		"C":
-			return _tr("전설은 아니었다. 하지만 이 결말도 한 사람의 생활이다.", "Not a legend. Still, this ending is someone's life.")
-		"F":
-			return _tr("이 삶은 여기서 멈춘다. 남은 것은 대가의 기록이다.", "This life stops here. What remains is the record of its cost.")
-		_:
-			return _tr("도시는 이 결말에 아직 이름을 붙이지 못했다.", "The city does not quite know how to name this ending.")
+	return LIVING.PATHS.line("last") if GameState.turn >= 240 else LIVING.PATHS.line("record")
 
 func _get_ending_cg_path(ending: Dictionary) -> String:
 	var cg_id := str(ending.get("cg", ""))
@@ -23636,9 +23600,8 @@ func _ending_epilogue_card(text: String) -> Control:
 ## ── 런 요약 카드 텍스트 (클립보드 공유용) ──────────────────────────
 func _run_card_text(ending_id: String) -> String:
 	var total = GameState.get_total_asset_value()
-	var pct = clampi(int(total / 3_000_000_000.0 * 100.0), 0, 999)
 	var housing_name := GameState.get_presentation_home_name()
-	var ending = EndingSystem.get_ending(ending_id)
+	var ending = _ending_data if _ending_data.get("id", "") == ending_id else EndingSystem.get_ending(ending_id)
 	var ending_title = str(ending.get("title", ending_id))
 	var total_events = DataRegistry.events.size()
 	var seen = GameState.events_seen
@@ -23646,7 +23609,11 @@ func _run_card_text(ending_id: String) -> String:
 	lines.append(_tr("[강남드림 마지막 기록]", "[Gangnam Dream Final Record]"))
 	lines.append("━━━━━━━━━━━━━━━━━━")
 	lines.append(_tr("플레이어: %s  |  33세 → %d세  |  %d개월", "Player: %s  |  age 33 → %d  |  %d months") % [GameState.player_name, GameState.age, (GameState.age - 33) * 12 + GameState.month])
-	lines.append(_tr("최종 자산: %s  (목표 달성률 %d%%)", "Final Assets: %s  (Goal %d%%)") % [GameState.format_money(total), pct])
+	lines.append(_tr("최종 자산", "Final Assets") + "  " + GameState.format_money(total))
+	var occupation := LIVING.PATHS.occupation()
+	if occupation != "": lines.append(_tr("마지막 일", "Final Work") + "  " + occupation)
+	var road := LIVING.PATHS._chosen()
+	if road != "": lines.append(LIVING.PATHS.line(LIVING.PATHS._page(road)+"After"))
 	lines.append(_tr("마지막 거처: %s", "Last Home: %s") % housing_name)
 	lines.append(_tr("만난 사건: %d / %d개", "Events Seen: %d / %d") % [seen, total_events])
 	if GameState.difficulty != "현실":
@@ -23720,10 +23687,8 @@ func _ending_stat_grid(parent: Control):
 		"body", GameState.health, condition_note)
 	var nights_metric := _core_loop_v2_condition_metric(
 		"nights", GameState.mental, condition_note)
-	var job_value := (
-		GameState.get_job_display_name()
-		if not GameState.current_job.is_empty() else
-		_tr("다음 일을 찾는 중", "Between jobs"))
+	var job_value := LIVING.PATHS.occupation()
+	if job_value.is_empty(): job_value = _tr("다음 일을 찾는 중", "Between jobs")
 	var stats = [
 		[_tr("최종 자산", "Final Assets"), GameState.format_money(total), reward_col],
 		[_tr("마지막 일", "Final Work"), job_value, good_col],
