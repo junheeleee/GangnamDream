@@ -111,10 +111,13 @@ func _promote(job):
 	var promo_count = int(GameState.current_job.get("promotion_count", 0)) + 1
 	if not GameState.current_job.is_empty():
 		GameState.current_job["promotion_count"] = promo_count
+		preload("res://systems/CareerLife.gd").after_promotion(promo_count)
 	var max_promo = int(job.get("max_promotions", 3))
 	GameState.add_log(LocaleManager.ui("⬆ 승진 (%d/%d): 월급 +%s", "⬆ Promotion (%d/%d): salary +%s") % [promo_count, max_promo, GameState.format_money(bonus)], "job")
 	promoted.emit(job, bonus)
 	# 승진할 때마다 직장 내 암투 이벤트 트리거
+	if GameState._full_story_run() and not preload("res://systems/CareerContract.gd").corporate():
+		return
 	var drama_ev = DataRegistry.find_event("drama_office_politics")
 	if not drama_ev.is_empty() and randf() < 0.6:
 		EventManager.queue_event(drama_ev)

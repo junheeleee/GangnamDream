@@ -1026,6 +1026,10 @@ func _is_event_eligible(event, deterministic_hidden: bool = false):
 	var event_id = str(event.get("id", ""))
 	if event_id.is_empty():
 		return false
+	if event_id in ["amb_headhunter_00", "work_headhunter_call", "drama_office_politics",
+			"kx_office_politics", "amb_promotion_passed", "job_promotion_chance"] and GameState._full_story_run() \
+			and not preload("res://systems/CareerContract.gd").corporate():
+		return false
 	var eligibility_event: Dictionary = event
 	var live_event_id := live_event_variant_id(event_id)
 	if live_event_id.is_empty():

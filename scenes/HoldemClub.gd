@@ -27,6 +27,9 @@ const REGULARS := preload("res://systems/HoldemRegulars.gd")
 ## ladder's tier fixed at open (ORDER-840 G1).
 var _session_buyins: Array = VALID_BUYINS.duplicate()
 var _blind_scale: int = 1
+var _tables := {}
+var _armed_buyin := 0
+const LIFE := preload("res://systems/CareerLife.gd")
 ## ORDER-840 G2: the two regulars at this visit's table (full run only).
 var _seated: Array = []
 var _tell_rng := RandomNumberGenerator.new()
@@ -131,10 +134,13 @@ func _player_display_name() -> String:
 func _apply_stake_ladder() -> void:
 	_session_buyins = VALID_BUYINS.duplicate()
 	_blind_scale = 1
+	_tables.clear()
+	_armed_buyin = 0
 	if FULL_STORY_FLOW.is_full_run():
-		var ladder := STAKE_LADDER.holdem_buyins(GameState.flags, int(GameState.turn), float(GameState.money))
-		if not ladder.is_empty():
-			_session_buyins = ladder
+		_tables = STAKE_LADDER.holdem_tables(GameState.flags, int(GameState.turn), float(GameState.money))
+		if not _tables.is_empty():
+			_session_buyins = _tables.keys()
+			_session_buyins.sort()
 			_blind_scale = STAKE_LADDER.holdem_blind_scale(GameState.flags, int(GameState.turn), float(GameState.money))
 		STAKE_LADDER.note_open("holdem", GameState.flags, int(GameState.turn), float(GameState.money))
 	if not _session_buyins.has(_buy_in):
@@ -245,6 +251,7 @@ func _pad_cycle_buyin(direction: int) -> bool:
 	var next_idx := clampi(idx + direction, 0, affordable.size() - 1)
 	if next_idx == idx:
 		return true
+	_armed_buyin = 0
 	_buy_in = int(affordable[next_idx])
 	AudioManager.play("casino_coin")
 	_show_buyin_screen()
@@ -317,15 +324,15 @@ func _show_buyin_screen() -> void:
 		sub.text = _tr("No-Limit Texas Hold'em  ·  %s / %s 블라인드  ·  강남 하이스테이크 룸",
 			"No-Limit Texas Hold'em  ·  %s / %s blinds  ·  Gangnam high-stakes room") % [
 			_fmt(_small_blind()), _fmt(_big_blind())]
-	sub.add_theme_font_size_override("font_size", 12)
-	sub.add_theme_color_override("font_color", Color("#5a6075"))
+	sub.add_theme_font_size_override("font_size", 15)
+	sub.add_theme_color_override("font_color", Color("#abbcc8"))
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_f(sub)
 	vb.add_child(sub)
 
 	var money_lbl := Label.new()
 	money_lbl.text = _tr("보유 현금: %s", "Cash: %s") % _fmt(GameState.money)
-	money_lbl.add_theme_font_size_override("font_size", 13)
+	money_lbl.add_theme_font_size_override("font_size", 17)
 	money_lbl.add_theme_color_override("font_color", Color("#a0c8a0"))
 	money_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_f(money_lbl)
@@ -360,26 +367,44 @@ func _show_buyin_screen() -> void:
 	vb.add_child(spacer)
 
 	var buy_lbl := Label.new()
-	buy_lbl.text = _tr("바이인 금액 선택", "Choose Buy-In")
-	buy_lbl.add_theme_font_size_override("font_size", 13)
-	buy_lbl.add_theme_color_override("font_color", Color("#c0c8d0"))
+	if GameState.money >= _buy_in:
+		buy_lbl.text = LIFE.line("risk" if _armed_buyin == _buy_in else "seat") % [_fmt(_buy_in), _fmt(floori(GameState.money) - _buy_in)]
+	else:
+		buy_lbl.text = LIFE.line("minimum") % _fmt(int(_session_buyins[0]))
+	buy_lbl.add_theme_font_size_override("font_size", 19)
+	buy_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	buy_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	buy_lbl.add_theme_color_override("font_color", Color("#ffae84" if _armed_buyin else "#e6dfce"))
 	_f(buy_lbl, true)
 	vb.add_child(buy_lbl)
 
-	var btn_row := HBoxContainer.new()
-	btn_row.add_theme_constant_override("separation", 8)
-	btn_row.alignment = BoxContainer.ALIGNMENT_CENTER
-	vb.add_child(btn_row)
-
+	# Keep chip values and limits on the same row, in horizontal pad order.
+	var rows := {}
 	for bi in _session_buyins:
+		var level := int(_tables.get(bi, 1))
+		var stakes := LIFE.line("blind") % [_fmt(SMALL_BLIND * level), _fmt(BIG_BLIND * level)]
+		if not rows.has(level):
+			var row := HBoxContainer.new()
+			row.add_theme_constant_override("separation", 10)
+			vb.add_child(row)
+			var limits := UIStyle.make_wrap_label(stakes, 15, UIStyle.C_TEXT_SECONDARY)
+			limits.custom_minimum_size.x = 302
+			limits.size_flags_horizontal = Control.SIZE_FILL
+			limits.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			row.add_child(limits)
+			rows[level] = row
+		var btn_row: HBoxContainer = rows[level]
 		var can_afford: bool = GameState.money >= float(bi)
 		var b := _make_btn(_fmt(bi), func():
 			_buy_in = bi
 			_start_hand()
 		, "#1a3a2a" if can_afford else "#1a1a1a")
+		b.tooltip_text = stakes
+		b.add_theme_font_size_override("font_size", 16)
+		b.add_theme_color_override("font_disabled_color", Color("#898e96"))
 		b.disabled = not can_afford
-		b.custom_minimum_size = Vector2(90, 38)
-		if _should_show_pad_cursor() and bi == _buy_in:
+		b.custom_minimum_size = Vector2(100, 48)
+		if can_afford and bi == _buy_in and (_should_show_pad_cursor() or _armed_buyin == bi):
 			_mark_pad_button(b)
 		btn_row.add_child(b)
 
@@ -392,6 +417,7 @@ func _show_buyin_screen() -> void:
 	vb.add_child(rules_btn)
 
 	var leave := _make_btn(_tr("자리를 뜬다", "Leave Seat"), _leave, "#2a1818")
+	leave.custom_minimum_size.y = 40
 	vb.add_child(leave)
 	_add_pad_hint(vb, _tr(
 		"[%s] 시작  [%s/%s] 바이인 −/+  [%s] 바이인 +  [%s] 규칙  [%s] 나가기",
@@ -486,6 +512,7 @@ func _sync_buyin_to_affordable() -> void:
 		return
 	if not options.has(_buy_in):
 		_buy_in = int(options[0])
+	_blind_scale = int(_tables.get(_buy_in, 1))
 
 func _is_player_action_waiting() -> bool:
 	if not visible or _action_busy or _phase not in [Phase.PREFLOP, Phase.FLOP, Phase.TURN, Phase.RIVER]:
@@ -1875,6 +1902,14 @@ func _enter_table_setup() -> void:
 
 func _start_hand() -> void:
 	if not visible or _action_busy or _phase not in [Phase.SETUP, Phase.SHOWDOWN]: return
+	if _phase == Phase.SETUP:
+		if _buy_in not in _affordable_buyins(): return
+		_blind_scale = int(_tables.get(_buy_in, 1))
+		if _buy_in * 2 > GameState.money and _armed_buyin != _buy_in:
+			_armed_buyin = _buy_in
+			_show_buyin_screen()
+			return
+		_armed_buyin = 0
 	_invalidate_action_flow()
 	_deal_next_hand()
 

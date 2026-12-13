@@ -133,7 +133,12 @@ static func load_size(kind: String, passed: int, pending := "", errors := 0) -> 
 	if BATCH.has(kind):
 		var progress := practice(kind, pending, errors)
 		if progress.clean >= CLEAN_REQUIRED:
-			return int(BATCH[kind]) + int(progress.recheck)
+			var receipts: Dictionary = GameState.flags.get("career_decisions", {})
+			var trained: bool = receipts.get("scan", {}).get("pick", -1) == 0 or receipts.get("dock_help", {}).get("pick", -1) == 0
+			var batch := int(BATCH[kind])
+			if trained and kind in ["base", "cover", "store", "regular", "day", "night", "extra", "dock"]:
+				batch = maxi(2, ceili(batch * 0.6))
+			return batch + int(progress.recheck)
 	return int(PIECES.get(kind, 0))
 
 

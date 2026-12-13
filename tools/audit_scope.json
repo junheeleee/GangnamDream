@@ -4929,6 +4929,19 @@
       ]
     },
     {
+      "tool": "tools/CareerLifeCheck.tscn",
+      "pre_autoload_qa": true,
+      "godot": true,
+      "success_marker": "CAREER_LIFE_OK",
+      "why": "직업별 결정과 저장, 창업 급여, 다은 예식비, 생활비 부족과 홀덤 위험 확인",
+      "paths": [
+        "systems/CareerLife.gd", "locale/career_life.json", "systems/CareerContract.gd",
+        "systems/LivingBudget.gd", "systems/JobSystem.gd", "systems/GambleStakeLadder.gd",
+        "scenes/HoldemClub.gd", "content/events*/arc_daeun_married.json",
+        "tools/CareerLifeCheck.gd", "tools/CareerLifeCheck.tscn"
+      ]
+    },
+    {
       "tool": "tools/GambleStakeLadderCheck.tscn",
       "godot": true,
       "why": "840 G1 판의 단계: 정식판 경마 판돈·홀덤 바이인·블라인드가 연차·이력·습관 방문·현금으로 열리는 최고 단계를 따르고 열 때 고정, 정식판 밖은 고정 목록",

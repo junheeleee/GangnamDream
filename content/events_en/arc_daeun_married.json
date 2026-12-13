@@ -109,15 +109,19 @@
   {
     "id": "arc_daeun_wedding_prep",
     "title": "The Wedding Package",
-    "description": "Wedding prep. {name} took the estimate in hand and, for a moment, couldn't breathe.\n\nStudio-dress-makeup package: 4.8 million. Hall rental and catering: 18 million. Ye-dan and gifts: 5 million. Honeymoon: 4 million.\nFive separate invitation dinners, each one on {name}'s tab.\n\nAll told, it was a jeonse deposit's worth. That much comes straight out of the seed money for Gangnam.\n\nDaeun glanced at the estimate and said,\n\"...Do we really have to do it like this?\"",
+    "description": "Wedding prep. {name} took the estimate in hand and, for a moment, couldn't breathe.\n\nDaeun wrote down our share for each plan. Eight million won for a small wedding. Thirty-one million with the full guest list.\n\nDaeun glanced at the estimate and said,\n\"...Do we really have to do it like this?\"",
     "choices": [
       {
-        "text": "\"Let's keep it small. Minimal package, put that money toward our home.\"",
-        "result_text": "Daeun smiled, relieved.\n\"Honestly, spending millions to wear a dress for one day felt like a waste to me too.\"\n\nA small hall, family and a few close friends. Self-shot photos by the Han River instead of a studio.\nCutting the guest list was harder than expected. They called the people they could not invite and sat through more than one wounded reply.\n\nThey finished the day with money left over and their closest faces around them. Some people, however, would never share that one photograph."
+        "text": "“A small wedding with those closest to us.”",
+        "result_text": "Daeun turned the hall photo over and listed our families on the back. Her pen stopped on line fifteen.\n\n“Let’s call the friends we have to leave off. Together.”"
       },
       {
-        "text": "\"It's once in a lifetime. Let's do it like everyone else does.\"",
-        "result_text": "They went with the full package. The dress was beautiful, the photographs polished, and even people they had not seen in years gathered in one place.\n\nAfter the ceremony, they checked the settlement and the remaining balance. More than thirty million won, gone in a day. They both knew that money would have put Gangnam months closer.\n\nThe photographs arrived a few days later. Their parents and the two of them were smiling in the same frame. It had been an expensive day, and one they could never stage again."
+        "text": "“Invite everyone on both our lists.”",
+        "result_text": "We dropped one gift to stay within the quote. Daeun sent the deposit.\n\n“Two front seats by the aisle, please. His father needs room.” Suddenly I could picture the day."
+      },
+      {
+        "text": "“Look at our accounts together? No new spending.”",
+        "result_text": "I slid my open bank app across the table. Daeun opened hers beside it.\n\n“Mom has a dress. What about your interview shirt?”\n\nWe would read each other letters in front of our families. She wrote in the margin, “Due today, zero.”"
       }
     ]
   },

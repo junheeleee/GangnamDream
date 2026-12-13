@@ -720,6 +720,15 @@ func _full_story_continue_week(expected_turn: int) -> void:
 	if FULL_STORY_FLOW.is_full_run() and GameState.turn == expected_turn \
 			and not GameState.flags.has("full_story_calendar_save_pending") \
 			and FULL_STORY_FLOW.ready_to_advance() and not _full_story_cash_has_pending():
+		var day := CAREER_LIFE.scene(expected_turn)
+		if not day.is_empty() and not FULL_STORY_FLOW.snapshot().routine_receipts.has(str(expected_turn)):
+			_planning = true
+			var pick := await _field_reading(day.text, day.choices, day.bg)
+			var outcome := CAREER_LIFE.commit(expected_turn, day.id, pick)
+			if not outcome.is_empty():
+				await _field_reading(outcome, [], day.bg)
+			_planning = false
+			SceneTransition.cover_card_exit()
 		if not await _finish_fieldwork(expected_turn):
 			_full_story_advancing = false
 			return
@@ -7188,11 +7197,14 @@ const SHIFT_SCENE := preload("res://scenes/ui/WorkShift.gd")
 const FIELD_READING := preload("res://scenes/fx/YearOneReading.gd")
 
 
-func _field_reading(text: String, options: Array = []) -> int:
+const CAREER_LIFE := preload("res://systems/CareerLife.gd")
+
+
+func _field_reading(text: String, options: Array = [], backdrop := "current_housing") -> int:
 	var reading := FIELD_READING.new()
 	add_child(reading)
 	reading.choices.assign(options)
-	reading.present(text, "current_housing")
+	reading.present(text, backdrop)
 	SceneTransition.fade_in()
 	await reading.finished
 	return reading.selected_option
@@ -23057,6 +23069,15 @@ var _drawer_truth_tween: Tween
 ## ending (crypto_ghost) with its gambling title, text and subtitle. The id,
 ## grade and route stay the same.
 func _gamble_ending_display(ending: Dictionary) -> Dictionary:
+	if ending.get("id") == "burnout" and FULL_STORY_FLOW.is_full_run() and GameState.health <= 0:
+		var weeks: Dictionary = GameState.flags.get(LIVING.BOOK, {})
+		var last: Dictionary = weeks.get(str(GameState.turn), weeks.get(str(GameState.turn - 1), {}))
+		if last.get("streak", 0) >= 2:
+			var hunger := ending.duplicate(true)
+			hunger["title"] = CAREER_LIFE.line("empty_title")
+			hunger["description"] = CAREER_LIFE.line("empty")
+			hunger.erase("description_if_known")
+			return hunger
 	if str(ending.get("id", "")) != "crypto_ghost" or not FULL_STORY_FLOW.is_full_run() \
 			or not GAMBLE_SETTLEMENT.is_gamble_run(GameState.flags):
 		return ending
@@ -23080,6 +23101,10 @@ func _ending_description_with_year_five(ending: Dictionary) -> String:
 			var coda: String = ending.get("description_if_known", {}).get(key, "")
 			if not coda.is_empty():
 				prose += "\n\n" + coda
+		if GameState.current_job.has("career_contract_start"):
+			var weeks_left := int(GameState.current_job.career_contract_start) + GameState.CAREER_CONTRACT.TERM_WEEKS - int(GameState.turn)
+			if weeks_left > 0:
+				prose += "\n\n" + CAREER_LIFE.line("term") % weeks_left
 		prose = YEAR_FIVE_FILM.with_ending_coda(prose, GameState.flags)
 	return prose
 
@@ -24581,7 +24606,12 @@ func _month_memories(closed: int) -> Array[String]:
 			continue
 		weeks[week] = YEAR_ONE_FILM.line("month_week").format({"n": posmod(week - 1, 4) + 1}) + "   ·   " + GameState.format_event_text(title) + "\n" + GameState.format_event_text(text)
 	var memories: Array[String] = []
+	var records := CAREER_LIFE.book()
 	for week in range(closed - 3, closed + 1):
+		for key: String in records:
+			if records[key].week == week:
+				var label := CAREER_LIFE.line(key + ("_a" if records[key].pick == 0 else "_b"))
+				memories.append(YEAR_ONE_FILM.line("month_week").format({"n": posmod(week - 1, 4) + 1}) + "   ·   " + label)
 		if weeks.has(week):
 			memories.append(weeks[week])
 	return memories

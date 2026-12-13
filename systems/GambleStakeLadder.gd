@@ -58,6 +58,16 @@ static func race_stakes(flags: Dictionary, turn: int, money: float) -> Array:
 	return _ints(tier("racetrack", flags, turn, money).get("race_stakes", []))
 
 
+# Keep every qualifying table selectable. Blinds belong to the seat, not the wallet.
+static func holdem_tables(flags: Dictionary, turn: int, money: float) -> Dictionary:
+	var tables := {}
+	for row in ledger().get("tiers", []):
+		var open := tier("holdem", flags, turn, money, {"tiers": [row]})
+		for amount in _ints(open.get("holdem_buyins", [])):
+			tables[amount] = maxi(1, int(open.get("holdem_blind_scale", 1)))
+	return tables
+
+
 static func holdem_buyins(flags: Dictionary, turn: int, money: float) -> Array:
 	return _ints(tier("holdem", flags, turn, money).get("holdem_buyins", []))
 

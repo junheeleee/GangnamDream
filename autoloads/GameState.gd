@@ -1736,6 +1736,9 @@ func get_job_display_name(job: Dictionary = {}) -> String:
 	var source: Dictionary = current_job if job.is_empty() else job
 	if source.is_empty():
 		return LocaleManager.ui("무직", "Unemployed")
+	var role := preload("res://systems/CareerLife.gd").role(source)
+	if not role.is_empty():
+		return role
 	var authored_name_ko := str(source.get("display_name_ko", "")).strip_edges()
 	var authored_name_en := str(source.get("display_name_en", "")).strip_edges()
 	if not authored_name_ko.is_empty() or not authored_name_en.is_empty():
@@ -2446,6 +2449,8 @@ func choice_available(event: Variant, choice: Variant) -> bool:
 	if DataRegistry.is_archived_property_execution(event_id) or ((event_id in FOUNDER_CONTRACT.WEEKS.values() or _r3_story_event(event_id) or CAREER_CONTRACT.owns(event_id)) and not chapter5_finale_ingress_available(event_id)):
 		return false
 	var authored: Dictionary = choice
+	if event_id == preload("res://systems/CareerLife.gd").WEDDING and int(authored.get("effects", {}).get("money", 0)) < 0:
+		return money >= -int(authored.effects.money)
 	if event_id == YEAR_FIVE.WEDDING and int(authored.get("effects", {}).get("money", 0)) < 0:
 		var quote := YEAR_FIVE.wedding_quote(authored)
 		return quote.gap == 0 or quote.product != ""
@@ -2598,6 +2603,7 @@ func apply_choice(event, authored_choice) -> bool:
 		effect_payload = effect_payload.duplicate()
 		effect_payload.erase("monthly_income")
 		leave_current_job(true)
+		preload("res://systems/CareerLife.gd").appoint("job_11", "options", 0)
 	if _full_story_run() and id in ["drama_startup_offer", "startup_opportunity"] and receipt_choice_index == 0:
 		if not flags.get("startup_growing", false):
 			add_deferred_event("startup_first_user_traction", 8)

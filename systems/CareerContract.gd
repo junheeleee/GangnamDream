@@ -15,9 +15,13 @@ static func owns(id: String) -> bool:
 
 # Retail full-story weeks close before the ambient draw. Give its existing
 # appointment sources one quiet slot before the offer, under their own gates.
+static func corporate() -> bool:
+	return GameState.current_job.get("id", "") in ["office", "job_03", "job_06", "job_07", "job_08", "job_15"]
+
+
 static func quiet_week_source() -> String:
 	var week := int(GameState.turn)
-	if week < 195 or week >= STORY.data.offer_week or not GameState._full_story_run() or GameState.current_job.is_empty():
+	if week < 195 or week >= STORY.data.offer_week or not GameState._full_story_run() or not corporate():
 		return ""
 	if not GameState.chapter5_causal_entry_snapshot().is_empty() or not GameState.r3_property_settlement.is_empty():
 		return ""
@@ -58,7 +62,7 @@ static func next_event(week: int, receipts: Dictionary, flags: Dictionary, histo
 	var spec: Dictionary = STORY.data
 	if not employed or receipts.has(str(week)):
 		return ""
-	if week == spec.offer_week and qualified(history, flags):
+	if week == spec.offer_week and corporate() and qualified(history, flags):
 		return spec.offer
 	if not receipts.has(str(int(spec.offer_week))) or int(flags.get("job_started_turn", 0)) > spec.offer_week:
 		return ""

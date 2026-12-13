@@ -4774,6 +4774,7 @@ func _direct_continue_action_text() -> String:
 	var base_text := str(choice.get("text", _tr("계속", "Continue")))
 	if not _read_only_replay:
 		base_text = LATER_OUTINGS.choice(str(_current.get("id")), choice_index, YEAR_FIVE.quoted_choice(_current, choice_index, base_text))
+		base_text = preload("res://systems/CareerLife.gd").wedding_label(_current, choice_index, base_text)
 	return _fmt(_moral_perception_text(choice.get("text_if_moral", {}), base_text))
 
 
@@ -6604,6 +6605,7 @@ func _record_dialogue_choice(choice: Dictionary, choice_index: int) -> void:
 	if not _read_only_replay:
 		base_text = YEAR_FOUR.choice_text(_current, choice_index, YEAR_TWO.choice_text(str(_current.get("id")), choice_index, base_text))
 		base_text = LATER_OUTINGS.choice(str(_current.get("id")), choice_index, YEAR_FIVE.quoted_choice(_current, choice_index, base_text))
+		base_text = preload("res://systems/CareerLife.gd").wedding_label(_current, choice_index, base_text)
 	var visible_text := _fmt(_moral_perception_text(
 		choice.get("text_if_moral", {}), base_text))
 	_append_dialogue_log_entry({
@@ -10525,6 +10527,7 @@ func _show_choices():
 		if not _read_only_replay:
 			base_text = YEAR_FOUR.choice_text(_current, i, YEAR_TWO.choice_text(str(_current.get("id")), i, base_text))
 			base_text = LATER_OUTINGS.choice(str(_current.get("id")), i, YEAR_FIVE.quoted_choice(_current, i, base_text))
+			base_text = preload("res://systems/CareerLife.gd").wedding_label(_current, i, base_text)
 		if not _read_only_replay and _current.get("id") == YEAR_ONE_CONTINUITY.ROOM_VIEWING and ch.get("housing_upgrade", false):
 			var home: Dictionary = GameState.get_housing_info()
 			var next: Dictionary = GameState.HOUSING_DATA.get(home.get("next", ""), {})
@@ -10538,7 +10541,7 @@ func _show_choices():
 		var btn = _make_choice_button(_fmt(perceived_text), i, display_n, hold_seconds)
 		group.add_child(btn)
 		if not _read_only_replay and FULL_STORY_FLOW.is_full_run():
-			var note := LIVING.choice_note(ch)
+			var note := "" if _current.get("id") == preload("res://systems/CareerLife.gd").WEDDING else LIVING.choice_note(ch)
 			if _current.get("id") == YEAR_ONE_CONTINUITY.DAEUN_REGULAR and i in [0, 2] and LIVING.evening(GameState.turn).is_empty():
 				if not note.is_empty():
 					note += "   ·   "

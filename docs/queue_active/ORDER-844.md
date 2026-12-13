@@ -152,4 +152,4 @@
 
 [x] W240 마지막 연락. 5언어 소등·충전등, 옛 문단 저장 복원.
 
-[~] [직업과 다섯 해 · 착수 파일 및 이전 검토](../queue_archive/ORDER-844-CAREER-LIVES.md)
+[x] [직업과 다섯 해 · 33경로 중 29완주, 기존 전체 저장 검사 실패](../queue_archive/ORDER-844-CAREER-LIVES.md)
