@@ -154,8 +154,10 @@
 
 [x] [직업 15종과 후반 압박](../queue_archive/ORDER-844-CAREER-YEARS.md). 연차별 후속은 아래 기록 참조.
 
-[x] [직업별 결말](../queue_archive/ORDER-844-WORK-ENDING.md) · 15종 30완주. 후속은 아래 참조.
+[x] [직업별 결말](../queue_archive/ORDER-844-WORK-ENDING.md).
 
 [x] [직업별 달력](../queue_archive/ORDER-844-WORK-TIMING.md).
 
-[x] [마지막 인계](../queue_archive/ORDER-844-LAST-SHIFT.md) · 다음은 패드 가독성 체감.
+[x] [마지막 인계](../queue_archive/ORDER-844-LAST-SHIFT.md).
+
+[~] 착수 — 만지는 파일: [수치](../queue_archive/ORDER-844-STATUS.md)
