@@ -1650,66 +1650,6 @@ func _close_archive_overlay() -> void:
 				break
 	_archive_origin_focus = null
 
-func _start_brief_panel() -> PanelContainer:
-	var panel := PanelContainer.new()
-	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var st := StyleBoxFlat.new()
-	st.bg_color = Color("#0a0c12", 0.68)
-	st.border_color = Color("#2a313d", 0.86)
-	st.set_border_width_all(1)
-	st.border_width_left = 3
-	st.set_corner_radius_all(7)
-	st.content_margin_left = 14
-	st.content_margin_right = 14
-	st.content_margin_top = 12
-	st.content_margin_bottom = 12
-	panel.add_theme_stylebox_override("panel", st)
-
-	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 9)
-	panel.add_child(box)
-
-	var eyebrow := _label(_tr("시작 기록", "STARTING RECORD"), 10, MENU_TEXT_FAINT, HORIZONTAL_ALIGNMENT_LEFT)
-	eyebrow.autowrap_mode = TextServer.AUTOWRAP_OFF
-	eyebrow.clip_text = false
-	box.add_child(eyebrow)
-
-	var title := _label(_tr("정해진 조건, 갈라지는 선택", "Fixed terms, branching choices"), 15, MENU_ACCENT, HORIZONTAL_ALIGNMENT_LEFT)
-	title.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	box.add_child(title)
-
-	box.add_child(_sep())
-	box.add_child(_start_brief_row("housing", _tr("통장 50만원", "KRW 500,000"), _tr("빚을 다 갚고 남은 전부. 고시원 방 한 칸에서 시작한다", "All that's left after the debts. It starts in a goshiwon room")))
-	box.add_child(_start_brief_row("goal", _tr("같은 시작, 다른 이야기", "Same start, different story"), _tr("사건과 사람은 매번 조금씩 다르게 찾아온다", "Events and people arrive a little differently every time")))
-	box.add_child(_start_brief_row("mental", _tr("5년 안에 30억", "KRW 3B in five years"), _tr("강남은 목표지만, 사람은 선택으로 변한다", "Gangnam is the goal; choices change the person")))
-	return panel
-
-func _start_brief_row(icon_id: String, top_text: String, sub_text: String) -> HBoxContainer:
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 10)
-	row.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(_menu_icon(icon_id, Color(MENU_TEXT_DIM), 19))
-
-	var text_box := VBoxContainer.new()
-	text_box.add_theme_constant_override("separation", 1)
-	text_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(text_box)
-
-	var top := Label.new()
-	top.text = top_text
-	top.add_theme_font_size_override("font_size", 12)
-	top.add_theme_color_override("font_color", Color(MENU_TEXT))
-	top.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	text_box.add_child(top)
-
-	var sub := Label.new()
-	sub.text = sub_text
-	sub.add_theme_font_size_override("font_size", 10)
-	sub.add_theme_color_override("font_color", Color(MENU_TEXT_FAINT))
-	sub.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	text_box.add_child(sub)
-	return row
-
 # ── 슬롯 목록 빌드 / 새로고침 ─────────────────────────────────
 func _rebuild_slots():
 	for child in slot_container.get_children():

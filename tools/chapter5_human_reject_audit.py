@@ -976,17 +976,18 @@ def validate_housing_projection(model: AuditModel, errors: list[str]) -> None:
     # Chapter 5 marriage changes the lived-home presentation, not the economic
     # housing ladder. Every living-menu surface must call that distinction a
     # contract update and must not send the couple through a moving keepsake cut.
+    # These uncalled AP builders used to duplicate the live housing contract.
+    for retired in ("_render_action_cards", "_add_category_card"):
+        if re.search(r"(?m)^func " + retired + r"\(", model.main_game):
+            errors.append(f"MainGame retired AP surface returned: {retired}")
     shared_surface_contracts = {
-        "_render_action_cards": (
-            "GameState.uses_daeun_shared_home_presentation()",
-            "내 주거 계약 갱신 가능!",
-            "Housing contract update available!",
-        ),
         "_open_cat_life": (
             "var shared_home := GameState.uses_daeun_shared_home_presentation()",
             "GameState.get_presentation_home_display_name()",
             "지금 사는 신혼집과 내 이름으로 남겨 두는 주거 계약은 따로 표시된다.",
             "The newlywed home you share and the housing contract kept in your name are shown separately.",
+            "내 주거 계약의 월 부담",
+            "Your housing contract costs",
             "내 주거 계약 갱신",
             "Update my housing contract",
         ),

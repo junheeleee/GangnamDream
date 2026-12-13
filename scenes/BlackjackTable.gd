@@ -973,11 +973,6 @@ func _draw_shoe_box(ctrl: Control, rect: Rect2, font: Font) -> void:
 	ctrl.draw_string(font, rect.position + Vector2(0, rect.size.y - 8), "SHOE",
 		HORIZONTAL_ALIGNMENT_CENTER, rect.size.x, 9, Color(1, 1, 1, 0.38))
 
-func _draw_dealer_silhouette(ctrl: Control, pos: Vector2) -> void:
-	ctrl.draw_circle(pos + Vector2(0, -12), 14.0, Color(0, 0, 0, 0.24))
-	ctrl.draw_rect(Rect2(pos + Vector2(-30, 5), Vector2(60, 34)), Color(0, 0, 0, 0.20), true)
-	ctrl.draw_line(pos + Vector2(20, 14), pos + Vector2(96, 52), Color(0, 0, 0, 0.20), 5.0)
-
 # ── UI 헬퍼 ───────────────────────────────────────────────────
 func _build_skeleton() -> void:
 	const _BG = "res://assets/backgrounds/casino_interior.png"

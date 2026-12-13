@@ -6257,9 +6257,6 @@ func _current_story_phase_text() -> String:
 				"result_text", "")))
 	return _resolved_story_description(_current)
 
-func _split_story_paragraphs(text: String) -> Array:
-	return (_story_page_data(text).get("pages", [""]) as Array)
-
 func _story_page_data(text: String) -> Dictionary:
 	var pages: Array = []
 	var source_indices: Array = []
@@ -6837,10 +6834,6 @@ func _story_source_page_progress(page_index: int, within_page: float) -> float:
 	if total_characters <= 0:
 		return 0.0
 	return clampf(consumed_characters / float(total_characters), 0.0, 1.0)
-
-func _story_page_for_source_progress(source_index: int, progress: float) -> int:
-	return int(_story_restore_position_for_source_progress(
-		source_index, progress).get("page_index", 0))
 
 func _story_restore_position_for_source_progress(
 		source_index: int, progress: float) -> Dictionary:
@@ -11868,28 +11861,10 @@ const STAT_INFO = {
 	"work_performance": {"name": "업무성과", "name_en": "Performance"},
 	"monthly_income":   {"name": "월수입", "name_en": "Monthly Income"},
 }
-const CAST_NAME_EN = {
-	"father": "Father", "jiyeon": "Han Jiyeon", "daeun": "Kim Daeun",
-	"jaehyuk": "Choi Jaehyuk", "sangchul": "Im Sangchul", "hyunsu": "Hyunsu",
-}
-
 ## 스탯 표시 이름 — 현재 언어에 맞게
 func _stat_display_name(key: String, ko_name: String) -> String:
 	return LocaleManager.ui(
 		ko_name, str(STAT_INFO.get(key, {}).get("name_en", key)))
-
-## 인물 표시 이름 — 현재 언어에 맞게
-func _cast_display_name(pid: String) -> String:
-	if LocaleManager.language == "en":
-		return str(CAST_NAME_EN.get(pid, pid))
-	match pid:
-		"father": return _tr("아버지", "Father")
-		"jiyeon": return _tr("한지연", "Han Jiyeon")
-		"daeun": return _tr("김다은", "Kim Daeun")
-		"jaehyuk": return _tr("최재혁", "Choi Jaehyuk")
-		"sangchul": return _tr("임상철", "Im Sangchul")
-		"hyunsu": return _tr("현수", "Hyunsu")
-	return pid
 
 func _show_change_toasts(_before: Dictionary):
 	pass

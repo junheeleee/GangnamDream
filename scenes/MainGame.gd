@@ -6960,11 +6960,6 @@ func _show_tutorial() -> void:
 	confirm_btn.pressed.connect(_close_modal)
 	modal_body.add_child(confirm_btn)
 
-func _goal_sep() -> HSeparator:
-	var s = HSeparator.new()
-	s.modulate = Color("#1e1e2e")
-	return s
-
 func _tutorial_card(icon_id: String, title: String, body: String, accent: String) -> Control:
 	var panel := PanelContainer.new()
 	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -11260,25 +11255,6 @@ func _spawn_coin_burst():
 			.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 		tw.tween_callback(shard.queue_free)
 
-func _spawn_float(text: String, color: Color, index: int):
-	var lbl = Label.new()
-	lbl.text = text
-	lbl.add_theme_font_size_override("font_size", 18)
-	lbl.add_theme_color_override("font_color", color)
-	# 화면 중앙 우측 — 이벤트/행동 패널 위
-	var vp = get_viewport_rect().size
-	var base_x = vp.x * 0.58 + _presentation_rng.randf_range(-30.0, 30.0)
-	var base_y = vp.y * 0.48 - index * 26.0
-	lbl.position = Vector2(base_x, base_y)
-	lbl.z_index = 200
-	lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(lbl)
-	# 위로 떠오르며 페이드아웃
-	var tw = create_tween()
-	tw.tween_property(lbl, "position:y", base_y - 70.0, 2.2).set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_OUT)
-	tw.parallel().tween_property(lbl, "modulate:a", 0.0, 1.1).set_delay(1.1)
-	tw.tween_callback(lbl.queue_free)
-
 func _bar_str(value: int, max_val: int = 100, bars: int = 8) -> String:
 	var filled = int(round(float(value) / float(max_val) * bars))
 	filled = clampi(filled, 0, bars)
@@ -12452,68 +12428,6 @@ func _render_week_focus_panel(ap: int, net: float, total: float, has_warning: bo
 	bottom.add_child(stakes)
 	_apply_moral_tree_styles(band, _moral_ui_palette())
 
-func _add_week_priority_strip(parent: Control, text: String, urgent: bool) -> void:
-	var strip := PanelContainer.new()
-	strip.set_meta("moral_role", "info_card")
-	strip.set_meta("moral_accent", "#dce6ee")
-	strip.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var st := StyleBoxFlat.new()
-	st.bg_color = Color("#101217", 0.84)
-	st.border_color = Color("#6a4b4b", 0.92) if urgent else Color("#3a424d", 0.90)
-	st.border_width_left = 3
-	st.set_border_width(SIDE_TOP, 1)
-	st.set_border_width(SIDE_RIGHT, 1)
-	st.set_border_width(SIDE_BOTTOM, 1)
-	st.set_corner_radius_all(3)
-	st.content_margin_left = 10
-	st.content_margin_right = 10
-	st.content_margin_top = 6
-	st.content_margin_bottom = 6
-	strip.add_theme_stylebox_override("panel", st)
-	parent.add_child(strip)
-
-	var row := HBoxContainer.new()
-	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	row.add_theme_constant_override("separation", 9)
-	strip.add_child(row)
-
-	var key := _label(_tr("우선순위", "PRIORITY"), 10, "#f0c1c1" if urgent else "#7f8794")
-	key.set_meta("moral_role", "hint_text")
-	key.custom_minimum_size = Vector2(76, 0)
-	key.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	if _font_bold:
-		key.add_theme_font_override("font", _font_bold)
-	row.add_child(key)
-
-	var value := _wrap_label(text, 13, "#e8edf4")
-	value.set_meta("moral_role", "choice_subtitle")
-	value.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(value)
-
-func _render_week_pressure_row(parent: Control, net: float, total: float, has_warning: bool) -> void:
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 8)
-	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	parent.add_child(row)
-
-	var net_sign := "+" if net >= 0.0 else ""
-	var cash_text := _tr("%s%s / 월", "%s%s / mo") % [net_sign, GameState.format_money(net)]
-	var rung: Dictionary = GameState.get_financial_rung()
-	var condition := _tr("불안정", "Unstable") if has_warning else _tr("버티는 중", "Holding")
-	if not has_warning and mini(GameState.health, GameState.mental) >= 65:
-		condition = _tr("안정", "Steady")
-	elif not has_warning and mini(GameState.health, GameState.mental) < 60:
-		condition = _tr("피로 누적", "Strained")
-
-	_add_week_pressure_cell(row, _tr("현금흐름", "CASHFLOW"), cash_text, net >= 0.0)
-	_add_week_pressure_cell(row, _tr("다음 단계", "NEXT RUNG"),
-		"%s · %s" % [str(rung.get("label", "")), GameState.format_money(float(rung.get("remaining", 0.0)))],
-		str(rung.get("kind", "")) != "bills")
-	_add_week_pressure_cell(row, _tr("몸과 마음", "CONDITION"), condition, not has_warning)
-	# 네 번째 긴장: 강남까지 ↔ 곁의 사람. 돈에만 갈아넣으면 이 칸이 식는다 (AP_REDESIGN 1b)
-	var people := _people_pressure_state()
-	_add_people_pressure_cell(row, people)
-
 ## 지금 가장 가까운 사람 — 배우자/연인 > 최고 호감 인연 > 아버지. 아무도 없으면 빈 dict.
 func _closest_person() -> Dictionary:
 	var f: Dictionary = GameState.flags
@@ -12580,242 +12494,6 @@ func _people_pressure_state() -> Dictionary:
 		"good": true,
 		"tone": "warm",
 	}
-
-func _add_week_axis_strip(parent: Control) -> void:
-	var money_count := int(GameState.action_axis_this_week.get("money", 0))
-	var human_count := int(GameState.action_axis_this_week.get("human", 0))
-	var max_ap: int = maxi(1, GameState.max_action_points)
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 8)
-	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	parent.add_child(row)
-
-	var label := _label(_tr("이번 주 시간", "WEEK SPLIT"), 10, "#7f8794")
-	label.set_meta("moral_role", "hint_text")
-	label.custom_minimum_size = Vector2(92, 0)
-	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	if _font_bold:
-		label.add_theme_font_override("font", _font_bold)
-	row.add_child(label)
-
-	row.add_child(_axis_meter_chip("money", money_count, max_ap))
-	row.add_child(_axis_meter_chip("human", human_count, max_ap))
-
-	var mood := ""
-	if money_count > 0 and human_count == 0:
-		mood = _tr("돈 쪽으로 기울고 있다", "tilting toward money")
-	elif human_count > 0 and money_count == 0:
-		mood = _tr("사람과 회복에 시간을 남겼다", "left time for people")
-	elif human_count > 0 and money_count > 0:
-		mood = _tr("버는 일과 지키는 일을 나눴다", "split between earning and holding on")
-	else:
-		mood = _tr("아직 정해지지 않았다", "not shaped yet")
-	if GameState.grind_streak_weeks >= 3 and human_count == 0:
-		mood += _tr(" · 오래 돈 쪽만 보고 있다", " · money has been the only direction for a while")
-	var mood_lbl := _label(mood, 11, "#a6adba")
-	mood_lbl.set_meta("moral_role", "hint_text")
-	mood_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	mood_lbl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	row.add_child(mood_lbl)
-
-func _add_week_axis_compact(parent: Control) -> void:
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 4)
-	row.alignment = BoxContainer.ALIGNMENT_END
-	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	parent.add_child(row)
-	row.add_child(_axis_count_chip("money", int(GameState.action_axis_this_week.get("money", 0))))
-	row.add_child(_axis_count_chip("human", int(GameState.action_axis_this_week.get("human", 0))))
-
-func _axis_count_chip(axis: String, count: int) -> Control:
-	var chip := PanelContainer.new()
-	chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	chip.custom_minimum_size = Vector2(66, 16)
-	var st := StyleBoxFlat.new()
-	st.bg_color = Color("#0b0d12", 0.68)
-	st.border_color = Color(_axis_color(axis), 0.42 if count > 0 else 0.16)
-	st.set_border_width_all(1)
-	st.set_corner_radius_all(2)
-	st.content_margin_left = 4
-	st.content_margin_right = 4
-	st.content_margin_top = 1
-	st.content_margin_bottom = 1
-	chip.add_theme_stylebox_override("panel", st)
-
-	var lbl := _label("%s %d" % [_axis_label(axis), count], 8, _axis_color(axis) if count > 0 else "#5f6775")
-	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	chip.add_child(lbl)
-	return chip
-
-func _axis_meter_chip(axis: String, count: int, max_ap: int) -> Control:
-	var chip := PanelContainer.new()
-	chip.set_meta("moral_role", "choice_badge")
-	chip.set_meta("moral_accent", _axis_color(axis))
-	chip.custom_minimum_size = Vector2(104, 24)
-	chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var st := StyleBoxFlat.new()
-	st.bg_color = Color("#0b0d12", 0.72)
-	st.border_color = Color(_axis_color(axis), 0.44 if count > 0 else 0.18)
-	st.set_border_width_all(1)
-	st.set_corner_radius_all(3)
-	st.content_margin_left = 7
-	st.content_margin_right = 7
-	st.content_margin_top = 4
-	st.content_margin_bottom = 4
-	chip.add_theme_stylebox_override("panel", st)
-
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 6)
-	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	chip.add_child(row)
-	var title := _label(_axis_label(axis), 9, _axis_color(axis))
-	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	title.custom_minimum_size = Vector2(42, 0)
-	if _font_bold:
-		title.add_theme_font_override("font", _font_bold)
-	row.add_child(title)
-	for i in range(max_ap):
-		var dot := ColorRect.new()
-		dot.custom_minimum_size = Vector2(11, 8)
-		dot.color = Color(_axis_color(axis), 0.88) if i < count else Color("#252b35", 0.72)
-		dot.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		row.add_child(dot)
-	return chip
-
-func _add_week_pressure_cell(parent: Control, label_text: String, value_text: String, good: bool) -> void:
-	var cell := PanelContainer.new()
-	cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	cell.custom_minimum_size = Vector2(0, 42)
-	cell.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var st := StyleBoxFlat.new()
-	st.bg_color = Color("#11141a", 0.68)
-	st.border_color = Color("#3d4552", 0.88) if good else Color("#6a4b4b", 0.88)
-	st.set_border_width_all(1)
-	st.set_corner_radius_all(3)
-	st.content_margin_left = 10
-	st.content_margin_right = 10
-	st.content_margin_top = 5
-	st.content_margin_bottom = 5
-	cell.add_theme_stylebox_override("panel", st)
-	parent.add_child(cell)
-
-	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 1)
-	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	cell.add_child(box)
-
-	var key := _label(label_text, 9, "#7f8794")
-	key.set_meta("moral_role", "hint_text")
-	key.uppercase = true
-	box.add_child(key)
-
-	var value_col := "#dce4ee" if good else "#f0c1c1"
-	var value := _label(value_text, 12, value_col)
-	value.set_meta("moral_role", "choice_title" if good else "hint_text")
-	if _font_bold:
-		value.add_theme_font_override("font", _font_bold)
-	value.clip_text = true
-	value.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	box.add_child(value)
-
-func _people_pressure_style(tone: String) -> Dictionary:
-	var palette := _moral_ui_palette()
-	match tone:
-		"warm":
-			return {
-				"bg": Color("#121613", 0.82).lerp(palette["choice_bg"], 0.20),
-				"border": _moral_gray_accent(Color("#d6d0b6"), palette, 0.04),
-				"bar": _moral_signal_color(Color("#d9d3bd"), 0.16),
-				"text": "#eef1ec",
-				"detail": "#aeb8ae",
-			}
-		"neutral":
-			return {
-				"bg": Color("#101217", 0.84).lerp(palette["choice_bg"], 0.24),
-				"border": _moral_gray_accent(Color("#9da7b3"), palette, 0.02),
-				"bar": _moral_signal_color(Color("#9da7b3"), 0.13),
-				"text": "#d7dde6",
-				"detail": "#929cab",
-			}
-		_:
-			return {
-				"bg": Color("#090c0d", 0.90).lerp(palette["choice_bg"], 0.18),
-				"border": _moral_gray_accent(Color("#6f7a82"), palette, 0.00),
-				"bar": _moral_signal_color(Color("#73818a"), 0.10),
-				"text": "#c6cfce",
-				"detail": "#7f8b88",
-			}
-
-func _add_people_pressure_cell(parent: Control, people: Dictionary) -> void:
-	var tone: String = str(people.get("tone", "warm"))
-	var pstyle := _people_pressure_style(tone)
-	var cell := PanelContainer.new()
-	cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	cell.custom_minimum_size = Vector2(0, 42)
-	cell.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var st := StyleBoxFlat.new()
-	st.bg_color = pstyle["bg"]
-	st.border_color = pstyle["border"]
-	st.set_border_width_all(1)
-	st.border_width_left = 3
-	st.set_corner_radius_all(3)
-	st.content_margin_left = 8
-	st.content_margin_right = 8
-	st.content_margin_top = 5
-	st.content_margin_bottom = 5
-	cell.add_theme_stylebox_override("panel", st)
-	parent.add_child(cell)
-
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 7)
-	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	cell.add_child(row)
-
-	var bar := ColorRect.new()
-	bar.color = pstyle["bar"]
-	bar.custom_minimum_size = Vector2(3, 30)
-	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	row.add_child(bar)
-
-	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 1)
-	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(box)
-
-	var key_row := HBoxContainer.new()
-	key_row.add_theme_constant_override("separation", 5)
-	key_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	box.add_child(key_row)
-
-	var key := _label(_tr("곁의 사람", "PEOPLE"), 9, "#7f8794")
-	key.set_meta("moral_role", "hint_text")
-	key.uppercase = true
-	key.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	key_row.add_child(key)
-
-	var state: Label = _label(str(people.get("status_text", "")), 9, str(pstyle["detail"]))
-	state.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	state.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	state.clip_text = true
-	state.custom_minimum_size = Vector2(54, 0)
-	if _font_bold:
-		state.add_theme_font_override("font", _font_bold)
-	key_row.add_child(state)
-
-	var name_lbl: Label = _label(str(people.get("name", "")), 12, str(pstyle["text"]))
-	name_lbl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	name_lbl.clip_text = true
-	if _font_bold:
-		name_lbl.add_theme_font_override("font", _font_bold)
-	box.add_child(name_lbl)
-
-	var detail: Label = _label(str(people.get("detail", "")), 9, str(pstyle["detail"]))
-	detail.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	detail.clip_text = true
-	box.add_child(detail)
 
 func _add_week_ap_slots(parent: Control, ap: int) -> void:
 	var base_ap: int = maxi(1, GameState.max_action_points)
@@ -13293,14 +12971,6 @@ func _ap_act_info() -> Dictionary:
 				"subtitle": _tr("마지막 숫자와 마지막 사람이 답을 요구한다", "The final number and the last person demand an answer"),
 				"accent": "#dce5ee",
 			}
-
-func _ap_act_line() -> String:
-	var info := _ap_act_info()
-	return "%s · %s — %s" % [
-		str(info.get("label", "")),
-		str(info.get("title", "")),
-		str(info.get("subtitle", "")),
-	]
 
 func _demo_pressure_enabled() -> bool:
 	return GameState.turn >= 1 and GameState.turn <= GameState.RUN_TURN_LIMIT
@@ -14636,34 +14306,6 @@ func _demo_context_action_btn(spec: Dictionary, pressure: Dictionary, action_id:
 	_ap_action_grid.add_child(btn)
 	_animate_ap_action_card(btn, _ap_grid_cards.size())
 
-func _add_demo_action_toggle(expanded: bool) -> void:
-	if not is_instance_valid(_ap_feature_row):
-		return
-	var label := _tr("이번 주 세 선택으로 돌아가기", "Back to This Week's Three Choices") if expanded \
-		else _tr("다른 행동 보기", "See Other Actions")
-	var btn := _icon_small_button(label, "menu", "#111820")
-	btn.name = "DemoPressureBack" if expanded else "DemoOtherActions"
-	btn.set_meta("moral_role", "button")
-	btn.set_meta("moral_accent", "#7f8794")
-	btn.set_meta("demo_pressure_fallback", true)
-	btn.set_meta("demo_pressure_expanded", expanded)
-	btn.set_meta("ap_grid_index", _ap_grid_cards.size())
-	_bind_ap_hover_focus(btn)
-	btn.custom_minimum_size = Vector2(0, 34)
-	btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	btn.tooltip_text = _tr("행동 전체를 펼친다", "Open the full action list") if not expanded \
-		else _tr("이번 주의 압박과 세 대응으로 돌아간다", "Return to this week's pressure and three responses")
-	btn.pressed.connect(func(): _set_demo_actions_expanded(not expanded))
-	_ap_grid_cards.append(btn)
-	_ap_feature_row.add_child(btn)
-	_animate_ap_action_card(btn, _ap_grid_cards.size())
-
-func _set_demo_actions_expanded(expanded: bool) -> void:
-	_demo_actions_expanded_turn = GameState.turn if expanded else -1
-	_ap_focus_restore_index = 0
-	AudioManager.play_ui_click(-8.0)
-	_render_ap_actions()
-
 func _render_situation_cards():
 	# 그 달의 '사건'은 풀스크린 VN으로 이미 재생됨(드라마 모드).
 	# 여기선 남은 시간으로 할 '루틴 행동'만 고른다.
@@ -15045,10 +14687,6 @@ func _opening_interview_seen() -> bool:
 func _opening_interview_application_sent() -> bool:
 	return bool(GameState.flags.get("opening_interview_application_sent", false))
 
-func _mark_opening_interview_application_sent() -> void:
-	GameState.flags["opening_interview_application_sent"] = true
-	GameState.flags["opening_interview_application_turn"] = GameState.turn
-
 func _ap_job_hunt_title() -> String:
 	if _opening_interview_seen():
 		return _tr("지원 계속", "Keep Applying")
@@ -15342,22 +14980,6 @@ func _weekly_commitment_action_label(action_id: String, person_id: String = "") 
 		"id": action_id,
 		"subject": person_id,
 	})
-
-func _weekly_commitment_chosen_label(record: Dictionary) -> String:
-	var cycle_details: Dictionary = record.get("details", {}) \
-		if record.get("details", {}) is Dictionary else {}
-	if str(cycle_details.get("execution", "")) == "seoul_cycle":
-		return _tr(
-			str(cycle_details.get("label_ko", "")),
-			str(cycle_details.get("label_en", "")))
-	if GameState.is_story_weekly_commitment_record(record):
-		var event: Dictionary = DataRegistry.find_event(str(record.get("story_event_id", "")))
-		var choices: Array = event.get("choices", [])
-		var choice_index := int(record.get("story_choice_index", -1))
-		if choice_index >= 0 and choice_index < choices.size():
-			return GameState.format_event_text(str(choices[choice_index].get("text", "")))
-	return _weekly_commitment_action_label(
-		str(record.get("choice_id", "")), str(record.get("person_id", "")))
 
 func _weekly_commitment_later_text(record: Dictionary) -> String:
 	var details: Dictionary = record.get("details", {})
@@ -16570,119 +16192,6 @@ func _item_art_frame(item_id: String, accent: String, size: Vector2 = Vector2(92
 		frame.add_child(mark)
 	return frame
 
-## 5개 카테고리 행동 카드 렌더링 (구버전 — 상황 카드로 대체됨)
-func _render_action_cards(disabled: bool, no_job: bool, has_paycheck: bool, job_unlocked: bool, warn_body: bool):
-	# [일/커리어] — 취업 후 일은 자동(월급·승진 패시브)이라 카드를 숨긴다.
-	# 무직(구직 필요)이거나 능동적 사업(창업/콘텐츠)이 있을 때만 노출.
-	var has_venture = (GameState.flags.get("startup_launched", false) and not GameState.flags.get("startup_exit", false)) \
-		or (GameState.flags.get("creator_started", false) and not GameState.flags.get("creator_viral", false))
-	if no_job or has_venture:
-		var work_title = _tr("일 · 커리어", "Work · Career") if no_job else _tr("내 사업", "My Business")
-		var work_sub = _tr("구직·자소서·면접", "Job hunt · cover letter · interview") if no_job else _tr("창업·콘텐츠 운영", "Startup · content")
-		var work_urgent = no_job and job_unlocked
-		_add_category_card(
-			"💼", work_title, work_sub,
-			"#3a6ea8", disabled, "_open_cat_work",
-			not job_unlocked, _tr("스토리 진행 후", "After story progress") if not job_unlocked else "",
-			work_urgent)
-
-	# [돈/투자]
-	var money_sub = _tr("단기 알바로 종잣돈", "Seed money via gigs") if not has_paycheck else _tr("투자·부업으로 자산 증식", "Grow assets via invest · side gigs")
-	_add_category_card(
-		"📈", _tr("돈 · 투자", "Money · Invest"), money_sub,
-		"#4a8a5a", disabled, "_open_cat_money", false, "", false)
-
-	# [자기계발]
-	var dev_sub = _tr("체력·정신 회복 필요!", "Recover health · mental!") if warn_body else _tr("독서·운동·명상으로 성장", "Grow via reading · exercise · meditation")
-	_add_category_card(
-		"📚", _tr("자기계발", "Self-Dev"), dev_sub,
-		"#5a6ea8", disabled, "_open_cat_dev", false, "", warn_body)
-
-	# [사람/관계]
-	_add_category_card(
-		"🤝", _tr("사람 · 관계", "People · Relations"), _tr("내 사람 챙기기·인맥·휴식", "Care for people · network · rest"),
-		"#8a5a9a", disabled, "_open_cat_people", false, "", false)
-
-	# [생활] — AP 불필요 (이사/선물 진열대)
-	var can_move = GameState.can_upgrade_housing()
-	var life_sub: String
-	if can_move and GameState.uses_daeun_shared_home_presentation():
-		life_sub = _tr("내 주거 계약 갱신 가능!", "Housing contract update available!")
-	else:
-		life_sub = _tr("이사 가능!", "Can move!") if can_move else _tr("주거·선물 관리", "Housing · gifts")
-	_add_category_card(
-		"🏠", _tr("생활", "Living"), life_sub,
-		"#9a8a5a", false, "_open_cat_life", false, "", can_move)
-
-## 행동 카테고리 카드 1개 생성
-func _add_category_card(icon: String, title: String, subtitle: String,
-		accent: String, disabled: bool, fn: String,
-		locked: bool, lock_note: String, highlight: bool):
-	var card = Button.new()
-	card.custom_minimum_size = Vector2(0, 56)
-	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	card.disabled = disabled or locked
-	card.focus_mode = Control.FOCUS_NONE
-
-	var st = StyleBoxFlat.new()
-	if highlight:
-		st.bg_color = Color("#1a1410")
-		st.border_color = Color("#f0b429")
-		st.border_width_left = 5
-	else:
-		st.bg_color = Color("#111119")
-		st.border_color = Color(accent)
-		st.border_width_left = 4
-	if locked:
-		st.border_color = Color("#2a2a38")
-	st.set_corner_radius_all(6)
-	st.content_margin_left = 18
-	st.content_margin_right = 16
-	st.content_margin_top = 8
-	st.content_margin_bottom = 8
-	var hov = st.duplicate()
-	hov.bg_color = Color("#1c1c2a")
-	card.add_theme_stylebox_override("normal", st)
-	card.add_theme_stylebox_override("hover", hov)
-	card.add_theme_stylebox_override("pressed", st)
-	card.add_theme_stylebox_override("disabled", st)
-
-	# 카드 내부 레이아웃
-	var row = HBoxContainer.new()
-	row.add_theme_constant_override("separation", 14)
-	row.set_anchors_preset(Control.PRESET_FULL_RECT)
-	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	card.add_child(row)
-
-	var icon_lbl = _label(icon, 24, "#ffffff")
-	icon_lbl.custom_minimum_size = Vector2(36, 0)
-	icon_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	row.add_child(icon_lbl)
-
-	var txt = VBoxContainer.new()
-	txt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	txt.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	txt.add_theme_constant_override("separation", 1)
-	row.add_child(txt)
-	var title_lbl = _label(title, 16, "#e8eaf0" if not locked else "#5a5a6a")
-	txt.add_child(title_lbl)
-	var sub_color = "#f0b429" if highlight else "#7a8496"
-	if locked:
-		sub_color = "#4a4a58"
-	txt.add_child(_label((_tr("잠금: ", "Locked: ") + lock_note) if locked else subtitle, 12, sub_color))
-
-	# AP 비용 표시 (생활 카테고리는 AP 무료)
-	if fn != "_open_cat_life":
-		var ap_lbl = _label(_tr("AP", "AP"), 12, accent if not disabled else "#3a3a48")
-		ap_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		row.add_child(ap_lbl)
-	else:
-		row.add_child(_label(_tr("무료", "Free"), 11, "#5a6478"))
-
-	if not (disabled or locked):
-		card.pressed.connect(Callable(self, fn))
-	choice_box.add_child(card)
-
 # ══════════════════════════════════════════════════════════
 # 카테고리 모달 — 세부 행동을 묶어서 보여줌. 기존 _ap_* 재사용.
 # ══════════════════════════════════════════════════════════
@@ -16855,10 +16364,6 @@ func _open_cat_money():
 		_side_shift_title(), GameState.format_money(float(shift_pay))]
 	_cat_modal_button(side_label, "#3a8a5a", "_ap_side_job")
 	_cat_modal_button(_tr("저축/절약  —  이번 달 지출을 줄인다", "Save/cut back  —  trim this month's spending"), "#3a6ea8", "_ap_save_money")
-
-func _open_cat_dev():
-	# _ap_study가 이미 세부 모달(독서/운동/명상)을 띄움 → 바로 호출
-	_ap_study()
 
 func _open_cat_people():
 	_open_modal(_tr("사람 · 관계", "People · Relations"), true, "people_actions")
@@ -17461,30 +16966,6 @@ func _open_cat_gambling():
 		var cs_badge: String = _mastery_badge("casino")
 		_cat_modal_button(_tr("정선 카지노", "Jeongseon Casino") + cs_badge + _tr("  —  바카라·블랙잭·다이사이 등", "  —  baccarat, blackjack, dai sai"), "#7b3fd1", "_open_jeongseon_casino")
 
-func _add_action_section_header(parent: Control, title: String, _bg_hex: String):
-	var lbl = _label("  " + title, 10, "#2e3a4e")
-	lbl.custom_minimum_size = Vector2(0, 16)
-	parent.add_child(lbl)
-
-func _add_action_buttons(parent: Control, actions: Array, disabled: bool):
-	for action in actions:
-		var action_locked: bool = action.get("locked", false)
-		var is_free: bool = action.get("free", false)
-		var route_type: String = action.get("route", "")
-		var focus_label: String = action.get("focus", "")
-		var btn_color: String = action["color"]
-		if action_locked or (disabled and not is_free):
-			btn_color = "#1e1e2a"
-		var btn = _action_button(action["label"], btn_color)
-		btn.disabled = (disabled and not is_free) or action_locked
-		var fn_name: String = action["fn"]
-		btn.pressed.connect(func():
-			if not route_type.is_empty():
-				GameState.add_route_point(route_type, focus_label)
-			call(fn_name)
-		)
-		parent.add_child(btn)
-
 ## 자기계발 — 종류 선택 모달 (AP_REDESIGN 루틴 심화 ①: 랜덤 4종 → 플레이어 선택).
 ## AP 소비·축 등록은 _ap_study_commit에서 1회 — 여기선 선택만 받는다(이중 집계 방지).
 func _ap_study():
@@ -17529,24 +17010,6 @@ func _study_count(study_type: int) -> int:
 		2: return int(f.get("study_count_meditate", 0))
 		3: return int(f.get("study_count_invest", 0))
 	return 0
-
-## 종류별 누적 카운트 증가 — 리터럴 set(감사 플래그 교차검증 인식용). 반환: 증가 후 값.
-func _bump_study_count(study_type: int) -> int:
-	var n: int = _study_count(study_type) + 1
-	match study_type:
-		0: GameState.flags["study_count_read"] = n
-		1: GameState.flags["study_count_exercise"] = n
-		2: GameState.flags["study_count_meditate"] = n
-		3: GameState.flags["study_count_invest"] = n
-	return n
-
-func _study_count_flag(study_type: int) -> String:
-	match study_type:
-		0: return "study_count_read"
-		1: return "study_count_exercise"
-		2: return "study_count_meditate"
-		3: return "study_count_invest"
-	return ""
 
 ## 누적 가시화 (AP_REDESIGN 루틴 심화 ②) — "독서 — 12권째" / "운동 — 6주차" 형식.
 func _study_progress_label(study_type: int, n: int) -> String:
@@ -17636,7 +17099,12 @@ func _ap_study_commit(study_type: int) -> void:
 	if not special_seen_flag.is_empty():
 		special.erase("_seen_flag")
 	var receipt_vignette: Dictionary = special if not special.is_empty() else v
-	var flag_updates := {_study_count_flag(study_type): n}
+	var flag_updates := {}
+	match study_type:
+		0: flag_updates["study_count_read"] = n
+		1: flag_updates["study_count_exercise"] = n
+		2: flag_updates["study_count_meditate"] = n
+		3: flag_updates["study_count_invest"] = n
 	# Keep the atomic flag writers literal so the cross-file flag audit can prove
 	# that both one-shot threshold scenes have a live setter.
 	if special_seen_flag == "study_read_10_seen":
@@ -19609,9 +19077,6 @@ func _activity_direction_id(overlay: Node) -> String:
 		return "delivery"
 	return ""
 
-func _ap_selfdev():
-	_ap_vignette(_tr("자기계발", "Self-Dev"), SELFDEV_VIGNETTES, "#5a6ea8", "home", "study")
-
 func _ap_free_time():
 	# 자유시간 누적 → 칭호 "자유로운 영혼" (MetaProgression free_spirit) 조건
 	var flag_updates: Dictionary = {}
@@ -19708,30 +19173,6 @@ func _show_vignette(title: String, body: String, eff: Dictionary, color: String,
 	btn_row.add_child(btn)
 	btn.call_deferred("grab_focus")
 	next_button.disabled = true
-
-func _ap_result_display_effects(eff: Dictionary) -> Dictionary:
-	var disp: Dictionary = {}
-	for raw_key in eff:
-		var key: String = str(raw_key)
-		if not _result_effect_is_visible(key):
-			continue
-		if typeof(eff[raw_key]) != TYPE_INT and typeof(eff[raw_key]) != TYPE_FLOAT:
-			continue
-		var val: int = int(eff[raw_key])
-		if key == "stress":
-			disp["mental"] = int(disp.get("mental", 0)) - val
-		elif key == "mental":
-			disp["mental"] = int(disp.get("mental", 0)) + val
-		else:
-			disp[key] = int(disp.get(key, 0)) + val
-	return disp
-
-func _result_effect_is_visible(key: String) -> bool:
-	return key not in ["tint", "route_orthodox", "route_unorthodox"]
-
-func _ap_result_feedback_card(_disp: Dictionary, _accent_hex: String) -> Control:
-	# Effects remain state only. Result prose must come from the action that happened.
-	return null
 
 func _story_result_feedback_card(
 		_effects: Dictionary, _selected_choice: Dictionary) -> Control:
@@ -22552,11 +21993,6 @@ func _demo_completion_date_string() -> String:
 				display_year -= 1
 	return _tr("%d년 %d월 %d주차", "%04d-%02d W%d") % [display_year, display_month, display_week]
 
-func _demo_record_separator() -> HSeparator:
-	var sep := HSeparator.new()
-	sep.add_theme_color_override("color", Color("#303545", 0.78))
-	return sep
-
 func _demo_record_metric(title: String, value: String, hint: String, accent: String) -> PanelContainer:
 	var card := PanelContainer.new()
 	card.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -22915,37 +22351,6 @@ func _ending_finale_preview_material() -> ShaderMaterial:
 	if typeof(tint_amount_param) in [TYPE_FLOAT, TYPE_INT]:
 		preview_material.set_shader_parameter("tint_amount", float(tint_amount_param) * 0.60)
 	return preview_material
-
-func _add_ending_finale_mood(parent: VBoxContainer) -> void:
-	var palette := _moral_ui_palette()
-	var accent := _moral_gray_accent(Color("#d6dde8"), palette, 0.05)
-	var frame := PanelContainer.new()
-	frame.custom_minimum_size = Vector2(0, 430)
-	frame.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var style := StyleBoxFlat.new()
-	style.bg_color = Color("#07090c")
-	style.border_color = Color(accent.r, accent.g, accent.b, 0.54)
-	style.set_border_width_all(1)
-	style.content_margin_left = 26
-	style.content_margin_right = 26
-	style.content_margin_top = 24
-	style.content_margin_bottom = 24
-	frame.add_theme_stylebox_override("panel", style)
-	parent.add_child(frame)
-	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 18)
-	frame.add_child(box)
-	_add_ending_card_scene(
-		box, _ending_id, accent,
-		float(palette.get("black", 0.0)), float(palette.get("white", 0.0)))
-	var scene := box.get_child(box.get_child_count() - 1) as Control
-	if is_instance_valid(scene):
-		scene.custom_minimum_size.y = 300
-	var mood_line := _wrap_label(
-		_ending_card_signal_line(_ending_id, str(_ending_data.get("grade", "?"))),
-		14, _moral_hex(_moral_text_accent(Color("#aeb7c2"), 0.03)))
-	mood_line.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	box.add_child(mood_line)
 
 func _ending_build_credits_page() -> void:
 	var page := _ending_page_root("ending_credits")
@@ -23522,22 +22927,6 @@ func _add_ending_card_scene(parent: Control, ending_id: String, accent: Color, b
 				_ending_scene_rect(scene, x, 0.40 + float(i % 3) * 0.055, x + 0.052, 0.72, Color("#cbd5df", 0.045))
 			_ending_scene_rect(scene, 0.20, 0.34, 0.80, 0.35, Color("#cbd5df", 0.08))
 
-func _add_ending_card_symbol(
-		parent: Control, ending_id: String, symbol_path: String, accent: Color) -> void:
-	var symbol := TextureRect.new()
-	symbol.anchor_left = 0.35
-	symbol.anchor_top = 0.08
-	symbol.anchor_right = 0.65
-	symbol.anchor_bottom = 0.88
-	symbol.texture = load(symbol_path)
-	symbol.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	symbol.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	symbol.modulate = Color(accent.r, accent.g, accent.b, 0.92)
-	symbol.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	symbol.set_meta("ending_symbol_id", ending_id)
-	symbol.set_meta("ending_symbol_path", symbol_path)
-	parent.add_child(symbol)
-
 func _ending_card_scene_kind(ending_id: String) -> String:
 	if ending_id in ["bankruptcy", "debt_spiral", "crypto_ghost"]:
 		return "debt"
@@ -23889,33 +23278,6 @@ func _time_ledger_metric(title: String, value: String, unit: String, accent: Col
 		value_lbl.add_theme_font_override("font", _font_bold)
 	box.add_child(value_lbl)
 	return box
-
-func _time_ledger_dual_bars(money_weeks: int, human_weeks: int, reference_weeks: int,
-		money_color: Color, people_color: Color) -> HBoxContainer:
-	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation", 22)
-	row.custom_minimum_size = Vector2(0, 7)
-	var maximum := maxi(1, reference_weeks)
-	for entry in [[money_weeks, money_color], [human_weeks, people_color]]:
-		var track := ProgressBar.new()
-		track.min_value = 0.0
-		track.max_value = float(maximum)
-		track.value = float(clampi(int(entry[0]), 0, maximum))
-		track.step = 1.0
-		track.show_percentage = false
-		track.custom_minimum_size = Vector2(3, 7)
-		track.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		track.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		var background := StyleBoxFlat.new()
-		background.bg_color = Color("#1a1d23")
-		background.set_corner_radius_all(2)
-		track.add_theme_stylebox_override("background", background)
-		var fill := StyleBoxFlat.new()
-		fill.bg_color = entry[1]
-		fill.set_corner_radius_all(2)
-		track.add_theme_stylebox_override("fill", fill)
-		row.add_child(track)
-	return row
 
 func _time_ledger_contact_record(reference_turn: int = -1) -> Dictionary:
 	if reference_turn < 0:
@@ -25227,49 +24589,6 @@ func _get_month_narrative() -> String:
 	return ""
 
 
-## A-2: 이번 달 AP 사용 패턴 코멘트
-func _get_ap_pattern_comment(actions: Array) -> String:
-	if actions.is_empty():
-		return ""
-	var gambling := 0
-	var selfdev := 0
-	var social := 0
-	var saving := 0
-	var work := 0
-	var resume_token := _tr("자소서", "Resume")
-	var mock_interview_token := _tr("모의 면접", "Mock Interview")
-	var job_hunt_token := _tr("구직활동", "Job Hunt")
-	for entry in actions:
-		var e: String = str(entry)
-		if "🎰" in e or "🏇" in e or "🃏" in e:
-			gambling += 1
-		elif "📚" in e or "📖" in e or "🏃" in e or "🧘" in e or "📊" in e or "🎯" in e or "🖊" in e or "🌊" in e \
-				or "Resume" in e or resume_token in e or "Mock Interview" in e or mock_interview_token in e:
-			selfdev += 1
-		elif "🤝" in e:
-			social += 1
-		elif "💰" in e:
-			saving += 1
-		elif "💼" in e or "Job Hunt" in e or job_hunt_token in e:
-			work += 1
-	var total = actions.size()
-	if gambling >= total and total >= 2:
-		return _tr("이번 달은 도박장에서 살았다. 스탯은 그대로다.", "This month I lived at the gambling table. Stats unchanged.")
-	if gambling > 0 and gambling == total:
-		return _tr("이번 달은 도박장에서 살았다.", "This month I lived at the gambling table.")
-	if selfdev >= total and total >= 2:
-		return _tr("꾸준한 한 달이었다. 조금씩 달라지고 있다.", "A steady month. Things are changing little by little.")
-	if selfdev > 0 and selfdev == total:
-		return _tr("자기계발에 집중한 달이었다.", "A month focused on self-development.")
-	if social > 0 and selfdev > 0 and gambling == 0:
-		return _tr("사람과 성장 사이에서 균형을 잡았다.", "Found a balance between people and growth.")
-	if gambling > 0 and selfdev > 0:
-		return _tr("도박과 자기계발 사이를 오갔다. 방향을 정해야 할 것 같다.", "Drifted between gambling and self-development. I should pick a direction.")
-	if saving > 0 and gambling == 0:
-		return _tr("소비를 줄이며 버텼다.", "Held on by cutting back on spending.")
-	return ""
-
-
 func _check_milestones() -> void:
 	# A full-run terminal view is a reader of the settled save, not another
 	# gameplay tick. Refreshing or reopening it must not append wealth receipts.
@@ -25308,17 +24627,6 @@ func _on_promoted(job: Dictionary, bonus: float):
 	_show_toast(msg, Color("#fbbf24"))
 	AudioManager.play("housing_up")
 
-func _summary_row(label_text: String, value_text: String, value_color: String) -> HBoxContainer:
-	var row = HBoxContainer.new()
-	row.add_theme_constant_override("separation", 8)
-	var lbl = _label(label_text, 13, "#5a6075")
-	lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	row.add_child(lbl)
-	var val = _label(value_text, 13, value_color)
-	val.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	row.add_child(val)
-	return row
-
 func _price_sparkline(history: Array) -> String:
 	if history.size() < 2:
 		return "——"
@@ -25341,17 +24649,6 @@ func _restart_run():
 	investment_system.initialize()
 	_begin_month()
 	_refresh_all()
-
-func _tab_box(tabs, title):
-	var scroll = ScrollContainer.new()
-	scroll.name = title
-	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
-	tabs.add_child(scroll)
-	var box = VBoxContainer.new()
-	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	box.add_theme_constant_override("separation", 6)
-	scroll.add_child(box)
-	return box
 
 func _clear_box(box):
 	for child in box.get_children():
@@ -25434,25 +24731,6 @@ func _mini_progress_meter(value: int, max_value: int, accent: String = "#8f98a8"
 	fill.offset_bottom = -2
 	track.add_child(fill)
 	return panel
-
-func _info_value_bar(label_text: String, value: int, max_value: int, color: String) -> Control:
-	var box: VBoxContainer = VBoxContainer.new()
-	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	box.add_theme_constant_override("separation", 4)
-	var top: HBoxContainer = HBoxContainer.new()
-	top.add_theme_constant_override("separation", 8)
-	box.add_child(top)
-	var lbl: Label = _label(label_text, 13, "#8f9ab0")
-	lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	top.add_child(lbl)
-	var muted_color := _info_signal_hex(color, 0.03)
-	var val: Label = _label("%d/%d" % [value, max_value], 13, muted_color)
-	val.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	top.add_child(val)
-	var bar_lbl: Label = _label(_bar_str(value, max_value, 12), 13, muted_color)
-	bar_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	box.add_child(bar_lbl)
-	return box
 
 func _info_compact_value_bar(label_text: String, value: int, max_value: int, color: String) -> Control:
 	var row := HBoxContainer.new()
@@ -25754,45 +25032,6 @@ func _rel_effect_hint(type_str: String, affection: int, trust: int) -> String:
 			if affection >= 70: return _tr("먼저 연락하고 새로운 자리에 함께 가는 친구", "A friend who reaches out first and goes somewhere new with you")
 			elif affection >= 50: return _tr("늦은 답장도 기다려 주는 친구", "A friend who waits through a late reply")
 	return ""
-
-func _hint_box() -> StyleBoxFlat:
-	var s = StyleBoxFlat.new()
-	s.bg_color = Color("#1a2a0a")
-	s.border_color = Color("#4a7a1a")
-	s.set_border_width_all(1)
-	s.set_corner_radius_all(5)
-	s.content_margin_left = 10
-	s.content_margin_right = 10
-	s.content_margin_top = 8
-	s.content_margin_bottom = 8
-	return s
-
-func _next_milestone_hint(total: float) -> String:
-	# `total` is retained for call compatibility; the canonical rung also knows
-	# whether cash has fallen back below this month's bills or the reserve floor.
-	var rung: Dictionary = GameState.get_financial_rung()
-	if str(rung.get("kind", "")) == "achieved":
-		return ""
-	return _tr("%s까지 %s 남음", "%s · %s to go") % [
-		str(rung.get("label", "")),
-		GameState.format_money(float(rung.get("remaining", 0.0))),
-	]
-
-func _months_to_goal_estimate() -> String:
-	const GOAL: float = 3_000_000_000.0
-	var total: float = float(GameState.get_total_asset_value())
-	if total >= GOAL:
-		return ""
-	var net: float = float(GameState.monthly_income) - GameState.get_monthly_required_cash()
-	var remaining = GOAL - total
-	if net <= 0.0:
-		return _tr("[color=#ff7070]투자 없이는 달성 불가 — 자산을 굴려야 합니다[/color]", "[color=#ff7070]Impossible without investing — you need your assets to work[/color]")
-	var months_needed = int(ceil(remaining / net))
-	var turns_left: int = maxi(0, (38 - GameState.age) * 12 - GameState.month + 1)
-	if months_needed <= turns_left:
-		return _tr("[color=#7a8496]현재 수입만으로  약 %d개월 후 달성 가능 (투자 수익 제외)[/color]", "[color=#7a8496]Current income reaches the goal in about %d months (investment returns excluded)[/color]") % months_needed
-	else:
-		return _tr("[color=#b9bec7]현재 수입만으로  %d개월 필요 → 남은 시간 %d개월, 투자가 필수![/color]", "[color=#b9bec7]At current income: %d months needed → %d months left. Investing is essential.[/color]") % [months_needed, turns_left]
 
 func _update_event_bg():
 	if not event_bg:

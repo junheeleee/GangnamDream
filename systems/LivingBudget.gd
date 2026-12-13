@@ -304,11 +304,6 @@ static func effort(kind: String, quantity: int) -> Vector2i:
 		_: return Vector2i(2 if skilled else 3, 0)
 
 
-static func strain_note(kind: String, quantity: int) -> String:
-	var burden := effort(kind, quantity)
-	return phrase("effort") % ["●".repeat(burden.x) if burden.x > 0 else "–", "●".repeat(burden.y) if burden.y > 0 else "–"]
-
-
 static func week_effort(week: int, worked: int, pending: Array) -> Vector2i:
 	var key := str(week)
 	var rows: Array = GameState.flags.get(COVER, {}).get(key, []).duplicate()

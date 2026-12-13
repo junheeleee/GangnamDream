@@ -710,15 +710,6 @@ func _refresh_bank_row() -> void:
 		button.focus_mode = Control.FOCUS_NONE if button.disabled else Control.FOCUS_ALL
 
 
-func _enabled_order_buttons(row: HBoxContainer) -> Array[Button]:
-	var buttons: Array[Button] = []
-	for child in row.get_children():
-		if child is Button and not child.disabled:
-			buttons.append(child)
-	return buttons
-
-
-
 func _restore_focus() -> void:
 	if not visible or _review.visible or _account.visible:
 		return
