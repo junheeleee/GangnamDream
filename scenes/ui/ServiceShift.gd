@@ -16,6 +16,9 @@ var proof := ""
 var rank := 0
 var serial := 0
 var blocked := false
+var steps := 0
+var budget := 0
+var late := false
 
 
 func setup(id: String, wage: int, week: int) -> void:
@@ -28,6 +31,7 @@ func setup(id: String, wage: int, week: int) -> void:
 	serial = week * 10 + shift_number
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 7193 * serial
+	level = B.grade(kind)
 	var amount := B.load_size(kind, B.passes())
 	match kind:
 		"store", "day":
@@ -40,9 +44,31 @@ func setup(id: String, wage: int, week: int) -> void:
 				var life := rng.randi_range(1, 94)
 				var discard := rng.randi_range(1, amount - n) <= expired
 				expired -= int(discard)
+				var buffer := 0 if not level else 15 + 5 * ((serial + n) % 4)
+				var lot := rng.randi_range(1, 4) if level else 0
+				var recall := 1 + serial % 4
+				var temp := rng.randi_range(2, 10) if level >= 3 else 0
+				var limit := 8 if level < 4 else 5 + (n + serial) % 4
 				var expiry := now - life if discard else now + life
+				if level:
+					# At least one fresh-looking item fails the handoff window.
+					var special := serial % amount
+					if n == special:
+						expiry = now + buffer - 5
+					elif n == (special + 1) % amount:
+						expiry = now + buffer + 8
+						lot = recall % 4 + 1
+						temp = mini(limit, temp)
+					elif n == (special + 2) % amount and level >= 2:
+						expiry = now + buffer + 5
+						lot = recall
+					elif n == (special + 3) % amount and level >= 3:
+						expiry = now + buffer + 5
+						temp = limit + 1
+					discard = expiry < now + buffer or (level >= 2 and lot == recall) or temp > limit
 				boxes.append({"now": now, "expiry": expiry, "product": (n + serial) % 4,
-					"target": int(discard), "heavy": false})
+					"target": int(discard), "heavy": false, "limit": limit, "lot": lot, "temp": temp,
+					"recall": recall, "handoff": now + buffer})
 		"delivery":
 			# Each blocked block is inland. The perimeter always connects all
 			# unblocked intersections, even when both closures are adjacent.
@@ -60,12 +86,43 @@ func setup(id: String, wage: int, week: int) -> void:
 				stops.append(last)
 				boxes.append({"stop": last, "heavy": false})
 			trail.append(_map_point(rider))
+			if level:
+				stops.pop_front()
+				budget = _best(rider, stops, level >= 3) + int(level == 1) * 2
 		"duty":
 			rank = B.rank_for(B.passes())
 			for row in B.work_sheet(week, rank, shift_number):
 				row["target"] = 0 if row.accept else 1
 				row["heavy"] = false
 				boxes.append(row)
+
+
+# Follow the same two open orders the map shows. An express delivery
+# pins the first stop. The budget is always attainable, even on a recheck.
+func _distance(start: Vector2i, finish: Vector2i) -> int:
+	var queue: Array[Vector2i] = [start]
+	var dist := {start: 0}
+	while not queue.is_empty():
+		var cell: Vector2i = queue.pop_front()
+		if cell == finish:
+			return dist[cell]
+		for delta: Vector2i in [Vector2i.RIGHT, Vector2i.LEFT, Vector2i.UP, Vector2i.DOWN]:
+			var next := cell + delta
+			if Rect2i(Vector2i.ZERO, GRID).has_point(next) and next not in barriers and not dist.has(next):
+				dist[next] = dist[cell] + 1
+				queue.append(next)
+	return 1000
+
+
+func _best(start: Vector2i, stops: Array, express: bool) -> int:
+	if stops.is_empty():
+		return 0
+	var best := 1000
+	for i in mini(stops.size(), 1 if express else 2):
+		var rest := stops.duplicate()
+		var next: Vector2i = rest.pop_at(i)
+		best = mini(best, _distance(start, next) + _best(next, rest, false))
+	return best
 
 
 func _background() -> String:
@@ -132,6 +189,10 @@ func _ride(delta: Vector2i) -> void:
 	blocked = not Rect2i(Vector2i.ZERO, GRID).has_point(cell) or cell in barriers
 	wrong = false
 	if not blocked:
+		steps += 1
+		if level and steps > budget and not late:
+			late = true
+			returns += 1
 		rider = cell
 		trail.append(_map_point(rider))
 		if trail.size() > 40:
@@ -144,6 +205,8 @@ func _ride(delta: Vector2i) -> void:
 # Both highlighted customers can take their order. Visiting the second
 # first keeps the other address live and never credits it twice.
 func _alternate() -> Vector2i:
+	if index == 0 and level >= 3:
+		return Vector2i(-1, -1)
 	if index + 1 < boxes.size():
 		return boxes[index + 1].stop
 	return Vector2i(-1, -1)
@@ -273,6 +336,10 @@ func _draw_service() -> bool:
 		help = B.phrase("fix" if kind == "duty" else "recheck")
 	elif phase == "land":
 		help = B.phrase("checked")
+	if level:
+		help = D.word("fresh") % _clock(row.handoff)
+		if level >= 2: help += "    /    " + D.word("recall") % row.recall
+		if level >= 3: help += "    /    " + D.word("chill") % row.limit
 	_text(help, 65, 714, 1150, 23, RED if wrong else PAPER, HORIZONTAL_ALIGNMENT_CENTER, true)
 	var tip := B.phrase("scan_hint") if scanning else "←   →      ·      [" + ControllerHints.south() + "]  " + B.phrase("commit")
 	if kind == "duty":
@@ -299,6 +366,10 @@ func _draw_counter(row: Dictionary) -> void:
 		var thickness := 1 if ((n * 47 + serial + index * 3) % 13) < 7 else 3
 		draw_rect(Rect2(425 + 5 * n, 315, thickness, 68), INK)
 	if held:
+		if level >= 2:
+			var batch: String = "LOT  0%d" % row.lot
+			if level >= 3: batch += "     /     %d °C" % row.temp
+			_text(batch, 358, 414, 564, 21, INK, HORIZONTAL_ALIGNMENT_CENTER, true)
 		_text(B.phrase("expiry") + "    " + _clock(row.expiry), 352, 456, 576, 32, INK, HORIZONTAL_ALIGNMENT_CENTER, true)
 		draw_rect(Rect2(397, 346, 486, 4), Color(RED.darkened(0.25), 0.86))
 	else:
@@ -341,7 +412,12 @@ func _draw_map(stop: Vector2i) -> void:
 			var cell := Vector2i(x, y)
 			var pos := _map_point(cell)
 			var goal := cell == stop or cell == _alternate()
+			var later := false
+			for n in range(index + 1, boxes.size()):
+				if cell == boxes[n].stop and not goal: later = true
 			var tint := RED if cell in barriers else (GOLD if goal else MINT if rider.distance_squared_to(cell) == 1 else METAL.lightened(0.3))
+			if level and later:
+				draw_arc(pos, 40, 0, TAU, 32, METAL.lightened(0.48), 2, true)
 			draw_circle(pos, 35, INK)
 			draw_arc(pos, 34, 0, TAU, 48, tint, 4 if goal else 2, true)
 			var label := "×" if cell in barriers else _address(cell)
@@ -350,8 +426,9 @@ func _draw_map(stop: Vector2i) -> void:
 				draw_arc(pos, 42, 0, TAU, 48, MINT, 6, true)
 				draw_circle(pos + Vector2(0, -42), 8, MINT)
 	draw_rect(Rect2(838, 127, 366, 508), PANEL)
-	_text(B.phrase("stop"), 865, 199, 312, 22, GOLD)
-	var pair := index + 1 < boxes.size()
+	var stop_title := D.word("express") if index == 0 and level >= 3 else B.phrase("stop")
+	_text(stop_title, 865, 199, 312, 22, GOLD)
+	var pair := _alternate().x >= 0
 	var address := _address(stop)
 	if pair:
 		address += "  /  " + _address(_alternate())
@@ -363,7 +440,12 @@ func _draw_map(stop: Vector2i) -> void:
 	draw_rect(HANDOVER, GOLD if arrived else INK.lightened(0.13))
 	_text(B.phrase("drop") + "   [" + ControllerHints.south() + "]", 882, 573, 279, 22, INK if arrived else PAPER, HORIZONTAL_ALIGNMENT_CENTER, true)
 	_text(B.phrase("detour" if blocked else "not_here" if wrong else "arrived" if arrived else "either" if pair else "navigate"), 52, 714, 1176, 24, RED if wrong or blocked else PAPER, HORIZONTAL_ALIGNMENT_CENTER, true)
-	_text("←   ↑   ↓   →     ·     " + B.phrase("directions"), 52, 760, 1176, 19, GOLD)
+	var detail := "←   ↑   ↓   →     ·     " + B.phrase("directions")
+	if level:
+		detail = D.word("route") % [steps, budget]
+		if late: detail += "   /   " + D.word("late")
+		elif index == 0 and level >= 3: detail += "   /   " + D.word("express")
+	_text(detail, 52, 760, 1176, 19, RED if late else GOLD)
 
 
 func _address(cell: Vector2i) -> String:

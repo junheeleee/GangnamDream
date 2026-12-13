@@ -7286,7 +7286,7 @@ func _finish_fieldwork(week: int) -> bool:
 		if not kind.is_empty():
 			shifts.append(kind)
 	var count := booked - shifts.size() + LIVING.cover_count(week)
-	var total := LIVING.cover_pay(week)
+	var total := LIVING.cover_pay(week) + LIVING.scheduled_bonus(week)
 	if prior.is_empty() and GameState.flags.get(LIVING.BASE_WORK, {}).has(str(week)):
 		total += LIVING.COVER_PAY
 	var routine := FULL_STORY_FLOW.field_adjustments(week)
@@ -7337,6 +7337,8 @@ func _finish_fieldwork(week: int) -> bool:
 			recorded = LIVING.add_cover(week, booked, result[0], result[1], kind, work.correct)
 		else:
 			recorded = LIVING.record_shift(week, kind, result[0], result[1])
+		if recorded and not work.dispatch_plan.is_empty():
+			recorded = LIVING.CREW.commit(week, kind, work.dispatch_plan)
 		_planning = false
 		SceneTransition.cover_card_exit()
 		if not recorded:

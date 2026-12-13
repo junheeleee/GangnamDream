@@ -53,12 +53,12 @@ func _check_shifts() -> void:
 	GameState.flags[BUDGET.COVER] = rows
 	_expect(BUDGET.load_size("store", 0) == 5, "year two changed")
 	GameState.turn = 97
-	_expect(BUDGET.load_size("store", 0) == 2 and BUDGET.load_size("cover", 0) == 9, "wrong mastery")
-	_expect(BUDGET.load_size("store", 0, "store", 1) == 3, "recheck")
+	_expect(BUDGET.grade("store") == 2 and BUDGET.load_size("store", 0) == 5 and BUDGET.load_size("cover", 0) == 9, "wrong mastery")
+	_expect(BUDGET.load_size("store", 0, "store", 1) == 6, "recheck")
 	for w in range(24, 48):
 		rows[str(w + 1)] = [{"returns": 0, "kind": "store"}]
 	GameState.turn = 145
-	_expect(BUDGET.load_size("store", 0) == 1 and BUDGET.load_size("store", 0, "store", 1) == 2, "veteran")
+	_expect(BUDGET.grade("store") == 3 and BUDGET.load_size("store", 0) == 5 and BUDGET.load_size("store", 0, "store", 1) == 6, "veteran")
 	_expect(BUDGET.wage("store", 0) == 70000 and BUDGET.MAX_SHIFTS == 5, "pay or limit")
 
 

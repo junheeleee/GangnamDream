@@ -4,6 +4,9 @@ const Readout := preload("res://scenes/ui/StatusReadout.gd")
 ## cart. The caller, not this surface, owns the week and its single payment.
 signal completed(count: int, returns: int, again: bool)
 const B := preload("res://systems/LivingBudget.gd")
+const D := preload("res://systems/DispatchCrew.gd")
+const BOARD := preload("res://scenes/ui/DispatchBoard.gd")
+const CREW_AREA := Rect2(246, 239, 788, 44)
 const PAGE := Vector2(1280, 800)
 const TRAY := Vector2(640, 542)
 const Brand := preload("res://assets/branding/GangnamPalette.gd")
@@ -23,6 +26,12 @@ const LEAVE := Rect2(288, 654, 335, 62)
 const MORE := Rect2(657, 654, 335, 62)
 const PREV_JOB := Rect2(288, 504, 72, 60)
 const NEXT_JOB := Rect2(920, 504, 72, 60)
+var level := 0
+var skill_pay := 0
+var dispatch_plan := {}
+var dispatch_cash := 0
+var board: RefCounted
+var crew_down := false
 var routine: Dictionary = {}
 var risk_armed := false
 var risk_frame := 0
@@ -67,6 +76,9 @@ func setup(id: String, wage: int, week: int) -> void:
 	pay = wage
 	name = "WorkShift"
 	lanes = 4 if kind in ["night", "regular"] or (kind == "cover" and shift_number % 2 == 0) or (kind == "extra" and week == 6) else 3
+	level = B.grade(kind)
+	if level > 0:
+		lanes = 4
 	var amount := B.load_size(kind, B.passes())
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 113 + week * 17 + (shift_number * 211 if kind == "cover" else 0)
@@ -77,7 +89,40 @@ func setup(id: String, wage: int, week: int) -> void:
 			address = (address + rng.randi_range(1, 2)) % 3
 		var target := 3 if lanes == 4 and n % 6 == 2 else address
 		boxes.append({"address": address, "target": target, "heavy": n % 5 == 3 and target != 3, "serial": rng.randi_range(102034, 989412)})
+		if level > 0:
+			_route(boxes.back(), week, n)
 		previous = target
+
+
+# A diverted truck, weight exception and serial split are read from the
+# waybill. On the final stage the diversion changes after the first truck.
+func _route(item: Dictionary, week: int, n: int) -> void:
+	var offset := (week + shift_number) % 3
+	var truck := (offset + int(level == 4 and n >= 2)) % 3
+	var detour := (truck + 1 + (week % 2)) % 3
+	var odd := (week + shift_number) % 2
+	var split := level >= 3
+	var slot := (n + week * 2 + shift_number) % 3
+	item.heavy = level >= 2 and slot == 1
+	if slot == 0 and n < 3:
+		item.address = truck
+		item.serial = int(item.serial) / 2 * 2 + odd
+	if slot == 1 and level >= 2:
+		item.address = truck
+	var fragile := slot == 2 and (n + week + shift_number) % 2 == 0
+	item.target = item.address
+	if fragile:
+		item.target = 3
+	elif item.heavy:
+		item.target = (detour + 1) % 3
+	elif item.address == truck and (not split or item.serial % 2 == odd):
+		item.target = detour
+	var rule: String = CODE[truck] + " → " + CODE[detour]
+	if split:
+		rule += "  (" + D.word("odd" if odd else "even") + ")"
+	if level >= 2:
+		rule += "     /     " + B.phrase("weight") + " → " + CODE[(detour + 1) % 3]
+	item["rule"] = rule + "     /     " + B.phrase("fragile") + " → !"
 
 
 var _shift_room := ""
@@ -166,6 +211,9 @@ func _process(delta: float) -> void:
 			else:
 				_begin("enter", 0.29)
 		"rest":
+			skill_pay = B.premium(kind, level, returns)
+			week_total += skill_pay
+			pay += skill_pay
 			phase = "done"
 		_:
 			phase = "idle"
@@ -279,6 +327,22 @@ func _finish(again := false) -> void:
 	completed.emit(index, returns, again and _can_add())
 
 
+func _can_dispatch() -> bool:
+	return not risk_armed and dispatch_plan.is_empty() and D.available(GameState.turn, kind)
+
+
+func _open_board() -> void:
+	board = BOARD.new()
+	board.setup(D.offer(GameState.turn, kind))
+	finish_down = false
+	more_down = false
+	picker_down = 0
+	crew_down = false
+	more_focus = false
+	AudioManager.play("click", -9.0)
+	queue_redraw()
+
+
 func _input(event: InputEvent) -> void:
 	if not is_visible_in_tree():
 		return
@@ -288,6 +352,26 @@ func _input(event: InputEvent) -> void:
 	# Keep the trigger release even while the next load is entering under a fade.
 	var major := ControllerHints.major_direction(event)
 	if not active or SceneTransition.card_blocks_input() or event.is_echo():
+		return
+	if board != null:
+		var point := Vector2.ZERO
+		if event is InputEventMouse:
+			point = _point(get_global_transform_with_canvas().affine_inverse() * event.position)
+		var outcome: int = board.handle(event, point, major)
+		if outcome > 0:
+			dispatch_plan = board.plan.duplicate()
+			dispatch_cash = board.result.cash
+			pay += dispatch_cash
+			week_total += dispatch_cash
+			AudioManager.play_varied("box_land", -3.0)
+		if outcome != 0:
+			board = null
+			stick = Vector2.ZERO
+			crew_down = false
+		queue_redraw()
+		return
+	if phase == "done" and _can_dispatch() and ControllerHints.secondary_pressed(event):
+		_open_board()
 		return
 	if phase == "done" and _can_add() and not risk_armed and major == 1:
 		_finish(true)
@@ -315,6 +399,13 @@ func _input(event: InputEvent) -> void:
 		var at := _point(get_global_transform_with_canvas().affine_inverse() * event.position)
 		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 			if phase == "done":
+				if event.pressed:
+					crew_down = _can_dispatch() and CREW_AREA.has_point(at)
+				elif crew_down:
+					crew_down = false
+					if _can_dispatch() and CREW_AREA.has_point(at):
+						_open_board()
+					return
 				var leave := LEAVE if _can_add() else EXIT
 				var arrow := -1 if PREV_JOB.has_point(at) else (1 if NEXT_JOB.has_point(at) else 0)
 				if event.pressed:
@@ -431,8 +522,16 @@ func _draw() -> void:
 	draw_texture_rect(floor_art, Rect2(Vector2.ZERO, PAGE), false, PAPER.lightened(0.5))
 	draw_rect(Rect2(0, 0, 1280, 93), Color(INK, 0.90))
 	draw_rect(Rect2(0, 660, 1280, 140), Color(INK, 0.87))
-	_text(B.phrase(kind), 76, 56, 500, 27, PAPER, HORIZONTAL_ALIGNMENT_LEFT, true)
-	_text(B.phrase("assigned") % B.won(pay), 595, 55, 318, 21, GOLD, HORIZONTAL_ALIGNMENT_RIGHT)
+	if board != null:
+		board.paint(self)
+		return
+	var job := B.phrase(kind)
+	var amount := B.phrase("assigned") % B.won(pay)
+	if level > 0:
+		job += "   /   " + D.word("grade") % (level + 1)
+		amount += "   + " + B.won(B.premium(kind, level, returns))
+	_text(job, 76, 56, 474, 27, PAPER, HORIZONTAL_ALIGNMENT_LEFT, true)
+	_text(amount, 554, 55, 359, 21, GOLD, HORIZONTAL_ALIGNMENT_RIGHT)
 	_text("%s   %02d / %02d" % [B.phrase("progress" if kind in ["store", "day", "delivery", "duty"] else "job"), index, boxes.size()], 932, 55, 266, 22, PAPER, HORIZONTAL_ALIGNMENT_RIGHT, true)
 	draw_rect(Rect2(76, 78, 1128, 3), METAL.darkened(0.45))
 	draw_rect(Rect2(76, 78, 1128.0 * index / boxes.size(), 3), GOLD)
@@ -482,7 +581,7 @@ func _draw() -> void:
 			scale_box = 1
 		_draw_box(pos, item, scale_box)
 		var tip := "wrong" if wrong else ("glass" if item.target == 3 else "pick")
-		_text(B.phrase(tip), 48, 716, 1184, 24, RED if wrong else PAPER, HORIZONTAL_ALIGNMENT_CENTER, true)
+		_text(item.get("rule", B.phrase(tip)), 48, 716, 1184, 24, RED if wrong else PAPER, HORIZONTAL_ALIGNMENT_CENTER, true)
 		var hint := "[%s]  %s     ·     ←   →     ·     [%s]  %s" % [ControllerHints.south(), B.phrase("take"), ControllerHints.south(), B.phrase("put")]
 		hint += "     ·     " + ("[%s]  %s" % [ControllerHints.east(), B.phrase("return")] if held else B.phrase("drag"))
 		_text(hint, 48, 760, 1184, 19, GOLD)
@@ -594,10 +693,8 @@ func _progress_text() -> String:
 		return B.phrase("practice") % [result.clean, B.CLEAN_REQUIRED]
 	if result.recheck:
 		return B.phrase("recount")
-	if result.clean >= B.VETERAN_REQUIRED:
-		return B.EVENINGS.line("veteran")
-	if result.clean >= B.MASTER_REQUIRED:
-		return B.EVENINGS.line("master")
+	if level > 0:
+		return D.word("grade") % (level + 1) + "   ·   " + D.word("bonus") % B.won(skill_pay)
 	return B.phrase("fast_" + B.trade(kind))
 
 
@@ -611,8 +708,22 @@ func _draw_receipt() -> void:
 	draw_line(Vector2(256, 119), Vector2(1024, 119), Brand.GOLD_ON_PAPER, 1)
 	_text("+" + B.won(pay), 253, 176, 358, 36, GOLD, HORIZONTAL_ALIGNMENT_LEFT, true)
 	_text(B.phrase("work_total") % B.won(week_total), 615, 171, 403, 22, PAPER, HORIZONTAL_ALIGNMENT_RIGHT)
-	draw_multiline_string(FontKit.ui_regular(), Vector2(255, 215), _closing_line(), HORIZONTAL_ALIGNMENT_CENTER, 770, 19, 2, PAPER)
-	_text(_progress_text(), 254, 269, 772, 18, MINT)
+	if _can_dispatch() or not dispatch_plan.is_empty():
+		var detail := _progress_text()
+		if level > 0:
+			detail = D.word("bonus") % B.won(skill_pay) + "   ·   " + D.word("errors") % returns
+		_text(detail, 253, 216, 770, 19, MINT)
+		if not dispatch_plan.is_empty():
+			_text(D.word("done") % B.won(dispatch_cash), 252, 269, 776, 20, GOLD)
+		else:
+			var day := D.offer(GameState.turn, kind)
+			var title := D.word("open") % [day.year, D.word("stage%d" % day.year)]
+			draw_rect(CREW_AREA, GOLD.darkened(0.77))
+			draw_rect(CREW_AREA, GOLD if day.new else METAL, false, 1)
+			_text("[" + ControllerHints.west() + "]    " + title, 252, 268, 776, 20, GOLD, HORIZONTAL_ALIGNMENT_CENTER, true)
+	else:
+		draw_multiline_string(FontKit.ui_regular(), Vector2(255, 215), _closing_line(), HORIZONTAL_ALIGNMENT_CENTER, 770, 19, 2, PAPER)
+		_text(_progress_text(), 254, 269, 772, 18, MINT)
 	var now := projection(false)
 	var after := projection(true) if _can_add() else now
 	draw_rect(Rect2(241, 290, 798, 193), INK.lerp(PAPER, 0.052))
@@ -627,7 +738,7 @@ func _draw_receipt() -> void:
 				draw_rect(r, INK.lerp(PAPER, 0.15))
 				draw_rect(r, GOLD.darkened(0.48), false, 2)
 				_text("↑" if r == PREV_JOB else "↓", r.position.x, 543, r.size.x, 25, GOLD)
-		_text(B.phrase(next_kind) + "    ·    " + B.quote_pay(next_kind, passed), 366, 526, 548, 21, GOLD, HORIZONTAL_ALIGNMENT_CENTER, true)
+		_text(B.phrase(next_kind) + "    ·    " + B.quote_pay(next_kind, passed, kind, returns), 366, 526, 548, 21, GOLD, HORIZONTAL_ALIGNMENT_CENTER, true)
 		if not risk_armed:
 			var qty := B.load_size(next_kind, passed, kind, returns)
 			if next_kind == "early":

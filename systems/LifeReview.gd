@@ -150,6 +150,12 @@ static func edition(ending: Dictionary, work: Dictionary) -> Dictionary:
 		work["summary"] = LIFE.line("hungry") % missed
 	elif shifts >= 144:
 		work["summary"] = LIFE.line("clock") % shifts
+	const CREW := preload("res://systems/DispatchCrew.gd")
+	var dispatch := CREW.state()
+	if int(dispatch.get("links", 0)) > 0:
+		after.append(CREW.word("relay") % dispatch.links)
+	elif int(dispatch.get("runs", 0)) >= 4:
+		after.append(CREW.word("memory") % dispatch.runs)
 	work["aftermath"] = after
 	for i in range(verses.size() - 1, -1, -1):
 		var key := verses[i]

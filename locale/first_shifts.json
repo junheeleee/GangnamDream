@@ -280,11 +280,11 @@
     "zh-TW": "我又打開Hanbit 流通的營運助理徵才頁。經歷欄裡游標閃爍著。這次有東西可寫了。"
   },
   "practice": {
-    "ko": "실수 없이 마친 근무 %d / %d  ·  달성하면 다음부터 작업량이 줄어요",
-    "en": "Clean shifts %d / %d  ·  Reach the target for shorter shifts",
-    "ja": "差し戻しなし %d / %d  ·  達成すると次回から作業量が減ります",
-    "zh-CN": "无退回班次 %d / %d  ·  达标后减少工作量",
-    "zh-TW": "無退回班次 %d / %d  ·  達標後減少工作量"
+    "ko": "무실수 %d / %d회  ·  달성하면 기본 작업을 묶어서 처리해요",
+    "en": "Clean shifts %d / %d  ·  Unlock batch handling",
+    "ja": "ミスなし %d / %d回で基本作業を一括処理",
+    "zh-CN": "无误完成 %d / %d 次后解锁批量处理",
+    "zh-TW": "無誤完成 %d / %d 次後開放批次處理"
   },
   "submit": {
     "ko": "현장 경험을 적어 지원한다",

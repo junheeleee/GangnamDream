@@ -43,8 +43,9 @@ const PIECES := {"base": 5, "relief": 9, "intro": 7, "dock": 10, "night": 24, "e
 # Only finished, error-free shifts qualify. Old receipts remain valid as-is.
 const BASE_WORK := "warehouse_basics"
 const CLEAN_REQUIRED := 3
-const MASTER_REQUIRED := 24
-const VETERAN_REQUIRED := 48
+const CREW := preload("res://systems/DispatchCrew.gd")
+const CERTIFIED := [0, 6, 12, 24, 48]
+const PREMIUM := [0, 5000, 10000, 16000, 24000]
 const EVENINGS := preload("res://systems/LifeDecisions.gd")
 const BATCH := {"base": 3, "relief": 5, "dock": 6, "night": 9, "extra": 7, "regular": 6, "cover": 5, "store": 5, "day": 7, "early": 2, "delivery": 2}
 # The regular weekly routine already grants recovery and charges its base
@@ -125,9 +126,36 @@ static func practice(kind: String, pending := "", errors := 0) -> Dictionary:
 				seen = true
 			if not bad:
 				clean += 1
-				if clean >= (VETERAN_REQUIRED if GameState.turn >= 145 else (MASTER_REQUIRED if GameState.turn >= 97 else CLEAN_REQUIRED)):
+				if clean >= CERTIFIED.back():
 					return {"clean": clean, "recheck": last_bad}
 	return {"clean": clean, "recheck": last_bad and clean >= CLEAN_REQUIRED}
+
+
+# The calendar opens a job. A worker qualifies in that trade, even when
+# the first day on the job comes late in a run. Quotes can include the
+# just-finished shift, which is not in the ledger until clock-out.
+static func grade(kind: String, pending := "", errors := 0) -> int:
+	if not CREW.accepts(kind) or GameState.turn < 49:
+		return 0
+	var clean: int = practice(kind, pending, errors).clean
+	var level := mini(4, (GameState.turn - 1) / 48)
+	while level > 0 and clean < CERTIFIED[level]:
+		level -= 1
+	return level
+
+
+static func trained(kind: String) -> bool:
+	if trade(kind) not in ["store", "cover"]:
+		return false
+	var receipts: Dictionary = GameState.flags.get("career_decisions", {})
+	return receipts.get("scan", {}).get("pick", -1) == 0 or receipts.get("dock_help", {}).get("pick", -1) == 0
+
+
+static func premium(kind: String, level: int, errors: int) -> int:
+	if level <= 0 or not CREW.accepts(kind):
+		return 0
+	var extra: int = PREMIUM[level] + (2000 if trained(kind) else 0)
+	return extra * maxi(0, 2 - errors) / 2
 
 
 static func load_size(kind: String, passed: int, pending := "", errors := 0) -> int:
@@ -136,15 +164,10 @@ static func load_size(kind: String, passed: int, pending := "", errors := 0) -> 
 	if BATCH.has(kind):
 		var progress := practice(kind, pending, errors)
 		if progress.clean >= CLEAN_REQUIRED:
-			if progress.clean >= VETERAN_REQUIRED:
-				return 1 + int(progress.recheck)
-			if progress.clean >= MASTER_REQUIRED:
-				return 2 + int(progress.recheck)
-			var receipts: Dictionary = GameState.flags.get("career_decisions", {})
-			var trained: bool = receipts.get("scan", {}).get("pick", -1) == 0 or receipts.get("dock_help", {}).get("pick", -1) == 0
 			var batch := int(BATCH[kind])
-			if trained and kind in ["base", "cover", "store", "regular", "day", "night", "extra", "dock"]:
-				batch = maxi(2, ceili(batch * 0.6))
+			if kind == "delivery":
+				var level := grade(kind, pending, errors)
+				batch += int(level >= 2) + int(level >= 4)
 			return batch + int(progress.recheck)
 	return int(PIECES.get(kind, 0))
 
@@ -155,11 +178,12 @@ static func wage(kind: String, passed: int, correct := 0) -> int:
 	return base_pay(rank_for(passed)) + correct * CHECK_BONUS if kind == "duty" else COVER_PAY
 
 
-static func quote_pay(kind: String, passed: int) -> String:
+static func quote_pay(kind: String, passed: int, pending := "", errors := 0) -> String:
 	var minimum := won(wage(kind, passed))
 	if kind == "duty":
 		return minimum + " – " + won(wage(kind, passed, load_size(kind, passed)))
-	return minimum
+	var bonus := premium(kind, grade(kind, pending, errors), 0)
+	return minimum + " – " + won(wage(kind, passed) + bonus) if bonus > 0 else minimum
 
 
 static func phrase(key: String) -> String:
@@ -228,7 +252,9 @@ static func record_shift(week: int, kind: String, sorted_count: int, returns: in
 	var history: Dictionary = GameState.flags.get(ledger, {})
 	if history.has(str(week)):
 		return false
-	history[str(week)] = {"kind": kind, "sorted": sorted_count, "returns": returns}
+	var level := grade(kind)
+	history[str(week)] = {"kind": kind, "sorted": sorted_count, "returns": returns,
+		"grade": level, "premium": premium(kind, level, returns)}
 	GameState.flags[ledger] = history
 	return true
 
@@ -285,7 +311,10 @@ static func add_cover(week: int, booked: int, count: int, returns: int, kind := 
 		return false
 	var book: Dictionary = GameState.flags.get(COVER, {})
 	var rows: Array = book.get(str(week), [])
-	var entry := {"kind": kind, "sorted": count, "returns": returns, "pay": wage(kind, passes(), correct)}
+	var level := grade(kind)
+	var bonus := premium(kind, level, returns)
+	var entry := {"kind": kind, "sorted": count, "returns": returns, "grade": level,
+		"premium": bonus, "pay": wage(kind, passes(), correct) + bonus}
 	if kind == "duty":
 		entry["correct"] = correct
 		if correct >= count - 1:
@@ -300,7 +329,7 @@ static func add_cover(week: int, booked: int, count: int, returns: int, kind := 
 # finish never discounts its own effort retroactively. A spot check still
 # has fewer items than the original load. Office checks use the earned rank.
 static func effort(kind: String, quantity: int) -> Vector2i:
-	var skilled: bool = quantity > 0 and quantity < int(PIECES.get(kind, 0))
+	var skilled: bool = kind == "delivery" and grade(kind) > 0 or quantity > 0 and quantity < int(PIECES.get(kind, 0))
 	match kind:
 		"early": return Vector2i(1, 0)
 		"night", "extra": return Vector2i(3 if skilled else 4, 2)
@@ -384,6 +413,11 @@ static func forecast(worked: int, earnings: int, routine: Dictionary = {}, pendi
 		"short": short, "stress": impact.stress, "risk": health <= 0 or mental <= int(impact.stress)}
 
 
+static func scheduled_bonus(week: int) -> int:
+	var base: Dictionary = GameState.flags.get(BASE_WORK, {}).get(str(week), {})
+	return int(base.get("premium", 0)) + int(shift_record(week).get("premium", 0)) + CREW.paid(week)
+
+
 # The routine owner already paid standing and named W3/W8 shifts.
 static func settle_week(week: int, scheduled := 0) -> Dictionary:
 	var history: Dictionary = GameState.flags.get(BOOK, {})
@@ -392,12 +426,17 @@ static func settle_week(week: int, scheduled := 0) -> Dictionary:
 	var shift := shift_record(week)
 	var extra: int = EXTRA_PAY if (week in [2, 6] or extra_due(week)) and shift.get("kind") == "extra" else 0
 	var covers := cover_count(week)
-	extra += cover_pay(week)
+	extra += cover_pay(week) + scheduled_bonus(week)
 	var due_now := basic_cost(week)
 	var paid := mini(due_now, maxi(0, roundi(GameState.money) + extra))
 	var skipped := paid < due_now
 	var row: Dictionary = {"settled": true, "action": shift.get("kind", ""), "cost": paid, "earned": extra, "short": skipped}
 	row["covers"] = covers
+	if CREW.has_run(week):
+		row["dispatch"] = CREW.paid(week)
+	row["premium"] = scheduled_bonus(week) - CREW.paid(week)
+	for item in GameState.flags.get(COVER, {}).get(str(week), []):
+		row.premium += int(item.get("premium", 0))
 	var recorded := int(not shift.is_empty()) + int(GameState.flags.get(BASE_WORK, {}).has(str(week)))
 	var worked := maxi(scheduled, recorded) + covers
 	var impact := workload(week, worked, skipped)

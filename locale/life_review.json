@@ -13,13 +13,6 @@
     "zh-CN": "正职工时不变。每多接一班，休息的时间就更少。",
     "zh-TW": "正職工時不變。每多接一班，休息的時間就更少。"
   },
-  "master": {
-    "ko": "숙련 근무 · 대표 두 건만 검수합니다. 반려가 나면 다음에 한 건 더 확인해요.",
-    "en": "Senior shift · Two spot checks. One extra next time after a return.",
-    "ja": "熟練勤務・抜き取りは二件。差し戻しの次は一件追加。",
-    "zh-CN": "熟练班次 · 抽查两件，退回后下次多查一件。",
-    "zh-TW": "熟練班次 · 抽查兩件，退回後下次多查一件。"
-  },
   "intro": {
     "ko": "막차가 떠난 뒤에도 배달 기사들과 야간조가 밥을 먹는 작은 식당이 있다.",
     "en": "There’s a diner where couriers and night crews eat after the last bus.",
@@ -964,13 +957,6 @@
     "ja": "持分調査の前に別の返事をしたら。",
     "zh-CN": "如果审查股权前换个回答呢？",
     "zh-TW": "如果審查股權前換個回答呢？"
-  },
-  "veteran": {
-    "ko": "숙련 근무 · 오늘은 한 건만 검수합니다. 반려 다음에는 한 건이 더 붙습니다.",
-    "en": "Senior shift · One spot check. An extra one after a return.",
-    "ja": "熟練勤務・抜き取り一件。差し戻しの次は一件追加。",
-    "zh-CN": "熟练班次 · 抽查一件，退回后下次加一件。",
-    "zh-TW": "熟練班次 · 抽查一件，退回後下次加一件。"
   },
   "twoTitle": {
     "ko": "첫차와 도시락",

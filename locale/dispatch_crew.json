@@ -1,0 +1,422 @@
+{
+  "grade": {
+    "ko": "숙련 %d단계",
+    "en": "Skill tier %d",
+    "ja": "熟練度 %d",
+    "zh-CN": "熟练度 %d",
+    "zh-TW": "熟練度 %d"
+  },
+  "bonus": {
+    "ko": "숙련 수당 +%s",
+    "en": "Skill bonus +%s",
+    "ja": "技能手当 +%s",
+    "zh-CN": "技能津贴 +%s",
+    "zh-TW": "技能津貼 +%s"
+  },
+  "errors": {
+    "ko": "재확인 %d회",
+    "en": "Rechecks %d",
+    "ja": "再確認 %d回",
+    "zh-CN": "复核 %d次",
+    "zh-TW": "複核 %d次"
+  },
+  "odd": {
+    "ko": "송장 끝 홀수만",
+    "en": "Odd last digit only",
+    "ja": "末尾が奇数のみ",
+    "zh-CN": "仅单号尾数为奇数",
+    "zh-TW": "僅單號尾數為奇數"
+  },
+  "even": {
+    "ko": "송장 끝 짝수만",
+    "en": "Even last digit only",
+    "ja": "末尾が偶数のみ",
+    "zh-CN": "仅单号尾数为偶数",
+    "zh-TW": "僅單號尾數為偶數"
+  },
+  "fresh": {
+    "ko": "%s까지 유효해야 판매",
+    "en": "Must keep until %s",
+    "ja": "%sまで期限内なら販売",
+    "zh-CN": "保质期须到%s",
+    "zh-TW": "有效期限須到%s"
+  },
+  "recall": {
+    "ko": "회수 LOT 0%d",
+    "en": "Recall LOT 0%d",
+    "ja": "回収 LOT 0%d",
+    "zh-CN": "召回 LOT 0%d",
+    "zh-TW": "回收 LOT 0%d"
+  },
+  "chill": {
+    "ko": "%d°C 초과 시 폐기",
+    "en": "Discard above %d°C",
+    "ja": "%d°C超は廃棄",
+    "zh-CN": "超过%d°C丢弃",
+    "zh-TW": "高於%d°C丟棄"
+  },
+  "express": {
+    "ko": "급행 먼저",
+    "en": "Express first",
+    "ja": "急便優先",
+    "zh-CN": "急单优先",
+    "zh-TW": "急單優先"
+  },
+  "route": {
+    "ko": "주행 %d / %d칸 이내면 거리 수당 유지  ·  이중 원은 이후 목적지",
+    "en": "Travel %d / %d steps to keep the bonus  ·  Double rings mark later stops",
+    "ja": "走行 %d / %dマス以内で手当維持・二重丸は後の配達先",
+    "zh-CN": "已走%d格，%d格内保留奖金 · 双圈为后续站点",
+    "zh-TW": "已走%d格，%d格內保留獎金 · 雙圈為後續站點"
+  },
+  "late": {
+    "ko": "초과 1회 반영",
+    "en": "Overrun counted once",
+    "ja": "超過は1回分",
+    "zh-CN": "超程记一次",
+    "zh-TW": "超程記一次"
+  },
+  "open": {
+    "ko": "골목 배송단   ·   %d년 차   /   %s",
+    "en": "Local deliveries   ·   Year %d   /   %s",
+    "ja": "街の配送班   ·   %d年目   /   %s",
+    "zh-CN": "街区配送队   ·   第%d年   /   %s",
+    "zh-TW": "街區配送隊   ·   第%d年   /   %s"
+  },
+  "stage1": {
+    "ko": "첫 배송차",
+    "en": "First truck",
+    "ja": "初めての配送車",
+    "zh-CN": "第一辆货车",
+    "zh-TW": "第一輛貨車"
+  },
+  "stage2": {
+    "ko": "미리 꾸리는 물량",
+    "en": "Advance packing",
+    "ja": "先行梱包",
+    "zh-CN": "提前打包",
+    "zh-TW": "提前備貨"
+  },
+  "stage3": {
+    "ko": "동료와 나눠 싣기",
+    "en": "Share a route",
+    "ja": "仲間と分担",
+    "zh-CN": "同事分送",
+    "zh-TW": "夥伴分送"
+  },
+  "stage4": {
+    "ko": "단골 예약 계약",
+    "en": "Standing orders",
+    "ja": "常連の予約",
+    "zh-CN": "熟客预订",
+    "zh-TW": "熟客預訂"
+  },
+  "stage5": {
+    "ko": "돌아오는 차에 싣기",
+    "en": "Return loads",
+    "ja": "帰り便の活用",
+    "zh-CN": "返程配货",
+    "zh-TW": "回程配貨"
+  },
+  "shop0": {
+    "ko": "역 앞 매점",
+    "en": "Station kiosk",
+    "ja": "駅前の売店",
+    "zh-CN": "车站小卖部",
+    "zh-TW": "車站小賣店"
+  },
+  "shop1": {
+    "ko": "골목 식당",
+    "en": "Diner",
+    "ja": "路地の食堂",
+    "zh-CN": "巷口饭馆",
+    "zh-TW": "巷口小吃店"
+  },
+  "shop2": {
+    "ko": "오피스 상가",
+    "en": "Offices",
+    "ja": "オフィス街",
+    "zh-CN": "办公区",
+    "zh-TW": "辦公區"
+  },
+  "shop3": {
+    "ko": "새벽 시장",
+    "en": "Market",
+    "ja": "朝市",
+    "zh-CN": "早市",
+    "zh-TW": "早市"
+  },
+  "boxes": {
+    "ko": "%d상자",
+    "en": "%d crates",
+    "ja": "%d箱",
+    "zh-CN": "%d箱",
+    "zh-TW": "%d箱"
+  },
+  "intro": {
+    "ko": "한 주에 한 번, 차에 실을 주문을 골라요.",
+    "en": "Once a week, choose orders that fit on the truck.",
+    "ja": "週に一度、荷台に収まる注文を選ぼう。",
+    "zh-CN": "每周一次，选择车上能装下的订单。",
+    "zh-TW": "每週一次，選擇車上裝得下的訂單。"
+  },
+  "owned": {
+    "ko": "적재함 +%d   ·   간판 +%d",
+    "en": "Truck +%d   ·   Sign +%d",
+    "ja": "荷台 +%d   ·   看板 +%d",
+    "zh-CN": "车厢 +%d   ·   招牌 +%d",
+    "zh-TW": "車廂 +%d   ·   招牌 +%d"
+  },
+  "loaded": {
+    "ko": "실은 상자",
+    "en": "On board",
+    "ja": "積載数",
+    "zh-CN": "已装箱数",
+    "zh-TW": "已裝箱數"
+  },
+  "stock": {
+    "ko": "선포장",
+    "en": "Prepack",
+    "ja": "先行梱包",
+    "zh-CN": "预装",
+    "zh-TW": "預裝"
+  },
+  "stockTip": {
+    "ko": "다음 출차 때 적재 공간 +2",
+    "en": "Two extra slots next run",
+    "ja": "次回の積載枠 +2",
+    "zh-CN": "下次出车容量 +2",
+    "zh-TW": "下次出車容量 +2"
+  },
+  "extra": {
+    "ko": "선포장 +2칸",
+    "en": "Prepacked +2",
+    "ja": "先行分 +2",
+    "zh-CN": "预装 +2",
+    "zh-TW": "預裝 +2"
+  },
+  "stockHint": {
+    "ko": "몇 주 쉬어도 선포장한 두 칸은 다음 출차까지 남아요.",
+    "en": "The two extra slots stay until your next run, even if you take time off.",
+    "ja": "休んでも次の出発まで追加の2枠は残ります。",
+    "zh-CN": "即使休息，两个额外货位也会保留到下次出车。",
+    "zh-TW": "即使休息，兩個額外貨位也會保留到下次出車。"
+  },
+  "help": {
+    "ko": "동료 배차",
+    "en": "Courier",
+    "ja": "応援便",
+    "zh-CN": "安排同事",
+    "zh-TW": "安排夥伴"
+  },
+  "aid": {
+    "ko": "%s 최대 3상자 분담",
+    "en": "%s · takes up to 3 crates",
+    "ja": "%sを最大3箱分担",
+    "zh-CN": "%s 分担最多3箱",
+    "zh-TW": "%s 分擔最多3箱"
+  },
+  "helpHint": {
+    "ko": "해당 주문을 싣고 동료를 부르세요. 같은 곳에 연달아 보내면 비용이 줄어요.",
+    "en": "Select the courier’s stop. Sending them to the same stop twice cuts their fee.",
+    "ja": "担当先を選択。同じ場所に続けて頼むと費用が下がります。",
+    "zh-CN": "先选对应订单，连续派往同一地点可省费用。",
+    "zh-TW": "先選對應訂單，連續派往同一地點可省費用。"
+  },
+  "book": {
+    "ko": "예약금",
+    "en": "Deposit",
+    "ja": "予約金",
+    "zh-CN": "预订金",
+    "zh-TW": "訂金"
+  },
+  "bookHint": {
+    "ko": "다음 출차에 예약처까지 가면 추가 정산. 거르면 예약금을 잃어요.",
+    "en": "Deliver to the reserved stop next run for a premium. Skip it and lose the deposit.",
+    "ja": "次回、予約先に届ければ割増。逃すと予約金は戻りません。",
+    "zh-CN": "下次配送到预订地点有额外收入，错过则损失订金。",
+    "zh-TW": "下次配送到預訂地點有額外收入，錯過則損失訂金。"
+  },
+  "none": {
+    "ko": "다음 배송 예약 안 함",
+    "en": "No reservation",
+    "ja": "次回予約なし",
+    "zh-CN": "不预订",
+    "zh-TW": "不預訂"
+  },
+  "due": {
+    "ko": "%s 예약금 포함",
+    "en": "%s includes deposit",
+    "ja": "%s 予約金込",
+    "zh-CN": "%s 含预订金",
+    "zh-TW": "%s 含訂金"
+  },
+  "return": {
+    "ko": "시장과 %s 동시 배송 시 빈 칸 재사용",
+    "en": "Pair market with %s to reuse space",
+    "ja": "朝市と%sの同送で空きを再利用",
+    "zh-CN": "早市与%s同送可复用空位",
+    "zh-TW": "早市與%s同送可重複使用空位"
+  },
+  "safe": {
+    "ko": "일당은 그대로예요. 운영비는 배송 이익에서만 나가요.",
+    "en": "Your wage is safe. Costs come out of delivery earnings.",
+    "ja": "経費は配送利益からのみ。日給はそのまま。",
+    "zh-CN": "只从配送利润扣费，不影响日薪。",
+    "zh-TW": "只從配送利潤扣費，不影響日薪。"
+  },
+  "build": {
+    "ko": "설비 적립",
+    "en": "Equipment",
+    "ja": "設備積立",
+    "zh-CN": "设备储蓄",
+    "zh-TW": "設備儲蓄"
+  },
+  "invest0": {
+    "ko": "오늘은 현금으로 받기",
+    "en": "Take cash today",
+    "ja": "今日は現金で受取",
+    "zh-CN": "今天领现金",
+    "zh-TW": "今天領現金"
+  },
+  "invest1": {
+    "ko": "적재함 확장  ·  매번 +1칸",
+    "en": "Truck bed · +1 slot per run",
+    "ja": "荷台拡張・毎回 +1枠",
+    "zh-CN": "扩建车厢 · 每次 +1格",
+    "zh-TW": "擴建車廂 · 每次 +1格"
+  },
+  "invest2": {
+    "ko": "간판 교체  ·  주문마다 이익 증가",
+    "en": "New sign · earn more per stop",
+    "ja": "看板・毎回の単価増",
+    "zh-CN": "换招牌 · 每单利润提高",
+    "zh-TW": "換招牌 · 每單利潤提高"
+  },
+  "buildHint": {
+    "ko": "목표액을 채운 날 고른 설비가 다음 출차부터 적용돼요. 초과분은 현금으로 받아요.",
+    "en": "Fill the fund to install the selected upgrade next run. You keep any excess.",
+    "ja": "目標達成時の設備が次回から有効。超過分は現金で受取。",
+    "zh-CN": "存满时所选设备下次生效，超额领现金。",
+    "zh-TW": "存滿時所選設備下次生效，超額領現金。"
+  },
+  "soon": {
+    "ko": "앞으로 열릴 일감",
+    "en": "Coming up",
+    "ja": "今後の仕事",
+    "zh-CN": "之后解锁",
+    "zh-TW": "之後解鎖"
+  },
+  "last": {
+    "ko": "마지막 출차",
+    "en": "Final run",
+    "ja": "最終便",
+    "zh-CN": "最后一趟",
+    "zh-TW": "最後一趟"
+  },
+  "margin": {
+    "ko": "배송 이익",
+    "en": "Order margins",
+    "ja": "配送利益",
+    "zh-CN": "配送利润",
+    "zh-TW": "配送利潤"
+  },
+  "costs": {
+    "ko": "운영비",
+    "en": "Costs",
+    "ja": "経費",
+    "zh-CN": "运营费",
+    "zh-TW": "營運費"
+  },
+  "invest": {
+    "ko": "설비 적립금",
+    "en": "Reinvested",
+    "ja": "積立額",
+    "zh-CN": "设备存款",
+    "zh-TW": "設備存款"
+  },
+  "pay": {
+    "ko": "오늘 더 받을 돈",
+    "en": "Extra cash today",
+    "ja": "本日の追加分",
+    "zh-CN": "今日额外收入",
+    "zh-TW": "今日額外收入"
+  },
+  "shopTip": {
+    "ko": "주문을 다시 누르면 내려요. 출차 전까지 바꿀 수 있어요.",
+    "en": "Select an order again to unload it. You can change the load until dispatch.",
+    "ja": "再度選ぶと降ろせます。出発までは変更可能。",
+    "zh-CN": "再按一次卸货，出车前可以更改。",
+    "zh-TW": "再按一次卸貨，出車前可以更改。"
+  },
+  "select": {
+    "ko": "먼저 배송할 곳을 고르세요.",
+    "en": "Choose at least one stop.",
+    "ja": "配送先を選んでください。",
+    "zh-CN": "先选择配送地点。",
+    "zh-TW": "先選擇配送地點。"
+  },
+  "over": {
+    "ko": "적재 공간이 부족해요. 주문을 하나 내려 보세요.",
+    "en": "Over capacity. Unload a stop.",
+    "ja": "積みすぎです。注文を一つ降ろしてください。",
+    "zh-CN": "超载，请卸下一单。",
+    "zh-TW": "超載，請卸下一單。"
+  },
+  "idle": {
+    "ko": "동료가 나를 상자가 없어요. 해당 주문을 싣거나 배차를 취소하세요.",
+    "en": "No work for the courier. Select their stop or cancel the hire.",
+    "ja": "応援の荷物がありません。担当先を選ぶか応援を解除。",
+    "zh-CN": "同事没货可送，请选对应订单或取消安排。",
+    "zh-TW": "夥伴沒貨可送，請選對應訂單或取消安排。"
+  },
+  "unpaid": {
+    "ko": "이익보다 비용이 커요. 운영비나 적립을 줄이세요.",
+    "en": "Insufficient margin. Reduce costs or reinvestment.",
+    "ja": "利益が足りません。経費か積立を減らしてください。",
+    "zh-CN": "利润不足，请降低费用或减少存款。",
+    "zh-TW": "利潤不足，請降低費用或減少存款。"
+  },
+  "back": {
+    "ko": "근무표로",
+    "en": "Back to shift",
+    "ja": "勤務票へ",
+    "zh-CN": "回到班表",
+    "zh-TW": "回到班表"
+  },
+  "toggle": {
+    "ko": "싣기 · 변경",
+    "en": "Load / change",
+    "ja": "積載・変更",
+    "zh-CN": "装车或更改",
+    "zh-TW": "裝車或更改"
+  },
+  "send": {
+    "ko": "출차 확정",
+    "en": "Dispatch",
+    "ja": "出発確定",
+    "zh-CN": "确认发车",
+    "zh-TW": "確認發車"
+  },
+  "done": {
+    "ko": "배송단 정산 +%s   ·   이번 주 출차 완료",
+    "en": "Delivery +%s   ·   Dispatched this week",
+    "ja": "配送分 +%s   ·   今週出発済み",
+    "zh-CN": "配送 +%s   ·   本周已出车",
+    "zh-TW": "配送 +%s   ·   本週已出車"
+  },
+  "memory": {
+    "ko": "첫날엔 내 상자 하나를 어디로 보낼지도 몰랐다. 그 뒤로 내가 짠 배차표대로 차가 %d번 나갔다.",
+    "en": "I once had to ask where a single box went. Since then, %d trucks have gone out on my orders.",
+    "ja": "最初は箱一つの行き先も聞いた。自分で組んだ配車表で、車は%d回出た。",
+    "zh-CN": "最初我连一箱货往哪送都要问。后来按我的排班出车%d趟。",
+    "zh-TW": "最初我連一箱貨往哪送都要問。後來照我的排班出車%d趟。"
+  },
+  "relay": {
+    "ko": "시장에 가는 길에 내린 만큼, 돌아오는 차에 다시 실었다. 그렇게 두 번 쓸 수 있었던 짐칸을 장부에 %d번 그렸다.",
+    "en": "A crate off on the way out, another on the way home. I drew that shared space in the ledger %d times.",
+    "ja": "市場の行きに降ろし、帰りにまた積む。同じ荷台を二度使った記録が帳面に%d回残った。",
+    "zh-CN": "去市场卸下货，回程又装上。账本里画了%d次那一格两用的车厢。",
+    "zh-TW": "去市場卸下貨，回程又裝上。帳本裡畫了%d次那一格兩用的車廂。"
+  }
+}
