@@ -192,7 +192,7 @@ static func position(cost := 0) -> Dictionary:
 static func choice_note(choice: Dictionary) -> String:
 	if choice.has("market_buy") or choice.has("housing_upgrade") or choice.has("opportunity"):
 		return ""
-	var cost := -roundi(GameState.settle_cash(float(choice.get("effects", {}).get("money", 0))))
+	var cost: int = -roundi(GameState.settle_cash(float(choice.get("effects", {}).get("money", 0))))
 	if cost <= 0:
 		return ""
 	var view := position(cost)
@@ -295,7 +295,7 @@ static func add_cover(week: int, booked: int, count: int, returns: int, kind := 
 # finish never discounts its own effort retroactively. A spot check still
 # has fewer items than the original load. Office checks use the earned rank.
 static func effort(kind: String, quantity: int) -> Vector2i:
-	var skilled := quantity > 0 and quantity < int(PIECES.get(kind, 0))
+	var skilled: bool = quantity > 0 and quantity < int(PIECES.get(kind, 0))
 	match kind:
 		"early": return Vector2i(1, 0)
 		"night", "extra": return Vector2i(3 if skilled else 4, 2)
@@ -354,16 +354,16 @@ static func workload(week: int, worked: int, short: bool, pending: Array = []) -
 static func forecast(worked: int, earnings: int, routine: Dictionary = {}, pending: Array = []) -> Dictionary:
 	var week := int(GameState.turn)
 	var view := position()
-	var available := earnings + int(routine.get("money", 0))
+	var available: int = earnings + int(routine.get("money", 0))
 	var short := basic_cost(week) > maxi(0, roundi(GameState.money) + available)
 	var impact := workload(week, worked, short, pending)
-	var health := clampi(int(GameState.health) + int(routine.get("health", 0)), 0, 100)
+	var health: int = clampi(int(GameState.health) + int(routine.get("health", 0)), 0, 100)
 	health = clampi(health + int(impact.health), 0, 100)
 	var tide := preload("res://systems/BodyTide.gd").take_week(GameState.flags.duplicate(), week, GameState.event_log)
 	health = clampi(health + tide, 0, 100)
 	if week % 4 == 0:
 		health = clampi(health + int(GameState.get_difficulty_data().get("pressure_health", -2)), 0, 100)
-	var mental := clampi(int(GameState.mental) + int(routine.get("mental", 0)), 0, 100)
+	var mental: int = clampi(int(GameState.mental) + int(routine.get("mental", 0)), 0, 100)
 	# Include known month-end pressures in the safety check. Optional or
 	# random relief (promotion, relationship, etc.) must not be assumed.
 	if week % 4 == 0:
@@ -386,13 +386,13 @@ static func settle_week(week: int, scheduled := 0) -> Dictionary:
 	if week != GameState.turn or history.has(str(week)):
 		return {}
 	var shift := shift_record(week)
-	var extra := EXTRA_PAY if (week in [2, 6] or extra_due(week)) and shift.get("kind") == "extra" else 0
+	var extra: int = EXTRA_PAY if (week in [2, 6] or extra_due(week)) and shift.get("kind") == "extra" else 0
 	var covers := cover_count(week)
 	extra += cover_pay(week)
 	var due_now := basic_cost(week)
 	var paid := mini(due_now, maxi(0, roundi(GameState.money) + extra))
 	var skipped := paid < due_now
-	var row := {"settled": true, "action": shift.get("kind", ""), "cost": paid, "earned": extra, "short": skipped}
+	var row: Dictionary = {"settled": true, "action": shift.get("kind", ""), "cost": paid, "earned": extra, "short": skipped}
 	row["covers"] = covers
 	var recorded := int(not shift.is_empty()) + int(GameState.flags.get(BASE_WORK, {}).has(str(week)))
 	var worked := maxi(scheduled, recorded) + covers

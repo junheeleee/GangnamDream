@@ -4031,7 +4031,7 @@ func _with_minjun_thought(data: Dictionary, choice := -1) -> Dictionary:
 	var key := "before" if choice < 0 else str(choice)
 	if choice < 0 and scene.has("recall"):
 		var prior := YEAR_ONE_CONTINUITY.choice_receipt(str(scene.recall))
-		var memory := "recall_" + str(int(prior.get("choice_index", -1)))
+		var memory: String = "recall_" + str(int(prior.get("choice_index", -1)))
 		if scene.has(memory) and int(prior.get("turn", 0)) < GameState.turn:
 			key = memory
 	var words: String = scene.get(key, {}).get(LocaleManager.language, "")
@@ -10541,7 +10541,7 @@ func _show_choices():
 		var btn = _make_choice_button(_fmt(perceived_text), i, display_n, hold_seconds)
 		group.add_child(btn)
 		if not _read_only_replay and FULL_STORY_FLOW.is_full_run():
-			var note := "" if _current.get("id") == preload("res://systems/CareerLife.gd").WEDDING else LIVING.choice_note(ch)
+			var note: String = "" if _current.get("id") == preload("res://systems/CareerLife.gd").WEDDING else LIVING.choice_note(ch)
 			if _current.get("id") == YEAR_ONE_CONTINUITY.DAEUN_REGULAR and i in [0, 2] and LIVING.evening(GameState.turn).is_empty():
 				if not note.is_empty():
 					note += "   ·   "

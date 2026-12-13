@@ -172,7 +172,7 @@ static func scene(week: int) -> Dictionary:
 			var lead := "shop_books" if answer("buy_shop") == 0 else track + "_lead"
 			if answer(lead) >= 0: echo = line("lead" + str(answer(lead)))
 		"ledger", "reserve", "buy_shop", "table":
-			echo = line("liquid") % LocaleManager.format_whole_won(roundi(GameState.money))
+			echo = line("liquid") % BUDGET.won(roundi(GameState.money))
 	if not echo.is_empty(): prompt = echo + "\n\n" + prompt
 	return {"id": key, "text": prompt, "bg": BG[where], "choices": [line(key+"_a"), line(key+"_b")]}
 
@@ -227,9 +227,9 @@ static func commit(week: int, id: String, pick: int) -> String:
 	var selected := id + ("_a" if a else "_b")
 	var result := "result_" + selected
 	var outcome := line(result) if WORDS.data.has(result) else line(selected)
-	if gain > 0: outcome += "  +" + LocaleManager.format_whole_won(gain)
+	if gain > 0: outcome += "  +" + BUDGET.won(gain)
 	if not GameState.current_job.is_empty():
-		outcome += "\n" + GameState.get_job_display_name() + "  ·  " + line("salary") % LocaleManager.format_whole_won(roundi(GameState.monthly_income))
+		outcome += "\n" + GameState.get_job_display_name() + "  ·  " + line("salary") % BUDGET.won(roundi(GameState.monthly_income))
 	GameState.add_log(outcome, "job")
 	GameState.stats_changed.emit()
 	return outcome
@@ -238,7 +238,7 @@ static func commit(week: int, id: String, pick: int) -> String:
 static func wedding_label(event: Dictionary, index: int, original: String) -> String:
 	if event.get("id") != WEDDING or index >= event.choices.size():
 		return original
-	var cost := -int(event.choices[index].get("effects", {}).get("money", 0))
+	var cost: int = -int(event.choices[index].get("effects", {}).get("money", 0))
 	if cost <= 0: return original
 	var left := floori(GameState.money) - cost
 	return original + "  ·  " + line("left" if left >= 0 else "gap") % [BUDGET.won(cost), BUDGET.won(absi(left))]

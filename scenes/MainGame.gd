@@ -7260,7 +7260,7 @@ func _finish_fieldwork(week: int) -> bool:
 		var wage := _scheduled_pay(kind)
 		# A calendar request predates the week's story costs. Give the player
 		# a safe exit even when no regular shift precedes the reservation.
-		var dispatch := kind == "extra" and int(GameState.flags.get(HANBIT.PREP, {}).get("dispatch_week", 0)) == week
+		var dispatch: bool = kind == "extra" and int(GameState.flags.get(HANBIT.PREP, {}).get("dispatch_week", 0)) == week
 		if (dispatch or (kind == request and LIVING.cover_count(week) == 0)) and LIVING.forecast(
 				count + 1, total + wage, routine, [{"kind": kind, "sorted": LIVING.load_size(kind, LIVING.passes())}]).risk:
 			var proceed := await _field_reading(LIVING.phrase("reserved_risk"),

@@ -610,7 +610,7 @@ static func fieldwork_due(week: int) -> String:
 		return ""
 	var state := _session_state()
 	var key := str(week)
-	if state["routine_receipts"].has(key) or GameState.flags.get("field_shifts", {}).has(key):
+	if state["routine_receipts"].has(key) or GameState.flags.get(preload("res://systems/LivingBudget.gd").WORK, {}).has(key):
 		return ""
 	if week == 3 and preload("res://systems/YearOneFilm.gd").shift_booked(week):
 		return "dock"

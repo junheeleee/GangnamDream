@@ -368,7 +368,8 @@ func _show_buyin_screen() -> void:
 
 	var buy_lbl := Label.new()
 	if GameState.money >= _buy_in:
-		buy_lbl.text = LIFE.line("risk" if _armed_buyin == _buy_in else "seat") % [_fmt(_buy_in), _fmt(floori(GameState.money) - _buy_in)]
+		var heading := "" if _armed_buyin == _buy_in else _tr("바이인 금액 선택", "Choose Buy-In") + "   ·   "
+		buy_lbl.text = heading + LIFE.line("risk" if _armed_buyin == _buy_in else "seat") % [_fmt(_buy_in), _fmt(floori(GameState.money) - _buy_in)]
 	else:
 		buy_lbl.text = LIFE.line("minimum") % _fmt(int(_session_buyins[0]))
 	buy_lbl.add_theme_font_size_override("font_size", 19)
