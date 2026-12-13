@@ -1,4 +1,5 @@
 extends Control
+const Readout := preload("res://scenes/ui/StatusReadout.gd")
 ## RouletteTable — 유럽식 룰렛 테이블.
 ## Roulette 수학 모델 위에 베팅·스핀·히스토리 UI 구현.
 ## MainGame이 overlay로 붙이고 open()으로 호출. 닫으면 closed 시그널.
@@ -80,7 +81,7 @@ var _font_bold: Font
 
 var _content_root: Control
 var _msg_lbl: Label
-var _hud_lbl: RichTextLabel
+var _hud_lbl: HBoxContainer
 
 var _number_display_lbl: Label       # 중앙 대형 숫자
 var _number_panel_style: StyleBoxFlat # 숫자 패널 배경 (색상 변경용)
@@ -855,17 +856,7 @@ func _build_ui() -> void:
 	hud_panel.add_theme_stylebox_override("panel", hs)
 	add_child(hud_panel)
 
-	_hud_lbl = RichTextLabel.new()
-	_hud_lbl.bbcode_enabled = true
-	_hud_lbl.fit_content = true
-	_hud_lbl.scroll_active = false
-	_hud_lbl.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_hud_lbl.offset_left = 16
-	_hud_lbl.offset_top = 10
-	_hud_lbl.offset_right = -16
-	_f(_hud_lbl)
-	_hud_lbl.add_theme_font_size_override("normal_font_size", 13)
-	hud_panel.add_child(_hud_lbl)
+	_hud_lbl = Readout.strip(hud_panel, true)
 
 	# 스크롤 컨테이너 (HUD 아래 전체)
 	var scroll := ScrollContainer.new()
@@ -1241,16 +1232,11 @@ func _refresh() -> void:
 		_wheel_display.queue_redraw()
 
 func _refresh_hud() -> void:
-	var spinning_str: String = _tr("  [color=#f0b429][b]스핀 중[/b][/color]", "  [color=#f0b429][b]Spinning[/b][/color]") if _phase == Phase.SPINNING else ""
-	_hud_lbl.text = (
-		_tr("[b]유럽식 룰렛[/b]   |   현금 [b]%s[/b]   |   %d라운드   W[color=#3de87a]%d[/color] L[color=#e85d5d]%d[/color]   손익 [b]%s[/b]%s", "[b]European Roulette[/b]   |   Cash [b]%s[/b]   |   Round %d   W[color=#3de87a]%d[/color] L[color=#e85d5d]%d[/color]   P/L [b]%s[/b]%s")
-		% [
-			GameState.format_money(GameState.money),
-			_rounds, _wins, _losses,
-			("+%s" % GameState.format_money(_net)) if _net >= 0 else GameState.format_money(_net),
-			spinning_str
-		]
-	)
+	var stats := [["", _tr("유럽식 룰렛", "European Roulette"), Readout.COOL],
+		[Readout.word("round"), str(_rounds), Readout.Brand.PAPER],
+		["W", str(_wins), Readout.GAIN], ["L", str(_losses), Readout.LOSS]]
+	if _phase == Phase.SPINNING: stats.append(["", _tr("스핀 중", "Spinning"), Readout.Brand.GOLD])
+	Readout.table(_hud_lbl, _net, stats)
 
 func _refresh_history() -> void:
 	for c in _history_box.get_children():
@@ -1408,6 +1394,7 @@ func _refresh_bet_info() -> void:
 
 func _refresh_balance() -> void:
 	_balance_lbl.text = _tr("잔액: %s", "Balance: %s") % GameState.format_money(GameState.money)
+	UIStyle.override_color(_balance_lbl, "font_color", Readout.cash_color(GameState.money))
 
 func _refresh_spin_btn() -> void:
 	if not is_instance_valid(_spin_btn):

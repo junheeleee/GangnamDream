@@ -1,4 +1,5 @@
 extends Control
+const Readout := preload("res://scenes/ui/StatusReadout.gd")
 ## DaiSaiTable — 정선 카지노 다이사이 테이블.
 ## 세 개의 주사위, 빅/스몰·홀짝·싱글·페어·트리플·합계 베팅을 제공한다.
 
@@ -54,7 +55,7 @@ var _history: Array = []
 var _font: Font
 var _font_bold: Font
 
-var _hud_lbl: RichTextLabel
+var _hud_lbl: HBoxContainer
 var _dice_ctrl: Control
 var _call_ctrl: Control
 var _call_bet: Label
@@ -65,7 +66,7 @@ var _msg_lbl: Label
 var _balance_lbl: Label
 var _roll_btn: Button
 var _history_box: HBoxContainer
-var _bet_info_lbl: Label
+var _bet_info_lbl: HBoxContainer
 var _pad_hint_lbl: RichTextLabel
 var _stake_btns: Array = []
 var _bet_btns: Array = []
@@ -499,14 +500,7 @@ func _build_ui() -> void:
 	top_row.add_theme_constant_override("separation", 14)
 	top.add_child(top_row)
 
-	_hud_lbl = RichTextLabel.new()
-	_hud_lbl.bbcode_enabled = true
-	_hud_lbl.scroll_active = false
-	_hud_lbl.fit_content = true
-	_hud_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_hud_lbl.add_theme_font_size_override("normal_font_size", 15)
-	_f(_hud_lbl, true)
-	top_row.add_child(_hud_lbl)
+	_hud_lbl = Readout.strip(top_row)
 
 	var rules_btn := _make_button(_tr("규칙", "Rules"), "#171a25", "#8a6cff", 82, 38)
 	rules_btn.pressed.connect(func(): TutorialOverlay.force_show("daisai", self))
@@ -576,12 +570,8 @@ func _build_ui() -> void:
 	_dice_ctrl.draw.connect(_draw_dice)
 	dice_v.add_child(_dice_ctrl)
 
-	_bet_info_lbl = Label.new()
-	_bet_info_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_bet_info_lbl.add_theme_font_size_override("font_size", 13)
-	_bet_info_lbl.add_theme_color_override("font_color", Color("#cfd5e5"))
-	_f(_bet_info_lbl)
-	dice_v.add_child(_bet_info_lbl)
+	_bet_info_lbl = Readout.strip(dice_v)
+	UIStyle.override_constant(_bet_info_lbl, "separation", 8)
 
 	var info_panel := PanelContainer.new()
 	info_panel.custom_minimum_size = Vector2(520, 164)
@@ -822,24 +812,15 @@ func _alpha(hex: String, a: float) -> Color:
 
 func _refresh() -> void:
 	if _hud_lbl:
-		var net_color := "#3de87a" if _net >= 0 else "#e85d5d"
-		_hud_lbl.bbcode_text = _tr("[b]현금[/b] %s   |   [b]라운드[/b] %d   승%d 패%d   |   [color=%s][b]손익[/b] %s%s[/color]", "[b]Cash[/b] %s   |   [b]Round[/b] %d   W%d L%d   |   [color=%s][b]Net[/b] %s%s[/color]") % [
-			GameState.format_money(float(GameState.money)),
-			_rounds,
-			_wins,
-			_losses,
-			net_color,
-			"+" if _net >= 0 else "-",
-			GameState.format_money(float(abs(_net))),
-		]
+		Readout.table(_hud_lbl, _net, [[Readout.word("round"), str(_rounds), Readout.Brand.PAPER],
+			["W", str(_wins), Readout.GAIN], ["L", str(_losses), Readout.LOSS]])
 	if _balance_lbl:
 		_balance_lbl.text = _tr("현재 현금 %s", "Current cash %s") % GameState.format_money(float(GameState.money))
+		UIStyle.override_color(_balance_lbl, "font_color", Readout.cash_color(GameState.money))
 	if _bet_info_lbl:
-		_bet_info_lbl.text = _tr("선택: %s   |   베팅액: %s   |   결과: %s", "Selected: %s   |   Stake: %s   |   Result: %s") % [
-			DAI_SAI.label_for_bet(_bet_type, _selected),
-			GameState.format_money(float(_stake)),
-			_dice_label(),
-		]
+		Readout.metrics(_bet_info_lbl, [[Readout.word("pick"), DAI_SAI.label_for_bet(_bet_type, _selected), Readout.Brand.PAPER],
+			[Readout.word("stake"), GameState.format_money(float(_stake)), Readout.Brand.GOLD],
+			[Readout.word("result"), _dice_label(), Readout.COOL]])
 	if _roll_btn:
 		_roll_btn.disabled = _phase != Phase.IDLE
 		_roll_btn.text = "ROLLING..." if _phase == Phase.ROLLING else _tr("[%s] %s 걸고 굴림", "[%s] Wager %s and roll") % [

@@ -1,66 +1,19 @@
-extends RefCounted
+extends "res://scenes/ui/StatusReadout.gd"
 ## Attach a read-only status strip to the passage. A choice is still one
 ## native Button, including its cost breakdown. No text parsing or new focus.
-const Brand := preload("res://assets/branding/GangnamPalette.gd")
-const Clock := preload("res://systems/CareerTiming.gd")
-const Budget := preload("res://systems/LivingBudget.gd")
 const WIDTH := 1040.0
 const GAP := 20
 const EDGE := 32
-static var MUTED := Color(UIStyle.C_TEXT_SECONDARY).lerp(Brand.PAPER, 0.43)
-static var LOSS := Color(UIStyle.C_ACCENT_RED).lerp(Brand.PAPER, 0.58)
-static var GAIN := Color(UIStyle.C_ACCENT_GREEN).lerp(Brand.PAPER, 0.48)
-static var COOL := Color(UIStyle.C_TEXT_SECONDARY).lightened(0.32)
-const LINE := Color(Brand.PAPER, 0.24)
 
 
-static func title(key: String) -> String:
-	return Clock.text("card_" + key)
-
-
-static func _box(parent: Control, node: Container, gap: int) -> void:
-	node.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	UIStyle.override_constant(node, "separation", gap)
-	parent.add_child(node)
-
-
-static func _label(parent: Control, value: String, size: int, ink: Color, bold := false) -> Label:
-	var label := UIStyle.make_label(value, size, ink.to_html(), bold)
-	label.clip_text = false
-	label.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	parent.add_child(label)
-	return label
-
-
-static func _line(parent: Control, minimum: Vector2, ink := LINE) -> ColorRect:
-	var rule := ColorRect.new()
-	rule.color = ink
-	rule.custom_minimum_size = minimum
-	rule.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	parent.add_child(rule)
-	return rule
-
-
-static func _vital(parent: Control, key: String, amount: int, tone: Color) -> void:
-	var group := VBoxContainer.new()
-	group.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_box(parent, group, 8)
-	var numbers := HBoxContainer.new()
-	_box(group, numbers, 12)
-	_label(numbers, title(key), 20, MUTED, true).size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var ink := LOSS if amount <= 20 else tone
-	_label(numbers, str(amount), 30, ink, true)
-	var track := _line(group, Vector2(0, 6), LINE)
-	var fill := _line(track, Vector2.ZERO, ink)
-	fill.anchor_right = clampf(float(amount) / 100.0, 0, 1)
-	fill.anchor_bottom = 1.0
-
-
-static func mount(mat: PanelContainer, passage: Label) -> void:
+static func mount(mat: PanelContainer, passage: Label, facts: Array = []) -> void:
 	var body := VBoxContainer.new()
 	_box(mat, body, 23)
 	body.add_child(passage)
+	if not facts.is_empty():
+		var offers := row(body, 22)
+		for fact in facts:
+			field(offers, fact[0], fact[1], fact[2], 23)
 	_line(body, Vector2(0, 1))
 	var strip := HBoxContainer.new()
 	_box(body, strip, 30)

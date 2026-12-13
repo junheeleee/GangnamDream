@@ -1,4 +1,5 @@
 extends Control
+const Readout := preload("res://scenes/ui/StatusReadout.gd")
 ## SlotMachineGame — 슬롯머신 UI 씬.
 ## SlotMachine 수학 모델 위에 릴 애니메이션·베팅·히스토리 UI 구현.
 ## MainGame이 overlay로 붙이고 open()으로 호출. 닫으면 closed 시그널.
@@ -73,7 +74,7 @@ var _lamp_nodes: Array = []
 var _cabinet_overlay: Control
 var _history_row: HBoxContainer
 var _balance_lbl: Label
-var _session_lbl: Label
+var _session_lbl: HBoxContainer
 var _credit_meter_lbl: Label
 var _bet_meter_lbl: Label
 var _win_meter_lbl: Label
@@ -900,12 +901,8 @@ func _build_ui() -> void:
 	_f(title_lbl, true)
 	header.add_child(title_lbl)
 
-	_session_lbl = Label.new()
-	_session_lbl.add_theme_font_size_override("font_size", 12)
-	_session_lbl.add_theme_color_override("font_color", Color("#7a8a9a"))
-	_session_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_f(_session_lbl)
-	header.add_child(_session_lbl)
+	_session_lbl = Readout.strip(header)
+	_session_lbl.size_flags_horizontal = Control.SIZE_SHRINK_END
 
 	var help_btn := _make_btn(_tr("규칙", "Rules"), func(): TutorialOverlay.force_show("slot", self), "#0a0a1a", "#5a4510")
 	help_btn.custom_minimum_size = Vector2(58, 26)
@@ -1233,18 +1230,14 @@ func _refresh_session_lbl() -> void:
 		net_str = "+%s" % GameState.format_money(float(_net))
 	else:
 		net_str = GameState.format_money(float(_net))
-	_session_lbl.text = _tr("%d판  |  수익: %s", "%d spins  |  Profit: %s") % [_rounds, net_str]
-	if _net > 0:
-		_session_lbl.add_theme_color_override("font_color", Color("#3de87a"))
-	elif _net < 0:
-		_session_lbl.add_theme_color_override("font_color", Color("#e85d5d"))
-	else:
-		_session_lbl.add_theme_color_override("font_color", Color("#7a8a9a"))
+	Readout.metrics(_session_lbl, [[Readout.word("spin"), str(_rounds), Readout.COOL],
+		[Readout.word("net"), net_str, Readout.sign_color(_net)]])
 
 func _refresh_balance_lbl() -> void:
 	if not is_instance_valid(_balance_lbl):
 		return
 	_balance_lbl.text = _tr("현재 잔액  %s", "Current balance  %s") % GameState.format_money(GameState.money)
+	UIStyle.override_color(_balance_lbl, "font_color", Readout.cash_color(GameState.money))
 
 func _refresh_meters() -> void:
 	if is_instance_valid(_credit_meter_lbl):

@@ -1,4 +1,5 @@
 extends Control
+const Readout := preload("res://scenes/ui/StatusReadout.gd")
 ## The belt never times the player out. Each box leaves only on the correct
 ## cart. The caller, not this surface, owns the week and its single payment.
 signal completed(count: int, returns: int, again: bool)
@@ -590,10 +591,14 @@ func _draw_receipt() -> void:
 		_text(B.phrase(next_kind) + "    ·    " + B.quote_pay(next_kind, passed), 366, 526, 548, 21, GOLD, HORIZONTAL_ALIGNMENT_CENTER, true)
 		if not risk_armed:
 			var qty := B.load_size(next_kind, passed, kind, returns)
-			var terms := B.phrase("load") % qty + "   ·   " + B.strain_note(next_kind, qty)
 			if next_kind == "early":
-				terms = B.phrase("early_" + B.evening(GameState.turn)) % qty
-			_text(terms, 323, 560, 634, 17, PAPER)
+				_text(B.phrase("early_" + B.evening(GameState.turn)) % qty, 323, 560, 634, 17, PAPER)
+			else:
+				var effort := B.effort(next_kind, qty)
+				_text(B.phrase("load") % qty, 368, 559, 222, 16, PAPER)
+				_text(Readout.word("effort"), 592, 559, 99, 15, Readout.MUTED)
+				_text(Readout.title("hp") + " " + Readout.pips(effort.x), 695, 559, 106, 15, Readout.GAIN)
+				_text(Readout.title("mind") + " " + Readout.pips(effort.y), 805, 559, 108, 15, Readout.COOL)
 	elif shift_number >= B.MAX_SHIFTS:
 		_text(B.phrase("limit"), 256, 544, 768, 21, GOLD)
 	else:

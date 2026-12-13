@@ -1,4 +1,5 @@
 extends Control
+const Readout := preload("res://scenes/ui/StatusReadout.gd")
 ## BigWheelGame — 빅식스 휠 카지노 게임.
 ## BigWheel 수학 모델(54칸, 6 세그먼트) 위에 회전 애니메이션·베팅 UI 구현.
 ## MainGame이 overlay로 붙이고 open()으로 호출. 닫으면 closed 시그널.
@@ -74,10 +75,10 @@ var _count_label_ref: Label = null
 # UI 참조
 var _font: Font
 var _font_bold: Font
-var _hud_lbl: RichTextLabel
+var _hud_lbl: HBoxContainer
 var _wheel_ctrl: Control
 var _msg_lbl: Label
-var _balance_lbl: Label
+var _balance_lbl: HBoxContainer
 var _pad_hint_lbl: RichTextLabel
 var _spin_btn: Button
 var _stake_btns: Array = []   # Array of {btn, amount}
@@ -522,17 +523,7 @@ func _build_ui() -> void:
 	hud_panel.add_theme_stylebox_override("panel", hs)
 	add_child(hud_panel)
 
-	_hud_lbl = RichTextLabel.new()
-	_hud_lbl.bbcode_enabled = true
-	_hud_lbl.fit_content = true
-	_hud_lbl.scroll_active = false
-	_hud_lbl.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_hud_lbl.offset_left = 16
-	_hud_lbl.offset_top = 10
-	_hud_lbl.offset_right = -16
-	_f(_hud_lbl)
-	_hud_lbl.add_theme_font_size_override("normal_font_size", 13)
-	hud_panel.add_child(_hud_lbl)
+	_hud_lbl = Readout.strip(hud_panel, true)
 
 	# 스크롤 컨테이너
 	var scroll := ScrollContainer.new()
@@ -715,13 +706,7 @@ func _build_ui() -> void:
 	root_vbox.add_child(_pad_hint_lbl)
 
 	# ── 잔액 ──
-	_balance_lbl = Label.new()
-	_balance_lbl.text = ""
-	_balance_lbl.add_theme_font_size_override("font_size", 14)
-	_balance_lbl.add_theme_color_override("font_color", Color("#f0b429"))
-	_balance_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	if _font_bold: _balance_lbl.add_theme_font_override("font", _font_bold)
-	root_vbox.add_child(_balance_lbl)
+	_balance_lbl = Readout.strip(root_vbox)
 
 	# ── 플래시 메시지 ──
 	_msg_lbl = Label.new()
@@ -866,19 +851,11 @@ func _refresh() -> void:
 	_refresh_balance()
 
 func _refresh_hud() -> void:
-	var phase_str: String = ""
-	if _phase == Phase.SPINNING:
-		phase_str = _tr("   [color=#f0b429]스핀 중...[/color]", "   [color=#f0b429]Spinning...[/color]")
-	_hud_lbl.text = (
-		_tr("[b]빅휠[/b]   |   현금 [b]%s[/b]   |   %d라운드   W[color=#3de87a]%d[/color] L[color=#e85d5d]%d[/color]   손익 [b]%s[/b]%s",
-			"[b]Big Wheel[/b]   |   Cash [b]%s[/b]   |   Round %d   W[color=#3de87a]%d[/color] L[color=#e85d5d]%d[/color]   Net [b]%s[/b]%s")
-		% [
-			GameState.format_money(GameState.money),
-			_rounds, _wins, _losses,
-			("+%s" % GameState.format_money(_net)) if _net >= 0 else GameState.format_money(_net),
-			phase_str
-		]
-	)
+	var stats := [["", _tr("빅휠", "Big Wheel"), Readout.COOL],
+		[Readout.word("round"), str(_rounds), Readout.Brand.PAPER],
+		["W", str(_wins), Readout.GAIN], ["L", str(_losses), Readout.LOSS]]
+	if _phase == Phase.SPINNING: stats.append(["", _tr("스핀 중", "Spinning"), Readout.Brand.GOLD])
+	Readout.table(_hud_lbl, _net, stats)
 
 func _refresh_seg_btns() -> void:
 	for i in range(_seg_btns.size()):
@@ -1019,10 +996,8 @@ func _refresh_history() -> void:
 
 func _refresh_balance() -> void:
 	if is_instance_valid(_balance_lbl):
-		_balance_lbl.text = _tr("잔액: %s   |   베팅: %s", "Balance: %s   |   Stake: %s") % [
-			GameState.format_money(GameState.money),
-			GameState.format_money(float(_stake))
-		]
+		Readout.metrics(_balance_lbl, [[Readout.title("bank"), GameState.format_money(GameState.money), Readout.cash_color(GameState.money)],
+			[Readout.word("stake"), GameState.format_money(_stake), Readout.Brand.PAPER]])
 
 # ── UI 헬퍼 ──────────────────────────────────────────────────
 func _segment_display_label(seg: int) -> String:

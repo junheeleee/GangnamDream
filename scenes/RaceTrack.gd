@@ -1,4 +1,5 @@
 extends Control
+const Readout := preload("res://scenes/ui/StatusReadout.gd")
 ## RaceTrack — 경마 미니게임 시각 레이어. HorseRace 모델(증명된 스킬 뼈대)을
 ## 폼 읽기 → 베팅 → 레이스 애니메이션 → 정산으로 플레이 가능하게 한다.
 ## MainGame이 인스턴스해 overlay로 붙이고 open()으로 표시. 닫으면 closed 시그널.
@@ -429,8 +430,9 @@ func _refresh_top() -> void:
 	if FULL_STORY_FLOW.is_full_run():
 		# Addiction is a hidden stat: the full story shows the body, not a gauge
 		# (ORDER-840 G1). The approved demo keeps its gauge.
-		_hud.text = _tr("현금 [b]%s[/b]      안목(지력) %d", "Cash [b]%s[/b]      Read (INT) %d") % [
-			GameState.format_money(GameState.money), GameState.intelligence] + _full_story_hand_line(addic)
+		_hud.text = Readout.rich(Readout.Budget.line("cash"), GameState.format_money(GameState.money), Readout.cash_color(GameState.money))
+		_hud.text += "      │      " + Readout.rich(Readout.word("intel"), str(GameState.intelligence), Readout.COOL)
+		_hud.text += _full_story_hand_line(addic)
 		return
 	var bars: int = clampi(addic / 10, 0, 10)
 	var ac: String = "#5de89c" if addic < 40 else ("#e8c45d" if addic < 70 else "#e85d5d")
@@ -1231,7 +1233,7 @@ func _render_result() -> void:
 
 	var stake_lbl := Label.new()
 	_f(stake_lbl); stake_lbl.add_theme_font_size_override("font_size", 13)
-	stake_lbl.text = _tr("베팅금  %s   ·   배당금  %s", "Stake  %s   ·   Payout  %s") % [GameState.format_money(_bet_stake), GameState.format_money(_payout_amt)]
+	stake_lbl.text = Readout.word("stake") + "    " + GameState.format_money(_bet_stake) + "       │       " + Readout.word("payout") + "    " + GameState.format_money(_payout_amt)
 	stake_lbl.add_theme_color_override("font_color", Color("#444b53"))
 	ticket.add_child(stake_lbl)
 

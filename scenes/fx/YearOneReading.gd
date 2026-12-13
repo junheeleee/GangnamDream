@@ -49,7 +49,7 @@ func present(text: String, background: String = "", arm_immediately: bool = true
 	if work.is_empty():
 		mat.add_child(passage)
 	else:
-		Work.mount(mat, passage)
+		Work.mount(mat, passage, work.get("facts", []))
 		center.offset_bottom = -24 - Work.height(work.get("terms", []))
 	passage.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	resized.connect(_fit_passage)

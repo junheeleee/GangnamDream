@@ -1,4 +1,5 @@
 extends Control
+const Readout := preload("res://scenes/ui/StatusReadout.gd")
 
 signal note_chosen(index: int)
 signal broker_requested
@@ -15,6 +16,12 @@ var offer_broker := false
 var salary_milestone: Dictionary = {}
 var net_worth_text := ""
 var cash_change := ""
+var closing_title := ""
+var closing_cash := ""
+var arrears := ""
+var change_title := ""
+var change_sign := 0
+var upcoming: Array = []
 var next_cash := ""
 var reserve_rent := 0
 var reserve_selected := false
@@ -30,7 +37,7 @@ var journal_opening: Label
 var note_error: Label
 var memories: Array[String] = []
 var live_cash := ""
-var holdings: Array[String] = []
+var holdings: Array[Dictionary] = []
 var holdings_button: Button
 var month_number: int = 1
 var closing_turn := 0
@@ -79,7 +86,7 @@ func _ready() -> void:
 	column.offset_right = -56
 	column.offset_top = -48
 	column.offset_bottom = -48
-	column.add_theme_constant_override("separation", 14)
+	column.add_theme_constant_override("separation", 11)
 	add_child(column)
 	var title := Label.new()
 	title.text = _month_title(clampi(month_number, 1, 12))
@@ -118,47 +125,43 @@ func _ready() -> void:
 					break
 		caption.visible = true
 	column.add_child(caption)
+	var sheet := Readout.panel(column)
+	var totals := Readout.row(sheet, 18)
 	if not net_worth_text.is_empty():
-		var balance := HBoxContainer.new()
-		UIStyle.apply_notice_spacing(balance, 16)
-		column.add_child(balance)
-		var metric := UIStyle.make_label(LocaleManager.ui("순자산", "Net worth"), 20, UIStyle.C_TEXT_PRIMARY)
-		metric.clip_text = false
-		balance.add_child(metric)
-		var amount := UIStyle.make_label(net_worth_text, 38, UIStyle.C_TEXT_PRIMARY, true)
-		amount.name = "ReceiptNetWorth"
-		amount.clip_text = false
-		balance.add_child(amount)
+		Readout.field(totals, LocaleManager.ui("순자산", "Net worth"), net_worth_text, Readout.Brand.PAPER, 26, true).name = "ReceiptNetWorth"
+	if not closing_cash.is_empty():
+		Readout.field(totals, closing_title, closing_cash, Readout.Brand.GOLD, 26, true).name = "ReceiptClosingCash"
+	if not arrears.is_empty():
+		Readout.field(totals, Readout.Budget.line("owed"), arrears, Readout.LOSS, 24, true).name = "ReceiptArrears"
+	if not cash_change.is_empty():
+		Readout.field(totals, change_title, cash_change, Readout.sign_color(change_sign), 24, true).name = "ReceiptCashChange"
 	if not cash_causes.is_empty():
 		var sources := GridContainer.new()
 		sources.name = "ReceiptCashSources"
 		sources.columns = 2
 		UIStyle.apply_grid_spacing(sources, 28, 2)
-		column.add_child(sources)
+		sheet.add_child(sources)
 		for source in cash_causes:
 			var label := UIStyle.make_label(source, 19, UIStyle.C_TEXT_PRIMARY)
 			label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			label.clip_text = false
 			var width := label.get_theme_font("font").get_string_size(str(source), HORIZONTAL_ALIGNMENT_LEFT, -1, label.get_theme_font_size("font_size")).x
 			label.custom_minimum_size.x = minf(ceilf(width) + 2, get_viewport_rect().size.x * 0.52)
+			label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			sources.add_child(label)
 			var value := UIStyle.make_label(cash_causes[source], 19, UIStyle.C_TEXT_PRIMARY, false, HORIZONTAL_ALIGNMENT_RIGHT)
 			value.clip_text = false
 			sources.add_child(value)
-	if not cash_change.is_empty():
-		var total := UIStyle.make_label(cash_change, 21, UIStyle.C_TEXT_PRIMARY, true)
-		total.name = "ReceiptCashChange"
-		total.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		total.clip_text = false
-		column.add_child(total)
 	if not live_cash.is_empty():
-		column.add_child(UIStyle.make_wrap_label(live_cash, 19, UIStyle.C_TEXT_PRIMARY))
+		sheet.add_child(UIStyle.make_wrap_label(live_cash, 19, Readout.Brand.GOLD.to_html()))
 	if not next_cash.is_empty():
-		var upcoming := UIStyle.make_label(next_cash, 18, UIStyle.C_TEXT_PRIMARY)
-		upcoming.name = "NextMonthTerms"
-		upcoming.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		upcoming.clip_text = false
-		column.add_child(upcoming)
+		Readout._line(sheet, Vector2(0, 1))
+		var forecast := Readout.row(sheet, 14)
+		var heading := UIStyle.make_wrap_label(next_cash, 17, Readout.MUTED.to_html())
+		heading.name = "NextMonthTerms"
+		forecast.add_child(heading)
+		for term in upcoming:
+			Readout.field(forecast, term[0], term[1], Readout.sign_color(term[2]), 18, true)
 	if not reserve_result.is_empty():
 		var result := UIStyle.make_wrap_label(reserve_result, 19, UIStyle.C_TEXT_PRIMARY)
 		result.name = "RentReserveResult"
@@ -304,9 +307,11 @@ func _build_record_page(journal: bool) -> PanelContainer:
 		list.add_child(UIStyle.make_label(LocaleManager.ui("보유 종목 없음", "No holdings"), 22, UIStyle.C_TEXT_PRIMARY))
 	else:
 		for line in (memories if journal else holdings):
-			var asset := UIStyle.make_wrap_label(line, 22, UIStyle.C_TEXT_PRIMARY)
+			var asset := UIStyle.make_wrap_label(line if journal else line.asset, 22, UIStyle.C_TEXT_PRIMARY)
 			asset.focus_mode = Control.FOCUS_ALL
 			list.add_child(asset)
+			if not journal:
+				Readout.position_rows(Readout.grid(list), line.values)
 	var back := Button.new()
 	back.name = "AccountBack"
 	back.text = LocaleManager.ui("돌아가기", "Back")

@@ -523,5 +523,243 @@
     "ja": "支援金なしでは     %s     ·     来月から支援はない。",
     "zh-CN": "扣除补助后     %s     ·     下月起不再发放。",
     "zh-TW": "扣除補助後     %s     ·     下月起不再發放。"
+  },
+  "metric_items": {
+    "ko": "작업 %d건",
+    "en": "%d items",
+    "ja": "作業 %d件",
+    "zh-CN": "%d 件任务",
+    "zh-TW": "%d 件任務"
+  },
+  "metric_effort": {
+    "ko": "근무 부담",
+    "en": "Workload",
+    "ja": "勤務負荷",
+    "zh-CN": "工作负担",
+    "zh-TW": "工作負擔"
+  },
+  "metric_paid": {
+    "ko": "지출",
+    "en": "Cost",
+    "ja": "支出",
+    "zh-CN": "支出",
+    "zh-TW": "支出"
+  },
+  "metric_deposit": {
+    "ko": "추가 보증금",
+    "en": "Extra deposit",
+    "ja": "追加保証金",
+    "zh-CN": "追加押金",
+    "zh-TW": "追加押金"
+  },
+  "metric_more_rent": {
+    "ko": "월세 차이",
+    "en": "Rent change",
+    "ja": "家賃の差額",
+    "zh-CN": "月租差额",
+    "zh-TW": "月租差額"
+  },
+  "metric_paid_left": {
+    "ko": "남는 현금",
+    "en": "Cash left",
+    "ja": "残る現金",
+    "zh-CN": "剩余现金",
+    "zh-TW": "剩餘現金"
+  },
+  "metric_short": {
+    "ko": "부족",
+    "en": "Shortfall",
+    "ja": "不足",
+    "zh-CN": "不足",
+    "zh-TW": "不足"
+  },
+  "metric_net": {
+    "ko": "손익",
+    "en": "Net",
+    "ja": "損益",
+    "zh-CN": "盈亏",
+    "zh-TW": "損益"
+  },
+  "metric_round": {
+    "ko": "라운드",
+    "en": "Round",
+    "ja": "ラウンド",
+    "zh-CN": "局次",
+    "zh-TW": "局次"
+  },
+  "metric_shoe": {
+    "ko": "남은 슈",
+    "en": "Shoe left",
+    "ja": "残りシュー",
+    "zh-CN": "剩余牌靴",
+    "zh-TW": "剩餘牌靴"
+  },
+  "metric_fee": {
+    "ko": "커미션",
+    "en": "Commission",
+    "ja": "手数料",
+    "zh-CN": "佣金",
+    "zh-TW": "佣金"
+  },
+  "metric_spin": {
+    "ko": "스핀",
+    "en": "Spins",
+    "ja": "スピン",
+    "zh-CN": "旋转",
+    "zh-TW": "旋轉"
+  },
+  "metric_stake": {
+    "ko": "베팅",
+    "en": "Stake",
+    "ja": "賭け金",
+    "zh-CN": "投注",
+    "zh-TW": "投注"
+  },
+  "metric_result": {
+    "ko": "결과",
+    "en": "Result",
+    "ja": "結果",
+    "zh-CN": "结果",
+    "zh-TW": "結果"
+  },
+  "metric_pick": {
+    "ko": "선택",
+    "en": "Pick",
+    "ja": "選択",
+    "zh-CN": "选择",
+    "zh-TW": "選擇"
+  },
+  "metric_payout": {
+    "ko": "지급액",
+    "en": "Payout",
+    "ja": "払戻金",
+    "zh-CN": "派彩",
+    "zh-TW": "派彩"
+  },
+  "metric_intel": {
+    "ko": "안목(지력)",
+    "en": "Read (INT)",
+    "ja": "眼力（知力）",
+    "zh-CN": "眼力（智力）",
+    "zh-TW": "眼力（智力）"
+  },
+  "metric_buyin": {
+    "ko": "바이인",
+    "en": "Buy-in",
+    "ja": "バイイン",
+    "zh-CN": "买入",
+    "zh-TW": "買入"
+  },
+  "metric_cashout": {
+    "ko": "환전",
+    "en": "Cash-out",
+    "ja": "換金",
+    "zh-CN": "兑出",
+    "zh-TW": "兌出"
+  },
+  "metric_principal": {
+    "ko": "빌린 돈",
+    "en": "Principal",
+    "ja": "借入額",
+    "zh-CN": "借款本金",
+    "zh-TW": "借款本金"
+  },
+  "metric_limit": {
+    "ko": "대출 한도",
+    "en": "Credit limit",
+    "ja": "借入限度額",
+    "zh-CN": "贷款额度",
+    "zh-TW": "貸款額度"
+  },
+  "metric_interest": {
+    "ko": "이번 달 이자",
+    "en": "Interest this month",
+    "ja": "今月の利息",
+    "zh-CN": "本月利息",
+    "zh-TW": "本月利息"
+  },
+  "metric_amount": {
+    "ko": "주문액",
+    "en": "Order amount",
+    "ja": "注文額",
+    "zh-CN": "订单金额",
+    "zh-TW": "訂單金額"
+  },
+  "metric_gross": {
+    "ko": "매도 금액",
+    "en": "Gross sale",
+    "ja": "売却額",
+    "zh-CN": "卖出金额",
+    "zh-TW": "賣出金額"
+  },
+  "metric_included": {
+    "ko": "포함된 수수료",
+    "en": "Fee included",
+    "ja": "手数料込み",
+    "zh-CN": "已含手续费",
+    "zh-TW": "已含手續費"
+  },
+  "metric_deducted": {
+    "ko": "차감 수수료",
+    "en": "Fee deducted",
+    "ja": "差引手数料",
+    "zh-CN": "扣除手续费",
+    "zh-TW": "扣除手續費"
+  },
+  "metric_movement": {
+    "ko": "현금 증감",
+    "en": "Cash change",
+    "ja": "現金増減",
+    "zh-CN": "现金变动",
+    "zh-TW": "現金變動"
+  },
+  "metric_after": {
+    "ko": "거래 후 잔액",
+    "en": "Cash after order",
+    "ja": "取引後残高",
+    "zh-CN": "交易后余额",
+    "zh-TW": "交易後餘額"
+  },
+  "metric_value": {
+    "ko": "평가액",
+    "en": "Market value",
+    "ja": "評価額",
+    "zh-CN": "市值",
+    "zh-TW": "市值"
+  },
+  "metric_cost": {
+    "ko": "보유 원금",
+    "en": "Cost basis",
+    "ja": "取得原価",
+    "zh-CN": "持仓成本",
+    "zh-TW": "持倉成本"
+  },
+  "metric_pay": {
+    "ko": "현재 월급",
+    "en": "Current pay",
+    "ja": "現在の月給",
+    "zh-CN": "当前月薪",
+    "zh-TW": "當前月薪"
+  },
+  "metric_trial": {
+    "ko": "수습 월급",
+    "en": "Probation pay",
+    "ja": "試用期間の月給",
+    "zh-CN": "试用期月薪",
+    "zh-TW": "試用期月薪"
+  },
+  "metric_gain": {
+    "ko": "평가손익",
+    "en": "Open P/L",
+    "ja": "評価損益",
+    "zh-CN": "浮动盈亏",
+    "zh-TW": "未實現損益"
+  },
+  "metric_annual": {
+    "ko": "연",
+    "en": "Annual",
+    "ja": "年率",
+    "zh-CN": "年利率",
+    "zh-TW": "年利率"
   }
 }

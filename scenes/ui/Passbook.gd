@@ -1,4 +1,5 @@
 extends ColorRect
+const Readout := preload("res://scenes/ui/StatusReadout.gd")
 ## Requests are reversible and have no cash effect. StoryMode owns time and focus.
 signal dismissed
 const B := preload("res://systems/LivingBudget.gd")
@@ -6,7 +7,6 @@ const Brand := preload("res://assets/branding/GangnamPalette.gd")
 const PAPER := Brand.PAPER
 const MUTED := Color("#aab4b0")
 const GOLD := Brand.GOLD
-const DEBIT := Color("#eea696")
 var page := VBoxContainer.new()
 var close_button: Button
 var roster := preload("res://scenes/ui/LivingPlan.gd").new()
@@ -22,31 +22,36 @@ func _ready() -> void:
 	center.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	var card := PanelContainer.new()
 	center.add_child(card)
-	card.custom_minimum_size.x = minf(get_viewport_rect().size.x * 0.9, 730.0)
+	card.custom_minimum_size.x = minf(get_viewport_rect().size.x * 0.9, 840.0)
 	var surface := UIStyle.beat_surface(Color(Brand.INK, 0.98), Vector4(29, 16, 29, 16))
 	surface.border_color = Color(GOLD, 0.44)
 	card.add_theme_stylebox_override("panel", surface)
 	card.add_child(page)
-	page.add_theme_constant_override("separation", 5)
+	page.add_theme_constant_override("separation", 4)
 	var view := B.position()
 	var job := "" if GameState.current_job.is_empty() else "  ·  " + GameState.get_job_display_name()
 	_row(B.phrase("bank") + job, B.line("title") % [GameState.year, GameState.month, GameState.week_of_month], GOLD)
 	page.add_child(HSeparator.new())
-	_line(B.phrase("now"), 18, PAPER)
-	_line(B.won(view.available), 36, GOLD)
+	var overview := Readout.row(page, 22)
+	Readout.field(overview, B.phrase("now"), B.won(view.available), GOLD, 29, true)
+	Readout._line(overview, Vector2(1, 0))
+	var condition := Readout.vitals(overview)
+	condition.size_flags_horizontal = SIZE_EXPAND_FILL
+	condition.size_flags_stretch_ratio = 1.25
+	condition.size_flags_vertical = SIZE_SHRINK_CENTER
 	_line(B.phrase("note"), 16, MUTED)
 	page.add_child(HSeparator.new())
-	_row(B.line("owed" if view.debt else "cash"), B.won(view.debt if view.debt else view.cash), DEBIT if view.debt else PAPER)
+	_row(B.line("owed" if view.debt else "cash"), B.won(view.debt if view.debt else view.cash), Readout.LOSS if view.debt else GOLD)
 	if view.grant:
-		_row(B.line("grant"), "+" + B.won(view.grant), PAPER)
+		_row(B.line("grant"), "+" + B.won(view.grant), Readout.GAIN)
 	if view.income:
-		_row(B.line("income"), LocaleManager.format_whole_won(view.income, true), PAPER)
-	_row(B.line("due"), "−" + B.won(view.due), PAPER)
-	_row(B.phrase("food"), "−" + B.won(view.reserve), PAPER)
+		_row(B.line("income"), LocaleManager.format_whole_won(view.income, true), Readout.sign_color(view.income))
+	_row(B.line("due"), "−" + B.won(view.due), Readout.LOSS)
+	_row(B.phrase("food"), "−" + B.won(view.reserve), Readout.LOSS)
 	page.add_child(HSeparator.new())
-	_row(B.phrase("need" if view.shortfall else "free"), B.won(view.shortfall if view.shortfall else view.free), DEBIT if view.shortfall else GOLD, 21)
+	_row(B.phrase("need" if view.shortfall else "free"), B.won(view.shortfall if view.shortfall else view.free), Readout.LOSS if view.shortfall else Readout.GAIN, 21)
 	if view.gap > view.shortfall:
-		_row(B.phrase("gap"), B.won(view.gap), DEBIT)
+		_row(B.phrase("gap"), B.won(view.gap), Readout.LOSS)
 	page.add_child(HSeparator.new())
 	_row(B.phrase("roster"), B.phrase("allowance") % B.won(view.week), GOLD)
 	page.add_child(roster)

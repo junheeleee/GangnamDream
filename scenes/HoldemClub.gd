@@ -1,4 +1,5 @@
 extends Control
+const Readout := preload("res://scenes/ui/StatusReadout.gd")
 ## HoldemClub — 지하 홀덤 클럽 시각 레이어.
 ## TexasHoldem 모델(순수 수학) 위에 UI+게임 흐름 구현.
 ## MainGame이 entered_network 플래그 확인 후 overlay로 붙이고 open()으로 표시.
@@ -1430,13 +1431,10 @@ func _show_result_screen() -> void:
 	_f(played_lbl)
 	slip.add_child(played_lbl)
 
-	var exchange := Label.new()
-	exchange.text = _tr("바이인  %s  ·  환전  %s", "Buy-in  %s  ·  Cash-out  %s") % [_fmt(_buy_in), _fmt(_player_stack)]
-	exchange.add_theme_font_size_override("font_size", 15)
-	exchange.add_theme_color_override("font_color", Color("#3a3a2a"))
-	exchange.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_f(exchange)
-	slip.add_child(exchange)
+	var exchange := Readout.grid(slip)
+	for pair in [[Readout.word("buyin"), _buy_in], [Readout.word("cashout"), _player_stack]]:
+		Readout.entry(exchange, pair[0], _fmt(pair[1]), Readout.Brand.INK, 17)
+	for cell in exchange.get_children(): UIStyle.override_color(cell, "font_color", Readout.Brand.INK)
 
 	var net := _player_stack - _buy_in
 	var net_lbl := Label.new()

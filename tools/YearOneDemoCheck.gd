@@ -252,7 +252,10 @@ func _check_free_visits(main: Node, desk: Node) -> bool:
 	var market := preload("res://systems/InvestmentSystem.gd")
 	var position: Dictionary = GameState.portfolio.get("kospi_etf", {})
 	var quoted := market.position_summary(position, GameState.market_prices.kospi_etf)
-	if quoted.cost != roundi(before - GameState.money) or not board._chart_head.text.contains(market.position_text(quoted)):
+	var position_values := market.position_values(quoted)
+	if quoted.cost != roundi(before - GameState.money) or not board._position.visible or board._position.get_child_count() != 6 \
+			or board._position.get_child(1).text != position_values.cost or board._position.get_child(3).text != position_values.value \
+			or board._position.get_child(5).text != position_values.gain:
 		_fail("brokerage basis differs from actual settled cash")
 		return false
 	var sell := _find_visible_meta_value_button(board, "trading_focus_key", "side:sell")
@@ -684,7 +687,11 @@ func _check_shift_receipt(receipt: Node) -> bool:
 	var snap: Dictionary = GameState.flags["full_story_month_cash_view"]["pending"]
 	var cash := receipt.find_child("ReceiptCashChange", true, false) as Label
 	var causes := receipt.find_child("ReceiptCashSources", true, false) as GridContainer
-	if not cash or not causes or not cash.text.contains(LocaleManager.format_whole_won(absi(roundi(snap.closing_money)))):
+	var balance := receipt.find_child("ReceiptClosingCash", true, false) as Label
+	var arrears := receipt.find_child("ReceiptArrears", true, false) as Label
+	if not cash or not causes or not balance or not balance.is_visible_in_tree() or balance.text != LocaleManager.format_whole_won(maxi(0, roundi(snap.closing_money))):
+		return false
+	if (arrears != null) != (snap.closing_money < 0) or (arrears and (not arrears.is_visible_in_tree() or arrears.text != LocaleManager.format_whole_won(-roundi(snap.closing_money)))):
 		return false
 	var main := get_tree().current_scene
 	var details := _rendered_cash_rows(main)
@@ -715,7 +722,7 @@ func _check_receipt_details(main: Node, receipt: Node) -> bool:
 		return false
 	var cash := receipt.find_child("ReceiptCashChange", true, false) as Label
 	var causes := receipt.find_child("ReceiptCashSources", true, false) as GridContainer
-	if not cash or not cash.text.contains(main._full_story_cash_signed(snap.cash_change)) or not causes:
+	if not cash or not cash.is_visible_in_tree() or cash.text != main._full_story_cash_signed(snap.cash_change) or not causes:
 		return false
 	var details := _rendered_cash_rows(main)
 	if causes.get_child_count() != 2:

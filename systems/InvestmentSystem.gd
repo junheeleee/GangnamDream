@@ -187,14 +187,15 @@ static func position_summary(holding: Dictionary, price: float) -> Dictionary:
 		"estimated": holding.get("cost_estimated", not holding.has("cost_won"))}
 
 
-static func position_text(row: Dictionary) -> String:
+static func position_values(row: Dictionary) -> Dictionary:
 	var words := preload("res://locale/brokerage.json").data
 	var lang: String = LocaleManager.language
 	var estimate: String = (" · " + str(words.approx[lang])) if row.get("estimated", false) else ""
 	var rate := "%+.1f%%" % (100.0 * float(row.gain) / float(row.cost)) if int(row.cost) > 0 else "—"
-	return str(words.basis_value[lang]).format({"cost": LocaleManager.format_whole_won(int(row.cost)) + estimate,
-		"value": LocaleManager.format_whole_won(int(row.value))}) + "\n" + str(words.open_gain[lang]).format({
-		"gain": LocaleManager.format_whole_won(int(row.gain), true), "rate": rate}) + estimate
+	return {"cost": LocaleManager.format_whole_won(int(row.cost)) + estimate,
+		"value": LocaleManager.format_whole_won(int(row.value)),
+		"gain": LocaleManager.format_whole_won(int(row.gain), true) + " (" + rate + ")" + estimate,
+		"sign": signi(int(row.gain))}
 
 
 func _add_position(asset_id: String, units: float, price: float, paid: float) -> void:

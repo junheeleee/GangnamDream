@@ -2244,7 +2244,7 @@ def validate_ui_parameterized_contract(
         balance = 'LocaleManager.format_whole_won(roundi(snap.closing_money))'
         normalized = _normalize_gd_expression(receipt_source)
         amounts = [balance, assignment, "LocaleManager.format_whole_won(roundi(GameState.money))"]
-        if 'line("spend_arrears")' in receipt_source:
+        if "receipt.arrears" in receipt_source:
             amounts.extend(["LocaleManager.format_whole_won(0)", "LocaleManager.format_whole_won(-roundi(snap.closing_money))"])
         if money_migrated_counts.get(receipt_owner, 0) != len(amounts) or any(
             normalized.count(_normalize_gd_expression(value)) != 1 for value in amounts
@@ -2262,7 +2262,7 @@ def validate_ui_parameterized_contract(
         ("systems/CareerYears.gd", "resolve", ("task.pay",)),
         ("systems/CareerTiming.gd", "terms", ("option[3]",)),
         ("systems/CareerTiming.gd", "incident_scene", ("rule[4]",)),
-        ("systems/InvestmentSystem.gd", "position_text", ("int(row.cost)", "int(row.value)", "int(row.gain),true")),
+        ("systems/InvestmentSystem.gd", "position_values", ("int(row.cost)", "int(row.value)", "int(row.gain),true")),
         ("scenes/ui/MonthlyCloseChart.gd", "_price", ("roundi(value)",)),
         ("systems/TradingSession.gd", "regular_opening", ("roundi(largest)-cost,true",)),
         ("systems/TradingSession.gd", "sale_heading", ("roundi(proceeds)",)),
@@ -2278,9 +2278,9 @@ def validate_ui_parameterized_contract(
             errors.append(f"source: settled money formatter arguments differ: {owner!r}")
     # The same position presenter now owns exact cost, value and P&L in all three views.
     for path, function, call in (
-        ("scenes/MainGame.gd", "_month_holdings_rows", 'preload("res://systems/InvestmentSystem.gd").position_text(holding)'),
-        ("scenes/TradingFloor.gd", "_refresh", "MARKET.position_text(MARKET.position_summary(owned,price))"),
-        ("scenes/TradingFloor.gd", "_refresh_ticket", "MARKET.position_text(MARKET.position_summary(GameState.portfolio[_selected],price))"),
+        ("scenes/MainGame.gd", "_month_holdings_rows", 'preload("res://systems/InvestmentSystem.gd").position_values(holding)'),
+        ("scenes/TradingFloor.gd", "_refresh", "MARKET.position_values(MARKET.position_summary(owned,price))"),
+        ("scenes/TradingFloor.gd", "_refresh_ticket", "MARKET.position_values(MARKET.position_summary(GameState.portfolio[_selected],price))"),
     ):
         body = _gd_function_source((ROOT / path).read_text(encoding="utf-8"), function)
         if _normalize_gd_expression(body).count(_normalize_gd_expression(call)) != 1:

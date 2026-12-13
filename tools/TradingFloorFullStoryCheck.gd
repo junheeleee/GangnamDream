@@ -573,11 +573,11 @@ func _check_full_run_session() -> void:
 	var loans := GameState.loans.duplicate(true)
 	GameState.loans["mortgage"] = 12_000_000.0
 	board.call("_refresh")
-	var hud: RichTextLabel = board.get("_hud")
-	var balance_text := hud.get_parsed_text()
+	var hud: GridContainer = board.get("_hud")
 	var net_amount := LocaleManager.format_whole_won(roundi(GameState.money + value - GameState.get_loan_total()))
 	var cash_amount := LocaleManager.format_whole_won(roundi(GameState.money))
-	_expect(balance_text.contains(net_amount) and balance_text.contains(cash_amount),
+	_expect(hud.get_child_count() == 6 and hud.get_child(1).text == net_amount and hud.get_child(3).text == cash_amount
+		and hud.get_child(5).text == LocaleManager.format_whole_won(roundi(GameState.get_loan_total())),
 		"the board lost the loan, holding, or exact spendable cash")
 	GameState.loans = loans
 	board.call("_do_sell", 0.5)

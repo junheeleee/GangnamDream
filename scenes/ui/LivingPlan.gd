@@ -1,4 +1,5 @@
 extends VBoxContainer
+const Readout := preload("res://scenes/ui/StatusReadout.gd")
 ## Optional shift reservations embedded in the passbook. No AP or payment.
 const B := preload("res://systems/LivingBudget.gd")
 const Brand := preload("res://assets/branding/GangnamPalette.gd")
@@ -9,7 +10,7 @@ var plans: Array[Button] = []
 var trades: Array[Button] = []
 var jobs := B.jobs()
 var trade := 0
-var terms: Label
+var terms := VBoxContainer.new()
 
 
 func _ready() -> void:
@@ -24,9 +25,8 @@ func _ready() -> void:
 		tab.mouse_entered.connect(tab.grab_focus)
 		picker.add_child(tab)
 		trades.append(tab)
-	terms = UIStyle.make_label("", 16, GOLD.to_html())
-	terms.clip_text = false
-	terms.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	UIStyle.override_constant(terms, "separation", 3)
+	terms.mouse_filter = MOUSE_FILTER_IGNORE
 	add_child(terms)
 	var row := HBoxContainer.new()
 	row.add_theme_constant_override("separation", 8)
@@ -70,7 +70,9 @@ func _select_job(index: int) -> void:
 	var kind: String = jobs[index]
 	var title := B.line("duty%d" % B.rank_for(B.passes())) if kind == "duty" else B.phrase(kind)
 	var qty := B.load_size(kind, B.passes())
-	terms.text = "  ·  ".join([title, B.quote_pay(kind, B.passes()), B.phrase("strain") % [qty, GameState.health], B.strain_note(kind, qty)])
+	Readout.clear(terms)
+	Readout.field(terms, title, B.quote_pay(kind, B.passes()), Readout.GAIN, 19)
+	Readout.workload(terms, kind, qty)
 
 
 func _request(delta: int) -> void:

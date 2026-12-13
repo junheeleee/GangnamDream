@@ -189,16 +189,14 @@ static func position(cost := 0) -> Dictionary:
 	return view
 
 
-static func choice_note(choice: Dictionary) -> String:
+static func choice_note(choice: Dictionary) -> Dictionary:
 	if choice.has("market_buy") or choice.has("housing_upgrade") or choice.has("opportunity"):
-		return ""
+		return {}
 	var cost: int = -roundi(GameState.settle_cash(float(choice.get("effects", {}).get("money", 0))))
-	if cost <= 0:
-		return ""
+	if cost <= 0: return {}
 	var view := position(cost)
 	var missing := maxi(view.shortfall, view.gap)
-	return "−%s   ·   %s %s" % [won(cost), phrase("short" if missing else "after"),
-		won(missing if missing else view.free)]
+	return {"cost": cost, "caption": phrase("short" if missing else "after"), "left": -missing if missing else view.free}
 
 
 static func extra_due(week: int) -> bool:

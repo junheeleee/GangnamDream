@@ -1,4 +1,5 @@
 extends Control
+const Readout := preload("res://scenes/ui/StatusReadout.gd")
 ## StoryMode — 전체화면 비주얼노벨 화면
 ##
 ## 스토리/아크 이벤트를 소설처럼 보여준다. 타이핑 효과, 배경, 인물 초상화,
@@ -10466,6 +10467,44 @@ func _blocked_choice_text(choice: Dictionary) -> String:
 	var line := preload("res://systems/StoryChoiceConditions.gd").blocked_line(choice)
 	return "%s  ·  %s" % [_fmt(str(choice.get("text", ""))), line]
 
+func _add_choice_budget(group: Container, button: Button, choice: Dictionary, index: int) -> void:
+	const Career := preload("res://systems/CareerLife.gd")
+	var quote: Dictionary = Career.wedding_terms(_current, index) if _current.get("id") == Career.WEDDING else LIVING.choice_note(choice)
+	var extra := ""
+	if _current.get("id") == YEAR_ONE_CONTINUITY.DAEUN_REGULAR and index in [0, 2] and LIVING.evening(GameState.turn).is_empty():
+		extra = LIVING.phrase("dinner_time") % LIVING.won(LIVING.SHORT_PAY)
+	if _current.get("id") == YEAR_ONE_CONTINUITY.ROOM_VIEWING and choice.get("housing_upgrade", false):
+		var home: Dictionary = GameState.get_housing_info()
+		var next: Dictionary = GameState.HOUSING_DATA.get(home.get("next", ""), {})
+		if not next.is_empty():
+			var deposit := int(next.deposit) - int(home.deposit)
+			var rent := int(next.expense) - int(home.expense)
+			quote = {"room": true, "cost": deposit, "left": rent}
+	if quote.is_empty() and extra.is_empty(): return
+	var band := HFlowContainer.new()
+	band.alignment = FlowContainer.ALIGNMENT_END
+	band.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	UIStyle.override_constant(band, "h_separation", 24)
+	group.add_child(band)
+	if not quote.is_empty():
+		if quote.get("room", false):
+			for key in ["cost", "left"]:
+				var delta: int = quote[key]
+				Readout.inline_value(band, Readout.word("deposit" if key == "cost" else "more_rent"), ("+" if delta > 0 else "") + LIVING.won(delta), Readout.sign_color(-delta))
+		else:
+			Readout.inline_value(band, Readout.word("paid"), "−" + LIVING.won(quote.cost), Readout.LOSS)
+			var caption := str(quote.get("caption", Readout.word("short" if quote.left < 0 else "paid_left")))
+			Readout.inline_value(band, caption, LIVING.won(absi(quote.left)), Readout.LOSS if quote.left < 0 else UIStyle.Brand.GOLD)
+	if not extra.is_empty():
+		var time := UIStyle.make_wrap_label(extra, 16, Readout.MUTED.to_html())
+		time.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		time.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		group.add_child(time)
+	var words := PackedStringArray()
+	for label in group.find_children("*", "Label", true, false): words.append(label.text)
+	button.accessibility_description = " ".join(words)
+
+
 func _show_choices():
 	if _open_interaction_before_choices():
 		return
@@ -10528,32 +10567,15 @@ func _show_choices():
 		if not _read_only_replay:
 			base_text = YEAR_FOUR.choice_text(_current, i, YEAR_TWO.choice_text(str(_current.get("id")), i, base_text))
 			base_text = LATER_OUTINGS.choice(str(_current.get("id")), i, YEAR_FIVE.quoted_choice(_current, i, base_text))
-			base_text = preload("res://systems/CareerLife.gd").wedding_label(_current, i, base_text)
-		if not _read_only_replay and _current.get("id") == YEAR_ONE_CONTINUITY.ROOM_VIEWING and ch.get("housing_upgrade", false):
-			var home: Dictionary = GameState.get_housing_info()
-			var next: Dictionary = GameState.HOUSING_DATA.get(home.get("next", ""), {})
-			if not next.is_empty():
-				base_text += "\n" + YEAR_ONE_CONTINUITY.line("room_quote") % [
-					LocaleManager.format_whole_won(int(next.deposit) - int(home.deposit)),
-					LocaleManager.format_whole_won(int(next.expense) - int(home.expense))]
+			if not FULL_STORY_FLOW.is_full_run():
+				base_text = preload("res://systems/CareerLife.gd").wedding_label(_current, i, base_text)
 		var perceived_text: String = _moral_perception_text(ch.get("text_if_moral", {}), base_text)
 		var hold_seconds := 0.0 if _read_only_replay \
 			else _hold_choice_seconds(str(_current.get("id", "")), i)
 		var btn = _make_choice_button(_fmt(perceived_text), i, display_n, hold_seconds)
 		group.add_child(btn)
 		if not _read_only_replay and FULL_STORY_FLOW.is_full_run():
-			var note: String = "" if _current.get("id") == preload("res://systems/CareerLife.gd").WEDDING else LIVING.choice_note(ch)
-			if _current.get("id") == YEAR_ONE_CONTINUITY.DAEUN_REGULAR and i in [0, 2] and LIVING.evening(GameState.turn).is_empty():
-				if not note.is_empty():
-					note += "   ·   "
-				note += LIVING.phrase("dinner_time") % LIVING.won(LIVING.SHORT_PAY)
-			if not note.is_empty():
-				var price := UIStyle.make_label(note, 16, "#e4c794")
-				price.clip_text = false
-				price.mouse_filter = Control.MOUSE_FILTER_IGNORE
-				price.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-				price.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-				group.add_child(price)
+			_add_choice_budget(group, btn, ch, i)
 		if first_choice == null:
 			first_choice = btn
 	if not _read_only_replay:

@@ -1,4 +1,5 @@
 extends Control
+const Readout := preload("res://scenes/ui/StatusReadout.gd")
 ## TradingFloor — 강남드림 속 '또 하나의 게임': 시각적 자산 운용 미니게임.
 ## 매월 [투자]를 열면 전체화면 트레이딩 보드가 뜬다. 차트를 보고 사고팔며
 ## 30억을 직접 굴려 만든다. 백엔드(InvestmentSystem/시장)는 기존 것을 재사용.
@@ -30,6 +31,11 @@ var _focus_key: String = ""
 var _review: ColorRect
 var _review_title: Label
 var _review_amounts: Label
+var _trade_rows: GridContainer
+var _balance_rows: GridContainer
+var _position: GridContainer
+var _order_position: GridContainer
+var _bank_grid: GridContainer
 var _confirm: Button
 var _cancel: Button
 var _pending_order: Dictionary = {}
@@ -48,7 +54,8 @@ const FEATURED := ["samsung", "kospi_etf", "sp500", "nvidia", "ai_chip",
 const MonthlyChart := preload("res://scenes/ui/MonthlyCloseChart.gd")
 const APP_COPY := preload("res://locale/brokerage.json")
 
-var _hud: RichTextLabel
+var _hud: GridContainer
+var _wallet_note: Label
 var _list_head: Label
 var _chart: MonthlyChart
 var _chart_head: RichTextLabel
@@ -230,6 +237,7 @@ func _build_ui() -> void:
 	_chart_head.scroll_active = false
 	_font_for(_chart_head)
 	chart_box.add_child(_chart_head)
+	_position = Readout.grid(chart_box, 2)
 	_chart = MonthlyChart.new()
 	_chart.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	chart_box.add_child(_chart)
@@ -252,6 +260,7 @@ func _build_ui() -> void:
 		_side_tabs.add_child(button)
 	_basis = _label("", 16)
 	order.add_child(_basis)
+	_order_position = Readout.grid(order, 2)
 	_buy_row = HBoxContainer.new()
 	order.add_child(_buy_row)
 	_sell_row = HBoxContainer.new()
@@ -308,18 +317,14 @@ func _build_account() -> void:
 	_account.add_child(center)
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	var box := _panel(center)
-	box.custom_minimum_size.x = 420
+	box.custom_minimum_size.x = 550
 	_account_title = _label("", 23, true)
 	box.add_child(_account_title)
-	_hud = RichTextLabel.new()
-	_hud.bbcode_enabled = true
-	_hud.fit_content = true
-	_hud.scroll_active = false
-	_font_for(_hud)
-	box.add_child(_hud)
+	_hud = Readout.grid(box)
+	_wallet_note = _label("", 16)
+	box.add_child(_wallet_note)
 	box.add_child(HSeparator.new())
-	_bank_terms = _label("", 16)
-	box.add_child(_bank_terms)
+	_bank_grid = Readout.grid(box)
 	_bank_row = HBoxContainer.new()
 	box.add_child(_bank_row)
 	_bank_borrow = _bank_step_button(true)
@@ -370,7 +375,11 @@ func _build_order_review() -> void:
 	column.add_child(_review_title)
 	column.add_child(HSeparator.new())
 	_review_amounts = UIStyle.make_label("", 18, UIStyle.C_TEXT_PRIMARY)
+	_trade_rows = Readout.grid(column)
+	_trade_rows.hide()
 	column.add_child(_review_amounts)
+	_balance_rows = Readout.grid(column)
+	_balance_rows.hide()
 	var actions := HBoxContainer.new()
 	UIStyle.apply_notice_spacing(actions, 10)
 	column.add_child(actions)
@@ -434,17 +443,29 @@ func _open_order(side: String, ratio: float) -> void:
 	_review_amounts.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_review_amounts.custom_minimum_size.x = minf(470.0, size.x - 96.0)
 	_review_title.text = _bank_copy("trading.order.sell" if selling else "trading.order.buy", "", values)
-	_review_amounts.text = _bank_copy("trading.order.sale" if selling else "trading.order.purchase", "", values)
+	for sheet in [_trade_rows, _balance_rows]:
+		Readout.clear(sheet)
+		sheet.show()
+	Readout.entry(_trade_rows, Readout.word("gross" if selling else "amount"), values.amount, Readout.Brand.PAPER)
+	Readout.entry(_trade_rows, Readout.word("deducted" if selling else "included"), values.fee, Readout.LOSS)
+	Readout.entry(_balance_rows, Readout.word("movement"), values.cash, Readout.sign_color(order.cash_change))
+	Readout.entry(_balance_rows, Readout.word("after"), values.next, Readout.cash_color(GameState.money + order.cash_change), 22)
+	_review_amounts.text = ""
+	_review_amounts.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	_review_amounts.add_theme_color_override("font_color", UIStyle.C_TEXT_PRIMARY)
 	if selling and order.sale.get("success", false):
 		var cost_key := "trading.order.estimated_cost" if order.sale.cost_estimated else "trading.order.cost"
-		_review_amounts.text += "\n" + _bank_copy(cost_key, "", {"amount": _quote_price(order.sale.cost_won)})
-		_review_amounts.text += "\n" + FULL_STORY_FLOW.TRADING_SESSION.sale_line(order.sale)
+		Readout.entry(_trade_rows, _bank_copy(cost_key, "", {"amount": ""}).strip_edges(), _quote_price(order.sale.cost_won), Readout.Brand.PAPER)
+		_review_amounts.text = FULL_STORY_FLOW.TRADING_SESSION.sale_line(order.sale)
+		_review_amounts.add_theme_color_override("font_color", Readout.sign_color(order.sale.profit))
+		_review_amounts.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	if order.loan > 0 or order.repaid > 0:
 		_review_amounts.text += "\n" + _bank_copy("trading.order.loan" if order.loan > 0 else "trading.order.repay", "",
 			{"amount": _quote_price(maxi(order.loan, order.repaid))})
-	_review_amounts.text += "\n" + _bank_copy("trading.order.balance", "", values)
 	if side == "mortgage":
 		_review_amounts.text += "\n" + _word("monthly_interest") + " %.2f%% · " % (100 * GameState.get_loan_rate("mortgage")) + _word("repayment")
+	_review_amounts.text = _review_amounts.text.strip_edges()
+	_review_amounts.visible = not _review_amounts.text.is_empty()
 	_confirm.text = _bank_copy("trading.order.confirm_sell" if selling else "trading.order.confirm_buy", "", {})
 	_cancel.text = _tr("취소", "Cancel")
 	_review.show()
@@ -453,6 +474,11 @@ func _open_order(side: String, ratio: float) -> void:
 
 func _dismiss_order() -> void:
 	_reading_previous = false
+	_trade_rows.hide()
+	_balance_rows.hide()
+	_review_amounts.show()
+	_review_amounts.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	_review_amounts.add_theme_color_override("font_color", UIStyle.C_TEXT_PRIMARY)
 	_review_amounts.clip_text = true
 	_review_amounts.custom_minimum_size.x = 0
 	_review_amounts.autowrap_mode = TextServer.AUTOWRAP_OFF
@@ -671,11 +697,11 @@ func _refresh_bank_row() -> void:
 	var owed := LocaleManager.format_whole_won(roundi(principal))
 	var limit := LocaleManager.format_whole_won(roundi(GameState.get_loan_limit("bank")))
 	var interest := LocaleManager.format_whole_won(roundi(GameState.settle_cash(principal * rate)))
-	var terms := _tr("%s — 월 이자 %.2f%% (연 %.1f%%)", "%s — Monthly %.2f%% (Annual %.1f%%)") % [product_name, rate * 100.0, rate * 1200.0]
-	terms += _tr("  잔액 %s / 한도 %s", "  Balance %s / Limit %s") % [owed, limit]
-	terms += _tr("  (월 이자 %s)", "  (Monthly interest %s)") % interest
-	_bank_terms.text = _bank_copy("trading.bank.terms", terms, {
-		"name": product_name, "principal": owed, "limit": limit, "annual_rate": "%.1f%%" % (rate * 1200.0), "interest": interest})
+	Readout.clear(_bank_grid)
+	Readout.entry(_bank_grid, product_name, "%s %.1f%%" % [Readout.word("annual"), rate * 1200.0], Readout.Brand.PAPER)
+	Readout.entry(_bank_grid, Readout.word("principal"), owed, Readout.Brand.PAPER)
+	Readout.entry(_bank_grid, Readout.word("limit"), limit, Readout.Brand.PAPER)
+	_bank_terms = Readout.entry(_bank_grid, Readout.word("interest"), interest, Readout.sign_color(-principal * rate))
 	_bank_borrow.text = _bank_copy("trading.bank.borrow", "+" + amount, {"amount": amount})
 	_bank_repay.text = _bank_copy("trading.bank.repay", "−" + amount, {"amount": amount})
 	_bank_borrow.disabled = not _can_transact_bank_step(true)
@@ -797,7 +823,10 @@ func _refresh() -> void:
 	_account_title.text = _word("account")
 	_close_button.text = _tr("닫기", "Close")
 	_account_close.text = _close_button.text
-	_hud.text = "%s   [b]%s[/b]\n%s   %s\n%s   %s" % [_word("net"), _quote_price(GameState.get_total_asset_value()), _word("cash"), _quote_price(cash), _word("debt"), _quote_price(GameState.get_loan_total())]
+	Readout.clear(_hud)
+	Readout.entry(_hud, _word("net"), _quote_price(GameState.get_total_asset_value()), Readout.Brand.PAPER, 22)
+	Readout.entry(_hud, _word("cash"), _quote_price(cash), Readout.cash_color(cash), 22)
+	Readout.entry(_hud, _word("debt"), _quote_price(GameState.get_loan_total()), Readout.sign_color(-GameState.get_loan_total()), 22)
 	_list_head.text = "%s    %d" % [_word("watch"), _asset_ids().size()]
 	_asset_title.text = _name_of(_selected)
 	var asset_tags: Array = DataRegistry.get_asset(_selected).get("tags", [])
@@ -806,14 +835,16 @@ func _refresh() -> void:
 	var hist: Array = GameState.price_history.get(_selected, [])
 	var change := _quote_change(_selected) + "  " + _word("month_change") if hist.size() >= 2 else _word("no_history")
 	_chart_head.text = "[font_size=29][b]%s[/b][/font_size]   %s" % [_quote_price(price), change]
-	if qty > 0:
-		_chart_head.text += "\n" + MARKET.position_text(MARKET.position_summary(owned, price))
+	_position.visible = qty > 0
+	if _position.visible:
+		Readout.position_rows(_position, MARKET.position_values(MARKET.position_summary(owned, price)))
 	_chart.refresh(_selected)
 	_build_trade_controls(cash, qty, price, GameState.action_points)
 	_refresh_bank_row()
-	_bank_terms.visible = _bank_row.visible
-	if GameState.turn >= 37 and GameState.turn <= 40:
-		_hud.text += "\n" + october_wallet()
+	_bank_grid.visible = _bank_row.visible
+	_wallet_note.visible = GameState.turn >= 37 and GameState.turn <= 40
+	if _wallet_note.visible:
+		_wallet_note.text = october_wallet()
 	_refresh_headlines()
 	var scroll := _list_box.get_parent() as ScrollContainer
 	var scroll_position := scroll.scroll_vertical
@@ -854,8 +885,10 @@ func _refresh_ticket() -> void:
 	for i in ratio_row.get_child_count():
 		_mark(ratio_row.get_child(i), i == _ratio_index)
 	_basis.text = "%s   %s" % [_word("cash_share") if buying else _word("holding_share"), _quote_price(cash) if buying else String.num(qty, 6)]
-	if qty > 0.0 and _tabs.visible:
-		_basis.text += "\n" + MARKET.position_text(MARKET.position_summary(GameState.portfolio[_selected], price))
+	_basis.add_theme_color_override("font_color", Readout.cash_color(cash) if buying else Readout.Brand.PAPER)
+	_order_position.visible = qty > 0.0 and _tabs.visible
+	if _order_position.visible:
+		Readout.position_rows(_order_position, MARKET.position_values(MARKET.position_summary(GameState.portfolio[_selected], price)))
 	var after := cash + float(order.cash_change)
 	var rent := float(GameState.get_housing_expense())
 	var amounts := [order.gross, order.fee, after, rent, after - rent]

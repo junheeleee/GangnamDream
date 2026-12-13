@@ -277,13 +277,14 @@ func _check_surfaces(fixture: Dictionary, layout: Dictionary, gambling_before: i
 	var is_natural: bool = (layout["result"] == "player" and layout["naturals"][0]) or (layout["result"] == "banker" and layout["naturals"][1])
 	var natural_text: String = _text(" 내추럴", " natural") if is_natural else ""
 	var round_log: String = _text("바카라 %s%s %s", "Baccarat %s%s %s") % [layout["result"], natural_text, _signed_money(round_net)]
-	var commission_suffix := ""
 	var fee_label := ""
 	if _commission > 0:
-		commission_suffix = _text("   커미션 [color=%s]%s[/color]", "   Commission [color=%s]%s[/color]") % ["#e8a05d", _money(_commission)]
+
 		fee_label = _text("누적 커미션: %s (나갈 때 정산)", "Accumulated commission: %s (paid on exit)") % _money(_commission)
-	var hud: String = _text("[b]현금 %s[/b]   |   %d라운드   W%d B%d T%d   손익 [b]%s[/b]   슈 %d%%%s", "[b]Cash %s[/b]   |   Round %d   W%d B%d T%d   P/L [b]%s[/b]   Shoe %d%%%s") % [
-		_money(_cash), _rounds, _counts[0], _counts[1], _counts[2], _signed_money(_net), layout["shoe_pct"], commission_suffix]
+	var hud := [_text("현금", "Cash"), _money(_cash), _text("손익", "Net"), _signed_money(_net),
+		_text("라운드", "Round"), str(_rounds), "W%d  B%d  T%d" % [_counts[0], _counts[1], _counts[2]],
+		_text("남은 슈", "Shoe left"), "%d%%" % layout.shoe_pct]
+	if _commission > 0: hud.append_array([_text("커미션", "Commission"), _money(_commission)])
 	var banner: String = {"player": "PLAYER WINS", "banker": "BANKER WINS", "tie": "TIE"}[layout["result"]]
 	if round_net != 0:
 		banner += "  " + _signed_money(round_net)
@@ -292,8 +293,12 @@ func _check_surfaces(fixture: Dictionary, layout: Dictionary, gambling_before: i
 		"banker_natural": layout["naturals"][1], "p_pair": layout["pairs"][0], "b_pair": layout["pairs"][1]}
 	var expected: Dictionary = {"hud": hud, "round_log": {"message": round_log, "type": "money"}, "fee_label": fee_label,
 		"banner": banner, "hidden_stat_delta": [2,0] if round_net > 0 else [0,2], "result": expected_result}
-	var hud_label: RichTextLabel = _table.get("_hud_lbl") as RichTextLabel
-	var actual: Dictionary = {"hud": hud_label.text, "round_log": _logs.back() if not _logs.is_empty() else {},
+	var hud_label: HBoxContainer = _table.get("_hud_lbl")
+	var values := []
+	for label in hud_label.find_children("*", "Label", true, false):
+		_expect(label.visible and label.mouse_filter == Control.MOUSE_FILTER_IGNORE, "interactive HUD field")
+		values.append(label.text)
+	var actual: Dictionary = {"hud": values, "round_log": _logs.back() if not _logs.is_empty() else {},
 		"fee_label": _fee_label_text(), "banner": _last_result_banner(),
 		"hidden_stat_delta": [int(GameState.gambling_tendency) - gambling_before, int(GameState.addiction_tendency) - addiction_before],
 		"result": (_table.get("_result") as Dictionary).duplicate(true)}

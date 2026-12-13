@@ -1,4 +1,5 @@
 extends Control
+const Readout := preload("res://scenes/ui/StatusReadout.gd")
 ## BaccaratTable — 정선 카지노 바카라 테이블.
 ## Baccarat 수학 모델 위에 베팅·카드공개·로드맵·페어베팅·커미션 UI 구현.
 ## MainGame이 overlay로 붙이고 open()으로 호출. 닫으면 closed 시그널.
@@ -73,7 +74,7 @@ var _font_bold: Font
 var _content_root: Control
 var _road_ctrl: Control
 var _msg_lbl: Label
-var _hud_lbl: RichTextLabel
+var _hud_lbl: HBoxContainer
 var _flash_layer: ColorRect
 
 # 로드맵 fade 제어
@@ -518,15 +519,12 @@ func _render() -> void:
 
 func _refresh_hud() -> void:
 	var shoe_pct: int = roundi(BAC.shoe_remaining_ratio(_shoe) * 100.0)
-	var comm_str: String = ""
-	if _commission > 0.0:
-		var hud_comm_col: String = "#f0d020" if _commission >= 100_000.0 else "#e8a05d"
-		comm_str = _tr("   커미션 [color=%s]%s[/color]", "   Commission [color=%s]%s[/color]") % [hud_comm_col, GameState.format_money(_commission)]
-	_hud_lbl.text = _tr("[b]현금 %s[/b]   |   %d라운드   W%d B%d T%d   손익 [b]%s[/b]   슈 %d%%%s", "[b]Cash %s[/b]   |   Round %d   W%d B%d T%d   P/L [b]%s[/b]   Shoe %d%%%s") % [
-		GameState.format_money(GameState.money), _rounds,
-		_p_wins, _b_wins, _ties,
-		("+%s" % GameState.format_money(_net)) if _net >= 0 else GameState.format_money(_net),
-		shoe_pct, comm_str]
+	var stats := [[Readout.word("round"), str(_rounds), Readout.Brand.PAPER],
+		["", "W%d  B%d  T%d" % [_p_wins, _b_wins, _ties], Readout.COOL],
+		[Readout.word("shoe"), "%d%%" % shoe_pct, Readout.COOL]]
+	if _commission > 0:
+		stats.append([Readout.word("fee"), GameState.format_money(_commission), Readout.LOSS])
+	Readout.table(_hud_lbl, _net, stats)
 
 func _render_betting() -> void:
 	var vb := _make_vbox(12)
@@ -936,12 +934,7 @@ func _build_skeleton() -> void:
 	hs.bg_color = Color("#0a0e18"); hs.border_color = Color("#1a2438"); hs.border_width_bottom = 1
 	hud_panel.add_theme_stylebox_override("panel", hs)
 	add_child(hud_panel)
-	_hud_lbl = RichTextLabel.new()
-	_hud_lbl.bbcode_enabled = true; _hud_lbl.fit_content = true; _hud_lbl.scroll_active = false
-	_hud_lbl.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_hud_lbl.offset_left = 20; _hud_lbl.offset_top = 10; _hud_lbl.offset_right = -20
-	_f(_hud_lbl); _hud_lbl.add_theme_font_size_override("normal_font_size", 14)
-	hud_panel.add_child(_hud_lbl)
+	_hud_lbl = Readout.strip(hud_panel, true)
 
 	# 로드맵 (우측 패널)
 	_road_ctrl = Control.new()

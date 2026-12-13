@@ -1,4 +1,5 @@
 extends Control
+const Readout := preload("res://scenes/ui/StatusReadout.gd")
 
 # ── Steam 출시 설정 ───────────────────────────────────────────
 # Steamworks에 앱 등록 후 STEAM_APP_ID를 실제 숫자 ID로 교체하면 위시리스트
@@ -726,7 +727,7 @@ func _full_story_continue_week(expected_turn: int) -> void:
 		var day := CAREER_LIFE.scene(expected_turn)
 		if not day.is_empty() and not FULL_STORY_FLOW.snapshot().routine_receipts.has(str(expected_turn)):
 			_planning = true
-			var pick := await _field_reading(day.get("story", day.text), day.choices, day.bg, day)
+			var pick: int = await _field_reading(day.get("story", day.text), day.choices, day.bg, day)
 			var outcome := CAREER_LIFE.commit(expected_turn, day.id, pick)
 			if not outcome.is_empty():
 				await _field_reading(outcome, [], day.bg)
@@ -766,10 +767,11 @@ func _career_openings(week: int) -> void:
 		for job: Dictionary in openings:
 			var wage := int(job.base_salary)
 			var difference := int(DataRegistry.get_job(job.id).base_salary) - wage
-			var page := CAREER_LIFE.line("vacancy") % [job.name, LIVING.won(wage), LIVING.won(roundi(GameState.get_payable_job_salary()))]
-			page += "\n" + CAREER_LIFE.line("review") % LIVING.won(difference)
+			var page: String = job.name + "\n" + CAREER_LIFE.line("review") % LIVING.won(difference)
 			var next := stay if job == openings.back() else CAREER_LIFE.line("next_offer")
-			if await _field_reading(page, [next, CAREER_LIFE.line("change_job")], "office") == 1:
+			var pay := {"facts": [[Readout.word("pay"), LIVING.won(roundi(GameState.get_payable_job_salary())), Readout.COOL],
+				[Readout.word("trial"), LIVING.won(wage), Readout.Brand.GOLD]]}
+			if await _field_reading(page, [next, CAREER_LIFE.line("change_job")], "office", pay) == 1:
 				if GameState.turn != week or current != GameState.current_job: break
 				var hired: Dictionary = job_system.apply_for_job(job.id)
 				var result: String = hired.message
@@ -24696,14 +24698,15 @@ func _month_holdings_snapshot() -> Dictionary:
 	return holdings
 
 
-func _month_holdings_rows(holdings: Dictionary) -> Array[String]:
-	var rows: Array[String] = []
+func _month_holdings_rows(holdings: Dictionary) -> Array[Dictionary]:
+	var rows: Array[Dictionary] = []
 	for asset_id in holdings:
 		var holding: Dictionary = holdings[asset_id]
 		# Old frozen bills retained gross gain but omitted the entry commission.
 		if not holding.has("cost"):
 			holding = {"value": holding.value, "gain": holding.gain, "cost": holding.value - holding.gain, "estimated": true}
-		rows.append(_invest_asset_display_name(asset_id) + "\n" + preload("res://systems/InvestmentSystem.gd").position_text(holding))
+		rows.append({"asset": _invest_asset_display_name(asset_id),
+			"values": preload("res://systems/InvestmentSystem.gd").position_values(holding)})
 	return rows
 
 
@@ -24769,24 +24772,27 @@ func _show_january_receipt(confirm: Button, snap: Dictionary, cash_lines: Dictio
 			largest = magnitude
 			receipt.cash_causes = {title: _full_story_cash_signed(cash_lines[title])}
 	var change_title := _tr("이번 달 현금 변화", "This month's cash change") if snap["complete_month"] else _tr("기록 이후 현금 변화", "Cash change since recorded")
-	receipt.cash_change = "%s  %s   ·   %s  %s" % [_tr("월말 현금", "Month-end cash"),
-		LocaleManager.format_whole_won(roundi(snap.closing_money)), change_title, _full_story_cash_signed(snap.cash_change)]
+	receipt.change_title = change_title
+	receipt.cash_change = _full_story_cash_signed(snap.cash_change)
+	receipt.change_sign = signi(roundi(snap.cash_change))
+	receipt.closing_title = _tr("월말 현금", "Month-end cash")
+	receipt.closing_cash = LocaleManager.format_whole_won(roundi(snap.closing_money))
 	if float(snap.closing_money) < 0:
-		receipt.cash_change = YEAR_ONE_FILM.line("spend_arrears") % [LocaleManager.format_whole_won(0), LocaleManager.format_whole_won(-roundi(snap.closing_money))] + "\n" + change_title + "  " + _full_story_cash_signed(snap.cash_change)
+		receipt.closing_cash = LocaleManager.format_whole_won(0)
+		receipt.arrears = LocaleManager.format_whole_won(-roundi(snap.closing_money))
 	var closing_worth: int = roundi(snap.get("closing_net_worth", GameState.get_total_asset_value()))
 	if float(snap.closing_money) < 0 or closing_worth < 0:
 		var next_income := float(snap.get("next_income", GameState.get_monthly_payable_income()))
 		var next_rent := float(snap.get("next_rent", GameState.get_housing_expense()))
 		var next_interest := float(snap.get("next_interest", GameState.get_monthly_loan_interest()))
-		var upcoming: Array[String] = []
+		receipt.next_cash = _tr("다음 월말 · 현재 계약 기준", "Next month-end · current terms")
 		if next_income > 0:
-			upcoming.append("%s %s" % [_tr("월 수입", "Monthly income"), _full_story_cash_signed(next_income)])
+			receipt.upcoming.append([_tr("월 수입", "Monthly income"), _full_story_cash_signed(next_income), 1])
 		else:
-			upcoming.append(_tr("확정 수입 없음", "No scheduled income"))
-		upcoming.append("%s %s" % [_tr("월세", "Rent"), _full_story_cash_signed(-next_rent)])
+			receipt.upcoming.append([_tr("확정 수입 없음", "No scheduled income"), "—", 0])
+		receipt.upcoming.append([_tr("월세", "Rent"), _full_story_cash_signed(-next_rent), -1])
 		if next_interest > 0:
-			upcoming.append("%s %s" % [_tr("대출 이자", "Loan interest"), _full_story_cash_signed(-next_interest)])
-		receipt.next_cash = _tr("다음 월말 · 현재 계약 기준", "Next month-end · current terms") + "\n" + "   ·   ".join(upcoming)
+			receipt.upcoming.append([_tr("대출 이자", "Loan interest"), _full_story_cash_signed(-next_interest), -1])
 	receipt.holdings = _month_holdings_rows(_month_holdings_snapshot())
 	receipt.net_worth_text = LocaleManager.format_whole_won(closing_worth)
 	modal_layer.add_child(receipt)

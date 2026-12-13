@@ -1,4 +1,5 @@
 extends Control
+const Readout := preload("res://scenes/ui/StatusReadout.gd")
 ## JeongseonCasino — 정선 카지노 허브 씬.
 ## 6개 카지노 게임(바카라·블랙잭·슬롯·룰렛·빅휠·다이사이)을 한 장소에서 진입.
 ## MainGame이 overlay로 붙이고 open()으로 호출. 닫으면 closed 시그널.
@@ -185,6 +186,7 @@ func _close() -> void:
 func _refresh_balance() -> void:
 	if _balance_lbl:
 		_balance_lbl.text = _tr("잔액: %s", "Balance: %s") % GameState.format_money(float(GameState.money))
+		UIStyle.override_color(_balance_lbl, "font_color", Readout.cash_color(GameState.money))
 	if _session_lbl:
 		var delta: int = GameState.money - _entry_balance
 		if delta > 0:

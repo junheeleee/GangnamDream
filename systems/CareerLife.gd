@@ -404,10 +404,15 @@ static func label(key: String, pick: int) -> String:
 	return line(key + ("_a" if pick == 0 else "_b"))
 
 
-static func wedding_label(event: Dictionary, index: int, original: String) -> String:
-	if event.get("id") != WEDDING or index >= event.choices.size():
-		return original
+static func wedding_terms(event: Dictionary, index: int) -> Dictionary:
+	if event.get("id") != WEDDING or index >= event.choices.size(): return {}
 	var cost: int = -int(event.choices[index].get("effects", {}).get("money", 0))
-	if cost <= 0: return original
-	var left := floori(GameState.money) - cost
+	return {"cost": cost, "left": floori(GameState.money) - cost} if cost > 0 else {}
+
+
+static func wedding_label(event: Dictionary, index: int, original: String) -> String:
+	var quote := wedding_terms(event, index)
+	if quote.is_empty(): return original
+	var cost: int = quote.cost
+	var left: int = quote.left
 	return original + "  ·  " + line("left" if left >= 0 else "gap") % [BUDGET.won(cost), BUDGET.won(absi(left))]

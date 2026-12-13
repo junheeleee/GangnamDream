@@ -1,4 +1,5 @@
 extends CanvasLayer
+const Readout := preload("res://scenes/ui/StatusReadout.gd")
 ## A visit borrows the live run's wallet. The game at the table settles each
 ## transaction; the menu only records its cash movement for the monthly bill.
 signal returned
@@ -32,7 +33,7 @@ var entry_week := 0
 var visit_number := 0
 var owns_pause := false
 var save_warning: Label
-var balance: Label
+var balance := VBoxContainer.new()
 
 const FILM := preload("res://systems/YearOneFilm.gd")
 const LATER := preload("res://systems/LaterOutings.gd")
@@ -118,12 +119,14 @@ static func menu_title(outing_key := "", brokerage_only := false, only_local := 
 	return FILM.line("nearby") if not outing_key.is_empty() else LocaleManager.ui("투자 · 도박", "Investing & Gambling")
 
 
-func _cash_balance() -> String:
-	var balance_text := LocaleManager.ui("계좌 잔액 %s", "BALANCE %s") % LocaleManager.format_whole_won(roundi(GameState.money))
+func _cash_balance() -> void:
+	Readout.clear(balance)
+	var amount := LocaleManager.format_whole_won(roundi(GameState.money))
+	Readout.field(balance, Readout.title("bank"), amount, Readout.cash_color(GameState.money), 24)
 	var goal: Dictionary = GameState.flags.get("full_story_month_cash_view", {}).get("rent_reserve", {})
 	if not goal.is_empty():
-		balance_text += "\n" + preload("res://systems/RentReserve.gd").line("active") % LocaleManager.format_whole_won(int(goal.amount))
-	return balance_text
+		var note := preload("res://systems/RentReserve.gd").line("active") % LocaleManager.format_whole_won(int(goal.amount))
+		balance.add_child(UIStyle.make_wrap_label(note, 17, Readout.MUTED.to_html()))
 
 
 func _ready() -> void:
@@ -142,11 +145,11 @@ func _ready() -> void:
 	center.add_child(panel)
 	UIStyle.beat_panel(panel, Color(UIStyle.C_BG_PANEL), Vector4(32, 24, 32, 24))
 	var column := VBoxContainer.new()
-	column.custom_minimum_size.x = 320
+	column.custom_minimum_size.x = 438
 	UIStyle.apply_notice_spacing(column, 12)
 	panel.add_child(column)
 	column.add_child(UIStyle.make_label(menu_title(outing, market_only, local_only) if not outing.is_empty() or market_only else FILM.line("month_visit"), 28, UIStyle.C_TEXT_PRIMARY, true))
-	balance = UIStyle.make_label(_cash_balance(), 20, UIStyle.C_TEXT_PRIMARY)
+	_cash_balance()
 	column.add_child(balance)
 	column.add_child(HSeparator.new())
 	var available := destinations(outing, market_only, local_only, offer_first_broker)
@@ -394,7 +397,7 @@ func _end_visit(key: String, area: Control) -> void:
 	area.tree_exited.connect(_restore_menu_focus.bind(key), CONNECT_ONE_SHOT | CONNECT_DEFERRED)
 	area.hide()
 	area.queue_free()
-	balance.text = _cash_balance()
+	_cash_balance()
 	menu.show()
 	buttons[key].grab_focus()
 	visit_finished.emit()

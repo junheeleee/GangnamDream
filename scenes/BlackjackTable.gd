@@ -1,4 +1,5 @@
 extends Control
+const Readout := preload("res://scenes/ui/StatusReadout.gd")
 ## BlackjackTable — 정선 카지노 블랙잭 테이블.
 ## Blackjack 모델(순수 수학) 위에 히트/스탠드/더블/스플릿 UI.
 ## 기본전략 힌트 표시 → "공부하면 EV 올라간다"를 실감하게.
@@ -68,7 +69,7 @@ var _font: Font
 var _font_bold: Font
 var _content_root: Control
 var _msg_lbl: RichTextLabel
-var _hud_lbl: RichTextLabel
+var _hud_lbl: HBoxContainer
 var _flash_layer: ColorRect
 
 # ── 초기화 ────────────────────────────────────────────────────
@@ -540,9 +541,7 @@ func _refresh_hud() -> void:
 	var wr: String = ""
 	if total_h > 0:
 		wr = _tr("  승률 %d%% (%dW/%dL/%dP)", "  Win Rate %d%% (%dW/%dL/%dP)") % [roundi(float(_wins)/float(total_h)*100), _wins, _losses, _pushes]
-	_hud_lbl.text = _tr("[b]현금 %s[/b]   |   블랙잭%s   손익 [b]%s[/b]", "[b]Cash %s[/b]   |   Blackjack%s   P/L [b]%s[/b]") % [
-		GameState.format_money(GameState.money), wr,
-		("+%s" % GameState.format_money(_net)) if _net >= 0 else GameState.format_money(_net)]
+	Readout.table(_hud_lbl, _net, [["", _tr("블랙잭", "Blackjack") + wr, Readout.COOL]])
 
 func _render_betting() -> void:
 	var vb := _make_vbox(12)
@@ -1010,12 +1009,7 @@ func _build_skeleton() -> void:
 	hs.bg_color = Color("#0a0e18"); hs.border_color = Color("#1a2438"); hs.border_width_bottom = 1
 	hud_p.add_theme_stylebox_override("panel", hs)
 	add_child(hud_p)
-	_hud_lbl = RichTextLabel.new()
-	_hud_lbl.bbcode_enabled = true; _hud_lbl.fit_content = true; _hud_lbl.scroll_active = false
-	_hud_lbl.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_hud_lbl.offset_left = 20; _hud_lbl.offset_top = 10
-	_f(_hud_lbl); _hud_lbl.add_theme_font_size_override("normal_font_size", 14)
-	hud_p.add_child(_hud_lbl)
+	_hud_lbl = Readout.strip(hud_p, true)
 
 	var scroll := ScrollContainer.new()
 	scroll.set_anchors_preset(Control.PRESET_FULL_RECT)
