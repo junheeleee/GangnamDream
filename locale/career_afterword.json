@@ -1048,5 +1048,215 @@
     "ja": "両店の時計の下に相手の終業時刻が貼られた。夜のメールが減った。",
     "zh-CN": "两家店在钟下贴了对方的下班时间，深夜邮件少了。",
     "zh-TW": "兩家店在鐘下貼了對方的下班時間，深夜郵件少了。"
+  },
+  "job_01_trace0": {
+    "ko": "함께 쓴 첫 발주표는 아직 냉장고에 붙어 있다.",
+    "en": "Our first order sheet is still on the fridge.",
+    "ja": "一緒に書いた最初の発注表はまだ冷蔵庫にある。",
+    "zh-CN": "我们一起写的第一张订货单还贴在冰箱上。",
+    "zh-TW": "我們一起寫的第一張訂貨單還貼在冰箱上。"
+  },
+  "job_01_trace1": {
+    "ko": "첫 수량을 혼자 정한 신입은 이제 내 예상보다 늘 하나 더 시킨다.",
+    "en": "The clerk who made that first estimate now orders one more than I would.",
+    "ja": "自分で数を決めた新人は今では私の予想より一つ多く頼む。",
+    "zh-CN": "当初自己定数量的新人，现在总比我预想的多订一份。",
+    "zh-TW": "當初自己定數量的新人，現在總比我預想的多訂一份。"
+  },
+  "job_02_trace0": {
+    "ko": "첫 바퀴를 뒤따라오던 신입이 내 등 사진을 보내 왔다.",
+    "en": "The rider who followed my first lap sent me a photo of my back.",
+    "ja": "最初の一周をついてきた新人が私の背中の写真を送ってきた。",
+    "zh-CN": "第一圈跟着我的新人发来一张我的背影。",
+    "zh-TW": "第一圈跟着我的新人發來一張我的背影。"
+  },
+  "job_02_trace1": {
+    "ko": "내가 헤맨 골목은 신입들 사이에서 내 별명으로 불린다.",
+    "en": "New riders call the alley where I got lost by my nickname.",
+    "ja": "私が迷った路地を新人たちは私のあだ名で呼ぶ。",
+    "zh-CN": "新人用我的外号称呼我迷过路的那条巷子。",
+    "zh-TW": "新人用我的外號稱呼我迷過路的那條巷子。"
+  },
+  "job_03_trace0": {
+    "ko": "마지막 노선을 함께 돈 기사님은 가끔 점심때 맞춰 전화한다.",
+    "en": "The driver whose last run I shared sometimes calls at lunchtime.",
+    "ja": "最後の便に同乗した運転手さんが時々昼時に電話をくれる。",
+    "zh-CN": "我陪跑最后一趟的司机偶尔会在午饭时打来电话。",
+    "zh-TW": "我陪跑最後一趟的司機偶爾會在午飯時打來電話。"
+  },
+  "job_03_trace1": {
+    "ko": "후임은 첫 사고 기록 옆에 반품 없이 지나간 날도 적기 시작했다.",
+    "en": "Beside the first incident my successor began logging days without returns.",
+    "ja": "後任は最初の事故記録の横に返品のない日も書き始めた。",
+    "zh-CN": "接班人开始在第一份事故记录旁记下没有退货的日子。",
+    "zh-TW": "接班人開始在第一份事故記錄旁記下沒有退貨的日子。"
+  },
+  "job_04_trace0": {
+    "ko": "야간 번호로 처음 걸려 온 인사는 시장 문 닫는 소리와 함께였다.",
+    "en": "The first hello on the night line came with the sound of market shutters.",
+    "ja": "夜間番号の最初の挨拶に市場のシャッターの音が重なった。",
+    "zh-CN": "夜间专线的第一声问候伴着市场落闸的声音。",
+    "zh-TW": "夜間專線的第一聲問候伴着市場落閘的聲音。"
+  },
+  "job_04_trace1": {
+    "ko": "함께 시험한 안내 음성 뒤에 시장 상인의 웃음 한 토막이 남았다.",
+    "en": "A snatch of the vendor’s laughter survived at the end of the test recording.",
+    "ja": "一緒に試した案内の最後に店主の笑い声が少し残った。",
+    "zh-CN": "一起测试的提示音末尾留着摊主的一声笑。",
+    "zh-TW": "一起測試的提示音末尾留着攤主的一聲笑。"
+  },
+  "job_05_trace0": {
+    "ko": "빌려 온 빈 교실은 이제 토요일마다 자리가 찬다.",
+    "en": "The empty room I borrowed fills up every Saturday now.",
+    "ja": "借りた空き教室は今では土曜ごとに満席になる。",
+    "zh-CN": "我借来的空教室现在每个周六都坐满了人。",
+    "zh-TW": "我借來的空教室現在每個週六都坐滿了人。"
+  },
+  "job_05_trace1": {
+    "ko": "졸업생의 첫 수업을 들은 내 자리엔 아직 학생용 이름표가 있다.",
+    "en": "There’s still a student name card on the desk where I took my former pupil’s first lesson.",
+    "ja": "卒業生の初授業を聞いた席に私の生徒用名札が残っている。",
+    "zh-CN": "我听毕业生第一堂课的座位上还摆着我的学生名牌。",
+    "zh-TW": "我聽畢業生第一堂課的座位上還擺着我的學生名牌。"
+  },
+  "job_06_trace0": {
+    "ko": "신입은 내가 쓰던 낡은 기기를 버리지 않고 책상 한쪽에 남겨 뒀다.",
+    "en": "My junior kept my old test device on the corner of the desk.",
+    "ja": "新人は私が試した古い端末を机の隅に残した。",
+    "zh-CN": "新人没扔我测试用的旧设备，把它留在桌角。",
+    "zh-TW": "新人沒扔我測試用的舊設備，把它留在桌角。"
+  },
+  "job_06_trace1": {
+    "ko": "첫 제보자는 그날 받은 테스트 초대장을 아직 갖고 있다고 했다.",
+    "en": "The first customer to report the bug still has my invitation to test it.",
+    "ja": "最初の報告者はあの日のテスト招待状を今も持っているそうだ。",
+    "zh-CN": "最早反馈问题的顾客说还留着那天的测试邀请。",
+    "zh-TW": "最早反饋問題的顧客說還留着那天的測試邀請。"
+  },
+  "job_07_trace0": {
+    "ko": "예상과 실적을 나란히 놓았던 표에 후배가 한 분기를 더 채웠다.",
+    "en": "My junior added another quarter to my forecast and results table.",
+    "ja": "予想と実績を並べた表に後輩がもう一四半期書き加えた。",
+    "zh-CN": "后辈在我并列预测与实绩的表上又补了一个季度。",
+    "zh-TW": "後輩在我並列預測與實績的表上又補了一個季度。"
+  },
+  "job_07_trace1": {
+    "ko": "출처를 함께 찾던 후배에게서 오래된 각주 한 장이 왔다.",
+    "en": "The junior who traced the sources with me sent an old footnote.",
+    "ja": "一緒に出典をたどった後輩から古い脚注が届いた。",
+    "zh-CN": "和我一起追查来源的后辈寄来一页旧脚注。",
+    "zh-TW": "和我一起追查來源的後輩寄來一頁舊腳註。"
+  },
+  "job_08_trace0": {
+    "ko": "같이 밤을 새던 생산팀은 회의 시간을 오후로 당겼다.",
+    "en": "The production crew from that long night moved the meeting to the afternoon.",
+    "ja": "一緒に夜を明かした生産班が会議を午後に早めた。",
+    "zh-CN": "一起熬夜的生产组把会议提前到下午。",
+    "zh-TW": "一起熬夜的生產組把會議提前到下午。"
+  },
+  "job_08_trace1": {
+    "ko": "날짜를 비워 보낸 발주서가 협력사 서랍에서 견본이 됐다.",
+    "en": "The supplier keeps my undated order as a sample.",
+    "ja": "日付を空けて送った発注書が取引先の見本になった。",
+    "zh-CN": "我寄出的空日期订单成了供应商抽屉里的样本。",
+    "zh-TW": "我寄出的空日期訂單成了供應商抽屜裏的樣本。"
+  },
+  "job_09_trace0": {
+    "ko": "다시 오지 않아도 된 사람을 세던 칸이 새 평가표에도 남았다.",
+    "en": "The new review form still counts people spared a second visit.",
+    "ja": "再訪せずに済んだ人を数える欄が新しい評価表にも残った。",
+    "zh-CN": "新考评表保留了统计不用再跑一趟的人数那一栏。",
+    "zh-TW": "新考評表保留了統計不用再跑一趟的人數那一欄。"
+  },
+  "job_09_trace1": {
+    "ko": "대기실에서 모은 의견 중 가장 짧은 것은 ‘의자 하나 더’였다. 창구 옆에 놨다.",
+    "en": "The shortest note from the waiting room said “One more chair.” We put it by the desk.",
+    "ja": "待合室の一番短い意見は「椅子もう一つ」。窓口の横に置いた。",
+    "zh-CN": "等候区最短的意见是“再添一把椅子”。就放在窗口旁。",
+    "zh-TW": "等候區最短的意見是“再添一把椅子”。就放在窗口旁。"
+  },
+  "job_10_trace0": {
+    "ko": "찾아낸 옛 계약 사진엔 촬영 날짜가 크게 인쇄됐다.",
+    "en": "The old contract photo I found now has its date printed large.",
+    "ja": "探し出した古い契約写真に撮影日が大きく印刷された。",
+    "zh-CN": "翻出的旧合同照片上特意印大了拍摄日期。",
+    "zh-TW": "翻出的舊合同照片上特意印大了拍攝日期。"
+  },
+  "job_10_trace1": {
+    "ko": "벽을 같이 잰 손님이 줄자를 돌려주러 사무실에 들렀다.",
+    "en": "The client who measured the wall with me came by to return the tape.",
+    "ja": "壁を一緒に測った客が巻き尺を返しに寄った。",
+    "zh-CN": "一起量墙的顾客来办公室归还卷尺。",
+    "zh-TW": "一起量牆的顧客來辦公室歸還捲尺。"
+  },
+  "job_11_trace0": {
+    "ko": "가게에서 출력한 첫 장엔 프린터가 씹은 자국까지 남아 있다.",
+    "en": "The first printout from the shop still bears the printer’s teeth marks.",
+    "ja": "店で印刷した最初の紙にプリンターが噛んだ跡まで残る。",
+    "zh-CN": "店里打印的第一页还留着卡纸的痕迹。",
+    "zh-TW": "店裏打印的第一頁還留着卡紙的痕跡。"
+  },
+  "job_11_trace1": {
+    "ko": "점주가 끝까지 남기자던 칸은 단골들의 생일이었다.",
+    "en": "The field the owner insisted on keeping was the regulars’ birthdays.",
+    "ja": "店主が最後まで残したがったのは常連の誕生日の欄だった。",
+    "zh-CN": "店主坚持保留的是老顾客生日那一栏。",
+    "zh-TW": "店主堅持保留的是老顧客生日那一欄。"
+  },
+  "job_12_trace0": {
+    "ko": "밤새 지켜본 화면 한쪽에 이제 교대 시각도 뜬다.",
+    "en": "The screen I watched all night now shows shift changes too.",
+    "ja": "一晩見守った画面の隅に交代時刻も出るようになった。",
+    "zh-CN": "我盯了一夜的屏幕角落现在也显示交班时间。",
+    "zh-TW": "我盯了一夜的屏幕角落現在也顯示交班時間。"
+  },
+  "job_12_trace1": {
+    "ko": "인수 시험을 맡은 반장은 첫 장에 야간조 전원의 이름을 썼다.",
+    "en": "The lead put every night worker’s name on page one of the acceptance test.",
+    "ja": "受け入れ試験を頼んだ班長は最初の頁に夜勤全員の名を書いた。",
+    "zh-CN": "负责验收测试的班长在首页写下了全体夜班人员的名字。",
+    "zh-TW": "負責驗收測試的班長在首頁寫下了全體夜班人員的名字。"
+  },
+  "job_13_trace0": {
+    "ko": "복제본을 올렸던 사람이 마지막 링크를 지웠다고 알려 왔다.",
+    "en": "The person who uploaded the copy wrote to say the last link was gone.",
+    "ja": "複製を投稿した人から最後のリンクを消したと連絡が来た。",
+    "zh-CN": "上传副本的人告诉我最后一条链接也删了。",
+    "zh-TW": "上傳副本的人告訴我最後一條鏈接也刪了。"
+  },
+  "job_13_trace1": {
+    "ko": "먼저 소식을 전했던 그 사람과는 이제 촬영이 없는 날에도 연락한다.",
+    "en": "I still talk to the person I warned first, even on days without a shoot.",
+    "ja": "最初に知らせたあの人とは撮影のない日も連絡を取る。",
+    "zh-CN": "我最先通知的那个人，如今没拍摄时也会和我联系。",
+    "zh-TW": "我最先通知的那個人，如今沒拍攝時也會和我聯繫。"
+  },
+  "job_14_trace0": {
+    "ko": "같이 들었던 상담 녹음엔 내가 숨을 들이마시는 소리까지 남아 있다.",
+    "en": "The recording we listened to even caught me drawing breath.",
+    "ja": "一緒に聞いた相談の録音には私の息継ぎまで残る。",
+    "zh-CN": "一起听过的录音里连我吸气的声音都留着。",
+    "zh-TW": "一起聽過的錄音裏連我吸氣的聲音都留着。"
+  },
+  "job_14_trace1": {
+    "ko": "첫 고객에게 물어 적은 대답은 내가 쓰는 수첩 첫 장에 있다.",
+    "en": "My first client’s answer is on the first page of my notebook.",
+    "ja": "最初の客に聞いた答えは手帳の一頁目にある。",
+    "zh-CN": "我问来写下的第一位顾客的答复还在记事本扉页。",
+    "zh-TW": "我問來寫下的第一位顧客的答覆還在記事本扉頁。"
+  },
+  "job_15_trace0": {
+    "ko": "다시 찾아낸 첫 반품 상자는 지금도 회의실에 있다.",
+    "en": "The first returned box I tracked down is still in the meeting room.",
+    "ja": "探し出した最初の返品の箱は今も会議室にある。",
+    "zh-CN": "我找回的第一个退货箱还在会议室。",
+    "zh-TW": "我找回的第一個退貨箱還在會議室。"
+  },
+  "job_15_trace1": {
+    "ko": "지사별로 띄운 시계가 이제 회의 시작 화면이 됐다.",
+    "en": "The clocks I put up for each branch now open every meeting.",
+    "ja": "各支社の時計を並べた画面で会議が始まるようになった。",
+    "zh-CN": "各分部时钟的画面成了会议的开场。",
+    "zh-TW": "各分部時鐘的畫面成了會議的開場。"
   }
 }

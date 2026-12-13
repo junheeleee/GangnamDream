@@ -147,6 +147,10 @@ static func read() -> Dictionary:
 			beats.append(_line(id + "_end" + which))
 			images.append(BACKDROPS[id])
 			titles.append(YEARS.label(last.close.chapter, int(last.close.pick)))
+			# Only the third incident in this profession has the returning
+			# colleague. A late hire keeps the actual earlier request instead.
+			if last.start.get("chapter") == id + "_3":
+				people.append(_line(id + "_trace" + str(int(last.start.pick))))
 			people.append(_line(id + "_after" + which))
 			if years.any(func(y): return y.task.get("covered", false) and not y.close.is_empty()):
 				people.append(_line("shelter"))

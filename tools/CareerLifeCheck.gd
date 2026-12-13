@@ -279,6 +279,7 @@ func _career_years() -> void:
 					var work := GameState.CAREER_AFTERWORD.read()
 					check(YEARS.extra(id + "_end" + str(route)) in work.beats, "missing final beat " + id)
 					check(work.people.contains(YEARS.extra(id + "_after" + str(route))), "missing aftermath " + id)
+					check(work.people.contains(YEARS.extra(id + "_trace" + str(route))), "missing first year-five decision")
 					check(work.people.contains(YEARS.extra("shelter")) == (route == 1), "lost cover")
 					check(GameState.CAREER_AFTERWORD.route() == ("career_climber" if not route else "balanced_life"), "route")
 					GameState.turn = finish
@@ -368,7 +369,7 @@ func _afterword() -> void:
 	GameState.turn = 240
 	var work := GameState.CAREER_AFTERWORD.read()
 
-	check(work.people == YEARS.extra("job_06_after1") and work.beats.has(YEARS.extra("job_06_end1")), "wrong delegate")
+	check(work.people == YEARS.extra("job_06_trace0") + " " + YEARS.extra("job_06_after1") and work.beats.has(YEARS.extra("job_06_end1")), "wrong delegate")
 	check(work.images.size() == work.beats.size() and work.titles.size() == work.beats.size(), "lost background")
 	check(GameState.CAREER_AFTERWORD.route().is_empty(), "handoff claimed duty")
 	GameState.load_from_dict(save)
@@ -416,6 +417,7 @@ func _afterword() -> void:
 	var notes := "\n".join(changed.beats)
 	for job in ["job_01", "job_06", "job_14"]:
 		check(notes.contains(YEARS.words(job + "_1_a")), "missing former work " + job)
+	check(not changed.people.contains(YEARS.extra("job_14_trace0")), "late hire inherited colleague")
 	check(not notes.contains(YEARS.words("job_14_3_a")), "inherited third incident")
 	check(GameState.CAREER_AFTERWORD.route().is_empty(), "combined two employers")
 	GameState.turn = 210
