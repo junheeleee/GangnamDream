@@ -717,6 +717,10 @@ func _full_story_route_week() -> bool:
 
 
 func _full_story_continue_week(expected_turn: int) -> void:
+	if FULL_STORY_FLOW.is_full_run() and GameState.turn == expected_turn \
+			and not GameState.flags.has("full_story_calendar_save_pending") \
+			and FULL_STORY_FLOW.ready_to_advance() and not _full_story_cash_has_pending():
+		await _finish_fieldwork(expected_turn)
 	if not _full_story_advance_week(expected_turn):
 		if SceneTransition.card_blocks_input():
 			SceneTransition.fade_in(true)
@@ -744,6 +748,8 @@ func _full_story_advance_week(expected_turn: int) -> bool:
 		return false
 	if not FULL_STORY_FLOW.apply_background_for_turn(expected_turn):
 		return false
+	if FULL_STORY_FLOW.is_full_run():
+		LIVING.settle_week(expected_turn)
 	_full_story_apply_body_tide(expected_turn)
 	if GameState.is_game_over:
 		# Real fatal state is not the demo's reset-to-survival behavior.
@@ -7176,36 +7182,103 @@ const LIVING := preload("res://systems/LivingBudget.gd")
 var _planning := false
 
 
-func _living_plan() -> void:
+const SHIFT_SCENE := preload("res://scenes/ui/WorkShift.gd")
+const FIELD_READING := preload("res://scenes/fx/YearOneReading.gd")
+
+
+func _field_reading(text: String, options: Array = []) -> int:
+	var reading := FIELD_READING.new()
+	add_child(reading)
+	reading.choices.assign(options)
+	reading.present(text, "current_housing")
+	SceneTransition.fade_in()
+	await reading.finished
+	return reading.selected_option
+
+
+func _finish_fieldwork(week: int) -> void:
+	# W2 and W6 are one two-date agreement. No pay or experience for booking.
+	if week == 2 and not GameState.flags.has("extra_dispatch_pair") and not GameState.flags.get(LIVING.BOOK, {}).has("2"):
+		_planning = true
+		var reply := await _field_reading(LIVING.phrase("offer") % LIVING.won(LIVING.EXTRA_PAY),
+			[LIVING.phrase("accept"), LIVING.phrase("decline")])
+		GameState.flags["extra_dispatch_pair"] = reply == 0
+		_planning = false
+		SceneTransition.cover_card_exit()
+	var kind := FULL_STORY_FLOW.fieldwork_due(week)
+	var booked := FULL_STORY_FLOW.booked_work(week)
+	var want_cover := LIVING.requested(week) and LIVING.cover_count(week) == 0
+	if GameState.flags.get(LIVING.BOOK, {}).has(str(week)):
+		want_cover = false
+	# On an active work week, play the standing run as well. Its money is
+	# already part of routine_cash. Never add that amount to overtime.
+	var shifts: Array[String] = []
+	if booked > int(not kind.is_empty()) and (want_cover or not kind.is_empty()):
+		shifts.append("base")
+	if not kind.is_empty():
+		shifts.append(kind)
+	var count := booked - shifts.size() + LIVING.cover_count(week)
+	var total := count * LIVING.COVER_PAY
+	if want_cover and booked < LIVING.MAX_SHIFTS:
+		shifts.append("cover")
+	while not shifts.is_empty() and count < LIVING.MAX_SHIFTS:
+		_planning = true
+		kind = shifts.pop_front()
+		var wage: int = FULL_STORY_FLOW.APPROVED_UNEMPLOYED.money
+		if kind == "extra":
+			wage = LIVING.EXTRA_PAY
+		elif kind == "dock":
+			wage = YEAR_ONE_FILM.SHIFT_PAY
+		elif kind == "cover":
+			wage = LIVING.COVER_PAY
+		if kind == "intro":
+			await _field_reading(LIVING.phrase("call") % LIVING.won(wage))
+		var work := SHIFT_SCENE.new()
+		work.shift_number = count + 1
+		work.week_total = total + wage
+		work.reserved_next = not shifts.is_empty()
+		work.setup(kind, wage, week)
+		add_child(work)
+		SceneTransition.fade_in()
+		var result: Array = await work.completed
+		var recorded: bool
+		if kind == "cover":
+			recorded = LIVING.add_cover(week, booked, result[0], result[1])
+		elif kind == "base":
+			recorded = result[0] == LIVING.PIECES.base
+		else:
+			recorded = LIVING.record_shift(week, kind, result[0], result[1])
+		_planning = false
+		SceneTransition.cover_card_exit()
+		if not recorded:
+			push_error("Invalid warehouse completion at week %d" % week)
+			return
+		count += 1
+		total += wage
+		if result[2] and shifts.is_empty() and count < LIVING.MAX_SHIFTS:
+			shifts.append("cover")
+
+
+func _recruitment_mail(week: int, action: String) -> void:
 	_planning = true
 	_full_story_seal_surface()
-	var week: int = GameState.turn
-	var plan := preload("res://scenes/ui/LivingPlan.gd").new()
-	add_child(plan)
-	SceneTransition.fade_in()
-	var answer: Array = await plan.committed
-	var action := str(answer[1])
-	var result: Array = []
-	if action == "duty":
-		result = await LIVING.check_shift(self, week)
-	elif action in ["apply", "practice"]:
+	var prompt := LIVING.phrase(action)
+	if action == "apply" and week == 13 and GameState.flags.get("extra_dispatch_pair") == false:
+		prompt += "\n\n" + LIVING.phrase("history")
+	var submit := LIVING.phrase("submit" if action == "apply" else "rehearse")
+	var reply := await _field_reading(prompt, [submit, LIVING.phrase("skip")])
+	var quality := -1
+	if reply == 0:
 		_enter_minigame_overlay(job_hunt_game)
 		job_hunt_game.open(0 if action == "apply" else 1)
-		result = await job_hunt_game.closed
+		var result: Array = await job_hunt_game.closed
 		_exit_minigame_overlay()
-	elif action in ["store", "delivery"]:
-		_enter_minigame_overlay(aruba_game)
-		aruba_game.open({"cover_job": "job_01" if action == "store" else "job_02"})
-		result = await aruba_game.closed
-		_exit_minigame_overlay()
-	LIVING.apply(week, int(answer[0]), action, result)
-	if action in ["apply", "practice"]:
-		var reply := HANBIT.record_training(week, action, int(result[1]))
-		if not reply.is_empty():
-			var mail := preload("res://scenes/fx/YearOneReading.gd").new()
-			add_child(mail)
-			mail.present(reply, "current_housing")
-			await mail.finished
+		GameState.modify_stat("stress", int(result[0]))
+		quality = int(result[1])
+		var mail := HANBIT.record_training(week, action, quality)
+		if not mail.is_empty():
+			await _field_reading(mail)
+	GameState.flags[HANBIT.PREP]["last_mail"] = week
 	_planning = false
 	SceneTransition.cover_card_exit()
 
@@ -7228,8 +7301,20 @@ func _begin_month_story_and_render():
 		return
 	if _planning:
 		return
-	if FULL_STORY_FLOW.is_full_run() and LIVING.due(GameState.turn) and not _foreground_story_consumed_this_week() and _full_story_pending_month_cash().is_empty():
-		await _living_plan()
+	if FULL_STORY_FLOW.is_full_run() and not _foreground_story_consumed_this_week() and _full_story_pending_month_cash().is_empty():
+		var week := int(GameState.turn)
+		var previous: Dictionary = GameState.flags.get(LIVING.BOOK, {}).get(str(week - 1), {})
+		# One narrative consequence when a shortfall begins, never a weekly modal.
+		if previous.get("short", false) and not GameState.flags.has("first_meal_shortage"):
+			_planning = true
+			_full_story_seal_surface()
+			await _field_reading(LIVING.phrase("hunger"))
+			GameState.flags["first_meal_shortage"] = week
+			_planning = false
+			SceneTransition.cover_card_exit()
+		var action := HANBIT.opportunity(week, GameState.flags)
+		if action in ["apply", "practice"] and int(GameState.flags[HANBIT.PREP].get("last_mail", 0)) != week and not GameState.flags.get(LIVING.BOOK, {}).has(str(week)):
+			await _recruitment_mail(week, action)
 	# One brief interlude on its actual date. A reload after the choice must
 	# not replay it or consume the week's dated story, wages or calendar.
 	if FULL_STORY_FLOW.is_full_run() and not _foreground_story_consumed_this_week() and _full_story_pending_month_cash().is_empty():

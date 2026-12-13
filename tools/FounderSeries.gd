@@ -132,6 +132,13 @@ func _play_calendar() -> void:
 			main._continue_after_story()
 			if GameState.is_game_over:
 				return
+		# The bulk policy completes scheduled loads only. No optional overtime.
+		var kind := Flow.fieldwork_due(week)
+		if not kind.is_empty():
+			var labor := preload("res://systems/LivingBudget.gd")
+			if not labor.record_shift(week, kind, labor.PIECES[kind], 0):
+				failure = "incomplete booked work"
+				return
 		if not main._full_story_advance_week(week) and not GameState.is_game_over:
 			failure = "advance"
 			return

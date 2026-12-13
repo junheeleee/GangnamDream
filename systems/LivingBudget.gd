@@ -30,20 +30,139 @@ static func price(index: int) -> int:
 	return int(COST[index] * 1.5) if GameState.turn == 2 else int(COST[index])
 
 
-static func position(cost := -1) -> Dictionary:
+const WORK := "field_shifts"
+const COPY := preload("res://locale/first_shifts.json")
+const WEEKLY := 35000
+const EXTRA_PAY := 120000
+const COVER_PAY := 70000
+const MAX_SHIFTS := 5
+const COVER := "dispatch_cover"
+const REQUESTS := "dispatch_requests"
+const PIECES := {"base": 5, "intro": 7, "dock": 10, "night": 24, "extra": 14, "regular": 12, "cover": 9}
+const COVER_STRAIN := 2
+
+
+static func phrase(key: String) -> String:
+	return COPY.data[key][LocaleManager.language]
+
+
+# Older saves paid ahead at W2 (three weeks), then on odd weeks (two).
+# Never charge a covered week again, including after resuming mid-month.
+static func basic_cost(week: int) -> int:
+	if week <= 1:
+		return 0
+	var first := 2 if week <= 4 else (week - 1) / 2 * 2 + 1
+	var history: Dictionary = GameState.flags.get(BOOK, {})
+	var prior: Dictionary = history.get(str(first), {})
+	if prior.has("food") or history.get(str(week), {}).has("settled"):
+		return 0
+	return WEEKLY
+
+
+static func position(cost := 0) -> Dictionary:
+	var weeks: int = 4 - (GameState.turn - 1) % 4
 	var view := figures(roundi(GameState.money) - maxi(0, cost), roundi(GameState.get_housing_expense()),
-		roundi(GameState.get_monthly_loan_interest()), GameState.get_monthly_payable_income(),
-		4 - (GameState.turn - 1) % 4)
+		roundi(GameState.get_monthly_loan_interest()), GameState.get_monthly_payable_income(), weeks)
 	view["grant"] = roundi(GameState.pending_initial_settlement_subsidy())
 	view.left += view.grant
-	var later := 0
-	var turn: int = GameState.turn
-	for at_week in range(turn + (1 if cost >= 0 else 0), turn + 4 - (turn - 1) % 4):
-		if due(at_week):
-			later += int(COST[0] * 1.5) if at_week == 2 else int(COST[0])
-	view["reserve"] = later
-	view["week"] = weekly_limit(view, 4 - (turn - 1) % 4)
+	view["reserve"] = 0
+	for week in range(GameState.turn, GameState.turn + weeks):
+		view.reserve += basic_cost(week)
+	view["available"] = maxi(0, mini(view.cash, view.left))
+	view["free"] = maxi(0, view.available - view.reserve)
+	view["shortfall"] = maxi(0, view.reserve - view.left)
+	view["gap"] = maxi(0, view.reserve - view.cash)
+	view["week"] = weekly_limit(view, weeks)
 	return view
+
+
+static func choice_note(choice: Dictionary) -> String:
+	if choice.has("market_buy") or choice.has("housing_upgrade") or choice.has("opportunity"):
+		return ""
+	var cost := -roundi(GameState.settle_cash(float(choice.get("effects", {}).get("money", 0))))
+	if cost <= 0:
+		return ""
+	var view := position(cost)
+	var missing := maxi(view.shortfall, view.gap)
+	return "−%s   ·   %s %s" % [won(cost), phrase("short" if missing else "after"),
+		won(missing if missing else view.free)]
+
+
+static func shift_record(week: int) -> Dictionary:
+	return GameState.flags.get(WORK, {}).get(str(week), {})
+
+
+static func record_shift(week: int, kind: String, sorted_count: int, returns: int) -> bool:
+	if week != GameState.turn or not PIECES.has(kind) or sorted_count != PIECES[kind] or returns < 0:
+		return false
+	if kind == "cover" or not shift_record(week).is_empty() or GameState.flags.get(BOOK, {}).has(str(week)):
+		return false
+	var history: Dictionary = GameState.flags.get(WORK, {})
+	history[str(week)] = {"kind": kind, "sorted": sorted_count, "returns": returns}
+	GameState.flags[WORK] = history
+	return true
+
+
+# A request is reversible and never pays. Only the current week's completed
+# loads are eligible at closing. Calendar keys survive save/load and rollover.
+static func requested(week: int) -> bool:
+	return GameState.flags.get(REQUESTS, {}).has(str(week))
+
+
+static func toggle_request(week: int) -> void:
+	if week < GameState.turn or week >= GameState.turn + 4 or week > 240:
+		return
+	var plans: Dictionary = GameState.flags.get(REQUESTS, {})
+	if plans.has(str(week)):
+		plans.erase(str(week))
+	else:
+		plans[str(week)] = true
+	GameState.flags[REQUESTS] = plans
+
+
+static func cover_count(week: int) -> int:
+	return GameState.flags.get(COVER, {}).get(str(week), []).size()
+
+
+static func add_cover(week: int, booked: int, count: int, returns: int) -> bool:
+	if week != GameState.turn or booked < 0 or booked + cover_count(week) >= MAX_SHIFTS \
+			or returns < 0 or count != PIECES.cover or GameState.flags.get(BOOK, {}).has(str(week)):
+		return false
+	var book: Dictionary = GameState.flags.get(COVER, {})
+	var rows: Array = book.get(str(week), [])
+	rows.append({"sorted": count, "returns": returns})
+	book[str(week)] = rows
+	GameState.flags[COVER] = book
+	return true
+
+
+# The routine owner already paid standing and named W3/W8 shifts.
+static func settle_week(week: int) -> Dictionary:
+	var history: Dictionary = GameState.flags.get(BOOK, {})
+	if week != GameState.turn or history.has(str(week)):
+		return {}
+	var shift := shift_record(week)
+	var extra := EXTRA_PAY if week in [2, 6] and shift.get("kind") == "extra" else 0
+	var covers := cover_count(week)
+	extra += covers * COVER_PAY
+	var due_now := basic_cost(week)
+	var paid := mini(due_now, maxi(0, roundi(GameState.money) + extra))
+	var skipped := paid < due_now
+	var row := {"settled": true, "action": shift.get("kind", ""), "cost": paid, "earned": extra, "short": skipped}
+	row["covers"] = covers
+	history[str(week)] = row
+	GameState.flags[BOOK] = history
+	GameState.flags.get(REQUESTS, {}).erase(str(week))
+	if extra != paid:
+		GameState.add_settled_cash(extra - paid)
+	var strain := COVER_STRAIN * covers + (2 if shift.get("kind") == "extra" else 0)
+	if strain:
+		GameState.modify_stat("health", -strain)
+		GameState.modify_stat("stress", strain)
+	if skipped:
+		GameState.modify_stat("health", -1)
+		GameState.modify_stat("stress", 2)
+	return row
 
 
 # Living costs are paid before payday. A future wage can cover rent on

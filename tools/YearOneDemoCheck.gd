@@ -151,6 +151,14 @@ func _drive_story(story: Node) -> void:
 		if hub.buttons.size() == 2 and (not is_instance_valid(hub.outing_page) or not hub.outing_page.get_node("dock_text").has_focus()):
 			_fail("the saved warehouse contact is missing on the third week")
 			return
+		if OS.get_environment("YEAR_ONE_BOOK_WAREHOUSE") == "1":
+			if not hub.outing_page or not hub.outing_page.is_visible_in_tree():
+				await _activate_button(hub.buttons["dock"])
+			await _activate_button(hub.outing_page.get_node("dock_text"))
+			if not GameState.flags.has("warehouse_shift_week") or GameState.money != balance:
+				_fail("early warehouse payment or missed booking")
+			await _send_key(KEY_ESCAPE)
+			return
 		await _send_key(KEY_ESCAPE)
 		if GameState.flags.has("warehouse_shift_week") or GameState.money != balance:
 			_fail("closing contacts booked or paid an unrequested shift")
@@ -349,6 +357,19 @@ func _check_first_meeting_pace() -> bool:
 
 
 func _drive_main(main: Node) -> bool:
+	var shift := main.get_node_or_null("WorkShift")
+	if is_instance_valid(shift) and OS.get_environment("YEAR_ONE_CHECK_CONFIRM") == "pad":
+		if not shift.active:
+			return false
+		if shift.phase == "done":
+			print("FIELD_PAD_OK ", GameState.turn, " ", shift.index)
+			await _press_pad(JOY_BUTTON_A)
+		elif shift.phase == "idle":
+			if not shift.held or shift.selected == shift.boxes[shift.index].target:
+				await _press_pad(JOY_BUTTON_A)
+			else:
+				await _press_pad(JOY_BUTTON_DPAD_RIGHT)
+		return false
 	var desk = main.modal_layer.get_node_or_null("JanuaryReceipt")
 	if OS.get_environment("FREE_ACTIVITY_CHECK") == "1" and not free_visits_checked and is_instance_valid(desk) and desk.is_visible_in_tree() and desk.offer_broker and not desk.continue_button.disabled:
 		free_visits_checked = true
@@ -604,7 +625,13 @@ func _check_receipt_details(main: Node, receipt: Node) -> bool:
 	if snap.closing_turn == 4:
 		if details.get(LocaleManager.ui("정착 지원금", "Settlement grant")) != main._full_story_cash_signed(GameState.INITIAL_SETTLEMENT_SUBSIDY):
 			return false
-		if details.get(LocaleManager.ui("단기 일당", "Short-shift pay")) != main._full_story_cash_signed(snap.routine_cash):
+		var dock_wage := int(snap.get("warehouse_pay", 0))
+		var film := preload("res://systems/YearOneFilm.gd")
+		if dock_wage != (film.SHIFT_PAY if int(GameState.flags.get("warehouse_shift_week", 0)) == film.SHIFT_WEEK else 0):
+			return false
+		if dock_wage and details.get(film.line("dock_item")) != main._full_story_cash_signed(dock_wage):
+			return false
+		if details.get(LocaleManager.ui("단기 일당", "Short-shift pay")) != main._full_story_cash_signed(snap.routine_cash - dock_wage):
 			return false
 		for entry in GameState.event_log:
 			if entry.get("event_id") != "arc_temptation_01" or not entry.has("choice_cash"):

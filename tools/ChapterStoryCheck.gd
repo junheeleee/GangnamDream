@@ -1,6 +1,6 @@
 extends Node
 ## Isolated QA process. No saves. Check spare cash, retries, contact routes,
-## chapter flags, translations and a real controller handoff on the live menu.
+## chapter flags, translations and simulated controller and mouse inputs on the live shift.
 const B := preload("res://systems/LivingBudget.gd")
 const C := preload("res://systems/ChapterStory.gd")
 const H := preload("res://systems/HanbitRecruitment.gd")
@@ -29,6 +29,8 @@ func _ready() -> void:
 				check(C._page(month, row, {}).is_empty(), "invented prior scene")
 		for key in B.WORDS.data:
 			check(not str(B.WORDS.data[key].get(lang, "")).is_empty(), key)
+		for key in B.COPY.data:
+			check(not B.COPY.data[key].get(lang, "").is_empty(), key + "/" + lang)
 	var combinations := {}
 	for a in 2:
 		for b in 2:
@@ -89,26 +91,34 @@ func _ready() -> void:
 	check(B.position().grant == 0, "second January")
 	GameState.turn = 5
 	GameState.money = 1500000
-	var panel := preload("res://scenes/ui/LivingPlan.gd").new()
-	add_child(panel)
-	panel.committed.connect(func(food, action): committed.append([food, action]))
-	for frame in 6:
-		await get_tree().process_frame
-	await _press(JOY_BUTTON_DPAD_RIGHT)
-	await _press(JOY_BUTTON_A)
-	check(panel.selected_food == 1, "D-pad did not change meal")
-	await _press(JOY_BUTTON_DPAD_DOWN)
-	await _press(JOY_BUTTON_A)
-	check(not panel.selected_action.is_empty(), "A did not choose action")
-	check(panel.shift_estimate.text.contains(B.won(90000)) and GameState.money == 1500000, "shift preview booked money")
-	var chosen := panel.selected_action
-	var motion := InputEventJoypadMotion.new()
-	motion.axis = JOY_AXIS_TRIGGER_RIGHT
-	motion.axis_value = 1.0
-	Input.parse_input_event(motion)
-	for frame in 4:
-		await get_tree().process_frame
-	check(committed == [[1, chosen]], "R2 failed to confirm once")
+	GameState.flags = {}
+	GameState.current_job = {}
+	B.toggle_request(5)
+	B.toggle_request(6)
+	B.toggle_request(6)
+	check(B.requested(5) and not B.requested(6), "reversible reservation")
+	check(not B.add_cover(5, 1, B.PIECES.cover - 1, 0), "partial load")
+	check(B.record_shift(5, "regular", B.PIECES.regular, 0), "first warehouse")
+	check(not B.record_shift(5, "regular", B.PIECES.regular, 0), "double warehouse")
+	for i in 4:
+		check(B.add_cover(5, 1, B.PIECES.cover, 0), "missing cover")
+	check(not B.add_cover(5, 1, B.PIECES.cover, 0), "sixth shift")
+	check(GameState.money == 1500000, "money before close")
+	var closed := B.settle_week(5)
+	check(closed.cost == 35000 and closed.earned == 280000 and B.cover_count(5) == 4, "close ledger")
+	check(B.settle_week(5).is_empty() and GameState.money == 1745000 and not B.requested(5), "replay")
+	GameState.turn = 6
+	check(B.cover_count(6) == 0 and B.position().reserve == 105000, "new week")
+	for i in 5:
+		check(B.add_cover(6, 0, B.PIECES.cover, 0), "missing unscheduled shift")
+	check(not B.add_cover(6, 0, B.PIECES.cover, 0), "six covers")
+	check(B.settle_week(6).earned == 350000, "five manual shifts")
+	GameState.turn = 7
+	GameState.money = 500
+	var gap := B.settle_week(7)
+	check(gap.short and gap.cost == 500 and GameState.money == 0, "emergency food")
+	await _live_shift()
+	await preload("res://tools/AudioMixClock.gd").stop_and_drain(get_tree())
 	print("CHAPTER_STORY_TEST failures=", failures, " chapter_ends=", combinations.size(), " pad=", committed)
 	get_tree().quit(1 if failures else 0)
 
@@ -121,3 +131,55 @@ func _press(button: JoyButton) -> void:
 		Input.parse_input_event(event)
 		await get_tree().process_frame
 		await get_tree().process_frame
+
+func _idle(panel: Node) -> bool:
+	for frame in 150:
+		if panel.active and panel.phase in ["idle", "done"]:
+			return true
+		await get_tree().process_frame
+	check(false, "conveyor stalled")
+	return false
+
+
+func _mouse(at: Vector2, down: bool) -> void:
+	var event := InputEventMouseButton.new()
+	event.button_index = MOUSE_BUTTON_LEFT
+	event.pressed = down
+	event.position = at
+	event.global_position = at
+	get_viewport().push_input(event, true)
+	await get_tree().process_frame
+
+
+func _live_shift() -> void:
+	var panel := preload("res://scenes/ui/WorkShift.gd").new()
+	panel.shift_number = 5
+	panel.setup("cover", B.COVER_PAY, 7)
+	panel.completed.connect(func(count, returns, again): committed.append([count, returns, again]))
+	add_child(panel)
+	if not await _idle(panel):
+		return
+	await _press(JOY_BUTTON_A)
+	check(panel.held and panel.index == 0, "pick")
+	await _press(JOY_BUTTON_B)
+	if not await _idle(panel):
+		return
+	check(not panel.held and panel.index == 0, "put back")
+	var start := panel.size / 2.0 + (panel.TRAY - panel.PAGE / 2.0) * panel._zoom()
+	var dest := func(i: int) -> Vector2:
+		return panel.size / 2.0 + (panel._cart(i).get_center() - panel.PAGE / 2.0) * panel._zoom()
+	await _mouse(start, true)
+	await _mouse(dest.call((int(panel.boxes[0].target) + 1) % panel.lanes), false)
+	if not await _idle(panel):
+		return
+	check(panel.wrong and panel.returns == 1 and panel.index == 0, "mis-sort not returned")
+	for i in panel.boxes.size():
+		await _mouse(start, true)
+		await _mouse(dest.call(int(panel.boxes[i].target)), false)
+		if not await _idle(panel):
+			return
+		check(panel.index == i + 1, "mouse did not land")
+	check(panel.phase == "done" and not panel._can_add(), "no sixth shift")
+	await _press(JOY_BUTTON_DPAD_RIGHT)
+	await _press(JOY_BUTTON_A)
+	check(committed == [[B.PIECES.cover, 1, false]], "one completion after one mis-sort")

@@ -590,8 +590,41 @@ static func _required_reads_closed(state: Dictionary, at_turn: int) -> bool:
 	return true
 
 
+# A representative first run opens each regular route. Dated cover work
+# always needs its own completed load. A saved week's receipt wins on retry.
+static func booked_work(week: int) -> int:
+	# The W8 answer replaces the regular loading shift. W3 and the two
+	# overtime dates are additional. A monthly office salary is not a gig.
+	var state := _session_state()
+	var regular := int(GameState.current_job.is_empty())
+	if week == 8:
+		var answer := _read_record(state, week, "arc_temptation_clean")
+		if not answer.is_empty():
+			regular = int(int(answer.choice_index) == 0)
+	var pair: bool = week in [2, 6] and GameState.flags.get("extra_dispatch_pair", false) == true
+	return regular + int(pair) + int(preload("res://systems/YearOneFilm.gd").shift_booked(week)) + int(_dinner_shift_worked(state, week))
+
+
+static func fieldwork_due(week: int) -> String:
+	if week != GameState.turn or not is_full_run():
+		return ""
+	var state := _session_state()
+	var key := str(week)
+	if state["routine_receipts"].has(key) or GameState.flags.get("field_shifts", {}).has(key):
+		return ""
+	if week == 3 and preload("res://systems/YearOneFilm.gd").shift_booked(week):
+		return "dock"
+	if week == 8 and _integer_equals(_read_record(state, 8, "arc_temptation_clean").get("choice_index"), 0):
+		return "night"
+	if week in [2, 6] and GameState.flags.get("extra_dispatch_pair", false):
+		return "extra"
+	if week in [1, 5] and GameState.current_job.is_empty() and not GameState.flags.get("living_weeks", {}).has(key):
+		return "intro" if week == 1 else "regular"
+	return ""
+
+
 static func apply_background_for_turn(expected_turn: int) -> bool:
-	if GameState.turn != expected_turn or not ready_to_advance():
+	if GameState.turn != expected_turn or not ready_to_advance() or not fieldwork_due(expected_turn).is_empty():
 		return false
 	var state := snapshot()
 	var receipts: Dictionary = state["routine_receipts"]

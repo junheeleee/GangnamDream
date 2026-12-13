@@ -311,7 +311,8 @@ var _choice_box: VBoxContainer
 var _toast_layer: VBoxContainer
 const LIVING := preload("res://systems/LivingBudget.gd")
 const RECRUIT := preload("res://systems/HanbitRecruitment.gd")
-var _budget_strip: Label
+var _bank_button: Button
+const BANK := preload("res://scenes/ui/Passbook.gd")
 var _hud_panel: Panel      # 챕터 카드 시 전체 HUD 바를 숨기기 위한 상단 패널 참조
 var _hud_metrics: HBoxContainer
 var _hud_asset_caption: Label
@@ -1280,18 +1281,15 @@ func _build_ui():
 	_hud_label = _hud_line(condition, 14)
 	_hud_label.clip_text = true
 	_hud_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	_budget_strip = Label.new()
-	_budget_strip.name = "LivingBudget"
-	_budget_strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_budget_strip.add_theme_font_override("font", FontKit.ui_regular())
-	_budget_strip.add_theme_stylebox_override("normal", UIStyle.beat_surface(Color("#151619df"), Vector4(13, 6, 13, 6)))
-	_budget_strip.add_theme_constant_override("line_spacing", 3)
-	_budget_strip.z_index = 65
-	add_child(_budget_strip)
-	_budget_strip.hide()
 	_build_dialogue_log_button()
 	_build_story_audio_settings_button()
 	if FULL_STORY_FLOW.is_full_run() and not _read_only_replay:
+		_bank_button = _audio_settings_button.duplicate(0) as Button
+		_bank_button.name = "PassbookButton"
+		_bank_button.tooltip_text = ""
+		_bank_button.hide()
+		_bank_button.pressed.connect(_open_bank)
+		add_child(_bank_button)
 		_activities_button = _audio_settings_button.duplicate(0) as Button
 		_activities_button.name = "ActivitiesButton"
 		_activities_button.tooltip_text = ""
@@ -1359,15 +1357,12 @@ func _layout_story_header() -> void:
 		_activities_button.offset_top = safe_y
 		_activities_button.offset_bottom = safe_y + header_height
 		left_edge = _activities_button.offset_left
-	if is_instance_valid(_budget_strip):
-		_budget_strip.position = Vector2(safe_x, safe_y)
-		var span := viewport_size.x + left_edge - safe_x - 14
-		var px := 16
-		for part in _budget_strip.text.split("\n"):
-			while px > 11 and FontKit.ui_regular().get_string_size(part, HORIZONTAL_ALIGNMENT_LEFT, -1, px).x + 28 > span:
-				px -= 1
-		_budget_strip.add_theme_font_size_override("font_size", px)
-		_budget_strip.reset_size()
+	if is_instance_valid(_bank_button) and _bank_button.visible:
+		_bank_button.offset_right = left_edge - 8.0
+		_bank_button.offset_left = _bank_button.offset_right - _bank_button.get_combined_minimum_size().x
+		_bank_button.offset_top = safe_y
+		_bank_button.offset_bottom = safe_y + header_height
+		left_edge = _bank_button.offset_left
 	# The legacy-only badge still docks at x18..118; keep its HUD reservation.
 	_hud_metrics.offset_left = maxf(safe_x, 128.0) \
 		if BUILD_FLAVOR.is_core_loop_v2_playtest_build() else safe_x
@@ -1503,6 +1498,7 @@ func _return_from_free_activities() -> void:
 
 
 func _refresh_story_input_hints() -> void:
+	_refresh_bank_label()
 	_refresh_activities_label()
 	_refresh_continue_hint_text()
 	_refresh_auto_button()
@@ -2018,6 +2014,28 @@ func _refresh_dialogue_log_button(force: bool = false) -> void:
 	_dialogue_log_button.tooltip_text = _tr(
 		"지난 대사와 장면 묘사 다시 보기 (%s)",
 		"Review earlier dialogue and scene narration (%s)") % shortcut
+
+func _refresh_bank_label() -> void:
+	if is_instance_valid(_bank_button):
+		_bank_button.text = "%s  [%s]" % [LIVING.phrase("bank"), ControllerHints.shoulder_l()]
+
+
+# The statement shares the history modal's existing clock and focus lifecycle.
+func _open_bank() -> void:
+	if not is_instance_valid(_bank_button) or not _bank_button.is_visible_in_tree() \
+			or _story_popup_open() or is_instance_valid(_activities) or is_instance_valid(_interaction_beat) \
+			or get_tree().paused or not can_manual_save_story():
+		return
+	_reset_advance_hold()
+	_dialogue_log_previous_focus = get_viewport().gui_get_focus_owner()
+	_pause_story_countdown_for_settings()
+	var sheet := BANK.new()
+	_dialogue_log_popup = sheet
+	_contain_story_popup(sheet)
+	sheet.dismissed.connect(_close_dialogue_log)
+	add_child(sheet)
+	AudioManager.play("paper_handle", -9.0)
+
 
 func _open_dialogue_log() -> void:
 	if is_instance_valid(_interaction_beat) or is_instance_valid(_time_card) \
@@ -3691,15 +3709,11 @@ func _sync_ward_home_page() -> void:
 
 func _refresh_hud():
 	_refresh_activities_label()
-	if is_instance_valid(_budget_strip):
+	if is_instance_valid(_bank_button):
 		var id := str(_current.get("id", ""))
-		_budget_strip.visible = not _read_only_replay and FULL_STORY_FLOW.is_full_run() and not id.is_empty() and not id.begins_with("chapter_card_") and not id.begins_with("story_flashforward") and (GameState.turn > 1 or id == RECRUIT.APPLICATION)
-		if _budget_strip.visible:
-			var view := LIVING.position()
-			var date := LIVING.line("date") % [GameState.month, (GameState.turn - 1) % 4 + 1]
-			_budget_strip.text = LIVING.summary(view) + "\n" + date + "      " + LIVING.status(view)
-			_budget_strip.add_theme_color_override("font_color", Color("#ffceac") if view.left < view.reserve else Color("#f1e8d5"))
-			_layout_story_header()
+		_bank_button.visible = not _read_only_replay and not id.is_empty() and not id.begins_with("chapter_card_") and not id.begins_with("story_flashforward") and (GameState.turn > 1 or id == RECRUIT.APPLICATION)
+		_refresh_bank_label()
+		_layout_story_header()
 	if _hud_label == null:
 		return
 	if _read_only_replay or _uses_dialogue_band():
@@ -4099,6 +4113,8 @@ const YEAR_ONE_CONTINUITY := preload("res://systems/YearOneFilm.gd")
 
 func _decision_result(id: String, idx: int, source: String) -> String:
 	if not _read_only_replay:
+		if id == "arc_temptation_clean" and idx == 0 and GameState.turn == 8:
+			return source.get_slice("\n\n", 0)
 		if id == RECRUIT.OFFER and idx == 0 and GameState.flags.has(RECRUIT.PREP):
 			return source.get_slice("\n\n", 0) + "\n\n" + LIVING.line("hired")
 		if id == YEAR_THREE.THREE_YEAR and idx == 2:
@@ -10265,7 +10281,7 @@ func _unhandled_input(event: InputEvent):
 		if major_direction != 0:
 			get_viewport().set_input_as_handled()
 			return
-		if ControllerHints.secondary_pressed(event) \
+		if ControllerHints.secondary_pressed(event) or (_dialogue_log_popup is BANK and event.is_action_pressed("gd_tab_prev")) \
 				or event.is_action_pressed("gd_menu") \
 				or event.is_action_pressed("ui_cancel"):
 			_close_dialogue_log()
@@ -10294,6 +10310,10 @@ func _unhandled_input(event: InputEvent):
 		return
 	if event.is_action_pressed("gd_menu"):
 		_open_audio_settings()
+		get_viewport().set_input_as_handled()
+		return
+	if event.is_action_pressed("gd_tab_prev") and is_instance_valid(_bank_button):
+		_open_bank()
 		get_viewport().set_input_as_handled()
 		return
 	if event.is_action_pressed("gd_tab_next") and is_instance_valid(_activities_button):
@@ -10517,6 +10537,15 @@ func _show_choices():
 			else _hold_choice_seconds(str(_current.get("id", "")), i)
 		var btn = _make_choice_button(_fmt(perceived_text), i, display_n, hold_seconds)
 		group.add_child(btn)
+		if not _read_only_replay and FULL_STORY_FLOW.is_full_run():
+			var note := LIVING.choice_note(ch)
+			if not note.is_empty():
+				var price := UIStyle.make_label(note, 16, "#e4c794")
+				price.clip_text = false
+				price.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				price.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+				price.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+				group.add_child(price)
 		if first_choice == null:
 			first_choice = btn
 	if not _read_only_replay:

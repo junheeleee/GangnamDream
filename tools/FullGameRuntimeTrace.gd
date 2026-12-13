@@ -656,20 +656,18 @@ func _invitation_button(invitation: Node) -> Button:
 
 
 func _drive_main(main: Node) -> bool:
-	var living := main.get_node_or_null("LivingPlan")
-	if is_instance_valid(living) and living.visible:
-		if not living.active or SceneTransition.card_blocks_input():
+	var work := main.get_node_or_null("WorkShift")
+	if is_instance_valid(work):
+		if not work.active:
 			return false
-		if living.selected_action == "":
-			var key := "delivery" if GameState.turn <= 11 else "rest"
-			if living.actions.has("duty") and GameState.turn % 8 == 3:
-				key = "duty"
-			for work in ["apply", "practice"]:
-				if living.actions.has(work):
-					key = work
-			await _activate_button(living.actions[key])
-		else:
-			await _activate_button(living.confirm)
+		if work.phase == "done":
+			print("FIELD_COMPLETE ", GameState.turn, " ", work.kind, " ", work.index, " ", work.returns, " cash_before=", GameState.money)
+			await _send_key(KEY_ENTER)
+		elif work.phase == "idle":
+			if not work.held or work.selected == work.boxes[work.index].target:
+				await _send_key(KEY_ENTER)
+			else:
+				await _send_key(KEY_RIGHT)
 		return false
 	if main.get("_planning") and main.get("_minigame_overlay_active"):
 		var job: Node = main.job_hunt_game
@@ -1605,6 +1603,9 @@ func _story_signature_for(story: Node) -> String:
 
 
 func _main_signature_for(main: Node) -> String:
+	var shift := main.get_node_or_null("WorkShift")
+	if is_instance_valid(shift):
+		return ":field:%d:%s:%d" % [shift.index, shift.phase, shift.selected]
 	var modal := main.get("modal_layer") as Control
 	var cards_raw: Variant = main.get("_ap_grid_cards")
 	return ":%s:%s:%d:%d:%s:%s%s" % [

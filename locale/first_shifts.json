@@ -1,0 +1,436 @@
+{
+  "bank": {
+    "ko": "통장",
+    "en": "Passbook",
+    "ja": "通帳",
+    "zh-CN": "账本",
+    "zh-TW": "帳本"
+  },
+  "now": {
+    "ko": "지금 쓸 수 있는 생활비",
+    "en": "Living budget available now",
+    "ja": "今使える生活費",
+    "zh-CN": "当前可用生活费",
+    "zh-TW": "目前可用生活費"
+  },
+  "free": {
+    "ko": "기본 생활비를 뺀 여윳돈",
+    "en": "After essentials",
+    "ja": "生活費を除いた余裕",
+    "zh-CN": "扣除基本开支后",
+    "zh-TW": "扣除基本開支後"
+  },
+  "need": {
+    "ko": "월말 부족 예상",
+    "en": "Short by month end",
+    "ja": "月末の不足見込み",
+    "zh-CN": "预计月底缺口",
+    "zh-TW": "預計月底缺口"
+  },
+  "gap": {
+    "ko": "다음 입금 전 필요한 돈",
+    "en": "Short until payday",
+    "ja": "次の入金までの不足額",
+    "zh-CN": "入账前还缺",
+    "zh-TW": "入帳前還缺"
+  },
+  "food": {
+    "ko": "남은 식비와 교통비",
+    "en": "Remaining meals and fares",
+    "ja": "残りの食費・交通費",
+    "zh-CN": "剩余餐费与交通费",
+    "zh-TW": "剩餘餐費與交通費"
+  },
+  "note": {
+    "ko": "월세와 이자를 떼어 둔 금액입니다. 아직 일하지 않은 일당은 제외했어요.",
+    "en": "Rent and interest are set aside. Future shifts are excluded.",
+    "ja": "家賃と利息を確保した額です。未勤務の日当は含みません。",
+    "zh-CN": "已预留房租和利息，未计入还没上班的日薪。",
+    "zh-TW": "已預留房租和利息，未計入尚未出勤的日薪。"
+  },
+  "close": {
+    "ko": "닫기",
+    "en": "Close",
+    "ja": "閉じる",
+    "zh-CN": "关闭",
+    "zh-TW": "關閉"
+  },
+  "after": {
+    "ko": "지출 후 여유",
+    "en": "Left after cost",
+    "ja": "支払い後の余裕",
+    "zh-CN": "支出后可用",
+    "zh-TW": "支出後可用"
+  },
+  "short": {
+    "ko": "지출 후 부족",
+    "en": "Short after cost",
+    "ja": "支払い後の不足",
+    "zh-CN": "支出后还缺",
+    "zh-TW": "支出後還缺"
+  },
+  "route0": {
+    "ko": "강남",
+    "en": "Gangnam",
+    "ja": "江南",
+    "zh-CN": "江南",
+    "zh-TW": "江南"
+  },
+  "route1": {
+    "ko": "서초",
+    "en": "Seocho",
+    "ja": "瑞草",
+    "zh-CN": "瑞草",
+    "zh-TW": "瑞草"
+  },
+  "route2": {
+    "ko": "송파",
+    "en": "Songpa",
+    "ja": "松坡",
+    "zh-CN": "松坡",
+    "zh-TW": "松坡"
+  },
+  "fragile": {
+    "ko": "파손 주의",
+    "en": "Fragile",
+    "ja": "ワレモノ",
+    "zh-CN": "易碎品",
+    "zh-TW": "易碎品"
+  },
+  "weight": {
+    "ko": "중량물",
+    "en": "Heavy",
+    "ja": "重量物",
+    "zh-CN": "重货",
+    "zh-TW": "重貨"
+  },
+  "intro": {
+    "ko": "첫 출근  ·  새벽 상하차",
+    "en": "First shift  ·  Dawn loading",
+    "ja": "初出勤  ·  早朝の荷役",
+    "zh-CN": "首次上工  ·  凌晨装卸",
+    "zh-TW": "首次上工  ·  凌晨裝卸"
+  },
+  "regular": {
+    "ko": "새벽 고정조  ·  첫 차",
+    "en": "Dawn crew  ·  First truck",
+    "ja": "早朝の定期便  ·  一台目",
+    "zh-CN": "凌晨固定班  ·  首车",
+    "zh-TW": "凌晨固定班  ·  首車"
+  },
+  "dock": {
+    "ko": "토요일  ·  창고 정리",
+    "en": "Saturday  ·  Sorting stock",
+    "ja": "土曜日  ·  倉庫整理",
+    "zh-CN": "星期六  ·  整理仓库",
+    "zh-TW": "星期六  ·  整理倉庫"
+  },
+  "night": {
+    "ko": "야간 대타  ·  마지막 차",
+    "en": "Night cover  ·  Last truck",
+    "ja": "夜勤の代打  ·  最終便",
+    "zh-CN": "夜班替工  ·  末班车",
+    "zh-TW": "夜班代班  ·  末班車"
+  },
+  "extra": {
+    "ko": "추가 근무  ·  출고 마감",
+    "en": "Extra shift  ·  Dispatch",
+    "ja": "追加勤務  ·  出荷締め",
+    "zh-CN": "加班  ·  最后一批出库",
+    "zh-TW": "加班  ·  最後一批出貨"
+  },
+  "assigned": {
+    "ko": "일당 %s",
+    "en": "Shift pay  %s",
+    "ja": "日当 %s",
+    "zh-CN": "日薪 %s",
+    "zh-TW": "日薪 %s"
+  },
+  "job": {
+    "ko": "분류 완료",
+    "en": "Sorted",
+    "ja": "仕分け済み",
+    "zh-CN": "已分拣",
+    "zh-TW": "已分揀"
+  },
+  "pick": {
+    "ko": "송장과 같은 대차로 옮기세요",
+    "en": "Match the parcel label to a cart",
+    "ja": "伝票と同じ台車へ",
+    "zh-CN": "按面单分到相应货车",
+    "zh-TW": "依標籤放到對應推車"
+  },
+  "glass": {
+    "ko": "파손 주의 표시는 주소와 관계없이 전용 대차로",
+    "en": "Fragile parcels always go to the padded cart",
+    "ja": "ワレモノは宛先にかかわらず専用台車へ",
+    "zh-CN": "易碎品不看地址，放到专用推车",
+    "zh-TW": "易碎品不看地址，放到專用推車"
+  },
+  "wrong": {
+    "ko": "대차가 달라요. 송장을 다시 확인하세요.",
+    "en": "Wrong cart. Check the label again.",
+    "ja": "台車が違います。伝票をもう一度確認。",
+    "zh-CN": "推车不对，请再核对面单。",
+    "zh-TW": "推車不對，請再次核對面單。"
+  },
+  "take": {
+    "ko": "집기",
+    "en": "Pick up",
+    "ja": "持つ",
+    "zh-CN": "拿起",
+    "zh-TW": "拿起"
+  },
+  "put": {
+    "ko": "내려놓기",
+    "en": "Place",
+    "ja": "置く",
+    "zh-CN": "放下",
+    "zh-TW": "放下"
+  },
+  "return": {
+    "ko": "되돌리기",
+    "en": "Put back",
+    "ja": "戻す",
+    "zh-CN": "放回",
+    "zh-TW": "放回"
+  },
+  "drag": {
+    "ko": "마우스로 끌어 놓기",
+    "en": "Drag and drop",
+    "ja": "ドラッグして置く",
+    "zh-CN": "拖放包裹",
+    "zh-TW": "拖放包裹"
+  },
+  "finish": {
+    "ko": "근무 완료",
+    "en": "Shift complete",
+    "ja": "勤務終了",
+    "zh-CN": "完工",
+    "zh-TW": "完工"
+  },
+  "clock": {
+    "ko": "퇴근하기",
+    "en": "Clock out",
+    "ja": "退勤する",
+    "zh-CN": "下班",
+    "zh-TW": "下班"
+  },
+  "first_end": {
+    "ko": "“다음 주도 이 시간이야.” 집에 가는 버스에서 알람 이름을 ‘출근’으로 바꿨다.",
+    "en": "“Same time next week.” On the bus home I renamed my alarm “Work.”",
+    "ja": "「来週もこの時間な」帰りのバスでアラームの名前を「出勤」に変えた。",
+    "zh-CN": "“下周还是这个点。”在回去的公交车上，我把闹钟名改成了“上班”。",
+    "zh-TW": "「下週還是這個時間。」在回程公車上，我把鬧鐘名稱改成了「上班」。"
+  },
+  "night_end": {
+    "ko": "마지막 대차를 비웠다. 장갑 안에서 말려 올라간 밴드를 그제야 떼었다.",
+    "en": "I emptied the last cart. Only then did I peel off the bunched-up bandage inside my glove.",
+    "ja": "最後の台車が空になった。手袋の中で丸まった絆創膏をようやく剥がした。",
+    "zh-CN": "最后一辆推车空了。我这才撕下手套里卷起的创可贴。",
+    "zh-TW": "最後一輛推車空了。我這才撕下手套裡捲起的OK繃。"
+  },
+  "clean_end": {
+    "ko": "마지막 상자가 들어갔다. 대차를 미는 소리가 멀어졌다.",
+    "en": "The last box was in. The rattle of the cart faded away.",
+    "ja": "最後の箱が収まった。台車の音が遠ざかった。",
+    "zh-CN": "最后一箱放好了。推车声渐渐远去。",
+    "zh-TW": "最後一箱放好了。推車聲漸漸遠去。"
+  },
+  "retry_end": {
+    "ko": "한 번 돌아온 상자는 송장부터 손에 익었다. 다음엔 저 글자부터 보자.",
+    "en": "I knew the label on the box that came back. Next time I’ll look there first.",
+    "ja": "戻ってきた箱の伝票は覚えた。次はそこから見よう。",
+    "zh-CN": "退回的那箱让我记住了面单。下次先看那里。",
+    "zh-TW": "退回的那箱讓我記住了標籤。下次先看那裡。"
+  },
+  "offer": {
+    "ko": "반장이 내 장갑 위에 근무표를 놨다. “이번 주랑 다음 달 둘째 주, 저녁에 한 차씩 더 들어와. 하루에 %s. 두 번 다 올 수 있어?”",
+    "en": "The foreman laid a rota on my gloves. “One extra truck this week and one in the second week of next month. %s a shift. Can you cover both evenings?”",
+    "ja": "班長が手袋の上に勤務表を置いた。「今週と来月の第２週、夜に一台ずつ増える。一日%s。両方来られるか？」",
+    "zh-CN": "工头把排班表放在我的手套上。“这周和下个月第二周，晚上各加一车，每次%s。两晚都能来吗？”",
+    "zh-TW": "工頭把班表放在我的手套上。「這週跟下個月第二週，晚上各加一車，每次%s。兩晚都能來嗎？」"
+  },
+  "accept": {
+    "ko": "두 날 모두 나가겠습니다",
+    "en": "I’ll take both shifts",
+    "ja": "両日とも入ります",
+    "zh-CN": "两次我都来",
+    "zh-TW": "兩次我都來"
+  },
+  "decline": {
+    "ko": "저녁엔 이력서를 쓰려고요",
+    "en": "I need the evenings for my résumé",
+    "ja": "夜は履歴書を書きたいんです",
+    "zh-CN": "晚上我得写简历",
+    "zh-TW": "晚上我得寫履歷"
+  },
+  "hunger": {
+    "ko": "교통카드에 충전할 돈이 모자랐다. 밥을 반만 덜어 내일 몫을 남기고, 지도를 열어 걸어갈 길을 찾았다.",
+    "en": "Not enough to top up my transit card. I saved half my rice for tomorrow and looked up the walk.",
+    "ja": "交通カードの残高が足りない。ご飯を半分、明日に残して歩く道を調べた。",
+    "zh-CN": "没钱给交通卡充值。我留了一半米饭给明天，打开地图查步行路线。",
+    "zh-TW": "沒錢幫交通卡加值。我留了一半的飯給明天，打開地圖查步行路線。"
+  },
+  "apply": {
+    "ko": "한빛유통 운영지원 채용 공고를 다시 열었다. 경력란에 커서가 깜빡였다. 이번에는 거기 쓸 일이 있었다.",
+    "en": "I reopened the Hanbit operations vacancy. The cursor blinked in the experience field. This time I had something to put there.",
+    "ja": "ハンビット流通の業務支援の求人を開いた。職歴欄でカーソルが点滅していた。今度は書くことがある。",
+    "zh-CN": "我又打开Hanbit 流通的运营助理招聘页。履历栏里光标闪烁着。这次有东西可写了。",
+    "zh-TW": "我又打開Hanbit 流通的營運助理徵才頁。經歷欄裡游標閃爍著。這次有東西可寫了。"
+  },
+  "practice": {
+    "ko": "한빛유통 면접을 앞두고 휴대폰을 세웠다. 녹음 버튼을 눌러 보니 첫마디부터 목이 잠겼다.",
+    "en": "I propped up my phone to rehearse for Hanbit. I hit record. My voice caught on the first word.",
+    "ja": "ハンビット流通の面接に備えてスマホを立てた。録音を押すと、最初の一言から声が詰まった。",
+    "zh-CN": "为了准备Hanbit 流通的面试，我立起手机。按下录音键，第一句话就卡住了。",
+    "zh-TW": "為了準備Hanbit 流通的面試，我立起手機。按下錄音鍵，第一句話就卡住了。"
+  },
+  "submit": {
+    "ko": "현장 경험을 적어 지원한다",
+    "en": "Apply with my work history",
+    "ja": "現場の経験を書いて応募",
+    "zh-CN": "写上现场经验并申请",
+    "zh-TW": "寫上現場經驗並應徵"
+  },
+  "rehearse": {
+    "ko": "다시 녹음해 본다",
+    "en": "Try another recording",
+    "ja": "もう一度録音する",
+    "zh-CN": "再录一次",
+    "zh-TW": "再錄一次"
+  },
+  "skip": {
+    "ko": "이번 공채는 넘긴다",
+    "en": "Skip this round",
+    "ja": "今回は見送る",
+    "zh-CN": "放弃这次招聘",
+    "zh-TW": "放棄這次徵才"
+  },
+  "call": {
+    "ko": "구인 앱에 올린 번호로 전화가 왔다. “새벽 상하차, 한 주에 하루씩이요. 일당은 %s. 첫 차 나가기 전에 옆문으로 와요.”\n\n가방에서 이력서를 꺼냈다. 그 자리에 목장갑을 넣었다.",
+    "en": "My job listing brought a call. “Dawn loading. One shift a week, %s a shift. Come round to the side door before the first truck leaves.”\n\nI took the résumés out of my bag and packed work gloves instead.",
+    "ja": "求人アプリに登録した番号に電話がきた。「週一の早朝荷役。日当は%s。最初のトラックが出る前に裏口へ」\n\n鞄から履歴書を出し、軍手を入れた。",
+    "zh-CN": "招聘软件上留的电话响了。“凌晨装卸，每周一次，日薪%s。第一辆车出发前到侧门。”\n\n我从包里拿出简历，放进一双劳保手套。",
+    "zh-TW": "求職平台上留的電話響了。「凌晨裝卸，每週一次，日薪%s。第一輛車出發前到側門。」\n\n我從包裡拿出履歷，放進一雙工作手套。"
+  },
+  "repeat": {
+    "ko": "이번에는 반장이 말하기 전에 파손 주의 대차를 먼저 빼놓았다.",
+    "en": "This time I rolled out the padded cart before the foreman asked.",
+    "ja": "今度は班長に言われる前にワレモノ用の台車を出した。",
+    "zh-CN": "这次没等工头开口，我就先推来了易碎品专用车。",
+    "zh-TW": "這次沒等工頭開口，我就先推來易碎品專用車。"
+  },
+  "history": {
+    "ko": "이력서에 첫 줄을 썼다. ‘새벽 상하차, 출고지별 분류.’ 손끝에 테이프 끈끈이가 남아 있었다.",
+    "en": "I typed the first line on my résumé. “Dawn loading. Sorted freight by destination.” My fingers still felt sticky from the tape.",
+    "ja": "履歴書に一行書いた。「早朝の荷役、配送先ごとの仕分け」。指にはまだテープの糊が残っていた。",
+    "zh-CN": "我在简历上写下第一行。“凌晨装卸，按目的地分拣。”指尖还粘着胶带的胶。",
+    "zh-TW": "我在履歷寫下第一行。「凌晨裝卸，按目的地分揀。」指尖還黏著膠帶的膠。"
+  },
+  "cover": {
+    "ko": "출고 대타",
+    "en": "Dispatch cover",
+    "ja": "出荷の代勤",
+    "zh-CN": "出库替班",
+    "zh-TW": "出貨代班"
+  },
+  "more": {
+    "ko": "한 번 더",
+    "en": "Work again",
+    "ja": "もう一回",
+    "zh-CN": "再上一班",
+    "zh-TW": "再上一班"
+  },
+  "weekly": {
+    "ko": "이번 주 근무  %d / %d",
+    "en": "Shifts this week  %d / %d",
+    "ja": "今週の勤務  %d / %d",
+    "zh-CN": "本周出勤  %d / %d",
+    "zh-TW": "本週出勤  %d / %d"
+  },
+  "limit": {
+    "ko": "이번 주 근무를 모두 마쳤다.",
+    "en": "All shifts worked for this week.",
+    "ja": "今週の勤務はすべて終了。",
+    "zh-CN": "本周班次已满。",
+    "zh-TW": "本週班次已滿。"
+  },
+  "book": {
+    "ko": "대타 신청  ·  일당 %s",
+    "en": "Request cover shifts  ·  %s each",
+    "ja": "代勤の申し込み  ·  日当%s",
+    "zh-CN": "申请替班  ·  日薪%s",
+    "zh-TW": "申請代班  ·  日薪%s"
+  },
+  "help": {
+    "ko": "원하는 주를 눌러 대타 1회 신청 또는 취소. 근무를 마치고 더 일할 수 있어요. 정기 근무 포함 주 5회까지.",
+    "en": "Select a week to request or cancel one shift. You can take more at clock-out, up to five a week including regular shifts.",
+    "ja": "週を選ぶと一回申し込み、もう一度押すと取り消します。退勤前に追加できます。定期便を含め週５回まで。",
+    "zh-CN": "点选周次申请一次替班，再点取消。下班前可继续接班。含固定班每周最多五次。",
+    "zh-TW": "點選週次申請一次代班，再點取消。下班前可繼續接班。含固定班每週最多五次。"
+  },
+  "this": {
+    "ko": "이번 주",
+    "en": "This week",
+    "ja": "今週",
+    "zh-CN": "本周",
+    "zh-TW": "本週"
+  },
+  "next": {
+    "ko": "%d월 %d주",
+    "en": "M%d · W%d",
+    "ja": "%d月第%d週",
+    "zh-CN": "%d月第%d周",
+    "zh-TW": "%d月第%d週"
+  },
+  "booked": {
+    "ko": "예약됨",
+    "en": "Booked",
+    "ja": "予約済",
+    "zh-CN": "已预约",
+    "zh-TW": "已預約"
+  },
+  "offer_shift": {
+    "ko": "신청",
+    "en": "Request",
+    "ja": "申し込む",
+    "zh-CN": "申请",
+    "zh-TW": "申請"
+  },
+  "load": {
+    "ko": "다음 근무  %d개  ·  체력 −%d  ·  스트레스 +%d",
+    "en": "Next  %d boxes  ·  Health −%d  ·  Stress +%d",
+    "ja": "次の勤務  %d箱  ·  体力 −%d  ·  ストレス +%d",
+    "zh-CN": "下班次 %d 箱  ·  体力 −%d  ·  压力 +%d",
+    "zh-TW": "下班次 %d 箱  ·  體力 −%d  ·  壓力 +%d"
+  },
+  "base": {
+    "ko": "새벽 고정조  ·  출고",
+    "en": "Dawn crew  ·  Dispatch",
+    "ja": "早朝の定期便  ·  出荷",
+    "zh-CN": "凌晨固定班  ·  出库",
+    "zh-TW": "凌晨固定班  ·  出貨"
+  },
+  "due": {
+    "ko": "이번 근무 일당",
+    "en": "This shift",
+    "ja": "今回の日当",
+    "zh-CN": "本次日薪",
+    "zh-TW": "本次日薪"
+  },
+  "next_job": {
+    "ko": "다음 근무",
+    "en": "Next shift",
+    "ja": "次の勤務",
+    "zh-CN": "下一班",
+    "zh-TW": "下一班"
+  },
+  "work_total": {
+    "ko": "이번 주 누적 %s",
+    "en": "Week so far  %s",
+    "ja": "今週の合計 %s",
+    "zh-CN": "本周累计 %s",
+    "zh-TW": "本週累計 %s"
+  }
+}

@@ -70,7 +70,11 @@ static func opportunity(week: int, flags: Dictionary) -> String:
 			for row in book.values():
 				if int(row.get("earned", 0)) > 0:
 					return "apply"
-			if flags.get("warehouse_shift_week", 0) == 3:
+			for work in flags.get(BUDGET.WORK, {}).values():
+				if int(work.get("sorted", 0)) > 0:
+					return "apply"
+			var weekly: Dictionary = flags.get("full_story_flow_preview", {}).get("routine_receipts", {})
+			if weekly.get("8", {}).get("night_shift_worked", false) or weekly.get("3", {}).has("warehouse_pay"):
 				return "apply"
 			return "need"
 		if week == dates[1] and int(flags[PREP].get("submitted", 0)) == dates[0]:

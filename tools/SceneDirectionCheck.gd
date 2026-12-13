@@ -684,6 +684,11 @@ func _check_automatic_terminal_reveal() -> void:
 			func(row: Dictionary) -> bool: return row.get("event_id") == "chapter_card_33"):
 		prepared = _close_prepared_story_root("chapter_card_33")
 	for prior_turn in range(1, 4):
+		# This fixture prepares W4 without rendering the first truck.
+		var kind := FULL_STORY_FLOW.fieldwork_due(prior_turn)
+		if prepared and kind != "":
+			var labor := preload("res://systems/LivingBudget.gd")
+			prepared = labor.record_shift(prior_turn, kind, labor.PIECES[kind], 0)
 		if not prepared or not FULL_STORY_FLOW.apply_background_for_turn(prior_turn):
 			prepared = false
 			break
