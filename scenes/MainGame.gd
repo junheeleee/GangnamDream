@@ -22824,7 +22824,7 @@ func _ending_add_finale_stage(parent: VBoxContainer) -> void:
 	canvas.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	frame.add_child(canvas)
 	var art := _ending_cg_path
-	var title := _fmt(str(_ending_data.get("title", _tr("엔딩", "Ending"))))
+	var title: String = _fmt(str(_ending_data.get("title", _tr("엔딩", "Ending"))))
 	if _ending_finale_beat_index < _ending_work.get("beats", []).size():
 		art = ImageRegistry.get_background(_ending_work.images[_ending_finale_beat_index])
 		title = _ending_work.titles[_ending_finale_beat_index]
