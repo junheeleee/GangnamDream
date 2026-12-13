@@ -1,5 +1,7 @@
 # CODEX_QUEUE.md — Codex 작업 대기열·실행 스펙
 
+[~] 착수 — [다섯 해의 기억](queue_active/ORDER-844.md) · 만지는 파일은 844의 12월 14일 범위 참조.
+
 [x] [음악](AUDIO_QA.md)
 
 [x] [첫해 경마](queue_active/ORDER-839.md)

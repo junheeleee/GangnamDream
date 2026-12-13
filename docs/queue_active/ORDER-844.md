@@ -161,3 +161,10 @@
 [x] [마지막 인계](../queue_archive/ORDER-844-LAST-SHIFT.md).
 
 [x] [수치·정리](../queue_archive/ORDER-844-STATUS.md) 다음은 실기 확인.
+
+## 2026-12-14 · 다섯 해의 기억
+
+[~] 착수 — 사용자 10유형 실측 뒤 여섯 과제 승인. C1·C2·C6. 직장 발령·귀향·관계·손익이 결말과 후일담에 남도록 하고, 후반 일정·자본·피로·교제 간격을 함께 대조한다. 제품 저장을 재사용하지 않는다.
+
+만지는 파일 — scenes/MainGame.gd, scenes/ui/{FreeActivities,WorkShift,LivingPlan}.gd, systems/{LifeReview,LifeDecisions,CareerAfterword,CareerLife,LivingBudget,FounderContract,TradingSession,YearFiveFilm}.gd, autoloads/GameState.gd, locale/life_review.json, tools/LifeReviewCheck.{gd,tscn}, tools/public_year_one_scope.json, CLAUDE.md, docs/{CODEX_QUEUE,WORK_LOG,DECISIONS,BALANCE,ROMANCE_SYSTEM,CHOICE_CONSEQUENCE_SYSTEM}.md, 이 문서.
+검증 — 기본 10유형 240주와 반대 선택, 조기 결말·저장·번역·주간 정산, 5언어 표면과 기존 경로. 이전 2b92ded01.
