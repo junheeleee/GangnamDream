@@ -136,10 +136,55 @@ static func terms(calendar: Dictionary, pick: int) -> String:
 	return text("relay_terms") % [_dates(calendar, option[0]), option[1], option[2], LocaleManager.format_whole_won(option[3])]
 
 
+# The plain reading remains available to history and text-only consumers.
+# Pass signed amounts separately so clients never infer prices from prose.
+static func card(key: String) -> String:
+	return text("card_" + key)
+
+
+static func first_terms() -> Array:
+	return [{"when": card("today"), "mind": -3, "note": card("reward"), "won": 180000},
+		{"when": card("today"), "mind": 3, "intel": 2, "note": card("free")}]
+
+
+static func delegate_terms(calendar: Dictionary, year: int) -> Dictionary:
+	if year != 2 or not calendar.fresh: return {"when": card("today"), "mind": 4, "note": card("free")}
+	if not calendar.relay: return {"when": text("delegate")}
+	return {"dates": card("check") % _dates(calendar, HANDOVER[calendar.job][0]), "hp": -3, "mind": -5,
+		"note": card("next") % calendar.review}
+
+
+static func _review_terms(kind: String, calendar: Dictionary) -> Array:
+	var keep := {"when": card("keep"), "note": card("same")}
+	match kind:
+		"return":
+			if not calendar.relay:
+				var extra := [calendar.mid + 3, calendar.mid + 4]
+				return [{"dates": card("days") % _dates(calendar, extra), "hp": -3, "mind": -5,
+					"note": card("more"), "won": COVER}, keep]
+			var options := []
+			for i in [1, 2]:
+				var row: Array = HANDOVER[calendar.job][i]
+				options.append({"dates": card("days") % _dates(calendar, row[0]),
+					"hp": -row[1], "mind": -row[2], "note": card("bonus"), "won": row[3]})
+			return options
+		"audit":
+			return [{"when": card("two"), "hp": -1, "mind": -3, "note": card("more"), "won": EXTRA}, keep]
+		"split":
+			return [keep, {"when": card("less"), "hp": 1, "mind": 2, "note": card("split"), "won": -SHARE}]
+		"front":
+			return [{"when": card("double"), "note": card("skip")}, keep]
+	return []
+
+
 static func incident_scene(id: String, job: String, bg: String, stats: String) -> Dictionary:
 	var key := job + "_incident"
 	var rule: Array = INCIDENT[job]
-	return {"id": id, "bg": bg, "chapter": key, "choices": [review_label(key, 0), review_label(key, 1)],
+	return {"id": id, "bg": bg, "chapter": key,
+		"story": text(job + "_left" + str(rule[0])) + "\n" + text(key),
+		"terms": [{"when": card("plus"), "hp": -rule[2], "mind": -rule[3], "note": card("more"), "won": rule[4]},
+			{"when": card("as_is"), "note": card("same")}],
+		"choices": [review_label(key, 0), review_label(key, 1)],
 		"text": text(job + "_left" + str(rule[0])) + "\n" + text(key) + "\n" + text("incident_terms") % [rule[2], rule[3], LocaleManager.format_whole_won(rule[4])] + "\n" + stats}
 
 
@@ -153,6 +198,7 @@ static func question(id: String, job: String, kind: String, bg: String, stats: S
 		else:
 			detail = detail % [calendar.shifts[calendar.mid + 3], calendar.shifts[calendar.mid + 4]]
 	return {"id": id, "chapter": key, "bg": bg,
+		"story": text(key), "terms": _review_terms(kind, calendar),
 		"text": text(key) + "\n" + detail + "\n" + stats,
 		"choices": [review_label(key, 0), review_label(key, 1)]}
 

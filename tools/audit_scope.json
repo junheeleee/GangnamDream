@@ -4937,6 +4937,7 @@
       "paths": [
         "systems/CareerYears.gd", "locale/career_years.json",
         "systems/CareerTiming.gd", "locale/career_timing.json",
+        "scenes/ui/WorkChoice.gd", "scenes/fx/YearOneReading.gd",
         "systems/CareerAfterword.gd", "locale/career_afterword.json", "systems/LivingBudget.gd",
         "systems/CareerLife.gd", "locale/career_life.json", "systems/CareerContract.gd",
         "systems/LivingBudget.gd", "systems/JobSystem.gd", "systems/GambleStakeLadder.gd",

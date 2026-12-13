@@ -726,7 +726,7 @@ func _full_story_continue_week(expected_turn: int) -> void:
 		var day := CAREER_LIFE.scene(expected_turn)
 		if not day.is_empty() and not FULL_STORY_FLOW.snapshot().routine_receipts.has(str(expected_turn)):
 			_planning = true
-			var pick := await _field_reading(day.text, day.choices, day.bg)
+			var pick := await _field_reading(day.get("story", day.text), day.choices, day.bg, day)
 			var outcome := CAREER_LIFE.commit(expected_turn, day.id, pick)
 			if not outcome.is_empty():
 				await _field_reading(outcome, [], day.bg)
@@ -7239,10 +7239,11 @@ const FIELD_READING := preload("res://scenes/fx/YearOneReading.gd")
 const CAREER_LIFE := preload("res://systems/CareerLife.gd")
 
 
-func _field_reading(text: String, options: Array = [], backdrop := "current_housing") -> int:
+func _field_reading(text: String, options: Array = [], backdrop := "current_housing", work: Dictionary = {}) -> int:
 	var reading := FIELD_READING.new()
 	add_child(reading)
 	reading.choices.assign(options)
+	reading.work = work
 	reading.present(text, backdrop)
 	SceneTransition.fade_in()
 	await reading.finished

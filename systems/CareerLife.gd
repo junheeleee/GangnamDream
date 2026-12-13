@@ -223,7 +223,9 @@ static func scene(week: int) -> Dictionary:
 	if key == "shop_books" and _breakfast(): prompt += "\n" + line("breakfast")
 	if key == "office_offer" and answer("office_case2") == 1: prompt += "\n" + line("route_credit")
 	if key == "buy_shop": prompt += "\n" + line("payback")
-	if key == "support" and _on_product_payroll(): prompt += "\n" + YEARS.words("oncall")
+	if key == "support":
+		prompt += "\n" + YEARS.CLOCK.card("estimate")
+		if _on_product_payroll(): prompt += "\n" + YEARS.words("oncall")
 	if key == "invoice":
 		prompt += "\n" + line("wage" if GameState.current_job.get("work_title") == "options" else "dividend")
 	if key == "renew":
@@ -256,13 +258,50 @@ static func scene(week: int) -> Dictionary:
 			if answer(lead) >= 0: echo = line("lead" + str(answer(lead)))
 		"ledger", "reserve", "buy_shop", "table":
 			echo = line("liquid") % BUDGET.won(roundi(GameState.money))
-	if week in PROJECT_WEEKS and key != "support": prompt += "\n" + line("work_terms")
+	var story := prompt
+	var cards := []
+	if key == "support" or key == "renew":
+		cards = _shop_terms(key)
+		if key == "renew":
+			story = line(key) + "\n" + YEARS.CLOCK.card("first") % line("invoice_" + ("a" if answer("invoice") == 0 else "b"))
+			if _on_product_payroll() and answer("support") == 1: story += "\n" + YEARS.words("oncall")
+	elif week in PROJECT_WEEKS:
+		prompt += "\n" + line("work_terms")
+		cards = YEARS.CLOCK.first_terms()
+	if not echo.is_empty() and key not in ["ledger", "reserve", "buy_shop", "table"]:
+		story = echo + "\n\n" + story
 	if not echo.is_empty(): prompt = echo + "\n\n" + prompt
-	return {"id": key, "text": prompt, "bg": BG[where], "choices": [line(key+"_a"), line(key+"_b")]}
+	return {"id": key, "story": story, "terms": cards, "text": prompt, "bg": BG[where], "choices": [line(key+"_a"), line(key+"_b")]}
 
 
 static func _breakfast() -> bool:
 	return field() == "store" and answer("buy_shop") == 0 and answer("store_case1") >= 0 and answer("store_case2") >= 0
+
+
+static func _support_cost(pick: int) -> int:
+	return 350000 if pick == 0 else 100000
+
+
+static func _renewal_fee(pick: int) -> int:
+	var amount := 900000 if answer("invoice") == pick else 450000
+	if pick == 1 and answer("invoice") == 1 and answer("support") >= 0:
+		amount += 950000 - _support_cost(answer("support"))
+	return amount
+
+
+static func _shop_terms(key: String) -> Array:
+	var result := []
+	for pick in [0, 1]:
+		var item := {"note": YEARS.CLOCK.card("net_month" if _on_product_payroll() else "net_once")}
+		var duty: int = pick if key == "support" else (answer("support") if pick == 1 and answer("invoice") == 1 else -1)
+		item["won"] = 950000 - _support_cost(pick) if key == "support" else _renewal_fee(pick)
+		if duty == 1:
+			item["when"] = YEARS.CLOCK.card("start")
+			item["mind"] = -5
+		else:
+			item["when"] = YEARS.CLOCK.card("external" if duty == 0 else "no_call")
+		result.append(item)
+	return result
 
 
 static func _on_product_payroll() -> bool:
@@ -304,12 +343,11 @@ static func commit(week: int, id: String, pick: int) -> String:
 			else:
 				gain = 240000 if a else 120000
 		"renew":
-			var fee := 900000 if answer("invoice") == pick else 450000
+			var fee := _renewal_fee(pick)
 			if not a and answer("invoice") == 1 and answer("support") >= 0:
-				var support_cost := 350000 if answer("support") == 0 else 100000
+				var support_cost := _support_cost(answer("support"))
 				records[id]["client_fee"] = 950000
 				records[id]["support_cost"] = support_cost
-				fee += 950000 - support_cost
 				if answer("support") == 1: GameState.modify_stat("mental", -5)
 			if _on_product_payroll():
 				set_role("partner", fee)

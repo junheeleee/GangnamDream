@@ -185,6 +185,8 @@ func _second_shop() -> void:
 					var day := LIFE.scene(week)
 					check(not day.is_empty(), "second shop " + str(week))
 					if day.is_empty(): return
+					if week == 164:
+						check(day.terms[support].won == (600000 if support == 0 else 850000), "wrong support quote")
 					LIFE.commit(week, day.id, support if week == 164 else 1)
 				GameState.turn = 174
 				var restored: Dictionary = GameState.serialize().duplicate(true)
@@ -192,6 +194,8 @@ func _second_shop() -> void:
 				var cash: float = GameState.money
 				var pay: float = GameState.monthly_income
 				var fee := 450000 if renew == 0 else 900000 + (600000 if support == 0 else 850000)
+				var offer: Dictionary = LIFE.scene(174).terms[renew]
+				check(offer.won == fee and offer.get("mind", 0) == (-5 if support == 1 and renew == 1 else 0), "wrong renewal card")
 				check(not LIFE.commit(174, "renew", renew).is_empty(), "renewal missing")
 				check(LIFE.commit(174, "renew", renew).is_empty(), "duplicated renewal")
 				check(GameState.money == cash + (fee if split else 0) and GameState.monthly_income == pay + (0 if split else fee), "support ledger")
@@ -357,6 +361,9 @@ func _calendars() -> void:
 					var pick := int(handoff) if is_offer else first_answer
 					check(week not in [98, 113, 126, 139, 142, 157, 174, 187, 188, 191, 192, 204, 222, 227, 234], "conflict " + key)
 					check(day.choices[0] != day.choices[1] and not day.text.contains("%d"), "copy " + key)
+					check(not day.story.is_empty() and not day.story.contains(YEARS.words("body") % [GameState.health, GameState.mental]), "inline stats " + key)
+					if not (y == 2 and key.ends_with("_close")):
+						check(day.terms.size() == 2, "missing choice costs " + key)
 					slots.append(week)
 					var before: float = GameState.money
 					var reply := LIFE.commit(week, key, pick)
@@ -380,6 +387,8 @@ func _calendars() -> void:
 						if kind == "split" and pick: delta = -150000
 						if kind == "return":
 							delta = option[3]
+							var offer: Dictionary = day.terms[pick]
+							check(offer.won == delta and offer.hp == -option[1] and offer.mind == -option[2] and offer.has("dates"), "wrong card " + key)
 							check(day.text.contains(YEARS.CLOCK.terms(YEARS.schedule(y), pick)), "unquoted duty")
 						check(YEARS.memory(YEARS.prefix(y)).contains(day.choices[pick]), "review not remembered " + key)
 						check(YEARS.pressure(week) != Vector2i.ZERO, "free adjustment")
@@ -390,6 +399,7 @@ func _calendars() -> void:
 							check(LIFE.scene(week).is_empty() and YEARS.pressure(week) != Vector2i.ZERO, "replay after reload")
 					elif key.ends_with("_incident"):
 						incidents += 1
+						check(day.terms[0].hp == -branch[2] and day.terms[0].mind == -branch[3] and day.terms[0].won == branch[4] and not day.terms[1].has("won"), "wrong extra cost " + key)
 						check(follow and week == YEARS.schedule(y).shifts[branch[1]], "wrong incident " + id)
 						if not pick: delta += branch[4]
 						check(YEARS.memory(YEARS.prefix(y)).contains(day.choices[pick]), "lost intervention")

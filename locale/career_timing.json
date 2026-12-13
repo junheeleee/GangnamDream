@@ -1482,5 +1482,285 @@
     "ja": "自動削除を止めて警告を試す",
     "zh-CN": "暂停自动删除，测试提醒",
     "zh-TW": "暫停自動刪除，測試提醒"
+  },
+  "card_hp": {
+    "ko": "체력",
+    "en": "Health",
+    "ja": "体力",
+    "zh-CN": "体力",
+    "zh-TW": "體力"
+  },
+  "card_mind": {
+    "ko": "멘탈",
+    "en": "Mental",
+    "ja": "メンタル",
+    "zh-CN": "心态",
+    "zh-TW": "心態"
+  },
+  "card_bank": {
+    "ko": "현금 잔액",
+    "en": "Cash balance",
+    "ja": "所持金",
+    "zh-CN": "现金余额",
+    "zh-TW": "現金餘額"
+  },
+  "card_intel": {
+    "ko": "지능",
+    "en": "Intellect",
+    "ja": "知力",
+    "zh-CN": "智力",
+    "zh-TW": "智力"
+  },
+  "card_today": {
+    "ko": "이번 주",
+    "en": "This week",
+    "ja": "今週",
+    "zh-CN": "本周",
+    "zh-TW": "本週"
+  },
+  "card_plus": {
+    "ko": "이번 주 추가",
+    "en": "Extra this week",
+    "ja": "今週の追加",
+    "zh-CN": "本周额外",
+    "zh-TW": "本週額外"
+  },
+  "card_bonus": {
+    "ko": "마감 수당",
+    "en": "Closing pay",
+    "ja": "完了手当",
+    "zh-CN": "完工补贴",
+    "zh-TW": "完工津貼"
+  },
+  "card_more": {
+    "ko": "마감 때 추가",
+    "en": "Extra at close",
+    "ja": "完了時に加算",
+    "zh-CN": "完工时另加",
+    "zh-TW": "完工時另加"
+  },
+  "card_as_is": {
+    "ko": "추가 부담 없음",
+    "en": "No extra effort",
+    "ja": "追加の負担なし",
+    "zh-CN": "无额外负担",
+    "zh-TW": "無額外負擔"
+  },
+  "card_same": {
+    "ko": "기존 수당 유지",
+    "en": "Keep agreed pay",
+    "ja": "手当はそのまま",
+    "zh-CN": "补贴不变",
+    "zh-TW": "津貼不變"
+  },
+  "card_keep": {
+    "ko": "기존 일정 유지",
+    "en": "Keep the schedule",
+    "ja": "日程はそのまま",
+    "zh-CN": "进度不变",
+    "zh-TW": "進度不變"
+  },
+  "card_days": {
+    "ko": "%s주 근무",
+    "en": "Weeks %s",
+    "ja": "第%s週に勤務",
+    "zh-CN": "第%s周值班",
+    "zh-TW": "第%s週值班"
+  },
+  "card_check": {
+    "ko": "%s주 점검",
+    "en": "Check in on weeks %s",
+    "ja": "第%s週に確認",
+    "zh-CN": "第%s周回访",
+    "zh-TW": "第%s週回訪"
+  },
+  "card_end": {
+    "ko": "%d주 마감",
+    "en": "Due week %d",
+    "ja": "第%d週に完了",
+    "zh-CN": "第%d周收尾",
+    "zh-TW": "第%d週收尾"
+  },
+  "card_payday": {
+    "ko": "오늘 지급",
+    "en": "Paid today",
+    "ja": "本日支給",
+    "zh-CN": "今天发放",
+    "zh-TW": "今天發放"
+  },
+  "card_reward": {
+    "ko": "수당",
+    "en": "Bonus",
+    "ja": "手当",
+    "zh-CN": "补贴",
+    "zh-TW": "津貼"
+  },
+  "card_next": {
+    "ko": "%d주에 남은 일과 수당 결정",
+    "en": "Terms reviewed in week %d",
+    "ja": "第%d週に残りの仕事と手当を決定",
+    "zh-CN": "第%d周再定工作和补贴",
+    "zh-TW": "第%d週再定工作和津貼"
+  },
+  "card_free": {
+    "ko": "수당 없음",
+    "en": "No bonus",
+    "ja": "手当なし",
+    "zh-CN": "无补贴",
+    "zh-TW": "無津貼"
+  },
+  "card_off": {
+    "ko": "이틀 휴무",
+    "en": "Two days off",
+    "ja": "2日休み",
+    "zh-CN": "休息两天",
+    "zh-TW": "休息兩天"
+  },
+  "card_mentor": {
+    "ko": "야간 4주 · 매주",
+    "en": "Weekly for 4 weeks",
+    "ja": "夜勤4週・毎週",
+    "zh-CN": "值夜4周，每周",
+    "zh-TW": "值夜4週，每週"
+  },
+  "card_train": {
+    "ko": "다음 해에 도움을 받는다",
+    "en": "Help next year",
+    "ja": "来年は応援あり",
+    "zh-CN": "明年有人协助",
+    "zh-TW": "明年有人協助"
+  },
+  "card_month": {
+    "ko": "월급",
+    "en": "Monthly pay",
+    "ja": "月給",
+    "zh-CN": "月薪",
+    "zh-TW": "月薪"
+  },
+  "card_hand": {
+    "ko": "오늘 밤부터 교대",
+    "en": "Hand over tonight",
+    "ja": "今夜から交代",
+    "zh-CN": "今晚交班",
+    "zh-TW": "今晚交班"
+  },
+  "card_rest": {
+    "ko": "다음 주 비번",
+    "en": "Next week off",
+    "ja": "来週は休み",
+    "zh-CN": "下周轮休",
+    "zh-TW": "下週輪休"
+  },
+  "card_rotation": {
+    "ko": "3주 당번 · 1주 휴식",
+    "en": "3 weeks on · 1 off",
+    "ja": "当番3週・休み1週",
+    "zh-CN": "值三周 · 休一周",
+    "zh-TW": "值三週 · 休一週"
+  },
+  "card_two": {
+    "ko": "이번·다음 근무 각각",
+    "en": "Each of 2 shifts",
+    "ja": "今回・次回の各回",
+    "zh-CN": "本次和下次各",
+    "zh-TW": "本次和下次各"
+  },
+  "card_skip": {
+    "ko": "8·9번째 근무 면제",
+    "en": "Shifts 8 and 9 off",
+    "ja": "8・9回目は休み",
+    "zh-CN": "免第8、9次",
+    "zh-TW": "免第8、9次"
+  },
+  "card_less": {
+    "ko": "남은 근무마다 절약",
+    "en": "Saved per shift left",
+    "ja": "残りの勤務ごとに軽減",
+    "zh-CN": "余下每次少耗",
+    "zh-TW": "餘下每次少耗"
+  },
+  "card_no_call": {
+    "ko": "야간 당번 없음",
+    "en": "No night duty",
+    "ja": "夜間当番なし",
+    "zh-CN": "不用值夜班",
+    "zh-TW": "不用值夜班"
+  },
+  "card_shift": {
+    "ko": "근무 주마다",
+    "en": "Per week worked",
+    "ja": "勤務週ごと",
+    "zh-CN": "每个工作周",
+    "zh-TW": "每個工作週"
+  },
+  "card_split": {
+    "ko": "수당에서 분담",
+    "en": "Share from bonus",
+    "ja": "手当から分担",
+    "zh-CN": "补贴中分出",
+    "zh-TW": "津貼中分出"
+  },
+  "card_cycle": {
+    "ko": "당번인 세 주는 체력 −1씩, 멘탈은 −4·−3·−3.",
+    "en": "Three duty weeks cost 1 health each and 4, 3 then 3 mental.",
+    "ja": "当番の3週は毎回体力−1、メンタルは順に−4・−3・−3。",
+    "zh-CN": "值班三周每次体力−1，心态依次−4、−3、−3。",
+    "zh-TW": "值班三週每次體力−1，心態依序−4、−3、−3。"
+  },
+  "card_double": {
+    "ko": "이번과 다음 근무 부담 두 배",
+    "en": "Double effort for two shifts",
+    "ja": "今回と次回は負担2倍",
+    "zh-CN": "本次和下次负担翻倍",
+    "zh-TW": "本次和下次負擔加倍"
+  },
+  "card_each": {
+    "ko": "매회",
+    "en": "Per shift",
+    "ja": "毎回",
+    "zh-CN": "每次",
+    "zh-TW": "每次"
+  },
+  "card_estimate": {
+    "ko": "공용으로 갱신할 때만 적용된다. 지금은 견적만 받는다.",
+    "en": "A quote only. It applies if we renew on shared terms.",
+    "ja": "今は見積もりだけ。共通版で更新したときのみ適用される。",
+    "zh-CN": "现在只看报价。只有续约通用版才生效。",
+    "zh-TW": "現在只看報價。只有續約通用版才生效。"
+  },
+  "card_net_month": {
+    "ko": "월 순증액",
+    "en": "Monthly increase",
+    "ja": "月額の増加分",
+    "zh-CN": "每月净增",
+    "zh-TW": "每月淨增"
+  },
+  "card_net_once": {
+    "ko": "한 번만 지급",
+    "en": "One-time payment",
+    "ja": "一度だけ支給",
+    "zh-CN": "一次性支付",
+    "zh-TW": "一次性支付"
+  },
+  "card_start": {
+    "ko": "갱신 첫날",
+    "en": "On renewal",
+    "ja": "更新初日",
+    "zh-CN": "续约首日",
+    "zh-TW": "續約首日"
+  },
+  "card_first": {
+    "ko": "첫 계약 · %s",
+    "en": "Original deal · %s",
+    "ja": "最初の契約・%s",
+    "zh-CN": "原合同 · %s",
+    "zh-TW": "原合約 · %s"
+  },
+  "card_external": {
+    "ko": "야간 지원 위탁",
+    "en": "Night cover hired",
+    "ja": "夜間は委託",
+    "zh-CN": "夜班外包",
+    "zh-TW": "夜班外包"
   }
 }

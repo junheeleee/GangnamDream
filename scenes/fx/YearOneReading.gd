@@ -2,6 +2,9 @@ extends ColorRect
 ## Illustrated reading with optional closing choices.
 signal finished
 
+const Work := preload("res://scenes/ui/WorkChoice.gd")
+var work: Dictionary = {}
+var _center: CenterContainer
 var pages: PackedStringArray
 var page_index := 0
 var choices: Array[String] = []
@@ -30,6 +33,7 @@ func present(text: String, background: String = "", arm_immediately: bool = true
 		image.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		image.modulate = Color(0.79, 0.79, 0.79)
 	var center := CenterContainer.new()
+	_center = center
 	add_child(center)
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	center.offset_bottom = -48
@@ -42,7 +46,11 @@ func present(text: String, background: String = "", arm_immediately: bool = true
 	paper.shadow_color = Color(0, 0, 0, 0.25)
 	paper.shadow_size = 8
 	mat.add_theme_stylebox_override("panel", paper)
-	mat.add_child(passage)
+	if work.is_empty():
+		mat.add_child(passage)
+	else:
+		Work.mount(mat, passage)
+		center.offset_bottom = -24 - Work.height(work.get("terms", []))
 	passage.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	resized.connect(_fit_passage)
 	_fit_passage()
@@ -69,6 +77,13 @@ func present(text: String, background: String = "", arm_immediately: bool = true
 
 func _fit_passage() -> void:
 	var viewport_width := get_viewport_rect().size.x
+	if not work.is_empty():
+		var span := minf(Work.WIDTH, viewport_width - Work.EDGE * 2)
+		mat.custom_minimum_size.x = span
+		UIStyle.override_font_size(passage, "font_size", 25 if viewport_width >= 1100 else 21)
+		for button in choice_buttons:
+			button.custom_minimum_size.x = (span - Work.GAP) / 2.0
+		return
 	mat.custom_minimum_size.x = minf(850.0, viewport_width * 0.86)
 	passage.add_theme_font_size_override("font_size", 24 if viewport_width >= 1100 else 21)
 
@@ -120,13 +135,17 @@ func _offer_choices() -> void:
 	row.offset_right = -30
 	row.offset_bottom = -24
 	row.grow_vertical = GROW_DIRECTION_BEGIN
-	row.add_theme_constant_override("separation", 12)
+	var terms: Array = work.get("terms", [])
+	var detailed := terms.size() == choices.size()
+	UIStyle.override_constant(row, "separation", 12 if work.is_empty() else Work.GAP)
 	for i in choices.size():
 		var button := Button.new()
 		button.text = choices[i]
 		button.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		button.custom_minimum_size = Vector2(minf(440, (get_viewport_rect().size.x - 80) / 2.0), 64)
 		UIStyle.override_font_size(button, "font_size", 18)
+		if not work.is_empty():
+			Work.decorate(button, terms[i] if detailed else {}, (mat.custom_minimum_size.x - Work.GAP) / 2.0, Work.height(terms))
 		button.disabled = true
 		row.add_child(button)
 		choice_buttons.append(button)
@@ -136,6 +155,9 @@ func _offer_choices() -> void:
 			selected_option = i
 			_release_page())
 	row.offset_top = -24 - row.get_combined_minimum_size().y
+	if not work.is_empty():
+		_center.offset_bottom = row.offset_top
+		row.resized.connect(func(): _center.offset_bottom = -24 - row.size.y)
 	await get_tree().process_frame
 	while Input.is_action_pressed("ui_accept") or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 		await get_tree().process_frame

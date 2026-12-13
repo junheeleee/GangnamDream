@@ -189,6 +189,8 @@ static func closing(year: int, reply: Dictionary) -> String:
 static func scene(week: int, key: String, terms: String, bg: String) -> Dictionary:
 	var body := ""
 	var prose := key
+	var story := ""
+	var cards := []
 	var year := floori(float(week - 97) / 48)
 	var plan := schedule(year) if not key.begins_with("relief_") else {}
 	if key.ends_with("_incident"):
@@ -198,13 +200,21 @@ static func scene(week: int, key: String, terms: String, bg: String) -> Dictiona
 		return CLOCK.question(key, GameState.current_job.id, kind, bg, words("body") % [GameState.health, GameState.mental], plan)
 	if not key.begins_with("relief_") and key == prefix(year):
 		prose = chapter(year)
-		body = words(prose) + "\n" + terms
+		story = words(prose)
+		cards = CLOCK.first_terms()
+		body = story + "\n" + terms
 	elif key.contains("_take"):
 		var detail := conditions(year)
 		prose = chapter(year) + "_take" + str(int(row(prefix(year)).pick))
 		body = words(chapter(year) + "_reply" + str(int(row(prefix(year)).pick)))
 		if detail.shared: body += "\n" + words("shared")
 		if detail.covered: body += "\n" + extra("covered")
+		story = body
+		if plan.fresh: story += "\n" + CLOCK.text("pattern" + str(plan.pattern)) + " · " + CLOCK.card("end") % plan.finish
+		var take := {"when": CLOCK.card("shift"), "hp": -detail.hp, "mind": -detail.strain,
+			"note": CLOCK.card("bonus"), "won": detail.pay}
+		if not plan.fresh or plan.relay or year != 2:
+			cards = [take, CLOCK.delegate_terms(plan, year)]
 		var fee := LocaleManager.format_whole_won(detail.pay)
 		if plan.fresh:
 			body += "\n" + CLOCK.text("pattern" + str(plan.pattern)) + " · " + CLOCK.text("quote") % [plan.finish, fee, detail.hp, detail.strain]
@@ -225,9 +235,15 @@ static func scene(week: int, key: String, terms: String, bg: String) -> Dictiona
 
 		match year:
 			0:
+				story = body + extra("cover")
+				cards = [{"when": CLOCK.card("as_is"), "note": CLOCK.card("payday"), "won": task.pay},
+					{"when": CLOCK.card("off"), "hp": 10, "mind": 12, "note": CLOCK.card("payday"), "won": int(task.pay) / 2}]
 				body += words("balance") % [amount, LocaleManager.format_whole_won(int(task.pay) / 2)] + "\n" + extra("cover")
 			1:
 				prose = "mentor"
+				story = body + extra("fee") % amount
+				cards = [{"when": CLOCK.card("mentor"), "hp": -1, "mind": -2, "note": CLOCK.card("reward"), "won": PREMIUM},
+					{"when": CLOCK.card("no_call"), "note": CLOCK.card("train")}]
 				body += extra("mentor") % amount
 			2:
 				prose = str(task.job) + "_signature"
@@ -236,10 +252,14 @@ static func scene(week: int, key: String, terms: String, bg: String) -> Dictiona
 				elif plan.relay: body += CLOCK.text("relay_pay") % LocaleManager.format_whole_won(task.get("pay", 0))
 				else: body += CLOCK.text("paid_back") if task.get("pay", 0) > 0 else extra("no_fee")
 	else:
+		story = words(key) + "\n" + CLOCK.card("cycle")
+		cards = [{"when": CLOCK.card("hand"), "note": CLOCK.card("month"), "won": -SWITCH},
+			{"when": CLOCK.card("rest"), "note": CLOCK.card("rotation")}]
 		body = words(key) + "\n" + words("switch")
 		bg = "office_night"
+	if cards.is_empty(): story = body
 	body += "\n" + words("body") % [GameState.health, GameState.mental]
-	return {"id": key, "bg": bg, "text": body, "choices": [label(prose, 0), label(prose, 1)], "chapter": prose}
+	return {"id": key, "bg": bg, "story": story, "terms": cards, "text": body, "choices": [label(prose, 0), label(prose, 1)], "chapter": prose}
 
 
 static func resolve(week: int, pick: int, entry: Dictionary) -> String:
