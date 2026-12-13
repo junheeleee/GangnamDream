@@ -55,8 +55,8 @@ static func _proof() -> Dictionary:
 	for key in f.get("living_weeks", {}):
 		var week: Dictionary = f.living_weeks[key]
 		if not week.get("settled",false) or int(key) >= GameState.turn: continue
-		stats.worked += int(week.worked)
-		if int(week.worked) <= 3 and not week.get("short",false): stats.quiet += 1
+		stats.worked += int(week.get("worked",0))
+		if int(week.get("worked",0)) <= 3 and not week.get("short",false): stats.quiet += 1
 		for row in f.get("dispatch_cover",{}).get(key,[]):
 			if int(row.get("returns",1)) > 0: continue
 			var kind: String = row.get("kind","")
@@ -164,18 +164,21 @@ static func scene(week: int, free: int) -> Dictionary:
 	if week >= 53 and week <= 215 and week % 8 == 5 and not GameState.uses_daeun_shared_home_presentation():
 		var home: String = GameState.housing
 		var next: String = GameState.get_housing_info().get("next","")
-		if next != "" and not log.has("move"+next) and GameState.can_upgrade_housing():
+		var move_id := "move"+next
+		var revisit: bool = pick(move_id)==1 and week >= int(log[move_id].week)+48
+		if next != "" and (not log.has(move_id) or revisit) and GameState.can_upgrade_housing():
 			var price: int = GameState.housing_deposit(next) - GameState.housing_deposit(home)
 			var rent := int(GameState.HOUSING_DATA[next].expense)
 			if free >= price + rent * 2:
 				var move := _offer("move"+next,"move","move", price)
 				move.text = line("move") % [GameState.get_housing_name(next),LocaleManager.format_whole_won(rent)]
+				if revisit: move.text = line("secondroom") + "\n\n" + move.text
 				return move
 	for k in RETURN:
 		var start: String = k+"1"
 		if week < RETURN[k] or not log.has(start) or log.has(k+"2") or week < log[start].week + 14: continue
 		if not _active(k): continue
-		if k in ["office","pro"] and log[start].job != GameState.current_job.get("id",""): continue
+		if k in ["office","pro"] and (log[start].job != GameState.current_job.get("id","") or int(GameState.flags.get("job_started_turn",0)) > int(log[start].week)): continue
 		if k == "crew" and int(CREW.state().get("links",0)) < 2: continue
 		var needs: bool = k in ["office","pro","crew","found","free","trade"] and pick(start)==1
 		var quote := 380000 if k=="found" else 90000
@@ -207,6 +210,8 @@ static func commit(day: Dictionary, choice: int, free: int) -> String:
 	var id: String = live.id
 	var row := {"week":week, "road":live.road,"page":live.page,"pick":choice,"cost":cost,
 		"job":GameState.current_job.get("id","")}
+	if live.road == "move" and log.has(id):
+		row["prior"] = log[id].get("prior",[]) + [log[id].week]
 	if live.road == "move" and choice == 0:
 		if not GameState.upgrade_housing().success: return ""
 	elif cost != 0:
@@ -227,8 +232,10 @@ static func commit(day: Dictionary, choice: int, free: int) -> String:
 	GameState.flags[BOOK] = log
 	var response := line("pinOK") if id == "pin" else line(live.page+str(choice))
 	if id == "trial" and choice == 0: response += "\n\n" + line("brief")
+	if id == "training": response += "\n" + line("qualify") % mini(36,int(_proof()[live.road]))
 	if id == "bid" and choice == 1 and pick("partner") < 0: response += "\n" + line("joint")
 	if cost != 0: response += "\n" + line("spent" if cost > 0 else "sold") % LocaleManager.format_whole_won(absi(cost))
+	if live.road == "move" and choice == 1 and week >= 168: response = line("movePass")
 	if id == "risk" and choice == 1 and live.page != "rescue":
 		response = line("shut" if log.has("closed") else "slow")
 	GameState.add_log(line("record") + " · " + response,"system")
@@ -280,7 +287,12 @@ static func present(ending: Dictionary, work: Dictionary) -> void:
 	var lead := ""
 	if chosen != "":
 		lead = line(_page(chosen)+"After")
-		if neutral or (chosen == "daeun" and ending.id == "with_daeun") or (chosen == "jiyeon" and ending.id == "jiyeon_man"):
+		# A named ending still owns its story and unlock. The player titles
+		# the notebook. A sale, a collapse or a rare finale keeps its headline.
+		if neutral or ending.id in ["with_daeun","jiyeon_man","late_call","sangchul_reckoning",
+				"career_climber","early_retirement","writer","reputation_legend","investment_master","stable_success"]:
+			if not neutral and ending.get("title","") != "" and ending.title != title(chosen):
+				work.aftermath.append(line("otherTitle") % ending.title)
 			ending.title = title(chosen)
 		for road in _achievements():
 			if road != chosen: work.aftermath.append(line(_page(road)+"After"))
@@ -299,8 +311,8 @@ static func present(ending: Dictionary, work: Dictionary) -> void:
 	if book().has("open"):
 		work.aftermath.append(line("sign") % [line(trade()+("Role" if pick("open")==0 else "PartnerRole")), LocaleManager.format_whole_won(earnings())])
 		if working(): work.aftermath.append(line("margin") % LocaleManager.format_whole_won(equity_value()))
-	if pick("transfer") == 0:
-		work.aftermath.append(line("transfer0"))
+	if pick("equity") == 0 or pick("transfer") == 0:
+		work.aftermath.append(line("sold") % LocaleManager.format_whole_won(800000000 if pick("equity") == 0 else 160000000))
 	if _promised() != "":
 		work.aftermath.append(GameState.notebook_motive_sentence()+"\n"+_promised())
 
@@ -314,9 +326,12 @@ static func earnings() -> int:
 static func occupation() -> String:
 	if pick("transfer") == 0: return line("handoff")
 	if working(): return line(trade()+("Role" if pick("open") == 0 else "PartnerRole"))
+	if GameState.flags.get("startup_exit",false): return line("earlyVenture")
 	if not GameState.current_job.is_empty(): return GameState.get_job_display_name()
 	if book().has("closed") or pick("exit") == 1: return line("handoff")
-	if int(CREW.state().get("runs",0)) >= 4: return line("crewRole")
+	if pick("trade2") >= 0 and _chosen() == "trade":
+		return line("tradeRole" if pick("trade2") == 0 else "marketRole")
+	if int(CREW.state().get("runs",0)) >= 4 and int(CREW.state().get("week",0)) >= GameState.turn - 12: return line("crewRole")
 	if _proof().worked >= 48: return line("shiftRole")
 	return ""
 
@@ -342,6 +357,7 @@ static func tooltip() -> String:
 	var hint := GameState.notebook_motive_sentence()
 	if pick("bid")==1 and pick("partner")<0 and GameState.turn <= 176 and GameState.current_job.is_empty(): hint += "\n" + line("joint")
 	if equity_value() > 0: hint += "\n" + line("margin") % LocaleManager.format_whole_won(equity_value())
+	if working(): hint += "\n" + line("quote") % LocaleManager.format_whole_won(margin(trade(),1))
 	if pick("trial") == 0 and pick("open") < 0 and GameState.turn < 177 and pick("bid") < 0 and GameState.current_job.is_empty():
 		hint += "\n" + line("price") % LocaleManager.format_whole_won(FEE[trade()] + 1000000 - (500000 if pick("training") == 0 else 0))
 	return "%s · %s\n%s" % [rung.label,GameState.format_money(rung.target),hint]

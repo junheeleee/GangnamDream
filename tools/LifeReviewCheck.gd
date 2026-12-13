@@ -225,5 +225,9 @@ func _check_paths() -> void:
 		GameState.flags[PATHS.BOOK]=archived
 		_path_choice(230,"pin",2)
 		_expect(PATHS._chosen()==PATHS.book().pin.road, "ignored pinned memory")
+		GameState.turn = 240
+		var work := GameState.CAREER_AFTERWORD.read()
+		var paired := REVIEW.edition({"id":"jiyeon_man","title":"relationship","description":"original"},work)
+		_expect(paired.title == PATHS.title(PATHS._chosen()) and paired.description=="original" and paired.id=="jiyeon_man","relationship masked chosen page")
 	LocaleManager.set_language("ko")
 	print("LIFE_PATHS_CHECKED languages=5 industries=3 alternatives=3")

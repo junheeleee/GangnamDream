@@ -1063,6 +1063,83 @@
     "zh-CN": "签约会带来开支。也可选择保留现金。",
     "zh-TW": "簽約會帶來開支。也可選擇保留現金。"
   },
+  "otherTitle": {
+    "ko": "함께 남은 장면 〈%s〉",
+    "en": "Also in this life · %s",
+    "ja": "もう一つの場面〈%s〉",
+    "zh-CN": "另一幕《%s》",
+    "zh-TW": "另一幕《%s》"
+  },
+  "tradeRole": {
+    "ko": "투자 일지 기고",
+    "en": "Market journal",
+    "ja": "投資日誌の執筆",
+    "zh-CN": "交易日志撰稿",
+    "zh-TW": "交易日誌撰稿"
+  },
+  "marketRole": {
+    "ko": "개인 투자",
+    "en": "Personal investing",
+    "ja": "個人投資",
+    "zh-CN": "个人投资",
+    "zh-TW": "個人投資"
+  },
+  "qualify": {
+    "ko": "독립 심사 · 무반려 근무 %d / 36회",
+    "en": "Clean shifts · %d / 36",
+    "ja": "独立審査・無修正 %d / 36回",
+    "zh-CN": "独立审核 · 无误班次 %d / 36",
+    "zh-TW": "獨立審核 · 無誤班次 %d / 36"
+  },
+  "quote": {
+    "ko": "현재 일에서 재확인 없이 마칠 때마다 추가 이익 %s",
+    "en": "Extra on each clean shift here %s",
+    "ja": "この仕事をミスなく終えると追加利益 %s",
+    "zh-CN": "此工种每班无误多得 %s",
+    "zh-TW": "此工種每班無誤多得 %s"
+  },
+  "secondroom": {
+    "ko": "다른 매물이 나왔다. 이번에도 계약서의 주소부터 읽었다.",
+    "en": "Another room came up. Again I read the address first.",
+    "ja": "別の部屋が出た。今度もまず住所を読んだ。",
+    "zh-CN": "有了别的房源。这次我还是先读了地址。",
+    "zh-TW": "有了別的房源。這次我還是先讀了地址。"
+  },
+  "movePass": {
+    "ko": "이번 방은 보내고 현금을 남겼다.",
+    "en": "I let this room go and kept the money.",
+    "ja": "今回は見送り現金を残した。",
+    "zh-CN": "我放弃这间房，留下现金。",
+    "zh-TW": "我放棄這間房，留下現金。"
+  },
+  "tryRole": {
+    "ko": "이 일을 배우면 내 이름으로 계약할 수 있다. 다른 일을 해도 지금까지의 근무는 남는다.",
+    "en": "Learn this trade to sign in your own name. Past shifts still count if you change jobs.",
+    "ja": "この仕事を覚えれば自分の名で契約できる。職を替えても働いた記録は残る。",
+    "zh-CN": "学会这行就能自己签约。换工作也保留出勤记录。",
+    "zh-TW": "學會這行就能自己簽約。換工作也保留出勤記錄。"
+  },
+  "earlyVenture": {
+    "ko": "공동창업 지분 매각",
+    "en": "Founder sale",
+    "ja": "創業持分売却",
+    "zh-CN": "创业股份出售",
+    "zh-TW": "創業股份出售"
+  },
+  "fund": {
+    "ko": "수첩에 썼던 30억을 처음 넘긴 날, 잔액보다 먼저 주문 시각을 옮겨 적었다.",
+    "en": "The first time my net worth crossed ₩3B, I copied the order time before the balance.",
+    "ja": "純資産が30億を越えた時、残高より先に注文時刻を書き写した。",
+    "zh-CN": "净资产第一次超过三十亿时，我先抄下成交时间，才抄余额。",
+    "zh-TW": "淨資產第一次超過三十億時，我先抄下成交時間，才抄餘額。"
+  },
+  "logEnd": {
+    "ko": "누군가는 오래 남았고 누군가는 잠깐 스쳤다. 수첩은 더는 덮어도 평평해지지 않았다.",
+    "en": "Some stayed and some passed through. The book no longer lay flat.",
+    "ja": "残った人も通り過ぎた人もいた。手帳はもう平らには閉じなかった。",
+    "zh-CN": "有人留下，有人路过。本子再也合不平了。",
+    "zh-TW": "有人留下，有人路過。本子再也合不平了。"
+  },
   "officeGoal": {
     "ko": "팀의 이름",
     "en": "Team byline",
