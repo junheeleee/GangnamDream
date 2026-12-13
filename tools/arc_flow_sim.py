@@ -287,6 +287,7 @@ class State:
         s.housing = "gosiwon"; s.current_job = Job(); s.nav = 500000
         s.portfolio = {}; s.market_prices = {}
         s.deferred_events = []
+        s.dates = {}
         s.chapter5_receipts = {}
         s.chapter5_order = []
         s.chapter5_entry = {}
@@ -725,9 +726,26 @@ def commit_chapter5_finale_choice(S, event_id, choice_indices):
     return True
 
 
+# Read the same week spacing as the runtime. The two early-couple traces
+# must still reach the original milestones. Late pairs also run in Godot.
+with open("systems/LifeDecisions.gd", encoding="utf-8") as stream:
+    intervals = stream.read().split("var ids := ", 1)[1].split("\n\t}", 1)[0]
+    DAEUN_GAPS = json.loads(intervals.rstrip().rstrip(",") + "}")
+
+
+def relationship_ready(S, step, bereaved):
+    if step == "prep" and not bereaved and not S.flags.get("arc_daeun_families_seen"):
+        return False
+    if step == "day" and not S.flags.get("arc_daeun_wedding_seen"):
+        return False
+    return all(S.t >= S.dates.get("arc_daeun_" + event, -100) + gap
+               for event, gap in DAEUN_GAPS[step].items())
+
+
 def evalconds(conds, S):
     for r in conds:
         c = r.strip().rstrip(':')
+        c = c.replace("LIVING.EVENINGS.ready(", "relationship_ready(")
         c = re.sub(r'_mp\.get\([^)]*\)', 'False', c)
         c = re.sub(r'MetaProgression\.meta\.get\([^)]*\)', 'False', c)
         # The two representative 240-week traces model the legacy director,
@@ -752,6 +770,7 @@ def evalconds(conds, S):
         try:
             if not bool(eval(c, {
                 "S": S,
+                "relationship_ready": lambda step, t, gone: t == S.t and relationship_ready(S, step, gone),
                 "f": S.flags,
                 "father_is_passed": father_death_is_monotonic(S),
                 "_has_current_investment_loss": S.has_current_investment_loss,
@@ -1386,6 +1405,7 @@ def run(spine, traj, cast_flag_hook, choice_indices):
                 if root_id in fired:
                     repeats[root_id] = repeats.get(root_id, 1) + 1
                 fired[root_id] = t
+                S.dates[root_id] = t
                 firelog[t] = root_id
                 for fl in own_seen_flags(root_id): S.flags[fl] = True
                 for fl in spine.get(root_id, []): S.flags[fl] = True
