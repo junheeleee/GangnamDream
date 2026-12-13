@@ -76,6 +76,13 @@ func _check_couple() -> void:
 	_expect(REVIEW._couple() == "promise", "engagement became a wedding")
 	GameState.flags["arc_daeun_wedding_day_seen"] = true
 	_expect(REVIEW._couple() == "tomorrow", "late wedding")
+	var receipt := {"title": "base", "id": "with_daeun"}
+	var before := REVIEW.edition(receipt, GameState.CAREER_AFTERWORD.read())
+	for row in GameState.event_log:
+		if row.event_id == "arc_daeun_our_home": row.choice_index = 1
+		if row.event_id == "arc_daeun_wedding_prep": row.choice_index = 2
+	var after := REVIEW.edition(receipt, GameState.CAREER_AFTERWORD.read())
+	_expect(before.title != after.title and after.title == LIFE.line("sharedTitle"), "family finances")
 	GameState.flags["daeun_divorced"] = true
 	_expect(REVIEW._couple() == "", "restored a divorce")
 

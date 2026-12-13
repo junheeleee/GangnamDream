@@ -68,9 +68,14 @@ static func _push(work: Dictionary, words: String, picture: String, title: Strin
 	work.titles.push_front(title)
 
 
-static func _home() -> String:
+static func _house_choice() -> int:
 	var home := pick("arc_daeun_our_home")
 	if home < 0: home = pick("arc_daeun_our_home_father_passed")
+	return home
+
+
+static func _home() -> String:
+	var home := _house_choice()
 	var prep := pick("arc_daeun_wedding_prep")
 	var parts := PackedStringArray()
 	if home in [0, 1]: parts.append(LIFE.line("room" + str(home)))
@@ -93,7 +98,11 @@ static func edition(ending: Dictionary, work: Dictionary) -> Dictionary:
 		missed += int(row.get("short", false))
 	var gigs := GameState.current_job.is_empty() and shifts >= 240
 	if id == "with_daeun" and couple != "":
-		focus = "two" if career == "new" and couple in ["fear", "tomorrow"] else couple
+		focus = couple
+		if couple != "promise" and _house_choice() == 1 and pick("arc_daeun_wedding_prep") == 2:
+			focus = "shared"
+		elif career == "new" and couple in ["fear", "tomorrow"]:
+			focus = "two"
 	elif id == "ordinary_life" and career == "" and father != "":
 		focus = father
 	elif absi(money.get("net", 0)) >= 5000000 and (career == "" or id == "sangchul_reckoning"):
