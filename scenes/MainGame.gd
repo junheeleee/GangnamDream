@@ -353,6 +353,7 @@ func _ready():
 	_init_systems()
 	_build_ui()
 	_connect_signals()
+	ControllerHints.input_mode_changed.connect(_refresh_open_legends.unbind(2))
 	# 경마 미니게임 오버레이 (최상단)
 	racetrack = load("res://scenes/RaceTrack.gd").new()
 	add_child(racetrack)
@@ -6691,6 +6692,32 @@ func _toggle_info_panel():
 			var last = GameState.flags.get("_last_info_tab", 0)
 			info_tabs.current_tab = clampi(last, 0, info_tabs.get_tab_count() - 1)
 		_refresh_info_panel_hint()
+
+# Update the open page in place. Rebuilding it would reset focus, story
+# position or a pending order on a controller swap.
+func _refresh_open_legends() -> void:
+	_refresh_info_panel_hint()
+	if not is_instance_valid(modal_layer) or not modal_layer.visible:
+		return
+	_refresh_people_pad_hint()
+	_refresh_job_pad_hint()
+	_refresh_invest_pad_hint()
+	if is_instance_valid(modal_pad_hint_label):
+		modal_pad_hint_label.visible = _modal_cancelable and ControllerHints.is_pad_active()
+		modal_pad_hint_label.text = _tr("[%s] 뒤로", "[%s] Back") % ControllerHints.east()
+	for button in [_save_load_prev_button, _save_load_next_button]:
+		if not is_instance_valid(button) or not button.is_visible_in_tree():
+			continue
+		if button == _save_load_prev_button:
+			button.text = "[%s]  %s" % [ControllerHints.trigger_l(), _tr("1–5", "1–5")]
+		else:
+			button.text = "%s  [%s]" % [_tr("6–10", "6–10"), ControllerHints.trigger_r()]
+	for button in modal_layer.find_children("*", "Button", true, false):
+		if button.has_meta("ending_back_hint"):
+			button.text = "[%s] %s" % [ControllerHints.trigger_l(), _tr("이전", "Back")]
+		if button.has_meta("ending_next_hint"):
+			button.text = "%s [%s]" % [button.get_meta("ending_next_hint"), ControllerHints.trigger_r()]
+
 
 func _refresh_info_panel_hint() -> void:
 	if not is_instance_valid(_info_pad_hint_label):
@@ -16829,7 +16856,7 @@ func _refresh_people_pad_hint() -> void:
 	_people_pad_hint_label.text = _tr(
 		"[b]패드[/b]  LB/RB 페이지 · ↑↓ 행동 · %s 선택 · %s 뒤로  —  %s",
 		"[b]Pad[/b]  LB/RB Page · ↑↓ Action · %s Select · %s Back  —  %s"
-	) % [ControllerHints.south(), ControllerHints.east(), title]
+	).replace("LB/RB", "%s/%s" % [ControllerHints.shoulder_l(), ControllerHints.shoulder_r()]) % [ControllerHints.south(), ControllerHints.east(), title]
 
 func _handle_people_modal_input(event: InputEvent) -> bool:
 	if event is InputEventKey and (event as InputEventKey).echo:
@@ -20098,7 +20125,7 @@ func _refresh_job_pad_hint() -> void:
 	_job_pad_hint_label.text = _tr(
 		"[b]패드[/b]  LB/RB 티어 · ↑↓ 후보 · %s %s · %s 뒤로  —  %s",
 		"[b]Pad[/b]  LB/RB Tier · ↑↓ Role · %s %s · %s Back  —  %s"
-	) % [ControllerHints.south(), action, ControllerHints.east(), role]
+	).replace("LB/RB", "%s/%s" % [ControllerHints.shoulder_l(), ControllerHints.shoulder_r()]) % [ControllerHints.south(), action, ControllerHints.east(), role]
 
 func _handle_job_modal_input(event: InputEvent) -> bool:
 	if event is InputEventKey and (event as InputEventKey).echo:
@@ -22173,6 +22200,7 @@ func _ending_add_navigation(
 		var back_btn := _button(
 			"[%s] %s" % [ControllerHints.trigger_l(), _tr("이전", "Back")], "#11131a")
 		back_btn.custom_minimum_size = Vector2(150, 46)
+		back_btn.set_meta("ending_back_hint", true)
 		back_btn.pressed.connect(_ending_show_page.bind(_ending_page_index - 1))
 		row.add_child(back_btn)
 	var index_label := _label(
@@ -22187,6 +22215,7 @@ func _ending_add_navigation(
 		"%s [%s]" % [next_text, ControllerHints.trigger_r()], "#17222b")
 	next_btn.custom_minimum_size = Vector2(210, 46)
 	next_btn.set_meta("ending_nav", true)
+	next_btn.set_meta("ending_next_hint", next_text)
 	next_btn.pressed.connect(next_action)
 	row.add_child(next_btn)
 	if _ending_page_index == 2:
@@ -22496,6 +22525,7 @@ func _ending_build_collection_page() -> void:
 	var back_btn := _button(
 		"[%s] %s" % [ControllerHints.trigger_l(), _tr("이전", "Back")], "#11131a")
 	back_btn.custom_minimum_size = Vector2(150, 46)
+	back_btn.set_meta("ending_back_hint", true)
 	back_btn.pressed.connect(_ending_show_page.bind(4))
 	actions.add_child(back_btn)
 	var restart_btn := _button(_tr("다시 시작", "Begin Again"), "#172a22")

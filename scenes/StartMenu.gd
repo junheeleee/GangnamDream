@@ -667,7 +667,17 @@ func _build_ui():
 	else:
 		new_btn.call_deferred("grab_focus")
 
+func _notice_legend() -> String:
+	if ControllerHints.is_pad_active():
+		return "[%s] %s" % [ControllerHints.east(), _tr("닫기", "Close")]
+	return _tr("방향키로 이동·스크롤  ·  Esc 닫기", "Move and scroll with arrow keys  ·  Esc closes")
+
+
 func _refresh_input_hints() -> void:
+	if is_instance_valid(_notices_overlay):
+		var notice := _notices_overlay.find_child("NoticeHint", true, false) as Label
+		if is_instance_valid(notice):
+			notice.text = _notice_legend()
 	if is_instance_valid(_splash_prompt):
 		_splash_prompt.text = ("[%s]  " % ControllerHints.south() + _tr("시작", "START")) \
 			if ControllerHints.is_pad_active() else _tr("아무 키나 누르세요", "PRESS ANY KEY")
@@ -2488,15 +2498,8 @@ func _open_third_party_notices() -> void:
 		HORIZONTAL_ALIGNMENT_LEFT)
 	package_note.name = "ThirdPartyNoticesPackageNote"
 	body.add_child(package_note)
-	var hint_text := (
-		"[%s] %s" % [ControllerHints.east(), _tr("닫기", "Close")]
-		if ControllerHints.is_pad_active()
-		else _tr("방향키로 이동·스크롤  ·  Esc 닫기",
-			"Move and scroll with arrow keys  ·  Esc closes")
-	)
-	var hint := _label(
-		hint_text,
-		12, "#68727e", HORIZONTAL_ALIGNMENT_LEFT)
+	var hint := _label(_notice_legend(), 12, "#68727e", HORIZONTAL_ALIGNMENT_LEFT)
+	hint.name = "NoticeHint"
 	body.add_child(hint)
 
 	_notices_overlay.set_meta("notice_schema", int(data.get("schema_version", 0)))

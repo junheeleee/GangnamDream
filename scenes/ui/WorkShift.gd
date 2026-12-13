@@ -465,6 +465,8 @@ func _input(event: InputEvent) -> void:
 		return
 	if not (event is InputEventKey or event is InputEventMouse or event is InputEventJoypadButton or event is InputEventJoypadMotion):
 		return
+	# This surface consumes the event before the autoload receives it.
+	ControllerHints.track_input_source(event)
 	get_viewport().set_input_as_handled()
 	# Keep the trigger release even while the next load is entering under a fade.
 	var major := ControllerHints.major_direction(event)
@@ -573,7 +575,6 @@ func _input(event: InputEvent) -> void:
 	more_down = false
 	picker_down = 0
 	if event.is_action_pressed("ui_accept"):
-		ControllerHints.track_input_source(event)
 		if phase == "done":
 			_finish(more_focus)
 		elif held:

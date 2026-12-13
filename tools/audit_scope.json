@@ -4929,6 +4929,18 @@
       ]
     },
     {
+      "tool": "tools/DispatchCrewCheck.tscn",
+      "pre_autoload_qa": true,
+      "godot": true,
+      "success_marker": "DISPATCH_CREW_OK",
+      "why": "연차별 현장 작업, 개별 수당, 공동 배송 원장 및 입력 경계",
+      "paths": [
+        "systems/DispatchCrew.gd", "systems/LivingBudget.gd", "scenes/ui/DispatchBoard.gd",
+        "scenes/ui/WorkShift.gd", "scenes/ui/ServiceShift.gd", "locale/dispatch_crew.json",
+        "autoloads/ControllerHints.gd", "tools/DispatchCrewCheck.*", "tools/ChapterStoryCheck.gd"
+      ]
+    },
+    {
       "tool": "tools/LifeReviewCheck.tscn",
       "pre_autoload_qa": true,
       "godot": true,
