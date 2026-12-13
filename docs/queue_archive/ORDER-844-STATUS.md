@@ -5,3 +5,5 @@
 [~] 착수 — 만지는 파일: tools/{YearOneDemoCheck,BaccaratAccountingCheck,TradingFloorFullStoryCheck,CareerLifeCheck}.gd, tools/surface_coherence_audit.py 및 그 기준 파일(개선 시에만). 표시 계약을 새 개별 값과 렌더링 구조에 맞춰 검증한다. 금액·세션·기록 판정 유지.
 
 [~] 착수 — 만지는 파일: 사용자 요청에 따라 위 선언의 scenes/{MainGame,StartMenu,StoryMode,BlackjackTable,TradingFloor}.gd 및 systems/LivingBudget.gd의 미사용 함수, assets/ui/phone/{icon_calendar,icon_device,icon_games,icon_messages,phone_frame_starter,phone_frame_refurbished}와 해당 import 및 README, docs/archive/{DIET_CANDIDATES_callback,DIET_DIAGNOSIS,IP_BIBLE,IP_DESIGN,SPINE_LOOP_DESIGN,SPINE_PROPOSAL,SYSTEM_AUDIT}.md, docs/{CLEANUP_LEDGER,TECH_DEBT}.md, content/meta/release_content_inventory.json, tools/{public_year_one_scope,surface_coherence_baseline,audit_scope}.json 및 참조 검사. 사용 경로와 저장 호환 확인 후 실제 고립된 항목만 별도 커밋으로 정리한다.
+
+[~] 착수 — 만지는 파일: systems/InvestmentSystem.gd. 세 표면에서 원금·평가·손익·추정 문구를 한 번만 포맷하고 각 셀로 보낸다. 매매 산식 불변.
