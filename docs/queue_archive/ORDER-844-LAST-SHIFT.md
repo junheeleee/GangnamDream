@@ -1,5 +1,37 @@
 # 마지막 해 동료에게 남긴 일과 창업팀 야간 연락
 
-[~] 착수 — 만지는 파일: systems/{CareerYears,CareerLife,CareerTiming,CareerAfterword,LivingBudget}.gd, locale/{career_timing,career_years,career_life,career_afterword}.json, tools/CareerLifeCheck.gd, 필요 시 tools/{audit_scope.json,ja_translation_pipeline.py} 및 위 계열 분리 파일, 정본·큐·일지. 사용자 C6. 기존 일터 T2 결정 안에서 직업별 인계 단서와 근무·보상·마지막 독자를 연결한다. 기존 일터와 야간 사무실 배경·현장음 및 읽기 전환 유지, 동료는 기록으로만 보인다. 창업팀은 당번 조정과 수당 차이를 대조한다. 옛 저장과 5개 언어, 15종 양쪽 선택, 5년 비교.
+[x] 15종 인계, 특정 답에서만 이어지는 사건 5종, 야간 비번. systems/{CareerYears,CareerLife,CareerTiming,CareerAfterword}.gd, locale/{career_timing,career_years,career_life}.json, tools/{CareerLifeCheck.gd,audit_scope.json,ja_translation_pipeline.py}, 정본과 큐.
 
-[~] 착수 — 만지는 파일: scenes/MainGame.gd, scenes/fx/YearOneReading.gd, scenes/ui/WorkChoice.gd, locale/career_timing.json, systems/{CareerLife,CareerTiming,CareerYears}.gd, tools/{CareerLifeCheck.gd,audit_scope.json,ja_translation_pipeline.py}, docs/UI_ART_DIRECTION.md. 사진 피드백에 따라 일터 본문·현재 체력과 멘탈 및 잔액·선택별 비용과 지급 시점을 분리한다. 기존 진행·포커스와 저장 호환 유지.
+[x] 일터의 현재 상태·선택별 변화. scenes/MainGame.gd, scenes/fx/YearOneReading.gd, scenes/ui/WorkChoice.gd, 위 일터 데이터와 검사, UI_ART_DIRECTION.md. 5언어.
+
+## 2026.12.13.11
+
+기존 일터 T2의 결정 장면. 인물은 업무 연락과 기록으로 남기고 사무실·일터 배경, 현장음, 읽기 전환을 사용한다. 앞서 무엇을 복구하고 무엇을 보류했는지가 다시 문제가 되는 경로를 만들었다. 이전 계약의 시점과 수당은 유지한다. [근무와 정산](../BALANCE.md), [시각 기준](../UI_ART_DIRECTION.md).
+
+~~~
+도달 경로      : CAREER_UI frames=285 overflow=0 saved=73
+생산자 ↔ 독자   : systems/CareerTiming.gd:32,51,117,206 ↔ systems/CareerYears.gd:152,274 ↔ systems/LivingBudget.gd:337, systems/CareerAfterword.gd:164
+생산자 ↔ 독자   : systems/CareerLife.gd:287,294, systems/CareerYears.gd:149 ↔ scenes/MainGame.gd:729,7242 ↔ scenes/fx/YearOneReading.gd:52 ↔ scenes/ui/WorkChoice.gd:60,103
+바꾸는 상태     : job_06_3_incident W213 B→A HP 92→91, mental 94→89, W221 +210000→+310000
+포기 시 잃는 것 : job_06_3_incident W213, job_06_3_close W221 +100000, job_06_later0 W240
+서사 위치       : C5.job_06_3_incident
+장면 계층       : T2
+닫는 것         : 없음
+~~~
+
+## 5년 대조
+
+한국어 현실 난이도, diligent_s01 자동 입력. Mac 본편 .11의 서로 다른 53경로 12,720주, 생활·일터 결정 608회. 15종 직접·인계 A·인계 B, 같은 인계에서 후속 답만 바꾼 5회, 별도 창업팀 3회. 첫 주 채용을 위한 지능 85, 외모 60과 직급별 경력을 설정했다. 일반 플레이의 취업 시점과 소득을 추정하는 자료로 쓰지 않는다. 5년 차 48주 중 주 마감 체력 95 이상 및 멘탈 90 이상인 주를 셌다. A와 B는 인계한 뒤 중간 결정의 첫째와 둘째 답이다.
+
+|직업|.10 B|.11 B|.11 A|추가 판단|보류→대응 마감 수당|
+|---|---:|---:|---:|---|---|
+|콜센터|43|30|30|B 211주, 대기 중인 시장 회선|10→18만|
+|개발|41|31|23|A 213주, 결제 복구 후 중복 번호|21→31만|
+|금융|43|28|39|A 213주, 봉인된 화물|16→23만|
+|중개|42|39|33|B 220주, 걸레받이의 두 번째 선|12→21만|
+|스타트업|43|27|31|B 218주, 같은 이름 아래의 도장|11→23만|
+
+- 5종 B 평균 42.4→31.0주. 추가로 발견한 사무·학원·공공기관·AI 직군의 B, 금융 A와 그 후속을 재조정했다. 15종 인계 양쪽 모두 40주 미만. 중개 B·금융 A는 39주다. 직접 맡은 15판은 .10과 매주 상태·총자산·월급·업무 부담이 일치했다. 별도 창업팀의 188주 멘탈은 직접 15→31, 184주 교대 35→44, 처음부터 고용 53→53. 최종 월급은 235·210·210만 원.
+- 대조 .10 f25b534d6 33판, 중복 실행은 위 53경로에서 제외했다. .11은 8bd90c018, 330ea09de, 146785eed에서 해당 경로의 최종 규칙을 적용한 실행을 집계했다. 새 UI 적용 후 09bfbe5a1과 4e99c553f에서 콜센터 B·개발 A·창업팀 직접을 각각 재실행했다. 세 경로 모두 매주 상태·총자산·월급·업무 부담 및 선택·지급 결과가 일치했다.
+- 별도 조합 검사 12,000건에서 주차·수당·회상·엔딩 조건·JSON 복원 불일치 0. CareerLifeCheck의 옛 달력·직장 변경·10번 슬롯 디스크 복원, ManualSaveCheck 10슬롯, 창업 계약·엔딩·국제화·컴파일 검사 통과. 5언어 960×600 준비 화면 1,380건, 마지막 화면에서 5언어 960×600·1280×800·1920×1080 개발·콜센터·야간 지원 285건. 검사한 글자·선택 영역 이탈 0. 직업 버튼의 첫 포커스와 내부 컨트롤 입력 제외 확인. 별도 Mac QA 저장 폴더. 본편 준비 소스 854개 대조 및 두 앱 서명 검사. 데모 언어별 48주와 승계 확인.
+- 미확인 범위는 실제 패드에서 빠르게 읽을 때의 구별과 사람의 반복 체감이다. 5년 차 마지막 서명은 공통이고 조건부 후속은 5종이다. 다음은 개발자 결제 장면에서 이번 주 비용과 마감 수당을 구별할 수 있는지, 창업팀에서 갱신 첫날과 당번 주를 혼동하는지 관찰한다. 출시 판정은 보류한다.

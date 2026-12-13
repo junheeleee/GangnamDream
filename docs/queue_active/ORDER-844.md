@@ -158,4 +158,4 @@
 
 [x] [직업별 달력](../queue_archive/ORDER-844-WORK-TIMING.md).
 
-[~] 착수 — 만지는 파일: [마지막 인계](../queue_archive/ORDER-844-LAST-SHIFT.md)
+[x] [마지막 인계](../queue_archive/ORDER-844-LAST-SHIFT.md) · 다음은 패드 가독성 체감.
