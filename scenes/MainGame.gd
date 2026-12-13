@@ -22849,13 +22849,13 @@ func _ending_add_finale_stage(parent: VBoxContainer) -> void:
 	caption.anchor_top = 0.69
 	caption.anchor_right = 0.965
 	caption.anchor_bottom = 1.0
-	caption.add_theme_constant_override("margin_left", 22)
-	caption.add_theme_constant_override("margin_right", 22)
-	caption.add_theme_constant_override("margin_top", 16)
-	caption.add_theme_constant_override("margin_bottom", 16)
+	UIStyle.override_constant(caption, "margin_left", 22)
+	UIStyle.override_constant(caption, "margin_right", 22)
+	UIStyle.override_constant(caption, "margin_top", 16)
+	UIStyle.override_constant(caption, "margin_bottom", 16)
 	canvas.add_child(caption)
 	var text_box := VBoxContainer.new()
-	text_box.add_theme_constant_override("separation", 7)
+	UIStyle.override_constant(text_box, "separation", 7)
 	caption.add_child(text_box)
 	var title_label := _label(
 			title, 28,
@@ -22867,7 +22867,7 @@ func _ending_add_finale_stage(parent: VBoxContainer) -> void:
 			if not _ending_finale_beats.is_empty() else ""
 	text_box.add_child(_wrap_label(
 			beat_text, 17,
-			_moral_hex(_moral_text_accent(Color("#a5aeb9"), 0.01))))
+			_moral_hex(_moral_text_accent(Color(UIStyle.C_TEXT_SECONDARY), 0.01))))
 
 func _ending_caption_scrim_material() -> ShaderMaterial:
 	var material := ShaderMaterial.new()
@@ -23035,7 +23035,7 @@ func _ending_build_record_page() -> void:
 		_ending_record_observation())
 	page.add_child(_wrap_label(
 			_quote_ui(_ending_run_summary(_ending_id)), 14,
-			_moral_hex(_moral_text_accent(Color("#c8d0d8"), 0.04))))
+			_moral_hex(_moral_text_accent(Color("#c8d0df"), 0.04))))
 	_ending_stat_grid(page)
 	_ending_milestones(page)
 	_ending_playstyle(page)
