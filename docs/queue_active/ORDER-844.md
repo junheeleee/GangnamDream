@@ -152,6 +152,4 @@
 
 [x] W240 마지막 연락. 5언어 소등·충전등, 옛 문단 저장 복원.
 
-[x] [직업과 다섯 해 · 33경로 중 29완주, 기존 전체 저장 검사 실패](../queue_archive/ORDER-844-CAREER-LIVES.md)
-
-[x] [직업 37경로·15직종·저장](../queue_archive/ORDER-844-CAREER-DEPTH.md) 다음은 수습·당번·공동점주의 체감 확인.
+[~] 착수 — 만지는 파일: [직업 15종과 후반 압박](../queue_archive/ORDER-844-CAREER-YEARS.md)
