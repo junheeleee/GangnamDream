@@ -149,9 +149,11 @@
 
 [x] [마지막 인계](../queue_archive/ORDER-844-LAST-SHIFT.md).
 
-[x] [수치·정리](../queue_archive/ORDER-844-STATUS.md) 다음은 실기 확인.
+[x] [수치·정리](../queue_archive/ORDER-844-STATUS.md) 실기 대기.
 
 ## 2026-12-14 · 다섯 해의 기억
 
-[x] 구현 — 범위 fbb5b6476, d61a2d7d9, f04d87710. 제목·첫 장면·후일담, 손익, 교제, 숙련·겸업, 생활과 공동창업. [기준](../BALANCE.md) · [실측](../WORK_LOG.md).
-[~] 초면 관찰 — 월세, 네 번째 근무, 지원, 결산, 결말의 이유. 관찰지 준비. 본인 구두 확인과 플레이 기록은 미수집.
+[x] 구현 — 범위 fbb5b6476, d61a2d7d9, f04d87710. 결말·생계·창업. [기준](../BALANCE.md) · [실측](../WORK_LOG.md).
+[~] 초면 관찰 — 월세, 네 번째 근무, 지원, 결산, 결말의 이유. 관찰지 준비, 미수집.
+
+[~] 착수 — 만지는 파일: systems/{DispatchCrew,LivingBudget,LifeReview}.gd, scenes/{MainGame,ui/{WorkShift,DispatchBoard}}.gd, locale/dispatch_crew.json, tools/{DispatchCrewCheck.gd,DispatchCrewCheck.tscn,audit_scope.json}, CLAUDE.md, docs/{CODEX_QUEUE,WORK_LOG,BALANCE,DECISIONS,queue_active/ORDER-844}.md
