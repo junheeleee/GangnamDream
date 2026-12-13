@@ -22068,6 +22068,7 @@ func _show_ending(ending_id: String) -> void:
 	_ending_work = {}
 	if FULL_STORY_FLOW.is_full_run() and GameState.turn >= 240:
 		_ending_work = GameState.CAREER_AFTERWORD.read()
+		_ending_data = LIFE_REVIEW.edition(_ending_data, _ending_work)
 	_ending_finale_beats = _ending_description_beats(
 			_fmt(_ending_description_with_year_five(_ending_data)))
 	# Play the notebook first so that the relationship finale, its CG and
@@ -22572,6 +22573,7 @@ func _gamble_ending_display(ending: Dictionary) -> Dictionary:
 	shown.erase("description_if_known")
 	return shown
 
+const LIFE_REVIEW := preload("res://systems/LifeReview.gd")
 const YEAR_FIVE := preload("res://systems/YearFiveChoices.gd")
 
 # 5년차 M55 병실 선택은 결말 마지막 문단 앞 한 줄로 읽는다(라우팅·변주 해석은 그대로).
@@ -23335,6 +23337,8 @@ func _time_ledger_contact_record(reference_turn: int = -1) -> Dictionary:
 
 func _ending_run_summary(ending_id: String) -> String:
 	var f = GameState.flags
+	if not str(_ending_work.get("summary", "")).is_empty():
+		return _ending_work.summary
 	match ending_id:
 		"gangnam_dream_white":
 			return _tr("30억에 도착한 뒤에도 자기 손을 돌아봤다. 사람으로 남으려 한 강남입성.", "Reached ₩3B and still looked back at what those hands had done. Made it to Gangnam still trying to remain human.")
@@ -23557,6 +23561,8 @@ func _ending_cast_epilogue(parent: Control, ending_id: String, compact: bool = f
 		lines.append_array(GAMBLE_SETTLEMENT.aftermath(GameState.flags))
 		if compact and not str(_ending_work.get("people", "")).is_empty():
 			lines.push_front(_ending_work.people)
+		if compact:
+			lines = Array(_ending_work.get("aftermath", [])) + lines
 
 	if compact:
 		var grid := GridContainer.new()
@@ -23635,26 +23641,7 @@ func _ending_share_section(parent: Control, ending_id: String):
 func _ending_next_run_hints(parent: Control):
 	var f = GameState.flags
 	var total = GameState.get_total_asset_value()
-	var total_events = DataRegistry.events.size()
-	var seen = GameState.events_seen
-	var hints: Array = []
-
-	hints.append(_tr("아직 만나지 못한 이야기가 %d개 더 있습니다.", "%d more stories remain unseen.") % (total_events - seen))
-
-	if not f.get("arc_jiyeon_crash_seen", false):
-		hints.append(_tr("이번 삶에서 한지연을 만나지 못했습니다.", "You did not meet Jiyeon this time."))
-	elif not f.get("arc_jiyeon_truth_seen", false):
-		hints.append(_tr("한지연의 진실을 끝까지 보지 못했습니다.", "You didn't see Jiyeon's truth to the end."))
-
-	if not f.get("arc_father_01_seen", false):
-		hints.append(_tr("아버지 아크를 아직 시작하지 않았습니다.", "You haven't started Father's arc yet."))
-
-	if not f.get("startup_launched", false) and not f.get("creator_started", false):
-		hints.append(_tr("창업과 크리에이터 이야기, 둘 다 아직 만나지 못했습니다.", "You have not seen either the startup or creator story yet."))
-	elif not f.get("startup_launched", false):
-		hints.append(_tr("창업 이야기 — 아이디어 하나로 엑싯까지, 아직 만나지 못했습니다.", "The startup story—from one idea to an exit—remains unseen."))
-	elif not f.get("creator_started", false):
-		hints.append(_tr("크리에이터 이야기 — 구독자 100만까지, 아직 만나지 못했습니다.", "The creator story—to one million subscribers—remains unseen."))
+	var hints: Array = LIFE_REVIEW.hints() if FULL_STORY_FLOW.is_full_run() else []
 
 	if total < 1_000_000_000.0 and GameState.investment_skill < 50:
 		hints.append(_tr("투자 기술을 먼저 키웠다면 결과가 달랐을까요?", "Would the result differ if you grew your investing skill first?"))

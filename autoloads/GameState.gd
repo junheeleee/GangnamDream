@@ -5356,6 +5356,10 @@ func check_game_over():
 	# 창업 인수는 강남 매매와 다른 삶의 정점이다. 실제 인수 이벤트가 32억원을
 	# 지급하므로 일반 30억 분기보다 먼저 판정해야 전용 결산과 CG가 도달한다.
 	if flags.get("startup_exit", false):
+		# A reserved acquisition finishes with the normal W240 pay/rent,
+		# work receipt and calendar save, after both final replies.
+		if turn == 240 and _full_story_run() and FOUNDER_CONTRACT.choice(235) == 0:
+			return
 		finish_run("startup_exit"); return
 
 	# ── 첫해 30억 = 즉시 비밀 엔딩 ──────────────────────
