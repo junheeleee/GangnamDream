@@ -37,3 +37,9 @@
 - 본편 romance_jiyeon_s02 한 경로가 240주·231개 이야기 출현·jiyeon_man 엔딩까지 도달했다. 5언어 × 960×600·1280×800·1920×1080 × 통장·편의점·배달·한빛·마감 75개 화면을 렌더링했다. 통장 자식 영역 이탈 0건, 표본 육안 확인. 960×540 요청은 실제 960×600으로 조정됐다. 직종별 근무·대화·월말을 모두 사람이 검수했다는 뜻은 아니다.
 - 브랜드 종이와 금색, 공통 재질로 정리했다. 기준을 완화하지 않고 스타일박스 253→250, 공통 소유자 밖 테마 지정 2105→2099, 팔레트 외 색상 680→672로 감소한 값만 기록했다. 미도달 스크립트와 언어 표면, 연말 5언어 템플릿, 기존 경제 밴드 검사를 통과했다.
 - 승격은 DECISIONS의 한 주의 일당과 근무표, BALANCE의 직종별 추가 근무, INPUT_MATRIX의 Paid shifts다. 다음 실제 플레이에서는 첫 월세 전 근무 피로와 취업 직후 반복 의향, 실물 패드 진동과 조작감을 확인한다. 플레이 시간 두 배와 출시 판정은 별도다.
+
+## 2026-12-13 직접 근무와 생존 · C1 C6
+
+[~] 착수 — 만지는 파일: systems/LivingBudget.gd, systems/FullStoryFlow.gd, systems/BodyTide.gd, scenes/MainGame.gd, scenes/ui/WorkShift.gd, scenes/ui/ServiceShift.gd, scenes/ui/LivingPlan.gd, scenes/ui/Passbook.gd, locale/first_shifts.json, tools/ChapterStoryCheck.gd, tools/YearOneDemoCheck.gd, tools/FullGameRuntimeTrace.gd, tools/FounderSeries.gd, tools/SceneDirectionCheck.gd, docs/BALANCE.md, docs/DECISIONS.md, docs/INPUT_MATRIX.md, docs/CODEX_QUEUE.md, docs/WORK_LOG.md, CLAUDE.md 및 이 사양.
+
+사용자 지시로 주 5회와 기본 일당을 유지한다. 연속 근무의 부담과 휴식, 생활비 부족, 숙련과 정확도, 마감 예상 및 과로 확인을 묶어 구현한다. 위험한 근무를 모르고 확정하지 않도록 한다. 동일 경로 재생과 언어별 UI 및 정산 회귀를 확인하고 자동 입력과 사람의 체감은 분리한다.
