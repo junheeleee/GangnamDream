@@ -156,4 +156,5 @@
 [x] 범위 fbb5b6476, d61a2d7d9, f04d87710. 결말·생계·창업. [기준](../BALANCE.md) · [실측](../WORK_LOG.md).
 [~] 초면 관찰 — 월세, 네 번째 근무, 지원, 결산, 결말의 이유. 관찰지 준비, 미수집.
 
-[~] 착수 — 만지는 파일: systems/{DispatchCrew,LivingBudget,LifeReview}.gd, autoloads/ControllerHints.gd, scenes/{StoryMode,StartMenu,MainGame,ui/{WorkShift,ServiceShift,DispatchBoard}}.gd, locale/{dispatch_crew,career_life,life_review,first_shifts}.json, tools/{StoryPlaybackCheck.gd,LifeReviewCheck.gd,DispatchCrewCheck.gd,DispatchCrewCheck.tscn,audit_scope.json}, CLAUDE.md, docs/{CODEX_QUEUE,WORK_LOG,BALANCE,DECISIONS,queue_active/ORDER-844}.md
+[x] 숙련·배송단·입력 (410cce153, 2f550af15, 199ef9939).
+[~] 착수 — 만지는 파일: autoloads/ControllerHints.gd, scenes/{BaccaratTable,BlackjackTable,RaceTrack,HoldemClub,BigWheelGame,SlotMachineGame,RouletteTable,JeongseonCasino,CommunicationPhone}.gd, tools/ControllerSemanticCheck.gd 및 위 마감 문서.
