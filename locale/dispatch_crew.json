@@ -418,5 +418,278 @@
     "ja": "市場の行きに降ろし、帰りにまた積む。同じ荷台を二度使った記録が帳面に%d回残った。",
     "zh-CN": "去市场卸下货，回程又装上。账本里画了%d次那一格两用的车厢。",
     "zh-TW": "去市場卸下貨，回程又裝上。帳本裡畫了%d次那一格兩用的車廂。"
+  },
+  "guide": {
+    "ko": "작업 안내",
+    "en": "How to work",
+    "ja": "作業ガイド",
+    "zh-CN": "工作指南",
+    "zh-TW": "工作指南"
+  },
+  "again": {
+    "ko": "작업으로",
+    "en": "Resume",
+    "ja": "作業に戻る",
+    "zh-CN": "返回工作",
+    "zh-TW": "返回工作"
+  },
+  "sample": {
+    "ko": "첫 건 함께하기",
+    "en": "First task",
+    "ja": "最初の一件",
+    "zh-CN": "首单示范",
+    "zh-TW": "首單示範"
+  },
+  "skillRule": {
+    "ko": "숙련 수당은 첫 재확인 때 절반, 두 번째부터 0원이에요. 기본 일당은 그대로예요.",
+    "en": "One recheck halves the premium. Two remove it. Your base pay is safe.",
+    "ja": "再確認1回で技能手当は半分、2回でゼロ。基本給は変わりません。",
+    "zh-CN": "复核一次技能津贴减半，两次归零，底薪不变。",
+    "zh-TW": "複核一次技能津貼減半，兩次歸零，底薪不變。"
+  },
+  "firstRule": {
+    "ko": "직종별로 실수 없이 세 번 마치면 기본 작업을 묶어서 처리해요.",
+    "en": "Three clean shifts in this trade unlock batch handling.",
+    "ja": "同じ職種でミスなく3回終えると、まとめて処理できます。",
+    "zh-CN": "同工种无误完成三次后可批量处理。",
+    "zh-TW": "同工種無誤完成三次後可批次處理。"
+  },
+  "cover0": {
+    "ko": "상자를 집고 송장과 같은 대차에 놓아요. 파손 주의는 무조건 ! 칸으로.",
+    "en": "Pick up a box and match the label to a cart. Fragile always goes to !.",
+    "ja": "箱を持ち、宛先の台車へ。割れ物は必ず ! へ。",
+    "zh-CN": "拿起箱子，按运单放到对应推车。易碎品一律放到 !。",
+    "zh-TW": "拿起箱子，按運單放到對應推車。易碎品一律放到 !。"
+  },
+  "cover1": {
+    "ko": "차가 바뀌었어요. 아래 화살표 왼쪽 주소는 오른쪽 대차에 실어요.",
+    "en": "Rerouting is active. A label on the left of the arrow goes to the cart on the right.",
+    "ja": "振替便です。矢印の左の宛先は右の台車へ。",
+    "zh-CN": "改道了。箭头左侧的地址要装到右侧推车。",
+    "zh-TW": "改道了。箭頭左側的地址要裝到右側推車。"
+  },
+  "cover2": {
+    "ko": "중량물은 주소보다 중량물 전용 대차가 우선이에요.",
+    "en": "Heavy parcels use the heavy cart regardless of the printed address.",
+    "ja": "重量物は宛先にかかわらず指定台車へ。",
+    "zh-CN": "重货优先放到指定推车，忽略地址。",
+    "zh-TW": "重貨優先放到指定推車，忽略地址。"
+  },
+  "cover3": {
+    "ko": "송장 번호의 끝자리가 표시된 홀짝 조건에 맞을 때만 노선을 바꿔요.",
+    "en": "Reroute only when the last digit matches the odd or even rule.",
+    "ja": "番号の末尾が指定の偶数・奇数に合うときだけ振替。",
+    "zh-CN": "仅当运单尾数符合奇偶条件时改道。",
+    "zh-TW": "僅當運單尾數符合奇偶條件時改道。"
+  },
+  "cover4": {
+    "ko": "세 번째 상자부터 다음 차예요. 우회 노선과 중량물 대차가 바뀌어요.",
+    "en": "The third box starts a new truck. Check the new detour and heavy cart.",
+    "ja": "3箱目から次の便。振替先と重量物台車が変わります。",
+    "zh-CN": "第三箱起换车，改道规则和重货推车会变。",
+    "zh-TW": "第三箱起換車，改道規則和重貨推車會變。"
+  },
+  "store0": {
+    "ko": "스캔하고 계산대 시각과 소비기한을 비교해요. 기한이 지났으면 폐기해요.",
+    "en": "Scan and compare the expiry with the till clock. Discard expired items.",
+    "ja": "スキャン後、レジの時刻と期限を比較。期限切れは廃棄。",
+    "zh-CN": "扫码后比较收银时间和保质期，过期则丢弃。",
+    "zh-TW": "掃碼後比較結帳時間和有效期限，過期則丟棄。"
+  },
+  "store1": {
+    "ko": "예약 상품은 지금이 아니라 아래 인도 시각까지 유효해야 팔 수 있어요.",
+    "en": "Reserved items must stay fresh until the handover time below.",
+    "ja": "予約品は下の受渡時刻まで期限内なら販売。",
+    "zh-CN": "预订商品须在下方交付时间仍有效才能出售。",
+    "zh-TW": "預訂商品須在下方交付時間仍有效才能出售。"
+  },
+  "store2": {
+    "ko": "소비기한이 남아도 회수 LOT 번호와 같은 상품은 폐기해요.",
+    "en": "Discard the recalled lot even if it has time left.",
+    "ja": "期限内でも回収対象のロットは廃棄。",
+    "zh-CN": "即使未过期，召回批次也要丢弃。",
+    "zh-TW": "即使未過期，回收批次也要丟棄。"
+  },
+  "store3": {
+    "ko": "냉장 온도가 8°C를 넘으면 폐기해요. 8°C는 괜찮아요.",
+    "en": "Discard items above 8°C. Exactly 8°C is allowed.",
+    "ja": "8°Cを超えたら廃棄。8°Cは可。",
+    "zh-CN": "超过8°C丢弃，正好8°C可售。",
+    "zh-TW": "超過8°C丟棄，正好8°C可售。"
+  },
+  "store4": {
+    "ko": "이제 상품마다 허용 온도가 달라요. 아래의 개별 기준을 적용해요.",
+    "en": "Each item now has its own temperature limit. Use the one shown below.",
+    "ja": "商品ごとに温度上限が異なります。下の基準を適用。",
+    "zh-CN": "每件商品温度上限不同，按下方标准判断。",
+    "zh-TW": "每件商品溫度上限不同，按下方標準判斷。"
+  },
+  "delivery0": {
+    "ko": "초록 원에서 한 칸씩 이동해 금색 목적지에서 건네요. ×는 막힌 길이에요.",
+    "en": "Move one step from the green ring, then hand off at a gold stop. Avoid ×.",
+    "ja": "緑の丸から一マスずつ移動。金の配達先で渡します。×は通行止め。",
+    "zh-CN": "从绿圈逐格移动，到金色站点交货。避开×。",
+    "zh-TW": "從綠圈逐格移動，到金色站點交貨。避開×。"
+  },
+  "delivery1": {
+    "ko": "금색 두 곳 중 가까운 곳부터 가 보세요. 거리 초과는 재확인 한 번으로 쳐요.",
+    "en": "Choose between two gold stops. Going over budget counts as one recheck.",
+    "ja": "金の二か所から選択。距離超過は再確認1回分。",
+    "zh-CN": "两个金色站点任选其一，超程计一次复核。",
+    "zh-TW": "兩個金色站點任選其一，超程計一次複核。"
+  },
+  "delivery2": {
+    "ko": "세 곳을 짧게 이어요. 이중 원은 대기 중인 주소예요.",
+    "en": "Plan a short route for three stops. Double rings show queued stops.",
+    "ja": "三か所を短く回る。二重丸は後の配達先。",
+    "zh-CN": "以较短路线串联三站，双圈为待送站点。",
+    "zh-TW": "以較短路線串聯三站，雙圈為待送站點。"
+  },
+  "delivery3": {
+    "ko": "첫 집은 급행이에요. 먼저 배달한 뒤 다음 두 곳의 순서를 정해요.",
+    "en": "Make the express delivery first. Then decide which stop comes next.",
+    "ja": "急便を最初に届けてから次の順番を決めます。",
+    "zh-CN": "先送急单，再决定接下来两站的顺序。",
+    "zh-TW": "先送急單，再決定接下來兩站的順序。"
+  },
+  "delivery4": {
+    "ko": "네 곳을 돌아요. 먼저 갈 집을 정하기 전에 뒤에 남은 주소까지 살펴봐요.",
+    "en": "Plan for four stops. Look ahead before choosing which door to visit next.",
+    "ja": "四か所を回ります。残る住所を見て順番を決めましょう。",
+    "zh-CN": "规划四个站点，决定下一站前先看后续地址。",
+    "zh-TW": "規劃四個站點，決定下一站前先看後續地址。"
+  },
+  "duty0": {
+    "ko": "실제 수량을 계산해 장부가 맞으면 승인, 다르면 재검토를 골라요.",
+    "en": "Compute the true count. Approve a matching slip, otherwise return it for review.",
+    "ja": "実数を計算し、一致なら承認、不一致なら再確認。",
+    "zh-CN": "计算实际数量，相符则批准，否则复核。",
+    "zh-TW": "計算實際數量，相符則核准，否則複核。"
+  },
+  "duty1": {
+    "ko": "차량과 시간은 남아도 돼요. 필요한 수량이나 시간을 감당하는지 보세요.",
+    "en": "Spare time and trucks are fine. Check whether the available amount is enough.",
+    "ja": "時間や台数の余りは可。必要量を満たすか確認。",
+    "zh-CN": "时间和车辆可以有余，只需判断是否足够。",
+    "zh-TW": "時間和車輛可以有餘，只需判斷是否足夠。"
+  },
+  "duty2": {
+    "ko": "식권과 보충 시간은 부족분을 먼저 구하고 적힌 수와 대조해요.",
+    "en": "For vouchers and makeup time, calculate the shortfall before checking the slip.",
+    "ja": "食券と補填時間は不足分を計算して伝票と照合。",
+    "zh-CN": "餐券和补时先算缺口再核对单据。",
+    "zh-TW": "餐券和補時先算缺口再核對單據。"
+  },
+  "duty3": {
+    "ko": "여섯 장을 검수해요. 정확한 값과 충분한 양을 묻는 표를 구별하세요.",
+    "en": "Check six slips. Distinguish exact totals from minimum requirements.",
+    "ja": "六枚を検品。合計の一致と必要量の充足を区別。",
+    "zh-CN": "审核六张单据，区分精确数值和最低要求。",
+    "zh-TW": "審核六張單據，區分精確數值和最低要求。"
+  },
+  "deskRule": {
+    "ko": "처음 맞힌 표마다 6천 원 추가. 한 장까지 틀려도 실적이 쌓여요.",
+    "en": "Each first-try match earns 6,000 won. One missed slip still counts for promotion.",
+    "ja": "一発正解で1枚6千ウォン。誤り1枚まで実績に加算。",
+    "zh-CN": "每张首次答对加6000韩元，错一张仍计业绩。",
+    "zh-TW": "每張首次答對加6000韓元，錯一張仍計業績。"
+  },
+  "crew0": {
+    "ko": "적재 한도에 맞춰 가게를 고르세요. 운영비를 뺀 이익을 받거나 설비에 모아요.",
+    "en": "Pick stops within capacity. Keep the margin after costs or save it for equipment.",
+    "ja": "容量内で店を選び、経費を引いた利益を受け取るか積立。",
+    "zh-CN": "按容量选店，扣费后可领利润或攒钱买设备。",
+    "zh-TW": "按容量選店，扣費後可領利潤或存錢買設備。"
+  },
+  "crew1": {
+    "ko": "선포장 비용은 매번 달라요. 미리 내면 다음 차에 두 칸을 더 써요.",
+    "en": "Prepacking prices change. Pay today to carry two more crates next run.",
+    "ja": "先行梱包は変動料金。払うと次の便で2枠増。",
+    "zh-CN": "预装费用会变，提前支付下次多两个货位。",
+    "zh-TW": "預裝費用會變，提前支付下次多兩個貨位。"
+  },
+  "crew2": {
+    "ko": "동료가 지정한 가게 물량을 나눠 들어요. 같은 곳에 연달아 가면 더 저렴해요.",
+    "en": "A courier can take part of a marked order. A repeat visit costs less.",
+    "ja": "仲間が指定の店を分担。連続で頼むと割安。",
+    "zh-CN": "同事可分担指定店铺的货物，连派同一地点更便宜。",
+    "zh-TW": "夥伴可分擔指定店鋪的貨物，連派同一地點更便宜。"
+  },
+  "crew3": {
+    "ko": "예약금을 내면 다음 차에 ◆ 주문이 떠요. 그 주문을 실어야 할증까지 받아요.",
+    "en": "Pay a deposit to mark a ◆ stop for next time. Load it to earn the premium.",
+    "ja": "予約金を払うと次回◆が表示。積めば割増。",
+    "zh-CN": "付订金后下次出现◆订单，装车才有加价。",
+    "zh-TW": "付訂金後下次出現◆訂單，裝車才有加價。"
+  },
+  "crew4": {
+    "ko": "시장과 짝이 된 가게를 함께 골라요. 내린 만큼 돌아오는 길에 실을 수 있어요.",
+    "en": "Pair the market with the linked stop. Unloaded space can be used on the return.",
+    "ja": "市場と対象店を同時選択。空いた荷台を帰りに活用。",
+    "zh-CN": "同时选择市场和配对店铺，卸下的空间回程再用。",
+    "zh-TW": "同時選擇市場和配對店鋪，卸下的空間回程再用。"
+  },
+  "slip1": {
+    "ko": "%d상자에 %d개씩, 그중 %d개가 파손됐다. 판매 가능 수량은 %d개인가?",
+    "en": "%d cases of %d units. %d damaged. Are %d sellable?",
+    "ja": "%d箱に各%d個、うち%d個が破損。販売可能は%d個か？",
+    "zh-CN": "%d箱，每箱%d件，损坏%d件。可售%d件吗？",
+    "zh-TW": "%d箱，每箱%d件，損壞%d件。可售%d件嗎？"
+  },
+  "slip2": {
+    "ko": "%d건을 %d건씩 나눠 싣는다. 예비차 %d대까지 합쳐 총 %d대가 필요한가?",
+    "en": "Split %d orders into loads of %d. With %d spare trucks, is the exact total %d?",
+    "ja": "%d件を%d件ずつ積む。予備%d台込みで合計%d台か？",
+    "zh-CN": "%d单，每车%d单。含备用%d辆，共需%d辆吗？",
+    "zh-TW": "%d單，每車%d單。含備用%d輛，共需%d輛嗎？"
+  },
+  "slip3": {
+    "ko": "%d분, %d분 걸리는 두 조가 동시에 일을 시작한다. 둘 다 끝나고 %d분 더 검수하면 총 %d분인가?",
+    "en": "Two crews start together and take %d and %d minutes. Then %d minutes of checks. Exactly %d minutes?",
+    "ja": "同時開始の2班が%d分と%d分。両方終了後%d分検品。合計%d分か？",
+    "zh-CN": "两组同时开工，各需%d和%d分钟。都完成后复核%d分钟。共%d分钟吗？",
+    "zh-TW": "兩組同時開工，各需%d和%d分鐘。都完成後複核%d分鐘。共%d分鐘嗎？"
+  },
+  "slip4": {
+    "ko": "%d곳에 %d개씩 보낸다. %d개씩 담은 상자만 출고할 때 최소 %d상자면 맞나?",
+    "en": "%d stops need %d each. Cases of %d only. Is the minimum exactly %d cases?",
+    "ja": "%dか所へ%d個ずつ。%d個入りの箱だけなら最小%d箱か？",
+    "zh-CN": "%d个地点各需%d件，只发每箱%d件的整箱。最少%d箱对吗？",
+    "zh-TW": "%d個地點各需%d件，只發每箱%d件的整箱。最少%d箱對嗎？"
+  },
+  "audit1": {
+    "ko": "파손 대조 · 상자 수에 낱개 수를 곱한 뒤 파손분을 빼세요.",
+    "en": "Breakage · Multiply cases by units, then subtract damage.",
+    "ja": "破損照合・箱数×個数から破損分を引く。",
+    "zh-CN": "破损核验 · 箱数乘件数再减破损。",
+    "zh-TW": "破損核對 · 箱數乘件數再減破損。"
+  },
+  "audit2": {
+    "ko": "배차 · 남는 짐도 차 한 대가 필요해요. 올림한 뒤 예비차를 더하세요.",
+    "en": "Fleet · Round loads up before adding the spare trucks.",
+    "ja": "配車・端数を切り上げ、予備車を足す。",
+    "zh-CN": "派车 · 先向上取整，再加备用车。",
+    "zh-TW": "派車 · 先無條件進位，再加備用車。"
+  },
+  "audit3": {
+    "ko": "동시 작업 · 두 조 중 더 오래 걸리는 시간에 검수 시간을 더해요.",
+    "en": "Parallel work · Add checks to the slower crew’s time.",
+    "ja": "同時作業・遅い班の時間に検品時間を足す。",
+    "zh-CN": "并行作业 · 耗时较长的一组加上复核时间。",
+    "zh-TW": "平行作業 · 耗時較長的一組加上複核時間。"
+  },
+  "audit4": {
+    "ko": "공동 출고 · 전체 필요량을 합산하고 상자 단위로 올림해요.",
+    "en": "Pooled loads · Combine demand, then round up to whole cases.",
+    "ja": "共同出荷・総数を求め、箱単位で切り上げ。",
+    "zh-CN": "合并出货 · 合计需求后按整箱向上取整。",
+    "zh-TW": "合併出貨 · 合計需求後按整箱進位。"
+  },
+  "recheck": {
+    "ko": "다시 확인",
+    "en": "Check again",
+    "ja": "再確認",
+    "zh-CN": "重新核对",
+    "zh-TW": "重新核對"
   }
 }

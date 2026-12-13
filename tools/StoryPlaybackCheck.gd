@@ -391,7 +391,12 @@ func _check_accept_hold_boundary() -> bool:
 		_fail("final paragraph still advertises a hold that cannot cross the boundary")
 		return false
 	await _send_accept_action(false)
-	await _send_accept_action(true)
+	var space := InputEventKey.new()
+	space.keycode = KEY_SPACE
+	space.physical_keycode = KEY_SPACE
+	space.pressed = true
+	Input.parse_input_event(space)
+	await get_tree().process_frame
 	if not bool(_story.get("_showing_choices")):
 		_fail("a fresh accept did not open the choice after held prose")
 		return false
@@ -400,7 +405,13 @@ func _check_accept_hold_boundary() -> bool:
 			or str((_story.get("_current") as Dictionary).get("id", "")) != event_id:
 		_fail("held prose input selected a choice or crossed events")
 		return false
-	await _send_accept_action(false)
+	var release := space.duplicate() as InputEventKey
+	release.pressed = false
+	Input.parse_input_event(release)
+	await get_tree().process_frame
+	if not bool(_story.get("_showing_choices")) or str((_story.get("_current") as Dictionary).get("id", "")) != event_id:
+		_fail("Space release selected the newly visible choice")
+		return false
 	ControllerHints.clear_qa_override()
 	LocaleManager.set_language(original_language)
 	return true
@@ -1547,10 +1558,11 @@ func _check_notebook_confirm(beat: Control) -> bool:
 	# The accept that opened the notebook is still down. Neither time nor a
 	# repeat writes anything until a fresh confirm. No pointer or axis events.
 	var repeat := InputEventKey.new()
-	repeat.keycode = KEY_ENTER
 	repeat.pressed = true
 	repeat.echo = true
-	get_viewport().push_input(repeat, true)
+	for key in [KEY_ENTER, KEY_SPACE]:
+		repeat.keycode = key
+		get_viewport().push_input(repeat, true)
 	await get_tree().create_timer(0.15).timeout
 	if beat._progress != 0.0:
 		return false

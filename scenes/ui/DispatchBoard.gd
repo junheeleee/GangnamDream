@@ -210,7 +210,7 @@ func _option(c, key: String) -> void:
 
 func paint(c) -> void:
 	c.draw_rect(Rect2(0, 0, 1280, 800), Color(INK, 0.95))
-	c._text(D.word("stage%d" % day.year), 63, 72, 690, 34, PAPER, LEFT, true)
+	c._text(D.word("stage%d" % day.year), 252, 60, 490, 31, PAPER, LEFT, true)
 	c._text(D.word("open") % [day.year, "%02d / 48" % ((day.week - 1) % 48 + 1)], 768, 67, 445, 21, GOLD, RIGHT)
 	c._text(D.word("intro"), 63, 122, 734, 21, FAINT, LEFT)
 	c._text(D.word("owned") % [day.cart, day.signboard], 830, 122, 384, 20, GOLD, LEFT)
@@ -234,7 +234,7 @@ func paint(c) -> void:
 		c._text(D.word(["margin", "costs", "invest", "pay"][i]), x, 568, 270, 19, FAINT, LEFT)
 		var value: int = [result.gross, result.costs, result.invest, result.cash][i]
 		c._text(_won(value), x, 605, 270, 27, MINT if i == 3 else PAPER, LEFT, true)
-	var tip := D.word("shopTip")
+	var tip := D.word("crew%d" % (day.year - 1)) if day.new else D.word("shopTip")
 	if widgets[focus] in ["build", "stock", "book", "help"]: tip = D.word(widgets[focus] + "Hint")
 	if result.reason not in ["", "select"] or warning: tip = D.word(result.reason)
 	c._text(tip, 63, 653, 1150, 21, RED if warning or result.reason not in ["", "select"] else GOLD, LEFT)

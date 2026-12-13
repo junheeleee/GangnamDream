@@ -88,10 +88,10 @@ func setup(id: String, wage: int, week: int) -> void:
 			trail.append(_map_point(rider))
 			if level:
 				stops.pop_front()
-				budget = _best(rider, stops, level >= 3) + int(level == 1) * 2
+				budget = _best(rider, stops, level >= 3) + (3 if level == 1 else 2)
 		"duty":
 			rank = B.rank_for(B.passes())
-			for row in B.work_sheet(week, rank, shift_number):
+			for row in B.work_sheet(week, rank, shift_number, level):
 				row["target"] = 0 if row.accept else 1
 				row["heavy"] = false
 				boxes.append(row)
@@ -336,10 +336,10 @@ func _draw_service() -> bool:
 		help = B.phrase("fix" if kind == "duty" else "recheck")
 	elif phase == "land":
 		help = B.phrase("checked")
-	if level:
-		help = D.word("fresh") % _clock(row.handoff)
-		if level >= 2: help += "    /    " + D.word("recall") % row.recall
-		if level >= 3: help += "    /    " + D.word("chill") % row.limit
+	if level and kind != "duty":
+		help = _rule()
+	elif row.has("audit"):
+		help = D.word("audit%d" % row.audit)
 	_text(help, 65, 714, 1150, 23, RED if wrong else PAPER, HORIZONTAL_ALIGNMENT_CENTER, true)
 	var tip := B.phrase("scan_hint") if scanning else "←   →      ·      [" + ControllerHints.south() + "]  " + B.phrase("commit")
 	if kind == "duty":
@@ -450,3 +450,17 @@ func _draw_map(stop: Vector2i) -> void:
 
 func _address(cell: Vector2i) -> String:
 	return "%s%d" % [char(65 + cell.y), cell.x + 1]
+
+func _rule() -> String:
+	var row := boxes[index]
+	var text := D.word("fresh") % _clock(row.handoff)
+	if level >= 2: text += "    /    " + D.word("recall") % row.recall
+	if level >= 3: text += "    /    " + D.word("chill") % row.limit
+	return text
+
+
+func _first_stop() -> String:
+	var tip := "← ↑ ↓ →      " + _address(boxes[index].stop)
+	if _alternate().x >= 0: tip += "  /  " + _address(_alternate())
+	if level: tip += "     " + D.word("route") % [steps, budget]
+	return tip + "     [" + ControllerHints.confirm_keys() + "]  " + B.phrase("drop")

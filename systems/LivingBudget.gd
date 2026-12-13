@@ -135,7 +135,7 @@ static func practice(kind: String, pending := "", errors := 0) -> Dictionary:
 # the first day on the job comes late in a run. Quotes can include the
 # just-finished shift, which is not in the ledger until clock-out.
 static func grade(kind: String, pending := "", errors := 0) -> int:
-	if not CREW.accepts(kind) or GameState.turn < 49:
+	if GameState.turn < 49 or (not CREW.accepts(kind) and kind != "duty"):
 		return 0
 	var clean: int = practice(kind, pending, errors).clean
 	var level := mini(4, (GameState.turn - 1) / 48)
@@ -152,7 +152,7 @@ static func trained(kind: String) -> bool:
 
 
 static func premium(kind: String, level: int, errors: int) -> int:
-	if level <= 0 or not CREW.accepts(kind):
+	if level <= 0 or (not CREW.accepts(kind) and kind != "duty"):
 		return 0
 	var extra: int = PREMIUM[level] + (2000 if trained(kind) else 0)
 	return extra * maxi(0, 2 - errors) / 2
@@ -167,7 +167,10 @@ static func load_size(kind: String, passed: int, pending := "", errors := 0) -> 
 			var batch := int(BATCH[kind])
 			if kind == "delivery":
 				var level := grade(kind, pending, errors)
-				batch += int(level >= 2) + int(level >= 4)
+				if level > 0:
+					# A navigation miss already costs part of the premium.
+					# Adding another stop compounds that miss on the next run.
+					return batch + int(level >= 2) + int(level >= 4)
 			return batch + int(progress.recheck)
 	return int(PIECES.get(kind, 0))
 
@@ -181,7 +184,7 @@ static func wage(kind: String, passed: int, correct := 0) -> int:
 static func quote_pay(kind: String, passed: int, pending := "", errors := 0) -> String:
 	var minimum := won(wage(kind, passed))
 	if kind == "duty":
-		return minimum + " – " + won(wage(kind, passed, load_size(kind, passed)))
+		return minimum + " – " + won(wage(kind, passed, load_size(kind, passed)) + premium(kind, grade(kind, pending, errors), 0))
 	var bonus := premium(kind, grade(kind, pending, errors), 0)
 	return minimum + " – " + won(wage(kind, passed) + bonus) if bonus > 0 else minimum
 
@@ -329,7 +332,7 @@ static func add_cover(week: int, booked: int, count: int, returns: int, kind := 
 # finish never discounts its own effort retroactively. A spot check still
 # has fewer items than the original load. Office checks use the earned rank.
 static func effort(kind: String, quantity: int) -> Vector2i:
-	var skilled: bool = kind == "delivery" and grade(kind) > 0 or quantity > 0 and quantity < int(PIECES.get(kind, 0))
+	var skilled := (quantity > 0 and quantity < int(PIECES.get(kind, 0))) or (kind == "delivery" and grade(kind) > 0)
 	match kind:
 		"early": return Vector2i(1, 0)
 		"night", "extra": return Vector2i(3 if skilled else 4, 2)
@@ -540,7 +543,7 @@ static func base_pay(rank: int) -> int:
 	return 48000 + rank * 12000
 
 
-static func work_sheet(week: int, rank: int, serial := 0) -> Array:
+static func work_sheet(week: int, rank: int, serial := 0, level := 0) -> Array:
 	# Shuffle the set locally. Looking at a slip cannot reroll the market.
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 4711 * week + rank + 821 * serial
@@ -597,4 +600,17 @@ static func work_sheet(week: int, rank: int, serial := 0) -> Array:
 			printed += 1 if rng.randi_range(0, 1) == 0 else -1
 		slips.append({"text": line("desk%d" % kind) % [a, b, c, printed],
 			"accept": right, "proof": formula + " = " + str(total), "kind": kind})
+	# The second slip tests this year's new rule. Earlier checks return
+	# later in the stack, within the existing rank's paid sheet count.
+	for i in mini(level, slips.size() - 1):
+		var step := level - i
+		var a := rng.randi_range(4, 13)
+		var b := rng.randi_range(3, 9)
+		var c := rng.randi_range(2, 7)
+		var answers := [0, a * b - c, ceili(float(a) / b) + c, maxi(a, b) + c, ceili(float(a * b) / c)]
+		var expressions := ["", "%d × %d − %d", "⌈%d ÷ %d⌉ + %d", "max(%d, %d) + %d", "⌈%d × %d ÷ %d⌉"]
+		var offset := rng.randi_range(-1, 1)
+		slips[i + 1] = {"text": CREW.word("slip%d" % step) % [a, b, c, answers[step] + offset],
+			"proof": (expressions[step] % [a, b, c]) + " = " + str(answers[step]),
+			"accept": offset == 0, "kind": 7 + step, "audit": step}
 	return slips

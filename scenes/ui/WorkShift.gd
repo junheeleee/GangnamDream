@@ -26,11 +26,17 @@ const LEAVE := Rect2(288, 654, 335, 62)
 const MORE := Rect2(657, 654, 335, 62)
 const PREV_JOB := Rect2(288, 504, 72, 60)
 const NEXT_JOB := Rect2(920, 504, 72, 60)
+const HELP_RECT := Rect2(63, 18, 167, 53)
+const RESUME := Rect2(423, 630, 434, 62)
+var reading := false
+var guide_down := false
+var coaching := false
+var lesson := 0
 var level := 0
 var skill_pay := 0
 var dispatch_plan := {}
 var dispatch_cash := 0
-var board: RefCounted
+var board: BOARD
 var crew_down := false
 var routine: Dictionary = {}
 var risk_armed := false
@@ -154,6 +160,8 @@ func _exit_tree() -> void:
 	_close_shift_audio()
 
 func _ready() -> void:
+	lesson = B.rank_for(B.passes()) if kind == "duty" else level
+	coaching = not _already_taught()
 	_open_shift_audio()
 	options = B.available(GameState.turn, shift_number + 1)
 	if next_kind not in options:
@@ -327,6 +335,115 @@ func _finish(again := false) -> void:
 	completed.emit(index, returns, again and _can_add())
 
 
+# Recovery saves without a grade get one refresher. Opening help, a
+# calendar reservation, and an abandoned load never count as a lesson.
+func _already_taught() -> bool:
+	if kind == "duty" and B.passes() in [0, 2, 6, 12]:
+		return false
+	for w in range(GameState.turn, 0, -1):
+		var key := str(w)
+		var rows: Array = GameState.flags.get(B.COVER, {}).get(key, []).duplicate()
+		for ledger in [B.BASE_WORK, B.WORK]:
+			var row: Dictionary = GameState.flags.get(ledger, {}).get(key, {})
+			if not row.is_empty(): rows.append(row)
+		for entry in rows:
+			if B.trade(str(entry.get("kind", ""))) == B.trade(kind) and int(entry.get("grade", -1)) == level:
+				return true
+	return false
+
+
+func _lesson_key() -> String:
+	return ("crew" + str(board.day.year - 1)) if board != null else (B.trade(kind) + str(lesson))
+
+
+func _help_input(event: InputEvent) -> bool:
+	if (phase != "idle" and board == null) or dragging:
+		return false
+	var toggle := ControllerHints.details_pressed(event)
+	if reading and (event.is_action_pressed("ui_accept") or event.is_action_pressed("ui_cancel")):
+		toggle = true
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		var point := _point(get_global_transform_with_canvas().affine_inverse() * event.position)
+		var hit := (RESUME if reading else HELP_RECT).has_point(point)
+		if event.pressed:
+			guide_down = hit
+		elif guide_down:
+			guide_down = false
+			toggle = hit
+			if not hit: return true
+		if guide_down: return true
+	if toggle:
+		reading = not reading
+		guide_down = false
+		stick = Vector2.ZERO
+		if board != null: board.pressed = -1
+		AudioManager.play("click", -9.0)
+		queue_redraw()
+		return true
+	return reading
+
+
+func _help_link() -> void:
+	draw_rect(HELP_RECT, INK.lerp(GOLD, 0.13))
+	draw_rect(HELP_RECT, GOLD.darkened(0.35), false, 1.5)
+	_text("[%s]  %s" % [ControllerHints.north(), D.word("guide")], 70, 52, 153, 19, GOLD)
+
+
+func _draw_guide() -> void:
+	var crew := board != null
+	var stage: int = int(board.day.year) - 1 if crew else lesson
+	var prefix := "crew" if crew else B.trade(kind)
+	var title := D.word("stage%d" % (stage + 1)) if crew else B.phrase(kind)
+	draw_rect(Rect2(Vector2.ZERO, PAGE), Color(INK, 0.87))
+	draw_rect(Rect2(103, 66, 1074, 665), INK)
+	draw_rect(Rect2(103, 66, 1074, 665), GOLD.darkened(0.33), false, 2)
+	_text(D.word("guide") + "     /     " + title, 156, 143, 974, 30, GOLD, HORIZONTAL_ALIGNMENT_LEFT, true)
+	for n in range(stage + 1):
+		var y := 208 + n * 72
+		if n == stage: draw_rect(Rect2(140, y - 38, 1000, 58), INK.lerp(GOLD, 0.13))
+		_text("%02d" % (n + 1), 151, y, 66, 21, GOLD)
+		_text(D.word(prefix + str(n)), 228, y, 885, 23, PAPER, HORIZONTAL_ALIGNMENT_LEFT, n == stage)
+	if kind == "duty" and level and not crew:
+		_text(D.word("audit%d" % level), 149, 504, 982, 22, GOLD)
+		_text(D.word("skillRule"), 149, 542, 982, 19, PAPER)
+	var key := "safe" if crew else ("deskRule" if kind == "duty" else ("skillRule" if level else "firstRule"))
+	_text(D.word(key), 149, 578, 982, 22, MINT)
+	draw_rect(RESUME, GOLD)
+	_text("[%s]   %s" % [ControllerHints.confirm_keys(), D.word("again")], RESUME.position.x + 5, 670, RESUME.size.x - 10, 22, INK, HORIZONTAL_ALIGNMENT_CENTER, true)
+
+
+func _coach() -> void:
+	if index >= boxes.size() or not coaching: return
+	var audit := kind == "duty" and level and index == 1
+	var change := B.trade(kind) == "cover" and level == 4 and index == 2
+	if index > 0 and not wrong and not change and not audit: return
+	var tip := D.word("audit%d" % level) if audit else D.word(_lesson_key())
+	var action := "[%s]  " % ControllerHints.confirm_keys()
+	var item: Dictionary = boxes[index]
+	var detail := ""
+	if kind == "delivery":
+		detail = _first_stop()
+	elif kind == "duty":
+		detail = item.proof + "     →     " + action + B.line("approve" if item.target == 0 else "review")
+	elif kind in ["store", "day"]:
+		detail = action + B.phrase("scan") if not held else ("←  →    " + action + B.phrase("sell" if item.target == 0 else "discard"))
+	else:
+		detail = ("" if held else action + B.phrase("take") + "     ") + "←  →    " + action + CODE[item.target] + "   " + B.phrase(LABEL[item.target])
+	draw_rect(Rect2(0, 663, 1280, 137), INK)
+	_text(D.word("recheck" if wrong else ("guide" if index else "sample")) + "      " + tip, 55, 699, 1170, 22, GOLD, HORIZONTAL_ALIGNMENT_CENTER, true)
+	if level and kind not in ["delivery", "duty"]:
+		_text(_rule(), 55, 736, 1170, 20, PAPER)
+	_text(detail, 60, 775 if level and kind not in ["delivery", "duty"] else 754, 1160, 22, MINT, HORIZONTAL_ALIGNMENT_CENTER, true)
+
+
+func _rule() -> String:
+	return boxes[index].get("rule", "")
+
+
+func _first_stop() -> String:
+	return ""
+
+
 func _can_dispatch() -> bool:
 	return not risk_armed and dispatch_plan.is_empty() and D.available(GameState.turn, kind)
 
@@ -353,6 +470,7 @@ func _input(event: InputEvent) -> void:
 	var major := ControllerHints.major_direction(event)
 	if not active or SceneTransition.card_blocks_input() or event.is_echo():
 		return
+	if _help_input(event): return
 	if board != null:
 		var point := Vector2.ZERO
 		if event is InputEventMouse:
@@ -498,6 +616,11 @@ func _move(direction: int) -> void:
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
 		dragging = false
+		guide_down = false
+		crew_down = false
+		if board != null:
+			board.pressed = -1
+			board.stick = Vector2.ZERO
 		finish_down = false
 		more_down = false
 		picker_down = 0
@@ -522,20 +645,27 @@ func _draw() -> void:
 	draw_texture_rect(floor_art, Rect2(Vector2.ZERO, PAGE), false, PAPER.lightened(0.5))
 	draw_rect(Rect2(0, 0, 1280, 93), Color(INK, 0.90))
 	draw_rect(Rect2(0, 660, 1280, 140), Color(INK, 0.87))
+	if reading:
+		_draw_guide()
+		return
 	if board != null:
 		board.paint(self)
+		_help_link()
 		return
 	var job := B.phrase(kind)
 	var amount := B.phrase("assigned") % B.won(pay)
 	if level > 0:
 		job += "   /   " + D.word("grade") % (level + 1)
 		amount += "   + " + B.won(B.premium(kind, level, returns))
-	_text(job, 76, 56, 474, 27, PAPER, HORIZONTAL_ALIGNMENT_LEFT, true)
+	if phase not in ["done", "rest"]:
+		_help_link()
+	_text(job, 246, 56, 300, 23, PAPER, HORIZONTAL_ALIGNMENT_LEFT, true)
 	_text(amount, 554, 55, 359, 21, GOLD, HORIZONTAL_ALIGNMENT_RIGHT)
 	_text("%s   %02d / %02d" % [B.phrase("progress" if kind in ["store", "day", "delivery", "duty"] else "job"), index, boxes.size()], 932, 55, 266, 22, PAPER, HORIZONTAL_ALIGNMENT_RIGHT, true)
 	draw_rect(Rect2(76, 78, 1128, 3), METAL.darkened(0.45))
 	draw_rect(Rect2(76, 78, 1128.0 * index / boxes.size(), 3), GOLD)
 	if _draw_service():
+		_coach()
 		if phase == "done":
 			_draw_receipt()
 		return
@@ -585,6 +715,7 @@ func _draw() -> void:
 		var hint := "[%s]  %s     ·     ←   →     ·     [%s]  %s" % [ControllerHints.south(), B.phrase("take"), ControllerHints.south(), B.phrase("put")]
 		hint += "     ·     " + ("[%s]  %s" % [ControllerHints.east(), B.phrase("return")] if held else B.phrase("drag"))
 		_text(hint, 48, 760, 1184, 19, GOLD)
+	_coach()
 	if phase == "done":
 		_draw_receipt()
 
@@ -687,14 +818,14 @@ func _forecast_row(label: String, current: String, following: String, y: int, al
 
 func _progress_text() -> String:
 	if kind == "duty":
-		return ""
+		return D.word("bonus") % B.won(skill_pay) if level else ""
 	var result := B.practice(kind, kind, returns)
 	if result.clean < B.CLEAN_REQUIRED:
 		return B.phrase("practice") % [result.clean, B.CLEAN_REQUIRED]
-	if result.recheck:
-		return B.phrase("recount")
 	if level > 0:
 		return D.word("grade") % (level + 1) + "   ·   " + D.word("bonus") % B.won(skill_pay)
+	if result.recheck:
+		return B.phrase("recount")
 	return B.phrase("fast_" + B.trade(kind))
 
 

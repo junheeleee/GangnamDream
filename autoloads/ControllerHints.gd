@@ -344,6 +344,11 @@ func _active_labels() -> Array:
 	return _LABELS[_active_brand()] if is_pad_active() else _KEYBOARD_LABELS
 
 ## 확인 버튼 (South): A / ✕ / B
+# Both keys are bound to ui_accept. Keep the shorter glyph on narrow
+# controls and advertise the alternative on onboarding and dialogue.
+func confirm_keys() -> String:
+	return south() if is_pad_active() else "Enter/Space"
+
 func south()     -> String: return _active_labels()[0]
 ## 취소 버튼 (East): B / ○ / A
 func east()      -> String: return _active_labels()[1]

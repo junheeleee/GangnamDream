@@ -1190,7 +1190,7 @@ func _build_ui():
 	_continue_hint.offset_top = -28
 	_continue_hint.offset_right = -16
 	_continue_hint.offset_bottom = -8
-	_continue_hint.text = _tr("▼  Enter 또는 클릭", "▼  Enter or click")
+	_continue_hint.text = _tr("▼  Enter 또는 클릭", "▼  Enter or click").replace("Enter", ControllerHints.confirm_keys())
 	_register_story_font(_continue_hint, "font_size", 12)
 	_continue_hint.add_theme_color_override("font_color", Color("#4a5468"))
 	_continue_hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -4698,9 +4698,9 @@ func _refresh_continue_hint_text() -> void:
 			_continue_hint.text = _tr("[%s] 진행", "[%s] Advance") % ControllerHints.south()
 	elif not direct_action.is_empty():
 		_continue_hint.text = _tr(
-				"Enter/클릭 · {action}", "Enter/click · {action}").format({"action": direct_action})
+				"Enter/클릭 · {action}", "Enter/click · {action}").replace("Enter", ControllerHints.confirm_keys()).format({"action": direct_action})
 	else:
-		_continue_hint.text = _tr("▼  Enter 또는 클릭", "▼  Enter or click")
+		_continue_hint.text = _tr("▼  Enter 또는 클릭", "▼  Enter or click").replace("Enter", ControllerHints.confirm_keys())
 
 func _direct_continue_choice_index() -> int:
 	if _pending_after_result or _is_chapter_card \
@@ -11784,7 +11784,7 @@ func _render_chapter_card_cinematic():
 	# 클릭 힌트 — 하단 고정
 	var hint := Label.new()
 	hint.name = "ChapterHint"
-	hint.text = _tr("▼  Enter 또는 클릭", "▼  Enter or click")
+	hint.text = _tr("▼  Enter 또는 클릭", "▼  Enter or click").replace("Enter", ControllerHints.confirm_keys())
 	hint.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_register_story_font(hint, "font_size", 13)
 	hint.add_theme_color_override("font_color", palette["dead"])
@@ -11831,7 +11831,7 @@ func _refresh_chapter_card_language() -> void:
 	if is_instance_valid(description):
 		description.text = "[center]%s[/center]" % "\n".join(body_parts)
 	if is_instance_valid(hint):
-		hint.text = _tr("▼  Enter 또는 클릭", "▼  Enter or click")
+		hint.text = _tr("▼  Enter 또는 클릭", "▼  Enter or click").replace("Enter", ControllerHints.confirm_keys())
 
 # ── 스탯 변화 노출 ────────────────────────────────────────────
 func _snapshot_stats() -> Dictionary:
