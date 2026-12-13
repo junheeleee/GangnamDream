@@ -4,7 +4,7 @@
   "generated_from": [
     {
       "path": "res://assets/audio/AUDIO_SOURCE_MANIFEST.json",
-      "sha256": "e5ca575063b02c04dbdf7ff64f36317fe4a0ca5ca2f46ed7b3ac814bcd0c85d4"
+      "sha256": "94aa9c6b9e12977d629b677853c9f2e0f1f29e6d24ff061d9c9f18b0b16f5c53"
     },
     {
       "path": "res://assets/fonts/FONT_LICENSE_LEDGER.md",
@@ -120,10 +120,10 @@
     "component_entries": 1,
     "font_families": 6,
     "font_files": 9,
-    "audio_sources": 26,
-    "audio_assets": 156,
+    "audio_sources": 27,
+    "audio_assets": 168,
     "attribution_required_audio_sources": 1,
-    "audio_source_assignments": 179
+    "audio_source_assignments": 191
   },
   "sections": [
     {
@@ -290,31 +290,18 @@
           "source_type": "real_instrument_sample",
           "source_collection": "Salamander Grand Piano V3 (Yamaha C5)",
           "notice_status": "attribution_required",
-          "shipping_asset_count": 30,
+          "shipping_asset_count": 17,
           "shipping_assets": [
-            "res://assets/audio/bgm_ambition.ogg",
             "res://assets/audio/bgm_apartment.ogg",
             "res://assets/audio/bgm_casino_floor.ogg",
             "res://assets/audio/bgm_casino_table.ogg",
-            "res://assets/audio/bgm_crisis.ogg",
-            "res://assets/audio/bgm_daeun.ogg",
-            "res://assets/audio/bgm_ending.ogg",
-            "res://assets/audio/bgm_family.ogg",
             "res://assets/audio/bgm_first_kiss.ogg",
             "res://assets/audio/bgm_gosiwon.ogg",
-            "res://assets/audio/bgm_grief.ogg",
-            "res://assets/audio/bgm_hyunsu.ogg",
-            "res://assets/audio/bgm_intimate.ogg",
-            "res://assets/audio/bgm_jiyeon.ogg",
             "res://assets/audio/bgm_main.ogg",
             "res://assets/audio/bgm_menu.ogg",
             "res://assets/audio/bgm_notebook.ogg",
             "res://assets/audio/bgm_notebook_memory.ogg",
-            "res://assets/audio/bgm_reckoning.ogg",
-            "res://assets/audio/bgm_survival.ogg",
-            "res://assets/audio/bgm_victory.ogg",
             "res://assets/audio/bgm_wedding_processional.ogg",
-            "res://assets/audio/bgm_wonder.ogg",
             "res://assets/audio/sfx_ending_stinger_bad.wav",
             "res://assets/audio/sfx_ending_stinger_good.wav",
             "res://assets/audio/sfx_ending_stinger_legend.wav",
@@ -664,7 +651,7 @@
           "source_type": "field_recording",
           "source_collection": "Owlish Media Sound Effects",
           "notice_status": "voluntary_credit",
-          "shipping_asset_count": 24,
+          "shipping_asset_count": 28,
           "shipping_assets": [
             "res://assets/audio/amb_family_home.wav",
             "res://assets/audio/amb_goshiwon_room.wav",
@@ -676,6 +663,9 @@
             "res://assets/audio/amb_school_hall.wav",
             "res://assets/audio/amb_summer_night.wav",
             "res://assets/audio/sfx_bicycle_impact.wav",
+            "res://assets/audio/sfx_box_heavy.wav",
+            "res://assets/audio/sfx_box_land.wav",
+            "res://assets/audio/sfx_box_lift.wav",
             "res://assets/audio/sfx_cloth_shift.wav",
             "res://assets/audio/sfx_cup_set.wav",
             "res://assets/audio/sfx_document_stamp.wav",
@@ -685,6 +675,7 @@
             "res://assets/audio/sfx_kettle_pour.wav",
             "res://assets/audio/sfx_month.wav",
             "res://assets/audio/sfx_page_turn.wav",
+            "res://assets/audio/sfx_parcel.wav",
             "res://assets/audio/sfx_phone_notification.wav",
             "res://assets/audio/sfx_phone_vibrate.wav",
             "res://assets/audio/sfx_result_human.wav",
@@ -829,6 +820,42 @@
             "res://assets/audio/bgm_notebook.ogg",
             "res://assets/audio/bgm_notebook_memory.ogg",
             "res://assets/audio/sfx_sting_loss.wav"
+          ]
+        },
+        {
+          "id": "vsco_activity",
+          "kind": "audio_source",
+          "name": "VSCO 2 Community Edition",
+          "provider": "Versilian Studios",
+          "license": "CC0 1.0",
+          "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+          "source_url": "https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e",
+          "source_type": "real_instrument_sample",
+          "source_collection": "VSCO 2 Community Edition",
+          "notice_status": "voluntary_credit",
+          "shipping_asset_count": 21,
+          "shipping_assets": [
+            "res://assets/audio/bgm_ambition.ogg",
+            "res://assets/audio/bgm_crisis.ogg",
+            "res://assets/audio/bgm_daeun.ogg",
+            "res://assets/audio/bgm_delivery.ogg",
+            "res://assets/audio/bgm_ending.ogg",
+            "res://assets/audio/bgm_epilogue.ogg",
+            "res://assets/audio/bgm_family.ogg",
+            "res://assets/audio/bgm_grief.ogg",
+            "res://assets/audio/bgm_holdem.ogg",
+            "res://assets/audio/bgm_hyunsu.ogg",
+            "res://assets/audio/bgm_intimate.ogg",
+            "res://assets/audio/bgm_jiyeon.ogg",
+            "res://assets/audio/bgm_race.ogg",
+            "res://assets/audio/bgm_reckoning.ogg",
+            "res://assets/audio/bgm_scalp.ogg",
+            "res://assets/audio/bgm_store.ogg",
+            "res://assets/audio/bgm_survival.ogg",
+            "res://assets/audio/bgm_trading.ogg",
+            "res://assets/audio/bgm_victory.ogg",
+            "res://assets/audio/bgm_warehouse.ogg",
+            "res://assets/audio/bgm_wonder.ogg"
           ]
         },
         {

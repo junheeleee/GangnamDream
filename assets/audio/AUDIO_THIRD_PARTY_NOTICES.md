@@ -15,7 +15,7 @@ in AUDIO_SOURCE_MANIFEST.json.
 - License: CC BY 3.0
 - Source: https://sfzlab.github.io/sfz-website/instruments/alexander-holm/salamander-grand-piano/
 - License text: https://creativecommons.org/licenses/by/3.0/
-- Shipping outputs: 30
+- Shipping outputs: 17
 
 ## Voluntary Credits
 
@@ -43,12 +43,5 @@ in AUDIO_SOURCE_MANIFEST.json.
 - takecoins — spin_sound.wav — CC0 1.0 — https://freesound.org/s/588351/ — https://creativecommons.org/publicdomain/zero/1.0/
 - TinyWorlds — Storm & Siren — CC0 1.0 — https://lpc.opengameart.org/content/storm-siren — https://creativecommons.org/publicdomain/zero/1.0/
 - Versilian Studios / Sam Gossner and Simon Dalzell — VS Chamber Orchestra Community Edition, cello section (sample cutting by Elan Hickler/Soundemote) — CC0 1.0 — https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e — https://creativecommons.org/publicdomain/zero/1.0/
+- Versilian Studios — VSCO 2 Community Edition — CC0 1.0 — https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e — https://creativecommons.org/publicdomain/zero/1.0/
 - giovannapaludetto — Wedding Applause Cheerfully.aif — CC0 1.0 — https://freesound.org/s/414292/ — https://creativecommons.org/publicdomain/zero/1.0/
-
-### Versilian Studios · VSCO 2 Community Edition
-
-The scored scenes and activity cues use real instrument recordings from
-[VSCO 2 CE](https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e)
-under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
-The audio manifest records each take and its SHA-256 digest.
-Only the finished arrangements are included in the game.
