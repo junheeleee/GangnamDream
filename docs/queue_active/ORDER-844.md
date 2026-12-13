@@ -159,4 +159,4 @@
 [x] 숙련·배송단·입력 (410cce153, 2f550af15, 199ef9939).
 [x] 전환 031d4d08b → 2f6e2fc44. [조작](../DECISIONS.md). 실기 대기.
 
-[~] 착수 — 만지는 파일: systems/{LifePaths,LifeReview,LivingBudget,LifePrints}.gd, scenes/{MainGame,StoryMode,TutorialOverlay,fx/YearOneReading}.gd, autoloads/GameState.gd, locale/life_paths.json, assets/cg/life/, tools/{LifeReviewCheck.gd,audit_scope.json}, 정본·큐. 사용자 추가 요청으로 기념 그림·보상 포함.
+[~] 착수 — 만지는 파일: systems/{LifePaths,LifeReview,LivingBudget,LifePrints}.gd, scenes/{MainGame,StoryMode,TutorialOverlay,StartMenu,fx/YearOneReading}.gd, autoloads/{ImageRegistry,GameState}.gd, locale/life_paths.json, assets/cg/life/, tools/{LifeReviewCheck.gd,audit_scope.json,art_resolution_*}, 정본·큐. 기념 그림·보상.
