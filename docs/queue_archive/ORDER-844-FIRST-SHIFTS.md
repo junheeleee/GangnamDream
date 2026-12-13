@@ -51,3 +51,9 @@
 - 초기 재조정에서 기본만 하고 23주 부족한 경로가 24주 건강 55였다. 연속 부족 비용의 상한을 3에서 5로 올린 뒤 38이 됐다. 식사·도보 선택의 차이가 생겼다. 장기 부족으로도 취업과 이후 회복이 가능하지만 안전한 경로는 아니다.
 - ChapterStoryCheck는 중복 지급·스트레스·회복·숙련·자동 스캔·배달 순서·위험 확인을 검사한다. SceneDirectionCheck는 주간 작업 증빙을 채운 상태에서 정산과 과로 결과 화면을 확인한다. BodyTide, MoneyIntegrity, InputMatrix, ControllerSemantic도 격리 검증했다. 5언어 48주 마감과 재개, 통장과 근무 120장 렌더링, 본편 240주 지연 엔딩 1회. 실제 손 피로와 체감 난도는 미관측이다.
 - 승격은 DECISIONS의 주 5회와 생존, BALANCE의 근무 강도와 숙련, INPUT_MATRIX의 Paid shifts에 반영했다. 다음 확인은 사람 플레이에서 4·5회차의 퇴근 판단과 자동 스캔을 처음 이해하는 시점이다. 출시 승인은 별도다.
+
+## 2026-12-13 주 5일 생계와 시간 충돌
+
+[~] 착수 — 만지는 파일: systems/LivingBudget.gd, systems/FullStoryFlow.gd, systems/HanbitRecruitment.gd, systems/YearOneFilm.gd, scenes/MainGame.gd, scenes/StoryMode.gd, scenes/ui/WorkShift.gd, scenes/ui/ServiceShift.gd, scenes/ui/LivingPlan.gd, scenes/ui/Passbook.gd, locale/first_shifts.json, locale/living_plan.json, tools/ChapterStoryCheck.gd, tools/YearOneDemoCheck.gd, tools/SceneDirectionCheck.gd, tools/FullGameRuntimeTrace.gd, tools/FounderSeries.gd, CLAUDE.md, docs/BALANCE.md, docs/DECISIONS.md, docs/INPUT_MATRIX.md, docs/CODEX_QUEUE.md, docs/WORK_LOG.md 및 이 사양.
+
+사용자가 미취업 주 5일로 3개월 만에 쓰러지는 현상을 반려하고 개선을 지시했다. 직종과 숙련, 본업 유무를 실제 근무로 계산한다. 주 5회와 기본 일당을 유지하고 생계비·통장 예고를 재검토한다. 기존 공채와 사람을 만나러 가는 저녁에 한해 T3 일정 안내와 비용을 연결한다. 새 AP판과 강제 실패는 두지 않는다. 월말, 한 해, 겸업과 무직, 선택의 손익, 저장과 재개를 대조한다.
