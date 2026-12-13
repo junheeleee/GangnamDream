@@ -8,6 +8,8 @@ During a story, LB or Q opens the passbook. Select a job and then a week. Select
 
 At clock-out, South continues booked work or leaves by default. Up and Down change the next optional job. RT or Page Down accepts the displayed job directly. Right and South are equivalent. East exits optional work. A fifth completion closes admission until the next week.
 
+When a further shift risks exhausting Health or Mental, the first acceptance displays a warning and selects Clock out. RT cannot confirm it. Choose Right, then South to proceed, or make a separate deliberate click. An unsafe roster booking can be declined before the work starts. The next two highlighted delivery stops can be served in either order. After three clean store shifts the scanner presents the expiry time directly.
+
 ## Table controls
 
 In baccarat, RT/R2/ZR deals the displayed total once when chips are on the table. Release before dealing again. West opens the chip selector, Left/Right changes its value, and South or East returns. The Deal row remains available with South. At the track, West selects Tip/Skip, directions move between them, South buys the displayed tip or skips the race, and North opens rules. Trifecta uses South to buy after three picks. Dai Sai displays the wager for the highlighted roll. Roulette retains LB then South for the outside-bet spin.

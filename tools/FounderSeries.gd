@@ -136,7 +136,7 @@ func _play_calendar() -> void:
 		var kind := Flow.fieldwork_due(week)
 		if not kind.is_empty():
 			var labor := preload("res://systems/LivingBudget.gd")
-			if not labor.record_shift(week, kind, labor.PIECES[kind], 0):
+			if not labor.record_shift(week, kind, labor.load_size(kind, labor.passes()), 0):
 				failure = "incomplete booked work"
 				return
 		if not main._full_story_advance_week(week) and not GameState.is_game_over:

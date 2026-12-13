@@ -102,17 +102,21 @@ func _ready() -> void:
 	check(B.record_shift(5, "regular", B.PIECES.regular, 0), "first warehouse")
 	check(not B.record_shift(5, "regular", B.PIECES.regular, 0), "double warehouse")
 	for i in 4:
-		check(B.add_cover(5, 1, B.PIECES.cover, 0), "missing cover")
-	check(not B.add_cover(5, 1, B.PIECES.cover, 0), "sixth shift")
+		var size := B.load_size("cover", 0)
+		check(size == (9 if i < 2 else 5), "warehouse batches after three clean shifts")
+		check(not B.add_cover(5, 1, size - 1, 0), "partial batch")
+		check(B.add_cover(5, 1, size, 0), "missing cover")
+	check(not B.add_cover(5, 1, B.load_size("cover", 0), 0), "sixth shift")
+	check(not B.add_cover(5, 0, B.load_size("cover", 0), 0), "understated scheduled shifts")
 	check(GameState.money == 1500000, "money before close")
-	var closed := B.settle_week(5)
+	var closed := B.settle_week(5, 1)
 	check(closed.cost == 35000 and closed.earned == 280000 and B.cover_count(5) == 4, "close ledger")
-	check(B.settle_week(5).is_empty() and GameState.money == 1745000 and not B.requested(5), "replay")
+	check(B.settle_week(5, 1).is_empty() and GameState.money == 1745000 and not B.requested(5), "replay")
 	GameState.turn = 6
 	check(B.cover_count(6) == 0 and B.position().reserve == 105000, "new week")
 	for i in 5:
-		check(B.add_cover(6, 0, B.PIECES.cover, 0), "missing unscheduled shift")
-	check(not B.add_cover(6, 0, B.PIECES.cover, 0), "six covers")
+		check(B.add_cover(6, 0, B.load_size("cover", 0), 0), "missing unscheduled shift")
+	check(not B.add_cover(6, 0, B.load_size("cover", 0), 0), "six covers")
 	check(B.settle_week(6).earned == 350000, "five manual shifts")
 	GameState.turn = 7
 	GameState.money = 500
@@ -120,6 +124,7 @@ func _ready() -> void:
 	check(gap.short and gap.cost == 500 and GameState.money == 0, "emergency food")
 	await _live_shift()
 	await _service_shifts()
+	await _check_shift_rhythm()
 	await preload("res://tools/AudioMixClock.gd").stop_and_drain(get_tree())
 	print("CHAPTER_STORY_TEST failures=", failures, " chapter_ends=", combinations.size(), " pad=", committed)
 	get_tree().quit(1 if failures else 0)
@@ -184,7 +189,7 @@ func _live_shift() -> void:
 	check(panel.phase == "done" and not panel._can_add(), "no sixth shift")
 	await _press(JOY_BUTTON_DPAD_RIGHT)
 	await _press(JOY_BUTTON_A)
-	check(committed == [[B.PIECES.cover, 1, false]], "one completion after one mis-sort")
+	check(committed == [[B.BATCH.cover, 1, false]], "one completion after one mis-sort")
 
 
 func _tap(panel: Control, at: Vector2) -> void:
@@ -238,6 +243,13 @@ func _service_shifts() -> void:
 			check(panel.blocked and panel.rider == Vector2i.ZERO, "left the map")
 			await _press(JOY_BUTTON_DPAD_RIGHT)
 			check(panel.rider == Vector2i(1, 0), "pad walk")
+			var first: Vector2i = panel.boxes[0].stop
+			var second: Vector2i = panel.boxes[1].stop
+			panel.rider = second
+			await _tap(panel, panel._map_point(second))
+			if not await _idle(panel):
+				return
+			check(panel.index == 1 and panel.boxes[1].stop == first and panel.returns == 1, "out of order handover")
 			panel.queue_free()
 			await get_tree().process_frame
 			continue
@@ -266,3 +278,72 @@ func _service_shifts() -> void:
 	check(GameState.money == -712700 and B.settle_week(26).is_empty(), "single closing")
 	check(not B.add_cover(26, 0, 8, 0, "store"), "work after closing")
 	print("SERVICE_SHIFTS_OK pay=130000 corrections=2")
+
+
+func _trigger() -> void:
+	for value in [1.0, 0.0]:
+		var motion := InputEventJoypadMotion.new()
+		motion.axis = JOY_AXIS_TRIGGER_RIGHT
+		motion.axis_value = value
+		Input.parse_input_event(motion)
+		await get_tree().process_frame
+		await get_tree().process_frame
+
+
+func _check_shift_rhythm() -> void:
+	GameState.flags = {}
+	GameState.current_job = {}
+	GameState.turn = 9
+	GameState.health = 50
+	GameState.mental = 60
+	GameState.money = 450000
+	var before := GameState.flags.duplicate(true)
+	var now := B.forecast(1, 70000)
+	var later := B.forecast(2, 140000)
+	check(now.health == 52 and later.health == 51 and later.left - now.left == 70000, "rest and projected cash")
+	check(before == GameState.flags and GameState.money == 450000, "preview wrote live state")
+	check(B.record_shift(9, "base", 5, 0) and not B.record_shift(9, "base", 5, 0), "base receipt retry")
+	for i in 3:
+		check(B.add_cover(9, 1, 8, 0, "store"), "clean checkout")
+	check(B.load_size("store", 0) == 5 and B.load_size("delivery", 0) == 4, "independent mastery")
+	var scanner := Service.new()
+	scanner.setup("store", 70000, 9)
+	check(scanner.auto_scan and scanner.held and scanner.boxes.size() == 5, "auto scan")
+	scanner.free()
+	check(B.add_cover(9, 1, 5, 1, "store"), "checkout correction")
+	check(B.load_size("store", 0) == 6, "one spot check after correction")
+	var row := B.settle_week(9, 1)
+	check(row.worked == 5 and GameState.health == 44 and GameState.mental == 53, "health and real stress")
+	check(B.settle_week(9).is_empty() and GameState.health == 44 and GameState.mental == 53, "double fatigue")
+	GameState.turn = 10
+	check(B.add_cover(10, 0, 6, 0, "store") and B.load_size("store", 0) == 5, "clear spot check")
+	GameState.flags = {B.BOOK: {"9": {"short": true, "streak": 4}}, "short_week_plan": "meal"}
+	var meal := B.workload(10, 1, true)
+	GameState.flags.short_week_plan = "walk"
+	var walk := B.workload(10, 1, true)
+	check(meal.health == -4 and walk.health == -5 and walk.stress + 2 == meal.stress, "hunger choice")
+	check(B.workload(10, 1, false).streak == 0, "paid week clears streak")
+	GameState.flags = {}
+	GameState.health = 5
+	for confirm in [false, true]:
+		var panel := Service.new()
+		panel.shift_number = 4
+		panel.week_total = 280000
+		panel.setup("store", 70000, 10)
+		var closed := []
+		panel.completed.connect(func(_count, _returns, again): closed.append(again))
+		add_child(panel)
+		if not await _idle(panel):
+			return
+		panel.index = panel.boxes.size()
+		panel.phase = "done"
+		check(not panel.projection(false).risk and panel.projection(true).risk, "fatal preview")
+		await _trigger()
+		check(panel.risk_armed and not panel.more_focus and closed.is_empty(), "safe default")
+		await _trigger()
+		check(closed.is_empty(), "repeat trigger bypassed warning")
+		if confirm:
+			await _press(JOY_BUTTON_DPAD_RIGHT)
+		await _press(JOY_BUTTON_A)
+		check(closed == [confirm], "warning confirmation")
+	print("SHIFT_RHYTHM_CHECKED weekly=5 forecast=1 risk=2")

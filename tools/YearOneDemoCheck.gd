@@ -510,7 +510,12 @@ func _drive_main(main: Node) -> bool:
 			# The very first missed meal can precede the call on the same week.
 			# Require both texts in order, including the resolved name on the call.
 			var previous: Dictionary = GameState.flags.get(main.LIVING.BOOK, {}).get(str(GameState.turn - 1), {})
-			if previous.get("short", false) and not GameState.flags.has("first_meal_shortage") and card.passage.text == main.LIVING.phrase("hunger"):
+			if previous.get("short", false) and not GameState.flags.has("first_meal_shortage") \
+					and card.passage.text == main.LIVING.phrase("hunger") + "\n" + main.LIVING.phrase("short_plan"):
+				if card.choices != [main.LIVING.phrase("meal_plan"), main.LIVING.phrase("walk_plan")] \
+						or (not card.choice_buttons.is_empty() and card.choice_buttons.size() != 2):
+					_fail("missing food and transit fallback")
+					return false
 				pending_father_message = message
 			elif card.passage.text == GameState.format_event_text(film.line(message)) and pending_father_message in ["", message]:
 				if not pending_father_message.is_empty():

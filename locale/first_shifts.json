@@ -280,11 +280,11 @@
     "zh-TW": "我又打開Hanbit 流通的營運助理徵才頁。經歷欄裡游標閃爍著。這次有東西可寫了。"
   },
   "practice": {
-    "ko": "한빛유통 면접을 앞두고 휴대폰을 세웠다. 녹음 버튼을 눌러 보니 첫마디부터 목이 잠겼다.",
-    "en": "I propped up my phone to rehearse for Hanbit. I hit record. My voice caught on the first word.",
-    "ja": "ハンビット流通の面接に備えてスマホを立てた。録音を押すと、最初の一言から声が詰まった。",
-    "zh-CN": "为了准备Hanbit 流通的面试，我立起手机。按下录音键，第一句话就卡住了。",
-    "zh-TW": "為了準備Hanbit 流通的面試，我立起手機。按下錄音鍵，第一句話就卡住了。"
+    "ko": "실수 없이 마친 근무 %d / %d  ·  달성하면 다음부터 작업량이 줄어요",
+    "en": "Clean shifts %d / %d  ·  Reach the target for shorter shifts",
+    "ja": "差し戻しなし %d / %d  ·  達成すると次回から作業量が減ります",
+    "zh-CN": "无退回班次 %d / %d  ·  达标后减少工作量",
+    "zh-TW": "無退回班次 %d / %d  ·  達標後減少工作量"
   },
   "submit": {
     "ko": "현장 경험을 적어 지원한다",
@@ -399,11 +399,11 @@
     "zh-TW": "申請"
   },
   "load": {
-    "ko": "작업 %d건  ·  체력 −%d  ·  스트레스 +%d",
-    "en": "%d tasks  ·  Health −%d  ·  Stress +%d",
-    "ja": "作業%d件  ·  体力 −%d  ·  ストレス +%d",
-    "zh-CN": "%d件  ·  体力 −%d  ·  压力 +%d",
-    "zh-TW": "%d件  ·  體力 −%d  ·  壓力 +%d"
+    "ko": "작업 %d건  ·  ↑ ↓ 직종 변경",
+    "en": "%d tasks  ·  ↑ ↓ Change job",
+    "ja": "作業%d件  ·  ↑ ↓ 職種変更",
+    "zh-CN": "%d件  ·  ↑ ↓ 切换工作",
+    "zh-TW": "%d件  ·  ↑ ↓ 切換工作"
   },
   "base": {
     "ko": "새벽 고정조  ·  출고",
@@ -504,11 +504,11 @@
     "zh-TW": "本週餘額 %s"
   },
   "strain": {
-    "ko": "체력 −%d  ·  스트레스 +%d",
-    "en": "Health −%d  ·  Stress +%d",
-    "ja": "体力 −%d  ·  ストレス +%d",
-    "zh-CN": "体力 −%d  ·  压力 +%d",
-    "zh-TW": "體力 −%d  ·  壓力 +%d"
+    "ko": "%d건  ·  현재 건강 %d",
+    "en": "%d tasks  ·  Health %d",
+    "ja": "%d件  ·  現在の体力 %d",
+    "zh-CN": "%d件  ·  当前体力 %d",
+    "zh-TW": "%d件  ·  目前體力 %d"
   },
   "no_duty": {
     "ko": "사원증이 만료돼서 예약했던 한빛 마감 근무가 취소됐다.",
@@ -761,5 +761,159 @@
     "ja": "方向キーか隣の交差点をクリック",
     "zh-CN": "用方向键或点击相邻路口",
     "zh-TW": "用方向鍵或點選相鄰路口"
+  },
+  "estimate": {
+    "ko": "예상 정산",
+    "en": "Forecast",
+    "ja": "精算見込み",
+    "zh-CN": "预计结算",
+    "zh-TW": "預估結算"
+  },
+  "so_far": {
+    "ko": "지금까지",
+    "en": "So far",
+    "ja": "ここまで",
+    "zh-CN": "截至目前",
+    "zh-TW": "截至目前"
+  },
+  "one_more": {
+    "ko": "한 번 더 일하면",
+    "en": "One more shift",
+    "ja": "もう一回働くと",
+    "zh-CN": "再上一班",
+    "zh-TW": "再上一班"
+  },
+  "health_week": {
+    "ko": "주말 건강  ·  현재 %d",
+    "en": "Health this week  ·  Now %d",
+    "ja": "週末の体力  ·  現在 %d",
+    "zh-CN": "本周末体力  ·  当前 %d",
+    "zh-TW": "本週末體力  ·  目前 %d"
+  },
+  "week_stress": {
+    "ko": "근무·생활비 스트레스",
+    "en": "Work & budget stress",
+    "ja": "仕事・生活費のストレス",
+    "zh-CN": "工作及生活费压力",
+    "zh-TW": "工作及生活費壓力"
+  },
+  "month_left": {
+    "ko": "월말 생활비 차감 후",
+    "en": "Month end after bills",
+    "ja": "生活費を引いた月末残高",
+    "zh-CN": "月末扣除生活费后",
+    "zh-TW": "月底扣除生活費後"
+  },
+  "budget_note": {
+    "ko": "기본 생활비와 고정 수입을 반영했어요. 이후 일당과 사건은 제외돼요.",
+    "en": "Includes fixed income and basic costs. Future shifts and events are excluded.",
+    "ja": "固定収入と生活費を反映。今後の日当と出来事は含みません。",
+    "zh-CN": "已计入固定收入和基本生活费，不含之后的日薪和事件。",
+    "zh-TW": "已計入固定收入與基本生活費，不含之後的日薪與事件。"
+  },
+  "overwork": {
+    "ko": "한 번 더 일하면 건강이나 정신력이 0이 될 수 있어요.",
+    "en": "One more shift could bring Health or Mental to zero.",
+    "ja": "もう一度働くと体力か精神力がゼロになる恐れがあります。",
+    "zh-CN": "再上一班，体力或精神可能归零。",
+    "zh-TW": "再上一班，體力或精神可能歸零。"
+  },
+  "fatal": {
+    "ko": "이번 주 건강이나 정신력이 0이 될 위험이 있어요.",
+    "en": "Health or Mental may reach zero this week.",
+    "ja": "今週、体力か精神力がゼロになる恐れがあります。",
+    "zh-CN": "本周体力或精神可能归零。",
+    "zh-TW": "本週體力或精神可能歸零。"
+  },
+  "confirm_risk": {
+    "ko": "게임이 끝날 수 있어요. 그래도 일하려면 오른쪽을 선택해 확인하세요.",
+    "en": "Your run could end. Select the right button to confirm.",
+    "ja": "ゲームが終了する恐れがあります。続けるには右のボタンで確定してください。",
+    "zh-CN": "游戏可能结束。仍要继续请选右侧按钮确认。",
+    "zh-TW": "遊戲可能結束。仍要繼續請選右側按鈕確認。"
+  },
+  "reserved_risk": {
+    "ko": "예약한 근무를 하면 건강이나 정신력이 0이 될 수 있다. 이번엔 쉴까?",
+    "en": "This booked shift could bring my Health or Mental to zero. Should I sit it out?",
+    "ja": "予約した仕事で体力か精神力がゼロになるかもしれない。今回は休もうか。",
+    "zh-CN": "这班干完体力或精神可能归零。要休息吗？",
+    "zh-TW": "這班做完體力或精神可能歸零。要休息嗎？"
+  },
+  "risk_yes": {
+    "ko": "그래도 일하기",
+    "en": "Work anyway",
+    "ja": "それでも働く",
+    "zh-CN": "仍要工作",
+    "zh-TW": "仍要工作"
+  },
+  "missing_week": {
+    "ko": "이번 주 식비와 교통비가 부족해요. 회복이 줄고 몸에 부담이 쌓여요.",
+    "en": "Food and transit are short this week. Recovery suffers and strain builds.",
+    "ja": "今週の食費と交通費が不足し、回復が鈍って負担が蓄積します。",
+    "zh-CN": "本周餐费和交通费不足，恢复减慢，身体负担加重。",
+    "zh-TW": "本週餐費和交通費不足，恢復減慢，身體負擔加重。"
+  },
+  "low": {
+    "ko": "건강이 얼마 남지 않았어요. 이번 주 근무를 줄이면 회복에 도움이 돼요.",
+    "en": "Health is running low. Fewer shifts this week can help you recover.",
+    "ja": "体力が残りわずかです。今週の仕事を減らせば回復しやすくなります。",
+    "zh-CN": "体力所剩不多，本周少上几班有助于恢复。",
+    "zh-TW": "體力所剩不多，本週少上幾班有助於恢復。"
+  },
+  "recount": {
+    "ko": "숙련 유지  ·  다음 근무에 한 건 더 확인해요",
+    "en": "Skill retained  ·  One extra check next shift",
+    "ja": "熟練度は維持  ·  次回は追加で1件確認",
+    "zh-CN": "保留熟练度  ·  下次多核对一件",
+    "zh-TW": "保留熟練度  ·  下次多核對一件"
+  },
+  "fast_cover": {
+    "ko": "창고 숙련  ·  다음 근무부터 묶음 분류",
+    "en": "Warehouse  ·  Batch sorting on your next shift",
+    "ja": "倉庫に習熟  ·  次回からまとめて仕分け",
+    "zh-CN": "仓库熟练  ·  下次批量分拣",
+    "zh-TW": "倉庫熟練  ·  下次批次分揀"
+  },
+  "fast_store": {
+    "ko": "계산대 숙련  ·  다음 근무부터 자동 스캔",
+    "en": "Checkout  ·  Automatic scanning on your next shift",
+    "ja": "レジに習熟  ·  次回から自動スキャン",
+    "zh-CN": "收银熟练  ·  下次自动扫描",
+    "zh-TW": "收銀熟練  ·  下次自動掃描"
+  },
+  "fast_delivery": {
+    "ko": "배달 숙련  ·  다음 근무부터 묶음 배달",
+    "en": "Delivery  ·  Combined stops on your next shift",
+    "ja": "配達に習熟  ·  次回からまとめて配達",
+    "zh-CN": "配送熟练  ·  下次合并配送",
+    "zh-TW": "配送熟練  ·  下次合併配送"
+  },
+  "either": {
+    "ko": "금색 주소 두 곳 중 가까운 곳부터 배달해도 돼요.",
+    "en": "You can deliver to either gold address first.",
+    "ja": "金色の配達先はどちらを先に回っても構いません。",
+    "zh-CN": "两个金色地址可以任选一个先送。",
+    "zh-TW": "兩個金色地址可以任選一個先送。"
+  },
+  "short_plan": {
+    "ko": "다음 주에도 모자라면 어떻게 버틸까.",
+    "en": "How will I get by if I’m short again next week?",
+    "ja": "来週も足りなかったらどうしよう。",
+    "zh-CN": "下周还不够的话怎么办？",
+    "zh-TW": "下週還不夠的話怎麼辦？"
+  },
+  "meal_plan": {
+    "ko": "무료 급식소를 찾는다  ·  건강 손실 1 감소",
+    "en": "Find a free meal  ·  Lose 1 less Health",
+    "ja": "炊き出しを探す  ·  体力消耗を1軽減",
+    "zh-CN": "找免费餐点  ·  体力少减1",
+    "zh-TW": "找免費餐點  ·  體力少減1"
+  },
+  "walk_plan": {
+    "ko": "걸어서 차비를 아낀다  ·  스트레스 2 감소",
+    "en": "Walk to save on fares  ·  2 less stress",
+    "ja": "歩いて交通費を浮かす  ·  ストレスを2軽減",
+    "zh-CN": "步行省车费  ·  压力少增2",
+    "zh-TW": "步行省車費  ·  壓力少增2"
   }
 }

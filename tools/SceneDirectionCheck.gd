@@ -683,25 +683,32 @@ func _check_automatic_terminal_reveal() -> void:
 	if prepared and not FULL_STORY_FLOW.snapshot()["read_receipts"].get("1", []).any(
 			func(row: Dictionary) -> bool: return row.get("event_id") == "chapter_card_33"):
 		prepared = _close_prepared_story_root("chapter_card_33")
+	var labor := preload("res://systems/LivingBudget.gd")
 	for prior_turn in range(1, 4):
-		# This fixture prepares W4 without rendering the first truck.
+		# Seed completed work, leaving the actual weekly and monthly owners live.
 		var kind := FULL_STORY_FLOW.fieldwork_due(prior_turn)
+		var booked := FULL_STORY_FLOW.booked_work(prior_turn)
+		if prepared and booked > int(not kind.is_empty()):
+			prepared = labor.record_shift(prior_turn, "base", labor.load_size("base", 0), 0)
 		if prepared and kind != "":
-			var labor := preload("res://systems/LivingBudget.gd")
-			prepared = labor.record_shift(prior_turn, kind, labor.PIECES[kind], 0)
+			prepared = labor.record_shift(prior_turn, kind, labor.load_size(kind, labor.passes()), 0)
 		if not prepared or not FULL_STORY_FLOW.apply_background_for_turn(prior_turn):
 			prepared = false
 			break
+		labor.settle_week(prior_turn, booked)
 		GameState.advance_calendar()
 		prepared = FULL_STORY_FLOW.complete_turn(prior_turn)
 	prepared = prepared and _close_prepared_story_root("arc_temptation_01")
+	prepared = prepared and labor.record_shift(4, "base", labor.load_size("base", 0), 0)
+	for i in 2:
+		prepared = prepared and labor.add_cover(4, 1, labor.load_size("cover", 0), 0)
 	_expect(prepared and GameState.turn == 4 and FULL_STORY_FLOW.ready_to_advance(),
 			"terminal reveal fixture could not prepare the real automatic W4 boundary")
 	if prepared:
 		await _check_full_story_shell(GameState.serialize().duplicate(true))
-		# Start alive. The ordinary W4 routine is health-neutral; the existing
+		# Start alive. Three completed W4 shifts take one point; the existing
 		# month-end pressure then selects burnout. No ending is forced by this test.
-		GameState.health = 2
+		GameState.health = 3
 		GameState.mental = 80
 		GameState.moral_tint = 100.0
 		var game: Control = load("res://scenes/MainGame.tscn").instantiate()
@@ -719,7 +726,7 @@ func _check_automatic_terminal_reveal() -> void:
 		cover.mouse_filter = Control.MOUSE_FILTER_STOP
 		GameState.flags["foreground_story_turn"] = 4
 		game.remove_meta("_screenshot_qa_static_surface")
-		_expect(not GameState.is_game_over and GameState.health == 2,
+		_expect(not GameState.is_game_over and GameState.health == 3,
 				"automatic terminal fixture entered through an already-fatal shortcut")
 		game.call("_continue_after_story")
 		await get_tree().process_frame

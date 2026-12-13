@@ -40,6 +40,14 @@
 
 ## 2026-12-13 직접 근무와 생존 · C1 C6
 
-[~] 착수 — 만지는 파일: systems/LivingBudget.gd, systems/FullStoryFlow.gd, systems/BodyTide.gd, scenes/MainGame.gd, scenes/ui/WorkShift.gd, scenes/ui/ServiceShift.gd, scenes/ui/LivingPlan.gd, scenes/ui/Passbook.gd, locale/first_shifts.json, tools/ChapterStoryCheck.gd, tools/YearOneDemoCheck.gd, tools/FullGameRuntimeTrace.gd, tools/FounderSeries.gd, tools/SceneDirectionCheck.gd, docs/BALANCE.md, docs/DECISIONS.md, docs/INPUT_MATRIX.md, docs/CODEX_QUEUE.md, docs/WORK_LOG.md, CLAUDE.md 및 이 사양.
+[x] 구현·자동 검증 완료 — 수정 파일: systems/LivingBudget.gd, systems/FullStoryFlow.gd, scenes/MainGame.gd, scenes/ui/WorkShift.gd, scenes/ui/ServiceShift.gd, scenes/ui/LivingPlan.gd, locale/first_shifts.json, tools/ChapterStoryCheck.gd, tools/YearOneDemoCheck.gd, tools/FounderSeries.gd, tools/SceneDirectionCheck.gd, docs/BALANCE.md, docs/DECISIONS.md, docs/INPUT_MATRIX.md, docs/CODEX_QUEUE.md, docs/WORK_LOG.md, CLAUDE.md 및 이 사양.
 
 사용자 지시로 주 5회와 기본 일당을 유지한다. 연속 근무의 부담과 휴식, 생활비 부족, 숙련과 정확도, 마감 예상 및 과로 확인을 묶어 구현한다. 위험한 근무를 모르고 확정하지 않도록 한다. 동일 경로 재생과 언어별 UI 및 정산 회귀를 확인하고 자동 입력과 사람의 체감은 분리한다.
+
+### Mac 2026.12.13.4 검증
+
+- 일회성 검증으로 .2 빌드의 100개 조건을 최종 본편·데모에 재생했다. 별도 12회는 월말 목표액 4종, 건강 15 유지, 도보, 두 번째 주소 우선, 다섯 성향의 고정 일자리 거절 후 주 5회다. Godot 4.6.2, 60 고정 프레임, 매번 별도 저장 공간에서 배포 데이터 팩에 입력을 보냈다. 최종 112회 직접 근무는 총 5,774건이다.
+- 고정직을 거절한 주 3회 비교 15개가 이전에 모두 과로였다. 현재 24주에 모두 생존, 건강 21~42, 생활비 부족 0주다. 처음부터 주 5회를 강행하고 고정직을 거절한 별도 다섯 경로는 모두 12주차에 과로로 끝났다. 혼합 5회의 8주 작업 입력은 983→580회다.
+- 초기 재조정에서 기본만 하고 23주 부족한 경로가 24주 건강 55였다. 연속 부족 비용의 상한을 3에서 5로 올린 뒤 38이 됐다. 식사·도보 선택의 차이가 생겼다. 장기 부족으로도 취업과 이후 회복이 가능하지만 안전한 경로는 아니다.
+- ChapterStoryCheck는 중복 지급·스트레스·회복·숙련·자동 스캔·배달 순서·위험 확인을 검사한다. SceneDirectionCheck는 주간 작업 증빙을 채운 상태에서 정산과 과로 결과 화면을 확인한다. BodyTide, MoneyIntegrity, InputMatrix, ControllerSemantic도 격리 검증했다. 5언어 48주 마감과 재개, 통장과 근무 120장 렌더링, 본편 240주 지연 엔딩 1회. 실제 손 피로와 체감 난도는 미관측이다.
+- 승격은 DECISIONS의 주 5회와 생존, BALANCE의 근무 강도와 숙련, INPUT_MATRIX의 Paid shifts에 반영했다. 다음 확인은 사람 플레이에서 4·5회차의 퇴근 판단과 자동 스캔을 처음 이해하는 시점이다. 출시 승인은 별도다.

@@ -28,14 +28,17 @@ func setup(id: String, wage: int, week: int) -> void:
 	serial = week * 10 + shift_number
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 7193 * serial
+	var amount := B.load_size(kind, B.passes())
 	match kind:
 		"store":
-			# Spread two or three expired products across the batch.
+			# The scanner feeds the next item after three clean shifts.
+			auto_scan = amount < B.PIECES.store
+			held = auto_scan
 			var expired := rng.randi_range(2, 3)
-			for n in B.PIECES.store:
+			for n in amount:
 				var now := 1150 + n * 9 + rng.randi_range(0, 6)
 				var life := rng.randi_range(1, 94)
-				var discard := rng.randi_range(1, B.PIECES.store - n) <= expired
+				var discard := rng.randi_range(1, amount - n) <= expired
 				expired -= int(discard)
 				var expiry := now - life if discard else now + life
 				boxes.append({"now": now, "expiry": expiry, "product": (n + serial) % 4,
@@ -46,7 +49,7 @@ func setup(id: String, wage: int, week: int) -> void:
 			barriers.assign([Vector2i(rng.randi_range(1, 3), 1), Vector2i(rng.randi_range(1, 3), 2)])
 			var last := rider
 			var stops := [rider]
-			for n in B.PIECES.delivery:
+			for n in amount:
 				var pool: Array[Vector2i] = []
 				for x in GRID.x:
 					for y in GRID.y:
@@ -122,11 +125,23 @@ func _ride(delta: Vector2i) -> void:
 	queue_redraw()
 
 
+# Both highlighted customers can take their order. Visiting the second
+# first keeps the other address live and never credits it twice.
+func _alternate() -> Vector2i:
+	if index + 1 < boxes.size():
+		return boxes[index + 1].stop
+	return Vector2i(-1, -1)
+
+
 func _confirm() -> void:
 	if kind == "store" and not held:
 		_pick()
 		return
 	blocked = false
+	if kind == "delivery" and rider == _alternate():
+		var later := boxes[index + 1]
+		boxes[index + 1] = boxes[index]
+		boxes[index] = later
 	var row := boxes[index]
 	wrong = rider != row.stop if kind == "delivery" else selected != row.target
 	if wrong:
@@ -174,7 +189,7 @@ func _service_input(event: InputEvent) -> bool:
 				pointer = -1
 				if ok and hit >= 10:
 					var cell := Vector2i((hit - 10) % GRID.x, (hit - 10) / GRID.x)
-					if cell == rider and cell == boxes[index].stop:
+					if cell == rider and cell in [boxes[index].stop, _alternate()]:
 						_confirm()
 					elif cell.distance_squared_to(rider) == 1:
 						_ride(cell - rider)
@@ -192,7 +207,7 @@ func _service_input(event: InputEvent) -> bool:
 	elif event.is_action_pressed("ui_accept"):
 		ControllerHints.track_input_source(event)
 		_confirm()
-	elif event.is_action_pressed("ui_cancel") and kind == "store":
+	elif event.is_action_pressed("ui_cancel") and kind == "store" and not auto_scan:
 		held = false
 		wrong = false
 		queue_redraw()
@@ -309,7 +324,7 @@ func _draw_map(stop: Vector2i) -> void:
 		for y in GRID.y:
 			var cell := Vector2i(x, y)
 			var pos := _map_point(cell)
-			var goal := cell == stop
+			var goal := cell == stop or cell == _alternate()
 			var tint := RED if cell in barriers else (GOLD if goal else MINT if rider.distance_squared_to(cell) == 1 else METAL.lightened(0.3))
 			draw_circle(pos, 35, INK)
 			draw_arc(pos, 34, 0, TAU, 48, tint, 4 if goal else 2, true)
@@ -320,14 +335,18 @@ func _draw_map(stop: Vector2i) -> void:
 				draw_circle(pos + Vector2(0, -42), 8, MINT)
 	draw_rect(Rect2(838, 127, 366, 508), PANEL)
 	_text(B.phrase("stop"), 865, 199, 312, 22, GOLD)
-	_text(_address(stop), 865, 287, 312, 56, GOLD, HORIZONTAL_ALIGNMENT_CENTER, true)
+	var pair := index + 1 < boxes.size()
+	var address := _address(stop)
+	if pair:
+		address += "  /  " + _address(_alternate())
+	_text(address, 865, 287, 312, 46, GOLD, HORIZONTAL_ALIGNMENT_CENTER, true)
 	draw_line(Vector2(874, 330), Vector2(1169, 330), METAL.darkened(0.14), 1)
 	_text(B.phrase("here"), 865, 391, 312, 22, MINT)
 	_text(_address(rider), 865, 463, 312, 42, MINT, HORIZONTAL_ALIGNMENT_CENTER, true)
-	var arrived := stop == rider
+	var arrived := stop == rider or rider == _alternate()
 	draw_rect(HANDOVER, GOLD if arrived else INK.lightened(0.13))
 	_text(B.phrase("drop") + "   [" + ControllerHints.south() + "]", 882, 573, 279, 22, INK if arrived else PAPER, HORIZONTAL_ALIGNMENT_CENTER, true)
-	_text(B.phrase("detour" if blocked else "not_here" if wrong else "arrived" if arrived else "navigate"), 52, 714, 1176, 24, RED if wrong or blocked else PAPER, HORIZONTAL_ALIGNMENT_CENTER, true)
+	_text(B.phrase("detour" if blocked else "not_here" if wrong else "arrived" if arrived else "either" if pair else "navigate"), 52, 714, 1176, 24, RED if wrong or blocked else PAPER, HORIZONTAL_ALIGNMENT_CENTER, true)
 	_text("←   ↑   ↓   →     ·     " + B.phrase("directions"), 52, 760, 1176, 19, GOLD)
 
 

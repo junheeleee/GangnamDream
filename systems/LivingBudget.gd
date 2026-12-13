@@ -39,7 +39,12 @@ const MAX_SHIFTS := 5
 const COVER := "dispatch_cover"
 const REQUESTS := "dispatch_requests"
 const PIECES := {"base": 5, "relief": 9, "intro": 7, "dock": 10, "night": 24, "extra": 14, "regular": 12, "cover": 9, "store": 8, "delivery": 4}
-const COVER_STRAIN := 2
+# Only finished, error-free shifts qualify. Old receipts remain valid as-is.
+const BASE_WORK := "warehouse_basics"
+const CLEAN_REQUIRED := 3
+const BATCH := {"base": 3, "relief": 5, "dock": 6, "night": 9, "extra": 7, "regular": 6, "cover": 5, "store": 5, "delivery": 2}
+const HEALTH_BY_LOAD := [2, 2, 1, -1, -3, -6, -8]
+const STRESS_BY_LOAD := [0, 0, 1, 2, 4, 7, 9]
 const GIGS := ["cover", "store", "delivery", "duty"]
 const CHECK_BONUS := 6000
 
@@ -52,8 +57,54 @@ static func passes() -> int:
 	return int(GameState.flags.get("hanbit_fieldwork", {}).get("passes", 0))
 
 
-static func load_size(kind: String, passed: int) -> int:
-	return 3 + rank_for(passed) if kind == "duty" else int(PIECES.get(kind, 0))
+static func trade(kind: String) -> String:
+	return kind if kind in GIGS else "cover"
+
+
+# The receipt is rendered before MainGame records this shift. Pass its result
+# only when quoting the next load. Do not grant progress on an offer or retry.
+static func practice(kind: String, pending := "", errors := 0) -> Dictionary:
+	var job := trade(kind)
+	var clean := 0
+	var last_bad := false
+	var seen := false
+	if pending != "" and trade(pending) == job:
+		last_bad = errors > 0
+		seen = true
+		clean = int(not last_bad)
+	var covers: Dictionary = GameState.flags.get(COVER, {})
+	var basics: Dictionary = GameState.flags.get(BASE_WORK, {})
+	var named: Dictionary = GameState.flags.get(WORK, {})
+	for week in range(GameState.turn, 0, -1):
+		var key := str(week)
+		var rows: Array = covers.get(key, []).duplicate()
+		rows.reverse()
+		if named.has(key):
+			rows.append(named[key])
+		if basics.has(key):
+			rows.append(basics[key])
+		for row in rows:
+			if trade(str(row.get("kind", "cover"))) != job:
+				continue
+			var bad: bool = row.get("returns", 1) != 0
+			if not seen:
+				last_bad = bad
+				seen = true
+			if not bad:
+				clean += 1
+				if clean >= CLEAN_REQUIRED:
+					return {"clean": clean, "recheck": last_bad}
+	return {"clean": clean, "recheck": false}
+
+
+static func load_size(kind: String, passed: int, pending := "", errors := 0) -> int:
+	if kind == "duty":
+		return 3 + rank_for(passed)
+	if BATCH.has(kind):
+		var progress := practice(kind, pending, errors)
+		if progress.clean >= CLEAN_REQUIRED:
+			return int(BATCH[kind]) + int(progress.recheck)
+	return int(PIECES.get(kind, 0))
 
 
 static func wage(kind: String, passed: int, correct := 0) -> int:
@@ -118,13 +169,18 @@ static func shift_record(week: int) -> Dictionary:
 
 
 static func record_shift(week: int, kind: String, sorted_count: int, returns: int) -> bool:
-	if week != GameState.turn or not PIECES.has(kind) or sorted_count != PIECES[kind] or returns < 0:
+	if week != GameState.turn or not PIECES.has(kind) or sorted_count != load_size(kind, passes()) or returns < 0:
+		return false
+	if cover_count(week) + int(GameState.flags.get(BASE_WORK, {}).has(str(week))) >= MAX_SHIFTS:
 		return false
 	if kind in GIGS or not shift_record(week).is_empty() or GameState.flags.get(BOOK, {}).get(str(week), {}).get("settled", false):
 		return false
-	var history: Dictionary = GameState.flags.get(WORK, {})
+	var ledger := BASE_WORK if kind == "base" else WORK
+	var history: Dictionary = GameState.flags.get(ledger, {})
+	if history.has(str(week)):
+		return false
 	history[str(week)] = {"kind": kind, "sorted": sorted_count, "returns": returns}
-	GameState.flags[WORK] = history
+	GameState.flags[ledger] = history
 	return true
 
 
@@ -167,7 +223,8 @@ static func cover_pay(week: int) -> int:
 # The caller owns scheduled slots. This ledger owns completed optional work
 # and derives pay again from validated quantities, never from a UI amount.
 static func add_cover(week: int, booked: int, count: int, returns: int, kind := "cover", correct := 0) -> bool:
-	if week != GameState.turn or booked < 0 or booked + cover_count(week) >= MAX_SHIFTS \
+	var done := int(GameState.flags.get(BASE_WORK, {}).has(str(week))) + int(not shift_record(week).is_empty())
+	if week != GameState.turn or booked < 0 or maxi(done, booked) + cover_count(week) >= MAX_SHIFTS \
 			or kind not in jobs() or returns < 0 or count != load_size(kind, passes()) \
 			or GameState.flags.get(BOOK, {}).has(str(week)):
 		return false
@@ -189,8 +246,63 @@ static func add_cover(week: int, booked: int, count: int, returns: int, kind := 
 	return true
 
 
+# Weekly costs apply once after the ordinary livelihood/recovery receipt.
+# A salary still leaves less time to recover when moonlighting.
+static func workload(week: int, worked: int, short: bool) -> Dictionary:
+	var employed := not GameState.current_job.is_empty()
+	var load_index := clampi(worked + int(employed), 0, MAX_SHIFTS + 1)
+	var hp := int(HEALTH_BY_LOAD[load_index])
+	var stress := int(STRESS_BY_LOAD[load_index])
+	if employed:
+		hp = mini(hp, 0)
+	var streak := 0
+	if short:
+		var prior: Dictionary = GameState.flags.get(BOOK, {}).get(str(week - 1), {})
+		streak = 1 + int(prior.get("streak", int(prior.get("short", false))))
+		hp = mini(hp, 0) - mini(streak, 5)
+		stress += mini(1 + streak, 6)
+		if streak >= 2:
+			# Older saves have already seen the missed-meal scene.
+			var legacy := "meal" if GameState.flags.has("first_meal_shortage") else ""
+			match GameState.flags.get("short_week_plan", legacy):
+				"meal": hp += 1
+				"walk": stress -= 2
+	return {"health": hp, "stress": stress, "streak": streak}
+
+
+# Estimate the cash left after reserving all remaining basics, even if they
+# cannot be paid. Health covers this week only. Do not draw a random event.
+static func forecast(worked: int, earnings: int, routine: Dictionary = {}) -> Dictionary:
+	var week := int(GameState.turn)
+	var view := position()
+	var available := earnings + int(routine.get("money", 0))
+	var short := basic_cost(week) > maxi(0, roundi(GameState.money) + available)
+	var impact := workload(week, worked, short)
+	var health := clampi(int(GameState.health) + int(routine.get("health", 0)), 0, 100)
+	health = clampi(health + int(impact.health), 0, 100)
+	var tide := preload("res://systems/BodyTide.gd").take_week(GameState.flags.duplicate(), week, GameState.event_log)
+	health = clampi(health + tide, 0, 100)
+	if week % 4 == 0:
+		health = clampi(health + int(GameState.get_difficulty_data().get("pressure_health", -2)), 0, 100)
+	var mental := clampi(int(GameState.mental) + int(routine.get("mental", 0)), 0, 100)
+	# Include known month-end pressures in the safety check. Optional or
+	# random relief (promotion, relationship, etc.) must not be assumed.
+	if week % 4 == 0:
+		var job: Dictionary = GameState.current_job
+		if not job.is_empty():
+			mental -= int(job.get("stress_per_month", 6)) / 2
+		mental += int(GameState.get_difficulty_data().get("pressure_mental", -3))
+		mental -= 2 if GameState.housing == "gosiwon" else 0
+		mental -= 2 if GameState.monthly_income == 0 else 0
+		mental -= int(GameState.get_monthly_loan_interest() > 0)
+		var cash := int(view.left) + available - mini(basic_cost(week), maxi(0, roundi(GameState.money) + available))
+		mental -= 4 if cash < 0 else (2 if cash < view.due else (1 if cash < 3 * view.due else 0))
+	return {"health": health, "left": int(view.left) - int(view.reserve) + available,
+		"short": short, "stress": impact.stress, "risk": health <= 0 or mental <= int(impact.stress)}
+
+
 # The routine owner already paid standing and named W3/W8 shifts.
-static func settle_week(week: int) -> Dictionary:
+static func settle_week(week: int, scheduled := 0) -> Dictionary:
 	var history: Dictionary = GameState.flags.get(BOOK, {})
 	if week != GameState.turn or history.has(str(week)):
 		return {}
@@ -203,18 +315,18 @@ static func settle_week(week: int) -> Dictionary:
 	var skipped := paid < due_now
 	var row := {"settled": true, "action": shift.get("kind", ""), "cost": paid, "earned": extra, "short": skipped}
 	row["covers"] = covers
+	var recorded := int(not shift.is_empty()) + int(GameState.flags.get(BASE_WORK, {}).has(str(week)))
+	var worked := maxi(scheduled, recorded) + covers
+	var impact := workload(week, worked, skipped)
+	row["worked"] = worked
+	row.merge(impact)
 	history[str(week)] = row
 	GameState.flags[BOOK] = history
 	GameState.flags.get(REQUESTS, {}).erase(str(week))
 	if extra != paid:
 		GameState.add_settled_cash(extra - paid)
-	var strain := COVER_STRAIN * covers + (2 if shift.get("kind") == "extra" else 0)
-	if strain:
-		GameState.modify_stat("health", -strain)
-		GameState.modify_stat("stress", strain)
-	if skipped:
-		GameState.modify_stat("health", -1)
-		GameState.modify_stat("stress", 2)
+	GameState.modify_stat("health", impact.health)
+	GameState.modify_hidden_stat("stress", impact.stress)
 	return row
 
 

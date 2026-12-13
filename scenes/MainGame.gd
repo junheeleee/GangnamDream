@@ -751,7 +751,7 @@ func _full_story_advance_week(expected_turn: int) -> bool:
 	if not FULL_STORY_FLOW.apply_background_for_turn(expected_turn):
 		return false
 	if FULL_STORY_FLOW.is_full_run():
-		LIVING.settle_week(expected_turn)
+		LIVING.settle_week(expected_turn, FULL_STORY_FLOW.booked_work(expected_turn))
 	_full_story_apply_body_tide(expected_turn)
 	if GameState.is_game_over:
 		# Real fatal state is not the demo's reset-to-survival behavior.
@@ -7222,12 +7222,15 @@ func _finish_fieldwork(week: int) -> bool:
 	# Even an ordinary weekly wage needs the work. Named shifts own their
 	# own allowance, never a second copy of that week's base wage.
 	if prior.is_empty():
-		if booked > int(not kind.is_empty()):
+		if booked > int(not kind.is_empty()) and not GameState.flags.get(LIVING.BASE_WORK, {}).has(str(week)):
 			shifts.append("base")
 		if not kind.is_empty():
 			shifts.append(kind)
 	var count := booked - shifts.size() + LIVING.cover_count(week)
 	var total := LIVING.cover_pay(week)
+	if prior.is_empty() and GameState.flags.get(LIVING.BASE_WORK, {}).has(str(week)):
+		total += LIVING.COVER_PAY
+	var routine := FULL_STORY_FLOW.field_adjustments(week)
 	if not prior.is_empty():
 		total += (booked - 1) * LIVING.COVER_PAY + _scheduled_pay(str(prior.kind))
 	var request := LIVING.request_kind(week)
@@ -7243,11 +7246,21 @@ func _finish_fieldwork(week: int) -> bool:
 		_planning = true
 		kind = shifts.pop_front()
 		var wage := _scheduled_pay(kind)
+		# A calendar request predates the week's story costs. Give the player
+		# a safe exit even when no regular shift precedes the reservation.
+		if kind == request and LIVING.cover_count(week) == 0 and LIVING.forecast(count + 1, total + wage, routine).risk:
+			var proceed := await _field_reading(LIVING.phrase("reserved_risk"),
+				[LIVING.phrase("clock"), LIVING.phrase("risk_yes")])
+			SceneTransition.cover_card_exit()
+			if proceed != 1:
+				_planning = false
+				break
 		if kind == "intro":
 			await _field_reading(LIVING.phrase("call") % LIVING.won(wage))
 		var work: SHIFT_SCENE = SERVICE_SCENE.new() if kind in ["store", "delivery", "duty"] else SHIFT_SCENE.new()
 		work.shift_number = count + 1
 		work.week_total = total + wage
+		work.routine = routine
 		work.reserved_next = not shifts.is_empty()
 		work.closed_book = not previous.is_empty()
 		work.setup(kind, wage, week)
@@ -7257,8 +7270,6 @@ func _finish_fieldwork(week: int) -> bool:
 		var recorded: bool
 		if kind in LIVING.GIGS:
 			recorded = LIVING.add_cover(week, booked, result[0], result[1], kind, work.correct)
-		elif kind == "base":
-			recorded = result[0] == LIVING.PIECES.base
 		else:
 			recorded = LIVING.record_shift(week, kind, result[0], result[1])
 		_planning = false
@@ -7330,7 +7341,9 @@ func _begin_month_story_and_render():
 		if previous.get("short", false) and not GameState.flags.has("first_meal_shortage"):
 			_planning = true
 			_full_story_seal_surface()
-			await _field_reading(LIVING.phrase("hunger"))
+			var reply := await _field_reading(LIVING.phrase("hunger") + "\n" + LIVING.phrase("short_plan"),
+				[LIVING.phrase("meal_plan"), LIVING.phrase("walk_plan")])
+			GameState.flags["short_week_plan"] = "meal" if reply == 0 else "walk"
 			GameState.flags["first_meal_shortage"] = week
 			_planning = false
 			SceneTransition.cover_card_exit()

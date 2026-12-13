@@ -17,11 +17,15 @@ const TAPE := Color("#e2b66d")
 const TINT := [TAPE, MINT, Color("#b1c0cc"), RED]
 const CODE := ["A 01", "B 02", "C 03", "!"]
 const LABEL := ["route0", "route1", "route2", "fragile"]
-const EXIT := Rect2(500, 600, 280, 62)
-const LEAVE := Rect2(288, 600, 335, 62)
-const MORE := Rect2(657, 600, 335, 62)
+const EXIT := Rect2(500, 654, 280, 62)
+const LEAVE := Rect2(288, 654, 335, 62)
+const MORE := Rect2(657, 654, 335, 62)
 const PREV_JOB := Rect2(288, 504, 72, 60)
 const NEXT_JOB := Rect2(920, 504, 72, 60)
+var routine: Dictionary = {}
+var risk_armed := false
+var risk_frame := 0
+var auto_scan := false
 var next_kind := "cover"
 var correct := 0
 var picker_down := 0
@@ -61,7 +65,7 @@ func setup(id: String, wage: int, week: int) -> void:
 	pay = wage
 	name = "WorkShift"
 	lanes = 4 if kind in ["night", "regular"] or (kind == "cover" and shift_number % 2 == 0) or (kind == "extra" and week == 6) else 3
-	var amount: int = B.PIECES[kind]
+	var amount := B.load_size(kind, B.passes())
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 113 + week * 17 + (shift_number * 211 if kind == "cover" else 0)
 	var previous := -1
@@ -122,7 +126,7 @@ func _process(delta: float) -> void:
 			AudioManager.play_haptic(&"commit_action" if boxes[index].heavy else &"physical_card")
 			_on_land()
 			index += 1
-			held = false
+			held = auto_scan
 			if index == boxes.size():
 				_begin("rest", 0.48)
 			else:
@@ -188,7 +192,7 @@ func _put(cart: int, pos: Vector2) -> void:
 
 
 func _select_next(direction: int) -> void:
-	if not _can_add():
+	if not _can_add() or risk_armed:
 		return
 	var options := B.jobs()
 	next_kind = options[posmod(options.find(next_kind) + direction, options.size())]
@@ -201,9 +205,26 @@ func _can_add() -> bool:
 	return not closed_book and not reserved_next and shift_number < B.MAX_SHIFTS
 
 
+func projection(again: bool) -> Dictionary:
+	# Future Hanbit bonuses aren't earned yet. Quote the guaranteed rate.
+	var amount := week_total + (B.wage(next_kind, _next_passes()) if again else 0)
+	return B.forecast(shift_number + int(again), amount, routine)
+
+
 func _finish(again := false) -> void:
 	if phase != "done":
 		return
+	if again and _can_add() and projection(true).risk:
+		if not risk_armed:
+			risk_armed = true
+			risk_frame = Engine.get_process_frames()
+			more_focus = false
+			queue_redraw()
+			return
+		# A held trigger, the release click, or South on the default button
+		# cannot confirm a lethal shift. Require a deliberate second action.
+		if not more_focus and Engine.get_process_frames() - risk_frame < 18:
+			return
 	phase = "closed"
 	ControllerHints.reset_major_input_state()
 	active = false
@@ -224,7 +245,7 @@ func _input(event: InputEvent) -> void:
 	var major := ControllerHints.major_direction(event)
 	if not active or SceneTransition.card_blocks_input() or event.is_echo():
 		return
-	if phase == "done" and _can_add() and major == 1:
+	if phase == "done" and _can_add() and not risk_armed and major == 1:
 		_finish(true)
 		return
 	if event is InputEventJoypadMotion:
@@ -255,7 +276,7 @@ func _input(event: InputEvent) -> void:
 				if event.pressed:
 					picker_down = arrow
 					finish_down = leave.has_point(at)
-					more_down = _can_add() and MORE.has_point(at)
+					more_down = _can_add() and MORE.has_point(at) and (not risk_armed or Engine.get_process_frames() - risk_frame >= 18)
 				else:
 					if picker_down != 0 and picker_down == arrow:
 						_select_next(arrow)
@@ -346,6 +367,8 @@ func _notification(what: int) -> void:
 		more_down = false
 		picker_down = 0
 		stick = Vector2.ZERO
+		risk_armed = false
+		more_focus = false
 		active = false
 		release_needed = true
 		queue_redraw()
@@ -512,36 +535,74 @@ func _next_passes() -> int:
 	return B.passes() + int(kind == "duty" and correct >= boxes.size() - 1)
 
 
+func _forecast_row(label: String, current: String, following: String, y: int, alert := false) -> void:
+	_text(label, 260, y, 244, 18, METAL.lightened(0.48), HORIZONTAL_ALIGNMENT_LEFT)
+	_text(current, 510, y, 228, 20, PAPER, HORIZONTAL_ALIGNMENT_RIGHT, true)
+	if _can_add():
+		_text(following, 763, y, 253, 20, RED if alert else GOLD, HORIZONTAL_ALIGNMENT_RIGHT, true)
+
+
+func _progress_text() -> String:
+	if kind == "duty":
+		return ""
+	var result := B.practice(kind, kind, returns)
+	if result.clean < B.CLEAN_REQUIRED:
+		return B.phrase("practice") % [result.clean, B.CLEAN_REQUIRED]
+	if result.recheck:
+		return B.phrase("recount")
+	return B.phrase("fast_" + B.trade(kind))
+
+
 func _draw_receipt() -> void:
 	draw_rect(Rect2(0, 0, 1280, 800), Color(INK, 0.8))
-	draw_rect(Rect2(222, 92, 836, 617), Color(INK, 0.98))
-	draw_rect(Rect2(222, 92, 836, 617), GOLD.darkened(0.26), false, 2)
-	_text(B.phrase("finish"), 255, 153, 770, 30, PAPER, HORIZONTAL_ALIGNMENT_CENTER, true)
-	_text(B.phrase(kind) + "    /    %02d" % index, 255, 192, 770, 19, GOLD)
-	draw_line(Vector2(298, 215), Vector2(982, 215), Brand.GOLD_ON_PAPER, 1)
-	draw_multiline_string(FontKit.ui_regular(), Vector2(287, 258), _closing_line(), HORIZONTAL_ALIGNMENT_CENTER, 706, 21, 3, PAPER)
-	_text(B.phrase("due") + "    ·    " + B.phrase("work_total") % B.won(week_total), 255, 366, 770, 19, PAPER)
-	_text("+" + B.won(pay), 255, 421, 770, 40, GOLD, HORIZONTAL_ALIGNMENT_CENTER, true)
-	var stamp := B.phrase("weekly") % [shift_number, B.MAX_SHIFTS]
+	var paper := Rect2(212, 45, 856, 708)
+	draw_rect(paper, Color(INK, 0.99))
+	draw_rect(paper, GOLD.darkened(0.26), false, 2)
+	_text(B.phrase("finish") + "    /    " + B.phrase(kind), 255, 98, 540, 25, PAPER, HORIZONTAL_ALIGNMENT_LEFT, true)
+	_text(B.phrase("weekly") % [shift_number, B.MAX_SHIFTS], 797, 98, 221, 18, GOLD, HORIZONTAL_ALIGNMENT_RIGHT)
+	draw_line(Vector2(256, 119), Vector2(1024, 119), Brand.GOLD_ON_PAPER, 1)
+	_text("+" + B.won(pay), 253, 176, 358, 36, GOLD, HORIZONTAL_ALIGNMENT_LEFT, true)
+	_text(B.phrase("work_total") % B.won(week_total), 615, 171, 403, 22, PAPER, HORIZONTAL_ALIGNMENT_RIGHT)
+	draw_multiline_string(FontKit.ui_regular(), Vector2(255, 215), _closing_line(), HORIZONTAL_ALIGNMENT_CENTER, 770, 19, 2, PAPER)
+	_text(_progress_text(), 254, 269, 772, 18, MINT)
+	var now := projection(false)
+	var after := projection(true) if _can_add() else now
+	draw_rect(Rect2(241, 290, 798, 193), INK.lerp(PAPER, 0.052))
+	_forecast_row(B.phrase("estimate"), B.phrase("so_far"), B.phrase("one_more"), 323)
+	_forecast_row(B.phrase("health_week") % GameState.health, str(now.health), str(after.health), 369, after.health <= 15)
+	_forecast_row(B.phrase("week_stress"), "+%d" % now.stress, "+%d" % after.stress, 413)
+	_forecast_row(B.phrase("month_left"), B.won(now.left), B.won(after.left), 457, after.left < 0)
 	if _can_add():
 		var passed := _next_passes()
-		stamp += "    ·    " + B.phrase("change")
-		for r in [PREV_JOB, NEXT_JOB]:
-			draw_rect(r, INK.lerp(PAPER, 0.15))
-			draw_rect(r, GOLD.darkened(0.48), false, 1)
-			_text("↑" if r == PREV_JOB else "↓", r.position.x, 543, r.size.x, 25, GOLD)
+		if not risk_armed:
+			for r in [PREV_JOB, NEXT_JOB]:
+				draw_rect(r, INK.lerp(PAPER, 0.15))
+				draw_rect(r, GOLD.darkened(0.48), false, 2)
+				_text("↑" if r == PREV_JOB else "↓", r.position.x, 543, r.size.x, 25, GOLD)
 		_text(B.phrase(next_kind) + "    ·    " + B.quote_pay(next_kind, passed), 366, 526, 548, 21, GOLD, HORIZONTAL_ALIGNMENT_CENTER, true)
-		_text(B.phrase("load") % [B.load_size(next_kind, passed), B.COVER_STRAIN, B.COVER_STRAIN], 366, 560, 548, 17, PAPER)
+		if not risk_armed:
+			_text(B.phrase("load") % B.load_size(next_kind, passed, kind, returns), 366, 560, 548, 17, PAPER)
 	elif shift_number >= B.MAX_SHIFTS:
-		stamp += "    ·    " + B.phrase("limit")
-	_text(stamp, 266, 472, 748, 19, PAPER)
-	var leave_label := B.phrase("next_job") if reserved_next else B.phrase("clock")
-	_exit_button(LEAVE if _can_add() else EXIT, leave_label, not more_focus)
+		_text(B.phrase("limit"), 256, 544, 768, 21, GOLD)
+	else:
+		_text(B.phrase("next_job" if reserved_next else "finish"), 256, 544, 768, 21, GOLD)
+	var hint := "budget_note"
+	if risk_armed:
+		hint = "confirm_risk"
+	elif now.risk or after.risk:
+		hint = "fatal" if now.risk else "overwork"
+	elif now.short:
+		hint = "missing_week"
+	elif mini(now.health, after.health) <= 15:
+		hint = "low"
+	_text(B.phrase(hint), 249, 616, 782, 19, RED if hint != "budget_note" else METAL.lightened(0.44))
+	_exit_button(LEAVE if _can_add() else EXIT, B.phrase("next_job" if reserved_next else "clock"), not more_focus)
 	if _can_add():
-		_exit_button(MORE, B.phrase("more") + "  [" + ControllerHints.trigger_r() + "]", more_focus)
+		var more := B.phrase("risk_yes") if risk_armed else B.phrase("more") + "  [" + ControllerHints.trigger_r() + "]"
+		_exit_button(MORE, more, more_focus)
 
 
 func _exit_button(area: Rect2, text: String, focused: bool) -> void:
 	draw_rect(area, GOLD if focused else INK.lerp(PAPER, 0.17))
 	draw_rect(area, GOLD if focused else GOLD.darkened(0.48), false, 2)
-	_text(text + ("  [" + ControllerHints.south() + "]" if focused else ""), area.position.x + 8, 639, area.size.x - 16, 20, INK if focused else PAPER, HORIZONTAL_ALIGNMENT_CENTER, true)
+	_text(text + ("  [" + ControllerHints.south() + "]" if focused else ""), area.position.x + 8, area.position.y + 39, area.size.x - 16, 20, INK if focused else PAPER, HORIZONTAL_ALIGNMENT_CENTER, true)

@@ -625,6 +625,24 @@ static func fieldwork_due(week: int) -> String:
 	return ""
 
 
+# The work receipt already includes all scheduled day wages. Only quote the
+# other automatic effects here, including freelance income due this week.
+static func field_adjustments(week: int) -> Dictionary:
+	var state := _session_state()
+	var regular := GameState.current_job.is_empty()
+	if week == 8:
+		var answer := _read_record(state, week, "arc_temptation_clean")
+		if not answer.is_empty():
+			regular = int(answer.choice_index) == 0
+	var result := {"health": APPROVED_RECOVERY.health + (APPROVED_UNEMPLOYED.health if regular else 0),
+		"mental": APPROVED_RECOVERY.mental + (0 if week == 8 and not regular else APPROVED_EMPLOYED.mental),
+		"money": PROPERTY_SHARE if _property_share_due(state, week) else 0}
+	if _installment_due(state, week):
+		for key in INSTALLMENT:
+			result[key] += INSTALLMENT[key]
+	return result
+
+
 static func apply_background_for_turn(expected_turn: int) -> bool:
 	if GameState.turn != expected_turn or not ready_to_advance() or not fieldwork_due(expected_turn).is_empty():
 		return false
