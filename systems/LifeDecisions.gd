@@ -123,12 +123,12 @@ static func scene(week: int, free: int) -> Dictionary:
 						story += "\n" + line("fed")
 						break
 			return {"id": id, "text": story + "\n" + line("volunteer") % length,
-				"choices": [line(id + "A"), line(id + "B")], "cost": 0, "weeks": length, "bg": "convenience_night_steps"}
+				"choices": [line(id + "A"), line(id + "B")], "cost": 0, "weeks": length, "bg": "gukbap_restaurant_night"}
 		var price := int(COST[id])
 		var cost := price if free >= price else 0
 		var weeks := 2 if start < 145 else (3 if start < 193 else 4)
 		var b := line("pay") % won(price) if cost > 0 else line("decline")
-		return {"id": id, "text": story + "\n" + line("terms") % [weeks, won(free)], "bg": "convenience_night_steps",
+		return {"id": id, "text": story + "\n" + line("terms") % [weeks, won(free)], "bg": "gukbap_restaurant_night",
 			"choices": [line("help"), b], "cost": cost, "weeks": weeks}
 	return {}
 
