@@ -1321,7 +1321,10 @@ func build_year_scene_choices(year_index: int) -> Array:
 			"effects": {},
 			"year_scene": {"year": year_index, "scene_id": str(row.get("id", ""))},
 			# Foreign packs use the original Korean sentence as a stable lookup key.
-			"result_text": ("그 해를 접으면, 「%s」부터 떠올랐다." % title) if LocaleManager.language == "ko" else LocaleManager.ui_format(
+			"result_text": (LocaleManager.ui(
+				"그 해를 접으면, 「%s」부터 떠올랐다.",
+				"When that year folded shut, “%s” was the scene that remained."
+			) % (title if LocaleManager.is_korean() else english_title)) if LocaleManager.language in ["ko", "en"] else LocaleManager.ui_format(
 				"그 해를 접으면, 「%s」이 가장 먼저 남았다.",
 				"When that year folded shut, “%s” was the scene that remained.",
 				title, english_title),

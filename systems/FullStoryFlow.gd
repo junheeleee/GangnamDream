@@ -590,8 +590,8 @@ static func _required_reads_closed(state: Dictionary, at_turn: int) -> bool:
 	return true
 
 
-# A representative first run opens each regular route. Dated cover work
-# always needs its own completed load. A saved week's receipt wins on retry.
+# MainGame plays the regular load as well as dated shifts before closing.
+# Calendar-only simulations do not own UI. Saved receipts win on retry.
 static func booked_work(week: int) -> int:
 	# The W8 answer replaces the regular loading shift. W3 and the two
 	# overtime dates are additional. A monthly office salary is not a gig.
@@ -618,6 +618,8 @@ static func fieldwork_due(week: int) -> String:
 		return "night"
 	if week in [2, 6] and GameState.flags.get("extra_dispatch_pair", false):
 		return "extra"
+	if _dinner_shift_worked(state, week):
+		return "relief"
 	if week in [1, 5] and GameState.current_job.is_empty() and not GameState.flags.get("living_weeks", {}).has(key):
 		return "intro" if week == 1 else "regular"
 	return ""

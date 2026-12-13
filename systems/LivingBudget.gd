@@ -38,8 +38,33 @@ const COVER_PAY := 70000
 const MAX_SHIFTS := 5
 const COVER := "dispatch_cover"
 const REQUESTS := "dispatch_requests"
-const PIECES := {"base": 5, "intro": 7, "dock": 10, "night": 24, "extra": 14, "regular": 12, "cover": 9}
+const PIECES := {"base": 5, "relief": 9, "intro": 7, "dock": 10, "night": 24, "extra": 14, "regular": 12, "cover": 9, "store": 8, "delivery": 4}
 const COVER_STRAIN := 2
+const GIGS := ["cover", "store", "delivery", "duty"]
+const CHECK_BONUS := 6000
+
+
+static func jobs() -> Array:
+	return GIGS if on_staff() else GIGS.slice(0, 3)
+
+
+static func passes() -> int:
+	return int(GameState.flags.get("hanbit_fieldwork", {}).get("passes", 0))
+
+
+static func load_size(kind: String, passed: int) -> int:
+	return 3 + rank_for(passed) if kind == "duty" else int(PIECES.get(kind, 0))
+
+
+static func wage(kind: String, passed: int, correct := 0) -> int:
+	return base_pay(rank_for(passed)) + correct * CHECK_BONUS if kind == "duty" else COVER_PAY
+
+
+static func quote_pay(kind: String, passed: int) -> String:
+	var minimum := won(wage(kind, passed))
+	if kind == "duty":
+		return minimum + " – " + won(wage(kind, passed, load_size(kind, passed)))
+	return minimum
 
 
 static func phrase(key: String) -> String:
@@ -71,7 +96,7 @@ static func position(cost := 0) -> Dictionary:
 	view["available"] = maxi(0, mini(view.cash, view.left))
 	view["free"] = maxi(0, view.available - view.reserve)
 	view["shortfall"] = maxi(0, view.reserve - view.left)
-	view["gap"] = maxi(0, view.reserve - view.cash)
+	view["gap"] = maxi(0, view.reserve + view.debt - view.cash)
 	view["week"] = weekly_limit(view, weeks)
 	return view
 
@@ -95,7 +120,7 @@ static func shift_record(week: int) -> Dictionary:
 static func record_shift(week: int, kind: String, sorted_count: int, returns: int) -> bool:
 	if week != GameState.turn or not PIECES.has(kind) or sorted_count != PIECES[kind] or returns < 0:
 		return false
-	if kind == "cover" or not shift_record(week).is_empty() or GameState.flags.get(BOOK, {}).has(str(week)):
+	if kind in GIGS or not shift_record(week).is_empty() or GameState.flags.get(BOOK, {}).get(str(week), {}).get("settled", false):
 		return false
 	var history: Dictionary = GameState.flags.get(WORK, {})
 	history[str(week)] = {"kind": kind, "sorted": sorted_count, "returns": returns}
@@ -105,18 +130,26 @@ static func record_shift(week: int, kind: String, sorted_count: int, returns: in
 
 # A request is reversible and never pays. Only the current week's completed
 # loads are eligible at closing. Calendar keys survive save/load and rollover.
+static func request_kind(week: int) -> String:
+	var value: Variant = GameState.flags.get(REQUESTS, {}).get(str(week), "")
+	if value is bool:
+		return "cover" if value else "" # First-shift prototype
+	return value if value is String and value in GIGS else ""
+
+
 static func requested(week: int) -> bool:
-	return GameState.flags.get(REQUESTS, {}).has(str(week))
+	return not request_kind(week).is_empty()
 
 
-static func toggle_request(week: int) -> void:
-	if week < GameState.turn or week >= GameState.turn + 4 or week > 240:
+static func toggle_request(week: int, kind := "cover") -> void:
+	if week < GameState.turn or week >= GameState.turn + 4 or week > GameState.RUN_TURN_LIMIT \
+			or kind not in jobs() or GameState.flags.get(BOOK, {}).has(str(week)) or cover_count(week) > 0:
 		return
 	var plans: Dictionary = GameState.flags.get(REQUESTS, {})
-	if plans.has(str(week)):
+	if request_kind(week) == kind:
 		plans.erase(str(week))
 	else:
-		plans[str(week)] = true
+		plans[str(week)] = kind
 	GameState.flags[REQUESTS] = plans
 
 
@@ -124,13 +157,33 @@ static func cover_count(week: int) -> int:
 	return GameState.flags.get(COVER, {}).get(str(week), []).size()
 
 
-static func add_cover(week: int, booked: int, count: int, returns: int) -> bool:
+static func cover_pay(week: int) -> int:
+	var total := 0
+	for shift in GameState.flags.get(COVER, {}).get(str(week), []):
+		total += int(shift.get("pay", COVER_PAY))
+	return total
+
+
+# The caller owns scheduled slots. This ledger owns completed optional work
+# and derives pay again from validated quantities, never from a UI amount.
+static func add_cover(week: int, booked: int, count: int, returns: int, kind := "cover", correct := 0) -> bool:
 	if week != GameState.turn or booked < 0 or booked + cover_count(week) >= MAX_SHIFTS \
-			or returns < 0 or count != PIECES.cover or GameState.flags.get(BOOK, {}).has(str(week)):
+			or kind not in jobs() or returns < 0 or count != load_size(kind, passes()) \
+			or GameState.flags.get(BOOK, {}).has(str(week)):
+		return false
+	if kind == "duty":
+		if correct < 0 or correct > count or returns < count - correct or (correct == count and returns > 0):
+			return false
+	elif correct != 0:
 		return false
 	var book: Dictionary = GameState.flags.get(COVER, {})
 	var rows: Array = book.get(str(week), [])
-	rows.append({"sorted": count, "returns": returns})
+	var entry := {"kind": kind, "sorted": count, "returns": returns, "pay": wage(kind, passes(), correct)}
+	if kind == "duty":
+		entry["correct"] = correct
+		if correct >= count - 1:
+			GameState.flags.hanbit_fieldwork["passes"] = passes() + 1
+	rows.append(entry)
 	book[str(week)] = rows
 	GameState.flags[COVER] = book
 	return true
@@ -144,7 +197,7 @@ static func settle_week(week: int) -> Dictionary:
 	var shift := shift_record(week)
 	var extra := EXTRA_PAY if week in [2, 6] and shift.get("kind") == "extra" else 0
 	var covers := cover_count(week)
-	extra += covers * COVER_PAY
+	extra += cover_pay(week)
 	var due_now := basic_cost(week)
 	var paid := mini(due_now, maxi(0, roundi(GameState.money) + extra))
 	var skipped := paid < due_now
@@ -253,10 +306,10 @@ static func base_pay(rank: int) -> int:
 	return 48000 + rank * 12000
 
 
-static func work_sheet(week: int, rank: int) -> Array:
+static func work_sheet(week: int, rank: int, serial := 0) -> Array:
 	# Shuffle the set locally. Looking at a slip cannot reroll the market.
 	var rng := RandomNumberGenerator.new()
-	rng.seed = 4711 * week + rank
+	rng.seed = 4711 * week + rank + 821 * serial
 	var pool := [0, 1, 2, 5]
 	if rank >= 1:
 		pool.append_array([3, 4])
@@ -311,38 +364,3 @@ static func work_sheet(week: int, rank: int) -> Array:
 		slips.append({"text": line("desk%d" % kind) % [a, b, c, printed],
 			"accept": right, "proof": formula + " = " + str(total), "kind": kind})
 	return slips
-
-
-static func check_shift(parent: Node, week: int) -> Array:
-	var work: Dictionary = GameState.flags.hanbit_fieldwork
-	var passes := int(work.get("passes", 0))
-	var rank := rank_for(passes)
-	var slips := work_sheet(week, rank)
-	var correct := 0
-	var last := line("duty_begin") if not work.has("passes") else ""
-	for i in slips.size():
-		var row: Dictionary = slips[i]
-		var screen := preload("res://scenes/fx/YearOneReading.gd").new()
-		parent.add_child(screen)
-		screen.set_meta("handover", i)
-		screen.choices.assign([line("approve"), line("review")])
-		var heading := line("duty%d" % rank) + "    %d / %d" % [i + 1, slips.size()]
-		screen.present((last + "\n\n" + heading + "\n" + row.text).strip_edges(), "office_night")
-		await screen.finished
-		var ok: bool = (screen.selected_option == 0) == row.accept
-		correct += int(ok)
-		last = line(("clear" if row.accept else "catch") if ok else "miss") + "\n" + line("proof") + "    " + row.proof
-	passes += int(correct >= slips.size() - 1)
-	work["passes"] = passes
-	var amount := base_pay(rank) + correct * 6000
-	var note := line("accuracy") % [correct, slips.size(), won(amount)]
-	var next := rank_for(passes)
-	if next != rank:
-		note += "\n" + line("promote") % line("duty%d" % next)
-	else:
-		note += "\n" + line("perfect" if correct == slips.size() else "late")
-	var close := preload("res://scenes/fx/YearOneReading.gd").new()
-	parent.add_child(close)
-	close.present(last + "\n\n" + note, "office_night")
-	await close.finished
-	return [amount, slips.size() - correct, -1, correct]

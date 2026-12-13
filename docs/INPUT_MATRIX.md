@@ -2,6 +2,12 @@
 
 Updated: 2026-11-30
 
+## Paid shifts
+
+During a story, LB or Q opens the passbook. Select a job and then a week. Select the same job and week to cancel. East closes the passbook and restores story focus. Each shift keeps one cursor. South picks and places parcels, scans and confirms goods, hands over an order at the destination or checks a slip. The left stick or D-pad moves one step. A held axis must return to neutral before the next step. Mouse controls support dragging parcels and clicking products, decisions, adjacent intersections and handover.
+
+At clock-out, South continues booked work or leaves by default. Up and Down change the next optional job. RT or Page Down accepts the displayed job directly. Right and South are equivalent. East exits optional work. A fifth completion closes admission until the next week.
+
 ## Table controls
 
 In baccarat, RT/R2/ZR deals the displayed total once when chips are on the table. Release before dealing again. West opens the chip selector, Left/Right changes its value, and South or East returns. The Deal row remains available with South. At the track, West selects Tip/Skip, directions move between them, South buys the displayed tip or skips the race, and North opens rules. Trifecta uses South to buy after three picks. Dai Sai displays the wager for the highlighted roll. Roulette retains LB then South for the outside-bet spin.

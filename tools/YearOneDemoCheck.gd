@@ -11,6 +11,7 @@ var check_cash := OS.get_environment("STORY_CASH_CHECK") == "1"
 var check_first_half := OS.get_environment("FIRST_HALF_CHOICES") == "1"
 var shift_saved := false
 var checked_greeting := false
+var pending_father_message := ""
 var checked_shift_receipt := false
 var pages_read: Array[String] = []
 var reloaded_closing := false
@@ -140,6 +141,17 @@ func _check_story_cash(story: Node) -> void:
 
 
 func _drive_story(story: Node) -> void:
+	if _mixed_shifts() and not has_meta("job_roster") and story.can_manual_save_story() \
+			and not is_instance_valid(story._interaction_beat) and not story._typing and is_instance_valid(story._bank_button) \
+			and story._bank_button.is_visible_in_tree() and (GameState.turn == 1 or story.LIVING.on_staff()):
+		var staff: bool = story.LIVING.on_staff()
+		if staff or not has_meta("job_open"):
+			if staff:
+				set_meta("job_roster", GameState.turn)
+			else:
+				set_meta("job_open", true)
+			await _book_shifts(story, staff)
+			return
 	if not checked_warehouse_contact and story._current.get("id") == "arc_intro_02_dad_call" and story.can_manual_save_story():
 		checked_warehouse_contact = true
 		var balance: float = GameState.money
@@ -356,6 +368,53 @@ func _check_first_meeting_pace() -> bool:
 	return true
 
 
+func _mixed_shifts() -> bool:
+	return OS.get_environment("YEAR_ONE_MIXED_SHIFTS") == "1"
+
+
+func _book_shifts(story: Node, staff: bool) -> void:
+	var balance: float = GameState.money
+	var para: int = story._para_index
+	var old := get_viewport().gui_get_focus_owner()
+	await _send_key(KEY_Q)
+	var sheet := story.get_node_or_null("Passbook")
+	if not sheet or not sheet.close_button.has_focus() or sheet.roster.trades.size() != (4 if staff else 3):
+		_fail("passbook opening or staff eligibility")
+		return
+	for i in 2:
+		await _press_pad(JOY_BUTTON_DPAD_UP)
+	for i in (3 if staff else 1):
+		await _press_pad(JOY_BUTTON_DPAD_RIGHT)
+	await _press_pad(JOY_BUTTON_A)
+	await _press_pad(JOY_BUTTON_DPAD_DOWN)
+	for i in 3:
+		await _press_pad(JOY_BUTTON_DPAD_LEFT)
+	for i in (1 if staff else 4):
+		if not sheet.roster.plans[i].has_focus():
+			_fail("week focus")
+			return
+		await _press_pad(JOY_BUTTON_A)
+		if story.LIVING.request_kind(GameState.turn + i) != ("duty" if staff else "store"):
+			_fail("job booking")
+			return
+		if i < 3 and not staff:
+			await _press_pad(JOY_BUTTON_DPAD_RIGHT)
+	await _press_pad(JOY_BUTTON_B)
+	if story._story_popup_open() or para != story._para_index or balance != GameState.money or (old and old != get_viewport().gui_get_focus_owner()):
+		_fail("job booking changed the story or paid early")
+	print("ROSTER_OK ", GameState.turn, " staff=", staff)
+
+
+func _trigger_work() -> void:
+	for value in [1.0, 0.0]:
+		var axis := InputEventJoypadMotion.new()
+		axis.axis = JOY_AXIS_TRIGGER_RIGHT
+		axis.axis_value = value
+		Input.parse_input_event(axis)
+		await get_tree().process_frame
+		await get_tree().process_frame
+
+
 func _drive_main(main: Node) -> bool:
 	var shift := main.get_node_or_null("WorkShift")
 	if is_instance_valid(shift) and OS.get_environment("YEAR_ONE_CHECK_CONFIRM") == "pad":
@@ -363,12 +422,23 @@ func _drive_main(main: Node) -> bool:
 			return false
 		if shift.phase == "done":
 			print("FIELD_PAD_OK ", GameState.turn, " ", shift.index)
+			if _mixed_shifts() and (GameState.turn <= 4 or shift.kind == "duty"):
+				print("DIRECT ", GameState.turn, " ", shift.shift_number, " ", shift.kind, " ", shift.pay, " ", shift.week_total)
+				if shift.shift_number == 5:
+					await _trigger_work()
+					if not is_instance_valid(shift) or shift._can_add():
+						_fail("sixth shift started")
+						return false
+				elif not shift.reserved_next:
+					if shift.kind != "duty":
+						await _press_pad(JOY_BUTTON_DPAD_DOWN)
+					await _trigger_work()
+					return false
 			await _press_pad(JOY_BUTTON_A)
 		elif shift.phase == "idle":
-			if not shift.held or shift.selected == shift.boxes[shift.index].target:
-				await _press_pad(JOY_BUTTON_A)
-			else:
-				await _press_pad(JOY_BUTTON_DPAD_RIGHT)
+			var keys := {KEY_ENTER: JOY_BUTTON_A, KEY_RIGHT: JOY_BUTTON_DPAD_RIGHT, KEY_LEFT: JOY_BUTTON_DPAD_LEFT,
+				KEY_UP: JOY_BUTTON_DPAD_UP, KEY_DOWN: JOY_BUTTON_DPAD_DOWN}
+			await _press_pad(keys[_work_key(shift)])
 		return false
 	var desk = main.modal_layer.get_node_or_null("JanuaryReceipt")
 	if OS.get_environment("FREE_ACTIVITY_CHECK") == "1" and not free_visits_checked and is_instance_valid(desk) and desk.is_visible_in_tree() and desk.offer_broker and not desk.continue_button.disabled:
@@ -436,9 +506,19 @@ func _drive_main(main: Node) -> bool:
 	var film := preload("res://systems/YearOneFilm.gd")
 	if is_instance_valid(card) and not card.has_meta("chapter_month") and not card.has_meta("breather_month") and not card.get_meta("year_close", false):
 		var message := film.father_message()
-		if not message.is_empty() and card.passage.text != GameState.format_event_text(film.line(message)):
-			_fail("Father's phone call showed an unresolved name at W%d" % GameState.turn)
-			return false
+		if not message.is_empty():
+			# The very first missed meal can precede the call on the same week.
+			# Require both texts in order, including the resolved name on the call.
+			var previous: Dictionary = GameState.flags.get(main.LIVING.BOOK, {}).get(str(GameState.turn - 1), {})
+			if previous.get("short", false) and not GameState.flags.has("first_meal_shortage") and card.passage.text == main.LIVING.phrase("hunger"):
+				pending_father_message = message
+			elif card.passage.text == GameState.format_event_text(film.line(message)) and pending_father_message in ["", message]:
+				if not pending_father_message.is_empty():
+					print("SHORTAGE_THEN_CALL_OK W", GameState.turn)
+				pending_father_message = ""
+			else:
+				_fail("Father's phone call showed an unresolved name at W%d" % GameState.turn)
+				return false
 	if not is_instance_valid(card) or not card.get_meta("year_close", false) or card.advance.disabled:
 		return await super(main)
 	var info := SaveManager.get_save_info(0)
@@ -530,6 +610,9 @@ func _drive_main(main: Node) -> bool:
 		if not checked_warehouse_contact or pages_read != [LocaleManager.ui("알 수 없는 번호 · 부재중 전화 1통", "Unknown number · 1 missed call")] or not finished.get("compatible", false) or not finished.get("year_one_finished", false) or state.completed_turns.size() != 48 or state.routine_receipts.has("49"):
 			_fail("ending pages %s, finished %s, compatible %s, completed %d, week49 %s" % [pages_read, finished.get("year_one_finished"), finished.get("compatible"), state.completed_turns.size(), state.routine_receipts.has("49")])
 			return false
+		if not pending_father_message.is_empty():
+			_fail("missed the family call after a food shortage")
+			return false
 		if check_first_half and (not checked_greeting or not checked_shift_receipt):
 			_fail("the first-year reunion never presented its greeting")
 			return false
@@ -558,6 +641,23 @@ func _drive_main(main: Node) -> bool:
 			if not found_instructions:
 				_fail("missing save handoff instructions, splash=%s transition=%s screen=%s" % [menu._splash_active, SceneTransition.card_blocks_input(), _collect_control_text(menu)])
 				return false
+		if _mixed_shifts():
+			var book := preload("res://systems/LivingBudget.gd")
+			if not has_meta("job_roster") or book.passes() != 5:
+				_fail("missing qualified Hanbit closing work")
+				return false
+			var field: Dictionary = GameState.flags.get(book.WORK, {})
+			var history: Dictionary = GameState.flags.get(book.BOOK, {})
+			var duty_week := int(get_meta("job_roster", 0))
+			if book.cover_pay(duty_week) != 384000 or history.get(str(duty_week), {}).get("earned") != 384000:
+				_fail("incorrect duty pay or same-week promotion")
+				return false
+			for week in range(1, 5):
+				var scheduled := 2 if field.get(str(week), {}).get("kind") in ["extra", "dock"] else 1
+				if book.cover_count(week) != 5 - scheduled or book.cover_pay(week) != (5 - scheduled) * 70000:
+					_fail("mixed wages at week %d" % week)
+					return false
+			print("MIXED_SHIFTS_OK weeks=4 shifts=20 duty=5")
 		print("YEAR_ONE_HANDOFF_OK locale=", LocaleManager.language)
 		print("YEAR_ONE_DEMO_CHECK_OK locale=%s confirm=%s settled=48 opening49=0 resumed=1 pages=%s" % [LocaleManager.language, device, JSON.stringify(pages_read)])
 		await _graceful_shutdown(0)

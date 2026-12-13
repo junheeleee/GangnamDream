@@ -5,18 +5,30 @@ signal completed(count: int, returns: int, again: bool)
 const B := preload("res://systems/LivingBudget.gd")
 const PAGE := Vector2(1280, 800)
 const TRAY := Vector2(640, 542)
-const PAPER := Color("#f1e7d3")
-const GOLD := Color("#f0bd75")
-const INK := Color("#191e20")
-const TINT := [Color("#e0b377"), Color("#9fbfb1"), Color("#acbdd2"), Color("#f49a83")]
+const Brand := preload("res://assets/branding/GangnamPalette.gd")
+const PAPER := Brand.PAPER
+const GOLD := Brand.GOLD
+const INK := Brand.INK
+const MINT := Color("#9ec4a9")
+const RED := Color("#eea696")
+const METAL := Color("#777870")
+const KRAFT := Color("#9a633d")
+const TAPE := Color("#e2b66d")
+const TINT := [TAPE, MINT, Color("#b1c0cc"), RED]
 const CODE := ["A 01", "B 02", "C 03", "!"]
 const LABEL := ["route0", "route1", "route2", "fragile"]
 const EXIT := Rect2(500, 600, 280, 62)
 const LEAVE := Rect2(288, 600, 335, 62)
 const MORE := Rect2(657, 600, 335, 62)
+const PREV_JOB := Rect2(288, 504, 72, 60)
+const NEXT_JOB := Rect2(920, 504, 72, 60)
+var next_kind := "cover"
+var correct := 0
+var picker_down := 0
 var shift_number := 1
 var week_total := 0
 var reserved_next := false
+var closed_book := false
 var more_focus := false
 var more_down := false
 var kind := "intro"
@@ -32,7 +44,7 @@ var drag_point := Vector2.ZERO
 var wrong := false
 var reduced := false
 var lanes := 3
-var stick := 0
+var stick := Vector2.ZERO
 var phase := "enter"
 var progress := 0.0
 var duration := 0.0
@@ -66,7 +78,7 @@ func _ready() -> void:
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	z_index = 220
 	mouse_filter = MOUSE_FILTER_STOP
-	floor_art = ImageRegistry.load_texture(ImageRegistry.get_background("warehouse_inventory_night"))
+	floor_art = ImageRegistry.load_texture(ImageRegistry.get_background(_background()))
 	var stock := ShaderMaterial.new()
 	stock.shader = UIStyle.UI_MATERIAL_SHADER
 	stock.set_shader_parameter("texture_strength", 0.66)
@@ -77,6 +89,11 @@ func _ready() -> void:
 	get_viewport().gui_release_focus()
 	_begin("enter", 0.38)
 	resized.connect(queue_redraw)
+	ControllerHints.input_mode_changed.connect(func(_mode, _brand): queue_redraw())
+
+
+func _background() -> String:
+	return "warehouse_inventory_night"
 
 
 func _begin(next: String, seconds: float) -> void:
@@ -103,7 +120,7 @@ func _process(delta: float) -> void:
 		"land":
 			AudioManager.play("document_stamp", -6.0 if boxes[index].heavy else -10.0)
 			AudioManager.play_haptic(&"commit_action" if boxes[index].heavy else &"physical_card")
-			counts[selected] += 1
+			_on_land()
 			index += 1
 			held = false
 			if index == boxes.size():
@@ -115,6 +132,10 @@ func _process(delta: float) -> void:
 			AudioManager.play("paper_handle", -6.0)
 		_:
 			phase = "idle"
+
+
+func _on_land() -> void:
+	counts[selected] += 1
 
 
 func _zoom() -> float:
@@ -166,8 +187,18 @@ func _put(cart: int, pos: Vector2) -> void:
 		_begin("land", 0.39 if boxes[index].heavy else 0.22)
 
 
+func _select_next(direction: int) -> void:
+	if not _can_add():
+		return
+	var options := B.jobs()
+	next_kind = options[posmod(options.find(next_kind) + direction, options.size())]
+	more_focus = true
+	AudioManager.play("paper_handle", -12.0)
+	queue_redraw()
+
+
 func _can_add() -> bool:
-	return not reserved_next and shift_number < B.MAX_SHIFTS
+	return not closed_book and not reserved_next and shift_number < B.MAX_SHIFTS
 
 
 func _finish(again := false) -> void:
@@ -197,28 +228,44 @@ func _input(event: InputEvent) -> void:
 		_finish(true)
 		return
 	if event is InputEventJoypadMotion:
-		if event.axis != JOY_AXIS_LEFT_X:
+		if event.axis not in [JOY_AXIS_LEFT_X, JOY_AXIS_LEFT_Y]:
 			return
-		if absf(event.axis_value) < 0.35:
-			stick = 0
-		if phase in ["idle", "done"] and absf(event.axis_value) > 0.65 and stick == 0:
-			stick = signi(roundi(event.axis_value))
-			_move(stick)
+		var was_idle := stick == Vector2.ZERO
+		stick[event.axis] = 0.0 if absf(event.axis_value) < (0.65 if was_idle else 0.35) else event.axis_value
+		if phase in ["idle", "done"] and was_idle and stick != Vector2.ZERO and not dragging:
+			if stick.x:
+				_move(1 if stick.x > 0.0 else -1)
+			else:
+				_vertical(1 if stick.y > 0.0 else -1)
 		return
 	if phase not in ["idle", "done"]:
+		return
+	if event.is_action_pressed("ui_up") or event.is_action_pressed("ui_down"):
+		if not dragging:
+			_vertical(1 if event.is_action_pressed("ui_down") else -1)
+		return
+	if phase == "idle" and _service_input(event):
 		return
 	if event is InputEventMouse:
 		var at := _point(get_global_transform_with_canvas().affine_inverse() * event.position)
 		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 			if phase == "done":
 				var leave := LEAVE if _can_add() else EXIT
+				var arrow := -1 if PREV_JOB.has_point(at) else (1 if NEXT_JOB.has_point(at) else 0)
 				if event.pressed:
+					picker_down = arrow
 					finish_down = leave.has_point(at)
 					more_down = _can_add() and MORE.has_point(at)
-				elif finish_down and leave.has_point(at):
-					_finish()
-				elif more_down and _can_add() and MORE.has_point(at):
-					_finish(true)
+				else:
+					if picker_down != 0 and picker_down == arrow:
+						_select_next(arrow)
+					elif finish_down and leave.has_point(at):
+						_finish()
+					elif more_down and _can_add() and MORE.has_point(at):
+						_finish(true)
+					picker_down = 0
+					finish_down = false
+					more_down = false
 				return
 			var lane := _over(at)
 			if event.pressed:
@@ -248,6 +295,9 @@ func _input(event: InputEvent) -> void:
 		return
 	if dragging:
 		return
+	finish_down = false
+	more_down = false
+	picker_down = 0
 	if event.is_action_pressed("ui_accept"):
 		ControllerHints.track_input_source(event)
 		if phase == "done":
@@ -271,6 +321,15 @@ func _input(event: InputEvent) -> void:
 		_move(1)
 
 
+func _vertical(direction: int) -> void:
+	if phase == "done":
+		_select_next(direction)
+
+
+func _service_input(_event: InputEvent) -> bool:
+	return false
+
+
 func _move(direction: int) -> void:
 	if phase == "done":
 		more_focus = _can_add() and direction > 0
@@ -285,7 +344,8 @@ func _notification(what: int) -> void:
 		dragging = false
 		finish_down = false
 		more_down = false
-		stick = 0
+		picker_down = 0
+		stick = Vector2.ZERO
 		active = false
 		release_needed = true
 		queue_redraw()
@@ -299,19 +359,23 @@ func _text(value: String, x: float, y: float, width: float, px: int, tint: Color
 
 
 func _draw() -> void:
-	draw_rect(Rect2(Vector2.ZERO, size), Color("#0f1315"))
+	draw_rect(Rect2(Vector2.ZERO, size), INK)
 	draw_set_transform((size - PAGE * _zoom()) * 0.5, 0, Vector2.ONE * _zoom())
-	draw_texture_rect(floor_art, Rect2(Vector2.ZERO, PAGE), false, Color("#dfd9d0"))
-	draw_rect(Rect2(0, 0, 1280, 93), Color("#0d1115e5"))
-	draw_rect(Rect2(0, 660, 1280, 140), Color("#0d1115dd"))
+	draw_texture_rect(floor_art, Rect2(Vector2.ZERO, PAGE), false, PAPER.lightened(0.5))
+	draw_rect(Rect2(0, 0, 1280, 93), Color(INK, 0.90))
+	draw_rect(Rect2(0, 660, 1280, 140), Color(INK, 0.87))
 	_text(B.phrase(kind), 76, 56, 500, 27, PAPER, HORIZONTAL_ALIGNMENT_LEFT, true)
 	_text(B.phrase("assigned") % B.won(pay), 595, 55, 318, 21, GOLD, HORIZONTAL_ALIGNMENT_RIGHT)
-	_text("%s   %02d / %02d" % [B.phrase("job"), index, boxes.size()], 932, 55, 266, 22, PAPER, HORIZONTAL_ALIGNMENT_RIGHT, true)
-	draw_rect(Rect2(76, 78, 1128, 3), Color("#46443d"))
+	_text("%s   %02d / %02d" % [B.phrase("progress" if kind in ["store", "delivery", "duty"] else "job"), index, boxes.size()], 932, 55, 266, 22, PAPER, HORIZONTAL_ALIGNMENT_RIGHT, true)
+	draw_rect(Rect2(76, 78, 1128, 3), METAL.darkened(0.45))
 	draw_rect(Rect2(76, 78, 1128.0 * index / boxes.size(), 3), GOLD)
+	if _draw_service():
+		if phase == "done":
+			_draw_receipt()
+		return
 	for lane in lanes:
 		_draw_cart(lane)
-	draw_rect(Rect2(0, 423, 1280, 246), Color("#16191b"))
+	draw_rect(Rect2(0, 423, 1280, 246), INK.lightened(0.04))
 	var shift := 0
 	if not reduced and phase == "enter":
 		shift = roundi(38.0 * progress)
@@ -320,7 +384,7 @@ func _draw() -> void:
 		for band in 16:
 			var lum := 0.10 + 0.24 * sin(PI * (float(band) / 16.0))
 			draw_rect(Rect2(x + band * 2, 433, 2.2, 216), Color(lum, lum + 0.01, lum + 0.016))
-		draw_rect(Rect2(x + 9, 433, 2, 216), Color("#92948f62"))
+		draw_rect(Rect2(x + 9, 433, 2, 216), Color(METAL, 0.48))
 	for j in 16:
 		var tint := Color(0.03, 0.02, 0.015, (16 - j) * 0.036)
 		draw_rect(Rect2(0, 433 + 4 * j, 1280, 4), tint)
@@ -328,8 +392,8 @@ func _draw() -> void:
 		draw_rect(Rect2(j * 21, 433, 21, 216), tint)
 		draw_rect(Rect2(1259 - j * 21, 433, 21, 216), tint)
 	for y in [424, 648]:
-		draw_rect(Rect2(0, y, 1280, 13), Color("#69665b"))
-		draw_rect(Rect2(0, y, 1280, 3), Color("#b2a897"))
+		draw_rect(Rect2(0, y, 1280, 13), METAL.darkened(0.12))
+		draw_rect(Rect2(0, y, 1280, 3), PAPER.darkened(0.25))
 		for x in range(12, 1280, 50):
 			draw_circle(Vector2(x, y + 7), 3, INK)
 	if index < boxes.size():
@@ -351,7 +415,7 @@ func _draw() -> void:
 			scale_box = 1
 		_draw_box(pos, item, scale_box)
 		var tip := "wrong" if wrong else ("glass" if item.target == 3 else "pick")
-		_text(B.phrase(tip), 48, 716, 1184, 24, Color("#ffb195") if wrong else PAPER, HORIZONTAL_ALIGNMENT_CENTER, true)
+		_text(B.phrase(tip), 48, 716, 1184, 24, RED if wrong else PAPER, HORIZONTAL_ALIGNMENT_CENTER, true)
 		var hint := "[%s]  %s     ·     ←   →     ·     [%s]  %s" % [ControllerHints.south(), B.phrase("take"), ControllerHints.south(), B.phrase("put")]
 		hint += "     ·     " + ("[%s]  %s" % [ControllerHints.east(), B.phrase("return")] if held else B.phrase("drag"))
 		_text(hint, 48, 760, 1184, 19, GOLD)
@@ -367,13 +431,13 @@ func _draw_cart(i: int) -> void:
 	var y := r.position.y
 	var w := r.size.x
 	for wheel in [x + 25, x + w - 25]:
-		draw_circle(Vector2(wheel, y + 249), 13, Color("#101416"))
-		draw_circle(Vector2(wheel, y + 249), 6, Color("#656561"))
-	draw_rect(Rect2(x - 2, y + 250, w + 4, 14), Color("#09080872"))
-	draw_rect(r, Color("#1215199b"))
+		draw_circle(Vector2(wheel, y + 249), 13, INK)
+		draw_circle(Vector2(wheel, y + 249), 6, METAL.darkened(0.12))
+	draw_rect(Rect2(x - 2, y + 250, w + 4, 14), Color(Color.BLACK, 0.45))
+	draw_rect(r, Color(INK, 0.61))
 	for j in range(14, int(w), 19):
-		draw_line(Vector2(x + j, y + 65), Vector2(x + j, y + 237), Color("#151817c8"), 3)
-		draw_line(Vector2(x + j, y + 65), Vector2(x + j, y + 237), Color("#b7b0a274"), 1)
+		draw_line(Vector2(x + j, y + 65), Vector2(x + j, y + 237), Color(INK, 0.78), 3)
+		draw_line(Vector2(x + j, y + 65), Vector2(x + j, y + 237), Color(PAPER, 0.46), 1)
 	draw_rect(Rect2(x, y, w, 66), tint if lit else tint.darkened(0.72))
 	var ink := INK if lit else tint
 	_text(CODE[i], x + 14, y + 42, 64, 21, ink, HORIZONTAL_ALIGNMENT_LEFT, true)
@@ -383,20 +447,20 @@ func _draw_cart(i: int) -> void:
 	for j in mini(counts[i], 12):
 		var a := x + 15 + (cw + 4) * (j % 3)
 		var b := y + 192 - 40 * (j / 3)
-		draw_rect(Rect2(a, b, cw, 38), Color("#ab794f").lightened((j % 3) * 0.08))
-		draw_rect(Rect2(a, b + 31, cw, 7), Color("#492e2080"))
-		draw_rect(Rect2(a + cw * 0.43, b, 12, 31), Color("#dcaf74"))
-		draw_rect(Rect2(a, b, cw, 2), Color("#e1be91"))
+		draw_rect(Rect2(a, b, cw, 38), KRAFT.lightened(0.12).lightened((j % 3) * 0.08))
+		draw_rect(Rect2(a, b + 31, cw, 7), Color(KRAFT.darkened(0.6), 0.5))
+		draw_rect(Rect2(a + cw * 0.43, b, 12, 31), TAPE)
+		draw_rect(Rect2(a, b, cw, 2), TAPE.lightened(0.2))
 		draw_rect(Rect2(a + 5, b + 8, 17, 13), PAPER)
-	draw_rect(Rect2(x, y + 231, w, 11), Color("#737871"))
+	draw_rect(Rect2(x, y + 231, w, 11), METAL)
 	for side in [x, x + w - 6]:
-		draw_rect(Rect2(side, y, 6, 242), Color("#656861"))
-		draw_rect(Rect2(side + 2, y, 2, 242), Color("#a7aaa3"))
+		draw_rect(Rect2(side, y, 6, 242), METAL.darkened(0.15))
+		draw_rect(Rect2(side + 2, y, 2, 242), METAL.lightened(0.38))
 	for dx in [15, w - 15]:
 		for dy in [10, 56, 236]:
-			draw_circle(Vector2(x + dx, y + dy), 3, Color("#7f807c"))
-			draw_circle(Vector2(x + dx, y + dy), 1.5, Color("#222320"))
-	draw_rect(r, GOLD if lit else Color("#777c72"), false, 5 if lit else 2)
+			draw_circle(Vector2(x + dx, y + dy), 3, METAL)
+			draw_circle(Vector2(x + dx, y + dy), 1.5, INK.lightened(0.07))
+	draw_rect(r, GOLD if lit else METAL, false, 5 if lit else 2)
 	if lit:
 		draw_rect(r.grow(7), GOLD, false, 2)
 
@@ -406,19 +470,19 @@ func _draw_box(pos: Vector2, item: Dictionary, s: float) -> void:
 	draw_set_transform((size - PAGE * zoom) * 0.5 + pos * zoom, 0, Vector2.ONE * zoom * s)
 	var rect := Rect2(-144, -88, 288, 167)
 	for edge in 10:
-		draw_rect(Rect2(-140, -78, 293, 185).grow(edge * 2), Color("#0e090516"))
-	draw_rect(Rect2(-144, -80, 288, 175), Color("#895632"))
-	draw_rect(rect, Color("#ac855e"))
+		draw_rect(Rect2(-140, -78, 293, 185).grow(edge * 2), Color(INK, 0.085))
+	draw_rect(Rect2(-144, -80, 288, 175), KRAFT.darkened(0.15))
+	draw_rect(rect, KRAFT.lightened(0.2))
 	for j in range(-87, 78, 4):
-		draw_line(Vector2(-143, j), Vector2(143, j), Color("#81532e1d"), 1)
-	draw_rect(Rect2(-27, -88, 54, 183), Color("#d6af70"))
-	draw_line(Vector2(0, -88), Vector2(0, 94), Color("#846640"), 1)
-	draw_rect(rect, Color("#e8be82"), false, 2)
+		draw_line(Vector2(-143, j), Vector2(143, j), Color(KRAFT, 0.12), 1)
+	draw_rect(Rect2(-27, -88, 54, 183), TAPE)
+	draw_line(Vector2(0, -88), Vector2(0, 94), Brand.GOLD_ON_PAPER, 1)
+	draw_rect(rect, TAPE.lightened(0.12), false, 2)
 	for n in 12:
 		draw_line(Vector2(-142, -86 + n), Vector2(141, -86 + n), Color(0.99, 0.84, 0.60, 0.16 - 0.013 * n), 1.0)
 		draw_line(Vector2(-142, 78 - n), Vector2(141, 78 - n), Color(0.10, 0.05, 0.01, 0.26 - 0.021 * n), 1.0)
-	draw_rect(Rect2(-115, -62, 230, 118), Color("#45322561"))
-	draw_rect(Rect2(-118, -65, 230, 118), Color("#f3e7ce"))
+	draw_rect(Rect2(-115, -62, 230, 118), Color(INK, 0.38))
+	draw_rect(Rect2(-118, -65, 230, 118), PAPER.lightened(0.22))
 	_text(CODE[item.address], -106, -18, 73, 26, INK, HORIZONTAL_ALIGNMENT_LEFT, true)
 	_text(B.phrase(LABEL[item.address]), -27, -17, 127, 32, INK, HORIZONTAL_ALIGNMENT_RIGHT, true)
 	draw_line(Vector2(-105, -4), Vector2(99, -4), INK, 1.5)
@@ -427,39 +491,57 @@ func _draw_box(pos: Vector2, item: Dictionary, s: float) -> void:
 		draw_rect(Rect2(-103 + 3 * i, 8, width, 29), INK)
 	_text(str(item.serial), 5, 31, 94, 18, INK)
 	if item.target == 3 or item.heavy:
-		draw_rect(Rect2(-84, 46, 168, 37), Color("#963b2b") if item.target == 3 else INK)
+		draw_rect(Rect2(-84, 46, 168, 37), Color("#8e2828") if item.target == 3 else INK)
 		_text(B.phrase("fragile" if item.target == 3 else "weight"), -78, 72, 156, 21, PAPER, HORIZONTAL_ALIGNMENT_CENTER, true)
 	draw_set_transform((size - PAGE * zoom) * 0.5, 0, Vector2.ONE * zoom)
 
 
-func _draw_receipt() -> void:
-	draw_rect(Rect2(0, 0, 1280, 800), Color("#090e10c9"))
-	draw_rect(Rect2(222, 125, 836, 559), Color("#161a1bfa"))
-	draw_rect(Rect2(222, 125, 836, 559), Color("#ac936d"), false, 2)
-	_text(B.phrase("finish"), 255, 204, 770, 30, PAPER, HORIZONTAL_ALIGNMENT_CENTER, true)
-	_text(B.phrase(kind) + "    /    %02d" % index, 255, 249, 770, 19, GOLD)
-	draw_line(Vector2(298, 285), Vector2(982, 285), Color("#776c59"), 1)
-	var line := "retry_end" if returns else "clean_end"
+func _draw_service() -> bool:
+	return false
+
+
+func _closing_line() -> String:
 	if kind == "regular" and not returns:
-		line = "repeat"
+		return B.phrase("repeat")
 	if kind in ["intro", "night"]:
-		line = "first_end" if kind == "intro" else "night_end"
-	draw_multiline_string(FontKit.ui_regular(), Vector2(298, 353), B.phrase(line), HORIZONTAL_ALIGNMENT_CENTER, 684, 23, 3, PAPER)
-	_text(B.phrase("due") + "    ·    " + B.phrase("work_total") % B.won(week_total), 255, 477, 770, 19, PAPER)
-	_text("+" + B.won(pay), 255, 537, 770, 40, GOLD, HORIZONTAL_ALIGNMENT_CENTER, true)
+		return B.phrase("first_end" if kind == "intro" else "night_end")
+	return B.phrase("retry_end" if returns else "clean_end")
+
+
+func _next_passes() -> int:
+	return B.passes() + int(kind == "duty" and correct >= boxes.size() - 1)
+
+
+func _draw_receipt() -> void:
+	draw_rect(Rect2(0, 0, 1280, 800), Color(INK, 0.8))
+	draw_rect(Rect2(222, 92, 836, 617), Color(INK, 0.98))
+	draw_rect(Rect2(222, 92, 836, 617), GOLD.darkened(0.26), false, 2)
+	_text(B.phrase("finish"), 255, 153, 770, 30, PAPER, HORIZONTAL_ALIGNMENT_CENTER, true)
+	_text(B.phrase(kind) + "    /    %02d" % index, 255, 192, 770, 19, GOLD)
+	draw_line(Vector2(298, 215), Vector2(982, 215), Brand.GOLD_ON_PAPER, 1)
+	draw_multiline_string(FontKit.ui_regular(), Vector2(287, 258), _closing_line(), HORIZONTAL_ALIGNMENT_CENTER, 706, 21, 3, PAPER)
+	_text(B.phrase("due") + "    ·    " + B.phrase("work_total") % B.won(week_total), 255, 366, 770, 19, PAPER)
+	_text("+" + B.won(pay), 255, 421, 770, 40, GOLD, HORIZONTAL_ALIGNMENT_CENTER, true)
 	var stamp := B.phrase("weekly") % [shift_number, B.MAX_SHIFTS]
 	if _can_add():
-		stamp += "    ·    " + B.phrase("load") % [B.PIECES.cover, B.COVER_STRAIN, B.COVER_STRAIN]
-	elif not reserved_next:
+		var passed := _next_passes()
+		stamp += "    ·    " + B.phrase("change")
+		for r in [PREV_JOB, NEXT_JOB]:
+			draw_rect(r, INK.lerp(PAPER, 0.15))
+			draw_rect(r, GOLD.darkened(0.48), false, 1)
+			_text("↑" if r == PREV_JOB else "↓", r.position.x, 543, r.size.x, 25, GOLD)
+		_text(B.phrase(next_kind) + "    ·    " + B.quote_pay(next_kind, passed), 366, 526, 548, 21, GOLD, HORIZONTAL_ALIGNMENT_CENTER, true)
+		_text(B.phrase("load") % [B.load_size(next_kind, passed), B.COVER_STRAIN, B.COVER_STRAIN], 366, 560, 548, 17, PAPER)
+	elif shift_number >= B.MAX_SHIFTS:
 		stamp += "    ·    " + B.phrase("limit")
-	_text(stamp, 266, 579, 748, 17, PAPER)
+	_text(stamp, 266, 472, 748, 19, PAPER)
 	var leave_label := B.phrase("next_job") if reserved_next else B.phrase("clock")
 	_exit_button(LEAVE if _can_add() else EXIT, leave_label, not more_focus)
 	if _can_add():
-		_exit_button(MORE, B.phrase("more") + "  +" + B.won(B.COVER_PAY) + "  [" + ControllerHints.trigger_r() + "]", more_focus)
+		_exit_button(MORE, B.phrase("more") + "  [" + ControllerHints.trigger_r() + "]", more_focus)
 
 
 func _exit_button(area: Rect2, text: String, focused: bool) -> void:
-	draw_rect(area, GOLD if focused else Color("#38352e"))
-	draw_rect(area, GOLD if focused else Color("#827364"), false, 2)
+	draw_rect(area, GOLD if focused else INK.lerp(PAPER, 0.17))
+	draw_rect(area, GOLD if focused else GOLD.darkened(0.48), false, 2)
 	_text(text + ("  [" + ControllerHints.south() + "]" if focused else ""), area.position.x + 8, 639, area.size.x - 16, 20, INK if focused else PAPER, HORIZONTAL_ALIGNMENT_CENTER, true)

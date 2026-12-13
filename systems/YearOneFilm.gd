@@ -57,12 +57,16 @@ static func month_afterword(closed: int) -> Dictionary:
 	return {}
 
 
+static func notebook_line(event: String, index: int) -> String:
+	var key := "note_%s_%d" % [event, index]
+	return line(key) if LINES.data.has(key) else ""
+
+
 static func notebook_return(closed: int) -> String:
 	var note: Dictionary = GameState.flags.get("month_notebook", {}).get(str(closed - 4), {})
 	if int(note.get("closed", 0)) != closed - 4:
 		return ""
-	var key := "note_%s_%d" % [note.get("event", ""), 2 + int(note.get("index", -3))]
-	return line(key) if LINES.data.has(key) else ""
+	return notebook_line(note.get("event", ""), 2 + int(note.get("index", -3)))
 
 
 static func ready_for_daeun_invitation() -> bool:

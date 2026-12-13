@@ -720,7 +720,9 @@ func _full_story_continue_week(expected_turn: int) -> void:
 	if FULL_STORY_FLOW.is_full_run() and GameState.turn == expected_turn \
 			and not GameState.flags.has("full_story_calendar_save_pending") \
 			and FULL_STORY_FLOW.ready_to_advance() and not _full_story_cash_has_pending():
-		await _finish_fieldwork(expected_turn)
+		if not await _finish_fieldwork(expected_turn):
+			_full_story_advancing = false
+			return
 	if not _full_story_advance_week(expected_turn):
 		if SceneTransition.card_blocks_input():
 			SceneTransition.fade_in(true)
@@ -7196,7 +7198,15 @@ func _field_reading(text: String, options: Array = []) -> int:
 	return reading.selected_option
 
 
-func _finish_fieldwork(week: int) -> void:
+const SERVICE_SCENE := preload("res://scenes/ui/ServiceShift.gd")
+
+
+func _finish_fieldwork(week: int) -> bool:
+	var previous: Dictionary = GameState.flags.get(LIVING.BOOK, {}).get(str(week), {})
+	if previous.get("settled", false) or FULL_STORY_FLOW.snapshot().routine_receipts.has(str(week)):
+		return true
+	if not previous.is_empty() and FULL_STORY_FLOW.fieldwork_due(week).is_empty():
+		return true
 	# W2 and W6 are one two-date agreement. No pay or experience for booking.
 	if week == 2 and not GameState.flags.has("extra_dispatch_pair") and not GameState.flags.get(LIVING.BOOK, {}).has("2"):
 		_planning = true
@@ -7207,43 +7217,46 @@ func _finish_fieldwork(week: int) -> void:
 		SceneTransition.cover_card_exit()
 	var kind := FULL_STORY_FLOW.fieldwork_due(week)
 	var booked := FULL_STORY_FLOW.booked_work(week)
-	var want_cover := LIVING.requested(week) and LIVING.cover_count(week) == 0
-	if GameState.flags.get(LIVING.BOOK, {}).has(str(week)):
-		want_cover = false
-	# On an active work week, play the standing run as well. Its money is
-	# already part of routine_cash. Never add that amount to overtime.
+	var prior := LIVING.shift_record(week)
 	var shifts: Array[String] = []
-	if booked > int(not kind.is_empty()) and (want_cover or not kind.is_empty()):
-		shifts.append("base")
-	if not kind.is_empty():
-		shifts.append(kind)
+	# Even an ordinary weekly wage needs the work. Named shifts own their
+	# own allowance, never a second copy of that week's base wage.
+	if prior.is_empty():
+		if booked > int(not kind.is_empty()):
+			shifts.append("base")
+		if not kind.is_empty():
+			shifts.append(kind)
 	var count := booked - shifts.size() + LIVING.cover_count(week)
-	var total := count * LIVING.COVER_PAY
-	if want_cover and booked < LIVING.MAX_SHIFTS:
-		shifts.append("cover")
+	var total := LIVING.cover_pay(week)
+	if not prior.is_empty():
+		total += (booked - 1) * LIVING.COVER_PAY + _scheduled_pay(str(prior.kind))
+	var request := LIVING.request_kind(week)
+	if not request.is_empty() and LIVING.cover_count(week) == 0 and booked < LIVING.MAX_SHIFTS:
+		if request in LIVING.jobs():
+			shifts.append(request)
+		else:
+			_planning = true
+			await _field_reading(LIVING.phrase("no_duty"))
+			_planning = false
+			SceneTransition.cover_card_exit()
 	while not shifts.is_empty() and count < LIVING.MAX_SHIFTS:
 		_planning = true
 		kind = shifts.pop_front()
-		var wage: int = FULL_STORY_FLOW.APPROVED_UNEMPLOYED.money
-		if kind == "extra":
-			wage = LIVING.EXTRA_PAY
-		elif kind == "dock":
-			wage = YEAR_ONE_FILM.SHIFT_PAY
-		elif kind == "cover":
-			wage = LIVING.COVER_PAY
+		var wage := _scheduled_pay(kind)
 		if kind == "intro":
 			await _field_reading(LIVING.phrase("call") % LIVING.won(wage))
-		var work := SHIFT_SCENE.new()
+		var work: SHIFT_SCENE = SERVICE_SCENE.new() if kind in ["store", "delivery", "duty"] else SHIFT_SCENE.new()
 		work.shift_number = count + 1
 		work.week_total = total + wage
 		work.reserved_next = not shifts.is_empty()
+		work.closed_book = not previous.is_empty()
 		work.setup(kind, wage, week)
 		add_child(work)
 		SceneTransition.fade_in()
 		var result: Array = await work.completed
 		var recorded: bool
-		if kind == "cover":
-			recorded = LIVING.add_cover(week, booked, result[0], result[1])
+		if kind in LIVING.GIGS:
+			recorded = LIVING.add_cover(week, booked, result[0], result[1], kind, work.correct)
 		elif kind == "base":
 			recorded = result[0] == LIVING.PIECES.base
 		else:
@@ -7251,12 +7264,21 @@ func _finish_fieldwork(week: int) -> void:
 		_planning = false
 		SceneTransition.cover_card_exit()
 		if not recorded:
-			push_error("Invalid warehouse completion at week %d" % week)
-			return
+			push_error("Invalid %s completion at week %d" % [kind, week])
+			return false
 		count += 1
-		total += wage
+		total += work.pay
 		if result[2] and shifts.is_empty() and count < LIVING.MAX_SHIFTS:
-			shifts.append("cover")
+			shifts.append(work.next_kind)
+	return shifts.is_empty() and count == booked + LIVING.cover_count(week)
+
+
+func _scheduled_pay(kind: String) -> int:
+	match kind:
+		"extra": return LIVING.EXTRA_PAY
+		"dock": return YEAR_ONE_FILM.SHIFT_PAY
+		"duty": return LIVING.wage(kind, LIVING.passes())
+	return FULL_STORY_FLOW.APPROVED_UNEMPLOYED.money
 
 
 func _recruitment_mail(week: int, action: String) -> void:
@@ -24595,7 +24617,7 @@ func _show_january_receipt(confirm: Button, snap: Dictionary, cash_lines: Dictio
 		receipt.notebook_return = (receipt.notebook_return + "\n\n" + entry).strip_edges()
 	if not afterword.is_empty():
 		for i in 2:
-			receipt.note_choices.append(YEAR_ONE_FILM.line("note_%s_%d" % [afterword.event, i]))
+			receipt.note_choices.append(YEAR_ONE_FILM.notebook_line(afterword.event, i))
 		var note: Dictionary = GameState.flags.get("month_notebook", {}).get(str(closing_turn), {})
 		if note.get("closed") == closing_turn and note.get("event") == afterword.event:
 			receipt.note_index = int(note.get("index", -1))

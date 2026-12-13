@@ -655,6 +655,31 @@ func _invitation_button(invitation: Node) -> Button:
 	return null
 
 
+# Navigate with ordinary input. Search the visible street network from the
+# destination, so an inaccessible address fails instead of teleporting there.
+func _work_key(work: Node) -> Key:
+	var row: Dictionary = work.boxes[work.index]
+	if work.kind != "delivery":
+		if work.kind != "duty" and not work.held:
+			return KEY_ENTER
+		return KEY_ENTER if work.selected == row.target else KEY_RIGHT
+	if work.rider == row.stop:
+		return KEY_ENTER
+	var queue: Array[Vector2i] = [row.stop]
+	var seen := {row.stop: true}
+	while not queue.is_empty():
+		var cell: Vector2i = queue.pop_front()
+		for delta: Vector2i in [Vector2i.RIGHT, Vector2i.LEFT, Vector2i.UP, Vector2i.DOWN]:
+			var adjacent := cell + delta
+			if adjacent == work.rider:
+				return {Vector2i.RIGHT: KEY_LEFT, Vector2i.LEFT: KEY_RIGHT, Vector2i.UP: KEY_DOWN, Vector2i.DOWN: KEY_UP}[delta]
+			if Rect2i(Vector2i.ZERO, work.GRID).has_point(adjacent) and adjacent not in work.barriers and not seen.has(adjacent):
+				seen[adjacent] = true
+				queue.append(adjacent)
+	_fail("unreachable delivery stop")
+	return KEY_NONE
+
+
 func _drive_main(main: Node) -> bool:
 	var work := main.get_node_or_null("WorkShift")
 	if is_instance_valid(work):
@@ -664,10 +689,7 @@ func _drive_main(main: Node) -> bool:
 			print("FIELD_COMPLETE ", GameState.turn, " ", work.kind, " ", work.index, " ", work.returns, " cash_before=", GameState.money)
 			await _send_key(KEY_ENTER)
 		elif work.phase == "idle":
-			if not work.held or work.selected == work.boxes[work.index].target:
-				await _send_key(KEY_ENTER)
-			else:
-				await _send_key(KEY_RIGHT)
+			await _send_key(_work_key(work))
 		return false
 	if main.get("_planning") and main.get("_minigame_overlay_active"):
 		var job: Node = main.job_hunt_game
@@ -1605,7 +1627,7 @@ func _story_signature_for(story: Node) -> String:
 func _main_signature_for(main: Node) -> String:
 	var shift := main.get_node_or_null("WorkShift")
 	if is_instance_valid(shift):
-		return ":field:%d:%s:%d" % [shift.index, shift.phase, shift.selected]
+		return ":field:%d:%s:%d:%s" % [shift.index, shift.phase, shift.selected, str(shift.rider if shift.kind == "delivery" else shift.held)]
 	var modal := main.get("modal_layer") as Control
 	var cards_raw: Variant = main.get("_ap_grid_cards")
 	return ":%s:%s:%d:%d:%s:%s%s" % [

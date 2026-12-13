@@ -67,9 +67,9 @@
 
 | 순서 | 상태 | 항목 | 실행 사양 | 현재 게이트 |
 |---:|:---:|---|---|---|
-| 1 | [~] | ORDER-844 · 본편 토대 | [844](queue_active/ORDER-844.md) | [근무 4종](queue_archive/ORDER-844-FIRST-SHIFTS.md) · 창업 계약 |
+| 1 | [~] | ORDER-844 · 본편 토대 | [844](queue_active/ORDER-844.md) | 근무 4종 완료 · 창업·원고 |
 | 2 | [~] | ORDER-846 · 사실 장부 | [846](queue_active/ORDER-846.md) | W93 후속 대조 · F3 판정·F4 원고 |
-| 3 | [~] | ORDER-843 · 체험판 패키징 | [843](queue_active/ORDER-843.md) | Mac .10 생활비·구직 · 12.11.7 세 플랫폼 · 외부 플레이 |
+| 3 | [~] | ORDER-843 · 체험판 패키징 | [843](queue_active/ORDER-843.md) | Mac .2 근무 4종 · 12.11.7 세 플랫폼 · 외부 플레이 |
 | 4 | [~] | ORDER-845 · 해마다 영화 | [845](queue_active/ORDER-845.md) | 10월 8판 · 사람 감상 |
 | 5 | [~] | ORDER-842 · 전체 연출 확산 | [842](queue_active/ORDER-842.md) | 공개 UI 검수 · 서울 금색 포커스 |
 | 6 | [~] | ORDER-833 ·원고 | [833](queue_active/ORDER-833.md) | 영어 감수·CJK·회상 · 후반 경로 |

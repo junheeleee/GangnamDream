@@ -1,6 +1,7 @@
 extends Node
 ## Isolated QA process. No saves. Check spare cash, retries, contact routes,
 ## chapter flags, translations and simulated controller and mouse inputs on the live shift.
+const Service := preload("res://scenes/ui/ServiceShift.gd")
 const B := preload("res://systems/LivingBudget.gd")
 const C := preload("res://systems/ChapterStory.gd")
 const H := preload("res://systems/HanbitRecruitment.gd")
@@ -118,6 +119,7 @@ func _ready() -> void:
 	var gap := B.settle_week(7)
 	check(gap.short and gap.cost == 500 and GameState.money == 0, "emergency food")
 	await _live_shift()
+	await _service_shifts()
 	await preload("res://tools/AudioMixClock.gd").stop_and_drain(get_tree())
 	print("CHAPTER_STORY_TEST failures=", failures, " chapter_ends=", combinations.size(), " pad=", committed)
 	get_tree().quit(1 if failures else 0)
@@ -183,3 +185,84 @@ func _live_shift() -> void:
 	await _press(JOY_BUTTON_DPAD_RIGHT)
 	await _press(JOY_BUTTON_A)
 	check(committed == [[B.PIECES.cover, 1, false]], "one completion after one mis-sort")
+
+
+func _tap(panel: Control, at: Vector2) -> void:
+	var point: Vector2 = panel.size * 0.5 + (at - panel.PAGE * 0.5) * panel._zoom()
+	await _mouse(point, true)
+	await _mouse(point, false)
+
+
+func _service_shifts() -> void:
+	GameState.turn = 26
+	GameState.money = -842700
+	GameState.flags = {B.REQUESTS: {"26": true}}
+	check(B.position().gap == 947700, "missed debt before payday")
+	check(B.request_kind(26) == "cover", "old reservation")
+	B.toggle_request(26, "store")
+	check(B.request_kind(26) == "store", "replace without pay")
+	B.toggle_request(26, "store")
+	B.toggle_request(26, "duty")
+	check(not B.requested(26) and B.jobs().size() == 3, "duty before hiring")
+	GameState.flags[H.PREP] = {"started": 25}
+	GameState.current_job = {"id": "job_03"}
+	GameState.flags["job_started_turn"] = 25
+	B.toggle_request(26, "duty")
+	check(B.request_kind(26) == "duty", "duty must open on staff")
+	GameState.flags["job_started_turn"] = 26
+	check(not B.add_cover(26, 0, 3, 0, "duty", 3), "expired staff pass")
+	GameState.flags["job_started_turn"] = 25
+	check(not B.add_cover(26, 0, 3, 0, "duty", 4), "inflated bonus")
+	check(not B.add_cover(26, 0, 3, 0, "delivery"), "partial route")
+	check(not B.add_cover(26, 0, 7, 0, "store"), "unscanned item")
+	check(not B.add_cover(26, 0, 9, 0, "unknown"), "unknown job")
+	for job in ["store", "duty", "delivery"]:
+		var panel := Service.new()
+		panel.shift_number = 1 + B.cover_count(26)
+		var rate := B.wage(job, B.passes())
+		panel.week_total = B.cover_pay(26) + rate
+		panel.setup(job, rate, 26)
+		add_child(panel)
+		if not await _idle(panel):
+			return
+		if job == "delivery":
+			await _tap(panel, panel.HANDOVER.get_center())
+			if not await _idle(panel):
+				return
+			check(panel.wrong and panel.index == 0, "delivery to wrong address")
+			await _tap(panel, panel._map_point(panel.boxes[0].stop))
+			check(panel.blocked and panel.rider == Vector2i(0, 1), "mouse teleport")
+			await _tap(panel, panel._map_point(Vector2i.ZERO))
+			check(panel.rider == Vector2i.ZERO, "mouse walk")
+			await _press(JOY_BUTTON_DPAD_UP)
+			check(panel.blocked and panel.rider == Vector2i.ZERO, "left the map")
+			await _press(JOY_BUTTON_DPAD_RIGHT)
+			check(panel.rider == Vector2i(1, 0), "pad walk")
+			panel.queue_free()
+			await get_tree().process_frame
+			continue
+		for i in panel.boxes.size():
+			var target := int(panel.boxes[i].target)
+			if job == "store":
+				await _tap(panel, panel.SCANNER.get_center())
+				check(panel.held, "no barcode scan")
+			if i == 0:
+				await _tap(panel, panel._action(1 - target).get_center())
+				if not await _idle(panel):
+					return
+				check(panel.wrong and panel.index == 0 and panel.returns == 1, "mistake advanced")
+			await _tap(panel, panel._action(target).get_center())
+			if not await _idle(panel):
+				return
+		check(panel.phase == "done" and panel.returns == 1, "service completion")
+		check(panel.pay == (60000 if job == "duty" else 70000), "bonus paid for correction")
+		check(B.add_cover(26, 0, panel.index, panel.returns, job, panel.correct), "service receipt")
+		await _tap(panel, panel.NEXT_JOB.get_center())
+		check(panel.next_kind == ("delivery" if job == "store" else "cover"), "mouse job picker")
+		await _press(JOY_BUTTON_B)
+		check(not is_instance_valid(panel), "service closure")
+	check(B.cover_pay(26) == 130000 and GameState.money == -842700, "receipt before settlement")
+	check(B.passes() == 1 and B.settle_week(26).earned == 130000, "paid work or first promotion")
+	check(GameState.money == -712700 and B.settle_week(26).is_empty(), "single closing")
+	check(not B.add_cover(26, 0, 8, 0, "store"), "work after closing")
+	print("SERVICE_SHIFTS_OK pay=130000 corrections=2")

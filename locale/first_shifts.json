@@ -364,11 +364,11 @@
     "zh-TW": "申請代班  ·  日薪%s"
   },
   "help": {
-    "ko": "원하는 주를 눌러 대타 1회 신청 또는 취소. 근무를 마치고 더 일할 수 있어요. 정기 근무 포함 주 5회까지.",
-    "en": "Select a week to request or cancel one shift. You can take more at clock-out, up to five a week including regular shifts.",
-    "ja": "週を選ぶと一回申し込み、もう一度押すと取り消します。退勤前に追加できます。定期便を含め週５回まで。",
-    "zh-CN": "点选周次申请一次替班，再点取消。下班前可继续接班。含固定班每周最多五次。",
-    "zh-TW": "點選週次申請一次代班，再點取消。下班前可繼續接班。含固定班每週最多五次。"
+    "ko": "직종을 고르고 주차를 눌러 신청하거나 변경하세요. 같은 직종을 다시 신청하면 취소돼요. 퇴근할 때 추가 가능해요. 정기 근무 포함 주 5회까지.",
+    "en": "Choose a job, then a week. Repeat to cancel or pick another job to switch. Add shifts at clock-out. Five per week including regular work.",
+    "ja": "職種と週を選んで予約・変更。同じ職種でもう一度押すと取り消し。退勤時にも追加できます。定期勤務を含め週５回まで。",
+    "zh-CN": "选工种和周次预约或更改。再选相同工种可取消。下班时可加班，含固定班每周最多五次。",
+    "zh-TW": "選工種和週次預約或變更。再選相同工種可取消。下班時可加班，含固定班每週最多五次。"
   },
   "this": {
     "ko": "이번 주",
@@ -399,11 +399,11 @@
     "zh-TW": "申請"
   },
   "load": {
-    "ko": "다음 근무  %d개  ·  체력 −%d  ·  스트레스 +%d",
-    "en": "Next  %d boxes  ·  Health −%d  ·  Stress +%d",
-    "ja": "次の勤務  %d箱  ·  体力 −%d  ·  ストレス +%d",
-    "zh-CN": "下班次 %d 箱  ·  体力 −%d  ·  压力 +%d",
-    "zh-TW": "下班次 %d 箱  ·  體力 −%d  ·  壓力 +%d"
+    "ko": "작업 %d건  ·  체력 −%d  ·  스트레스 +%d",
+    "en": "%d tasks  ·  Health −%d  ·  Stress +%d",
+    "ja": "作業%d件  ·  体力 −%d  ·  ストレス +%d",
+    "zh-CN": "%d件  ·  体力 −%d  ·  压力 +%d",
+    "zh-TW": "%d件  ·  體力 −%d  ·  壓力 +%d"
   },
   "base": {
     "ko": "새벽 고정조  ·  출고",
@@ -432,5 +432,334 @@
     "ja": "今週の合計 %s",
     "zh-CN": "本周累计 %s",
     "zh-TW": "本週累計 %s"
+  },
+  "relief": {
+    "ko": "저녁 대체 근무",
+    "en": "Evening relief shift",
+    "ja": "夜の代勤",
+    "zh-CN": "晚间替班",
+    "zh-TW": "晚間替班"
+  },
+  "tab_cover": {
+    "ko": "창고",
+    "en": "Warehouse",
+    "ja": "倉庫",
+    "zh-CN": "仓库",
+    "zh-TW": "倉庫"
+  },
+  "tab_store": {
+    "ko": "편의점",
+    "en": "Store",
+    "ja": "コンビニ",
+    "zh-CN": "便利店",
+    "zh-TW": "便利商店"
+  },
+  "tab_delivery": {
+    "ko": "배달",
+    "en": "Delivery",
+    "ja": "配達",
+    "zh-CN": "配送",
+    "zh-TW": "外送"
+  },
+  "tab_duty": {
+    "ko": "한빛",
+    "en": "Hanbit",
+    "ja": "ハンビッ",
+    "zh-CN": "Hanbit",
+    "zh-TW": "Hanbit"
+  },
+  "store": {
+    "ko": "편의점  ·  야간 계산대",
+    "en": "Store  ·  Night register",
+    "ja": "コンビニ  ·  夜のレジ",
+    "zh-CN": "便利店  ·  夜班收银",
+    "zh-TW": "便利商店  ·  夜班收銀"
+  },
+  "delivery": {
+    "ko": "배달  ·  골목길",
+    "en": "Delivery  ·  Back streets",
+    "ja": "配達  ·  路地裏",
+    "zh-CN": "配送  ·  小巷",
+    "zh-TW": "外送  ·  巷弄"
+  },
+  "duty": {
+    "ko": "한빛유통  ·  마감 검수",
+    "en": "Hanbit  ·  Closing checks",
+    "ja": "ハンビッ流通  ·  締め作業",
+    "zh-CN": "Hanbit流通  ·  核对报表",
+    "zh-TW": "Hanbit流通  ·  核對報表"
+  },
+  "roster": {
+    "ko": "대타 신청",
+    "en": "Book a shift",
+    "ja": "代勤の申し込み",
+    "zh-CN": "申请替班",
+    "zh-TW": "申請代班"
+  },
+  "allowance": {
+    "ko": "이번 주 여유 %s",
+    "en": "To spare this week  %s",
+    "ja": "今週の余裕 %s",
+    "zh-CN": "本周余钱 %s",
+    "zh-TW": "本週餘額 %s"
+  },
+  "strain": {
+    "ko": "체력 −%d  ·  스트레스 +%d",
+    "en": "Health −%d  ·  Stress +%d",
+    "ja": "体力 −%d  ·  ストレス +%d",
+    "zh-CN": "体力 −%d  ·  压力 +%d",
+    "zh-TW": "體力 −%d  ·  壓力 +%d"
+  },
+  "no_duty": {
+    "ko": "사원증이 만료돼서 예약했던 한빛 마감 근무가 취소됐다.",
+    "en": "My staff pass expired. The extra shift at Hanbit was canceled.",
+    "ja": "社員証が切れて、予約した締め作業は取り消しになった。",
+    "zh-CN": "员工证失效了，预约的报表核对班已取消。",
+    "zh-TW": "員工證失效了，預約的報表核對班已取消。"
+  },
+  "change": {
+    "ko": "↑ ↓  다음 직종 변경",
+    "en": "↑ ↓  Change next job",
+    "ja": "↑ ↓  次の職種を変更",
+    "zh-CN": "↑ ↓  切换工种",
+    "zh-TW": "↑ ↓  切換工種"
+  },
+  "progress": {
+    "ko": "처리",
+    "en": "Done",
+    "ja": "完了",
+    "zh-CN": "已完成",
+    "zh-TW": "已完成"
+  },
+  "store_end": {
+    "ko": "판매 %d개, 폐기 %d개. 장갑을 벗었는데도 엄지에 라벨 모서리가 걸리는 것 같다.",
+    "en": "%d sold, %d discarded. Even with my gloves off, I can still feel the edge of the label on my thumb.",
+    "ja": "販売%d点、廃棄%d点。手袋を外しても、親指にラベルの角が引っかかっている気がする。",
+    "zh-CN": "售出%d件，报废%d件。脱了手套，拇指上还像挂着标签的一角。",
+    "zh-TW": "售出%d件，報廢%d件。脫了手套，拇指上還像掛著標籤的一角。"
+  },
+  "delivery_end": {
+    "ko": "마지막 집 현관 불이 꺼졌다. 빈 가방을 멘 채로 한 블록을 더 걸었다.",
+    "en": "The last porch light went out. I walked another block with the empty bag on my back.",
+    "ja": "最後の一軒の玄関灯が消えた。空のバッグを背負ったまま、もう一角歩いた。",
+    "zh-CN": "最后一家的门灯熄了。我背着空包，又走了一个街区。",
+    "zh-TW": "最後一家的門燈熄了。我背著空包，又走了一個街區。"
+  },
+  "verified": {
+    "ko": "첫 검수 정답 %d/%d  ·  수당 +%s",
+    "en": "First pass %d/%d  ·  Bonus +%s",
+    "ja": "初回正解 %d/%d  ·  手当 +%s",
+    "zh-CN": "首次核对正确 %d/%d  ·  津贴 +%s",
+    "zh-TW": "首次核對正確 %d/%d  ·  津貼 +%s"
+  },
+  "counter": {
+    "ko": "계산대",
+    "en": "Register",
+    "ja": "レジ",
+    "zh-CN": "收银台",
+    "zh-TW": "收銀台"
+  },
+  "count": {
+    "ko": "판매 %d  /  폐기 %d",
+    "en": "Sold %d  /  Discarded %d",
+    "ja": "販売 %d  /  廃棄 %d",
+    "zh-CN": "售出 %d  /  报废 %d",
+    "zh-TW": "售出 %d  /  報廢 %d"
+  },
+  "item0": {
+    "ko": "참치 삼각김밥",
+    "en": "Tuna rice triangle",
+    "ja": "ツナおにぎり",
+    "zh-CN": "金枪鱼饭团",
+    "zh-TW": "鮪魚飯糰"
+  },
+  "item1": {
+    "ko": "불고기 도시락",
+    "en": "Bulgogi lunch box",
+    "ja": "プルコギ弁当",
+    "zh-CN": "烤肉便当",
+    "zh-TW": "烤肉便當"
+  },
+  "item2": {
+    "ko": "달걀 샌드위치",
+    "en": "Egg sandwich",
+    "ja": "卵サンド",
+    "zh-CN": "鸡蛋三明治",
+    "zh-TW": "雞蛋三明治"
+  },
+  "item3": {
+    "ko": "우유크림빵",
+    "en": "Milk cream bun",
+    "ja": "ミルククリームパン",
+    "zh-CN": "牛奶面包",
+    "zh-TW": "牛奶麵包"
+  },
+  "expiry": {
+    "ko": "오늘 소비기한",
+    "en": "Use by today",
+    "ja": "本日の消費期限",
+    "zh-CN": "今天到期时间",
+    "zh-TW": "今天到期時間"
+  },
+  "sell": {
+    "ko": "판매",
+    "en": "Sell",
+    "ja": "販売",
+    "zh-CN": "售出",
+    "zh-TW": "售出"
+  },
+  "discard": {
+    "ko": "폐기",
+    "en": "Discard",
+    "ja": "廃棄",
+    "zh-CN": "报废",
+    "zh-TW": "報廢"
+  },
+  "scan": {
+    "ko": "바코드 읽기",
+    "en": "Scan barcode",
+    "ja": "バーコードを読む",
+    "zh-CN": "扫描条码",
+    "zh-TW": "掃描條碼"
+  },
+  "scan_wait": {
+    "ko": "상품을 스캔해 소비기한을 확인하세요.",
+    "en": "Scan the item to reveal its use-by time.",
+    "ja": "スキャンして消費期限を確認。",
+    "zh-CN": "扫码查看到期时间。",
+    "zh-TW": "掃碼查看到期時間。"
+  },
+  "scan_hint": {
+    "ko": "확인 버튼 또는 상품 클릭",
+    "en": "Confirm or click the item",
+    "ja": "決定ボタンか商品をクリック",
+    "zh-CN": "按确认键或点击商品",
+    "zh-TW": "按確認鍵或點選商品"
+  },
+  "inspect": {
+    "ko": "계산대 시각이 소비기한을 지났으면 폐기하세요.",
+    "en": "Discard if the register time is past the use-by time.",
+    "ja": "レジの時刻が消費期限を過ぎていたら廃棄。",
+    "zh-CN": "收银台时间已过到期时间则报废。",
+    "zh-TW": "收銀台時間已過到期時間則報廢。"
+  },
+  "recheck": {
+    "ko": "처리가 보류됐어요. 두 시각을 다시 비교하세요.",
+    "en": "Item on hold. Check the two times again.",
+    "ja": "保留中。二つの時刻をもう一度確認。",
+    "zh-CN": "处理暂停。请重新核对两个时间。",
+    "zh-TW": "處理暫停。請重新核對兩個時間。"
+  },
+  "checked": {
+    "ko": "처리 완료",
+    "en": "Processed",
+    "ja": "処理完了",
+    "zh-CN": "处理完成",
+    "zh-TW": "處理完成"
+  },
+  "commit": {
+    "ko": "확정",
+    "en": "Confirm",
+    "ja": "決定",
+    "zh-CN": "确认",
+    "zh-TW": "確認"
+  },
+  "verify": {
+    "ko": "기록과 계산이 맞는지 대조하세요.",
+    "en": "Check the figures against the record.",
+    "ja": "記録と計算を照合。",
+    "zh-CN": "核对数字和记录。",
+    "zh-TW": "核對數字和紀錄。"
+  },
+  "fix": {
+    "ko": "검산식을 확인하고 다시 처리하세요.",
+    "en": "Check the calculation and stamp again.",
+    "ja": "計算を見直し、もう一度判定。",
+    "zh-CN": "检查算式后重新处理。",
+    "zh-TW": "檢查算式後重新處理。"
+  },
+  "bonus": {
+    "ko": "첫 검수 정답마다 +%s",
+    "en": "+%s per first-pass match",
+    "ja": "初回正解１件 +%s",
+    "zh-CN": "首次核对正确每件 +%s",
+    "zh-TW": "首次核對正確每件 +%s"
+  },
+  "check_rule": {
+    "ko": "한 장까지 틀려도 이번 근무 실적으로 인정",
+    "en": "Up to one correction counts toward a promotion.",
+    "ja": "修正１件までなら昇格実績に加算",
+    "zh-CN": "最多错一张仍可计入晋升业绩",
+    "zh-TW": "最多錯一張仍可計入晉升業績"
+  },
+  "proof_now": {
+    "ko": "이번 표 검산",
+    "en": "Check this slip",
+    "ja": "今回の検算",
+    "zh-CN": "本张验算",
+    "zh-TW": "本張驗算"
+  },
+  "proof_last": {
+    "ko": "이전 표 검산",
+    "en": "Previous slip",
+    "ja": "前回の検算",
+    "zh-CN": "上张验算",
+    "zh-TW": "上張驗算"
+  },
+  "stop": {
+    "ko": "배달지",
+    "en": "Destination",
+    "ja": "お届け先",
+    "zh-CN": "送达地点",
+    "zh-TW": "送達地點"
+  },
+  "here": {
+    "ko": "현재 위치",
+    "en": "You are here",
+    "ja": "現在地",
+    "zh-CN": "当前位置",
+    "zh-TW": "目前位置"
+  },
+  "drop": {
+    "ko": "전달하기",
+    "en": "Hand over",
+    "ja": "渡す",
+    "zh-CN": "交付",
+    "zh-TW": "交付"
+  },
+  "detour": {
+    "ko": "인접한 길로 한 칸씩 이동하세요. × 표시는 공사 중입니다.",
+    "en": "Move one block at a time. Streets marked × are closed.",
+    "ja": "隣の交差点へ一つずつ。×は通行止め。",
+    "zh-CN": "每次走一格，× 表示施工封路。",
+    "zh-TW": "每次走一格，× 表示施工封路。"
+  },
+  "not_here": {
+    "ko": "주소가 달라요. 배달지 번호를 확인하세요.",
+    "en": "Wrong address. Check the destination code.",
+    "ja": "住所が違う。配達先の番号を確認。",
+    "zh-CN": "地址不符。请核对目的地编号。",
+    "zh-TW": "地址不符。請核對目的地編號。"
+  },
+  "arrived": {
+    "ko": "도착했어요. 주문을 전달하세요.",
+    "en": "You’ve arrived. Hand over the order.",
+    "ja": "到着。注文を渡そう。",
+    "zh-CN": "已到达。请交付订单。",
+    "zh-TW": "已抵達。請交付訂單。"
+  },
+  "navigate": {
+    "ko": "금색 배달지까지 이동하세요. × 표시는 공사 중입니다.",
+    "en": "Reach the gold destination. Roads marked × are closed.",
+    "ja": "金色の配達先へ。×は通行止め。",
+    "zh-CN": "前往金色目的地。× 表示施工封路。",
+    "zh-TW": "前往金色目的地。× 表示施工封路。"
+  },
+  "directions": {
+    "ko": "방향키 또는 인접한 교차로 클릭",
+    "en": "Use directions or click an adjacent crossing",
+    "ja": "方向キーか隣の交差点をクリック",
+    "zh-CN": "用方向键或点击相邻路口",
+    "zh-TW": "用方向鍵或點選相鄰路口"
   }
 }

@@ -22,8 +22,18 @@
 
 ## 2026-12-13 네 직종 · C1 C6
 
-[~] 착수 — 사용자 요청으로 시범판 이후 직종 확대와 검증을 계속한다. 만지는 파일: scenes/MainGame.gd, scenes/ui/Passbook.gd, scenes/ui/WorkShift.gd, scenes/ui/ServiceShift.gd 및 .uid, systems/LivingBudget.gd, systems/FullStoryFlow.gd, locale/first_shifts.json, tools/ChapterStoryCheck.gd, tools/YearOneDemoCheck.gd, tools/FullGameRuntimeTrace.gd, CLAUDE.md, docs/CODEX_QUEUE.md, docs/WORK_LOG.md, docs/BALANCE.md, docs/DECISIONS.md, docs/INPUT_MATRIX.md, 이 사양.
+[x] 구현·자동 검증 — 사용자 요청으로 시범판 이후 직종까지 확장했다. 만지는 파일: scenes/MainGame.gd, scenes/ui/Passbook.gd, scenes/ui/WorkShift.gd, scenes/ui/ServiceShift.gd 및 .uid, systems/LivingBudget.gd, systems/FullStoryFlow.gd, locale/first_shifts.json, tools/ChapterStoryCheck.gd, tools/YearOneDemoCheck.gd, tools/FullGameRuntimeTrace.gd, CLAUDE.md, docs/CODEX_QUEUE.md, docs/WORK_LOG.md, docs/BALANCE.md, docs/DECISIONS.md, docs/INPUT_MATRIX.md, 이 사양.
 
 창고 외 편의점·배달·한빛 마감의 조작, 직접 완료 후 주간 합산, 예약 변경, 재직 확인, 마감 직종 전환, 5회 제한, 기존 저장 및 5언어 화면을 함께 확인한다. 본편과 첫해 데모에서 같은 코드를 사용한다.
 
 추가 범위 — 검증 중 발견한 남은 생활 계획 코드는 scenes/ui/LivingPlan.gd에서 통장 내 근무표로 전환한다. 색상은 기존 브랜드·재질을 재사용한다. 언어 검사에서 확인한 기존 월말 키와 연말 현지화 경계는 scenes/MainGame.gd, systems/YearOneFilm.gd, autoloads/GameState.gd에 한정한다. tools/surface_coherence_baseline.json은 감소한 지표만 반영한다.
+
+### Mac 2026.12.13.2 · 구현과 확인
+
+- 일회성 빌드. 첫해 48주 데모와 240주 본편은 같은 구현을 쓴다. Mac 전용 분리 저장 루트는 GangnamDream_Shifts_1213_full이며 그 아래 GangnamDream_YearOneDemo_RC가 이번 데모의 저장 위치다. 저장 경로는 분리한 빌드 준비본에서만 지정했다. 기존 앱과 실제 저장은 건드리지 않았다. 서명과 두 PCK의 SHA-256을 검사했다. 데모는 언어별 248개 사건이다.
+- 창고 일반 근무도 직접 수행한다. 편의점은 스캔 후 판매·폐기, 배달은 매번 다른 목적지와 공사 구간을 보고 이동·전달한다. 한빛은 오답을 재검수하며 같은 주 안에서도 통과 실적에 따라 다음 표가 바뀐다. 재직 기간이 달라지면 마감 근무를 받지 않는다. 마감 전에 리듬을 끊는 강제 AP 창은 없다. 기존 생활 계획 코드는 통장 내 근무표로 교체했다. 추가 일당은 이력과 월말 결산, 실적은 다음 작업표, 신청은 해당 주 근무와 취소에 연결된다.
+- ChapterStoryCheck에서 이전 예약·선납, 직장 변경, 불완전 작업, 중복 입금, 잘못 누른 뒤 수정, 마우스 대차와 스캔·검수·이동, 패드 입력을 확인했다. 편의점과 한빛 한 번씩 첫 판정 하나를 틀린 합계는 130,000원이다. 입금 전 연체 842,700원과 식비 105,000원의 부족액은 947,700원이다.
+- YearOneDemoCheck에 YEAR_ONE_CHECK_CONFIRM=pad, FIRST_HALF_CHOICES=1, YEAR_ONE_BOOK_WAREHOUSE=1, YEAR_ONE_MIXED_SHIFTS=1을 주고 Mac PCK를 격리 실행했다. 5언어마다 첫 4주 20회, 매주 여섯 번째 시도 차단, 26주 한빛 5회 384,000원, 48주 결산·재개·제목 복귀를 확인했다. 첫 식비 부족 장면과 아버지 연락이 22주에 겹쳐도 둘을 순서대로 검사한다. 각 데모 저장을 새 본편 프로세스에서 가져와 49주에 네 근무·생활 장부와 시작 금액을 대조했다. 새달 배당·현금 사건은 별도다.
+- 본편 romance_jiyeon_s02 한 경로가 240주·231개 이야기 출현·jiyeon_man 엔딩까지 도달했다. 5언어 × 960×600·1280×800·1920×1080 × 통장·편의점·배달·한빛·마감 75개 화면을 렌더링했다. 통장 자식 영역 이탈 0건, 표본 육안 확인. 960×540 요청은 실제 960×600으로 조정됐다. 직종별 근무·대화·월말을 모두 사람이 검수했다는 뜻은 아니다.
+- 브랜드 종이와 금색, 공통 재질로 정리했다. 기준을 완화하지 않고 스타일박스 253→250, 공통 소유자 밖 테마 지정 2105→2099, 팔레트 외 색상 680→672로 감소한 값만 기록했다. 미도달 스크립트와 언어 표면, 연말 5언어 템플릿, 기존 경제 밴드 검사를 통과했다.
+- 승격은 DECISIONS의 한 주의 일당과 근무표, BALANCE의 직종별 추가 근무, INPUT_MATRIX의 Paid shifts다. 다음 실제 플레이에서는 첫 월세 전 근무 피로와 취업 직후 반복 의향, 실물 패드 진동과 조작감을 확인한다. 플레이 시간 두 배와 출시 판정은 별도다.
