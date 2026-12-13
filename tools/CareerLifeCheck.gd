@@ -43,7 +43,7 @@ func _ready() -> void:
 	for failure in failures:
 		push_error(failure)
 	if failures.is_empty():
-		print("CAREER_LIFE_OK languages=5 wedding store startup save shortage holdem annual=15x4 second_shop=8 tiers=3 cases=45x2 night=recurring")
+		print("CAREER_LIFE_OK languages=5 wedding store startup save shortage holdem annual=15x4 second_shop=8 tiers=3 cases=45x2 night=recurring duty_save=disk")
 	get_tree().quit(0 if failures.is_empty() else 1)
 
 
@@ -282,6 +282,20 @@ func _career_years() -> void:
 	var save: Dictionary = GameState.serialize().duplicate(true)
 	GameState.load_from_dict(save)
 	check(YEARS.pressure(182) == Vector2i(2, 5), "restored coverage")
+	check(SaveManager.save_game(10, {}, {"qa_fixture": true}), "save assignment")
+	GameState.start_new_game()
+	check(SaveManager.load_game(10), "load assignment")
+	check(YEARS.pressure(182) == Vector2i(2, 5), "disk lost the shared duty")
+	GameState.turn = 186
+	var payment := LIFE.scene(186)
+	check(payment.get("id") == "job_06_2_close" and payment.text.contains(LIFE.BUDGET.won(900000)), "loaded quote")
+	var previous_cash: float = GameState.money
+	LIFE.commit(186, "job_06_2_close", 1)
+	check(GameState.money == previous_cash + 450000, "restored leave pay")
+	check(SaveManager.save_game(10, {}, {"qa_fixture": true}), "save paid")
+	GameState.start_new_game()
+	check(SaveManager.load_game(10) and LIFE.scene(186).is_empty() and GameState.money == previous_cash + 450000, "repeat payment on disk")
+	GameState.load_from_dict(save)
 	GameState.turn = 182
 	LIFE.appoint("job_06", "", 3500000)
 	check(YEARS.pressure(182) == Vector2i.ZERO, "same id rehire kept night duty")
@@ -302,6 +316,11 @@ func _career_years() -> void:
 	GameState.turn = 226
 	LIFE.commit(226, "job_13_3_close", 1)
 	check(LIFE.year_memory("arc_year5_scene", "").contains(YEARS.words("job_13_1_take0")), "late year memory")
+	var original: String = LocaleManager.language
+	LocaleManager.set_language("en" if original != "en" else "ko")
+	check(LIFE.label(intro.id, 0) == YEARS.words("job_13_1_a"), "month after switching language")
+	check(LIFE.year_memory("arc_year5_scene", "").contains(YEARS.words("job_13_1_take0")), "year after switching language")
+	LocaleManager.set_language(original)
 
 
 func _ending() -> void:
