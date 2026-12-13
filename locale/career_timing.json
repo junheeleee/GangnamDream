@@ -1398,5 +1398,89 @@
     "ja": "時差表に一行増えた。「両方が起きている時間」",
     "zh-CN": "时差表末尾多了一行，“双方都醒着的时间”。",
     "zh-TW": "時差表末尾多了一行，「雙方都醒著的時間」。"
+  },
+  "job_03_relay": {
+    "ko": "점심 칠 분은 빈 차로 잰 시간. 짐을 싣고 달린 날엔 기사님 식권이 그대로 돌아왔다.",
+    "en": "Seven minutes for lunch, timed with an empty truck. On loaded runs the meal voucher came back unused.",
+    "ja": "空荷で測った昼休みは7分。荷を積んだ日は食券が使われずに戻ってきた。",
+    "zh-CN": "空车测出的午饭时间是七分钟。满载那天，司机的餐券原封不动地退了回来。",
+    "zh-TW": "空車測出的午飯時間是七分鐘。滿載那天，司機的餐券原封不動地退了回來。"
+  },
+  "job_03_relay_a": {
+    "ko": "만차에 동승해 하차까지 잰다",
+    "en": "Time a full load through unloading",
+    "ja": "満載で同乗し荷下ろしまで計る",
+    "zh-CN": "跟满载车计时到卸货结束",
+    "zh-TW": "跟滿載車計時到卸貨結束"
+  },
+  "job_03_relay_b": {
+    "ko": "적재량별로 배차를 다시 짠다",
+    "en": "Reschedule by load size",
+    "ja": "積載量ごとに配車を組み直す",
+    "zh-CN": "按载重重排班次",
+    "zh-TW": "按載重重排班次"
+  },
+  "job_05_relay": {
+    "ko": "질문이 있냐고 하니 손이 하나도 안 올라왔다. 쉬는 시간에 같은 문제를 묻는 쪽지가 여섯 장 나왔다.",
+    "en": "No hands went up. At break there were six notes about the same problem.",
+    "ja": "誰も手を挙げない。休み時間に同じ問題の質問が六枚届いた。",
+    "zh-CN": "没人举手。课间却收到了六张问同一道题的纸条。",
+    "zh-TW": "沒人舉手。下課卻收到了六張問同一道題的紙條。"
+  },
+  "job_05_relay_a": {
+    "ko": "뒷자리에서 먼저 질문해 본다",
+    "en": "Ask first from the back row",
+    "ja": "後ろの席から先に質問する",
+    "zh-CN": "坐到后排先提问",
+    "zh-TW": "坐到後排先提問"
+  },
+  "job_05_relay_b": {
+    "ko": "익명 질문을 모아 답안지를 만든다",
+    "en": "Write answers to anonymous notes",
+    "ja": "匿名の質問を集めて解説を作る",
+    "zh-CN": "收集匿名问题编写解答",
+    "zh-TW": "收集匿名問題編寫解答"
+  },
+  "job_09_relay": {
+    "ko": "번호표 뒤에 집 한 채가 그려져 있다. 글을 읽지 못하는 분이 그 집을 찾아 민원실을 세 바퀴 돌았다.",
+    "en": "A house on the back of a ticket. A visitor who can’t read has circled the hall three times looking for it.",
+    "ja": "番号札の裏に家の絵。字が読めない人がその家を探して窓口を三周した。",
+    "zh-CN": "号码纸背面画了一间房。看不懂字的办事人为了找它，在大厅转了三圈。",
+    "zh-TW": "號碼紙背面畫了一間房。看不懂字的民眾為了找它，在大廳繞了三圈。"
+  },
+  "job_09_relay_a": {
+    "ko": "입구에서 직접 길을 안내한다",
+    "en": "Guide visitors from the door",
+    "ja": "入口に立ち案内する",
+    "zh-CN": "在入口亲自引路",
+    "zh-TW": "在入口親自帶路"
+  },
+  "job_09_relay_b": {
+    "ko": "정류장부터 그림 표지를 시험한다",
+    "en": "Trial picture signs from the bus stop",
+    "ja": "バス停から絵の標識を試す",
+    "zh-CN": "从公交站开始试用图示路标",
+    "zh-TW": "從公車站開始試用圖示路標"
+  },
+  "job_12_relay": {
+    "ko": "같은 사번으로 주간조와 야간조가 출근했다. 중복 한 건을 지우면 누군가의 하루치 일당이 사라진다.",
+    "en": "Day and night staff clocked in under one ID. Delete a duplicate and someone loses a day’s pay.",
+    "ja": "日勤と夜勤が同じ社員番号で出勤。重複を消すと一人分の日当が消える。",
+    "zh-CN": "白班和夜班刷了同一个工号。删掉重复记录，有人就少一天工资。",
+    "zh-TW": "日班和夜班刷了同一個員工編號。刪掉重複紀錄，有人就少一天工資。"
+  },
+  "job_12_relay_a": {
+    "ko": "교대 때마다 두 명단을 대조한다",
+    "en": "Match both rosters at shift change",
+    "ja": "交代のたびに名簿を突き合わせる",
+    "zh-CN": "每次交班都核对两份名单",
+    "zh-TW": "每次交班都核對兩份名單"
+  },
+  "job_12_relay_b": {
+    "ko": "중복 삭제를 멈추고 경고를 시험한다",
+    "en": "Test alerts in place of deletion",
+    "ja": "自動削除を止めて警告を試す",
+    "zh-CN": "暂停自动删除，测试提醒",
+    "zh-TW": "暫停自動刪除，測試提醒"
   }
 }
