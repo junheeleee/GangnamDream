@@ -160,4 +160,4 @@
 
 [x] [마지막 인계](../queue_archive/ORDER-844-LAST-SHIFT.md).
 
-[~] 착수 — 만지는 파일: [수치](../queue_archive/ORDER-844-STATUS.md)
+[x] [수치·정리](../queue_archive/ORDER-844-STATUS.md) 다음은 실기 확인.
