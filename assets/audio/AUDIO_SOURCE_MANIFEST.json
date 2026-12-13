@@ -1265,7 +1265,7 @@
       ],
       "transform": "유리벽 위의 도시, 16 bars, 4/4, 74 BPM, one-shot; acoustic ensemble, short early reflections; Logic Pro 12.3.1 ChromaVerb stereo, Room 1.10 s, 18 ms predelay room return at -17 dB relative RMS, 140 Hz high pass",
       "final_mix": "gd-20261213",
-      "output_sha256": "35877c4e91a9a25ca1cf1ffd9504261f06668ed5a7210334e682fdb60ae87e6f"
+      "output_sha256": "facd3747840c004269b9344bfb66de39eb0240e0771ebf1032e6cb0a877aa7e4"
     },
     "bgm_apartment.ogg": {
       "provenance": "real_instrument_sample",
@@ -1559,7 +1559,7 @@
       ],
       "transform": "새벽의 노크, 16 bars, 4/4, 58 BPM, loop; acoustic ensemble, short early reflections; Logic Pro 12.3.1 ChromaVerb stereo, Room 1.10 s, 18 ms predelay room return at -17 dB relative RMS, 140 Hz high pass",
       "final_mix": "gd-20261213",
-      "output_sha256": "1e336b0efc6c0d54cc780f6ae1b6cf335e14e751c44e6fb84b4b52c68d5a954d"
+      "output_sha256": "6ac99f1ce658d6aa1643c11bd030dd48cf8abfe8555d3f1ed1a88becf63261d4"
     },
     "bgm_daeun.ogg": {
       "provenance": "real_instrument_sample",
@@ -1663,7 +1663,7 @@
       ],
       "transform": "한 개는 내일, 24 bars, 3/4, 68 BPM, one-shot; acoustic ensemble, short early reflections; Logic Pro 12.3.1 ChromaVerb stereo, Room 1.10 s, 18 ms predelay room return at -17 dB relative RMS, 140 Hz high pass",
       "final_mix": "gd-20261213",
-      "output_sha256": "282f0bec085e59d06adb07795a998b624315e8c4384ae3f169d8a98818836eb8"
+      "output_sha256": "ed2fdc98410c4a0ace4306da6eb8f4240b75f846d9a1cb704376886d464616d0"
     },
     "bgm_delivery.ogg": {
       "provenance": "real_instrument_sample",
@@ -1797,7 +1797,7 @@
       ],
       "transform": "다음 골목, 32 bars, 4/4, 108 BPM, loop; acoustic ensemble, short early reflections; Logic Pro 12.3.1 ChromaVerb stereo, Room 1.10 s, 18 ms predelay room return at -20 dB relative RMS, 140 Hz high pass",
       "final_mix": "gd-20261213",
-      "output_sha256": "73065dbc34e987666e4520d049003439e7decf0d05a8fdebdbc4efde2fcdadf9"
+      "output_sha256": "671127d1d54486ec8d0048eb18ad6da0017ab782ca4e5ced481533d0ae15e934"
     },
     "bgm_ending.ogg": {
       "provenance": "real_instrument_sample",
@@ -1907,7 +1907,7 @@
       ],
       "transform": "빈칸, 16 bars, 4/4, 60 BPM, loop; acoustic ensemble, short early reflections; Logic Pro 12.3.1 ChromaVerb stereo, Room 1.10 s, 18 ms predelay room return at -14 dB relative RMS, 140 Hz high pass",
       "final_mix": "gd-20261213",
-      "output_sha256": "db6fcff28a4b8653947701d4b158a4795ef4d861f7c8e160a071a7b2e40cd061"
+      "output_sha256": "54f202594edc9b2ee740c8ebbbe1d497b96a50785c25411180ca79edbb285a6a"
     },
     "bgm_epilogue.ogg": {
       "provenance": "real_instrument_sample",
@@ -1999,7 +1999,7 @@
       ],
       "transform": "다음 칸에 쓰는 이름, 32 bars, 3/4, 52 BPM, one-shot; acoustic ensemble, short early reflections; Logic Pro 12.3.1 ChromaVerb stereo, Room 1.10 s, 18 ms predelay room return at -14 dB relative RMS, 140 Hz high pass",
       "final_mix": "gd-20261213",
-      "output_sha256": "c2d9ef71239a587b7462503c49073a32760969e29768d160d36b5447fb6d3ffc"
+      "output_sha256": "756ae0d98c7a1653b882cb36767f68c50c9c8a76740db7c605b275806b38de0d"
     },
     "bgm_family.ogg": {
       "provenance": "real_instrument_sample",
@@ -2079,7 +2079,7 @@
       ],
       "transform": "수화기 건너편, 16 bars, 4/4, 58 BPM, one-shot; acoustic ensemble, short early reflections; Logic Pro 12.3.1 ChromaVerb stereo, Room 1.10 s, 18 ms predelay room return at -17 dB relative RMS, 140 Hz high pass",
       "final_mix": "gd-20261213",
-      "output_sha256": "7e9365e10b6800cb51f0e41e84ef300c30e05c60304f4efec62300c3abf7ad56"
+      "output_sha256": "b76efeebd4d8be5b2f9f168939ba099530155148233ca9e4c9106ad44254f739"
     },
     "bgm_first_kiss.ogg": {
       "provenance": "sample_derived_mix",
@@ -2281,7 +2281,7 @@
       ],
       "transform": "남겨진 말, 16 bars, 4/4, 52 BPM, loop; acoustic ensemble, short early reflections; Logic Pro 12.3.1 ChromaVerb stereo, Room 1.10 s, 18 ms predelay room return at -14 dB relative RMS, 140 Hz high pass",
       "final_mix": "gd-20261213",
-      "output_sha256": "7685ad17498423d4b8dafb3d1975bdf6ef032933487ab58b2625ba39834b302c"
+      "output_sha256": "7bc836b2830fe5754c15f5623203584215b40cdfb74c6292a0fa19dd37bce76e"
     },
     "bgm_holdem.ogg": {
       "provenance": "real_instrument_sample",
@@ -2385,7 +2385,7 @@
       ],
       "transform": "빈 의자, 32 bars, 4/4, 74 BPM, loop; acoustic ensemble, short early reflections; Logic Pro 12.3.1 ChromaVerb stereo, Room 1.10 s, 18 ms predelay room return at -20 dB relative RMS, 140 Hz high pass",
       "final_mix": "gd-20261213",
-      "output_sha256": "1d4c509eb5745d61df585abb1ca0dbeb0dfadf469bc46c3ca4272d9d80d9027d"
+      "output_sha256": "38611dd2ff4503c2230031af3d5a341d7bb3c19857bf989ed49027a69ba61517"
     },
     "bgm_hyunsu.ogg": {
       "provenance": "real_instrument_sample",
@@ -2459,7 +2459,7 @@
       ],
       "transform": "나란히 걷는 속도, 16 bars, 4/4, 64 BPM, one-shot; acoustic ensemble, short early reflections; Logic Pro 12.3.1 ChromaVerb stereo, Room 1.10 s, 18 ms predelay room return at -17 dB relative RMS, 140 Hz high pass",
       "final_mix": "gd-20261213",
-      "output_sha256": "96901ae788ac297143c37668ad41078550d053b2065a648effca393892152890"
+      "output_sha256": "92b03e9ec7037ab9bab99a358861424d5c252ee813346968c9b138149e9b54f6"
     },
     "bgm_intimate.ogg": {
       "provenance": "real_instrument_sample",
@@ -2533,7 +2533,7 @@
       ],
       "transform": "귀가를 미루는 밤, 16 bars, 4/4, 56 BPM, loop; acoustic ensemble, short early reflections; Logic Pro 12.3.1 ChromaVerb stereo, Room 1.10 s, 18 ms predelay room return at -17 dB relative RMS, 140 Hz high pass",
       "final_mix": "gd-20261213",
-      "output_sha256": "bf98b6f47b321d6bc4d0cd1dc3cd131d107d80f77430c5d077c1b5cfbeb6175e"
+      "output_sha256": "a3cfc5fd549e32315e4ffafda30e29b7ea4805e6d869aecf775ab868b23802b1"
     },
     "bgm_jiyeon.ogg": {
       "provenance": "real_instrument_sample",
@@ -2637,7 +2637,7 @@
       ],
       "transform": "선을 긋는 사람, 24 bars, 4/4, 66 BPM, one-shot; acoustic ensemble, short early reflections; Logic Pro 12.3.1 ChromaVerb stereo, Room 1.10 s, 18 ms predelay room return at -17 dB relative RMS, 140 Hz high pass",
       "final_mix": "gd-20261213",
-      "output_sha256": "ab9e24937cd88102695ebf51e00405424b38477003423e495e6f103769da1ad1"
+      "output_sha256": "02f51290172e1a2d743163e7f962882bbacea1bd70e3fa9e16b408a22d5120bf"
     },
     "bgm_main.ogg": {
       "provenance": "real_instrument_sample",
@@ -3033,7 +3033,7 @@
       ],
       "transform": "게이트 너머, 16 bars, 4/4, 92 BPM, loop; acoustic ensemble, short early reflections; Logic Pro 12.3.1 ChromaVerb stereo, Room 1.10 s, 18 ms predelay room return at -20 dB relative RMS, 140 Hz high pass",
       "final_mix": "gd-20261213",
-      "output_sha256": "7b7ff4152fb347d6a93fdcbf3cc057beb138f159cb6bbff0dcd67442e6096f4e"
+      "output_sha256": "91c3f52fbd0444de82bb50d8c150a73e2d0b6b5869da55ad6dd753c17b346c72"
     },
     "bgm_reckoning.ogg": {
       "provenance": "real_instrument_sample",
@@ -3101,7 +3101,7 @@
       ],
       "transform": "지워지지 않는 숫자, 24 bars, 4/4, 60 BPM, loop; acoustic ensemble, short early reflections; Logic Pro 12.3.1 ChromaVerb stereo, Room 1.10 s, 18 ms predelay room return at -17 dB relative RMS, 140 Hz high pass",
       "final_mix": "gd-20261213",
-      "output_sha256": "2eca81f39b03a4e9643e9e7c98c985e1016821cd769199aac4f0261d3d18fff1"
+      "output_sha256": "ed719dc252736a67a48d53d2491795398593db1b15b5b8d3a3fb1390643f3d8a"
     },
     "bgm_scalp.ogg": {
       "provenance": "real_instrument_sample",
@@ -3223,7 +3223,7 @@
       ],
       "transform": "호가 사이, 24 bars, 4/4, 112 BPM, loop; acoustic ensemble, short early reflections; Logic Pro 12.3.1 ChromaVerb stereo, Room 1.10 s, 18 ms predelay room return at -20 dB relative RMS, 140 Hz high pass",
       "final_mix": "gd-20261213",
-      "output_sha256": "977c00657bfb193c0193826b76edfbe13d50da8de3dbbe80708d081384df97fc"
+      "output_sha256": "668caa553fb14a86f344fa75167b55a6ed1bc03024a7b0e6aa25a1416ae11201"
     },
     "bgm_store.ogg": {
       "provenance": "real_instrument_sample",
@@ -3309,7 +3309,7 @@
       ],
       "transform": "새벽 두 시, 교대 전, 32 bars, 4/4, 72 BPM, loop; acoustic ensemble, short early reflections; Logic Pro 12.3.1 ChromaVerb stereo, Room 1.10 s, 18 ms predelay room return at -20 dB relative RMS, 140 Hz high pass",
       "final_mix": "gd-20261213",
-      "output_sha256": "cd359b348f974c11e08b27a581df9974dd88707755b119d2ea275f3ae0671959"
+      "output_sha256": "8be6975ee80f43c24e63a158891daa353bcd34296468ad919a7dc5e80383a4b8"
     },
     "bgm_survival.ogg": {
       "provenance": "real_instrument_sample",
@@ -3359,7 +3359,7 @@
       ],
       "transform": "내일의 차비, 16 bars, 4/4, 70 BPM, one-shot; acoustic ensemble, short early reflections; Logic Pro 12.3.1 ChromaVerb stereo, Room 1.10 s, 18 ms predelay room return at -17 dB relative RMS, 140 Hz high pass",
       "final_mix": "gd-20261213",
-      "output_sha256": "70bfb542a6cf678415dfddad036e7cc9d3042604f436751dea371c3eeb9489ff"
+      "output_sha256": "ea3df13fa13f8643b1a5c7e09e08cc02ea1ceb554782726962fe7b21309f51e7"
     },
     "bgm_trading.ogg": {
       "provenance": "real_instrument_sample",
@@ -3505,7 +3505,7 @@
       ],
       "transform": "장 마감 전, 32 bars, 4/4, 82 BPM, loop; acoustic ensemble, short early reflections; Logic Pro 12.3.1 ChromaVerb stereo, Room 1.10 s, 18 ms predelay room return at -20 dB relative RMS, 140 Hz high pass",
       "final_mix": "gd-20261213",
-      "output_sha256": "248cf1b2a2b00e5bffd6be905f9148790b1f94d64833a10a12f6cd71a0a3b90d"
+      "output_sha256": "4b363f4008e47cf7a6c692407f10e83d2ee2bbec8df574dd5c9e623ce3e1395a"
     },
     "bgm_victory.ogg": {
       "provenance": "real_instrument_sample",
@@ -3591,7 +3591,7 @@
       ],
       "transform": "내 몫의 아침, 16 bars, 4/4, 68 BPM, one-shot; acoustic ensemble, short early reflections; Logic Pro 12.3.1 ChromaVerb stereo, Room 1.10 s, 18 ms predelay room return at -17 dB relative RMS, 140 Hz high pass",
       "final_mix": "gd-20261213",
-      "output_sha256": "0f9da603d7c6970a645be78656f54d8875c07bc32dbf18eee69f238b081e93b4"
+      "output_sha256": "22cb8eef31e4b61ff2b2386d84ea5b0cb12a45c4069495471444cf5770498bd8"
     },
     "bgm_warehouse.ogg": {
       "provenance": "real_instrument_sample",
@@ -3707,7 +3707,7 @@
       ],
       "transform": "두 번째 근무, 40 bars, 4/4, 94 BPM, loop; acoustic ensemble, short early reflections; Logic Pro 12.3.1 ChromaVerb stereo, Room 1.10 s, 18 ms predelay room return at -20 dB relative RMS, 140 Hz high pass",
       "final_mix": "gd-20261213",
-      "output_sha256": "21e37b0bc602ac51652c7e6619758930582794d2d455f24b820dad6d317cda5a"
+      "output_sha256": "2ec5a2357a7a86fb7c956484d80f153bb6568d819e5cb34c41815b364fbce772"
     },
     "bgm_wedding_processional.ogg": {
       "provenance": "real_instrument_sample",
@@ -3902,7 +3902,7 @@
       ],
       "transform": "옥상의 불빛, 16 bars, 4/4, 62 BPM, loop; acoustic ensemble, short early reflections; Logic Pro 12.3.1 ChromaVerb stereo, Room 1.10 s, 18 ms predelay room return at -14 dB relative RMS, 140 Hz high pass",
       "final_mix": "gd-20261213",
-      "output_sha256": "8164fc34c912c224bdb3e718cb25372bfeceb1f3e9aae6b235439d8e1555c71e"
+      "output_sha256": "9707fcd65b62fba284be196d4dee80b9d6b690eca2b4ba7b515d99a8c298d705"
     },
     "sfx_bicycle_impact.wav": {
       "provenance": "sample_derived_mix",
