@@ -140,11 +140,7 @@ static func year_memory(event_id: String, text: String) -> String:
 		var row: Dictionary = book()[id]
 		if int(row.week) != PROJECT_WEEKS[i] or int(row.week) > GameState.turn: continue
 		if YEARS.TEXT.data.has(id):
-			for side in ["0", "1"]:
-				var task: Dictionary = book().get(id + "_take" + side, {})
-				if not task.is_empty() and int(task.week) <= GameState.turn:
-					return text + "\n" + YEARS.words(id + "_end" + str(int(task.pick)))
-			return text + "\n" + YEARS.label(id, int(row.pick))
+			return text + "\n" + YEARS.memory(id)
 		var key := str(id) + "_echo" + str(int(row.pick))
 		if WORDS.data.has(key): return text + "\n" + line(key)
 	return text
@@ -221,6 +217,7 @@ static func scene(week: int) -> Dictionary:
 	if key == "shop_books" and _breakfast(): prompt += "\n" + line("breakfast")
 	if key == "office_offer" and answer("office_case2") == 1: prompt += "\n" + line("route_credit")
 	if key == "buy_shop": prompt += "\n" + line("payback")
+	if key == "support" and _on_product_payroll(): prompt += "\n" + YEARS.words("oncall")
 	if key == "invoice":
 		prompt += "\n" + line("wage" if GameState.current_job.get("work_title") == "options" else "dividend")
 	if key == "renew":
@@ -267,7 +264,8 @@ static func _on_product_payroll() -> bool:
 
 
 static func commit(week: int, id: String, pick: int) -> String:
-	if pick not in [0, 1] or id.is_empty() or scene(week).get("id") != id:
+	var day := scene(week)
+	if pick not in [0, 1] or id.is_empty() or day.get("id") != id:
 		return ""
 	var records := book()
 	records[id] = {"started": GameState.flags.get("job_started_turn", 0), "week": week, "pick": pick, "job": GameState.current_job.get("id", "")}
@@ -323,7 +321,8 @@ static func commit(week: int, id: String, pick: int) -> String:
 			if a: GameState.modify_stat("mental", 3)
 			else: GameState.modify_stat("investment_skill", 1)
 		_ when YEARS.TEXT.data.has(id) or id.ends_with("_close"):
-			personal = YEARS.resolve(week, id, pick, records[id])
+			records[id]["chapter"] = day.chapter
+			personal = YEARS.resolve(week, pick, records[id])
 			gain = records[id].get("gain", 0)
 			GameState.work_performance = clampi(GameState.work_performance + (4 if a else 1), 0, 100)
 		_:
@@ -354,7 +353,7 @@ static func commit(week: int, id: String, pick: int) -> String:
 
 
 static func label(key: String, pick: int) -> String:
-	if YEARS.TEXT.data.has(key) or key.ends_with("_close"): return YEARS.label(key, pick)
+	if YEARS.TEXT.data.has(key) or key.ends_with("_close"): return YEARS.label(book().get(key, {}).get("chapter", key), pick)
 	return line(key + ("_a" if pick == 0 else "_b"))
 
 

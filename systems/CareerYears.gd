@@ -3,8 +3,8 @@ extends RefCounted
 ## and only the person who stayed for the assignment can take pay or time off.
 const TEXT := preload("res://locale/career_years.json")
 const OPEN := [118, 164, 211]
-const TAKE := [128, 176, 218]
-const CLOSE := [138, 186, 228]
+const TAKE := [128, 176, 216]
+const CLOSE := [138, 186, 226]
 const RELIEF := [184, 208, 232]
 const STORY := "career_decisions"
 const SWITCH := 250000
@@ -29,6 +29,28 @@ static func prefix(year: int) -> String:
 	var id: String = GameState.current_job.get("id", "")
 	if not TEXT.data.has(id + "_1"): return ""
 	return id + "_" + str(year + 1)
+
+
+# Keep the slot in the save key. A person hired late starts with the first
+# case in that occupation. The month and year readers retain its actual text.
+static func chapter(year: int) -> String:
+	var id: String = GameState.current_job.get("id", "")
+	var seen := 0
+	for i in year:
+		if not row(prefix(i)).is_empty(): seen += 1
+	return id + "_" + str(seen + 1)
+
+
+static func memory(key: String) -> String:
+	var opening: Dictionary = records()[key]
+	var stem: String = opening.get("chapter", key)
+	var follow := "_take" + str(int(opening.pick))
+	var task: Dictionary = records().get(key + follow, {})
+	if task.is_empty() or task.week > GameState.turn: return label(stem, int(opening.pick))
+	if int(task.pick) == 1: return words("passed") % words(stem + "_pass")
+	var paid: Dictionary = records().get(key + "_close", {})
+	if paid.is_empty() or paid.week > GameState.turn: return words(stem + follow)
+	return words("remember" + str(int(paid.pick))) % words(stem + follow)
 
 
 static func active_support(week: int) -> bool:
@@ -90,19 +112,20 @@ static func label(key: String, pick: int) -> String:
 
 
 static func closing(year: int, reply: Dictionary) -> String:
-	return words(prefix(year) + "_end" + str(int(reply.pick)))
+	return words(chapter(year) + "_end" + str(int(reply.pick)))
 
 
 static func scene(week: int, key: String, terms: String, bg: String) -> Dictionary:
 	var body := ""
+	var prose := key
 	if week in OPEN:
-		var prior := assignment(OPEN.find(week) - 1)
-		if not prior.is_empty(): body = closing(OPEN.find(week) - 1, prior) + "\n\n"
-		body += words(key) + "\n" + terms
+		prose = chapter(OPEN.find(week))
+		body = words(prose) + "\n" + terms
 	elif week in TAKE:
 		var year := TAKE.find(week)
 		var detail := conditions(year)
-		body = words(prefix(year) + "_reply" + str(int(row(prefix(year)).pick)))
+		prose = chapter(year) + "_take" + str(int(row(prefix(year)).pick))
+		body = words(chapter(year) + "_reply" + str(int(row(prefix(year)).pick)))
 		if detail.shared: body += "\n" + words("shared")
 		body += "\n" + words("quote") % [LocaleManager.format_whole_won(detail.pay), detail.hp, detail.strain]
 	elif week in CLOSE:
@@ -112,14 +135,13 @@ static func scene(week: int, key: String, terms: String, bg: String) -> Dictiona
 	else:
 		body = words(key) + "\n" + words("switch")
 		bg = "office_night"
-	if week in OPEN or week in TAKE or week in CLOSE:
-		body += "\n" + words("body") % [GameState.health, GameState.mental]
-	return {"id": key, "bg": bg, "text": body, "choices": [label(key, 0), label(key, 1)]}
+	body += "\n" + words("body") % [GameState.health, GameState.mental]
+	return {"id": key, "bg": bg, "text": body, "choices": [label(prose, 0), label(prose, 1)], "chapter": prose}
 
 
-static func resolve(week: int, key: String, pick: int, entry: Dictionary) -> String:
+static func resolve(week: int, pick: int, entry: Dictionary) -> String:
 	var a := pick == 0
-	var result := label(key, pick)
+	var result := label(entry.chapter, pick)
 	if week in OPEN:
 		if a: entry["gain"] = 180000
 		GameState.modify_stat("mental", -3 if a else 3)
