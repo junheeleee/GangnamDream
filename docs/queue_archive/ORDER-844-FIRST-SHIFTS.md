@@ -25,3 +25,5 @@
 [~] 착수 — 사용자 요청으로 시범판 이후 직종 확대와 검증을 계속한다. 만지는 파일: scenes/MainGame.gd, scenes/ui/Passbook.gd, scenes/ui/WorkShift.gd, scenes/ui/ServiceShift.gd 및 .uid, systems/LivingBudget.gd, systems/FullStoryFlow.gd, locale/first_shifts.json, tools/ChapterStoryCheck.gd, tools/YearOneDemoCheck.gd, tools/FullGameRuntimeTrace.gd, CLAUDE.md, docs/CODEX_QUEUE.md, docs/WORK_LOG.md, docs/BALANCE.md, docs/DECISIONS.md, docs/INPUT_MATRIX.md, 이 사양.
 
 창고 외 편의점·배달·한빛 마감의 조작, 직접 완료 후 주간 합산, 예약 변경, 재직 확인, 마감 직종 전환, 5회 제한, 기존 저장 및 5언어 화면을 함께 확인한다. 본편과 첫해 데모에서 같은 코드를 사용한다.
+
+추가 범위 — 검증 중 발견한 남은 생활 계획 코드는 scenes/ui/LivingPlan.gd에서 통장 내 근무표로 전환한다. 색상은 기존 브랜드·재질을 재사용한다. 언어 검사에서 확인한 기존 월말 키와 연말 현지화 경계는 scenes/MainGame.gd, systems/YearOneFilm.gd, autoloads/GameState.gd에 한정한다. tools/surface_coherence_baseline.json은 감소한 지표만 반영한다.
