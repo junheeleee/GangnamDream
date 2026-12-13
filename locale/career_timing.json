@@ -833,18 +833,18 @@
     "zh-TW": "留到收尾，我能分到%s。"
   },
   "incident_terms": {
-    "ko": "① 이번 주에 체력 −%d·멘탈 −%d 추가. 마감 수당 +%s. ② 기존 일정과 수당 유지.",
-    "en": "① Extra this week −%d health, −%d mental. +%s at close. ② Keep the existing schedule and fee.",
-    "ja": "① 今週さらに体力−%d・メンタル−%d。完了時に＋%s。② 日程と手当はそのまま。",
-    "zh-CN": "① 本周额外体力−%d、心态−%d。完工多拿%s。② 维持原安排和补贴。",
-    "zh-TW": "① 本週額外體力−%d、心態−%d。完工多拿%s。② 維持原安排和津貼。"
+    "ko": "① 이번 주 체력 −%d·멘탈 −%d 추가. 마감 때 +%s.\n② 원래 일정과 수당을 지킨다.",
+    "en": "① This week −%d health, −%d mental extra. +%s at close.\n② Keep your schedule and fee.",
+    "ja": "① 今週さらに体力−%d・メンタル−%d。完了時に＋%s。\n② 日程と手当はそのまま。",
+    "zh-CN": "① 本周额外体力−%d、心态−%d。完工多拿%s。\n② 维持原安排和补贴。",
+    "zh-TW": "① 本週額外體力−%d、心態−%d。完工多拿%s。\n② 維持原安排和津貼。"
   },
   "job_04_relay": {
-    "ko": "지역 센터의 무응답 녹음. 열한 번째 초에 동전 세는 소리, 열두 번째 초에 “여보…”. 자동 종료는 열 초다.",
-    "en": "A “silent” call from the branch. Coins at eleven seconds. “Hel…” at twelve. The line cuts off at ten.",
-    "ja": "支所の無応答録音。11秒目に小銭の音。12秒目に「もし…」。自動切断は10秒だ。",
-    "zh-CN": "分中心的无应答录音。第十一秒有人数硬币，第十二秒传来一句“喂…”。系统十秒就挂断。",
-    "zh-TW": "分中心的無應答錄音。第十一秒有人數硬幣，第十二秒傳來一句「喂…」。系統十秒就掛斷。"
+    "ko": "‘무응답’ 녹음. 11초에 동전 소리, 12초에 “여보…”.\n기계는 10초 만에 무응답으로 분류했다.",
+    "en": "A call tagged “silent.” Coins at eleven seconds. “Hel…” at twelve.\nThe system had tagged it at ten.",
+    "ja": "「無応答」の録音。11秒目に小銭の音。12秒目に「もし…」。\n機械は10秒で無応答と判定していた。",
+    "zh-CN": "“无应答”录音。第十一秒传来硬币声，第十二秒是“喂…”。\n系统第十秒就标了无应答。",
+    "zh-TW": "「無應答」錄音。第十一秒傳來硬幣聲，第十二秒是「喂…」。\n系統第十秒就標了無應答。"
   },
   "job_04_relay_a": {
     "ko": "장 끝난 뒤 한 통씩 다시 건다",
@@ -854,11 +854,11 @@
     "zh-TW": "收市後逐一回撥"
   },
   "job_04_relay_b": {
-    "ko": "시장 회선의 대기 시간을 늘린다",
-    "en": "Extend the market line timeout",
-    "ja": "市場の回線の待ち時間を延ばす",
-    "zh-CN": "延长市场专线等待时间",
-    "zh-TW": "延長市場專線等待時間"
+    "ko": "시장 회선의 판정 시간을 늦춘다",
+    "en": "Give market callers more time",
+    "ja": "市場の回線の判定を遅らせる",
+    "zh-CN": "延长市场专线的判定时间",
+    "zh-TW": "延長市場專線的判定時間"
   },
   "job_04_left0": {
     "ko": "마지막 통화에선 거스름돈을 다 세도록 기다렸다. 내 쪽에서도 한참 끊지 않았다.",
@@ -925,7 +925,7 @@
   },
   "job_06_relay": {
     "ko": "이어폰에서 “삼만 원”. 화면에는 쿠폰을 뺀 이만 원. 결제 버튼 앞에서 신입의 손이 멎었다.",
-    "en": "The headphones say thirty thousand won. The screen says twenty after a coupon. The new hire stops at Pay.",
+    "en": "The headphones say thirty thousand won. The screen says twenty thousand after a coupon. The new hire stops at Pay.",
     "ja": "イヤホンは「3万ウォン」。画面は割引後の2万。新人の指が決済の直前で止まった。",
     "zh-CN": "耳机念着“三万韩元”，屏幕上用券后只要两万。新人停在了付款键前。",
     "zh-TW": "耳機唸著「三萬韓元」，螢幕上用券後只要兩萬。新人停在了付款鍵前。"
@@ -959,7 +959,7 @@
     "zh-TW": "每次上線前，新人都會蓋住螢幕，先聽一單用了兩張券的。"
   },
   "job_06_incident": {
-    "ko": "주문은 한 건인데 결제 대기 줄에 같은 번호가 두 번 떴다. 두 번째 줄 옆에서 초가 줄어든다.",
+    "ko": "한 건뿐인 주문 번호가 두 번 떴다. 두 번째 줄에선 초가 줄어든다.",
     "en": "One order. Its number appears twice in the payment queue. A clock counts down beside the second line.",
     "ja": "注文は一件。決済待ちに同じ番号が二つ並び、二行目の秒数が減っていく。",
     "zh-CN": "订单只有一笔，付款队列却出现了两个相同的编号。第二行在倒计时。",
@@ -1001,7 +1001,7 @@
     "zh-TW": "發布紀錄末欄一直只有我的簽名，今天也有新人的了。"
   },
   "job_06_later1": {
-    "ko": "신입은 고객의 세 글자, ‘한 번만’을 새 테스트 이름으로 썼다.",
+    "ko": "신입은 새 테스트 이름을 ‘한 번만’으로 지었다. 그날 받은 답장이었다.",
     "en": "The new hire named a test after the customer’s words. “Only once.”",
     "ja": "新人は「一回だけ」という利用者の言葉をテスト名にした。",
     "zh-CN": "新人用顾客的原话给测试起了名，“只按一次”。",
@@ -1108,7 +1108,7 @@
   "job_10_relay_b": {
     "ko": "벽을 말려 가며 매번 높이를 잰다",
     "en": "Track the stain as the wall dries",
-    "ja": "乾いていく壁の高さを記録する",
+    "ja": "壁が乾く間、水跡の高さを測る",
     "zh-CN": "记录墙面干燥时的水印高度",
     "zh-TW": "記錄牆面乾燥時的水痕高度"
   },
@@ -1176,11 +1176,11 @@
     "zh-TW": "仲介把舊維修照和新壁紙的照片擺在一起。"
   },
   "job_11_relay": {
-    "ko": "점주가 십 년 치 장부를 열었다. 첫날 단골이 전부 ‘손님 1’이다. 나는 저 사람들 이름으로 외상을 달았는데.",
-    "en": "Ten years of ledgers. Every regular on day one is “Customer 1.” I used to put their tabs under their names.",
-    "ja": "十年分の帳簿。初日の常連が全員「お客様1」だ。名前でツケをつけていたのに。",
-    "zh-CN": "十年的账本，第一天的熟客全叫“顾客1”。当年我可是按名字记的赊账。",
-    "zh-TW": "十年的帳本，第一天的熟客全叫「顧客1」。當年我可是按名字記的賒帳。"
+    "ko": "십 년 치 장부 첫날. 단골 이름이 전부 ‘손님 1’이다.\n점주가 중얼거렸다. “외상은 이름으로 달았는데.”",
+    "en": "Ten years of ledgers. On day one every regular is “Customer 1.”\nThe owner mutters, “I used to keep tabs by name.”",
+    "ja": "十年分の帳簿。初日の常連が全員「お客様1」だ。\n店主がつぶやいた。「名前でツケをつけてたのに」",
+    "zh-CN": "十年账本，第一天的熟客全叫“顾客1”。\n店主嘀咕道：“赊账都是按名字记的啊。”",
+    "zh-TW": "十年帳本，第一天的熟客全叫「顧客1」。\n店主嘀咕道：「賒帳都是按名字記的啊。」"
   },
   "job_11_relay_a": {
     "ko": "이전 장부를 통째로 복원한다",
@@ -1359,7 +1359,7 @@
   },
   "job_13_left0": {
     "ko": "같이 들은 사람은 자기 목소리보다 웃기 전 들이마시는 숨을 먼저 알아챘다.",
-    "en": "Listening together, they recognized the breath before their laugh first.",
+    "en": "When we listened together, they recognized their intake of breath before they laughed.",
     "ja": "一緒に聴いた本人は笑う前の息で自分だと気づいた。",
     "zh-CN": "一起听时，对方先认出了笑之前的那口吸气声。",
     "zh-TW": "一起聽時，對方先認出了笑之前的那口吸氣聲。"

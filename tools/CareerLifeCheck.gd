@@ -39,6 +39,7 @@ func _ready() -> void:
 		_second_shop()
 		_calendars()
 		_saved_calendar()
+		_incident_restore()
 		_career_years()
 		_afterword()
 		_ending()
@@ -46,7 +47,7 @@ func _ready() -> void:
 	for failure in failures:
 		push_error(failure)
 	if failures.is_empty():
-		print("CAREER_LIFE_OK languages=5 wedding store startup save shortage holdem annual=15x4 second_shop=8 tiers=3 cases=45x2 night=recurring duty_save=disk signature=15x2 calendars=15x4x5 patterns=6 legacy handoff history")
+		print("CAREER_LIFE_OK languages=5 wedding store startup save shortage holdem annual=15x4 second_shop=8 tiers=3 cases=45x2 night=3on1off relay=15 incidents=5 duty_save=disk signature=15x2 calendars=15x4x5 patterns=6 legacy handoff history")
 	get_tree().quit(0 if failures.is_empty() else 1)
 
 
@@ -200,6 +201,9 @@ func _second_shop() -> void:
 				GameState.turn = 184
 				check(LIFE.scene(184).is_empty() != self_support, "unearned relief")
 				if self_support:
+					for w in range(174, 241):
+						var expected: Vector2i = [Vector2i(1, 4), Vector2i(1, 3), Vector2i(1, 3), Vector2i.ZERO][(w - 174) % 4]
+						check(YEARS.active_support(w) and YEARS.pressure(w) == expected, "night rota " + str(w))
 					var prior: float = GameState.monthly_income
 					LIFE.commit(184, "relief_184", 1)
 					check(GameState.monthly_income == prior and YEARS.active_support(195), "coverage switched early")
@@ -240,6 +244,8 @@ func _saved_calendar() -> void:
 	check(GameState.money == amount + 1020000 and LIFE.scene(172).is_empty(), "audit paid once")
 	GameState.turn = 197
 	LIFE.commit(197, "job_06_3", 1)
+	# V1 players already agreed to five checks and two optional visits.
+	LIFE.book().job_06_3["calendar"] = 1
 	GameState.turn = 207
 	LIFE.commit(207, "job_06_3_take1", 1)
 	GameState.turn = 210
@@ -272,6 +278,49 @@ func _old_open(key: String) -> void:
 	if LIFE.book().has(key): LIFE.book()[key].erase("calendar")
 
 
+func _incident_restore() -> void:
+	begin(197, 30000000)
+	LIFE.appoint("job_06", "", 2100000)
+	for w in [197, 207, 210]:
+		GameState.turn = w
+		var day := LIFE.scene(w)
+		check(not day.is_empty(), "missing developer case")
+		if day.is_empty(): return
+		LIFE.commit(w, day.id, int(w != 210))
+	GameState.turn = 213
+	var before := int(GameState.money)
+	var day := LIFE.scene(213)
+	check(day.get("id") == "job_06_3_incident", "rollback did not uncover duplicate")
+	if day.is_empty(): return
+	var state: Dictionary = JSON.parse_string(JSON.stringify(GameState.serialize()))
+	for pick in 2:
+		GameState.load_from_dict(state.duplicate(true))
+		check(LIFE.scene(213) == day, "pending duplicate lost in restore")
+		LIFE.commit(213, day.id, pick)
+		check(LIFE.scene(213).is_empty() and GameState.money == before, "incident paid early")
+		check(SaveManager.save_game(10, {}, {"qa_fixture": true}), "save after incident")
+		GameState.start_new_game()
+		check(SaveManager.load_game(10) and LIFE.scene(213).is_empty(), "incident replay")
+		var duty := Vector2i(4, 6) if pick else Vector2i(5, 11)
+		check(YEARS.pressure(213) == duty and YEARS.pressure(214) == Vector2i.ZERO, "rollback effort")
+		var forecast := LIFE.BUDGET.forecast(0, 0)
+		var paid := LIFE.BUDGET.settle_week(213)
+		check(forecast.health == GameState.health and paid.health == -duty.x and forecast.stress == paid.stress, "late duty forecast")
+		var prior := int(GameState.money)
+		GameState.turn = 221
+		var close := LIFE.scene(221)
+		check(close.get("text", "").contains(YEARS.CLOCK.text("job_06_incident" + str(pick))), "missing result")
+		LIFE.commit(221, "job_06_3_close", 0)
+		check(GameState.money == prior + (210000 if pick else 310000), "rollback pay")
+		check(LIFE.commit(221, "job_06_3_close", 0).is_empty(), "duplicate fee")
+		GameState.turn = 240
+		var after := GameState.CAREER_AFTERWORD.read()
+		check(after.people.contains(YEARS.CLOCK.text("job_06_later" + str(pick))), "lost rollback")
+	GameState.load_from_dict(state)
+	LIFE.appoint("job_06", "", 2200000)
+	check(LIFE.scene(213).is_empty() and YEARS.pressure(213) == Vector2i.ZERO, "rehire leaked incident")
+
+
 func _calendars() -> void:
 	var calendars := {}
 	var types := {}
@@ -289,6 +338,11 @@ func _calendars() -> void:
 			var checks := 0
 			var delta := 0
 			var roles := 0
+			var incidents := 0
+			var contract: Array = YEARS.CLOCK.HANDOVER[id]
+			var option: Array = contract[first_answer + 1]
+			var branch: Array = YEARS.CLOCK.INCIDENT.get(id, [])
+			var follow: bool = handoff and not branch.is_empty() and branch[0] == first_answer
 			var from := 0
 			var finish := 0
 			for week in range(97, 241):
@@ -324,7 +378,9 @@ func _calendars() -> void:
 						var kind: String = "return" if handoff else YEARS.CLOCK.ROSTER[id][0]
 						if kind == "audit" and not pick: delta = 120000
 						if kind == "split" and pick: delta = -150000
-						if kind == "return" and not pick: delta = 150000
+						if kind == "return":
+							delta = option[3]
+							check(day.text.contains(YEARS.CLOCK.terms(YEARS.schedule(y), pick)), "unquoted duty")
 						check(YEARS.memory(YEARS.prefix(y)).contains(day.choices[pick]), "review not remembered " + key)
 						check(YEARS.pressure(week) != Vector2i.ZERO, "free adjustment")
 						checks += 1
@@ -332,6 +388,11 @@ func _calendars() -> void:
 							var save: Dictionary = JSON.parse_string(JSON.stringify(GameState.serialize()))
 							GameState.load_from_dict(save)
 							check(LIFE.scene(week).is_empty() and YEARS.pressure(week) != Vector2i.ZERO, "replay after reload")
+					elif key.ends_with("_incident"):
+						incidents += 1
+						check(follow and week == YEARS.schedule(y).shifts[branch[1]], "wrong incident " + id)
+						if not pick: delta += branch[4]
+						check(YEARS.memory(YEARS.prefix(y)).contains(day.choices[pick]), "lost intervention")
 					else:
 						check(week == finish and key.ends_with("_close"), "deadline " + key)
 						expect = delta
@@ -345,11 +406,13 @@ func _calendars() -> void:
 					check(YEARS.pressure(week) == Vector2i.ZERO, "crisis overlap " + id)
 				if week >= 193 and YEARS.pressure(week) != Vector2i.ZERO: roles += 1
 			check(checks == 1 and fees == (1 if handoff else 3), "review count " + id)
-			check(roles == ((5 if first_answer else 7) if handoff else 10), "unbalanced handover " + id)
+			check(incidents == int(follow), "incident count " + id)
+			check(roles == (contract[0].size() + option[0].size() if handoff else 10), "unbalanced handover " + id)
 			var work := GameState.CAREER_AFTERWORD.read()
 			check(work.people.contains(YEARS.extra(id + "_after" + str(first_answer))), "wrong signer " + id)
 			if handoff:
-				check(work.people.contains(YEARS.CLOCK.text("echo" + str(first_answer))), "missing return " + id)
+				var echo := id + ("_later" if follow else "_left") + str(first_answer)
+				check(work.people.contains(YEARS.CLOCK.text(echo)), "missing return " + id)
 				check(GameState.CAREER_AFTERWORD.route().is_empty(), "paid route after handoff")
 			else:
 				check(GameState.CAREER_AFTERWORD.route() == ("balanced_life" if first_answer else "career_climber"), "missing signed route " + id)
