@@ -1,0 +1,814 @@
+{
+  "pattern0": {
+    "ko": "10주 연속",
+    "en": "10 weeks straight",
+    "ja": "10週連続",
+    "zh-CN": "连续10周",
+    "zh-TW": "連續10週"
+  },
+  "pattern1": {
+    "ko": "5주씩 두 번, 사이에 2주 쉼",
+    "en": "Two 5-week runs, 2 weeks apart",
+    "ja": "5週ずつ、間に2週休み",
+    "zh-CN": "做5周，隔2周再做5周",
+    "zh-TW": "做5週，隔2週再做5週"
+  },
+  "pattern2": {
+    "ko": "3·4·3주 근무, 사이에 1주씩 쉼",
+    "en": "3, 4, 3 weeks with 1-week gaps",
+    "ja": "3・4・3週、間に1週ずつ休み",
+    "zh-CN": "分3、4、3周，间隔1周",
+    "zh-TW": "分3、4、3週，間隔1週"
+  },
+  "pattern3": {
+    "ko": "2주 근무, 1주 교대로 다섯 번",
+    "en": "Five 2-week runs, 1 week apart",
+    "ja": "2週ずつ5回、間に1週休み",
+    "zh-CN": "做2周歇1周，共5轮",
+    "zh-TW": "做2週歇1週，共5輪"
+  },
+  "pattern4": {
+    "ko": "4주 근무, 3주 뒤 다시 6주",
+    "en": "4 weeks on, 3 off, 6 on",
+    "ja": "4週勤務、3週空けて6週",
+    "zh-CN": "做4周，隔3周再做6周",
+    "zh-TW": "做4週，隔3週再做6週"
+  },
+  "pattern5": {
+    "ko": "7주 근무, 1주 뒤 다시 3주",
+    "en": "7 weeks on, 1 off, 3 on",
+    "ja": "7週勤務、1週空けて3週",
+    "zh-CN": "做7周，隔1周再做3周",
+    "zh-TW": "做7週，隔1週再做3週"
+  },
+  "quote": {
+    "ko": "%d주 마감. 맡으면 수당 %s. 근무 주마다 체력 −%d·멘탈 −%d.",
+    "en": "Due week %d. Lead for %s. Each workweek costs %d health and %d morale.",
+    "ja": "第%d週締め。担当手当%s。勤務週は体力−%d・メンタル−%d。",
+    "zh-CN": "第%d周结算。接手津贴%s，每个工作周体力−%d、心态−%d。",
+    "zh-TW": "第%d週結算。接手津貼%s，每個工作週體力−%d、心態−%d。"
+  },
+  "pass": {
+    "ko": "넘기면 수당 없이 멘탈 +4.",
+    "en": "Hand it over for +4 morale and no fee.",
+    "ja": "引き継ぐと手当なし、メンタル＋4。",
+    "zh-CN": "转交则无津贴，心态+4。",
+    "zh-TW": "轉交則無津貼，心態+4。"
+  },
+  "delegate": {
+    "ko": "넘겨도 5주간 점검한다. 점검 주마다 체력 −3·멘탈 −5. 기본 수당은 동료 몫.",
+    "en": "Hand over the fee and do 5 check-ins. Each costs 3 health and 5 morale.",
+    "ja": "任せても5週分の確認あり。各週体力−3・メンタル−5。手当は相手へ。",
+    "zh-CN": "转交后仍需跟进5周，每周体力−3、心态−5。津贴归同事。",
+    "zh-TW": "轉交後仍需跟進5週，每週體力−3、心態−5。津貼歸同事。"
+  },
+  "due": {
+    "ko": "점검할 주는 %s. %d주에 다시 만나고 %d주에 마감한다.",
+    "en": "Check-ins in weeks %s. We meet again in week %d and finish in week %d.",
+    "ja": "確認は第%s週。第%d週に再会、第%d週に締める。",
+    "zh-CN": "第%s周跟进。第%d周再谈，第%d周结算。",
+    "zh-TW": "第%s週跟進。第%d週再談，第%d週結算。"
+  },
+  "paid_back": {
+    "ko": "기본 수당은 동료 몫. 두 번 더 도운 내 몫은 15만원이다.",
+    "en": "They get the main fee. My two extra shifts pay 150,000 won.",
+    "ja": "手当は同僚へ。追加の2回分は私に15万ウォン。",
+    "zh-CN": "津贴归同事。我多帮了两回，得15万韩元。",
+    "zh-TW": "津貼歸同事。我多幫了兩回，得15萬韓元。"
+  },
+  "split": {
+    "ko": "혼자 하면 계약 그대로. 나누면 수당에서 15만원을 떼고 남은 근무 주마다 체력 1·멘탈 2를 아낀다.",
+    "en": "Keep the contract or give up 150,000 won to share the rest. Save 1 health and 2 morale per workweek.",
+    "ja": "一人なら契約通り。分担すると手当が15万ウォン減り、残る勤務週ごとに体力1・メンタル2を節約。",
+    "zh-CN": "独自做按原约定。分工少拿15万韩元，余下每个工作周少耗1体力、2心态。",
+    "zh-TW": "獨自做照原約定。分工少拿15萬韓元，剩下每個工作週少耗1體力、2心態。"
+  },
+  "front": {
+    "ko": "앞당기면 이번과 다음 근무 부담이 두 배. 8·9번째 근무는 빠진다. 수당은 같다.",
+    "en": "Do double this shift and next to clear shifts 8 and 9, or keep the schedule. Same fee.",
+    "ja": "前倒しなら今回と次の負担は倍。8・9回目は免除。手当は同じ。",
+    "zh-CN": "赶工则本次和下次负担翻倍，免去第8、9次，津贴不变。",
+    "zh-TW": "趕工則本次和下次負擔加倍，免去第8、9次，津貼不變。"
+  },
+  "audit": {
+    "ko": "더 확인하면 이번과 다음 근무에 각각 체력 −1·멘탈 −3. 마감 수당은 12만원 늘어난다.",
+    "en": "Check further for 120,000 won more at closing. This shift and next cost an extra 1 health and 3 morale each.",
+    "ja": "再確認は今回と次に各体力−1・メンタル−3を追加。締めの手当は12万ウォン増。",
+    "zh-CN": "加查则本次与下次各多耗1体力、3心态，结算津贴增加12万韩元。",
+    "zh-TW": "加查則本次與下次各多耗1體力、3心態，結算津貼增加12萬韓元。"
+  },
+  "return": {
+    "ko": "직접 더 도우면 %d·%d주에도 체력 −3·멘탈 −5. 마감까지 남으면 15만원. 방법만 남기면 원래 일정대로다.",
+    "en": "Stay for weeks %d and %d too, at 3 health and 5 morale each. Earn 150,000 won at closing. Leave instructions to keep the plan.",
+    "ja": "手伝うと第%d・%d週も体力−3・メンタル−5。締めまで在籍で15万ウォン。手順だけなら予定通り。",
+    "zh-CN": "帮忙则第%d、%d周也各耗3体力、5心态。留到结算得15万韩元。只交方法则按原安排。",
+    "zh-TW": "幫忙則第%d、%d週也各耗3體力、5心態。留到結算得15萬韓元。只交方法則照原安排。"
+  },
+  "split0": {
+    "ko": "마지막 칸까지 내 이름을 적었다.",
+    "en": "I signed every slot, down to the last.",
+    "ja": "最後の欄まで自分の名を書いた。",
+    "zh-CN": "最后一格也填上我的名字。",
+    "zh-TW": "最後一格也填上我的名字。"
+  },
+  "split1": {
+    "ko": "서로의 글씨가 번갈아 들어갔다.",
+    "en": "Our handwriting alternated down the page.",
+    "ja": "二人の字が交互に並んだ。",
+    "zh-CN": "两个人的笔迹交替排下去。",
+    "zh-TW": "兩個人的筆跡交替排下去。"
+  },
+  "front0": {
+    "ko": "달력에서 두 칸을 지웠다. 오늘은 막차를 타야겠다.",
+    "en": "I cleared two dates. It'll be the last bus tonight.",
+    "ja": "予定を二つ消した。今日は終バスだ。",
+    "zh-CN": "划掉日历上两格。今晚得赶末班车了。",
+    "zh-TW": "劃掉日曆上兩格。今晚得趕末班車了。"
+  },
+  "front1": {
+    "ko": "하루에 한 칸씩. 오늘은 여기까지만.",
+    "en": "One square at a time. That's enough for today.",
+    "ja": "一日一枠。今日はここまで。",
+    "zh-CN": "一天一格。今天就到这里。",
+    "zh-TW": "一天一格。今天就到這裡。"
+  },
+  "audit0": {
+    "ko": "닫아 둔 파일을 다시 열었다.",
+    "en": "I reopened the file.",
+    "ja": "閉じたファイルを開き直した。",
+    "zh-CN": "我重新打开了文件。",
+    "zh-TW": "我重新打開了檔案。"
+  },
+  "audit1": {
+    "ko": "확인한 범위만 적고 날짜를 붙였다.",
+    "en": "I dated the list of what I'd actually checked.",
+    "ja": "確認した範囲だけ書き、日付を添えた。",
+    "zh-CN": "只写下查过的范围，标好日期。",
+    "zh-TW": "只寫下查過的範圍，標好日期。"
+  },
+  "return0": {
+    "ko": "두 번 더 같이 보기로 했다.",
+    "en": "We agreed to meet twice more.",
+    "ja": "あと二回、一緒に見ることにした。",
+    "zh-CN": "约好再一起看两次。",
+    "zh-TW": "約好再一起看兩次。"
+  },
+  "return1": {
+    "ko": "다음엔 이 메모만 보고 해 보겠단다.",
+    "en": "Next time they'll try it with just my notes.",
+    "ja": "次はこのメモだけでやってみるそうだ。",
+    "zh-CN": "对方说下次只看笔记试试。",
+    "zh-TW": "對方說下次只看筆記試試。"
+  },
+  "note": {
+    "ko": "여백에는 ‘%s’ 옆에 동그라미 하나.",
+    "en": "In the margin I'd circled “%s”.",
+    "ja": "余白の「%s」に丸が一つ。",
+    "zh-CN": "页边的“%s”被画了个圈。",
+    "zh-TW": "頁邊的「%s」被畫了個圈。"
+  },
+  "echo0": {
+    "ko": "같이 보낸 두 번의 저녁. 이번엔 그쪽에서 내 시간을 먼저 물었다.",
+    "en": "After those two evenings together, they asked when I was free for a change.",
+    "ja": "一緒に過ごした二晩。今度は向こうが私の都合を聞いてくれた。",
+    "zh-CN": "一起忙了两个晚上。这次对方先问我什么时候有空。",
+    "zh-TW": "一起忙了兩個晚上。這次對方先問我什麼時候有空。"
+  },
+  "echo1": {
+    "ko": "내가 남긴 메모 밑에 다음 사람을 위한 한 줄이 더 생겼다.",
+    "en": "My note had grown by one line for the next person.",
+    "ja": "残したメモに、次の人への一行が増えていた。",
+    "zh-CN": "我的笔记下多了一行，留给下一个人。",
+    "zh-TW": "我的筆記下多了一行，留給下一個人。"
+  },
+  "job_01_work": {
+    "ko": "야간 냉장고가 두 칸 늘었다. 한쪽을 맡겠다는 아침 조가 수당 이야기를 꺼냈다.",
+    "en": "The night fridge grew by two shelves. The morning shift offers to take one for a cut.",
+    "ja": "夜の冷蔵棚が二段増えた。朝番が手当を分ければ一段持つと言う。",
+    "zh-CN": "夜班冷柜多了两层。早班说分点津贴就接一层。",
+    "zh-TW": "夜班冷櫃多了兩層。早班說分點津貼就接一層。"
+  },
+  "job_01_work_a": {
+    "ko": "두 칸 다 내가 센다",
+    "en": "Count both shelves",
+    "ja": "二段とも数える",
+    "zh-CN": "两层都自己清点",
+    "zh-TW": "兩層都自己清點"
+  },
+  "job_01_work_b": {
+    "ko": "윗칸을 아침 조에 맡긴다",
+    "en": "Give mornings the top shelf",
+    "ja": "上段を朝番に任せる",
+    "zh-CN": "上层交给早班",
+    "zh-TW": "上層交給早班"
+  },
+  "job_01_back": {
+    "ko": "도시락 하나가 남았다. “이 시간에 오시던 분, 기다려 볼까요?”",
+    "en": "One lunch remains. “Should we wait for the regular?”",
+    "ja": "弁当が一つ。「いつもの人、待ちますか」",
+    "zh-CN": "还剩一份便当。“要等那位老客吗？”",
+    "zh-TW": "還剩一份便當。「要等那位老客嗎？」"
+  },
+  "job_01_back_a": {
+    "ko": "새벽 손님을 같이 맞는다",
+    "en": "Join the dawn shift",
+    "ja": "一緒に明け方の客を迎える",
+    "zh-CN": "一起等清晨的客人",
+    "zh-TW": "一起等清晨的客人"
+  },
+  "job_01_back_b": {
+    "ko": "예약표에 찾는 시각을 적는다",
+    "en": "Mark pickup times",
+    "ja": "予約表に受取時刻を書く",
+    "zh-CN": "注明取餐时间",
+    "zh-TW": "註明取餐時間"
+  },
+  "job_02_work": {
+    "ko": "빗길 배차가 큰길에서 끊긴다. 옆 동네 기사가 언덕 위를 손가락으로 짚었다.",
+    "en": "Rain cuts the route in two. A rider points uphill.",
+    "ja": "雨で配達区が分断された。隣の配達員が坂の上を指した。",
+    "zh-CN": "雨中路线断在大路。隔壁骑手指了指坡顶。",
+    "zh-TW": "雨中路線斷在大路。隔壁騎士指了指坡頂。"
+  },
+  "job_02_work_a": {
+    "ko": "언덕까지 직접 돈다",
+    "en": "Ride the hill myself",
+    "ja": "坂も自分で回る",
+    "zh-CN": "自己跑完坡道",
+    "zh-TW": "自己跑完坡道"
+  },
+  "job_02_work_b": {
+    "ko": "고갯마루에서 구역을 가른다",
+    "en": "Split at the ridge",
+    "ja": "峠で区域を分ける",
+    "zh-CN": "在坡顶划区",
+    "zh-TW": "在坡頂劃區"
+  },
+  "job_02_back": {
+    "ko": "“여긴 벨이 둘인데요.” 배달 가방 너머로 개 짖는 소리가 났다.",
+    "en": "“Two doorbells.” A dog barks behind the delivery bag.",
+    "ja": "「ベルが二つです」配達バッグの向こうで犬が吠えた。",
+    "zh-CN": "“有两个门铃。”外送箱后传来狗叫。",
+    "zh-TW": "「有兩個門鈴。」外送箱後傳來狗叫。"
+  },
+  "job_02_back_a": {
+    "ko": "저녁 노선을 함께 돈다",
+    "en": "Ride the evening route together",
+    "ja": "夕方の便に同行する",
+    "zh-CN": "陪跑晚班",
+    "zh-TW": "陪跑晚班"
+  },
+  "job_02_back_b": {
+    "ko": "지도에 대문 모양을 그린다",
+    "en": "Sketch the gate on the map",
+    "ja": "地図に門を描く",
+    "zh-CN": "在地图上画门",
+    "zh-TW": "在地圖上畫門"
+  },
+  "job_03_work": {
+    "ko": "다음 달 배차표에 빈 줄이 두 개다. 기사님들이 오늘은 모두 차고에 있다.",
+    "en": "Two routes are blank. Today all the drivers are in the depot.",
+    "ja": "来月の配車表に空欄が二つ。今日は全員車庫にいる。",
+    "zh-CN": "下月排班表空了两行。今天司机都在车库。",
+    "zh-TW": "下月排班表空了兩行。今天司機都在車庫。"
+  },
+  "job_03_work_a": {
+    "ko": "오늘 다음 달 몫까지 짠다",
+    "en": "Schedule next month now",
+    "ja": "来月分も今組む",
+    "zh-CN": "提前排好下月班次",
+    "zh-TW": "提前排好下月班次"
+  },
+  "job_03_work_b": {
+    "ko": "노선별로 한 주씩 맞춘다",
+    "en": "Plan one week at a time",
+    "ja": "毎週経路を合わせる",
+    "zh-CN": "各路线按周安排",
+    "zh-TW": "各路線按週安排"
+  },
+  "job_03_back": {
+    "ko": "후임이 전화했다. “점심 칠 분, 빈 차로 잰 거예요?”",
+    "en": "“Those seven minutes to lunch. Was the truck empty?”",
+    "ja": "「昼の七分、空荷で測ったんですか」",
+    "zh-CN": "“午饭那七分钟，是空车测的吗？”",
+    "zh-TW": "「午飯那七分鐘，是空車測的嗎？」"
+  },
+  "job_03_back_a": {
+    "ko": "짐을 싣고 함께 시간을 잰다",
+    "en": "Time a loaded run together",
+    "ja": "積み荷ありで一緒に測る",
+    "zh-CN": "一起装货计时",
+    "zh-TW": "一起裝貨計時"
+  },
+  "job_03_back_b": {
+    "ko": "출발표에 적재량 칸을 만든다",
+    "en": "Add a load column",
+    "ja": "積載量の欄を作る",
+    "zh-CN": "增设载重栏",
+    "zh-TW": "增設載重欄"
+  },
+  "job_04_work": {
+    "ko": "녹취는 고객이 끊은 걸로 끝났다. 그 직전 내 쪽에서 딸깍 소리가 난다.",
+    "en": "The log says the caller hung up. I hear a click on my end first.",
+    "ja": "記録は相手の切断。その直前、こちらでカチッと鳴った。",
+    "zh-CN": "记录显示客户挂断。可我的话筒先响了一声。",
+    "zh-TW": "紀錄顯示客戶掛斷。可我的話筒先響了一聲。"
+  },
+  "job_04_work_a": {
+    "ko": "앞 통화까지 이어 듣는다",
+    "en": "Replay the previous call too",
+    "ja": "前の通話まで聞く",
+    "zh-CN": "连上一通也重听",
+    "zh-TW": "連上一通也重聽"
+  },
+  "job_04_work_b": {
+    "ko": "끊긴 시각만 보고한다",
+    "en": "Report the cutoff time",
+    "ja": "切断時刻だけ報告する",
+    "zh-CN": "只报中断时间",
+    "zh-TW": "只報中斷時間"
+  },
+  "job_04_back": {
+    "ko": "지역 센터에서 빈 음성 파일이 왔다. 볼륨을 올리자 숨소리가 들렸다.",
+    "en": "The local center sent a silent clip. Turn it up and there's breathing.",
+    "ja": "地域窓口の無音ファイル。音量を上げると息が聞こえた。",
+    "zh-CN": "地方中心发来空录音。放大后听见呼吸。",
+    "zh-TW": "地方中心傳來空錄音。放大後聽見呼吸。"
+  },
+  "job_04_back_a": {
+    "ko": "함께 다시 전화를 건다",
+    "en": "Call back together",
+    "ja": "一緒にかけ直す",
+    "zh-CN": "一起回拨",
+    "zh-TW": "一起回撥"
+  },
+  "job_04_back_b": {
+    "ko": "기다릴 시간을 수첩에 적는다",
+    "en": "Note how long to wait",
+    "ja": "待つ秒数を手帳に書く",
+    "zh-CN": "写下等候时长",
+    "zh-TW": "寫下等候時間"
+  },
+  "job_05_work": {
+    "ko": "다음 시험 범위가 벌써 나왔다. 복사기 앞에 아무도 없는 건 오늘뿐이다.",
+    "en": "The next exam outline is here. Only today is the copier free.",
+    "ja": "次の試験範囲が出た。コピー機が空くのは今日だけだ。",
+    "zh-CN": "下次考试范围出来了。复印机只有今天空着。",
+    "zh-TW": "下次考試範圍出來了。影印機只有今天空著。"
+  },
+  "job_05_work_a": {
+    "ko": "두 단원까지 미리 찍는다",
+    "en": "Print two units ahead",
+    "ja": "二単元先まで刷る",
+    "zh-CN": "提前印两单元",
+    "zh-TW": "提前印兩單元"
+  },
+  "job_05_work_b": {
+    "ko": "오답을 보고 매주 고른다",
+    "en": "Choose from weekly mistakes",
+    "ja": "毎週誤答を見て選ぶ",
+    "zh-CN": "每周按错题挑选",
+    "zh-TW": "每週按錯題挑選"
+  },
+  "job_05_back": {
+    "ko": "새 선생님이 분필을 내려놨다. “다들 알겠다고는 하는데요.”",
+    "en": "The new teacher sets down the chalk. “They all say they get it.”",
+    "ja": "新任がチョークを置いた。「みんな分かったって言うんです」",
+    "zh-CN": "新老师放下粉笔。“大家都说懂了。”",
+    "zh-TW": "新老師放下粉筆。「大家都說懂了。」"
+  },
+  "job_05_back_a": {
+    "ko": "뒷자리에 앉아 수업을 듣는다",
+    "en": "Observe from the back",
+    "ja": "後ろで授業を聞く",
+    "zh-CN": "坐后排听课",
+    "zh-TW": "坐後排聽課"
+  },
+  "job_05_back_b": {
+    "ko": "익명 질문지 양식을 남긴다",
+    "en": "Leave anonymous question slips",
+    "ja": "無記名の質問用紙を残す",
+    "zh-CN": "留下匿名提问单",
+    "zh-TW": "留下匿名提問單"
+  },
+  "job_06_work": {
+    "ko": "테스트 열 건은 통과했다. 결제 직전에 뒤로 가기를 두 번 누른 기록만 재현이 안 된다.",
+    "en": "Ten tests pass. I can't reproduce two taps on Back before payment.",
+    "ja": "テストは十件合格。決済直前に二度戻る操作だけ再現できない。",
+    "zh-CN": "十项测试通过。付款前连按两次返回却无法复现。",
+    "zh-TW": "十項測試通過。付款前連按兩次返回卻無法重現。"
+  },
+  "job_06_work_a": {
+    "ko": "이전 버전까지 대조한다",
+    "en": "Compare older builds too",
+    "ja": "旧版まで照合する",
+    "zh-CN": "再和旧版对照",
+    "zh-TW": "再和舊版對照"
+  },
+  "job_06_work_b": {
+    "ko": "확인된 기기만 명시한다",
+    "en": "List verified devices",
+    "ja": "確認済みの端末を記す",
+    "zh-CN": "只列已验证设备",
+    "zh-TW": "只列已驗證裝置"
+  },
+  "job_06_back": {
+    "ko": "배포 담당이 눈을 감고 묻는다. “지금 읽은 금액이 할인 전이에요, 후예요?”",
+    "en": "Eyes shut, the release lead asks, “Was that before or after the discount?”",
+    "ja": "配信担当が目を閉じた。「今の金額、割引の前ですか、後ですか」",
+    "zh-CN": "发布负责人闭着眼问：“刚念的是折前还是折后？”",
+    "zh-TW": "發布負責人閉著眼問：「剛念的是折前還是折後？」"
+  },
+  "job_06_back_a": {
+    "ko": "이어폰을 나눠 끼고 검수한다",
+    "en": "Share earbuds and test",
+    "ja": "片耳ずつ一緒に試す",
+    "zh-CN": "一起戴耳机检查",
+    "zh-TW": "一起戴耳機檢查"
+  },
+  "job_06_back_b": {
+    "ko": "읽힐 순서를 테스트로 남긴다",
+    "en": "Write a reading-order test",
+    "ja": "読み上げ順のテストを残す",
+    "zh-CN": "写下朗读顺序测试",
+    "zh-TW": "寫下朗讀順序測試"
+  },
+  "job_07_work": {
+    "ko": "보고서에서 매출은 고쳤다. 첨부 표 맨 끝에 예전 숫자로 계산한 비율이 남아 있다.",
+    "en": "Revenue is fixed. The last ratio still uses the old figure.",
+    "ja": "売上は直した。別表末尾の比率だけ元の数字だ。",
+    "zh-CN": "营收已改。附表末尾还用旧数字算比率。",
+    "zh-TW": "營收已改。附表末尾還用舊數字算比率。"
+  },
+  "job_07_work_a": {
+    "ko": "연결된 표를 전부 다시 푼다",
+    "en": "Recalculate linked tables",
+    "ja": "関連表を再計算する",
+    "zh-CN": "重算关联表",
+    "zh-TW": "重算關聯表"
+  },
+  "job_07_work_b": {
+    "ko": "해당 비율을 빼고 범위를 쓴다",
+    "en": "Omit it and state the scope",
+    "ja": "比率を外し範囲を記す",
+    "zh-CN": "删去比率并注明范围",
+    "zh-TW": "刪去比率並註明範圍"
+  },
+  "job_07_back": {
+    "ko": "후배가 물었다. “반품된 건 언제부터 매출이 아니에요?” 장부가 두 권이다.",
+    "en": "“When does a return stop being revenue?” There are two ledgers.",
+    "ja": "「返品っていつ売上から引くんですか」帳簿が二冊ある。",
+    "zh-CN": "“退货从何时起不算营收？”眼前有两本账。",
+    "zh-TW": "「退貨從何時起不算營收？」眼前有兩本帳。"
+  },
+  "job_07_back_a": {
+    "ko": "창고에서 장부를 함께 맞춘다",
+    "en": "Reconcile at the warehouse",
+    "ja": "倉庫で一緒に照合する",
+    "zh-CN": "一起去仓库对账",
+    "zh-TW": "一起去倉庫對帳"
+  },
+  "job_07_back_b": {
+    "ko": "반품일 기준표를 남긴다",
+    "en": "Leave a return-date guide",
+    "ja": "返品日の基準表を残す",
+    "zh-CN": "留下退货日期表",
+    "zh-TW": "留下退貨日期表"
+  },
+  "job_08_work": {
+    "ko": "협력사에서 검품대를 하나 더 열 수 있단다. 대신 두 번째 줄을 지킬 사람이 필요하다.",
+    "en": "The supplier can open another inspection lane. It needs staffing.",
+    "ja": "取引先が検品台を増やせるそうだ。もう一人必要になる。",
+    "zh-CN": "供应商能加开验货台，但还得有人值守。",
+    "zh-TW": "供應商能加開驗貨台，但還得有人值守。"
+  },
+  "job_08_work_a": {
+    "ko": "한 줄씩 내가 검사한다",
+    "en": "Inspect in one lane",
+    "ja": "一列ずつ自分で見る",
+    "zh-CN": "自己逐排检查",
+    "zh-TW": "自己逐排檢查"
+  },
+  "job_08_work_b": {
+    "ko": "검품대를 나눠 맡는다",
+    "en": "Share two inspection lanes",
+    "ja": "検品台を分担する",
+    "zh-CN": "分守两台",
+    "zh-TW": "分守兩台"
+  },
+  "job_08_back": {
+    "ko": "현장에 도장이 두 개 도착했다. “한쪽이 늦으면 누가 먼저 찍죠?”",
+    "en": "Two stamps arrived. “If one side is late, who signs first?”",
+    "ja": "現場に判が二つ。「片方が遅れたら、先に押すのは？」",
+    "zh-CN": "现场收到两枚章。“一方迟了谁先盖？”",
+    "zh-TW": "現場收到兩枚章。「一方遲了誰先蓋？」"
+  },
+  "job_08_back_a": {
+    "ko": "양쪽 마감을 같이 지킨다",
+    "en": "Join both sign-offs",
+    "ja": "両方の締めに立ち会う",
+    "zh-CN": "陪双方完成签核",
+    "zh-TW": "陪雙方完成簽核"
+  },
+  "job_08_back_b": {
+    "ko": "결재 순서를 문서로 남긴다",
+    "en": "Document the sign-off order",
+    "ja": "決裁順を書き残す",
+    "zh-CN": "写下签核顺序",
+    "zh-TW": "寫下簽核順序"
+  },
+  "job_09_work": {
+    "ko": "다음 접수일엔 엘리베이터가 멈춘다. 1층으로 옮길 서류 상자에 아직 봉인도 안 했다.",
+    "en": "The lift will be out next intake. The boxes for downstairs aren't sealed.",
+    "ja": "次の受付日はエレベーターが止まる。下ろす箱はまだ開いている。",
+    "zh-CN": "下次受理时电梯停用。要搬下楼的文件还没封箱。",
+    "zh-TW": "下次受理時電梯停用。要搬下樓的文件還沒封箱。"
+  },
+  "job_09_work_a": {
+    "ko": "두 차례 접수분을 미리 옮긴다",
+    "en": "Move two batches early",
+    "ja": "二回分を先に運ぶ",
+    "zh-CN": "提前搬两批",
+    "zh-TW": "提前搬兩批"
+  },
+  "job_09_work_b": {
+    "ko": "접수일마다 필요한 만큼 나른다",
+    "en": "Move each batch as needed",
+    "ja": "受付日ごとに運ぶ",
+    "zh-CN": "按受理日分批搬",
+    "zh-TW": "按受理日分批搬"
+  },
+  "job_09_back": {
+    "ko": "번호표 뒷면에 연필로 작은 집이 그려져 있다. “글 못 읽는 분은 어디서 기다리세요?”",
+    "en": "A house is drawn on the ticket. “Where should people who can't read wait?”",
+    "ja": "番号札の裏に家の絵。「字が読めない方はどこで待ちますか」",
+    "zh-CN": "号码背面画着小屋。“不识字的在哪儿等？”",
+    "zh-TW": "號碼背面畫著小屋。「不識字的在哪裡等？」"
+  },
+  "job_09_back_a": {
+    "ko": "대기실에서 같이 안내한다",
+    "en": "Help in the waiting room",
+    "ja": "一緒に待合で案内する",
+    "zh-CN": "一起在等候室引导",
+    "zh-TW": "一起在等候室引導"
+  },
+  "job_09_back_b": {
+    "ko": "창구 안내를 그림으로 그린다",
+    "en": "Draw a counter guide",
+    "ja": "窓口案内を絵にする",
+    "zh-CN": "画窗口指引图",
+    "zh-TW": "畫窗口指引圖"
+  },
+  "job_10_work": {
+    "ko": "비가 그쳤다. 한쪽 벽만 마르지 않았다. 집주인이 내민 사진에는 그 부분이 잘려 있다.",
+    "en": "The rain stopped. One wall is wet. The owner's photo crops it out.",
+    "ja": "雨上がり、壁の片側だけ乾かない。大家の写真はそこが切れている。",
+    "zh-CN": "雨停了，半面墙没干。房东的照片恰好没拍那里。",
+    "zh-TW": "雨停了，半面牆沒乾。房東的照片恰好沒拍那裡。"
+  },
+  "job_10_work_a": {
+    "ko": "비 오는 날 다시 측정한다",
+    "en": "Measure again in rain",
+    "ja": "雨の日に再測定する",
+    "zh-CN": "雨天再测",
+    "zh-TW": "雨天再測"
+  },
+  "job_10_work_b": {
+    "ko": "오늘 사진에 미확인 구역을 쓴다",
+    "en": "Mark the unchecked area",
+    "ja": "未確認箇所を写真に記す",
+    "zh-CN": "在照片上标未查区",
+    "zh-TW": "在照片上標未查區"
+  },
+  "job_10_back": {
+    "ko": "중개사가 사진 두 장을 보냈다. 같은 방인데 물자국 높이가 달랐다.",
+    "en": "The agent sends two photos. Same room, different waterlines.",
+    "ja": "仲介者から写真が二枚。同じ部屋で水跡の高さが違う。",
+    "zh-CN": "中介发来两张照片。同一间房，水印高度不同。",
+    "zh-TW": "仲介傳來兩張照片。同一間房，水痕高度不同。"
+  },
+  "job_10_back_a": {
+    "ko": "줄자를 들고 함께 찾아간다",
+    "en": "Visit together with a tape",
+    "ja": "巻尺を持って同行する",
+    "zh-CN": "带卷尺一起去",
+    "zh-TW": "帶捲尺一起去"
+  },
+  "job_10_back_b": {
+    "ko": "바닥 기준선을 표시해 보낸다",
+    "en": "Mark the floor reference",
+    "ja": "床の基準線を示す",
+    "zh-CN": "标明地面基准线",
+    "zh-TW": "標明地面基準線"
+  },
+  "job_11_work": {
+    "ko": "떠나는 가게들의 장부를 내보내야 한다. 다음 달부터 서버 한 대가 빠진다.",
+    "en": "The departing shops need their ledgers. We lose a server next month.",
+    "ja": "解約店の帳簿が要る。来月からサーバーが一台減る。",
+    "zh-CN": "要导出退订店铺的账本。下月少一台服务器。",
+    "zh-TW": "要匯出退訂店鋪的帳本。下月少一台伺服器。"
+  },
+  "job_11_work_a": {
+    "ko": "다음 두 묶음도 미리 변환한다",
+    "en": "Convert two batches early",
+    "ja": "二組先まで変換する",
+    "zh-CN": "提前转换两批",
+    "zh-TW": "提前轉換兩批"
+  },
+  "job_11_work_b": {
+    "ko": "한 가게씩 확인하고 넘긴다",
+    "en": "Verify one shop at a time",
+    "ja": "一店ずつ確認する",
+    "zh-CN": "逐家确认后交付",
+    "zh-TW": "逐家確認後交付"
+  },
+  "job_11_back": {
+    "ko": "점주가 파일을 열었다. “왜 첫날에 단골이 한 명도 없죠?”",
+    "en": "The owner opens the file. “No regulars on day one?”",
+    "ja": "店主が開いた。「初日の常連が一人もいないのはなぜ？」",
+    "zh-CN": "店主打开文件。“第一天怎么一个熟客都没有？”",
+    "zh-TW": "店主打開檔案。「第一天怎麼一個熟客都沒有？」"
+  },
+  "job_11_back_a": {
+    "ko": "옛 장부를 같이 복원한다",
+    "en": "Restore the ledger together",
+    "ja": "一緒に帳簿を復元する",
+    "zh-CN": "一起还原旧账",
+    "zh-TW": "一起還原舊帳"
+  },
+  "job_11_back_b": {
+    "ko": "빠진 이름 찾는 법을 남긴다",
+    "en": "Explain the name lookup",
+    "ja": "名前の探し方を残す",
+    "zh-CN": "写下查找姓名的方法",
+    "zh-TW": "寫下查找姓名的方法"
+  },
+  "job_12_work": {
+    "ko": "야간조 명단에 새벽 교대가 늘었다. 반장이 빈 의자를 당겼다. “이쪽 화면은 제가 볼까요?”",
+    "en": "More dawn changes. The supervisor pulls up a chair. “I'll watch this screen?”",
+    "ja": "明け方の交代が増えた。班長が椅子を引く。「こっちは見ましょうか」",
+    "zh-CN": "凌晨换班多了。组长拉来椅子。“这块屏幕我看？”",
+    "zh-TW": "凌晨換班多了。組長拉來椅子。「這塊螢幕我看？」"
+  },
+  "job_12_work_a": {
+    "ko": "두 화면을 직접 대조한다",
+    "en": "Compare both screens alone",
+    "ja": "両方を自分で照合する",
+    "zh-CN": "自己核对两屏",
+    "zh-TW": "自己核對兩螢幕"
+  },
+  "job_12_work_b": {
+    "ko": "야간 배정은 반장과 나눈다",
+    "en": "Split night checks",
+    "ja": "夜勤分を分担する",
+    "zh-CN": "分担夜班检查",
+    "zh-TW": "分擔夜班檢查"
+  },
+  "job_12_back": {
+    "ko": "“사람이 둘인데 사번은 하나예요.” 반장이 손가락으로 화면의 같은 줄을 두 번 짚었다.",
+    "en": "“Two people, one ID.” The supervisor points twice to the same row.",
+    "ja": "「二人で一つの社員番号です」班長が同じ行を二度指した。",
+    "zh-CN": "“两个人，一个工号。”组长点了两次同一行。",
+    "zh-TW": "「兩個人，一個工號。」組長點了兩次同一行。"
+  },
+  "job_12_back_a": {
+    "ko": "교대 시간에 나란히 대조한다",
+    "en": "Check together at shift change",
+    "ja": "交代時に一緒に照合する",
+    "zh-CN": "换班时一起核对",
+    "zh-TW": "換班時一起核對"
+  },
+  "job_12_back_b": {
+    "ko": "중복을 잡는 규칙을 적는다",
+    "en": "Write a duplicate-ID rule",
+    "ja": "重複の判定条件を残す",
+    "zh-CN": "写下查重规则",
+    "zh-TW": "寫下查重規則"
+  },
+  "job_13_work": {
+    "ko": "영상을 멈추니 숟가락에 얼굴이 비친다. 광고주가 승인한 최종본이다.",
+    "en": "Pause it. A face in a spoon. The sponsor approved this cut.",
+    "ja": "止めるとスプーンに顔。広告主の承認済みだ。",
+    "zh-CN": "暂停后，勺子里映出人脸。这版广告主已通过。",
+    "zh-TW": "暫停後，湯匙裡映出人臉。這版廣告主已通過。"
+  },
+  "job_13_work_a": {
+    "ko": "반사된 장면을 전부 뒤진다",
+    "en": "Review every reflection",
+    "ja": "映り込みを全て調べる",
+    "zh-CN": "重查所有反光镜头",
+    "zh-TW": "重查所有反光鏡頭"
+  },
+  "job_13_work_b": {
+    "ko": "이 컷을 빼고 검수표를 보낸다",
+    "en": "Cut it and send the checklist",
+    "ja": "このカットを外し記録を送る",
+    "zh-CN": "删掉这段并交检查表",
+    "zh-TW": "刪掉這段並交檢查表"
+  },
+  "job_13_back": {
+    "ko": "편집본을 받은 사람이 물었다. “제 목소리도 알아볼까요?”",
+    "en": "The person in the edit asks, “Could they recognize my voice?”",
+    "ja": "編集版を見た本人が聞く。「声でも分かりますか」",
+    "zh-CN": "收到剪辑的人问：“声音也能认出来吗？”",
+    "zh-TW": "收到剪輯的人問：「聲音也能認出來嗎？」"
+  },
+  "job_13_back_a": {
+    "ko": "당사자와 소리를 다시 듣는다",
+    "en": "Listen together again",
+    "ja": "本人と聞き直す",
+    "zh-CN": "和本人再听一次",
+    "zh-TW": "和本人再聽一次"
+  },
+  "job_13_back_b": {
+    "ko": "지울 음성 구간을 적어 보낸다",
+    "en": "Send the mute timestamps",
+    "ja": "消音する時間を伝える",
+    "zh-CN": "发去静音时间点",
+    "zh-TW": "傳去靜音時間點"
+  },
+  "job_14_work": {
+    "ko": "설명회 참석자가 두 배가 됐다. 옆자리 직원이 빈 상담실 열쇠를 흔든다.",
+    "en": "Attendance doubled. A colleague holds up a spare room key.",
+    "ja": "説明会の人数が倍になった。同僚が相談室の鍵を振る。",
+    "zh-CN": "说明会人数翻倍。同事晃了晃空咨询室的钥匙。",
+    "zh-TW": "說明會人數翻倍。同事晃了晃空諮詢室的鑰匙。"
+  },
+  "job_14_work_a": {
+    "ko": "마지막 상담까지 내가 받는다",
+    "en": "See every client myself",
+    "ja": "最後まで自分で受ける",
+    "zh-CN": "自己接待到最后",
+    "zh-TW": "自己接待到最後"
+  },
+  "job_14_work_b": {
+    "ko": "상담실 두 곳을 나눠 쓴다",
+    "en": "Split into two rooms",
+    "ja": "二室に分ける",
+    "zh-CN": "分两室接待",
+    "zh-TW": "分兩室接待"
+  },
+  "job_14_back": {
+    "ko": "신입이 쓴 예시에는 보험금이 나오는 경우만 셋이다. 안 나오는 경우를 물으니 말이 멎었다.",
+    "en": "Three examples, all paid out. I ask about a denial. Silence.",
+    "ja": "新人の例は三つとも支払われる。対象外を聞くと黙った。",
+    "zh-CN": "新人举了三个能赔的例子。问到拒赔，他沉默了。",
+    "zh-TW": "新人舉了三個能賠的例子。問到拒賠，他沉默了。"
+  },
+  "job_14_back_a": {
+    "ko": "고객 역할로 상담을 맞춰 본다",
+    "en": "Play the client in rehearsal",
+    "ja": "客役で練習に付き合う",
+    "zh-CN": "扮客户一起练习",
+    "zh-TW": "扮客戶一起練習"
+  },
+  "job_14_back_b": {
+    "ko": "제외 사례를 한 장에 정리한다",
+    "en": "List exclusions on one page",
+    "ja": "対象外の例を一枚にする",
+    "zh-CN": "整理一页除外案例",
+    "zh-TW": "整理一頁除外案例"
+  },
+  "job_15_work": {
+    "ko": "본사가 이틀 먼저 문을 닫는다. 여기서 보내는 금요일 메일은 다음 분기에야 열린다.",
+    "en": "HQ closes two days early. Friday's mail will wait a quarter.",
+    "ja": "本社は二日早く閉まる。金曜のメールは翌四半期に開かれる。",
+    "zh-CN": "总部提前两天放假。周五的邮件下季度才会打开。",
+    "zh-TW": "總部提前兩天放假。週五的郵件下季才會打開。"
+  },
+  "job_15_work_a": {
+    "ko": "다음 분기 서류까지 당겨 보낸다",
+    "en": "Send next quarter's files now",
+    "ja": "来期の書類も先に送る",
+    "zh-CN": "提前寄下季度文件",
+    "zh-TW": "提前寄下季文件"
+  },
+  "job_15_work_b": {
+    "ko": "각 지사 영업일에 맞춰 보낸다",
+    "en": "Follow local business days",
+    "ja": "各支店の営業日に送る",
+    "zh-CN": "按各地工作日发送",
+    "zh-TW": "按各地工作日寄送"
+  },
+  "job_15_back": {
+    "ko": "현지 팀이 같은 상자에 찍힌 도장 두 개를 보냈다. 날짜가 하루 다르다.",
+    "en": "The local team sends two stamps on one box. A day apart.",
+    "ja": "現地から同じ箱の二つの印。日付が一日違う。",
+    "zh-CN": "当地团队发来同一货箱上的两枚印，差了一天。",
+    "zh-TW": "當地團隊傳來同一貨箱上的兩枚印，差了一天。"
+  },
+  "job_15_back_a": {
+    "ko": "양쪽 근무 시간에 맞춰 통화한다",
+    "en": "Join calls in both time zones",
+    "ja": "両方の時間帯で通話する",
+    "zh-CN": "按两地工作时间通话",
+    "zh-TW": "按兩地上班時間通話"
+  },
+  "job_15_back_b": {
+    "ko": "시차 환산표를 보내 준다",
+    "en": "Send a time-zone chart",
+    "ja": "時差表を送る",
+    "zh-CN": "发送时差表",
+    "zh-TW": "寄送時差表"
+  }
+}

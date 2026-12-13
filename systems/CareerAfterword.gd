@@ -24,15 +24,19 @@ static func _years() -> Array[Dictionary]:
 	var book := YEARS.records()
 	for i in YEARS.OPEN.size():
 		for key in book:
-			var start := _choice(key, YEARS.OPEN[i])
+			var start := _choice(key)
 			if start.is_empty() or key != str(start.job) + "_" + str(i + 1): continue
+			var calendar := YEARS.CLOCK.plan(start, i)
+			if calendar.is_empty(): continue
 			var chapter: String = start.get("chapter", key)
 			if not YEARS.TEXT.data.has(chapter) or not chapter.begins_with(str(start.job) + "_"): continue
-			var task := _choice(key + "_take" + str(int(start.pick)), YEARS.TAKE[i])
+			var task := _choice(key + "_take" + str(int(start.pick)), calendar.start)
 			if not _same(start, task): task = {}
-			var close := _choice(key + "_close", YEARS.CLOSE[i])
+			var review := _choice(key + "_review", calendar.review)
+			if not _same(task, review): review = {}
+			var close := _choice(key + "_close", calendar.finish)
 			if not _same(task, close): close = {}
-			years.append({"i": i, "start": start, "task": task, "close": close,
+			years.append({"i": i, "start": start, "task": task, "close": close, "review": review,
 				"line": YEARS.label(chapter, int(start.pick))})
 			break
 	return years
@@ -46,7 +50,7 @@ static func route() -> String:
 	var fourth := YEARS.row(id + "_2_close")
 	var fifth := YEARS.row(id + "_3_close")
 	if fourth.get("chapter") != "mentor" or fifth.get("chapter") != id + "_signature": return ""
-	if fourth.get("week") != 186 or fifth.get("week") != 226: return ""
+	if fourth.week != YEARS.schedule(1).get("finish") or fifth.week != YEARS.schedule(2).get("finish"): return ""
 	if YEARS.assignment(1).get("pick") != 0 or YEARS.assignment(2).get("pick") != 0: return ""
 	if fourth.pick == 0 and fifth.pick == 0: return "career_climber"
 	if fourth.pick == 1 and fifth.pick == 1 and YEARS.assignment(2).get("shared", false):
@@ -85,6 +89,8 @@ static func _notebook(years: Array[Dictionary]) -> String:
 			notes.append(_line("moved") % [str(job.get("name", "")), item.line])
 		elif item == first or item.i < 2 or not _same(first.start, last.start):
 			notes.append(_line("slip" if notes.is_empty() else "next") % item.line)
+		if not item.review.is_empty():
+			notes.append(YEARS.CLOCK.text("note") % YEARS.label(item.review.chapter, int(item.review.pick)))
 	return "\n".join(notes)
 
 
@@ -152,6 +158,8 @@ static func read() -> Dictionary:
 			if last.start.get("chapter") == id + "_3":
 				people.append(_line(id + "_trace" + str(int(last.start.pick))))
 			people.append(_line(id + "_after" + which))
+			if not last.review.is_empty():
+				people.append(YEARS.CLOCK.text("echo" + str(int(last.review.pick))))
 			if years.any(func(y): return y.task.get("covered", false) and not y.close.is_empty()):
 				people.append(_line("shelter"))
 		elif not last.task.is_empty() and not last.close.is_empty():

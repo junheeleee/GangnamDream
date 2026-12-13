@@ -110,9 +110,7 @@ const RETURNS := ["arc_year2_scene", "arc_year3_scene", "arc_year4_scene", "arc_
 
 static func project(week: int, track: String) -> String:
 	if founder(): return "support" if not GameState.flags.get("startup_exit", false) and week == 164 and answer("invoice") == 1 and answer("hiring") >= 0 else ""
-	if week in YEARS.OPEN:
-		var id := YEARS.prefix(YEARS.OPEN.find(week))
-		if not id.is_empty(): return id
+	if week in YEARS.OPEN and not YEARS.prefix(YEARS.OPEN.find(week)).is_empty(): return ""
 	if track in ["store", "office", "rider", "field"]: return track + "_case" + str(PROJECT_WEEKS.find(week))
 	if not GameState.current_job.is_empty(): return "case" + str(PROJECT_WEEKS.find(week))
 	return ""
@@ -138,9 +136,12 @@ static func year_memory(event_id: String, text: String) -> String:
 	if i < 0 or not GameState._full_story_run(): return text
 	for id in book():
 		var row: Dictionary = book()[id]
-		if int(row.week) != PROJECT_WEEKS[i] or int(row.week) > GameState.turn: continue
+		if int(row.week) > GameState.turn: continue
 		if YEARS.TEXT.data.has(id):
-			return text + "\n" + YEARS.memory(id)
+			if i > 0 and id == str(row.job) + "_" + str(i) and YEARS.CLOCK.valid_start(row, i - 1):
+				return text + "\n" + YEARS.memory(id)
+			continue
+		if int(row.week) != PROJECT_WEEKS[i]: continue
 		var key := str(id) + "_echo" + str(int(row.pick))
 		if WORDS.data.has(key): return text + "\n" + line(key)
 	return text
@@ -211,7 +212,7 @@ static func scene(week: int) -> Dictionary:
 	if key.is_empty() or book().has(key): return {}
 	var where := "found" if founder() else ("office" if track.is_empty() else track)
 	if key in ["table", "ledger", "reserve"]: where = "money"
-	if YEARS.TEXT.data.has(key) or key.ends_with("_close"):
+	if YEARS.TEXT.data.has(key) or key.ends_with("_close") or key.ends_with("_review") and key.begins_with("job_"):
 		return YEARS.scene(week, key, line("work_terms"), BG[where])
 	var prompt := context(key, track) + line(key)
 	if key == "shop_books" and _breakfast(): prompt += "\n" + line("breakfast")
@@ -320,7 +321,7 @@ static func commit(week: int, id: String, pick: int) -> String:
 		"ledger", "table", "reserve":
 			if a: GameState.modify_stat("mental", 3)
 			else: GameState.modify_stat("investment_skill", 1)
-		_ when YEARS.TEXT.data.has(id) or id.ends_with("_close"):
+		_ when YEARS.TEXT.data.has(id) or id.ends_with("_close") or id.ends_with("_review") and id.begins_with("job_"):
 			records[id]["chapter"] = day.chapter
 			personal = YEARS.resolve(week, pick, records[id])
 			gain = records[id].get("gain", 0)
@@ -353,7 +354,7 @@ static func commit(week: int, id: String, pick: int) -> String:
 
 
 static func label(key: String, pick: int) -> String:
-	if YEARS.TEXT.data.has(key) or key.ends_with("_close"): return YEARS.label(book().get(key, {}).get("chapter", key), pick)
+	if YEARS.TEXT.data.has(key) or key.ends_with("_close") or key.ends_with("_review") and key.begins_with("job_"): return YEARS.label(book().get(key, {}).get("chapter", key), pick)
 	return line(key + ("_a" if pick == 0 else "_b"))
 
 
