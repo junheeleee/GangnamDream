@@ -71,6 +71,7 @@ func _ready() -> void:
 	if BGMPlayer._current_ambience_key != "car" or not BGMPlayer._ambience_player.playing:
 		_failures.append("private location lost its inert room tone")
 
+	await preload("res://tools/AudioMixClock.gd").stop_and_drain(get_tree())
 	if _failures.is_empty():
 		print("MORAL_AMBIENCE_CHECK_OK profiles=%d neutral=%.2f dark=%.2f deep=%.2f" % [
 			BGMPlayer.HUMAN_AMBIENCE_TRACKS.size(), neutral_human_db,

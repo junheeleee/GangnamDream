@@ -14,7 +14,7 @@
 | 품질 게이트 | 기존 출시 조건에 [이야기·사람/도박/투자 세 갈래](docs/DECISIONS.md#2026-11-15-정식판-세-갈래-필수--사용자-결정)와 [시스템 기준](docs/SYSTEMS_DESIGN.md) 추가. 12월 목표 철회, 새 날짜는 사용자. |
 | 최근 검증 | [48주 선택과 생활](docs/queue_archive/ORDER-841-FIRST-YEAR-AGENCY.md) · [1~5년 차](docs/queue_archive/ORDER-841-YEARS-1-5-CONTINUITY.md). [731](docs/queue_active/ORDER-731.md). |
 | 바로 다음 | [844](docs/queue_active/ORDER-844.md) 창업·경제, [첫 플레이](docs/queue_active/ORDER-843.md)와 사실 장부 원고. |
-| Mac | [수치 .12](docs/queue_archive/ORDER-844-STATUS.md) 통장·결산·투자·도박 통일, 옛 AP 카드 정리. |
+| Mac | [음악 .13](docs/AUDIO_QA.md) 활동 7곡·인물·수첩. [수치 .12](docs/queue_archive/ORDER-844-STATUS.md) 통장·결산·투자·도박 통일, 옛 AP 카드 정리. |
 | 열려 있는 사람 게이트 | [`human_gates.json`](docs/human_gates.json)의 공개 GO1·역사 OPEN45와 [`agent_review_decisions.json`](docs/agent_review_decisions.json)의 내부 판정을 보존한다. OPEN45 전부 닫기는 현재 출시 조건이 아니다. 사람 1명 2~3시간 플레이·최종 출시 판정은 사용자이며 아직 발급하지 않았다. |
 | 상점 | [832 대가 중심 A안](docs/queue_archive/ORDER-832.md) 5언어 로컬 초안. 실제 화면 6장·KO/EN 30/60초 영상 4개는 검토본. 최종 촬영·청취·사람 검수 별도, 업로드0. |
 | 자산 조달 | **외주 0원.** 인물 디자인·작곡·UI 아트·유료 서체를 사지 않고 Codex와 무료 라이선스(임베딩이 허용된 OFL·CC0 등)로만 만든다. 인력·구매를 전제한 계획을 세우지 않는다. 생성 자산의 결함은 품질이 아니라 평균성이므로 동일 후처리·고정 서명·채택률로 이긴다. 정본은 `docs/DECISIONS.md` 2026-07-30 항목이 소유한다. |

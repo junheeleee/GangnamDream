@@ -1,6 +1,6 @@
 # CODEX_QUEUE.md — Codex 작업 대기열·실행 스펙
 
-[~] [843 활동과 인물 음악](queue_active/ORDER-843.md) · 현재 본편과 데모 · 로컬 편곡과 게임 검증
+[x] [음악](AUDIO_QA.md)
 
 [x] [첫해 경마](queue_active/ORDER-839.md)
 

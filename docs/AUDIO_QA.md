@@ -22,14 +22,14 @@ The sound must belong to the same work as the `Gangnam Ink` visual direction.
 
 | Class | Count | Runtime owner |
 |---|---:|---|
-| BGM | 23 | `autoloads/BGMPlayer.gd` |
+| BGM | 31 | `autoloads/BGMPlayer.gd` |
 | Ambience | 51 | `autoloads/BGMPlayer.gd` (41 inert/place + 10 human-presence layers) |
-| SFX | 81 | `autoloads/AudioManager.gd` |
-| **Total** | **155** | one provenance-tracked recording/sample master each |
+| SFX | 86 | `autoloads/AudioManager.gd` |
+| **Total** | **168** | one provenance-tracked recording/sample master each |
 
 The café doorbell uses the opening ring from 3bagbrew’s real shop entrance recording, cropped to 1.2 seconds. Source and CC0 terms are in the manifest. [shop_door_bell.wav](https://freesound.org/people/3bagbrew/sounds/57743/)
 
-The 156 current masters include 23 scores (piano and bowed cello), 51 field-recorded ambience beds and 82 recorded physical, UI and gameplay effects. `assets/audio/AUDIO_SOURCE_MANIFEST.json` records the exact source and transform for every file, and `tools/audio_source_audit.py` rejects synthesized provenance, code, and known source-to-scene substitutions.
+There are 168 distinct masters. The 53 ambience keys share 51 recordings. The 31 music tracks include four lobby-only tracks. The 86 effects include separate lift, landing, heavy landing and handover recordings. `assets/audio/AUDIO_SOURCE_MANIFEST.json` records the exact source and transform for every file, and `tools/audio_source_audit.py` rejects synthesized provenance, code, and known source-to-scene substitutions.
 
 The first connected call at the rainy stop plays a short mono television cue through the handset. Its level drops within the first source paragraph. Advancing to Father's question cuts any remaining tail. The same rain stays under both lines.
 
@@ -209,7 +209,7 @@ The seven base tracks cover title, routine, crisis, and endings. Five authored p
   housing state.
 - `full_run_audio_audit.py` traces two deterministic 240-week representative
   routes in Korean and English. The 960 traced weeks cover all five chapters,
-  authored peaks, profiled connective weeks, explicit score entrances, seven
+  authored peaks, profiled connective weeks, explicit score entrances, eight
   activity owners, and two ending families with exact locale parity.
 - This trace proves catalog ownership, route coverage, and deterministic
   continuity contracts. It is not a human full playthrough and cannot approve
@@ -219,12 +219,28 @@ The seven base tracks cover title, routine, crisis, and endings. Five authored p
 
 Chapter 1's Hyunsu failure line is intentionally ambience-only. The exam and formal result use the goshiwon hallway with Minjun alone; later messages and the new-path call resolve the player's live housing and mark Hyunsu as remote. The goshiwon farewell keeps the hallway bed and the immediate first night changes to the new home's room tone. None of these eight connective scenes may restart or borrow the generic lo-fi score.
 
+## Character, credits and activity playback
+
+The opening notebook performance keeps its original timing, bedside excerpt and coda. Daeun has a rising harp phrase in triple time. Jiyeon hesitates on the same pitch in four. Family calls can replace another mood cue within the existing monthly allowance. Seven former decision cues now yield to room tone. Seven more follow the character, grief, family or wonder in the scene. The credits reprise is reserved for nine personal endings. It enters on page 1, after the initial ending card. Dark endings keep their own score.
+
+Twenty-one arrangements use acoustic VSCO 2 CE recordings. Their stereo room return was bounced through Logic Pro ChromaVerb at 44.1 kHz and 24 bits, Room 1.10 s, predelay 18 ms, dry 0%, wet 100%, no normalization. Check each inter-track tail for any metronome pulse before mixing. The return is high-passed at 140 Hz and mixed against the dry RMS at −20 dB for activities, −17 dB for most story cues and −14 dB for the longest emotional spaces. The audio builder verifies and preserves these approved masters, the table trim and the four contact edits. It needs the delivered masters in addition to the earlier source libraries.
+
+| Scene | Entry and exit |
+|---|---|
+| Market | Trading starts on entry. Buying and selling have separate transients. Orders keep the playhead. |
+| Scalping | Start at the timed round. Fade to room tone at settlement. |
+| Logistics, convenience, delivery | Let the first shift establish its handling sounds for six seconds. Subsequent shifts can start immediately. Keep the playhead across repeated shifts. Desk duty shares the market cue. |
+| Hold'em | Enter at table setup, leaving the debt scene quiet. Use subdued room and card levels. |
+| Racetrack | Play during betting and release the music at countdown. One dedicated voice carries the gallop recording, leaving the pool free for the finish and payout. |
+
+For regression, capture the Godot master output as well as checking resource keys. Match the gain for both sides of each comparison. Check first entry, repeat entry, switching tasks, pausing and leaving. Use a real-time audio clock for playback-position assertions.
+
 ## Jeongseon Casino Music
 
-Jeongseon is the only current activity that owns continuous music. `casino_floor` and `casino_table` are two arrangements of one 92 BPM, 16-bar, 41.74-second motif. They share harmony, melody, loop metadata, and playback phase:
+Jeongseon keeps two phase-aligned layers. `casino_floor` and `casino_table` are two arrangements of one 92 BPM, 16-bar, 41.74-second motif. They share harmony, melody, loop metadata, and playback phase:
 
 - The floor arrangement leaves space for room tone and restrained human presence.
-- The table arrangement adds a low pulse and muted offbeats without replacing chip, card, dice, wheel, or reel transients. Its integrated level is 2.0 LU above the floor arrangement, enough to increase pressure without becoming a separate song.
+- The table arrangement adds a low pulse and muted offbeats without replacing chip, card, dice, wheel, or reel transients. The trimmed table mix measures 1.7 LU above the floor arrangement.
 - Entering any of the six tables inherits the floor playback position. Returning to the hub inherits it back. Re-entering the same layer never rewinds.
 - Leaving Jeongseon fades the score out once, then restores housing and seasonal ambience. The AP hub cannot remain audible under the casino.
 
@@ -245,14 +261,14 @@ The old `casino_card/casino_coin/casino_spin/casino_reel` set remains only as co
 | Big Wheel | wheel bed + speed-varying `big_wheel_tick` pointer impacts |
 | Racetrack | `chip_place` → `race_gate` → varied `horse_gallop` → `race_crowd_rise` → `race_finish` |
 
-Repeated deal, tick, dice, and hoof sounds use bounded pitch variation and per-key cooldowns. They must read as natural variation, never as musical randomization.
+Repeated deal, tick and dice sounds use bounded pitch variation and per-key cooldowns. The horse recording runs at 0.91 to 1.10 times its natural speed. They must read as natural variation, never as musical randomization.
 
 ## Ambience Ownership
 
-- Jeongseon hub and standalone Hold'em own `casino` ambience while open.
+- Jeongseon owns `casino`. Standalone Hold'em uses its own quieter `holdem` routing.
 - Racetrack owns `racetrack` ambience.
 - Trading, scalping, and job hunt own `office` ambience.
-- Part-time work selects `convenience`, `street`, or `office` from its actual mode.
+- Part-time work selects `warehouse`, `convenience`, `street` or `office` from its actual mode.
 - Closing an activity restores housing and season ambience. A stale child overlay cannot clear the current owner.
 - Opening settings changes gain only; it does not restart BGM or ambience.
 - A choice-owned `result_background` may declare KO-only `result_ambience`. The ambience changes in the same frame as the revealed result location without restarting punctuation music; `current_housing` resolves to the live room/one-room/apartment bed.

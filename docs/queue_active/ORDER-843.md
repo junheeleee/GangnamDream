@@ -67,11 +67,7 @@ Claude 선행 작업: `scenes/fx/` 아래 공용 상호작용 위젯과 사건 �
 - 우선 교체: UI 확인·포커스 계열, 휴대폰 진동·알림, 종이·펜, 스캐너, 키패드, 결정음. 사용자 지적: "클릭음 구분감".
 - 검수: 같은 장면 녹화로 이전/이후 청취. 최종 청취는 사람.
 
-## 2026-12-13 실악기 편곡과 활동 음악
-
-[~] 착수 — 만지는 파일: assets/audio/의 BGM·활동음·환경음과 import 및 출처 원장, assets/{game,scene}_audio_manifest.json, autoloads/{AudioManager,BGMPlayer}.gd, scenes/{MainGame,TradingFloor,ScalpingGame,RaceTrack,HoldemClub}.gd, scenes/ui/{FreeActivities,WorkShift,ServiceShift}.gd, tools/{third_party_notice_audit,audio_source_audit,build_sample_audio_assets,game_audio_contract_check,scene_audio_contract_check}.py, tools/{GameAudioContractCheck,BGMContinuityCheck}.gd, tools/public_year_one_scope.json(데모 누락 방지), content/meta/{release_content_inventory,third_party_notices}.json, docs/{CODEX_QUEUE,WORK_LOG,AUDIO_QA,RELEASE_CONTENT_INVENTORY}.md, 이 사양과 CLAUDE.md. 요청 범위는 음악과 직접 겹치는 소리, 편곡과 검증이다. 출시 승인과 외부 게시를 포함하지 않는다.
-
-## P2b — 음악 (Suno, 사용자 결정 2026-12-01)
+## P2b — Suno (사용자 결정 2026-12-01)
 
 **보류(사용자 2026-12-02):** 최종 음악은 사용자가 게임 완성본을 직접 플레이하고 느낀 뒤 만든다. 체험판 RC와 외부 시험은 기존 곡으로 진행하며, 아래 큐시트는 그때의 출발점이다.
 
@@ -159,7 +155,9 @@ Claude 선행 작업: `scenes/fx/` 아래 공용 상호작용 위젯과 사건 �
 
 [첫 반년·1년판 평론 검수](../queue_backlog/DEMO-REVIEW-2026-12-07.md)
 
-## Codex 의견 (2026-12-11)
+## Codex 의견 (2026-12-11~13)
+
+[x] [음악 .13](../AUDIO_QA.md)
 
 [x] 공개 2026.12.11.3 세 패키지. 5언어 W48, 편의점 세 경로 W49 승계. [증거](../queue_archive/ORDER-844-DEC11-FINAL.md).
 

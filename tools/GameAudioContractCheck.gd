@@ -69,8 +69,7 @@ func _release_audio_for_exit() -> void:
 			(raw_player as AudioStreamPlayer).stream = null
 	AudioManager._sounds.clear()
 	await AudioManager.drain_pending_timers_for_exit()
-	for _release_frame in range(4):
-		await get_tree().process_frame
+	await preload("res://tools/AudioMixClock.gd").drain(get_tree())
 
 func _detach_audio_streams(root: Node) -> void:
 	if root is AudioStreamPlayer:
