@@ -153,5 +153,5 @@
 
 ## 2026-12-14 · 다섯 해의 기억
 
-[~] 착수 — C1·C2·C6 10유형 검증 및 결말·생활 개선. 범위 fbb5b6476. 추가 — tools/{arc_flow_sim.py,audit_scope.json}, content/events*/arc_pre_ending.json, content/meta/full_game_localization.json. W235→240 시간과 교제 간격 검증.
-추가 — tools/holdem_tutorial_ui.py. 기존 BGM 인자 추가만 달라진 소비자 지문 대조.
+[x] 구현 — 범위 fbb5b6476, d61a2d7d9, f04d87710. 제목·첫 장면·후일담, 손익, 교제, 숙련·겸업, 생활과 공동창업. [기준](../BALANCE.md) · [실측](../WORK_LOG.md).
+[~] 초면 관찰 — 월세, 네 번째 근무, 지원, 결산, 결말의 이유. 관찰지 준비. 본인 구두 확인과 플레이 기록은 미수집.
