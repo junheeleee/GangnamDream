@@ -7,6 +7,12 @@
 설계·판정: Claude(이 문서). 구현·데이터·자산·빌드: Codex.
 선행: [843 Codex 지시 0](ORDER-843.md)(PR #62 회귀 3건 수리·병합). 그 뒤 이 오더가 843보다 먼저 간다.
 
+## 2026-12-13 직접 근무와 생존 · C1 C6
+
+[~] 착수 — 만지는 파일: systems/LivingBudget.gd, systems/FullStoryFlow.gd, systems/BodyTide.gd, scenes/MainGame.gd, scenes/ui/WorkShift.gd, scenes/ui/ServiceShift.gd, scenes/ui/LivingPlan.gd, scenes/ui/Passbook.gd, locale/first_shifts.json, tools/ChapterStoryCheck.gd, tools/YearOneDemoCheck.gd, tools/FullGameRuntimeTrace.gd, tools/FounderSeries.gd, tools/SceneDirectionCheck.gd, docs/BALANCE.md, docs/DECISIONS.md, docs/INPUT_MATRIX.md, docs/CODEX_QUEUE.md, docs/WORK_LOG.md, CLAUDE.md 및 이 사양.
+
+사용자 지시로 주 5회와 기본 일당을 유지한다. 연속 근무의 부담과 휴식, 생활비 부족, 숙련과 정확도, 마감 예상 및 과로 확인을 묶어 구현한다. 위험한 근무를 모르고 확정하지 않도록 한다. 동일 경로 재생과 언어별 UI 및 정산 회귀를 확인하고 자동 입력과 사람의 체감은 분리한다.
+
 ## 왜 지금인가 (실측 2026-12-01, `claude/game-launch-prep-5l8u32` `817ee33f`)
 
 체험판에서 만든 몰입 장치가 체험판 전용 상수로 묶여 있다. 이대로 M06까지 다듬으면 본편으로 넓힐 때 다시 짜야 한다.
