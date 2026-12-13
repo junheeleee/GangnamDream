@@ -4,7 +4,6 @@ extends RefCounted
 const LIFE := preload("res://systems/LifeDecisions.gd")
 const FILM := preload("res://systems/YearOneFilm.gd")
 const BOOK := "gangnam_boulevard_final_notebook"
-const DESK := "finale_notice_desk"
 const BUS := "sinchon_bus_stop_distant_bus_night"
 
 
@@ -94,7 +93,7 @@ static func edition(ending: Dictionary, work: Dictionary) -> Dictionary:
 		missed += int(row.get("short", false))
 	var gigs := GameState.current_job.is_empty() and shifts >= 240
 	if id == "with_daeun" and couple != "":
-		focus = couple
+		focus = "two" if career == "new" and couple in ["fear", "tomorrow"] else couple
 	elif id == "ordinary_life" and career == "" and father != "":
 		focus = father
 	elif absi(money.get("net", 0)) >= 5000000 and (career == "" or id == "sangchul_reckoning"):
@@ -106,9 +105,12 @@ static func edition(ending: Dictionary, work: Dictionary) -> Dictionary:
 		shown.title = LIFE.line(focus + "Title")
 	var title: String = shown.get("title", "")
 	var after := PackedStringArray()
+	work["father_reviewed"] = father != ""
+	var dinner := GameState.FOUNDER_CONTRACT.choice(240)
+	if career == "sold" and dinner in [0, 1, 2]: after.append(LIFE.line("dinner" + str(dinner)))
 	var verses: Array[String] = []
 	var images: Array[String] = []
-	for key in [focus, father, career]:
+	for key in [focus, father, couple if focus == "two" else career]:
 		if key.is_empty() or key in verses: continue
 		verses.append(key)
 		images.append(BUS if key == father else ("office_night" if key == career else BOOK))
@@ -121,7 +123,7 @@ static func edition(ending: Dictionary, work: Dictionary) -> Dictionary:
 		var key: String = money.kind + ("Loss" if money.net < 0 else "Win")
 		var note := LIFE.line(key) % LIFE.won(absi(money.net))
 		var decision: Dictionary = LIFE.notes().get(str(int(money.week)) + str(money.kind), {})
-		if not decision.is_empty():
+		if not decision.is_empty() and decision.net == money.net:
 			note += " " + LIFE.line(("repay" if money.net < 0 else "windfall") + str(int(decision.pick)))
 		after.append(note)
 	var last: Dictionary = LIFE.notes().get("last", {})
@@ -129,13 +131,15 @@ static func edition(ending: Dictionary, work: Dictionary) -> Dictionary:
 		var kept := 0
 		var paid := 0
 		for row in LIFE.notes().values():
-			if LIFE.COST.has(row.id):
+			if row.id in LIFE.MEALS.values():
 				kept += int(row.pick == 0)
 				paid += int(row.cost)
 		after.append(LIFE.line("chair" + str(int(last.pick))) + " " + LIFE.line("tally") % [kept, LIFE.won(paid)])
+	if missed > 0 and last.get("pick") == 0:
+		after.append(LIFE.line("fedAgain"))
 	if missed > 0:
 		work["summary"] = LIFE.line("hungry") % missed
-	elif shifts > 0:
+	elif shifts >= 144:
 		work["summary"] = LIFE.line("clock") % shifts
 	work["aftermath"] = after
 	for i in range(verses.size() - 1, -1, -1):
@@ -148,7 +152,7 @@ static func edition(ending: Dictionary, work: Dictionary) -> Dictionary:
 	# only generic prose that guesses the rent, employer or wedding status.
 	if id == "ordinary_life":
 		shown.description = LIFE.line("room") + "\n\n" + LIFE.line("gig" if gigs else "evening") + "\n\n" + LIFE.line("rainEnd")
-	if id == "with_daeun" and couple == "promise":
+	if id == "with_daeun" and couple == "promise" and shown.has("description_if_known"):
 		shown.description_if_known["daeun_married"] = LIFE.line("waiting")
 	if id == "healthy_retirement" and contract() >= 0:
 		shown.description = LIFE.line("bank") + "\n\n" + LIFE.line("jog")

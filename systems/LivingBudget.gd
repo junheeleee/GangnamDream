@@ -44,6 +44,7 @@ const PIECES := {"base": 5, "relief": 9, "intro": 7, "dock": 10, "night": 24, "e
 const BASE_WORK := "warehouse_basics"
 const CLEAN_REQUIRED := 3
 const MASTER_REQUIRED := 24
+const VETERAN_REQUIRED := 48
 const EVENINGS := preload("res://systems/LifeDecisions.gd")
 const BATCH := {"base": 3, "relief": 5, "dock": 6, "night": 9, "extra": 7, "regular": 6, "cover": 5, "store": 5, "day": 7, "early": 2, "delivery": 2}
 # The regular weekly routine already grants recovery and charges its base
@@ -124,7 +125,7 @@ static func practice(kind: String, pending := "", errors := 0) -> Dictionary:
 				seen = true
 			if not bad:
 				clean += 1
-				if clean >= (MASTER_REQUIRED if GameState.turn >= 97 else CLEAN_REQUIRED):
+				if clean >= (VETERAN_REQUIRED if GameState.turn >= 145 else (MASTER_REQUIRED if GameState.turn >= 97 else CLEAN_REQUIRED)):
 					return {"clean": clean, "recheck": last_bad}
 	return {"clean": clean, "recheck": last_bad and clean >= CLEAN_REQUIRED}
 
@@ -135,6 +136,8 @@ static func load_size(kind: String, passed: int, pending := "", errors := 0) -> 
 	if BATCH.has(kind):
 		var progress := practice(kind, pending, errors)
 		if progress.clean >= CLEAN_REQUIRED:
+			if progress.clean >= VETERAN_REQUIRED:
+				return 1 + int(progress.recheck)
 			if progress.clean >= MASTER_REQUIRED:
 				return 2 + int(progress.recheck)
 			var receipts: Dictionary = GameState.flags.get("career_decisions", {})

@@ -113491,14 +113491,6 @@
         "source_sha256": "d8e36d60a69bfa703f623b3fc02c599c8ab76fff1bbbe0708f3e448d11ca62be",
         "target_sha256": "32d0272a983705ee97c49580c0d24eb0363fac8cb5440cdd6e86b7939c9b4469"
       },
-      "ui:아버지 아크를 아직 시작하지 않았습니다.:/아버지 아크를 아직 시작하지 않았습니다.": {
-        "source_sha256": "221b487ec07fc30cb1377db12f0cf648683da3e3b7478ab61fab898d81d73a2f",
-        "target_sha256": "43fb2ede9263766cddb0d2d5f2f81e965ea5446b0de5aee629590cca54312b60"
-      },
-      "ui:아직 만나지 못한 이야기가 %d개 더 있습니다.:/아직 만나지 못한 이야기가 %d개 더 있습니다.": {
-        "source_sha256": "8878d31ba2640e5e9d1785d87ebdada1ec6de173e17ce3a64bdef78fd785a3fb",
-        "target_sha256": "fc87f06bfcfd13995d7acdf2e17cba747bd677f16b874c9321dfdcc280f43abb"
-      },
       "ui:아파트 입성:/아파트 입성": {
         "source_sha256": "e8d420977f509c2480cff35ab4b236ada61deec7b7cb8e3ba6f4ac7685c2c1fa",
         "target_sha256": "d55adadd0acf9a2eb534fadb2a4898c53b759556923bf17f01fe356aee18eee0"
@@ -113515,10 +113507,6 @@
         "source_sha256": "2bdc82eff20f8a56f0d749b2191ae2fa1e7a6d0d590b3eaedb44fe507849fc1a",
         "target_sha256": "2ff60c894e8c1c9a0273e0fb8e71d86b27e552f33342c38110525b41afc5aa37"
       },
-      "ui:이번 삶에서 한지연을 만나지 못했습니다.:/이번 삶에서 한지연을 만나지 못했습니다.": {
-        "source_sha256": "98f2189e51e476a053f478c93b2cf69d5d0ac3144adc7db31a9a813ba399eef4",
-        "target_sha256": "b6de664bb195b22e40826843fe99daa3c2066ed8252cb65957a465a62798963f"
-      },
       "ui:정계 진출:/정계 진출": {
         "source_sha256": "b09bcc72c0f0cb3b00200a5f575a93b999b922d4daff60aed36c2008edf4b528",
         "target_sha256": "4e182b302735e9af1f3740bab3a83d3e75aa5aa27aff1dc360d8cda505c03a51"
@@ -113526,14 +113514,6 @@
       "ui:창업 도전:/창업 도전": {
         "source_sha256": "d3c7c0771c4bc3a12637a43933a15c258e5181ab558bab80f253ce5ff8cabc44",
         "target_sha256": "2d7205b8c8975db88516802b6fe1f03135e9501d575c7d495932505fd817fa51"
-      },
-      "ui:창업 이야기 — 아이디어 하나로 엑싯까지, 아직 만나지 못했습니다.:/창업 이야기 — 아이디어 하나로 엑싯까지, 아직 만나지 못했습니다.": {
-        "source_sha256": "611af0cc743bf3c34b39345cb4268011cd617c7de253124e20ea6498d352509e",
-        "target_sha256": "3d83b1e0c15132759ce006c264640e54c0b1fff8ceca37aa1d61ebf0470db8d8"
-      },
-      "ui:창업과 크리에이터 이야기, 둘 다 아직 만나지 못했습니다.:/창업과 크리에이터 이야기, 둘 다 아직 만나지 못했습니다.": {
-        "source_sha256": "ba07d6f65fa1a9c8524e614ee28c645979a81af23a3b8116d799d219530d487d",
-        "target_sha256": "7861ee62d05643d95ee9a2f764ba1863f21fa6789f06696088e3a706da93d0ea"
       },
       "ui:최종 자산: %s  (목표 달성률 %d%%):/최종 자산: %s  (목표 달성률 %d%%)": {
         "source_sha256": "1a408567af1bd84e368fa4d933f3e389ed61779886ba851ee36ed2c7d9f4a25b",
@@ -113547,10 +113527,6 @@
         "source_sha256": "4a180dda16b2880ddfcb5a5cc68d2122168e10b528066e77f0081f096a3d3a67",
         "target_sha256": "4cc7c59d64e14a5d7b1fb1ae7a8b1a5273c226256349fc93801b0c69a81b48a1"
       },
-      "ui:크리에이터 이야기 — 구독자 100만까지, 아직 만나지 못했습니다.:/크리에이터 이야기 — 구독자 100만까지, 아직 만나지 못했습니다.": {
-        "source_sha256": "42a8a5ae609fd4a42755fe3f777715dc65dd0f09d638e08248530bbd4a7afcef",
-        "target_sha256": "cfc166c56b4dc8413e0bace8b082d2b35224908538b766854099cdee5ac15c3d"
-      },
       "ui:크리에이터 활동 시작:/크리에이터 활동 시작": {
         "source_sha256": "b13c0d497bb63e19dced5be4c99bb0fce62bdf9b4122757fd9b1e46e4a3288de",
         "target_sha256": "6ed020c4123a282aff46bbd2f7e64be31b843515523d1520cb6e19470c77adda"
@@ -113562,10 +113538,6 @@
       "ui:플레이어: %s  |  33세 → %d세  |  %d개월:/플레이어: %s  |  33세 → %d세  |  %d개월": {
         "source_sha256": "5736d77b589e66414cf025dc7ba724594b5f558c8b8ff25db63b9515a1db3219",
         "target_sha256": "3189513f5f2530590514b713fde5616e83f92e17f9baf2775b4ab031c381acb9"
-      },
-      "ui:한지연의 진실을 끝까지 보지 못했습니다.:/한지연의 진실을 끝까지 보지 못했습니다.": {
-        "source_sha256": "832ab5db250dc5f3dfbe1b354f2185c5e6b2f8c07d855d66b2de53776a96a3e2",
-        "target_sha256": "845bfa24b2ac9175c33fc7c1340443334e4cff9e43f884ce38cad44c3576e27e"
       },
       "ui:%s 멘토: 투자 인사이트 +20만원 가치:/%s 멘토: 투자 인사이트 +20만원 가치": {
         "source_sha256": "d02dee2a2e4c948ae713c34516a0c5185b49614b6dc9013656f75263660b44f8",
@@ -114419,18 +114391,6 @@
         "source_sha256": "7af19af19403433b351eb70891b8f77e3dcb07dc23017b34461a6be6bd9b1555",
         "target_sha256": "1a350dd6e94159a25364fc739418d8041281229915232621352a71266a5efe7a"
       },
-      "ui:강한 악재:/강한 악재": {
-        "source_sha256": "63b0ddcadfab71e369494fbb1535e12442fd1af6683c4f1dbc235d923055e19d",
-        "target_sha256": "46081e7a2a154b4156631cca6e480b8b5ff48a3cb3d32c88f25a21f52e39d9e8"
-      },
-      "ui:강한 호재:/강한 호재": {
-        "source_sha256": "e51bf44fc618315690648ced3a222eb04ed39356e540c04d7e47e19f524d6991",
-        "target_sha256": "78e17cadc7902d5ab49c8bd81f293704ee89e75be43478d07bfbe77e336393ce"
-      },
-      "ui:루머:/루머": {
-        "source_sha256": "ce3a6e84e7bc59de477a9a3c8f9262a13ab705fbc2270679c92c78b3ee9df4b4",
-        "target_sha256": "74871472be46d43380d1686f26ff1cddcde4d73101b9ee9785a023a6f4f6cea2"
-      },
       "ui:시장 뉴스:/시장 뉴스": {
         "source_sha256": "b6cc8d4b2cb0c431927efcb9c9897161f0ab6faa4281affc2913f94801cab638",
         "target_sha256": "6a93c64b17e72044cceb54665e596ad5e4e786ccd471298a3afbc4c77a9344cc"
@@ -114442,18 +114402,6 @@
       "ui:아직 들어온 뉴스가 없습니다.:/아직 들어온 뉴스가 없습니다.": {
         "source_sha256": "21ae8cb9cec4218a29f9aa2ae23977e8026c3709d11bbd57c856b4bfbd8e95f5",
         "target_sha256": "538102937a9a67fa929a48d971c1a8daa09c2aade6cde2d8ed2f04ce0214c015"
-      },
-      "ui:악재:/악재": {
-        "source_sha256": "406f4cc4de17cb5d5076709b36ffcab4d345f3a8fefa928c40bd88bad5f658d5",
-        "target_sha256": "0a92da77e91c797e07a306bd4f5199aa94fec8ba36d034fbc7ad885db16b775e"
-      },
-      "ui:중립:/중립": {
-        "source_sha256": "d54c463a98ca8ec97fe53df633adda25f802515af9fce47e43b016782cefd002",
-        "target_sha256": "8478e73e7f702cf091267f6ddfd1ec0a852e75aad77d5afc6305ab65a848b184"
-      },
-      "ui:호재:/호재": {
-        "source_sha256": "30985685d81b1d456bdb8629d9df3a22501db86eebe71c6a84e11eb645a10d1f",
-        "target_sha256": "751bc35e6f9522b06e5866d8ae19ed460c1a39c1591440d0d037a1ca2df3a573"
       },
       "ui:%s · %d개:/%s · %d개": {
         "source_sha256": "712e3dd55c233a6644becf841fd11096e666aad3440bf8e4fc384827aaa2ac3c",
@@ -168969,14 +168917,6 @@
         "source_sha256": "d8e36d60a69bfa703f623b3fc02c599c8ab76fff1bbbe0708f3e448d11ca62be",
         "target_sha256": "95a2ccca4ebbdef3c98e33b4fb25457d27b1c6909886c8d847a6f2025668d24d"
       },
-      "ui:아버지 아크를 아직 시작하지 않았습니다.:/아버지 아크를 아직 시작하지 않았습니다.": {
-        "source_sha256": "221b487ec07fc30cb1377db12f0cf648683da3e3b7478ab61fab898d81d73a2f",
-        "target_sha256": "c7df3de57f3aad0bcfbc83af25b39362de31ee77ef9751cb180b48c507875e7a"
-      },
-      "ui:아직 만나지 못한 이야기가 %d개 더 있습니다.:/아직 만나지 못한 이야기가 %d개 더 있습니다.": {
-        "source_sha256": "8878d31ba2640e5e9d1785d87ebdada1ec6de173e17ce3a64bdef78fd785a3fb",
-        "target_sha256": "d9e1f9159cfc7825e44807515d9dc2dd24d1476e627010a01a8856cac57e9737"
-      },
       "ui:아파트 입성:/아파트 입성": {
         "source_sha256": "e8d420977f509c2480cff35ab4b236ada61deec7b7cb8e3ba6f4ac7685c2c1fa",
         "target_sha256": "a73d7e66c99c46d683f0971c45095e7b926335875b651005b17ebf7f3b62316e"
@@ -168993,10 +168933,6 @@
         "source_sha256": "2bdc82eff20f8a56f0d749b2191ae2fa1e7a6d0d590b3eaedb44fe507849fc1a",
         "target_sha256": "129b42554287126b657fa9a7539a2c4d3270acdc3a06e2db4c0694e2e7479277"
       },
-      "ui:이번 삶에서 한지연을 만나지 못했습니다.:/이번 삶에서 한지연을 만나지 못했습니다.": {
-        "source_sha256": "98f2189e51e476a053f478c93b2cf69d5d0ac3144adc7db31a9a813ba399eef4",
-        "target_sha256": "47562135e3e0dd076b933d8890c29af48c2c767fd6d5c1fb8f868dc8d2b2f890"
-      },
       "ui:정계 진출:/정계 진출": {
         "source_sha256": "b09bcc72c0f0cb3b00200a5f575a93b999b922d4daff60aed36c2008edf4b528",
         "target_sha256": "674141c2d79cbfa531f926921cecc93af8314d4a5fd4050d0daf7bfb1c5a2a7e"
@@ -169004,14 +168940,6 @@
       "ui:창업 도전:/창업 도전": {
         "source_sha256": "d3c7c0771c4bc3a12637a43933a15c258e5181ab558bab80f253ce5ff8cabc44",
         "target_sha256": "4426658d783920da2adbd4d573c117b47a202106d128da81ed08fd6dda576617"
-      },
-      "ui:창업 이야기 — 아이디어 하나로 엑싯까지, 아직 만나지 못했습니다.:/창업 이야기 — 아이디어 하나로 엑싯까지, 아직 만나지 못했습니다.": {
-        "source_sha256": "611af0cc743bf3c34b39345cb4268011cd617c7de253124e20ea6498d352509e",
-        "target_sha256": "264eee50f38203b6862a972d6cddf0df9563d7ce05ab82f01bcc1ece558b7ef0"
-      },
-      "ui:창업과 크리에이터 이야기, 둘 다 아직 만나지 못했습니다.:/창업과 크리에이터 이야기, 둘 다 아직 만나지 못했습니다.": {
-        "source_sha256": "ba07d6f65fa1a9c8524e614ee28c645979a81af23a3b8116d799d219530d487d",
-        "target_sha256": "58556d0109656a6adef02a8f360d394cebecdcd98f6855efdd1eb13cfded2236"
       },
       "ui:최종 자산: %s  (목표 달성률 %d%%):/최종 자산: %s  (목표 달성률 %d%%)": {
         "source_sha256": "1a408567af1bd84e368fa4d933f3e389ed61779886ba851ee36ed2c7d9f4a25b",
@@ -169025,10 +168953,6 @@
         "source_sha256": "4a180dda16b2880ddfcb5a5cc68d2122168e10b528066e77f0081f096a3d3a67",
         "target_sha256": "e99fd03a6dc91263e8b20142f9c3a8a5d0ce61672178a9f4d0fe52791eb5bd48"
       },
-      "ui:크리에이터 이야기 — 구독자 100만까지, 아직 만나지 못했습니다.:/크리에이터 이야기 — 구독자 100만까지, 아직 만나지 못했습니다.": {
-        "source_sha256": "42a8a5ae609fd4a42755fe3f777715dc65dd0f09d638e08248530bbd4a7afcef",
-        "target_sha256": "c94198668670d61d101dbc26626df2223f0c9c522c2695806a2f0937f618e707"
-      },
       "ui:크리에이터 활동 시작:/크리에이터 활동 시작": {
         "source_sha256": "b13c0d497bb63e19dced5be4c99bb0fce62bdf9b4122757fd9b1e46e4a3288de",
         "target_sha256": "f51c5dca9178075b1af4287e5ea393658a0caa55505531df2529bead5a97c781"
@@ -169040,10 +168964,6 @@
       "ui:플레이어: %s  |  33세 → %d세  |  %d개월:/플레이어: %s  |  33세 → %d세  |  %d개월": {
         "source_sha256": "5736d77b589e66414cf025dc7ba724594b5f558c8b8ff25db63b9515a1db3219",
         "target_sha256": "93b3c23c0ef94835b1ea4a25ae3d598a8201a40575ed3bdc66675c6788e03a96"
-      },
-      "ui:한지연의 진실을 끝까지 보지 못했습니다.:/한지연의 진실을 끝까지 보지 못했습니다.": {
-        "source_sha256": "832ab5db250dc5f3dfbe1b354f2185c5e6b2f8c07d855d66b2de53776a96a3e2",
-        "target_sha256": "2fd8e90ea2dc9520999b3953ed607c28bcb485c9b5d1a833aa73e3974f63dcd5"
       },
       "ui:%s 멘토: 투자 인사이트 +20만원 가치:/%s 멘토: 투자 인사이트 +20만원 가치": {
         "source_sha256": "d02dee2a2e4c948ae713c34516a0c5185b49614b6dc9013656f75263660b44f8",
@@ -169897,18 +169817,6 @@
         "source_sha256": "7af19af19403433b351eb70891b8f77e3dcb07dc23017b34461a6be6bd9b1555",
         "target_sha256": "c65662c8496dc759143723eeea58ba76ac57dc4e14a9cf8931a86f49075f583d"
       },
-      "ui:강한 악재:/강한 악재": {
-        "source_sha256": "63b0ddcadfab71e369494fbb1535e12442fd1af6683c4f1dbc235d923055e19d",
-        "target_sha256": "195b55d5bcad0f867a7ccc8ac16567a11bcd1a43620321176729d84eef24462c"
-      },
-      "ui:강한 호재:/강한 호재": {
-        "source_sha256": "e51bf44fc618315690648ced3a222eb04ed39356e540c04d7e47e19f524d6991",
-        "target_sha256": "1da3a721392309e9b06d09884b64ad3b6b4fd812e9bb9be9d4d2c9d2a131032b"
-      },
-      "ui:루머:/루머": {
-        "source_sha256": "ce3a6e84e7bc59de477a9a3c8f9262a13ab705fbc2270679c92c78b3ee9df4b4",
-        "target_sha256": "06f32319ec3e45648016dcafb98a97dfeca0f5a0f54ee6e6188dc42708d9280d"
-      },
       "ui:시장 뉴스:/시장 뉴스": {
         "source_sha256": "b6cc8d4b2cb0c431927efcb9c9897161f0ab6faa4281affc2913f94801cab638",
         "target_sha256": "8eb1cdfd2b8e49d9c7c4c51ede2adde58487d739f09726f061d1756625100fde"
@@ -169920,18 +169828,6 @@
       "ui:아직 들어온 뉴스가 없습니다.:/아직 들어온 뉴스가 없습니다.": {
         "source_sha256": "21ae8cb9cec4218a29f9aa2ae23977e8026c3709d11bbd57c856b4bfbd8e95f5",
         "target_sha256": "71065cc4b48a70d464e4c6dc906fc78635470895000fca04036356fe94f1558d"
-      },
-      "ui:악재:/악재": {
-        "source_sha256": "406f4cc4de17cb5d5076709b36ffcab4d345f3a8fefa928c40bd88bad5f658d5",
-        "target_sha256": "5b5923b6872ca89792299eda00d5ce0e450364aaf9d89ae16b9e0ae4267a23ee"
-      },
-      "ui:중립:/중립": {
-        "source_sha256": "d54c463a98ca8ec97fe53df633adda25f802515af9fce47e43b016782cefd002",
-        "target_sha256": "5f261ccb23215ca75a11ebbd4ad71d26674c4af6aaeaa5c53cb892e568bc8a7c"
-      },
-      "ui:호재:/호재": {
-        "source_sha256": "30985685d81b1d456bdb8629d9df3a22501db86eebe71c6a84e11eb645a10d1f",
-        "target_sha256": "6554963fd76e7d19b69f6666725e57412f503ab2d87e021aa7efac56673f297b"
       },
       "ui:%s · %d개:/%s · %d개": {
         "source_sha256": "712e3dd55c233a6644becf841fd11096e666aad3440bf8e4fc384827aaa2ac3c",
@@ -170209,22 +170105,6 @@
         "source_sha256": "2fb36b2e22b1e2b2eee6e7d5ca126360451570f9c52a21ed440b7251a6e32f5a",
         "target_sha256": "5c67f656bde05069a255e28d45fbfbcd4bf7f96bbe23c7437de09ade744939a8"
       },
-      "ui:접촉 (5개월차+):/접촉 (5개월차+)": {
-        "source_sha256": "9c16c54b7e7e5b575c0a3a6195a86bcaaebf57e3039558cf12e0676d7fa58642",
-        "target_sha256": "460c8ce16974f0a3c43b3033787be6308e40a31aee7debfcdad004c20f9c5517"
-      },
-      "ui:재회 (7개월차+):/재회 (7개월차+)": {
-        "source_sha256": "e99186f88b1c6a1ef8860e9b819c508613746b56d0fa837291ce94258282ba4f",
-        "target_sha256": "ace8a5c6972eef8dc111b85418ef3ab6f05ae30b26dfdfe1240bbff5a2688188"
-      },
-      "ui:연결 (9개월차+):/연결 (9개월차+)": {
-        "source_sha256": "ddab191148d9bc436b1c8bd61032892915e932e38f38ecd9f9ad1b99f03a7365",
-        "target_sha256": "e529dad2d7b6444d7a41bdd6f4ed41f4cc0cbfb9b3ff053fc1df7f301d8dc2d5"
-      },
-      "ui:그녀의 세계 (10개월차+):/그녀의 세계 (10개월차+)": {
-        "source_sha256": "159d7b56a34adbeae6dd1d990d7cdb1c42d43cc4ae033e3f07525846bcc3ac3d",
-        "target_sha256": "745b9f781cd1655555e3f003cdba74cee0007ea92a6d592d89d9ee0ed7b63c5e"
-      },
       "ui:Y4 부산 전화:/Y4 부산 전화": {
         "source_sha256": "f87be5c3884442c3f0de120892fc815d337ed0e0346da91374355ec299cfcbad",
         "target_sha256": "5727d80d52edb791885fb70b1fbb992acd571b30fb333f057572593a62293fc0"
@@ -170465,10 +170345,6 @@
         "source_sha256": "e99c144c6aedec0fb2d9d91d74f9da9b546427004ac3ef672ceabdb1e6293baf",
         "target_sha256": "d308c0d194fc73ea79b618a5c9fe7804c7352ce272c3962821673082a58bb5dc"
       },
-      "ui:통장 50만원. 남은 시간 5년.:/통장 50만원. 남은 시간 5년.": {
-        "source_sha256": "d3a96bb328302dc007cb5da854c1e61dca1c0ef02e02953c7cdb01709623919b",
-        "target_sha256": "2ba90c670648aaf405114d0fb853467433a1f961840f7f85517008532af7cd63"
-      },
       "ui:시작:/시작": {
         "source_sha256": "15500f61928005dabe1ef50aff869bc45558182bd85b1b6108da2252b1d324f3",
         "target_sha256": "681e46d6d4999b5f31712d66ebece496e2f300fd0cf8351fc088965fd5550625"
@@ -170516,10 +170392,6 @@
       "ui:나가기:/나가기": {
         "source_sha256": "82f1cc1a482188c4d570282e3f007ecad8bacb286f749d616c06f2ab49ce763d",
         "target_sha256": "19ff5dc5c689c92aa6655ec15596d8ec3406abfa640d105e1cee33efd522513e"
-      },
-      "ui:[b]패드[/b]  ↑↓ 말 · ←→/%s/%s 종류 · %s/%s 금액 −/+ · %s 금액 + · %s 선택/베팅 · %s 취소 · %s 규칙:/[b]패드[~1b]  ↑↓ 말 · ←→~1%s~1%s 종류 · %s~1%s 금액 −~1+ · %s 금액 + · %s 선택~1베팅 · %s 취소 · %s 규칙": {
-        "source_sha256": "54ebef28aef98762f1dda723f53b11b16f28fa23945d84592f22299b1c326bf2",
-        "target_sha256": "61b0fe5714571def60538f08a5888f0bfde4281ec84a0ffd10cebc22fae5a2be"
       },
       "ui:이 경주 패스 ▷:/이 경주 패스 ▷": {
         "source_sha256": "fc0d08be249072f176306cddc89e8f867ac44b7e1029f0ada5d5e61c1c793f81",
@@ -170572,10 +170444,6 @@
       "ui:착순 보드:/착순 보드": {
         "source_sha256": "5496224fd7da8041c1feea0726592e7f5ec028cfe3db0b8cb3aea141cb579292",
         "target_sha256": "9a0ce8b8a7a23468052eaaffa661b66e6f5292384940695c92888ca22f6438b6"
-      },
-      "ui:베팅금  %s   ·   배당금  %s:/베팅금  %s   ·   배당금  %s": {
-        "source_sha256": "13eaa664fdb1b2668f482b9b0f4cf64dbe19f946d6c302025c59c5bea0a9ee3f",
-        "target_sha256": "ec04ea4fc4802affc6803ec096b71e8436aed2b45166f9f3600aca11f5e0abaf"
       },
       "ui:손익  %s:/손익  %s": {
         "source_sha256": "5de17dfe0b8ef3c18620b488adacb94bfee71946f5596dc958445e40d490d95d",
@@ -171305,10 +171173,6 @@
         "source_sha256": "b520ab0ffb8e5e7c130d9c9e0e9d170eef25800b700b7ee44647ad675483bad3",
         "target_sha256": "75c56733d29edd7b8095d1061e583c02a1c326a66740820a92dc542b5d7d2043"
       },
-      "ui:💥 마진콜! %s 강제청산 — 손실 %s:/💥 마진콜! %s 강제청산 — 손실 %s": {
-        "source_sha256": "6f18d235b560481bc5a1914ed4c99171f4584a45ef70e7ff734aca0ce3095773",
-        "target_sha256": "26007881864f1f6512cb770e024ff46d65a12bda54ea3a84ce5ff8e721587b6b"
-      },
       "ui:[%s] 뒤로:/[%s] 뒤로": {
         "source_sha256": "37659f80705884c4c5d9bcc1bdc8d7963237f42dd9723bdf7b394b3d5adb407e",
         "target_sha256": "5643fc006c5f601b788f3891f279749f92520735a4d100281915a2e407a73fa9"
@@ -171352,10 +171216,6 @@
       "ui:고른 말이 1착이면 배당만큼 — 기본:/고른 말이 1착이면 배당만큼 — 기본": {
         "source_sha256": "8bfea9d721a265a2e796270bb41dbe41a122bac881b5517b184e51ee9fc71482",
         "target_sha256": "0ad5f7a8d123d83f5d460d8680840f4b466a6898a3b3bc77b3f52f516540931d"
-      },
-      "ui:%d판  |  수익: %s:/%d판  |  수익: %s": {
-        "source_sha256": "785bd0b7f52b04f225a86d018d511af0eb3ac1b0fbdd14ab3d8d3727c22eff52",
-        "target_sha256": "58bc597c84ba7e3f4a4ecee558ca0d89cf45d137502f3ceb08bbcfc7b2014083"
       },
       "ui:1.5배:/1.5배": {
         "source_sha256": "1d1f3c7dba1e48c322cfff6fc7e7230318e6070e3069c1ba0ed5e52d01c698dc",
@@ -171453,10 +171313,6 @@
         "source_sha256": "fa7ad0793ce35bb9d534e556820edfdab34918dd24ac2630822973ce963d7808",
         "target_sha256": "88596ec716822c08297eab5b92dcf5b2b3ff5a93502015dfd2415d5e7d4ddb31"
       },
-      "ui:   [color=#f0b429]스핀 중...[/color]:/   [color=#f0b429]스핀 중...[~1color]": {
-        "source_sha256": "acab4757901013df0823fdc408e763c35934a9baff76411051a5d80f828ca38d",
-        "target_sha256": "d0450ea4cc29111e12dbd37a2abd7be5984a42d320a0919a8d65024ca32c2cf7"
-      },
       "ui:%.0f:1  /  %d칸:/%.0f:1  ~1  %d칸": {
         "source_sha256": "68e3c16c8e1a3e6f937f81e7be9dd7c16e7d66f407bf03b98422950273d471fe",
         "target_sha256": "93f7808ce0b52cea2b6c5800d088694e7e150fc7300374c212e65e597d97c861"
@@ -171477,10 +171333,6 @@
         "source_sha256": "6ff8791a8a6602cccb3bd07340cec034bcb86728c132ebe03b3d51823744e1ce",
         "target_sha256": "c806bf150d7f423f8f2183e99fc6e42eb2766cf58a73e09eae5f8b8da0d2157d"
       },
-      "ui:[b]빅휠[/b]   |   현금 [b]%s[/b]   |   %d라운드   W[color=#3de87a]%d[/color] L[color=#e85d5d]%d[/color]   손익 [b]%s[/b]%s:/[b]빅휠[~1b]   |   현금 [b]%s[~1b]   |   %d라운드   W[color=#3de87a]%d[~1color] L[color=#e85d5d]%d[~1color]   손익 [b]%s[~1b]%s": {
-        "source_sha256": "90c1ad2370b719a0ce9e46909251482e765bc3e67d6c09d5d686bf8425ee5a5c",
-        "target_sha256": "c0381f969d08a53a33d1571498b51548a3b847a238970b827c19f4cd02a62bc7"
-      },
       "ui:꽝   결과: %s:/꽝   결과: %s": {
         "source_sha256": "3bfa26a84ff02581cbb0cb3e83267cc5c40a508c12c63c9b6467e3f5c24195f5",
         "target_sha256": "37d05a9b7a4e8f25839905fffed22d9d3c69eb5db4691df10d79317845ec2c6f"
@@ -171497,10 +171349,6 @@
         "source_sha256": "b07b02ae15ced80b4d6cf914703339f4f7037499f30943caa8789d6a73252d11",
         "target_sha256": "fd451b9e60424a2249e8a24c713396ac92751337fc56fb5cd06648b9ace8e610"
       },
-      "ui:잔액: %s   |   베팅: %s:/잔액: %s   |   베팅: %s": {
-        "source_sha256": "a7209c96140a475e038058aa7a3999c8bd3a1160377a81a9b8bf8491ba302a30",
-        "target_sha256": "5107396cd7f624dcae8644e21038a76639df64cc3c5ca40bcfbd116d3855703c"
-      },
       "ui:커서: %s:/커서: %s": {
         "source_sha256": "b047464ba08aa9eb812ae868c1eb433c9423a253d037219ed93d7c29b8a6887f",
         "target_sha256": "d76e30508943c4c53459ef6a3fd5517729d114d78c0ec443571bc2d988243db1"
@@ -171516,10 +171364,6 @@
       "ui:PP베팅:/PP베팅": {
         "source_sha256": "90a334c89f0b410ca9f33883717eb16b4d17c5da8893e51dafb34acddc296c36",
         "target_sha256": "56f8b2f13966ce0c498d572cb8e72e92eca78c1b781114f11a88968fad2a6b76"
-      },
-      "ui:[b]%s[/b]  [%s/%s] 존  [%s] 칩/딜  [%s/%s] 단위 −/+  [%s] 단위 +  [%s] 규칙  [%s] 취소:/[b]%s[~1b]  [%s~1%s] 존  [%s] 칩~1딜  [%s~1%s] 단위 −~1+  [%s] 단위 +  [%s] 규칙  [%s] 취소": {
-        "source_sha256": "6069b63d4b1e60d4065cc796bb655373536100cb5462428b2a11569425098011",
-        "target_sha256": "5ca6015b4be42e2584ba62ef9b09481363a543dd674cda83106177fc59ad5b88"
       },
       "ui:딜 시작:/딜 시작": {
         "source_sha256": "c7e50847ef21993da09519cff0712e49ad15626e8086ea138cc6ff51ab4ed91c",
@@ -171729,10 +171573,6 @@
         "source_sha256": "b473f3f634bcfab81fe806ec948af2654c5ab88f7803dd8cdfa4ad930308f3e3",
         "target_sha256": "8da884da45f89ea057af4a109f30f42aa3ad9b932390b790c821a64d25cda1ed"
       },
-      "ui:[b]현금 %s[/b]   |   블랙잭%s   손익 [b]%s[/b]:/[b]현금 %s[~1b]   |   블랙잭%s   손익 [b]%s[~1b]": {
-        "source_sha256": "2a7ba5a98cf51cc34dc9804ff3056b3d77c76bee2bb85c5e581a3d784be76fe5",
-        "target_sha256": "bc6142c19448cabea1e8dd051fa168e27cc0454c953475c552b506f85c67b60b"
-      },
       "ui:%s 모드:/%s 모드": {
         "source_sha256": "0b779e0c340e762d7d1a92238901a369e4a031a23b9e65cb1a8ca6989911e643",
         "target_sha256": "4a0aaed5841658080c7bbabf87cb6e0a6c129701559673ecd859b7869dd8c9b5"
@@ -171820,22 +171660,6 @@
       "ui:외부 베팅:/외부 베팅": {
         "source_sha256": "41ef847231ad0512d45e2502c98652c9779a9367534bb404169f2ed04b1f10d9",
         "target_sha256": "0f3a082bdf42edbcf0fb80e55d8c3aebed66e020d160a111df831377149d6140"
-      },
-      "ui:   커미션 [color=%s]%s[/color]:/   커미션 [color=%s]%s[~1color]": {
-        "source_sha256": "df77b6c062ced8b28019b91f99ef8741e62824132c0fa82b24c97e74138f9a53",
-        "target_sha256": "7a95ab2a28d87d70f063a7c109d42a956dd3d1d573a56fdb847b0901585d8e05"
-      },
-      "ui:  [color=#f0b429][b]스핀 중[/b][/color]:/  [color=#f0b429][b]스핀 중[~1b][~1color]": {
-        "source_sha256": "fa653215cdcb07c6bbe96cca97c42d3d85b7674c731954c4c2520d8cb194c60e",
-        "target_sha256": "bc0df30660937c53e8ce0b9755b8053ba41f8e2aeee5e95aafae570035816188"
-      },
-      "ui:[b]유럽식 룰렛[/b]   |   현금 [b]%s[/b]   |   %d라운드   W[color=#3de87a]%d[/color] L[color=#e85d5d]%d[/color]   손익 [b]%s[/b]%s:/[b]유럽식 룰렛[~1b]   |   현금 [b]%s[~1b]   |   %d라운드   W[color=#3de87a]%d[~1color] L[color=#e85d5d]%d[~1color]   손익 [b]%s[~1b]%s": {
-        "source_sha256": "e4c4477eb51d2279dd9bcf92aa12d2b6d88024cda74e8067859eb929f5cb829f",
-        "target_sha256": "b6152c1fa48c299f1dc41903a573c2752b076e422f37419ce99e976e28e35c07"
-      },
-      "ui:[b]현금 %s[/b]   |   %d라운드   W%d B%d T%d   손익 [b]%s[/b]   슈 %d%%%s:/[b]현금 %s[~1b]   |   %d라운드   W%d B%d T%d   손익 [b]%s[~1b]   슈 %d%%%s": {
-        "source_sha256": "8ef02275c1c2d146fdcf5352018d47ecfc763cfcd5ad60af1164a0c0e2b2fef5",
-        "target_sha256": "52d7ed3203859be1d64ea4e72dc2aa905500cb7ad893f2469d8a54b79ab27d55"
       },
       "ui:→   BET 버튼 클릭:/→   BET 버튼 클릭": {
         "source_sha256": "386bb60badd2a680918a32c3d5a4e3f8649cb7a93d0a18ab123677008744b350",
@@ -171993,10 +171817,6 @@
         "source_sha256": "7854b78e5d0eb74992d75f0813e0a7fda83bf8b3b93016f362bb5bb96a9f242a",
         "target_sha256": "ba9d8cc7cc47a7cba1496bb306f18387cc21b8009e1698b210bf35b2edbe9b67"
       },
-      "ui:선택: %s   |   베팅액: %s   |   결과: %s:/선택: %s   |   베팅액: %s   |   결과: %s": {
-        "source_sha256": "3ef0d26908b00d9e5627f89c655708b9a153935a6eaeacb17570729658c7b701",
-        "target_sha256": "96c41ce6bc661b3075deaf810716571fbd1a83e64739aa4729a6072c8e491da4"
-      },
       "ui:숫자/페어:/숫자~1페어": {
         "source_sha256": "58da56de42ceed2a3a701db29c5f87c117f1acdd94113a6284c7d54884e08f2b",
         "target_sha256": "e518dc56bb24549fd2281cd68c5c1526c63692e2459415dc2f8b232b4f03a933"
@@ -172024,10 +171844,6 @@
       "ui:BIG, SMALL 또는 원하는 조합에 베팅하세요.:/BIG, SMALL 또는 원하는 조합에 베팅하세요.": {
         "source_sha256": "8ec7e59e1822ac29a5714ea974c342f0e564b0100cca385c2aa30dee79313515",
         "target_sha256": "0ce955158428c806b0d39b04db38a179d673e28be055df94652a1d4f9b7ea8d2"
-      },
-      "ui:[b]현금[/b] %s   |   [b]라운드[/b] %d   승%d 패%d   |   [color=%s][b]손익[/b] %s%s[/color]:/[b]현금[~1b] %s   |   [b]라운드[~1b] %d   승%d 패%d   |   [color=%s][b]손익[~1b] %s%s[~1color]": {
-        "source_sha256": "de2c88afb6dcac506e3e9a51502ae54872ccf63945e5bfdaa5ee3336f026eb37",
-        "target_sha256": "2122321111ec54c911cf37fa7f669965534ac52efab33febff3f41ed4548e6d0"
       },
       "ui:다음 베팅을 선택하세요.:/다음 베팅을 선택하세요.": {
         "source_sha256": "c2d40e43777599f253ef713b68fbd453b7e13ba1505f6ceb74bc10520ba2595e",
@@ -176181,10 +175997,6 @@
         "source_sha256": "aaa1a524665da84e20c850afdeb96ac3997c9735babe742cd8dffb771faa7db4",
         "target_sha256": "dba449d70975f800b75bbe939a87ee8d55d332462de474cb53d9fd5a9b87221d"
       },
-      "ui:%s 매도: %s / 손익 %s:/%s 매도: %s ~1 손익 %s": {
-        "source_sha256": "da24c94226390f89296acd21e3ceab8049a28bff86e4f0cae0c28e9ccfe46602",
-        "target_sha256": "dc92693f322fca02279df1871277500f30a22b13395be5f31456988a12e0fdfe"
-      },
       "ui:%s 매수: %s:/%s 매수: %s": {
         "source_sha256": "485cfa59587ab10ef57e01ed251f3f97a32c29c18887ccb4e1be3f0310deceb6",
         "target_sha256": "542ff10b9d82a255f7647959456b61d63fe85fefe139848a42b6e4dd1f28c5b5"
@@ -176456,10 +176268,6 @@
       "ui:첫 취업 — %s  월 %s%s:/첫 취업 — %s  월 %s%s": {
         "source_sha256": "0e8ea5331380634dd3a41651a7f9e9c5b98fa39a50288e47f3403dd0e1389bbc",
         "target_sha256": "f59240e12b12cfdc443f0ded9774b9cdbe5af49482576856e2f1cbc4cb0b4070"
-      },
-      "ui:🔒 Tier %d 경력 필요 — 낮은 직급에서 먼저 경험 쌓기:/🔒 Tier %d 경력 필요 — 낮은 직급에서 먼저 경험 쌓기": {
-        "source_sha256": "2d7d5d535321fd6edd320654e264ea4938104be49f58540922a074a0a05c2224",
-        "target_sha256": "305106a69822aaa6cc737711776c702247d4d891119d1476ffc9705671d1f3ad"
       },
       "ui:계단에서 숨이 찼다:/계단에서 숨이 찼다": {
         "source_sha256": "ad243c32eafa06985ddd7bb2a9818e8ad82b51310842ad81d76e6d091e3c4665",
@@ -176909,10 +176717,6 @@
         "source_sha256": "1d61811e46cd5294d3418e3525c314faf7e84d5e587c00d5fbd9fc9f274aa919",
         "target_sha256": "5af2176eebafaf2e7932c9fb14b4ede628ab6add8d276cdc21c243a4d1b5a193"
       },
-      "ui:   [color=#c8a050]보유 %s[/color]  [color=%s]%s %+.1f%%  %s[/color]:/   [color=#c8a050]보유 %s[~1color]  [color=%s]%s %+.1f%%  %s[~1color]": {
-        "source_sha256": "dc185853ed7c747044f30a8b77cdfe59cc7a880349060f29dc30975a4a4d9a64",
-        "target_sha256": "a70e0bf48ae34f2734da533159a0eb958c52f4e1fd557dfa2a52b62e8bcf0813"
-      },
       "ui:  매도 :/  매도 ": {
         "source_sha256": "5d4bb165a4e147815e9475b3b883e5b7b2ab5368ba7e263e13f1df3e7dd14904",
         "target_sha256": "e628326ceebde970b4090f40f0f87134ba9a30f0dd8fccb42b49a547b9a5cd20"
@@ -176920,14 +176724,6 @@
       "ui:  매수 :/  매수 ": {
         "source_sha256": "a659c2166ffe14678c7745a86937f9368ad192be4d28e3e1dc5a9850fa61cf1e",
         "target_sha256": "b42ef12ae043d420e9703319ede7724af0d3ce1aadc6194cf86749c64e24a11b"
-      },
-      "ui:[b]💰 현금 %s[/b]    📊 총자산 [b]%s[/b] / %s [color=#aaa](%d%%)[/color]    %s  공포·탐욕 %d    [color=%s]⚡%d[/color]:/[b]💰 현금 %s[~1b]    📊 총자산 [b]%s[~1b] ~1 %s [color=#aaa](%d%%)[~1color]    %s  공포·탐욕 %d    [color=%s]⚡%d[~1color]": {
-        "source_sha256": "eefb74df6f9fe5285b3ec335d72c7392bbe41a6f5288f2e08df2439919c6480c",
-        "target_sha256": "7789fc01adbcb3a6af48814cad882e815d76d2d1c874459141beba233bbb8c73"
-      },
-      "ui:──  종목  ──  (눌러서 선택):/──  종목  ──  (눌러서 선택)": {
-        "source_sha256": "dc76a6202b506819093fc4cb589da072dabc3ed48c109d318b910120598e2d03",
-        "target_sha256": "1284d556837866b3b7b33ba6edea5f69afca7d73db6975e5b3521e926457534d"
       },
       "ui:⚡ 시간이 없다 — 이번 달은 관망만. (닫고 다음 달):/⚡ 시간이 없다 — 이번 달은 관망만. (닫고 다음 달)": {
         "source_sha256": "1450d645f193f9114b7863a34c750fbc0c3688a051dc35758ca3efa1e95df096",
@@ -176937,37 +176733,13 @@
         "source_sha256": "ab365ed1a5a4d5cd0d654166f7868ea8f13bc3434ba336dc8d459c8b81b625fb",
         "target_sha256": "e64910962d3e23cc50da3d85c7da32390cf574930b4a22ad4c3aede11360296b"
       },
-      "ui:⚪ 횡보:/⚪ 횡보": {
-        "source_sha256": "ac42acc5a47dd6e1d1a4f16fecb92373b5ee6150081c705987d19435dd079471",
-        "target_sha256": "90e74a7313f2d1063833071d5605660568b79ab4791f079d59eea72a703e6250"
-      },
-      "ui:✕  닫기:/✕  닫기": {
-        "source_sha256": "2cd29781d44ae42c8120405f338400f32fb44ba540470e0adeb689b1969d19cc",
-        "target_sha256": "8a89a3cdadde6d612bada9785016f8cc6a1f396fae00fa8d58212d7f6ea56795"
-      },
       "ui:가격 데이터 없음:/가격 데이터 없음": {
         "source_sha256": "23d488b46d08084f7caf8e324aa203b23fec36def132df40359f645c2d131766",
         "target_sha256": "4e745795f98912e4d9a297b5b1a717393e888c6a934ca6805c507d807dfd3970"
       },
-      "ui:매수/매도 시 시간(⚡) 1 소비  |  캔들 MA5=5개월 MA20=20개월 평균:/매수~1매도 시 시간(⚡) 1 소비  |  캔들 MA5=5개월 MA20=20개월 평균": {
-        "source_sha256": "927ff27b9cabd25c94a1a3a8f69603e719747de5bcaa4c27ecf6bcd1dbb5f8d7",
-        "target_sha256": "9f993cb35c592fe2edaa44b3cc13ea04f1fff8762bdc1817eeaa23373f48e8a6"
-      },
       "ui:보유 수량이 없다:/보유 수량이 없다": {
         "source_sha256": "fddab26bcec492c3d9794348e6eb321cb838c14982ad3f285e0aeeb267abc856",
         "target_sha256": "a2b6d7ce8ebb82dbab9f45d94f90bbf8c86ed5d4a7b7d5372e53c5443c702d9b"
-      },
-      "ui:평단 :/평단 ": {
-        "source_sha256": "7e4fc99c8212b7a9ab8f31f8a169cec50e58e58cfeefdc594874ee8a84448d50",
-        "target_sha256": "593c35061235d6a86f69d28a120b3c078075cc1208cf380b213439d1cb63da8b"
-      },
-      "ui:🔴 하락장:/🔴 하락장": {
-        "source_sha256": "3bb2be4b7863da71b268bf18df375888d2aa799c5458686b58128ea258d20b26",
-        "target_sha256": "38189f52c037da559deb00ec51e539d7aea06cabdbcf1aaa71a458674ace74bc"
-      },
-      "ui:🟢 상승장:/🟢 상승장": {
-        "source_sha256": "cd236d3f5eb857c6a7417dcc393bfa61894e7769168107e1666e21d66323dc58",
-        "target_sha256": "aec61597f9b95828914c2118cf71639c029584fd8b7f693a9524b1aaf5d4ab63"
       },
       "ui:777 잭팟 200배\n체리 조합으로 소액 당첨\n이론 RTP 90%:/777 잭팟 200배\n체리 조합으로 소액 당첨\n이론 RTP 90%": {
         "source_sha256": "545f1e16c839763c7d9b0c2f7a7014578f2fad10d1525afdedbf1e52c3049303",
@@ -177105,10 +176877,6 @@
         "source_sha256": "fc1b450798bc916e9a63fa03fb211f76e203565e665186a6e03cdde87a8dc6e9",
         "target_sha256": "d06004df71eaa5b57b95ac9ec34a51f29f06c37f0d361a9001c0cb42e8f96349"
       },
-      "ui:내 주거 계약 갱신 가능!:/내 주거 계약 갱신 가능!": {
-        "source_sha256": "73c752b13288c14252c44d32cb4ea96f894f326efab1b4adadfd27cfa38471e1",
-        "target_sha256": "9c804795e94592ee9ec69aac6f58eb60bff868bab498f1b3f5a015a2997ba709"
-      },
       "ui:내 주거 계약을 %s 단계로 갱신했다.:/내 주거 계약을 %s 단계로 갱신했다.": {
         "source_sha256": "fab9973c3961a1d1e67f8f5b2c50156ff6e8a534ca0891c18d187364492830a8",
         "target_sha256": "52ba33fa784b3ffc2f7c7c5e8db6076218abd9437426767d469cef14d16b1cd9"
@@ -177153,10 +176921,6 @@
         "source_sha256": "d37ec5f32d4cec6688148da776544926f097f8562b52e0f6ab98b3bd1a6c329c",
         "target_sha256": "16e956c83b0c7c9823f456a80742ad2ad9be4dabfa489d1b8a429331d46bae2f"
       },
-      "ui:이사 가능!:/이사 가능!": {
-        "source_sha256": "1bd0d8560146a38ec9e763e0780c69ed6a516a8e76cba37aebf5c711183a3f91",
-        "target_sha256": "a7609d591e62a56243677afd93301fe75b30b1b6d0e63547771e61999780b75e"
-      },
       "ui:이사 실패:/이사 실패": {
         "source_sha256": "fb26ec2aeab910b72be22f508fbb86fed9ed3156d2b6c06a8dc1bfa4b39cf47a",
         "target_sha256": "9b93f4109d79a3a06949f7248527825b0642665d4f6591e39c11dc1ad935655f"
@@ -177176,10 +176940,6 @@
       "ui:그리고 지금, 이 화면의 불빛 앞에 있는 당신에게.:/그리고 지금, 이 화면의 불빛 앞에 있는 당신에게.": {
         "source_sha256": "ae3a1edf604f4c60b9b22b7f8ddf5d8ad55bdb56cf093737e5fb36f1735f6f1c",
         "target_sha256": "f3669e8b230a1c56cfaff6fba85311566b4a0d0a3511f6a969e5a0ef8f95a91e"
-      },
-      "ui:서울, 2026. 정답도 보장도 없다.:/서울, 2026. 정답도 보장도 없다.": {
-        "source_sha256": "345c282590883d5a42a2b57422abc6bcea2c6c55c548ffe748ce2d6878ef3542",
-        "target_sha256": "4396ddb973c7036a7e7233af99395794a1b7cdcf0bfcfd687652d843c8b97c2b"
       },
       "ui:꾸준한 생활:/꾸준한 생활": {
         "source_sha256": "e622c1feee536bd337aca248031d1df5a19c01b4d180925485ce890193493785",
@@ -231087,14 +230847,6 @@
         "source_sha256": "d8e36d60a69bfa703f623b3fc02c599c8ab76fff1bbbe0708f3e448d11ca62be",
         "target_sha256": "c4efea062afbdfc62e887318cf745bf36075c44ac5834a19e0ee475ef1093941"
       },
-      "ui:아버지 아크를 아직 시작하지 않았습니다.:/아버지 아크를 아직 시작하지 않았습니다.": {
-        "source_sha256": "221b487ec07fc30cb1377db12f0cf648683da3e3b7478ab61fab898d81d73a2f",
-        "target_sha256": "fd2ff7287d7f4150c462c23c491f791418d289a2fcf178b948b86fb08c51a72f"
-      },
-      "ui:아직 만나지 못한 이야기가 %d개 더 있습니다.:/아직 만나지 못한 이야기가 %d개 더 있습니다.": {
-        "source_sha256": "8878d31ba2640e5e9d1785d87ebdada1ec6de173e17ce3a64bdef78fd785a3fb",
-        "target_sha256": "fdb408016848514a670912a4b398d0536c4673c0763421bcd3546bdb880f2b84"
-      },
       "ui:아파트 입성:/아파트 입성": {
         "source_sha256": "e8d420977f509c2480cff35ab4b236ada61deec7b7cb8e3ba6f4ac7685c2c1fa",
         "target_sha256": "0d7bb8eda7bfed294f7a15017964439d0858f177e00f0b836f6ba1994181a410"
@@ -231111,10 +230863,6 @@
         "source_sha256": "2bdc82eff20f8a56f0d749b2191ae2fa1e7a6d0d590b3eaedb44fe507849fc1a",
         "target_sha256": "587ff614c08c63371b7bb78e71b1d076b324c6e4fa039d84ac544c424fc71b98"
       },
-      "ui:이번 삶에서 한지연을 만나지 못했습니다.:/이번 삶에서 한지연을 만나지 못했습니다.": {
-        "source_sha256": "98f2189e51e476a053f478c93b2cf69d5d0ac3144adc7db31a9a813ba399eef4",
-        "target_sha256": "f1fd31abf1cd08386431522bdf23e4ae7b81c72999e66228ac70fa0c5ecea55b"
-      },
       "ui:정계 진출:/정계 진출": {
         "source_sha256": "b09bcc72c0f0cb3b00200a5f575a93b999b922d4daff60aed36c2008edf4b528",
         "target_sha256": "22e1e6de7fe4a246ad9c8fbdf28f513b2ea38eeffdf52c450bbffbf72e759c78"
@@ -231122,14 +230870,6 @@
       "ui:창업 도전:/창업 도전": {
         "source_sha256": "d3c7c0771c4bc3a12637a43933a15c258e5181ab558bab80f253ce5ff8cabc44",
         "target_sha256": "34cfb78dd125129d3718fda25f6ae4203aa8c3f53819446ce440bd7af08ebc1f"
-      },
-      "ui:창업 이야기 — 아이디어 하나로 엑싯까지, 아직 만나지 못했습니다.:/창업 이야기 — 아이디어 하나로 엑싯까지, 아직 만나지 못했습니다.": {
-        "source_sha256": "611af0cc743bf3c34b39345cb4268011cd617c7de253124e20ea6498d352509e",
-        "target_sha256": "d989929f41528236464b043186ad83e315ac590892979cdff589d9dc48fbf0be"
-      },
-      "ui:창업과 크리에이터 이야기, 둘 다 아직 만나지 못했습니다.:/창업과 크리에이터 이야기, 둘 다 아직 만나지 못했습니다.": {
-        "source_sha256": "ba07d6f65fa1a9c8524e614ee28c645979a81af23a3b8116d799d219530d487d",
-        "target_sha256": "9d44646769158c2c2680bbe86bab1fab39241d36ac057a9b5da77e8ec2540f51"
       },
       "ui:최종 자산: %s  (목표 달성률 %d%%):/최종 자산: %s  (목표 달성률 %d%%)": {
         "source_sha256": "1a408567af1bd84e368fa4d933f3e389ed61779886ba851ee36ed2c7d9f4a25b",
@@ -231143,10 +230883,6 @@
         "source_sha256": "4a180dda16b2880ddfcb5a5cc68d2122168e10b528066e77f0081f096a3d3a67",
         "target_sha256": "9bb279bd09fa4b3afe1184090c2c03b8322a255342c7da7a5137377af551d57e"
       },
-      "ui:크리에이터 이야기 — 구독자 100만까지, 아직 만나지 못했습니다.:/크리에이터 이야기 — 구독자 100만까지, 아직 만나지 못했습니다.": {
-        "source_sha256": "42a8a5ae609fd4a42755fe3f777715dc65dd0f09d638e08248530bbd4a7afcef",
-        "target_sha256": "c0cc5018b893a19a52f93496f8aee4a24ce015a62e17d3182399e4c8d1bbb946"
-      },
       "ui:크리에이터 활동 시작:/크리에이터 활동 시작": {
         "source_sha256": "b13c0d497bb63e19dced5be4c99bb0fce62bdf9b4122757fd9b1e46e4a3288de",
         "target_sha256": "ea2331603e2660918694c44f54e178aae1ee71429548b41d957ea51ecde7a8a2"
@@ -231158,10 +230894,6 @@
       "ui:플레이어: %s  |  33세 → %d세  |  %d개월:/플레이어: %s  |  33세 → %d세  |  %d개월": {
         "source_sha256": "5736d77b589e66414cf025dc7ba724594b5f558c8b8ff25db63b9515a1db3219",
         "target_sha256": "205ed690f3f93446cea3829bc85291f0f9a266d6e284ff80c8bb259febfcdc5a"
-      },
-      "ui:한지연의 진실을 끝까지 보지 못했습니다.:/한지연의 진실을 끝까지 보지 못했습니다.": {
-        "source_sha256": "832ab5db250dc5f3dfbe1b354f2185c5e6b2f8c07d855d66b2de53776a96a3e2",
-        "target_sha256": "e0c8448abaa6fa4f119a91ebb2631797c8cf64f89d2a5216d5a5360a1a015255"
       },
       "ui:%s 멘토: 투자 인사이트 +20만원 가치:/%s 멘토: 투자 인사이트 +20만원 가치": {
         "source_sha256": "d02dee2a2e4c948ae713c34516a0c5185b49614b6dc9013656f75263660b44f8",
@@ -232015,18 +231747,6 @@
         "source_sha256": "7af19af19403433b351eb70891b8f77e3dcb07dc23017b34461a6be6bd9b1555",
         "target_sha256": "cad030cd4ed84f636daaef19557c11e1f9bd44741504fd347eed6c2c5801308f"
       },
-      "ui:강한 악재:/강한 악재": {
-        "source_sha256": "63b0ddcadfab71e369494fbb1535e12442fd1af6683c4f1dbc235d923055e19d",
-        "target_sha256": "195b55d5bcad0f867a7ccc8ac16567a11bcd1a43620321176729d84eef24462c"
-      },
-      "ui:강한 호재:/강한 호재": {
-        "source_sha256": "e51bf44fc618315690648ced3a222eb04ed39356e540c04d7e47e19f524d6991",
-        "target_sha256": "12e61bfca0c441dd7bc8b666120361c0c9bca5c54940d2a62d2d3adf8b0c8737"
-      },
-      "ui:루머:/루머": {
-        "source_sha256": "ce3a6e84e7bc59de477a9a3c8f9262a13ab705fbc2270679c92c78b3ee9df4b4",
-        "target_sha256": "a7692ac4d74d5750cc03ab88f604ef753e8f8d3878fa794fb3adc03dc39f490b"
-      },
       "ui:시장 뉴스:/시장 뉴스": {
         "source_sha256": "b6cc8d4b2cb0c431927efcb9c9897161f0ab6faa4281affc2913f94801cab638",
         "target_sha256": "b1ad61da321e2ed8239930187534862263237a8583689e210a89dffdb6449666"
@@ -232038,18 +231758,6 @@
       "ui:아직 들어온 뉴스가 없습니다.:/아직 들어온 뉴스가 없습니다.": {
         "source_sha256": "21ae8cb9cec4218a29f9aa2ae23977e8026c3709d11bbd57c856b4bfbd8e95f5",
         "target_sha256": "52fe49001304a5a8633768a259691b9e2f19308ceebe08469bf81bbd649cea62"
-      },
-      "ui:악재:/악재": {
-        "source_sha256": "406f4cc4de17cb5d5076709b36ffcab4d345f3a8fefa928c40bd88bad5f658d5",
-        "target_sha256": "5b5923b6872ca89792299eda00d5ce0e450364aaf9d89ae16b9e0ae4267a23ee"
-      },
-      "ui:중립:/중립": {
-        "source_sha256": "d54c463a98ca8ec97fe53df633adda25f802515af9fce47e43b016782cefd002",
-        "target_sha256": "5f261ccb23215ca75a11ebbd4ad71d26674c4af6aaeaa5c53cb892e568bc8a7c"
-      },
-      "ui:호재:/호재": {
-        "source_sha256": "30985685d81b1d456bdb8629d9df3a22501db86eebe71c6a84e11eb645a10d1f",
-        "target_sha256": "f8ab96c2b5725fb93b6533e67ae51f22367c676389840446bb49eb52745c1608"
       },
       "ui:%s · %d개:/%s · %d개": {
         "source_sha256": "712e3dd55c233a6644becf841fd11096e666aad3440bf8e4fc384827aaa2ac3c",
@@ -232327,22 +232035,6 @@
         "source_sha256": "2fb36b2e22b1e2b2eee6e7d5ca126360451570f9c52a21ed440b7251a6e32f5a",
         "target_sha256": "779ec8dc87849f45f188ec0a7d0c31100d5377d2e0eb41cf6953bb32972a077a"
       },
-      "ui:접촉 (5개월차+):/접촉 (5개월차+)": {
-        "source_sha256": "9c16c54b7e7e5b575c0a3a6195a86bcaaebf57e3039558cf12e0676d7fa58642",
-        "target_sha256": "def85de9595f2ce609bbf164abf4abe2bec406a0961a235582d5760758cef46e"
-      },
-      "ui:재회 (7개월차+):/재회 (7개월차+)": {
-        "source_sha256": "e99186f88b1c6a1ef8860e9b819c508613746b56d0fa837291ce94258282ba4f",
-        "target_sha256": "1aade1f0c031e0719a65743240730707ab61ec6eb6a21636614558ab6cd8ae4c"
-      },
-      "ui:연결 (9개월차+):/연결 (9개월차+)": {
-        "source_sha256": "ddab191148d9bc436b1c8bd61032892915e932e38f38ecd9f9ad1b99f03a7365",
-        "target_sha256": "f319d55b1b95cd0aa33739f0dcf981c4ad10697d8ebc860d766a8dbe3b18d2b5"
-      },
-      "ui:그녀의 세계 (10개월차+):/그녀의 세계 (10개월차+)": {
-        "source_sha256": "159d7b56a34adbeae6dd1d990d7cdb1c42d43cc4ae033e3f07525846bcc3ac3d",
-        "target_sha256": "de37230ad02ed3ec51c7375002bb9a49005c1819e64378b30c26eedb8e064274"
-      },
       "ui:Y4 부산 전화:/Y4 부산 전화": {
         "source_sha256": "f87be5c3884442c3f0de120892fc815d337ed0e0346da91374355ec299cfcbad",
         "target_sha256": "a5bc93f6cdc8e53c22587b6a8f2d7e6977d34be459c9240806f08e782c679412"
@@ -232583,10 +232275,6 @@
         "source_sha256": "e99c144c6aedec0fb2d9d91d74f9da9b546427004ac3ef672ceabdb1e6293baf",
         "target_sha256": "49e7b54c46368789307f308c75f3e6cb0a674dcb14d0c209c3769fb864a7f869"
       },
-      "ui:통장 50만원. 남은 시간 5년.:/통장 50만원. 남은 시간 5년.": {
-        "source_sha256": "d3a96bb328302dc007cb5da854c1e61dca1c0ef02e02953c7cdb01709623919b",
-        "target_sha256": "387f0ac8d43d287bef63b3068137fb4dd7a58186fa53ec16a8aaf38f1d05930a"
-      },
       "ui:시작:/시작": {
         "source_sha256": "15500f61928005dabe1ef50aff869bc45558182bd85b1b6108da2252b1d324f3",
         "target_sha256": "3661bd1117c6a8f7fdb3d16fac181e647a442b68f8e46f17972d92bf4444a8df"
@@ -232634,10 +232322,6 @@
       "ui:나가기:/나가기": {
         "source_sha256": "82f1cc1a482188c4d570282e3f007ecad8bacb286f749d616c06f2ab49ce763d",
         "target_sha256": "51a714a9cd737a607315d8b111adcd21adc160711a1e81d9064cc60e8f1dde22"
-      },
-      "ui:[b]패드[/b]  ↑↓ 말 · ←→/%s/%s 종류 · %s/%s 금액 −/+ · %s 금액 + · %s 선택/베팅 · %s 취소 · %s 규칙:/[b]패드[~1b]  ↑↓ 말 · ←→~1%s~1%s 종류 · %s~1%s 금액 −~1+ · %s 금액 + · %s 선택~1베팅 · %s 취소 · %s 규칙": {
-        "source_sha256": "54ebef28aef98762f1dda723f53b11b16f28fa23945d84592f22299b1c326bf2",
-        "target_sha256": "32e64bdaaa488ce48fa735f60a40a06d871b0752339b9088aa3ead420a7673c6"
       },
       "ui:이 경주 패스 ▷:/이 경주 패스 ▷": {
         "source_sha256": "fc0d08be249072f176306cddc89e8f867ac44b7e1029f0ada5d5e61c1c793f81",
@@ -232690,10 +232374,6 @@
       "ui:착순 보드:/착순 보드": {
         "source_sha256": "5496224fd7da8041c1feea0726592e7f5ec028cfe3db0b8cb3aea141cb579292",
         "target_sha256": "bc8d8ae7c78a2ce7170bc0bcbe395548b320dfd7de12d72113ba0b4870fcc677"
-      },
-      "ui:베팅금  %s   ·   배당금  %s:/베팅금  %s   ·   배당금  %s": {
-        "source_sha256": "13eaa664fdb1b2668f482b9b0f4cf64dbe19f946d6c302025c59c5bea0a9ee3f",
-        "target_sha256": "046436d53e2c92daad412cefe6fe376a93b620fa1ff73884a5d051b4c9fd6b7b"
       },
       "ui:손익  %s:/손익  %s": {
         "source_sha256": "5de17dfe0b8ef3c18620b488adacb94bfee71946f5596dc958445e40d490d95d",
@@ -233423,10 +233103,6 @@
         "source_sha256": "b520ab0ffb8e5e7c130d9c9e0e9d170eef25800b700b7ee44647ad675483bad3",
         "target_sha256": "18071a62cd0ac4d2a3d6943c7207703c42d0e9db25aeddb8c6f932047d84e34e"
       },
-      "ui:💥 마진콜! %s 강제청산 — 손실 %s:/💥 마진콜! %s 강제청산 — 손실 %s": {
-        "source_sha256": "6f18d235b560481bc5a1914ed4c99171f4584a45ef70e7ff734aca0ce3095773",
-        "target_sha256": "697ba22fac298c8b20ecc61ed0ec0d5029268cbff20f90b2acfa2a63a20be1c4"
-      },
       "ui:[%s] 뒤로:/[%s] 뒤로": {
         "source_sha256": "37659f80705884c4c5d9bcc1bdc8d7963237f42dd9723bdf7b394b3d5adb407e",
         "target_sha256": "5643fc006c5f601b788f3891f279749f92520735a4d100281915a2e407a73fa9"
@@ -233470,10 +233146,6 @@
       "ui:고른 말이 1착이면 배당만큼 — 기본:/고른 말이 1착이면 배당만큼 — 기본": {
         "source_sha256": "8bfea9d721a265a2e796270bb41dbe41a122bac881b5517b184e51ee9fc71482",
         "target_sha256": "c4bc196cf04e8633920ab3e4c4d25e3604f27443c1b18c72b9da14e10cb4329e"
-      },
-      "ui:%d판  |  수익: %s:/%d판  |  수익: %s": {
-        "source_sha256": "785bd0b7f52b04f225a86d018d511af0eb3ac1b0fbdd14ab3d8d3727c22eff52",
-        "target_sha256": "69f9341cd7a55c7352dab979ddf7d7e92e0de7bf7eab42c7d9e2f99c1434cedc"
       },
       "ui:1.5배:/1.5배": {
         "source_sha256": "1d1f3c7dba1e48c322cfff6fc7e7230318e6070e3069c1ba0ed5e52d01c698dc",
@@ -233571,10 +233243,6 @@
         "source_sha256": "fa7ad0793ce35bb9d534e556820edfdab34918dd24ac2630822973ce963d7808",
         "target_sha256": "9b5415179c190aa4c3a4a4ae95333732528caf5c50687ccd915c2aaf95f14fa7"
       },
-      "ui:   [color=#f0b429]스핀 중...[/color]:/   [color=#f0b429]스핀 중...[~1color]": {
-        "source_sha256": "acab4757901013df0823fdc408e763c35934a9baff76411051a5d80f828ca38d",
-        "target_sha256": "e991c45ac99e40e8c1ce4334d6b565674114f6d170967e4a074b6c5a351f4963"
-      },
       "ui:%.0f:1  /  %d칸:/%.0f:1  ~1  %d칸": {
         "source_sha256": "68e3c16c8e1a3e6f937f81e7be9dd7c16e7d66f407bf03b98422950273d471fe",
         "target_sha256": "93f7808ce0b52cea2b6c5800d088694e7e150fc7300374c212e65e597d97c861"
@@ -233595,10 +233263,6 @@
         "source_sha256": "6ff8791a8a6602cccb3bd07340cec034bcb86728c132ebe03b3d51823744e1ce",
         "target_sha256": "051f582133848559caccb7f369d05478189db71ae87eb2833d8bca51137499d6"
       },
-      "ui:[b]빅휠[/b]   |   현금 [b]%s[/b]   |   %d라운드   W[color=#3de87a]%d[/color] L[color=#e85d5d]%d[/color]   손익 [b]%s[/b]%s:/[b]빅휠[~1b]   |   현금 [b]%s[~1b]   |   %d라운드   W[color=#3de87a]%d[~1color] L[color=#e85d5d]%d[~1color]   손익 [b]%s[~1b]%s": {
-        "source_sha256": "90c1ad2370b719a0ce9e46909251482e765bc3e67d6c09d5d686bf8425ee5a5c",
-        "target_sha256": "690795503bdfeac352b492fed2bdbb82a10f93d24018c96b4df85e0abe09691d"
-      },
       "ui:꽝   결과: %s:/꽝   결과: %s": {
         "source_sha256": "3bfa26a84ff02581cbb0cb3e83267cc5c40a508c12c63c9b6467e3f5c24195f5",
         "target_sha256": "ef49ec6fccb3f791a323e59f34a38c3fd4c178100edeb01c595ef694a7457e2b"
@@ -233615,10 +233279,6 @@
         "source_sha256": "b07b02ae15ced80b4d6cf914703339f4f7037499f30943caa8789d6a73252d11",
         "target_sha256": "ad3daed7d2bb0e791fd435c6c5f8fe3b6acd91aabc0e53ae0c64befe30defb4b"
       },
-      "ui:잔액: %s   |   베팅: %s:/잔액: %s   |   베팅: %s": {
-        "source_sha256": "a7209c96140a475e038058aa7a3999c8bd3a1160377a81a9b8bf8491ba302a30",
-        "target_sha256": "1105fb06f14d39ed2522ec5b66e77e994bb5ac914f9bffc9fa71224e9cbc482a"
-      },
       "ui:커서: %s:/커서: %s": {
         "source_sha256": "b047464ba08aa9eb812ae868c1eb433c9423a253d037219ed93d7c29b8a6887f",
         "target_sha256": "b2870c6599d69f4194e8519f52197e4f051edb51955fc6ddef4955f0a7e76be6"
@@ -233634,10 +233294,6 @@
       "ui:PP베팅:/PP베팅": {
         "source_sha256": "90a334c89f0b410ca9f33883717eb16b4d17c5da8893e51dafb34acddc296c36",
         "target_sha256": "56f8b2f13966ce0c498d572cb8e72e92eca78c1b781114f11a88968fad2a6b76"
-      },
-      "ui:[b]%s[/b]  [%s/%s] 존  [%s] 칩/딜  [%s/%s] 단위 −/+  [%s] 단위 +  [%s] 규칙  [%s] 취소:/[b]%s[~1b]  [%s~1%s] 존  [%s] 칩~1딜  [%s~1%s] 단위 −~1+  [%s] 단위 +  [%s] 규칙  [%s] 취소": {
-        "source_sha256": "6069b63d4b1e60d4065cc796bb655373536100cb5462428b2a11569425098011",
-        "target_sha256": "64810b9cb9aba09e6a246c4aec53feb71ea5b428be2a6a91e68a844a30cb2236"
       },
       "ui:딜 시작:/딜 시작": {
         "source_sha256": "c7e50847ef21993da09519cff0712e49ad15626e8086ea138cc6ff51ab4ed91c",
@@ -233847,10 +233503,6 @@
         "source_sha256": "b473f3f634bcfab81fe806ec948af2654c5ab88f7803dd8cdfa4ad930308f3e3",
         "target_sha256": "3b519414f2fcece5d97de9fdfde67c3006b17470379dcfe3c45ef221b4ae8d72"
       },
-      "ui:[b]현금 %s[/b]   |   블랙잭%s   손익 [b]%s[/b]:/[b]현금 %s[~1b]   |   블랙잭%s   손익 [b]%s[~1b]": {
-        "source_sha256": "2a7ba5a98cf51cc34dc9804ff3056b3d77c76bee2bb85c5e581a3d784be76fe5",
-        "target_sha256": "70b0c45b31ba6e911a66d1c0e31d01bcb8f27289df4f6aa2642e9e31beaa7055"
-      },
       "ui:%s 모드:/%s 모드": {
         "source_sha256": "0b779e0c340e762d7d1a92238901a369e4a031a23b9e65cb1a8ca6989911e643",
         "target_sha256": "b80fce03cab858574617419479a9866a46968c76bdd0ec7b37950faa96f9e305"
@@ -233938,22 +233590,6 @@
       "ui:외부 베팅:/외부 베팅": {
         "source_sha256": "41ef847231ad0512d45e2502c98652c9779a9367534bb404169f2ed04b1f10d9",
         "target_sha256": "9b177a4f8bacfdf3ea8612fc138ee766925554619ca89981df6292b08ee51751"
-      },
-      "ui:   커미션 [color=%s]%s[/color]:/   커미션 [color=%s]%s[~1color]": {
-        "source_sha256": "df77b6c062ced8b28019b91f99ef8741e62824132c0fa82b24c97e74138f9a53",
-        "target_sha256": "a6f37f1975a9b69f8b74b7eddd7c6c5b9a40266dcd9c6519aea5414736ff071d"
-      },
-      "ui:  [color=#f0b429][b]스핀 중[/b][/color]:/  [color=#f0b429][b]스핀 중[~1b][~1color]": {
-        "source_sha256": "fa653215cdcb07c6bbe96cca97c42d3d85b7674c731954c4c2520d8cb194c60e",
-        "target_sha256": "b4c64e15289ad73a2220ddb1fad1b912b653cac08415b5d08e82b8c9c75c4a73"
-      },
-      "ui:[b]유럽식 룰렛[/b]   |   현금 [b]%s[/b]   |   %d라운드   W[color=#3de87a]%d[/color] L[color=#e85d5d]%d[/color]   손익 [b]%s[/b]%s:/[b]유럽식 룰렛[~1b]   |   현금 [b]%s[~1b]   |   %d라운드   W[color=#3de87a]%d[~1color] L[color=#e85d5d]%d[~1color]   손익 [b]%s[~1b]%s": {
-        "source_sha256": "e4c4477eb51d2279dd9bcf92aa12d2b6d88024cda74e8067859eb929f5cb829f",
-        "target_sha256": "b35ed269f904e2d78453f812c5cc25a32773118c9ba98d730be2a138971db435"
-      },
-      "ui:[b]현금 %s[/b]   |   %d라운드   W%d B%d T%d   손익 [b]%s[/b]   슈 %d%%%s:/[b]현금 %s[~1b]   |   %d라운드   W%d B%d T%d   손익 [b]%s[~1b]   슈 %d%%%s": {
-        "source_sha256": "8ef02275c1c2d146fdcf5352018d47ecfc763cfcd5ad60af1164a0c0e2b2fef5",
-        "target_sha256": "8eb600f587f46c7dc1c34adb059ba7db589de35dad97b57a2e1857b725f2d437"
       },
       "ui:→   BET 버튼 클릭:/→   BET 버튼 클릭": {
         "source_sha256": "386bb60badd2a680918a32c3d5a4e3f8649cb7a93d0a18ab123677008744b350",
@@ -234111,10 +233747,6 @@
         "source_sha256": "7854b78e5d0eb74992d75f0813e0a7fda83bf8b3b93016f362bb5bb96a9f242a",
         "target_sha256": "538e7b65eb3ea037db83918b04999e92cc5c88fa10038a287244e2d065f4e3ba"
       },
-      "ui:선택: %s   |   베팅액: %s   |   결과: %s:/선택: %s   |   베팅액: %s   |   결과: %s": {
-        "source_sha256": "3ef0d26908b00d9e5627f89c655708b9a153935a6eaeacb17570729658c7b701",
-        "target_sha256": "8f3d89cb72ea587cad330467c12b6ee06ae3c58cf5e257f4625acef421c01277"
-      },
       "ui:숫자/페어:/숫자~1페어": {
         "source_sha256": "58da56de42ceed2a3a701db29c5f87c117f1acdd94113a6284c7d54884e08f2b",
         "target_sha256": "a0bbdf52ccd4f1350f67833fd374dd15891a080158571df3d5d7070d5a55d817"
@@ -234142,10 +233774,6 @@
       "ui:BIG, SMALL 또는 원하는 조합에 베팅하세요.:/BIG, SMALL 또는 원하는 조합에 베팅하세요.": {
         "source_sha256": "8ec7e59e1822ac29a5714ea974c342f0e564b0100cca385c2aa30dee79313515",
         "target_sha256": "8464b8688c37a42ce3f5d4c625909f9eecac3b3a8c5f9a3ba5db7480adadf8ef"
-      },
-      "ui:[b]현금[/b] %s   |   [b]라운드[/b] %d   승%d 패%d   |   [color=%s][b]손익[/b] %s%s[/color]:/[b]현금[~1b] %s   |   [b]라운드[~1b] %d   승%d 패%d   |   [color=%s][b]손익[~1b] %s%s[~1color]": {
-        "source_sha256": "de2c88afb6dcac506e3e9a51502ae54872ccf63945e5bfdaa5ee3336f026eb37",
-        "target_sha256": "0c19a29136279a1527363a576fbf000a1db560ad4fa8eafeb91891d3aae042a6"
       },
       "ui:다음 베팅을 선택하세요.:/다음 베팅을 선택하세요.": {
         "source_sha256": "c2d40e43777599f253ef713b68fbd453b7e13ba1505f6ceb74bc10520ba2595e",
@@ -238299,10 +237927,6 @@
         "source_sha256": "aaa1a524665da84e20c850afdeb96ac3997c9735babe742cd8dffb771faa7db4",
         "target_sha256": "8d64fe39853a0ea466a2d0a5c1cbc2ceb91e01306806bda0c92d14ebb9f1eee4"
       },
-      "ui:%s 매도: %s / 손익 %s:/%s 매도: %s ~1 손익 %s": {
-        "source_sha256": "da24c94226390f89296acd21e3ceab8049a28bff86e4f0cae0c28e9ccfe46602",
-        "target_sha256": "fc9aa05edbdaf8d22c0b3411f1603c10247993affb70ff0bb89402d0bf108b3d"
-      },
       "ui:%s 매수: %s:/%s 매수: %s": {
         "source_sha256": "485cfa59587ab10ef57e01ed251f3f97a32c29c18887ccb4e1be3f0310deceb6",
         "target_sha256": "1e2b7ec033f5ca9c026b92a1bd4c3d55fc07820e1df07986ca3e5624b1177f44"
@@ -238574,10 +238198,6 @@
       "ui:첫 취업 — %s  월 %s%s:/첫 취업 — %s  월 %s%s": {
         "source_sha256": "0e8ea5331380634dd3a41651a7f9e9c5b98fa39a50288e47f3403dd0e1389bbc",
         "target_sha256": "11048626f77daca2c5b8f3cc0e2bac09a89131d17795d2d67994afabc071744a"
-      },
-      "ui:🔒 Tier %d 경력 필요 — 낮은 직급에서 먼저 경험 쌓기:/🔒 Tier %d 경력 필요 — 낮은 직급에서 먼저 경험 쌓기": {
-        "source_sha256": "2d7d5d535321fd6edd320654e264ea4938104be49f58540922a074a0a05c2224",
-        "target_sha256": "a0bf7ee168476b2b0964110be759d71e38e7682382e260328c8575be63002b52"
       },
       "ui:계단에서 숨이 찼다:/계단에서 숨이 찼다": {
         "source_sha256": "ad243c32eafa06985ddd7bb2a9818e8ad82b51310842ad81d76e6d091e3c4665",
@@ -239027,10 +238647,6 @@
         "source_sha256": "1d61811e46cd5294d3418e3525c314faf7e84d5e587c00d5fbd9fc9f274aa919",
         "target_sha256": "34439ebff142e6dfa501720d21304a0f59bfbc6dbb412717245f01cd1b257846"
       },
-      "ui:   [color=#c8a050]보유 %s[/color]  [color=%s]%s %+.1f%%  %s[/color]:/   [color=#c8a050]보유 %s[~1color]  [color=%s]%s %+.1f%%  %s[~1color]": {
-        "source_sha256": "dc185853ed7c747044f30a8b77cdfe59cc7a880349060f29dc30975a4a4d9a64",
-        "target_sha256": "3207b6ea13cdb137b8dc5a12be64c4a182677047262477f7f077c7adfe8687ec"
-      },
       "ui:  매도 :/  매도 ": {
         "source_sha256": "5d4bb165a4e147815e9475b3b883e5b7b2ab5368ba7e263e13f1df3e7dd14904",
         "target_sha256": "9a5ddb6bd1d6cb88fee38fc1792d2f8dd6c348d8fc1caf2ff198e82d5ae1f549"
@@ -239038,14 +238654,6 @@
       "ui:  매수 :/  매수 ": {
         "source_sha256": "a659c2166ffe14678c7745a86937f9368ad192be4d28e3e1dc5a9850fa61cf1e",
         "target_sha256": "3b57269591ce34f16b35409673f9721d885fd452ef7a22d26767314aad387c9e"
-      },
-      "ui:[b]💰 현금 %s[/b]    📊 총자산 [b]%s[/b] / %s [color=#aaa](%d%%)[/color]    %s  공포·탐욕 %d    [color=%s]⚡%d[/color]:/[b]💰 현금 %s[~1b]    📊 총자산 [b]%s[~1b] ~1 %s [color=#aaa](%d%%)[~1color]    %s  공포·탐욕 %d    [color=%s]⚡%d[~1color]": {
-        "source_sha256": "eefb74df6f9fe5285b3ec335d72c7392bbe41a6f5288f2e08df2439919c6480c",
-        "target_sha256": "c2128506dad1f097db687850d662d5d0dd04e3d29db50980f17699aa85b20fe3"
-      },
-      "ui:──  종목  ──  (눌러서 선택):/──  종목  ──  (눌러서 선택)": {
-        "source_sha256": "dc76a6202b506819093fc4cb589da072dabc3ed48c109d318b910120598e2d03",
-        "target_sha256": "858154bae3523ca9fc45fbf596c908fa2a6e6bb7082e970a22ad6ac33a7b02b8"
       },
       "ui:⚡ 시간이 없다 — 이번 달은 관망만. (닫고 다음 달):/⚡ 시간이 없다 — 이번 달은 관망만. (닫고 다음 달)": {
         "source_sha256": "1450d645f193f9114b7863a34c750fbc0c3688a051dc35758ca3efa1e95df096",
@@ -239055,37 +238663,13 @@
         "source_sha256": "ab365ed1a5a4d5cd0d654166f7868ea8f13bc3434ba336dc8d459c8b81b625fb",
         "target_sha256": "1567525b1388e68150024066799afb77513ba21c32cd5cf803a8f55b464d7502"
       },
-      "ui:⚪ 횡보:/⚪ 횡보": {
-        "source_sha256": "ac42acc5a47dd6e1d1a4f16fecb92373b5ee6150081c705987d19435dd079471",
-        "target_sha256": "f66ec4ffaea367f96376211f0cb9ac0c2a9f0ed52ee58f6e16a6e552d8c56c5f"
-      },
-      "ui:✕  닫기:/✕  닫기": {
-        "source_sha256": "2cd29781d44ae42c8120405f338400f32fb44ba540470e0adeb689b1969d19cc",
-        "target_sha256": "65f2d2ac045be0855028170700af38212a6d52f3d2e834e5f73042050f034a18"
-      },
       "ui:가격 데이터 없음:/가격 데이터 없음": {
         "source_sha256": "23d488b46d08084f7caf8e324aa203b23fec36def132df40359f645c2d131766",
         "target_sha256": "fb768f1df8daac2b13bf0bc73f49177ee8bd3408e59edfad63bca8cae21595c8"
       },
-      "ui:매수/매도 시 시간(⚡) 1 소비  |  캔들 MA5=5개월 MA20=20개월 평균:/매수~1매도 시 시간(⚡) 1 소비  |  캔들 MA5=5개월 MA20=20개월 평균": {
-        "source_sha256": "927ff27b9cabd25c94a1a3a8f69603e719747de5bcaa4c27ecf6bcd1dbb5f8d7",
-        "target_sha256": "9a4f3197d3ab6a633899498e79e420dd379479a7e1d84e8837538f6b9a111abb"
-      },
       "ui:보유 수량이 없다:/보유 수량이 없다": {
         "source_sha256": "fddab26bcec492c3d9794348e6eb321cb838c14982ad3f285e0aeeb267abc856",
         "target_sha256": "e5c3bede12671f35765b69c423505c88b8edac9f07cf0b5f21c8c46a346428c9"
-      },
-      "ui:평단 :/평단 ": {
-        "source_sha256": "7e4fc99c8212b7a9ab8f31f8a169cec50e58e58cfeefdc594874ee8a84448d50",
-        "target_sha256": "876244c23adc12c3466b2691aab939069d72b99cb8f589fb860fae25d95b0ddc"
-      },
-      "ui:🔴 하락장:/🔴 하락장": {
-        "source_sha256": "3bb2be4b7863da71b268bf18df375888d2aa799c5458686b58128ea258d20b26",
-        "target_sha256": "6af31eba1d2e0eb2ebc07dc0a53427dc242bd18e81fa84df0a064732d89d1d84"
-      },
-      "ui:🟢 상승장:/🟢 상승장": {
-        "source_sha256": "cd236d3f5eb857c6a7417dcc393bfa61894e7769168107e1666e21d66323dc58",
-        "target_sha256": "a12c687131be922f03e162f0d24d1c501cbd0bab1f096fc1427ebe22c4487e70"
       },
       "ui:777 잭팟 200배\n체리 조합으로 소액 당첨\n이론 RTP 90%:/777 잭팟 200배\n체리 조합으로 소액 당첨\n이론 RTP 90%": {
         "source_sha256": "545f1e16c839763c7d9b0c2f7a7014578f2fad10d1525afdedbf1e52c3049303",
@@ -239223,10 +238807,6 @@
         "source_sha256": "fc1b450798bc916e9a63fa03fb211f76e203565e665186a6e03cdde87a8dc6e9",
         "target_sha256": "9d663aee3333c82a0bc1837dbe0710b02fd148bb9506d00c5b9fa44eff07477a"
       },
-      "ui:내 주거 계약 갱신 가능!:/내 주거 계약 갱신 가능!": {
-        "source_sha256": "73c752b13288c14252c44d32cb4ea96f894f326efab1b4adadfd27cfa38471e1",
-        "target_sha256": "b21ec15ac745f5583af3395819c494d9cfa70c6e97b47f023fdd674bd85e70ca"
-      },
       "ui:내 주거 계약을 %s 단계로 갱신했다.:/내 주거 계약을 %s 단계로 갱신했다.": {
         "source_sha256": "fab9973c3961a1d1e67f8f5b2c50156ff6e8a534ca0891c18d187364492830a8",
         "target_sha256": "e5b713367134eb82987a82a8ab65c9a6235ac5ef94a827db7c0f031bc3eebec1"
@@ -239271,10 +238851,6 @@
         "source_sha256": "d37ec5f32d4cec6688148da776544926f097f8562b52e0f6ab98b3bd1a6c329c",
         "target_sha256": "d22eb55534e86f7a75b1bc4579cd92f8d9d760d761af8662957de5798c8d310d"
       },
-      "ui:이사 가능!:/이사 가능!": {
-        "source_sha256": "1bd0d8560146a38ec9e763e0780c69ed6a516a8e76cba37aebf5c711183a3f91",
-        "target_sha256": "13c8493fb4be88813151df78fcfc77809d1c2b983fc6fd3073ee279c41917104"
-      },
       "ui:이사 실패:/이사 실패": {
         "source_sha256": "fb26ec2aeab910b72be22f508fbb86fed9ed3156d2b6c06a8dc1bfa4b39cf47a",
         "target_sha256": "b89e5972810e0c768c5bd7146edac9283d7c8d175d6f71dd5be8cc8083b49b0e"
@@ -239294,10 +238870,6 @@
       "ui:그리고 지금, 이 화면의 불빛 앞에 있는 당신에게.:/그리고 지금, 이 화면의 불빛 앞에 있는 당신에게.": {
         "source_sha256": "ae3a1edf604f4c60b9b22b7f8ddf5d8ad55bdb56cf093737e5fb36f1735f6f1c",
         "target_sha256": "ce30a30d972d03c17e6a8da14d22b1faaf4f02083667ba1a751034b27d5b68e2"
-      },
-      "ui:서울, 2026. 정답도 보장도 없다.:/서울, 2026. 정답도 보장도 없다.": {
-        "source_sha256": "345c282590883d5a42a2b57422abc6bcea2c6c55c548ffe748ce2d6878ef3542",
-        "target_sha256": "52b1d8eabdc2b691b0ab6f8078a09c884870a79bdabee6c24ca666240b526ff1"
       },
       "ui:꾸준한 생활:/꾸준한 생활": {
         "source_sha256": "e622c1feee536bd337aca248031d1df5a19c01b4d180925485ce890193493785",
@@ -242041,7 +241613,7 @@
       }
     }
   },
-  "accepted_sha256": "6e167308655a9553a84587186c9f1230b2c97d184e7441afe3b0599415de116f",
+  "accepted_sha256": "ff11dcb62bb6270070661fdf8c1a99e721aafbb00722d8589fd3baf955a94e45",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {

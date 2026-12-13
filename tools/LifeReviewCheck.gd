@@ -32,17 +32,17 @@ func _ready() -> void:
 
 
 func _check_receipts() -> void:
-	reset_life(105)
-	_expect(LIFE.scene(105, 0).cost == 0, "offered spending food money")
+	reset_life(121)
+	_expect(LIFE.scene(121, 0).cost == 0, "offered spending food money")
 	var balance: float = GameState.money
-	LIFE.commit(105, "map", 1, 100000)
-	_expect(GameState.money == balance - 70000, "once")
+	LIFE.commit(121, "proof", 1, 150000)
+	_expect(GameState.money == balance - 140000, "once")
 	_cold_load()
-	LIFE.commit(105, "map", 1, 100000)
-	_expect(GameState.money == balance - 70000 and LIFE.scene(105, 100000).is_empty(), "duplicate after reload")
-	GameState.turn = 121
-	LIFE.commit(121, "proof", 0, 0)
-	_expect(LIFE.burden(122).x > 0 and LIFE.burden(123) == Vector2i.ZERO, "work promise not bounded")
+	LIFE.commit(121, "proof", 1, 150000)
+	_expect(GameState.money == balance - 140000 and LIFE.scene(121, 150000).is_empty(), "duplicate after reload")
+	GameState.turn = 137
+	LIFE.commit(137, "route", 0, 0)
+	_expect(LIFE.burden(138).x > 0 and LIFE.burden(139) == Vector2i.ZERO, "work promise not bounded")
 
 
 func _check_shifts() -> void:
@@ -55,6 +55,10 @@ func _check_shifts() -> void:
 	GameState.turn = 97
 	_expect(BUDGET.load_size("store", 0) == 2 and BUDGET.load_size("cover", 0) == 9, "wrong mastery")
 	_expect(BUDGET.load_size("store", 0, "store", 1) == 3, "recheck")
+	for w in range(24, 48):
+		rows[str(w + 1)] = [{"returns": 0, "kind": "store"}]
+	GameState.turn = 145
+	_expect(BUDGET.load_size("store", 0) == 1 and BUDGET.load_size("store", 0, "store", 1) == 2, "veteran")
 	_expect(BUDGET.wage("store", 0) == 70000 and BUDGET.MAX_SHIFTS == 5, "pay or limit")
 
 

@@ -168,11 +168,11 @@
     "zh-TW": "帳簿第一行，我沒寫姓名，寫了常坐的座位。"
   },
   "seat1": {
-    "ko": "장부에는 사람 이름이 없었다. 창가, 모서리, 문 옆.",
-    "en": "No names in the book. Window, corner, door.",
-    "ja": "帳簿に名前はなかった。窓際、角、入口。",
-    "zh-CN": "账簿上没有人名。窗边，角落，门旁。",
-    "zh-TW": "帳簿上沒有人名。窗邊，角落，門旁。"
+    "ko": "식권마다 이름 대신 앉는 자리를 썼다. 창가, 모서리, 문 옆.",
+    "en": "The tickets showed seats. Window, corner, door.",
+    "ja": "食券は名前の代わりに窓際、角、入口。",
+    "zh-CN": "饭票上写着座位。窗边、角落、门旁。",
+    "zh-TW": "餐券上寫著座位。窗邊、角落、門旁。"
   },
   "staff": {
     "ko": "‘창가’가 첫 월급을 받았다며 설거지를 배우러 왔다. 첫 달은 옆에서 마감을 도와야 한다.",
@@ -964,5 +964,110 @@
     "ja": "持分調査の前に別の返事をしたら。",
     "zh-CN": "如果审查股权前换个回答呢？",
     "zh-TW": "如果審查股權前換個回答呢？"
+  },
+  "veteran": {
+    "ko": "숙련 근무 · 오늘은 한 건만 검수합니다. 반려 다음에는 한 건이 더 붙습니다.",
+    "en": "Senior shift · One spot check. An extra one after a return.",
+    "ja": "熟練勤務・抜き取り一件。差し戻しの次は一件追加。",
+    "zh-CN": "熟练班次 · 抽查一件，退回后下次加一件。",
+    "zh-TW": "熟練班次 · 抽查一件，退回後下次加一件。"
+  },
+  "twoTitle": {
+    "ko": "첫차와 도시락",
+    "en": "Before the First Bus",
+    "ja": "始発と弁当",
+    "zh-CN": "首班车与饭盒",
+    "zh-TW": "首班車與便當"
+  },
+  "two": {
+    "ko": "새 팀 첫차를 타려고 신발을 신는데 다은이 도시락을 내밀었다. 뚜껑에 메모가 붙었다. “오늘 저녁은 내가 먼저 물어봐도 돼요?”",
+    "en": "I was lacing up for the first bus to the new team. Daeun handed me lunch with a note. “Can I ask about tonight first?”",
+    "ja": "新チームへの始発に乗る支度をしているとダウンが弁当をくれた。蓋にメモ。「今夜のことは私から聞いていい？」",
+    "zh-CN": "赶去新团队的首班车前，多恩递来饭盒。盖子上贴着纸条。“今晚的安排让我先问好吗？”",
+    "zh-TW": "趕去新團隊的首班車前，多恩遞來便當。蓋子上貼著紙條。「今晚的安排讓我先問好嗎？」"
+  },
+  "mapA": {
+    "ko": "밤길을 걸어 화살표를 그린다",
+    "en": "Walk the route and draw arrows",
+    "ja": "夜道を歩いて矢印を描く",
+    "zh-CN": "走夜路画箭头",
+    "zh-TW": "走夜路畫箭頭"
+  },
+  "mapB": {
+    "ko": "단골에게 표지 위치를 묻는다",
+    "en": "Ask regulars where to post signs",
+    "ja": "常連に目印の場所を聞く",
+    "zh-CN": "请常客选路牌位置",
+    "zh-TW": "請常客選路牌位置"
+  },
+  "rainA": {
+    "ko": "마감 뒤 바닥을 닦는다",
+    "en": "Dry the floor after closing",
+    "ja": "閉店後に床を拭く",
+    "zh-CN": "打烊后擦地",
+    "zh-TW": "打烊後擦地"
+  },
+  "rainB": {
+    "ko": "낮에 수리할 곳을 알아본다",
+    "en": "Find daytime repairs",
+    "ja": "昼間の修理を探す",
+    "zh-CN": "白天找人修理",
+    "zh-TW": "白天找人修理"
+  },
+  "seatA": {
+    "ko": "내가 장부를 쓰겠다고 한다",
+    "en": "Offer to keep the tab",
+    "ja": "自分で帳簿をつける",
+    "zh-CN": "我来记账",
+    "zh-TW": "我來記帳"
+  },
+  "seatB": {
+    "ko": "자리별로 식권을 놓자고 한다",
+    "en": "Suggest meal tickets by seat",
+    "ja": "席ごとの食券を提案",
+    "zh-CN": "提议按座发餐券",
+    "zh-TW": "提議按座發餐券"
+  },
+  "volunteer": {
+    "ko": "직접 밤을 맡으면 %d주간 피로가 쌓인다. 다른 방법은 낮에 한 번만 움직이면 된다.",
+    "en": "Take the nights and feel the strain for %d weeks, or give up one afternoon.",
+    "ja": "夜を受け持つと%d週間疲れが続く。もう一つは午後一回。",
+    "zh-CN": "亲自守夜会累积%d周疲劳。另一种做法只占一个下午。",
+    "zh-TW": "親自守夜會累積%d週疲勞。另一種做法只佔一個下午。"
+  },
+  "fed": {
+    "ko": "한 끼 값이 모자라던 내 주머니도 저렇게 여러 번 뒤졌었다.",
+    "en": "I’d searched my own pockets like that when I couldn’t afford food.",
+    "ja": "食費が足りない頃、僕も何度もポケットを探った。",
+    "zh-CN": "没饭钱时，我也这样翻过自己的口袋。",
+    "zh-TW": "沒飯錢時，我也這樣翻過自己的口袋。"
+  },
+  "fedAgain": {
+    "ko": "식당을 열어 준 날, 내 몫의 밥을 창가에 앉은 사람과 나눠 먹었다. 한 끼가 아쉬웠던 때를 둘 다 알았다.",
+    "en": "When I opened up, I shared my meal with Window. We both knew how much one meal could mean.",
+    "ja": "店を開けた日、窓際の人とご飯を分けた。二人とも一食の重みを知っていた。",
+    "zh-CN": "开店那天，我和窗边的人分了饭。我们都知道一顿饭的分量。",
+    "zh-TW": "開店那天，我和窗邊的人分了飯。我們都知道一頓飯的分量。"
+  },
+  "dinner0": {
+    "ko": "매각 뒤 첫 저녁을 함께 먹은 동료들이 또 모였다. 이번엔 아무도 나를 대표님이라 부르지 않았다.",
+    "en": "The team from that last supper met again. This time nobody called me boss.",
+    "ja": "売却後に夕食を共にした仲間と再会した。今度は誰も社長と呼ばなかった。",
+    "zh-CN": "卖掉公司后一起吃饭的同事又聚了。这次没人叫我老板。",
+    "zh-TW": "賣掉公司後一起吃飯的同事又聚了。這次沒人叫我老闆。"
+  },
+  "dinner1": {
+    "ko": "인수사 식탁에 놓였던 내 이름표를 버리지 못했다. 그날 비워 둔 팀의 자리도 가끔 생각난다.",
+    "en": "I kept my place card from the buyer’s dinner. I still think about my empty chair with the team.",
+    "ja": "買い手の夕食会の席札を捨てられない。仲間の席を空けたことも時々思う。",
+    "zh-CN": "我留着收购方晚宴的名牌。有时还会想起团队那边空着的座位。",
+    "zh-TW": "我留著收購方晚宴的名牌。有時還會想起團隊那邊空著的座位。"
+  },
+  "dinner2": {
+    "ko": "첫 고객에게 답장이 왔다. “표 열려요. 고마워요.” 새 회사 이름으로 받은 첫 메일이었다.",
+    "en": "Our first customer wrote back. “The sheet opens. Thanks.” The first email under the new name.",
+    "ja": "最初の顧客から「表、開けました。ありがとう」。新社名で最初のメールだった。",
+    "zh-CN": "第一位客户回信了。“表格能打开，谢谢。”这是用新公司名收到的第一封邮件。",
+    "zh-TW": "第一位客戶回信了。「表格能打開，謝謝。」這是用新公司名收到的第一封郵件。"
   }
 }

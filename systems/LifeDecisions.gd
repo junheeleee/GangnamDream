@@ -5,8 +5,7 @@ const BOOK := "life_evenings"
 const MARKET := "life_settlements"
 const MEALS := {105: "map", 121: "proof", 137: "route", 151: "rain", 169: "keys",
 	181: "light", 199: "seat", 214: "staff", 231: "last"}
-const COST := {"map": 70000, "proof": 140000, "route": 280000, "rain": 350000,
-	"keys": 420000, "light": 600000, "seat": 840000, "staff": 1200000, "last": 1500000}
+const COST := {"proof": 140000, "route": 280000, "keys": 420000, "light": 600000, "staff": 1200000, "last": 1500000}
 const FEE := 3000000
 
 
@@ -116,6 +115,15 @@ static func scene(week: int, free: int) -> Dictionary:
 			story = line("intro") + "\n" + story
 		else:
 			story = line(str(prev.id) + str(int(prev.pick))) + "\n" + story
+		if not COST.has(id):
+			var length := 2 if id == "map" else 3
+			if id == "seat":
+				for meal in GameState.flags.get("living_weeks", {}).values():
+					if meal.get("short", false):
+						story += "\n" + line("fed")
+						break
+			return {"id": id, "text": story + "\n" + line("volunteer") % length,
+				"choices": [line(id + "A"), line(id + "B")], "cost": 0, "weeks": length, "bg": "convenience_night_steps"}
 		var price := int(COST[id])
 		var cost := price if free >= price else 0
 		var weeks := 2 if start < 145 else (3 if start < 193 else 4)
@@ -145,6 +153,8 @@ static func commit(week: int, id: String, pick: int, free: int) -> String:
 	else:
 		if pick == 0:
 			row["weeks"] = day.weeks
+		elif not COST.has(id):
+			row["afternoon"] = true
 		else:
 			row.cost = day.cost
 		if id == "last": reply = line("last" + str(pick))
@@ -164,6 +174,7 @@ static func burden(week: int) -> Vector2i:
 	for row in notes().values():
 		var age := week - int(row.week)
 		if age < 0: continue
+		if age == 0 and row.get("afternoon", false): duty = Vector2i(1, 1)
 		if age < row.get("weeks", 0):
 			duty = Vector2i(3, 5) if row.week >= 193 else Vector2i(2, 4)
 		if row.get("net", 0) < 0 and age <= row.level:

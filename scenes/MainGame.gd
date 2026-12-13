@@ -23441,7 +23441,9 @@ func _ending_cast_epilogue(parent: Control, ending_id: String, compact: bool = f
 
 	# 아버지 — 화해했는가 (아버지는 항상 존재하는 인물이라 무조건 한 줄)
 	var fs := GameState.get_cast_stage("father")
-	if fs in ["reconciled", "connected", "hopeful", "close"]:
+	if compact and _ending_work.get("father_reviewed", false):
+		pass # A dated visit or call already supplies this card.
+	elif fs in ["reconciled", "connected", "hopeful", "close"]:
 		if good:
 			lines.append(_tr("아버지는 새 집 거실에 어색하게 앉아 「방이 너무 크다」고 하셨다. 그게 칭찬이라는 걸 안다.", "Father sat awkwardly in the new living room and said \"the room is too big.\" I know that's a compliment."))
 		elif bad:
@@ -23462,7 +23464,7 @@ func _ending_cast_epilogue(parent: Control, ending_id: String, compact: bool = f
 
 	# 어머니 — 아버지 곁의 또 한 사람 (화해했을 때만 한 줄)
 	if GameState.flags.get("mother_reconciled", false) or GameState.flags.get("mother_reconnected", false):
-		if good:
+		if good and _father_death_is_monotonic(GameState.flags, false):
 			lines.append(_tr("어머니는 「니 아버지가 봤으면 좋아했을 텐데」라고 하셨다. 이제는 그 말이 아프지 않다.", "Mother said, \"Your father would have loved to see this.\" The words don't sting anymore."))
 		else:
 			lines.append(_tr("어머니와는 이제 길게 통화한다. 별 내용은 없다. 근데 그게 필요한 통화라는 걸 안다.", "Mother and I have long calls now. Nothing much to them. But I know they're the calls I needed."))

@@ -594,6 +594,8 @@ func _progress_text() -> String:
 		return B.phrase("practice") % [result.clean, B.CLEAN_REQUIRED]
 	if result.recheck:
 		return B.phrase("recount")
+	if result.clean >= B.VETERAN_REQUIRED:
+		return B.EVENINGS.line("veteran")
 	if result.clean >= B.MASTER_REQUIRED:
 		return B.EVENINGS.line("master")
 	return B.phrase("fast_" + B.trade(kind))
