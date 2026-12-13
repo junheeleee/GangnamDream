@@ -154,6 +154,6 @@
 
 [x] [직업 15종과 후반 압박](../queue_archive/ORDER-844-CAREER-YEARS.md). 연차별 후속은 아래 기록 참조.
 
-[x] [직업별 결말](../queue_archive/ORDER-844-WORK-ENDING.md) · 15종 30완주. 다음은 188주·인계한 5년 차 수동 체감.
+[x] [직업별 결말](../queue_archive/ORDER-844-WORK-ENDING.md) · 15종 30완주. 후속은 아래 참조.
 
-[~] 착수 — 만지는 파일: [직업별 달력](../queue_archive/ORDER-844-WORK-TIMING.md)
+[x] [직업별 달력](../queue_archive/ORDER-844-WORK-TIMING.md) · 30일정. 다음은 5년 차 동행과 창업팀 야간 근무의 수동 체감.
