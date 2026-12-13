@@ -141,7 +141,7 @@
 [x] [12.10 인계](../queue_archive/ORDER-844-DEC10-PLAYTEST.md) 1·6·7, 절연 후 거래 차단, 부친·예식 9컷 및 번역. 신랑석 부모 동석 문구 5언어 검토 대기.
 [x] [직장 후일담](../queue_backlog/CLAUDE-CAREER-ENDING-CODA-2026-12-10.md), W240 연락 복원.
 
-[x] [직업 15종과 후반 압박](../queue_archive/ORDER-844-CAREER-YEARS.md). 연차별 후속은 아래 기록 참조.
+[x] [직업 15종과 후반 압박](../queue_archive/ORDER-844-CAREER-YEARS.md).
 
 [x] [직업별 결말](../queue_archive/ORDER-844-WORK-ENDING.md).
 
@@ -149,11 +149,11 @@
 
 [x] [마지막 인계](../queue_archive/ORDER-844-LAST-SHIFT.md).
 
-[x] [수치·정리](../queue_archive/ORDER-844-STATUS.md) 실기 대기.
+[x] [수치·정리](../queue_archive/ORDER-844-STATUS.md) 실기.
 
 ## 2026-12-14 · 다섯 해의 기억
 
 [x] 범위 fbb5b6476, d61a2d7d9, f04d87710. 결말·생계·창업. [기준](../BALANCE.md) · [실측](../WORK_LOG.md).
 [~] 초면 관찰 — 월세, 네 번째 근무, 지원, 결산, 결말의 이유. 관찰지 준비, 미수집.
 
-[~] 착수 — 만지는 파일: systems/{DispatchCrew,LivingBudget,LifeReview}.gd, scenes/{MainGame,ui/{WorkShift,ServiceShift,DispatchBoard}}.gd, locale/{dispatch_crew,career_life,life_review,first_shifts}.json, tools/{LifeReviewCheck.gd,DispatchCrewCheck.gd,DispatchCrewCheck.tscn,audit_scope.json}, CLAUDE.md, docs/{CODEX_QUEUE,WORK_LOG,BALANCE,DECISIONS,queue_active/ORDER-844}.md
+[~] 착수 — 만지는 파일: systems/{DispatchCrew,LivingBudget,LifeReview}.gd, autoloads/ControllerHints.gd, scenes/{StoryMode,StartMenu,MainGame,ui/{WorkShift,ServiceShift,DispatchBoard}}.gd, locale/{dispatch_crew,career_life,life_review,first_shifts}.json, tools/{StoryPlaybackCheck.gd,LifeReviewCheck.gd,DispatchCrewCheck.gd,DispatchCrewCheck.tscn,audit_scope.json}, CLAUDE.md, docs/{CODEX_QUEUE,WORK_LOG,BALANCE,DECISIONS,queue_active/ORDER-844}.md
