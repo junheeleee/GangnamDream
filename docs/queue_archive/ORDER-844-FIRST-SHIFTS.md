@@ -19,3 +19,9 @@
 - 별도 입력 재생에서 첫 네 주를 예약하고 5회씩 20번 완료했다. 다섯 번째 직후 RT를 눌러도 다음 작업이 시작되지 않았다. 이 경로의 1월 결산은 498,800 + 300,000 + 280,000 + 120,000 + 30,000 + 980,000 − 105,000 − 650,000 = 1,453,800원이다.
 - ChapterStoryCheck에서 마우스 오분류 후 재처리와 B 취소, 주간 상한 및 재결산과 이전 저장 선납 처리를 확인했다. 실제 손맛, 소리와 반복 피로는 사람 판정 전이다. 이번 후보의 새 직접 작업은 물류창고로 한정한다.
 - 승격한 원칙은 DECISIONS, 수치는 BALANCE 2026-12-13에 기록했다.
+
+## 2026-12-13 네 직종 · C1 C6
+
+[~] 착수 — 사용자 요청으로 시범판 이후 직종 확대와 검증을 계속한다. 만지는 파일: scenes/MainGame.gd, scenes/ui/Passbook.gd, scenes/ui/WorkShift.gd, scenes/ui/ServiceShift.gd 및 .uid, systems/LivingBudget.gd, systems/FullStoryFlow.gd, locale/first_shifts.json, tools/ChapterStoryCheck.gd, tools/YearOneDemoCheck.gd, tools/FullGameRuntimeTrace.gd, CLAUDE.md, docs/CODEX_QUEUE.md, docs/WORK_LOG.md, docs/BALANCE.md, docs/DECISIONS.md, docs/INPUT_MATRIX.md, 이 사양.
+
+창고 외 편의점·배달·한빛 마감의 조작, 직접 완료 후 주간 합산, 예약 변경, 재직 확인, 마감 직종 전환, 5회 제한, 기존 저장 및 5언어 화면을 함께 확인한다. 본편과 첫해 데모에서 같은 코드를 사용한다.
