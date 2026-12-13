@@ -108,10 +108,22 @@ def main() -> int:
             errors.append(f"{activity}: does not enter activity ambience")
         if "BGMPlayer.leave_activity_ambience(" not in source:
             errors.append(f"{activity}: does not restore idle ambience")
-        if key != "dynamic" and f'enter_activity_ambience("{key}")' not in source:
+        if key != "dynamic" and not re.search(rf'enter_activity_ambience\("{re.escape(key)}"(?:,|\))', source):
             errors.append(f"{activity}: expected ambience key {key}")
 
     mapped_bgm = gd_map(bgm_player_source, "TRACKS")
+    scores = manifest.get("activity_scores", {})
+    if set(scores) != {"trading", "scalp", "holdem", "race", "warehouse", "store", "delivery"}:
+        errors.append("activity score roster changed")
+    for key, owner in scores.items():
+        path = ROOT / f"assets/audio/bgm_{key}.ogg"
+        sidecar = Path(str(path) + ".import")
+        if mapped_bgm.get(key) != f"res://assets/audio/{path.name}" or not path.is_file():
+            errors.append(f"{key}: missing activity music")
+        if not sidecar.is_file() or "loop=true" not in sidecar.read_text():
+            errors.append(f"{key}: missing activity loop")
+        if f'"{key}"' not in (ROOT / owner).read_text():
+            errors.append(f"{key}: missing activity owner")
     for activity, contract in manifest.get("activity_music", {}).items():
         file_name = str(contract.get("file", ""))
         source = source_cache.setdefault(

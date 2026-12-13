@@ -524,7 +524,7 @@ func open() -> void:
 	if FULL_STORY_FLOW.is_full_run():
 		# Read by BranchHabit: the board stays reachable while all in cash.
 		GameState.flags["trading_board_opened"] = true
-	BGMPlayer.enter_activity_ambience("office")
+	BGMPlayer.enter_activity_ambience("office", "trading")
 	visible = true
 	for child in get_children():
 		if child is Control and bool((child as Control).get_meta("full_story_hidden", false)):
@@ -1299,6 +1299,7 @@ func _do_sell(ratio: float) -> void:
 			GameState.repay("mortgage", ceilf(owed_home * clampf(ratio, 0.0, 1.0)))
 		_session_orders.append(FULL_STORY_FLOW.TRADING_SESSION.fill(_selected, "sell", sold))
 	var filled := FULL_STORY_FLOW.TRADING_SESSION.sale_heading(_name_of(_selected), sold.proceeds)
+	AudioManager.play("sell")
 	_flash(filled + "\n" + FULL_STORY_FLOW.TRADING_SESSION.sale_line(sold), "#97ddcb" if sold.profit >= 0 else "#efada6")
 
 	GameState.stats_changed.emit()

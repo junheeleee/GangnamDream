@@ -89,6 +89,7 @@ func open() -> void:
 	TutorialOverlay.maybe_show("scalping", self)
 
 func _start_game() -> void:
+	BGMPlayer.play_activity_score("scalp")
 	_timer = GAME_DURATION
 	_warned_10s = false
 	_tick_acc = 0.0
@@ -110,6 +111,7 @@ func _start_game() -> void:
 	_screen_flash(Color("#c9a227"), 0.10, 0.24)
 
 func _end_game() -> void:
+	BGMPlayer.enter_ambient_bed(0.55)
 	set_process(false)
 	if _in_position:
 		# 강제 청산
@@ -626,7 +628,7 @@ func _on_sell() -> void:
 	_trades += 1
 	var sell_tick: int = _price_history.size() - 1
 	_trade_history.append({"tick": sell_tick, "price": _price, "type": "sell", "pnl": trade_pnl})
-	AudioManager.play("money_gain" if trade_pnl >= 0.0 else "money_loss")
+	AudioManager.play("money_gain" if trade_pnl >= 0.0 else "money_loss", -5.0)
 	_show_trade_banner(("PROFIT " if trade_pnl >= 0.0 else "LOSS ") + ("%+.0f" % trade_pnl),
 		Color("#5de89c") if trade_pnl >= 0.0 else Color("#e85d5d"), 0.62)
 	_screen_flash(Color("#5de89c") if trade_pnl >= 0.0 else Color("#e85d5d"), 0.14, 0.28)

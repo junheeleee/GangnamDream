@@ -236,6 +236,15 @@
       "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
       "source_url": "https://freesound.org/s/57743/",
       "attribution_required": false
+    },
+    "vsco_activity": {
+      "provider": "Versilian Studios",
+      "title": "VSCO 2 Community Edition",
+      "source_type": "real_instrument_sample",
+      "license": "CC0 1.0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "source_url": "https://github.com/sgossner/VSCO-2-CE/tree/440300901dfe9275fd84e0b7763af1f8443ae62e",
+      "attribution_required": false
     }
   },
   "assets": {
@@ -1158,98 +1167,105 @@
       "provenance": "real_instrument_sample",
       "sources": [
         {
-          "pack": "salamander_piano",
-          "original_file": "A3v6.wav",
-          "sha256": "0ee76f0e2da38e4e7ba9732cbdea46a3302aa101c8958dabbfb366c68d3fec15",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_D1_v1_rr1.wav",
+          "sha256": "c4db29ae6949cb6c0d24201bb444c1d5b3806505bae47785cb199f5f0f4f02d2"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "C3v6.wav",
-          "sha256": "1b234c209c8fc7909aca08f110ef4a534f032a63953b66d3f0f047a615b0f3ae",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_F#1_v1_rr1.wav",
+          "sha256": "6f91a2747ce3cea061c670f7bf5dc8611eef1c3af8d6e2dca75b6dac5a65bfc6"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "C3v7.wav",
-          "sha256": "927e295d5c80de223c291cf6669416a137ec4b3fb3e082d7e47a570720dd5ce4",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_G#1_v1_rr1.wav",
+          "sha256": "bf377a41759c17794901957edc89ff48fb405f98879549916d9b228492f7f8d1"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "C4v6.wav",
-          "sha256": "627acbfd5ec8ddba1ab5659d67f20aabbb085fabdff289edb2d838258b60fe27",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Harp/KSHarp_A4_mf.wav",
+          "sha256": "3665f3975cad4a33f46784aa4f896f4b4319ba2b7831e892d975bc38c9f09f23"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "C4v7.wav",
-          "sha256": "2aaedcf9ea997f2ac2e9f4c9b3186d82726e74ad60ae83b673b3f4942e2ec27c",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Harp/KSHarp_B3_mf.wav",
+          "sha256": "f6f71be8c640822ef48a448b245585659acdfcc7ed5774e10f37be2fc02fcab4"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "D#2v7.wav",
-          "sha256": "c885a2548ecfba7fa85cdc06e11f6c3e768bd0842959f62e129c149f9eff69ba",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Harp/KSHarp_D4_mf.wav",
+          "sha256": "ebfde8aab4411019e37e3426f4dd88d6a52a38c2d0261d7f10ec63d8ff584dc7"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "D#3v6.wav",
-          "sha256": "ec442c536c4429305fd41d74c3ca5e2b7513328685278d4e6af3c146c8ec7f34",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Harp/KSHarp_F4_mf.wav",
+          "sha256": "db27ebbb37334c10e06f2ae63f4d9ff555e4d11704fcc6f0bcf503863867e577"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "D#3v7.wav",
-          "sha256": "f1b52e18fbd7f3e361e7cf16361eb0dd11ca405291811819897bb4d037de7d2c",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_C3_pp_RR1.wav",
+          "sha256": "2fbe80d44b96c24980762eb805594cff6b84a5b4ed06ddfed70a8f8c692b856f"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "D#4v6.wav",
-          "sha256": "5aefd68988b5e21c119834e039b65139aa9c46c2bf68b7082ba6c80764930c9f",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_C4_pp_RR1.wav",
+          "sha256": "0354bf405b644eb16b0d1223e304de93b4abef4e2191c552665563784d40f1ea"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "D#4v7.wav",
-          "sha256": "4c99d2d1ceb9f52fdebf664c3ac65280dc9c6f2047a66496bccdca29e64f888f",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_G2_pp_RR1.wav",
+          "sha256": "3ac70e5610a9fd33e0b5512fdd29a29e2d4abeecea7edda53644cab5a16a6aa8"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "F#2v7.wav",
-          "sha256": "5c5f96a8abe57451c97137fb6f078d5139a5557b3837aec5ec3075e43994b973",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_G3_pp_RR1.wav",
+          "sha256": "328f35968d8c52f854baae364529e41d4b1eeffc3c42de6fefe506617ddb4e88"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "F#3v6.wav",
-          "sha256": "9462b72c760fea7bf539eae3c91683e68326c4c3f1d276c9f2f1c9735508ec95",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_G4_pp_RR1.wav",
+          "sha256": "23c25a7d2757a0aaca9292b6e9a9197223fd34a946dc4fa19883fda1f7bed9a2"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "F#3v7.wav",
-          "sha256": "09d9d92501cc0fedcee5c0feffe820dc0ddc751649a23e01de758b57ae5c8716",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/pizzT/pizzT_B1_v1_RR1.wav",
+          "sha256": "33bbfc9664e8536e8931fba5c53ab4e06abeb6f75fc3b6186bcdb159d6000604"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "F#4v6.wav",
-          "sha256": "9bc512fe8a9351fd9ae5555e82279eac5ebbad052e5d1651c93d0dbe7cb7765d",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/pizzT/pizzT_D2_v1_RR1.wav",
+          "sha256": "434925e6b7d154cfa7c17e89ccc8e4a126e01a970cabee22fe09a9fb0e462bb6"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "F#4v7.wav",
-          "sha256": "24e4b46c82ff5fa0462412cbd061e0f7abf0c51a7a9d8330b3c550fef47109fd",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/pizzT/pizzT_E1_v1_RR1.wav",
+          "sha256": "9fed783345f57619ccc7ac1eff282c4e5ec6ff30b7b935ee96da204efb6b6c59"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/pizzT/pizzT_G1_v1_RR1.wav",
+          "sha256": "4bfeddd80e7dd07d71f627d16b7458231c6b14118b8b8b3fe039ba8b73d88236"
         }
       ],
-      "transform": "original score rendered only from recorded Yamaha C5 samples; 74 BPM; 16 bars; one-shot; humanized timing and dynamics; Ogg Vorbis q5; filename-derived deterministic stream serial and page CRC",
-      "output_sha256": "2e679667309cf419319374755c7117dbf0f11ad2c339a6312ae5f92ab969f18c"
+      "transform": "유리벽 위의 도시, 16 bars, 4/4, 74 BPM, one-shot; acoustic ensemble, short early reflections; Logic Pro 12.3.1 ChromaVerb stereo, Room 1.10 s, 18 ms predelay room return at -17 dB relative RMS, 140 Hz high pass",
+      "final_mix": "gd-20261213",
+      "output_sha256": "35877c4e91a9a25ca1cf1ffd9504261f06668ed5a7210334e682fdb60ae87e6f"
     },
     "bgm_apartment.ogg": {
       "provenance": "real_instrument_sample",
@@ -1473,342 +1489,597 @@
           "source_type": "real_instrument_sample"
         }
       ],
-      "transform": "Two 16-bar choruses at 92 BPM on the floor chord cycle. Second chorus omits the walking fifth and rests for five measures. https://github.com/sfzinstruments/SalamanderGrandPiano/tree/3382bf9496bba2486f5ab0de55a264d1dfc38404",
-      "output_sha256": "b4e22b3a8c257845ec8301cdbdb39510dc4180db804a36374cd78faf844ee562"
+      "transform": "Two 16-bar choruses at 92 BPM on the floor chord cycle. Second chorus omits the walking fifth and rests for five measures. https://github.com/sfzinstruments/SalamanderGrandPiano/tree/3382bf9496bba2486f5ab0de55a264d1dfc38404; table layer -2 dB, unchanged beat count",
+      "final_mix": "gd-20261213",
+      "output_sha256": "564ad2ca95bba748719d5889e85ae2ff2bfb2ebec5fa71edcd86c1cbb290d83e"
     },
     "bgm_crisis.ogg": {
       "provenance": "real_instrument_sample",
       "sources": [
         {
-          "pack": "salamander_piano",
-          "original_file": "A1v6.wav",
-          "sha256": "b7d6c3e39a9a2296063653a05d37cb0ed4813e58851d45bd51f5abd022c361ea",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_C2_pp_RR1.wav",
+          "sha256": "965d05d098e65226bfebbfff2951aa649d527c4a90545e6437e8ced9d703de08"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "A2v6.wav",
-          "sha256": "e27fefa61af3f973782cf88a32e85161e71a54d0bdfa37f2bdecab535d28c3aa",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_C4_pp_RR1.wav",
+          "sha256": "0354bf405b644eb16b0d1223e304de93b4abef4e2191c552665563784d40f1ea"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "A2v7.wav",
-          "sha256": "17695ea8ec19f2f6c86d01ce953bf1ab7e86771c6ea3a841fa2c8f4b52affe0d",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_G2_pp_RR1.wav",
+          "sha256": "3ac70e5610a9fd33e0b5512fdd29a29e2d4abeecea7edda53644cab5a16a6aa8"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "C2v6.wav",
-          "sha256": "63ce40f13f8664e81ac1e82732fbe00a50a0f4b7f43c019dd1b6465915f42f64",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_G4_pp_RR1.wav",
+          "sha256": "23c25a7d2757a0aaca9292b6e9a9197223fd34a946dc4fa19883fda1f7bed9a2"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "C3v7.wav",
-          "sha256": "927e295d5c80de223c291cf6669416a137ec4b3fb3e082d7e47a570720dd5ce4",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/pizzT/pizzT_B1_v1_RR1.wav",
+          "sha256": "33bbfc9664e8536e8931fba5c53ab4e06abeb6f75fc3b6186bcdb159d6000604"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "C4v7.wav",
-          "sha256": "2aaedcf9ea997f2ac2e9f4c9b3186d82726e74ad60ae83b673b3f4942e2ec27c",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/pizzT/pizzT_C1_v1_RR1.wav",
+          "sha256": "9032689650e38cb7a967616d15f3434bd52865637200e785bf89c3a1a88b29ce"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "D#2v6.wav",
-          "sha256": "e46851f7285c87349fc5a5b5330c6b1af5d98a488c6f85b09a92730a89972d90",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/pizzT/pizzT_E1_v1_RR1.wav",
+          "sha256": "9fed783345f57619ccc7ac1eff282c4e5ec6ff30b7b935ee96da204efb6b6c59"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "D#3v7.wav",
-          "sha256": "f1b52e18fbd7f3e361e7cf16361eb0dd11ca405291811819897bb4d037de7d2c",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/susvib/susvib_B1_v1_1.wav",
+          "sha256": "4f95c087c4b8d87ee591e9d39c3c9caf085c6f1b9125eac3ca9e4e637da628ee"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "D#4v6.wav",
-          "sha256": "5aefd68988b5e21c119834e039b65139aa9c46c2bf68b7082ba6c80764930c9f",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/susvib/susvib_C1_v1_1.wav",
+          "sha256": "abdcea431f384e135c469b0f3e4ac2a437f282f521dc5bcbe22abc221536e8de"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "F#2v6.wav",
-          "sha256": "aaec041587b099af59c4bf058ff4cfaf8d9c79b1e7a57dbac855d5013ed1498e",
-          "source_type": "real_instrument_sample"
-        },
-        {
-          "pack": "salamander_piano",
-          "original_file": "F#3v7.wav",
-          "sha256": "09d9d92501cc0fedcee5c0feffe820dc0ddc751649a23e01de758b57ae5c8716",
-          "source_type": "real_instrument_sample"
-        },
-        {
-          "pack": "salamander_piano",
-          "original_file": "F#4v6.wav",
-          "sha256": "9bc512fe8a9351fd9ae5555e82279eac5ebbad052e5d1651c93d0dbe7cb7765d",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/susvib/susvib_D2_v1_1.wav",
+          "sha256": "e8640dec9febc6e39fcf06b19d2c95a85d5ff8c38f13c9879e69f551eaf38ab8"
         }
       ],
-      "transform": "original score rendered only from recorded Yamaha C5 samples; 58 BPM; 16 bars; seamless loop; humanized timing and dynamics; Ogg Vorbis q5; filename-derived deterministic stream serial and page CRC",
-      "output_sha256": "02b2630591bf1b50ecf5fdc0033842e158db34a81c5e6fc6e8d5530253f11807"
+      "transform": "새벽의 노크, 16 bars, 4/4, 58 BPM, loop; acoustic ensemble, short early reflections; Logic Pro 12.3.1 ChromaVerb stereo, Room 1.10 s, 18 ms predelay room return at -17 dB relative RMS, 140 Hz high pass",
+      "final_mix": "gd-20261213",
+      "output_sha256": "1e336b0efc6c0d54cc780f6ae1b6cf335e14e751c44e6fb84b4b52c68d5a954d"
     },
     "bgm_daeun.ogg": {
       "provenance": "real_instrument_sample",
       "sources": [
         {
-          "pack": "salamander_piano",
-          "original_file": "A2v7.wav",
-          "sha256": "17695ea8ec19f2f6c86d01ce953bf1ab7e86771c6ea3a841fa2c8f4b52affe0d",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Harp/KSHarp_A4_mf.wav",
+          "sha256": "3665f3975cad4a33f46784aa4f896f4b4319ba2b7831e892d975bc38c9f09f23"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "A3v6.wav",
-          "sha256": "0ee76f0e2da38e4e7ba9732cbdea46a3302aa101c8958dabbfb366c68d3fec15",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Harp/KSHarp_B3_mf.wav",
+          "sha256": "f6f71be8c640822ef48a448b245585659acdfcc7ed5774e10f37be2fc02fcab4"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "A3v7.wav",
-          "sha256": "6accf61b4f9b4a36e370bd255581f633d611b8febab94594b623c0445e0821ba",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Harp/KSHarp_D4_mf.wav",
+          "sha256": "ebfde8aab4411019e37e3426f4dd88d6a52a38c2d0261d7f10ec63d8ff584dc7"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "A4v6.wav",
-          "sha256": "471f3c3e09ad15047f71cf56955256d5ce2a09810b3eac578a509e37c52fb8ff",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Harp/KSHarp_F4_mf.wav",
+          "sha256": "db27ebbb37334c10e06f2ae63f4d9ff555e4d11704fcc6f0bcf503863867e577"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "C3v7.wav",
-          "sha256": "927e295d5c80de223c291cf6669416a137ec4b3fb3e082d7e47a570720dd5ce4",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Harp/KSHarp_G3_mf.wav",
+          "sha256": "62600eb1b37bc2829ca65351f7ca7e506c9ae472abd5bea0765a8b8fa7df2772"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "C4v7.wav",
-          "sha256": "2aaedcf9ea997f2ac2e9f4c9b3186d82726e74ad60ae83b673b3f4942e2ec27c",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_C2_pp_RR1.wav",
+          "sha256": "965d05d098e65226bfebbfff2951aa649d527c4a90545e6437e8ced9d703de08"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "C5v6.wav",
-          "sha256": "099cc2ca1d1955de4901a430ff1ff92c0ff82056d75816447936dc4f80d60865",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_C3_pp_RR1.wav",
+          "sha256": "2fbe80d44b96c24980762eb805594cff6b84a5b4ed06ddfed70a8f8c692b856f"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "D#3v6.wav",
-          "sha256": "ec442c536c4429305fd41d74c3ca5e2b7513328685278d4e6af3c146c8ec7f34",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_C4_pp_RR1.wav",
+          "sha256": "0354bf405b644eb16b0d1223e304de93b4abef4e2191c552665563784d40f1ea"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "D#3v7.wav",
-          "sha256": "f1b52e18fbd7f3e361e7cf16361eb0dd11ca405291811819897bb4d037de7d2c",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_C5_pp_RR1.wav",
+          "sha256": "e0d5353f67afe55e4d6d49253651f2a8aa0c456603f538175e103769e1e1e73c"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "D#4v7.wav",
-          "sha256": "4c99d2d1ceb9f52fdebf664c3ac65280dc9c6f2047a66496bccdca29e64f888f",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_G2_pp_RR1.wav",
+          "sha256": "3ac70e5610a9fd33e0b5512fdd29a29e2d4abeecea7edda53644cab5a16a6aa8"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "D#5v7.wav",
-          "sha256": "ceb0440275bb861d63dd2986bd72197480713c4d498a027223a75884c122db97",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_G3_pp_RR1.wav",
+          "sha256": "328f35968d8c52f854baae364529e41d4b1eeffc3c42de6fefe506617ddb4e88"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "F#2v7.wav",
-          "sha256": "5c5f96a8abe57451c97137fb6f078d5139a5557b3837aec5ec3075e43994b973",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_G4_pp_RR1.wav",
+          "sha256": "23c25a7d2757a0aaca9292b6e9a9197223fd34a946dc4fa19883fda1f7bed9a2"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "F#3v6.wav",
-          "sha256": "9462b72c760fea7bf539eae3c91683e68326c4c3f1d276c9f2f1c9735508ec95",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/pizzT/pizzT_B1_v1_RR1.wav",
+          "sha256": "33bbfc9664e8536e8931fba5c53ab4e06abeb6f75fc3b6186bcdb159d6000604"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "F#3v7.wav",
-          "sha256": "09d9d92501cc0fedcee5c0feffe820dc0ddc751649a23e01de758b57ae5c8716",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/pizzT/pizzT_F2_v1_RR1.wav",
+          "sha256": "ff44e135372083b7c7989fc741c2ebc97bf91f11c5ba7d3c99bcf2c967f6c4e8"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "F#4v6.wav",
-          "sha256": "9bc512fe8a9351fd9ae5555e82279eac5ebbad052e5d1651c93d0dbe7cb7765d",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/susvib/susvib_A2_v1_1.wav",
+          "sha256": "c97a003184fdcb153d6b6c0bae8d82a90592a1b04b06bd7caaeda8b9776d5284"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "F#4v7.wav",
-          "sha256": "24e4b46c82ff5fa0462412cbd061e0f7abf0c51a7a9d8330b3c550fef47109fd",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/susvib/susvib_C3_v1_1.wav",
+          "sha256": "a614ee7ca821b44660236e47b89620cf914ec6ad27a99bc0d9764f47dbe512e1"
         }
       ],
-      "transform": "original score rendered only from recorded Yamaha C5 samples; 60 BPM; 16 bars; one-shot; humanized timing and dynamics; Ogg Vorbis q5; filename-derived deterministic stream serial and page CRC",
-      "output_sha256": "f1fae0d40f09eacb80a2e241e8063b58c1759f762841b22d192a35693c23e35e"
+      "transform": "한 개는 내일, 24 bars, 3/4, 68 BPM, one-shot; acoustic ensemble, short early reflections; Logic Pro 12.3.1 ChromaVerb stereo, Room 1.10 s, 18 ms predelay room return at -17 dB relative RMS, 140 Hz high pass",
+      "final_mix": "gd-20261213",
+      "output_sha256": "282f0bec085e59d06adb07795a998b624315e8c4384ae3f169d8a98818836eb8"
+    },
+    "bgm_delivery.ogg": {
+      "provenance": "real_instrument_sample",
+      "sources": [
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_A#0_v1_rr1.wav",
+          "sha256": "c172382a1c8db63d1893e909da3c0f7f96a60371dce0cfe712e64fd622066fbe"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_C1_v1_rr1.wav",
+          "sha256": "5591160a867b21ba193d601390c9e1f35ec8d5deb0de686a410d25a98a103b06"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_D1_v1_rr1.wav",
+          "sha256": "c4db29ae6949cb6c0d24201bb444c1d5b3806505bae47785cb199f5f0f4f02d2"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_F#0_v1_rr1.wav",
+          "sha256": "8d1337d6ba2b8e65e52d0623df7afa66b4b8d1863116cc6f798f629b7e27634b"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_F#1_v1_rr1.wav",
+          "sha256": "6f91a2747ce3cea061c670f7bf5dc8611eef1c3af8d6e2dca75b6dac5a65bfc6"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_G#1_v1_rr1.wav",
+          "sha256": "bf377a41759c17794901957edc89ff48fb405f98879549916d9b228492f7f8d1"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "VSCO 1 Percussion/drums/other/ethnic/giant/hand/EthnicLargeHand_brush_1.wav",
+          "sha256": "594dcd7c49abc8ca8cc22810198bb1dccb6699e6e67cb2ea67415c2ee7d2c42a"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "VSCO 1 Percussion/drums/other/ethnic/giant/hand/EthnicLargeHand_hit_ppp_1.wav",
+          "sha256": "8bb95f8dfa2623b1959e9a08449a7be15748482565ecb8d164c4341fb21f32b5"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Harp/KSHarp_A2_mf.wav",
+          "sha256": "1df9f4d138ca3931fcb458bcdf01304cadf2e5f4eef67bbc17b0e42c0e60fce6"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Harp/KSHarp_A4_mf.wav",
+          "sha256": "3665f3975cad4a33f46784aa4f896f4b4319ba2b7831e892d975bc38c9f09f23"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Harp/KSHarp_B3_mf.wav",
+          "sha256": "f6f71be8c640822ef48a448b245585659acdfcc7ed5774e10f37be2fc02fcab4"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Harp/KSHarp_C3_mf.wav",
+          "sha256": "e5d232771704e140959819de8cf2a3e0ba49d021ca77354c42664ce4fce6d9f3"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Harp/KSHarp_D4_mf.wav",
+          "sha256": "ebfde8aab4411019e37e3426f4dd88d6a52a38c2d0261d7f10ec63d8ff584dc7"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Harp/KSHarp_F4_mf.wav",
+          "sha256": "db27ebbb37334c10e06f2ae63f4d9ff555e4d11704fcc6f0bcf503863867e577"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Harp/KSHarp_G3_mf.wav",
+          "sha256": "62600eb1b37bc2829ca65351f7ca7e506c9ae472abd5bea0765a8b8fa7df2772"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_C4_pp_RR1.wav",
+          "sha256": "0354bf405b644eb16b0d1223e304de93b4abef4e2191c552665563784d40f1ea"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_G3_pp_RR1.wav",
+          "sha256": "328f35968d8c52f854baae364529e41d4b1eeffc3c42de6fefe506617ddb4e88"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_G4_pp_RR1.wav",
+          "sha256": "23c25a7d2757a0aaca9292b6e9a9197223fd34a946dc4fa19883fda1f7bed9a2"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "VSCO 1 Percussion/varWood/Camo's Shaker/shake1.wav",
+          "sha256": "025ee4e9e80349cf1d593b02c39e14f17f643fd7f078da49e9b33989c53c0878"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/susvib/susvib_A2_v1_1.wav",
+          "sha256": "c97a003184fdcb153d6b6c0bae8d82a90592a1b04b06bd7caaeda8b9776d5284"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/susvib/susvib_C3_v1_1.wav",
+          "sha256": "a614ee7ca821b44660236e47b89620cf914ec6ad27a99bc0d9764f47dbe512e1"
+        }
+      ],
+      "transform": "다음 골목, 32 bars, 4/4, 108 BPM, loop; acoustic ensemble, short early reflections; Logic Pro 12.3.1 ChromaVerb stereo, Room 1.10 s, 18 ms predelay room return at -20 dB relative RMS, 140 Hz high pass",
+      "final_mix": "gd-20261213",
+      "output_sha256": "73065dbc34e987666e4520d049003439e7decf0d05a8fdebdbc4efde2fcdadf9"
     },
     "bgm_ending.ogg": {
       "provenance": "real_instrument_sample",
       "sources": [
         {
-          "pack": "salamander_piano",
-          "original_file": "A2v6.wav",
-          "sha256": "e27fefa61af3f973782cf88a32e85161e71a54d0bdfa37f2bdecab535d28c3aa",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Harp/KSHarp_A4_mf.wav",
+          "sha256": "3665f3975cad4a33f46784aa4f896f4b4319ba2b7831e892d975bc38c9f09f23"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "A3v7.wav",
-          "sha256": "6accf61b4f9b4a36e370bd255581f633d611b8febab94594b623c0445e0821ba",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Harp/KSHarp_B3_mf.wav",
+          "sha256": "f6f71be8c640822ef48a448b245585659acdfcc7ed5774e10f37be2fc02fcab4"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "A4v6.wav",
-          "sha256": "471f3c3e09ad15047f71cf56955256d5ce2a09810b3eac578a509e37c52fb8ff",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Harp/KSHarp_D4_mf.wav",
+          "sha256": "ebfde8aab4411019e37e3426f4dd88d6a52a38c2d0261d7f10ec63d8ff584dc7"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "A4v7.wav",
-          "sha256": "53feb5253437c8275798c0cf0caba0a64b31baabe0889b7385db2f886442fff0",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Harp/KSHarp_F4_mf.wav",
+          "sha256": "db27ebbb37334c10e06f2ae63f4d9ff555e4d11704fcc6f0bcf503863867e577"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "C3v6.wav",
-          "sha256": "1b234c209c8fc7909aca08f110ef4a534f032a63953b66d3f0f047a615b0f3ae",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_C2_pp_RR1.wav",
+          "sha256": "965d05d098e65226bfebbfff2951aa649d527c4a90545e6437e8ced9d703de08"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "C4v7.wav",
-          "sha256": "2aaedcf9ea997f2ac2e9f4c9b3186d82726e74ad60ae83b673b3f4942e2ec27c",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_C3_pp_RR1.wav",
+          "sha256": "2fbe80d44b96c24980762eb805594cff6b84a5b4ed06ddfed70a8f8c692b856f"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "C5v6.wav",
-          "sha256": "099cc2ca1d1955de4901a430ff1ff92c0ff82056d75816447936dc4f80d60865",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_C4_pp_RR1.wav",
+          "sha256": "0354bf405b644eb16b0d1223e304de93b4abef4e2191c552665563784d40f1ea"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "D#2v6.wav",
-          "sha256": "e46851f7285c87349fc5a5b5330c6b1af5d98a488c6f85b09a92730a89972d90",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_C5_pp_RR1.wav",
+          "sha256": "e0d5353f67afe55e4d6d49253651f2a8aa0c456603f538175e103769e1e1e73c"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "D#3v6.wav",
-          "sha256": "ec442c536c4429305fd41d74c3ca5e2b7513328685278d4e6af3c146c8ec7f34",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_G2_pp_RR1.wav",
+          "sha256": "3ac70e5610a9fd33e0b5512fdd29a29e2d4abeecea7edda53644cab5a16a6aa8"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "D#3v7.wav",
-          "sha256": "f1b52e18fbd7f3e361e7cf16361eb0dd11ca405291811819897bb4d037de7d2c",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_G3_pp_RR1.wav",
+          "sha256": "328f35968d8c52f854baae364529e41d4b1eeffc3c42de6fefe506617ddb4e88"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "F#2v6.wav",
-          "sha256": "aaec041587b099af59c4bf058ff4cfaf8d9c79b1e7a57dbac855d5013ed1498e",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_G4_pp_RR1.wav",
+          "sha256": "23c25a7d2757a0aaca9292b6e9a9197223fd34a946dc4fa19883fda1f7bed9a2"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "F#3v7.wav",
-          "sha256": "09d9d92501cc0fedcee5c0feffe820dc0ddc751649a23e01de758b57ae5c8716",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/susvib/susvib_A2_v1_1.wav",
+          "sha256": "c97a003184fdcb153d6b6c0bae8d82a90592a1b04b06bd7caaeda8b9776d5284"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/susvib/susvib_B1_v1_1.wav",
+          "sha256": "4f95c087c4b8d87ee591e9d39c3c9caf085c6f1b9125eac3ca9e4e637da628ee"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/susvib/susvib_C1_v1_1.wav",
+          "sha256": "abdcea431f384e135c469b0f3e4ac2a437f282f521dc5bcbe22abc221536e8de"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/susvib/susvib_D2_v1_1.wav",
+          "sha256": "e8640dec9febc6e39fcf06b19d2c95a85d5ff8c38f13c9879e69f551eaf38ab8"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/susvib/susvib_E1_v1_1.wav",
+          "sha256": "de31a61b02d4e1d5a79b8bc432b0f35fe2e434290ad34402cc0f2dd7dc278cde"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/susvib/susvib_F2_v1_1.wav",
+          "sha256": "162054eab4ba118924f8f8986cf1b17ccfd65211d1945743ffbae30b4953f901"
         }
       ],
-      "transform": "original score rendered only from recorded Yamaha C5 samples; 60 BPM; 16 bars; seamless loop; humanized timing and dynamics; Ogg Vorbis q5; filename-derived deterministic stream serial and page CRC",
-      "output_sha256": "2ffcd35c1f0d310ea0509280517d53220317d2cbe8c8f7526bca20749dcbac27"
+      "transform": "빈칸, 16 bars, 4/4, 60 BPM, loop; acoustic ensemble, short early reflections; Logic Pro 12.3.1 ChromaVerb stereo, Room 1.10 s, 18 ms predelay room return at -14 dB relative RMS, 140 Hz high pass",
+      "final_mix": "gd-20261213",
+      "output_sha256": "db6fcff28a4b8653947701d4b158a4795ef4d861f7c8e160a071a7b2e40cd061"
+    },
+    "bgm_epilogue.ogg": {
+      "provenance": "real_instrument_sample",
+      "sources": [
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Harp/KSHarp_B3_mf.wav",
+          "sha256": "f6f71be8c640822ef48a448b245585659acdfcc7ed5774e10f37be2fc02fcab4"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Harp/KSHarp_C3_mf.wav",
+          "sha256": "e5d232771704e140959819de8cf2a3e0ba49d021ca77354c42664ce4fce6d9f3"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Harp/KSHarp_G3_mf.wav",
+          "sha256": "62600eb1b37bc2829ca65351f7ca7e506c9ae472abd5bea0765a8b8fa7df2772"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_C2_pp_RR1.wav",
+          "sha256": "965d05d098e65226bfebbfff2951aa649d527c4a90545e6437e8ced9d703de08"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_C3_pp_RR1.wav",
+          "sha256": "2fbe80d44b96c24980762eb805594cff6b84a5b4ed06ddfed70a8f8c692b856f"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_C4_pp_RR1.wav",
+          "sha256": "0354bf405b644eb16b0d1223e304de93b4abef4e2191c552665563784d40f1ea"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_C5_pp_RR1.wav",
+          "sha256": "e0d5353f67afe55e4d6d49253651f2a8aa0c456603f538175e103769e1e1e73c"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_G2_pp_RR1.wav",
+          "sha256": "3ac70e5610a9fd33e0b5512fdd29a29e2d4abeecea7edda53644cab5a16a6aa8"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_G3_pp_RR1.wav",
+          "sha256": "328f35968d8c52f854baae364529e41d4b1eeffc3c42de6fefe506617ddb4e88"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_G4_pp_RR1.wav",
+          "sha256": "23c25a7d2757a0aaca9292b6e9a9197223fd34a946dc4fa19883fda1f7bed9a2"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/susvib/susvib_A2_v1_1.wav",
+          "sha256": "c97a003184fdcb153d6b6c0bae8d82a90592a1b04b06bd7caaeda8b9776d5284"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/susvib/susvib_C3_v1_1.wav",
+          "sha256": "a614ee7ca821b44660236e47b89620cf914ec6ad27a99bc0d9764f47dbe512e1"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/susvib/susvib_D2_v1_1.wav",
+          "sha256": "e8640dec9febc6e39fcf06b19d2c95a85d5ff8c38f13c9879e69f551eaf38ab8"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/susvib/susvib_F2_v1_1.wav",
+          "sha256": "162054eab4ba118924f8f8986cf1b17ccfd65211d1945743ffbae30b4953f901"
+        }
+      ],
+      "transform": "다음 칸에 쓰는 이름, 32 bars, 3/4, 52 BPM, one-shot; acoustic ensemble, short early reflections; Logic Pro 12.3.1 ChromaVerb stereo, Room 1.10 s, 18 ms predelay room return at -14 dB relative RMS, 140 Hz high pass",
+      "final_mix": "gd-20261213",
+      "output_sha256": "c2d9ef71239a587b7462503c49073a32760969e29768d160d36b5447fb6d3ffc"
     },
     "bgm_family.ogg": {
       "provenance": "real_instrument_sample",
       "sources": [
         {
-          "pack": "salamander_piano",
-          "original_file": "A2v6.wav",
-          "sha256": "e27fefa61af3f973782cf88a32e85161e71a54d0bdfa37f2bdecab535d28c3aa",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Harp/KSHarp_A4_mf.wav",
+          "sha256": "3665f3975cad4a33f46784aa4f896f4b4319ba2b7831e892d975bc38c9f09f23"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "A3v7.wav",
-          "sha256": "6accf61b4f9b4a36e370bd255581f633d611b8febab94594b623c0445e0821ba",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Harp/KSHarp_B3_mf.wav",
+          "sha256": "f6f71be8c640822ef48a448b245585659acdfcc7ed5774e10f37be2fc02fcab4"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "C3v6.wav",
-          "sha256": "1b234c209c8fc7909aca08f110ef4a534f032a63953b66d3f0f047a615b0f3ae",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Harp/KSHarp_D4_mf.wav",
+          "sha256": "ebfde8aab4411019e37e3426f4dd88d6a52a38c2d0261d7f10ec63d8ff584dc7"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "C4v6.wav",
-          "sha256": "627acbfd5ec8ddba1ab5659d67f20aabbb085fabdff289edb2d838258b60fe27",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Harp/KSHarp_F4_mf.wav",
+          "sha256": "db27ebbb37334c10e06f2ae63f4d9ff555e4d11704fcc6f0bcf503863867e577"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "C4v7.wav",
-          "sha256": "2aaedcf9ea997f2ac2e9f4c9b3186d82726e74ad60ae83b673b3f4942e2ec27c",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_C3_pp_RR1.wav",
+          "sha256": "2fbe80d44b96c24980762eb805594cff6b84a5b4ed06ddfed70a8f8c692b856f"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "D#3v6.wav",
-          "sha256": "ec442c536c4429305fd41d74c3ca5e2b7513328685278d4e6af3c146c8ec7f34",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_C4_pp_RR1.wav",
+          "sha256": "0354bf405b644eb16b0d1223e304de93b4abef4e2191c552665563784d40f1ea"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "D#4v6.wav",
-          "sha256": "5aefd68988b5e21c119834e039b65139aa9c46c2bf68b7082ba6c80764930c9f",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_G2_pp_RR1.wav",
+          "sha256": "3ac70e5610a9fd33e0b5512fdd29a29e2d4abeecea7edda53644cab5a16a6aa8"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "D#4v7.wav",
-          "sha256": "4c99d2d1ceb9f52fdebf664c3ac65280dc9c6f2047a66496bccdca29e64f888f",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_G3_pp_RR1.wav",
+          "sha256": "328f35968d8c52f854baae364529e41d4b1eeffc3c42de6fefe506617ddb4e88"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "F#2v6.wav",
-          "sha256": "aaec041587b099af59c4bf058ff4cfaf8d9c79b1e7a57dbac855d5013ed1498e",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_G4_pp_RR1.wav",
+          "sha256": "23c25a7d2757a0aaca9292b6e9a9197223fd34a946dc4fa19883fda1f7bed9a2"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "F#3v6.wav",
-          "sha256": "9462b72c760fea7bf539eae3c91683e68326c4c3f1d276c9f2f1c9735508ec95",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/susvib/susvib_A2_v1_1.wav",
+          "sha256": "c97a003184fdcb153d6b6c0bae8d82a90592a1b04b06bd7caaeda8b9776d5284"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "F#3v7.wav",
-          "sha256": "09d9d92501cc0fedcee5c0feffe820dc0ddc751649a23e01de758b57ae5c8716",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/susvib/susvib_C3_v1_1.wav",
+          "sha256": "a614ee7ca821b44660236e47b89620cf914ec6ad27a99bc0d9764f47dbe512e1"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/susvib/susvib_E3_v1_1.wav",
+          "sha256": "d2f961e30bf64021cf4acbd88e0e7a1fd1840943ae78c62a711bcce3d109216e"
         }
       ],
-      "transform": "original score rendered only from recorded Yamaha C5 samples; 58 BPM; 16 bars; one-shot; humanized timing and dynamics; Ogg Vorbis q5; filename-derived deterministic stream serial and page CRC",
-      "output_sha256": "a464c8d84b752360547064a7e37de738c67c9e4ac273e79e75660c340f3aa241"
+      "transform": "수화기 건너편, 16 bars, 4/4, 58 BPM, one-shot; acoustic ensemble, short early reflections; Logic Pro 12.3.1 ChromaVerb stereo, Room 1.10 s, 18 ms predelay room return at -17 dB relative RMS, 140 Hz high pass",
+      "final_mix": "gd-20261213",
+      "output_sha256": "7e9365e10b6800cb51f0e41e84ef300c30e05c60304f4efec62300c3abf7ad56"
     },
     "bgm_first_kiss.ogg": {
       "provenance": "sample_derived_mix",
@@ -1954,365 +2225,419 @@
       "provenance": "real_instrument_sample",
       "sources": [
         {
-          "pack": "salamander_piano",
-          "original_file": "A2v6.wav",
-          "sha256": "e27fefa61af3f973782cf88a32e85161e71a54d0bdfa37f2bdecab535d28c3aa",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_C3_pp_RR1.wav",
+          "sha256": "2fbe80d44b96c24980762eb805594cff6b84a5b4ed06ddfed70a8f8c692b856f"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "A3v6.wav",
-          "sha256": "0ee76f0e2da38e4e7ba9732cbdea46a3302aa101c8958dabbfb366c68d3fec15",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_C4_pp_RR1.wav",
+          "sha256": "0354bf405b644eb16b0d1223e304de93b4abef4e2191c552665563784d40f1ea"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "A3v7.wav",
-          "sha256": "6accf61b4f9b4a36e370bd255581f633d611b8febab94594b623c0445e0821ba",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_G2_pp_RR1.wav",
+          "sha256": "3ac70e5610a9fd33e0b5512fdd29a29e2d4abeecea7edda53644cab5a16a6aa8"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "C3v6.wav",
-          "sha256": "1b234c209c8fc7909aca08f110ef4a534f032a63953b66d3f0f047a615b0f3ae",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_G3_pp_RR1.wav",
+          "sha256": "328f35968d8c52f854baae364529e41d4b1eeffc3c42de6fefe506617ddb4e88"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "C4v6.wav",
-          "sha256": "627acbfd5ec8ddba1ab5659d67f20aabbb085fabdff289edb2d838258b60fe27",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_G4_pp_RR1.wav",
+          "sha256": "23c25a7d2757a0aaca9292b6e9a9197223fd34a946dc4fa19883fda1f7bed9a2"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "C4v7.wav",
-          "sha256": "2aaedcf9ea997f2ac2e9f4c9b3186d82726e74ad60ae83b673b3f4942e2ec27c",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/susvib/susvib_A2_v1_1.wav",
+          "sha256": "c97a003184fdcb153d6b6c0bae8d82a90592a1b04b06bd7caaeda8b9776d5284"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "D#2v6.wav",
-          "sha256": "e46851f7285c87349fc5a5b5330c6b1af5d98a488c6f85b09a92730a89972d90",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/susvib/susvib_B1_v1_1.wav",
+          "sha256": "4f95c087c4b8d87ee591e9d39c3c9caf085c6f1b9125eac3ca9e4e637da628ee"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "D#3v6.wav",
-          "sha256": "ec442c536c4429305fd41d74c3ca5e2b7513328685278d4e6af3c146c8ec7f34",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/susvib/susvib_E1_v1_1.wav",
+          "sha256": "de31a61b02d4e1d5a79b8bc432b0f35fe2e434290ad34402cc0f2dd7dc278cde"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "D#3v7.wav",
-          "sha256": "f1b52e18fbd7f3e361e7cf16361eb0dd11ca405291811819897bb4d037de7d2c",
-          "source_type": "real_instrument_sample"
-        },
-        {
-          "pack": "salamander_piano",
-          "original_file": "D#4v6.wav",
-          "sha256": "5aefd68988b5e21c119834e039b65139aa9c46c2bf68b7082ba6c80764930c9f",
-          "source_type": "real_instrument_sample"
-        },
-        {
-          "pack": "salamander_piano",
-          "original_file": "D#4v7.wav",
-          "sha256": "4c99d2d1ceb9f52fdebf664c3ac65280dc9c6f2047a66496bccdca29e64f888f",
-          "source_type": "real_instrument_sample"
-        },
-        {
-          "pack": "salamander_piano",
-          "original_file": "F#2v6.wav",
-          "sha256": "aaec041587b099af59c4bf058ff4cfaf8d9c79b1e7a57dbac855d5013ed1498e",
-          "source_type": "real_instrument_sample"
-        },
-        {
-          "pack": "salamander_piano",
-          "original_file": "F#3v6.wav",
-          "sha256": "9462b72c760fea7bf539eae3c91683e68326c4c3f1d276c9f2f1c9735508ec95",
-          "source_type": "real_instrument_sample"
-        },
-        {
-          "pack": "salamander_piano",
-          "original_file": "F#3v7.wav",
-          "sha256": "09d9d92501cc0fedcee5c0feffe820dc0ddc751649a23e01de758b57ae5c8716",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/susvib/susvib_F2_v1_1.wav",
+          "sha256": "162054eab4ba118924f8f8986cf1b17ccfd65211d1945743ffbae30b4953f901"
         }
       ],
-      "transform": "original score rendered only from recorded Yamaha C5 samples; 52 BPM; 16 bars; seamless loop; humanized timing and dynamics; Ogg Vorbis q5; filename-derived deterministic stream serial and page CRC",
-      "output_sha256": "6dc44713eb86e9bc6adbd58bd0a90354516e88d8b13c63fcf4c7c0e26a18b78b"
+      "transform": "남겨진 말, 16 bars, 4/4, 52 BPM, loop; acoustic ensemble, short early reflections; Logic Pro 12.3.1 ChromaVerb stereo, Room 1.10 s, 18 ms predelay room return at -14 dB relative RMS, 140 Hz high pass",
+      "final_mix": "gd-20261213",
+      "output_sha256": "7685ad17498423d4b8dafb3d1975bdf6ef032933487ab58b2625ba39834b302c"
+    },
+    "bgm_holdem.ogg": {
+      "provenance": "real_instrument_sample",
+      "sources": [
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_A#0_v1_rr1.wav",
+          "sha256": "c172382a1c8db63d1893e909da3c0f7f96a60371dce0cfe712e64fd622066fbe"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_C1_v1_rr1.wav",
+          "sha256": "5591160a867b21ba193d601390c9e1f35ec8d5deb0de686a410d25a98a103b06"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_D1_v1_rr1.wav",
+          "sha256": "c4db29ae6949cb6c0d24201bb444c1d5b3806505bae47785cb199f5f0f4f02d2"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_F#0_v1_rr1.wav",
+          "sha256": "8d1337d6ba2b8e65e52d0623df7afa66b4b8d1863116cc6f798f629b7e27634b"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_F#1_v1_rr1.wav",
+          "sha256": "6f91a2747ce3cea061c670f7bf5dc8611eef1c3af8d6e2dca75b6dac5a65bfc6"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_G#1_v1_rr1.wav",
+          "sha256": "bf377a41759c17794901957edc89ff48fb405f98879549916d9b228492f7f8d1"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "VSCO 1 Percussion/drums/other/ethnic/giant/hand/EthnicLargeHand_brush_1.wav",
+          "sha256": "594dcd7c49abc8ca8cc22810198bb1dccb6699e6e67cb2ea67415c2ee7d2c42a"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_C4_pp_RR1.wav",
+          "sha256": "0354bf405b644eb16b0d1223e304de93b4abef4e2191c552665563784d40f1ea"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_G3_pp_RR1.wav",
+          "sha256": "328f35968d8c52f854baae364529e41d4b1eeffc3c42de6fefe506617ddb4e88"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_G4_pp_RR1.wav",
+          "sha256": "23c25a7d2757a0aaca9292b6e9a9197223fd34a946dc4fa19883fda1f7bed9a2"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/pizzT/pizzT_B1_v1_RR1.wav",
+          "sha256": "33bbfc9664e8536e8931fba5c53ab4e06abeb6f75fc3b6186bcdb159d6000604"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/pizzT/pizzT_D2_v1_RR1.wav",
+          "sha256": "434925e6b7d154cfa7c17e89ccc8e4a126e01a970cabee22fe09a9fb0e462bb6"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/pizzT/pizzT_F2_v1_RR1.wav",
+          "sha256": "ff44e135372083b7c7989fc741c2ebc97bf91f11c5ba7d3c99bcf2c967f6c4e8"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/pizzT/pizzT_G1_v1_RR1.wav",
+          "sha256": "4bfeddd80e7dd07d71f627d16b7458231c6b14118b8b8b3fe039ba8b73d88236"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/susvib/susvib_A2_v1_1.wav",
+          "sha256": "c97a003184fdcb153d6b6c0bae8d82a90592a1b04b06bd7caaeda8b9776d5284"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/susvib/susvib_C3_v1_1.wav",
+          "sha256": "a614ee7ca821b44660236e47b89620cf914ec6ad27a99bc0d9764f47dbe512e1"
+        }
+      ],
+      "transform": "빈 의자, 32 bars, 4/4, 74 BPM, loop; acoustic ensemble, short early reflections; Logic Pro 12.3.1 ChromaVerb stereo, Room 1.10 s, 18 ms predelay room return at -20 dB relative RMS, 140 Hz high pass",
+      "final_mix": "gd-20261213",
+      "output_sha256": "1d4c509eb5745d61df585abb1ca0dbeb0dfadf469bc46c3ca4272d9d80d9027d"
     },
     "bgm_hyunsu.ogg": {
       "provenance": "real_instrument_sample",
       "sources": [
         {
-          "pack": "salamander_piano",
-          "original_file": "A3v6.wav",
-          "sha256": "0ee76f0e2da38e4e7ba9732cbdea46a3302aa101c8958dabbfb366c68d3fec15",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_C3_pp_RR1.wav",
+          "sha256": "2fbe80d44b96c24980762eb805594cff6b84a5b4ed06ddfed70a8f8c692b856f"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "A4v6.wav",
-          "sha256": "471f3c3e09ad15047f71cf56955256d5ce2a09810b3eac578a509e37c52fb8ff",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_C4_pp_RR1.wav",
+          "sha256": "0354bf405b644eb16b0d1223e304de93b4abef4e2191c552665563784d40f1ea"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "C3v6.wav",
-          "sha256": "1b234c209c8fc7909aca08f110ef4a534f032a63953b66d3f0f047a615b0f3ae",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_C5_pp_RR1.wav",
+          "sha256": "e0d5353f67afe55e4d6d49253651f2a8aa0c456603f538175e103769e1e1e73c"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "C3v7.wav",
-          "sha256": "927e295d5c80de223c291cf6669416a137ec4b3fb3e082d7e47a570720dd5ce4",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_G2_pp_RR1.wav",
+          "sha256": "3ac70e5610a9fd33e0b5512fdd29a29e2d4abeecea7edda53644cab5a16a6aa8"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "C4v7.wav",
-          "sha256": "2aaedcf9ea997f2ac2e9f4c9b3186d82726e74ad60ae83b673b3f4942e2ec27c",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_G3_pp_RR1.wav",
+          "sha256": "328f35968d8c52f854baae364529e41d4b1eeffc3c42de6fefe506617ddb4e88"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "C5v6.wav",
-          "sha256": "099cc2ca1d1955de4901a430ff1ff92c0ff82056d75816447936dc4f80d60865",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_G4_pp_RR1.wav",
+          "sha256": "23c25a7d2757a0aaca9292b6e9a9197223fd34a946dc4fa19883fda1f7bed9a2"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "D#2v7.wav",
-          "sha256": "c885a2548ecfba7fa85cdc06e11f6c3e768bd0842959f62e129c149f9eff69ba",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/pizzT/pizzT_B1_v1_RR1.wav",
+          "sha256": "33bbfc9664e8536e8931fba5c53ab4e06abeb6f75fc3b6186bcdb159d6000604"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "D#3v6.wav",
-          "sha256": "ec442c536c4429305fd41d74c3ca5e2b7513328685278d4e6af3c146c8ec7f34",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/pizzT/pizzT_C3_v1_RR1.wav",
+          "sha256": "63353870ad00cebe9882b96abcceae12480d37b78b62ded6228fb638871e8a81"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "D#3v7.wav",
-          "sha256": "f1b52e18fbd7f3e361e7cf16361eb0dd11ca405291811819897bb4d037de7d2c",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/pizzT/pizzT_D2_v1_RR1.wav",
+          "sha256": "434925e6b7d154cfa7c17e89ccc8e4a126e01a970cabee22fe09a9fb0e462bb6"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "D#4v7.wav",
-          "sha256": "4c99d2d1ceb9f52fdebf664c3ac65280dc9c6f2047a66496bccdca29e64f888f",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/pizzT/pizzT_E1_v1_RR1.wav",
+          "sha256": "9fed783345f57619ccc7ac1eff282c4e5ec6ff30b7b935ee96da204efb6b6c59"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "F#2v7.wav",
-          "sha256": "5c5f96a8abe57451c97137fb6f078d5139a5557b3837aec5ec3075e43994b973",
-          "source_type": "real_instrument_sample"
-        },
-        {
-          "pack": "salamander_piano",
-          "original_file": "F#3v6.wav",
-          "sha256": "9462b72c760fea7bf539eae3c91683e68326c4c3f1d276c9f2f1c9735508ec95",
-          "source_type": "real_instrument_sample"
-        },
-        {
-          "pack": "salamander_piano",
-          "original_file": "F#3v7.wav",
-          "sha256": "09d9d92501cc0fedcee5c0feffe820dc0ddc751649a23e01de758b57ae5c8716",
-          "source_type": "real_instrument_sample"
-        },
-        {
-          "pack": "salamander_piano",
-          "original_file": "F#4v6.wav",
-          "sha256": "9bc512fe8a9351fd9ae5555e82279eac5ebbad052e5d1651c93d0dbe7cb7765d",
-          "source_type": "real_instrument_sample"
-        },
-        {
-          "pack": "salamander_piano",
-          "original_file": "F#4v7.wav",
-          "sha256": "24e4b46c82ff5fa0462412cbd061e0f7abf0c51a7a9d8330b3c550fef47109fd",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/pizzT/pizzT_F2_v1_RR1.wav",
+          "sha256": "ff44e135372083b7c7989fc741c2ebc97bf91f11c5ba7d3c99bcf2c967f6c4e8"
         }
       ],
-      "transform": "original score rendered only from recorded Yamaha C5 samples; 64 BPM; 16 bars; one-shot; humanized timing and dynamics; Ogg Vorbis q5; filename-derived deterministic stream serial and page CRC",
-      "output_sha256": "de735c1b22d7f0645d0b739fc77d9e196de94be0862e7399e35b8af2302d60b1"
+      "transform": "나란히 걷는 속도, 16 bars, 4/4, 64 BPM, one-shot; acoustic ensemble, short early reflections; Logic Pro 12.3.1 ChromaVerb stereo, Room 1.10 s, 18 ms predelay room return at -17 dB relative RMS, 140 Hz high pass",
+      "final_mix": "gd-20261213",
+      "output_sha256": "96901ae788ac297143c37668ad41078550d053b2065a648effca393892152890"
     },
     "bgm_intimate.ogg": {
       "provenance": "real_instrument_sample",
       "sources": [
         {
-          "pack": "salamander_piano",
-          "original_file": "A2v6.wav",
-          "sha256": "e27fefa61af3f973782cf88a32e85161e71a54d0bdfa37f2bdecab535d28c3aa",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Harp/KSHarp_A4_mf.wav",
+          "sha256": "3665f3975cad4a33f46784aa4f896f4b4319ba2b7831e892d975bc38c9f09f23"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "A3v6.wav",
-          "sha256": "0ee76f0e2da38e4e7ba9732cbdea46a3302aa101c8958dabbfb366c68d3fec15",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Harp/KSHarp_B3_mf.wav",
+          "sha256": "f6f71be8c640822ef48a448b245585659acdfcc7ed5774e10f37be2fc02fcab4"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "A3v7.wav",
-          "sha256": "6accf61b4f9b4a36e370bd255581f633d611b8febab94594b623c0445e0821ba",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Harp/KSHarp_C3_mf.wav",
+          "sha256": "e5d232771704e140959819de8cf2a3e0ba49d021ca77354c42664ce4fce6d9f3"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "A4v6.wav",
-          "sha256": "471f3c3e09ad15047f71cf56955256d5ce2a09810b3eac578a509e37c52fb8ff",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Harp/KSHarp_D4_mf.wav",
+          "sha256": "ebfde8aab4411019e37e3426f4dd88d6a52a38c2d0261d7f10ec63d8ff584dc7"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "C3v6.wav",
-          "sha256": "1b234c209c8fc7909aca08f110ef4a534f032a63953b66d3f0f047a615b0f3ae",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Harp/KSHarp_F4_mf.wav",
+          "sha256": "db27ebbb37334c10e06f2ae63f4d9ff555e4d11704fcc6f0bcf503863867e577"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "C4v7.wav",
-          "sha256": "2aaedcf9ea997f2ac2e9f4c9b3186d82726e74ad60ae83b673b3f4942e2ec27c",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Harp/KSHarp_G3_mf.wav",
+          "sha256": "62600eb1b37bc2829ca65351f7ca7e506c9ae472abd5bea0765a8b8fa7df2772"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "D#3v6.wav",
-          "sha256": "ec442c536c4429305fd41d74c3ca5e2b7513328685278d4e6af3c146c8ec7f34",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_C3_pp_RR1.wav",
+          "sha256": "2fbe80d44b96c24980762eb805594cff6b84a5b4ed06ddfed70a8f8c692b856f"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "D#4v7.wav",
-          "sha256": "4c99d2d1ceb9f52fdebf664c3ac65280dc9c6f2047a66496bccdca29e64f888f",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_C4_pp_RR1.wav",
+          "sha256": "0354bf405b644eb16b0d1223e304de93b4abef4e2191c552665563784d40f1ea"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "F#2v6.wav",
-          "sha256": "aaec041587b099af59c4bf058ff4cfaf8d9c79b1e7a57dbac855d5013ed1498e",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_G2_pp_RR1.wav",
+          "sha256": "3ac70e5610a9fd33e0b5512fdd29a29e2d4abeecea7edda53644cab5a16a6aa8"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "F#3v6.wav",
-          "sha256": "9462b72c760fea7bf539eae3c91683e68326c4c3f1d276c9f2f1c9735508ec95",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_G3_pp_RR1.wav",
+          "sha256": "328f35968d8c52f854baae364529e41d4b1eeffc3c42de6fefe506617ddb4e88"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "F#3v7.wav",
-          "sha256": "09d9d92501cc0fedcee5c0feffe820dc0ddc751649a23e01de758b57ae5c8716",
-          "source_type": "real_instrument_sample"
-        },
-        {
-          "pack": "salamander_piano",
-          "original_file": "F#4v6.wav",
-          "sha256": "9bc512fe8a9351fd9ae5555e82279eac5ebbad052e5d1651c93d0dbe7cb7765d",
-          "source_type": "real_instrument_sample"
-        },
-        {
-          "pack": "salamander_piano",
-          "original_file": "F#4v7.wav",
-          "sha256": "24e4b46c82ff5fa0462412cbd061e0f7abf0c51a7a9d8330b3c550fef47109fd",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_G4_pp_RR1.wav",
+          "sha256": "23c25a7d2757a0aaca9292b6e9a9197223fd34a946dc4fa19883fda1f7bed9a2"
         }
       ],
-      "transform": "original score rendered only from recorded Yamaha C5 samples; 56 BPM; 16 bars; seamless loop; humanized timing and dynamics; Ogg Vorbis q5; filename-derived deterministic stream serial and page CRC",
-      "output_sha256": "d32573f1a7cd4c041334114a8d0c8d99be617e740a5cc7254094fff663e29c49"
+      "transform": "귀가를 미루는 밤, 16 bars, 4/4, 56 BPM, loop; acoustic ensemble, short early reflections; Logic Pro 12.3.1 ChromaVerb stereo, Room 1.10 s, 18 ms predelay room return at -17 dB relative RMS, 140 Hz high pass",
+      "final_mix": "gd-20261213",
+      "output_sha256": "bf98b6f47b321d6bc4d0cd1dc3cd131d107d80f77430c5d077c1b5cfbeb6175e"
     },
     "bgm_jiyeon.ogg": {
       "provenance": "real_instrument_sample",
       "sources": [
         {
-          "pack": "salamander_piano",
-          "original_file": "A3v6.wav",
-          "sha256": "0ee76f0e2da38e4e7ba9732cbdea46a3302aa101c8958dabbfb366c68d3fec15",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_C2_pp_RR1.wav",
+          "sha256": "965d05d098e65226bfebbfff2951aa649d527c4a90545e6437e8ced9d703de08"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "A3v7.wav",
-          "sha256": "6accf61b4f9b4a36e370bd255581f633d611b8febab94594b623c0445e0821ba",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_C3_pp_RR1.wav",
+          "sha256": "2fbe80d44b96c24980762eb805594cff6b84a5b4ed06ddfed70a8f8c692b856f"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "A4v6.wav",
-          "sha256": "471f3c3e09ad15047f71cf56955256d5ce2a09810b3eac578a509e37c52fb8ff",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_C4_pp_RR1.wav",
+          "sha256": "0354bf405b644eb16b0d1223e304de93b4abef4e2191c552665563784d40f1ea"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "C3v6.wav",
-          "sha256": "1b234c209c8fc7909aca08f110ef4a534f032a63953b66d3f0f047a615b0f3ae",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_C5_pp_RR1.wav",
+          "sha256": "e0d5353f67afe55e4d6d49253651f2a8aa0c456603f538175e103769e1e1e73c"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "C3v7.wav",
-          "sha256": "927e295d5c80de223c291cf6669416a137ec4b3fb3e082d7e47a570720dd5ce4",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_G2_pp_RR1.wav",
+          "sha256": "3ac70e5610a9fd33e0b5512fdd29a29e2d4abeecea7edda53644cab5a16a6aa8"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "C4v7.wav",
-          "sha256": "2aaedcf9ea997f2ac2e9f4c9b3186d82726e74ad60ae83b673b3f4942e2ec27c",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_G3_pp_RR1.wav",
+          "sha256": "328f35968d8c52f854baae364529e41d4b1eeffc3c42de6fefe506617ddb4e88"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "C5v6.wav",
-          "sha256": "099cc2ca1d1955de4901a430ff1ff92c0ff82056d75816447936dc4f80d60865",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_G4_pp_RR1.wav",
+          "sha256": "23c25a7d2757a0aaca9292b6e9a9197223fd34a946dc4fa19883fda1f7bed9a2"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "D#2v7.wav",
-          "sha256": "c885a2548ecfba7fa85cdc06e11f6c3e768bd0842959f62e129c149f9eff69ba",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/pizzT/pizzT_B1_v1_RR1.wav",
+          "sha256": "33bbfc9664e8536e8931fba5c53ab4e06abeb6f75fc3b6186bcdb159d6000604"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "D#3v7.wav",
-          "sha256": "f1b52e18fbd7f3e361e7cf16361eb0dd11ca405291811819897bb4d037de7d2c",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/pizzT/pizzT_C1_v1_RR1.wav",
+          "sha256": "9032689650e38cb7a967616d15f3434bd52865637200e785bf89c3a1a88b29ce"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "D#4v7.wav",
-          "sha256": "4c99d2d1ceb9f52fdebf664c3ac65280dc9c6f2047a66496bccdca29e64f888f",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/pizzT/pizzT_D2_v1_RR1.wav",
+          "sha256": "434925e6b7d154cfa7c17e89ccc8e4a126e01a970cabee22fe09a9fb0e462bb6"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "F#2v7.wav",
-          "sha256": "5c5f96a8abe57451c97137fb6f078d5139a5557b3837aec5ec3075e43994b973",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/pizzT/pizzT_E1_v1_RR1.wav",
+          "sha256": "9fed783345f57619ccc7ac1eff282c4e5ec6ff30b7b935ee96da204efb6b6c59"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "F#3v6.wav",
-          "sha256": "9462b72c760fea7bf539eae3c91683e68326c4c3f1d276c9f2f1c9735508ec95",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/pizzT/pizzT_F2_v1_RR1.wav",
+          "sha256": "ff44e135372083b7c7989fc741c2ebc97bf91f11c5ba7d3c99bcf2c967f6c4e8"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "F#3v7.wav",
-          "sha256": "09d9d92501cc0fedcee5c0feffe820dc0ddc751649a23e01de758b57ae5c8716",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/pizzT/pizzT_G1_v1_RR1.wav",
+          "sha256": "4bfeddd80e7dd07d71f627d16b7458231c6b14118b8b8b3fe039ba8b73d88236"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "F#4v7.wav",
-          "sha256": "24e4b46c82ff5fa0462412cbd061e0f7abf0c51a7a9d8330b3c550fef47109fd",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/susvib/susvib_A2_v1_1.wav",
+          "sha256": "c97a003184fdcb153d6b6c0bae8d82a90592a1b04b06bd7caaeda8b9776d5284"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/susvib/susvib_D2_v1_1.wav",
+          "sha256": "e8640dec9febc6e39fcf06b19d2c95a85d5ff8c38f13c9879e69f551eaf38ab8"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/susvib/susvib_F2_v1_1.wav",
+          "sha256": "162054eab4ba118924f8f8986cf1b17ccfd65211d1945743ffbae30b4953f901"
         }
       ],
-      "transform": "original score rendered only from recorded Yamaha C5 samples; 63 BPM; 16 bars; one-shot; humanized timing and dynamics; Ogg Vorbis q5; filename-derived deterministic stream serial and page CRC",
-      "output_sha256": "204ddc5ac671233953fc6b9c3a70a90dff17b62e7a365b28de959bf5fdd25b97"
+      "transform": "선을 긋는 사람, 24 bars, 4/4, 66 BPM, one-shot; acoustic ensemble, short early reflections; Logic Pro 12.3.1 ChromaVerb stereo, Room 1.10 s, 18 ms predelay room return at -17 dB relative RMS, 140 Hz high pass",
+      "final_mix": "gd-20261213",
+      "output_sha256": "ab9e24937cd88102695ebf51e00405424b38477003423e495e6f103769da1ad1"
     },
     "bgm_main.ogg": {
       "provenance": "real_instrument_sample",
@@ -2636,254 +2961,753 @@
       "transform": "First four bars of the same performance, 1.4s release; non-looping.",
       "output_sha256": "c5b049198a558e355bc33e9c76c3f9f574de0ab72173f11591aa37678864e426"
     },
+    "bgm_race.ogg": {
+      "provenance": "real_instrument_sample",
+      "sources": [
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_C4_pp_RR1.wav",
+          "sha256": "0354bf405b644eb16b0d1223e304de93b4abef4e2191c552665563784d40f1ea"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_G3_pp_RR1.wav",
+          "sha256": "328f35968d8c52f854baae364529e41d4b1eeffc3c42de6fefe506617ddb4e88"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/pizzT/pizzT_B1_v1_RR1.wav",
+          "sha256": "33bbfc9664e8536e8931fba5c53ab4e06abeb6f75fc3b6186bcdb159d6000604"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/pizzT/pizzT_C1_v1_RR1.wav",
+          "sha256": "9032689650e38cb7a967616d15f3434bd52865637200e785bf89c3a1a88b29ce"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/pizzT/pizzT_D2_v1_RR1.wav",
+          "sha256": "434925e6b7d154cfa7c17e89ccc8e4a126e01a970cabee22fe09a9fb0e462bb6"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/pizzT/pizzT_E1_v1_RR1.wav",
+          "sha256": "9fed783345f57619ccc7ac1eff282c4e5ec6ff30b7b935ee96da204efb6b6c59"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/pizzT/pizzT_G1_v1_RR1.wav",
+          "sha256": "4bfeddd80e7dd07d71f627d16b7458231c6b14118b8b8b3fe039ba8b73d88236"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/susvib/susvib_B1_v1_1.wav",
+          "sha256": "4f95c087c4b8d87ee591e9d39c3c9caf085c6f1b9125eac3ca9e4e637da628ee"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/susvib/susvib_D2_v1_1.wav",
+          "sha256": "e8640dec9febc6e39fcf06b19d2c95a85d5ff8c38f13c9879e69f551eaf38ab8"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/susvib/susvib_G1_v1_1.wav",
+          "sha256": "9e5d24e8e28d6c7f650f9bb2b33d43c13e341a8bd33124c64e23881378b181ba"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "VSCO 1 Percussion/drums/tenor/tenor_lower/tenor_ppp_1.wav",
+          "sha256": "ca64253f82401655f30f7ee23ce97b3dc4105122fa88ac27d7d7e7d8145b6e64"
+        }
+      ],
+      "transform": "게이트 너머, 16 bars, 4/4, 92 BPM, loop; acoustic ensemble, short early reflections; Logic Pro 12.3.1 ChromaVerb stereo, Room 1.10 s, 18 ms predelay room return at -20 dB relative RMS, 140 Hz high pass",
+      "final_mix": "gd-20261213",
+      "output_sha256": "7b7ff4152fb347d6a93fdcbf3cc057beb138f159cb6bbff0dcd67442e6096f4e"
+    },
     "bgm_reckoning.ogg": {
       "provenance": "real_instrument_sample",
       "sources": [
         {
-          "pack": "salamander_piano",
-          "original_file": "A1v7.wav",
-          "sha256": "45a51024c6e45decb09c38903ed2bc719b7abc62c235e194224559846caebfac",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_C2_pp_RR1.wav",
+          "sha256": "965d05d098e65226bfebbfff2951aa649d527c4a90545e6437e8ced9d703de08"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "A2v7.wav",
-          "sha256": "17695ea8ec19f2f6c86d01ce953bf1ab7e86771c6ea3a841fa2c8f4b52affe0d",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_C3_pp_RR1.wav",
+          "sha256": "2fbe80d44b96c24980762eb805594cff6b84a5b4ed06ddfed70a8f8c692b856f"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "C2v7.wav",
-          "sha256": "2852db982c6ebdb811581f429929f38ba30e6299da616a75e88350cb6173bccc",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_C4_pp_RR1.wav",
+          "sha256": "0354bf405b644eb16b0d1223e304de93b4abef4e2191c552665563784d40f1ea"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "C3v7.wav",
-          "sha256": "927e295d5c80de223c291cf6669416a137ec4b3fb3e082d7e47a570720dd5ce4",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_G2_pp_RR1.wav",
+          "sha256": "3ac70e5610a9fd33e0b5512fdd29a29e2d4abeecea7edda53644cab5a16a6aa8"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "D#2v6.wav",
-          "sha256": "e46851f7285c87349fc5a5b5330c6b1af5d98a488c6f85b09a92730a89972d90",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_G3_pp_RR1.wav",
+          "sha256": "328f35968d8c52f854baae364529e41d4b1eeffc3c42de6fefe506617ddb4e88"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "D#3v7.wav",
-          "sha256": "f1b52e18fbd7f3e361e7cf16361eb0dd11ca405291811819897bb4d037de7d2c",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_G4_pp_RR1.wav",
+          "sha256": "23c25a7d2757a0aaca9292b6e9a9197223fd34a946dc4fa19883fda1f7bed9a2"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "D#4v6.wav",
-          "sha256": "5aefd68988b5e21c119834e039b65139aa9c46c2bf68b7082ba6c80764930c9f",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/pizzT/pizzT_D2_v1_RR1.wav",
+          "sha256": "434925e6b7d154cfa7c17e89ccc8e4a126e01a970cabee22fe09a9fb0e462bb6"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "D#4v7.wav",
-          "sha256": "4c99d2d1ceb9f52fdebf664c3ac65280dc9c6f2047a66496bccdca29e64f888f",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/pizzT/pizzT_F2_v1_RR1.wav",
+          "sha256": "ff44e135372083b7c7989fc741c2ebc97bf91f11c5ba7d3c99bcf2c967f6c4e8"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "F#1v7.wav",
-          "sha256": "a1166b66034612d6dfa4a8c14ef05a7585ccbd78341decc737dae6d269c36c84",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/susvib/susvib_B1_v1_1.wav",
+          "sha256": "4f95c087c4b8d87ee591e9d39c3c9caf085c6f1b9125eac3ca9e4e637da628ee"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "F#2v6.wav",
-          "sha256": "aaec041587b099af59c4bf058ff4cfaf8d9c79b1e7a57dbac855d5013ed1498e",
-          "source_type": "real_instrument_sample"
-        },
-        {
-          "pack": "salamander_piano",
-          "original_file": "F#2v7.wav",
-          "sha256": "5c5f96a8abe57451c97137fb6f078d5139a5557b3837aec5ec3075e43994b973",
-          "source_type": "real_instrument_sample"
-        },
-        {
-          "pack": "salamander_piano",
-          "original_file": "F#4v6.wav",
-          "sha256": "9bc512fe8a9351fd9ae5555e82279eac5ebbad052e5d1651c93d0dbe7cb7765d",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/susvib/susvib_G1_v1_1.wav",
+          "sha256": "9e5d24e8e28d6c7f650f9bb2b33d43c13e341a8bd33124c64e23881378b181ba"
         }
       ],
-      "transform": "original score rendered only from recorded Yamaha C5 samples; 60 BPM; 16 bars; seamless loop; humanized timing and dynamics; Ogg Vorbis q5; filename-derived deterministic stream serial and page CRC",
-      "output_sha256": "ca03f553d5952fbbbb02eb5d1074f1199d1ebc83bb6825940a0cd40687d121ca"
+      "transform": "지워지지 않는 숫자, 24 bars, 4/4, 60 BPM, loop; acoustic ensemble, short early reflections; Logic Pro 12.3.1 ChromaVerb stereo, Room 1.10 s, 18 ms predelay room return at -17 dB relative RMS, 140 Hz high pass",
+      "final_mix": "gd-20261213",
+      "output_sha256": "2eca81f39b03a4e9643e9e7c98c985e1016821cd769199aac4f0261d3d18fff1"
+    },
+    "bgm_scalp.ogg": {
+      "provenance": "real_instrument_sample",
+      "sources": [
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_A#0_v1_rr1.wav",
+          "sha256": "c172382a1c8db63d1893e909da3c0f7f96a60371dce0cfe712e64fd622066fbe"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_C1_v1_rr1.wav",
+          "sha256": "5591160a867b21ba193d601390c9e1f35ec8d5deb0de686a410d25a98a103b06"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_D1_v1_rr1.wav",
+          "sha256": "c4db29ae6949cb6c0d24201bb444c1d5b3806505bae47785cb199f5f0f4f02d2"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_F#0_v1_rr1.wav",
+          "sha256": "8d1337d6ba2b8e65e52d0623df7afa66b4b8d1863116cc6f798f629b7e27634b"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_F#1_v1_rr1.wav",
+          "sha256": "6f91a2747ce3cea061c670f7bf5dc8611eef1c3af8d6e2dca75b6dac5a65bfc6"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "VSCO 1 Percussion/drums/other/ethnic/giant/hand/EthnicLargeHand_brush_1.wav",
+          "sha256": "594dcd7c49abc8ca8cc22810198bb1dccb6699e6e67cb2ea67415c2ee7d2c42a"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "VSCO 1 Percussion/drums/other/ethnic/giant/hand/EthnicLargeHand_hit_ppp_1.wav",
+          "sha256": "8bb95f8dfa2623b1959e9a08449a7be15748482565ecb8d164c4341fb21f32b5"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Percussion/Marimba/Marimba_hit_Outrigger_B2_loud_01.wav",
+          "sha256": "a329138008daae1c03652822d7079c0e1e9941071b8c22195e1985f0c685fdeb"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_C3_pp_RR1.wav",
+          "sha256": "2fbe80d44b96c24980762eb805594cff6b84a5b4ed06ddfed70a8f8c692b856f"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_C4_pp_RR1.wav",
+          "sha256": "0354bf405b644eb16b0d1223e304de93b4abef4e2191c552665563784d40f1ea"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_G3_pp_RR1.wav",
+          "sha256": "328f35968d8c52f854baae364529e41d4b1eeffc3c42de6fefe506617ddb4e88"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_G4_pp_RR1.wav",
+          "sha256": "23c25a7d2757a0aaca9292b6e9a9197223fd34a946dc4fa19883fda1f7bed9a2"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/pizzT/pizzT_B1_v1_RR1.wav",
+          "sha256": "33bbfc9664e8536e8931fba5c53ab4e06abeb6f75fc3b6186bcdb159d6000604"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/pizzT/pizzT_C1_v1_RR1.wav",
+          "sha256": "9032689650e38cb7a967616d15f3434bd52865637200e785bf89c3a1a88b29ce"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/pizzT/pizzT_D2_v1_RR1.wav",
+          "sha256": "434925e6b7d154cfa7c17e89ccc8e4a126e01a970cabee22fe09a9fb0e462bb6"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/pizzT/pizzT_E1_v1_RR1.wav",
+          "sha256": "9fed783345f57619ccc7ac1eff282c4e5ec6ff30b7b935ee96da204efb6b6c59"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/pizzT/pizzT_F2_v1_RR1.wav",
+          "sha256": "ff44e135372083b7c7989fc741c2ebc97bf91f11c5ba7d3c99bcf2c967f6c4e8"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/pizzT/pizzT_G1_v1_RR1.wav",
+          "sha256": "4bfeddd80e7dd07d71f627d16b7458231c6b14118b8b8b3fe039ba8b73d88236"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "VSCO 1 Percussion/varWood/Camo's Shaker/shake1.wav",
+          "sha256": "025ee4e9e80349cf1d593b02c39e14f17f643fd7f078da49e9b33989c53c0878"
+        }
+      ],
+      "transform": "호가 사이, 24 bars, 4/4, 112 BPM, loop; acoustic ensemble, short early reflections; Logic Pro 12.3.1 ChromaVerb stereo, Room 1.10 s, 18 ms predelay room return at -20 dB relative RMS, 140 Hz high pass",
+      "final_mix": "gd-20261213",
+      "output_sha256": "977c00657bfb193c0193826b76edfbe13d50da8de3dbbe80708d081384df97fc"
+    },
+    "bgm_store.ogg": {
+      "provenance": "real_instrument_sample",
+      "sources": [
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Harp/KSHarp_B3_mf.wav",
+          "sha256": "f6f71be8c640822ef48a448b245585659acdfcc7ed5774e10f37be2fc02fcab4"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Harp/KSHarp_D4_mf.wav",
+          "sha256": "ebfde8aab4411019e37e3426f4dd88d6a52a38c2d0261d7f10ec63d8ff584dc7"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Harp/KSHarp_F4_mf.wav",
+          "sha256": "db27ebbb37334c10e06f2ae63f4d9ff555e4d11704fcc6f0bcf503863867e577"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Harp/KSHarp_G3_mf.wav",
+          "sha256": "62600eb1b37bc2829ca65351f7ca7e506c9ae472abd5bea0765a8b8fa7df2772"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_C2_pp_RR1.wav",
+          "sha256": "965d05d098e65226bfebbfff2951aa649d527c4a90545e6437e8ced9d703de08"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_C3_pp_RR1.wav",
+          "sha256": "2fbe80d44b96c24980762eb805594cff6b84a5b4ed06ddfed70a8f8c692b856f"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_C4_pp_RR1.wav",
+          "sha256": "0354bf405b644eb16b0d1223e304de93b4abef4e2191c552665563784d40f1ea"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_C5_pp_RR1.wav",
+          "sha256": "e0d5353f67afe55e4d6d49253651f2a8aa0c456603f538175e103769e1e1e73c"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_G2_pp_RR1.wav",
+          "sha256": "3ac70e5610a9fd33e0b5512fdd29a29e2d4abeecea7edda53644cab5a16a6aa8"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_G3_pp_RR1.wav",
+          "sha256": "328f35968d8c52f854baae364529e41d4b1eeffc3c42de6fefe506617ddb4e88"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_G4_pp_RR1.wav",
+          "sha256": "23c25a7d2757a0aaca9292b6e9a9197223fd34a946dc4fa19883fda1f7bed9a2"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/susvib/susvib_A2_v1_1.wav",
+          "sha256": "c97a003184fdcb153d6b6c0bae8d82a90592a1b04b06bd7caaeda8b9776d5284"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/susvib/susvib_C3_v1_1.wav",
+          "sha256": "a614ee7ca821b44660236e47b89620cf914ec6ad27a99bc0d9764f47dbe512e1"
+        }
+      ],
+      "transform": "새벽 두 시, 교대 전, 32 bars, 4/4, 72 BPM, loop; acoustic ensemble, short early reflections; Logic Pro 12.3.1 ChromaVerb stereo, Room 1.10 s, 18 ms predelay room return at -20 dB relative RMS, 140 Hz high pass",
+      "final_mix": "gd-20261213",
+      "output_sha256": "cd359b348f974c11e08b27a581df9974dd88707755b119d2ea275f3ae0671959"
     },
     "bgm_survival.ogg": {
       "provenance": "real_instrument_sample",
       "sources": [
         {
-          "pack": "salamander_piano",
-          "original_file": "A2v7.wav",
-          "sha256": "17695ea8ec19f2f6c86d01ce953bf1ab7e86771c6ea3a841fa2c8f4b52affe0d",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_C4_pp_RR1.wav",
+          "sha256": "0354bf405b644eb16b0d1223e304de93b4abef4e2191c552665563784d40f1ea"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "A3v6.wav",
-          "sha256": "0ee76f0e2da38e4e7ba9732cbdea46a3302aa101c8958dabbfb366c68d3fec15",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_G2_pp_RR1.wav",
+          "sha256": "3ac70e5610a9fd33e0b5512fdd29a29e2d4abeecea7edda53644cab5a16a6aa8"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "A3v7.wav",
-          "sha256": "6accf61b4f9b4a36e370bd255581f633d611b8febab94594b623c0445e0821ba",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_G3_pp_RR1.wav",
+          "sha256": "328f35968d8c52f854baae364529e41d4b1eeffc3c42de6fefe506617ddb4e88"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "C3v6.wav",
-          "sha256": "1b234c209c8fc7909aca08f110ef4a534f032a63953b66d3f0f047a615b0f3ae",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_G4_pp_RR1.wav",
+          "sha256": "23c25a7d2757a0aaca9292b6e9a9197223fd34a946dc4fa19883fda1f7bed9a2"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "C4v6.wav",
-          "sha256": "627acbfd5ec8ddba1ab5659d67f20aabbb085fabdff289edb2d838258b60fe27",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/pizzT/pizzT_B1_v1_RR1.wav",
+          "sha256": "33bbfc9664e8536e8931fba5c53ab4e06abeb6f75fc3b6186bcdb159d6000604"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "C4v7.wav",
-          "sha256": "2aaedcf9ea997f2ac2e9f4c9b3186d82726e74ad60ae83b673b3f4942e2ec27c",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/pizzT/pizzT_D2_v1_RR1.wav",
+          "sha256": "434925e6b7d154cfa7c17e89ccc8e4a126e01a970cabee22fe09a9fb0e462bb6"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "D#2v7.wav",
-          "sha256": "c885a2548ecfba7fa85cdc06e11f6c3e768bd0842959f62e129c149f9eff69ba",
-          "source_type": "real_instrument_sample"
-        },
-        {
-          "pack": "salamander_piano",
-          "original_file": "D#3v6.wav",
-          "sha256": "ec442c536c4429305fd41d74c3ca5e2b7513328685278d4e6af3c146c8ec7f34",
-          "source_type": "real_instrument_sample"
-        },
-        {
-          "pack": "salamander_piano",
-          "original_file": "D#3v7.wav",
-          "sha256": "f1b52e18fbd7f3e361e7cf16361eb0dd11ca405291811819897bb4d037de7d2c",
-          "source_type": "real_instrument_sample"
-        },
-        {
-          "pack": "salamander_piano",
-          "original_file": "D#4v7.wav",
-          "sha256": "4c99d2d1ceb9f52fdebf664c3ac65280dc9c6f2047a66496bccdca29e64f888f",
-          "source_type": "real_instrument_sample"
-        },
-        {
-          "pack": "salamander_piano",
-          "original_file": "F#2v7.wav",
-          "sha256": "5c5f96a8abe57451c97137fb6f078d5139a5557b3837aec5ec3075e43994b973",
-          "source_type": "real_instrument_sample"
-        },
-        {
-          "pack": "salamander_piano",
-          "original_file": "F#3v7.wav",
-          "sha256": "09d9d92501cc0fedcee5c0feffe820dc0ddc751649a23e01de758b57ae5c8716",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/pizzT/pizzT_F2_v1_RR1.wav",
+          "sha256": "ff44e135372083b7c7989fc741c2ebc97bf91f11c5ba7d3c99bcf2c967f6c4e8"
         }
       ],
-      "transform": "original score rendered only from recorded Yamaha C5 samples; 70 BPM; 16 bars; one-shot; humanized timing and dynamics; Ogg Vorbis q5; filename-derived deterministic stream serial and page CRC",
-      "output_sha256": "8a85794cf4abd58ebd0b8c39a430319719e2c945de15c03436109bf48977b2b6"
+      "transform": "내일의 차비, 16 bars, 4/4, 70 BPM, one-shot; acoustic ensemble, short early reflections; Logic Pro 12.3.1 ChromaVerb stereo, Room 1.10 s, 18 ms predelay room return at -17 dB relative RMS, 140 Hz high pass",
+      "final_mix": "gd-20261213",
+      "output_sha256": "70bfb542a6cf678415dfddad036e7cc9d3042604f436751dea371c3eeb9489ff"
+    },
+    "bgm_trading.ogg": {
+      "provenance": "real_instrument_sample",
+      "sources": [
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_A#0_v1_rr1.wav",
+          "sha256": "c172382a1c8db63d1893e909da3c0f7f96a60371dce0cfe712e64fd622066fbe"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_C1_v1_rr1.wav",
+          "sha256": "5591160a867b21ba193d601390c9e1f35ec8d5deb0de686a410d25a98a103b06"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_D1_v1_rr1.wav",
+          "sha256": "c4db29ae6949cb6c0d24201bb444c1d5b3806505bae47785cb199f5f0f4f02d2"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_F#0_v1_rr1.wav",
+          "sha256": "8d1337d6ba2b8e65e52d0623df7afa66b4b8d1863116cc6f798f629b7e27634b"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_F#1_v1_rr1.wav",
+          "sha256": "6f91a2747ce3cea061c670f7bf5dc8611eef1c3af8d6e2dca75b6dac5a65bfc6"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Harp/KSHarp_A4_mf.wav",
+          "sha256": "3665f3975cad4a33f46784aa4f896f4b4319ba2b7831e892d975bc38c9f09f23"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Harp/KSHarp_B3_mf.wav",
+          "sha256": "f6f71be8c640822ef48a448b245585659acdfcc7ed5774e10f37be2fc02fcab4"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Harp/KSHarp_D4_mf.wav",
+          "sha256": "ebfde8aab4411019e37e3426f4dd88d6a52a38c2d0261d7f10ec63d8ff584dc7"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Harp/KSHarp_F4_mf.wav",
+          "sha256": "db27ebbb37334c10e06f2ae63f4d9ff555e4d11704fcc6f0bcf503863867e577"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_C3_pp_RR1.wav",
+          "sha256": "2fbe80d44b96c24980762eb805594cff6b84a5b4ed06ddfed70a8f8c692b856f"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_C4_pp_RR1.wav",
+          "sha256": "0354bf405b644eb16b0d1223e304de93b4abef4e2191c552665563784d40f1ea"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_G2_pp_RR1.wav",
+          "sha256": "3ac70e5610a9fd33e0b5512fdd29a29e2d4abeecea7edda53644cab5a16a6aa8"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_G3_pp_RR1.wav",
+          "sha256": "328f35968d8c52f854baae364529e41d4b1eeffc3c42de6fefe506617ddb4e88"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_G4_pp_RR1.wav",
+          "sha256": "23c25a7d2757a0aaca9292b6e9a9197223fd34a946dc4fa19883fda1f7bed9a2"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/pizzT/pizzT_B1_v1_RR1.wav",
+          "sha256": "33bbfc9664e8536e8931fba5c53ab4e06abeb6f75fc3b6186bcdb159d6000604"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/pizzT/pizzT_C1_v1_RR1.wav",
+          "sha256": "9032689650e38cb7a967616d15f3434bd52865637200e785bf89c3a1a88b29ce"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/pizzT/pizzT_C3_v1_RR1.wav",
+          "sha256": "63353870ad00cebe9882b96abcceae12480d37b78b62ded6228fb638871e8a81"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/pizzT/pizzT_D2_v1_RR1.wav",
+          "sha256": "434925e6b7d154cfa7c17e89ccc8e4a126e01a970cabee22fe09a9fb0e462bb6"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/pizzT/pizzT_E1_v1_RR1.wav",
+          "sha256": "9fed783345f57619ccc7ac1eff282c4e5ec6ff30b7b935ee96da204efb6b6c59"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/pizzT/pizzT_F2_v1_RR1.wav",
+          "sha256": "ff44e135372083b7c7989fc741c2ebc97bf91f11c5ba7d3c99bcf2c967f6c4e8"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/pizzT/pizzT_G1_v1_RR1.wav",
+          "sha256": "4bfeddd80e7dd07d71f627d16b7458231c6b14118b8b8b3fe039ba8b73d88236"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/susvib/susvib_A2_v1_1.wav",
+          "sha256": "c97a003184fdcb153d6b6c0bae8d82a90592a1b04b06bd7caaeda8b9776d5284"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/susvib/susvib_C3_v1_1.wav",
+          "sha256": "a614ee7ca821b44660236e47b89620cf914ec6ad27a99bc0d9764f47dbe512e1"
+        }
+      ],
+      "transform": "장 마감 전, 32 bars, 4/4, 82 BPM, loop; acoustic ensemble, short early reflections; Logic Pro 12.3.1 ChromaVerb stereo, Room 1.10 s, 18 ms predelay room return at -20 dB relative RMS, 140 Hz high pass",
+      "final_mix": "gd-20261213",
+      "output_sha256": "248cf1b2a2b00e5bffd6be905f9148790b1f94d64833a10a12f6cd71a0a3b90d"
     },
     "bgm_victory.ogg": {
       "provenance": "real_instrument_sample",
       "sources": [
         {
-          "pack": "salamander_piano",
-          "original_file": "A2v7.wav",
-          "sha256": "17695ea8ec19f2f6c86d01ce953bf1ab7e86771c6ea3a841fa2c8f4b52affe0d",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Harp/KSHarp_A4_mf.wav",
+          "sha256": "3665f3975cad4a33f46784aa4f896f4b4319ba2b7831e892d975bc38c9f09f23"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "A3v7.wav",
-          "sha256": "6accf61b4f9b4a36e370bd255581f633d611b8febab94594b623c0445e0821ba",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Harp/KSHarp_B3_mf.wav",
+          "sha256": "f6f71be8c640822ef48a448b245585659acdfcc7ed5774e10f37be2fc02fcab4"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "A4v6.wav",
-          "sha256": "471f3c3e09ad15047f71cf56955256d5ce2a09810b3eac578a509e37c52fb8ff",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Harp/KSHarp_D4_mf.wav",
+          "sha256": "ebfde8aab4411019e37e3426f4dd88d6a52a38c2d0261d7f10ec63d8ff584dc7"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "C3v6.wav",
-          "sha256": "1b234c209c8fc7909aca08f110ef4a534f032a63953b66d3f0f047a615b0f3ae",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Harp/KSHarp_F4_mf.wav",
+          "sha256": "db27ebbb37334c10e06f2ae63f4d9ff555e4d11704fcc6f0bcf503863867e577"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "C3v7.wav",
-          "sha256": "927e295d5c80de223c291cf6669416a137ec4b3fb3e082d7e47a570720dd5ce4",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_C3_pp_RR1.wav",
+          "sha256": "2fbe80d44b96c24980762eb805594cff6b84a5b4ed06ddfed70a8f8c692b856f"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "C4v7.wav",
-          "sha256": "2aaedcf9ea997f2ac2e9f4c9b3186d82726e74ad60ae83b673b3f4942e2ec27c",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_C4_pp_RR1.wav",
+          "sha256": "0354bf405b644eb16b0d1223e304de93b4abef4e2191c552665563784d40f1ea"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "C5v7.wav",
-          "sha256": "51d5684eebc5ad34ccd1026de41616e3d12a2752d238e3af0957c175c897ab92",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_C5_pp_RR1.wav",
+          "sha256": "e0d5353f67afe55e4d6d49253651f2a8aa0c456603f538175e103769e1e1e73c"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "D#3v6.wav",
-          "sha256": "ec442c536c4429305fd41d74c3ca5e2b7513328685278d4e6af3c146c8ec7f34",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_G2_pp_RR1.wav",
+          "sha256": "3ac70e5610a9fd33e0b5512fdd29a29e2d4abeecea7edda53644cab5a16a6aa8"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "D#4v6.wav",
-          "sha256": "5aefd68988b5e21c119834e039b65139aa9c46c2bf68b7082ba6c80764930c9f",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_G3_pp_RR1.wav",
+          "sha256": "328f35968d8c52f854baae364529e41d4b1eeffc3c42de6fefe506617ddb4e88"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "D#4v7.wav",
-          "sha256": "4c99d2d1ceb9f52fdebf664c3ac65280dc9c6f2047a66496bccdca29e64f888f",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_G4_pp_RR1.wav",
+          "sha256": "23c25a7d2757a0aaca9292b6e9a9197223fd34a946dc4fa19883fda1f7bed9a2"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "F#2v7.wav",
-          "sha256": "5c5f96a8abe57451c97137fb6f078d5139a5557b3837aec5ec3075e43994b973",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/susvib/susvib_A2_v1_1.wav",
+          "sha256": "c97a003184fdcb153d6b6c0bae8d82a90592a1b04b06bd7caaeda8b9776d5284"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "F#3v6.wav",
-          "sha256": "9462b72c760fea7bf539eae3c91683e68326c4c3f1d276c9f2f1c9735508ec95",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/susvib/susvib_C3_v1_1.wav",
+          "sha256": "a614ee7ca821b44660236e47b89620cf914ec6ad27a99bc0d9764f47dbe512e1"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "F#3v7.wav",
-          "sha256": "09d9d92501cc0fedcee5c0feffe820dc0ddc751649a23e01de758b57ae5c8716",
-          "source_type": "real_instrument_sample"
-        },
-        {
-          "pack": "salamander_piano",
-          "original_file": "F#4v6.wav",
-          "sha256": "9bc512fe8a9351fd9ae5555e82279eac5ebbad052e5d1651c93d0dbe7cb7765d",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/susvib/susvib_F2_v1_1.wav",
+          "sha256": "162054eab4ba118924f8f8986cf1b17ccfd65211d1945743ffbae30b4953f901"
         }
       ],
-      "transform": "original score rendered only from recorded Yamaha C5 samples; 68 BPM; 16 bars; one-shot; humanized timing and dynamics; Ogg Vorbis q5; filename-derived deterministic stream serial and page CRC",
-      "output_sha256": "935e22d54a0f4405f648cc02ec5d07ae2542c08d7a40e5146b60bc4b13313171"
+      "transform": "내 몫의 아침, 16 bars, 4/4, 68 BPM, one-shot; acoustic ensemble, short early reflections; Logic Pro 12.3.1 ChromaVerb stereo, Room 1.10 s, 18 ms predelay room return at -17 dB relative RMS, 140 Hz high pass",
+      "final_mix": "gd-20261213",
+      "output_sha256": "0f9da603d7c6970a645be78656f54d8875c07bc32dbf18eee69f238b081e93b4"
+    },
+    "bgm_warehouse.ogg": {
+      "provenance": "real_instrument_sample",
+      "sources": [
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_A#0_v1_rr1.wav",
+          "sha256": "c172382a1c8db63d1893e909da3c0f7f96a60371dce0cfe712e64fd622066fbe"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_C1_v1_rr1.wav",
+          "sha256": "5591160a867b21ba193d601390c9e1f35ec8d5deb0de686a410d25a98a103b06"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_D1_v1_rr1.wav",
+          "sha256": "c4db29ae6949cb6c0d24201bb444c1d5b3806505bae47785cb199f5f0f4f02d2"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_F#0_v1_rr1.wav",
+          "sha256": "8d1337d6ba2b8e65e52d0623df7afa66b4b8d1863116cc6f798f629b7e27634b"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_F#1_v1_rr1.wav",
+          "sha256": "6f91a2747ce3cea061c670f7bf5dc8611eef1c3af8d6e2dca75b6dac5a65bfc6"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Solo Contrabass/Pizz/BKCtbss_Pizz_G#1_v1_rr1.wav",
+          "sha256": "bf377a41759c17794901957edc89ff48fb405f98879549916d9b228492f7f8d1"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "VSCO 1 Percussion/drums/other/ethnic/giant/hand/EthnicLargeHand_brush_1.wav",
+          "sha256": "594dcd7c49abc8ca8cc22810198bb1dccb6699e6e67cb2ea67415c2ee7d2c42a"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "VSCO 1 Percussion/drums/other/ethnic/giant/hand/EthnicLargeHand_hit_ppp_1.wav",
+          "sha256": "8bb95f8dfa2623b1959e9a08449a7be15748482565ecb8d164c4341fb21f32b5"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Percussion/Marimba/Marimba_hit_Outrigger_B2_loud_01.wav",
+          "sha256": "a329138008daae1c03652822d7079c0e1e9941071b8c22195e1985f0c685fdeb"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Percussion/Marimba/Marimba_hit_Outrigger_F3_loud_01.wav",
+          "sha256": "379e749add43b12959fae06cc272f1871899cc05460faf41ead77b93e5d01843"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Percussion/Marimba/Marimba_hit_Outrigger_G2_loud_01.wav",
+          "sha256": "3bd173f56481e537c3489a94d1e4dd59c304f9f98679c7c90890fc9f5795c25d"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_C4_pp_RR1.wav",
+          "sha256": "0354bf405b644eb16b0d1223e304de93b4abef4e2191c552665563784d40f1ea"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_G3_pp_RR1.wav",
+          "sha256": "328f35968d8c52f854baae364529e41d4b1eeffc3c42de6fefe506617ddb4e88"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_G4_pp_RR1.wav",
+          "sha256": "23c25a7d2757a0aaca9292b6e9a9197223fd34a946dc4fa19883fda1f7bed9a2"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/pizzT/pizzT_B1_v1_RR1.wav",
+          "sha256": "33bbfc9664e8536e8931fba5c53ab4e06abeb6f75fc3b6186bcdb159d6000604"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/pizzT/pizzT_F2_v1_RR1.wav",
+          "sha256": "ff44e135372083b7c7989fc741c2ebc97bf91f11c5ba7d3c99bcf2c967f6c4e8"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/pizzT/pizzT_G1_v1_RR1.wav",
+          "sha256": "4bfeddd80e7dd07d71f627d16b7458231c6b14118b8b8b3fe039ba8b73d88236"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "VSCO 1 Percussion/varWood/Camo's Shaker/shake1.wav",
+          "sha256": "025ee4e9e80349cf1d593b02c39e14f17f643fd7f078da49e9b33989c53c0878"
+        }
+      ],
+      "transform": "두 번째 근무, 40 bars, 4/4, 94 BPM, loop; acoustic ensemble, short early reflections; Logic Pro 12.3.1 ChromaVerb stereo, Room 1.10 s, 18 ms predelay room return at -20 dB relative RMS, 140 Hz high pass",
+      "final_mix": "gd-20261213",
+      "output_sha256": "21e37b0bc602ac51652c7e6619758930582794d2d455f24b820dad6d317cda5a"
     },
     "bgm_wedding_processional.ogg": {
       "provenance": "real_instrument_sample",
@@ -2986,98 +3810,99 @@
       "provenance": "real_instrument_sample",
       "sources": [
         {
-          "pack": "salamander_piano",
-          "original_file": "A3v6.wav",
-          "sha256": "0ee76f0e2da38e4e7ba9732cbdea46a3302aa101c8958dabbfb366c68d3fec15",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Harp/KSHarp_A4_mf.wav",
+          "sha256": "3665f3975cad4a33f46784aa4f896f4b4319ba2b7831e892d975bc38c9f09f23"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "A4v7.wav",
-          "sha256": "53feb5253437c8275798c0cf0caba0a64b31baabe0889b7385db2f886442fff0",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Harp/KSHarp_B3_mf.wav",
+          "sha256": "f6f71be8c640822ef48a448b245585659acdfcc7ed5774e10f37be2fc02fcab4"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "C3v7.wav",
-          "sha256": "927e295d5c80de223c291cf6669416a137ec4b3fb3e082d7e47a570720dd5ce4",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Harp/KSHarp_C3_mf.wav",
+          "sha256": "e5d232771704e140959819de8cf2a3e0ba49d021ca77354c42664ce4fce6d9f3"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "C4v6.wav",
-          "sha256": "627acbfd5ec8ddba1ab5659d67f20aabbb085fabdff289edb2d838258b60fe27",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Harp/KSHarp_D4_mf.wav",
+          "sha256": "ebfde8aab4411019e37e3426f4dd88d6a52a38c2d0261d7f10ec63d8ff584dc7"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "C4v7.wav",
-          "sha256": "2aaedcf9ea997f2ac2e9f4c9b3186d82726e74ad60ae83b673b3f4942e2ec27c",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Harp/KSHarp_F4_mf.wav",
+          "sha256": "db27ebbb37334c10e06f2ae63f4d9ff555e4d11704fcc6f0bcf503863867e577"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "D#3v6.wav",
-          "sha256": "ec442c536c4429305fd41d74c3ca5e2b7513328685278d4e6af3c146c8ec7f34",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Harp/KSHarp_G3_mf.wav",
+          "sha256": "62600eb1b37bc2829ca65351f7ca7e506c9ae472abd5bea0765a8b8fa7df2772"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "D#3v7.wav",
-          "sha256": "f1b52e18fbd7f3e361e7cf16361eb0dd11ca405291811819897bb4d037de7d2c",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_C3_pp_RR1.wav",
+          "sha256": "2fbe80d44b96c24980762eb805594cff6b84a5b4ed06ddfed70a8f8c692b856f"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "D#4v7.wav",
-          "sha256": "4c99d2d1ceb9f52fdebf664c3ac65280dc9c6f2047a66496bccdca29e64f888f",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_C4_pp_RR1.wav",
+          "sha256": "0354bf405b644eb16b0d1223e304de93b4abef4e2191c552665563784d40f1ea"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "D#5v6.wav",
-          "sha256": "695a9c6e68dafce15277a8b50cf008b88919a4a59d71f8f562b883cc846fcd07",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_C5_pp_RR1.wav",
+          "sha256": "e0d5353f67afe55e4d6d49253651f2a8aa0c456603f538175e103769e1e1e73c"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "D#5v7.wav",
-          "sha256": "ceb0440275bb861d63dd2986bd72197480713c4d498a027223a75884c122db97",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_G2_pp_RR1.wav",
+          "sha256": "3ac70e5610a9fd33e0b5512fdd29a29e2d4abeecea7edda53644cab5a16a6aa8"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "F#2v7.wav",
-          "sha256": "5c5f96a8abe57451c97137fb6f078d5139a5557b3837aec5ec3075e43994b973",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_G3_pp_RR1.wav",
+          "sha256": "328f35968d8c52f854baae364529e41d4b1eeffc3c42de6fefe506617ddb4e88"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "F#3v6.wav",
-          "sha256": "9462b72c760fea7bf539eae3c91683e68326c4c3f1d276c9f2f1c9735508ec95",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_G4_pp_RR1.wav",
+          "sha256": "23c25a7d2757a0aaca9292b6e9a9197223fd34a946dc4fa19883fda1f7bed9a2"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "F#3v7.wav",
-          "sha256": "09d9d92501cc0fedcee5c0feffe820dc0ddc751649a23e01de758b57ae5c8716",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/susvib/susvib_A2_v1_1.wav",
+          "sha256": "c97a003184fdcb153d6b6c0bae8d82a90592a1b04b06bd7caaeda8b9776d5284"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "F#4v7.wav",
-          "sha256": "24e4b46c82ff5fa0462412cbd061e0f7abf0c51a7a9d8330b3c550fef47109fd",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/susvib/susvib_C3_v1_1.wav",
+          "sha256": "a614ee7ca821b44660236e47b89620cf914ec6ad27a99bc0d9764f47dbe512e1"
         },
         {
-          "pack": "salamander_piano",
-          "original_file": "F#5v6.wav",
-          "sha256": "15b0ecddd568fe354361e26c3aa4b87e2017f8494182f2a01442d46e225b0dbe",
-          "source_type": "real_instrument_sample"
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/susvib/susvib_E3_v1_1.wav",
+          "sha256": "d2f961e30bf64021cf4acbd88e0e7a1fd1840943ae78c62a711bcce3d109216e"
         }
       ],
-      "transform": "original score rendered only from recorded Yamaha C5 samples; 62 BPM; 16 bars; seamless loop; humanized timing and dynamics; Ogg Vorbis q5; filename-derived deterministic stream serial and page CRC",
-      "output_sha256": "97ac122487e9f4adb7f1ae43266d3ec69763eade9efe8b346857435a19ccc6ef"
+      "transform": "옥상의 불빛, 16 bars, 4/4, 62 BPM, loop; acoustic ensemble, short early reflections; Logic Pro 12.3.1 ChromaVerb stereo, Room 1.10 s, 18 ms predelay room return at -14 dB relative RMS, 140 Hz high pass",
+      "final_mix": "gd-20261213",
+      "output_sha256": "8164fc34c912c224bdb3e718cb25372bfeceb1f3e9aae6b235439d8e1555c71e"
     },
     "sfx_bicycle_impact.wav": {
       "provenance": "sample_derived_mix",
@@ -3110,6 +3935,96 @@
       ],
       "transform": "recorded one-shot edit; mono 44.1kHz; max 0.22s; RMS -22.0 dBFS",
       "output_sha256": "d614919445a32ace5ee348978ecb2f2e4713c9a3f79cd5b4adf3d4ea94fb4cbf"
+    },
+    "sfx_box_heavy.wav": {
+      "provenance": "sample_derived_mix",
+      "sources": [
+        {
+          "pack": "owlish_cc0",
+          "original_file": "Footsteps/hard-footstep1.wav",
+          "sha256": "070a981c4d334da3a4ad830b2d627cca34402859ff92594c4c0acf187e5efbea",
+          "source_type": "field_recording"
+        },
+        {
+          "pack": "owlish_cc0",
+          "original_file": "Footsteps/hard-footstep3.wav",
+          "sha256": "2d875f1a17adf4c5b1ec24871e6da9a0ae960e5fa0afbb5fba6ddc60b209ce53",
+          "source_type": "field_recording"
+        },
+        {
+          "pack": "owlish_cc0",
+          "original_file": "Impacts/tap.wav",
+          "sha256": "0802bdebc98e4c596bf0c1654e56f2f66d4d876b9123769525fcec7ff8b241cf",
+          "source_type": "field_recording"
+        },
+        {
+          "pack": "owlish_cc0",
+          "original_file": "Cloth, Rustle/320141__owlstorm__blanket-movement-3.wav",
+          "sha256": "0efaa7a0397061cd1aa38a66bfed01fd7d8cee31c2f07d572a08d4143d5bfcab",
+          "source_type": "field_recording"
+        }
+      ],
+      "transform": "Close contact edit from recorded masters. Source, seconds, low pass Hz, speed, onset s, peak dB: [[\"footsteps_hall\", 0.345, 630, 0.59, 0, 0], [\"cup_set\", 0.18, 1200, 0.59, 0.024, -9], [\"cloth_shift\", 0.235, 1750, 0.85, 0.051, -10]]",
+      "final_mix": "gd-20261213",
+      "output_sha256": "a316ee05bdcc729e0cde4a835d510bef5dc566b2010370e6dc9d5d026a99e4b9"
+    },
+    "sfx_box_land.wav": {
+      "provenance": "sample_derived_mix",
+      "sources": [
+        {
+          "pack": "owlish_cc0",
+          "original_file": "Footsteps/hard-footstep1.wav",
+          "sha256": "070a981c4d334da3a4ad830b2d627cca34402859ff92594c4c0acf187e5efbea",
+          "source_type": "field_recording"
+        },
+        {
+          "pack": "owlish_cc0",
+          "original_file": "Footsteps/hard-footstep3.wav",
+          "sha256": "2d875f1a17adf4c5b1ec24871e6da9a0ae960e5fa0afbb5fba6ddc60b209ce53",
+          "source_type": "field_recording"
+        },
+        {
+          "pack": "owlish_cc0",
+          "original_file": "Impacts/tap.wav",
+          "sha256": "0802bdebc98e4c596bf0c1654e56f2f66d4d876b9123769525fcec7ff8b241cf",
+          "source_type": "field_recording"
+        },
+        {
+          "pack": "owlish_cc0",
+          "original_file": "Cloth, Rustle/320141__owlstorm__blanket-movement-3.wav",
+          "sha256": "0efaa7a0397061cd1aa38a66bfed01fd7d8cee31c2f07d572a08d4143d5bfcab",
+          "source_type": "field_recording"
+        }
+      ],
+      "transform": "Close contact edit from recorded masters. Source, seconds, low pass Hz, speed, onset s, peak dB: [[\"footsteps_hall\", 0.245, 870, 0.77, 0, 0], [\"cup_set\", 0.13, 1850, 0.79, 0.012, -8], [\"cloth_shift\", 0.175, 2500, 1, 0.028, -8]]",
+      "final_mix": "gd-20261213",
+      "output_sha256": "ba497eb3985a303c1c216638486331d8d1fa7d59982425010703cdf8c8a035bf"
+    },
+    "sfx_box_lift.wav": {
+      "provenance": "sample_derived_mix",
+      "sources": [
+        {
+          "pack": "owlish_cc0",
+          "original_file": "Cloth, Rustle/320141__owlstorm__blanket-movement-3.wav",
+          "sha256": "0efaa7a0397061cd1aa38a66bfed01fd7d8cee31c2f07d572a08d4143d5bfcab",
+          "source_type": "field_recording"
+        },
+        {
+          "pack": "owlish_cc0",
+          "original_file": "Footsteps/hard-footstep1.wav",
+          "sha256": "070a981c4d334da3a4ad830b2d627cca34402859ff92594c4c0acf187e5efbea",
+          "source_type": "field_recording"
+        },
+        {
+          "pack": "owlish_cc0",
+          "original_file": "Footsteps/hard-footstep3.wav",
+          "sha256": "2d875f1a17adf4c5b1ec24871e6da9a0ae960e5fa0afbb5fba6ddc60b209ce53",
+          "source_type": "field_recording"
+        }
+      ],
+      "transform": "Close contact edit from recorded masters. Source, seconds, low pass Hz, speed, onset s, peak dB: [[\"cloth_shift\", 0.245, 3100, 0.84, 0, -3], [\"footsteps_hall\", 0.125, 780, 0.84, 0.012, -1]]",
+      "final_mix": "gd-20261213",
+      "output_sha256": "7fde65792b6e834b5307c4242ccad0b2b6be5257582e27ab7dbd841bbf8f755d"
     },
     "sfx_bus_arrival.wav": {
       "provenance": "field_recording",
@@ -3884,6 +4799,26 @@
       ],
       "transform": "recorded one-shot edit; mono 44.1kHz; max 0.82s; RMS -23.0 dBFS",
       "output_sha256": "f52ca59977b20bc159a346922304e72c8f0338bd8a84268068f8aeba70094024"
+    },
+    "sfx_parcel.wav": {
+      "provenance": "sample_derived_mix",
+      "sources": [
+        {
+          "pack": "owlish_cc0",
+          "original_file": "Cloth, Rustle/320141__owlstorm__blanket-movement-3.wav",
+          "sha256": "0efaa7a0397061cd1aa38a66bfed01fd7d8cee31c2f07d572a08d4143d5bfcab",
+          "source_type": "field_recording"
+        },
+        {
+          "pack": "owlish_cc0",
+          "original_file": "Impacts/tap.wav",
+          "sha256": "0802bdebc98e4c596bf0c1654e56f2f66d4d876b9123769525fcec7ff8b241cf",
+          "source_type": "field_recording"
+        }
+      ],
+      "transform": "Close contact edit from recorded masters. Source, seconds, low pass Hz, speed, onset s, peak dB: [[\"cloth_shift\", 0.165, 2670, 1.09, 0.005, -3], [\"cup_set\", 0.147, 1700, 0.69, 0, -1]]",
+      "final_mix": "gd-20261213",
+      "output_sha256": "fc3791fd1ba1ee901ba8676f27b7a08760f707c9b4e7ecb1f56c74adb0f55396"
     },
     "sfx_pen_ballpoint.wav": {
       "provenance": "object_recording",

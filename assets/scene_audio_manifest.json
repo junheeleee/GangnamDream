@@ -1,6 +1,6 @@
 {
-  "version": 26,
-  "updated": "2026-11-30",
+  "version": 27,
+  "updated": "2026-12-13",
   "policy": {
     "diegetic_spoken_language": "ko",
     "localize_diegetic_speech": false,
@@ -811,7 +811,7 @@
     },
     "arc_y5_guarantee_protected_show_daeun": {
       "ambience": "current_housing",
-      "music": {"key": "reckoning", "start_paragraph": 2}
+      "music": {"key": "daeun", "start_paragraph": 2}
     },
     "arc_y5_jaehyuk_guarantee_decision_reference": {
       "ambience": "current_housing",
@@ -841,7 +841,7 @@
     },
     "arc_y5_room_consent_receipt": {
       "ambience": "office",
-      "music": {"key": "reckoning", "start_paragraph": 0},
+      "suppress_music": true,
       "paragraph_cues": {"2": [{"sfx": "paper_handle", "volume_db": -6.0}]}
     },
     "arc_y5_father_trace_alive_exact": {
@@ -1032,8 +1032,8 @@
     "arc_year_one_half": {"ambience": "convenience", "suppress_music": true},
     "arc_34_two_years_in": {"ambience": "current_housing", "suppress_music": true},
     "arc_almost_there": {"ambience": "current_housing", "music": {"key": "reckoning", "start_paragraph": 2}},
-    "arc_1b_isolation": {"ambience": "current_housing", "music": {"key": "reckoning", "start_paragraph": 2}},
-    "arc_1b_isolation_father_passed": {"ambience": "current_housing", "music": {"key": "reckoning", "start_paragraph": 2}},
+    "arc_1b_isolation": {"ambience": "current_housing", "suppress_music": true},
+    "arc_1b_isolation_father_passed": {"ambience": "current_housing", "suppress_music": true},
     "arc_36_body_signal": {"ambience": "seoul_subway_onboard", "suppress_music": true, "suppress_human_ambience": true, "suppress_season_ambience": true},
     "arc_year_three_half": {
       "ambience": "apartment",
@@ -1043,7 +1043,7 @@
       "result_paragraph_cues": {"0": {"2": [{"sfx": "paper_handle", "volume_db": -8.0}]}}
     },
     "arc_36_night_doubt": {"ambience": "current_housing", "music": {"key": "reckoning", "start_paragraph": 2}},
-    "arc_36_night_doubt_father_passed": {"ambience": "current_housing", "music": {"key": "reckoning", "start_paragraph": 2}},
+    "arc_36_night_doubt_father_passed": {"ambience": "current_housing", "music": {"key": "grief", "start_paragraph": 2}},
     "arc_year4_close": {"ambience": "winter", "music": {"key": "reckoning", "start_paragraph": 2}},
     "arc_year4_close_father_passed": {"ambience": "winter", "music": {"key": "reckoning", "start_paragraph": 2}},
     "arc_37_reckoning": {"ambience": "current_housing", "music": {"key": "reckoning", "start_paragraph": 2}},
@@ -1710,7 +1710,7 @@
       "suppress_season_ambience": true
     },
     "arc_sangchul_mirror": {"ambience": "street", "music": {"key": "reckoning", "start_paragraph": 3}},
-    "arc_sangchul_mirror_receipt": {"ambience": "street", "music": {"key": "reckoning", "start_paragraph": 0}},
+    "arc_sangchul_mirror_receipt": {"ambience": "street", "suppress_music": true},
     "arc_career_ceiling": {"ambience": "current_workplace", "music": {"key": "reckoning", "start_paragraph": 0}},
     "arc_father_04_visit": {"ambience": "hospital", "music": {"key": "grief", "start_paragraph": 0}},
     "arc_y3_father_avoidance_document": {
@@ -1811,8 +1811,8 @@
     "arc_daeun_wedding_aisle": {"ambience": "wedding_hall", "music": {"key": "wedding_processional", "start_paragraph": 0}},
     "arc_jiyeon_wedding_gap": {"ambience": "wedding_hall", "music": {"key": "reckoning", "start_paragraph": 0}},
     "arc_jiyeon_wedding_gap_father_passed": {"ambience": "wedding_hall", "music": {"key": "reckoning", "start_paragraph": 0}},
-    "arc_jiyeon_wedding_guest_list": {"ambience": "wedding_hall", "music": {"key": "reckoning", "start_paragraph": 0}},
-    "arc_jiyeon_wedding_guest_list_father_passed": {"ambience": "wedding_hall", "music": {"key": "reckoning", "start_paragraph": 0}},
+    "arc_jiyeon_wedding_guest_list": {"ambience": "wedding_hall", "music": {"key": "jiyeon", "start_paragraph": 0}},
+    "arc_jiyeon_wedding_guest_list_father_passed": {"ambience": "wedding_hall", "music": {"key": "jiyeon", "start_paragraph": 0}},
     "arc_jiyeon_wedding_gap_decision": {"ambience": "wedding_hall", "music": {"key": "reckoning", "start_paragraph": 0}},
     "arc_jiyeon_verdict": {"ambience": "apartment", "suppress_music": true},
     "arc_jiyeon_verdict_voice": {"ambience": "apartment", "suppress_music": true},
@@ -1856,7 +1856,7 @@
     "arc_sangchul_confrontation": {"ambience": "cafe", "music": {"key": "reckoning", "start_paragraph": 0}},
     "arc_sangchul_human": {"ambience": "intentional_silence", "suppress_human_ambience": true, "suppress_season_ambience": true},
     "arc_y2_hyunsu_night_bus": {"ambience": "intentional_silence", "suppress_human_ambience": true, "suppress_season_ambience": true},
-    "arc_sangchul_buried_silence": {"ambience": "cafe", "music": {"key": "reckoning", "start_paragraph": 0}},
+    "arc_sangchul_buried_silence": {"ambience": "cafe", "suppress_music": true},
     "arc_sangchul_stairwell": {"ambience": "intentional_silence", "suppress_human_ambience": true, "suppress_season_ambience": true, "music": {"key": "reckoning", "start_paragraph": 0}},
     "arc_sangchul_reckoning": {"ambience": "intentional_silence", "suppress_human_ambience": true, "suppress_season_ambience": true, "music": {"key": "reckoning", "start_paragraph": 0}},
     "arc_sangchul_casino_invite": {"ambience": "current_housing", "suppress_music": true},
@@ -1968,19 +1968,19 @@
     "callback_tried_to_go_father_echo": {"ambience": "apartment", "suppress_music": true, "suppress_human_ambience": true, "suppress_season_ambience": true},
     "callback_daeun_breakup_begged_echo": {"ambience": "current_housing", "suppress_music": true},
     "callback_daeun_daily_life_echo": {"ambience": "current_housing", "suppress_music": true},
-    "callback_father_confession_echo": {"ambience": "cafe", "music": {"key": "reckoning", "start_paragraph": 1}},
+    "callback_father_confession_echo": {"ambience": "cafe", "music": {"key": "family", "start_paragraph": 1}},
     "arc_35_unorthodox_weight": {"ambience": "current_housing", "music": {"key": "reckoning", "start_paragraph": 2}},
     "arc_why_gangnam_real": {"ambience": "street", "music": {"key": "wonder", "start_paragraph": 2}},
     "arc_why_gangnam_real_father_passed": {"ambience": "street", "music": {"key": "wonder", "start_paragraph": 2}},
     "arc_midpoint_reckoning": {"ambience": "current_housing", "music": {"key": "reckoning", "start_paragraph": 2}},
     "arc_year_two_half": {"ambience": "current_housing", "suppress_music": true},
-    "arc_goal_vertigo": {"ambience": "current_housing", "music": {"key": "reckoning", "start_paragraph": 1}},
+    "arc_goal_vertigo": {"ambience": "current_housing", "music": {"key": "wonder", "start_paragraph": 1}},
     "arc_minseo_03b_not_arrived": {"ambience": "intentional_silence", "suppress_human_ambience": true, "suppress_season_ambience": true},
     "arc_35_path_cost": {"ambience": "current_housing", "music": {"key": "reckoning", "start_paragraph": 1}},
     "arc_35_habit_check": {"ambience": "current_housing", "suppress_music": true},
     "arc_jiyeon_year3": {"ambience": "current_housing", "music": {"key": "intimate", "start_paragraph": 2}},
     "arc_y3_jiyeon_departure": {"ambience": "current_housing", "music": {"key": "wonder", "start_paragraph": 2}, "paragraph_cues": {"0": [{"sfx": "phone_vibrate", "volume_db": -8}]}},
-    "arc_jaehyuk_wait": {"ambience": "current_housing", "music": {"key": "reckoning", "start_paragraph": 2}},
+    "arc_jaehyuk_wait": {"ambience": "current_housing", "suppress_music": true},
     "arc_jaehyuk_hyunsu_warning": {"ambience": "apartment", "suppress_human_ambience": true, "suppress_season_ambience": true, "music": {"key": "reckoning", "start_paragraph": 3}},
     "arc_jaehyuk_04b_counter": {"ambience": "apartment", "suppress_human_ambience": true, "suppress_season_ambience": true, "music": {"key": "reckoning", "start_paragraph": 2}},
     "arc_jaehyuk_aftermath": {"ambience": "current_housing", "music": {"key": "reckoning", "start_paragraph": 2}},
@@ -1990,7 +1990,7 @@
     "arc_sangchul_known_reflex": {"ambience": "cafe", "suppress_music": true},
     "arc_jaehyuk_sangchul_echo": {"ambience": "cafe", "music": {"key": "reckoning", "start_paragraph": 2}},
     "arc_sangchul_jiyeon_reveal": {"ambience": "office", "music": {"key": "reckoning", "start_paragraph": 3}},
-    "arc_jiyeon_father_records": {"ambience": "cafe", "music": {"key": "reckoning", "start_paragraph": 2}},
+    "arc_jiyeon_father_records": {"ambience": "cafe", "music": {"key": "jiyeon", "start_paragraph": 2}},
     "arc_y3_sangchul_deeper_room": {"ambience": "office", "music": {"key": "reckoning", "start_paragraph": 2}},
     "arc_sangchul_year3": {"ambience": "street", "suppress_music": true},
     "arc_sangchul_year3_father_passed": {"ambience": "street", "suppress_music": true},
@@ -2005,7 +2005,7 @@
     "arc_father_ng_call": {"ambience": "current_housing", "suppress_music": true},
     "arc_invest_guidance": {"ambience": "office", "music": {"key": "ambition", "start_paragraph": 1}},
     "arc_job_first_rejection": {"ambience": "current_housing", "music": {"key": "survival", "start_paragraph": 2}},
-    "arc_pre_ending_winter": {"ambience": "current_housing", "music": {"key": "reckoning", "start_paragraph": 2}},
+    "arc_pre_ending_winter": {"ambience": "current_housing", "suppress_music": true},
     "butterfly_mystery_info_result_scam": {"ambience": "current_housing", "suppress_music": true},
     "cafe_cb_stole_00": {"ambience": "current_housing", "suppress_music": true},
     "callback_guarantee_default": {"ambience": "current_housing", "suppress_music": true},

@@ -95,6 +95,12 @@ const _SFX_COOLDOWN_MS = {
 # 파일별 체감 라우드니스가 다른 큰 소리만 보정한다. 공용 UI음은 각 래퍼의
 # 기존 감쇄를 유지해 클릭 촉감까지 함께 죽이지 않는다.
 const _SFX_MIX_TRIM_DB = {
+	"sell": -5.5,
+	"buy": -2.0,
+	"box_lift": -6.0,
+	"box_land": -2.5,
+	"box_heavy": -2.0,
+	"parcel": -4.5,
 	"game_over": -4.0,
 	"casino_lose": -2.0,
 	"casino_spin": -2.0,
@@ -120,7 +126,7 @@ const _SFX_MIX_TRIM_DB = {
 	"slot_start": 1.0,
 	"slot_reel_stop": 0.0,
 	"big_wheel_tick": -1.0,
-	"race_gate": -2.0,
+	"race_gate": -5.5,
 	"horse_gallop": -4.0,
 	"race_crowd_rise": -2.0,
 	"race_finish": -2.0,
@@ -148,6 +154,10 @@ const _SFX_MIX_TRIM_DB = {
 
 # wav 파일 → AudioManager key 매핑
 const _SFX_FILES = {
+	"box_lift": "res://assets/audio/sfx_box_lift.wav",
+	"box_land": "res://assets/audio/sfx_box_land.wav",
+	"box_heavy": "res://assets/audio/sfx_box_heavy.wav",
+	"parcel": "res://assets/audio/sfx_parcel.wav",
 	"handset_tv": "res://assets/audio/sfx_handset_tv.wav",
 	"click":       "res://assets/audio/sfx_click.wav",
 	"close":       "res://assets/audio/sfx_close.wav",

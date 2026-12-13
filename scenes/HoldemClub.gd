@@ -1836,11 +1836,11 @@ func _spawn_chip_burst(color: Color, center_ratio: Vector2 = Vector2(0.5, 0.5), 
 
 func _play_card_sound_sequence(count: int, gap: float = 0.08) -> void:
 	for i in range(count):
-		AudioManager.play_delayed_varied("card_deal", float(i) * gap, -1.5, 0.94, 1.07)
+		AudioManager.play_delayed_varied("card_deal", float(i) * gap, -8.0, 0.94, 1.07)
 
 func _play_card_flip_sequence(count: int, gap: float = 0.08) -> void:
 	for i in range(count):
-		AudioManager.play_delayed_varied("card_flip", float(i) * gap, -1.5, 0.95, 1.06)
+		AudioManager.play_delayed_varied("card_flip", float(i) * gap, -11.0, 0.95, 1.06)
 
 func _seat_can_bet(who: int) -> bool:
 	if who == 0:
@@ -1892,10 +1892,10 @@ func open() -> void:
 		BGMPlayer.clear_ambience_immediate()
 	else:
 		_enter_table_setup()
-		AudioManager.play("tab_open")
+		AudioManager.play("tab_open", -4.0)
 
 func _enter_table_setup() -> void:
-	BGMPlayer.enter_activity_ambience("holdem")
+	BGMPlayer.enter_activity_ambience("holdem", "holdem")
 	_show_buyin_screen()
 	TutorialOverlay.maybe_show("holdem", self)
 

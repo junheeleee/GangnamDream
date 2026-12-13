@@ -4,7 +4,7 @@ extends Node
 var _failures: Array[String] = []
 var _original_vibration_enabled: bool
 var _original_vibration_intensity: float
-const PHYSICAL_SFX_COUNT := 36
+const PHYSICAL_SFX_COUNT := 40
 const PHONE_KEYBOARD_PATH := "res://assets/audio/sfx_keyboard_phone.wav"
 const DOCUMENT_SCAN_PATH := "res://assets/audio/sfx_document_scan.wav"
 const BALLPOINT_PATH := "res://assets/audio/sfx_pen_ballpoint.wav"
@@ -45,11 +45,12 @@ func _ready() -> void:
 	_check_varied_playback()
 	_check_haptic_contract()
 	await _check_activity_ambience()
+	await _check_activity_scores()
 	await _check_casino_music()
 	_restore_haptic_settings()
 	await _release_audio_for_exit()
 	if _failures.is_empty():
-		print("GAME_AUDIO_RUNTIME_OK physical=%d ambience_roundtrip=3 varied_playback=1 casino_music=1 haptics=12 unused_profiles=0 direct_scene_raw=0 vibration_roundtrip=1 boundary_clamp=8 same_stack=3" % PHYSICAL_SFX_COUNT)
+		print("GAME_AUDIO_RUNTIME_OK physical=%d ambience_roundtrip=3 varied_playback=1 casino_music=1 activity_scores=7 haptics=12 unused_profiles=0 direct_scene_raw=0 vibration_roundtrip=1 boundary_clamp=8 same_stack=3" % PHYSICAL_SFX_COUNT)
 		get_tree().quit(0)
 		return
 	for failure in _failures:
@@ -342,6 +343,34 @@ func _check_activity_ambience() -> void:
 		_failures.append("activity ambience owner did not clear")
 	if BGMPlayer._current_ambience_key != "room":
 		_failures.append("leaving activity did not restore housing ambience")
+
+func _check_activity_scores() -> void:
+	_expect(BGMPlayer.ACTIVITY_ROOMS.size() == 7, "activity score count")
+	for key in BGMPlayer.ACTIVITY_ROOMS:
+		var room: String = BGMPlayer.ACTIVITY_ROOMS[key]
+		BGMPlayer.enter_ambient_bed(0.0)
+		BGMPlayer.enter_activity_ambience(room, key)
+		await get_tree().process_frame
+		var player := BGMPlayer._player_a
+		var stream := player.stream as AudioStreamOggVorbis
+		_expect(BGMPlayer._current_key == key and stream != null and stream.loop and player.playing,
+			"activity score must loop in its own room: " + key)
+		BGMPlayer.enter_activity_ambience(room, key)
+		_expect(player.stream == stream and not BGMPlayer._player_b.playing, "restarted " + key)
+		BGMPlayer.leave_activity_ambience(room, true)
+		BGMPlayer.play_activity_score(key)
+		_expect(not player.playing and BGMPlayer._current_key.is_empty(), "late activity cue " + key)
+	for key in BGMPlayer.ONE_SHOTS:
+		var cue := BGMPlayer._load_track(key) as AudioStreamOggVorbis
+		_expect(cue != null and not cue.loop, "unexpected looping cue " + key)
+	BGMPlayer.on_ending("ordinary_life")
+	BGMPlayer.play_credits("ordinary_life")
+	_expect(BGMPlayer._current_key == "epilogue", "missing notebook reprise")
+	BGMPlayer.enter_ambient_bed(0.0)
+	BGMPlayer.on_ending("bankrupt")
+	BGMPlayer.play_credits("bankrupt")
+	_expect(BGMPlayer._current_key != "epilogue", "hopeful credits over a loss")
+	BGMPlayer.enter_ambient_bed(0.0)
 
 func _check_casino_music() -> void:
 	BGMPlayer.enter_activity_ambience("casino")

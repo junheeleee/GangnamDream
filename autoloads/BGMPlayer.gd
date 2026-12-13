@@ -4,6 +4,14 @@ extends Node
 
 # ── 트랙 정의 ─────────────────────────────────────────────────
 const TRACKS = {
+	"trading": "res://assets/audio/bgm_trading.ogg",
+	"scalp": "res://assets/audio/bgm_scalp.ogg",
+	"holdem": "res://assets/audio/bgm_holdem.ogg",
+	"race": "res://assets/audio/bgm_race.ogg",
+	"warehouse": "res://assets/audio/bgm_warehouse.ogg",
+	"delivery": "res://assets/audio/bgm_delivery.ogg",
+	"store": "res://assets/audio/bgm_store.ogg",
+	"epilogue": "res://assets/audio/bgm_epilogue.ogg",
 	"first_kiss": "res://assets/audio/bgm_first_kiss.ogg",
 	"notebook": "res://assets/audio/bgm_notebook.ogg",
 	"notebook_memory": "res://assets/audio/bgm_notebook_memory.ogg",
@@ -30,6 +38,12 @@ const TRACKS = {
 }
 
 const CASINO_TRACK_KEYS = ["casino_floor", "casino_table"]
+const ONE_SHOTS = ["notebook", "notebook_memory", "family", "survival", "ambition",
+	"hyunsu", "jiyeon", "daeun", "ending_good", "epilogue"]
+const ACTIVITY_ROOMS = {
+	"trading": "office", "scalp": "office", "holdem": "holdem", "race": "racetrack",
+	"warehouse": "warehouse", "delivery": "street", "store": "convenience",
+}
 
 # These legacy lo-fi/routine masters may only be entered by the title/menu
 # surface. StoryMode never requests them implicitly from an event category.
@@ -52,7 +66,8 @@ const AMBIENCE_TRACKS = {
 	"hangang":     "res://assets/audio/amb_hangang_riverside.wav",
 	"office":      "res://assets/audio/amb_office_room.wav",
 	"casino":      "res://assets/audio/amb_casino_floor.wav",
-	"holdem":      "res://assets/audio/amb_library_room.wav",
+	"holdem":      "res://assets/audio/amb_casino_floor.wav",
+	"warehouse":   "res://assets/audio/amb_public_office.wav",
 	"street":      "res://assets/audio/amb_seoul_street.wav",
 	"subway":      "res://assets/audio/amb_subway_platform.wav",
 	"racetrack":   "res://assets/audio/amb_racetrack_crowd.wav",
@@ -516,16 +531,26 @@ func stop():
 
 func apply_volume(v: float):
 	volume = clampf(v, 0.0, 1.0)
-	_player_a.volume_db = _db(volume)
-	_player_b.volume_db = _db(0.0 if not _player_b.playing else volume)
-	if _ambience_player and _ambience_player.playing:
+	if _fade_target_key.is_empty():
+		_player_a.volume_db = _db(volume)
+		_player_b.volume_db = _db(0.0 if not _player_b.playing else volume)
+	elif is_zero_approx(volume):
+		_player_a.volume_db = -80.0
+		_player_b.volume_db = -80.0
+	if _ambience_player and _ambience_player.playing and not _current_ambience_key.is_empty():
+		if _ambience_tween and _ambience_tween.is_running():
+			_ambience_tween.kill()
 		_ambience_player.volume_db = _ambience_target_db()
-	if _season_player and _season_player.playing:
+	if _season_player and _season_player.playing and not _current_season_key.is_empty():
+		if _season_tween and _season_tween.is_running():
+			_season_tween.kill()
 		_season_player.volume_db = _season_target_db()
 	if _current_human_ambience_key.is_empty():
 		if is_zero_approx(volume) and _human_ambience_player and _human_ambience_player.playing:
 			_stop_human_ambience_immediate()
 	elif _human_ambience_player and _human_ambience_player.playing:
+		if _human_ambience_tween and _human_ambience_tween.is_running():
+			_human_ambience_tween.kill()
 		_human_ambience_player.volume_db = _human_ambience_target_db()
 	_apply_notebook_gain()
 
@@ -637,18 +662,44 @@ func update_idle_ambience() -> void:
 			set_ambience("room")
 	_stop_season_ambience_immediate()
 
-func enter_activity_ambience(key: String) -> void:
-	if key.is_empty() or not AMBIENCE_TRACKS.has(key):
+func enter_activity_ambience(key: String, score: String = "") -> void:
+	if key.is_empty() or not AMBIENCE_TRACKS.has(key) or _is_ending:
 		return
+	var same_room := key == _current_ambience_key and _activity_ambience_key != key
 	_activity_ambience_key = key
-	# 장소 룸톤은 모든 미니게임의 기본 베드다. 전용 음악을 소유한
-	# 정선 카지노만 이 호출 직후 같은 장소 위에 activity score를 얹는다.
-	var keep_activity_music := key == "casino" and _music_mode == "activity" \
-			and _current_key in CASINO_TRACK_KEYS
-	if not keep_activity_music:
+	var keep_casino := key == "casino" and _music_mode == "activity" and _current_key in CASINO_TRACK_KEYS
+	if ACTIVITY_ROOMS.get(score, "") == key:
+		play_activity_score(score)
+	elif not keep_casino:
 		enter_ambient_bed(0.45)
 	set_ambience(key)
 	set_season_ambience("")
+	if same_room:
+		_refresh_room_trim()
+
+func _refresh_room_trim() -> void:
+	if _ambience_player.playing:
+		if _ambience_tween:
+			_ambience_tween.kill()
+		_ambience_tween = create_tween()
+		_ambience_tween.tween_property(_ambience_player, "volume_db", _ambience_target_db(), 0.4)
+	_set_human_ambience_for_world(_current_ambience_key, true)
+
+func play_activity_score(key: String) -> void:
+	if _is_ending or ACTIVITY_ROOMS.get(key, null) != _activity_ambience_key:
+		return
+	if _music_mode == "ambient" and _fade_tween and _fade_tween.is_running():
+		# A fading story cue must not jump back to full level at the first order.
+		enter_ambient_bed(0.0)
+	_music_mode = "activity"
+	_punctuation_token += 1
+	_play_or_keep(key)
+
+func play_credits(ending_id: String) -> void:
+	if _is_ending and _current_key == "ending_good" and ending_id in [
+			"ordinary_life", "with_daeun", "jiyeon_man", "second_love", "guardian",
+			"healthy_retirement", "late_call", "balanced_life", "gambling_recovery"]:
+		_play_or_keep("epilogue")
 
 func leave_activity_ambience(key: String = "", quiet_return: bool = false) -> void:
 	if not key.is_empty() and _activity_ambience_key != key:
@@ -657,8 +708,13 @@ func leave_activity_ambience(key: String = "", quiet_return: bool = false) -> vo
 		_awaiting_activity_return = true
 		_activity_return_event = ""
 		enter_ambient_bed(0.0)
+	elif _music_mode == "activity" and ACTIVITY_ROOMS.has(_current_key):
+		enter_ambient_bed(0.45)
+	var old_room := _activity_ambience_key
 	_activity_ambience_key = ""
 	update_idle_ambience()
+	if not old_room.is_empty() and old_room == _current_ambience_key:
+		_refresh_room_trim()
 
 func activity_ambience_key() -> String:
 	return _activity_ambience_key
@@ -780,7 +836,7 @@ func play_scene_paragraph_music(ev: Dictionary, cg_id: String, paragraph_index: 
 
 ## 842 리뷰(곡 교체 줄이기): 일상 장면의 분위기 큐는 장면마다 새 곡으로 갈아타지
 ## 않는다. 이미 곡이 흐르면 그 곡을 잇고, 곡이 없으면 한 달에 두 번까지만
-## 들어온다. 인물·연애·상실·결혼·수첩과 결정의 reckoning·경이의 wonder 큐는 항상 들어온다.
+## 들어온다. 가족 전화는 남은 횟수가 있으면 앞선 분위기 곡을 이어받지 않는다. 인물·연애·상실·결혼·수첩과 결정의 reckoning·경이의 wonder 큐는 항상 들어온다.
 const MOOD_CUE_KEYS: Array[String] = ["survival", "ambition", "crisis", "family"]
 const MOOD_CUE_STARTS_PER_MONTH := 2
 var _resume_mood_cue := false
@@ -804,6 +860,7 @@ func _resolve_mood_cue(event_id: String, requested: String) -> String:
 			return restored if restored in MOOD_CUE_KEYS else ""
 	var effective := requested
 	if _music_mode == "punctuation" and _current_key in MOOD_CUE_KEYS \
+			and (requested != "family" or _current_key == requested) \
 			and (_player_a.playing or _player_b.playing):
 		effective = _current_key
 	elif int(budget.get("starts", 0)) < MOOD_CUE_STARTS_PER_MONTH:
@@ -1095,8 +1152,19 @@ func restore_ambience(duration: float = 0.35) -> void:
 		_human_ambience_tween.tween_property(
 			_human_ambience_player, "volume_db", _human_ambience_target_db(), maxf(0.05, duration))
 
+func _room_mix_trim() -> float:
+	match _activity_ambience_key:
+		"holdem": return -15.0
+		"office", "convenience", "street": return -10.0
+		"warehouse", "racetrack": return -7.0
+	# Traffic and refrigeration mask the first notes of both character themes.
+	match _current_ambience_key:
+		"rain": return -5.5
+		"convenience": return -4.0
+	return 0.0
+
 func _ambience_target_db() -> float:
-	return _db(volume * _AMBIENCE_VOLUME) + _AMBIENCE_TRIM_DB \
+	return _db(volume * _AMBIENCE_VOLUME) + _AMBIENCE_TRIM_DB + _room_mix_trim() \
 			+ _ambience_duck_db + _moral_ambience_gain_db
 
 func _season_target_db() -> float:
@@ -1108,7 +1176,7 @@ func _crowd_distance_trim() -> float:
 
 func _human_ambience_target_db() -> float:
 	return _db(volume * _HUMAN_AMBIENCE_VOLUME) + _HUMAN_AMBIENCE_TRIM_DB \
-			+ _ambience_duck_db + _moral_human_gain_db + _crowd_distance_trim()
+			+ _ambience_duck_db + _moral_human_gain_db + _crowd_distance_trim() + _room_mix_trim()
 
 func _calendar_season_key() -> String:
 	var calendar_month := _active_calendar_month()
@@ -1207,7 +1275,7 @@ func _play_or_keep(key: String) -> void:
 		_switch_to(key, true)
 
 func _crossfade_to(key: String, preserve_phase: bool = false):
-	if key == _current_key:
+	if key == _current_key and (_player_a.playing or _player_b.playing):
 		return
 
 	if _fade_tween and _fade_tween.is_running():
@@ -1240,12 +1308,12 @@ func _crossfade_to(key: String, preserve_phase: bool = false):
 	# A 페이드아웃, B 페이드인
 	_fade_tween = create_tween()
 	_fade_tween.set_parallel(true)
-	_fade_tween.tween_method(_set_vol_a, volume, 0.0, _FADE_TIME)
-	_fade_tween.tween_method(_set_vol_b, 0.0, volume, _FADE_TIME)
+	_fade_tween.tween_method(_set_vol_a, 1.0, 0.0, _FADE_TIME)
+	_fade_tween.tween_method(_set_vol_b, 0.0, 1.0, _FADE_TIME)
 	_fade_tween.chain().tween_callback(_swap_players)
 
-func _set_vol_a(v: float): _player_a.volume_db = _db(v)
-func _set_vol_b(v: float): _player_b.volume_db = _db(v)
+func _set_vol_a(v: float): _player_a.volume_db = _db(v * volume)
+func _set_vol_b(v: float): _player_b.volume_db = _db(v * volume)
 
 func _swap_players():
 	_player_a.stop()
@@ -1261,7 +1329,7 @@ func _swap_players():
 func _load_track(key: String) -> AudioStream:
 	var path: String = str(MORAL_THEME_TRACKS.get(key, TRACKS.get(key, "")))
 	if path != "" and ModLoader.audio_exists(path):
-		var stream := ModLoader.load_audio(path, key not in ["notebook", "notebook_memory"])
+		var stream := ModLoader.load_audio(path, key not in ONE_SHOTS)
 		if stream != null:
 			return stream
 	push_error("Missing recorded/sample-based BGM for key '%s': %s" % [key, path])

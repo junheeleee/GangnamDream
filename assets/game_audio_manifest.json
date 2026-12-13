@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "art_direction": {
     "visual_pair": "Gangnam Ink: contemporary 2D illustration, restrained ink texture, grounded 2026 Seoul",
     "world_sound": "close dry foley, believable modern rooms, restrained cinematic low end",
@@ -78,6 +78,10 @@
     ]
   },
   "physical_sfx": {
+    "box_lift": "res://assets/audio/sfx_box_lift.wav",
+    "box_land": "res://assets/audio/sfx_box_land.wav",
+    "box_heavy": "res://assets/audio/sfx_box_heavy.wav",
+    "parcel": "res://assets/audio/sfx_parcel.wav",
     "card_shuffle": "res://assets/audio/sfx_card_shuffle.wav",
     "card_deal": "res://assets/audio/sfx_card_deal.wav",
     "card_flip": "res://assets/audio/sfx_card_flip.wav",
@@ -116,6 +120,7 @@
     "queue_chime": "res://assets/audio/sfx_queue_chime.wav"
   },
   "activity_ambience": {
+    "work_shift": {"file": "scenes/ui/WorkShift.gd", "key": "dynamic"},
     "casino_hub": {"file": "scenes/JeongseonCasino.gd", "key": "casino"},
     "holdem": {"file": "scenes/HoldemClub.gd", "key": "holdem"},
     "racetrack": {"file": "scenes/RaceTrack.gd", "key": "racetrack"},
@@ -123,6 +128,15 @@
     "scalping": {"file": "scenes/ScalpingGame.gd", "key": "office"},
     "job_hunt": {"file": "scenes/JobHuntMiniGame.gd", "key": "office"},
     "part_time_shift": {"file": "scenes/ArubaGame.gd", "key": "dynamic"}
+  },
+  "activity_scores": {
+    "trading": "scenes/TradingFloor.gd",
+    "scalp": "scenes/ScalpingGame.gd",
+    "race": "scenes/RaceTrack.gd",
+    "holdem": "scenes/HoldemClub.gd",
+    "warehouse": "scenes/ui/WorkShift.gd",
+    "store": "scenes/ui/WorkShift.gd",
+    "delivery": "scenes/ui/WorkShift.gd"
   },
   "activity_music": {
     "jeongseon_casino": {

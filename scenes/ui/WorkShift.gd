@@ -80,7 +80,36 @@ func setup(id: String, wage: int, week: int) -> void:
 		previous = target
 
 
+var _shift_room := ""
+var _shift_score := ""
+
+func _open_shift_audio() -> void:
+	match kind:
+		"store", "day": _shift_score = "store"
+		"delivery": _shift_score = "delivery"
+		"duty": _shift_score = "trading"
+		_: _shift_score = "warehouse"
+	_shift_room = BGMPlayer.ACTIVITY_ROOMS[_shift_score]
+	# The first few seconds introduce the physical task without accompaniment.
+	var delayed := shift_number == 1
+	BGMPlayer.enter_activity_ambience(_shift_room, "" if delayed else _shift_score)
+	if delayed:
+		get_tree().create_timer(6.0, false).timeout.connect(_start_shift_score)
+
+func _start_shift_score() -> void:
+	if is_inside_tree() and not _shift_room.is_empty() and phase not in ["done", "closed", "rest"]:
+		BGMPlayer.play_activity_score(_shift_score)
+
+func _close_shift_audio() -> void:
+	if not _shift_room.is_empty():
+		BGMPlayer.leave_activity_ambience(_shift_room)
+		_shift_room = ""
+
+func _exit_tree() -> void:
+	_close_shift_audio()
+
 func _ready() -> void:
+	_open_shift_audio()
 	options = B.available(GameState.turn, shift_number + 1)
 	if next_kind not in options:
 		next_kind = options[0]
@@ -127,7 +156,7 @@ func _process(delta: float) -> void:
 		return
 	match phase:
 		"land":
-			AudioManager.play("document_stamp", -6.0 if boxes[index].heavy else -10.0)
+			_play_land_sound()
 			AudioManager.play_haptic(&"commit_action" if boxes[index].heavy else &"physical_card")
 			_on_land()
 			index += 1
@@ -138,10 +167,12 @@ func _process(delta: float) -> void:
 				_begin("enter", 0.29)
 		"rest":
 			phase = "done"
-			AudioManager.play("paper_handle", -6.0)
 		_:
 			phase = "idle"
 
+
+func _play_land_sound() -> void:
+	AudioManager.play_varied("box_heavy" if boxes[index].heavy else "box_land", -4.0)
 
 func _on_land() -> void:
 	counts[selected] += 1
@@ -174,7 +205,7 @@ func _carry() -> Vector2:
 func _pick() -> void:
 	held = true
 	wrong = false
-	AudioManager.play("paper_handle", -5.0)
+	AudioManager.play_varied("box_lift", -5.0)
 	if boxes[index].heavy:
 		AudioManager.play_haptic(&"commit_action")
 	queue_redraw()
@@ -203,7 +234,7 @@ func _select_next(direction: int) -> void:
 		return
 	next_kind = options[posmod(options.find(next_kind) + direction, options.size())]
 	more_focus = true
-	AudioManager.play("paper_handle", -12.0)
+	AudioManager.play("click", -10.0)
 	queue_redraw()
 
 
@@ -235,6 +266,10 @@ func _finish(again := false) -> void:
 		if not more_focus and Engine.get_process_frames() - risk_frame < 18:
 			return
 	phase = "closed"
+	if again and _can_add():
+		_shift_room = "" # The next shift takes over this room without restarting the same track.
+	else:
+		_close_shift_audio()
 	ControllerHints.reset_major_input_state()
 	active = false
 	set_process_input(false)

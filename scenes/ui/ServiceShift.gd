@@ -72,6 +72,22 @@ func _background() -> String:
 	return {"store": "convenience_night", "day": "convenience_afternoon", "delivery": "aruba_delivery", "duty": "office_night"}[kind]
 
 
+func _pick() -> void:
+	held = true
+	wrong = false
+	AudioManager.play("register_scan", 2.0)
+	queue_redraw()
+
+func _play_land_sound() -> void:
+	match kind:
+		"duty": AudioManager.play("document_stamp", -9.0)
+		"delivery": AudioManager.play_varied("parcel", -4.0)
+		_:
+			if auto_scan:
+				AudioManager.play("register_scan", 2.0)
+			else:
+				AudioManager.play_varied("parcel", -9.0)
+
 func _on_land() -> void:
 	if kind == "delivery":
 		trail.assign([_map_point(rider)])

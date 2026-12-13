@@ -35,7 +35,7 @@ var _race_t: float = 0.0
 var _race_dur: float = 0.0
 var _last_leader: int = -1
 var _race_call_t: float = 0.0
-var _hoof_sfx_t: float = 0.0
+var _hooves: AudioStreamPlayer
 var _final_stretch_sfx_played: bool = false
 var _last_lost: bool = false     # 직전 베팅 패배(추격 베팅 감지)
 var _races_today: int = 0
@@ -388,6 +388,7 @@ func _pad_show_rules() -> bool:
 	return true
 
 func _new_race() -> void:
+	BGMPlayer.play_activity_score("race")
 	_race_tools = -1
 	_set_background(BG_BETTING_PATH, 0.35, 0.75)
 	var info: float = float(GameState.intelligence)
@@ -404,6 +405,7 @@ func _new_race() -> void:
 	_render()
 
 func _on_exit() -> void:
+	_stop_hooves()
 	if _completed_races > 0:
 		MetaProgression.record_minigame_play("racetrack")
 	set_process(false)
@@ -773,6 +775,7 @@ func _place_bet(stake: float) -> void:
 
 # ── 레이스 ────────────────────────────────────────────────────
 func _start_race() -> void:
+	BGMPlayer.enter_ambient_bed(0.55)
 	_phase = Phase.RACE
 	# 증명된 모델로 공정한 착순 결정
 	_finish = HR.simulate(_race, _rng)
@@ -788,7 +791,6 @@ func _start_race() -> void:
 		_race_dur = max(_race_dur, float(h.get("_ftime", base)))
 	_race_t = 0.0
 	_race_call_t = 0.0
-	_hoof_sfx_t = 0.0
 	_final_stretch_sfx_played = false
 	_last_leader = -1
 	_set_background(BG_TRACK_PATH, 0.50, 0.62)
@@ -872,7 +874,7 @@ func _update_race_call(delta: float) -> void:
 		_set_race_msg(_tr("마지막 직선!  %s 버틴다!", "Final stretch! %s holds on!") % leader_name, "#f0c45d")
 		if not _final_stretch_sfx_played:
 			_final_stretch_sfx_played = true
-			AudioManager.play("race_crowd_rise")
+			AudioManager.play("race_crowd_rise", -11.0)
 			AudioManager.play_haptic(&"danger_impact")
 			_shake_node(_content, 3.0, 0.16)
 		if is_instance_valid(_msg):
@@ -883,13 +885,22 @@ func _update_race_call(delta: float) -> void:
 		if is_instance_valid(_msg):
 			_pulse_node(_msg, 1.08, 0.18)
 
-func _update_race_sfx(delta: float) -> void:
-	_hoof_sfx_t += delta
-	var phase_prog := clampf(_race_t / maxf(_race_dur, 0.1), 0.0, 1.0)
-	var interval := lerpf(0.17, 0.08, phase_prog)
-	if _hoof_sfx_t >= interval:
-		_hoof_sfx_t = 0.0
-		AudioManager.play_varied("horse_gallop", -1.0, 0.91, 1.09)
+func _update_race_sfx(_delta: float) -> void:
+	# The take contains a whole stride sequence. Keep a single voice free of the UI pool.
+	if not _hooves:
+		_hooves = AudioStreamPlayer.new()
+		add_child(_hooves)
+	if not AudioManager.sfx_enabled:
+		_hooves.stop()
+		return
+	if not _hooves.playing:
+		AudioManager.play_on(_hooves, "horse_gallop", -12.0)
+	var progress := clampf(_race_t / maxf(_race_dur, 0.1), 0.0, 1.0)
+	_hooves.pitch_scale = lerpf(0.91, 1.10, progress)
+
+func _stop_hooves() -> void:
+	if _hooves:
+		_hooves.stop()
 
 func _current_display_leader() -> int:
 	if not _race.has("horses"):
@@ -1073,6 +1084,7 @@ func _draw_jockey(dst: Rect2, lane_color: Color, index: int) -> void:
 	_track.draw_line(helmet + Vector2(hsz * 0.01, -hsz * 0.02), helmet + Vector2(hsz * 0.18, -hsz * 0.03), silk, max(1.0, hsz * 0.025))
 
 func _finish_race() -> void:
+	_stop_hooves()
 	if _phase != Phase.RACE or not visible:
 		return
 	_phase = Phase.RESULT
@@ -1092,7 +1104,7 @@ func _finish_race() -> void:
 				"form": "" if horse.history.is_empty() else str(horse.recent),
 			}
 			break
-	AudioManager.play("race_finish")
+	AudioManager.play("race_finish", -10.0)
 	if is_instance_valid(_msg):
 		_msg.visible = false
 	var payout: float = 0.0

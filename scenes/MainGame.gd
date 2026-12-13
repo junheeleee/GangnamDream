@@ -22353,6 +22353,7 @@ func _ending_finale_preview_material() -> ShaderMaterial:
 	return preview_material
 
 func _ending_build_credits_page() -> void:
+	BGMPlayer.play_credits(_ending_id)
 	var page := _ending_page_root("ending_credits")
 	page.alignment = BoxContainer.ALIGNMENT_CENTER
 	page.add_child(_ending_page_spacer())

@@ -1538,6 +1538,18 @@ def main(argv: list[str] | None = None) -> int:
             source = opening_root / opening_sources[row["pack"]] / row["original_file"]
             if not source.is_file() or sha256(source) != row["sha256"]:
                 raise ValueError(f"missing or changed opening instrument take: {source}")
+    # Final ensemble arrangements and contact edits are delivered masters. Never
+    # overwrite those with the older piano reductions or a different foley take.
+    final = {name: row for name, row in reference["assets"].items()
+             if row.get("final_mix") == "gd-20261213"}
+    if len(final) != 26:
+        raise ValueError("expected 21 arrangements, the casino trim and four work sounds")
+    masters = {}
+    for name, row in final.items():
+        source = AUDIO_DIR / name
+        if source.parent != AUDIO_DIR or sha256(source) != row["output_sha256"]:
+            raise ValueError(f"missing or changed final mix: {name}")
+        masters[name] = source.read_bytes()
     expected_count = (
         len(AMBIENCE_RECIPES)
         + len(SPARSE_AMBIENCE_RECIPES)
@@ -1552,8 +1564,9 @@ def main(argv: list[str] | None = None) -> int:
         + 10  # opening score and reprise, three stings, four controls, rail bed
     )
     expected_count += 1  # first-kiss duet; the new casino entrance replaces an existing track
-    if expected_count != 156:
-        raise RuntimeError(f"release audio inventory must remain 156 assets, got {expected_count}")
+    expected_count += 12  # seven activities, credits, four physical contacts
+    if expected_count != 168:
+        raise RuntimeError(f"expected 168 shipping assets, got {expected_count}")
     if args.validate_only:
         print(
             "SAMPLE_AUDIO_SOURCES_OK "
@@ -1577,6 +1590,8 @@ def main(argv: list[str] | None = None) -> int:
         builder.write_document_scan()
         builder.write_ballpoint(overwrite=True)
         for name, spec in sorted(TRACK_SPECS.items()):
+            if name in final:
+                continue
             print("MUSIC", name)
             builder.write_track(name, spec)
         for name, spec in sorted(PIANO_STINGERS.items()):
@@ -1599,7 +1614,11 @@ def main(argv: list[str] | None = None) -> int:
     opening.score()
     opening.branch_scores()
     opening.table_foley()
-    opening.casino_table()
+    # The reviewed table master already contains the phase-aligned performance.
+    opening.manifest["libraries"]["vsco_activity"] = reference["libraries"]["vsco_activity"]
+    for name, data in masters.items():
+        (args.output_root / name).write_bytes(data)
+        opening.manifest["assets"][name] = final[name]
     opening.save()
     expected = set(opening.manifest["assets"])
     actual = sorted(path.name for path in args.output_root.iterdir() if path.suffix.lower() in {".wav", ".ogg"})
