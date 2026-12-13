@@ -594,6 +594,8 @@ func _progress_text() -> String:
 		return B.phrase("practice") % [result.clean, B.CLEAN_REQUIRED]
 	if result.recheck:
 		return B.phrase("recount")
+	if result.clean >= B.MASTER_REQUIRED:
+		return B.EVENINGS.line("master")
 	return B.phrase("fast_" + B.trade(kind))
 
 
@@ -647,7 +649,8 @@ func _draw_receipt() -> void:
 		hint = "missing_week"
 	elif mini(now.health, after.health) <= 15:
 		hint = "low"
-	_text(B.phrase(hint), 249, 616, 782, 19, RED if hint != "budget_note" else METAL.lightened(0.44))
+	var side := not GameState.current_job.is_empty() and hint == "budget_note"
+	_text(B.EVENINGS.line("extraHint") if side else B.phrase(hint), 249, 616, 782, 19, RED if hint != "budget_note" else METAL.lightened(0.44))
 	_exit_button(LEAVE if _can_add() else EXIT, B.phrase("next_job" if reserved_next else "clock"), not more_focus)
 	if _can_add():
 		var more := B.phrase("risk_yes") if risk_armed else B.phrase("more") + "  [" + ControllerHints.trigger_r() + "]"

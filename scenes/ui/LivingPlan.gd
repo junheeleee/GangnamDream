@@ -71,6 +71,8 @@ func _select_job(index: int) -> void:
 	var title := B.line("duty%d" % B.rank_for(B.passes())) if kind == "duty" else B.phrase(kind)
 	var qty := B.load_size(kind, B.passes())
 	Readout.clear(terms)
+	if not GameState.current_job.is_empty():
+		title = B.EVENINGS.line("extra") + " · " + title
 	Readout.field(terms, title, B.quote_pay(kind, B.passes()), Readout.GAIN, 19)
 	Readout.workload(terms, kind, qty)
 

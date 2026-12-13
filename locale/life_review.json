@@ -1,0 +1,380 @@
+{
+  "extra": {
+    "ko": "본업 외 추가 근무",
+    "en": "Extra shift after work",
+    "ja": "本業後の副業",
+    "zh-CN": "正职外加班",
+    "zh-TW": "正職外加班"
+  },
+  "extraHint": {
+    "ko": "본업은 그대로입니다. 추가 근무가 늘수록 회복할 저녁이 줄어요.",
+    "en": "Your regular hours stay the same. Each extra shift costs rest.",
+    "ja": "本業は通常通り。副業を増やすほど休める夜が減ります。",
+    "zh-CN": "正职工时不变。每多接一班，休息的时间就更少。",
+    "zh-TW": "正職工時不變。每多接一班，休息的時間就更少。"
+  },
+  "master": {
+    "ko": "숙련 근무 · 대표 두 건만 검수합니다. 반려가 나면 다음에 한 건 더 확인해요.",
+    "en": "Senior shift · Two spot checks. One extra next time after a return.",
+    "ja": "熟練勤務・抜き取りは二件。差し戻しの次は一件追加。",
+    "zh-CN": "熟练班次 · 抽查两件，退回后下次多查一件。",
+    "zh-TW": "熟練班次 · 抽查兩件，退回後下次多查一件。"
+  },
+  "intro": {
+    "ko": "막차가 떠난 뒤에도 배달 기사들과 야간조가 밥을 먹는 작은 식당이 있다.",
+    "en": "There’s a diner where couriers and night crews eat after the last bus.",
+    "ja": "終バスの後も配達員や夜勤の人が通う小さな食堂がある。",
+    "zh-CN": "末班车开走后，骑手和夜班工人还会来这家小饭馆吃饭。",
+    "zh-TW": "末班車開走後，外送員和夜班工人還會來這家小飯館吃飯。"
+  },
+  "map": {
+    "ko": "“새벽 두 시에도 밥을 줘요?” 문 앞에서 망설이는 사람들을 위해 길 안내를 붙이고 싶다고 했다.",
+    "en": "“You serve food at two?” The owner wants signs for people who hesitate at the door.",
+    "ja": "「夜中の二時でも？」入口で戸惑う人のため道案内を出したいそうだ。",
+    "zh-CN": "“凌晨两点还有饭吗？”老板想给门口犹豫的人挂块路牌。",
+    "zh-TW": "「凌晨兩點還有飯嗎？」老闆想給門口猶豫的人掛塊路牌。"
+  },
+  "map0": {
+    "ko": "내가 그린 화살표 끝에 누가 국그릇을 그려 놨다.",
+    "en": "Someone drew a bowl at the tip of my arrow.",
+    "ja": "僕の矢印の先に誰かが丼を描いた。",
+    "zh-CN": "有人在我画的箭头末端添了碗汤。",
+    "zh-TW": "有人在我畫的箭頭末端添了碗湯。"
+  },
+  "map1": {
+    "ko": "길모퉁이에 국그릇 모양 표지가 생겼다.",
+    "en": "A little bowl appeared on the corner sign.",
+    "ja": "角に丼の看板ができた。",
+    "zh-CN": "街角多了一块饭碗形的路牌。",
+    "zh-TW": "街角多了一塊飯碗形的路牌。"
+  },
+  "proof": {
+    "ko": "그런데 늦게 온 손님들은 두 번이나 빈솥을 봤다. 사장님이 마지막 차 시간을 알아봐 달란다.",
+    "en": "Late customers found an empty pot twice. The owner needs the last bus times checked.",
+    "ja": "遅い客には二度も空の釜。店主が終バスの時刻を調べてほしいと言う。",
+    "zh-CN": "晚来的客人两次扑空。老板想找人核对末班车时间。",
+    "zh-TW": "晚來的客人兩次撲空。老闆想找人核對末班車時間。"
+  },
+  "proof0": {
+    "ko": "정류장에서 재 보니 차고지까지 걸어서 십칠 분이었다.",
+    "en": "I timed the walk from the stop to the depot. Seventeen minutes.",
+    "ja": "停留所から車庫まで歩いて測った。十七分。",
+    "zh-CN": "我从车站走到车库，计了时。十七分钟。",
+    "zh-TW": "我從車站走到車庫，計了時。十七分鐘。"
+  },
+  "proof1": {
+    "ko": "벽에 새 시간표가 붙었다. 막차 밑에 연필로 ‘도보 십칠 분’.",
+    "en": "The new timetable reads “17 minutes on foot” under the last bus.",
+    "ja": "新しい時刻表の終バスの下に鉛筆で「徒歩十七分」。",
+    "zh-CN": "新时刻表的末班车下面用铅笔写着“步行十七分钟”。",
+    "zh-TW": "新時刻表的末班車下面用鉛筆寫著「步行十七分鐘」。"
+  },
+  "route": {
+    "ko": "“그 십칠 분에 한 끼를 더 팔 수 있겠네.” 차고지까지 도시락을 나를 사람이 필요해졌다.",
+    "en": "“That’s time for one more meal.” Someone needs to take supper to the depot.",
+    "ja": "「その間にもう一食出せるね」車庫まで弁当を届ける人が要る。",
+    "zh-CN": "“这时间够再卖一份饭了。”车库的盒饭得有人送。",
+    "zh-TW": "「這時間夠再賣一份飯了。」車庫的便當得有人送。"
+  },
+  "route0": {
+    "ko": "빈 도시락을 받으러 갔더니 귤이 두 개 들어 있었다.",
+    "en": "When I picked up the lunch box, it held two tangerines.",
+    "ja": "弁当箱を回収すると、みかんが二つ入っていた。",
+    "zh-CN": "我去收饭盒时，里面多了两个橘子。",
+    "zh-TW": "我去收便當盒時，裡面多了兩個橘子。"
+  },
+  "route1": {
+    "ko": "차고지에서 첫 답례가 왔다. 귤 한 봉지였다.",
+    "en": "The first thank-you from the depot was a bag of tangerines.",
+    "ja": "車庫から最初のお礼が届いた。みかん一袋。",
+    "zh-CN": "车库送来了第一份回礼。一袋橘子。",
+    "zh-TW": "車庫送來了第一份回禮。一袋橘子。"
+  },
+  "rain": {
+    "ko": "비가 새서 창가 자리를 치웠다. 밤 장사를 계속하려면 영업이 끝날 때마다 바닥을 말려야 한다.",
+    "en": "A leak cost the diner its window seats. The floor needs drying after every night shift.",
+    "ja": "雨漏りで窓際の席を撤去。夜の営業を続けるには閉店後に床を乾かす必要がある。",
+    "zh-CN": "漏雨，靠窗的桌子撤了。想开夜市，每晚打烊后就得把地擦干。",
+    "zh-TW": "漏雨，靠窗的桌子撤了。想開夜市，每晚打烊後就得把地擦乾。"
+  },
+  "rain0": {
+    "ko": "의자를 뒤집을 때마다 다리 밑에 적힌 이름이 보였다.",
+    "en": "Every chair I turned over had a name underneath.",
+    "ja": "椅子を返すたびに脚の裏の名前が見えた。",
+    "zh-CN": "我每翻一把椅子，就看见椅脚下的名字。",
+    "zh-TW": "我每翻一把椅子，就看見椅腳下的名字。"
+  },
+  "rain1": {
+    "ko": "창가에 의자가 돌아왔다. 다리 밑에 이름이 하나씩 적혀 있었다.",
+    "en": "The window chairs are back, each with a name underneath.",
+    "ja": "窓際に椅子が戻った。脚の裏に一人ずつ名前があった。",
+    "zh-CN": "窗边又有了椅子，椅脚下各写着一个名字。",
+    "zh-TW": "窗邊又有了椅子，椅腳下各寫著一個名字。"
+  },
+  "keys": {
+    "ko": "다들 한 번씩 문을 열어 준 사람들이란다. 사장님 손목이 나을 때까지 열쇠를 맡아 줄 사람을 찾는다.",
+    "en": "They all once opened up for the owner. Who’ll take the keys while her wrist heals?",
+    "ja": "皆、店を開けてくれた人だそうだ。店主の手首が治るまで鍵を預かる人を探している。",
+    "zh-CN": "原来都是帮忙开过门的人。老板手腕受伤，要找人暂时代管钥匙。",
+    "zh-TW": "原來都是幫忙開過門的人。老闆手腕受傷，要找人暫時代管鑰匙。"
+  },
+  "keys0": {
+    "ko": "열쇠를 돌리면 제일 먼저 빈 가게에 인사하는 버릇이 들었다.",
+    "en": "I got used to saying hello to an empty room as I turned the key.",
+    "ja": "鍵を回すと空の店に挨拶する癖がついた。",
+    "zh-CN": "我养成了开锁就对空店说早安的习惯。",
+    "zh-TW": "我養成了開鎖就對空店說早安的習慣。"
+  },
+  "keys1": {
+    "ko": "문 여는 사람이 바뀌면서 새벽 인사도 바뀌었다.",
+    "en": "The new opener had a different greeting for the dawn.",
+    "ja": "鍵の当番が替わると朝の挨拶も変わった。",
+    "zh-CN": "开门的人换了，清晨的问候也变了。",
+    "zh-TW": "開門的人換了，清晨的問候也變了。"
+  },
+  "light": {
+    "ko": "한 손님이 말했다. “불 꺼져 있으면 멀리서 그냥 돌아가요.” 첫차까지 지킬 자리가 하나 생겼다.",
+    "en": "“If it’s dark I turn back,” a regular said. Someone has to stay until the first bus.",
+    "ja": "「暗いと引き返すんだ」始発まで店番が一人要る。",
+    "zh-CN": "“没灯我就往回走了。”现在得有人守到首班车。",
+    "zh-TW": "「沒燈我就往回走了。」現在得有人守到首班車。"
+  },
+  "light0": {
+    "ko": "첫차가 들어올 때까지 불을 켜 뒀다. 손님은 딱 한 사람이었다.",
+    "en": "I kept the light on till the first bus. Just one customer.",
+    "ja": "始発まで灯りをつけていた。客は一人だけ。",
+    "zh-CN": "我亮着灯等到首班车。只来了一位客人。",
+    "zh-TW": "我亮著燈等到首班車。只來了一位客人。"
+  },
+  "light1": {
+    "ko": "첫차를 타기 전에 꼭 들르는 손님이 생겼다.",
+    "en": "Someone now stops by before every first bus.",
+    "ja": "始発の前に必ず寄る常連ができた。",
+    "zh-CN": "多了个赶首班车前必来的常客。",
+    "zh-TW": "多了個趕首班車前必來的常客。"
+  },
+  "seat": {
+    "ko": "“나중에 드릴게요.” 주머니를 뒤지는 손이 낯익었다. 외상 장부를 대신 맡아 줄 사람이 필요하다.",
+    "en": "“I’ll pay next time.” I knew that search through empty pockets. The house tab needs a keeper.",
+    "ja": "「次に払います」ポケットを探る手に覚えがある。ツケの帳簿に係が要る。",
+    "zh-CN": "“下次给。”那只翻口袋的手太熟悉了。赊账簿需要人管。",
+    "zh-TW": "「下次給。」那隻翻口袋的手太熟悉了。賒帳簿需要人管。"
+  },
+  "seat0": {
+    "ko": "장부 첫 줄에 이름 대신 늘 앉는 자리를 적었다.",
+    "en": "I put the usual seat in the ledger instead of a name.",
+    "ja": "帳簿の一行目には名前の代わりにいつもの席を書いた。",
+    "zh-CN": "账簿第一行，我没写姓名，写了常坐的座位。",
+    "zh-TW": "帳簿第一行，我沒寫姓名，寫了常坐的座位。"
+  },
+  "seat1": {
+    "ko": "장부에는 사람 이름이 없었다. 창가, 모서리, 문 옆.",
+    "en": "No names in the book. Window, corner, door.",
+    "ja": "帳簿に名前はなかった。窓際、角、入口。",
+    "zh-CN": "账簿上没有人名。窗边，角落，门旁。",
+    "zh-TW": "帳簿上沒有人名。窗邊，角落，門旁。"
+  },
+  "staff": {
+    "ko": "‘창가’가 첫 월급을 받았다며 설거지를 배우러 왔다. 첫 달은 옆에서 마감을 도와야 한다.",
+    "en": "“Window” got a first paycheck and came to learn the dishes. Closing will take two for the first month.",
+    "ja": "「窓際」が初給料をもらい皿洗いを習いに来た。最初の月は二人で店を閉める。",
+    "zh-CN": "“窗边”领了第一份工资，来学洗碗。第一个月要有人陪着打烊。",
+    "zh-TW": "「窗邊」領了第一份薪水，來學洗碗。第一個月要有人陪著打烊。"
+  },
+  "staff0": {
+    "ko": "마지막 날 내 앞치마를 빨아 널어 둔 건 그 친구였다.",
+    "en": "On the last night it was Window who washed my apron.",
+    "ja": "最終日に僕のエプロンを洗って干したのはあの子だった。",
+    "zh-CN": "最后一天，是他帮我洗好晾起了围裙。",
+    "zh-TW": "最後一天，是他幫我洗好晾起了圍裙。"
+  },
+  "staff1": {
+    "ko": "‘창가’가 이제 마감을 혼자 한다. 앞치마가 제법 낡았다.",
+    "en": "Window closes alone now. The apron is wearing thin.",
+    "ja": "「窓際」は一人で店を閉めるようになった。前掛けもだいぶ古い。",
+    "zh-CN": "“窗边”现在能独自打烊了。围裙都旧了。",
+    "zh-TW": "「窗邊」現在能獨自打烊了。圍裙都舊了。"
+  },
+  "last": {
+    "ko": "역 건너에 같은 식당을 연단다. “민준 씨, 첫 달만 저랑 같이 문 열어 줄래요?”",
+    "en": "A second diner across the station. “Minjun, could you open with me for the first month?”",
+    "ja": "駅の向こうに二号店。「ミンジュンさん、最初のひと月、一緒に店を開けてくれますか」",
+    "zh-CN": "车站对面要开分店。“敏俊，第一个月陪我一起开门好吗？”",
+    "zh-TW": "車站對面要開分店。「敏俊，第一個月陪我一起開門好嗎？」"
+  },
+  "last0": {
+    "ko": "새 열쇠를 받았다. 이번엔 내가 먼저 물었다. “그럼 첫차는 몇 시예요?”",
+    "en": "I took the new key. This time I asked first. “When’s the first bus?”",
+    "ja": "新しい鍵を受け取った。今度は僕から聞いた。「始発は何時ですか」",
+    "zh-CN": "接过新钥匙，这次是我先问。“首班车几点？”",
+    "zh-TW": "接過新鑰匙，這次是我先問。「首班車幾點？」"
+  },
+  "last1": {
+    "ko": "“그럼 첫 손님 해 주세요.” 내 자리는 창가라고 했다.",
+    "en": "“Then be our first customer.” They’d saved me the window.",
+    "ja": "「では最初のお客さんに」僕の席は窓際だそうだ。",
+    "zh-CN": "“那就当第一位客人吧。”靠窗的位置留给我了。",
+    "zh-TW": "「那就當第一位客人吧。」靠窗的位置留給我了。"
+  },
+  "terms": {
+    "ko": "직접 맡으면 %d주간 밤 근무로 피로가 쌓인다. 생활비를 빼면 %s.",
+    "en": "Covering nights means %d weeks of fatigue. After bills, %s left.",
+    "ja": "自分で夜を受け持つと%d週間疲れがたまる。生活費を除いて%s。",
+    "zh-CN": "亲自守夜会累积%d周疲劳。除去生活费还剩%s。",
+    "zh-TW": "親自守夜會累積%d週疲勞。除去生活費還剩%s。"
+  },
+  "help": {
+    "ko": "내가 맡는다",
+    "en": "Take the nights",
+    "ja": "自分で引き受ける",
+    "zh-CN": "我来守夜",
+    "zh-TW": "我來守夜"
+  },
+  "pay": {
+    "ko": "일손을 구한다 · %s",
+    "en": "Hire help · %s",
+    "ja": "人を頼む · %s",
+    "zh-CN": "请人帮忙 · %s",
+    "zh-TW": "請人幫忙 · %s"
+  },
+  "decline": {
+    "ko": "이번엔 쉬겠다고 한다",
+    "en": "Sit this one out",
+    "ja": "今回は休む",
+    "zh-CN": "这次先休息",
+    "zh-TW": "這次先休息"
+  },
+  "audit": {
+    "ko": "공용 제품의 첫 청구서와 갱신서가 나란히 놓였다. 회계 검토에 %s을 쓰면 인수 후보와 마주 앉을 수 있다. 매각 서명은 그때 가서도 거절할 수 있다.",
+    "en": "Our standard product has a renewal to show. A %s review gets us a meeting with a buyer. We can still walk away.",
+    "ja": "共通製品の請求書と更新契約書。%sの会計調査で買い手と面談できる。売却はその後も断れる。",
+    "zh-CN": "通用产品有了续约记录。花%s做财务审查就能与买家面谈，之后仍可拒绝出售。",
+    "zh-TW": "通用產品有了續約紀錄。花%s做財務審查就能與買家面談，之後仍可拒絕出售。"
+  },
+  "submit": {
+    "ko": "검토를 의뢰한다",
+    "en": "Commission the review",
+    "ja": "調査を依頼",
+    "zh-CN": "委托审查",
+    "zh-TW": "委託審查"
+  },
+  "keep": {
+    "ko": "먼저 제안하지 않는다",
+    "en": "Wait for an approach",
+    "ja": "こちらからは動かない",
+    "zh-CN": "等对方联系",
+    "zh-TW": "等對方聯絡"
+  },
+  "audit0": {
+    "ko": "답장이 왔다. “다음 회의에 직원 명단도 가져와 주세요.” 지분표를 맨 뒤로 넘겼다.",
+    "en": "“Bring the staff list to the meeting.” I put the equity sheet at the back.",
+    "ja": "「面談に社員名簿もお持ちください」持分表を最後に回した。",
+    "zh-CN": "“面谈时请带上员工名单。”我把股权表翻到了最后。",
+    "zh-TW": "「面談時請帶上員工名單。」我把股權表翻到了最後。"
+  },
+  "audit1": {
+    "ko": "견적서만 받아 뒀다. 먼저 연락이 올 때까지 통장에 남겨 둘 돈이다.",
+    "en": "I kept the quote. Until someone calls, the money stays in the bank.",
+    "ja": "見積書だけ取った。声が掛かるまでは口座に残しておこう。",
+    "zh-CN": "我只留下报价。有人联系前，钱就放在账上。",
+    "zh-TW": "我只留下報價。有人聯絡前，錢就放在帳上。"
+  },
+  "guide": {
+    "ko": "공용 제품을 갱신하고 지분 조건을 정하면 인수 심사를 직접 청할 수 있다. 생활비 외에 %s이 든다.",
+    "en": "Renew a standard product and set equity terms to seek a buyer. Set aside %s after bills.",
+    "ja": "共通製品を更新し持分条件を決めると買い手に調査を頼める。生活費とは別に%sが要る。",
+    "zh-CN": "续签通用产品并定下股权条件后，可主动申请收购审查。生活费外还要留%s。",
+    "zh-TW": "續簽通用產品並定下股權條件後，可主動申請收購審查。生活費外還要留%s。"
+  },
+  "tradeDown": {
+    "ko": "매도 손실이 %s. 잠들었다가도 팔던 순간의 호가가 보인다.",
+    "en": "I lost %s on sales. I still see those quotes when I close my eyes.",
+    "ja": "売却損は%s。目を閉じてもあの気配値が見える。",
+    "zh-CN": "卖出亏了%s。闭上眼还是那一刻的报价。",
+    "zh-TW": "賣出虧了%s。閉上眼還是那一刻的報價。"
+  },
+  "tradeUp": {
+    "ko": "매도 이익 %s. 이번엔 진짜 통장에 들어온 돈이다. 밀린 집안일을 맡길까.",
+    "en": "I cleared %s on sales. It’s in the bank. Should I hire someone for the chores piling up at home?",
+    "ja": "売却益は%s。口座に入った。たまった家事を人に頼もうか。",
+    "zh-CN": "卖出净赚%s。钱到账了。要请人做积下的家务吗？",
+    "zh-TW": "賣出淨賺%s。錢入帳了。要請人做積下的家事嗎？"
+  },
+  "betDown": {
+    "ko": "판에서 잃은 돈은 %s. 새벽 세 시에 또 휴대폰을 켰다.",
+    "en": "I lost %s at play. It’s three in the morning and my phone is out again.",
+    "ja": "賭けで%s失った。午前三時、またスマホを開いた。",
+    "zh-CN": "赌输了%s。凌晨三点，我又打开了手机。",
+    "zh-TW": "賭輸了%s。凌晨三點，我又打開了手機。"
+  },
+  "betUp": {
+    "ko": "판에서 딴 돈이 %s. 밀린 집안일을 맡기면 잠을 좀 잘 수 있겠다.",
+    "en": "I won %s. I could pay for help at home and get some sleep.",
+    "ja": "賭けで%s勝った。家事を頼んで少し眠ろうか。",
+    "zh-CN": "赢了%s。请人收拾屋子就能睡一觉了。",
+    "zh-TW": "贏了%s。請人收拾屋子就能睡一覺了。"
+  },
+  "spare": {
+    "ko": "이번 달 생활비를 남기면 %s. 오늘 밤을 어떻게 보낼까.",
+    "en": "After bills, %s left. How will I spend tonight?",
+    "ja": "今月の生活費を引いて%s。今夜はどうする？",
+    "zh-CN": "留出本月生活费还剩%s。今晚怎么过？",
+    "zh-TW": "留出本月生活費還剩%s。今晚怎麼過？"
+  },
+  "sleep": {
+    "ko": "알림을 끄고 쉰다",
+    "en": "Mute alerts and rest",
+    "ja": "通知を切って休む",
+    "zh-CN": "关掉通知休息",
+    "zh-TW": "關掉通知休息"
+  },
+  "again": {
+    "ko": "밤새 손실을 복기한다",
+    "en": "Stay up reviewing the loss",
+    "ja": "徹夜で損を振り返る",
+    "zh-CN": "熬夜复盘损失",
+    "zh-TW": "熬夜檢討損失"
+  },
+  "share": {
+    "ko": "오늘은 일찍 잔다",
+    "en": "Turn in early",
+    "ja": "早く寝る",
+    "zh-CN": "早点睡",
+    "zh-TW": "早點睡"
+  },
+  "save": {
+    "ko": "통장에 그대로 둔다",
+    "en": "Leave it in the bank",
+    "ja": "口座に残す",
+    "zh-CN": "留在账上",
+    "zh-TW": "留在帳上"
+  },
+  "loss0": {
+    "ko": "내일 일어날 시간만 맞췄다. 그 숫자가 머리에서 지워지려면 며칠은 걸리겠다.",
+    "en": "I set the alarm. It’ll take days to get that number out of my head.",
+    "ja": "目覚ましだけかけた。あの数字が頭を離れるまで数日はかかる。",
+    "zh-CN": "只设了起床闹钟。那个数字恐怕要好几天才能忘掉。",
+    "zh-TW": "只設了起床鬧鐘。那個數字恐怕要好幾天才能忘掉。"
+  },
+  "loss1": {
+    "ko": "커튼 사이로 해가 들었다. 다음 며칠은 눈을 뜨고 버티는 것부터 일이겠다.",
+    "en": "Light crept through the curtains. For days, just staying awake will be work.",
+    "ja": "カーテンの隙間から朝日。しばらくは起きているだけで精一杯だ。",
+    "zh-CN": "阳光透过窗帘。接下来几天，光是睁着眼就够累了。",
+    "zh-TW": "陽光透過窗簾。接下來幾天，光是睜著眼就夠累了。"
+  },
+  "gain0": {
+    "ko": "오랜만에 알람보다 먼저 눈이 떠졌다.",
+    "en": "For once I woke before the alarm.",
+    "ja": "久々に目覚ましより先に起きた。",
+    "zh-CN": "好久没在闹钟前醒来了。",
+    "zh-TW": "好久沒在鬧鐘前醒來了。"
+  },
+  "gain1": {
+    "ko": "쓸 곳이 생길 때까지 가만히 두기로 했다.",
+    "en": "I’ll let it sit till I need it.",
+    "ja": "使い道が決まるまで置いておこう。",
+    "zh-CN": "想好用途再说。",
+    "zh-TW": "想好用途再說。"
+  }
+}

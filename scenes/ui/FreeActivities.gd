@@ -413,6 +413,7 @@ func _post_visit(key: String, result: Dictionary) -> void:
 		var action := {"trading": "invest_trading", "race": "gamble_racetrack", "casino": "gamble_casino", "holdem": "gamble_holdem"}
 		var place := "racetrack" if key == "race" else key
 		GameState.register_action_axis("money", place, action[key])
+	preload("res://systems/LifeDecisions.gd").record_visit(key, result, entry_week)
 	var net := roundi(GameState.money - entry_cash)
 	if key == "trading" and result.has("trade_book"):
 		var by_week: Dictionary = GameState.flags.get("free_trade_cash_legs", {})

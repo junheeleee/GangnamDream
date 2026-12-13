@@ -227,6 +227,9 @@ static func scene(week: int) -> Dictionary:
 		prompt += "\n" + YEARS.CLOCK.card("estimate")
 	if key == "invoice":
 		prompt += "\n" + line("wage" if GameState.current_job.get("work_title") == "options" else "dividend")
+	if key in ["invoice", "ownership"] and GameState.flags.get("startup_founded", false) and (key == "invoice" or (answer("invoice") == 1 and answer("renew") == 1)):
+		var review := preload("res://systems/LifeDecisions.gd")
+		prompt += "\n" + review.line("guide") % review.won(review.FEE)
 	if key == "renew":
 		prompt += "\n" + line("renew_wage" if _on_product_payroll() else "renew_pay") % line("invoice_" + ("a" if answer("invoice") == 0 else "b"))
 	if key == "renew" and answer("support") >= 0:

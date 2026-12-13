@@ -733,6 +733,16 @@ func _full_story_continue_week(expected_turn: int) -> void:
 				await _field_reading(outcome, [], day.bg)
 			_planning = false
 			SceneTransition.cover_card_exit()
+		if not FULL_STORY_FLOW.snapshot().routine_receipts.has(str(expected_turn)):
+			var evening := LIVING.EVENINGS.scene(expected_turn, LIVING.position().free)
+			if not evening.is_empty():
+				_planning = true
+				var decision := await _field_reading(evening.text, evening.choices, evening.bg)
+				var answer := LIVING.EVENINGS.commit(expected_turn, evening.id, decision, LIVING.position().free)
+				if not answer.is_empty():
+					await _field_reading(answer, [], evening.bg)
+				_planning = false
+				SceneTransition.cover_card_exit()
 		if not await _finish_fieldwork(expected_turn):
 			_full_story_advancing = false
 			return
@@ -9190,31 +9200,37 @@ func _next_arc_id(
 	# ── 조기 연인 특별씬 '그 밤' — 사귄 뒤 관계가 무르익은 시점 (성숙 페이드아웃) ──
 	if t >= 116 and f.get("daeun_romance_started", false) \
 			and GameState.get_cast_affinity("daeun") >= 45 \
-			and not f.get("arc_daeun_first_night_seen", false):
+			and not f.get("arc_daeun_first_night_seen", false) \
+			and LIVING.EVENINGS.ready("feelings", t, father_is_passed):
 		return "arc_daeun_first_night"
 	# ── 프로포즈 — 최고 호감의 연인에게 (결혼 진엔딩 게이트). Y4(t≥150)부터 열어
 	#    헌신한 커플은 36세에 결혼하고 남은 기간을 신혼으로 — 마지막까지 미루는 '질질 끄는' 느낌 제거. ──
 	if t >= 150 and f.get("daeun_romance_started", false) \
 			and GameState.get_cast_affinity("daeun") >= 55 \
-			and not f.get("arc_daeun_proposal_seen", false):
+			and not f.get("arc_daeun_proposal_seen", false) \
+			and LIVING.EVENINGS.ready("proposal", t, father_is_passed):
 		return "arc_daeun_proposal"
 	# ── 약혼-이후 국면 (결혼=끝까지 잃을 수 있는 것) ──
 	# ① 우리 집 — 강남이 '내 등기'에서 '두 부모 모실 집'으로 재정의
 	if t >= 155 and f.get("daeun_married", false) \
-			and not f.get("arc_daeun_our_home_seen", false):
+			and not f.get("arc_daeun_our_home_seen", false) \
+			and LIVING.EVENINGS.ready("home", t, father_is_passed):
 		return "arc_daeun_our_home"
 	# ② 상견례 — 두 가난한 부모(아버지 생존 시만). father_passed면 스킵(유령 등장 방지).
 	if t >= 168 and f.get("arc_daeun_our_home_seen", false) \
 			and not father_is_passed \
-			and not f.get("arc_daeun_families_seen", false):
+			and not f.get("arc_daeun_families_seen", false) \
+			and LIVING.EVENINGS.ready("meet", t, father_is_passed):
 		return "arc_daeun_families_meet"
 	# ②-b 결혼 준비(스드메·예단) — 결혼 비용 = 강남과 경쟁하는 돈. 실제 money 차감.
 	if t >= 175 and f.get("arc_daeun_our_home_seen", false) \
-			and not f.get("arc_daeun_wedding_seen", false):
+			and not f.get("arc_daeun_wedding_seen", false) \
+			and LIVING.EVENINGS.ready("prep", t, father_is_passed):
 		return "arc_daeun_wedding_prep"
 	# ②-c 결혼식 당일 신랑석 — 5년간 사람에게 쓴 시간의 결산(하객). 관계 플래그로 회수.
 	if t >= 200 and f.get("daeun_married", false) \
-			and not f.get("arc_daeun_wedding_day_seen", false):
+			and not f.get("arc_daeun_wedding_day_seen", false) \
+			and LIVING.EVENINGS.ready("day", t, father_is_passed):
 		return "arc_daeun_wedding_day"
 	# ②-d 첫날밤 (7-G) — 결혼식 이후. 존엄 페이드아웃 + 아침 비트(계란말이 실 최종 회수, dik).
 	var daeun_wedding_night_id := _wedding_night_arc_id("daeun", f)

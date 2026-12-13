@@ -43,6 +43,8 @@ const PIECES := {"base": 5, "relief": 9, "intro": 7, "dock": 10, "night": 24, "e
 # Only finished, error-free shifts qualify. Old receipts remain valid as-is.
 const BASE_WORK := "warehouse_basics"
 const CLEAN_REQUIRED := 3
+const MASTER_REQUIRED := 24
+const EVENINGS := preload("res://systems/LifeDecisions.gd")
 const BATCH := {"base": 3, "relief": 5, "dock": 6, "night": 9, "extra": 7, "regular": 6, "cover": 5, "store": 5, "day": 7, "early": 2, "delivery": 2}
 # The regular weekly routine already grants recovery and charges its base
 # shift. A salaried worker gives up evenings in addition to that routine.
@@ -122,9 +124,9 @@ static func practice(kind: String, pending := "", errors := 0) -> Dictionary:
 				seen = true
 			if not bad:
 				clean += 1
-				if clean >= CLEAN_REQUIRED:
+				if clean >= (MASTER_REQUIRED if GameState.turn >= 97 else CLEAN_REQUIRED):
 					return {"clean": clean, "recheck": last_bad}
-	return {"clean": clean, "recheck": false}
+	return {"clean": clean, "recheck": last_bad and clean >= CLEAN_REQUIRED}
 
 
 static func load_size(kind: String, passed: int, pending := "", errors := 0) -> int:
@@ -133,6 +135,8 @@ static func load_size(kind: String, passed: int, pending := "", errors := 0) -> 
 	if BATCH.has(kind):
 		var progress := practice(kind, pending, errors)
 		if progress.clean >= CLEAN_REQUIRED:
+			if progress.clean >= MASTER_REQUIRED:
+				return 2 + int(progress.recheck)
 			var receipts: Dictionary = GameState.flags.get("career_decisions", {})
 			var trained: bool = receipts.get("scan", {}).get("pick", -1) == 0 or receipts.get("dock_help", {}).get("pick", -1) == 0
 			var batch := int(BATCH[kind])
@@ -328,6 +332,7 @@ static func workload(week: int, worked: int, short: bool, pending: Array = []) -
 	hp -= int(load.x >= 9) + int(load.x >= 12)
 	stress += int(load.y >= 4) + int(load.y >= 6) + int(load.y >= 8) + int(load.y >= 11)
 	var duty := preload("res://systems/CareerYears.gd").pressure(week)
+	duty += EVENINGS.burden(week)
 	hp -= duty.x
 	stress += duty.y
 	var streak := 0
