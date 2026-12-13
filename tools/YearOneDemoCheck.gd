@@ -444,13 +444,13 @@ func _drive_main(main: Node) -> bool:
 				KEY_UP: JOY_BUTTON_DPAD_UP, KEY_DOWN: JOY_BUTTON_DPAD_DOWN}
 			await _press_pad(keys[_work_key(shift)])
 		return false
+	if SceneTransition.card_blocks_input():
+		return false
 	var desk = main.modal_layer.get_node_or_null("JanuaryReceipt")
 	if OS.get_environment("FREE_ACTIVITY_CHECK") == "1" and not free_visits_checked and is_instance_valid(desk) and desk.is_visible_in_tree() and desk.offer_broker and not desk.continue_button.disabled:
 		free_visits_checked = true
 		if not await _check_free_visits(main, desk):
 			_fail("month-end visit, settlement, save or return differs")
-		return false
-	if SceneTransition.card_blocks_input():
 		return false
 	if GameState.turn == 45 and not checked_calendar_dismiss:
 		var calendar := main.get_node_or_null("YearOneInvitation")
@@ -687,9 +687,9 @@ func _check_shift_receipt(receipt: Node) -> bool:
 	var snap: Dictionary = GameState.flags["full_story_month_cash_view"]["pending"]
 	var cash := receipt.find_child("ReceiptCashChange", true, false) as Label
 	var causes := receipt.find_child("ReceiptCashSources", true, false) as GridContainer
-	var balance := receipt.find_child("ReceiptClosingCash", true, false) as Label
+	var closing_label := receipt.find_child("ReceiptClosingCash", true, false) as Label
 	var arrears := receipt.find_child("ReceiptArrears", true, false) as Label
-	if not cash or not causes or not balance or not balance.is_visible_in_tree() or balance.text != LocaleManager.format_whole_won(maxi(0, roundi(snap.closing_money))):
+	if not cash or not causes or not closing_label or not closing_label.is_visible_in_tree() or closing_label.text != LocaleManager.format_whole_won(maxi(0, roundi(snap.closing_money))):
 		return false
 	if (arrears != null) != (snap.closing_money < 0) or (arrears and (not arrears.is_visible_in_tree() or arrears.text != LocaleManager.format_whole_won(-roundi(snap.closing_money)))):
 		return false
