@@ -153,3 +153,5 @@
 [x] W240 마지막 연락. 5언어 소등·충전등, 옛 문단 저장 복원.
 
 [x] [직업 15종과 후반 압박](../queue_archive/ORDER-844-CAREER-YEARS.md). 다음은 4년 차 연속 수당 수령과 대체 휴무의 수동 체감 확인.
+
+[~] 착수 — 만지는 파일: [직업별 결말](../queue_archive/ORDER-844-WORK-ENDING.md)
