@@ -4125,7 +4125,7 @@ const YEAR_ONE_CONTINUITY := preload("res://systems/YearOneFilm.gd")
 
 func _decision_result(id: String, idx: int, source: String) -> String:
 	if not _read_only_replay:
-		if id == "arc_temptation_clean" and idx == 0 and GameState.turn == 8:
+		if id == YEAR_ONE_CONTINUITY.TEMPTATION_CLEAN and idx == 0 and GameState.turn == 8:
 			return source.get_slice("\n\n", 0)
 		if id == RECRUIT.OFFER and idx == 0 and GameState.flags.has(RECRUIT.PREP):
 			return source.get_slice("\n\n", 0) + "\n\n" + LIVING.line("hired")
@@ -4146,7 +4146,7 @@ func _decision_result(id: String, idx: int, source: String) -> String:
 			source += "\n\n" + YEAR_FIVE.line("filing_exit")
 		source = YEAR_FOUR.result(id, idx, YEAR_TWO.result(id, idx, source))
 		source = LATER_OUTINGS.result(id, idx, source)
-		if id == "race_addiction_warning" and idx == 1:
+		if id == YEAR_ONE_CONTINUITY.RACE_WARNING and idx == 1:
 			source = YEAR_ONE_CONTINUITY.line("race_slip_loss")
 		source = YEAR_ONE_CONTINUITY.with_investment_advice(id, idx, source)
 		if id == YEAR_ONE_CONTINUITY.DAEUN_FIRST:
@@ -10845,9 +10845,7 @@ func _suppress_choice_sound() -> bool:
 func _choice_backing_alpha() -> float:
 	if is_instance_valid(_bg_img) and _bg_img.texture != null:
 		var plate := _bg_img.texture.resource_path.get_file().get_basename()
-		if plate in ["goshiwon_room", "late_night_room", "rooftop_night",
-				"gangnam_night_street", "hotel_lounge_night", "jiyeon_sedan_night_interior",
-				"sinchon_bus_stop_sedan_night", "year2_winter_last_night", "year3_hangang_winter_night"]:
+		if plate in ImageRegistry.DARK_CHOICE_PLATES:
 			return 0.52
 	return 0.78
 

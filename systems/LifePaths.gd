@@ -297,8 +297,9 @@ static func title(road: String) -> String:
 
 
 static func _promised() -> String:
-	for key in ["family","proof","survival"]:
-		if GameState.flags.get("notebook_motive_"+key,false): return line(key+"Note")
+	if GameState.flags.get("notebook_motive_family", false): return line("familyNote")
+	if GameState.flags.get("notebook_motive_proof", false): return line("proofNote")
+	if GameState.flags.get("notebook_motive_survival", false): return line("survivalNote")
 	return ""
 
 

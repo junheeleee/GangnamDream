@@ -1,6 +1,8 @@
 extends RefCounted
 
 const CASH_CHECK_LOW := "arc_money_check_low"
+const TEMPTATION_CLEAN := "arc_temptation_clean"
+const RACE_WARNING := "race_addiction_warning"
 const SHIFT_OFFER := "arc_rescue_job"
 const BROKER_CONVERSATION := "arc_invest_guidance"
 const FLOW := preload("res://systems/FullStoryFlow.gd")
@@ -104,7 +106,7 @@ static func race_story_matches_history(id: String) -> bool:
 	match id:
 		"callback_racetrack_bet_first_reflection":
 			return _has_race_bet()
-		"race_addiction_warning", "race_last_bettor":
+		RACE_WARNING, "race_last_bettor":
 			for week in GameState.flags.get("free_gamble_visits", {}).get("weeks", {}).values():
 				if int(week.get("racetrack", {}).get("net", 0)) < 0:
 					return true

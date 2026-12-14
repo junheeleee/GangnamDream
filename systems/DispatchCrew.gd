@@ -68,7 +68,7 @@ static func offer(week: int, kind: String) -> Dictionary:
 		var second := 2 if due in [0, 1] else 1
 		if need[second] > 3 + int(year >= 3):
 			need[second] = 3 + int(year >= 3)
-	var stock := 2 if old.get("stock", false) else 0
+	var stock: int = 2 if old.get("stock", false) else 0
 	return {"year": year, "week": week, "kind": kind, "need": need, "price": price,
 		"cap": 5 + int(year >= 3) + cart + stock, "stock": stock, "cart": cart,
 		"signboard": signboard, "fund": int(old.get("fund", 0)), "due": due,

@@ -216,6 +216,12 @@ const PERSON_NAMES_EN = {
 }
 
 # ── 배경 이미지 ────────────────────────────────────────────────
+# Keys are texture basenames, including inserts that replace the event background.
+const DARK_CHOICE_PLATES := [
+	"goshiwon_room", "late_night_room", "rooftop_night",
+	"gangnam_night_street", "hotel_lounge_night", "jiyeon_sedan_night_interior",
+	"sinchon_bus_stop_sedan_night", "year2_winter_last_night", "year3_hangang_winter_night",
+]
 const BACKGROUNDS = {
 	# 고시원/생활권
 	# Runtime sentinels. get_background() resolves these from the live run state.

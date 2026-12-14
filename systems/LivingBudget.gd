@@ -333,7 +333,7 @@ static func add_cover(week: int, booked: int, count: int, returns: int, kind := 
 # finish never discounts its own effort retroactively. A spot check still
 # has fewer items than the original load. Office checks use the earned rank.
 static func effort(kind: String, quantity: int) -> Vector2i:
-	var skilled := (quantity > 0 and quantity < int(PIECES.get(kind, 0))) or (kind == "delivery" and grade(kind) > 0)
+	var skilled: bool = (quantity > 0 and quantity < int(PIECES.get(kind, 0))) or (kind == "delivery" and grade(kind) > 0)
 	match kind:
 		"early": return Vector2i(1, 0)
 		"night", "extra": return Vector2i(3 if skilled else 4, 2)
