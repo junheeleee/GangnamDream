@@ -263,6 +263,12 @@ func _check_paths() -> void:
 		_expect(PATHS._chosen()==PATHS.book().pin.road, "ignored pinned memory")
 		GameState.turn = 240
 		var work := GameState.CAREER_AFTERWORD.read()
+		var dated_work := GameState.CAREER_AFTERWORD.read()
+		GameState.flags.startup_launched=true
+		GameState.flags[PATHS.BOOK]={"found2":{"week":221,"pick":1}}
+		REVIEW.edition({"id":"ordinary_life","title":"base","description":"base"},dated_work)
+		_expect(dated_work.get("summary","")==PATHS.line("datedEntry") % [221,PATHS.line("foundEnd1")], "founded business described as abandoned")
+		GameState.flags[PATHS.BOOK]=archived
 		var paired := REVIEW.edition({"id":"jiyeon_man","title":"relationship","description":"original"},work)
 		_expect(work.get("keepsake","")==PATHS._page(PATHS._chosen()),"lost photo")
 		_expect(paired.title == PATHS.title(PATHS._chosen()) and paired.description=="original" and paired.id=="jiyeon_man","relationship masked chosen page")

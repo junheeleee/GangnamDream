@@ -310,6 +310,11 @@ static func present(ending: Dictionary, work: Dictionary) -> void:
 			if not neutral and ending.get("title","") != "" and ending.title != title(chosen):
 				work.aftermath.append(line("otherTitle") % ending.title)
 			ending.title = title(chosen)
+		# Keep a recorded meal shortfall or shift count. Otherwise recall
+		# the actual reply from the page the player chose, not a guessed fate.
+		if chosen in RETURN and ending.get("title","") == title(chosen) and str(work.get("summary","")).is_empty():
+			var when := int(book()[chosen+"2"].week)
+			work["summary"] = line("datedEntry") % [when,line(_page(chosen))]
 		for road in _achievements():
 			if road != chosen: work.aftermath.append(line(_page(road)+"After"))
 		for key in ["apartment","villa","oneroom"]:
