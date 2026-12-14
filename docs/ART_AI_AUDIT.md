@@ -699,3 +699,5 @@ Inventory: 157 CG / 106 portraits / 174 backgrounds / 437 total.
 [~] 추가 범위 — 만지는 파일: assets/mod_asset_manifest.json, docs/MODDING.md (동석 원화 4개 교체 경로)
 
 [~] 추가 범위 — 만지는 파일: tools/StoryNameplateCheck.gd, tools/StoryTutorialPlacementCheck.gd (다은 출근복 및 도입부 연출 회귀 검사)
+
+[~] 추가 범위 — 만지는 파일: tools/full_game_volume_baseline.json,tools/speech_register_audit.py,tools/audit.py,content/events/life_events.json,scenes/JeongseonCasino.gd,systems/EveningKeepsakes.gd,systems/SeoulRecords.gd,systems/SeoulPrizes.gd (대화 원문·주차 관측 갱신, 정선 귀가 차창 연속성 및 정적 검사상 타입 명시만)
