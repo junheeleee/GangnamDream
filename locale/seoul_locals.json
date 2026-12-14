@@ -1,0 +1,807 @@
+{
+  "photos": {
+    "ko": "사진 %d장",
+    "en": "%d photos",
+    "ja": "写真 %d枚",
+    "zh-CN": "%d 张照片",
+    "zh-TW": "%d 張照片"
+  },
+  "people": {
+    "ko": "%d명",
+    "en": "%d contacts",
+    "ja": "%d人",
+    "zh-CN": "%d 人",
+    "zh-TW": "%d 人"
+  },
+  "stats": {
+    "ko": "서울 · 일 · 투자",
+    "en": "Seoul, work, markets",
+    "ja": "仕事・投資・ソウル",
+    "zh-CN": "工作 · 投资 · 首尔",
+    "zh-TW": "工作 · 投資 · 首爾"
+  },
+  "fresh": {
+    "ko": "새 보상 %d개",
+    "en": "%d new",
+    "ja": "新着 %d件",
+    "zh-CN": "新奖励 %d 个",
+    "zh-TW": "新獎勵 %d 個"
+  },
+  "free": {
+    "ko": "서울을 둘러봐도 날짜는 그대로예요.",
+    "en": "Exploring won’t advance the date.",
+    "ja": "ここでは時間が進みません。",
+    "zh-CN": "在这里时间不会流逝。",
+    "zh-TW": "在這裡時間不會流逝。"
+  },
+  "one": {
+    "ko": "사진 1장",
+    "en": "1 photo",
+    "ja": "写真 1枚",
+    "zh-CN": "1 张照片",
+    "zh-TW": "1 張照片"
+  },
+  "person": {
+    "ko": "1명",
+    "en": "1 contact",
+    "ja": "1人",
+    "zh-CN": "1 人",
+    "zh-TW": "1 人"
+  },
+  "locals": {
+    "ko": "동네 사람들",
+    "en": "People of Seoul",
+    "ja": "街の人たち",
+    "zh-CN": "街坊邻里",
+    "zh-TW": "街坊鄰里"
+  },
+  "visitor": {
+    "ko": "처음 본 사이",
+    "en": "First meeting",
+    "ja": "初対面",
+    "zh-CN": "初次见面",
+    "zh-TW": "初次見面"
+  },
+  "familiar": {
+    "ko": "아는 얼굴",
+    "en": "Familiar faces",
+    "ja": "顔なじみ",
+    "zh-CN": "熟面孔",
+    "zh-TW": "熟面孔"
+  },
+  "regular": {
+    "ko": "단골",
+    "en": "Regular",
+    "ja": "常連",
+    "zh-CN": "常客",
+    "zh-TW": "常客"
+  },
+  "return": {
+    "ko": "다른 달에 한 번 더 풀면 이 동네의 숨은 장소를 알려 줘요.",
+    "en": "Solve another puzzle here in a different month to discover a local hideaway.",
+    "ja": "別の月にもう一度解くと、とっておきの場所を教えてもらえます。",
+    "zh-CN": "换个月再来解一次谜，就能发现街坊的秘密去处。",
+    "zh-TW": "換個月再來解一次謎，就能發現街坊的祕密去處。"
+  },
+  "play": {
+    "ko": "수첩 펼치기",
+    "en": "Open the notebook",
+    "ja": "手帳を開く",
+    "zh-CN": "翻开笔记本",
+    "zh-TW": "翻開筆記本"
+  },
+  "retry": {
+    "ko": "다시 풀기",
+    "en": "Try again",
+    "ja": "もう一度",
+    "zh-CN": "再试一次",
+    "zh-TW": "再試一次"
+  },
+  "light": {
+    "ko": "불빛 맞추기",
+    "en": "Light up the grid",
+    "ja": "明かりを灯す",
+    "zh-CN": "点亮方格",
+    "zh-TW": "點亮方格"
+  },
+  "thread": {
+    "ko": "한붓그리기",
+    "en": "One continuous line",
+    "ja": "一筆書き",
+    "zh-CN": "一笔画",
+    "zh-TW": "一筆畫"
+  },
+  "wire": {
+    "ko": "선 잇기",
+    "en": "Join the lines",
+    "ja": "線をつなぐ",
+    "zh-CN": "接通线路",
+    "zh-TW": "接通線路"
+  },
+  "lightHow": {
+    "ko": "한 칸을 누르면 상하좌우의 불도 바뀌어요.\n아홉 칸을 모두 켜세요.",
+    "en": "Press a square to switch it and its four neighbors. Light all nine squares.",
+    "ja": "押したマスと上下左右の明かりが切り替わります。9マスすべてを点けましょう。",
+    "zh-CN": "点一下，所在格和上下左右的灯会一起切换。点亮全部九格。",
+    "zh-TW": "按一下，這一格和上下左右的燈會一起切換。點亮全部九格。"
+  },
+  "threadHow": {
+    "ko": "금색 점에서 출발해 빈 점을 한 번씩만 지나세요.\n상하좌우로 이어요. 직전 점을 누르면 되돌아가요.",
+    "en": "Start at the gold dot. Visit every open dot once, moving horizontally or vertically. Select the previous dot to backtrack.",
+    "ja": "金の点から上下左右に進み、すべての白い点を一度ずつ通ります。直前の点を押すと一歩戻れます。",
+    "zh-CN": "从金色点出发，上下左右每次走一格。每个空心点只走一次。点上一个点可退一步。",
+    "zh-TW": "從金色點出發，上下左右每次走一格。每個空心點只走一次。按上一個點可退一步。"
+  },
+  "wireHow": {
+    "ko": "칸을 누르면 선이 시계 방향으로 돌아요.\n모든 선을 써서 양 끝의 둥근 점을 이으세요.",
+    "en": "Press a tile to rotate it clockwise. Use every line to connect the two round ends.",
+    "ja": "マスを押すと時計回りに回ります。線を全部使って両端の丸をつないでください。",
+    "zh-CN": "点一下让方格顺时针旋转。用上所有线段，连通两端的圆点。",
+    "zh-TW": "按一下讓方格順時針旋轉。用上所有線段，連通兩端的圓點。"
+  },
+  "moves": {
+    "ko": "조작 %d회",
+    "en": "Moves  %d",
+    "ja": "手数  %d",
+    "zh-CN": "步数  %d",
+    "zh-TW": "步數  %d"
+  },
+  "best": {
+    "ko": "최소 %d회",
+    "en": "Best  %d",
+    "ja": "最少 %d手",
+    "zh-CN": "最少 %d 步",
+    "zh-TW": "最少 %d 步"
+  },
+  "clean": {
+    "ko": "힌트 없이 풀면 최소 횟수가 기록돼요.",
+    "en": "Finish without a hint to set a move record.",
+    "ja": "ヒントなしで解くと最少手数が記録されます。",
+    "zh-CN": "不用提示完成，才能记录最少步数。",
+    "zh-TW": "不用提示完成，才能記錄最少步數。"
+  },
+  "assisted": {
+    "ko": "연습 중 · 이번엔 기록을 남기지 않아요.",
+    "en": "Practice · No record this time",
+    "ja": "練習中・今回は記録が残りません",
+    "zh-CN": "练习中 · 本次不计纪录",
+    "zh-TW": "練習中 · 本次不計紀錄"
+  },
+  "reset": {
+    "ko": "처음부터",
+    "en": "Reset",
+    "ja": "やり直す",
+    "zh-CN": "重置",
+    "zh-TW": "重設"
+  },
+  "hint": {
+    "ko": "한 수 보기",
+    "en": "Hint",
+    "ja": "ヒント",
+    "zh-CN": "提示",
+    "zh-TW": "提示"
+  },
+  "stepback": {
+    "ko": "길이 막혔어요. 한 칸 물러나 보세요.",
+    "en": "Dead end. Go back one dot.",
+    "ja": "行き止まりです。一つ戻りましょう。",
+    "zh-CN": "走不通了，退一步吧。",
+    "zh-TW": "走不通了，退一步吧。"
+  },
+  "solved": {
+    "ko": "다 풀었어요",
+    "en": "Solved",
+    "ja": "完成",
+    "zh-CN": "解开了",
+    "zh-TW": "解開了"
+  },
+  "secret": {
+    "ko": "숨은 장소",
+    "en": "Hideaways",
+    "ja": "秘密の場所",
+    "zh-CN": "秘密去处",
+    "zh-TW": "祕密去處"
+  },
+  "use": {
+    "ko": "내 방의 지도 표지로 쓰기",
+    "en": "Use as the map cover",
+    "ja": "部屋の地図の表紙にする",
+    "zh-CN": "用作房间里的地图封面",
+    "zh-TW": "用作房間裡的地圖封面"
+  },
+  "unset": {
+    "ko": "원래 지도 그림으로 바꾸기",
+    "en": "Restore the map cover",
+    "ja": "元の地図に戻す",
+    "zh-CN": "恢复地图原封面",
+    "zh-TW": "恢復地圖原封面"
+  },
+  "saved": {
+    "ko": "내 방에서 서울 지도를 열기 전에 이 풍경이 보여요.",
+    "en": "You'll see this view on the map in your room.",
+    "ja": "部屋の地図にこの景色が映ります。",
+    "zh-CN": "房间里的地图封面已换成这片风景。",
+    "zh-TW": "房間裡的地圖封面已換成這片風景。"
+  },
+  "meet": {
+    "ko": "첫 만남",
+    "en": "First met",
+    "ja": "初めて会った日",
+    "zh-CN": "初次相遇",
+    "zh-TW": "初次相遇"
+  },
+  "actlight": {
+    "ko": "불 켜고 끄기",
+    "en": "Switch lights",
+    "ja": "点灯・消灯",
+    "zh-CN": "切换灯光",
+    "zh-TW": "切換燈光"
+  },
+  "actthread": {
+    "ko": "점 잇기",
+    "en": "Join dots",
+    "ja": "点を結ぶ",
+    "zh-CN": "连点",
+    "zh-TW": "連點"
+  },
+  "actwire": {
+    "ko": "선 돌리기",
+    "en": "Rotate tile",
+    "ja": "線を回す",
+    "zh-CN": "旋转",
+    "zh-TW": "旋轉"
+  },
+  "surprise": {
+    "ko": "뜻밖의 만남",
+    "en": "A chance meeting",
+    "ja": "思いがけない出会い",
+    "zh-CN": "偶遇",
+    "zh-TW": "偶遇"
+  },
+  "riverWho": {
+    "ko": "야간 자전거 모임",
+    "en": "Night riders",
+    "ja": "夜の自転車仲間",
+    "zh-CN": "夜骑队",
+    "zh-TW": "夜騎隊"
+  },
+  "riverPlace": {
+    "ko": "다리가 보이는 벤치",
+    "en": "Bridge lookout",
+    "ja": "橋の見えるベンチ",
+    "zh-CN": "望桥长椅",
+    "zh-TW": "看橋的長椅"
+  },
+  "riverintro": {
+    "ko": "“다리 불빛 보이죠? 저희는 쉬는 동안 이거 풀어요. 꼴찌가 바람 넣기.”",
+    "en": "“See the bridge lights? We play this on breaks. Last one pumps the tires.”",
+    "ja": "「橋の明かり、見えます？ 休憩中はこれ。ビリが空気入れです」",
+    "zh-CN": "“看见桥上的灯了吗？我们歇脚就玩这个，最后一名打气。”",
+    "zh-TW": "「看到橋上的燈了嗎？我們休息就玩這個，最後一名打氣。」"
+  },
+  "riveragain": {
+    "ko": "“오늘은 펌프 안 가져왔어요. 마음 놓고 해요.”",
+    "en": "“Left the pump at home today. No pressure.”",
+    "ja": "「今日はポンプ忘れたから、気楽にどうぞ」",
+    "zh-CN": "“今天没带打气筒，放心玩吧。”",
+    "zh-TW": "「今天沒帶打氣筒，放心玩吧。」"
+  },
+  "riverguest": {
+    "ko": "처음 보는 사람이 펌프를 건넸다. “이번엔 제가 꼴찌 좀 면해 볼게요.”",
+    "en": "A new rider hands me the pump. “My turn to stay out of last place.”",
+    "ja": "初対面の人がポンプを渡してきた。「今度こそビリは勘弁です」",
+    "zh-CN": "一个生面孔递来气筒。“这回我可不想垫底了。”",
+    "zh-TW": "一個生面孔遞來打氣筒。「這回我可不想墊底了。」"
+  },
+  "riverEnd": {
+    "ko": "“여기 앉으면 물소리가 더 잘 들려요.”",
+    "en": "“Sit here. Hear the river over the bicycle bells?”",
+    "ja": "「ここに座ると、ベルより波の音のほうがよく聞こえるでしょう？」",
+    "zh-CN": "“坐这儿试试，水声比车铃还清楚吧？”",
+    "zh-TW": "「坐這裡試試，水聲比車鈴還清楚吧？」"
+  },
+  "atelierWho": {
+    "ko": "가죽 공방 사장님",
+    "en": "Leatherworker",
+    "ja": "革工房の店主",
+    "zh-CN": "皮具师傅",
+    "zh-TW": "皮件師傅"
+  },
+  "atelierPlace": {
+    "ko": "안쪽 작업대",
+    "en": "The back bench",
+    "ja": "奥の作業台",
+    "zh-CN": "里间工作台",
+    "zh-TW": "裡間工作檯"
+  },
+  "atelierintro": {
+    "ko": "“한 구멍에 바늘 두 번 넣으면 가죽이 울어요. 종이에 먼저 해 볼래요?”",
+    "en": "“Stitch the same hole twice and the leather puckers. Try on paper first?”",
+    "ja": "「同じ穴に二度通すと革がよれるんです。まず紙でどうです？」",
+    "zh-CN": "“同一个孔穿两次，皮子就皱了。先在纸上试试？”",
+    "zh-TW": "「同一個孔穿兩次，皮子就皺了。先在紙上試試？」"
+  },
+  "atelieragain": {
+    "ko": "“왼손으로 종이 누르던 거 기억나죠? 이번엔 제가 잡아 줄게요.”",
+    "en": "“Remember holding the paper down? I'll hold it for you this time.”",
+    "ja": "「前は左手で紙を押さえたでしょう。今日は私が持ちますよ」",
+    "zh-CN": "“上次你左手按着纸，还记得吧？今天我来按。”",
+    "zh-TW": "「上次你左手按著紙，還記得吧？今天我來按。」"
+  },
+  "atelierguest": {
+    "ko": "앞치마를 두른 사람이 내 옆에 앉았다. “저도 첫날엔 종이만 한 다발 썼어요.”",
+    "en": "Someone in an apron sits beside me. “I went through a whole stack my first day.”",
+    "ja": "エプロン姿の人が隣に座った。「私も初日は紙一束使いましたよ」",
+    "zh-CN": "穿围裙的人坐到我旁边。“我头一天也用光了一沓纸。”",
+    "zh-TW": "穿圍裙的人坐到我旁邊。「我第一天也用光了一疊紙。」"
+  },
+  "atelierEnd": {
+    "ko": "“안쪽에 앉아요. 여기선 잘린 가죽 마음대로 써도 돼요.” 맨 위에 내 손바닥만 한 조각이 있었다.",
+    "en": "“Come around back. Help yourself to the scraps.” The top one fits my palm.",
+    "ja": "「奥へどうぞ。端切れはご自由に」一番上の革が手のひらに収まった。",
+    "zh-CN": "“坐里边吧，边角料随你用。”最上面那块刚好有我手掌大。",
+    "zh-TW": "「坐裡面吧，邊角料隨你用。」最上面那塊剛好有我手掌大。"
+  },
+  "marketWho": {
+    "ko": "엽서 가게 주인",
+    "en": "Postcard seller",
+    "ja": "絵はがき屋",
+    "zh-CN": "明信片店主",
+    "zh-TW": "明信片店主"
+  },
+  "marketPlace": {
+    "ko": "엽서 진열대 뒤",
+    "en": "Behind the rack",
+    "ja": "絵はがき棚の裏",
+    "zh-CN": "明信片架背后",
+    "zh-TW": "明信片架背後"
+  },
+  "marketintro": {
+    "ko": "“골목 지도를 잘라 놨어요. 가게에서 타워까지 길 좀 이어 봐요.”",
+    "en": "“I cut up a street map. Can you put the route to the tower back together?”",
+    "ja": "「路地の地図を切ってみたんです。店からタワーまでつなげます？」",
+    "zh-CN": "“我把巷子地图剪开了。能拼出从店里到塔的路吗？”",
+    "zh-TW": "「我把巷子地圖剪開了。能拼出從店裡到塔的路嗎？」"
+  },
+  "marketagain": {
+    "ko": "“지난번 길은 외웠죠? 이번엔 골목을 좀 바꿔 놨어요.”",
+    "en": "“Learned the last route by heart? I've mixed up the alleys.”",
+    "ja": "「前の道は覚えたでしょう。今回は路地を入れ替えましたよ」",
+    "zh-CN": "“上次的路背下来了吧？这回我把小巷挪了挪。”",
+    "zh-TW": "「上次的路背下來了吧？這回我把小巷挪了挪。」"
+  },
+  "marketguest": {
+    "ko": "옆에서 지도를 들여다보던 여행객이 내게 길을 물었다. 하필 방금 맞춘 그 길이었다.",
+    "en": "A tourist leans over to ask for directions. Of all places, it's the route I know.",
+    "ja": "のぞき込んできた旅行客に道を聞かれた。よりによって、僕の知っているあの道だ。",
+    "zh-CN": "旁边的游客探过头来问路。还真巧，问的就是我认识的那条。",
+    "zh-TW": "旁邊的遊客探過頭來問路。還真巧，問的就是我認識的那條。"
+  },
+  "marketEnd": {
+    "ko": "“진열대 뒤에서 봐요. 타워가 꼭 엽서에 꽂힌 것 같죠?”",
+    "en": "“Look from behind the rack. See how the tower sticks out of the postcard?”",
+    "ja": "「棚の裏から見て。タワーが絵はがきに刺さったみたいでしょう？」",
+    "zh-CN": "“从架子后头看。塔像不像插在明信片上？”",
+    "zh-TW": "「從架子後頭看。塔像不像插在明信片上？」"
+  },
+  "towerWho": {
+    "ko": "야경 사진가",
+    "en": "Night photographer",
+    "ja": "夜景写真家",
+    "zh-CN": "夜景摄影师",
+    "zh-TW": "夜景攝影師"
+  },
+  "towerPlace": {
+    "ko": "옥상 구석자리",
+    "en": "Rooftop corner",
+    "ja": "屋上の隅",
+    "zh-CN": "天台角落",
+    "zh-TW": "頂樓角落"
+  },
+  "towerintro": {
+    "ko": "“저 빌딩에 불이 다 켜질 때까지 한 판 하실래요?”",
+    "en": "“A quick game while we wait for all those windows to light up?”",
+    "ja": "「あのビルの明かりが全部つくまで、一勝負どうです？」",
+    "zh-CN": "“等那栋楼的灯亮齐了再拍，先来一局？”",
+    "zh-TW": "「等那棟樓的燈亮齊了再拍，先來一局？」"
+  },
+  "toweragain": {
+    "ko": "“저번에 안 켜지던 창 있죠? 거기 계단이래요.”",
+    "en": "“That dark window last time? Turns out it's the stairwell.”",
+    "ja": "「前に明かりがつかなかった窓、あれ階段ですって」",
+    "zh-CN": "“上次没亮的那扇窗，原来是楼梯间。”",
+    "zh-TW": "「上次沒亮的那扇窗，原來是樓梯間。」"
+  },
+  "towerguest": {
+    "ko": "삼각대를 접던 사람이 끼어들었다. “저 건물에서 일해요. 전 오늘 불 끄고 나왔는데.”",
+    "en": "A stranger folds up a tripod. “I work over there. Pretty sure I turned the lights off.”",
+    "ja": "三脚を畳んでいた人が口を挟んだ。「あそこ、僕の職場です。電気消してきたのにな」",
+    "zh-CN": "旁边收三脚架的人插了句话。“我就在那儿上班，走时明明关灯了。”",
+    "zh-TW": "旁邊收腳架的人插了句話。「我就在那兒上班，走時明明關燈了。」"
+  },
+  "towerEnd": {
+    "ko": "삼각대 하나 놓을 자리를 내줬다. 저 멀리 강까지 건물이 한 채도 안 걸렸다.",
+    "en": "The photographer makes room for one more tripod. There's a clear view all the way to the river.",
+    "ja": "三脚一台分の場所を空けてくれた。川まで視界を遮るものがない。",
+    "zh-CN": "摄影师腾出一个三脚架的位置。一直到江边，视线都没被挡住。",
+    "zh-TW": "攝影師騰出一個腳架的位置。一直到江邊，視線都沒被擋住。"
+  },
+  "ikseonWho": {
+    "ko": "찻집 주인",
+    "en": "Teahouse owner",
+    "ja": "茶店の店主",
+    "zh-CN": "茶馆老板",
+    "zh-TW": "茶館老闆"
+  },
+  "ikseonPlace": {
+    "ko": "찻집 뒷문",
+    "en": "The back door",
+    "ja": "茶店の裏口",
+    "zh-CN": "茶馆后门",
+    "zh-TW": "茶館後門"
+  },
+  "ikseonintro": {
+    "ko": "“이 골목, 같은 집 두 번 안 지나고 다 돌 수 있어요. 그려 볼래요?”",
+    "en": "“You can walk these lanes without passing a house twice. Want to trace it?”",
+    "ja": "「この路地、同じ家を二度通らずに一周できるんです。描いてみます？」",
+    "zh-CN": "“这片小巷能走个遍，还不经过同一家两次。画画看？”",
+    "zh-TW": "「這片小巷能走個遍，還不經過同一家兩次。畫畫看？」"
+  },
+  "ikseonagain": {
+    "ko": "“오늘도 지도 드릴까요? 찻주전자 그려 둔 데가 우리 집이에요.”",
+    "en": "“Another map? The little teapot is us.”",
+    "ja": "「今日も地図、いります？ 急須の絵がうちです」",
+    "zh-CN": "“今天也要地图吗？画着茶壶的就是我家。”",
+    "zh-TW": "「今天也要地圖嗎？畫著茶壺的就是我家。」"
+  },
+  "ikseonguest": {
+    "ko": "길을 잃은 두 사람이 서로 다른 골목에서 같은 찻집으로 돌아왔다. 셋이 웃었다.",
+    "en": "Two lost walkers return to the same teahouse from opposite directions. All three of us laugh.",
+    "ja": "迷子が二人、別々の路地から同じ茶店に戻ってきた。三人で笑った。",
+    "zh-CN": "两个迷路的人从不同的巷口回到了同一家茶馆。我们三个都笑了。",
+    "zh-TW": "兩個迷路的人從不同的巷口回到了同一家茶館。我們三個都笑了。"
+  },
+  "ikseonEnd": {
+    "ko": "“다음엔 이 문으로 와요. 찻물 올리는 소리가 들리면 문 연 거예요.”",
+    "en": "“Use this door next time. If you hear the kettle, we're open.”",
+    "ja": "「今度はこっちからどうぞ。お湯を沸かす音がしたら開いてます」",
+    "zh-CN": "“下回来走这道门。听见水壶响就是开了。”",
+    "zh-TW": "「下回來走這道門。聽見水壺響就是開了。」"
+  },
+  "palaceWho": {
+    "ko": "수채화 동호회",
+    "en": "Watercolor club",
+    "ja": "水彩画同好会",
+    "zh-CN": "水彩画社",
+    "zh-TW": "水彩畫社"
+  },
+  "palacePlace": {
+    "ko": "버드나무 아래",
+    "en": "Under the willow",
+    "ja": "柳の下",
+    "zh-CN": "柳树下",
+    "zh-TW": "柳樹下"
+  },
+  "palaceintro": {
+    "ko": "“물에 비친 불빛부터 그려요. 이 작은 칸들에 한번 켜 보실래요?”",
+    "en": "“We start with the reflections. Try lighting up the little squares.”",
+    "ja": "「水に映った光から描きます。このマスに明かりをつけてみます？」",
+    "zh-CN": "“先画倒影。试试把这些小格子点亮吧。”",
+    "zh-TW": "「先畫倒影。試試把這些小格子點亮吧。」"
+  },
+  "palaceagain": {
+    "ko": "“이번에도 물부터 보시네요. 저랑 똑같아요.”",
+    "en": "“Looking at the water first again. I do that too.”",
+    "ja": "「また水から見てますね。私と一緒だ」",
+    "zh-CN": "“又先看水了，跟我一样。”",
+    "zh-TW": "「又先看水了，跟我一樣。」"
+  },
+  "palaceguest": {
+    "ko": "꼬마 화가가 붓을 내밀었다. “여기 물고기 좀 그려 주세요.” 내 손이 먼저 굳었다.",
+    "en": "A little painter offers me a brush. “Could you draw a fish?” My hand freezes.",
+    "ja": "小さな画家が筆を差し出した。「お魚、描いて」手が止まった。",
+    "zh-CN": "小画家递来一支笔。“帮我画条鱼吧。”我的手僵住了。",
+    "zh-TW": "小畫家遞來一支筆。「幫我畫條魚吧。」我的手僵住了。"
+  },
+  "palaceEnd": {
+    "ko": "버드나무 가지가 액자처럼 경회루를 감쌌다. “여긴 종이만 대면 돼요.”",
+    "en": "Willow branches frame the pavilion. “All you need here is paper.”",
+    "ja": "柳の枝が額縁のように楼閣を囲んだ。「ここなら紙を当てるだけ」",
+    "zh-CN": "柳枝把庆会楼框成了一幅画。“在这儿，铺张纸就行。”",
+    "zh-TW": "柳枝把慶會樓框成了一幅畫。「在這裡，鋪張紙就行。」"
+  },
+  "hongdaeWho": {
+    "ko": "거리의 기타리스트",
+    "en": "Busker",
+    "ja": "路上ギタリスト",
+    "zh-CN": "街头吉他手",
+    "zh-TW": "街頭吉他手"
+  },
+  "hongdaePlace": {
+    "ko": "기타 케이스 옆",
+    "en": "By the guitar case",
+    "ja": "ギターケースの横",
+    "zh-CN": "琴盒旁",
+    "zh-TW": "琴盒旁"
+  },
+  "hongdaeintro": {
+    "ko": "“공연 전에 꼭 줄이 꼬여요. 이건 어제 그려 둔 건데 한번 풀어 볼래요?”",
+    "en": "“My cables always tangle before a set. Here's yesterday's mess. Have a go?”",
+    "ja": "「本番前は必ずコードが絡むんです。昨日の図、解いてみます？」",
+    "zh-CN": "“演出前线总缠在一起。这是昨天画的，试试解开？”",
+    "zh-TW": "「演出前線總纏在一起。這是昨天畫的，試試解開？」"
+  },
+  "hongdaeagain": {
+    "ko": "“오늘은 기타 두 대예요. 줄은… 보시면 알아요.”",
+    "en": "“Two guitars today. As for the cables… see for yourself.”",
+    "ja": "「今日はギターが二本。コードは……見ての通り」",
+    "zh-CN": "“今天两把吉他。线嘛……你自己看。”",
+    "zh-TW": "「今天兩把吉他。線嘛……你自己看。」"
+  },
+  "hongdaeguest": {
+    "ko": "기타 가방을 멘 사람이 달려왔다. “제가 늦었죠? 오늘 첫 곡은 저랑 같이 해요.”",
+    "en": "Another guitarist runs up. “Sorry I'm late. We're doing the opener together.”",
+    "ja": "ギターを背負った人が駆けてきた。「遅れた！ 一曲目は二人でやります」",
+    "zh-CN": "有人背着吉他跑来。“我迟到了吧？今天第一首我们合奏。”",
+    "zh-TW": "有人背著吉他跑來。「我遲到了吧？今天第一首我們合奏。」"
+  },
+  "hongdaeEnd": {
+    "ko": "“여기 앉으면 앰프 소리보다 생소리가 먼저 들려요.” 손톱이 줄을 긁는 소리까지 났다.",
+    "en": "“Sit here. You'll hear the guitar before the amp.” I can even hear a nail scrape a string.",
+    "ja": "「ここ、アンプより生音が先に届くんです」爪が弦をこする音までした。",
+    "zh-CN": "“坐这儿，比音箱先听见原声。”连指甲刮过琴弦的声音都听得见。",
+    "zh-TW": "「坐這裡，比音箱先聽見原聲。」連指甲刮過琴弦的聲音都聽得見。"
+  },
+  "namsanWho": {
+    "ko": "케이블카 안내원",
+    "en": "Cable car attendant",
+    "ja": "ロープウェイ係員",
+    "zh-CN": "缆车引导员",
+    "zh-TW": "纜車服務員"
+  },
+  "namsanPlace": {
+    "ko": "케이블카 뒷자리",
+    "en": "Rear window",
+    "ja": "最後尾の窓",
+    "zh-CN": "缆车后窗",
+    "zh-TW": "纜車後窗"
+  },
+  "namsanintro": {
+    "ko": "“기다리다 지루하시죠? 아이들이 그려 놓은 케이블 노선이에요.”",
+    "en": "“Long wait, isn't it? Some kids drew this cable route.”",
+    "ja": "「お待たせしてます。これ、子供たちが描いた路線図です」",
+    "zh-CN": "“等久了吧？这是孩子们画的缆车线路。”",
+    "zh-TW": "「等久了吧？這是孩子們畫的纜車路線。」"
+  },
+  "namsanagain": {
+    "ko": "“또 오셨네요. 새 노선이 어제 도착했어요. 색연필로요.”",
+    "en": "“Welcome back. A new route came in yesterday. In crayon.”",
+    "ja": "「またどうも。昨日、新路線が届きました。色鉛筆でね」",
+    "zh-CN": "“又来啦。昨天收到一条新线，彩笔画的。”",
+    "zh-TW": "「又來啦。昨天收到一條新線，彩筆畫的。」"
+  },
+  "namsanguest": {
+    "ko": "빨간 색연필을 든 아이가 내 손을 지켜본다. 오늘 노선을 그린 사람이란다.",
+    "en": "A child with a red pencil watches my hand. Apparently I'm playing in front of the designer.",
+    "ja": "赤鉛筆を握った子が手元を見ている。今日の路線の作者だそうだ。",
+    "zh-CN": "拿红铅笔的小孩盯着我的手。原来今天的线路就是他画的。",
+    "zh-TW": "拿紅鉛筆的小孩盯著我的手。原來今天的路線就是他畫的。"
+  },
+  "namsanEnd": {
+    "ko": "“올라갈 땐 뒤를 보세요. 서울이 발밑에서 한꺼번에 열려요.”",
+    "en": "“Face backwards on the way up. The whole city opens up under your feet.”",
+    "ja": "「上る時は後ろを。足元に一気にソウルが広がりますよ」",
+    "zh-CN": "“上去时往后看，首尔一下就在脚下展开了。”",
+    "zh-TW": "「上去時往後看，首爾一下就在腳下展開了。」"
+  },
+  "yeouidoWho": {
+    "ko": "종이비행기 동호회",
+    "en": "Paper plane club",
+    "ja": "紙飛行機の会",
+    "zh-CN": "纸飞机社",
+    "zh-TW": "紙飛機社"
+  },
+  "yeouidoPlace": {
+    "ko": "강변 잔디밭 끝",
+    "en": "The far lawn",
+    "ja": "芝生の端",
+    "zh-CN": "江边草地尽头",
+    "zh-TW": "河邊草地盡頭"
+  },
+  "yeouidointro": {
+    "ko": "“바람 부는 대로 날린 자리마다 점을 찍었어요. 한 줄로 이어 볼래요?”",
+    "en": "“We marked every landing. Can you join them in one flight?”",
+    "ja": "「着地した場所に点を打ちました。一筆でつなげます？」",
+    "zh-CN": "“每次落地都标了个点。能一笔连起来吗？”",
+    "zh-TW": "「每次落地都標了個點。能一筆連起來嗎？」"
+  },
+  "yeouidoagain": {
+    "ko": "“지난번보다 멀리 갔어요. 주우러 가는 데만 한참 걸렸다니까요.”",
+    "en": "“It went farther this time. Took ages to fetch it.”",
+    "ja": "「前より飛びましたよ。拾いに行くだけで一苦労」",
+    "zh-CN": "“比上次飞得远，光捡就跑了半天。”",
+    "zh-TW": "「比上次飛得遠，光撿就跑了半天。」"
+  },
+  "yeouidoguest": {
+    "ko": "조깅하던 사람이 비행기를 돌려줬다. “얘가 저보다 먼저 왔어요.”",
+    "en": "A runner brings a plane back. “This one beat me.”",
+    "ja": "走っていた人が飛行機を返してくれた。「こいつに負けました」",
+    "zh-CN": "慢跑的人把飞机送了回来。“它比我先到。”",
+    "zh-TW": "慢跑的人把飛機送了回來。「它比我先到。」"
+  },
+  "yeouidoEnd": {
+    "ko": "“저 끝에서 날려 봐요. 바람이 한 번 더 받아 줘요.” 접은 종이가 잔디를 스치다 다시 떴다.",
+    "en": "“Try the far end. There's a second breeze.” The paper skims the grass and lifts again.",
+    "ja": "「端から飛ばすと、もう一度風に乗るんです」紙が芝をかすめてまた浮いた。",
+    "zh-CN": "“去那头放，风会再托一下。”纸飞机擦过草尖，又飞了起来。",
+    "zh-TW": "「去那頭放，風會再托一下。」紙飛機擦過草尖，又飛了起來。"
+  },
+  "jamsilWho": {
+    "ko": "호숫가 러닝 모임",
+    "en": "Lakeside runners",
+    "ja": "湖畔の走友会",
+    "zh-CN": "湖边跑团",
+    "zh-TW": "湖邊跑團"
+  },
+  "jamsilPlace": {
+    "ko": "나무 사이 호숫가",
+    "en": "A gap in the trees",
+    "ja": "木立の向こう",
+    "zh-CN": "林间湖岸",
+    "zh-TW": "林間湖岸"
+  },
+  "jamsilintro": {
+    "ko": "“뛰면서 가로등을 세면 자꾸 하나가 모자라요. 여기선 다 켜지나 봐요.”",
+    "en": "“I always miss a lamp on my run. Think you can light them all here?”",
+    "ja": "「走りながら数えると街灯が一つ足りないんです。ここでは全部つくかな」",
+    "zh-CN": "“边跑边数，路灯总少一盏。看看这里能不能全点亮。”",
+    "zh-TW": "「邊跑邊數，路燈總少一盞。看看這裡能不能全點亮。」"
+  },
+  "jamsilagain": {
+    "ko": "“오늘은 걸었어요. 그래도 하나가 모자라더라고요.”",
+    "en": "“I walked today. Still one short.”",
+    "ja": "「今日は歩きました。それでも一つ足りなくて」",
+    "zh-CN": "“今天我用走的，还是少一盏。”",
+    "zh-TW": "「今天我用走的，還是少一盞。」"
+  },
+  "jamsilguest": {
+    "ko": "개를 산책시키던 분이 가르쳐 줬다. “하나는 저 나무 뒤에 있어요.”",
+    "en": "A dog walker points. “One's behind that tree.”",
+    "ja": "犬の散歩中の人が教えてくれた。「一本、あの木の裏ですよ」",
+    "zh-CN": "遛狗的人指了指。“有一盏在那棵树后面。”",
+    "zh-TW": "遛狗的人指了指。「有一盞在那棵樹後面。」"
+  },
+  "jamsilEnd": {
+    "ko": "나무 사이로 타워가 딱 들어왔다. 다들 여기서 한 번씩 운동화 끈을 다시 맨다.",
+    "en": "The tower fits neatly between the trees. Everyone stops here to retie their shoes.",
+    "ja": "木々の間に塔がすっぽり収まる。みんなここで靴ひもを結び直す。",
+    "zh-CN": "塔刚好嵌在树影之间。大家到这儿都要重新系一遍鞋带。",
+    "zh-TW": "塔剛好嵌在樹影之間。大家到這裡都要重新綁一遍鞋帶。"
+  },
+  "hannamWho": {
+    "ko": "음반 가게 직원",
+    "en": "Record shop clerk",
+    "ja": "レコード店員",
+    "zh-CN": "唱片店员",
+    "zh-TW": "唱片店員"
+  },
+  "hannamPlace": {
+    "ko": "창가 청음석",
+    "en": "Window listening seat",
+    "ja": "窓辺の試聴席",
+    "zh-CN": "窗边试听座",
+    "zh-TW": "窗邊試聽座"
+  },
+  "hannamintro": {
+    "ko": "“헤드폰 선 정리하다 그려 봤어요. 어디가 끝인지 보이세요?”",
+    "en": "“I drew this untangling headphones. Can you find the ends?”",
+    "ja": "「ヘッドホンの線をほどきながら描きました。端、見えます？」",
+    "zh-CN": "“理耳机线时画的。看得出两头在哪儿吗？”",
+    "zh-TW": "「理耳機線時畫的。看得出兩頭在哪裡嗎？」"
+  },
+  "hannamagain": {
+    "ko": "“오늘은 짧은 선부터 풀었어요. 긴 건 남겨 뒀고요.”",
+    "en": "“I did the short cables. Saved you the long one.”",
+    "ja": "「短い線はほどきました。長いのは取ってあります」",
+    "zh-CN": "“短的我理好了，长的留给你。”",
+    "zh-TW": "「短的我理好了，長的留給你。」"
+  },
+  "hannamguest": {
+    "ko": "옆자리 손님이 내 수첩을 가리켰다. 같은 모양이 그려진 음반을 들고 있었다.",
+    "en": "The next customer points to the notebook. Their album cover has the same pattern.",
+    "ja": "隣の客が手帳を指さした。手には同じ柄のレコード。",
+    "zh-CN": "旁边的客人指着手册。手里那张唱片的封套上，是一样的图案。",
+    "zh-TW": "旁邊的客人指著手冊。手裡那張唱片的封套上，是一樣的圖案。"
+  },
+  "hannamEnd": {
+    "ko": "“창가에 앉으세요. 한 면 다 들을 때까진 아무도 안 불러요.”",
+    "en": "“Take the window seat. Nobody'll bother you till the side ends.”",
+    "ja": "「窓際へどうぞ。片面終わるまで誰も声をかけませんから」",
+    "zh-CN": "“坐窗边吧，一面听完前没人打扰你。”",
+    "zh-TW": "「坐窗邊吧，一面聽完前沒人打擾你。」"
+  },
+  "cheongdamWho": {
+    "ko": "양복점 재단사",
+    "en": "Tailor",
+    "ja": "仕立て屋",
+    "zh-CN": "裁缝师傅",
+    "zh-TW": "裁縫師傅"
+  },
+  "cheongdamPlace": {
+    "ko": "재단대 한쪽",
+    "en": "Tailor’s worktable",
+    "ja": "裁ち台の隅",
+    "zh-CN": "裁剪台一角",
+    "zh-TW": "裁剪檯一角"
+  },
+  "cheongdamintro": {
+    "ko": "“단춧구멍 안 겹치게 한 번에 쭉 이어 보세요. 생각보다 까다롭죠?”",
+    "en": "“Join the buttonholes without doubling back. Trickier than it looks.”",
+    "ja": "「ボタン穴を重ねず、一筆でどうぞ。案外難しいでしょう？」",
+    "zh-CN": "“把扣眼一笔连上，不能重复。没那么容易吧？”",
+    "zh-TW": "「把釦眼一筆連上，不能重複。沒那麼容易吧？」"
+  },
+  "cheongdamagain": {
+    "ko": "“지난번보다 실을 길게 뽑았어요. 이번엔 넉넉할 겁니다.”",
+    "en": "“I cut a longer thread this time. Should be plenty.”",
+    "ja": "「前より長めに糸を取りました。今度は足りるはずです」",
+    "zh-CN": "“这回的线剪得长，应该够了。”",
+    "zh-TW": "「這回的線剪得長，應該夠了。」"
+  },
+  "cheongdamguest": {
+    "ko": "옷을 찾으러 온 손님이 웃었다. “저거 풀다 약속에 늦은 사람이 접니다.”",
+    "en": "A customer picking up a suit laughs. “I was late for a date because of that.”",
+    "ja": "服を取りにきた客が笑った。「それに夢中で待ち合わせに遅れたのが私です」",
+    "zh-CN": "来取衣服的客人笑了。“我就是解这个谜解到迟到的人。”",
+    "zh-TW": "來取衣服的客人笑了。「我就是解這個謎解到遲到的人。」"
+  },
+  "cheongdamEnd": {
+    "ko": "“이쪽에 서 보세요.” 유리에 비친 내 어깨에 맞춰 재단사가 허공에 선을 그었다.",
+    "en": "“Stand here.” The tailor traces a line in the air along my shoulders in the glass.",
+    "ja": "「こちらへ」ガラスに映る僕の肩に沿って、仕立て屋が宙に線を引いた。",
+    "zh-CN": "“站这边。”师傅照着玻璃里我的肩膀，在空中比画了一条线。",
+    "zh-TW": "「站這邊。」師傅照著玻璃裡我的肩膀，在空中比畫了一條線。"
+  },
+  "all": {
+    "ko": "모든 회차",
+    "en": "All runs",
+    "ja": "全周回",
+    "zh-CN": "所有周目",
+    "zh-TW": "所有周目"
+  },
+  "now": {
+    "ko": "이번 회차",
+    "en": "This run",
+    "ja": "今回",
+    "zh-CN": "本周目",
+    "zh-TW": "本周目"
+  },
+  "journal": {
+    "ko": "동네 수첩",
+    "en": "Local notebook",
+    "ja": "街の手帳",
+    "zh-CN": "街坊手册",
+    "zh-TW": "街坊手冊"
+  },
+  "rules": {
+    "ko": "두 달에 걸쳐 한 번씩 풀면 도장이 찍혀요.\n힌트 없이 푼 최소 횟수를 기록해요.",
+    "en": "Solve in two different months to earn a stamp. Your best is the fewest moves without hints.",
+    "ja": "別の月に二度解くとスタンプがもらえます。記録はヒントなしの最少手数です。",
+    "zh-CN": "在不同月份各解一次即可盖章。纪录是不用提示完成的最少步数。",
+    "zh-TW": "在不同月份各解一次即可蓋章。紀錄是不靠提示完成的最少步數。"
+  },
+  "change": {
+    "ko": "도장을 모은 곳을 선택해 내 방의 지도 표지를 바꿔 보세요.",
+    "en": "Choose a stamped spot to change the map cover in your room.",
+    "ja": "スタンプを集めた街を選ぶと部屋の地図の表紙が変わります。",
+    "zh-CN": "选择已盖章的地点来更换房间里的地图封面。",
+    "zh-TW": "選擇已蓋章的地點來更換房間裡的地圖封面。"
+  },
+  "near": {
+    "ko": "마지막 점 바로 옆의 빈 점을 골라 주세요.",
+    "en": "Choose an unused dot next to the last one.",
+    "ja": "最後の点の隣にある未使用の点を選んでください。",
+    "zh-CN": "请选择紧挨着上一个点的空点。",
+    "zh-TW": "請選擇上一個點旁邊的空點。"
+  }
+}

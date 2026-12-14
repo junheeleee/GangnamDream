@@ -184,36 +184,8 @@ func _home() -> void:
 	_portrait()
 	var badge := K.ornament("badge")
 	if badge != "": _nameplate(self,badge)
-	var box := _card(K.line("evening"))
-	box.add_theme_constant_override("separation",7)
-	_text(box,K.line("pause"),20,MUTED)
 	_desk()
-	box.add_child(HSeparator.new())
-	var tally := K.collection()
-	_button(box,"walk",K.line("walk")+"      %d / 4" % GUIDE.CITY.stamps(),_travel,true)
-	_button(box,"dress",K.line("wardrobe")+"      %d / %d    ·    %d%%" % [tally.x,tally.y,100*tally.x/tally.y],_dress)
-	_button(box,"camera",K.line("photoWalk")+"   ·   "+ALBUM.line("street")+"   %d / %d" % [K.walk_ids().size(),K.SUBJECTS.size()],_places)
-	var shelf_photos := _row(box)
-	_button(shelf_photos,"album",ALBUM.line("shelf")+"   %d" % K.album().size(),_album)
-	_button(shelf_photos,"folio",ALBUM.line("title")+"   %d" % ALBUM.pages(week).size(),_open_book)
-	var contacts := CONTACTS.roster(week)
-	if not contacts.is_empty():
-		var fresh := contacts.filter(func(id): return CONTACTS.offer(id,week)!="").size()
-		var caption := CONTACTS.line("contacts")
-		if fresh>0: caption+="    ·    "+CONTACTS.line("new")+"  "+str(fresh)
-		_button(box,"contacts",caption,_contacts)
-	elif section==7:
-		section=1
-	var pid := K.partner(week)
-	if not pid.is_empty():
-		_button(box,"lover",K.line(pid)+"    ·    "+K.line(K.selected(pid)),_lover)
-	elif section == 3:
-		section = 0
-	var shelf := _row(box)
-	_button(shelf,"records",K.WALKS.line("records"),_records)
-	_reward_button(shelf,-1)
-	_button(box,"bill",K.line("bill"),_back,true)
-	_focus(["dress","walk","album","lover","camera","records","prizes","contacts","folio"][section])
+	preload("res://scenes/ui/RoomMenu.gd").build(self)
 
 
 const CONTACTS := preload("res://systems/MonthVisits.gd")
@@ -357,6 +329,7 @@ func _records(tab := 0) -> void:
 			var select := _button(box,"score"+str(i),title,_show_bests.bind(i))
 			select.focus_entered.connect(_show_bests.bind(i))
 		_text(box,K.WALKS.line("distance")+"    ·    "+(str(R.best("distance")) if R.best("distance") else "—"),19,GOLD)
+		_button(box,"locals",GUIDE.LOCALS.line("journal")+"    %d / 12"%GUIDE.LOCALS.total(week),_notebooks)
 		_show_bests(0)
 	else:
 		look = K.outfit()
@@ -682,6 +655,7 @@ func _camera(id: String) -> void:
 
 
 func _device(_mode, _brand) -> void:
+	if page=="home" and items.has("bill"): items.bill.text=ControllerHints.east()+"    "+K.line("bill")
 	if page != "camera": return
 	aim_help.text = K.line("aimPad" if ControllerHints.is_pad_active() else "aim")
 	shutter.text = ControllerHints.confirm_keys()+"   "+K.line("shoot")
@@ -949,8 +923,8 @@ func _desk() -> void:
 	if original=="" and row.is_empty(): return
 	var both := original!="" and not row.is_empty()
 	if original!="":
-		var frame := _photo_panel(self,Color(BRAND.INK,.93),8)
-		_position(frame,.033,.685,.216 if both else .25,.948)
+		var frame := _photo_panel(self,Color(BRAND.INK,.93),7)
+		_position(frame,.052,.762,.207 if both else .231,.952)
 		var layout := VBoxContainer.new()
 		frame.add_child(layout)
 		var photo := _picture(layout,K.picture(original))
@@ -960,8 +934,8 @@ func _desk() -> void:
 		_text(layout,_caption(original),16,GOLD).horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	if row.is_empty(): return
 	var other := ALBUM.reverse(row,week)
-	var stand := _photo_panel(self,BRAND.PAPER,9)
-	_position(stand,.232 if both else .037,.685,.493 if both else .36,.948)
+	var stand := _photo_panel(self,Color(BRAND.INK,.93),7)
+	_position(stand,.217 if both else .052,.762,.464 if both else .299,.952)
 	var mount := VBoxContainer.new()
 	stand.add_child(mount)
 	var pictures := _row(mount)
@@ -973,7 +947,7 @@ func _desk() -> void:
 		image.size_flags_horizontal=SIZE_EXPAND_FILL
 		_border(image,K.ornament("border"))
 	var text := ALBUM.place(row.id)+"   ·   "+ALBUM.who(row.pid)
-	_text(mount,text,17,BRAND.INK_HEX,true).horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	_text(mount,text,16,GOLD).horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 
 
 func _caption(id: String) -> String:
@@ -1194,6 +1168,9 @@ func _back() -> void:
 		"thread": _contacts(phone_start)
 		"payVisit": _thread(phone_person)
 		"contacts": _home()
+		"notebooks":
+			_records()
+			_focus("locals")
 		"prizes":
 			if from_records >= 0:
 				_records(from_records)
@@ -1438,7 +1415,9 @@ func _nameplate(parent: Control,id: String) -> void:
 	var panel := PanelContainer.new()
 	parent.add_child(panel)
 	UIStyle.beat_panel(panel,Color(BRAND.INK,.93),Vector4(18,12,18,12))
-	if parent == self: _position(panel,.075,.82,.455,.91)
+	if parent == self:
+		var top := .662 if K.pinned()!="" or not ALBUM.pinned(week).is_empty() else .82
+		_position(panel,.052,top,.464,top+.084)
 	else: _position(panel,.1,.80,.90,.94)
 	var name_text := LocaleManager.localize_player_name(str(GameState.player_name))
 	var label := _text(panel,P.line(id)+"    /    "+name_text,21,GOLD,true)
@@ -1482,3 +1461,50 @@ func _draw_frame(photo: TextureRect,id: String) -> void:
 				else:
 					photo.draw_line(corner,corner-Vector2(x,0)*width*3,trim,width*.32)
 					photo.draw_line(corner,corner-Vector2(0,y)*width*3,trim,width*.32)
+
+
+func _notebooks(active: int=-1) -> void:
+	_begin("notebooks")
+	var box:=_card(GUIDE.LOCALS.line("journal"),true)
+	UIStyle.override_constant(box,"separation",7)
+	var panel:=_photo_panel(self,BRAND.PAPER,19)
+	_position(panel,.038,.135,.471,.865)
+	var marks:=Control.new()
+	marks.mouse_filter=MOUSE_FILTER_IGNORE
+	panel.add_child(marks)
+	marks.draw.connect(_draw_bookmarks.bind(marks))
+	_text(box,GUIDE.LOCALS.line("rules"),18,MUTED)
+	var selected:=GUIDE.LOCALS.cover(week)
+	var first:="back"
+	var row: HBoxContainer
+	for i in 12:
+		if i%2==0: row=_row(box)
+		var id: String=GUIDE.LOCALS.SPOTS[i]
+		var data:=GUIDE.LOCALS.history(i,week)
+		var best: int=data.get("best",0)
+		var name_text:="%02d   "%(i+1)+GUIDE.LOCALS.title(i)
+		var score: String=GUIDE.LOCALS.line("best")%best if best else ("1 / 2" if not data.is_empty() and not data.second else "—")
+		if not GUIDE.LOCALS.open(i,week): score=K.WALKS.line("year")%(i/2)
+		var button:=_button(row,id,("✓ " if i==selected else "")+name_text+"   "+score,_set_cover.bind(i))
+		button.disabled=not GUIDE.LOCALS.regular(i,week)
+		UIStyle.override_color(button,"font_disabled_color",Color(MUTED))
+		UIStyle.override_stylebox(button,"disabled",UIStyle.beat_surface(Color(BRAND.INK,.76),Vector4(6,4,6,4)))
+		button.custom_minimum_size.y=49
+		UIStyle.override_font_size(button,"font_size",17)
+		if not button.disabled and first=="back": first=id
+	hint=_text(box,GUIDE.LOCALS.line("change"),17,GOLD)
+	_button(box,"back",K.line("back"),_back)
+	_focus(GUIDE.LOCALS.SPOTS[active] if active>=0 else first)
+
+
+func _set_cover(i: int) -> void:
+	if GUIDE.LOCALS.display(-1 if i==GUIDE.LOCALS.cover(week) else i,week):
+		_notebooks(i)
+	else: hint.text=K.line("error")
+
+
+func _draw_bookmarks(marks: Control) -> void:
+	var span:=marks.size/Vector2(3,4)
+	for i in 12:
+		var at:=span*(Vector2(i%3,i/3)+Vector2(.5,.5))
+		GUIDE.ALLEY.seal(marks,i,at,span.y*.43,GUIDE.LOCALS.regular(i,week))

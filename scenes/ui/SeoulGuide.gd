@@ -4,6 +4,9 @@ extends Control
 signal leave
 signal snapshot(id: String, pid: String, pick: String)
 signal photo_requested(index: int)
+const LOCALS := preload("res://systems/SeoulLocals.gd")
+const ALLEY := preload("res://scenes/ui/SeoulAlley.gd")
+var notebook: ALLEY
 const ALBUM := preload("res://systems/SeoulAlbum.gd")
 var room_season := ""
 const CITY := preload("res://systems/SeoulOuting.gd")
@@ -69,7 +72,7 @@ func _reset(next: String) -> void:
 	base.color = INK
 	add_child(base)
 	base.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
-	if next not in ["map","list","outing"]:
+	if next not in ["map","list","outing","locals"]:
 		var art := _art(self,CITY.BG[district])
 		art.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 		var shade := ColorRect.new()
@@ -284,8 +287,10 @@ func _visit(i: int,focus := "play") -> void:
 	var id := M.local_card(i,week)
 	_button(box,"walk",("✓  " if id in K.album() else "")+M.line(id)+"   ·   "+CITY.line("marketFree"),_out.bind(id))
 	if i in [1,2,3]: _button(box,"boutique",F.line("shop"+str(i)),_boutique)
-	_button(box,"view",CITY.line("view"),_view)
-	_button(box,"back",CITY.line("map"),_map)
+	_people(box,i)
+	var footer:=_row(box)
+	_button(footer,"view",CITY.line("view"),_view)
+	_button(footer,"back",CITY.line("map"),_map)
 	items[focus].grab_focus()
 
 
@@ -647,6 +652,7 @@ func _result(points: int) -> void:
 
 func _back() -> void:
 	match mode:
+		"locals": notebook._back()
 		"map": leave.emit()
 		"visit": _map()
 		"list": _map()
@@ -668,7 +674,7 @@ func _back() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if not is_visible_in_tree(): return
+	if not is_visible_in_tree() or mode=="locals": return
 	if event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		_back()
@@ -820,6 +826,7 @@ func _out(id: String, pid := "") -> void:
 		if not kept: _button(box,"retry",CITY.line("again"),_out.bind(id,pid))
 		_photo_option(box,id,pid,answer)
 		focus="souvenir" if kept else "retry"
+	if idx>=8: _people(box,idx-4)
 	var partner := CITY.companion(week)
 	if partner != "":
 		_button(box,"invite",M.line("solo" if pid != "" else partner+"Invite"),_out.bind(id,"" if pid != "" else partner))
@@ -865,3 +872,30 @@ func _show_prize(box: VBoxContainer,prior: Array[String]) -> void:
 		if id not in prior:
 			_label(box,K.P.line("new")+"    ·    "+K.P.line(id),19,GOLD,true)
 			return
+
+func _people(box: VBoxContainer,i: int) -> void:
+	if not LOCALS.open(i,week) or not K.open_receipt(week): return
+	var subtitle:=LOCALS.line(LOCALS.SPOTS[i]+"Who")
+	if LOCALS.guest(i,week): subtitle=LOCALS.line("surprise")
+	elif LOCALS.regular(i,week): subtitle=LOCALS.line(LOCALS.SPOTS[i]+"Place")
+	var b:=_button(box,"locals",LOCALS.line("locals")+"   ·   "+subtitle,_locals.bind(i))
+	UIStyle.override_font_size(b,"font_size",17)
+
+
+func _locals(i: int) -> void:
+	if not LOCALS.open(i,week) or not K.open_receipt(week): return
+	_reset("locals")
+	notebook=ALLEY.new()
+	notebook.index=i
+	notebook.week=week
+	notebook.stamp=stamp
+	notebook.closed.connect(_after_locals.bind(i))
+	add_child(notebook)
+
+
+func _after_locals(i: int) -> void:
+	if i<4:
+		_visit(i,"locals")
+	else:
+		_out(LOCALS.SPOTS[i],together)
+		if items.has("locals"): items.locals.grab_focus()

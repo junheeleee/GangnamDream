@@ -4,6 +4,10 @@ Updated: 2026-12-14
 
 ## Month-end free time
 
+In My room, start on the Seoul map. Move down to the two columns of activities and rewards. East or Esc returns to the summary. The collection shows photos from all runs. The Seoul scrapbook only shows this run.
+
+Select People of Seoul during an outing. Move with the D-pad, left stick or arrow keys. Press South, Enter or Space to play the selected cell, or click it. West or X shows a hint. North or Y resets the board. East or Esc backs out one level. Returning from the notebook restores focus to People of Seoul. In Personal bests, open the Local notebook under Seoul. Choose a stamped location to set the map cover in My room. Select it again to restore the map.
+
 Choose an outing on the Seoul map. After choosing what to do, select Take a photo. Aim with the D-pad, stick, arrow keys or mouse. West or X toggles a hint. South, Enter or Space takes the shot. Review it, retake it or choose Add to scrapbook. East or Esc returns to the outing. The river cooking photo requires a confirmed order.
 
 Open Seoul scrapbook in My room to see this playthrough's photos. Left and Right move between photos. Select Display in my room to show a photo or a pair. When Visit again is available, it is selected first. Confirm to return alone or with the same companion. Confirm any new purchase separately. Photograph Seoul tracks the 16 hidden views collected across playthroughs.
