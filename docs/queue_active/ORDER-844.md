@@ -2,14 +2,16 @@
 
 #### [~] ORDER-844 · C6 · 본편 토대
 
-사용자 지시 [DECISIONS 2026-12-01](../DECISIONS.md).
+[~] 착수 — 서울 사진첩. systems/SeoulAlbum.gd, scenes/ui/{EveningRoom,SeoulGuide}.gd, locale/{evening,seoul_album}.json, tools/SeoulAlbumCheck.{tscn,gd}, CLAUDE.md, docs/{CODEX_QUEUE,DECISIONS,WORK_LOG,INPUT_MATRIX,queue_active/ORDER-844}.md.
 
-설계·판정: Claude(이 문서). 구현·데이터·자산·빌드: Codex.
+[DECISIONS 2026-12-01](../DECISIONS.md).
+
+설계·판정 Claude, 구현·데이터·자산·빌드 Codex.
 선행: [843 Codex 지시 0](ORDER-843.md)(PR #62 회귀 3건 수리·병합). 그 뒤 이 오더가 843보다 먼저 간다.
 
 ## 왜 지금인가 (실측 2026-12-01, `claude/game-launch-prep-5l8u32` `817ee33f`)
 
-체험판에서 만든 몰입 장치가 체험판 전용 상수로 묶여 있다. 이대로 M06까지 다듬으면 본편으로 넓힐 때 다시 짜야 한다.
+체험판 전용 상수로 묶인 장치를 본편까지 확장한다.
 
 | 장치 | 현재 | 본편에 필요한 것 |
 |---|---|---|
@@ -110,7 +112,7 @@
 
 ## 연속 실행 레인 (Claude, 2026-12-02 사용자 "코덱스를 미친듯이 굴려")
 
-멈추지 않는다. 레인끼리는 파일이 겹치지 않으므로 병렬 작업으로 돌려도 된다. 한 항목이 끝나면 같은 레인의 다음 항목으로 바로 넘어간다. 사용자나 Claude의 응답을 기다리는 항목은 건너뛰고, 오더에 `[대기: 사유]`를 적는다. 반론은 WORK_UNIT ④를 따른다.
+레인 병렬 가능. 응답 대기는 건너뛰고, 오더에 `[대기: 사유]`를 적는다. 반론은 WORK_UNIT ④를 따른다.
 
 | 레인 | 소유 파일 | 순서 |
 |---|---|---|
