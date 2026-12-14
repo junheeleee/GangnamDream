@@ -161,3 +161,5 @@
 [~] 착수 — 12/14 월말의 방·옷장·산책·소장품. C6. 파일 범위는 이 착수 커밋 본문.
 
 [~] 추가 — 연인 옷장·다은 첫줄 2·3·4 교체. 만지는 파일: assets/characters/npc_daeun_{regular_offduty_v1,date_laugh,family}.png.
+
+[~] 사진관 원화·복식 연결.
