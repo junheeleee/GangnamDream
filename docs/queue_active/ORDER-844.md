@@ -2,7 +2,7 @@
 
 #### [~] ORDER-844 · C6 · 본편 토대
 
-[~] 착수 — 서울 계절 체험. scenes/ui/{SeoulGuide,RoomMenu,SeoulFair,SeoulWeather,SeoulFairArt}.gd, systems/SeoulFairPlay.gd, locale/seoul_fair.json, tools/SeoulFairCheck.{gd,tscn}, CLAUDE.md, docs/{CODEX_QUEUE,DECISIONS,WORK_LOG,INPUT_MATRIX,queue_active/ORDER-844}.md.
+[x] 12/14 [서울 계절 체험](../DECISIONS.md) · 첫 정산·480판·핀16·5언어·116화면×2. 다음은 동행 체험과 실물 패드.
 [x] 내 방·단골12·여행첩32·실기 대기.
 
 [DECISIONS 2026-12-01](../DECISIONS.md).

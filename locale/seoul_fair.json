@@ -1,0 +1,583 @@
+{
+  "spring": {
+    "ko": "꽃잎 날리는 봄",
+    "en": "Spring blossoms",
+    "ja": "花びら舞う春",
+    "zh-CN": "春日飞花",
+    "zh-TW": "春日飛花"
+  },
+  "summer": {
+    "ko": "여름 소나기",
+    "en": "Summer rain",
+    "ja": "夏の夕立",
+    "zh-CN": "夏日阵雨",
+    "zh-TW": "夏日陣雨"
+  },
+  "autumn": {
+    "ko": "은행잎 지는 가을",
+    "en": "Autumn leaves",
+    "ja": "イチョウの秋",
+    "zh-CN": "秋日银杏",
+    "zh-TW": "秋日銀杏"
+  },
+  "winter": {
+    "ko": "눈 내리는 밤",
+    "en": "Winter snow",
+    "ja": "雪の夜",
+    "zh-CN": "冬夜飘雪",
+    "zh-TW": "冬夜飄雪"
+  },
+  "find": {
+    "ko": "숨은 장소는 동네 사람들에게 물어보세요.\n숨은 풍경은 내 방에서 ‘서울 사진 찍기’를 선택하면 찾을 수 있어요.",
+    "en": "Meet locals to find hideaways. For hidden details, choose Photograph Seoul in My room.",
+    "ja": "穴場は街の人に聞きましょう。隠れた風景は部屋からソウルの写真を撮って探せます。",
+    "zh-CN": "向街坊打听隐秘去处。回房间拍摄首尔，寻找隐藏风景。",
+    "zh-TW": "向街坊打聽私房景點。回房間拍攝首爾，尋找隱藏風景。"
+  },
+  "guest": {
+    "ko": "깜짝 손님",
+    "en": "Special guest",
+    "ja": "飛び入り参加",
+    "zh-CN": "惊喜来客",
+    "zh-TW": "驚喜來客"
+  },
+  "rematch": {
+    "ko": "오늘은 도전 코스도 열려요",
+    "en": "Expert challenge available",
+    "ja": "上級にも挑戦できます",
+    "zh-CN": "今天可挑战进阶版",
+    "zh-TW": "今天可挑戰進階版"
+  },
+  "offer": {
+    "ko": "무료 체험 · 계절 한정 기념 핀",
+    "en": "Free activity · Seasonal pin",
+    "ja": "無料で遊んで季節のピンを集めよう",
+    "zh-CN": "免费体验，赢取当季徽章",
+    "zh-TW": "免費體驗，收集當季徽章"
+  },
+  "localHint": {
+    "ko": "‘동네 사람들’과 친해지면 숨은 장소도 알려 줘요.",
+    "en": "Meet the locals for clues to a hidden spot.",
+    "ja": "街の人と仲良くなると穴場を教えてくれます。",
+    "zh-CN": "和街坊熟了，他们会告诉你隐秘去处。",
+    "zh-TW": "跟街坊混熟了，他們會告訴你私房景點。"
+  },
+  "knownHint": {
+    "ko": "단골이 됐어요. ‘동네 사람들’에서 숨은 장소를 다시 찾아보세요.",
+    "en": "Visit People of Seoul to see your hideaway again.",
+    "ja": "「街の人たち」から穴場を再訪できます。",
+    "zh-CN": "从“街坊邻里”重访隐秘去处。",
+    "zh-TW": "從「街坊鄰里」重遊私房景點。"
+  },
+  "kite": {
+    "ko": "한강 연날리기",
+    "en": "Kites on the Han",
+    "ja": "漢江で凧揚げ",
+    "zh-CN": "汉江放风筝",
+    "zh-TW": "漢江放風箏"
+  },
+  "scent": {
+    "ko": "성수 향수 공방",
+    "en": "Seongsu perfume studio",
+    "ja": "聖水の香水工房",
+    "zh-CN": "圣水香水工坊",
+    "zh-TW": "聖水香水工坊"
+  },
+  "alley": {
+    "ko": "명동 길 안내",
+    "en": "Show the way in Myeongdong",
+    "ja": "明洞で道案内",
+    "zh-CN": "明洞带路",
+    "zh-TW": "明洞帶路"
+  },
+  "neon": {
+    "ko": "강남 불빛 공연",
+    "en": "Gangnam light show",
+    "ja": "江南の光のショー",
+    "zh-CN": "江南灯光秀",
+    "zh-TW": "江南燈光秀"
+  },
+  "kiteIntro": {
+    "ko": "“줄 좀 잡아 주실래요?” 연이 내 손에 넘어오자마자 옆으로 쭉 밀렸다.",
+    "en": "“Could you hold this?” The kite tugged sideways the second I took the line.",
+    "ja": "「ちょっと糸を持ってくれます？」受け取った途端、凧がぐいっと横に流れた。",
+    "zh-CN": "“能帮我拉一下线吗？”线刚到手，风筝就猛地往旁边一偏。",
+    "zh-TW": "「可以幫我拉一下線嗎？」線才剛接到手，風箏就猛地往旁邊一偏。"
+  },
+  "kiteReturn": {
+    "ko": "“저번에 그 연이에요. 꼬리 좀 줄였는데, 이번엔 어때요?”",
+    "en": "“Same kite as last time. I trimmed the tail. How does it feel now?”",
+    "ja": "「この前の凧です。尾を少し切ったんですけど、どうですか？」",
+    "zh-CN": "“还是上次那只。我把尾巴剪短了点，这回怎么样？”",
+    "zh-TW": "「還是上次那一隻。我把尾巴剪短了點，這次怎麼樣？」"
+  },
+  "kiteGuest": {
+    "ko": "자전거를 세운 사람이 연 두 개를 풀었다. “하나 맡으실래요? 다리 위로 누가 먼저 올리나 보죠.”",
+    "en": "A cyclist unpacks two kites. “Want one? First one above the bridge wins.”",
+    "ja": "自転車を止めた人が凧を二つ出した。「一つどうですか？ 先に橋より高く上げたら勝ちです」",
+    "zh-CN": "骑车的人停下来，拿出两只风筝。“来一只吗？比比谁先飞过桥面。”",
+    "zh-TW": "騎士停下腳踏車，拿出兩隻風箏。「要不要來一隻？看誰先飛過橋面。」"
+  },
+  "kiteEnd": {
+    "ko": "손가락에 감긴 줄이 팽팽해졌다. 연 그림자가 다리 위로 넘어갔다.",
+    "en": "The string went taut around my fingers. The kite’s shadow slid across the bridge.",
+    "ja": "指に巻いた糸がぴんと張り、凧の影が橋を越えた。",
+    "zh-CN": "指间的线一下绷紧了。风筝的影子掠过桥面。",
+    "zh-TW": "指間的線一下繃緊了。風箏的影子掠過橋面。"
+  },
+  "kiteRule": {
+    "ko": "화살표 방향으로 바람이 불어요. 숫자만큼 밀릴 걸 감안해 연을 놓을 칸을 고르세요. 금색 고리를 모두 통과하면 돼요.",
+    "en": "The wind shifts your kite by the number of squares shown. Pick a launch square to drift through each gold ring.",
+    "ja": "矢印の方向に数字のマス分だけ流されます。金の輪を順に通るよう、手を離す位置を選びましょう。",
+    "zh-CN": "风会把风筝沿箭头方向吹动指定格数。选好放飞的位置，让风筝依次穿过金环。",
+    "zh-TW": "風會把風箏沿箭頭方向吹動指定格數。選好放飛的位置，讓風箏依序穿過金環。"
+  },
+  "kiteTip": {
+    "ko": "예를 들어 오른쪽으로 두 칸 밀리면 고리 왼쪽 두 칸에서 놓아요.",
+    "en": "If the wind blows two squares right, launch two squares left of the ring.",
+    "ja": "右に2マス流れるなら、輪の左2マスから放します。",
+    "zh-CN": "比如风向右吹两格，就在金环左边两格放飞。",
+    "zh-TW": "例如風往右吹兩格，就在金環左邊兩格放飛。"
+  },
+  "kiteAct": {
+    "ko": "연 날리기",
+    "en": "Launch kite",
+    "ja": "凧を放す",
+    "zh-CN": "放飞",
+    "zh-TW": "放飛"
+  },
+  "scentIntro": {
+    "ko": "“시향지에 묻혀 보세요.” 비 온 뒤 나무 냄새가 났다. “이걸 세 병에 나눠 담아 볼까요?”",
+    "en": "“Try this strip.” It smells like wood after rain. “Shall we split it into three bottles?”",
+    "ja": "「香りをどうぞ」試香紙から雨上がりの木の匂いがした。「三つの瓶に分けてみましょうか」",
+    "zh-CN": "“闻闻这张试香纸。”像雨后的木头。“试着分装到三个瓶子里吧。”",
+    "zh-TW": "「聞聞這張試香紙。」像雨後的木頭。「試著分裝到三個瓶子裡吧。」"
+  },
+  "scentReturn": {
+    "ko": "“지난번에 맡아 보신 향, 기억나세요? 오늘은 귤껍질을 조금 넣어 봤어요.”",
+    "en": "“What did you try last time? I added a little tangerine peel today.”",
+    "ja": "「前はどの香りを試しました？ 今日はミカンの皮を少し足したんです」",
+    "zh-CN": "“上回试了哪一种香味？今天加了点橘子皮。”",
+    "zh-TW": "「上次試了哪種香味？今天加了點橘子皮。」"
+  },
+  "scentGuest": {
+    "ko": "옆 공방 사장님이 시향지 한 장을 내밀었다. “가죽에 어울릴까요? 작은 병에 조금만 덜어 주세요.”",
+    "en": "The leatherworker holds out a scent strip. “Would it go with leather? Could you pour me a sample?”",
+    "ja": "隣の工房の店主が試香紙を差し出した。「革に合うかな。小瓶に少し分けてもらえます？」",
+    "zh-CN": "隔壁皮具店老板递来试香纸。“跟皮革搭吗？能给我分一小瓶吗？”",
+    "zh-TW": "隔壁皮件店老闆遞來試香紙。「跟皮革搭嗎？能分給我一小瓶嗎？」"
+  },
+  "scentEnd": {
+    "ko": "손목에 한 방울 떨어뜨렸다. 소매를 걷을 때마다 다른 냄새가 났다.",
+    "en": "I dabbed a drop on my wrist. Every time I rolled up my sleeve, it smelled a little different.",
+    "ja": "手首に一滴。袖をまくるたび、少し違う香りがした。",
+    "zh-CN": "我在手腕上点了一滴。每次卷起袖子，闻到的味道都不太一样。",
+    "zh-TW": "我在手腕點了一滴。每次捲起袖子，聞到的味道都不太一樣。"
+  },
+  "scentRule": {
+    "ko": "따를 병과 받을 병을 차례로 고르세요. 한쪽이 비거나 다른 쪽이 찰 때까지 부어요. 세 병을 금색 숫자에 맞춰 보세요.",
+    "en": "Pick a bottle to pour from, then one to fill. Pouring stops when one empties or the other fills. Match the gold amounts.",
+    "ja": "注ぐ瓶、受ける瓶の順に選びます。片方が空か満杯になるまで移し、三つとも金色の数字に合わせましょう。",
+    "zh-CN": "先选倒出的瓶子，再选接收的瓶子。一边倒空或另一边装满就会停。把三瓶都调到金色数字。",
+    "zh-TW": "先選倒出的瓶子，再選接收的瓶子。一邊倒空或另一邊裝滿就會停。把三瓶都調到金色數字。"
+  },
+  "scentTip": {
+    "ko": "아래 숫자는 지금 담긴 양과 병의 용량이에요.",
+    "en": "The numbers below each bottle show the amount inside and its capacity.",
+    "ja": "下の数字は現在の量と瓶の容量です。",
+    "zh-CN": "瓶下显示现有量和容量。",
+    "zh-TW": "瓶下顯示現有量和容量。"
+  },
+  "scentAct": {
+    "ko": "병 선택",
+    "en": "Choose bottle",
+    "ja": "瓶を選ぶ",
+    "zh-CN": "选瓶子",
+    "zh-TW": "選瓶子"
+  },
+  "alleyIntro": {
+    "ko": "지도를 거꾸로 든 여행객이 사진을 보여 줬다. “여기 들렀다가 역으로 가려는데요.”",
+    "en": "A tourist holding a map upside down shows me a photo. “We’d like to stop here on the way to the station.”",
+    "ja": "地図を逆さに持った旅行者が写真を見せてきた。「ここに寄ってから駅に行きたいんです」",
+    "zh-CN": "游客拿倒了地图，给我看了张照片。“想先去这里，再去车站。”",
+    "zh-TW": "旅客把地圖拿反了，拿了張照片給我看。「想先去這裡，再去車站。」"
+  },
+  "alleyReturn": {
+    "ko": "“이번에도 역까지 가세요?” 엽서 가게 주인이 이번엔 내 쪽으로 지도를 돌려 줬다.",
+    "en": "“Off to the station again?” This time the postcard seller turns the map to face me.",
+    "ja": "「また駅まで？」絵はがき屋さんが今度は地図をこちらに向けてくれた。",
+    "zh-CN": "“又去车站？”这回明信片店老板把地图转向了我。",
+    "zh-TW": "「又要去車站？」這次明信片店老闆把地圖轉向了我。"
+  },
+  "alleyGuest": {
+    "ko": "캐리어 두 개가 내 앞에서 멈췄다. “기차 타기 전에 이 골목도 볼 수 있을까요?”",
+    "en": "Two rolling cases stop beside me. “Could we see this alley too before our train?”",
+    "ja": "二つのスーツケースが目の前で止まった。「電車に乗る前に、この路地も見られますか？」",
+    "zh-CN": "两个行李箱停在我面前。“上车前还来得及逛这条巷子吗？”",
+    "zh-TW": "兩個行李箱停在我面前。「搭車前還來得及逛這條巷子嗎？」"
+  },
+  "alleyEnd": {
+    "ko": "역 입구에서 손을 흔들었다. 여행객이 방금 걸어온 길을 지도에 그려 넣고 있었다.",
+    "en": "I waved at the station entrance. The traveller was tracing our walk on the map.",
+    "ja": "駅の入り口で手を振った。旅行者は歩いてきた道を地図になぞっていた。",
+    "zh-CN": "我在车站入口挥了挥手。游客正把我们走过的路画在地图上。",
+    "zh-TW": "我在車站入口揮了揮手。旅客正把我們走過的路畫在地圖上。"
+  },
+  "alleyRule": {
+    "ko": "흰 점이 지금 위치예요. 길로 이어진 옆 칸을 골라 번호 순서대로 들른 뒤 역까지 안내하세요.",
+    "en": "Start at the white dot. Move one connected junction at a time. Follow the numbers in order to the station.",
+    "ja": "白い点が現在地です。道がつながった隣の交差点を選び、番号順に回って駅へ案内しましょう。",
+    "zh-CN": "白点是当前位置。沿路每次走到相邻的路口，按编号顺序带游客到车站。",
+    "zh-TW": "白點是目前位置。沿路每次走到相鄰的路口，按編號順序帶旅客到車站。"
+  },
+  "alleyTip": {
+    "ko": "지나온 길로 되돌아가도 돼요.",
+    "en": "You can retrace your steps.",
+    "ja": "通った道を戻っても大丈夫です。",
+    "zh-CN": "可以走回头路。",
+    "zh-TW": "可以走回頭路。"
+  },
+  "alleyAct": {
+    "ko": "한 블록 이동",
+    "en": "Walk one block",
+    "ja": "交差点へ進む",
+    "zh-CN": "走一个街区",
+    "zh-TW": "走一個街區"
+  },
+  "neonIntro": {
+    "ko": "불이 하나씩 켜질 때마다 사진가가 난간을 톡톡 쳤다. “어느 건물부터였는지 보셨어요?”",
+    "en": "The photographer taps the railing as each light comes on. “Did you catch which building went first?”",
+    "ja": "明かりがつくたび写真家が手すりを叩いた。「最初はどのビルでした？」",
+    "zh-CN": "每亮一盏灯，摄影师就敲一下栏杆。“看清哪栋楼先亮了吗？”",
+    "zh-TW": "每亮一盞燈，攝影師就敲一下欄杆。「看清哪棟樓先亮了嗎？」"
+  },
+  "neonReturn": {
+    "ko": "“지난번 그 자리 비워 놨어요. 오늘은 저 건물도 같이 켜진대요.”",
+    "en": "“I saved your spot. That building over there is in the show tonight too.”",
+    "ja": "「この前の場所、空けておきました。今日はあのビルも参加するんですって」",
+    "zh-CN": "“给你留了上回的位置。听说今晚那栋楼也参加。”",
+    "zh-TW": "「替你留了上次的位置。聽說今晚那棟樓也參加。」"
+  },
+  "neonGuest": {
+    "ko": "삼각대 옆에 아이가 쪼그려 앉아 숫자를 중얼거렸다. “아저씨도 외워 봐요.”",
+    "en": "A kid crouches beside the tripod, whispering numbers. “You try remembering them too.”",
+    "ja": "三脚のそばで子どもが数字をつぶやいていた。「おじさんも覚えてみて」",
+    "zh-CN": "一个孩子蹲在三脚架旁念着数字。“叔叔也来记一遍。”",
+    "zh-TW": "一個孩子蹲在腳架旁念著數字。「叔叔也來記一遍。」"
+  },
+  "neonEnd": {
+    "ko": "마지막 불이 켜졌다. 나도 모르게 난간을 똑같은 순서로 두드리고 있었다.",
+    "en": "The last light came on. My fingers were tapping the same pattern on the rail.",
+    "ja": "最後の明かりがついた。気づくと同じ順番で手すりを叩いていた。",
+    "zh-CN": "最后一盏灯亮了。我不知不觉地按同样的顺序敲起了栏杆。",
+    "zh-TW": "最後一盞燈亮了。我不知不覺地照著順序敲起了欄杆。"
+  },
+  "neonRule": {
+    "ko": "건물에 불이 켜진 순서대로 눌러 보세요.\n틀리면 첫 번째 건물부터 다시 시작해요.",
+    "en": "Watch the lights, then pick the buildings in the same order. If you slip up, enter the sequence from the beginning.",
+    "ja": "点灯順を覚えて同じ順にビルを選びます。間違えたら最初のビルから入力し直しましょう。",
+    "zh-CN": "记住亮灯顺序，再依次选择大楼。选错就从第一栋重新输入。",
+    "zh-TW": "記住亮燈順序，再依序選擇大樓。選錯就從第一棟重新輸入。"
+  },
+  "neonTip": {
+    "ko": "불이 처음 켜진 건물부터 골라 보세요.",
+    "en": "Start with the first building that lit up.",
+    "ja": "最初に光ったビルから選びましょう。",
+    "zh-CN": "从第一栋亮灯的大楼开始选。",
+    "zh-TW": "從第一棟亮燈的大樓開始選。"
+  },
+  "neonAct": {
+    "ko": "불 켜기",
+    "en": "Light up",
+    "ja": "点灯",
+    "zh-CN": "亮灯",
+    "zh-TW": "亮燈"
+  },
+  "collection": {
+    "ko": "모든 회차   /   서울 네 동네",
+    "en": "All runs   /   Four districts",
+    "ja": "全プレイ共通   /   四つの街",
+    "zh-CN": "所有周目   /   四个街区",
+    "zh-TW": "所有周目   /   四個街區"
+  },
+  "gold": {
+    "ko": "힌트 없이 도전 코스를 마치면 금테 핀을 받아요.",
+    "en": "Clear Expert without hints for a gold pin.",
+    "ja": "ヒントなしで上級をクリアすると金縁のピンがもらえます。",
+    "zh-CN": "不用提示通过进阶挑战即可获得金边徽章。",
+    "zh-TW": "不用提示通過進階挑戰即可獲得金邊徽章。"
+  },
+  "later": {
+    "ko": "한 번 성공하면 다음 달부터 도전 코스도 열려요.",
+    "en": "Finish once to unlock Expert next month.",
+    "ja": "一度クリアすると翌月から上級も遊べます。",
+    "zh-CN": "完成一次，下个月起可挑战进阶版。",
+    "zh-TW": "完成一次，下個月起就能挑戰進階版。"
+  },
+  "visiting": {
+    "ko": "깜짝 손님 덕분에 오늘은 도전 코스도 열려요.",
+    "en": "A guest has opened Expert for this month.",
+    "ja": "ゲストの飛び入りで今月は上級も遊べます。",
+    "zh-CN": "有客人来访，本月可直接挑战进阶版。",
+    "zh-TW": "有客人來訪，本月可直接挑戰進階版。"
+  },
+  "normal": {
+    "ko": "기본",
+    "en": "Standard",
+    "ja": "通常",
+    "zh-CN": "普通",
+    "zh-TW": "普通"
+  },
+  "hard": {
+    "ko": "도전",
+    "en": "Expert",
+    "ja": "上級",
+    "zh-CN": "进阶",
+    "zh-TW": "進階"
+  },
+  "start": {
+    "ko": "시작하기",
+    "en": "Start",
+    "ja": "始める",
+    "zh-CN": "开始",
+    "zh-TW": "開始"
+  },
+  "expert": {
+    "ko": "도전 코스",
+    "en": "Play Expert",
+    "ja": "上級に挑戦",
+    "zh-CN": "进阶挑战",
+    "zh-TW": "進階挑戰"
+  },
+  "case": {
+    "ko": "기념 핀 보관함",
+    "en": "Souvenir pins",
+    "ja": "記念ピンケース",
+    "zh-CN": "纪念徽章盒",
+    "zh-TW": "紀念徽章盒"
+  },
+  "moves": {
+    "ko": "시도 %d회",
+    "en": "Moves %d",
+    "ja": "%d手",
+    "zh-CN": "操作 %d 次",
+    "zh-TW": "操作 %d 次"
+  },
+  "best": {
+    "ko": "최소 %d회",
+    "en": "Best %d",
+    "ja": "最少%d手",
+    "zh-CN": "最少 %d 次",
+    "zh-TW": "最少 %d 次"
+  },
+  "new": {
+    "ko": "이번 달 개인 신기록",
+    "en": "New personal best this month",
+    "ja": "今月の自己ベスト更新",
+    "zh-CN": "刷新本月个人纪录",
+    "zh-TW": "刷新本月個人紀錄"
+  },
+  "practice": {
+    "ko": "연습으로도 은테 핀을 받을 수 있어요. 기록은 남지 않아요.",
+    "en": "Practice earns a silver pin but no record.",
+    "ja": "練習でも銀縁のピンはもらえます。記録は残りません。",
+    "zh-CN": "练习可获银边徽章，不计成绩。",
+    "zh-TW": "練習可獲銀邊徽章，不計成績。"
+  },
+  "score": {
+    "ko": "힌트 없이 마치면 이번 달 최소 횟수가 기록돼요.",
+    "en": "Finish unaided to record your fewest moves this month.",
+    "ja": "ヒントなしで今月の最少手数を記録できます。",
+    "zh-CN": "不用提示完成即可记录本月最少次数。",
+    "zh-TW": "不用提示完成即可記錄本月最少次數。"
+  },
+  "replay": {
+    "ko": "불빛 다시 보기 · 연습",
+    "en": "Replay lights · Practice",
+    "ja": "もう一度見る・練習",
+    "zh-CN": "重看灯光 · 练习",
+    "zh-TW": "重看燈光 · 練習"
+  },
+  "hint": {
+    "ko": "한 수 보기 · 연습",
+    "en": "Hint · Practice",
+    "ja": "ヒント・練習",
+    "zh-CN": "提示 · 练习",
+    "zh-TW": "提示 · 練習"
+  },
+  "watch": {
+    "ko": "불이 들어오는 순서를 기억하세요.",
+    "en": "Remember the order of the lights.",
+    "ja": "点灯順を覚えましょう。",
+    "zh-CN": "记住亮灯顺序。",
+    "zh-TW": "記住亮燈順序。"
+  },
+  "ready": {
+    "ko": "순서 가리기",
+    "en": "Hide order",
+    "ja": "順番を隠す",
+    "zh-CN": "隐藏顺序",
+    "zh-TW": "隱藏順序"
+  },
+  "next": {
+    "ko": "다음 목적지    %d번  ·  %s",
+    "en": "Stop %d · %s. You can retrace your steps.",
+    "ja": "次は%d番の%sです。引き返しても大丈夫です。",
+    "zh-CN": "下一站是 %d 号的%s。可以原路返回。",
+    "zh-TW": "下一站是 %d 號的%s。可以原路返回。"
+  },
+  "pour": {
+    "ko": "%d번 병에서 어디로 옮길까요? 같은 병을 고르면 취소해요.",
+    "en": "Pour from bottle %d. Pick it again to cancel.",
+    "ja": "%d番の瓶から移します。もう一度選ぶとキャンセル。",
+    "zh-CN": "从第 %d 瓶倒出。再选同一瓶可取消。",
+    "zh-TW": "從第 %d 瓶倒出。再選同一瓶可取消。"
+  },
+  "full": {
+    "ko": "이미 가득 찬 병이에요.",
+    "en": "That bottle is full.",
+    "ja": "その瓶は満杯です。",
+    "zh-CN": "这瓶已经满了。",
+    "zh-TW": "這瓶已經滿了。"
+  },
+  "empty": {
+    "ko": "빈 병이에요. 향수가 든 병을 골라 주세요.",
+    "en": "This one’s empty. Choose a bottle with perfume.",
+    "ja": "空の瓶です。香水の入った瓶を選んでください。",
+    "zh-CN": "这是空瓶。请选择装有香水的瓶子。",
+    "zh-TW": "這是空瓶。請選裝有香水的瓶子。"
+  },
+  "miss": {
+    "ko": "고리를 벗어났어요. 바람이 부는 쪽을 다시 확인해 보세요.",
+    "en": "You missed the ring. Check the wind direction.",
+    "ja": "輪を外れました。風向きを確認しましょう。",
+    "zh-CN": "偏离金环了。再确认一下风向。",
+    "zh-TW": "偏離金環了。再確認一下風向。"
+  },
+  "closed": {
+    "ko": "그쪽으로는 길이 없어요. 바로 옆 교차로를 골라 보세요.",
+    "en": "No direct road. Pick a connected junction.",
+    "ja": "道がつながっていません。隣の交差点を選びましょう。",
+    "zh-CN": "这条路不通。请选择相连的路口。",
+    "zh-TW": "這條路不通。請選相連的路口。"
+  },
+  "again": {
+    "ko": "순서가 달라요. 처음부터 다시 눌러 보세요.",
+    "en": "Wrong order. Start from the first light.",
+    "ja": "順番が違います。最初からやり直しましょう。",
+    "zh-CN": "顺序不对，请从头再试。",
+    "zh-TW": "順序不對，請從頭再試。"
+  },
+  "hinted": {
+    "ko": "표시된 곳을 선택하세요.",
+    "en": "Choose the highlighted spot.",
+    "ja": "印の場所を選びましょう。",
+    "zh-CN": "请选择标出的位置。",
+    "zh-TW": "請選標示的位置。"
+  },
+  "undo": {
+    "ko": "같은 병을 다시 골라 취소해 보세요.",
+    "en": "Pick the same bottle to cancel.",
+    "ja": "同じ瓶を選んで取り消しましょう。",
+    "zh-CN": "再选同一瓶即可取消。",
+    "zh-TW": "再選同一瓶即可取消。"
+  },
+  "earned": {
+    "ko": "기념 핀을 받았어요",
+    "en": "Souvenir pin earned",
+    "ja": "記念ピンを獲得",
+    "zh-CN": "获得纪念徽章",
+    "zh-TW": "獲得紀念徽章"
+  },
+  "done": {
+    "ko": "체험을 마쳤어요",
+    "en": "Challenge complete",
+    "ja": "体験終了",
+    "zh-CN": "体验完成",
+    "zh-TW": "體驗完成"
+  },
+  "keep": {
+    "ko": "핀은 다음 회차에도 남아요. 내 방의 지도에 달아 보세요.",
+    "en": "Pins carry over to future runs. Choose one for the Seoul map in your room.",
+    "ja": "ピンは次のプレイにも引き継がれます。部屋のソウル地図に飾れます。",
+    "zh-CN": "徽章会保留到下个周目。选一枚别在房间的首尔地图上吧。",
+    "zh-TW": "徽章會保留到下個周目。選一枚別在房間的首爾地圖上吧。"
+  },
+  "lock": {
+    "ko": "이 계절에 이곳을 찾아 체험을 마치면 받아요.",
+    "en": "Visit in this season and finish the activity.",
+    "ja": "この季節に訪れて体験をクリアしましょう。",
+    "zh-CN": "在这个季节来这里完成体验即可获得。",
+    "zh-TW": "在這個季節來這裡完成體驗即可獲得。"
+  },
+  "silver": {
+    "ko": "은테 핀 · 힌트 없이 도전 코스를 마치면 금테로 바뀌어요.",
+    "en": "Silver rim · Clear Expert unaided for gold.",
+    "ja": "銀縁のピン。ヒントなしで上級をクリアすると金縁に。",
+    "zh-CN": "银边徽章 · 不用提示通过进阶挑战可升级为金边。",
+    "zh-TW": "銀邊徽章 · 不用提示通過進階挑戰可升級為金邊。"
+  },
+  "gilt": {
+    "ko": "금테 핀 · 도전 코스 완료",
+    "en": "Gold rim · Expert cleared",
+    "ja": "金縁のピン・上級クリア",
+    "zh-CN": "金边徽章 · 已通过进阶挑战",
+    "zh-TW": "金邊徽章 · 已通過進階挑戰"
+  },
+  "wear": {
+    "ko": "지도에 달기",
+    "en": "Pin to map",
+    "ja": "地図に飾る",
+    "zh-CN": "别在地图上",
+    "zh-TW": "別在地圖上"
+  },
+  "remove": {
+    "ko": "핀 떼기",
+    "en": "Remove pin",
+    "ja": "ピンを外す",
+    "zh-CN": "取下徽章",
+    "zh-TW": "取下徽章"
+  },
+  "pinned": {
+    "ko": "내 방에 있는 서울 지도에 달았어요.",
+    "en": "Pinned to the Seoul map in your room.",
+    "ja": "部屋のソウル地図に飾りました。",
+    "zh-CN": "已别在房间里的首尔地图上。",
+    "zh-TW": "已別在房間裡的首爾地圖上。"
+  },
+  "removed": {
+    "ko": "지도에서 뗐어요. 핀은 보관함에 있어요.",
+    "en": "Removed from the map and kept in your case.",
+    "ja": "地図から外してケースに戻しました。",
+    "zh-CN": "已取下，放回徽章盒。",
+    "zh-TW": "已取下，放回徽章盒。"
+  },
+  "browse": {
+    "ko": "가로는 봄부터 겨울까지, 세로는 동네별로 모았어요.",
+    "en": "Seasons run across. Each row is a neighbourhood.",
+    "ja": "横は春から冬まで、縦は街ごとに並んでいます。",
+    "zh-CN": "横排从春到冬，每行一个街区。",
+    "zh-TW": "橫排從春到冬，每列一個街區。"
+  },
+  "stall": {
+    "ko": "포장마차",
+    "en": "Food stall",
+    "ja": "屋台",
+    "zh-CN": "小吃摊",
+    "zh-TW": "小吃攤"
+  },
+  "cards": {
+    "ko": "엽서 가게",
+    "en": "Postcard shop",
+    "ja": "絵はがき店",
+    "zh-CN": "明信片店",
+    "zh-TW": "明信片店"
+  },
+  "station": {
+    "ko": "명동역",
+    "en": "Myeongdong Station",
+    "ja": "明洞駅",
+    "zh-CN": "明洞站",
+    "zh-TW": "明洞站"
+  }
+}

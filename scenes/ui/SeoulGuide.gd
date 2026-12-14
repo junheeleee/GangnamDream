@@ -7,6 +7,10 @@ signal photo_requested(index: int)
 const LOCALS := preload("res://systems/SeoulLocals.gd")
 const ALLEY := preload("res://scenes/ui/SeoulAlley.gd")
 var notebook: ALLEY
+const FAIR := preload("res://scenes/ui/SeoulFair.gd")
+const WEATHER := preload("res://scenes/ui/SeoulWeather.gd")
+var festival: FAIR
+const DAY := FAIR.PLAY
 const ALBUM := preload("res://systems/SeoulAlbum.gd")
 var room_season := ""
 const CITY := preload("res://systems/SeoulOuting.gd")
@@ -79,6 +83,7 @@ func _reset(next: String) -> void:
 		shade.color = Color(INK,.12 if next=="visit" else .59)
 		add_child(shade)
 		shade.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+		if next in ["visit","view","fair"]: WEATHER.install(self,week)
 		if next=="visit" and not SaveManager.get_setting("reduce_motion",false):
 			art.modulate.a = .45
 			art.create_tween().tween_property(art,"modulate:a",1.0,.28)
@@ -114,7 +119,7 @@ func _label(parent: Control, content: String, px := 19, color := CREAM, bold := 
 
 func _row(parent: Control) -> HBoxContainer:
 	var row := HBoxContainer.new()
-	row.add_theme_constant_override("separation",10)
+	UIStyle.override_constant(row,"separation",10)
 	parent.add_child(row)
 	return row
 
@@ -144,7 +149,7 @@ func _panel() -> VBoxContainer:
 	place.add_child(panel)
 	var box := VBoxContainer.new()
 	box.custom_minimum_size.x = 432
-	box.add_theme_constant_override("separation",12)
+	UIStyle.override_constant(box,"separation",12)
 	panel.add_child(box)
 	_label(box,stamp+"    /    "+CITY.line("free"),17,GOLD)
 	return box
@@ -170,14 +175,14 @@ func _map() -> void:
 	chart.draw.connect(_draw_marks)
 	var headline := _label(self,CITY.line("map"),37,CREAM,true)
 	_anchor(headline,Vector4(.033,.055,.33,.145))
-	var sub := _label(self,"S  E  O  U  L",17,GOLD)
-	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	_anchor(sub,Vector4(.31,.085,.565,.15))
-	var foot := _label(self,CITY.line("pause"),18,GRAY)
+	var pins:=_button(self,"pins",DAY.t("case")+"    %d / 16"%DAY.total(),_pin_case)
+	UIStyle.override_font_size(pins,"font_size",17)
+	_anchor(pins,Vector4(.341,.058,.573,.122))
+	var foot := _label(self,DAY.t("find"),17,GRAY)
 	_anchor(foot,Vector4(.035,.887,.57,.98))
 	var box := _panel()
 	preview = _art(box,"")
-	box.add_theme_constant_override("separation",9)
+	UIStyle.override_constant(box,"separation",9)
 	preview.custom_minimum_size.y = 153
 	title = _label(box,"",32,CREAM,true)
 	line = _label(box,"",20)
@@ -185,7 +190,7 @@ func _map() -> void:
 	counter = _label(box,"",18,GOLD)
 	note = _label(box,CITY.line("complete" if CITY.stamps()==4 else "collect"),17,GRAY)
 	note.custom_minimum_size.y = 53
-	_button(box,"travel",CITY.line("go"),_arrive,true)
+	_button(box,"travel",CITY.line("go"),_arrive)
 	_button(box,"more",M.line("more")+"    %d / 8" % M.unlocked(week),_list)
 	_button(box,"home",CITY.line("home"),_back)
 	for id in ["travel","more","home"]:
@@ -209,13 +214,17 @@ func _map() -> void:
 		var destinations: Array = [[2,2,3,3],[2,2,4,3],[0,1,1,0],[0,1,4,5]][i]
 		for side in 4:
 			var dest: String = (CITY.IDS+["travel","home"])[destinations[side]]
+			if side==SIDE_TOP and i in [1,2]: dest="pins"
 			pin.set_focus_neighbor(side,pin.get_path_to(items[dest]))
+	pins.focus_neighbor_left=pins.get_path_to(items.market)
+	pins.focus_neighbor_right=pins.get_path_to(items.travel)
 	_configure_return()
 	_select(district)
 	items[CITY.IDS[district]].grab_focus()
 
 
 func _configure_return() -> void:
+	items.pins.focus_neighbor_bottom=items.pins.get_path_to(items[CITY.IDS[district]])
 	for id in ["travel","more","home"]:
 		var btn: Button = items[id]
 		btn.focus_neighbor_left = btn.get_path_to(items[CITY.IDS[district]])
@@ -243,12 +252,15 @@ func _select(i: int) -> void:
 	var key: String = CITY.IDS[i]
 	title.text = "%02d   %s" % [i+1,CITY.line(key)]
 	line.text = CITY.line(key+"Intro")
+	var fair_title:=DAY.t(DAY.GAMES[i])
+	var lead:=DAY.t("guest" if DAY.guest(i,week) else DAY.SEASONS[DAY.season(week)])
+	note.text=lead+"    ·    "+fair_title+"\n"+CITY.line("complete" if CITY.stamps()==4 else "collect")
 	counter.text = CITY.line("stamp")+"    %d / 4       ·       %s   %d / 3" % [CITY.stamps(),CITY.line("stage"),CITY.rank_count(i)]
 	preview.texture = ImageRegistry.load_texture(ImageRegistry.get_background(CITY.BG[i]))
 	for j in 4:
 		var marker: Button = items[CITY.IDS[j]]
 		marker.text = ("✓  " if CITY.rank_count(j)>0 else "")+CITY.line(CITY.IDS[j])
-		marker.add_theme_color_override("font_color",Color(GOLD if i==j else CREAM))
+		UIStyle.override_color(marker,"font_color",Color(GOLD if i==j else CREAM))
 	_configure_return()
 	chart.queue_redraw()
 
@@ -262,12 +274,12 @@ func _visit(i: int,focus := "play") -> void:
 	district = i
 	trip_open = true
 	BGMPlayer.set_ambience(CITY.SOUNDS[i])
-	BGMPlayer.set_season_ambience(ALBUM.season_sound(week))
+	BGMPlayer.set_season_ambience("rain" if DAY.season(week)==1 else ALBUM.season_sound(week))
 	_reset("visit")
 	var key: String = CITY.IDS[i]
 	var box := _panel()
 	_label(box,CITY.line(key),34,CREAM,true)
-	box.add_theme_constant_override("separation",9)
+	UIStyle.override_constant(box,"separation",9)
 	var saved := CITY.walked(key,week) or CITY.remember(key,week)
 	var paid := CITY.bought(i,week)
 	_label(box,CITY.arrival(i,week),20)
@@ -276,7 +288,7 @@ func _visit(i: int,focus := "play") -> void:
 	var passed := CITY.rank_count(i)
 	var activity := CITY.line(key+"Game")
 	if i == CITY.MARKET: activity += "   ·   "+CITY.line("marketFree")
-	_button(box,"play",activity+"     %d / 3" % passed,_levels,true)
+	_button(box,"play",activity+"     %d / 3" % passed,_levels)
 	_button(box,"photo",CITY.line("photo"),_photo)
 	var price := LocaleManager.format_whole_won(CITY.PRICES[i])
 	if i == CITY.MARKET:
@@ -291,7 +303,8 @@ func _visit(i: int,focus := "play") -> void:
 	var footer:=_row(box)
 	_button(footer,"view",CITY.line("view"),_view)
 	_button(footer,"back",CITY.line("map"),_map)
-	items[focus].grab_focus()
+	if K.open_receipt(week): _invite_fair(i)
+	items[focus if items.has(focus) else "play"].grab_focus()
 
 
 func _boutique(focus := "") -> void:
@@ -499,7 +512,7 @@ func _levels() -> void:
 	_label(box,CITY.line(key+"Help"),20)
 	_label(box,CITY.line("rules"),18,GOLD)
 	var passed := CITY.rank_count(district)
-	box.add_theme_constant_override("separation",8)
+	UIStyle.override_constant(box,"separation",8)
 	_label(box,M.line(R.METRICS[district]),17,GOLD)
 	for i in 3:
 		var best := CITY.best(district,i)
@@ -627,7 +640,7 @@ func _result(points: int) -> void:
 	_label(box,CITY.line(CITY.IDS[district]+"Game"),29,CREAM,true)
 	_label(box,"%d / 100" % points,38,GOLD,true)
 	_label(box,CITY.line("best")+"   "+str(CITY.best(district,tier)),20)
-	box.add_theme_constant_override("separation",9)
+	UIStyle.override_constant(box,"separation",9)
 	if assisted: _label(box,M.line("practice"),18,GRAY)
 	elif not attempt.is_empty():
 		_label(box,M.line(R.METRICS[district]),17,GRAY)
@@ -652,6 +665,7 @@ func _result(points: int) -> void:
 
 func _back() -> void:
 	match mode:
+		"fair": festival._back()
 		"locals": notebook._back()
 		"map": leave.emit()
 		"visit": _map()
@@ -674,7 +688,7 @@ func _back() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if not is_visible_in_tree() or mode=="locals": return
+	if not is_visible_in_tree() or mode in ["locals","fair"]: return
 	if event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		_back()
@@ -723,7 +737,7 @@ func _list() -> void:
 	var count := M.unlocked(week)
 	invitation = clampi(invitation,0,maxi(0,count-1))
 	var box := _panel()
-	box.add_theme_constant_override("separation",7)
+	UIStyle.override_constant(box,"separation",7)
 	_label(box,M.line("more"),30,CREAM,true)
 	_label(box,M.line("years"),18,GRAY)
 	_postcard(M.CARDS[8+invitation])
@@ -899,3 +913,61 @@ func _after_locals(i: int) -> void:
 	else:
 		_out(LOCALS.SPOTS[i],together)
 		if items.has("locals"): items.locals.grab_focus()
+
+
+func _invite_fair(i: int) -> void:
+	var season:=DAY.season(week)
+	var on_right:=i==CITY.MARKET
+	var host:=PanelContainer.new()
+	add_child(host)
+	var left:=.571 if on_right else .040
+	_anchor(host,Vector4(left,.743,left+.39,.933))
+	UIStyle.beat_panel(host,Color(INK,.94),Vector4(22,15,22,15))
+	var column:=VBoxContainer.new()
+	host.add_child(column)
+	UIStyle.override_constant(column,"separation",6)
+	var lead:=DAY.t("guest" if DAY.guest(i,week) else DAY.SEASONS[season])
+	var desc:=DAY.t("rematch" if DAY.invited(i,week) else "offer")
+	_label(column,lead+"    /    "+desc,17,GOLD)
+	var button:=_button(column,"fair",DAY.t(DAY.GAMES[i]),_fair)
+	UIStyle.override_font_size(button,"font_size",18)
+	var pin:=i*4+season
+	button.draw.connect(func():
+		FAIR.ART.enamel(button,pin,Vector2(31,button.size.y/2.0),19,maxi(1,DAY.rank(pin))))
+	_label(column,DAY.t("localHint" if not LOCALS.regular(i,week) else "knownHint"),16,GRAY)
+	var side:=SIDE_RIGHT if on_right else SIDE_LEFT
+	for key in items:
+		if key=="fair" or key==("view" if on_right else "back"): continue
+		var control: Button=items[key]
+		control.set_focus_neighbor(side,control.get_path_to(button))
+	button.set_focus_neighbor(SIDE_LEFT if on_right else SIDE_RIGHT,button.get_path_to(items.play))
+	button.focus_neighbor_top=button.get_path_to(items.locals)
+	button.focus_neighbor_bottom=button.get_path_to(items.view)
+
+
+func _fair() -> void:
+	if mode!="visit" or not K.open_receipt(week): return
+	_reset("fair")
+	festival=FAIR.new()
+	festival.district=district
+	festival.week=week
+	festival.stamp=stamp
+	festival.closed.connect(_visit.bind(district,"fair"))
+	add_child(festival)
+
+
+func _pin_case() -> void:
+	if mode!="map" or not K.open_receipt(week): return
+	_reset("fair")
+	festival=FAIR.new()
+	festival.district=district
+	festival.week=week
+	festival.stamp=stamp
+	festival.case_only=true
+	festival.closed.connect(_case_back)
+	add_child(festival)
+
+
+func _case_back() -> void:
+	_map()
+	items.pins.grab_focus()

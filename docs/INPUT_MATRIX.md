@@ -4,6 +4,10 @@ Updated: 2026-12-14
 
 ## Month-end free time
 
+At the Han River, Seongsu and Gangnam, move left from the first activity to reach the seasonal activity. In Myeongdong move right. Use the D-pad, left stick or arrows to aim. South, Enter, Space or a click selects a square, bottle, junction or building. West or X starts practice with a hint or replays the lights. North or Y resets the attempt. With reduced motion the sequence stays on screen until you confirm. East or Esc goes back one level.
+
+On the map, move up from Myeongdong or Seongsu to open Souvenir pins. Rows are districts and columns are seasons, starting with spring. Select an earned pin to put it on the map in My room. Select it again to take it off. Leaving a game or the pin case restores the originating control.
+
 In My room, start on the Seoul map. Move down to the two columns of activities and rewards. East or Esc returns to the summary. The collection shows photos from all runs. The Seoul scrapbook only shows this run.
 
 Select People of Seoul during an outing. Move with the D-pad, left stick or arrow keys. Press South, Enter or Space to play the selected cell, or click it. West or X shows a hint. North or Y resets the board. East or Esc backs out one level. Returning from the notebook restores focus to People of Seoul. In Personal bests, open the Local notebook under Seoul. Choose a stamped location to set the map cover in My room. Select it again to restore the map.

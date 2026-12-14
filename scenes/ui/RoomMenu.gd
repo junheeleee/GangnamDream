@@ -139,6 +139,11 @@ static func _map_ink(c: Control,spot: int) -> void:
 	var a:=Color(BRAND.INK,.94)
 	var z:=Color(BRAND.INK,.12)
 	c.draw_polygon(PackedVector2Array([Vector2.ZERO,Vector2(w,0),Vector2(w,h),Vector2(0,h)]),PackedColorArray([a,z,z,a]))
+	var souvenir:=preload("res://systems/SeoulFairPlay.gd").selected()
+	if souvenir>=0:
+		var grade:=preload("res://systems/SeoulFairPlay.gd").rank(souvenir)
+		preload("res://scenes/ui/SeoulFairArt.gd").enamel(c,souvenir,Vector2(w*(.62 if spot>=0 else .8),h*.49),36,grade)
+		if spot<0: return
 	if spot>=0:
 		preload("res://scenes/ui/SeoulAlley.gd").seal(c,spot,Vector2(w*.82,h*.5),51,true)
 		return
