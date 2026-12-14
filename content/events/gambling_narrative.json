@@ -276,6 +276,8 @@
         "flags": [
           "race_mentor_truth_heard"
         ],
+        "result_background": "gukbap_restaurant_night",
+        "result_paragraph_backgrounds": ["gukbap_restaurant_night", "gukbap_restaurant_night", "subway"],
         "result_text": "{name}은 아저씨를 끌고 나왔다. 둘이 국밥집에 갔다.\n\n아저씨는 오랜만에 베팅 안 하고 집에 간다고 했다.\n\"고맙네, 젊은 친구.\" 그가 어색하게 웃었다.\n\n돌아오는 길, {name}은 생각했다. 저 사람의 20년 전이 나일 수도 있었다.\n그 이야기를 들었다는 것만으로도, 오늘은 헛걸음이 아니었다.",
         "follow_up_event": ""
       },

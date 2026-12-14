@@ -703,7 +703,7 @@
     "rarity": "uncommon",
     "weight": 1.0,
     "hidden": true,
-    "background": "street_day",
+    "background": "seoul_neighborhood_market",
     "portrait": "daeun_smile",
     "conditions": {
       "flag": "amusement_lost_child_helped",

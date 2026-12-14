@@ -81,6 +81,7 @@
         "flags": [
           "helped_failed_friend"
         ],
+        "result_paragraph_backgrounds": ["current_housing", "gukbap_restaurant_night", "gukbap_restaurant_night", "gukbap_restaurant_night"],
         "result_text": "\"밥이나 먹자.\"\n\n국밥집에서 만났다. 친구는 눈을 잘 못 마주쳤다.\n\"그때 거절해줘서 — 고맙다. 이상하지. 그 말 하려고 나왔다.\"\n\n헤어질 때 봉투를 쥐여줬다. 50만원. 빌려주는 게 아니라 주는 거라고 했다.\n\n보증은 거절했지만 친구는 거절하지 않았다.\n그 둘이 다른 거라는 걸 — 이제 둘 다 안다.",
         "follow_up_event": ""
       },

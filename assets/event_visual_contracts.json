@@ -1,11 +1,20 @@
 {
-  "version": 41,
+  "version": 42,
   "tag_coverage": [
     "climate",
     "season",
     "year_close"
   ],
   "contracts": [
+    {"id": "callback_amusement_child_reunion", "background": "seoul_neighborhood_market"},
+    {"id": "omakase_peer_invite", "background": "office", "choice_result_backgrounds": {"0": "seoul_omakase_counter"}},
+    {"id": "kx_coin_noraebang", "background": "coin_karaoke_booth", "choice_result_backgrounds": {"2": "gangnam_night"}},
+    {"id": "kx_claw_machine", "background": "station_claw_arcade"},
+    {"id": "jeongseon_big_loss_bus", "background": "jeongseon_casino_exterior", "paragraph_backgrounds": ["jeongseon_casino_exterior", "intercity_coach_window", "intercity_coach_window", "intercity_coach_window"], "choice_result_paragraph_backgrounds": {"0": ["intercity_coach_window"], "1": ["intercity_coach_window"]}},
+    {"id": "anxiety_parents_aging", "background": "dad_house", "choice_result_paragraph_backgrounds": {"0": ["dad_house", "intercity_coach_window"], "1": ["dad_house", "intercity_coach_window"]}},
+    {"id": "callback_rushed_to_father_moment", "background": "intercity_coach_window"},
+    {"id": "race_mentor_truth", "background": "racetrack_betting", "portrait": "tip_seller", "choice_result_backgrounds": {"0": "gukbap_restaurant_night"}, "choice_result_paragraph_backgrounds": {"0": ["gukbap_restaurant_night", "gukbap_restaurant_night", "subway"]}},
+    {"id": "callback_refused_first_line_year_end", "background": "current_housing", "choice_result_backgrounds": {"0": "police_evidence_reception"}},
     {"id": "kx_monsoon", "months": [6, 7], "background": "street_rainy", "portrait": "player_monsoon"},
     {"id": "kx_heatwave", "months": [7, 8], "background": "heatwave_city", "portrait": "player_heatwave"},
     {"id": "kx_cold_snap", "months": [1, 2, 12], "background": "cold_snap_street", "portrait": "player_cold_snap"},
@@ -416,9 +425,9 @@
     {"id": "arc_job_first_rejection", "background": "current_housing", "portrait": "player_sad"},
     {"id": "arc_pre_ending_winter", "background": "current_housing", "portrait": "player_tired"},
     {"id": "arc_temptation_clean", "background": "current_housing", "portrait": "player_normal"},
-    {"id": "butterfly_mystery_info_result_scam", "background": "current_housing", "portrait": null},
+    {"id": "butterfly_mystery_info_result_scam", "background": "current_housing", "portrait": null, "choice_result_backgrounds": {"1": "police_evidence_reception"}},
     {"id": "callback_guarantee_default", "background": "current_housing", "portrait": null},
-    {"id": "callback_guarantee_refused_news", "background": "current_housing", "portrait": null},
+    {"id": "callback_guarantee_refused_news", "background": "current_housing", "portrait": null, "choice_result_paragraph_backgrounds": {"0": ["current_housing", "gukbap_restaurant_night", "gukbap_restaurant_night", "gukbap_restaurant_night"]}},
     {"id": "callback_investment_lesson_echo", "background": "current_housing", "portrait": "sangchul_normal"},
     {"id": "callback_jeonse_auction_insured", "background": "current_housing", "portrait": null},
     {"id": "callback_kkondae_respect", "background": "current_workplace", "portrait": "player_normal"},

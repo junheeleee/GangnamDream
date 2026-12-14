@@ -74628,8 +74628,8 @@
         "target_sha256": "120dee6b7ee4cf815d1c3d368397ec96d987fa79f2e703976f04110b95fa1ca3"
       },
       "events:arc_daeun_wedding_prep:/choices/1/result_text": {
-        "source_sha256": "b2587eed1c2f2cf705b20f62d181e6fec09c7e4771eb705b29ca37b119490e7a",
-        "target_sha256": "f9f0888cb1675b88e5639b7154bbe33ee701f960159b0c88be39060b6c69032b"
+        "source_sha256": "77be9ba9ea3fdfaa76d5372b3729f20c52a6f24f1a76788404afdd63dce8070b",
+        "target_sha256": "0c9e49b8e49cd1bfca9ca130665176b585b0c7a4c757be62afad042461e12ce3"
       },
       "events:arc_daeun_wedding_prep:/choices/1/text": {
         "source_sha256": "9e9823215beb7884a62108fdc34ceca02b4307819b732cf476a6e83a8b00a25a",
@@ -130150,8 +130150,8 @@
         "target_sha256": "3d2cf2acd1b0ebf508b27de9c710caddf550589f7e92a82dc07007351977f135"
       },
       "events:arc_daeun_wedding_prep:/choices/1/result_text": {
-        "source_sha256": "b2587eed1c2f2cf705b20f62d181e6fec09c7e4771eb705b29ca37b119490e7a",
-        "target_sha256": "e4039ca99ef280137bc436d84948640ab0968a4384892a1db5975b25aa8e143f"
+        "source_sha256": "77be9ba9ea3fdfaa76d5372b3729f20c52a6f24f1a76788404afdd63dce8070b",
+        "target_sha256": "84e071a2048c8d4a87864ad7aeb657cfaaaff04fd246bf8ea83d5b7235c99f94"
       },
       "events:arc_daeun_wedding_prep:/choices/1/text": {
         "source_sha256": "9e9823215beb7884a62108fdc34ceca02b4307819b732cf476a6e83a8b00a25a",
@@ -192132,8 +192132,8 @@
         "target_sha256": "61bbd955673bb93ae1ff593eacadb947df048672a6445018ca3ae37807ec603b"
       },
       "events:arc_daeun_wedding_prep:/choices/1/result_text": {
-        "source_sha256": "b2587eed1c2f2cf705b20f62d181e6fec09c7e4771eb705b29ca37b119490e7a",
-        "target_sha256": "30d711f3bc8bf95f2e91310e3ebede0f02bdd36181991f4dfab2a93e7f3e4eca"
+        "source_sha256": "77be9ba9ea3fdfaa76d5372b3729f20c52a6f24f1a76788404afdd63dce8070b",
+        "target_sha256": "31264472f65f6508c8a45fd41fb45b7bdb484bf21189f5eb1a29d2c7054ff0c6"
       },
       "events:arc_daeun_wedding_prep:/choices/1/text": {
         "source_sha256": "9e9823215beb7884a62108fdc34ceca02b4307819b732cf476a6e83a8b00a25a",
@@ -241821,7 +241821,7 @@
       }
     }
   },
-  "accepted_sha256": "70be39624e1bea442401d4f64947fbfb9d3cc69eb9c9f8560b482497554c8f47",
+  "accepted_sha256": "7fe7cd378ac6fdc89b78eb2b4f5fe92d9928ca3a86a5ec73c2bf3ad8a78ef4c3",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {

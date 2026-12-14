@@ -724,8 +724,12 @@ func _apply_story_surface_palette(has_cg: bool = false, immediate: bool = false)
 	if _story_bg_material:
 		# Reusable locations stay documentary. One-off CGs are the emotional
 		# reward surface, so they keep color until Black-route damage earns its removal.
-		_story_bg_material.set_shader_parameter("use_authored_exposure",
-			has_cg and _event_cg_id.begins_with("cg_romance_wedding_daeun_"))
+		# These night interiors already have their shadows painted in. Sampling
+		# them twice crushes detail in the booth and the seats by the window.
+		var preset: Dictionary = STORY_PRESENCE.SCENES.data.get(_event_background_id, {})
+		var authored_exposure := _event_cg_id.begins_with("cg_romance_wedding_daeun_") \
+			if has_cg else bool(preset.get("authored_exposure", false))
+		_story_bg_material.set_shader_parameter("use_authored_exposure", authored_exposure)
 		var base_desaturation := 0.12 if has_cg else 0.68
 		var black_desaturation := 0.76 if has_cg else 0.32
 		var white_clearance := 0.08 if has_cg else 0.38
@@ -7311,9 +7315,9 @@ func _maybe_change_event_background(paragraph_index: int) -> void:
 	_bg_img.texture = ImageRegistry.load_texture(path)
 	_apply_story_surface_palette(false)
 	_configure_living_scene()
-	# The bus-stop invitation is already outside. The indoor fridge and
-	# shoppers cannot follow it into the choice dock or a restored result.
-	if str(_current.get("id", "")) == "arc_daeun_02_regular":
+	# Location-driven ambience follows the rendered place on every prose
+	# cut. Authored sound sequences retain their own paragraph cues.
+	if BGMPlayer.scene_audio_intent_mode(str(_current.get("id", ""))) == "rendered_profile":
 		BGMPlayer.update_event_ambience(_current, "", bg_id)
 
 func _w8_result_background_for_page(page_index: int) -> String:
@@ -7376,7 +7380,14 @@ func _apply_authored_result_location(play_cut_cue: bool = false) -> void:
 			page_locations = choices[_pending_result_choice_index].get("result_paragraph_backgrounds", [])
 			if not page_locations.is_empty():
 				var source := _story_source_paragraph_index(_para_index)
-				background_id = str(page_locations[clampi(source, 0, page_locations.size() - 1)])
+				var location := str(page_locations[clampi(source, 0, page_locations.size() - 1)])
+				background_id = _resolve_story_background_id(location)
+				# Language switches rebuild the presentation even when the
+				# texture stays put. Do not mutate the registry's initial rule.
+				if _current_presentation.get("channel") == "narration" \
+						and _current_presentation.get("scene_location") != location:
+					_current_presentation = _current_presentation.duplicate()
+					_current_presentation["scene_location"] = location
 		var held := _hands_on_rule(event_id, "before_choices", _pending_result_choice_index, true)
 		var insert := str(held.get("params", {}).get("result_art", ""))
 		if not insert.is_empty():

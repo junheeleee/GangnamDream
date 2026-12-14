@@ -586,9 +586,9 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 | Portrait | `assets/characters/npc_daeun_home_calculator.png` | `daeun_home_calculator` | 1024x1536 | yes | `c67d1eadb701` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
 | Portrait | `assets/characters/npc_daeun_venue_relief.png` | `daeun_venue_relief` | 1024x1536 | yes | `25e3722acb84` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
 
-Inventory: 154 CG / 106 portraits / 165 backgrounds / 425 total.
+Inventory: 157 CG / 106 portraits / 170 backgrounds / 433 total.
 
-2026-12-14 개발본 ImageRegistry의 경로 기준이다. 위 전수표는 366행이다. 화면용 보조 그림 한 장을 포함하고, 사진용 시트 26장, 서울 활동용 시트 한 장과 연차용 시트 33장은 별도다. 서울 산책 16컷과 활동 4개, 연인 사진 32컷, 기록 기념사진 8컷은 실제 게임에서 시트의 각 영역을 따로 불러온다.
+2026-12-14 개발본 ImageRegistry의 경로 기준이다. 위 전수표는 371행이다. 화면용 보조 그림 한 장을 포함하고, 사진용 시트 26장, 서울 활동용 시트 한 장, 연차용 시트 33장과 부부 스케치 3장은 별도다. 서울 산책 16컷과 활동 4개, 연인 사진 32컷, 기록 기념사진 8컷은 실제 게임에서 시트의 각 영역을 따로 불러온다.
 
 서울 산책은 기존 한강·성수·명동·강남·남산의 그림과 대조한 AI 생성 원화 4장이다. 각 1536×1024 시트에서 4칸을 분리해 보여 준다. 독립 시각 검수 `visual_review`가 원본 16컷과 적용 화면을 확인했다. 원화 SHA-256 앞 10자는 한강 `fc6294c8cc`, 도심 `4107cdd642`, 북쪽 `cc7909aac5`, 남쪽 `006edfcf7d`다. 명동 아래 인쇄 흔적은 표시 영역에서 제외하고 겨울밤 문구를 보정해 재확인했다. 실제 출력은 엽서 크기다. 해상도 기준의 확대 부담은 유지한다.
 
@@ -647,17 +647,21 @@ Inventory: 154 CG / 106 portraits / 165 backgrounds / 425 total.
 - 장면 계층 — T2 만남·회수, T3 후일담.
 - 닫는 것 — 초상·이름·배지 조기 노출, 선택 후 잔상, 표정 변경 시 재등장, 인사말·기차표 삽입 뒤 위치 오류. 이야기 경로 폐쇄 0.
 - Godot 자동 재생 — CG 참조 52건 포함 107사건, 언어별 171경로. KO 785, EN 810, JA 787, 중국어 간체·번체 각 785화면 상태. CG·초상 중첩 0, 언어별 장면 순서 차이 0. 한국어 전환 전후 화면과 KO·EN 기본 대화 캡처 별도 확인.
-- 집중 검사 — 23개월 부모님 20경로·언어 전환 8회, 190주 유품 60경로, 207주 제안 15경로, 5장 19사건·47선택. 배경 176개 연출·음향 목록 일치. 마트 재회는 다은을 숨겼으며 전용 마트 내부 원화가 없어 기존 거리 배경이 남는다.
+- 집중 검사 — 23개월 부모님 20경로·언어 전환 8회, 190주 유품 60경로, 207주 제안 15경로, 5장 19사건·47선택. 배경 176개 연출·음향 목록 일치. 마트 재회에서 다은을 숨겼다. 거리 배경은 [후속 작업](#장소-배경)에서 교체했다.
 - 승격 — [장면 표시 규칙](STORY_CONSISTENCY_SYSTEM.md#runtime-visual-grammar), [다은 복장](../assets/CHARACTER_VISUAL_BIBLE.md#kim-daeun), [편의점 동선](../assets/CONVENIENCE_STORE_VISUAL_BIBLE.md#regular-afternoon-and-night-return). 일회성 — 검사용 분기 이력과 화면 비교. 별도 품질 판정 대기.
 
 ### 장소 배경
 
-[~] 착수 — 844 C6 본편. 직접 방문한 장소와 화면 일치, 선택별 이동 검사. 만지는 파일: CLAUDE.md, docs/CODEX_QUEUE.md, docs/WORK_LOG.md, docs/queue_active/ORDER-844.md, docs/ART_AI_AUDIT.md, autoloads/ImageRegistry.gd, assets/event_visual_contracts.json, content/meta/story_rules.json, content/meta/scene_presence.json, assets/scene_audio_manifest.json, assets/scene_direction_manifest.json, tools/scene_direction_catalog.py, tools/art_resolution_baseline.json, tools/art_master_manifest.json, tools/StoryPresenceCheck.gd, tools/ScreenshotQA.gd, content/events/arc_date_milestones.json, content/events/social_independence.json, assets/backgrounds/seoul_neighborhood_market.png, assets/backgrounds/seoul_neighborhood_market.png.import, assets/backgrounds/seoul_omakase_counter.png, assets/backgrounds/seoul_omakase_counter.png.import
+[x] 2026-12-14 · 844 C6 · 11사건의 장소, 1사건의 결혼식 좌석. 외부 배포·출시 승인 0.
 
-[~] 추가 범위 — 시외버스·노래방·인형뽑기·국밥집·경찰서. 만지는 파일: content/events/korea_experience.json,content/events/anxiety_events.json,content/events/life_events.json,content/events/callback_events_10.json,content/events/callback_events.json,content/events/butterfly_events.json,content/events/gambling_narrative.json,content/events/callback_events_5.json,scenes/StoryMode.gd,tools/event_visual_contract_check.py,assets/backgrounds/intercity_coach_window.png,assets/backgrounds/intercity_coach_window.png.import,assets/backgrounds/coin_karaoke_booth.png,assets/backgrounds/coin_karaoke_booth.png.import,assets/backgrounds/station_claw_arcade.png,assets/backgrounds/station_claw_arcade.png.import
-
-[~] 추가 범위 — 상철 통화 장소와 결혼식 좌석 대사. 만지는 파일: content/meta/exposed_event_state_contracts.json,content/events/arc_daeun_married.json,content/events_en/arc_daeun_married.json,content/events_ja/arc_daeun_married.json,content/events_zh-CN/arc_daeun_married.json,content/events_zh-TW/arc_daeun_married.json,content/meta/full_game_localization.json
-
-[~] 시간 전제 인용 갱신 — 만지는 파일: content/meta/scene_presuppositions.json
-
-[~] 배경 수와 장면 데이터 지문 대조 — 만지는 파일: content/meta/release_content_inventory.json, docs/CONTENT_RATING_INVENTORY.md
+- 도달 경로 — `LOCATION_PARITY_OK 195 1017`, `TRACE_DONE 39 pages=201 views=46 issues=0` (KO), `TRACE_DONE 39 pages=213 views=46 issues=0` (EN). 사건·주차를 주입하고 StoryMode에서 본문과 결과를 진행했다.
+- 생산자 ↔ 독자 — `content/events/life_events.json:4321` ↔ `scenes/StoryMode.gd:7300`, `content/events/social_independence.json:395` ↔ `tools/StoryPresenceCheck.gd:418`.
+- 바꾸는 상태 — 마트·코인노래방·인형뽑기·오마카세·시외버스 배경 0→5. 국밥집·귀갓길·경찰서 기존 원화 재사용. 행사비·호감도·주차·조건 변경 0.
+- 포기 시 잃는 것 — `omakase_peer_invite` W20+ 0번만 카운터, 1·2번은 사무실. `callback_amusement_child_reunion` W40+ 유실 아동을 도운 이력.
+- 서사 위치 — 1장 이후 생활·직장·가족, 5장 결혼 준비. 동료 초대·가족 대화 T2, 재회·귀가 T3.
+- 장면 계층 — T2 선택·이동, T3 후일담. 결혼 준비는 카페·다은 초상·견적 3갈래를 유지하고 5언어 모두 어른들이 오가기 편한 두 자리를 부탁한다. 사별 뒤 특정인의 참석을 단정하지 않는다.
+- 닫는 것 — 실내에 남던 거리와 계절음, 귀가 후 남던 경마장 인물, 초대 거절 후 이동 위험. 진행 경로 폐쇄 0.
+- 원화 — 내장 이미지 생성, 기준 5장과 대조한 해시·소품·장소 구조는 전수표. 1586×992 원본 유지. 정확한 16:10 대비 세로 0.75픽셀 차이로 비율 경고 5건. KO 1280×800·EN 960×600 자막·크롭 대조. 노래방·오마카세·버스·국밥집은 원화 명암을 사용해 그림자가 두 번 곱해지는 현상을 막았다.
+- Godot — 12사건 39경로 × 5언어. JA·간체·번체 각 201화면 상태. 장소·초상·음향 키·계절음 비교. `STORY_PRESENCE_CHECK_OK` 결과 위치 12개 재구성·KO/EN 전환. `DAEUN_STORE_AUDIO_OK paths=15 cold_result_v4=30 night_followup=5 full_owner=1`. 연속 청취·사람 플레이 별도.
+- 출시 목록 — 기존 스케치 3장과 신규 배경 5장 반영. 심의 후보 7축 ID·건수 변동 0. 원문과 연출 변경에 따른 내용 지문 6개 갱신. 기존 공개판 자료 보존.
+- 다음 — 장소가 자동 추정되는 대사 중 귀향·환승·도착 시점부터 확인. `story_hometown_nostalgia` 생존·사별 분기는 TV 속 터미널과 직접 방문을 구분한다.

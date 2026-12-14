@@ -4318,6 +4318,7 @@
     "description": "정선 카지노에서 나왔다.\n\n버스를 탔다.\n창문 밖으로 산이 흐른다.\n\n오늘 날린 돈을 머릿속으로 계산한다.\n그 숫자를 계속 다시 센다.\n\n다를 것도 없다. 결국 같은 숫자다.",
     "category": "gambling",
     "background": "jeongseon_casino_exterior",
+    "paragraph_backgrounds": ["jeongseon_casino_exterior", "intercity_coach_window", "intercity_coach_window", "intercity_coach_window"],
     "rarity": "uncommon",
     "weight": 2.0,
     "hidden": false,
@@ -4340,6 +4341,7 @@
         },
         "flags": [],
         "follow_up_event": "",
+        "result_paragraph_backgrounds": ["intercity_coach_window"],
         "result_text": "그렇게 결론 내렸다.\n\n어느 정도는 믿어지기도 했다.\n완전히는 아니었지만.\n\n버스가 터미널에 도착할 때까지 {name}은 폰을 꺼내지 않았다."
       },
       {
@@ -4352,6 +4354,7 @@
           "jeongseon_quit_vow"
         ],
         "follow_up_event": "",
+        "result_paragraph_backgrounds": ["intercity_coach_window"],
         "result_text": "그 말이 얼마나 유지될지는 모른다.\n\n하지만 지금 이 순간만큼은 진심이었다.\n\n버스가 출발했다. {name}은 눈을 감았다.\n산을 넘어가는 내내 잠이 오지 않았다."
       }
     ]

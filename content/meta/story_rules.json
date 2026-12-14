@@ -835,8 +835,9 @@
     "callback_ignored_hyunsu_warning_echo": {"presentation": {"channel": "memory", "scene_location": "convenience_night", "remote_actor": "hyunsu", "remote_location": "past", "portrait_role": "remote", "expected_portrait": "hyunsu"}},
     "callback_daeun_reason_confirmed_echo": {"presentation": {"channel": "memory", "scene_location": "gangnam_night", "remote_actor": "daeun", "remote_location": "past", "portrait_role": "remote", "expected_portrait": "daeun_smile"}},
     "callback_daeun_asked_finally_echo": {"presentation": {"channel": "memory", "scene_location": "street", "remote_actor": "daeun", "remote_location": "past", "portrait_role": "remote", "expected_portrait": "daeun_normal"}},
-    "callback_amusement_child_reunion": {"presentation": {"channel": "narration", "scene_location": "street_day", "portrait_role": "none", "nameplate_role": "hidden"}},
+    "callback_amusement_child_reunion": {"presentation": {"channel": "narration", "scene_location": "seoul_neighborhood_market", "portrait_role": "none", "nameplate_role": "hidden"}},
     "callback_impressed_jiyeon_mother_echo": {"presentation": {"channel": "narration", "scene_location": "cafe", "portrait_role": "none", "nameplate_role": "hidden"}},
+    "race_mentor_truth": {"presentation": {"channel": "in_person", "scene_location": "racetrack_betting", "participants": ["player", "tip_seller"], "portrait_role": "present", "expected_portrait": "tip_seller", "result_channels": {"0": "narration"}}},
     "callback_race_mentor_truth_echo": {"presentation": {"channel": "narration", "scene_location": "racetrack_betting", "portrait_role": "none", "nameplate_role": "hidden"}},
     "arc_y1_new_room_first_month": {
       "logic": {
@@ -4522,6 +4523,7 @@
     "butterfly_mystery_info_result_scam": {
       "presentation": {
         "channel": "narration",
+        "result_channels": {"1": "narration"},
         "scene_location": "current_housing",
         "portrait_role": "none",
         "expected_background": "current_housing",

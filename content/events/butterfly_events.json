@@ -180,6 +180,8 @@
           "mystery_info_resolved",
           "mystery_info_reported"
         ],
+        "result_background": "police_evidence_reception",
+        "result_ambience": "intentional_silence",
         "result_text": "경찰서에 갔다. 진술서를 썼다.\n\n하지만 남자의 인상착의만으로는 추적이 어렵다고 했다.\n비슷한 피해 사례가 여럿 있다고.\n\n50만원 돌려받을 가능성은 낮았다.\n그래도 말은 했다.",
         "follow_up_event": ""
       }

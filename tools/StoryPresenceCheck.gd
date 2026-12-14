@@ -36,6 +36,8 @@ func _run() -> void:
 		return
 	if not await _check_cut_continuity():
 		return
+	if not await _check_visited_locations():
+		return
 	if not await _check_in_person_reset():
 		return
 
@@ -47,7 +49,7 @@ func _run() -> void:
 	LocaleManager.language = _original_language
 	DataRegistry.reload()
 	await preload("res://tools/AudioMixClock.gd").stop_and_drain(get_tree())
-	print("STORY_PRESENCE_CHECK_OK father_memory=narrated phone=remote message=local casino_invite=remote casino_reply=internal casino_arrival=full hyunsu_message=remote hyunsu_meet=full memory=inset ktx=memory in_person=full en=clean")
+	print("STORY_PRESENCE_CHECK_OK father_memory=narrated phone=remote message=local casino_invite=remote casino_reply=internal casino_arrival=full hyunsu_message=remote hyunsu_meet=full memory=inset ktx=memory in_person=full en=clean locations=restore")
 	get_tree().quit(0)
 
 func _check_narrated_father_memory_ko() -> bool:
@@ -409,6 +411,58 @@ func _check_cut_continuity() -> bool:
 	if _story._story_transition_inset.visible:
 		return _fail("A phone border survived the cut")
 	await _remove_story()
+	return true
+
+# The place, speaker and room tone must agree even when loading straight into
+# a result. The same invite has two branches that never leave the office.
+func _check_visited_locations() -> bool:
+	var market := "seoul_neighborhood_market"
+	_story = await _boot_story("callback_amusement_child_reunion")
+	if _story == null:
+		return false
+	if _story._bg_img.texture.resource_path != ImageRegistry.get_background(market) \
+			or BGMPlayer._current_ambience_key != "convenience" or _story._portrait_frame.visible:
+		return _fail("The child reunion needs the supermarket without a companion")
+	await _remove_story()
+	for sample in [
+		["kx_coin_noraebang", 1, 0, "coin_karaoke_booth", ""],
+		["kx_claw_machine", 0, 0, "station_claw_arcade", ""],
+		["omakase_peer_invite", 0, 0, "seoul_omakase_counter", "cafe"],
+		["omakase_peer_invite", 1, 0, "office", "office"],
+		["omakase_peer_invite", 2, 0, "office", "office"],
+		["jeongseon_big_loss_bus", 1, 0, "intercity_coach_window", "car"],
+		["anxiety_parents_aging", 0, 0, "dad_house", "family_home"],
+		["anxiety_parents_aging", 0, 1, "intercity_coach_window", "car"],
+		["anxiety_parents_aging", 2, 1, "dad_house", "family_home"],
+		["callback_guarantee_refused_news", 0, 1, "gukbap_restaurant_night", "hoesik"],
+		["race_mentor_truth", 0, 2, "subway", "subway"],
+		["butterfly_mystery_info_result_scam", 1, 0, "police_evidence_reception", ""],
+	]:
+		_story = await _boot_story(sample[0])
+		if _story == null:
+			return false
+		_story._restore_story_result({
+			"pending_result_choice_index": sample[1],
+			"source_paragraph_index": sample[2],
+			"source_text_progress": 0.0,
+		})
+		for language in ["ko", "en", "ko"]:
+			_story._finish_story_scene_transition()
+			_story._set_story_language(language)
+			var original_shadows: bool = sample[3] in [
+				"intercity_coach_window", "coin_karaoke_booth", "seoul_omakase_counter", "gukbap_restaurant_night"
+			]
+			if _story._story_bg_material.get_shader_parameter("use_authored_exposure") != original_shadows:
+				return _fail("Wrong shadow treatment in %s" % sample[3])
+			if _story._event_background_id != sample[3] \
+					or _story._bg_img.texture.resource_path != ImageRegistry.get_background(sample[3]) \
+					or BGMPlayer._current_ambience_key != sample[4] or not BGMPlayer._current_season_key.is_empty():
+				return _fail("Location on restore %s/%s: %s, %s" % [sample, language, _story._event_background_id, BGMPlayer._current_ambience_key])
+			if _story._communication_badge.visible or _story._portrait_remote_inset \
+					or (_story._current_presentation.get("channel") == "narration" and (
+						_story._portrait_frame.visible or _story._current_presentation.get("scene_location") != sample[3])):
+				return _fail("Previous speaker or location on restore %s/%s" % [sample, language])
+		await _remove_story()
 	return true
 
 func _boot_story(event_id: String) -> Node:

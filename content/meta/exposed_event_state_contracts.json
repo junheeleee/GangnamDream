@@ -1037,6 +1037,7 @@
       "relationship"
     ],
     "arc_opp_sangchul_lose": [
+      "housing",
       "location",
       "relationship"
     ],
@@ -1046,6 +1047,7 @@
     ],
     "arc_opp_sangchul_win": [
       "employment",
+      "housing",
       "location",
       "relationship"
     ],

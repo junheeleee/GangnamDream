@@ -90,7 +90,7 @@ def main() -> int:
         if event is None:
             errors.append(f"contract references missing event: {event_id}")
             continue
-        for field in ("background", "portrait", "portrait_reveal_paragraph", "cg"):
+        for field in ("background", "paragraph_backgrounds", "portrait", "portrait_reveal_paragraph", "cg"):
             if field not in contract:
                 continue
             expected = contract[field]
@@ -167,6 +167,18 @@ def main() -> int:
                             f"{event_id} choice {choice_index} expected "
                             f"result_cg_reveal_paragraph={expected_reveal!r}, got {actual_reveal!r}"
                         )
+        if "choice_result_paragraph_backgrounds" in contract:
+            expected_cuts = contract["choice_result_paragraph_backgrounds"]
+            actual_cuts = {
+                str(index): choice["result_paragraph_backgrounds"]
+                for index, choice in enumerate(event.get("choices", []))
+                if "result_paragraph_backgrounds" in choice
+            }
+            if not expected_cuts or expected_cuts != actual_cuts:
+                errors.append(
+                    f"{event_id} expected result paragraph locations {expected_cuts!r}, "
+                    f"got {actual_cuts!r}"
+                )
         if "choice_result_backgrounds" in contract:
             expected_results = contract["choice_result_backgrounds"]
             if not isinstance(expected_results, dict) or not expected_results:

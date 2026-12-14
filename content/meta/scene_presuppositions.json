@@ -2109,11 +2109,11 @@
    "checks": []
   },
   "story_one_half_year": {
-   "reviewed": "2026-12-10",
+   "reviewed": "2026-12-14",
    "checks": [
     {
      "kind": "time",
-     "quote": "18개월.",
+     "quote": "1년 반",
      "require": [
       {
        "path": "week",

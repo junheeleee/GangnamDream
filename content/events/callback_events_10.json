@@ -335,6 +335,7 @@
   },
   {
     "id": "callback_rushed_to_father_moment",
+    "background": "intercity_coach_window",
     "title": "달려간 뒤",
     "description": "소식 듣고 무작정 달려갔던 그날.\n아버지는 예상보다 괜찮으셨다.\n집으로 돌아오는 버스에서, {name}은 풀려 있던 신발 끈을 그제야 다시 묶었다.",
     "category": "family",
