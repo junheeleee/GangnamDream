@@ -715,3 +715,5 @@ Inventory: 157 CG / 109 portraits / 175 backgrounds / 441 total.
 [~] 추가 범위 — 만지는 파일: content/events_ja/life_events.json,content/events_zh-CN/life_events.json,content/events_zh-TW/life_events.json
 
 [~] 추가 범위 — 만지는 파일: tools/demo_localization_scope.py
+
+[~] 추가 범위 — 만지는 파일: assets/backgrounds/jiyeon_sedan_night_interior.png
