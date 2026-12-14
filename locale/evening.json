@@ -182,11 +182,11 @@
     "zh-TW": "同一個月的四週都付清生活費。"
   },
   "amberHint": {
-    "ko": "사진 산책에서 서로 다른 사진을 4장 찍으세요.",
-    "en": "Take four different photos on your walks.",
-    "ja": "ソウルの違う風景を4枚撮る。",
-    "zh-CN": "在首尔拍下四种不同景物。",
-    "zh-TW": "在首爾拍下四種不同景物。"
+    "ko": "‘서울 사진 찍기’에서 서로 다른 사진을 4장 모으세요.",
+    "en": "Collect 4 different shots in Photograph Seoul.",
+    "ja": "「ソウルで写真を撮る」で違う写真を4枚集める。",
+    "zh-CN": "在“拍摄首尔”中收集4张不同的照片。",
+    "zh-TW": "在「拍攝首爾」中收集4張不同的照片。"
   },
   "silverHint": {
     "ko": "주식을 팔아 수수료를 뺀 뒤에도 수익을 내세요.",
@@ -560,11 +560,11 @@
     "zh-TW": "拍下捷運空位和車門。"
   },
   "eightSet": {
-    "ko": "사진 산책에서 서로 다른 사진을 8장 모으세요.",
-    "en": "Collect eight different Seoul photos.",
-    "ja": "ソウル散歩の写真を8枚集める。",
-    "zh-CN": "收集八张首尔散步照片。",
-    "zh-TW": "收集八張首爾散步照片。"
+    "ko": "‘서울 사진 찍기’에서 서로 다른 사진을 8장 모으세요.",
+    "en": "Collect 8 different shots in Photograph Seoul.",
+    "ja": "「ソウルで写真を撮る」で違う写真を8枚集める。",
+    "zh-CN": "在“拍摄首尔”中收集8张不同的照片。",
+    "zh-TW": "在「拍攝首爾」中收集8張不同的照片。"
   },
   "daeun_hometown_warm": {
     "ko": "연두색 셔츠",
@@ -735,11 +735,11 @@
     "zh-TW": "「你衣領折進去了。別動，我幫你弄。」"
   },
   "photoWalk": {
-    "ko": "사진 산책",
-    "en": "Photo walk",
-    "ja": "写真散歩",
-    "zh-CN": "摄影散步",
-    "zh-TW": "攝影散步"
+    "ko": "서울 사진 찍기",
+    "en": "Photograph Seoul",
+    "ja": "ソウルで写真を撮る",
+    "zh-CN": "拍摄首尔",
+    "zh-TW": "拍攝首爾"
   },
   "trip_seongsu": {
     "ko": "성수",

@@ -20,6 +20,12 @@ var pose := 0
 var page := ""
 var section := 1
 var room_ambience := ""
+var room_season := ""
+const ALBUM := preload("res://systems/SeoulAlbum.gd")
+var print_music := false
+var snapshot: Dictionary = {}
+var prints: Array[Dictionary] = []
+var print_index := 0
 var district := 0
 var visiting := false
 const GUIDE := preload("res://scenes/ui/SeoulGuide.gd")
@@ -54,6 +60,7 @@ var from_records := -1
 
 func _ready() -> void:
 	room_ambience = BGMPlayer._current_ambience_key
+	room_season = BGMPlayer._current_season_key
 	name = "EveningRoom"
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	mouse_filter = MOUSE_FILTER_STOP
@@ -61,14 +68,25 @@ func _ready() -> void:
 	_home()
 
 
+func _end_print_music() -> void:
+	if print_music and BGMPlayer._music_mode=="punctuation" and BGMPlayer._current_key=="wonder":
+		BGMPlayer.enter_ambient_bed(.55)
+	print_music=false
+
+
 func _exit_tree() -> void:
-	if visiting: BGMPlayer.set_ambience(room_ambience)
+	_end_print_music()
+	if visiting:
+		BGMPlayer.set_ambience(room_ambience)
+		BGMPlayer.set_season_ambience(room_season)
 
 
 func _begin(mode: String) -> void:
+	if mode!="folio": _end_print_music()
 	page = mode
 	items.clear()
 	for node in get_children():
+		if not snapshot.is_empty() and node==trip: continue
 		remove_child(node)
 		node.queue_free()
 	set_process(mode == "camera")
@@ -160,6 +178,7 @@ func _portrait() -> void:
 
 
 func _home() -> void:
+	snapshot.clear()
 	_begin("home")
 	look = K.outfit()
 	_portrait()
@@ -168,19 +187,15 @@ func _home() -> void:
 	var box := _card(K.line("evening"))
 	box.add_theme_constant_override("separation",7)
 	_text(box,K.line("pause"),20,MUTED)
-	var pin := K.pinned()
-	if not pin.is_empty():
-		var photo := _picture(box,K.picture(pin))
-		photo.custom_minimum_size.y = 84
-		if pin in P.PHOTOS: photo.texture_filter = TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
-		_border(photo,K.ornament("border"))
-		_text(box,K.line("framed")+"   ·   "+_caption(pin),17,GOLD)
+	_desk()
 	box.add_child(HSeparator.new())
 	var tally := K.collection()
 	_button(box,"walk",K.line("walk")+"      %d / 4" % GUIDE.CITY.stamps(),_travel,true)
 	_button(box,"dress",K.line("wardrobe")+"      %d / %d    ·    %d%%" % [tally.x,tally.y,100*tally.x/tally.y],_dress)
-	_button(box,"camera",K.line("photoWalk")+"      %d / %d" % [K.walk_ids().size(),K.SUBJECTS.size()],_places)
-	_button(box,"album",K.line("album")+"      %d" % K.album().size(),_album)
+	_button(box,"camera",K.line("photoWalk")+"   ·   "+ALBUM.line("street")+"   %d / %d" % [K.walk_ids().size(),K.SUBJECTS.size()],_places)
+	var shelf_photos := _row(box)
+	_button(shelf_photos,"album",ALBUM.line("shelf")+"   %d" % K.album().size(),_album)
+	_button(shelf_photos,"folio",ALBUM.line("title")+"   %d" % ALBUM.pages(week).size(),_open_book)
 	var contacts := CONTACTS.roster(week)
 	if not contacts.is_empty():
 		var fresh := contacts.filter(func(id): return CONTACTS.offer(id,week)!="").size()
@@ -198,7 +213,7 @@ func _home() -> void:
 	_button(shelf,"records",K.WALKS.line("records"),_records)
 	_reward_button(shelf,-1)
 	_button(box,"bill",K.line("bill"),_back,true)
-	_focus(["dress","walk","album","lover","camera","records","prizes","contacts"][section])
+	_focus(["dress","walk","album","lover","camera","records","prizes","contacts","folio"][section])
 
 
 const CONTACTS := preload("res://systems/MonthVisits.gd")
@@ -556,6 +571,8 @@ func _travel(reopen := false) -> void:
 	trip.district = district
 	trip.reopen = reopen
 	trip.ambiance = room_ambience
+	trip.room_season = room_season
+	trip.snapshot.connect(_on_snapshot)
 	trip.leave.connect(_return_home)
 	trip.photo_requested.connect(_local_photo)
 	add_child(trip)
@@ -631,10 +648,11 @@ func _camera(id: String) -> void:
 	add_child(bg)
 	bg.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	var shell := AspectRatioContainer.new()
-	shell.ratio = 1.6
+	var image: Texture2D = ImageRegistry.load_texture(ImageRegistry.get_background(K.place(id))) if snapshot.is_empty() else K.WALKS.picture(id)
+	shell.ratio = image.get_size().aspect()
 	add_child(shell)
 	_position(shell,0,.105,1,.875)
-	view = _picture(shell,ImageRegistry.load_texture(ImageRegistry.get_background(K.place(id))))
+	view = _picture(shell,image)
 	view.mouse_filter = MOUSE_FILTER_STOP
 	view.gui_input.connect(_point)
 	corners = Control.new()
@@ -642,7 +660,7 @@ func _camera(id: String) -> void:
 	corners.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	corners.mouse_filter = MOUSE_FILTER_IGNORE
 	corners.draw.connect(_finder)
-	var nameplate := _text(self,K.line(id),25,TEXT,true)
+	var nameplate := _text(self,_subject(),23,TEXT,true)
 	_position(nameplate,.045,.027,.43,.105)
 	aim_help = _text(self,"",18,MUTED)
 	aim_help.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
@@ -677,9 +695,17 @@ func _point(event: InputEvent) -> void:
 		view.accept_event()
 
 
+func _subject() -> String:
+	return K.line(current) if snapshot.is_empty() else ALBUM.line(current+snapshot.pick)
+
+
+func _in_focus() -> bool:
+	return K.matches(current,aim) if snapshot.is_empty() else ALBUM.matches(current,snapshot.pick,aim)
+
+
 func _move(pos: Vector2) -> void:
 	aim = K.constrain(pos)
-	sign.text = K.line("found") if K.matches(current,aim) else ""
+	sign.text = K.line("found") if _in_focus() else ""
 	corners.queue_redraw()
 
 
@@ -690,12 +716,12 @@ func _finder() -> void:
 	for strip in [Rect2(0,0,extent.x,rect.position.y),Rect2(0,rect.end.y,extent.x,extent.y-rect.end.y),
 			Rect2(0,rect.position.y,rect.position.x,rect.size.y),Rect2(rect.end.x,rect.position.y,extent.x-rect.end.x,rect.size.y)]:
 		corners.draw_rect(strip,shade)
-	var ink := BRAND.GOLD if K.matches(current,aim) else BRAND.PAPER
+	var ink := BRAND.GOLD if _in_focus() else BRAND.PAPER
 	corners.draw_rect(rect,ink,false,2)
 	var center := rect.get_center()
 	corners.draw_circle(center,8,ink,false,2,true)
 	if guide:
-		var target: Vector2 = K.SUBJECTS[current]*extent
+		var target: Vector2 = (K.SUBJECTS[current] if snapshot.is_empty() else ALBUM.spot(current,snapshot.pick))*extent
 		corners.draw_arc(target,extent.y*.082,0,TAU,64,BRAND.GOLD,3,true)
 
 
@@ -705,15 +731,39 @@ func _guide() -> void:
 
 
 func _shoot() -> void:
-	if not K.matches(current,aim):
+	if not _in_focus():
 		sign.text = K.line("miss")
 		return
 	_begin("review")
-	var crop := AtlasTexture.new()
-	crop.atlas = ImageRegistry.load_texture(ImageRegistry.get_background(K.place(current)))
-	crop.region = Rect2((aim-K.FRAME_SIZE/2)*crop.atlas.get_size(),K.FRAME_SIZE*crop.atlas.get_size())
-	_position(_picture(self,crop),.055,.15,.52,.85)
-	var box := _card(K.line(current))
+	var crop: AtlasTexture
+	if snapshot.is_empty():
+		crop = AtlasTexture.new()
+		crop.atlas = ImageRegistry.load_texture(ImageRegistry.get_background(K.place(current)))
+		crop.region = Rect2((aim-K.FRAME_SIZE/2)*crop.atlas.get_size(),K.FRAME_SIZE*crop.atlas.get_size())
+	else:
+		crop = ALBUM.crop(current,aim)
+	if snapshot.is_empty():
+		_position(_picture(self,crop),.055,.15,.52,.85)
+	else:
+		# The subject is only part of an illustration. Keep it print sized.
+		var frame := _photo_panel(self,BRAND.PAPER,14)
+		_position(frame,.135,.275,.44,.66)
+		var column := VBoxContainer.new()
+		frame.add_child(column)
+		var image := _picture(column,crop)
+		image.size_flags_vertical=SIZE_EXPAND_FILL
+		var caption := _text(column,stamp+"    ·    "+K.WALKS.line(current),18,BRAND.INK_HEX,true)
+		caption.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	var box := _card(_subject())
+	if not snapshot.is_empty():
+		_text(box,ALBUM.place(current)+"    ·    "+ALBUM.who(snapshot.pid),19,GOLD)
+		_text(box,ALBUM.quote(snapshot),21,TEXT)
+		hint = _text(box,"",18,GOLD)
+		_button(box,"keep",ALBUM.line("save"),_keep,true)
+		_button(box,"again",K.line("again"),_camera.bind(current))
+		_button(box,"back",K.line("back"),_back)
+		_focus("keep")
+		return
 	hint = _text(box,K.line(K.place(current)),20,MUTED)
 	_button(box,"keep",K.line("save"),_keep,true)
 	_button(box,"again",K.line("again"),_camera.bind(current))
@@ -722,10 +772,208 @@ func _shoot() -> void:
 
 
 func _keep() -> void:
+	if not snapshot.is_empty():
+		if page!="review" or not ALBUM.capture(current,snapshot.pid,snapshot.pick,week,aim):
+			hint.text=K.line("error")
+			return
+		var completed := not ALBUM.reverse(snapshot,week).is_empty()
+		AudioManager.play("document_stamp" if completed else "ink_move",-7)
+		if completed and BGMPlayer._music_mode=="ambient" and BGMPlayer._current_key=="" and BGMPlayer.activity_ambience_key()=="" and not BGMPlayer._is_ending:
+			print_music=true
+			BGMPlayer.play_punctuation("wonder")
+		_open_book(snapshot.code)
+		return
 	if not K.photograph(current,aim):
 		hint.text = K.line("error")
 		return
 	_album(current)
+
+
+# Leave the guide in the tree, hidden. Returning to the viewfinder must not
+# revisit a shop, charge the wallet, change companions or advance the receipt.
+func _on_snapshot(id: String, pid: String, pick: String) -> void:
+	if page!="travel" or pick not in ALBUM.SIDES or ALBUM.choice(id,pid,week)!=pick: return
+	if pid!="" and K.partner(week)!=pid: return
+	snapshot={"week":week,"id":id,"pid":pid,"pick":pick,"code":ALBUM.key(id,pid,pick)}
+	trip.hide()
+	if ALBUM.read(snapshot.code,week).is_empty(): _camera(id)
+	else: _open_book(snapshot.code)
+
+
+func _restore_trip() -> void:
+	_end_print_music()
+	var old := snapshot
+	snapshot={}
+	for node in get_children():
+		if node!=trip:
+			remove_child(node)
+			node.queue_free()
+	set_process(false)
+	page="travel"
+	items.clear()
+	trip.show()
+	if old.id=="noodle": trip._shop()
+	else: trip._out(old.id,old.pid)
+	if trip.items.has("souvenir"): trip.items.souvenir.grab_focus()
+
+
+func _open_book(code := "") -> void:
+	if snapshot.is_empty(): section=8
+	prints=ALBUM.pages(week)
+	print_index=0
+	for i in prints.size():
+		if prints[i].code==code: print_index=i
+	_show_print()
+
+
+func _turn_page(delta: int) -> void:
+	if prints.size()<2: return
+	print_index=posmod(print_index+delta,prints.size())
+	_show_print("prev" if delta<0 else "next")
+
+
+func _show_print(active := "") -> void:
+	_begin("folio")
+	var box := _card(ALBUM.line("title"))
+	if prints.is_empty():
+		_portrait()
+		_text(box,ALBUM.line("empty"),22,TEXT)
+		_button(box,"walk",K.line("walk"),_travel,true)
+		_button(box,"back",K.line("back"),_back)
+		_focus("walk")
+		return
+	var row := prints[print_index]
+	var other := ALBUM.reverse(row,week)
+	var pinned := ALBUM.pinned(week)
+	var framed: bool=pinned.get("code","") in [row.code,other.get("code","-")]
+	_print_mount(row,other)
+	var count := ALBUM.paired_count(prints,week)
+	var head := "%02d / %02d" % [print_index+1,prints.size()]
+	_text(box,head+"     ·     "+ALBUM.line("duos")+"   %d / %d"%[count,ALBUM.SUBJECTS.size()],18,GOLD)
+	_text(box,ALBUM.place(row.id)+"    ·    "+ALBUM.who(row.pid),24,TEXT,true)
+	_text(box,ALBUM.date(row.week)+"    "+K.WALKS.line(row.id+row.pick),19,MUTED)
+	_text(box,ALBUM.quote(row),22,TEXT)
+	hint=_text(box,ALBUM.advice(row,week,not other.is_empty(),framed),18,GOLD)
+	if snapshot.is_empty() and other.is_empty() and ALBUM.available(row,week):
+		var go := ALBUM.line("revisit")+"   ·   "+ALBUM.place(row.id)
+		_button(box,"revisit",go,_revisit.bind(row),true)
+	if prints.size()>1:
+		var arrows := _row(box)
+		_button(arrows,"prev","‹   "+ALBUM.line("prev"),_turn_page.bind(-1))
+		_button(arrows,"next",ALBUM.line("next")+"   ›",_turn_page.bind(1))
+	_button(box,"pin",ALBUM.line("remove" if framed else "pin"),_display.bind("" if framed else row.code),not framed and not items.has("revisit"))
+	if not snapshot.is_empty():
+		_button(box,"home",ALBUM.line("room"),_home,framed)
+	_button(box,"back",ALBUM.line("back") if not snapshot.is_empty() else K.line("back"),_back)
+	if active.is_empty():
+		active="pin"
+		if items.has("revisit"): active="revisit"
+		elif framed: active="home" if items.has("home") else "back"
+	_focus(active)
+
+
+func _revisit(row: Dictionary) -> void:
+	var live := ALBUM.read(row.code,week)
+	if not ALBUM.available(live,week): return
+	_travel()
+	trip.revisit(live)
+
+
+func _display(code: String) -> void:
+	if ALBUM.pin(code,week): _show_print()
+	else: hint.text=K.line("error")
+
+
+func _photo_panel(parent: Control, paper: Color, padding: int) -> PanelContainer:
+	var panel := PanelContainer.new()
+	var mount := UIStyle.beat_surface(paper,Vector4.ONE*padding)
+	mount.shadow_size=9
+	mount.shadow_offset=Vector2(2,5)
+	mount.shadow_color=Color(0,0,0,.41)
+	UIStyle.override_stylebox(panel,"panel",mount)
+	panel.mouse_filter=MOUSE_FILTER_IGNORE
+	parent.add_child(panel)
+	return panel
+
+
+func _print_mount(row: Dictionary, other: Dictionary) -> void:
+	var page_mount := _photo_panel(self,BRAND.PAPER,15)
+	_position(page_mount,.044,.12,.492,.862)
+	var layout := VBoxContainer.new()
+	UIStyle.override_constant(layout,"separation",9)
+	page_mount.add_child(layout)
+	var heading := _text(layout,K.WALKS.line(row.id),21,BRAND.INK_HEX,true)
+	heading.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	var panorama := _picture(layout,K.WALKS.picture(row.id))
+	panorama.size_flags_vertical=SIZE_EXPAND_FILL
+	panorama.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	var row_box := _row(layout)
+	row_box.custom_minimum_size.y = 174 if other.is_empty() else 222
+	var entries := [row] if other.is_empty() else [row,other]
+	if not other.is_empty() and other.week<row.week: entries.reverse()
+	for entry in entries:
+		var slot := VBoxContainer.new()
+		slot.size_flags_horizontal=SIZE_EXPAND_FILL
+		row_box.add_child(slot)
+		var print_image := _picture(slot,ALBUM.crop(entry.id,entry.pos))
+		print_image.size_flags_vertical=SIZE_EXPAND_FILL
+		_border(print_image,K.ornament("border"))
+		var separator := "   " if other.is_empty() else "\n"
+		var label := _text(slot,ALBUM.date(entry.week)+separator+ALBUM.line(entry.id+entry.pick),16,BRAND.INK_HEX,entry.code==row.code)
+		label.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	if not other.is_empty():
+		var seal := Control.new()
+		page_mount.add_sibling(seal)
+		_position(seal,.42,.083,.514,.233)
+		seal.mouse_filter=MOUSE_FILTER_IGNORE
+		seal.draw.connect(_stamp.bind(seal,row.id))
+
+
+func _stamp(seal: Control, id: String) -> void:
+	var center := seal.size*.5
+	var radius := minf(center.x,center.y)-5
+	var ink := BRAND.PAPER
+	seal.draw_circle(center,radius,Color("893d31"))
+	seal.draw_arc(center,radius-4,0,TAU,64,ink,1.8,true)
+	for tick in 24:
+		var v := Vector2.from_angle(TAU*tick/24)
+		seal.draw_line(center+v*(radius-8),center+v*(radius-11),ink,1.4,true)
+	var font := seal.get_theme_default_font()
+	seal.draw_string(font,center+Vector2(-radius,1),"SEOUL",HORIZONTAL_ALIGNMENT_CENTER,2*radius,14,ink)
+	seal.draw_string(font,center+Vector2(-radius,21),"%02d"%(1+K.WALKS.CARDS.find(id)),HORIZONTAL_ALIGNMENT_CENTER,2*radius,19,ink)
+
+
+func _desk() -> void:
+	var original := K.pinned()
+	var row := ALBUM.pinned(week)
+	if original=="" and row.is_empty(): return
+	var both := original!="" and not row.is_empty()
+	if original!="":
+		var frame := _photo_panel(self,Color(BRAND.INK,.93),8)
+		_position(frame,.033,.685,.216 if both else .25,.948)
+		var layout := VBoxContainer.new()
+		frame.add_child(layout)
+		var photo := _picture(layout,K.picture(original))
+		photo.size_flags_vertical=SIZE_EXPAND_FILL
+		if original in P.PHOTOS: photo.texture_filter=TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+		_border(photo,K.ornament("border"))
+		_text(layout,_caption(original),16,GOLD).horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	if row.is_empty(): return
+	var other := ALBUM.reverse(row,week)
+	var stand := _photo_panel(self,BRAND.PAPER,9)
+	_position(stand,.232 if both else .037,.685,.493 if both else .36,.948)
+	var mount := VBoxContainer.new()
+	stand.add_child(mount)
+	var pictures := _row(mount)
+	pictures.size_flags_vertical=SIZE_EXPAND_FILL
+	var entries := [row] if other.is_empty() else [row,other]
+	if not other.is_empty() and other.week<row.week: entries.reverse()
+	for entry in entries:
+		var image := _picture(pictures,ALBUM.crop(entry.id,entry.pos))
+		image.size_flags_horizontal=SIZE_EXPAND_FILL
+		_border(image,K.ornament("border"))
+	var text := ALBUM.place(row.id)+"   ·   "+ALBUM.who(row.pid)
+	_text(mount,text,17,BRAND.INK_HEX,true).horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 
 
 func _caption(id: String) -> String:
@@ -738,7 +986,7 @@ func _album(new_id := "") -> void:
 	section = 2 if new_id == "" else 4
 	_begin("album")
 	track = K.album()
-	var box := _card(K.line("album"))
+	var box := _card(ALBUM.line("shelf"))
 	if track.is_empty():
 		_text(box,K.line("empty"),20,MUTED)
 		_button(box,"walk",K.line("photoWalk"),_places,true)
@@ -939,6 +1187,9 @@ func _print_pair() -> void:
 
 
 func _back() -> void:
+	if not snapshot.is_empty() and page in ["camera","review","folio"]:
+		_restore_trip()
+		return
 	match page:
 		"thread": _contacts(phone_start)
 		"payVisit": _thread(phone_person)
@@ -973,6 +1224,12 @@ func _input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 		_back()
 		return
+	if page=="folio" and prints.size()>1:
+		for direction in ["ui_left","ui_right"]:
+			if event.is_action_pressed(direction):
+				get_viewport().set_input_as_handled()
+				_turn_page(-1 if direction=="ui_left" else 1)
+				return
 	if page != "camera": return
 	if event.is_action_pressed("ui_accept"):
 		get_viewport().set_input_as_handled()

@@ -2,7 +2,10 @@ extends Control
 ## Optional excursion inside the receipt. Photo requests hand control to the
 ## existing camera. Each surface has just one set of focusable buttons.
 signal leave
+signal snapshot(id: String, pid: String, pick: String)
 signal photo_requested(index: int)
+const ALBUM := preload("res://systems/SeoulAlbum.gd")
+var room_season := ""
 const CITY := preload("res://systems/SeoulOuting.gd")
 const M := CITY.M
 const R := CITY.R
@@ -43,14 +46,16 @@ var reopen := false
 func _ready() -> void:
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	mouse_filter = MOUSE_FILTER_STOP
-	if not reopen: ambiance = BGMPlayer._current_ambience_key
+	if not reopen:
+		ambiance = BGMPlayer._current_ambience_key
+		room_season = BGMPlayer._current_season_key
 	ControllerHints.input_mode_changed.connect(_device)
 	if reopen: _visit(district,"photo")
 	else: _map()
 
 
 func _exit_tree() -> void:
-	if trip_open: BGMPlayer.set_ambience(ambiance)
+	_end_trip()
 
 
 func _reset(next: String) -> void:
@@ -145,6 +150,7 @@ func _panel() -> VBoxContainer:
 func _end_trip() -> void:
 	if trip_open:
 		BGMPlayer.set_ambience(ambiance)
+		BGMPlayer.set_season_ambience(room_season)
 		trip_open = false
 
 
@@ -253,6 +259,7 @@ func _visit(i: int,focus := "play") -> void:
 	district = i
 	trip_open = true
 	BGMPlayer.set_ambience(CITY.SOUNDS[i])
+	BGMPlayer.set_season_ambience(ALBUM.season_sound(week))
 	_reset("visit")
 	var key: String = CITY.IDS[i]
 	var box := _panel()
@@ -413,10 +420,18 @@ func _shop() -> void:
 		_label(box,CITY.line("riverTreat"),30,CREAM,true)
 		_label(box,M.line("noodleAsk"),20)
 		_label(box,CITY.line("cash")+"    "+LocaleManager.format_whole_won(roundi(GameState.get_available_cash())),18,GOLD)
-		for texture in ["a","b"]:
-			_button(box,texture,M.line("noodle"+texture),_cook.bind(texture))
+		var first := "a"
+		var saved := []
+		for texture in ALBUM.SIDES:
+			if not ALBUM.read(ALBUM.key("noodle","",texture),week).is_empty(): saved.append(texture)
+		if saved.size()==1:
+			first="b" if saved[0]=="a" else "a"
+			_label(box,ALBUM.line("found"),18,GOLD)
+		for texture in ALBUM.SIDES:
+			var caption := ("✓  " if texture in saved else "") + M.line("noodle"+texture)
+			_button(box,texture,caption,_cook.bind(texture))
 		_button(box,"back",K.line("back"),_back)
-		items.a.grab_focus()
+		items[first].grab_focus()
 		return
 	_checkout()
 
@@ -441,9 +456,10 @@ func _checkout() -> void:
 	_label(box,CITY.line(key+"Treat"),28,CREAM,true)
 	if CITY.bought(district,week):
 		if district == 0:
-			_postcard("steam")
+			_postcard("noodle")
 			if CITY.receipt(week).get("recipe") in ["a","b"]:
-				_label(box,M.line("kept") if K.keep_card("noodle") else K.line("error"),17,GOLD)
+				_label(box,ALBUM.line("postcard") if K.keep_card("noodle") else K.line("error"),17,GOLD)
+				_photo_option(box,"noodle","",CITY.receipt(week).recipe)
 		_label(box,CITY.arrival(district,week),20)
 		_label(box,CITY.line("paid")+"    "+LocaleManager.format_whole_won(amount),18,GOLD)
 		_label(box,CITY.line("cash")+"    "+LocaleManager.format_whole_won(cash),18)
@@ -460,7 +476,7 @@ func _checkout() -> void:
 		note = _label(box,CITY.line("bill") if possible else (K.line("short") if cash < amount else CITY.line("closed")),18,GRAY)
 		if possible: _button(box,"pay",CITY.line("marketAsk" if district == CITY.MARKET else "pay"),_pay,true)
 	_button(box,"back",K.line("back"),_back)
-	items.back.grab_focus()
+	items.get("souvenir",items.back).grab_focus()
 
 
 func _pay() -> void:
@@ -747,13 +763,20 @@ func _out(id: String, pid := "") -> void:
 	_reset("outing")
 	if idx >= 8:
 		trip_open = true
-		BGMPlayer.set_ambience("hangang" if id in ["yeouido","jamsil"] else "street")
+		var indoors := id in ["namsan","hannam","cheongdam"]
+		BGMPlayer.set_ambience("cafe" if indoors else ("hangang" if id in ["yeouido","jamsil"] else "street"))
+		BGMPlayer.set_season_ambience("" if indoors else ALBUM.season_sound(week))
+	elif id=="leather":
+		BGMPlayer.set_ambience("cafe")
+		BGMPlayer.set_season_ambience("")
 	_postcard(id)
 	var box := _panel()
 	var key: String = CITY.IDS[district] if idx < 8 else ""
 	_label(box,(CITY.line(key)+"   /   " if key != "" else "")+M.line(id),27,CREAM,true)
 	var answer := CITY.choice(id,week,pid)
 	var prior := CITY.earlier(id,week,pid)
+	var focus := "back"
+	UIStyle.override_constant(box,"separation",8)
 	if pid != "":
 		var row := _row(box)
 		var face := _art(row,"")
@@ -770,30 +793,67 @@ func _out(id: String, pid := "") -> void:
 		words.alignment = BoxContainer.ALIGNMENT_CENTER
 		row.add_child(words)
 		_label(words,M.line(pid),18,GOLD,true)
-		_label(words,M.line(id+pid+answer) if M.TEXT.data.has(id+pid+answer) else M.line(id+pid),19)
+		var speech := M.line(id+pid) if answer=="" else ALBUM.quote({"id":id,"pid":pid,"pick":answer})
+		_label(words,speech,19)
 	if answer.is_empty():
-		if prior != "":
+		var a := ALBUM.read(ALBUM.key(id,pid,"a"),week)
+		var b := ALBUM.read(ALBUM.key(id,pid,"b"),week)
+		var returning := a.is_empty()!=b.is_empty()
+		focus="b" if returning and b.is_empty() else "a"
+		if returning:
+			var last := b if a.is_empty() else a
+			_label(box,ALBUM.date(last.week)+"    ·    "+ALBUM.line(id+last.pick)+"\n"+ALBUM.line("found"),18,GOLD)
+		elif prior != "":
 			_label(box,M.line(id+prior+"Again") if idx < 8 else M.line("last")+"   ·   "+M.line(id+prior),18,GOLD)
 		_label(box,M.line(id+"Ask"),20)
 		for pick in ["a","b"]:
-			_button(box,pick,M.line(id+pick),_decide.bind(pick))
-		note = _label(box,M.line("remember"),17,GRAY)
+			var taken := not (a if pick=="a" else b).is_empty()
+			_button(box,pick,("✓  " if taken else "")+M.line(id+pick),_decide.bind(pick))
+		note = _label(box,"" if returning else M.line("remember"),17,GRAY)
+		note.visible=not returning
 	else:
 		_label(box,M.line(id+answer),18,GOLD)
 		_label(box,M.line(id+answer+"End"),21)
 
 		var kept := K.keep_card(id)
-		note = _label(box,M.line("kept") if kept else K.line("error"),17,GOLD)
+		note = _label(box,ALBUM.line("postcard") if kept else K.line("error"),17,GOLD)
 		if not kept: _button(box,"retry",CITY.line("again"),_out.bind(id,pid))
+		_photo_option(box,id,pid,answer)
+		focus="souvenir" if kept else "retry"
 	var partner := CITY.companion(week)
 	if partner != "":
 		_button(box,"invite",M.line("solo" if pid != "" else partner+"Invite"),_out.bind(id,"" if pid != "" else partner))
 	_button(box,"back",K.line("back"),_back)
-	items["a" if answer.is_empty() else "back"].grab_focus()
+	items[focus].grab_focus()
+
+
+# Returning from the travel album opens a place, never a purchase.
+func revisit(row: Dictionary) -> void:
+	if not ALBUM.available(row,week): return
+	var idx := M.CARDS.find(row.id)
+	if idx>=8:
+		invitation=idx-8
+		_out(row.id,row.pid)
+	else:
+		_visit(maxi(0,idx-4))
+		if row.id=="noodle": _shop()
+		else: _out(row.id,row.pid)
+
+
+func _photo_option(box: VBoxContainer, id: String, pid: String, pick: String) -> void:
+	var print_code := ALBUM.key(id,pid,pick)
+	var fresh := ALBUM.read(print_code,week).is_empty()
+	var caption := ALBUM.line("take")+"  ·  "+ALBUM.line(id+pick) if fresh else ALBUM.line("view")
+	var photo_button := _button(box,"souvenir",caption,snapshot.emit.bind(id,pid,pick),true)
+	if not fresh and is_instance_valid(note) and mode=="outing" and not items.has("retry"):
+		note.text=ALBUM.line("pairHere") if not ALBUM.reverse(ALBUM.read(print_code,week),week).is_empty() else ALBUM.line("saved")
+	UIStyle.override_font_size(photo_button,"font_size",17)
+	if mode=="shop": UIStyle.override_constant(box,"separation",8)
 
 
 func _decide(pick: String) -> void:
 	if not CITY.remember(outing,week,together,pick):
+		note.show()
 		note.text = K.line("error")
 		return
 	AudioManager.play("ink_move",-7)

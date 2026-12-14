@@ -2,7 +2,8 @@
 
 #### [~] ORDER-844 · C6 · 본편 토대
 
-[~] 착수 — 서울 사진첩. systems/SeoulAlbum.gd, scenes/ui/{EveningRoom,SeoulGuide}.gd, locale/{evening,seoul_album}.json, tools/SeoulAlbumCheck.{tscn,gd}, CLAUDE.md, docs/{CODEX_QUEUE,DECISIONS,WORK_LOG,INPUT_MATRIX,queue_active/ORDER-844}.md.
+[x] 2026-12-14 [서울 여행첩](../DECISIONS.md) · 16장면·32구도·5언어. 다음은 실물 패드와 첫 촬영 안내 확인.
+SeoulAlbumCheck · 300면·45컷×2·모의 패드. 28d0364aa와 동일한 surface_coherence_audit 및 english_hangul_audit 실패는 별도.
 
 [DECISIONS 2026-12-01](../DECISIONS.md).
 

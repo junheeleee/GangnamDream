@@ -4,6 +4,10 @@ Updated: 2026-12-14
 
 ## Month-end free time
 
+Choose an outing on the Seoul map. After choosing what to do, select Take a photo. Aim with the D-pad, stick, arrow keys or mouse. West or X toggles a hint. South, Enter or Space takes the shot. Review it, retake it or choose Add to scrapbook. East or Esc returns to the outing. The river cooking photo requires a confirmed order.
+
+Open Seoul scrapbook in My room to see this playthrough's photos. Left and Right move between photos. Select Display in my room to show a photo or a pair. When Visit again is available, it is selected first. Confirm to return alone or with the same companion. Confirm any new purchase separately. Photograph Seoul tracks the 16 hidden views collected across playthroughs.
+
 Open Wardrobe in My room from the first month. The initial list shows what you own. Move up to the filter or the selected tab. Use Left and Right and confirm a category. Select a garment, glasses and a pin independently, then choose Wear this. Back discards the preview. Unseen endings have numbered slots. In a Seoul shop, focus previews an item. Confirm opens the price and remaining balance with Back selected. Cancel returns to that item, then to the district's shop button.
 
 Open Rewards from My room or Personal bests. The first new item is selected. Move up from the first row to the current tab, then use Left or Right and confirm to change tabs. Focus previews an item. Press South, Enter or Space, or click an unlocked item, to apply it. Select an equipped frame, title or photo again to remove it. Change clothes and glasses in the wardrobe. East or Esc restores focus to Rewards on the previous page.

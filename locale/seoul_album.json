@@ -1,0 +1,632 @@
+{
+  "title": {
+    "ko": "서울 여행첩",
+    "en": "Seoul scrapbook",
+    "ja": "ソウル旅のアルバム",
+    "zh-CN": "首尔旅行册",
+    "zh-TW": "首爾旅行冊"
+  },
+  "solo": {
+    "ko": "혼자",
+    "en": "Solo",
+    "ja": "ひとり",
+    "zh-CN": "独自出游",
+    "zh-TW": "獨自出遊"
+  },
+  "duos": {
+    "ko": "두 장씩 모은 곳",
+    "en": "Photo pairs",
+    "ja": "揃ったペア",
+    "zh-CN": "已配对",
+    "zh-TW": "已配對"
+  },
+  "save": {
+    "ko": "여행첩에 넣기",
+    "en": "Add to scrapbook",
+    "ja": "アルバムに残す",
+    "zh-CN": "收入旅行册",
+    "zh-TW": "放進旅行冊"
+  },
+  "again": {
+    "ko": "다른 달에 다시 와서 나머지 한 장도 찍어 보세요.",
+    "en": "Come back another month and try the other choice to complete the pair.",
+    "ja": "別の月にもう一度来て、違う方を選ぶとペアになります。",
+    "zh-CN": "换个月再来，试试另一项选择，就能凑齐一对。",
+    "zh-TW": "換個月份再來，選另一項，就能湊成一對。"
+  },
+  "date": {
+    "ko": "다른 달에 둘이 다시 와서 나머지 한 장도 찍어 보세요.",
+    "en": "Come back together another month and take the other shot to display both.",
+    "ja": "別の月にふたりで戻って、違う方を選ぶとペアになります。",
+    "zh-CN": "换个月再一起来，选另一项，就能把两张照片并排挂起来。",
+    "zh-TW": "下個月或之後再一起來，選另一項，就能把兩張照片並排掛起來。"
+  },
+  "empty": {
+    "ko": "서울 지도에서 나들이를 고르고, 마지막에 ‘사진 찍기’를 눌러 보세요.",
+    "en": "Choose an outing on the Seoul map, then select Take a photo at the end.",
+    "ja": "ソウルマップで散策したら、最後に「写真を撮る」を選びましょう。",
+    "zh-CN": "在首尔地图上选择去处，逛完后选择“拍照”。",
+    "zh-TW": "在首爾地圖上選擇去處，逛完後選擇「拍照」。"
+  },
+  "pin": {
+    "ko": "내 방에 전시하기",
+    "en": "Display in my room",
+    "ja": "部屋に飾る",
+    "zh-CN": "摆在房间里",
+    "zh-TW": "擺在房間裡"
+  },
+  "remove": {
+    "ko": "전시대에서 내리기",
+    "en": "Take off display",
+    "ja": "部屋から外す",
+    "zh-CN": "从展架上取下",
+    "zh-TW": "從展示架取下"
+  },
+  "paired": {
+    "ko": "두 장을 나란히 걸 수 있어요.",
+    "en": "You can now display both photos together.",
+    "ja": "二枚並べて飾れます。",
+    "zh-CN": "现在可以并排摆放这两张照片了。",
+    "zh-TW": "現在可以並排擺放這兩張照片了。"
+  },
+  "found": {
+    "ko": "이번엔 다른 쪽을 고르면 두 번째 사진을 찍을 수 있어요.",
+    "en": "Choose the other option to get the second shot.",
+    "ja": "もう一方を選ぶと、二枚目が撮れます。",
+    "zh-CN": "选另一项就能拍第二张照片。",
+    "zh-TW": "選另一項就能拍第二張照片。"
+  },
+  "view": {
+    "ko": "여행첩에서 보기",
+    "en": "View in scrapbook",
+    "ja": "アルバムで見る",
+    "zh-CN": "查看旅行册",
+    "zh-TW": "查看旅行冊"
+  },
+  "take": {
+    "ko": "사진 찍기",
+    "en": "Take a photo",
+    "ja": "写真を撮る",
+    "zh-CN": "拍照",
+    "zh-TW": "拍照"
+  },
+  "room": {
+    "ko": "내 방으로",
+    "en": "My room",
+    "ja": "部屋へ",
+    "zh-CN": "回房间",
+    "zh-TW": "回房間"
+  },
+  "back": {
+    "ko": "나들이로 돌아가기",
+    "en": "Return to outing",
+    "ja": "散策に戻る",
+    "zh-CN": "继续游览",
+    "zh-TW": "繼續遊覽"
+  },
+  "picnica": {
+    "ko": "벚꽃 가지",
+    "en": "Cherry blossom branch",
+    "ja": "桜の枝",
+    "zh-CN": "樱花枝",
+    "zh-TW": "櫻花枝"
+  },
+  "picnicb": {
+    "ko": "도시락 속 김밥",
+    "en": "Gimbap in the lunchbox",
+    "ja": "お弁当のキンパ",
+    "zh-CN": "饭盒里的紫菜包饭",
+    "zh-TW": "便當裡的紫菜包飯"
+  },
+  "cyclea": {
+    "ko": "자전거 바구니",
+    "en": "Bicycle basket",
+    "ja": "自転車のかご",
+    "zh-CN": "自行车篮",
+    "zh-TW": "腳踏車籃"
+  },
+  "cycleb": {
+    "ko": "벤치 옆 젖은 길",
+    "en": "Wet path by the bench",
+    "ja": "ベンチ脇の濡れた道",
+    "zh-CN": "长椅旁的湿路",
+    "zh-TW": "長椅旁的濕路"
+  },
+  "sparka": {
+    "ko": "가장 큰 불꽃",
+    "en": "Biggest firework",
+    "ja": "一番大きな花火",
+    "zh-CN": "最大的烟花",
+    "zh-TW": "最大的煙火"
+  },
+  "sparkb": {
+    "ko": "물가의 빈 벤치",
+    "en": "Empty riverside bench",
+    "ja": "川辺の空いたベンチ",
+    "zh-CN": "江边的空长椅",
+    "zh-TW": "江邊的空長椅"
+  },
+  "steama": {
+    "ko": "가로등 아래 벤치",
+    "en": "Bench under the streetlight",
+    "ja": "街灯の下のベンチ",
+    "zh-CN": "路灯下的长椅",
+    "zh-TW": "路燈下的長椅"
+  },
+  "steamb": {
+    "ko": "라면 위의 달걀",
+    "en": "Egg in the ramyeon",
+    "ja": "ラーメンの卵",
+    "zh-CN": "泡面里的鸡蛋",
+    "zh-TW": "泡麵裡的蛋"
+  },
+  "noodlea": {
+    "ko": "뜨거운 물줄기",
+    "en": "Stream of hot water",
+    "ja": "注がれるお湯",
+    "zh-CN": "注入的热水",
+    "zh-TW": "注入的熱水"
+  },
+  "noodleb": {
+    "ko": "컵에 담긴 달걀",
+    "en": "Egg in a cup",
+    "ja": "カップの卵",
+    "zh-CN": "杯中的鸡蛋",
+    "zh-TW": "杯子裡的蛋"
+  },
+  "leathera": {
+    "ko": "가죽 열쇠고리",
+    "en": "Leather key ring",
+    "ja": "革のキーホルダー",
+    "zh-CN": "皮钥匙扣",
+    "zh-TW": "皮革鑰匙圈"
+  },
+  "leatherb": {
+    "ko": "색실 세 타래",
+    "en": "Three spools of thread",
+    "ja": "三色の糸巻き",
+    "zh-CN": "三卷彩线",
+    "zh-TW": "三捲彩線"
+  },
+  "maila": {
+    "ko": "골목 끝 남산타워",
+    "en": "N Seoul Tower down the lane",
+    "ja": "路地の先の南山タワー",
+    "zh-CN": "巷子尽头的南山塔",
+    "zh-TW": "巷子盡頭的南山塔"
+  },
+  "mailb": {
+    "ko": "한강 그림 엽서",
+    "en": "Han River postcard",
+    "ja": "漢江の絵はがき",
+    "zh-CN": "汉江明信片",
+    "zh-TW": "漢江明信片"
+  },
+  "roofa": {
+    "ko": "불빛이 이어진 차도",
+    "en": "Stream of headlights",
+    "ja": "連なる車のライト",
+    "zh-CN": "连成一线的车灯",
+    "zh-TW": "連成一線的車燈"
+  },
+  "roofb": {
+    "ko": "테라스 의자",
+    "en": "Terrace chair",
+    "ja": "テラスの椅子",
+    "zh-CN": "露台的椅子",
+    "zh-TW": "露台的椅子"
+  },
+  "ikseona": {
+    "ko": "창가 찻주전자",
+    "en": "Teapot by the window",
+    "ja": "窓際の急須",
+    "zh-CN": "窗边的茶壶",
+    "zh-TW": "窗邊的茶壺"
+  },
+  "ikseonb": {
+    "ko": "처마 밑 등불",
+    "en": "Lantern under the eaves",
+    "ja": "軒下の明かり",
+    "zh-CN": "檐下的灯",
+    "zh-TW": "簷下的燈"
+  },
+  "palacea": {
+    "ko": "경회루 기둥",
+    "en": "Pavilion columns",
+    "ja": "慶会楼の柱",
+    "zh-CN": "庆会楼的柱子",
+    "zh-TW": "慶會樓的柱子"
+  },
+  "palaceb": {
+    "ko": "연못에 비친 불빛",
+    "en": "Pond reflections",
+    "ja": "池に映る灯り",
+    "zh-CN": "池塘里的灯影",
+    "zh-TW": "池塘裡的燈影"
+  },
+  "hongdaea": {
+    "ko": "벽에 기댄 기타",
+    "en": "Guitar against the wall",
+    "ja": "壁に立てたギター",
+    "zh-CN": "靠墙的吉他",
+    "zh-TW": "靠牆的吉他"
+  },
+  "hongdaeb": {
+    "ko": "열린 기타 케이스",
+    "en": "Open guitar case",
+    "ja": "開いたギターケース",
+    "zh-CN": "打开的吉他盒",
+    "zh-TW": "打開的吉他盒"
+  },
+  "namsana": {
+    "ko": "전망대 망원경",
+    "en": "Viewing telescope",
+    "ja": "展望台の望遠鏡",
+    "zh-CN": "观景台的望远镜",
+    "zh-TW": "觀景台的望遠鏡"
+  },
+  "namsanb": {
+    "ko": "유리창 너머 한강",
+    "en": "Han River through the glass",
+    "ja": "窓の向こうの漢江",
+    "zh-CN": "窗外的汉江",
+    "zh-TW": "窗外的漢江"
+  },
+  "yeouidoa": {
+    "ko": "잔디 위 종이비행기",
+    "en": "Paper plane in the grass",
+    "ja": "芝生の紙飛行機",
+    "zh-CN": "草地上的纸飞机",
+    "zh-TW": "草地上的紙飛機"
+  },
+  "yeouidob": {
+    "ko": "돗자리 위 보온병",
+    "en": "Flask on the picnic mat",
+    "ja": "敷物の上の水筒",
+    "zh-CN": "野餐垫上的保温瓶",
+    "zh-TW": "野餐墊上的保溫瓶"
+  },
+  "jamsila": {
+    "ko": "호수 건너 타워",
+    "en": "Tower across the lake",
+    "ja": "湖の向こうのタワー",
+    "zh-CN": "湖对岸的高塔",
+    "zh-TW": "湖對岸的高塔"
+  },
+  "jamsilb": {
+    "ko": "호수에 비친 노을",
+    "en": "Sunset on the lake",
+    "ja": "湖面の夕焼け",
+    "zh-CN": "湖面的晚霞",
+    "zh-TW": "湖面的晚霞"
+  },
+  "hannama": {
+    "ko": "턴테이블 위 음반",
+    "en": "Record on the turntable",
+    "ja": "回るレコード",
+    "zh-CN": "唱机上的唱片",
+    "zh-TW": "唱盤上的黑膠"
+  },
+  "hannamb": {
+    "ko": "헤드폰",
+    "en": "Headphones",
+    "ja": "ヘッドホン",
+    "zh-CN": "耳机",
+    "zh-TW": "耳機"
+  },
+  "cheongdama": {
+    "ko": "마네킹의 재킷",
+    "en": "Jacket on the mannequin",
+    "ja": "マネキンの上着",
+    "zh-CN": "模特身上的西装",
+    "zh-TW": "人台上的西裝"
+  },
+  "cheongdamb": {
+    "ko": "재단대 위 옷감",
+    "en": "Fabric on the cutting table",
+    "ja": "裁断台の生地",
+    "zh-CN": "裁剪台上的布样",
+    "zh-TW": "裁剪檯上的布樣"
+  },
+  "ikseondaeuna": {
+    "ko": "“주전자 손잡이까지 똑같네요. 여기 맞아요.”",
+    "en": "“Even the handle matches. This is the place.”",
+    "ja": "「取っ手まで一緒。ここですね」",
+    "zh-CN": "“连壶把都一样，就是这里。”",
+    "zh-TW": "「連壺把都一樣，就是這裡。」"
+  },
+  "ikseondaeunb": {
+    "ko": "“저 문으로 들어가면 주인아주머니 놀라시겠죠?”",
+    "en": "“We’d give the owner a start coming in that way.”",
+    "ja": "「あの戸から入ったら、お店の人が驚きますね」",
+    "zh-CN": "“从那儿进去会吓到老板娘吧？”",
+    "zh-TW": "「從那裡進去會嚇到老闆娘吧？」"
+  },
+  "ikseonjiyeona": {
+    "ko": "“오빠, 지도 줘 봐. 이쪽이 북쪽이잖아.”",
+    "en": "“Give me the map. North’s this way.”",
+    "ja": "「地図貸して。北はこっちだよ」",
+    "zh-CN": "“地图给我看看，北边在这儿。”",
+    "zh-TW": "「地圖借我看，北邊在這裡。」"
+  },
+  "ikseonjiyeonb": {
+    "ko": "“우리 한 바퀴 돈 거야? 그럼 차 한 잔 더 하자.”",
+    "en": "“Full circle? Then we’ve earned another cup.”",
+    "ja": "「一周したの？ じゃあもう一杯飲もう」",
+    "zh-CN": "“绕回来了？那就再喝一杯吧。”",
+    "zh-TW": "「又繞回來了？那就再喝一杯吧。」"
+  },
+  "palacedaeuna": {
+    "ko": "“물속에 있는 건 제가 셀게요.”",
+    "en": "“I’ll count the ones in the water.”",
+    "ja": "「水の中のは私が数えますね」",
+    "zh-CN": "“水里的我来数吧。”",
+    "zh-TW": "「水裡的我來數吧。」"
+  },
+  "palacedaeunb": {
+    "ko": "“방금 지붕 위로 물고기 지나갔어요.”",
+    "en": "“A fish just swam over the roof.”",
+    "ja": "「今、屋根の上を魚が泳ぎましたよ」",
+    "zh-CN": "“刚才有条鱼游过屋顶了。”",
+    "zh-TW": "「剛才有條魚游過屋頂了。」"
+  },
+  "palacejiyeona": {
+    "ko": "“잠깐. 나 몇 개까지 셌지?”",
+    "en": "“Wait. What number was I on?”",
+    "ja": "「待って。いくつまで数えたっけ？」",
+    "zh-CN": "“等等，我数到几了？”",
+    "zh-TW": "「等等，我數到幾了？」"
+  },
+  "palacejiyeonb": {
+    "ko": "“물결 친 쪽이 더 예쁘다. 그걸로 줘.”",
+    "en": "“I like the ripples better. Send me that one.”",
+    "ja": "「波がある方がきれい。そっち送って」",
+    "zh-CN": "“有波纹的更好看，发那张给我。”",
+    "zh-TW": "「有波紋的比較好看，傳那張給我。」"
+  },
+  "hongdaedaeuna": {
+    "ko": "“민준 씨가 먼저 불러서 저도 따라 불렀잖아요.”",
+    "en": "“I only started singing because you did.”",
+    "ja": "「ミンジュンさんにつられて私も歌っちゃいました」",
+    "zh-CN": "“你一唱，我也跟着唱了。”",
+    "zh-TW": "「你一唱，我也跟著唱了。」"
+  },
+  "hongdaedaeunb": {
+    "ko": "“저희가 첫 관객이래요. 박수 크게 쳐요.”",
+    "en": "“We’re the first to hear it. Let’s clap extra loud.”",
+    "ja": "「初めてのお客さんですって。拍手、頑張りましょう」",
+    "zh-CN": "“咱们是第一批听众，掌声响一点吧。”",
+    "zh-TW": "「我們是第一批聽眾，掌聲大一點吧。」"
+  },
+  "hongdaejiyeona": {
+    "ko": "“나도 후렴 아는데, 오빠가 한 박자 빨라.”",
+    "en": "“I know the chorus too. You’re a beat early.”",
+    "ja": "「サビなら私も知ってる。一拍早いよ。」",
+    "zh-CN": "“副歌我也会，你快了一拍。”",
+    "zh-TW": "「副歌我也會，你快了一拍。」"
+  },
+  "hongdaejiyeonb": {
+    "ko": "“이 노래 뜨면 우리 여기서 처음 들은 거다?”",
+    "en": "“If this becomes a hit, remember we heard it here first.”",
+    "ja": "「これが売れたら、ここで最初に聴いたって自慢しよう」",
+    "zh-CN": "“这歌要是火了，咱俩可是在这儿先听到的。”",
+    "zh-TW": "「這首歌要是紅了，我們可是在這裡先聽到的。」"
+  },
+  "namsandaeuna": {
+    "ko": "“내일 저 역에서 여기 한번 찾아볼게요.”",
+    "en": "“Tomorrow I’ll look for us from that station.”",
+    "ja": "「明日あの駅から、ここを探してみますね」",
+    "zh-CN": "“明天我从那个车站找找这里。”",
+    "zh-TW": "「明天我從那個車站找找這裡。」"
+  },
+  "namsandaeunb": {
+    "ko": "“불 꺼진 다리도 하나로 쳐 줘요.”",
+    "en": "“Let’s count the dark bridge too.”",
+    "ja": "「暗い橋も一本に入れてくださいね」",
+    "zh-CN": "“没亮灯的桥也算一座吧。”",
+    "zh-TW": "「沒亮燈的橋也算一座吧。」"
+  },
+  "namsanjiyeona": {
+    "ko": "“집 찾으랬더니 맨날 갈아타는 역부터 찾네.”",
+    "en": "“Of course you’d spot your transfer station first.”",
+    "ja": "「家より先に乗り換えの駅を見つけたね」",
+    "zh-CN": "“找家呢，倒先找着换乘站了。”",
+    "zh-TW": "「找家呢，倒先找到轉車的車站了。」"
+  },
+  "namsanjiyeonb": {
+    "ko": "“오빠가 센 거랑 딱 하나 차이 나.”",
+    "en": "“Our counts are exactly one apart.”",
+    "ja": "「ちょうど一本違うね」",
+    "zh-CN": "“咱俩数的正好差一座。”",
+    "zh-TW": "「我們數的剛好差一座。」"
+  },
+  "yeouidodaeuna": {
+    "ko": "“아무도 못 봤어요. 저만 봤어요.”",
+    "en": "“Nobody saw that. Just me.”",
+    "ja": "「誰も見てませんよ。私だけです」",
+    "zh-CN": "“没人看见，就我看见了。”",
+    "zh-TW": "「沒人看見，只有我看見了。」"
+  },
+  "yeouidodaeunb": {
+    "ko": "“돌아오네요. 이거 안 버리고 가져갈래요.”",
+    "en": "“It came back. I’m keeping this one.”",
+    "ja": "「戻ってきましたね。これ、持って帰ります」",
+    "zh-CN": "“飞回来了。这个我要带回去。”",
+    "zh-TW": "「飛回來了。這個我要帶回去。」"
+  },
+  "yeouidojiyeona": {
+    "ko": "“기록은 운동화 반 켤레. 다시 해 봐.”",
+    "en": "“Half a shoe. Try again.”",
+    "ja": "「靴の半分。もう一回やって」",
+    "zh-CN": "“半只鞋远。再来一次。”",
+    "zh-TW": "「半隻鞋遠。再來一次。」"
+  },
+  "yeouidojiyeonb": {
+    "ko": "“돌아온 거리까지 합쳐야지. 내가 이겼어.”",
+    "en": "“The return trip counts. I win.”",
+    "ja": "「戻ってきた分も入れてよ。私の勝ち」",
+    "zh-CN": "“飞回来的也得算，我赢了。”",
+    "zh-TW": "「飛回來的也要算，我贏了。」"
+  },
+  "jamsildaeuna": {
+    "ko": "“아까 그 얘기, 여기 앉아서 더 해 주세요.”",
+    "en": "“Sit with me and finish that story?”",
+    "ja": "「さっきの話、ここに座って続きを聞かせてください」",
+    "zh-CN": "“坐这儿接着给我讲刚才的事吧。”",
+    "zh-TW": "「坐這裡繼續跟我說剛才的事吧。」"
+  },
+  "jamsildaeunb": {
+    "ko": "“저 작은 애가 제일 빠르네요.”",
+    "en": "“The little one’s the fastest.”",
+    "ja": "「小さい子が一番速いですね」",
+    "zh-CN": "“最小的那只游得最快呢。”",
+    "zh-TW": "「最小的那隻游得最快呢。」"
+  },
+  "jamsiljiyeona": {
+    "ko": "“여기 있었네. 나 잠깐만 앉자.”",
+    "en": "“There it is. Let me sit for a minute.”",
+    "ja": "「ここにあったんだ。少し座ろう」",
+    "zh-CN": "“原来在这儿。让我坐一会儿。”",
+    "zh-TW": "「原來在這裡。讓我坐一下。」"
+  },
+  "jamsiljiyeonb": {
+    "ko": "“봐. 쟤도 앞에 가는 애가 너무 빠르잖아.”",
+    "en": "“See? The one in front of that duck walks too fast too.”",
+    "ja": "「ほら、あの子の前も速すぎるんだって」",
+    "zh-CN": "“你看，它前面那只也太快了。”",
+    "zh-TW": "「你看，牠前面那隻也太快了。」"
+  },
+  "hannamdaeuna": {
+    "ko": "“숨 들이쉬는 데서 같이 숨 쉬셨어요.”",
+    "en": "“You took a breath at the very same time.”",
+    "ja": "「息を吸うところで、一緒に息を吸ってましたよ」",
+    "zh-CN": "“你跟他同时吸了口气。”",
+    "zh-TW": "「你跟他同時吸了一口氣。」"
+  },
+  "hannamdaeunb": {
+    "ko": "“웃는 소리, 저도 들었어요. 한 번 더 들어 봐요.”",
+    "en": "“I heard the laugh too. Play it again.”",
+    "ja": "「笑い声、私も聞こえました。もう一度聴きましょう」",
+    "zh-CN": "“我也听见笑声了，再放一遍吧。”",
+    "zh-TW": "「我也聽見笑聲了，再放一次吧。」"
+  },
+  "hannamjiyeona": {
+    "ko": "“기타 들어오기 전부터 좋다. 처음부터 다시.”",
+    "en": "“You had me before the guitar came in. Play it again.”",
+    "ja": "「ギターが入る前から好き。もう一回、頭から」",
+    "zh-CN": "“吉他还没响就喜欢上了。从头再放一遍。”",
+    "zh-TW": "「吉他還沒響就喜歡上了。從頭再放一次。」"
+  },
+  "hannamjiyeonb": {
+    "ko": "“나 방금 오빠가 웃은 줄 알았어.”",
+    "en": "“I thought that was you laughing.”",
+    "ja": "「今の、そっちが笑ったのかと思った」",
+    "zh-CN": "“我还以为是你在笑呢。”",
+    "zh-TW": "「我還以為是你在笑呢。」"
+  },
+  "cheongdamdaeuna": {
+    "ko": "“그렇게 웃고 계세요. 지금이 딱 좋아요.”",
+    "en": "“Keep smiling like that. That’s just right.”",
+    "ja": "「そのまま笑っててください。今がちょうどいいです」",
+    "zh-CN": "“就这么笑着吧，现在刚刚好。”",
+    "zh-TW": "「就這麼笑著吧，現在剛剛好。」"
+  },
+  "cheongdamdaeunb": {
+    "ko": "“여기 파란 실 보이세요? 저만 아는 줄 알았어요.”",
+    "en": "“See that blue thread? I thought only I’d noticed.”",
+    "ja": "「青い糸、見えます？ 私だけ気づいたのかと思いました」",
+    "zh-CN": "“看见蓝线了吗？我还以为只有我发现了。”",
+    "zh-TW": "「看到藍線了嗎？我還以為只有我發現了。」"
+  },
+  "cheongdamjiyeona": {
+    "ko": "“그거 입고 나랑 포장마차 가자.”",
+    "en": "“Wear that to a street stall with me.”",
+    "ja": "「それ着て一緒に屋台に行こうよ」",
+    "zh-CN": "“穿上它，陪我去吃路边摊吧。”",
+    "zh-TW": "「穿上它，陪我去吃路邊攤吧。」"
+  },
+  "cheongdamjiyeonb": {
+    "ko": "“그 조그만 걸 봤어? 난 가격표만 봤는데.”",
+    "en": "“You noticed that tiny stitch? All I saw was the price.”",
+    "ja": "「そんな小さな所まで？ 私、値札しか見てなかった」",
+    "zh-CN": "“那么小一针你都看见了？我光顾着看价签了。”",
+    "zh-TW": "「那麼小一針你都看見了？我光顧著看價牌了。」"
+  },
+  "shelf": {
+    "ko": "소장 사진첩",
+    "en": "Collection",
+    "ja": "写真コレクション",
+    "zh-CN": "照片收藏",
+    "zh-TW": "照片收藏"
+  },
+  "street": {
+    "ko": "숨은 풍경",
+    "en": "Hidden details",
+    "ja": "隠れた風景",
+    "zh-CN": "隐藏风景",
+    "zh-TW": "隱藏風景"
+  },
+  "postcard": {
+    "ko": "풍경 엽서를 소장 사진첩에 넣었어요.",
+    "en": "The postcard is in your collection.",
+    "ja": "風景の絵はがきをコレクションに入れました。",
+    "zh-CN": "风景明信片已加入照片收藏。",
+    "zh-TW": "風景明信片已加入照片收藏。"
+  },
+  "framed": {
+    "ko": "두 사진을 내 방에 나란히 걸었어요.",
+    "en": "Both photos are on display in your room.",
+    "ja": "部屋に二枚並べて飾りました。",
+    "zh-CN": "两张照片已并排摆在房间里。",
+    "zh-TW": "兩張照片已並排擺在房間裡。"
+  },
+  "revisit": {
+    "ko": "다시 가기",
+    "en": "Visit again",
+    "ja": "もう一度行く",
+    "zh-CN": "再次前往",
+    "zh-TW": "再次前往"
+  },
+  "season": {
+    "ko": "한강에 다시 이 계절이 오면 나머지 한 장도 찍을 수 있어요.",
+    "en": "The other shot opens when this season returns to the river.",
+    "ja": "またこの季節が来たら、漢江でもう一枚撮れます。",
+    "zh-CN": "等这个季节再来汉江，就能拍另一张了。",
+    "zh-TW": "等這個季節再來漢江，就能拍另一張了。"
+  },
+  "pairHere": {
+    "ko": "다른 달에 찍은 두 장이 한 쌍이 됐어요.",
+    "en": "Both photos collected.",
+    "ja": "二枚揃いました。",
+    "zh-CN": "两张都集齐了。",
+    "zh-TW": "兩張都收齊了。"
+  },
+  "old": {
+    "ko": "그날의 사진을 내 방에 걸 수 있어요.",
+    "en": "You can still display this memory in your room.",
+    "ja": "この日の写真は部屋に飾れます。",
+    "zh-CN": "可以把那天的照片摆在房间里。",
+    "zh-TW": "可以把那天的照片擺在房間裡。"
+  },
+  "saved": {
+    "ko": "여행첩에 담아 둔 사진이에요.",
+    "en": "Saved in your scrapbook.",
+    "ja": "アルバムに残した写真です。",
+    "zh-CN": "已收入旅行册。",
+    "zh-TW": "已放進旅行冊。"
+  },
+  "prev": {
+    "ko": "이전",
+    "en": "Previous",
+    "ja": "前へ",
+    "zh-CN": "上一张",
+    "zh-TW": "上一張"
+  },
+  "next": {
+    "ko": "다음",
+    "en": "Next",
+    "ja": "次へ",
+    "zh-CN": "下一张",
+    "zh-TW": "下一張"
+  }
+}
