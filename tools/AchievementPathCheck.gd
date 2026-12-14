@@ -11,6 +11,10 @@ const EXPECTED_IDS: Array[String] = [
 	"cash_out",
 	"first_look",
 	"seoul_album",
+	"seoul_tailor",
+	"work_pins",
+	"our_two_prints",
+	"wear_memory",
 	"beat_addiction",
 	"dawn_people",
 	"fifth_slot",
@@ -60,7 +64,7 @@ func _ready() -> void:
 			push_error("ACHIEVEMENT_PATH_CHECK_FAIL " + failure)
 		get_tree().quit(1)
 		return
-	print("ACHIEVEMENT_PATH_CHECK_OK catalog=24 paths=24 hidden=5")
+	print("ACHIEVEMENT_PATH_CHECK_OK catalog=28 paths=28 hidden=5")
 	get_tree().quit(0)
 
 func _restore_meta_file() -> void:
@@ -329,3 +333,24 @@ func _check_evening() -> void:
 			if "seoul_album" in _unlocked_ids(): _fail("duplicate photo")
 		if KEEPSAKES.walk_ids().size() == 12 and "seoul_album" not in _unlocked_ids(): _fail("twelfth photo")
 	_assert_id_set("evening",_unlocked_ids(),old+["paid_profit","cash_out","first_look","seoul_album"])
+	var prior := _unlocked_ids()
+	GameState.flags.daeun_romance_started = true
+	var looks := KEEPSAKES.styles("daeun")
+	var album := KEEPSAKES.state().duplicate(true)
+	album.bought = ["linenBlue","kiln","mint","daeun_sea"]
+	album.careers = ["job_01","job_02"]
+	KEEPSAKES._store(album)
+	for pose in 2: KEEPSAKES.pair_photo("daeun",looks[0],pose,120)
+	_assert_id_set("two shops, two jobs, one dress",_unlocked_ids(),prior)
+	album = KEEPSAKES.state().duplicate(true)
+	album.bought.append("pearl")
+	album.careers.append("job_03")
+	KEEPSAKES._store(album)
+	KEEPSAKES.collection_awards()
+	_assert_id_set("shop and job thresholds",_unlocked_ids(),prior+["work_pins","seoul_tailor"])
+	if not KEEPSAKES.choose("daeun",looks[7]) or not KEEPSAKES.pair_photo("daeun",looks[7],1,124): _fail("second costume")
+	MetaProgression.data.discovered_endings = ["writer"]
+	KEEPSAKES.collection_awards()
+	_assert_id_set("unworn ending",_unlocked_ids(),prior+["work_pins","seoul_tailor","our_two_prints"])
+	if not KEEPSAKES.dress("end_writer","none"): _fail("ending garment")
+	_assert_id_set("wardrobe",_unlocked_ids(),prior+["work_pins","seoul_tailor","our_two_prints","wear_memory"])

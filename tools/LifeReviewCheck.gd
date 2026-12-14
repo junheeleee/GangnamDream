@@ -30,6 +30,7 @@ func _ready() -> void:
 	_check_outing_records()
 	_check_record_prizes()
 	_check_eyewear()
+	_check_fashion()
 	await _release_audio_for_exit()
 	for failure in _failures: push_error(failure)
 	if _failures.is_empty():
@@ -426,9 +427,13 @@ func _check_seoul() -> void:
 				_expect(KEEPSAKES.print_for(pid,id,pose)!=null and KEEPSAKES.pair_photo(pid,id,pose,120),"missing photo "+id)
 				_expect(KEEPSAKES.memory(pid,id).get("pose",-1)==pose,"lost pose")
 			_expect(not KEEPSAKES.pair_photo(pid,id,2,120) and not KEEPSAKES.pair_photo(pid,id,0,121),"bad pose or week")
+		MetaProgression.load_meta()
+		for id in looks:
+			var shot := KEEPSAKES.memory(pid,id)
+			_expect(shot.get("pose",-1)==1 and shot.get("week",-1)==120,"lost photo on reload "+id)
 		GameState.flags["daeun_let_her_go" if pid=="daeun" else "jiyeon_left"] = true
 		_expect(KEEPSAKES.partner()=="" and KEEPSAKES.memory(pid,looks[0]).is_empty(),"stale relationship")
-	print("SEOUL_CHECKED stages=12 photos=16 poses=24")
+	print("SEOUL_CHECKED stages=12 photos=16 poses=32")
 
 
 func _check_outing_records() -> void:
@@ -621,3 +626,62 @@ func _check_eyewear() -> void:
 	portrait.free()
 	other.free()
 	print("EYEWEAR_CHECKED combinations=",count)
+
+
+func _check_fashion() -> void:
+	const MODEL := preload("res://scenes/ui/EveningPortrait.gd")
+	const F := KEEPSAKES.F
+	var old := MetaProgression.data.duplicate(true)
+	reset_life(121)
+	MetaProgression.data.discovered_endings = []
+	KEEPSAKES._store({})
+	var defaults := ["unemployed","part_time","corporate","ink","silver","gold"].filter(KEEPSAKES.available)
+	_expect(KEEPSAKES.collection()==Vector2i(defaults.size(),88),"collection totals or free controls")
+	_expect(not KEEPSAKES.dress("end_guardian","none") and not KEEPSAKES.dress("auto","none","pin_job_01"),"locked outfit")
+	_expect(F.JOBS.size()==DataRegistry.jobs_by_id.size() and F.ENDINGS.size()==DataRegistry.endings_by_id.size(),"catalogue drift")
+	_expect(F.for_sale(0,"").is_empty() and F.for_sale(1,"").size()==2 and F.for_sale(1,"daeun").size()==3,"partner shop visibility")
+	_expect(not KEEPSAKES.shop(2,"linenBlue",120) and not KEEPSAKES.shop(1,"linenBlue",116),"invalid district or stale receipt")
+	_expect(not KEEPSAKES.shop(1,"daeun_sea",120) and not KEEPSAKES.buy("daeun","daeun_sea",120),"partner gate")
+	GameState.flags[KEEPSAKES.PURCHASES] = {"linenBlue":{"turn":121,"amount":79000},"mint":{"turn":125,"amount":29000},"kiln":{"turn":121,"amount":1},"bad":false}
+	_expect(KEEPSAKES.recover_gifts() and KEEPSAKES.available("linenBlue") and not KEEPSAKES.available("mint") and not KEEPSAKES.available("kiln"),"receipt recovery")
+	_expect(KEEPSAKES.expenses(121,124)==79000 and KEEPSAKES.expenses(117,120)==0,"receipt totals")
+	GameState.flags.career_decisions={"done":{"week":40,"job":"job_02"},"future":{"week":122,"job":"job_03"}}
+	GameState.current_job = DataRegistry.get_job("job_01").duplicate(true)
+	GameState.flags.job_started_turn = 121
+	KEEPSAKES.collect_jobs(120)
+	_expect(KEEPSAKES.available("pin_job_02") and not KEEPSAKES.available("job_01") and not KEEPSAKES.available("job_03"),"career dates")
+	KEEPSAKES.collect_jobs(124)
+	_expect(KEEPSAKES.dress("job_01","none","pin_job_02"),"mix job and pin")
+	reset_life(5)
+	MetaProgression.load_meta()
+	_expect(KEEPSAKES.lapel()=="pin_job_02" and KEEPSAKES.outfit()[0]=="job_01" and KEEPSAKES.available("linenBlue") and KEEPSAKES.expenses(5,8)==0,"new game ownership or cost")
+	_expect(KEEPSAKES.dress("linenBlue","none") and KEEPSAKES.lapel()=="pin_job_02","lost pin")
+	_expect(KEEPSAKES.dress("auto","none","noPin") and KEEPSAKES.lapel()=="noPin","remove pin")
+	var prior := KEEPSAKES.state().duplicate(true)
+	prior.seoul_postcard=true
+	prior.personal_bests={"distance":15}
+	KEEPSAKES._store(prior)
+	for secret in F.SECRET: _expect(not KEEPSAKES.available(secret),"premature secret")
+	KEEPSAKES.keep_card("cycle")
+	KEEPSAKES.keep_card("mail")
+	for key in KEEPSAKES.SUBJECTS: KEEPSAKES.photograph(key,KEEPSAKES.SUBJECTS[key])
+	for secret in F.SECRET: _expect(KEEPSAKES.available(secret),"lost secret "+secret)
+	var portrait := MODEL.new()
+	var seen := {}
+	MetaProgression.data.discovered_endings = DataRegistry.endings_by_id.keys()
+	for job in F.JOBS:
+		_expect(job in DataRegistry.jobs_by_id and not F.name_of("pin_"+job).is_empty(),"invalid pin "+job)
+	for id in KEEPSAKES.rack(2)+KEEPSAKES.rack(3)+KEEPSAKES.rack(5):
+		var recipe := F.recipe(id)
+		_expect(not F.name_of(id).is_empty() and not seen.has(str(recipe)),"missing or repeated recipe "+id)
+		seen[str(recipe)] = true
+		if id.begins_with("end_"): _expect(KEEPSAKES.available(id),"retroactive ending "+id)
+		for week in [4,96,97,192,193,240]:
+			portrait.show_look(week,id,"gold","pin_job_03")
+			var expected: String = "player_"+F.CUTS[recipe[0]]
+			_expect(portrait.face==ImageRegistry.load_texture(ImageRegistry.get_portrait_for_turn(expected,week)) and portrait.glasses=="gold" and portrait.badge=="job_03","age, frame or pin "+id)
+			_expect(portrait.finish.get_shader_parameter("weave")==recipe[2],"wrong fabric "+id)
+	portrait.free()
+	MetaProgression.data = old
+	MetaProgression.save_meta()
+	print("FASHION_CHECKED designs=%d ages=3 boundaries=6 jobs=15 pins=15 endings=35" % seen.size())

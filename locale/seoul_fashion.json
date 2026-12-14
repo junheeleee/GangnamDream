@@ -1,0 +1,303 @@
+{
+  "basics": {
+    "ko": "일상",
+    "en": "Daily",
+    "ja": "普段着",
+    "zh-CN": "日常",
+    "zh-TW": "日常"
+  },
+  "eyes": {
+    "ko": "안경",
+    "en": "Specs",
+    "ja": "眼鏡",
+    "zh-CN": "眼镜",
+    "zh-TW": "眼鏡"
+  },
+  "shops": {
+    "ko": "서울",
+    "en": "Seoul",
+    "ja": "ソウル",
+    "zh-CN": "首尔",
+    "zh-TW": "首爾"
+  },
+  "work": {
+    "ko": "직업",
+    "en": "Jobs",
+    "ja": "仕事",
+    "zh-CN": "职业",
+    "zh-TW": "職業"
+  },
+  "pins": {
+    "ko": "배지",
+    "en": "Pins",
+    "ja": "バッジ",
+    "zh-CN": "徽章",
+    "zh-TW": "徽章"
+  },
+  "finale": {
+    "ko": "엔딩",
+    "en": "Finale",
+    "ja": "結末",
+    "zh-CN": "结局",
+    "zh-TW": "結局"
+  },
+  "noPin": {
+    "ko": "배지 떼기",
+    "en": "No pin",
+    "ja": "ピンを外す",
+    "zh-CN": "取下徽章",
+    "zh-TW": "取下徽章"
+  },
+  "linenBlue": {
+    "ko": "하늘빛 리넨 재킷",
+    "en": "Sky blue linen jacket",
+    "ja": "空色のリネンジャケット",
+    "zh-CN": "天蓝亚麻外套",
+    "zh-TW": "天藍亞麻外套"
+  },
+  "kiln": {
+    "ko": "벽돌색 체크 재킷",
+    "en": "Brick check jacket",
+    "ja": "レンガ色のチェックジャケット",
+    "zh-CN": "砖红格纹夹克",
+    "zh-TW": "磚紅格紋外套"
+  },
+  "mint": {
+    "ko": "민트색 럭비 셔츠",
+    "en": "Mint rugby shirt",
+    "ja": "ミントのラガーシャツ",
+    "zh-CN": "薄荷绿橄榄球衫",
+    "zh-TW": "薄荷綠橄欖球衫"
+  },
+  "plum": {
+    "ko": "자두색 스트라이프 티",
+    "en": "Plum striped tee",
+    "ja": "プラムのボーダーシャツ",
+    "zh-CN": "紫红条纹衫",
+    "zh-TW": "紫紅條紋衫"
+  },
+  "pearl": {
+    "ko": "샌드 베이지 수트",
+    "en": "Sand linen suit",
+    "ja": "サンドベージュのスーツ",
+    "zh-CN": "沙色西装",
+    "zh-TW": "沙色西裝"
+  },
+  "midnight": {
+    "ko": "미드나잇 핀스트라이프",
+    "en": "Midnight pinstripe suit",
+    "ja": "深紺のストライプスーツ",
+    "zh-CN": "深蓝细条纹西装",
+    "zh-TW": "深藍細條紋西裝"
+  },
+  "nightRide": {
+    "ko": "밤바람 재킷",
+    "en": "Night ride jacket",
+    "ja": "夜風のジャケット",
+    "zh-CN": "夜风夹克",
+    "zh-TW": "夜風外套"
+  },
+  "stampBook": {
+    "ko": "개나리색 럭비 셔츠",
+    "en": "Forsythia rugby shirt",
+    "ja": "レンギョウ色のラガーシャツ",
+    "zh-CN": "连翘黄橄榄球衫",
+    "zh-TW": "連翹黃橄欖球衫"
+  },
+  "afterRain": {
+    "ko": "비 갠 뒤 체크 재킷",
+    "en": "After the rain",
+    "ja": "雨上がりのジャケット",
+    "zh-CN": "雨后格纹外套",
+    "zh-TW": "雨後格紋外套"
+  },
+  "secret": {
+    "ko": "숨은 옷",
+    "en": "Secret piece",
+    "ja": "隠し衣装",
+    "zh-CN": "隐藏服装",
+    "zh-TW": "隱藏服裝"
+  },
+  "unknown": {
+    "ko": "아직 보지 않은 엔딩",
+    "en": "Undiscovered ending",
+    "ja": "まだ見ていない結末",
+    "zh-CN": "尚未发现的结局",
+    "zh-TW": "尚未發現的結局"
+  },
+  "find": {
+    "ko": "서울을 걷고 사진과 기록을 모아 보세요.",
+    "en": "Explore Seoul, take photos and set records.",
+    "ja": "ソウルで写真を撮り、記録を残そう。",
+    "zh-CN": "逛逛首尔，拍照并创下纪录。",
+    "zh-TW": "逛逛首爾，拍照並創下紀錄。"
+  },
+  "finish": {
+    "ko": "이 엔딩을 본 뒤부터 입을 수 있어요.",
+    "en": "See this ending to unlock its outfit.",
+    "ja": "この結末を迎えると着られます。",
+    "zh-CN": "达成这个结局后即可穿戴。",
+    "zh-TW": "達成這個結局後即可穿戴。"
+  },
+  "tenure": {
+    "ko": "이 직업으로 한 달을 마치면 옷과 배지를 받아요.",
+    "en": "Finish a month in this job to earn the outfit and pin.",
+    "ja": "この仕事で月末を迎えると服とバッジが手に入ります。",
+    "zh-CN": "从事这份工作到月底，获得服装和徽章。",
+    "zh-TW": "從事這份工作到月底，獲得服裝和徽章。"
+  },
+  "owned": {
+    "ko": "보유 중",
+    "en": "Owned",
+    "ja": "所持",
+    "zh-CN": "已拥有",
+    "zh-TW": "已擁有"
+  },
+  "only": {
+    "ko": "가진 것만",
+    "en": "Owned only",
+    "ja": "所持品のみ",
+    "zh-CN": "仅看已有",
+    "zh-TW": "只看已擁有"
+  },
+  "all": {
+    "ko": "전체 보기",
+    "en": "Show all",
+    "ja": "すべて見る",
+    "zh-CN": "查看全部",
+    "zh-TW": "查看全部"
+  },
+  "empty": {
+    "ko": "아직 모은 게 없어요.",
+    "en": "Nothing collected here yet.",
+    "ja": "まだ何もありません。",
+    "zh-CN": "还没有收藏。",
+    "zh-TW": "尚未收藏。"
+  },
+  "browse": {
+    "ko": "옷 가게",
+    "en": "Clothing shop",
+    "ja": "洋服店",
+    "zh-CN": "服装店",
+    "zh-TW": "服飾店"
+  },
+  "shop1": {
+    "ko": "성수 편집숍",
+    "en": "Seongsu select shop",
+    "ja": "聖水のセレクトショップ",
+    "zh-CN": "圣水买手店",
+    "zh-TW": "聖水選物店"
+  },
+  "shop2": {
+    "ko": "명동 옷 가게",
+    "en": "Myeongdong boutique",
+    "ja": "明洞の洋服店",
+    "zh-CN": "明洞服装店",
+    "zh-TW": "明洞服飾店"
+  },
+  "shop3": {
+    "ko": "강남 맞춤 양복점",
+    "en": "Gangnam atelier",
+    "ja": "江南の仕立て屋",
+    "zh-CN": "江南定制服装店",
+    "zh-TW": "江南訂製服飾店"
+  },
+  "buy": {
+    "ko": "구매하기",
+    "en": "Buy",
+    "ja": "購入する",
+    "zh-CN": "购买",
+    "zh-TW": "購買"
+  },
+  "cost": {
+    "ko": "옷값",
+    "en": "Price",
+    "ja": "代金",
+    "zh-CN": "价格",
+    "zh-TW": "價格"
+  },
+  "info": {
+    "ko": "지금 결제하고 다음 달 정산에서 내역을 볼 수 있어요. 다음 회차에도 옷장에 남아요.",
+    "en": "Pay now. The charge appears next month and the outfit stays in your wardrobe across games.",
+    "ja": "今支払うと来月の明細に載ります。服は次の周回にも残ります。",
+    "zh-CN": "现在付款，下月查看账单。新一轮游戏仍可穿戴。",
+    "zh-TW": "現在付款，下個月查看帳單。新一輪遊戲仍可穿戴。"
+  },
+  "closed": {
+    "ko": "마지막 정산이라 옷을 살 수 없어요.",
+    "en": "Purchases close at the final statement.",
+    "ja": "最後の精算では購入できません。",
+    "zh-CN": "最后一次结算无法购买。",
+    "zh-TW": "最後一次結算無法購買。"
+  },
+  "saved": {
+    "ko": "옷장에 넣었어요.",
+    "en": "Added to the wardrobe.",
+    "ja": "クローゼットに入れました。",
+    "zh-CN": "已收入衣柜。",
+    "zh-TW": "已收入衣櫃。"
+  },
+  "wear": {
+    "ko": "지금 입기",
+    "en": "Wear now",
+    "ja": "今着る",
+    "zh-CN": "立即穿上",
+    "zh-TW": "立即穿上"
+  },
+  "gift": {
+    "ko": "선물",
+    "en": "Gift",
+    "ja": "贈り物",
+    "zh-CN": "礼物",
+    "zh-TW": "禮物"
+  },
+  "ward": {
+    "ko": "옷장에 보관 · 회차 공통",
+    "en": "Kept across playthroughs",
+    "ja": "次の周回にも引き継ぎます",
+    "zh-CN": "跨周目保留",
+    "zh-TW": "跨周目保留"
+  },
+  "kept": {
+    "ko": "%d년 차 %d월에 간직한 사진",
+    "en": "Saved in year %d, month %d",
+    "ja": "%d年目の%d月に保存",
+    "zh-CN": "第%d年%d月收藏",
+    "zh-TW": "第%d年%d月收藏"
+  },
+  "automatic": {
+    "ko": "하는 일에 맞춰 옷을 갈아입어요.",
+    "en": "Your outfit follows your current job.",
+    "ja": "仕事に合わせて自動で着替えます。",
+    "zh-CN": "根据当前工作自动换装。",
+    "zh-TW": "依目前工作自動換裝。"
+  },
+  "daeun_seaAlt": {
+    "ko": "저기 봐. 방금 다리에 불 들어왔어.",
+    "en": "Look, the lights just came on across the bridge.",
+    "ja": "見て。今、橋の明かりがついたよ。",
+    "zh-CN": "你看，桥上的灯刚亮了。",
+    "zh-TW": "你看，橋上的燈剛亮了。"
+  },
+  "daeun_fireworksAlt": {
+    "ko": "잠깐, 뜨거워. 너도 좀 식혀 먹어.",
+    "en": "Careful, it’s hot. Let yours cool a little.",
+    "ja": "待って、熱いよ。そっちも少し冷ましてね。",
+    "zh-CN": "等等，烫着呢。你那份也先晾一晾。",
+    "zh-TW": "等一下，還很燙。你那份也先放涼一點。"
+  },
+  "jiyeon_home_windowAlt": {
+    "ko": "이거 봐요. 바느질 여기서부터 제가 했어요.",
+    "en": "Look. I did the stitching from here on.",
+    "ja": "見てください。ここから先は私が縫ったんです。",
+    "zh-CN": "你看，从这里开始都是我缝的。",
+    "zh-TW": "你看，從這裡開始都是我縫的。"
+  },
+  "jiyeon_seaAlt": {
+    "ko": "저 건물 옥상에도 사람이 있네요. 우리처럼요.",
+    "en": "There’s someone on that roof too. Just like us.",
+    "ja": "あの屋上にも人がいますね。私たちと同じ。",
+    "zh-CN": "那栋楼的天台上也有人呢，跟我们一样。",
+    "zh-TW": "那棟樓的頂樓也有人呢，跟我們一樣。"
+  }
+}

@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## Month-end free time
 
+Open Wardrobe in My room from the first month. The initial list shows what you own. Move up to the filter or the selected tab. Use Left and Right and confirm a category. Select a garment, glasses and a pin independently, then choose Wear this. Back discards the preview. Unseen endings have numbered slots. In a Seoul shop, focus previews an item. Confirm opens the price and remaining balance with Back selected. Cancel returns to that item, then to the district's shop button.
+
 Open Rewards from My room or Personal bests. The first new item is selected. Move up from the first row to the current tab, then use Left or Right and confirm to change tabs. Focus previews an item. Press South, Enter or Space, or click an unlocked item, to apply it. Select an equipped frame, title or photo again to remove it. Change clothes and glasses in the wardrobe. East or Esc restores focus to Rewards on the previous page.
 
 Open Personal bests in My room. Select Seoul, Work or Markets & bets. Focusing a Seoul activity shows its best scores and unassisted records for all three stages. The river also offers an endless ride after stage three. A missed gate ends the ride. Leaving early discards the attempt. For More neighborhoods, confirm an unlocked location and use Back to return to the same entry. Select a date before choosing an action. At the riverside, choose the cooking time and then confirm the price.

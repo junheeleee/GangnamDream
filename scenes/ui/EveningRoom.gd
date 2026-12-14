@@ -4,6 +4,8 @@ extends Control
 signal finished
 const K := preload("res://systems/EveningKeepsakes.gd")
 const P := K.P
+const F := K.F
+const PAGE_SIZE := 6
 const R := preload("res://systems/SeoulRecords.gd")
 const PORTRAIT := preload("res://scenes/ui/EveningPortrait.gd")
 const BRAND := preload("res://assets/branding/GangnamPalette.gd")
@@ -24,6 +26,10 @@ const GUIDE := preload("res://scenes/ui/SeoulGuide.gd")
 var trip: GUIDE
 var mirror: PORTRAIT
 var look: Array
+var pin_choice := "noPin"
+var rail := 0
+var rack_page := 0
+var show_all := false
 var hint: Label
 var save_button: Button
 var items: Dictionary = {}
@@ -170,11 +176,9 @@ func _home() -> void:
 		_border(photo,K.ornament("border"))
 		_text(box,K.line("framed")+"   ·   "+_caption(pin),17,GOLD)
 	box.add_child(HSeparator.new())
-	var unlocked := 0
-	for id in K.COATS + K.FRAMES:
-		if K.available(id): unlocked += 1
+	var tally := K.collection()
 	_button(box,"walk",K.line("walk")+"      %d / 4" % GUIDE.CITY.stamps(),_travel,true)
-	_button(box,"dress",K.line("wardrobe")+"      %d / %d" % [unlocked,K.COATS.size()+K.FRAMES.size()],_dress)
+	_button(box,"dress",K.line("wardrobe")+"      %d / %d    ·    %d%%" % [tally.x,tally.y,100*tally.x/tally.y],_dress)
 	_button(box,"camera",K.line("photoWalk")+"      %d / %d" % [K.walk_ids().size(),K.SUBJECTS.size()],_places)
 	_button(box,"album",K.line("album")+"      %d" % K.album().size(),_album)
 	var pid := K.partner()
@@ -271,53 +275,139 @@ func _show_bests(i: int) -> void:
 
 func _dress() -> void:
 	section = 0
-	_begin("dress")
 	look = K.outfit()
+	pin_choice = K.lapel()
+	show_all = false
+	for i in [0,2,3,5]:
+		if look[0] in K.rack(i):
+			_open_tab(i,true)
+			return
+
+
+func _visible_rack() -> Array:
+	var ids := K.rack(rail)
+	return ids if show_all else ids.filter(K.available)
+
+
+func _open_tab(tab: int, entering := false) -> void:
+	rail = tab
+	var selected: String = pin_choice if tab==4 else look[1 if tab==1 else 0]
+	var idx := _visible_rack().find(selected)
+	rack_page = maxi(0,idx)/PAGE_SIZE
+	_show_rack(selected if entering and idx >= 0 else F.TABS[rail])
+
+
+func _filter() -> void:
+	show_all = not show_all
+	rack_page = 0
+	_show_rack("filter")
+
+
+func _flip(step: int) -> void:
+	rack_page += step
+	_show_rack("newer" if step > 0 else "older")
+
+
+func _show_rack(focus_id: String) -> void:
+	_begin("dress")
 	_portrait()
+	mirror.show_look(week,look[0],look[1],pin_choice)
+	var ids := _visible_rack()
+	var pages := maxi(1,ceili(float(ids.size())/PAGE_SIZE))
+	rack_page = posmod(rack_page,pages)
 	var box := _card(K.line("wardrobe"),true)
-	box.add_theme_constant_override("separation",8)
-	var grid := GridContainer.new()
-	grid.columns = 2
-	grid.add_theme_constant_override("h_separation",10)
-	grid.add_theme_constant_override("v_separation",5)
-	box.add_child(grid)
-	for i in K.COATS.size():
-		for slot in 2:
-			var id: String = [K.COATS,K.FRAMES][slot][i]
-			var btn := _button(grid,id,_item_name(id),_try_on.bind(id,slot))
-			btn.custom_minimum_size = Vector2(250,47)
-			btn.add_theme_font_size_override("font_size",18)
-	hint = _text(box,K.line("style"),19,MUTED)
-	hint.custom_minimum_size.y = 75
+	box.add_theme_constant_override("separation",7)
+	var nav := _row(box)
+	nav.add_theme_constant_override("separation",4)
+	for i in F.TABS.size():
+		var tab: String = F.TABS[i]
+		var btn := _button(nav,tab,F.line(tab),_open_tab.bind(i),i==rail)
+		btn.custom_minimum_size.y = 43
+		btn.add_theme_font_size_override("font_size",16)
+	var strip := _row(box)
+	var pool := K.rack(rail)
+	var tally := "%d / %d" % [pool.filter(K.available).size(),pool.size()]
+	var toggle := _button(strip,"filter",F.line("only" if show_all else "all")+"    "+tally,_filter)
+	toggle.add_theme_font_size_override("font_size",17)
+	toggle.custom_minimum_size = Vector2(206,43)
+	toggle.focus_neighbor_top = toggle.get_path_to(items[F.TABS[rail]])
+	if pages > 1:
+		_button(strip,"older","←",_flip.bind(-1)).custom_minimum_size.y = 43
+		var number := _text(strip,"%02d / %02d" % [rack_page+1,pages],17,GOLD)
+		number.custom_minimum_size.x = 69
+		number.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		_button(strip,"newer","→",_flip.bind(1)).custom_minimum_size.y = 43
+	var list := VBoxContainer.new()
+	list.custom_minimum_size.y = (PAGE_SIZE if pages>1 else maxi(2,ids.size()))*49
+	list.add_theme_constant_override("separation",4)
+	box.add_child(list)
+	var slot := 2 if rail==4 else (1 if rail==1 else 0)
+	if ids.is_empty(): _text(list,F.line("empty"),20,MUTED)
+	for id in ids.slice(rack_page*PAGE_SIZE,(rack_page+1)*PAGE_SIZE):
+		var item := _button(list,id,_item_name(id),_try_on.bind(id,slot))
+		item.add_theme_font_size_override("font_size",18)
+		item.custom_minimum_size.y = 45
+		item.focus_entered.connect(_explain.bind(id))
+	hint = _text(box,"",18,MUTED)
+	hint.custom_minimum_size.y = 70
 	var row := _row(box)
 	save_button = _button(row,"wear",K.line("worn"),_wear,true)
 	_button(row,"back",K.line("back"),_back)
-	_focus(look[0])
+	_refresh_look()
+	if ids.is_empty(): hint.text = _unlock_hint(pool[-1])
+	_focus(focus_id if focus_id in items else "filter")
 
 
 func _name_of(id: String) -> String:
-	return P.line(id) if id in P.GOALS else K.line(id)
+	if id in K.COATS or id in K.FRAMES: return P.line(id) if id in P.GOALS else K.line(id)
+	return F.name_of(id)
 
 
 func _item_name(id: String) -> String:
-	return ("✓  " if id in look else ("◇  " if not K.available(id) else "")) + _name_of(id)
+	if not K.available(id) and F.hidden(id):
+		return "◇  "+F.line("secret" if id in F.SECRET else "unknown")+"    %02d" % (K.rack(rail).find(id)+1)
+	return ("✓  " if id in look or id == pin_choice else ("◇  " if not K.available(id) else "")) + _name_of(id)
+
+
+func _unlock_hint(id: String) -> String:
+	if id in F.SHOP: return F.line("shop"+str(F.SHOP[id][0]))+"    ·    "+LocaleManager.format_whole_won(K.cost(id))
+	if id in F.SECRET: return F.line("find")
+	if id in F.JOBS or F.badge(id) in F.JOBS: return F.line("tenure")
+	if F.ending(id) in F.ENDINGS: return F.line("finish")
+	return _goal(id) if id in P.GOALS else K.line(id+"Hint")
+
+
+func _explain(id: String) -> void:
+	if not K.available(id): hint.text = _unlock_hint(id)
+	else: _refresh_look()
+
+
+func _refresh_look() -> void:
+	var same := look == K.outfit() and pin_choice==K.lapel()
+	save_button.text = K.line("worn" if same else "wear")
+	save_button.disabled = same
+	save_button.add_theme_color_override("font_disabled_color",Color(MUTED))
+	var desc := _name_of(look[0])+"   /   "+_name_of(look[1])
+	if pin_choice != "noPin": desc += "\n"+F.line("pins")+"   ·   "+_name_of(pin_choice)
+	hint.text = K.line("worn" if same else "preview")+"   ·   "+desc
+	if rail==0 and look==["auto","none"] and pin_choice=="noPin": hint.text += "\n"+F.line("automatic")
+	if rail==4 and not show_all and _visible_rack().size()==1: hint.text = F.line("tenure")
 
 
 func _try_on(id: String, slot: int) -> void:
 	if not K.available(id):
-		hint.text = _goal(id) if id in P.GOALS else K.line(id+"Hint")
+		_explain(id)
 		return
-	look[slot] = id
-	for item in [K.COATS,K.FRAMES][slot]:
-		items[item].text = _item_name(item)
-	mirror.show_look(week,look[0],look[1])
-	var same := look == K.outfit()
-	save_button.text = K.line("worn" if same else "wear")
-	hint.text = K.line("style") if same else K.line("preview")+"   ·   "+_name_of(look[0])+"   /   "+_name_of(look[1])
+	if slot==2: pin_choice = id
+	else: look[slot] = id
+	for item in K.rack(rail):
+		if item in items: items[item].text = _item_name(item)
+	mirror.show_look(week,look[0],look[1],pin_choice)
+	_refresh_look()
 
 
 func _wear() -> void:
-	if look != K.outfit() and not K.dress(look[0],look[1]):
+	if not K.dress(look[0],look[1],pin_choice):
 		hint.text = K.line("error")
 		return
 	_home()
@@ -569,7 +659,11 @@ func _lover() -> void:
 	section = 3
 	_begin("lover")
 	look = K.outfit()
-	var box := _card(K.line(partner),true)
+	var styles := K.styles(partner)
+	var have := styles.filter(func(id): return K.owned(partner,id)).size()
+	var kept := styles.filter(func(id): return not K.memory(partner,id).is_empty()).size()
+	var box := _card(K.line(partner)+"    ·    %d / %d" % [have,styles.size()],true)
+	box.add_theme_constant_override("separation",8)
 	view = _picture(self,null)
 	_position(view,.015,.015,.48,1)
 	var grid := GridContainer.new()
@@ -588,7 +682,7 @@ func _lover() -> void:
 	var row := _row(box)
 	row.name = "StudioLinks"
 	_button(row,"studio",K.line("pair"),_studio)
-	_button(row,"memory",K.line("pairSee"),_studio.bind(true))
+	_button(row,"memory",K.line("pairSee")+"   %d/%d" % [kept,styles.size()],_studio.bind(true))
 	_button(box,"back",K.line("back"),_back)
 	_preview(K.selected(partner))
 	_focus(suit)
@@ -614,6 +708,9 @@ func _preview(id: String) -> void:
 	if owned:
 		save_button.text = K.line("wear")
 		if id == worn: sign.text += "    ·    "+K.line("worn")
+	elif id in F.GIFTS:
+		save_button.visible = false
+		hint.text = F.line("shop"+str(F.GIFTS[id]))+"    ·    "+LocaleManager.format_whole_won(price)
 	elif price > 0:
 		sign.text += "    ·    "+LocaleManager.format_whole_won(price)
 		save_button.text = K.line("give")
@@ -660,7 +757,7 @@ func _equip() -> void:
 		hint.text = K.line("error")
 		return
 	_lover()
-	hint.text = K.line(suit+"Line")
+	hint.text = K.line(suit+"Set")
 	_focus("studio")
 
 
@@ -672,6 +769,9 @@ func _studio(saved := false) -> void:
 	if saved and shot.is_empty(): return
 	_begin("studio")
 	var box := _card(K.line("pairSee" if saved else "pair"),true)
+	if saved:
+		var month := int(shot.week)/4-1
+		box.get_child(0).text = F.line("kept") % [month/12+1,month%12+1]
 	view = _picture(self,null)
 	_position(view,.032,.085,.472,.915)
 	_text(box,K.line(suit),22,TEXT,true)
@@ -679,7 +779,8 @@ func _studio(saved := false) -> void:
 	pose = int(shot.get("pose",0))
 	_cycle(0)
 	if saved:
-		_text(box,K.line(suit+"Line"),19,TEXT)
+		var caption := F.line(suit+"Alt") if pose==0 and suit in F.GIFTS else K.line(suit+"Line")
+		_text(box,caption,19,TEXT)
 		if suit == K.selected(partner): _button(box,"new",K.line("pairNew"),_studio)
 	else:
 		var row := _row(box)

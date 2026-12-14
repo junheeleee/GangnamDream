@@ -2,6 +2,8 @@ extends Control
 ## The wardrobe, room and reward preview share this portrait. Story art
 ## stays untouched. Pairs of pupil anchors use 512 × 768 coordinates.
 const K := preload("res://systems/EveningKeepsakes.gd")
+const F := K.F
+const PIN := preload("res://scenes/ui/EveningInsignia.gd")
 const FINISH := preload("res://assets/shaders/evening_eyewear.gdshader")
 const EYES := [
 	[Vector4(190,272,236,257),Vector4(190,272,235,257),Vector4(190,272,235,257),Vector4(190,272,235,257)],
@@ -24,25 +26,36 @@ const STYLES := {
 }
 var face: Texture2D
 var glasses := ""
+var badge := ""
+var cut := 0
 var finish: ShaderMaterial
 
 
-func show_look(week: int, coat: String, rim: String) -> void:
+func show_look(week: int, coat: String, rim: String, pin_id := "") -> void:
 	mouse_filter = MOUSE_FILTER_IGNORE
-	var base: String = K.P.CLOTH.get(coat,coat)
+	var recipe := F.recipe(coat)
+	var base: String = K.P.CLOTH.get(coat,coat) if recipe.is_empty() else F.CUTS[recipe[0]]
+	badge = F.badge(K.lapel() if pin_id.is_empty() else pin_id)
 	var id := ImageRegistry.get_player_context_portrait_id(week) if base == "auto" else "player_"+base
 	face = ImageRegistry.load_texture(ImageRegistry.get_portrait_for_turn(id, week))
 	var stage := ["y1","y3","y5"].find(ImageRegistry.get_visual_time_stage(week))
 	var slot := K.COATS.find(id.trim_prefix("player_")) - 1
+	cut = clampi(slot,0,3)
 	glasses = rim if stage >= 0 and slot >= 0 and slot < EYES[stage].size() and STYLES.has(rim) else ""
-	if glasses.is_empty() and coat not in DYES:
+	if glasses.is_empty() and coat not in DYES and recipe.is_empty():
 		material = null
 	else:
 		if not finish:
 			finish = ShaderMaterial.new()
 			finish.shader = FINISH
 		material = finish
-		finish.set_shader_parameter("dye",DYES.get(coat,Vector3.ZERO))
+		var pigment: Vector3 = DYES.get(coat,Vector3.ZERO)
+		if not recipe.is_empty():
+			var tint := Color(str(recipe[1]))
+			pigment = Vector3(tint.r,tint.g,tint.b)
+		finish.set_shader_parameter("dye",pigment)
+		finish.set_shader_parameter("outerwear",cut)
+		finish.set_shader_parameter("weave",0 if recipe.is_empty() else recipe[2])
 		finish.set_shader_parameter("wearing",not glasses.is_empty())
 		if not glasses.is_empty():
 			var style: Array = STYLES[glasses]
@@ -60,3 +73,6 @@ func _draw() -> void:
 	var scale_factor := minf(size.y/768.0,size.x/512.0)
 	var pos := Vector2(size.x/2.0 - 256 * scale_factor,size.y - 768 * scale_factor)
 	draw_texture_rect(face,Rect2(pos,Vector2(512,768)*scale_factor),false)
+	if badge in F.JOBS:
+		var anchor: Vector2 = [Vector2(312,458),Vector2(324,449),Vector2(335,442),Vector2(325,416)][cut]
+		PIN.paint(self,badge,pos+anchor*scale_factor,scale_factor)

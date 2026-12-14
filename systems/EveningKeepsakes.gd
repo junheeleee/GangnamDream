@@ -5,6 +5,7 @@ const TEXT := preload("res://locale/evening.json")
 const WALKS := preload("res://systems/SeoulMemories.gd")
 const PRINTS := preload("res://systems/LifePrints.gd")
 const FLOW := preload("res://systems/FullStoryFlow.gd")
+const F := preload("res://systems/EveningFashion.gd")
 const P := preload("res://systems/SeoulPrizes.gd")
 const KEY := "evening_album"
 const COATS := ["auto", "unemployed", "part_time", "office", "corporate", "indigo", "moss", "claret"]
@@ -133,7 +134,26 @@ static func pinned() -> String:
 	return id if id is String and id in album() else ""
 
 
+static func is_coat(id: String) -> bool:
+	return id in COATS or not F.recipe(id).is_empty()
+
+
+static func lapel() -> String:
+	var id: Variant = state().get("lapel","noPin")
+	return id if id is String and F.badge(id) in F.JOBS and available(id) else "noPin"
+
+
 static func available(id: String) -> bool:
+	if id == "noPin": return true
+	if id in F.SHOP: return purchased(id)
+	if id in F.JOBS or F.badge(id) in F.JOBS:
+		var history: Variant = state().get("careers")
+		return history is Array and (id if id in F.JOBS else F.badge(id)) in history
+	if F.ending(id) in F.ENDINGS:
+		return MetaProgression.has_discovered_ending(F.ending(id))
+	if id == "nightRide": return P.earned("indigo",state()) and "cycle" in album()
+	if id == "stampBook": return state().get("seoul_postcard")==true and walk_ids().size() >= 8
+	if id == "afterRain": return "porch" in walk_ids() and "reflection" in walk_ids() and "mail" in album()
 	if id in P.CLOTH or id in P.LENSES: return P.earned(id,state())
 	if id in REQUIRES: return MetaProgression.is_achievement_unlocked(REQUIRES[id])
 	if id == "amber": return walk_ids().size() >= 4
@@ -146,17 +166,21 @@ static func available(id: String) -> bool:
 static func outfit() -> Array:
 	var coat: Variant = state().get("coat")
 	var rim: Variant = state().get("rim")
-	return [coat if coat in COATS and available(coat) else "auto", rim if rim in FRAMES and available(rim) else "none"]
+	return [coat if coat is String and is_coat(coat) and available(coat) else "auto", rim if rim in FRAMES and available(rim) else "none"]
 
 
-static func dress(coat: String, rim: String) -> bool:
-	if coat not in COATS or rim not in FRAMES or not available(coat) or not available(rim): return false
+static func dress(coat: String, rim: String, pin_id := "") -> bool:
+	if pin_id.is_empty(): pin_id = lapel()
+	if pin_id != "noPin" and (F.badge(pin_id) not in F.JOBS or not available(pin_id)): return false
+	if not is_coat(coat) or rim not in FRAMES or not available(coat) or not available(rim): return false
 	var next := state().duplicate(true)
 	next["coat"] = coat
 	next["rim"] = rim
+	next["lapel"] = pin_id
 	if not _store(next): return false
 	if coat not in ["auto","unemployed"] and rim != "none":
 		MetaProgression.unlock_achievement("first_look")
+	if F.ending(coat) in F.ENDINGS: MetaProgression.unlock_achievement("wear_memory")
 	return true
 
 
@@ -175,6 +199,8 @@ static func collect(closed: int) -> void:
 	if closed < 4 or closed > 240 or closed % 4 != 0: return
 	var f: Dictionary = GameState.flags
 	recover_gifts()
+	collect_jobs(closed)
+	collection_awards()
 	var ledger: Dictionary = f.get("living_weeks",{})
 	var streak := 0
 	for w in range(1,closed+1):
@@ -201,10 +227,11 @@ static func collect(closed: int) -> void:
 # Only the current couple can open a shared lookbook. Costumes are portraits
 # from this game's existing wardrobe, not evidence of a story event or a date.
 const STYLES := {
-	"daeun": ["hometown_warm","office","first_snow","namsan","amusement","home_glow"],
-	"jiyeon": ["warm","narrow_room","amusement","fireworks","namsan","first_snow"],
+	"daeun": ["hometown_warm","office","first_snow","namsan","amusement","home_glow","fireworks","sea"],
+	"jiyeon": ["warm","narrow_room","amusement","fireworks","namsan","first_snow","home_window","sea"],
 }
-const PRICES := {"daeun_office":59000,"daeun_first_snow":129000,"jiyeon_narrow_room":89000,"jiyeon_amusement":149000}
+const PRICES := {"daeun_office":59000,"daeun_first_snow":129000,"jiyeon_narrow_room":89000,"jiyeon_amusement":149000,
+	"daeun_fireworks":69000,"daeun_sea":89000,"jiyeon_home_window":119000,"jiyeon_sea":159000}
 const PURCHASES := "evening_gifts"
 
 
@@ -228,9 +255,7 @@ static func owned(pid: String, id: String) -> bool:
 	if pid.is_empty() or partner() != pid: return false
 	match styles(pid).find(id):
 		0: return true
-		1,2:
-			var bought: Variant = state().get("bought",[])
-			return (bought is Array and id in bought) or GameState.flags.get(PURCHASES,{}).has(id)
+		1,2,6,7: return purchased(id)
 		3: return "bridge" in walk_ids() and "bench" in walk_ids()
 		4: return "seat" in walk_ids() and "door" in walk_ids()
 		5: return walk_ids().size() >= 8
@@ -253,13 +278,33 @@ static func choose(pid: String, id: String) -> bool:
 static func recover_gifts() -> bool:
 	var next := state().duplicate(true)
 	var kept: Array[String] = []
-	for id in PRICES:
-		var prior: Variant = next.get("bought",[])
-		if (prior is Array and id in prior) or GameState.flags.get(PURCHASES,{}).has(id):
-			kept.append(id)
+	for id in PRICES.keys()+F.SHOP.keys():
+		if purchased(id): kept.append(id)
 	if kept == next.get("bought",[]): return true
 	next["bought"] = kept
 	return _store(next)
+
+
+static func purchased(id: String) -> bool:
+	if id not in F.SHOP and id not in PRICES: return false
+	var kept: Variant = state().get("bought",[])
+	if kept is Array and id in kept: return true
+	var book: Variant = GameState.flags.get(PURCHASES)
+	if not book is Dictionary: return false
+	var turn := _purchase_turn(id,book[id]) if book.has(id) else 0
+	return turn > 0 and turn <= GameState.turn
+
+
+static func _purchase_turn(id: Variant, row: Variant) -> int:
+	if not id is String or (id not in PRICES and id not in F.SHOP): return 0
+	if not row is Dictionary or typeof(row.get("turn")) not in [TYPE_INT,TYPE_FLOAT]: return 0
+	if typeof(row.get("amount")) not in [TYPE_INT,TYPE_FLOAT] or row.amount != cost(id): return 0
+	var turn := int(row.turn)
+	return turn if turn == row.turn and turn >= 5 and turn <= 241 and turn%4 == 1 else 0
+
+
+static func cost(id: String) -> int:
+	return F.SHOP[id][1] if id in F.SHOP else PRICES.get(id,0)
 
 
 static func price(pid: String, id: String) -> int:
@@ -270,13 +315,27 @@ static func price(pid: String, id: String) -> int:
 # The wallet and the receipt must reach the same autosave before the account
 # owns the look. Reloading after an interrupted meta write recovers from it.
 static func buy(pid: String, id: String, week: int) -> bool:
-	var charge := price(pid,id)
+	if id in F.GIFTS: return false
+	return _checkout(id,price(pid,id),week)
+
+
+static func shop(index: int, id: String, week: int) -> bool:
+	var pid := partner()
+	if pid=="jiyeon" and GameState.flags.get("arc_y3_jiyeon_departure_seen",false) and not GameState.flags.get("arc_jiyeon_year5_return_seen",false):
+		pid = ""
+	if id not in F.for_sale(index,pid) or purchased(id): return false
+	return _checkout(id,cost(id),week)
+
+
+static func _checkout(id: String, charge: int, week: int) -> bool:
 	if charge <= 0 or GameState.get_available_cash() < charge: return false
 	if not can_spend(week): return false
-	var updated: Dictionary = GameState.flags.get(PURCHASES,{}).duplicate(true)
+	var book: Variant = GameState.flags.get(PURCHASES,{})
+	if not book is Dictionary or book.has(id): return false
+	var updated: Dictionary = book.duplicate(true)
 	updated[id] = {"turn":GameState.turn,"amount":charge}
 	if not pay(PURCHASES,updated,charge): return false
-	recover_gifts()
+	if recover_gifts(): collection_awards()
 	return true
 
 
@@ -307,17 +366,19 @@ static func pay(key: String, updated: Dictionary, amount: int) -> bool:
 
 static func expenses(first: int, last: int) -> int:
 	var amount := 0
-	for gift in GameState.flags.get(PURCHASES,{}).values():
-		if int(gift.turn) >= first and int(gift.turn) <= last:
-			amount += int(gift.amount)
+	var book: Variant = GameState.flags.get(PURCHASES)
+	if not book is Dictionary: return 0
+	for id in book:
+		var turn := _purchase_turn(id,book[id])
+		if turn > 0 and turn >= first and turn <= last: amount += cost(id)
 	return amount
 
 
 # The suit chooses the entire sitting, including both characters, their
 # shared light and the location. Only one quadrant may be exposed.
 const SESSIONS := {
-	"daeun": ["duet_d1","duet_d2","duet_d3"],
-	"jiyeon": ["duet_j1","duet_j2","duet_j3"],
+	"daeun": ["duet_d1","duet_d2","duet_d3","duet_d4"],
+	"jiyeon": ["duet_j1","duet_j2","duet_j3","duet_j4"],
 }
 
 
@@ -339,7 +400,9 @@ static func pair_photo(pid: String, id: String, pose: int, week: int) -> bool:
 	var next := state().duplicate(true)
 	if not next.get("pairs") is Dictionary: next["pairs"] = {}
 	next.pairs[id] = {"week":week,"pose":pose}
-	return _store(next)
+	if not _store(next): return false
+	collection_awards()
+	return true
 
 
 static func memory(pid: String,id: String) -> Dictionary:
@@ -347,9 +410,14 @@ static func memory(pid: String,id: String) -> Dictionary:
 	var pairs: Variant = state().get("pairs",{})
 	if not pairs is Dictionary: return {}
 	var shot: Variant = pairs.get(id)
-	if not shot is Dictionary or shot.get("pose") not in [0,1]: return {}
-	if typeof(shot.get("week")) not in [TYPE_INT,TYPE_FLOAT] or shot.week < 4 or shot.week > 240 or int(shot.week)%4 != 0: return {}
-	return shot
+	# JSON loads both integer fields as floats. Array membership treats
+	# 1.0 and 1 as distinct, even though they name the same sitting.
+	if not shot is Dictionary or typeof(shot.get("pose")) not in [TYPE_INT,TYPE_FLOAT]: return {}
+	if typeof(shot.get("week")) not in [TYPE_INT,TYPE_FLOAT]: return {}
+	var pose := int(shot.pose)
+	var week := int(shot.week)
+	if pose != shot.pose or pose not in [0,1] or week != shot.week or week < 4 or week > 240 or week%4 != 0: return {}
+	return {"week":week,"pose":pose}
 
 
 static func ornament(slot: String) -> String:
@@ -390,3 +458,47 @@ static func see_group(tab: int) -> bool:
 	var next := state().duplicate(true)
 	next["prize_seen"] = seen
 	return _store(next)
+
+
+static func collect_jobs(week: int) -> bool:
+	var kept: Variant = state().get("careers",[])
+	var jobs: Array = []
+	for id in F.JOBS:
+		if kept is Array and id in kept: jobs.append(id)
+	for id in F.job_unlocks(week):
+		if id not in jobs: jobs.append(id)
+	if kept is Array and kept.size() == jobs.size() and jobs.all(func(id): return id in kept): return true
+	var next := state().duplicate(true)
+	next["careers"] = jobs
+	return _store(next)
+
+
+static func collection_awards() -> void:
+	var seen := {}
+	for id in F.SHOP:
+		if purchased(id): seen[F.SHOP[id][0]] = true
+	if seen.size()==3: MetaProgression.unlock_achievement("seoul_tailor")
+	if F.JOBS.keys().filter(available).size() >= 3: MetaProgression.unlock_achievement("work_pins")
+	var pid := partner()
+	if not pid.is_empty():
+		var kept := 0
+		for id in styles(pid):
+			if not memory(pid,id).is_empty(): kept += 1
+		if kept >= 2: MetaProgression.unlock_achievement("our_two_prints")
+	if F.ending(outfit()[0]) in F.ENDINGS: MetaProgression.unlock_achievement("wear_memory")
+
+
+static func rack(tab: int) -> Array:
+	if tab==0: return COATS
+	if tab==1: return FRAMES
+	return F.styles(tab)
+
+
+static func collection() -> Vector2i:
+	var count := Vector2i.ZERO
+	for tab in F.TABS.size():
+		for id in rack(tab):
+			if id in ["auto","none","noPin"]: continue
+			count.y += 1
+			if available(id): count.x += 1
+	return count

@@ -8,6 +8,7 @@ const M := CITY.M
 const R := CITY.R
 const PLAY := preload("res://scenes/ui/SeoulChallenge.gd")
 const K := preload("res://systems/EveningKeepsakes.gd")
+const F := K.F
 const INK := Color("141619")
 const GOLD := "edbb51"
 const CREAM := "efe4cc"
@@ -19,6 +20,8 @@ var origin := -1
 var mode := ""
 var tier := 0
 var dish := ""
+var garment := ""
+var mannequin: Control
 var outing := ""
 var together := ""
 var invitation := 0
@@ -273,9 +276,98 @@ func _visit(i: int,focus := "play") -> void:
 		_button(box,"shop",CITY.line(key+"Treat")+"    "+("✓" if paid else price),_shop)
 	var id := M.local_card(i,week)
 	_button(box,"walk",("✓  " if id in K.album() else "")+M.line(id)+"   ·   "+CITY.line("marketFree"),_out.bind(id))
+	if i in [1,2,3]: _button(box,"boutique",F.line("shop"+str(i)),_boutique)
 	_button(box,"view",CITY.line("view"),_view)
 	_button(box,"back",CITY.line("map"),_map)
 	items[focus].grab_focus()
+
+
+func _boutique(focus := "") -> void:
+	if district not in [1,2,3]: return
+	_reset("boutique")
+	var box := _panel()
+	_label(box,F.line("shop"+str(district)),30,CREAM,true)
+	_label(box,CITY.line("cash")+"    "+LocaleManager.format_whole_won(roundi(GameState.get_available_cash())),19,GOLD)
+	var pid := CITY.companion()
+	var stock := F.for_sale(district,pid)
+	for id in stock:
+		var nameplate := _garment(id)
+		if id in F.GIFTS:
+			_label(box,K.line(pid)+"    ·    "+F.line("gift"),17,GOLD)
+		var cost := F.line("owned") if K.purchased(id) else LocaleManager.format_whole_won(K.cost(id))
+		var button := _button(box,id,nameplate+"    "+cost,_fit.bind(id))
+		button.add_theme_font_size_override("font_size",17)
+		button.focus_entered.connect(_model.bind(id))
+	_label(box,F.line("ward"),17,GRAY)
+	_button(box,"returnShop",K.line("back"),_back)
+	items[focus if focus in stock else stock[0]].grab_focus()
+
+
+func _garment(id: String) -> String:
+	return K.line(id) if id in F.GIFTS else F.name_of(id)
+
+
+func _model(id: String) -> void:
+	if is_instance_valid(mannequin) and mannequin.get_parent()==self:
+		remove_child(mannequin)
+		mannequin.queue_free()
+	if id in F.GIFTS:
+		var partner := _art(self,"")
+		partner.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		partner.texture = ImageRegistry.load_texture(ImageRegistry.get_portrait_for_turn(id,week))
+		mannequin = partner
+	else:
+		var player := preload("res://scenes/ui/EveningPortrait.gd").new()
+		add_child(player)
+		player.show_look(week,id,K.outfit()[1])
+		mannequin = player
+	_anchor(mannequin,Vector4(.02,0,.53,1))
+
+
+func _fit(id: String, bought_now := false) -> void:
+	if id not in F.for_sale(district,CITY.companion()):
+		_boutique()
+		return
+	garment = id
+	_reset("fitting")
+	_model(id)
+	var box := _panel()
+	_label(box,F.line("shop"+str(district)),19,GOLD)
+	_label(box,_garment(id),27,CREAM,true)
+	var cash := roundi(GameState.get_available_cash())
+	var price := K.cost(id)
+	var owned := K.purchased(id)
+	var can_buy := K.can_spend(week)
+	if not owned: _label(box,F.line("cost")+"    "+LocaleManager.format_whole_won(price),22,GOLD,true)
+	_label(box,K.line("available")+"    "+LocaleManager.format_whole_won(cash),19)
+	if owned:
+		note = _label(box,F.line("saved" if bought_now else "owned"),20,GOLD)
+	else:
+		if can_buy and cash >= price:
+			_label(box,K.line("after")+"    "+LocaleManager.format_whole_won(cash-price),22,CREAM,true)
+		note = _label(box,F.line("info") if can_buy else F.line("closed"),18,GRAY)
+		if can_buy and cash < price: _label(box,K.line("short"),18,GOLD)
+	_button(box,"decline",K.line("back"),_back)
+	if owned:
+		var worn: bool = K.selected(CITY.companion())==id if id in F.GIFTS else K.outfit()[0]==id
+		_button(box,"equip",K.line("worn") if worn else F.line("wear"),_put_on,true).disabled = worn
+	else:
+		_button(box,"purchase",F.line("buy"),_purchase,true).disabled = not can_buy or cash < price
+	items.decline.grab_focus()
+
+
+func _purchase() -> void:
+	if mode != "fitting" or not K.shop(district,garment,week):
+		note.text = K.line("error")
+		return
+	_fit(garment,true)
+
+
+func _put_on() -> void:
+	if mode != "fitting" or garment not in F.for_sale(district,CITY.companion()): return
+	var ok := K.choose(CITY.companion(),garment) if garment in F.GIFTS else K.dress(garment,K.outfit()[1])
+	if ok: _fit(garment)
+	else: note.text = K.line("error")
 
 
 func _photo() -> void:
@@ -545,6 +637,8 @@ func _back() -> void:
 		"outing":
 			if M.CARDS.find(outing) >= 8: _list()
 			else: _visit(district,"walk")
+		"fitting": _boutique(garment)
+		"boutique": _visit(district,"boutique")
 		"kitchen": _visit(district,"shop")
 		"menu": _visit(district,"shop")
 		"shop":

@@ -293,6 +293,10 @@ const ACHIEVEMENT_TEXT_EN := {
 	"cash_out": {"name": "Cash Me Out", "description": "Left Jeongseon Casino with a net gain.", "hint": "Left Jeongseon Casino with a net gain."},
 	"first_look": {"name": "In the Mirror", "description": "Wore unlocked clothes and glasses together.", "hint": "Wore unlocked clothes and glasses together."},
 	"seoul_album": {"name": "Twelve Frames of Seoul", "description": "Kept twelve different photos from walks in Seoul.", "hint": "Kept twelve different photos from walks in Seoul."},
+	"seoul_tailor": {"name": "Across Three Districts", "description": "Bought an outfit for yourself in each of Seongsu, Myeongdong and Gangnam.", "hint": "Bought an outfit for yourself in each of Seongsu, Myeongdong and Gangnam."},
+	"work_pins": {"name": "A Résumé in Enamel", "description": "Collected badges from three different jobs.", "hint": "Collected badges from three different jobs."},
+	"our_two_prints": {"name": "Two Days Together", "description": "Kept two photos of the same partner in different outfits.", "hint": "Kept two photos of the same partner in different outfits."},
+	"wear_memory": {"name": "A Life Remembered", "description": "Wore a keepsake outfit from an ending you reached.", "hint": "Wore a keepsake outfit from an ending you reached."},
 	"fifth_slot": {"name": "The Fifth Square", "description": "Finished five years with 96 five-shift weeks across at least three years.", "hint": "Fill all five squares often enough and you learn when to erase one."},
 }
 

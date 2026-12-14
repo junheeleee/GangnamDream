@@ -4,6 +4,8 @@ render_mode unshaded;
 // Coordinates are in the artist's 512 x 768 portrait, irrespective of the
 // imported image resolution. Both paint and contact shadow use one eye line.
 uniform vec3 dye;
+uniform int weave = 0;
+uniform int outerwear = 0;
 uniform bool wearing = false;
 uniform vec4 eyes = vec4(190.0,272.0,236.0,257.0);
 uniform vec2 offset_px;
@@ -116,11 +118,37 @@ vec3 finish_glasses(vec3 skin, vec2 p, vec2 ear, float aa) {
 
 void fragment() {
 	vec3 c = COLOR.rgb;
-	if (dye.r > 0.0 && UV.y > 0.37) {
+	if (TEXTURE_PIXEL_SIZE.x < 0.01 && dye.r > 0.0 && UV.y > 0.37) {
 		float l = dot(c,vec3(0.299,0.587,0.114));
 		float mask = (1.0-smoothstep(0.0,0.048,c.r-c.b))
 			* (1.0-smoothstep(0.25,0.5,l)) * smoothstep(0.37,0.41,UV.y);
-		c = mix(c,dye*l*3.4+c*0.24,mask);
+		// Follow the underlying folds, preserving the painted highlights.
+		vec3 cloth = dye*l*3.4+c*0.24;
+		if (weave != 0) {
+			vec2 fabric = UV*vec2(512.0,768.0);
+			// A check on the jacket cannot continue across the inner shirt
+			// or tie. Interpolate the open front between collar and waist.
+			float tucked = smoothstep(390.0,660.0,fabric.y);
+			if (outerwear == 1) {
+				float left = mix(188.0,153.0,tucked);
+				float right = mix(285.0,266.0,smoothstep(376.0,476.0,fabric.y));
+				mask *= 1.0-smoothstep(left-8.0,left+9.0,fabric.x)*(1.0-smoothstep(right-8.0,right+8.0,fabric.x));
+			} else if (outerwear >= 2) {
+				float tie = mix(237.0,217.0,tucked);
+				mask *= smoothstep(21.0,35.0,abs(fabric.x-tie));
+			}
+			fabric.x -= 256.0;
+			fabric += vec2(fabric.x*(fabric.y-450.0)*0.00033 + l*13.0, -abs(fabric.x)*0.10-l*16.0);
+			vec2 step_px = vec2(weave==1 ? 14.0 : 29.0,weave==5 ? 13.0 : 31.0);
+			vec2 seam = abs(fract(fabric/step_px)-0.5)*step_px;
+			vec2 yarn = 1.0-smoothstep(vec2(0.26),vec2(1.46),seam);
+			if (weave==1) cloth += l*0.88*yarn.x;
+			if (weave==2) cloth = cloth*(1.0-yarn.y*0.42)+vec3(1.0,0.89,0.74)*yarn.x*l*1.20;
+			if (weave==3) cloth = mix(cloth,l*vec3(3.95,3.65,3.25),smoothstep(-0.095,0.095,cos(fabric.y*0.067)));
+			if (weave==4) cloth *= 1.0+0.095*cos((fabric.x+fabric.y)*1.55);
+			if (weave==5) cloth += l*1.15*yarn.y;
+		}
+		c = mix(c,cloth,mask);
 	}
 	vec2 gap = eyes.zw-eyes.xy;
 	mat2 turn = mat2(vec2(gap.x,-gap.y),vec2(gap.y,gap.x)) * (48.0/dot(gap,gap));
@@ -129,7 +157,7 @@ void fragment() {
 	// At small UI sizes the output pixel footprint takes precedence.
 	float texel = 512.0 * TEXTURE_PIXEL_SIZE.x * (48.0/length(gap));
 	float aa = max(0.80*texel,length(dFdx(p))*0.68);
-	if (wearing && p.x > -57.0 && p.x < 83.0 && abs(p.y)<30.0) {
+	if (TEXTURE_PIXEL_SIZE.x < 0.01 && wearing && p.x > -57.0 && p.x < 83.0 && abs(p.y)<30.0) {
 		c = finish_glasses(c,p,vec2(70.0,-6.0)-turn*offset_px,aa);
 	}
 	COLOR.rgb = c;
