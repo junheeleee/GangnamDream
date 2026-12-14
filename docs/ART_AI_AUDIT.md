@@ -197,6 +197,11 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 |---|---|---|---:|:---:|:---:|:---:|---|
 | CG | `assets/cg/story/notebook_first_line_v1.png` | `cg_notebook_first_line` | 1586x992 | no | `797bff60ee90` | PASS-B | Codex · KO 수첩 문단/첫 청구서 1280×800 대조. 오른쪽 검은 관절등과 왼쪽 침구, 첫 줄의 오른손 펜끝을 확인. |
 | Portrait | `assets/characters/npc_daeun_regular_offduty_v1.png` | `daeun_regular_offduty` | 1024x1536 | yes | `12d60a9b1419` | PASS-B | 12/14 비저자 에이전트 · 남색 니트와 청바지, 웃음 컷의 머리 비율과 주머니 경계 대조. |
+| Background | `assets/backgrounds/coin_karaoke_booth.png` | `coin_karaoke_booth` | 1586x992 | no | `66f2fe3dadca` | PASS-B | 12/14 에이전트 원화·게임 화면 대조. 기준 `pc_bang_interior`. 마이크·탬버린·방음벽, 작은 부스와 심야 조명. |
+| Background | `assets/backgrounds/intercity_coach_window.png` | `intercity_coach_window` | 1586x992 | no | `b21a865559b8` | PASS-B | 12/14 에이전트 원화·게임 화면 대조. 기준 `regional_train_window_summer`. 전면 도로·산·운전석·커튼·독립 좌석, 실내에는 계절 효과 없음. |
+| Background | `assets/backgrounds/seoul_neighborhood_market.png` | `seoul_neighborhood_market` | 1586x992 | no | `87f975bc499a` | PASS-B | 12/14 에이전트 원화·게임 화면 대조. 기준 `convenience_store_afternoon_v1`. 카트와 채소대, 아이가 다가올 통로와 가로수 반사광. |
+| Background | `assets/backgrounds/seoul_omakase_counter.png` | `seoul_omakase_counter` | 1586x992 | no | `7d882ce18dfd` | PASS-B | 12/14 에이전트 원화·게임 화면 대조. 기준 `sangchul_private_dining`. 조리대·식기 원근, 익명 조리사와 손님 뒷모습. |
+| Background | `assets/backgrounds/station_claw_arcade.png` | `station_claw_arcade` | 1586x992 | no | `525679c4a0f8` | PASS-B | 12/14 에이전트 원화·게임 화면 대조. 기준 `gangnam_station_exit`. 집게·봉제 인형·배출구와 역 출구, 보도와 차도 분리. |
 | Background | `assets/backgrounds/convenience_store_afternoon_v1.png` | `convenience_afternoon` | 1586x992 | no | `0b2c0d1cbdbf` | PASS-B | ORDER-547 비저자 원본/KO·EN 크롭: 오후 실내·익명 직원·동선. native KO 본문 확인. |
 | Background | `assets/backgrounds/convenience_store_exterior_afternoon_v1.png` | `convenience_afternoon_exterior` | 1586x992 | no | `ffe34676416a` | PASS-B | ORDER-547 비저자 원본/KO·EN 크롭: 동일 가게·마른 오후·붉은 의자. native KO 본문/결과 전 확인. |
 | CG | `assets/cg/romance/daeun_regular_bunsik_v1.png` | `cg_daeun_regular_bunsik` | 1280x800 | no | `488a43473bbb` | PASS-A | Codex · KO 편의점 정면은 본인 왼쪽 핀, 분식집은 오른쪽 귀 위 모발. 36×27px 밖은 원본 픽셀과 일치. |
@@ -654,3 +659,5 @@ Inventory: 154 CG / 106 portraits / 165 backgrounds / 425 total.
 [~] 추가 범위 — 상철 통화 장소와 결혼식 좌석 대사. 만지는 파일: content/meta/exposed_event_state_contracts.json,content/events/arc_daeun_married.json,content/events_en/arc_daeun_married.json,content/events_ja/arc_daeun_married.json,content/events_zh-CN/arc_daeun_married.json,content/events_zh-TW/arc_daeun_married.json,content/meta/full_game_localization.json
 
 [~] 시간 전제 인용 갱신 — 만지는 파일: content/meta/scene_presuppositions.json
+
+[~] 배경 수와 장면 데이터 지문 대조 — 만지는 파일: content/meta/release_content_inventory.json, docs/CONTENT_RATING_INVENTORY.md
