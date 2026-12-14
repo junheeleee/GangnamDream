@@ -10,7 +10,7 @@
 
 구 월별 절차보다 우선한 [지시 원문](queue_archive/CODEX_QUEUE_2026-09.md#2026-11-01-사용자-우선-지시--연속-대표-플레이)과 [M60 완주 증거](queue_active/ORDER-731.md).
 
-[~] 착수 — 서울 동행. 예식 뒤 둘의 그림 포함. 만지는 파일: assets/cg/life/sketch_pair.png, assets/cg/life/sketch_pair.png.import, systems/SeoulDate.gd, systems/EveningKeepsakes.gd, systems/EveningFashion.gd, scenes/ui/SeoulFair.gd, scenes/ui/SeoulDateView.gd, scenes/ui/DateBoard.gd, scenes/MainGame.gd, locale/seoul_date.json, locale/seoul_fashion.json, tools/SeoulDateCheck.gd, tools/SeoulDateCheck.tscn, tools/LifeReviewCheck.gd, autoloads/ImageRegistry.gd, assets/cg/life/sketch_d.png, assets/cg/life/sketch_j.png, assets/cg/life/sketch_d.png.import, assets/cg/life/sketch_j.png.import, tools/art_resolution_baseline.json, CLAUDE.md, docs/CODEX_QUEUE.md, docs/WORK_LOG.md, docs/INPUT_MATRIX.md, docs/ROMANCE_SYSTEM.md, docs/DECISIONS.md, docs/queue_active/ORDER-844.md
+[~] 착수 — 서울 동행. 예식 뒤 둘의 그림과 입구 안내 포함. 만지는 파일: scenes/ui/SeoulGuide.gd, assets/cg/life/sketch_pair.png, assets/cg/life/sketch_pair.png.import, systems/SeoulDate.gd, systems/EveningKeepsakes.gd, systems/EveningFashion.gd, scenes/ui/SeoulFair.gd, scenes/ui/SeoulDateView.gd, scenes/ui/DateBoard.gd, scenes/MainGame.gd, locale/seoul_date.json, locale/seoul_fashion.json, tools/SeoulDateCheck.gd, tools/SeoulDateCheck.tscn, tools/LifeReviewCheck.gd, autoloads/ImageRegistry.gd, assets/cg/life/sketch_d.png, assets/cg/life/sketch_j.png, assets/cg/life/sketch_d.png.import, assets/cg/life/sketch_j.png.import, tools/art_resolution_baseline.json, CLAUDE.md, docs/CODEX_QUEUE.md, docs/WORK_LOG.md, docs/INPUT_MATRIX.md, docs/ROMANCE_SYSTEM.md, docs/DECISIONS.md, docs/queue_active/ORDER-844.md
 
 ## 운영 프로토콜 v3 (2026-08-03 사용자 지시 — 분석·계획·설계·검토 반복)
 
