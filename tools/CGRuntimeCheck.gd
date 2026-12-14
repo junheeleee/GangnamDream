@@ -113,6 +113,11 @@ func _check_story_mode_cg() -> void:
 		"arc_date_park_jiyeon", 1, "amusement_roller_coaster", false)
 	await _check_story_choice_result_visual(
 		"arc_date_park_daeun", 1, "amusement_roller_coaster", false)
+	# Without a previous name exchange, the extra introduction belongs at
+	# the bus stop. Reaching the restaurant must wait for source 2.
+	await _check_story_shared_result_cg(
+			"arc_daeun_02_regular", 0, "convenience_afternoon_exterior",
+			"cg_daeun_regular_bunsik", 2)
 	await _check_story_shared_result_cg(
 			"arc_daeun_hometown_table_decision", 0, "daeun_mother_home_dining",
 			"cg_romance_hometown_night_bus_daeun", 1)
@@ -122,6 +127,8 @@ func _check_story_mode_cg() -> void:
 	await _check_story_shared_result_cg(
 			"arc_jiyeon_wedding_night_choice", 0, "jiyeon_newlywed_home",
 			"cg_romance_wedding_morning_jiyeon", 1)
+	await _check_story_choice_result_visual(
+		"arc_daeun_02_regular", 3, "convenience_afternoon", false, true)
 	await _check_story_event_portrait_reveal("arc_jiyeon_narrow_room_1", "jiyeon_narrow_door", 2)
 	await _check_story_event_initial_portrait("v2_hyunsu_player_reachout", "")
 	await _check_story_event_initial_portrait("v2_hyunsu_first_study", "hyunsu")
@@ -291,6 +298,9 @@ func _check_story_event_portrait_reveal(event_id: String, portrait_id: String, r
 	if name_panel != null and name_panel.visible:
 		_failures.append("StoryMode revealed %s name before paragraph %d" % [event_id, reveal_paragraph])
 
+	story.call("_refresh_story_speaker_language")
+	if name_panel.visible or portrait_frame.visible:
+		_failures.append("%s leaked its speaker during language refresh" % event_id)
 	if not await _advance_story_to_source_paragraph(story, event_id, reveal_paragraph):
 		remove_child(story)
 		story.queue_free()
@@ -332,7 +342,7 @@ func _check_story_event_prelude_visual(
 	story.queue_free()
 
 func _check_story_choice_result_visual(
-		event_id: String, choice_index: int, expected_id: String, expect_cg: bool) -> void:
+		event_id: String, choice_index: int, expected_id: String, expect_cg: bool, alone := false) -> void:
 	GameState.pending_story_queue = [event_id]
 	var story_scene := load("res://scenes/StoryMode.tscn") as PackedScene
 	var story: Node = story_scene.instantiate()
@@ -361,7 +371,11 @@ func _check_story_choice_result_visual(
 	var portrait_frame := story.get("_portrait_frame") as Control
 	if expect_cg and portrait_frame != null and portrait_frame.visible:
 		_failures.append("StoryMode %s choice %d CG should hide portrait" % [event_id, choice_index])
-	if not expect_cg and (portrait_frame == null or not portrait_frame.visible):
+	if alone:
+		story.call("_refresh_story_speaker_language")
+		if portrait_frame.visible or story._name_panel.visible or story._communication_badge.visible:
+			_failures.append("StoryMode %s retained the departing speaker" % event_id)
+	elif not expect_cg and (portrait_frame == null or not portrait_frame.visible):
 		_failures.append("StoryMode %s choice %d background should restore portrait" % [event_id, choice_index])
 
 	remove_child(story)
@@ -403,6 +417,9 @@ func _check_story_shared_result_cg(
 	if portrait_frame == null or not portrait_frame.visible:
 		_failures.append("StoryMode %s should retain its portrait before delayed result CG" % event_id)
 
+	if reveal_paragraph > 1 and await _advance_story_to_source_paragraph(story, event_id, reveal_paragraph - 1):
+		if story._current_uses_cg or bg_img.texture.resource_path != initial_path:
+			_failures.append("StoryMode %s moved before the extra exchange finished" % event_id)
 	if not await _advance_story_to_source_paragraph(story, event_id, reveal_paragraph):
 		remove_child(story)
 		story.queue_free()

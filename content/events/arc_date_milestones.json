@@ -734,7 +734,7 @@
     "rarity": "uncommon",
     "weight": 1.0,
     "hidden": true,
-    "background": "gangnam_night",
+    "background": "jiyeon_sedan_night",
     "portrait": "jiyeon_warm",
     "conditions": {
       "flag": "amusement_photo_strip",

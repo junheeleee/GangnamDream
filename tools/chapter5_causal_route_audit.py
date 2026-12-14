@@ -479,6 +479,20 @@ def _instant_legend_block(source: str) -> str:
     return source[start:end] if end >= 0 else ""
 
 
+def _daeun_exclusions(game_state: str, visits: str) -> set[str]:
+    """Only count shared exclusions reached from the live Chapter 5 predicate."""
+    live = _function_block(game_state, "_chapter5_causal_daeun_path_live")
+    ended = _function_block(visits.replace("static func ", "func "), "daeun_ended()")
+    if ('const VISITS := preload("res://systems/StoryVisits.gd")' not in game_state
+            or not re.search(r"and not VISITS\.daeun_ended\(\)\s*$", live)
+            or " ".join(ended.split()) != (
+                "-> bool: return any_flag(GameState.DAEUN_CHOICE_SEPARATION_FLAGS) or any_flag(DA_END)"
+            )):
+        return set()
+    flags = re.search(r"const DAEUN_CHOICE_SEPARATION_FLAGS := \[([^\]]*)\]", game_state)
+    return set(re.findall(r'"(\w+)"', flags[1])) if flags else set()
+
+
 def validate_source_contracts(
     system_source: str,
     main_source: str,
@@ -601,9 +615,10 @@ def validate_source_contracts(
     ):
         if flag not in daeun_block:
             errors.append(f"GameState active Daeun path lost flag: {flag}")
+    visits = (ROOT / "systems/StoryVisits.gd").read_text(encoding="utf-8")
+    exclusions = _daeun_exclusions(game_state_source, visits)
     for flag in ("daeun_let_her_go", "daeun_divorced"):
-        if not re.search(
-                rf'not bool\(flags\.get\("{flag}", false\)\)', daeun_block):
+        if flag not in exclusions:
             errors.append(f"GameState active Daeun path lost exclusion: {flag}")
 
     reserve_block = _function_block(
@@ -641,7 +656,7 @@ def validate_source_contracts(
             errors.append(f"GameState Chapter 5 participant gate lost flag: {flag}")
     for flag in EXCLUDED_ENTRY_FLAGS:
         if flag not in participant_block and flag not in reserve_block \
-                and flag not in daeun_block:
+                and flag not in exclusions:
             errors.append(f"GameState Chapter 5 participant gate lost exclusion: {flag}")
     if "chapter5_causal_guarantee_relocation_reserved()" not in participant_block:
         errors.append("GameState product ingress does not consume unresolved mirror reserve")
@@ -1135,6 +1150,16 @@ def run_self_test() -> int:
     validate_reference_manifest(activated, errors)
     check(any("no longer reference_only" in error for error in errors),
           "reference activation mutation was accepted")
+
+    actual = (ROOT / "autoloads/GameState.gd").read_text(encoding="utf-8")
+    visits = (ROOT / "systems/StoryVisits.gd").read_text(encoding="utf-8")
+    check("daeun_divorced" in _daeun_exclusions(actual, visits), "missing shared divorce guard")
+    check(not _daeun_exclusions(actual.replace("and not VISITS.daeun_ended()", ""), visits),
+          "detached relationship guard accepted")
+    check(not _daeun_exclusions(actual, visits.replace("any_flag(GameState.DAEUN_CHOICE_SEPARATION_FLAGS)", "false")),
+          "unused separation flags accepted")
+    check("daeun_let_her_go" not in _daeun_exclusions(actual.replace('"daeun_let_her_go"', ''), visits),
+          "removed separation flag accepted")
 
     game_state_source = (
         "func check_game_over():\n" +

@@ -953,10 +953,11 @@ func _check_classified_scene_transitions() -> bool:
 		if snapshot.modulate.a >= 1.0 or snapshot.modulate.a <= 0.0:
 			failure = "%s did not cross-dissolve the outgoing background" % mode
 			break
-		if is_instance_valid(portrait_snapshot) and portrait_snapshot.visible \
-				and portrait_snapshot.modulate.a != snapshot.modulate.a:
-			failure = "%s desynchronized the outgoing portrait and background" % mode
-			break
+		if is_instance_valid(portrait_snapshot) and portrait_snapshot.visible:
+			var captured: Color = _story.get("_story_transition_portrait_base_modulate")
+			if not is_equal_approx(portrait_snapshot.modulate.a, captured.a * 0.5):
+				failure = "%s changed the captured portrait opacity during the dissolve" % mode
+				break
 		_story.call("_finish_story_scene_transition")
 
 	if failure.is_empty():

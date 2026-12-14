@@ -632,10 +632,15 @@ Inventory: 154 CG / 106 portraits / 165 backgrounds / 425 total.
 
 ### 컷 연결
 
-[~] 착수 — 844 C6. 대화와 CG 사이의 등장·퇴장·복장·원격 연락을 검증하고 조정한다. 만지는 파일: CLAUDE.md, docs/CODEX_QUEUE.md, docs/ART_AI_AUDIT.md, docs/queue_active/ORDER-844.md, docs/WORK_LOG.md, docs/STORY_CONSISTENCY_SYSTEM.md, assets/CONVENIENCE_STORE_VISUAL_BIBLE.md, assets/CHARACTER_VISUAL_BIBLE.md, assets/event_visual_contracts.json, scenes/StoryMode.gd, content/meta/story_rules.json, content/events/arc_daeun.json, content/events/arc_year_close.json, content/events/arc_pre_ending.json, content/events/arc_romance_y5.json, content/events/arc_midgame.json, content/events/arc_new_characters.json, content/events/arc_drama.json, content/events/arc_date_milestones.json, content/events/arc_events.json, content/events/callback_events_37.json, content/events/callback_events_39.json, content/events/callback_events_43.json, content/events/callback_events_44.json, content/events/callback_events_53.json, content/events/callback_events_3.json, content/events/social_independence.json, content/events/butterfly_events.json, tools/StoryBackgroundContextCheck.gd, tools/CGRuntimeCheck.gd, tools/StoryPlaybackCheck.gd, tools/StoryPresenceCheck.gd, tools/Chapter5CausalRouteCheck.gd, tools/ScreenshotQA.gd, tools/scene_audio_contract_check.py, tools/story_consistency_audit.py, tools/StoryNameplateCheck.gd, tools/chapter4_causal_route_audit.py, tools/experience_grammar_check.py
+[x] 2026-12-14 · 844 C6 · 기존 원화 유지. 대화 중 인물·배경 전환 및 5언어 회귀 검사.
 
-[~] 844 추가 범위 — 서울 지도·명동·성수 배경 분류와 연애 종료 후 등장 방지 검사. 만지는 파일: content/meta/scene_presence.json, tools/chapter5_causal_route_audit.py
-
-[~] 844 추가 범위 — 통화·회상 장면 전환과 서울 지도 평면 처리. 만지는 파일: assets/scene_direction_manifest.json, tools/scene_direction_catalog.py
-
-[~] 844 추가 범위 — 세 배경의 환경음을 서울 지도와 일치시킨다. 만지는 파일: assets/scene_audio_manifest.json
+- 도달 경로 — `DAEUN_STORE_AUDIO_OK paths=15 cold_result_v4=30 night_followup=5 full_owner=1`. 주차 이력은 검사에서 준비하고 실제 연락처 버튼으로 진입했다.
+- 생산자 ↔ 독자 — `content/meta/story_rules.json:812` ↔ `scenes/StoryMode.gd:11122`. 29개 사건의 대면·연락·회상·독백 구분, 7개 사건의 결과 13가지.
+- 바꾸는 상태 — 35주 인사 후 김다은 초상·이름표 1→0. 5년 차 지연은 강남 거리→메시지→카페 또는 혼자 남은 거리. 다은의 근무 외 복장 16곳. 원화·대사·선택 효과 변경 0.
+- 포기 시 잃는 것 — 35주 `arc_daeun_02_regular`의 식사·산책·심야 재방문 CG. 4번은 실내로 돌아온다.
+- 서사 위치 — 1장 `m09_relationship_reentry`, 2장 서울역, 4장 연말, 5장 207주 제안·지연의 연락.
+- 장면 계층 — T2 만남·회수, T3 후일담.
+- 닫는 것 — 초상·이름·배지 조기 노출, 선택 후 잔상, 표정 변경 시 재등장, 인사말·기차표 삽입 뒤 위치 오류. 이야기 경로 폐쇄 0.
+- Godot 자동 재생 — CG 참조 52건 포함 107사건, 언어별 171경로. KO 785, EN 810, JA 787, 중국어 간체·번체 각 785화면 상태. CG·초상 중첩 0, 언어별 장면 순서 차이 0. 한국어 전환 전후 화면과 KO·EN 기본 대화 캡처 별도 확인.
+- 집중 검사 — 23개월 부모님 20경로·언어 전환 8회, 190주 유품 60경로, 207주 제안 15경로, 5장 19사건·47선택. 배경 176개 연출·음향 목록 일치. 마트 재회는 다은을 숨겼으며 전용 마트 내부 원화가 없어 기존 거리 배경이 남는다.
+- 승격 — [장면 표시 규칙](STORY_CONSISTENCY_SYSTEM.md#runtime-visual-grammar), [다은 복장](../assets/CHARACTER_VISUAL_BIBLE.md#kim-daeun), [편의점 동선](../assets/CONVENIENCE_STORE_VISUAL_BIBLE.md#regular-afternoon-and-night-return). 일회성 — 검사용 분기 이력과 화면 비교. 별도 품질 판정 대기.

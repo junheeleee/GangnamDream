@@ -977,7 +977,7 @@ func _check_opening_receipt_audio_alignment() -> void:
 			},
 			{
 				"index": 12, "producer": 11, "background": "current_housing",
-				"portrait": "daeun_normal", "source_count": 5, "result_counts": [3, 3, 3],
+				"portrait": "daeun_regular_offduty", "source_count": 5, "result_counts": [3, 3, 3],
 			},
 			{
 				"index": 13, "producer": 12, "background": "current_housing",
@@ -1049,7 +1049,7 @@ func _check_opening_receipt_audio_alignment() -> void:
 					var result_choice: Dictionary = choices[2]
 					_expect(str(result_choice.get("result_background", "")) == "cafe" \
 						and str(result_choice.get("result_ambience", "")) == "cafe" \
-						and str(result_choice.get("result_portrait", "")) == "daeun_normal",
+						and str(result_choice.get("result_portrait", "")) == "daeun_regular_offduty",
 						"%s W207 choice 2 lost its authored cafe/Daeun result surface" \
 							% language)
 				var audio_context := "%s %s receipt choice %d" % [language, target_id, selected_choice]
@@ -1088,7 +1088,7 @@ func _check_opening_receipt_audio_alignment() -> void:
 	# never to a raw or receipt-prefixed paragraph opening.
 	_expect(_same(BGMPlayer.scene_audio_contract(ROOT_IDS[2]), {
 		"ambience": "current_housing",
-		"music": {"key": "reckoning", "start_paragraph": 1.0},
+		"suppress_music": true,
 	}), "W197 put back early paper or changed the existing room/score entrance")
 	_expect(_same(BGMPlayer.scene_audio_contract(ROOT_IDS[4]), {
 		"ambience": "hospital",
@@ -1119,7 +1119,7 @@ func _check_opening_receipt_audio_alignment() -> void:
 		}), "%s retained a wrong one-shot or changed its room/score entrance" % target_id)
 	_expect(_same(BGMPlayer.scene_audio_contract(ROOT_IDS[12]), {
 		"ambience": "current_housing",
-		"music": {"key": "reckoning", "start_paragraph": 2.0},
+		"music": {"key": "daeun", "start_paragraph": 2.0},
 	}), "W211 retained early paper or changed its room/score entrance")
 	_expect(_same(BGMPlayer.scene_audio_contract(ROOT_IDS[13]), {
 		"ambience": "current_housing",
@@ -1318,7 +1318,7 @@ func _check_w220_copy_count_audio_alignment() -> void:
 			admitted += 1
 	_expect(admitted == 5 and skipped == 10, "W220 did not check all 15 locale/decision gates and five actual copy-count paths")
 	_expect(_same(BGMPlayer.scene_audio_contract(event_id), {
-		"ambience": "office", "music": {"key": "reckoning", "start_paragraph": 0.0},
+		"ambience": "office", "suppress_music": true,
 		"paragraph_cues": {"2": [{"sfx": "paper_handle", "volume_db": -6.0}]},
 	}), "W220 lost its source2 copy-count cue or changed its room/score/volume")
 	var presentation := DataRegistry.get_story_presentation(event_id)

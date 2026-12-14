@@ -85,6 +85,7 @@ PREREQUISITE_STATIC_PATHS = {
 }
 PREREQUISITE_DYNAMIC_PREFIXES = ("flags.", "since.", "knows.")
 PRESENTATION_KEYS = {
+    "result_channels",
     "channel",
     "state",
     "scene_location",
@@ -1074,6 +1075,26 @@ def main() -> int:
                     presentation.get("expected_ambience", "")
                 )
                 scene_location = str(presentation.get("scene_location", ""))
+                if "result_channels" in presentation:
+                    changes = presentation["result_channels"]
+                    choices = {str(i): c for i, c in enumerate(event.get("choices", []))}
+                    if not isinstance(changes, dict) or not changes:
+                        errors.append(f"{owner}.presentation.result_channels: expected a nonempty object")
+                    else:
+                        for index, target in changes.items():
+                            key = f"{owner}.presentation.result_channels.{index}"
+                            if index not in choices or target not in ("narration", "in_person"):
+                                errors.append(f"{key}: invalid choice or channel {target!r}")
+                                continue
+                            choice = choices[index]
+                            if choice.get("result_cg") or event.get("result_cg"):
+                                errors.append(f"{key}: result CG owns its own presentation")
+                            if target == "in_person":
+                                actor = portrait_actor(choice.get("result_portrait", expected_portrait))
+                                if channel not in REMOTE_CHANNELS or not actor or actor != presentation.get("remote_actor"):
+                                    errors.append(f"{key}: meeting requires the same remote actor")
+                                if not choice.get("result_background") and not event.get("background"):
+                                    errors.append(f"{key}: meeting requires a location")
                 if channel not in ALLOWED_CHANNELS:
                     errors.append(f"{owner}.presentation: invalid channel {channel!r}")
                 if portrait_role not in ALLOWED_PORTRAIT_ROLES:

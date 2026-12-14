@@ -253,6 +253,10 @@ reads this file.
 - `memory`: compact inset at quieter opacity. It is not a person physically entering the room.
 - `narration`: no portrait.
 
+Use the zero-based choice index in `presentation.result_channels` when a reply changes who is present. A missing index inherits the scene. `in_person` brings the sender into the declared location. `narration` clears the inset, speaker and media badge. Apply the same rule on a direct result load and after a language change. The source rule stays immutable.
+
+A delayed sender's name and badge appear with the portrait. An expression change keeps the speaker on screen. During a dissolve, retain the inset crop and multiply its captured opacity by the outgoing fade.
+
 CGs remain authoritative. A split-screen phone CG may hide the standing portrait, but the channel badge still states the scene grammar.
 
 ## Current Baseline

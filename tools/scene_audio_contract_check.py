@@ -18,7 +18,7 @@ MANIFEST_PATH = ROOT / "assets" / "scene_audio_manifest.json"
 ACTING_PATH = ROOT / "assets" / "cg_acting_manifest.json"
 DYNAMIC_AMBIENCE_KEYS = {"current_housing", "current_workplace", "rendered_place"}
 W190_BELONGINGS = {
-    "arc_y4_year_close_daeun": ("cg_father_belongings_cafe_w190", "cafe", "daeun_normal"),
+    "arc_y4_year_close_daeun": ("cg_father_belongings_cafe_w190", "cafe", "daeun_namsan"),
     "arc_y4_year_close_unattached": ("cg_father_belongings_desk_w190", "current_housing", "player_determined"),
 }
 W190_BELONGINGS_AUDIO = {

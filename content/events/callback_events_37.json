@@ -104,7 +104,7 @@
     "id": "callback_daeun_daily_life_echo",
     "title": "짜도 괜찮아",
     "background": "current_housing",
-    "portrait": "daeun_smile",
+    "portrait": "daeun_wedding_night",
     "portrait_if_known": {
       "daeun_asked_for_both_numbers": "daeun_normal"
     },

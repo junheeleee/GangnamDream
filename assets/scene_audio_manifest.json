@@ -1,6 +1,6 @@
 {
   "version": 27,
-  "updated": "2026-12-13",
+  "updated": "2026-12-14",
   "policy": {
     "diegetic_spoken_language": "ko",
     "localize_diegetic_speech": false,
@@ -73,6 +73,9 @@
     "winter_street_bungeoppang": "street",
     "year2_winter_street_night": "street",
     "pojangmacha": "street",
+    "trip_map": "current_housing",
+    "trip_myeongdong": "street",
+    "trip_seongsu": "street",
     "hangang_riverside": "hangang",
     "year3_hangang_winter_night": "hangang",
     "namsan_tower": "street",

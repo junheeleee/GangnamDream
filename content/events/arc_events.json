@@ -3153,7 +3153,7 @@
   {
     "id": "arc_opp_sangchul_win",
     "title": "재개발 확정",
-    "background": "realestate_office",
+    "background": "current_housing",
     "portrait": "sangchul_normal",
     "category": "story",
     "rarity": "story",
@@ -3213,7 +3213,7 @@
   {
     "id": "arc_opp_sangchul_lose",
     "title": "재개발 불발",
-    "background": "realestate_office",
+    "background": "current_housing",
     "portrait": "sangchul_serious",
     "category": "story",
     "rarity": "story",
@@ -3328,7 +3328,7 @@
   {
     "id": "arc_opp_jiyeon_lose",
     "title": "분양권 취소",
-    "background": "gangnam_night",
+    "background": "current_housing",
     "portrait": "jiyeon_cold",
     "category": "story",
     "rarity": "story",

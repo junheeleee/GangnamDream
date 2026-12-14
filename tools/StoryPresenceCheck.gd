@@ -34,6 +34,8 @@ func _run() -> void:
 		return
 	if not await _check_father_ktx_memory_ko():
 		return
+	if not await _check_cut_continuity():
+		return
 	if not await _check_in_person_reset():
 		return
 
@@ -354,6 +356,58 @@ func _check_remote_phone_en() -> bool:
 		return _fail("English remote-call labels are incomplete")
 	if _contains_hangul(badge_label.text + name_label.text):
 		return _fail("Hangul leaked into the English communication surface")
+	await _remove_story()
+	return true
+
+func _check_cut_continuity() -> bool:
+	for index in [0, 1]:
+		_story = await _boot_story("arc_jiyeon_y5_feelings")
+		if _story == null:
+			return false
+		_story._refresh_story_speaker_language()
+		if _story._portrait_frame.visible or _story._name_panel.visible or _story._communication_badge.visible:
+			return _fail("The sender appeared before the message arrived")
+		_story._finish_story_scene_transition()
+		_story._complete_typing()
+		_story._on_advance()
+		await get_tree().process_frame
+		if not _story._portrait_remote_inset or not _story._communication_badge.visible or not _story._portrait_frame.visible:
+			return _fail("The message from Busan reads as a meeting")
+		await _remove_story()
+		_story = await _boot_story("arc_jiyeon_y5_feelings")
+		if _story == null:
+			return false
+		_story._restore_story_result({"pending_result_choice_index": index})
+		_story._finish_story_scene_transition()
+		for language in ["ko", "en", "ko"]:
+			_story._set_story_language(language)
+			if _story._portrait_remote_inset or _story._communication_badge.visible:
+				return _fail("The Busan message survived the reply in %s" % language)
+			if _story._portrait_frame.visible != (index == 0) or _story._name_panel.visible != (index == 0):
+				return _fail("Wrong speaker after the Busan reply in %s" % language)
+			if index == 0 and (_story._event_background_id != "cafe" or \
+					_story._portrait.texture.resource_path != ImageRegistry.get_portrait("jiyeon_warm")):
+				return _fail("The invitation did not lead to the cafe")
+		await _remove_story()
+	_story = await _boot_story("callback_sangchul_cut_ties_echo")
+	if _story == null:
+		return false
+	var frame := _story._portrait_frame as Control
+	if not _story._portrait_remote_inset or str(_story._current_presentation.channel) != "memory":
+		return _fail("Remembering the severed tie became a physical meeting")
+	_story._finish_story_scene_transition()
+	frame.modulate.a = 0.80
+	_story._show_portrait("sangchul_normal")
+	if not is_equal_approx(frame.modulate.a, 0.80):
+		return _fail("Expression change blanked the same speaker")
+	_story._begin_story_scene_transition("memory_cut")
+	_story._set_story_ink_transition_progress(0.50)
+	if not _story._story_transition_inset.visible or not is_equal_approx(
+			_story._story_transition_portrait_snapshot.modulate.a, 0.40):
+		return _fail("The memory lost its inset or brightened during the cut")
+	_story._finish_story_scene_transition()
+	if _story._story_transition_inset.visible:
+		return _fail("A phone border survived the cut")
 	await _remove_story()
 	return true
 

@@ -53,7 +53,7 @@ FATHER_P0_YEAR_CLOSE = (
 # base prose, existing memory prefixes, three choices, effects, and results.
 W190_PRESERVED_SHA256 = {
     "ko": {
-        "arc_y4_year_close_daeun": "1cf2262deba8ce521b7efe7d97a81f93417b116b476c3eaed09c12d70dccc4d0",
+        "arc_y4_year_close_daeun": "2d5557cbc1f5e23e068db2ef2081d9d68eeae9b42cc3f9db86540422aaf28609",
         "arc_y4_year_close_unattached": "19a9abf51425bc2e11c52d86cad4e9cf383c2e6ad960d722c139b4bedad3dae7",
     },
     "en": {
@@ -401,13 +401,22 @@ def validate_person_deal_source(source: str, story_source: str) -> list[str]:
         lines = block.splitlines()[1:]
         return compact_source("\n".join(line for line in lines if not line.lstrip().startswith("#")))
 
-    partner = ('var f = GameState.flags '
-               'if f.get("daeun_romance_started", false) and not f.get("daeun_divorced", false): '
-               'return "daeun" '
-               'if f.get("jiyeon_romance_started", false) and not f.get("jiyeon_left", false): '
-               'return "jiyeon" return ""')
-    if body(source, "_romance_partner_id") != partner:
-        errors.append("person_deal: actual Main Daeun-first started&&!divorced predicate changed")
+    partner = ('var pid := VISITS.partner() '
+               'if pid=="daeun" and (not GameState.flags.get("daeun_romance_started",false) '
+               'or VISITS.channel(pid,GameState.turn)!="local"): return "" return pid')
+    if 'const VISITS := preload("res://systems/StoryVisits.gd")' not in source \
+            or body(source, "_romance_partner_id") != partner:
+        errors.append("person_deal: Main lost the local, confessed Daeun date guard")
+    visits = (ROOT / "systems/StoryVisits.gd").read_text(encoding="utf-8")
+    visits = visits.replace("static func ", "func ")
+    if body(visits, "partner()") != (
+        'if daeun_live(): return "daeun" '
+        'if GameState.flags.get("jiyeon_romance_started",false) and jiyeon_status()=="together": '
+        'return "jiyeon" return ""'
+    ) or body(visits, "daeun_live()") != (
+        'return any_flag(["daeun_romance_started","daeun_married"]) and not daeun_ended()'
+    ):
+        errors.append("person_deal: active Daeun must take precedence over Jiyeon")
     live = ('for raw_flag_id in condition_key.split("&", false): '
             'var flag_id := str(raw_flag_id).strip_edges() '
             'if flag_id.is_empty() or not GameState.flags.get(flag_id, false): '
@@ -1459,13 +1468,11 @@ def run_person_deal_self_test() -> int:
     check(bool(validate_person_deal_content(changed)), "missing target locale not detected")
 
     source = '''
+const VISITS := preload("res://systems/StoryVisits.gd")
 func _romance_partner_id() -> String:
-    var f = GameState.flags
-    if f.get("daeun_romance_started", false) and not f.get("daeun_divorced", false):
-        return "daeun"
-    if f.get("jiyeon_romance_started", false) and not f.get("jiyeon_left", false):
-        return "jiyeon"
-    return ""
+    var pid := VISITS.partner()
+    if pid=="daeun" and (not GameState.flags.get("daeun_romance_started",false) or VISITS.channel(pid,GameState.turn)!="local"): return ""
+    return pid
 func next(): pass
 '''
     story = '''
@@ -1492,14 +1499,11 @@ func next(): pass
 '''
     check(not validate_person_deal_source(source, story), "valid Main/StoryMode source fixtures rejected")
     source_mutations = (
-        source.replace(' and not f.get("daeun_divorced", false)', ''),
-        source.replace('f.get("daeun_romance_started", false)', 'f.get("daeun_married", false)'),
-        source.replace('f.get("daeun_romance_started", false)',
-                       '(f.get("daeun_romance_started", false) or f.get("daeun_married", false))'),
-        source.replace('and not f.get("daeun_divorced", false)',
-                       'and not f.get("daeun_divorced", false) and not f.get("daeun_romance_blocked", false)'),
-        source.replace('var f = GameState.flags', 'var f = saved_flags'),
-        source.replace('return "daeun"', 'return "jiyeon"'),
+        source.replace(' or VISITS.channel(pid,GameState.turn)!="local"', ''),
+        source.replace('daeun_romance_started', 'daeun_married'),
+        source.replace('VISITS.partner()', 'saved_partner'),
+        source.replace('pid=="daeun"', 'pid=="jiyeon"'),
+        source.replace('return pid', 'return "jiyeon"'),
     )
     for changed_source in source_mutations:
         check(bool(validate_person_deal_source(changed_source, story)), "Main predicate mutation not detected")

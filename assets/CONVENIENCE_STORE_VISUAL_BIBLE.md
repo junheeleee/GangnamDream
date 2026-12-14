@@ -95,6 +95,11 @@ STREET / RAIN
 - Daeun's separate faded-navy off-duty portrait is owned by
   `assets/CHARACTER_VISUAL_BIBLE.md`. Neither the afternoon background nor its
   outdoor continuation changes her back into the beige work cardigan.
+- A greeting about the clock on the receipt adds an interior paragraph before
+  the two shop paragraphs. When the characters still need to exchange names,
+  that exchange adds one paragraph at the stop before the result cuts below.
+- On the fourth choice, Minjun returns to the shop alone. Remove Daeun's
+  portrait and name when the door closes.
 - Dinner result paragraph 0 stays outside the store. Paragraph 1 reveals
   `daeun_regular_bunsik_v1.png`: exactly Minjun and Daeun at a modest steamed
   window, with the bill beneath a water cup, not a barbecue or luxury venue.

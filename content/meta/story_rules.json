@@ -809,6 +809,35 @@
     }
   },
   "events": {
+    "arc_daeun_02_regular": {"presentation": {"channel": "in_person", "scene_location": "convenience_afternoon", "participants": ["player", "daeun"], "portrait_role": "present", "expected_portrait": "daeun_regular_offduty", "result_channels": {"3": "narration"}}},
+    "arc_jiyeon_y5_feelings": {"presentation": {"channel": "message", "scene_location": "gangnam_night", "remote_actor": "jiyeon", "remote_location": "jiyeon_current_location", "portrait_role": "remote", "state": "received", "expected_portrait": "jiyeon_normal", "result_channels": {"0": "in_person", "1": "narration"}}},
+    "callback_sangchul_forgiven_echo": {"presentation": {"channel": "message", "scene_location": "cafe", "remote_actor": "sangchul", "remote_location": "sangchul_current_location", "portrait_role": "remote", "state": "received", "expected_portrait": "sangchul_serious", "result_channels": {"0": "in_person", "1": "narration"}}},
+    "marriage_pressure_35": {"presentation": {"channel": "phone", "scene_location": "current_housing", "remote_actor": "mother", "remote_location": "mother_current_location", "portrait_role": "remote", "state": "connected", "expected_portrait": "mother", "result_channels": {"1": "narration"}}},
+    "omakase_peer_invite": {"presentation": {"channel": "message", "scene_location": "office", "remote_actor": "coworker", "remote_location": "coworker_current_location", "portrait_role": "none", "state": "received", "nameplate_role": "hidden", "result_channels": {"0": "narration", "1": "narration", "2": "narration"}}},
+    "butterfly_drunk_investor_callback": {"presentation": {"channel": "phone", "scene_location": "current_housing", "remote_actor": "former_ceo", "remote_location": "former_ceo_current_location", "portrait_role": "none", "state": "connected", "nameplate_role": "hidden", "result_channels": {"0": "narration", "1": "narration"}}},
+    "callback_cafe_jackpot_greed": {"presentation": {"channel": "phone", "scene_location": "current_housing", "remote_actor": "cafe_broker_kim", "remote_location": "cafe_broker_kim_current_location", "portrait_role": "remote", "state": "connected", "expected_portrait": "cafe_broker_kim", "result_channels": {"0": "narration", "1": "narration"}}},
+    "arc_jiyeon_05_epilogue": {"presentation": {"channel": "message", "scene_location": "cafe", "remote_actor": "jiyeon", "remote_location": "jiyeon_current_location", "portrait_role": "remote", "state": "received", "expected_portrait": "jiyeon_warm"}},
+    "arc_opp_jiyeon_win": {"presentation": {"channel": "message", "scene_location": "gangnam_day", "remote_actor": "jiyeon", "remote_location": "jiyeon_current_location", "portrait_role": "remote", "state": "received", "expected_portrait": "jiyeon_warm"}},
+    "callback_shared_doubt_echo": {"presentation": {"channel": "message", "scene_location": "goshiwon_hallway", "remote_actor": "hyunsu", "remote_location": "hyunsu_current_location", "portrait_role": "remote", "state": "received", "expected_portrait": "hyunsu"}},
+    "callback_said_bye_hyunsu_echo": {"presentation": {"channel": "message", "scene_location": "late_night", "remote_actor": "hyunsu", "remote_location": "hyunsu_current_location", "portrait_role": "remote", "state": "received", "expected_portrait": "hyunsu"}},
+    "callback_asked_hyunsu_next_echo": {"presentation": {"channel": "message", "scene_location": "goshiwon", "remote_actor": "hyunsu", "remote_location": "hyunsu_current_location", "portrait_role": "remote", "state": "received", "expected_portrait": "hyunsu"}},
+    "callback_asked_hyunsu_plan_echo": {"presentation": {"channel": "message", "scene_location": "goshiwon_hallway", "remote_actor": "hyunsu", "remote_location": "hyunsu_current_location", "portrait_role": "remote", "state": "received", "expected_portrait": "hyunsu"}},
+    "callback_hyunsu_relationship_close_echo": {"presentation": {"channel": "message", "scene_location": "goshiwon_room", "remote_actor": "hyunsu", "remote_location": "hyunsu_current_location", "portrait_role": "remote", "state": "received", "expected_portrait": "hyunsu"}},
+    "callback_rejected_rescue_job_echo": {"presentation": {"channel": "message", "scene_location": "goshiwon_hallway", "remote_actor": "goshiwon_owner", "remote_location": "goshiwon_owner_current_location", "portrait_role": "remote", "state": "received", "expected_portrait": "goshiwon_owner"}},
+    "arc_opp_jiyeon_lose": {"presentation": {"channel": "phone", "scene_location": "current_housing", "remote_actor": "jiyeon", "remote_location": "jiyeon_current_location", "portrait_role": "remote", "state": "connected", "expected_portrait": "jiyeon_cold"}},
+    "arc_opp_sangchul_win": {"presentation": {"channel": "phone", "scene_location": "current_housing", "remote_actor": "sangchul", "remote_location": "sangchul_current_location", "portrait_role": "remote", "state": "connected", "expected_portrait": "sangchul_normal"}},
+    "arc_opp_sangchul_lose": {"presentation": {"channel": "phone", "scene_location": "current_housing", "remote_actor": "sangchul", "remote_location": "sangchul_current_location", "portrait_role": "remote", "state": "connected", "expected_portrait": "sangchul_serious"}},
+    "mother_reconcile_moment": {"presentation": {"channel": "phone", "scene_location": "hangang_riverside", "remote_actor": "mother", "remote_location": "mother_current_location", "portrait_role": "remote", "state": "connected", "expected_portrait": "mother"}},
+    "callback_cafe_honest_trust_return": {"presentation": {"channel": "phone", "scene_location": "current_housing", "remote_actor": "cafe_investor", "remote_location": "cafe_investor_current_location", "portrait_role": "remote", "state": "connected", "expected_portrait": "cafe_investor"}},
+    "callback_sangchul_cut_ties_echo": {"presentation": {"channel": "memory", "scene_location": "cafe", "remote_actor": "sangchul", "remote_location": "past", "portrait_role": "remote", "expected_portrait": "sangchul_serious"}},
+    "callback_slept_early_echo": {"presentation": {"channel": "memory", "scene_location": "goshiwon_hallway", "remote_actor": "hyunsu", "remote_location": "past", "portrait_role": "remote", "expected_portrait": "hyunsu"}},
+    "callback_hyunsu_talked_candidly_echo": {"presentation": {"channel": "memory", "scene_location": "goshiwon_room", "remote_actor": "hyunsu", "remote_location": "past", "portrait_role": "remote", "expected_portrait": "hyunsu"}},
+    "callback_ignored_hyunsu_warning_echo": {"presentation": {"channel": "memory", "scene_location": "convenience_night", "remote_actor": "hyunsu", "remote_location": "past", "portrait_role": "remote", "expected_portrait": "hyunsu"}},
+    "callback_daeun_reason_confirmed_echo": {"presentation": {"channel": "memory", "scene_location": "gangnam_night", "remote_actor": "daeun", "remote_location": "past", "portrait_role": "remote", "expected_portrait": "daeun_smile"}},
+    "callback_daeun_asked_finally_echo": {"presentation": {"channel": "memory", "scene_location": "street", "remote_actor": "daeun", "remote_location": "past", "portrait_role": "remote", "expected_portrait": "daeun_normal"}},
+    "callback_amusement_child_reunion": {"presentation": {"channel": "narration", "scene_location": "street_day", "portrait_role": "none", "nameplate_role": "hidden"}},
+    "callback_impressed_jiyeon_mother_echo": {"presentation": {"channel": "narration", "scene_location": "cafe", "portrait_role": "none", "nameplate_role": "hidden"}},
+    "callback_race_mentor_truth_echo": {"presentation": {"channel": "narration", "scene_location": "racetrack_betting", "portrait_role": "none", "nameplate_role": "hidden"}},
     "arc_y1_new_room_first_month": {
       "logic": {
         "prerequisites": {
@@ -1072,7 +1101,7 @@
         "participants": ["player", "daeun"],
         "portrait_role": "present",
         "expected_background": "cafe",
-        "expected_portrait": "daeun_smile"
+        "expected_portrait": "daeun_office"
       }
     },
     "arc_y5_contract_cover_investment": {"logic": {}},
@@ -1111,7 +1140,7 @@
         "portrait_role": "present",
         "nameplate_role": "hidden",
         "expected_background": "cafe",
-        "expected_portrait": "daeun_normal"
+        "expected_portrait": "daeun_office"
       }
     },
     "arc_y5_final_offer": {
@@ -4341,7 +4370,7 @@
         "participants": ["player", "daeun"],
         "portrait_role": "present",
         "expected_background": "current_housing",
-        "expected_portrait": "daeun_smile",
+        "expected_portrait": "daeun_wedding_night",
         "expected_ambience": "current_housing"
       }
     },
@@ -4420,7 +4449,7 @@
         "participants": ["player", "daeun"],
         "portrait_role": "present",
         "expected_background": "current_housing",
-        "expected_portrait": "daeun_smile",
+        "expected_portrait": "daeun_wedding_night",
         "expected_ambience": "current_housing"
       }
     },

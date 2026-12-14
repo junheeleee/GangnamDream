@@ -2035,7 +2035,7 @@
     "id": "arc_y5_guarantee_protected_show_daeun",
     "title": "다은 앞에 놓인 보증 요청",
     "background": "current_housing",
-    "portrait": "daeun_normal",
+    "portrait": "daeun_regular_offduty",
     "category": "story",
     "rarity": "story",
     "weight": 0,

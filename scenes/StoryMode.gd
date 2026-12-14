@@ -304,6 +304,8 @@ var _communication_label: Label
 var _current_presentation: Dictionary = {}
 var _portrait_remote_inset: bool = false
 var _portrait_target_alpha: float = 1.0
+var _portrait_motion: Tween
+var _visible_portrait_id := ""
 var _title_lbl: Label
 var _body_lbl: RichTextLabel
 var _continue_hint: Label
@@ -344,6 +346,7 @@ var _story_ink_transition_progress: float = 0.0
 var _story_ink_transition_kind: String = "scene"
 var _story_transition_snapshot: TextureRect = null
 var _story_transition_portrait_snapshot: TextureRect = null
+var _story_transition_inset: Panel
 var _story_transition_snapshot_base_scale := Vector2.ONE
 var _story_transition_portrait_base_scale := Vector2.ONE
 var _story_transition_snapshot_base_modulate := Color.WHITE
@@ -3490,6 +3493,12 @@ func _build_story_scene_transition_snapshots() -> void:
 	_story_transition_snapshot.visible = false
 	add_child(_story_transition_snapshot)
 
+	_story_transition_inset = Panel.new()
+	_story_transition_inset.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	_story_transition_inset.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_story_transition_inset.hide()
+	add_child(_story_transition_inset)
+
 	_story_transition_portrait_snapshot = TextureRect.new()
 	_story_transition_portrait_snapshot.name = "StoryTransitionPortrait"
 	_story_transition_portrait_snapshot.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
@@ -3542,6 +3551,7 @@ func _capture_story_transition_snapshot() -> bool:
 	_story_transition_snapshot.modulate = _story_transition_snapshot_base_modulate
 	_story_transition_snapshot.visible = true
 
+	_story_transition_inset.hide()
 	_story_transition_portrait_snapshot.visible = false
 	_story_transition_portrait_snapshot.texture = null
 	_story_transition_portrait_snapshot.material = null
@@ -3556,7 +3566,24 @@ func _capture_story_transition_snapshot() -> bool:
 		_story_transition_portrait_snapshot.offset_right = _portrait_frame.offset_right
 		_story_transition_portrait_snapshot.offset_top = _portrait_frame.offset_top
 		_story_transition_portrait_snapshot.offset_bottom = _portrait_frame.offset_bottom
-		_story_transition_portrait_snapshot.pivot_offset = _portrait_frame.pivot_offset
+		var inset := Vector2.ZERO
+		if _portrait_remote_inset:
+			# Keep the inset border and the inner crop through the outgoing cut.
+			_story_transition_inset.add_theme_stylebox_override("panel", _portrait_frame.get_theme_stylebox("panel"))
+			_story_transition_inset.offset_left = _portrait_frame.offset_left
+			_story_transition_inset.offset_top = _portrait_frame.offset_top
+			_story_transition_inset.offset_right = _portrait_frame.offset_right
+			_story_transition_inset.offset_bottom = _portrait_frame.offset_bottom
+			_story_transition_inset.pivot_offset = _portrait_frame.pivot_offset
+			_story_transition_inset.scale = _portrait_frame.scale
+			_story_transition_inset.modulate = _portrait_frame.modulate
+			_story_transition_inset.show()
+			inset = _portrait.position
+			_story_transition_portrait_snapshot.offset_left += inset.x
+			_story_transition_portrait_snapshot.offset_top += inset.y
+			_story_transition_portrait_snapshot.offset_right -= inset.x
+			_story_transition_portrait_snapshot.offset_bottom -= inset.y
+		_story_transition_portrait_snapshot.pivot_offset = _portrait_frame.pivot_offset - inset
 		_story_transition_portrait_snapshot.scale = _portrait_frame.scale
 		_story_transition_portrait_base_scale = _portrait_frame.scale
 		# The live portrait is a child of the frame. Reproduce that composite
@@ -3616,6 +3643,7 @@ func _finish_story_scene_transition(kill_tween: bool = true) -> void:
 		_story_transition_snapshot.modulate = Color.WHITE
 		_story_transition_snapshot_base_modulate = Color.WHITE
 	if is_instance_valid(_story_transition_portrait_snapshot):
+		_story_transition_inset.hide()
 		_story_transition_portrait_snapshot.visible = false
 		_story_transition_portrait_snapshot.texture = null
 		_story_transition_portrait_snapshot.material = null
@@ -3661,16 +3689,12 @@ func _set_story_ink_transition_progress(value: float) -> void:
 		_story_transition_snapshot.modulate.a = (
 			_story_transition_snapshot_base_modulate.a * old_alpha)
 		if is_instance_valid(_story_transition_portrait_snapshot):
-			var captured_is_silhouette := (
-				_story_transition_portrait_base_modulate.r <= 0.1
-				and _story_transition_portrait_base_modulate.g <= 0.1
-				and _story_transition_portrait_base_modulate.b <= 0.1)
-			# Ordinary outgoing portraits remain synchronized with the background.
-			# A deliberately hidden silhouette keeps its captured opacity ceiling,
-			# so the handoff cannot brighten it back into an identifiable face.
+			# Preserve the alpha we actually captured, including a remote memory,
+			# an unfinished entrance or the Black-future silhouette.
 			_story_transition_portrait_snapshot.modulate.a = (
-				minf(_story_transition_portrait_base_modulate.a, old_alpha)
-				if captured_is_silhouette else old_alpha)
+				_story_transition_portrait_base_modulate.a * old_alpha)
+			if _story_transition_inset.visible:
+				_story_transition_inset.modulate.a = _story_transition_portrait_snapshot.modulate.a
 		if _living_reduced_motion():
 			_story_transition_snapshot.scale = _story_transition_snapshot_base_scale
 			_story_transition_portrait_snapshot.scale = _story_transition_portrait_base_scale
@@ -3680,6 +3704,8 @@ func _set_story_ink_transition_progress(value: float) -> void:
 			_story_transition_snapshot.scale = _story_transition_snapshot_base_scale * memory_breath
 			_story_transition_portrait_snapshot.scale = (
 				_story_transition_portrait_base_scale * memory_breath)
+		if _story_transition_inset.visible:
+			_story_transition_inset.scale = _story_transition_portrait_snapshot.scale
 	if is_instance_valid(_story_ink_transition_layer):
 		_story_ink_transition_layer.queue_redraw()
 
@@ -3937,10 +3963,11 @@ func _set_story_language(raw_language: String) -> void:
 		if _pending_after_result and _pending_result_choice_index >= 0:
 			localized_page_data = _localized_result_page_data(_pending_result_choice_index)
 			var localized_choices: Array = _current.get("choices", [])
-			if _pending_result_choice_index < localized_choices.size() \
-					and is_instance_valid(_result_record_card):
-				_show_story_result_record(
-					localized_choices[_pending_result_choice_index] as Dictionary, false)
+			if _pending_result_choice_index < localized_choices.size():
+				var choice: Dictionary = localized_choices[_pending_result_choice_index]
+				_apply_result_channel(choice)
+				if is_instance_valid(_result_record_card):
+					_show_story_result_record(choice, false)
 		else:
 			localized_page_data = _resolved_story_prose_pages()
 		var localized_source_count := _story_page_data_source_paragraph_count(
@@ -4088,7 +4115,9 @@ func _story_prose_page_data() -> Dictionary:
 		if not anchor.is_empty() and prose.split("\n\n").size() == 3 \
 				and prose.count(anchor) == 1:
 			return _split_formatted_story_page(prose, 2, anchor)
-	if str(_current.get("id", "")) == M23_PARENTS and prose.split("\n\n").size() == 3:
+	# The later ticket memory adds a paragraph without moving the laundry
+	# sentence. Split only at its localized anchor in the opening paragraph.
+	if str(_current.get("id", "")) == M23_PARENTS:
 		var anchors: Dictionary = M23_PARENTS_CUTS.get_meta("laundry_anchors", {})
 		return _split_formatted_story_page(prose, 0, _fmt(str(anchors.get(LocaleManager.language, ""))))
 	return _story_page_data(prose)
@@ -4123,6 +4152,10 @@ const YEAR_FOUR := preload("res://systems/YearFourChoices.gd")
 const YEAR_TWO := preload("res://systems/YearTwoChoices.gd")
 const YEAR_ONE_CONTINUITY := preload("res://systems/YearOneFilm.gd")
 
+func _introduce_at_bus_stop(id: String, idx: int) -> bool:
+	return not _read_only_replay and id == YEAR_ONE_CONTINUITY.DAEUN_REGULAR \
+		and idx in [0, 1, 2] and not YEAR_ONE_CONTINUITY.has_first_name()
+
 func _decision_result(id: String, idx: int, source: String) -> String:
 	if not _read_only_replay:
 		if id == YEAR_ONE_CONTINUITY.TEMPTATION_CLEAN and idx == 0 and GameState.turn == 8:
@@ -4155,7 +4188,7 @@ func _decision_result(id: String, idx: int, source: String) -> String:
 			var meal := source.find("\n\n")
 			if meal >= 0:
 				source = YEAR_ONE_CONTINUITY.line("daeun_now") + source.substr(meal)
-		if id == YEAR_ONE_CONTINUITY.DAEUN_REGULAR and idx < 3 and not YEAR_ONE_CONTINUITY.has_first_name():
+		if _introduce_at_bus_stop(id, idx):
 			source = YEAR_ONE_CONTINUITY.line("introduce") + "\n\n" + source
 	if id == DECISION_PHONE.TABLE and not _read_only_replay:
 		var booked := not DECISION_PHONE.overlapping_evening().is_empty()
@@ -5833,7 +5866,8 @@ func _resolved_story_surface_portrait_id() -> String:
 				and choices[_pending_result_choice_index] is Dictionary:
 			return _resolved_choice_result_portrait_id(
 				choices[_pending_result_choice_index] as Dictionary)
-	if str(_current.get("id", "")) == SINCHON_OFFER and not _event_portrait_revealed:
+	if not _event_portrait_revealed and (_event_portrait_reveal_paragraph > 0 \
+			or str(_current.get("id", "")) == SINCHON_OFFER):
 		return ""
 	return _resolved_event_portrait_id()
 
@@ -6921,6 +6955,7 @@ func _render_current():
 	_prepare_scene_direction()
 	_clear_decision_phone()
 	_current_presentation = {}
+	_visible_portrait_id = ""
 	_portrait_remote_inset = false
 	if is_instance_valid(_communication_badge):
 		_communication_badge.visible = false
@@ -7196,6 +7231,12 @@ func _event_background_id_for_paragraph(paragraph_index: int) -> String:
 		return M03_CRASH_IMPACT
 	if _event_paragraph_backgrounds.is_empty():
 		return ""
+	# A remembered exchange is prepended inside the shop. Keep this
+	# independent of the optional memories appended after the bus stop.
+	if _current.get("id") == YEAR_ONE_CONTINUITY.DAEUN_REGULAR and not _read_only_replay \
+			and FULL_STORY_FLOW.is_full_run():
+		var greeting := YEAR_ONE_CONTINUITY.with_store_greeting(YEAR_ONE_CONTINUITY.DAEUN_REGULAR, "")
+		paragraph_index -= greeting.count("\n\n")
 	var index := clampi(paragraph_index, 0, _event_paragraph_backgrounds.size() - 1)
 	return _resolve_story_background_id(str(_event_paragraph_backgrounds[index]))
 
@@ -8351,10 +8392,12 @@ func _refresh_story_paragraph_presentation(
 	_sync_shuttle_window(source_paragraph_index)
 	var call_end_source_index := -1
 	var portrait_cut: Dictionary = _current.get("portrait_cut", {})
-	if not _pending_after_result and not portrait_cut.is_empty() and source_paragraph_index == int(portrait_cut["source_paragraph"]):
-		var id := str(portrait_cut["portrait"])
-		if _portrait.texture == null or _portrait.texture.resource_path != ImageRegistry.get_portrait(id):
-			_show_portrait(id)
+	if not _pending_after_result and not _current_uses_cg and _event_portrait_revealed \
+			and not portrait_cut.is_empty():
+		# A restored or reflowed page can land on either side of the expression cut.
+		var id := _resolved_event_portrait_id()
+		if id != _visible_portrait_id:
+			_show_portrait(id, bool(_current.get("bg_focus", false)))
 	match event_id:
 		W132_RECKONING:
 			_current_presentation = DataRegistry.get_story_presentation(event_id).duplicate(true)
@@ -8644,7 +8687,9 @@ func _update_communication_badge(channel: String, state: String) -> void:
 		"memory":
 			label = _tr("기억", "MEMORY")
 	_communication_label.text = label
-	_communication_badge.visible = not label.is_empty() and not _story_visual_override_active
+	var awaiting_sender := _event_portrait_reveal_paragraph > 0 and not _event_portrait_revealed \
+		and str(_current_presentation.get("portrait_role", "")) == "remote"
+	_communication_badge.visible = not label.is_empty() and not _story_visual_override_active and not awaiting_sender
 
 func _remote_name_suffix() -> String:
 	if not _portrait_remote_inset:
@@ -8679,6 +8724,11 @@ func _sync_w125_cafe_nameplate() -> bool:
 	return true
 
 func _show_portrait(portrait_id: String, bg_only: bool = false):
+	var previous_id := _visible_portrait_id
+	var was_remote := _portrait_remote_inset
+	_visible_portrait_id = ""
+	if _portrait_motion and _portrait_motion.is_valid():
+		_portrait_motion.kill()
 	# The umbrella is wider than the regular portrait frame. Keep its canopy
 	# intact rather than filling the frame by trimming both sides.
 	_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED \
@@ -8694,7 +8744,7 @@ func _show_portrait(portrait_id: String, bg_only: bool = false):
 				and portrait_id.begins_with("player"):
 			info = info.duplicate(true)
 			info["name"] = _story_player_display_name()
-		if not bg_only and str(_current_presentation.get("portrait_role", "present")) != "none":
+		if not bg_only and not _current_uses_cg and str(_current_presentation.get("portrait_role", "present")) != "none":
 			path = ImageRegistry.get_portrait_for_turn(
 				portrait_id, _story_visual_turn()) \
 				if _read_only_replay \
@@ -8705,12 +8755,23 @@ func _show_portrait(portrait_id: String, bg_only: bool = false):
 		_portrait.texture = ImageRegistry.load_texture(path)
 		_portrait.modulate = Color.WHITE
 		_apply_story_portrait_surface()
+		# A change of expression is not another entrance. Never carry focus
+		# offsets or opacity from a different speaker or across a phone cut.
+		var continuing := _portrait_frame.visible and not _story_scene_transition_active \
+			and was_remote == _portrait_remote_inset and not previous_id.is_empty() \
+			and (previous_id == portrait_id or (not info.is_empty() \
+				and ImageRegistry.get_person_info(previous_id) == info))
+		_visible_portrait_id = portrait_id
 		_portrait_frame.visible = true
-		_portrait_frame.modulate = Color(1, 1, 1, 0)
-		var tw = create_tween()
-		if _story_scene_transition_active:
-			tw.tween_interval(_story_scene_transition_duration * 0.50)
-		tw.tween_property(_portrait_frame, "modulate", Color(1, 1, 1, _portrait_target_alpha), 0.4)
+		var target := _portrait_target_alpha * (0.94 if _showing_choices else 1.0)
+		if continuing:
+			_portrait_frame.modulate = Color(1, 1, 1, target)
+		else:
+			_portrait_frame.modulate = Color(1, 1, 1, 0)
+			_portrait_motion = create_tween()
+			if _story_scene_transition_active:
+				_portrait_motion.tween_interval(_story_scene_transition_duration * 0.50)
+			_portrait_motion.tween_property(_portrait_frame, "modulate:a", target, 0.4)
 		_start_portrait_idle_motion()
 	else:
 		_stop_portrait_idle_motion()
@@ -8765,7 +8826,10 @@ func _set_portrait_choice_focus(choices_visible: bool) -> void:
 		white * float(PORTRAIT_WHITE_CLOSENESS_SHIFT_X)
 	))
 	var target_shift := moral_shift + (_portrait_choice_shift() if choices_visible else 0)
+	if _portrait_motion and _portrait_motion.is_valid():
+		_portrait_motion.kill()
 	var tw := create_tween()
+	_portrait_motion = tw
 	tw.set_parallel(true)
 	tw.tween_property(_portrait_frame, "modulate:a", target_alpha, 0.18).set_trans(Tween.TRANS_SINE)
 	tw.tween_property(_portrait_frame, "offset_left", _portrait_base_left() + target_shift, 0.22).set_trans(Tween.TRANS_SINE)
@@ -8891,7 +8955,7 @@ func _configure_living_scene(event_override: Dictionary = {}) -> void:
 	if is_instance_valid(_story_presence):
 		# Light and air belong to a room photograph, never to a CG or an insert.
 		_story_presence.configure(
-			"" if not _event_cg_id.is_empty() else _event_background_id,
+			"" if _current_uses_cg else _event_background_id,
 			event_override.get("tags", _current.get("tags", [])))
 	if not is_instance_valid(_living_scene):
 		return
@@ -11053,6 +11117,26 @@ func _choice_result_background_id(choice: Dictionary) -> String:
 		return current_background_id
 	return ""
 
+# The selected branch can end a call, meet the sender or leave someone
+# behind. Derive it from the immutable event rule on play, reload and reflow.
+func _apply_result_channel(choice: Dictionary) -> bool:
+	var channels: Dictionary = _current_presentation.get("result_channels", {})
+	var target := str(channels.get(str(_pending_result_choice_index), ""))
+	if target not in ["narration", "in_person"]:
+		return false
+	# On a direct result load the original reveal page was never played.
+	_event_portrait_revealed = true
+	var meeting := target == "in_person"
+	var actor := str(_current_presentation.get("remote_actor", ""))
+	_current_presentation = {
+		"channel": target,
+		"scene_location": choice.get("result_background", _current_presentation.get("scene_location", "")),
+		"participants": ["player", actor] if meeting else ["player"],
+		"portrait_role": "present" if meeting else "none",
+		"nameplate_role": "auto" if meeting else "hidden",
+	}
+	return true
+
 func _apply_choice_result_visual(choice: Dictionary) -> void:
 	# The fifth-year curation can precede W240. Keep its own result surface.
 	if int(_current.get("year_scene_year", 0)) == 5 and FULL_STORY_FLOW.is_full_run():
@@ -11077,6 +11161,9 @@ func _apply_choice_result_visual(choice: Dictionary) -> void:
 				"result_cg_reveal_paragraph",
 				_current.get("result_cg_reveal_paragraph", 0))))
 			if reveal_paragraph > 0:
+				# The added exchange of names still takes place at the stop.
+				if _introduce_at_bus_stop(str(_current.get("id", "")), _pending_result_choice_index):
+					reveal_paragraph += 1
 				_event_cg_id = result_cg_id
 				_event_cg_path = result_cg_path
 				_event_cg_reveal_paragraph = reveal_paragraph
@@ -11101,12 +11188,15 @@ func _apply_choice_result_visual(choice: Dictionary) -> void:
 				_hud_panel.visible = false
 		return
 
+	var channel_changed := _apply_result_channel(choice)
 	var result_background_id := _resolve_story_background_id(
 		str(choice.get("result_background", _current.get("result_background", ""))))
 	if result_background_id == "":
 		# A result portrait is an independent presentation override. Do not require
 		# an otherwise unrelated background move before applying it.
-		if choice.has("result_portrait"):
+		if channel_changed:
+			_configure_living_scene()
+		if channel_changed or choice.has("result_portrait"):
 			_show_portrait(
 				_resolved_choice_result_portrait_id(choice),
 				bool(_current.get("bg_focus", false)))

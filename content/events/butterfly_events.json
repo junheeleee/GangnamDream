@@ -232,7 +232,7 @@
     "category": "social",
     "rarity": "rare",
     "weight": 0.9,
-    "background": "cafe",
+    "background": "current_housing",
     "portrait": "sangchul_normal",
     "conditions": {
       "flag": "has_bankrupt_ceo_card",
@@ -257,6 +257,7 @@
           "met_bankrupt_ceo",
           "bankrupt_ceo_mentor"
         ],
+        "result_background": "cafe",
         "result_text": "카페에서 3시간을 얘기했다.\n\n그 사람은 10년 동안 배운 것들 — 거래처 협상, 직원 관리, 투자자 미팅, 그리고 왜 망했는지 — 다 털어놨다.\n\n\"망한 사람한테 배우는 게 제일 싸요. 성공한 사람은 진짜를 안 알려줘.\"",
         "follow_up_event": ""
       },

@@ -92,7 +92,7 @@ CITY_LIGHT_BACKGROUNDS = {
     "gangnam_night",
 }
 DYNAMIC_BACKGROUNDS = {"current_housing", "current_workplace"}
-DIGITAL_BACKGROUNDS = {"open_chat_screen", "investment", "investment_phone"}
+DIGITAL_BACKGROUNDS = {"open_chat_screen", "investment", "investment_phone", "trip_map"}
 TRANSIT_BACKGROUNDS = {
     "subway",
     "seoul_subway_commuters_w57",

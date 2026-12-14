@@ -8116,7 +8116,7 @@ func _assert_chapter5_w207_daeun_cafe_result(
 	var choice: Dictionary = choices[2]
 	if str(choice.get("result_background", "")) != "cafe" \
 			or str(choice.get("result_ambience", "")) != "cafe" \
-			or str(choice.get("result_portrait", "")) != "daeun_normal":
+			or str(choice.get("result_portrait", "")) != "daeun_regular_offduty":
 		_fail("W207 choice 3 lost its cafe/Daeun result presentation fields.")
 		return
 	var expected_background := ImageRegistry.resolve_contextual_background_id("cafe")
@@ -8126,7 +8126,7 @@ func _assert_chapter5_w207_daeun_cafe_result(
 		background.texture.resource_path
 		if is_instance_valid(background) and background.texture != null else "")
 	var expected_portrait_path := ImageRegistry.get_portrait_for_turn(
-		"daeun_normal", GameState.turn)
+		"daeun_regular_offduty", GameState.turn)
 	var portrait := story.get("_portrait") as TextureRect
 	var portrait_frame := story.get("_portrait_frame") as Control
 	var actual_portrait_path := (
@@ -8135,7 +8135,7 @@ func _assert_chapter5_w207_daeun_cafe_result(
 	var name_panel := story.get("_name_panel") as Control
 	var name_tag := story.get("_name_tag") as Label
 	var expected_name := str(
-		ImageRegistry.get_person_info("daeun_normal").get("name", ""))
+		ImageRegistry.get_person_info("daeun_regular_offduty").get("name", ""))
 	if str(current.get("background", "")) != "meeting_night" \
 			or str(current.get("portrait", "")) != "sangchul_serious" \
 			or str(story.get("_event_background_id")) != expected_background \

@@ -2,6 +2,7 @@
   {
     "id": "callback_cafe_jackpot_greed",
     "title": "브로커의 재등장",
+    "background": "current_housing",
     "portrait": "cafe_broker_kim",
     "description": "그날 올인해서 됐다. 운이었는지 실력이었는지 모르겠지만.\n김 부장에게서 다시 전화가 왔다.\n\"이번엔 진짜야. 그때보다 세 배 크고 훨씬 확실해.\n너 그때 됐잖아. 이번에도 안 될 이유 없지?\"",
     "category": "investment",
@@ -199,6 +200,7 @@
   {
     "id": "callback_cafe_honest_trust_return",
     "title": "1년 6개월 뒤",
+    "background": "current_housing",
     "portrait": "cafe_investor",
     "description": "\"아직입니다. 더 배우고 연락드리겠습니다.\"\n그때 그렇게 말했다.\n오늘 그 번호에서 전화가 왔다. 1년 6개월 만에.\n\"아직도 배우고 있어?\"",
     "category": "investment",

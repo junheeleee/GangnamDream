@@ -1871,11 +1871,15 @@ func _play_m23_parents(low: bool, choice: int, housing: String, verify_resume: b
 		return false
 	var event: Dictionary = _story.get("_current")
 	var intro: Array = (_story.get("_paragraphs") as Array).duplicate()
-	var intro_count := 3 if low else 4
+	var intro_count := 4 if low else 5
+	var authored := str(event["description_low_mental" if low else "description"])
+	var ticket := preload("res://systems/YearTwoChoices.gd").line("mother_ticket")
+	var last := authored.rfind("\n\n")
+	var expected_intro := authored.substr(0, last) + "\n\n" + ticket + authored.substr(last)
 	var intro_cut := _m23_expected_cut(intro, 0, low)
 	if int(_story.call("_story_source_paragraph_count")) != intro_count \
 			or (intro_cut >= 0) != low \
-			or not _m23_same_prose(intro, str(_story.call("_fmt", event["description_low_mental" if low else "description"]))):
+			or not _m23_same_prose(intro, str(_story.call("_fmt", expected_intro))):
 		_fail("M23 intro selector or preserved original prose changed")
 		return false
 	var tag := "low" if low else "normal"
@@ -2668,7 +2672,7 @@ func _check_daeun_store_audio(smoke: bool = false, capture_dir: String = "") -> 
 			[8, "arc_job_first_rejection"], [9, "arc_money_check_low"],
 			[10, "arc_rescue_job", 1], [11, "arc_sangchul_01_meet"],
 			[11, "arc_sangchul_01_measure"], [11, "arc_sangchul_01_answer"], [12, "arc_daeun_01_meet"],
-			[14, "arc_invest_guidance"],
+			[14, "arc_invest_guidance"], [28, "arc_y1_daeun_second_crossing"],
 			[34, "arc_goshiwon_goodbye"], [34, "arc_housing_new_life"]]):
 		return false
 	GameState.housing = "oneroom"
@@ -2693,10 +2697,16 @@ func _check_daeun_store_audio(smoke: bool = false, capture_dir: String = "") -> 
 				return false
 			if not await _open_full_fixture_event(DAEUN_AFTERNOON):
 				return false
+			for frame in range(240):
+				if not SceneTransition.card_blocks_input() and not _story._first_paragraph_waiting_for_cover:
+					break
+				await get_tree().process_frame
 			for page in range((_story.get("_paragraphs") as Array).size()):
 				var source: int = _story.call("_story_source_paragraph_index", page)
-				var background := "convenience_afternoon" if source < 2 else "convenience_afternoon_exterior"
-				if not _daeun_store_surface(background, "", source < 2, source < 2):
+				# The receipt clock adds one greeting before the two interior paragraphs.
+				var inside := source < 3
+				var background := "convenience_afternoon" if inside else "convenience_afternoon_exterior"
+				if not _daeun_store_surface(background, "", inside, inside):
 					return false
 				await _finish_page()
 				_story.call("_on_advance")
@@ -4263,8 +4273,8 @@ func _w207_reflow_boundary(source: int, applied: Dictionary) -> bool:
 
 func _w207_surface(label: String, daeun_result: bool, verify_score: bool = true) -> bool:
 	var portrait := _story.get("_portrait") as TextureRect
-	var expected_portrait := "daeun_normal" if daeun_result else "sangchul_serious"
-	var expected_background := "cafe" if daeun_result else "meeting"
+	var expected_portrait := "daeun_regular_offduty" if daeun_result else "sangchul_serious"
+	var expected_background := "cafe" if daeun_result else "meeting_night"
 	var expected_ambience := "cafe" if daeun_result else "office"
 	if str((_story.get("_current") as Dictionary).get("id", "")) != W207_OFFER \
 			or str(_story.get("_event_background_id")) != expected_background \
@@ -19574,15 +19584,21 @@ func _open_full_fixture_event(expected_id: String, expected_continuation: Array 
 	var ingress := load("res://scenes/MainGame.tscn").instantiate() as Control
 	ingress.set_meta("_screenshot_qa_static_surface", true)
 	var event_id: String = expected_id if presentation_only else ingress.call("_next_arc_id", -1, true)
-	# This fixture drives a detached MainGame and cannot click a contact button.
-	# Resolve the same visible option, then test the product queue and StoryMode.
+	# W35 must go through the live contact sheet. Calling _go_story_mode
+	# on a detached node cannot open or answer the invitation.
 	if event_id == preload("res://systems/YearOneFilm.gd").REENTRY and expected_id == DAEUN_AFTERNOON:
-		if preload("res://systems/YearOneFilm.gd").options(event_id).get(expected_id) != "daeun":
+		add_child(ingress)
+		ingress.call("_go_story_mode", [event_id])
+		var sheet := ingress.get_node_or_null("YearOneInvitation")
+		var button: Button = sheet.buttons.get("daeun") if sheet != null else null
+		if button == null or button.disabled or not button.is_visible_in_tree():
 			ingress.free()
 			_fail("Daeun is missing from the September contact list")
 			return false
+		button.pressed.emit()
 		event_id = expected_id
-	ingress.call("_go_story_mode", [event_id if requested_id.is_empty() else requested_id])
+	else:
+		ingress.call("_go_story_mode", [event_id if requested_id.is_empty() else requested_id])
 	ingress.free()
 	var queue: Array = GameState.pending_story_queue
 	if event_id != expected_id or queue.slice(0, expected_continuation.size() + 1) != [expected_id] + expected_continuation \
