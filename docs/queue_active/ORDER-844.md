@@ -159,4 +159,4 @@
 [x] 숙련·배송단·입력 (410cce153, 2f550af15, 199ef9939).
 [x] 전환 031d4d08b → 2f6e2fc44. [조작](../DECISIONS.md). 실기 대기.
 
-[~] 착수 — 만지는 파일: systems/{LifePaths,LifeReview,LivingBudget,LifePrints}.gd, scenes/{CommunicationPhone,MainGame,StoryMode,TutorialOverlay,StartMenu,fx/YearOneReading}.gd, autoloads/{ImageRegistry,GameState}.gd, locale/life_paths.json, assets/{cg/life,characters/main_character_*,backgrounds/{investment_phone,open_chat_screen}.png}, content/meta/cast_visual_years.json, tools/{*Check.gd,audit_scope.json,art_resolution_*}, 정본·큐.
+[x] 삶의 길 0d9dd61b0 → 33df1c810. 현실 10판×240주·6면, 대조 7판, 사진첩 36장×5언어. [관계와 연차](../DECISIONS.md) · [실측](../BALANCE.md) · [원화](../ASSET_CONTINUITY_CHECKLIST.md). 실기·초면 대기.
