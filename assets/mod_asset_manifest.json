@@ -2081,6 +2081,190 @@
     {
       "kind": "cg",
       "ids": [
+        "cg_cast_alone"
+      ],
+      "relative_path": "cg/story/cast_alone_v1.png",
+      "resolution": "1280x800"
+    },
+    {
+      "kind": "cg",
+      "ids": [
+        "cg_cast_blush"
+      ],
+      "relative_path": "cg/story/cast_blush_v1.png",
+      "resolution": "1280x800"
+    },
+    {
+      "kind": "cg",
+      "ids": [
+        "cg_cast_bus"
+      ],
+      "relative_path": "cg/story/cast_bus_v1.png",
+      "resolution": "1280x800"
+    },
+    {
+      "kind": "cg",
+      "ids": [
+        "cg_cast_depart"
+      ],
+      "relative_path": "cg/story/cast_depart_v1.png",
+      "resolution": "1280x800"
+    },
+    {
+      "kind": "cg",
+      "ids": [
+        "cg_cast_distant"
+      ],
+      "relative_path": "cg/story/cast_distant_v1.png",
+      "resolution": "1280x800"
+    },
+    {
+      "kind": "cg",
+      "ids": [
+        "cg_cast_door"
+      ],
+      "relative_path": "cg/story/cast_door_v1.png",
+      "resolution": "1280x800"
+    },
+    {
+      "kind": "cg",
+      "ids": [
+        "cg_cast_eggs"
+      ],
+      "relative_path": "cg/story/cast_eggs_v1.png",
+      "resolution": "1280x800"
+    },
+    {
+      "kind": "cg",
+      "ids": [
+        "cg_cast_flat"
+      ],
+      "relative_path": "cg/story/cast_flat_v1.png",
+      "resolution": "1280x800"
+    },
+    {
+      "kind": "cg",
+      "ids": [
+        "cg_cast_gate"
+      ],
+      "relative_path": "cg/story/cast_gate_v1.png",
+      "resolution": "1280x800"
+    },
+    {
+      "kind": "cg",
+      "ids": [
+        "cg_cast_grip"
+      ],
+      "relative_path": "cg/story/cast_grip_v1.png",
+      "resolution": "1280x800"
+    },
+    {
+      "kind": "cg",
+      "ids": [
+        "cg_cast_laugh"
+      ],
+      "relative_path": "cg/story/cast_laugh_v1.png",
+      "resolution": "1280x800"
+    },
+    {
+      "kind": "cg",
+      "ids": [
+        "cg_cast_leave"
+      ],
+      "relative_path": "cg/story/cast_leave_v1.png",
+      "resolution": "1280x800"
+    },
+    {
+      "kind": "cg",
+      "ids": [
+        "cg_cast_meal"
+      ],
+      "relative_path": "cg/story/cast_meal_v1.png",
+      "resolution": "1280x800"
+    },
+    {
+      "kind": "cg",
+      "ids": [
+        "cg_cast_plate"
+      ],
+      "relative_path": "cg/story/cast_plate_v1.png",
+      "resolution": "1280x800"
+    },
+    {
+      "kind": "cg",
+      "ids": [
+        "cg_cast_room"
+      ],
+      "relative_path": "cg/story/cast_room_v1.png",
+      "resolution": "1280x800"
+    },
+    {
+      "kind": "cg",
+      "ids": [
+        "cg_cast_skyline"
+      ],
+      "relative_path": "cg/story/cast_skyline_v1.png",
+      "resolution": "1280x800"
+    },
+    {
+      "kind": "cg",
+      "ids": [
+        "cg_cast_soup"
+      ],
+      "relative_path": "cg/story/cast_soup_v1.png",
+      "resolution": "1280x800"
+    },
+    {
+      "kind": "cg",
+      "ids": [
+        "cg_cast_station"
+      ],
+      "relative_path": "cg/story/cast_station_v1.png",
+      "resolution": "1280x800"
+    },
+    {
+      "kind": "cg",
+      "ids": [
+        "cg_cast_supper"
+      ],
+      "relative_path": "cg/story/cast_supper_v1.png",
+      "resolution": "1280x800"
+    },
+    {
+      "kind": "cg",
+      "ids": [
+        "cg_cast_teacup"
+      ],
+      "relative_path": "cg/story/cast_teacup_v1.png",
+      "resolution": "1280x800"
+    },
+    {
+      "kind": "cg",
+      "ids": [
+        "cg_cast_thanks"
+      ],
+      "relative_path": "cg/story/cast_thanks_v1.png",
+      "resolution": "1280x800"
+    },
+    {
+      "kind": "cg",
+      "ids": [
+        "cg_cast_threshold"
+      ],
+      "relative_path": "cg/story/cast_threshold_v1.png",
+      "resolution": "1280x800"
+    },
+    {
+      "kind": "cg",
+      "ids": [
+        "cg_cast_window"
+      ],
+      "relative_path": "cg/story/cast_window_v1.png",
+      "resolution": "1280x800"
+    },
+    {
+      "kind": "cg",
+      "ids": [
         "cg_father_belongings_cafe_w190"
       ],
       "relative_path": "cg/story/father_belongings_cafe_w190_v1.png",

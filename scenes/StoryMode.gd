@@ -297,6 +297,8 @@ var _living_profile: Dictionary = {}
 var _portrait: TextureRect
 const StoryEnsemble := preload("res://scenes/fx/StoryEnsemble.gd")
 var _ensemble: StoryEnsemble
+const StoryConversationShot := preload("res://scenes/fx/StoryConversationShot.gd")
+var _conversation: StoryConversationShot
 var _portrait_frame: PanelContainer
 var _name_panel: PanelContainer
 var _name_tag: Label
@@ -308,6 +310,7 @@ var _story_handset_text: Label
 var _communication_label: Label
 var _current_presentation: Dictionary = {}
 var _portrait_remote_inset: bool = false
+var _wide_prop := false
 var _portrait_target_alpha: float = 1.0
 var _portrait_motion: Tween
 var _visible_portrait_id := ""
@@ -732,7 +735,8 @@ func _apply_story_surface_palette(has_cg: bool = false, immediate: bool = false)
 		# These night interiors already have their shadows painted in. Sampling
 		# them twice crushes detail in the booth and the seats by the window.
 		var preset: Dictionary = STORY_PRESENCE.SCENES.data.get(_event_background_id, {})
-		var authored_exposure: bool = (_event_cg_id.begins_with("cg_romance_wedding_daeun_") or _current.get("id") == DAEUN_FAMILIES) \
+		var authored_exposure: bool = (_event_cg_id.begins_with("cg_romance_wedding_daeun_") or _event_cg_id == "cg_romance_hometown_night_bus_daeun" \
+			or _current.get("id") == DAEUN_FAMILIES) \
 			if has_cg else bool(preset.get("authored_exposure", false))
 		_story_bg_material.set_shader_parameter("use_authored_exposure", authored_exposure)
 		var base_desaturation := 0.12 if has_cg else 0.68
@@ -752,6 +756,8 @@ func _apply_story_surface_palette(has_cg: bool = false, immediate: bool = false)
 		_story_bg_material.set_shader_parameter("tone_quantize", clampf(0.008 + black * 0.112 - white * 0.006, 0.0, 0.14))
 		_story_bg_material.set_shader_parameter("screen_scale", 620.0 + black * 80.0 - white * 40.0)
 		_story_bg_material.set_shader_parameter("seed", float(_story_visual_turn() % 131) + absf(_story_moral_norm) * 19.0)
+		if is_instance_valid(_conversation):
+			_conversation.grade(_story_bg_material, black, white)
 	if _story_surface_material and is_instance_valid(_story_surface_overlay):
 		_story_surface_overlay.visible = black > 0.01 or white > 0.01
 		_story_surface_material.set_shader_parameter("black_intensity", black)
@@ -795,14 +801,45 @@ func _apply_story_surface_palette(has_cg: bool = false, immediate: bool = false)
 		_hud_label.add_theme_color_override("font_color", dim_col)
 		UIStyle.clear_ink_text_depth(_hud_label)
 
+# The art has tight busts and full-length poses. Matte only the straight
+# sleeve runs of tight busts, including embedded transparent gutters.
+# Each pair is (inset from that side, first contact), in texture UV.
+const SLEEVE_EDGES := {
+	"main_character_cold_snap": Vector4(0.000, 0.854, 0.000, 0.815),
+	"npc_boss": Vector4(0.040, 0.568, 0.042, 0.591),
+	"npc_father_home": Vector4(0.0, 0.0, 0.000, 0.603),
+	"npc_father_home_weak": Vector4(0.0, 0.0, 0.000, 0.687),
+	"npc_father_home_y3": Vector4(0.0, 0.0, 0.000, 0.574),
+	"npc_father_home_y5": Vector4(0.0, 0.0, 0.000, 0.624),
+	"npc_father_past": Vector4(0.000, 0.801, 0.000, 0.596),
+	"npc_father_weak": Vector4(0.042, 0.617, 0.042, 0.588),
+	"npc_jaehyuk": Vector4(0.0, 0.0, 0.042, 0.557),
+	"npc_jaehyuk_normal_y3": Vector4(0.000, 0.786, 0.000, 0.570),
+	"npc_jaehyuk_normal_y5": Vector4(0.0, 0.0, 0.000, 0.567),
+	"npc_jaehyuk_shadow": Vector4(0.040, 0.591, 0.040, 0.583),
+	"npc_jaehyuk_shadow_y3": Vector4(0.000, 0.873, 0.000, 0.577),
+	"npc_jaehyuk_shadow_y5": Vector4(0.000, 0.657, 0.000, 0.583),
+	"npc_sangchul_normal_y3": Vector4(0.000, 0.683, 0.000, 0.579),
+	"npc_sangchul_normal_y5": Vector4(0.000, 0.762, 0.000, 0.577),
+	"npc_sangchul_serious": Vector4(0.042, 0.741, 0.042, 0.551),
+	"npc_sangchul_serious_y3": Vector4(0.0, 0.0, 0.000, 0.559),
+	"npc_sangchul_serious_y5": Vector4(0.000, 0.865, 0.000, 0.558),
+}
+
+
 func _apply_story_portrait_surface() -> void:
 	if not is_instance_valid(_portrait):
 		return
 	var black := clampf(-_story_moral_norm, 0.0, 1.0)
 	var white := clampf(_story_moral_norm, 0.0, 1.0)
 	if _story_portrait_material:
-		_story_portrait_material.set_shader_parameter("desaturation", clampf(0.30 + black * 0.62 - white * 0.18, 0.08, 0.96))
-		_story_portrait_material.set_shader_parameter("brightness", clampf(1.02 - black * 0.04 + white * 0.04, 0.92, 1.14))
+		var edges := Vector4.ZERO
+		if not _portrait_remote_inset and _portrait.texture:
+			edges = SLEEVE_EDGES.get(_portrait.texture.resource_path.get_file().get_basename(), Vector4.ZERO)
+		_story_portrait_material.set_shader_parameter("sleeve_edges", edges)
+		_story_portrait_material.set_shader_parameter("use_authored_exposure", true)
+		_story_portrait_material.set_shader_parameter("desaturation", clampf(0.22 + black * 0.62 - white * 0.18, 0.08, 0.96))
+		_story_portrait_material.set_shader_parameter("brightness", clampf(0.90 - black * 0.08 + white * 0.06, 0.82, 1.0))
 		_story_portrait_material.set_shader_parameter("contrast", clampf(0.98 + black * 0.06 + white * 0.06, 0.90, 1.16))
 		_story_portrait_material.set_shader_parameter("mid_gamma", clampf(0.96 + black * 0.06 - white * 0.03, 0.88, 1.06))
 		_story_portrait_material.set_shader_parameter("tint_amount", clampf(black * 0.14 + white * 0.025, 0.0, 0.16))
@@ -836,17 +873,17 @@ func _apply_story_portrait_surface() -> void:
 		_portrait_frame.scale = Vector2.ONE * focus_scale
 
 func _portrait_base_left() -> int:
-	if _portrait.stretch_mode == TextureRect.STRETCH_KEEP_ASPECT_CENTERED:
+	if _wide_prop:
 		return PORTRAIT_OFFSET_LEFT - 18
 	return REMOTE_PORTRAIT_OFFSET_LEFT if _portrait_remote_inset else PORTRAIT_OFFSET_LEFT
 
 func _portrait_base_right() -> int:
-	if _portrait.stretch_mode == TextureRect.STRETCH_KEEP_ASPECT_CENTERED:
+	if _wide_prop:
 		return PORTRAIT_OFFSET_RIGHT - 18
 	return REMOTE_PORTRAIT_OFFSET_RIGHT if _portrait_remote_inset else PORTRAIT_OFFSET_RIGHT
 
 func _portrait_choice_shift() -> int:
-	if _portrait.stretch_mode == TextureRect.STRETCH_KEEP_ASPECT_CENTERED:
+	if _wide_prop:
 		return 12
 	return REMOTE_PORTRAIT_CHOICE_SHIFT_X if _portrait_remote_inset else PORTRAIT_CHOICE_SHIFT_X
 
@@ -1039,6 +1076,8 @@ func _build_ui():
 	_ensemble = StoryEnsemble.new()
 	add_child(_ensemble)
 	add_child(_portrait_frame)
+	_conversation = StoryConversationShot.new()
+	add_child(_conversation)
 	add_child(_object_insert)
 
 	_portrait = TextureRect.new()
@@ -3564,17 +3603,18 @@ func _capture_story_transition_snapshot() -> bool:
 	if not is_instance_valid(_story_transition_snapshot) \
 			or not is_instance_valid(_bg_img) or _bg_img.texture == null:
 		return false
-	_story_transition_snapshot.texture = _bg_img.texture
+	var outgoing: TextureRect = _conversation if _conversation.visible else _bg_img
+	_story_transition_snapshot.texture = outgoing.texture
 	_story_transition_snapshot.material = (
-		_bg_img.material.duplicate(true) if _bg_img.material != null else null)
-	_story_transition_snapshot.position = _bg_img.position
-	_story_transition_snapshot.pivot_offset = _bg_img.pivot_offset
-	_story_transition_snapshot.scale = _bg_img.scale
-	_story_transition_snapshot_base_scale = _bg_img.scale
+		outgoing.material.duplicate(true) if outgoing.material != null else null)
+	_story_transition_snapshot.position = outgoing.position
+	_story_transition_snapshot.pivot_offset = outgoing.pivot_offset
+	_story_transition_snapshot.scale = outgoing.scale
+	_story_transition_snapshot_base_scale = outgoing.scale
 	# The snapshot leaves the source hierarchy, so carry the source's effective
 	# local treatment with it instead of briefly restoring an ungraded frame.
 	_story_transition_snapshot_base_modulate = (
-		_bg_img.modulate * _bg_img.self_modulate)
+		outgoing.modulate * outgoing.self_modulate)
 	_story_transition_snapshot.modulate = _story_transition_snapshot_base_modulate
 	_story_transition_snapshot.visible = true
 
@@ -3584,7 +3624,7 @@ func _capture_story_transition_snapshot() -> bool:
 	_story_transition_portrait_snapshot.material = null
 	_story_transition_portrait_base_modulate = Color.WHITE
 	if is_instance_valid(_portrait_frame) and _portrait_frame.visible \
-			and is_instance_valid(_portrait) and _portrait.texture != null:
+			and is_instance_valid(_portrait) and _portrait.visible and _portrait.texture != null:
 		_story_transition_portrait_snapshot.texture = _portrait.texture
 		_story_transition_portrait_snapshot.stretch_mode = _portrait.stretch_mode
 		_story_transition_portrait_snapshot.material = (
@@ -3863,6 +3903,15 @@ func _apply_story_text_size() -> void:
 		if is_instance_valid(button):
 			button.button_pressed = str(level) == _story_text_size
 
+func _shared_table_layout() -> bool:
+	var id := str(_current.get("id", ""))
+	var score: Dictionary = DataRegistry.story_rules.get("dialogue_staging", {}).get(id, {})
+	for section: Dictionary in score.values():
+		if section.has("shots"):
+			return true
+	return id == DAEUN_FAMILIES
+
+
 func _layout_story_text_panel() -> void:
 	if not is_instance_valid(_text_panel):
 		return
@@ -3870,7 +3919,7 @@ func _layout_story_text_panel() -> void:
 	var extra_height := 22.0 if _story_text_size == "large" else 0.0
 	# Leave the water glass, fingers and shared table edge in view.
 	var height := 168.0 if band else 210.0
-	if _current.get("id") == DAEUN_FAMILIES:
+	if _shared_table_layout():
 		height = 150.0
 	_text_panel.offset_top = -height - extra_height
 	_text_panel.offset_bottom = 0.0
@@ -6492,7 +6541,7 @@ func _story_page_fits(text: String) -> bool:
 	var viewport_width := get_viewport_rect().size.x
 	var body_width := maxf(420.0, viewport_width - 172.0)
 	var body_height := 132.0 + (22.0 if _story_text_size == "large" else 0.0)
-	if _uses_dialogue_band() or _current.get("id") == DAEUN_FAMILIES:
+	if _uses_dialogue_band() or _shared_table_layout():
 		body_width = maxf(1.0, viewport_width + _body_lbl.offset_right - _body_lbl.offset_left)
 		body_height = -_text_panel.offset_top + _body_lbl.offset_bottom - _body_lbl.offset_top
 	var measured := _font.get_multiline_string_size(
@@ -7077,6 +7126,7 @@ func _render_current():
 		# 이전 배경을 실제로 붙잡아 둔 뒤에 새 장면을 아래에서 교체한다.
 		# 장면을 먼저 갈고 펄스를 덮는 방식은 하드컷을 숨기지 못한다.
 		_begin_story_scene_transition(_current_transition_mode)
+	_clear_conversation()
 	if _story_bg_material:
 		_story_bg_material.set_shader_parameter("pane_overlay_enabled", false)
 	set_meta("story_transition_contract", _current_transition_contract.duplicate(true))
@@ -7754,7 +7804,11 @@ func _apply_authored_result_location(play_cut_cue: bool = false) -> void:
 		if returns_home:
 			BGMPlayer.update_idle_ambience()
 		else:
-			BGMPlayer.update_event_ambience({"background": background_id}, "", background_id)
+			# The dinner with his parents uses a quiet table in a restaurant
+			# whose default track is a loud after-work gathering.
+			var shot := StoryConversationShot.shot_id(_dialogue_section(),
+				_story_source_paragraph_index(_para_index), background_id)
+			BGMPlayer.update_event_ambience({"background": background_id}, shot, background_id)
 	elif at_w4_locker or at_w234_boulevard or at_moveout_street:
 		# These moving results leave a room whose explicit contract would
 		# otherwise win over the destination profile. Keep the original score.
@@ -8461,7 +8515,7 @@ func _configure_portrait_presentation() -> void:
 	_portrait_frame.offset_right = _portrait_base_right()
 	_portrait_frame.offset_top = REMOTE_PORTRAIT_OFFSET_TOP if _portrait_remote_inset else PORTRAIT_OFFSET_TOP
 	_portrait_frame.offset_bottom = REMOTE_PORTRAIT_OFFSET_BOTTOM if _portrait_remote_inset else PORTRAIT_OFFSET_BOTTOM
-	if not _portrait_remote_inset and _portrait.stretch_mode == TextureRect.STRETCH_KEEP_ASPECT_CENTERED:
+	if not _portrait_remote_inset and _wide_prop:
 		# 768:1024 within 402px, anchored at the same lower edge as other portraits.
 		_portrait_frame.offset_top = PORTRAIT_OFFSET_BOTTOM - 536
 	_portrait_frame.scale = Vector2.ONE
@@ -8835,6 +8889,12 @@ func _dialogue_section() -> Dictionary:
 	return section
 
 
+func _clear_conversation() -> void:
+	_conversation.clear()
+	_ensemble.show()
+	_portrait.show()
+
+
 func _sync_ensemble(thought: bool) -> bool:
 	var id := str(_current.get("id", ""))
 	_portrait.visible = true
@@ -8842,6 +8902,7 @@ func _sync_ensemble(thought: bool) -> bool:
 		and not _story_visual_override_active and not _is_chapter_card \
 		and _current_presentation.get("channel", "in_person") == "in_person"
 	if not DataRegistry.story_rules.get("dialogue_staging", {}).has(id) or _story_visual_override_active or _is_chapter_card:
+		_clear_conversation()
 		_ensemble.clear(_portrait)
 		_place_story_name((local or _current_uses_cg) and not thought and not _uses_dialogue_band() and id != W125_CAFE_ECHO)
 		return false
@@ -8878,6 +8939,14 @@ func _sync_ensemble(thought: bool) -> bool:
 	_ensemble.present(_portrait, _visible_portrait_id if local else "", guests, speaker if local else "",
 		_story_visual_turn(), _living_reduced_motion() or _story_scene_transition_active
 			or _showing_choices or _advance_hold_active or not local, framing)
+	# Keep the physical seats and voice ledger for replay, but never draw
+	# portrait layers on top of a continuous illustration.
+	var shared := _conversation.present(section if local and lines.size() == count else {},
+		source, _event_background_id, speaker, _story_visual_turn(), _living_reduced_motion()
+			or _story_scene_transition_active or _advance_hold_active or _showing_choices)
+	_ensemble.visible = not shared
+	if shared:
+		_portrait.hide()
 	if thought:
 		return false
 	var display := ""
@@ -9018,12 +9087,13 @@ func _show_portrait(portrait_id: String, bg_only: bool = false):
 	_visible_portrait_id = ""
 	if _portrait_motion and _portrait_motion.is_valid():
 		_portrait_motion.kill()
-	# The umbrella is wider than the regular portrait frame. Keep its canopy
-	# intact rather than filling the frame by trimming both sides.
-	_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED \
-		if portrait_id == SINCHON_OFFER_UMBRELLA and not bg_only \
-		else TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	# Fill only a bordered call inset. A standing figure needs both sleeve
+	# contours even during a close reaction, with no hard crop at the frame.
+	_wide_prop = portrait_id == SINCHON_OFFER_UMBRELLA and not bg_only
 	_configure_portrait_presentation()
+	_portrait_frame.clip_contents = _portrait_remote_inset
+	_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED if _portrait_remote_inset \
+		else TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	var info := {}
 	var path := ""
 	# bg_only 장면(배경이 주연)에선 초상화 id가 있어도 인물 정보만 쓰고 그림은 띄우지 않는다.
@@ -10317,6 +10387,10 @@ func _remember_run_view() -> void:
 	if _read_only_replay or not FULL_STORY_FLOW.is_full_run() or _is_chapter_card or not _pending_restore_context.is_empty():
 		return
 	var id := str(_current.get("id", ""))
+	if _conversation.visible:
+		# Preserve the final bus CG (priority 2) over dinner coverage.
+		YEAR_MEMORY.remember(id, _conversation.texture, int(_pending_after_result))
+		return
 	if id == DECISION_PHONE.TABLE and _pending_after_result and not DECISION_PHONE.overlapping_evening().is_empty():
 		var destination := str(_current.choices[0].get("result_background", "")) if _pending_result_choice_index == 0 else DECISION_PHONE.cart_location()
 		if _bg_img.texture != null and _bg_img.texture.resource_path == ImageRegistry.get_background(destination):
@@ -10337,9 +10411,9 @@ func _remember_run_view() -> void:
 func _start_typing(full_text: String, live_advance: bool = false):
 	if (_current.get("id") == DECISION_PHONE.TABLE or _current.get("id") in DECISION_PHONE.REMOTE_OBJECTS) and not _pending_after_result and not _showing_choices:
 		_present_decision_phone("", "", true)
-	_remember_run_view()
 	_sync_ward_home_page()
 	_sync_dialogue_band_speaker()
+	_remember_run_view()
 	_sync_w125_cafe_nameplate()
 	_type_full = full_text
 	_w208_scan_reveal_at = -1
@@ -10742,6 +10816,12 @@ func _arm_auto_advance(text: String) -> void:
 		_auto_wait = -1.0
 		return
 	_auto_wait = _auto_reading_delay(text)
+	# Leave the listener a beat before a real decision. A normal confirm
+	# still advances immediately. Wrapped pages and linear links are exempt.
+	if not _advance_hold_active and not _living_reduced_motion() and not _pending_after_result \
+			and not _showing_choices and _para_index == _paragraphs.size() - 1 \
+			and _current.get("choices", []).size() > 1 and not _dialogue_section().is_empty():
+		_auto_wait += 0.32
 
 func _auto_reading_delay(text: String) -> float:
 	var normalized := text.strip_edges()
@@ -12076,6 +12156,7 @@ func _add_chapter_ink_frame(ov: Control, palette: Dictionary) -> void:
 	file_box.add_child(run_lbl)
 
 func _render_chapter_card_cinematic():
+	_clear_conversation()
 	_ensemble.clear(_portrait)
 	_apply_story_surface_palette(false, true)
 	var palette := _story_palette()

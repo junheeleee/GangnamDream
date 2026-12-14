@@ -4,6 +4,18 @@ render_mode unshaded;
 // Ceremony art has its shadows and practical lighting painted into the plate.
 uniform bool use_authored_exposure = false;
 varying vec4 canvas_modulate;
+// Optional local bust framing, in UV coordinates. Untouched for rooms,
+// CGs and bordered remote calls. The cut follows the outer seam into the
+// text band, leaving the face, fabric texture and lighting undistorted.
+uniform vec4 sleeve_edges = vec4(0.0);
+
+float sleeve_matte(float x, float y, vec2 edge) {
+	float width = edge.y > 0.68 ? 0.014 : 0.045;
+	float start = min(edge.y, 0.67);
+	float t = clamp((y - start) / 0.18, -0.38, 1.0);
+	float seam = edge.x + 0.008 + width * pow(1.0 - t, 2.8) + 0.006 * smoothstep(0.76, 1.0, y);
+	return smoothstep(seam - 0.003, seam + 0.003, x);
+}
 
 uniform float desaturation : hint_range(0.0, 1.0) = 0.82;
 uniform float brightness : hint_range(0.0, 1.4) = 0.88;
@@ -54,6 +66,12 @@ void fragment() {
 	// Fragment COLOR already contains the texture. Use only the canvas tint
 	// for a plate at authored exposure, including while the shot fades.
 	tex *= use_authored_exposure ? canvas_modulate : COLOR;
+	if (sleeve_edges.y > 0.0) {
+		tex.a *= sleeve_matte(UV.x, UV.y, sleeve_edges.xy);
+	}
+	if (sleeve_edges.w > 0.0) {
+		tex.a *= sleeve_matte(1.0 - UV.x, UV.y, sleeve_edges.zw);
+	}
 	float lum = dot(tex.rgb, vec3(0.299, 0.587, 0.114));
 	vec3 graded = mix(tex.rgb, vec3(lum), desaturation);
 	graded = (graded - vec3(0.5)) * contrast + vec3(0.5);

@@ -76336,16 +76336,16 @@
         "target_sha256": "b986af4585a1f0517c3691c98ce56b21d67437546329b072e505e21d0ba958e5"
       },
       "events:rel_family_visit_seoul:/choices/0/result_text": {
-        "source_sha256": "bb1523c834922f34b4cb2ae24a85b8053e32bfe3916e231bc408d0ac7403bb28",
-        "target_sha256": "d7975ba478db60cba7f8c28162d62742dd607d381f2df9c63b2a430ed40cc55c"
+        "source_sha256": "22126730d0e9bcf0e249a15e172c1bc77bc7ec76eedc8f1c72325ea25e97af5d",
+        "target_sha256": "30750b14fe6347a88d5a24b62c83c8d5067a56f9f9abcbf5f931f34a1faa3b04"
       },
       "events:rel_family_visit_seoul:/choices/0/text": {
         "source_sha256": "e3b2b833519c3da76dc9c77414127df97a8d81071c0ff8a22333d116983653c5",
         "target_sha256": "bc366d0879bf150b97b47a6d9b3461bb11799731ab0ba798fed9bc0d03e24526"
       },
       "events:rel_family_visit_seoul:/choices/1/result_text": {
-        "source_sha256": "3018269207755f3a4f59f7a617aed9b52c739f143711ebd4c7843b6166e38a66",
-        "target_sha256": "96fbd5b71f578002034a89590f2f399dbef04c8dd69bdd9e3ad91ca87b0b8a91"
+        "source_sha256": "660c78e573e871af1953ebfa4879e4232425e07de0f7e60005b27a6263d95dce",
+        "target_sha256": "559aeb2df00fb046422da487bc5e388b5ffc700d9e91bfc774fea51b0c39f2d7"
       },
       "events:rel_family_visit_seoul:/choices/1/text": {
         "source_sha256": "425714a58080b123142f33fa5fcc99a7dbc872732d8c2f46793892b3b282636f",
@@ -131866,16 +131866,16 @@
         "target_sha256": "1d978b419f46c5d6922d573283c5a5e57c92bdaf0e335a674bb88edfc83ff643"
       },
       "events:rel_family_visit_seoul:/choices/0/result_text": {
-        "source_sha256": "bb1523c834922f34b4cb2ae24a85b8053e32bfe3916e231bc408d0ac7403bb28",
-        "target_sha256": "37df7386e1a39f678ea50814430c11079904b999f2dc862436e2d0a290ac8c48"
+        "source_sha256": "22126730d0e9bcf0e249a15e172c1bc77bc7ec76eedc8f1c72325ea25e97af5d",
+        "target_sha256": "c07d2586133fe9316089439cb75b11b87eb8131e61d9e15c11bd77efe1ee3549"
       },
       "events:rel_family_visit_seoul:/choices/0/text": {
         "source_sha256": "e3b2b833519c3da76dc9c77414127df97a8d81071c0ff8a22333d116983653c5",
         "target_sha256": "81b17ec17ccc9b784bbbdec05e2ba8b525b6618ce3987f7424d63ab33ace6865"
       },
       "events:rel_family_visit_seoul:/choices/1/result_text": {
-        "source_sha256": "3018269207755f3a4f59f7a617aed9b52c739f143711ebd4c7843b6166e38a66",
-        "target_sha256": "9820597b31656b231d659a79501f25ac883cf7228b1b30f917943af1818b7b77"
+        "source_sha256": "660c78e573e871af1953ebfa4879e4232425e07de0f7e60005b27a6263d95dce",
+        "target_sha256": "ff48dfff89e55adda820d275561b25a261d50861c062f04d1f88111d5bb2adb1"
       },
       "events:rel_family_visit_seoul:/choices/1/text": {
         "source_sha256": "425714a58080b123142f33fa5fcc99a7dbc872732d8c2f46793892b3b282636f",
@@ -193856,16 +193856,16 @@
         "target_sha256": "8b2a6b0e7c7334d2a47bb67d1f244b630ce0eba6ff264a37c1aa630001ccfaf8"
       },
       "events:rel_family_visit_seoul:/choices/0/result_text": {
-        "source_sha256": "bb1523c834922f34b4cb2ae24a85b8053e32bfe3916e231bc408d0ac7403bb28",
-        "target_sha256": "6878327ccafb7433970199846436066e2fd6a51ca2dd49632953c9883bd399b3"
+        "source_sha256": "22126730d0e9bcf0e249a15e172c1bc77bc7ec76eedc8f1c72325ea25e97af5d",
+        "target_sha256": "952d9d08c88f4e9b027119c8b514f8eebd55cf466380a7829cb3d85e32f31b5f"
       },
       "events:rel_family_visit_seoul:/choices/0/text": {
         "source_sha256": "e3b2b833519c3da76dc9c77414127df97a8d81071c0ff8a22333d116983653c5",
         "target_sha256": "fdc1674fc7973829fb84c7d1a9b60e91f5976a9df0160200499b645d9aa8c117"
       },
       "events:rel_family_visit_seoul:/choices/1/result_text": {
-        "source_sha256": "3018269207755f3a4f59f7a617aed9b52c739f143711ebd4c7843b6166e38a66",
-        "target_sha256": "ffd2ae56c5729ba767935328fde3757c8409ddbac23be53993cedfb06d7d57f7"
+        "source_sha256": "660c78e573e871af1953ebfa4879e4232425e07de0f7e60005b27a6263d95dce",
+        "target_sha256": "52d65440fe33b8f9f3c570d02888c3ff9903fff3be75eefc813f0a1a0474d47d"
       },
       "events:rel_family_visit_seoul:/choices/1/text": {
         "source_sha256": "425714a58080b123142f33fa5fcc99a7dbc872732d8c2f46793892b3b282636f",
@@ -241845,7 +241845,7 @@
       }
     }
   },
-  "accepted_sha256": "5a28ccdea4a472a2365b5bf96f00707932b3b6e3d05f07cf0e26a7cf301f2e0f",
+  "accepted_sha256": "51753cec8bc35d42b1cb34eb701db031e556c5c81a2000cabf829f0f45ca1f52",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {

@@ -269,11 +269,18 @@ func _check_story_event_initial_portrait(event_id: String, portrait_id: String) 
 		elif portrait == null or portrait.texture == null \
 				or portrait.texture.resource_path != expected_path:
 			_failures.append("StoryMode %s initial portrait mismatch" % event_id)
-		if name_panel == null or not name_panel.visible:
-			_failures.append("StoryMode should show %s name when %s begins" % [
-				portrait_id,
-				event_id,
-			])
+		# The shared kitchen opens on narration. Hyunsu speaks only after
+		# the player reads the resume, in the middle of the first result.
+		if name_panel == null or name_panel.visible:
+			_failures.append("Opening narration was attributed to %s in %s" % [portrait_id, event_id])
+		story.call("_restore_story_result", {
+			"pending_result_choice_index": 0, "source_paragraph_index": 1, "source_text_progress": 0.0,
+		})
+		story.call("_finish_story_scene_transition")
+		var label := story.get("_name_tag") as Label
+		var speaker := str(ImageRegistry.get_person_info(portrait_id).get("name", ""))
+		if name_panel == null or not name_panel.visible or label == null or speaker.is_empty() or label.text != speaker:
+			_failures.append("Missing %s reply after the resume in %s" % [portrait_id, event_id])
 
 	remove_child(story)
 	story.queue_free()

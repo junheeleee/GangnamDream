@@ -1346,3 +1346,33 @@ Use case: illustration-story. Asset type: one 16:10 visual-novel reusable fullsc
 - `assets/cg/romance/family_parents_answer_v1.png` · `exec-91754ebc-f246-4f4d-a563-1789a39c6c0d.png` · 1280×800 · SHA-256 `376f48f5b6a1420ff6ea39443f0a89054fbc1bcb7bf87627aec143145ebbc143`. 위 컷을 참조해 두 사람의 눈길을 올린다. 아버지는 왼쪽 민준을 향해 고개를 들고 어머니는 남편을 바라본다. 탁자, 손, 물잔과 양복의 명암은 유지한다.
 - `assets/characters/npc_father.png` · `exec-52b885f1-1280-40b7-b250-743c028ea79c.png` · 512×768 · SHA-256 `681cf81a52f62894a8f63fbabdb74ef35620cecbfc77d0e93cb7ef397efa0d0b`. 기존 작업복 원화에서 양쪽 어깨, 팔꿈치와 아래팔을 복원한다. 남색 작업복의 반사띠와 지퍼, 체크 셔츠, 표정과 짧은 머리를 유지한다.
 - `assets/characters/npc_father_borrowed_suit.png` · `exec-c800b834-d136-49d1-92ce-8f9bdbcc6668.png` · 1024×1536 · SHA-256 `336b4b9425195eb9e63d6b57578c80575b3bed333e0cedaf5c5c8270313c6dbd`. 보정된 작업복과 기존 양복을 대조한다. 짙은 회색 양복과 사선 줄무늬 넥타이, 양쪽 여백이 있는 같은 자세. 두 초상은 투명 PNG, 원색 유지, 게임 표준 해상도로 출력했다.
+
+## 2026-12-14 · 가족 방문과 식탁 대화
+
+OpenAI ImageGen. 기존 인물과 장소를 참조해 한 시점, 한 광원으로 그린 16:10 장면. 인물 간 거리, 시선과 접촉부, 동일 소품을 유지한다. 손과 표정을 대화창 위에 두고 텍스트를 그리지 않는다. 게임용 1280×800으로 내보냈다. 표의 해시는 생성 원본 SHA-256 앞 12자리다.
+
+| 자산 | 연출 지시 | 참조 원화·중간본 | 생성본 |
+|---|---|---|---|
+| `assets/cg/story/cast_station_v1.png` | 서울역 대합실에서 아버지는 표를 살피고 어머니는 가방을 건넨다. | seoul_station_parents_concourse, npc_father, npc_mother, main_character_tired, parents_visit_food_bag_in_transit | `0a38cd93b928` |
+| `assets/cg/story/cast_supper_v1.png` | 젓가락을 내려놓은 아버지가 아들의 답을 기다린다. | restaurant_korean, npc_father, npc_mother, main_character_tired, family_table | `714615290936` |
+| `assets/cg/story/cast_gate_v1.png` | 주소를 묻지 않고 개찰구로 향한다. | seoul_station_parents_ticket_gate, 0a38cd93b928 | `61c45124d788` |
+| `assets/cg/story/cast_room_v1.png` | 부모님이 좁은 고시원에 들어선다. | goshiwon_room, npc_father, npc_mother, parents_visit_food_bag_in_transit, 714615290936 | `a6a0a90c86ea` |
+| `assets/cg/story/cast_flat_v1.png` | 부모님이 원룸 안을 찬찬히 둘러본다. | oneroom_apartment, npc_father, npc_mother, parents_visit_food_bag_in_transit, 714615290936 | `7a02c4f34b82` |
+| `assets/cg/story/cast_skyline_v1.png` | 거실에서 세 사람이 잠시 차를 마신다. | f976c64dfc81, gangnam_apartment, npc_father, npc_mother | `5e13684c95d2` |
+| `assets/cg/story/cast_bus_v1.png` | 터미널에서 어머니가 아들에게 먼저 걸어온다. | 9da7253bb8ca, seoul_bus_terminal_night, npc_father, npc_mother | `ef85cca6a669` |
+| `assets/cg/story/cast_threshold_v1.png` | 방문 앞에서 아버지의 발이 멈춘다. | 7283022dbed4, goshiwon_hallway, npc_father, npc_mother | `23b10fd54059` |
+| `assets/cg/story/cast_depart_v1.png` | 버스를 타기 직전 아버지가 돌아본다. | seoul_bus_terminal_departure_v1, 0a38cd93b928 | `ddedcd6e488e` |
+| `assets/cg/story/cast_alone_v1.png` | 홀로 서울에 온 어머니가 아들을 알아본다. | seoul_bus_terminal_night, npc_mother | `6c3fe50069b3` |
+| `assets/cg/story/cast_door_v1.png` | 어머니가 고시원 복도에서 안을 살핀다. | goshiwon_hallway, npc_mother, goshiwon_room | `b040964f8467` |
+| `assets/cg/story/cast_meal_v1.png` | 아들은 웃으며 지낸 이야기를 꺼낸다. | restaurant_korean, npc_mother, 714615290936 | `14b8a8686a0a` |
+| `assets/cg/story/cast_window_v1.png` | 서울을 떠나는 버스에서 어머니가 손을 흔든다. | seoul_bus_terminal_departure_v1, npc_mother | `40c321476d76` |
+| `assets/cg/story/cast_teacup_v1.png` | 찻잔을 놓은 어머니와 지연 사이에 질문이 남는다. | cafe_seoul, npc_jiyeon_mom, npc_jiyeon_normal_y3, family_table | `8d32ccaa6c7c` |
+| `assets/cg/story/cast_grip_v1.png` | 테이블 아래에서 지연이 민준의 손을 감싼다. | 8d32ccaa6c7c, cafe_seoul, npc_jiyeon_normal_y3 | `d7a1e2ad85ed` |
+| `assets/cg/story/cast_leave_v1.png` | 차를 마신 어머니가 일어서자 지연이 고개를 숙인다. | 8d32ccaa6c7c, npc_jiyeon_mom, npc_jiyeon_normal_y3 | `449c1b47fe5a` |
+| `assets/cg/story/cast_eggs_v1.png` | 시골집 저녁 밥상에서 모녀가 손님을 맞는다. | daeun_mother_home_dining_summer, npc_daeun_hometown_warm, npc_daeun_mom, hometown_night_bus_daeun_v1, family_table | `8935c3f300d5` |
+| `assets/cg/story/cast_soup_v1.png` | 국그릇이 다가오고 다은은 물컵을 만지작거린다. | c9622c0e3d35 | `0ae501ae0bb8` |
+| `assets/cg/story/cast_laugh_v1.png` | 역에서 열어 본 계란말이 이야기에 모녀가 웃는다. | 8935c3f300d5, npc_daeun_hometown_warm, npc_daeun_mom | `678833b54e18` |
+| `assets/cg/story/cast_plate_v1.png` | 계란말이와 낡은 반찬통에 두 집의 기억이 겹친다. | 8935c3f300d5 | `c25e678115d4` |
+| `assets/cg/story/cast_thanks_v1.png` | 빈 밥그릇을 보고 어머니가 처음으로 미소 짓는다. | 22a6fa04ff5d, 8935c3f300d5 | `59ec392b01f5` |
+| `assets/cg/story/cast_blush_v1.png` | 계란말이를 알아본 민준 앞에서 다은이 수줍게 답한다. | 8935c3f300d5, 678833b54e18 | `d732ace0dc10` |
+| `assets/cg/story/cast_distant_v1.png` | 부모님 사이에 의자 하나가 비고 계산서가 도착한다. | 714615290936, 14b8a8686a0a, npc_father, npc_mother | `1e192b138288` |

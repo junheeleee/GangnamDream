@@ -1,5 +1,5 @@
 {
-  "version": 10,
+  "version": 11,
   "updated": "2026-12-14",
   "rule": "Every active CG owns an explicit camera role and every visible named actor owns a gaze target plus a supporting body action. Lens gaze is legal only for player_pov.",
   "cg": {
@@ -448,6 +448,376 @@
       "actors": [
         {"id": "minjun", "gaze_target": "Daeun's eyes", "pose_support": "His cropped back-view head and shoulder frame screen-left while facing her directly."},
         {"id": "daeun", "gaze_target": "Minjun's eyes", "pose_support": "Her canonical short-haired adult face, pupils, shoulders, and two naturally clasped bouquet hands align toward Minjun without lens contact; richer flowers do not obscure her hands."}
+      ]
+    },
+    "cg_cast_station": {
+      "path": "assets/cg/story/cast_station_v1.png",
+      "camera_role": "over_shoulder",
+      "story_action": "서울역 대합실에서 아버지는 표를 살피고 어머니는 가방을 건넨다.",
+      "actors": [
+        {
+          "id": "father",
+          "gaze_target": "귀가표 방향",
+          "pose_support": "작은 표를 손가락으로 집는다."
+        },
+        {
+          "id": "mother",
+          "gaze_target": "오른쪽의 아들",
+          "pose_support": "반찬 가방의 손잡이를 들어 준다."
+        },
+        {
+          "id": "player",
+          "gaze_target": "두 부모님 방향",
+          "pose_support": "화면 오른쪽 어깨 너머로 부모님을 맞는다."
+        }
+      ]
+    },
+    "cg_cast_supper": {
+      "path": "assets/cg/story/cast_supper_v1.png",
+      "camera_role": "over_shoulder",
+      "story_action": "젓가락을 내려놓은 아버지가 아들의 답을 기다린다.",
+      "actors": [
+        {
+          "id": "father",
+          "gaze_target": "아들의 얼굴",
+          "pose_support": "불판 옆에 손을 내려놓는다."
+        },
+        {
+          "id": "mother",
+          "gaze_target": "식탁 건너 아들",
+          "pose_support": "두 팔을 탁자 아래 무릎에 둔다."
+        },
+        {
+          "id": "player",
+          "gaze_target": "아버지와 어머니",
+          "pose_support": "오른편 전경에 등을 보이며 앉는다."
+        }
+      ]
+    },
+    "cg_cast_gate": {
+      "path": "assets/cg/story/cast_gate_v1.png",
+      "camera_role": "player_pov",
+      "story_action": "주소를 묻지 않고 개찰구로 향한다.",
+      "actors": [
+        {
+          "id": "father",
+          "gaze_target": "손잡이와 가방",
+          "pose_support": "반찬 가방을 아들에게 내민다."
+        },
+        {
+          "id": "mother",
+          "gaze_target": "역 안쪽 개찰구",
+          "pose_support": "남편 뒤에서 출구 쪽으로 몸을 돌린다."
+        }
+      ]
+    },
+    "cg_cast_room": {
+      "path": "assets/cg/story/cast_room_v1.png",
+      "camera_role": "player_pov",
+      "story_action": "부모님이 좁은 고시원에 들어선다.",
+      "actors": [
+        {
+          "id": "father",
+          "gaze_target": "작은 창과 천장",
+          "pose_support": "침대에 걸터앉아 손을 양 무릎에 둔다."
+        },
+        {
+          "id": "mother",
+          "gaze_target": "아들 쪽 책상",
+          "pose_support": "무릎에 놓인 가방에 두 손을 얹는다."
+        }
+      ]
+    },
+    "cg_cast_flat": {
+      "path": "assets/cg/story/cast_flat_v1.png",
+      "camera_role": "player_pov",
+      "story_action": "부모님이 원룸 안을 찬찬히 둘러본다.",
+      "actors": [
+        {
+          "id": "father",
+          "gaze_target": "주방과 현관",
+          "pose_support": "두 손은 무릎에 두고 왼쪽으로 고개를 돌린다."
+        },
+        {
+          "id": "mother",
+          "gaze_target": "아들 쪽을 향함",
+          "pose_support": "가방 옆에 앉아 두 손을 모은다."
+        }
+      ]
+    },
+    "cg_cast_skyline": {
+      "path": "assets/cg/story/cast_skyline_v1.png",
+      "camera_role": "player_pov",
+      "story_action": "거실에서 세 사람이 잠시 차를 마신다.",
+      "actors": [
+        {
+          "id": "father",
+          "gaze_target": "거실 왼쪽 천장",
+          "pose_support": "반찬 가방 왼쪽에 앉아 고개를 든다."
+        },
+        {
+          "id": "mother",
+          "gaze_target": "아들 쪽을 향함",
+          "pose_support": "가방 옆 소파에 앉아 고개를 든다."
+        }
+      ]
+    },
+    "cg_cast_bus": {
+      "path": "assets/cg/story/cast_bus_v1.png",
+      "camera_role": "player_pov",
+      "story_action": "터미널에서 어머니가 아들에게 먼저 걸어온다.",
+      "actors": [
+        {
+          "id": "father",
+          "gaze_target": "손에 든 버스표",
+          "pose_support": "벤치 앞에 멈춰 서서 작은 표를 양손으로 쥔다."
+        },
+        {
+          "id": "mother",
+          "gaze_target": "아들이 있는 오른쪽",
+          "pose_support": "남편보다 몇 걸음 앞서 웃으며 아들에게 간다."
+        }
+      ]
+    },
+    "cg_cast_threshold": {
+      "path": "assets/cg/story/cast_threshold_v1.png",
+      "camera_role": "player_pov",
+      "story_action": "방문 앞에서 아버지의 발이 멈춘다.",
+      "actors": [
+        {
+          "id": "father",
+          "gaze_target": "방 안의 아들",
+          "pose_support": "문설주를 짚고 문턱을 넘기 전에 멈춘다."
+        },
+        {
+          "id": "mother",
+          "gaze_target": "복도의 바닥",
+          "pose_support": "복도 안쪽에 두 손을 모으고 기다린다."
+        }
+      ]
+    },
+    "cg_cast_depart": {
+      "path": "assets/cg/story/cast_depart_v1.png",
+      "camera_role": "player_pov",
+      "story_action": "버스를 타기 직전 아버지가 돌아본다.",
+      "actors": [
+        {
+          "id": "father",
+          "gaze_target": "왼쪽 뒤 아들",
+          "pose_support": "버스 문 쪽으로 가다가 몸을 돌린다."
+        },
+        {
+          "id": "mother",
+          "gaze_target": "열린 버스 문",
+          "pose_support": "먼저 탑승할 채비로 남편 앞에 선다."
+        }
+      ]
+    },
+    "cg_cast_alone": {
+      "path": "assets/cg/story/cast_alone_v1.png",
+      "camera_role": "player_pov",
+      "story_action": "홀로 서울에 온 어머니가 아들을 알아본다.",
+      "actors": [
+        {
+          "id": "mother",
+          "gaze_target": "마중 나온 아들",
+          "pose_support": "승강장에서 고개를 살짝 기울여 웃는다."
+        }
+      ]
+    },
+    "cg_cast_door": {
+      "path": "assets/cg/story/cast_door_v1.png",
+      "camera_role": "player_pov",
+      "story_action": "어머니가 고시원 복도에서 안을 살핀다.",
+      "actors": [
+        {
+          "id": "mother",
+          "gaze_target": "방 안의 작은 창",
+          "pose_support": "문설주 뒤에서 방 안으로 몸을 기울인다."
+        }
+      ]
+    },
+    "cg_cast_meal": {
+      "path": "assets/cg/story/cast_meal_v1.png",
+      "camera_role": "player_pov",
+      "story_action": "아들은 웃으며 지낸 이야기를 꺼낸다.",
+      "actors": [
+        {
+          "id": "mother",
+          "gaze_target": "맞은편 아들",
+          "pose_support": "계산서가 놓인 식탁에 마주 앉아 미소 짓는다."
+        }
+      ]
+    },
+    "cg_cast_window": {
+      "path": "assets/cg/story/cast_window_v1.png",
+      "camera_role": "player_pov",
+      "story_action": "서울을 떠나는 버스에서 어머니가 손을 흔든다.",
+      "actors": [
+        {
+          "id": "mother",
+          "gaze_target": "창밖에 선 아들",
+          "pose_support": "등받이에 기대 유리창 안에서 손바닥을 들어 인사한다."
+        }
+      ]
+    },
+    "cg_cast_teacup": {
+      "path": "assets/cg/story/cast_teacup_v1.png",
+      "camera_role": "player_pov",
+      "story_action": "찻잔을 놓은 어머니와 지연 사이에 질문이 남는다.",
+      "actors": [
+        {
+          "id": "yeon_mom",
+          "gaze_target": "대답을 기다리는 자리",
+          "pose_support": "받침에 잔을 내려놓으며 의자에 기댄다."
+        },
+        {
+          "id": "jiyeon",
+          "gaze_target": "어머니의 얼굴",
+          "pose_support": "창 쪽에 앉아 몸을 어머니에게 돌린다."
+        }
+      ]
+    },
+    "cg_cast_grip": {
+      "path": "assets/cg/story/cast_grip_v1.png",
+      "camera_role": "hand_insert",
+      "story_action": "테이블 아래에서 지연이 민준의 손을 감싼다.",
+      "actors": [
+        {
+          "id": "player",
+          "gaze_target": "손만 보이는 구도",
+          "pose_support": "구부린 손가락을 무릎에 가만히 둔다."
+        },
+        {
+          "id": "jiyeon",
+          "gaze_target": "손만 보이는 구도",
+          "pose_support": "흰 재킷 소매 끝에서 손을 뻗어 그의 손을 감싼다."
+        }
+      ]
+    },
+    "cg_cast_leave": {
+      "path": "assets/cg/story/cast_leave_v1.png",
+      "camera_role": "player_pov",
+      "story_action": "차를 마신 어머니가 일어서자 지연이 고개를 숙인다.",
+      "actors": [
+        {
+          "id": "yeon_mom",
+          "gaze_target": "왼쪽의 출구",
+          "pose_support": "빈 찻잔 앞에서 몸을 돌려 일어선다."
+        },
+        {
+          "id": "jiyeon",
+          "gaze_target": "테이블 아래쪽",
+          "pose_support": "어깨를 낮춘 채 창가 의자에 남는다."
+        }
+      ]
+    },
+    "cg_cast_eggs": {
+      "path": "assets/cg/story/cast_eggs_v1.png",
+      "camera_role": "player_pov",
+      "story_action": "식탁 대화. 시골집 저녁 밥상에서 모녀가 손님을 맞는다.",
+      "actors": [
+        {
+          "id": "eun_mom",
+          "gaze_target": "손님 앞의 밥상",
+          "pose_support": "낮은 상에 앉아 몸을 딸 쪽으로 기울인다."
+        },
+        {
+          "id": "daeun",
+          "gaze_target": "어머니의 얼굴",
+          "pose_support": "식탁 오른쪽에서 고개를 살짝 돌린다."
+        }
+      ]
+    },
+    "cg_cast_soup": {
+      "path": "assets/cg/story/cast_soup_v1.png",
+      "camera_role": "player_pov",
+      "story_action": "식탁 대화. 국그릇이 다가오고 다은은 물컵을 만지작거린다.",
+      "actors": [
+        {
+          "id": "eun_mom",
+          "gaze_target": "오른편 딸의 얼굴",
+          "pose_support": "손으로 국그릇 바깥을 받쳐 손님 쪽으로 밀어 준다."
+        },
+        {
+          "id": "daeun",
+          "gaze_target": "어머니의 얼굴",
+          "pose_support": "양손으로 세워 놓은 물컵 겉면을 감싼다."
+        }
+      ]
+    },
+    "cg_cast_laugh": {
+      "path": "assets/cg/story/cast_laugh_v1.png",
+      "camera_role": "player_pov",
+      "story_action": "식탁 대화. 역에서 열어 본 계란말이 이야기에 모녀가 웃는다.",
+      "actors": [
+        {
+          "id": "eun_mom",
+          "gaze_target": "웃고 있는 딸",
+          "pose_support": "어깨를 돌려 딸에게 조금 기댄다."
+        },
+        {
+          "id": "daeun",
+          "gaze_target": "눈을 접어 웃는 어머니 쪽",
+          "pose_support": "고개와 어깨를 모아 작은 소리로 웃는다."
+        }
+      ]
+    },
+    "cg_cast_plate": {
+      "path": "assets/cg/story/cast_plate_v1.png",
+      "camera_role": "environment",
+      "story_action": "식탁 대화. 계란말이와 낡은 반찬통에 두 집의 기억이 겹친다.",
+      "actors": []
+    },
+    "cg_cast_thanks": {
+      "path": "assets/cg/story/cast_thanks_v1.png",
+      "camera_role": "player_pov",
+      "story_action": "식탁 대화. 빈 밥그릇을 보고 어머니가 처음으로 미소 짓는다.",
+      "actors": [
+        {
+          "id": "eun_mom",
+          "gaze_target": "손님의 빈 밥그릇",
+          "pose_support": "밥상 너머로 고개를 살짝 숙여 웃는다."
+        },
+        {
+          "id": "daeun",
+          "gaze_target": "어머니의 얼굴",
+          "pose_support": "무릎에 손을 둔 채 어머니를 바라본다."
+        }
+      ]
+    },
+    "cg_cast_blush": {
+      "path": "assets/cg/story/cast_blush_v1.png",
+      "camera_role": "player_pov",
+      "story_action": "식탁 대화. 계란말이를 알아본 민준 앞에서 다은이 수줍게 답한다.",
+      "actors": [
+        {
+          "id": "eun_mom",
+          "gaze_target": "오른편 딸의 얼굴",
+          "pose_support": "딸 쪽으로 기울여 대답을 가만히 듣는다."
+        },
+        {
+          "id": "daeun",
+          "gaze_target": "자신 앞의 밥상",
+          "pose_support": "발갛게 달아오른 뺨을 감추듯 고개를 숙인다."
+        }
+      ]
+    },
+    "cg_cast_distant": {
+      "path": "assets/cg/story/cast_distant_v1.png",
+      "camera_role": "player_pov",
+      "story_action": "부모님 사이에 의자 하나가 비고 계산서가 도착한다.",
+      "actors": [
+        {
+          "id": "father",
+          "gaze_target": "앞에 놓인 밥그릇",
+          "pose_support": "빈 의자 왼쪽에 앉아 식탁으로 고개를 떨군다."
+        },
+        {
+          "id": "mother",
+          "gaze_target": "건너편의 아들",
+          "pose_support": "의자 오른쪽에서 어깨를 내리고 아들 얘기를 듣는다."
+        }
       ]
     },
     "cg_family_parents_table": {

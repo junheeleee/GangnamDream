@@ -579,6 +579,29 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 | Background | `assets/backgrounds/scalping_room_day.png` | `scalping_room` | 1536x960 | no | `2522d93029e1` | PASS-B | 12-10 장소 원화 대조. 인물 없는 공간·출입 동선·빛의 방향 확인. |
 | Background | `assets/backgrounds/showhome_reception.png` | `showhome_reception` | 1536x960 | no | `25b69fc15d92` | PASS-B | 12-10 장소 원화 대조. 인물 없는 공간·출입 동선·빛의 방향 확인. |
 
+| CG | `assets/cg/story/cast_station_v1.png` | `cg_cast_station` | 1280x800 | no | `fbdc907d2fb5` | REPAIRED-A | 에이전트 검수. 서울역 대합실에서 아버지는 표를 살피고 어머니는 가방을 건넨다. |
+| CG | `assets/cg/story/cast_supper_v1.png` | `cg_cast_supper` | 1280x800 | no | `9376e24e4720` | REPAIRED-A | 에이전트 검수. 젓가락을 내려놓은 아버지가 아들의 답을 기다린다. |
+| CG | `assets/cg/story/cast_gate_v1.png` | `cg_cast_gate` | 1280x800 | no | `984c2f121b68` | REPAIRED-A | 에이전트 검수. 주소를 묻지 않고 개찰구로 향한다. |
+| CG | `assets/cg/story/cast_room_v1.png` | `cg_cast_room` | 1280x800 | no | `f343f4a5ba2d` | REPAIRED-A | 에이전트 검수. 부모님이 좁은 고시원에 들어선다. |
+| CG | `assets/cg/story/cast_flat_v1.png` | `cg_cast_flat` | 1280x800 | no | `d176049b0869` | REPAIRED-A | 에이전트 검수. 부모님이 원룸 안을 찬찬히 둘러본다. |
+| CG | `assets/cg/story/cast_skyline_v1.png` | `cg_cast_skyline` | 1280x800 | no | `56860b1d7dd1` | REPAIRED-A | 에이전트 검수. 거실에서 세 사람이 잠시 차를 마신다. |
+| CG | `assets/cg/story/cast_bus_v1.png` | `cg_cast_bus` | 1280x800 | no | `0f4c9f6db6e8` | REPAIRED-A | 에이전트 검수. 터미널에서 어머니가 아들에게 먼저 걸어온다. |
+| CG | `assets/cg/story/cast_threshold_v1.png` | `cg_cast_threshold` | 1280x800 | no | `50ed132e53d4` | REPAIRED-A | 에이전트 검수. 방문 앞에서 아버지의 발이 멈춘다. |
+| CG | `assets/cg/story/cast_depart_v1.png` | `cg_cast_depart` | 1280x800 | no | `4ea64cd40697` | REPAIRED-A | 에이전트 검수. 버스를 타기 직전 아버지가 돌아본다. |
+| CG | `assets/cg/story/cast_alone_v1.png` | `cg_cast_alone` | 1280x800 | no | `288a2034722d` | REPAIRED-A | 에이전트 검수. 홀로 서울에 온 어머니가 아들을 알아본다. |
+| CG | `assets/cg/story/cast_door_v1.png` | `cg_cast_door` | 1280x800 | no | `10d8bcbec0b1` | REPAIRED-A | 에이전트 검수. 어머니가 고시원 복도에서 안을 살핀다. |
+| CG | `assets/cg/story/cast_meal_v1.png` | `cg_cast_meal` | 1280x800 | no | `ed6c3346c2f1` | REPAIRED-A | 에이전트 검수. 아들은 웃으며 지낸 이야기를 꺼낸다. |
+| CG | `assets/cg/story/cast_window_v1.png` | `cg_cast_window` | 1280x800 | no | `52b73ed1ba5f` | REPAIRED-A | 에이전트 검수. 서울을 떠나는 버스에서 어머니가 손을 흔든다. |
+| CG | `assets/cg/story/cast_teacup_v1.png` | `cg_cast_teacup` | 1280x800 | no | `d9c40752fe51` | REPAIRED-A | 에이전트 검수. 찻잔을 놓은 어머니와 지연 사이에 질문이 남는다. |
+| CG | `assets/cg/story/cast_grip_v1.png` | `cg_cast_grip` | 1280x800 | no | `376f2fb2ce4f` | REPAIRED-A | 에이전트 검수. 테이블 아래에서 지연이 민준의 손을 감싼다. |
+| CG | `assets/cg/story/cast_leave_v1.png` | `cg_cast_leave` | 1280x800 | no | `c61c33177044` | REPAIRED-A | 에이전트 검수. 차를 마신 어머니가 일어서자 지연이 고개를 숙인다. |
+| CG | `assets/cg/story/cast_eggs_v1.png` | `cg_cast_eggs` | 1280x800 | no | `2f7597a5fa2f` | REPAIRED-A | 에이전트 검수. 시골집 저녁 밥상에서 모녀가 손님을 맞는다. |
+| CG | `assets/cg/story/cast_soup_v1.png` | `cg_cast_soup` | 1280x800 | no | `24e7c367c395` | REPAIRED-A | 에이전트 검수. 국그릇이 다가오고 다은은 물컵을 만지작거린다. |
+| CG | `assets/cg/story/cast_laugh_v1.png` | `cg_cast_laugh` | 1280x800 | no | `98ecbde4d754` | REPAIRED-A | 에이전트 검수. 역에서 열어 본 계란말이 이야기에 모녀가 웃는다. |
+| CG | `assets/cg/story/cast_plate_v1.png` | `cg_cast_plate` | 1280x800 | no | `0042c89e6ec6` | REPAIRED-A | 에이전트 검수. 계란말이와 낡은 반찬통에 두 집의 기억이 겹친다. |
+| CG | `assets/cg/story/cast_thanks_v1.png` | `cg_cast_thanks` | 1280x800 | no | `6917355e9c84` | REPAIRED-A | 에이전트 검수. 빈 밥그릇을 보고 어머니가 처음으로 미소 짓는다. |
+| CG | `assets/cg/story/cast_blush_v1.png` | `cg_cast_blush` | 1280x800 | no | `105cb07f18b0` | REPAIRED-A | 에이전트 검수. 계란말이를 알아본 민준 앞에서 다은이 수줍게 답한다. |
+| CG | `assets/cg/story/cast_distant_v1.png` | `cg_cast_distant` | 1280x800 | no | `426b74d4433d` | REPAIRED-A | 에이전트 검수. 부모님 사이에 의자 하나가 비고 계산서가 도착한다. |
 | CG | `assets/cg/romance/family_parents_table_v1.png` | `cg_family_parents_table` | 1280x800 | no | `8f62c642f353` | REPAIRED-A | 에이전트 검수. 같은 식탁 옆자리에서 아버지 양팔이 식탁 뒤로 이어지고 어머니의 손과 물잔이 대화창 위에 남음. |
 | CG | `assets/cg/romance/family_parents_answer_v1.png` | `cg_family_parents_answer` | 1280x800 | no | `376f48f5b6a1` | REPAIRED-A | 에이전트 검수. 아버지가 민준에게 고개를 들고 어머니가 시선을 올림. 식기·격자·소매 유지. |
 | CG | `assets/cg/romance/family_table.png` | `cg_romance_family_table` | 1280x800 | no | `d49e199726bf` | REPAIRED-A | 한정식집에서 다은·민준의 옷과 두 사람 몫의 수저·물잔·시선을 확인. |
@@ -596,9 +619,9 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 | Portrait | `assets/characters/npc_daeun_home_calculator.png` | `daeun_home_calculator` | 1024x1536 | yes | `c67d1eadb701` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
 | Portrait | `assets/characters/npc_daeun_venue_relief.png` | `daeun_venue_relief` | 1024x1536 | yes | `25e3722acb84` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
 
-Inventory: 159 CG / 109 portraits / 175 backgrounds / 443 total.
+Inventory: 182 CG / 109 portraits / 175 backgrounds / 466 total.
 
-2026-12-14 개발본 ImageRegistry의 경로 기준이다. 위 전수표는 381행이다. 화면용 보조 그림 한 장을 포함하고, 사진용 시트 26장, 서울 활동용 시트 한 장, 연차용 시트 33장과 부부 스케치 3장은 별도다. 서울 산책 16컷과 활동 4개, 연인 사진 32컷, 기록 기념사진 8컷은 실제 게임에서 시트의 각 영역을 따로 불러온다.
+2026-12-14 개발본 ImageRegistry의 경로 기준이다. 위 전수표는 404행이다. 화면용 보조 그림 한 장을 포함하고, 사진용 시트 26장, 서울 활동용 시트 한 장, 연차용 시트 33장과 부부 스케치 3장은 별도다. 서울 산책 16컷과 활동 4개, 연인 사진 32컷, 기록 기념사진 8컷은 실제 게임에서 시트의 각 영역을 따로 불러온다.
 
 서울 산책은 기존 한강·성수·명동·강남·남산의 그림과 대조한 AI 생성 원화 4장이다. 각 1536×1024 시트에서 4칸을 분리해 보여 준다. 독립 시각 검수 `visual_review`가 원본 16컷과 적용 화면을 확인했다. 원화 SHA-256 앞 10자는 한강 `fc6294c8cc`, 도심 `4107cdd642`, 북쪽 `cc7909aac5`, 남쪽 `006edfcf7d`다. 명동 아래 인쇄 흔적은 표시 영역에서 제외하고 겨울밤 문구를 보정해 재확인했다. 실제 출력은 엽서 크기다. 해상도 기준의 확대 부담은 유지한다.
 
@@ -735,5 +758,17 @@ Inventory: 159 CG / 109 portraits / 175 backgrounds / 443 total.
 - 서사 위치 — `scenes/MainGame.gd:9285` · 부모 방문 M23, 상견례 W198 검증.
 - 장면 계층 — T2. 닫는 것 없음.
 - L1·L2 — `CHAPTER5_GALLERY_INVENTORY_GUARD_OK negatives=60 gallery=21 registry=16 timing=18 paired=5` · `FAMILY_TABLE_OK routes 30 pages 270` · `STORY_PRESENCE_CHECK_OK` · 화면 상태 6×언어 전환 5회.
-- L3 에이전트 대조 — 상견례 5언어, 아버지 어깨·팔꿈치·어머니 손·잔·식탁·격자·시선·이름표. 부모 방문 4경로 43상태 16장. 서울역과 역 앞 식당은 기존 개별 초상 방식 유지. 이전 검수에서 소매의 수직 절단을 놓쳐 양복과 작업복 두 원화를 교체했다.
+- L3 에이전트 대조 — 상견례 5언어, 아버지 어깨·팔꿈치·어머니 손·잔·식탁·격자·시선·이름표. 부모 방문 4경로 43상태 16장. 당시 개별 초상을 유지한 서울역과 역 앞 식당은 [후속 작업](#가족-방문과-식탁)에서 교체했다. 이전 검수에서 소매의 수직 절단을 놓쳐 양복과 작업복 두 원화를 교체했다.
 - 다음 — 실기에서 대화 속도·선택 직전 정지 시간 확인. 자동 게이트는 도달 가능성과 계약 충족의 증거이지 재미·깊이·문체의 증거가 아니다.
+
+### 가족 방문과 식탁
+
+- 도달 경로 — `TRACE_DONE 45 pages=430 views=108 issues=0` · `M23_PARENTS_OK paths=20 cold_results=25 cold_prose=10 cold_choices=20 locale_rebinds=8 call_handoffs=20`
+- 생산자 ↔ 독자 — `content/events/relationship_events.json:954` · `content/meta/story_rules.json:812` · `autoloads/ImageRegistry.gd:604` ↔ `scenes/StoryMode.gd:8944` · `scenes/fx/StoryConversationShot.gd:60` · `tools/StoryPresenceCheck.gd:635`.
+- 바꾸는 상태 — 대화용 장면 0→23. 동석 8사건 + 어머니 단독 1사건. 등록 CG 97→120, 수집 87→87. 대면 초상 109개 중 가장자리에 닿는 소매 14개와 투명 여백 안에서 수직으로 잘린 5개에 한해 외곽 보정. 원본 초상 변경 0. 자동 진행에서 선택 직전 +320ms, 수동·길게 누르기·동작 감소 +0ms.
+- 포기 시 잃는 것 — `arc_34_parents_visit` W89~92 집 방문 대신 개찰구. `rel_family_visit_seoul` W152 검증, 방문 거절 시 도착·식사·귀가 0컷. 사별 분기 아버지 0명. 다은 식탁 선택 0 빈 그릇, 1 붉어진 얼굴. 두 갈래 모두 두 번째 문단부터 밤 버스.
+- 서사 위치 — 2장 M23 서울역 · 3장 W123 본가, 4장 W152 가족 방문·지연 어머니 표본. 장면 계층 T2 대화, T3 찻잔·손·반찬통. 닫는 것 없음.
+- L1 — `CG_ACTING_CHECK_OK active=120 actor_contracts=190 missing=0 stale=0` · `CHAPTER5_GALLERY_INVENTORY_GUARD_OK negatives=83 gallery=21 registry=16 timing=41 paired=5`. 기존 원화 해상도 경고 22건 별도. 새 경고 0건.
+- L2 — 동석 109사건, 언어당 341개 조합, 5언어 12,770화면 검사 후 가족 방문 보완. 최종 9사건 45경로×5언어 큰 글씨, 2,150상태, 23컷 전부 표시. 서울행 부모의 두 선택지에서 손을 잡아끄는 묘사 교체. 저장·언어 전환 시 터미널 계절음 유지, 식당 회식음 0. `FAMILY_TABLE_OK languages=5 histories=4 readers=4 restored_pages=80` · `STORY_PRESENCE_CHECK_OK` · `CG_RUNTIME_CHECK_OK`. 현수가 등장하는 서술과 실제 답변을 분리 검사.
+- L3 에이전트 대조 — KO 1280×800·EN 960×600 큰 글씨 각 108장. 터미널에서 아들에게 웃는 어머니와 표를 쥔 아버지 사이의 거리, 빈 의자, 복도, 가방, 찻잔 손잡이, 시선과 자막 경계. 두 서울 방문에서 남색 겉옷은 이동 중 복장을 이어 입는다. 창원 자택과 병상 복장은 별도. `docs/DECISIONS.md:205`의 부부 관계 유지. 초상 비교용 109장은 같은 임시 배경에서 구도만 비교.
+- 남은 확인 — 실제 기기에서 자동 진행과 직접 넘기기의 체감 차이, 부부 사이의 거리가 읽히는지 확인. 플레이어 감상과 출시 승인은 별도.

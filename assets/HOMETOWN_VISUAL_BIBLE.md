@@ -45,7 +45,8 @@ This file owns the location, calendar, wardrobe, and acting continuity for `arc_
 
 - Episode 2 is one continuous scene across `arc_daeun_hometown_2`, `arc_daeun_hometown_table_hands` or `arc_daeun_hometown_table_daughter`, and `arc_daeun_hometown_table_decision`. All links retain `daeun_mother_home_dining` and `daeun_hometown_warm`.
 - The first two choices are dialogue and observation only. They may not set flags, affinity, Moral Tint, mental, or money before the final decision.
-- The dinner background and `daeun_hometown_warm` portrait remain during result paragraph 0.
+- Keep the dinner location and `daeun_hometown_warm` as the voice and fallback through result paragraph 0. Draw one continuous view across the table over those layers. Keep the mother on the left, daughter at the window on the right. The egg plate, mother serving soup and daughter turning her steel tumbler carry the exchanges. Reserve their laughter for the story about the train.
+- At the final choice the empty rice bowl earns the mother’s smile in `cg_cast_thanks`. Recognizing Daeun’s recipe earns a shy answer in `cg_cast_blush`. Both images yield to the night bus at the same source break.
 - `cg_romance_hometown_night_bus_daeun` appears at result paragraph 1, exactly when the prose reaches the night bus.
 - The shared event-level result CG applies to both choices; duplicating it on each choice is prohibited.
 

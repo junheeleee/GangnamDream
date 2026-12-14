@@ -486,10 +486,16 @@ func _check_journeys() -> bool:
 		["amb_holiday_00", 0, 0, "seoul_express_terminal_holiday", "public_office"],
 		["amb_holiday_00", 0, 1, "dad_house", "family_home"],
 		["amb_holiday_home", 1, 1, "ktx_changwon_winter_night_w188", ""],
+		["rel_family_visit_seoul", 0, 0, "seoul_bus_terminal_night", "highway"],
 		["rel_family_visit_seoul", 0, 1, "goshiwon_hallway", "goshiwon_hallway"],
+		["rel_family_visit_seoul", 1, 0, "seoul_bus_terminal_night", "highway"],
+		["rel_family_visit_seoul", 1, 1, "restaurant", ""],
 		["rel_family_visit_seoul", 1, 2, "seoul_bus_terminal_departure", ""],
 		["rel_family_visit_seoul", 2, 0, "goshiwon_room", "room"],
+		["rel_family_visit_seoul_father_passed", 0, 0, "seoul_bus_terminal_night", "highway"],
 		["rel_family_visit_seoul_father_passed", 0, 1, "goshiwon_hallway", "goshiwon_hallway"],
+		["rel_family_visit_seoul_father_passed", 1, 0, "seoul_bus_terminal_night", "highway"],
+		["rel_family_visit_seoul_father_passed", 1, 1, "restaurant", ""],
 		["rel_family_visit_seoul_father_passed", 1, 2, "seoul_bus_terminal_departure", ""],
 		["father_missed_chance", 0, 2, "ktx_window", "train"],
 		["arc_36_father_comes_to_seoul", 0, 2, "apartment", "oneroom"],
@@ -514,14 +520,22 @@ func _check_journeys() -> bool:
 		for language in ["ko", "en", "ko"]:
 			_story._finish_story_scene_transition()
 			_story._set_story_language(language)
+			var season := BGMPlayer._calendar_season_key() if sample[3] == "seoul_bus_terminal_night" else ""
 			if _story._current.get("id") != sample[0] or _story._event_background_id != sample[3] \
 					or _story._bg_img.texture.resource_path != ImageRegistry.get_background(sample[3]) \
-					or BGMPlayer._current_ambience_key != sample[4] or not BGMPlayer._current_season_key.is_empty():
+					or BGMPlayer._current_ambience_key != sample[4] or BGMPlayer._current_season_key != season:
 				return _fail("Journey %s/%s: %s, %s" % [sample, language, _story._event_background_id, BGMPlayer._current_ambience_key])
 			var together: bool = sample[0] == "arc_jiyeon_year4_seoul" and (sample[1] == 0 or sample[2] == 1)
 			var meeting: bool = str(sample[0]).begins_with("rel_family_visit_seoul") and sample[1] != 2
 			if meeting and (_story._visible_portrait_id != "mother" or _story._name_panel.visible):
 				return _fail("Family visit: mother is present, not the narrator")
+			if meeting:
+				var visits := [["alone", "door"], ["alone", "meal", "window"]] if bereaved else [
+					["bus", "threshold"], ["bus", "distant", "depart"]]
+				if not _shared_shot(visits[sample[1]][sample[2]]):
+					return _fail("Wrong family shot %s/%s" % [sample, language])
+			elif _story._conversation.visible:
+				return _fail("Uninvited visit on %s" % sample[0])
 			var guests: Array = ["father_normal"] if meeting and not bereaved else []
 			if _story._ensemble.occupants != guests:
 				return _fail("Wrong family members %s/%s" % [sample, language])
@@ -618,6 +632,14 @@ func _check_mixed_exchange() -> bool:
 	return true
 
 
+func _shared_shot(id: String) -> bool:
+	var node: TextureRect = _story._conversation
+	return node.is_visible_in_tree() and node.texture != null \
+		and node.texture.resource_path == ImageRegistry.get_cg("cg_cast_" + id) \
+		and node.mouse_filter == Control.MOUSE_FILTER_IGNORE \
+		and not _story._ensemble.is_visible_in_tree() and not _story._portrait.is_visible_in_tree()
+
+
 func _check_ensemble() -> bool:
 	GameState.turn = 152
 	_story = await _boot_story("jiyeon_mother")
@@ -632,13 +654,37 @@ func _check_ensemble() -> bool:
 		_story._complete_typing()
 		var expected := str(ImageRegistry.get_person_info(name_id).get("name", ""))
 		var face := "jiyeon_warm" if page == 5 else ("jiyeon_cold" if page >= 3 else "jiyeon_normal")
+		if not _shared_shot("grip" if page == 5 else "teacup"):
+			return _fail("Cafe did not hold a single frame on page %d" % page)
+		if page == 1 and _story._conversation.scale.x < 1.5:
+			return _fail("The saucer was lost behind the caption")
+		if page == 2:
+			# An interrupted camera move must settle on the same sentence.
+			var prior := bool(SaveManager.get_setting("reduce_motion", false))
+			SaveManager.set_setting("reduce_motion", true)
+			_story._sync_dialogue_band_speaker()
+			var still: bool = _story._conversation._move == null and _shared_shot("teacup")
+			SaveManager.set_setting("reduce_motion", prior)
+			if not still:
+				return _fail("Reduced motion left a camera move running")
+			_story._advance_hold_active = true
+			_story._sync_dialogue_band_speaker()
+			_story._advance_hold_active = false
+			if _story._conversation._move != null:
+				return _fail("Held advance restarted the camera move")
+		if page == 5:
+			_story._set_auto_mode(true, false)
+			_story._arm_auto_advance(_story._type_full)
+			if not _story._living_reduced_motion() and _story._auto_wait <= _story._auto_reading_delay(_story._type_full):
+				return _fail("Cafe cut skipped the pause before answering")
+			_story._set_auto_mode(false, false)
 		page += 1
 		if _story._ensemble.occupants != ["yeon_mom"] or _story._visible_portrait_id != face \
 				or _story._dialogue_log_screen_name() != expected:
 			return _fail("Cafe voice or seats changed on %s" % name_id)
 		_story._on_advance()
 		await get_tree().process_frame
-	if not _story._showing_choices or _story._name_panel.visible or _story._ensemble.occupants != ["yeon_mom"]:
+	if not _shared_shot("grip") or not _story._showing_choices or _story._name_panel.visible or _story._ensemble.occupants != ["yeon_mom"]:
 		return _fail("Choice dock assigned a voice or emptied the cafe")
 	await _remove_story()
 	for sample in [
@@ -660,6 +706,11 @@ func _check_ensemble() -> bool:
 		for lang in ["ko", "en", "ko"]:
 			_story._finish_story_scene_transition()
 			_story._set_story_language(lang)
+			if sample[4].is_empty():
+				if _story._conversation.visible:
+					return _fail("Old table shot overlaid a phone, street or bus")
+			elif not _shared_shot("teacup" if sample[0] == "jiyeon_mother" else "blush"):
+				return _fail("Could not restore exact shared shot on %s" % sample[0])
 			var remote: bool = sample[3] == "hyunsu"
 			var expected := str(ImageRegistry.get_person_info(sample[5]).get("name", ""))
 			if _story._ensemble.occupants != sample[4] or _story._visible_portrait_id != sample[3] \

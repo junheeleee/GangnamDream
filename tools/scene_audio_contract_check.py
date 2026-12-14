@@ -1134,7 +1134,10 @@ def main() -> int:
             # Validated above against exact owners, CG selectors and typed booleans.
             # Do not add intentional_silence to the global ambience-key set.
             pass
-        elif owner in DAEUN_QUIET_RESULT_CGS:
+        elif owner in DAEUN_QUIET_RESULT_CGS or owner in {
+            "cg_cast_station", "cg_cast_gate", "cg_cast_depart", "cg_cast_window",
+            "cg_cast_supper", "cg_cast_meal", "cg_cast_distant",
+        }:
             if contract != {"ambience": "intentional_silence"}:
                 errors.append(f"{owner}: do not borrow the recorded bar or street crowd")
         elif not ambience or ambience not in ambience_keys | DYNAMIC_AMBIENCE_KEYS:

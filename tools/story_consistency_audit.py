@@ -728,6 +728,10 @@ def validate_dialogue_staging(staging, rules, events, english, errors):
     for lang in ("ja", "zh-CN", "zh-TW"):
         languages[lang] = load_overlay_events(EVENT_DIR.with_name("events_" + lang))
 
+    shots = {k: v for k, v in load_json(ROOT / "assets/cg_acting_manifest.json")["cg"].items()
+             if k.startswith("cg_cast_")}
+    used = set()
+
     def person(portrait):
         return next((k for k in people if portrait == k or portrait.startswith(k + "_")), "")
 
@@ -736,7 +740,7 @@ def validate_dialogue_staging(staging, rules, events, english, errors):
             errors.append(f"{key}: missing lines")
             return
         lines = section["lines"]
-        allowed = {"acting", "lines", "guests", "offstage", "inserts", "voices"}
+        allowed = {"acting", "lines", "guests", "offstage", "inserts", "voices", "shots"}
         if not nested:
             allowed.update({"variants", "readings", "preface", "react_at", "hang_up"})
         if set(section) - allowed or len(lines) != count or not count:
@@ -770,6 +774,10 @@ def validate_dialogue_staging(staging, rules, events, english, errors):
             elif cut == "react_at" and (not choice.get("result_portrait")
                     or person(choice["result_portrait"]) != person(event.get("portrait", ""))):
                 errors.append(f"{key}: reaction must keep the actor")
+        coverage = section.get("shots", [""] * count)
+        if not isinstance(coverage, list) or len(coverage) != count:
+            errors.append(f"{key}: camera changes must follow original paragraphs")
+            return
         for i, (speaker, row) in enumerate(zip(lines, seats)):
             if not isinstance(row, list) or len(row) > 2 or any(
                 not isinstance(p, str) or p not in portraits or not (ROOT / portraits[p]).is_file() for p in row
@@ -781,6 +789,22 @@ def validate_dialogue_staging(staging, rules, events, english, errors):
                         or main in here or len(here) != len(row)
                         or ("father_passed" in key and "father" in here)):
                 errors.append(f"{key}/{i}: conflicting or absent scene occupants")
+            cue = coverage[i]
+            if isinstance(cue, dict) and set(cue) != {"goshiwon_room", "apartment", "gangnam_apartment"}:
+                errors.append(f"{key}/{i}: missing residence coverage")
+            if row and not cue:
+                errors.append(f"{key}/{i}: multiple portraits require a shared shot")
+            for shot in (cue.values() if isinstance(cue, dict) else [cue]):
+                if shot == "" and not row:
+                    continue
+                if not isinstance(shot, str) or shot not in shots or i in missing or channel != "in_person":
+                    errors.append(f"{key}/{i}: unavailable or offstage dialogue shot {shot!r}")
+                    continue
+                used.add(shot)
+                visible = {actor["id"] for actor in shots[shot]["actors"]}
+                if (not visible <= here | {main, "player"} or ("father_passed" in key and "father" in visible)
+                        or (shots[shot]["camera_role"] not in {"environment", "hand_insert"} and not here <= visible)):
+                    errors.append(f"{key}/{i}: unexpected people in {shot}")
             if speaker and (not isinstance(speaker, str) or speaker not in people
                             or speaker not in (here | cast | set(spoken) | {main, "player"})
                             or (i in missing and speaker == main)
@@ -882,6 +906,8 @@ def validate_dialogue_staging(staging, rules, events, english, errors):
             main = person(choice.get("result_portrait", event.get("portrait", "")))
             check(key, phase, section, counts["ko"], main, channel,
                   set(presentation.get("participants", [])), event, choice)
+    if used != set(shots):
+        errors.append(f"Unreachable dialogue art: {sorted(set(shots) - used)}")
 
 
 def main() -> int:

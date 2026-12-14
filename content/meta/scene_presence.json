@@ -149,7 +149,7 @@
   "ktx_changwon_winter_night_w188": {"space": "vehicle", "window": [], "lights": [], "dust": null, "phone": null, "rain": []},
   "seoul_station_parents_concourse": {"space": "indoor", "window": [], "lights": [], "dust": null, "phone": null, "rain": []},
   "seoul_station_parents_ticket_gate": {"space": "indoor", "window": [], "lights": [], "dust": null, "phone": null, "rain": []},
-  "parents_visit_food_bag_in_transit": {"space": "indoor", "window": [], "lights": [], "dust": null, "phone": null, "rain": []},
+  "parents_visit_food_bag_in_transit": {"space": "indoor", "authored_exposure": true, "window": [], "lights": [], "dust": null, "phone": null, "rain": []},
   "seoul_station_first_ktx_predawn": {"space": "outdoor", "window": [], "lights": [], "dust": null, "phone": null, "rain": []},
   "ktx_changwon_first_train_predawn": {"space": "vehicle", "window": [], "lights": [], "dust": null, "phone": null, "rain": []},
   "seoul_station_visitor_sticker": {"space": "indoor", "window": [], "lights": [], "dust": null, "phone": null, "rain": []},

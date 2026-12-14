@@ -1,7 +1,7 @@
 extends Control
 ## Extra seats share the main portrait's material and time axis. A line refers
 ## to a source paragraph, never a wrapped page or a substring of dialogue.
-const LISTENING := Color(0.82, 0.82, 0.84)
+const LISTENING := Color(0.88, 0.88, 0.90)
 var seats: Array[TextureRect] = []
 var occupants: Array[String] = []
 var _focus_tween: Tween
@@ -98,7 +98,11 @@ func present(primary: TextureRect, primary_id: String, guests: Array, speaker: S
 		_focus_tween = create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
 	# Move the camera by scaling uniformly about the face. The parent's
 	# breath, choice rail and remote inset retain their own transforms.
+	# Let the listener settle back on the player's reply. Keep silent
+	# narration still, and never animate an inset or a held advance.
 	var zoom := 1.0
+	if not immediate and not speaker.is_empty() and not primary_id.is_empty():
+		zoom = 1.014 if _speaking(primary_id, speaker) else 0.989
 	if framing == "close":
 		zoom = 1.048
 	elif framing == "near":
@@ -135,13 +139,17 @@ func present(primary: TextureRect, primary_id: String, guests: Array, speaker: S
 
 func _set_pose(face: TextureRect, property: String, target: Variant, ease: bool) -> void:
 	if ease:
-		_focus_tween.tween_property(face, property, target, 0.20)
+		_focus_tween.tween_property(face, property, target, 0.28 if property == "scale" else 0.20)
 	else:
 		face.set(property, target)
 
 
+func _speaking(id: String, speaker: String) -> bool:
+	return id == speaker or id.begins_with(speaker + "_")
+
+
 func _tone(face: TextureRect, id: String, speaker: String, ease: bool) -> void:
-	var active := speaker.is_empty() or id == speaker or id.begins_with(speaker + "_")
+	var active := speaker.is_empty() or _speaking(id, speaker)
 	_set_pose(face, "self_modulate", Color.WHITE if active else LISTENING, ease)
 
 
