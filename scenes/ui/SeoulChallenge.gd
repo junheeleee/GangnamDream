@@ -25,6 +25,7 @@ var lane := 1
 var cursor := 4
 var target := 0.5
 var order: Array[int] = []
+var picks: Array[int] = []
 var hits: Array[float] = []
 var rng := RandomNumberGenerator.new()
 var peek := false
@@ -105,7 +106,7 @@ func _process(delta: float) -> void:
 
 func _submit(value: int) -> void:
 	if district == 1: AudioManager.play_varied("document_stamp",-8)
-	elif district == 2: AudioManager.play_varied("cup_set",-11)
+	elif district == 2: AudioManager.play("ink_move",-8)
 	elif value > 0: AudioManager.play("ink_move",-7)
 	previous = value
 	points += value
@@ -142,6 +143,7 @@ func confirm() -> void:
 			_submit(accuracy)
 		2:
 			peek = false
+			picks.append(lane)
 			_submit((75 if aided else 100) if lane == order[step] else 0)
 		3:
 			AudioManager.play("click",-7)
@@ -251,9 +253,19 @@ func _stalls() -> void:
 		var p := Vector2(310+(i-(total-1)*.5)*109,62)
 		var card := Rect2(p-Vector2(49,37),Vector2(98,74))
 		draw_rect(card,Color(INK,.86))
-		draw_rect(card,TEAL if i < step else Color(CREAM,.55),false,2)
-		if not started or peek or i < step: _snack(order[i],p,1.0)
-		else: draw_circle(p,6,CREAM)
+		if i < picks.size():
+			var correct := picks[i] == order[i]
+			draw_rect(card,TEAL if correct else RED,false,3)
+			_snack(picks[i],p,1.0)
+			if not correct:
+				for slope in [-1,1]:
+					var offset := Vector2(14,14*slope)
+					draw_line(p-offset,p+offset,INK,8,true)
+					draw_line(p-offset,p+offset,CREAM,3,true)
+		else:
+			draw_rect(card,Color(CREAM,.55),false,2)
+			if not started or peek: _snack(order[i],p,1.0)
+			else: draw_circle(p,6,CREAM)
 		if i == step: draw_line(p+Vector2(-49,45),p+Vector2(49,45),GOLD,4)
 	for i in 3:
 		var rect := Rect2(73+161*i,206,152,114)

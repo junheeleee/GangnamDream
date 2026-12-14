@@ -384,10 +384,17 @@ func _check_seoul() -> void:
 			_expect(CITY.record(index,level,100) and CITY.record(index,level,40) and CITY.best(index,level)==100,"high score overwritten")
 			_expect(CITY.rank_count(index)==level+1 and CITY.stamps()==index+1,"level or stamp count")
 			_expect(("seoulMap" in KEEPSAKES.album())==(index==3),"postcard threshold")
+	_expect(CITY.meal(120).is_empty() and not CITY.purchase(CITY.MARKET,120,"invalid"),"dish without purchase")
 	_expect(KEEPSAKES.pin("seoulMap") and not KEEPSAKES.pin("unearned"),"invalid pin")
 	_expect(GameState.turn==121 and GameState.money==initial_cash,"replays consumed time or money")
 	GameState.flags[CITY.BOOK] = {"120":{"river":4500,"tower":6500},"124":{"market":3500}}
 	_expect(CITY.expenses(117,120)==0 and CITY.expenses(121,124)==11000 and CITY.expenses(125,128)==3500,"wrong month for trip bill")
+	_expect(CITY.meal(124)=="market","original fish cake receipt")
+	for id in CITY.DISHES:
+		GameState.flags[CITY.BOOK]["124"]["dish"] = id
+		_expect(CITY.meal(124)==id and CITY.expenses(125,128)==3500,"order charged twice "+id)
+	GameState.flags[CITY.BOOK]["124"]["dish"] = "invalid"
+	_expect(CITY.meal(124)=="market","bad dish fallback")
 	reset_life(121)
 	MetaProgression.load_meta()
 	_expect(CITY.stamps()==4 and KEEPSAKES.pinned()=="seoulMap" and CITY.expenses(121,124)==0,"replay ownership")

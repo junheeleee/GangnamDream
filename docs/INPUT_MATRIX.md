@@ -6,7 +6,7 @@ Updated: 2026-12-14
 
 Open My room from the month-end summary. The first action opens the Seoul map. Select a marker with the D-pad or arrow keys, then press South, Enter or Space to visit. A click on the marker also opens the stop. East or Esc returns one screen at a time and restores focus to the room button on exit. Purchases open with Back or the option to reconsider selected.
 
-Steer with Left and Right on the river. Confirm to stamp leather. In the market, memorize the order before starting, then select each dish and confirm. In Gangnam, select a window with the four directions and confirm to toggle it and its orthogonal neighbors. West or X offers a hint for the last two games. The camera uses the left stick or directions to aim, West or X for a hint and South or Enter/Space for the shutter. Each activity also supports the mouse.
+Steer with Left and Right on the river. Confirm to stamp leather. In Myeongdong, the free memory game asks you to repeat a sequence of snacks. To buy a snack, choose Order street food, pick a dish and confirm the price. Back returns to the same dish without charging you. In Gangnam, select a window with the four directions and confirm to toggle it and its orthogonal neighbors. West or X offers a hint for the last two games. The camera uses the left stick or directions to aim, West or X for a hint and South or Enter/Space for the shutter. Each activity also supports the mouse.
 
 ## Paid shifts
 

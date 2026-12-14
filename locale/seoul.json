@@ -252,11 +252,11 @@
     "zh-TW": "到老鞋廠改建的工坊，親手在皮革上壓出花紋。"
   },
   "marketIntro": {
-    "ko": "남산타워가 보이는 골목에 포장마차가 늘어서 있어요. 주문받은 음식을 담아 보세요.",
-    "en": "Help fill orders at a street stall with a view of Namsan Tower.",
-    "ja": "南山タワーが見える屋台街で、注文どおりに料理を盛りつけましょう。",
-    "zh-CN": "在能看见南山塔的小吃街，帮摊主按订单装盘。",
-    "zh-TW": "在看得到南山塔的小吃街，幫攤主按客人的點單裝盤。"
+    "ko": "남산타워가 보이는 골목에 포장마차가 늘어서 있어요. 오늘은 뭘 드실래요?",
+    "en": "Street stalls line the alley below Namsan Tower. What are you in the mood for?",
+    "ja": "南山タワーが見える路地に屋台がずらり。今日は何を食べますか？",
+    "zh-CN": "能看到南山塔的小巷里摆满了小吃摊。今天想吃点什么？",
+    "zh-TW": "看得到南山塔的巷子裡擺滿了小吃攤。今天想吃點什麼？"
   },
   "towerIntro": {
     "ko": "퇴근 시간이 한참 지났는데도 사무실 불이 켜져 있네요. 불 끄기 퍼즐에 도전해 보세요.",
@@ -280,11 +280,11 @@
     "zh-TW": "皮革壓印"
   },
   "marketGame": {
-    "ko": "포장마차 주문 받기",
-    "en": "Street food orders",
-    "ja": "屋台の注文",
-    "zh-CN": "小摊点单",
-    "zh-TW": "小攤點餐"
+    "ko": "간식 순서 맞히기",
+    "en": "Snack memory game",
+    "ja": "屋台グルメの順番当て",
+    "zh-CN": "小吃记忆游戏",
+    "zh-TW": "小吃記憶遊戲"
   },
   "towerGame": {
     "ko": "야근 끝",
@@ -308,11 +308,11 @@
     "zh-TW": "金針到達青綠色區域中央時按「壓印」。每次壓印後區域都會移動。"
   },
   "marketHelp": {
-    "ko": "시작하기 전에 주문 순서를 외워 두세요. 아래에서 음식을 차례로 누르거나 좌우로 골라 담으세요.",
-    "en": "Memorize the order from left to right before you start. Tap each dish in order or move left and right and press Serve.",
-    "ja": "開始前に上の注文を左から覚えましょう。下の料理を順にタップするか、左右で選んで「盛る」を押します。",
-    "zh-CN": "开始前从左到右记住上方的订单。依次点击下方的食物，或左右选择后按“装盘”。",
-    "zh-TW": "開始前從左到右記住上方的訂單。依序點下方的食物，或左右選好後按「裝盤」。"
+    "ko": "위에 보이는 간식을 왼쪽부터 기억해 두세요. 그림이 사라지면 같은 순서로 고르세요.",
+    "en": "Remember the snacks in the top row from left to right. When they disappear, pick them in the same order.",
+    "ja": "上の段のおやつを左から覚えて、絵が消えたら同じ順番で選んでください。",
+    "zh-CN": "从左到右记住上排的小吃。图片消失后，按相同的顺序选出来。",
+    "zh-TW": "由左到右記住上排的小吃。圖片消失後，照原來的順序選出來。"
   },
   "towerHelp": {
     "ko": "창문을 누르면 상하좌우의 불도 함께 켜지거나 꺼져요. 최대한 적게 눌러 불을 모두 꺼 보세요.",
@@ -336,11 +336,11 @@
     "zh-TW": "壓印"
   },
   "marketAct": {
-    "ko": "담기",
-    "en": "Serve",
-    "ja": "盛る",
-    "zh-CN": "装盘",
-    "zh-TW": "裝盤"
+    "ko": "선택",
+    "en": "Pick",
+    "ja": "選ぶ",
+    "zh-CN": "选择",
+    "zh-TW": "選取"
   },
   "towerAct": {
     "ko": "스위치",
@@ -434,39 +434,39 @@
     "zh-TW": "套上家門鑰匙，握著正合適。在口袋裡一摸就能找到。"
   },
   "marketFirst": {
-    "ko": "앞사람이 손가락 세 개를 폈다. 아주머니는 벌써 세 번째 꼬치에 양념을 바르고 있었다.",
-    "en": "The customer ahead held up three fingers. The vendor was already brushing sauce on the third skewer.",
-    "ja": "前の人が指を三本立てた。おばさんはもう三本目にたれを塗っていた。",
-    "zh-CN": "前面的客人伸出三根手指。摊主已经在给第三串刷酱了。",
-    "zh-TW": "前面的客人伸出三根手指。攤主已經在給第三串刷醬了。"
+    "ko": "떡볶이 냄새에 걸음을 멈췄다. 옆에선 호떡을 굽고 있다. 아, 둘 다 먹고 싶은데.",
+    "en": "The smell of tteokbokki stopped me in my tracks. And they’re frying sweet pancakes right next to it. How am I supposed to pick one?",
+    "ja": "トッポッキの匂いにつられて足を止めた。隣ではホットクを焼いてる。ああ、どっちも食べたい。",
+    "zh-CN": "闻到炒年糕的香味，我停下了脚步。旁边还在煎糖饼。哎，两样都想吃。",
+    "zh-TW": "聞到辣炒年糕的香味，我停下腳步。旁邊還在煎糖餅。啊，兩樣都想吃。"
   },
   "marketMaster": {
-    "ko": "줄 서서 앞사람이 뭘 시킬지 맞혀 봤다. 떡볶이 하나에 어묵 두 개. 어, 맞혔다.",
-    "en": "I tried to guess what the guy ahead would order. One serving of tteokbokki and two fish cake skewers. Hey, I got it right.",
-    "ja": "前の人の注文を予想してみた。トッポッキ一つに、おでん二本。お、当たった。",
-    "zh-CN": "排队时我试着猜前面的人会点什么。一份炒年糕，两串鱼饼。嘿，猜对了。",
-    "zh-TW": "排隊的時候，我猜前面的人會點一份辣炒年糕、兩串魚板。欸，猜中了。"
+    "ko": "여기서 모퉁이만 돌면 호떡집이다. 이제는 눈 감고도 찾아가겠다.",
+    "en": "The hotteok stall is just around the corner. I could find it with my eyes closed now.",
+    "ja": "角を曲がればホットクの屋台だ。もう目をつぶってても行けそうだな。",
+    "zh-CN": "拐过弯就是卖糖饼的摊子。现在我闭着眼都能找到了。",
+    "zh-TW": "轉過彎就是賣糖餅的攤子。現在我閉著眼都找得到。"
   },
   "marketReturn": {
-    "ko": "“오늘도 국물부터 줄까?” 여기 하루에 손님이 몇 명인데, 날 다 기억하시네.",
-    "en": "“Broth first again?” Of all those faces, she remembered mine. I nodded a little too hard.",
-    "ja": "「今日も汁から？」あの人数で僕の顔を覚えていた。大きく頷いた。",
-    "zh-CN": "“今天也先喝汤？”这么多人，她居然记得我。我使劲点了点头。",
-    "zh-TW": "「今天也先喝湯？」這麼多人，她居然記得我。我用力點了點頭。"
+    "ko": "“저번에 드신 걸로 드려요?” 하루에 손님이 몇 명인데, 날 다 기억하시네.",
+    "en": "“Same as last time?” With all the people who come through here, she still remembered me.",
+    "ja": "「この前と同じでいい？」毎日あんなにお客さんが来るのに、僕のこと覚えてたんだ。",
+    "zh-CN": "“还跟上次一样吗？”一天来这么多人，她居然还记得我。",
+    "zh-TW": "「跟上次一樣嗎？」一天來這麼多人，她居然還記得我。"
   },
   "marketTreat": {
-    "ko": "어묵 한 접시",
-    "en": "Eomuk skewers",
-    "ja": "おでん一皿",
-    "zh-CN": "鱼饼拼盘",
-    "zh-TW": "魚板拼盤"
+    "ko": "어묵 두 꼬치",
+    "en": "Two fish cake skewers",
+    "ja": "おでん2本",
+    "zh-CN": "鱼饼两串",
+    "zh-TW": "魚板兩串"
   },
   "marketOffer": {
-    "ko": "꼬치 두 개와 종이컵 가득 국물. 사람들 틈에 딱 한 자리 비었다.",
-    "en": "Two fish cake skewers and a cup of broth. One spot just opened up at the stall.",
-    "ja": "おでん二本と紙コップいっぱいの汁。一人分の場所が空いた。",
-    "zh-CN": "两串鱼饼，一纸杯热汤。摊边正好空出一个位置。",
-    "zh-TW": "兩串魚板，一紙杯熱湯。攤邊剛好空出一個位置。"
+    "ko": "“어묵 두 개 주세요. 국물도 좀 주실 수 있어요?”",
+    "en": "“Two fish cake skewers, please. Could I get some broth too?”",
+    "ja": "「おでんを2本ください。だしも少しいただけますか？」",
+    "zh-CN": "“来两串鱼饼。能再给我点汤吗？”",
+    "zh-TW": "「麻煩給我兩串魚板，可以再給我一點湯嗎？」"
   },
   "marketBought": {
     "ko": "종이컵이 뜨거워서 양손으로 번갈아 들었다. 아주머니가 보시더니 밑에 컵을 하나 더 끼워 주셨다.",
@@ -516,5 +516,75 @@
     "ja": "階段にカップを置いた。一口ごとに向かいの窓が一つ暗くなる。",
     "zh-CN": "我在台阶上放下杯子。每喝一口，对面就暗一扇窗。",
     "zh-TW": "我在階梯上放下杯子。每喝一口，對面就暗一扇窗。"
+  },
+  "marketFree": {
+    "ko": "무료",
+    "en": "Free",
+    "ja": "無料",
+    "zh-CN": "免费",
+    "zh-TW": "免費"
+  },
+  "marketOrder": {
+    "ko": "포장마차에서 주문하기",
+    "en": "Order street food",
+    "ja": "屋台で注文する",
+    "zh-CN": "在小吃摊点餐",
+    "zh-TW": "在小吃攤點餐"
+  },
+  "marketMenu": {
+    "ko": "“뭐 드릴까요?”",
+    "en": "“What can I get you?”",
+    "ja": "「何にしますか？」",
+    "zh-CN": "“吃点什么？”",
+    "zh-TW": "「想吃點什麼？」"
+  },
+  "marketAsk": {
+    "ko": "주문하기",
+    "en": "Place order",
+    "ja": "注文する",
+    "zh-CN": "下单",
+    "zh-TW": "點餐"
+  },
+  "tteokTreat": {
+    "ko": "떡볶이 한 컵",
+    "en": "Cup of tteokbokki",
+    "ja": "カップトッポッキ",
+    "zh-CN": "一杯辣炒年糕",
+    "zh-TW": "一杯辣炒年糕"
+  },
+  "tteokOffer": {
+    "ko": "“떡볶이 한 컵이요. 양념 좀 넉넉하게 주세요.”",
+    "en": "“One cup of spicy rice cakes, please. A little extra sauce if you can.”",
+    "ja": "「トッポッキをひとつ。たれは多めでお願いします」",
+    "zh-CN": "“来一杯炒年糕，麻烦多放点酱。”",
+    "zh-TW": "「我要一杯辣炒年糕，醬多一點，謝謝。」"
+  },
+  "tteokBought": {
+    "ko": "컵 바닥에 떡이 하나 남았다. 이쑤시개로 몇 번을 찔러도 자꾸 미끄러져서 결국 컵째 털어 넣었다.",
+    "en": "One rice cake left. It kept slipping off the toothpick, so I tipped the whole cup into my mouth.",
+    "ja": "底に一つ残った餅が、何度刺してもつるっと逃げる。結局カップごと口に流し込んだ。",
+    "zh-CN": "杯底还剩一块年糕，拿牙签戳了好几次都滑走了。最后我干脆举起杯子倒进嘴里。",
+    "zh-TW": "杯底還剩一塊年糕，拿牙籤戳了好幾次都滑掉。最後乾脆拿起杯子，直接倒進嘴裡。"
+  },
+  "hotteokTreat": {
+    "ko": "호떡 두 개",
+    "en": "Two sweet pancakes",
+    "ja": "ホットク2枚",
+    "zh-CN": "糖饼两个",
+    "zh-TW": "糖餅兩個"
+  },
+  "hotteokOffer": {
+    "ko": "“호떡 두 개 주세요. 하나는 싸 주시고요.”",
+    "en": "“Two hotteok, please. Could you wrap one up for me?”",
+    "ja": "「ホットクを2枚ください。1枚は持ち帰りで」",
+    "zh-CN": "“来两个糖饼，有一个帮我包起来吧。”",
+    "zh-TW": "「我要兩個糖餅，麻煩幫我把其中一個包起來。」"
+  },
+  "hotteokBought": {
+    "ko": "하나는 집에 가서 먹으려고 했는데, 지하철역에 도착하기도 전에 두 번째 봉투를 열었다.",
+    "en": "I meant to save one for home. I had the second bag open before I even reached the subway.",
+    "ja": "一つは家で食べるつもりが、駅に着く前にもう二つ目の袋を開けていた。",
+    "zh-CN": "本来想留一个回家吃，结果还没走到地铁站就拆开了第二个袋子。",
+    "zh-TW": "本來想留一個回家吃，結果還沒走到地鐵站就打開了第二個袋子。"
   }
 }

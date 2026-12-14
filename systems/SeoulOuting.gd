@@ -11,6 +11,9 @@ const MARKS := [Vector2(.466,.657),Vector2(.787,.335),Vector2(.323,.191),Vector2
 const BOOK := "seoul_receipts"
 const RANK := "seoul_scores"
 const STAMP := 60
+const MARKET := 2
+# "market" is the original fish-cake purchase in existing saves.
+const DISHES := ["tteok","market","hotteok"]
 
 static func line(key: String) -> String:
 	return TEXT.data[key][LocaleManager.language]
@@ -79,7 +82,15 @@ static func expenses(first: int, last: int) -> int:
 	return total
 
 
-static func purchase(index: int, week: int) -> bool:
+static func meal(week: int) -> String:
+	if not bought(MARKET,week): return ""
+	var key: Variant = receipt(week).get("dish","market")
+	return key if key in DISHES else "market"
+
+
+static func purchase(index: int, week: int, dish := "") -> bool:
+	if index == MARKET and dish not in DISHES: return false
+	if index != MARKET and dish != "": return false
 	if index < 0 or index >= IDS.size() or not K.can_spend(week) or bought(index,week): return false
 	var amount: int = PRICES[index]
 	if GameState.get_available_cash() < amount: return false
@@ -89,5 +100,6 @@ static func purchase(index: int, week: int) -> bool:
 	var next: Dictionary = prior.duplicate(true) if prior is Dictionary else {}
 	var row := receipt(week).duplicate()
 	row[IDS[index]] = amount
+	if index == MARKET: row["dish"] = dish
 	next[str(week)] = row
 	return K.pay(BOOK,next,amount)

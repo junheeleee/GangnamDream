@@ -16,6 +16,7 @@ var district := 0
 var origin := -1
 var mode := ""
 var tier := 0
+var dish := ""
 var items := {}
 var preview: TextureRect
 var title: Label
@@ -119,7 +120,7 @@ func _panel() -> VBoxContainer:
 	var place := CenterContainer.new()
 	add_child(place)
 	# The Myeongdong stall and the tower occupy the right-hand side.
-	var show_stall := district == 2 and mode in ["visit","shop","levels","result"]
+	var show_stall := district == 2 and mode in ["visit","menu","shop","levels","result"]
 	_anchor(place,Vector4(.005,0,.427,1) if show_stall else Vector4(.573,0,.995,1))
 	var panel := PanelContainer.new()
 	UIStyle.beat_panel(panel,Color(INK,.96),Vector4(26,24,26,24))
@@ -237,15 +238,22 @@ func _visit(i: int,focus := "play") -> void:
 	var box := _panel()
 	_label(box,CITY.line(key),34,CREAM,true)
 	var returned := CITY.visits(i,week-1) > 0
-	var detail := key+("Bought" if CITY.bought(i,week) else ("Return" if returned else ("Master" if CITY.rank_count(i) == 3 else "First")))
+	var detail := key+("Return" if returned else ("Master" if CITY.rank_count(i) == 3 else "First"))
+	var paid := CITY.bought(i,week)
+	if paid: detail = (CITY.meal(week) if i == CITY.MARKET else key)+"Bought"
 	_label(box,CITY.line(detail),20)
 	_label(box,CITY.line("cash")+"     "+LocaleManager.format_whole_won(roundi(GameState.get_available_cash())),18,GOLD)
 	var passed := CITY.rank_count(i)
-	_button(box,"play",CITY.line(key+"Game")+"     %d / 3" % passed,_levels,true)
+	var activity := CITY.line(key+"Game")
+	if i == CITY.MARKET: activity += "   ·   "+CITY.line("marketFree")
+	_button(box,"play",activity+"     %d / 3" % passed,_levels,true)
 	_button(box,"photo",CITY.line("photo"),_photo)
 	var price := LocaleManager.format_whole_won(CITY.PRICES[i])
-	var caption := CITY.line(key+"Treat")+"    "+("✓" if CITY.bought(i,week) else price)
-	_button(box,"shop",caption,_shop)
+	if i == CITY.MARKET:
+		var caption := CITY.line(CITY.meal(week)+"Treat")+"    ✓" if paid else CITY.line("marketOrder")+"    "+price
+		_button(box,"shop",caption,_menu)
+	else:
+		_button(box,"shop",CITY.line(key+"Treat")+"    "+("✓" if paid else price),_shop)
 	_button(box,"view",CITY.line("view"),_view)
 	_button(box,"back",CITY.line("map"),_map)
 	items[focus].grab_focus()
@@ -263,10 +271,38 @@ func _view() -> void:
 	items["return"].grab_focus()
 
 
+func _menu(focus := "") -> void:
+	dish = CITY.meal(week)
+	if not dish.is_empty():
+		_shop()
+		return
+	_reset("menu")
+	var box := _panel()
+	_label(box,CITY.line("marketOrder"),28,CREAM,true)
+	_label(box,CITY.line("marketMenu"),22)
+	_label(box,CITY.line("cash")+"    "+LocaleManager.format_whole_won(roundi(GameState.get_available_cash())),18,GOLD)
+	for id in CITY.DISHES:
+		_button(box,id,CITY.line(id+"Treat")+"    "+LocaleManager.format_whole_won(CITY.PRICES[district]),_select_dish.bind(id))
+	_button(box,"back",K.line("back"),_back)
+	items[focus if focus in CITY.DISHES else CITY.DISHES[0]].grab_focus()
+
+
+func _select_dish(id: String) -> void:
+	if district != CITY.MARKET or id not in CITY.DISHES: return
+	dish = id
+	_shop()
+
+
 func _shop() -> void:
+	var key: String = CITY.IDS[district]
+	if district == CITY.MARKET:
+		if CITY.bought(district,week): dish = CITY.meal(week)
+		if dish not in CITY.DISHES:
+			_menu()
+			return
+		key = dish
 	_reset("shop")
 	var box := _panel()
-	var key: String = CITY.IDS[district]
 	var amount: int = CITY.PRICES[district]
 	var cash := roundi(GameState.get_available_cash())
 	_label(box,CITY.line(key+"Treat"),28,CREAM,true)
@@ -282,13 +318,13 @@ func _shop() -> void:
 		if possible:
 			_label(box,K.line("after")+"    "+LocaleManager.format_whole_won(cash-amount),23,GOLD,true)
 		note = _label(box,CITY.line("bill") if possible else (K.line("short") if cash < amount else CITY.line("closed")),18,GRAY)
-		if possible: _button(box,"pay",CITY.line("pay"),_pay,true)
+		if possible: _button(box,"pay",CITY.line("marketAsk" if district == CITY.MARKET else "pay"),_pay,true)
 	_button(box,"back",K.line("back"),_back)
 	items.back.grab_focus()
 
 
 func _pay() -> void:
-	if CITY.purchase(district,week):
+	if CITY.purchase(district,week,dish if district == CITY.MARKET else ""):
 		AudioManager.play("buy",-6)
 		_shop()
 	else: note.text = K.line("error")
@@ -412,7 +448,10 @@ func _back() -> void:
 	match mode:
 		"map": leave.emit()
 		"visit": _map()
-		"shop": _visit(district,"shop")
+		"menu": _visit(district,"shop")
+		"shop":
+			if district == CITY.MARKET and not CITY.bought(district,week): _menu(dish)
+			else: _visit(district,"shop")
 		"view": _visit(district,"view")
 		"challenge": _levels()
 		_: _visit(district)
