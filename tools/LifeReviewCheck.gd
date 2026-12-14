@@ -29,6 +29,7 @@ func _ready() -> void:
 	_check_seoul()
 	_check_outing_records()
 	_check_record_prizes()
+	_check_eyewear()
 	await _release_audio_for_exit()
 	for failure in _failures: push_error(failure)
 	if _failures.is_empty():
@@ -584,3 +585,39 @@ func _check_record_prizes() -> void:
 	_expect(MetaProgression.get_unlocked_titles()==perks and GameState.turn==turn and GameState.money==cash,"cosmetic granted perks or changed run")
 	_expect(KEEPSAKES._store(old),"restore album")
 	print("RECORD_PRIZES_OK items=26 locales=5 photos=8 retroactive=1 reload=1")
+
+
+func _check_eyewear() -> void:
+	const MODEL := preload("res://scenes/ui/EveningPortrait.gd")
+	var portrait := MODEL.new()
+	var other := MODEL.new()
+	var selected := KEEPSAKES.outfit()
+	var count := 0
+	var weeks := [4,100,228]
+	for age in weeks.size():
+		var week: int = weeks[age]
+		for coat in KEEPSAKES.COATS:
+			var base: String = PRIZES.CLOTH.get(coat,coat)
+			var actor := ImageRegistry.get_player_context_portrait_id(week) if base == "auto" else "player_"+base
+			var slot := ["player_unemployed","player_part_time","player_office","player_corporate"].find(actor)
+			for rim in KEEPSAKES.FRAMES:
+				portrait.show_look(week,coat,rim)
+				count += 1
+				_expect(portrait.face != null and slot >= 0,"missing portrait for "+actor)
+				var mat := portrait.material as ShaderMaterial
+				var visible_rim: bool = rim != "none"
+				_expect((mat != null and mat.get_shader_parameter("wearing")==true)==visible_rim,"wrong rim visibility "+rim)
+				if not mat or not visible_rim or slot < 0: continue
+				_expect(portrait.glasses==rim and mat.get_shader_parameter("eyes")==MODEL.EYES[age][slot],"wrong fit "+actor+" "+rim)
+				_expect(mat.get_shader_parameter("metal")==(rim in ["silver","gold","copper"]),"wrong rim material "+rim)
+				_expect(mat.get_shader_parameter("dye")==MODEL.DYES.get(coat,Vector3.ZERO),"stale clothing pigment")
+	other.show_look(100,"claret","copper")
+	portrait.show_look(228,"indigo","jade")
+	_expect(portrait.material!=other.material and other.finish.get_shader_parameter("metal")==true,"shared preview changed another face")
+	portrait.show_look(228,"indigo","none")
+	_expect(portrait.finish.get_shader_parameter("wearing")==false and portrait.material!=null,"residual frame or missing dye")
+	portrait.show_look(4,"unemployed","none")
+	_expect(portrait.material==null and selected==KEEPSAKES.outfit(),"preview changed equipment or original face")
+	portrait.free()
+	other.free()
+	print("EYEWEAR_CHECKED combinations=",count)
