@@ -742,6 +742,44 @@ def relationship_ready(S, step, bereaved):
                for event, gap in DAEUN_GAPS[step].items())
 
 
+def gd_flag_list(path, key):
+    with open(path, encoding="utf-8") as stream:
+        body = stream.read().split("const " + key + " := [", 1)[1].split("]", 1)[0]
+        return set(re.findall(r'"([a-z0-9_]+)"', body))
+
+
+class VisitFacts:
+    """Live evidence in the two modeled traces. Real save migration runs in Godot."""
+    daeun_exits = gd_flag_list("autoloads/GameState.gd", "DAEUN_CHOICE_SEPARATION_FLAGS") | gd_flag_list("systems/StoryVisits.gd", "DA_END")
+    jiyeon_exits = gd_flag_list("systems/StoryVisits.gd", "J_END")
+
+    def __init__(self, state):
+        self.state = state
+
+    def daeun_ended(self):
+        return any(self.state.flags.get(k) for k in self.daeun_exits)
+
+    def busan(self, week):
+        opening = self.state.dates.get("arc_jiyeon_year5_return")
+        if opening:
+            return (week - 1) // 4 <= (opening - 1) // 4
+        if self.state.flags.get("arc_jiyeon_year5_return_seen"):
+            return 193 <= week <= 196 and not self.state.flags.get("arc_jiyeon_wedding_gap_seen")
+        return any(self.state.flags.get(k) for k in (
+            "arc_y3_jiyeon_departure_seen", "arc_jiyeon_year4_call_seen",
+            "arc_jiyeon_year5_news_seen", "jiyeon_lovers_acknowledged"))
+
+    def local_partner(self, week):
+        f = self.state.flags
+        if (f.get("daeun_romance_started") or f.get("daeun_married")) and not self.daeun_ended():
+            if f.get("arc_daeun_hometown_1_seen") and not f.get("arc_daeun_hometown_2_seen"):
+                return ""
+            return "" if self.state.get_cast_stage("daeun") in ("uncertain","wary","distant") else "daeun"
+        if f.get("jiyeon_romance_started") and not self.busan(week) and not any(f.get(k) for k in self.jiyeon_exits):
+            return "jiyeon"
+        return ""
+
+
 def evalconds(conds, S):
     for r in conds:
         c = r.strip().rstrip(':')
@@ -769,7 +807,7 @@ def evalconds(conds, S):
         c = c.replace("_age", "S.age")
         try:
             if not bool(eval(c, {
-                "S": S,
+                "S": S, "VISITS": VisitFacts(S),
                 "relationship_ready": lambda step, t, gone: t == S.t and relationship_ready(S, step, gone),
                 "f": S.flags,
                 "father_is_passed": father_death_is_monotonic(S),
@@ -1051,7 +1089,7 @@ def apply_immediate_choice_state(S, event_id, choice_indices, stack=()):
 
 def chapter_four_partner_id(S):
     # Match MainGame._romance_partner_id, including its Daeun precedence.
-    if S.flags.get("daeun_romance_started") and not S.flags.get("daeun_divorced"):
+    if S.flags.get("daeun_romance_started") and VisitFacts(S).local_partner(S.t) == "daeun":
         return "daeun"
     if S.flags.get("jiyeon_romance_started") and not S.flags.get("jiyeon_left"):
         return "jiyeon"
@@ -2158,6 +2196,7 @@ else:
 credit_offer_cases = [(181, None, False), (182, None, True)]
 credit_offer_cases.extend((201, flag, False) for flag in (
     "arc_daeun_wedding_day_seen", "arc_daeun_test_seen", "sangchul_reported",
+    "daeun_divorced", "daeun_breakup_accepted",
     "sangchul_quietly_distanced", "sangchul_cut_ties", "cut_sangchul_network",
     "sangchul_network_final_use", "sangchul_network_finally_cut", "sangchul_network_fully_cut",
 ))

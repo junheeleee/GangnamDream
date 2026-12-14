@@ -5986,7 +5986,7 @@ func _gambling_mirror_partner() -> String:
 				return ""
 			if value:
 				separated = true
-		if separated:
+		if separated or preload("res://systems/StoryVisits.gd").channel(id,GameState.turn)!="local":
 			continue
 		if not partner.is_empty():
 			return ""

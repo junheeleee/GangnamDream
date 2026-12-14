@@ -1,0 +1,165 @@
+extends RefCounted
+## Optional, dated conversations from the month-end room. Only the selected
+## reply is persisted. The ending reads the trip, never a relationship score.
+const V := preload("res://systems/StoryVisits.gd")
+const K := preload("res://systems/EveningKeepsakes.gd")
+const WORDS := preload("res://locale/month_visits.json")
+const BOOK := "month_visits"
+const COST := {"parcel":18000,"walk":120000,"desk":120000}
+const PEOPLE := ["jiyeon","daeun","father","mother","hyunsu","jaehyuk","sangchul","minseo",
+	"goshiwon_owner","boss","cafe_investor","cafe_broker_kim","housing_counselor","seongjun","jaewon","mentor"]
+const REPLIES := {
+	"sound":["call","letter"],"quiet":["resume","space"],"share":["parcel","audio"],
+	"date":["plan","screen"],"platform":["walk","desk","video"],"after":["home","morning"],
+	"arrival":["bag"],"opening":["key"],"hello":["cheer"],"post":["answer"]
+}
+
+
+static func line(key: String) -> String:
+	return WORDS.data[key][LocaleManager.language]
+
+
+static func book() -> Dictionary:
+	var raw: Variant = GameState.flags.get(BOOK,{})
+	return raw if raw is Dictionary else {}
+
+
+static func _belongs_to(pid: String, page: String) -> bool:
+	if pid not in PEOPLE: return false
+	if page==pid: return true
+	if page in REPLIES: return pid=="jiyeon"
+	if page=="care": return pid=="father"
+	if page=="lunch": return pid=="daeun"
+	return pid in ["daeun","hyunsu","jaehyuk","sangchul"] and page==pid+"Phone"
+
+
+static func history(pid: String, week: int) -> Array[Dictionary]:
+	var rows: Array[Dictionary] = []
+	for at in range(4,mini(week,240)+1,4):
+		var entry: Variant = book().get(str(at))
+		if not entry is Dictionary: continue
+		var row: Variant = entry.get(pid)
+		if row is Dictionary and row.get("action") is String and row.get("page") is String \
+				and WORDS.data.has("did"+row.action) and row.action in replies(row.page) \
+				and _belongs_to(pid,row.page):
+			rows.append({"week":at,"action":row.action,"page":row.page})
+	return rows
+
+
+static func expenses(first: int, last: int) -> int:
+	var amount := 0
+	for row in history("jiyeon",last-1):
+		if row.week+1 >= first: amount += int(COST.get(row.action,0))
+	return amount
+
+
+static func _distance(week: int, rows: Array[Dictionary]) -> String:
+	var f := GameState.flags
+	if V.daeun_live() or V.any_flag(["daeun_together_path","daeun_close_bond"]) and not V.daeun_ended(): return ""
+	if f.get("arc_jiyeon_year5_return_seen",false):
+		return "opening" if V.partner()=="jiyeon" else ""
+	if not f.get("arc_jiyeon_year4_call_seen",false):
+		var sent := V.when(V.DEPART)
+		if sent>0 and week>=sent and week-sent<4 and f.get("jiyeon_sent_off_well",false) and rows.is_empty():
+			return "arrival"
+		return ""
+	var acts: Array = rows.map(func(r): return r.action)
+	if not f.get("jiyeon_lovers_acknowledged",false):
+		if f.get("arc_jiyeon_year4_seoul_seen",false) or "cheer" in acts: return ""
+		return "hello"
+	if "space" in acts or "home" in acts or "morning" in acts or "answer" in acts: return ""
+	if "walk" in acts or "desk" in acts or "video" in acts or "screen" in acts: return "after"
+	if "call" not in acts and "letter" not in acts: return "sound"
+	var gap: int = week-rows.back().week
+	if gap >= 12 and "resume" not in acts: return "quiet"
+	if "parcel" not in acts and "audio" not in acts: return "share"
+	# The appointment is for the next month only. Silence never spends money.
+	if rows.back().action=="plan" and gap==4: return "platform"
+	if week>=192: return "post"
+	return "date"
+
+
+static func offer(pid: String, week: int) -> String:
+	if week<4 or week%4!=0 or week>=K.FLOW.last_turn() or pid not in PEOPLE: return ""
+	var channel := V.channel(pid,week)
+	if channel=="": return ""
+	var rows := history(pid,week)
+	if not rows.is_empty() and rows.back().week==week: return ""
+	if pid=="jiyeon":
+		if channel=="busan": return _distance(week,rows)
+		if V.partner()!="jiyeon" or not GameState.flags.get("arc_jiyeon_year5_return_seen",false): return ""
+	if pid=="daeun" and not V.daeun_live(): return ""
+	if pid=="father" and not GameState.flags.get("arc_minjun_first_call_seen",false): return ""
+	if pid=="mother" and week<=24: return ""
+	if pid=="hyunsu" and week<=24: return ""
+	if pid=="jaehyuk" and week<=48: return ""
+	if pid=="sangchul" and (week<=48 or GameState.flags.get("arc_sangchul_year3_seen",false)): return ""
+	var page := pid
+	if channel=="phone" and pid in ["daeun","hyunsu","jaehyuk","sangchul"]: page += "Phone"
+	if channel=="care": page="care"
+	if pid=="daeun" and channel=="local" and GameState.flags.get("arc_daeun_year4_quiet_seen",false): page="lunch"
+	for row in rows:
+		if row.page==page: return ""
+	return page
+
+
+static func roster(week: int) -> Array[String]:
+	var ids: Array[String] = []
+	for pid in PEOPLE:
+		if offer(pid,week)!="" or not history(pid,week).is_empty(): ids.append(pid)
+	return ids
+
+
+static func replies(page: String) -> Array:
+	return REPLIES.get(page,[page])
+
+
+static func lead(page: String, week: int) -> String:
+	if page not in REPLIES: return line("ask"+page)
+	var rows := history("jiyeon",week-4)
+	var last: String = "" if rows.is_empty() else rows.back().action
+	var text := line("ask"+page)
+	if page=="date": text += "\n"+line("roundTrip")+"  "+LocaleManager.format_whole_won(COST.walk)
+	if (page=="share" and last in ["call","letter"]) or (page=="date" and last in ["audio","parcel","plan"]) or (page=="after" and last in ["walk","desk","screen","video"]):
+		text = line("echo"+last)+"\n\n"+text
+	return text
+
+
+static func memory(ending := false) -> String:
+	var answer := ""
+	for row in history("jiyeon",GameState.turn):
+		if row.action in ["walk","desk","video","screen"]:
+			answer = "video" if row.action=="screen" else row.action
+	if answer=="": return ""
+	return line(("end" if ending else "return")+answer)
+
+
+static func commit(pid: String, page: String, action: String, week: int) -> bool:
+	if page=="" or not K.can_spend(week) or offer(pid,week)!=page or action not in replies(page):
+		return false
+	var amount: int = COST.get(action,0)
+	if GameState.get_available_cash()<amount: return false
+	var next := book().duplicate(true)
+	var key := str(week)
+	if not next.has(key): next[key]={}
+	if not next[key] is Dictionary or next[key].has(pid): return false
+	next[key][pid] = {"page":page,"action":action}
+	var counts := GameState.contact_counts.duplicate()
+	var last := GameState.last_contact_turn.duplicate()
+	GameState.note_contact(pid)
+	# Contact belongs to the displayed month, payment to the open wallet.
+	GameState.last_contact_turn[pid] = week
+	var ok := false
+	if amount>0:
+		ok = K.pay(BOOK,next,amount)
+	else:
+		var old: Variant = GameState.flags.get(BOOK)
+		GameState.flags[BOOK]=next
+		ok = SaveManager.autosave()
+		if not ok:
+			if old==null: GameState.flags.erase(BOOK)
+			else: GameState.flags[BOOK]=old
+	if not ok:
+		GameState.contact_counts=counts
+		GameState.last_contact_turn=last
+	return ok

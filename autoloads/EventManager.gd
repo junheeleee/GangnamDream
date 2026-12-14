@@ -401,13 +401,7 @@ func director_context_multiplier(event: Dictionary) -> float:
 			and has_job != bool(explicit_requirements.get("has_job", false)):
 		return 0.0
 	if bool(explicit_requirements.get("active_romance", false)):
-		var active_romance: bool = (
-			GameState.flags.get("daeun_romance_started", false) \
-			and not GameState.flags.get("daeun_divorced", false)
-		) or (
-			GameState.flags.get("jiyeon_romance_started", false) \
-			and not GameState.flags.get("jiyeon_left", false)
-		)
+		var active_romance := preload("res://systems/StoryVisits.gd").local_partner(GameState.turn)!=""
 		if not active_romance:
 			return 0.0
 	if explicit_requirements.has("housing_in") \

@@ -1,6 +1,7 @@
 extends RefCounted
 ## Optional time on a closed month's receipt. Photos store a crop, never a
 ## screenshot, a resource path from disk or a copy of the live game state.
+const VISITS := preload("res://systems/StoryVisits.gd")
 const TEXT := preload("res://locale/evening.json")
 const WALKS := preload("res://systems/SeoulMemories.gd")
 const PRINTS := preload("res://systems/LifePrints.gd")
@@ -235,13 +236,8 @@ const PRICES := {"daeun_office":59000,"daeun_first_snow":129000,"jiyeon_narrow_r
 const PURCHASES := "evening_gifts"
 
 
-static func partner() -> String:
-	var f: Dictionary = GameState.flags
-	if (f.get("daeun_romance_started",false) or f.get("daeun_married",false)) and not f.get("daeun_divorced",false) and not f.get("daeun_let_her_go",false):
-		return "daeun"
-	if f.get("jiyeon_romance_started",false) and not f.get("jiyeon_left",false) and preload("res://systems/YearFiveChoices.gd").jiyeon_status() == "together":
-		return "jiyeon"
-	return ""
+static func partner(week := -1) -> String:
+	return VISITS.local_partner(week if week>0 else VISITS.evening())
 
 
 static func styles(pid: String) -> Array[String]:
@@ -315,14 +311,12 @@ static func price(pid: String, id: String) -> int:
 # The wallet and the receipt must reach the same autosave before the account
 # owns the look. Reloading after an interrupted meta write recovers from it.
 static func buy(pid: String, id: String, week: int) -> bool:
-	if id in F.GIFTS: return false
+	if pid != partner(week) or id in F.GIFTS: return false
 	return _checkout(id,price(pid,id),week)
 
 
 static func shop(index: int, id: String, week: int) -> bool:
-	var pid := partner()
-	if pid=="jiyeon" and GameState.flags.get("arc_y3_jiyeon_departure_seen",false) and not GameState.flags.get("arc_jiyeon_year5_return_seen",false):
-		pid = ""
+	var pid := partner(week)
 	if id not in F.for_sale(index,pid) or purchased(id): return false
 	return _checkout(id,cost(id),week)
 
@@ -397,7 +391,7 @@ static func print_for(pid: String, id: String, pose: int, week: int = -1) -> Atl
 
 
 static func pair_photo(pid: String, id: String, pose: int, week: int) -> bool:
-	if week < 4 or week > 240 or week % 4 != 0 or id != selected(pid) or print_for(pid,id,pose,week) == null: return false
+	if week < 4 or week > 240 or week % 4 != 0 or partner(week) != pid or id != selected(pid) or print_for(pid,id,pose,week) == null: return false
 	var next := state().duplicate(true)
 	if not next.get("pairs") is Dictionary: next["pairs"] = {}
 	next.pairs[id] = {"week":week,"pose":pose}

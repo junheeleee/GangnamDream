@@ -1,6 +1,6 @@
 # ORDER-841 — 연애: 다은·지연 루트 완성 기준(초안)과 측정 계획
 
-[~] 만남 + tools/arc_flow_sim.py
+[x] 12/14 월말 만남·부산 5언어
 
 [x] [첫해 편성·5년 실측](../queue_archive/ORDER-841-FIRST-YEAR-PACING.md)
 

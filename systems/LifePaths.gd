@@ -1,6 +1,7 @@
 extends RefCounted
 ## Short, dated scenes between the day's story and the first shift.
 ## No scheduled income, menu selection or route label counts as a completed job.
+const VISITS := preload("res://systems/StoryVisits.gd")
 const TEXT := preload("res://locale/life_paths.json")
 const PRINTS := preload("res://systems/LifePrints.gd")
 const BOOK := "life_path_receipts"
@@ -85,12 +86,8 @@ static func _active(road: String) -> bool:
 					var leg: Dictionary = f.free_trade_cash_legs[date]
 					if leg.get("purchase",0) != 0 or leg.get("sale",0) != 0: months[int((int(date)-1)/4)] = true
 			return months.size() >= 2
-		"daeun": return (f.get("daeun_romance_started",false) or f.get("daeun_married",false)) and not f.get("daeun_divorced",false)
-		"jiyeon":
-			return not _active("daeun") and f.get("jiyeon_romance_started",false) \
-				and not f.get("jiyeon_left",false) \
-				and preload("res://systems/YearFiveChoices.gd").jiyeon_status() == "together"
-		"family": return f.get("notebook_motive_family", false) and not f.get("father_passed",false)
+		"daeun","jiyeon": return VISITS.local_partner(GameState.turn) == road
+		"family": return f.get("notebook_motive_family", false) and VISITS.channel("father",GameState.turn)!=""
 		"free": return job in ["","job_01","job_02"] and _proof().quiet >= 28
 		"found": return founder and not f.get("startup_exit",false)
 		"office": return job != "" and job not in ["job_01","job_02"] and job not in CERTIFIED and not founder

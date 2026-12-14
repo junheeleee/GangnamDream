@@ -1,6 +1,7 @@
 extends RefCounted
 ## Five stories told in dated scenes and the intervening month-end journal.
 ## These are memory choices, never a second source of cash or relationship state.
+const VISITS := preload("res://systems/StoryVisits.gd")
 const PAGES := preload("res://locale/chapter_story.json")
 const FILM := preload("res://systems/YearOneFilm.gd")
 const READING := preload("res://scenes/fx/YearOneReading.gd")
@@ -41,7 +42,7 @@ static func _route(month: int, book: Dictionary) -> String:
 		20, 21:
 			return ("shop" if _shop(book) else "home") + _reply(book, 19)
 		22, 24:
-			if flags.get("daeun_chose_her", false) and not flags.get("daeun_divorced", false):
+			if flags.get("daeun_chose_her", false) and not VISITS.daeun_ended():
 				return "stay"
 			if flags.get("arc_daeun_fork_seen", false):
 				return "part"
@@ -67,9 +68,9 @@ static func _route(month: int, book: Dictionary) -> String:
 		51:
 			return _reply(book, 49)
 		54, 56:
-			if flags.get("arc_daeun_wedding_day_seen", false) and not flags.get("daeun_divorced", false):
+			if flags.get("arc_daeun_wedding_day_seen", false) and not VISITS.daeun_ended():
 				return "daeun"
-			if flags.get("arc_jiyeon_wedding_gap_seen", false) and not flags.get("jiyeon_left", false) and not flags.get("jiyeon_beautifully_apart", false):
+			if flags.get("arc_jiyeon_wedding_gap_seen", false) and VISITS.jiyeon_status()=="together" and not VISITS.busan(GameState.turn):
 				return "jiyeon"
 		57, 59:
 			return _reply(book, 56)

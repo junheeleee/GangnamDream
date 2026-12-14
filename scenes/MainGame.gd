@@ -1,4 +1,6 @@
 extends Control
+const MONTH_VISITS := preload("res://systems/MonthVisits.gd")
+const VISITS := preload("res://systems/StoryVisits.gd")
 const Readout := preload("res://scenes/ui/StatusReadout.gd")
 
 # ── Steam 출시 설정 ───────────────────────────────────────────
@@ -1011,6 +1013,9 @@ func _full_story_record_month_cash_closing(snap: Dictionary) -> void:
 	var trip := preload("res://systems/SeoulOuting.gd").expenses(first_activity_turn, GameState.turn)
 	if trip > 0:
 		view["pending"]["seoul_cost"] = trip
+	var visits := MONTH_VISITS.expenses(first_activity_turn, GameState.turn)
+	if visits > 0:
+		view["pending"]["visit_cost"] = visits
 	var gifts := preload("res://systems/EveningKeepsakes.gd").expenses(first_activity_turn, GameState.turn)
 	if gifts > 0:
 		view["pending"]["wardrobe_cost"] = gifts
@@ -9254,41 +9259,41 @@ func _next_arc_id(
 			and not f.get("arc_daeun_regret_seen", false):
 		return "arc_daeun_regret_draft"
 	# ── 다은 05 — 함께 가는 경로 (committed 이후 일상) ──
-	if t >= 96 and f.get("daeun_close_bond", false) \
+	if t >= 96 and not VISITS.daeun_ended() and f.get("daeun_close_bond", false) \
 			and not f.get("arc_daeun_05_together_seen", false):
 		return "arc_daeun_05_together"
 	# ── 조기 연인 특별씬 '그 밤' — 사귄 뒤 관계가 무르익은 시점 (성숙 페이드아웃) ──
-	if t >= 116 and f.get("daeun_romance_started", false) \
+	if t >= 116 and VISITS.local_partner(t)=="daeun" \
 			and GameState.get_cast_affinity("daeun") >= 45 \
 			and not f.get("arc_daeun_first_night_seen", false) \
 			and LIVING.EVENINGS.ready("feelings", t, father_is_passed):
 		return "arc_daeun_first_night"
 	# ── 프로포즈 — 최고 호감의 연인에게 (결혼 진엔딩 게이트). Y4(t≥150)부터 열어
 	#    헌신한 커플은 36세에 결혼하고 남은 기간을 신혼으로 — 마지막까지 미루는 '질질 끄는' 느낌 제거. ──
-	if t >= 150 and f.get("daeun_romance_started", false) \
+	if t >= 150 and VISITS.local_partner(t)=="daeun" \
 			and GameState.get_cast_affinity("daeun") >= 55 \
 			and not f.get("arc_daeun_proposal_seen", false) \
 			and LIVING.EVENINGS.ready("proposal", t, father_is_passed):
 		return "arc_daeun_proposal"
 	# ── 약혼-이후 국면 (결혼=끝까지 잃을 수 있는 것) ──
 	# ① 우리 집 — 강남이 '내 등기'에서 '두 부모 모실 집'으로 재정의
-	if t >= 155 and f.get("daeun_married", false) \
+	if t >= 155 and not VISITS.daeun_ended() and f.get("daeun_married", false) \
 			and not f.get("arc_daeun_our_home_seen", false) \
 			and LIVING.EVENINGS.ready("home", t, father_is_passed):
 		return "arc_daeun_our_home"
 	# ② 상견례 — 두 가난한 부모(아버지 생존 시만). father_passed면 스킵(유령 등장 방지).
-	if t >= 168 and f.get("arc_daeun_our_home_seen", false) \
+	if t >= 168 and not VISITS.daeun_ended() and f.get("arc_daeun_our_home_seen", false) \
 			and not father_is_passed \
 			and not f.get("arc_daeun_families_seen", false) \
 			and LIVING.EVENINGS.ready("meet", t, father_is_passed):
 		return "arc_daeun_families_meet"
 	# ②-b 결혼 준비(스드메·예단) — 결혼 비용 = 강남과 경쟁하는 돈. 실제 money 차감.
-	if t >= 175 and f.get("arc_daeun_our_home_seen", false) \
+	if t >= 175 and not VISITS.daeun_ended() and f.get("arc_daeun_our_home_seen", false) \
 			and not f.get("arc_daeun_wedding_seen", false) \
 			and LIVING.EVENINGS.ready("prep", t, father_is_passed):
 		return "arc_daeun_wedding_prep"
 	# ②-c 결혼식 당일 신랑석 — 5년간 사람에게 쓴 시간의 결산(하객). 관계 플래그로 회수.
-	if t >= 200 and f.get("daeun_married", false) \
+	if t >= 200 and not VISITS.daeun_ended() and f.get("daeun_married", false) \
 			and not f.get("arc_daeun_wedding_day_seen", false) \
 			and LIVING.EVENINGS.ready("day", t, father_is_passed):
 		return "arc_daeun_wedding_day"
@@ -9298,7 +9303,7 @@ func _next_arc_id(
 		return daeun_wedding_night_id
 	# ③ 시험 — 아내를 서류로 쓰는 지름길. our_home 기반(상견례 스킵돼도 체인 유지).
 	#    예식을 치른 뒤에는 밀린 혼전 제안을 소급하지 않는다.
-	if t >= 182 and f.get("arc_daeun_our_home_seen", false) \
+	if t >= 182 and not VISITS.daeun_ended() and f.get("arc_daeun_our_home_seen", false) \
 			and not f.get("arc_daeun_wedding_day_seen", false) \
 			and not f.get("sangchul_quietly_distanced", false) \
 			and not f.get("sangchul_reported", false) \
@@ -9893,9 +9898,9 @@ func _next_arc_id(
 	if t >= 165 and t <= 192 \
 			and f.get("arc_jiyeon_year4_call_seen", false) \
 			and not f.get("arc_jiyeon_year4_seoul_seen", false):
-		if f.get("daeun_together_path", false) \
+		if not VISITS.daeun_ended() and (f.get("daeun_together_path", false) \
 				or f.get("daeun_close_bond", false) \
-				or GameState.get_cast_stage("daeun") in ["lover", "together"]:
+				or GameState.get_cast_stage("daeun") in ["lover", "together"]):
 			return "arc_jiyeon_year4_seoul_daeun"
 		elif f.get("jiyeon_year4_wants_more", false) \
 				or GameState.get_cast_stage("jiyeon") in ["honest_together", "close", "lover", "respected", "trust"]:
@@ -9910,7 +9915,7 @@ func _next_arc_id(
 		else:
 			return "arc_jiyeon_year5_news"
 	# 김다은 Year 3 — 함께 2주년 (함께 궤적)
-	if t >= 100 and (f.get("daeun_close_bond", false) or f.get("daeun_together_path", false)) \
+	if t >= 100 and not VISITS.daeun_ended() and (f.get("daeun_close_bond", false) or f.get("daeun_together_path", false)) \
 			and not f.get("arc_daeun_year3_together_seen", false):
 		return "arc_daeun_year3_together"
 	# 김다은 Year 3 — 결혼 소식 (이별 궤적)
@@ -9964,7 +9969,7 @@ func _next_arc_id(
 			and GameState.get_total_asset_value() < 2_000_000_000.0:
 		return "arc_minseo_03b_not_arrived"
 	# 김다은 Year 4 — 강남 취직 (함께 궤적)
-	if t >= 145 and f.get("arc_daeun_year3_together_seen", false) \
+	if t >= 145 and not VISITS.daeun_ended() and f.get("arc_daeun_year3_together_seen", false) \
 			and not f.get("arc_daeun_year4_together_seen", false):
 		return "arc_daeun_year4_together"
 	# 아버지 기일 — 별세 정점으로부터 48주 뒤, 마지막 해의 회수.
@@ -9972,14 +9977,14 @@ func _next_arc_id(
 			and not f.get("arc_father_legacy_seen", false):
 		return "arc_father_legacy"
 	# 김다은 Y4 후반 — 오늘의 서울 (함께 궤적, 강남 취직 이후 조용한 행복 비트)
-	if t >= 170 and f.get("arc_daeun_year4_together_seen", false) \
+	if t >= 170 and not VISITS.daeun_ended() and f.get("arc_daeun_year4_together_seen", false) \
 			and not f.get("arc_daeun_year4_quiet_seen", false):
 		return "arc_daeun_year4_quiet"
 	# 김다은 Year 5 — 30억 전날 밤 (함께 궤적)
 	# ★ Y5 로맨스 게이트 — moral_tint 경로 기반 첫 고백 (Y5 첫 주부터)
 	if t >= 193 and (f.get("daeun_close_bond", false) or f.get("daeun_together_path", false)) \
 			and not f.get("daeun_romance_started", false) \
-			and not f.get("daeun_romance_blocked", false) \
+			and not VISITS.daeun_ended() and not f.get("jiyeon_romance_started", false) \
 			and not f.get("arc_daeun_y5_feelings_seen", false) \
 			and GameState.moral_stage() >= 0:
 		return "arc_daeun_y5_feelings"
@@ -9990,6 +9995,7 @@ func _next_arc_id(
 			and not f.get("daeun_romance_started", false) \
 			and not f.get("arc_jiyeon_y5_feelings_seen", false) \
 			and not f.get("arc_jiyeon_year4_call_seen", false) \
+			and not VISITS.busan(t) \
 			and not f.get("arc_jiyeon_year5_return_seen", false) \
 			and not f.get("arc_jiyeon_year5_news_seen", false) \
 			and GameState.moral_stage() <= -1:
@@ -9997,11 +10003,11 @@ func _next_arc_id(
 	# ── 지연 결혼 국면 (다은의 거울상: 그녀 세계에 맞출 것인가, 나답게 살 것인가) ──
 	# Y5에 연애가 확정되는 표준 지연 경로는 Y4 결혼 대화 창(t<=188)을 놓친다.
 	# 기존 대화를 먼저 회수해 고백 직후 결혼식으로 점프하는 시간 역행을 막는다.
-	if t >= 193 and f.get("jiyeon_romance_started", false) \
+	if t >= 193 and VISITS.local_partner(t)=="jiyeon" \
 			and not f.get("arc_y4_marriage_talk_seen", false):
 		return "arc_y4_marriage_talk"
 	# ① 그녀의 결혼식 — 처가 눈높이 vs 민준 현실(텅 빈 신랑석 = class gap 수치화)
-	if t >= 205 and f.get("jiyeon_romance_started", false) \
+	if t >= 205 and VISITS.local_partner(t)=="jiyeon" \
 			and f.get("arc_y4_marriage_talk_seen", false) \
 			and not f.get("arc_jiyeon_wedding_gap_seen", false):
 		return "arc_jiyeon_wedding_gap"
@@ -10010,12 +10016,13 @@ func _next_arc_id(
 	if jiyeon_wedding_night_id != "":
 		return jiyeon_wedding_night_id
 	# ② 이렇게 살 사람 — 강남 미달+작게 산 경우에만(성공하면 스킵→jiyeon_man). 반전 이혼.
-	if t >= 228 and f.get("jiyeon_romance_started", false) \
+	if t >= 228 and VISITS.local_partner(t)=="jiyeon" \
 			and f.get("arc_jiyeon_wedding_night_seen", false) \
 			and not f.get("arc_jiyeon_verdict_seen", false) \
 			and GameState.get_total_asset_value() < 500_000_000.0:
 		return "arc_jiyeon_verdict"
 	if t >= 193 and not chapter5_finale_locked \
+			and not VISITS.daeun_ended() \
 			and (f.get("daeun_romance_started", false) or f.get("arc_daeun_year4_together_seen", false)) \
 			and GameState.get_total_asset_value() >= 2_900_000_000.0 \
 			and not f.get("arc_daeun_year5_seen", false):
@@ -10092,7 +10099,7 @@ func _next_arc_id(
 				and not f.get("arc_y4_network_bill_seen", false):
 			return "arc_y4_network_bill"
 		# C2 — 결혼 이야기 (중반: t175~)
-		if t >= 175 and (f.get("daeun_romance_started", false) or f.get("jiyeon_romance_started", false)) \
+		if t >= 175 and VISITS.local_partner(t)!="" \
 				and not f.get("daeun_married", false) \
 				and not f.get("arc_y4_marriage_talk_seen", false):
 			return "arc_y4_marriage_talk"
@@ -10105,12 +10112,12 @@ func _next_arc_id(
 	# ── 첫 키스 (고백과 분리된 별도 비트 — 데이트 2회 이후 어색기의 끝) ──
 	# 최하위 우선순위: 턴 임계가 없어 다른 아크를 굶기지 않고 조용한 주에 발화.
 	# 프로포즈/결혼 이후엔 시간 역행이라 게이트로 차단(이미 부부면 자연 소멸).
-	if f.get("daeun_romance_started", false) \
+	if VISITS.local_partner(t)=="daeun" \
 			and int(f.get("date_count_daeun", 0)) >= 2 \
 			and not f.get("arc_daeun_first_kiss_seen", false) \
 			and not f.get("arc_daeun_proposal_seen", false):
 		return "arc_daeun_first_kiss"
-	if f.get("jiyeon_romance_started", false) \
+	if VISITS.local_partner(t)=="jiyeon" \
 			and int(f.get("date_count_jiyeon", 0)) >= 2 \
 			and not f.get("arc_jiyeon_first_kiss_seen", false) \
 			and not f.get("arc_jiyeon_wedding_gap_seen", false):
@@ -10175,6 +10182,7 @@ func _upcoming_arc_foreshadow_line() -> String:
 	return ""
 
 func _hometown_special_arc_id(t: int, f: Dictionary) -> String:
+	if VISITS.daeun_ended(): return ""
 	# Her mother is sizing up a potential son-in-law on this first visit.
 	if f.get("arc_daeun_families_seen", false) or f.get("arc_daeun_wedding_day_seen", false):
 		return ""
@@ -10188,6 +10196,7 @@ func _hometown_special_arc_id(t: int, f: Dictionary) -> String:
 	return ""
 
 func _jiyeon_narrow_room_arc_id(t: int, f: Dictionary) -> String:
+	if VISITS.busan(t) or VISITS.jiyeon_status() in ["apart","left"]: return ""
 	if f.get("arc_jiyeon_narrow_room_1_seen", false) \
 			and not f.get("arc_jiyeon_narrow_room_2_seen", false):
 		return "arc_jiyeon_narrow_room_2"
@@ -10200,6 +10209,8 @@ func _jiyeon_narrow_room_arc_id(t: int, f: Dictionary) -> String:
 	return ""
 
 func _wedding_night_arc_id(person_id: String, f: Dictionary) -> String:
+	if person_id=="daeun" and VISITS.daeun_ended(): return ""
+	if person_id=="jiyeon" and (VISITS.busan(GameState.turn) or VISITS.jiyeon_status() in ["left","apart"]): return ""
 	match person_id:
 		"daeun":
 			if f.get("arc_daeun_wedding_day_seen", false) \
@@ -12507,14 +12518,12 @@ func _render_week_focus_panel(ap: int, net: float, total: float, has_warning: bo
 ## 지금 가장 가까운 사람 — 배우자/연인 > 최고 호감 인연 > 아버지. 아무도 없으면 빈 dict.
 func _closest_person() -> Dictionary:
 	var f: Dictionary = GameState.flags
-	if f.get("daeun_married", false) or f.get("daeun_romance_started", false):
-		return {"id": "daeun"}
-	if f.get("jiyeon_romance_started", false):
-		return {"id": "jiyeon"}
+	var current := VISITS.partner()
+	if current!="": return {"id":current}
 	var best_id := ""
 	var best_aff := -999
 	for pid in ["daeun", "jiyeon", "hyunsu", "jaehyuk"]:
-		if GameState.cast_has_met(pid):
+		if GameState.cast_has_met(pid) and VISITS.channel(pid,GameState.turn)!="":
 			var aff := GameState.get_cast_affinity(pid)
 			if aff > best_aff:
 				best_aff = aff
@@ -14875,12 +14884,12 @@ func _maybe_add_montage_card() -> void:
 
 ## 연애/결혼 중 전용 데이트 카드 — 파트너는 상호배타라 자동 결정된다.
 func _romance_partner_id() -> String:
-	var f = GameState.flags
-	if f.get("daeun_romance_started", false) and not f.get("daeun_divorced", false):
-		return "daeun"
-	if f.get("jiyeon_romance_started", false) and not f.get("jiyeon_left", false):
-		return "jiyeon"
-	return ""
+	# Legacy date cards require the explicit confession, even if a spouse
+	# is already known to the wardrobe and the epilogue.
+	var pid := VISITS.partner()
+	if pid=="daeun" and (not GameState.flags.get("daeun_romance_started",false) or VISITS.channel(pid,GameState.turn)!="local"): return ""
+	return pid
+
 
 ## 결혼 상태 판정(데이트 풀 전용) — 실제 예식을 치른 뒤부터 부부 풀을 돈다.
 ## daeun_married는 약혼(arc_daeun_proposal, t150+)에서 서고 예식은 t200이므로,
@@ -14894,16 +14903,14 @@ func _romance_is_married(pid: String) -> bool:
 		return bool(f.get("arc_jiyeon_wedding_gap_seen", false))
 	return false
 
-## 지연 원거리 기간 — 부산 이주(arc_y3_jiyeon_departure) 후 서울 복귀(arc_jiyeon_year5_return) 전.
-## 이 창에선 데이트가 장거리(KTX·전화·1박)로만 성립한다.
+## A branch announcement and the first working day are a month apart.
 func _jiyeon_longdist_active() -> bool:
-	var f = GameState.flags
-	return bool(f.get("arc_y3_jiyeon_departure_seen", false)) \
-		and not bool(f.get("arc_jiyeon_year5_return_seen", false))
+	return VISITS.busan(VISITS.evening())
+
 
 func _maybe_add_date_card(disabled: bool) -> void:
 	var pid := _romance_partner_id()
-	if pid.is_empty():
+	if pid.is_empty() or VISITS.channel(pid,GameState.turn) not in ["local","busan"]:
 		return
 	var pname: String = str(ImageRegistry.get_person_info(pid).get("name", _tr("연인", "partner")))
 	var accent: String = str(ImageRegistry.PERSON_INFO.get(pid, {}).get("color", "#db2777"))
@@ -16478,6 +16485,9 @@ func _people_current_page_id() -> String:
 	return str(pages[_people_page_idx].get("id", "cast"))
 
 func _contact_channel_id(person_id: String, affinity: int) -> String:
+	var available := VISITS.channel(person_id,GameState.turn)
+	if available=="": return "failed_call"
+	if available!="local": return "call"
 	match person_id:
 		"father":
 			return "call"
@@ -17089,7 +17099,7 @@ func _study_progress_label(study_type: int, n: int) -> String:
 ## 연애 중이면 파트너 반응 한 줄 크로스오버(호칭 정본: 다은 "민준씨"+존댓말 / 지연 "오빠"+반말).
 func _study_threshold_special(study_type: int, n: int) -> Dictionary:
 	var f = GameState.flags
-	var pid := _romance_partner_id()
+	var pid := VISITS.local_partner(GameState.turn)
 	if study_type == 0 and n >= 10 and not f.get("study_read_10_seen", false):
 		var body := {
 			"t": "열 권째 책을 덮었다. 첫 권을 펼치던 날엔 몰랐던 단어들이, 이제 문장 사이에서 아는 얼굴을 한다.\n읽은 게 다 어디로 갔는지는 몰라도, 없어지지 않았다는 건 안다.",
@@ -17434,11 +17444,11 @@ func _ap_network():
 
 ## 연애/결혼 중 전용 human축 행동. 연인과 시간을 보낸다. 잔고가 빠듯하면 무료(편의점) 데이트로 폴백.
 func _ap_date():
+	var pid := _romance_partner_id()
+	if pid.is_empty() or VISITS.channel(pid,GameState.turn) not in ["local","busan"]:
+		return
 	if not GameState.spend_ap():
 		return
-	var pid := _romance_partner_id()
-	if pid.is_empty():
-		pid = "daeun"   # 방어적 폴백 — 렌더 게이트가 없으면 카드가 안 뜨므로 정상 경로에선 도달 안 함
 	GameState.register_action_axis("human", "store" if pid == "daeun" else "city", "date", pid)   # 데이트 = 사람에게 쓴 시간
 	GameState.note_contact(pid)                # 리캡 원장 연동
 	# ── 마일스톤 데이트 오버라이드 (누적 3회=남산 / 6회=놀이동산, 각 런 1회) ──
@@ -17519,7 +17529,7 @@ func _date_milestone_weather_ok() -> bool:
 ## 각 런 1회 — *_seen 가드(이벤트 choices가 set)로 재발동 방지.
 func _date_milestone_id(pid: String, dc: int) -> String:
 	var f = GameState.flags
-	if not _date_milestone_weather_ok():
+	if (pid=="jiyeon" and _jiyeon_longdist_active()) or (pid=="daeun" and VISITS.hometown(GameState.turn)) or not _date_milestone_weather_ok():
 		return ""
 	if dc >= 3:
 		if pid == "daeun" and not f.get("arc_date_namsan_daeun_seen", false):
@@ -17544,6 +17554,7 @@ func _record_season(pid: String, bit: int) -> void:
 
 
 func _season_date_id(pid: String) -> String:
+	if pid=="daeun" and VISITS.hometown(GameState.turn): return ""
 	var f = GameState.flags
 	var m: int = GameState.month
 	var y: int = GameState.year
@@ -18226,7 +18237,7 @@ func _gift_eligible(pid: String) -> bool:
 	if not GameState.cast_has_met(pid):
 		return false
 	# 퇴장한 인물에게는 선물이 닿지 않는다.
-	if not _person_reachable(pid).get("ok", true):
+	if not _person_reachable(pid).get("ok", true) or VISITS.channel(pid,GameState.turn)!="local":
 		return false
 	return GameState.get_cast_affinity(pid) >= GIFT_MIN_AFFINITY
 
@@ -18240,6 +18251,8 @@ func _person_reachable(pid: String) -> Dictionary:
 		return {"ok": false, "reason": _tr("더는 걸 수 없는 번호가 됐다.", "Not a number he can call anymore.")}
 	if pid == "jiyeon" and bool(f.get("jiyeon_left", false)):
 		return {"ok": false, "reason": _tr("그녀는 자기 세계로 돌아갔다.", "She went back to her own world.")}
+	if VISITS.channel(pid,GameState.turn)=="":
+		return {"ok": false, "reason": _tr("지금은 연락하기 어렵다.", "I can’t reach them right now.")}
 	return {"ok": true, "reason": ""}
 
 func _gift_cooldown_left(pid: String) -> int:
@@ -18333,6 +18346,7 @@ func _confirm_gift(pid: String, gid: String) -> void:
 
 ## 실제 전달 — 1 AP + human축 + note_contact + 아이템 소모 + 반응.
 func _ap_give_gift(pid: String, gid: String) -> void:
+	if not _gift_eligible(pid): return
 	if not GameState.has_item(gid):
 		return
 	if not GameState.spend_ap():
@@ -18407,6 +18421,7 @@ func _daeun_dawn_line() -> String:
 	return lines[(n - 1) % lines.size()]
 
 func _ap_contact_person(person_id: String):
+	if not _person_reachable(person_id).ok: return
 	var has_pending_owner := not GameState.pending_weekly_commitment.is_empty()
 	var info: Dictionary = ImageRegistry.PERSON_INFO.get(person_id, {})
 	var pname: String = str(ImageRegistry.get_person_info(person_id).get("name", info.get("name", _tr("인연", "Connection"))))
@@ -22698,6 +22713,8 @@ func _resolved_ending_description(ending: Dictionary) -> String:
 			# ending variants keyed by it depict a live call or visit, so terminal
 			# evidence must suppress them. empty_house is the one authored
 			# exception: its variant explicitly remembers their final calls.
+			if str(flag_id) in ["daeun_married","daeun_romance_started"] and VISITS.daeun_ended():
+				continue
 			if str(flag_id) == "father_reconciled" \
 					and _father_death_is_monotonic(
 						GameState.flags, false) \
@@ -23479,7 +23496,7 @@ func _ending_cast_epilogue(parent: Control, ending_id: String, compact: bool = f
 	var lines: Array = []
 
 	# 아버지 — 화해했는가 (아버지는 항상 존재하는 인물이라 무조건 한 줄)
-	var fs := GameState.get_cast_stage("father")
+	var fs := "passed" if _father_death_is_monotonic(GameState.flags,false) else GameState.get_cast_stage("father")
 	if compact and _ending_work.get("father_reviewed", false):
 		pass # A dated visit or call already supplies this card.
 	elif fs in ["reconciled", "connected", "hopeful", "close"]:
@@ -23511,14 +23528,18 @@ func _ending_cast_epilogue(parent: Control, ending_id: String, compact: bool = f
 	# 한지연 — 세계가 다른 사람과 어디까지 갔는가
 	var js := GameState.get_cast_stage("jiyeon")
 	var jiyeon := YEAR_FIVE.jiyeon_status()
-	if jiyeon in ["left", "apart"]:
+	if jiyeon=="apart" and VISITS.chose(VISITS.RETURN)==1:
+		lines.append(MONTH_VISITS.line("ownKey"))
+	elif jiyeon in ["left", "apart"]:
 		lines.append(YEAR_FIVE.line(jiyeon))
 	elif jiyeon == "together":
+		var remembered := MONTH_VISITS.memory(true)
+		if remembered!="": lines.append(remembered)
 		if bad:
 			lines.append(_tr("다 무너진 날에도 한지연은 떠나지 않았다. 「처음부터 돈 보고 만난 거 아니잖아.」", "Even the day everything collapsed, Jiyeon didn't leave. \"I never came for the money in the first place.\""))
 		else:
 			lines.append(_tr("한지연은 「그러게, 내 눈이 맞았지」라며 웃었다. 그 옆자리가 강남보다 좋다.", "Jiyeon smiled, \"See, my eye was right.\" That seat beside her is better than Gangnam."))
-	elif js in ["honest_together", "respected", "trust", "close", "connected", "business_partner", "indebted"]:
+	elif not VISITS.busan(GameState.turn) and js in ["honest_together", "respected", "trust", "close", "connected", "business_partner", "indebted"]:
 		lines.append(_tr("한지연과는 가끔 만나 커피를 마신다. 서로의 세계를 인정한 사이로 남았다.", "I meet Jiyeon for coffee now and then. We remain people who acknowledged each other's worlds."))
 	elif js in ["hurt", "disillusioned", "distant", "rejected_help"]:
 		lines.append(_tr("한지연의 SNS를 가끔 본다. 연락은 하지 않는다. 그날의 말을 둘 다 기억하니까.", "I check Jiyeon's social media sometimes. I don't reach out. We both remember what was said that day."))
@@ -23527,7 +23548,9 @@ func _ending_cast_epilogue(parent: Control, ending_id: String, compact: bool = f
 
 	# 김다은 — 카페의 그 사람
 	var ds := GameState.get_cast_stage("daeun")
-	if GameState.flags.get("daeun_romance_started", false):
+	if VISITS.daeun_ended():
+		ds = "distant"
+	if VISITS.daeun_live():
 		if good:
 			lines.append(_tr("다은은 「강남 가도 커피는 우리 집 와서 마셔」라고 했다. 그러기로 했다.", "Daeun said, \"Even in Gangnam, come drink your coffee at my place.\" I agreed."))
 		elif bad:
@@ -23888,6 +23911,10 @@ func _month_cash_causes(snap: Dictionary) -> Dictionary:
 	if trip > 0:
 		lines[preload("res://systems/SeoulOuting.gd").line("cost")] = -trip
 		other_cash += trip
+	var visits := int(snap.get("visit_cost",0))
+	if visits>0:
+		lines[MONTH_VISITS.line("cost")] = -visits
+		other_cash += visits
 	var gifts := int(snap.get("wardrobe_cost", 0))
 	if gifts > 0:
 		lines[preload("res://systems/EveningKeepsakes.gd").line("giftCost")] = -gifts

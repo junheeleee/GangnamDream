@@ -16,6 +16,7 @@ signal moral_tint_changed(norm: float, stage: int)
 
 const INITIAL_SETTLEMENT_SUBSIDY := 300_000.0
 const STAT_THRESHOLDS: Array = [30, 50, 70]
+const VISITS := preload("res://systems/StoryVisits.gd")
 const MONTH_CASH_RECALL := preload("res://systems/MonthCashRecall.gd")
 const PHONE_SYSTEM := preload("res://systems/PhoneSystem.gd")
 const R3_PROPERTY := preload("res://systems/R3PropertySettlement.gd")
@@ -238,8 +239,7 @@ func _chapter5_causal_daeun_path_live() -> bool:
 		or bool(flags.get("daeun_romance_started", false)) \
 		or bool(flags.get("daeun_married", false)) \
 		or bool(flags.get("daeun_final_together", false))) \
-		and not bool(flags.get("daeun_let_her_go", false)) \
-		and not bool(flags.get("daeun_divorced", false))
+		and not VISITS.daeun_ended()
 
 func chapter5_causal_guarantee_relocation_reserved() -> bool:
 	# The expanded W209-W212 sequence replaces the singular old guarantee
@@ -5389,10 +5389,10 @@ func check_game_over():
 		if flags.get("daeun_divorced", false):
 			finish_run(_divorce_ending_for_assets(peak_asset)); return
 		# 결혼 유지한 채 강남 = 따뜻하게 온 진엔딩(두 부모 방 있는 집, 둘이 함께).
-		if flags.get("daeun_married", false):
+		if flags.get("daeun_married", false) and not VISITS.daeun_ended():
 			finish_run("gangnam_dream"); return       # dik: daeun_married 변주
 		# 지연과 강남 도달 = 그녀 세계에 진입 성공(보내지 않았을 때). dik: jiyeon_reached 변주.
-		if flags.get("jiyeon_romance_started", false) and not flags.get("jiyeon_left", false):
+		if VISITS.partner()=="jiyeon":
 			finish_run("gangnam_dream"); return       # dik: jiyeon_reached 변주
 		# 어떤 사람이 되어 입성했는가로 엔딩 분기
 		if flags.get("fell_to_darkness", false) or flags.get("crossed_line", false):
@@ -5422,7 +5422,7 @@ func check_game_over():
 			finish_run(_divorce_ending_for_assets(total)); return
 		# 연인 엔딩. 결혼(이혼은 위에서 분기)도 같은 사람의 결말이다. 결혼 경로가
 		# 연애 플래그 없이 도착해도 배우자를 지우지 않는다(with_daeun의 daeun_married 변주).
-		if flags.get("daeun_romance_started", false) or flags.get("daeun_married", false):
+		if VISITS.daeun_live():
 			finish_run("with_daeun"); return          # 다은과 연인·부부
 		# 지연이 떠남(안주를 견디지 못함) = 자기를 지키고 그녀를 잃음. ordinary에 jiyeon_left 변주.
 		if flags.get("jiyeon_left", false):

@@ -71,7 +71,7 @@ static func scheduled(week: int, father_passed: bool) -> String:
 	# 4년차 위기 뒤 아버지는 계속 입원 중이다(정본 father.life: hospitalized). 그 판만 병실로 간다.
 	if week in TRAY_WEEKS and not FILM.read(TRAY) and not father_passed \
 			and bool(flags.get("father_crisis_stabilized", false)) \
-			and not bool(flags.get("father_passed", false)) and booked("ward"):
+			and preload("res://systems/StoryVisits.gd").channel("father",week)!="" and booked("ward"):
 		return TRAY
 	if week in PETITION_WEEKS and far_from_goal() and not FILM.read(PETITION) and petition_ready(flags):
 		return PETITION

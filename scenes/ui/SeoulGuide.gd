@@ -288,7 +288,7 @@ func _boutique(focus := "") -> void:
 	var box := _panel()
 	_label(box,F.line("shop"+str(district)),30,CREAM,true)
 	_label(box,CITY.line("cash")+"    "+LocaleManager.format_whole_won(roundi(GameState.get_available_cash())),19,GOLD)
-	var pid := CITY.companion()
+	var pid := CITY.companion(week)
 	var stock := F.for_sale(district,pid)
 	for id in stock:
 		var nameplate := _garment(id)
@@ -325,7 +325,7 @@ func _model(id: String) -> void:
 
 
 func _fit(id: String, bought_now := false) -> void:
-	if id not in F.for_sale(district,CITY.companion()):
+	if id not in F.for_sale(district,CITY.companion(week)):
 		_boutique()
 		return
 	garment = id
@@ -349,7 +349,7 @@ func _fit(id: String, bought_now := false) -> void:
 		if can_buy and cash < price: _label(box,K.line("short"),18,GOLD)
 	_button(box,"decline",K.line("back"),_back)
 	if owned:
-		var worn: bool = K.selected(CITY.companion())==id if id in F.GIFTS else K.outfit()[0]==id
+		var worn: bool = K.selected(CITY.companion(week))==id if id in F.GIFTS else K.outfit()[0]==id
 		_button(box,"equip",K.line("worn") if worn else F.line("wear"),_put_on,true).disabled = worn
 	else:
 		_button(box,"purchase",F.line("buy"),_purchase,true).disabled = not can_buy or cash < price
@@ -364,8 +364,8 @@ func _purchase() -> void:
 
 
 func _put_on() -> void:
-	if mode != "fitting" or garment not in F.for_sale(district,CITY.companion()): return
-	var ok := K.choose(CITY.companion(),garment) if garment in F.GIFTS else K.dress(garment,K.outfit()[1])
+	if mode != "fitting" or garment not in F.for_sale(district,CITY.companion(week)): return
+	var ok := K.choose(CITY.companion(week),garment) if garment in F.GIFTS else K.dress(garment,K.outfit()[1])
 	if ok: _fit(garment)
 	else: note.text = K.line("error")
 
@@ -741,7 +741,7 @@ func _out(id: String, pid := "") -> void:
 	var idx := M.CARDS.find(id)
 	if idx < 0 or idx == 4 or idx >= 8+M.unlocked(week): return
 	if idx < 8 and id != M.local_card(district,week): return
-	if pid != "" and pid != CITY.companion(): pid = ""
+	if pid != "" and pid != CITY.companion(week): pid = ""
 	outing = id
 	together = pid
 	_reset("outing")
@@ -785,7 +785,7 @@ func _out(id: String, pid := "") -> void:
 		var kept := K.keep_card(id)
 		note = _label(box,M.line("kept") if kept else K.line("error"),17,GOLD)
 		if not kept: _button(box,"retry",CITY.line("again"),_out.bind(id,pid))
-	var partner := CITY.companion()
+	var partner := CITY.companion(week)
 	if partner != "":
 		_button(box,"invite",M.line("solo" if pid != "" else partner+"Invite"),_out.bind(id,"" if pid != "" else partner))
 	_button(box,"back",K.line("back"),_back)

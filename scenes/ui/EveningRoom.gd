@@ -181,7 +181,15 @@ func _home() -> void:
 	_button(box,"dress",K.line("wardrobe")+"      %d / %d    ·    %d%%" % [tally.x,tally.y,100*tally.x/tally.y],_dress)
 	_button(box,"camera",K.line("photoWalk")+"      %d / %d" % [K.walk_ids().size(),K.SUBJECTS.size()],_places)
 	_button(box,"album",K.line("album")+"      %d" % K.album().size(),_album)
-	var pid := K.partner()
+	var contacts := CONTACTS.roster(week)
+	if not contacts.is_empty():
+		var fresh := contacts.filter(func(id): return CONTACTS.offer(id,week)!="").size()
+		var caption := CONTACTS.line("contacts")
+		if fresh>0: caption+="    ·    "+CONTACTS.line("new")+"  "+str(fresh)
+		_button(box,"contacts",caption,_contacts)
+	elif section==7:
+		section=1
+	var pid := K.partner(week)
 	if not pid.is_empty():
 		_button(box,"lover",K.line(pid)+"    ·    "+K.line(K.selected(pid)),_lover)
 	elif section == 3:
@@ -190,7 +198,132 @@ func _home() -> void:
 	_button(shelf,"records",K.WALKS.line("records"),_records)
 	_reward_button(shelf,-1)
 	_button(box,"bill",K.line("bill"),_back,true)
-	_focus(["dress","walk","album","lover","camera","records","prizes"][section])
+	_focus(["dress","walk","album","lover","camera","records","prizes","contacts"][section])
+
+
+const CONTACTS := preload("res://systems/MonthVisits.gd")
+const CONTACT_FACES := {"jiyeon":"jiyeon_warm","daeun":"daeun_smile","jaehyuk":"jaehyuk_charisma",
+	"father":"father_normal","sangchul":"sangchul_serious","hyunsu":"hyunsu_normal","minseo":"minseo_normal"}
+var phone_start := 0
+var phone_person := ""
+
+
+func _contact_name(pid: String) -> String:
+	if pid=="mentor": return CONTACTS.line("mentor")
+	if CONTACTS.WORDS.data.has("name_"+pid): return CONTACTS.line("name_"+pid)
+	return ImageRegistry.get_person_info(pid).get("name","")
+
+
+func _contacts(start := 0) -> void:
+	section = 7
+	var ids := CONTACTS.roster(week)
+	if ids.is_empty():
+		_home()
+		return
+	_begin("contacts")
+	_portrait()
+	var box := _card(CONTACTS.line("contacts"),true)
+	phone_start = clampi(start,0,(ids.size()-1)/5*5)
+	var first := ids[phone_start]
+	for i in range(phone_start,mini(phone_start+5,ids.size())):
+		var pid: String = ids[i]
+		var active := CONTACTS.offer(pid,week)!=""
+		var caption := _contact_name(pid)+"    ·    "+CONTACTS.line(K.VISITS.channel(pid,week) if active else "past")
+		_button(box,pid,caption,_thread.bind(pid),active)
+	if ids.size()>5:
+		var nav := _row(box)
+		var pages := (ids.size()+4)/5
+		_button(nav,"prev","‹  "+CONTACTS.line("older"),_contacts.bind(posmod(phone_start/5-1,pages)*5))
+		_text(nav,"%d / %d" % [phone_start/5+1,pages],18,GOLD)
+		_button(nav,"next",CONTACTS.line("later")+"  ›",_contacts.bind(posmod(phone_start/5+1,pages)*5))
+	_button(box,"back",K.line("back"),_back)
+	_focus(phone_person if items.has(phone_person) else first)
+
+
+func _contact_face(pid: String, label: String, at: int, arrived := false) -> void:
+	# A framed contact photo, never a full-body visitor in Minjun's room.
+	var frame := PanelContainer.new()
+	UIStyle.beat_panel(frame,Color(BRAND.INK,.96),Vector4(16,16,16,16))
+	add_child(frame)
+	_position(frame,.085,.16,.402,.84)
+	var stack := VBoxContainer.new()
+	frame.add_child(stack)
+	var image: Texture2D
+	if arrived or pid in ["mentor","jaewon"]:
+		image = ImageRegistry.load_texture(ImageRegistry.get_background("ktx_window" if arrived else "current_housing"))
+	else:
+		var id: String = CONTACT_FACES.get(pid,pid)
+		if pid in ["daeun","jiyeon"] and K.partner(week)==pid and at==week: id=K.selected(pid)
+		image = ImageRegistry.load_texture(ImageRegistry.get_portrait_for_turn(id,at))
+	var face := _picture(stack,image)
+	face.size_flags_vertical=SIZE_EXPAND_FILL
+	if arrived: face.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	_text(stack,label,19,GOLD,true).horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+
+
+func _thread(pid: String, index := -1, confirm := "") -> void:
+	phone_person=pid
+	var rows := CONTACTS.history(pid,week)
+	var offer := CONTACTS.offer(pid,week)
+	if index<0: index=rows.size() if offer!="" else rows.size()-1
+	if index<0 or index>rows.size() or (index==rows.size() and offer==""):
+		_contacts(phone_start)
+		return
+	var saved := index<rows.size()
+	var message: Dictionary=rows[index] if saved else {}
+	var at: int=message.get("week",week)
+	var prompt: String=message.get("page",offer)
+	var act: String=message.get("action",confirm)
+	_begin("payVisit" if confirm!="" else "thread")
+	var label := CONTACTS.line("past" if saved else K.VISITS.channel(pid,week))
+	if saved: label+="    ·    %d.%02d" % [2026+(at-1)/48,1+(at-1)%48/4]
+	_contact_face(pid,label,at,saved and act in ["walk","desk"])
+	var box := _card(_contact_name(pid),true)
+	box.add_theme_constant_override("separation",10)
+	var focus_key := "back"
+	if saved:
+		if prompt in CONTACTS.REPLIES:
+			_text(box,CONTACTS.line(act),19,GOLD,true)
+		else:
+			_text(box,CONTACTS.lead(prompt,at),19,MUTED)
+		_text(box,CONTACTS.line("did"+act),23,TEXT)
+		if act in CONTACTS.COST: _text(box,"−"+LocaleManager.format_whole_won(CONTACTS.COST[act]),19,GOLD)
+	elif confirm!="":
+		_text(box,CONTACTS.line(act),23,TEXT,true)
+		_text(box,CONTACTS.line("wallet")+"    "+LocaleManager.format_whole_won(int(GameState.get_available_cash())),19,MUTED)
+		var total: int=CONTACTS.COST[act]
+		_button(box,"pay",CONTACTS.line("pay")+"    "+LocaleManager.format_whole_won(total),_send.bind(pid,prompt,act),true)
+		hint=_text(box,"",18,GOLD)
+	else:
+		_text(box,CONTACTS.lead(prompt,at),22,TEXT)
+		var cash := int(GameState.get_available_cash())
+		var short := false
+		for key in CONTACTS.replies(prompt):
+			var cost: int=CONTACTS.COST.get(key,0)
+			var caption := CONTACTS.line(key if prompt in CONTACTS.REPLIES else ("see" if K.VISITS.channel(pid,week)=="local" else "send"))
+			if cost>0: caption+="    "+LocaleManager.format_whole_won(cost)
+			var action := _thread.bind(pid,index,key) if cost>0 else _send.bind(pid,prompt,key)
+			var btn := _button(box,"reply_"+key,caption,action)
+			btn.add_theme_font_size_override("font_size",18)
+			btn.disabled=cost>cash
+			if cost>cash: short=true
+			elif focus_key=="back": focus_key="reply_"+key
+		hint=_text(box,CONTACTS.line("short")+"    "+LocaleManager.format_whole_won(cash) if short else "",18,GOLD)
+	if confirm=="" and (index>0 or saved and (index+1<rows.size() or offer!="")):
+		var nav := _row(box)
+		if index>0: _button(nav,"prev","‹  "+CONTACTS.line("older"),_thread.bind(pid,index-1))
+		if saved and (index+1<rows.size() or offer!=""): _button(nav,"next",CONTACTS.line("later")+"  ›",_thread.bind(pid,index+1))
+	_button(box,"back",K.line("back"),_back)
+	_focus(focus_key)
+
+
+func _send(pid: String, prompt: String, action: String) -> void:
+	if page not in ["thread","payVisit"] or phone_person!=pid: return
+	if not CONTACTS.commit(pid,prompt,action,week):
+		hint.text=K.line("error")
+		return
+	AudioManager.play("ink_move",-7)
+	_thread(pid)
 
 
 func _records(tab := 0) -> void:
@@ -652,7 +785,7 @@ func _frame() -> void:
 
 
 func _lover() -> void:
-	partner = K.partner()
+	partner = K.partner(week)
 	if partner.is_empty():
 		_home()
 		return
@@ -724,7 +857,7 @@ func _preview(id: String) -> void:
 
 
 func _apply_style() -> void:
-	if K.partner() != partner:
+	if K.partner(week) != partner:
 		_home()
 		return
 	var price := K.price(partner,suit)
@@ -762,7 +895,7 @@ func _equip() -> void:
 
 
 func _studio(saved := false) -> void:
-	if not K.owned(partner,suit):
+	if K.partner(week)!=partner or not K.owned(partner,suit):
 		_home()
 		return
 	var shot := K.memory(partner,suit)
@@ -807,6 +940,9 @@ func _print_pair() -> void:
 
 func _back() -> void:
 	match page:
+		"thread": _contacts(phone_start)
+		"payVisit": _thread(phone_person)
+		"contacts": _home()
 		"prizes":
 			if from_records >= 0:
 				_records(from_records)

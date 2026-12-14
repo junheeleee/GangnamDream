@@ -114,12 +114,8 @@ static func purchase(index: int, week: int, dish := "", recipe := "") -> bool:
 	return K.pay(BOOK,next,amount)
 
 
-static func companion() -> String:
-	var pid := K.partner()
-	var flags: Dictionary = GameState.flags
-	if pid == "jiyeon" and flags.get("arc_y3_jiyeon_departure_seen",false) and not flags.get("arc_jiyeon_year5_return_seen",false):
-		return ""
-	return pid
+static func companion(week := -1) -> String:
+	return K.partner(week)
 
 
 static func _walks(week: int) -> Dictionary:
@@ -152,7 +148,7 @@ static func remember(id: String, week: int, pid := "", answer := "") -> bool:
 	if answer.is_empty():
 		if id not in IDS or pid != "": return false
 	else:
-		if answer not in ["a","b"] or (pid != "" and pid != companion()): return false
+		if answer not in ["a","b"] or (pid != "" and pid != companion(week)): return false
 		var idx := M.CARDS.find(id)
 		if idx < 0 or idx == 4 or idx >= 8 + M.unlocked(week): return false
 		if idx < 4 and id != M.season(week): return false

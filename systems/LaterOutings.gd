@@ -1,5 +1,6 @@
 extends RefCounted
 ## Optional actions on a specific live clue. A preview has no receipt.
+const VISITS := preload("res://systems/StoryVisits.gd")
 const JIYEON_DEPARTURE := "arc_y3_jiyeon_departure"
 const FILM := preload("res://systems/YearOneFilm.gd")
 const Y5 := preload("res://systems/YearFiveFilm.gd")
@@ -34,13 +35,13 @@ static func available(id: String, choices: bool, finished: bool, idx: int, free_
 	if week <= 96:
 		if id == "arc_y2_sangchul_source_review" and finished and idx in [0, 1]:
 			return "fees"
-		if FILM.shared_number():
+		if FILM.shared_number() and not VISITS.busan(week) and VISITS.jiyeon_status() not in ["apart","left"]:
 			if id == "arc_jiyeon_03_offer" and finished and idx == 1:
 				return "coffee"
 			if finished and free_evening and FILM.choice_receipt("arc_jiyeon_03_offer").get("choice_index") == 1 and stage("coffee") > 0 and stage("coffee") < 3:
 				return "coffee"
 	elif week <= 144 and choices:
-		if id == "arc_jaehyuk_03_pitch":
+		if id == "arc_jaehyuk_03_pitch" and not VISITS.any_flag(VISITS.BLOCKED.jaehyuk):
 			return "pitch"
 		if id == JIYEON_DEPARTURE and not FILM.read(id):
 			return "ticket"
@@ -51,11 +52,15 @@ static func available(id: String, choices: bool, finished: bool, idx: int, free_
 	elif week >= 200 and week <= 216 and finished and Y5.far_from_goal():
 		if week <= 208 and (id == "hyunsu_year5_call" or free_evening) and Y5.hyunsu_ready(GameState.flags) and stage("soup") < 2:
 			return "soup"
-		if week >= 209 and free_evening and GameState.flags.get("father_crisis_stabilized", false) and not GameState.flags.get("father_passed", false) and stage("ward") < 2:
+		if week >= 209 and free_evening and GameState.flags.get("father_crisis_stabilized", false) and VISITS.channel("father",week)!="" and stage("ward") < 2:
 			return "ward"
 	return ""
 
 static func next_step(key: String) -> String:
+	if key=="ward" and VISITS.channel("father",GameState.turn)=="": return ""
+	if key=="coffee" and (VISITS.busan(GameState.turn) or VISITS.jiyeon_status() in ["apart","left"]): return ""
+	if key=="pitch" and VISITS.any_flag(VISITS.BLOCKED.jaehyuk): return ""
+	if key=="clinic" and VISITS.daeun_ended(): return ""
 	var n := stage(key)
 	if n >= STEPS[key].size():
 		return ""

@@ -1,0 +1,905 @@
+{
+  "contacts": {
+    "ko": "연락처",
+    "en": "Contacts",
+    "ja": "連絡先",
+    "zh-CN": "联系人",
+    "zh-TW": "聯絡人"
+  },
+  "new": {
+    "ko": "새 연락",
+    "en": "New",
+    "ja": "新着",
+    "zh-CN": "新消息",
+    "zh-TW": "新訊息"
+  },
+  "local": {
+    "ko": "서울",
+    "en": "Seoul",
+    "ja": "ソウル",
+    "zh-CN": "首尔",
+    "zh-TW": "首爾"
+  },
+  "busan": {
+    "ko": "서울 ↔ 부산",
+    "en": "Seoul ↔ Busan",
+    "ja": "ソウル ↔ 釜山",
+    "zh-CN": "首尔 ↔ 釜山",
+    "zh-TW": "首爾 ↔ 釜山"
+  },
+  "phone": {
+    "ko": "전화·문자",
+    "en": "Phone",
+    "ja": "電話・メッセージ",
+    "zh-CN": "电话与短信",
+    "zh-TW": "電話與訊息"
+  },
+  "care": {
+    "ko": "병원에 안부 전하기",
+    "en": "A message to the ward",
+    "ja": "病室に伝言",
+    "zh-CN": "给病房捎个口信",
+    "zh-TW": "給病房捎個口信"
+  },
+  "past": {
+    "ko": "지난 연락",
+    "en": "History",
+    "ja": "これまでの連絡",
+    "zh-CN": "联系记录",
+    "zh-TW": "聯絡紀錄"
+  },
+  "older": {
+    "ko": "이전",
+    "en": "Earlier",
+    "ja": "前へ",
+    "zh-CN": "上一页",
+    "zh-TW": "上一頁"
+  },
+  "later": {
+    "ko": "다음",
+    "en": "Later",
+    "ja": "次へ",
+    "zh-CN": "下一页",
+    "zh-TW": "下一頁"
+  },
+  "send": {
+    "ko": "답하기",
+    "en": "Reply",
+    "ja": "返信する",
+    "zh-CN": "回复",
+    "zh-TW": "回覆"
+  },
+  "see": {
+    "ko": "만나러 가기",
+    "en": "Meet up",
+    "ja": "会いに行く",
+    "zh-CN": "去见面",
+    "zh-TW": "去見面"
+  },
+  "pay": {
+    "ko": "결제하기",
+    "en": "Pay",
+    "ja": "支払う",
+    "zh-CN": "付款",
+    "zh-TW": "付款"
+  },
+  "short": {
+    "ko": "잔액이 부족해요.",
+    "en": "Not enough cash.",
+    "ja": "残高が足りません。",
+    "zh-CN": "余额不足。",
+    "zh-TW": "餘額不足。"
+  },
+  "wallet": {
+    "ko": "쓸 수 있는 돈",
+    "en": "Available",
+    "ja": "使えるお金",
+    "zh-CN": "可用余额",
+    "zh-TW": "可用餘額"
+  },
+  "cost": {
+    "ko": "교통비·택배비",
+    "en": "Travel and parcels",
+    "ja": "交通費・配送費",
+    "zh-CN": "交通和快递",
+    "zh-TW": "交通與快遞"
+  },
+  "mentor": {
+    "ko": "경마장 단골",
+    "en": "Track regular",
+    "ja": "競馬場の常連",
+    "zh-CN": "马场常客",
+    "zh-TW": "馬場常客"
+  },
+  "askhello": {
+    "ko": "지연이 계약서에서 주소를 가리고 사진을 보냈다. “제 이름이 여기 찍히니까 이제 좀 실감 나네요.”",
+    "en": "Jiyeon covered the address on a contract for the photo. “Seeing my name on there makes it real.”",
+    "ja": "住所を隠した契約書の写真が届いた。「自分の名前が載ってると、やっと実感が湧きますね」",
+    "zh-CN": "Jiyeon拍了张遮住地址的合同照。“看着上面印着自己的名字，总算有了实感。”",
+    "zh-TW": "Jiyeon拍了張遮住地址的合約照。「看著上面印著自己的名字，總算有了實感。」"
+  },
+  "cheer": {
+    "ko": "“그 부분만 크게 찍어 봐요.”",
+    "en": "“Can I get a close-up of your name?”",
+    "ja": "「そこだけ大きく撮ってみて」",
+    "zh-CN": "“把名字那儿放大拍一张吧。”",
+    "zh-TW": "「把名字那裡放大拍一張吧。」"
+  },
+  "didcheer": {
+    "ko": "한지연. 딱 세 글자만 화면 가득 왔다. 잠시 뒤 웃는 얼굴이 하나 더 왔다.",
+    "en": "Han Jiyeon. Her name filled the screen. A moment later, a smiley.",
+    "ja": "ハン・ジヨン。画面いっぱいの名前のあとに、笑顔の絵文字が一つ。",
+    "zh-CN": "Han Jiyeon。她的名字占满了屏幕。过了一会儿又来了个笑脸。",
+    "zh-TW": "Han Jiyeon。她的名字占滿了螢幕。過了一會兒又來了個笑臉。"
+  },
+  "asksound": {
+    "ko": "“오빠, 지금 통화 돼요? 오늘 종일 집만 여섯 군데 봤어요. 일 얘기는 딱 한 마디도 하기 싫어요.”",
+    "en": "“Can you talk? I showed six places today. I don’t want to say another word about work.”",
+    "ja": "「今、話せます？　今日だけで六軒も案内したから、仕事の話はもう一言もしたくないです」",
+    "zh-CN": "“哥，能说会儿话吗？今天带人看了六套房，一句工作的事都不想再说了。”",
+    "zh-TW": "「哥，能說會兒話嗎？今天帶人看了六間房，一句工作的事都不想再說了。」"
+  },
+  "call": {
+    "ko": "전화를 걸어 창문을 연다",
+    "en": "Call and open the window",
+    "ja": "電話をかけて窓を開ける",
+    "zh-CN": "打电话，推开窗",
+    "zh-TW": "打電話，推開窗"
+  },
+  "letter": {
+    "ko": "오늘 웃긴 일을 문자로 보낸다",
+    "en": "Text her about my day",
+    "ja": "今日笑った話を送る",
+    "zh-CN": "把今天的笑话发给她",
+    "zh-TW": "傳訊息講今天的趣事"
+  },
+  "didcall": {
+    "ko": "“버스 소리 들려요?” 지연도 창문을 열었다. 두 도시에서 동시에 신호가 바뀌었다. “어, 우리 쪽이 먼저 출발했어요.”",
+    "en": "“Hear that bus?” She opened her window too. Two lights turned green. “Ha! Ours got away first.”",
+    "ja": "「バスの音、聞こえます？」向こうでも窓が開いた。二つの街で信号が変わる。「あ、こっちが先に出ましたよ」",
+    "zh-CN": "“听到公交车了吗？”她也开了窗。两座城的灯同时变绿。“哎，我们这边先开走了。”",
+    "zh-TW": "「聽到公車了嗎？」她也開了窗。兩座城的燈同時變綠。「欸，我們這邊先開走了。」"
+  },
+  "didletter": {
+    "ko": "‘방금 버스에서 내리면서 기사님한테 잘 먹었습니다 그랬어요.’ 한참 뒤에 답장이 왔다. ‘아, 내일 그 버스 어떻게 타요.’",
+    "en": "“I got off the bus and thanked the driver for the meal.” A minute later she wrote, “How are you ever getting back on that bus?”",
+    "ja": "「バスを降りる時、運転手さんにごちそうさまって言っちゃった」しばらくして返信。「明日どうやって乗るんですか」",
+    "zh-CN": "“下车时我对司机说了句多谢款待。”好一会儿她才回。“明天你还怎么坐这班车啊。”",
+    "zh-TW": "「下車時我對司機說了句多謝招待。」好一會兒她才回。「明天你還怎麼搭這班車啊。」"
+  },
+  "echocall": {
+    "ko": "‘오늘은 서울이 이겼어요?’ 버스 정류장 사진이 왔다.",
+    "en": "“Did Seoul win today?” A photo of a bus stop followed.",
+    "ja": "「今日はソウルの勝ち？」バス停の写真が届いた。",
+    "zh-CN": "“今天首尔赢了吗？”她发来一张车站的照片。",
+    "zh-TW": "「今天首爾贏了嗎？」她傳來一張站牌的照片。"
+  },
+  "echoletter": {
+    "ko": "‘기사님한테 오늘은 뭐라고 했어요?’",
+    "en": "“What did you say to the driver today?”",
+    "ja": "「今日は運転手さんに何て言いました？」",
+    "zh-CN": "“今天跟司机说什么了？”",
+    "zh-TW": "「今天跟司機說什麼了？」"
+  },
+  "askshare": {
+    "ko": "‘여기 사무실은 아직도 제 목소리가 울려요. 뭐라도 좀 들여놔야겠어요.’",
+    "en": "“My voice still echoes in this office. I need something in here.”",
+    "ja": "「事務所、まだ声が響くんです。何か置かなきゃ」",
+    "zh-CN": "“办公室里说话还有回声，得添点东西了。”",
+    "zh-TW": "「辦公室裡說話還有回音，得添點東西了。」"
+  },
+  "parcel": {
+    "ko": "작은 라디오를 택배로 보낸다",
+    "en": "Mail a little radio",
+    "ja": "小さなラジオを送る",
+    "zh-CN": "寄一台小收音机",
+    "zh-TW": "寄一臺小收音機"
+  },
+  "audio": {
+    "ko": "퇴근길 소리를 녹음해 보낸다",
+    "en": "Send a recording of my walk home",
+    "ja": "帰り道の音を送る",
+    "zh-CN": "录下回家路上的声音",
+    "zh-TW": "錄下回家路上的聲音"
+  },
+  "didparcel": {
+    "ko": "택배 기사님이 주소를 다시 물었다. ‘받는 분이 부동산 맞죠?’ 지연이 처음으로 보내 준 사무실 주소를 한 번 더 읽었다.",
+    "en": "“That’s a real estate office, right?” I read the address to the courier again. She’d just given it to me for the first time.",
+    "ja": "「届け先は不動産屋さんですよね？」初めて教わった事務所の住所を、配達員さんにもう一度読んだ。",
+    "zh-CN": "“收件地址是房产中介，对吧？”我又给快递员念了一遍她第一次发来的办公室地址。",
+    "zh-TW": "「收件地址是房仲公司，對吧？」我又給快遞員唸了一遍她第一次傳來的辦公室地址。"
+  },
+  "didaudio": {
+    "ko": "횡단보도 안내음 뒤로 내 하품까지 들어갔다. 지연은 그 대목만 세 번 들었다고 했다.",
+    "en": "I’d caught myself yawning just after the crossing signal. She said she played that bit three times.",
+    "ja": "横断歩道の音の後にあくびまで入った。そこだけ三回聞いたそうだ。",
+    "zh-CN": "过街提示音后还录进了我的哈欠。她说就那一段听了三遍。",
+    "zh-TW": "過街提示音後還錄進了我的呵欠。她說就那一段聽了三遍。"
+  },
+  "echoparcel": {
+    "ko": "수화기 너머에서 야구 중계가 흘러나왔다. “이거, 끄는 법을 모르겠어요.”",
+    "en": "A baseball game played down the line. “I can’t figure out how to turn it off.”",
+    "ja": "電話の向こうで野球中継が流れていた。「これ、電源どこですか？」",
+    "zh-CN": "电话那头传来棒球解说声。“这个怎么关呀？”",
+    "zh-TW": "電話那頭傳來棒球轉播聲。「這個怎麼關呀？」"
+  },
+  "echoaudio": {
+    "ko": "이번엔 지연의 녹음이 왔다. 셔터를 내리는 소리, 그 뒤로 일부러 크게 하는 하품.",
+    "en": "Her recording this time. A metal shutter rolling down, then an exaggerated yawn.",
+    "ja": "今度は向こうから録音が届いた。シャッターを下ろす音、それからわざと大きなあくび。",
+    "zh-CN": "这次是她发来的录音。卷帘门落下，接着是故意打得很响的哈欠。",
+    "zh-TW": "這次是她傳來的錄音。鐵捲門落下，接著是故意打得很響的呵欠。"
+  },
+  "askdate": {
+    "ko": "“다음 달에 토요일 하루 비어요. 부산 올래요? 차비 부담되면 우리 그냥 같이 저녁 먹어요. 각자 집에서.”",
+    "en": "“I’ve got a Saturday off next month. Come to Busan? If the fare’s too much we could have dinner together, each at home.”",
+    "ja": "「来月、土曜が一日空きます。釜山に来ません？　交通費がきつければ、それぞれの家で一緒に夕飯でも」",
+    "zh-CN": "“下个月有个周六我休息。来釜山吗？车费太贵的话，就在各自家里一起吃顿饭吧。”",
+    "zh-TW": "「下個月有個週六我休息。來釜山嗎？車費太貴的話，就在各自家裡一起吃頓飯吧。」"
+  },
+  "plan": {
+    "ko": "다음 달 부산 약속 잡기",
+    "en": "Plan for Busan next month",
+    "ja": "来月、釜山で会う約束をする",
+    "zh-CN": "约好下个月去釜山",
+    "zh-TW": "約好下個月去釜山"
+  },
+  "screen": {
+    "ko": "오늘 영상으로 저녁 먹기",
+    "en": "Dinner by video tonight",
+    "ja": "今夜ビデオ通話で夕飯",
+    "zh-CN": "今晚视频吃饭",
+    "zh-TW": "今晚視訊吃飯"
+  },
+  "didplan": {
+    "ko": "지연이 토요일에 동그라미를 친 달력 사진을 보냈다. ‘첫차 타면 몇 시에 와요?’",
+    "en": "She sent a photo of the calendar with Saturday circled. “What time will you get here if you catch the first train?”",
+    "ja": "土曜日に丸をつけたカレンダーの写真が届いた。「始発なら何時に着きます？」",
+    "zh-CN": "她发来一张日历照片，把周六圈了起来。“坐第一班车的话，几点到？”",
+    "zh-TW": "她傳來一張月曆照片，把星期六圈了起來。「搭第一班車的話，幾點到？」"
+  },
+  "echoplan": {
+    "ko": "그 토요일은 지나갔다. “다음엔 오기 전에 꼭 연락 줘요. 역에서 기다리게 하지 말고.”",
+    "en": "That Saturday slipped by. “Call before you set out next time. I don’t want to wait at the station again.”",
+    "ja": "あの土曜は過ぎた。「今度は出発前に連絡くださいね。もう駅で待つのは嫌です」",
+    "zh-CN": "那个周六过去了。“下次出发前记得说一声，别让我在车站等了。”",
+    "zh-TW": "那個週六過去了。「下次出發前記得說一聲，別讓我在車站等了。」"
+  },
+  "askplatform": {
+    "ko": "부산행 첫차를 예매하려는데 지연의 문자가 떴다. ‘미안해요. 오후에 계약이 하나 잡혔어요. 그래도 올 거예요?’",
+    "en": "As I went to book the first train she texted. “Sorry, a client booked the afternoon. Would you still come?”",
+    "ja": "釜山行きの始発を予約しようとしたら連絡が来た。「ごめんなさい。午後に契約が入って。それでも来ますか？」",
+    "zh-CN": "正要订去釜山的首班车，她发来消息。“对不起，下午要签合同。你还来吗？”",
+    "zh-TW": "正要訂去釜山的首班車，她傳來訊息。「對不起，下午要簽約。你還來嗎？」"
+  },
+  "walk": {
+    "ko": "첫차로 가서 아침만 같이 먹기",
+    "en": "First train for breakfast",
+    "ja": "始発で朝ごはんを食べに行く",
+    "zh-CN": "坐首班车去吃早饭",
+    "zh-TW": "搭首班車去吃早餐"
+  },
+  "desk": {
+    "ko": "오후에 가서 일 끝날 때까지 기다리기",
+    "en": "Go later and wait for her",
+    "ja": "午後に行って仕事終わりを待つ",
+    "zh-CN": "下午去等她下班",
+    "zh-TW": "下午去等她下班"
+  },
+  "video": {
+    "ko": "표 대신 저녁 영상 통화 약속",
+    "en": "Stay home and call tonight",
+    "ja": "夜にビデオ通話する約束をする",
+    "zh-CN": "改约晚上视频",
+    "zh-TW": "改約晚上視訊"
+  },
+  "didwalk": {
+    "ko": "부산역 앞 국밥집에서 지연이 내 숟가락을 뺏었다. “한 숟갈만요.” 자기 그릇을 보니 다대기를 너무 많이 풀어 놓고 있었다.",
+    "en": "At a soup shop by Busan Station she stole my spoon. “Just one bite.” Her own soup was bright red with chili paste.",
+    "ja": "釜山駅前のクッパ屋でスプーンを取られた。「ひと口だけ」。彼女の器は辛味噌で真っ赤だ。",
+    "zh-CN": "釜山站前的汤饭店里，她抢过我的勺子。“就一口。”她自己那碗辣酱放多了，红通通的。",
+    "zh-TW": "釜山站前的湯飯店裡，她搶過我的湯匙。「就一口。」她自己那碗辣醬放多了，紅通通的。"
+  },
+  "diddesk": {
+    "ko": "부산에 도착하고도 두 시간 더 기다렸다. “화났어요?” 나는 고개를 끄덕였다. 지연이 가방을 내려놨다. “그럼 그 얘기부터 해요.”",
+    "en": "I waited two hours in Busan. “Are you upset?” I nodded. She put her bag down. “Let’s start there, then.”",
+    "ja": "釜山に着いてさらに二時間待った。「怒ってます？」うなずくと、彼女はバッグを置いた。「じゃあ、その話からしましょう」",
+    "zh-CN": "到了釜山又等了两个小时。“生气了吗？”我点点头。她放下包。“那就先说这个吧。”",
+    "zh-TW": "到了釜山又等了兩個小時。「生氣了嗎？」我點點頭。她放下包。「那就先說這個吧。」"
+  },
+  "didscreen": {
+    "ko": "화면을 켜니 지연도 반찬통 뚜껑을 못 열고 있었다. 우리 둘 다 싱크대 모서리에 뚜껑을 대고 두드렸다.",
+    "en": "She was struggling with a lid too. We both tapped our containers on the edge of the sink.",
+    "ja": "画面の向こうでも蓋が開かない。二人で流しの角に蓋を当てて叩いた。",
+    "zh-CN": "她也打不开饭盒。隔着屏幕，两个人一起拿盖子磕水槽边。",
+    "zh-TW": "她也打不開便當盒。隔著螢幕，兩個人一起拿蓋子敲水槽邊。"
+  },
+  "askquiet": {
+    "ko": "마지막 연락에서 두 달을 건너뛰었다. ‘바쁜 건 알아요. 그래도 기다리는 건 힘들어요.’",
+    "en": "Two months went by in silence. “I know you’re busy. Waiting is hard, though.”",
+    "ja": "連絡しないまま二か月が過ぎた。「忙しいのはわかるけど、待つのはつらいです」",
+    "zh-CN": "两个月没联系了。“我知道你忙，可等着也挺难受的。”",
+    "zh-TW": "兩個月沒聯絡了。「我知道你忙，可等著也挺難受的。」"
+  },
+  "resume": {
+    "ko": "기다리게 해서 미안하다고 전화하기",
+    "en": "Call and apologize",
+    "ja": "電話で待たせたことを謝る",
+    "zh-CN": "打电话道歉",
+    "zh-TW": "打電話道歉"
+  },
+  "space": {
+    "ko": "당분간 약속을 잡지 않기로 한다",
+    "en": "Stop making plans for now",
+    "ja": "しばらく予定を入れない",
+    "zh-CN": "暂时不再约见面",
+    "zh-TW": "暫時不再約見面"
+  },
+  "didresume": {
+    "ko": "“다음엔 늦으면 늦는다고 한 줄만 보내요.” 달력에 다음 통화 날짜를 같이 적었다.",
+    "en": "“Next time just tell me you’ll be late.” We picked a day to call again.",
+    "ja": "「次は遅れるって一言だけでも送って」次に電話する日を一緒に決めた。",
+    "zh-CN": "“下次晚了就说一声。”我们一起定了下次通话的日子。",
+    "zh-TW": "「下次晚了就說一聲。」我們一起訂了下次通話的日子。"
+  },
+  "didspace": {
+    "ko": "“네. 저도 이제 토요일은 비워 두지 않을게요.” 부산행 열차 조회 화면을 닫았다.",
+    "en": "“Okay. I’ll stop keeping Saturdays free.” I closed the train timetable.",
+    "ja": "「わかりました。私も土曜を空けておくのはやめますね」時刻表を閉じた。",
+    "zh-CN": "“好，我也不留着周六了。”我关掉了列车时刻表。",
+    "zh-TW": "「好，我也不留著週六了。」我關掉了列車時刻表。"
+  },
+  "echowalk": {
+    "ko": "‘그 집 다대기는 반만. 메모했어요.’",
+    "en": "“Half the chili paste next time. Made a note.”",
+    "ja": "「辛味噌は半分。メモしました」",
+    "zh-CN": "“辣酱只放一半。记下了。”",
+    "zh-TW": "「辣醬只放一半。記下了。」"
+  },
+  "echodesk": {
+    "ko": "‘기다리면서 왜 화났는지 말해 줘서 고마워요.’",
+    "en": "“Thanks for telling me how it felt to wait.”",
+    "ja": "「待ってた時の気持ち、話してくれてありがとう」",
+    "zh-CN": "“谢谢你肯说等我的时候是什么心情。”",
+    "zh-TW": "「謝謝你肯說等我的時候是什麼心情。」"
+  },
+  "echovideo": {
+    "ko": "‘오늘은 뚜껑 미리 열어 놨어요.’",
+    "en": "“I opened the lid early today.”",
+    "ja": "「今日は先に蓋を開けておきました」",
+    "zh-CN": "“今天提前把盖子打开了。”",
+    "zh-TW": "「今天先把蓋子打開了。」"
+  },
+  "askafter": {
+    "ko": "“우리 또 언제 봐요?” 잠깐 뜸을 들이더니 지연이 덧붙였다. “아, 얼굴 말고요. 영상으로요.”",
+    "en": "“When can I see you again?” A pause. “I mean on video.”",
+    "ja": "「次、いつ会えます？　あ、ビデオ通話で、ですよ」",
+    "zh-CN": "“下次什么时候见？”她顿了顿。“我是说视频。”",
+    "zh-TW": "「下次什麼時候見？」她頓了頓。「我是說視訊。」"
+  },
+  "home": {
+    "ko": "막차 타고 집에 가는 길에",
+    "en": "On the last bus home",
+    "ja": "終バスで帰る時",
+    "zh-CN": "坐末班车回家时",
+    "zh-TW": "搭末班車回家時"
+  },
+  "morning": {
+    "ko": "내일 아침 눈 뜨자마자",
+    "en": "First thing tomorrow",
+    "ja": "明日、起きたらすぐ",
+    "zh-CN": "明早一睁眼",
+    "zh-TW": "明早一睜眼"
+  },
+  "didhome": {
+    "ko": "“창밖 좀 보여 줘요.” 휴대폰을 돌렸다. 지연이 서울 버스 정류장 이름을 나보다 먼저 읽었다.",
+    "en": "“Show me the view.” I turned my phone around. She read the Seoul bus stop sign before I could.",
+    "ja": "「外、見せて」スマホを返すと、彼女が先にソウルのバス停の名前を読んだ。",
+    "zh-CN": "“让我看看窗外。”我转过手机。她抢先念出了首尔的站名。",
+    "zh-TW": "「讓我看看窗外。」我轉過手機。她搶先唸出了首爾的站名。"
+  },
+  "didmorning": {
+    "ko": "“저도 세수 안 할 거예요. 오빠도 하지 마요.” 알람 이름을 ‘세수 금지’로 바꿨다.",
+    "en": "“No washing up first. Neither of us.” I renamed my alarm ‘Don’t wash face’.",
+    "ja": "「私も顔洗わないから、そっちも洗わないでね」アラームの名前を「洗顔禁止」にした。",
+    "zh-CN": "“我也不洗脸，哥你也不许洗。”我把闹钟名字改成了“不许洗脸”。",
+    "zh-TW": "「我也不洗臉，哥你也不許洗。」我把鬧鐘名字改成了「不許洗臉」。"
+  },
+  "askopening": {
+    "ko": "서울 사무실은 다음 달에 문을 연다. 지연은 아직 부산에서 짐을 싸고 있다.",
+    "en": "The Seoul office opens next month. Jiyeon is still packing in Busan.",
+    "ja": "ソウルの事務所は来月からだ。ジヨンはまだ釜山で荷造り中だ。",
+    "zh-CN": "首尔分店下个月才开，Jiyeon还在釜山收拾东西。",
+    "zh-TW": "首爾分店下個月才開，Jiyeon還在釜山收拾東西。"
+  },
+  "key": {
+    "ko": "첫날에 필요한 게 있는지 묻기",
+    "en": "Ask what she needs on day one",
+    "ja": "初日に必要なものを聞く",
+    "zh-CN": "问她第一天需要什么",
+    "zh-TW": "問她第一天需要什麼"
+  },
+  "didkey": {
+    "ko": "“가위. 상자마다 테이프를 붙이고 보니까 가위까지 안에 넣었어.”",
+    "en": "“Scissors. I taped up every box with the scissors inside.”",
+    "ja": "「ハサミ。箱に全部テープ貼ってから、中に入れたのに気づいた」",
+    "zh-CN": "“剪刀。封完箱才发现剪刀也装进去了。”",
+    "zh-TW": "「剪刀。封完箱才發現剪刀也裝進去了。」"
+  },
+  "askpost": {
+    "ko": "‘오빠, 올해 마지막 저녁은 뭐 먹어요?’",
+    "en": "“What’s for the last dinner of the year?”",
+    "ja": "「今年最後の晩ごはん、何にします？」",
+    "zh-CN": "“哥，今年最后一顿晚饭吃什么？”",
+    "zh-TW": "「哥，今年最後一頓晚飯吃什麼？」"
+  },
+  "answer": {
+    "ko": "저녁 사진 보내기",
+    "en": "Send a dinner photo",
+    "ja": "夕食の写真を送る",
+    "zh-CN": "发晚餐照片",
+    "zh-TW": "傳晚餐照片"
+  },
+  "didanswer": {
+    "ko": "‘저도 한 입만요.’ 사진 위에 숟가락 하나가 그려져 돌아왔다.",
+    "en": "“Save me a bite.” She sent the photo back with a spoon drawn on it.",
+    "ja": "「ひと口ください」スプーンを描き足した写真が返ってきた。",
+    "zh-CN": "“给我留一口。”她在照片上画了把勺子发了回来。",
+    "zh-TW": "「給我留一口。」她在照片上畫了把湯匙傳了回來。"
+  },
+  "returnwalk": {
+    "ko": "‘서울에도 그 국밥집 있어요? 이번에도 한 입만 줘요.’",
+    "en": "“Do they have that soup in Seoul? Think you can keep me out of your bowl this time?”",
+    "ja": "「ソウルにもあのクッパ、あります？　今度は取られない自信ありますか？」",
+    "zh-CN": "“首尔有那家汤饭吗？这次有信心守住自己的碗吗？”",
+    "zh-TW": "「首爾有那家湯飯嗎？這次有信心守住自己的碗嗎？」"
+  },
+  "returndesk": {
+    "ko": "‘이번엔 제가 기다릴게요. 오빠 있는 데로 갈게요.’",
+    "en": "“My turn to wait. I’ll come to you.”",
+    "ja": "「今度は私が待ちます。そっちまで行きますね」",
+    "zh-CN": "“这次换我等你。我去找你。”",
+    "zh-TW": "「這次換我等你。我去找你。」"
+  },
+  "returnvideo": {
+    "ko": "‘반찬통 하나 가져갈게요. 이번엔 오빠가 열어 줘요.’",
+    "en": "“I’m bringing a lunch box. Your turn to get the lid off.”",
+    "ja": "「おかずを持っていきます。今度は蓋を開けてくださいね」",
+    "zh-CN": "“我带个饭盒，这回你帮我开。”",
+    "zh-TW": "「我帶個便當盒，這回你幫我開。」"
+  },
+  "endwalk": {
+    "ko": "부산에서 돌아온 뒤로 국밥이 나오면 나는 맵지 않은 쪽을 지연 앞으로 밀었다.",
+    "en": "After Busan, I always slid the milder bowl of soup over to Jiyeon.",
+    "ja": "釜山に行って以来、クッパが来ると辛くない方をジヨンの前に置いた。",
+    "zh-CN": "从釜山回来后，每次吃汤饭我都会把不辣的那碗推到她面前。",
+    "zh-TW": "從釜山回來後，每次吃湯飯我都會把不辣的那碗推到她面前。"
+  },
+  "enddesk": {
+    "ko": "지연은 늦는 날이면 몇 시까지 기다릴 수 있느냐고 먼저 물었다. 부산에서 실컷 다투고 생긴 습관이었다.",
+    "en": "When she ran late she’d ask how long I could wait. We’d worked that out the hard way in Busan.",
+    "ja": "遅れる日は、何時まで待てるか先に聞いてくれた。釜山で大げんかしてからの習慣だ。",
+    "zh-CN": "迟到时她会先问我能等到几点。那是在釜山吵过一架后养成的习惯。",
+    "zh-TW": "遲到時她會先問我能等到幾點。那是在釜山吵過一架後養成的習慣。"
+  },
+  "endvideo": {
+    "ko": "우리가 처음 맞춰 산 건 비싼 반지도 시계도 아니었다. 한 손으로 열리는 반찬통 두 개였다.",
+    "en": "The first matching things we bought were two lunch boxes with lids you could open one-handed.",
+    "ja": "二人で初めて揃えたのは片手で開く保存容器だった。",
+    "zh-CN": "我们买的第一对同款，是两个单手就能打开的饭盒。",
+    "zh-TW": "我們買的第一對同款，是兩個單手就能打開的便當盒。"
+  },
+  "askdaeun": {
+    "ko": "“민준 씨, 저 퇴근했어요. 밖에서 잠깐 볼래요?”",
+    "en": "“Meet me outside, Minjun. I’m off the clock.”",
+    "ja": "「ミンジュンさん、今日は外で会いましょ。もう仕事終わりました」",
+    "zh-CN": "“Minjun，今天在外面见吧，我下班了。”",
+    "zh-TW": "「Minjun，今天在外面見吧，我下班了。」"
+  },
+  "diddaeun": {
+    "ko": "다은은 자판기 앞에서 한참을 골랐다. “뒤에 줄 안 서니까 되게 좋다.”",
+    "en": "Daeun took her time at the vending machine. “It’s nice when nobody’s in line.”",
+    "ja": "ダウンは自販機の前でじっくり選んだ。「後ろに人が並ばないって、いいね」",
+    "zh-CN": "Daeun在自动售货机前挑了好久。“后面没人排队，真好。”",
+    "zh-TW": "Daeun在販賣機前挑了好久。「後面沒人排隊，真好。」"
+  },
+  "asklunch": {
+    "ko": "다은이 전에 사진으로 보여 준 창가 자리다. ‘오늘은 여기서 같이 먹어요.’",
+    "en": "The window seat from Daeun’s photo. “Have lunch with me here today?”",
+    "ja": "前に写真で見た窓際の席だ。「今日はここで一緒に食べましょう」",
+    "zh-CN": "是Daeun照片里的窗边座位。“今天一起在这儿吃吧。”",
+    "zh-TW": "是Daeun照片裡的窗邊座位。「今天一起在這裡吃吧。」"
+  },
+  "didlunch": {
+    "ko": "“이제야 두 명 다 나왔네요.” 유리창에 비친 우리를 다은이 찍었다.",
+    "en": "“Got us both this time.” Daeun took a photo of our reflection.",
+    "ja": "「やっと二人とも入った」ダウンが窓に映る二人を撮った。",
+    "zh-CN": "“这次终于拍全了。”她拍下窗上两个人的倒影。",
+    "zh-TW": "「這次終於拍全了。」她拍下窗上兩個人的倒影。"
+  },
+  "askdaeunPhone": {
+    "ko": "“오늘은 만나기 어려워요. 문자로 얘기해도 돼요?”",
+    "en": "“I can’t meet today. Can we text?”",
+    "ja": "「今日は会えそうにないです。メッセージでもいい？」",
+    "zh-CN": "“今天见不了，发消息聊好吗？”",
+    "zh-TW": "「今天見不了，傳訊息聊好嗎？」"
+  },
+  "diddaeunPhone": {
+    "ko": "‘천천히 답해요.’ 쓰고 지우기를 몇 번 하던 다은이 ‘고마워요’ 한마디를 보냈다.",
+    "en": "“Take your time.” I watched the typing dots come and go. “Thank you.”",
+    "ja": "「返事はゆっくりでいいよ」入力中の表示が何度か消えて、「ありがとう」と届いた。",
+    "zh-CN": "“慢慢回吧。”输入提示闪了好几次。她回了句“谢谢”。",
+    "zh-TW": "「慢慢回吧。」輸入提示閃了好幾次。她回了句「謝謝」。"
+  },
+  "askjiyeon": {
+    "ko": "“서울 사무실 근처인데, 길 좀 같이 찾아줄래?”",
+    "en": "“I’m by the Seoul office. Help me find my way?”",
+    "ja": "「ソウルの事務所の近くなんだけど、道を一緒に探してくれる？」",
+    "zh-CN": "“我在首尔办公室附近，陪我找找路？”",
+    "zh-TW": "「我在首爾辦公室附近，陪我找找路？」"
+  },
+  "didjiyeon": {
+    "ko": "작은 문구점 앞에서 지연이 멈췄다. “여기 있다. 하루 종일 가위 빌리러 다녔어.”",
+    "en": "She stopped at a stationery shop. “There! I’ve spent all day trying to borrow scissors.”",
+    "ja": "文具店の前で足が止まった。「あった。一日中ハサミ借りようとしてたの」",
+    "zh-CN": "她在文具店前停下。“找到了。找人借剪刀找了一天。”",
+    "zh-TW": "她在文具店前停下。「找到了。找人借剪刀找了一天。」"
+  },
+  "askfather": {
+    "ko": "창원에서 부재중 전화가 왔다. 한 번 울리고 끊겼다.",
+    "en": "A missed call from Changwon. Just one ring.",
+    "ja": "昌原から着信が一度鳴って切れた。",
+    "zh-CN": "昌原来的电话，只响了一声。",
+    "zh-TW": "昌原來的電話，只響了一聲。"
+  },
+  "didfather": {
+    "ko": "“잘못 눌렀다.” 끊으려니까 아버지가 급히 물었다. “근데 니 밥은?”",
+    "en": "“Wrong button.” I went to hang up. “Wait, have you eaten?”",
+    "ja": "「押し間違えた」切ろうとすると「で、飯は？」と慌てて聞かれた。",
+    "zh-CN": "“按错了。”正要挂，他急忙问：“吃饭没？”",
+    "zh-TW": "「按錯了。」正要掛，他急忙問：「吃飯沒？」"
+  },
+  "askcare": {
+    "ko": "어머니가 병실에 계신다. 아버지가 깨시면 전해 달라고 할까.",
+    "en": "Mum is in the ward. Should I leave a message for Dad?",
+    "ja": "母が病室にいる。父が起きたら伝えてもらおうか。",
+    "zh-CN": "妈妈在病房。给爸爸留句话吧。",
+    "zh-TW": "媽媽在病房。給爸爸留句話吧。"
+  },
+  "didcare": {
+    "ko": "‘아버지가 듣고 고개 끄덕이셨다.’ 어머니에게서 문자가 왔다.",
+    "en": "Mum texted back. “He heard you. He nodded.”",
+    "ja": "母から「聞いたらうなずいてたよ」と返事が来た。",
+    "zh-CN": "妈妈回了消息。“他听见了，点了点头。”",
+    "zh-TW": "媽媽回了訊息。「他聽見了，點了點頭。」"
+  },
+  "askmother": {
+    "ko": "어머니가 멸치 한 봉지 사진을 보내셨다. ‘큰 거? 작은 거?’",
+    "en": "Mum sent a photo of dried anchovies. “Big ones or small?”",
+    "ja": "母から煮干しの写真。「大きいの？　小さいの？」",
+    "zh-CN": "妈妈发来小鱼干的照片。“要大的还是小的？”",
+    "zh-TW": "媽媽傳來小魚乾的照片。「要大的還是小的？」"
+  },
+  "didmother": {
+    "ko": "‘작은 거요.’ 그제야 어머니가 전화를 거셨다. “내 그럴 줄 알았다.”",
+    "en": "“Small.” The phone rang. “I knew it.”",
+    "ja": "「小さいの」すぐに電話が鳴った。「やっぱりね」",
+    "zh-CN": "“小的。”她随即打来电话。“我就知道。”",
+    "zh-TW": "「小的。」她隨即打來電話。「我就知道。」"
+  },
+  "askhyunsu": {
+    "ko": "현수가 공용 주방에서 물었다. “형, 냄비 하나 더 있어요?”",
+    "en": "Hyunsu called from the shared kitchen. “Got another pot?”",
+    "ja": "共同キッチンからヒョンスの声。「兄さん、鍋もう一つある？」",
+    "zh-CN": "Hyunsu从公用厨房喊我。“哥，还有锅吗？”",
+    "zh-TW": "Hyunsu從共用廚房喊我。「哥，還有鍋嗎？」"
+  },
+  "didhyunsu": {
+    "ko": "라면은 한 봉지였다. “형은 면 좀 덜 익은 거 좋아하잖아요.”",
+    "en": "One packet of noodles. “You like yours a bit firmer, right?”",
+    "ja": "ラーメンは一袋。「兄さん、麺は硬めが好きでしょ」",
+    "zh-CN": "拉面就一包。“哥，你喜欢面硬一点嘛。”",
+    "zh-TW": "泡麵就一包。「哥，你喜歡麵硬一點嘛。」"
+  },
+  "askhyunsuPhone": {
+    "ko": "‘형, 옛날에 먹던 라면 이름 뭐였죠?’",
+    "en": "“What was that ramyeon we used to eat?”",
+    "ja": "「兄さん、前に食べてたラーメン、何だっけ？」",
+    "zh-CN": "“哥，以前吃的拉面叫什么来着？”",
+    "zh-TW": "「哥，以前吃的泡麵叫什麼來著？」"
+  },
+  "didhyunsuPhone": {
+    "ko": "봉지 색깔만 말했는데 바로 사진이 왔다. ‘이거 맞죠?’",
+    "en": "I told him the color. A photo came right back. “This one?”",
+    "ja": "袋の色を教えたらすぐ写真が来た。「これだよね？」",
+    "zh-CN": "只说了包装颜色，他马上发来照片。“这个吧？”",
+    "zh-TW": "只說了包裝顏色，他馬上傳來照片。「這個吧？」"
+  },
+  "askjaehyuk": {
+    "ko": "재혁이 역 앞에서 보자고 했다. ‘오늘은 진짜 밥 얘기만.’",
+    "en": "Jaehyuk wants to meet by the station. “Just dinner. Promise.”",
+    "ja": "ジェヒョクから「駅前で飯でも。今日は本当に飯だけ」",
+    "zh-CN": "Jaehyuk约我在站前见。“今天真的只吃饭。”",
+    "zh-TW": "Jaehyuk約我在站前見。「今天真的只吃飯。」"
+  },
+  "didjaehyuk": {
+    "ko": "재혁이 입을 열자마자 내가 말했다. “밥 얘기만.” 메뉴판 뒤에서 웃음소리가 났다.",
+    "en": "“Just dinner,” I said as he opened his mouth. He laughed behind the menu.",
+    "ja": "口を開いた途端「飯だけな」と言うと、メニューの裏で笑った。",
+    "zh-CN": "他刚张嘴我就说：“只吃饭。”菜单后面传来笑声。",
+    "zh-TW": "他剛張嘴我就說：「只吃飯。」菜單後面傳來笑聲。"
+  },
+  "askjaehyukPhone": {
+    "ko": "‘얼굴 좀 보자.’ 재혁에게서 또 문자가 왔다.",
+    "en": "“Let’s meet.” Another message from Jaehyuk.",
+    "ja": "「ちょっと会おうぜ」またジェヒョクからだ。",
+    "zh-CN": "“见一面吧。”Jaehyuk又发来消息。",
+    "zh-TW": "「見一面吧。」Jaehyuk又傳來訊息。"
+  },
+  "didjaehyukPhone": {
+    "ko": "‘무슨 일인지 먼저 말해.’ 읽음 표시는 떴지만 답장은 없었다.",
+    "en": "“Tell me what it’s about first.” Read. No reply.",
+    "ja": "「用件を先に言えよ」既読はついた。返事はない。",
+    "zh-CN": "“先说什么事。”已读，没回。",
+    "zh-TW": "「先說什麼事。」已讀，沒回。"
+  },
+  "asksangchul": {
+    "ko": "상철이 찻집 위치를 보냈다. ‘잠깐 시간 되나?’",
+    "en": "Sangchul sent a teahouse address. “Got a minute?”",
+    "ja": "サンチョルから喫茶店の住所が届いた。「少し時間あるか」",
+    "zh-CN": "Sangchul发来茶馆地址。“有空吗？”",
+    "zh-TW": "Sangchul傳來茶館地址。「有空嗎？」"
+  },
+  "didsangchul": {
+    "ko": "“봉투는 안 받겠습니다.” 상철이 안경집을 꺼내다 말고 손을 멈췄다.",
+    "en": "“I won’t take an envelope.” He paused, halfway through pulling out his glasses case.",
+    "ja": "「封筒なら受け取りません」眼鏡ケースを出しかけた手が止まった。",
+    "zh-CN": "“信封我不收。”他掏眼镜盒的手停了下来。",
+    "zh-TW": "「信封我不收。」他掏眼鏡盒的手停了下來。"
+  },
+  "asksangchulPhone": {
+    "ko": "상철이 만나자고 했다. 직접 갈 마음은 들지 않았다.",
+    "en": "Sangchul wanted to meet. I wasn’t ready.",
+    "ja": "会いたいと連絡が来た。まだ会う気にはなれない。",
+    "zh-CN": "他说想见面，我还不想去。",
+    "zh-TW": "他說想見面，我還不想去。"
+  },
+  "didsangchulPhone": {
+    "ko": "‘말씀하실 게 있으면 문자로 남겨 주세요.’",
+    "en": "“Please put it in writing.”",
+    "ja": "「お話はメッセージでお願いします」",
+    "zh-CN": "“有事请发短信。”",
+    "zh-TW": "「有事請傳訊息。」"
+  },
+  "askminseo": {
+    "ko": "민서가 점심 산책에 불렀다. ‘구두는 두고 와요.’",
+    "en": "Minseo invited me for a lunchtime walk. “Wear comfortable shoes.”",
+    "ja": "ミンソから昼休みの散歩のお誘い。「革靴は置いてきて」",
+    "zh-CN": "Minseo约我午休散步。“别穿皮鞋。”",
+    "zh-TW": "Minseo約我午休散步。「別穿皮鞋。」"
+  },
+  "didminseo": {
+    "ko": "빌딩 세 채를 돌았다. 마지막 바퀴에는 민서가 먼저 걸음을 늦췄다.",
+    "en": "Three office blocks. On the last lap she slowed down first.",
+    "ja": "ビル三棟を回った。最後は彼女が先にペースを落とした。",
+    "zh-CN": "绕过三栋楼，最后一圈她先慢了下来。",
+    "zh-TW": "繞過三棟樓，最後一圈她先慢了下來。"
+  },
+  "askgoshiwon_owner": {
+    "ko": "원장님이 복도에서 빈 반찬통을 찾으신다.",
+    "en": "The manager is looking for a missing food container.",
+    "ja": "寮長さんが廊下で空の容器を探している。",
+    "zh-CN": "管理员在走廊里找空饭盒。",
+    "zh-TW": "管理員在走廊裡找空飯盒。"
+  },
+  "didgoshiwon_owner": {
+    "ko": "깨끗이 씻어 내밀었더니 그 자리에서 또 채워 주셨다.",
+    "en": "I brought it back clean. She filled it up again on the spot.",
+    "ja": "洗って返したら、その場でまたいっぱいにしてくれた。",
+    "zh-CN": "洗干净还回去，她当场又装满了。",
+    "zh-TW": "洗乾淨還回去，她當場又裝滿了。"
+  },
+  "askboss": {
+    "ko": "“커피 한잔할까?” 팀장이 종이컵을 두 개 뽑았다.",
+    "en": "“Coffee?” The team lead pulled out two cups.",
+    "ja": "「コーヒーでも？」チーム長が紙コップを二つ取った。",
+    "zh-CN": "“喝咖啡吗？”组长拿了两个纸杯。",
+    "zh-TW": "「喝咖啡嗎？」組長拿了兩個紙杯。"
+  },
+  "didboss": {
+    "ko": "“퇴근부터 찍고 오겠습니다.” 그 말에 팀장이 시계를 봤다.",
+    "en": "“Let me clock out first.” He checked his watch.",
+    "ja": "「先に退勤を打ってきます」チーム長が時計を見た。",
+    "zh-CN": "“我先去打下班卡。”组长看了眼表。",
+    "zh-TW": "「我先去打下班卡。」組長看了眼錶。"
+  },
+  "askcafe_investor": {
+    "ko": "카페의 남자가 맞은편 의자를 뺐다.",
+    "en": "The man at the café pulled out a chair.",
+    "ja": "カフェの男が向かいの椅子を引いた。",
+    "zh-CN": "咖啡馆里的男人拉开对面的椅子。",
+    "zh-TW": "咖啡館裡的男人拉開對面的椅子。"
+  },
+  "didcafe_investor": {
+    "ko": "“오늘은 시세 얘기 말고요.” 그가 뒤집어 놓은 휴대폰이 계속 울렸다.",
+    "en": "“No prices today.” His phone kept buzzing facedown.",
+    "ja": "「今日は相場の話はなしで」伏せた携帯が鳴り続けた。",
+    "zh-CN": "“今天不聊行情。”他扣着的手机一直响。",
+    "zh-TW": "「今天不聊行情。」他倒扣的手機一直響。"
+  },
+  "askcafe_broker_kim": {
+    "ko": "김 부장이 급히 전화해 달라고 했다.",
+    "en": "Manager Kim wants a call right away.",
+    "ja": "キム部長から至急電話がほしいと連絡が来た。",
+    "zh-CN": "金部长让我赶紧回电。",
+    "zh-TW": "金部長要我趕緊回電。"
+  },
+  "didcafe_broker_kim": {
+    "ko": "‘자료부터 보내 주세요.’ 전화벨이 멎었다.",
+    "en": "“Send the documents first.” The ringing stopped.",
+    "ja": "「先に資料をお願いします」呼び出し音が止まった。",
+    "zh-CN": "“请先发资料。”铃声停了。",
+    "zh-TW": "「請先傳資料。」鈴聲停了。"
+  },
+  "askhousing_counselor": {
+    "ko": "상담사가 방을 더 알아볼 건지 물었다.",
+    "en": "The counselor asked if I was still looking for a room.",
+    "ja": "相談員から部屋探しを続けるか聞かれた。",
+    "zh-CN": "顾问问我还找不找房。",
+    "zh-TW": "顧問問我還找不找房。"
+  },
+  "didhousing_counselor": {
+    "ko": "관리비에 뭐가 포함되는지부터 물었다. 이번엔 내가 먼저였다.",
+    "en": "This time I asked first. What did the building fee cover?",
+    "ja": "今度は先に、管理費に何が含まれるのか聞いた。",
+    "zh-CN": "这次我先问了管理费都包括什么。",
+    "zh-TW": "這次我先問了管理費都包括什麼。"
+  },
+  "askseongjun": {
+    "ko": "성준에게서 청첩장 사진이 왔다. 낯익은 이름이다.",
+    "en": "Seongjun sent a wedding invitation. I knew the name.",
+    "ja": "ソンジュンが送ってきた招待状に見覚えのある名前があった。",
+    "zh-CN": "Seongjun发来喜帖照片。名字很眼熟。",
+    "zh-TW": "Seongjun傳來喜帖照片。名字很眼熟。"
+  },
+  "didseongjun": {
+    "ko": "‘너는 가냐?’ 똑같은 문자가 동시에 오갔다.",
+    "en": "“You going?” We both sent it at once.",
+    "ja": "「行く？」同じ言葉がすれ違った。",
+    "zh-CN": "“你去吗？”两个人同时发出同一句话。",
+    "zh-TW": "「你去嗎？」兩個人同時送出同一句話。"
+  },
+  "askjaewon": {
+    "ko": "재원이 통화할 수 있냐고 물었다.",
+    "en": "Jaewon asked if I could talk.",
+    "ja": "ジェウォンが電話できるか聞いてきた。",
+    "zh-CN": "Jaewon问能不能通电话。",
+    "zh-TW": "Jaewon問能不能通電話。"
+  },
+  "didjaewon": {
+    "ko": "전화를 걸자 “이제 잘 들리네요” 하며 웃었다.",
+    "en": "“That’s clearer,” he laughed when I called.",
+    "ja": "電話をかけると「今度はよく聞こえる」と笑った。",
+    "zh-CN": "我打过去，他笑着说：“这下听清了。”",
+    "zh-TW": "我打過去，他笑著說：「這下聽清了。」"
+  },
+  "askmentor": {
+    "ko": "‘오늘도 과천 오나?’",
+    "en": "“Coming to Gwacheon today?”",
+    "ja": "「今日も果川に来るか？」",
+    "zh-CN": "“今天还来果川吗？”",
+    "zh-TW": "「今天還來果川嗎？」"
+  },
+  "didmentor": {
+    "ko": "‘오늘은 쉽니다.’ 경주가 다 끝날 무렵에야 ‘잘했다’는 답장이 왔다.",
+    "en": "“Taking the day off.” His “Good” arrived after the last race.",
+    "ja": "「今日は休みます」最終レースの後に「それでいい」と返ってきた。",
+    "zh-CN": "“今天休息。”到最后一场结束才收到一句“好”。",
+    "zh-TW": "「今天休息。」到最後一場結束才收到一句「好」。"
+  },
+  "name_mother": {
+    "ko": "어머니",
+    "en": "Mother",
+    "ja": "母",
+    "zh-CN": "母亲",
+    "zh-TW": "母親"
+  },
+  "name_seongjun": {
+    "ko": "박성준",
+    "en": "Park Seongjun",
+    "ja": "パク・ソンジュン",
+    "zh-CN": "Park Seongjun",
+    "zh-TW": "Park Seongjun"
+  },
+  "name_minseo": {
+    "ko": "이민서",
+    "en": "Lee Minseo",
+    "ja": "イ・ミンソ",
+    "zh-CN": "Lee Minseo",
+    "zh-TW": "Lee Minseo"
+  },
+  "name_boss": {
+    "ko": "팀장",
+    "en": "Team Lead",
+    "ja": "チーム長",
+    "zh-CN": "组长",
+    "zh-TW": "組長"
+  },
+  "name_jaewon": {
+    "ko": "박재원",
+    "en": "Park Jaewon",
+    "ja": "パク・ジェウォン",
+    "zh-CN": "Park Jaewon",
+    "zh-TW": "Park Jaewon"
+  },
+  "name_goshiwon_owner": {
+    "ko": "고시원 원장",
+    "en": "Goshiwon Manager",
+    "ja": "コシウォンの寮長",
+    "zh-CN": "考试院管理员",
+    "zh-TW": "考試院管理員"
+  },
+  "name_cafe_broker_kim": {
+    "ko": "김 부장",
+    "en": "Manager Kim",
+    "ja": "キム部長",
+    "zh-CN": "金部长",
+    "zh-TW": "金部長"
+  },
+  "name_housing_counselor": {
+    "ko": "주거복지 상담사",
+    "en": "Housing Counselor",
+    "ja": "住宅相談員",
+    "zh-CN": "住房顾问",
+    "zh-TW": "住宅顧問"
+  },
+  "askarrival": {
+    "ko": "대화창 맨 아래에 지연이 보낸 부산행 표 사진이 있다. 벌써 도착했을 텐데.",
+    "en": "The last photo in our chat is her ticket. The train must have arrived hours ago.",
+    "ja": "トークの最後には釜山行きの切符の写真。もうとっくに着いているはずだ。",
+    "zh-CN": "聊天框里最后一张照片是去釜山的车票。早该到了。",
+    "zh-TW": "對話裡最後一張照片是去釜山的車票。早該到了。"
+  },
+  "bag": {
+    "ko": "“짐은 다 풀었어요?”",
+    "en": "“All unpacked?”",
+    "ja": "「荷ほどき、終わりました？」",
+    "zh-CN": "“行李收拾好了吗？”",
+    "zh-TW": "「行李收拾好了嗎？」"
+  },
+  "didbag": {
+    "ko": "‘아직이요. 제일 급한 것부터요.’ 상자 사이에 컵 하나가 보였다. 칫솔이 꽂혀 있었다.",
+    "en": "“Just the essentials.” A cup between two boxes. A toothbrush in it.",
+    "ja": "「まだです。必要なものだけ」箱の間に歯ブラシを立てたコップが一つ。",
+    "zh-CN": "“还没。先拿了最要紧的。”纸箱间有只杯子，插着一把牙刷。",
+    "zh-TW": "「還沒。先拿了最要緊的。」紙箱間有只杯子，插著一支牙刷。"
+  },
+  "ownKey": {
+    "ko": "지연의 새 사무실 주소는 아직 지도에 별표로 남아 있다. 그날 답장 끝에 썼다 지운 말까지 기억난다.",
+    "en": "Her new office is still starred on my map. I remember the words I deleted before sending that reply.",
+    "ja": "地図には今も彼女の事務所の星印がある。あの日、返信の最後に書いて消した言葉まで覚えている。",
+    "zh-CN": "地图上还标着她新办公室的星号。我还记得那天回信时写了又删的那句话。",
+    "zh-TW": "地圖上還標著她新辦公室的星號。我還記得那天回訊息時寫了又刪的那句話。"
+  },
+  "didvideo": {
+    "ko": "화면을 켜니 지연도 반찬통 뚜껑을 못 열고 있었다. 우리 둘 다 싱크대 모서리에 뚜껑을 대고 두드렸다.",
+    "en": "She was struggling with a lid too. We both tapped our containers on the edge of the sink.",
+    "ja": "画面の向こうでも蓋が開かない。二人で流しの角に蓋を当てて叩いた。",
+    "zh-CN": "她也打不开饭盒。隔着屏幕，两个人一起拿盖子磕水槽边。",
+    "zh-TW": "她也打不開便當盒。隔著螢幕，兩個人一起拿蓋子敲水槽邊。"
+  },
+  "echoscreen": {
+    "ko": "‘오늘은 뚜껑 미리 열어 놨어요.’",
+    "en": "“I opened the lid early today.”",
+    "ja": "「今日は先に蓋を開けておきました」",
+    "zh-CN": "“今天提前把盖子打开了。”",
+    "zh-TW": "「今天先把蓋子打開了。」"
+  },
+  "roundTrip": {
+    "ko": "다음 달 왕복 교통비",
+    "en": "Round trip next month",
+    "ja": "来月の往復交通費",
+    "zh-CN": "下月往返车费",
+    "zh-TW": "下個月來回車資"
+  }
+}

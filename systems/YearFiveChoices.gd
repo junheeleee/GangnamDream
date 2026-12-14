@@ -1,5 +1,6 @@
 extends RefCounted
 
+const VISITS := preload("res://systems/StoryVisits.gd")
 const WORDS := preload("res://locale/year_five_choices.json")
 const FLOW := preload("res://systems/FullStoryFlow.gd")
 const WEDDING := "arc_jiyeon_wedding_gap_decision"
@@ -93,6 +94,9 @@ static func quoted_choice(event: Dictionary, idx: int, original: String) -> Stri
 
 
 static func description(id: String, original: String) -> String:
+	if id==VISITS.RETURN:
+		var memory := preload("res://systems/MonthVisits.gd").memory()
+		if memory!="": return original+"\n\n"+memory
 	if id == FATHER_ECHO:
 		if GameState.get_total_asset_value() >= GameState.GANGNAM_TARGET:
 			return line("dad_goal_met")
@@ -147,35 +151,7 @@ static func wedding_aftermath(original: String) -> String:
 
 
 static func jiyeon_status() -> String:
-	# Resolve changes in the order the player witnessed them, including chains
-	# within one week. Saying goodbye at a station need not end a relationship.
-	for i in range(GameState.event_log.size() - 1, -1, -1):
-		var e: Dictionary = GameState.event_log[i]
-		var idx := int(e.get("choice_index", -1))
-		match str(e.get("event_id", "")):
-			"arc_jiyeon_verdict_decision":
-				if idx in [0, 1, 2]:
-					return "left" if idx == 1 else "together"
-			"arc_jiyeon_wedding_gap_decision", "arc_jiyeon_wedding_night_choice":
-				return "together"
-			"arc_jiyeon_year5_return", "arc_jiyeon_y5_feelings":
-				if idx == 0:
-					return "together"
-			"arc_jiyeon_year4_seoul":
-				if idx in [0, 1]:
-					return "apart" if idx == 1 else "together"
-			"arc_jiyeon_year4_seoul_daeun":
-				if idx == 0:
-					return "apart"
-	# Legacy saves without structured choice receipts retain the later wedding
-	# and verdict flags. A fourth-year separation precedes a fifth-year return.
-	if GameState.flags.get("jiyeon_left", false):
-		return "left"
-	if GameState.flags.get("arc_jiyeon_wedding_gap_seen", false) or GameState.flags.get("jiyeon_romance_started", false):
-		return "together"
-	if GameState.flags.get("jiyeon_beautifully_apart", false) or GameState.flags.get("jiyeon_respectfully_distanced", false):
-		return "apart"
-	return ""
+	return VISITS.jiyeon_status()
 
 
 static func final_message() -> String:
