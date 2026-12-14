@@ -268,10 +268,10 @@ const YEAR_IDENTITY_SCENE_SAMPLE: Array[String] = [
 	"arc_job_first_rejection",
 ]
 const CAST_TIME_SCENE_SAMPLE: Array[Dictionary] = [
-	{"event": "cafe_listen_01", "cast": "minjun", "suppress_cg": false},
+	{"event": "arc_y4_borrowed_name", "cast": "minjun", "suppress_cg": false},
 	{"event": "arc_daeun_01_meet", "cast": "daeun", "suppress_cg": true},
 	{"event": "arc_jiyeon_02_store", "cast": "jiyeon", "suppress_cg": false, "advance_paragraphs": 1},
-	{"event": "arc_intro_04_hyunsu", "cast": "hyunsu", "suppress_cg": false},
+	{"event": "arc_intro_04_hyunsu", "cast": "hyunsu", "suppress_cg": false, "advance_paragraphs": 4},
 	{"event": "arc_jaehyuk_01_reunion", "cast": "jaehyuk", "suppress_cg": false},
 	{"event": "arc_sangchul_01_meet", "cast": "sangchul", "suppress_cg": false},
 	{"event": "callback_showed_room_parents_echo", "cast": "father", "suppress_cg": false},
@@ -8792,6 +8792,14 @@ func _assert_temporal_portrait_state(story: Node, event_id: String) -> void:
 	if expected_path.is_empty() or actual_path != expected_path:
 		_fail("%s turn %d temporal portrait expected %s, got %s." % [
 			event_id, GameState.turn, expected_path, actual_path])
+		return
+	# Minjun observes these scenes. The texture is prepared, but he stays off screen.
+	if event_id in ["cafe_listen_01", "arc_year1_scene"]:
+		if portrait.is_visible_in_tree():
+			_fail("%s turn %d showed Minjun in a POV scene." % [event_id, GameState.turn])
+		return
+	if not portrait.is_visible_in_tree():
+		_fail("%s turn %d staged portrait is hidden." % [event_id, GameState.turn])
 		return
 	var viewport_size := get_viewport().get_visible_rect().size
 	var visible_rect := portrait.get_global_rect().intersection(Rect2(Vector2.ZERO, viewport_size))
@@ -17679,6 +17687,11 @@ func _shot_year_identity_surfaces(lang: String = "en", prefix: String = "year_en
 				int(sample.get("advance_paragraphs", 0)),
 				bool(sample.get("suppress_cg", false)))
 			cast_shot_index += 1
+
+		_prepare_main_game_state()
+		GameState.turn = int(stage.turn)
+		GameState.age = int(stage.age)
+		await _shot_story_event("cafe_listen_01", prefix + "pov_" + str(stage.id), "", 0.45, true)
 
 	_prepare_main_game_state()
 	_seed_year_scene_history(false)
