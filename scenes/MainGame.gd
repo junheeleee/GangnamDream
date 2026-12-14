@@ -23529,6 +23529,8 @@ func _ending_cast_epilogue(parent: Control, ending_id: String, compact: bool = f
 	elif jiyeon in ["left", "apart"]:
 		lines.append(YEAR_FIVE.line(jiyeon))
 	elif jiyeon == "together":
+		var trail_memory := preload("res://systems/SeoulTrails.gd").epilogue("jiyeon")
+		if not trail_memory.is_empty(): lines.append(trail_memory)
 		var city_memory := SEOUL_DATE.epilogue("jiyeon")
 		if city_memory!="": lines.append(city_memory)
 		var remembered := MONTH_VISITS.memory(true)
@@ -23549,6 +23551,8 @@ func _ending_cast_epilogue(parent: Control, ending_id: String, compact: bool = f
 	if VISITS.daeun_ended():
 		ds = "distant"
 	if VISITS.daeun_live():
+		var trail_memory := preload("res://systems/SeoulTrails.gd").epilogue("daeun")
+		if not trail_memory.is_empty(): lines.append(trail_memory)
 		var city_memory := SEOUL_DATE.epilogue("daeun")
 		if city_memory!="": lines.append(city_memory)
 		if good:

@@ -1,8 +1,12 @@
 # Input and Display Matrix
 
-Updated: 2026-12-14
+Updated: 2026-12-15
 
 ## Month-end free time
+
+On the Seoul map, move left from the pin case to Seoul in Pairs. Choose a companion when available, then a starting point and a destination. Select two pieces with South, Enter, Space or a click to swap them. East or Esc releases a held piece before leaving the board. West or X places a piece. Help and Skip keep the story and photos. Only unaided solves count for records.
+
+Return in another month with the same companion to take the other route. Both photos unlock a frame. View past trips on the map or through the Seoul scrapbook in My room.
 
 Open a seasonal activity with a partner who can meet in Seoul and select the date. Decide who starts. Use the D-pad, left stick or arrow keys to move. South, Enter, Space or a click rotates a path tile with Daeun or switches a group of lights with Jiyeon. West or X gives a hint. North or Y restarts. East or Esc steps back. Leaving the date restores focus to its entry in the seasonal activity. Only unassisted solves can set a personal best.
 

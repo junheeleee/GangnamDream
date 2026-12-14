@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://tools/SeoulTrailsCheck.gd" id="1_trails"]
+
+[node name="SeoulTrailsCheck" type="Node"]
+script = ExtResource("1_trails")

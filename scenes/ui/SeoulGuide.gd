@@ -7,6 +7,8 @@ signal photo_requested(index: int)
 const LOCALS := preload("res://systems/SeoulLocals.gd")
 const ALLEY := preload("res://scenes/ui/SeoulAlley.gd")
 var notebook: ALLEY
+const TRAIL_VIEW := preload("res://scenes/ui/SeoulTrailView.gd")
+var trails: TRAIL_VIEW
 const FAIR := preload("res://scenes/ui/SeoulFair.gd")
 const WEATHER := preload("res://scenes/ui/SeoulWeather.gd")
 var festival: FAIR
@@ -77,7 +79,7 @@ func _reset(next: String) -> void:
 	base.color = INK
 	add_child(base)
 	base.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
-	if next not in ["map","list","outing","locals"]:
+	if next not in ["map","list","outing","locals","trails"]:
 		var art := _art(self,CITY.BG[district])
 		art.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 		var shade := ColorRect.new()
@@ -175,10 +177,14 @@ func _map() -> void:
 	_anchor(chart,Vector4(.021,.168,.573,.847))
 	chart.draw.connect(_draw_marks)
 	var headline := _label(self,CITY.line("map"),37,CREAM,true)
-	_anchor(headline,Vector4(.033,.055,.33,.145))
+	_anchor(headline,Vector4(.033,.055,.232,.145))
 	var pins:=_button(self,"pins",DAY.t("case")+"    %d / 16"%DAY.total(),_pin_case)
 	UIStyle.override_font_size(pins,"font_size",17)
-	_anchor(pins,Vector4(.341,.058,.573,.122))
+	_anchor(pins,Vector4(.398,.058,.573,.122))
+	var trails_key:=_button(self,"trails",TRAIL_VIEW.T.t("title"),_on_trails,true)
+	UIStyle.override_font_size(trails_key,"font_size",18)
+	_anchor(trails_key,Vector4(.235,.058,.39,.122))
+	trails_key.focus_neighbor_right=trails_key.get_path_to(pins)
 	var foot := _label(self,DAY.t("find"),17,GRAY)
 	_anchor(foot,Vector4(.035,.887,.57,.98))
 	var box := _panel()
@@ -217,7 +223,9 @@ func _map() -> void:
 			var dest: String = (CITY.IDS+["travel","home"])[destinations[side]]
 			if side==SIDE_TOP and i in [1,2]: dest="pins"
 			pin.set_focus_neighbor(side,pin.get_path_to(items[dest]))
-	pins.focus_neighbor_left=pins.get_path_to(items.market)
+	pins.focus_neighbor_left=pins.get_path_to(trails_key)
+	trails_key.focus_neighbor_bottom=trails_key.get_path_to(items.market)
+	trails_key.focus_neighbor_left=trails_key.get_path_to(items.market)
 	pins.focus_neighbor_right=pins.get_path_to(items.travel)
 	_configure_return()
 	_select(district)
@@ -666,6 +674,7 @@ func _result(points: int) -> void:
 
 func _back() -> void:
 	match mode:
+		"trails": trails.back()
 		"fair": festival._back()
 		"date": date_view._back()
 		"locals": notebook._back()
@@ -690,7 +699,7 @@ func _back() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if not is_visible_in_tree() or mode in ["locals","fair","date"]: return
+	if not is_visible_in_tree() or mode in ["locals","fair","date","trails"]: return
 	if event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		_back()
@@ -977,6 +986,21 @@ func _fair() -> void:
 	festival.stamp=stamp
 	festival.closed.connect(_visit.bind(district,"fair"))
 	add_child(festival)
+
+
+func _on_trails() -> void:
+	if mode!="map" or not K.open_receipt(week): return
+	_reset("trails")
+	trip_open=true
+	trails=TRAIL_VIEW.new()
+	trails.week=week
+	trails.closed.connect(_after_trails)
+	add_child(trails)
+
+
+func _after_trails() -> void:
+	_map()
+	items.trails.grab_focus()
 
 
 func _pin_case() -> void:

@@ -258,6 +258,16 @@ func _first_month() -> void:
 		home.items.walk.pressed.emit()
 		var travel:=home.trip
 		_expect(travel.week==4 and travel.items.river.has_focus(),"January map")
+		travel.items.trails.pressed.emit()
+		var outing:=travel.trails
+		_expect(not outing.items.has("invite") and outing.items.r2.disabled and not outing.items.r1.disabled,"first two solo routes")
+		outing.items.r0.pressed.emit()
+		outing.items.arm0.pressed.emit()
+		outing.items.skip.pressed.emit()
+		_expect(outing.page=="print" and outing.current.week==4,"first January photos")
+		outing.back()
+		outing.back()
+		_expect(travel.items.trails.has_focus(),"January trails focus")
 		travel.items.river.pressed.emit()
 		_expect(travel.items.has("fair"),"first month entry missing")
 		travel.items.fair.pressed.emit()

@@ -1,0 +1,1269 @@
+{
+  "title": {
+    "ko": "서울 두 컷",
+    "en": "Seoul in Pairs",
+    "ja": "ソウルの二枚",
+    "zh-CN": "首尔双景",
+    "zh-TW": "首爾雙景"
+  },
+  "choose": {
+    "ko": "어디서 출발할까?",
+    "en": "Where do we start?",
+    "ja": "どこから出発する？",
+    "zh-CN": "从哪儿出发？",
+    "zh-TW": "從哪裡出發？"
+  },
+  "intro": {
+    "ko": "첫 장소에서 다음 행선지를 고르세요. 사진 두 장을 한 쌍으로 간직할 수 있어요.",
+    "en": "Pick a starting point, then choose where to go next. Keep both photos together.",
+    "ja": "出発地で次の行き先を選ぶと、二枚の写真をセットで残せます。",
+    "zh-CN": "选好起点，再决定下一站。两张照片可以一起收藏。",
+    "zh-TW": "選好起點，再決定下一站。兩張照片可以配成一組收藏。"
+  },
+  "solo": {
+    "ko": "혼자 걷기",
+    "en": "Go solo",
+    "ja": "ひとりで歩く",
+    "zh-CN": "独自走走",
+    "zh-TW": "自己走走"
+  },
+  "inviteD": {
+    "ko": "다은이와 함께",
+    "en": "With Daeun",
+    "ja": "ダウンと歩く",
+    "zh-CN": "和Daeun一起",
+    "zh-TW": "和Daeun一起"
+  },
+  "inviteJ": {
+    "ko": "지연이와 함께",
+    "en": "With Jiyeon",
+    "ja": "ジヨンと歩く",
+    "zh-CN": "和Jiyeon一起",
+    "zh-TW": "和Jiyeon一起"
+  },
+  "prints": {
+    "ko": "사진첩",
+    "en": "Photo book",
+    "ja": "写真帳",
+    "zh-CN": "相册",
+    "zh-TW": "相簿"
+  },
+  "return": {
+    "ko": "다른 길도 가 볼까요?",
+    "en": "Try the other way?",
+    "ja": "もう一つの道へ",
+    "zh-CN": "走另一条路吧",
+    "zh-TW": "走另一條路吧"
+  },
+  "missed": {
+    "ko": "다음 달에 다른 길로 가면 세 곳을 한 액자에 담을 수 있어요.",
+    "en": "Take the other route in a later month to frame all three places.",
+    "ja": "来月以降、もう一つの道も歩くと三か所の写真を一緒に飾れます。",
+    "zh-CN": "下个月起可以改走另一条路，把三处风景装进同一个相框。",
+    "zh-TW": "下個月起可以改走另一條路，把三處風景放進同一個相框。"
+  },
+  "last": {
+    "ko": "오늘 찍은 두 장을 사진첩에 나란히 끼웠다.",
+    "en": "I slipped today's two photos into the book, side by side.",
+    "ja": "今日の二枚を写真帳に並べて差し込んだ。",
+    "zh-CN": "我把今天拍的两张照片并排放进相册。",
+    "zh-TW": "我把今天拍的兩張照片並排放進相簿。"
+  },
+  "again": {
+    "ko": "지난번에 간 곳",
+    "en": "Last time",
+    "ja": "前に訪れた場所",
+    "zh-CN": "上次去过",
+    "zh-TW": "上次去過"
+  },
+  "finish": {
+    "ko": "사진 맞추기",
+    "en": "Piece the photo together",
+    "ja": "写真をつなぐ",
+    "zh-CN": "拼照片",
+    "zh-TW": "拼照片"
+  },
+  "puzzle": {
+    "ko": "조각 두 개를 차례로 골라 자리를 바꾸세요. 다시 누르면 선택이 풀려요.",
+    "en": "Pick two pieces to swap them. Pick the same one again to let go.",
+    "ja": "二つのピースを選んで入れ替えます。同じピースをもう一度選ぶと解除できます。",
+    "zh-CN": "依次选两块交换位置。再选同一块就能取消。",
+    "zh-TW": "依序選兩塊交換位置。再選同一塊就能取消。"
+  },
+  "assist": {
+    "ko": "한 조각 맞추기",
+    "en": "Fit one piece",
+    "ja": "一つ合わせる",
+    "zh-CN": "帮我拼一块",
+    "zh-TW": "幫我拼一塊"
+  },
+  "assistDate": {
+    "ko": "한 조각 부탁하기",
+    "en": "Ask for a hand",
+    "ja": "一つ手伝ってもらう",
+    "zh-CN": "请她帮忙拼一块",
+    "zh-TW": "請她幫忙拼一塊"
+  },
+  "skip": {
+    "ko": "퍼즐 건너뛰고 사진 받기",
+    "en": "Skip puzzle and keep photos",
+    "ja": "パズルを飛ばして写真をもらう",
+    "zh-CN": "跳过拼图，收下照片",
+    "zh-TW": "略過拼圖，收下照片"
+  },
+  "rules": {
+    "ko": "도움 없이 맞추면 최소 횟수가 기록돼요. 건너뛰어도 사진과 대화는 같아요.",
+    "en": "Solve unaided for a record. Skipping keeps every photo and conversation.",
+    "ja": "自力で完成すると最少手数を記録します。飛ばしても写真や会話は変わりません。",
+    "zh-CN": "独立完成会记录最少步数。跳过也能收集照片，看到全部对话。",
+    "zh-TW": "自己完成會記錄最少步數。略過也能收藏照片、看完所有對話。"
+  },
+  "practice": {
+    "ko": "도움 사용 중",
+    "en": "With help",
+    "ja": "お手伝いあり",
+    "zh-CN": "已用提示",
+    "zh-TW": "已用提示"
+  },
+  "moves": {
+    "ko": "교환 %d회",
+    "en": "Swaps   %d",
+    "ja": "入れ替え　%d回",
+    "zh-CN": "交换 %d 次",
+    "zh-TW": "交換 %d 次"
+  },
+  "best": {
+    "ko": "최고 기록 %d회",
+    "en": "Best   %d",
+    "ja": "最少　%d手",
+    "zh-CN": "最佳 %d 步",
+    "zh-TW": "最佳 %d 步"
+  },
+  "hold": {
+    "ko": "바꿀 조각을 고르세요.",
+    "en": "Pick the piece to swap with.",
+    "ja": "入れ替える相手を選んでください。",
+    "zh-CN": "选一块来交换。",
+    "zh-TW": "選另一塊來交換。"
+  },
+  "tile": {
+    "ko": "사진 조각 %d",
+    "en": "Photo piece %d",
+    "ja": "写真のピース %d",
+    "zh-CN": "照片碎片 %d",
+    "zh-TW": "照片拼片 %d"
+  },
+  "made": {
+    "ko": "두 번의 나들이",
+    "en": "Two days out",
+    "ja": "二度のお出かけ",
+    "zh-CN": "两次出游",
+    "zh-TW": "兩次出遊"
+  },
+  "next": {
+    "ko": "다른 코스 고르기",
+    "en": "Pick another route",
+    "ja": "別のコースへ",
+    "zh-CN": "选别的路线",
+    "zh-TW": "選別的路線"
+  },
+  "list": {
+    "ko": "출발지로",
+    "en": "Starting points",
+    "ja": "出発地一覧",
+    "zh-CN": "返回起点列表",
+    "zh-TW": "回到起點列表"
+  },
+  "new": {
+    "ko": "새 기록",
+    "en": "New best",
+    "ja": "記録更新",
+    "zh-CN": "新纪录",
+    "zh-TW": "新紀錄"
+  },
+  "mine": {
+    "ko": "민준",
+    "en": "Minjun",
+    "ja": "ミンジュン",
+    "zh-CN": "Minjun",
+    "zh-TW": "Minjun"
+  },
+  "framed": {
+    "ko": "내 방에 전시 중",
+    "en": "On display in my room",
+    "ja": "部屋に飾っています",
+    "zh-CN": "已摆在房间里",
+    "zh-TW": "已擺在房間裡"
+  },
+  "archive": {
+    "ko": "지난 나들이",
+    "en": "Past outings",
+    "ja": "お出かけの記録",
+    "zh-CN": "出游回忆",
+    "zh-TW": "出遊回憶"
+  },
+  "more": {
+    "ko": "다시 맞춰 보기",
+    "en": "Play again",
+    "ja": "もう一度遊ぶ",
+    "zh-CN": "再拼一次",
+    "zh-TW": "再拼一次"
+  },
+  "0name": {
+    "ko": "엽서 밖의 서울",
+    "en": "Beyond the postcard",
+    "ja": "絵はがきの向こう",
+    "zh-CN": "明信片之外",
+    "zh-TW": "明信片之外"
+  },
+  "0a": {
+    "ko": "강바람 쐬러 가기",
+    "en": "Catch the river breeze",
+    "ja": "川風に当たる",
+    "zh-CN": "去吹吹江风",
+    "zh-TW": "去吹吹江風"
+  },
+  "0b": {
+    "ko": "옥상에서 길 찾기",
+    "en": "Trace the streets from above",
+    "ja": "屋上から道を探す",
+    "zh-CN": "上天台认路",
+    "zh-TW": "上頂樓認路"
+  },
+  "solo0ask": {
+    "ko": "명동 가판대에서 서울 야경 엽서를 한참 골랐다. 막상 보낼 사람은 생각이 안 났다.",
+    "en": "I spent ages picking out a postcard of Seoul at night. I couldn't think who to send it to.",
+    "ja": "明洞で夜景の絵はがきをさんざん選んだ。出す相手が浮かばない。",
+    "zh-CN": "在明洞挑了半天首尔夜景明信片，却想不出寄给谁。",
+    "zh-TW": "在明洞挑了半天首爾夜景明信片，卻想不出要寄給誰。"
+  },
+  "solo00": {
+    "ko": "바람에 엽서가 뒤집혔다. 받는 사람 칸에 창원 살 때 내 주소를 써 봤다.",
+    "en": "The wind flipped it over. I wrote my old address in Changwon.",
+    "ja": "風で裏返ったはがきに、昌原にいた頃の自分の住所を書いた。",
+    "zh-CN": "风把明信片吹翻了。我填上自己从前在昌原的地址。",
+    "zh-TW": "風把明信片吹翻了。我寫下從前在昌原的地址。"
+  },
+  "solo01": {
+    "ko": "길을 거꾸로 짚어 보니, 서울에 처음 온 날 헤맨 골목까지 생각났다.",
+    "en": "Tracing the road back, I remembered the alley I got lost in on my first day.",
+    "ja": "道を逆にたどると、上京した日に迷った路地まで思い出した。",
+    "zh-CN": "沿着路往回找，我想起了刚来首尔那天迷路的小巷。",
+    "zh-TW": "沿著路往回找，我想起了剛來首爾那天迷路的小巷。"
+  },
+  "daeun0ask": {
+    "ko": "민준씨, 엽서 한 장만 골라 줘요. 엄마가 서울은 밤에도 환하냐고 물어보시더라고요.",
+    "en": "Minjun, pick one for me? Mom asked if Seoul stays bright all night.",
+    "ja": "ミンジュンさん、一枚選んでくれます？ 母がソウルは夜も明るいのって。",
+    "zh-CN": "Minjun，帮我挑一张好吗？我妈问首尔晚上是不是也这么亮。",
+    "zh-TW": "Minjun，幫我挑一張好嗎？我媽問首爾晚上是不是也這麼亮。"
+  },
+  "daeun00": {
+    "ko": "강물 위로 불빛이 다 흔들리네요. 엄마한테는 엽서랑 같이 보내야겠어요.",
+    "en": "Look at all the lights dancing on the river. I'll send Mom this one with the postcard.",
+    "ja": "川の明かりが揺れてますね。母にはがきと一緒に送ります。",
+    "zh-CN": "江上的灯光都在晃。我要把这张和明信片一起寄给妈妈。",
+    "zh-TW": "江上的燈光都在晃。我要把這張和明信片一起寄給媽媽。"
+  },
+  "daeun01": {
+    "ko": "저기 버스 두 대 붙어 가는 거 보여요? 고향에선 엄마랑 한참 기다려야 겨우 한 대 왔는데.",
+    "en": "See those two buses together? Back home Mom and I waited ages for just one.",
+    "ja": "バスが二台続いてる。実家だと母とずっと待って、やっと一台なのに。",
+    "zh-CN": "看到那两辆挨着的公交车了吗？在老家，我跟妈得等好久才来一辆。",
+    "zh-TW": "看到那兩輛連著來的公車嗎？在老家，我跟媽得等好久才來一輛。"
+  },
+  "daeun0end0": {
+    "ko": "다은이 어머니가 엽서 속 한강보다 내 얘기를 더 많이 물으셨다고 했다.",
+    "en": "Daeun said her mother had more questions about me than about the river.",
+    "ja": "ダウンの母は、はがきの漢江より僕のことばかり聞いたそうだ。",
+    "zh-CN": "Daeun说，她妈妈问起我的事，比问明信片上的汉江还多。",
+    "zh-TW": "Daeun說，媽媽問起我的事，比問明信片上的漢江還多。"
+  },
+  "daeun0end1": {
+    "ko": "다은이 쓴 엽서 맨 아래, 내 이름도 나란히 적었다.",
+    "en": "At the bottom of Daeun's postcard I signed beside her.",
+    "ja": "ダウンが書いたはがきの下に、僕の名前も並べて書いた。",
+    "zh-CN": "我在Daeun写的明信片末尾，挨着她签了名。",
+    "zh-TW": "我在Daeun寫的明信片末尾，挨著她簽了名。"
+  },
+  "jiyeon0ask": {
+    "ko": "오빠는 서울 처음 왔을 때 어디부터 갔어? 난 여기서 자라서 그게 좀 궁금해.",
+    "en": "Where did you go first in Seoul, oppa? Growing up here, I never got a first day.",
+    "ja": "オッパ、初めてソウルに来た日はどこに行ったの？ 私はここで育ったから気になる。",
+    "zh-CN": "刚到首尔时你先去了哪儿？我从小在这里长大，挺好奇的。",
+    "zh-TW": "剛到首爾時你先去了哪裡？我從小在這裡長大，好好奇。"
+  },
+  "jiyeon00": {
+    "ko": "여기선 강 건너 아파트 얘기 안 하기로 해. 나 또 몇 평인지부터 말할 뻔했어.",
+    "en": "No apartment talk by the river. I nearly told you the floor area of that one.",
+    "ja": "ここでは対岸のマンションの話は禁止ね。また広さを言いそうになった。",
+    "zh-CN": "说好了，在这儿不聊对岸的房子。我差点又要报面积了。",
+    "zh-TW": "說好了，在這裡不聊對岸的房子。我差點又要報坪數了。"
+  },
+  "jiyeon01": {
+    "ko": "그 골목에서 길을 잃었다고? 다음엔 나한테 전화해. 데리러 가는 건 자신 있어.",
+    "en": "You got lost in that alley? Call me next time. I'm great at finding people.",
+    "ja": "あの路地で迷ったの？ 今度は電話して。迎えに行くのは得意なんだ。",
+    "zh-CN": "你在那条巷子里迷过路？下次给我打电话，去接人我可在行。",
+    "zh-TW": "你在那條巷子裡迷過路？下次打給我，我最會去接人了。"
+  },
+  "jiyeon0end0": {
+    "ko": "지연은 한강을 지날 때마다 내게 장난을 걸었다. “오늘도 시세 얘기 금지야.”",
+    "en": "Every time we crossed the river, Jiyeon teased me. “No property talk today either.”",
+    "ja": "漢江を渡るたび、ジヨンは笑った。「今日も相場の話は禁止ね」",
+    "zh-CN": "每次过汉江，Jiyeon都笑着逗我。“今天也不许聊房价。”",
+    "zh-TW": "每次過漢江，Jiyeon都笑著逗我。「今天也不准聊房價。」"
+  },
+  "jiyeon0end1": {
+    "ko": "한 번은 길을 다 알면서도 지연에게 마중 나와 달라고 했다.",
+    "en": "Once, though I knew the way, I asked Jiyeon to come and get me.",
+    "ja": "一度、道を知っているのにジヨンに迎えに来てと頼んだ。",
+    "zh-CN": "有一次，我明明认得路，还是请Jiyeon来接我。",
+    "zh-TW": "有一次，我明明認得路，還是請Jiyeon來接我。"
+  },
+  "1name": {
+    "ko": "열쇠 하나",
+    "en": "One little key",
+    "ja": "小さな鍵",
+    "zh-CN": "一把钥匙",
+    "zh-TW": "一把鑰匙"
+  },
+  "1b": {
+    "ko": "오늘 날짜 새기기",
+    "en": "Stamp today's date",
+    "ja": "今日の日付を刻む",
+    "zh-CN": "刻上今天的日期",
+    "zh-TW": "刻上今天的日期"
+  },
+  "solo1ask": {
+    "ko": "성수 공방에서 열쇠고리에 뭘 새길 건지 물었다. 서울에서 처음 받아 든 방 열쇠가 생각났다.",
+    "en": "At the Seongsu workshop they asked what I wanted engraved. I thought of the first room key I was handed in Seoul.",
+    "ja": "聖水の工房で何を刻むか聞かれた。ソウルで初めて手渡された部屋の鍵を思い出した。",
+    "zh-CN": "圣水的工坊师傅问我要刻什么。我想起了在首尔收到的第一把房间钥匙。",
+    "zh-TW": "聖水的工坊師傅問我要刻什麼。我想起了在首爾拿到的第一把房間鑰匙。"
+  },
+  "solo10": {
+    "ko": "옥상에서 내려다보니 불 켜진 부엌들이 먼저 눈에 들어왔다. 내 부엌엔 큰 식탁을 둬야지.",
+    "en": "From the roof I noticed the lit kitchens first. Mine would have a big table.",
+    "ja": "屋上から真っ先に目に入ったのは台所の明かり。うちには大きな食卓を置こう。",
+    "zh-CN": "从楼顶往下看，先看到的是厨房的灯。我的厨房得摆张大饭桌。",
+    "zh-TW": "從頂樓往下看，先看到的是廚房的燈。我的廚房得擺張大餐桌。"
+  },
+  "solo11": {
+    "ko": "엽서 가게 불빛에 비춰 봤다. 마지막 숫자 하나가 유난히 깊게 찍혔다.",
+    "en": "Under the postcard stall lights, the last digit stood out. I'd pressed too hard.",
+    "ja": "絵はがき屋の明かりにかざすと、最後の一桁だけ妙に深い。",
+    "zh-CN": "借着明信片摊的灯一看，最后一个数字刻得特别深。",
+    "zh-TW": "借著明信片攤的燈一看，最後一個數字刻得特別深。"
+  },
+  "daeun1ask": {
+    "ko": "열쇠고리가 두 개 생기면 하나는 누구 줘요? 저 지금 대답 되게 기다리고 있는데.",
+    "en": "If you had two key rings, who'd get the other one? I'm all ears, Minjun.",
+    "ja": "キーホルダーが二つあったら、一つは誰にあげます？ お返事、待ってますよ。",
+    "zh-CN": "要是有两个钥匙扣，另一个给谁？我可等着听呢。",
+    "zh-TW": "要是有兩個鑰匙圈，另一個給誰？我很想知道喔。"
+  },
+  "daeun10": {
+    "ko": "제 것도 있다면서요. 그럼 전 식탁 고를래요. 엄마 오셔도 셋이 앉게요.",
+    "en": "You said one's mine. Then I get to pick the table. Big enough for three when Mom visits.",
+    "ja": "私の分もあるんでしょう？ じゃあ食卓は私が選びます。母も座れるように。",
+    "zh-CN": "你说有我一个，那饭桌归我挑。我妈来了，三个人坐得下。",
+    "zh-TW": "你說有我一個，那餐桌我來挑。我媽來了，三個人都坐得下。"
+  },
+  "daeun11": {
+    "ko": "여기 날짜 옆에 작은 점 보이죠? 민준씨가 제 손 잡는 바람에 그랬잖아요.",
+    "en": "See the dot by the date? That's where you took my hand.",
+    "ja": "日付の横の点、見えます？ 急に手を握るからですよ。",
+    "zh-CN": "看见日期旁边的小点了吗？你突然牵我的手，就多了这一下。",
+    "zh-TW": "看到日期旁邊的小點了嗎？你突然牽我的手，就多了這一下。"
+  },
+  "daeun1end0": {
+    "ko": "다은이 그린 식탁에는 의자가 세 개였다. 내 자리 옆에 작은 하트도 하나 있었다.",
+    "en": "Daeun drew three chairs around the table, with a little heart beside mine.",
+    "ja": "ダウンが描いた食卓には椅子が三つ。僕の席の横に小さなハートがあった。",
+    "zh-CN": "Daeun画的饭桌旁有三把椅子。我的座位旁还有一颗小小的心。",
+    "zh-TW": "Daeun畫的餐桌旁有三張椅子。我的位子旁還有一顆小小的愛心。"
+  },
+  "daeun1end1": {
+    "ko": "다은은 날짜 옆에 잘못 찍힌 점을 손끝으로 만지며 웃었다. 내가 처음 손을 잡은 쪽도 기억했다.",
+    "en": "Daeun smiled as she traced the stray dot. She even remembered which hand I'd held.",
+    "ja": "刻み損ねた点をなぞってダウンが笑った。僕がどっちの手を握ったかも覚えていた。",
+    "zh-CN": "Daeun摸着刻歪的小点笑了。她还记得我牵的是哪只手。",
+    "zh-TW": "Daeun摸著刻歪的小點笑了。她還記得我牽的是哪隻手。"
+  },
+  "jiyeon1ask": {
+    "ko": "오빠는 집 얘기만 하면 꼭 가격부터 물어보더라. 오늘은 내가 먼저 물어봐도 돼?",
+    "en": "You always ask what a place costs first. Can I ask the first question today?",
+    "ja": "家の話になると、まず値段を聞くよね。今日は私から聞いていい？",
+    "zh-CN": "每次聊到房子，你总先问我价格。今天换我先问行吗？",
+    "zh-TW": "每次聊到房子，你總先問我價錢。今天換我先問好嗎？"
+  },
+  "jiyeon10": {
+    "ko": "침대 옆에 창문이 있었으면 좋겠어. 아침에 눈 떴을 때 오빠 얼굴에 해 들어오게.",
+    "en": "I want a window by the bed. I'd like to wake up and see the sun on your face.",
+    "ja": "ベッドの横に窓が欲しい。目が覚めたら隣の顔に朝日が当たってるの。",
+    "zh-CN": "我想在床边留扇窗。早上睁眼，就能看见阳光照在你脸上。",
+    "zh-TW": "我想在床邊留扇窗。早上睜眼，就能看見陽光照在你臉上。"
+  },
+  "jiyeon11": {
+    "ko": "오늘이 무슨 날이냐고? 나랑 집 얘기 하다가 처음으로 계산기 안 꺼낸 날.",
+    "en": "What's special about today? We talked homes and neither of us reached for a calculator.",
+    "ja": "今日が何の日かって？ 家の話で初めて電卓を出さなかった日。",
+    "zh-CN": "问今天是什么日子？咱俩头一回聊房子没掏计算器。",
+    "zh-TW": "問今天是什麼日子？我們頭一次聊房子沒拿出計算機。"
+  },
+  "jiyeon1end0": {
+    "ko": "지연과 집을 이야기할 때면 제일 먼저 아침 햇살이 어디까지 드는지 그려 봤다.",
+    "en": "When Jiyeon and I talked homes, we pictured where the morning sun would fall first.",
+    "ja": "ジヨンと家の話をするときは、朝日がどこまで届くかをまず思い描いた。",
+    "zh-CN": "我和Jiyeon聊起家，总会先想象早晨的阳光能照到哪里。",
+    "zh-TW": "我和Jiyeon聊起家，總會先想像早晨的陽光能照到哪裡。"
+  },
+  "jiyeon1end1": {
+    "ko": "열쇠고리의 날짜를 잊을 때마다 지연이 귀에 대고 속삭였다. “계산기 쉬는 날.”",
+    "en": "Whenever I forgot the date on the key ring, Jiyeon whispered, “Our calculator's day off.”",
+    "ja": "日付の意味を忘れるとジヨンが耳打ちした。「電卓の休日」",
+    "zh-CN": "每次忘了钥匙扣上的日期，Jiyeon就在我耳边说：“计算器放假的日子。”",
+    "zh-TW": "每次忘了鑰匙圈上的日期，Jiyeon就在我耳邊說：「計算機放假的日子。」"
+  },
+  "2name": {
+    "ko": "골목 끝에서",
+    "en": "At the alley's end",
+    "ja": "路地の先で",
+    "zh-CN": "巷子尽头",
+    "zh-TW": "巷子盡頭"
+  },
+  "2a": {
+    "ko": "연못에 불이 비칠 때까지 기다리기",
+    "en": "Wait for the lights on the pond",
+    "ja": "池に明かりが映るのを待つ",
+    "zh-CN": "等池面映出灯光",
+    "zh-TW": "等池面映出燈光"
+  },
+  "2b": {
+    "ko": "가장 붐비는 길로 가기",
+    "en": "Take the busiest street",
+    "ja": "一番にぎやかな通りへ",
+    "zh-CN": "走最热闹的街",
+    "zh-TW": "走最熱鬧的街"
+  },
+  "solo2ask": {
+    "ko": "익선동 골목에서 어깨를 비켜 주다 유리창에 비친 나랑 눈이 마주쳤다.",
+    "en": "I stepped aside in Ikseondong and caught my own eye in a shop window.",
+    "ja": "益善洞で道を譲ったら、ガラスに映る自分と目が合った。",
+    "zh-CN": "在益善洞侧身让路，正好跟橱窗里的自己对上了眼。",
+    "zh-TW": "在益善洞側身讓路，正好跟櫥窗裡的自己對上了眼。"
+  },
+  "solo20": {
+    "ko": "경회루 기둥이 물속에 다 비칠 때쯤엔 내 어깨도 슬쩍 내려가 있었다.",
+    "en": "By the time the pavilion stood whole in the water, I'd dropped my shoulders.",
+    "ja": "慶会楼の柱が全部水に映る頃、肩の力も抜けていた。",
+    "zh-CN": "等庆会楼的柱子全映在水里，我的肩膀也松了下来。",
+    "zh-TW": "等慶會樓的柱子全映在水裡，我的肩膀也鬆了下來。"
+  },
+  "solo21": {
+    "ko": "누군가 내게 길을 물었다. 손짓까지 섞어 제법 능숙하게 대답했다.",
+    "en": "Someone asked me for directions. I gave them, hand gestures and all.",
+    "ja": "道を聞かれた。手ぶりまで交えて、なかなか上手に案内できた。",
+    "zh-CN": "有人问路。我连说带比画，答得还挺顺。",
+    "zh-TW": "有人問路。我連說帶比畫，答得還挺順。"
+  },
+  "daeun2ask": {
+    "ko": "민준씨, 골목 좁으니까 자꾸 뒤로 빠지시네요. 손 좀 주세요. 놓칠 것 같아요.",
+    "en": "You keep hanging back in these alleys, Minjun. Give me your hand before I lose you.",
+    "ja": "路地が狭いとすぐ後ろに下がるんですね。手、貸してください。はぐれそう。",
+    "zh-CN": "Minjun，巷子一窄你就往后让。手给我，别走散了。",
+    "zh-TW": "Minjun，巷子一窄你就往後讓。手給我，別走散了。"
+  },
+  "daeun20": {
+    "ko": "아까부터 연못에 우리 손 비치는 것만 보고 있었어요. 들켰네요.",
+    "en": "I've been watching our hands in the water this whole time. You caught me.",
+    "ja": "さっきから池に映った二人の手ばかり見てました。ばれましたね。",
+    "zh-CN": "我一直在看水里咱俩牵着的手。被你发现啦。",
+    "zh-TW": "我一直在看水裡我們牽著的手。被你發現了。"
+  },
+  "daeun21": {
+    "ko": "길은 벌써 넓어졌는데요. 저도 그냥 모르는 척할게요.",
+    "en": "There's plenty of room now. I'll pretend I haven't noticed either.",
+    "ja": "もう道、広いですよ。私も気づかないふりしますね。",
+    "zh-CN": "路早就宽了。我也假装没发现吧。",
+    "zh-TW": "路早就變寬了。我也假裝沒發現吧。"
+  },
+  "daeun2end0": {
+    "ko": "다은은 경회루 사진을 볼 때마다 사진 밖에서 잡고 있던 내 손 얘기를 꺼냈다.",
+    "en": "Whenever Daeun saw the palace photo, she talked about our joined hands just out of frame.",
+    "ja": "慶会楼の写真を見るたびに、ダウンはその外でつないでいた手の話をした。",
+    "zh-CN": "每次看到庆会楼的照片，Daeun都会提起镜头外我们牵着的手。",
+    "zh-TW": "每次看到慶會樓的照片，Daeun都會提起鏡頭外我們牽著的手。"
+  },
+  "daeun2end1": {
+    "ko": "다은은 넓은 횡단보도 앞에서도 “여기 길 좁다”고 했다. 나는 손을 내밀었다.",
+    "en": "At a wide crossing Daeun said, “It's narrow here.” I held out my hand.",
+    "ja": "広い横断歩道でもダウンは「ここ、狭いですね」と言った。僕は手を差し出した。",
+    "zh-CN": "过宽宽的斑马线，Daeun也说“这儿路窄”。我伸出了手。",
+    "zh-TW": "過寬闊的斑馬線，Daeun也說「這裡路窄」。我伸出了手。"
+  },
+  "jiyeon2ask": {
+    "ko": "이런 골목 오면 자꾸 간판부터 세게 돼. 오늘만큼은 일 생각 안 하려고 했는데.",
+    "en": "I catch myself counting shop signs. I meant to leave work behind today.",
+    "ja": "こういう路地だと看板の数を数えちゃう。今日は仕事を忘れたかったのに。",
+    "zh-CN": "进了这种巷子，我就忍不住数招牌。今天明明想把工作忘了。",
+    "zh-TW": "一進這種巷子，我就忍不住數招牌。今天明明想把工作忘了。"
+  },
+  "jiyeon20": {
+    "ko": "나 지금도 세고 있었어. 오빠가 나 몇 번 쳐다보나. 열한 번.",
+    "en": "Still counting. How often you look at me, this time. Eleven.",
+    "ja": "まだ数えてたよ。こっちを見た回数。十一回。",
+    "zh-CN": "我还在数呢。数你看了我几次。十一次。",
+    "zh-TW": "我還在數呢。數你看了我幾次。十一次。"
+  },
+  "jiyeon21": {
+    "ko": "사람 많아서 못 들었지? 아까 사랑한다고 했어. 두 번은 안 해.",
+    "en": "Too noisy to hear me? I said I love you. You get it once.",
+    "ja": "人が多くて聞こえなかった？ 好きって言ったの。二回は言わない。",
+    "zh-CN": "人多，没听清吧？刚才我说我爱你。可不说第二遍。",
+    "zh-TW": "人多，沒聽清吧？剛才我說我愛你。可不說第二遍。"
+  },
+  "jiyeon2end0": {
+    "ko": "경회루에서 지연이 센 건 열한 번이었다. 돌아오는 길엔 내가 더 많이 봤다.",
+    "en": "Jiyeon counted eleven glances at the palace. I stole even more on the way home.",
+    "ja": "慶会楼でジヨンが数えたのは十一回。帰りはもっと見ていた。",
+    "zh-CN": "Jiyeon在庆会楼数了十一次。回来的路上，我看她的次数更多。",
+    "zh-TW": "Jiyeon在慶會樓數了十一次。回來的路上，我看她的次數更多。"
+  },
+  "jiyeon2end1": {
+    "ko": "명동에서 두 번은 안 한다던 말을, 지연은 아무도 없는 길에서 한 번 더 해 줬다.",
+    "en": "On an empty street, Jiyeon said the words she'd sworn in Myeongdong she wouldn't repeat.",
+    "ja": "明洞で二度は言わないと言った言葉を、ジヨンは誰もいない道でもう一度言った。",
+    "zh-CN": "在明洞说好只讲一遍的话，Jiyeon在没人的路上又说了一次。",
+    "zh-TW": "在明洞說好只講一遍的話，Jiyeon在沒人的路上又說了一次。"
+  },
+  "3name": {
+    "ko": "앙코르 한 곡",
+    "en": "One more song",
+    "ja": "もう一曲",
+    "zh-CN": "再来一首",
+    "zh-TW": "再來一首"
+  },
+  "3a": {
+    "ko": "전망대에서 한 소절 부르기",
+    "en": "Sing a line above the city",
+    "ja": "展望台で一節歌う",
+    "zh-CN": "在观景台唱一句",
+    "zh-TW": "在觀景台唱一句"
+  },
+  "solo3ask": {
+    "ko": "홍대에서 버스킹이 끝났다. 머릿속에선 아직 후렴이 돌았다.",
+    "en": "The set in Hongdae was over. The chorus was still going in my head.",
+    "ja": "弘大の路上ライブが終わっても、頭の中でサビが流れていた。",
+    "zh-CN": "弘大的街头演出散场了，副歌还在脑子里打转。",
+    "zh-TW": "弘大的街頭演出散場了，副歌還在腦子裡打轉。"
+  },
+  "solo30": {
+    "ko": "유리창에 이마를 붙이고 딱 한 소절 불렀다. 옆에서 누가 다음 소절을 이었다.",
+    "en": "I sang one line against the glass. Someone beside me sang the next.",
+    "ja": "窓に額をつけて一節歌うと、隣の誰かが続きを歌った。",
+    "zh-CN": "我贴着玻璃唱了一句，旁边有人接了下一句。",
+    "zh-TW": "我貼著玻璃唱了一句，旁邊有人接了下一句。"
+  },
+  "solo31": {
+    "ko": "이어폰 한쪽을 빼니 강바람이 낮은 베이스처럼 들어왔다.",
+    "en": "With one earbud out, the river wind came in like a bass line.",
+    "ja": "片耳を外すと、川風がベースみたいに響いた。",
+    "zh-CN": "摘下一只耳机，江风像低音一样灌了进来。",
+    "zh-TW": "摘下一邊耳機，江風像低音一樣灌了進來。"
+  },
+  "daeun3ask": {
+    "ko": "이 노래 알아요? 야간 알바 끝나고 첫차 기다릴 때 맨날 들었는데.",
+    "en": "Know this one? I used to play it waiting for the first bus after the night shift.",
+    "ja": "この曲、知ってます？ 夜勤明けに始発を待ちながらよく聴いてたんです。",
+    "zh-CN": "听过吗？以前下了夜班等头班车时，我总听这首歌。",
+    "zh-TW": "聽過嗎？以前下了夜班等首班車時，我總聽這首歌。"
+  },
+  "daeun30": {
+    "ko": "거기서 음이 올라가야 되는데… 괜찮아요. 제가 다음 소절 맡을게요.",
+    "en": "That note goes up… It's okay. I'll take the next line.",
+    "ja": "そこ、音が上がるんですけど……次は私が歌いますね。",
+    "zh-CN": "那儿调子该往上走的……没事，下一句我来。",
+    "zh-TW": "那裡音要往上走的……沒關係，下一句我來。"
+  },
+  "daeun31": {
+    "ko": "잠깐만요. 여기서 안내 방송 나와야 할 것 같아요. 곧 첫차가 도착합니다, 하고.",
+    "en": "Wait. I keep expecting the announcement here. “The first bus is arriving.”",
+    "ja": "ここでアナウンスが聞こえそう。「まもなく始発が到着します」って。",
+    "zh-CN": "等一下，唱到这里我就想起报站声了。“首班车即将进站。”",
+    "zh-TW": "等一下，唱到這裡我就想起廣播了。「首班車即將進站。」"
+  },
+  "daeun3end0": {
+    "ko": "나는 아직도 그 한 음을 틀린다. 다은이 웃으며 내 몫까지 불러 주는 게 좋아서.",
+    "en": "I still miss that note. I love the way Daeun laughs and sings my part too.",
+    "ja": "僕は今もあの音を外す。ダウンが笑って僕の分まで歌うのが好きだから。",
+    "zh-CN": "那个音我还是唱不准。我喜欢Daeun笑着把我的部分也唱完。",
+    "zh-TW": "那個音我還是唱不準。我喜歡Daeun笑著把我的部分也唱完。"
+  },
+  "daeun3end1": {
+    "ko": "다은에게서 노래 한 곡을 받았다. 끝에 첫차가 들어오는 소리까지 녹음돼 있었다.",
+    "en": "Daeun sent me a song. At the end I could hear the first bus pull in.",
+    "ja": "ダウンから届いた歌には、最後に始発バスの音まで入っていた。",
+    "zh-CN": "Daeun发来一首歌，结尾还录进了头班车进站的声音。",
+    "zh-TW": "Daeun傳來一首歌，結尾還錄進了首班車進站的聲音。"
+  },
+  "jiyeon3ask": {
+    "ko": "나 이 노래 노래방에서 예약해 놓고 꼭 취소해. 한 소절만 들어 보고 판단해 줘.",
+    "en": "I always queue this at karaoke and then cancel. Hear me out for one line?",
+    "ja": "カラオケでいつも予約しては消す曲。一節だけ聴いて判定してよ。",
+    "zh-CN": "这首歌我每次去唱歌都点了又删。听一句，帮我评评？",
+    "zh-TW": "這首歌我每次去唱歌都點了又刪。聽一句，幫我評評？"
+  },
+  "jiyeon30": {
+    "ko": "왜 같이 불러! …덕분에 끝까지 부르긴 했다. 또 할까?",
+    "en": "Hey, who said you could join in? …I made it to the end, though. Again?",
+    "ja": "なんで一緒に歌うの！ ……おかげで最後まで歌えたけど。もう一回？",
+    "zh-CN": "谁让你跟着唱啦！……不过还真唱完了。再来一次？",
+    "zh-TW": "誰叫你跟著唱啦！……不過還真的唱完了。再來一次？"
+  },
+  "jiyeon31": {
+    "ko": "반주 좀 줄여 봐. 나 이제 오빠한테 들리게 불러 볼게.",
+    "en": "Turn it down a little. I want you to hear me this time.",
+    "ja": "伴奏、少し下げて。今度はちゃんと聞こえるように歌うから。",
+    "zh-CN": "伴奏调小点。这回我唱给你听。",
+    "zh-TW": "伴奏調小一點。這次我唱給你聽。"
+  },
+  "jiyeon3end0": {
+    "ko": "지연은 그 곡을 예약하고 취소 버튼 위에 있던 내 손을 꼭 잡았다.",
+    "en": "Jiyeon queued the song and took my hand off the cancel button.",
+    "ja": "ジヨンは曲を入れ、取消ボタンに置いた僕の手を握った。",
+    "zh-CN": "Jiyeon点了那首歌，握住了我放在取消键上的手。",
+    "zh-TW": "Jiyeon點了那首歌，握住了我放在取消鍵上的手。"
+  },
+  "jiyeon3end1": {
+    "ko": "좋아하는 가수가 누구냐는 질문에 지연이라고 했다. 지연이 제일 오래 웃었다.",
+    "en": "When someone asked my favorite singer, I said Jiyeon. She laughed longest.",
+    "ja": "好きな歌手はジヨンと答えた。本人が一番長く笑っていた。",
+    "zh-CN": "有人问我最喜欢哪个歌手，我说Jiyeon。笑得最久的就是她。",
+    "zh-TW": "有人問我最喜歡哪位歌手，我說Jiyeon。笑得最久的就是她。"
+  },
+  "4name": {
+    "ko": "종이비행기",
+    "en": "Paper plane",
+    "ja": "紙飛行機",
+    "zh-CN": "纸飞机",
+    "zh-TW": "紙飛機"
+  },
+  "4a": {
+    "ko": "호숫가에서 한 번 더 날리기",
+    "en": "Try another flight by the lake",
+    "ja": "湖畔でもう一度飛ばす",
+    "zh-CN": "到湖边再飞一次",
+    "zh-TW": "到湖邊再飛一次"
+  },
+  "4b": {
+    "ko": "높은 데서 착륙지 고르기",
+    "en": "Pick a landing spot from above",
+    "ja": "上から着陸地点を選ぶ",
+    "zh-CN": "登高选个落点",
+    "zh-TW": "登高挑個降落點"
+  },
+  "solo4ask": {
+    "ko": "여의도 잔디밭에서 영수증으로 비행기를 접었다. 금액이 보이지 않게 한 번 더 접었다.",
+    "en": "On the grass in Yeouido I folded a receipt into a plane. One extra fold hid the total.",
+    "ja": "汝矣島の芝生でレシートを紙飛行機にした。金額を隠すためにもうひと折り。",
+    "zh-CN": "在汝矣岛草地上用小票折了架飞机。多折了一道，把金额藏起来。",
+    "zh-TW": "在汝矣島草地上用收據摺了架飛機。多摺一道，把金額藏起來。"
+  },
+  "solo40": {
+    "ko": "세 걸음 날고 고꾸라졌다. 주워서 기수를 조금 폈다. 이번엔 다섯 걸음.",
+    "en": "Three steps and a nosedive. I straightened the nose a little. Five this time.",
+    "ja": "三歩で墜落。拾って機首を少し伸ばす。今度は五歩。",
+    "zh-CN": "飞了三步就栽了。我捡起来把机头掰直一点。这回五步。",
+    "zh-TW": "飛了三步就栽了。我撿起來把機頭扳直一點。這次五步。"
+  },
+  "solo41": {
+    "ko": "남산에서 보니 내 방이 저 불빛 어딘가에 있다. 비행기는 주머니에 넣고 돌아왔다.",
+    "en": "Somewhere in those lights was my room. The plane came home in my pocket.",
+    "ja": "南山から見たあの光の中に僕の部屋もある。飛行機はポケットに入れて帰った。",
+    "zh-CN": "从南山看下去，我的房间就在那片灯光里。我把飞机揣回了家。",
+    "zh-TW": "從南山看下去，我的房間就在那片燈光裡。我把飛機放進口袋帶回家。"
+  },
+  "daeun4ask": {
+    "ko": "이거 영수증이네요. 펴 봐도 돼요? 아, 얼마 썼는지 보려는 게 아니라 날짜가 궁금해서요.",
+    "en": "It's a receipt. Can I unfold it? I just want to see the date, I promise.",
+    "ja": "レシートですね。開いてもいいですか？ 日付が知りたくて。",
+    "zh-CN": "是小票呀。能打开看看吗？我只想看看日期。",
+    "zh-TW": "是收據耶。可以打開看看嗎？我只想看看日期。"
+  },
+  "daeun40": {
+    "ko": "여기 날짜 밑에 오늘 날짜도 써요. 그럼 나중에 이거 펼쳤을 때 오늘도 기억나잖아요.",
+    "en": "Put today's date under that one. When we unfold it later, we'll remember today too.",
+    "ja": "下に今日の日付も書きましょう。開いたとき今日のことも思い出せるから。",
+    "zh-CN": "下面也写上今天的日期吧。以后展开，就能想起今天。",
+    "zh-TW": "下面也寫上今天的日期吧。以後打開，就能想起今天。"
+  },
+  "daeun41": {
+    "ko": "저기쯤에 내려 주세요. 집까지 손잡고 걸어갈 만큼만 멀리요.",
+    "en": "Land it over there. Just far enough to hold hands on the way home.",
+    "ja": "あの辺に降ろしてください。家まで手をつないで歩けるくらいの距離に。",
+    "zh-CN": "就降在那边吧。离家稍微远点，够我们牵着手走回去。",
+    "zh-TW": "就停在那邊吧。離家遠一點，夠我們牽著手走回去。"
+  },
+  "daeun4end0": {
+    "ko": "다은은 종이비행기를 펴서 오늘 날짜도 적어 넣었다. 두 날짜가 날개 하나씩을 차지했다.",
+    "en": "Daeun added today's date. The plane had a date on each wing.",
+    "ja": "ダウンは今日の日付も書いた。左右の翼に一つずつ。",
+    "zh-CN": "Daeun把今天的日期也写上了。两边机翼各有一个日期。",
+    "zh-TW": "Daeun把今天的日期也寫上了。兩邊機翼各有一個日期。"
+  },
+  "daeun4end1": {
+    "ko": "다은과 나는 집보다 한 정거장 먼저 내리는 날이 많아졌다.",
+    "en": "Daeun and I started getting off one stop early more often.",
+    "ja": "ダウンと一つ手前で降りる日が増えた。",
+    "zh-CN": "我和Daeun越来越常提前一站下车了。",
+    "zh-TW": "我和Daeun越來越常提早一站下車了。"
+  },
+  "jiyeon4ask": {
+    "ko": "나 어릴 때 비행기 접으면 아빠가 꼭 더 멀리 날게 고쳐 줬거든. 난 내가 접은 대로 날려 보고 싶었는데.",
+    "en": "Dad always fixed my paper planes to fly farther. I just wanted to see how mine would fly.",
+    "ja": "父はいつも遠くまで飛ぶように折り直してくれた。私は自分で折ったまま飛ばしたかったのに。",
+    "zh-CN": "小时候爸爸总替我改纸飞机，让它飞得更远。我只想试试自己折的能飞多远。",
+    "zh-TW": "小時候爸爸總會幫我改紙飛機，讓它飛得更遠。我只想試試自己摺的能飛多遠。"
+  },
+  "jiyeon40": {
+    "ko": "어, 바로 떨어졌네. 오빠, 손 떼. 이번에도 내가 접을래.",
+    "en": "Straight down. Hands off, oppa. I'll fold the next one too.",
+    "ja": "あ、落ちた。手、出さないで。次も私が折る。",
+    "zh-CN": "哎，直接掉下来了。别伸手，这次我还要自己折。",
+    "zh-TW": "咦，直接掉下來了。別插手，這次還是我自己摺。"
+  },
+  "jiyeon41": {
+    "ko": "부산은 여기서 어느 쪽이지? 저쪽으로 돌려 봐. 응, 그쯤이면 되겠다.",
+    "en": "Which way is Busan? Turn it a little. There. That's it.",
+    "ja": "釜山ってどっち？ 少しそっちに向けて。うん、そこ。",
+    "zh-CN": "釜山在哪边？往那儿转一点。嗯，就这样。",
+    "zh-TW": "釜山在哪邊？往那裡轉一點。嗯，就這樣。"
+  },
+  "jiyeon4end0": {
+    "ko": "지연의 비행기가 발밑에 떨어졌다. 둘이 쪼그려 앉아 비행 거리를 뼘으로 쟀다.",
+    "en": "Jiyeon's plane landed at our feet. We crouched to measure its flight in hand spans.",
+    "ja": "ジヨンの飛行機が足元に落ちた。二人でしゃがんで手のひらで距離を測った。",
+    "zh-CN": "Jiyeon的纸飞机落在脚边。我们蹲下来，一拃一拃地量它飞了多远。",
+    "zh-TW": "Jiyeon的紙飛機落在腳邊。我們蹲下來，用手一段一段量它飛了多遠。"
+  },
+  "jiyeon4end1": {
+    "ko": "종이비행기 한쪽 날개에 지연이 부산이라고 썼다. 반대쪽엔 내가 서울이라고 썼다.",
+    "en": "Jiyeon wrote Busan on one wing of our plane. I wrote Seoul on the other.",
+    "ja": "片方の翼にジヨンが釜山と書いた。もう片方には僕がソウルと書いた。",
+    "zh-CN": "Jiyeon在一边机翼上写了釜山。我在另一边写下首尔。",
+    "zh-TW": "Jiyeon在一邊機翼上寫了釜山。我在另一邊寫下首爾。"
+  },
+  "5name": {
+    "ko": "B면의 첫 곡",
+    "en": "Side B, track one",
+    "ja": "B面の一曲目",
+    "zh-CN": "B面第一首",
+    "zh-TW": "B面第一首"
+  },
+  "5a": {
+    "ko": "이 노래에 어울리는 옷 고르기",
+    "en": "Dress for this song",
+    "ja": "この曲に似合う服を探す",
+    "zh-CN": "给这首歌配身衣服",
+    "zh-TW": "替這首歌挑套衣服"
+  },
+  "5b": {
+    "ko": "길거리 공연 들으러 가기",
+    "en": "Go hear a street musician",
+    "ja": "路上ライブを聴きに行く",
+    "zh-CN": "去听街头演出",
+    "zh-TW": "去聽街頭表演"
+  },
+  "solo5ask": {
+    "ko": "한남동 음반 가게에서 판을 뒤집었다. 한 번도 들어 본 적 없는 노래인데 첫 소절부터 좋았다.",
+    "en": "I flipped a record in Hannam. A song I'd never heard won me over in a single line.",
+    "ja": "漢南洞のレコード店で盤を返した。初めて聴く曲を一小節で好きになった。",
+    "zh-CN": "汉南洞的唱片店里，我把唱片翻了面。没听过的歌，第一句就喜欢上了。",
+    "zh-TW": "在漢南洞的唱片行把唱片翻了面。沒聽過的歌，第一句就喜歡上了。"
+  },
+  "solo50": {
+    "ko": "쇼윈도에 비친 내 몸을 재킷에 맞췄다. 노래가 좀 더 근사하게 들렸다.",
+    "en": "I lined up my reflection with the jacket. The song sounded a little classier.",
+    "ja": "ガラスに映る自分をジャケットに重ねた。少し洒落た曲に聞こえた。",
+    "zh-CN": "我把橱窗里的影子对准西装。那首歌听起来也气派了点。",
+    "zh-TW": "我把櫥窗裡的倒影對準西裝。那首歌聽起來也氣派了些。"
+  },
+  "solo51": {
+    "ko": "기타 줄을 조율하는 소리에 아까 들은 노래를 작게 맞춰 봤다.",
+    "en": "I hummed the song while the guitarist tuned up.",
+    "ja": "ギターの調弦に合わせてさっきの曲を口ずさんだ。",
+    "zh-CN": "趁吉他手调弦，我轻声哼起刚才的歌。",
+    "zh-TW": "趁吉他手調音，我輕聲哼起剛才的歌。"
+  },
+  "daeun5ask": {
+    "ko": "저 나중에 조그만 가게를 한다면 아침에 이 노래부터 틀 것 같아요. 첫 손님은 누구려나.",
+    "en": "If I ever ran a little shop, I'd open with this song. I wonder who'd come in first.",
+    "ja": "小さなお店をやるなら朝一番にこれを流したいです。最初のお客さんは誰かな。",
+    "zh-CN": "要是哪天我开间小店，早上就先放这首歌。第一个客人会是谁呢？",
+    "zh-TW": "要是哪天我開間小店，早上就先放這首歌。第一位客人會是誰呢？"
+  },
+  "daeun50": {
+    "ko": "설마 그 양복 입고 오시게요? 첫 손님이 그렇게 차려입으면 저도 앞치마 다려야겠네요.",
+    "en": "You'll come in that suit? If my first customer dresses up, I'd better iron my apron.",
+    "ja": "そのスーツで来るんですか？ 最初のお客さんが正装ならエプロンにアイロンかけなきゃ。",
+    "zh-CN": "你要穿那套西装来呀？第一位客人这么讲究，我也得熨熨围裙了。",
+    "zh-TW": "你要穿那套西裝來呀？第一位客人這麼講究，我也得燙燙圍裙了。"
+  },
+  "daeun51": {
+    "ko": "저렇게 기타 치는 분한테 가게 앞에서 한 곡 부탁해도 될까요? 민준씨는 맨 앞에 앉아요.",
+    "en": "Think a guitarist would play outside my shop? You'd have the front seat, Minjun.",
+    "ja": "お店の前で一曲お願いできるかな。ミンジュンさんは一番前ですよ。",
+    "zh-CN": "能请吉他手在我店门口弹一曲吗？Minjun，你可得坐第一排。",
+    "zh-TW": "能請吉他手在店門口彈一首嗎？Minjun，你要坐第一排喔。"
+  },
+  "daeun5end0": {
+    "ko": "셔츠에 다리미를 댈 때마다 다은이 묻는다. “오늘 첫 손님이세요?”",
+    "en": "Whenever I iron a shirt, Daeun asks, “Are you my first customer today?”",
+    "ja": "シャツをアイロンがけするたび、ダウンが「今日一番のお客さんですか？」と聞く。",
+    "zh-CN": "每次我熨衬衫，Daeun就问：“今天您是第一位客人吗？”",
+    "zh-TW": "每次我燙襯衫，Daeun就問：「今天您是第一位客人嗎？」"
+  },
+  "daeun5end1": {
+    "ko": "다은이 그려 준 작은 가게에는 무대보다 먼저 내 의자가 그려졌다.",
+    "en": "In Daeun's sketch of her little shop, my chair went in before the stage.",
+    "ja": "ダウンが描いた小さな店には、ステージより先に僕の椅子があった。",
+    "zh-CN": "Daeun画她的小店时，先画了我的椅子，才画舞台。",
+    "zh-TW": "Daeun畫她的小店時，先畫了我的椅子，才畫舞台。"
+  },
+  "jiyeon5ask": {
+    "ko": "오빠, 이 곡에 맞춰서 나랑 춤출래? 여기서 추자는 건 아니고. …왜 벌써 일어나?",
+    "en": "Would you dance with me to this song? I didn't mean right here. Wait, you're getting up?",
+    "ja": "この曲で一緒に踊らない？ ここでって意味じゃ……もう立つの？",
+    "zh-CN": "愿意陪我跳这首曲子吗？不是说在这儿……你怎么站起来了？",
+    "zh-TW": "願意陪我跳這首曲子嗎？不是說在這裡……你怎麼站起來了？"
+  },
+  "jiyeon50": {
+    "ko": "저기 유리에 우리 보이지? 오빠 발 보고 있으면 나도 자꾸 틀려. 그냥 나 봐.",
+    "en": "See us in the glass? Looking at your feet is throwing me off too. Look at me.",
+    "ja": "ガラスに二人が映ってる。足ばかり見てると私も間違える。こっち見て。",
+    "zh-CN": "看见玻璃里的我们了吗？你老看脚，害我也跳错。看着我。",
+    "zh-TW": "看到玻璃裡的我們嗎？你一直看腳，害我也跳錯。看著我。"
+  },
+  "jiyeon51": {
+    "ko": "이 곡은 빠른데… 됐다, 그냥 내 발 밟아. 오늘은 봐줄게.",
+    "en": "This one's fast. Oh, step on my toes. I'll let it slide tonight.",
+    "ja": "この曲、速いね。もう足踏んでいいよ。今日は許す。",
+    "zh-CN": "这首好快……算了，踩到我也没事，今天就饶你了。",
+    "zh-TW": "這首好快……算了，踩到我也沒關係，今天就饒了你。"
+  },
+  "jiyeon5end0": {
+    "ko": "청담동 양복점 앞을 지나면 지연이 왼손을 내민다. 거기서부터 세 박자다.",
+    "en": "Outside the tailor's in Cheongdam, Jiyeon offers her left hand. We count in threes.",
+    "ja": "清潭洞の仕立屋の前でジヨンが左手を出す。そこから三拍子だ。",
+    "zh-CN": "走到清潭洞的裁缝店前，Jiyeon就伸出左手。接下来是三拍子。",
+    "zh-TW": "走到清潭洞的西裝店前，Jiyeon就伸出左手。接下來是三拍子。"
+  },
+  "jiyeon5end1": {
+    "ko": "홍대에서 지연의 구두에 남긴 발자국을 나는 아직도 손수건으로 닦아 주고 싶다.",
+    "en": "I still want to take a handkerchief to the footprint I left on Jiyeon's shoe in Hongdae.",
+    "ja": "弘大でジヨンの靴につけた足跡を、今でもハンカチで拭いてやりたい。",
+    "zh-CN": "我还想掏出手帕，擦掉那天在弘大给Jiyeon鞋上留下的脚印。",
+    "zh-TW": "我還想掏出手帕，擦掉那天在弘大留在Jiyeon鞋上的腳印。"
+  },
+  "solo0end": {
+    "ko": "엽서에 쓸 첫 문장이 떠올랐다. 나 이제 여기 길 좀 알아.",
+    "en": "I finally knew what to write. I'm getting to know my way around.",
+    "ja": "最初の一行が浮かんだ。もう少し道がわかるようになったよ。",
+    "zh-CN": "终于知道第一句写什么了。我现在有点认路了。",
+    "zh-TW": "終於知道第一句寫什麼了。我現在有點認路了。"
+  },
+  "solo1end": {
+    "ko": "가죽에 생긴 작은 손톱 자국까지 마음에 들었다.",
+    "en": "I even liked the little nail mark in the leather.",
+    "ja": "革についた小さな爪の跡まで気に入った。",
+    "zh-CN": "连皮面上那道小小的指甲印，我都喜欢。",
+    "zh-TW": "連皮面上那道小小的指甲印，我都喜歡。"
+  },
+  "solo2end": {
+    "ko": "오늘은 처음 오는 사람에게 내가 먼저 길을 비켜 줬다.",
+    "en": "I made room for someone taking the alley in for the first time.",
+    "ja": "今日は初めて来た人に先に道を譲った。",
+    "zh-CN": "今天我主动给头一回来的人让了路。",
+    "zh-TW": "今天我主動讓路給第一次來的人。"
+  },
+  "solo3end": {
+    "ko": "노래 제목을 알아냈다. 돌아가는 길 내내 한 곡만 들었다.",
+    "en": "I found the title and played it all the way home.",
+    "ja": "曲名がわかった。帰り道はその一曲だけ聴いた。",
+    "zh-CN": "找到歌名了。回去一路只听这一首。",
+    "zh-TW": "找到歌名了。回去一路只聽這一首。"
+  },
+  "solo4end": {
+    "ko": "영수증의 숫자는 다 지워졌는데 접힌 선은 아직 선명했다.",
+    "en": "The numbers on the receipt faded. Every fold stayed sharp.",
+    "ja": "レシートの数字は消えても、折り目はくっきり残った。",
+    "zh-CN": "小票上的数字都褪了，折痕还很清楚。",
+    "zh-TW": "收據上的數字都褪了，摺痕還很清楚。"
+  },
+  "solo5end": {
+    "ko": "집에 가서 B면을 처음부터 끝까지 다시 들었다.",
+    "en": "Back home I listened to side B all the way through.",
+    "ja": "家でB面を最初から最後まで聴き直した。",
+    "zh-CN": "回到家又把B面从头听到尾。",
+    "zh-TW": "回到家又把B面從頭聽到尾。"
+  },
+  "solo3b": {
+    "ko": "한쪽 귀로 강바람 듣기",
+    "en": "Leave one ear free for the river",
+    "ja": "片耳で川風を聴く",
+    "zh-CN": "留一只耳朵听江风",
+    "zh-TW": "留一邊耳朵聽江風"
+  },
+  "solo1a": {
+    "ko": "살고 싶은 집 그려 보기",
+    "en": "Picture my ideal home",
+    "ja": "住みたい家を思い描く",
+    "zh-CN": "想象理想的家",
+    "zh-TW": "想像理想的家"
+  },
+  "soloBack": {
+    "ko": "지난번 사진 옆에 아직 빈자리가 있다.",
+    "en": "There's still room beside my last photo.",
+    "ja": "前の写真の隣がまだ空いている。",
+    "zh-CN": "上次的照片旁边还空着。",
+    "zh-TW": "上次的照片旁邊還空著。"
+  },
+  "daeun0a": {
+    "ko": "어머니께 강물에 비친 불빛 보여 드리기",
+    "en": "Show her the river lights",
+    "ja": "お母さんに川面の光を見せる",
+    "zh-CN": "拍下江上的灯光给妈妈看",
+    "zh-TW": "拍下江上的燈光給媽媽看"
+  },
+  "daeun0b": {
+    "ko": "옥상에서 버스 불빛 찍기",
+    "en": "Catch the buses from above",
+    "ja": "屋上からバスの明かりを撮る",
+    "zh-CN": "去楼顶拍公交车的灯光",
+    "zh-TW": "到頂樓拍公車的燈光"
+  },
+  "jiyeon0a": {
+    "ko": "처음 본 한강 얘기하기",
+    "en": "Tell her about my first visit",
+    "ja": "初めて川を見た日の話をする",
+    "zh-CN": "说说初见汉江的那一天",
+    "zh-TW": "聊聊第一次看見漢江的那天"
+  },
+  "jiyeon0b": {
+    "ko": "처음 길 잃은 골목 가리키기",
+    "en": "Point out where I got lost",
+    "ja": "迷子になった路地を指す",
+    "zh-CN": "指给她看当初迷路的小巷",
+    "zh-TW": "指給她看當初迷路的巷子"
+  },
+  "daeun1a": {
+    "ko": "다은이 몫도 챙겨 주기",
+    "en": "Give her the spare",
+    "ja": "もう一つはダウンに渡す",
+    "zh-CN": "另一枚留给她",
+    "zh-TW": "另一個留給她"
+  },
+  "daeun1b": {
+    "ko": "손을 포개고 날짜 새기기",
+    "en": "Guide her hand as we engrave",
+    "ja": "手を重ねて日付を刻む",
+    "zh-CN": "握着她的手刻下日期",
+    "zh-TW": "握著她的手刻下日期"
+  },
+  "jiyeon1a": {
+    "ko": "어떤 방에서 눈뜨고 싶은지 묻기",
+    "en": "Ask about her ideal bedroom",
+    "ja": "どんな部屋で目覚めたいか聞く",
+    "zh-CN": "问她想在怎样的房间醒来",
+    "zh-TW": "問她想在什麼樣的房間醒來"
+  },
+  "jiyeon1b": {
+    "ko": "계산기 넣어 두고 오늘 날짜 새기기",
+    "en": "Mark today on our key ring",
+    "ja": "値段の代わりに日付を刻む",
+    "zh-CN": "不算房价，刻下今天的日期",
+    "zh-TW": "先別算房價，刻上今天的日期"
+  },
+  "daeun2a": {
+    "ko": "손잡고 연못까지 걷기",
+    "en": "Walk hand in hand to the pond",
+    "ja": "手をつないで池まで歩く",
+    "zh-CN": "牵着手走到池边",
+    "zh-TW": "牽著手走到池邊"
+  },
+  "daeun2b": {
+    "ko": "큰길에서도 손 안 놓기",
+    "en": "Keep holding on in the crowd",
+    "ja": "大通りに出ても手を離さない",
+    "zh-CN": "上了大街也不松手",
+    "zh-TW": "走到大街上也不放手"
+  },
+  "jiyeon2a": {
+    "ko": "간판 없는 연못으로 가기",
+    "en": "Find a pond with no signs",
+    "ja": "看板のない池まで行く",
+    "zh-CN": "去没有招牌的池塘边",
+    "zh-TW": "到沒有招牌的池畔"
+  },
+  "jiyeon2b": {
+    "ko": "인파 속에서 귓속말 건네기",
+    "en": "Whisper in the crowd",
+    "ja": "人混みで耳打ちする",
+    "zh-CN": "在人群里说悄悄话",
+    "zh-TW": "在人群裡說悄悄話"
+  },
+  "daeun3a": {
+    "ko": "후렴을 먼저 불러 보기",
+    "en": "Try the chorus for her",
+    "ja": "先にサビを歌ってみる",
+    "zh-CN": "先唱一遍副歌",
+    "zh-TW": "先唱一段副歌"
+  },
+  "daeun3b": {
+    "ko": "이어폰 한쪽 건네기",
+    "en": "Offer her an earbud",
+    "ja": "イヤホンを片方渡す",
+    "zh-CN": "分她一只耳机",
+    "zh-TW": "分她一邊耳機"
+  },
+  "jiyeon3a": {
+    "ko": "같이 첫 소절 부르기",
+    "en": "Join in on the first line",
+    "ja": "一緒に歌い出す",
+    "zh-CN": "陪她唱第一句",
+    "zh-TW": "陪她唱第一句"
+  },
+  "jiyeon3b": {
+    "ko": "반주 틀고 기다리기",
+    "en": "Play the backing track",
+    "ja": "伴奏を流して待つ",
+    "zh-CN": "放好伴奏等她开口",
+    "zh-TW": "放好伴奏等她開口"
+  },
+  "daeun4a": {
+    "ko": "같이 영수증 펼쳐 보기",
+    "en": "Unfold the receipt together",
+    "ja": "一緒にレシートを広げる",
+    "zh-CN": "一起展开小票",
+    "zh-TW": "一起攤開收據"
+  },
+  "daeun4b": {
+    "ko": "어디에 내리고 싶은지 묻기",
+    "en": "Ask where she’d land",
+    "ja": "どこに降りたいか聞く",
+    "zh-CN": "问她想在哪儿降落",
+    "zh-TW": "問她想在哪裡降落"
+  },
+  "jiyeon4a": {
+    "ko": "손대지 않고 옆에서 응원하기",
+    "en": "Cheer without fixing it",
+    "ja": "手を出さずに応援する",
+    "zh-CN": "不插手，给她加油",
+    "zh-TW": "不插手，在旁邊加油"
+  },
+  "jiyeon4b": {
+    "ko": "지연이 정한 쪽으로 기수 돌리기",
+    "en": "Let her set the course",
+    "ja": "ジヨンに行き先を任せる",
+    "zh-CN": "朝她选的方向转动机头",
+    "zh-TW": "把機頭轉向她選的方向"
+  },
+  "daeun5a": {
+    "ko": "개업 날 입고 갈 양복 고르기",
+    "en": "Pick a suit for opening day",
+    "ja": "開店の日に着るスーツを選ぶ",
+    "zh-CN": "挑套开业那天穿的西装",
+    "zh-TW": "挑套開幕那天穿的西裝"
+  },
+  "daeun5b": {
+    "ko": "가게 앞에서 연주할 사람 찾기",
+    "en": "Scout a musician for her shop",
+    "ja": "開店祝いに弾いてくれる人を探す",
+    "zh-CN": "找个能在开业时演奏的人",
+    "zh-TW": "找人來開幕那天演奏"
+  },
+  "jiyeon5a": {
+    "ko": "쇼윈도 앞에서 스텝 맞춰 보기",
+    "en": "Dance by a shop window",
+    "ja": "店の窓に映して踊る",
+    "zh-CN": "对着橱窗练舞步",
+    "zh-TW": "對著櫥窗練舞步"
+  },
+  "jiyeon5b": {
+    "ko": "길거리 공연에 맞춰 손 내밀기",
+    "en": "Ask her to dance to live music",
+    "ja": "路上ライブに合わせて手を差し出す",
+    "zh-CN": "听着街头演奏向她伸手",
+    "zh-TW": "聽著街頭演奏向她伸手"
+  },
+  "daeun0back0": {
+    "ko": "엄마가 이번엔 엽서 뒤에 민준씨도 한 줄 써 달래요.",
+    "en": "Mom wants a line from you on the next postcard, Minjun.",
+    "ja": "今度はミンジュンさんも一言書いてって、母が。",
+    "zh-CN": "我妈说，下张明信片也请你写一句。",
+    "zh-TW": "我媽說，下張明信片也請你寫一句。"
+  },
+  "daeun0back1": {
+    "ko": "엄마가 사진 보시더니 그러셨어요. 버스는 그렇게 많은데 넌 언제 오냐고. 나중에 같이 갈래요?",
+    "en": "Mom saw our photo. “All those buses and you still haven’t come home?” Come with me sometime?",
+    "ja": "写真を見た母が「バスはあんなにあるのに、あんたはいつ帰るの」って。今度、一緒に行きませんか？",
+    "zh-CN": "妈妈看了照片就说，车那么多，你怎么还不回家？下次一起去吗？",
+    "zh-TW": "媽媽看了照片就說，車那麼多，妳怎麼還不回家？下次一起去嗎？"
+  },
+  "jiyeon0back0": {
+    "ko": "지난번엔 오빠가 기억하는 서울을 봤으니까, 오늘은 내 차례야.",
+    "en": "Last time it was your Seoul. Today I'll show you mine.",
+    "ja": "この前はあなたのソウルだったから、今日は私の番。",
+    "zh-CN": "上次看的是你记忆里的首尔，今天轮到我了。",
+    "zh-TW": "上次看的是你記憶裡的首爾，今天輪到我了。"
+  },
+  "jiyeon0back1": {
+    "ko": "그때 오빠가 길 잃었던 골목 있잖아. 나 거기서 오늘 좀 기다렸어. 혹시 또 헤맬까 봐.",
+    "en": "I waited in that alley for a bit today. Just in case you got lost again.",
+    "ja": "この前迷ったっていう路地、今日ちょっと待ってたんだ。また迷うかもって。",
+    "zh-CN": "今天我在你迷路的那条巷子等了一会儿。怕你又找不到路。",
+    "zh-TW": "今天我在你迷路的那條巷子等了一會兒。怕你又找不到路。"
+  },
+  "daeun1back0": {
+    "ko": "지난번 열쇠고리, 손 닿는 데만 색이 진해졌어요. 만져 볼래요?",
+    "en": "The leather's darker where I hold it. Want to feel?",
+    "ja": "前のキーホルダー、触る所だけ色が濃くなりました。触ってみます？",
+    "zh-CN": "上次的钥匙扣，常摸的地方颜色深了。摸摸看？",
+    "zh-TW": "上次的鑰匙圈，常摸的地方顏色變深了。摸摸看？"
+  },
+  "daeun1back1": {
+    "ko": "날짜 옆에 점 찍힌 거요. 자꾸 거기만 만지게 돼요. 그날 손 되게 따뜻했거든요.",
+    "en": "My thumb keeps finding that dot beside the date. Your hand was so warm that day.",
+    "ja": "日付の横の点、つい指でなぞっちゃうんです。あの日の手、すごく温かかったから。",
+    "zh-CN": "我总忍不住摸日期旁边那个小点。那天你的手好暖。",
+    "zh-TW": "我總忍不住摸日期旁邊那個小點。那天你的手好暖。"
+  },
+  "jiyeon1back1": {
+    "ko": "그날 집 얘기, 나 집에 가서도 한참 생각했어. 오늘은 좀 더 물어봐도 돼?",
+    "en": "I kept thinking about that talk on homes. Can I ask you more?",
+    "ja": "あの日の家の話、帰っても考えてた。もう少し聞いていい？",
+    "zh-CN": "那天聊的家，回去后我想了很久。能再问问吗？",
+    "zh-TW": "那天聊的家，回去後我想了很久。能再問問嗎？"
+  },
+  "jiyeon1back0": {
+    "ko": "어제 집 보러 갔다가 침대 놓을 자리부터 봤어. 아침에 오빠 눈부시면 어쩌지 싶어서.",
+    "en": "I saw a place yesterday and went straight to the bedroom. What if the morning sun got in your eyes?",
+    "ja": "昨日内見で、ベッドを置く場所から見たの。朝、まぶしくて目が覚めたら困るでしょ。",
+    "zh-CN": "昨天去看房，我先找了放床的位置。怕早上阳光晃到你眼睛。",
+    "zh-TW": "昨天去看房，我先找了放床的位置。怕早上陽光照得你睜不開眼。"
+  },
+  "daeun2back1": {
+    "ko": "오늘은 처음부터 잡고 가요. 저번처럼 골목 좁아질 때까지 기다리지 말고.",
+    "en": "Let's hold hands now. Why wait for the alley to narrow like last time?",
+    "ja": "今日は最初から手をつなぎましょう。前みたいに道が狭くなるのを待たずに。",
+    "zh-CN": "今天一开始就牵手吧，别像上次那样等巷子变窄。",
+    "zh-TW": "今天一開始就牽手吧，別像上次那樣等巷子變窄。"
+  },
+  "daeun2back0": {
+    "ko": "사진에 손이 안 찍혔더라고요. 그날 제일 좋았던 건 손잡고 연못 한 바퀴 돈 건데.",
+    "en": "Our hands didn’t make it into the photo. Holding yours all the way round the pond was my favorite part.",
+    "ja": "写真に手が写ってなかったんです。手をつないで池を一周したのが一番よかったのに。",
+    "zh-CN": "照片里没拍到手。那天我最喜欢的，就是牵着你的手绕池塘走了一圈。",
+    "zh-TW": "照片裡沒拍到手。那天我最喜歡的，就是牽著你的手繞池塘走了一圈。"
+  },
+  "jiyeon2back0": {
+    "ko": "오늘은 간판 하나도 안 봤어. 오빠 올까 봐 골목 입구만 봤거든.",
+    "en": "I didn't count a single sign today. I kept watching for you.",
+    "ja": "今日は看板を見てないよ。ずっと路地の入口で待ってたから。",
+    "zh-CN": "今天一个招牌都没数。光顾着看你来没来。",
+    "zh-TW": "今天一塊招牌都沒數。光顧著看你來了沒。"
+  },
+  "jiyeon2back1": {
+    "ko": "그날 명동에서 내가 뭐랬는지 기억나? 오늘은 오빠가 먼저 해 봐. 잘 들리게.",
+    "en": "Remember what I said in Myeongdong? Your turn to say it first. Loud enough for me to hear.",
+    "ja": "明洞で私が何て言ったか覚えてる？ 今日はそっちからね。ちゃんと聞こえるように。",
+    "zh-CN": "记得我在明洞说过什么吗？今天换你先说。要让我听清楚。",
+    "zh-TW": "記得我在明洞說過什麼嗎？今天換你先說。要讓我聽清楚。"
+  },
+  "daeun3back1": {
+    "ko": "이제 그 노래 들으면 첫차보다 민준씨가 먼저 생각나요.",
+    "en": "That song makes me think of you now, Minjun. Even before I think of the bus.",
+    "ja": "あの歌を聴くと始発より先にミンジュンさんを思い出すんです。",
+    "zh-CN": "现在听见那首歌，先想到的就是你了。",
+    "zh-TW": "現在聽見那首歌，先想到的就是你了。"
+  },
+  "daeun3back0": {
+    "ko": "그날 틀린 데, 설마 연습해 왔어요? 거긴 이제 제 파트인데.",
+    "en": "You didn’t practice that note you missed, did you? That’s my part now.",
+    "ja": "あの日外したところ、まさか練習してきました？ もうそこは私のパートですよ。",
+    "zh-CN": "上次唱跑调的地方，你该不会偷偷练了吧？那可是我的部分了。",
+    "zh-TW": "上次唱走音的地方，你該不會偷偷練了吧？那可是我的部分了。"
+  },
+  "jiyeon3back0": {
+    "ko": "나 그 곡 이제 취소 안 해. 대신 옆에 있어 줘야 돼.",
+    "en": "I don't cancel that song anymore. But you have to stay next to me.",
+    "ja": "あの曲、もう消さないよ。隣にいてくれたらね。",
+    "zh-CN": "那首歌我不删了。说好你得在我旁边。",
+    "zh-TW": "那首歌我不刪了。說好你得在我旁邊。"
+  },
+  "jiyeon3back1": {
+    "ko": "어제도 한강에서처럼 반주만 틀어 놨어. 근데 오빠 없으니까 첫 소절이 안 나오더라.",
+    "en": "I put the backing track on yesterday, like we did by the river. Without you I couldn’t start.",
+    "ja": "昨日も漢江のときみたいに伴奏を流したの。でも隣にいてくれないと歌い出せなくて。",
+    "zh-CN": "昨天我也像在汉江边那样放了伴奏。你不在，第一句就唱不出来了。",
+    "zh-TW": "昨天我也像在漢江邊那樣放了伴奏。你不在，第一句就唱不出來了。"
+  },
+  "daeun4back0": {
+    "ko": "이번엔 제가 접어 왔어요. 어디까지 갈지 정하는 건 민준씨가 해요.",
+    "en": "I folded this one. You decide how far it'll go.",
+    "ja": "今度は私が折ってきました。行き先は決めてくださいね。",
+    "zh-CN": "这次我来折。飞多远由你定。",
+    "zh-TW": "這次我來摺。飛多遠你決定。"
+  },
+  "daeun4back1": {
+    "ko": "요즘 한 정거장 먼저 내려요. 혼자 걸으면 그 길이 그렇게 긴 줄 몰랐어요.",
+    "en": "I get off a stop early these days. I never knew how long that walk was on my own.",
+    "ja": "最近、一つ手前で降りるんです。一人だとあんなに長い道だったんですね。",
+    "zh-CN": "最近我都提早一站下车。自己走才发现，那条路好长啊。",
+    "zh-TW": "最近我都提早一站下車。自己走才發現，那條路好長啊。"
+  },
+  "jiyeon4back0": {
+    "ko": "저번에 내 비행기 날개 안 건드려 줘서 고마워. 되게 사소한 건데 기억나더라.",
+    "en": "Thanks for leaving my wings alone last time. Funny how a little thing sticks.",
+    "ja": "この前、翼を直さないでくれてありがとう。小さいことだけど覚えてる。",
+    "zh-CN": "上次你没替我改机翼，谢谢。小事我也记得。",
+    "zh-TW": "上次你沒替我改機翼，謝謝。小事我也記得。"
+  },
+  "jiyeon4back1": {
+    "ko": "부산 쪽으로 돌려 놨던 비행기, 내 책상에 있어. 이제는 서울 쪽으로 돌려놨어.",
+    "en": "That plane we pointed toward Busan is on my desk. Now it points toward Seoul.",
+    "ja": "釜山に向けた飛行機、机に置いてあるよ。今はソウルに向けてる。",
+    "zh-CN": "那架曾朝着釜山的飞机摆在我桌上。现在它朝着首尔。",
+    "zh-TW": "那架曾朝著釜山的飛機擺在我桌上。現在它朝著首爾。"
+  },
+  "daeun5back1": {
+    "ko": "첫 손님한테 들려드릴 두 번째 곡도 골랐어요. 들어 보실래요?",
+    "en": "I've picked a second song for my first customer. Want to hear it?",
+    "ja": "一番のお客さんに聴かせる二曲目も決めました。聴いてくれます？",
+    "zh-CN": "给第一位客人听的第二首歌也挑好了。想听吗？",
+    "zh-TW": "給第一位客人聽的第二首歌也挑好了。想聽嗎？"
+  },
+  "daeun5back0": {
+    "ko": "그날 본 양복 말이에요. 그냥 평소처럼 오셔도 돼요. 제가 한눈에 알아볼 수 있게.",
+    "en": "About that suit… come as you are. I want to spot you the second you walk in.",
+    "ja": "あのスーツですけど、いつもの格好で来てくださいね。ひと目でわかるように。",
+    "zh-CN": "那天看的西装嘛……还是穿平时的衣服来吧。我想一眼就认出你。",
+    "zh-TW": "那天看的西裝嘛……還是穿平常的衣服來吧。我想一眼就認出你。"
+  },
+  "jiyeon5back0": {
+    "ko": "이번엔 오빠가 먼저 손 내밀어 봐. 내가 기다려 볼게.",
+    "en": "This time, ask me to dance. I'll wait.",
+    "ja": "今度はそっちから手を出して。待ってるから。",
+    "zh-CN": "这回换你先伸手。我等着。",
+    "zh-TW": "這次換你先伸手。我等著。"
+  },
+  "jiyeon5back1": {
+    "ko": "오늘은 운동화 신고 왔어. 발 밟혀도 끝까지 춰 보려고.",
+    "en": "I wore sneakers today. Even if you step on my toes, we’re finishing that dance.",
+    "ja": "今日はスニーカーで来たよ。足を踏まれても最後まで踊れるように。",
+    "zh-CN": "今天我穿了运动鞋。就算被你踩到脚，也要跳完整首。",
+    "zh-TW": "今天我穿了運動鞋。就算被你踩到腳，也要跳完整首。"
+  }
+}

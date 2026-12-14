@@ -791,6 +791,32 @@ func _restore_trip() -> void:
 	if trip.items.has("souvenir"): trip.items.souvenir.grab_focus()
 
 
+func _scrapbooks(focus := "") -> void:
+	var shared:=TRAILS.total(week)
+	if shared==0:
+		_open_book()
+		return
+	section=8
+	_begin("shelves")
+	_portrait()
+	_desk()
+	var box:=_card(ALBUM.line("title"))
+	var n:=ALBUM.pages(week).size()
+	_button(box,"street",ALBUM.line("street")+"    %d"%n,_open_book,n>0)
+	_button(box,"trails",TRAILS.t("title")+"    %d"%shared,_past_trips,n==0)
+	_button(box,"back",K.line("back"),_back)
+	_focus(focus if focus!="" else ("trails" if n==0 else "street"))
+
+
+func _past_trips() -> void:
+	_begin("past_trips")
+	var view:=preload("res://scenes/ui/SeoulTrailView.gd").new()
+	view.week=week
+	view.archive_only=true
+	view.closed.connect(_scrapbooks.bind("trails"))
+	add_child(view)
+
+
 func _open_book(code := "") -> void:
 	if snapshot.is_empty(): section=8
 	prints=ALBUM.pages(week)
@@ -917,11 +943,16 @@ func _stamp(seal: Control, id: String) -> void:
 	seal.draw_string(font,center+Vector2(-radius,21),"%02d"%(1+K.WALKS.CARDS.find(id)),HORIZONTAL_ALIGNMENT_CENTER,2*radius,19,ink)
 
 
+const TRAILS := preload("res://systems/SeoulTrails.gd")
+
+
 func _desk() -> void:
 	var original := K.pinned()
 	var row := ALBUM.pinned(week)
-	if original=="" and row.is_empty(): return
-	var both := original!="" and not row.is_empty()
+	var course := TRAILS.display(week)
+	var mounted := not row.is_empty() or not course.is_empty()
+	if original=="" and not mounted: return
+	var both := original!="" and mounted
 	if original!="":
 		var frame := _photo_panel(self,Color(BRAND.INK,.93),7)
 		_position(frame,.052,.762,.207 if both else .231,.952)
@@ -932,14 +963,24 @@ func _desk() -> void:
 		if original in P.PHOTOS: photo.texture_filter=TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 		_border(photo,K.ornament("border"))
 		_text(layout,_caption(original),16,GOLD).horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
-	if row.is_empty(): return
-	var other := ALBUM.reverse(row,week)
+	if not mounted: return
+	var other := {} if row.is_empty() else ALBUM.reverse(row,week)
 	var stand := _photo_panel(self,Color(BRAND.INK,.93),7)
 	_position(stand,.217 if both else .052,.762,.464 if both else .299,.952)
 	var mount := VBoxContainer.new()
 	stand.add_child(mount)
 	var pictures := _row(mount)
 	pictures.size_flags_vertical=SIZE_EXPAND_FILL
+	if not course.is_empty():
+		var first:=course[0]
+		for cell in [first.side,-1,course[1].side]:
+			var art:=_picture(pictures,TRAILS.image(first.route,cell,first.week if cell!=course[1].side else course[1].week))
+			art.size_flags_horizontal=SIZE_EXPAND_FILL
+			art.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_COVERED
+			_border(art,K.ornament("border"))
+		var caption:=TRAILS.t("title")+"   ·   "+ALBUM.who(first.pid)
+		_text(mount,caption,16,GOLD).horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+		return
 	var entries := [row] if other.is_empty() else [row,other]
 	if not other.is_empty() and other.week<row.week: entries.reverse()
 	for entry in entries:
@@ -1165,6 +1206,9 @@ func _back() -> void:
 		_restore_trip()
 		return
 	match page:
+		"folio":
+			if TRAILS.total(week)>0: _scrapbooks("street")
+			else: _home()
 		"thread": _contacts(phone_start)
 		"payVisit": _thread(phone_person)
 		"contacts": _home()
@@ -1196,7 +1240,7 @@ func _back() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if not is_visible_in_tree() or page=="travel": return
+	if not is_visible_in_tree() or page in ["travel","past_trips"]: return
 	if event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		_back()
@@ -1416,7 +1460,7 @@ func _nameplate(parent: Control,id: String) -> void:
 	parent.add_child(panel)
 	UIStyle.beat_panel(panel,Color(BRAND.INK,.93),Vector4(18,12,18,12))
 	if parent == self:
-		var top := .662 if K.pinned()!="" or not ALBUM.pinned(week).is_empty() else .82
+		var top := .662 if K.pinned()!="" or not ALBUM.pinned(week).is_empty() or not TRAILS.display(week).is_empty() else .82
 		_position(panel,.052,top,.464,top+.084)
 	else: _position(panel,.1,.80,.90,.94)
 	var name_text := LocaleManager.localize_player_name(str(GameState.player_name))
