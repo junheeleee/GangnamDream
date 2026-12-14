@@ -19,7 +19,7 @@
 | 상점 | [832 대가 중심 A안](docs/queue_archive/ORDER-832.md) 5언어 로컬 초안. 실제 화면 6장·KO/EN 30/60초 영상 4개는 검토본. 최종 촬영·청취·사람 검수 별도, 업로드0. |
 | 자산 조달 | **외주 0원.** 인물 디자인·작곡·UI 아트·유료 서체를 사지 않고 Codex와 무료 라이선스(임베딩이 허용된 OFL·CC0 등)로만 만든다. 인력·구매를 전제한 계획을 세우지 않는다. 생성 자산의 결함은 품질이 아니라 평균성이므로 동일 후처리·고정 서명·채택률로 이긴다. 정본은 `docs/DECISIONS.md` 2026-07-30 항목이 소유한다. |
 | 추가 검증 | 저장·컴파일·EN 한글·번역 원장·서사 연속성·음악·공개 데모 제품 동작 검사는 유지한다. 과거 source/표적GO를 현재 main CI 녹색·대표 완주·사람 확인으로 확대하지 않는다. 외부 업로드/스토어 변경/지출/법률 인증은 별도 권한. |
-| 갱신 | [서울 동행·옷장90](docs/queue_active/ORDER-844.md)·민준 연차CG·귀향·데모 언어·메뉴·[첫해 승계](docs/queue_active/ORDER-839.md)·[연락처·부산](docs/ROMANCE_SYSTEM.md). |
+| 갱신 | [서울·연차 CG·장면](docs/queue_active/ORDER-844.md)·[첫해](docs/queue_active/ORDER-839.md)·[부산](docs/ROMANCE_SYSTEM.md). |
 
 사용자가 새 지시를 주면 그것이 위 순서보다 우선한다.
 
@@ -147,4 +147,4 @@ M01~M06 체험판은 전용 표적 차선만 쓰고 기존 24주·240주 검사�
 2. 구현 결과를 `docs/WORK_LOG.md`에 최신순으로 기록한다.
 3. 새 설계 결정만 `docs/DECISIONS.md`, 수치 변경만 `docs/BALANCE.md`, 사용자 체험 노트만 `docs/DEMO_FIXLOG.md`에 쓴다.
 4. 큐 상태와 활성 사양을 갱신한다.
-5. 표적 검사·`git diff --check` 후 의도한 파일만 커밋. 매 푸시 전 해당 HEAD에서 `tools/`의 `chapter5_human_reject_audit.py`, `narrative_continuity_audit.py`, `context_manifest_check.py`를 각각 python3로 실행해 모두 통과해야 한다.
+5. 표적 검사·`git diff --check` 후 의도한 파일만 커밋. 매 푸시 전 해당 HEAD에서 `tools/`의 `chapter5_human_reject_audit.py`, `narrative_continuity_audit.py`, `context_manifest_check.py` 모두 python3로 통과. 작업 후 항상 원격 main에 푸시하고 커밋 일치를 확인한다(사용자 지시).
