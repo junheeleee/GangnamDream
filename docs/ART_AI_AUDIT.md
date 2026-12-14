@@ -679,3 +679,5 @@ Inventory: 157 CG / 106 portraits / 174 backgrounds / 437 total.
 [~] 추가 범위 — 지연이 떠난 뒤 두 잔이 보이는 결과 문단. 만지는 파일: assets/backgrounds/jiyeon_seoul_cafe_two_coffees.png, assets/backgrounds/jiyeon_seoul_cafe_two_coffees.png.import
 
 [~] 추가 범위 — 통화·문자 발신자 이름 현지화. 만지는 파일: locale/ui_ja.json, locale/ui_zh-CN.json, locale/ui_zh-TW.json
+
+[~] 추가 범위 — 정본과 다른 장소·이별 검사 정리. 만지는 파일: content/meta/story_map.json, tools/peak_scene_chain_audit.py
