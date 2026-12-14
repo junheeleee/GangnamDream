@@ -652,3 +652,5 @@ Inventory: 154 CG / 106 portraits / 165 backgrounds / 425 total.
 [~] 추가 범위 — 시외버스·노래방·인형뽑기·국밥집·경찰서. 만지는 파일: content/events/korea_experience.json,content/events/anxiety_events.json,content/events/life_events.json,content/events/callback_events_10.json,content/events/callback_events.json,content/events/butterfly_events.json,content/events/gambling_narrative.json,content/events/callback_events_5.json,scenes/StoryMode.gd,tools/event_visual_contract_check.py,assets/backgrounds/intercity_coach_window.png,assets/backgrounds/intercity_coach_window.png.import,assets/backgrounds/coin_karaoke_booth.png,assets/backgrounds/coin_karaoke_booth.png.import,assets/backgrounds/station_claw_arcade.png,assets/backgrounds/station_claw_arcade.png.import
 
 [~] 추가 범위 — 상철 통화 장소와 결혼식 좌석 대사. 만지는 파일: content/meta/exposed_event_state_contracts.json,content/events/arc_daeun_married.json,content/events_en/arc_daeun_married.json,content/events_ja/arc_daeun_married.json,content/events_zh-CN/arc_daeun_married.json,content/events_zh-TW/arc_daeun_married.json,content/meta/full_game_localization.json
+
+[~] 시간 전제 인용 갱신 — 만지는 파일: content/meta/scene_presuppositions.json
