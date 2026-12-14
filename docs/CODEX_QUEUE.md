@@ -10,6 +10,8 @@
 
 구 월별 절차보다 우선한 [지시 원문](queue_archive/CODEX_QUEUE_2026-09.md#2026-11-01-사용자-우선-지시--연속-대표-플레이)과 [M60 완주 증거](queue_active/ORDER-731.md).
 
+[~] 착수 — 서울 동행. 만지는 파일: systems/SeoulDate.gd, systems/EveningKeepsakes.gd, systems/EveningFashion.gd, scenes/ui/SeoulFair.gd, scenes/ui/SeoulDateView.gd, scenes/ui/DateBoard.gd, scenes/MainGame.gd, locale/seoul_date.json, locale/seoul_fashion.json, tools/SeoulDateCheck.gd, tools/SeoulDateCheck.tscn, tools/LifeReviewCheck.gd, autoloads/ImageRegistry.gd, assets/cg/life/sketch_d.png, assets/cg/life/sketch_j.png, assets/cg/life/sketch_d.png.import, assets/cg/life/sketch_j.png.import, tools/art_resolution_baseline.json, CLAUDE.md, docs/CODEX_QUEUE.md, docs/WORK_LOG.md, docs/INPUT_MATRIX.md, docs/ROMANCE_SYSTEM.md, docs/DECISIONS.md, docs/queue_active/ORDER-844.md
+
 ## 운영 프로토콜 v3 (2026-08-03 사용자 지시 — 분석·계획·설계·검토 반복)
 
 > 사용자 결정: Codex와 Claude 모두 분석·오더 분해·구현·검토를 할 수 있다.
@@ -69,7 +71,7 @@
 
 | 순서 | 상태 | 항목 | 실행 사양 | 현재 게이트 |
 |---:|:---:|---|---|---|
-| 1 | [~] | ORDER-844 · 본편 토대 | [844](queue_active/ORDER-844.md) | [x] 서울 계절 체험 · 실기 대기 |
+| 1 | [~] | ORDER-844 · 본편 토대 | [844](queue_active/ORDER-844.md) | [~] 서울 동행 · 실기 대기 |
 | 2 | [~] | ORDER-846 · 사실 장부 | [846](queue_active/ORDER-846.md) | W93 후속 대조 · F3 판정·F4 원고 |
 | 3 | [~] | ORDER-843 · 체험판 패키징 | [843](queue_active/ORDER-843.md) | Mac .4 근무 4종 · 12.11.7 세 플랫폼 · 외부 플레이 |
 | 4 | [~] | ORDER-845 · 해마다 영화 | [845](queue_active/ORDER-845.md) | 10월 8판 · 사람 감상 |
