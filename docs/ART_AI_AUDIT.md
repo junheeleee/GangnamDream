@@ -719,3 +719,5 @@ Inventory: 157 CG / 109 portraits / 175 backgrounds / 441 total.
 [~] 추가 범위 — 만지는 파일: assets/backgrounds/jiyeon_sedan_night_interior.png
 
 [~] 추가 범위 — 만지는 파일: tools/StoryBackgroundContextCheck.gd
+
+[~] 추가 범위 — 만지는 파일: content/events_ja/arc_daeun_married.json,content/events_zh-CN/arc_daeun_married.json,content/events_zh-TW/arc_daeun_married.json
