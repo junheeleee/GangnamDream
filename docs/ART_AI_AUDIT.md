@@ -197,6 +197,10 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 |---|---|---|---:|:---:|:---:|:---:|---|
 | CG | `assets/cg/story/notebook_first_line_v1.png` | `cg_notebook_first_line` | 1586x992 | no | `797bff60ee90` | PASS-B | Codex · KO 수첩 문단/첫 청구서 1280×800 대조. 오른쪽 검은 관절등과 왼쪽 침구, 첫 줄의 오른손 펜끝을 확인. |
 | Portrait | `assets/characters/npc_daeun_regular_offduty_v1.png` | `daeun_regular_offduty` | 1024x1536 | yes | `12d60a9b1419` | PASS-B | 12/14 비저자 에이전트 · 남색 니트와 청바지, 웃음 컷의 머리 비율과 주머니 경계 대조. |
+| Background | `assets/backgrounds/changwon_holiday_table_three.png` | `changwon_holiday_table_three` | 1587x991 | no | `c6c19f895798` | PASS-B | 12/14 에이전트 원화·게임 화면 대조. 기준 `dad_house`. 현관·옷·소파·TV, 밥과 수저 세 벌. |
+| Background | `assets/backgrounds/changwon_holiday_table_two.png` | `changwon_holiday_table_two` | 1587x991 | no | `7f75feeb65aa` | PASS-B | 12/14 에이전트 원화·게임 화면 대조. 기준 `changwon_holiday_table_three`. 같은 구도에서 안쪽 한 자리만 빈 상. |
+| Background | `assets/backgrounds/seoul_express_terminal_holiday.png` | `seoul_express_terminal_holiday` | 1586x992 | no | `1f3d1199e71c` | PASS-B | 12/14 에이전트 원화·게임 화면 대조. 기준 `seoul_bus_terminal_night`. 설 대합실, 실내 가족과 유리창 너머 차도·버스 분리. |
+| Background | `assets/backgrounds/jiyeon_seoul_cafe_two_coffees.png` | `jiyeon_seoul_cafe_two_coffees` | 1586x992 | no | `42c815522680` | PASS-B | 12/14 에이전트 원화·게임 화면 대조. 기준 `cafe`. 비 내리는 창·의자·화병, 대사창 위 종이컵과 머그. 첫 시안 얼음 제외. |
 | Background | `assets/backgrounds/coin_karaoke_booth.png` | `coin_karaoke_booth` | 1586x992 | no | `66f2fe3dadca` | PASS-B | 12/14 에이전트 원화·게임 화면 대조. 기준 `pc_bang_interior`. 마이크·탬버린·방음벽, 작은 부스와 심야 조명. |
 | Background | `assets/backgrounds/intercity_coach_window.png` | `intercity_coach_window` | 1586x992 | no | `b21a865559b8` | PASS-B | 12/14 에이전트 원화·게임 화면 대조. 기준 `regional_train_window_summer`. 전면 도로·산·운전석·커튼·독립 좌석, 실내에는 계절 효과 없음. |
 | Background | `assets/backgrounds/seoul_neighborhood_market.png` | `seoul_neighborhood_market` | 1586x992 | no | `87f975bc499a` | PASS-B | 12/14 에이전트 원화·게임 화면 대조. 기준 `convenience_store_afternoon_v1`. 카트와 채소대, 아이가 다가올 통로와 가로수 반사광. |
@@ -586,9 +590,9 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 | Portrait | `assets/characters/npc_daeun_home_calculator.png` | `daeun_home_calculator` | 1024x1536 | yes | `c67d1eadb701` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
 | Portrait | `assets/characters/npc_daeun_venue_relief.png` | `daeun_venue_relief` | 1024x1536 | yes | `25e3722acb84` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
 
-Inventory: 157 CG / 106 portraits / 170 backgrounds / 433 total.
+Inventory: 157 CG / 106 portraits / 174 backgrounds / 437 total.
 
-2026-12-14 개발본 ImageRegistry의 경로 기준이다. 위 전수표는 371행이다. 화면용 보조 그림 한 장을 포함하고, 사진용 시트 26장, 서울 활동용 시트 한 장, 연차용 시트 33장과 부부 스케치 3장은 별도다. 서울 산책 16컷과 활동 4개, 연인 사진 32컷, 기록 기념사진 8컷은 실제 게임에서 시트의 각 영역을 따로 불러온다.
+2026-12-14 개발본 ImageRegistry의 경로 기준이다. 위 전수표는 375행이다. 화면용 보조 그림 한 장을 포함하고, 사진용 시트 26장, 서울 활동용 시트 한 장, 연차용 시트 33장과 부부 스케치 3장은 별도다. 서울 산책 16컷과 활동 4개, 연인 사진 32컷, 기록 기념사진 8컷은 실제 게임에서 시트의 각 영역을 따로 불러온다.
 
 서울 산책은 기존 한강·성수·명동·강남·남산의 그림과 대조한 AI 생성 원화 4장이다. 각 1536×1024 시트에서 4칸을 분리해 보여 준다. 독립 시각 검수 `visual_review`가 원본 16컷과 적용 화면을 확인했다. 원화 SHA-256 앞 10자는 한강 `fc6294c8cc`, 도심 `4107cdd642`, 북쪽 `cc7909aac5`, 남쪽 `006edfcf7d`다. 명동 아래 인쇄 흔적은 표시 영역에서 제외하고 겨울밤 문구를 보정해 재확인했다. 실제 출력은 엽서 크기다. 해상도 기준의 확대 부담은 유지한다.
 
@@ -673,3 +677,5 @@ Inventory: 157 CG / 106 portraits / 170 backgrounds / 433 total.
 [~] 추가 범위 — W240 귀가 문장과 직장 계약 정본 연결. 만지는 파일: systems/LifeReview.gd,tools/CareerContractCheck.gd,content/events_en/arc_pre_ending.json,content/events_ja/arc_pre_ending.json,content/events_zh-CN/arc_pre_ending.json,content/events_zh-TW/arc_pre_ending.json
 
 [~] 추가 범위 — 지연이 떠난 뒤 두 잔이 보이는 결과 문단. 만지는 파일: assets/backgrounds/jiyeon_seoul_cafe_two_coffees.png, assets/backgrounds/jiyeon_seoul_cafe_two_coffees.png.import
+
+[~] 추가 범위 — 통화·문자 발신자 이름 현지화. 만지는 파일: locale/ui_ja.json, locale/ui_zh-CN.json, locale/ui_zh-TW.json
