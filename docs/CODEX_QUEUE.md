@@ -12,6 +12,8 @@
 
 [~] 착수 — 서울 동행. 예식 뒤 둘의 그림과 입구 안내 포함. 만지는 파일: scenes/ui/SeoulGuide.gd, assets/cg/life/sketch_pair.png, assets/cg/life/sketch_pair.png.import, systems/SeoulDate.gd, systems/EveningKeepsakes.gd, systems/EveningFashion.gd, scenes/ui/SeoulFair.gd, scenes/ui/SeoulDateView.gd, scenes/ui/DateBoard.gd, scenes/MainGame.gd, locale/seoul_date.json, locale/seoul_fashion.json, tools/SeoulDateCheck.gd, tools/SeoulDateCheck.tscn, tools/LifeReviewCheck.gd, autoloads/ImageRegistry.gd, assets/cg/life/sketch_d.png, assets/cg/life/sketch_j.png, assets/cg/life/sketch_d.png.import, assets/cg/life/sketch_j.png.import, tools/art_resolution_baseline.json, CLAUDE.md, docs/CODEX_QUEUE.md, docs/WORK_LOG.md, docs/INPUT_MATRIX.md, docs/ROMANCE_SYSTEM.md, docs/DECISIONS.md, docs/queue_active/ORDER-844.md
 
+[~] 착수 — 민준의 눈가·입가·턱 국소 보정. 만지는 파일: assets/characters/main_character_*.png (활성 23종), assets/cg/years/*.png, assets/cg/life/*.png, assets/cg/ending_*.png, assets/cg/demo/*.png, assets/cg/romance/*.png, assets/cg/story/father_belongings_cafe_w190_v1.png, assets/CAST_TIME_VISUAL_BIBLE.md, assets/CHARACTER_VISUAL_BIBLE.md, docs/ART_AI_AUDIT.md, docs/CODEX_QUEUE.md, docs/WORK_LOG.md, docs/DECISIONS.md, docs/queue_active/ORDER-844.md, CLAUDE.md
+
 ## 운영 프로토콜 v3 (2026-08-03 사용자 지시 — 분석·계획·설계·검토 반복)
 
 > 사용자 결정: Codex와 Claude 모두 분석·오더 분해·구현·검토를 할 수 있다.
