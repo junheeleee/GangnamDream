@@ -702,6 +702,8 @@
     "cg_romance_wedding_daeun_full": {"ambience": "wedding_hall"},
     "cg_romance_wedding_daeun_small_close": {"ambience": "wedding_hall"},
     "cg_romance_wedding_daeun_full_close": {"ambience": "wedding_hall"},
+    "cg_family_parents_table": {"ambience": "cafe"},
+    "cg_family_parents_answer": {"ambience": "cafe"},
     "cg_romance_family_table": {"ambience": "cafe"},
     "cg_romance_married_dinner": {"ambience": "apartment"},
     "cg_romance_married_window": {"ambience": "apartment", "suppress_music": true},

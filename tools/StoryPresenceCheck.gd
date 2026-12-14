@@ -42,6 +42,8 @@ func _run() -> void:
 		return
 	if not await _check_mixed_exchange():
 		return
+	if not await _check_family_table():
+		return
 	if not await _check_ensemble():
 		return
 	if not await _check_in_person_reset():
@@ -55,7 +57,7 @@ func _run() -> void:
 	LocaleManager.language = _original_language
 	DataRegistry.reload()
 	await preload("res://tools/AudioMixClock.gd").stop_and_drain(get_tree())
-	print("STORY_PRESENCE_CHECK_OK father_memory=narrated phone=remote message=local casino_invite=remote casino_reply=internal casino_arrival=full hyunsu_message=remote hyunsu_meet=full memory=inset ktx=memory in_person=full en=clean locations=restore journeys=restore ensemble=turns+visits+call_end mixed=5_locales+log+resume")
+	print("STORY_PRESENCE_CHECK_OK father_memory=narrated phone=remote message=local casino_invite=remote casino_reply=internal casino_arrival=full hyunsu_message=remote hyunsu_meet=full memory=inset ktx=memory in_person=full en=clean locations=restore journeys=restore ensemble=turns+visits+call_end family_table=reverse+choices+exit mixed=5_locales+log+resume")
 	get_tree().quit(0)
 
 func _check_narrated_father_memory_ko() -> bool:
@@ -531,6 +533,42 @@ func _check_journeys() -> bool:
 			GameState.flags = flags.duplicate(true)
 	GameState.housing = housing
 	return true
+
+func _check_family_table() -> bool:
+	var old_turn := int(GameState.turn)
+	GameState.turn = 198
+	var event := "arc_daeun_families_meet"
+	var seated := "cg_family_parents_table"
+	var answer := "cg_family_parents_answer"
+	var couple := "cg_romance_family_table"
+	for id in [seated, answer]:
+		if id in ImageRegistry.get_gallery_cg_ids():
+			return _fail("Family insert counted as a gallery card: " + id)
+	for sample in [[-1, 3, seated], [-1, 4, couple], [0, 0, answer], [1, 0, seated], [0, 2, ""], [1, 2, ""]]:
+		_story = await _boot_story(event)
+		if not _story:
+			return false
+		_story._set_auto_mode(false, false)
+		var saved := {"source_paragraph_index": sample[1], "source_text_progress": 0.0,
+			"pending_result_choice_index": sample[0]}
+		if sample[0] < 0:
+			_story._restore_story_paragraph(saved, false)
+		else:
+			_story._restore_story_result(saved)
+		var outside: bool = sample[2] == ""
+		var expected := ImageRegistry.get_background("street_day") if outside else ImageRegistry.get_cg(sample[2])
+		for lang in ["ko", "en", "ja", "zh-CN", "zh-TW", "ko"]:
+			_story._finish_story_scene_transition()
+			_story._set_story_language(lang)
+			if not _story._ensemble.occupants.is_empty() or _story._portrait_frame.visible \
+					or _story._current_uses_cg == outside or _story._bg_img.texture.resource_path != expected \
+					or _story._event_cg_id != sample[2] or BGMPlayer._current_ambience_key != ("street" if outside else "cafe"):
+				return _fail("Family table %s/%s got %s / %s" % [sample, lang,
+					_story._bg_img.texture.resource_path, BGMPlayer._current_ambience_key])
+		await _remove_story()
+	GameState.turn = old_turn
+	return true
+
 
 func _check_mixed_exchange() -> bool:
 	GameState.turn = 123

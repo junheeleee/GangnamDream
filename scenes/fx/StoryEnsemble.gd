@@ -99,9 +99,7 @@ func present(primary: TextureRect, primary_id: String, guests: Array, speaker: S
 	# Move the camera by scaling uniformly about the face. The parent's
 	# breath, choice rail and remote inset retain their own transforms.
 	var zoom := 1.0
-	if primary_id == "daeun_family" and guests.size() == 2:
-		zoom = 1.18
-	elif framing == "close":
+	if framing == "close":
 		zoom = 1.048
 	elif framing == "near":
 		zoom = 1.025
@@ -121,14 +119,13 @@ func present(primary: TextureRect, primary_id: String, guests: Array, speaker: S
 		var x := 36.0 + i * 396.0
 		if not pair:
 			x += 62.0 if framing == "near" else (-20.0 if framing == "apart" else 0.0)
-		# The father's suit is a closer crop. Keep all three eye lines
-		# above the table without stretching faces or trimming hair.
-		var father := id in ["father_borrowed_suit", "father_normal"]
-		var top := -690.0 - (42.0 if father else (24.0 if pair else 0.0))
+		# The work jacket now includes both elbows at the same crop as the
+		# other portraits. Keep the waist behind the dialogue panel.
+		var top := -690.0 - (24.0 if pair else 0.0)
 		seat.set_anchors_preset(PRESET_BOTTOM_LEFT)
 		seat.size = Vector2(width, 650)
 		seat.pivot_offset = seat.size * Vector2(0.5, 0.34)
-		seat.scale = Vector2.ONE * (0.90 if father else 1.0)
+		seat.scale = Vector2.ONE
 		if entering and ease:
 			seat.self_modulate = Color(0.68, 0.68, 0.70)
 			seat.position = Vector2(x - 9.0, size.y + top)

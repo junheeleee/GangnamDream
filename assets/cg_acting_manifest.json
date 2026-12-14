@@ -450,6 +450,24 @@
         {"id": "daeun", "gaze_target": "Minjun's eyes", "pose_support": "Her canonical short-haired adult face, pupils, shoulders, and two naturally clasped bouquet hands align toward Minjun without lens contact; richer flowers do not obscure her hands."}
       ]
     },
+    "cg_family_parents_table": {
+      "path": "assets/cg/romance/family_parents_table_v1.png",
+      "camera_role": "observational_two_shot",
+      "story_action": "At the adjacent side of the table, the father admits his debt. The silence returns if Minjun changes the subject.",
+      "actors": [
+        {"id": "father", "gaze_target": "The table to screen left", "pose_support": "His shoulders sink in a borrowed suit. Both sleeves round into his lap behind the table."},
+        {"id": "mother", "gaze_target": "Her husband's lowered face", "pose_support": "Her hand steadies a water glass on the table beside him."}
+      ]
+    },
+    "cg_family_parents_answer": {
+      "path": "assets/cg/romance/family_parents_answer_v1.png",
+      "camera_role": "observational_two_shot",
+      "story_action": "Minjun defends his father. At the same two seats both parents look up.",
+      "actors": [
+        {"id": "father", "gaze_target": "Minjun at screen left", "pose_support": "His chin lifts and his mouth closes. Both arms stay at his sides."},
+        {"id": "mother", "gaze_target": "Her husband's eyes", "pose_support": "She turns slightly and keeps her fingers on the same glass."}
+      ]
+    },
     "cg_romance_family_table": {
       "path": "assets/cg/romance/family_table.png",
       "camera_role": "observational_two_shot",

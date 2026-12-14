@@ -8,6 +8,7 @@ extends Node
 const CAST_VISUAL_YEARS_PATH := "res://content/meta/cast_visual_years.json"
 # In-scene inserts and alternate ending frames are excluded from gallery totals.
 const NARRATIVE_ONLY_CG_IDS := [
+	"cg_family_parents_table", "cg_family_parents_answer",
 	"cg_ending_next_hand",
 	"cg_final_week_phone_dark", "cg_final_week_phone_green",
 	"cg_final_father_record_goshiwon_open", "cg_final_father_record_goshiwon_closed",
@@ -592,6 +593,8 @@ const CG = {
 	"cg_romance_wedding_daeun_full": "res://assets/cg/romance/wedding_daeun_full_v1.png",
 	"cg_romance_wedding_daeun_small_close": "res://assets/cg/romance/wedding_daeun_small_close_v1.png",
 	"cg_romance_wedding_daeun_full_close": "res://assets/cg/romance/wedding_daeun_full_close_v1.png",
+	"cg_family_parents_table": "res://assets/cg/romance/family_parents_table_v1.png",
+	"cg_family_parents_answer": "res://assets/cg/romance/family_parents_answer_v1.png",
 	"cg_romance_family_table": "res://assets/cg/romance/family_table.png",
 	"cg_romance_married_dinner": "res://assets/cg/romance/married_dinner.png",
 	"cg_romance_married_window": "res://assets/cg/romance/married_window.png",

@@ -1825,6 +1825,22 @@
     {
       "kind": "cg",
       "ids": [
+        "cg_family_parents_answer"
+      ],
+      "relative_path": "cg/romance/family_parents_answer_v1.png",
+      "resolution": "1280x800"
+    },
+    {
+      "kind": "cg",
+      "ids": [
+        "cg_family_parents_table"
+      ],
+      "relative_path": "cg/romance/family_parents_table_v1.png",
+      "resolution": "1280x800"
+    },
+    {
+      "kind": "cg",
+      "ids": [
         "cg_romance_family_table"
       ],
       "relative_path": "cg/romance/family_table.png",

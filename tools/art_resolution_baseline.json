@@ -37,12 +37,12 @@
     "heavy": 3.0,
     "severe": null
   },
-  "inventory_count": 409,
+  "inventory_count": 411,
   "counts": {
     "1080p": {
       "CG": {
         "native": 0,
-        "light": 95,
+        "light": 97,
         "medium": 0,
         "heavy": 19,
         "severe": 11
@@ -67,7 +67,7 @@
         "native": 0,
         "light": 0,
         "medium": 0,
-        "heavy": 95,
+        "heavy": 97,
         "severe": 30
       },
       "Portrait": {
@@ -4420,6 +4420,40 @@
       "kind": "CG",
       "ids": [
         "cg_daeun_regular_walk"
+      ],
+      "width": 1280,
+      "height": 800,
+      "alpha": false,
+      "scale": {
+        "1080p": 1.5,
+        "4k": 3.0
+      },
+      "band": {
+        "1080p": "light",
+        "4k": "heavy"
+      }
+    },
+    "assets/cg/romance/family_parents_answer_v1.png": {
+      "kind": "CG",
+      "ids": [
+        "cg_family_parents_answer"
+      ],
+      "width": 1280,
+      "height": 800,
+      "alpha": false,
+      "scale": {
+        "1080p": 1.5,
+        "4k": 3.0
+      },
+      "band": {
+        "1080p": "light",
+        "4k": "heavy"
+      }
+    },
+    "assets/cg/romance/family_parents_table_v1.png": {
+      "kind": "CG",
+      "ids": [
+        "cg_family_parents_table"
       ],
       "width": 1280,
       "height": 800,

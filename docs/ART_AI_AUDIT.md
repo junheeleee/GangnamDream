@@ -196,7 +196,7 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 | Kind | Asset | Registry IDs | Raster | Alpha | Hash | Verdict | Review |
 |---|---|---|---:|:---:|:---:|:---:|---|
 | CG | `assets/cg/story/notebook_first_line_v1.png` | `cg_notebook_first_line` | 1586x992 | no | `797bff60ee90` | PASS-B | Codex · KO 수첩 문단/첫 청구서 1280×800 대조. 오른쪽 검은 관절등과 왼쪽 침구, 첫 줄의 오른손 펜끝을 확인. |
-| Portrait | `assets/characters/npc_father_borrowed_suit.png` | `father_borrowed_suit` | 1024x1536 | yes | `80a973de6f70` | PASS-B | 12/14 에이전트 원화·게임 화면 대조. `father_normal`에서 상견례용 빌린 양복. |
+| Portrait | `assets/characters/npc_father_borrowed_suit.png` | `father_borrowed_suit` | 1024x1536 | yes | `336b4b942519` | REPAIRED-A | 에이전트 검수. 두 팔과 팔꿈치 외곽 복원. 기존 의상 참조용으로 유지. 상견례는 부모 동석 CG 사용. |
 | Portrait | `assets/characters/npc_daeun_mom.png` | `eun_mom` | 1024x1536 | yes | `eef10fdaf05a` | PASS-B | 12/14 에이전트 원화·게임 화면 대조. 기준 `npc_daeun_hometown_warm·npc_mother`. 여름 본가 식탁, 회청색 꽃무늬 옷. |
 | Portrait | `assets/characters/npc_jiyeon_mom.png` | `yeon_mom` | 1024x1536 | yes | `2ae251919b2a` | PASS-B | 12/14 에이전트 원화·게임 화면 대조. 기준 `npc_jiyeon_normal_y3·npc_mother`. 58세, 진주 귀걸이와 자주색 재킷. 딸과 마주 보는 시선. |
 | Portrait | `assets/characters/npc_daeun_regular_offduty_v1.png` | `daeun_regular_offduty` | 1024x1536 | yes | `12d60a9b1419` | PASS-B | 12/14 비저자 에이전트 · 남색 니트와 청바지, 웃음 컷의 머리 비율과 주머니 경계 대조. |
@@ -325,7 +325,7 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 | Portrait | `assets/characters/npc_daeun_sea_v2.png` | `daeun_sea` | 512x768 | yes | `ca33b0f7a63b` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |
 | Portrait | `assets/characters/npc_daeun_smile.png` | `daeun_smile` | 512x768 | yes | `84c628e1a982` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
 | Portrait | `assets/characters/npc_daeun_wedding_night.png` | `daeun_wedding_night` | 512x768 | yes | `311a9a02444a` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |
-| Portrait | `assets/characters/npc_father.png` | `father_normal`, `father_proud` | 512x768 | yes | `a7c592cba2c8` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |
+| Portrait | `assets/characters/npc_father.png` | `father_normal`, `father_proud` | 512x768 | yes | `681cf81a52f6` | REPAIRED-A | 에이전트 검수. 작업복 양팔의 외곽 복원. 서울역·식당에서 소매와 허리선 확인. |
 | Portrait | `assets/characters/npc_father_past.png` | `father_past` | 512x768 | yes | `07f2ea3cd19e` | PASS-B | 2020년 57세 상태. 현재 63세 정본과 얼굴·작업복을 유지하고 흰머리·깊은 주름만 줄였으며, 채무 굴욕 장면의 하향 시선과 투명 가장자리를 원본 및 실제 화면에서 확인. |
 | Portrait | `assets/characters/npc_father_home.png` | `father_home` | 512x768 | yes | `4293759b1355` | PASS-B | 정본 얼굴·세대감 있는 생활복·정상 피부색·불투명 내부와 투명 가장자리 확인. |
 | Portrait | `assets/characters/npc_father_home_weak.png` | `father_home_weak` | 512x768 | yes | `acb090dd4689` | PASS-B | 동일 생활복·쇠약 연기·정상 피부색·녹색 가장자리 제거 확인. |
@@ -579,6 +579,8 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 | Background | `assets/backgrounds/scalping_room_day.png` | `scalping_room` | 1536x960 | no | `2522d93029e1` | PASS-B | 12-10 장소 원화 대조. 인물 없는 공간·출입 동선·빛의 방향 확인. |
 | Background | `assets/backgrounds/showhome_reception.png` | `showhome_reception` | 1536x960 | no | `25b69fc15d92` | PASS-B | 12-10 장소 원화 대조. 인물 없는 공간·출입 동선·빛의 방향 확인. |
 
+| CG | `assets/cg/romance/family_parents_table_v1.png` | `cg_family_parents_table` | 1280x800 | no | `8f62c642f353` | REPAIRED-A | 에이전트 검수. 같은 식탁 옆자리에서 아버지 양팔이 식탁 뒤로 이어지고 어머니의 손과 물잔이 대화창 위에 남음. |
+| CG | `assets/cg/romance/family_parents_answer_v1.png` | `cg_family_parents_answer` | 1280x800 | no | `376f48f5b6a1` | REPAIRED-A | 에이전트 검수. 아버지가 민준에게 고개를 들고 어머니가 시선을 올림. 식기·격자·소매 유지. |
 | CG | `assets/cg/romance/family_table.png` | `cg_romance_family_table` | 1280x800 | no | `d49e199726bf` | REPAIRED-A | 한정식집에서 다은·민준의 옷과 두 사람 몫의 수저·물잔·시선을 확인. |
 | CG | `assets/cg/romance/married_dinner.png` | `cg_romance_married_dinner` | 1280x800 | no | `32d0fb255a42` | PASS-A | 다은의 니트 옷과 민준의 셔츠, 식탁 위 계란말이와 손의 원근을 확인. |
 | CG | `assets/cg/romance/married_window.png` | `cg_romance_married_window` | 1280x800 | no | `3bba8fe73b7e` | PASS-A | 신혼집 소파의 솔기, 지연이 거둔 눈과 민준의 자세를 확인. |
@@ -594,9 +596,9 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 | Portrait | `assets/characters/npc_daeun_home_calculator.png` | `daeun_home_calculator` | 1024x1536 | yes | `c67d1eadb701` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
 | Portrait | `assets/characters/npc_daeun_venue_relief.png` | `daeun_venue_relief` | 1024x1536 | yes | `25e3722acb84` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
 
-Inventory: 157 CG / 109 portraits / 175 backgrounds / 441 total.
+Inventory: 159 CG / 109 portraits / 175 backgrounds / 443 total.
 
-2026-12-14 개발본 ImageRegistry의 경로 기준이다. 위 전수표는 379행이다. 화면용 보조 그림 한 장을 포함하고, 사진용 시트 26장, 서울 활동용 시트 한 장, 연차용 시트 33장과 부부 스케치 3장은 별도다. 서울 산책 16컷과 활동 4개, 연인 사진 32컷, 기록 기념사진 8컷은 실제 게임에서 시트의 각 영역을 따로 불러온다.
+2026-12-14 개발본 ImageRegistry의 경로 기준이다. 위 전수표는 381행이다. 화면용 보조 그림 한 장을 포함하고, 사진용 시트 26장, 서울 활동용 시트 한 장, 연차용 시트 33장과 부부 스케치 3장은 별도다. 서울 산책 16컷과 활동 4개, 연인 사진 32컷, 기록 기념사진 8컷은 실제 게임에서 시트의 각 영역을 따로 불러온다.
 
 서울 산책은 기존 한강·성수·명동·강남·남산의 그림과 대조한 AI 생성 원화 4장이다. 각 1536×1024 시트에서 4칸을 분리해 보여 준다. 독립 시각 검수 `visual_review`가 원본 16컷과 적용 화면을 확인했다. 원화 SHA-256 앞 10자는 한강 `fc6294c8cc`, 도심 `4107cdd642`, 북쪽 `cc7909aac5`, 남쪽 `006edfcf7d`다. 명동 아래 인쇄 흔적은 표시 영역에서 제외하고 겨울밤 문구를 보정해 재확인했다. 실제 출력은 엽서 크기다. 해상도 기준의 확대 부담은 유지한다.
 
@@ -723,3 +725,15 @@ Inventory: 157 CG / 109 portraits / 175 backgrounds / 441 total.
 - L3 — 에이전트 표본. KO 1280×800·EN 960×600 각 25경로 218상태 105장, 아버지 재조정 후 각 7경로 70상태 29장. 투명 퇴장 시안 1건 폐기. 상견례 양복 하단이 대화창 위에서 끊긴 시안 1건 폐기.
 - 원화 — `assets` 621개·19개 시트, 별도 확대 92개, 루트 아이콘 2개. 활성 감사 원장 379개, 손조작·장소 56쌍, 시각 계약 438건. 지연 야간판 중앙 시계 2→0, 첫눈판 운전대·중앙 화면·가죽 시트·창틀 대조. 생성 이력 `assets/IMAGE_PROMPTS.md`. 비율 알림 22개 유지. 16대10 근사 21개와 상철 현관 원화 3대2 1개. 전 파일 원본 배율 검수·사람 승인 0.
 - 다음 — 실제 기기에서 분리된 대사 클릭 수와 긴 자동 재생 호흡 점검. 상철 첫 만남 3경로·다은 본가 식탁·부모 방문의 선택 직전부터.
+
+### 상견례
+
+- 도달 경로 — `TRACE_DONE 3 pages=27 views=13 issues=0` · `M23_PARENTS_OK paths=20 cold_results=25 cold_prose=10 cold_choices=20 locale_rebinds=8 call_handoffs=20`
+- 생산자 ↔ 독자 — `content/events/arc_daeun_married.json:61` · `content/meta/story_rules.json:822` · `autoloads/ImageRegistry.gd:596` ↔ `scenes/StoryMode.gd:7477` · `tools/StoryPresenceCheck.gd:537`
+- 바꾸는 상태 — 상견례 초상 3→0, 부모 동석 CG 0→2, 기본 대화창 높이 210→150, 수집 CG 87→87. 등록 CG 95→97. 이전 양복 소매 오른쪽 경계 x=994 고정, 새 원화 y=900/1100/1300/1500에서 x=996/1003/992/919.
+- 포기 시 잃는 것 — `arc_daeun_families_meet` W168+ · 선택 0 고개를 든 부모, 선택 1 숙인 부모. 결과 마지막 문단 공통 `street_day`.
+- 서사 위치 — `scenes/MainGame.gd:9285` · 부모 방문 M23, 상견례 W198 검증.
+- 장면 계층 — T2. 닫는 것 없음.
+- L1·L2 — `CHAPTER5_GALLERY_INVENTORY_GUARD_OK negatives=60 gallery=21 registry=16 timing=18 paired=5` · `FAMILY_TABLE_OK routes 30 pages 270` · `STORY_PRESENCE_CHECK_OK` · 화면 상태 6×언어 전환 5회.
+- L3 에이전트 대조 — 상견례 5언어, 아버지 어깨·팔꿈치·어머니 손·잔·식탁·격자·시선·이름표. 부모 방문 4경로 43상태 16장. 서울역과 역 앞 식당은 기존 개별 초상 방식 유지. 이전 검수에서 소매의 수직 절단을 놓쳐 양복과 작업복 두 원화를 교체했다.
+- 다음 — 실기에서 대화 속도·선택 직전 정지 시간 확인. 자동 게이트는 도달 가능성과 계약 충족의 증거이지 재미·깊이·문체의 증거가 아니다.

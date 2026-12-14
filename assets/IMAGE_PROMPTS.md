@@ -1338,3 +1338,11 @@ Use case: illustration-story. Asset type: one 16:10 visual-novel reusable fullsc
 - 교체 경로 `assets/backgrounds/jiyeon_sedan_night_interior.png` · 1586×992 · 내장 ImageGen 편집 · 원본 `exec-7740fcc2-2771-4676-afab-2bd59f8deb66.png` · SHA-256 `e8ca4e5be9219f6f2d34251b2e92a4d2387bb51a9abcb0a8c2ce149f6795550b`.
 - 첫눈 배경 `jiyeon_sedan_first_snow_interior.png`에서 운전대, 계기판, 꺼진 중앙 화면, 송풍구와 비상등, 시트, 룸미러를 유지한다. 7월 야간판의 눈 없는 강남 대로와 저채도 먹색 밤 조명을 창밖에 적용한다. 차 안 사람, 유리에 비친 사람, 상표, 글자, 두 번째 시계는 제외한다.
 - 대조한 장면은 `first_kiss_jiyeon.png`와 `first_snow_jiyeon_v1.png`. 에이전트가 한국어 1280×800과 영어 960×600에서 앞유리 창틀과 운전대 방향을 확인했다.
+
+## 2026-12-14 부모님과의 상견례
+
+- 내장 ImageGen 편집. 부모 얼굴과 옷은 기존 `npc_father_borrowed_suit.png`와 `npc_mother.png`, 한정식집의 광원·그릇·수저·곁들임은 `hanjeongsik_restaurant_day.png` 및 `family_table.png`와 대조했다. 창문과 화병이 민준·다은 자리와 똑같은 첫 시안은 제외했다.
+- `assets/cg/romance/family_parents_table_v1.png` · `exec-79583568-f5e3-4e06-bb25-85c58542207e.png` · 1280×800 · SHA-256 `8f62c642f3530b8551f15b7e3a6f34948a2460a12268ac76caa904eb420c54ae`. 같은 식탁 옆쪽 격자 칸막이 앞에서 아버지는 어깨를 숙이고 어머니는 물잔에 손을 얹는다. 아버지의 두 팔은 식탁 뒤로 내려간다. 전면 응시, 테두리, 자막, 세로로 잘린 팔은 배제한다.
+- `assets/cg/romance/family_parents_answer_v1.png` · `exec-91754ebc-f246-4f4d-a563-1789a39c6c0d.png` · 1280×800 · SHA-256 `376f48f5b6a1420ff6ea39443f0a89054fbc1bcb7bf87627aec143145ebbc143`. 위 컷을 참조해 두 사람의 눈길을 올린다. 아버지는 왼쪽 민준을 향해 고개를 들고 어머니는 남편을 바라본다. 탁자, 손, 물잔과 양복의 명암은 유지한다.
+- `assets/characters/npc_father.png` · `exec-52b885f1-1280-40b7-b250-743c028ea79c.png` · 512×768 · SHA-256 `681cf81a52f62894a8f63fbabdb74ef35620cecbfc77d0e93cb7ef397efa0d0b`. 기존 작업복 원화에서 양쪽 어깨, 팔꿈치와 아래팔을 복원한다. 남색 작업복의 반사띠와 지퍼, 체크 셔츠, 표정과 짧은 머리를 유지한다.
+- `assets/characters/npc_father_borrowed_suit.png` · `exec-c800b834-d136-49d1-92ce-8f9bdbcc6668.png` · 1024×1536 · SHA-256 `336b4b9425195eb9e63d6b57578c80575b3bed333e0cedaf5c5c8270313c6dbd`. 보정된 작업복과 기존 양복을 대조한다. 짙은 회색 양복과 사선 줄무늬 넥타이, 양쪽 여백이 있는 같은 자세. 두 초상은 투명 PNG, 원색 유지, 게임 표준 해상도로 출력했다.

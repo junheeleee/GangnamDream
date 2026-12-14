@@ -164,6 +164,7 @@ const W227_FILING := "arc_y5_name_on_line_daeun_routed"
 const W227_BALLPOINT_WRITE := preload("res://assets/w227_ballpoint_write.tres")
 const W230_CAFE := "arc_y5_people_verdict_daeun_exact"
 const W230_CAFE_WRITE := preload("res://assets/w230_cafe_write.tres")
+const DAEUN_FAMILIES := "arc_daeun_families_meet"
 const W167_DAEUN_TABLE := "arc_y4_family_partner_collision"
 const W167_UNATTACHED_TABLE := "arc_y4_family_commitment_none"
 const W167_LATE_TABLE := "arc_y4_family_table_missed"
@@ -731,7 +732,7 @@ func _apply_story_surface_palette(has_cg: bool = false, immediate: bool = false)
 		# These night interiors already have their shadows painted in. Sampling
 		# them twice crushes detail in the booth and the seats by the window.
 		var preset: Dictionary = STORY_PRESENCE.SCENES.data.get(_event_background_id, {})
-		var authored_exposure := _event_cg_id.begins_with("cg_romance_wedding_daeun_") \
+		var authored_exposure: bool = (_event_cg_id.begins_with("cg_romance_wedding_daeun_") or _current.get("id") == DAEUN_FAMILIES) \
 			if has_cg else bool(preset.get("authored_exposure", false))
 		_story_bg_material.set_shader_parameter("use_authored_exposure", authored_exposure)
 		var base_desaturation := 0.12 if has_cg else 0.68
@@ -3867,7 +3868,11 @@ func _layout_story_text_panel() -> void:
 		return
 	var band := _uses_dialogue_band()
 	var extra_height := 22.0 if _story_text_size == "large" else 0.0
-	_text_panel.offset_top = (-168.0 if band else -210.0) - extra_height
+	# Leave the water glass, fingers and shared table edge in view.
+	var height := 168.0 if band else 210.0
+	if _current.get("id") == DAEUN_FAMILIES:
+		height = 150.0
+	_text_panel.offset_top = -height - extra_height
 	_text_panel.offset_bottom = 0.0
 	_text_panel.offset_left = 0.0
 	_text_panel.offset_right = -_text_panel.offset_left
@@ -6487,7 +6492,7 @@ func _story_page_fits(text: String) -> bool:
 	var viewport_width := get_viewport_rect().size.x
 	var body_width := maxf(420.0, viewport_width - 172.0)
 	var body_height := 132.0 + (22.0 if _story_text_size == "large" else 0.0)
-	if _uses_dialogue_band():
+	if _uses_dialogue_band() or _current.get("id") == DAEUN_FAMILIES:
 		body_width = maxf(1.0, viewport_width + _body_lbl.offset_right - _body_lbl.offset_left)
 		body_height = -_text_panel.offset_top + _body_lbl.offset_bottom - _body_lbl.offset_top
 	var measured := _font.get_multiline_string_size(
@@ -7467,12 +7472,61 @@ func _is_w192_door_result() -> bool:
 	return _pending_after_result and _pending_result_choice_index == 2 \
 		and str(_current.get("id", "")) in W192_YEAR_CLOSE_IDS
 
+# The gallery owns the couple's reaction. The parents' reverse shots are
+# performance inserts and must never unlock another card, even on resume.
+func _frame_family_table(live: bool) -> void:
+	var source := _story_source_paragraph_index(_para_index)
+	var room := str(_current.background)
+	var insert := ""
+	if _pending_after_result:
+		if source >= 2:
+			room = "street_day"
+		else:
+			insert = "cg_family_parents_answer" if _pending_result_choice_index == 0 else "cg_family_parents_table"
+	elif _showing_choices or source >= _event_cg_reveal_paragraph:
+		# The regular reveal records this shot only once, after the confession.
+		if _event_cg_id != _current.cg:
+			_current_uses_cg = false
+			_event_cg_id = str(_current.cg)
+			_event_cg_path = ImageRegistry.get_cg(_event_cg_id)
+		_maybe_reveal_event_cg(_event_cg_reveal_paragraph, live)
+		return
+	elif source > 0:
+		insert = "cg_family_parents_table"
+	var seated := not insert.is_empty()
+	var path := ImageRegistry.get_cg(insert) if seated else ImageRegistry.get_background(room)
+	if path.is_empty():
+		return
+	var texture := ImageRegistry.load_texture(path, _story_visual_turn())
+	if texture == null or _bg_img.texture == texture:
+		return
+	if live:
+		_begin_story_scene_transition("time_cut")
+	else:
+		_finish_story_scene_transition()
+	_bg_img.texture = texture
+	_event_background_id = room
+	_current_uses_cg = seated
+	_event_cg_id = insert if _pending_after_result or seated else str(_current.cg)
+	_event_cg_path = ImageRegistry.get_cg(_event_cg_id)
+	_apply_story_surface_palette(seated)
+	_configure_living_scene()
+	_show_portrait("", true)
+	if _hud_panel != null:
+		_hud_panel.hide()
+	if room == "street_day":
+		BGMPlayer.update_event_ambience({"background": room}, "", room)
+
+
 func _apply_authored_result_location(play_cut_cue: bool = false) -> void:
 	if _current.get("id") == M27_JAEHYUK_PITCH or _current.get("id") in YEAR_THREE.CAFE_CONVERSATION or str(_current.get("id")).begins_with("arc_y4_"):
 		_refresh_activities_label()
 	_sync_story_cash_slip(_story_source_paragraph_index(_para_index))
 	var background_id := _w8_result_background_for_page(_para_index)
 	var event_id := str(_current.get("id", ""))
+	if event_id == DAEUN_FAMILIES:
+		_frame_family_table(play_cut_cue)
+		return
 	if not _read_only_replay and _pending_after_result:
 		if event_id == YEAR_TWO.JANUARY and _pending_result_choice_index == 2:
 			var action := str(YEAR_TWO.contact_receipt().get("contact_action", ""))

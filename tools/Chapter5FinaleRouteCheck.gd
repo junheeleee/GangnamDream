@@ -88,6 +88,7 @@ const GALLERY_ADDITIONS: Array[String] = [
 	"cg_notebook_first_line",
 ]
 const GALLERY_NONCOLLECTIBLE_CG_IDS: Array[String] = [
+	"cg_family_parents_table", "cg_family_parents_answer",
 	"cg_ending_next_hand",
 	"cg_final_week_phone_dark",
 	"cg_final_week_phone_green",
@@ -3397,7 +3398,7 @@ func _check_w240_outbound_result_anchor(
 
 func _gallery_cg_inventory_matches(
 		registry_ids: Array, gallery_ids: Array, timing_ids: Array) -> bool:
-	if registry_ids.size() != 95 or gallery_ids.size() != 87 \
+	if registry_ids.size() != 97 or gallery_ids.size() != 87 \
 			or timing_ids != GALLERY_NONCOLLECTIBLE_CG_IDS:
 		return false
 	var unique_registry_ids: Dictionary = {}
@@ -3569,8 +3570,8 @@ func _check_gallery_cg_inventory_negatives(
 		changed.push_front(id)
 		paired_mutants["married-moved-%d" % i] = {"registry": changed_registry, "gallery": changed}
 	_expect(gallery_mutants.size() == 21 and registry_mutants.size() == 16 \
-		and timing_mutants.size() == 16 and paired_mutants.size() == 5,
-		"CG inventory negative corpus lost its exact 21/16/16/5 cases")
+		and timing_mutants.size() == 18 and paired_mutants.size() == 5,
+		"CG inventory negative corpus lost its exact 21/16/18/5 cases")
 	for label: String in gallery_mutants:
 		_expect(not _gallery_cg_inventory_matches(
 			registry_ids, gallery_mutants[label] as Array, timing_ids),
@@ -3589,7 +3590,7 @@ func _check_gallery_cg_inventory_negatives(
 			paired["registry"] as Array, paired["gallery"] as Array, timing_ids),
 			"CG independent-prefix guard accepted " + label)
 	if _failures.size() == failures_before:
-		print("CHAPTER5_GALLERY_INVENTORY_GUARD_OK negatives=58 gallery=21 registry=16 timing=16 paired=5")
+		print("CHAPTER5_GALLERY_INVENTORY_GUARD_OK negatives=60 gallery=21 registry=16 timing=18 paired=5")
 
 
 func _check_w240_final_week_lights_alignment() -> void:

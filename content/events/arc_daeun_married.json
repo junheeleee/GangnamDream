@@ -67,7 +67,7 @@
     "background": "hanjeongsik_restaurant_day",
     "cg": "cg_romance_family_table",
     "cg_reveal_paragraph": 4,
-    "portrait": "daeun_family",
+    "bg_focus": true,
     "conditions": {
       "min_turn": 9999
     },
