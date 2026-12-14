@@ -5,7 +5,7 @@
 [x] [가족](../ART_AI_AUDIT.md#가족-방문과-식탁)23·소매19·연기49·동석109·상견례2·이동57×5·장소39×5. [민준](../ART_AI_AUDIT.md#컷-연결)287·머리8·CG88·연차70·171×5. 서울480·핀16·116×2·동행960·330×2·240주×2. 데모·메뉴·연락처.
 [x] C1 [Mac 빌드 보관](../BUILD_PIPELINE.md#mac-전달본-자동-보관). 회귀 10건, 서명된 앱 사본 8개로 6개 유지·2개 이전·14파일 일치. 다음 검수 전달 후 자동 보관 내역 확인.
 
-[~] 착수 — 만지는 파일: systems/{SeoulTrails,MonthVisits}.gd, scenes/ui/{EveningRoom,SeoulTrailView}.gd, locale/seoul_trails.json, tools/SeoulTrailsCheck.gd, docs/{ROMANCE_SYSTEM,DECISIONS,CODEX_QUEUE,WORK_LOG,queue_active/ORDER-844}.md, CLAUDE.md.
+[~] 착수 — 만지는 파일: systems/{SeoulTrails,MonthVisits}.gd, scenes/ui/{EveningRoom,SeoulTrailView}.gd, locale/seoul_trails.json, tools/SeoulTrailsCheck.gd, tools/full_game_localization_self_test.py(이전부터 누락된 대화 명패 표본), docs/{ROMANCE_SYSTEM,DECISIONS,CODEX_QUEUE,WORK_LOG,queue_active/ORDER-844}.md, CLAUDE.md.
 두 컷을 마친 다음 달의 연락(T2). 한 장을 고르면 다른 답장은 닫히고 연락처·여행첩·방과 후일담에 남는다. 기존 정산과 연락·동행 조건, 액자 전시 선택을 지킨다.
 [x] 서울두컷12·515×2·패드 실기 대기.
 
