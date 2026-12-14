@@ -13,6 +13,8 @@ Use this before generating, accepting, wiring, or replacing any image asset. A v
 4. 같은 거리의 손, 장갑, 열쇠, 컵이나 용지에 대어 소품의 크기와 원근을 확인한다. 민준의 휴대폰은 `first_savings_bank_overview_v1` 기준. 닳은 검은 케이스와 상하 턱, 가운데 가로 수화기, 아래 중앙 단자와 좌우 구멍을 유지한다. 투자·단체 채팅에서는 왼손의 엄지·손톱·네 손끝·소매와 폰의 상대 크기까지 대조한다.
 5. 민준은 `main_character_neutral_goshiwon`과 같은 눈 간격, 코, 턱, 귀, 목과 어깨 비율을 유지한다. 평상복·현장·사무·정장과 피로 표정은 33·35·37세 순으로 비교한다. 생활의 흔적은 머리 방향, 눈가, 면도 자국과 노출된 피부에 제한한다.
 
+6. 나이는 현재 다섯 언어 엔딩 본문과 실제 주차를 먼저 확인한다. 피부·헤어·목·손을 함께 대조한다. 같은 사진의 1·3·5년 차에서 난간, 의자, 탁자, 자동차 문이 어느 인물 앞이나 뒤를 지나는지 확인한다. 저장한 뒤 다른 연차에서 다시 열어 본다.
+
 ## Source Order
 
 1. `CLAUDE.md` current-state block and project rules

@@ -426,11 +426,22 @@ func _check_seoul() -> void:
 			for pose in 2:
 				_expect(KEEPSAKES.print_for(pid,id,pose)!=null and KEEPSAKES.pair_photo(pid,id,pose,120),"missing photo "+id)
 				_expect(KEEPSAKES.memory(pid,id).get("pose",-1)==pose,"lost pose")
+				var sheet: String = KEEPSAKES.SESSIONS[pid][looks.find(id) / 2]
+				for at in [96, 100, 192, 196]:
+					var frame := KEEPSAKES.print_for(pid, id, pose, at)
+					var suffix := "" if at <= 96 else ("_y3" if at <= 192 else "_y5")
+					_expect(frame != null and frame.atlas.resource_path.ends_with("/" + sheet + suffix + ".png"),
+						"wrong sitting " + id + " at " + str(at))
 			_expect(not KEEPSAKES.pair_photo(pid,id,2,120) and not KEEPSAKES.pair_photo(pid,id,0,121),"bad pose or week")
 		MetaProgression.load_meta()
+		GameState.turn = 228
 		for id in looks:
 			var shot := KEEPSAKES.memory(pid,id)
 			_expect(shot.get("pose",-1)==1 and shot.get("week",-1)==120,"lost photo on reload "+id)
+			if not shot.is_empty():
+				var old := KEEPSAKES.print_for(pid, id, int(shot.pose), int(shot.week))
+				_expect(old.atlas.resource_path.ends_with("_y3.png"), "saved photo changed " + id)
+		GameState.turn = 121
 		GameState.flags["daeun_let_her_go" if pid=="daeun" else "jiyeon_left"] = true
 		_expect(KEEPSAKES.partner()=="" and KEEPSAKES.memory(pid,looks[0]).is_empty(),"stale relationship")
 	print("SEOUL_CHECKED stages=12 photos=16 poses=32")

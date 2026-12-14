@@ -1056,6 +1056,23 @@ func has_seen_scene(scene_id: String) -> bool:
 func get_seen_scenes() -> Array:
 	return data.get("seen_scenes", []).duplicate()
 
+# One date per acquired ID. Older albums without a date retain the original
+# print. Never read the current run's clock when browsing another run.
+func remember_art_turn(key: String) -> void:
+	var turns: Variant = data.get("art_turns")
+	if not turns is Dictionary:
+		turns = {}
+	if not turns.has(key):
+		turns[key] = clampi(int(GameState.turn), 1, 240)
+		data["art_turns"] = turns
+
+func art_turn(key: String, fallback: int = 1) -> int:
+	var turns: Variant = data.get("art_turns")
+	var at: Variant = turns.get(key) if turns is Dictionary else null
+	if typeof(at) in [TYPE_INT, TYPE_FLOAT] and at >= 1 and at <= 240 and int(at) == at:
+		return int(at)
+	return fallback
+
 func record_cg_unlocked(cg_id: String) -> bool:
 	if cg_id.is_empty():
 		return false
@@ -1064,6 +1081,7 @@ func record_cg_unlocked(cg_id: String) -> bool:
 		return false
 	cgs.append(cg_id)
 	data["unlocked_cgs"] = cgs
+	remember_art_turn(cg_id)
 	save_meta()
 	return true
 

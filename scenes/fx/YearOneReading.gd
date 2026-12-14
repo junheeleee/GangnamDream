@@ -93,7 +93,7 @@ func _mount_photo() -> void:
 	heading.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	stack.add_child(heading)
 	_photo_view = TextureRect.new()
-	_photo_view.texture = PRINTS.picture(photo)
+	_photo_view.texture = PRINTS.picture(photo, false, GameState.turn)
 	_photo_view.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_photo_view.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_photo_view.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -212,7 +212,7 @@ func present_close(texture_path: String, title: String, missed: String, year: in
 	image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	if not texture_path.is_empty():
-		image.texture = ImageRegistry.load_texture(texture_path)
+		image.texture = ImageRegistry.load_texture(texture_path, year * 48)
 	var memory := GameState.get_year_scene_selection(year)
 	var memory_title := ""
 	for choice: Dictionary in GameState.build_year_scene_choices(year):

@@ -1,5 +1,5 @@
 extends Node
-## 관계 stage와 독립된 1·3·5년 초상 앵커를 런타임으로 검증한다.
+## 관계 stage와 독립된 1·3·5년 초상·장면 앵커를 런타임으로 검증한다.
 
 const EXPECTED_STAGE_BY_TURN := {
 	1: "y1",
@@ -49,6 +49,7 @@ func _ready() -> void:
 	GameState.start_new_game()
 	ImageRegistry.reload_cast_visual_years()
 	_check_stage_boundaries()
+	_check_minjun_paintings()
 	_check_core_portraits()
 	_check_player_job_portraits()
 	_check_minjun_work_history()
@@ -179,3 +180,59 @@ func _check_relationship_independence() -> void:
 
 func _fail(message: String) -> void:
 	_failures.append(message)
+
+
+func _check_minjun_paintings() -> void:
+	var registry = ImageRegistry.MINJUN_YEARS
+	for key in ImageRegistry.YEAR_ART:
+		var sheet := load(ImageRegistry.YEAR_ART[key]) as Texture2D
+		if sheet == null or sheet.get_width() != sheet.get_height() or sheet.get_width() < 1200:
+			_fail("Missing or undersized illustration sheet " + key)
+	for path in registry.REGIONS:
+		var source := load(path) as Texture2D
+		var layer: String = registry.REGIONS[path][0]
+		var phases := ["y1", "y3", "y5"]
+		if layer.begins_with("late_") and not path in registry.MID_SLOTS:
+			phases = ["y5"]
+		elif path.ends_with("father_belongings_cafe_w190_v1.png"):
+			phases = ["y3"]
+		var key := str(path)
+		for stage in phases:
+			var turn_value: int = {"y1": 96, "y3": 192, "y5": 193}[stage]
+			var result := ImageRegistry.load_texture(key, turn_value)
+			if result == null or result.resource_path != key or result.get_size() != source.get_size():
+				_fail("Missing or reframed painting " + key)
+				continue
+			if result.get_meta("visual_time_stage", "y1") != stage or load(key) != source:
+				_fail("Wrong layer or changed source %s %s" % [key, stage])
+			if (stage == "y1") != (result == source):
+				_fail("Original and alternate stage confused " + key)
+	var path := ImageRegistry.get_cg("cg_ending_bankruptcy")
+	var first := ImageRegistry.load_texture(path, 96)
+	var before := first.get_image().get_data()
+	var mid := ImageRegistry.load_texture(path, 97)
+	var last := ImageRegistry.load_texture(path, 193)
+	if mid == last or mid.get_image().get_data() == last.get_image().get_data():
+		_fail("no change between W97 and W193")
+	if before != first.get_image().get_data() or ImageRegistry.load_texture(path, 192) != mid:
+		_fail("opening one memory changed another")
+	for id in ["cg_ending_instant_legend", "cg_ending_orthodox_hollow", "cg_ending_burnout"]:
+		var fixed := ImageRegistry.get_cg(id)
+		if ImageRegistry.load_texture(fixed, 240) != load(fixed):
+			_fail("first-year, painted 38-year-old or hands-only scene changed " + id)
+	# The eyebrow and kiss sit inside the rectangles used for his hair.
+	# Verify that both sides of the contact keep their own registration.
+	var booth := ImageRegistry.get_cg("cg_romance_amusement_photo_strip_jiyeon")
+	var original := ImageRegistry.load_texture(booth, 4).get_image()
+	for date in [100, 228]:
+		var strip := ImageRegistry.load_texture(booth, date).get_image()
+		for area in [Rect2i(722, 169, 78, 64), Rect2i(1137, 161, 17, 40)]:
+			var expected := original.get_region(area)
+			expected.convert(strip.get_format())
+			if expected.get_data() != strip.get_region(area).get_data():
+				_fail("photo strip changed Jiyeon at W%d" % date)
+		var hair := Rect2i(857, 89, 60, 42)
+		var before_hair := original.get_region(hair)
+		before_hair.convert(strip.get_format())
+		if before_hair.get_data() == strip.get_region(hair).get_data():
+			_fail("photo strip missing Minjun at W%d" % date)

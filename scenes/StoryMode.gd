@@ -6991,7 +6991,7 @@ func _render_current():
 		# A queue can reuse this node after another location has been on screen.
 		_bg_img.texture = null
 	elif cg_active_at_start and ImageRegistry.has_texture(cg_path):
-		_bg_img.texture = ImageRegistry.load_texture(cg_path)
+		_bg_img.texture = ImageRegistry.load_texture(cg_path, _story_visual_turn())
 		_current_uses_cg = true
 		if not _read_only_replay:
 			MetaProgression.record_cg_unlocked(cg_id)
@@ -7154,7 +7154,7 @@ func _play_current_paragraph_audio(paragraph_index: int) -> void:
 # The original bedside composition places both hands under the dialogue band.
 # Cut in on the father's response; keep the wider shot while Minjun asks.
 func _frame_father_hands(close_up: bool) -> void:
-	var source := ImageRegistry.load_texture(ImageRegistry.get_cg("cg_ending_father"))
+	var source := ImageRegistry.load_texture(ImageRegistry.get_cg("cg_ending_father"), _story_visual_turn())
 	if source == null:
 		return
 	if not close_up:
@@ -8194,7 +8194,7 @@ func _maybe_reveal_event_cg(paragraph_index: int, animate := true) -> void:
 			_wedding_lights_out_handoff = true
 		else:
 			_set_wedding_lights_out(false, true)
-	_bg_img.texture = ImageRegistry.load_texture(_event_cg_path)
+	_bg_img.texture = ImageRegistry.load_texture(_event_cg_path, _story_visual_turn())
 	_apply_story_surface_palette(true)
 	_configure_living_scene()
 	BGMPlayer.update_event_ambience(_current, _event_cg_id)
@@ -9165,7 +9165,7 @@ func _sync_w239_empty_chair() -> void:
 		_apply_w239_empty_chair_framing(stage)
 		return
 	var path: String = ImageRegistry.get_cg(cg_id)
-	var cg_texture: Texture2D = ImageRegistry.load_texture(path) if not path.is_empty() else null
+	var cg_texture: Texture2D = ImageRegistry.load_texture(path, _story_visual_turn()) if not path.is_empty() else null
 	if cg_texture == null:
 		return
 	_clear_result_record_card()
@@ -9288,7 +9288,7 @@ func _sync_w240_final_week_lights() -> void:
 	if _current_uses_cg and _event_cg_id == cg_id:
 		return
 	var path: String = ImageRegistry.get_cg(cg_id)
-	var cg_texture: Texture2D = ImageRegistry.load_texture(path) if not path.is_empty() else null
+	var cg_texture: Texture2D = ImageRegistry.load_texture(path, _story_visual_turn()) if not path.is_empty() else null
 	if cg_texture == null:
 		return
 	# These are stationary details in the same room; do not restart its audio,
@@ -11058,7 +11058,7 @@ func _apply_choice_result_visual(choice: Dictionary) -> void:
 	if int(_current.get("year_scene_year", 0)) == 5 and FULL_STORY_FLOW.is_full_run():
 		var still := YEAR_MEMORY.selected_path(5)
 		if not still.is_empty():
-			_bg_img.texture = ImageRegistry.load_texture(still)
+			_bg_img.texture = ImageRegistry.load_texture(still, 240)
 			_set_living_background_blur(false)
 			_show_portrait("", true)
 			return
@@ -11087,7 +11087,7 @@ func _apply_choice_result_visual(choice: Dictionary) -> void:
 					str(_current.get("id", ""))) == "finale"
 				else "time_cut")
 			_begin_story_scene_transition(result_cg_mode)
-			_bg_img.texture = ImageRegistry.load_texture(result_cg_path)
+			_bg_img.texture = ImageRegistry.load_texture(result_cg_path, _story_visual_turn())
 			_current_uses_cg = true
 			_event_cg_id = result_cg_id
 			_event_cg_path = result_cg_path

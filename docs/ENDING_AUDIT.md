@@ -58,8 +58,8 @@ Scope: `content/endings.json`, `content/endings_en.json`, 35개 전용 CG,
   `bankruptcy`의 모호한 파산 행동,
   `debt_spiral`의 단계 구분 부족,
   `gambling_recovery`의 회복 행동 가림.
-- 재대조 중 `orthodox_hollow`가 본문상 55세 거실인데 38세 사무실로 제작된 것을
-  발견해 `ending_orthodox_hollow_v2.png`로 다시 교체했다.
+- `orthodox_hollow`의 5개 언어 본문과 아버지 화해 분기는 38세다.
+  `ending_orthodox_hollow_v2.png`에 거실과 시선을 유지하고 얼굴·목·손을 맞췄다.
 - 모든 프레임을 캡션 아래로 aspect-cover 하지 않고 전체 비율로 보이게 했다.
 - 왼쪽 아래 캡션만 어둡게 하는 2차원 스크림으로 오른쪽 행동 소품을 살렸다.
 - 엔딩 전용 SVG 심벌 4개와 런타임 심벌 경로를 제거했다.
@@ -71,7 +71,7 @@ Scope: `content/endings.json`, `content/endings_en.json`, 35개 전용 CG,
 | `bankruptcy` / `debt_spiral` | 첫 파산의 전화 거절 / 회복 불능 단계의 바닥 정지 |
 | `burnout` / `mental_break` / `career_burnout` | 응급 신체 실패 / 도움 요청 / 계속 일하는 소진 |
 | `gangnam_dream` / `empty_house` / `lonely_rich` / `gangnam_dream_white` | 함께 도착 / 부친 상실 / 스스로 비운 관계 / 선을 넘지 않은 도착 |
-| `stable_success` / `orthodox_pinnacle` / `orthodox_hollow` | 생활 안도 / 조직의 질문 / 55세의 무감각 |
+| `stable_success` / `orthodox_pinnacle` / `orthodox_hollow` | 생활 안도 / 조직의 질문 / 38세의 무감각 |
 | `with_daeun` / `second_love` | 외곽의 함께 사는 일상 / NG+ 뒤 강남에서 다시 택한 관계 |
 | `full_circle` / `sangchul_reckoning` | 30억과 부친의 이름 회복 / 강남보다 빚 청산을 택한 결말 |
 
@@ -86,7 +86,7 @@ KO와 EN의 35장을 각각 실제 엔딩 표면으로 렌더했다. 전용
 - 35개 결말의 장소와 핵심 행동이 첫 프레임에서 서로 구분된다.
 - 캡션은 왼쪽 아래만 어둡게 하며 얼굴·손·핵심 소품을 피한다.
 - 영어 장문에서도 다음 버튼과 이미지가 충돌하지 않는다.
-- `orthodox_hollow`는 본문에 맞춰 55세 민준과 거실로 재제작했다.
+- `orthodox_hollow`는 본문에 맞춰 38세 민준과 거실로 재제작했다.
 - 실패 엔딩은 자해·공포 이미지로 과장하지 않고 실제 행동으로 구분한다.
 - 가짜 숫자, 읽히는 기업 로고, 코드 도형은 활성 엔딩에 없다.
 

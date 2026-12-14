@@ -418,6 +418,44 @@ const BACKGROUNDS = {
 const FALLBACK_BG = "res://assets/backgrounds/goshiwon_room.png"
 
 # ── CG (감정적 클라이맥스 전체화면) ────────────────────────────
+# Painted layers and paired contact sheets. Internal resources only:
+# unlocks, gallery slots and mod paths always use the original scene ID.
+const YEAR_ART = {
+	"early_y3": "res://assets/cg/years/early_y3.png",
+	"edge_y5": "res://assets/cg/years/edge_y5.png",
+	"rear_y3": "res://assets/cg/years/rear_y3.png",
+	"rear_y5": "res://assets/cg/years/rear_y5.png",
+	"duet_d1_y3": "res://assets/cg/years/duet_d1_y3.png",
+	"duet_d1_y5": "res://assets/cg/years/duet_d1_y5.png",
+	"duet_d2_y3": "res://assets/cg/years/duet_d2_y3.png",
+	"duet_d2_y5": "res://assets/cg/years/duet_d2_y5.png",
+	"duet_d3_y3": "res://assets/cg/years/duet_d3_y3.png",
+	"duet_d3_y5": "res://assets/cg/years/duet_d3_y5.png",
+	"duet_d4_y3": "res://assets/cg/years/duet_d4_y3.png",
+	"duet_d4_y5": "res://assets/cg/years/duet_d4_y5.png",
+	"duet_j1_y3": "res://assets/cg/years/duet_j1_y3.png",
+	"duet_j1_y5": "res://assets/cg/years/duet_j1_y5.png",
+	"duet_j2_y3": "res://assets/cg/years/duet_j2_y3.png",
+	"duet_j2_y5": "res://assets/cg/years/duet_j2_y5.png",
+	"duet_j3_y3": "res://assets/cg/years/duet_j3_y3.png",
+	"duet_j3_y5": "res://assets/cg/years/duet_j3_y5.png",
+	"duet_j4_y3": "res://assets/cg/years/duet_j4_y3.png",
+	"duet_j4_y5": "res://assets/cg/years/duet_j4_y5.png",
+	"late_a_y5": "res://assets/cg/years/late_a_y5.png",
+	"late_b_y5": "res://assets/cg/years/late_b_y5.png",
+	"late_c_y5": "res://assets/cg/years/late_c_y5.png",
+	"flex_a_y3": "res://assets/cg/years/flex_a_y3.png",
+	"flex_a_y5": "res://assets/cg/years/flex_a_y5.png",
+	"flex_b_y3": "res://assets/cg/years/flex_b_y3.png",
+	"flex_b_y5": "res://assets/cg/years/flex_b_y5.png",
+	"prints_y3": "res://assets/cg/years/prints_y3.png",
+	"prints_y5": "res://assets/cg/years/prints_y5.png",
+	"nights_y3": "res://assets/cg/years/nights_y3.png",
+	"nights_y5": "res://assets/cg/years/nights_y5.png",
+	"strip_y3": "res://assets/cg/years/strip_y3.png",
+	"strip_y5": "res://assets/cg/years/strip_y5.png",
+}
+
 ## Four independent keepsakes per sheet. Never offer the full sheet as a CG.
 const LIFE_PRINTS = {
 	"record_city": "res://assets/cg/life/record_city.png",
@@ -1068,7 +1106,14 @@ func get_cg(id: String) -> String:
 func has_texture(canonical_path: String) -> bool:
 	return ModLoader.image_exists(canonical_path)
 
-func load_texture(canonical_path: String) -> Texture2D:
+const MINJUN_YEARS := preload("res://systems/MinjunYears.gd")
+
+func load_texture(canonical_path: String, visual_turn: int = -1) -> Texture2D:
+	if canonical_path.begins_with("res://assets/cg/") and not ModLoader.has_asset_override(canonical_path):
+		var stage := get_visual_time_stage(visual_turn)
+		var painting := MINJUN_YEARS.resolve(canonical_path, stage, YEAR_ART)
+		if painting != null:
+			return painting
 	return ModLoader.load_texture(canonical_path)
 
 ## 초상화 ID에서 인물 정보(이름/색상) 추출 — 플레이스홀더 렌더용

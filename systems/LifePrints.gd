@@ -44,6 +44,7 @@ static func keep(key: String) -> bool:
 	if key in known: return false
 	known.push_front(key)
 	MetaProgression.data[ALBUM] = known
+	MetaProgression.remember_art_turn(ALBUM + "/" + key)
 	MetaProgression.save_meta()
 	return true
 
@@ -53,11 +54,13 @@ static func keep(key: String) -> bool:
 const OBJECTS := ["storeSecond", "proEnd0", "freeEnd0", "foundEnd1"]
 
 
-static func picture(key: String, finale := false) -> Texture2D:
+static func picture(key: String, finale := false, at: int = -1) -> Texture2D:
 	var name := "objects" if finale and key in OBJECTS else sheet(key)
 	if name.is_empty(): return null
 	var atlas := AtlasTexture.new()
-	atlas.atlas = load(ImageRegistry.LIFE_PRINTS[name])
+	if at < 0:
+		at = GameState.turn if finale else MetaProgression.art_turn(ALBUM + "/" + key, 240 if "End" in key else 1)
+	atlas.atlas = ImageRegistry.load_texture(ImageRegistry.LIFE_PRINTS[name], at)
 	if not atlas.atlas: return null
 	var index: int = OBJECTS.find(key) if name == "objects" else SHEETS[name].find(key)
 	var cell := atlas.atlas.get_size() / 2.0

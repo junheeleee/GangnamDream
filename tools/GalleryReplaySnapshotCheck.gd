@@ -36,6 +36,7 @@ func _run() -> void:
 	_check_pair_persistence_and_fail_closed()
 	await _check_frozen_runtime_surfaces()
 	_check_frozen_narrative_names()
+	_check_album_dates()
 	await _finish()
 
 
@@ -716,3 +717,21 @@ func _stop_test_audio() -> void:
 				(child as AudioStreamPlayer).stream = null
 	for _frame in range(4):
 		await get_tree().process_frame
+
+
+func _check_album_dates() -> void:
+	var id := "cg_romance_married_window"
+	var path := ImageRegistry.get_cg(id)
+	_reset_meta_fixture()
+	GameState.turn = 120
+	_expect(MetaProgression.record_cg_unlocked(id), "CG unlock failed")
+	MetaProgression.load_meta()
+	GameState.turn = 240
+	_expect(not MetaProgression.record_cg_unlocked(id), "repeat CG unlock")
+	var at := MetaProgression.art_turn(id)
+	var photo := ImageRegistry.load_texture(path, at)
+	_expect(at == 120 and photo.get_meta("visual_time_stage", "") == "y3", "first CG date lost")
+	_expect(ImageRegistry.load_texture(path).get_meta("visual_time_stage", "") == "y5", "live age lost")
+	for value in [null, false, {}, {id: "1"}, {id: 96.5}, {id: 241}]:
+		MetaProgression.data["art_turns"] = value
+		_expect(MetaProgression.art_turn(id) == 1, "invalid CG date accepted")

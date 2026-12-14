@@ -777,7 +777,7 @@ func _studio(saved := false) -> void:
 	_text(box,K.line(suit),22,TEXT,true)
 	sign = _text(box,"",21,GOLD)
 	pose = int(shot.get("pose",0))
-	_cycle(0)
+	_cycle(0, int(shot.week) if saved else week)
 	if saved:
 		var caption := F.line(suit+"Alt") if pose==0 and suit in F.GIFTS else K.line(suit+"Line")
 		_text(box,caption,19,TEXT)
@@ -792,10 +792,10 @@ func _studio(saved := false) -> void:
 	_focus("back" if saved else "next")
 
 
-func _cycle(step: int) -> void:
+func _cycle(step: int, taken_at: int = -1) -> void:
 	pose = posmod(pose+step,2)
 	sign.text = "%02d / 02    " % (pose+1)+K.line(suit+"Set")
-	view.texture = K.print_for(partner,suit,pose)
+	view.texture = K.print_for(partner,suit,pose, taken_at if taken_at > 0 else week)
 
 
 func _print_pair() -> void:

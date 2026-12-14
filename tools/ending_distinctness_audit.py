@@ -253,7 +253,19 @@ def main() -> int:
     if signature_apply | signature_excluded != set(by_id):
         errors.append("final-signature 24/11 partition does not equal the 35 ending IDs")
 
+    # Check the scene direction against both versions of the actual ending.
+    acting = json.loads((ROOT / "assets/cg_acting_manifest.json").read_text(encoding="utf-8"))
+    hollow = acting["cg"]["cg_ending_orthodox_hollow"]
+    if "thirty-eight" not in hollow["story_action"].lower() or "fifty-five" in str(hollow).lower():
+        errors.append("orthodox_hollow: the living room scene takes place at age 38")
+    age_markers = {"endings": "38세", "endings_en": "thirty-eight", "endings_ja": "38歳",
+                   "endings_zh-CN": "38岁", "endings_zh-TW": "38歲"}
     for endings_path in sorted((ROOT / "content").glob("endings*.json")):
+        if endings_path.stem in age_markers:
+            row = next((r for r in _load_rows(endings_path) if r["id"] == "orthodox_hollow"), {})
+            lines = [row.get("description", ""), *row.get("description_if_known", {}).values()]
+            if any(age_markers[endings_path.stem] not in text[:40].lower() for text in lines):
+                errors.append(f"{endings_path.name}: orthodox_hollow must open at age 38")
         signature_tokens = sorted(
             set(FINAL_SIGNATURE_TOKEN.findall(endings_path.read_text(encoding="utf-8")))
         )

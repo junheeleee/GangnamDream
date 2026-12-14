@@ -1327,7 +1327,12 @@ func _archive_cg_card(cg_id: String, catalog_index: int, photo := false) -> Butt
 	var path := "" if photo else ImageRegistry.get_cg(cg_id)
 	if (photo and unlocked) or (path != "" and ImageRegistry.has_texture(path)):
 		var preview := TextureRect.new()
-		preview.texture = PRINTS.picture(cg_id) if photo else ImageRegistry.load_texture(path)
+		if photo:
+			preview.texture = PRINTS.picture(cg_id)
+		elif unlocked:
+			preview.texture = ImageRegistry.load_texture(path, MetaProgression.art_turn(cg_id))
+		else:
+			preview.texture = ModLoader.load_texture(path)
 		# These two rooms read alike at card size. Frame the chart and handset
 		# or the documents on the desk; opening the card retains the entire CG.
 		var region := Rect2()
@@ -1397,7 +1402,8 @@ func _archive_scene_card(scene_id: String, catalog_index: int) -> Button:
 		if unlocked else ""
 	if image_path != "" and ImageRegistry.has_texture(image_path):
 		var preview := TextureRect.new()
-		preview.texture = ImageRegistry.load_texture(image_path)
+		var snapshot := MetaProgression.get_scene_replay_snapshot(scene_id)
+		preview.texture = ImageRegistry.load_texture(image_path, int(snapshot.get("turn", 1)))
 		preview.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 		preview.anchor_bottom = 1.0
@@ -1578,7 +1584,7 @@ func _open_archive_cg_preview(cg_id: String, title: String, photo := false) -> v
 		if not MetaProgression.is_cg_unlocked(cg_id): return
 		var path := ImageRegistry.get_cg(cg_id)
 		if path == "" or not ImageRegistry.has_texture(path): return
-		texture = ImageRegistry.load_texture(path)
+		texture = ImageRegistry.load_texture(path, MetaProgression.art_turn(cg_id))
 	if texture == null: return
 	if is_instance_valid(_archive_preview_layer):
 		_archive_preview_layer.queue_free()

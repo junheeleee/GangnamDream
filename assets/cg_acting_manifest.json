@@ -1,6 +1,6 @@
 {
   "version": 10,
-  "updated": "2026-11-30",
+  "updated": "2026-12-14",
   "rule": "Every active CG owns an explicit camera role and every visible named actor owns a gaze target plus a supporting body action. Lens gaze is legal only for player_pov.",
   "cg": {
     "yoon_landing": {
@@ -764,10 +764,10 @@
     },
     "cg_ending_orthodox_hollow": {
       "path": "assets/cg/ending_orthodox_hollow_v2.png",
-      "camera_role": "living_room_side_future_three_quarter",
-      "story_action": "At fifty-five, Minjun closes the account folder in a financially secure but under-lived apartment and cannot answer who remains in the room.",
+      "camera_role": "living_room_side_window_three_quarter",
+      "story_action": "At thirty-eight, Minjun closes the account folder in a financially secure but under-lived apartment and cannot answer who remains in the room.",
       "actors": [
-        {"id": "minjun", "gaze_target": "The night city beyond the living-room window", "pose_support": "His age-fifty-five profile turns away from the closed folder and face-down phone; one hand rests beside the folder and the other lies loose on his knee, with no lens contact or triumph."}
+        {"id": "minjun", "gaze_target": "The night city beyond the living-room window", "pose_support": "His black-haired profile turns away from the closed folder and face-down phone; one hand rests beside the folder and the other lies loose on his knee, with no lens contact or triumph."}
       ]
     },
     "cg_ending_balanced_life": {

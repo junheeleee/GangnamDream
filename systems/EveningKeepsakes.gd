@@ -382,12 +382,13 @@ const SESSIONS := {
 }
 
 
-static func print_for(pid: String, id: String, pose: int) -> AtlasTexture:
+static func print_for(pid: String, id: String, pose: int, week: int = -1) -> AtlasTexture:
 	var idx := styles(pid).find(id)
 	if idx < 0 or pose not in [0,1] or not owned(pid,id): return null
 	var key: String = SESSIONS[pid][idx/2]
 	var atlas := AtlasTexture.new()
-	atlas.atlas = load(ImageRegistry.LIFE_PRINTS[key])
+	atlas.atlas = ImageRegistry.load_texture(ImageRegistry.LIFE_PRINTS[key], week)
+	if not atlas.atlas: return null
 	var size := atlas.atlas.get_size()/2
 	var inset := Vector2(7,7)
 	atlas.region = Rect2(Vector2(pose,idx%2)*size+inset,size-2*inset)
@@ -396,7 +397,7 @@ static func print_for(pid: String, id: String, pose: int) -> AtlasTexture:
 
 
 static func pair_photo(pid: String, id: String, pose: int, week: int) -> bool:
-	if week < 4 or week > 240 or week % 4 != 0 or id != selected(pid) or print_for(pid,id,pose) == null: return false
+	if week < 4 or week > 240 or week % 4 != 0 or id != selected(pid) or print_for(pid,id,pose,week) == null: return false
 	var next := state().duplicate(true)
 	if not next.get("pairs") is Dictionary: next["pairs"] = {}
 	next.pairs[id] = {"week":week,"pose":pose}

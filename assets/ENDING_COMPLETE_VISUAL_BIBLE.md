@@ -1,6 +1,6 @@
 # Ending Complete Visual Bible
 
-Updated: 2026-07-24
+Updated: 2026-12-14
 
 이 문서는 35개 엔딩의 **사건별 시각 정본**이다. 공통 화풍은
 [`docs/GANGNAM_INK_ART_DIRECTION.md`](../docs/GANGNAM_INK_ART_DIRECTION.md),
@@ -16,7 +16,7 @@ Updated: 2026-07-24
 - 출시 마스터는 모두 `1280x800` PNG이며 엔딩 화면은 `KEEP_ASPECT_CENTERED`로
   전체 프레임을 보인다. 배경 단순 크롭, 공용 무드 카드, 코드 도형 폴백은 금지한다.
 - 일반 결산의 민준은 2031년 37-38세다. `instant_legend`는 첫해 33세,
-  `orthodox_hollow`는 본문이 명시한 55세 플래시포워드다.
+  `orthodox_hollow`는 본문이 명시한 38세다.
 - 하단 왼쪽은 캡션이 겹친다. 얼굴, 시선 목표, 결말을 증명하는 손과 핵심 소품은
   중앙 또는 오른쪽 상단에서 캡션 없이도 읽혀야 한다.
 - 직접 렌즈 응시는 플레이어 POV, 거울·유리 자기 시선, 촬영 카메라처럼 장면 안
@@ -48,7 +48,7 @@ Updated: 2026-07-24
 | `healthy_retirement` | 38세, 한강 아침. 달리기를 멈추고 살아남은 몸으로 강을 본다. | `assets/cg/ending_healthy_retirement_v1.png` |
 | `debt_spiral` | 즉시 실패, 정본 고시원. 추심 서류와 기기를 등지고 바닥에 주저앉는다. | `assets/cg/ending_debt_spiral_v2.png` |
 | `orthodox_pinnacle` | 38세, 한국식 회식 자리. 후배의 질문 뒤 물잔으로 시선을 내린다. | `assets/cg/ending_orthodox_pinnacle_v1.png` |
-| `orthodox_hollow` | 55세 플래시포워드, 비어 있는 거실. 계좌 폴더를 닫고 도시를 본다. | `assets/cg/ending_orthodox_hollow_v2.png` |
+| `orthodox_hollow` | 38세 결산, 비어 있는 거실. 계좌 폴더를 닫고 도시를 본다. | `assets/cg/ending_orthodox_hollow_v2.png` |
 | `balanced_life` | 38세, 집 식탁. 퇴근 가방·부업 상자·저녁 사이에서 수첩을 쓴다. | `assets/cg/ending_balanced_life_v1.png` |
 | `unorthodox_legend` | 38세, 서울 횡단보도. 출근 인파와 다른 축으로 수첩과 가방을 들고 걷는다. | `assets/cg/ending_unorthodox_legend_v1.png` |
 | `early_retirement` | 38세, 알람 없는 아침. 접은 출근 셔츠 옆에서 천천히 커피를 내린다. | `assets/cg/ending_early_retirement_v1.png` |
@@ -73,6 +73,6 @@ Updated: 2026-07-24
 - `gangnam_dream`, `empty_house`, `lonely_rich`, `gangnam_dream_white`는 같은
   고가 주거를 다뤄도 동석자·빈자리·빛·도착의 윤리가 서로 다르다.
 - `stable_success`, `orthodox_pinnacle`, `orthodox_hollow`는 안도, 조직의 질문,
-  55세의 공허로 시간과 장소를 분리한다.
+  38세의 공허로 행동과 장소를 분리한다.
 - 기존 엔딩 CG를 교체할 때는 이 표, `cg_acting_manifest.json`,
   `content/endings.json`을 한 커밋에서 함께 갱신한다.

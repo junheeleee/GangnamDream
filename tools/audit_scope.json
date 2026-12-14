@@ -4437,6 +4437,14 @@
       "why": "연차별 인물 외형 잠금",
       "paths": [
         "assets/characters/**",
+        "assets/cg/**",
+        "systems/MinjunYears.gd",
+        "systems/EveningKeepsakes.gd",
+        "systems/LifePrints.gd",
+        "scenes/ui/EveningRoom.gd",
+        "scenes/fx/YearOneReading.gd",
+        "autoloads/ImageRegistry.gd",
+        "autoloads/MetaProgression.gd",
         "content/meta/cast_visual_years.json"
       ]
     },

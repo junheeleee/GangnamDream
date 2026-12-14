@@ -145,10 +145,18 @@ new explicit asset and contract. Do not add it to the automatic mapping casually
 
 - `ImageRegistry.get_portrait_for_turn(id, turn)` is the public resolver.
 - `ImageRegistry.get_visual_time_stage(turn)` owns all boundary math.
-- `GameState.turn` is the only time input, preserving existing save compatibility.
+- Live scenes use `GameState.turn`. Replays supply the snapshot turn to
+  `ImageRegistry.load_texture`. Annual memories pass the closing week.
+- Album CGs and route prints use their first recorded unlock week. Couple
+  prints use the sitting week including after reload. Existing undated prints
+  retain the original image unless the scene fixes a date. The cafe at W190
+  belongs to the middle period and the 38-year living room owns its own art.
+- `systems/MinjunYears.gd` registers full-size paintings and regions. The
+  original scene key owns unlocks and mod overrides. The 33 supplementary
+  sheets never add slots to the player's gallery.
 - Missing contract, missing ID, or missing file falls back to the canonical
   portrait. A time variant may never produce a blank actor.
-- Korean, English, and Japanese use the same visual resolver.
+- All five languages use the same visual resolver.
 
 ## QA Gate
 
