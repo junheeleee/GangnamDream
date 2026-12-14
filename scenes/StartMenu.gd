@@ -145,7 +145,8 @@ const ARCHIVE_SCENE_IDS: Array[String] = [
 const ARCHIVE_HIDDEN_ACHIEVEMENTS: Array[String] = [
 	"four_seasons", "kept_evidence", "drawer_truth", "dawn_people",
 ]
-const ARCHIVE_PAGE_SIZE := [6, 6, 4]
+const PRINTS := preload("res://systems/LifePrints.gd")
+const ARCHIVE_PAGE_SIZE := [6, 6, 4, 6]
 
 const RUN_THEME_TEXT_EN := {
 	"자유런": {
@@ -463,10 +464,10 @@ func _input(event):
 		if event is InputEventJoypadButton and event.pressed:
 			if event.button_index == JOY_BUTTON_LEFT_SHOULDER:
 				get_viewport().set_input_as_handled()
-				_set_archive_tab((_archive_tab + 2) % 3)
+				_set_archive_tab(posmod(_archive_tab - 1, _archive_tab_buttons.size()))
 			elif event.button_index == JOY_BUTTON_RIGHT_SHOULDER:
 				get_viewport().set_input_as_handled()
-				_set_archive_tab((_archive_tab + 1) % 3)
+				_set_archive_tab((_archive_tab + 1) % _archive_tab_buttons.size())
 		if major_direction != 0:
 			get_viewport().set_input_as_handled()
 			_change_archive_page(major_direction)
@@ -1072,11 +1073,12 @@ func _open_archive_overlay() -> void:
 	tabs.custom_minimum_size = Vector2(0, 48)
 	tabs.add_theme_constant_override("separation", 8)
 	body.add_child(tabs)
-	for tab_index in range(3):
+	for tab_index in range(3 if PRINTS.earned().is_empty() else 4):
 		var tab_title: String = [
 			_tr("CG", "CG"),
 			_tr("명장면", "SCENE REPLAY"),
 			_tr("비밀 기록", "HIDDEN RECORDS"),
+			PRINTS.label("album"),
 		][tab_index]
 		var tab_button := _archive_tab_button(tab_title, tab_index)
 		_archive_tab_buttons.append(tab_button)
@@ -1183,7 +1185,7 @@ func _archive_nav_button(text: String, width: int = 108) -> Button:
 	return button
 
 func _set_archive_tab(tab_index: int) -> void:
-	_archive_tab = clampi(tab_index, 0, 2)
+	_archive_tab = clampi(tab_index, 0, _archive_tab_buttons.size() - 1)
 	_archive_page = 0
 	_render_archive_page()
 
@@ -1206,6 +1208,8 @@ func _archive_item_count() -> int:
 			return ImageRegistry.get_gallery_cg_ids().size()
 		1:
 			return ARCHIVE_SCENE_IDS.size()
+		3:
+			return PRINTS.earned().size()
 		_:
 			return _archive_unlocked_hidden().size()
 
@@ -1228,6 +1232,11 @@ func _render_archive_page() -> void:
 			_archive_grid.columns = 2
 			for index in range(start, mini(start + page_size, ARCHIVE_SCENE_IDS.size())):
 				_archive_grid.add_child(_archive_scene_card(ARCHIVE_SCENE_IDS[index], index))
+		3:
+			_archive_grid.columns = 3
+			var photos := PRINTS.earned()
+			for index in range(start, mini(start + page_size, photos.size())):
+				_archive_grid.add_child(_archive_cg_card(photos[index], index, true))
 		_:
 			var hidden := _archive_unlocked_hidden()
 			if hidden.is_empty():
@@ -1262,6 +1271,8 @@ func _update_archive_status() -> void:
 					"회상  %d / %d", "SCENES  %d / %d",
 					[seen, ARCHIVE_SCENE_IDS.size()],
 					[seen, ARCHIVE_SCENE_IDS.size()])
+			3:
+				_archive_progress_label.text = PRINTS.label("album") + "   " + str(PRINTS.earned().size())
 			_:
 				var hidden_count := _archive_unlocked_hidden().size()
 				_archive_progress_label.text = LocaleManager.ui_format(
@@ -1305,18 +1316,18 @@ func _archive_card_button(height: int) -> Button:
 	button.add_theme_stylebox_override("disabled", disabled)
 	return button
 
-func _archive_cg_card(cg_id: String, catalog_index: int) -> Button:
-	var unlocked := MetaProgression.is_cg_unlocked(cg_id)
-	var title := _archive_cg_title(cg_id, catalog_index)
+func _archive_cg_card(cg_id: String, catalog_index: int, photo := false) -> Button:
+	var unlocked := (cg_id in PRINTS.earned()) if photo else MetaProgression.is_cg_unlocked(cg_id)
+	var title := PRINTS.label(cg_id+"Title") if photo else _archive_cg_title(cg_id, catalog_index)
 	var button := _archive_card_button(210)
 	button.name = "ArchiveCG_%02d" % (catalog_index + 1)
 	button.disabled = not unlocked
 	button.tooltip_text = title if unlocked else _tr("아직 보지 못한 장면", "A scene not yet witnessed")
 
-	var path := ImageRegistry.get_cg(cg_id)
-	if path != "" and ImageRegistry.has_texture(path):
+	var path := "" if photo else ImageRegistry.get_cg(cg_id)
+	if (photo and unlocked) or (path != "" and ImageRegistry.has_texture(path)):
 		var preview := TextureRect.new()
-		preview.texture = ImageRegistry.load_texture(path)
+		preview.texture = PRINTS.picture(cg_id) if photo else ImageRegistry.load_texture(path)
 		# These two rooms read alike at card size. Frame the chart and handset
 		# or the documents on the desk; opening the card retains the entire CG.
 		var region := Rect2()
@@ -1359,7 +1370,7 @@ func _archive_cg_card(cg_id: String, catalog_index: int) -> Button:
 	footer.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	button.add_child(footer)
 	var footer_text := _label(
-		("CG %02d  ·  %s" % [catalog_index + 1, title]) if unlocked else ("CG %02d  ·  ???" % [catalog_index + 1]),
+		(title if photo else ("CG %02d  ·  %s" % [catalog_index + 1, title])) if unlocked else ("CG %02d  ·  ???" % [catalog_index + 1]),
 		12, "#d8dee6" if unlocked else "#4c545e", HORIZONTAL_ALIGNMENT_LEFT)
 	footer_text.set_anchors_preset(Control.PRESET_FULL_RECT)
 	footer_text.offset_left = 14
@@ -1370,7 +1381,7 @@ func _archive_cg_card(cg_id: String, catalog_index: int) -> Button:
 	footer_text.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	footer.add_child(footer_text)
 	if unlocked:
-		button.pressed.connect(_open_archive_cg_preview.bind(cg_id, title))
+		button.pressed.connect(_open_archive_cg_preview.bind(cg_id, title, photo))
 	return button
 
 func _archive_scene_card(scene_id: String, catalog_index: int) -> Button:
@@ -1557,12 +1568,18 @@ func _archive_scene_kind(scene_id: String) -> String:
 		return _tr("그 밤", "THE NIGHT")
 	return _tr("특별한 이야기", "SPECIAL STORY")
 
-func _open_archive_cg_preview(cg_id: String, title: String) -> void:
-	if not is_instance_valid(_archive_overlay) or not MetaProgression.is_cg_unlocked(cg_id):
-		return
-	var path := ImageRegistry.get_cg(cg_id)
-	if path == "" or not ImageRegistry.has_texture(path):
-		return
+func _open_archive_cg_preview(cg_id: String, title: String, photo := false) -> void:
+	if not is_instance_valid(_archive_overlay): return
+	var texture: Texture2D
+	if photo:
+		if cg_id not in PRINTS.earned(): return
+		texture = PRINTS.picture(cg_id)
+	else:
+		if not MetaProgression.is_cg_unlocked(cg_id): return
+		var path := ImageRegistry.get_cg(cg_id)
+		if path == "" or not ImageRegistry.has_texture(path): return
+		texture = ImageRegistry.load_texture(path)
+	if texture == null: return
 	if is_instance_valid(_archive_preview_layer):
 		_archive_preview_layer.queue_free()
 	_archive_preview_layer = ColorRect.new()
@@ -1605,10 +1622,15 @@ func _open_archive_cg_preview(cg_id: String, title: String) -> void:
 	image_panel.add_theme_stylebox_override("panel", frame)
 	body.add_child(image_panel)
 	var image := TextureRect.new()
-	image.texture = ImageRegistry.load_texture(path)
+	image.texture = texture
 	image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	image.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	image_panel.add_child(image)
+	if photo:
+		var caption := _label(PRINTS.label(cg_id+"After"), 19, "#e8e2d8", HORIZONTAL_ALIGNMENT_CENTER)
+		caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		caption.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		body.add_child(caption)
 	close_button.call_deferred("grab_focus")
 
 func _close_archive_cg_preview() -> void:

@@ -2910,5 +2910,61 @@
     "ja": "手帳の二行目",
     "zh-CN": "笔记第二行",
     "zh-TW": "筆記第二行"
+  },
+  "album": {
+    "ko": "수첩 사진첩",
+    "en": "Keepsakes",
+    "ja": "思い出の写真",
+    "zh-CN": "纪念相册",
+    "zh-TW": "紀念相簿"
+  },
+  "kept": {
+    "ko": "사진첩에 간직한 장면",
+    "en": "Saved to Keepsakes",
+    "ja": "写真に残したひととき",
+    "zh-CN": "已收入纪念相册",
+    "zh-TW": "已收入紀念相簿"
+  },
+  "storeJoinTitle": {
+    "ko": "새벽을 맡아 줄 사람",
+    "en": "The dawn shift",
+    "ja": "明け方の交代",
+    "zh-CN": "接早班的人",
+    "zh-TW": "接早班的人"
+  },
+  "deliveryJoinTitle": {
+    "ko": "차를 지켜 주는 사이",
+    "en": "While I climb the stairs",
+    "ja": "階段を上る間に",
+    "zh-CN": "我上楼的时候",
+    "zh-TW": "我上樓的時候"
+  },
+  "coverJoinTitle": {
+    "ko": "마지막 차가 들어올 때",
+    "en": "The last truck in",
+    "ja": "最後の一台",
+    "zh-CN": "最后一辆车",
+    "zh-TW": "最後一輛車"
+  },
+  "storeJoinAfter": {
+    "ko": "스캐너를 넘겨줬다. 첫 손님이 오기도 전에 내 도시락부터 찍어 줬다.",
+    "en": "I handed over the scanner. She rang up my dinner before the first customer came in.",
+    "ja": "スキャナーを渡した。最初のお客さんが来る前に、僕の弁当を通してくれた。",
+    "zh-CN": "我把扫码枪递给她。第一位顾客还没来，她先扫了我的盒饭。",
+    "zh-TW": "我把掃描器交給她。第一位客人還沒來，她先刷了我的便當。"
+  },
+  "deliveryJoinAfter": {
+    "ko": "계단 아래서 처음으로 내 짐을 받아 줄 사람이 기다렸다.",
+    "en": "For the first time, someone was waiting at the foot of the stairs to take a box from me.",
+    "ja": "初めて、階段の下で荷物を受け取ってくれる人が待っていた。",
+    "zh-CN": "第一次有人在楼梯下等着接过我手里的箱子。",
+    "zh-TW": "第一次有人在樓梯下等著接過我手裡的箱子。"
+  },
+  "coverJoinAfter": {
+    "ko": "마지막 상자를 내렸더니 수량이 벌써 맞아 있었다. 오늘은 장갑을 한 번만 벗었다.",
+    "en": "The count was right before I put the last box down. Today I took my gloves off just once.",
+    "ja": "最後の箱を降ろした時には、数が合っていた。今日は一度しか手袋を外さなかった。",
+    "zh-CN": "最后一箱卸下来，数已经对上了。今天只摘了一次手套。",
+    "zh-TW": "最後一箱卸下來，數目已經對上了。今天只脫了一次手套。"
   }
 }

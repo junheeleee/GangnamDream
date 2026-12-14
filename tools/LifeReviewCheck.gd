@@ -154,8 +154,28 @@ func _path_choice(week: int, id: String, option: int) -> void:
 
 
 func _check_paths() -> void:
+	var photos := PATHS.PRINTS
+	var original := MetaProgression.data.duplicate(true)
+	MetaProgression.data[photos.ALBUM] = ["missing", 7]
+	_expect(photos.earned().is_empty() and not photos.keep("missing"),"bogus print")
+	_expect(photos.keep("storeJoin") and not photos.keep("storeJoin"),"duplicate print")
+	MetaProgression.load_meta()
+	_expect(photos.earned() == ["storeJoin"],"lost print")
+	MetaProgression.data = original
+	MetaProgression.save_meta()
+	var unique := {}
+	for key in photos.SHEETS:
+		var slot := 0
+		for item in photos.SHEETS[key]:
+			var photo := photos.picture(item) as AtlasTexture
+			_expect(photo != null and not unique.has(item) and photo.region.size == Vector2(758,502) and photo.region.position == Vector2(5+(slot%2)*768,5+floori(slot/2.0)*512), "photo "+item)
+			unique[item]=true
+			slot += 1
+	_expect(unique.size()==36, "missing keepsake")
 	for lang in ["ko","en","ja","zh-CN","zh-TW"]:
 		LocaleManager.set_language(lang)
+		for item in unique:
+			_expect(PATHS.line(item+"Title")!="" and PATHS.line(item+"After")!="", "print label "+item)
 		for key in PATHS.TEXT.data:
 			# A literal percent (or the words “fifteen percent”) is not a placeholder.
 			for token in ["%s", "%d"]:
@@ -191,8 +211,12 @@ func _check_paths() -> void:
 			_cold_load()
 			_expect(GameState.get_total_asset_value() == value and PATHS.working() and PATHS.scene(102,99999999).is_empty(),"ownership after reload")
 			_path_choice(161,"staff",int(trade=="cover"))
+			_expect(PATHS.reward("staff") == ("" if trade == "cover" else trade+"Join"), "unearned hire")
 			_path_choice(200,"risk",int(trade=="cover"))
+			_expect(PATHS.reward("risk") == ("closed" if trade == "cover" else ""), "wrong closure")
 			if trade != "cover": _path_choice(224,"exit",int(trade=="delivery"))
+			if trade != "cover":
+				_expect(PATHS.reward("exit")==("storeSecond" if trade=="store" else "deliveryHand"),"wrong shop")
 			if trade != "store":
 				_expect(PATHS.equity_value() == 0 and not PATHS.working() and PATHS.margin(trade,4)==0,"disposed business still pays")
 			GameState.turn = 240
@@ -228,6 +252,7 @@ func _check_paths() -> void:
 		GameState.turn = 240
 		var work := GameState.CAREER_AFTERWORD.read()
 		var paired := REVIEW.edition({"id":"jiyeon_man","title":"relationship","description":"original"},work)
+		_expect(work.get("keepsake","")==PATHS._page(PATHS._chosen()),"lost photo")
 		_expect(paired.title == PATHS.title(PATHS._chosen()) and paired.description=="original" and paired.id=="jiyeon_man","relationship masked chosen page")
 	LocaleManager.set_language("ko")
 	print("LIFE_PATHS_CHECKED languages=5 industries=3 alternatives=3")

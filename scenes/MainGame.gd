@@ -752,7 +752,12 @@ func _full_story_continue_week(expected_turn: int) -> void:
 					var choice := await _path_choice(path)
 					var answer := LIVING.PATHS.commit(path, choice, LIVING.position().free)
 					if answer != "":
-						await _field_reading(answer, [], path.bg)
+						var photo := LIVING.PATHS.reward(path.id)
+						if photo != "":
+							LIVING.PATHS.PRINTS.keep(photo)
+							if photo.ends_with("Join"):
+								answer = LIVING.PATHS.line(photo+"After") + "\n\n" + answer
+						await _field_reading(answer, [], path.bg, {}, photo)
 					_planning = false
 					BGMPlayer.update_idle_ambience()
 					SceneTransition.cover_card_exit()
@@ -7281,7 +7286,7 @@ func _path_choice(path: Dictionary) -> int:
 		var index := 0
 		while true:
 			var fragment := LIVING.PATHS.preview(path.options[index])
-			var pick := await _field_reading(path.text + "\n\n" + fragment, [path.choices[index],LIVING.PATHS.line("next")],path.bg)
+			var pick := await _field_reading(path.text + "\n\n" + fragment, [path.choices[index],LIVING.PATHS.line("next")],path.bg,{},LIVING.PATHS._page(path.options[index]))
 			if pick == 0: return index
 			if pick < 0: return -1
 			index = (index+1) % path.choices.size()
@@ -7291,11 +7296,12 @@ func _path_choice(path: Dictionary) -> int:
 	return await _field_reading(passage,path.choices,path.bg)
 
 
-func _field_reading(text: String, options: Array = [], backdrop := "current_housing", work: Dictionary = {}) -> int:
+func _field_reading(text: String, options: Array = [], backdrop := "current_housing", work: Dictionary = {}, photo := "") -> int:
 	var reading := FIELD_READING.new()
 	add_child(reading)
 	reading.choices.assign(options)
 	reading.work = work
+	reading.photo = photo
 	reading.present(text, backdrop)
 	SceneTransition.fade_in()
 	await reading.finished
@@ -22321,7 +22327,17 @@ func _ending_add_finale_stage(parent: VBoxContainer) -> void:
 	if _ending_finale_beat_index < _ending_work.get("beats", []).size():
 		art = ImageRegistry.get_background(_ending_work.images[_ending_finale_beat_index])
 		title = _ending_work.titles[_ending_finale_beat_index]
-	if not art.is_empty() and ImageRegistry.has_texture(art):
+	var keepsake: String = _ending_work.get("keepsake", "") if _ending_finale_beat_index == 0 else ""
+	if keepsake != "":
+		var print_view := TextureRect.new()
+		print_view.texture = LIVING.PATHS.PRINTS.picture(keepsake)
+		print_view.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		print_view.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		print_view.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		canvas.add_child(print_view)
+		print_view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		print_view.anchor_bottom = 0.74
+	elif not art.is_empty() and ImageRegistry.has_texture(art):
 		_ending_add_finale_cg(canvas, art)
 	else:
 		var missing_backdrop := ColorRect.new()

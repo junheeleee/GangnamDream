@@ -18,7 +18,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
-from art_ai_audit import ROOT, _raster_info, active_inventory
+from art_ai_audit import ROOT, REGISTRY, _registry_group, _raster_info, active_inventory
 
 
 SCHEMA_VERSION = 1
@@ -83,11 +83,17 @@ def _snapshot() -> dict[str, Any]:
         output: {kind: Counter() for kind in ("CG", "Portrait", "Background")}
         for output in TARGETS
     }
-    for row in active_inventory():
+    inventory = active_inventory()
+    # These are four separate prints on a single sheet. Admit the exact
+    # source dimensions but measure enlargement against the usable cell.
+    for item in _registry_group(REGISTRY.read_text(encoding="utf-8"), "LIFE_PRINTS", "CG"):
+        inventory.append({"kind": "CG", "path": item["path"], "ids": [item["id"]], "print_sheet": True})
+    for row in inventory:
         path = ROOT / row["path"]
         width, height, alpha = _raster_info(path)
+        usable = (width // 2 - 10, height // 2 - 10) if row.get("print_sheet") else (width, height)
         scales = {
-            output: round(_required_scale(row["kind"], width, height, output), 4)
+            output: round(_required_scale(row["kind"], *usable, output), 4)
             for output in TARGETS
         }
         bands = {output: _scale_band(scale) for output, scale in scales.items()}

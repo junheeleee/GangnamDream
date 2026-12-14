@@ -407,6 +407,19 @@ const BACKGROUNDS = {
 const FALLBACK_BG = "res://assets/backgrounds/goshiwon_room.png"
 
 # ── CG (감정적 클라이맥스 전체화면) ────────────────────────────
+## Four independent keepsakes per sheet. Never offer the full sheet as a CG.
+const LIFE_PRINTS = {
+	"letters": "res://assets/cg/life/letters.png",
+	"work": "res://assets/cg/life/work.png",
+	"life": "res://assets/cg/life/life.png",
+	"career": "res://assets/cg/life/career.png",
+	"stakes": "res://assets/cg/life/stakes.png",
+	"founder": "res://assets/cg/life/founder.png",
+	"handover": "res://assets/cg/life/handover.png",
+	"choices": "res://assets/cg/life/choices.png",
+	"join": "res://assets/cg/life/join.png",
+}
+
 const CG = {
 	"yoon_landing": "res://assets/cg/story/yoon_landing.png",
 	"cg_start":          "res://assets/cg/start.png",

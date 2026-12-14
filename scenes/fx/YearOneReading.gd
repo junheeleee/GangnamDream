@@ -3,6 +3,9 @@ extends ColorRect
 signal finished
 
 const Work := preload("res://scenes/ui/WorkChoice.gd")
+const PRINTS := preload("res://systems/LifePrints.gd")
+var photo := ""
+var _photo_view: TextureRect
 var work: Dictionary = {}
 var _center: CenterContainer
 var pages: PackedStringArray
@@ -46,7 +49,9 @@ func present(text: String, background: String = "", arm_immediately: bool = true
 	paper.shadow_color = Color(0, 0, 0, 0.25)
 	paper.shadow_size = 8
 	mat.add_theme_stylebox_override("panel", paper)
-	if work.is_empty():
+	if photo != "":
+		_mount_photo()
+	elif work.is_empty():
 		mat.add_child(passage)
 	else:
 		Work.mount(mat, passage, work.get("facts", []))
@@ -75,8 +80,32 @@ func present(text: String, background: String = "", arm_immediately: bool = true
 	if arm_immediately:
 		_arm_advance()
 
+func _mount_photo() -> void:
+	var stack := VBoxContainer.new()
+	mat.add_child(stack)
+	stack.add_theme_constant_override("separation", 13)
+	var heading := Label.new()
+	heading.text = (PRINTS.label("kept") + "   ·   " if choices.is_empty() else "") + PRINTS.label(photo+"Title")
+	heading.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	heading.add_theme_font_override("font", FontKit.ui_regular())
+	heading.add_theme_font_size_override("font_size", 19)
+	heading.add_theme_color_override("font_color", Color("#e2d1b7"))
+	heading.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	stack.add_child(heading)
+	_photo_view = TextureRect.new()
+	_photo_view.texture = PRINTS.picture(photo)
+	_photo_view.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_photo_view.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_photo_view.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	stack.add_child(_photo_view)
+	stack.add_child(passage)
+	_center.offset_bottom = -100
+
+
 func _fit_passage() -> void:
 	var viewport_width := get_viewport_rect().size.x
+	if is_instance_valid(_photo_view):
+		_photo_view.custom_minimum_size.y = minf(408.0, get_viewport_rect().size.y * 0.48)
 	if not work.is_empty():
 		var span := minf(Work.WIDTH, viewport_width - Work.EDGE * 2)
 		mat.custom_minimum_size.x = span

@@ -2,6 +2,7 @@ extends RefCounted
 ## Short, dated scenes between the day's story and the first shift.
 ## No scheduled income, menu selection or route label counts as a completed job.
 const TEXT := preload("res://locale/life_paths.json")
+const PRINTS := preload("res://systems/LifePrints.gd")
 const BOOK := "life_path_receipts"
 const CREW := preload("res://systems/DispatchCrew.gd")
 const SALE := preload("res://systems/FounderContract.gd")
@@ -242,6 +243,16 @@ static func commit(day: Dictionary, choice: int, free: int) -> String:
 	return response
 
 
+static func reward(id: String) -> String:
+	var row: Dictionary = book().get(id,{})
+	if row.is_empty() or int(row.week) != GameState.turn: return ""
+	if id == "staff" and pick("staff") == 0: return trade()+"Join"
+	if id == "risk" and book().has("closed"): return "closed"
+	if id == "exit" or id in ["equity","transfer"] or id == row.road+"2":
+		if row.road in _achievements(): return _page(row.road)
+	return ""
+
+
 static func _achievements() -> Array[String]:
 	var recent: Array[String] = []
 	for key in RETURN:
@@ -305,6 +316,7 @@ static func present(ending: Dictionary, work: Dictionary) -> void:
 			# father / contract / hospital beats from the actual playthrough.
 			ending.description = line("binding") + "\n\n" + line("last")
 			ending.erase("description_if_known")
+		work["keepsake"] = _page(chosen)
 		work.beats.push_front(lead)
 		work.images.push_front(PLACES.get(chosen,"gangnam_boulevard_final_notebook"))
 		work.titles.push_front(ending.title)

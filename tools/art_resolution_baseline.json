@@ -37,14 +37,14 @@
     "heavy": 3.0,
     "severe": null
   },
-  "inventory_count": 361,
+  "inventory_count": 370,
   "counts": {
     "1080p": {
       "CG": {
         "native": 0,
         "light": 95,
         "medium": 0,
-        "heavy": 0,
+        "heavy": 9,
         "severe": 0
       },
       "Portrait": {
@@ -68,7 +68,7 @@
         "light": 0,
         "medium": 0,
         "heavy": 95,
-        "severe": 0
+        "severe": 9
       },
       "Portrait": {
         "native": 43,
@@ -3547,6 +3547,159 @@
       "band": {
         "1080p": "light",
         "4k": "heavy"
+      }
+    },
+    "assets/cg/life/career.png": {
+      "kind": "CG",
+      "ids": [
+        "career"
+      ],
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "scale": {
+        "1080p": 2.533,
+        "4k": 5.066
+      },
+      "band": {
+        "1080p": "heavy",
+        "4k": "severe"
+      }
+    },
+    "assets/cg/life/choices.png": {
+      "kind": "CG",
+      "ids": [
+        "choices"
+      ],
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "scale": {
+        "1080p": 2.533,
+        "4k": 5.066
+      },
+      "band": {
+        "1080p": "heavy",
+        "4k": "severe"
+      }
+    },
+    "assets/cg/life/founder.png": {
+      "kind": "CG",
+      "ids": [
+        "founder"
+      ],
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "scale": {
+        "1080p": 2.533,
+        "4k": 5.066
+      },
+      "band": {
+        "1080p": "heavy",
+        "4k": "severe"
+      }
+    },
+    "assets/cg/life/handover.png": {
+      "kind": "CG",
+      "ids": [
+        "handover"
+      ],
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "scale": {
+        "1080p": 2.533,
+        "4k": 5.066
+      },
+      "band": {
+        "1080p": "heavy",
+        "4k": "severe"
+      }
+    },
+    "assets/cg/life/join.png": {
+      "kind": "CG",
+      "ids": [
+        "join"
+      ],
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "scale": {
+        "1080p": 2.533,
+        "4k": 5.066
+      },
+      "band": {
+        "1080p": "heavy",
+        "4k": "severe"
+      }
+    },
+    "assets/cg/life/letters.png": {
+      "kind": "CG",
+      "ids": [
+        "letters"
+      ],
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "scale": {
+        "1080p": 2.533,
+        "4k": 5.066
+      },
+      "band": {
+        "1080p": "heavy",
+        "4k": "severe"
+      }
+    },
+    "assets/cg/life/life.png": {
+      "kind": "CG",
+      "ids": [
+        "life"
+      ],
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "scale": {
+        "1080p": 2.533,
+        "4k": 5.066
+      },
+      "band": {
+        "1080p": "heavy",
+        "4k": "severe"
+      }
+    },
+    "assets/cg/life/stakes.png": {
+      "kind": "CG",
+      "ids": [
+        "stakes"
+      ],
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "scale": {
+        "1080p": 2.533,
+        "4k": 5.066
+      },
+      "band": {
+        "1080p": "heavy",
+        "4k": "severe"
+      }
+    },
+    "assets/cg/life/work.png": {
+      "kind": "CG",
+      "ids": [
+        "work"
+      ],
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "scale": {
+        "1080p": 2.533,
+        "4k": 5.066
+      },
+      "band": {
+        "1080p": "heavy",
+        "4k": "severe"
       }
     },
     "assets/cg/romance/amusement_lost_child_daeun_v1.png": {
