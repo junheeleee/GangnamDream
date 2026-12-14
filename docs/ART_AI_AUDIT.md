@@ -637,3 +637,5 @@ Inventory: 154 CG / 106 portraits / 165 backgrounds / 425 total.
 [~] 844 추가 범위 — 서울 지도·명동·성수 배경 분류와 연애 종료 후 등장 방지 검사. 만지는 파일: content/meta/scene_presence.json, tools/chapter5_causal_route_audit.py
 
 [~] 844 추가 범위 — 통화·회상 장면 전환과 서울 지도 평면 처리. 만지는 파일: assets/scene_direction_manifest.json, tools/scene_direction_catalog.py
+
+[~] 844 추가 범위 — 세 배경의 환경음을 서울 지도와 일치시킨다. 만지는 파일: assets/scene_audio_manifest.json
