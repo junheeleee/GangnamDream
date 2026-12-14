@@ -199,54 +199,54 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 | Portrait | `assets/characters/npc_daeun_regular_offduty_v1.png` | `daeun_regular_offduty` | 1024x1536 | yes | `12d60a9b1419` | PASS-B | 12/14 비저자 에이전트 · 남색 니트와 청바지, 웃음 컷의 머리 비율과 주머니 경계 대조. |
 | Background | `assets/backgrounds/convenience_store_afternoon_v1.png` | `convenience_afternoon` | 1586x992 | no | `0b2c0d1cbdbf` | PASS-B | ORDER-547 비저자 원본/KO·EN 크롭: 오후 실내·익명 직원·동선. native KO 본문 확인. |
 | Background | `assets/backgrounds/convenience_store_exterior_afternoon_v1.png` | `convenience_afternoon_exterior` | 1586x992 | no | `ffe34676416a` | PASS-B | ORDER-547 비저자 원본/KO·EN 크롭: 동일 가게·마른 오후·붉은 의자. native KO 본문/결과 전 확인. |
-| CG | `assets/cg/romance/daeun_regular_bunsik_v1.png` | `cg_daeun_regular_bunsik` | 1280x800 | no | `0177d05c5e0a` | PASS-A | Codex · KO 편의점 정면은 본인 왼쪽 핀, 분식집은 오른쪽 귀 위 모발. 36×27px 밖은 원본 픽셀과 일치. |
-| CG | `assets/cg/romance/daeun_regular_walk_v1.png` | `cg_daeun_regular_walk` | 1280x800 | no | `251b7e2e0ca5` | PASS-A | Codex · 휴일 산책 선택의 본인 오른쪽 귀 위 핀을 모발로 복원. 알람·장바구니·시선과 하단 대화창을 대조. |
-| CG | `assets/cg/romance/daeun_regular_night_wait_v2.png` | `cg_daeun_regular_night_wait` | 1280x800 | no | `2424bb667cfc` | REPAIRED-A | 문 밖 민준과 유리 안 POS 뒤 근무 중인 다은. 독립 원본 대조 및 실제 KO 선택2의 낮·밤·다음 장면 검수. v1은 이전 원화로 보존. |
-| CG | `assets/cg/demo/daeun_first_kindness_v2.png` | `cg_demo_daeun_first_kindness` | 1280x800 | no | `f3e0f629c069` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
-| CG | `assets/cg/demo/father_first_call_v1.png` | `cg_demo_father_first_call` | 1280x800 | no | `974db28ea9ac` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
-| CG | `assets/cg/demo/first_interview_v1.png` | `cg_demo_first_interview` | 1280x800 | no | `47f49936c3b9` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
-| CG | `assets/cg/ending_balanced_life_v1.png` | `cg_ending_balanced_life` | 1280x800 | no | `3bdee2ac4c5d` | PASS-A | 집 식탁의 주간 수첩·닫힌 노트북·퇴근 가방·한 끼가 서로 겹치지 않고, 펜 손과 비렌즈 시선을 확인했다. |
-| CG | `assets/cg/ending_bankruptcy_v2.png` | `cg_ending_bankruptcy` | 1280x800 | no | `ed941d84cb69` | REPAIRED-A | 계산기와 추심 전화 거절 동작을 분리하고, 정본 고시원 구조·양손·통화 화면 무문자·하단 안전 크롭을 확인했다. |
+| CG | `assets/cg/romance/daeun_regular_bunsik_v1.png` | `cg_daeun_regular_bunsik` | 1280x800 | no | `488a43473bbb` | PASS-A | Codex · KO 편의점 정면은 본인 왼쪽 핀, 분식집은 오른쪽 귀 위 모발. 36×27px 밖은 원본 픽셀과 일치. |
+| CG | `assets/cg/romance/daeun_regular_walk_v1.png` | `cg_daeun_regular_walk` | 1280x800 | no | `8e826619252d` | PASS-A | Codex · 휴일 산책 선택의 본인 오른쪽 귀 위 핀을 모발로 복원. 알람·장바구니·시선과 하단 대화창을 대조. |
+| CG | `assets/cg/romance/daeun_regular_night_wait_v2.png` | `cg_daeun_regular_night_wait` | 1280x800 | no | `26086d669d60` | REPAIRED-A | 문 밖 민준과 유리 안 POS 뒤 근무 중인 다은. 독립 원본 대조 및 실제 KO 선택2의 낮·밤·다음 장면 검수. v1은 이전 원화로 보존. |
+| CG | `assets/cg/demo/daeun_first_kindness_v2.png` | `cg_demo_daeun_first_kindness` | 1280x800 | no | `57c66e239667` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
+| CG | `assets/cg/demo/father_first_call_v1.png` | `cg_demo_father_first_call` | 1280x800 | no | `2394e4fb0911` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
+| CG | `assets/cg/demo/first_interview_v1.png` | `cg_demo_first_interview` | 1280x800 | no | `0302e91d9b1b` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
+| CG | `assets/cg/ending_balanced_life_v1.png` | `cg_ending_balanced_life` | 1280x800 | no | `21e16dcd2351` | PASS-A | 집 식탁의 주간 수첩·닫힌 노트북·퇴근 가방·한 끼가 서로 겹치지 않고, 펜 손과 비렌즈 시선을 확인했다. |
+| CG | `assets/cg/ending_bankruptcy_v2.png` | `cg_ending_bankruptcy` | 1280x800 | no | `8a6a62f91b56` | REPAIRED-A | 계산기와 추심 전화 거절 동작을 분리하고, 정본 고시원 구조·양손·통화 화면 무문자·하단 안전 크롭을 확인했다. |
 | CG | `assets/cg/ending_burnout_v1.png` | `cg_ending_burnout` | 1280x800 | no | `cc9cfdcbf19b` | PASS-A | 1인칭 침상 시점, 한 손·다섯 손가락, 테이프 고정 캐뉼라와 연결된 링거, 닿지 않은 뒤집힌 휴대폰, 형광등·커튼·침상 축을 확인했다. |
-| CG | `assets/cg/ending_career_burnout_v1.png` | `cg_ending_career_burnout` | 1280x800 | no | `5ecf981c5271` | PASS-A | 종점 버스 출구, 일어서는 자세, 좌석 지지 손·휴대폰 손, 젖은 터미널 동선과 비렌즈 시선을 확인했다. |
-| CG | `assets/cg/ending_career_climber_v1.png` | `cg_ending_career_climber` | 1280x800 | no | `ea4ee81ecc56` | PASS-A | 기업 로비, 전화와 제안 봉투 손, 유리면 자기 시선이라는 카메라 근거, 타인 실루엣·개찰 동선을 확인했다. |
-| CG | `assets/cg/ending_creator_success_v1.png` | `cg_ending_creator_success` | 1280x800 | no | `988720cbdcfe` | PASS-A | 촬영 카메라 전원 손, 실재 카메라 렌즈를 향한 동기 있는 시선, 편집 화면·방음재·택배 소품의 무문자 상태를 확인했다. |
-| CG | `assets/cg/ending_crypto_ghost.png` | `cg_ending_crypto_ghost` | 1280x800 | no | `31e42005c154` | REPAIRED-A | 모니터 벽 제거. 정본 고시원·휴대폰 1대·노트북 1대·민준 손/시선 확인. |
-| CG | `assets/cg/ending_next_hand.png` | `cg_ending_next_hand` | 1280x800 | no | `d2ad11c10063` | PASS-A | 고시원 밥상·멈춘 숟가락·출전표를 같은 컷에서 확인. 한영 엔딩의 하단 문장과 손·표가 겹치지 않는다. |
-| CG | `assets/cg/ending_debt_spiral_v2.png` | `cg_ending_debt_spiral` | 1280x800 | no | `21ed7e971945` | REPAIRED-A | 정본 고시원 바닥에 주저앉은 자세, 무릎을 감싼 두 손, 테이블 위 추심 서류·닫힌 기기와 자해 없는 연출을 확인했다. |
-| CG | `assets/cg/ending_early_retirement_v1.png` | `cg_ending_early_retirement` | 1280x800 | no | `3c027e77dc83` | PASS-A | 알람 없는 아침, 물줄기·드리퍼·서버가 연결된 양손 동작, 접은 출근 셔츠와 잠든 휴대폰을 확인했다. |
+| CG | `assets/cg/ending_career_burnout_v1.png` | `cg_ending_career_burnout` | 1280x800 | no | `1ddcbed9eef4` | PASS-A | 종점 버스 출구, 일어서는 자세, 좌석 지지 손·휴대폰 손, 젖은 터미널 동선과 비렌즈 시선을 확인했다. |
+| CG | `assets/cg/ending_career_climber_v1.png` | `cg_ending_career_climber` | 1280x800 | no | `3eb678eb6f1c` | PASS-A | 기업 로비, 전화와 제안 봉투 손, 유리면 자기 시선이라는 카메라 근거, 타인 실루엣·개찰 동선을 확인했다. |
+| CG | `assets/cg/ending_creator_success_v1.png` | `cg_ending_creator_success` | 1280x800 | no | `46b2bec77b40` | PASS-A | 촬영 카메라 전원 손, 실재 카메라 렌즈를 향한 동기 있는 시선, 편집 화면·방음재·택배 소품의 무문자 상태를 확인했다. |
+| CG | `assets/cg/ending_crypto_ghost.png` | `cg_ending_crypto_ghost` | 1280x800 | no | `f1123667e2e2` | REPAIRED-A | 모니터 벽 제거. 정본 고시원·휴대폰 1대·노트북 1대·민준 손/시선 확인. |
+| CG | `assets/cg/ending_next_hand.png` | `cg_ending_next_hand` | 1280x800 | no | `1c0c54d0bdec` | PASS-A | 고시원 밥상·멈춘 숟가락·출전표를 같은 컷에서 확인. 한영 엔딩의 하단 문장과 손·표가 겹치지 않는다. |
+| CG | `assets/cg/ending_debt_spiral_v2.png` | `cg_ending_debt_spiral` | 1280x800 | no | `c1132abe46b9` | REPAIRED-A | 정본 고시원 바닥에 주저앉은 자세, 무릎을 감싼 두 손, 테이블 위 추심 서류·닫힌 기기와 자해 없는 연출을 확인했다. |
+| CG | `assets/cg/ending_early_retirement_v1.png` | `cg_ending_early_retirement` | 1280x800 | no | `1bebefa3c0e7` | PASS-A | 알람 없는 아침, 물줄기·드리퍼·서버가 연결된 양손 동작, 접은 출근 셔츠와 잠든 휴대폰을 확인했다. |
 | CG | `assets/cg/ending_empty_house.png` | `cg_ending_empty_house` | 1280x800 | no | `d21de2b8eb78` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
-| CG | `assets/cg/ending_father.png` | `cg_ending_father` | 1280x720 | no | `1987aa893662` | PASS-A | 병실 방문 사건용 CG이며 엔딩 35종에는 재사용하지 않는다. |
-| CG | `assets/cg/ending_full_circle_v1.png` | `cg_ending_full_circle` | 1280x800 | no | `58bc9c644542` | PASS-A | 전화 손, 이삿짐 1개, 아버지 비등장, 맑은 오전 크롭 통과. |
-| CG | `assets/cg/ending_gambling_recovery_v2.png` | `cg_ending_gambling_recovery` | 1280x800 | no | `3a8814ddf87c` | REPAIRED-A | 정본 고시원, 달력 동그라미를 닫는 마커 손, 상자 안에 치운 휴대폰, 식사와 비렌즈 옆얼굴을 확인했다. |
+| CG | `assets/cg/ending_father.png` | `cg_ending_father` | 1280x720 | no | `14df7d7a5fd1` | PASS-A | 병실 방문 사건용 CG이며 엔딩 35종에는 재사용하지 않는다. |
+| CG | `assets/cg/ending_full_circle_v1.png` | `cg_ending_full_circle` | 1280x800 | no | `5aa16651d688` | PASS-A | 전화 손, 이삿짐 1개, 아버지 비등장, 맑은 오전 크롭 통과. |
+| CG | `assets/cg/ending_gambling_recovery_v2.png` | `cg_ending_gambling_recovery` | 1280x800 | no | `6e62b8ee30f1` | REPAIRED-A | 정본 고시원, 달력 동그라미를 닫는 마커 손, 상자 안에 치운 휴대폰, 식사와 비렌즈 옆얼굴을 확인했다. |
 | CG | `assets/cg/ending_gangnam_dream.png` | `cg_ending_gangnam_dream` | 1280x800 | no | `ade2697c386b` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
-| CG | `assets/cg/ending_gangnam_dream_white_v2.png` | `cg_ending_gangnam_dream_white` | 1280x800 | no | `bcdea4c07678` | REPAIRED-A | 불가능한 반사를 제거하고, 맑은 오전·등기 폴더·단일 신체·도시를 향한 시선과 열린 이삿짐 상자를 확인했다. |
-| CG | `assets/cg/ending_guardian_v1.png` | `cg_ending_guardian` | 1280x800 | no | `738f36f22848` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
-| CG | `assets/cg/ending_healthy_retirement_v1.png` | `cg_ending_healthy_retirement` | 1280x800 | no | `b3dd747f4325` | PASS-A | 한강 보행·자전거 동선, 운동복, 허리 손·수건 손, 숨을 고르며 강을 보는 비렌즈 시선을 확인했다. |
-| CG | `assets/cg/ending_instant_legend_v1.png` | `cg_ending_instant_legend` | 1280x800 | no | `5519859a8a46` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
-| CG | `assets/cg/ending_investment_master_v1.png` | `cg_ending_investment_master` | 1280x800 | no | `21963858daeb` | PASS-A | 노트와 노트북을 분리하고, 화면을 닫는 오른손·쉬는 왼손·기기를 보는 시선과 생활형 작업실을 확인했다. |
-| CG | `assets/cg/ending_jaehyuk_way_v1.png` | `cg_ending_jaehyuk_way` | 1280x800 | no | `dd0b29858a63` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
-| CG | `assets/cg/ending_jiyeon_man_v2.png` | `cg_ending_jiyeon_man` | 1280x800 | no | `62a7f17d4aec` | PASS-A | 두 인물 모두 거울 안에만 한 번 등장하며 중복 몸·역반사 없음. |
-| CG | `assets/cg/ending_late_call_v1.png` | `cg_ending_late_call` | 1280x800 | no | `662ff3e36b30` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
-| CG | `assets/cg/ending_lonely_rich_v1.png` | `cg_ending_lonely_rich` | 1280x800 | no | `91932fd75d7d` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
-| CG | `assets/cg/ending_mental_break_v1.png` | `cg_ending_mental_break` | 1280x800 | no | `5c19a097cb32` | PASS-A | 상담실 낮빛, 깍지 낀 두 손, 아래로 떨어진 민준 시선, 기록 중인 상담자 손과 빈 메모지를 확인했다. |
-| CG | `assets/cg/ending_ordinary_life_v1.png` | `cg_ending_ordinary_life` | 1280x800 | no | `85e8b626c905` | PASS-A | 비 오는 외곽 방, 한 그릇 라면, 내려놓기 전 휴대폰 손, 자기 방의 침대·창·조명 축을 확인했다. |
-| CG | `assets/cg/ending_orthodox_hollow_v2.png` | `cg_ending_orthodox_hollow` | 1280x800 | no | `4e426573182c` | REPAIRED-A | 5개 언어 본문과 같은 38세. 검은 머리, 목과 양손, 닫힌 폴더, 뒤집힌 휴대폰과 창밖 시선을 대조했다. |
-| CG | `assets/cg/ending_orthodox_pinnacle_v1.png` | `cg_ending_orthodox_pinnacle` | 1280x800 | no | `e7b4396db619` | PASS-A | 민준과 후배의 얼굴·헤어·복식이 1초 안에 구분되고 시선은 후배→민준·민준→물잔으로 맞는다. |
-| CG | `assets/cg/ending_political_fix_v1.png` | `cg_ending_political_fix` | 1280x800 | no | `53cb98f05b4f` | PASS-A | 의원 사무실 문턱, 닫힌 서류철 손, 복도 인물과 한강·여의도 방향, 비렌즈 시선을 확인했다. |
-| CG | `assets/cg/ending_reputation_legend_v1.png` | `cg_ending_reputation_legend` | 1280x800 | no | `bde290c5272c` | PASS-A | 업계 행사에서 상대가 먼저 건네는 빈 명함, 상대→민준·민준→상대 시선과 구분되는 배경 인물을 확인했다. |
-| CG | `assets/cg/ending_sangchul_reckoning_v1.png` | `cg_ending_sangchul_reckoning` | 1280x800 | no | `f25fbb0f1004` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
-| CG | `assets/cg/ending_second_love_v1.png` | `cg_ending_second_love` | 1280x800 | no | `2b554360182d` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
-| CG | `assets/cg/ending_stable_success_v1.png` | `cg_ending_stable_success` | 1280x800 | no | `40c622e0e9e5` | PASS-A | 38세 민준의 얼굴·양손·비렌즈 시선, 뒤집힌 휴대폰 1대, 비강남 소형 서울 집을 확인했다. |
-| CG | `assets/cg/ending_startup_exit_v1.png` | `cg_ending_startup_exit` | 1280x800 | no | `be7c29d8d495` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
-| CG | `assets/cg/ending_unorthodox_legend_v1.png` | `cg_ending_unorthodox_legend` | 1280x800 | no | `a3d8d5cce51b` | PASS-A | 출근 인파와 교차하는 진행축, 수첩을 잡은 손·메신저백 손, 젖은 횡단보도와 비렌즈 시선을 확인했다. |
-| CG | `assets/cg/ending_with_daeun_v1.png` | `cg_ending_with_daeun` | 1280x800 | no | `9c4af6de306d` | PASS-A | 라면/물 정확히 2인분, 상호 시선, 가까운 손, 작은 집의 존엄 통과. |
-| CG | `assets/cg/ending_writer_v1.png` | `cg_ending_writer` | 1280x800 | no | `b8f6de4cadbc` | PASS-A | 정본 고시원 구조, 원고 위 손, 작은 창을 보는 38세 민준, 책·봉투·휴대폰의 무문자 상태를 확인했다. |
+| CG | `assets/cg/ending_gangnam_dream_white_v2.png` | `cg_ending_gangnam_dream_white` | 1280x800 | no | `2ecb4124891b` | REPAIRED-A | 불가능한 반사를 제거하고, 맑은 오전·등기 폴더·단일 신체·도시를 향한 시선과 열린 이삿짐 상자를 확인했다. |
+| CG | `assets/cg/ending_guardian_v1.png` | `cg_ending_guardian` | 1280x800 | no | `e718fc365262` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
+| CG | `assets/cg/ending_healthy_retirement_v1.png` | `cg_ending_healthy_retirement` | 1280x800 | no | `070c51d3acec` | PASS-A | 한강 보행·자전거 동선, 운동복, 허리 손·수건 손, 숨을 고르며 강을 보는 비렌즈 시선을 확인했다. |
+| CG | `assets/cg/ending_instant_legend_v1.png` | `cg_ending_instant_legend` | 1280x800 | no | `438f4b8f1eaf` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
+| CG | `assets/cg/ending_investment_master_v1.png` | `cg_ending_investment_master` | 1280x800 | no | `b671cbc0c278` | PASS-A | 노트와 노트북을 분리하고, 화면을 닫는 오른손·쉬는 왼손·기기를 보는 시선과 생활형 작업실을 확인했다. |
+| CG | `assets/cg/ending_jaehyuk_way_v1.png` | `cg_ending_jaehyuk_way` | 1280x800 | no | `f974369bd4e4` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
+| CG | `assets/cg/ending_jiyeon_man_v2.png` | `cg_ending_jiyeon_man` | 1280x800 | no | `2108aca4dd22` | PASS-A | 두 인물 모두 거울 안에만 한 번 등장하며 중복 몸·역반사 없음. |
+| CG | `assets/cg/ending_late_call_v1.png` | `cg_ending_late_call` | 1280x800 | no | `48530a33df31` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
+| CG | `assets/cg/ending_lonely_rich_v1.png` | `cg_ending_lonely_rich` | 1280x800 | no | `5720225db3d9` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
+| CG | `assets/cg/ending_mental_break_v1.png` | `cg_ending_mental_break` | 1280x800 | no | `8a9bcb0baeb0` | PASS-A | 상담실 낮빛, 깍지 낀 두 손, 아래로 떨어진 민준 시선, 기록 중인 상담자 손과 빈 메모지를 확인했다. |
+| CG | `assets/cg/ending_ordinary_life_v1.png` | `cg_ending_ordinary_life` | 1280x800 | no | `1cc083083901` | PASS-A | 비 오는 외곽 방, 한 그릇 라면, 내려놓기 전 휴대폰 손, 자기 방의 침대·창·조명 축을 확인했다. |
+| CG | `assets/cg/ending_orthodox_hollow_v2.png` | `cg_ending_orthodox_hollow` | 1280x800 | no | `6560bc238400` | REPAIRED-A | 5개 언어 본문과 같은 38세. 검은 머리, 목과 양손, 닫힌 폴더, 뒤집힌 휴대폰과 창밖 시선을 대조했다. |
+| CG | `assets/cg/ending_orthodox_pinnacle_v1.png` | `cg_ending_orthodox_pinnacle` | 1280x800 | no | `4961031e9136` | PASS-A | 민준과 후배의 얼굴·헤어·복식이 1초 안에 구분되고 시선은 후배→민준·민준→물잔으로 맞는다. |
+| CG | `assets/cg/ending_political_fix_v1.png` | `cg_ending_political_fix` | 1280x800 | no | `4772ea079a08` | PASS-A | 의원 사무실 문턱, 닫힌 서류철 손, 복도 인물과 한강·여의도 방향, 비렌즈 시선을 확인했다. |
+| CG | `assets/cg/ending_reputation_legend_v1.png` | `cg_ending_reputation_legend` | 1280x800 | no | `57eae11532c5` | PASS-A | 업계 행사에서 상대가 먼저 건네는 빈 명함, 상대→민준·민준→상대 시선과 구분되는 배경 인물을 확인했다. |
+| CG | `assets/cg/ending_sangchul_reckoning_v1.png` | `cg_ending_sangchul_reckoning` | 1280x800 | no | `26d15506e66a` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
+| CG | `assets/cg/ending_second_love_v1.png` | `cg_ending_second_love` | 1280x800 | no | `66f9d3dcbb3a` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
+| CG | `assets/cg/ending_stable_success_v1.png` | `cg_ending_stable_success` | 1280x800 | no | `4d6293b7b4b6` | PASS-A | 38세 민준의 얼굴·양손·비렌즈 시선, 뒤집힌 휴대폰 1대, 비강남 소형 서울 집을 확인했다. |
+| CG | `assets/cg/ending_startup_exit_v1.png` | `cg_ending_startup_exit` | 1280x800 | no | `bda90d752c8d` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
+| CG | `assets/cg/ending_unorthodox_legend_v1.png` | `cg_ending_unorthodox_legend` | 1280x800 | no | `978e2d3c0f95` | PASS-A | 출근 인파와 교차하는 진행축, 수첩을 잡은 손·메신저백 손, 젖은 횡단보도와 비렌즈 시선을 확인했다. |
+| CG | `assets/cg/ending_with_daeun_v1.png` | `cg_ending_with_daeun` | 1280x800 | no | `21c36e45f590` | PASS-A | 라면/물 정확히 2인분, 상호 시선, 가까운 손, 작은 집의 존엄 통과. |
+| CG | `assets/cg/ending_writer_v1.png` | `cg_ending_writer` | 1280x800 | no | `03d330c703d4` | PASS-A | 정본 고시원 구조, 원고 위 손, 작은 창을 보는 38세 민준, 책·봉투·휴대폰의 무문자 상태를 확인했다. |
 | CG | `assets/cg/jaehyuk_reveal.png` | `cg_jaehyuk_reveal` | 1280x800 | no | `18243d73b73f` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
 | CG | `assets/cg/y5_three_in_room_v2.png` | `cg_y5_three_in_room` | 1280x800 | no | `d18a9c38300e` | PASS-A | 민준·다은·재혁·상철 신원·나이·시선, 다은의 무상표 차콜 재킷·청회색 블라우스, 별도 제안서/PDF/미서명 사본, 놓인 빨간 펜, 단일 계산기, 네 개 종이컵, 자연스러운 손·회의실 동선·하단 안전 크롭·무서명을 원본에서 확인. |
 | CG | `assets/cg/jiyeon_crash_day_v3.png` | `cg_jiyeon_crash` | 1280x800 | no | `a714c2c2bc7e` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
-| CG | `assets/cg/romance/amusement_lost_child_daeun_v1.png` | `cg_romance_amusement_lost_child_daeun` | 1280x800 | no | `6651c8b0569e` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
-| CG | `assets/cg/romance/amusement_photo_strip_jiyeon_v1.png` | `cg_romance_amusement_photo_strip_jiyeon` | 1280x800 | no | `2269261438ca` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
+| CG | `assets/cg/romance/amusement_lost_child_daeun_v1.png` | `cg_romance_amusement_lost_child_daeun` | 1280x800 | no | `2bcf894fbedf` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
+| CG | `assets/cg/romance/amusement_photo_strip_jiyeon_v1.png` | `cg_romance_amusement_photo_strip_jiyeon` | 1280x800 | no | `f77e4c758f9c` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
 | CG | `assets/cg/romance/breakup_daeun_v1.png` | `cg_romance_breakup_daeun` | 1280x800 | no | `c0ab501e6bef` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
 | CG | `assets/cg/romance/breakup_jiyeon_v1.png` | `cg_romance_breakup_jiyeon` | 1280x800 | no | `cb61e2c4c854` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
 | CG | `assets/cg/romance/cherry_daeun.png` | `cg_romance_cherry_daeun` | 1280x800 | no | `4488bcb12fcf` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
@@ -254,13 +254,13 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 | CG | `assets/cg/romance/fireworks_daeun.png` | `cg_romance_fireworks_daeun` | 1280x800 | no | `55a23dd2f660` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
 | CG | `assets/cg/romance/fireworks_jiyeon.png` | `cg_romance_fireworks_jiyeon` | 1280x800 | no | `1354cbbac3cb` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
 | CG | `assets/cg/romance/first_kiss_daeun.png` | `cg_romance_first_kiss_daeun` | 1280x800 | no | `18b029318d6c` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
-| CG | `assets/cg/romance/first_kiss_jiyeon.png` | `cg_romance_first_kiss_jiyeon` | 1280x800 | no | `70a40ca2ac9c` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
-| CG | `assets/cg/romance/first_snow_daeun_v1.png` | `cg_romance_first_snow_daeun` | 1280x800 | no | `39d748fbba46` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
-| CG | `assets/cg/romance/first_snow_jiyeon_v1.png` | `cg_romance_first_snow_jiyeon` | 1280x800 | no | `f474bbd4ec09` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
-| CG | `assets/cg/romance/hometown_night_bus_daeun_v1.png` | `cg_romance_hometown_night_bus_daeun` | 1280x800 | no | `bfe4d667e0f6` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
-| CG | `assets/cg/romance/namsan_lock_daeun_v1.png` | `cg_romance_namsan_lock_daeun` | 1280x800 | no | `20be22c6b179` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
-| CG | `assets/cg/romance/namsan_lock_jiyeon_v1.png` | `cg_romance_namsan_lock_jiyeon` | 1280x800 | no | `8ab14e6a6df1` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
-| CG | `assets/cg/romance/narrow_room_jiyeon_v1.png` | `cg_romance_narrow_room_jiyeon` | 1280x800 | no | `d54190b71791` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
+| CG | `assets/cg/romance/first_kiss_jiyeon.png` | `cg_romance_first_kiss_jiyeon` | 1280x800 | no | `78e4b95de0c8` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
+| CG | `assets/cg/romance/first_snow_daeun_v1.png` | `cg_romance_first_snow_daeun` | 1280x800 | no | `5857dc6151f0` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
+| CG | `assets/cg/romance/first_snow_jiyeon_v1.png` | `cg_romance_first_snow_jiyeon` | 1280x800 | no | `d46927dc8c1e` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
+| CG | `assets/cg/romance/hometown_night_bus_daeun_v1.png` | `cg_romance_hometown_night_bus_daeun` | 1280x800 | no | `de561a4ec23c` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
+| CG | `assets/cg/romance/namsan_lock_daeun_v1.png` | `cg_romance_namsan_lock_daeun` | 1280x800 | no | `ca5967b07803` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
+| CG | `assets/cg/romance/namsan_lock_jiyeon_v1.png` | `cg_romance_namsan_lock_jiyeon` | 1280x800 | no | `904008f0e271` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
+| CG | `assets/cg/romance/narrow_room_jiyeon_v1.png` | `cg_romance_narrow_room_jiyeon` | 1280x800 | no | `9f2a8ea1e861` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
 | CG | `assets/cg/romance/proposal_daeun_v1.png` | `cg_romance_proposal_daeun` | 1280x800 | no | `43dd3019f278` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
 | CG | `assets/cg/romance/sea_daeun_v3.png` | `cg_romance_sea_daeun` | 1280x800 | no | `ab8f1fc8ff17` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
 | CG | `assets/cg/romance/sea_jiyeon_v2.png` | `cg_romance_sea_jiyeon` | 1280x800 | no | `66255a056e3d` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
@@ -273,7 +273,7 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 | CG | `assets/cg/romance/wedding_daeun_mother_reaction_v1.png` | `cg_romance_wedding_daeun_mother_reaction` | 1280x800 | no | `e2565e08f7f7` | REPAIRED-A | 다은 어머니 단독 반응. 분홍 저고리·아이보리 동정·짙은 자주 치마의 혼주 한복, 무릎 위 두 손, 딸을 향한 비렌즈 시선 통과. |
 | CG | `assets/cg/romance/wedding_daeun_small_v2.png` | `cg_romance_wedding_daeun_small` | 1280x800 | no | `9ab8ff3097e9` | REPAIRED-A | 소형식 와이드. 기존 얼굴 앵커·근접 컷 대조 독립 에이전트 판정: 얼굴·시선·손·소형 홀·대사 안전영역 통과. 이전 v1 `1ca0ee918da7`은 보존, 사람 판정과는 별도. |
 | CG | `assets/cg/romance/wedding_daeun_small_close_v1.png` | `cg_romance_wedding_daeun_small_close` | 1280x800 | no | `6f7858061cf4` | REPAIRED-A | 소형식 커플 근접. 정본 얼굴·머리핀·성인 체형·민준과의 눈맞춤·양손 꽃다발과 안전 크롭 통과. |
-| CG | `assets/cg/romance/wedding_gap_jiyeon_v1.png` | `cg_romance_wedding_gap_jiyeon` | 1280x800 | no | `cfc057f42309` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
+| CG | `assets/cg/romance/wedding_gap_jiyeon_v1.png` | `cg_romance_wedding_gap_jiyeon` | 1280x800 | no | `c876030e3f84` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
 | CG | `assets/cg/romance/wedding_morning_daeun_v1.png` | `cg_romance_wedding_morning_daeun` | 1280x800 | no | `2ef8ad7e7552` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
 | CG | `assets/cg/romance/wedding_morning_jiyeon_v1.png` | `cg_romance_wedding_morning_jiyeon` | 1280x800 | no | `a6407b70c350` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
 | CG | `assets/cg/seollal_sebae_family_v1.png` | `cg_seollal_sebae_family` | 1280x800 | no | `35aa01cae632` | PASS-A | 원본 프레임의 손·눈·시선·동작·소품·안전 크롭 확인. |
@@ -283,19 +283,19 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 | CG | `assets/cg/story/knee_witness_v1.png` | `cg_story_knee_witness` | 1280x800 | no | `26af46f0846e` | REPAIRED-A | 문틈, 무릎·작업복, 붉은 보증서 도장·채권자 휴대폰. 같은 구도에서 장판·벽지의 붉은 기운을 줄인 원화를 Codex가 화면 대조. |
 | CG | `assets/cg/story/knee_palm_v1.png` | `cg_story_knee_palm` | 1280x800 | no | `f9e3673634eb` | REPAIRED-A | 같은 문틈과 인물, 바닥에 닿은 손바닥과 채권자의 종이. |
 | CG | `assets/cg/story/knee_help_v1.png` | `cg_story_knee_help` | 1280x800 | no | `795269bf289f` | REPAIRED-A | 붙잡은 팔꿈치와 57세 아버지가 민준을 올려다보는 결과만. |
-| Portrait | `assets/characters/main_character_cold_snap.png` | `player_cold_snap` | 512x768 | yes | `360c41abe06e` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |
-| Portrait | `assets/characters/main_character_corporate.png` | `player_corporate`, `player_suit` | 512x768 | yes | `6227f9bca2fd` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |
-| Portrait | `assets/characters/main_character_determined.png` | `player_determined`, `player_moral_black` | 512x768 | yes | `d45056bb709c` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
-| Portrait | `assets/characters/main_character_first_bill_decision.png` | `player_first_bill_decision` | 512x768 | yes | `275695d04cbc` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
-| Portrait | `assets/characters/main_character_happy.png` | `player_happy`, `player_moral_white` | 512x768 | yes | `31ada22e9f7c` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
-| Portrait | `assets/characters/main_character_heatwave.png` | `player_heatwave` | 512x768 | yes | `a56eaa417459` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |
-| Portrait | `assets/characters/main_character_monsoon.png` | `player_monsoon` | 512x768 | yes | `d0eefc17bbce` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |
-| Portrait | `assets/characters/main_character_neutral_goshiwon.png` | `player_moral_gray`, `player_normal`, `player_offduty_neutral` | 512x768 | yes | `18cf528d8ff9` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
-| Portrait | `assets/characters/main_character_office.png` | `player_office` | 512x768 | yes | `8ed1dd5e17f2` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |
-| Portrait | `assets/characters/main_character_part_time.png` | `player_part_time` | 512x768 | yes | `75fe48972ea7` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |
-| Portrait | `assets/characters/main_character_shocked.png` | `player_shocked` | 512x768 | yes | `4c456b8ae0cf` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
-| Portrait | `assets/characters/main_character_tired.png` | `player_hollow`, `player_sad`, `player_tired` | 512x768 | yes | `5b3f5394800f` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
-| Portrait | `assets/characters/main_character_unemployed.png` | `player_romance_casual`, `player_unemployed` | 512x768 | yes | `cb6f640c2d92` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |
+| Portrait | `assets/characters/main_character_cold_snap.png` | `player_cold_snap` | 512x768 | yes | `901d65c00414` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |
+| Portrait | `assets/characters/main_character_corporate.png` | `player_corporate`, `player_suit` | 512x768 | yes | `8a30f925f3c5` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |
+| Portrait | `assets/characters/main_character_determined.png` | `player_determined`, `player_moral_black` | 512x768 | yes | `efc1a01995e8` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
+| Portrait | `assets/characters/main_character_first_bill_decision.png` | `player_first_bill_decision` | 512x768 | yes | `faaaf17c4046` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
+| Portrait | `assets/characters/main_character_happy.png` | `player_happy`, `player_moral_white` | 512x768 | yes | `2953bf83caed` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
+| Portrait | `assets/characters/main_character_heatwave.png` | `player_heatwave` | 512x768 | yes | `9b84aedea6eb` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |
+| Portrait | `assets/characters/main_character_monsoon.png` | `player_monsoon` | 512x768 | yes | `fe08b2394c5e` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |
+| Portrait | `assets/characters/main_character_neutral_goshiwon.png` | `player_moral_gray`, `player_normal`, `player_offduty_neutral` | 512x768 | yes | `7f447ff4b973` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
+| Portrait | `assets/characters/main_character_office.png` | `player_office` | 512x768 | yes | `0eec42964b0d` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |
+| Portrait | `assets/characters/main_character_part_time.png` | `player_part_time` | 512x768 | yes | `8a20f168ed90` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |
+| Portrait | `assets/characters/main_character_shocked.png` | `player_shocked` | 512x768 | yes | `ffefc1216c98` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
+| Portrait | `assets/characters/main_character_tired.png` | `player_hollow`, `player_sad`, `player_tired` | 512x768 | yes | `6094f3e78d58` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
+| Portrait | `assets/characters/main_character_unemployed.png` | `player_romance_casual`, `player_unemployed` | 512x768 | yes | `4ad27d9b23fd` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |
 | Portrait | `assets/characters/npc_boss.png` | `sangchul_normal` | 512x768 | yes | `33348d66a94c` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |
 | Portrait | `assets/characters/npc_cafe_broker_kim.png` | `cafe_broker_kim` | 512x768 | yes | `68ffd6b2068c` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |
 | Portrait | `assets/characters/npc_cafe_investor.png` | `cafe_investor` | 512x768 | yes | `e1da7d0bfb81` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |
@@ -344,16 +344,16 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 | Portrait | `assets/characters/npc_seongjun.png` | `seongjun` | 512x768 | yes | `2cab47234ec6` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |
 | Portrait | `assets/characters/npc_team_lead.png` | `boss` | 512x768 | yes | `2abc6ffd61c2` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |
 | Portrait | `assets/characters/npc_tip_seller.png` | `tip_seller` | 512x768 | yes | `761d08cf8b2a` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |
-| Portrait | `assets/characters/main_character_corporate_y3.png` | `player_corporate_y3` | 1024x1536 | yes | `547e5a0a4fac` | PASS-B | Codex · 민준 33세 기준 눈매·코·턱, 어깨선, 왼쪽으로 기운 고개와 머리·눈가·면도 흔적, 투명 경계 비교. |
-| Portrait | `assets/characters/main_character_corporate_y5.png` | `player_corporate_y5` | 1024x1536 | yes | `a41f86702fc5` | PASS-B | Codex · 민준 33세 기준 눈매·코·턱, 어깨선, 왼쪽으로 기운 고개와 머리·눈가·면도 흔적, 투명 경계 비교. |
-| Portrait | `assets/characters/main_character_office_y3.png` | `player_office_y3` | 1024x1536 | yes | `3f9cff0b3a4f` | PASS-B | Codex · 민준 33세 기준 눈매·코·턱, 어깨선, 왼쪽으로 기운 고개와 머리·눈가·면도 흔적, 투명 경계 비교. |
-| Portrait | `assets/characters/main_character_office_y5.png` | `player_office_y5` | 1024x1536 | yes | `228d4f105dc1` | PASS-B | Codex · 민준 33세 기준 눈매·코·턱, 어깨선, 왼쪽으로 기운 고개와 머리·눈가·면도 흔적, 투명 경계 비교. |
-| Portrait | `assets/characters/main_character_part_time_y3.png` | `player_part_time_y3` | 1024x1536 | yes | `56076354a74d` | PASS-B | Codex · 민준 33세 기준 눈매·코·턱, 어깨선, 왼쪽으로 기운 고개와 머리·눈가·면도 흔적, 투명 경계 비교. |
-| Portrait | `assets/characters/main_character_part_time_y5.png` | `player_part_time_y5` | 1024x1536 | yes | `0d71be17f312` | PASS-B | Codex · 민준 33세 기준 눈매·코·턱, 어깨선, 왼쪽으로 기운 고개와 머리·눈가·면도 흔적, 투명 경계 비교. |
-| Portrait | `assets/characters/main_character_tired_y3.png` | `player_tired_y3` | 1024x1536 | yes | `a067e58bdde9` | PASS-B | Codex · 민준 33세 기준 눈매·코·턱, 어깨선, 왼쪽으로 기운 고개와 머리·눈가·면도 흔적, 투명 경계 비교. |
-| Portrait | `assets/characters/main_character_tired_y5.png` | `player_tired_y5` | 1024x1536 | yes | `f42520e0107c` | PASS-B | Codex · 민준 33세 기준 눈매·코·턱, 어깨선, 왼쪽으로 기운 고개와 머리·눈가·면도 흔적, 투명 경계 비교. |
-| Portrait | `assets/characters/main_character_unemployed_y3.png` | `player_unemployed_y3` | 1024x1536 | yes | `904e4c5a9f47` | PASS-B | Codex · 민준 33세 기준 눈매·코·턱, 어깨선, 왼쪽으로 기운 고개와 머리·눈가·면도 흔적, 투명 경계 비교. |
-| Portrait | `assets/characters/main_character_unemployed_y5.png` | `player_unemployed_y5` | 1024x1536 | yes | `5ce3430b2bea` | PASS-B | Codex · 민준 33세 기준 눈매·코·턱, 어깨선, 왼쪽으로 기운 고개와 머리·눈가·면도 흔적, 투명 경계 비교. |
+| Portrait | `assets/characters/main_character_corporate_y3.png` | `player_corporate_y3` | 1024x1536 | yes | `2c761639e5b0` | PASS-B | Codex · 민준 33세 기준 눈매·코·턱, 어깨선, 왼쪽으로 기운 고개와 머리·눈가·면도 흔적, 투명 경계 비교. |
+| Portrait | `assets/characters/main_character_corporate_y5.png` | `player_corporate_y5` | 1024x1536 | yes | `6efcbeed8910` | PASS-B | Codex · 민준 33세 기준 눈매·코·턱, 어깨선, 왼쪽으로 기운 고개와 머리·눈가·면도 흔적, 투명 경계 비교. |
+| Portrait | `assets/characters/main_character_office_y3.png` | `player_office_y3` | 1024x1536 | yes | `dc10d9a2e138` | PASS-B | Codex · 민준 33세 기준 눈매·코·턱, 어깨선, 왼쪽으로 기운 고개와 머리·눈가·면도 흔적, 투명 경계 비교. |
+| Portrait | `assets/characters/main_character_office_y5.png` | `player_office_y5` | 1024x1536 | yes | `3aa9fc6555bd` | PASS-B | Codex · 민준 33세 기준 눈매·코·턱, 어깨선, 왼쪽으로 기운 고개와 머리·눈가·면도 흔적, 투명 경계 비교. |
+| Portrait | `assets/characters/main_character_part_time_y3.png` | `player_part_time_y3` | 1024x1536 | yes | `c88419a0d92b` | PASS-B | Codex · 민준 33세 기준 눈매·코·턱, 어깨선, 왼쪽으로 기운 고개와 머리·눈가·면도 흔적, 투명 경계 비교. |
+| Portrait | `assets/characters/main_character_part_time_y5.png` | `player_part_time_y5` | 1024x1536 | yes | `a80eb11a44e4` | PASS-B | Codex · 민준 33세 기준 눈매·코·턱, 어깨선, 왼쪽으로 기운 고개와 머리·눈가·면도 흔적, 투명 경계 비교. |
+| Portrait | `assets/characters/main_character_tired_y3.png` | `player_tired_y3` | 1024x1536 | yes | `a6efb843dc40` | PASS-B | Codex · 민준 33세 기준 눈매·코·턱, 어깨선, 왼쪽으로 기운 고개와 머리·눈가·면도 흔적, 투명 경계 비교. |
+| Portrait | `assets/characters/main_character_tired_y5.png` | `player_tired_y5` | 1024x1536 | yes | `172ddfb75676` | PASS-B | Codex · 민준 33세 기준 눈매·코·턱, 어깨선, 왼쪽으로 기운 고개와 머리·눈가·면도 흔적, 투명 경계 비교. |
+| Portrait | `assets/characters/main_character_unemployed_y3.png` | `player_unemployed_y3` | 1024x1536 | yes | `be41c77306cc` | PASS-B | Codex · 민준 33세 기준 눈매·코·턱, 어깨선, 왼쪽으로 기운 고개와 머리·눈가·면도 흔적, 투명 경계 비교. |
+| Portrait | `assets/characters/main_character_unemployed_y5.png` | `player_unemployed_y5` | 1024x1536 | yes | `0f611b4d94aa` | PASS-B | Codex · 민준 33세 기준 눈매·코·턱, 어깨선, 왼쪽으로 기운 고개와 머리·눈가·면도 흔적, 투명 경계 비교. |
 | Portrait | `assets/characters/npc_daeun_normal_y3.png` | `daeun_normal_y3` | 1024x1536 | yes | `01447b5d9e4d` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
 | Portrait | `assets/characters/npc_daeun_normal_y5.png` | `daeun_normal_y5` | 1024x1536 | yes | `4df00c45fc76` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
 | Portrait | `assets/characters/npc_daeun_sad_y3.png` | `daeun_sad_y3` | 1024x1536 | yes | `20b609e2512e` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
@@ -548,7 +548,7 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 
 | Type | Path | Registry ID | Size | Alpha | Hash | Verdict | Notes |
 |---|---|---|---|---|---|---|---|
-| CG | `assets/cg/story/father_belongings_cafe_w190_v1.png` | `cg_father_belongings_cafe_w190` | 1280x800 | no | `e8ceacf13c27` | PASS-B | 두 y3 얼굴·겨울 외투·빈 약봉지·A5. 초기 UI 가림 수리 후 두 크기/5언어 전수 확인. |
+| CG | `assets/cg/story/father_belongings_cafe_w190_v1.png` | `cg_father_belongings_cafe_w190` | 1280x800 | no | `a504b8cb2177` | PASS-B | 두 y3 얼굴·겨울 외투·빈 약봉지·A5. 초기 UI 가림 수리 후 두 크기/5언어 전수 확인. |
 | CG | `assets/cg/story/father_belongings_desk_w190_v1.png` | `cg_father_belongings_desk_w190` | 1280x800 | no | `4fec57c6739f` | PASS-B | 검은 소매·정상 비율·현재 거처 구조 비발명. 두 크기/5언어 원문·3선택 확인. |
 | CG | `assets/cg/story/yoon_landing.png` | `yoon_landing` | 1586x992 | no | `5f72e0a6c071` | PASS-B | 독립 제품 렌더 검수. 960 맨손목·손끝·하행 계단, 1280 맨손목·난간. |
 
@@ -566,9 +566,9 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 | Background | `assets/backgrounds/scalping_room_day.png` | `scalping_room` | 1536x960 | no | `2522d93029e1` | PASS-B | 12-10 장소 원화 대조. 인물 없는 공간·출입 동선·빛의 방향 확인. |
 | Background | `assets/backgrounds/showhome_reception.png` | `showhome_reception` | 1536x960 | no | `25b69fc15d92` | PASS-B | 12-10 장소 원화 대조. 인물 없는 공간·출입 동선·빛의 방향 확인. |
 
-| CG | `assets/cg/romance/family_table.png` | `cg_romance_family_table` | 1280x800 | no | `bc100cb3e411` | REPAIRED-A | 한정식집에서 다은·민준의 옷과 두 사람 몫의 수저·물잔·시선을 확인. |
-| CG | `assets/cg/romance/married_dinner.png` | `cg_romance_married_dinner` | 1280x800 | no | `c9a48ac03768` | PASS-A | 다은의 니트 옷과 민준의 셔츠, 식탁 위 계란말이와 손의 원근을 확인. |
-| CG | `assets/cg/romance/married_window.png` | `cg_romance_married_window` | 1280x800 | no | `e433e77b5c98` | PASS-A | 신혼집 소파의 솔기, 지연이 거둔 눈과 민준의 자세를 확인. |
+| CG | `assets/cg/romance/family_table.png` | `cg_romance_family_table` | 1280x800 | no | `d49e199726bf` | REPAIRED-A | 한정식집에서 다은·민준의 옷과 두 사람 몫의 수저·물잔·시선을 확인. |
+| CG | `assets/cg/romance/married_dinner.png` | `cg_romance_married_dinner` | 1280x800 | no | `32d0fb255a42` | PASS-A | 다은의 니트 옷과 민준의 셔츠, 식탁 위 계란말이와 손의 원근을 확인. |
+| CG | `assets/cg/romance/married_window.png` | `cg_romance_married_window` | 1280x800 | no | `3bba8fe73b7e` | PASS-A | 신혼집 소파의 솔기, 지연이 거둔 눈과 민준의 자세를 확인. |
 | Portrait | `assets/characters/npc_daeun_date_laugh.png` | `daeun_date_laugh` | 1024x1536 | yes | `7cbd0beba8be` | PASS-B | 12/14 비저자 에이전트 · 눈매·턱선, 입가의 손과 교차한 팔. |
 | Portrait | `assets/characters/npc_daeun_family.png` | `daeun_family` | 1024x1536 | yes | `ac9007f80b8d` | PASS-B | 12/14 비저자 에이전트 · 머리핀, 이목구비, 어깨 경사와 모은 손. |
 | Portrait | `assets/characters/npc_daeun_home_glow.png` | `daeun_home_glow` | 1024x1536 | yes | `cf4767cc3e25` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
@@ -608,3 +608,10 @@ Inventory: 154 CG / 106 portraits / 165 backgrounds / 425 total.
 - 원화와 민준의 평상복·사무직 연차 초상을 참조해 OpenAI 이미지 생성 도구로 제작했다. `assets/cg/years/`의 33개 시트 중 16개는 커플 사진 32컷의 3·5년 차, 17개는 원래 장면의 특정 영역과 삶의 사진 8컷에 사용하는 그림이다. 1년 차 원화를 포함한 지연 옥상 첫 포즈 3컷은 같은 벤치에 앉히고 몸 앞의 난간을 뺐다. 사진관에서 4·100·228주에 찍고 다른 주에 다시 열어 사진과 날짜를 비교했다.
 - 격리한 Godot에서 원본 크기의 변형 117건과 KO/EN 1280×800 엔딩 35개씩을 확인했다. 첫 ScreenshotQA는 캡처 직후 종료 시 리소스 3개가 남았다. 같은 촬영 함수에 오디오 종료 대기를 붙인 격리 재실행에서 양쪽 로그가 깨끗했다. 개발용 시각 점검이다. 사용자 본인의 최종 판정과 패키지 실기 검수는 남아 있다.
 - 독립 시각 검수에서 옥상 세 시점과 38세 거실을 대조했다. 지연 네 컷 사진 중 웃는 장면의 턱 밑 잔상을 발견해 네 칸을 각각 4·6·8·6픽셀 맞췄다. 두 번째 대조에서 발견한 눈꺼풀과 입가 겹침은 지연의 얼굴을 원본으로 보존해 수정했다. 100·228주에 눈가와 코·입 쪽 표본이 원본과 같고 민준의 머리카락 표본은 바뀌는지 자동 검사한다.
+
+### 2026-12-14 민준의 표정과 면도 자국
+
+- 기존 그림은 저장소의 원본에서 작업했다. 민준의 입과 턱 위치, 얼굴 각도, 눈 아래, 손과 다른 인물에 가려지는 경계를 컷별로 잡았다. 입술과 턱선의 먹선을 남기고 주변 피부의 색과 밝기로 짧은 수염과 푸른 그늘을 줄였다. 초상 23장 중 작업복과 피로 표정은 턱선을 따로 따라갔다.
+- 얼굴 보정 단계의 PNG 122개는 초상 23개, 연차 시트 31개, 커플 사진 원본 8개, 나머지 장면 원본 60개다. 커플 사진은 32컷의 세 시점을 포함한다. 연차 시트 33개 중 얼굴이 보이지 않는 뒷모습 두 시트와 민준이 없는 배경, 미사용 30대·50대 초상은 그대로 뒀다.
+- 원본과 같은 해상도로 다시 읽어 287곳을 대조했다. 146,799,356픽셀 중 827,994픽셀의 RGB가 바뀌었다. 얼굴 범위 밖 차이 0, 투명도 차이 0, 동공 24곳의 중심 반경 2.3px(512 기준) 차이 0. Godot의 안경 7종과 미착용을 4복장·3시점에서 대조하고 연차별 장면 117건의 로딩과 크기, 원화 캐시를 확인했다. 장면과 초상의 기존 감사표 해시 77개를 갱신했다.
+- 새 서울 스케치북은 기존 인물과 장소를 참고한 다은·지연 사계절 8컷과 결혼 후 두 사람의 그림 4컷이다. 부부 그림은 첫 시안의 수염을 제거해 다시 그렸다. 사계절 시트 두 개와 부부 시트 한 개를 분리했다. 5년 차 예식 뒤에만 현재 상대와의 두 포즈가 열린다. 신규 그림은 개발본 대조 단계다.
