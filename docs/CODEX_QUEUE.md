@@ -10,6 +10,8 @@
 
 구 월별 절차보다 우선한 [지시 원문](queue_archive/CODEX_QUEUE_2026-09.md#2026-11-01-사용자-우선-지시--연속-대표-플레이)과 [M60 완주 증거](queue_active/ORDER-731.md).
 
+[~] 착수 — 844 다은 귀향, 연락처 번역, UI 공통 스타일, 시작 화면 중복 검사 수리. 만지는 파일: systems/StoryVisits.gd, tools/MonthVisitsCheck.gd, content/meta/demo_localization_scope.json, tools/keyart_asset_check.py, scenes/CommunicationPhone.gd, scenes/SplashScreen.gd, autoloads/UIStyle.gd, docs/CODEX_QUEUE.md, docs/queue_active/ORDER-844.md, docs/WORK_LOG.md, docs/DECISIONS.md, docs/ROMANCE_SYSTEM.md, CLAUDE.md
+
 ## 운영 프로토콜 v3 (2026-08-03 사용자 지시 — 분석·계획·설계·검토 반복)
 
 > 사용자 결정: Codex와 Claude 모두 분석·오더 분해·구현·검토를 할 수 있다.
