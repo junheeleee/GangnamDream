@@ -3,6 +3,9 @@
 #### [~] ORDER-844 · C6 · 본편 토대
 
 [x] [가족](../ART_AI_AUDIT.md#가족-방문과-식탁)23·소매19·연기49·동석109·상견례2·이동57×5·장소39×5. [민준](../ART_AI_AUDIT.md#컷-연결)287·머리8·CG88·연차70·171×5. 서울480·핀16·116×2·동행960·330×2·240주×2. 데모·메뉴·연락처.
+[~] 사용자 요청 · C1 · Mac 전달본 자동 보관 착수 — 만지는 파일: `tools/build_retention.py`, `tools/build_retention_self_test.py`, `tools/build.sh`, `tools/build_year_one_demo.py`, `tools/audit_scope.json`, `docs/BUILD_PIPELINE.md`, `docs/CODEX_QUEUE.md`, `docs/queue_active/ORDER-844.md`, `docs/WORK_LOG.md`, `CLAUDE.md`. 완료 이력 이동: `docs/queue_archive/ORDER-844-MEMORIES.md`, `docs/history/WORK_LOG_2026-12-05_day.md`.
+데모와 본편 각각 최근 세 버전을 보존한다. 외장 분리·무결성 실패·미완성 빌드에서는 맥 사본을 보호한다. 임시 경로에서 회귀를 검사하고 실제 전달 폴더에서 대조한다.
+
 [x] 서울두컷12·515×2·패드 실기 대기.
 
 [DECISIONS 2026-12-01](../DECISIONS.md).
@@ -154,19 +157,4 @@
 
 [x] [수치·정리](../queue_archive/ORDER-844-STATUS.md) 실기.
 
-## 2026-12-14 · 다섯 해의 기억
-
-[x] 결말·숙련·패드·삶의 길 fbb5b6476 → 2c8cdf11b. [수치](../BALANCE.md)·[기록](../WORK_LOG.md)·[결정](../DECISIONS.md).
-[~] 초면·실기 대기.
-
-[x] 다섯 번째 칸 · [확장과 96주 대조](../BALANCE.md)·[사람과 결말](../DECISIONS.md). 정산·음악·기록·번역·고지. 10판+7대조+3재실행, W220 첫 입력 누락 뒤 1회 확정. 사진 44×5언어.
-
-[x] [월말·서울 4곳](../DECISIONS.md) · 연인 사진관과 다은 3컷. 12단계·사진 16+24·업적 24, 5언어·패드 입력·240주×3 자동. 원어민 대기.
-
-[x] 명동 3종·중복·W8.
-
-[x] 서울 12곳·내 기록·취준 · 5언어·사진 16·300연속·240주×3. [증거](../DECISIONS.md)
-
-[x] 기록 보상 26종·안경 7종·192조합.
-
-[x] 옷장 90종·연차 CG.
+[x] [다섯 해의 기억](../queue_archive/ORDER-844-MEMORIES.md). [~] 초면·실기 대기.
