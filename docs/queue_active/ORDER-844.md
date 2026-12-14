@@ -2,7 +2,7 @@
 
 #### [~] ORDER-844 · C6 · 본편 토대
 
-[x] 12/14 [연기](../ART_AI_AUDIT.md#대화와-원화-재검)49·동석109·검사10·이동57×5·장소39×5. [민준·장면](../ART_AI_AUDIT.md#컷-연결)287·머리8·CG88·연차70·171×5. 서울480·핀16·116×2. 동행960·330×2·240주×2. 데모·메뉴·연락처.
+[~] 착수 — 만지는 파일: 상견례 CG·시각 원장·manifest·ImageRegistry·StoryMode·story_rules·arc_daeun_married·StoryPresenceCheck·큐·로그·CLAUDE.
 [x] 내 방·단골12·여행첩32·실기 대기.
 
 [DECISIONS 2026-12-01](../DECISIONS.md).
