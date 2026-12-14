@@ -40,6 +40,12 @@ func _ready() -> void:
 			var translated: Array = JSON.parse_string(FileAccess.get_file_as_string("res://content/%s/%s.json" % [folder, file]))
 			var id: String = CAREER.STORY.data[stage]
 			var live: Dictionary = DataRegistry.find_event(id)
+			if stage == "countdown":
+				_expect(live.get("background") == "seoul_subway_platform_bench_w161", "last evening must begin on the platform")
+				_expect(live.choices[0].get("result_background") == "office_night", "lost the return to work")
+				_expect(live.choices[1].get("result_background") == "gukbap_restaurant_night", "lost supper with Hyunsu")
+				_expect(live.choices[2].get("result_paragraph_backgrounds") == ["subway", "current_housing"]
+					and live.choices[2].result_text.split("\n\n").size() == 2, "last train must end at the player's home")
 			var found := false
 			for row in translated:
 				if row.id == id:

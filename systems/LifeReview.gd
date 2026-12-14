@@ -12,8 +12,9 @@ static func pick(id: String) -> int:
 
 
 static func contract() -> int:
-	var row: Dictionary = GameState.career_contract_receipts.get("235", {})
-	if row.get("event_id") != "arc_y5_contract_execution_career": return -1
+	var contract_story: Dictionary = GameState.CAREER_CONTRACT.STORY.data
+	var row: Dictionary = GameState.career_contract_receipts.get(str(int(contract_story.execution_week)), {})
+	if row.get("event_id") != contract_story.execution: return -1
 	return int(row.get("choice_index", -1))
 
 

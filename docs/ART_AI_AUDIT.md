@@ -672,12 +672,16 @@ Inventory: 157 CG / 106 portraits / 174 backgrounds / 437 total.
 
 ### 귀향과 환승
 
-[~] 착수 — 844 C6 본편. 귀향·상경·환승·도착·귀가, 가족 생사와 주거 분기. 만지는 파일: CLAUDE.md, docs/WORK_LOG.md, docs/CODEX_QUEUE.md, docs/queue_active/ORDER-844.md, docs/ART_AI_AUDIT.md, docs/STORY_CONSISTENCY_SYSTEM.md, autoloads/ImageRegistry.gd, scenes/StoryMode.gd, assets/event_visual_contracts.json, assets/scene_audio_manifest.json, assets/scene_direction_manifest.json, content/meta/story_rules.json, content/meta/scene_presence.json, content/meta/exposed_event_state_contracts.json, content/meta/scene_presuppositions.json, content/meta/full_game_localization.json, content/meta/release_content_inventory.json, docs/CONTENT_RATING_INVENTORY.md, tools/scene_direction_catalog.py, tools/art_resolution_baseline.json, tools/StoryPresenceCheck.gd, tools/event_visual_contract_check.py, tools/ScreenshotQA.gd, content/events/amb_scenarios2.json, content/events/arc_drama.json, content/events/arc_pre_ending.json, content/events/arc_year3_drama.json, content/events/callback_events_5.json, content/events/callback_events_6.json, content/events/gambling_narrative.json, content/events/life_events.json, content/events/racetrack_events.json, content/events/relationship_events.json, content/events/story_events.json, content/events_en/amb_scenarios2.json, content/events_en/story_events.json, content/events_en/relationship_events.json, content/events_en/callback_events_6.json, content/events_en/callback_events_5.json, content/events_ja/amb_scenarios2.json, content/events_ja/story_events.json, content/events_ja/relationship_events.json, content/events_ja/callback_events_6.json, content/events_ja/callback_events_5.json, content/events_zh-CN/amb_scenarios2.json, content/events_zh-CN/story_events.json, content/events_zh-CN/relationship_events.json, content/events_zh-CN/callback_events_6.json, content/events_zh-CN/callback_events_5.json, content/events_zh-TW/amb_scenarios2.json, content/events_zh-TW/story_events.json, content/events_zh-TW/relationship_events.json, content/events_zh-TW/callback_events_6.json, content/events_zh-TW/callback_events_5.json, assets/backgrounds/changwon_holiday_table_three.png, assets/backgrounds/changwon_holiday_table_three.png.import, assets/backgrounds/changwon_holiday_table_two.png, assets/backgrounds/changwon_holiday_table_two.png.import, assets/backgrounds/seoul_express_terminal_holiday.png, assets/backgrounds/seoul_express_terminal_holiday.png.import
+[x] 2026-12-14 · 844 C6 · 사건 15개 · 원화 4장
 
-[~] 추가 범위 — W240 귀가 문장과 직장 계약 정본 연결. 만지는 파일: systems/LifeReview.gd,tools/CareerContractCheck.gd,content/events_en/arc_pre_ending.json,content/events_ja/arc_pre_ending.json,content/events_zh-CN/arc_pre_ending.json,content/events_zh-TW/arc_pre_ending.json
-
-[~] 추가 범위 — 지연이 떠난 뒤 두 잔이 보이는 결과 문단. 만지는 파일: assets/backgrounds/jiyeon_seoul_cafe_two_coffees.png, assets/backgrounds/jiyeon_seoul_cafe_two_coffees.png.import
-
-[~] 추가 범위 — 통화·문자 발신자 이름 현지화. 만지는 파일: locale/ui_ja.json, locale/ui_zh-CN.json, locale/ui_zh-TW.json
-
-[~] 추가 범위 — 정본과 다른 장소·이별 검사 정리. 만지는 파일: content/meta/story_map.json, tools/peak_scene_chain_audit.py
+- 도달 경로 — `LOCATION_PARITY_OK 285 1464` · `TRACE_DONE 57 pages=292 views=83 issues=0` KO · `TRACE_DONE 57 pages=296 views=83 issues=0` EN · JA/간체/번체 각 292개 상태. 주차·주거·플래그를 준비한 Godot 본문·선택 결과 표본. 240주차는 취업·제안·수락 선택을 적용하고 본편 239주 완료 상태에서 진입. 실제 5년 완주 횟수 0.
+- 생산자 ↔ 독자 — `content/events/story_events.json:811` · `content/events/relationship_events.json:918` · `content/events/arc_year3_drama.json:709` · `content/events/arc_pre_ending.json:1904` ↔ `scenes/StoryMode.gd:5822` · `scenes/StoryMode.gd:7384` · `tools/StoryPresenceCheck.gd:472`.
+- 바꾸는 상태 — 본가 식탁 0→2, 설 대합실 0→1, 지연 퇴장 뒤 두 잔 0→1. W240 환승역의 저녁 목적지 1→3. `GAMEPLAY_UNCHANGED 15 events 5 locales`. 방문 일정·선택지·경제·호감도·저장 필드 변경 0.
+- 포기 시 잃는 것 — `amb_holiday_00` W10+ 1번 귀성 포기 → 터미널·본가 0. `arc_final_countdown_career_executed` W240 2번 귀가 → 임원 보고·현수 식사 0.
+- 서사 위치 — 1장 이후 귀향·상경, 4장 부산 귀환 전 서울 방문, 5장 환승역의 세 저녁. 장면 계층 T2 가족·관계, T3 환승, 5장 직장 종막.
+- 닫는 것 — 방문 전에 보이던 본가·병원·카페, 주거 오인, 퇴장 뒤 지연 이름표, 원룸의 아파트 생활음. 진행 경로 폐쇄 0.
+- 원화 — 내장 이미지 생성. 기준·해시·식기 수·창가 배치는 전수표. 1587×991 두 장과 1586×992 두 장은 16:10 대비 세로 1픽셀 미만의 비율 경고. KO 1280×800·EN 960×600 화면 확인. 어두운 원화 네 곳의 이중 음영 제거.
+- 복원 — `STORY_PRESENCE_CHECK_OK` 이동 표본 17개 × KO→EN→KO. `CAREER_CONTRACT_OK` · `LIFE_REVIEW_OK` · `MONTH_VISITS_CHECK_OK views=45`. 재생·대화 이력·장면 전환·4장 관계 검사 통과. 어머니 이름표 누락 3→0. 변경 산문 17개 × 5언어. JA·간체·번체 영수증 51개.
+- 연속 청취 — Godot Master, 귀향 9.85초·상경 8.73초·지연 10.87초. `FULL_RUN_AUDIO_AUDIT_OK routes=2 locales=ko/en weeks=960 activities=8 endings=2`. 실제 기기 청취·원어민 검수 미포함.
+- 검증 — `STORY_MAP_OK months=60` · `PEAK_SCENE_CHAIN_AUDIT peaks=31 pass=31 debt=0`. 결별·부산 체류·혼인 검사 반례 5/5 거부. 출시 목록 433→437, 심의 후보 지문 2개 갱신, 후보 ID·개수 변경 0.
+- 다음 — 지연의 가족·친구 모임에서 실제 동석자와 화자, 통화와 대면 구분. `jiyeon_mother` · `jiyeon_world_gap`.

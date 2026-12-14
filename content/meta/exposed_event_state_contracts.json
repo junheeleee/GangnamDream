@@ -157,6 +157,7 @@
     ],
     "arc_36_father_comes_to_seoul": [
       "father_life",
+      "housing",
       "location"
     ],
     "arc_36_night_doubt": [
@@ -2372,7 +2373,8 @@
     ],
     "rel_family_visit_seoul_father_passed": [
       "father_life",
-      "housing"
+      "housing",
+      "location"
     ],
     "sangchul_becomes_primary": [
       "father_life",
@@ -2417,7 +2419,8 @@
     ],
     "story_hometown_nostalgia_father_passed": [
       "father_life",
-      "housing"
+      "housing",
+      "location"
     ],
     "story_startup_bank_offer": [
       "location"

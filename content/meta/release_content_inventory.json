@@ -264,9 +264,9 @@
     "en_endings": 35,
     "ending_ids_sha256": "3c26984721dc1ee6a18d472b854b30578982f43632d05a3d004ad99cb247c118",
     "ending_content_sha256": "8877583010151140b14cf6e3d437f748d0239cef9ca8d98312de164438698cf3",
-    "active_art_assets": 433,
-    "source_raster_assets": 559,
-    "packaged_raster_assets": 551,
+    "active_art_assets": 437,
+    "source_raster_assets": 563,
+    "packaged_raster_assets": 555,
     "registry_external_source_raster_assets": 126,
     "registry_external_packaged_raster_assets": 118,
     "source_only_gdignored_raster_assets": 8,
@@ -589,7 +589,7 @@
         "expected_event_count": 142,
         "expected_file_count": 42,
         "expected_ids_sha256": "dd10f46ada66c74e2427d95afdfb6ab0427635e43699e7e70b1edc02ffb49eaa",
-        "expected_content_sha256": "4fec769616358e359f2d46a4b71a07932d061f68134956b0a1c06d354161f029"
+        "expected_content_sha256": "a7edd4e437f8c08b70606031af962d3e855b98331da343c8bf117c933d9c9d98"
       },
       "facts": [
         {
@@ -818,7 +818,7 @@
         "tokens_ko": ["대포통장", "보이스피싱", "사기", "횡령", "절도", "내부자거래", "폰지", "공범", "돈세탁", "검거"],
         "tokens_en": ["money mule", "voice phishing", "fraud", "embezz", "theft", "insider trading", "ponzi", "accomplice", "money laundering", "arrested"],
         "reviewed_search_noise_ids": ["arc_y4_family_partner_collision_jiyeon", "callback_tried_to_go_father_echo"],
-        "expected_event_count": 74, "expected_file_count": 41, "expected_ids_sha256": "7c435ee075a9716d6fda2b9ea26307224b2e7aedccbf003fdcd8743f62b7fd8d", "expected_content_sha256": "91bb457f1df00ffbb0cef0ec6134267e6af64b1f3d295535e4555599946fc230"
+        "expected_event_count": 74, "expected_file_count": 41, "expected_ids_sha256": "7c435ee075a9716d6fda2b9ea26307224b2e7aedccbf003fdcd8743f62b7fd8d", "expected_content_sha256": "c0e5bd3d0a7ef83f65e6a0b28b23fa5170e28021ef3a2da1f2b995b7aecacbe6"
       },
       "facts": [
         {

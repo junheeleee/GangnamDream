@@ -40,7 +40,7 @@
     "choices": [
       {
         "text": "Go. Family is family.  (relationships / money + stress)",
-      "result_text": "The express bus terminal was packed with people heading home for the holiday. When {name} arrived, Dad was standing at the front door."
+      "result_text": "Families waited in the express bus terminal, gift bags tucked between their feet.\n\nWhen {name} arrived, Dad was standing at the front door."
       },
       {
         "text": "Don't go. Too busy.  (avoidance / guilt + relationship)",
@@ -59,11 +59,11 @@
     "choices": [
       {
         "text": "Smile and deflect.  (keep the peace / swallow it down)",
-        "result_text": "{name} kept a straight face and smiled. \"I'm working at it.\"\nAtmosphere held. Dad wasn't embarrassed.\nBut on the KTX back to Seoul, all the swallowed words pressed down on the chest."
+        "result_text": "{name} kept a straight face and smiled. \"I'm working at it.\"\nAtmosphere held. Dad wasn't embarrassed.\n\nBut on the KTX back to Seoul, all the swallowed words pressed down on the chest."
       },
       {
         "text": "\"My life is mine to handle.\" Push back.  (relieving / atmosphere)",
-        "result_text": "{name} reached the limit and didn't hold back. The table went quiet.\nRelatives looked awkward. Dad's face tensed up.\nFelt better — but on the way home, Dad's hardened expression stayed."
+        "result_text": "{name} reached the limit and didn't hold back. The table went quiet.\nRelatives looked awkward. Dad's face tensed up.\n\nFelt better — but on the way home, Dad's hardened expression stayed."
       }
     ]
   }

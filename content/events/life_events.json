@@ -3611,6 +3611,8 @@
   },
   {
     "id": "father_missed_chance",
+    "portrait": "mother",
+    "background": "current_housing",
     "title": "아버지가 입원했다",
     "description": "어머니한테 전화가 왔다.\n\n아버지가 쓰러지셨다고. 크게 다친 건 아닌데, 한 번 와볼 수 있겠냐고.\n\n{name}은 달력을 확인했다. 이번 달도 바빴다.\n은행 앱의 잔액을 확인했다. 목표 금액까지는 아직 멀었다.\n\n어머니는 기다리고 계셨다.",
     "category": "family",
@@ -3643,6 +3645,7 @@
           "visited_father_hospital"
         ],
         "follow_up_event": "",
+        "result_paragraph_backgrounds": ["hospital", "hospital", "ktx_window"],
         "result_text": "병원 복도는 조용했다.\n\n아버지는 자고 계셨다. 생각보다 많이 작아 보였다.\n어머니가 '왔니' 하셨다. 그 두 글자로 충분했다.\n\n서울로 돌아오는 KTX 안에서, 오랜만에 아무 생각도 안 했다."
       },
       {
@@ -4101,6 +4104,7 @@
   },
   {
     "id": "father_first_visit",
+    "background": "dad_house",
     "title": "고향에 내려갔다",
     "description": "오랜만에 고향에 내려갔다.\n\n아버지 집은 그대로였다. 냉장고 위 꽃무늬 달력, 텔레비전 옆 사진액자.\n\n아버지가 밥을 했다. 된장찌개랑 삼치구이.\n\n\"맛있냐.\" 아버지가 물었다.\n\"네.\" 진심이었다.",
     "category": "family",
@@ -4157,6 +4161,7 @@
           }
         },
         "follow_up_event": "",
+        "result_background": "ktx_window",
         "result_text": "KTX 안에서 서울로 달리면서 생각했다.\n\n다음엔 오래 있어야겠다고.\n근데 다음이 언제인지 몰랐다."
       }
     ]

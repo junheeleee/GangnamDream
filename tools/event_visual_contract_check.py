@@ -167,6 +167,17 @@ def main() -> int:
                             f"{event_id} choice {choice_index} expected "
                             f"result_cg_reveal_paragraph={expected_reveal!r}, got {actual_reveal!r}"
                         )
+        exits = {}
+        for index, choice in enumerate(event.get("choices", [])):
+            if "result_portrait_exit_paragraph" not in choice:
+                continue
+            source = choice["result_portrait_exit_paragraph"]
+            exits[str(index)] = source
+            paragraphs = choice.get("result_text", "").split("\n\n")
+            if type(source) is not int or not 0 <= source < len(paragraphs):
+                errors.append(f"{event_id} choice {index} invalid portrait exit paragraph {source!r}")
+        if exits != contract.get("choice_result_portrait_exit_paragraphs", {}):
+            errors.append(f"{event_id} unexpected result portrait exits {exits!r}")
         if "choice_result_paragraph_backgrounds" in contract:
             expected_cuts = contract["choice_result_paragraph_backgrounds"]
             actual_cuts = {

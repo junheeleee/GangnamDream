@@ -691,6 +691,7 @@
   },
   {
     "id": "callback_father_going_soon_visit",
+    "background": "current_housing",
     "title": "아버지 시간",
     "description": "아버지 몸이 많이 안 좋다는 걸 알게 됐다.\n지금이 좋을 때 자주 봐야 한다고, 고모한테 그런 말을 들었다.\n고향 가는 버스 시간표를 검색했다.",
     "category": "family",
@@ -719,7 +720,8 @@
           "visited_father_going_soon"
         ],
         "follow_up_event": "",
-        "result_text": "아버지가 현관에서 기다리고 계셨다.\n밥을 두 그릇 먹었다.\n돌아오는 버스에서 한참을 아무것도 못 했다.\n자주 오는 게 맞다. 그게 맞다."
+        "result_paragraph_backgrounds": ["dad_house", "intercity_coach_window"],
+        "result_text": "아버지가 현관에서 기다리고 계셨다.\n밥을 두 그릇 먹었다.\n\n돌아오는 버스에서 한참을 아무것도 못 했다.\n자주 오는 게 맞다. 그게 맞다."
       },
       {
         "text": "다음 달에 가기로 한다",

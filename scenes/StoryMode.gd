@@ -5818,7 +5818,14 @@ func _resolved_event_portrait_id() -> String:
 				return str(known_map[condition_key])
 	return portrait_id
 
+# Count authored paragraphs, never the wrapped pages produced by one locale.
+func _result_portrait_has_left(choice: Dictionary) -> bool:
+	var exit_source := int(choice.get("result_portrait_exit_paragraph", -1))
+	return _pending_after_result and exit_source >= 0 and _story_source_paragraph_index(_para_index) >= exit_source
+
 func _resolved_choice_result_portrait_id(choice: Dictionary) -> String:
+	if _result_portrait_has_left(choice):
+		return ""
 	if str(_current.get("id", "")) == SINCHON_OFFER \
 			and str(choice.get("result_background", "")) == SINCHON_OFFER_STATION:
 		# Minjun is already walking alone when Jiyeon calls from behind him.
@@ -7374,13 +7381,19 @@ func _apply_authored_result_location(play_cut_cue: bool = false) -> void:
 	if event_id == YEAR_FOUR.FATHER_FINAL_PRESENT and _pending_after_result and _pending_result_choice_index == 0:
 		_frame_father_hands(_story_source_paragraph_index(_para_index) >= 1)
 	var page_locations: Array = []
+	var returns_home := false
 	if _pending_after_result:
 		var choices: Array = _current.get("choices", [])
 		if _pending_result_choice_index >= 0 and _pending_result_choice_index < choices.size():
-			page_locations = choices[_pending_result_choice_index].get("result_paragraph_backgrounds", [])
+			var choice: Dictionary = choices[_pending_result_choice_index]
+			# A companion can leave while the player stays in the same room.
+			if _result_portrait_has_left(choice) and (_portrait_frame.visible or _name_panel.visible):
+				_show_portrait("", true)
+			page_locations = choice.get("result_paragraph_backgrounds", [])
 			if not page_locations.is_empty():
 				var source := _story_source_paragraph_index(_para_index)
 				var location := str(page_locations[clampi(source, 0, page_locations.size() - 1)])
+				returns_home = location == CURRENT_HOUSING_ID
 				background_id = _resolve_story_background_id(location)
 				# Language switches rebuild the presentation even when the
 				# texture stays put. Do not mutate the registry's initial rule.
@@ -7566,8 +7579,13 @@ func _apply_authored_result_location(play_cut_cue: bool = false) -> void:
 	_apply_story_surface_palette(false)
 	_configure_living_scene()
 	if not page_locations.is_empty():
-		BGMPlayer.clear_ambience_immediate()
-		BGMPlayer.update_event_ambience({"background": background_id}, "", background_id)
+		# Let BGMPlayer keep a matching room tone through a closer shot.
+		# A flat and a villa share a texture. Use the saved dwelling
+		# to restore the correct sound on arrival.
+		if returns_home:
+			BGMPlayer.update_idle_ambience()
+		else:
+			BGMPlayer.update_event_ambience({"background": background_id}, "", background_id)
 	elif at_w4_locker or at_w234_boulevard or at_moveout_street:
 		# These moving results leave a room whose explicit contract would
 		# otherwise win over the destination profile. Keep the original score.

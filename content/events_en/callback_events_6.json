@@ -246,7 +246,7 @@
     "choices": [
       {
         "text": "Go down this week",
-        "result_text": "Your father was waiting at the door.\nYou had two bowls of rice.\nOn the bus back, you couldn't do anything for a long time.\nVisiting often is right. That's right."
+        "result_text": "Your father was waiting at the door.\nYou had two bowls of rice.\n\nOn the bus back, you couldn't do anything for a long time.\nVisiting often is right. That's right."
       },
       {
         "text": "Plan to go next month",

@@ -317,6 +317,7 @@
   },
   {
     "id": "race_last_train_home",
+    "paragraph_backgrounds": ["seoul_subway_platform_bench_w161", "subway"],
     "title": "경마공원역 막차",
     "description": "경마공원역에 4호선 막차가 들어왔다. 줄 맨 앞에 서 있던 사람이 경마신문을 반으로 접어 겨드랑이에 끼웠다.\n\n{name}은 문 옆에 섰다. 유리창에 비친 자기 어깨 너머로 역 이름판이 뒤로 밀렸다.",
     "description_if_known": {
@@ -325,7 +326,7 @@
     "category": "gambling",
     "rarity": "common",
     "weight": 1.0,
-    "background": "subway",
+    "background": "seoul_subway_platform_bench_w161",
     "conditions": {
       "flag": "racetrack_visited"
     },
@@ -346,6 +347,7 @@
         "flags": [
           "racetrack_will_return"
         ],
+        "result_paragraph_backgrounds": ["subway"],
         "result_text": "전동차에 앉아 마사회 앱을 설치했다. 다음 주 출주표를 찾는 사이 한 정거장이 지나갔다.",
         "follow_up_event": ""
       },
@@ -356,6 +358,7 @@
           "luck": 1
         },
         "flags": [],
+        "result_paragraph_backgrounds": ["subway"],
         "result_text": "폰은 주머니에 뒀다. 차가 서울로 들어설 무렵에야 저녁을 거른 게 생각났다.",
         "follow_up_event": ""
       }

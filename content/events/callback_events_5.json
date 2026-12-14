@@ -105,8 +105,9 @@
   },
   {
     "id": "callback_declined_sangchul_deal_echo",
+    "portrait": "sangchul_normal",
     "title": "그 물건 어떻게 됐나",
-    "background": "subway",
+    "background": "seoul_subway_transfer_passage",
     "description": "퇴근 시간, 지하철 환승 통로에서 임상철에게 전화가 왔다.\n\"민준아. 그때 거절한 재개발 빌라 기억해? 오늘 조합 인가 났어.\"\n\n사람들이 양옆으로 밀려가는 동안 {name}은 전광판 아래에 멈춰 섰다.",
     "category": "investment",
     "rarity": "uncommon",
@@ -133,7 +134,8 @@
           "sangchul_deal_regret"
         ],
         "follow_up_event": "",
-      "result_text": "임상철이 말했다. \"아쉽지만 신중한 게 틀린 건 아니야.\"\n그날 넣었으면 지금쯤 1.8배였다. 반대편 열차가 들어오자 통화가 잠깐 끊겼다.\n{name}은 다음 열차를 기다리며, 잃지 않은 것과 놓친 것을 따로 적었다."
+        "result_paragraph_backgrounds": ["seoul_subway_transfer_passage", "seoul_subway_platform_bench_w161"],
+        "result_text": "임상철이 말했다. \"아쉽지만 신중한 게 틀린 건 아니야.\"\n\n그날 넣었으면 지금쯤 1.8배였다. 반대편 열차가 들어오자 통화가 잠깐 끊겼다.\n{name}은 다음 열차를 기다리며, 잃지 않은 것과 놓친 것을 따로 적었다."
       },
       {
         "text": "\"다음엔 꼭 같이 해요\"",
@@ -143,7 +145,8 @@
         },
         "flags": [],
         "follow_up_event": "",
-      "result_text": "임상철이 \"그래. 다음 건 또 있어\" 했다.\n통화를 끊자 다음 열차 도착 안내가 떴다. 이번 물건은 지나갔지만 임상철의 다음 연락은 남아 있었다."
+        "result_paragraph_backgrounds": ["seoul_subway_transfer_passage", "seoul_subway_platform_bench_w161"],
+        "result_text": "임상철이 \"그래. 다음 건 또 있어\" 했다.\n\n통화를 끊자 다음 열차 도착 안내가 떴다. 이번 물건은 지나갔지만 임상철의 다음 연락은 남아 있었다."
       }
     ]
   },

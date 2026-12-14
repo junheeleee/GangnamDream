@@ -38,6 +38,8 @@ func _run() -> void:
 		return
 	if not await _check_visited_locations():
 		return
+	if not await _check_journeys():
+		return
 	if not await _check_in_person_reset():
 		return
 
@@ -49,7 +51,7 @@ func _run() -> void:
 	LocaleManager.language = _original_language
 	DataRegistry.reload()
 	await preload("res://tools/AudioMixClock.gd").stop_and_drain(get_tree())
-	print("STORY_PRESENCE_CHECK_OK father_memory=narrated phone=remote message=local casino_invite=remote casino_reply=internal casino_arrival=full hyunsu_message=remote hyunsu_meet=full memory=inset ktx=memory in_person=full en=clean locations=restore")
+	print("STORY_PRESENCE_CHECK_OK father_memory=narrated phone=remote message=local casino_invite=remote casino_reply=internal casino_arrival=full hyunsu_message=remote hyunsu_meet=full memory=inset ktx=memory in_person=full en=clean locations=restore journeys=restore")
 	get_tree().quit(0)
 
 func _check_narrated_father_memory_ko() -> bool:
@@ -450,7 +452,7 @@ func _check_visited_locations() -> bool:
 			_story._finish_story_scene_transition()
 			_story._set_story_language(language)
 			var original_shadows: bool = sample[3] in [
-				"intercity_coach_window", "coin_karaoke_booth", "seoul_omakase_counter", "gukbap_restaurant_night"
+				"dad_house", "intercity_coach_window", "coin_karaoke_booth", "seoul_omakase_counter", "gukbap_restaurant_night"
 			]
 			if _story._story_bg_material.get_shader_parameter("use_authored_exposure") != original_shadows:
 				return _fail("Wrong shadow treatment in %s" % sample[3])
@@ -463,6 +465,59 @@ func _check_visited_locations() -> bool:
 						_story._portrait_frame.visible or _story._current_presentation.get("scene_location") != sample[3])):
 				return _fail("Previous speaker or location on restore %s/%s" % [sample, language])
 		await _remove_story()
+	return true
+
+# Resume both sides of a departure. The same texture can have a different
+# room tone, companion or nameplate after a save or a language change.
+func _check_journeys() -> bool:
+	var housing := GameState.housing
+	var flags := GameState.flags.duplicate(true)
+	for sample in [
+		["story_hometown_nostalgia", 0, 1, "changwon_holiday_table_three", "family_home"],
+		["story_hometown_nostalgia_father_passed", 0, 1, "changwon_holiday_table_two", "family_home"],
+		["story_hometown_nostalgia", 0, 2, "intercity_coach_window", "car"],
+		["story_hometown_nostalgia", 1, 2, "gangnam_apartment", "apartment"],
+		["amb_holiday_00", 0, 0, "seoul_express_terminal_holiday", "public_office"],
+		["amb_holiday_00", 0, 1, "dad_house", "family_home"],
+		["amb_holiday_home", 1, 1, "ktx_changwon_winter_night_w188", ""],
+		["rel_family_visit_seoul", 0, 1, "goshiwon_hallway", "goshiwon_hallway"],
+		["rel_family_visit_seoul", 1, 2, "seoul_bus_terminal_departure", ""],
+		["rel_family_visit_seoul", 2, 0, "goshiwon_room", "room"],
+		["father_missed_chance", 0, 2, "ktx_window", "train"],
+		["arc_36_father_comes_to_seoul", 0, 2, "apartment", "oneroom"],
+		["callback_declined_sangchul_deal_echo", 0, 1, "seoul_subway_platform_bench_w161", ""],
+		["race_last_train_home", 1, 0, "subway", "subway"],
+		["arc_jiyeon_year4_seoul", 0, 2, "subway_station_stairs", "subway"],
+		["arc_jiyeon_year4_seoul", 2, 1, "cafe", "cafe"],
+		["arc_jiyeon_year4_seoul", 2, 2, "jiyeon_seoul_cafe_two_coffees", "cafe"],
+	]:
+		GameState.housing = {"apartment": "oneroom", "gangnam_apartment": "gangnam"}.get(sample[3], "gosiwon")
+		var bereaved := str(sample[0]).ends_with("_father_passed")
+		if bereaved:
+			GameState.flags["father_passed"] = true
+		_story = await _boot_story(sample[0])
+		if _story == null:
+			return false
+		_story._restore_story_result({
+			"pending_result_choice_index": sample[1],
+			"source_paragraph_index": sample[2],
+			"source_text_progress": 0.0,
+		})
+		for language in ["ko", "en", "ko"]:
+			_story._finish_story_scene_transition()
+			_story._set_story_language(language)
+			if _story._current.get("id") != sample[0] or _story._event_background_id != sample[3] \
+					or _story._bg_img.texture.resource_path != ImageRegistry.get_background(sample[3]) \
+					or BGMPlayer._current_ambience_key != sample[4] or not BGMPlayer._current_season_key.is_empty():
+				return _fail("Journey %s/%s: %s, %s" % [sample, language, _story._event_background_id, BGMPlayer._current_ambience_key])
+			var together: bool = sample[0] == "arc_jiyeon_year4_seoul" and (sample[1] == 0 or sample[2] == 1)
+			if _story._portrait_frame.visible != together or _story._communication_badge.visible \
+					or _story._portrait_remote_inset or (sample[0] == "arc_jiyeon_year4_seoul" and _story._name_panel.visible != together):
+				return _fail("Stale companion or nameplate %s/%s" % [sample, language])
+		await _remove_story()
+		if bereaved:
+			GameState.flags = flags.duplicate(true)
+	GameState.housing = housing
 	return true
 
 func _boot_story(event_id: String) -> Node:

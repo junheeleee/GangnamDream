@@ -9796,7 +9796,7 @@ func _assert_transport_visual_state(story: Node, event_id: String) -> void:
 		"arc_season_sea_daeun": "ktx_window",
 		"arc_season_sea_jiyeon": "ktx_window",
 		"arc_father_call_on_ktx": "ktx_window",
-		"amb_holiday_00": "hometown_train_station",
+		"amb_holiday_00": ImageRegistry.resolve_contextual_background_id("current_housing"),
 	}
 	if not expected_ids.has(event_id):
 		return
@@ -22318,7 +22318,7 @@ func _shot_transport_surfaces(lang: String = "en", prefix: String = "transport_e
 	await _shot_story_event("arc_father_call_on_ktx", prefix + "02_father_ktx_interior", "", 0.55, true)
 	_prepare_main_game_state()
 	GameState.month = 1
-	await _shot_story_event("amb_holiday_00", prefix + "03_holiday_station_choices", "", 0.45, true, true)
+	await _shot_story_event("amb_holiday_00", prefix + "03_holiday_home_choices", "", 0.45, true, true)
 
 func _shot_ap_shell_surfaces(lang: String = "en", prefix: String = "ap_en_") -> void:
 	_set_qa_language(lang)

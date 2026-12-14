@@ -741,6 +741,7 @@
             "stage": "honest_together"
           }
         },
+        "result_paragraph_backgrounds": ["cafe", "cafe", "subway_station_stairs"],
         "result_text": "\"그럼 자주 와요. 내가 기다릴게요.\"\n\n지연이 고개를 들었다. 도도하게 웃으려다 반 박자 늦게 표정이 풀렸다. \"정말 언제 와도 돼요?\" \"언제든요.\"\n\n둘은 카페를 나와 지하철역까지 걸었다. 말이 없는데도 어색하지 않았다. 개찰구 앞에서 지연은 부산행 표가 든 가방을 한 번 고쳐 멨다. 기다린다는 말이 돌아갈 사람의 어깨에 조용히 남았다."
       },
       {
@@ -774,6 +775,8 @@
             "stage": "distant"
           }
         },
+        "result_portrait_exit_paragraph": 2,
+        "result_paragraph_backgrounds": ["cafe", "cafe", "jiyeon_seoul_cafe_two_coffees"],
         "result_text": "{name}은 컵만 내려다봤다. 기다리겠다는 말도, 부산으로 돌아가도 괜찮다는 말도 나오지 않았다. 침묵이 길어지자 지연이 가방을 들었다.\n\n\"저 가봐야 할 것 같아요. 내일 교육도 있어서요.\" 끝까지 존댓말이 단정했다.\n\n카페 문이 닫힌 뒤 테이블에는 식은 커피 두 잔이 남았다. 부산행 표보다 먼저 두 사람 사이를 떠난 것은, 하지 않은 대답이었다."
       }
     ]

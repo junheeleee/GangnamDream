@@ -569,7 +569,7 @@
               "delivery": "stop",
               "work": "EXPAND",
               "root": "arc_daeun_02_regular",
-              "rule_status": "needs_rule",
+              "rule_status": "mapped",
               "intent": "호감도 문이 아니라 플레이어가 먼저 쓴 시간으로 관계를 연다.",
               "channel": "in_person",
               "cast": ["player", "daeun"],

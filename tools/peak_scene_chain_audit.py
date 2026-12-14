@@ -2188,6 +2188,12 @@ def run_father_passing_mutation_self_test(events: dict[str, dict[str, Any]]) -> 
     return cases + 1
 
 
+def _visit_body(name: str) -> str:
+    with open(os.path.join(ROOT, "systems", "StoryVisits.gd"), encoding="utf-8") as handle:
+        body = handle.read().partition(f"static func {name}(")[2].split("\nstatic func", 1)[0]
+    return "\n".join(line.partition("#")[0].strip() for line in body.splitlines())
+
+
 def validate_breakup_peak_contracts(events: dict[str, dict[str, Any]]) -> None:
     """Lock state-free preludes, terminal costs, CG timing, and causal gates."""
     contracts = (
@@ -2346,11 +2352,21 @@ def validate_breakup_peak_contracts(events: dict[str, dict[str, Any]]) -> None:
         'f.get("daeun_married", false)',
         'f.get("arc_daeun_wedding_day_seen", false)',
         'f.get("used_daeun_as_means", false)',
-        'not f.get("daeun_divorced", false)',
+        "not VISITS.daeun_ended()",
         'not f.get("arc_daeun_final_choice_seen", false)',
     ):
         if token not in daeun_gate:
             raise ValueError(f"Daeun final-choice causal gate missing: {token}")
+    # The shared visit guard now owns divorce as well as the other breakups.
+    # Check both the call above and its producer so a stale marriage flag
+    # cannot reopen this scene after a separation.
+    with open(GAME_STATE, encoding="utf-8") as handle:
+        state = handle.read()
+    flags = re.search(r"const DAEUN_CHOICE_SEPARATION_FLAGS\s*:=\s*\[([^\]]*)\]", state)
+    if ('const VISITS := preload("res://systems/StoryVisits.gd")' not in source
+            or "return any_flag(GameState.DAEUN_CHOICE_SEPARATION_FLAGS) or " not in _visit_body("daeun_ended")
+            or not flags or '"daeun_divorced"' not in re.sub(r"#.*", "", flags.group(1))):
+        raise ValueError("Daeun final-choice routing must exclude divorce through the shared visit guard")
     for stale_gate in ("1_800_000_000.0", "< 3_000_000_000.0"):
         if stale_gate in daeun_gate:
             raise ValueError(f"Daeun final-choice retained the old asset corridor: {stale_gate}")
@@ -2404,10 +2420,18 @@ def validate_jiyeon_marriage_routing_contract() -> None:
             raise ValueError(f"missing Jiyeon routing condition before: {return_line}")
         return source[block_at:return_at + len(return_line)]
 
+    partner = _visit_body("partner")
+    local = _visit_body("local_partner")
+    if ('if GameState.flags.get("jiyeon_romance_started",false) and jiyeon_status()=="together":' not in partner
+            or 'if busan(week): return "busan"' not in _visit_body("channel")
+            or "var pid := partner()" not in local
+            or 'return pid if pid!="" and channel(pid,week)=="local" else ""' not in local):
+        raise ValueError("Jiyeon marriage requires an active romance and a local visit")
+
     wedding_block = if_block_before('return "arc_jiyeon_wedding_gap"')
     for token in (
         "t >= 205",
-        'f.get("jiyeon_romance_started", false)',
+        'VISITS.local_partner(t)=="jiyeon"',
         'f.get("arc_y4_marriage_talk_seen", false)',
         'not f.get("arc_jiyeon_wedding_gap_seen", false)',
     ):
@@ -2417,7 +2441,7 @@ def validate_jiyeon_marriage_routing_contract() -> None:
     marriage_talk_block = if_block_before('return "arc_y4_marriage_talk"')
     for token in (
         "t >= 193",
-        'f.get("jiyeon_romance_started", false)',
+        'VISITS.local_partner(t)=="jiyeon"',
         'not f.get("arc_y4_marriage_talk_seen", false)',
     ):
         if token not in marriage_talk_block:
@@ -2426,7 +2450,7 @@ def validate_jiyeon_marriage_routing_contract() -> None:
     verdict_block = if_block_before('return "arc_jiyeon_verdict"')
     for token in (
         "t >= 228",
-        'f.get("jiyeon_romance_started", false)',
+        'VISITS.local_partner(t)=="jiyeon"',
         'f.get("arc_jiyeon_wedding_night_seen", false)',
         'not f.get("arc_jiyeon_verdict_seen", false)',
         "GameState.get_total_asset_value() < 500_000_000.0",

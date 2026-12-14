@@ -439,19 +439,19 @@
   {
     "id": "rel_family_visit_seoul",
     "title": "Parents Visit Seoul",
-    "description": "A text from your mom. 'I'm coming up to Seoul next week. I miss you.' Out of the blue. You can't show them the goshiwon, so you arranged to meet at a café near Hongdae. Seeing your parents standing outside the bus stop looking around fills your chest and weighs it down at the same time. How much of Seoul's reality will you show them?",
+    "description": "Mom texted. “Dad and I were thinking of coming up to Seoul on Saturday. Are you free for dinner? We miss you.”\n\nI stopped typing and looked around my goshiwon room. Sitting on the edge of the bed, my knees touched the desk. How much was I ready to show?",
     "choices": [
       {
         "text": "Show them the reality honestly",
-        "result_text": "You walked near the goshiwon together and told them honestly. Your parents went quiet for a long while. Then your father said softly, 'You've been working hard.' You almost cried at those words."
+        "result_text": "At the terminal on Saturday evening, I waved as my parents stepped off the bus. Mom spotted me first and tugged at Dad’s sleeve.\n\nI opened my door at the end of the goshiwon hall and told them what it was like living here. Neither spoke for a while. Dad stopped on the threshold. “It’s been hard on you, hasn’t it?” I had to swallow."
       },
       {
         "text": "Show only the good side",
-        "result_text": "You took them to a nice restaurant and smiled saying things were going well. When the bill came your heart sank. Their backs looked too far away as they headed home."
+        "result_text": "At the terminal on Saturday evening, I waved as my parents stepped off the bus. Mom spotted me first and tugged at Dad’s sleeve.\n\nI took them to a nice restaurant. I was still smiling and telling them how well I was doing when the bill came. My heart sank.\n\nJust before they boarded the bus home, Dad asked, “So, is your place far from here?” All I did was wave till the bus pulled away."
       },
       {
         "text": "Postpone — say you're busy",
-        "result_text": "'I have a project this week.' Mom's 'I see, okay' reply was short. That shortness stayed with you a long time."
+        "result_text": "“I have to work this Saturday.” Mom wrote right back. “Okay. Don’t skip meals.” I typed “How about next week?” and deleted it."
       }
     ]
   },
@@ -966,19 +966,19 @@
   {
     "id": "rel_family_visit_seoul_father_passed",
     "title": "Mother Came to Seoul",
-    "description": "A text came from Mom: 'I'll come up to Seoul next week. I miss you.' It was sudden. {name} could not bring himself to show her the gosiwon room, so they agreed to meet at a café near Hongdae. Watching Mother step off the bus and look around alone brought a rush of warmth and a strange weight. How much of life in Seoul after Dad should {name} show her?",
+    "description": "Mom texted. “I was thinking of coming up to Seoul on Saturday. Are you free for dinner? I miss you.”\n\nI stopped typing and looked around my goshiwon room. Sitting on the edge of the bed, my knees touched the desk. How much was I ready to show?",
     "choices": [
       {
         "text": "Show her the reality honestly",
-        "result_text": "They walked near the gosiwon while {name} told her the truth. Mother was quiet for a long time. After looking at the narrow window and corridor, she said softly, 'You've been struggling here alone.' The words nearly brought tears."
+        "result_text": "I waved at the terminal on Saturday evening. Mom stepped off the bus alone, looked around, then caught sight of me and smiled.\n\nI opened my door at the end of the goshiwon hall. As I talked, Mom kept looking from the tiny window to the hall. “You’ve been doing all this on your own.” I felt my throat tighten."
       },
       {
         "text": "Show her only the good side",
-        "result_text": "{name} took her to a nice restaurant and smiled through a story about doing well. The bill made {name}'s heart drop. Through the bus window, Mother's back looked impossibly far away."
+        "result_text": "I waved at the terminal on Saturday evening. Mom stepped off the bus alone, looked around, then caught sight of me and smiled.\n\nI took Mom to a nice restaurant. I was still smiling and telling her how well I was doing when the bill came. My heart sank.\n\n“Next time, let’s cook at your place,” Mom said as she boarded the bus. I waved through the window, still trying to find an answer."
       },
       {
         "text": "Say you're busy and postpone it",
-        "result_text": "'I have a project this week,' {name} said. Mom replied with a short, 'All right.' Thinking about the time she must have spent preparing to come to Seoul alone after Dad, that brevity stayed for a long time."
+        "result_text": "“I have to work this Saturday.” Mom wrote right back. “Okay. Don’t skip meals.” I pictured her looking up bus tickets on her own since Dad died. I called her back."
       }
     ]
   }

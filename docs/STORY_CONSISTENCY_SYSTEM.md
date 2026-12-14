@@ -257,6 +257,8 @@ Use the zero-based choice index in `presentation.result_channels` when a reply c
 
 A delayed sender's name and badge appear with the portrait. An expression change keeps the speaker on screen. During a dissolve, retain the inset crop and multiply its captured opacity by the outgoing fade.
 
+For a companion leaving during a choice result, set `result_portrait_exit_paragraph` on that choice. Use the zero-based source paragraph where the companion has already left. The standing portrait and nameplate disappear together, including after loading or changing language. Use `result_paragraph_backgrounds` for the same indices. A return to `current_housing` restores the saved home's lighting and ambience.
+
 CGs remain authoritative. A split-screen phone CG may hide the standing portrait, but the channel badge still states the scene grammar.
 
 ## Current Baseline
