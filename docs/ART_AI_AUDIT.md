@@ -644,3 +644,7 @@ Inventory: 154 CG / 106 portraits / 165 backgrounds / 425 total.
 - Godot 자동 재생 — CG 참조 52건 포함 107사건, 언어별 171경로. KO 785, EN 810, JA 787, 중국어 간체·번체 각 785화면 상태. CG·초상 중첩 0, 언어별 장면 순서 차이 0. 한국어 전환 전후 화면과 KO·EN 기본 대화 캡처 별도 확인.
 - 집중 검사 — 23개월 부모님 20경로·언어 전환 8회, 190주 유품 60경로, 207주 제안 15경로, 5장 19사건·47선택. 배경 176개 연출·음향 목록 일치. 마트 재회는 다은을 숨겼으며 전용 마트 내부 원화가 없어 기존 거리 배경이 남는다.
 - 승격 — [장면 표시 규칙](STORY_CONSISTENCY_SYSTEM.md#runtime-visual-grammar), [다은 복장](../assets/CHARACTER_VISUAL_BIBLE.md#kim-daeun), [편의점 동선](../assets/CONVENIENCE_STORE_VISUAL_BIBLE.md#regular-afternoon-and-night-return). 일회성 — 검사용 분기 이력과 화면 비교. 별도 품질 판정 대기.
+
+### 장소 배경
+
+[~] 착수 — 844 C6 본편. 직접 방문한 장소와 화면 일치, 선택별 이동 검사. 만지는 파일: CLAUDE.md, docs/CODEX_QUEUE.md, docs/WORK_LOG.md, docs/queue_active/ORDER-844.md, docs/ART_AI_AUDIT.md, autoloads/ImageRegistry.gd, assets/event_visual_contracts.json, content/meta/story_rules.json, content/meta/scene_presence.json, assets/scene_audio_manifest.json, assets/scene_direction_manifest.json, tools/scene_direction_catalog.py, tools/art_resolution_baseline.json, tools/art_master_manifest.json, tools/StoryPresenceCheck.gd, tools/ScreenshotQA.gd, content/events/arc_date_milestones.json, content/events/social_independence.json, assets/backgrounds/seoul_neighborhood_market.png, assets/backgrounds/seoul_neighborhood_market.png.import, assets/backgrounds/seoul_omakase_counter.png, assets/backgrounds/seoul_omakase_counter.png.import
