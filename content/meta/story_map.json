@@ -580,7 +580,7 @@
                 "base_values": ["daeun"],
                 "fallbacks": [
                   {"values": ["jiyeon"], "root": "arc_y1_jiyeon_relationship_reentry", "work": "EXPAND", "rule_status": "needs_rule", "channel": "in_person", "cast": ["player", "jiyeon"], "reads": {"memories": ["memory.m05_first_priority"], "decision": null, "carryovers": []}, "forgone": ["다은과 현수의 이번 재진입"]},
-                  {"values": ["hyunsu"], "root": "arc_y1_hyunsu_relationship_reentry", "work": "EXPAND", "rule_status": "needs_rule", "channel": "message", "cast": ["player", "hyunsu"], "reads": {"memories": ["memory.m05_first_priority"], "decision": null, "carryovers": []}, "forgone": ["다은과 지연의 이번 재진입"]},
+                  {"values": ["hyunsu"], "root": "arc_y1_hyunsu_relationship_reentry", "work": "EXPAND", "rule_status": "mapped", "channel": "message", "cast": ["player", "hyunsu"], "reads": {"memories": ["memory.m05_first_priority"], "decision": null, "carryovers": []}, "forgone": ["다은과 지연의 이번 재진입"]},
                   {"values": ["*"], "root": "arc_y1_relationship_reentry_none", "work": "EXPAND", "rule_status": "needs_rule", "channel": "internal", "cast": ["player"], "reads": {"memories": ["memory.m05_first_priority"], "decision": null, "carryovers": []}, "forgone": ["이번 달 먼저 찾을 관계"]}
                 ]
               },

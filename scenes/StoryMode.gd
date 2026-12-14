@@ -292,6 +292,8 @@ var _story_portrait_material: ShaderMaterial = null
 var _living_scene: LivingSceneLayer = null
 var _living_profile: Dictionary = {}
 var _portrait: TextureRect
+const StoryEnsemble := preload("res://scenes/fx/StoryEnsemble.gd")
+var _ensemble: StoryEnsemble
 var _portrait_frame: PanelContainer
 var _name_panel: PanelContainer
 var _name_tag: Label
@@ -1031,6 +1033,8 @@ func _build_ui():
 	frame_style.set_corner_radius_all(0)
 	frame_style.set_content_margin_all(0)
 	_portrait_frame.add_theme_stylebox_override("panel", frame_style)
+	_ensemble = StoryEnsemble.new()
+	add_child(_ensemble)
 	add_child(_portrait_frame)
 	add_child(_object_insert)
 
@@ -1118,9 +1122,9 @@ func _build_ui():
 	name_style.content_margin_bottom = 5
 	name_panel.add_theme_stylebox_override("panel", name_style)
 	add_child(name_panel)
-	_name_tag = Label.new()
+	_name_tag = UIStyle.make_label("", 18, "#e6e8ec", true)
+	_name_tag.clip_text = false
 	_register_story_font(_name_tag, "font_size", 18)
-	_name_tag.add_theme_color_override("font_color", Color("#e6e8ec"))
 	_apply_font(_name_tag, true)
 	name_panel.add_child(_name_tag)
 	_name_panel = name_panel
@@ -3334,11 +3338,11 @@ func _restore_story_paragraph(context: Dictionary, result_phase: bool) -> void:
 	if (_current.get("id") == DECISION_PHONE.TABLE or _current.get("id") in DECISION_PHONE.REMOTE_OBJECTS) and not _pending_after_result and not _showing_choices:
 		_present_decision_phone("", "", true)
 	_sync_ward_home_page()
-	_sync_dialogue_band_speaker()
 	_apply_authored_result_location()
 	_maybe_change_event_background(source_paragraph_index)
 	_maybe_reveal_event_portrait(source_paragraph_index)
 	_maybe_reveal_event_cg(source_paragraph_index)
+	_sync_dialogue_band_speaker()
 	if bool(BGMPlayer.scene_audio_contract(str(_current.get("id", "")), _event_cg_id).get("sequence_mix", false)):
 		BGMPlayer.restore_sequence_music(_current, _event_cg_id)
 		if result_phase and str(_current.get("id", "")) == "arc_father_passing_hospital_room":
@@ -5473,6 +5477,7 @@ func _queue_chapter5_finale_same_turn_ingress() -> void:
 	_queue.push_front(next_event_id)
 
 func _load_next_event():
+	_ensemble.clear(_portrait)
 	_scene_end_remaining = 0.0
 	_reset_advance_hold()
 	_stop_story_choice_countdown()
@@ -5830,6 +5835,8 @@ func _resolved_choice_result_portrait_id(choice: Dictionary) -> String:
 			and str(choice.get("result_background", "")) == SINCHON_OFFER_STATION:
 		# Minjun is already walking alone when Jiyeon calls from behind him.
 		return ""
+	if _story_source_paragraph_index(_para_index) < int(_dialogue_section().get("react_at", 0)):
+		return _resolved_event_portrait_id()
 	var result_portrait_id := str(choice.get("result_portrait", "")).strip_edges()
 	return result_portrait_id if not result_portrait_id.is_empty() \
 		else _resolved_event_portrait_id()
@@ -6115,6 +6122,19 @@ func _obligation_condition_disposition(condition_key: String) -> String:
 				return disposition
 	return ""
 
+func _route_reading(event: Dictionary) -> String:
+	var id := str(event.get("id", ""))
+	if event.has("description_orthodox") and (
+			_gallery_selector_matches(id, "description_orthodox")
+			if _read_only_replay else int(GameState.route_orthodox) > int(GameState.route_unorthodox) + 15):
+		return "orthodox"
+	if event.has("description_unorthodox") and (
+			_gallery_selector_matches(id, "description_unorthodox")
+			if _read_only_replay else int(GameState.route_unorthodox) > int(GameState.route_orthodox) + 15):
+		return "unorthodox"
+	return ""
+
+
 func _resolved_story_description(event: Dictionary) -> String:
 	var desc_raw: String = str(event.get("description", ""))
 	var event_id := str(event.get("id", ""))
@@ -6169,6 +6189,7 @@ func _resolved_story_description(event: Dictionary) -> String:
 				if held:
 					know_variant = str(held_map[item_id])
 					break
+	var reading := _route_reading(event)
 	if not know_variant.is_empty():
 		desc_raw = know_variant
 	elif event.has("description_if_moral"):
@@ -6182,16 +6203,8 @@ func _resolved_story_description(event: Dictionary) -> String:
 			if _read_only_replay else str(GameState.housing) == "gosiwon" \
 				and int(GameState.housing_months.get("gosiwon", 0)) >= 6):
 		desc_raw = str(event["description_long_gosiwon"])
-	elif event.has("description_orthodox") and (
-			_gallery_selector_matches(event_id, "description_orthodox")
-			if _read_only_replay else int(GameState.route_orthodox) \
-				> int(GameState.route_unorthodox) + 15):
-		desc_raw = str(event["description_orthodox"])
-	elif event.has("description_unorthodox") and (
-			_gallery_selector_matches(event_id, "description_unorthodox")
-			if _read_only_replay else int(GameState.route_unorthodox) \
-				> int(GameState.route_orthodox) + 15):
-		desc_raw = str(event["description_unorthodox"])
+	elif not reading.is_empty():
+		desc_raw = str(event["description_" + reading])
 	if event_id == YEAR_THREE.DAEUN_EVENING and _daeun_evening_investment and not _read_only_replay:
 		desc_raw = YEAR_THREE.evening_investment_line(desc_raw)
 	if event_id in YEAR_THREE.FOOD_MEMORIES:
@@ -7397,7 +7410,7 @@ func _apply_authored_result_location(play_cut_cue: bool = false) -> void:
 				background_id = _resolve_story_background_id(location)
 				# Language switches rebuild the presentation even when the
 				# texture stays put. Do not mutate the registry's initial rule.
-				if _current_presentation.get("channel") == "narration" \
+				if _current_presentation.get("channel") in ["narration", "in_person"] \
 						and _current_presentation.get("scene_location") != location:
 					_current_presentation = _current_presentation.duplicate()
 					_current_presentation["scene_location"] = location
@@ -8420,6 +8433,13 @@ func _refresh_story_paragraph_presentation(
 	_object_insert.present(event_id, source_paragraph_index, _pending_after_result)
 	_sync_shuttle_window(source_paragraph_index)
 	var call_end_source_index := -1
+	if _pending_after_result:
+		var section := _dialogue_section()
+		call_end_source_index = int(section.get("hang_up", -1))
+		if section.has("react_at") and not _current_uses_cg:
+			var reaction := _resolved_story_surface_portrait_id()
+			if reaction != _visible_portrait_id:
+				_show_portrait(reaction)
 	var portrait_cut: Dictionary = _current.get("portrait_cut", {})
 	if not _pending_after_result and not _current_uses_cg and _event_portrait_revealed \
 			and not portrait_cut.is_empty():
@@ -8529,7 +8549,8 @@ func _refresh_story_paragraph_presentation(
 				0: call_end_source_index = 2
 				1: call_end_source_index = 1
 		_:
-			return
+			if call_end_source_index < 0:
+				return
 	# Authored result blocks own the hang-up, not screen pagination or translated
 	# words. A cold result or locale refresh must restore that same call boundary.
 	var presentation := DataRegistry.get_story_presentation(event_id).duplicate(true)
@@ -8565,9 +8586,9 @@ func _refresh_story_paragraph_presentation(
 		presentation["state"] = ""
 		presentation["portrait_role"] = "none"
 		presentation["nameplate_role"] = "hidden"
+		presentation.erase("remote_actor")
+		presentation.erase("remote_location")
 		if event_id == M23_MOTHER_CALL:
-			presentation.erase("remote_actor")
-			presentation.erase("remote_location")
 			if _first_ktx_stage(_para_index) == 0:
 				presentation["portrait_role"] = "local"
 	if not force_refresh and presentation == _current_presentation:
@@ -8635,12 +8656,88 @@ func _ward_call_is_connected(source: int) -> bool:
 			return str(condition) not in ["called_father_on_ktx", "did_not_call_father_on_ktx"]
 	return "black" not in _moral_perception_keys()
 
+## Left edge = an authored voice. A portrait with no line attribution
+## carries its identity on the right, next to the person rather than the prose.
+func _place_story_name(by_portrait: bool) -> void:
+	var edge := 1.0 if by_portrait else 0.0
+	if _name_panel.anchor_left == edge and _name_panel.anchor_right == edge:
+		return
+	_name_panel.anchor_left = edge
+	_name_panel.anchor_right = edge
+	_name_panel.grow_horizontal = Control.GROW_DIRECTION_BEGIN if by_portrait else Control.GROW_DIRECTION_END
+	_name_panel.offset_left = -64 if by_portrait else 64
+	_name_panel.offset_right = _name_panel.offset_left
+
+
+func _dialogue_section() -> Dictionary:
+	var score: Dictionary = DataRegistry.story_rules.get("dialogue_staging", {}).get(str(_current.get("id", "")), {})
+	return score.get(str(_pending_result_choice_index) if _pending_after_result else "body", {})
+
+
+func _sync_ensemble(thought: bool) -> bool:
+	var id := str(_current.get("id", ""))
+	_portrait.visible = true
+	var local: bool = not _portrait_remote_inset and not _current_uses_cg and _portrait_frame.visible \
+		and not _story_visual_override_active and not _is_chapter_card \
+		and _current_presentation.get("channel", "in_person") == "in_person"
+	if not DataRegistry.story_rules.get("dialogue_staging", {}).has(id) or _story_visual_override_active or _is_chapter_card:
+		_ensemble.clear(_portrait)
+		_place_story_name((local or _current_uses_cg) and not thought and not _uses_dialogue_band() and id != W125_CAFE_ECHO)
+		return false
+	_place_story_name(false)
+	var source := _story_source_paragraph_index(_para_index)
+	var count := _story_source_paragraph_count() - int(_thought_source >= 0)
+	if _showing_choices or thought:
+		source = count - 1
+	# A shorter variant can omit the remembered conversation. Only use its
+	# own score. Never shift the next line's speaker to fill a missing slot.
+	var section := _dialogue_section()
+	if section.has("readings"):
+		section = section.readings.get(_route_reading(_current), section)
+	# The fifth-year ledger prepends a variable number of receipts. Only
+	# marked chapters with an unchanged final block can count from the end.
+	if section.get("preface", false) and count > section.lines.size():
+		source -= count - section.lines.size()
+		count = section.lines.size()
+	if section.get("lines", []).size() != count:
+		section = section.get("variants", {}).get(str(count), {})
+	var lines: Array = section.get("lines", [])
+	var lineup: Array = section.get("guests", [])
+	var guests: Array = []
+	var speaker := ""
+	if source >= 0 and source < lines.size() and count == lines.size():
+		if not _showing_choices and not thought and not _story_nameplate_hidden():
+			speaker = str(lines[source])
+		if local and source in section.get("offstage", []) and not _full_w19_reunion:
+			_portrait.hide()
+			local = false
+		if local and source < lineup.size() and _event_background_id not in section.get("inserts", []):
+			guests = lineup[source]
+	_ensemble.present(_portrait, _visible_portrait_id, guests, speaker if local else "",
+		_story_visual_turn(), _living_reduced_motion() or _story_scene_transition_active or _showing_choices)
+	if thought:
+		return false
+	var display := ""
+	if speaker == "player":
+		display = LocaleManager.localize_player_name(_story_player_display_name())
+	elif not speaker.is_empty():
+		display = str(ImageRegistry.get_person_info(speaker).get("name", ""))
+		if not _remote_name_suffix().is_empty():
+			display += "  ·  " + _remote_name_suffix()
+	_name_tag.text = display
+	_name_panel.visible = not display.is_empty()
+	return true
+
+
 func _sync_dialogue_band_speaker() -> bool:
 	if not is_instance_valid(_story_handset):
 		return false
 	_story_handset.hide()
-	if _thought_source >= 0 and not _showing_choices and _para_index < _paragraphs.size() \
-			and _story_source_paragraph_index(_para_index) == _thought_source:
+	var thought := _thought_source >= 0 and not _showing_choices and _para_index < _paragraphs.size() \
+			and _story_source_paragraph_index(_para_index) == _thought_source
+	if _sync_ensemble(thought):
+		return true
+	if thought:
 		_name_tag.text = "%s  ·  %s" % [LocaleManager.localize_player_name(_story_player_display_name()),
 			MINJUN_THOUGHTS.data.label[LocaleManager.language]]
 		_name_panel.show()
@@ -11804,6 +11901,7 @@ func _add_chapter_ink_frame(ov: Control, palette: Dictionary) -> void:
 	file_box.add_child(run_lbl)
 
 func _render_chapter_card_cinematic():
+	_ensemble.clear(_portrait)
 	_apply_story_surface_palette(false, true)
 	var palette := _story_palette()
 	var black: float = float(palette["black"])

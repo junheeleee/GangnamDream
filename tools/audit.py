@@ -735,7 +735,7 @@ LIVING_SCENE_EFFECTS = {"none", "rain", "snow", "memory", "city_light", "firewor
 # apply_choice()가 실제로 처리하는 선택지 키 + 주석용 키
 CHOICE_KEYS = {"text", "text_if_moral", "conditions", "body_blocked_cue", "skill_blocked_cue", "effects", "flags", "follow_up_event",
                "follow_up_requires_flags", "result_text",
-               "result_cg", "result_cg_reveal_paragraph", "result_background", "result_ambience", "result_paragraph_backgrounds",
+               "result_cg", "result_cg_reveal_paragraph", "result_background", "result_ambience", "result_paragraph_backgrounds", "result_portrait_exit_paragraph",
                "result_portrait",
                "opportunity", "cast_effects", "relationship_effects", "cash_purpose",
                "investment_effects", "market_buy", "market_sell", "tendency", "route", "grant_job",

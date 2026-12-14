@@ -1,5 +1,5 @@
 {
-  "version": 43,
+  "version": 44,
   "tag_coverage": [
     "climate",
     "season",
@@ -10,7 +10,7 @@
     {"id": "omakase_peer_invite", "background": "office", "choice_result_backgrounds": {"0": "seoul_omakase_counter"}},
     {"id": "kx_coin_noraebang", "background": "coin_karaoke_booth", "choice_result_backgrounds": {"2": "gangnam_night"}},
     {"id": "kx_claw_machine", "background": "station_claw_arcade"},
-    {"id": "jeongseon_big_loss_bus", "background": "jeongseon_casino_exterior", "paragraph_backgrounds": ["jeongseon_casino_exterior", "intercity_coach_window", "intercity_coach_window", "intercity_coach_window"], "choice_result_paragraph_backgrounds": {"0": ["intercity_coach_window"], "1": ["intercity_coach_window"]}},
+    {"id": "jeongseon_big_loss_bus", "background": "jeongseon_casino_exterior", "paragraph_backgrounds": ["jeongseon_casino_exterior", "intercity_coach_window", "intercity_coach_window", "intercity_coach_window"], "choice_result_paragraph_backgrounds": {"0": ["intercity_coach_window", "intercity_coach_window", "intercity_coach_window"], "1": ["intercity_coach_window", "intercity_coach_window", "intercity_coach_window"]}},
     {"id": "anxiety_parents_aging", "background": "dad_house", "choice_result_paragraph_backgrounds": {"0": ["dad_house", "intercity_coach_window"], "1": ["dad_house", "intercity_coach_window"]}},
     {"id": "callback_rushed_to_father_moment", "background": "intercity_coach_window"},
     {"id": "race_mentor_truth", "background": "racetrack_betting", "portrait": "tip_seller", "choice_result_backgrounds": {"0": "gukbap_restaurant_night"}, "choice_result_paragraph_backgrounds": {"0": ["gukbap_restaurant_night", "gukbap_restaurant_night", "subway"]}},
@@ -28,6 +28,9 @@
     {"id": "habit_race_regular", "background": "current_housing", "paragraph_backgrounds": ["current_housing", "seoul_subway_commuters_w57", "seoul_subway_commuters_w57"], "choice_result_backgrounds": {"0": "subway_station_stairs", "1": "seoul_subway_platform_bench_w161"}},
     {"id": "race_last_train_home", "background": "seoul_subway_platform_bench_w161", "paragraph_backgrounds": ["seoul_subway_platform_bench_w161", "subway"], "choice_result_paragraph_backgrounds": {"0": ["subway"], "1": ["subway"]}},
     {"id": "arc_jiyeon_year4_seoul", "background": "cafe", "choice_result_paragraph_backgrounds": {"0": ["cafe", "cafe", "subway_station_stairs"], "2": ["cafe", "cafe", "jiyeon_seoul_cafe_two_coffees"]}, "choice_result_portrait_exit_paragraphs": {"2": 2}},
+    {"id": "jiyeon_world_gap", "background": "gangnam_rooftop_gathering", "portrait": "jiyeon_normal", "choice_result_portraits": {"0": "jiyeon_warm", "1": "jiyeon_cold"}, "choice_result_paragraph_backgrounds": {"0": ["gangnam_rooftop_gathering", "gangnam_night", "gangnam_night", "gangnam_night", "gangnam_night"], "1": ["gangnam_rooftop_gathering", "jiyeon_sedan_night", "jiyeon_sedan_night", "jiyeon_sedan_night"]}},
+    {"id": "jiyeon_mother", "background": "cafe", "portrait": "jiyeon_normal", "choice_result_portraits": {"0": "jiyeon_warm", "1": "jiyeon_cold"}, "choice_result_paragraph_backgrounds": {"0": ["cafe", "street_rainy", "street_rainy", "street_rainy", "street_rainy"], "1": ["cafe", "street_rainy", "street_rainy", "street_rainy"]}},
+    {"id": "arc_y3_hyunsu_verdict", "background": "current_housing", "portrait": "hyunsu"},
     {"id": "kx_monsoon", "months": [6, 7], "background": "street_rainy", "portrait": "player_monsoon"},
     {"id": "kx_heatwave", "months": [7, 8], "background": "heatwave_city", "portrait": "player_heatwave"},
     {"id": "kx_cold_snap", "months": [1, 2, 12], "background": "cold_snap_street", "portrait": "player_cold_snap"},

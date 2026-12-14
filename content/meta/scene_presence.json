@@ -84,6 +84,7 @@
   "amusement_photo_booth": {"space": "outdoor", "window": [], "lights": [], "dust": null, "phone": null, "rain": []},
   "rooftop_day": {"space": "outdoor", "window": [], "lights": [], "dust": null, "phone": null, "rain": []},
   "rooftop_night": {"space": "outdoor", "window": [], "lights": [], "dust": null, "phone": null, "rain": []},
+  "gangnam_rooftop_gathering": {"space": "outdoor", "window": [], "lights": [{"role": "tube", "uv": [0.302, 0.608], "radius": 92, "color": "#f7bf79", "alpha": 0.08}], "dust": null, "phone": null, "rain": []},
   "year4_winter_rooftop": {"space": "outdoor", "window": [], "lights": [], "dust": null, "phone": null, "rain": []},
   "year4_rooftop_door_inside_w192": {"space": "indoor", "window": [], "lights": [], "dust": null, "phone": null, "rain": []},
   "hagwon_street": {"space": "outdoor", "window": [], "lights": [], "dust": null, "phone": null, "rain": []},

@@ -228,7 +228,7 @@ static func collect(closed: int) -> void:
 		if id in ["storeSecond","deliverySecond","coverSecond"]: MetaProgression.unlock_achievement("second_place")
 	for raw in f.get(FLOW.STATE_KEY,{}).get("activity_receipts",{}).values():
 		if raw is Dictionary and raw.get("status") == "closed":
-			var prize := visit_award(raw.get("activity_id",""), raw)
+			var prize: String = visit_award(raw.get("activity_id",""), raw)
 			if not prize.is_empty(): MetaProgression.unlock_achievement(prize)
 
 
@@ -303,7 +303,7 @@ static func purchased(id: String) -> bool:
 static func _has_receipt(id: String) -> bool:
 	var ledger: Variant = GameState.flags.get(PURCHASES)
 	if not ledger is Dictionary: return false
-	var at := _purchase_turn(id,ledger.get(id))
+	var at: int = _purchase_turn(id,ledger.get(id))
 	return at > 0 and at <= GameState.turn
 
 

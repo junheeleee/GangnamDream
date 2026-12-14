@@ -656,7 +656,7 @@ func _observe_hidden(label: String, portrait_expected: bool = true) -> void:
 		_fail("%s: narrated/mixed speaker page exposed portrait name or lost loaded hidden contract" % label)
 	if portrait_expected:
 		if portrait_id.is_empty() or not is_instance_valid(portrait) \
-				or portrait.texture == null \
+				or not portrait.visible or portrait.texture == null \
 				or portrait.texture.resource_path != ImageRegistry.get_portrait(portrait_id) \
 				or not is_instance_valid(frame) or not frame.visible \
 				or bool(_story.get("_portrait_remote_inset")):
@@ -670,7 +670,7 @@ func _expected_hidden_portrait_id(event_id: String) -> String:
 	if event_id == TARGETS[0] or event_id == CUSTODY_ID:
 		return "player_tired"
 	if event_id == TARGETS[1]:
-		return "daeun_normal"
+		return "daeun_office"
 	if event_id in WEDDING_IDS:
 		return "daeun_wedding_night"
 	return ""

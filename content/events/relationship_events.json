@@ -2126,8 +2126,10 @@
   },
   {
     "id": "jiyeon_world_gap",
+    "background": "gangnam_rooftop_gathering",
+    "portrait": "jiyeon_normal",
     "title": "한지연의 세계에서",
-    "description": "한지연이 친구 모임에 데려갔다.\n\n강남 루프탑 바. 샴페인, 무심코 꺼내는 명품 지갑, 해외 여행 얘기.\n\n누군가 물었다. '직업이 어떻게 되세요?'\n\n한지연이 잠깐 봤다.",
+    "description": "지연이 친구들을 소개해 주겠다며 강남에 있는 루프탑 바로 데려갔다.\n\n누가 지갑을 꺼내는데, 지난달 월세가 먼저 떠올랐다. 맞은편에서는 벌써 다음 여행 얘기가 한창이었다.\n\n“그런데 무슨 일 하세요?”\n\n지연이 잔을 내려놓고 내 쪽을 봤다. 내가 입을 열 때까지 기다려 줬다.",
     "category": "relationship",
     "rarity": "uncommon",
     "weight": 8.0,
@@ -2162,7 +2164,9 @@
           }
         },
         "follow_up_event": "",
-      "result_text": "말하고 나니 이상하게 후련했다.\n\n집에 오는 길에 한지연이 말했다. '오늘 멋있었어.'\n'그게 멋있어요?'\n'그 자리에서 꾸미지 않는 사람 처음 봤어.'"
+      "result_portrait": "jiyeon_warm",
+        "result_paragraph_backgrounds": ["gangnam_rooftop_gathering", "gangnam_night", "gangnam_night", "gangnam_night", "gangnam_night"],
+        "result_text": "막상 얘기하고 나니 속이 다 시원했다.\n\n집에 가는 길, 신호를 기다리다 지연이 내 팔을 툭 쳤다.\n\n“오늘 좀 멋있었어.”\n\n“그게 멋있어요?”\n\n“응. 거기서 자기 얘기 그대로 하는 사람, 오빠가 처음이야.”"
       },
       {
         "text": "적당히 포장한다. 이 세계에서 살아남으려면.",
@@ -2179,14 +2183,18 @@
           }
         },
         "follow_up_event": "",
-      "result_text": "잘 넘어갔다.\n\n근데 한지연 차 안에서 지연이 말했다.\n'오늘 좀 불편했지?'\n아무 말도 못 했다. 한지연은 더 묻지 않았다."
+      "result_portrait": "jiyeon_cold",
+        "result_paragraph_backgrounds": ["gangnam_rooftop_gathering", "jiyeon_sedan_night", "jiyeon_sedan_night", "jiyeon_sedan_night"],
+        "result_text": "다들 고개를 끄덕였다. 다행이다 싶었다.\n\n지연의 차에 타고 한참 지나서야 지연이 먼저 말을 꺼냈다.\n\n“오늘 좀 불편했지?”\n\n대답이 안 나왔다. 지연은 더 묻지 않았다."
       }
     ]
   },
   {
     "id": "jiyeon_mother",
+    "background": "cafe",
+    "portrait": "jiyeon_normal",
     "title": "한지연 어머니",
-    "description": "한지연 어머니를 만났다.\n\n강남 카페. 한지연 어머니는 차를 한 모금 마시고 물었다.\n\n'가족은 뭘 하세요?'\n'본가는 지방이에요.'\n'어디요?'\n\n한지연이 테이블 밑에서 손을 잡았다.",
+    "description": "강남의 한 카페에서 지연의 어머니를 처음 만났다.\n\n지연의 어머니가 찻잔을 받침에 내려놓았다. 작은 소리였는데 꽤 크게 들렸다.\n\n“부모님은 서울에 사세요?”\n\n“아뇨, 본가는 지방에 있습니다.”\n\n“어디쯤이요?”\n\n테이블 아래로 지연이 내 손을 잡았다. 손끝이 나보다 차가웠다.",
     "category": "relationship",
     "rarity": "rare",
     "weight": 6.0,
@@ -2220,7 +2228,9 @@
           }
         },
         "follow_up_event": "",
-      "result_text": "한지연 어머니는 끝까지 표정을 바꾸지 않았다.\n\n헤어지고 한지연이 말했다.\n'엄마가 문자 했어. 오빠 눈빛이 좋대.'\n한지연이 웃었다. '엄마는 사람 볼 때 눈빛밖에 안 봐.'"
+      "result_portrait": "jiyeon_warm",
+        "result_paragraph_backgrounds": ["cafe", "street_rainy", "street_rainy", "street_rainy", "street_rainy"],
+        "result_text": "얘기를 다 듣고도 지연의 어머니는 처음과 같은 표정이었다.\n\n카페를 나와 어머니와 헤어지고 나서, 지연이 휴대폰을 내 쪽으로 기울였다.\n\n“엄마한테 문자 왔어. 오빠 눈빛이 좋대.”\n\n지연이 그제야 웃었다.\n\n“우리 엄마는 사람 볼 때 눈만 보거든.”"
       },
       {
         "text": "최대한 좋게 포장한다. 한지연을 위해.",
@@ -2236,7 +2246,9 @@
           }
         },
         "follow_up_event": "",
-      "result_text": "한지연 어머니는 커피를 다 마시고 자리에서 일어났다.\n\n나중에 한지연이 말했다.\n'엄마가 오빠 직업 물어봤어.'\n뭔가 더 말하려다 멈췄다."
+      "result_portrait": "jiyeon_cold",
+        "result_paragraph_backgrounds": ["cafe", "street_rainy", "street_rainy", "street_rainy"],
+        "result_text": "지연의 어머니는 남은 차를 다 마시고 자리에서 일어났다.\n\n어머니가 떠나고 둘만 남았다. 카페 앞에서 지연이 휴대폰을 꺼냈다.\n\n“엄마가 오빠 무슨 일 하냐고 또 물어봤어.”\n\n지연은 뭔가 더 말하려다 화면을 껐다."
       }
     ]
   },

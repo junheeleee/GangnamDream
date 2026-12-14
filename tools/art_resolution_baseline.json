@@ -37,7 +37,7 @@
     "heavy": 3.0,
     "severe": null
   },
-  "inventory_count": 405,
+  "inventory_count": 409,
   "counts": {
     "1080p": {
       "CG": {
@@ -48,7 +48,7 @@
         "severe": 11
       },
       "Portrait": {
-        "native": 106,
+        "native": 109,
         "light": 0,
         "medium": 0,
         "heavy": 0,
@@ -56,7 +56,7 @@
       },
       "Background": {
         "native": 1,
-        "light": 173,
+        "light": 174,
         "medium": 0,
         "heavy": 0,
         "severe": 0
@@ -71,7 +71,7 @@
         "severe": 30
       },
       "Portrait": {
-        "native": 45,
+        "native": 48,
         "light": 2,
         "medium": 59,
         "heavy": 0,
@@ -81,7 +81,7 @@
         "native": 1,
         "light": 0,
         "medium": 0,
-        "heavy": 173,
+        "heavy": 174,
         "severe": 0
       }
     }
@@ -966,6 +966,23 @@
       "scale": {
         "1080p": 1.5,
         "4k": 3.0
+      },
+      "band": {
+        "1080p": "light",
+        "4k": "heavy"
+      }
+    },
+    "assets/backgrounds/gangnam_rooftop_gathering.png": {
+      "kind": "Background",
+      "ids": [
+        "gangnam_rooftop_gathering"
+      ],
+      "width": 1585,
+      "height": 992,
+      "alpha": false,
+      "scale": {
+        "1080p": 1.2114,
+        "4k": 2.4227
       },
       "band": {
         "1080p": "light",
@@ -5836,6 +5853,23 @@
         "4k": "medium"
       }
     },
+    "assets/characters/npc_daeun_mom.png": {
+      "kind": "Portrait",
+      "ids": [
+        "eun_mom"
+      ],
+      "width": 1024,
+      "height": 1536,
+      "alpha": true,
+      "scale": {
+        "1080p": 0.5,
+        "4k": 1.0
+      },
+      "band": {
+        "1080p": "native",
+        "4k": "native"
+      }
+    },
     "assets/characters/npc_daeun_namsan.png": {
       "kind": "Portrait",
       "ids": [
@@ -6107,6 +6141,23 @@
       "band": {
         "1080p": "native",
         "4k": "medium"
+      }
+    },
+    "assets/characters/npc_father_borrowed_suit.png": {
+      "kind": "Portrait",
+      "ids": [
+        "father_borrowed_suit"
+      ],
+      "width": 1024,
+      "height": 1536,
+      "alpha": true,
+      "scale": {
+        "1080p": 0.5,
+        "4k": 1.0
+      },
+      "band": {
+        "1080p": "native",
+        "4k": "native"
       }
     },
     "assets/characters/npc_father_home.png": {
@@ -6591,6 +6642,23 @@
       "kind": "Portrait",
       "ids": [
         "jiyeon_home_window"
+      ],
+      "width": 1024,
+      "height": 1536,
+      "alpha": true,
+      "scale": {
+        "1080p": 0.5,
+        "4k": 1.0
+      },
+      "band": {
+        "1080p": "native",
+        "4k": "native"
+      }
+    },
+    "assets/characters/npc_jiyeon_mom.png": {
+      "kind": "Portrait",
+      "ids": [
+        "yeon_mom"
       ],
       "width": 1024,
       "height": 1536,

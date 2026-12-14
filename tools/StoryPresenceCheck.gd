@@ -40,6 +40,8 @@ func _run() -> void:
 		return
 	if not await _check_journeys():
 		return
+	if not await _check_ensemble():
+		return
 	if not await _check_in_person_reset():
 		return
 
@@ -51,7 +53,7 @@ func _run() -> void:
 	LocaleManager.language = _original_language
 	DataRegistry.reload()
 	await preload("res://tools/AudioMixClock.gd").stop_and_drain(get_tree())
-	print("STORY_PRESENCE_CHECK_OK father_memory=narrated phone=remote message=local casino_invite=remote casino_reply=internal casino_arrival=full hyunsu_message=remote hyunsu_meet=full memory=inset ktx=memory in_person=full en=clean locations=restore journeys=restore")
+	print("STORY_PRESENCE_CHECK_OK father_memory=narrated phone=remote message=local casino_invite=remote casino_reply=internal casino_arrival=full hyunsu_message=remote hyunsu_meet=full memory=inset ktx=memory in_person=full en=clean locations=restore journeys=restore ensemble=turns+visits+call_end")
 	get_tree().quit(0)
 
 func _check_narrated_father_memory_ko() -> bool:
@@ -483,6 +485,8 @@ func _check_journeys() -> bool:
 		["rel_family_visit_seoul", 0, 1, "goshiwon_hallway", "goshiwon_hallway"],
 		["rel_family_visit_seoul", 1, 2, "seoul_bus_terminal_departure", ""],
 		["rel_family_visit_seoul", 2, 0, "goshiwon_room", "room"],
+		["rel_family_visit_seoul_father_passed", 0, 1, "goshiwon_hallway", "goshiwon_hallway"],
+		["rel_family_visit_seoul_father_passed", 1, 2, "seoul_bus_terminal_departure", ""],
 		["father_missed_chance", 0, 2, "ktx_window", "train"],
 		["arc_36_father_comes_to_seoul", 0, 2, "apartment", "oneroom"],
 		["callback_declined_sangchul_deal_echo", 0, 1, "seoul_subway_platform_bench_w161", ""],
@@ -511,7 +515,13 @@ func _check_journeys() -> bool:
 					or BGMPlayer._current_ambience_key != sample[4] or not BGMPlayer._current_season_key.is_empty():
 				return _fail("Journey %s/%s: %s, %s" % [sample, language, _story._event_background_id, BGMPlayer._current_ambience_key])
 			var together: bool = sample[0] == "arc_jiyeon_year4_seoul" and (sample[1] == 0 or sample[2] == 1)
-			if _story._portrait_frame.visible != together or _story._communication_badge.visible \
+			var meeting: bool = str(sample[0]).begins_with("rel_family_visit_seoul") and sample[1] != 2
+			if meeting and (_story._visible_portrait_id != "mother" or _story._name_panel.visible):
+				return _fail("Family visit: mother is present, not the narrator")
+			var guests: Array = ["father_normal"] if meeting and not bereaved else []
+			if _story._ensemble.occupants != guests:
+				return _fail("Wrong family members %s/%s" % [sample, language])
+			if _story._portrait_frame.visible != (together or meeting) or _story._communication_badge.visible \
 					or _story._portrait_remote_inset or (sample[0] == "arc_jiyeon_year4_seoul" and _story._name_panel.visible != together):
 				return _fail("Stale companion or nameplate %s/%s" % [sample, language])
 		await _remove_story()
@@ -519,6 +529,57 @@ func _check_journeys() -> bool:
 			GameState.flags = flags.duplicate(true)
 	GameState.housing = housing
 	return true
+
+func _check_ensemble() -> bool:
+	GameState.turn = 152
+	_story = await _boot_story("jiyeon_mother")
+	if not _story:
+		return false
+	_story._set_auto_mode(false, false)
+	for name_id in ["", "", "yeon_mom", "player", "yeon_mom", ""]:
+		_story._finish_story_scene_transition()
+		if _story._direction_beat_waiting:
+			_story._finish_direction_beat()
+		_story._complete_typing()
+		var expected := str(ImageRegistry.get_person_info(name_id).get("name", ""))
+		if _story._ensemble.occupants != ["yeon_mom"] or _story._visible_portrait_id != "jiyeon_normal" \
+				or _story._dialogue_log_screen_name() != expected:
+			return _fail("Cafe voice or seats changed on %s" % name_id)
+		_story._on_advance()
+		await get_tree().process_frame
+	if not _story._showing_choices or _story._name_panel.visible or _story._ensemble.occupants != ["yeon_mom"]:
+		return _fail("Choice dock assigned a voice or emptied the cafe")
+	await _remove_story()
+	for sample in [
+		["jiyeon_mother", 0, 0, "jiyeon_normal", ["yeon_mom"], ""],
+		["jiyeon_mother", 0, 2, "jiyeon_normal", [], "jiyeon"],
+		["jiyeon_mother", 0, 3, "jiyeon_warm", [], ""],
+		["jiyeon_mother", 1, 2, "jiyeon_cold", [], "jiyeon"],
+		["arc_daeun_hometown_table_decision", 1, 0, "daeun_hometown_warm", ["eun_mom"], "daeun"],
+		["arc_daeun_hometown_table_decision", 1, 1, "", [], ""],
+		["arc_y3_hyunsu_verdict", 0, 1, "hyunsu", [], ""],
+		["arc_y3_hyunsu_verdict", 0, 2, "", [], ""],
+		["arc_y3_hyunsu_verdict", 1, 1, "", [], ""],
+	]:
+		_story = await _boot_story(sample[0])
+		if not _story:
+			return false
+		_story._restore_story_result({"pending_result_choice_index": sample[1],
+			"source_paragraph_index": sample[2], "source_text_progress": 0.0})
+		for lang in ["ko", "en", "ko"]:
+			_story._finish_story_scene_transition()
+			_story._set_story_language(lang)
+			var remote: bool = sample[3] == "hyunsu"
+			var expected := str(ImageRegistry.get_person_info(sample[5]).get("name", ""))
+			if _story._ensemble.occupants != sample[4] or _story._visible_portrait_id != sample[3] \
+					or _story._communication_badge.visible != remote or _story._portrait_remote_inset != remote \
+					or _story._dialogue_log_screen_name() != expected:
+				return _fail("Resume %s/%s got %s, %s, %s" % [sample, lang,
+					_story._ensemble.occupants, _story._visible_portrait_id, _story._dialogue_log_screen_name()])
+		await _remove_story()
+	GameState.turn = 1
+	return true
+
 
 func _boot_story(event_id: String) -> Node:
 	GameState.pending_story_queue = [event_id]

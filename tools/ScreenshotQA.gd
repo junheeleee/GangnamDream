@@ -7796,6 +7796,18 @@ func _shot_chapter5_finale_ending_people(
 		if general_profile else "10_ending_people_signature_then_apology")
 	await _save(prefix + shot_suffix)
 	await _dispose_main_game()
+	# The last capture can end mid-crossfade with an ending stinger playing.
+	# Only release the test scene's audio once the final image is on disk.
+	BGMPlayer.stop()
+	await AudioManager.drain_pending_timers_for_exit()
+	for player in AudioManager._pool:
+		if player is AudioStreamPlayer:
+			player.stop()
+			player.stream = null
+	var since_mix := maxf(0.0, AudioServer.get_time_since_last_mix())
+	var next_mix := maxf(0.0, AudioServer.get_time_to_next_mix())
+	await get_tree().create_timer(clampf(since_mix + 2.0 * next_mix + 0.025, 0.025, 0.25)).timeout
+	await get_tree().process_frame
 
 func _assert_chapter5_finale_ending_people_surface(
 		ending_id: String, outbound_choice: int,
@@ -8144,8 +8156,9 @@ func _assert_chapter5_w207_daeun_cafe_result(
 			or expected_portrait_path.is_empty() \
 			or actual_portrait_path != expected_portrait_path \
 			or not is_instance_valid(portrait_frame) or not portrait_frame.visible \
-			or not is_instance_valid(name_panel) or not name_panel.visible \
-			or not is_instance_valid(name_tag) or name_tag.text != expected_name \
+			or not is_instance_valid(name_panel) or not is_instance_valid(name_tag) \
+			or name_panel.visible != (story._story_source_paragraph_index(story._para_index) == 1) \
+			or (name_panel.visible and name_tag.text != expected_name) \
 			or str(BGMPlayer.get("_current_ambience_key")) != "cafe":
 		_fail("W207 result did not switch meeting/Sangchul to cafe/Daeun live: %s." % [
 			str({
@@ -8170,6 +8183,14 @@ func _assert_chapter5_w230_staged_cafe_surface(
 	var actual_portrait_path := (
 		portrait.texture.resource_path
 		if is_instance_valid(portrait) and portrait.texture != null else "")
+	var source: int = story._story_source_paragraph_index(story._para_index)
+	var voice := ""
+	if not story._showing_choices and not story._pending_after_result:
+		var distance: int = story._story_source_paragraph_count() - source
+		voice = "daeun" if distance == 2 else ("minseo" if distance == 1 else "")
+	elif story._pending_after_result and story._pending_result_choice_index == 1 and source == 0:
+		voice = "minseo"
+	var expected := str(ImageRegistry.get_person_info(voice).get("name", ""))
 	if str(current.get("background", "")) != expected_background \
 			or not str(current.get("portrait", "")).is_empty() \
 			or current.has("cg") \
@@ -8186,7 +8207,7 @@ func _assert_chapter5_w230_staged_cafe_surface(
 			or actual_background_path != "res://assets/backgrounds/finale_cafe_rear_papers_v1.png" \
 			or not actual_portrait_path.is_empty() \
 			or not is_instance_valid(portrait_frame) or portrait_frame.visible \
-			or (is_instance_valid(name_panel) and name_panel.visible) \
+			or not is_instance_valid(name_panel) or story._dialogue_log_screen_name() != expected \
 			or not BGMPlayer._current_ambience_key.is_empty() or BGMPlayer._ambience_player.playing \
 			or not BGMPlayer._current_human_ambience_key.is_empty() or BGMPlayer._human_ambience_player.playing \
 			or not BGMPlayer._current_season_key.is_empty() or BGMPlayer._season_player.playing:

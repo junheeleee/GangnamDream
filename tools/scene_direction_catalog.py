@@ -89,6 +89,7 @@ CITY_LIGHT_BACKGROUNDS = {
     "namsan_tower",
     "namsan_observation_deck",
     "rooftop_night",
+    "gangnam_rooftop_gathering",
     "gangnam_night",
 }
 DYNAMIC_BACKGROUNDS = {"current_housing", "current_workplace"}

@@ -715,6 +715,128 @@ def validate_speech_contract(
     )
 
 
+def validate_dialogue_staging(staging, rules, events, english, errors):
+    """Validate source blocks in all five scripts. Never infer voices from quotes."""
+    if not isinstance(staging, dict) or not staging:
+        errors.append("dialogue_staging must own a nonempty score")
+        return
+    registry = (ROOT / "autoloads/ImageRegistry.gd").read_text(encoding="utf-8")
+    people = set(re.findall(r'^\s*"(\w+)":\s*\{"name":', registry, re.M))
+    portraits = dict(re.findall(r'^\s*"(\w+)":\s*"res://(assets/characters/[^"]+)"', registry, re.M))
+    locations = load_json(ROOT / "content/meta/scene_presence.json")
+    languages = {"ko": events, "en": english}
+    for lang in ("ja", "zh-CN", "zh-TW"):
+        languages[lang] = load_overlay_events(EVENT_DIR.with_name("events_" + lang))
+
+    def person(portrait):
+        return next((k for k in people if portrait == k or portrait.startswith(k + "_")), "")
+
+    def check(key, phase, section, count, main, channel, cast, event, choice, nested=False):
+        if not isinstance(section, dict) or not isinstance(section.get("lines"), list):
+            errors.append(f"{key}: missing lines")
+            return
+        lines = section["lines"]
+        allowed = {"lines", "guests", "offstage", "inserts", "voices"}
+        if not nested:
+            allowed.update({"variants", "readings", "preface", "react_at", "hang_up"})
+        if set(section) - allowed or len(lines) != count or not count:
+            errors.append(f"{key}: unknown cue or wrong source count {len(lines)}/{count}")
+            return
+        seats = section.get("guests", [[] for _ in lines])
+        if not isinstance(seats, list) or len(seats) != count:
+            errors.append(f"{key}: guest row count must match lines")
+            return
+        spoken = section.get("voices", [])
+        if not isinstance(spoken, list) or any(not isinstance(v, str) or v not in people for v in spoken):
+            errors.append(f"{key}: unregistered off-camera voice")
+            return
+        missing = section.get("offstage", [])
+        inserts = section.get("inserts", [])
+        if not isinstance(missing, list) or any(type(i) is not int or not 0 <= i < count for i in missing):
+            errors.append(f"{key}: invalid offstage index")
+            return
+        if not isinstance(inserts, list) or any(not isinstance(bg, str) or bg not in locations for bg in inserts):
+            errors.append(f"{key}: unknown insert")
+        if "preface" in section and (section["preface"] is not True or phase != "body" or "guests" in section):
+            errors.append(f"{key}: prefaces only apply to unchanged final prose")
+        for cut in ("hang_up", "react_at"):
+            if cut not in section:
+                continue
+            at = section[cut]
+            if not choice or type(at) is not int or not 0 < at < count:
+                errors.append(f"{key}: invalid result cut {cut}")
+            elif cut == "hang_up" and (channel not in REMOTE_CHANNELS or any(lines[at:])):
+                errors.append(f"{key}: invalid hang-up or speech after disconnect")
+            elif cut == "react_at" and (not choice.get("result_portrait")
+                    or person(choice["result_portrait"]) != person(event.get("portrait", ""))):
+                errors.append(f"{key}: reaction must keep the actor")
+        for i, (speaker, row) in enumerate(zip(lines, seats)):
+            if not isinstance(row, list) or len(row) > 2 or any(
+                not isinstance(p, str) or p not in portraits or not (ROOT / portraits[p]).is_file() for p in row
+            ):
+                errors.append(f"{key}/{i}: invalid seat or missing portrait")
+                continue
+            here = {person(p) for p in row}
+            if row and (channel != "in_person" or i in missing or not main or "" in here
+                        or main in here or len(here) != len(row)
+                        or ("father_passed" in key and "father" in here)):
+                errors.append(f"{key}/{i}: conflicting or absent scene occupants")
+            if speaker and (not isinstance(speaker, str) or speaker not in people
+                            or speaker not in (here | cast | set(spoken) | {main, "player"})
+                            or (i in missing and speaker == main)
+                            or (channel in REMOTE_CHANNELS and speaker not in {main, "player"})):
+                errors.append(f"{key}/{i}: invalid speaker {speaker!r}")
+            if not isinstance(speaker, str):
+                errors.append(f"{key}/{i}: use an empty string for narration")
+        if nested:
+            return
+        for label in ("variants", "readings"):
+            variants = section.get(label, {})
+            if not isinstance(variants, dict):
+                errors.append(f"{key}: invalid {label}")
+                continue
+            for tag, other in variants.items():
+                if label == "variants" and tag.isdigit() and int(tag) != count:
+                    expected = int(tag)
+                elif label == "readings" and tag in {"orthodox", "unorthodox"} and phase == "body":
+                    sizes = {len(t[event["id"]].get("description_" + tag, "").split("\n\n"))
+                             for t in languages.values() if t.get(event["id"], {}).get("description_" + tag)}
+                    if len(sizes) != 1:
+                        errors.append(f"{key}: disagreeing route readings {tag}")
+                        continue
+                    expected = sizes.pop()
+                else:
+                    errors.append(f"{key}: unknown {label} {tag}")
+                    continue
+                check(key + "." + tag, phase, other, expected, main, channel, cast, event, choice, True)
+
+    for event_id, parts in staging.items():
+        event = events.get(event_id, {})
+        if not event or not isinstance(parts, dict) or "body" not in parts:
+            errors.append(f"dialogue_staging.{event_id}: missing event or body")
+            continue
+        presentation = rules.get(event_id, {}).get("presentation", {})
+        for phase, section in parts.items():
+            key = f"dialogue_staging.{event_id}.{phase}"
+            if phase != "body" and (not phase.isdigit() or int(phase) >= len(event.get("choices", []))):
+                errors.append(f"{key}: unknown choice")
+                continue
+            choice = {} if phase == "body" else event["choices"][int(phase)]
+            channel = presentation.get("result_channels", {}).get(phase, presentation.get("channel", "in_person"))
+            counts = {}
+            for lang, corpus in languages.items():
+                translated = corpus.get(event_id, {})
+                choices = translated.get("choices", [])
+                text = translated.get("description") if phase == "body" else (
+                    choices[int(phase)].get("result_text") if len(choices) > int(phase) else "")
+                counts[lang] = len(text.split("\n\n")) if text else 0
+            if len(set(counts.values())) != 1:
+                errors.append(f"{key}: source positions differ {counts}")
+            main = person(choice.get("result_portrait", event.get("portrait", "")))
+            check(key, phase, section, counts["ko"], main, channel,
+                  set(presentation.get("participants", [])), event, choice)
+
+
 def main() -> int:
     errors: list[str] = []
     events, event_errors = load_events()
@@ -762,6 +884,7 @@ def main() -> int:
         errors.append("events must be an object")
         rules = {}
     events_en = load_overlay_events(EVENT_EN_DIR)
+    validate_dialogue_staging(ledger.get("dialogue_staging"), rules, events, events_en, errors)
     raw_jobs = load_json(JOBS_PATH)
     job_ids = {
         str(job.get("id", ""))
@@ -1425,7 +1548,7 @@ def main() -> int:
         "STORY_CONSISTENCY_AUDIT_OK "
         f"events={len(events)} ledger={len(rules)} ({ledger_percent:.1f}%) "
         f"logic={logic_contracts} remote={remote_contracts} "
-        f"speech={speech_contracts} speaker_references={speaker_references} "
+        f"staged={len(ledger['dialogue_staging'])} speech={speech_contracts} speaker_references={speaker_references} "
         f"choice_scoped_speakers={speech_choice_scoped} "
         f"producerless={speech_producerless} "
         f"common_references={speech_common_references} "

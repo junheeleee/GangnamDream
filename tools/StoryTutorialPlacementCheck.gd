@@ -1,5 +1,5 @@
 extends Node
-## The prologue must remain a continuous dramatic scene. System teaching belongs to the AP hub.
+## The prologue must remain a continuous dramatic scene. System teaching belongs in the regular play tutorial.
 
 const STORY_MODE_PATH := "res://scenes/StoryMode.tscn"
 const CORE_LOOP := preload("res://systems/DemoCoreLoopV2.gd")
@@ -73,22 +73,22 @@ func _run() -> void:
 		"stats tutorial survived into the follow-up scene")
 
 	var slides: Array = TutorialOverlay._get_slides("main_game")
-	var dashboard_copy := ""
-	for slide_value in slides:
-		var slide: Dictionary = slide_value
-		if str(slide.get("title", "")) == "대시보드 읽는 법":
-			dashboard_copy = str(slide.get("body", ""))
-	_expect(not dashboard_copy.is_empty(), "first AP tutorial lost its dashboard slide")
-	_expect(dashboard_copy.contains("자산") and dashboard_copy.contains("건강") \
-		and dashboard_copy.contains("정신력"),
-		"first AP tutorial no longer explains the three visible resources")
+	# These slides are now shared with the life-path guide. Match their stable
+	# icons and check the actual instructions a player reads after the prologue.
+	var money_copy := ""
 	var weekly_copy := ""
-	for slide_value in slides:
-		var slide: Dictionary = slide_value
-		if str(slide.get("title", "")) == "한 주의 흐름":
-			weekly_copy = str(slide.get("body", ""))
-	_expect(weekly_copy.contains("세 가지 길") and weekly_copy.contains("하나를 확정"),
-		"first AP tutorial does not teach the current one-commitment week")
+	for slide in slides:
+		match str(slide.get("icon", "")):
+			"invest":
+				money_copy = str(slide.get("body", ""))
+			"ap":
+				weekly_copy = str(slide.get("body", ""))
+	_expect(money_copy.contains("순자산") and money_copy.contains("현금") \
+		and money_copy.contains("월세") and money_copy.contains("월말 잔액"),
+		"first money tutorial must distinguish spendable cash and projected expenses")
+	_expect(weekly_copy.contains("한 주에 다섯 번까지") and money_copy.contains("주 5회는 선택") \
+		and weekly_copy.contains("쉬어 간 저녁"),
+		"weekly guide must explain optional shifts and free evenings")
 	_expect(not weekly_copy.contains("AP가 남아도") and not weekly_copy.contains("행동 포인트(AP)를 써서"),
 		"first AP tutorial still teaches the retired multi-spend AP loop")
 

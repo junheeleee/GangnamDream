@@ -334,11 +334,14 @@ python3 tools/generate_mod_manifest.py --check
 | background | `cafe` | `backgrounds/cafe_seoul.png` | 1280x800 |
 | background | `casino` | `backgrounds/casino_interior.png` | 1280x800 |
 | background | `changwon_family_stairwell` | `backgrounds/changwon_family_stairwell_v1.png` | 1280x800 |
+| background | `changwon_holiday_table_three` | `backgrounds/changwon_holiday_table_three.png` | 1587x991 |
+| background | `changwon_holiday_table_two` | `backgrounds/changwon_holiday_table_two.png` | 1587x991 |
 | background | `changwon_home_medication_table` | `backgrounds/changwon_home_medication_table_v1.png` | 1584x990 |
 | background | `changwon_hospital_room_empty` | `backgrounds/changwon_hospital_room_empty.png` | 1280x800 |
 | background | `changwon_station_arrival_gate` | `backgrounds/changwon_station_arrival_gate_v1.png` | 1584x990 |
 | background | `cherry_blossom_path` | `backgrounds/cherry_blossom_path.png` | 1672x941 |
 | background | `chuseok_highway` | `backgrounds/chuseok_highway.png` | 1672x941 |
+| background | `coin_karaoke_booth` | `backgrounds/coin_karaoke_booth.png` | 1586x992 |
 | background | `company_dinner_restaurant` | `backgrounds/company_dinner_restaurant.png` | 1672x941 |
 | background | `concert_hall_night` | `backgrounds/concert_hall_night.png` | 1280x800 |
 | background | `convenience_delivery_cart` | `backgrounds/convenience_delivery_cart_evening.png` | 1586x992 |
@@ -367,6 +370,7 @@ python3 tools/generate_mod_manifest.py --check
 | background | `gangnam_boulevard_final_notebook` | `backgrounds/gangnam_boulevard_final_notebook_v1.png` | 1584x990 |
 | background | `gangnam_boulevard_winter_dusk` | `backgrounds/gangnam_boulevard_winter_dusk.png` | 1280x800 |
 | background | `gangnam_day` | `backgrounds/gangnam_day.png` | 1280x800 |
+| background | `gangnam_rooftop_gathering` | `backgrounds/gangnam_rooftop_gathering.png` | 1585x992 |
 | background | `gangnam_station` | `backgrounds/gangnam_station_exit.png` | 1280x800 |
 | background | `goshiwon_hallway` | `backgrounds/goshiwon_hallway.png` | 3840x2400 |
 | background | `goshiwon_moveout_wet_street` | `backgrounds/goshiwon_moveout_wet_street_v1.png` | 1584x990 |
@@ -388,13 +392,15 @@ python3 tools/generate_mod_manifest.py --check
 | background | `hospital_outpatient_cashier_w161` | `backgrounds/hospital_outpatient_cashier_w161_v1.png` | 1584x990 |
 | background | `hotel_lounge_night` | `backgrounds/hotel_lounge_night.png` | 1584x990 |
 | background | `hyunsu_exam_room` | `backgrounds/hyunsu_exam_room_v2.png` | 1584x990 |
+| background | `intercity_coach_window` | `backgrounds/intercity_coach_window.png` | 1586x992 |
 | background | `meeting_night` | `backgrounds/investment_meeting.png` | 1280x800 |
-| background | `investment`, `investment_phone`, `trading` | `backgrounds/investment_phone.png` | 1280x800 |
+| background | `investment`, `investment_phone`, `trading` | `backgrounds/investment_phone.png` | 1587x991 |
 | background | `jeongseon_casino_entrance` | `backgrounds/jeongseon_casino_entrance.png` | 1280x800 |
 | background | `jeongseon_casino_exterior` | `backgrounds/jeongseon_casino_exterior.png` | 1280x800 |
 | background | `jiyeon_newlywed_home` | `backgrounds/jiyeon_newlywed_home_night.png` | 1280x800 |
 | background | `jiyeon_sedan_first_snow` | `backgrounds/jiyeon_sedan_first_snow_interior.png` | 1280x800 |
 | background | `jiyeon_sedan_night` | `backgrounds/jiyeon_sedan_night_interior.png` | 1280x800 |
+| background | `jiyeon_seoul_cafe_two_coffees` | `backgrounds/jiyeon_seoul_cafe_two_coffees.png` | 1586x992 |
 | background | `jjimjilbang` | `backgrounds/jjimjilbang.png` | 1672x941 |
 | background | `ktx_changwon_first_train_predawn` | `backgrounds/ktx_changwon_first_train_predawn.png` | 1280x800 |
 | background | `ktx_changwon_winter_night_w188` | `backgrounds/ktx_changwon_winter_night_w188_v1.png` | 1584x990 |
@@ -441,6 +447,9 @@ python3 tools/generate_mod_manifest.py --check
 | background | `seoul_bus_terminal_departure` | `backgrounds/seoul_bus_terminal_departure_v1.png` | 1584x990 |
 | background | `seoul_bus_terminal_night` | `backgrounds/seoul_bus_terminal_night.png` | 1280x800 |
 | background | `cold_snap_street` | `backgrounds/seoul_cold_snap_street.png` | 1280x800 |
+| background | `seoul_express_terminal_holiday` | `backgrounds/seoul_express_terminal_holiday.png` | 1586x992 |
+| background | `seoul_neighborhood_market` | `backgrounds/seoul_neighborhood_market.png` | 1586x992 |
+| background | `seoul_omakase_counter` | `backgrounds/seoul_omakase_counter.png` | 1586x992 |
 | background | `street_rainy` | `backgrounds/seoul_rainy_street.png` | 1280x800 |
 | background | `seoul_station_convenience_w161` | `backgrounds/seoul_station_convenience_w161_v1.png` | 1584x990 |
 | background | `seoul_station_first_ktx_predawn` | `backgrounds/seoul_station_first_ktx_predawn.png` | 1280x800 |
@@ -453,6 +462,9 @@ python3 tools/generate_mod_manifest.py --check
 | background | `seoul_subway_platform_bench_w161` | `backgrounds/seoul_subway_platform_bench_w161_v1.png` | 1584x990 |
 | background | `seoul_subway_stopped_w161` | `backgrounds/seoul_subway_stopped_w161_v1.png` | 1584x990 |
 | background | `seoul_subway_transfer_passage` | `backgrounds/seoul_subway_transfer_passage_v1.png` | 1584x990 |
+| background | `trip_map` | `backgrounds/seoul_trip_map.png` | 1586x992 |
+| background | `trip_myeongdong` | `backgrounds/seoul_trip_myeongdong.png` | 1586x992 |
+| background | `trip_seongsu` | `backgrounds/seoul_trip_seongsu.png` | 1586x992 |
 | background | `showhome_reception` | `backgrounds/showhome_reception.png` | 1536x960 |
 | background | `sinchon_bus_stop_after_rain_night` | `backgrounds/sinchon_bus_stop_after_rain_night.png` | 1280x800 |
 | background | `sinchon_bus_stop_distant_bus_night` | `backgrounds/sinchon_bus_stop_distant_bus_night.png` | 1280x800 |
@@ -464,6 +476,7 @@ python3 tools/generate_mod_manifest.py --check
 | background | `sinchon_offer_cafe_two_coffees` | `backgrounds/sinchon_offer_cafe_two_coffees.png` | 1280x800 |
 | background | `sinchon_offer_sedan_rain` | `backgrounds/sinchon_offer_sedan_rain.png` | 1280x800 |
 | background | `sinchon_offer_station_approach_rain` | `backgrounds/sinchon_offer_station_approach_rain.png` | 1280x800 |
+| background | `station_claw_arcade` | `backgrounds/station_claw_arcade.png` | 1586x992 |
 | background | `street`, `street_day` | `backgrounds/street_seoul_day.png` | 1280x800 |
 | background | `subway_station_coin_lockers` | `backgrounds/subway_station_coin_lockers.png` | 1280x800 |
 | background | `subway_station_lost_found` | `backgrounds/subway_station_lost_found.png` | 1280x800 |
@@ -594,6 +607,8 @@ python3 tools/generate_mod_manifest.py --check
 | portrait | `player_part_time_y5` | `characters/main_character_part_time_y5.png` | 1024x1536 |
 | portrait | `player_shocked` | `characters/main_character_shocked.png` | 512x768 |
 | portrait | `player_hollow`, `player_sad`, `player_tired` | `characters/main_character_tired.png` | 512x768 |
+| portrait | `player_tired_y3` | `characters/main_character_tired_y3.png` | 1024x1536 |
+| portrait | `player_tired_y5` | `characters/main_character_tired_y5.png` | 1024x1536 |
 | portrait | `player_romance_casual`, `player_unemployed` | `characters/main_character_unemployed.png` | 512x768 |
 | portrait | `player_unemployed_y3` | `characters/main_character_unemployed_y3.png` | 1024x1536 |
 | portrait | `player_unemployed_y5` | `characters/main_character_unemployed_y5.png` | 1024x1536 |
@@ -612,6 +627,7 @@ python3 tools/generate_mod_manifest.py --check
 | portrait | `daeun_home_hurt` | `characters/npc_daeun_home_hurt.png` | 1024x1536 |
 | portrait | `daeun_hometown_warm` | `characters/npc_daeun_hometown_warm.png` | 512x768 |
 | portrait | `daeun_hometown_worried` | `characters/npc_daeun_hometown_worried.png` | 512x768 |
+| portrait | `eun_mom` | `characters/npc_daeun_mom.png` | 1024x1536 |
 | portrait | `daeun_namsan` | `characters/npc_daeun_namsan.png` | 512x768 |
 | portrait | `daeun_normal_y3` | `characters/npc_daeun_normal_y3.png` | 1024x1536 |
 | portrait | `daeun_normal_y5` | `characters/npc_daeun_normal_y5.png` | 1024x1536 |
@@ -628,6 +644,7 @@ python3 tools/generate_mod_manifest.py --check
 | portrait | `daeun_venue_relief` | `characters/npc_daeun_venue_relief.png` | 1024x1536 |
 | portrait | `daeun_wedding_night` | `characters/npc_daeun_wedding_night.png` | 512x768 |
 | portrait | `father_normal`, `father_proud` | `characters/npc_father.png` | 512x768 |
+| portrait | `father_borrowed_suit` | `characters/npc_father_borrowed_suit.png` | 1024x1536 |
 | portrait | `father_home` | `characters/npc_father_home.png` | 512x768 |
 | portrait | `father_home_weak` | `characters/npc_father_home_weak.png` | 512x768 |
 | portrait | `father_home_y3` | `characters/npc_father_home_y3.png` | 1024x1536 |
@@ -657,6 +674,7 @@ python3 tools/generate_mod_manifest.py --check
 | portrait | `jiyeon_home_boundary` | `characters/npc_jiyeon_home_boundary.png` | 1024x1536 |
 | portrait | `jiyeon_home_hesitate` | `characters/npc_jiyeon_home_hesitate.png` | 1024x1536 |
 | portrait | `jiyeon_home_window` | `characters/npc_jiyeon_home_window.png` | 1024x1536 |
+| portrait | `yeon_mom` | `characters/npc_jiyeon_mom.png` | 1024x1536 |
 | portrait | `jiyeon_namsan` | `characters/npc_jiyeon_namsan.png` | 512x768 |
 | portrait | `jiyeon_narrow_door` | `characters/npc_jiyeon_narrow_door.png` | 512x768 |
 | portrait | `jiyeon_narrow_room` | `characters/npc_jiyeon_narrow_room.png` | 512x768 |

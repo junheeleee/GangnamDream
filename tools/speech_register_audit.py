@@ -129,20 +129,20 @@ CONTRACTS: dict[str, dict[str, Any]] = {
     "jiyeon_world_gap": {
         "file": "relationship_events.json",
         "required": [
-            "오늘 멋있었어.",
+            "오늘 좀 멋있었어.",
             "그게 멋있어요?",
             "오늘 좀 불편했지?",
         ],
         "forbidden": [
-            "오늘 멋있었어요.",
+            "오늘 멋있었어요.", "오늘 좀 멋있었어요.",
             "그게 멋있어?",
             "오늘 좀 불편했죠?",
         ],
     },
     "jiyeon_mother": {
         "file": "relationship_events.json",
-        "required": ["엄마가 문자 했어.", "엄마가 오빠 직업 물어봤어."],
-        "forbidden": ["엄마가 문자 했어요.", "엄마가 당신 직업 물어봤어요."],
+        "required": ["엄마한테 문자 왔어. 오빠 눈빛이 좋대.", "엄마가 오빠 무슨 일 하냐고 또 물어봤어."],
+        "forbidden": ["엄마가 문자 했어요.", "엄마가 당신 직업 물어봤어요.", "엄마한테 문자 왔어요.", "또 물어봤어요."],
     },
     "jiyeon_gangnam_moment": {
         "file": "relationship_events.json",

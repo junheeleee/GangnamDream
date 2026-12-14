@@ -780,7 +780,7 @@ func _on_sub_game_closed() -> void:
 			GameState.flags["jeongseon_session_loss"] = false
 			GameState.flags["jeongseon_session_win"] = false
 		_session_rounds += rounds
-		var net := roundi(summary.get("net",0))
+		var net: int = roundi(summary.get("net",0))
 		if net > _table_peaks.get(_active_game_id,0):
 			_table_peaks[_active_game_id] = net
 		if not _active_game_id.is_empty() and not _session_games.has(_active_game_id):

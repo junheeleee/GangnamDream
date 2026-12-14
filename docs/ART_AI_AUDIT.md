@@ -196,7 +196,11 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 | Kind | Asset | Registry IDs | Raster | Alpha | Hash | Verdict | Review |
 |---|---|---|---:|:---:|:---:|:---:|---|
 | CG | `assets/cg/story/notebook_first_line_v1.png` | `cg_notebook_first_line` | 1586x992 | no | `797bff60ee90` | PASS-B | Codex · KO 수첩 문단/첫 청구서 1280×800 대조. 오른쪽 검은 관절등과 왼쪽 침구, 첫 줄의 오른손 펜끝을 확인. |
+| Portrait | `assets/characters/npc_father_borrowed_suit.png` | `father_borrowed_suit` | 1024x1536 | yes | `80a973de6f70` | PASS-B | 12/14 에이전트 원화·게임 화면 대조. `father_normal`에서 상견례용 빌린 양복. |
+| Portrait | `assets/characters/npc_daeun_mom.png` | `eun_mom` | 1024x1536 | yes | `eef10fdaf05a` | PASS-B | 12/14 에이전트 원화·게임 화면 대조. 기준 `npc_daeun_hometown_warm·npc_mother`. 여름 본가 식탁, 회청색 꽃무늬 옷. |
+| Portrait | `assets/characters/npc_jiyeon_mom.png` | `yeon_mom` | 1024x1536 | yes | `2ae251919b2a` | PASS-B | 12/14 에이전트 원화·게임 화면 대조. 기준 `npc_jiyeon_normal_y3·npc_mother`. 58세, 진주 귀걸이와 자주색 재킷. 딸과 마주 보는 시선. |
 | Portrait | `assets/characters/npc_daeun_regular_offduty_v1.png` | `daeun_regular_offduty` | 1024x1536 | yes | `12d60a9b1419` | PASS-B | 12/14 비저자 에이전트 · 남색 니트와 청바지, 웃음 컷의 머리 비율과 주머니 경계 대조. |
+| Background | `assets/backgrounds/gangnam_rooftop_gathering.png` | `gangnam_rooftop_gathering` | 1585x992 | no | `c1ff18ed41e0` | PASS-B | 12/14 에이전트 원화·게임 화면 대조. 기준 `hotel_lounge_night·rooftop_night`. 루프탑 모임. 화단 너머 소파에 앉은 친구들과 지연 자리 분리. |
 | Background | `assets/backgrounds/changwon_holiday_table_three.png` | `changwon_holiday_table_three` | 1587x991 | no | `c6c19f895798` | PASS-B | 12/14 에이전트 원화·게임 화면 대조. 기준 `dad_house`. 현관·옷·소파·TV, 밥과 수저 세 벌. |
 | Background | `assets/backgrounds/changwon_holiday_table_two.png` | `changwon_holiday_table_two` | 1587x991 | no | `7f75feeb65aa` | PASS-B | 12/14 에이전트 원화·게임 화면 대조. 기준 `changwon_holiday_table_three`. 같은 구도에서 안쪽 한 자리만 빈 상. |
 | Background | `assets/backgrounds/seoul_express_terminal_holiday.png` | `seoul_express_terminal_holiday` | 1586x992 | no | `1f3d1199e71c` | PASS-B | 12/14 에이전트 원화·게임 화면 대조. 기준 `seoul_bus_terminal_night`. 설 대합실, 실내 가족과 유리창 너머 차도·버스 분리. |
@@ -590,9 +594,9 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 | Portrait | `assets/characters/npc_daeun_home_calculator.png` | `daeun_home_calculator` | 1024x1536 | yes | `c67d1eadb701` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
 | Portrait | `assets/characters/npc_daeun_venue_relief.png` | `daeun_venue_relief` | 1024x1536 | yes | `25e3722acb84` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
 
-Inventory: 157 CG / 106 portraits / 174 backgrounds / 437 total.
+Inventory: 157 CG / 109 portraits / 175 backgrounds / 441 total.
 
-2026-12-14 개발본 ImageRegistry의 경로 기준이다. 위 전수표는 375행이다. 화면용 보조 그림 한 장을 포함하고, 사진용 시트 26장, 서울 활동용 시트 한 장, 연차용 시트 33장과 부부 스케치 3장은 별도다. 서울 산책 16컷과 활동 4개, 연인 사진 32컷, 기록 기념사진 8컷은 실제 게임에서 시트의 각 영역을 따로 불러온다.
+2026-12-14 개발본 ImageRegistry의 경로 기준이다. 위 전수표는 379행이다. 화면용 보조 그림 한 장을 포함하고, 사진용 시트 26장, 서울 활동용 시트 한 장, 연차용 시트 33장과 부부 스케치 3장은 별도다. 서울 산책 16컷과 활동 4개, 연인 사진 32컷, 기록 기념사진 8컷은 실제 게임에서 시트의 각 영역을 따로 불러온다.
 
 서울 산책은 기존 한강·성수·명동·강남·남산의 그림과 대조한 AI 생성 원화 4장이다. 각 1536×1024 시트에서 4칸을 분리해 보여 준다. 독립 시각 검수 `visual_review`가 원본 16컷과 적용 화면을 확인했다. 원화 SHA-256 앞 10자는 한강 `fc6294c8cc`, 도심 `4107cdd642`, 북쪽 `cc7909aac5`, 남쪽 `006edfcf7d`다. 명동 아래 인쇄 흔적은 표시 영역에서 제외하고 겨울밤 문구를 보정해 재확인했다. 실제 출력은 엽서 크기다. 해상도 기준의 확대 부담은 유지한다.
 
@@ -688,16 +692,18 @@ Inventory: 157 CG / 106 portraits / 174 backgrounds / 437 total.
 
 ### 동석과 화자
 
-[~] 착수 — 844 C6 본편. 동석·청자 반응·발화·자리 이동과 통신 구분, 지연 어머니 초상 및 검증. 만지는 파일: CLAUDE.md, docs/WORK_LOG.md, docs/CODEX_QUEUE.md, docs/queue_active/ORDER-844.md, docs/ART_AI_AUDIT.md, docs/STORY_CONSISTENCY_SYSTEM.md, autoloads/ImageRegistry.gd, scenes/StoryMode.gd, assets/event_visual_contracts.json, assets/scene_audio_manifest.json, assets/scene_direction_manifest.json, content/meta/story_rules.json, content/meta/scene_presence.json, content/meta/exposed_event_state_contracts.json, content/meta/scene_presuppositions.json, content/meta/full_game_localization.json, content/meta/release_content_inventory.json, docs/CONTENT_RATING_INVENTORY.md, tools/scene_direction_catalog.py, tools/art_resolution_baseline.json, tools/StoryPresenceCheck.gd, tools/event_visual_contract_check.py, tools/ScreenshotQA.gd, content/meta/story_map.json, tools/story_consistency_audit.py, tools/StoryDialogueHistoryCheck.gd, tools/StoryBackgroundContextCheck.gd, tools/peak_scene_chain_audit.py, scenes/fx/StoryPresence.gd, scenes/fx/StoryEnsemble.gd, scenes/fx/StoryEnsemble.gd.uid, assets/characters/npc_jiyeon_mom.png, assets/characters/npc_jiyeon_mom.png.import, locale/ui_ja.json, locale/ui_zh-CN.json, locale/ui_zh-TW.json, content/events/relationship_events.json, content/events_en/relationship_events.json, content/events_ja/relationship_events.json, content/events_zh-CN/relationship_events.json, content/events_zh-TW/relationship_events.json
+[x] 2026-12-14 · 844 C6 · 연출 지정 109건 · 신규 원화 4장
 
-[~] 추가 범위 — 만지는 파일: assets/characters/npc_daeun_mom.png,assets/characters/npc_daeun_mom.png.import,assets/backgrounds/gangnam_rooftop_gathering.png,assets/backgrounds/gangnam_rooftop_gathering.png.import
-
-[~] 추가 범위 — 만지는 파일: content/events/arc_h2_beats.json (현수 면접 결과 통화 위치)
-
-[~] 추가 범위 — 만지는 파일: assets/characters/npc_father_borrowed_suit.png, assets/characters/npc_father_borrowed_suit.png.import (상견례 빌린 양복)
-
-[~] 추가 범위 — 만지는 파일: assets/mod_asset_manifest.json, docs/MODDING.md (동석 원화 4개 교체 경로)
-
-[~] 추가 범위 — 만지는 파일: tools/StoryNameplateCheck.gd, tools/StoryTutorialPlacementCheck.gd (다은 출근복 및 도입부 연출 회귀 검사)
-
-[~] 추가 범위 — 만지는 파일: tools/full_game_volume_baseline.json,tools/speech_register_audit.py,tools/audit.py,content/events/life_events.json,scenes/JeongseonCasino.gd,systems/EveningKeepsakes.gd,systems/SeoulRecords.gd,systems/SeoulPrizes.gd (대화 원문·주차 관측 갱신, 정선 귀가 차창 연속성 및 정적 검사상 타입 명시만)
+- 도달 경로 — `TRACE_DONE 354 pages=2294 views=0 issues=0` KO, EN 2315·JA 2309·간체 2294·번체 2294. 언어별 본문 109·선택 232·조건 13. 별도 193개 본문 × 5언어. Godot 주차·관계·직업·거주 조건 주입. 연속 240주 0회.
+- 생산자 ↔ 독자 — `content/meta/story_rules.json:811` · `content/events/relationship_events.json:2128` · `content/events/arc_h2_beats.json:286` ↔ `scenes/StoryMode.gd:8672` · `scenes/fx/StoryEnsemble.gd:36` · `tools/story_consistency_audit.py:718` · `tools/StoryPresenceCheck.gd:533`.
+- 바꾸는 상태 — 대면 초상 최대 1→3, 발화 인물 15명, 청자 RGB 1→0.82/0.82/0.84, 전환 160ms·동작 감소 0ms. 지연 모임 고시원→루프탑, 어머니 면담 카페→빗길, 현수 면접 통화 카페→현재 주거. `GAMEPLAY_UNCHANGED 4 events 5 locales`.
+- 포기 시 잃는 것 — `arc_34_parents_visit` W89~92 1번 식사 유지 → 방 동행 0. 2번 방 동행 → 식당 잔류 0. `content/meta/story_rules.json:2897`.
+- 서사 위치 — 2장 `m23_parents_visit_crisis_chain` · 3장 `arc_y3_hyunsu_verdict` · 5장 `arc_y5_three_in_room`. 장면 계층 T2 대면·통신, T3 소품 삽입.
+- 닫는 것 — 통화 중 대면 동석, 사별 뒤 아버지 등장, 퇴장 뒤 화자 표시. 진행 경로 폐쇄 0.
+- L1 — `STORY_CONSISTENCY_AUDIT_OK events=1841 ledger=321 (17.4%) logic=132 remote=121 staged=109` · `NEGATIVE_STAGING_OK 6/6` · `PEAK_SCENE_CHAIN_AUDIT peaks=31 pass=31 debt=0`. 원화 437→441.
+- L2 — `CAST_COVERAGE 1771 297 109 15930`. 비플레이어 기본 초상 지정 297건 + 5건. KO 3177·EN 3205·JA 3194·간체 3177·번체 3177개 화면 상태. 이름표 우측 이탈·통신/CG 동석 충돌 0. `STORY_PRESENCE_CHECK_OK` · `STORY_PLAYBACK_CHECK_OK` · `STORY_DIALOGUE_HISTORY_CHECK_OK`.
+- L3 — KO 1280×800 `TRACE_DONE 24 pages=174 views=91 issues=0` · EN 960×600 `TRACE_DONE 14 pages=110 views=59 issues=0`. 에이전트 표본 대조. 루프탑 하체 잘림 시안 1장 폐기. 내장 이미지 생성으로 소파·화단 구도 재제작. 1585×992 원화 비율 경고 1건, 16:10 표시 시 세로 약 1.4픽셀 차이. 원어민·실기 판정 0.
+- 추가 검증 — `STORY_NAMEPLATE_CHECK_OK cases=24 wedding=8 custody=4 morning_cg=8 pages=264` · `STORY_BACKGROUND_CONTEXT_CHECK_OK cases=48 intro_pages=160 result_pages=120`. W207~엔딩 KO·EN 12장씩. 검사 종료 시 오디오 5→0. 다은 출근복·주 5회 선택 안내 검증. 정선 귀가 두 갈래 결과 차창 1→3문단. 정적 검사 타입 명시 8개, 오류 10→0.
+- 관측 — M01~60 한국어 정적 글자 151410→151377, 규칙 연결 71→73, 구조 부채 목록 28→28. 모드 원화 목록 재생성. 심의 후보 ID·건수 변경 0. `SPEECH_REGISTER_AUDIT_OK events_ko=1841 events_en=1841`.
+- 미해결 — 중간 변경분 자동 선별 144개 중 89개 실행, 경로상 Godot 미탐지 55개 별도. 실패 15개 중 정적·모드·표면·볼륨·말투 5개 재검 통과. 번역·선물·자산·구형 코어 검사 10개 미통과. 위의 Godot 검증은 별도 격리 실행.
+- 다음 — 한 문단에 인용문과 서술이 섞인 장면의 읽기 호흡 및 대화 기록 표본. `arc_34_parents_visit` 본문 4번째 문단부터.

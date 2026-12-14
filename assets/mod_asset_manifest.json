@@ -134,6 +134,22 @@
     {
       "kind": "background",
       "ids": [
+        "changwon_holiday_table_three"
+      ],
+      "relative_path": "backgrounds/changwon_holiday_table_three.png",
+      "resolution": "1587x991"
+    },
+    {
+      "kind": "background",
+      "ids": [
+        "changwon_holiday_table_two"
+      ],
+      "relative_path": "backgrounds/changwon_holiday_table_two.png",
+      "resolution": "1587x991"
+    },
+    {
+      "kind": "background",
+      "ids": [
         "changwon_home_medication_table"
       ],
       "relative_path": "backgrounds/changwon_home_medication_table_v1.png",
@@ -170,6 +186,14 @@
       ],
       "relative_path": "backgrounds/chuseok_highway.png",
       "resolution": "1672x941"
+    },
+    {
+      "kind": "background",
+      "ids": [
+        "coin_karaoke_booth"
+      ],
+      "relative_path": "backgrounds/coin_karaoke_booth.png",
+      "resolution": "1586x992"
     },
     {
       "kind": "background",
@@ -399,6 +423,14 @@
     {
       "kind": "background",
       "ids": [
+        "gangnam_rooftop_gathering"
+      ],
+      "relative_path": "backgrounds/gangnam_rooftop_gathering.png",
+      "resolution": "1585x992"
+    },
+    {
+      "kind": "background",
+      "ids": [
         "gangnam_station"
       ],
       "relative_path": "backgrounds/gangnam_station_exit.png",
@@ -570,6 +602,14 @@
     {
       "kind": "background",
       "ids": [
+        "intercity_coach_window"
+      ],
+      "relative_path": "backgrounds/intercity_coach_window.png",
+      "resolution": "1586x992"
+    },
+    {
+      "kind": "background",
+      "ids": [
         "meeting_night"
       ],
       "relative_path": "backgrounds/investment_meeting.png",
@@ -583,7 +623,7 @@
         "trading"
       ],
       "relative_path": "backgrounds/investment_phone.png",
-      "resolution": "1280x800"
+      "resolution": "1587x991"
     },
     {
       "kind": "background",
@@ -624,6 +664,14 @@
       ],
       "relative_path": "backgrounds/jiyeon_sedan_night_interior.png",
       "resolution": "1280x800"
+    },
+    {
+      "kind": "background",
+      "ids": [
+        "jiyeon_seoul_cafe_two_coffees"
+      ],
+      "relative_path": "backgrounds/jiyeon_seoul_cafe_two_coffees.png",
+      "resolution": "1586x992"
     },
     {
       "kind": "background",
@@ -1000,6 +1048,30 @@
     {
       "kind": "background",
       "ids": [
+        "seoul_express_terminal_holiday"
+      ],
+      "relative_path": "backgrounds/seoul_express_terminal_holiday.png",
+      "resolution": "1586x992"
+    },
+    {
+      "kind": "background",
+      "ids": [
+        "seoul_neighborhood_market"
+      ],
+      "relative_path": "backgrounds/seoul_neighborhood_market.png",
+      "resolution": "1586x992"
+    },
+    {
+      "kind": "background",
+      "ids": [
+        "seoul_omakase_counter"
+      ],
+      "relative_path": "backgrounds/seoul_omakase_counter.png",
+      "resolution": "1586x992"
+    },
+    {
+      "kind": "background",
+      "ids": [
         "street_rainy"
       ],
       "relative_path": "backgrounds/seoul_rainy_street.png",
@@ -1096,6 +1168,30 @@
     {
       "kind": "background",
       "ids": [
+        "trip_map"
+      ],
+      "relative_path": "backgrounds/seoul_trip_map.png",
+      "resolution": "1586x992"
+    },
+    {
+      "kind": "background",
+      "ids": [
+        "trip_myeongdong"
+      ],
+      "relative_path": "backgrounds/seoul_trip_myeongdong.png",
+      "resolution": "1586x992"
+    },
+    {
+      "kind": "background",
+      "ids": [
+        "trip_seongsu"
+      ],
+      "relative_path": "backgrounds/seoul_trip_seongsu.png",
+      "resolution": "1586x992"
+    },
+    {
+      "kind": "background",
+      "ids": [
         "showhome_reception"
       ],
       "relative_path": "backgrounds/showhome_reception.png",
@@ -1180,6 +1276,14 @@
       ],
       "relative_path": "backgrounds/sinchon_offer_station_approach_rain.png",
       "resolution": "1280x800"
+    },
+    {
+      "kind": "background",
+      "ids": [
+        "station_claw_arcade"
+      ],
+      "relative_path": "backgrounds/station_claw_arcade.png",
+      "resolution": "1586x992"
     },
     {
       "kind": "background",
@@ -2232,6 +2336,22 @@
     {
       "kind": "portrait",
       "ids": [
+        "player_tired_y3"
+      ],
+      "relative_path": "characters/main_character_tired_y3.png",
+      "resolution": "1024x1536"
+    },
+    {
+      "kind": "portrait",
+      "ids": [
+        "player_tired_y5"
+      ],
+      "relative_path": "characters/main_character_tired_y5.png",
+      "resolution": "1024x1536"
+    },
+    {
+      "kind": "portrait",
+      "ids": [
         "player_romance_casual",
         "player_unemployed"
       ],
@@ -2378,6 +2498,14 @@
     {
       "kind": "portrait",
       "ids": [
+        "eun_mom"
+      ],
+      "relative_path": "characters/npc_daeun_mom.png",
+      "resolution": "1024x1536"
+    },
+    {
+      "kind": "portrait",
+      "ids": [
         "daeun_namsan"
       ],
       "relative_path": "characters/npc_daeun_namsan.png",
@@ -2503,6 +2631,14 @@
       ],
       "relative_path": "characters/npc_father.png",
       "resolution": "512x768"
+    },
+    {
+      "kind": "portrait",
+      "ids": [
+        "father_borrowed_suit"
+      ],
+      "relative_path": "characters/npc_father_borrowed_suit.png",
+      "resolution": "1024x1536"
     },
     {
       "kind": "portrait",
@@ -2741,6 +2877,14 @@
     {
       "kind": "portrait",
       "ids": [
+        "yeon_mom"
+      ],
+      "relative_path": "characters/npc_jiyeon_mom.png",
+      "resolution": "1024x1536"
+    },
+    {
+      "kind": "portrait",
+      "ids": [
         "jiyeon_namsan"
       ],
       "relative_path": "characters/npc_jiyeon_namsan.png",
@@ -2947,7 +3091,8 @@
     },
     {
       "ids": [
-        "casino"
+        "casino",
+        "holdem"
       ],
       "relative_path": "audio/amb_casino_floor.wav",
       "bytes": 1997772
@@ -3129,7 +3274,6 @@
     },
     {
       "ids": [
-        "holdem",
         "library"
       ],
       "relative_path": "audio/amb_library_room.wav",
@@ -3179,7 +3323,8 @@
     },
     {
       "ids": [
-        "public_office"
+        "public_office",
+        "warehouse"
       ],
       "relative_path": "audio/amb_public_office.wav",
       "bytes": 1997772
@@ -3280,7 +3425,7 @@
         "ambition"
       ],
       "relative_path": "audio/bgm_ambition.ogg",
-      "bytes": 966903
+      "bytes": 735097
     },
     {
       "ids": [
@@ -3301,35 +3446,56 @@
         "casino_table"
       ],
       "relative_path": "audio/bgm_casino_table.ogg",
-      "bytes": 708002
+      "bytes": 626157
     },
     {
       "ids": [
         "crisis"
       ],
       "relative_path": "audio/bgm_crisis.ogg",
-      "bytes": 1092485
+      "bytes": 867194
     },
     {
       "ids": [
         "daeun"
       ],
       "relative_path": "audio/bgm_daeun.ogg",
-      "bytes": 1171823
+      "bytes": 992638
+    },
+    {
+      "ids": [
+        "delivery"
+      ],
+      "relative_path": "audio/bgm_delivery.ogg",
+      "bytes": 1050760
     },
     {
       "ids": [
         "ending_bad"
       ],
       "relative_path": "audio/bgm_ending.ogg",
-      "bytes": 1080765
+      "bytes": 918970
+    },
+    {
+      "ids": [
+        "epilogue"
+      ],
+      "relative_path": "audio/bgm_epilogue.ogg",
+      "bytes": 1711065
     },
     {
       "ids": [
         "family"
       ],
       "relative_path": "audio/bgm_family.ogg",
-      "bytes": 1207667
+      "bytes": 942036
+    },
+    {
+      "ids": [
+        "fifth"
+      ],
+      "relative_path": "audio/bgm_fifth.ogg",
+      "bytes": 637337
     },
     {
       "ids": [
@@ -3350,28 +3516,35 @@
         "grief"
       ],
       "relative_path": "audio/bgm_grief.ogg",
-      "bytes": 1242119
+      "bytes": 1031090
+    },
+    {
+      "ids": [
+        "holdem"
+      ],
+      "relative_path": "audio/bgm_holdem.ogg",
+      "bytes": 1144553
     },
     {
       "ids": [
         "hyunsu"
       ],
       "relative_path": "audio/bgm_hyunsu.ogg",
-      "bytes": 1103061
+      "bytes": 887539
     },
     {
       "ids": [
         "intimate"
       ],
       "relative_path": "audio/bgm_intimate.ogg",
-      "bytes": 1174531
+      "bytes": 1006845
     },
     {
       "ids": [
         "jiyeon"
       ],
       "relative_path": "audio/bgm_jiyeon.ogg",
-      "bytes": 1121506
+      "bytes": 1287531
     },
     {
       "ids": [
@@ -3403,17 +3576,38 @@
     },
     {
       "ids": [
+        "race"
+      ],
+      "relative_path": "audio/bgm_race.ogg",
+      "bytes": 529638
+    },
+    {
+      "ids": [
         "reckoning"
       ],
       "relative_path": "audio/bgm_reckoning.ogg",
-      "bytes": 1036589
+      "bytes": 1415252
+    },
+    {
+      "ids": [
+        "scalp"
+      ],
+      "relative_path": "audio/bgm_scalp.ogg",
+      "bytes": 774500
+    },
+    {
+      "ids": [
+        "store"
+      ],
+      "relative_path": "audio/bgm_store.ogg",
+      "bytes": 1570996
     },
     {
       "ids": [
         "survival"
       ],
       "relative_path": "audio/bgm_survival.ogg",
-      "bytes": 1000893
+      "bytes": 780735
     },
     {
       "ids": [
@@ -3438,10 +3632,24 @@
     },
     {
       "ids": [
+        "trading"
+      ],
+      "relative_path": "audio/bgm_trading.ogg",
+      "bytes": 1423200
+    },
+    {
+      "ids": [
         "ending_good"
       ],
       "relative_path": "audio/bgm_victory.ogg",
-      "bytes": 1048699
+      "bytes": 843045
+    },
+    {
+      "ids": [
+        "warehouse"
+      ],
+      "relative_path": "audio/bgm_warehouse.ogg",
+      "bytes": 1383484
     },
     {
       "ids": [
@@ -3455,7 +3663,7 @@
         "wonder"
       ],
       "relative_path": "audio/bgm_wonder.ogg",
-      "bytes": 1067635
+      "bytes": 832659
     },
     {
       "ids": [
@@ -3470,6 +3678,27 @@
       ],
       "relative_path": "audio/sfx_big_wheel_tick.wav",
       "bytes": 14942
+    },
+    {
+      "ids": [
+        "box_heavy"
+      ],
+      "relative_path": "audio/sfx_box_heavy.wav",
+      "bytes": 30472
+    },
+    {
+      "ids": [
+        "box_land"
+      ],
+      "relative_path": "audio/sfx_box_land.wav",
+      "bytes": 21652
+    },
+    {
+      "ids": [
+        "box_lift"
+      ],
+      "relative_path": "audio/sfx_box_lift.wav",
+      "bytes": 21652
     },
     {
       "ids": [
@@ -3834,6 +4063,13 @@
       ],
       "relative_path": "audio/sfx_paper_handle.wav",
       "bytes": 68990
+    },
+    {
+      "ids": [
+        "parcel"
+      ],
+      "relative_path": "audio/sfx_parcel.wav",
+      "bytes": 15036
     },
     {
       "ids": [

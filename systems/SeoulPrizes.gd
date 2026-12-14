@@ -40,8 +40,8 @@ static func positive(n: Variant) -> int:
 
 static func validated(index: int,tier: int,raw: Variant) -> Dictionary:
 	if not raw is Dictionary: return {}
-	var value := positive(raw.get("value"))
-	var ms := positive(raw.get("ms"))
+	var value: int = positive(raw.get("value"))
+	var ms: int = positive(raw.get("ms"))
 	if value < 1 or ms < 1 or value > [8+2*tier,10000,3+tier,1000000][index]: return {}
 	if index == 3 and value < 2+tier*2: return {}
 	return {"value":value,"ms":ms}
@@ -58,7 +58,7 @@ static func value(id: String, state: Dictionary) -> int:
 	var index := METRICS.find(key.left(-1))
 	if index >= 0:
 		return validated(index,int(key.right(1)),book.get(key)).get("value",0)
-	var score := positive(book.get(key))
+	var score: int = positive(book.get(key))
 	if key in ["resume","interview"] and score > 10000: return 0
 	return score
 

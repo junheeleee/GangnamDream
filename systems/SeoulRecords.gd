@@ -44,7 +44,7 @@ static func visit(peaks: Dictionary, key: String, report: Dictionary) -> void:
 	if P.positive(report.get("rounds")) == 0: return
 	if key == "casino":
 		for id in TABLES:
-			var win := P.positive(report.get("table_peaks",{}).get(id))
+			var win: int = P.positive(report.get("table_peaks",{}).get(id))
 			peaks[id] = maxi(win,peaks.get(id,0))
 	elif key == "trading":
 		for order in report.get("trade_book",{}).get("orders",[]):
@@ -69,7 +69,7 @@ static func shifts(week: int) -> Dictionary:
 			var crew: Variant = row.get("crew")
 			if crew is Dictionary:
 				peaks["crew"] = maxi(peaks.get("crew",0),P.positive(crew.get("cash")))
-			var job := preload("res://systems/LivingBudget.gd").trade(row.get("kind","cover"))
+			var job: String = preload("res://systems/LivingBudget.gd").trade(row.get("kind","cover"))
 			streak[job] = (streak.get(job,0)+1) if row.get("returns") == 0 else 0
 			peaks[job] = maxi(peaks.get(job,0),streak[job])
 	return peaks

@@ -425,19 +425,19 @@
   {
     "id": "jiyeon_world_gap",
     "title": "在Han Jiyeon的世界里",
-    "description": "Han Jiyeon带着去了朋友聚会。\n\n江南的天台酒吧。香槟，随手掏出的名牌钱包，出国旅行的话题。\n\n有人问：“您是做什么工作的？”\n\nHan Jiyeon看了过来，短短一瞬。",
+    "description": "Jiyeon说要介绍朋友给我认识，带我去了江南的一家露天屋顶酒吧。\n\n有人掏出钱包，我最先想到的竟是上个月的月租。对面已经聊起了下一趟旅行。\n\n“对了，您是做什么工作的？”\n\nJiyeon放下酒杯，朝我看过来，静静地等我开口。",
     "choices": [
-      {"text": "坦诚地说，不作修饰。", "result_text": "说完，竟然松了口气。\n\n回家路上，Han Jiyeon说：“你今天很帅。”\n“这样也算帅吗？”\n“第一次见到有人在那种场合，不包装自己。”"},
-      {"text": "适当包装。要在这个世界里生存下去。", "result_text": "顺利糊弄过去了。\n\n可坐进Han Jiyeon的车里，她说：\n“今天有点不自在吧？”\n什么也说不出来。Han Jiyeon没有再问。"}
+      {"text": "坦诚地说，不作修饰。", "result_text": "说出来以后，心里反倒轻松了。\n\n回家的路上，等红灯时，Jiyeon轻轻碰了碰我的胳膊。\n\n“你今天还挺帅的。”\n\n“这样也算帅吗？”\n\n“嗯。那桌人里，我还是头一次见有人聊自己的事一点都不夸大。”"},
+      {"text": "适当包装。要在这个世界里生存下去。", "result_text": "大家都点了点头。我松了口气。\n\n上了Jiyeon的车，过了好一会儿，她才开口。\n\n“今天有点不自在吧？”\n\n我答不上来。Jiyeon没再问。"}
     ]
   },
   {
     "id": "jiyeon_mother",
     "title": "Han Jiyeon的母亲",
-    "description": "见了Han Jiyeon的母亲。\n\n江南的咖啡馆。Han Jiyeon的母亲喝了一口茶，问道。\n\n“家里人是做什么的？”\n“老家在外地。”\n“哪里？”\n\nHan Jiyeon在桌下握住了手。",
+    "description": "我在江南的一家咖啡馆里第一次见到了Jiyeon的妈妈。\n\n她把茶杯放回杯碟上。明明很轻的一声，我听着却格外响。\n\n“你父母住在首尔吗？”\n\n“不，阿姨，我家在外地。”\n\n“哪个地方呀？”\n\n桌子底下，Jiyeon握住了我的手。她的指尖比我的还凉。",
     "choices": [
-      {"text": "坦荡地说，如实说。", "result_text": "Han Jiyeon的母亲从头到尾没有变过表情。\n\n分别后，Han Jiyeon说：\n“妈妈发短信了，说Minjun哥的眼神很好。”\nHan Jiyeon笑了。“妈妈看人，只看眼神。”"},
-      {"text": "尽量说得好听些。为了Han Jiyeon。", "result_text": "Han Jiyeon的母亲喝完咖啡，起身离开。\n\n后来，Han Jiyeon说：\n“妈妈问了Minjun哥的工作。”\n像是还想说什么，又停住了。"}
+      {"text": "坦荡地说，如实说。", "result_text": "听我说完，Jiyeon妈妈的表情还是一点没变。\n\n出了咖啡馆，跟她妈妈道过别，Jiyeon把手机往我这边一偏。\n\n“我妈发消息来了。她说喜欢你的眼神。”\n\nJiyeon这才笑了。\n\n“我妈看人啊，就看眼睛。”"},
+      {"text": "尽量说得好听些。为了Han Jiyeon。", "result_text": "Jiyeon的妈妈喝完剩下的茶，站起身来。\n\n她妈妈走后，就剩我们两个人了。Jiyeon在咖啡馆门口掏出手机。\n\n“我妈又问你是做什么工作的。”\n\n她像是还想说什么，却关掉了屏幕。"}
     ]
   },
   {

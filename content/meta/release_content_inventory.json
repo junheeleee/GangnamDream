@@ -264,9 +264,9 @@
     "en_endings": 35,
     "ending_ids_sha256": "3c26984721dc1ee6a18d472b854b30578982f43632d05a3d004ad99cb247c118",
     "ending_content_sha256": "8877583010151140b14cf6e3d437f748d0239cef9ca8d98312de164438698cf3",
-    "active_art_assets": 437,
-    "source_raster_assets": 563,
-    "packaged_raster_assets": 555,
+    "active_art_assets": 441,
+    "source_raster_assets": 567,
+    "packaged_raster_assets": 559,
     "registry_external_source_raster_assets": 126,
     "registry_external_packaged_raster_assets": 118,
     "source_only_gdignored_raster_assets": 8,
@@ -589,7 +589,7 @@
         "expected_event_count": 142,
         "expected_file_count": 42,
         "expected_ids_sha256": "dd10f46ada66c74e2427d95afdfb6ab0427635e43699e7e70b1edc02ffb49eaa",
-        "expected_content_sha256": "a7edd4e437f8c08b70606031af962d3e855b98331da343c8bf117c933d9c9d98"
+        "expected_content_sha256": "8d137be694452080005927cf7dc363ada3fef1f6d829c3b198fbd33fc3afd282"
       },
       "facts": [
         {
@@ -662,7 +662,7 @@
         "tokens_ko": ["키스", "입을 맞", "첫날밤", "첫밤", "침대 위", "밤의 나머지", "불을 껐", "서로를 원"],
         "tokens_en": ["kiss", "first night", "on the bed", "rest of the night", "turned off the light", "wanted each other"],
         "reviewed_search_noise_ids": ["callback_cut_sns_echo", "arc_y4_father_final_contact_present", "arc_final_week"],
-        "expected_event_count": 125, "expected_file_count": 25, "expected_ids_sha256": "6c41177e2947aa046c1bf9dd021448592bd8a355f8af3ca55717745405862bf0", "expected_content_sha256": "6c453c6e406468802a6a53aaac7d03402305ed15bf119a17a44d99f39b86acf5"
+        "expected_event_count": 125, "expected_file_count": 25, "expected_ids_sha256": "6c41177e2947aa046c1bf9dd021448592bd8a355f8af3ca55717745405862bf0", "expected_content_sha256": "0b8446debdaa4a48136a55dfe64e05030b243353270bf699f7e3518bd29fa700"
       },
       "facts": [
         {
@@ -876,7 +876,7 @@
         "tokens_ko": ["소주", "맥주", "와인", "위스키", "막걸리", "술집", "술잔", "술자리", "술을", "취했", "숙취", "담배", "흡연", "마약", "수면제", "진통제", "처방약", "복용"],
         "tokens_en": ["soju", "beer", "wine", "whiskey", "drinking", "drunk", "hangover", "cigarette", "smoking", "narcotic", "sleeping pill", "painkiller", "prescription"],
         "reviewed_search_noise_ids": ["arc_36_body_signal", "arc_year3_close"],
-        "expected_event_count": 81, "expected_file_count": 38, "expected_ids_sha256": "67adea23f0055bb271aeca4ada1837bb4a2713f5c5a20f178cc7baadbd2819cb", "expected_content_sha256": "263ed1af851e77c576b22edd8b2b1368f3b8b8cf26f9d072d944ab5edb965b70"
+        "expected_event_count": 81, "expected_file_count": 38, "expected_ids_sha256": "67adea23f0055bb271aeca4ada1837bb4a2713f5c5a20f178cc7baadbd2819cb", "expected_content_sha256": "0c83f427011424eb619d97b9774011e5ef7dc93576e7d9de9da69b4444ab70af"
       },
       "facts": [
         {

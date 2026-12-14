@@ -1,6 +1,6 @@
 # Story Consistency System
 
-Updated: 2026-07-27
+Updated: 2026-12-14
 
 ## Purpose
 
@@ -261,23 +261,31 @@ For a companion leaving during a choice result, set `result_portrait_exit_paragr
 
 CGs remain authoritative. A split-screen phone CG may hide the standing portrait, but the channel badge still states the scene grammar.
 
+### Dialogue staging
+
+Use `dialogue_staging[event_id].body` and zero-based choice keys for results. Each entry in `lines` corresponds to one source paragraph across all five languages. Use a registered actor for one clear voice and an empty string for narration or mixed voices. Wrapped pages retain the source cue. `voices` permits named speakers outside the frame. Unscored local portraits keep their identification beside the portrait.
+
+Use `guests` for up to two additional portrait IDs per paragraph in a physical meeting. Clear the seats on departure. Use `offstage` for an absent lead, `inserts` for detail cuts, `react_at` for delayed expression changes and `hang_up` for the first paragraph after a call. The scene channel and CG own physical presence. Seats and speaker focus never write to the save.
+
+Use `readings` for route text, `variants` for alternate lengths and `preface` only when the fifth-year ledger prepends a receipt to an unchanged ending. Unknown lengths clear the attribution. Run `story_consistency_audit.py` and `StoryPresenceCheck.tscn` after edits.
+
 ## Current Baseline
 
 The current pass separates runtime exposure coverage from deep authored-ledger
 coverage instead of treating either percentage as proof of total correctness:
 
-- Runtime roots: 307
-- Exposed closure: 443 / 443 classified
-- Exposed state-sensitive events: 434
+- Runtime roots: 404
+- Exposed closure: 561 / 561 classified
+- Exposed state-sensitive events: 552
 - Exposed reviewed-neutral events: 9
-- State dimensions: employment 99, housing 167, relationship 214,
-  father life 111, location 409
+- State dimensions: employment 113, housing 242, relationship 283,
+  father life 173, location 516
 - Full story + visual + audio contracts required: 26 high-risk events
-- Ledger events: 160 / 1,565 (10.2%)
-- Typed logic contracts: 49
-- Remote/media presentation contracts: 52
-- Dynamic location contracts: 83
-- Authored transition contracts: 65 / 65
+- Ledger events: 321 / 1,841 (17.4%)
+- Typed logic contracts: 132
+- Remote/media presentation contracts: 121
+- Dynamic location contracts: 147
+- Authored transition contracts: 94 / 94
 - Unauthorized demo location jumps: 0
 - Unclassified non-player portraits with phone/message titles: 0
 - Demo father-contact logic targets: 4 / 4

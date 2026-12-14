@@ -820,30 +820,30 @@
   {
     "id": "jiyeon_world_gap",
     "title": "In Jiyeon's World",
-    "description": "Jiyeon brought you to a friend gathering.\n\nA Gangnam rooftop bar. Champagne, designer wallets pulled out without thinking, stories about traveling abroad.\n\nSomeone asked: 'What do you do?'\n\nJiyeon glanced over briefly.",
+    "description": "Jiyeon brought you to a rooftop bar in Gangnam to meet her friends.\n\nSomeone pulled out a wallet. All you could think of was last month’s rent. Across the table, they were already planning their next trip.\n\n“So, what do you do?”\n\nJiyeon put down her glass and looked over. She waited for you to answer.",
     "choices": [
       {
         "text": "Tell the truth. No performance.",
-        "result_text": "Saying it out loud, you felt strangely free.\n\nOn the way home Jiyeon said: 'You were impressive tonight.'\n'That's impressive?'\n'First person I've seen in that setting who didn't put on a show.'"
+        "result_text": "Once you’d said it, you felt lighter.\n\nOn the way home, as you waited for the light to change, Jiyeon nudged your arm.\n\n“I liked what you did back there.”\n\n“You did?”\n\n“Yeah. You’re the first person at that table who’s ever told it straight, oppa.”"
       },
       {
         "text": "Polish it a bit. Have to survive in this world.",
-        "result_text": "You got through it.\n\nBut in Jiyeon's car she said:\n'It was a bit uncomfortable today, wasn't it?'\nYou couldn't say anything. Jiyeon didn't ask again."
+        "result_text": "They all nodded. You breathed a little easier.\n\nYou’d been in Jiyeon’s car for a while before she spoke.\n\n“That was a little uncomfortable, huh?”\n\nYou couldn’t find the words. She let it go."
       }
     ]
   },
   {
     "id": "jiyeon_mother",
     "title": "Jiyeon's Mother",
-    "description": "You met Jiyeon's mother.\n\nA café in Gangnam. Jiyeon's mother took a sip of tea and asked:\n\n'What does your family do?'\n'My family home is outside Seoul.'\n'Where?'\n\nUnder the table, Jiyeon took your hand.",
+    "description": "You met Jiyeon’s mother for the first time at a café in Gangnam.\n\nShe set her cup down on its saucer. Such a small sound. Why did it seem so loud?\n\n“Do your parents live in Seoul?”\n\n“No, ma’am. My family’s from out of town.”\n\n“Whereabouts?”\n\nUnder the table, Jiyeon took your hand. Her fingers were colder than yours.",
     "choices": [
       {
         "text": "Answer with confidence. The truth.",
-        "result_text": "Jiyeon's mother kept an unchanged expression throughout.\n\nAfterward Jiyeon said:\n'Mom texted. She likes the look in your eyes, oppa.'\nJiyeon smiled. 'Eyes are the only thing that matters to my mom.'"
+        "result_text": "Jiyeon’s mother listened to the end without a change of expression.\n\nOutside the café, once you’d said goodbye to her mother, Jiyeon tilted her phone toward you.\n\n“Oppa, Mom just texted. She likes the look in your eyes.”\n\nAt last Jiyeon smiled.\n\n“That’s how Mom sizes people up. She looks at their eyes.”"
       },
       {
         "text": "Dress it up as nicely as possible. For Jiyeon's sake.",
-        "result_text": "Jiyeon's mother finished her coffee and rose from her seat.\n\nLater Jiyeon said:\n'Mom asked about your job, oppa.'\nShe started to say something more, then stopped."
+        "result_text": "Jiyeon’s mother finished her tea and stood up.\n\nOnce her mother had left, it was just the two of you outside the café. Jiyeon took out her phone.\n\n“Oppa… Mom’s asking what you do for work. Again.”\n\nShe started to say something else, then switched off the screen."
       }
     ]
   },
