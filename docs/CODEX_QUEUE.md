@@ -14,6 +14,8 @@
 
 [~] 착수 — 민준의 눈가·입가·턱 국소 보정. 만지는 파일: assets/characters/main_character_*.png (활성 23종), assets/cg/years/*.png, assets/cg/life/*.png, assets/cg/ending_*.png, assets/cg/demo/*.png, assets/cg/romance/*.png, assets/cg/story/father_belongings_cafe_w190_v1.png, assets/CAST_TIME_VISUAL_BIBLE.md, assets/CHARACTER_VISUAL_BIBLE.md, docs/ART_AI_AUDIT.md, docs/CODEX_QUEUE.md, docs/WORK_LOG.md, docs/DECISIONS.md, docs/queue_active/ORDER-844.md, CLAUDE.md
 
+[~] 착수 — 사용자 추가 요청으로 민준 머리의 연차 차이를 강화. 만지는 파일: assets/characters/main_character_{unemployed,part_time,office,corporate,tired}_y{3,5}.png, assets/CAST_TIME_VISUAL_BIBLE.md, assets/CHARACTER_VISUAL_BIBLE.md, docs/ART_AI_AUDIT.md, docs/CODEX_QUEUE.md, docs/WORK_LOG.md, docs/DECISIONS.md, docs/queue_active/ORDER-844.md, CLAUDE.md
+
 ## 운영 프로토콜 v3 (2026-08-03 사용자 지시 — 분석·계획·설계·검토 반복)
 
 > 사용자 결정: Codex와 Claude 모두 분석·오더 분해·구현·검토를 할 수 있다.
