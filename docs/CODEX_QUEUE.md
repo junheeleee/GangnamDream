@@ -12,6 +12,8 @@
 
 [~] 착수 — 844 다은 귀향, 연락처 번역, UI 공통 스타일, 시작 화면 중복 검사 수리. 만지는 파일: systems/StoryVisits.gd, tools/MonthVisitsCheck.gd, content/meta/demo_localization_scope.json, tools/keyart_asset_check.py, scenes/CommunicationPhone.gd, scenes/SplashScreen.gd, autoloads/UIStyle.gd, docs/CODEX_QUEUE.md, docs/queue_active/ORDER-844.md, docs/WORK_LOG.md, docs/DECISIONS.md, docs/ROMANCE_SYSTEM.md, CLAUDE.md
 
+[~] 착수 — 844 실제 시작 화면의 영어 안내·나이 검증과 UI 감소분 고정. 만지는 파일: tools/LocaleSurfaceCheck.gd, tools/surface_coherence_baseline.json
+
 ## 운영 프로토콜 v3 (2026-08-03 사용자 지시 — 분석·계획·설계·검토 반복)
 
 > 사용자 결정: Codex와 Claude 모두 분석·오더 분해·구현·검토를 할 수 있다.
