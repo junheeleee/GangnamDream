@@ -2,8 +2,8 @@
 
 #### [~] ORDER-844 · C6 · 본편 토대
 
-[x] 2026-12-14 [서울 여행첩](../DECISIONS.md) · 16장면·32구도·5언어. 다음은 실물 패드와 첫 촬영 안내 확인.
-SeoulAlbumCheck · 300면·45컷×2·모의 패드. 28d0364aa와 동일한 surface_coherence_audit 및 english_hangul_audit 실패는 별도.
+[~] 착수 — 내 방·서울 단골. scenes/ui/{EveningRoom,RoomMenu,SeoulGuide,SeoulAlley}.gd, systems/SeoulLocals.gd, locale/seoul_locals.json, tools/SeoulLocalsCheck.{gd,tscn}, CLAUDE.md, docs/{CODEX_QUEUE,DECISIONS,WORK_LOG,INPUT_MATRIX,queue_active/ORDER-844}.md.
+[x] 서울 여행첩 32구도·300면·45컷×2. 실기 대기.
 
 [DECISIONS 2026-12-01](../DECISIONS.md).
 
