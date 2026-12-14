@@ -693,3 +693,5 @@ Inventory: 157 CG / 106 portraits / 174 backgrounds / 437 total.
 [~] 추가 범위 — 만지는 파일: assets/characters/npc_daeun_mom.png,assets/characters/npc_daeun_mom.png.import,assets/backgrounds/gangnam_rooftop_gathering.png,assets/backgrounds/gangnam_rooftop_gathering.png.import
 
 [~] 추가 범위 — 만지는 파일: content/events/arc_h2_beats.json (현수 면접 결과 통화 위치)
+
+[~] 추가 범위 — 만지는 파일: assets/characters/npc_father_borrowed_suit.png, assets/characters/npc_father_borrowed_suit.png.import (상견례 빌린 양복)
