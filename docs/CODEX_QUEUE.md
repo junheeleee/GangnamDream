@@ -10,6 +10,8 @@
 
 구 월별 절차보다 우선한 [지시 원문](queue_archive/CODEX_QUEUE_2026-09.md#2026-11-01-사용자-우선-지시--연속-대표-플레이)과 [M60 완주 증거](queue_active/ORDER-731.md).
 
+[~] 착수 — 844 같은 장면의 3·5년 차 민준 앞머리와 관자놀이 대조 및 국소 수정. 만지는 파일: assets/cg/years/duet_d1_y3.png, assets/cg/years/duet_d1_y5.png, assets/cg/years/duet_d2_y3.png, assets/cg/years/duet_d2_y5.png, assets/cg/years/duet_d3_y3.png, assets/cg/years/duet_d3_y5.png, assets/cg/years/duet_d4_y3.png, assets/cg/years/duet_d4_y5.png, assets/cg/years/duet_j1_y3.png, assets/cg/years/duet_j1_y5.png, assets/cg/years/duet_j2_y3.png, assets/cg/years/duet_j2_y5.png, assets/cg/years/duet_j3_y3.png, assets/cg/years/duet_j3_y5.png, assets/cg/years/duet_j4_y3.png, assets/cg/years/duet_j4_y5.png, assets/cg/years/early_y3.png, assets/cg/years/flex_a_y3.png, assets/cg/years/flex_a_y5.png, assets/cg/years/flex_b_y3.png, assets/cg/years/flex_b_y5.png, assets/cg/years/late_a_y5.png, assets/cg/years/late_b_y5.png, assets/cg/years/late_c_y5.png, assets/cg/years/nights_y3.png, assets/cg/years/nights_y5.png, assets/cg/years/prints_y3.png, assets/cg/years/prints_y5.png, assets/cg/years/strip_y3.png, assets/cg/years/strip_y5.png, docs/ART_AI_AUDIT.md, docs/CODEX_QUEUE.md, docs/WORK_LOG.md, docs/queue_active/ORDER-844.md, CLAUDE.md, assets/CAST_TIME_VISUAL_BIBLE.md
+
 ## 운영 프로토콜 v3 (2026-08-03 사용자 지시 — 분석·계획·설계·검토 반복)
 
 > 사용자 결정: Codex와 Claude 모두 분석·오더 분해·구현·검토를 할 수 있다.
