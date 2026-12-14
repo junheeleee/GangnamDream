@@ -252,6 +252,33 @@ func _build_ui() -> void:
 	_frame_texture.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_frame_texture.z_index = 20
 	_phone_holder.add_child(_frame_texture)
+	add_handset_trim(_phone_holder)
+
+
+# Use the same black top and bottom bezel and centered earpiece in both
+# portrait views. Inset the live page separately so it never intercepts taps.
+static func add_handset_trim(holder: Control) -> void:
+	for spec in [
+		["UpperBezel", 0.077, 0.016, 0.923, 0.056, "#171619"],
+		["LowerBezel", 0.077, 0.944, 0.923, 0.983, "#171619"],
+		["Receiver", 0.411, 0.032, 0.589, 0.043, "#060609"],
+	]:
+		var trim := Panel.new()
+		trim.name = spec[0]
+		trim.z_index = 22 if spec[0]=="Receiver" else 21
+		trim.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var box := StyleBoxFlat.new()
+		box.bg_color = Color(spec[5])
+		box.set_corner_radius_all(5)
+		if spec[0]=="Receiver":
+			box.border_width_bottom = 1
+			box.border_color = Color("#55473b")
+		trim.add_theme_stylebox_override("panel",box)
+		holder.add_child(trim)
+		trim.anchor_left = spec[1]
+		trim.anchor_top = spec[2]
+		trim.anchor_right = spec[3]
+		trim.anchor_bottom = spec[4]
 
 
 func _update_geometry() -> void:
@@ -290,9 +317,9 @@ func _update_geometry() -> void:
 	_content_margin.add_theme_constant_override(
 		"margin_right", 10 if compact else 12)
 	_content_margin.add_theme_constant_override(
-		"margin_top", 11 if compact else 13)
+		"margin_top", ceili(holder_height * 0.038) + 5)
 	_content_margin.add_theme_constant_override(
-		"margin_bottom", 10 if compact else 12)
+		"margin_bottom", ceili(holder_height * 0.038) + 4)
 
 	# Rotate the approved 1512x720 landscape material around its center. The
 	# transformed bounds then match the portrait holder exactly.

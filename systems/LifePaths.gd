@@ -81,7 +81,10 @@ static func _active(road: String) -> bool:
 					if leg.get("purchase",0) != 0 or leg.get("sale",0) != 0: months[int((int(date)-1)/4)] = true
 			return months.size() >= 2
 		"daeun": return (f.get("daeun_romance_started",false) or f.get("daeun_married",false)) and not f.get("daeun_divorced",false)
-		"jiyeon": return f.get("jiyeon_romance_started",false) and preload("res://systems/YearFiveChoices.gd").jiyeon_status() == "together"
+		"jiyeon":
+			return not _active("daeun") and f.get("jiyeon_romance_started",false) \
+				and not f.get("jiyeon_left",false) \
+				and preload("res://systems/YearFiveChoices.gd").jiyeon_status() == "together"
 		"family": return f.get("notebook_motive_family", false) and not f.get("father_passed",false)
 		"free": return job in ["","job_01","job_02"] and _proof().quiet >= 28
 		"found": return founder and not f.get("startup_exit",false)
@@ -256,7 +259,9 @@ static func reward(id: String) -> String:
 static func _achievements() -> Array[String]:
 	var recent: Array[String] = []
 	for key in RETURN:
-		if pick(key+"2") >= 0: recent.append(key)
+		if pick(key+"2") < 0: continue
+		if key in ["daeun","jiyeon"] and not _active(key): continue
+		recent.append(key)
 	recent.sort_custom(func(a,b): return book()[a+"2"].week > book()[b+"2"].week)
 	if book().has("open") and (book().has("exit") or book().has("closed")):
 		recent.push_front(trade())

@@ -51,6 +51,7 @@ func _ready() -> void:
 	_check_stage_boundaries()
 	_check_core_portraits()
 	_check_player_job_portraits()
+	_check_minjun_work_history()
 	_check_context_locks()
 	_check_relationship_independence()
 	if not _failures.is_empty():
@@ -120,6 +121,31 @@ func _check_player_job_portraits() -> void:
 					expected[index],
 					path,
 				])
+
+func _check_minjun_work_history() -> void:
+	GameState.start_new_game()
+	GameState.turn = 202
+	GameState.money = 200000000.0
+	GameState.flags.living_weeks = {}
+	var rows: Dictionary = GameState.flags.living_weeks
+	for week in range(197,201):
+		rows[str(week)]={"worked":3,"settled":week<200}
+	if not ImageRegistry.get_portrait("player_normal").ends_with("unemployed_y5.png"):
+		_fail("An unsettled week or a deposit changed his face")
+	rows["200"].settled = true
+	if not ImageRegistry.get_portrait("player_normal").ends_with("part_time_y5.png"):
+		_fail("Missing long-term shifts")
+	rows["202"]={"appearance":"player_part_time","settled":true}
+	GameState.turn = 215
+	GameState.current_job={"id":"job_08","tier":3}
+	if not ImageRegistry.get_portrait_for_turn("player_normal",202).ends_with("part_time_y5.png"):
+		_fail("A later suit reached an earlier scene")
+	for at in [1,96,97,192,193,240]:
+		var tail := "_y5" if at>=193 else ("_y3" if at>=97 else "")
+		for state in ["player_tired","player_sad"]:
+			if not ImageRegistry.get_portrait_for_turn(state,at).ends_with("tired"+tail+".png"):
+				_fail("Minjun lost his age when tired at week %d"%at)
+
 
 func _check_context_locks() -> void:
 	var fixed_ids := [

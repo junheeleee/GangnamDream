@@ -37,18 +37,18 @@
     "heavy": 3.0,
     "severe": null
   },
-  "inventory_count": 370,
+  "inventory_count": 373,
   "counts": {
     "1080p": {
       "CG": {
         "native": 0,
         "light": 95,
         "medium": 0,
-        "heavy": 9,
+        "heavy": 10,
         "severe": 0
       },
       "Portrait": {
-        "native": 104,
+        "native": 106,
         "light": 0,
         "medium": 0,
         "heavy": 0,
@@ -68,10 +68,10 @@
         "light": 0,
         "medium": 0,
         "heavy": 95,
-        "severe": 9
+        "severe": 10
       },
       "Portrait": {
-        "native": 43,
+        "native": 45,
         "light": 2,
         "medium": 59,
         "heavy": 0,
@@ -1305,12 +1305,12 @@
         "investment_phone",
         "trading"
       ],
-      "width": 1280,
-      "height": 800,
+      "width": 1587,
+      "height": 991,
       "alpha": false,
       "scale": {
-        "1080p": 1.5,
-        "4k": 3.0
+        "1080p": 1.2098,
+        "4k": 2.4197
       },
       "band": {
         "1080p": "light",
@@ -3668,6 +3668,23 @@
         "4k": "severe"
       }
     },
+    "assets/cg/life/objects.png": {
+      "kind": "CG",
+      "ids": [
+        "objects"
+      ],
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "scale": {
+        "1080p": 2.533,
+        "4k": 5.066
+      },
+      "band": {
+        "1080p": "heavy",
+        "4k": "severe"
+      }
+    },
     "assets/cg/life/stakes.png": {
       "kind": "CG",
       "ids": [
@@ -4931,6 +4948,40 @@
       "band": {
         "1080p": "native",
         "4k": "medium"
+      }
+    },
+    "assets/characters/main_character_tired_y3.png": {
+      "kind": "Portrait",
+      "ids": [
+        "player_tired_y3"
+      ],
+      "width": 1024,
+      "height": 1536,
+      "alpha": true,
+      "scale": {
+        "1080p": 0.5,
+        "4k": 1.0
+      },
+      "band": {
+        "1080p": "native",
+        "4k": "native"
+      }
+    },
+    "assets/characters/main_character_tired_y5.png": {
+      "kind": "Portrait",
+      "ids": [
+        "player_tired_y5"
+      ],
+      "width": 1024,
+      "height": 1536,
+      "alpha": true,
+      "scale": {
+        "1080p": 0.5,
+        "4k": 1.0
+      },
+      "band": {
+        "1080p": "native",
+        "4k": "native"
       }
     },
     "assets/characters/main_character_unemployed.png": {

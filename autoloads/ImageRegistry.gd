@@ -24,6 +24,8 @@ const PORTRAITS = {
 	# 주인공 (김민준, 33세) — player_* 일부는 get_portrait()에서 직업/상태 기반으로 동적 선택
 	"player_normal":      "res://assets/characters/main_character_neutral_goshiwon.png",
 	"player_tired":       "res://assets/characters/main_character_tired.png",
+	"player_tired_y3":    "res://assets/characters/main_character_tired_y3.png",
+	"player_tired_y5":    "res://assets/characters/main_character_tired_y5.png",
 	"player_determined":  "res://assets/characters/main_character_determined.png",
 	"player_happy":       "res://assets/characters/main_character_happy.png",
 	"player_shocked":     "res://assets/characters/main_character_shocked.png",
@@ -409,6 +411,7 @@ const FALLBACK_BG = "res://assets/backgrounds/goshiwon_room.png"
 # ── CG (감정적 클라이맥스 전체화면) ────────────────────────────
 ## Four independent keepsakes per sheet. Never offer the full sheet as a CG.
 const LIFE_PRINTS = {
+	"objects": "res://assets/cg/life/objects.png",
 	"letters": "res://assets/cg/life/letters.png",
 	"work": "res://assets/cg/life/work.png",
 	"life": "res://assets/cg/life/life.png",
@@ -538,7 +541,7 @@ func get_portrait(id: String) -> String:
 ## 저장 데이터에 별도 연차 상태를 넣지 않는다. 같은 저장이라도 현재 turn에서
 ## 1·3·5년 앵커를 결정하므로 구버전 저장과 언어별 경로가 같은 초상을 본다.
 func get_portrait_for_turn(id: String, turn_override: int) -> String:
-	var canonical_id := _get_dynamic_player_portrait_id(id)
+	var canonical_id := _get_dynamic_player_portrait_id(id, turn_override)
 	var resolved_id := resolve_temporal_portrait_id(canonical_id, turn_override)
 	for candidate_id in [resolved_id, canonical_id, id]:
 		var path := str(PORTRAITS.get(str(candidate_id), ""))
@@ -566,15 +569,34 @@ func get_player_portrait_for_state(state: String = "normal") -> String:
 func get_player_context_portrait() -> String:
 	return get_portrait_for_turn(get_player_context_portrait_id(), GameState.turn)
 
-func get_player_context_portrait_id() -> String:
-	if GameState.age >= 50:
+# Historical views use only what Minjun knew on that date. A current
+# balance or a later promotion must not change an earlier photograph.
+func get_player_context_portrait_id(at: int = -1) -> String:
+	var week := at if at > 0 else int(GameState.turn)
+	var book: Dictionary = GameState.flags.get("living_weeks", {})
+	if week < GameState.turn:
+		var old: String = book.get(str(week), {}).get("appearance", "")
+		if old in ["player_unemployed","player_part_time","player_office","player_corporate"]:
+			return old
+	if GameState.age >= 50 and week >= GameState.turn:
 		return "player_hollow"
 
+	# A paid job determines work clothes. The unemployed can also make a
+	# living from shifts. Use two closed months, with no current-week preview.
 	var job: Dictionary = GameState.current_job
-	var total_asset := float(GameState.get_total_asset_value())
+	if week < int(GameState.flags.get("job_started_turn",0)):
+		job = {}
 	if job.is_empty():
-		if GameState.housing in ["apartment", "gangnam"] or total_asset >= 100_000_000.0:
-			return "player_corporate"
+		var last := floori((week-1)/4.0)*4
+		var shifts := 0
+		var weeks := 0
+		for date in range(maxi(1,last-7),last+1):
+			var row: Dictionary = book.get(str(date),{})
+			if row.get("settled",false) and int(row.get("worked",0))>0:
+				weeks += 1
+				shifts += int(row.worked)
+		if weeks >= 4 and shifts >= 12:
+			return "player_part_time"
 		return "player_unemployed"
 
 	var job_id := str(job.get("id", ""))
@@ -602,14 +624,14 @@ func get_player_moral_portrait(stage: int) -> String:
 		_:
 			return PLAYER_MORAL_GRAY
 
-func _get_dynamic_player_portrait_id(id: String) -> String:
+func _get_dynamic_player_portrait_id(id: String, at: int) -> String:
 	match id:
 		"player_normal":
-			return get_player_context_portrait_id()
+			return get_player_context_portrait_id(at)
 		"player_determined":
-			return get_player_context_portrait_id()
+			return get_player_context_portrait_id(at)
 		"player_suit":
-			return get_player_context_portrait_id()
+			return get_player_context_portrait_id(at)
 		"player_tired", "player_sad":
 			return "player_tired"
 		"player_happy":

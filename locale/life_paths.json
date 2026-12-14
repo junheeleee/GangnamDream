@@ -2345,11 +2345,11 @@
     "zh-TW": "縮小規模"
   },
   "storeRisk0": {
-    "ko": "아침 정산표에 반품이 한 건도 없었다. 지출은 컸지만 다음 계약은 살아 있다.",
-    "en": "No returns on the morning sheet. A costly rescue kept the next contract alive.",
-    "ja": "朝の返品はゼロ。痛い出費だが次の契約は残った。",
-    "zh-CN": "早班表上退件为零。花了大钱，保住了下次合同。",
-    "zh-TW": "早班表上退件為零。花了大錢，保住了下次合約。"
+    "ko": "아침에 냉장차 문을 열었다. 전날 밤에 붙인 삼각김밥 스티커가 하나도 젖지 않았다.",
+    "en": "I opened the refrigerated truck at dawn. Every rice ball still had its dry little sticker from last night.",
+    "ja": "朝、保冷車を開けた。昨夜おにぎりに貼ったシールは一枚も濡れていなかった。",
+    "zh-CN": "清晨打开冷藏车，昨晚贴在饭团上的标签一张都没湿。",
+    "zh-TW": "清晨打開冷藏車，昨晚貼在飯糰上的標籤一張也沒濕。"
   },
   "storeRisk1": {
     "ko": "임시 계약 마감 시각이 지났다.",
@@ -2576,11 +2576,11 @@
     "zh-TW": "縮小規模"
   },
   "coverRisk0": {
-    "ko": "아침 정산표에 반품이 한 건도 없었다. 지출은 컸지만 다음 계약은 살아 있다.",
-    "en": "No returns on the morning sheet. A costly rescue kept the next contract alive.",
-    "ja": "朝の返品はゼロ。痛い出費だが次の契約は残った。",
-    "zh-CN": "早班表上退件为零。花了大钱，保住了下次合同。",
-    "zh-TW": "早班表上退件為零。花了大錢，保住了下次合約。"
+    "ko": "빌린 작업선은 반대쪽으로 돌았다. 한 시간 만에 손이 방향을 외웠다. 마지막 차가 제때 떠났다.",
+    "en": "The rented line ran the other way. My hands learned it in an hour. The last truck left on time.",
+    "ja": "借りたラインは逆向きだった。一時間で手が覚えた。最後のトラックも時間通りに出た。",
+    "zh-CN": "租来的传送带方向相反。一个小时后手就适应了。最后一辆车准时出发。",
+    "zh-TW": "租來的輸送帶方向相反。一個小時後手就習慣了。最後一輛車準時出發。"
   },
   "coverRisk1": {
     "ko": "임시 계약 마감 시각이 지났다.",
@@ -2604,11 +2604,11 @@
     "zh-TW": "轉讓經營權"
   },
   "coverGrow0": {
-    "ko": "두 번째 열쇠에 빨간 테이프를 감았다. 어두울 때도 만져서 구분할 수 있게.",
-    "en": "I wrapped the second key in red tape to tell them apart in the dark.",
-    "ja": "二本目に赤いテープを巻いた。暗くてもわかるように。",
-    "zh-CN": "第二把钥匙缠了红胶带，摸黑也能分清。",
-    "zh-TW": "第二把鑰匙纏了紅膠帶，摸黑也能分清。"
+    "ko": "새 작업선에 처음 올린 건 빈 상자였다. 출발점으로 돌아온 상자에 두 번째 줄을 그었다.",
+    "en": "The first box on the new line was empty. When it came back, I drew a second stripe across it.",
+    "ja": "新しいラインに最初に載せたのは空箱だった。戻ってきた箱に二本目の線を引いた。",
+    "zh-CN": "新线上放的第一个箱子是空的。它回到起点时，我在上面画了第二道线。",
+    "zh-TW": "新輸送線上的第一個箱子是空的。它回到起點時，我在上面畫了第二道線。"
   },
   "coverGrow1": {
     "ko": "열쇠를 넘겼다. 입금 문자를 읽는 사이 전화가 새 주인에게 넘어갔다.",
@@ -2807,11 +2807,11 @@
     "zh-TW": "縮小規模"
   },
   "deliveryRisk0": {
-    "ko": "아침 정산표에 반품이 한 건도 없었다. 지출은 컸지만 다음 계약은 살아 있다.",
-    "en": "No returns on the morning sheet. A costly rescue kept the next contract alive.",
-    "ja": "朝の返品はゼロ。痛い出費だが次の契約は残った。",
-    "zh-CN": "早班表上退件为零。花了大钱，保住了下次合同。",
-    "zh-TW": "早班表上退件為零。花了大錢，保住了下次合約。"
+    "ko": "계단을 돌아간 거리만 6킬로였다. 마지막 상자 밑바닥까지 말라 있었다.",
+    "en": "The detour around the stairs added six kilometers. Even the bottom of the last box was dry.",
+    "ja": "階段を避けて六キロも遠回りした。最後の箱の底まで乾いていた。",
+    "zh-CN": "为了绕过那段台阶，多跑了六公里。最后一箱的底也没湿。",
+    "zh-TW": "為了繞過那段階梯，多跑了六公里。最後一箱的底也沒濕。"
   },
   "deliveryRisk1": {
     "ko": "임시 계약 마감 시각이 지났다.",
@@ -2835,11 +2835,11 @@
     "zh-TW": "轉讓經營權"
   },
   "deliveryGrow0": {
-    "ko": "두 번째 열쇠에 빨간 테이프를 감았다. 어두울 때도 만져서 구분할 수 있게.",
-    "en": "I wrapped the second key in red tape to tell them apart in the dark.",
-    "ja": "二本目に赤いテープを巻いた。暗くてもわかるように。",
-    "zh-CN": "第二把钥匙缠了红胶带，摸黑也能分清。",
-    "zh-TW": "第二把鑰匙纏了紅膠帶，摸黑也能分清。"
+    "ko": "처음 그린 지도 두 장을 나란히 폈다. 양쪽 끝에 같은 계단이 그려져 있었다.",
+    "en": "I spread out the two route maps. The same steps marked the end of each one.",
+    "ja": "二枚の地図を並べた。どちらの端にも同じ階段があった。",
+    "zh-CN": "我把两张路线图并排摊开。两条路的尽头画着同一段台阶。",
+    "zh-TW": "我把兩張路線圖並排攤開。兩條路的盡頭畫著同一段階梯。"
   },
   "deliveryGrow1": {
     "ko": "열쇠를 넘겼다. 입금 문자를 읽는 사이 전화가 새 주인에게 넘어갔다.",
@@ -2912,7 +2912,7 @@
     "zh-TW": "筆記第二行"
   },
   "album": {
-    "ko": "수첩 사진첩",
+    "ko": "나의 사진첩",
     "en": "Keepsakes",
     "ja": "思い出の写真",
     "zh-CN": "纪念相册",
@@ -2966,5 +2966,12 @@
     "ja": "最後の箱を降ろした時には、数が合っていた。今日は一度しか手袋を外さなかった。",
     "zh-CN": "最后一箱卸下来，数已经对上了。今天只摘了一次手套。",
     "zh-TW": "最後一箱卸下來，數目已經對上了。今天只脫了一次手套。"
+  },
+  "fiveYears": {
+    "ko": "다섯 해면 당신이 살고 싶은 삶을 살기에 충분합니다.\n지금의 삶이 처음 꿈꾸던 모습과 다르다면, 그 꿈을 다시 쓰기에도.",
+    "en": "Five years is enough time to live the life you want.\nAnd if it looks different from the one you dreamed of, it’s enough time to rewrite that dream, too.",
+    "ja": "五年あれば、あなたが生きたい人生を歩める。\nそれが最初に夢見た姿と違っていたら、夢を書き直す時間もある。",
+    "zh-CN": "五年，足够你过上自己想要的生活。\n如果此刻的生活与最初的梦想不同，五年也足够你改写那个梦。",
+    "zh-TW": "五年，足夠你過想過的生活。\n如果眼前的日子和最初的夢想不同，五年也足夠你改寫那個夢。"
   }
 }

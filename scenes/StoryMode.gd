@@ -8544,6 +8544,9 @@ func _build_story_handset() -> void:
 	rim.position = Vector2(164, 0)
 	rim.rotation = PI * 0.5
 	_story_handset.add_child(rim)
+	preload("res://scenes/CommunicationPhone.gd").add_handset_trim(_story_handset)
+	_story_handset_text.offset_top = 18
+	_story_handset_text.offset_bottom = -18
 
 func _ward_call_is_connected(source: int) -> bool:
 	if _pending_after_result or source > 1:

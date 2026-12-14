@@ -13,7 +13,7 @@
 | 현재 범위 | 1턴=1주, 240주·60개월(5년). 출시 데모는 M01~M12 본편을 공유하고 W48 끝 카드 뒤 종료하며 본편에서 같은 저장을 잇는다. 옛 RC는 보존한다. 본편은 M01~M60 전체의 장면·선택·회수·정점 상승을 한 작품으로 관리한다. 저장 호환 AP 데이터·엔진 삭제 GO는 아니다. |
 | 품질 게이트 | 기존 출시 조건에 [이야기·사람/도박/투자 세 갈래](docs/DECISIONS.md#2026-11-15-정식판-세-갈래-필수--사용자-결정)와 [시스템 기준](docs/SYSTEMS_DESIGN.md) 추가. 12월 목표 철회, 새 날짜는 사용자. |
 | 최근 검증 | [48주 선택과 생활](docs/queue_archive/ORDER-841-FIRST-YEAR-AGENCY.md) · [1~5년 차](docs/queue_archive/ORDER-841-YEARS-1-5-CONTINUITY.md). [731](docs/queue_active/ORDER-731.md). |
-| 바로 다음 | [숙련·패드](docs/queue_active/ORDER-844.md) 실기와 [첫 플레이](docs/queue_active/ORDER-843.md). |
+| 바로 다음 | [삶·실기](docs/queue_active/ORDER-844.md)와 [초면](docs/queue_active/ORDER-843.md). |
 | Mac | [음악 .13](docs/AUDIO_QA.md) 활동 7곡·인물·수첩. [수치 .12](docs/queue_archive/ORDER-844-STATUS.md) 통장·결산·투자·도박 통일, 옛 AP 카드 정리. |
 | 열려 있는 사람 게이트 | [`human_gates.json`](docs/human_gates.json)의 공개 GO1·역사 OPEN45와 [`agent_review_decisions.json`](docs/agent_review_decisions.json)의 내부 판정을 보존한다. OPEN45 전부 닫기는 현재 출시 조건이 아니다. 사람 1명 2~3시간 플레이·최종 출시 판정은 사용자이며 아직 발급하지 않았다. |
 | 상점 | [832 대가 중심 A안](docs/queue_archive/ORDER-832.md) 5언어 로컬 초안. 실제 화면 6장·KO/EN 30/60초 영상 4개는 검토본. 최종 촬영·청취·사람 검수 별도, 업로드0. |
@@ -54,8 +54,8 @@
 
 - 주제 스파인: **"같은 길을 오르면서, 같은 사람이 되지 않을 수 있을까."**
 - 4대 가치 축: **돈, 사랑, 가족, 신념**. 결정적 장면은 둘 이상을 같은 프레임에 둔다.
-- 33세 백수 김민준이 현금 50만원으로 시작해 38세 전 자산 30억원을 목표로 한다.
-- 성실한 직장생활만으로 5년 안에 30억원을 보장하지 않는다. 성실함은 안정·관계·전문성·의미 있는 비강남 결말을 만들며, 큰 돈은 드물고 위험한 기회를 요구한다.
+- 33세 백수 김민준, 현금 50만원. 38세 전 30억은 첫 꿈이다. 삶을 달성률로 채점하지 않는다.
+- 직장만으로 30억을 보장하지 않는다. 안정·관계·전문성도 결실이다. 큰돈은 드물고 위험한 기회를 요구한다.
 - 현재 콘텐츠 동결이 기본이다. 버그·정합·QA·번역·승인된 인프라와 최신
   `DECISIONS` 근거가 있는 활성 코어 오더만 예외다. 그 밖의 새 아이디어는
   `docs/POST_LAUNCH_NOTES.md`에 기록한다. 사용자의 직접 지시는 동결을 해제할 수 있다.
@@ -101,8 +101,9 @@
 
 ### 아트·오디오·입력
 
-- 반복 주연은 배경 없는 투명 초상, 장소는 주요 인물 없는 배경, 특정 사건은 전용 CG가 기본이다. 배경 구조·차량·의상·계절·연령·시선·손·반사가 산문과 맞아야 한다.
-- 아트 방향은 [`docs/GANGNAM_INK_ART_DIRECTION.md`](docs/GANGNAM_INK_ART_DIRECTION.md), 연속성은 [`docs/ASSET_CONTINUITY_CHECKLIST.md`](docs/ASSET_CONTINUITY_CHECKLIST.md), 사건별 정본은 `assets/*VISUAL_BIBLE.md`와 매니페스트가 소유한다.
+- **새 그림마다** 생성 전 기존 초상·동일 장소·인접 CG를 직접 보고 참조한다. 적용 전 실제 크기로 나란히 대조해 그림체가 다르면 다시 그린다.
+- 주연은 투명 초상, 장소는 주연 없는 배경, 사건은 전용 CG. 공간·차량·복장·계절·나이·시선·어깨·손·소품 방향·반사를 확인한다.
+- [화풍](docs/GANGNAM_INK_ART_DIRECTION.md)·[매 컷 대조](docs/ASSET_CONTINUITY_CHECKLIST.md)·사건별 `assets/*VISUAL_BIBLE.md`와 매니페스트를 따른다.
 - 출시 오디오 원음은 실제 현장·사물 녹음 또는 녹음된 실악기 샘플만 쓴다(음악만 Suno 유료 생성곡 예외, DECISIONS 12-01). 코드 파형·생성 노이즈·런타임 합성은 금지.
 - 마우스 호버와 키보드·패드 포커스는 같은 대상을 가리킨다. South=확인, East=취소 같은 의미 입력만 로직이 소유하고 실제 글리프는 `ControllerHints`가 결정한다.
 - Steam/Steam Deck이 우선 출시 기준이다. 콘솔은 입력·10-foot 가독성·안전영역을 막지 않게 설계하되 승인·SDK·포팅 전에는 출시를 약속하지 않는다.

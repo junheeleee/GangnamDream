@@ -38,6 +38,7 @@
       "progression": "Not cosmetic wrinkles: posture, grooming, work clothes, moral fatigue, and recovered or hardened eye contact carry the five years.",
       "portrait_overrides": {
         "player_unemployed": {"y3": "player_unemployed_y3", "y5": "player_unemployed_y5"},
+        "player_tired": {"y3": "player_tired_y3", "y5": "player_tired_y5"},
         "player_part_time": {"y3": "player_part_time_y3", "y5": "player_part_time_y5"},
         "player_office": {"y3": "player_office_y3", "y5": "player_office_y5"},
         "player_corporate": {"y3": "player_corporate_y3", "y5": "player_corporate_y5"},
@@ -52,7 +53,6 @@
         "player_moral_gray",
         "player_moral_black",
         "player_moral_white",
-        "player_tired",
         "player_happy",
         "player_shocked",
         "player_hollow"

@@ -22330,7 +22330,7 @@ func _ending_add_finale_stage(parent: VBoxContainer) -> void:
 	var keepsake: String = _ending_work.get("keepsake", "") if _ending_finale_beat_index == 0 else ""
 	if keepsake != "":
 		var print_view := TextureRect.new()
-		print_view.texture = LIVING.PATHS.PRINTS.picture(keepsake)
+		print_view.texture = LIVING.PATHS.PRINTS.picture(keepsake, true)
 		print_view.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		print_view.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		print_view.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -23690,6 +23690,8 @@ func _ending_weeks_lived(is_demo := false) -> int:
 
 
 func _ending_record_observation() -> String:
+	if FULL_STORY_FLOW.is_full_run() and GameState.turn >= 240:
+		return LIVING.PATHS.line("fiveYears")
 	return _tr(
 		"서울에 들고 온 50만원과 지난 5년의 선택이 이 마지막 장에 함께 남았다.",
 		"The 500,000 won he brought to Seoul and the choices he made over five years now share this final page.")

@@ -172,6 +172,18 @@ func _check_paths() -> void:
 			unique[item]=true
 			slot += 1
 	_expect(unique.size()==36, "missing keepsake")
+	for key in photos.OBJECTS:
+		var object := photos.picture(key,true) as AtlasTexture
+		_expect(unique.has(key) and object.region.size == Vector2(758,502) and object.atlas != (photos.picture(key) as AtlasTexture).atlas, "finale "+key)
+	reset_life(240)
+	GameState.flags[PATHS.BOOK]={"jiyeon2":{"week":217,"pick":0},"daeun2":{"week":212,"pick":1},"pin":{"road":"jiyeon"}}
+	GameState.flags.jiyeon_romance_started=true
+	GameState.flags.daeun_married=true
+	_expect(PATHS._achievements()==["daeun"] and PATHS._chosen()=="daeun", "stale romance after marriage")
+	GameState.flags.daeun_married=false
+	_expect(PATHS._chosen()=="jiyeon", "missing relationship")
+	GameState.event_log.append({"event_id":"arc_jiyeon_verdict_decision","choice_index":1})
+	_expect(PATHS._chosen()=="", "separation ignored")
 	for lang in ["ko","en","ja","zh-CN","zh-TW"]:
 		LocaleManager.set_language(lang)
 		for item in unique:

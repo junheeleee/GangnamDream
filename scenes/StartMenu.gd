@@ -1341,7 +1341,7 @@ func _archive_cg_card(cg_id: String, catalog_index: int, photo := false) -> Butt
 			crop.region = Rect2(region.position * pixels, region.size * pixels)
 			preview.texture = crop
 		preview.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED if photo else TextureRect.STRETCH_KEEP_ASPECT_COVERED
 		preview.set_anchors_preset(Control.PRESET_FULL_RECT)
 		preview.offset_bottom = -50
 		preview.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1376,7 +1376,7 @@ func _archive_cg_card(cg_id: String, catalog_index: int, photo := false) -> Butt
 	footer_text.offset_left = 14
 	footer_text.offset_right = -12
 	footer_text.clip_text = true
-	footer_text.autowrap_mode = TextServer.AUTOWRAP_OFF
+	footer_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART if photo else TextServer.AUTOWRAP_OFF
 	footer_text.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	footer_text.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	footer.add_child(footer_text)

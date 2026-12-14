@@ -340,14 +340,16 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 | Portrait | `assets/characters/npc_seongjun.png` | `seongjun` | 512x768 | yes | `2cab47234ec6` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |
 | Portrait | `assets/characters/npc_team_lead.png` | `boss` | 512x768 | yes | `2abc6ffd61c2` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |
 | Portrait | `assets/characters/npc_tip_seller.png` | `tip_seller` | 512x768 | yes | `761d08cf8b2a` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |
-| Portrait | `assets/characters/main_character_corporate_y3.png` | `player_corporate_y3` | 1024x1536 | yes | `de8f79f4892f` | PASS-B | 투명 분리·민준 정체성·중간 연차 정장/자세와 게임 크롭 확인. |
-| Portrait | `assets/characters/main_character_corporate_y5.png` | `player_corporate_y5` | 1024x1536 | yes | `75828e903919` | PASS-B | 투명 분리·민준 정체성·최종 연차 정장/자세와 게임 크롭 확인. |
-| Portrait | `assets/characters/main_character_office_y3.png` | `player_office_y3` | 1024x1536 | yes | `72c139076b44` | PASS-B | 투명 분리·민준 정체성·중간 연차 사무복과 게임 크롭 확인. |
-| Portrait | `assets/characters/main_character_office_y5.png` | `player_office_y5` | 1024x1536 | yes | `bb06a64fcecb` | PASS-B | 투명 분리·민준 정체성·최종 연차 사무복과 게임 크롭 확인. |
-| Portrait | `assets/characters/main_character_part_time_y3.png` | `player_part_time_y3` | 1024x1536 | yes | `a48fc4e8032d` | PASS-B | 투명 분리·민준 정체성·중간 연차 생존복과 게임 크롭 확인. |
-| Portrait | `assets/characters/main_character_part_time_y5.png` | `player_part_time_y5` | 1024x1536 | yes | `d0ee67bc3cfc` | PASS-B | 투명 분리·민준 정체성·최종 연차 생존복과 게임 크롭 확인. |
-| Portrait | `assets/characters/main_character_unemployed_y3.png` | `player_unemployed_y3` | 1024x1536 | yes | `9d9e6189a969` | PASS-B | 투명 분리·민준 정체성·중간 연차 피로/자세와 게임 크롭 확인. |
-| Portrait | `assets/characters/main_character_unemployed_y5.png` | `player_unemployed_y5` | 1024x1536 | yes | `148e2d8d2712` | PASS-B | 투명 분리·민준 정체성·최종 연차 피로/자세와 게임 크롭 확인. |
+| Portrait | `assets/characters/main_character_corporate_y3.png` | `player_corporate_y3` | 1024x1536 | yes | `547e5a0a4fac` | PASS-B | Codex · 민준 33세 기준 눈매·코·턱, 어깨선, 왼쪽으로 기운 고개와 머리·눈가·면도 흔적, 투명 경계 비교. |
+| Portrait | `assets/characters/main_character_corporate_y5.png` | `player_corporate_y5` | 1024x1536 | yes | `a41f86702fc5` | PASS-B | Codex · 민준 33세 기준 눈매·코·턱, 어깨선, 왼쪽으로 기운 고개와 머리·눈가·면도 흔적, 투명 경계 비교. |
+| Portrait | `assets/characters/main_character_office_y3.png` | `player_office_y3` | 1024x1536 | yes | `3f9cff0b3a4f` | PASS-B | Codex · 민준 33세 기준 눈매·코·턱, 어깨선, 왼쪽으로 기운 고개와 머리·눈가·면도 흔적, 투명 경계 비교. |
+| Portrait | `assets/characters/main_character_office_y5.png` | `player_office_y5` | 1024x1536 | yes | `228d4f105dc1` | PASS-B | Codex · 민준 33세 기준 눈매·코·턱, 어깨선, 왼쪽으로 기운 고개와 머리·눈가·면도 흔적, 투명 경계 비교. |
+| Portrait | `assets/characters/main_character_part_time_y3.png` | `player_part_time_y3` | 1024x1536 | yes | `56076354a74d` | PASS-B | Codex · 민준 33세 기준 눈매·코·턱, 어깨선, 왼쪽으로 기운 고개와 머리·눈가·면도 흔적, 투명 경계 비교. |
+| Portrait | `assets/characters/main_character_part_time_y5.png` | `player_part_time_y5` | 1024x1536 | yes | `0d71be17f312` | PASS-B | Codex · 민준 33세 기준 눈매·코·턱, 어깨선, 왼쪽으로 기운 고개와 머리·눈가·면도 흔적, 투명 경계 비교. |
+| Portrait | `assets/characters/main_character_tired_y3.png` | `player_tired_y3` | 1024x1536 | yes | `a067e58bdde9` | PASS-B | Codex · 민준 33세 기준 눈매·코·턱, 어깨선, 왼쪽으로 기운 고개와 머리·눈가·면도 흔적, 투명 경계 비교. |
+| Portrait | `assets/characters/main_character_tired_y5.png` | `player_tired_y5` | 1024x1536 | yes | `f42520e0107c` | PASS-B | Codex · 민준 33세 기준 눈매·코·턱, 어깨선, 왼쪽으로 기운 고개와 머리·눈가·면도 흔적, 투명 경계 비교. |
+| Portrait | `assets/characters/main_character_unemployed_y3.png` | `player_unemployed_y3` | 1024x1536 | yes | `904e4c5a9f47` | PASS-B | Codex · 민준 33세 기준 눈매·코·턱, 어깨선, 왼쪽으로 기운 고개와 머리·눈가·면도 흔적, 투명 경계 비교. |
+| Portrait | `assets/characters/main_character_unemployed_y5.png` | `player_unemployed_y5` | 1024x1536 | yes | `5ce3430b2bea` | PASS-B | Codex · 민준 33세 기준 눈매·코·턱, 어깨선, 왼쪽으로 기운 고개와 머리·눈가·면도 흔적, 투명 경계 비교. |
 | Portrait | `assets/characters/npc_daeun_normal_y3.png` | `daeun_normal_y3` | 1024x1536 | yes | `01447b5d9e4d` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
 | Portrait | `assets/characters/npc_daeun_normal_y5.png` | `daeun_normal_y5` | 1024x1536 | yes | `4df00c45fc76` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
 | Portrait | `assets/characters/npc_daeun_sad_y3.png` | `daeun_sad_y3` | 1024x1536 | yes | `20b609e2512e` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
@@ -441,7 +443,7 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 | Background | `assets/backgrounds/hospital_night_intake_w164_v1.png` | `hospital_night_intake_w164` | 1584x990 | no | `451e566daecc` | PASS-B | W164 다은 동반 도착 이후. 접수대와 닫힌 진료실 문 옆 대기석, 밤·무인·무문자. 실화면 별도. |
 | Background | `assets/backgrounds/hospital_corridor.png` | `hospital` | 1280x800 | no | `093c49491ff5` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
 | Background | `assets/backgrounds/investment_meeting.png` | `meeting_night` | 1280x800 | no | `be5850434ab5` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
-| Background | `assets/backgrounds/investment_phone.png` | `investment`, `investment_phone`, `trading` | 1280x800 | no | `aab6cac64486` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
+| Background | `assets/backgrounds/investment_phone.png` | `investment`, `investment_phone`, `trading` | 1587x991 | no | `e7f47ef7786e` | PASS-B | Codex · 민준의 왼손·검은 소매와 기기 상하 턱·수화기·단자를 첫 통장 장면과 대조. |
 | Background | `assets/backgrounds/jeongseon_casino_entrance.png` | `jeongseon_casino_entrance` | 1280x800 | no | `f6f89679781e` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
 | Background | `assets/backgrounds/jeongseon_casino_exterior.png` | `jeongseon_casino_exterior` | 1280x800 | no | `9a75a100f407` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
 | Background | `assets/backgrounds/jiyeon_newlywed_home_night.png` | `jiyeon_newlywed_home` | 1280x800 | no | `12d80a5fd425` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
@@ -460,7 +462,7 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 | Background | `assets/backgrounds/office_desk.png` | `office_night` | 1280x800 | no | `aee5532e04e8` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
 | Background | `assets/backgrounds/office_interview_day.png` | `office_interview_day` | 1280x800 | no | `cb0fd6d1bbe6` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
 | Background | `assets/backgrounds/oneroom_apartment.png` | `apartment`, `apartment_balcony` | 1280x800 | no | `02ad719e013e` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
-| Background | `assets/backgrounds/open_chat_screen.png` | `open_chat_screen` | 1672x941 | no | `b82c82204d9b` | PASS-B | Codex · KO 6개 주거 표시에서 대조. 대화창 위에 양손과 채팅 화면, 배경에는 주거를 식별할 가구가 없음. |
+| Background | `assets/backgrounds/open_chat_screen.png` | `open_chat_screen` | 1672x941 | no | `a4cd56bf2d62` | PASS-B | Codex · 민준의 왼손·검은 소매와 기기 상하 턱·수화기·단자를 첫 통장 장면과 대조. |
 | Background | `assets/backgrounds/park_bench_day.png` | `park_bench_day` | 1280x800 | no | `0b817aece624` | PASS-B | 서울 생활공원·빈 벤치·연결된 보행/식재/배수 동선·원경 비식별 보행자·무문자/무상표·하단 UI 안전을 원본과 런타임본에서 확인. W216 6월 B+ 후보이며 P1 master 아님. |
 | Background | `assets/backgrounds/pc_bang_interior.png` | `pc_bang` | 1280x800 | no | `952b5aece3f5` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
 | Background | `assets/backgrounds/penthouse_view.png` | `gangnam_penthouse`, `penthouse` | 1280x800 | no | `9f60451b3797` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |

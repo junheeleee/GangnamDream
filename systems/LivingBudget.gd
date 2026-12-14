@@ -453,6 +453,7 @@ static func settle_week(week: int, scheduled := 0) -> Dictionary:
 			margin += PATHS.margin(item.get("kind",""), item.get("grade",0)) * maxi(0,2-int(item.get("returns",0))) / 2
 		row["margin"] = margin
 	row["worked"] = worked
+	row["appearance"] = ImageRegistry.get_player_context_portrait_id(week)
 	row.merge(impact)
 	history[str(week)] = row
 	GameState.flags[BOOK] = history

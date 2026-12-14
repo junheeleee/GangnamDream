@@ -5343,6 +5343,8 @@ func check_game_over():
 	# second_love: 다은 경험 후 재도전, 다은과 함께 + 자산 10억
 	if _mp_meta.get("daeun_ending_ever_seen", false) \
 			and flags.get("ng_committed_to_daeun", false) \
+			and (flags.get("daeun_married", false) or flags.get("daeun_romance_started", false)) \
+			and not flags.get("daeun_divorced", false) \
 			and flags.get("arc_daeun_04b_seen", false) \
 			and total_now >= 1_000_000_000.0:
 		finish_run("second_love"); return
@@ -5425,7 +5427,8 @@ func check_game_over():
 		# 지연이 떠남(안주를 견디지 못함) = 자기를 지키고 그녀를 잃음. ordinary에 jiyeon_left 변주.
 		if flags.get("jiyeon_left", false):
 			finish_run("ordinary_life"); return       # dik: jiyeon_left 변주
-		if flags.get("jiyeon_romance_started", false):
+		if flags.get("jiyeon_romance_started", false) \
+				and preload("res://systems/YearFiveChoices.gd").jiyeon_status() == "together":
 			finish_run("jiyeon_man"); return          # 한지연의 남자 (Y5 formalize)
 		# 도박 중독을 이겨낸 사람 — 강남엔 못 갔어도, 가장 깊은 구덩이에서 올라왔다.
 		# 30억 도달자는 이미 위에서 gangnam_dream 분기 → 여기 오는 건 미달자.

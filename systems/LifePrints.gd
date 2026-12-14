@@ -46,13 +46,18 @@ static func keep(key: String) -> bool:
 	return true
 
 
-static func picture(key: String) -> Texture2D:
-	var name := sheet(key)
+# The first page of the finale remembers the action. Colleagues still
+# appear in the event and the album, without posing as a new love interest.
+const OBJECTS := ["storeSecond", "proEnd0", "freeEnd0", "foundEnd1"]
+
+
+static func picture(key: String, finale := false) -> Texture2D:
+	var name := "objects" if finale and key in OBJECTS else sheet(key)
 	if name.is_empty(): return null
 	var atlas := AtlasTexture.new()
 	atlas.atlas = load(ImageRegistry.LIFE_PRINTS[name])
 	if not atlas.atlas: return null
-	var index: int = SHEETS[name].find(key)
+	var index: int = OBJECTS.find(key) if name == "objects" else SHEETS[name].find(key)
 	var cell := atlas.atlas.get_size() / 2.0
 	atlas.region = Rect2(Vector2(index % 2, floori(index / 2.0)) * cell, cell).grow(-5)
 	atlas.filter_clip = true
