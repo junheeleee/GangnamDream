@@ -2,8 +2,8 @@
 
 #### [~] ORDER-844 · C6 · 본편 토대
 
-[x] 12/14 [내 방·서울 단골](../DECISIONS.md) · 480판 풀이·300면·5언어·2크기·모의 패드. 다음은 첫 방문 발견성과 실물 패드.
-[x] 서울 여행첩 32구도·300면·45컷×2. 실기 대기.
+[~] 착수 — 서울 계절 체험. scenes/ui/{SeoulGuide,RoomMenu,SeoulFair,SeoulWeather,SeoulFairArt}.gd, systems/SeoulFairPlay.gd, locale/seoul_fair.json, tools/SeoulFairCheck.{gd,tscn}, CLAUDE.md, docs/{CODEX_QUEUE,DECISIONS,WORK_LOG,INPUT_MATRIX,queue_active/ORDER-844}.md.
+[x] 내 방·단골12·여행첩32·실기 대기.
 
 [DECISIONS 2026-12-01](../DECISIONS.md).
 
