@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## Month-end free time
 
+Open a seasonal activity with a partner who can meet in Seoul and select the date. Decide who starts. Use the D-pad, left stick or arrow keys to move. South, Enter, Space or a click rotates a path tile with Daeun or switches a group of lights with Jiyeon. West or X gives a hint. North or Y restarts. East or Esc steps back. Leaving the date restores focus to its entry in the seasonal activity. Only unassisted solves can set a personal best.
+
 At the Han River, Seongsu and Gangnam, move left from the first activity to reach the seasonal activity. In Myeongdong move right. Use the D-pad, left stick or arrows to aim. South, Enter, Space or a click selects a square, bottle, junction or building. West or X starts practice with a hint or replays the lights. North or Y resets the attempt. With reduced motion the sequence stays on screen until you confirm. East or Esc goes back one level.
 
 On the map, move up from Myeongdong or Seongsu to open Souvenir pins. Rows are districts and columns are seasons, starting with spring. Select an earned pin to put it on the map in My room. Select it again to take it off. Leaving a game or the pin case restores the originating control.

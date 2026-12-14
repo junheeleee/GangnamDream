@@ -1,6 +1,6 @@
 # Gangnam Dream Cast Time Visual Bible
 
-Updated: 2026-07-24  
+Updated: 2026-12-14
 Runtime contract: `content/meta/cast_visual_years.json` (`CAST_VISUAL_TIME_V1`)
 
 This file owns visible time progression for recurring characters. Relationship
@@ -66,10 +66,13 @@ breaking old saves. No time stage is serialized; it is derived from the turn.
 - Anchor ages: `y1` 33-34, `y3` 35-36, `y5` 37-38.
 - Identity locks: lean face, narrow tired eyes, short uneven black fringe, slim
   shoulders, no glasses, no luxury-heir polish.
-- Time signal: early guarded collapse becomes practiced endurance. Employment
-  may improve grooming and fit, but the face never becomes a different handsome
-  office lead.
-- Runtime families: unemployed, part-time, office, and corporate.
+- Keep Minjun clean-shaven at every anchor. His guarded expression and posture
+  gradually relax as he gets better at managing his life. Keep fatigue in the
+  performance. Preserve his black hair, youthful features and the shape of his jaw.
+- At y1 a loose fringe covers much of his brow. At y3 a natural part opens a
+  small gap. At y5 he sweeps the front back and shows more of his forehead.
+  Keep this progression legible at wardrobe size, including the work jacket.
+- Runtime families: unemployed, part-time, office, corporate and tired.
 
 ### Kim Daeun
 

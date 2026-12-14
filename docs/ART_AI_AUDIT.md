@@ -345,15 +345,15 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 | Portrait | `assets/characters/npc_team_lead.png` | `boss` | 512x768 | yes | `2abc6ffd61c2` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |
 | Portrait | `assets/characters/npc_tip_seller.png` | `tip_seller` | 512x768 | yes | `761d08cf8b2a` | PASS-B | 투명 분리·얼굴 정체성·의상 실루엣 확인. |
 | Portrait | `assets/characters/main_character_corporate_y3.png` | `player_corporate_y3` | 1024x1536 | yes | `2c761639e5b0` | PASS-B | Codex · 민준 33세 기준 눈매·코·턱, 어깨선, 왼쪽으로 기운 고개와 머리·눈가·면도 흔적, 투명 경계 비교. |
-| Portrait | `assets/characters/main_character_corporate_y5.png` | `player_corporate_y5` | 1024x1536 | yes | `6efcbeed8910` | PASS-B | Codex · 민준 33세 기준 눈매·코·턱, 어깨선, 왼쪽으로 기운 고개와 머리·눈가·면도 흔적, 투명 경계 비교. |
+| Portrait | `assets/characters/main_character_corporate_y5.png` | `player_corporate_y5` | 1024x1536 | yes | `187df4b20d88` | PASS-B | Codex · 민준 33세 기준 눈매·코·턱, 어깨선, 왼쪽으로 기운 고개와 머리·눈가·면도 흔적, 투명 경계 비교. |
 | Portrait | `assets/characters/main_character_office_y3.png` | `player_office_y3` | 1024x1536 | yes | `dc10d9a2e138` | PASS-B | Codex · 민준 33세 기준 눈매·코·턱, 어깨선, 왼쪽으로 기운 고개와 머리·눈가·면도 흔적, 투명 경계 비교. |
-| Portrait | `assets/characters/main_character_office_y5.png` | `player_office_y5` | 1024x1536 | yes | `3aa9fc6555bd` | PASS-B | Codex · 민준 33세 기준 눈매·코·턱, 어깨선, 왼쪽으로 기운 고개와 머리·눈가·면도 흔적, 투명 경계 비교. |
-| Portrait | `assets/characters/main_character_part_time_y3.png` | `player_part_time_y3` | 1024x1536 | yes | `c88419a0d92b` | PASS-B | Codex · 민준 33세 기준 눈매·코·턱, 어깨선, 왼쪽으로 기운 고개와 머리·눈가·면도 흔적, 투명 경계 비교. |
-| Portrait | `assets/characters/main_character_part_time_y5.png` | `player_part_time_y5` | 1024x1536 | yes | `a80eb11a44e4` | PASS-B | Codex · 민준 33세 기준 눈매·코·턱, 어깨선, 왼쪽으로 기운 고개와 머리·눈가·면도 흔적, 투명 경계 비교. |
-| Portrait | `assets/characters/main_character_tired_y3.png` | `player_tired_y3` | 1024x1536 | yes | `a6efb843dc40` | PASS-B | Codex · 민준 33세 기준 눈매·코·턱, 어깨선, 왼쪽으로 기운 고개와 머리·눈가·면도 흔적, 투명 경계 비교. |
-| Portrait | `assets/characters/main_character_tired_y5.png` | `player_tired_y5` | 1024x1536 | yes | `172ddfb75676` | PASS-B | Codex · 민준 33세 기준 눈매·코·턱, 어깨선, 왼쪽으로 기운 고개와 머리·눈가·면도 흔적, 투명 경계 비교. |
-| Portrait | `assets/characters/main_character_unemployed_y3.png` | `player_unemployed_y3` | 1024x1536 | yes | `be41c77306cc` | PASS-B | Codex · 민준 33세 기준 눈매·코·턱, 어깨선, 왼쪽으로 기운 고개와 머리·눈가·면도 흔적, 투명 경계 비교. |
-| Portrait | `assets/characters/main_character_unemployed_y5.png` | `player_unemployed_y5` | 1024x1536 | yes | `0f611b4d94aa` | PASS-B | Codex · 민준 33세 기준 눈매·코·턱, 어깨선, 왼쪽으로 기운 고개와 머리·눈가·면도 흔적, 투명 경계 비교. |
+| Portrait | `assets/characters/main_character_office_y5.png` | `player_office_y5` | 1024x1536 | yes | `3910103ad76e` | PASS-B | Codex · 민준 33세 기준 눈매·코·턱, 어깨선, 왼쪽으로 기운 고개와 머리·눈가·면도 흔적, 투명 경계 비교. |
+| Portrait | `assets/characters/main_character_part_time_y3.png` | `player_part_time_y3` | 1024x1536 | yes | `abb15611dc4b` | PASS-B | Codex · 민준 33세 기준 눈매·코·턱, 어깨선, 왼쪽으로 기운 고개와 머리·눈가·면도 흔적, 투명 경계 비교. |
+| Portrait | `assets/characters/main_character_part_time_y5.png` | `player_part_time_y5` | 1024x1536 | yes | `ba04b34fde3d` | PASS-B | Codex · 민준 33세 기준 눈매·코·턱, 어깨선, 왼쪽으로 기운 고개와 머리·눈가·면도 흔적, 투명 경계 비교. |
+| Portrait | `assets/characters/main_character_tired_y3.png` | `player_tired_y3` | 1024x1536 | yes | `224f05627a5c` | PASS-B | Codex · 민준 33세 기준 눈매·코·턱, 어깨선, 왼쪽으로 기운 고개와 머리·눈가·면도 흔적, 투명 경계 비교. |
+| Portrait | `assets/characters/main_character_tired_y5.png` | `player_tired_y5` | 1024x1536 | yes | `666246b719df` | PASS-B | Codex · 민준 33세 기준 눈매·코·턱, 어깨선, 왼쪽으로 기운 고개와 머리·눈가·면도 흔적, 투명 경계 비교. |
+| Portrait | `assets/characters/main_character_unemployed_y3.png` | `player_unemployed_y3` | 1024x1536 | yes | `5ca977828b5d` | PASS-B | Codex · 민준 33세 기준 눈매·코·턱, 어깨선, 왼쪽으로 기운 고개와 머리·눈가·면도 흔적, 투명 경계 비교. |
+| Portrait | `assets/characters/main_character_unemployed_y5.png` | `player_unemployed_y5` | 1024x1536 | yes | `526a07cb84c8` | PASS-B | Codex · 민준 33세 기준 눈매·코·턱, 어깨선, 왼쪽으로 기운 고개와 머리·눈가·면도 흔적, 투명 경계 비교. |
 | Portrait | `assets/characters/npc_daeun_normal_y3.png` | `daeun_normal_y3` | 1024x1536 | yes | `01447b5d9e4d` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
 | Portrait | `assets/characters/npc_daeun_normal_y5.png` | `daeun_normal_y5` | 1024x1536 | yes | `4df00c45fc76` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
 | Portrait | `assets/characters/npc_daeun_sad_y3.png` | `daeun_sad_y3` | 1024x1536 | yes | `20b609e2512e` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
@@ -615,3 +615,8 @@ Inventory: 154 CG / 106 portraits / 165 backgrounds / 425 total.
 - 얼굴 보정 단계의 PNG 122개는 초상 23개, 연차 시트 31개, 커플 사진 원본 8개, 나머지 장면 원본 60개다. 커플 사진은 32컷의 세 시점을 포함한다. 연차 시트 33개 중 얼굴이 보이지 않는 뒷모습 두 시트와 민준이 없는 배경, 미사용 30대·50대 초상은 그대로 뒀다.
 - 원본과 같은 해상도로 다시 읽어 287곳을 대조했다. 146,799,356픽셀 중 827,994픽셀의 RGB가 바뀌었다. 얼굴 범위 밖 차이 0, 투명도 차이 0, 동공 24곳의 중심 반경 2.3px(512 기준) 차이 0. Godot의 안경 7종과 미착용을 4복장·3시점에서 대조하고 연차별 장면 117건의 로딩과 크기, 원화 캐시를 확인했다. 장면과 초상의 기존 감사표 해시 77개를 갱신했다.
 - 새 서울 스케치북은 기존 인물과 장소를 참고한 다은·지연 사계절 8컷과 결혼 후 두 사람의 그림 4컷이다. 부부 그림은 첫 시안의 수염을 제거해 다시 그렸다. 사계절 시트 두 개와 부부 시트 한 개를 분리했다. 5년 차 예식 뒤에만 현재 상대와의 두 포즈가 열린다. 신규 그림은 개발본 대조 단계다.
+
+### 2026-12-14 민준의 연차별 앞머리
+
+- 얼굴 보정 뒤 네 복장을 나란히 보니 평상복과 작업복은 1·3·5년 차 구분이 어려웠고 정장은 5년 차에 이마가 다시 가려졌다. 사용자 요청으로 앞머리도 별도로 수정했다. 첫해와 3년 차 출근복·정장은 기준으로 유지하고 3년 차 평상복·작업복·피로, 5년 차 다섯 초상을 다듬었다.
+- 기존 출근복 원화의 머릿결을 기준으로 가르마 너비, 머리카락이 넘어가는 각도, 드러나는 이마와 눈썹 경계를 각각 맞췄다. 8장 모두 투명도, 눈동자, 얼굴 아래쪽과 옷이 얼굴 보정 단계와 일치한다. 같은 옷장에서 4·100·228주에 연차별 4복장과 안경 7종·미착용 96조합을 다시 렌더링했다. 기존 장면·커플 사진은 얼굴 보정 상태를 유지했다.

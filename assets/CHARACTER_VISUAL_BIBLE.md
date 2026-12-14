@@ -1,6 +1,6 @@
 # Gangnam Dream Character Visual Bible
 
-Updated: 2026-07-24
+Updated: 2026-12-14
 
 This file is the visual canon for recurring characters. It overrides older one-off prompt notes when there is a conflict. Recurring character portraits must be generated as transparent-background PNGs and then composited over location backgrounds in Godot.
 
@@ -70,7 +70,7 @@ This file is the visual canon for recurring characters. It overrides older one-o
 
 **Age:** 33 at start, 33-38 during the core loop. He should not look like a college student or a 40s/50s man in core portraits.
 
-**Visual Core:** Lean, tired, quiet, restrained Korean man. Short messy black hair, worn eyes, slight hollow cheeks, guarded posture. He is not glamorous; the appeal is recognition and endurance.
+**Visual Core** — Minjun is a lean, quiet Korean man with short black hair, slightly hollow cheeks and a guarded posture. Keep the chin and upper lip clean-shaven, including after night shifts and in endings. His appeal comes from the hint of boyish uncertainty that gives way to adult composure. Follow the [three hair and expression references](CAST_TIME_VISUAL_BIBLE.md#kim-minjun) for the week shown in a portrait, memory or photograph. The standard portraits share pupil anchors with the wardrobe.
 
 **Class Signal:** Clothing changes with life state, but the face/age/body must not drift.
 - Unemployed/default: plain worn black sweatshirt, debt-fatigue posture.
