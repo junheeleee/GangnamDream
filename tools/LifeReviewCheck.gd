@@ -25,6 +25,7 @@ func _ready() -> void:
 	_check_markets()
 	_check_contract()
 	_check_paths()
+	_check_fifth()
 	await _release_audio_for_exit()
 	for failure in _failures: push_error(failure)
 	if _failures.is_empty():
@@ -171,7 +172,7 @@ func _check_paths() -> void:
 			_expect(photo != null and not unique.has(item) and photo.region.size == Vector2(758,502) and photo.region.position == Vector2(5+(slot%2)*768,5+floori(slot/2.0)*512), "photo "+item)
 			unique[item]=true
 			slot += 1
-	_expect(unique.size()==36, "missing keepsake")
+	_expect(unique.size()==44, "missing keepsake")
 	for key in photos.OBJECTS:
 		var object := photos.picture(key,true) as AtlasTexture
 		_expect(unique.has(key) and object.region.size == Vector2(758,502) and object.atlas != (photos.picture(key) as AtlasTexture).atlas, "finale "+key)
@@ -229,6 +230,14 @@ func _check_paths() -> void:
 			if trade != "cover": _path_choice(224,"exit",int(trade=="delivery"))
 			if trade != "cover":
 				_expect(PATHS.reward("exit")==("storeSecond" if trade=="store" else "deliveryHand"),"wrong shop")
+				if trade == "store":
+					var net := int(PATHS.book().exit.cost) - PATHS.EXPANSION_DEPOSIT
+					_expect(net == 120000 and PATHS.margin(trade,2) == 34000, "expansion math")
+					_expect(PATHS.equity_value() == int(PATHS.book().open.cost * 0.65) + 2000000,"deposit")
+					GameState.flags[PATHS.BOOK].exit.cost = 3000000
+					_expect(PATHS.equity_value() == int(PATHS.book().open.cost * 0.65) + 2000000,"legacy equity")
+					GameState.flags[PATHS.BOOK].exit.cost = 0
+					_expect(PATHS.margin(trade,2) == 22000,"free expansion on stay")
 			if trade != "store":
 				_expect(PATHS.equity_value() == 0 and not PATHS.working() and PATHS.margin(trade,4)==0,"disposed business still pays")
 			GameState.turn = 240
@@ -274,3 +283,60 @@ func _check_paths() -> void:
 		_expect(paired.title == PATHS.title(PATHS._chosen()) and paired.description=="original" and paired.id=="jiyeon_man","relationship masked chosen page")
 	LocaleManager.set_language("ko")
 	print("LIFE_PATHS_CHECKED languages=5 industries=3 alternatives=3")
+
+
+func _check_fifth() -> void:
+	reset_life(240)
+	var history := {}
+	for i in 96:
+		history[str(i+1)] = {"worked":5,"settled":true}
+	GameState.flags[BUDGET.BOOK] = history
+	var work := GameState.CAREER_AFTERWORD.read()
+	REVIEW.edition({"id":"ordinary_life"},work)
+	_expect(PATHS.fifth_progress() == Vector2i(96,2) and not work.has("fifth_start"),"two-year rush")
+	history["96"].worked = 4
+	history["097"] = {"worked":5,"settled":true}
+	history["241"] = {"worked":5,"settled":true}
+	history["98"] = {"worked":6,"settled":true}
+	history["240"] = {"worked":5,"settled":false}
+	_expect(PATHS.fifth_progress() == Vector2i(95,2),"unsettled, invalid or future credit")
+	history["240"].settled = true
+	_cold_load()
+	_expect(PATHS.fifth_progress() == Vector2i(96,3),"final-week credit lost on load")
+	_expect(PATHS.tooltip().contains(PATHS.line("quotaMet")),"weekly challenge still prompts overtime")
+	for lang in ["ko","en","ja","zh-CN","zh-TW"]:
+		LocaleManager.set_language(lang)
+		for pair in [["with_daeun","Peer"],["jiyeon_man","Lead"],["ordinary_life","Owner"]]:
+			var log := {}
+			if pair[1] == "Lead": log["roster"] = {"pick":0,"week":201}
+			if pair[1] == "Owner":
+				log["trial"] = {"pick":0,"road":"store","week":39}
+				log["open"] = {"pick":0,"cost":12000000,"week":106}
+			GameState.flags[PATHS.BOOK] = log
+			work = GameState.CAREER_AFTERWORD.read()
+			var shown := REVIEW.edition({"id":pair[0],"title":"base","description":"kept"},work)
+			_expect(work.has("fifth_start") and work.beats[-2] == PATHS.line("ask"+pair[1]), "invented job "+lang)
+			_expect(shown.id == pair[0] and (pair[0] == "ordinary_life" or shown.description == "kept") and work.images.size() == work.titles.size() and work.images.size() == work.beats.size(),"replaced ending "+lang)
+	LocaleManager.set_language("ko")
+	work = GameState.CAREER_AFTERWORD.read()
+	REVIEW.edition({"id":"burnout"},work)
+	_expect(not work.has("fifth_start"),"premature burnout unlock")
+	GameState.flags.erase(FULL.STATE_KEY)
+	REVIEW.edition({"id":"ordinary_life"},work)
+	_expect(not work.has("fifth_start"),"demo unlock")
+	for n in range(1,16):
+		reset_life(181)
+		var job := "job_%02d" % n
+		GameState.current_job = {"id":job}
+		var key := "support" if n == 11 else job + "_2"
+		GameState.flags.career_decisions = {key:{"job":job,"started":0,"pick":0,"week":154}}
+		var offer := PATHS._career_return(181,0)
+		_expect(offer.get("id","") == "case4" and offer.text.contains(PATHS.line(job+"Replay")), "job missing "+job)
+		if offer.is_empty(): continue
+		GameState.flags[PATHS.BOOK] = {"case4":{"week":181,"job":job,"page":offer.page,"started":0,"pick":1}}
+		GameState.turn = 216
+		var later := PATHS._career_return(216,0)
+		_expect(later.get("nights",false) and not PATHS.PRINTS.sheet(later.photo).is_empty(), "bad callback "+job)
+		GameState.flags.job_started_turn = 185
+		_expect(PATHS._career_return(216,999999).is_empty(),"old employer "+job)
+	print("FIFTH_CHECKED years=2/3 weeks=95/96 locales=5 careers=15 roles=3")

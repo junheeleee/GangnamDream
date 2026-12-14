@@ -37,14 +37,14 @@
     "heavy": 3.0,
     "severe": null
   },
-  "inventory_count": 373,
+  "inventory_count": 375,
   "counts": {
     "1080p": {
       "CG": {
         "native": 0,
         "light": 95,
         "medium": 0,
-        "heavy": 10,
+        "heavy": 12,
         "severe": 0
       },
       "Portrait": {
@@ -68,7 +68,7 @@
         "light": 0,
         "medium": 0,
         "heavy": 95,
-        "severe": 10
+        "severe": 12
       },
       "Portrait": {
         "native": 45,
@@ -3600,6 +3600,23 @@
         "4k": "severe"
       }
     },
+    "assets/cg/life/friday.png": {
+      "kind": "CG",
+      "ids": [
+        "friday"
+      ],
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "scale": {
+        "1080p": 2.533,
+        "4k": 5.066
+      },
+      "band": {
+        "1080p": "heavy",
+        "4k": "severe"
+      }
+    },
     "assets/cg/life/handover.png": {
       "kind": "CG",
       "ids": [
@@ -3672,6 +3689,23 @@
       "kind": "CG",
       "ids": [
         "objects"
+      ],
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "scale": {
+        "1080p": 2.533,
+        "4k": 5.066
+      },
+      "band": {
+        "1080p": "heavy",
+        "4k": "severe"
+      }
+    },
+    "assets/cg/life/return.png": {
+      "kind": "CG",
+      "ids": [
+        "return"
       ],
       "width": 1536,
       "height": 1024,

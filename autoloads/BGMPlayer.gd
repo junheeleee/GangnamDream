@@ -12,6 +12,7 @@ const TRACKS = {
 	"delivery": "res://assets/audio/bgm_delivery.ogg",
 	"store": "res://assets/audio/bgm_store.ogg",
 	"epilogue": "res://assets/audio/bgm_epilogue.ogg",
+	"fifth": "res://assets/audio/bgm_fifth.ogg",
 	"first_kiss": "res://assets/audio/bgm_first_kiss.ogg",
 	"notebook": "res://assets/audio/bgm_notebook.ogg",
 	"notebook_memory": "res://assets/audio/bgm_notebook_memory.ogg",
@@ -39,7 +40,7 @@ const TRACKS = {
 
 const CASINO_TRACK_KEYS = ["casino_floor", "casino_table"]
 const ONE_SHOTS = ["notebook", "notebook_memory", "family", "survival", "ambition",
-	"hyunsu", "jiyeon", "daeun", "ending_good", "epilogue"]
+	"hyunsu", "jiyeon", "daeun", "ending_good", "epilogue", "fifth"]
 const ACTIVITY_ROOMS = {
 	"trading": "office", "scalp": "office", "holdem": "holdem", "race": "racetrack",
 	"warehouse": "warehouse", "delivery": "street", "store": "convenience",
@@ -644,6 +645,14 @@ func on_ending(ending_id: String, cg_id: String = ""):
 	_crossfade_to(AudioManager.ending_bgm_key(ending_id))
 	if not cg_id.is_empty():
 		apply_ending_cg_ambience(cg_id)
+
+func ending_interlude(active: bool, ending_id: String) -> void:
+	if not _is_ending: return
+	if active and _current_key != "fifth":
+		_crossfade_to("fifth")
+	elif not active and _current_key == "fifth":
+		_crossfade_to(AudioManager.ending_bgm_key(ending_id))
+
 
 func update_idle_ambience() -> void:
 	if _is_ending:

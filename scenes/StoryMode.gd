@@ -4035,9 +4035,9 @@ const MINJUN_THOUGHTS := preload("res://locale/minjun_thoughts.json")
 # Keep every existing cue index and the choice transaction on its original side.
 func _with_minjun_thought(data: Dictionary, choice := -1) -> Dictionary:
 	var id := str(_current.get("id", ""))
-	if _read_only_replay or not MINJUN_THOUGHTS.data.has(id) or not FULL_STORY_FLOW.is_full_run():
+	if _read_only_replay or not FULL_STORY_FLOW.is_full_run():
 		return data
-	var scene: Dictionary = MINJUN_THOUGHTS.data[id]
+	var scene: Dictionary = MINJUN_THOUGHTS.data.get(id,{})
 	var key := "before" if choice < 0 else str(choice)
 	if choice < 0 and scene.has("recall"):
 		var prior := YEAR_ONE_CONTINUITY.choice_receipt(str(scene.recall))
@@ -4045,6 +4045,8 @@ func _with_minjun_thought(data: Dictionary, choice := -1) -> Dictionary:
 		if scene.has(memory) and int(prior.get("turn", 0)) < GameState.turn:
 			key = memory
 	var words: String = scene.get(key, {}).get(LocaleManager.language, "")
+	if scene.is_empty() and choice < 0:
+		words = preload("res://systems/LifePaths.gd").thought(id)
 	if words.is_empty():
 		return data
 	var source := int(data.source_indices.back()) + 1

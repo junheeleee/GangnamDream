@@ -1541,9 +1541,9 @@ def main(argv: list[str] | None = None) -> int:
     # Final ensemble arrangements and contact edits are delivered masters. Never
     # overwrite those with the older piano reductions or a different foley take.
     final = {name: row for name, row in reference["assets"].items()
-             if row.get("final_mix") == "gd-20261213"}
-    if len(final) != 26:
-        raise ValueError("expected 21 arrangements, the casino trim and four work sounds")
+             if row.get("final_mix") in ("gd-20261213", "gd-20261214")}
+    if len(final) != 27 or "bgm_fifth.ogg" not in final:
+        raise ValueError("expected 22 arrangements, the casino trim and four work sounds")
     masters = {}
     for name, row in final.items():
         source = AUDIO_DIR / name
@@ -1565,8 +1565,9 @@ def main(argv: list[str] | None = None) -> int:
     )
     expected_count += 1  # first-kiss duet; the new casino entrance replaces an existing track
     expected_count += 12  # seven activities, credits, four physical contacts
-    if expected_count != 168:
-        raise RuntimeError(f"expected 168 shipping assets, got {expected_count}")
+    expected_count += 1  # the fifth square
+    if expected_count != 169:
+        raise RuntimeError(f"expected 169 shipping assets, got {expected_count}")
     if args.validate_only:
         print(
             "SAMPLE_AUDIO_SOURCES_OK "

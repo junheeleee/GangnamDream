@@ -13,6 +13,11 @@ const PLACES := {"store":"convenience_night", "delivery":"convenience_night_step
 	"equity":"office_night", "transfer":"office_night", "free":"gukbap_restaurant_night"}
 const CERTIFIED := ["job_06","job_07","job_09","job_10","job_12","job_14"]
 const FEE := {"store":12000000, "delivery":8000000, "cover":10000000}
+const EXPANSION_DEPOSIT := 2000000
+const FIT_OUT := 120000
+const FIFTH_WEEKS := 96
+const FIFTH_YEARS := 3
+const CAREER := preload("res://systems/CareerYears.gd")
 const OPEN := {"office":76,"pro":79,"free":70,"trade":92,"bet":102,"family":61,
 	"daeun":125,"jiyeon":128,"found":152,"crew":115}
 const RETURN := {"office":173,"pro":176,"free":185,"trade":206,"bet":209,"family":182,
@@ -46,7 +51,7 @@ static func margin(kind: String, level: int) -> int:
 	var share := 16000 if pick("open") == 0 else 7000
 	if pick("staff") == 0: share += 6000
 	elif pick("staff") == 1: share += 10000
-	if pick("exit") == 0: share += 12000
+	if pick("exit") == 0 and int(book().exit.cost) > 0: share += 12000
 	return share
 
 
@@ -136,8 +141,11 @@ static func _work(week: int, free: int) -> Dictionary:
 		return offer
 	if week >= 224 and pick("risk") >= 0 and pick("exit") < 0:
 		var equity: int = book().open.cost
-		if free >= 3400000 and pick("risk") == 0:
-			return _offer("exit",road,road+"Grow",3000000,-int(equity*0.65))
+		var price := EXPANSION_DEPOSIT + FIT_OUT
+		if free >= price + 400000 and pick("risk") == 0:
+			var growth := _offer("exit",road,road+"Grow",price,-int(equity*0.65))
+			growth.text += "\n" + line("deposit") % [LocaleManager.format_whole_won(EXPANSION_DEPOSIT), LocaleManager.format_whole_won(FIT_OUT)]
+			return growth
 		return _offer("exit",road,road+"Stay",0,-int(equity*0.50))
 	return {}
 
@@ -194,6 +202,8 @@ static func scene(week: int, free: int) -> Dictionary:
 		if k in ["trade","bet","crew"]: echo += "\n" + _ledger(k)
 		end.text = echo + "\n\n" + end.text
 		return end
+	var extra := _late_scene(week, free)
+	if not extra.is_empty(): return extra
 	for k in OPEN:
 		if log.has(k+"1") or week < OPEN[k] or week > mini(RETURN[k]-15, OPEN[k]+80) or not _active(k): continue
 		var cost := 0
@@ -220,6 +230,8 @@ static func commit(day: Dictionary, choice: int, free: int) -> String:
 		if not GameState.upgrade_housing().success: return ""
 	elif cost != 0:
 		GameState.add_settled_cash(-cost)
+	if live.has("photo"): row["photo"] = live.photo
+	if id == "case4": row["started"] = GameState.flags.get("job_started_turn",0)
 	if id == "pin": row.road = live.options[choice]
 	if id == "exit" or id == "risk" or id in ["staff","partner","bid"]:
 		row["experience"] = _proof().get(live.road,0)
@@ -249,6 +261,7 @@ static func commit(day: Dictionary, choice: int, free: int) -> String:
 static func reward(id: String) -> String:
 	var row: Dictionary = book().get(id,{})
 	if row.is_empty() or int(row.week) != GameState.turn: return ""
+	if row.has("photo"): return row.photo
 	if id == "staff" and pick("staff") == 0: return trade()+"Join"
 	if id == "risk" and book().has("closed"): return "closed"
 	if id == "exit" or id in ["equity","transfer"] or id == row.road+"2":
@@ -297,6 +310,11 @@ static func _chosen() -> String:
 
 
 static func present(ending: Dictionary, work: Dictionary) -> void:
+	_notebook(ending, work)
+	_last_shift(ending, work)
+
+
+static func _notebook(ending: Dictionary, work: Dictionary) -> void:
 	if book().is_empty(): return
 	var chosen := _chosen()
 	var neutral: bool = ending.id in ["ordinary_life","healthy_retirement","balanced_life","orthodox_hollow"]
@@ -335,6 +353,9 @@ static func present(ending: Dictionary, work: Dictionary) -> void:
 		if working(): work.aftermath.append(line("margin") % LocaleManager.format_whole_won(equity_value()))
 	if pick("equity") == 0 or pick("transfer") == 0:
 		work.aftermath.append(line("sold") % LocaleManager.format_whole_won(800000000 if pick("equity") == 0 else 160000000))
+	for card in ["rice", "case5"]:
+		if book().has(card):
+			work.aftermath.append(line(book()[card].page + str(pick(card))))
 	if _promised() != "":
 		work.aftermath.append(GameState.notebook_motive_sentence()+"\n"+_promised())
 
@@ -377,6 +398,12 @@ static func target() -> String:
 static func tooltip() -> String:
 	var rung := GameState.get_financial_rung()
 	var hint := GameState.notebook_motive_sentence()
+	if GameState._full_story_run():
+		var count := fifth_progress()
+		if count.x >= FIFTH_WEEKS and count.y >= FIFTH_YEARS:
+			hint += "\n" + line("quotaMet")
+		elif count.x > 0:
+			hint += "\n" + line("optional") % [mini(count.x,FIFTH_WEEKS),FIFTH_WEEKS,mini(count.y,FIFTH_YEARS),FIFTH_YEARS]
 	if pick("bid")==1 and pick("partner")<0 and GameState.turn <= 176 and GameState.current_job.is_empty(): hint += "\n" + line("joint")
 	if equity_value() > 0: hint += "\n" + line("margin") % LocaleManager.format_whole_won(equity_value())
 	if working(): hint += "\n" + line("quote") % LocaleManager.format_whole_won(margin(trade(),1))
@@ -395,7 +422,8 @@ static func equity_value() -> int:
 	var log := book()
 	if not log.has("open") or log.has("closed") or pick("exit") == 1: return 0
 	var value: int = int(log.open.cost) * (65 if pick("risk")==0 else 50) / 100
-	return value + (int(log.exit.cost) * 2 / 3 if pick("exit")==0 else 0)
+	# Legacy expansions also held 2M in equipment. Staying puts up no deposit.
+	return value + (EXPANSION_DEPOSIT if pick("exit")==0 and int(log.exit.cost) >= EXPANSION_DEPOSIT else 0)
 
 
 static func _ledger(road: String) -> String:
@@ -414,3 +442,141 @@ static func _ledger(road: String) -> String:
 			weeks += 1
 			net += int(row.net)
 	return line("betData") % [weeks,_money(net)]
+
+
+# Recount the settled week book, including old saves. Changes of job, days
+# off and repeated openings of the same save cannot reset or add to it.
+static func fifth_progress() -> Vector2i:
+	var ledger: Dictionary = GameState.flags.get("living_weeks", {})
+	var years := {}
+	var weeks := 0
+	for week in range(1, mini(GameState.turn, 240) + 1):
+		var row: Dictionary = ledger.get(str(week), {})
+		if row.get("settled",false) and row.get("worked",0) == 5:
+			weeks += 1
+			years[(week - 1) / 48] = true
+	return Vector2i(weeks, years.size())
+
+
+static func _fed_again(week: int) -> bool:
+	var ledger: Dictionary = GameState.flags.get("living_weeks", {})
+	var missed := 0
+	var stable := 0
+	for i in range(1,week):
+		var row: Dictionary = ledger.get(str(i), {})
+		if not row.get("settled",false):
+			stable = 0
+		elif row.get("short",false):
+			missed += 1
+			stable = 0
+		else:
+			stable += 1
+	return missed >= 2 and stable >= 8
+
+
+static func _late_scene(week: int, free: int) -> Dictionary:
+	if week >= 58 and week <= 140 and pick("rice") < 0 and free >= 9000 and _fed_again(week):
+		var meal := _offer("rice","free","rice",9000)
+		meal["photo"] = "hotRice"
+		return meal
+	var count := fifth_progress()
+	var offer := {}
+	if week in range(100,140) and count.x >= 40 and pick("lunch") < 0:
+		offer = _offer("lunch","free","lunchMeet")
+		offer["photo"] = "lunch"
+	elif week in range(149,184) and count.x >= 64 and pick("firstBus") < 0:
+		offer = _offer("firstBus","crew","busMeet")
+		offer.bg = "sinchon_bus_stop_distant_bus_night"
+		if pick("lunch") >= 0: offer.text = line("bring"+str(pick("lunch"))) + "\n" + offer.text
+		offer["photo"] = "firstBus"
+	elif week in range(197,230) and count.x >= 84 and pick("roster") < 0:
+		offer = _offer("roster","crew","planShift")
+		if pick("firstBus") >= 0: offer.text = line("coffee"+str(pick("firstBus"))) + "\n" + offer.text
+		offer["photo"] = "roster"
+	if not offer.is_empty(): return offer
+	return _career_return(week,free)
+
+
+# A real case from this employment returns on a different week per trade.
+# Starting over at the same company must not resurrect the old assignment.
+static func _career_return(week: int, free: int) -> Dictionary:
+	if week < 145 or week > 226: return {}
+	var job: String = GameState.current_job.get("id","")
+	var key := "support" if job == "job_11" else CAREER.prefix(1)
+	if key == "" or CAREER.row(key).is_empty(): return {}
+	var number := int(job.right(2))
+	var site := job in ["job_01","job_02"]
+	var study := job in ["job_05","job_06","job_07","job_09","job_12"]
+	var photo := "crate" if site else ("errata" if study else "chair")
+	var room := "pro" if study else "office"
+	if site and job == "job_01": room = "store"
+	if site and job == "job_02": room = "delivery"
+	if pick("case4") < 0:
+		if week < 155 + number % 12 or week > 184: return {}
+		var start := _offer("case4",room,photo+"Start")
+		start.text = line(job+"Replay") + "\n" + start.text
+		return start
+	var prior: Dictionary = book().case4
+	if week < 198 + number * 7 % 15 or pick("case5") >= 0 or prior.job != job \
+			or prior.started != GameState.flags.get("job_started_turn",0): return {}
+	var pay := 60000 if pick("case4") == 1 else 0
+	var end := _offer("case5",room,photo+"Return",pay if free >= pay else 0)
+	end.text = line(job+"Replay") + "\n" + line(prior.page+str(prior.pick)) + "\n\n" + end.text
+	if pay > 0:
+		end["nights"] = free < pay
+		end.text += "\n" + (line("solo") if end.nights else line("invoice") % LocaleManager.format_whole_won(pay))
+	end["photo"] = photo
+	return end
+
+
+static func _last_shift(ending: Dictionary, work: Dictionary) -> void:
+	if GameState.turn < 240 or not GameState._full_story_run(): return
+	if ending.id in ["bankruptcy","debt_spiral","burnout","career_burnout","mental_break"]: return
+	var count := fifth_progress()
+	if count.x < FIFTH_WEEKS or count.y < FIFTH_YEARS: return
+	var recall := "quiet"
+	for key in ["roster","firstBus","lunch"]:
+		if pick(key) >= 0:
+			recall = key + str(pick(key))
+			break
+	var role := "Owner" if working() and pick("open") == 0 else "Peer"
+	if role == "Peer" and pick("roster") == 0: role = "Lead"
+	var opening := line("fridayCount") % [count.x,count.y] + "\n" + line("friday"+recall)
+	work["fifth_start"] = work.beats.size()
+	work["fifth_images"] = ["firstBus","roster","fifth"]
+	for paragraph in [opening,line("ask"+role),line("answer"+role)]:
+		work.beats.append(paragraph)
+		work.images.append("warehouse_inventory_night")
+		work.titles.append(line("fifthTitle"))
+	work.aftermath.append(line("fifthAfter"))
+
+
+static func record_special(work: Dictionary) -> void:
+	if work.has("fifth_start"):
+		PRINTS.keep("fifth")
+		MetaProgression.unlock_achievement("fifth_slot")
+
+
+# Return only memories already seen on this run. Never alter the authored
+# choice list or the source indices used by sound, art and dialogue history.
+static func thought(id: String) -> String:
+	match id:
+		"arc_35_path_cost":
+			if pick("rice") >= 0: return line("costRice")
+			if pick("lunch") >= 0: return line("costFive")
+			if pick("free1") >= 0: return line("costQuiet")
+		"arc_36_night_doubt":
+			if pick("firstBus") >= 0: return line("nightCrew")
+			if pick("trade1") >= 0 or pick("bet1") >= 0: return line("nightCash")
+			var key := CAREER.prefix(1)
+			if key != "" and not CAREER.row(key).is_empty():
+				return line("nightJob") % CAREER.label(CAREER.row(key).get("chapter", key),CAREER.row(key).pick)
+		"arc_final_year_start":
+			if pick("case4") >= 0: return line("newNote") % line(book().case4.page + str(pick("case4")))
+			if working() and pick("staff") == 0: return line("newRisk")
+		"arc_37_burn_or_light":
+			if pick("lunch") == 0: return line("lightMeal")
+		"arc_37_ending_peace":
+			if pick("roster") >= 0: return line("peaceFriday")
+			if pick("case5") >= 0: return line("peaceWork") % line(book().case5.job+"Replay")
+	return ""

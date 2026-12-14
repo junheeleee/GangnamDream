@@ -22110,6 +22110,7 @@ func _show_ending(ending_id: String) -> void:
 	if FULL_STORY_FLOW.is_full_run() and GameState.turn >= 240:
 		_ending_work = GameState.CAREER_AFTERWORD.read()
 		_ending_data = LIFE_REVIEW.edition(_ending_data, _ending_work)
+		LIVING.PATHS.record_special(_ending_work)
 	_ending_finale_beats = _ending_description_beats(
 			_fmt(_ending_description_with_year_five(_ending_data)))
 	# Play the notebook first so that the relationship finale, its CG and
@@ -22150,6 +22151,8 @@ func _ending_show_page(page_index: int) -> void:
 	if _ending_data.is_empty():
 		return
 	_ending_page_index = clampi(page_index, 0, ENDING_PAGE_COUNT - 1)
+	if _ending_work.has("fifth_start"):
+		BGMPlayer.ending_interlude(_ending_page_index == 0 and _fifth_print() != "", _ending_data.id)
 	_clear_box(modal_body)
 	modal_body.add_theme_constant_override("separation", 8)
 	_modal_cancelable = false
@@ -22308,6 +22311,12 @@ func _ending_change_major(delta: int) -> void:
 	elif _ending_page_index < ENDING_PAGE_COUNT - 1:
 		_ending_show_page(_ending_page_index + 1)
 
+func _fifth_print() -> String:
+	if not _ending_work.has("fifth_start"): return ""
+	var offset := _ending_finale_beat_index - int(_ending_work.fifth_start)
+	return _ending_work.fifth_images[offset] if offset >= 0 and offset < _ending_work.fifth_images.size() else ""
+
+
 func _ending_add_finale_stage(parent: VBoxContainer) -> void:
 	var frame := PanelContainer.new()
 	frame.custom_minimum_size = Vector2(0, 600)
@@ -22328,6 +22337,7 @@ func _ending_add_finale_stage(parent: VBoxContainer) -> void:
 		art = ImageRegistry.get_background(_ending_work.images[_ending_finale_beat_index])
 		title = _ending_work.titles[_ending_finale_beat_index]
 	var keepsake: String = _ending_work.get("keepsake", "") if _ending_finale_beat_index == 0 else ""
+	if _fifth_print() != "": keepsake = _fifth_print()
 	if keepsake != "":
 		var print_view := TextureRect.new()
 		print_view.texture = LIVING.PATHS.PRINTS.picture(keepsake, true)

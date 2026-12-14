@@ -226,7 +226,8 @@
     "four_seasons": {"name": "四季", "description": "和同一个人一起度过了春夏秋冬。", "hint": "有那么一年，会美上四次"},
     "kept_evidence": {"name": "留下的理由", "description": "当面对质时，亲手拿出了那些没有丢弃、一直留着的东西。", "hint": "有些东西，是为了决定性的那一刻留下的"},
     "drawer_truth": {"name": "抽屉里的真相", "description": "有些事，只有制作人员名单结束后才能看见。她从一开始就知道。", "hint": "一言不发，直到最后——直到最后的最后"},
-    "dawn_people": {"name": "凌晨的人们", "description": "有五次，在属于她的时刻醒着。凌晨还醒着的人，会认出彼此。", "hint": "她的时间，和别人流得不一样"}
+    "dawn_people": {"name": "凌晨的人们", "description": "有五次，在属于她的时刻醒着。凌晨还醒着的人，会认出彼此。", "hint": "她的时间，和别人流得不一样"},
+    "fifth_slot": {"name": "第五格", "description": "在至少3个年度里每周上班5次，累计达到96周，走完了5年。", "hint": "填满过五格的人，也知道何时该擦掉一格。"}
   },
   "clues": {
     "clue_hanpd_name": {

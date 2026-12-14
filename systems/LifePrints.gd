@@ -13,6 +13,8 @@ const SHEETS := {
 	"handover": ["storeHand", "deliveryHand", "coverHand", "closed"],
 	"choices": ["transfer1", "crewEnd1", "storeKeep", "coverKeep"],
 	"join": ["storeJoin", "deliveryJoin", "coverJoin", "deliveryKeep"],
+	"friday": ["fifth", "roster", "lunch", "firstBus"],
+	"return": ["hotRice", "chair", "errata", "crate"],
 }
 
 

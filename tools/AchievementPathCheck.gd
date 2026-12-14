@@ -1,10 +1,11 @@
 extends Node
-## 15개 업적의 카탈로그·번역·실제 해금 경로를 실행한다.
+## 16개 업적의 카탈로그·번역·실제 해금 경로를 실행한다.
 
 const MainGameScript = preload("res://scenes/MainGame.gd")
 const EXPECTED_IDS: Array[String] = [
 	"beat_addiction",
 	"dawn_people",
+	"fifth_slot",
 	"drawer_truth",
 	"first_billion",
 	"five_lives",
@@ -24,6 +25,7 @@ const HIDDEN_IDS: Array[String] = [
 	"kept_evidence",
 	"drawer_truth",
 	"dawn_people",
+	"fifth_slot",
 ]
 
 var _failures: Array[String] = []
@@ -49,7 +51,7 @@ func _ready() -> void:
 			push_error("ACHIEVEMENT_PATH_CHECK_FAIL " + failure)
 		get_tree().quit(1)
 		return
-	print("ACHIEVEMENT_PATH_CHECK_OK catalog=15 paths=15 hidden=4")
+	print("ACHIEVEMENT_PATH_CHECK_OK catalog=16 paths=16 hidden=5")
 	get_tree().quit(0)
 
 func _restore_meta_file() -> void:
@@ -98,7 +100,7 @@ func _check_catalog_contract() -> void:
 			if str(text.get(field, "")).strip_edges().is_empty():
 				_fail("English dictionary %s has empty %s" % [achievement_id, field])
 	_assert_id_set("English dictionary", english_ids, EXPECTED_IDS)
-	_assert_id_set("hidden achievement contract", HIDDEN_IDS, ["four_seasons", "kept_evidence", "drawer_truth", "dawn_people"])
+	_assert_id_set("hidden achievement contract", HIDDEN_IDS, ["four_seasons", "kept_evidence", "drawer_truth", "dawn_people", "fifth_slot"])
 
 	var game = MainGameScript.new()
 	for lang in ["ko", "en"]:
@@ -202,6 +204,27 @@ func _check_direct_hidden_paths() -> void:
 	_reset_progression()
 	game._unlock_drawer_truth_achievement()
 	_assert_id_set("drawer_truth direct path", _unlocked_ids(), ["drawer_truth"])
+
+	_reset_progression()
+	var paths := preload("res://systems/LifePaths.gd")
+	GameState.flags.full_story_flow_preview = {"profile":"full_story_flow"}
+	GameState.turn = 240
+	var ledger := {}
+	for i in 95:
+		ledger[str(i+1)] = {"worked":5, "settled":true}
+	GameState.flags.living_weeks = ledger
+	var work := GameState.CAREER_AFTERWORD.read()
+	preload("res://systems/LifeReview.gd").edition({"id":"ordinary_life"}, work)
+	paths.record_special(work)
+	_assert_id_set("95 weeks", _unlocked_ids(), [])
+	ledger["240"] = {"worked":5, "settled":true}
+	work = GameState.CAREER_AFTERWORD.read()
+	preload("res://systems/LifeReview.gd").edition({"id":"ordinary_life"}, work)
+	paths.record_special(work)
+	paths.record_special(work)
+	_assert_id_set("96 five-shift weeks", _unlocked_ids(), ["fifth_slot"])
+	if paths.PRINTS.earned() != ["fifth"]:
+		_fail("special ending print missing or duplicated")
 	game.free()
 
 func _assert_record_run(label: String, summary: Dictionary, expected: Array, initial_runs: int = 0) -> void:

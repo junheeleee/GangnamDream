@@ -421,6 +421,8 @@ const LIFE_PRINTS = {
 	"handover": "res://assets/cg/life/handover.png",
 	"choices": "res://assets/cg/life/choices.png",
 	"join": "res://assets/cg/life/join.png",
+	"friday": "res://assets/cg/life/friday.png",
+	"return": "res://assets/cg/life/return.png",
 }
 
 const CG = {

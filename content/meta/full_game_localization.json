@@ -63671,6 +63671,18 @@
         "source_sha256": "9f66b53e4fa21a20d165325cee71a2abd298d6cfe88d8626630df775843acfd6",
         "target_sha256": "00c858237c09b598223291bda13fdf68bc73fca1a7ce53ad5518339c8d358b37"
       },
+      "catalog:achievements:fifth_slot:/achievements/fifth_slot/description": {
+        "source_sha256": "4df44d7409e22931500130209727e1febdbeb2f7be18d499183e1bde2985b69f",
+        "target_sha256": "ccca122700d33bcae4f388b197cc79934dec44ae5d23113f56ac8b1150524455"
+      },
+      "catalog:achievements:fifth_slot:/achievements/fifth_slot/hint": {
+        "source_sha256": "cf989089c08eb3d1b0073d3b5dbf4c2f8713ea271a861dd093175aaa5f59a1e9",
+        "target_sha256": "3f46db80aa11e7ef96d68534a32455f94b550108ff39d19a785035e495167428"
+      },
+      "catalog:achievements:fifth_slot:/achievements/fifth_slot/name": {
+        "source_sha256": "a3112c3fd96373760cdae83114cb36cb65eca64bdf8fe588a186103032c6a4d9",
+        "target_sha256": "72c3199a8f6df35234fdc1a20a64c375f7eb26b9da3e2e763da52eeaf2cea772"
+      },
       "catalog:achievements:drawer_truth:/achievements/drawer_truth/description": {
         "source_sha256": "2f6d83c6d740c7a196c3646baa912ba9ac5ccc5dd06f679076b52765cd42b955",
         "target_sha256": "a48c55a23ee1cbf3f090e7500f6214b30915d28cd7512e2c378584558d89e058"
@@ -113515,10 +113527,6 @@
         "source_sha256": "d3c7c0771c4bc3a12637a43933a15c258e5181ab558bab80f253ce5ff8cabc44",
         "target_sha256": "2d7205b8c8975db88516802b6fe1f03135e9501d575c7d495932505fd817fa51"
       },
-      "ui:최종 자산: %s  (목표 달성률 %d%%):/최종 자산: %s  (목표 달성률 %d%%)": {
-        "source_sha256": "1a408567af1bd84e368fa4d933f3e389ed61779886ba851ee36ed2c7d9f4a25b",
-        "target_sha256": "8711930ce120742cbcac6733721f1c623f7c30e0e81430c895c5b5e6cfce221d"
-      },
       "ui:최종 자산:/최종 자산": {
         "source_sha256": "2429b28ee5c9c6a0677e02a6ae3ad54ee69b947eada385a5db5a1177310e068a",
         "target_sha256": "e90a994b4320b402cfb49a2c81c52db8c44414506b529b577724ecec56342100"
@@ -119088,6 +119096,18 @@
       "catalog:achievements:dawn_people:/achievements/dawn_people/name": {
         "source_sha256": "9f66b53e4fa21a20d165325cee71a2abd298d6cfe88d8626630df775843acfd6",
         "target_sha256": "588f3b09d01e601dc363c9a08a6e57c332f165936878844d5a5d0556e414840e"
+      },
+      "catalog:achievements:fifth_slot:/achievements/fifth_slot/description": {
+        "source_sha256": "4df44d7409e22931500130209727e1febdbeb2f7be18d499183e1bde2985b69f",
+        "target_sha256": "08e20977f003e2295e0e5fb169e47d35ef2d852156f00e6eae70d09c5105355a"
+      },
+      "catalog:achievements:fifth_slot:/achievements/fifth_slot/hint": {
+        "source_sha256": "cf989089c08eb3d1b0073d3b5dbf4c2f8713ea271a861dd093175aaa5f59a1e9",
+        "target_sha256": "477834383649b7b11c438e9b9f4f11824420b8825078ad2f2cb11df7c2399b68"
+      },
+      "catalog:achievements:fifth_slot:/achievements/fifth_slot/name": {
+        "source_sha256": "a3112c3fd96373760cdae83114cb36cb65eca64bdf8fe588a186103032c6a4d9",
+        "target_sha256": "705c53294d3b4c0db422a92c17997ba6ae0b3eb59fc0c557fb8d74206a3211f0"
       },
       "catalog:achievements:drawer_truth:/achievements/drawer_truth/description": {
         "source_sha256": "2f6d83c6d740c7a196c3646baa912ba9ac5ccc5dd06f679076b52765cd42b955",
@@ -168941,10 +168961,6 @@
         "source_sha256": "d3c7c0771c4bc3a12637a43933a15c258e5181ab558bab80f253ce5ff8cabc44",
         "target_sha256": "4426658d783920da2adbd4d573c117b47a202106d128da81ed08fd6dda576617"
       },
-      "ui:최종 자산: %s  (목표 달성률 %d%%):/최종 자산: %s  (목표 달성률 %d%%)": {
-        "source_sha256": "1a408567af1bd84e368fa4d933f3e389ed61779886ba851ee36ed2c7d9f4a25b",
-        "target_sha256": "03e97ca3641f0c7958fc33aa5247efb19103042121768c80f7c09258ab4ccb82"
-      },
       "ui:최종 자산:/최종 자산": {
         "source_sha256": "2429b28ee5c9c6a0677e02a6ae3ad54ee69b947eada385a5db5a1177310e068a",
         "target_sha256": "9376837821f179a4ed8d92ea231fd89cf3f10df8892410bb41e971ab33e2441e"
@@ -170089,10 +170105,6 @@
         "source_sha256": "e4a0a2836c505bb4780c98c9a5ca46c6c903a68aa5467cd57e5c0e148312f951",
         "target_sha256": "47280a4f827d73aa4a928a5367a6611bf10825e2d25bcd7bc044c69e362c012d"
       },
-      "ui:현재 단계: {label}\n{current} / {target}\n최종 목표: 자산 30억\n수첩: {motive}:/현재 단계: {label}\n{current} ~1 {target}\n최종 목표: 자산 30억\n수첩: {motive}": {
-        "source_sha256": "57185ae1f58849c0ef6561d9cd8b25224dd34532cccdad2147c675f3dd33ca02",
-        "target_sha256": "9eed6cc25709f0db23a380e7c4c877106b798bd0ffb253f8ebef38159e29995d"
-      },
       "ui:\n월 고정비 {bills} · 주거 {housing} · 대출이자 {interest}:/\n월 고정비 {bills} · 주거 {housing} · 대출이자 {interest}": {
         "source_sha256": "de69c58cbab1cea2dc4d442d1ae306411cf9816be334efd1c979077945caacfe",
         "target_sha256": "0b848ed511fe0d6e73e9e1ccac0861b5332402662153b404b2ee40fbe4dc1098"
@@ -170928,26 +170940,6 @@
       "ui:오늘도 동그라미 하나. 작지만 가장 어려운 승리.:/오늘도 동그라미 하나. 작지만 가장 어려운 승리.": {
         "source_sha256": "7b24fb656bd16bb87e197f7814e93ba7a99d4ecfa704125f57c33d12b5058860",
         "target_sha256": "cdc72ec1560af1294e93ceac2346a7557d2d9611d89034441d744c170e3bcbe0"
-      },
-      "ui:강남은 끝이 아니라, 무엇을 남겼는지 묻는 장면이 되었다.:/강남은 끝이 아니라, 무엇을 남겼는지 묻는 장면이 되었다.": {
-        "source_sha256": "af45f52f8e6ce732ee6267dd4c077bc69bca4a563330c326f569e64ea6e8353c",
-        "target_sha256": "26799d5cfcbf633e06dd580f20e3272e5924fe97d5e8afdeebebdb92ec330ddf"
-      },
-      "ui:성공은 도착했다. 이제 남은 것은 그 성공의 모양이다.:/성공은 도착했다. 이제 남은 것은 그 성공의 모양이다.": {
-        "source_sha256": "e5537627570157eef77633b6fe26b712226a3e2586b8af1e9f47837e20d12075",
-        "target_sha256": "9b00a900f7a17be40e1c43cdd0a32ee04e2b40a098d7d7e8b13a7c3c7afa4cba"
-      },
-      "ui:강남드림은 모양을 바꾸었다. 그래도 삶은 여기까지 왔다.:/강남드림은 모양을 바꾸었다. 그래도 삶은 여기까지 왔다.": {
-        "source_sha256": "8736a7b595f7b5ebf6769366d2fdd10dbb0281b63348c1d7bd201193053d82ea",
-        "target_sha256": "0363506646e7378d2a83bf4053e836936652f7d70c29a14bb48163dc5fd2ac83"
-      },
-      "ui:전설은 아니었다. 하지만 이 결말도 한 사람의 생활이다.:/전설은 아니었다. 하지만 이 결말도 한 사람의 생활이다.": {
-        "source_sha256": "dcb03b62592444a5a3b4d6d3a9d124cd60a9de62223ab842eda97571494dbf3a",
-        "target_sha256": "4d222734004cc59228d72602406eff6c6e76ac943226901536c165fe22287498"
-      },
-      "ui:이 삶은 여기서 멈춘다. 남은 것은 대가의 기록이다.:/이 삶은 여기서 멈춘다. 남은 것은 대가의 기록이다.": {
-        "source_sha256": "eb8c472af18fe8a7c2111f07f18324d7a64766f3bc77421d3a319c42ddc1d16e",
-        "target_sha256": "ecdbf692434ac312095cb49610f2fe4bac7ad226d6f193498ed98962ffbe4f79"
       },
       "ui:서랍 깊은 곳. 오래된 등기부등본 한 장.\n\n지연이 그것을 접어, 다시 넣었다.\n\n— 그녀는 처음부터 알고 있었다.:/서랍 깊은 곳. 오래된 등기부등본 한 장.\n\n지연이 그것을 접어, 다시 넣었다.\n\n— 그녀는 처음부터 알고 있었다.": {
         "source_sha256": "12bedd6956bb641a840e953a83389690c0fb2e398bffc34f5ea230539bf82be8",
@@ -173169,10 +173161,6 @@
         "source_sha256": "d33fcf42baac9dc1c945bd2054cd2f1aea515277264c064402286189f7818dbf",
         "target_sha256": "a21fb269292ea1d348f36a74083bde34bac82b76827a6f21aca014d32a6d8359"
       },
-      "ui:33세, 통장 50만 원. 5년 안에 자산 30억을 만들고 강남에 입성하세요.:/33세, 통장 50만 원. 5년 안에 자산 30억을 만들고 강남에 입성하세요.": {
-        "source_sha256": "6b4846c32f29f35242c4b056184c64b9899f08f498050a8bb80ec2cbb8e31a01",
-        "target_sha256": "4fb8ae3f5a43df9b57c9222956c64e6a96b9b04c908ef9711069acce85950315"
-      },
       "ui:강남드림 — 시작 안내:/강남드림 — 시작 안내": {
         "source_sha256": "da3ce0ee85b208ea72a97decde3adab47117ddad807e33ce8cd1b4d94646aaa4",
         "target_sha256": "56ac0490a429d6a70ea0b6d50e7d24e8ebde9a97ad083d60c4538558c431c753"
@@ -173180,14 +173168,6 @@
       "ui:건강/정신력이 0이 되거나 순자산이 -1억 원 미만이면 끝납니다.:/건강~1정신력이 0이 되거나 순자산이 -1억 원 미만이면 끝납니다.": {
         "source_sha256": "9efc8b06d39a292ddff42a9c0ef8481d9ca7c9e7a36a420788bf74aa00bdf9b4",
         "target_sha256": "8b4cd401c45d5db837db6ebfe960718f3113ae0f8b100f9b2ac0ce1801611ffc"
-      },
-      "ui:매주 AP로 구직, 투자, 자기계발, 휴식, 미니게임을 선택합니다.:/매주 AP로 구직, 투자, 자기계발, 휴식, 미니게임을 선택합니다.": {
-        "source_sha256": "8b5ae7dfb77547a4ab8e5ba6f425360786e022ef6b0e4ed9d261bc99a133e6a7",
-        "target_sha256": "83b37f6301598f1f5f0761ce521b2b251358c93328827543811fcbcca3cee1a2"
-      },
-      "ui:목표:/목표": {
-        "source_sha256": "415f09bdc5492b423a09afed7e1c2b7393f970269a6277ce55f1b42aaa2155e8",
-        "target_sha256": "ccaca9c09e067d0f55dc2fd88a1a1b98185b17ca65d42ca12c01ee1efd978869"
       },
       "ui:방향:/방향": {
         "source_sha256": "4bc6059a518e23aa439d0af405d7bf6c0914873f1a307966a8cb4ad8e9e4b4ad",
@@ -173200,10 +173180,6 @@
       "ui:안정적인 방법은 느리지만 버팁니다. 빠른 방법은 앞서가지만 한 번에 무너질 수 있습니다.:/안정적인 방법은 느리지만 버팁니다. 빠른 방법은 앞서가지만 한 번에 무너질 수 있습니다.": {
         "source_sha256": "7c0857cad42ec2fd1726aba9f50cf5bfb74b6c1a0b6eb4fb1b99aafcec64ac53",
         "target_sha256": "d5fcc3b77e4bd7a772f76807a11d39aac2dac3e45b14ce7a83c3cca1209967c6"
-      },
-      "ui:자산 30억. 시간은 60개월뿐입니다.:/자산 30억. 시간은 60개월뿐입니다.": {
-        "source_sha256": "6a28eb7a84a818586f128164d054de2b76712fb2d64f39f5a101027ee6e68bb7",
-        "target_sha256": "227a6eb9cfc440a5fabd97a83a4c2d0eba6966125806816520b73698a62e8b7c"
       },
       "ui:첫 주 추천: 구직활동으로 수입 0원 상태를 먼저 벗어나세요.:/첫 주 추천: 구직활동으로 수입 0원 상태를 먼저 벗어나세요.": {
         "source_sha256": "b49fd338abfc76abf82d4c1a94a4b2379767a39b9d4e0a61fdfe3ccd633b60b3",
@@ -176141,14 +176117,6 @@
         "source_sha256": "388b93cc1f0cd08ee14184b2e8387c0bc8d24743329e54ecb1cd463318472e96",
         "target_sha256": "7322f780b908ec1607e99e9e5cb33c4718bbb0bf9c8046ee9a28837807718279"
       },
-      "ui:남은 %d개월  →  30억까지 %s. 지금 방식을 유지하면 보입니다:/남은 %d개월  →  30억까지 %s. 지금 방식을 유지하면 보입니다": {
-        "source_sha256": "b91b45fb16b20905abee49838bbe23c8d579ca666d151d3ecd81514c35fff35e",
-        "target_sha256": "34783f859349fc4942a12c6effa4cdd07cc3bced70c10d528bde6ae5d30b3b66"
-      },
-      "ui:남은 %d개월  →  투자 레버리지나 고수익 방법이 필요한 시점입니다:/남은 %d개월  →  투자 레버리지나 고수익 방법이 필요한 시점입니다": {
-        "source_sha256": "a9ded088b022283dc1bc735c354519eac74985ed705bfbeb10190030a5017287",
-        "target_sha256": "e88b6322eadf8112d1f0d76618203ed40f9886f796e7e49a72f6409ff83ace4e"
-      },
       "ui:사교력  →  상철과의 다음 만남이 투자·직업의 새 기회로 이어집니다:/사교력  →  상철과의 다음 만남이 투자·직업의 새 기회로 이어집니다": {
         "source_sha256": "ad10bc05de374fd0a2afe1be5273aeddc181cf2c2ff1122027f015533063c8d5",
         "target_sha256": "785552a5f34ab0e883545576b579652fbf9a4c37c756e8ccf8eac4a4b7671f8e"
@@ -176340,10 +176308,6 @@
       "ui:데모는 여기까지입니다. 지난 6개월의 기록을 확인하고 풀버전에서 이어질 선택을 살펴보세요.:/데모는 여기까지입니다. 지난 6개월의 기록을 확인하고 풀버전에서 이어질 선택을 살펴보세요.": {
         "source_sha256": "535f1780ca37fb8c740e8b541bc0ec265244cd672f22294d3458ed611ab56407",
         "target_sha256": "2b1d8aeda0468656ae84bb3f1864ee1705b48235e414eb623b2866a29b54f3b8"
-      },
-      "ui:도시는 이 결말에 아직 이름을 붙이지 못했다.:/도시는 이 결말에 아직 이름을 붙이지 못했다.": {
-        "source_sha256": "4d9f49b589f5f402de00d1609baabaccd2a34b07418096b8be86d73af0aee68a",
-        "target_sha256": "9ab3c8c74121b6e954e3d48d8a3581f1e497a711ee0921507d6953acd9bd062f"
       },
       "ui:마지막 거처:/마지막 거처": {
         "source_sha256": "3f7e9efc78d244888f78d335e69df13f12f2aed6ce26d7b801320e53bf9c0d41",
@@ -181018,6 +180982,18 @@
       "catalog:achievements:dawn_people:/achievements/dawn_people/name": {
         "source_sha256": "9f66b53e4fa21a20d165325cee71a2abd298d6cfe88d8626630df775843acfd6",
         "target_sha256": "60a738965d1e438172a60c3d652f9ebfbef54ab3175eb2281495b5b3111cb7b9"
+      },
+      "catalog:achievements:fifth_slot:/achievements/fifth_slot/description": {
+        "source_sha256": "4df44d7409e22931500130209727e1febdbeb2f7be18d499183e1bde2985b69f",
+        "target_sha256": "0f258b72f40da525b289c5eb164ddc0812b749ce7fa691fbd046d5384b118ba3"
+      },
+      "catalog:achievements:fifth_slot:/achievements/fifth_slot/hint": {
+        "source_sha256": "cf989089c08eb3d1b0073d3b5dbf4c2f8713ea271a861dd093175aaa5f59a1e9",
+        "target_sha256": "e157300486f8dc8f7bb92552f5d0ed2006411b9159a74e93bec2193e2ddc6483"
+      },
+      "catalog:achievements:fifth_slot:/achievements/fifth_slot/name": {
+        "source_sha256": "a3112c3fd96373760cdae83114cb36cb65eca64bdf8fe588a186103032c6a4d9",
+        "target_sha256": "705c53294d3b4c0db422a92c17997ba6ae0b3eb59fc0c557fb8d74206a3211f0"
       },
       "catalog:achievements:drawer_truth:/achievements/drawer_truth/description": {
         "source_sha256": "2f6d83c6d740c7a196c3646baa912ba9ac5ccc5dd06f679076b52765cd42b955",
@@ -230871,10 +230847,6 @@
         "source_sha256": "d3c7c0771c4bc3a12637a43933a15c258e5181ab558bab80f253ce5ff8cabc44",
         "target_sha256": "34cfb78dd125129d3718fda25f6ae4203aa8c3f53819446ce440bd7af08ebc1f"
       },
-      "ui:최종 자산: %s  (목표 달성률 %d%%):/최종 자산: %s  (목표 달성률 %d%%)": {
-        "source_sha256": "1a408567af1bd84e368fa4d933f3e389ed61779886ba851ee36ed2c7d9f4a25b",
-        "target_sha256": "d90a451f7107757dd9a5c4d7167c385aef1e4b7e0b61516bb06f6d3f166120f3"
-      },
       "ui:최종 자산:/최종 자산": {
         "source_sha256": "2429b28ee5c9c6a0677e02a6ae3ad54ee69b947eada385a5db5a1177310e068a",
         "target_sha256": "10e9bc83922cc799dd43cd0c75a7f48202eefbc1e2f362e7feeb719d8d851ad7"
@@ -232019,10 +231991,6 @@
         "source_sha256": "e4a0a2836c505bb4780c98c9a5ca46c6c903a68aa5467cd57e5c0e148312f951",
         "target_sha256": "8227df4a8bfb2cdf127e12ad5db7cf7cadf3988b218e43478fb650a048729d18"
       },
-      "ui:현재 단계: {label}\n{current} / {target}\n최종 목표: 자산 30억\n수첩: {motive}:/현재 단계: {label}\n{current} ~1 {target}\n최종 목표: 자산 30억\n수첩: {motive}": {
-        "source_sha256": "57185ae1f58849c0ef6561d9cd8b25224dd34532cccdad2147c675f3dd33ca02",
-        "target_sha256": "9b77784d9896f403bcd2faa42b1b7b8ad1f2d34593ac36c4f4dd72bd39ce863a"
-      },
       "ui:\n월 고정비 {bills} · 주거 {housing} · 대출이자 {interest}:/\n월 고정비 {bills} · 주거 {housing} · 대출이자 {interest}": {
         "source_sha256": "de69c58cbab1cea2dc4d442d1ae306411cf9816be334efd1c979077945caacfe",
         "target_sha256": "5927b831587bfa9d6d9ac3fa3e3901bec36e5c2f5fc98c6f1f069f33e6bce026"
@@ -232858,26 +232826,6 @@
       "ui:오늘도 동그라미 하나. 작지만 가장 어려운 승리.:/오늘도 동그라미 하나. 작지만 가장 어려운 승리.": {
         "source_sha256": "7b24fb656bd16bb87e197f7814e93ba7a99d4ecfa704125f57c33d12b5058860",
         "target_sha256": "80d1b3420a205a61e808c99faa2781e0ca6e64ddecf9a8e1fda4f74652b6c936"
-      },
-      "ui:강남은 끝이 아니라, 무엇을 남겼는지 묻는 장면이 되었다.:/강남은 끝이 아니라, 무엇을 남겼는지 묻는 장면이 되었다.": {
-        "source_sha256": "af45f52f8e6ce732ee6267dd4c077bc69bca4a563330c326f569e64ea6e8353c",
-        "target_sha256": "7e79c42226808471c6e110507e9e0f477aa19edce35f4901a9dd2380a656faa9"
-      },
-      "ui:성공은 도착했다. 이제 남은 것은 그 성공의 모양이다.:/성공은 도착했다. 이제 남은 것은 그 성공의 모양이다.": {
-        "source_sha256": "e5537627570157eef77633b6fe26b712226a3e2586b8af1e9f47837e20d12075",
-        "target_sha256": "99085a231941da4b403cd4b8417673ddb2b54597f0356cfb4e809f7d15877822"
-      },
-      "ui:강남드림은 모양을 바꾸었다. 그래도 삶은 여기까지 왔다.:/강남드림은 모양을 바꾸었다. 그래도 삶은 여기까지 왔다.": {
-        "source_sha256": "8736a7b595f7b5ebf6769366d2fdd10dbb0281b63348c1d7bd201193053d82ea",
-        "target_sha256": "4146ff3415376832fbf417acea5eced8b8d52e5a70fc00133e17ff7aad666107"
-      },
-      "ui:전설은 아니었다. 하지만 이 결말도 한 사람의 생활이다.:/전설은 아니었다. 하지만 이 결말도 한 사람의 생활이다.": {
-        "source_sha256": "dcb03b62592444a5a3b4d6d3a9d124cd60a9de62223ab842eda97571494dbf3a",
-        "target_sha256": "d701262b563aac2022f634ae715f3a073e1c65c9dbd1d1634a32f5a98b1716d8"
-      },
-      "ui:이 삶은 여기서 멈춘다. 남은 것은 대가의 기록이다.:/이 삶은 여기서 멈춘다. 남은 것은 대가의 기록이다.": {
-        "source_sha256": "eb8c472af18fe8a7c2111f07f18324d7a64766f3bc77421d3a319c42ddc1d16e",
-        "target_sha256": "b1ff0954fba6213d39a519e698934b5a47107d96510b6edb06eaa663d6ae1d78"
       },
       "ui:서랍 깊은 곳. 오래된 등기부등본 한 장.\n\n지연이 그것을 접어, 다시 넣었다.\n\n— 그녀는 처음부터 알고 있었다.:/서랍 깊은 곳. 오래된 등기부등본 한 장.\n\n지연이 그것을 접어, 다시 넣었다.\n\n— 그녀는 처음부터 알고 있었다.": {
         "source_sha256": "12bedd6956bb641a840e953a83389690c0fb2e398bffc34f5ea230539bf82be8",
@@ -235099,10 +235047,6 @@
         "source_sha256": "d33fcf42baac9dc1c945bd2054cd2f1aea515277264c064402286189f7818dbf",
         "target_sha256": "a21fb269292ea1d348f36a74083bde34bac82b76827a6f21aca014d32a6d8359"
       },
-      "ui:33세, 통장 50만 원. 5년 안에 자산 30억을 만들고 강남에 입성하세요.:/33세, 통장 50만 원. 5년 안에 자산 30억을 만들고 강남에 입성하세요.": {
-        "source_sha256": "6b4846c32f29f35242c4b056184c64b9899f08f498050a8bb80ec2cbb8e31a01",
-        "target_sha256": "946a5998e1179dd69ee2fb33b986d9081dc5d5aba59c9b1aa411660662a6acf2"
-      },
       "ui:강남드림 — 시작 안내:/강남드림 — 시작 안내": {
         "source_sha256": "da3ce0ee85b208ea72a97decde3adab47117ddad807e33ce8cd1b4d94646aaa4",
         "target_sha256": "be62c17674b8e78ea0856786b0627924f695f808b6597f59f754b57c28d7e240"
@@ -235110,14 +235054,6 @@
       "ui:건강/정신력이 0이 되거나 순자산이 -1억 원 미만이면 끝납니다.:/건강~1정신력이 0이 되거나 순자산이 -1억 원 미만이면 끝납니다.": {
         "source_sha256": "9efc8b06d39a292ddff42a9c0ef8481d9ca7c9e7a36a420788bf74aa00bdf9b4",
         "target_sha256": "7e1e15a0815b5532e4abd579e64d9d1aadcaac51e69e18731958bc1c49c5858d"
-      },
-      "ui:매주 AP로 구직, 투자, 자기계발, 휴식, 미니게임을 선택합니다.:/매주 AP로 구직, 투자, 자기계발, 휴식, 미니게임을 선택합니다.": {
-        "source_sha256": "8b5ae7dfb77547a4ab8e5ba6f425360786e022ef6b0e4ed9d261bc99a133e6a7",
-        "target_sha256": "a432339db06ee95588730fc2591fbf7b08878c6e22834f6a4e010495209b2147"
-      },
-      "ui:목표:/목표": {
-        "source_sha256": "415f09bdc5492b423a09afed7e1c2b7393f970269a6277ce55f1b42aaa2155e8",
-        "target_sha256": "7c1313c73b81ebd8454ec544222e4587a0d2cf48481a0e1081eddbae42de8578"
       },
       "ui:방향:/방향": {
         "source_sha256": "4bc6059a518e23aa439d0af405d7bf6c0914873f1a307966a8cb4ad8e9e4b4ad",
@@ -235130,10 +235066,6 @@
       "ui:안정적인 방법은 느리지만 버팁니다. 빠른 방법은 앞서가지만 한 번에 무너질 수 있습니다.:/안정적인 방법은 느리지만 버팁니다. 빠른 방법은 앞서가지만 한 번에 무너질 수 있습니다.": {
         "source_sha256": "7c0857cad42ec2fd1726aba9f50cf5bfb74b6c1a0b6eb4fb1b99aafcec64ac53",
         "target_sha256": "88713be3ed6be1713fe6fe546d24ae39d43bfd9e4af2f9c0aff2c1abbc9c05b9"
-      },
-      "ui:자산 30억. 시간은 60개월뿐입니다.:/자산 30억. 시간은 60개월뿐입니다.": {
-        "source_sha256": "6a28eb7a84a818586f128164d054de2b76712fb2d64f39f5a101027ee6e68bb7",
-        "target_sha256": "f3281ec95a0794ac78cc2444b76e75d461c9a75dd6515c3f37f9acb2cb17e3c8"
       },
       "ui:첫 주 추천: 구직활동으로 수입 0원 상태를 먼저 벗어나세요.:/첫 주 추천: 구직활동으로 수입 0원 상태를 먼저 벗어나세요.": {
         "source_sha256": "b49fd338abfc76abf82d4c1a94a4b2379767a39b9d4e0a61fdfe3ccd633b60b3",
@@ -238071,14 +238003,6 @@
         "source_sha256": "388b93cc1f0cd08ee14184b2e8387c0bc8d24743329e54ecb1cd463318472e96",
         "target_sha256": "1bdef749b8d47be3ea07e208bb68be724082b066e14354994477594da5bbeac5"
       },
-      "ui:남은 %d개월  →  30억까지 %s. 지금 방식을 유지하면 보입니다:/남은 %d개월  →  30억까지 %s. 지금 방식을 유지하면 보입니다": {
-        "source_sha256": "b91b45fb16b20905abee49838bbe23c8d579ca666d151d3ecd81514c35fff35e",
-        "target_sha256": "d05ba206c76919a71d0ee3be05867517b864e97b9d5e11c489f28e8031211c68"
-      },
-      "ui:남은 %d개월  →  투자 레버리지나 고수익 방법이 필요한 시점입니다:/남은 %d개월  →  투자 레버리지나 고수익 방법이 필요한 시점입니다": {
-        "source_sha256": "a9ded088b022283dc1bc735c354519eac74985ed705bfbeb10190030a5017287",
-        "target_sha256": "927ea39084791ff14c5a37493a28b507172811fe5ab45fc2e3b1834c75d94ce1"
-      },
       "ui:사교력  →  상철과의 다음 만남이 투자·직업의 새 기회로 이어집니다:/사교력  →  상철과의 다음 만남이 투자·직업의 새 기회로 이어집니다": {
         "source_sha256": "ad10bc05de374fd0a2afe1be5273aeddc181cf2c2ff1122027f015533063c8d5",
         "target_sha256": "a006ddfc05eb5d8ea8712f485a2d3a427e02e09301f44d381afb68ec6039dcff"
@@ -238270,10 +238194,6 @@
       "ui:데모는 여기까지입니다. 지난 6개월의 기록을 확인하고 풀버전에서 이어질 선택을 살펴보세요.:/데모는 여기까지입니다. 지난 6개월의 기록을 확인하고 풀버전에서 이어질 선택을 살펴보세요.": {
         "source_sha256": "535f1780ca37fb8c740e8b541bc0ec265244cd672f22294d3458ed611ab56407",
         "target_sha256": "c1cbf9e515049e095d4ebdd2dac5b85e971189db150b4205f671c7860cbe6148"
-      },
-      "ui:도시는 이 결말에 아직 이름을 붙이지 못했다.:/도시는 이 결말에 아직 이름을 붙이지 못했다.": {
-        "source_sha256": "4d9f49b589f5f402de00d1609baabaccd2a34b07418096b8be86d73af0aee68a",
-        "target_sha256": "5203d9022a6acf00e878ec88292b07c53af2ed44a327cdfb3f5c25cb20b6c638"
       },
       "ui:마지막 거처:/마지막 거처": {
         "source_sha256": "3f7e9efc78d244888f78d335e69df13f12f2aed6ce26d7b801320e53bf9c0d41",
@@ -241613,7 +241533,7 @@
       }
     }
   },
-  "accepted_sha256": "ff11dcb62bb6270070661fdf8c1a99e721aafbb00722d8589fd3baf955a94e45",
+  "accepted_sha256": "bacfd2db05d150ae25f3fb862949a4f3d4f5b10a0791804a96eb9029b5b16232",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {
@@ -241670,5 +241590,130 @@
       "zh-CN": 3,
       "zh-TW": 3
     }
-  }
+  },
+  "retired_ui_receipts": {
+    "ja": {
+      "ui:최종 자산: %s  (목표 달성률 %d%%):/최종 자산: %s  (목표 달성률 %d%%)": {
+        "source_sha256": "1a408567af1bd84e368fa4d933f3e389ed61779886ba851ee36ed2c7d9f4a25b",
+        "target_sha256": "8711930ce120742cbcac6733721f1c623f7c30e0e81430c895c5b5e6cfce221d"
+      }
+    },
+    "zh-CN": {
+      "ui:33세, 통장 50만 원. 5년 안에 자산 30억을 만들고 강남에 입성하세요.:/33세, 통장 50만 원. 5년 안에 자산 30억을 만들고 강남에 입성하세요.": {
+        "source_sha256": "6b4846c32f29f35242c4b056184c64b9899f08f498050a8bb80ec2cbb8e31a01",
+        "target_sha256": "4fb8ae3f5a43df9b57c9222956c64e6a96b9b04c908ef9711069acce85950315"
+      },
+      "ui:강남드림은 모양을 바꾸었다. 그래도 삶은 여기까지 왔다.:/강남드림은 모양을 바꾸었다. 그래도 삶은 여기까지 왔다.": {
+        "source_sha256": "8736a7b595f7b5ebf6769366d2fdd10dbb0281b63348c1d7bd201193053d82ea",
+        "target_sha256": "0363506646e7378d2a83bf4053e836936652f7d70c29a14bb48163dc5fd2ac83"
+      },
+      "ui:강남은 끝이 아니라, 무엇을 남겼는지 묻는 장면이 되었다.:/강남은 끝이 아니라, 무엇을 남겼는지 묻는 장면이 되었다.": {
+        "source_sha256": "af45f52f8e6ce732ee6267dd4c077bc69bca4a563330c326f569e64ea6e8353c",
+        "target_sha256": "26799d5cfcbf633e06dd580f20e3272e5924fe97d5e8afdeebebdb92ec330ddf"
+      },
+      "ui:남은 %d개월  →  30억까지 %s. 지금 방식을 유지하면 보입니다:/남은 %d개월  →  30억까지 %s. 지금 방식을 유지하면 보입니다": {
+        "source_sha256": "b91b45fb16b20905abee49838bbe23c8d579ca666d151d3ecd81514c35fff35e",
+        "target_sha256": "34783f859349fc4942a12c6effa4cdd07cc3bced70c10d528bde6ae5d30b3b66"
+      },
+      "ui:남은 %d개월  →  투자 레버리지나 고수익 방법이 필요한 시점입니다:/남은 %d개월  →  투자 레버리지나 고수익 방법이 필요한 시점입니다": {
+        "source_sha256": "a9ded088b022283dc1bc735c354519eac74985ed705bfbeb10190030a5017287",
+        "target_sha256": "e88b6322eadf8112d1f0d76618203ed40f9886f796e7e49a72f6409ff83ace4e"
+      },
+      "ui:도시는 이 결말에 아직 이름을 붙이지 못했다.:/도시는 이 결말에 아직 이름을 붙이지 못했다.": {
+        "source_sha256": "4d9f49b589f5f402de00d1609baabaccd2a34b07418096b8be86d73af0aee68a",
+        "target_sha256": "9ab3c8c74121b6e954e3d48d8a3581f1e497a711ee0921507d6953acd9bd062f"
+      },
+      "ui:매주 AP로 구직, 투자, 자기계발, 휴식, 미니게임을 선택합니다.:/매주 AP로 구직, 투자, 자기계발, 휴식, 미니게임을 선택합니다.": {
+        "source_sha256": "8b5ae7dfb77547a4ab8e5ba6f425360786e022ef6b0e4ed9d261bc99a133e6a7",
+        "target_sha256": "83b37f6301598f1f5f0761ce521b2b251358c93328827543811fcbcca3cee1a2"
+      },
+      "ui:목표:/목표": {
+        "source_sha256": "415f09bdc5492b423a09afed7e1c2b7393f970269a6277ce55f1b42aaa2155e8",
+        "target_sha256": "ccaca9c09e067d0f55dc2fd88a1a1b98185b17ca65d42ca12c01ee1efd978869"
+      },
+      "ui:성공은 도착했다. 이제 남은 것은 그 성공의 모양이다.:/성공은 도착했다. 이제 남은 것은 그 성공의 모양이다.": {
+        "source_sha256": "e5537627570157eef77633b6fe26b712226a3e2586b8af1e9f47837e20d12075",
+        "target_sha256": "9b00a900f7a17be40e1c43cdd0a32ee04e2b40a098d7d7e8b13a7c3c7afa4cba"
+      },
+      "ui:이 삶은 여기서 멈춘다. 남은 것은 대가의 기록이다.:/이 삶은 여기서 멈춘다. 남은 것은 대가의 기록이다.": {
+        "source_sha256": "eb8c472af18fe8a7c2111f07f18324d7a64766f3bc77421d3a319c42ddc1d16e",
+        "target_sha256": "ecdbf692434ac312095cb49610f2fe4bac7ad226d6f193498ed98962ffbe4f79"
+      },
+      "ui:자산 30억. 시간은 60개월뿐입니다.:/자산 30억. 시간은 60개월뿐입니다.": {
+        "source_sha256": "6a28eb7a84a818586f128164d054de2b76712fb2d64f39f5a101027ee6e68bb7",
+        "target_sha256": "227a6eb9cfc440a5fabd97a83a4c2d0eba6966125806816520b73698a62e8b7c"
+      },
+      "ui:전설은 아니었다. 하지만 이 결말도 한 사람의 생활이다.:/전설은 아니었다. 하지만 이 결말도 한 사람의 생활이다.": {
+        "source_sha256": "dcb03b62592444a5a3b4d6d3a9d124cd60a9de62223ab842eda97571494dbf3a",
+        "target_sha256": "4d222734004cc59228d72602406eff6c6e76ac943226901536c165fe22287498"
+      },
+      "ui:최종 자산: %s  (목표 달성률 %d%%):/최종 자산: %s  (목표 달성률 %d%%)": {
+        "source_sha256": "1a408567af1bd84e368fa4d933f3e389ed61779886ba851ee36ed2c7d9f4a25b",
+        "target_sha256": "03e97ca3641f0c7958fc33aa5247efb19103042121768c80f7c09258ab4ccb82"
+      },
+      "ui:현재 단계: {label}\n{current} / {target}\n최종 목표: 자산 30억\n수첩: {motive}:/현재 단계: {label}\n{current} ~1 {target}\n최종 목표: 자산 30억\n수첩: {motive}": {
+        "source_sha256": "57185ae1f58849c0ef6561d9cd8b25224dd34532cccdad2147c675f3dd33ca02",
+        "target_sha256": "9eed6cc25709f0db23a380e7c4c877106b798bd0ffb253f8ebef38159e29995d"
+      }
+    },
+    "zh-TW": {
+      "ui:33세, 통장 50만 원. 5년 안에 자산 30억을 만들고 강남에 입성하세요.:/33세, 통장 50만 원. 5년 안에 자산 30억을 만들고 강남에 입성하세요.": {
+        "source_sha256": "6b4846c32f29f35242c4b056184c64b9899f08f498050a8bb80ec2cbb8e31a01",
+        "target_sha256": "946a5998e1179dd69ee2fb33b986d9081dc5d5aba59c9b1aa411660662a6acf2"
+      },
+      "ui:강남드림은 모양을 바꾸었다. 그래도 삶은 여기까지 왔다.:/강남드림은 모양을 바꾸었다. 그래도 삶은 여기까지 왔다.": {
+        "source_sha256": "8736a7b595f7b5ebf6769366d2fdd10dbb0281b63348c1d7bd201193053d82ea",
+        "target_sha256": "4146ff3415376832fbf417acea5eced8b8d52e5a70fc00133e17ff7aad666107"
+      },
+      "ui:강남은 끝이 아니라, 무엇을 남겼는지 묻는 장면이 되었다.:/강남은 끝이 아니라, 무엇을 남겼는지 묻는 장면이 되었다.": {
+        "source_sha256": "af45f52f8e6ce732ee6267dd4c077bc69bca4a563330c326f569e64ea6e8353c",
+        "target_sha256": "7e79c42226808471c6e110507e9e0f477aa19edce35f4901a9dd2380a656faa9"
+      },
+      "ui:남은 %d개월  →  30억까지 %s. 지금 방식을 유지하면 보입니다:/남은 %d개월  →  30억까지 %s. 지금 방식을 유지하면 보입니다": {
+        "source_sha256": "b91b45fb16b20905abee49838bbe23c8d579ca666d151d3ecd81514c35fff35e",
+        "target_sha256": "d05ba206c76919a71d0ee3be05867517b864e97b9d5e11c489f28e8031211c68"
+      },
+      "ui:남은 %d개월  →  투자 레버리지나 고수익 방법이 필요한 시점입니다:/남은 %d개월  →  투자 레버리지나 고수익 방법이 필요한 시점입니다": {
+        "source_sha256": "a9ded088b022283dc1bc735c354519eac74985ed705bfbeb10190030a5017287",
+        "target_sha256": "927ea39084791ff14c5a37493a28b507172811fe5ab45fc2e3b1834c75d94ce1"
+      },
+      "ui:도시는 이 결말에 아직 이름을 붙이지 못했다.:/도시는 이 결말에 아직 이름을 붙이지 못했다.": {
+        "source_sha256": "4d9f49b589f5f402de00d1609baabaccd2a34b07418096b8be86d73af0aee68a",
+        "target_sha256": "5203d9022a6acf00e878ec88292b07c53af2ed44a327cdfb3f5c25cb20b6c638"
+      },
+      "ui:매주 AP로 구직, 투자, 자기계발, 휴식, 미니게임을 선택합니다.:/매주 AP로 구직, 투자, 자기계발, 휴식, 미니게임을 선택합니다.": {
+        "source_sha256": "8b5ae7dfb77547a4ab8e5ba6f425360786e022ef6b0e4ed9d261bc99a133e6a7",
+        "target_sha256": "a432339db06ee95588730fc2591fbf7b08878c6e22834f6a4e010495209b2147"
+      },
+      "ui:목표:/목표": {
+        "source_sha256": "415f09bdc5492b423a09afed7e1c2b7393f970269a6277ce55f1b42aaa2155e8",
+        "target_sha256": "7c1313c73b81ebd8454ec544222e4587a0d2cf48481a0e1081eddbae42de8578"
+      },
+      "ui:성공은 도착했다. 이제 남은 것은 그 성공의 모양이다.:/성공은 도착했다. 이제 남은 것은 그 성공의 모양이다.": {
+        "source_sha256": "e5537627570157eef77633b6fe26b712226a3e2586b8af1e9f47837e20d12075",
+        "target_sha256": "99085a231941da4b403cd4b8417673ddb2b54597f0356cfb4e809f7d15877822"
+      },
+      "ui:이 삶은 여기서 멈춘다. 남은 것은 대가의 기록이다.:/이 삶은 여기서 멈춘다. 남은 것은 대가의 기록이다.": {
+        "source_sha256": "eb8c472af18fe8a7c2111f07f18324d7a64766f3bc77421d3a319c42ddc1d16e",
+        "target_sha256": "b1ff0954fba6213d39a519e698934b5a47107d96510b6edb06eaa663d6ae1d78"
+      },
+      "ui:자산 30억. 시간은 60개월뿐입니다.:/자산 30억. 시간은 60개월뿐입니다.": {
+        "source_sha256": "6a28eb7a84a818586f128164d054de2b76712fb2d64f39f5a101027ee6e68bb7",
+        "target_sha256": "f3281ec95a0794ac78cc2444b76e75d461c9a75dd6515c3f37f9acb2cb17e3c8"
+      },
+      "ui:전설은 아니었다. 하지만 이 결말도 한 사람의 생활이다.:/전설은 아니었다. 하지만 이 결말도 한 사람의 생활이다.": {
+        "source_sha256": "dcb03b62592444a5a3b4d6d3a9d124cd60a9de62223ab842eda97571494dbf3a",
+        "target_sha256": "d701262b563aac2022f634ae715f3a073e1c65c9dbd1d1634a32f5a98b1716d8"
+      },
+      "ui:최종 자산: %s  (목표 달성률 %d%%):/최종 자산: %s  (목표 달성률 %d%%)": {
+        "source_sha256": "1a408567af1bd84e368fa4d933f3e389ed61779886ba851ee36ed2c7d9f4a25b",
+        "target_sha256": "d90a451f7107757dd9a5c4d7167c385aef1e4b7e0b61516bb06f6d3f166120f3"
+      },
+      "ui:현재 단계: {label}\n{current} / {target}\n최종 목표: 자산 30억\n수첩: {motive}:/현재 단계: {label}\n{current} ~1 {target}\n최종 목표: 자산 30억\n수첩: {motive}": {
+        "source_sha256": "57185ae1f58849c0ef6561d9cd8b25224dd34532cccdad2147c675f3dd33ca02",
+        "target_sha256": "9b77784d9896f403bcd2faa42b1b7b8ad1f2d34593ac36c4f4dd72bd39ce863a"
+      }
+    }
+  },
+  "retired_ui_receipts_sha256": "94f7d8656498df474ce227098ebb88fd0775b67e36f3a66e1772aa3504ebbcac"
 }

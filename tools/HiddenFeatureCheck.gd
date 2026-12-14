@@ -43,6 +43,7 @@ func _ready() -> void:
 	_restore_meta_file()
 	LocaleManager.language = _original_language
 	DataRegistry.reload()
+	await preload("res://tools/AudioMixClock.gd").stop_and_drain(get_tree())
 	if not _failures.is_empty():
 		for failure in _failures:
 			push_error("HIDDEN_FEATURE_CHECK_FAIL " + failure)

@@ -261,8 +261,30 @@ def ui_pairs() -> tuple[dict[str, Pair], list[str], dict[str, int]]:
             for field, offset in (("title", 1), ("body", 3)):
                 guide.append(Pair(f"story_guide[{page}].{field}", json.loads(parts[offset]),
                                   json.loads(parts[offset + 1])))
-    if len(guide) != 6:
-        errors.append("three guide pages must expose six text pairs")
+    # The assets page uses the live five-locale budget copy. It is not
+    # in ui_*.json. Verify the binding and the actual resource, as for the
+    # two HUD values now resolved by Paths.target() and Paths.tooltip().
+    direct = read_json(ROOT / "locale/life_paths.json")
+    story_source = STORY_MODE_PATH.read_text(encoding="utf-8")
+    guide_source = guide_match.group(1) if guide_match else ""
+    title = next(_call_bodies(guide_source, "LocaleManager.ui("), "")
+    title_args = _call_args(title)
+    if len(title_args) == 2:
+        guide.append(Pair("story_guide.money.title", *map(json.loads, title_args)))
+    if len(guide) != 5 or 'preload("res://systems/LifePaths.gd").line("moneyHelp")' not in guide_source:
+        errors.append("missing localized title or body on the three guide pages")
+    dynamic = {"net": "Paths.target()", "optional": "Paths.tooltip()"}
+    for key, call in dynamic.items():
+        if call not in story_source:
+            errors.append(f"StoryMode missing {key} binding {call}")
+    for key in ("moneyHelp", *dynamic):
+        row = direct.get(key, {})
+        for lang in ("ko", "en", "ja", "zh-CN", "zh-TW"):
+            text = row.get(lang, "")
+            if not text.strip() or (lang != "ko" and HANGUL.search(text)):
+                errors.append(f"life_paths.{key} missing translation {lang}")
+            if re.findall(r"%[ds]", text) != re.findall(r"%[ds]", row.get("ko", "")):
+                errors.append(f"life_paths.{key} format mismatch {lang}")
     # The opening Baccarat card contains two literal controls; the following
     # multi-paragraph rules retain their separate localization ownership.
     baccarat = re.search(r'^\t\t"baccarat":(.*?)(?=^\t\t")', tutorial, re.M | re.S)
@@ -288,8 +310,8 @@ def ui_pairs() -> tuple[dict[str, Pair], list[str], dict[str, int]]:
             )
     counts = {
         "controller": len({pair.korean for pair in controller}),
-        "story": len({pair.korean for pair in story}),
-        "merged": len(merged),
+        "story": len({pair.korean for pair in story}) + len(dynamic),
+        "merged": len(merged) + len(dynamic) + 1,  # moneyHelp body
     }
     if counts["controller"] != EXPECTED_CONTROLLER_UI_KEYS:
         errors.append(

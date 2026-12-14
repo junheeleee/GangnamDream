@@ -156,4 +156,4 @@
 [x] 결말·숙련·패드·삶의 길 fbb5b6476 → 2c8cdf11b. [수치](../BALANCE.md)·[기록](../WORK_LOG.md)·[결정](../DECISIONS.md).
 [~] 초면·실기 대기.
 
-[~] 착수 — 만지는 파일: systems/{Life*,LivingBudget,Career*,Fifth*}.gd, autoloads/{DataRegistry,BGMPlayer,ImageRegistry,MetaProgression,GameState}.gd, scenes/{MainGame,StoryMode,StartMenu}.gd, locale/{life*,catalog*,career*}, content/meta/{achievements,full_game_localization}.json, assets/{cg/life,audio}, tools/{*Check.gd,FullGameRuntimeTrace.gd,ScreenshotQA.gd,*audit*,art_resolution_baseline.json}, 정본·큐.
+[x] 다섯 번째 칸 · [확장과 96주 대조](../BALANCE.md)·[사람과 결말](../DECISIONS.md). 주간 정산·음악·기록·번역 검증과 배포 고지 갱신. 10판+7대조+3재실행, W220 첫 입력 누락 뒤 1회 확정. 사진 44×5언어. 실기·초면 관찰은 위와 같다.

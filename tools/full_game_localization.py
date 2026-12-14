@@ -512,6 +512,8 @@ def ending_coda_ui_leaves(
             if _ending_data.is_empty():
                 return
             _ending_page_index = clampi(page_index, 0, ENDING_PAGE_COUNT - 1)
+            if _ending_work.has("fifth_start"):
+                BGMPlayer.ending_interlude(_ending_page_index == 0 and _fifth_print() != "", _ending_data.id)
             _clear_box(modal_body)
             modal_body.add_theme_constant_override("separation", 8)
             _modal_cancelable = false

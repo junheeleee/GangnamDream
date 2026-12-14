@@ -143,7 +143,7 @@ const ARCHIVE_SCENE_IDS: Array[String] = [
 	"v2_demo_first_bill_opening",
 ]
 const ARCHIVE_HIDDEN_ACHIEVEMENTS: Array[String] = [
-	"four_seasons", "kept_evidence", "drawer_truth", "dawn_people",
+	"four_seasons", "kept_evidence", "drawer_truth", "dawn_people", "fifth_slot",
 ]
 const PRINTS := preload("res://systems/LifePrints.gd")
 const ARCHIVE_PAGE_SIZE := [6, 6, 4, 6]

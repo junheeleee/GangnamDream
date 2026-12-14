@@ -597,9 +597,17 @@ func _drive_story_direct_choice(
 		}, STORY_SCRIPT)
 		_story_offer_recorded[_story_occurrence_id] = true
 	var before := _state_snapshot()
-	_previous_selected_follow_up = str(choice.get("follow_up_event", ""))
 	await _send_key(KEY_ENTER)
 	await get_tree().process_frame
+	# A cover or a receipt can absorb the press. Only a committed choice
+	# may advance the trace. The normal driver will try again once ready.
+	if is_instance_valid(story) and story.get("_current") == current \
+			and not bool(story.get("_transitioning")) \
+			and not bool(story.get("_pending_after_result")) \
+			and int(story.get("_pending_result_choice_index")) != direct_choice_index \
+			and int(story.call("_direct_continue_choice_index")) == direct_choice_index:
+		return
+	_previous_selected_follow_up = str(choice.get("follow_up_event", ""))
 	var after := _state_snapshot()
 	_record("story_choice", _story_occurrence_id, {
 		"event_id": str(current.get("id", "")),

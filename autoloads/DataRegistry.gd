@@ -285,6 +285,7 @@ const ACHIEVEMENT_TEXT_EN := {
 	"kept_evidence": {"name": "What He Kept", "description": "At the moment of reckoning, drew out something he'd never thrown away — of his own will.", "hint": "Some things are kept for a decisive moment"},
 	"drawer_truth": {"name": "The Truth in the Drawer", "description": "Some things only show after the credits end. She had known from the very beginning.", "hint": "Never say it, to the very end — and past the end"},
 	"dawn_people": {"name": "Dawn People", "description": "Awake in her hours, five times. People awake at dawn recognize each other.", "hint": "Her time flows differently from everyone else's"},
+	"fifth_slot": {"name": "The Fifth Square", "description": "Finished five years with 96 five-shift weeks across at least three years.", "hint": "Fill all five squares often enough and you learn when to erase one."},
 }
 
 const CLUE_TEXT_EN := {

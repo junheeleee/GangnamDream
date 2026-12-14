@@ -5209,6 +5209,92 @@
       ],
       "transform": "recorded one-shot edit; mono 44.1kHz; max 3.00s; RMS -23.0 dBFS",
       "output_sha256": "3adc31c3d1bbbaebd95f136c6a9a015cd8c31c93d51b4bf100039d284fd70121"
+    },
+    "bgm_fifth.ogg": {
+      "provenance": "real_instrument_sample",
+      "sources": [
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Harp/KSHarp_A4_mf.wav",
+          "sha256": "3665f3975cad4a33f46784aa4f896f4b4319ba2b7831e892d975bc38c9f09f23"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Harp/KSHarp_B3_mf.wav",
+          "sha256": "f6f71be8c640822ef48a448b245585659acdfcc7ed5774e10f37be2fc02fcab4"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Harp/KSHarp_D4_mf.wav",
+          "sha256": "ebfde8aab4411019e37e3426f4dd88d6a52a38c2d0261d7f10ec63d8ff584dc7"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_C2_pp_RR1.wav",
+          "sha256": "965d05d098e65226bfebbfff2951aa649d527c4a90545e6437e8ced9d703de08"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_C3_pp_RR1.wav",
+          "sha256": "2fbe80d44b96c24980762eb805594cff6b84a5b4ed06ddfed70a8f8c692b856f"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_C4_pp_RR1.wav",
+          "sha256": "0354bf405b644eb16b0d1223e304de93b4abef4e2191c552665563784d40f1ea"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_C5_pp_RR1.wav",
+          "sha256": "e0d5353f67afe55e4d6d49253651f2a8aa0c456603f538175e103769e1e1e73c"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_G2_pp_RR1.wav",
+          "sha256": "3ac70e5610a9fd33e0b5512fdd29a29e2d4abeecea7edda53644cab5a16a6aa8"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_G3_pp_RR1.wav",
+          "sha256": "328f35968d8c52f854baae364529e41d4b1eeffc3c42de6fefe506617ddb4e88"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Keys/Upright Nr1/UR1_G4_pp_RR1.wav",
+          "sha256": "23c25a7d2757a0aaca9292b6e9a9197223fd34a946dc4fa19883fda1f7bed9a2"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/susvib/susvib_A2_v1_1.wav",
+          "sha256": "c97a003184fdcb153d6b6c0bae8d82a90592a1b04b06bd7caaeda8b9776d5284"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/susvib/susvib_C3_v1_1.wav",
+          "sha256": "a614ee7ca821b44660236e47b89620cf914ec6ad27a99bc0d9764f47dbe512e1"
+        },
+        {
+          "pack": "vsco_activity",
+          "source_type": "real_instrument_sample",
+          "original_file": "Strings/Cello Section/susvib/susvib_D2_v1_1.wav",
+          "sha256": "e8640dec9febc6e39fcf06b19d2c95a85d5ff8c38f13c9879e69f551eaf38ab8"
+        }
+      ],
+      "transform": "비워 둔 금요일, 12 bars, 4/4, 66 BPM, one-shot. Upright piano, harp and bowed cellos, short early reflections, rest in bar 12.",
+      "final_mix": "gd-20261214",
+      "output_sha256": "d01b3cd938304f3ef767f6d43f2702970bad8ea5d1735724c59080d6a49da93b"
     }
   }
 }

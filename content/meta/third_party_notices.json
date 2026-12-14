@@ -4,7 +4,7 @@
   "generated_from": [
     {
       "path": "res://assets/audio/AUDIO_SOURCE_MANIFEST.json",
-      "sha256": "00acef39ad72f4477bb0106172e02784a7262a8b3a64622c84addbb58fbc2f8b"
+      "sha256": "edef3edaa468475b9744f32f2b614e4f46336454ba94ec87c09477282423fef1"
     },
     {
       "path": "res://assets/fonts/FONT_LICENSE_LEDGER.md",
@@ -121,9 +121,9 @@
     "font_families": 6,
     "font_files": 9,
     "audio_sources": 27,
-    "audio_assets": 168,
+    "audio_assets": 169,
     "attribution_required_audio_sources": 1,
-    "audio_source_assignments": 191
+    "audio_source_assignments": 192
   },
   "sections": [
     {
@@ -833,7 +833,7 @@
           "source_type": "real_instrument_sample",
           "source_collection": "VSCO 2 Community Edition",
           "notice_status": "voluntary_credit",
-          "shipping_asset_count": 21,
+          "shipping_asset_count": 22,
           "shipping_assets": [
             "res://assets/audio/bgm_ambition.ogg",
             "res://assets/audio/bgm_crisis.ogg",
@@ -842,6 +842,7 @@
             "res://assets/audio/bgm_ending.ogg",
             "res://assets/audio/bgm_epilogue.ogg",
             "res://assets/audio/bgm_family.ogg",
+            "res://assets/audio/bgm_fifth.ogg",
             "res://assets/audio/bgm_grief.ogg",
             "res://assets/audio/bgm_holdem.ogg",
             "res://assets/audio/bgm_hyunsu.ogg",
