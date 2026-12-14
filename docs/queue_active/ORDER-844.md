@@ -153,10 +153,7 @@
 
 ## 2026-12-14 · 다섯 해의 기억
 
-[x] 범위 fbb5b6476, d61a2d7d9, f04d87710. 결말·생계·창업. [기준](../BALANCE.md) · [실측](../WORK_LOG.md).
-[~] 초면 관찰 — 월세·추가 근무·지원·결산·결말.
+[x] 결말·숙련·패드·삶의 길 fbb5b6476 → 2c8cdf11b. [수치](../BALANCE.md)·[기록](../WORK_LOG.md)·[결정](../DECISIONS.md).
+[~] 초면·실기 대기.
 
-[x] 숙련·배송단·입력 (410cce153, 2f550af15, 199ef9939).
-[x] 전환 031d4d08b → 2f6e2fc44. [조작](../DECISIONS.md). 실기 대기.
-
-[x] 삶의 길 0d9dd61b0 → 33df1c810. 현실 10판×240주·6면, 대조 7판, 사진첩 36장×5언어. [관계와 연차](../DECISIONS.md) · [실측](../BALANCE.md) · [원화](../ASSET_CONTINUITY_CHECKLIST.md). 실기·초면 대기.
+[~] 착수 — 만지는 파일: systems/{Life*,LivingBudget,Career*,Fifth*}.gd, autoloads/{DataRegistry,BGMPlayer,ImageRegistry,MetaProgression,GameState}.gd, scenes/{MainGame,StoryMode,StartMenu}.gd, locale/{life*,catalog*,career*}, content/meta/{achievements,full_game_localization}.json, assets/{cg/life,audio}, tools/{*Check.gd,FullGameRuntimeTrace.gd,ScreenshotQA.gd,*audit*,art_resolution_baseline.json}, 정본·큐.
