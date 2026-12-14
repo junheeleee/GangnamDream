@@ -28,6 +28,7 @@ func _ready() -> void:
 	_check_fifth()
 	_check_seoul()
 	_check_outing_records()
+	_check_record_prizes()
 	await _release_audio_for_exit()
 	for failure in _failures: push_error(failure)
 	if _failures.is_empty():
@@ -521,3 +522,65 @@ func _check_outing_records() -> void:
 	_expect(GameState.turn==5 and GameState.money==before,"record affected wallet or turn")
 	_expect(CITY.R.best("resume")==5833 and CITY.R.book().has("interview") and CITY.R.best("interview")==0,"training best changed")
 	print("OUTING_RECORDS_OK locales=5 months=60 cards=16 endless=300 personal=12")
+
+
+const PRIZES := KEEPSAKES.P
+
+
+func _check_record_prizes() -> void:
+	var old := KEEPSAKES.state().duplicate(true)
+	var perks := MetaProgression.get_unlocked_titles().duplicate()
+	var cash: float = GameState.money
+	var turn: int = GameState.turn
+	_expect("terrace" in KEEPSAKES.album() and "lastChip" in KEEPSAKES.album(),"retroactive photo missing")
+	_expect("indigo" in KEEPSAKES.unseen() and "claret" not in KEEPSAKES.unseen(),"prior best or failed interview ignored")
+	_expect(KEEPSAKES._store({"seoul_scores":{"market0":100},"pin":"hotcake","badge":"reader","border":"night","coat":"claret"}),"empty prize case")
+	_expect(KEEPSAKES.pinned()=="" and KEEPSAKES.ornament("badge")=="" and KEEPSAKES.ornament("border")=="" and KEEPSAKES.outfit()[0]=="auto","locked item equipped")
+	_expect(not KEEPSAKES.apply_prize("hotcake") and KEEPSAKES.picture("hotcake")==null and not KEEPSAKES.pin("hotcake"),"assisted score gave photo")
+	_expect(not KEEPSAKES.apply_prize("unknown") and not KEEPSAKES.dress("claret","none"),"unearned outfit")
+	var peaks := {}
+	for id in PRIZES.GOALS:
+		var metric: String = PRIZES.GOALS[id][0]
+		if metric == "casino": metric = "slot"
+		var n: int = PRIZES.GOALS[id][1]
+		var short := n+1 if metric.begins_with("swaps") else n-1
+		var stage := metric.right(1).is_valid_int()
+		var test := {metric:{"value":short,"ms":1} if stage else short}
+		_expect(not PRIZES.earned(id,{"personal_bests":test}),"early reward "+id)
+		peaks[metric] = {"value":n,"ms":1000} if stage else n
+		_expect(PRIZES.earned(id,{"personal_bests":peaks}),"threshold "+id)
+	for raw in [null,"10000",true,-1,9000.5,10001,INF]:
+		_expect(not PRIZES.earned("ginkgo",{"personal_bests":{"precision0":{"value":raw,"ms":100}}}),"invalid precision earned reward")
+	_expect(not PRIZES.earned("terrace",{"personal_bests":{"swaps0":{"value":1,"ms":500}}}),"impossible swaps")
+	_expect(PRIZES.display_target("ginkgo")==90 and PRIZES.display_target("artisan")==95 and PRIZES.display_target("linen")==80,"percentage scales")
+	_expect(KEEPSAKES._store({"personal_bests":peaks}),"legacy record write")
+	_expect(KEEPSAKES.unseen().size()==26,"catalogue size")
+	var room := preload("res://scenes/ui/EveningRoom.gd").new()
+	add_child(room)
+	for lang in ["ko","en","ja","zh-CN","zh-TW"]:
+		LocaleManager.set_language(lang)
+		for id in PRIZES.GOALS:
+			var goal := room._goal(id)
+			_expect(not PRIZES.line(id).is_empty() and not goal.is_empty() and not goal.contains("00%"),"prize condition "+id+lang)
+	LocaleManager.set_language("ko")
+	room._prizes(0)
+	var first: Button = room.items.indigo
+	_expect(first.get_node(first.focus_neighbor_top)==room.items.looks and room.items.looks.get_node(room.items.looks.focus_neighbor_right)==room.items.borders,"reward focus")
+	_expect(KEEPSAKES.unseen().size()==20 and KEEPSAKES.outfit()==["auto","none"],"preview equipped or hid a different tab")
+	room.free()
+	for i in 4:
+		for id in PRIZES.group(i):
+			_expect(KEEPSAKES.apply_prize(id),"apply prize "+id)
+			if i == 3:
+				var pic := KEEPSAKES.picture(id) as AtlasTexture
+				_expect(pic and pic.filter_clip and pic.region.size.x<768 and pic.region.size.y<512 and KEEPSAKES.album().count(id)==1,"photo crop "+id)
+		_expect(KEEPSAKES.see_group(i),"viewed tab")
+	_expect(CITY.R.merge({"distance":1,"slot":0}),"lower best")
+	MetaProgression.load_meta()
+	_expect(KEEPSAKES.unseen().is_empty() and KEEPSAKES.outfit()==["claret","smoke"] and KEEPSAKES.pinned()=="lastChip","lost prizes on reload")
+	_expect(KEEPSAKES.ornament("border")=="night" and KEEPSAKES.ornament("badge")=="reader","lost accessories")
+	for id in ["reader","night","lastChip"]: _expect(KEEPSAKES.apply_prize(id),"remove prize")
+	_expect(KEEPSAKES.ornament("border")=="" and KEEPSAKES.ornament("badge")=="" and KEEPSAKES.pinned()=="","display not removed")
+	_expect(MetaProgression.get_unlocked_titles()==perks and GameState.turn==turn and GameState.money==cash,"cosmetic granted perks or changed run")
+	_expect(KEEPSAKES._store(old),"restore album")
+	print("RECORD_PRIZES_OK items=26 locales=5 photos=8 retroactive=1 reload=1")

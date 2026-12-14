@@ -3,6 +3,7 @@ extends Control
 ## acknowledges that receipt, advances the calendar or grants run resources.
 signal finished
 const K := preload("res://systems/EveningKeepsakes.gd")
+const P := K.P
 const R := preload("res://systems/SeoulRecords.gd")
 const PORTRAIT := preload("res://scenes/ui/EveningPortrait.gd")
 const BRAND := preload("res://assets/branding/GangnamPalette.gd")
@@ -38,6 +39,11 @@ var guide := false
 var holding := 0.0
 var album_index := 0
 var track: Array[String] = []
+var prize_id := ""
+var prize_tab := 0
+var prize_preview: Control
+var prize_detail: VBoxContainer
+var from_records := -1
 
 
 func _ready() -> void:
@@ -151,6 +157,8 @@ func _home() -> void:
 	_begin("home")
 	look = K.outfit()
 	_portrait()
+	var badge := K.ornament("badge")
+	if badge != "": _nameplate(self,badge)
 	var box := _card(K.line("evening"))
 	box.add_theme_constant_override("separation",7)
 	_text(box,K.line("pause"),20,MUTED)
@@ -158,6 +166,8 @@ func _home() -> void:
 	if not pin.is_empty():
 		var photo := _picture(box,K.picture(pin))
 		photo.custom_minimum_size.y = 84
+		if pin in P.PHOTOS: photo.texture_filter = TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+		_border(photo,K.ornament("border"))
 		_text(box,K.line("framed")+"   ·   "+_caption(pin),17,GOLD)
 	box.add_child(HSeparator.new())
 	var unlocked := 0
@@ -172,9 +182,11 @@ func _home() -> void:
 		_button(box,"lover",K.line(pid)+"    ·    "+K.line(K.selected(pid)),_lover)
 	elif section == 3:
 		section = 0
-	_button(box,"records",K.WALKS.line("records"),_records)
+	var shelf := _row(box)
+	_button(shelf,"records",K.WALKS.line("records"),_records)
+	_reward_button(shelf,-1)
 	_button(box,"bill",K.line("bill"),_back,true)
-	_focus(["dress","walk","album","lover","camera","records"][section])
+	_focus(["dress","walk","album","lover","camera","records","prizes"][section])
 
 
 func _records(tab := 0) -> void:
@@ -216,7 +228,9 @@ func _records(tab := 0) -> void:
 				_text(row,K.WALKS.line(id),19).size_flags_horizontal = SIZE_EXPAND_FILL
 				var result := "%.2f%%" % (R.best(id)/100.0) if R.book().has(id) else "—"
 				_text(row,result,19,GOLD,true).horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	_button(box,"back",K.line("back"),_back)
+	var footer := _row(box)
+	_reward_button(footer,tab)
+	_button(footer,"back",K.line("back"),_back)
 	_focus(["city","work","money"][tab])
 
 
@@ -261,16 +275,17 @@ func _dress() -> void:
 	look = K.outfit()
 	_portrait()
 	var box := _card(K.line("wardrobe"),true)
+	box.add_theme_constant_override("separation",8)
 	var grid := GridContainer.new()
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation",10)
-	grid.add_theme_constant_override("v_separation",9)
+	grid.add_theme_constant_override("v_separation",5)
 	box.add_child(grid)
 	for i in K.COATS.size():
 		for slot in 2:
 			var id: String = [K.COATS,K.FRAMES][slot][i]
 			var btn := _button(grid,id,_item_name(id),_try_on.bind(id,slot))
-			btn.custom_minimum_size = Vector2(250,54)
+			btn.custom_minimum_size = Vector2(250,47)
 			btn.add_theme_font_size_override("font_size",18)
 	hint = _text(box,K.line("style"),19,MUTED)
 	hint.custom_minimum_size.y = 75
@@ -280,13 +295,17 @@ func _dress() -> void:
 	_focus(look[0])
 
 
+func _name_of(id: String) -> String:
+	return P.line(id) if id in P.GOALS else K.line(id)
+
+
 func _item_name(id: String) -> String:
-	return ("✓  " if id in look else ("◇  " if not K.available(id) else "")) + K.line(id)
+	return ("✓  " if id in look else ("◇  " if not K.available(id) else "")) + _name_of(id)
 
 
 func _try_on(id: String, slot: int) -> void:
 	if not K.available(id):
-		hint.text = K.line(id+"Hint")
+		hint.text = _goal(id) if id in P.GOALS else K.line(id+"Hint")
 		return
 	look[slot] = id
 	for item in [K.COATS,K.FRAMES][slot]:
@@ -294,7 +313,7 @@ func _try_on(id: String, slot: int) -> void:
 	mirror.show_look(week,look[0],look[1])
 	var same := look == K.outfit()
 	save_button.text = K.line("worn" if same else "wear")
-	hint.text = K.line("style") if same else K.line("preview")+"   ·   "+K.line(look[0])+"   /   "+K.line(look[1])
+	hint.text = K.line("style") if same else K.line("preview")+"   ·   "+_name_of(look[0])+"   /   "+_name_of(look[1])
 
 
 func _wear() -> void:
@@ -487,6 +506,7 @@ func _keep() -> void:
 
 
 func _caption(id: String) -> String:
+	if id in P.PHOTOS: return P.line(id)
 	if id in K.WALKS.CARDS: return K.WALKS.line(id)
 	return K.line(id) if id in K.SUBJECTS or id=="seoulMap" else K.PRINTS.label(id+"Title")
 
@@ -505,6 +525,7 @@ func _album(new_id := "") -> void:
 	if new_id != "": album_index = track.find(new_id)
 	view = _picture(self,null)
 	_position(view,.04,.13,.53,.87)
+	_border(view,K.ornament("border"))
 	sign = _text(box,"",23,TEXT,true)
 	hint = _text(box,"",19,GOLD)
 	hint.custom_minimum_size.y = 42
@@ -523,6 +544,7 @@ func _browse(delta: int) -> void:
 	album_index = posmod(album_index+delta,track.size())
 	var id := track[album_index]
 	view.texture = K.picture(id)
+	view.queue_redraw()
 	sign.text = "%02d / %02d     %s" % [album_index+1,track.size(),_caption(id)]
 	var framed := id == K.pinned()
 	hint.text = K.line("framed") if framed else ""
@@ -553,11 +575,11 @@ func _lover() -> void:
 	var grid := GridContainer.new()
 	grid.columns = 2
 	grid.add_theme_constant_override("h_separation",10)
-	grid.add_theme_constant_override("v_separation",9)
+	grid.add_theme_constant_override("v_separation",5)
 	box.add_child(grid)
 	for id in K.styles(partner):
 		var btn := _button(grid,id,"",_preview.bind(id))
-		btn.custom_minimum_size = Vector2(250,54)
+		btn.custom_minimum_size = Vector2(250,47)
 		btn.add_theme_font_size_override("font_size",18)
 	sign = _text(box,"",20,GOLD,true)
 	hint = _text(box,"",19,TEXT)
@@ -684,6 +706,12 @@ func _print_pair() -> void:
 
 func _back() -> void:
 	match page:
+		"prizes":
+			if from_records >= 0:
+				_records(from_records)
+				_focus("prizes")
+			else:
+				_home()
 		"home":
 			hide()
 			finished.emit()
@@ -732,3 +760,231 @@ func _process(delta: float) -> void:
 	holding += delta
 	if holding >= .18 or absf(move.x) < .99 and absf(move.y) < .99:
 		_move(aim+move*minf(delta,.05)*.42)
+
+
+func _reward_button(row: Control, source: int) -> void:
+	var total := K.unseen().size()
+	var label := P.line("prizes")+("   +%d" % total if total > 0 else "")
+	_button(row,"prizes",label,_open_prizes.bind(source),total > 0)
+
+
+func _open_prizes(source: int) -> void:
+	from_records = source
+	if source < 0: section = 6
+	var fresh := K.unseen()
+	for i in P.TABS.size():
+		for id in P.group(i):
+			if id in fresh:
+				_prizes(i,id)
+				return
+	_prizes(prize_tab,prize_id)
+
+
+func _prizes(tab: int, preferred := "") -> void:
+	_begin("prizes")
+	prize_tab = tab
+	var group := P.group(tab)
+	var fresh := K.unseen()
+	var box := _card(P.line("prizes")+"     %d / %d" % [P.owned(K.state()).size(),P.GOALS.size()],true)
+	box.add_theme_constant_override("separation",7)
+	var nav := _row(box)
+	for i in P.TABS.size():
+		var name_key: String = P.TABS[i]
+		var has_new := P.group(i).any(func(id): return id in fresh)
+		var btn := _button(nav,name_key,P.line(name_key)+(" +" if has_new else ""),_prizes.bind(i),i==tab)
+		btn.add_theme_font_size_override("font_size",17)
+		btn.custom_minimum_size.y = 46
+	var selected: String = preferred if preferred in group else group[0]
+	for id in group:
+		if preferred == "" and id in fresh:
+			selected = id
+			break
+	for id in group:
+		var unlocked := P.earned(id,K.state())
+		var prefix := "◇   "
+		if unlocked: prefix = "✓   " if _using(id) else ("+   " if id in fresh else "")
+		var option := _button(box,id,prefix+P.line(id),_apply_prize.bind(id),_using(id))
+		option.custom_minimum_size.y = 46
+		option.add_theme_font_size_override("font_size",19)
+		if not unlocked: option.add_theme_color_override("font_color",Color(MUTED))
+		option.focus_entered.connect(_inspect.bind(id))
+	var row := _row(box)
+	save_button = _button(row,"use","",_apply_current,true)
+	_button(row,"back",K.line("back"),_back)
+	prize_preview = Control.new()
+	prize_preview.mouse_filter = MOUSE_FILTER_IGNORE
+	add_child(prize_preview)
+	_position(prize_preview,.015,.01,.49,.68)
+	var panel := PanelContainer.new()
+	UIStyle.beat_panel(panel,Color(BRAND.INK,.96),Vector4(22,17,22,17))
+	add_child(panel)
+	_position(panel,.035,.68,.47,.95)
+	prize_detail = VBoxContainer.new()
+	prize_detail.add_theme_constant_override("separation",7)
+	for i in P.TABS.size():
+		var button: Button = items[P.TABS[i]]
+		button.focus_neighbor_left = button.get_path_to(items[P.TABS[posmod(i-1,P.TABS.size())]])
+		button.focus_neighbor_right = button.get_path_to(items[P.TABS[(i+1)%P.TABS.size()]])
+		button.focus_neighbor_bottom = button.get_path_to(items[group[0]])
+	var first: Button = items[group[0]]
+	first.focus_neighbor_top = first.get_path_to(items[P.TABS[tab]])
+	panel.add_child(prize_detail)
+	_focus(selected)
+	if not K.see_group(tab): hint.text = K.line("error")
+
+
+func _using(id: String) -> bool:
+	if id in P.PHOTOS: return id == K.pinned()
+	if id in P.TITLES: return id == K.ornament("badge")
+	if id in P.BORDERS: return id == K.ornament("border")
+	return id in K.outfit()
+
+
+func _goal(id: String) -> String:
+	var key: String = P.GOALS[id][0]
+	var target := P.display_target(id)
+	var idx := R.METRICS.find(key.left(-1))
+	if idx >= 0:
+		var stage := int(key.right(1))+1
+		var district := GUIDE.CITY.line(GUIDE.CITY.IDS[idx])
+		return district+"   ·   "+P.line("level") % stage+"   ·   "+P.line("noHint")+"\n"+P.line(R.METRICS[idx]) % target
+	if key in ["casino","trading","crew"]: return P.line(key)
+	var lead := K.WALKS.line(key)+"   ·   "
+	if key == "distance": return lead+P.line(key) % target
+	if key in R.SHIFTS: return lead+P.line("streak") % target
+	if key in R.TRAINING: return lead+P.line("train") % target
+	return lead+P.line("profit")
+
+
+func _apply_current() -> void:
+	_apply_prize(prize_id)
+
+
+func _apply_prize(id: String) -> void:
+	if id != prize_id: _inspect(id)
+	if not P.earned(id,K.state()) or (prize_tab == 0 and _using(id)): return
+	if not K.apply_prize(id):
+		hint.text = K.line("error")
+		return
+	AudioManager.play("success",-8)
+	_prizes(prize_tab,id)
+
+
+func _inspect(id: String) -> void:
+	prize_id = id
+	for container in [prize_preview,prize_detail]:
+		for child in container.get_children():
+			container.remove_child(child)
+			child.queue_free()
+	var unlocked := P.earned(id,K.state())
+	var used := _using(id)
+	var status := "used" if used else ("held" if unlocked else "locked")
+	save_button.add_theme_color_override("font_disabled_color",Color(MUTED))
+	save_button.disabled = not unlocked or (used and prize_tab == 0)
+	var verb := "off" if used else "use"
+	save_button.text = P.line("used" if used and prize_tab == 0 else verb)
+	if prize_tab == 3: save_button.text = K.line("remove" if used else "frame")
+	_text(prize_detail,P.line(id)+"   ·   "+P.line(status),22,GOLD,true)
+	_text(prize_detail,_goal(id),18,TEXT)
+	hint = _text(prize_detail,P.line("view")+"    "+P.progress(id,K.state()),18,MUTED)
+	if not unlocked:
+		# An absent attempt is never a zero-swap win. A shorter solution is better.
+		var goal: int = P.GOALS[id][1]
+		var score := P.value(id,K.state())
+		var bar := ProgressBar.new()
+		bar.show_percentage = false
+		bar.custom_minimum_size.y = 6
+		bar.max_value = 1.0
+		bar.value = float(goal)/score if P.GOALS[id][0].begins_with("swaps") and score > 0 else float(score)/goal
+		for key in ["background","fill"]:
+			var style := StyleBoxFlat.new()
+			style.bg_color = Color(GOLD) if key == "fill" else Color("443f38")
+			bar.add_theme_stylebox_override(key,style)
+		prize_detail.add_child(bar)
+	if prize_tab in [0,2]:
+		var model := PORTRAIT.new()
+		var outfit := K.outfit()
+		prize_preview.add_child(model)
+		model.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+		model.show_look(week,id if id in P.CLOTH else outfit[0],id if id in P.LENSES else outfit[1])
+		if prize_tab == 2:
+			_nameplate(prize_preview,id)
+			_text(prize_detail,P.line("badgeNote"),16,MUTED)
+	else:
+		var preview := K.picture(id) if prize_tab == 3 else K.picture(K.pinned())
+		if prize_tab == 1:
+			if preview == null: preview = ImageRegistry.load_texture(ImageRegistry.get_background("current_housing"))
+			_text(prize_detail,P.line("borderNote"),16,MUTED)
+		if preview:
+			var photo := _picture(prize_preview,preview)
+			_position(photo,.07,.1,.93,.95)
+			_border(photo,id if prize_tab == 1 else K.ornament("border"))
+		else:
+			var placeholder := PanelContainer.new()
+			UIStyle.beat_panel(placeholder,Color(BRAND.INK,.76),Vector4(24,24,24,24))
+			prize_preview.add_child(placeholder)
+			_position(placeholder,.07,.2,.93,.85)
+			var index := P.PHOTOS.find(id)+1
+			var number := _text(placeholder,P.line("prints")+"    %02d / %02d" % [index,P.PHOTOS.size()],19,MUTED)
+			number.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			number.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			placeholder.draw.connect(_empty_photo.bind(placeholder))
+
+
+func _empty_photo(card: Control) -> void:
+	var trim := Color(GOLD,.42)
+	card.draw_rect(Rect2(Vector2.ZERO,card.size).grow(-10),trim,false,1)
+	var center := card.size/2-Vector2(0,43)
+	card.draw_arc(center,10,PI,TAU,18,Color(GOLD),2.5,true)
+	card.draw_rect(Rect2(center-Vector2(14,0),Vector2(28,20)),Color(GOLD),false,2.5)
+	card.draw_circle(center+Vector2(0,9),2.7,Color(GOLD),true,-1,true)
+
+
+func _nameplate(parent: Control,id: String) -> void:
+	var panel := PanelContainer.new()
+	parent.add_child(panel)
+	UIStyle.beat_panel(panel,Color(BRAND.INK,.93),Vector4(18,12,18,12))
+	if parent == self: _position(panel,.075,.82,.455,.91)
+	else: _position(panel,.1,.80,.90,.94)
+	var name_text := LocaleManager.localize_player_name(str(GameState.player_name))
+	var label := _text(panel,P.line(id)+"    /    "+name_text,21,GOLD,true)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+
+
+# Draw against the fitted texture, not its letterbox. Use the same moulding
+# in the catalogue, the album and the small print in the room.
+func _border(photo: TextureRect,id: String) -> void:
+	if id not in P.BORDERS: return
+	photo.draw.connect(_draw_frame.bind(photo,id))
+
+
+func _draw_frame(photo: TextureRect,id: String) -> void:
+	if not photo.texture: return
+	var source := photo.texture.get_size()
+	var extent := source * minf(photo.size.x/source.x,photo.size.y/source.y)
+	var rect := Rect2((photo.size-extent)/2,extent)
+	var palette := {"linen":["c6b698","fff2d9"],"brass":["815629","efc273"],"rose":["672f26","b66b4f"],"night":["23334c","8ac6c7"]}
+	var edge := Color(palette[id][0])
+	var trim := Color(palette[id][1])
+	var width := maxf(3,minf(extent.x,extent.y)*(.043 if id=="linen" else .026))
+	photo.draw_rect(rect.grow(-width*.5),edge,false,width)
+	photo.draw_rect(rect.grow(-width*.85),trim,false,maxf(1,width*.16))
+	photo.draw_rect(rect.grow(-.65),trim.darkened(.24),false,1.3)
+	if id == "night" or id == "brass":
+		for x in [-1,1]:
+			for y in [-1,1]:
+				var corner := rect.get_center()+Vector2(x,y)*(extent-Vector2.ONE*width)/2
+				if id == "night":
+					var right := Vector2(-x,0)*width
+					var down := Vector2(0,-y)*width
+					for axis in [right,down]:
+						var crossbar: Vector2 = axis.orthogonal()*.30
+						for i in 2:
+							var stem: Vector2 = corner+axis*i*1.55
+							var leaf := PackedVector2Array([stem,stem+axis*.55+crossbar,stem+axis*1.44,stem+axis*.55-crossbar])
+							photo.draw_polygon(leaf,PackedColorArray([trim,Color("ede7c8"),Color("65908e"),Color("aaa0bc")]))
+						photo.draw_line(corner+axis*3.3,corner+axis*5.5,trim,maxf(1,width*.13),true)
+				else:
+					photo.draw_line(corner,corner-Vector2(x,0)*width*3,trim,width*.32)
+					photo.draw_line(corner,corner-Vector2(0,y)*width*3,trim,width*.32)

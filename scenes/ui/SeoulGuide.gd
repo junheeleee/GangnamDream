@@ -485,6 +485,7 @@ func _assist() -> void:
 
 
 func _marathon_result(gates: int) -> void:
+	var owned := K.P.owned(K.state())
 	var old := R.best("distance")
 	var ok := R.merge({"distance":gates})
 	_reset("result")
@@ -493,12 +494,14 @@ func _marathon_result(gates: int) -> void:
 	_label(box,M.line("new" if gates > old and ok else "this")+"   "+str(gates),32,GOLD,true)
 	_label(box,M.line("personal")+"   "+str(R.best("distance")) if ok else K.line("error"),19)
 	if ok and gates > old: AudioManager.play("success",-8)
+	_show_prize(box,owned)
 	_button(box,"again",CITY.line("again"),_challenge.bind(3),true)
 	_button(box,"visit",CITY.line("river"),_back)
 	items.again.grab_focus()
 
 
 func _result(points: int) -> void:
+	var owned := K.P.owned(K.state())
 	var before := CITY.stamps()
 	var old := CITY.best(district,tier)
 	var attempt := stage.attempt
@@ -524,6 +527,7 @@ func _result(points: int) -> void:
 		if before < 4 and CITY.stamps() == 4: feedback = "complete"
 		if tier == 2: _label(box,CITY.line(CITY.IDS[district]+"Master"),19)
 	_label(box,CITY.line(feedback) if ok else K.line("error"),19)
+	_show_prize(box,owned)
 	if district == 0 and tier == 2 and win and ok:
 		_button(box,"marathon",M.line("distance"),_challenge.bind(3),true)
 	if win and tier<2 and ok: _button(box,"next",CITY.line("next"),_challenge.bind(tier+1),true)
@@ -700,3 +704,10 @@ func _decide(pick: String) -> void:
 		return
 	AudioManager.play("ink_move",-7)
 	_out(outing,together)
+
+
+func _show_prize(box: VBoxContainer,prior: Array[String]) -> void:
+	for id in K.P.owned(K.state()):
+		if id not in prior:
+			_label(box,K.P.line("new")+"    ·    "+K.P.line(id),19,GOLD,true)
+			return

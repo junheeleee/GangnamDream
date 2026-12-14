@@ -5,9 +5,10 @@ const TEXT := preload("res://locale/evening.json")
 const WALKS := preload("res://systems/SeoulMemories.gd")
 const PRINTS := preload("res://systems/LifePrints.gd")
 const FLOW := preload("res://systems/FullStoryFlow.gd")
+const P := preload("res://systems/SeoulPrizes.gd")
 const KEY := "evening_album"
-const COATS := ["auto", "unemployed", "part_time", "office", "corporate"]
-const FRAMES := ["none", "ink", "amber", "silver", "gold"]
+const COATS := ["auto", "unemployed", "part_time", "office", "corporate", "indigo", "moss", "claret"]
+const FRAMES := ["none", "ink", "amber", "silver", "gold", "jade", "copper", "smoke"]
 const REQUIRES := {"part_time":"first_pay", "ink":"month_clear", "silver":"paid_profit", "gold":"cash_out"}
 const STOPS := ["street_day", "subway", "hangang_riverside", "cafe", "street_rainy", "gangnam_night", "trip_seongsu", "trip_myeongdong"]
 # Normalized composition centers on the actual, uncropped 16:10 plates.
@@ -63,6 +64,8 @@ static func album() -> Array[String]:
 	if cards is Array:
 		for id in WALKS.CARDS:
 			if id in cards: collection.append(id)
+	for id in P.PHOTOS:
+		if P.earned(id,state()): collection.append(id)
 	return collection
 
 
@@ -77,6 +80,7 @@ static func keep_card(id: String) -> bool:
 
 
 static func picture(id: String) -> Texture2D:
+	if id in P.PHOTOS: return P.picture(id) if P.earned(id,state()) else null
 	if id in WALKS.CARDS: return WALKS.picture(id) if id in album() else null
 	if id == "seoulMap" and id in album(): return ImageRegistry.load_texture(ImageRegistry.get_background("trip_map"))
 	if id in PRINTS.earned(): return PRINTS.picture(id)
@@ -130,6 +134,7 @@ static func pinned() -> String:
 
 
 static func available(id: String) -> bool:
+	if id in P.CLOTH or id in P.LENSES: return P.earned(id,state())
 	if id in REQUIRES: return MetaProgression.is_achievement_unlocked(REQUIRES[id])
 	if id == "amber": return walk_ids().size() >= 4
 	if id == "office": return state().get("staff", false) == true
@@ -345,3 +350,43 @@ static func memory(pid: String,id: String) -> Dictionary:
 	if not shot is Dictionary or shot.get("pose") not in [0,1]: return {}
 	if typeof(shot.get("week")) not in [TYPE_INT,TYPE_FLOAT] or shot.week < 4 or shot.week > 240 or int(shot.week)%4 != 0: return {}
 	return shot
+
+
+static func ornament(slot: String) -> String:
+	var id: Variant = state().get(slot)
+	if slot == "badge" and id not in P.TITLES: return ""
+	if slot == "border" and id not in P.BORDERS: return ""
+	if slot not in ["badge","border"]: return ""
+	return id if P.earned(id,state()) else ""
+
+
+static func apply_prize(id: String) -> bool:
+	if not P.earned(id,state()): return false
+	if id in P.CLOTH: return dress(id,outfit()[1])
+	if id in P.LENSES: return dress(outfit()[0],id)
+	if id in P.PHOTOS: return pin("" if pinned() == id else id)
+	var slot := "badge" if id in P.TITLES else "border"
+	var next := state().duplicate(true)
+	next[slot] = "" if ornament(slot) == id else id
+	return _store(next)
+
+
+static func unseen() -> Array[String]:
+	var ids := P.owned(state())
+	var seen: Variant = state().get("prize_seen")
+	if seen is Array:
+		for id in seen: ids.erase(id)
+	return ids
+
+
+static func see_group(tab: int) -> bool:
+	var fresh := unseen()
+	var seen := P.owned(state())
+	var changed := false
+	for id in fresh:
+		if id in P.group(tab): changed = true
+		else: seen.erase(id)
+	if not changed: return true
+	var next := state().duplicate(true)
+	next["prize_seen"] = seen
+	return _store(next)

@@ -37,14 +37,14 @@
     "heavy": 3.0,
     "severe": null
   },
-  "inventory_count": 389,
+  "inventory_count": 391,
   "counts": {
     "1080p": {
       "CG": {
         "native": 0,
         "light": 95,
         "medium": 0,
-        "heavy": 17,
+        "heavy": 19,
         "severe": 6
       },
       "Portrait": {
@@ -68,7 +68,7 @@
         "light": 0,
         "medium": 0,
         "heavy": 95,
-        "severe": 23
+        "severe": 25
       },
       "Portrait": {
         "native": 45,
@@ -3927,6 +3927,40 @@
       "kind": "CG",
       "ids": [
         "outing_south"
+      ],
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "scale": {
+        "1080p": 2.533,
+        "4k": 5.066
+      },
+      "band": {
+        "1080p": "heavy",
+        "4k": "severe"
+      }
+    },
+    "assets/cg/life/record_city.png": {
+      "kind": "CG",
+      "ids": [
+        "record_city"
+      ],
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "scale": {
+        "1080p": 2.533,
+        "4k": 5.066
+      },
+      "band": {
+        "1080p": "heavy",
+        "4k": "severe"
+      }
+    },
+    "assets/cg/life/record_life.png": {
+      "kind": "CG",
+      "ids": [
+        "record_life"
       ],
       "width": 1536,
       "height": 1024,

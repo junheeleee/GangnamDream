@@ -4,6 +4,8 @@ Updated: 2026-12-14
 
 ## Month-end free time
 
+Open Rewards from My room or Personal bests. The first new item is selected. Move up from the first row to the current tab, then use Left or Right and confirm to change tabs. Focus previews an item. Press South, Enter or Space, or click an unlocked item, to apply it. Select an equipped frame, title or photo again to remove it. Change clothes and glasses in the wardrobe. East or Esc restores focus to Rewards on the previous page.
+
 Open Personal bests in My room. Select Seoul, Work or Markets & bets. Focusing a Seoul activity shows its best scores and unassisted records for all three stages. The river also offers an endless ride after stage three. A missed gate ends the ride. Leaving early discards the attempt. For More neighborhoods, confirm an unlocked location and use Back to return to the same entry. Select a date before choosing an action. At the riverside, choose the cooking time and then confirm the price.
 
 Open My room from the month-end summary. The first action opens the Seoul map. Select a marker with the D-pad or arrow keys, then press South, Enter or Space to visit. A click on the marker also opens the stop. East or Esc returns one screen at a time and restores focus to the room button on exit. Purchases open with Back or the option to reconsider selected.

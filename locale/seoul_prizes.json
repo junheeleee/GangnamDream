@@ -1,0 +1,373 @@
+{
+  "prizes": {
+    "ko": "기록 보상",
+    "en": "Rewards",
+    "ja": "記録報酬",
+    "zh-CN": "纪录奖励",
+    "zh-TW": "紀錄獎勵"
+  },
+  "new": {
+    "ko": "새 보상",
+    "en": "Unlocked",
+    "ja": "新しい報酬",
+    "zh-CN": "新奖励",
+    "zh-TW": "新獎勵"
+  },
+  "looks": {
+    "ko": "옷·안경",
+    "en": "Style",
+    "ja": "服・眼鏡",
+    "zh-CN": "服饰",
+    "zh-TW": "服飾"
+  },
+  "borders": {
+    "ko": "액자",
+    "en": "Frames",
+    "ja": "額縁",
+    "zh-CN": "相框",
+    "zh-TW": "相框"
+  },
+  "titles": {
+    "ko": "칭호",
+    "en": "Titles",
+    "ja": "称号",
+    "zh-CN": "称号",
+    "zh-TW": "稱號"
+  },
+  "prints": {
+    "ko": "기념사진",
+    "en": "Photos",
+    "ja": "記念写真",
+    "zh-CN": "纪念照",
+    "zh-TW": "紀念照"
+  },
+  "locked": {
+    "ko": "미획득",
+    "en": "Locked",
+    "ja": "未獲得",
+    "zh-CN": "未获得",
+    "zh-TW": "未取得"
+  },
+  "use": {
+    "ko": "적용하기",
+    "en": "Use",
+    "ja": "使う",
+    "zh-CN": "使用",
+    "zh-TW": "使用"
+  },
+  "off": {
+    "ko": "해제하기",
+    "en": "Remove",
+    "ja": "外す",
+    "zh-CN": "取下",
+    "zh-TW": "取下"
+  },
+  "used": {
+    "ko": "사용 중",
+    "en": "In use",
+    "ja": "使用中",
+    "zh-CN": "使用中",
+    "zh-TW": "使用中"
+  },
+  "held": {
+    "ko": "획득",
+    "en": "Unlocked",
+    "ja": "獲得済み",
+    "zh-CN": "已获得",
+    "zh-TW": "已取得"
+  },
+  "view": {
+    "ko": "내 기록",
+    "en": "Personal best",
+    "ja": "自己ベスト",
+    "zh-CN": "个人最佳",
+    "zh-TW": "個人最佳"
+  },
+  "borderNote": {
+    "ko": "방에 걸어 둔 사진에 적용돼요.",
+    "en": "Frames the photo on display in your room.",
+    "ja": "部屋に飾った写真に使えます。",
+    "zh-CN": "用于房间里展示的照片。",
+    "zh-TW": "用於房間裡展示的照片。"
+  },
+  "badgeNote": {
+    "ko": "내 방에서 이름과 함께 표시돼요.",
+    "en": "Shown beside your name in your room.",
+    "ja": "部屋で名前の横に表示されます。",
+    "zh-CN": "在房间里和名字一起显示。",
+    "zh-TW": "在房間裡與名字一起顯示。"
+  },
+  "noHint": {
+    "ko": "힌트 없이",
+    "en": "Without hints",
+    "ja": "ヒントなし",
+    "zh-CN": "不用提示",
+    "zh-TW": "不用提示"
+  },
+  "chain": {
+    "ko": "%d개 연속 통과",
+    "en": "Pass %d gates in a row",
+    "ja": "ゲートを%d個連続で通過",
+    "zh-CN": "连续通过%d道门",
+    "zh-TW": "連續通過%d道門"
+  },
+  "precision": {
+    "ko": "평균 정밀도 %d%% 이상",
+    "en": "Average precision of %d%% or more",
+    "ja": "平均精度%d%%以上",
+    "zh-CN": "平均精准度达%d%%",
+    "zh-TW": "平均精準度達%d%%"
+  },
+  "recall": {
+    "ko": "%d개 연속 정답",
+    "en": "Get %d snacks right in a row",
+    "ja": "おやつを%d個連続で正解",
+    "zh-CN": "连续答对%d个",
+    "zh-TW": "連續答對%d個"
+  },
+  "swaps": {
+    "ko": "%d번 이내로 사진 맞추기",
+    "en": "Finish in %d swaps or fewer",
+    "ja": "%d回以内の交換で完成",
+    "zh-CN": "在%d次交换内拼好照片",
+    "zh-TW": "在%d次交換內拼好照片"
+  },
+  "streak": {
+    "ko": "실수 없이 %d번 연속 일하기",
+    "en": "Finish %d shifts in a row without mistakes",
+    "ja": "ミスなしで%d回連続勤務",
+    "zh-CN": "连续%d次上班零失误",
+    "zh-TW": "連續%d次上班零失誤"
+  },
+  "train": {
+    "ko": "최고 점수 %d%% 이상",
+    "en": "Score at least %d%%",
+    "ja": "最高得点%d%%以上",
+    "zh-CN": "最高分达%d%%",
+    "zh-TW": "最高分達%d%%"
+  },
+  "distance": {
+    "ko": "한 번에 %d개 통과",
+    "en": "Pass %d gates in one ride",
+    "ja": "一度にゲートを%d個通過",
+    "zh-CN": "一次通过%d道门",
+    "zh-TW": "一次通過%d道門"
+  },
+  "crew": {
+    "ko": "배송단을 보내 첫 수입 얻기",
+    "en": "Earn money from a dispatch",
+    "ja": "配送チームを派遣して収入を得る",
+    "zh-CN": "派出配送队并获得收入",
+    "zh-TW": "派出配送隊並取得收入"
+  },
+  "profit": {
+    "ko": "수익을 내고 나오기",
+    "en": "Leave with a net profit",
+    "ja": "一度でも収支をプラスにして帰る",
+    "zh-CN": "离场时获得净收益",
+    "zh-TW": "離場時獲得淨收益"
+  },
+  "trading": {
+    "ko": "주식을 팔아 수익 내기",
+    "en": "Sell shares for a profit",
+    "ja": "株を売って利益を出す",
+    "zh-CN": "卖出股票获利",
+    "zh-TW": "賣出股票獲利"
+  },
+  "casino": {
+    "ko": "카지노 한 종목에서 수익 내기",
+    "en": "Finish ahead in any casino game",
+    "ja": "カジノのどれか一種で勝ち越す",
+    "zh-CN": "在任一赌场游戏中净赚",
+    "zh-TW": "在任一賭場遊戲中淨賺"
+  },
+  "indigo": {
+    "ko": "쪽빛 티셔츠",
+    "en": "Indigo tee",
+    "ja": "藍色のシャツ",
+    "zh-CN": "靛蓝上衣",
+    "zh-TW": "靛藍上衣"
+  },
+  "moss": {
+    "ko": "올리브 작업복",
+    "en": "Olive workwear",
+    "ja": "オリーブの作業着",
+    "zh-CN": "橄榄绿工装",
+    "zh-TW": "橄欖綠工作服"
+  },
+  "claret": {
+    "ko": "와인색 정장",
+    "en": "Wine red suit",
+    "ja": "ワインレッドのスーツ",
+    "zh-CN": "酒红色西装",
+    "zh-TW": "酒紅色西裝"
+  },
+  "jade": {
+    "ko": "비취색 안경",
+    "en": "Jade frames",
+    "ja": "翡翠色の眼鏡",
+    "zh-CN": "翡翠绿镜框",
+    "zh-TW": "翡翠綠鏡框"
+  },
+  "copper": {
+    "ko": "구릿빛 안경",
+    "en": "Copper frames",
+    "ja": "銅色の眼鏡",
+    "zh-CN": "铜色镜框",
+    "zh-TW": "銅色鏡框"
+  },
+  "smoke": {
+    "ko": "먹빛 선글라스",
+    "en": "Smoke shades",
+    "ja": "スモークサングラス",
+    "zh-CN": "墨色墨镜",
+    "zh-TW": "墨色太陽眼鏡"
+  },
+  "linen": {
+    "ko": "아이보리 리넨",
+    "en": "Ivory linen",
+    "ja": "生成りのリネン",
+    "zh-CN": "象牙白亚麻",
+    "zh-TW": "象牙白亞麻"
+  },
+  "brass": {
+    "ko": "황동 테두리",
+    "en": "Brushed brass",
+    "ja": "真鍮の縁",
+    "zh-CN": "黄铜细边",
+    "zh-TW": "黃銅細邊"
+  },
+  "rose": {
+    "ko": "장미목",
+    "en": "Rosewood",
+    "ja": "紫檀",
+    "zh-CN": "红木",
+    "zh-TW": "紅木"
+  },
+  "night": {
+    "ko": "남빛 자개",
+    "en": "Midnight pearl",
+    "ja": "紺の螺鈿",
+    "zh-CN": "深蓝螺钿",
+    "zh-TW": "深藍螺鈿"
+  },
+  "rider": {
+    "ko": "한강의 바람",
+    "en": "River Rider",
+    "ja": "漢江の風",
+    "zh-CN": "汉江骑手",
+    "zh-TW": "漢江騎士"
+  },
+  "artisan": {
+    "ko": "성수 가죽 장인",
+    "en": "Seongsu Artisan",
+    "ja": "聖水の革職人",
+    "zh-CN": "圣水皮匠",
+    "zh-TW": "聖水皮匠"
+  },
+  "regular": {
+    "ko": "명동 단골손님",
+    "en": "Myeongdong Regular",
+    "ja": "明洞の常連",
+    "zh-CN": "明洞常客",
+    "zh-TW": "明洞常客"
+  },
+  "panorama": {
+    "ko": "야경 사진가",
+    "en": "Night Photographer",
+    "ja": "夜景写真家",
+    "zh-CN": "夜景摄影师",
+    "zh-TW": "夜景攝影師"
+  },
+  "keeper": {
+    "ko": "편의점 터줏대감",
+    "en": "Store Veteran",
+    "ja": "コンビニの顔",
+    "zh-CN": "便利店老手",
+    "zh-TW": "便利商店老手"
+  },
+  "courier": {
+    "ko": "골목길 길잡이",
+    "en": "Alley Navigator",
+    "ja": "路地の案内人",
+    "zh-CN": "小巷向导",
+    "zh-TW": "巷弄嚮導"
+  },
+  "inspector": {
+    "ko": "매의 눈",
+    "en": "Eagle Eye",
+    "ja": "鷹の目",
+    "zh-CN": "火眼金睛",
+    "zh-TW": "火眼金睛"
+  },
+  "reader": {
+    "ko": "포커페이스",
+    "en": "Poker Face",
+    "ja": "ポーカーフェイス",
+    "zh-CN": "扑克脸",
+    "zh-TW": "撲克臉"
+  },
+  "blossom": {
+    "ko": "벚꽃 핀 강변",
+    "en": "Blossoms by the river",
+    "ja": "桜咲く川辺",
+    "zh-CN": "江边樱花",
+    "zh-TW": "江邊櫻花"
+  },
+  "ginkgo": {
+    "ko": "은행잎을 새긴 지갑",
+    "en": "Ginkgo on leather",
+    "ja": "いちょうを刻んだ革財布",
+    "zh-CN": "银杏叶卡包",
+    "zh-TW": "銀杏葉卡夾"
+  },
+  "hotcake": {
+    "ko": "갓 구운 호떡",
+    "en": "Hotteok off the griddle",
+    "ja": "焼きたてのホットク",
+    "zh-CN": "刚出锅的糖饼",
+    "zh-TW": "剛出鍋的糖餅"
+  },
+  "terrace": {
+    "ko": "옥상에서 본 강남",
+    "en": "Gangnam from the roof",
+    "ja": "屋上から見た江南",
+    "zh-CN": "天台上的江南夜景",
+    "zh-TW": "頂樓望見的江南夜景"
+  },
+  "dawn": {
+    "ko": "마지막 상자를 보내고",
+    "en": "After the last box",
+    "ja": "最後の箱を送り出して",
+    "zh-CN": "送走最后一箱",
+    "zh-TW": "送走最後一箱"
+  },
+  "closing": {
+    "ko": "장이 끝난 오후",
+    "en": "After the closing bell",
+    "ja": "引け後の午後",
+    "zh-CN": "收盘后的午后",
+    "zh-TW": "收盤後的午後"
+  },
+  "trackside": {
+    "ko": "마지막 경주가 끝나고",
+    "en": "After the final race",
+    "ja": "最終レースのあと",
+    "zh-CN": "末场比赛之后",
+    "zh-TW": "最後一場賽事後"
+  },
+  "lastChip": {
+    "ko": "테이블에 남은 칩",
+    "en": "Chips on the felt",
+    "ja": "卓に残ったチップ",
+    "zh-CN": "桌上的筹码",
+    "zh-TW": "桌上的籌碼"
+  },
+  "level": {
+    "ko": "%d단계",
+    "en": "Level %d",
+    "ja": "レベル%d",
+    "zh-CN": "第%d关",
+    "zh-TW": "第%d關"
+  }
+}
