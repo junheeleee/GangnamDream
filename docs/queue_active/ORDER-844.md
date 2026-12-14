@@ -159,3 +159,5 @@
 [x] 다섯 번째 칸 · [확장과 96주 대조](../BALANCE.md)·[사람과 결말](../DECISIONS.md). 주간 정산·음악·기록·번역 검증과 배포 고지 갱신. 10판+7대조+3재실행, W220 첫 입력 누락 뒤 1회 확정. 사진 44×5언어. 실기·초면 관찰은 위와 같다.
 
 [~] 착수 — 12/14 월말의 방·연인 사진관·다은 3컷·서울 4곳. 범위는 각 착수 커밋 본문.
+
+[~] 검수 범위 추가 · 만지는 파일: docs/{ART_AI_AUDIT,CONTENT_RATING_INVENTORY}.md, content/meta/release_content_inventory.json.
