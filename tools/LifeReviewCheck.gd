@@ -647,7 +647,7 @@ func _check_fashion() -> void:
 	MetaProgression.data.discovered_endings = []
 	KEEPSAKES._store({})
 	var defaults := ["unemployed","part_time","corporate","ink","silver","gold"].filter(KEEPSAKES.available)
-	_expect(KEEPSAKES.collection()==Vector2i(defaults.size(),88),"collection totals or free controls")
+	_expect(KEEPSAKES.collection()==Vector2i(defaults.size(),90),"collection totals or free controls")
 	_expect(not KEEPSAKES.dress("end_guardian","none") and not KEEPSAKES.dress("auto","none","pin_job_01"),"locked outfit")
 	_expect(F.JOBS.size()==DataRegistry.jobs_by_id.size() and F.ENDINGS.size()==DataRegistry.endings_by_id.size(),"catalogue drift")
 	_expect(F.for_sale(0,"").is_empty() and F.for_sale(1,"").size()==2 and F.for_sale(1,"daeun").size()==3,"partner shop visibility")
@@ -676,7 +676,8 @@ func _check_fashion() -> void:
 	KEEPSAKES.keep_card("cycle")
 	KEEPSAKES.keep_card("mail")
 	for key in KEEPSAKES.SUBJECTS: KEEPSAKES.photograph(key,KEEPSAKES.SUBJECTS[key])
-	for secret in F.SECRET: _expect(KEEPSAKES.available(secret),"lost secret "+secret)
+	for secret in F.SECRET:
+		_expect(KEEPSAKES.available(secret)==(secret not in ["apricot","blueHour"]),"secret gate "+secret)
 	var portrait := MODEL.new()
 	var seen := {}
 	MetaProgression.data.discovered_endings = DataRegistry.endings_by_id.keys()

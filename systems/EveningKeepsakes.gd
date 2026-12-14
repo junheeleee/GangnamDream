@@ -152,6 +152,13 @@ static func available(id: String) -> bool:
 		return history is Array and (id if id in F.JOBS else F.badge(id)) in history
 	if F.ending(id) in F.ENDINGS:
 		return MetaProgression.has_discovered_ending(F.ending(id))
+	if id in ["apricot","blueHour"]:
+		var person := "daeun" if id=="apricot" else "jiyeon"
+		var dates: Variant = state().get("seoul_dates")
+		if not dates is Dictionary or not dates.get(person) is Dictionary: return false
+		for place in ["river","atelier","market","tower"]:
+			if dates[person].get(place)!=true: return false
+		return true
 	if id == "nightRide": return P.earned("indigo",state()) and "cycle" in album()
 	if id == "stampBook": return state().get("seoul_postcard")==true and walk_ids().size() >= 8
 	if id == "afterRain": return "porch" in walk_ids() and "reflection" in walk_ids() and "mail" in album()
@@ -275,7 +282,7 @@ static func recover_gifts() -> bool:
 	var next := state().duplicate(true)
 	var kept: Array[String] = []
 	for id in PRICES.keys()+F.SHOP.keys():
-		if purchased(id): kept.append(id)
+		if (next.get("bought") is Array and id in next.bought) or _has_receipt(id): kept.append(id)
 	if kept == next.get("bought",[]): return true
 	next["bought"] = kept
 	return _store(next)
@@ -283,12 +290,21 @@ static func recover_gifts() -> bool:
 
 static func purchased(id: String) -> bool:
 	if id not in F.SHOP and id not in PRICES: return false
+	# An earned outfit is never a purchase receipt or an expense.
+	if id in PRICES:
+		var dates: Variant = state().get("seoul_dates")
+		var person := id.get_slice("_",0)
+		if dates is Dictionary and dates.get(person) is Dictionary and dates[person].get("gift")==id: return true
 	var kept: Variant = state().get("bought",[])
 	if kept is Array and id in kept: return true
-	var book: Variant = GameState.flags.get(PURCHASES)
-	if not book is Dictionary: return false
-	var turn := _purchase_turn(id,book[id]) if book.has(id) else 0
-	return turn > 0 and turn <= GameState.turn
+	return _has_receipt(id)
+
+
+static func _has_receipt(id: String) -> bool:
+	var ledger: Variant = GameState.flags.get(PURCHASES)
+	if not ledger is Dictionary: return false
+	var at := _purchase_turn(id,ledger.get(id))
+	return at > 0 and at <= GameState.turn
 
 
 static func _purchase_turn(id: Variant, row: Variant) -> int:

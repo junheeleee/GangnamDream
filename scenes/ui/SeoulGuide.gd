@@ -10,6 +10,7 @@ var notebook: ALLEY
 const FAIR := preload("res://scenes/ui/SeoulFair.gd")
 const WEATHER := preload("res://scenes/ui/SeoulWeather.gd")
 var festival: FAIR
+var date_view: FAIR.DATE_VIEW
 const DAY := FAIR.PLAY
 const ALBUM := preload("res://systems/SeoulAlbum.gd")
 var room_season := ""
@@ -83,7 +84,7 @@ func _reset(next: String) -> void:
 		shade.color = Color(INK,.12 if next=="visit" else .59)
 		add_child(shade)
 		shade.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
-		if next in ["visit","view","fair"]: WEATHER.install(self,week)
+		if next in ["visit","view","fair","date"]: WEATHER.install(self,week)
 		if next=="visit" and not SaveManager.get_setting("reduce_motion",false):
 			art.modulate.a = .45
 			art.create_tween().tween_property(art,"modulate:a",1.0,.28)
@@ -666,6 +667,7 @@ func _result(points: int) -> void:
 func _back() -> void:
 	match mode:
 		"fair": festival._back()
+		"date": date_view._back()
 		"locals": notebook._back()
 		"map": leave.emit()
 		"visit": _map()
@@ -688,7 +690,7 @@ func _back() -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if not is_visible_in_tree() or mode in ["locals","fair"]: return
+	if not is_visible_in_tree() or mode in ["locals","fair","date"]: return
 	if event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		_back()
@@ -921,7 +923,8 @@ func _invite_fair(i: int) -> void:
 	var host:=PanelContainer.new()
 	add_child(host)
 	var left:=.571 if on_right else .040
-	_anchor(host,Vector4(left,.743,left+.39,.933))
+	var partner:=CITY.companion(week)
+	_anchor(host,Vector4(left,.666 if partner!="" else .743,left+.39,.933))
 	UIStyle.beat_panel(host,Color(INK,.94),Vector4(22,15,22,15))
 	var column:=VBoxContainer.new()
 	host.add_child(column)
@@ -934,15 +937,35 @@ func _invite_fair(i: int) -> void:
 	var pin:=i*4+season
 	button.draw.connect(func():
 		FAIR.ART.enamel(button,pin,Vector2(31,button.size.y/2.0),19,maxi(1,DAY.rank(pin))))
+	var date: Button
+	if partner!="":
+		date=_button(column,"date",M.line(partner+"Invite")+"    ·    "+FAIR.DATE_VIEW.MODEL.t(partner),_together.bind(partner))
+		UIStyle.override_font_size(date,"font_size",18)
 	_label(column,DAY.t("localHint" if not LOCALS.regular(i,week) else "knownHint"),16,GRAY)
 	var side:=SIDE_RIGHT if on_right else SIDE_LEFT
 	for key in items:
-		if key=="fair" or key==("view" if on_right else "back"): continue
+		if key in ["fair","date"] or key==("view" if on_right else "back"): continue
 		var control: Button=items[key]
 		control.set_focus_neighbor(side,control.get_path_to(button))
 	button.set_focus_neighbor(SIDE_LEFT if on_right else SIDE_RIGHT,button.get_path_to(items.play))
 	button.focus_neighbor_top=button.get_path_to(items.locals)
-	button.focus_neighbor_bottom=button.get_path_to(items.view)
+	button.focus_neighbor_bottom=button.get_path_to(items.view if not date else date)
+	if date:
+		date.focus_neighbor_top=date.get_path_to(button)
+		date.focus_neighbor_bottom=date.get_path_to(items.view)
+		date.set_focus_neighbor(SIDE_LEFT if on_right else SIDE_RIGHT,date.get_path_to(items.walk))
+
+
+func _together(partner: String) -> void:
+	if mode!="visit" or not FAIR.DATE_VIEW.MODEL.present(partner,week): return
+	_reset("date")
+	date_view=FAIR.DATE_VIEW.new()
+	date_view.pid=partner
+	date_view.district=district
+	date_view.week=week
+	date_view.stamp=stamp
+	date_view.closed.connect(_visit.bind(district,"date"))
+	add_child(date_view)
 
 
 func _fair() -> void:

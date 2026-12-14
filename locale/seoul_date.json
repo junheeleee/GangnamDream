@@ -1,0 +1,814 @@
+{
+  "daeun": {
+    "ko": "둘이 걷는 길",
+    "en": "Our paper map",
+    "ja": "ふたりの地図",
+    "zh-CN": "拼一条小路",
+    "zh-TW": "拼一條小路"
+  },
+  "jiyeon": {
+    "ko": "창가의 별자리",
+    "en": "Window stars",
+    "ja": "窓辺の星座",
+    "zh-CN": "窗边的星座",
+    "zh-TW": "窗邊的星座"
+  },
+  "daeunRule": {
+    "ko": "조각을 돌려 동그라미에서 핀까지 길을 이으세요. 아홉 칸을 모두 지나야 해요.",
+    "en": "Rotate the tiles to make one path from the ring to the pin through all nine squares.",
+    "ja": "タイルを回して、丸からピンまで全9マスを通る一本道を作ります。",
+    "zh-CN": "转动拼图，从圆圈到图钉连出一条经过全部九格的路。",
+    "zh-TW": "轉動拼圖，從圓圈到圖釘連出一條經過全部九格的路。"
+  },
+  "jiyeonRule": {
+    "ko": "별이 있는 창만 켜세요. 한 곳을 누르면 그 창과 상하좌우 창의 불이 함께 바뀌어요.",
+    "en": "Light only the windows with stars. Press a window to switch it and its neighbours above, below, left and right.",
+    "ja": "星のある窓だけを点灯。押した窓と上下左右の窓が一緒に切り替わります。",
+    "zh-CN": "只点亮有星星的窗户。按下一扇窗，它和上下左右的窗都会切换明暗。",
+    "zh-TW": "只點亮有星星的窗戶。按下一扇窗，它和上下左右的窗都會切換明暗。"
+  },
+  "daeunPick0": {
+    "ko": "“마지막 한 칸은 다은 씨가 해요.”",
+    "en": "“I’ll save you the last piece.”",
+    "ja": "「最後の一枚はダウンさんに任せます」",
+    "zh-CN": "“最后一块留给你。”",
+    "zh-TW": "「最後一塊留給妳。」"
+  },
+  "daeunPick1": {
+    "ko": "“다은 씨가 앞장서 볼래요?”",
+    "en": "“Want to lead the way?”",
+    "ja": "「先に行ってみます？」",
+    "zh-CN": "“你来带路好吗？”",
+    "zh-TW": "「妳來帶路好嗎？」"
+  },
+  "jiyeonPick0": {
+    "ko": "“마지막은 네가 눌러.”",
+    "en": "“The last switch is yours.”",
+    "ja": "「最後のスイッチは任せた」",
+    "zh-CN": "“最后一下你来按。”",
+    "zh-TW": "「最後一下妳來按。」"
+  },
+  "jiyeonPick1": {
+    "ko": "“너부터 해 봐. 나도 좀 보게.”",
+    "en": "“You go first. Let me see how it’s done.”",
+    "ja": "「先にやって見せてよ」",
+    "zh-CN": "“你先来，让我学学。”",
+    "zh-TW": "「妳先來，讓我學學。」"
+  },
+  "daeunLead0": {
+    "ko": "“하나 남으면 저 불러요. 옆에서 보고 있을게요.”",
+    "en": "“Tell me when there’s one left. I’m right here.”",
+    "ja": "「あと一つになったら呼んで。隣で見てますね」",
+    "zh-CN": "“剩最后一下就叫我。我在旁边看着。”",
+    "zh-TW": "「剩最後一下就叫我。我在旁邊看著。」"
+  },
+  "daeunLead1": {
+    "ko": "“여기 한 번 돌렸어요. 이제 어디로 갈까요?”",
+    "en": "“I turned this one. Which way now?”",
+    "ja": "「ここを回しました。次はどっちに行きましょうか」",
+    "zh-CN": "“这块我转过了。接着往哪走？”",
+    "zh-TW": "「這塊我轉過了。接著往哪走？」"
+  },
+  "jiyeonLead0": {
+    "ko": "“한 번만 더 누르면 될 때 딱 내가 나서는 거지?”",
+    "en": "“So I swoop in and steal the glory at the end?”",
+    "ja": "「最後の一押しで私がいいとこ取り？」",
+    "zh-CN": "“我就等最后一下，出来抢功劳？”",
+    "zh-TW": "「我就等最後一下，出來搶功勞？」"
+  },
+  "jiyeonLead1": {
+    "ko": "“자, 저 창은 내가 눌렀어. 오빠 차례.”",
+    "en": "“I got that one. Your turn.”",
+    "ja": "「ほら、あの窓は押したよ。次はそっち」",
+    "zh-CN": "“那扇窗我按了。轮到你了。”",
+    "zh-TW": "「那扇窗我按了。輪到你了。」"
+  },
+  "daeunMove": {
+    "ko": "시계 방향으로 돌리기",
+    "en": "Turn clockwise",
+    "ja": "右に回す",
+    "zh-CN": "顺时针旋转",
+    "zh-TW": "順時針旋轉"
+  },
+  "jiyeonMove": {
+    "ko": "불 켜고 끄기",
+    "en": "Switch lights",
+    "ja": "明かりを切り替える",
+    "zh-CN": "切换灯光",
+    "zh-TW": "切換燈光"
+  },
+  "daeunHelp": {
+    "ko": "양쪽 끝에 있는 조각도 돌릴 수 있어요. 몇 번이면 될까요?",
+    "en": "The two ends rotate too. How few turns can you manage together?",
+    "ja": "両端も回せます。ふたりで何手でつながるかな。",
+    "zh-CN": "起点和终点也能转。两个人最少几步能拼好？",
+    "zh-TW": "起點和終點也能轉。兩個人最少幾步能拼好？"
+  },
+  "jiyeonHelp": {
+    "ko": "점이 찍힌 창이 함께 바뀌어요. 같은 곳을 두 번 누르면 원래대로 돌아와요.",
+    "en": "Dots show which lights will switch. Press the same window twice to undo the change.",
+    "ja": "点のついた窓が変わります。同じ窓を2回押すと元どおり。",
+    "zh-CN": "带圆点的窗会一起变化。同一扇窗按两次就能还原。",
+    "zh-TW": "帶圓點的窗會一起變化。同一扇窗按兩次就能還原。"
+  },
+  "moves": {
+    "ko": "내가 둔 수  %d",
+    "en": "My moves  %d",
+    "ja": "自分の手数  %d",
+    "zh-CN": "我的步数  %d",
+    "zh-TW": "我的步數  %d"
+  },
+  "best": {
+    "ko": "둘의 기록  %d회",
+    "en": "Our best  %d",
+    "ja": "ふたりの最少  %d手",
+    "zh-CN": "双人最佳  %d步",
+    "zh-TW": "雙人最佳  %d步"
+  },
+  "noBest": {
+    "ko": "기록 없음",
+    "en": "No record yet",
+    "ja": "初記録に挑戦",
+    "zh-CN": "还没有纪录",
+    "zh-TW": "還沒有紀錄"
+  },
+  "practice": {
+    "ko": "연습 중에는 기록이 남지 않아요. 그림과 선물은 받을 수 있어요.",
+    "en": "Practice doesn’t count towards a record. You can still earn sketches and gifts.",
+    "ja": "練習では記録は残りません。絵とプレゼントはもらえます。",
+    "zh-CN": "练习不计纪录，仍可获得画作和礼物。",
+    "zh-TW": "練習不計紀錄，仍可獲得畫作和禮物。"
+  },
+  "daeunDone": {
+    "ko": "동그라미에서 핀까지, 길이 다 이어졌다.",
+    "en": "One unbroken path from ring to pin.",
+    "ja": "丸からピンまで道がつながった。",
+    "zh-CN": "从圆圈到图钉，整条路接通了。",
+    "zh-TW": "從圓圈到圖釘，整條路接通了。"
+  },
+  "jiyeonDone": {
+    "ko": "별이 있는 창에만 불이 남았다.",
+    "en": "Only the stars are lit.",
+    "ja": "星のある窓だけに明かりが残った。",
+    "zh-CN": "只剩星星所在的窗还亮着。",
+    "zh-TW": "只剩星星所在的窗還亮著。"
+  },
+  "practiceDone": {
+    "ko": "연습을 마쳤어요. 다음 판에서 기록에 도전해 보세요.",
+    "en": "Practice complete. Try for a record next time.",
+    "ja": "練習終了。次は記録に挑戦してみましょう。",
+    "zh-CN": "练习完成。下一局挑战纪录吧。",
+    "zh-TW": "練習完成。下一局挑戰紀錄吧。"
+  },
+  "record": {
+    "ko": "둘이 세운 이번 달 신기록!",
+    "en": "A new best for the two of you this month!",
+    "ja": "今月のふたりの新記録！",
+    "zh-CN": "本月双人新纪录！",
+    "zh-TW": "本月雙人新紀錄！"
+  },
+  "complete": {
+    "ko": "이번 달에 둘이 세운 최고 기록은 그대로예요.",
+    "en": "Your best together this month still stands.",
+    "ja": "今月のふたりのベストはそのままです。",
+    "zh-CN": "本月双人最佳纪录保持不变。",
+    "zh-TW": "本月雙人最佳紀錄維持不變。"
+  },
+  "see": {
+    "ko": "그날의 그림 보기",
+    "en": "See the sketch",
+    "ja": "スケッチを見る",
+    "zh-CN": "看看那天的画",
+    "zh-TW": "看看那天的畫"
+  },
+  "fresh": {
+    "ko": "한 장 더 그렸다",
+    "en": "A new page",
+    "ja": "新しい一枚",
+    "zh-CN": "又画了一张",
+    "zh-TW": "又畫了一張"
+  },
+  "again": {
+    "ko": "다시 펼친 그림",
+    "en": "Back to this sketch",
+    "ja": "もう一度開いたページ",
+    "zh-CN": "再翻到这一页",
+    "zh-TW": "再翻到這一頁"
+  },
+  "places": {
+    "ko": "함께 간 동네  %d / 4",
+    "en": "Places together  %d / 4",
+    "ja": "ふたりで巡った街  %d / 4",
+    "zh-CN": "一起去过的街区  %d / 4",
+    "zh-TW": "一起去過的街區  %d / 4"
+  },
+  "reward": {
+    "ko": "두 곳을 돌면 옷 한 벌",
+    "en": "Two places earn an outfit",
+    "ja": "2か所で服を1着",
+    "zh-CN": "两处可领一套衣服",
+    "zh-TW": "兩處可領一套衣服"
+  },
+  "four": {
+    "ko": "네 곳을 돌면 민준의 옷",
+    "en": "Four unlock Minjun’s look",
+    "ja": "4か所でミンジュンの服",
+    "zh-CN": "四处可解锁敏俊的衣服",
+    "zh-TW": "四處可解鎖敏俊的衣服"
+  },
+  "gift": {
+    "ko": "선물할 옷 고르기",
+    "en": "Pick an outfit to give",
+    "ja": "贈る服を選ぶ",
+    "zh-CN": "挑一套衣服送给她",
+    "zh-TW": "挑一套衣服送給她"
+  },
+  "choose": {
+    "ko": "두 동네를 함께 돌아 받은 선물이에요. 한 벌만 고를 수 있어요.",
+    "en": "A gift for visiting two places together. You can choose one outfit.",
+    "ja": "ふたりで2か所を巡った記念に、1着だけ選べます。",
+    "zh-CN": "一起逛过两处的纪念礼物。只能选一套。",
+    "zh-TW": "一起逛過兩處的紀念禮物。只能選一套。"
+  },
+  "confirm": {
+    "ko": "%s 선물하기",
+    "en": "Give her the %s",
+    "ja": "%sを贈る",
+    "zh-CN": "送出%s",
+    "zh-TW": "送出%s"
+  },
+  "got": {
+    "ko": "옷장에 넣었어요. 지금 입어 볼까요?",
+    "en": "It’s in her wardrobe. Try it on now?",
+    "ja": "クローゼットに追加しました。今着てみますか？",
+    "zh-CN": "已放进衣橱。现在试穿吗？",
+    "zh-TW": "已放進衣櫥。現在試穿嗎？"
+  },
+  "album": {
+    "ko": "민준의 스케치북",
+    "en": "Minjun’s sketchbook",
+    "ja": "ミンジュンのスケッチ帳",
+    "zh-CN": "敏俊的速写本",
+    "zh-TW": "敏俊的速寫本"
+  },
+  "daeunFirst": {
+    "ko": "언제부터 그렸냐고 묻길래 연필 깎는 척을 했다.",
+    "en": "She asked when I’d started drawing her. I busied myself sharpening the pencil.",
+    "ja": "いつから描いてたのと聞かれて、鉛筆を削るふりをした。",
+    "zh-CN": "她问我什么时候开始画她的。我装作在削铅笔。",
+    "zh-TW": "她問我什麼時候開始畫她的。我裝作在削鉛筆。"
+  },
+  "daeunMore": {
+    "ko": "다은 씨가 내 무릎에 놓인 수첩을 슬쩍 자기 쪽으로 돌렸다.",
+    "en": "Daeun turned the sketchbook on my knee a little her way.",
+    "ja": "ダウンさんが膝の上のスケッチ帳をそっと自分の方に向けた。",
+    "zh-CN": "她悄悄把我膝上的本子往她那边转了转。",
+    "zh-TW": "她悄悄把我膝上的本子往她那邊轉了轉。"
+  },
+  "daeunHome": {
+    "ko": "“집에 가면 냉장고에 붙여요. 지난번 장 본 목록 바로 옆에.”",
+    "en": "“Let’s put it on the fridge. Right next to the shopping list.”",
+    "ja": "「帰ったら冷蔵庫に貼りましょう。買い物メモの隣に」",
+    "zh-CN": "“回家贴冰箱上吧，就贴在购物清单旁边。”",
+    "zh-TW": "「回家貼冰箱上吧，就貼在購物清單旁邊。」"
+  },
+  "jiyeonFirst": {
+    "ko": "“이거 나야?” 대답하기도 전에 지연이 종이 귀퉁이를 눌러 폈다.",
+    "en": "“Is that me?” Before I could answer, Jiyeon smoothed out a bent corner.",
+    "ja": "「これ、私？」返事をする前にジヨンが紙の角を伸ばした。",
+    "zh-CN": "“这是我？”我还没回答，她就把纸角抚平了。",
+    "zh-TW": "「這是我？」我還沒回答，她就把紙角撫平了。"
+  },
+  "jiyeonMore": {
+    "ko": "지연이 수첩을 바짝 당겨 봤다. “오빠 눈엔 내가 이렇게 보여?”",
+    "en": "Jiyeon pulled the page closer. “Is that how you see me?”",
+    "ja": "ジヨンが手帳を引き寄せた。「私、こんなふうに見えるの？」",
+    "zh-CN": "她把本子拉近了些。“你眼里的我是这样的吗？”",
+    "zh-TW": "她把本子拉近了些。「你眼裡的我是這樣的嗎？」"
+  },
+  "jiyeonHome": {
+    "ko": "“우리 집 현관에 걸자. 들어올 때마다 눈 마주치게.”",
+    "en": "“Let’s hang it by our door. We can say hello on our way in.”",
+    "ja": "「玄関に飾ろうよ。帰るたびに目が合うように」",
+    "zh-CN": "“就挂在门口吧，每次回家都能对上眼。”",
+    "zh-TW": "「就掛在門口吧，每次回家都能對上眼。」"
+  },
+  "daeunSketch0": {
+    "ko": "꽃잎이 머리에 붙었다고 했더니 그림을 다 그릴 때까지 그대로 뒀다.",
+    "en": "I told her about the petal in her hair. She left it there until I finished.",
+    "ja": "髪に花びらがついてると言ったら、描き終わるまでそのままにしてくれた。",
+    "zh-CN": "我说她头上有片花瓣。她一直留到我画完。",
+    "zh-TW": "我說她頭上有片花瓣。她一直留到我畫完。"
+  },
+  "daeunSketch1": {
+    "ko": "빗소리에 내 말이 묻혔다. 뭔지도 모르면서 일단 웃는 얼굴.",
+    "en": "The rain swallowed my joke. She laughed before asking what I’d said.",
+    "ja": "雨音で冗談が聞こえなかったのに、聞き返す前にもう笑っていた。",
+    "zh-CN": "雨声盖过了我的笑话。她没听清就先笑了。",
+    "zh-TW": "雨聲蓋過了我的笑話。她沒聽清就先笑了。"
+  },
+  "daeunSketch2": {
+    "ko": "은행잎으로 책갈피를 만든댔다. 노란 물이 들까 봐 두 장을 비워 놨다.",
+    "en": "She wanted a ginkgo bookmark. I left two pages blank in case it stained.",
+    "ja": "イチョウをしおりにするそうだ。色が移ってもいいように二ページ空けた。",
+    "zh-CN": "她说要拿银杏叶当书签。我怕染色，特地空了两页。",
+    "zh-TW": "她說要拿銀杏葉當書籤。我怕染色，特地空了兩頁。"
+  },
+  "daeunSketch3": {
+    "ko": "목도리에 코를 묻고 말할 때는 눈부터 웃는다.",
+    "en": "When she talks into her scarf, I can see the smile start in her eyes.",
+    "ja": "マフラーに鼻を埋めて話すときは、目から先に笑う。",
+    "zh-CN": "她埋在围巾里说话时，眼睛先笑了。",
+    "zh-TW": "她埋在圍巾裡說話時，眼睛先笑了。"
+  },
+  "jiyeonSketch0": {
+    "ko": "“옆모습 그려 준다며. 나 봐도 돼?” 그새 눈만 이쪽을 봤다.",
+    "en": "“You said a profile. Can I look at you?” Her eyes had already turned my way.",
+    "ja": "「横顔でしょ。そっち見ていい？」もう目だけはこっちを向いていた。",
+    "zh-CN": "“不是画侧脸吗？我能看你吗？”眼睛早就转过来了。",
+    "zh-TW": "「不是畫側臉嗎？我能看你嗎？」眼睛早就轉過來了。"
+  },
+  "jiyeonSketch1": {
+    "ko": "비를 피하다가 내 어깨에 이마를 찧었다. 이마보다 먼저 빨개진 귓불.",
+    "en": "She bumped her forehead on my shoulder ducking out of the rain. Her ears went red first.",
+    "ja": "雨宿りしようとして僕の肩におでこをぶつけた。先に赤くなったのは耳たぶ。",
+    "zh-CN": "她躲雨时额头撞上了我的肩膀。先红起来的却是耳朵。",
+    "zh-TW": "她躲雨時額頭撞上了我的肩膀。先紅起來的卻是耳朵。"
+  },
+  "jiyeonSketch2": {
+    "ko": "바람이 세 번이나 앞장을 넘겼다. 지연은 한 번도 시선을 옮기지 않았다.",
+    "en": "The wind flipped the page three times. Jiyeon never looked away.",
+    "ja": "風が三度もページをめくった。ジヨンの視線は少しも動かなかった。",
+    "zh-CN": "风翻了三次页，她的视线一次也没移开。",
+    "zh-TW": "風翻了三次頁，她的視線一次也沒移開。"
+  },
+  "jiyeonSketch3": {
+    "ko": "“춥지?” 대답 대신 옷깃을 더 올렸다. 웃는 게 다 보이는데.",
+    "en": "“Cold?” She pulled her collar higher. I could still see her smile.",
+    "ja": "「寒い？」返事の代わりに襟を上げた。笑ってるの、丸見えなのに。",
+    "zh-CN": "“冷吗？”她又把衣领拉高了一点。我还是看得出她在笑。",
+    "zh-TW": "「冷嗎？」她又把衣領拉高了一點。我還是看得出她在笑。"
+  },
+  "daeun0": {
+    "ko": "“여기서 집까지 빙 돌아가면 얼마나 걸릴까요?”",
+    "en": "“How long would it take us to get home the long way round?”",
+    "ja": "「ここから一番遠回りして帰ったら、どのくらいかかるかな」",
+    "zh-CN": "“从这儿回家，要是绕最远的路，得走多久？”",
+    "zh-TW": "「從這兒回家，要是繞最遠的路，得走多久？」"
+  },
+  "daeun00Reply": {
+    "ko": "“어, 이러면 다리 밑을 두 번 지나네요.” 다은 씨가 두 번째 다리에 작은 동그라미를 쳤다.",
+    "en": "“That takes us under the bridge twice.” She circled the second crossing.",
+    "ja": "「これだと橋の下を二回通りますね」二度目の橋に小さな丸をつけた。",
+    "zh-CN": "“这样得从桥下过两次呢。”她在第二处画了个小圈。",
+    "zh-TW": "「這樣得從橋下過兩次呢。」她在第二處畫了個小圈。"
+  },
+  "daeun00Again": {
+    "ko": "“오늘도 다리 밑에서 한 번 더 돌아갈까요?”",
+    "en": "“Another lap under the bridge tonight?”",
+    "ja": "「今日も橋の下でもう一周します？」",
+    "zh-CN": "“今天也从桥下再绕一圈吗？”",
+    "zh-TW": "「今天也從橋下再繞一圈嗎？」"
+  },
+  "daeun00End": {
+    "ko": "한강 다리 밑에만 오면 다은이 손가락으로 원을 그린다. 한 바퀴 더 걷자는 뜻이다.",
+    "en": "Under the bridge, Daeun still draws a circle in the air. One more lap.",
+    "ja": "漢江の橋の下でダウンが指で丸を描く。もう一周の合図だ。",
+    "zh-CN": "每到汉江桥下，她就用手指画个圈，意思是再走一圈。",
+    "zh-TW": "每到漢江橋下，她就用手指畫個圈，意思是再走一圈。"
+  },
+  "daeun01Reply": {
+    "ko": "“여기 벤치에서 쉬어 가요.” 손가락이 멈춘 자리에 내 손을 포갰다.",
+    "en": "“A break on this bench.” I laid my hand over hers where her finger had stopped.",
+    "ja": "「このベンチで休みましょう」指が止まったところで手を重ねた。",
+    "zh-CN": "“在这张长椅上歇一会儿吧。”她指尖停住，我把手覆了上去。",
+    "zh-TW": "「在這張長椅上歇一會兒吧。」她指尖停住，我把手覆了上去。"
+  },
+  "daeun01Again": {
+    "ko": "“우리 그 벤치부터 찾아볼까요? 오늘은 비었으면 좋겠다.”",
+    "en": "“Shall we find our bench? I hope it’s free.”",
+    "ja": "「あのベンチ、探しましょうか。今日は空いてるといいな」",
+    "zh-CN": "“要不先去找那张长椅？希望今天没人坐。”",
+    "zh-TW": "「要不先去找那張長椅？希望今天沒人坐。」"
+  },
+  "daeun01End": {
+    "ko": "다은이 그날 짚은 한강 벤치에는 이제 둘 중 먼저 도착한 사람이 앉아 있다.",
+    "en": "Whoever gets there first waits on the riverside bench Daeun picked that day.",
+    "ja": "ダウンがあの日指した川辺のベンチで、先に着いた方が待つようになった。",
+    "zh-CN": "她当初指的那张江边长椅，如今谁先到谁就在那儿等。",
+    "zh-TW": "她當初指的那張江邊長椅，如今誰先到誰就在那兒等。"
+  },
+  "daeun1": {
+    "ko": "“성수 골목은 어쩜 다 벽돌이에요? 아까 저 담에 또 속았어요.”",
+    "en": "“Is everything in Seongsu made of brick? That wall fooled me twice.”",
+    "ja": "「聖水ってどこもレンガですね。あの塀にまただまされちゃった」",
+    "zh-CN": "“圣水怎么到处是砖墙？刚才又认错那堵墙了。”",
+    "zh-TW": "「聖水怎麼到處是磚牆？剛才又認錯那堵牆了。」"
+  },
+  "daeun10Reply": {
+    "ko": "“이 담 옆엔 고양이가 있어요.” 지도 귀퉁이에 귀 두 개가 솟았다.",
+    "en": "“There’s a cat by this wall.” Two ears appeared in the corner of the map.",
+    "ja": "「こっちの塀には猫がいますよ」地図の隅に耳が二つ生えた。",
+    "zh-CN": "“这堵墙旁边有只猫。”地图角落冒出了两只耳朵。",
+    "zh-TW": "「這堵牆旁邊有隻貓。」地圖角落冒出了兩隻耳朵。"
+  },
+  "daeun10Again": {
+    "ko": "“고양이 그려 둔 담 있죠. 오늘은 진짜 있나 가 봐요.”",
+    "en": "“Let’s see if the cat’s by the wall where I drew it.”",
+    "ja": "「猫を描いた塀、今日もいるか見に行きましょう」",
+    "zh-CN": "“去我画猫的那堵墙看看吧，今天它在不在？”",
+    "zh-TW": "「去我畫貓的那堵牆看看吧，今天牠在不在？」"
+  },
+  "daeun10End": {
+    "ko": "성수에서 다은이 그린 고양이는 내 수첩에 남았다. 수첩을 바꿀 때마다 내가 따라 그린다.",
+    "en": "I copy Daeun’s little Seongsu cat into every new notebook.",
+    "ja": "手帳を替えるたび、聖水でダウンが描いた猫を僕が描き写す。",
+    "zh-CN": "每换一本手账，我都会照着画下她在圣水画的那只猫。",
+    "zh-TW": "每換一本手帳，我都會照著畫下她在聖水畫的那隻貓。"
+  },
+  "daeun11Reply": {
+    "ko": "“거꾸로 가 보면 어떨까요?” 한참 웃더니 지도까지 거꾸로 들었다.",
+    "en": "“What if we go backwards?” Still laughing, she turned the map upside down.",
+    "ja": "「逆に行ってみます？」笑いながら地図まで逆さにした。",
+    "zh-CN": "“倒着走怎么样？”她笑了半天，索性把地图也倒过来。",
+    "zh-TW": "「倒著走怎麼樣？」她笑了半天，索性把地圖也倒過來。"
+  },
+  "daeun11Again": {
+    "ko": "“지도 똑바로 들었어요. 진짜예요. 확인해 봐요.”",
+    "en": "“It’s the right way up this time. Check if you like.”",
+    "ja": "「地図、ちゃんと持ってますよ。ほら、見てください」",
+    "zh-CN": "“地图这回拿正了。真的，你看。”",
+    "zh-TW": "「地圖這回拿正了。真的，你看。」"
+  },
+  "daeun11End": {
+    "ko": "길을 잃으면 다은이 먼저 지도를 뒤집는다. 성수에서처럼 나부터 웃는다.",
+    "en": "Whenever we get lost, Daeun turns the map upside down. I crack up just like in Seongsu.",
+    "ja": "迷うとダウンが地図を逆さにする。聖水のときと同じで先に笑うのは僕だ。",
+    "zh-CN": "一迷路她就把地图倒过来。和在圣水那次一样，我先笑了。",
+    "zh-TW": "一迷路她就把地圖倒過來。和在聖水那次一樣，我先笑了。"
+  },
+  "daeun2": {
+    "ko": "“여기서 서로 놓치면 어디서 만날까요? 간판도 안 보이는데.”",
+    "en": "“Where do we meet if we lose each other? I can’t see a single sign.”",
+    "ja": "「明洞ではぐれたらどこで会います？ 看板が全然見えなくて」",
+    "zh-CN": "“在明洞走散了去哪儿碰头？我一个招牌也看不见。”",
+    "zh-TW": "「在明洞走散了去哪兒碰頭？我一個招牌也看不見。」"
+  },
+  "daeun20Reply": {
+    "ko": "“여기요. 계피 냄새 나는 데.” 호떡집이 우리 지도의 한가운데가 됐다.",
+    "en": "“Here. Where it smells of cinnamon.” The hotteok stall became the centre of our map.",
+    "ja": "「ここ。シナモンの匂いがするところ」ホットク屋が地図の中心になった。",
+    "zh-CN": "“就这儿，有肉桂味的地方。”糖饼摊成了地图的中心。",
+    "zh-TW": "「就這兒，有肉桂味的地方。」糖餅攤成了地圖的中心。"
+  },
+  "daeun20Again": {
+    "ko": "“어디서 만날지 알죠? 오늘은 계피 냄새가 두 군데서 나는데.”",
+    "en": "“You know where to meet, right? Only I smell cinnamon in two places today.”",
+    "ja": "「待ち合わせ、わかりますよね？ 今日は二か所からシナモンの匂いがしますけど」",
+    "zh-CN": "“知道在哪儿碰头吧？可今天有两处都飘着肉桂味。”",
+    "zh-TW": "「知道在哪兒碰頭吧？可今天有兩處都飄著肉桂味。」"
+  },
+  "daeun20End": {
+    "ko": "다은과 명동에서 만나기로 한 날은 주소 대신 호떡 사진이 온다.",
+    "en": "When we meet in Myeongdong, Daeun sends a picture of hotteok instead of an address.",
+    "ja": "明洞で会う日はダウンから住所の代わりにホットクの写真が届く。",
+    "zh-CN": "约在明洞时，她发来的不是地址，是糖饼的照片。",
+    "zh-TW": "約在明洞時，她傳來的不是地址，是糖餅的照片。"
+  },
+  "daeun21Reply": {
+    "ko": "“사실은 이렇게 가면 되는데.” 내 소매 끝을 잡았다. 지도를 접어 주머니에 넣었다.",
+    "en": "“Or we could just do this.” She took my sleeve. I put the map away.",
+    "ja": "「こうすればいいんですけどね」袖をつままれ、地図をしまった。",
+    "zh-CN": "“其实这样就行了。”她拉住我的袖口。我收起了地图。",
+    "zh-TW": "「其實這樣就行了。」她拉住我的袖口。我收起了地圖。"
+  },
+  "daeun21Again": {
+    "ko": "“오늘은 소매 말고 손 잡고 가요.”",
+    "en": "“Can I hold your hand this time, not your sleeve?”",
+    "ja": "「今日は袖じゃなくて、手をつなぎましょう」",
+    "zh-CN": "“今天不拉袖子了，牵手吧。”",
+    "zh-TW": "「今天不拉袖子了，牽手吧。」"
+  },
+  "daeun21End": {
+    "ko": "사람 많은 데선 내가 먼저 소매를 내민다. 명동에서 그랬듯 다은이 두 손가락으로 잡는다.",
+    "en": "In crowds I still offer a sleeve. Daeun takes it between two fingers, just like in Myeongdong.",
+    "ja": "人混みでは袖を差し出す。明洞のときのようにダウンが二本の指でつまむ。",
+    "zh-CN": "人一多我就递出袖子。她像在明洞那次一样，用两根手指轻轻捏住。",
+    "zh-TW": "人一多我就遞出袖子。她像在明洞那次一樣，用兩根手指輕輕捏住。"
+  },
+  "daeun3": {
+    "ko": "“여기 강남역 출구만 다 그려도 종이가 모자라겠어요.”",
+    "en": "“We’d fill the whole page just drawing the exits at Gangnam Station.”",
+    "ja": "「江南駅の出口を描くだけで紙が足りなくなりそう」",
+    "zh-CN": "“光画江南站的出口，这张纸怕是都不够。”",
+    "zh-TW": "「光畫江南站的出口，這張紙怕是都不夠。」"
+  },
+  "daeun30Reply": {
+    "ko": "“하나만 더 그릴게요. 집에 가기 싫은 날 나오는 출구.” 다은 씨가 빈칸에 화살표를 그렸다.",
+    "en": "“One more exit. For nights we don’t want to go home.” She drew an arrow in the margin.",
+    "ja": "「もう一つ。帰りたくない日の出口」余白に矢印を描き足した。",
+    "zh-CN": "“再画一个，不想回家那天走的出口。”她在空白处添了个箭头。",
+    "zh-TW": "「再畫一個，不想回家那天走的出口。」她在空白處添了個箭頭。"
+  },
+  "daeun30Again": {
+    "ko": "“그때 그 화살표요. 오늘은 제가 그쪽으로 가고 싶은데.”",
+    "en": "“That arrow I drew? I’d like to go that way tonight.”",
+    "ja": "「あの矢印の方、今日は行ってみたいんですけど」",
+    "zh-CN": "“还记得那个箭头吗？今天我想往那边走。”",
+    "zh-TW": "「還記得那個箭頭嗎？今天我想往那邊走。」"
+  },
+  "daeun30End": {
+    "ko": "늦은 저녁 다은에게서 화살표 하나가 온다. 강남역에 우리가 그려 넣은 출구로 나오라는 뜻이다.",
+    "en": "A lone arrow from Daeun means meet at the exit we drew into Gangnam Station.",
+    "ja": "夜、ダウンから矢印が届く。江南駅に描き足した出口で会おうという意味だ。",
+    "zh-CN": "夜里她发来一个箭头，就是约我去江南站那个我们画出来的出口。",
+    "zh-TW": "夜裡她傳來一個箭頭，就是約我去江南站那個我們畫出來的出口。"
+  },
+  "daeun31Reply": {
+    "ko": "“여기 잘못 나왔을 때 딱 한 번 울었어요. 면접에 늦어서.” 나는 지우개를 내려놨다.",
+    "en": "“I cried here once. Wrong exit. I was late for an interview.” I put down my eraser.",
+    "ja": "「ここで一度泣いたんです。出口を間違えて面接に遅れて」消しゴムを置いた。",
+    "zh-CN": "“我在这儿哭过一次。走错出口，面试迟到了。”我放下橡皮。",
+    "zh-TW": "「我在這兒哭過一次。走錯出口，面試遲到了。」我放下橡皮擦。"
+  },
+  "daeun31Again": {
+    "ko": "“그 면접 얘기요. 그날은 왜 그렇게 큰일 같았을까요?”",
+    "en": "“Remember that interview? Why did it feel like the end of the world?”",
+    "ja": "「あの面接、どうしてあんなに一大事だと思ったんでしょうね」",
+    "zh-CN": "“还记得那次面试吗？那天怎么就觉得天都塌了呢？”",
+    "zh-TW": "「還記得那次面試嗎？那天怎麼就覺得天都塌了呢？」"
+  },
+  "daeun31End": {
+    "ko": "강남역에서 한 번씩 출구를 잘못 고른다. 그럴 때 다은은 내게 늦어도 된다고 한다.",
+    "en": "I still take the wrong exit at Gangnam sometimes. Daeun always tells me there’s no rush.",
+    "ja": "今も江南駅で出口を間違える。そんなときダウンは遅れてもいいと言う。",
+    "zh-CN": "在江南站我偶尔也走错出口。每逢这时她都会说，晚点也没关系。",
+    "zh-TW": "在江南站我偶爾也走錯出口。每逢這時她都會說，晚點也沒關係。"
+  },
+  "jiyeon0": {
+    "ko": "“강 건너 저 아파트 창 좀 봐. 별자리 같지 않아? 내가 문제 하나 낼게.”",
+    "en": "“See those windows across the river? Like a constellation. I’ve got a puzzle for you.”",
+    "ja": "「川向こうの窓、星座みたいでしょ。私から一問ね」",
+    "zh-CN": "“看江对面的窗户，像不像星座？我来出道题。”",
+    "zh-TW": "「看江對面的窗戶，像不像星座？我來出道題。」"
+  },
+  "jiyeon00Reply": {
+    "ko": "“우리 별자리 이름은 막차 어때?” 웃다가 둘이 동시에 시간을 봤다.",
+    "en": "“Let’s call it Last Train.” We laughed, then checked the time in unison.",
+    "ja": "「終電座ってどう？」笑って、同時に時計を見た。",
+    "zh-CN": "“就叫末班车座怎么样？”笑完，两个人同时看了眼时间。",
+    "zh-TW": "「就叫末班車座怎麼樣？」笑完，兩個人同時看了眼時間。"
+  },
+  "jiyeon00Again": {
+    "ko": "“오늘은 막차자리 뜨기 전에 집에 갈 수 있을까?”",
+    "en": "“Think we’ll get home before Last Train rises?”",
+    "ja": "「今日は終電座が出る前に帰れるかな」",
+    "zh-CN": "“今天能赶在末班车座升起之前回家吗？”",
+    "zh-TW": "「今天能趕在末班車座升起之前回家嗎？」"
+  },
+  "jiyeon00End": {
+    "ko": "한강에서 지연이 이름 붙인 막차자리는, 우리가 헤어지기 아쉬운 날에만 뜬다.",
+    "en": "Last Train, the constellation Jiyeon named by the Han, only rises when we hate saying goodnight.",
+    "ja": "漢江でジヨンが名付けた終電座は、別れがたい夜だけに出る。",
+    "zh-CN": "她在江边取名的末班车座，只在我们舍不得道别的夜晚升起。",
+    "zh-TW": "她在江邊取名的末班車座，只在我們捨不得道別的夜晚升起。"
+  },
+  "jiyeon01Reply": {
+    "ko": "“저렇게 불 켜진 집 보면 가끔 생각했어. 오빠도 아직 안 자나.”",
+    "en": "“Sometimes I’d see a light like that and wonder if you were still up.”",
+    "ja": "「あんな明かりを見ると、まだ起きてるかなって思うことがあった」",
+    "zh-CN": "“以前看到那样亮着的窗，我就想，你是不是还没睡。”",
+    "zh-TW": "「以前看到那樣亮著的窗，我就想，你是不是還沒睡。」"
+  },
+  "jiyeon01Again": {
+    "ko": "“이젠 안 자냐고 물어볼 필요도 없네. 옆에 있으니까.”",
+    "en": "“I don’t have to ask if you’re still up. You’re right here.”",
+    "ja": "「もう起きてるか聞かなくていいね。隣にいるから」",
+    "zh-CN": "“现在不用问你睡没睡了。你就在身边。”",
+    "zh-TW": "「現在不用問你睡沒睡了。你就在身邊。」"
+  },
+  "jiyeon01End": {
+    "ko": "강 건너 불이 하나씩 꺼지면 지연이 내 어깨에 기댄다. 자냐고 묻는 목소리가 바로 옆에서 들린다.",
+    "en": "As the windows go dark across the river, Jiyeon rests her head on my shoulder. “Still awake?”",
+    "ja": "対岸の明かりが消える頃、ジヨンが肩にもたれる。「まだ起きてる？」",
+    "zh-CN": "对岸的灯一盏盏熄灭时，她靠上我的肩膀。“还醒着吗？”",
+    "zh-TW": "對岸的燈一盞盞熄滅時，她靠上我的肩膀。「還醒著嗎？」"
+  },
+  "jiyeon1": {
+    "ko": "“저 공방 유리창에 비친 거 봐. 어? 내가 움직이면 별도 움직여.”",
+    "en": "“Look in the workshop window. When I move, the stars move too.”",
+    "ja": "「工房の窓に映ってるの見て。私が動くと星も動く」",
+    "zh-CN": "“看工坊玻璃上的倒影。我一动，星星也跟着动。”",
+    "zh-TW": "「看工坊玻璃上的倒影。我一動，星星也跟著動。」"
+  },
+  "jiyeon10Reply": {
+    "ko": "“내 귀걸이였어?” 지연이 고개를 두 번 까딱했다. 별이 또 움직였다.",
+    "en": "“It’s my earring?” She tipped her head twice. The star moved again.",
+    "ja": "「私のピアス？」ジヨンが二度首を傾げると、星がまた動いた。",
+    "zh-CN": "“是我的耳环？”她歪了两下头，星星又动了。",
+    "zh-TW": "「是我的耳環？」她歪了兩下頭，星星又動了。"
+  },
+  "jiyeon10Again": {
+    "ko": "“오늘도 별 데려왔지.” 지연이 한쪽 머리를 귀 뒤로 넘겼다.",
+    "en": "“Brought my star again.” Jiyeon tucked her hair behind one ear.",
+    "ja": "「今日も星、連れてきたよ」髪を片耳にかけた。",
+    "zh-CN": "“今天也把星星带来了。”她把头发别到耳后。",
+    "zh-TW": "「今天也把星星帶來了。」她把頭髮別到耳後。"
+  },
+  "jiyeon10End": {
+    "ko": "지연이 귀걸이를 고를 때마다 나는 성수 유리창에 비친 별을 찾는다.",
+    "en": "Whenever Jiyeon picks earrings, I look for the star from the workshop window.",
+    "ja": "ジヨンがピアスを選ぶたび、僕は聖水の窓に映った星を探す。",
+    "zh-CN": "她挑耳环时，我总在找圣水那扇窗里映出的星星。",
+    "zh-TW": "她挑耳環時，我總在找聖水那扇窗裡映出的星星。"
+  },
+  "jiyeon11Reply": {
+    "ko": "“이 창은 그냥 어둡게 두자. 우리 둘이 제일 잘 보이잖아.”",
+    "en": "“Leave that pane dark. That’s where I can see us best.”",
+    "ja": "「ここは暗いままにしよう。ふたりが一番よく映るから」",
+    "zh-CN": "“这扇窗就让它暗着吧。这样看咱俩最清楚。”",
+    "zh-TW": "「這扇窗就讓它暗著吧。這樣看咱倆最清楚。」"
+  },
+  "jiyeon11Again": {
+    "ko": "“지난번 우리 둘 다 비치던 자리, 한 발 왼쪽이었나?”",
+    "en": "“The spot where we both fit. Was it a step to the left?”",
+    "ja": "「ふたりとも映った場所、もう一歩左だっけ？」",
+    "zh-CN": "“上次能照见咱俩的位置，是不是还要往左一步？”",
+    "zh-TW": "「上次能照見咱倆的位置，是不是還要往左一步？」"
+  },
+  "jiyeon11End": {
+    "ko": "성수 공방이 문을 닫는 시간이면 지연과 나는 나란히 유리창에 얼굴을 비춰 본다.",
+    "en": "At closing time in Seongsu, Jiyeon and I look for our faces side by side in the workshop glass.",
+    "ja": "聖水の工房が閉まる頃、ジヨンと並んで窓に顔を映す。",
+    "zh-CN": "圣水的工坊打烊时，我们总会并肩站在窗前，看看玻璃里的两张脸。",
+    "zh-TW": "聖水的工坊打烊時，我們總會並肩站在窗前，看看玻璃裡的兩張臉。"
+  },
+  "jiyeon2": {
+    "ko": "“명동에선 별 찾기 쉽겠다. 저기 네온사인 꺼지기 전에 빨리.”",
+    "en": "“Easy to find stars in Myeongdong. Quick, before that neon sign goes out.”",
+    "ja": "「明洞なら星がすぐ見つかりそう。あのネオンが消える前に早く」",
+    "zh-CN": "“明洞找星星可太容易了。趁霓虹灯没灭，快点。”",
+    "zh-TW": "「明洞找星星可太容易了。趁霓虹燈沒滅，快點。」"
+  },
+  "jiyeon20Reply": {
+    "ko": "“오빠, 하나 놓쳤어.” 지연이 내 눈을 가리켰다. 네온이 거기에도 비쳤단다.",
+    "en": "“You missed one.” She pointed at my eye. The neon was in there too, she said.",
+    "ja": "「一つ見逃してるよ」僕の目を指した。そこにもネオンが映っていたらしい。",
+    "zh-CN": "“你漏了一颗。”她指了指我的眼睛，说霓虹灯也映在里面了。",
+    "zh-TW": "「你漏了一顆。」她指了指我的眼睛，說霓虹燈也映在裡面了。"
+  },
+  "jiyeon20Again": {
+    "ko": "“잠깐만 눈 감지 마. 오늘은 무슨 색으로 보이나 보게.”",
+    "en": "“Don’t blink. I want to see what colour they are tonight.”",
+    "ja": "「ちょっとまばたきしないで。今日は何色に見えるかな」",
+    "zh-CN": "“先别眨眼，让我看看今晚是什么颜色。”",
+    "zh-TW": "「先別眨眼，讓我看看今晚是什麼顏色。」"
+  },
+  "jiyeon20End": {
+    "ko": "명동에서 지연과 눈이 마주치면 먼저 깜빡이는 쪽이 진다. 나는 매번 진다.",
+    "en": "In Myeongdong, the first of us to blink loses. Jiyeon wins every time.",
+    "ja": "明洞でジヨンと目が合うと、先にまばたきした方が負ける。僕は毎回負ける。",
+    "zh-CN": "在明洞和她对视，谁先眨眼谁就输。我每次都输。",
+    "zh-TW": "在明洞和她對視，誰先眨眼誰就輸。我每次都輸。"
+  },
+  "jiyeon21Reply": {
+    "ko": "“사진으론 안 잡히겠다.” 지연은 그냥 서서 내 얼굴에 번지는 간판 빛을 구경했다.",
+    "en": "“A photo wouldn’t get it.” She stood there watching the colours change on my face.",
+    "ja": "「写真じゃ撮れないね」看板の光で色が変わる僕の顔を、じっと見ていた。",
+    "zh-CN": "“照片拍不出来的。”她就站在那里，看招牌的光在我脸上变换。",
+    "zh-TW": "「照片拍不出來的。」她就站在那裡，看招牌的光在我臉上變換。"
+  },
+  "jiyeon21Again": {
+    "ko": "“그때 오빠 얼굴이 딱 이 색이었어. 저 분홍색.”",
+    "en": "“That was the exact colour of your face. That pink.”",
+    "ja": "「あの時の顔、ちょうどあのピンクだったよ」",
+    "zh-CN": "“那天你的脸就是那个颜色。那种粉红色。”",
+    "zh-TW": "「那天你的臉就是那個顏色。那種粉紅色。」"
+  },
+  "jiyeon21End": {
+    "ko": "명동의 불빛 중에 지연이 가장 좋아하는 색은 내 얼굴에 비쳤던 그날의 분홍이다.",
+    "en": "Of all the lights in Myeongdong, Jiyeon loves the pink she saw on my face that night.",
+    "ja": "明洞の明かりでジヨンが一番好きなのは、あの夜僕の顔に映ったピンクだ。",
+    "zh-CN": "明洞的灯光里，她最喜欢那晚映在我脸上的粉色。",
+    "zh-TW": "明洞的燈光裡，她最喜歡那晚映在我臉上的粉色。"
+  },
+  "jiyeon3": {
+    "ko": "“저 빌딩 꼭대기만 보지 말고 세 번째 줄 봐 봐. 거기 한 칸만 불이 켜졌어.”",
+    "en": "“Forget the top floor. Look at the third row. Just one light on.”",
+    "ja": "「最上階じゃなくて三段目を見て。明かりが一つだけついてる」",
+    "zh-CN": "“别光看顶层，看第三排。就亮了一格。”",
+    "zh-TW": "「別光看頂層，看第三排。就亮了一格。」"
+  },
+  "jiyeon30Reply": {
+    "ko": "“저 사람도 이제 집에 가겠다.” 마지막 창이 어두워지자 지연이 작게 박수를 쳤다.",
+    "en": "“They can go home now.” As the last window went dark, Jiyeon gave a tiny round of applause.",
+    "ja": "「あの人も帰れるね」最後の窓が暗くなり、ジヨンが小さく拍手した。",
+    "zh-CN": "“那个人也能回家了。”最后一扇窗暗了，她轻轻鼓起掌来。",
+    "zh-TW": "「那個人也能回家了。」最後一扇窗暗了，她輕輕鼓起掌來。"
+  },
+  "jiyeon30Again": {
+    "ko": "“오늘은 우리보다 저쪽이 먼저 퇴근했나 봐. 박수 쳐 줘야 되는데.”",
+    "en": "“They beat us out tonight. We missed our chance to clap.”",
+    "ja": "「今日は向こうが先に帰ったみたい。拍手しそびれたね」",
+    "zh-CN": "“今天那边比咱们先下班。没赶上给人家鼓掌呢。”",
+    "zh-TW": "「今天那邊比咱們先下班。沒趕上給人家鼓掌呢。」"
+  },
+  "jiyeon30End": {
+    "ko": "강남의 마지막 사무실 불이 꺼지면 지연과 나는 모르는 사람의 퇴근에 박수를 친다.",
+    "en": "When the last office goes dark in Gangnam, Jiyeon and I applaud a stranger heading home.",
+    "ja": "江南で最後の明かりが消えると、ジヨンと僕は見知らぬ人の退勤に拍手を送る。",
+    "zh-CN": "江南最后一间办公室熄灯时，我们会为一个陌生人的下班鼓掌。",
+    "zh-TW": "江南最後一間辦公室熄燈時，我們會為一個陌生人的下班鼓掌。"
+  },
+  "jiyeon31Reply": {
+    "ko": "“나 저기 살면, 불 두 번 깜빡일게. 내려갈 테니까 조금만 기다리라는 뜻으로.”",
+    "en": "“If I lived there, I’d flash the lights twice. It’d mean wait for me, I’m coming down.”",
+    "ja": "「私があそこに住んだら、二回点滅させるね。今降りるから待っててって」",
+    "zh-CN": "“我要是住那儿，就把灯闪两下。意思是等我一下，马上下来。”",
+    "zh-TW": "「我要是住那兒，就把燈閃兩下。意思是等我一下，馬上下來。」"
+  },
+  "jiyeon31Again": {
+    "ko": "“두 번이야. 한 번은 실수고.” 지연이 눈을 두 번 깜빡였다.",
+    "en": "“Twice. Once is just an accident.” She blinked twice.",
+    "ja": "「二回だよ。一回は間違いだから」ジヨンが二度まばたきした。",
+    "zh-CN": "“是两下。一下是按错了。”她眨了两下眼。",
+    "zh-TW": "「是兩下。一下是按錯了。」她眨了兩下眼。"
+  },
+  "jiyeon31End": {
+    "ko": "지연이 눈을 두 번 깜빡이면 나는 조금 더 기다린다. 강남에서 둘이 정한 신호다.",
+    "en": "When Jiyeon blinks twice, I wait a little longer. It’s our signal from Gangnam.",
+    "ja": "ジヨンが二度まばたきしたら、もう少し待つ。江南で決めた合図だ。",
+    "zh-CN": "她眨两下眼，我就再等一会儿。这是我们在江南约好的暗号。",
+    "zh-TW": "她眨兩下眼，我就再等一會兒。這是我們在江南約好的暗號。"
+  },
+  "together4": {
+    "ko": "우리 둘 · 내가 먼저",
+    "en": "Together · I started",
+    "ja": "ふたりの絵・僕から",
+    "zh-CN": "双人画 · 我先来",
+    "zh-TW": "雙人畫 · 我先來"
+  },
+  "together5": {
+    "ko": "우리 둘 · 네가 먼저",
+    "en": "Together · You started",
+    "ja": "ふたりの絵・君から",
+    "zh-CN": "双人画 · 你先来",
+    "zh-TW": "雙人畫 · 妳先來"
+  },
+  "daeunSketch4": {
+    "ko": "“왜 둘 다 입이 이렇게 커요?” 웃는 얼굴을 다시 그리려다 나도 웃음이 터졌다.",
+    "en": "“Why are our mouths so big?” I started to redraw our smiles and cracked up again.",
+    "ja": "「二人とも口が大きすぎません？」笑顔を描き直そうとしてまた吹き出した。",
+    "zh-CN": "“咱俩嘴怎么都这么大？”我正想重画笑脸，自己先笑出了声。",
+    "zh-TW": "「咱倆嘴怎麼都這麼大？」我正想重畫笑臉，自己先笑出了聲。"
+  },
+  "daeunSketch5": {
+    "ko": "내 어깨에 기대서 잠든 적 없다고 우기던 날, 나는 증거를 그려 뒀다.",
+    "en": "She insisted she’d never fallen asleep on my shoulder. I drew my evidence.",
+    "ja": "僕の肩で眠ったことなんてないと言い張るから、証拠を描いておいた。",
+    "zh-CN": "她坚持说没靠着我的肩膀睡过。我就把证据画了下来。",
+    "zh-TW": "她堅持說沒靠著我的肩膀睡過。我就把證據畫了下來。"
+  },
+  "jiyeonSketch4": {
+    "ko": "지연은 내 얼굴을, 나는 지연의 얼굴을 그렸다. 내 눈썹은 결국 내가 고쳤다.",
+    "en": "Jiyeon drew me and I drew her. I had to fix my own eyebrows.",
+    "ja": "ジヨンが僕を、僕がジヨンを描いた。僕の眉だけは自分で直した。",
+    "zh-CN": "她画我，我画她。最后我的眉毛还是自己改的。",
+    "zh-TW": "她畫我，我畫她。最後我的眉毛還是自己改的。"
+  },
+  "jiyeonSketch5": {
+    "ko": "“여기서 눈 감은 사람만 손해네.” 지연이 내 표정을 한참 들여다봤다.",
+    "en": "“I missed this part. My eyes were closed.” Jiyeon studied my face for a long time.",
+    "ja": "「目を閉じた方だけ損だね」ジヨンはしばらく僕の表情を見ていた。",
+    "zh-CN": "“闭眼的人可吃亏了。”她盯着画里我的表情看了好久。",
+    "zh-TW": "「閉眼的人可吃虧了。」她盯著畫裡我的表情看了好久。"
+  },
+  "daeunFinish0": {
+    "ko": "“됐다! 마지막 한 칸은 제가 맞혔어요.”",
+    "en": "“There! I got the last one.”",
+    "ja": "「できた！ 最後は私がつなげましたよ」",
+    "zh-CN": "“好啦！最后一块是我拼上的。”",
+    "zh-TW": "「好啦！最後一塊是我拼上的。」"
+  },
+  "daeunFinish1": {
+    "ko": "“거기까지 이어질 줄은 몰랐어요. 우리 이 길로 가요.”",
+    "en": "“I didn’t think it’d go all that way. Let’s try it.”",
+    "ja": "「そこまでつながるんですね。この道で行きましょう」",
+    "zh-CN": "“还真能连到那儿啊。咱们就走这条路吧。”",
+    "zh-TW": "「還真能連到那兒啊。咱們就走這條路吧。」"
+  },
+  "jiyeonFinish0": {
+    "ko": "“봤지? 마지막 한 번은 내가 딱 맞혔어.”",
+    "en": "“See? Nailed that last switch.”",
+    "ja": "「ほらね。最後の一押し、ぴったりでしょ」",
+    "zh-CN": "“看吧？最后一下我按得正好。”",
+    "zh-TW": "「看吧？最後一下我按得正好。」"
+  },
+  "jiyeonFinish1": {
+    "ko": "“오빠, 다 켜졌다. 잠깐만 이대로 보자.”",
+    "en": "“There they are. Let’s leave them like that for a minute.”",
+    "ja": "「全部ついたね。ちょっとこのまま見てよう」",
+    "zh-CN": "“都亮了。就这样看一会儿吧。”",
+    "zh-TW": "「都亮了。就這樣看一會兒吧。」"
+  }
+}

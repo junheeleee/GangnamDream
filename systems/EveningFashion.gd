@@ -8,11 +8,12 @@ const SHOP := {
 	"pearl":[3,189000], "midnight":[3,349000],
 }
 const GIFTS := {"daeun_fireworks":2,"daeun_sea":1,"jiyeon_home_window":1,"jiyeon_sea":3}
-const SECRET := ["nightRide","stampBook","afterRain"]
+const SECRET := ["nightRide","stampBook","afterRain","apricot","blueHour"]
 # Each recipe names an age-matched silhouette, pigment and fabric.
 # 0 jersey, 1 pinstripe, 2 windowpane, 3 rugby stripe, 4 twill, 5 fine stripe.
 const CUTS := ["unemployed","part_time","office","corporate"]
 const STREET := {
+	"apricot":[2,"ae694e",5],"blueHour":[3,"3f4a7c",2],
 	"linenBlue":[2,"6894ae",4],"kiln":[1,"8b4939",2],
 	"mint":[0,"4c8886",3],"plum":[0,"834267",5],
 	"pearl":[3,"b2967f",4],"midnight":[3,"29446a",1],

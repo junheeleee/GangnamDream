@@ -37,7 +37,7 @@
     "heavy": 3.0,
     "severe": null
   },
-  "inventory_count": 393,
+  "inventory_count": 396,
   "counts": {
     "1080p": {
       "CG": {
@@ -45,7 +45,7 @@
         "light": 95,
         "medium": 0,
         "heavy": 19,
-        "severe": 8
+        "severe": 11
       },
       "Portrait": {
         "native": 106,
@@ -68,7 +68,7 @@
         "light": 0,
         "medium": 0,
         "heavy": 95,
-        "severe": 27
+        "severe": 30
       },
       "Portrait": {
         "native": 45,
@@ -4022,6 +4022,57 @@
       },
       "band": {
         "1080p": "heavy",
+        "4k": "severe"
+      }
+    },
+    "assets/cg/life/sketch_d.png": {
+      "kind": "CG",
+      "ids": [
+        "sketch_d"
+      ],
+      "width": 1254,
+      "height": 1254,
+      "alpha": false,
+      "scale": {
+        "1080p": 3.1118,
+        "4k": 6.2237
+      },
+      "band": {
+        "1080p": "severe",
+        "4k": "severe"
+      }
+    },
+    "assets/cg/life/sketch_j.png": {
+      "kind": "CG",
+      "ids": [
+        "sketch_j"
+      ],
+      "width": 1254,
+      "height": 1254,
+      "alpha": false,
+      "scale": {
+        "1080p": 3.1118,
+        "4k": 6.2237
+      },
+      "band": {
+        "1080p": "severe",
+        "4k": "severe"
+      }
+    },
+    "assets/cg/life/sketch_pair.png": {
+      "kind": "CG",
+      "ids": [
+        "sketch_pair"
+      ],
+      "width": 1254,
+      "height": 1254,
+      "alpha": false,
+      "scale": {
+        "1080p": 3.1118,
+        "4k": 6.2237
+      },
+      "band": {
+        "1080p": "severe",
         "4k": "severe"
       }
     },

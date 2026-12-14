@@ -1,6 +1,7 @@
 extends Control
 ## One physical play surface and one input owner, including while a pattern plays.
 signal closed
+const DATE_VIEW:=preload("res://scenes/ui/SeoulDateView.gd")
 const PLAY:=preload("res://systems/SeoulFairPlay.gd")
 const ART:=preload("res://scenes/ui/SeoulFairArt.gd")
 const CITY:=PLAY.CITY
@@ -122,10 +123,28 @@ func _lobby(focus: String="start") -> void:
 	_label(PLAY.t("gold" if open else "later"),17,GOLD)
 	_button("start",PLAY.t("start"),_play.bind(false),true)
 	if open: _button("expert",PLAY.t("expert"),_play.bind(true))
+	var pid:=K.partner(week)
+	if pid!="": _button("date",CITY.M.line(pid+"Invite")+"    ·    "+DATE_VIEW.MODEL.t(pid),_date.bind(pid))
 	_button("pins",PLAY.t("case")+"     %d / 16"%PLAY.total(),_case)
 	_button("back",K.line("back"),_back)
 	legend.text=PLAY.t("visiting" if guest else "offer")
 	buttons[focus if buttons.has(focus) else "start"].grab_focus()
+
+
+func _date(pid: String) -> void:
+	if page!="lobby" or not DATE_VIEW.MODEL.present(pid,week): return
+	page="date"
+	for child in get_children():
+		remove_child(child)
+		child.queue_free()
+	buttons.clear()
+	var date:=DATE_VIEW.new()
+	date.pid=pid
+	date.district=district
+	date.week=week
+	date.stamp=stamp
+	date.closed.connect(_lobby.bind("date"))
+	add_child(date)
 
 
 func _play(expert: bool,used: bool=false) -> void:
@@ -346,7 +365,7 @@ func _move(delta: Vector2i) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if not is_visible_in_tree(): return
+	if not is_visible_in_tree() or page=="date": return
 	if event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		_back()

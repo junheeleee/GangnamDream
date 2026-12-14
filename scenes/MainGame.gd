@@ -1,4 +1,5 @@
 extends Control
+const SEOUL_DATE := preload("res://systems/SeoulDate.gd")
 const MONTH_VISITS := preload("res://systems/MonthVisits.gd")
 const VISITS := preload("res://systems/StoryVisits.gd")
 const Readout := preload("res://scenes/ui/StatusReadout.gd")
@@ -14896,12 +14897,7 @@ func _romance_partner_id() -> String:
 ## 데이트 풀만은 예식 아크(arc_daeun_wedding_day_seen)로 판정한다.
 ## 주의: daeun_married 플래그·finish_run 캐스케이드와는 무관 — 여기선 풀 선택만.
 func _romance_is_married(pid: String) -> bool:
-	var f = GameState.flags
-	if pid == "daeun":
-		return bool(f.get("arc_daeun_wedding_day_seen", false))
-	if pid == "jiyeon":
-		return bool(f.get("arc_jiyeon_wedding_gap_seen", false))
-	return false
+	return SEOUL_DATE.wedding_seen(pid)
 
 ## A branch announcement and the first working day are a month apart.
 func _jiyeon_longdist_active() -> bool:
@@ -23533,6 +23529,8 @@ func _ending_cast_epilogue(parent: Control, ending_id: String, compact: bool = f
 	elif jiyeon in ["left", "apart"]:
 		lines.append(YEAR_FIVE.line(jiyeon))
 	elif jiyeon == "together":
+		var city_memory := SEOUL_DATE.epilogue("jiyeon")
+		if city_memory!="": lines.append(city_memory)
 		var remembered := MONTH_VISITS.memory(true)
 		if remembered!="": lines.append(remembered)
 		if bad:
@@ -23551,6 +23549,8 @@ func _ending_cast_epilogue(parent: Control, ending_id: String, compact: bool = f
 	if VISITS.daeun_ended():
 		ds = "distant"
 	if VISITS.daeun_live():
+		var city_memory := SEOUL_DATE.epilogue("daeun")
+		if city_memory!="": lines.append(city_memory)
 		if good:
 			lines.append(_tr("다은은 「강남 가도 커피는 우리 집 와서 마셔」라고 했다. 그러기로 했다.", "Daeun said, \"Even in Gangnam, come drink your coffee at my place.\" I agreed."))
 		elif bad:
