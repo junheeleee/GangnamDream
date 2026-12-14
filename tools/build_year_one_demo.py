@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import sys
 import tempfile
 import zipfile
 
@@ -119,6 +120,10 @@ def build(args):
     (packages / "SHA256SUMS.txt").write_text("".join(f'{v["sha256"]}  {v["file"]}\n' for v in artifacts.values()))
     args.output.parent.mkdir(parents=True, exist_ok=True)
     os.rename(packages, args.output)
+    if sys.platform == "darwin":
+        result = subprocess.run([sys.executable, "-IB", ROOT / "tools/build_retention.py", "--after-build"])
+        if result.returncode:
+            print("빌드는 성공했지만 이전 버전 보관은 완료되지 않았습니다.", file=sys.stderr)
 
 
 if __name__ == "__main__":

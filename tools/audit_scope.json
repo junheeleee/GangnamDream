@@ -1999,6 +1999,11 @@
   ],
   "checks": [
     {
+      "tool": "tools/build_retention_self_test.py",
+      "why": "Mac 전달본 종류별 3버전, 외장 사본 대조와 실패 시 원본 보호",
+      "paths": ["tools/build_retention.py", "tools/build_retention_self_test.py", "tools/build_year_one_demo.py", "tools/build.sh"]
+    },
+    {
       "tool": "tools/run_year_one_demo.py",
       "godot": true,
       "why": "첫해 RC 새 게임 5언어 W1–W48 결산·재개·회고 컷·부재중 전화·제목 복귀",

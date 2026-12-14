@@ -722,5 +722,15 @@ case "$TARGET" in
     ;;
 esac
 
+# Published deliveries in Downloads only. Never rotate failed builds or a self-test.
+case "$TARGET" in
+  macos|macos-demo|demo|full-rc|all)
+    if [[ "$OSTYPE" == darwin* && -f "$HOME/Library/Application Support/GangnamDreamBuilds/retention.json" ]]; then
+      python3 -IB "$PROJECT_DIR/tools/build_retention.py" --after-build ||
+        echo "빌드는 성공했지만 이전 버전 보관은 완료되지 않았습니다." >&2
+    fi
+    ;;
+esac
+
 echo ""
 echo "🎉 빌드 완료"

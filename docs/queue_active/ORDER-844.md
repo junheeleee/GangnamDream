@@ -3,8 +3,7 @@
 #### [~] ORDER-844 · C6 · 본편 토대
 
 [x] [가족](../ART_AI_AUDIT.md#가족-방문과-식탁)23·소매19·연기49·동석109·상견례2·이동57×5·장소39×5. [민준](../ART_AI_AUDIT.md#컷-연결)287·머리8·CG88·연차70·171×5. 서울480·핀16·116×2·동행960·330×2·240주×2. 데모·메뉴·연락처.
-[~] 사용자 요청 · C1 · Mac 전달본 자동 보관 착수 — 만지는 파일: `tools/build_retention.py`, `tools/build_retention_self_test.py`, `tools/build.sh`, `tools/build_year_one_demo.py`, `tools/audit_scope.json`, `docs/BUILD_PIPELINE.md`, `docs/CODEX_QUEUE.md`, `docs/queue_active/ORDER-844.md`, `docs/WORK_LOG.md`, `CLAUDE.md`. 누락 의존성: `tools/order103_export/resources.txt`. 이력: `docs/queue_archive/ORDER-844-MEMORIES.md`, `docs/history/WORK_LOG_2026-12-05_day.md`.
-데모와 본편 각각 최근 세 버전을 보존한다. 외장 분리·무결성 실패·미완성 빌드에서는 맥 사본을 보호한다. 임시·실제 경로를 대조한다.
+[x] C1 [Mac 빌드 보관](../BUILD_PIPELINE.md#mac-전달본-자동-보관). 회귀 10건, 서명된 앱 사본 8개로 6개 유지·2개 이전·14파일 일치. 다음 검수 전달 후 자동 보관 내역 확인.
 
 [x] 서울두컷12·515×2·패드 실기 대기.
 

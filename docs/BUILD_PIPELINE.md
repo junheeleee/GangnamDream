@@ -5,6 +5,28 @@
 > M01~M06이다. 사용자 GO를 보존하며 공개, Next Fest, 기본 외부 테스트는
 > 해당 차선만 쓴다.
 
+## Mac 전달본 자동 보관
+
+설정한 Mac에서만 동작한다. 외장 디스크를 연결하고 최초 1회
+`python3 tools/build_retention.py --configure "/Volumes/디스크이름"`을 실행한다.
+설정은 `~/Library/Application Support/GangnamDreamBuilds/retention.json`에 저장한다.
+자동 보관을 중지하려면 해당 파일을 다른 이름으로 바꾼다. 설정을 저장할 때 파일을 옮기지 않는다.
+
+- `tools/build_year_one_demo.py`가 패키지를 발행한 뒤와 `tools/build.sh`의
+  macos, macos-demo, demo, full-rc, all 성공 뒤에 확인한다.
+  별도 검수 빌드를 전달할 때도 서명과 복사를 마친 뒤 `python3 tools/build_retention.py --after-build`를 실행한다.
+  인자 없이 실행하면 대상만 표시한다. Finder에서 직접 복사한 파일은 다음 실행 때 검사한다.
+- 다운로드 바로 아래와 `GangnamDream-`, `강남드림-`으로 시작하는 폴더 안의
+  `GangnamDream-YearOneDemo-YYYY.MM.DD.N`, `GangnamDream-Full-YYYY.MM.DD.N`을 각각 최근 세 버전까지 둔다.
+  번호는 날짜와 정수로 비교한다. 같은 버전의 앱과 플랫폼 ZIP은 함께 보관한다.
+  Mac 앱 또는 macOS ZIP이 필요하다. 불완전한 앱이나 손상된 ZIP은 정상 버전을 밀어내지 않는다.
+  대상 옆의 `.keep` 파일은 그 버전을 고정한다. 옛 StoryDemo, V2, 검수 자료와 저장 데이터는 대상에서 제외한다.
+- 등록한 외장 볼륨의 식별자를 확인한다. `GangnamDream-Builds`의 새 폴더에 상대 경로를 보존하고
+  복사본을 다시 읽어 SHA-256을 대조한 후 검증된 항목만 맥에서 제거한다.
+  사본 검사는 보관 폴더에서 `shasum -a 256 -c SHA256SUMS.txt`로 반복한다.
+  외장 미연결이나 검증 실패 시 기존 맥 파일은 유지하고 다음 빌드에서 다시 확인한다.
+  외장 사본은 계속 쌓인다. 작업 중 중단되면 새 보관 폴더에 미완성 사본이 남을 수 있다.
+
 ## 1. 빌드 flavor
 
 | Flavor | Export preset | Feature | 결과 |
