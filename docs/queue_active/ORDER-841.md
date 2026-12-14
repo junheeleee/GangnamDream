@@ -1,5 +1,8 @@
 # ORDER-841 — 연애: 다은·지연 루트 완성 기준(초안)과 측정 계획
 
+[~] 착수 — 2026-12-14 월말 만남과 부산 연락. 사용자 직접 요청. 만지는 파일: systems/{StoryVisits,MonthVisits,EveningKeepsakes,SeoulOuting,LifePaths,YearFiveChoices,LaterOutings,YearFiveFilm,ChapterStory}.gd, scenes/{MainGame,StoryMode,ui/EveningRoom,ui/SeoulGuide}.gd, autoloads/{GameState,EventManager}.gd, locale/month_visits.json, tools/MonthVisitsCheck.{gd,tscn}, CLAUDE.md와 docs/{CODEX_QUEUE,queue_active/ORDER-841,WORK_LOG,ROMANCE_SYSTEM}.md.
+- 자유시간 선택의 T3 비트로 약속을 주고받는다. 월말 방, 승차권과 기존 배경, 목소리는 서신으로, 직접 만남은 장소에서. 비용·유효기간·다음 독자는 선택 정의와 회차 기록이 소유한다. 첫 방문·누적·엔딩과 5언어, 실제 UI와 저장을 확인한다.
+
 [x] [첫해 편성·5년 실측](../queue_archive/ORDER-841-FIRST-YEAR-PACING.md)
 
 #### [~] ORDER-841 · C6 · 연애 루트 깊이

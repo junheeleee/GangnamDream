@@ -1,5 +1,7 @@
 # CODEX_QUEUE.md — Codex 작업 대기열·실행 스펙
 
+[~] [월말 만남과 부산 연락](queue_active/ORDER-841.md) · 12월 14일 사용자 지시
+
 [x] [음악](AUDIO_QA.md)
 
 [x] [첫해 경마](queue_active/ORDER-839.md)
