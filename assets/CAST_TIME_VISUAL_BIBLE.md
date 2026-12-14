@@ -72,6 +72,9 @@ breaking old saves. No time stage is serialized; it is derived from the turn.
 - At y1 a loose fringe covers much of his brow. At y3 a natural part opens a
   small gap. At y5 he sweeps the front back and shows more of his forehead.
   Keep this progression legible at wardrobe size, including the work jacket.
+- Follow the same hairline in story scenes, endings and couple photos. Match the
+  sweep to the angle of his head. Keep the fringe close to the brow in profile.
+  In a saved photo, use the week of the sitting when choosing his hairstyle.
 - Runtime families: unemployed, part-time, office, corporate and tired.
 
 ### Kim Daeun
