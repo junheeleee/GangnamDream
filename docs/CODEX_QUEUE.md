@@ -1,7 +1,5 @@
 # CODEX_QUEUE.md — Codex 작업 대기열·실행 스펙
 
-[~] [월말 만남과 부산 연락](queue_active/ORDER-841.md) · 12월 14일 사용자 지시
-
 [x] [음악](AUDIO_QA.md)
 
 [x] [첫해 경마](queue_active/ORDER-839.md)
@@ -83,7 +81,7 @@
 | 10 | [~] | ORDER-838 · 엔딩 도달·재플레이 | [838](queue_active/ORDER-838.md) | D1 18판 7결말 · D3 2회차 guardian |
 | 11 | [~] | ORDER-839 · 투자 매매 | [839](queue_active/ORDER-839.md) | 매매 손익·다음 시세 완주 · Deck·플레이어 검수 |
 | 12 | [~] | ORDER-840 · 도박 | [840](queue_active/ORDER-840.md) | 제보·자유 방문·재방문 검수 · 추격 난이도·사람 플레이 |
-| 13 | [~] | ORDER-841 · 연애 | [841](queue_active/ORDER-841.md) | 급여·과천·39주 약속·연말 기억 · M5 사람 플레이 |
+| 13 | [~] | ORDER-841 · 연애 | [841](queue_active/ORDER-841.md) | [~] 월말 만남·부산 / M5 사람 플레이 |
 | 14 | [~] | ORDER-829 · 체험판 M01~M06 품질 | [829](queue_active/ORDER-829.md) | 맥 데모 12.01.2 · 감상은 843 |
 | 15 | [~] | ORDER-157 · 본편 일본어·중국어 전체 번역 | [157](queue_active/ORDER-157.md) | 새 번역 일시 중지 |
 | 16 | [~] | ORDER-149 · 프롤로그 세 비트의 강조·리듬 | [149](queue_active/ORDER-149.md) | 출시 후 보류 · 잔여 의무는 5조건 밖 |
