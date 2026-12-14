@@ -213,10 +213,10 @@
   },
   "achievements": {
     "five_lives": {"name": "五次人生", "description": "共完成5轮人生。首尔不好闯。", "hint": "游玩5次"},
-    "first_billion": {"name": "首个一亿韩元", "description": "在一轮人生中积累了至少1亿韩元资产。", "hint": "资产达到1亿韩元"},
+    "first_billion": {"name": "首个一亿韩元", "description": "结局时净资产达到1亿韩元。", "hint": "结局时净资产达到1亿韩元。"},
     "gangnam_dream": {"name": "GANGNAM DREAM", "description": "达成GANGNAM DREAM结局。分不清是梦还是现实。", "hint": "达成GANGNAM DREAM结局"},
     "survived_burnout": {"name": "倦怠过来人", "description": "跌到过谷底。经历了职业倦怠或精神崩溃结局。", "hint": "职业倦怠／精神崩溃结局"},
-    "startup_exit": {"name": "成功退出", "description": "成功完成初创公司退出。二十岁就签下上亿韩元的合同。", "hint": "达成初创公司退出结局"},
+    "startup_exit": {"name": "成功退出", "description": "达成出售创业公司的结局。", "hint": "达成出售创业公司的结局。"},
     "political_fix": {"name": "信息的力量", "description": "靠政治概念股大赚了一笔。这世道，有门路的人才能吃到肉。", "hint": "达成政治主题结局"},
     "stable_life": {"name": "小确幸", "description": "选择了平凡而稳定的生活。这也是勇气。", "hint": "稳定生活／平凡生活结局"},
     "investment_master": {"name": "投资高手", "description": "让投资成为五年来最重要的本领。比起猜中市场，学会了如何活下来。", "hint": "达成投资大师结局"},
@@ -227,6 +227,14 @@
     "kept_evidence": {"name": "留下的理由", "description": "当面对质时，亲手拿出了那些没有丢弃、一直留着的东西。", "hint": "有些东西，是为了决定性的那一刻留下的"},
     "drawer_truth": {"name": "抽屉里的真相", "description": "有些事，只有制作人员名单结束后才能看见。她从一开始就知道。", "hint": "一言不发，直到最后——直到最后的最后"},
     "dawn_people": {"name": "凌晨的人们", "description": "有五次，在属于她的时刻醒着。凌晨还醒着的人，会认出彼此。", "hint": "她的时间，和别人流得不一样"},
+    "first_pay": {"name": "亲手挣的钱", "description": "完成首次打工所在月份的结算。", "hint": "完成首次打工所在月份的结算。"},
+    "month_clear": {"name": "这个月够了", "description": "同一个月的四周生活费都付清了。", "hint": "同一个月的四周生活费都付清了。"},
+    "hand_over": {"name": "轮到我来教了", "description": "第一次在自己的店里迎来伙伴。", "hint": "第一次在自己的店里迎来伙伴。"},
+    "second_place": {"name": "两处灯火", "description": "在同一行业扩大了自己的生意。", "hint": "在同一行业扩大了自己的生意。"},
+    "paid_profit": {"name": "账户里的净收益", "description": "卖出股票，扣除手续费后仍有盈利。", "hint": "卖出股票，扣除手续费后仍有盈利。"},
+    "cash_out": {"name": "请兑换筹码", "description": "离开旌善赌场时本次净收益为正。", "hint": "离开旌善赌场时本次净收益为正。"},
+    "first_look": {"name": "镜子前", "description": "同时穿戴已解锁的服装和眼镜。", "hint": "同时穿戴已解锁的服装和眼镜。"},
+    "seoul_album": {"name": "首尔十二景", "description": "在首尔漫步，保存十二张不同的照片。", "hint": "在首尔漫步，保存十二张不同的照片。"},
     "fifth_slot": {"name": "第五格", "description": "在至少3个年度里每周上班5次，累计达到96周，走完了5年。", "hint": "填满过五格的人，也知道何时该擦掉一格。"}
   },
   "clues": {

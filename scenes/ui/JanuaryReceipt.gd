@@ -1,4 +1,6 @@
 extends Control
+const ROOM := preload("res://scenes/ui/EveningRoom.gd")
+const K := preload("res://systems/EveningKeepsakes.gd")
 const Readout := preload("res://scenes/ui/StatusReadout.gd")
 
 signal note_chosen(index: int)
@@ -37,6 +39,10 @@ var journal_opening: Label
 var note_error: Label
 var memories: Array[String] = []
 var live_cash := ""
+var now: Label
+var room_button: Button
+var room: ROOM
+var starting_cash := 0.0
 var holdings: Array[Dictionary] = []
 var holdings_button: Button
 var month_number: int = 1
@@ -152,8 +158,10 @@ func _ready() -> void:
 			var value := UIStyle.make_label(cash_causes[source], 19, UIStyle.C_TEXT_PRIMARY, false, HORIZONTAL_ALIGNMENT_RIGHT)
 			value.clip_text = false
 			sources.add_child(value)
-	if not live_cash.is_empty():
-		sheet.add_child(UIStyle.make_wrap_label(live_cash, 19, Readout.Brand.GOLD.to_html()))
+	starting_cash = GameState.money
+	now = UIStyle.make_wrap_label(live_cash, 19, Readout.Brand.GOLD.to_html())
+	now.visible = not live_cash.is_empty()
+	sheet.add_child(now)
 	if not next_cash.is_empty():
 		Readout._line(sheet, Vector2(0, 1))
 		var forecast := Readout.row(sheet, 14)
@@ -199,21 +207,38 @@ func _ready() -> void:
 		for button in [continue_button, details_button, holdings_button]:
 			button.focus_neighbor_top = button.get_path_to(reserve_button)
 		reserve_button.focus_neighbor_bottom = reserve_button.get_path_to(continue_button)
+	var evening := HBoxContainer.new()
+	evening.add_theme_constant_override("separation",16)
+	column.add_child(evening)
+	var broker: Button
 	if offer_broker:
-		var broker := Button.new()
+		broker = Button.new()
 		broker.name = "OpenBrokerage"
 		broker.text = preload("res://systems/YearOneFilm.gd").line("month_visit")
 		broker.custom_minimum_size.y = 48
-		column.add_child(broker)
+		broker.size_flags_horizontal = SIZE_EXPAND_FILL
+		evening.add_child(broker)
 		broker.pressed.connect(func(): broker_requested.emit())
-		for button in [continue_button, details_button, holdings_button]:
-			button.focus_neighbor_bottom = button.get_path_to(broker)
 		broker.focus_neighbor_top = broker.get_path_to(continue_button)
+	room_button = Button.new()
+	room_button.name = "OpenRoom"
+	room_button.text = K.line("room")+"   ·   "+K.line("walk")
+	room_button.size_flags_horizontal = SIZE_EXPAND_FILL
+	room_button.custom_minimum_size.y = 48
+	evening.add_child(room_button)
+	room_button.pressed.connect(_open_room.bind(column))
 	journal_button = Button.new()
 	journal_button.text = preload("res://systems/YearOneFilm.gd").line("month_journal")
 	journal_button.custom_minimum_size.y = 48
 	journal_button.visible = not memories.is_empty() or not afterword.is_empty() or not notebook_return.is_empty()
 	row.add_child(journal_button)
+	for control in [continue_button, details_button, holdings_button, journal_button]:
+		var dest := broker if offer_broker and control in [continue_button,details_button] else room_button
+		control.focus_neighbor_bottom = control.get_path_to(dest)
+	room_button.focus_neighbor_top = room_button.get_path_to(holdings_button if offer_broker else continue_button)
+	if offer_broker:
+		broker.focus_neighbor_right = broker.get_path_to(room_button)
+		room_button.focus_neighbor_left = room_button.get_path_to(broker)
 	var journal := _build_record_page(true)
 	add_child(journal)
 	var journal_back := journal.find_child("AccountBack", true, false) as Button
@@ -248,6 +273,21 @@ func _ready() -> void:
 	holdings_button.focus_neighbor_left = holdings_button.get_path_to(details_button)
 	continue_button.focus_neighbor_right = continue_button.get_path_to(details_button)
 	details_button.focus_neighbor_left = details_button.get_path_to(continue_button)
+
+
+func _open_room(column: Control) -> void:
+	if is_instance_valid(room) or not column.is_visible_in_tree(): return
+	column.hide()
+	room = ROOM.new()
+	room.week = closing_turn
+	room.stamp = "%d  ·  %s" % [calendar_year,_month_title(clampi(month_number,1,12))]
+	room.finished.connect(func():
+		if starting_cash != GameState.money:
+			now.text = preload("res://systems/YearOneFilm.gd").line("month_now")+"  "+LocaleManager.format_whole_won(roundi(GameState.money))
+			now.show()
+		column.show()
+		room_button.grab_focus())
+	add_child(room)
 
 
 func _build_record_page(journal: bool) -> PanelContainer:

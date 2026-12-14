@@ -301,9 +301,14 @@ func load_meta():
 		data["achievements"] = sanitized
 		save_meta()
 
-func save_meta():
+func save_meta() -> bool:
 	var file = FileAccess.open(meta_save_path(), FileAccess.WRITE)
-	file.store_string(JSON.stringify(data, "\t"))
+	if file == null: return false
+	var written := file.store_string(JSON.stringify(data, "\t"))
+	file.flush()
+	var ok := written and file.get_error() == OK
+	file.close()
+	return ok
 
 func meta_save_path() -> String:
 	return BUILD_FLAVOR.meta_path()
@@ -636,7 +641,9 @@ func unlock_achievement(achievement_id: String) -> bool:
 	if not achievements.has(achievement_id):
 		achievements.append(achievement_id)
 		data["achievements"] = achievements
-		save_meta()
+		if not save_meta():
+			achievements.erase(achievement_id)
+			return false
 		# 이번 런 해금 목록에 추가
 		if not _new_this_run["achievements"].has(achievement_id):
 			_new_this_run["achievements"].append(achievement_id)
@@ -990,9 +997,18 @@ func record_run(summary):
 		data["beat_addiction_ever"] = true
 		unlock_achievement("beat_addiction")
 	# 히든 업적 "사계" — 한 런에서 계절 스페셜 데이트 4종(벚꽃·바다·불꽃·첫눈)을 모두 경험
-	if int(rf.get("last_cherry_date_year", 0)) > 0 and int(rf.get("last_sea_date_year", 0)) > 0 \
-			and int(rf.get("last_fireworks_date_year", 0)) > 0 and int(rf.get("last_snow_date_year", 0)) > 0:
-		unlock_achievement("four_seasons")
+	for partner in ["daeun", "jiyeon"]:
+		var seasons := int(rf.get("season_dates_by_partner", {}).get(partner, 0))
+		# Older runs may have the dated story entries but no per-partner mask.
+		var ids := ["arc_season_cherry_", "arc_season_sea_", "arc_season_fireworks_", "arc_season_snow_"]
+		for row in GameState.event_log:
+			var event_id: String = str(row.get("event_id", ""))
+			if not event_id.ends_with("_"+partner): continue
+			var at := ids.find(event_id.trim_suffix(partner))
+			if at >= 0: seasons |= 1 << at
+		if seasons == 15:
+			unlock_achievement("four_seasons")
+			break
 	# 히든 업적 "증거 제출" — 대면 장면에서 간직한 유물을 스스로 꺼내 보임(역전재판식 제시)
 	if rf.get("presented_artifact_correct", false):
 		unlock_achievement("kept_evidence")

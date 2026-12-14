@@ -271,10 +271,10 @@ const ITEM_TEXT_EN := {
 
 const ACHIEVEMENT_TEXT_EN := {
 	"five_lives": {"name": "Five Lives", "description": "Completed five total runs. Seoul is not easy.", "hint": "Play 5 runs"},
-	"first_billion": {"name": "First KRW 100M", "description": "Reached at least KRW 100M in assets during one run.", "hint": "Reach KRW 100M assets"},
+	"first_billion": {"name": "First KRW 100M", "description": "Finished a run with net assets of at least KRW 100 million.", "hint": "Finished a run with net assets of at least KRW 100 million."},
 	"gangnam_dream": {"name": "Gangnam Dream", "description": "Reached the Gangnam Dream ending. Dream or reality?", "hint": "Reach the Gangnam Dream ending"},
 	"survived_burnout": {"name": "Burnout Survivor", "description": "Hit bottom and lived through a burnout or mental break ending.", "hint": "Burnout / mental break ending"},
-	"startup_exit": {"name": "Successful Exit", "description": "Pulled off a startup exit. A massive contract before forty.", "hint": "Reach the startup exit ending"},
+	"startup_exit": {"name": "Successful Exit", "description": "Reached the ending in which you sold your startup.", "hint": "Reached the ending in which you sold your startup."},
 	"political_fix": {"name": "Power of Information", "description": "Profited from a political theme. The world belongs to those who know.", "hint": "Reach the political theme ending"},
 	"stable_life": {"name": "Small Certain Happiness", "description": "Chose an ordinary but stable life. That takes courage too.", "hint": "Stable or ordinary life ending"},
 	"investment_master": {"name": "Investment Master", "description": "Made investing the defining craft of five years. Learned to survive the market, not merely guess it.", "hint": "Reach the investment master ending"},
@@ -285,6 +285,14 @@ const ACHIEVEMENT_TEXT_EN := {
 	"kept_evidence": {"name": "What He Kept", "description": "At the moment of reckoning, drew out something he'd never thrown away — of his own will.", "hint": "Some things are kept for a decisive moment"},
 	"drawer_truth": {"name": "The Truth in the Drawer", "description": "Some things only show after the credits end. She had known from the very beginning.", "hint": "Never say it, to the very end — and past the end"},
 	"dawn_people": {"name": "Dawn People", "description": "Awake in her hours, five times. People awake at dawn recognize each other.", "hint": "Her time flows differently from everyone else's"},
+	"first_pay": {"name": "Earned by Hand", "description": "Closed a month after completing a shift.", "hint": "Closed a month after completing a shift."},
+	"month_clear": {"name": "Covered for the Month", "description": "Covered living costs for all four weeks of a month.", "hint": "Covered living costs for all four weeks of a month."},
+	"hand_over": {"name": "My Turn to Teach", "description": "Welcomed a coworker to my own business.", "hint": "Welcomed a coworker to my own business."},
+	"second_place": {"name": "Two Lights On", "description": "Expanded the business in the same line of work.", "hint": "Expanded the business in the same line of work."},
+	"paid_profit": {"name": "After Fees", "description": "Sold shares at a profit after fees.", "hint": "Sold shares at a profit after fees."},
+	"cash_out": {"name": "Cash Me Out", "description": "Left Jeongseon Casino with a net gain.", "hint": "Left Jeongseon Casino with a net gain."},
+	"first_look": {"name": "In the Mirror", "description": "Wore unlocked clothes and glasses together.", "hint": "Wore unlocked clothes and glasses together."},
+	"seoul_album": {"name": "Twelve Frames of Seoul", "description": "Kept twelve different photos from walks in Seoul.", "hint": "Kept twelve different photos from walks in Seoul."},
 	"fifth_slot": {"name": "The Fifth Square", "description": "Finished five years with 96 five-shift weeks across at least three years.", "hint": "Fill all five squares often enough and you learn when to erase one."},
 }
 

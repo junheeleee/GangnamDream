@@ -1008,6 +1008,12 @@ func _full_story_record_month_cash_closing(snap: Dictionary) -> void:
 	if found_partial_start and bool(snap.get("subsidy", false)):
 		view["pending"]["settlement_subsidy"] = GameState.INITIAL_SETTLEMENT_SUBSIDY
 	var first_activity_turn := first_turn if complete_month else baseline_turn + 1
+	var trip := preload("res://systems/SeoulOuting.gd").expenses(first_activity_turn, GameState.turn)
+	if trip > 0:
+		view["pending"]["seoul_cost"] = trip
+	var gifts := preload("res://systems/EveningKeepsakes.gd").expenses(first_activity_turn, GameState.turn)
+	if gifts > 0:
+		view["pending"]["wardrobe_cost"] = gifts
 	var activity_receipts: Dictionary = FULL_STORY_FLOW.snapshot().get("activity_receipts", {})
 	view["pending"]["activity_cash"] = _month_activity_cash(activity_receipts, first_activity_turn, GameState.turn)
 	var trade_legs := {}
@@ -1185,6 +1191,7 @@ func _save_payday_visit() -> void:
 		_payday_broker.save_warning.show()
 	else:
 		_payday_broker.save_warning.hide()
+		_payday_broker.commit_awards()
 
 
 func _return_from_payday_visit() -> void:
@@ -17530,6 +17537,12 @@ func _date_milestone_id(pid: String, dc: int) -> String:
 ## 연 1회 가드: flags["last_<season>_date_year"]에 발동 연도를 기록·비교(코드가 독자).
 ## 지연 원거리 기간엔 sea(부산 해운대 — 그녀가 거기 있다)만 성립, 나머지 시즌은 스킵.
 ## id를 문자열 리터럴로 반환해 감사(죽은 아크 검사)가 배선을 인식하게 한다.
+func _record_season(pid: String, bit: int) -> void:
+	var dates: Dictionary = GameState.flags.get("season_dates_by_partner", {})
+	dates[pid] = int(dates.get(pid, 0)) | bit
+	GameState.flags["season_dates_by_partner"] = dates
+
+
 func _season_date_id(pid: String) -> String:
 	var f = GameState.flags
 	var m: int = GameState.month
@@ -17538,6 +17551,7 @@ func _season_date_id(pid: String) -> String:
 	# 봄 — 벚꽃 (4월). 발동부에서 tint 분기: 어두운 민준(stage<=-1)이면 벚꽃이 회색으로 보인다(dik가 독자).
 	if m == 4 and int(f.get("last_cherry_date_year", 0)) != y and not longdist:
 		GameState.flags["last_cherry_date_year"] = y
+		_record_season(pid, 1)
 		if GameState.moral_stage() <= -1:
 			GameState.flags["cherry_grey_view"] = true
 		else:
@@ -17546,14 +17560,17 @@ func _season_date_id(pid: String) -> String:
 	# 여름 — 바다 (7~8월). 지연=부산 해운대 홈그라운드라 원거리 기간과도 정합.
 	if (m == 7 or m == 8) and int(f.get("last_sea_date_year", 0)) != y:
 		GameState.flags["last_sea_date_year"] = y
+		_record_season(pid, 2)
 		return "arc_season_sea_daeun" if pid == "daeun" else "arc_season_sea_jiyeon"
 	# 가을 — 여의도 불꽃축제 (9~10월)
 	if (m == 9 or m == 10) and int(f.get("last_fireworks_date_year", 0)) != y and not longdist:
 		GameState.flags["last_fireworks_date_year"] = y
+		_record_season(pid, 4)
 		return "arc_season_fireworks_daeun" if pid == "daeun" else "arc_season_fireworks_jiyeon"
 	# 겨울 — 첫눈 (12월)
 	if m == 12 and int(f.get("last_snow_date_year", 0)) != y and not longdist:
 		GameState.flags["last_snow_date_year"] = y
+		_record_season(pid, 8)
 		return "arc_season_snow_daeun" if pid == "daeun" else "arc_season_snow_jiyeon"
 	return ""
 
@@ -23867,6 +23884,14 @@ func _month_cash_causes(snap: Dictionary) -> Dictionary:
 	lines[_tr("대출 이자", "Loan interest")] = -float(snap["loan_interest"])
 	var activity_cash: Dictionary = snap.get("activity_cash", {})
 	var other_cash := float(snap["other_cash"])
+	var trip := int(snap.get("seoul_cost", 0))
+	if trip > 0:
+		lines[preload("res://systems/SeoulOuting.gd").line("cost")] = -trip
+		other_cash += trip
+	var gifts := int(snap.get("wardrobe_cost", 0))
+	if gifts > 0:
+		lines[preload("res://systems/EveningKeepsakes.gd").line("giftCost")] = -gifts
+		other_cash += gifts
 	var living: Dictionary = snap.get("living", {})
 	if not living.is_empty():
 		lines[LIVING.line("paid")] = int(living.earned)
@@ -24111,6 +24136,7 @@ func _show_january_receipt(confirm: Button, snap: Dictionary, cash_lines: Dictio
 	if is_instance_valid(old):
 		modal_layer.remove_child(old)
 		old.queue_free()
+	preload("res://systems/EveningKeepsakes.gd").collect(closing_turn)
 	var receipt := preload("res://scenes/ui/JanuaryReceipt.gd").new()
 	receipt.month_number = int(snap["month"])
 	receipt.closing_turn = closing_turn

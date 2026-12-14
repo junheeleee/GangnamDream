@@ -187,12 +187,16 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 | 다은 엔딩 | `assets/cg/ending_with_daeun_v1.png` | PASS-A | 라면/물 정확히 2인분, 상호 시선, 가까운 손, 작은 집의 존엄 통과. |
 | 안정적인 성공 엔딩 | `assets/cg/ending_stable_success_v1.png` | PASS-A | 38세 민준·소형 서울 집·뒤집힌 휴대폰 1대·조용한 안도·비럭셔리 공간과 실제 엔딩 크롭 통과. |
 
+### 12월 14일 서울·다은 교체분
+
+독립 검수 에이전트 visual_review가 최종 파일 6장, 다은 비교표 15컷, 한국어 1280×800 지도와 성수·명동 화면을 확인했다. 이번 6행의 PASS-B와 해시는 이 범위의 에이전트 검수 기록이다. 과거 사람 판단은 새 파일로 이월하지 않았다. 다은과 대화창의 실제 조합 및 다른 언어의 원어민 검수는 포함하지 않는다. 명동의 가판대 가림과 성수 인용문의 줄바꿈은 검수 뒤 UI에서 조정했다.
+
 ## 전수 판정표
 
 | Kind | Asset | Registry IDs | Raster | Alpha | Hash | Verdict | Review |
 |---|---|---|---:|:---:|:---:|:---:|---|
 | CG | `assets/cg/story/notebook_first_line_v1.png` | `cg_notebook_first_line` | 1586x992 | no | `797bff60ee90` | PASS-B | Codex · KO 수첩 문단/첫 청구서 1280×800 대조. 오른쪽 검은 관절등과 왼쪽 침구, 첫 줄의 오른손 펜끝을 확인. |
-| Portrait | `assets/characters/npc_daeun_regular_offduty_v1.png` | `daeun_regular_offduty` | 1024x1536 | yes | `24d7188524df` | PASS-B | ORDER-547 비저자 원본/KO·EN 두 크기 크롭: 동일 얼굴·남색 사복·투명 경계. native KO 선택0 한정 확인. |
+| Portrait | `assets/characters/npc_daeun_regular_offduty_v1.png` | `daeun_regular_offduty` | 1024x1536 | yes | `12d60a9b1419` | PASS-B | 12/14 비저자 에이전트 · 남색 니트와 청바지, 웃음 컷의 머리 비율과 주머니 경계 대조. |
 | Background | `assets/backgrounds/convenience_store_afternoon_v1.png` | `convenience_afternoon` | 1586x992 | no | `0b2c0d1cbdbf` | PASS-B | ORDER-547 비저자 원본/KO·EN 크롭: 오후 실내·익명 직원·동선. native KO 본문 확인. |
 | Background | `assets/backgrounds/convenience_store_exterior_afternoon_v1.png` | `convenience_afternoon_exterior` | 1586x992 | no | `ffe34676416a` | PASS-B | ORDER-547 비저자 원본/KO·EN 크롭: 동일 가게·마른 오후·붉은 의자. native KO 본문/결과 전 확인. |
 | CG | `assets/cg/romance/daeun_regular_bunsik_v1.png` | `cg_daeun_regular_bunsik` | 1280x800 | no | `0177d05c5e0a` | PASS-A | Codex · KO 편의점 정면은 본인 왼쪽 핀, 분식집은 오른쪽 귀 위 모발. 36×27px 밖은 원본 픽셀과 일치. |
@@ -421,6 +425,9 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 | Background | `assets/backgrounds/goshiwon_shared_washbasin_v1.png` | `goshiwon_shared_washbasin` | 1584x990 | no | `52e30cbb8e5e` | PASS-B | M07 선택1 세면 구간만. 같은 고시원 문틀과 타일, 성인 높이 도기 세면대와 물줄기, 거울 속 인물·주방·날씨 없음. |
 | Background | `assets/backgrounds/gym_interior.png` | `exercise`, `gym` | 1280x800 | no | `0a35a04d00b8` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
 | Background | `assets/backgrounds/hagwon_street.png` | `hagwon_street` | 1672x941 | no | `e3700c446b37` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
+| Background | `assets/backgrounds/seoul_trip_map.png` | `trip_map` | 1586x992 | no | `3443524cbe4a` | PASS-B | 12/14 비저자 에이전트 · 강·도로와 네 지명의 대비, 선택 표시. 이동용 약도. |
+| Background | `assets/backgrounds/seoul_trip_myeongdong.png` | `trip_myeongdong` | 1586x992 | no | `bac08563dc0a` | PASS-B | 12/14 비저자 에이전트 · 노점·군중의 원근과 반사광. 남산타워와 음식은 오른쪽에 있다. |
+| Background | `assets/backgrounds/seoul_trip_seongsu.png` | `trip_seongsu` | 1586x992 | no | `f59000d059d3` | PASS-B | 12/14 비저자 에이전트 · 벽돌·가죽 진열장·골목의 원근과 석양. |
 | Background | `assets/backgrounds/seoul_subway_transfer_passage_v1.png` | `seoul_subway_transfer_passage` | 1584x990 | no | `cf2ff1c14e0d` | PASS-B | W57 환승 통로. 성인 눈높이, 비켜설 벽 쪽 공간, 원경 통행인 3명. 객차·개찰구·역명·주연 없음. |
 | Background | `assets/backgrounds/seoul_subway_commuters_w57_v1.png` | `seoul_subway_commuters_w57` | 1584x990 | no | `5f2051da41be` | PASS-B | W57 승차 이후와 W161의 달리는 객차. 닫힌 열차, 기존 좌석·손잡이, 익명 통근객. |
 | Background | `assets/backgrounds/seoul_subway_stopped_w161_v1.png` | `seoul_subway_stopped_w161` | 1584x990 | no | `8e5d2b80ffc8` | PASS-B | W161 정차 두 위치만. 같은 승객·객실, 진입 가능한 열린 문과 노란 점자블록. 독립 원화 검수; 실화면 별도. |
@@ -562,8 +569,8 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 | CG | `assets/cg/romance/family_table.png` | `cg_romance_family_table` | 1280x800 | no | `bc100cb3e411` | REPAIRED-A | 한정식집에서 다은·민준의 옷과 두 사람 몫의 수저·물잔·시선을 확인. |
 | CG | `assets/cg/romance/married_dinner.png` | `cg_romance_married_dinner` | 1280x800 | no | `c9a48ac03768` | PASS-A | 다은의 니트 옷과 민준의 셔츠, 식탁 위 계란말이와 손의 원근을 확인. |
 | CG | `assets/cg/romance/married_window.png` | `cg_romance_married_window` | 1280x800 | no | `e433e77b5c98` | PASS-A | 신혼집 소파의 솔기, 지연이 거둔 눈과 민준의 자세를 확인. |
-| Portrait | `assets/characters/npc_daeun_date_laugh.png` | `daeun_date_laugh` | 1024x1536 | yes | `9f2726e2aecc` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
-| Portrait | `assets/characters/npc_daeun_family.png` | `daeun_family` | 1024x1536 | yes | `44613c1afadb` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
+| Portrait | `assets/characters/npc_daeun_date_laugh.png` | `daeun_date_laugh` | 1024x1536 | yes | `7cbd0beba8be` | PASS-B | 12/14 비저자 에이전트 · 눈매·턱선, 입가의 손과 교차한 팔. |
+| Portrait | `assets/characters/npc_daeun_family.png` | `daeun_family` | 1024x1536 | yes | `ac9007f80b8d` | PASS-B | 12/14 비저자 에이전트 · 머리핀, 이목구비, 어깨 경사와 모은 손. |
 | Portrait | `assets/characters/npc_daeun_home_glow.png` | `daeun_home_glow` | 1024x1536 | yes | `cf4767cc3e25` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
 | Portrait | `assets/characters/npc_daeun_home_hurt.png` | `daeun_home_hurt` | 1024x1536 | yes | `f5193e272e74` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
 | Portrait | `assets/characters/npc_daeun_office.png` | `daeun_office` | 1024x1536 | yes | `901193bd9ad4` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
@@ -574,4 +581,6 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 | Portrait | `assets/characters/npc_daeun_home_calculator.png` | `daeun_home_calculator` | 1024x1536 | yes | `c67d1eadb701` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
 | Portrait | `assets/characters/npc_daeun_venue_relief.png` | `daeun_venue_relief` | 1024x1536 | yes | `25e3722acb84` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
 
-Inventory: 95 CG / 104 portraits / 161 backgrounds / 360 total.
+Inventory: 113 CG / 106 portraits / 165 backgrounds / 384 total.
+
+2026-12-14 개발본 ImageRegistry의 경로 기준이다. 위 전수표는 366행이다. 화면용 보조 그림 한 장을 포함하고, 사진용 시트 18장과 서울 활동용 시트 한 장은 별도다. 서울 활동 4개와 연인 사진 24컷은 실제 게임에서 시트의 각 영역을 따로 불러온다.

@@ -30,6 +30,7 @@ var session: Control
 var buttons := {}
 var entry_cash := 0.0
 var entry_week := 0
+var pending_awards: Array[String] = []
 var visit_number := 0
 var owns_pause := false
 var save_warning: Label
@@ -405,7 +406,18 @@ func _end_visit(key: String, area: Control) -> void:
 		_leave()
 
 
+# Keep exact visit results until the wallet has reached a durable checkpoint.
+func commit_awards() -> void:
+	for id in pending_awards:
+		MetaProgression.unlock_achievement(id)
+	pending_awards.clear()
+
+
 func _post_visit(key: String, result: Dictionary) -> void:
+	var venue := str(SETTLEMENT.FREE_VENUES.get(key, "trading_floor"))
+	var prize := preload("res://systems/EveningKeepsakes.gd").visit_award(venue, result)
+	if not prize.is_empty() and prize not in pending_awards:
+		pending_awards.append(prize)
 	preload("res://systems/YearThreeChoices.gd").record_free_visit(key, int(result.get("rounds", 0)))
 	if key == "casino" and int(result.get("rounds", 0)) > 0:
 		GameState.flags["free_casino_rounds"] = int(GameState.flags.get("free_casino_rounds", 0)) + int(result.rounds)

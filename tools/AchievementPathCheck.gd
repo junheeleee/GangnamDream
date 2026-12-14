@@ -1,8 +1,16 @@
 extends Node
-## 16개 업적의 카탈로그·번역·실제 해금 경로를 실행한다.
+## 24개 업적의 카탈로그·번역·실제 해금 경로를 실행한다.
 
 const MainGameScript = preload("res://scenes/MainGame.gd")
 const EXPECTED_IDS: Array[String] = [
+	"first_pay",
+	"month_clear",
+	"hand_over",
+	"second_place",
+	"paid_profit",
+	"cash_out",
+	"first_look",
+	"seoul_album",
 	"beat_addiction",
 	"dawn_people",
 	"fifth_slot",
@@ -43,6 +51,7 @@ func _ready() -> void:
 	_check_summary_paths()
 	_check_flag_paths()
 	_check_direct_hidden_paths()
+	_check_evening()
 	_restore_meta_file()
 	LocaleManager.language = _original_language
 	DataRegistry.reload()
@@ -51,7 +60,7 @@ func _ready() -> void:
 			push_error("ACHIEVEMENT_PATH_CHECK_FAIL " + failure)
 		get_tree().quit(1)
 		return
-	print("ACHIEVEMENT_PATH_CHECK_OK catalog=16 paths=16 hidden=5")
+	print("ACHIEVEMENT_PATH_CHECK_OK catalog=24 paths=24 hidden=5")
 	get_tree().quit(0)
 
 func _restore_meta_file() -> void:
@@ -103,7 +112,7 @@ func _check_catalog_contract() -> void:
 	_assert_id_set("hidden achievement contract", HIDDEN_IDS, ["four_seasons", "kept_evidence", "drawer_truth", "dawn_people", "fifth_slot"])
 
 	var game = MainGameScript.new()
-	for lang in ["ko", "en"]:
+	for lang in ["ko", "en", "ja", "zh-CN", "zh-TW"]:
 		LocaleManager.language = lang
 		DataRegistry.reload()
 		for achievement_id in EXPECTED_IDS:
@@ -268,3 +277,55 @@ func _assert_id_set(label: String, actual_values: Array, expected_values: Array)
 
 func _fail(message: String) -> void:
 	_failures.append(message)
+
+const KEEPSAKES := preload("res://systems/EveningKeepsakes.gd")
+
+
+func _check_evening() -> void:
+	_reset_progression()
+	var game := MainGameScript.new()
+	game._record_season("daeun",3)
+	game._record_season("jiyeon",12)
+	MetaProgression.record_run({})
+	_assert_id_set("seasons with two people",_unlocked_ids(),[])
+	for season in ["fireworks","snow"]:
+		GameState.event_log.append({"event_id":"arc_season_"+season+"_daeun"})
+	MetaProgression.record_run({})
+	_assert_id_set("seasons from legacy events",_unlocked_ids(),["four_seasons"])
+	game.free()
+	_reset_progression()
+	var weeks := {}
+	for i in range(1,5):
+		weeks[str(i)] = {"settled":true,"short":false,"worked":1,"earned":1}
+	GameState.flags.living_weeks = weeks
+	KEEPSAKES.collect(3)
+	_assert_id_set("before closing",_unlocked_ids(),[])
+	KEEPSAKES.collect(4)
+	_assert_id_set("first month",_unlocked_ids(),["first_pay","month_clear"])
+	KEEPSAKES.PRINTS.keep("storeJoin")
+	KEEPSAKES.PRINTS.keep("storeSecond")
+	KEEPSAKES.collect(4)
+	var old := ["first_pay","month_clear","hand_over","second_place"]
+	_assert_id_set("business prints",_unlocked_ids(),old)
+	if KEEPSAKES.visit_award("jeongseon_casino",{"net":0,"rounds":1}) != "" or KEEPSAKES.visit_award("jeongseon_casino",{"net":8,"rounds":0}) != "":
+		_fail("non-winning or empty visit")
+	var fill := {"side":"sell","profit":2,"cost_estimated":true}
+	var sale := {"trade_book":{"orders":[fill]}}
+	if KEEPSAKES.visit_award("trading_floor",sale) != "": _fail("estimated gain")
+	fill.cost_estimated = false
+	var broker := preload("res://scenes/ui/FreeActivities.gd").new()
+	broker.pending_awards.append(KEEPSAKES.visit_award("trading_floor",sale))
+	broker.pending_awards.append(KEEPSAKES.visit_award("jeongseon_casino",{"net":1,"rounds":1}))
+	_assert_id_set("unsaved visit",_unlocked_ids(),old)
+	broker.commit_awards()
+	broker.commit_awards()
+	broker.balance.free()
+	broker.free()
+	if not KEEPSAKES.dress("part_time","ink"): _fail("earned outfit")
+	for id in KEEPSAKES.SUBJECTS:
+		if not KEEPSAKES.photograph(id,KEEPSAKES.SUBJECTS[id]): _fail("photo "+id)
+		if KEEPSAKES.walk_ids().size() == 11:
+			KEEPSAKES.photograph(id,KEEPSAKES.SUBJECTS[id])
+			if "seoul_album" in _unlocked_ids(): _fail("duplicate photo")
+		if KEEPSAKES.walk_ids().size() == 12 and "seoul_album" not in _unlocked_ids(): _fail("twelfth photo")
+	_assert_id_set("evening",_unlocked_ids(),old+["paid_profit","cash_out","first_look","seoul_album"])

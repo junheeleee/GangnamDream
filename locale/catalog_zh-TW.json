@@ -290,9 +290,9 @@
       "hint": "遊玩5次"
     },
     "first_billion": {
-      "name": "第一億韓元",
-      "description": "在一輪人生中，資產達到1億韓元以上。",
-      "hint": "資產達到1億韓元"
+      "name": "首個一億韓元",
+      "description": "結局時淨資產達到1億韓元。",
+      "hint": "結局時淨資產達到1億韓元。"
     },
     "gangnam_dream": {
       "name": "GANGNAM DREAM",
@@ -305,9 +305,9 @@
       "hint": "職業倦怠／精神崩潰結局"
     },
     "startup_exit": {
-      "name": "成功出場",
-      "description": "新創公司成功出場。20歲，簽下上億韓元的契約。",
-      "hint": "達成新創出場結局"
+      "name": "成功退出",
+      "description": "達成出售新創公司的結局。",
+      "hint": "達成出售新創公司的結局。"
     },
     "political_fix": {
       "name": "情報的力量",
@@ -358,6 +358,46 @@
       "name": "凌晨的人們",
       "description": "在她的時間裡，醒著待過五次。凌晨醒著的人，認得出彼此。",
       "hint": "她的時間，流得和別人不一樣"
+    },
+    "first_pay": {
+      "name": "親手賺的錢",
+      "description": "完成第一次打工當月的結算。",
+      "hint": "完成第一次打工當月的結算。"
+    },
+    "month_clear": {
+      "name": "這個月夠了",
+      "description": "同一個月的四週生活費都付清了。",
+      "hint": "同一個月的四週生活費都付清了。"
+    },
+    "hand_over": {
+      "name": "輪到我教人了",
+      "description": "第一次在自己的店裡迎來夥伴。",
+      "hint": "第一次在自己的店裡迎來夥伴。"
+    },
+    "second_place": {
+      "name": "兩處燈火",
+      "description": "在同一行業擴展了自己的事業。",
+      "hint": "在同一行業擴展了自己的事業。"
+    },
+    "paid_profit": {
+      "name": "帳戶裡的淨收益",
+      "description": "賣出股票，扣除手續費後仍有獲利。",
+      "hint": "賣出股票，扣除手續費後仍有獲利。"
+    },
+    "cash_out": {
+      "name": "請兌換籌碼",
+      "description": "離開旌善賭場時本次淨收益為正。",
+      "hint": "離開旌善賭場時本次淨收益為正。"
+    },
+    "first_look": {
+      "name": "鏡子前",
+      "description": "同時穿戴已解鎖的服裝和眼鏡。",
+      "hint": "同時穿戴已解鎖的服裝和眼鏡。"
+    },
+    "seoul_album": {
+      "name": "首爾十二景",
+      "description": "漫步首爾，留存十二張不同的照片。",
+      "hint": "漫步首爾，留存十二張不同的照片。"
     },
     "fifth_slot": {
       "name": "第五格",

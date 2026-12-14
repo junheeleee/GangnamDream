@@ -289,6 +289,9 @@ const BACKGROUNDS = {
 	"winter_street_bungeoppang": "res://assets/backgrounds/winter_bungeoppang_stall.png",
 	"year2_winter_street_night": "res://assets/backgrounds/year2_winter_last_night.png",
 	"pojangmacha":       "res://assets/backgrounds/pojangmacha.png",
+	"trip_map": "res://assets/backgrounds/seoul_trip_map.png",
+	"trip_myeongdong": "res://assets/backgrounds/seoul_trip_myeongdong.png",
+	"trip_seongsu": "res://assets/backgrounds/seoul_trip_seongsu.png",
 	"hangang_riverside": "res://assets/backgrounds/hangang_riverside_walk.png",
 	"year3_hangang_winter_night": "res://assets/backgrounds/year3_hangang_winter_night.png",
 	"namsan_tower":      "res://assets/backgrounds/namsan_tower_view.png",
@@ -417,6 +420,13 @@ const FALLBACK_BG = "res://assets/backgrounds/goshiwon_room.png"
 # ── CG (감정적 클라이맥스 전체화면) ────────────────────────────
 ## Four independent keepsakes per sheet. Never offer the full sheet as a CG.
 const LIFE_PRINTS = {
+	"trip_details": "res://assets/backgrounds/seoul_trip_details.png",
+	"duet_d1": "res://assets/cg/life/duet_d1.png",
+	"duet_d2": "res://assets/cg/life/duet_d2.png",
+	"duet_d3": "res://assets/cg/life/duet_d3.png",
+	"duet_j1": "res://assets/cg/life/duet_j1.png",
+	"duet_j2": "res://assets/cg/life/duet_j2.png",
+	"duet_j3": "res://assets/cg/life/duet_j3.png",
 	"objects": "res://assets/cg/life/objects.png",
 	"letters": "res://assets/cg/life/letters.png",
 	"work": "res://assets/cg/life/work.png",

@@ -37,15 +37,15 @@
     "heavy": 3.0,
     "severe": null
   },
-  "inventory_count": 375,
+  "inventory_count": 385,
   "counts": {
     "1080p": {
       "CG": {
         "native": 0,
         "light": 95,
         "medium": 0,
-        "heavy": 12,
-        "severe": 0
+        "heavy": 13,
+        "severe": 6
       },
       "Portrait": {
         "native": 106,
@@ -56,7 +56,7 @@
       },
       "Background": {
         "native": 1,
-        "light": 161,
+        "light": 164,
         "medium": 0,
         "heavy": 0,
         "severe": 0
@@ -68,7 +68,7 @@
         "light": 0,
         "medium": 0,
         "heavy": 95,
-        "severe": 12
+        "severe": 19
       },
       "Portrait": {
         "native": 45,
@@ -81,7 +81,7 @@
         "native": 1,
         "light": 0,
         "medium": 0,
-        "heavy": 161,
+        "heavy": 164,
         "severe": 0
       }
     }
@@ -2392,6 +2392,74 @@
         "4k": "heavy"
       }
     },
+    "assets/backgrounds/seoul_trip_details.png": {
+      "kind": "CG",
+      "ids": [
+        "trip_details"
+      ],
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "scale": {
+        "1080p": 2.533,
+        "4k": 5.066
+      },
+      "band": {
+        "1080p": "heavy",
+        "4k": "severe"
+      }
+    },
+    "assets/backgrounds/seoul_trip_map.png": {
+      "kind": "Background",
+      "ids": [
+        "trip_map"
+      ],
+      "width": 1586,
+      "height": 992,
+      "alpha": false,
+      "scale": {
+        "1080p": 1.2106,
+        "4k": 2.4212
+      },
+      "band": {
+        "1080p": "light",
+        "4k": "heavy"
+      }
+    },
+    "assets/backgrounds/seoul_trip_myeongdong.png": {
+      "kind": "Background",
+      "ids": [
+        "trip_myeongdong"
+      ],
+      "width": 1586,
+      "height": 992,
+      "alpha": false,
+      "scale": {
+        "1080p": 1.2106,
+        "4k": 2.4212
+      },
+      "band": {
+        "1080p": "light",
+        "4k": "heavy"
+      }
+    },
+    "assets/backgrounds/seoul_trip_seongsu.png": {
+      "kind": "Background",
+      "ids": [
+        "trip_seongsu"
+      ],
+      "width": 1586,
+      "height": 992,
+      "alpha": false,
+      "scale": {
+        "1080p": 1.2106,
+        "4k": 2.4212
+      },
+      "band": {
+        "1080p": "light",
+        "4k": "heavy"
+      }
+    },
     "assets/backgrounds/showhome_reception.png": {
       "kind": "Background",
       "ids": [
@@ -3580,6 +3648,108 @@
       },
       "band": {
         "1080p": "heavy",
+        "4k": "severe"
+      }
+    },
+    "assets/cg/life/duet_d1.png": {
+      "kind": "CG",
+      "ids": [
+        "duet_d1"
+      ],
+      "width": 1254,
+      "height": 1254,
+      "alpha": false,
+      "scale": {
+        "1080p": 3.1118,
+        "4k": 6.2237
+      },
+      "band": {
+        "1080p": "severe",
+        "4k": "severe"
+      }
+    },
+    "assets/cg/life/duet_d2.png": {
+      "kind": "CG",
+      "ids": [
+        "duet_d2"
+      ],
+      "width": 1254,
+      "height": 1254,
+      "alpha": false,
+      "scale": {
+        "1080p": 3.1118,
+        "4k": 6.2237
+      },
+      "band": {
+        "1080p": "severe",
+        "4k": "severe"
+      }
+    },
+    "assets/cg/life/duet_d3.png": {
+      "kind": "CG",
+      "ids": [
+        "duet_d3"
+      ],
+      "width": 1254,
+      "height": 1254,
+      "alpha": false,
+      "scale": {
+        "1080p": 3.1118,
+        "4k": 6.2237
+      },
+      "band": {
+        "1080p": "severe",
+        "4k": "severe"
+      }
+    },
+    "assets/cg/life/duet_j1.png": {
+      "kind": "CG",
+      "ids": [
+        "duet_j1"
+      ],
+      "width": 1254,
+      "height": 1254,
+      "alpha": false,
+      "scale": {
+        "1080p": 3.1118,
+        "4k": 6.2237
+      },
+      "band": {
+        "1080p": "severe",
+        "4k": "severe"
+      }
+    },
+    "assets/cg/life/duet_j2.png": {
+      "kind": "CG",
+      "ids": [
+        "duet_j2"
+      ],
+      "width": 1254,
+      "height": 1254,
+      "alpha": false,
+      "scale": {
+        "1080p": 3.1118,
+        "4k": 6.2237
+      },
+      "band": {
+        "1080p": "severe",
+        "4k": "severe"
+      }
+    },
+    "assets/cg/life/duet_j3.png": {
+      "kind": "CG",
+      "ids": [
+        "duet_j3"
+      ],
+      "width": 1254,
+      "height": 1254,
+      "alpha": false,
+      "scale": {
+        "1080p": 3.1118,
+        "4k": 6.2237
+      },
+      "band": {
+        "1080p": "severe",
         "4k": "severe"
       }
     },

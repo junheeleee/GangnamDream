@@ -26,6 +26,7 @@ func _ready() -> void:
 	_check_contract()
 	_check_paths()
 	_check_fifth()
+	_check_seoul()
 	await _release_audio_for_exit()
 	for failure in _failures: push_error(failure)
 	if _failures.is_empty():
@@ -340,3 +341,74 @@ func _check_fifth() -> void:
 		GameState.flags.job_started_turn = 185
 		_expect(PATHS._career_return(216,999999).is_empty(),"old employer "+job)
 	print("FIFTH_CHECKED years=2/3 weeks=95/96 locales=5 careers=15 roles=3")
+
+const CITY := preload("res://systems/SeoulOuting.gd")
+const TRIP_GAME := preload("res://scenes/ui/SeoulChallenge.gd")
+const KEEPSAKES := preload("res://systems/EveningKeepsakes.gd")
+
+
+func _check_seoul() -> void:
+	reset_life(121)
+	MetaProgression.data.erase(KEEPSAKES.KEY)
+	var initial_cash: float = GameState.money
+	_expect(not CITY.purchase(0,120) and not CITY.purchase(-1,120),"payment outside settlement")
+	_expect(not CITY.record(0,1,100) and not CITY.record(0,0,101),"skip locked level or exceed cap")
+	_expect(CITY.record(0,0,59) and CITY.stamps()==0,"premature stamp")
+	for index in 4:
+		for level in 3:
+			var game := TRIP_GAME.new()
+			game.setup(index,level)
+			add_child(game)
+			var scores := []
+			game.scored.connect(func(points: int): scores.append(points))
+			game.start()
+			game.start()
+			if index==3:
+				for cell in 9:
+					if game.solution & (1<<cell):
+						game.cursor = cell
+						game.confirm()
+			else:
+				for action in game.total:
+					if index==0:
+						game.progress = 1
+						game.lane = game.order[game.step]
+						game._process(0)
+					else:
+						if index==1: game.progress = game.target
+						else: game.lane = game.order[game.step]
+						game.confirm()
+			game.confirm()
+			_expect(not game.active and scores==[100],"unsolvable or duplicate finish %d/%d" % [index,level])
+			game.free()
+			_expect(CITY.record(index,level,100) and CITY.record(index,level,40) and CITY.best(index,level)==100,"high score overwritten")
+			_expect(CITY.rank_count(index)==level+1 and CITY.stamps()==index+1,"level or stamp count")
+			_expect(("seoulMap" in KEEPSAKES.album())==(index==3),"postcard threshold")
+	_expect(KEEPSAKES.pin("seoulMap") and not KEEPSAKES.pin("unearned"),"invalid pin")
+	_expect(GameState.turn==121 and GameState.money==initial_cash,"replays consumed time or money")
+	GameState.flags[CITY.BOOK] = {"120":{"river":4500,"tower":6500},"124":{"market":3500}}
+	_expect(CITY.expenses(117,120)==0 and CITY.expenses(121,124)==11000 and CITY.expenses(125,128)==3500,"wrong month for trip bill")
+	reset_life(121)
+	MetaProgression.load_meta()
+	_expect(CITY.stamps()==4 and KEEPSAKES.pinned()=="seoulMap" and CITY.expenses(121,124)==0,"replay ownership")
+	_expect(not KEEPSAKES.photograph("bridge",Vector2(NAN,0)) and not KEEPSAKES.photograph("none",Vector2.ZERO),"accepted bad shot")
+	for key in KEEPSAKES.SUBJECTS: KEEPSAKES.photograph(key,KEEPSAKES.SUBJECTS[key])
+	_expect(KEEPSAKES.walk_ids().size()==16,"unreachable camera target")
+	for pid in ["daeun","jiyeon"]:
+		var looks := KEEPSAKES.styles(pid)
+		_expect(not KEEPSAKES.choose(pid,looks[0]),"wardrobe before relationship")
+		GameState.flags[pid+"_romance_started"] = true
+		_expect(not KEEPSAKES.choose(pid,looks[1]) and not KEEPSAKES.buy(pid,looks[1],120),"gift without checkout")
+		var receipts := {}
+		for id in looks:
+			if KEEPSAKES.PRICES.has(id): receipts[id] = {"turn":121,"amount":KEEPSAKES.PRICES[id]}
+		GameState.flags[KEEPSAKES.PURCHASES] = receipts
+		for id in looks:
+			_expect(KEEPSAKES.choose(pid,id),"invalid outfit "+id)
+			for pose in 2:
+				_expect(KEEPSAKES.print_for(pid,id,pose)!=null and KEEPSAKES.pair_photo(pid,id,pose,120),"missing photo "+id)
+				_expect(KEEPSAKES.memory(pid,id).get("pose",-1)==pose,"lost pose")
+			_expect(not KEEPSAKES.pair_photo(pid,id,2,120) and not KEEPSAKES.pair_photo(pid,id,0,121),"bad pose or week")
+		GameState.flags["daeun_let_her_go" if pid=="daeun" else "jiyeon_left"] = true
+		_expect(KEEPSAKES.partner()=="" and KEEPSAKES.memory(pid,looks[0]).is_empty(),"stale relationship")
+	print("SEOUL_CHECKED stages=12 photos=16 poses=24")

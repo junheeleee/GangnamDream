@@ -1,0 +1,877 @@
+{
+  "room": {
+    "ko": "내 방",
+    "en": "My room",
+    "ja": "自分の部屋",
+    "zh-CN": "我的房间",
+    "zh-TW": "我的房間"
+  },
+  "evening": {
+    "ko": "이달의 마지막 저녁",
+    "en": "The last evening of the month",
+    "ja": "今月最後の夜",
+    "zh-CN": "本月的最后一晚",
+    "zh-TW": "本月的最後一晚"
+  },
+  "pause": {
+    "ko": "다음 달로 넘어가려면 월말 정산 화면으로 돌아가세요.",
+    "en": "Return to the month-end summary to move on to the next month.",
+    "ja": "次の月に進むには、月末の精算画面に戻ってください。",
+    "zh-CN": "返回月末结算页面即可进入下个月。",
+    "zh-TW": "請回到月底結算畫面，再進入下個月。"
+  },
+  "wardrobe": {
+    "ko": "옷장",
+    "en": "Wardrobe",
+    "ja": "クローゼット",
+    "zh-CN": "衣柜",
+    "zh-TW": "衣櫃"
+  },
+  "walk": {
+    "ko": "서울 지도",
+    "en": "Seoul map",
+    "ja": "ソウル地図",
+    "zh-CN": "首尔地图",
+    "zh-TW": "首爾地圖"
+  },
+  "album": {
+    "ko": "사진첩",
+    "en": "Photo album",
+    "ja": "アルバム",
+    "zh-CN": "相册",
+    "zh-TW": "相簿"
+  },
+  "back": {
+    "ko": "돌아가기",
+    "en": "Back",
+    "ja": "戻る",
+    "zh-CN": "返回",
+    "zh-TW": "返回"
+  },
+  "bill": {
+    "ko": "정산으로 돌아가기",
+    "en": "Back to summary",
+    "ja": "精算に戻る",
+    "zh-CN": "返回结算",
+    "zh-TW": "回到結算"
+  },
+  "wear": {
+    "ko": "이대로 입기",
+    "en": "Wear this",
+    "ja": "これにする",
+    "zh-CN": "穿上这套",
+    "zh-TW": "換上這套"
+  },
+  "worn": {
+    "ko": "착용 중",
+    "en": "Wearing",
+    "ja": "着用中",
+    "zh-CN": "已穿戴",
+    "zh-TW": "已穿戴"
+  },
+  "preview": {
+    "ko": "입어 보기",
+    "en": "Try it on",
+    "ja": "試着",
+    "zh-CN": "试穿",
+    "zh-TW": "試穿"
+  },
+  "auto": {
+    "ko": "평소 차림",
+    "en": "Everyday look",
+    "ja": "いつもの服",
+    "zh-CN": "日常穿搭",
+    "zh-TW": "日常穿搭"
+  },
+  "unemployed": {
+    "ko": "편한 옷",
+    "en": "Off duty",
+    "ja": "普段着",
+    "zh-CN": "休闲装",
+    "zh-TW": "休閒服"
+  },
+  "part_time": {
+    "ko": "작업복",
+    "en": "Workwear",
+    "ja": "作業着",
+    "zh-CN": "工作服",
+    "zh-TW": "工作服"
+  },
+  "office": {
+    "ko": "출근복",
+    "en": "Office wear",
+    "ja": "通勤服",
+    "zh-CN": "通勤装",
+    "zh-TW": "通勤裝"
+  },
+  "corporate": {
+    "ko": "정장",
+    "en": "Tailored suit",
+    "ja": "スーツ",
+    "zh-CN": "西装",
+    "zh-TW": "西裝"
+  },
+  "none": {
+    "ko": "안경 벗기",
+    "en": "No glasses",
+    "ja": "眼鏡なし",
+    "zh-CN": "不戴眼镜",
+    "zh-TW": "不戴眼鏡"
+  },
+  "ink": {
+    "ko": "검은 뿔테",
+    "en": "Black frames",
+    "ja": "黒縁眼鏡",
+    "zh-CN": "黑框眼镜",
+    "zh-TW": "黑框眼鏡"
+  },
+  "amber": {
+    "ko": "호박색 선글라스",
+    "en": "Amber shades",
+    "ja": "琥珀色のサングラス",
+    "zh-CN": "琥珀色墨镜",
+    "zh-TW": "琥珀色墨鏡"
+  },
+  "silver": {
+    "ko": "은테 안경",
+    "en": "Silver frames",
+    "ja": "銀縁眼鏡",
+    "zh-CN": "银框眼镜",
+    "zh-TW": "銀框眼鏡"
+  },
+  "gold": {
+    "ko": "금테 선글라스",
+    "en": "Gold sunglasses",
+    "ja": "金縁のサングラス",
+    "zh-CN": "金框墨镜",
+    "zh-TW": "金框墨鏡"
+  },
+  "style": {
+    "ko": "고른 옷과 안경은 새 게임을 시작해도 그대로 착용해요.",
+    "en": "You’ll keep wearing this outfit and glasses in new games.",
+    "ja": "新しいゲームでも選んだ服と眼鏡を引き継ぎます。",
+    "zh-CN": "开始新游戏后也会保留这套穿搭。",
+    "zh-TW": "開始新遊戲後也會保留這套穿搭。"
+  },
+  "part_timeHint": {
+    "ko": "알바비를 받으면 그달 말에 열려요.",
+    "en": "Finish a shift and reach month-end.",
+    "ja": "初めてバイト代をもらった月の精算で解放。",
+    "zh-CN": "第一次领到打工工资后，月底结算时解锁。",
+    "zh-TW": "第一次領到打工薪水後，月底結算時解鎖。"
+  },
+  "officeHint": {
+    "ko": "회사에 다니면 그달 말에 열려요.",
+    "en": "Close a month with an office job.",
+    "ja": "会社に勤めて月末の精算をする。",
+    "zh-CN": "在公司上班后完成月末结算。",
+    "zh-TW": "在公司上班後完成月底結算。"
+  },
+  "corporateHint": {
+    "ko": "동료를 고용하거나 사업을 확장해 보세요. 순자산 1억 원 이상으로 엔딩을 봐도 열려요.",
+    "en": "Hire a coworker, expand a business or end a run with ₩100M in net assets.",
+    "ja": "仲間を雇うか事業を広げる。純資産1億ウォンでのエンディングでも可。",
+    "zh-CN": "雇用伙伴、扩展业务，或结局时净资产达到1亿韩元。",
+    "zh-TW": "僱用夥伴、擴展事業，或結局時淨資產達到1億韓元。"
+  },
+  "inkHint": {
+    "ko": "한 달 동안 매주 생활비를 빠짐없이 내세요.",
+    "en": "Cover living costs for all four weeks of a month.",
+    "ja": "ひと月の4週間、生活費を切らさない。",
+    "zh-CN": "同一个月的四周都付清生活费。",
+    "zh-TW": "同一個月的四週都付清生活費。"
+  },
+  "amberHint": {
+    "ko": "사진 산책에서 서로 다른 사진을 4장 찍으세요.",
+    "en": "Take four different photos on your walks.",
+    "ja": "ソウルの違う風景を4枚撮る。",
+    "zh-CN": "在首尔拍下四种不同景物。",
+    "zh-TW": "在首爾拍下四種不同景物。"
+  },
+  "silverHint": {
+    "ko": "주식을 팔아 수수료를 뺀 뒤에도 수익을 내세요.",
+    "en": "Sell a stock for a profit after fees.",
+    "ja": "手数料を引いても利益の残る株を売る。",
+    "zh-CN": "卖出股票，扣除手续费后仍有盈利。",
+    "zh-TW": "賣出股票，扣除手續費後仍有獲利。"
+  },
+  "goldHint": {
+    "ko": "정선 카지노에서 돈을 따고 나오세요.",
+    "en": "Leave Jeongseon Casino with a net gain.",
+    "ja": "旌善のカジノで勝ち越して帰る。",
+    "zh-CN": "离开旌善赌场时本次净收益为正。",
+    "zh-TW": "離開旌善賭場時本次淨收益為正。"
+  },
+  "empty": {
+    "ko": "산책하며 찍은 사진과 이야기 속 기념사진이 여기에 모여요.",
+    "en": "Photos from your walks and story moments will appear here.",
+    "ja": "散歩中に撮った写真や物語の記念写真がここに集まります。",
+    "zh-CN": "散步时拍的照片和剧情纪念照会保存在这里。",
+    "zh-TW": "散步時拍的照片和劇情紀念照都會收在這裡。"
+  },
+  "frame": {
+    "ko": "내 방에 걸기",
+    "en": "Frame in my room",
+    "ja": "部屋に飾る",
+    "zh-CN": "挂在房间里",
+    "zh-TW": "掛在房間裡"
+  },
+  "remove": {
+    "ko": "액자에서 빼기",
+    "en": "Unframe",
+    "ja": "額から外す",
+    "zh-CN": "从相框取下",
+    "zh-TW": "從相框取下"
+  },
+  "framed": {
+    "ko": "내 방의 사진",
+    "en": "On my wall",
+    "ja": "部屋の写真",
+    "zh-CN": "房间里的照片",
+    "zh-TW": "房裡的照片"
+  },
+  "pick": {
+    "ko": "무엇을 찍을지 골라 보세요.",
+    "en": "Choose a detail to photograph.",
+    "ja": "撮りたい風景を選ぶ。",
+    "zh-CN": "选一个想拍的景物。",
+    "zh-TW": "選一個想拍的景物。"
+  },
+  "aim": {
+    "ko": "화면을 누르거나 방향키로 초점을 맞추세요.",
+    "en": "Point at the scene or use the arrow keys to aim.",
+    "ja": "撮りたい場所を押すか、矢印キーで移動。",
+    "zh-CN": "点击画面或用方向键移动焦点。",
+    "zh-TW": "點選畫面或用方向鍵移動焦點。"
+  },
+  "aimPad": {
+    "ko": "왼쪽 스틱이나 방향키로 초점을 맞추세요.",
+    "en": "Aim with the left stick or D-pad.",
+    "ja": "左スティックか方向キーで移動。",
+    "zh-CN": "用左摇杆或方向键移动焦点。",
+    "zh-TW": "用左搖桿或方向鍵移動焦點。"
+  },
+  "shoot": {
+    "ko": "찍기",
+    "en": "Shoot",
+    "ja": "撮る",
+    "zh-CN": "拍照",
+    "zh-TW": "拍照"
+  },
+  "again": {
+    "ko": "다시 찍기",
+    "en": "Retake",
+    "ja": "撮り直す",
+    "zh-CN": "重拍",
+    "zh-TW": "重拍"
+  },
+  "miss": {
+    "ko": "조금 더 가운데로 옮겨 보세요.",
+    "en": "Bring it closer to the center.",
+    "ja": "もう少し真ん中へ。",
+    "zh-CN": "再往中心移一点。",
+    "zh-TW": "再往中心移一點。"
+  },
+  "found": {
+    "ko": "초점이 맞았어요",
+    "en": "In focus",
+    "ja": "ピントが合った",
+    "zh-CN": "已对焦",
+    "zh-TW": "已對焦"
+  },
+  "save": {
+    "ko": "사진첩에 담기",
+    "en": "Keep this shot",
+    "ja": "アルバムへ",
+    "zh-CN": "放入相册",
+    "zh-TW": "放入相簿"
+  },
+  "kept": {
+    "ko": "사진첩에 저장했어요.",
+    "en": "Photo saved.",
+    "ja": "アルバムに入れた。",
+    "zh-CN": "已收入相册。",
+    "zh-TW": "已收入相簿。"
+  },
+  "hint": {
+    "ko": "힌트",
+    "en": "Hint",
+    "ja": "ヒント",
+    "zh-CN": "提示",
+    "zh-TW": "提示"
+  },
+  "error": {
+    "ko": "저장하지 못했어요. 다시 시도해 주세요.",
+    "en": "Couldn’t save. Please try again.",
+    "ja": "保存できませんでした。もう一度お試しください。",
+    "zh-CN": "保存失败，请重试。",
+    "zh-TW": "儲存失敗，請再試一次。"
+  },
+  "street_day": {
+    "ko": "동네 골목",
+    "en": "Side street",
+    "ja": "路地裏",
+    "zh-CN": "街巷",
+    "zh-TW": "街巷"
+  },
+  "subway": {
+    "ko": "지하철",
+    "en": "Subway",
+    "ja": "地下鉄",
+    "zh-CN": "地铁",
+    "zh-TW": "捷運"
+  },
+  "hangang_riverside": {
+    "ko": "한강",
+    "en": "Han River",
+    "ja": "漢江",
+    "zh-CN": "汉江",
+    "zh-TW": "漢江"
+  },
+  "cafe": {
+    "ko": "창가 자리",
+    "en": "Café window",
+    "ja": "窓際の席",
+    "zh-CN": "咖啡馆窗边",
+    "zh-TW": "咖啡館窗邊"
+  },
+  "street_rainy": {
+    "ko": "비 오는 밤",
+    "en": "Rainy night",
+    "ja": "雨の夜",
+    "zh-CN": "雨夜",
+    "zh-TW": "雨夜"
+  },
+  "gangnam_night": {
+    "ko": "강남대로",
+    "en": "Gangnam-daero",
+    "ja": "江南大路",
+    "zh-CN": "江南大路",
+    "zh-TW": "江南大路"
+  },
+  "scooter": {
+    "ko": "세워 둔 오토바이",
+    "en": "Parked scooter",
+    "ja": "停めたバイク",
+    "zh-CN": "停放的摩托车",
+    "zh-TW": "停著的機車"
+  },
+  "van": {
+    "ko": "흰 차의 앞유리",
+    "en": "White van’s windshield",
+    "ja": "白い車のフロントガラス",
+    "zh-CN": "白车的挡风玻璃",
+    "zh-TW": "白車的擋風玻璃"
+  },
+  "seat": {
+    "ko": "왼쪽의 빈자리",
+    "en": "Empty seat on the left",
+    "ja": "左の空席",
+    "zh-CN": "左边的空座",
+    "zh-TW": "左邊的空位"
+  },
+  "door": {
+    "ko": "다음 칸으로 가는 문",
+    "en": "Door to the next car",
+    "ja": "隣の車両への扉",
+    "zh-CN": "通往下一节车厢的门",
+    "zh-TW": "通往下一節車廂的門"
+  },
+  "bridge": {
+    "ko": "물 위를 가르는 다리",
+    "en": "Bridge across the river",
+    "ja": "川を渡る橋",
+    "zh-CN": "跨江的桥",
+    "zh-TW": "跨江的橋"
+  },
+  "bench": {
+    "ko": "가로등 아래 벤치",
+    "en": "Bench under the lamp",
+    "ja": "街灯の下のベンチ",
+    "zh-CN": "路灯下的长椅",
+    "zh-TW": "路燈下的長椅"
+  },
+  "lamp": {
+    "ko": "창가에 매달린 전등",
+    "en": "Hanging café light",
+    "ja": "窓際の吊り灯",
+    "zh-CN": "窗边的吊灯",
+    "zh-TW": "窗邊的吊燈"
+  },
+  "cup": {
+    "ko": "남겨진 커피 한 잔",
+    "en": "A cup left behind",
+    "ja": "残されたコーヒー",
+    "zh-CN": "留下的一杯咖啡",
+    "zh-TW": "留下的一杯咖啡"
+  },
+  "porch": {
+    "ko": "골목 왼쪽의 노란 벽등",
+    "en": "Yellow wall lamp on the left",
+    "ja": "左の黄色い壁灯",
+    "zh-CN": "左边的黄色壁灯",
+    "zh-TW": "左邊的黃色壁燈"
+  },
+  "reflection": {
+    "ko": "물에 번진 파란 불빛",
+    "en": "Blue light on wet pavement",
+    "ja": "路面ににじむ青い光",
+    "zh-CN": "积水中的蓝光",
+    "zh-TW": "積水中的藍光"
+  },
+  "red": {
+    "ko": "빨간 신호등",
+    "en": "Red traffic light",
+    "ja": "赤信号",
+    "zh-CN": "红灯",
+    "zh-TW": "紅燈"
+  },
+  "cars": {
+    "ko": "오른쪽 차선의 승용차",
+    "en": "Cars in the right lane",
+    "ja": "右車線の車",
+    "zh-CN": "右侧车道的轿车",
+    "zh-TW": "右側車道的轎車"
+  },
+  "daeun": {
+    "ko": "다은의 옷장",
+    "en": "Daeun’s wardrobe",
+    "ja": "ダウンのクローゼット",
+    "zh-CN": "Daeun的衣柜",
+    "zh-TW": "Daeun的衣櫃"
+  },
+  "jiyeon": {
+    "ko": "지연의 옷장",
+    "en": "Jiyeon’s wardrobe",
+    "ja": "ジヨンのクローゼット",
+    "zh-CN": "Jiyeon的衣柜",
+    "zh-TW": "Jiyeon的衣櫃"
+  },
+  "giftCost": {
+    "ko": "옷 선물",
+    "en": "Clothing gift",
+    "ja": "服の贈り物",
+    "zh-CN": "服装礼物",
+    "zh-TW": "服裝禮物"
+  },
+  "give": {
+    "ko": "선물하기",
+    "en": "Give as a gift",
+    "ja": "贈る",
+    "zh-CN": "赠送",
+    "zh-TW": "贈送"
+  },
+  "decline": {
+    "ko": "다시 고르기",
+    "en": "Keep looking",
+    "ja": "選び直す",
+    "zh-CN": "再看看",
+    "zh-TW": "再看看"
+  },
+  "giftWarn": {
+    "ko": "지금 결제한 금액은 다음 달 정산에 표시돼요. 다음 회차에도 같은 사람과 사귀면 다시 입을 수 있어요.",
+    "en": "You’ll pay now. The gift appears on next month’s statement. Date her again in another playthrough and she can wear it again.",
+    "ja": "代金は今支払い、来月の明細に載ります。次の周回でも同じ相手と付き合えば、また着てもらえます。",
+    "zh-CN": "现在付款，费用会列在下个月的账单上。新一轮游戏中与她交往后仍可穿这套衣服。",
+    "zh-TW": "現在付款，費用會列在下個月的帳單上。新一輪遊戲中再和她交往，她還能穿這套衣服。"
+  },
+  "available": {
+    "ko": "지금 쓸 수 있는 돈",
+    "en": "Available now",
+    "ja": "今使えるお金",
+    "zh-CN": "当前可用",
+    "zh-TW": "目前可用"
+  },
+  "after": {
+    "ko": "결제 후",
+    "en": "After purchase",
+    "ja": "購入後",
+    "zh-CN": "付款后",
+    "zh-TW": "付款後"
+  },
+  "short": {
+    "ko": "잔액이 부족해요.",
+    "en": "Not enough available cash.",
+    "ja": "今使えるお金が足りない。",
+    "zh-CN": "当前可用余额不足。",
+    "zh-TW": "目前可用餘額不足。"
+  },
+  "pair": {
+    "ko": "둘만의 사진관",
+    "en": "Photo studio",
+    "ja": "ふたりの写真館",
+    "zh-CN": "双人照相馆",
+    "zh-TW": "雙人照相館"
+  },
+  "pairGuide": {
+    "ko": "사진 두 장 중 한 장을 골라 보세요. 촬영용 의상은 이야기 속 장면에 영향을 주지 않아요.",
+    "en": "Pick one of the two photos. Studio outfits don’t change what you wear in story scenes.",
+    "ja": "写真を2枚から1枚選んでください。撮影用の衣装は物語の場面には反映されません。",
+    "zh-CN": "请从两张照片中选一张。拍照用的服装不会影响剧情中的穿着。",
+    "zh-TW": "請從兩張照片中挑一張。拍照用的服裝不會影響劇情中的穿著。"
+  },
+  "pairSave": {
+    "ko": "이 사진 간직하기",
+    "en": "Keep this print",
+    "ja": "この一枚を残す",
+    "zh-CN": "保存合影",
+    "zh-TW": "保存合照"
+  },
+  "pairReplace": {
+    "ko": "기존 사진 교체",
+    "en": "Replace print",
+    "ja": "写真を入れ替える",
+    "zh-CN": "替换合影",
+    "zh-TW": "替換合照"
+  },
+  "pairSee": {
+    "ko": "간직한 사진",
+    "en": "Saved print",
+    "ja": "残した写真",
+    "zh-CN": "已存合影",
+    "zh-TW": "已存合照"
+  },
+  "pairNew": {
+    "ko": "새로 찍기",
+    "en": "New portrait",
+    "ja": "撮り直す",
+    "zh-CN": "重新拍摄",
+    "zh-TW": "重新拍攝"
+  },
+  "tryLook": {
+    "ko": "사진을 찍을 때 입을 옷을 골라 보세요.",
+    "en": "Pick an outfit for the photo studio.",
+    "ja": "ふたりの写真館で着る服を選ぶ。",
+    "zh-CN": "选择双人照相馆的服装。",
+    "zh-TW": "選擇雙人照相館的服裝。"
+  },
+  "riverSet": {
+    "ko": "한강에서 다리와 벤치를 모두 찍으세요.",
+    "en": "Photograph the bridge and bench by the Han.",
+    "ja": "漢江で橋とベンチを撮る。",
+    "zh-CN": "拍下汉江的桥和长椅。",
+    "zh-TW": "拍下漢江的橋和長椅。"
+  },
+  "trainSet": {
+    "ko": "지하철에서 빈자리와 문을 모두 찍으세요.",
+    "en": "Photograph the empty seat and door on the subway.",
+    "ja": "地下鉄で空席と扉を撮る。",
+    "zh-CN": "拍下地铁空座和车门。",
+    "zh-TW": "拍下捷運空位和車門。"
+  },
+  "eightSet": {
+    "ko": "사진 산책에서 서로 다른 사진을 8장 모으세요.",
+    "en": "Collect eight different Seoul photos.",
+    "ja": "ソウル散歩の写真を8枚集める。",
+    "zh-CN": "收集八张首尔散步照片。",
+    "zh-TW": "收集八張首爾散步照片。"
+  },
+  "daeun_hometown_warm": {
+    "ko": "연두색 셔츠",
+    "en": "Sage overshirt",
+    "ja": "若草色のシャツ",
+    "zh-CN": "浅绿衬衫",
+    "zh-TW": "淺綠襯衫"
+  },
+  "daeun_office": {
+    "ko": "올리브 블라우스",
+    "en": "Olive blouse",
+    "ja": "オリーブのブラウス",
+    "zh-CN": "橄榄绿衬衣",
+    "zh-TW": "橄欖綠襯衫"
+  },
+  "daeun_first_snow": {
+    "ko": "와인색 코트",
+    "en": "Wine red coat",
+    "ja": "ワイン色のコート",
+    "zh-CN": "酒红大衣",
+    "zh-TW": "酒紅大衣"
+  },
+  "daeun_namsan": {
+    "ko": "카키 더플코트",
+    "en": "Khaki duffle coat",
+    "ja": "カーキのダッフル",
+    "zh-CN": "卡其色牛角扣外套",
+    "zh-TW": "卡其色牛角扣外套"
+  },
+  "daeun_amusement": {
+    "ko": "데님 재킷",
+    "en": "Denim jacket",
+    "ja": "デニムジャケット",
+    "zh-CN": "牛仔夹克",
+    "zh-TW": "牛仔外套"
+  },
+  "daeun_home_glow": {
+    "ko": "장밋빛 니트",
+    "en": "Rose wrap knit",
+    "ja": "ローズのニット",
+    "zh-CN": "玫瑰色针织衫",
+    "zh-TW": "玫瑰色針織衫"
+  },
+  "jiyeon_warm": {
+    "ko": "아이보리 재킷",
+    "en": "Ivory blazer",
+    "ja": "白いジャケット",
+    "zh-CN": "象牙白西装",
+    "zh-TW": "象牙白西裝"
+  },
+  "jiyeon_narrow_room": {
+    "ko": "버건디 니트",
+    "en": "Burgundy knit",
+    "ja": "深紅のニット",
+    "zh-CN": "酒红针织衫",
+    "zh-TW": "酒紅針織衫"
+  },
+  "jiyeon_amusement": {
+    "ko": "붉은 가죽 재킷",
+    "en": "Red leather jacket",
+    "ja": "赤い革ジャン",
+    "zh-CN": "红色皮夹克",
+    "zh-TW": "紅色皮外套"
+  },
+  "jiyeon_fireworks": {
+    "ko": "검은 바람막이",
+    "en": "Black windbreaker",
+    "ja": "黒のウインドブレーカー",
+    "zh-CN": "黑色防风衣",
+    "zh-TW": "黑色防風衣"
+  },
+  "jiyeon_namsan": {
+    "ko": "짙은 남색 코트",
+    "en": "Midnight blue coat",
+    "ja": "濃紺のコート",
+    "zh-CN": "深蓝大衣",
+    "zh-TW": "深藍大衣"
+  },
+  "jiyeon_first_snow": {
+    "ko": "검은 겨울 코트",
+    "en": "Black winter coat",
+    "ja": "黒の冬コート",
+    "zh-CN": "黑色冬大衣",
+    "zh-TW": "黑色冬大衣"
+  },
+  "daeun_hometown_warmLine": {
+    "ko": "“소매 좀 걷어 주실래요? 한쪽만 자꾸 풀려요.”",
+    "en": "“Could you roll this sleeve up for me? It keeps slipping.”",
+    "ja": "「袖、まくってくれます？ 片方だけ落ちてきちゃって」",
+    "zh-CN": "“能帮我卷下袖子吗？这边一直往下滑。”",
+    "zh-TW": "「能幫我捲一下袖子嗎？這邊一直滑下來。」"
+  },
+  "daeun_officeLine": {
+    "ko": "“민준씨, 저 명찰 안 달고 있으니까 좀 낯설죠?”",
+    "en": "“Do I look a little different without my name tag, Minjun?”",
+    "ja": "「ミンジュンさん、名札がないと、なんだか見慣れないでしょう？」",
+    "zh-CN": "“我没戴工牌，你是不是有点看不习惯？”",
+    "zh-TW": "「我沒戴名牌，你是不是有點看不習慣？」"
+  },
+  "daeun_first_snowLine": {
+    "ko": "“추워요? 이리 와 봐요. 목도리 같이 해요.”",
+    "en": "“Cold? Come closer. My scarf’s long enough for two.”",
+    "ja": "「寒いですか？ こっちに来て。マフラー、一緒に巻きましょう」",
+    "zh-CN": "“冷吗？靠近点儿，咱俩一起围吧。”",
+    "zh-TW": "「會冷嗎？靠近一點，我們一起圍吧。」"
+  },
+  "daeun_namsanLine": {
+    "ko": "“여기 주머니가 커요. 두 손 다 들어가겠는데요?”",
+    "en": "“Look how deep this pocket is. I think both our hands would fit.”",
+    "ja": "「このポケット、二人分の手が入りそうですよ」",
+    "zh-CN": "“这口袋好大，我们俩的手都放得下吧？”",
+    "zh-TW": "「這口袋好大，我們兩個人的手都放得下吧？」"
+  },
+  "daeun_amusementLine": {
+    "ko": "“저 오늘 막차 시간 안 봤어요. 일부러요.”",
+    "en": "“I didn’t check the last train tonight. On purpose.”",
+    "ja": "「今日は終電、調べてないんです。わざとです」",
+    "zh-CN": "“今天没查末班车。故意的。”",
+    "zh-TW": "「今天沒查末班車。故意的。」"
+  },
+  "daeun_home_glowLine": {
+    "ko": "“민준씨, 잠깐만요. 아, 방금 웃은 거 찍었어야 하는데.”",
+    "en": "“Wait, Minjun. Oh, I wish I’d caught that smile.”",
+    "ja": "「ミンジュンさん、ちょっと待って。あ、今の笑顔、撮りたかったな」",
+    "zh-CN": "“等一下。哎呀，刚才你笑的时候，我真该拍下来。”",
+    "zh-TW": "「等一下。啊，剛才你笑的時候，我應該拍下來的。」"
+  },
+  "jiyeon_warmLine": {
+    "ko": "“오빠, 나 오늘 계약 없어. 그냥 잘 보이고 싶었어.”",
+    "en": "“No clients today. I just wanted to look good for you.”",
+    "ja": "「今日は契約ないよ。ただ、きれいに見せたかったの」",
+    "zh-CN": "“今天没约客户。就是想打扮给你看。”",
+    "zh-TW": "「今天沒約客戶。就是想打扮給你看。」"
+  },
+  "jiyeon_narrow_roomLine": {
+    "ko": "“오빠, 어깨 좀 빌려줘. 나 이러고 찍게.”",
+    "en": "“Let me lean on your shoulder. I want a picture like this.”",
+    "ja": "「ちょっと肩貸して。こうやって撮りたいんだ」",
+    "zh-CN": "“肩膀借我靠一下。我想就这么拍。”",
+    "zh-TW": "「肩膀借我靠一下。我想這樣拍。」"
+  },
+  "jiyeon_amusementLine": {
+    "ko": "“빨강은 좀 세다며. 근데 왜 아까부터 나만 봐?”",
+    "en": "“You said red was a bit much. So why can’t you look away?”",
+    "ja": "「赤は派手だって言ったのに。さっきから私ばっか見てるね」",
+    "zh-CN": "“你说红色太张扬。那怎么一直盯着我看？”",
+    "zh-TW": "「你說紅色太高調。那怎麼一直盯著我看？」"
+  },
+  "jiyeon_fireworksLine": {
+    "ko": "“바람 많이 분다. 머리 망가지기 전에 한 장만 더.”",
+    "en": "“It’s windy. One more before my hair’s a mess.”",
+    "ja": "「風、強いね。髪が崩れる前にもう一枚」",
+    "zh-CN": "“风好大。趁头发没乱再来一张。”",
+    "zh-TW": "「風好大。趁頭髮沒亂再來一張。」"
+  },
+  "jiyeon_namsanLine": {
+    "ko": "“저 아래 불 켜진 집들, 오늘은 시세 안 물어볼 거지?”",
+    "en": "“See those lit windows down there? No asking about prices tonight.”",
+    "ja": "「下の明かり、見える？ 今日は相場、聞かないでね」",
+    "zh-CN": "“看见下面亮灯的房子没？今天别问我房价啊。”",
+    "zh-TW": "「看見下面亮燈的房子沒？今天別問我房價喔。」"
+  },
+  "jiyeon_first_snowLine": {
+    "ko": "“오빠 옷깃 접혔어. 가만있어 봐, 내가 해 줄게.”",
+    "en": "“Your collar’s folded under. Hold still, let me fix it.”",
+    "ja": "「襟、折れてる。じっとしてて、直すから」",
+    "zh-CN": "“你衣领折进去了。别动，我帮你弄。”",
+    "zh-TW": "「你衣領折進去了。別動，我幫你弄。」"
+  },
+  "photoWalk": {
+    "ko": "사진 산책",
+    "en": "Photo walk",
+    "ja": "写真散歩",
+    "zh-CN": "摄影散步",
+    "zh-TW": "攝影散步"
+  },
+  "trip_seongsu": {
+    "ko": "성수",
+    "en": "Seongsu",
+    "ja": "聖水",
+    "zh-CN": "圣水",
+    "zh-TW": "聖水"
+  },
+  "trip_myeongdong": {
+    "ko": "명동",
+    "en": "Myeongdong",
+    "ja": "明洞",
+    "zh-CN": "明洞",
+    "zh-TW": "明洞"
+  },
+  "bag": {
+    "ko": "진열장의 가죽 가방",
+    "en": "Leather bag in the window",
+    "ja": "窓辺の革鞄",
+    "zh-CN": "橱窗里的皮包",
+    "zh-TW": "櫥窗裡的皮包"
+  },
+  "bike": {
+    "ko": "벽에 기댄 자전거",
+    "en": "Bicycle by the wall",
+    "ja": "壁際の自転車",
+    "zh-CN": "墙边的自行车",
+    "zh-TW": "牆邊的單車"
+  },
+  "beacon": {
+    "ko": "골목 끝 남산타워",
+    "en": "N Seoul Tower in the distance",
+    "ja": "路地の先の南山タワー",
+    "zh-CN": "街道尽头的南山塔",
+    "zh-TW": "街道盡頭的南山塔"
+  },
+  "skewer": {
+    "ko": "김이 나는 어묵 꼬치",
+    "en": "Steaming skewers",
+    "ja": "湯気の立つおでん",
+    "zh-CN": "冒着热气的鱼饼串",
+    "zh-TW": "冒著熱氣的魚板串"
+  },
+  "seoulMap": {
+    "ko": "서울 지도 엽서",
+    "en": "Seoul postcard",
+    "ja": "ソウルの絵はがき",
+    "zh-CN": "首尔明信片",
+    "zh-TW": "首爾明信片"
+  },
+  "daeun_hometown_warmSet": {
+    "ko": "꽃그늘 · 검은 맨투맨",
+    "en": "Blossoms · Black crewneck",
+    "ja": "花陰・黒いトレーナー",
+    "zh-CN": "花荫 · 黑卫衣",
+    "zh-TW": "花蔭 · 黑上衣"
+  },
+  "daeun_officeSet": {
+    "ko": "퇴근길 · 푸른 셔츠",
+    "en": "After work · Blue shirt",
+    "ja": "退勤・青いシャツ",
+    "zh-CN": "下班 · 蓝衬衫",
+    "zh-TW": "下班 · 藍襯衫"
+  },
+  "daeun_first_snowSet": {
+    "ko": "눈길 · 검은 재킷",
+    "en": "Snow · Black jacket",
+    "ja": "雪道・黒い上着",
+    "zh-CN": "雪天 · 黑夹克",
+    "zh-TW": "雪天 · 黑外套"
+  },
+  "daeun_namsanSet": {
+    "ko": "강바람 · 검은 재킷",
+    "en": "Riverside · Black jacket",
+    "ja": "川辺 · 黒のジャケット",
+    "zh-CN": "江边 · 黑夹克",
+    "zh-TW": "河畔 · 黑外套"
+  },
+  "daeun_amusementSet": {
+    "ko": "승강장 · 검은 맨투맨",
+    "en": "Platform · Black crewneck",
+    "ja": "ホーム・黒いトレーナー",
+    "zh-CN": "站台 · 黑卫衣",
+    "zh-TW": "月台 · 黑上衣"
+  },
+  "daeun_home_glowSet": {
+    "ko": "창가 · 검은 맨투맨",
+    "en": "Window · Black crewneck",
+    "ja": "窓際・黒いトレーナー",
+    "zh-CN": "窗边 · 黑卫衣",
+    "zh-TW": "窗邊 · 黑上衣"
+  },
+  "jiyeon_warmSet": {
+    "ko": "카페 · 검은 맨투맨",
+    "en": "Café · Black crewneck",
+    "ja": "カフェ・黒いトレーナー",
+    "zh-CN": "咖啡馆 · 黑卫衣",
+    "zh-TW": "咖啡館 · 黑上衣"
+  },
+  "jiyeon_narrow_roomSet": {
+    "ko": "빗소리 · 검은 맨투맨",
+    "en": "Rain · Black crewneck",
+    "ja": "雨音・黒いトレーナー",
+    "zh-CN": "雨声 · 黑卫衣",
+    "zh-TW": "雨聲 · 黑上衣"
+  },
+  "jiyeon_amusementSet": {
+    "ko": "사진 부스 · 검은 맨투맨",
+    "en": "Booth · Black crewneck",
+    "ja": "ブース・黒いトレーナー",
+    "zh-CN": "照相亭 · 黑卫衣",
+    "zh-TW": "照相亭 · 黑上衣"
+  },
+  "jiyeon_fireworksSet": {
+    "ko": "한강 · 검은 맨투맨",
+    "en": "River · Black crewneck",
+    "ja": "漢江・黒いトレーナー",
+    "zh-CN": "汉江 · 黑卫衣",
+    "zh-TW": "漢江 · 黑上衣"
+  },
+  "jiyeon_namsanSet": {
+    "ko": "야경 · 검은 재킷",
+    "en": "Night · Black jacket",
+    "ja": "夜景・黒い上着",
+    "zh-CN": "夜景 · 黑夹克",
+    "zh-TW": "夜景 · 黑外套"
+  },
+  "jiyeon_first_snowSet": {
+    "ko": "첫눈 · 차콜 코트",
+    "en": "First snow · Dark coat",
+    "ja": "初雪・黒いコート",
+    "zh-CN": "初雪 · 深色大衣",
+    "zh-TW": "初雪 · 深色大衣"
+  }
+}

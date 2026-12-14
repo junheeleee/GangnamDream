@@ -1,0 +1,520 @@
+{
+  "map": {
+    "ko": "서울 지도",
+    "en": "Seoul map",
+    "ja": "ソウル地図",
+    "zh-CN": "首尔地图",
+    "zh-TW": "首爾地圖"
+  },
+  "free": {
+    "ko": "자유시간",
+    "en": "Free time",
+    "ja": "自由時間",
+    "zh-CN": "自由时间",
+    "zh-TW": "自由時間"
+  },
+  "river": {
+    "ko": "한강",
+    "en": "Han River",
+    "ja": "漢江",
+    "zh-CN": "汉江",
+    "zh-TW": "漢江"
+  },
+  "atelier": {
+    "ko": "성수",
+    "en": "Seongsu",
+    "ja": "聖水",
+    "zh-CN": "圣水",
+    "zh-TW": "聖水"
+  },
+  "market": {
+    "ko": "명동",
+    "en": "Myeongdong",
+    "ja": "明洞",
+    "zh-CN": "明洞",
+    "zh-TW": "明洞"
+  },
+  "tower": {
+    "ko": "강남",
+    "en": "Gangnam",
+    "ja": "江南",
+    "zh-CN": "江南",
+    "zh-TW": "江南"
+  },
+  "pause": {
+    "ko": "서울을 돌아다녀도 날짜는 바뀌지 않아요.",
+    "en": "Explore Seoul at your own pace. The date stays the same.",
+    "ja": "ソウルを散策している間は、日付が変わりません。",
+    "zh-CN": "在首尔游玩期间，游戏日期不会改变。",
+    "zh-TW": "在首爾逛逛不會推進遊戲日期。"
+  },
+  "stamp": {
+    "ko": "스탬프",
+    "en": "Stamps",
+    "ja": "スタンプ",
+    "zh-CN": "印章",
+    "zh-TW": "集章"
+  },
+  "stage": {
+    "ko": "단계",
+    "en": "Level",
+    "ja": "レベル",
+    "zh-CN": "关卡",
+    "zh-TW": "關卡"
+  },
+  "collect": {
+    "ko": "스탬프 4개를 모으면 서울 지도 엽서를 받아요.",
+    "en": "Collect a stamp at each stop to unlock a Seoul map postcard.",
+    "ja": "4か所でスタンプを集めると、ソウルの地図の絵はがきがもらえます。",
+    "zh-CN": "集齐四个地点的印章，即可获得首尔地图明信片。",
+    "zh-TW": "集滿四個地點的印章，就能拿到首爾地圖明信片。"
+  },
+  "complete": {
+    "ko": "서울 지도 엽서를 받았어요. 사진첩에서 골라 방에 걸어 보세요.",
+    "en": "Your Seoul map postcard is in the album. You can hang it in your room.",
+    "ja": "ソウルの地図の絵はがきを手に入れました。アルバムから選んで部屋に飾れます。",
+    "zh-CN": "首尔地图明信片已收入相册。选中它就能挂在房间里。",
+    "zh-TW": "首爾地圖明信片已收進相簿，可以選起來掛在房裡。"
+  },
+  "go": {
+    "ko": "여기로 가기",
+    "en": "Visit",
+    "ja": "ここに行く",
+    "zh-CN": "前往",
+    "zh-TW": "前往"
+  },
+  "home": {
+    "ko": "내 방으로",
+    "en": "Go home",
+    "ja": "部屋に戻る",
+    "zh-CN": "回房间",
+    "zh-TW": "回房間"
+  },
+  "photo": {
+    "ko": "사진 찍기",
+    "en": "Take a photo",
+    "ja": "写真を撮る",
+    "zh-CN": "拍照",
+    "zh-TW": "拍照"
+  },
+  "view": {
+    "ko": "풍경만 보기",
+    "en": "Take in the view",
+    "ja": "景色を眺める",
+    "zh-CN": "欣赏风景",
+    "zh-TW": "欣賞風景"
+  },
+  "cash": {
+    "ko": "쓸 수 있는 돈",
+    "en": "Available cash",
+    "ja": "使えるお金",
+    "zh-CN": "可用余额",
+    "zh-TW": "可用餘額"
+  },
+  "paid": {
+    "ko": "이번 나들이에 쓴 돈",
+    "en": "Paid on this visit",
+    "ja": "今回の支払い",
+    "zh-CN": "本次已付",
+    "zh-TW": "本次已付"
+  },
+  "cost": {
+    "ko": "서울 나들이",
+    "en": "Seoul outings",
+    "ja": "街歩きの出費",
+    "zh-CN": "首尔出游",
+    "zh-TW": "首爾出遊"
+  },
+  "bill": {
+    "ko": "결제하면 바로 잔액에서 빠져요. 다음 달 정산에 표시되며, 한 달에 한 번만 살 수 있어요.",
+    "en": "You’ll pay now. The purchase appears on next month’s statement. Limit one per month.",
+    "ja": "代金は今支払い、来月の明細に載ります。購入は月に1回までです。",
+    "zh-CN": "现在扣款，下个月的账单会列出这笔支出。每月限购一次。",
+    "zh-TW": "現在扣款，下個月的帳單會列出這筆支出。每月限購一次。"
+  },
+  "closed": {
+    "ko": "지금은 결제할 수 없어요.",
+    "en": "Purchases are unavailable right now.",
+    "ja": "今は購入できません。",
+    "zh-CN": "目前无法购买。",
+    "zh-TW": "目前無法購買。"
+  },
+  "pay": {
+    "ko": "결제하기",
+    "en": "Pay",
+    "ja": "支払う",
+    "zh-CN": "付款",
+    "zh-TW": "付款"
+  },
+  "rules": {
+    "ko": "60점 이상이면 통과예요. 1단계를 마치면 스탬프를 받아요. 다시 도전해도 돈이 들지 않아요.",
+    "en": "Score 60 or more to pass. Clear level 1 for a stamp. Retries are free.",
+    "ja": "60点以上でクリア。レベル1でスタンプがもらえます。何度でも無料で挑戦できます。",
+    "zh-CN": "达到60分即可过关。通过第一关可获印章。重试免费。",
+    "zh-TW": "達到60分即可過關。通過第一關可獲得印章。重玩免費。"
+  },
+  "locked": {
+    "ko": "이전 단계 통과 후 도전",
+    "en": "Clear the previous level",
+    "ja": "前のレベルをクリア",
+    "zh-CN": "先通过上一关",
+    "zh-TW": "先通過上一關"
+  },
+  "best": {
+    "ko": "최고 점수",
+    "en": "Best",
+    "ja": "最高点",
+    "zh-CN": "最高分",
+    "zh-TW": "最高分"
+  },
+  "start": {
+    "ko": "시작",
+    "en": "Start",
+    "ja": "開始",
+    "zh-CN": "开始",
+    "zh-TW": "開始"
+  },
+  "moves": {
+    "ko": "누른 횟수",
+    "en": "Moves",
+    "ja": "手数",
+    "zh-CN": "步数",
+    "zh-TW": "步數"
+  },
+  "score": {
+    "ko": "평균",
+    "en": "Average",
+    "ja": "平均",
+    "zh-CN": "平均",
+    "zh-TW": "平均"
+  },
+  "hints": {
+    "ko": "힌트를 쓰면 받을 수 있는 최고 점수가 낮아져요. 스탬프는 받을 수 있어요.",
+    "en": "Using a hint lowers your maximum score. You can still earn a stamp.",
+    "ja": "ヒントを使うと得点の上限が下がります。スタンプはもらえます。",
+    "zh-CN": "使用提示会降低得分上限，仍可获得印章。",
+    "zh-TW": "使用提示會降低得分上限，仍可取得印章。"
+  },
+  "hint": {
+    "ko": "힌트",
+    "en": "Hint",
+    "ja": "ヒント",
+    "zh-CN": "提示",
+    "zh-TW": "提示"
+  },
+  "earned": {
+    "ko": "첫 스탬프를 받았어요. 새 게임을 시작해도 모은 스탬프는 그대로예요.",
+    "en": "Stamp collected! You’ll keep it when you start a new game.",
+    "ja": "スタンプを獲得！新しいゲームを始めても引き継げます。",
+    "zh-CN": "获得印章！开始新游戏后也会保留。",
+    "zh-TW": "拿到印章了！開始新遊戲後也會保留。"
+  },
+  "win": {
+    "ko": "통과했어요. 가장 높은 점수만 기록돼요.",
+    "en": "Level cleared. Only your best score is saved.",
+    "ja": "クリア！最高点だけが記録されます。",
+    "zh-CN": "过关了！只保留最高分。",
+    "zh-TW": "過關了！只會保留最高分。"
+  },
+  "miss": {
+    "ko": "60점부터 통과예요. 다시 도전해 보세요.",
+    "en": "You need 60 points to pass. Try again!",
+    "ja": "60点でクリアです。もう一度挑戦してみましょう。",
+    "zh-CN": "还差一点，达到60分就能过关。再试一次吧！",
+    "zh-TW": "達到60分就能過關，再試一次吧！"
+  },
+  "again": {
+    "ko": "다시 하기",
+    "en": "Retry",
+    "ja": "もう一度",
+    "zh-CN": "再来一次",
+    "zh-TW": "再來一次"
+  },
+  "next": {
+    "ko": "다음 단계",
+    "en": "Next level",
+    "ja": "次の段階",
+    "zh-CN": "下一关",
+    "zh-TW": "下一關"
+  },
+  "riverIntro": {
+    "ko": "한강에서 자전거를 타고, 출출할 땐 편의점 라면도 먹어 보세요.",
+    "en": "Cycle along the Han River, then stop at a convenience store for ramyeon.",
+    "ja": "漢江沿いを自転車で走ったら、コンビニでラーメンを作ってみませんか。",
+    "zh-CN": "沿着汉江骑车，饿了就去便利店煮碗拉面。",
+    "zh-TW": "沿著漢江騎單車，餓了就去便利商店煮碗泡麵。"
+  },
+  "atelierIntro": {
+    "ko": "구두 공장이었던 건물에 가죽 공방이 생겼어요. 직접 가죽에 무늬를 새겨 보세요.",
+    "en": "Try stamping a pattern into leather at a workshop in an old shoe factory.",
+    "ja": "靴工場の跡にできた工房で、革に模様を刻んでみましょう。",
+    "zh-CN": "到老鞋厂改建的工坊，亲手在皮革上压出花纹。",
+    "zh-TW": "到老鞋廠改建的工坊，親手在皮革上壓出花紋。"
+  },
+  "marketIntro": {
+    "ko": "남산타워가 보이는 골목에 포장마차가 늘어서 있어요. 주문받은 음식을 담아 보세요.",
+    "en": "Help fill orders at a street stall with a view of Namsan Tower.",
+    "ja": "南山タワーが見える屋台街で、注文どおりに料理を盛りつけましょう。",
+    "zh-CN": "在能看见南山塔的小吃街，帮摊主按订单装盘。",
+    "zh-TW": "在看得到南山塔的小吃街，幫攤主按客人的點單裝盤。"
+  },
+  "towerIntro": {
+    "ko": "퇴근 시간이 한참 지났는데도 사무실 불이 켜져 있네요. 불 끄기 퍼즐에 도전해 보세요.",
+    "en": "It’s late, but the offices are still lit. Can you solve the lights-out puzzle?",
+    "ja": "夜遅くまで明かりが残るオフィス街。パズルですべての明かりを消してみましょう。",
+    "zh-CN": "早过了下班时间，写字楼还亮着灯。试试能不能解开关灯谜题。",
+    "zh-TW": "早過了下班時間，辦公室還亮著燈。來挑戰關燈謎題吧。"
+  },
+  "riverGame": {
+    "ko": "강변 자전거",
+    "en": "River ride",
+    "ja": "川沿いの自転車",
+    "zh-CN": "江边骑行",
+    "zh-TW": "江邊騎行"
+  },
+  "atelierGame": {
+    "ko": "가죽 각인",
+    "en": "Leather stamping",
+    "ja": "革の刻印",
+    "zh-CN": "皮革压印",
+    "zh-TW": "皮革壓印"
+  },
+  "marketGame": {
+    "ko": "포장마차 주문 받기",
+    "en": "Street food orders",
+    "ja": "屋台の注文",
+    "zh-CN": "小摊点单",
+    "zh-TW": "小攤點餐"
+  },
+  "towerGame": {
+    "ko": "야근 끝",
+    "en": "Lights out",
+    "ja": "最後の退勤",
+    "zh-CN": "最后下班的人",
+    "zh-TW": "最後下班的人"
+  },
+  "riverHelp": {
+    "ko": "좌우로 이동하거나 차선을 눌러 보세요. 고리가 가로선에 닿을 때 같은 차선에 있으면 돼요.",
+    "en": "Move left or right, or tap a lane. Line up with each ring as it reaches the line.",
+    "ja": "左右に移動するかレーンをタップ。輪が横線に届くときに同じレーンにいれば成功です。",
+    "zh-CN": "左右移动或点击车道。金环到达横线时，和它在同一车道即可。",
+    "zh-TW": "左右移動或點選車道。金環抵達橫線時，和它在同一車道就算成功。"
+  },
+  "atelierHelp": {
+    "ko": "금색 바늘이 청록색 띠의 중앙을 지날 때 ‘각인’을 누르세요. 찍을 때마다 띠가 움직여요.",
+    "en": "Press Stamp when the gold needle reaches the middle of the teal band. The band moves after each stamp.",
+    "ja": "金の針が青緑の帯の中央に来たら「刻印」を押します。押すたびに帯が移動します。",
+    "zh-CN": "金针到达青绿色区域中心时按“压印”。每次压印后区域都会移动。",
+    "zh-TW": "金針到達青綠色區域中央時按「壓印」。每次壓印後區域都會移動。"
+  },
+  "marketHelp": {
+    "ko": "시작하기 전에 주문 순서를 외워 두세요. 아래에서 음식을 차례로 누르거나 좌우로 골라 담으세요.",
+    "en": "Memorize the order from left to right before you start. Tap each dish in order or move left and right and press Serve.",
+    "ja": "開始前に上の注文を左から覚えましょう。下の料理を順にタップするか、左右で選んで「盛る」を押します。",
+    "zh-CN": "开始前从左到右记住上方的订单。依次点击下方的食物，或左右选择后按“装盘”。",
+    "zh-TW": "開始前從左到右記住上方的訂單。依序點下方的食物，或左右選好後按「裝盤」。"
+  },
+  "towerHelp": {
+    "ko": "창문을 누르면 상하좌우의 불도 함께 켜지거나 꺼져요. 최대한 적게 눌러 불을 모두 꺼 보세요.",
+    "en": "Tap a window or select it and confirm. That window and its neighbors above, below and to either side switch together. Turn off all lights in as few moves as possible.",
+    "ja": "窓を押すと、その窓と上下左右の明かりが切り替わります。なるべく少ない手数ですべて消しましょう。",
+    "zh-CN": "选中一扇窗，它和上下左右的灯会一起切换。用尽量少的步数关掉所有灯。",
+    "zh-TW": "選取一扇窗，它和上下左右的燈會一起切換。用最少的步數關掉所有燈。"
+  },
+  "riverAct": {
+    "ko": "이동",
+    "en": "Move",
+    "ja": "移動",
+    "zh-CN": "移动",
+    "zh-TW": "移動"
+  },
+  "atelierAct": {
+    "ko": "각인",
+    "en": "Stamp",
+    "ja": "刻印",
+    "zh-CN": "压印",
+    "zh-TW": "壓印"
+  },
+  "marketAct": {
+    "ko": "담기",
+    "en": "Serve",
+    "ja": "盛る",
+    "zh-CN": "装盘",
+    "zh-TW": "裝盤"
+  },
+  "towerAct": {
+    "ko": "스위치",
+    "en": "Toggle",
+    "ja": "切替",
+    "zh-CN": "开关",
+    "zh-TW": "開關"
+  },
+  "riverFirst": {
+    "ko": "벤치에 가방을 내려놓는데 등 뒤로 자전거 두 대가 지나갔다. 나도 한 바퀴 타 볼까?",
+    "en": "Two cyclists passed as I put my bag on the bench. Maybe I should go for a ride too.",
+    "ja": "ベンチに鞄を置くと、後ろを自転車が2台通り過ぎた。僕も一周してこようかな。",
+    "zh-CN": "我刚把包放到长椅上，身后就有两辆自行车骑了过去。要不我也骑一圈？",
+    "zh-TW": "我剛把包包放到長椅上，就有兩台單車從身後騎過去。要不我也去騎一圈？"
+  },
+  "riverMaster": {
+    "ko": "다리 이음매를 지날 때마다 핸들이 툭툭 울렸다. 이제 눈을 감아도 어디쯤인지 알 것 같다.",
+    "en": "The handlebars bump over each seam. I could tell where I was with my eyes shut.",
+    "ja": "継ぎ目のたびにハンドルが跳ねる。もう目を閉じても場所がわかりそうだ。",
+    "zh-CN": "车把在接缝上轻轻一颠。现在闭着眼也知道骑到哪儿了。",
+    "zh-TW": "車把在接縫上輕輕一顛。現在閉著眼也知道騎到哪裡了。"
+  },
+  "riverReturn": {
+    "ko": "저번엔 젓가락을 안 챙겨서 편의점까지 다시 걸어갔다. 오늘은 젓가락부터 챙겨야지.",
+    "en": "Last time I had to walk all the way back for chopsticks. Better grab those first today.",
+    "ja": "前は箸を忘れてコンビニまで引き返した。今日は先に箸を取っておこう。",
+    "zh-CN": "上次忘了拿筷子，又走回了一趟便利店。今天得先拿筷子。",
+    "zh-TW": "上次忘了拿筷子，又走回便利商店一趟。今天得先拿筷子。"
+  },
+  "riverTreat": {
+    "ko": "한강 라면",
+    "en": "Riverside ramyeon",
+    "ja": "漢江ラーメン",
+    "zh-CN": "汉江拉面",
+    "zh-TW": "漢江拉麵"
+  },
+  "riverOffer": {
+    "ko": "은박 그릇에 라면을 담아서 조리기에 올리면 된다. 계란도 하나 넣을까?",
+    "en": "All I have to do is put the noodles in a foil tray and set it on the cooker. Should I add an egg?",
+    "ja": "アルミの器に麺を入れて調理器に載せるだけか。卵も入れようかな。",
+    "zh-CN": "把面放进锡纸碗里，再放到煮面机上就行了。要不要加个鸡蛋？",
+    "zh-TW": "把麵放進鋁箔碗，再擺上煮麵機就行了。要不要加顆蛋？"
+  },
+  "riverBought": {
+    "ko": "한 입 먹고 나서야 계란을 깜빡한 게 생각났다. 뭐, 밖에서 먹으니까 그냥 먹어도 맛있네.",
+    "en": "One bite in, I remembered the egg I’d meant to add. Still, ramyeon tastes good out here even without it.",
+    "ja": "ひと口食べて、卵を入れ忘れたのに気づいた。まあ、外で食べるとうまいな。",
+    "zh-CN": "吃了一口才想起忘了加鸡蛋。不过坐在江边吃，没加也挺香。",
+    "zh-TW": "吃了一口才想起忘了加蛋。不過坐在江邊吃，沒加也挺好吃的。"
+  },
+  "atelierFirst": {
+    "ko": "문을 열자 망치질 소리가 뚝 끊겼다.\n“구경만 해도 되죠?”\n아, 나 왜 이렇게 크게 말했지.",
+    "en": "The hammering stopped as I opened the door. “Mind if I look around?” My voice came out louder than I meant it to.",
+    "ja": "ドアを開けたら、金槌の音がぴたりと止んだ。「見るだけでもいいですか」思ったより大きな声が出た。",
+    "zh-CN": "一推门，锤声就停了。“我能随便看看吗？”没想到自己的声音这么响。",
+    "zh-TW": "門一開，敲打聲就停了。「我可以看看嗎？」沒想到自己的聲音這麼大。"
+  },
+  "atelierMaster": {
+    "ko": "처음엔 망치 자국이 다 비슷해 보였다. 이제는 맨 끝 한 칸에 힘이 더 들어간 게 눈에 밟힌다.",
+    "en": "All the marks looked alike at first. Now I can see exactly where I hit the last one too hard.",
+    "ja": "最初は同じに見えた刻印。今は最後だけ強すぎたのが気になる。",
+    "zh-CN": "一开始印子看着都一样。现在看得出最后一下重了。",
+    "zh-TW": "一開始印子看著都一樣。現在看得出最後一下重了。"
+  },
+  "atelierReturn": {
+    "ko": "주머니에서 가죽끈을 꺼냈다. 엄지가 닿는 데만 색이 짙어졌다. 주인이 그걸 보더니 웃었다.",
+    "en": "I took out the leather fob. It had darkened under my thumb. The owner saw it and smiled.",
+    "ja": "革のキーホルダーを出した。親指の当たる所だけ色が濃い。店主が見て笑った。",
+    "zh-CN": "我掏出皮钥匙扣，拇指摩挲的地方颜色深了。店主看了笑起来。",
+    "zh-TW": "我掏出皮鑰匙圈，拇指摩挲的地方顏色深了。店主看了笑起來。"
+  },
+  "atelierTreat": {
+    "ko": "가죽 열쇠고리",
+    "en": "Leather key fob",
+    "ja": "革のキーホルダー",
+    "zh-CN": "皮钥匙扣",
+    "zh-TW": "皮鑰匙圈"
+  },
+  "atelierOffer": {
+    "ko": "신발을 만들고 남은 가죽이라 색이 조금씩 다르다. 내 열쇠에 맞게 길이를 잘라 준다고 했다.",
+    "en": "Each piece is a different shade of leftover shoe leather. They’ll cut it to fit my keys.",
+    "ja": "靴を作った残り革で色が少しずつ違う。鍵に合わせて切ってくれる。",
+    "zh-CN": "做鞋剩下的皮料，颜色各不相同。可以按我的钥匙裁剪。",
+    "zh-TW": "做鞋剩下的皮料，顏色各不相同。可以按我的鑰匙裁剪。"
+  },
+  "atelierBought": {
+    "ko": "집 열쇠를 끼우자 가죽 끝이 손안에 딱 들어왔다. 주머니 안에서도 한 번에 찾을 수 있겠다.",
+    "en": "With my house key on it, the leather sits snugly in my palm. I’ll find it by touch.",
+    "ja": "家の鍵を付けると手に収まった。ポケットでもすぐわかる。",
+    "zh-CN": "穿上家门钥匙，握着正合适。在口袋里一摸就能找到。",
+    "zh-TW": "套上家門鑰匙，握著正合適。在口袋裡一摸就能找到。"
+  },
+  "marketFirst": {
+    "ko": "앞사람이 손가락 세 개를 폈다. 아주머니는 벌써 세 번째 꼬치에 양념을 바르고 있었다.",
+    "en": "The customer ahead held up three fingers. The vendor was already brushing sauce on the third skewer.",
+    "ja": "前の人が指を三本立てた。おばさんはもう三本目にたれを塗っていた。",
+    "zh-CN": "前面的客人伸出三根手指。摊主已经在给第三串刷酱了。",
+    "zh-TW": "前面的客人伸出三根手指。攤主已經在給第三串刷醬了。"
+  },
+  "marketMaster": {
+    "ko": "줄 서서 앞사람이 뭘 시킬지 맞혀 봤다. 떡볶이 하나에 어묵 두 개. 어, 맞혔다.",
+    "en": "I tried to guess what the guy ahead would order. One serving of tteokbokki and two fish cake skewers. Hey, I got it right.",
+    "ja": "前の人の注文を予想してみた。トッポッキ一つに、おでん二本。お、当たった。",
+    "zh-CN": "排队时我试着猜前面的人会点什么。一份炒年糕，两串鱼饼。嘿，猜对了。",
+    "zh-TW": "排隊的時候，我猜前面的人會點一份辣炒年糕、兩串魚板。欸，猜中了。"
+  },
+  "marketReturn": {
+    "ko": "“오늘도 국물부터 줄까?” 여기 하루에 손님이 몇 명인데, 날 다 기억하시네.",
+    "en": "“Broth first again?” Of all those faces, she remembered mine. I nodded a little too hard.",
+    "ja": "「今日も汁から？」あの人数で僕の顔を覚えていた。大きく頷いた。",
+    "zh-CN": "“今天也先喝汤？”这么多人，她居然记得我。我使劲点了点头。",
+    "zh-TW": "「今天也先喝湯？」這麼多人，她居然記得我。我用力點了點頭。"
+  },
+  "marketTreat": {
+    "ko": "어묵 한 접시",
+    "en": "Eomuk skewers",
+    "ja": "おでん一皿",
+    "zh-CN": "鱼饼拼盘",
+    "zh-TW": "魚板拼盤"
+  },
+  "marketOffer": {
+    "ko": "꼬치 두 개와 종이컵 가득 국물. 사람들 틈에 딱 한 자리 비었다.",
+    "en": "Two fish cake skewers and a cup of broth. One spot just opened up at the stall.",
+    "ja": "おでん二本と紙コップいっぱいの汁。一人分の場所が空いた。",
+    "zh-CN": "两串鱼饼，一纸杯热汤。摊边正好空出一个位置。",
+    "zh-TW": "兩串魚板，一紙杯熱湯。攤邊剛好空出一個位置。"
+  },
+  "marketBought": {
+    "ko": "종이컵이 뜨거워서 양손으로 번갈아 들었다. 아주머니가 보시더니 밑에 컵을 하나 더 끼워 주셨다.",
+    "en": "I kept passing the hot cup from hand to hand. The vendor noticed and slipped a second cup underneath.",
+    "ja": "紙コップが熱くて右手と左手で持ち替えていたら、おばさんが下にもう一つ重ねてくれた。",
+    "zh-CN": "纸杯太烫，我来回换手拿。摊主看见了，帮我在外面又套了一个。",
+    "zh-TW": "紙杯太燙，我一直換手拿。老闆娘看到了，又幫我多套了一個杯子。"
+  },
+  "towerFirst": {
+    "ko": "건너편 사무실에 불이 꺼졌다. 저 사람은 지금쯤 엘리베이터 기다리겠지. 옆 사무실은 언제 퇴근하려나.",
+    "en": "An office across the street went dark. Someone’s probably waiting for the elevator now. Wonder when the people next door get to go home.",
+    "ja": "向かいのオフィスの明かりが消えた。今ごろエレベーターを待ってるんだろうな。隣の人たちはいつ帰れるんだろう。",
+    "zh-CN": "对面办公室的灯灭了。那人现在应该在等电梯吧。隔壁的人什么时候才能下班呢？",
+    "zh-TW": "對面辦公室的燈熄了。那個人現在應該在等電梯吧。隔壁的人不知道幾點才能下班。"
+  },
+  "towerMaster": {
+    "ko": "건물 한 동이 전부 어두워지자 유리창에 건너편 사람들이 비쳤다. 그 속에 나도 있었다.",
+    "en": "When the last light went out, the glass reflected the people across the street. I was one of them.",
+    "ja": "最後の灯りが消えるとガラスに向かいの人々が映った。僕もいた。",
+    "zh-CN": "整栋楼暗下来，玻璃映出对面的人群。我也在里面。",
+    "zh-TW": "整棟樓暗下來，玻璃映出對面的人群。我也在裡面。"
+  },
+  "towerReturn": {
+    "ko": "지난번에 앉았던 계단에 두 사람이 나란히 앉아 있었다. 난 커피 사서 건너편으로 가야겠다.",
+    "en": "Two people were sitting side by side on my usual step. I’d take my coffee across the street this time.",
+    "ja": "この前座った階段に二人並んで座っていた。今日はコーヒーを買って向かいに行こう。",
+    "zh-CN": "上次坐的台阶上已经坐了两个人。今天买杯咖啡去街对面吧。",
+    "zh-TW": "上次坐的階梯上已經坐了兩個人。今天買杯咖啡去街對面吧。"
+  },
+  "towerTreat": {
+    "ko": "심야 커피",
+    "en": "Late coffee",
+    "ja": "夜のコーヒー",
+    "zh-CN": "深夜咖啡",
+    "zh-TW": "深夜咖啡"
+  },
+  "towerOffer": {
+    "ko": "마감 직전의 카페. 유리문 너머로 직원이 아직 한 잔은 더 된다고 손짓했다.",
+    "en": "The café was closing. Through the glass the barista signaled there was time for one more cup.",
+    "ja": "閉店間際のカフェ。ガラス越しにあと一杯ならと合図してくれた。",
+    "zh-CN": "咖啡店快打烊了。店员隔着玻璃示意，还能再做一杯。",
+    "zh-TW": "咖啡店快打烊了。店員隔著玻璃示意，還能再做一杯。"
+  },
+  "towerBought": {
+    "ko": "계단에 앉아 컵을 내려놨다. 한 모금 마실 때마다 건너편 사무실이 한 칸씩 어두워졌다.",
+    "en": "I set my cup on the steps. With each sip, one more office across the street went dark.",
+    "ja": "階段にカップを置いた。一口ごとに向かいの窓が一つ暗くなる。",
+    "zh-CN": "我在台阶上放下杯子。每喝一口，对面就暗一扇窗。",
+    "zh-TW": "我在階梯上放下杯子。每喝一口，對面就暗一扇窗。"
+  }
+}

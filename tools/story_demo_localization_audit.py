@@ -264,6 +264,17 @@ def ui_pairs() -> tuple[dict[str, Pair], list[str], dict[str, int]]:
     # The assets page uses the live five-locale budget copy. It is not
     # in ui_*.json. Verify the binding and the actual resource, as for the
     # two HUD values now resolved by Paths.target() and Paths.tooltip().
+    for name in ("seoul", "evening"):
+        copy = read_json(ROOT / f"locale/{name}.json")
+        if not copy:
+            errors.append(f"empty locale file {name}")
+        for key, row in copy.items():
+            for lang in ("ko", "en", "ja", "zh-CN", "zh-TW"):
+                text = row.get(lang, "")
+                if not text.strip() or (lang != "ko" and HANGUL.search(text)):
+                    errors.append(f"{name}.{key} missing translation {lang}")
+                if re.findall(r"%[ds]", text) != re.findall(r"%[ds]", row.get("ko", "")):
+                    errors.append(f"{name}.{key} format mismatch {lang}")
     direct = read_json(ROOT / "locale/life_paths.json")
     story_source = STORY_MODE_PATH.read_text(encoding="utf-8")
     guide_source = guide_match.group(1) if guide_match else ""

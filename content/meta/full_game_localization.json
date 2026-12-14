@@ -63696,12 +63696,12 @@
         "target_sha256": "bb28d90c135b440d5028b3420d7b4c09c778aa2d5c11a593431b65d833109df1"
       },
       "catalog:achievements:first_billion:/achievements/first_billion/description": {
-        "source_sha256": "8b51703001449583857649dc83c64a7175dfa33c063f93140fab5aab4ba3fd87",
-        "target_sha256": "321d854727865fdf3c45f44c9320df236844fc37cb23c7453fdcfa0dd5ba0174"
+        "source_sha256": "4d61884ecf77a5723cbfe161e6663b03697f6c6f0e0816e23d91f9c7f78d0737",
+        "target_sha256": "233a7a1a192d34d9eb53fea9521211d7187b94e11200b6d8f83961e56d398cbb"
       },
       "catalog:achievements:first_billion:/achievements/first_billion/hint": {
-        "source_sha256": "7c72aac88e4b2ef60c265c2ebcfc070db36c66fa0bcd64b13c634aa79427eb6e",
-        "target_sha256": "40d245242ff24d8bdc6f8e066500322a51abeb0334a4b962a91c3928b6f3ebea"
+        "source_sha256": "0d6d17b62889531edf2c11a11fd01e44944061d46fd71b82241dd7169bb2f062",
+        "target_sha256": "233a7a1a192d34d9eb53fea9521211d7187b94e11200b6d8f83961e56d398cbb"
       },
       "catalog:achievements:first_billion:/achievements/first_billion/name": {
         "source_sha256": "a9383c3b0cc33d96bffc89b1b53d5cc8589bc3e52486e4fc851f4a7a91150cfd",
@@ -63804,12 +63804,12 @@
         "target_sha256": "b8a5627fa5219b4953a1c61316cc5098a6ee412dfd95c9e272f767a03225783b"
       },
       "catalog:achievements:startup_exit:/achievements/startup_exit/description": {
-        "source_sha256": "d8f0b7f4b4de161616ffa4b457355b7c7ea2c32b90c0c832dacbcc451958c5b0",
-        "target_sha256": "396cf65a3fa3a77c531f535f30c4522a27f31ccf52cdc6e587ca2bc35a124ed7"
+        "source_sha256": "be2944fbada17efad03972b4ca13848783df0cceccdffb8f796e155b29356b53",
+        "target_sha256": "cfbd8a87d474a58ad35c70cfc14751c2b678afeea7febd05d013d1676d9dc6ff"
       },
       "catalog:achievements:startup_exit:/achievements/startup_exit/hint": {
-        "source_sha256": "a3616388dfd0a0da72157083a5aa7fde9ce9c3879e9c5f106c8833a62b74dd19",
-        "target_sha256": "283c016b55a923d57ce8002f82bbc7ada45620ce7503fba8f5e351fb8a726615"
+        "source_sha256": "7bdb4a871d730c7137b90ffd502aadc82203cfd1dcdd3acffa6301f1695876b2",
+        "target_sha256": "cfbd8a87d474a58ad35c70cfc14751c2b678afeea7febd05d013d1676d9dc6ff"
       },
       "catalog:achievements:startup_exit:/achievements/startup_exit/name": {
         "source_sha256": "8e377e20fadda9c78640e0dcb14f6db8904d1ac0e18005b2ddf08d96ed9b082d",
@@ -117758,6 +117758,102 @@
       "ui:끝까지 썼지만 네 답 옆에는 근거를 다시 채울 표시가 남았다.:/끝까지 썼지만 네 답 옆에는 근거를 다시 채울 표시가 남았다.": {
         "source_sha256": "b97267a30a66394826ef4339bccd03448fe8ac1e4c0a92240078823f9992f3c1",
         "target_sha256": "a84360f944010a7107ee89667b693bcae755d20a324591d70cd8bed2becc88a4"
+      },
+      "catalog:achievements:cash_out:/achievements/cash_out/description": {
+        "source_sha256": "304fc9f789d228af4000067387ba3894e5c33838d962968cf70433bc9321a2cc",
+        "target_sha256": "7c68b841d01dd1e20b71f74015acbf906908d4ba71cf93aa2682379fdf91d978"
+      },
+      "catalog:achievements:cash_out:/achievements/cash_out/hint": {
+        "source_sha256": "5709bf6969fdf405f594f1ca720e246a4a31367a85759b6d51d561447b2c01ab",
+        "target_sha256": "7c68b841d01dd1e20b71f74015acbf906908d4ba71cf93aa2682379fdf91d978"
+      },
+      "catalog:achievements:cash_out:/achievements/cash_out/name": {
+        "source_sha256": "4c540968df49d20731978d64082eb44f5cb31dd8c591b1d31c5ea9bc0c93dd23",
+        "target_sha256": "6f06146080c03d15e082160306674024fbeae0afc5c121147e05496ca191d50b"
+      },
+      "catalog:achievements:first_look:/achievements/first_look/description": {
+        "source_sha256": "191a6502ef43c7adbeef338e7201937d008d8fcaf264408573eedeaa3f107085",
+        "target_sha256": "2ad78ae12d8ed890098780109ae3435dfbc5348db0e27019ee5510fe776087f4"
+      },
+      "catalog:achievements:first_look:/achievements/first_look/hint": {
+        "source_sha256": "b5e520413bec421551b672ffc6f36b8afd3bd638ae54d9d1d7a7c38db3549e98",
+        "target_sha256": "2ad78ae12d8ed890098780109ae3435dfbc5348db0e27019ee5510fe776087f4"
+      },
+      "catalog:achievements:first_look:/achievements/first_look/name": {
+        "source_sha256": "a7ea86dc25d325625602433e7a7b2ba576ba404591c767894c3867e445262fcd",
+        "target_sha256": "be3470d8b087d7fb5d27f780b6cc51079da5d7adff0691f9ed703a4e94837a00"
+      },
+      "catalog:achievements:first_pay:/achievements/first_pay/description": {
+        "source_sha256": "eedb4c8e17974d4d515b6aaa916abcace100c9f645d25ca12d1e264ac71e484f",
+        "target_sha256": "0f0d42534fc0f30db867cece4b7f44ee4119807ffd71b166a334a543fd4298ec"
+      },
+      "catalog:achievements:first_pay:/achievements/first_pay/hint": {
+        "source_sha256": "417e66c844042d8ca03353f7b542a1fc23eeb609fdf667a05b61a26f4c0addce",
+        "target_sha256": "0f0d42534fc0f30db867cece4b7f44ee4119807ffd71b166a334a543fd4298ec"
+      },
+      "catalog:achievements:first_pay:/achievements/first_pay/name": {
+        "source_sha256": "bd02711e3055eb1b0e6756bdf9ec26453b392ae91817fc5e97c053c05497b094",
+        "target_sha256": "d7638372d90163445e27073f087dcdb6a929e1fad513cc57a2d1eb7e688c04a4"
+      },
+      "catalog:achievements:hand_over:/achievements/hand_over/description": {
+        "source_sha256": "207db9e3e2c145528a8ee821a4f1fda4985bc09ddc49e898e67c03f196236d97",
+        "target_sha256": "aa8c038e0159d7d8eb5ab9248aadeb11b34577e573a2155a6f4eccdbc2544dc3"
+      },
+      "catalog:achievements:hand_over:/achievements/hand_over/hint": {
+        "source_sha256": "6ec2ca75c51e5b9b8e41e652cc1632685c1d594094ffa2b044046ece29c822fc",
+        "target_sha256": "aa8c038e0159d7d8eb5ab9248aadeb11b34577e573a2155a6f4eccdbc2544dc3"
+      },
+      "catalog:achievements:hand_over:/achievements/hand_over/name": {
+        "source_sha256": "cee6ec76dc97aeefc47d2373a5c7998db18f3a529221d21bf263e88ef0e0d05f",
+        "target_sha256": "175d57e2e505688c2b3a2303672aa86007d2dbd23f0c8cac56f8fd60d143b58e"
+      },
+      "catalog:achievements:month_clear:/achievements/month_clear/description": {
+        "source_sha256": "01658249894b9c6268da85d05053cc59a4eda945cb71a92c911fe65ea910336b",
+        "target_sha256": "1a271643244c1b1a72f7db77b7db2de9d024e2ccfee97293a809c74b5968c21c"
+      },
+      "catalog:achievements:month_clear:/achievements/month_clear/hint": {
+        "source_sha256": "3e7158943699d332e2669b5687b2f14a668e1e882284ebce2f77558b6a7c500a",
+        "target_sha256": "1a271643244c1b1a72f7db77b7db2de9d024e2ccfee97293a809c74b5968c21c"
+      },
+      "catalog:achievements:month_clear:/achievements/month_clear/name": {
+        "source_sha256": "5ef53edd38d0ec8176752cb04943885f788be9044cbdf232679dc6be5e5c13de",
+        "target_sha256": "96aa1e7b3c87aeefb2899a646149f96d685ac35f2621122b56fd6be8d005ccea"
+      },
+      "catalog:achievements:paid_profit:/achievements/paid_profit/description": {
+        "source_sha256": "dc3395e9514460c0e49a0b8cf8643d1ca6c6f2331ef413f242716a4e3d92d299",
+        "target_sha256": "51579b37e5fd232a16d8600707561f683563af7f7e05496c7d2f2ade8d06eb71"
+      },
+      "catalog:achievements:paid_profit:/achievements/paid_profit/hint": {
+        "source_sha256": "e3cf522bf70a2c69d982d2910341e168dda4e4b188a95d0e5913c278b0f0e297",
+        "target_sha256": "51579b37e5fd232a16d8600707561f683563af7f7e05496c7d2f2ade8d06eb71"
+      },
+      "catalog:achievements:paid_profit:/achievements/paid_profit/name": {
+        "source_sha256": "184b3eb82d82e2bc8d8aa727742df8fb137c8bfd8293bb94af9ba4d3fc9b1c24",
+        "target_sha256": "85aea5cdb3d5938aa97548de247f1c9c80d4917c1e153e75bb1eac8bbc2cf304"
+      },
+      "catalog:achievements:second_place:/achievements/second_place/description": {
+        "source_sha256": "dabffd533b12248aced43db6b012fa42e2a7f1bd5fd258ce75da2fc8bb8633b3",
+        "target_sha256": "f35ef4a9635284ba8166f03cec2e068a7c70f4512552a8198773487393e8bad4"
+      },
+      "catalog:achievements:second_place:/achievements/second_place/hint": {
+        "source_sha256": "a389ab20dafc8c1d60990f401d7d754ab115b4a8367edc51dfd92c2e64fba4f3",
+        "target_sha256": "f35ef4a9635284ba8166f03cec2e068a7c70f4512552a8198773487393e8bad4"
+      },
+      "catalog:achievements:second_place:/achievements/second_place/name": {
+        "source_sha256": "9a5a1fe627c86422a49628fce1226f063ce9d8453e9b2dcaedd73a4eb9896c02",
+        "target_sha256": "6e78a8fe9793ea1310dd61976f37bf934ea4c72d28938146f15e3b2220abad3f"
+      },
+      "catalog:achievements:seoul_album:/achievements/seoul_album/description": {
+        "source_sha256": "63bbcc20c0656cffaf49d759ec2eab6c840f394e013e323c463a35ff107d54c5",
+        "target_sha256": "618979d5b01fe86c97e61001ba322fb4a0a94be5897ce77cf82913534ba399ad"
+      },
+      "catalog:achievements:seoul_album:/achievements/seoul_album/hint": {
+        "source_sha256": "ac752064ad548e3077324b3e9e45b6411f4d07c5c39b5672b37ff725610eff5a",
+        "target_sha256": "618979d5b01fe86c97e61001ba322fb4a0a94be5897ce77cf82913534ba399ad"
+      },
+      "catalog:achievements:seoul_album:/achievements/seoul_album/name": {
+        "source_sha256": "1f51edc69a2a4b4ca989b8cc885c7b32b96178e3f26f85dd8fb4284d16a72471",
+        "target_sha256": "502f0c7beb5c1770862b1282e393b54d7668e00d807bb5cbccd7b18e0ed8c344"
       }
     },
     "zh-CN": {
@@ -119122,12 +119218,12 @@
         "target_sha256": "e6f96bc0c76f90d2936cc2368f53b269a1d6efc04c1023bbd709b4c38c7de89d"
       },
       "catalog:achievements:first_billion:/achievements/first_billion/description": {
-        "source_sha256": "8b51703001449583857649dc83c64a7175dfa33c063f93140fab5aab4ba3fd87",
-        "target_sha256": "2865e68287c16ea9445c6abc44e47d8cda8dd2d8944d5a1d41bc86b3ceec3e31"
+        "source_sha256": "4d61884ecf77a5723cbfe161e6663b03697f6c6f0e0816e23d91f9c7f78d0737",
+        "target_sha256": "2b5679093566dc77bae1861354d22f30da4a8035e359e35a19e1b77fea293b64"
       },
       "catalog:achievements:first_billion:/achievements/first_billion/hint": {
-        "source_sha256": "7c72aac88e4b2ef60c265c2ebcfc070db36c66fa0bcd64b13c634aa79427eb6e",
-        "target_sha256": "5859c0797daf7a1d30d8f4f78dbf47f7029f60e9f318df928ca62742ed8a5eb2"
+        "source_sha256": "0d6d17b62889531edf2c11a11fd01e44944061d46fd71b82241dd7169bb2f062",
+        "target_sha256": "2b5679093566dc77bae1861354d22f30da4a8035e359e35a19e1b77fea293b64"
       },
       "catalog:achievements:first_billion:/achievements/first_billion/name": {
         "source_sha256": "a9383c3b0cc33d96bffc89b1b53d5cc8589bc3e52486e4fc851f4a7a91150cfd",
@@ -119230,12 +119326,12 @@
         "target_sha256": "03b8f0879fc9f1ba25351e3af9c496d575a7f38b868bfdf7acc0fc442f49f2a3"
       },
       "catalog:achievements:startup_exit:/achievements/startup_exit/description": {
-        "source_sha256": "d8f0b7f4b4de161616ffa4b457355b7c7ea2c32b90c0c832dacbcc451958c5b0",
-        "target_sha256": "05da69477b4db28051aa306a61f61efa29e6d2ff46dc0653177a65303e7327d2"
+        "source_sha256": "be2944fbada17efad03972b4ca13848783df0cceccdffb8f796e155b29356b53",
+        "target_sha256": "4b65d8fa4a400ee101cf45e50ab3437d4e67efb31f699a84fdeeb4163e723999"
       },
       "catalog:achievements:startup_exit:/achievements/startup_exit/hint": {
-        "source_sha256": "a3616388dfd0a0da72157083a5aa7fde9ce9c3879e9c5f106c8833a62b74dd19",
-        "target_sha256": "b3f83d2e68d369e146d4568326e81a6fbe1750c47ce9bfe8747b72cb31582bf8"
+        "source_sha256": "7bdb4a871d730c7137b90ffd502aadc82203cfd1dcdd3acffa6301f1695876b2",
+        "target_sha256": "4b65d8fa4a400ee101cf45e50ab3437d4e67efb31f699a84fdeeb4163e723999"
       },
       "catalog:achievements:startup_exit:/achievements/startup_exit/name": {
         "source_sha256": "8e377e20fadda9c78640e0dcb14f6db8904d1ac0e18005b2ddf08d96ed9b082d",
@@ -179644,6 +179740,102 @@
       "ui:매수/매도 시 시간(⚡) 1 소비:/매수~1매도 시 시간(⚡) 1 소비": {
         "source_sha256": "8e7d8179e7b437a85b0d7912480ba19c0d9177f0a6086bb9bde14e7c868c93ea",
         "target_sha256": "d00ebb03af3ff64c0b146e145d8d7b2c63de30206300cba9a285f2e0293bc114"
+      },
+      "catalog:achievements:cash_out:/achievements/cash_out/description": {
+        "source_sha256": "304fc9f789d228af4000067387ba3894e5c33838d962968cf70433bc9321a2cc",
+        "target_sha256": "7ec1a3894917649fe78c5f6b1da98af8a5d0fbfb216b4c42a3f818595a386185"
+      },
+      "catalog:achievements:cash_out:/achievements/cash_out/hint": {
+        "source_sha256": "5709bf6969fdf405f594f1ca720e246a4a31367a85759b6d51d561447b2c01ab",
+        "target_sha256": "7ec1a3894917649fe78c5f6b1da98af8a5d0fbfb216b4c42a3f818595a386185"
+      },
+      "catalog:achievements:cash_out:/achievements/cash_out/name": {
+        "source_sha256": "4c540968df49d20731978d64082eb44f5cb31dd8c591b1d31c5ea9bc0c93dd23",
+        "target_sha256": "4e1b441a672986cfd375d5a1175e5c61e9ec6cfcc19e8e12c206eb51a05e11ce"
+      },
+      "catalog:achievements:first_look:/achievements/first_look/description": {
+        "source_sha256": "191a6502ef43c7adbeef338e7201937d008d8fcaf264408573eedeaa3f107085",
+        "target_sha256": "495a265b92239578f37e8386391ec70362e9c3c80dc873ec1cd548d3bd1b286b"
+      },
+      "catalog:achievements:first_look:/achievements/first_look/hint": {
+        "source_sha256": "b5e520413bec421551b672ffc6f36b8afd3bd638ae54d9d1d7a7c38db3549e98",
+        "target_sha256": "495a265b92239578f37e8386391ec70362e9c3c80dc873ec1cd548d3bd1b286b"
+      },
+      "catalog:achievements:first_look:/achievements/first_look/name": {
+        "source_sha256": "a7ea86dc25d325625602433e7a7b2ba576ba404591c767894c3867e445262fcd",
+        "target_sha256": "ff1d80420e3580d72fd1561d7ae591d8ddf962423c45f866d9b5bdceaf54da64"
+      },
+      "catalog:achievements:first_pay:/achievements/first_pay/description": {
+        "source_sha256": "eedb4c8e17974d4d515b6aaa916abcace100c9f645d25ca12d1e264ac71e484f",
+        "target_sha256": "3739ed99c7748551af44ddba43fdd869b5bfe4e4704c6301b03873e422183621"
+      },
+      "catalog:achievements:first_pay:/achievements/first_pay/hint": {
+        "source_sha256": "417e66c844042d8ca03353f7b542a1fc23eeb609fdf667a05b61a26f4c0addce",
+        "target_sha256": "3739ed99c7748551af44ddba43fdd869b5bfe4e4704c6301b03873e422183621"
+      },
+      "catalog:achievements:first_pay:/achievements/first_pay/name": {
+        "source_sha256": "bd02711e3055eb1b0e6756bdf9ec26453b392ae91817fc5e97c053c05497b094",
+        "target_sha256": "6c45b8a0d29dd205ba03148677ed671912bfff08bf387e58687283ac0b77d0dd"
+      },
+      "catalog:achievements:hand_over:/achievements/hand_over/description": {
+        "source_sha256": "207db9e3e2c145528a8ee821a4f1fda4985bc09ddc49e898e67c03f196236d97",
+        "target_sha256": "12d721149d15e5e97c8308358acf317a08648db9f2fe1c4295a03e3dcadd1bc5"
+      },
+      "catalog:achievements:hand_over:/achievements/hand_over/hint": {
+        "source_sha256": "6ec2ca75c51e5b9b8e41e652cc1632685c1d594094ffa2b044046ece29c822fc",
+        "target_sha256": "12d721149d15e5e97c8308358acf317a08648db9f2fe1c4295a03e3dcadd1bc5"
+      },
+      "catalog:achievements:hand_over:/achievements/hand_over/name": {
+        "source_sha256": "cee6ec76dc97aeefc47d2373a5c7998db18f3a529221d21bf263e88ef0e0d05f",
+        "target_sha256": "ede80ae6eebd5daa7a3ded4d61ae90a308b8196734118e2f8594025439ef3dcb"
+      },
+      "catalog:achievements:month_clear:/achievements/month_clear/description": {
+        "source_sha256": "01658249894b9c6268da85d05053cc59a4eda945cb71a92c911fe65ea910336b",
+        "target_sha256": "9c1f019bf9a318432911c18f3e807136cbafdf4af0ac4cd50a20844143dd33ba"
+      },
+      "catalog:achievements:month_clear:/achievements/month_clear/hint": {
+        "source_sha256": "3e7158943699d332e2669b5687b2f14a668e1e882284ebce2f77558b6a7c500a",
+        "target_sha256": "9c1f019bf9a318432911c18f3e807136cbafdf4af0ac4cd50a20844143dd33ba"
+      },
+      "catalog:achievements:month_clear:/achievements/month_clear/name": {
+        "source_sha256": "5ef53edd38d0ec8176752cb04943885f788be9044cbdf232679dc6be5e5c13de",
+        "target_sha256": "200ab356b5d5947c64f7bac7135ecacf51d9e6e44bc3c66189c589bf23da1138"
+      },
+      "catalog:achievements:paid_profit:/achievements/paid_profit/description": {
+        "source_sha256": "dc3395e9514460c0e49a0b8cf8643d1ca6c6f2331ef413f242716a4e3d92d299",
+        "target_sha256": "3b1ddebe8e584a603278e45ea9b8f4f9706b02f453542e2c05996c5878903b21"
+      },
+      "catalog:achievements:paid_profit:/achievements/paid_profit/hint": {
+        "source_sha256": "e3cf522bf70a2c69d982d2910341e168dda4e4b188a95d0e5913c278b0f0e297",
+        "target_sha256": "3b1ddebe8e584a603278e45ea9b8f4f9706b02f453542e2c05996c5878903b21"
+      },
+      "catalog:achievements:paid_profit:/achievements/paid_profit/name": {
+        "source_sha256": "184b3eb82d82e2bc8d8aa727742df8fb137c8bfd8293bb94af9ba4d3fc9b1c24",
+        "target_sha256": "6e291beda37c4c1808ac12ce38d3f7609c78cf3381d25ea167dd9648da2a4836"
+      },
+      "catalog:achievements:second_place:/achievements/second_place/description": {
+        "source_sha256": "dabffd533b12248aced43db6b012fa42e2a7f1bd5fd258ce75da2fc8bb8633b3",
+        "target_sha256": "c5ec0e56b938d7773689c224306b6f2ba460d4aa144348b012c9028fb93bf58e"
+      },
+      "catalog:achievements:second_place:/achievements/second_place/hint": {
+        "source_sha256": "a389ab20dafc8c1d60990f401d7d754ab115b4a8367edc51dfd92c2e64fba4f3",
+        "target_sha256": "c5ec0e56b938d7773689c224306b6f2ba460d4aa144348b012c9028fb93bf58e"
+      },
+      "catalog:achievements:second_place:/achievements/second_place/name": {
+        "source_sha256": "9a5a1fe627c86422a49628fce1226f063ce9d8453e9b2dcaedd73a4eb9896c02",
+        "target_sha256": "f7f36a82774ff1917ac217ae35ec3074e86ffaf0358eebf5f8c2c75b3ede8ba8"
+      },
+      "catalog:achievements:seoul_album:/achievements/seoul_album/description": {
+        "source_sha256": "63bbcc20c0656cffaf49d759ec2eab6c840f394e013e323c463a35ff107d54c5",
+        "target_sha256": "284e64b3eeb1626791e4b66e93ce1dde64cbe5b112647dd3e92810baf404e60e"
+      },
+      "catalog:achievements:seoul_album:/achievements/seoul_album/hint": {
+        "source_sha256": "ac752064ad548e3077324b3e9e45b6411f4d07c5c39b5672b37ff725610eff5a",
+        "target_sha256": "284e64b3eeb1626791e4b66e93ce1dde64cbe5b112647dd3e92810baf404e60e"
+      },
+      "catalog:achievements:seoul_album:/achievements/seoul_album/name": {
+        "source_sha256": "1f51edc69a2a4b4ca989b8cc885c7b32b96178e3f26f85dd8fb4284d16a72471",
+        "target_sha256": "a9d7158ee73a0faafc3b0f1c3c48df306a318988add2f98553eccf067d0535e1"
       }
     },
     "zh-TW": {
@@ -181008,16 +181200,16 @@
         "target_sha256": "22c3d0c397106c915a6e028694697e16fca78a62b517abd085be2d96fca4ab29"
       },
       "catalog:achievements:first_billion:/achievements/first_billion/description": {
-        "source_sha256": "8b51703001449583857649dc83c64a7175dfa33c063f93140fab5aab4ba3fd87",
-        "target_sha256": "e74c104fd09b6a36cec7fa50318372f8987c8088c86001988905da6f08bc488e"
+        "source_sha256": "4d61884ecf77a5723cbfe161e6663b03697f6c6f0e0816e23d91f9c7f78d0737",
+        "target_sha256": "f128f63b34a6bc2518af00fae297990566cd519980eeb70f276daa3dc6367036"
       },
       "catalog:achievements:first_billion:/achievements/first_billion/hint": {
-        "source_sha256": "7c72aac88e4b2ef60c265c2ebcfc070db36c66fa0bcd64b13c634aa79427eb6e",
-        "target_sha256": "495ca5c83279c083c0cd10b434d602c2dcda1d347b9577b1564b48d9406e25f8"
+        "source_sha256": "0d6d17b62889531edf2c11a11fd01e44944061d46fd71b82241dd7169bb2f062",
+        "target_sha256": "f128f63b34a6bc2518af00fae297990566cd519980eeb70f276daa3dc6367036"
       },
       "catalog:achievements:first_billion:/achievements/first_billion/name": {
         "source_sha256": "a9383c3b0cc33d96bffc89b1b53d5cc8589bc3e52486e4fc851f4a7a91150cfd",
-        "target_sha256": "2ffbc75fce2359a58a0a37db74c1be8608c8ff021fb9e4db31c50470ce0c1d81"
+        "target_sha256": "5415b4b6040f178e31a42cfb78562ea20e28913a22d499e3d309e51877024ec0"
       },
       "catalog:achievements:five_lives:/achievements/five_lives/description": {
         "source_sha256": "1392379da5e8811b70edec2c11ad3a24da490b3e9691b23e0ebb3a2f44ab331b",
@@ -181116,16 +181308,16 @@
         "target_sha256": "dad41e9c40d30db2fdfc945ecb808ec415a5126f1846620dd6e9f17c2b2bc50a"
       },
       "catalog:achievements:startup_exit:/achievements/startup_exit/description": {
-        "source_sha256": "d8f0b7f4b4de161616ffa4b457355b7c7ea2c32b90c0c832dacbcc451958c5b0",
-        "target_sha256": "a23b57235c62487466a4cb7ad641d7125419d8374a75c6154c35a4479b9d90f9"
+        "source_sha256": "be2944fbada17efad03972b4ca13848783df0cceccdffb8f796e155b29356b53",
+        "target_sha256": "04a68bfb2f98dcadcc99211fe6089f2e0e087f001aede3deb7d5b5cb29872712"
       },
       "catalog:achievements:startup_exit:/achievements/startup_exit/hint": {
-        "source_sha256": "a3616388dfd0a0da72157083a5aa7fde9ce9c3879e9c5f106c8833a62b74dd19",
-        "target_sha256": "314f2af2641637c1caf4ca5cf42d9306676024b4c8500469850cab885dc93340"
+        "source_sha256": "7bdb4a871d730c7137b90ffd502aadc82203cfd1dcdd3acffa6301f1695876b2",
+        "target_sha256": "04a68bfb2f98dcadcc99211fe6089f2e0e087f001aede3deb7d5b5cb29872712"
       },
       "catalog:achievements:startup_exit:/achievements/startup_exit/name": {
         "source_sha256": "8e377e20fadda9c78640e0dcb14f6db8904d1ac0e18005b2ddf08d96ed9b082d",
-        "target_sha256": "e8625aab297db4e57309ec552d0db3a299f585e1868f139dab1a74150ba816f2"
+        "target_sha256": "26325a2c89ad0d35e6a3307200c0334001b634787022186134716132343f7d73"
       },
       "catalog:achievements:survived_burnout:/achievements/survived_burnout/description": {
         "source_sha256": "2725361a4fcb4935e880a75ec06e756768c81d58e760c2e6b9c7ab00e46edfce",
@@ -241530,10 +241722,106 @@
       "ui:매수/매도 시 시간(⚡) 1 소비:/매수~1매도 시 시간(⚡) 1 소비": {
         "source_sha256": "8e7d8179e7b437a85b0d7912480ba19c0d9177f0a6086bb9bde14e7c868c93ea",
         "target_sha256": "8a043489613cccf95d6859ba3af1e113341f90e0a57c466e2dcb1d0b54a84b34"
+      },
+      "catalog:achievements:cash_out:/achievements/cash_out/description": {
+        "source_sha256": "304fc9f789d228af4000067387ba3894e5c33838d962968cf70433bc9321a2cc",
+        "target_sha256": "2b66e4e395b9655d0d7c17c2a8d8a64e36638f355b580c4c220c6359fce05484"
+      },
+      "catalog:achievements:cash_out:/achievements/cash_out/hint": {
+        "source_sha256": "5709bf6969fdf405f594f1ca720e246a4a31367a85759b6d51d561447b2c01ab",
+        "target_sha256": "2b66e4e395b9655d0d7c17c2a8d8a64e36638f355b580c4c220c6359fce05484"
+      },
+      "catalog:achievements:cash_out:/achievements/cash_out/name": {
+        "source_sha256": "4c540968df49d20731978d64082eb44f5cb31dd8c591b1d31c5ea9bc0c93dd23",
+        "target_sha256": "eee82ee1cf560f348082f68a160f2ac3dfb18794beabd3f38a831a244526b6ec"
+      },
+      "catalog:achievements:first_look:/achievements/first_look/description": {
+        "source_sha256": "191a6502ef43c7adbeef338e7201937d008d8fcaf264408573eedeaa3f107085",
+        "target_sha256": "f26b11bdb2eb5678bfa02014d807a17876de59679f6406acfcf1d01abc2db4c4"
+      },
+      "catalog:achievements:first_look:/achievements/first_look/hint": {
+        "source_sha256": "b5e520413bec421551b672ffc6f36b8afd3bd638ae54d9d1d7a7c38db3549e98",
+        "target_sha256": "f26b11bdb2eb5678bfa02014d807a17876de59679f6406acfcf1d01abc2db4c4"
+      },
+      "catalog:achievements:first_look:/achievements/first_look/name": {
+        "source_sha256": "a7ea86dc25d325625602433e7a7b2ba576ba404591c767894c3867e445262fcd",
+        "target_sha256": "70e5dfb00f2bd167c8a83b233adc32c4633745ac3b391182d795082dbef3f013"
+      },
+      "catalog:achievements:first_pay:/achievements/first_pay/description": {
+        "source_sha256": "eedb4c8e17974d4d515b6aaa916abcace100c9f645d25ca12d1e264ac71e484f",
+        "target_sha256": "1d65324d8fad4c6e3dc49b652b686b85c01edeb4f670f123eaf393d8535a4756"
+      },
+      "catalog:achievements:first_pay:/achievements/first_pay/hint": {
+        "source_sha256": "417e66c844042d8ca03353f7b542a1fc23eeb609fdf667a05b61a26f4c0addce",
+        "target_sha256": "1d65324d8fad4c6e3dc49b652b686b85c01edeb4f670f123eaf393d8535a4756"
+      },
+      "catalog:achievements:first_pay:/achievements/first_pay/name": {
+        "source_sha256": "bd02711e3055eb1b0e6756bdf9ec26453b392ae91817fc5e97c053c05497b094",
+        "target_sha256": "2211c00fab38657b6c3e5cd5376d426716084600e9f28e75ab0b7ac3521aee99"
+      },
+      "catalog:achievements:hand_over:/achievements/hand_over/description": {
+        "source_sha256": "207db9e3e2c145528a8ee821a4f1fda4985bc09ddc49e898e67c03f196236d97",
+        "target_sha256": "f05d5501e11af1296f40dabedc82f63f98cc058e4b0ced8e717883e7443a279a"
+      },
+      "catalog:achievements:hand_over:/achievements/hand_over/hint": {
+        "source_sha256": "6ec2ca75c51e5b9b8e41e652cc1632685c1d594094ffa2b044046ece29c822fc",
+        "target_sha256": "f05d5501e11af1296f40dabedc82f63f98cc058e4b0ced8e717883e7443a279a"
+      },
+      "catalog:achievements:hand_over:/achievements/hand_over/name": {
+        "source_sha256": "cee6ec76dc97aeefc47d2373a5c7998db18f3a529221d21bf263e88ef0e0d05f",
+        "target_sha256": "f43c1d2e276eb3360b69a828eb6bec1aac0e75324d5feb8c89d96e1f62b5dac2"
+      },
+      "catalog:achievements:month_clear:/achievements/month_clear/description": {
+        "source_sha256": "01658249894b9c6268da85d05053cc59a4eda945cb71a92c911fe65ea910336b",
+        "target_sha256": "58204498dc953c6275253bf4b298a97c403d87111857593ace5bc8952b448710"
+      },
+      "catalog:achievements:month_clear:/achievements/month_clear/hint": {
+        "source_sha256": "3e7158943699d332e2669b5687b2f14a668e1e882284ebce2f77558b6a7c500a",
+        "target_sha256": "58204498dc953c6275253bf4b298a97c403d87111857593ace5bc8952b448710"
+      },
+      "catalog:achievements:month_clear:/achievements/month_clear/name": {
+        "source_sha256": "5ef53edd38d0ec8176752cb04943885f788be9044cbdf232679dc6be5e5c13de",
+        "target_sha256": "50b8f206eb3528ff3e60ca19122ad844e4af6f32e3b65b8e95c5324519014732"
+      },
+      "catalog:achievements:paid_profit:/achievements/paid_profit/description": {
+        "source_sha256": "dc3395e9514460c0e49a0b8cf8643d1ca6c6f2331ef413f242716a4e3d92d299",
+        "target_sha256": "ea28dc9f399ed248b4fa5516fb846dab9eda39bbf255cb23731f1aef6b1536da"
+      },
+      "catalog:achievements:paid_profit:/achievements/paid_profit/hint": {
+        "source_sha256": "e3cf522bf70a2c69d982d2910341e168dda4e4b188a95d0e5913c278b0f0e297",
+        "target_sha256": "ea28dc9f399ed248b4fa5516fb846dab9eda39bbf255cb23731f1aef6b1536da"
+      },
+      "catalog:achievements:paid_profit:/achievements/paid_profit/name": {
+        "source_sha256": "184b3eb82d82e2bc8d8aa727742df8fb137c8bfd8293bb94af9ba4d3fc9b1c24",
+        "target_sha256": "8cc7b3485cc4f1ff09762a35c0a0a148a057feb0b7b24a4eebed562ae1b1ba03"
+      },
+      "catalog:achievements:second_place:/achievements/second_place/description": {
+        "source_sha256": "dabffd533b12248aced43db6b012fa42e2a7f1bd5fd258ce75da2fc8bb8633b3",
+        "target_sha256": "5eb8966a26b4530fdcd5d6273479a0fa7dba3b5451e4951e814d9ce6bdfba707"
+      },
+      "catalog:achievements:second_place:/achievements/second_place/hint": {
+        "source_sha256": "a389ab20dafc8c1d60990f401d7d754ab115b4a8367edc51dfd92c2e64fba4f3",
+        "target_sha256": "5eb8966a26b4530fdcd5d6273479a0fa7dba3b5451e4951e814d9ce6bdfba707"
+      },
+      "catalog:achievements:second_place:/achievements/second_place/name": {
+        "source_sha256": "9a5a1fe627c86422a49628fce1226f063ce9d8453e9b2dcaedd73a4eb9896c02",
+        "target_sha256": "1fe3673c250de654e94dd5fb1b172fb5085295fe1b55f3a8fa6f8bebe3dd2aaf"
+      },
+      "catalog:achievements:seoul_album:/achievements/seoul_album/description": {
+        "source_sha256": "63bbcc20c0656cffaf49d759ec2eab6c840f394e013e323c463a35ff107d54c5",
+        "target_sha256": "bab04d21da86976217ddb08e595c97a9ccafbcc60b43ad8c171fdcca4aa554b1"
+      },
+      "catalog:achievements:seoul_album:/achievements/seoul_album/hint": {
+        "source_sha256": "ac752064ad548e3077324b3e9e45b6411f4d07c5c39b5672b37ff725610eff5a",
+        "target_sha256": "bab04d21da86976217ddb08e595c97a9ccafbcc60b43ad8c171fdcca4aa554b1"
+      },
+      "catalog:achievements:seoul_album:/achievements/seoul_album/name": {
+        "source_sha256": "1f51edc69a2a4b4ca989b8cc885c7b32b96178e3f26f85dd8fb4284d16a72471",
+        "target_sha256": "13bbae0856808bd7a7aaf9e819b8de35deb2e6b97c609280f97c169d05fb4456"
       }
     }
   },
-  "accepted_sha256": "bacfd2db05d150ae25f3fb862949a4f3d4f5b10a0791804a96eb9029b5b16232",
+  "accepted_sha256": "70be39624e1bea442401d4f64947fbfb9d3cc69eb9c9f8560b482497554c8f47",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {

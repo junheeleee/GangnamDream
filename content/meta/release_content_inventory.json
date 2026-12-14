@@ -264,9 +264,9 @@
     "en_endings": 35,
     "ending_ids_sha256": "3c26984721dc1ee6a18d472b854b30578982f43632d05a3d004ad99cb247c118",
     "ending_content_sha256": "8877583010151140b14cf6e3d437f748d0239cef9ca8d98312de164438698cf3",
-    "active_art_assets": 360,
-    "source_raster_assets": 486,
-    "packaged_raster_assets": 478,
+    "active_art_assets": 384,
+    "source_raster_assets": 510,
+    "packaged_raster_assets": 502,
     "registry_external_source_raster_assets": 126,
     "registry_external_packaged_raster_assets": 118,
     "source_only_gdignored_raster_assets": 8,
@@ -275,7 +275,7 @@
     "registry_external_packaged_paths_sha256": "cda56790719ba0ff550193f39250ea50ed7acdd72968e98477366fc559dfa93b",
     "registry_external_packaged_content_sha256": "42a32fe6c4d2951225bcc3d25eee388afa3d10201b3dc01085da6437d379f213",
     "source_only_gdignored_paths_sha256": "f53a4433d398f59a1f71b77af81a840587083f9eca7a7d89ba4d6b1e46dfb2a4",
-    "audio_source_assets": 168
+    "audio_source_assets": 169
   },
   "registry_external_raster_review": {
     "reviewed": "2026-12-02",

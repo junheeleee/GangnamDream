@@ -1,0 +1,288 @@
+extends Control
+## Local, replayable activities. This node never changes the calendar, wallet
+## or global RNG. Its parent commits only a finished score.
+signal scored(value: int)
+signal changed
+const CITY := preload("res://systems/SeoulOuting.gd")
+const INK := Color("15191c")
+const CREAM := Color("e9dfc6")
+const GOLD := Color("edbb51")
+const TEAL := Color("7bb4ad")
+const RED := Color("df8166")
+const WIDTH := 620.0
+const HEIGHT := 395.0
+var district: int
+var tier: int
+var active := false
+var started := false
+var step := 0
+var progress := 0.0
+var points := 0
+var total := 0
+var cells := 0
+var solution := 0
+var lane := 1
+var cursor := 4
+var target := 0.5
+var order: Array[int] = []
+var hits: Array[float] = []
+var rng := RandomNumberGenerator.new()
+var peek := false
+var aided := false
+var previous := 0
+var reduced := false
+var plate: AtlasTexture
+
+
+func setup(index: int, level: int) -> void:
+	district = index
+	tier = level
+	rng.randomize()
+	plate = AtlasTexture.new()
+	plate.atlas = load(ImageRegistry.LIFE_PRINTS["trip_details"])
+	var half := plate.atlas.get_size()/2
+	plate.region = Rect2(Vector2(index%2,index/2)*half+Vector2(4,4),half-Vector2(8,8))
+	plate.filter_clip = true
+	reduced = bool(SaveManager.get_setting("reduce_motion",false))
+	custom_minimum_size = Vector2(WIDTH,HEIGHT)
+	mouse_filter = MOUSE_FILTER_STOP
+	match district:
+		0:
+			total = 8 + 2*tier
+			var last := 1
+			for n in total+4:
+				last = posmod(last + rng.randi_range(1,2),3)
+				order.append(last)
+		1:
+			total = 4 + tier
+			target = rng.randf_range(.25,.75)
+		2:
+			total = 3 + tier
+			for n in total: order.append(rng.randi_range(0,2))
+		3:
+			total = 2+tier*2
+			while solution == 0:
+				var pool := [0,1,2,3,4,5,6,7,8]
+				for n in total:
+					var idx: int = pool.pop_at(rng.randi_range(0,pool.size()-1))
+					cells ^= toggle(idx)
+					solution |= 1 << idx
+				if cells == 0: solution = 0
+	set_process(false)
+	queue_redraw()
+
+
+static func toggle(i: int) -> int:
+	var mask := 1 << i
+	if i >= 3: mask |= 1 << (i-3)
+	if i < 6: mask |= 1 << (i+3)
+	if i%3 != 0: mask |= 1 << (i-1)
+	if i%3 != 2: mask |= 1 << (i+1)
+	return mask
+
+
+func start() -> void:
+	if started: return
+	started = true
+	active = true
+	set_process(district < 2)
+	changed.emit()
+	queue_redraw()
+
+
+func _process(delta: float) -> void:
+	if not active or not is_visible_in_tree(): return
+	var elapsed := minf(.06,delta)
+	if district == 0:
+		progress += elapsed/(1.6-.26*tier)
+		if progress >= 1:
+			progress -= 1
+			_submit(100 if lane == order[step] else 0)
+	elif district == 1:
+		progress = fmod(progress + elapsed*(.61+.16*tier),2.0)
+	queue_redraw()
+
+
+func _submit(value: int) -> void:
+	if district == 1: AudioManager.play_varied("document_stamp",-8)
+	elif district == 2: AudioManager.play_varied("cup_set",-11)
+	elif value > 0: AudioManager.play("ink_move",-7)
+	previous = value
+	points += value
+	step += 1
+	if step >= total:
+		_finish(roundi(float(points)/total))
+	else:
+		changed.emit()
+	queue_redraw()
+
+
+func _finish(value: int) -> void:
+	active = false
+	set_process(false)
+	scored.emit(value)
+
+
+func move(dir: Vector2i) -> void:
+	if not active: return
+	match district:
+		0,2: lane = clampi(lane+dir.x,0,2)
+		3: cursor = clampi(cursor%3+dir.x,0,2) + 3*clampi(cursor/3+dir.y,0,2)
+	queue_redraw()
+
+
+func confirm() -> void:
+	if not active: return
+	match district:
+		1:
+			var offset := pingpong(progress,1.0)-target
+			var accuracy := clampi(roundi(100-absf(offset)*(230+40*tier)),0,100)
+			hits.append(offset)
+			target = rng.randf_range(.2,.44) if target >= .5 else rng.randf_range(.56,.8)
+			_submit(accuracy)
+		2:
+			peek = false
+			_submit((75 if aided else 100) if lane == order[step] else 0)
+		3:
+			AudioManager.play("click",-7)
+			cells ^= toggle(cursor)
+			solution ^= 1 << cursor
+			step += 1
+			peek = false
+			if cells == 0:
+				_finish(maxi(60,100-maxi(0,step-total)*4-int(aided)*20))
+			else: changed.emit()
+	queue_redraw()
+
+
+func assist() -> void:
+	if not active or district < 2: return
+	peek = not peek
+	aided = true
+	queue_redraw()
+
+
+func _gui_input(event: InputEvent) -> void:
+	if not active or not event is InputEventMouseButton or event.button_index != MOUSE_BUTTON_LEFT or not event.pressed: return
+	accept_event()
+	var pos: Vector2 = event.position / size * Vector2(WIDTH,HEIGHT)
+	if district == 3:
+		var col := floori((pos.x-151)/106)
+		var row := floori((pos.y-38)/106)
+		if col < 0 or col > 2 or row < 0 or row > 2: return
+		cursor = 3*row+col
+	elif district == 0:
+		lane = clampi(floori((pos.x-115)/130),0,2)
+	elif district == 2:
+		if pos.y < 206 or pos.y > 320 or pos.x < 73 or pos.x >= 547: return
+		lane = floori((pos.x-73)/161)
+		if pos.x > 225+161*lane: return
+	confirm()
+
+
+func _draw() -> void:
+	draw_set_transform(Vector2.ZERO,0,size/Vector2(WIDTH,HEIGHT))
+	draw_texture_rect(plate,Rect2(0,0,WIDTH,HEIGHT),false)
+	draw_rect(Rect2(0,0,WIDTH,HEIGHT),Color(INK,.12))
+	match district:
+		0: _river()
+		1: _workshop()
+		2: _stalls()
+		3: _skyline()
+
+
+func _river() -> void:
+	for x in [115,245,375,505]:
+		draw_dashed_line(Vector2(x,0),Vector2(x,HEIGHT),Color(CREAM,.44),2,14)
+	var bike := Vector2(180+lane*130,307)
+	draw_rect(Rect2(bike.x-63,0,126,HEIGHT),Color(TEAL,.13))
+	draw_line(Vector2(115,307),Vector2(505,307),TEAL,3)
+	for i in 3:
+		var y := 307-(1.0-(0.0 if reduced else progress)+i)*99
+		if step+i >= total or y < 0: continue
+		var p := Vector2(180+order[step+i]*130,y)
+		draw_circle(p,25,Color(INK,.6))
+		draw_circle(p,17,GOLD if i == 0 else CREAM,false,4,true)
+		draw_circle(p,6,GOLD)
+		if i == 0:
+			draw_circle(p,25,Color(GOLD,.22))
+			draw_line(Vector2(p.x-42,307),Vector2(p.x+42,307),GOLD,5)
+			if reduced: draw_arc(p,29,-PI/2,TAU*progress-PI/2,48,GOLD,3,true)
+	draw_line(bike+Vector2(0,-39),bike+Vector2(0,37),INK,12)
+	draw_line(bike+Vector2(0,-34),bike+Vector2(0,34),CREAM,5)
+	draw_line(bike+Vector2(-25,-22),bike+Vector2(25,-22),INK,7)
+	for side in [-1,1]:
+		draw_line(bike+Vector2(9*side,-6),bike+Vector2(22*side,0),TEAL,10,true)
+		draw_line(bike+Vector2(22*side,0),bike+Vector2(21*side,-22),TEAL,8,true)
+		draw_circle(bike+Vector2(21*side,-22),5,INK)
+	draw_circle(bike+Vector2(0,6),17,TEAL)
+	draw_circle(bike+Vector2(0,-9),14,INK)
+	draw_circle(bike+Vector2(0,-9),11,GOLD)
+	draw_line(bike+Vector2(0,-18),bike+Vector2(0,-3),INK,4)
+	draw_circle(bike+Vector2(0,32),5,RED)
+	draw_rect(Rect2(112,365,396,7),Color(INK,.86))
+	draw_rect(Rect2(112,365,396*progress,7),GOLD)
+
+
+func _workshop() -> void:
+	for i in total:
+		var p := Vector2(310+(i-(total-1)*.5)*71,177)
+		draw_circle(p,25,Color("4d2d25"),false,3,true)
+		if i < hits.size():
+			p.x += hits[i]*37
+			for j in 6:
+				var edge := Vector2(15,0).rotated(j*TAU/6)
+				draw_circle(p+edge*.57,7,GOLD,false,2,true)
+			draw_circle(p,4,CREAM)
+		elif step == i: draw_circle(p,28,CREAM,false,2,true)
+	draw_rect(Rect2(68,263,484,44),Color(INK,.86))
+	var span := 472.0*40/(230+40*tier)
+	var center := 74+472*target
+	draw_rect(Rect2(center-span,269,span*2,32),TEAL)
+	draw_line(Vector2(center,269),Vector2(center,301),CREAM,3)
+	var x := 74+pingpong(progress,1.0)*472
+	draw_line(Vector2(x,252),Vector2(x,318),INK,10)
+	draw_line(Vector2(x,252),Vector2(x,318),GOLD,5)
+
+
+func _stalls() -> void:
+	draw_rect(Rect2(0,0,WIDTH,125),Color(INK,.79))
+	for i in total:
+		var p := Vector2(310+(i-(total-1)*.5)*109,62)
+		var card := Rect2(p-Vector2(49,37),Vector2(98,74))
+		draw_rect(card,Color(INK,.86))
+		draw_rect(card,TEAL if i < step else Color(CREAM,.55),false,2)
+		if not started or peek or i < step: _snack(order[i],p,1.0)
+		else: draw_circle(p,6,CREAM)
+		if i == step: draw_line(p+Vector2(-49,45),p+Vector2(49,45),GOLD,4)
+	for i in 3:
+		var rect := Rect2(73+161*i,206,152,114)
+		draw_rect(rect,Color(INK,.9))
+		draw_rect(rect.grow(1),GOLD if lane==i else Color(CREAM,.6),false,4 if lane==i else 1)
+		_snack(i,rect.get_center(),1.55)
+
+
+func _snack(id: int, p: Vector2, sc: float) -> void:
+	var origin := Vector2([88,337,558][id],534)
+	draw_texture_rect_region(plate.atlas,Rect2(p-Vector2(44,30)*sc,Vector2(88,60)*sc),Rect2(origin,Vector2(153,105)))
+
+
+func _skyline() -> void:
+	draw_rect(Rect2(134,17,352,HEIGHT),Color("171e29"))
+	draw_rect(Rect2(141,24,338,HEIGHT),Color("293242"))
+	for i in 9:
+		var rect := Rect2(154+i%3*106,41+i/3*106,99,99)
+		var lit := cells & (1<<i)
+		draw_rect(rect,Color("efbf73") if lit else Color("424959"))
+		draw_rect(Rect2(rect.position,Vector2(99,10)),Color(CREAM,.19))
+		for k in 3:
+			var base := rect.position+Vector2(6+k*30,81)
+			draw_rect(Rect2(base-Vector2(0,9+(k+2*i)%4*6),Vector2(22,38)).intersection(rect),Color(INK,.48))
+		draw_line(rect.position+Vector2(50,0),rect.end-Vector2(49,0),Color(INK,.75),4)
+		draw_line(rect.position+Vector2(0,68),rect.end-Vector2(0,31),Color(INK,.75),4)
+		if cursor == i:
+			draw_rect(rect.grow(1),INK,false,8)
+			draw_rect(rect.grow(1),CREAM,false,4)
+		if peek and solution & (1<<i):
+			draw_circle(rect.get_center(),13,INK)
+			draw_circle(rect.get_center(),7,TEAL)

@@ -1,0 +1,652 @@
+extends Control
+## A freely dismissible page on the existing closing receipt. Nothing here
+## acknowledges that receipt, advances the calendar or grants run resources.
+signal finished
+const K := preload("res://systems/EveningKeepsakes.gd")
+const PORTRAIT := preload("res://scenes/ui/EveningPortrait.gd")
+const BRAND := preload("res://assets/branding/GangnamPalette.gd")
+const TEXT := "#e9dfc6"
+const MUTED := "#c9c1b2"
+const GOLD := "#edbb51"
+var week := 0
+var stamp := ""
+var partner := ""
+var suit := ""
+var pose := 0
+var page := ""
+var section := 1
+var room_ambience := ""
+var district := 0
+var visiting := false
+const GUIDE := preload("res://scenes/ui/SeoulGuide.gd")
+var trip: GUIDE
+var mirror: PORTRAIT
+var look: Array
+var hint: Label
+var save_button: Button
+var items: Dictionary = {}
+var current := ""
+var place_index := 0
+var aim := Vector2(.5,.5)
+var view: TextureRect
+var corners: Control
+var shutter: Button
+var sign: Label
+var aim_help: Label
+var guide := false
+var holding := 0.0
+var album_index := 0
+var track: Array[String] = []
+
+
+func _ready() -> void:
+	room_ambience = BGMPlayer._current_ambience_key
+	name = "EveningRoom"
+	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	mouse_filter = MOUSE_FILTER_STOP
+	ControllerHints.input_mode_changed.connect(_device)
+	_home()
+
+
+func _exit_tree() -> void:
+	if visiting: BGMPlayer.set_ambience(room_ambience)
+
+
+func _begin(mode: String) -> void:
+	page = mode
+	items.clear()
+	for node in get_children():
+		remove_child(node)
+		node.queue_free()
+	set_process(mode == "camera")
+	if mode == "camera": return
+	var home := ImageRegistry.load_texture(ImageRegistry.get_background("current_housing"))
+	var wall := _picture(self,home)
+	wall.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	wall.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	var wash := ColorRect.new()
+	wash.color = Color(BRAND.INK, .33 if mode in ["home","dress"] else .74)
+	wash.mouse_filter = MOUSE_FILTER_IGNORE
+	add_child(wash)
+	wash.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+
+
+func _picture(parent: Control, art: Texture2D) -> TextureRect:
+	var photo := TextureRect.new()
+	photo.texture = art
+	photo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	photo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	photo.mouse_filter = MOUSE_FILTER_IGNORE
+	parent.add_child(photo)
+	return photo
+
+
+func _position(control: Control, left: float, top: float, right: float, bottom: float) -> void:
+	control.anchor_left = left
+	control.anchor_top = top
+	control.anchor_right = right
+	control.anchor_bottom = bottom
+	control.offset_left = 0
+	control.offset_right = 0
+	control.offset_top = 0
+	control.offset_bottom = 0
+
+
+func _card(title: String, wide := false) -> VBoxContainer:
+	var center := CenterContainer.new()
+	add_child(center)
+	_position(center,.485 if wide else .545,0,.995,1)
+	var backdrop := PanelContainer.new()
+	UIStyle.beat_panel(backdrop,Color(BRAND.INK,.94),Vector4(30,26,30,26))
+	center.add_child(backdrop)
+	var stack := VBoxContainer.new()
+	stack.custom_minimum_size.x = 510 if wide else 452
+	stack.add_theme_constant_override("separation",12)
+	backdrop.add_child(stack)
+	_text(stack,stamp,18,GOLD)
+	_text(stack,title,32,TEXT,true)
+	return stack
+
+
+func _text(parent: Control, text: String, font_size := 20, ink := TEXT, bold := false) -> Label:
+	var label := UIStyle.make_wrap_label(text,font_size,ink,bold)
+	parent.add_child(label)
+	return label
+
+
+func _row(parent: Control) -> HBoxContainer:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation",10)
+	parent.add_child(row)
+	return row
+
+
+func _button(parent: Control, key: String, text: String, action: Callable, active := false) -> Button:
+	var button := UIStyle.make_button(text,"#55422a" if active else "#2a2a2c",20)
+	button.name = key
+	button.custom_minimum_size.y = 54
+	button.pressed.connect(action)
+	button.gui_input.connect(func(event: InputEvent):
+		if not event is InputEventMouseMotion or event.relative.is_zero_approx(): return
+		if button.is_visible_in_tree() and not button.disabled and button.focus_mode == FOCUS_ALL: button.grab_focus())
+	parent.add_child(button)
+	items[key] = button
+	return button
+
+
+func _focus(key: String) -> void:
+	var active: Button = items[key]
+	active.grab_focus()
+
+
+func _portrait() -> void:
+	mirror = PORTRAIT.new()
+	add_child(mirror)
+	_position(mirror,.025,-.055,.505,1.04)
+	mirror.show_look(week,look[0],look[1])
+
+
+func _home() -> void:
+	_begin("home")
+	look = K.outfit()
+	_portrait()
+	var box := _card(K.line("evening"))
+	_text(box,K.line("pause"),20,MUTED)
+	var pin := K.pinned()
+	if not pin.is_empty():
+		var photo := _picture(box,K.picture(pin))
+		photo.custom_minimum_size.y = 84
+		_text(box,K.line("framed")+"   ·   "+_caption(pin),17,GOLD)
+	box.add_child(HSeparator.new())
+	var unlocked := 0
+	for id in K.COATS + K.FRAMES:
+		if K.available(id): unlocked += 1
+	_button(box,"walk",K.line("walk")+"      %d / 4" % GUIDE.CITY.stamps(),_travel,true)
+	_button(box,"dress",K.line("wardrobe")+"      %d / %d" % [unlocked,K.COATS.size()+K.FRAMES.size()],_dress)
+	_button(box,"camera",K.line("photoWalk")+"      %d / %d" % [K.walk_ids().size(),K.SUBJECTS.size()],_places)
+	_button(box,"album",K.line("album")+"      %d" % K.album().size(),_album)
+	var pid := K.partner()
+	if not pid.is_empty():
+		_button(box,"lover",K.line(pid)+"    ·    "+K.line(K.selected(pid)),_lover)
+	elif section == 3:
+		section = 0
+	_button(box,"bill",K.line("bill"),_back,true)
+	_focus(["dress","walk","album","lover","camera"][section])
+
+
+func _dress() -> void:
+	section = 0
+	_begin("dress")
+	look = K.outfit()
+	_portrait()
+	var box := _card(K.line("wardrobe"),true)
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation",10)
+	grid.add_theme_constant_override("v_separation",9)
+	box.add_child(grid)
+	for i in K.COATS.size():
+		for slot in 2:
+			var id: String = [K.COATS,K.FRAMES][slot][i]
+			var btn := _button(grid,id,_item_name(id),_try_on.bind(id,slot))
+			btn.custom_minimum_size = Vector2(250,54)
+			btn.add_theme_font_size_override("font_size",18)
+	hint = _text(box,K.line("style"),19,MUTED)
+	hint.custom_minimum_size.y = 75
+	var row := _row(box)
+	save_button = _button(row,"wear",K.line("worn"),_wear,true)
+	_button(row,"back",K.line("back"),_back)
+	_focus(look[0])
+
+
+func _item_name(id: String) -> String:
+	return ("✓  " if id in look else ("◇  " if not K.available(id) else "")) + K.line(id)
+
+
+func _try_on(id: String, slot: int) -> void:
+	if not K.available(id):
+		hint.text = K.line(id+"Hint")
+		return
+	look[slot] = id
+	for item in [K.COATS,K.FRAMES][slot]:
+		items[item].text = _item_name(item)
+	mirror.show_look(week,look[0],look[1])
+	var same := look == K.outfit()
+	save_button.text = K.line("worn" if same else "wear")
+	hint.text = K.line("style") if same else K.line("preview")+"   ·   "+K.line(look[0])+"   /   "+K.line(look[1])
+
+
+func _wear() -> void:
+	if look != K.outfit() and not K.dress(look[0],look[1]):
+		hint.text = K.line("error")
+		return
+	_home()
+
+
+func _travel(reopen := false) -> void:
+	section = 1
+	visiting = false
+	_begin("travel")
+	trip = GUIDE.new()
+	trip.stamp = stamp
+	trip.week = week
+	trip.district = district
+	trip.reopen = reopen
+	trip.ambiance = room_ambience
+	trip.leave.connect(_return_home)
+	trip.photo_requested.connect(_local_photo)
+	add_child(trip)
+
+
+func _return_home() -> void:
+	district = trip.district
+	_home()
+
+
+func _local_photo(index: int) -> void:
+	district = index
+	trip.trip_open = false
+	visiting = true
+	_choose_subject(K.STOPS.find(GUIDE.CITY.BG[index]))
+
+
+func _places() -> void:
+	section = 4
+	visiting = false
+	_begin("places")
+	var box := _card(K.line("photoWalk"))
+	box.add_theme_constant_override("separation",7)
+	_text(box,K.line("pick"),19,MUTED)
+	var saved := K.walk_ids()
+	for i in K.STOPS.size():
+		var id: String = K.STOPS[i]
+		var count := int(K.SUBJECTS.keys()[2*i] in saved)+int(K.SUBJECTS.keys()[2*i+1] in saved)
+		var button := _button(box,id,K.line(id)+"     %d / 2" % count,_choose_subject.bind(i))
+		button.focus_entered.connect(_show_stop.bind(i))
+	_button(box,"back",K.line("back"),_back)
+	view = _picture(self,null)
+	_position(view,.04,.12,.53,.83)
+	sign = _text(self,"",26,TEXT,true)
+	sign.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_position(sign,.04,.74,.53,.9)
+	_focus(K.STOPS[place_index])
+
+
+func _show_stop(i: int) -> void:
+	place_index = i
+	var id: String = K.STOPS[i]
+	view.texture = ImageRegistry.load_texture(ImageRegistry.get_background(id))
+	sign.text = K.line(id)
+
+
+func _choose_subject(i: int) -> void:
+	place_index = i
+	_begin("subjects")
+	var place: String = K.STOPS[i]
+	var image := _picture(self,ImageRegistry.load_texture(ImageRegistry.get_background(place)))
+	_position(image,.04,.08,.53,.92)
+	var box := _card(K.line(place))
+	_text(box,K.line("pick"),20,MUTED)
+	var saved := K.walk_ids()
+	var next: String = K.SUBJECTS.keys()[i*2]
+	for j in 2:
+		var id: String = K.SUBJECTS.keys()[i*2+j]
+		if id not in saved and next in saved: next = id
+		_button(box,id,("✓  " if id in saved else "")+K.line(id),_camera.bind(id))
+	_button(box,"back",K.line("back"),_back)
+	_focus(next)
+
+
+func _camera(id: String) -> void:
+	_begin("camera")
+	current = id
+	guide = false
+	aim = Vector2(.5,.5)
+	holding = 0
+	var bg := ColorRect.new()
+	bg.color = BRAND.INK
+	add_child(bg)
+	bg.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	var shell := AspectRatioContainer.new()
+	shell.ratio = 1.6
+	add_child(shell)
+	_position(shell,0,.105,1,.875)
+	view = _picture(shell,ImageRegistry.load_texture(ImageRegistry.get_background(K.place(id))))
+	view.mouse_filter = MOUSE_FILTER_STOP
+	view.gui_input.connect(_point)
+	corners = Control.new()
+	view.add_child(corners)
+	corners.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	corners.mouse_filter = MOUSE_FILTER_IGNORE
+	corners.draw.connect(_finder)
+	var nameplate := _text(self,K.line(id),25,TEXT,true)
+	_position(nameplate,.045,.027,.43,.105)
+	aim_help = _text(self,"",18,MUTED)
+	aim_help.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_position(aim_help,.43,.034,.955,.1)
+	var row := _row(self)
+	_position(row,.04,.9,.96,.9)
+	sign = _text(row,"",19,GOLD)
+	sign.custom_minimum_size.x = 205
+	sign.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	shutter = _button(row,"shutter","",_shoot,true)
+	_button(row,"guide","",_guide)
+	_button(row,"back","",_back)
+	_device(null,null)
+	# Left and right aim the camera. Separate shortcuts keep every action
+	# available without moving keyboard or pad focus away from the shutter.
+	for btn: Button in items.values(): btn.focus_mode = Control.FOCUS_CLICK
+	shutter.focus_mode = Control.FOCUS_ALL
+	_focus("shutter")
+
+
+func _device(_mode, _brand) -> void:
+	if page != "camera": return
+	aim_help.text = K.line("aimPad" if ControllerHints.is_pad_active() else "aim")
+	shutter.text = ControllerHints.confirm_keys()+"   "+K.line("shoot")
+	items.guide.text = ControllerHints.west()+"   "+K.line("hint")
+	items.back.text = ControllerHints.east()+"   "+K.line("back")
+
+
+func _point(event: InputEvent) -> void:
+	if (event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed) or (event is InputEventMouseMotion and event.button_mask & MOUSE_BUTTON_MASK_LEFT):
+		_move(event.position/view.size)
+		view.accept_event()
+
+
+func _move(pos: Vector2) -> void:
+	aim = K.constrain(pos)
+	sign.text = K.line("found") if K.matches(current,aim) else ""
+	corners.queue_redraw()
+
+
+func _finder() -> void:
+	var extent := corners.size
+	var rect := Rect2((aim-K.FRAME_SIZE/2)*extent,K.FRAME_SIZE*extent)
+	var shade := Color(BRAND.INK,.51)
+	for strip in [Rect2(0,0,extent.x,rect.position.y),Rect2(0,rect.end.y,extent.x,extent.y-rect.end.y),
+			Rect2(0,rect.position.y,rect.position.x,rect.size.y),Rect2(rect.end.x,rect.position.y,extent.x-rect.end.x,rect.size.y)]:
+		corners.draw_rect(strip,shade)
+	var ink := BRAND.GOLD if K.matches(current,aim) else BRAND.PAPER
+	corners.draw_rect(rect,ink,false,2)
+	var center := rect.get_center()
+	corners.draw_circle(center,8,ink,false,2,true)
+	if guide:
+		var target: Vector2 = K.SUBJECTS[current]*extent
+		corners.draw_arc(target,extent.y*.082,0,TAU,64,BRAND.GOLD,3,true)
+
+
+func _guide() -> void:
+	guide = not guide
+	corners.queue_redraw()
+
+
+func _shoot() -> void:
+	if not K.matches(current,aim):
+		sign.text = K.line("miss")
+		return
+	_begin("review")
+	var crop := AtlasTexture.new()
+	crop.atlas = ImageRegistry.load_texture(ImageRegistry.get_background(K.place(current)))
+	crop.region = Rect2((aim-K.FRAME_SIZE/2)*crop.atlas.get_size(),K.FRAME_SIZE*crop.atlas.get_size())
+	_position(_picture(self,crop),.055,.15,.52,.85)
+	var box := _card(K.line(current))
+	hint = _text(box,K.line(K.place(current)),20,MUTED)
+	_button(box,"keep",K.line("save"),_keep,true)
+	_button(box,"again",K.line("again"),_camera.bind(current))
+	_button(box,"back",K.line("back"),_back)
+	_focus("keep")
+
+
+func _keep() -> void:
+	if not K.photograph(current,aim):
+		hint.text = K.line("error")
+		return
+	_album(current)
+
+
+func _caption(id: String) -> String:
+	return K.line(id) if id in K.SUBJECTS or id=="seoulMap" else K.PRINTS.label(id+"Title")
+
+
+func _album(new_id := "") -> void:
+	section = 2 if new_id == "" else 4
+	_begin("album")
+	track = K.album()
+	var box := _card(K.line("album"))
+	if track.is_empty():
+		_text(box,K.line("empty"),20,MUTED)
+		_button(box,"walk",K.line("photoWalk"),_places,true)
+		_button(box,"back",K.line("back"),_back)
+		_focus("walk")
+		return
+	if new_id != "": album_index = track.find(new_id)
+	view = _picture(self,null)
+	_position(view,.04,.13,.53,.87)
+	sign = _text(box,"",23,TEXT,true)
+	hint = _text(box,"",19,GOLD)
+	hint.custom_minimum_size.y = 42
+	var row := _row(box)
+	_button(row,"prev","←",_browse.bind(-1))
+	_button(row,"next","→",_browse.bind(1))
+	save_button = _button(box,"pin","",_frame,true)
+	if new_id != "": _button(box,"walk",K.line("photoWalk"),_choose_subject.bind(place_index))
+	_button(box,"back",K.line("back"),_back)
+	_browse(0)
+	if new_id != "": hint.text = K.line("kept")
+	_focus("walk" if new_id != "" else "pin")
+
+
+func _browse(delta: int) -> void:
+	album_index = posmod(album_index+delta,track.size())
+	var id := track[album_index]
+	view.texture = K.picture(id)
+	sign.text = "%02d / %02d     %s" % [album_index+1,track.size(),_caption(id)]
+	var framed := id == K.pinned()
+	hint.text = K.line("framed") if framed else ""
+	save_button.text = K.line("remove" if framed else "frame")
+	items.prev.disabled = track.size() == 1
+	items.next.disabled = track.size() == 1
+
+
+func _frame() -> void:
+	var id := track[album_index]
+	if K.pin("" if K.pinned() == id else id):
+		_browse(0)
+	else:
+		hint.text = K.line("error")
+
+
+func _lover() -> void:
+	partner = K.partner()
+	if partner.is_empty():
+		_home()
+		return
+	section = 3
+	_begin("lover")
+	look = K.outfit()
+	var box := _card(K.line(partner),true)
+	view = _picture(self,null)
+	_position(view,.015,.015,.48,1)
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation",10)
+	grid.add_theme_constant_override("v_separation",9)
+	box.add_child(grid)
+	for id in K.styles(partner):
+		var btn := _button(grid,id,"",_preview.bind(id))
+		btn.custom_minimum_size = Vector2(250,54)
+		btn.add_theme_font_size_override("font_size",18)
+	sign = _text(box,"",20,GOLD,true)
+	hint = _text(box,"",19,TEXT)
+	hint.custom_minimum_size.y = 72
+	save_button = _button(box,"apply","",_apply_style,true)
+	var row := _row(box)
+	row.name = "StudioLinks"
+	_button(row,"studio",K.line("pair"),_studio)
+	_button(row,"memory",K.line("pairSee"),_studio.bind(true))
+	_button(box,"back",K.line("back"),_back)
+	_preview(K.selected(partner))
+	_focus(suit)
+
+
+func _preview(id: String) -> void:
+	suit = id
+	view.texture = ImageRegistry.load_texture(ImageRegistry.get_portrait_for_turn(id,week))
+	var worn := K.selected(partner)
+	var price := K.price(partner,id)
+	var owned := K.owned(partner,id)
+	var styles := K.styles(partner)
+	for key in styles:
+		var badge := "✓  " if key == worn else ("◇  " if not K.owned(partner,key) else "")
+		items[key].text = badge + K.line(key)
+	sign.text = K.line(id)
+	hint.text = K.line("tryLook")+"\n"+K.line(suit+"Set")
+	save_button.visible = id != worn and (owned or price > 0)
+	save_button.disabled = false
+	items.studio.visible = owned and id == worn
+	items.memory.visible = not K.memory(partner,id).is_empty()
+	items.memory.get_parent().visible = items.memory.visible or items.studio.visible
+	if owned:
+		save_button.text = K.line("wear")
+		if id == worn: sign.text += "    ·    "+K.line("worn")
+	elif price > 0:
+		sign.text += "    ·    "+LocaleManager.format_whole_won(price)
+		save_button.text = K.line("give")
+		var cash := roundi(GameState.get_available_cash())
+		hint.text = K.line("available")+"    "+LocaleManager.format_whole_won(cash)
+		if cash < price:
+			hint.text += "\n"+K.line("short")
+			save_button.disabled = true
+	else:
+		hint.text = K.line(["riverSet","trainSet","eightSet"][styles.find(id)-3])
+
+
+func _apply_style() -> void:
+	if K.partner() != partner:
+		_home()
+		return
+	var price := K.price(partner,suit)
+	if price <= 0:
+		_equip()
+		return
+	_begin("confirm")
+	var art := ImageRegistry.load_texture(ImageRegistry.get_portrait_for_turn(suit,week))
+	_position(_picture(self,art),.015,.015,.48,1)
+	var box := _card(K.line(suit),true)
+	var cash := roundi(GameState.get_available_cash())
+	_text(box,K.line("giftCost")+"    "+LocaleManager.format_whole_won(price),24,GOLD,true)
+	_text(box,K.line("available")+"    "+LocaleManager.format_whole_won(cash),20)
+	_text(box,K.line("after")+"    "+LocaleManager.format_whole_won(cash-price),22,TEXT,true)
+	hint = _text(box,K.line("giftWarn"),19,MUTED)
+	_button(box,"decline",K.line("decline"),_back)
+	_button(box,"give",K.line("give"),_buy,true)
+	_focus("decline")
+
+
+func _buy() -> void:
+	if not K.buy(partner,suit,week):
+		hint.text = K.line("error")
+		return
+	_equip()
+
+
+func _equip() -> void:
+	if not K.choose(partner,suit):
+		hint.text = K.line("error")
+		return
+	_lover()
+	hint.text = K.line(suit+"Line")
+	_focus("studio")
+
+
+func _studio(saved := false) -> void:
+	if not K.owned(partner,suit):
+		_home()
+		return
+	var shot := K.memory(partner,suit)
+	if saved and shot.is_empty(): return
+	_begin("studio")
+	var box := _card(K.line("pairSee" if saved else "pair"),true)
+	view = _picture(self,null)
+	_position(view,.032,.085,.472,.915)
+	_text(box,K.line(suit),22,TEXT,true)
+	sign = _text(box,"",21,GOLD)
+	pose = int(shot.get("pose",0))
+	_cycle(0)
+	if saved:
+		_text(box,K.line(suit+"Line"),19,TEXT)
+		if suit == K.selected(partner): _button(box,"new",K.line("pairNew"),_studio)
+	else:
+		var row := _row(box)
+		_button(row,"prev","←",_cycle.bind(-1))
+		_button(row,"next","→",_cycle.bind(1))
+		hint = _text(box,K.line("pairGuide"),19,MUTED)
+		_button(box,"print",K.line("pairSave" if shot.is_empty() else "pairReplace"),_print_pair,true)
+	_button(box,"back",K.line("back"),_back)
+	_focus("back" if saved else "next")
+
+
+func _cycle(step: int) -> void:
+	pose = posmod(pose+step,2)
+	sign.text = "%02d / 02    " % (pose+1)+K.line(suit+"Set")
+	view.texture = K.print_for(partner,suit,pose)
+
+
+func _print_pair() -> void:
+	if not K.pair_photo(partner,suit,pose,week):
+		hint.text = K.line("error")
+		return
+	_studio(true)
+
+
+func _back() -> void:
+	match page:
+		"home":
+			hide()
+			finished.emit()
+			queue_free()
+		"camera","review": _choose_subject(place_index)
+		"subjects","album":
+			if visiting: _travel(true)
+			elif page=="subjects": _places()
+			else: _home()
+		"confirm","studio":
+			var prior := suit
+			_lover()
+			if items.has(prior):
+				_preview(prior)
+				_focus(prior)
+		_: _home()
+
+
+func _input(event: InputEvent) -> void:
+	if not is_visible_in_tree() or page=="travel": return
+	if event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		_back()
+		return
+	if page != "camera": return
+	if event.is_action_pressed("ui_accept"):
+		get_viewport().set_input_as_handled()
+		_shoot()
+	elif ControllerHints.secondary_pressed(event):
+		get_viewport().set_input_as_handled()
+		_guide()
+	elif event is InputEventJoypadMotion or event.is_action("ui_left") or event.is_action("ui_right") or event.is_action("ui_up") or event.is_action("ui_down"):
+		get_viewport().set_input_as_handled()
+		if not event is InputEventJoypadMotion:
+			for i in 4:
+				if event.is_action_pressed(["ui_left","ui_up","ui_right","ui_down"][i]):
+					_move(aim+[Vector2.LEFT,Vector2.UP,Vector2.RIGHT,Vector2.DOWN][i]*.04)
+
+
+func _process(delta: float) -> void:
+	if page != "camera" or not is_visible_in_tree(): return
+	var move := Input.get_vector("ui_left","ui_right","ui_up","ui_down",.38)
+	if move.length_squared() == 0:
+		holding = 0
+		return
+	holding += delta
+	if holding >= .18 or absf(move.x) < .99 and absf(move.y) < .99:
+		_move(aim+move*minf(delta,.05)*.42)
