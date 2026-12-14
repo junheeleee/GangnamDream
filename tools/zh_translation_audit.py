@@ -34,6 +34,7 @@ from ja_translation_pipeline import (  # noqa: E402
     UiInventory,
     RETIRED_FINANCE_HUD_UI_KEYS,
     RETIRED_OPENING_AND_MONTH_UI_KEYS,
+    RETIRED_LIFE_PATH_UI_KEYS, DIALOGUE_NAMEPLATES,
     collect_ui_inventory,
     duplicate_json_object_keys,
     duplicate_json_object_keys_from_text,
@@ -41,8 +42,8 @@ from ja_translation_pipeline import (  # noqa: E402
 
 
 LANGUAGES = ("zh-CN", "zh-TW")
-EXPECTED_STORY_DEMO_EXCLUSIVE_UI_KEYS = 33
-STORY_GUIDE_UI_SHA256 = "013be1443db0a2b7d8d66d5f2692a85647e6642d369a6ff17166f740ace12696"
+EXPECTED_STORY_DEMO_EXCLUSIVE_UI_KEYS = 31
+STORY_GUIDE_UI_SHA256 = "56631c4f2f16da066993203bd03f383d0b01e42df3dbf7c7056d183f78b9cee3"
 CURRENT_STORY_DEMO_BASE_UI_KEYS = 23
 CURRENT_STORY_DEMO_BASE_UI_SHA256 = (
     "20e2f1863b21ef5b64a46a6de5fe871cf196e8bffee94a39cf941296607023af"
@@ -10600,7 +10601,7 @@ def _story_demo_exclusive_ui_contract_errors(exclusive: dict[str, Any]) -> list[
               if pair.owner.startswith("story_guide[")}
     guide_rows = sorted(source + "\0" + pair.english for source, pair in guides.items())
     guide_digest = hashlib.sha256("\n".join(guide_rows).encode()).hexdigest()
-    if len(guide_rows) != 6 or guide_digest != STORY_GUIDE_UI_SHA256:
+    if len(guide_rows) != 4 or guide_digest != STORY_GUIDE_UI_SHA256:
         errors.append("story guide title/body pairs changed")
     base = {
         source: pair for source, pair in exclusive.items()
@@ -10839,7 +10840,11 @@ def static_ui_coverage(
     # An active lookup returning under an old key is still validated by its owner.
     if actual_override is None and not _retired_opening_translations_match(lang, actual):
         errors.append(f"{lang}: retained opening/month translations differ from 2026.11.30.1")
+    for key, label in DIALOGUE_NAMEPLATES[lang].items():
+        if (actual_override is None or strict or actual) and actual.get(key) != label:
+            errors.append(f"{lang}: incorrect or missing dialogue nameplate {key!r}")
     unknown = sorted(set(actual) - allowed - RETIRED_FINANCE_HUD_UI_KEYS
+                     - RETIRED_LIFE_PATH_UI_KEYS - set(DIALOGUE_NAMEPLATES[lang])
                      - RETIRED_OPENING_AND_MONTH_UI_KEYS)
     if unknown:
         errors.append(

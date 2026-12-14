@@ -158,6 +158,48 @@ RETIRED_FINANCE_HUD_UI_KEYS = frozenset((
 # Retained translations from removed lookup sites. Each group identifies the
 # release change that removed those calls. Live source collectors still own
 # reassigned keys, including keys shared between the full game and the demo.
+# Retained by the append-only dictionaries after the goal / ending UI
+# changed. They cannot supply coverage for any live source.
+RETIRED_LIFE_PATH_UI_KEYS = frozenset((
+    '%.3f%% 달성',
+    '33세, 통장 50만 원. 5년 안에 자산 30억을 만들고 강남에 입성하세요.',
+    '강남까지 {gap} · 곁에는 {name}',
+    '강남드림 (30억)',
+    '강남드림은 모양을 바꾸었다. 그래도 삶은 여기까지 왔다.',
+    '강남은 끝이 아니라, 무엇을 남겼는지 묻는 장면이 되었다.',
+    '남은 %d개월  →  30억까지 %s. 지금 방식을 유지하면 보입니다',
+    '남은 %d개월  →  투자 레버리지나 고수익 방법이 필요한 시점입니다',
+    '도시는 이 결말에 아직 이름을 붙이지 못했다.',
+    '매주 AP로 구직, 투자, 자기계발, 휴식, 미니게임을 선택합니다.',
+    '목표',
+    '목표 30억원',
+    '목표: 자산 30억 → 강남 입성 (남은 시간 %d년)',
+    '성공은 도착했다. 이제 남은 것은 그 성공의 모양이다.',
+    '순자산 · 목표 30억',
+    '순자산은 현금과 투자 평가액을 더하고 대출을 뺀 금액입니다. 강남의 목표액은 30억 원입니다.\n\n현금은 지금 쓸 수 있는 돈입니다. 투자한 돈은 순자산에 포함되며, 그만큼을 당장 쓸 수 있는 것은 아닙니다.',
+    '아버지 아크를 아직 시작하지 않았습니다.',
+    '아직 만나지 못한 이야기가 %d개 더 있습니다.',
+    '이 삶은 여기서 멈춘다. 남은 것은 대가의 기록이다.',
+    '이번 삶에서 한지연을 만나지 못했습니다.',
+    '자산 30억. 시간은 60개월뿐입니다.',
+    '전설은 아니었다. 하지만 이 결말도 한 사람의 생활이다.',
+    '창업 이야기 — 아이디어 하나로 엑싯까지, 아직 만나지 못했습니다.',
+    '창업과 크리에이터 이야기, 둘 다 아직 만나지 못했습니다.',
+    '총자산 {assets} · 강남까지 {gap}',
+    '최종 자산: %s  (목표 달성률 %d%%)',
+    '크리에이터 이야기 — 구독자 100만까지, 아직 만나지 못했습니다.',
+    '한지연의 진실을 끝까지 보지 못했습니다.',
+    '현재 단계: {label}\n{current} / {target}\n최종 목표: 자산 30억\n수첩: {motive}',
+))
+
+# ImageRegistry.get_person_info resolves these through LocaleManager.ui
+# with variables. Treat them as required, unlike historical goal copy.
+DIALOGUE_NAMEPLATES = {
+    'ja': {'지연의 어머니': 'ジヨンの母', '다은의 어머니': 'ダウンの母', '지연의 친구': 'ジヨンの友人', '어머니': '母'},
+    'zh-CN': {'지연의 어머니': 'Jiyeon的母亲', '다은의 어머니': 'Daeun的母亲', '지연의 친구': 'Jiyeon的朋友', '어머니': '母亲'},
+    'zh-TW': {'지연의 어머니': 'Jiyeon 的母親', '다은의 어머니': 'Daeun 的母親', '지연의 친구': 'Jiyeon 的朋友', '어머니': '母親'},
+}
+
 RETIRED_OPENING_AND_MONTH_UI_KEYS = frozenset((
     # MainGame.gd, 191c481
     "그 선택의 흔적은 다음 주에도 자리를 차지한다.",
@@ -2331,6 +2373,45 @@ def validate_ui_parameterized_contract(
     final_year_money = _gd_function_source((ROOT / final_year_source).read_text(encoding="utf-8"), "money")
     if money_migrated_counts.get(final_year_owner, 0) != 1 or "return LocaleManager.format_whole_won(amount)" not in final_year_money:
         errors.append("source: final-year quotes and receipts must share the whole-won formatter")
+    # Whole-won amounts on the evening, work and city surfaces. Preserve
+    # multiplicity when a checkout shows cash both before and after a purchase.
+    for owner_source, function, amounts in (
+        ("scenes/MainGame.gd", "_path_choice", ("LIVING.position().free",)),
+        ("scenes/ui/DispatchBoard.gd", "_won", ("amount",)),
+        ("scenes/ui/EveningRoom.gd", "_apply_style", ("price", "cash", "cash-price")),
+        ("scenes/ui/EveningRoom.gd", "_preview", ("price", "price", "cash")),
+        ('scenes/ui/EveningRoom.gd', '_records', ('best', 'R.best("crew")')),
+        ("scenes/ui/EveningRoom.gd", "_thread", ("CONTACTS.COST[act]", "int(GameState.get_available_cash())", "total", "cost", "cash")),
+        ("scenes/ui/EveningRoom.gd", "_unlock_hint", ("K.cost(id)",)),
+        ("scenes/ui/JanuaryReceipt.gd", "_open_room", ("roundi(GameState.money)",)),
+        ("scenes/ui/SeoulGuide.gd", "_boutique", ("roundi(GameState.get_available_cash())", "K.cost(id)")),
+        ("scenes/ui/SeoulGuide.gd", "_checkout", ("amount", "cash", "cash", "amount", "cash-amount")),
+        ("scenes/ui/SeoulGuide.gd", "_fit", ("price", "cash", "cash-price")),
+        ("scenes/ui/SeoulGuide.gd", "_menu", ("roundi(GameState.get_available_cash())", "CITY.PRICES[district]")),
+        ("scenes/ui/SeoulGuide.gd", "_shop", ("roundi(GameState.get_available_cash())",)),
+        ("scenes/ui/SeoulGuide.gd", "_visit", ("roundi(GameState.get_available_cash())", "CITY.PRICES[i]")),
+        ("systems/LifeDecisions.gd", "won", ("amount",)),
+        ("systems/LifePaths.gd", "_career_return", ("pay",)),
+        ("systems/LifePaths.gd", "_ledger", ("sums[0]", "sums[1]", "sums[2]")),
+        ("systems/LifePaths.gd", "_money", ("absi(amount)",)),
+        ('systems/LifePaths.gd', '_notebook', ('earnings()', 'equity_value()', '800000000ifpick("equity")==0else160000000')),
+        ("systems/LifePaths.gd", "_work", ("EXPANSION_DEPOSIT", "FIT_OUT")),
+        ("systems/LifePaths.gd", "commit", ("absi(cost)",)),
+        ("systems/LifePaths.gd", "preview", ("earnings()",)),
+        ("systems/LifePaths.gd", "scene", ("rent", "quote")),
+        ('systems/LifePaths.gd', 'tooltip', ('equity_value()', 'margin(trade(),1)', 'FEE[trade()]+1000000-(500000ifpick("training")==0else0)')),
+        ("systems/MonthVisits.gd", "lead", ("COST.walk",)),
+        ("systems/SeoulPrizes.gd", "progress", ("n",)),
+    ):
+        owner = (owner_source, function)
+        money_owners.add(owner)
+        body = _normalize_gd_expression(_gd_function_source(
+            (ROOT / owner_source).read_text(encoding="utf-8"), function))
+        if money_migrated_counts.get(owner, 0) != len(amounts) or any(
+            body.count(f"LocaleManager.format_whole_won({amount})") != amounts.count(amount)
+            for amount in set(amounts)
+        ):
+            errors.append(f"source: incorrect whole-won amounts in {owner_source}:{function}")
     money_owners.update(MONTH_CASH_MONEY_OWNERS)
     errors.extend(_month_cash_money_errors(
         (ROOT / "scenes/MainGame.gd").read_text(encoding="utf-8"),

@@ -214,6 +214,8 @@ const STORY_BBCODE_TAGS: Array[String] = [
 # ── 상태 ──────────────────────────────────────────────────────
 var _queue: Array = []          # 재생할 이벤트 ID 목록
 var _current: Dictionary = {}   # 현재 이벤트
+var _visit_score: Dictionary = {}
+var _exchanges: Dictionary = {}
 var _paragraphs: Array = []     # 화면 높이에 맞춰 나눈 현재 이벤트 본문 페이지
 var _paragraph_source_indices: Array = []  # 각 페이지가 속한 원문 문단 번호
 var _result_location_cut_page := -1
@@ -2927,6 +2929,11 @@ func build_save_resume_context() -> Dictionary:
 			"next_serial": _dialogue_log_next_serial,
 		},
 	}
+	var exchange := _exchange_index(saved_paragraph_index)
+	if exchange >= 0 and not _showing_choices:
+		var span := _exchange_progress(_exchange_pages(source_paragraph_index, exchange))
+		resume_context["exchange_index"] = exchange
+		resume_context["exchange_progress"] = clampf(inverse_lerp(span.x, span.y, source_text_progress), 0.0, 1.0)
 	if not story_demo_session.is_empty():
 		story_demo_session = STORY_DEMO_CONTROLLER \
 			.reconcile_story_demo_session_with_live_receipts(
@@ -3300,11 +3307,22 @@ func _restore_story_paragraph(context: Dictionary, result_phase: bool) -> void:
 	elif has_source_position:
 		var saved_source := int(context.get("source_paragraph_index", 0))
 		var saved_progress := float(context.get("source_text_progress", 0.0))
+		var bounds := _exchange_pages(saved_source, int(context.get("exchange_index", -1)))
+		if bounds.x >= 0:
+			var span := _exchange_progress(bounds)
+			saved_progress = lerpf(span.x, span.y, clampf(float(context.get("exchange_progress", 0.0)), 0.0, 1.0))
 		var restored_position := _story_restore_position_for_source_progress(
 			saved_source, saved_progress)
 		_para_index = int(restored_position.get("page_index", 0))
 		restored_type_ratio = clampf(
 			float(restored_position.get("type_ratio", restored_type_ratio)), 0.0, 1.0)
+		if bounds.x >= 0:
+			if _para_index < bounds.x:
+				_para_index = bounds.x
+				restored_type_ratio = 0.0
+			elif _para_index > bounds.y:
+				_para_index = bounds.y
+				restored_type_ratio = 1.0
 		var first_ktx_result := result_phase and not _first_ktx_cut_pages.is_empty()
 		if first_ktx_result or (_result_location_cut_page >= 0 \
 				and (result_phase or _full_w19_reunion \
@@ -4127,8 +4145,28 @@ func _story_prose_page_data() -> Dictionary:
 	# sentence. Split only at its localized anchor in the opening paragraph.
 	if str(_current.get("id", "")) == M23_PARENTS:
 		var anchors: Dictionary = M23_PARENTS_CUTS.get_meta("laundry_anchors", {})
-		return _split_formatted_story_page(prose, 0, _fmt(str(anchors.get(LocaleManager.language, ""))))
-	return _story_page_data(prose)
+		return _visit_pages(prose, _fmt(str(anchors.get(LocaleManager.language, ""))))
+	return _story_page_data(prose, _dialogue_section().get("acting", {}))
+
+# Both versions of the visit can have four paragraphs. Identify the extra
+# ticket from YearTwoChoices before choosing the normal or exhausted reading.
+func _visit_pages(prose: String, laundry: String) -> Dictionary:
+	var blocks := prose.split("\n\n")
+	var ticket := blocks.size() >= 2 and blocks[-2] == _fmt(YEAR_TWO.line("mother_ticket"))
+	var count := blocks.size() - int(ticket)
+	var body: Dictionary = DataRegistry.story_rules.dialogue_staging[M23_PARENTS].body
+	var score: Dictionary = body if count == body.lines.size() else body.variants.get(str(count), {})
+	if ticket and not score.is_empty():
+		score = score.duplicate(true)
+		var at := count - 1
+		score.lines.insert(at, "")
+		score.guests.insert(at, ["father_normal", "mother"])
+		score.acting[str(count)] = score.acting[str(at)]
+		score.acting[str(at)] = {"turns": ["", "mother"]}
+	var data := _story_page_data(prose, score.get("acting", {}), laundry)
+	data["visit_score"] = score
+	return data
+
 
 func _w19_reunion_prose_pages(prose: String) -> Dictionary:
 	var sources := prose.split("\n\n")
@@ -4485,7 +4523,14 @@ func _restore_localized_story_text(
 		old_empty_chair_after = 1 if _event_cg_id == boundary_cg else 0
 	var ktx_stage := -1 if _first_ktx_cut_pages.is_empty() else _first_ktx_stage(_para_index)
 	var old_ktx_range := _first_ktx_phase_progress(ktx_stage) if ktx_stage >= 0 else Vector2.ZERO
+	var turn := _exchange_index(_para_index)
+	var old_exchange := _exchange_progress(_exchange_pages(old_source, turn))
 	_apply_story_page_data(page_data)
+	var exchange_bounds := _exchange_pages(source_paragraph_index, turn)
+	if old_exchange.y > old_exchange.x and exchange_bounds.x >= 0:
+		var phase := clampf(inverse_lerp(old_exchange.x, old_exchange.y, source_page_progress), 0.0, 1.0)
+		var reached := _exchange_progress(exchange_bounds)
+		source_page_progress = lerpf(reached.x, reached.y, phase)
 	if _w190_paper_prose_active() and source_paragraph_index == _w190_paper_source_index():
 		var paper_range := _w190_paper_progress_range()
 		if paper_range.y >= 0.0:
@@ -4584,6 +4629,15 @@ func _restore_localized_story_text(
 	_para_index = int(restored_position.get("page_index", 0))
 	var localized_type_ratio := clampf(
 		float(restored_position.get("type_ratio", type_ratio)), 0.0, 1.0)
+	if exchange_bounds.x >= 0:
+		if _para_index < exchange_bounds.x:
+			_para_index = exchange_bounds.x
+			localized_type_ratio = 0.0
+		elif _para_index > exchange_bounds.y:
+			_para_index = exchange_bounds.y
+			localized_type_ratio = 1.0
+		if not was_typing and localized_type_ratio < 0.9999:
+			was_typing = true
 	if preserve_ktx_stage:
 		# At an exact cut the generic progress lookup can return the prior page.
 		var limits := _first_ktx_stage_limits(ktx_stage)
@@ -5821,6 +5875,12 @@ func _resolved_event_portrait_id() -> String:
 		for condition_key in known_map.keys():
 			if _known_flag_condition_matches(str(condition_key)):
 				return str(known_map[condition_key])
+	if not _pending_after_result:
+		var scene := _dialogue_section()
+		var index := _story_source_paragraph_index(_para_index)
+		if _showing_choices:
+			index = scene.get("lines", []).size() - 1
+		return str(scene.get("acting", {}).get(str(index), {}).get("expression", portrait_id))
 	return portrait_id
 
 # Count authored paragraphs, never the wrapped pages produced by one locale.
@@ -6326,28 +6386,62 @@ func _current_story_phase_text() -> String:
 				"result_text", "")))
 	return _resolved_story_description(_current)
 
-func _story_page_data(text: String) -> Dictionary:
+func _story_page_data(text: String, acting := {}, first_cut := "") -> Dictionary:
+	var cut_page := -1
 	var pages: Array = []
 	var source_indices: Array = []
+	var exchanges := {}
 	var source_index := 0
 	for para in text.split("\n\n"):
 		var paragraph := str(para).strip_edges()
-		if paragraph.is_empty():
-			source_index += 1
-			continue
-		for page in _paginate_story_paragraph(paragraph):
-			pages.append(str(page))
-			source_indices.append(source_index)
+		var turns: Array = acting.get(str(source_index), {}).get("turns", [])
+		var parts := StoryEnsemble.parts(paragraph, turns)
+		var cut := paragraph.find(first_cut) if source_index == 0 and not first_cut.is_empty() else -1
+		if cut > 0 and paragraph.count(first_cut) == 1:
+			parts = [paragraph.left(cut).strip_edges(), paragraph.substr(cut)]
+		for i in parts.size():
+			if i == 1 and cut > 0:
+				cut_page = pages.size()
+			for page in _paginate_story_paragraph(parts[i]):
+				if parts.size() > 1 and not turns.is_empty():
+					exchanges[pages.size()] = {"turn": i, "voice": turns[i]}
+				pages.append(str(page))
+				source_indices.append(source_index)
 		source_index += 1
 	if pages.is_empty():
 		pages = [""]
 		source_indices = [0]
-	return {
-		"pages": pages,
-		"source_indices": source_indices,
-	}
+	return {"pages": pages, "source_indices": source_indices, "exchanges": exchanges,
+		"result_location_cut_page": cut_page}
+
+
+func _exchange_index(page: int) -> int:
+	return int(_exchanges.get(page, {}).get("turn", -1))
+
+
+# Text length changes dramatically between locales. Stay on the same reply
+# and preserve its revealed fraction even if the text wraps differently.
+func _exchange_pages(source: int, turn: int) -> Vector2i:
+	var bounds := Vector2i(-1, -1)
+	if turn < 0:
+		return bounds
+	for i in _paragraphs.size():
+		if _exchange_index(i) == turn and _story_source_paragraph_index(i) == source:
+			if bounds.x < 0:
+				bounds.x = i
+			bounds.y = i
+	return bounds
+
+
+func _exchange_progress(bounds: Vector2i) -> Vector2:
+	if bounds.x < 0:
+		return Vector2.ZERO
+	return Vector2(_story_source_page_progress(bounds.x, 0.0), _story_source_page_progress(bounds.y, 1.0))
+
 
 func _apply_story_page_data(page_data: Dictionary) -> void:
+	_visit_score = page_data.get("visit_score", {})
+	_exchanges = page_data.get("exchanges", {})
 	_thought_source = int(page_data.get("thought_source", -1))
 	_result_location_cut_page = int(page_data.get("result_location_cut_page", -1))
 	_first_ktx_cut_pages = (page_data.get("first_ktx_cut_pages", []) as Array).duplicate()
@@ -6633,6 +6727,7 @@ func _normalized_dialogue_log_entry(raw_entry: Dictionary) -> Dictionary:
 		"source_paragraph_index": maxi(
 			-1, int(raw_entry.get("source_paragraph_index", -1))),
 		"page_index": maxi(-1, int(raw_entry.get("page_index", -1))),
+		"exchange_index": maxi(-1, int(raw_entry.get("exchange_index", -1))),
 		"title": str(raw_entry.get("title", "")).substr(0, 320),
 		"speaker": str(raw_entry.get("speaker", "")).substr(0, 240),
 		"screen_context": str(raw_entry.get("screen_context", "")).substr(0, 240),
@@ -6647,7 +6742,8 @@ func _record_current_dialogue_source() -> void:
 		return
 	var source_index := _story_source_paragraph_index(_para_index)
 	if _para_index + 1 < _paragraphs.size() \
-			and _story_source_paragraph_index(_para_index + 1) == source_index:
+			and _story_source_paragraph_index(_para_index + 1) == source_index \
+			and _exchange_index(_para_index + 1) == _exchange_index(_para_index):
 		return
 	var kind := "result" if _pending_after_result else "prose"
 	var text := _dialogue_log_source_text(source_index, _para_index, false)
@@ -6659,6 +6755,7 @@ func _record_current_dialogue_source() -> void:
 		"kind": kind,
 		"choice_index": _pending_result_choice_index if kind == "result" else -1,
 		"source_paragraph_index": source_index,
+		"exchange_index": _exchange_index(_para_index),
 		"page_index": _para_index,
 		"title": _dialogue_log_plain_text(_fmt(str(_current.get("title", "")))),
 		"speaker": _dialogue_log_screen_name(),
@@ -6710,11 +6807,12 @@ func _append_dialogue_log_entry(raw_entry: Dictionary) -> void:
 		_dialogue_log_truncated = true
 
 func _dialogue_log_entry_key(entry: Dictionary) -> String:
-	return "%d:%s:%d:%d" % [
+	return "%d:%s:%d:%d:%d" % [
 		int(entry.get("event_serial", 0)),
 		str(entry.get("kind", "")),
 		int(entry.get("choice_index", -1)),
 		int(entry.get("source_paragraph_index", -1)),
+		int(entry.get("exchange_index", -1)),
 	]
 
 func _dialogue_log_source_text(
@@ -6723,7 +6821,8 @@ func _dialogue_log_source_text(
 	for page_index in range(_paragraphs.size()):
 		if page_index > through_page_index:
 			break
-		if _story_source_paragraph_index(page_index) != source_index:
+		if _story_source_paragraph_index(page_index) != source_index \
+				or _exchange_index(page_index) != _exchange_index(through_page_index):
 			continue
 		var page_text := str(_paragraphs[page_index])
 		if use_visible_current and page_index == through_page_index:
@@ -6781,7 +6880,9 @@ func _dialogue_log_display_entries() -> Array:
 			# that source only from the actual pages up to the live cursor.
 			if active_page and kind == ("result" if _pending_after_result else "prose") \
 					and int(entry.source_paragraph_index) >= current_source:
-				continue
+				var prior := int(entry.get("exchange_index", -1))
+				if int(entry.source_paragraph_index) != current_source or prior < 0 or prior >= _exchange_index(_para_index):
+					continue
 		entries.append(entry.duplicate(true))
 	var transient := _dialogue_log_transient_entry()
 	if not transient.is_empty():
@@ -6812,6 +6913,7 @@ func _dialogue_log_transient_entry() -> Dictionary:
 		"kind": kind,
 		"choice_index": _pending_result_choice_index if kind == "result" else -1,
 		"source_paragraph_index": source_index,
+		"exchange_index": _exchange_index(_para_index),
 		"page_index": _para_index,
 		"title": _dialogue_log_plain_text(_fmt(str(_current.get("title", "")))),
 		"speaker": _dialogue_log_screen_name(),
@@ -8442,7 +8544,7 @@ func _refresh_story_paragraph_presentation(
 				_show_portrait(reaction)
 	var portrait_cut: Dictionary = _current.get("portrait_cut", {})
 	if not _pending_after_result and not _current_uses_cg and _event_portrait_revealed \
-			and not portrait_cut.is_empty():
+			and (not portrait_cut.is_empty() or _dialogue_section().has("acting")):
 		# A restored or reflowed page can land on either side of the expression cut.
 		var id := _resolved_event_portrait_id()
 		if id != _visible_portrait_id:
@@ -8670,8 +8772,13 @@ func _place_story_name(by_portrait: bool) -> void:
 
 
 func _dialogue_section() -> Dictionary:
+	if not _pending_after_result and _current.get("id") == M23_PARENTS and not _visit_score.is_empty():
+		return _visit_score
 	var score: Dictionary = DataRegistry.story_rules.get("dialogue_staging", {}).get(str(_current.get("id", "")), {})
-	return score.get(str(_pending_result_choice_index) if _pending_after_result else "body", {})
+	var section: Dictionary = score.get(str(_pending_result_choice_index) if _pending_after_result else "body", {})
+	if section.has("readings"):
+		return section.readings.get(_route_reading(_current), section)
+	return section
 
 
 func _sync_ensemble(thought: bool) -> bool:
@@ -8692,8 +8799,6 @@ func _sync_ensemble(thought: bool) -> bool:
 	# A shorter variant can omit the remembered conversation. Only use its
 	# own score. Never shift the next line's speaker to fill a missing slot.
 	var section := _dialogue_section()
-	if section.has("readings"):
-		section = section.readings.get(_route_reading(_current), section)
 	# The fifth-year ledger prepends a variable number of receipts. Only
 	# marked chapters with an unchanged final block can count from the end.
 	if section.get("preface", false) and count > section.lines.size():
@@ -8707,14 +8812,18 @@ func _sync_ensemble(thought: bool) -> bool:
 	var speaker := ""
 	if source >= 0 and source < lines.size() and count == lines.size():
 		if not _showing_choices and not thought and not _story_nameplate_hidden():
-			speaker = str(lines[source])
+			speaker = str(_exchanges.get(_para_index, {}).get("voice", lines[source]))
 		if local and source in section.get("offstage", []) and not _full_w19_reunion:
 			_portrait.hide()
 			local = false
 		if local and source < lineup.size() and _event_background_id not in section.get("inserts", []):
 			guests = lineup[source]
-	_ensemble.present(_portrait, _visible_portrait_id, guests, speaker if local else "",
-		_story_visual_turn(), _living_reduced_motion() or _story_scene_transition_active or _showing_choices)
+	var framing := ""
+	if local and not thought and not _showing_choices and not _living_reduced_motion() and not _advance_hold_active:
+		framing = str(section.get("acting", {}).get(str(source), {}).get("frame", ""))
+	_ensemble.present(_portrait, _visible_portrait_id if local else "", guests, speaker if local else "",
+		_story_visual_turn(), _living_reduced_motion() or _story_scene_transition_active
+			or _showing_choices or _advance_hold_active or not local, framing)
 	if thought:
 		return false
 	var display := ""
@@ -8890,7 +8999,7 @@ func _show_portrait(portrait_id: String, bg_only: bool = false):
 		_visible_portrait_id = portrait_id
 		_portrait_frame.visible = true
 		var target := _portrait_target_alpha * (0.94 if _showing_choices else 1.0)
-		if continuing:
+		if continuing or _living_reduced_motion() or _advance_hold_active:
 			_portrait_frame.modulate = Color(1, 1, 1, target)
 		else:
 			_portrait_frame.modulate = Color(1, 1, 1, 0)
@@ -9566,6 +9675,12 @@ func _complete_typing() -> void:
 	_sync_w239_empty_chair()
 	_sync_wedding_lights_out(false)
 	_record_current_dialogue_source()
+	if not _ensemble.occupants.is_empty() and not _name_panel.visible and not _advance_hold_active and not _living_reduced_motion() \
+			and _para_index + 1 < _paragraphs.size():
+		var next := _story_source_paragraph_index(_para_index + 1)
+		var guests: Array = _dialogue_section().get("guests", [])
+		if next > _story_source_paragraph_index(_para_index) and next < guests.size() and guests[next].is_empty():
+			_ensemble.farewell()
 	if _pending_after_result and not _read_only_replay and _para_index == _paragraphs.size() - 1:
 		_scene_end_remaining = float(SCENE_END_HOLDS.data.get(str(_current.get("id", "")), 0.0))
 		if _scene_end_remaining > 0.0:
@@ -10185,6 +10300,12 @@ func _start_typing(full_text: String, live_advance: bool = false):
 	_w240_outbound_pen_reveal_at = -1
 	_type_pos = 0
 	_type_accum = 0.0
+	# Nothing blocks input. One confirmation still reveals the entire page.
+	if live_advance and not _advance_hold_active and not _living_reduced_motion():
+		var source := _story_source_paragraph_index(_para_index)
+		if _para_index == _first_story_page_for_source(source) \
+				and _dialogue_section().get("acting", {}).get(str(source), {}).get("pause", false):
+			_type_accum = -0.18
 	_typing = true
 	_auto_wait = -1.0
 	_body_lbl.text = ""

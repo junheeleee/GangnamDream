@@ -790,7 +790,7 @@ def compare_contract(expected: Any, observed: Any, path: str = "source_contract"
     return errors
 
 
-CURRENT_CONTRACT_MANIFEST_SHA256 = "20f458d3dd593f3dfd5c60835774f7d8bcac0cc90a7bcd71fd72eb50f94de1c6"
+CURRENT_CONTRACT_MANIFEST_SHA256 = "3c30eebc4d32689bdcbf20179b107e9745e5e965d00b18834e90d738ef3aea06"
 # These are the approved current demo surfaces, not a seal on unrelated runtime,
 # UI dictionaries, translation receipts, or validator implementation bytes.
 CURRENT_GOSHIWON_ART = "assets/backgrounds/goshiwon_room.png"

@@ -603,7 +603,7 @@ weather, romance, and historical portraits remain fixed.
   - Prelude background only; the paired two-shot is a separate CG.
 
 - `assets/backgrounds/jiyeon_sedan_night_interior.png`
-  - Person-free front-cabin view of the same black executive sedan at night: steering wheel and driver cluster on image left, black leather, horizontal dashboard, and a quiet Gangnam side street beyond the windshield.
+  - Person-free front-cabin view of the same black executive sedan at night: steering wheel and driver cluster on image left, black leather, a dark center screen over one vent row, and an empty Gangnam boulevard beyond the windshield. Match the first-snow cabin above, including the console and mirror.
   - First-kiss buildup only. Jiyeon is the left-side driver and Minjun the right-side passenger; the final two-shot remains a separate CG.
 
 - `assets/backgrounds/library.png`

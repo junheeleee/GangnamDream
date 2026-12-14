@@ -2004,12 +2004,30 @@ func _m23_surface(expected: String, housing: String, room_tone: bool = true) -> 
 		return key.begins_with(M23_PARENTS + ":"))
 	var portrait := _story.get("_portrait_frame") as Control
 	var nameplate := _story.get("_name_panel") as Control
-	# The visit explicitly casts Minjun as a local reaction shot. Only the
-	# insert of the bag removes him; neither shot assigns him the dialogue.
+	# Test the ticket recall independently of the score. The short version
+	# interleaves father's question and Minjun's answer in the concourse.
+	var voice := ""
+	if not room_tone:
+		var exhausted := int(_story.call("_story_source_paragraph_count")) == 4
+		var page := int(_story.get("_para_index"))
+		var source := int(_story.call("_story_source_paragraph_index", page))
+		var part := int(_story.call("_exchange_index", page))
+		var voices := {1: ["father", "player", "father"], 2: ["", "mother"], 3: ["", "mother"], 4: ["", "father"]}
+		if exhausted:
+			voices = {1: ["", "father", "player", ""], 2: ["", "mother"], 3: ["", "father"]}
+		if voices.has(source):
+			if part < 0 or part >= voices[source].size():
+				_fail("M23 lost a dialogue turn")
+				return false
+			voice = voices[source][part]
+	var label := str(ImageRegistry.get_person_info(voice).get("name", ""))
+	if voice == "player":
+		label = LocaleManager.localize_player_name(_story.call("_story_player_display_name"))
 	var expected_portrait := "" if expected == M23_BAG else "player_tired"
 	if str(_story.get_meta("living_scene_effect", "")) != "none" or not cues.is_empty() \
 			or str(_story.call("_resolved_story_surface_portrait_id")) != expected_portrait \
-			or portrait.visible != (expected != M23_BAG) or nameplate.visible \
+			or portrait.visible != (expected != M23_BAG) or nameplate.visible != (voice != "") \
+			or _story.call("_dialogue_log_screen_name") != label \
 			or not BGMPlayer._current_key.is_empty() or BGMPlayer._ambience_player.playing != sound_here \
 			or not BGMPlayer._current_human_ambience_key.is_empty() or BGMPlayer._human_ambience_player.playing \
 			or not BGMPlayer._current_season_key.is_empty() or BGMPlayer._season_player.playing:

@@ -40,6 +40,8 @@ func _run() -> void:
 		return
 	if not await _check_journeys():
 		return
+	if not await _check_mixed_exchange():
+		return
 	if not await _check_ensemble():
 		return
 	if not await _check_in_person_reset():
@@ -53,7 +55,7 @@ func _run() -> void:
 	LocaleManager.language = _original_language
 	DataRegistry.reload()
 	await preload("res://tools/AudioMixClock.gd").stop_and_drain(get_tree())
-	print("STORY_PRESENCE_CHECK_OK father_memory=narrated phone=remote message=local casino_invite=remote casino_reply=internal casino_arrival=full hyunsu_message=remote hyunsu_meet=full memory=inset ktx=memory in_person=full en=clean locations=restore journeys=restore ensemble=turns+visits+call_end")
+	print("STORY_PRESENCE_CHECK_OK father_memory=narrated phone=remote message=local casino_invite=remote casino_reply=internal casino_arrival=full hyunsu_message=remote hyunsu_meet=full memory=inset ktx=memory in_person=full en=clean locations=restore journeys=restore ensemble=turns+visits+call_end mixed=5_locales+log+resume")
 	get_tree().quit(0)
 
 func _check_narrated_father_memory_ko() -> bool:
@@ -530,19 +532,70 @@ func _check_journeys() -> bool:
 	GameState.housing = housing
 	return true
 
+func _check_mixed_exchange() -> bool:
+	GameState.turn = 123
+	_story = await _boot_story("arc_daeun_hometown_table_daughter")
+	if not _story:
+		return false
+	_story._set_auto_mode(false, false)
+	for part in range(-2, 4):
+		_story._finish_story_scene_transition()
+		if _story._direction_beat_waiting:
+			_story._finish_direction_beat()
+		_story._complete_typing()
+		if part >= 0:
+			var entries: Array = _story._dialogue_log_display_entries()
+			var who: String = ["daeun", "", "daeun", "eun_mom"][part]
+			var speaker := str(ImageRegistry.get_person_info(who).get("name", ""))
+			if _story._exchange_index(_story._para_index) != part or entries.size() != part + 3 \
+					or entries.back().speaker != speaker or entries.back().text != _story._type_full:
+				return _fail("Mixed speech leaked or lost its speaker at %d" % part)
+			if part == 2:
+				var saved: Dictionary = _story.build_save_resume_context()
+				if saved.get("exchange_index") != 2:
+					return _fail("Missing exchange cursor")
+				for lang in ["en", "ja", "zh-CN", "zh-TW", "ko"]:
+					_story._set_story_language(lang)
+					if _story._exchange_index(_story._para_index) != part:
+						return _fail("Language reflow crossed a speaker in %s" % lang)
+					_story._restore_dialogue_log_state(saved)
+					_story._restore_story_paragraph(saved, false)
+					var log_entries: Array = _story._dialogue_log_display_entries()
+					if _story._exchange_index(_story._para_index) != part or log_entries.size() != part + 3 \
+							or log_entries.back().speaker != ImageRegistry.get_person_info("daeun").name:
+						return _fail("Saved exchange crossed a speaker in %s" % lang)
+				# Re-enter at the first character of this reply. The previous
+				# completed exchange is visible, the new answer is not.
+				saved.exchange_progress = 0.0
+				saved.paragraph_was_typing = true
+				_story._restore_story_paragraph(saved, false)
+				if _story._exchange_index(_story._para_index) != part or _story._type_pos != 0 \
+						or _story._dialogue_log_display_entries().size() != part + 2:
+					return _fail("First character restored the wrong side of an exchange")
+				_story._complete_typing()
+		_story._on_advance()
+		await get_tree().process_frame
+	await _remove_story()
+	GameState.turn = 1
+	return true
+
+
 func _check_ensemble() -> bool:
 	GameState.turn = 152
 	_story = await _boot_story("jiyeon_mother")
 	if not _story:
 		return false
 	_story._set_auto_mode(false, false)
+	var page := 0
 	for name_id in ["", "", "yeon_mom", "player", "yeon_mom", ""]:
 		_story._finish_story_scene_transition()
 		if _story._direction_beat_waiting:
 			_story._finish_direction_beat()
 		_story._complete_typing()
 		var expected := str(ImageRegistry.get_person_info(name_id).get("name", ""))
-		if _story._ensemble.occupants != ["yeon_mom"] or _story._visible_portrait_id != "jiyeon_normal" \
+		var face := "jiyeon_warm" if page == 5 else ("jiyeon_cold" if page >= 3 else "jiyeon_normal")
+		page += 1
+		if _story._ensemble.occupants != ["yeon_mom"] or _story._visible_portrait_id != face \
 				or _story._dialogue_log_screen_name() != expected:
 			return _fail("Cafe voice or seats changed on %s" % name_id)
 		_story._on_advance()

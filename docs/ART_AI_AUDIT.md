@@ -92,10 +92,10 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 - 생성 원본: `$HOME/.codex/generated_images/019ea951-048b-7770-a3e3-ff333c6843da/exec-999b0bbe-fd05-4554-a394-679852313c2c.png`, `$HOME/.codex/generated_images/019ea951-048b-7770-a3e3-ff333c6843da/exec-3f31fb84-10d9-408b-ba71-d0284ac25493.png`.
 - 출시 경로: `assets/backgrounds/seoul_station_ktx_platform_winter.png`, `assets/backgrounds/changwon_hospital_room_empty.png` (중앙 16:10 크롭 후 1280x800).
 
-### 지연 첫 키스 무인 세단 배경
+### 지연 첫 키스 무인 세단 배경 · 7월판 기록
 
 - 모드: OpenAI 내장 ImageGen 편집. 정본 `first_kiss_jiyeon.png`의 두 인물만 제거하고 차체 시점과 실내 구조를 보존했다.
-- 출시 경로: `assets/backgrounds/jiyeon_sedan_night_interior.png` (1280x800).
+- 교체 전 경로 `assets/backgrounds/jiyeon_sedan_night_interior.png` (1280x800). 12월판은 아래 재검 기록 참조.
 - 검수: 왼쪽 운전대·검은 가죽·수평 대시보드·동일 차급, 인물/반사/상표/문자 부재, CG 전후 KO/EN 게임 크롭을 확인했다.
 
 ### 현수 재회 전용 국밥집 배경
@@ -468,7 +468,7 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 | Background | `assets/backgrounds/jeongseon_casino_exterior.png` | `jeongseon_casino_exterior` | 1280x800 | no | `9a75a100f407` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
 | Background | `assets/backgrounds/jiyeon_newlywed_home_night.png` | `jiyeon_newlywed_home` | 1280x800 | no | `12d80a5fd425` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
 | Background | `assets/backgrounds/jiyeon_sedan_first_snow_interior.png` | `jiyeon_sedan_first_snow` | 1280x800 | no | `7c94031a0536` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
-| Background | `assets/backgrounds/jiyeon_sedan_night_interior.png` | `jiyeon_sedan_night` | 1280x800 | no | `68473f8a5062` | PASS-B | 왼쪽 운전대·검은 가죽·수평 대시보드·무인/무상표와 첫 키스 CG 전후 크롭 확인. |
+| Background | `assets/backgrounds/jiyeon_sedan_night_interior.png` | `jiyeon_sedan_night` | 1586x992 | no | `e8ca4e5be921` | PASS-B | 12/14 에이전트 원화·화면 대조. 첫눈과 같은 운전석·중앙 화면·송풍구·미러. 무인·무상표. |
 | Background | `assets/backgrounds/jjimjilbang.png` | `jjimjilbang` | 1672x941 | no | `bfc44b61d4c4` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
 | Background | `assets/backgrounds/late_night_room.png` | `late_night` | 1280x800 | no | `bc90cceef10b` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
 | Background | `assets/backgrounds/library.png` | `library` | 1280x800 | no | `481604b1b302` | PASS-B | 동선·문/창/가구·간판/인쇄물·게임 크롭 확인. |
@@ -710,16 +710,16 @@ Inventory: 157 CG / 109 portraits / 175 backgrounds / 441 total.
 
 ### 대화와 원화 재검
 
-[~] 착수 — 844 C6 검증 10종·화자 전환·청자 표정·원화 점검. 만지는 파일: CLAUDE.md, docs/CODEX_QUEUE.md, docs/WORK_LOG.md, docs/queue_active/ORDER-844.md, docs/ART_AI_AUDIT.md, docs/STORY_CONSISTENCY_SYSTEM.md, tools/ja_translation_audit.py, tools/ja_translation_pipeline.py, tools/zh_translation_audit.py, tools/demo_core_loop_v2_audit.py, tools/gift_caption_locale_self_test.py, tools/chapter1_core_loop_v2_causal_ledger_check.py, tools/wealth_milestone_log_audit.py, tools/full_body_translation_scope.py, tools/full_game_localization.py, content/meta/full_game_localization.json, content/meta/demo_localization_scope.json, locale/ui_ja.json, locale/ui_zh-CN.json, locale/ui_zh-TW.json, content/meta/story_rules.json, scenes/StoryMode.gd, scenes/fx/StoryEnsemble.gd, tools/story_consistency_audit.py, tools/StoryPresenceCheck.gd, tools/StoryDialogueHistoryCheck.gd, tools/full_game_volume_baseline.json, tools/art_resolution_baseline.json, assets/mod_asset_manifest.json, docs/MODDING.md, docs/CONTENT_RATING_INVENTORY.md, content/meta/release_content_inventory.json (원화·언어별 본문은 판독 후 경로 추가)
+[x] 2026-12-14 · 844 C6 · 연기 49건 · 기존 미통과 검사 10/10 · 교체 배경 1장
 
-[~] 추가 범위 — 만지는 파일: content/events_ja/life_events.json,content/events_zh-CN/life_events.json,content/events_zh-TW/life_events.json
-
-[~] 추가 범위 — 만지는 파일: tools/demo_localization_scope.py
-
-[~] 추가 범위 — 만지는 파일: assets/backgrounds/jiyeon_sedan_night_interior.png
-
-[~] 추가 범위 — 만지는 파일: tools/StoryBackgroundContextCheck.gd
-
-[~] 추가 범위 — 만지는 파일: content/events_ja/arc_daeun_married.json,content/events_zh-CN/arc_daeun_married.json,content/events_zh-TW/arc_daeun_married.json
-
-[~] 추가 범위 — 만지는 파일: assets/IMAGE_PROMPTS.md,assets/ASSET_INDEX.md
+- 도달 경로 — Godot 4.6.2 조건 준비 후 `TRACE_DONE 354 pages=2550 views=0 issues=0` KO. EN 2563·JA 2557·간체 2550·번체 2550. 언어별 본문 109·선택 결과 232·조건 13. `STORY_DEMO_FOUR_LANGUAGE_CHECK_OK locales=5 routes=5 months=30 weeks=120 settlements=30 ap_surface=0 save=5 story=10`.
+- 생산자 ↔ 독자 — `content/events/arc_romance_specials.json:138` · `content/events/arc_midgame.json:3646` · `content/meta/story_rules.json:819,821,829` ↔ `scenes/StoryMode.gd:4153,6389,6739,8784` · `scenes/fx/StoryEnsemble.gd:73` · `tools/story_consistency_audit.py:718`.
+- 바꾸는 상태 — 다은 본가 식탁 원문 2번 대화 기록 1→4개. 부모 방문 3·4문단 + 표 회상 0·1개. 상철 첫 만남 독법 1→3. 검증 표본 68문단→157개 대사·서술. 초점 전환 160→200ms, 숨 고르기 0→180ms, 동작 감소·길게 누르기 0ms. 상견례 아버지 배율 1→0.90, 다은 1→1.18, 가로세로 동일.
+- 포기 시 잃는 것 — `arc_34_parents_visit` W89~92 식당 잔류→방 동행 0, 방 동행→식당 잔류 0. `content/meta/story_rules.json:2897`.
+- 서사 위치 — 2장 `m23_parents_visit_crisis_chain` · 3장 `arc_daeun_hometown_table_daughter` · 5장 `arc_jiyeon_verdict_decision`.
+- 장면 계층 — T2 동석·대화, T3 반찬 가방 삽입. 닫는 것 없음.
+- L1 — 기존 실패 10→0. JA UI 3064·파이프라인 76건, ZH 일반·자체 12879건, 전체 번역 범위 54건, 선물 문구, 데모 핵심 루프, 1장 선택 원장 일반·자체 474건, 자산 기록 17건. 결혼식·인수 제안 번역 7×3개 대조 오류 0. 스토리 물량 관측값 변화 0, 선행 구조 부채 28개·판정 HOLD 유지.
+- L2 — 화면 상태 12770개. 언어별 발화 15명, 대화 기록 표본 누락 0/157. `tools/StoryPresenceCheck.gd:535` 5언어 재배치·첫 글자 복원. `tools/StoryBackgroundContextCheck.gd:1869` `M23_PARENTS_OK paths=20 cold_results=25 cold_prose=10 cold_choices=20 locale_rebinds=8 call_handoffs=20`. 수동·동작 감소·길게 누르기·자동 5장면씩 `PACE cases=20 failure_count=0`.
+- L3 — 에이전트 표본. KO 1280×800·EN 960×600 각 25경로 218상태 105장, 아버지 재조정 후 각 7경로 70상태 29장. 투명 퇴장 시안 1건 폐기. 상견례 양복 하단이 대화창 위에서 끊긴 시안 1건 폐기.
+- 원화 — `assets` 621개·19개 시트, 별도 확대 92개, 루트 아이콘 2개. 활성 감사 원장 379개, 손조작·장소 56쌍, 시각 계약 438건. 지연 야간판 중앙 시계 2→0, 첫눈판 운전대·중앙 화면·가죽 시트·창틀 대조. 생성 이력 `assets/IMAGE_PROMPTS.md`. 비율 알림 22개 유지. 16대10 근사 21개와 상철 현관 원화 3대2 1개. 전 파일 원본 배율 검수·사람 승인 0.
+- 다음 — 실제 기기에서 분리된 대사 클릭 수와 긴 자동 재생 호흡 점검. 상철 첫 만남 3경로·다은 본가 식탁·부모 방문의 선택 직전부터.

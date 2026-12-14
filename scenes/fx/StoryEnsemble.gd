@@ -5,6 +5,7 @@ const LISTENING := Color(0.82, 0.82, 0.84)
 var seats: Array[TextureRect] = []
 var occupants: Array[String] = []
 var _focus_tween: Tween
+var _exit_tween: Tween
 var _focus_key := ""
 
 
@@ -21,30 +22,62 @@ func _ready() -> void:
 		seats.append(seat)
 
 
-func clear(primary: TextureRect) -> void:
+
+# The script supplies every speaker (including silent prose). Only segment
+# reviewed exchanges. Mods with different typography fall back to one block.
+static func parts(text: String, voices: Array) -> Array:
+	if voices.is_empty():
+		return [text]
+	var quoted := RegEx.create_from_string('“[^”]+”|"[^"]+"|「[^」]+」')
+	var segments := []
+	var start := 0
+	for match_ in quoted.search_all(text):
+		var prefix: String = text.substr(start, match_.get_start() - start).strip_edges()
+		if not prefix.is_empty():
+			segments.append(prefix)
+		segments.append(match_.get_string())
+		start = match_.get_end()
+	var tail := text.substr(start).strip_edges()
+	if not tail.is_empty():
+		segments.append(tail)
+	if segments.size() != voices.size():
+		return [text]
+	for i in voices.size():
+		if (segments[i][0] in ['“', '"', '「']) != (voices[i] != ""):
+			return [text]
+	return segments
+
+
+func _stop_focus() -> void:
 	if _focus_tween and _focus_tween.is_valid():
 		_focus_tween.kill()
+	_focus_tween = null
+	if _exit_tween and _exit_tween.is_valid():
+		_exit_tween.kill()
+	_exit_tween = null
+
+
+func clear(primary: TextureRect) -> void:
+	_stop_focus()
 	_focus_key = ""
 	primary.self_modulate = Color.WHITE
+	primary.scale = Vector2.ONE
 	occupants.clear()
 	for seat in seats:
 		seat.hide()
 		seat.texture = null
 		seat.self_modulate = Color.WHITE
+		seat.scale = Vector2.ONE
 
 
 func present(primary: TextureRect, primary_id: String, guests: Array, speaker: String,
-		turn: int, immediate: bool) -> void:
+		turn: int, immediate: bool, framing := "") -> void:
 	var previous := occupants.duplicate()
 	occupants.clear()
 	for i in seats.size():
 		var seat := seats[i]
-		if i >= guests.size():
-			seat.hide()
-			seat.texture = null
-			continue
-		var id := str(guests[i])
-		var path := ImageRegistry.get_portrait_for_turn(id, turn)
+		var id := str(guests[i]) if i < guests.size() else ""
+		var path := ImageRegistry.get_portrait_for_turn(id, turn) if id != "" else ""
 		if path.is_empty():
 			seat.hide()
 			seat.texture = null
@@ -54,35 +87,73 @@ func present(primary: TextureRect, primary_id: String, guests: Array, speaker: S
 			seat.texture = ImageRegistry.load_texture(path)
 		seat.material = primary.material
 		seat.modulate = primary.modulate
-		# At the three-seat table, keep a clear gap between both faces and
-		# the established right-hand portrait, including the choice rail.
-		var width := 374.0 if guests.size() == 2 else 402.0
-		var x := 36.0 + i * 396.0
-		seat.set_anchors_preset(PRESET_BOTTOM_LEFT)
-		seat.offset_left = x
-		seat.offset_right = x + width
-		seat.offset_top = -690.0
-		seat.offset_bottom = -40.0
 		seat.show()
-	var key := str([primary_id, occupants, speaker])
+	var key := str([primary_id, occupants, speaker, framing])
 	if key == _focus_key and not immediate:
 		return
-	var changing_focus := not _focus_key.is_empty()
+	var ease := not immediate and not _focus_key.is_empty() and not primary_id.is_empty()
 	_focus_key = key
-	if _focus_tween and _focus_tween.is_valid():
-		_focus_tween.kill()
-	var ease := not immediate and previous == occupants and not primary_id.is_empty() and changing_focus
+	_stop_focus()
 	if ease:
 		_focus_tween = create_tween().set_parallel().set_trans(Tween.TRANS_SINE)
+	# Move the camera by scaling uniformly about the face. The parent's
+	# breath, choice rail and remote inset retain their own transforms.
+	var zoom := 1.0
+	if primary_id == "daeun_family" and guests.size() == 2:
+		zoom = 1.18
+	elif framing == "close":
+		zoom = 1.048
+	elif framing == "near":
+		zoom = 1.025
+	elif framing == "apart":
+		zoom = 0.976
+	primary.pivot_offset = primary.size * Vector2(0.5, 0.04 if zoom > 1.1 else 0.22)
+	_set_pose(primary, "scale", Vector2.ONE * zoom, ease)
 	_tone(primary, primary_id, speaker, ease)
 	for i in guests.size():
-		_tone(seats[i], str(guests[i]), speaker, ease)
+		var seat := seats[i]
+		if not seat.visible:
+			continue
+		var id := str(guests[i])
+		var entering: bool = i >= previous.size() or previous[i] != id
+		var pair := guests.size() == 2
+		var width := 374.0 if pair else 402.0
+		var x := 36.0 + i * 396.0
+		if not pair:
+			x += 62.0 if framing == "near" else (-20.0 if framing == "apart" else 0.0)
+		# The father's suit is a closer crop. Keep all three eye lines
+		# above the table without stretching faces or trimming hair.
+		var father := id in ["father_borrowed_suit", "father_normal"]
+		var top := -690.0 - (42.0 if father else (24.0 if pair else 0.0))
+		seat.set_anchors_preset(PRESET_BOTTOM_LEFT)
+		seat.size = Vector2(width, 650)
+		seat.pivot_offset = seat.size * Vector2(0.5, 0.34)
+		seat.scale = Vector2.ONE * (0.90 if father else 1.0)
+		if entering and ease:
+			seat.self_modulate = Color(0.68, 0.68, 0.70)
+			seat.position = Vector2(x - 9.0, size.y + top)
+		_set_pose(seat, "position", Vector2(x, size.y + top), ease)
+		_tone(seat, id, speaker, ease)
+
+
+func _set_pose(face: TextureRect, property: String, target: Variant, ease: bool) -> void:
+	if ease:
+		_focus_tween.tween_property(face, property, target, 0.20)
+	else:
+		face.set(property, target)
 
 
 func _tone(face: TextureRect, id: String, speaker: String, ease: bool) -> void:
 	var active := speaker.is_empty() or id == speaker or id.begins_with(speaker + "_")
-	var tone := Color.WHITE if active else LISTENING
-	if ease:
-		_focus_tween.tween_property(face, "self_modulate", tone, 0.16)
-	else:
-		face.self_modulate = tone
+	_set_pose(face, "self_modulate", Color.WHITE if active else LISTENING, ease)
+
+
+# Keep guests opaque while they settle back at the end of narration.
+# A page turn or insert always removes the seat immediately.
+func farewell() -> void:
+	if occupants.is_empty() or (_exit_tween and _exit_tween.is_valid()):
+		return
+	_exit_tween = create_tween().set_parallel()
+	for seat in seats:
+		if seat.visible:
+			_exit_tween.tween_property(seat, "self_modulate", Color(0.90, 0.90, 0.92), 0.26).set_delay(0.2)

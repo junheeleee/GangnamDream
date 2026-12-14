@@ -59,10 +59,11 @@ def errors(after):
     for asset_id in portfolio:
         var holding: Dictionary = portfolio[asset_id]
         total += float(holding.get("quantity", 0.0)) * float(market_prices.get(asset_id, holding.get("avg_price", 0.0)))
-    return total + housing_deposit(housing) + R3_PROPERTY.asset_value(r3_property_settlement) - get_loan_total()
+    return total + housing_deposit(housing) + R3_PROPERTY.asset_value(r3_property_settlement) \\
+    + preload("res://systems/LifePaths.gd").equity_value() - get_loan_total()
 """)
     if total != expected:
-        failures.append("cash plus refundable lease deposit, marked holdings and property minus loans net-worth producer differs")
+        failures.append("cash plus refundable lease deposit, marked holdings and property and project equity minus loans net-worth producer differs")
     for locale, path in UI.items():
         current = _loads(after[path])
         if not isinstance(current, dict) or current.get(KEY) != TARGETS[locale]:
@@ -100,11 +101,12 @@ def self_test(after, script, scene):
         ('flags["asset_2b_reached"] = true', 'flags["asset_2b_reached"] = false'),
         ("total += float", "total -= float"),
         ("return total + housing_deposit(housing) + R3_PROPERTY.asset_value(r3_property_settlement)", "return total"),
-        ("return total + housing_deposit(housing) + R3_PROPERTY.asset_value(r3_property_settlement) -", "return total + housing_deposit(housing) + R3_PROPERTY.asset_value(r3_property_settlement) +"),
+        (".equity_value() - get_loan_total()", ".equity_value() + get_loan_total()"),
+        ('+ preload("res://systems/LifePaths.gd").equity_value()', ""),
         (EN, OLD_EN),
     ):
         source = after[GAME].decode("utf-8")
-        function = "get_total_asset_value" if before.startswith(("total +=", "return total")) \
+        function = "get_total_asset_value" if before.startswith(("total +=", "return total", ".equity_value", "+ preload")) \
             else "check_game_over"
         owner = _gd_function_source(source, function)
         raw = source.replace(owner, owner.replace(before, changed, 1), 1).encode()

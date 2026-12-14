@@ -269,6 +269,10 @@ Use `guests` for up to two additional portrait IDs per paragraph in a physical m
 
 Use `readings` for route text, `variants` for alternate lengths and `preface` only when the fifth-year ledger prepends a receipt to an unchanged ending. Unknown lengths clear the attribution. Run `story_consistency_audit.py` and `StoryPresenceCheck.tscn` after edits.
 
+For a fixed body or an explicitly checked reading, key `acting` by the original zero-based paragraph. A `turns` array spells out the speaker of each quoted segment and an empty string for each adjacent narrative segment. Verify the boundary pattern in all five scripts. The renderer uses punctuation only to locate reviewed cuts. Unrecognized text falls back to its source block. Page wrapping retains the same exchange index. Save, locale reflow and the dialogue log track the current reply, while choices, location changes and audio retain their original source indices.
+
+Use `expression` only within a reviewed costume group. Use `frame` values `near`, `apart` or `close` sparingly, and `pause` for a skippable 180 ms breath at a source transition. Keep guests opaque. Reduced motion and held advance omit that breath and camera movement. Check M23 with and without the ticket memory in both conditions. Its short reading plus the memory has the same paragraph count as the normal reading without the memory.
+
 ## Current Baseline
 
 The current pass separates runtime exposure coverage from deep authored-ledger

@@ -736,7 +736,7 @@ def validate_dialogue_staging(staging, rules, events, english, errors):
             errors.append(f"{key}: missing lines")
             return
         lines = section["lines"]
-        allowed = {"lines", "guests", "offstage", "inserts", "voices"}
+        allowed = {"acting", "lines", "guests", "offstage", "inserts", "voices"}
         if not nested:
             allowed.update({"variants", "readings", "preface", "react_at", "hang_up"})
         if set(section) - allowed or len(lines) != count or not count:
@@ -788,6 +788,53 @@ def validate_dialogue_staging(staging, rules, events, english, errors):
                 errors.append(f"{key}/{i}: invalid speaker {speaker!r}")
             if not isinstance(speaker, str):
                 errors.append(f"{key}/{i}: use an empty string for narration")
+        acting = section.get("acting", {})
+        parents = event["id"] == "arc_34_parents_visit"
+        reading = key.rsplit(".", 1)[-1] if nested else ""
+        route = reading in {"orthodox", "unorthodox"}
+        if not isinstance(acting, dict) or (acting and (phase != "body" or "preface" in section
+                or (not parents and ("variants" in section or (nested and not route))))):
+            errors.append(f"{key}: acting requires a fixed body")
+            return
+        costumes = [
+            {"daeun_normal", "daeun_sad", "daeun_smile"},
+            {"daeun_hometown_warm", "daeun_hometown_worried"},
+            {"jiyeon_normal", "jiyeon_cold", "jiyeon_warm"},
+            {"jiyeon_home_window", "jiyeon_home_hesitate", "jiyeon_home_boundary"},
+            {"sangchul_normal", "sangchul_serious"},
+            {"jaehyuk_friendly", "jaehyuk_shadow"},
+        ]
+        for pos, cue in acting.items():
+            if (pos not in {str(i) for i in range(count)} or not isinstance(cue, dict)
+                    or not cue or set(cue) - {"expression", "frame", "pause", "turns"}
+                    or cue.get("pause", True) is not True
+                    or cue.get("frame", "near") not in ("near", "close", "apart")):
+                errors.append(f"{key}/{pos}: invalid acting cue")
+                continue
+            i = int(pos)
+            if "expression" in cue:
+                face = cue["expression"]
+                if (channel != "in_person" or i in missing or not isinstance(face, str)
+                        or face not in portraits or not (ROOT / portraits[face]).is_file()
+                        or not any({face, event.get("portrait")} <= group for group in costumes)):
+                    errors.append(f"{key}/{i}: expression changes actor, clothing or location")
+            if "turns" not in cue:
+                continue
+            turns = cue["turns"]
+            present = {person(p) for p in seats[i]} | cast | set(spoken) | {main, "player", ""}
+            if (not isinstance(turns, list) or len(turns) < 2
+                    or any(not isinstance(t, str) or t not in present or (i in missing and t == main)
+                           or (channel in REMOTE_CHANNELS and t not in {main, "player", ""}) for t in turns)):
+                errors.append(f"{key}/{i}: invalid exchange")
+                continue
+            for lang, corpus in languages.items():
+                field = ("description_" + reading if route else
+                         "description_low_mental" if parents and nested else "description")
+                paragraphs = corpus.get(event["id"], {}).get(field, "").split("\n\n")
+                text = paragraphs[i] if i < len(paragraphs) else ""
+                parts = [t.strip() for t in re.split(r'(“[^”]+”|"[^"]+"|「[^」]+」)', text) if t.strip()]
+                if [part[0] in '“"「' for part in parts] != [bool(t) for t in turns]:
+                    errors.append(f"{key}/{i}: {lang} dialogue boundary changed")
         if nested:
             return
         for label in ("variants", "readings"):

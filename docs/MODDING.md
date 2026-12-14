@@ -399,7 +399,7 @@ python3 tools/generate_mod_manifest.py --check
 | background | `jeongseon_casino_exterior` | `backgrounds/jeongseon_casino_exterior.png` | 1280x800 |
 | background | `jiyeon_newlywed_home` | `backgrounds/jiyeon_newlywed_home_night.png` | 1280x800 |
 | background | `jiyeon_sedan_first_snow` | `backgrounds/jiyeon_sedan_first_snow_interior.png` | 1280x800 |
-| background | `jiyeon_sedan_night` | `backgrounds/jiyeon_sedan_night_interior.png` | 1280x800 |
+| background | `jiyeon_sedan_night` | `backgrounds/jiyeon_sedan_night_interior.png` | 1586x992 |
 | background | `jiyeon_seoul_cafe_two_coffees` | `backgrounds/jiyeon_seoul_cafe_two_coffees.png` | 1586x992 |
 | background | `jjimjilbang` | `backgrounds/jjimjilbang.png` | 1672x941 |
 | background | `ktx_changwon_first_train_predawn` | `backgrounds/ktx_changwon_first_train_predawn.png` | 1280x800 |

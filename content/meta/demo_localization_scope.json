@@ -1012,7 +1012,7 @@
       "scenes/StartMenu.gd": 16,
       "scenes/StoryMode.gd": 7
     },
-    "candidate_registry_sha256": "e245d14d5394896b999310918feb40b86b8457bf71d8f8c75f8ceb2308c135ef",
+    "candidate_registry_sha256": "8242a68fb2098d6421fb3a39c04a317623e9c98d4f7b76f05edff4b3819367b0",
     "candidate_registry": [
       {
         "disposition": "migrate",

@@ -2549,9 +2549,9 @@ def _validate_qualitative_result_surface_source_contract(
             '"Last Home")',
             '_add_ending_card_chip(meta_row, _tr("최종 자산", '
             '"Final Assets")',
-            'var goal_fill := clampf(GameState.get_total_asset_value() / '
-            'GameState.GANGNAM_TARGET',
-            '_add_ending_card_bar(bars, goal_fill, accent)',
+            'GameState.format_money(GameState.get_total_asset_value())',
+            'var wish := GameState.notebook_motive_sentence()',
+            'if not wish.is_empty(): box.add_child(_wrap_label(wish,',
         ),
     }
     forbidden_contracts = {
@@ -2579,7 +2579,8 @@ def _validate_qualitative_result_surface_source_contract(
             "GameState.route_orthodox", "GameState.route_unorthodox",
             "플레이 스타일 진단", "Playstyle Diagnosis"),
         "scenes/MainGame.gd::_add_ending_mood_card": (
-            "GameState.health", "GameState.mental"),
+            "GameState.health", "GameState.mental", "GameState.GANGNAM_TARGET",
+            "_add_ending_card_bar", "goal_fill"),
     }
     for pointer, markers in marker_contracts.items():
         body = _pointer_source_text(pointer, cache)

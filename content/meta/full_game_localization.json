@@ -74620,24 +74620,24 @@
         "target_sha256": "ccee2750d1b4a24f5a3f73de05fd4be0ae3aec219809f7d3aa190f2bc4b69e48"
       },
       "events:arc_daeun_wedding_prep:/choices/0/result_text": {
-        "source_sha256": "ebc6bab13530841900d0585c532da748c306c823804f3faf14c0794f525baf47",
-        "target_sha256": "1072422291ed96d279c91ff1b0d8fce179d61c5b39347c9acaad47e271c60f04"
+        "source_sha256": "3574c3f0319f4d20f321a00891adaa5badeb45dad81690c4cb78773a730ad00b",
+        "target_sha256": "bcdd965400a6dd26c6d8ec2e42c841f9791ea4d0d65f5be9670479c558767754"
       },
       "events:arc_daeun_wedding_prep:/choices/0/text": {
-        "source_sha256": "5745156df375f1f997fc1d9e99accc30104c5f049aa20d901b2d4d7841e84bcc",
-        "target_sha256": "120dee6b7ee4cf815d1c3d368397ec96d987fa79f2e703976f04110b95fa1ca3"
+        "source_sha256": "e2583b07b5bdf0bb722299209e3b9ed22482ada4de4efa9d72f23d1c0ba3ed7e",
+        "target_sha256": "05a47e6d891d9273c9e173a857ea41a2d4018043a01a3a78f42141ef7a74c43b"
       },
       "events:arc_daeun_wedding_prep:/choices/1/result_text": {
         "source_sha256": "77be9ba9ea3fdfaa76d5372b3729f20c52a6f24f1a76788404afdd63dce8070b",
         "target_sha256": "0c9e49b8e49cd1bfca9ca130665176b585b0c7a4c757be62afad042461e12ce3"
       },
       "events:arc_daeun_wedding_prep:/choices/1/text": {
-        "source_sha256": "9e9823215beb7884a62108fdc34ceca02b4307819b732cf476a6e83a8b00a25a",
-        "target_sha256": "8a4a797db2079a7843237611edfc924a5e478379f8c7c6f496e0cdee6a8d75ce"
+        "source_sha256": "dcfe2df12ddf8a5da431e9e6fda54f15e625ad381f91411186fc3e0439da170b",
+        "target_sha256": "ea7a35f17673481831fd4cd1cece34a0c1e4d93d05bf1895ab241b801cfc3ce9"
       },
       "events:arc_daeun_wedding_prep:/description": {
-        "source_sha256": "9baf62348109705bec20de50333795ab59fcf9c4df47c8f57ecccf32c6e5d225",
-        "target_sha256": "4d9c62e1d4a6d75b3ac1d56e401cf96dec1268b56a4b4f2831b37f04925c1031"
+        "source_sha256": "770be0438bdf671ec916a9f81e3e136c1a8bec4f7b429f8ec84a36ce32cd678b",
+        "target_sha256": "955c479f86966a907db9626d080c5bc6ea63fa7a889c4172db4b6124d58f545b"
       },
       "events:arc_daeun_wedding_prep:/title": {
         "source_sha256": "256b401bcb653f3c75cb1022008ef60db2e74ae4dd6b723d4198c459a39d5e47",
@@ -82164,8 +82164,8 @@
         "target_sha256": "1fb429fc198f8260103e2535f477b3993b05f2dbd7f1aaa226ce4eca2841046d"
       },
       "events:startup_acquisition_offer:/description": {
-        "source_sha256": "3428d6f236052fb80b35e2507961bb3f4e8940071e479278a6867df72bfc8df1",
-        "target_sha256": "a7fd0bbf2b22a269d1c3b2433db5a508b7a8e45b13e32b593f599ed8ca48b78b"
+        "source_sha256": "14bc97caaf1b4a8a6f5402c1fb97639f04e48212a037dd02e40195de870920e7",
+        "target_sha256": "8a06802e63c7239453d59e22cb7dafb5e515284472aee4852a45d05ae6545a9d"
       },
       "events:startup_acquisition_offer:/title": {
         "source_sha256": "f5ca828ba8a5d0b97c74379854d125e9fae04024e5811ad6e464aea51c43142a",
@@ -117854,6 +117854,14 @@
       "catalog:achievements:seoul_album:/achievements/seoul_album/name": {
         "source_sha256": "1f51edc69a2a4b4ca989b8cc885c7b32b96178e3f26f85dd8fb4284d16a72471",
         "target_sha256": "502f0c7beb5c1770862b1282e393b54d7668e00d807bb5cbccd7b18e0ed8c344"
+      },
+      "events:arc_daeun_wedding_prep:/choices/2/result_text": {
+        "source_sha256": "6937b90935488c05b9b8d53d6ea51149b7d5f1ab69e922b675626c8397824fe4",
+        "target_sha256": "bda2a5c042d91671a4ec315b60edd826eba8f371d269453f2f11bea597ae19e4"
+      },
+      "events:arc_daeun_wedding_prep:/choices/2/text": {
+        "source_sha256": "542e3c28dc70bbd13b5fdac15cb7219b221865a4f89b249456d043911c1b6174",
+        "target_sha256": "030c73662bbb40cf9904a96dc4f606fe55ff1599262607a886046cb2f3409a43"
       }
     },
     "zh-CN": {
@@ -130142,24 +130150,24 @@
         "target_sha256": "fe1bf513d3f47740aa877435497328b941120ede6be9b2e70782fee5066ba993"
       },
       "events:arc_daeun_wedding_prep:/choices/0/result_text": {
-        "source_sha256": "ebc6bab13530841900d0585c532da748c306c823804f3faf14c0794f525baf47",
-        "target_sha256": "7455200d67cd3434332b03b2b870f95b69a44ff9c568a732cd6e231bf3295468"
+        "source_sha256": "3574c3f0319f4d20f321a00891adaa5badeb45dad81690c4cb78773a730ad00b",
+        "target_sha256": "e69cc9ed515b1e030f7fd6d161ae7abf881df9b44f5ce51305aa0a6fd81a98ac"
       },
       "events:arc_daeun_wedding_prep:/choices/0/text": {
-        "source_sha256": "5745156df375f1f997fc1d9e99accc30104c5f049aa20d901b2d4d7841e84bcc",
-        "target_sha256": "3d2cf2acd1b0ebf508b27de9c710caddf550589f7e92a82dc07007351977f135"
+        "source_sha256": "e2583b07b5bdf0bb722299209e3b9ed22482ada4de4efa9d72f23d1c0ba3ed7e",
+        "target_sha256": "29d9cbe0f468ed59a0c6658677a30538029d96e3d2a3b98766d39aa840ed9367"
       },
       "events:arc_daeun_wedding_prep:/choices/1/result_text": {
         "source_sha256": "77be9ba9ea3fdfaa76d5372b3729f20c52a6f24f1a76788404afdd63dce8070b",
         "target_sha256": "84e071a2048c8d4a87864ad7aeb657cfaaaff04fd246bf8ea83d5b7235c99f94"
       },
       "events:arc_daeun_wedding_prep:/choices/1/text": {
-        "source_sha256": "9e9823215beb7884a62108fdc34ceca02b4307819b732cf476a6e83a8b00a25a",
-        "target_sha256": "30596d3eb80be56c4f9f937f748dd746fd1ff1ea82c014fb630a8868b1d99c88"
+        "source_sha256": "dcfe2df12ddf8a5da431e9e6fda54f15e625ad381f91411186fc3e0439da170b",
+        "target_sha256": "02cc012eba1faf47654535767fcbedb923f4b95dfdb61672afa8a3c5626e1345"
       },
       "events:arc_daeun_wedding_prep:/description": {
-        "source_sha256": "9baf62348109705bec20de50333795ab59fcf9c4df47c8f57ecccf32c6e5d225",
-        "target_sha256": "c048108e14351fc05b825452222980a3823c1beb5eaf5d7480363628bd4354ab"
+        "source_sha256": "770be0438bdf671ec916a9f81e3e136c1a8bec4f7b429f8ec84a36ce32cd678b",
+        "target_sha256": "7747a026d5f184f669edf19303d50ad9bfbf2d8cab67c023fb1fe3f9f2069f00"
       },
       "events:arc_daeun_wedding_prep:/title": {
         "source_sha256": "256b401bcb653f3c75cb1022008ef60db2e74ae4dd6b723d4198c459a39d5e47",
@@ -137686,8 +137694,8 @@
         "target_sha256": "c62c33c9e4d4c95d8783c24c1725cee2cdc0e880d39ad471113388cd3f13f37a"
       },
       "events:startup_acquisition_offer:/description": {
-        "source_sha256": "3428d6f236052fb80b35e2507961bb3f4e8940071e479278a6867df72bfc8df1",
-        "target_sha256": "56777831bd7f20d5cc419d30668eed78c3b0c7c8f0a6893adb766d6511aaf6f5"
+        "source_sha256": "14bc97caaf1b4a8a6f5402c1fb97639f04e48212a037dd02e40195de870920e7",
+        "target_sha256": "e8db36e5e53f330440650020d38655c0f61a6e94abf364a4d252bbe0bf7f1fae"
       },
       "events:startup_acquisition_offer:/title": {
         "source_sha256": "f5ca828ba8a5d0b97c74379854d125e9fae04024e5811ad6e464aea51c43142a",
@@ -179836,6 +179844,14 @@
       "catalog:achievements:seoul_album:/achievements/seoul_album/name": {
         "source_sha256": "1f51edc69a2a4b4ca989b8cc885c7b32b96178e3f26f85dd8fb4284d16a72471",
         "target_sha256": "a9d7158ee73a0faafc3b0f1c3c48df306a318988add2f98553eccf067d0535e1"
+      },
+      "events:arc_daeun_wedding_prep:/choices/2/result_text": {
+        "source_sha256": "6937b90935488c05b9b8d53d6ea51149b7d5f1ab69e922b675626c8397824fe4",
+        "target_sha256": "66d4fb5bbeb56bf550f1c99c20a05c12407243a7f79dc11946717fbfe1291959"
+      },
+      "events:arc_daeun_wedding_prep:/choices/2/text": {
+        "source_sha256": "542e3c28dc70bbd13b5fdac15cb7219b221865a4f89b249456d043911c1b6174",
+        "target_sha256": "1ba3d729d205f666bbc52a41b2982f5103adfd9f93a198f2b7a23b77beca34ff"
       }
     },
     "zh-TW": {
@@ -192124,24 +192140,24 @@
         "target_sha256": "b740adaba5c92b6044ad41d1c6777b04a14566a5928341ad16528b5f53bcd9ae"
       },
       "events:arc_daeun_wedding_prep:/choices/0/result_text": {
-        "source_sha256": "ebc6bab13530841900d0585c532da748c306c823804f3faf14c0794f525baf47",
-        "target_sha256": "e091c44d10c17ef1434614a6bbe65126d1cefdd3294563ce40db3a0d219e1b74"
+        "source_sha256": "3574c3f0319f4d20f321a00891adaa5badeb45dad81690c4cb78773a730ad00b",
+        "target_sha256": "43c898d0150d87ca7e1640e7562b19e0ced25870f59c5be1724166c02a9f78c0"
       },
       "events:arc_daeun_wedding_prep:/choices/0/text": {
-        "source_sha256": "5745156df375f1f997fc1d9e99accc30104c5f049aa20d901b2d4d7841e84bcc",
-        "target_sha256": "61bbd955673bb93ae1ff593eacadb947df048672a6445018ca3ae37807ec603b"
+        "source_sha256": "e2583b07b5bdf0bb722299209e3b9ed22482ada4de4efa9d72f23d1c0ba3ed7e",
+        "target_sha256": "c21a00f961e38ba6de6241daa46ff6b6bed0d0dd4b3ca770727aee50f1f490a0"
       },
       "events:arc_daeun_wedding_prep:/choices/1/result_text": {
         "source_sha256": "77be9ba9ea3fdfaa76d5372b3729f20c52a6f24f1a76788404afdd63dce8070b",
         "target_sha256": "31264472f65f6508c8a45fd41fb45b7bdb484bf21189f5eb1a29d2c7054ff0c6"
       },
       "events:arc_daeun_wedding_prep:/choices/1/text": {
-        "source_sha256": "9e9823215beb7884a62108fdc34ceca02b4307819b732cf476a6e83a8b00a25a",
-        "target_sha256": "f580bdedcdb0b934e0b80272dc435f0a7219d97806fb75bcc8fe3d68ef2cbd5a"
+        "source_sha256": "dcfe2df12ddf8a5da431e9e6fda54f15e625ad381f91411186fc3e0439da170b",
+        "target_sha256": "8a33f43aec07132ec983a05d066da258614b5dba86f1124d2f02922b51c33b99"
       },
       "events:arc_daeun_wedding_prep:/description": {
-        "source_sha256": "9baf62348109705bec20de50333795ab59fcf9c4df47c8f57ecccf32c6e5d225",
-        "target_sha256": "f0ecbc0fe8a7ade75b5d0a9f9584b7264105cea5114f452ec191459844295cf4"
+        "source_sha256": "770be0438bdf671ec916a9f81e3e136c1a8bec4f7b429f8ec84a36ce32cd678b",
+        "target_sha256": "c9390d7e19036c12313e6c2e226bf2cb6c3359fb29b1b6697d4590bbc737899b"
       },
       "events:arc_daeun_wedding_prep:/title": {
         "source_sha256": "256b401bcb653f3c75cb1022008ef60db2e74ae4dd6b723d4198c459a39d5e47",
@@ -199668,8 +199684,8 @@
         "target_sha256": "fd7b5ec6de4c93debe6ae8c26e48167cf2d7eca5c5ec9bde139875e0c058ccfb"
       },
       "events:startup_acquisition_offer:/description": {
-        "source_sha256": "3428d6f236052fb80b35e2507961bb3f4e8940071e479278a6867df72bfc8df1",
-        "target_sha256": "65930fc363623bdf7a32ca800fcfde25a42305089070f24258637aedae07e9c2"
+        "source_sha256": "14bc97caaf1b4a8a6f5402c1fb97639f04e48212a037dd02e40195de870920e7",
+        "target_sha256": "faa926728e833aabf8444c01cbbcd325b44e1e01f145af7796d1a94c7690eb57"
       },
       "events:startup_acquisition_offer:/title": {
         "source_sha256": "f5ca828ba8a5d0b97c74379854d125e9fae04024e5811ad6e464aea51c43142a",
@@ -241818,10 +241834,18 @@
       "catalog:achievements:seoul_album:/achievements/seoul_album/name": {
         "source_sha256": "1f51edc69a2a4b4ca989b8cc885c7b32b96178e3f26f85dd8fb4284d16a72471",
         "target_sha256": "13bbae0856808bd7a7aaf9e819b8de35deb2e6b97c609280f97c169d05fb4456"
+      },
+      "events:arc_daeun_wedding_prep:/choices/2/result_text": {
+        "source_sha256": "6937b90935488c05b9b8d53d6ea51149b7d5f1ab69e922b675626c8397824fe4",
+        "target_sha256": "523e175ca8152de9175c977447da905a739dc50b9e31739fdc88730ff207f5a4"
+      },
+      "events:arc_daeun_wedding_prep:/choices/2/text": {
+        "source_sha256": "542e3c28dc70bbd13b5fdac15cb7219b221865a4f89b249456d043911c1b6174",
+        "target_sha256": "25fb01ea2879f3778279efdf624d68a675c629331f70e0c474108b37e8187120"
       }
     }
   },
-  "accepted_sha256": "bb27b3b4964a205c2a33a5c01c766a6fb61f3610d3d2340aa7ff3342da576824",
+  "accepted_sha256": "5a28ccdea4a472a2365b5bf96f00707932b3b6e3d05f07cf0e26a7cf301f2e0f",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {

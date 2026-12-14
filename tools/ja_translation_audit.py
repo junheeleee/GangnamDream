@@ -14,6 +14,7 @@ from typing import Any
 from ja_translation_pipeline import (
     RETIRED_FINANCE_HUD_UI_KEYS,
     RETIRED_OPENING_AND_MONTH_UI_KEYS,
+    RETIRED_LIFE_PATH_UI_KEYS, DIALOGUE_NAMEPLATES,
     ROOT,
     Entry,
     RELATIONSHIP_PANEL_SOURCE_REPLACEMENTS,
@@ -222,6 +223,7 @@ def retired_relationship_ui_entries(
         "💰 자산 10억 돌파 — 30억의 3분의 1. 이제부터 가속이 붙는다.",
         *RETIRED_FINANCE_HUD_UI_KEYS,
         *RETIRED_OPENING_AND_MONTH_UI_KEYS,
+        *RETIRED_LIFE_PATH_UI_KEYS,
         *(row[1] for row in RELATIONSHIP_PANEL_SOURCE_REPLACEMENTS),
     }
     live = set(inventory.blueprint) | {call.korean for call in inventory.calls}
@@ -336,8 +338,11 @@ def check_ui_scope(actual: Any, errors: list[str]) -> int:
             check_text(Entry("ui::" + key, key, leaf.source_path), actual[key], errors)
             errors.extend(f"{leaf.id}: {error}"
                           for error in translation_errors(leaf, "ja", actual[key]))
+    for key, label in DIALOGUE_NAMEPLATES["ja"].items():
+        if actual.get(key) != label:
+            errors.append(f"ja: incorrect or missing dialogue nameplate {key!r}")
     unknown_extra = (
-        extra_keys - dynamic_keys - story_demo_exclusive_keys
+        extra_keys - set(DIALOGUE_NAMEPLATES["ja"]) - dynamic_keys - story_demo_exclusive_keys
         - premature_context - set(retired_entries) - set(notice_entries)
         - set(tutorial_entries) - set(coda_entries)
     )
