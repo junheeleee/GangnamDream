@@ -581,6 +581,8 @@ Claude의 §21 판정으로 새벽·첫 고지서·강남대로 및 아버지 �
 | Portrait | `assets/characters/npc_daeun_home_calculator.png` | `daeun_home_calculator` | 1024x1536 | yes | `c67d1eadb701` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
 | Portrait | `assets/characters/npc_daeun_venue_relief.png` | `daeun_venue_relief` | 1024x1536 | yes | `25e3722acb84` | PASS-B | 동일 인물의 어깨·얼굴·소품을 원본과 게임 프레임에서 대조. 독립 에이전트 검수. |
 
-Inventory: 113 CG / 106 portraits / 165 backgrounds / 384 total.
+Inventory: 117 CG / 106 portraits / 165 backgrounds / 388 total.
 
-2026-12-14 개발본 ImageRegistry의 경로 기준이다. 위 전수표는 366행이다. 화면용 보조 그림 한 장을 포함하고, 사진용 시트 18장과 서울 활동용 시트 한 장은 별도다. 서울 활동 4개와 연인 사진 24컷은 실제 게임에서 시트의 각 영역을 따로 불러온다.
+2026-12-14 개발본 ImageRegistry의 경로 기준이다. 위 전수표는 366행이다. 화면용 보조 그림 한 장을 포함하고, 사진용 시트 22장과 서울 활동용 시트 한 장은 별도다. 서울 산책 16컷과 활동 4개, 연인 사진 24컷은 실제 게임에서 시트의 각 영역을 따로 불러온다.
+
+서울 산책은 기존 한강·성수·명동·강남·남산의 그림과 대조한 AI 생성 원화 4장이다. 각 1536×1024 시트에서 4칸을 분리해 보여 준다. 독립 시각 검수 `visual_review`가 원본 16컷과 적용 화면을 확인했다. 원화 SHA-256 앞 10자는 한강 `fc6294c8cc`, 도심 `4107cdd642`, 북쪽 `cc7909aac5`, 남쪽 `006edfcf7d`다. 명동 아래 인쇄 흔적은 표시 영역에서 제외하고 겨울밤 문구를 보정해 재확인했다. 실제 출력은 엽서 크기다. 해상도 기준의 확대 부담은 유지한다.

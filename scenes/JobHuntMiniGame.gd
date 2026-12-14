@@ -753,6 +753,10 @@ func _show_result() -> void:
 	ok_btn.call_deferred("grab_focus")
 
 func _on_finish(quality: int) -> void:
+	if _q_idx == _active_questions.size() and _q_idx > 0:
+		var id := "resume" if _mode == Mode.RESUME else "interview"
+		if not preload("res://systems/SeoulRecords.gd").training(id,_total_score,_q_idx*3):
+			push_warning("Could not save the application record")
 	BGMPlayer.leave_activity_ambience("office")
 	get_viewport().gui_release_focus()
 	visible = false

@@ -60,6 +60,9 @@ func _desk_art() -> String:
 
 func _ready() -> void:
 	name = "JanuaryReceipt"
+	if closing_turn > 0 and closing_turn % 4 == 0:
+		var records := preload("res://systems/SeoulRecords.gd")
+		if not records.merge(records.shifts(closing_turn)): push_warning("Shift records will retry when reopened")
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	mouse_filter = MOUSE_FILTER_STOP
 	var desk := TextureRect.new()

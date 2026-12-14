@@ -28,6 +28,7 @@ var _balance_lbl: Label
 var _session_lbl: Label
 var _msg_lbl: Label
 var _entry_balance: float = 0.0
+var _table_peaks := {}
 var _session_rounds: int = 0
 var _session_games: Array[String] = []
 var _active_game_id: String = ""
@@ -81,6 +82,7 @@ func open() -> void:
 	tw.tween_property(self, "modulate:a", 1.0, 0.25).set_trans(Tween.TRANS_SINE)
 	AudioManager.play_ui_open()
 	_entry_balance = GameState.money
+	_table_peaks.clear()
 	_session_rounds = 0
 	_session_games = []
 	_active_game_id = ""
@@ -778,6 +780,9 @@ func _on_sub_game_closed() -> void:
 			GameState.flags["jeongseon_session_loss"] = false
 			GameState.flags["jeongseon_session_win"] = false
 		_session_rounds += rounds
+		var net := roundi(summary.get("net",0))
+		if net > _table_peaks.get(_active_game_id,0):
+			_table_peaks[_active_game_id] = net
 		if not _active_game_id.is_empty() and not _session_games.has(_active_game_id):
 			_session_games.append(_active_game_id)
 	_active_game_id = ""
@@ -793,6 +798,7 @@ func get_session_summary() -> Dictionary:
 		"rounds": _session_rounds,
 		"net": float(GameState.money - _entry_balance),
 		"games": _session_games.duplicate(),
+		"table_peaks": _table_peaks.duplicate(),
 	}
 
 # ── 헬퍼 ──────────────────────────────────────────────────────

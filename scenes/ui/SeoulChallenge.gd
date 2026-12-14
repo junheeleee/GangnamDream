@@ -15,12 +15,17 @@ var district: int
 var tier: int
 var active := false
 var started := false
+var marathon := false
 var step := 0
+var chain := 0
+var longest := 0
+var start_ms := 0
+var attempt := {}
 var progress := 0.0
 var points := 0
 var total := 0
-var cells := 0
-var solution := 0
+var tiles := range(9)
+var held := -1
 var lane := 1
 var cursor := 4
 var target := 0.5
@@ -37,7 +42,8 @@ var plate: AtlasTexture
 
 func setup(index: int, level: int) -> void:
 	district = index
-	tier = level
+	marathon = index == 0 and level == 3
+	tier = 2 if marathon else level
 	rng.randomize()
 	plate = AtlasTexture.new()
 	plate.atlas = load(ImageRegistry.LIFE_PRINTS["trip_details"])
@@ -49,9 +55,9 @@ func setup(index: int, level: int) -> void:
 	mouse_filter = MOUSE_FILTER_STOP
 	match district:
 		0:
-			total = 8 + 2*tier
+			total = 4 if marathon else 8 + 2*tier
 			var last := 1
-			for n in total+4:
+			for n in total:
 				last = posmod(last + rng.randi_range(1,2),3)
 				order.append(last)
 		1:
@@ -62,29 +68,35 @@ func setup(index: int, level: int) -> void:
 			for n in total: order.append(rng.randi_range(0,2))
 		3:
 			total = 2+tier*2
-			while solution == 0:
-				var pool := [0,1,2,3,4,5,6,7,8]
-				for n in total:
-					var idx: int = pool.pop_at(rng.randi_range(0,pool.size()-1))
-					cells ^= toggle(idx)
-					solution |= 1 << idx
-				if cells == 0: solution = 0
+			plate = CITY.M.picture("roof")
+			# A single cycle of n distinct positions needs exactly n-1 swaps.
+			var pool := range(9)
+			var first: int = pool.pop_at(rng.randi_range(0,8))
+			for n in total:
+				_swap(first,pool.pop_at(rng.randi_range(0,pool.size()-1)))
 	set_process(false)
 	queue_redraw()
 
 
-static func toggle(i: int) -> int:
-	var mask := 1 << i
-	if i >= 3: mask |= 1 << (i-3)
-	if i < 6: mask |= 1 << (i+3)
-	if i%3 != 0: mask |= 1 << (i-1)
-	if i%3 != 2: mask |= 1 << (i+1)
-	return mask
+func _swap(a: int,b: int) -> void:
+	var old: int = tiles[a]
+	tiles[a] = tiles[b]
+	tiles[b] = old
+
+
+func cancel_pick() -> bool:
+	if not active or district != 3 or (held < 0 and not peek): return false
+	if peek: peek = false
+	else: held = -1
+	changed.emit()
+	queue_redraw()
+	return true
 
 
 func start() -> void:
 	if started: return
 	started = true
+	start_ms = Time.get_ticks_msec()
 	active = true
 	set_process(district < 2)
 	changed.emit()
@@ -95,10 +107,21 @@ func _process(delta: float) -> void:
 	if not active or not is_visible_in_tree(): return
 	var elapsed := minf(.06,delta)
 	if district == 0:
-		progress += elapsed/(1.6-.26*tier)
+		var interval := maxf(.64,1.08-.04*floorf(step/5.0)) if marathon else 1.6-.26*tier
+		progress += elapsed/interval
 		if progress >= 1:
 			progress -= 1
-			_submit(100 if lane == order[step] else 0)
+			if marathon:
+				# Only four upcoming gates are ever needed, even on long rides.
+				if lane != order[0]:
+					_finish(step)
+					return
+				AudioManager.play("ink_move",-7)
+				step += 1
+				order.pop_front()
+				order.append(posmod(order.back()+rng.randi_range(1,2),3))
+				changed.emit()
+			else: _submit(100 if lane == order[step] else 0)
 	elif district == 1:
 		progress = fmod(progress + elapsed*(.61+.16*tier),2.0)
 	queue_redraw()
@@ -109,6 +132,8 @@ func _submit(value: int) -> void:
 	elif district == 2: AudioManager.play("ink_move",-8)
 	elif value > 0: AudioManager.play("ink_move",-7)
 	previous = value
+	chain = chain+1 if value > 0 else 0
+	longest = maxi(longest,chain)
 	points += value
 	step += 1
 	if step >= total:
@@ -121,6 +146,14 @@ func _submit(value: int) -> void:
 func _finish(value: int) -> void:
 	active = false
 	set_process(false)
+	var measure := longest
+	if district == 1:
+		var precision := 0.0
+		for offset in hits: precision += maxf(0.0,100.0-absf(offset)*(230+40*tier))
+		measure = roundi(precision*100/total)
+	elif district == 3: measure = step
+	if not aided and measure > 0:
+		attempt = {"value":measure,"ms":maxi(1,Time.get_ticks_msec()-start_ms)}
 	scored.emit(value)
 
 
@@ -147,11 +180,14 @@ func confirm() -> void:
 			_submit((75 if aided else 100) if lane == order[step] else 0)
 		3:
 			AudioManager.play("click",-7)
-			cells ^= toggle(cursor)
-			solution ^= 1 << cursor
-			step += 1
-			peek = false
-			if cells == 0:
+			if peek: peek = false
+			elif held == cursor: held = -1
+			elif held < 0: held = cursor
+			else:
+				_swap(held,cursor)
+				held = -1
+				step += 1
+			if tiles == range(9):
 				_finish(maxi(60,100-maxi(0,step-total)*4-int(aided)*20))
 			else: changed.emit()
 	queue_redraw()
@@ -161,6 +197,7 @@ func assist() -> void:
 	if not active or district < 2: return
 	peek = not peek
 	aided = true
+	changed.emit()
 	queue_redraw()
 
 
@@ -169,8 +206,8 @@ func _gui_input(event: InputEvent) -> void:
 	accept_event()
 	var pos: Vector2 = event.position / size * Vector2(WIDTH,HEIGHT)
 	if district == 3:
-		var col := floori((pos.x-151)/106)
-		var row := floori((pos.y-38)/106)
+		var col := floori((pos.x-10)/200)
+		var row := floori((pos.y-7)/127)
 		if col < 0 or col > 2 or row < 0 or row > 2: return
 		cursor = 3*row+col
 	elif district == 0:
@@ -201,8 +238,9 @@ func _river() -> void:
 	draw_line(Vector2(115,307),Vector2(505,307),TEAL,3)
 	for i in 3:
 		var y := 307-(1.0-(0.0 if reduced else progress)+i)*99
-		if step+i >= total or y < 0: continue
-		var p := Vector2(180+order[step+i]*130,y)
+		var idx := i if marathon else step+i
+		if idx >= total or y < 0: continue
+		var p := Vector2(180+order[idx]*130,y)
 		draw_circle(p,25,Color(INK,.6))
 		draw_circle(p,17,GOLD if i == 0 else CREAM,false,4,true)
 		draw_circle(p,6,GOLD)
@@ -280,21 +318,20 @@ func _snack(id: int, p: Vector2, sc: float) -> void:
 
 
 func _skyline() -> void:
-	draw_rect(Rect2(134,17,352,HEIGHT),Color("171e29"))
-	draw_rect(Rect2(141,24,338,HEIGHT),Color("293242"))
+	draw_rect(Rect2(0,0,WIDTH,HEIGHT),INK)
+	var frame := Rect2(10,7,600,381)
+	if not started or peek:
+		draw_texture_rect(plate,frame,false)
+		return
+	var unit := plate.region.size/3
 	for i in 9:
-		var rect := Rect2(154+i%3*106,41+i/3*106,99,99)
-		var lit := cells & (1<<i)
-		draw_rect(rect,Color("efbf73") if lit else Color("424959"))
-		draw_rect(Rect2(rect.position,Vector2(99,10)),Color(CREAM,.19))
-		for k in 3:
-			var base := rect.position+Vector2(6+k*30,81)
-			draw_rect(Rect2(base-Vector2(0,9+(k+2*i)%4*6),Vector2(22,38)).intersection(rect),Color(INK,.48))
-		draw_line(rect.position+Vector2(50,0),rect.end-Vector2(49,0),Color(INK,.75),4)
-		draw_line(rect.position+Vector2(0,68),rect.end-Vector2(0,31),Color(INK,.75),4)
-		if cursor == i:
-			draw_rect(rect.grow(1),INK,false,8)
-			draw_rect(rect.grow(1),CREAM,false,4)
-		if peek and solution & (1<<i):
+		var idx: int = tiles[i]
+		var rect := Rect2(10+i%3*200,7+i/3*127,200,127)
+		var src := Rect2(plate.region.position+Vector2(idx%3,idx/3)*unit,unit)
+		draw_texture_rect_region(plate.atlas,rect.grow(-1),src)
+		if i == cursor or i == held:
+			draw_rect(rect.grow(-4),INK,false,7)
+			draw_rect(rect.grow(-4),GOLD if i == held else CREAM,false,4)
+		if i == held:
 			draw_circle(rect.get_center(),13,INK)
-			draw_circle(rect.get_center(),7,TEAL)
+			draw_circle(rect.get_center(),7,GOLD)

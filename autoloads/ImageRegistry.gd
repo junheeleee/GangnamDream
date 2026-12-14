@@ -420,6 +420,10 @@ const FALLBACK_BG = "res://assets/backgrounds/goshiwon_room.png"
 # ── CG (감정적 클라이맥스 전체화면) ────────────────────────────
 ## Four independent keepsakes per sheet. Never offer the full sheet as a CG.
 const LIFE_PRINTS = {
+	"outing_han": "res://assets/cg/life/outing_han.png",
+	"outing_city": "res://assets/cg/life/outing_city.png",
+	"outing_north": "res://assets/cg/life/outing_north.png",
+	"outing_south": "res://assets/cg/life/outing_south.png",
 	"trip_details": "res://assets/backgrounds/seoul_trip_details.png",
 	"duet_d1": "res://assets/cg/life/duet_d1.png",
 	"duet_d2": "res://assets/cg/life/duet_d2.png",

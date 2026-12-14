@@ -4,9 +4,11 @@ Updated: 2026-12-14
 
 ## Month-end free time
 
+Open Personal bests in My room. Select Seoul, Work or Markets & bets. Focusing a Seoul activity shows its best scores and unassisted records for all three stages. The river also offers an endless ride after stage three. A missed gate ends the ride. Leaving early discards the attempt. For More neighborhoods, confirm an unlocked location and use Back to return to the same entry. Select a date before choosing an action. At the riverside, choose the cooking time and then confirm the price.
+
 Open My room from the month-end summary. The first action opens the Seoul map. Select a marker with the D-pad or arrow keys, then press South, Enter or Space to visit. A click on the marker also opens the stop. East or Esc returns one screen at a time and restores focus to the room button on exit. Purchases open with Back or the option to reconsider selected.
 
-Steer with Left and Right on the river. Confirm to stamp leather. In Myeongdong, the free memory game asks you to repeat a sequence of snacks. To buy a snack, choose Order street food, pick a dish and confirm the price. Back returns to the same dish without charging you. In Gangnam, select a window with the four directions and confirm to toggle it and its orthogonal neighbors. West or X offers a hint for the last two games. The camera uses the left stick or directions to aim, West or X for a hint and South or Enter/Space for the shutter. Each activity also supports the mouse.
+Steer with Left and Right on the river. Confirm to stamp leather. In Myeongdong, the free memory game asks you to repeat a sequence of snacks. To buy a snack, choose Order street food, pick a dish and confirm the price. Back returns to the same dish without charging you. In Gangnam, select two pieces to swap them. East or Esc closes the preview, releases a held piece, then leaves the board on successive presses. A second click on the same piece also releases it. West or X offers a hint for the last two games. The camera uses the left stick or directions to aim, West or X for a hint and South or Enter/Space for the shutter. Each activity also supports the mouse.
 
 ## Paid shifts
 

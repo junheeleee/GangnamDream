@@ -175,11 +175,11 @@
     "zh-TW": "開始"
   },
   "moves": {
-    "ko": "누른 횟수",
-    "en": "Moves",
+    "ko": "교환 횟수",
+    "en": "Swaps",
     "ja": "手数",
-    "zh-CN": "步数",
-    "zh-TW": "步數"
+    "zh-CN": "交换次数",
+    "zh-TW": "交換次數"
   },
   "score": {
     "ko": "평균",
@@ -189,11 +189,11 @@
     "zh-TW": "平均"
   },
   "hints": {
-    "ko": "힌트를 쓰면 받을 수 있는 최고 점수가 낮아져요. 스탬프는 받을 수 있어요.",
-    "en": "Using a hint lowers your maximum score. You can still earn a stamp.",
-    "ja": "ヒントを使うと得点の上限が下がります。スタンプはもらえます。",
-    "zh-CN": "使用提示会降低得分上限，仍可获得印章。",
-    "zh-TW": "使用提示會降低得分上限，仍可取得印章。"
+    "ko": "힌트를 쓰면 최고점이 낮아지고 개인 기록은 남지 않아요. 스탬프는 받을 수 있어요.",
+    "en": "Hints lower the score cap. You can still earn a stamp. Play without hints to set a personal best.",
+    "ja": "ヒントを使うと得点の上限が下がり、個人記録は残りません。スタンプはもらえます。",
+    "zh-CN": "提示会降低分数上限，仍能拿印章。只有不用提示才能刷新个人纪录。",
+    "zh-TW": "提示會降低分數上限，仍能拿印章。只有不用提示才能刷新個人紀錄。"
   },
   "hint": {
     "ko": "힌트",
@@ -259,11 +259,11 @@
     "zh-TW": "看得到南山塔的巷子裡擺滿了小吃攤。今天想吃點什麼？"
   },
   "towerIntro": {
-    "ko": "퇴근 시간이 한참 지났는데도 사무실 불이 켜져 있네요. 불 끄기 퍼즐에 도전해 보세요.",
-    "en": "It’s late, but the offices are still lit. Can you solve the lights-out puzzle?",
-    "ja": "夜遅くまで明かりが残るオフィス街。パズルですべての明かりを消してみましょう。",
-    "zh-CN": "早过了下班时间，写字楼还亮着灯。试试能不能解开关灯谜题。",
-    "zh-TW": "早過了下班時間，辦公室還亮著燈。來挑戰關燈謎題吧。"
+    "ko": "옥상에 올라가면 강남대로가 한눈에 들어와요. 야경 사진을 맞춰 보세요.",
+    "en": "Head up to the roof and piece together the view down Gangnam-daero.",
+    "ja": "屋上から見下ろす江南大路の夜景を、パズルで完成させましょう。",
+    "zh-CN": "上天台俯瞰江南大路，拼出眼前的夜景吧。",
+    "zh-TW": "上天台俯瞰江南大路，拼出眼前的夜景吧。"
   },
   "riverGame": {
     "ko": "강변 자전거",
@@ -287,11 +287,11 @@
     "zh-TW": "小吃記憶遊戲"
   },
   "towerGame": {
-    "ko": "야근 끝",
-    "en": "Lights out",
-    "ja": "最後の退勤",
-    "zh-CN": "最后下班的人",
-    "zh-TW": "最後下班的人"
+    "ko": "야경 사진 맞추기",
+    "en": "Skyline puzzle",
+    "ja": "夜景パズル",
+    "zh-CN": "夜景拼图",
+    "zh-TW": "夜景拼圖"
   },
   "riverHelp": {
     "ko": "좌우로 이동하거나 차선을 눌러 보세요. 고리가 가로선에 닿을 때 같은 차선에 있으면 돼요.",
@@ -315,11 +315,11 @@
     "zh-TW": "由左到右記住上排的小吃。圖片消失後，照原來的順序選出來。"
   },
   "towerHelp": {
-    "ko": "창문을 누르면 상하좌우의 불도 함께 켜지거나 꺼져요. 최대한 적게 눌러 불을 모두 꺼 보세요.",
-    "en": "Tap a window or select it and confirm. That window and its neighbors above, below and to either side switch together. Turn off all lights in as few moves as possible.",
-    "ja": "窓を押すと、その窓と上下左右の明かりが切り替わります。なるべく少ない手数ですべて消しましょう。",
-    "zh-CN": "选中一扇窗，它和上下左右的灯会一起切换。用尽量少的步数关掉所有灯。",
-    "zh-TW": "選取一扇窗，它和上下左右的燈會一起切換。用最少的步數關掉所有燈。"
+    "ko": "조각 두 개를 차례로 고르면 서로 자리가 바뀌어요. 사진을 처음 모습으로 맞춰 보세요.",
+    "en": "Pick two pieces to swap them. Put the photo back together in as few swaps as you can.",
+    "ja": "ピースを2枚選ぶと位置が入れ替わります。少ない手数で元の写真に戻しましょう。",
+    "zh-CN": "依次选两块交换位置，尽量用最少的步数拼好照片。",
+    "zh-TW": "依次選兩塊交換位置，盡量用最少的步數拼好相片。"
   },
   "riverAct": {
     "ko": "이동",
@@ -343,11 +343,11 @@
     "zh-TW": "選取"
   },
   "towerAct": {
-    "ko": "스위치",
-    "en": "Toggle",
-    "ja": "切替",
-    "zh-CN": "开关",
-    "zh-TW": "開關"
+    "ko": "선택",
+    "en": "Pick",
+    "ja": "選ぶ",
+    "zh-CN": "选择",
+    "zh-TW": "選擇"
   },
   "riverFirst": {
     "ko": "벤치에 가방을 내려놓는데 등 뒤로 자전거 두 대가 지나갔다. 나도 한 바퀴 타 볼까?",
@@ -364,11 +364,11 @@
     "zh-TW": "車把在接縫上輕輕一顛。現在閉著眼也知道騎到哪裡了。"
   },
   "riverReturn": {
-    "ko": "저번엔 젓가락을 안 챙겨서 편의점까지 다시 걸어갔다. 오늘은 젓가락부터 챙겨야지.",
-    "en": "Last time I had to walk all the way back for chopsticks. Better grab those first today.",
-    "ja": "前は箸を忘れてコンビニまで引き返した。今日は先に箸を取っておこう。",
-    "zh-CN": "上次忘了拿筷子，又走回了一趟便利店。今天得先拿筷子。",
-    "zh-TW": "上次忘了拿筷子，又走回便利商店一趟。今天得先拿筷子。"
+    "ko": "조리기 앞에 줄이 길다. 지난번엔 잘 맞춰 왔나 보다.",
+    "en": "There’s a line for the noodle cooker. Guess I got lucky last time.",
+    "ja": "今日はラーメンの調理器に行列ができてる。前は運がよかったんだな。",
+    "zh-CN": "煮面机前排起了长队。上次来得真巧。",
+    "zh-TW": "煮麵機前排起了長隊。上次來得真巧。"
   },
   "riverTreat": {
     "ko": "한강 라면",
@@ -378,11 +378,11 @@
     "zh-TW": "漢江拉麵"
   },
   "riverOffer": {
-    "ko": "은박 그릇에 라면을 담아서 조리기에 올리면 된다. 계란도 하나 넣을까?",
-    "en": "All I have to do is put the noodles in a foil tray and set it on the cooker. Should I add an egg?",
-    "ja": "アルミの器に麺を入れて調理器に載せるだけか。卵も入れようかな。",
-    "zh-CN": "把面放进锡纸碗里，再放到煮面机上就行了。要不要加个鸡蛋？",
-    "zh-TW": "把麵放進鋁箔碗，再擺上煮麵機就行了。要不要加顆蛋？"
+    "ko": "라면에 달걀 하나까지 이 가격이다. 젓가락도 챙겼고.",
+    "en": "That includes an egg. I’ve got my chopsticks, too.",
+    "ja": "卵も付いてこの値段か。箸も持ったし。",
+    "zh-CN": "这个价钱还包一个鸡蛋。筷子也拿好了。",
+    "zh-TW": "這個價錢還附一顆蛋。筷子也拿好了。"
   },
   "riverBought": {
     "ko": "한 입 먹고 나서야 계란을 깜빡한 게 생각났다. 뭐, 밖에서 먹으니까 그냥 먹어도 맛있네.",
@@ -483,11 +483,11 @@
     "zh-TW": "對面辦公室的燈熄了。那個人現在應該在等電梯吧。隔壁的人不知道幾點才能下班。"
   },
   "towerMaster": {
-    "ko": "건물 한 동이 전부 어두워지자 유리창에 건너편 사람들이 비쳤다. 그 속에 나도 있었다.",
-    "en": "When the last light went out, the glass reflected the people across the street. I was one of them.",
-    "ja": "最後の灯りが消えるとガラスに向かいの人々が映った。僕もいた。",
-    "zh-CN": "整栋楼暗下来，玻璃映出对面的人群。我也在里面。",
-    "zh-TW": "整棟樓暗下來，玻璃映出對面的人群。我也在裡面。"
+    "ko": "난간에서 끊긴 줄 알았던 불빛이 도로 끝까지 이어졌다. 저 멀리까지 차가 막히는구나.",
+    "en": "The lights continued all the way up the road. Traffic goes back that far?",
+    "ja": "途切れたと思った光が道の先まで続いていた。あんな先まで渋滞か。",
+    "zh-CN": "本以为灯光断了，拼完才看见一路亮到尽头。竟然堵了这么远。",
+    "zh-TW": "本以為燈光斷了，拼完才看見一路亮到盡頭。竟然堵了這麼遠。"
   },
   "towerReturn": {
     "ko": "지난번에 앉았던 계단에 두 사람이 나란히 앉아 있었다. 난 커피 사서 건너편으로 가야겠다.",

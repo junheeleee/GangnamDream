@@ -4949,7 +4949,7 @@
       "paths": [
         "systems/LifeReview.gd", "systems/LifeDecisions.gd", "locale/life_review.json",
         "systems/LifePaths.gd", "locale/life_paths.json",
-        "scenes/ui/JanuaryReceipt.gd", "scenes/ui/Evening*.gd", "scenes/ui/Seoul*.gd", "systems/Seoul*.gd", "locale/seoul.json", "systems/EveningKeepsakes.gd", "locale/evening.json",
+        "scenes/ui/JanuaryReceipt.gd", "scenes/ui/Evening*.gd", "scenes/ui/Seoul*.gd", "systems/Seoul*.gd", "locale/seoul*.json", "systems/EveningKeepsakes.gd", "locale/evening.json",
         "systems/LivingBudget.gd", "scenes/ui/FreeActivities.gd", "scenes/MainGame.gd",
         "autoloads/GameState.gd", "tools/LifeReviewCheck.*"
       ]

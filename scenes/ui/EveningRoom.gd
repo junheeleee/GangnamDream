@@ -3,6 +3,7 @@ extends Control
 ## acknowledges that receipt, advances the calendar or grants run resources.
 signal finished
 const K := preload("res://systems/EveningKeepsakes.gd")
+const R := preload("res://systems/SeoulRecords.gd")
 const PORTRAIT := preload("res://scenes/ui/EveningPortrait.gd")
 const BRAND := preload("res://assets/branding/GangnamPalette.gd")
 const TEXT := "#e9dfc6"
@@ -151,6 +152,7 @@ func _home() -> void:
 	look = K.outfit()
 	_portrait()
 	var box := _card(K.line("evening"))
+	box.add_theme_constant_override("separation",7)
 	_text(box,K.line("pause"),20,MUTED)
 	var pin := K.pinned()
 	if not pin.is_empty():
@@ -170,8 +172,87 @@ func _home() -> void:
 		_button(box,"lover",K.line(pid)+"    ·    "+K.line(K.selected(pid)),_lover)
 	elif section == 3:
 		section = 0
+	_button(box,"records",K.WALKS.line("records"),_records)
 	_button(box,"bill",K.line("bill"),_back,true)
-	_focus(["dress","walk","album","lover","camera"][section])
+	_focus(["dress","walk","album","lover","camera","records"][section])
+
+
+func _records(tab := 0) -> void:
+	section = 5
+	_begin("records")
+	var box := _card(K.WALKS.line("records"),true)
+	box.add_theme_constant_override("separation",9)
+	var nav := _row(box)
+	for i in 3:
+		var key: String = ["city","work","money"][i]
+		_button(nav,key,K.WALKS.line(key),_records.bind(i),i==tab)
+	var legend := _text(box,K.WALKS.line(["cityNote","workNote","moneyNote"][tab]),17,MUTED)
+	if tab == 0:
+		for i in 4:
+			var title := GUIDE.CITY.line(GUIDE.CITY.IDS[i]+"Game")
+			var select := _button(box,"score"+str(i),title,_show_bests.bind(i))
+			select.focus_entered.connect(_show_bests.bind(i))
+		_text(box,K.WALKS.line("distance")+"    ·    "+(str(R.best("distance")) if R.best("distance") else "—"),19,GOLD)
+		_show_bests(0)
+	else:
+		look = K.outfit()
+		_portrait()
+		if tab == 1 and not R.merge(R.shifts(week)): legend.text = K.line("error")
+		for id in (R.SHIFTS if tab==1 else R.VISITS):
+			var row := _row(box)
+			var job := _text(row,K.WALKS.line(id),19)
+			job.size_flags_horizontal = SIZE_EXPAND_FILL
+			var best := R.best(id)
+			var result := str(best) if tab==1 else LocaleManager.format_whole_won(best)
+			var amount := _text(row,result if best > 0 else "—",19,GOLD,true)
+			amount.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		if tab == 1:
+			box.add_child(HSeparator.new())
+			_text(box,K.WALKS.line("crew"),17,MUTED)
+			_text(box,LocaleManager.format_whole_won(R.best("crew")) if R.best("crew") else "—",21,GOLD,true)
+			_text(box,K.WALKS.line("recruit"),17,MUTED)
+			for id in R.TRAINING:
+				var row := _row(box)
+				_text(row,K.WALKS.line(id),19).size_flags_horizontal = SIZE_EXPAND_FILL
+				var result := "%.2f%%" % (R.best(id)/100.0) if R.book().has(id) else "—"
+				_text(row,result,19,GOLD,true).horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_button(box,"back",K.line("back"),_back)
+	_focus(["city","work","money"][tab])
+
+
+func _show_bests(i: int) -> void:
+	var prior := get_node_or_null("Scores")
+	if prior:
+		remove_child(prior)
+		prior.queue_free()
+	var panel := PanelContainer.new()
+	panel.name = "Scores"
+	UIStyle.beat_panel(panel,Color(BRAND.INK,.93),Vector4(26,24,26,24))
+	add_child(panel)
+	_position(panel,.034,.12,.50,.88)
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation",12)
+	panel.add_child(box)
+	var city := GUIDE.CITY.line(GUIDE.CITY.IDS[i])
+	var title := GUIDE.CITY.line(GUIDE.CITY.IDS[i]+"Game")
+	_text(box,city+"   /   "+title,24,TEXT,true)
+	var art := _picture(box,ImageRegistry.load_texture(ImageRegistry.get_background(GUIDE.CITY.BG[i])))
+	art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	art.custom_minimum_size.y = 186
+	art.size_flags_vertical = SIZE_EXPAND_FILL
+	for level in range(-1,3):
+		var row := _row(box)
+		var cells := [GUIDE.CITY.line("stage"),GUIDE.CITY.line("best"),K.WALKS.line(R.METRICS[i])]
+		if i != 0: cells[2] += " · "+K.WALKS.line("time")
+		if level >= 0:
+			var score := GUIDE.CITY.best(i,level)
+			cells = ["%02d" % (level+1),str(score) if score > 0 else "—",R.label(i,R.personal(i,level))]
+		for j in 3:
+			var cell := _text(row,cells[j],17 if level < 0 else 20,GOLD if level < 0 else TEXT,level >= 0)
+			cell.size_flags_horizontal = SIZE_EXPAND_FILL
+			cell.size_flags_stretch_ratio = [1.0,1.4,2.5][j]
+			if j > 0: cell.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		if level < 2: box.add_child(HSeparator.new())
 
 
 func _dress() -> void:
@@ -406,6 +487,7 @@ func _keep() -> void:
 
 
 func _caption(id: String) -> String:
+	if id in K.WALKS.CARDS: return K.WALKS.line(id)
 	return K.line(id) if id in K.SUBJECTS or id=="seoulMap" else K.PRINTS.label(id+"Title")
 
 

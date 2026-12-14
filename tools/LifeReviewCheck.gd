@@ -27,6 +27,7 @@ func _ready() -> void:
 	_check_paths()
 	_check_fifth()
 	_check_seoul()
+	_check_outing_records()
 	await _release_audio_for_exit()
 	for failure in _failures: push_error(failure)
 	if _failures.is_empty():
@@ -364,10 +365,15 @@ func _check_seoul() -> void:
 			game.start()
 			game.start()
 			if index==3:
+				game.confirm()
+				_expect(game.cancel_pick() and game.step == 0,"cancel selected tile")
 				for cell in 9:
-					if game.solution & (1<<cell):
+					if game.tiles[cell] != cell:
 						game.cursor = cell
 						game.confirm()
+						game.cursor = game.tiles.find(cell)
+						game.confirm()
+				_expect(game.step == game.total,"wrong minimum swap count")
 			else:
 				for action in game.total:
 					if index==0:
@@ -380,6 +386,8 @@ func _check_seoul() -> void:
 						game.confirm()
 			game.confirm()
 			_expect(not game.active and scores==[100],"unsolvable or duplicate finish %d/%d" % [index,level])
+			_expect(CITY.record(index,level,100,game.attempt),"save a clean completion")
+			_expect(CITY.R.personal(index,level) == game.attempt,"lost personal result")
 			game.free()
 			_expect(CITY.record(index,level,100) and CITY.record(index,level,40) and CITY.best(index,level)==100,"high score overwritten")
 			_expect(CITY.rank_count(index)==level+1 and CITY.stamps()==index+1,"level or stamp count")
@@ -419,3 +427,97 @@ func _check_seoul() -> void:
 		GameState.flags["daeun_let_her_go" if pid=="daeun" else "jiyeon_left"] = true
 		_expect(KEEPSAKES.partner()=="" and KEEPSAKES.memory(pid,looks[0]).is_empty(),"stale relationship")
 	print("SEOUL_CHECKED stages=12 photos=16 poses=24")
+
+
+func _check_outing_records() -> void:
+	reset_life(121)
+	var before: float = GameState.money
+	for lang in ["ko","en","ja","zh-CN","zh-TW"]:
+		LocaleManager.set_language(lang)
+		for id in CITY.M.CARDS:
+			for key in ["","Ask","a","b","aEnd","bEnd"]:
+				_expect(not CITY.M.line(id+key).is_empty(),"missing outing text "+id+key)
+			if id == "noodle": continue
+			for pid in ["jiyeon","daeun"]:
+				_expect(not CITY.M.line(id+pid).is_empty(),"missing date "+id+pid)
+				if CITY.M.CARDS.find(id) < 8:
+					for option in ["a","b"]:
+						_expect(not CITY.M.line(id+pid+option).is_empty(),"missing reaction")
+						_expect(not CITY.M.line(id+option+"Again").is_empty(),"missing echo")
+	LocaleManager.set_language("ko")
+	for y in 5:
+		for month in range(1,13):
+			var w := y*48+4*month
+			_expect(CITY.M.unlocked(w)==2*y,"early destination")
+			var season := ["steam","steam","picnic","picnic","picnic","cycle","cycle","cycle","spark","spark","spark","steam"][month-1] as String
+			_expect(CITY.M.season(w)==season,"wrong month")
+	GameState.flags[CITY.WALKS] = {"112":{"market":true,"mail_":"a","mail_daeun":"b"},"116":{"market":true}}
+	GameState.flags[CITY.BOOK] = {"116":{"market":3500},"120":{"market":3500}}
+	_expect(CITY.visits(2,120)==3 and CITY.expenses(113,121)==7000,"free visit or legacy receipt duplicated")
+	_expect(CITY.earlier("mail",120,"")=="a" and CITY.earlier("mail",120,"daeun")=="b" and CITY.earlier("mail",112,"")=="","crossed memories")
+	_expect(not CITY.remember("market",116) and not CITY.remember("mail",120,"jiyeon","b"),"stale visit or absent date")
+	GameState.flags["jiyeon_romance_started"] = true
+	GameState.flags["arc_y3_jiyeon_departure_seen"] = true
+	_expect(CITY.companion().is_empty(),"long distance date")
+	GameState.flags["arc_jiyeon_year5_return_seen"] = true
+	_expect(CITY.companion()=="jiyeon","return date missing")
+	for id in CITY.M.CARDS:
+		_expect(KEEPSAKES.keep_card(id) and KEEPSAKES.keep_card(id) and KEEPSAKES.album().count(id)==1,"duplicate card")
+		var art := KEEPSAKES.picture(id) as AtlasTexture
+		_expect(art != null and art.region.size.x <= 768 and art.region.size.y <= 512 and art.filter_clip,"sheet leak")
+	_expect(KEEPSAKES.pin("mail") and not KEEPSAKES.keep_card("other"),"invalid card")
+	var game := TRIP_GAME.new()
+	add_child(game)
+	game.setup(0,3)
+	game.start()
+	var result := []
+	game.scored.connect(func(points: int): result.append(points))
+	for tick in 300:
+		game.lane = game.order[0]
+		game.progress = 1.0
+		game._process(0.0)
+	game.lane = (game.order[0]+1)%3
+	game.progress = 1.0
+	game._process(0.0)
+	_expect(result==[300] and game.order.size()==4,"endless ride, wrong gate count or unbounded memory")
+	game.free()
+	game = TRIP_GAME.new()
+	add_child(game)
+	game.setup(2,2)
+	game.start()
+	game.assist()
+	for step in game.total:
+		game.lane = game.order[step]
+		game.confirm()
+	_expect(not game.active and game.attempt.is_empty(),"aided record")
+	game.free()
+	var clean := CITY.R.personal(3,0)
+	_expect(not CITY.R.beats(3,0,{"value":3,"ms":1}) and not CITY.R.beats(3,0,{"value":1,"ms":1}),"wrong swap direction")
+	_expect(not CITY.R.beats(3,0,{"value":2,"ms":clean.ms+1}),"slower time")
+	_expect(CITY.R.beats(3,0,{"value":2,"ms":clean.ms-1}) if clean.ms>1 else true,"faster time")
+	_expect(not CITY.R.beats(1,0,{"value":10001,"ms":1}),"invalid precision")
+	GameState.flags["dispatch_cover"] = {"1":[{"kind":"day","sorted":4,"returns":0},{"kind":"delivery","sorted":2,"returns":0}],
+		"3":[{"kind":"store","sorted":5,"returns":0},{"kind":"store","sorted":5,"returns":1}],
+		"4":[{"kind":"store","sorted":4,"returns":0}],"5":[{"kind":"store","sorted":4,"returns":0},{"kind":"store","sorted":4,"returns":0}]}
+	_expect(CITY.R.shifts(4).get("store")==2 and CITY.R.shifts(5).get("store")==3,"shift ordering, break or future")
+	var peaks := {"distance":300}
+	CITY.R.visit(peaks,"trading",{"rounds":4,"trade_book":{"orders":[{"side":"buy","profit":5000},{"side":"sell","profit":2000,"cost_estimated":true},{"side":"sell","profit":1000,"cost_estimated":false},{"side":"sell","profit":-30}]}})
+	CITY.R.visit(peaks,"race",{"rounds":0,"net":600})
+	CITY.R.visit(peaks,"holdem",{"rounds":1,"net":-60})
+	CITY.R.visit(peaks,"casino",{"rounds":4,"net":5000,"table_peaks":{"blackjack":900,"slot":100}})
+	_expect(CITY.R.merge(peaks) and CITY.R.merge({"trading":500,"slot":50,"distance":250}),"personal best write")
+	_expect(CITY.R.training("resume",7,12) and CITY.R.training("resume",0,12) and CITY.R.training("interview",0,15),"training record")
+	_expect(not CITY.R.training("resume",16,15) and not CITY.R.training("other",1,2),"invalid training")
+	GameState.flags["dispatch_cover"]["1"][0]["crew"] = {"cash":32000,"invest":17000}
+	_expect(CITY.R.merge(CITY.R.shifts(4)) and CITY.R.best("crew")==32000,"crew cash")
+	var prior := CITY.R.book().duplicate(true)
+	reset_life(5)
+	MetaProgression.load_meta()
+	# JSON has a single number type. Compare the full roundtrip as JSON numbers.
+	_expect(JSON.parse_string(JSON.stringify(prior)) == CITY.R.book(),"changed all-time records on disk")
+	_expect(CITY.R.best("slot")==100 and CITY.R.best("blackjack")==900 and not CITY.R.best("race") and not CITY.R.best("holdem"),"merged or empty wins")
+	_expect(CITY.R.best("trading")==1000 and CITY.R.best("distance")==300 and CITY.R.personal(3,0)==clean,"rollback after replay")
+	_expect(KEEPSAKES.pinned()=="mail" and CITY.visits(2,120)==0 and CITY.earlier("mail",120,"")=="","carried run visit")
+	_expect(GameState.turn==5 and GameState.money==before,"record affected wallet or turn")
+	_expect(CITY.R.best("resume")==5833 and CITY.R.book().has("interview") and CITY.R.best("interview")==0,"training best changed")
+	print("OUTING_RECORDS_OK locales=5 months=60 cards=16 endless=300 personal=12")

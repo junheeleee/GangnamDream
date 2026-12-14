@@ -37,14 +37,14 @@
     "heavy": 3.0,
     "severe": null
   },
-  "inventory_count": 385,
+  "inventory_count": 389,
   "counts": {
     "1080p": {
       "CG": {
         "native": 0,
         "light": 95,
         "medium": 0,
-        "heavy": 13,
+        "heavy": 17,
         "severe": 6
       },
       "Portrait": {
@@ -68,7 +68,7 @@
         "light": 0,
         "medium": 0,
         "heavy": 95,
-        "severe": 19
+        "severe": 23
       },
       "Portrait": {
         "native": 45,
@@ -3859,6 +3859,74 @@
       "kind": "CG",
       "ids": [
         "objects"
+      ],
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "scale": {
+        "1080p": 2.533,
+        "4k": 5.066
+      },
+      "band": {
+        "1080p": "heavy",
+        "4k": "severe"
+      }
+    },
+    "assets/cg/life/outing_city.png": {
+      "kind": "CG",
+      "ids": [
+        "outing_city"
+      ],
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "scale": {
+        "1080p": 2.533,
+        "4k": 5.066
+      },
+      "band": {
+        "1080p": "heavy",
+        "4k": "severe"
+      }
+    },
+    "assets/cg/life/outing_han.png": {
+      "kind": "CG",
+      "ids": [
+        "outing_han"
+      ],
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "scale": {
+        "1080p": 2.533,
+        "4k": 5.066
+      },
+      "band": {
+        "1080p": "heavy",
+        "4k": "severe"
+      }
+    },
+    "assets/cg/life/outing_north.png": {
+      "kind": "CG",
+      "ids": [
+        "outing_north"
+      ],
+      "width": 1536,
+      "height": 1024,
+      "alpha": false,
+      "scale": {
+        "1080p": 2.533,
+        "4k": 5.066
+      },
+      "band": {
+        "1080p": "heavy",
+        "4k": "severe"
+      }
+    },
+    "assets/cg/life/outing_south.png": {
+      "kind": "CG",
+      "ids": [
+        "outing_south"
       ],
       "width": 1536,
       "height": 1024,

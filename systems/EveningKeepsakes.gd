@@ -2,6 +2,7 @@ extends RefCounted
 ## Optional time on a closed month's receipt. Photos store a crop, never a
 ## screenshot, a resource path from disk or a copy of the live game state.
 const TEXT := preload("res://locale/evening.json")
+const WALKS := preload("res://systems/SeoulMemories.gd")
 const PRINTS := preload("res://systems/LifePrints.gd")
 const FLOW := preload("res://systems/FullStoryFlow.gd")
 const KEY := "evening_album"
@@ -58,10 +59,25 @@ static func album() -> Array[String]:
 	var collection := walk_ids()
 	collection.append_array(PRINTS.earned())
 	if state().get("seoul_postcard",false) == true: collection.append("seoulMap")
+	var cards: Variant = state().get(WALKS.COLLECTION)
+	if cards is Array:
+		for id in WALKS.CARDS:
+			if id in cards: collection.append(id)
 	return collection
 
 
+static func keep_card(id: String) -> bool:
+	if id not in WALKS.CARDS: return false
+	if id in album(): return true
+	var next := state().duplicate(true)
+	var cards: Array = next.get(WALKS.COLLECTION,[]) if next.get(WALKS.COLLECTION) is Array else []
+	cards.append(id)
+	next[WALKS.COLLECTION] = cards
+	return _store(next)
+
+
 static func picture(id: String) -> Texture2D:
+	if id in WALKS.CARDS: return WALKS.picture(id) if id in album() else null
 	if id == "seoulMap" and id in album(): return ImageRegistry.load_texture(ImageRegistry.get_background("trip_map"))
 	if id in PRINTS.earned(): return PRINTS.picture(id)
 	if id not in walk_ids(): return null
@@ -260,8 +276,12 @@ static func buy(pid: String, id: String, week: int) -> bool:
 
 
 static func can_spend(week: int) -> bool:
+	return week < FLOW.last_turn() and open_receipt(week)
+
+
+static func open_receipt(week: int) -> bool:
 	var f: Dictionary = GameState.flags
-	return GameState.turn == week + 1 and week % 4 == 0 and week >= 4 and week < FLOW.last_turn() \
+	return GameState.turn == week + 1 and week % 4 == 0 and week >= 4 and week <= FLOW.last_turn() \
 			and not f.has("full_story_calendar_save_pending") and FLOW.valid_session() \
 			and int(f.get("full_story_month_cash_view",{}).get("pending",{}).get("closing_turn",0)) == week
 

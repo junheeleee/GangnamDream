@@ -30,6 +30,8 @@ var session: Control
 var buttons := {}
 var entry_cash := 0.0
 var entry_week := 0
+const RECORDS := preload("res://systems/SeoulRecords.gd")
+var pending_records := {}
 var pending_awards: Array[String] = []
 var visit_number := 0
 var owns_pause := false
@@ -411,9 +413,13 @@ func commit_awards() -> void:
 	for id in pending_awards:
 		MetaProgression.unlock_achievement(id)
 	pending_awards.clear()
+	if RECORDS.merge(pending_records):
+		pending_records.clear()
+	else: save_warning.show()
 
 
 func _post_visit(key: String, result: Dictionary) -> void:
+	RECORDS.visit(pending_records,key,result)
 	var venue := str(SETTLEMENT.FREE_VENUES.get(key, "trading_floor"))
 	var prize := preload("res://systems/EveningKeepsakes.gd").visit_award(venue, result)
 	if not prize.is_empty() and prize not in pending_awards:

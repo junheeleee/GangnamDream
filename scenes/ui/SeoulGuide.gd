@@ -4,6 +4,8 @@ extends Control
 signal leave
 signal photo_requested(index: int)
 const CITY := preload("res://systems/SeoulOuting.gd")
+const M := CITY.M
+const R := CITY.R
 const PLAY := preload("res://scenes/ui/SeoulChallenge.gd")
 const K := preload("res://systems/EveningKeepsakes.gd")
 const INK := Color("141619")
@@ -17,6 +19,10 @@ var origin := -1
 var mode := ""
 var tier := 0
 var dish := ""
+var outing := ""
+var together := ""
+var invitation := 0
+var recipe := ""
 var items := {}
 var preview: TextureRect
 var title: Label
@@ -55,7 +61,7 @@ func _reset(next: String) -> void:
 	base.color = INK
 	add_child(base)
 	base.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
-	if next != "map":
+	if next not in ["map","list","outing"]:
 		var art := _art(self,CITY.BG[district])
 		art.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 		var shade := ColorRect.new()
@@ -133,11 +139,15 @@ func _panel() -> VBoxContainer:
 	return box
 
 
-func _map() -> void:
-	_reset("map")
+func _end_trip() -> void:
 	if trip_open:
 		BGMPlayer.set_ambience(ambiance)
 		trip_open = false
+
+
+func _map() -> void:
+	_reset("map")
+	_end_trip()
 	var paper := _art(self,"trip_map")
 	paper.modulate = Color(.74,.74,.74)
 	paper.stretch_mode = TextureRect.STRETCH_SCALE
@@ -155,7 +165,8 @@ func _map() -> void:
 	_anchor(foot,Vector4(.035,.887,.57,.98))
 	var box := _panel()
 	preview = _art(box,"")
-	preview.custom_minimum_size.y = 190
+	box.add_theme_constant_override("separation",9)
+	preview.custom_minimum_size.y = 153
 	title = _label(box,"",32,CREAM,true)
 	line = _label(box,"",20)
 	line.custom_minimum_size.y = 68
@@ -163,7 +174,13 @@ func _map() -> void:
 	note = _label(box,CITY.line("complete" if CITY.stamps()==4 else "collect"),17,GRAY)
 	note.custom_minimum_size.y = 53
 	_button(box,"travel",CITY.line("go"),_arrive,true)
+	_button(box,"more",M.line("more")+"    %d / 8" % M.unlocked(week),_list)
 	_button(box,"home",CITY.line("home"),_back)
+	for id in ["travel","more","home"]:
+		var idx := ["travel","more","home"].find(id)
+		var btn: Button = items[id]
+		btn.focus_neighbor_top = btn.get_path_to(items[["travel","travel","more"][idx]])
+		btn.focus_neighbor_bottom = btn.get_path_to(items[["more","home","home"][idx]])
 	for i in 4:
 		var pos: Vector2 = CITY.MARKS[i]
 		var key: String = CITY.IDS[i]
@@ -187,7 +204,7 @@ func _map() -> void:
 
 
 func _configure_return() -> void:
-	for id in ["travel","home"]:
+	for id in ["travel","more","home"]:
 		var btn: Button = items[id]
 		btn.focus_neighbor_left = btn.get_path_to(items[CITY.IDS[district]])
 
@@ -237,11 +254,11 @@ func _visit(i: int,focus := "play") -> void:
 	var key: String = CITY.IDS[i]
 	var box := _panel()
 	_label(box,CITY.line(key),34,CREAM,true)
-	var returned := CITY.visits(i,week-1) > 0
-	var detail := key+("Return" if returned else ("Master" if CITY.rank_count(i) == 3 else "First"))
+	box.add_theme_constant_override("separation",9)
+	var saved := CITY.walked(key,week) or CITY.remember(key,week)
 	var paid := CITY.bought(i,week)
-	if paid: detail = (CITY.meal(week) if i == CITY.MARKET else key)+"Bought"
-	_label(box,CITY.line(detail),20)
+	_label(box,CITY.arrival(i,week),20)
+	if not saved and K.open_receipt(week): _label(box,K.line("error"),17,GOLD)
 	_label(box,CITY.line("cash")+"     "+LocaleManager.format_whole_won(roundi(GameState.get_available_cash())),18,GOLD)
 	var passed := CITY.rank_count(i)
 	var activity := CITY.line(key+"Game")
@@ -254,6 +271,8 @@ func _visit(i: int,focus := "play") -> void:
 		_button(box,"shop",caption,_menu)
 	else:
 		_button(box,"shop",CITY.line(key+"Treat")+"    "+("✓" if paid else price),_shop)
+	var id := M.local_card(i,week)
+	_button(box,"walk",("✓  " if id in K.album() else "")+M.line(id)+"   ·   "+CITY.line("marketFree"),_out.bind(id))
 	_button(box,"view",CITY.line("view"),_view)
 	_button(box,"back",CITY.line("map"),_map)
 	items[focus].grab_focus()
@@ -294,6 +313,28 @@ func _select_dish(id: String) -> void:
 
 
 func _shop() -> void:
+	recipe = ""
+	if district == 0 and not CITY.bought(0,week):
+		_reset("kitchen")
+		_postcard("noodle")
+		var box := _panel()
+		_label(box,CITY.line("riverTreat"),30,CREAM,true)
+		_label(box,M.line("noodleAsk"),20)
+		_label(box,CITY.line("cash")+"    "+LocaleManager.format_whole_won(roundi(GameState.get_available_cash())),18,GOLD)
+		for texture in ["a","b"]:
+			_button(box,texture,M.line("noodle"+texture),_cook.bind(texture))
+		_button(box,"back",K.line("back"),_back)
+		items.a.grab_focus()
+		return
+	_checkout()
+
+
+func _cook(texture: String) -> void:
+	recipe = texture
+	_checkout()
+
+
+func _checkout() -> void:
 	var key: String = CITY.IDS[district]
 	if district == CITY.MARKET:
 		if CITY.bought(district,week): dish = CITY.meal(week)
@@ -307,10 +348,17 @@ func _shop() -> void:
 	var cash := roundi(GameState.get_available_cash())
 	_label(box,CITY.line(key+"Treat"),28,CREAM,true)
 	if CITY.bought(district,week):
-		_label(box,CITY.line(key+"Bought"),20)
+		if district == 0:
+			_postcard("steam")
+			if CITY.receipt(week).get("recipe") in ["a","b"]:
+				_label(box,M.line("kept") if K.keep_card("noodle") else K.line("error"),17,GOLD)
+		_label(box,CITY.arrival(district,week),20)
 		_label(box,CITY.line("paid")+"    "+LocaleManager.format_whole_won(amount),18,GOLD)
 		_label(box,CITY.line("cash")+"    "+LocaleManager.format_whole_won(cash),18)
 	else:
+		if district == 0:
+			_postcard("noodle")
+			_label(box,M.line("noodle"+recipe),21,GOLD)
 		_label(box,CITY.line(key+"Offer"),20)
 		_label(box,CITY.line("cash")+"    "+LocaleManager.format_whole_won(cash),18)
 		_label(box,CITY.line("cost")+"    −"+LocaleManager.format_whole_won(amount),20)
@@ -324,7 +372,7 @@ func _shop() -> void:
 
 
 func _pay() -> void:
-	if CITY.purchase(district,week,dish if district == CITY.MARKET else ""):
+	if CITY.purchase(district,week,dish if district == CITY.MARKET else "",recipe):
 		AudioManager.play("buy",-6)
 		_shop()
 	else: note.text = K.line("error")
@@ -338,22 +386,30 @@ func _levels() -> void:
 	_label(box,CITY.line(key+"Help"),20)
 	_label(box,CITY.line("rules"),18,GOLD)
 	var passed := CITY.rank_count(district)
+	box.add_theme_constant_override("separation",8)
+	_label(box,M.line(R.METRICS[district]),17,GOLD)
 	for i in 3:
 		var best := CITY.best(district,i)
 		var prefix := "%d%s" % [i+1,CITY.line("stage")] if LocaleManager.language=="ko" else "%s %d" % [CITY.line("stage"),i+1]
+		if district == 0: prefix = M.line("course"+str(i))
 		var caption := prefix+"    ·    "+(CITY.line("locked") if i>passed else CITY.line("best")+"  "+str(best))
 		var btn := _button(box,"level"+str(i),caption,_challenge.bind(i))
 		btn.disabled = i>passed
+		var attempt := R.personal(district,i)
+		if not attempt.is_empty(): _label(box,M.line("personal")+"    "+R.label(district,attempt),17,GRAY)
+	if district == 0 and passed == 3:
+		_button(box,"marathon",M.line("distance")+"    ·    "+str(R.best("distance")),_challenge.bind(3),true)
 	_button(box,"back",K.line("back"),_back)
 	items["level"+str(mini(passed,2))].grab_focus()
 
 
 func _challenge(level: int) -> void:
+	if level == 3 and (district != 0 or CITY.rank_count(0) < 3): return
 	tier = level
 	_reset("challenge")
 	var key: String = CITY.IDS[district]
 	var box := _panel()
-	_label(box,CITY.line(key+"Game")+"    /    "+str(level+1),27,CREAM,true)
+	_label(box,M.line("distance") if level == 3 else CITY.line(key+"Game")+"    /    "+str(level+1),27,CREAM,true)
 	_label(box,CITY.line(key+"Help"),19)
 	counter = _label(box,"",21,GOLD,true)
 	stage = PLAY.new()
@@ -361,7 +417,7 @@ func _challenge(level: int) -> void:
 	_anchor(stage,Vector4(.032,.193,.55,.77))
 	stage.setup(district,tier)
 	stage.changed.connect(_scoreboard)
-	stage.scored.connect(_result)
+	stage.scored.connect(_marathon_result if stage.marathon else _result)
 	note = _label(box,"",17,GRAY)
 	_button(box,"start",CITY.line("start"),_start,true)
 	var keys := _row(box)
@@ -395,8 +451,16 @@ func _scoreboard() -> void:
 	items.left.visible = district != 1
 	items.right.visible = district != 1
 	items.help.visible = active and district >= 2
+	if stage.marathon:
+		counter.text = M.line("chain")+"   "+str(stage.step)
+		note.text = M.line("longRide")+"\n"+M.line("personal")+"   "+str(R.best("distance"))
+		return
 	note.text = CITY.line("hints" if district>=2 else "rules")
 	counter.text = CITY.line("moves")+"   "+str(stage.step) if district==3 else "%02d / %02d      ·      %s    %d" % [stage.step,stage.total,CITY.line("score"),roundi(stage.points/float(maxi(1,stage.step)))]
+	if district == 3:
+		counter.text += " / %d" % stage.total
+		if stage.peek: note.text = M.line("peek")
+		elif stage.held >= 0: note.text = M.line("swap")
 	if district != 3 and stage.step > 0:
 		counter.text += "     (+%d)" % stage.previous
 
@@ -420,16 +484,39 @@ func _assist() -> void:
 	stage.assist()
 
 
+func _marathon_result(gates: int) -> void:
+	var old := R.best("distance")
+	var ok := R.merge({"distance":gates})
+	_reset("result")
+	var box := _panel()
+	_label(box,M.line("distance"),30,CREAM,true)
+	_label(box,M.line("new" if gates > old and ok else "this")+"   "+str(gates),32,GOLD,true)
+	_label(box,M.line("personal")+"   "+str(R.best("distance")) if ok else K.line("error"),19)
+	if ok and gates > old: AudioManager.play("success",-8)
+	_button(box,"again",CITY.line("again"),_challenge.bind(3),true)
+	_button(box,"visit",CITY.line("river"),_back)
+	items.again.grab_focus()
+
+
 func _result(points: int) -> void:
 	var before := CITY.stamps()
 	var old := CITY.best(district,tier)
-	var ok := CITY.record(district,tier,points)
+	var attempt := stage.attempt
+	var improved := R.beats(district,tier,attempt)
+	var assisted := stage.aided
+	var ok := CITY.record(district,tier,points,attempt)
 	_reset("result")
 	var box := _panel()
 	var win := points >= CITY.STAMP
 	_label(box,CITY.line(CITY.IDS[district]+"Game"),29,CREAM,true)
 	_label(box,"%d / 100" % points,38,GOLD,true)
 	_label(box,CITY.line("best")+"   "+str(CITY.best(district,tier)),20)
+	box.add_theme_constant_override("separation",9)
+	if assisted: _label(box,M.line("practice"),18,GRAY)
+	elif not attempt.is_empty():
+		_label(box,M.line(R.METRICS[district]),17,GRAY)
+		_label(box,M.line("new" if improved and ok else "this")+"    "+R.label(district,attempt),20,GOLD,true)
+		if not improved: _label(box,M.line("personal")+"    "+R.label(district,R.personal(district,tier)),17)
 	var feedback := "win" if win else "miss"
 	if ok and win:
 		AudioManager.play("success",-8)
@@ -437,6 +524,8 @@ func _result(points: int) -> void:
 		if before < 4 and CITY.stamps() == 4: feedback = "complete"
 		if tier == 2: _label(box,CITY.line(CITY.IDS[district]+"Master"),19)
 	_label(box,CITY.line(feedback) if ok else K.line("error"),19)
+	if district == 0 and tier == 2 and win and ok:
+		_button(box,"marathon",M.line("distance"),_challenge.bind(3),true)
 	if win and tier<2 and ok: _button(box,"next",CITY.line("next"),_challenge.bind(tier+1),true)
 	_button(box,"again",CITY.line("again"),_challenge.bind(tier))
 	_button(box,"visit",CITY.line(CITY.IDS[district]),_back)
@@ -448,12 +537,19 @@ func _back() -> void:
 	match mode:
 		"map": leave.emit()
 		"visit": _map()
+		"list": _map()
+		"outing":
+			if M.CARDS.find(outing) >= 8: _list()
+			else: _visit(district,"walk")
+		"kitchen": _visit(district,"shop")
 		"menu": _visit(district,"shop")
 		"shop":
-			if district == CITY.MARKET and not CITY.bought(district,week): _menu(dish)
+			if district == 0 and not CITY.bought(0,week): _shop()
+			elif district == CITY.MARKET and not CITY.bought(district,week): _menu(dish)
 			else: _visit(district,"shop")
 		"view": _visit(district,"view")
-		"challenge": _levels()
+		"challenge":
+			if not stage.cancel_pick(): _levels()
 		_: _visit(district)
 
 
@@ -492,3 +588,115 @@ func _input(event: InputEvent) -> void:
 				return
 		return
 	get_viewport().set_input_as_handled()
+
+
+func _postcard(id: String) -> void:
+	preview = _art(self,"")
+	preview.texture = M.picture(id)
+	preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_anchor(preview,Vector4(.034,.19,.556,.81))
+
+
+func _list() -> void:
+	_reset("list")
+	_end_trip()
+	var count := M.unlocked(week)
+	invitation = clampi(invitation,0,maxi(0,count-1))
+	var box := _panel()
+	box.add_theme_constant_override("separation",7)
+	_label(box,M.line("more"),30,CREAM,true)
+	_label(box,M.line("years"),18,GRAY)
+	_postcard(M.CARDS[8+invitation])
+	title = _label(self,"",31,CREAM,true)
+	_anchor(title,Vector4(.034,.08,.57,.175))
+	line = _label(self,"",19,GRAY)
+	_anchor(line,Vector4(.034,.82,.556,.97))
+	var album := K.album()
+	for year in 4:
+		_label(box,M.line("year") % (year+2),17,GOLD)
+		var row := _row(box)
+		for side in 2:
+			var idx := year*2 + side
+			var key: String = M.CARDS[8+idx]
+			var title_text := ("✓  " if key in album else "")+M.line(key)
+			var btn := _button(row,key,title_text,_out.bind(key))
+			btn.disabled = idx >= count
+			btn.focus_entered.connect(_preface.bind(idx))
+	_button(box,"back",CITY.line("map"),_back)
+	if count == 0:
+		title.text = M.line("year") % 2
+		line.text = M.line("coming")
+		items.back.grab_focus()
+	else:
+		items[M.CARDS[8+invitation]].grab_focus()
+
+
+func _preface(idx: int) -> void:
+	invitation = idx
+	var id: String = M.CARDS[8+idx]
+	preview.texture = M.picture(id)
+	title.text = M.line(id)
+	line.text = M.line(id+"Ask")
+
+
+func _out(id: String, pid := "") -> void:
+	var idx := M.CARDS.find(id)
+	if idx < 0 or idx == 4 or idx >= 8+M.unlocked(week): return
+	if idx < 8 and id != M.local_card(district,week): return
+	if pid != "" and pid != CITY.companion(): pid = ""
+	outing = id
+	together = pid
+	_reset("outing")
+	if idx >= 8:
+		trip_open = true
+		BGMPlayer.set_ambience("hangang" if id in ["yeouido","jamsil"] else "street")
+	_postcard(id)
+	var box := _panel()
+	var key: String = CITY.IDS[district] if idx < 8 else ""
+	_label(box,(CITY.line(key)+"   /   " if key != "" else "")+M.line(id),27,CREAM,true)
+	var answer := CITY.choice(id,week,pid)
+	var prior := CITY.earlier(id,week,pid)
+	if pid != "":
+		var row := _row(box)
+		var face := _art(row,"")
+		face.custom_minimum_size = Vector2(114,161)
+		face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		# Use the story coat for a winter outing until the player picks a look.
+		# This never grants the matching item in the couple's wardrobe.
+		var look := K.selected(pid)
+		if M.season(week) == "steam" and not K.state().has(pid):
+			look = pid+"_first_snow"
+		face.texture = ImageRegistry.load_texture(ImageRegistry.get_portrait_for_turn(look,week))
+		var words := VBoxContainer.new()
+		words.size_flags_horizontal = SIZE_EXPAND_FILL
+		words.alignment = BoxContainer.ALIGNMENT_CENTER
+		row.add_child(words)
+		_label(words,M.line(pid),18,GOLD,true)
+		_label(words,M.line(id+pid+answer) if M.TEXT.data.has(id+pid+answer) else M.line(id+pid),19)
+	if answer.is_empty():
+		if prior != "":
+			_label(box,M.line(id+prior+"Again") if idx < 8 else M.line("last")+"   ·   "+M.line(id+prior),18,GOLD)
+		_label(box,M.line(id+"Ask"),20)
+		for pick in ["a","b"]:
+			_button(box,pick,M.line(id+pick),_decide.bind(pick))
+		note = _label(box,M.line("remember"),17,GRAY)
+	else:
+		_label(box,M.line(id+answer),18,GOLD)
+		_label(box,M.line(id+answer+"End"),21)
+
+		var kept := K.keep_card(id)
+		note = _label(box,M.line("kept") if kept else K.line("error"),17,GOLD)
+		if not kept: _button(box,"retry",CITY.line("again"),_out.bind(id,pid))
+	var partner := CITY.companion()
+	if partner != "":
+		_button(box,"invite",M.line("solo" if pid != "" else partner+"Invite"),_out.bind(id,"" if pid != "" else partner))
+	_button(box,"back",K.line("back"),_back)
+	items["a" if answer.is_empty() else "back"].grab_focus()
+
+
+func _decide(pick: String) -> void:
+	if not CITY.remember(outing,week,together,pick):
+		note.text = K.line("error")
+		return
+	AudioManager.play("ink_move",-7)
+	_out(outing,together)
