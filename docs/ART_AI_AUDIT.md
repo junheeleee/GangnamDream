@@ -707,3 +707,7 @@ Inventory: 157 CG / 109 portraits / 175 backgrounds / 441 total.
 - 관측 — M01~60 한국어 정적 글자 151410→151377, 규칙 연결 71→73, 구조 부채 목록 28→28. 모드 원화 목록 재생성. 심의 후보 ID·건수 변경 0. `SPEECH_REGISTER_AUDIT_OK events_ko=1841 events_en=1841`.
 - 미해결 — 중간 변경분 자동 선별 144개 중 89개 실행, 경로상 Godot 미탐지 55개 별도. 실패 15개 중 정적·모드·표면·볼륨·말투 5개 재검 통과. 번역·선물·자산·구형 코어 검사 10개 미통과. 위의 Godot 검증은 별도 격리 실행.
 - 다음 — 한 문단에 인용문과 서술이 섞인 장면의 읽기 호흡 및 대화 기록 표본. `arc_34_parents_visit` 본문 4번째 문단부터.
+
+### 대화와 원화 재검
+
+[~] 착수 — 844 C6 검증 10종·화자 전환·청자 표정·원화 점검. 만지는 파일: CLAUDE.md, docs/CODEX_QUEUE.md, docs/WORK_LOG.md, docs/queue_active/ORDER-844.md, docs/ART_AI_AUDIT.md, docs/STORY_CONSISTENCY_SYSTEM.md, tools/ja_translation_audit.py, tools/ja_translation_pipeline.py, tools/zh_translation_audit.py, tools/demo_core_loop_v2_audit.py, tools/gift_caption_locale_self_test.py, tools/chapter1_core_loop_v2_causal_ledger_check.py, tools/wealth_milestone_log_audit.py, tools/full_body_translation_scope.py, tools/full_game_localization.py, content/meta/full_game_localization.json, content/meta/demo_localization_scope.json, locale/ui_ja.json, locale/ui_zh-CN.json, locale/ui_zh-TW.json, content/meta/story_rules.json, scenes/StoryMode.gd, scenes/fx/StoryEnsemble.gd, tools/story_consistency_audit.py, tools/StoryPresenceCheck.gd, tools/StoryDialogueHistoryCheck.gd, tools/full_game_volume_baseline.json, tools/art_resolution_baseline.json, assets/mod_asset_manifest.json, docs/MODDING.md, docs/CONTENT_RATING_INVENTORY.md, content/meta/release_content_inventory.json (원화·언어별 본문은 판독 후 경로 추가)
