@@ -9320,7 +9320,7 @@ func _next_arc_id(
 			and f.get("daeun_married", false) \
 			and f.get("arc_daeun_wedding_day_seen", false) \
 			and f.get("used_daeun_as_means", false) \
-			and not f.get("daeun_divorced", false) \
+			and not VISITS.daeun_ended() \
 			and not f.get("arc_daeun_final_choice_seen", false):
 		return "arc_daeun_final_choice"
 	# ── 다은 05 — 기다려달라 한 뒤 이별 ──
@@ -12886,11 +12886,11 @@ func _month_narration() -> String:
 		return moral_perception
 
 	# ── 관계 아크 ──────────────────────────────────
-	if f.get("daeun_romance_started", false):
+	if VISITS.local_partner(VISITS.evening())=="daeun":
 		if m in [12, 1, 2]:
 			return _tr("다은이 따뜻한 국을 끓여줬다. 이 겨울은 작년보다 따뜻하다.", "Daeun made me warm soup. This winter is warmer than last year's.")
 		return _tr("다은이 있다. 오늘 그것만으로 충분한 날이었다.", "Daeun is here. Today, that alone was enough.")
-	if f.get("daeun_together_path", false):
+	if f.get("daeun_together_path", false) and not VISITS.daeun_ended():
 		return _tr("다은이 생각난다. 연락하지 않아도 잘 있는지 알 것 같은 사람.", "Daeun comes to mind. The kind of person you know is doing fine without checking.")
 	if f.get("startup_exit", false):
 		return _tr("한 번은 해냈다. 그게 자신감이 됐다.", "I pulled it off once. That became confidence.")

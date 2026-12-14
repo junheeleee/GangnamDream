@@ -187,6 +187,17 @@ func _other_people() -> void:
 	_expect(MV.history("daeun",172).size()==1 and MV.offer("daeun",172)=="","repeated lunch")
 	GameState.flags.month_visits["168"]["jiyeon"]={"page":"lunch","action":"lunch"}
 	_expect(MV.history("jiyeon",172).is_empty(),"crossed threads")
+	LocaleManager.set_language("ko")
+	GameState.flags={"daeun_romance_started":true, "daeun_together_path":true}
+	GameState.current_job={"id":"job_03"}
+	GameState.money=1000000
+	GameState.mental=95
+	var present: String=mg._month_narration()
+	_expect(present.contains("다은"),"missing local partner line")
+	GameState.flags.arc_daeun_hometown_1_seen=true
+	_expect(mg._month_narration()!=present,"presence while away")
+	GameState.flags.daeun_divorced=true
+	_expect(not mg._month_narration().contains("다은"),"former partner in room")
 	var copy:=GameState.flags.duplicate(true)
 	for customer in MV.PEOPLE: SV.channel(customer,168)
 	_expect(copy==GameState.flags,"read modified facts")
