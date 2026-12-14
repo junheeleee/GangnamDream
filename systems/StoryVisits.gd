@@ -105,15 +105,18 @@ static func busan(week: int) -> bool:
 
 
 static func hometown(week: int) -> bool:
-	if GameState.flags.get("arc_daeun_hometown_2_seen",false) or when("arc_daeun_hometown_table_decision")>0:
+	# The trip starts on the train. Both versions of the family dinner
+	# converge on the same night bus, after the last choice at the table.
+	var departure := when("arc_daeun_hometown_1")
+	var home := when("arc_daeun_hometown_table_decision")
+	if home > 0 and home <= week:
 		return false
-	if GameState.flags.get("arc_daeun_hometown_1_seen",false): return true
-	var departed := when("arc_y3_daeun_hometown_departure")
-	if departed<=0 or week<departed: return false
-	# Open ticket. Only a subsequent scene in Seoul places her back there.
-	for id in ["arc_daeun_year4_together","arc_daeun_year4_quiet","arc_daeun_our_home","arc_daeun_proposal_answer","arc_daeun_wedding_day"]:
-		if when(id)>departed: return false
-	return true
+	if home == 0 and GameState.flags.get("arc_daeun_hometown_2_seen", false):
+		return false
+	if departure > 0:
+		return departure <= week
+	# Old saves may retain only the flags after history trimming.
+	return GameState.flags.get("arc_daeun_hometown_1_seen", false)
 
 
 static func channel(pid: String, week: int) -> String:
@@ -135,8 +138,7 @@ static func channel(pid: String, week: int) -> String:
 			if daeun_ended(): return ""
 			if not (daeun_live() or any_flag(["daeun_close_bond","daeun_chose_her","daeun_together_path"]) and known): return ""
 			if hometown(week):
-				if chose("arc_y3_daeun_hometown_departure")==2: return ""
-				return "phone"
+					return "phone"
 			if stage in ["uncertain","wary","distant"]: return "phone"
 		"father":
 			if stage=="passed" or any_flag(["father_passed","arc_father_passing_seen"]): return ""

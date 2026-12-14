@@ -120,6 +120,16 @@ func _scenarios() -> void:
 	_expect(CITY.companion(168)=="" and MV.offer("daeun",168)=="daeunPhone","away Daeun")
 	GameState.flags.arc_daeun_hometown_2_seen=true
 	_expect(CITY.companion(172)=="daeun","home Daeun")
+	GameState.call("_restore_serialized_snapshot_exact", seed_state.duplicate(true))
+	GameState.flags.daeun_romance_started = true
+	_pick(122, "arc_daeun_hometown_1", 0)
+	_expect(not SV.hometown(121) and SV.hometown(122), "train week")
+	_pick(123, "arc_daeun_hometown_2", 0)
+	_expect(SV.hometown(123) and CITY.companion(123) == "", "still at the table")
+	_pick(123, "arc_daeun_hometown_table_hands", 0)
+	_pick(123, "arc_daeun_hometown_table_decision", 1)
+	_expect(SV.hometown(122) and not SV.hometown(123), "night bus timing")
+	_expect(CITY.companion(124) == "daeun", "after night bus")
 	for key in GameState.DAEUN_CHOICE_SEPARATION_FLAGS+SV.DA_END:
 		GameState.flags[key]=true
 		_expect(CITY.companion()=="" and MV.offer("daeun",172)=="" and not PATHS._active("daeun"),"separation "+key)

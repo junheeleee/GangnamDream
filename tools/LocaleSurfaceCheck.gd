@@ -13,6 +13,9 @@ func _ready() -> void:
 	await _check_opening_cinematic()
 	LocaleManager.set_language("ko")
 	_check_korean_names()
+	BGMPlayer.stop()
+	await AudioManager.drain_pending_timers_for_exit()
+	await get_tree().create_timer(0.25, true, false, true).timeout
 	if _failures.is_empty():
 		print("LOCALE_SURFACE_CHECK_OK")
 		get_tree().quit(0)
@@ -28,19 +31,24 @@ func _check_start_menu() -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
 	var text := _collect_text(menu)
-	for expected in ["Continue", "New Story", "Load Game", "Options", "Kim Minjun, 33."]:
+	for expected in ["Continue", "New Story", "Load Game", "Options", "START" if ControllerHints.is_pad_active() else "PRESS ANY KEY"]:
 		if expected not in text:
 			_failures.append("StartMenu missing English text: %s" % expected)
-	for forbidden in ["새 이야기 시작", "이어하기", "난이도", "런 테마", "김민준, 33세"]:
+	for forbidden in ["새 이야기", "아무 키나 누르세요", "이어하기", "난이도", "런 테마", "김민준, 33세"]:
 		if forbidden in text:
 			_failures.append("StartMenu still shows Korean text: %s" % forbidden)
 	_assert_no_hangul("StartMenu visible text", text)
+	# The title no longer prints a biography. Check the actual New Story identity.
+	menu.call("_initialize_new_run_state", false)
+	if GameState.player_name != "Kim Minjun" or GameState.age != 33:
+		_failures.append("English New Story must start with Kim Minjun, age 33")
 	remove_child(menu)
 	menu.queue_free()
 
 func _check_opening_cinematic() -> void:
 	var packed := load("res://scenes/OpeningCinematic.tscn") as PackedScene
 	var scene := packed.instantiate()
+	scene.set("_qa_disable_autoplay", true)
 	add_child(scene)
 	await get_tree().process_frame
 	await get_tree().process_frame

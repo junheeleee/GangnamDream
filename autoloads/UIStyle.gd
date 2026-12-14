@@ -313,19 +313,19 @@ func btn_focus_style() -> StyleBoxFlat:
 ## Third-party notices are a dense legal surface, but they still belong to the
 ## shared Gangnam Ink material system. Keep their spacing and focus treatment
 ## here so the screen does not grow a private palette or theme vocabulary.
+func apply_padding(container: MarginContainer, sides: Vector4i) -> void:
+	container.add_theme_constant_override("margin_left", sides.x)
+	container.add_theme_constant_override("margin_top", sides.y)
+	container.add_theme_constant_override("margin_right", sides.z)
+	container.add_theme_constant_override("margin_bottom", sides.w)
+
 func apply_notice_margin(container: MarginContainer) -> void:
-	container.add_theme_constant_override("margin_left", 24)
-	container.add_theme_constant_override("margin_right", 24)
-	container.add_theme_constant_override("margin_top", 22)
-	container.add_theme_constant_override("margin_bottom", 22)
+	apply_padding(container, Vector4i(24, 22, 24, 22))
 
 func apply_notice_content_margin(container: MarginContainer) -> void:
 	# ScrollContainer does not inherit the outer panel's content margins. Keep
 	# section headings, rules, cards, and long legal copy clear of its focus frame.
-	container.add_theme_constant_override("margin_left", 16)
-	container.add_theme_constant_override("margin_right", 16)
-	container.add_theme_constant_override("margin_top", 10)
-	container.add_theme_constant_override("margin_bottom", 14)
+	apply_padding(container, Vector4i(16, 10, 16, 14))
 
 func apply_notice_spacing(container: Control, separation: int) -> void:
 	container.add_theme_constant_override("separation", separation)

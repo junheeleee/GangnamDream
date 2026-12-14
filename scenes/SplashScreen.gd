@@ -69,7 +69,7 @@ func _build_language_gate(saved_language: String = "") -> void:
 
 	var black := ColorRect.new()
 	black.set_anchors_preset(Control.PRESET_FULL_RECT)
-	black.color = Color("#050608")
+	black.color = Color(UIStyle.C_BG_BASE)
 	black.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_language_gate.add_child(black)
 
@@ -85,46 +85,36 @@ func _build_language_gate(saved_language: String = "") -> void:
 	var community_languages := LocaleManager.get_selectable_languages().filter(
 		func(code: String): return code in ["ja", "zh-CN", "zh-TW"])
 	panel.custom_minimum_size = Vector2(670, 420 if not community_languages.is_empty() else 330)
-	var panel_style := StyleBoxFlat.new()
-	panel_style.bg_color = Color("#0a0c11", 0.96)
-	panel_style.border_color = Color("#343b46")
-	panel_style.set_border_width_all(1)
+	var panel_style := UIStyle.beat_surface(UIStyle.Brand.INK, Vector4(46, 38, 46, 34))
+	panel_style.border_color = UIStyle.Brand.GOLD
 	panel_style.border_width_top = 3
-	panel_style.set_corner_radius_all(6)
-	panel_style.content_margin_left = 46
-	panel_style.content_margin_right = 46
-	panel_style.content_margin_top = 38
-	panel_style.content_margin_bottom = 34
-	panel.add_theme_stylebox_override("panel", panel_style)
+	UIStyle.override_stylebox(panel, "panel", panel_style)
 	center.add_child(panel)
 
 	var content := VBoxContainer.new()
 	content.alignment = BoxContainer.ALIGNMENT_CENTER
-	content.add_theme_constant_override("separation", 14)
+	UIStyle.override_constant(content, "separation", 14)
 	panel.add_child(content)
 
 	var eyebrow := Label.new()
 	eyebrow.text = "FIRST SETUP"
 	eyebrow.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	eyebrow.add_theme_font_size_override("font_size", 11)
-	eyebrow.add_theme_color_override("font_color", Color("#7c8795"))
+	UIStyle.beat_text(eyebrow, 11, UIStyle.Brand.GOLD)
 	_apply_font(eyebrow, true)
 	content.add_child(eyebrow)
 
 	var title := Label.new()
 	title.text = "LANGUAGE  /  언어"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", 28)
-	title.add_theme_color_override("font_color", Color("#eef2f6"))
+	UIStyle.beat_text(title, 28, UIStyle.Brand.PAPER)
 	_apply_font(title, true)
 	content.add_child(title)
 
 	var instruction := Label.new()
 	instruction.text = "게임에서 사용할 언어를 선택하세요.\nChoose the language used in the game."
 	instruction.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	instruction.add_theme_font_size_override("font_size", 15)
-	instruction.add_theme_color_override("font_color", Color("#a6afbb"))
-	instruction.add_theme_constant_override("line_spacing", 5)
+	UIStyle.beat_text(instruction, 15, Color(UIStyle.C_TEXT_SECONDARY))
+	UIStyle.override_constant(instruction, "line_spacing", 5)
 	_apply_font(instruction)
 	content.add_child(instruction)
 
@@ -136,7 +126,7 @@ func _build_language_gate(saved_language: String = "") -> void:
 
 	var choices := HBoxContainer.new()
 	choices.alignment = BoxContainer.ALIGNMENT_CENTER
-	choices.add_theme_constant_override("separation", 14)
+	UIStyle.override_constant(choices, "separation", 14)
 	content.add_child(choices)
 
 	var korean := _language_choice_button("한국어", "KO")
@@ -150,15 +140,15 @@ func _build_language_gate(saved_language: String = "") -> void:
 	if not community_languages.is_empty():
 		var community_row := HBoxContainer.new()
 		community_row.alignment = BoxContainer.ALIGNMENT_CENTER
-		community_row.add_theme_constant_override("separation", 10)
+		UIStyle.override_constant(community_row, "separation", 10)
 		content.add_child(community_row)
 		for code: String in community_languages:
 			var language_button := _language_choice_button(LocaleManager.get_language_display_name(code), code)
-			language_button.custom_minimum_size = Vector2(166, 62)
+			language_button.custom_minimum_size = Vector2(166, 68)
 			match code:
-				"ja": language_button.text = "日本語 — AI支援翻訳"
-				"zh-CN": language_button.text = "简体中文 — AI 辅助翻译"
-				"zh-TW": language_button.text = "繁體中文 — AI 輔助翻譯"
+				"ja": language_button.text = "日本語\nAI支援翻訳"
+				"zh-CN": language_button.text = "简体中文\nAI 辅助翻译"
+				"zh-TW": language_button.text = "繁體中文\nAI 輔助翻譯"
 			language_button.add_theme_font_override("font", FontKit.language_name_font(code))
 			language_button.pressed.connect(_select_language.bind(code))
 			community_row.add_child(language_button)
@@ -180,8 +170,7 @@ func _build_language_gate(saved_language: String = "") -> void:
 	var note := Label.new()
 	note.text = "설정에서 언제든 변경할 수 있습니다.  /  You can change this later in Settings."
 	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	note.add_theme_font_size_override("font_size", 11)
-	note.add_theme_color_override("font_color", Color("#68727f"))
+	UIStyle.beat_text(note, 11, Color(UIStyle.C_TEXT_SECONDARY))
 	_apply_font(note)
 	content.add_child(note)
 
@@ -195,28 +184,23 @@ func _language_choice_button(label_text: String, code: String) -> Button:
 	button.text = "%s\n%s" % [label_text, code]
 	button.custom_minimum_size = Vector2(250, 74)
 	button.focus_mode = Control.FOCUS_ALL
-	button.add_theme_font_size_override("font_size", 18)
-	button.add_theme_color_override("font_color", Color("#d9dfe7"))
-	button.add_theme_color_override("font_hover_color", Color("#ffffff"))
-	button.add_theme_color_override("font_focus_color", Color("#ffffff"))
-	var normal := StyleBoxFlat.new()
-	normal.bg_color = Color("#11151c")
-	normal.border_color = Color("#303744")
+	UIStyle.beat_text(button, 18, UIStyle.Brand.PAPER)
+	UIStyle.override_color(button, "font_hover_color", Color.WHITE)
+	UIStyle.override_color(button, "font_focus_color", Color.WHITE)
+	var normal := UIStyle.beat_surface(Color(UIStyle.C_BG_PANEL_ALT), Vector4.ZERO)
+	normal.border_color = Color(UIStyle.C_BORDER_ACCENT)
 	normal.set_border_width_all(1)
-	normal.set_corner_radius_all(5)
 	var hover := normal.duplicate()
-	hover.bg_color = Color("#191f28")
-	hover.border_color = Color("#8d99a8")
-	var focus := normal.duplicate()
-	focus.bg_color = Color("#171c24")
-	focus.border_color = Color("#eef2f6")
+	hover.bg_color = Color(UIStyle.C_BTN_ACTION)
+	hover.border_color = UIStyle.Brand.GOLD
+	var focus := hover.duplicate()
 	focus.set_border_width_all(2)
 	var pressed := focus.duplicate()
-	pressed.bg_color = Color("#0d1016")
-	button.add_theme_stylebox_override("normal", normal)
-	button.add_theme_stylebox_override("hover", hover)
-	button.add_theme_stylebox_override("focus", focus)
-	button.add_theme_stylebox_override("pressed", pressed)
+	pressed.bg_color = Color(UIStyle.C_BTN_PRIMARY)
+	UIStyle.override_stylebox(button, "normal", normal)
+	UIStyle.override_stylebox(button, "hover", hover)
+	UIStyle.override_stylebox(button, "focus", focus)
+	UIStyle.override_stylebox(button, "pressed", pressed)
 	return button
 
 func _focus_language_button(lang: String) -> void:
@@ -251,7 +235,7 @@ func _select_language(lang: String) -> void:
 func _build_ui():
 	# 1. 검정 베이스
 	var bg = ColorRect.new()
-	bg.color = Color("#000000")
+	bg.color = Color.BLACK
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
@@ -259,7 +243,7 @@ func _build_ui():
 	_publisher_backdrop = ColorRect.new()
 	_publisher_backdrop.name = "PublisherBackdrop"
 	_publisher_backdrop.set_anchors_preset(Control.PRESET_FULL_RECT)
-	_publisher_backdrop.color = Color("#ffffff")
+	_publisher_backdrop.color = Color.WHITE
 	_publisher_backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_publisher_backdrop)
 

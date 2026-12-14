@@ -80,18 +80,21 @@ def main() -> int:
         if official.exists() and approval.exists() and digest(official) != digest(approval):
             failures.append(f"{stem}.png drifted from its approved _v2 export")
 
-    runtime_surfaces = (
-        ROOT / "scenes/StartMenu.gd",
-        ROOT / "scenes/SplashScreen.gd",
-    )
-    for source_path in runtime_surfaces:
-        source = source_path.read_text(encoding="utf-8")
-        if MASTER.name not in source:
-            failures.append(f"{source_path.relative_to(ROOT)} does not use the launch master")
-        if LEGACY_NAME in source:
-            failures.append(f"{source_path.relative_to(ROOT)} still uses legacy rooftop branding")
-
+    # First30SecondsCheck verifies that the publisher leads straight into
+    # the live menu. Only the menu draws the cast painting.
+    menu_source = (ROOT / "scenes/StartMenu.gd").read_text(encoding="utf-8")
     splash_source = (ROOT / "scenes/SplashScreen.gd").read_text(encoding="utf-8")
+    if (f'res://assets/keyart/{MASTER.name}' not in menu_source
+            or "_title_texture(TITLE_KEY_ART)" not in menu_source):
+        failures.append("StartMenu does not draw the launch master")
+    if MASTER.name in splash_source:
+        failures.append("SplashScreen repeats the menu painting during publisher pre-roll")
+    if ('res://scenes/StartMenu.tscn' not in splash_source
+            or 'SceneTransition.go(NEXT_SCENE)' not in splash_source):
+        failures.append("SplashScreen does not hand off to the live title")
+    if LEGACY_NAME in menu_source or LEGACY_NAME in splash_source:
+        failures.append("Launch sequence still uses legacy rooftop branding")
+
     if "junpac_games_logo.jpg" in splash_source:
         failures.append("SplashScreen still embeds the opaque JUNPAC JPEG")
     if "res://assets/logos/junpac_games_logo_v2.png" not in splash_source:

@@ -1199,7 +1199,7 @@
         "disposition": "migrate",
         "batch": "B",
         "path": "scenes/CommunicationPhone.gd",
-        "function": "_rebuild",
+        "function": "_refresh_footer_hint",
         "ko": "%s/%s 탭 · %s 뒤로 · P/%s 닫기",
         "en": "%s/%s Tabs · %s Back · P/%s Close",
         "ko_signature": [

@@ -16,9 +16,9 @@ const COLOR_SCREEN := Color("#0b1017")
 const COLOR_PANEL := Color("#121923", 0.98)
 const COLOR_PANEL_ALT := Color("#182230", 0.98)
 const COLOR_BORDER := Color("#4f5d6c")
-const COLOR_TEXT := Color("#edf1f5")
-const COLOR_DIM := Color("#9aa5b2")
-const COLOR_ACCENT := Color("#d8c38d")
+const COLOR_TEXT := UIStyle.Brand.PAPER
+const COLOR_DIM := Color(UIStyle.C_TEXT_SECONDARY)
+const COLOR_ACCENT := UIStyle.Brand.GOLD
 const COLOR_MESSAGE := Color("#e8edf2")
 const COLOR_CALL := Color("#253449")
 
@@ -133,8 +133,7 @@ func _build_ui() -> void:
 	_display_panel.set_meta("communication_phone_display", true)
 	_display_panel.clip_contents = true
 	_display_panel.mouse_filter = Control.MOUSE_FILTER_STOP
-	_display_panel.add_theme_stylebox_override(
-		"panel", _rounded_style(COLOR_SCREEN, Color("#3a4653"), 1, 28))
+	UIStyle.override_stylebox(_display_panel, "panel", _rounded_style(COLOR_SCREEN, Color("#3a4653"), 1, 28))
 	_phone_holder.add_child(_display_panel)
 
 	var wallpaper := TextureRect.new()
@@ -164,12 +163,12 @@ func _build_ui() -> void:
 
 	var page := VBoxContainer.new()
 	page.name = "CommunicationPhonePage"
-	page.add_theme_constant_override("separation", 5)
+	UIStyle.override_constant(page, "separation", 5)
 	_content_margin.add_child(page)
 
 	var status := HBoxContainer.new()
 	status.custom_minimum_size = Vector2(0, 20)
-	status.add_theme_constant_override("separation", 8)
+	UIStyle.override_constant(status, "separation", 8)
 	page.add_child(status)
 	var network := _label("LTE", 10, COLOR_DIM, true)
 	network.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -180,7 +179,7 @@ func _build_ui() -> void:
 
 	var header := HBoxContainer.new()
 	header.custom_minimum_size = Vector2(0, 42)
-	header.add_theme_constant_override("separation", 5)
+	UIStyle.override_constant(header, "separation", 5)
 	page.add_child(header)
 	_back_button = _icon_button("‹", "back")
 	_back_button.visible = false
@@ -199,7 +198,7 @@ func _build_ui() -> void:
 
 	var tabs := HBoxContainer.new()
 	tabs.custom_minimum_size = Vector2(0, 44)
-	tabs.add_theme_constant_override("separation", 5)
+	UIStyle.override_constant(tabs, "separation", 5)
 	page.add_child(tabs)
 	for index in range(2):
 		var tab := Button.new()
@@ -214,7 +213,7 @@ func _build_ui() -> void:
 		_tab_buttons.append(tab)
 
 	var divider := HSeparator.new()
-	divider.add_theme_color_override("color", Color("#ffffff", 0.10))
+	UIStyle.override_color(divider, "color", Color("#ffffff", 0.10))
 	page.add_child(divider)
 
 	_body_scroll = ScrollContainer.new()
@@ -231,7 +230,7 @@ func _build_ui() -> void:
 	_body.name = "CommunicationBody"
 	_body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_body.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
-	_body.add_theme_constant_override("separation", 7)
+	UIStyle.override_constant(_body, "separation", 7)
 	_body_scroll.add_child(_body)
 
 	_footer_hint = _label("", 11, COLOR_DIM)
@@ -273,7 +272,7 @@ static func add_handset_trim(holder: Control) -> void:
 		if spec[0]=="Receiver":
 			box.border_width_bottom = 1
 			box.border_color = Color("#55473b")
-		trim.add_theme_stylebox_override("panel",box)
+		UIStyle.override_stylebox(trim, "panel",box)
 		holder.add_child(trim)
 		trim.anchor_left = spec[1]
 		trim.anchor_top = spec[2]
@@ -312,14 +311,9 @@ func _update_geometry() -> void:
 		holder_width * 0.912, holder_height * 0.964)
 
 	var compact := viewport_size.x <= 960.5
-	_content_margin.add_theme_constant_override(
-		"margin_left", 10 if compact else 12)
-	_content_margin.add_theme_constant_override(
-		"margin_right", 10 if compact else 12)
-	_content_margin.add_theme_constant_override(
-		"margin_top", ceili(holder_height * 0.038) + 5)
-	_content_margin.add_theme_constant_override(
-		"margin_bottom", ceili(holder_height * 0.038) + 4)
+	var inset := 10 if compact else 12
+	var bezel := ceili(holder_height * 0.038)
+	UIStyle.apply_padding(_content_margin, Vector4i(inset, bezel + 5, inset, bezel + 4))
 
 	# Rotate the approved 1512x720 landscape material around its center. The
 	# transformed bounds then match the portrait holder exactly.
@@ -443,21 +437,18 @@ func _conversation_row(
 
 	var margin := MarginContainer.new()
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	margin.add_theme_constant_override("margin_left", 9)
-	margin.add_theme_constant_override("margin_right", 9)
-	margin.add_theme_constant_override("margin_top", 7)
-	margin.add_theme_constant_override("margin_bottom", 7)
+	UIStyle.apply_padding(margin, Vector4i(9, 7, 9, 7))
 	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	row.add_child(margin)
 	var line := HBoxContainer.new()
-	line.add_theme_constant_override("separation", 8)
+	UIStyle.override_constant(line, "separation", 8)
 	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	margin.add_child(line)
 	var avatar := _avatar_panel(title)
 	line.add_child(avatar)
 	var copy := VBoxContainer.new()
 	copy.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	copy.add_theme_constant_override("separation", 2)
+	UIStyle.override_constant(copy, "separation", 2)
 	copy.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	line.add_child(copy)
 	var title_label := _label(title, 13, COLOR_TEXT, true)
@@ -498,7 +489,7 @@ func _open_thread(
 
 func _build_thread() -> void:
 	var sender := HBoxContainer.new()
-	sender.add_theme_constant_override("separation", 8)
+	UIStyle.override_constant(sender, "separation", 8)
 	_body.add_child(sender)
 	sender.add_child(_avatar_panel(_thread_title, 44))
 	var sender_copy := VBoxContainer.new()
@@ -514,17 +505,13 @@ func _build_thread() -> void:
 	var bubble := PanelContainer.new()
 	bubble.name = "IncomingCommunicationBubble"
 	bubble.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	bubble.add_theme_stylebox_override(
-		"panel", _rounded_style(
+	UIStyle.override_stylebox(bubble, "panel", _rounded_style(
 			COLOR_CALL if _thread_kind == "call_log" else COLOR_MESSAGE,
 			Color("#5a6979") if _thread_kind == "call_log" else Color.WHITE,
 			1, 18))
 	_body.add_child(bubble)
 	var margin := MarginContainer.new()
-	margin.add_theme_constant_override("margin_left", 13)
-	margin.add_theme_constant_override("margin_right", 13)
-	margin.add_theme_constant_override("margin_top", 12)
-	margin.add_theme_constant_override("margin_bottom", 12)
+	UIStyle.apply_padding(margin, Vector4i(13, 12, 13, 12))
 	bubble.add_child(margin)
 	var message := _label(
 		_thread_body, 14,
@@ -598,8 +585,7 @@ func _contact_row(character_id: String) -> Control:
 		panel = button
 	else:
 		var static_panel := PanelContainer.new()
-		static_panel.add_theme_stylebox_override(
-			"panel", _rounded_style(COLOR_PANEL, COLOR_BORDER, 1, 14))
+		UIStyle.override_stylebox(static_panel, "panel", _rounded_style(COLOR_PANEL, COLOR_BORDER, 1, 14))
 		panel = static_panel
 	panel.custom_minimum_size = Vector2(0, 78)
 	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -608,20 +594,17 @@ func _contact_row(character_id: String) -> Control:
 
 	var margin := MarginContainer.new()
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	margin.add_theme_constant_override("margin_left", 9)
-	margin.add_theme_constant_override("margin_right", 9)
-	margin.add_theme_constant_override("margin_top", 8)
-	margin.add_theme_constant_override("margin_bottom", 8)
+	UIStyle.apply_padding(margin, Vector4i(9, 8, 9, 8))
 	margin.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	panel.add_child(margin)
 	var line := HBoxContainer.new()
-	line.add_theme_constant_override("separation", 8)
+	UIStyle.override_constant(line, "separation", 8)
 	line.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	margin.add_child(line)
 	line.add_child(_avatar_panel(_character_name(character_id)))
 	var copy := VBoxContainer.new()
 	copy.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	copy.add_theme_constant_override("separation", 3)
+	UIStyle.override_constant(copy, "separation", 3)
 	copy.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	line.add_child(copy)
 	copy.add_child(_label(_character_name(character_id), 13, COLOR_TEXT, true))
@@ -953,8 +936,7 @@ func _avatar_panel(title: String, diameter: int = 40) -> PanelContainer:
 	var avatar := PanelContainer.new()
 	avatar.custom_minimum_size = Vector2(diameter, diameter)
 	avatar.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	avatar.add_theme_stylebox_override(
-		"panel", _rounded_style(
+	UIStyle.override_stylebox(avatar, "panel", _rounded_style(
 			_avatar_color(title), Color("#ffffff", 0.20), 1,
 			diameter / 2))
 	var mark := _label(
@@ -987,16 +969,12 @@ func _empty_card(title: String, body: String) -> PanelContainer:
 	var panel := PanelContainer.new()
 	panel.custom_minimum_size = Vector2(0, 88)
 	panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	panel.add_theme_stylebox_override(
-		"panel", _rounded_style(COLOR_PANEL, COLOR_BORDER, 1, 14))
+	UIStyle.override_stylebox(panel, "panel", _rounded_style(COLOR_PANEL, COLOR_BORDER, 1, 14))
 	var margin := MarginContainer.new()
-	margin.add_theme_constant_override("margin_left", 12)
-	margin.add_theme_constant_override("margin_right", 12)
-	margin.add_theme_constant_override("margin_top", 10)
-	margin.add_theme_constant_override("margin_bottom", 10)
+	UIStyle.apply_padding(margin, Vector4i(12, 10, 12, 10))
 	panel.add_child(margin)
 	var copy := VBoxContainer.new()
-	copy.add_theme_constant_override("separation", 4)
+	UIStyle.override_constant(copy, "separation", 4)
 	margin.add_child(copy)
 	copy.add_child(_label(title, 13, COLOR_TEXT, true))
 	var body_label := _label(body, 12, COLOR_DIM)
@@ -1036,18 +1014,14 @@ func _apply_button_style(
 	var radius := 14 if card else 10
 	var normal_bg := COLOR_PANEL_ALT if selected else COLOR_PANEL
 	var border := COLOR_ACCENT if selected else COLOR_BORDER
-	button.add_theme_stylebox_override(
-		"normal", _rounded_style(normal_bg, border, 2 if selected else 1, radius))
-	button.add_theme_stylebox_override(
-		"hover", _rounded_style(Color("#223044"), COLOR_ACCENT, 1, radius))
-	button.add_theme_stylebox_override(
-		"pressed", _rounded_style(Color("#26364c"), COLOR_ACCENT, 2, radius))
-	button.add_theme_stylebox_override(
-		"focus", _rounded_style(Color("#223044"), COLOR_ACCENT, 2, radius))
-	button.add_theme_color_override("font_color", COLOR_TEXT)
-	button.add_theme_color_override("font_hover_color", Color.WHITE)
-	button.add_theme_color_override("font_focus_color", Color.WHITE)
-	button.add_theme_font_size_override("font_size", 12)
+	UIStyle.override_stylebox(button, "normal", _rounded_style(normal_bg, border, 2 if selected else 1, radius))
+	UIStyle.override_stylebox(button, "hover", _rounded_style(Color("#223044"), COLOR_ACCENT, 1, radius))
+	UIStyle.override_stylebox(button, "pressed", _rounded_style(Color("#26364c"), COLOR_ACCENT, 2, radius))
+	UIStyle.override_stylebox(button, "focus", _rounded_style(Color("#223044"), COLOR_ACCENT, 2, radius))
+	UIStyle.override_color(button, "font_color", COLOR_TEXT)
+	UIStyle.override_color(button, "font_hover_color", Color.WHITE)
+	UIStyle.override_color(button, "font_focus_color", Color.WHITE)
+	UIStyle.override_font_size(button, "font_size", 12)
 	if _font_bold:
 		button.add_theme_font_override("font", _font_bold)
 
@@ -1057,8 +1031,8 @@ func _label(
 		bold: bool = false) -> Label:
 	var label := Label.new()
 	label.text = text
-	label.add_theme_font_size_override("font_size", font_size)
-	label.add_theme_color_override("font_color", color)
+	UIStyle.override_font_size(label, "font_size", font_size)
+	UIStyle.override_color(label, "font_color", color)
 	if bold and _font_bold:
 		label.add_theme_font_override("font", _font_bold)
 	elif _font:
@@ -1069,15 +1043,10 @@ func _label(
 func _rounded_style(
 		background: Color, border: Color, width: int,
 		radius: int) -> StyleBoxFlat:
-	var style := StyleBoxFlat.new()
-	style.bg_color = background
+	var style := UIStyle.beat_surface(background, Vector4(8, 6, 8, 6))
 	style.border_color = border
 	style.set_border_width_all(width)
 	style.set_corner_radius_all(radius)
-	style.content_margin_left = 8
-	style.content_margin_right = 8
-	style.content_margin_top = 6
-	style.content_margin_bottom = 6
 	return style
 
 
