@@ -697,3 +697,5 @@ Inventory: 157 CG / 106 portraits / 174 backgrounds / 437 total.
 [~] 추가 범위 — 만지는 파일: assets/characters/npc_father_borrowed_suit.png, assets/characters/npc_father_borrowed_suit.png.import (상견례 빌린 양복)
 
 [~] 추가 범위 — 만지는 파일: assets/mod_asset_manifest.json, docs/MODDING.md (동석 원화 4개 교체 경로)
+
+[~] 추가 범위 — 만지는 파일: tools/StoryNameplateCheck.gd, tools/StoryTutorialPlacementCheck.gd (다은 출근복 및 도입부 연출 회귀 검사)
