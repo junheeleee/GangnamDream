@@ -18,6 +18,8 @@
 
 [x] [8종 전후 30회·4,727판](../queue_archive/ORDER-840-EIGHT.md). 중독도·최고 자산·검사 수리. 다음은 마권 실적과 쌍승 사건 대조.
 
+[~] 착수 — 사용자 요청. 과천 타원 코스·전개·공개 단서·경주 사건·실력 검증. 만지는 파일: scenes/RaceTrack.gd, scenes/ui/RaceOval.gd, systems/HorseWorld.gd, systems/HorseRace.gd, locale/casino_visit.json, tools/{RaceTrackHiddenStatCheck,MarketPadCheck,GambleStakeLadderCheck,MonthlyMarketRun}.gd, 관련 검사·UID·보고서, BALANCE·큐·WORK_LOG·CLAUDE.
+
 ## 2026-11-27 실측
 
 | 활동 | 있는 깊이 | 빠진 것 |
