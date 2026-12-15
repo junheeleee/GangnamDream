@@ -130,6 +130,56 @@ func close_surface() -> void:
 	await frames(5)
 
 
+func _study_controls() -> void:
+	var snapshot := [surface._race.duplicate(true), surface._world.duplicate(true), surface._rng.state,
+		surface._picks.duplicate(), surface._pad_stake_idx, surface._tip.duplicate(true),
+		GameState.money, GameState.addiction_tendency, surface._current_odds()]
+	await press(JOY_BUTTON_RIGHT_STICK)
+	var box := surface.get_node_or_null("RaceLounge")
+	expect(is_instance_valid(box), "R3 archive")
+	if not is_instance_valid(box):
+		return
+	expect(box._cols[0].gate == 0 and box._cols[1].gate == 1, "archive did not follow ticket")
+	expect(box._duration > 0 and box._playing, "archive missing prior races")
+	for brand in [ControllerHints.Brand.PLAYSTATION, ControllerHints.Brand.NINTENDO, ControllerHints.Brand.XBOX]:
+		ControllerHints.force_brand_for_qa(brand)
+		expect(box._actions[2].text.begins_with("[%s]" % ControllerHints.west())
+			and box._actions[4].text.begins_with("[%s]" % ControllerHints.east())
+			and box._hint.text.contains("[%s]" % ControllerHints.north()), "wrong archive button hints")
+	ControllerHints.clear_qa_override()
+	await capture("private_archive")
+	await press(JOY_BUTTON_X)
+	var mark: float = box._at
+	await frames(4)
+	expect(not box._playing and box._at == mark, "archive pause")
+	await press(JOY_BUTTON_Y)
+	expect(box._at < mark and box._playing, "bend shortcut")
+	await press(OK_PAD)
+	expect(box._cols[0].gate == 2 and box._cols[1].gate == 1, "duplicate runner in review")
+	var at: int = box._cols[0].index
+	await axis(JOY_AXIS_LEFT_Y, 0.81)
+	await axis(JOY_AXIS_LEFT_Y, 0.0)
+	expect(get_viewport().gui_get_focus_owner() == box._rows[1][1], "stick did not move once")
+	await press(OK_PAD)
+	expect(box._cols[0].index == (at + 1) % 6, "race selector")
+	await press(RIGHT)
+	await press(OK_PAD)
+	await press(DOWN)
+	expect(get_viewport().gui_get_focus_owner() in box._actions, "playback row unreachable")
+	await axis(JOY_AXIS_TRIGGER_RIGHT, 0.95)
+	await axis(JOY_AXIS_TRIGGER_RIGHT, 0.0)
+	await press(BACK)
+	expect(not surface.has_node("RaceLounge") and surface.is_processing_unhandled_input(), "archive stole table")
+	for button in [JOY_BUTTON_X, DOWN, OK_PAD]:
+		await press(button)
+	expect(surface.has_node("RaceLounge"), "archive not available in tools")
+	await press(BACK)
+	await press(BACK)
+	expect(surface._race_tools == -1 and snapshot == [surface._race, surface._world, surface._rng.state,
+		surface._picks, surface._pad_stake_idx, surface._tip, GameState.money,
+		GameState.addiction_tendency, surface._current_odds()], "review changed table, price, selection or funds")
+
+
 func stands() -> void:
 	var week := int(GameState.turn)
 	GameState.turn = 160
@@ -139,9 +189,19 @@ func stands() -> void:
 	surface = TRACK_PAD.new()
 	add_child(surface)
 	await frames()
+	# Build real prior starts in an isolated roster with no player charges.
+	var earlier := {}
+	var generator := RandomNumberGenerator.new()
+	generator.seed = 812738
+	for past_week in 48:
+		var card := TRACK_PAD.HW.make_card(earlier, generator, 55, past_week + 1)
+		TRACK_PAD.HW.record(earlier, card, TRACK_PAD.HR.simulate(card, generator), past_week + 1)
+	GameState.flags["horse_world"] = JSON.parse_string(JSON.stringify(earlier))
 	surface.open()
 	await frames()
 	await press(OK_PAD)
+	surface._open_study()
+	expect(not surface.has_node("RaceLounge"), "archive visible in entry seats")
 	var picked: Array = surface._picks.duplicate()
 	var old_state: int = surface._rng.state
 	surface._consult_dealer()
@@ -176,10 +236,13 @@ func stands() -> void:
 	for button in [JOY_BUTTON_X, OK_PAD, DOWN, OK_PAD]:
 		await press(button)
 	expect(surface._seat == "high_stakes" and surface._session_stakes[0] == 100000 and surface._seat_button.visible, "high room missing")
+	surface._open_study()
+	expect(not surface.has_node("RaceLounge"), "archive visible in high seats")
 	await capture("club")
 	for button in [JOY_BUTTON_X, OK_PAD, DOWN, DOWN, OK_PAD, BACK, RIGHT, RIGHT, OK_PAD, DOWN, OK_PAD, DOWN, OK_PAD]:
 		await press(button)
 	expect(surface._picks.size() == 3 and surface._seat == "private" and surface._rng.state == start_rng, "seat change rerolled race")
+	await _study_controls()
 	surface.skip_countdown_for_smoke = true
 	for button in [OK_PAD, RIGHT, OK_PAD]:
 		await press(button)

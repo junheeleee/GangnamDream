@@ -98,9 +98,17 @@ func _label(at: Vector2, value: String, ink: Color, px: int) -> void:
 	canvas.draw_string(font, (at - Vector2(width * 0.5, -px * 0.34)).round(), value, HORIZONTAL_ALIGNMENT_LEFT, -1, px, ink)
 
 
+static func track_sand(track: int) -> Color:
+	return [Color("#b28458"), Color("#a47c59"), Color("#856c57")][track]
+
+
+static func track_turf() -> Color:
+	return INK.lerp(Read.GAIN, 0.22)
+
+
 func _base(track: int) -> void:
-	sand = [Color("#b28458"), Color("#a47c59"), Color("#856c57")][track]
-	turf = INK.lerp(Read.GAIN, 0.22)
+	sand = track_sand(track)
+	turf = track_turf()
 	canvas.draw_rect(view, Color(INK, 0.80))
 	canvas.draw_rect(view, Color(PAPER, 0.18), false, 1)
 	for side in [-1, 1]:
@@ -337,12 +345,15 @@ func _draw_pair(owner: Control, panel: Rect2, idx: int, other: int) -> void:
 
 # The camera and the duel are the same side view at different scales.
 func _side_runner(owner: Control, idx: int, center: Vector2, size: float, metres: float) -> void:
-	var horse: Dictionary = owner._race.horses[idx]
-	var silk: Color = owner._silk(idx)
+	draw_side(owner.HORSE_TEX, owner._race.horses[idx], idx, owner._silk(idx), center, size, metres)
+
+
+# The archive supplies the original saddle number with today's stable silks.
+func draw_side(atlas: Texture2D, horse: Dictionary, idx: int, silk: Color, center: Vector2, size: float, metres: float) -> void:
 	var frame := _stride(metres)
 	var src := Rect2(frame * 128, 24, 128, 80)
 	var dst := Rect2(center - Vector2(size * 0.50, size * 0.3125), Vector2(size, size * 0.625))
-	draw_horse(canvas, owner.HORSE_TEX, dst, src, coat(horse, idx))
+	draw_horse(canvas, atlas, dst, src, coat(horse, idx))
 	_jockey(center, size / 128.0, frame, silk, idx, int(horse.get("rid", idx)))
 
 

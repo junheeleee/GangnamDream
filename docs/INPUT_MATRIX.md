@@ -44,6 +44,12 @@ When a further shift risks exhausting Health or Mental, the first acceptance dis
 
 In baccarat, RT/R2/ZR deals the displayed total once when chips are on the table. Release before dealing again. West opens the chip selector, Left/Right changes its value, and South or East returns. The Deal row remains available with South. At the track, West selects Tip/Skip, directions move between them, South buys the displayed tip or skips the race, and North opens rules. Trifecta uses South to buy after three picks. Dai Sai displays the wager for the highlighted roll. Roulette retains LB then South for the outside-bet spin.
 
+### Private race analysis
+
+In the private stand before buying a ticket, press R3 or N, click Race analysis, or use West, Down and South. The two panels open on your first two picks. With fewer picks, the second panel shows the best course fit outside your ticket. Each panel starts with the latest replay on today's surface if available. The upper arrows change runners and the lower arrows browse up to six starts, newest first. The number beside the name is today's gate. The saddle in each replay carries the gate from that run.
+
+Use the D-pad, stick or arrow keys to move and South, Enter or Space to select. West or X on the keyboard pauses or resumes. North or Y on the keyboard starts both replays with 850 m left. The bottom row also offers playback from the start and half speed. Reduced motion opens the comparison paused. East or Escape returns to the same ticket. Reviewing a run has no charge and does not change the tip, price, selections, current race or payout.
+
 ## Release Position
 
 Gangnam Dream is designed around one semantic command model rather than literal focus traversal. Keyboard, mouse, and gamepad may present different labels, but they must reach the same decisions and never change simulation results.

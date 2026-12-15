@@ -9,6 +9,7 @@ class_name HorseWorld
 ## 상태는 GameState.flags["horse_world"]에 직렬화 → 씬 리로드·세이브 견딤.
 
 const HR := preload("res://systems/HorseRace.gd")
+const Study := preload("res://systems/RaceStudy.gd")
 const ROSTER_SIZE := 14
 const HIST_KEEP := 6
 
@@ -95,6 +96,9 @@ static func make_card(world: Dictionary, rng: RandomNumberGenerator, info_level:
 	var runners: Array = pool.slice(0, n)
 
 	var horses: Array = []
+	# One staff observation per card. Use the same paddock draw as the
+	# public form band, before rumours, prices, incidents or the race draw.
+	var stable := {"gate": -1, "offset": 0.0}
 	for r in runners:
 		var dist_fit: float = clampf(1.0 - abs(float(distance) - float(r["dist_pref"])) / 1600.0, 0.0, 1.0)
 		var dist_apt: float = 0.82 + 0.40 * dist_fit
@@ -120,6 +124,9 @@ static func make_card(world: Dictionary, rng: RandomNumberGenerator, info_level:
 		# A visible paddock observation of the one daily form draw. A poor
 		# appetite is evidence about that draw, not another penalty.
 		var condition := 1 if today_form >= 1.055 else (-1 if today_form < 0.945 else 0)
+		var deviation := today_form - (1.0 + condition * 0.10)
+		if stable.gate < 0 or absf(deviation) > absf(stable.offset):
+			stable = {"gate": horses.size(), "offset": deviation}
 		var appetite := condition < 0 and (identity + distance / 200 + track_i) % 2 == 0
 		var maturity := 1.0 - absf(float(age) - 5.0) * (0.015 if distance < 1600 else 0.025)
 		var effective: float = base * dist_apt * cond_apt * jockey * today_form * maturity
@@ -158,6 +165,8 @@ static func make_card(world: Dictionary, rng: RandomNumberGenerator, info_level:
 		live = int(cand[rng.randi() % cand.size()])
 		horses[live]["effective"] = float(horses[live]["effective"]) * 1.70
 	var card := {"distance": distance, "track": track, "track_i": track_i, "horses": horses, "live": live}
+	card.scout_gate = stable.gate
+	card.scout_note = "loose" if stable.offset > 0.025 else ("stiff" if stable.offset < -0.025 else "even")
 	_set_race_day(card, rng.state)
 	return card
 
@@ -308,9 +317,15 @@ static func record(world: Dictionary, race: Dictionary, finish: Array, turn: int
 		if not by_id.has(rid): continue
 		var r: Dictionary = by_id[rid]
 		var hist: Array = r["history"]
-		hist.push_front({"turn": turn, "dist": int(race["distance"]),
+		var entry := {"turn": turn, "dist": int(race["distance"]),
 			"bend": int(signf(HR.bend_line(h, 600.0))),
-			"track": str(race["track"]), "pos": pos + 1, "n": finish.size()})
+			"track": str(race["track"]), "pos": pos + 1, "n": finish.size()}
+		if race.has("track_i"):
+			entry.track_i = int(race.track_i)
+		var film := Study.capture(race, h)
+		if not film.is_empty():
+			entry.film = film
+		hist.push_front(entry)
 		while hist.size() > HIST_KEEP:
 			hist.pop_back()
 		r["starts"] = int(r["starts"]) + 1

@@ -5066,10 +5066,12 @@
     {
       "tool": "tools/RaceTrackHiddenStatCheck.tscn",
       "godot": true,
-      "why": "840 경마 중독도 표시·마권 배당과 정산·기수 식별·코너 관찰·실시간 번호표",
+      "why": "840 경마 중독도 표시·마권 배당과 정산·기수 식별·코너 관찰·실시간 번호표·과거 주행 비교",
       "paths": [
         "scenes/RaceTrack.gd",
         "scenes/ui/RaceOval.gd",
+        "scenes/ui/RaceLounge.gd",
+        "systems/RaceStudy.gd",
         "systems/HorseWorld.gd",
         "systems/HorseRace.gd",
         "tools/MonthlyMarketRun.gd",

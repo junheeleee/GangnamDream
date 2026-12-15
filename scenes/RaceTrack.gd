@@ -31,6 +31,8 @@ const STAKE_OPTIONS := [10000, 30000, 100000, 500000]
 const Sheet := preload("res://scenes/ui/CasinoSheet.gd")
 var _seat := "entry"
 var _seat_button: Button
+var _study_button: Button
+const Lounge := preload("res://scenes/ui/RaceLounge.gd")
 const Oval := preload("res://scenes/ui/RaceOval.gd")
 var _oval := Oval.new()
 var _speed := 1.0
@@ -71,7 +73,7 @@ var _tip: Dictionary = {}        # 이번 경주 정보상 팁
 var _tip_seen: bool = false      # 이번 경주 팁을 샀는가
 var skip_countdown_for_smoke: bool = false
 var _pad_navigation_active: bool = false
-var _race_tools := -1 # -1 horses, 0 tipster, 1 skip, 2 seat
+var _race_tools := -1 # -1 horses, 0 tipster, 1 skip, 2 seat, 3 private archive
 var _pad_horse_idx: int = 0
 var _pad_stake_idx: int = 0
 var _pad_result_idx: int = 0
@@ -101,6 +103,7 @@ static var _silks := [
 func _ready() -> void:
 	_rng.randomize()
 	_load_fonts()
+	ControllerHints.input_mode_changed.connect(_study_caption.unbind(2))
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)  # 오프셋까지 0으로 — 루트가 부모를 꽉 채움(0x0 collapse 방지)
 	_build_skeleton()
 	visible = false
@@ -394,24 +397,22 @@ func _stand_report(parent: Container, horses: Array) -> void:
 	info.add_child(details)
 	var column := VBoxContainer.new()
 	details.add_child(column)
-	var nameplate := UIStyle.make_label(Sheet.line("box_view" if private_box else "seat_view"), 20, edge.to_html(), true)
-	column.add_child(nameplate)
+	if private_box:
+		var study := Button.new()
+		study.name = "RaceAnalysis"
+		_style(study, _lounge_ink().lerp(edge, 0.18).to_html(false), edge.to_html(false))
+		study.custom_minimum_size.y = 44
+		study.pressed.connect(_open_study)
+		column.add_child(study)
+		_study_button = study
+		_study_caption()
+		if _race_tools == 3:
+			_mark_pad_button(study)
+	else:
+		column.add_child(UIStyle.make_label(Sheet.line("seat_view"), 20, edge.to_html(), true))
 	var strip := Readout.strip(column)
-	var count: int = horses.size()
-	var order := range(count)
-	order.sort_custom(func(a: int, b: int) -> bool:
-		var gap := _form_score(horses[a]) - _form_score(horses[b])
-		return a < b if gap == 0 else gap > 0)
-	# Once a horse is marked, compare it with the best course fit outside
-	# that ticket. Without a pick, show the two highest rated on this course.
-	var first: int = order[0] if _picks.is_empty() else _picks[0]
-	var rival: int = order[1]
-	for index in order:
-		if index != first and not index in _picks:
-			rival = index
-			break
 	Readout.field(strip, Sheet.line("course_fit"), Sheet.line("last_three"), Readout.MUTED, 17)
-	for index in [first, rival]:
+	for index in _study_pair():
 		var horse: Dictionary = horses[index]
 		var ranks := PackedStringArray()
 		for rank in horse.history.slice(0, 3):
@@ -419,6 +420,42 @@ func _stand_report(parent: Container, horses: Array) -> void:
 		var form := " · ".join(ranks) if ranks.size() else Sheet.line("box_debut")
 		var caption := "%s %s   %d/10" % [_bib(index), _horse_name(horse), _form_score(horse)]
 		Readout.field(column, caption, form, _silk(index), 18)
+
+
+func _study_caption() -> void:
+	if is_instance_valid(_study_button):
+		_study_button.text = "[%s]  %s" % [ControllerHints.r3(), Sheet.line("study_title")]
+
+
+func _study_pair() -> Array:
+	var horses: Array = _race.horses
+	var order := range(horses.size())
+	order.sort_custom(func(a: int, b: int) -> bool:
+		var gap := _form_score(horses[a]) - _form_score(horses[b])
+		return a < b if gap == 0 else gap > 0)
+	# Preserve the club's two course favourites. In the private room
+	# follow the cursor, or the first two horses in an existing ticket.
+	var first: int = _pad_horse_idx if _seat == "private" else order[0]
+	if not _picks.is_empty():
+		first = int(_picks[0])
+	if _seat == "private" and _picks.size() > 1:
+		return [first, int(_picks[1])]
+	var second: int = order[1]
+	for gate in order:
+		if gate != first and gate not in _picks:
+			second = gate
+			break
+	return [first, second]
+
+
+func _open_study() -> void:
+	if _phase != Phase.BETTING or _seat != "private" or not _seats.has("private") \
+			or not FULL_STORY_FLOW.is_full_run() or has_node("CasinoSheet") or has_node("RaceLounge"):
+		return
+	var pair := _study_pair()
+	ControllerHints.suspend_table_stick(self)
+	Lounge.new().open_on(self, pair[0], pair[1])
+	AudioManager.play_ui_open()
 
 
 func _choose_seat() -> void:
@@ -476,18 +513,30 @@ func _unhandled_input(event: InputEvent) -> void:
 	var handled := false
 	match _phase:
 		Phase.BETTING:
+			if _seat == "private" and ((event is InputEventJoypadButton and event.pressed and event.button_index == JOY_BUTTON_RIGHT_STICK) \
+					or (event is InputEventKey and event.pressed and (event.keycode == KEY_N or event.physical_keycode == KEY_N))):
+				_open_study()
+				get_viewport().set_input_as_handled()
+				return
 			if _race_tools >= 0:
 				if event.is_action_pressed("ui_cancel") or ControllerHints.secondary_pressed(event):
 					_race_tools = -1
 				elif event.is_action_pressed("ui_down") or event.is_action_pressed("ui_right"):
-					_race_tools = 0 if _race_tools == 2 and not _tip_seen else 1
+					if _race_tools == 2 and _seat == "private":
+						_race_tools = 3
+					else:
+						_race_tools = 0 if _race_tools in [2, 3] and not _tip_seen else 1
 				elif event.is_action_pressed("ui_up") or event.is_action_pressed("ui_left"):
 					if _race_tools == 1 and not _tip_seen:
 						_race_tools = 0
+					elif _seat == "private" and _race_tools in [0, 1]:
+						_race_tools = 3
 					elif _seat_button.visible:
 						_race_tools = 2
 				elif event.is_action_pressed("ui_accept"):
-					if _race_tools == 2:
+					if _race_tools == 3:
+						_open_study()
+					elif _race_tools == 2:
 						_choose_seat()
 					elif _race_tools == 1:
 						_new_race()

@@ -20,6 +20,7 @@ func _ready() -> void:
 	await _check(false, 82)
 	_check_tickets()
 	_check_conditions()
+	_check_archive()
 	_check_pace()
 	if int(OS.get_environment("EQUITY_SERIES")) > 0:
 		_equity_series()
@@ -170,6 +171,64 @@ func _check_tickets() -> void:
 			and RACE.payout_quinella(race, a, a, 10000, result) == 0
 			and RACE.payout_trifecta(race, b, a, c, 10000, result) == 0, "invalid or losing ticket paid")
 	print("RACE_TICKET_WITNESS races=192 quotes=768 misses=768")
+
+# Save/load the actual measurements, including the start and the closing
+# effort. No rerunning the race to make a highlight reel.
+func _check_archive() -> void:
+	const Study := TRACK.HW.Study
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 840331
+	var world := {}
+	var restored := {}
+	var samples := 0
+	var reports := {}
+	var gates := 0
+	for race in 32:
+		var card := TRACK.HW.make_card(world, rng, 55, 145 + race)
+		var target: int = card.scout_gate
+		_expect(target >= 0 and target < card.horses.size(), "staff note outside card")
+		reports[card.scout_note] = true
+		var clone := card.duplicate(true)
+		clone.erase("scout_note")
+		clone.erase("scout_gate")
+		var other := RandomNumberGenerator.new()
+		other.state = rng.state
+		var ghost := TRACK.HR.simulate(clone, other)
+		var finish := TRACK.HR.simulate(card, rng)
+		_expect(finish == ghost and rng.state == other.state, "staff note affected racing")
+		TRACK.HW.record(world, card, finish, 145 + race)
+		restored = JSON.parse_string(JSON.stringify(world))
+		for i in card.horses.size():
+			var h: Dictionary = card.horses[i]
+			var hist: Array = restored.roster[h.rid].history
+			_expect(hist.size() <= TRACK.HW.HIST_KEEP, "archive not bounded")
+			var row: Dictionary = hist[0]
+			var film := Study.film_for(row)
+			_expect(not film.is_empty() and int(film.gate) == i and Study.going(row) == card.track_i, "replay identity lost")
+			if film.is_empty():
+				continue
+			_expect(not film.has("effective") and not film.has("live"), "private model stored in replay")
+			var t := Study.seek(film, int(row.dist), 850)
+			_expect(absf(row.dist * (1.0 - TRACK.HR.progress(film, t)) - 850) < 0.01, "camera not synchronised")
+			for n in 41:
+				var at: float = h._ftime * n / 40.0
+				var actual := TRACK.HR.progress(h, at)
+				var replay := TRACK.HR.progress(film, at)
+				_expect(absf(actual-replay) < 0.00001, "archive changed the run")
+				var m: float = row.dist * (1.0-actual)
+				_expect(is_equal_approx(TRACK.HR.bend_line(film, m), TRACK.HR.bend_line(h, m)), "bend changed")
+				samples += 1
+			gates += 1
+	var old := {"track": "Wet", "pos": 2, "dist": 1400, "n": 5}
+	_expect(Study.film_for(old).is_empty() and Study.finishes([old], 2) == PackedStringArray(["2"]), "legacy record lost")
+	var past: Dictionary = restored.roster[0].history[0]
+	_expect(Study.comparable([old, past], Study.going(past)) == 1, "playable record not preferred")
+	var invalid := past.duplicate(true)
+	invalid.film.splits[1] = 0
+	_expect(Study.film_for(invalid).is_empty(), "damaged timing read as live")
+	_expect(reports.has("loose") and reports.has("stiff"), "one-sided scout")
+	print("RACE_STUDY_WITNESS gates=", gates, " samples=", samples, " archive_bytes=", JSON.stringify(restored).to_utf8_buffer().size())
+
 
 # The weather and field decide the bend before sale. Animation between
 # timing marks must stay monotone at every speed, even in a close pair.
