@@ -82,7 +82,9 @@ No luxury watch, no designer styling, no polished Gangnam success look in early/
 
 **Current Asset Status:** `main_character_neutral_goshiwon.png`, `main_character_determined.png`, `main_character_happy.png`, and `main_character_shocked.png` were regenerated on 2026-06-12 as transparent portraits. `main_character_tired.png` was replaced on 2026-07-25 with the same black-crewneck identity, clearly open downcast eyes, and a relaxed but non-collapsed posture; redness, sickly half-closed eyelids, unequal left/right eye opening, and the universal defeated slump are prohibited. `main_character_unemployed.png`, `main_character_part_time.png`, `main_character_office.png`, and `main_character_corporate.png` were added on 2026-06-12 for runtime outfit switching. Each job family now owns explicit `_y3` and `_y5` transparent anchors; the `y1` source remains the canonical base. The `neutral_goshiwon` filename is legacy for the transparent file only; do not bake a room into that portrait. Moral-threshold vignettes compose the separate canonical goshiwon background behind it at runtime.
 
-**Runtime Outfit Rules:** `ImageRegistry.get_player_context_portrait()` is the source of truth. Survival jobs (`job_01`, `job_02`) use part-time workwear; ordinary low/mid-tier office/education/tech jobs use office wear; `job_08`, finance, sales, and tier 3+ jobs use corporate suit. Stress/critical/milestone states still override with tired/shocked/happy emotional portraits.
+**Runtime Outfit Rules** — Use `ImageRegistry.get_player_context_portrait()` for the work default. Survival jobs (`job_01`, `job_02`) use part-time workwear; ordinary low/mid-tier office/education/tech jobs use office wear; `job_08`, finance, sales, and tier 3+ jobs use corporate suit. Stress/critical/milestone states still override with tired/shocked/happy emotional portraits.
+
+`ImageRegistry.get_scene_portrait` resolves the event before applying the original week. Interviews, wedding guests and explicit formal beats use a suit even during shift work. Retain workwear at an on-site renewal and the reference delivery. Home, personal visits and leisure use the black crewneck. Keep the same clothing across background inserts. Preserve the actor ID for choices, focus, dialogue history and replay.
 
 **First Bill Acting Lock:** `player_first_bill_decision` is the fixed year-one,
 age-33 Minjun used only by the continuous 24-week first-bill chain. He keeps the
@@ -123,6 +125,8 @@ frame continuity lives in `assets/FIRST_BILL_VISUAL_BIBLE.md`.
 
 **Negative Prompt / Prohibited:** fashionable minimalist cardigan, luxury knitwear, permanent work uniform inside the family home, work jacket over a hospital gown, patient gown outside hospital, generic 75+ grandfather, current 63-year-old face reused in the six-years-earlier debt flashback, face drift between age or health states, broad commercial smile, baked room or ward background.
 
+Calls from home use the knit zip-up. The inpatient contact card shows the patient gown. The KTX memory recalls the first-year call even in a later chapter.
+
 ## Kang Hyunsu
 
 **Role:** Goshiwon neighbor and fourth-year civil-service-exam student. He is Minjun's stalled younger peer mirror, not another protagonist skin.
@@ -137,6 +141,8 @@ frame continuity lives in `assets/FIRST_BILL_VISUAL_BIBLE.md`.
 
 **Negative Prompt / Prohibited:** plain black sweatshirt, same short messy hair silhouette as Minjun, no-glasses version, polished office styling, handsome rival styling, middle-aged 36+ look, unappealing slob caricature, goshiwon background.
 
+Keep the business card in the original reunion and its photo. The later dinner photo is a received message. The county-office variant shows the badge. Use the seated framing when they meet again and a headshot during video calls. The ramen text keeps his casual hoodie at every age.
+
 ## Kim Daeun
 
 **Role:** Convenience-store night worker / ordinary survival heroine / romance route B. She represents the warmth and dignity that remain outside Gangnam's fast ladder. She is not a younger-coworker fantasy or a generic cheerful shop clerk.
@@ -147,7 +153,7 @@ frame continuity lives in `assets/FIRST_BILL_VISUAL_BIBLE.md`.
 
 **Class Signal:** Beige knit cardigan over a navy convenience-store work polo for her default portrait. Clothes are clean, repeatedly worn, and practical. No visible store logo. Her off-duty wardrobe uses modest solid-color pieces with ordinary fabrics and almost no jewelry. Even in a dress or swimsuit she should look like Daeun dressing up, not like a wealthy influencer or a different heroine.
 
-**Off-duty continuity.** Reserve the navy polo for work and scenes that explicitly follow a shift. Match the winter coat at the year-four cafe, the faded cardigan at the week 207 consultation, and the soft indoor wrap at home. A full scene illustration owns its own clothing and lighting. Keep it free of standing portraits.
+**Off-duty continuity.** Reserve the navy polo for work and scenes that explicitly follow a shift. Match the winter coat at the year-four cafe, the faded cardigan at the week 207 consultation, and the soft indoor wrap at home. Match the olive shirt and bag strap in the night clinic, the wrap at the stove regardless of the earlier money conversation, and the denim jacket in the memory of the question on the street. A full scene illustration owns its own clothing and lighting. Keep it free of standing portraits.
 
 **Regular Afternoon Outfit Lock:** `arc_daeun_02_regular` uses `npc_daeun_regular_offduty_v1.png`: the same adult face, short layered hair, and left-temple clip under a faded navy cardigan with a plain modest off-duty inner layer, not the beige cardigan/navy work-polo uniform. The bunsik and forty-minute-walk CGs preserve this outfit and Minjun's off-duty black crewneck. In the night-wait CG Minjun is alone outside; Daeun is behind the glass at the register in her beige cardigan and navy work polo. `arc_daeun_02b_dream` keeps that same work outfit in the existing night-store portrait. Place and reveal timing are owned by `assets/CONVENIENCE_STORE_VISUAL_BIBLE.md`.
 
@@ -185,6 +191,8 @@ frame continuity lives in `assets/FIRST_BILL_VISUAL_BIBLE.md`.
 **Negative Prompt / Prohibited:** 20s college-student styling, teenager, long hair, Han Jiyeon-like glamour, luxury jewelry, influencer makeup, idol stage styling, childish proportions, generic convenience-store logo, background baked into a reusable portrait, photoreal DSLR portrait, changing face or hair length between outfits.
 
 ## Han Jiyeon
+
+The separate coffee appointment uses the burgundy jacket. The station departure and office contacts retain the ivory jacket. At home in Busan use the wine knit. A local outing or dated photo still uses its own selected look.
 
 **Role:** Wealthy Gangnam investor / dangerous heroine / romance route A. She is not a middle-aged mentor. She represents the door into Gangnam: seductive, useful, sincere in places, and never fully safe.
 

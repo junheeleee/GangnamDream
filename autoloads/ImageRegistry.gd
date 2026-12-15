@@ -669,6 +669,66 @@ func get_portrait_for_turn(id: String, turn_override: int) -> String:
 			return path
 	return ""
 
+# Keep the logical actor/expression for dialogue, focus and history. Resolve
+# the clothing against the authored scene before applying its original year.
+# Background transitions (a phone insert, a cutaway) do not change costumes.
+func scene_look(id: String, event: Dictionary, at: int) -> String:
+	var scene := str(event.get("id", ""))
+	if id == "father_normal" and scene == "callback_parents_bankbook_echo":
+		return "father_home"
+	# A remembered conversation can select her uniform in older records.
+	# They are cooking at home in both versions of this scene.
+	if scene == "callback_daeun_daily_life_echo" and id == "daeun_normal":
+		return "daeun_wedding_night"
+	# The question was asked in the street, in the denim jacket.
+	if scene == "callback_daeun_asked_finally_echo" and id == "daeun_normal":
+		return "daeun_amusement"
+	if id == "player_suit":
+		# The shift-lead review happens at his existing workplace.
+		if scene == "arc_y1_current_route_open_door":
+			return get_player_context_portrait_id(at)
+		return "player_corporate"
+	if id not in ["player_normal", "player_determined"]:
+		return id
+	var place := str(event.get("background", ""))
+	if scene == "friend_wedding_stranger" or place == "office_interview_day":
+		return "player_corporate"
+	if place in ["current_housing", "goshiwon_room", "goshiwon", "dad_house",
+			"changwon_home", "hospital", "hospital_clinic", "hospital_clinic_day",
+			"changwon_hospital_room_empty", "goshiwon_shared_kitchen",
+			"goshiwon_shared_washbasin", "hyunsu_exam_room", "goshiwon_hallway",
+			"late_night", "apartment", "hospital_outpatient_cashier_w161", "hospital_night_intake_w164",
+			"changwon_home_medication_table", "daeun_newlywed_home", "jiyeon_newlywed_home"]:
+		return "player_offduty_neutral"
+	if scene in ["arc_daeun_year4_quiet", "arc_daeun_year5_apart", "arc_daeun_trace",
+			"arc_daeun_later_echo", "arc_y4_marriage_talk", "arc_y4_family_partner_collision",
+			"rel_mother_confession", "rel_old_flame_00"] or place in [
+			"coin_karaoke_booth", "station_claw_arcade", "hangang_riverside",
+			"namsan_tower", "pc_bang", "saju_cafe", "library"]:
+		return "player_romance_casual"
+	# A workplace can be the loading dock. Only desk and meeting-room scenes
+	# call for a shirt and jacket. Keep explicit weather, prop and CG anchors.
+	if place in [
+			"office", "office_night", "meeting", "meeting_night", "company_dinner_restaurant"]:
+		if scene in ["startup_first_user_traction", "arc_y5_final_offer_reference_delivery", "arc_34_doors_open"]:
+			return id
+		var work := get_player_context_portrait_id(at)
+		return "player_corporate" if work == "player_corporate" else "player_office"
+	return id
+
+
+func show_business_card(id: String, event: Dictionary) -> bool:
+	return id == "hyunsu_accounting" and event.get("id") in [
+			"hyunsu_reunion_later", "hyunsu_reunion_photo", "hyunsu_reunion_meet", "hyunsu_reunion_memory"]
+
+
+func get_scene_portrait(id: String, event: Dictionary, at: int) -> String:
+	# The first phone call is heard again on the train years later.
+	if id == "father_home" and event.get("id") == "arc_father_call_on_ktx_memory":
+		return get_portrait_for_turn(id, 1)
+	return get_portrait_for_turn(scene_look(id, event, at), at)
+
+
 func get_player_portrait_for_state(state: String = "normal") -> String:
 	var portrait_id := "player_normal"
 	match state:
@@ -680,7 +740,9 @@ func get_player_portrait_for_state(state: String = "normal") -> String:
 			portrait_id = "player_tired"
 		"hollow":
 			portrait_id = "player_hollow"
-		"normal", "determined", "suit":
+		"suit":
+			portrait_id = "player_suit"
+		"normal", "determined":
 			portrait_id = "player_normal"
 		_:
 			portrait_id = "player_normal"
@@ -751,7 +813,8 @@ func _get_dynamic_player_portrait_id(id: String, at: int) -> String:
 		"player_determined":
 			return get_player_context_portrait_id(at)
 		"player_suit":
-			return get_player_context_portrait_id(at)
+			# An authored suit is an occasion, not a promotion.
+			return "player_corporate"
 		"player_tired", "player_sad":
 			return "player_tired"
 		"player_happy":

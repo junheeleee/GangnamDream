@@ -9081,6 +9081,30 @@ func _sync_w125_cafe_nameplate() -> bool:
 	_name_panel.visible = not speaker.is_empty()
 	return true
 
+# On their first reunion Hyunsu hands Minjun a business card. Years
+# later the same jacket is worn to work and to dinner without a new card.
+func _frame_hyunsu_portrait(image: Texture2D, portrait_id: String) -> Texture2D:
+	if not image or ImageRegistry.show_business_card(portrait_id, _current):
+		return image
+	if portrait_id == "hyunsu_civil_service" and _portrait_remote_inset and _current_presentation.get("channel") != "video_call":
+		# The civil-service photo and dinner explicitly mention his badge.
+		return image
+	var shot := AtlasTexture.new()
+	shot.atlas = image
+	var size := image.get_size()
+	if _portrait_remote_inset:
+		# The upper chest is the bottom of the phone frame.
+		shot.region = Rect2(size.x * .19, 0, size.x * .62, size.y * .50)
+	else:
+		# Keep both sleeve contours. Seat him lower with the table edge
+		# below the dialogue band. The next shot resets both offsets.
+		var depth := .67 if portrait_id == "hyunsu_civil_service" else .565
+		shot.region = Rect2(0, 0, size.x, size.y * depth)
+		_portrait_frame.offset_bottom = -184
+		_portrait_frame.offset_top = _portrait_frame.offset_bottom - _portrait_frame.size.x / shot.region.size.aspect()
+	return shot
+
+
 func _show_portrait(portrait_id: String, bg_only: bool = false):
 	var previous_id := _visible_portrait_id
 	var was_remote := _portrait_remote_inset
@@ -9104,14 +9128,13 @@ func _show_portrait(portrait_id: String, bg_only: bool = false):
 			info = info.duplicate(true)
 			info["name"] = _story_player_display_name()
 		if not bg_only and not _current_uses_cg and str(_current_presentation.get("portrait_role", "present")) != "none":
-			path = ImageRegistry.get_portrait_for_turn(
-				portrait_id, _story_visual_turn()) \
-				if _read_only_replay \
-				else ImageRegistry.get_portrait(portrait_id)
+			path = ImageRegistry.get_scene_portrait(portrait_id, _current, _story_visual_turn())
 
 	# 초상화 이미지가 실제로 있을 때만 액자 표시. 없으면(배경전용/플레이스홀더) 프레임 통째로 숨김.
 	if path != "" and ImageRegistry.has_texture(path):
 		_portrait.texture = ImageRegistry.load_texture(path)
+		if portrait_id in ["hyunsu_accounting", "hyunsu_civil_service"]:
+			_portrait.texture = _frame_hyunsu_portrait(_portrait.texture, portrait_id)
 		_portrait.modulate = Color.WHITE
 		_apply_story_portrait_surface()
 		# A change of expression is not another entrance. Never carry focus

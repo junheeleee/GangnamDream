@@ -40,6 +40,14 @@ var balance := VBoxContainer.new()
 
 const FILM := preload("res://systems/YearOneFilm.gd")
 const LATER := preload("res://systems/LaterOutings.gd")
+# In the clinic, Daeun arrives by taxi and adjusts her shoulder bag.
+# Jiyeon's private coffee date and her departure are separate occasions.
+const OUTING_LOOK := {
+	"store": "daeun_normal",
+	"clinic": "daeun_hometown_worried",
+	"ticket": "jiyeon_normal",
+	"coffee": "jiyeon_amusement",
+}
 var local_only := false
 var scene_place := ""
 var outing := ""
@@ -196,12 +204,12 @@ func _open_outing() -> void:
 	if LATER.STEPS.has(outing):
 		location = LATER.location(outing, scene_place)
 	outing_panel.texture = ImageRegistry.load_texture(ImageRegistry.get_background(location))
-	if outing in ["store", "ticket", "coffee", "clinic"]:
+	if OUTING_LOOK.has(outing):
 		clerk = TextureRect.new()
 		clerk.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		clerk.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		clerk.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		clerk.texture = ImageRegistry.load_texture(ImageRegistry.get_portrait("jiyeon_normal" if outing in ["ticket", "coffee"] else "daeun_normal"))
+		clerk.texture = ImageRegistry.load_texture(ImageRegistry.get_portrait(OUTING_LOOK[outing]))
 		outing_panel.add_child(clerk)
 		clerk.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		clerk.anchor_left = 0.48

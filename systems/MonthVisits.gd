@@ -34,6 +34,27 @@ static func _belongs_to(pid: String, page: String) -> bool:
 	return pid in ["daeun","hyunsu","jaehyuk","sangchul"] and page==pid+"Phone"
 
 
+# A phone icon depicts the person at the other end. Reconstruct old pages
+# from their subject, never from a later illness, job or relationship.
+static func portrait(pid: String, page: String, at: int, saved: Dictionary = {}) -> String:
+	match pid:
+		"father":
+			return "father_hospitalized" if page == "care" else "father_home"
+		"hyunsu":
+			# Both pages are about instant noodles. The business card and
+			# employee badge belong to his career photos, even after he passes.
+			return "hyunsu_normal"
+		"jiyeon":
+			if page in ["hello", "share", "platform", "arrival"]: return "jiyeon_normal"
+			if page in ["quiet", "opening", "after", "post", "date"]: return "jiyeon_narrow_room"
+			if page == "sound": return "jiyeon_warm"
+		"jaehyuk": return "jaehyuk_charisma"
+		"sangchul": return "sangchul_serious"
+		"minseo": return "minseo_normal"
+	if pid in K.STYLES: return K.outing_look(pid,at,saved)
+	return pid
+
+
 static func history(pid: String, week: int) -> Array[Dictionary]:
 	var rows: Array[Dictionary] = []
 	for at in range(4,mini(week,240)+1,4):
@@ -47,7 +68,7 @@ static func history(pid: String, week: int) -> Array[Dictionary]:
 		elif not (WORDS.data.has("did"+row.action) and row.action in replies(row.page) and _belongs_to(pid,row.page)):
 			continue
 		var entry_view := {"week":at,"action":row.action,"page":row.page}
-		if pid in K.STYLES: entry_view["look"] = K.outing_look(pid,at,row)
+		entry_view["look"] = portrait(pid,row.page,at,row)
 		rows.append(entry_view)
 	return rows
 
@@ -160,7 +181,7 @@ static func commit(pid: String, page: String, action: String, week: int) -> bool
 	if not next.has(key): next[key]={}
 	if not next[key] is Dictionary or next[key].has(pid): return false
 	next[key][pid] = {"page":page,"action":action}
-	if pid in K.STYLES: next[key][pid]["look"] = K.outing_look(pid,week)
+	if pid in K.STYLES: next[key][pid]["look"] = portrait(pid,page,week)
 	var counts := GameState.contact_counts.duplicate()
 	var last := GameState.last_contact_turn.duplicate()
 	GameState.note_contact(pid)

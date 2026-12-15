@@ -2,6 +2,10 @@
 
 ## 2026-12-15
 
+- [상황별 복장](ART_AI_AUDIT.md#상황별-복장) T2. 민준·다은·지연·아버지·현수·성준의 대화, 회상, 외출, 월말 연락을 점검했다. 초상은 사건·연락 주제·기록 당시 주차로 고르고 화면의 이름과 발화자는 유지한다. 현수의 취업 사진, 군청 사진, 영상을 구별한다. 새 파일 자산, 선택 효과, 세이브 형식 변경은 없다. `story_rules.json` 변경 후 `full_game_volume_baseline.json`에서 해당 해시 한 줄만 갱신했다. 알려진 28건과 관측치는 동일하다.
+- 격리 QA에서 CastVisualTime·StoryPresence·StoryPlayback·StoryBackgroundContext·GalleryReplaySnapshot·StoryDialogueHistory·CGRuntime 통과. 월말 연락 45, 앨범 45, 서울 코스와 답장 1,005개 화면 검사 통과. 사건 1,841건의 초상 경로 12,756조합, 수정 후 5언어 94개 실화면을 별도로 확인했다.
+- 영향 검사 150개 중 재검사 포함 141개 통과. 나머지 9개는 수정 전 코드에서도 재현했다. `experience_grammar_check` 본 검사와 자체 검사 2개(기존 장면 ID 2개), RoutineBackgroundContext(216주 휴식), StoryNameplate 단일 선택(지연의 음성 선택 결과), ManualSave(카지노 복귀·날짜 문구 등), CoreChoiceSlice·AddictionArc(거울 분기), TutorialInput(해제된 객체), TextMaterial(거래창 닫기)이다. 저장·선택·밸런스와 기준값은 건드리지 않았다.
+
 - [서울 두 컷 답장·외출복](ROMANCE_SYSTEM.md) T2. 첫 정산은 새 게임 W1~4로 도달했다(`FAIR_CHECK_OK 116`). 이후는 준비한 월말이다. 내 방 → 서울 지도 → 같은 사람·같은 출발지에서 두 달에 걸쳐 두 행선지를 방문 → 다음 정산 연락처에서 한 장을 고른다. 평소 만남을 택하면 사진은 다음 달에도 남는다. 보낸 사진에만 답장이 남고 같은 코스로 다시 받을 수 없다.
 - `SeoulTrails.commit`(251) 촬영 → `MonthVisits.commit`(152)에서 그달 대화와 실제 외출복을 한 번 저장 → `SeoulTrails.note`(139)와 `_afterword`(171)가 여행첩·액자·종막에서 회수한다. 다은이 노래를 이어 부른 남산 사진과 한강의 첫차 방송은 후일담도 다르다. 미리보기 취소, 빠른 재입력, 송신 뒤 옷 교체, 옛 저장, 다른 사람 옷, 귀향·부산·결별, 뒤늦은 다른 코스와 전시 우선순위를 확인했다.
 - `EveningRoom`은 사진·날짜·당시 대사와 인물 초상을 나란히 두고 전송할 때만 종이 위에 답장과 서명을 보이고 `ink_move`를 재생한다. 서울 동행·데이트·답장의 외출복 판정은 `EveningKeepsakes`(276)이 맡는다. 960×600·1280×800 실창 각 5언어 1,005상태, 퍼즐 1,440조건, W208 저장과 W232 재저장·복원, 연락처 45상태. 실물 패드와 연속 5년 체감은 미확인.

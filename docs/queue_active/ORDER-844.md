@@ -2,7 +2,7 @@
 
 #### [~] ORDER-844 · C6 · 본편 토대
 
-[~] 착수 — 만지는 파일: content/meta/story_rules.json, autoloads/ImageRegistry.gd, scenes/{MainGame,StoryMode,ui/EveningRoom,ui/FreeActivities}.gd, systems/MonthVisits.gd, tools/CastVisualTimeCheck.gd, assets/CHARACTER_VISUAL_BIBLE.md, docs/{ART_AI_AUDIT,WORK_LOG,CODEX_QUEUE,queue_active/ORDER-844}.md, CLAUDE.md. 복장.
+[x] [상황별 복장](../ART_AI_AUDIT.md#상황별-복장) 6인·연차/직업 경로 12,756·수정 후 5언어 94컷. 다음은 [기존 검사 9건](../WORK_LOG.md#2026-12-15) 중 저장 및 선택 결과 차이부터 분리 확인.
 
 [x] [가족](../ART_AI_AUDIT.md#가족-방문과-식탁)23·소매19·연기49·동석109·상견례2·이동57×5·장소39×5. [민준](../ART_AI_AUDIT.md#컷-연결)287·머리8·CG88·연차70·171×5. 서울480·핀16·116×2·동행960·330×2·240주×2. 데모·메뉴·연락처.
 [x] C1 [Mac 빌드 보관](../BUILD_PIPELINE.md#mac-전달본-자동-보관). 회귀10·사본8·보관6·이전2·일치14. 다음 검수 전달 후 자동 보관 내역 확인.

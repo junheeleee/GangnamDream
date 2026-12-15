@@ -15961,13 +15961,13 @@ func _portrait_id_for_person(person_id: String) -> String:
 		"player":
 			return "player_normal"
 		"father":
-			return "father_normal"
+			return MONTH_VISITS.portrait("father", VISITS.channel("father", GameState.turn), GameState.turn)
 		"sangchul":
 			return "sangchul_serious"
 		"jiyeon":
 			return "jiyeon_cold"
 		"daeun":
-			return "daeun_smile"
+			return MONTH_VISITS.portrait("daeun", "daeun", VISITS.evening())
 		"jaehyuk":
 			return "jaehyuk_charisma"
 		"hyunsu":
@@ -25245,7 +25245,7 @@ func _update_portrait():
 	_show_player_portrait()
 
 func _show_character_portrait(portrait_id: String):
-	var reg_path = ImageRegistry.get_portrait(portrait_id)
+	var reg_path := ImageRegistry.get_scene_portrait(portrait_id, current_event, GameState.turn)
 	if reg_path != "" and ImageRegistry.has_texture(reg_path):
 		character_portrait.texture = ImageRegistry.load_texture(reg_path)
 		_apply_moral_portrait_state()

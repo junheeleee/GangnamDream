@@ -55,12 +55,13 @@ func _ready() -> void:
 	_check_minjun_work_history()
 	_check_context_locks()
 	_check_relationship_independence()
+	_check_wardrobe()
 	if not _failures.is_empty():
 		for failure in _failures:
 			push_error("CAST_VISUAL_TIME_CHECK_FAIL " + failure)
 		get_tree().quit(1)
 		return
-	print("CAST_VISUAL_TIME_CHECK_OK stages=3 core=7 player_jobs=4 locks=6 relationship_independent=1")
+	print("CAST_VISUAL_TIME_CHECK_OK stages=3 core=7 player_jobs=4 locks=6 relationship_independent=1 wardrobe=1")
 	get_tree().quit(0)
 
 func _check_stage_boundaries() -> void:
@@ -177,6 +178,73 @@ func _check_relationship_independence() -> void:
 	if GameState.get_cast_stage("jiyeon") != before_stage \
 			or GameState.get_cast_affinity("jiyeon") != before_affinity:
 		_fail("visual time resolution mutated relationship state")
+
+func _check_wardrobe() -> void:
+	const Contacts := preload("res://systems/MonthVisits.gd")
+	const FreeTime := preload("res://scenes/ui/FreeActivities.gd")
+	for row in [["store","daeun_normal",25], ["clinic","daeun_hometown_worried",164],
+			["ticket","jiyeon_normal",111], ["coffee","jiyeon_amusement",89]]:
+		var style: String = FreeTime.OUTING_LOOK.get(row[0], "")
+		if style != row[1] or ImageRegistry.get_portrait_for_turn(style,row[2]).is_empty():
+			_fail("Outing %s expected %s, got %s" % [row[0],row[1],style])
+	GameState.start_new_game()
+	# Revisit the original weeks after taking a new job. Check paths, not
+	# just the speaking actor, including alternate and saved expressions.
+	GameState.turn = 220
+	GameState.current_job = {"id":"job_08", "tier":3}
+	GameState.flags.living_weeks = {
+		"21":{"appearance":"player_part_time"}, "27":{"appearance":"player_part_time"},
+		"98":{"appearance":"player_office"}, "208":{"appearance":"player_part_time"}}
+	for row in [
+		["v2_hanbit_interview","player_suit",21,"player_corporate"],
+		["arc_y1_current_route_open_door","player_suit",27,"player_part_time"],
+		["friend_wedding_stranger","player_normal",98,"player_corporate"],
+		["arc_y4_marriage_talk","player_normal",174,"player_romance_casual"],
+		["arc_y5_final_offer_reference_delivery","player_determined",208,"player_part_time"],
+		["arc_y3_ledger_kept","player_normal",98,"player_offduty_neutral"],
+		["callback_parents_bankbook_echo","father_normal",98,"father_home"],
+		["callback_daeun_asked_finally_echo","daeun_normal",146,"daeun_amusement"],
+		["callback_daeun_daily_life_echo","daeun_normal",140,"daeun_wedding_night"],
+		["arc_daeun_01_meet","daeun_smile",25,"daeun_smile"],
+		["arc_daeun_first_night","daeun_sad",84,"daeun_sad"],
+		["hyunsu_reunion_meet","hyunsu_accounting",130,"hyunsu_accounting"],
+		["hyunsu_year5_call","hyunsu_civil_service",200,"hyunsu_civil_service"],
+		["arc_y4_body_witness","player_tired",164,"player_tired"],
+	]:
+		var event: Dictionary = DataRegistry.find_event(row[0])
+		var path := ImageRegistry.get_scene_portrait(row[1], event, row[2])
+		var expected := ImageRegistry.get_portrait_for_turn(row[3],row[2])
+		if event.is_empty() or path.is_empty() or path != expected:
+			_fail("%s expected %s, got %s" % [row[0], expected, path])
+	var memory: Dictionary = DataRegistry.find_event("arc_father_call_on_ktx_memory")
+	if ImageRegistry.get_scene_portrait("father_home",memory,174)!=ImageRegistry.get_portrait_for_turn("father_home",1):
+		_fail("KTX flashback aged the first call")
+	var photo := DataRegistry.get_story_presentation("hyunsu_year4_echo")
+	if photo.get("channel")!="message" or photo.get("portrait_role")!="remote":
+		_fail("Work photo placed Hyunsu in the player's room")
+	for scene in ["hyunsu_reunion_meet","hyunsu_year4_echo","hyunsu_year5_call","arc_y5_gukbap_hyunsu"]:
+		if ImageRegistry.show_business_card("hyunsu_accounting",{"id":scene}) != (scene=="hyunsu_reunion_meet"):
+			_fail("Unexpected card pose in "+scene)
+	GameState.flags.hyunsu_pass_news_seen = true
+	for row in [
+		["father","father","father_home"], ["father","care","father_hospitalized"],
+		["hyunsu","hyunsuPhone","hyunsu_normal"], ["hyunsu","hyunsu","hyunsu_normal"],
+		["jiyeon","share","jiyeon_normal"], ["jiyeon","date","jiyeon_narrow_room"],
+		["jiyeon","post","jiyeon_narrow_room"], ["daeun","lunch","daeun_hometown_warm"],
+	]:
+		var look := Contacts.portrait(row[0],row[1],168)
+		if look != row[2] or ImageRegistry.get_portrait_for_turn(look,168).is_empty():
+			_fail("W168 %s expected %s, got %s" % [row[1],row[2],look])
+	GameState.flags[Contacts.BOOK] = {
+		"96":{"father":{"page":"father","action":"father"}},
+		"168":{"father":{"page":"care","action":"care"},
+			"daeun":{"page":"lunch","action":"lunch","look":"daeun_amusement"}}}
+	var before := GameState.flags.duplicate(true)
+	var calls := Contacts.history("father",220)
+	var dates := Contacts.history("daeun",220)
+	if calls.size()!=2 or calls[0].look!="father_home" or calls[1].look!="father_hospitalized" \
+			or dates.size()!=1 or dates[0].look!="daeun_amusement" or GameState.flags!=before:
+		_fail("Reading old calls changed the history or the saved date outfit")
 
 func _fail(message: String) -> void:
 	_failures.append(message)

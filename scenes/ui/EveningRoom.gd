@@ -189,8 +189,6 @@ func _home() -> void:
 
 
 const CONTACTS := preload("res://systems/MonthVisits.gd")
-const CONTACT_FACES := {"jaehyuk":"jaehyuk_charisma",
-	"father":"father_normal","sangchul":"sangchul_serious","hyunsu":"hyunsu_normal","minseo":"minseo_normal"}
 var phone_start := 0
 var phone_person := ""
 var print_focus := ""
@@ -245,6 +243,14 @@ func _contact_face(look_id: String, label: String, at: int, arrived := false) ->
 		image = ImageRegistry.load_texture(ImageRegistry.get_background("ktx_window" if arrived else "current_housing"))
 	else:
 		image = ImageRegistry.load_texture(ImageRegistry.get_portrait_for_turn(look_id,at))
+		# The wedding invitation is a private message. Use a headshot
+		# above Seongjun's staff pass, only inside the framed photo.
+		if look_id == "seongjun" and image:
+			var headshot := AtlasTexture.new()
+			headshot.atlas = image
+			var width := image.get_width() * .64
+			headshot.region = Rect2((image.get_width()-width)*.5, 0, width, image.get_height()*.44)
+			image = headshot
 	var face := _picture(stack,image)
 	face.size_flags_vertical=SIZE_EXPAND_FILL
 	if arrived: face.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_COVERED
@@ -331,8 +337,7 @@ func _thread(pid: String, index := -1, confirm := "", other:=false) -> void:
 	var label := CONTACTS.line("past" if saved else K.VISITS.channel(pid,week))
 	if saved: label+="    ·    %d.%02d" % [2026+(at-1)/48,1+(at-1)%48/4]
 	var route:=TRAILS.route_of(pid,prompt)
-	var look_id: String=CONTACT_FACES.get(pid,pid)
-	if pid in K.STYLES: look_id=message.look if saved else K.outing_look(pid,at)
+	var look_id: String=message.look if saved else CONTACTS.portrait(pid,prompt,at)
 	if route<0: _contact_face(look_id,label,at,saved and act in ["walk","desk"])
 	var date_line:="" if route<0 else ALBUM.date(at)+"    /    "+TRAILS.t("letterTitle")
 	var box := _card(_contact_name(pid),true,date_line)

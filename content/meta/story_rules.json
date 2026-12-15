@@ -3905,12 +3905,22 @@
         "portrait_role": "present"
       }
     },
+    "hyunsu_year4_echo": {
+      "presentation": {
+        "channel": "message",
+        "state": "received",
+        "scene_location": "current_housing",
+        "remote_location": "hyunsu_current_location",
+        "remote_actor": "hyunsu",
+        "portrait_role": "remote"
+      }
+    },
     "hyunsu_year5_call": {
       "presentation": {
         "channel": "video_call",
         "state": "connected",
         "scene_location": "current_housing",
-        "remote_location": "accounting_office",
+        "remote_location": "hyunsu_current_location",
         "remote_actor": "hyunsu",
         "portrait_role": "remote"
       }
@@ -3920,7 +3930,7 @@
         "channel": "video_call",
         "state": "connected",
         "scene_location": "current_housing",
-        "remote_location": "accounting_office",
+        "remote_location": "hyunsu_current_location",
         "remote_actor": "hyunsu",
         "portrait_role": "remote"
       }
