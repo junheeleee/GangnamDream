@@ -65,7 +65,7 @@
   "no_fee": {
     "ko": "열 주를 맡아 준 사람에게 수당이 간다. 내 의견은 아직 필요하단다.",
     "en": "The fee goes to whoever covered the ten weeks. They still want my opinion.",
-    "ja": "手当は十週を受け持った人に出る。私の意見も聞きたいそうだ。",
+    "ja": "手当は十週を受け持った人に出る。僕の意見も聞きたいそうだ。",
     "zh-CN": "津贴归接手十周的人。他们还想听听我的意见。",
     "zh-TW": "津貼歸接手十週的人。他們還想聽聽我的意見。"
   },
@@ -100,21 +100,21 @@
   "pupil": {
     "ko": "옆에서 첫 통화를 듣던 내가 이번엔 그 동료에게 먼저 물어봤다.",
     "en": "I asked the colleague I’d coached through that first call for advice.",
-    "ja": "最初の電話を隣で教えた同僚に、今度は私が相談した。",
+    "ja": "最初の電話を隣で教えた同僚に、今度は僕が相談した。",
     "zh-CN": "这次轮到我去请教那个我曾陪着接第一通电话的同事。",
     "zh-TW": "這次輪到我去請教那個我曾陪着接第一通電話的同事。"
   },
   "trade": {
-    "ko": "수당 절반을 내주고 얻은 이틀. 나중엔 다른 사람의 쉴 차례도 보이기 시작했다.",
-    "en": "Two days off cost half my fee. After that I noticed whose turn it was to rest.",
-    "ja": "手当の半分で得た二日。それから人の休む番も見えるようになった。",
-    "zh-CN": "半份津贴换来两天假。后来我也会留意该轮到谁休息了。",
-    "zh-TW": "半份津貼換來兩天假。後來我也會留意該輪到誰休息了。"
+    "ko": "수당 절반을 내주고 얻은 이틀. 그 뒤로 근무표를 짤 때 남의 쉬는 날부터 적었다.",
+    "en": "Two days off cost half my fee. After that, when I made the roster, I wrote in other people’s days off first.",
+    "ja": "手当の半分で得た二日。それからシフトを組むときは、人の休みから先に書いた。",
+    "zh-CN": "半份津贴换来两天假。后来排班时，我先写上别人的休息日。",
+    "zh-TW": "半份津貼換來兩天假。後來排班時，我先寫上別人的休息日。"
   },
   "shelter": {
     "ko": "첫 주와 맨 끝 주에 나 대신 출근한 사람. 그 사람 휴가 날짜를 나도 적어 뒀다.",
     "en": "Someone covered my first and last weeks. I wrote down their vacation dates too.",
-    "ja": "最初と最後の週を代わってくれた人の休みを、私も書き留めた。",
+    "ja": "最初と最後の週を代わってくれた人の休みを、僕も書き留めた。",
     "zh-CN": "有人替我上了首尾两周。我也记下了对方的休假日期。",
     "zh-TW": "有人替我上了首尾兩週。我也記下了對方的休假日期。"
   },
@@ -133,11 +133,11 @@
     "zh-TW": "第一次把活交出去那天，我沒來由地掏了兩次手機。"
   },
   "carry": {
-    "ko": "그때 맡은 일을 끝까지 해 보니, 어디서 손을 빌려야 하는지 겨우 보였다.",
-    "en": "Finishing that job taught me where I needed another pair of hands.",
-    "ja": "最後までやって、ようやくどこで人の手を借りるか分かった。",
-    "zh-CN": "那次做到底，才看清哪里需要别人帮忙。",
-    "zh-TW": "那次做到底，纔看清哪裏需要別人幫忙。"
+    "ko": "그때 맡은 일을 끝까지 했다. 다음 해 수첩 첫 장에 도움을 청할 사람 이름 셋을 적었다.",
+    "en": "I saw that job through to the end. On the first page of next year’s notebook, I wrote three names I could ask for help.",
+    "ja": "あの仕事は最後までやった。翌年の手帳の一ページ目に、手を借りられる人の名前を三つ書いた。",
+    "zh-CN": "那次的活儿我做到了最后。第二年的本子第一页，我写下三个可以求助的名字。",
+    "zh-TW": "那次的活兒我做到了最後。第二年的本子第一頁，我寫下三個可以求助的名字。"
   },
   "split": {
     "ko": "다음 해엔 일이 끝날 때까지 기다렸다가 밥 먹자는 문자만 보냈다.",
@@ -184,14 +184,14 @@
   "shop_last1": {
     "ko": "내가 열쇠를 돌릴 때마다 문 안쪽에서 후배가 불을 켰다.",
     "en": "Each time I turned the key, my junior switched the light on behind me.",
-    "ja": "私が鍵を回すたび、後輩が後ろから明かりをつけた。",
+    "ja": "僕が鍵を回すたび、後輩が後ろから明かりをつけた。",
     "zh-CN": "每次我转动钥匙，后辈都在身后开灯。",
     "zh-TW": "每次我轉動鑰匙，後輩都在身後開燈。"
   },
   "field_last0": {
     "ko": "형이 먼저 부를 사람 명단을 소리 내 읽었다. 내 이름에서 웃음이 새어 나왔다.",
     "en": "My old workmate read the first-call list out loud. We laughed at my name.",
-    "ja": "先輩が優先名簿を声に出して読んだ。私の名で笑いが漏れた。",
+    "ja": "先輩が優先名簿を声に出して読んだ。僕の名で笑いが漏れた。",
     "zh-CN": "老工友念起优先上工名单。念到我时笑出了声。",
     "zh-TW": "老工友念起優先上工名單。唸到我時笑出了聲。"
   },
@@ -205,7 +205,7 @@
   "field_after0": {
     "ko": "다음번엔 형 이름 바로 밑에 내 이름이 찍혔다. 우리는 같은 차를 탔다.",
     "en": "Next time my name was under his. We caught the same van.",
-    "ja": "次は先輩のすぐ下に私の名があった。同じ車に乗った。",
+    "ja": "次は先輩のすぐ下に僕の名があった。同じ車に乗った。",
     "zh-CN": "下次我的名字紧挨着老工友。我们上了同一辆车。",
     "zh-TW": "下次我的名字緊挨着老工友。我們上了同一輛車。"
   },
@@ -226,7 +226,7 @@
   "night": {
     "ko": "새벽 네 시에 안부를 물을 사람이 생겼다. 그 가게에선 아직도 내가 직접 전화를 받는지 궁금해했다.",
     "en": "At four in the morning I had someone to ask how I was. The shop wondered if I still answered in person.",
-    "ja": "朝四時に近況を聞く相手ができた。店は今も私が出るのか気にしていた。",
+    "ja": "朝四時に近況を聞く相手ができた。店は今も僕が出るのか気にしていた。",
     "zh-CN": "凌晨四点也有了问候的人。店里还想知道是不是我亲自接电话。",
     "zh-TW": "凌晨四點也有了問候的人。店裏還想知道是不是我親自接電話。"
   },
@@ -259,23 +259,23 @@
     "zh-TW": "這次接手的人先問了我。「您覺得該怎麼做？」"
   },
   "own": {
-    "ko": "열 주 동안 쥐고 있던 일을 끝내고 나니, 내 쪽에서 먼저 안부를 묻게 됐다.",
-    "en": "After ten weeks on the job, it was my turn to ask how they were doing.",
-    "ja": "十週の仕事を終え、今度は私から近況を尋ねた。",
-    "zh-CN": "忙完这十周，这次轮到我先开口问候了。",
-    "zh-TW": "忙完這十週，這次輪到我先開口問候了。"
+    "ko": "열 주 동안 쥐고 있던 일을 끝낸 날, 처음으로 그 사람들에게 밥은 먹었느냐고 먼저 물었다.",
+    "en": "The day I finished the job I’d held for ten weeks, I asked them first whether they’d eaten.",
+    "ja": "十週抱えた仕事を終えた日、初めて僕から、ご飯は食べたかと聞いた。",
+    "zh-CN": "攥了十周的活儿做完那天，我第一次先问他们吃饭了没有。",
+    "zh-TW": "攥了十週的活兒做完那天，我第一次先問他們吃飯了沒有。"
   },
   "office_last0": {
     "ko": "낡은 명찰을 뒤집자 처음 틀리게 쓴 내 이름이 비쳤다. 신입의 명찰은 두 번 확인했다.",
     "en": "My misspelled name showed through the old badge. I checked the new hire’s twice.",
-    "ja": "古い名札を裏返すと間違った私の名が透けた。新人のは二度確認した。",
+    "ja": "古い名札を裏返すと間違った僕の名が透けた。新人のは二度確認した。",
     "zh-CN": "翻过旧工牌，还能看见写错的名字。新人的我核对了两次。",
     "zh-TW": "翻過舊工牌，還能看見寫錯的名字。新人的我覈對了兩次。"
   },
   "office_last1": {
     "ko": "신입이 명찰을 뒤집어 보고 웃었다. 내 이름을 제대로 써서 다시 돌려줬다.",
     "en": "The new hire turned over the badge and smiled. It came back with my name spelled right.",
-    "ja": "新人は名札を裏返して笑い、私の名前を正しく書き直してくれた。",
+    "ja": "新人は名札を裏返して笑い、僕の名前を正しく書き直してくれた。",
     "zh-CN": "新人翻过工牌笑了。还回来时上面已改正了我的名字。",
     "zh-TW": "新人翻過工牌笑了。還回來時上面已改正了我的名字。"
   },
@@ -289,14 +289,14 @@
   "store_last1": {
     "ko": "마지막 우유를 같이 채우던 신입이 이제 내 몫까지 유통기한을 확인해 둔다.",
     "en": "The clerk who stocked milk with me now checks the dates on my shelf too.",
-    "ja": "一緒に牛乳を並べた新人が私の分まで期限を調べてくれる。",
+    "ja": "一緒に牛乳を並べた新人が僕の分まで期限を調べてくれる。",
     "zh-CN": "一起补牛奶的新人现在连我这边的保质期都查好了。",
     "zh-TW": "一起補牛奶的新人現在連我這邊的保質期都查好了。"
   },
   "rider_last0": {
     "ko": "그 길을 알려 준 후배가 내게 샛길 하나를 더 가르쳐 줬다.",
     "en": "The rider I trained showed me another shortcut.",
-    "ja": "道を教えた後輩が私に抜け道を一つ教えてくれた。",
+    "ja": "道を教えた後輩が僕に抜け道を一つ教えてくれた。",
     "zh-CN": "我带过的骑手又教了我一条近路。",
     "zh-TW": "我帶過的騎手又教了我一條近路。"
   },
@@ -338,7 +338,7 @@
   "job_01_end0": {
     "ko": "공장 수위실에서 도시락 뚜껑을 열었다. 다섯 사람이 반찬을 조금씩 덜어 내 뚜껑에 올려줬다.",
     "en": "In the guard booth, all five put a little of their dinner on my empty lid.",
-    "ja": "守衛室で五人が私の弁当のふたに少しずつおかずを分けてくれた。",
+    "ja": "守衛室で五人が僕の弁当のふたに少しずつおかずを分けてくれた。",
     "zh-CN": "在门卫室，五个人各夹了一点菜放在我的空饭盒盖上。",
     "zh-TW": "在門衛室，五個人各夾了一點菜放在我的空飯盒蓋上。"
   },
@@ -499,7 +499,7 @@
   "job_04_after0": {
     "ko": "상인은 내 목소리가 나올 때마다 전화를 끊고 손님을 한 명 더 받는다.",
     "en": "The vendor hears my voice, hangs up and serves one more customer.",
-    "ja": "店主は私の声を聞くと電話を切ってもう一人接客する。",
+    "ja": "店主は僕の声を聞くと電話を切ってもう一人接客する。",
     "zh-CN": "摊主一听见我的声音就挂断，再招呼一个客人。",
     "zh-TW": "攤主一聽見我的聲音就掛斷，再招呼一個客人。"
   },
@@ -520,7 +520,7 @@
   "job_05_signature_a": {
     "ko": "내가 틀린 풀이를 칠판에 쓴다",
     "en": "Put my wrong answer on the board",
-    "ja": "私の間違いを板書する",
+    "ja": "僕の間違いを板書する",
     "zh-CN": "把我做错的题写到黑板上",
     "zh-TW": "把我做錯的題寫到黑板上"
   },
@@ -541,14 +541,14 @@
   "job_05_end1": {
     "ko": "한 바퀴 돌아온 노트엔 풀이 대신 작은 글씨가 가득했다. ‘나도 여기.’ 나도 한 줄 보탰다.",
     "en": "The book came back full of tiny notes. “Me too, right here.” I added mine.",
-    "ja": "一周したノートは小さな字でいっぱいだった。「私もここ」。私も書き足した。",
+    "ja": "一周したノートは小さな字でいっぱいだった。「私もここ」。僕も書き足した。",
     "zh-CN": "本子转了一圈，写满小字。“我也卡在这儿。”我也添了一行。",
     "zh-TW": "本子轉了一圈，寫滿小字。“我也卡在這兒。”我也添了一行。"
   },
   "job_05_after0": {
     "ko": "졸업생은 내 틀린 풀이를 코팅해 뒀다. 첫 수업 때마다 그걸 나눠 준단다.",
     "en": "My former pupil laminated my mistake to pass around every first lesson.",
-    "ja": "卒業生は私の誤答をラミネートし、初回の授業で配っている。",
+    "ja": "卒業生は僕の誤答をラミネートし、初回の授業で配っている。",
     "zh-CN": "毕业生把我的错题塑封起来，每次第一节课都传给学生。",
     "zh-TW": "畢業生把我的錯題塑封起來，每次第一節課都傳給學生。"
   },
@@ -646,7 +646,7 @@
   "job_07_after0": {
     "ko": "후배는 내 철회문까지 묶어서 첫 보고서를 냈다. 첫 독자는 나였다.",
     "en": "My junior bound my retraction into a first report. I was its first reader.",
-    "ja": "後輩は私の撤回文も初の報告書に綴じた。最初の読者は私だった。",
+    "ja": "後輩は僕の撤回文も初の報告書に綴じた。最初の読者は僕だった。",
     "zh-CN": "后辈把我的撤回声明也装订进首份报告。我是第一个读者。",
     "zh-TW": "後輩把我的撤回聲明也裝訂進首份報告。我是第一個讀者。"
   },
@@ -695,14 +695,14 @@
   "job_08_after0": {
     "ko": "다음 주문에도 사흘이 비었다. 이번엔 협력사에서 내 휴가 날짜부터 물었다.",
     "en": "Three days stayed blank next time. The supplier asked about my vacation first.",
-    "ja": "次も三日空いた。今度は先方が私の休みを先に聞いた。",
+    "ja": "次も三日空いた。今度は先方が僕の休みを先に聞いた。",
     "zh-CN": "下次订单也空了三天。这回供应商先问了我的假期。",
     "zh-TW": "下次訂單也空了三天。這回供應商先問了我的假期。"
   },
   "job_08_after1": {
     "ko": "다음 회의의 초대장은 협력사가 보냈다. 우리 쪽이 방문증을 찼다.",
     "en": "The supplier hosted the next meeting. We wore the visitor badges.",
-    "ja": "次の会議は先方から招待が来た。入館証をつけたのは私たちだ。",
+    "ja": "次の会議は先方から招待が来た。入館証をつけたのは僕たちだ。",
     "zh-CN": "下次会议由供应商发邀请。戴访客证的换成了我们。",
     "zh-TW": "下次會議由供應商發邀請。戴訪客證的換成了我們。"
   },
@@ -828,7 +828,7 @@
   "job_11_end0": {
     "ko": "외상 장부에 내 이름이 있었다. 첫 시연 날 먹은 국수 두 그릇. 지갑을 꺼냈더니 점주가 연필로 줄을 그었다.",
     "en": "My name was there. Two bowls of noodles on demo day. As I reached for my wallet the owner penciled them out.",
-    "ja": "私の名だ。初実演の日の麺二杯。財布を出すと店主が鉛筆で線を引いた。",
+    "ja": "僕の名だ。初実演の日の麺二杯。財布を出すと店主が鉛筆で線を引いた。",
     "zh-CN": "上面是我的名字。首次演示吃的两碗面。我刚掏钱包，店主就用铅笔划掉了。",
     "zh-TW": "上面是我的名字。首次演示喫的兩碗麪。我剛掏錢包，店主就用鉛筆劃掉了。"
   },
@@ -884,7 +884,7 @@
   "job_12_end1": {
     "ko": "반장은 정지 버튼을 누르더니 의자부터 네 개 가져왔다. 나도 앉아서 밤이 어떻게 넘어가는지 들었다.",
     "en": "The lead hit stop and brought four chairs. I sat and listened to what happens when the date rolls over.",
-    "ja": "班長は停止を押して椅子を四つ持ってきた。私も座り、日付が変わる頃の話を聞いた。",
+    "ja": "班長は停止を押して椅子を四つ持ってきた。僕も座り、日付が変わる頃の話を聞いた。",
     "zh-CN": "班长按下暂停，先搬来四把椅子。我也坐下听他们讲过零点的事。",
     "zh-TW": "班長按下暫停，先搬來四把椅子。我也坐下聽他們講過零點的事。"
   },
@@ -982,21 +982,21 @@
   "job_14_end1": {
     "ko": "고객은 약관 맨 뒤 내 전화번호에 줄을 쳤다. “안 되는 날에도 여기로 걸면 되죠?”",
     "en": "The client highlighted my number on the back. “Even when the answer is no, I can call here, right?”",
-    "ja": "お客は裏の私の番号に線を引いた。「だめな日もここにかけていいね？」",
+    "ja": "お客は裏の僕の番号に線を引いた。「だめな日もここにかけていいね？」",
     "zh-CN": "顾客在末页我的号码下画了线。“不赔的时候也可以打这里吧？”",
     "zh-TW": "顧客在末頁我的號碼下畫了線。“不賠的時候也可以打這裏吧？”"
   },
   "job_14_after0": {
     "ko": "신입이 내 옛 메모를 교육에 써도 되냐고 물었다. 내 이름까지 쓰라고 했다.",
     "en": "A new hire asked to use my old note in training. I told them to leave my name on it.",
-    "ja": "新人が研修に古いメモを使いたいと言った。私の名も残すよう頼んだ。",
+    "ja": "新人が研修に古いメモを使いたいと言った。僕の名も残すよう頼んだ。",
     "zh-CN": "新人问能否拿我的旧便条做培训。我让他把我的名字也留下。",
     "zh-TW": "新人問能否拿我的舊便條做培訓。我讓他把我的名字也留下。"
   },
   "job_14_after1": {
     "ko": "그 고객은 다음 상담 때 형광펜 두 자루를 가져왔다. 한 자루는 내 쪽에 놓았다.",
     "en": "At the next meeting the client brought two markers and slid one over to me.",
-    "ja": "次の相談でお客はペンを二本持って来て、一本を私の前に置いた。",
+    "ja": "次の相談でお客はペンを二本持って来て、一本を僕の前に置いた。",
     "zh-CN": "下次见面，顾客带来两支荧光笔，把一支放在我面前。",
     "zh-TW": "下次見面，顧客帶來兩支熒光筆，把一支放在我面前。"
   },
@@ -1038,7 +1038,7 @@
   "job_15_after0": {
     "ko": "다음 상자엔 서울 도착 시각을 쓰는 칸이 따로 생겼다. 내 서명은 더 필요 없었다.",
     "en": "The next box had a space for Seoul arrival time. My signature was no longer needed.",
-    "ja": "次の箱にはソウル到着時刻の欄ができた。もう私の署名はいらない。",
+    "ja": "次の箱にはソウル到着時刻の欄ができた。もう僕の署名はいらない。",
     "zh-CN": "下个箱子多了首尔到达时间栏，不再需要我的签名。",
     "zh-TW": "下個箱子多了首爾到達時間欄，不再需要我的簽名。"
   },
@@ -1059,21 +1059,21 @@
   "job_01_trace1": {
     "ko": "첫 수량을 혼자 정한 신입은 이제 내 예상보다 늘 하나 더 시킨다.",
     "en": "The clerk who made that first estimate now orders one more than I would.",
-    "ja": "自分で数を決めた新人は今では私の予想より一つ多く頼む。",
+    "ja": "自分で数を決めた新人は今では僕の予想より一つ多く頼む。",
     "zh-CN": "当初自己定数量的新人，现在总比我预想的多订一份。",
     "zh-TW": "當初自己定數量的新人，現在總比我預想的多訂一份。"
   },
   "job_02_trace0": {
     "ko": "첫 바퀴를 뒤따라오던 신입이 내 등 사진을 보내 왔다.",
     "en": "The rider who followed my first lap sent me a photo of my back.",
-    "ja": "最初の一周をついてきた新人が私の背中の写真を送ってきた。",
+    "ja": "最初の一周をついてきた新人が僕の背中の写真を送ってきた。",
     "zh-CN": "第一圈跟着我的新人发来一张我的背影。",
     "zh-TW": "第一圈跟着我的新人發來一張我的背影。"
   },
   "job_02_trace1": {
     "ko": "내가 헤맨 골목은 신입들 사이에서 내 별명으로 불린다.",
     "en": "New riders call the alley where I got lost by my nickname.",
-    "ja": "私が迷った路地を新人たちは私のあだ名で呼ぶ。",
+    "ja": "僕が迷った路地を新人たちは僕のあだ名で呼ぶ。",
     "zh-CN": "新人用我的外号称呼我迷过路的那条巷子。",
     "zh-TW": "新人用我的外號稱呼我迷過路的那條巷子。"
   },
@@ -1115,14 +1115,14 @@
   "job_05_trace1": {
     "ko": "졸업생의 첫 수업을 들은 내 자리엔 아직 학생용 이름표가 있다.",
     "en": "There’s still a student name card on the desk where I took my former pupil’s first lesson.",
-    "ja": "卒業生の初授業を聞いた席に私の生徒用名札が残っている。",
+    "ja": "卒業生の初授業を聞いた席に僕の生徒用名札が残っている。",
     "zh-CN": "我听毕业生第一堂课的座位上还摆着我的学生名牌。",
     "zh-TW": "我聽畢業生第一堂課的座位上還擺着我的學生名牌。"
   },
   "job_06_trace0": {
     "ko": "신입은 내가 쓰던 낡은 기기를 버리지 않고 책상 한쪽에 남겨 뒀다.",
     "en": "My junior kept my old test device on the corner of the desk.",
-    "ja": "新人は私が試した古い端末を机の隅に残した。",
+    "ja": "新人は僕が試した古い端末を机の隅に残した。",
     "zh-CN": "新人没扔我测试用的旧设备，把它留在桌角。",
     "zh-TW": "新人沒扔我測試用的舊設備，把它留在桌角。"
   },
@@ -1234,7 +1234,7 @@
   "job_14_trace0": {
     "ko": "같이 들었던 상담 녹음엔 내가 숨을 들이마시는 소리까지 남아 있다.",
     "en": "The recording we listened to even caught me drawing breath.",
-    "ja": "一緒に聞いた相談の録音には私の息継ぎまで残る。",
+    "ja": "一緒に聞いた相談の録音には僕の息継ぎまで残る。",
     "zh-CN": "一起听过的录音里连我吸气的声音都留着。",
     "zh-TW": "一起聽過的錄音裏連我吸氣的聲音都留着。"
   },

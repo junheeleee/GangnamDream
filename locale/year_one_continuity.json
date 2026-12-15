@@ -658,11 +658,11 @@
     "zh-TW": "他重新打開那個視窗。昨晚大得刺眼的數字，白天看起來小了。螢幕亮度沒變。他看了眼儲存時間，凌晨兩點十七分。"
   },
   "echo_arc_midpoint_reckoning_1": {
-    "ko": "오늘 할 일 하나를 긋고 나니 다음 줄이 비었다. 전 같으면 뭔가 더 적었을 텐데, 그는 펜을 뚜껑부터 닫았다. 저녁을 먹는 동안 그 빈칸은 아무 일도 만들지 않았다.",
-    "en": "He crossed off today’s one task. The line below it was empty. Once he’d have filled it. He capped the pen. Nothing happened to that empty line while he ate dinner.",
-    "ja": "今日の用を一つ消した。次の行が空いた。以前なら何か書き足しただろう。ペンのふたを閉めた。夕飯の間、空欄は空欄のままだった。",
-    "zh-CN": "勾掉今天的一件事，下一行空着。以前他总要再添点什么。这次他盖上笔帽。吃完一顿晚饭，那一行依旧空着。",
-    "zh-TW": "勾掉今天的一件事，下一行空著。以前他總要再添點什麼。這次他蓋上筆蓋。吃完一頓晚飯，那一行依舊空著。"
+    "ko": "오늘 할 일 하나를 긋고 나니 다음 줄이 비었다. 전 같으면 뭔가 더 적었을 텐데, 그는 펜을 뚜껑부터 닫았다.",
+    "en": "He crossed off today’s one task. The line below it was empty. Once he’d have filled it. He capped the pen.",
+    "ja": "今日の用を一つ消した。次の行が空いた。以前なら何か書き足しただろう。ペンのふたを閉めた。",
+    "zh-CN": "勾掉今天的一件事，下一行空着。以前他总要再添点什么。这次他盖上笔帽。",
+    "zh-TW": "勾掉今天的一件事，下一行空著。以前他總要再添點什麼。這次他蓋上筆蓋。"
   },
   "echo_arc_midpoint_reckoning_2": {
     "ko": "새로 쓴 계획을 예전 장 위에 겹쳤다. 다 바꾼 줄 알았는데 두 장의 같은 자리에 같은 숫자가 있었다. 그 숫자에만 동그라미를 치고 두 장을 함께 접었다.",
@@ -672,11 +672,11 @@
     "zh-TW": "他把新計畫疊在舊頁上。以為什麼都改了，兩張紙上卻有個數字落在同一個位置。他只圈了它，把兩頁一起摺好。"
   },
   "echo_arc_36_trust_crack_0": {
-    "ko": "전화번호를 지워도 지난 문자 맨 위에는 숫자 열한 자리가 남았다. 누구 번호인지 한눈에 알았다. 대화까지 지울까 하다가 화면을 닫았다. 연락을 끊는 일과 기억에서 지우는 일은 다른 손동작이었다.",
-    "en": "Deleting the contact left eleven digits above the old messages. He recognized them at a glance. His thumb hovered over the thread, then closed the screen. Cutting contact and erasing a conversation took two different gestures.",
-    "ja": "連絡先を消してもメッセージの上には十一桁が残った。誰の番号か一目で分かった。履歴も消そうか迷い、画面を閉じた。縁を切るのと会話を消すのは別の指の動きだった。",
-    "zh-CN": "删了联系人，旧短信上方还留着十一位数字。他一眼就认出来了。要不要连对话也删掉？他关了屏幕。不再联系和抹掉一段话，手指做的是两个动作。",
-    "zh-TW": "刪了聯絡人，舊訊息上方還留著十一位數字。他一眼就認出來了。要不要連對話也刪掉？他關了螢幕。不再聯絡和抹掉一段話，手指做的是兩個動作。"
+    "ko": "전화번호를 지워도 지난 문자 맨 위에는 숫자 열한 자리가 남았다. 누구 번호인지 한눈에 알았다. 대화까지 지울까 하다가 화면을 닫았다.",
+    "en": "Deleting the contact left eleven digits above the old messages. He recognized them at a glance. His thumb hovered over the thread, then closed the screen.",
+    "ja": "連絡先を消してもメッセージの上には十一桁が残った。誰の番号か一目で分かった。履歴も消そうか迷い、画面を閉じた。",
+    "zh-CN": "删了联系人，旧短信上方还留着十一位数字。他一眼就认出来了。要不要连对话也删掉？他关了屏幕。",
+    "zh-TW": "刪了聯絡人，舊訊息上方還留著十一位數字。他一眼就認出來了。要不要連對話也刪掉？他關了螢幕。"
   },
   "echo_arc_36_trust_crack_1": {
     "ko": "그 사람이 말했던 사정을 집에서 한 번 더 적어 봤다. 들은 얘기는 두 줄이었다. 그 사람이 자기 이름으로는 왜 안 되는지, 그 다음 줄에 쓸 말은 없었다. 펜을 내려놨다.",
@@ -693,11 +693,11 @@
     "zh-TW": "又經過小吃攤時，他看到上回座位旁空了一張凳子。有個客人挪開外套給他讓座。他點頭道謝，繼續往家走。"
   },
   "echo_arc_endgame_sixmonths_0": {
-    "ko": "계획 파일을 열 때마다 커서는 마지막에 비워 둔 칸으로 갔다. 거기서 멈추기로 한 적이 없어서, 멈추지 못한 날도 표에는 남지 않았다. 오늘 날짜만 여백에 적었다.",
-    "en": "Each time he opened the plan, the cursor landed in the field he’d left blank. With no stopping rule, the days he failed to stop never showed up in the table. He wrote today’s date in the margin.",
-    "ja": "計画を開くたびカーソルは空けた欄に戻った。やめる条件がないから、やめられなかった日も表に残らない。余白に今日の日付だけ書いた。",
-    "zh-CN": "每次打开计划，光标都落在留白的那格。没定何时收手，没能收手的日子也不会出现在表里。他只在页边写下今天的日期。",
-    "zh-TW": "每次打開計畫，游標都落在留白的那格。沒定何時收手，沒能收手的日子也不會出現在表裡。他只在頁邊寫下今天的日期。"
+    "ko": "계획 파일을 열 때마다 커서는 마지막에 비워 둔 칸으로 갔다. 오늘 날짜만 여백에 적었다.",
+    "en": "Each time he opened the plan, the cursor landed in the field he’d left blank. He wrote today’s date in the margin.",
+    "ja": "計画を開くたびカーソルは空けた欄に戻った。余白に今日の日付だけ書いた。",
+    "zh-CN": "每次打开计划，光标都落在留白的那格。他只在页边写下今天的日期。",
+    "zh-TW": "每次打開計畫，游標都落在留白的那格。他只在頁邊寫下今天的日期。"
   },
   "echo_arc_endgame_sixmonths_1": {
     "ko": "같은 숫자를 종이에 손으로 더했다. 끝자리가 같았다. 계산기를 다시 누를 핑계가 없어졌다. 남은 종이를 반으로 접어 수첩에 끼웠다.",
@@ -777,11 +777,11 @@
     "zh-TW": "寫下答應幫忙前要問的話"
   },
   "note_arc_jaehyuk_02b_favor_2": {
-    "ko": "군대에서 재혁과 함께 다 먹지 못한 복숭아 통조림. 지난달에는 그 말만 적었다. 오늘은 누가 숟가락을 가지러 갔는지까지 떠올랐다. 부탁 하나를 두고 망설이는 사이에도 그런 날은 그대로 있었다.",
-    "en": "A tin of peaches he and Jaehyuk never finished in the army. Last month that was all he wrote. Today he even remembered who went for spoons. That afternoon still belonged to them, however he felt about the favor.",
-    "ja": "兵役中、ジェヒョクと食べきれなかった桃の缶詰。先月はそうとだけ書いた。今日はどちらがスプーンを取りに行ったかまで思い出した。頼みを迷っていても、あの日は消えない。",
-    "zh-CN": "在部队时，和 Jaehyuk 没吃完的一罐桃子。上个月只写了这几个字。今天连是谁去拿勺子都想起来了。即使还在为人情犹豫，那段日子也还在。",
-    "zh-TW": "在部隊時，和 Jaehyuk 沒吃完的一罐桃子。上個月只寫了這幾個字。今天連是誰去拿湯匙都想起來了。即使還在為人情猶豫，那段日子也還在。"
+    "ko": "군대에서 재혁과 함께 다 먹지 못한 복숭아 통조림. 지난달에는 그 말만 적었다. 오늘은 누가 숟가락을 가지러 갔는지까지 떠올랐다.",
+    "en": "A tin of peaches he and Jaehyuk never finished in the army. Last month that was all he wrote. Today he even remembered who went for spoons.",
+    "ja": "兵役中、ジェヒョクと食べきれなかった桃の缶詰。先月はそうとだけ書いた。今日はどちらがスプーンを取りに行ったかまで思い出した。",
+    "zh-CN": "在部队时，和 Jaehyuk 没吃完的一罐桃子。上个月只写了这几个字。今天连是谁去拿勺子都想起来了。",
+    "zh-TW": "在部隊時，和 Jaehyuk 沒吃完的一罐桃子。上個月只寫了這幾個字。今天連是誰去拿湯匙都想起來了。"
   },
   "note_arc_jaehyuk_02b_favor_3": {
     "ko": "‘내가 안 해도 돼?’ 지난달 수첩에 적은 질문을 소리 내 읽었다. 종이에 적었을 때보다 모질게 들렸다. 한 줄 아래에 ‘언제까지 답하면 돼?’를 적었다. 두 질문 중 어느 쪽도 지우지 않았다.",
@@ -833,18 +833,18 @@
     "zh-TW": "再看一眼父親文件上的簽名欄"
   },
   "note_arc_36_trust_crack_2": {
-    "ko": "‘오늘은 답 못 해.’ 지난달에는 집에서만 해 보던 말이었다. 이번에 전화로 사소한 부탁을 받았을 때 그 문장이 먼저 나왔다. 상대는 “그럼 내일” 하고 끊었다. 한 박자 버는 일에 이렇게 짧은 말이면 됐다.",
-    "en": "“I can’t answer today.” Last month he’d only said it to an empty room. When a small favor came up by phone, it came out on its own. “Tomorrow, then.” The caller hung up. That was all it took to buy a day.",
-    "ja": "「今日は答えられない」先月は家でしか言えなかった。電話で小さな頼みをされたとき、口から出た。「じゃあ明日」と相手は切った。一日待ってもらうにはこれだけでよかった。",
-    "zh-CN": "“今天没法答复。”上个月只在没人的屋里练过。这回接电话有人托他帮个小忙，他顺口就说出来了。“那就明天。”对方挂了。原来只要这么一句，就能多一天。",
-    "zh-TW": "「今天沒辦法答覆。」上個月只在沒人的屋裡練過。這回電話裡有人託他幫個小忙，他順口就說出來了。「那就明天。」對方掛了。原來只要這麼一句，就能多一天。"
+    "ko": "‘오늘은 답 못 해.’ 지난달에는 집에서만 해 보던 말이었다. 이번에 전화로 사소한 부탁을 받았을 때 그 문장이 먼저 나왔다. 상대는 “그럼 내일” 하고 끊었다.",
+    "en": "“I can’t answer today.” Last month he’d only said it to an empty room. When a small favor came up by phone, it came out on its own. “Tomorrow, then.” The caller hung up.",
+    "ja": "「今日は答えられない」先月は家でしか言えなかった。電話で小さな頼みをされたとき、口から出た。「じゃあ明日」と相手は切った。",
+    "zh-CN": "“今天没法答复。”上个月只在没人的屋里练过。这回接电话有人托他帮个小忙，他顺口就说出来了。“那就明天。”对方挂了。",
+    "zh-TW": "「今天沒辦法答覆。」上個月只在沒人的屋裡練過。這回電話裡有人託他幫個小忙，他順口就說出來了。「那就明天。」對方掛了。"
   },
   "note_arc_36_trust_crack_3": {
-    "ko": "화면을 확대하자 아버지 서명의 마지막 획이 네모난 점들로 부서졌다. 더 크게 본다고 그날 사정까지 읽히지는 않았다. 그는 배율을 원래대로 돌렸다. 이번에는 빈 서명란 쪽을 오래 봤다.",
-    "en": "Zooming in broke the last stroke of his father’s signature into squares. Magnification couldn’t explain the day he signed. He reset the zoom. This time he studied the empty signature line.",
-    "ja": "拡大すると父の署名の最後の一画が四角い点になった。大きくしてもあの日の事情は読めない。倍率を戻した。今度は空の署名欄を長く見た。",
-    "zh-CN": "放大后，父亲签名的最后一笔碎成小方块。再放大也看不出当时的处境。他恢复原来的比例，这次看了空的签名栏很久。",
-    "zh-TW": "放大後，父親簽名的最後一筆碎成小方塊。再放大也看不出當時的處境。他恢復原來的比例，這次看了空的簽名欄很久。"
+    "ko": "화면을 확대하자 아버지 서명의 마지막 획이 네모난 점들로 부서졌다. 그는 배율을 원래대로 돌렸다. 이번에는 빈 서명란 쪽을 오래 봤다.",
+    "en": "Zooming in broke the last stroke of his father’s signature into squares. He reset the zoom. This time he studied the empty signature line.",
+    "ja": "拡大すると父の署名の最後の一画が四角い点になった。倍率を戻した。今度は空の署名欄を長く見た。",
+    "zh-CN": "放大后，父亲签名的最后一笔碎成小方块。他恢复原来的比例，这次看了空的签名栏很久。",
+    "zh-TW": "放大後，父親簽名的最後一筆碎成小方塊。他恢復原來的比例，這次看了空的簽名欄很久。"
   },
   "note_arc_endgame_sixmonths_0": {
     "ko": "마지막 날 스스로에게 물을 것을 적는다",

@@ -1680,28 +1680,28 @@
     "zh-TW": "Daeun「你這麼喜歡牠呀？%s。我也要記住。」"
   },
   "book_jiyeon_win": {
-    "ko": "지연  “축하해요. 근데 왜 전화로는 안 해요? 웃는 소리 듣고 싶은데.”",
+    "ko": "지연  “축하해. 근데 왜 전화로는 안 해? 웃는 소리 듣고 싶은데.”",
     "en": "Jiyeon  “Congrats. Why text? I want to hear you laugh.”",
     "ja": "ジヨン「おめでとう。電話で言ってよ。笑い声が聞きたい」",
     "zh-CN": "Jiyeon “恭喜。怎么不打电话？我想听你笑。”",
     "zh-TW": "Jiyeon「恭喜。怎麼不打電話？我想聽你笑。」"
   },
   "book_jiyeon_loss": {
-    "ko": "지연  “돈 얘긴 이따 해요. 민준 씨는 괜찮아요?”",
+    "ko": "지연  “돈 얘긴 이따 해. 오빠는 괜찮아?”",
     "en": "Jiyeon  “I saw how much you lost. How are you doing?”",
-    "ja": "ジヨン「金額は読んだよ。ミンジュンさんは大丈夫？」",
+    "ja": "ジヨン「金額は読んだよ。オッパは大丈夫？」",
     "zh-CN": "Jiyeon “我看到了你输了多少。你还好吗？”",
     "zh-TW": "Jiyeon「我看到你輸了多少。你還好嗎？」"
   },
   "book_jiyeon_horse": {
-    "ko": "지연  “%s. 이번엔 나도 출전표에서 찾아볼게요.”",
+    "ko": "지연  “%s. 이번엔 나도 출전표에서 찾아볼게.”",
     "en": "Jiyeon  “%s. I’ll look for that name on the card.”",
     "ja": "ジヨン「%s。今度は私も出走表で探してみるね」",
     "zh-CN": "Jiyeon “%s。下次我也在出赛表上找找。”",
     "zh-TW": "Jiyeon「%s。下次我也在出賽表上找找。」"
   },
   "book_busan": {
-    "ko": "지연  “부산까지 들리겠어요. 그 말 이름 부르는 소리.”",
+    "ko": "지연  “부산까지 들리겠다. 그 말 이름 부르는 소리.”",
     "en": "Jiyeon  “I can almost hear you cheering from Busan.”",
     "ja": "ジヨン「応援の声、釜山まで届きそう」",
     "zh-CN": "Jiyeon “你喊那匹马的声音，釜山这边都快听见了。”",
