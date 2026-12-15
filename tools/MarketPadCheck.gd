@@ -1,0 +1,281 @@
+extends "res://tools/FullGameRuntimeTrace.gd"
+## Synthetic pad events in real controls. Separate from the policy campaigns.
+## Use StoryNameplateBootstrap with a fresh namespace. No physical hardware required.
+const FLOW_PAD := preload("res://systems/FullStoryFlow.gd")
+const GUIDE := preload("res://scenes/TutorialOverlay.gd")
+const TRACK_PAD := preload("res://scenes/RaceTrack.gd")
+const DOWN := JOY_BUTTON_DPAD_DOWN
+const UP := JOY_BUTTON_DPAD_UP
+const RIGHT := JOY_BUTTON_DPAD_RIGHT
+const LEFT := JOY_BUTTON_DPAD_LEFT
+const OK_PAD := JOY_BUTTON_A
+const BACK := JOY_BUTTON_B
+const TABLES := {
+	"RaceTrack": ["_pad_horse_idx", "_pad_stake_idx", "_bet_type", "_picks", "_race_tools"],
+	"HoldemClub": ["_buy_in", "_pad_action_idx"],
+	"BaccaratTable": ["_pad_cursor_idx", "_active_stake", "_choosing_chip", "_bet_p", "_bet_b", "_bet_pp"],
+	"BigWheelGame": ["_pad_seg_idx", "_stake", "_pad_focus_spin", "_bet_segment"],
+	"DaiSaiTable": ["_pad_simple_idx", "_stake", "_pad_mode", "_bet_type", "_selected"],
+	"RouletteTable": ["_pad_outside_idx", "_stake", "_pad_mode", "_pad_number", "_bet_amount"],
+	"SlotMachineGame": ["_active_stake"],
+	"BlackjackTable": ["_stake", "_pad_action_idx"],
+	"JeongseonCasino": ["_pad_game_idx"],
+}
+var checks := 0
+var failures := 0
+var surface: Control
+var shots := OS.get_environment("MARKET_PAD_SHOTS")
+
+
+func _ready() -> void:
+	if not OS.get_user_data_dir().get_file().begins_with("GangnamDream_StoryNameplateQA_"):
+		get_tree().quit(2)
+		return
+	await frames(4)
+	LocaleManager.set_language(OS.get_environment("TARGET_LANG") if OS.has_environment("TARGET_LANG") else "ko")
+	GameState.start_new_game()
+	GameState.flags[FLOW_PAD.STATE_KEY] = {"profile": FLOW_PAD.PROFILE_FULL}
+	GameState.flags["investment_lesson_1"] = true
+	GameState.monthly_income = 3000000
+	for id in ["scalping", "holdem", "slot", "racetrack", "bigwheel", "roulette", "baccarat", "blackjack", "daisai"]:
+		GUIDE._seen[id] = true
+	print("MARKET_PAD_BEGIN ", LocaleManager.language, " ", get_window().size, " ", Input.get_connected_joypads())
+	await trading()
+	await scalping()
+	for id: String in TABLES:
+		await open_surface(id)
+		await table_focus(id)
+		await close_surface()
+	await frames(35)
+	await _release_audio_for_exit()
+	await preload("res://tools/AudioMixClock.gd").drain(get_tree())
+	print("MARKET_PAD_END checks=", checks, " failures=", failures)
+	get_tree().quit(int(failures > 0))
+
+
+func expect(ok: bool, label: String) -> void:
+	checks += 1
+	if not ok:
+		failures += 1
+		print("MARKET_PAD_FAIL ", label, " owner=", key())
+
+
+func frames(count := 3) -> void:
+	for i in count:
+		await get_tree().process_frame
+
+
+func press(button: JoyButton) -> void:
+	for down: bool in [true, false]:
+		var event := InputEventJoypadButton.new()
+		event.button_index = button
+		event.pressed = down
+		Input.parse_input_event(event)
+		await frames(2)
+
+
+func axis(id: JoyAxis, value: float) -> void:
+	var event := InputEventJoypadMotion.new()
+	event.axis = id
+	event.axis_value = value
+	Input.parse_input_event(event)
+	await frames(2)
+
+
+func wobble(id: JoyAxis) -> void:
+	for value in [0.56, 0.44, 0.58, 0.46, 0.56, 0.0]:
+		await axis(id, value)
+
+
+func key() -> String:
+	var focus := get_viewport().gui_get_focus_owner()
+	return str(focus.get_meta("trading_focus_key", focus.name)) if focus else "-"
+
+
+func capture(id: String) -> void:
+	if shots.is_empty() or DisplayServer.get_name() == "headless":
+		return
+	await frames(12)
+	await RenderingServer.frame_post_draw
+	expect(get_viewport().get_texture().get_image().save_png(shots.path_join(id + ".png")) == OK, id)
+
+
+func open_surface(id: String) -> void:
+	GameState.money = 6193163
+	surface = load("res://scenes/" + id + ".gd").new()
+	if id == "TradingFloor":
+		var market := preload("res://systems/InvestmentSystem.gd").new()
+		add_child(market)
+		market.initialize()
+		surface.setup(market)
+	add_child(surface)
+	await frames()
+	surface.open()
+	await frames(16)
+	expect(surface.is_visible_in_tree(), id + " did not open")
+
+
+func close_surface() -> void:
+	if surface.has_method("_on_exit"):
+		surface._on_exit()
+	elif surface.has_method("_close_session"):
+		surface._close_session()
+	elif surface.has_method("_close"):
+		surface._close()
+	surface.queue_free()
+	await frames(5)
+
+
+func trading() -> void:
+	await open_surface("TradingFloor")
+	var ids: Array = surface._asset_ids()
+	var initial: float = GameState.money
+	await wobble(JOY_AXIS_LEFT_Y)
+	expect(key() == "asset:" + str(ids[1]) and surface._selected == ids[0], "stock wobble")
+	await press(OK_PAD)
+	expect(surface._selected == ids[1], "stock confirmation")
+	if surface._tabs.visible:
+		await press(JOY_BUTTON_RIGHT_SHOULDER)
+		expect(key() == "tab:orders", "order tab")
+		await press(DOWN)
+		if key() == "side:sell":
+			await press(LEFT)
+		await press(DOWN)
+	expect(key() == "buy:0", "first ratio")
+	await wobble(JOY_AXIS_LEFT_X)
+	expect(key() == "buy:1" and surface._ratio_index == 0, "ratio preview")
+	await press(OK_PAD)
+	expect(surface._ratio_index == 1 and surface.filled_orders() == 0, "one ratio")
+	await press(DOWN)
+	expect(key() == "review_order", "review button")
+	await capture("order")
+	await press(OK_PAD)
+	expect(surface._review.visible and surface._confirm.has_focus(), "review focus")
+	for d in [UP, DOWN, LEFT, RIGHT, JOY_BUTTON_LEFT_SHOULDER]:
+		await press(d)
+		expect(surface._review.is_ancestor_of(get_viewport().gui_get_focus_owner()), "review escaped")
+	await press(BACK)
+	expect(key() == "review_order" and GameState.money == initial and not surface._review.visible, "cancel")
+	await press(OK_PAD)
+	await press(OK_PAD)
+	expect(surface.filled_orders() == 1 and GameState.money == initial - floori(initial / 4), "one 25% fill")
+	# Verify the account ring when a new action becomes available mid-dialog.
+	surface._account_button.grab_focus()
+	await press(OK_PAD)
+	await press(UP)
+	expect(key() == "bank:borrow", "borrow")
+	var previous: float = GameState.money
+	await press(OK_PAD)
+	await press(RIGHT)
+	expect(key() == "bank:repay" and GameState.money == previous + surface.BANK_STEP, "repay unreachable")
+	await press(OK_PAD)
+	expect(key() == "account_close" and GameState.money == previous, "disabled repayment retained focus")
+	await press(BACK)
+	expect(key() == "account" and not surface._account.visible, "account return")
+	surface._on_close()
+	await close_surface()
+
+
+func scalping() -> void:
+	await open_surface("ScalpingGame")
+	var first := key()
+	await press(DOWN)
+	var next := key()
+	await press(UP)
+	await wobble(JOY_AXIS_LEFT_Y)
+	expect(key() == next and next != first, "scalping setup wobble")
+	await press(OK_PAD)
+	expect(surface._buy_btn.has_focus(), "scalping playing phase")
+	await press(OK_PAD)
+	expect(surface._sell_btn.has_focus() and surface._trade_history.size() == 1, "buy twice")
+	await press(OK_PAD)
+	expect(surface._buy_btn.has_focus() and surface._trade_history.size() == 2, "sell twice")
+	surface._end_game()
+	await frames()
+	expect(surface._phase_overlay.is_ancestor_of(get_viewport().gui_get_focus_owner()), "scalping result")
+	await close_surface()
+
+
+func snapshot(id: String) -> Array:
+	var row := [GameState.money]
+	for property in TABLES[id]:
+		row.append(surface.get(property))
+	return row.duplicate(true)
+
+
+func table_focus(id: String) -> void:
+	var vertical := id == "RaceTrack"
+	var direction := DOWN if vertical else RIGHT
+	var stick := JOY_AXIS_LEFT_Y if vertical else JOY_AXIS_LEFT_X
+	var before := snapshot(id)
+	await press(direction)
+	var single := snapshot(id)
+	expect(single != before, id + " no step")
+	await press(UP if vertical else LEFT)
+	await wobble(stick)
+	expect(snapshot(id) == single, id + " stick repeats")
+	await press(JOY_BUTTON_Y)
+	await frames(8)
+	var guide := _active_main_tutorial_overlay(surface)
+	expect(is_instance_valid(guide), id + " missing tutorial")
+	if not is_instance_valid(guide):
+		return
+	for d in [direction, DOWN, JOY_BUTTON_X, JOY_BUTTON_Y, JOY_BUTTON_RIGHT_SHOULDER]:
+		await press(d)
+		expect(snapshot(id) == single and guide.is_ancestor_of(get_viewport().gui_get_focus_owner()), id + " help leak " + str(d))
+	await axis(JOY_AXIS_TRIGGER_RIGHT, 0.92)
+	await axis(JOY_AXIS_TRIGGER_RIGHT, 0.0)
+	await axis(stick, 0.88)
+	await frames(34)
+	expect(snapshot(id) == single and _active_main_tutorial_overlay(surface) == guide, id + " held in help")
+	await press(BACK)
+	await frames(14)
+	await axis(stick, 0.89)
+	await axis(stick, 0.0)
+	expect(snapshot(id) == single and _active_main_tutorial_overlay(surface) == null, id + " after help")
+	expect(get_viewport().gui_get_focus_owner() == null, id + " dual cursor")
+	match id:
+		"RaceTrack":
+			for i in 4:
+				if surface._bet_type == TRACK_PAD.BetType.TRIFECTA:
+					break
+				await press(RIGHT)
+			var picks := []
+			for i in 3:
+				picks.append(surface._pad_horse_idx)
+				await press(OK_PAD)
+				expect(surface._picks == picks and surface._phase == TRACK_PAD.Phase.BETTING, "ticket order")
+				await press(DOWN)
+			await capture("ticket")
+			await press(BACK)
+			picks.pop_back()
+			expect(surface._picks == picks and GameState.money == single[0], "undo last pick")
+		"BaccaratTable":
+			var chip: int = surface._active_stake
+			for d in [OK_PAD, LEFT, OK_PAD, DOWN, OK_PAD]:
+				await press(d)
+			expect(surface._total_bet() == chip * 3 and GameState.money == single[0], "chip inputs")
+			await capture("chips")
+			await press(JOY_BUTTON_X)
+			await press(LEFT)
+			await press(OK_PAD)
+			expect(surface._total_bet() == chip * 3 and not surface._choosing_chip, "chip chooser")
+			for value in [0.82, 0.95, 0.9, 0.0]:
+				await axis(JOY_AXIS_TRIGGER_RIGHT, value)
+			expect(GameState.money == single[0] - chip * 3, "one trigger, one deal")
+			await frames(220)
+		"DaiSaiTable":
+			await press(OK_PAD)
+			var chosen: int = surface._bet_type
+			await press(DOWN)
+			expect(surface._bet_type == chosen and surface._pad_current_bet().type != chosen, "dice cursor changed wager")
+			await capture("dice")
+		"RouletteTable":
+			await press(OK_PAD)
+			var amount: int = surface._bet_amount
+			await press(RIGHT)
+			expect(amount > 0 and surface._bet_amount == amount, "roulette moved wager")
+			await capture("roulette")
+		"BigWheelGame":
+			await press(OK_PAD)
+			expect(surface._pad_focus_spin and surface._bet_segment == single[1] and GameState.money == single[0], "wheel auto spin")

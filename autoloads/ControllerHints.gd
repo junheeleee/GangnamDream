@@ -54,7 +54,7 @@ func _ready() -> void:
 	_detect()
 	_input_mode = InputMode.GAMEPAD if not Input.get_connected_joypads().is_empty() else InputMode.KEYBOARD_MOUSE
 
-# The five custom table cursors use digital steps, not raw axis sample frequency.
+# Table cursors and trading controls share one repeat timer per active surface.
 const STICK_PRESS := 0.55
 const STICK_RELEASE := 0.35
 const STICK_REPEAT_DELAY := 0.38
@@ -65,6 +65,22 @@ var _stick_axes := Vector2.ZERO
 var _stick_action: StringName = &""
 var _stick_wait := 0.0
 var _stick_needs_neutral := false
+
+# A modal can appear during a held direction. Keep the real axis values
+# while it is open so dismissing it cannot resume a bet or order selection.
+func suspend_table_stick(table: Control, motion: InputEventJoypadMotion = null) -> void:
+	if motion != null:
+		if motion.axis not in [JOY_AXIS_LEFT_X, JOY_AXIS_LEFT_Y]:
+			return
+		if _stick_device != motion.device or not _stick_owner or _stick_owner.get_ref() != table:
+			_reset_table_stick()
+			_stick_owner = weakref(table)
+			_stick_device = motion.device
+		_stick_axes[motion.axis] = motion.axis_value
+	if _stick_owner and _stick_owner.get_ref() == table:
+		_stick_action = &""
+		_stick_needs_neutral = maxf(absf(_stick_axes.x), absf(_stick_axes.y)) >= STICK_RELEASE
+
 
 func route_table_stick(event: InputEvent, table: Control) -> void:
 	if not table.is_visible_in_tree() or not event is InputEventJoypadMotion:

@@ -524,6 +524,19 @@ func _process(_delta: float) -> void:
 
 func _input(event: InputEvent) -> void:
 	ControllerHints.track_input_source(event)
+	# A regular tutorial has only Next. GUI focus alone does not consume
+	# edge directions and table shortcuts in the parent's _unhandled_input.
+	if _game_id != "story_guide":
+		if event is InputEventJoypadMotion and event.axis in [JOY_AXIS_LEFT_X, JOY_AXIS_LEFT_Y]:
+			ControllerHints.suspend_table_stick(get_parent() as Control, event)
+			get_viewport().set_input_as_handled()
+			return
+		if event.is_action("ui_left") or event.is_action("ui_right") \
+				or event.is_action("ui_up") or event.is_action("ui_down") \
+				or event.is_action("ui_focus_next") or event.is_action("ui_focus_prev") \
+				or ControllerHints.secondary_pressed(event) or ControllerHints.details_pressed(event):
+			get_viewport().set_input_as_handled()
+			return
 	# Focused guide buttons own confirm. Dispatch once on press, including
 	# Previous and Close, before the generic tutorial advance can see it.
 	if _game_id == "story_guide" and event.is_action("ui_accept"):
@@ -605,6 +618,8 @@ func _advance_input_is_held() -> bool:
 		or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
 
 func _arm_fresh_input_gate() -> void:
+	if _game_id != "story_guide":
+		ControllerHints.suspend_table_stick(get_parent() as Control)
 	_fresh_input_required = true
 	_fresh_input_ready_frame = Engine.get_process_frames() + 1
 	if is_instance_valid(_next_btn):

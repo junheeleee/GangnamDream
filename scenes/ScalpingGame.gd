@@ -69,6 +69,10 @@ func _f(n: Control, bold := false) -> void:
 	if ft and n: n.add_theme_font_override("font", ft)
 
 # ── 진입 ──────────────────────────────────────────────────────────
+func _input(event: InputEvent) -> void:
+	ControllerHints.route_table_stick(event, self)
+
+
 func open() -> void:
 	if not preload("res://systems/BuildFlavor.gd").venue_available_in_build("scalping"):
 		return

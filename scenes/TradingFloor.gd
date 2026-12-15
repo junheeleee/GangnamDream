@@ -336,6 +336,10 @@ func _build_account() -> void:
 func _open_account() -> void:
 	_account.show()
 	_account_close.grab_focus()
+	_sync_account_focus()
+
+
+func _sync_account_focus() -> void:
 	var available: Array[Control] = []
 	for b in [_bank_borrow, _bank_repay, _account_close]:
 		if b.is_visible_in_tree() and not b.disabled:
@@ -350,6 +354,8 @@ func _open_account() -> void:
 		control.focus_neighbor_right = next
 		control.focus_neighbor_top = prev
 		control.focus_neighbor_left = prev
+	if not available.has(get_viewport().gui_get_focus_owner()):
+		_account_close.grab_focus()
 
 func _close_account() -> void:
 	_account.hide()
@@ -619,6 +625,10 @@ static func unlocked_asset_ids(flags: Dictionary, portfolio: Dictionary,
 			ids.append(str(aid))
 	return ids
 
+func _input(event: InputEvent) -> void:
+	ControllerHints.route_table_stick(event, self)
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not visible:
 		return
@@ -708,6 +718,8 @@ func _refresh_bank_row() -> void:
 	_bank_repay.disabled = not _can_transact_bank_step(false)
 	for button in [_bank_borrow, _bank_repay]:
 		button.focus_mode = Control.FOCUS_NONE if button.disabled else Control.FOCUS_ALL
+	if _account.visible:
+		_sync_account_focus()
 
 
 func _restore_focus() -> void:
