@@ -5,7 +5,7 @@ Updated: 2026-12-16
 <a id="s731"></a>
 ## 월세와 건강 선택
 
-[~] 착수 — 만지는 파일: `scenes/ui/JanuaryReceipt.gd` `scenes/StoryMode.gd` `systems/LivingBudget.gd` `locale/first_shifts.json` `tools/YearOneDemoCheck.gd` `tools/BodyBandScenesCheck.gd` `tools/ScreenshotQA.gd` `docs/CODEX_QUEUE.md` `docs/queue_active/ORDER-731.md` `docs/INPUT_MATRIX.md` `CLAUDE.md` `docs/WORK_LOG.md`
+[~] 착수 — 만지는 파일: `scenes/ui/JanuaryReceipt.gd` `scenes/StoryMode.gd` `systems/LivingBudget.gd` `locale/first_shifts.json` `tools/YearOneDemoCheck.gd` `tools/BodyBandScenesCheck.gd` `tools/ScreenshotQA.gd` `tools/First30SecondsCheck.gd` `docs/CODEX_QUEUE.md` `docs/queue_active/ORDER-731.md` `docs/INPUT_MATRIX.md` `CLAUDE.md` `docs/WORK_LOG.md`
 
 <a id="e731"></a>
 ## 결말을 끝까지 읽는 조작
