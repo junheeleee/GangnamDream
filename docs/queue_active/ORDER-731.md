@@ -1,16 +1,13 @@
 # ORDER-731 — M40 자동 월초 경계
 
-[x] [본편 30회+비교 10회](../queue_archive/ORDER-731-FULL-30.md). 다음은 엔딩 조작·기록. 사람 별도.
+[~] 착수 — 만지는 파일: MainGame, LifeReview, LifePaths, locale/life_review, ControllerSemanticCheck, LifeReviewCheck, 큐·731·CLAUDE·WORK_LOG·INPUT_MATRIX.
+[x] [본편 30+10회](../queue_archive/ORDER-731-FULL-30.md).
 
-2026-11-13 20:29 KST 31.4 M60 엔딩 3/3 → 크레디트.
-메타 `with_daeun`/turn241 1런. slot1/2 불변, 정상 진행으로 자동저장·메타만 기록.
-31.3 slot1 W192c1 P2 정상 닫힘 뒤 M50/W197. W200 사망 부친 c0 결과 닫기 실패로
-입력 정지, 재선택 없이 복구. 사람 승인 별도.
+2026-11-13 20:29 KST 31.4 M60 엔딩→크레디트. with_daeun W241. slot1/2 불변, 자동저장·메타만 기록.
+31.3 slot1 W192c1 P2→W197. W200 부친 사망 c0 닫기 정지, 재선택 없이 복구. 사람 별도.
 
-새 C2 착수: root는 `systems/FullStoryFlow.gd`의 **저작 follow-up 한 단계**의
-source/live 상태변형 결속과 `tools/SceneDirectionCheck.gd`의 정상·거절 회귀만
-소유한다. W192 root 이전, 이미 적용된 선택·영수증·수치·저장키·공개 데모 보존.
-동일 인과를 별도 격리 fixture에서 확인한 뒤 실제 결과 보존/재개를 따로 확인한다.
+C2 FullStoryFlow의 저작 후속 한 단계 원문·실행 상태 결속과 SceneDirectionCheck 정상·거절 검사.
+W192 이전 root·기적용 선택·영수증·수치·저장키·공개 데모 보존. 격리 재현 뒤 실제 결과 보존·재개 확인.
 
 `7c10e66` 정상 push·독립 검수 GO. W200 생존/사망 후속 사건·선택 재적용 방지와
 StoryMode 준비 결과→입장, W192 이전 root, 전체 장면 연출 표적 검사 통과(실제 저장
