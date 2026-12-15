@@ -5,8 +5,8 @@
 [x] [가족](../ART_AI_AUDIT.md#가족-방문과-식탁)23·소매19·연기49·동석109·상견례2·이동57×5·장소39×5. [민준](../ART_AI_AUDIT.md#컷-연결)287·머리8·CG88·연차70·171×5. 서울480·핀16·116×2·동행960·330×2·240주×2. 데모·메뉴·연락처.
 [x] C1 [Mac 빌드 보관](../BUILD_PIPELINE.md#mac-전달본-자동-보관). 회귀 10건, 서명된 앱 사본 8개로 6개 유지·2개 이전·14파일 일치. 다음 검수 전달 후 자동 보관 내역 확인.
 
-[~] 착수 — 만지는 파일: systems/{SeoulTrails,MonthVisits}.gd, scenes/ui/{EveningRoom,SeoulTrailView}.gd, locale/seoul_trails.json, tools/{SeoulTrailsCheck,HandsOnPlaybackCheck}.gd, tools/{full_game_localization_self_test,audit,run_hands_on_pad_check}.py, docs/{ROMANCE_SYSTEM,DECISIONS,CODEX_QUEUE,WORK_LOG,queue_active/ORDER-844}.md, CLAUDE.md.
-두 컷 답장(T2)·명패 표본·반환형과 bg_focus 오탐.
+[~] 착수 — 만지는 파일: systems/{SeoulTrails,MonthVisits,EveningKeepsakes}.gd, scenes/ui/{EveningRoom,SeoulTrailView,SeoulDateView,SeoulGuide}.gd, locale/seoul_trails.json, tools/{SeoulTrailsCheck,HandsOnPlaybackCheck}.gd, tools/{full_game_localization_self_test,audit,run_hands_on_pad_check}.py, docs/{ROMANCE_SYSTEM,DECISIONS,CODEX_QUEUE,WORK_LOG,queue_active/ORDER-844}.md, CLAUDE.md.
+두 컷 답장(T2)·외출복·검사 표본과 오탐.
 [x] 서울두컷12·515×2·패드 실기 대기.
 
 [DECISIONS 2026-12-01](../DECISIONS.md).
