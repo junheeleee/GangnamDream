@@ -847,7 +847,7 @@
     "zh-TW": "親自幫忙%d次，請人花了%s。"
   },
   "hungry": {
-    "ko": "식비가 모자란 주가 %d번이었다. 아직도 밥을 시킬 땐 통장부터 연다.",
+    "ko": "식비가 모자란 적이 %d번 있었다. 아직도 밥을 시킬 땐 통장부터 확인한다.",
     "en": "For %d weeks I fell short on food. I still check the bank before I order.",
     "ja": "食費が足りない週が%d回。今も注文の前に残高を見る。",
     "zh-CN": "有%d周饭钱不够。点餐前我还是先看余额。",
@@ -1069,5 +1069,229 @@
     "ja": "家を探した日に数字が先だと言った僕。式の準備で開いた通帳の余白にダウンが書いた。「二人の夜はあといくつ？」",
     "zh-CN": "看房那天我说先算钱。筹备婚礼时一起翻开的存折上，多恩用铅笔写了最后一行。“还剩多少个一起过的夜晚？”",
     "zh-TW": "看房那天我說先算錢。籌備婚禮時一起翻開的存摺上，多恩用鉛筆寫了最後一行。「還剩多少個一起過的夜晚？」"
+  },
+  "scroll": {
+    "ko": "스크롤",
+    "en": "Scroll",
+    "ja": "スクロール",
+    "zh-CN": "滚动",
+    "zh-TW": "捲動"
+  },
+  "timeTitle": {
+    "ko": "일과 약속",
+    "en": "Work and commitments",
+    "ja": "仕事と約束",
+    "zh-CN": "工作与约定",
+    "zh-TW": "工作與約定"
+  },
+  "jobWeeks": {
+    "ko": "재직 기간(주)",
+    "en": "Weeks employed",
+    "ja": "在職週数",
+    "zh-CN": "在职周数",
+    "zh-TW": "在職週數"
+  },
+  "shiftsDone": {
+    "ko": "알바 횟수",
+    "en": "Shifts worked",
+    "ja": "バイトの回数",
+    "zh-CN": "打工次数",
+    "zh-TW": "打工次數"
+  },
+  "keptPlans": {
+    "ko": "직접 지킨 약속",
+    "en": "Promises kept in person",
+    "ja": "自分で守った約束",
+    "zh-CN": "亲自履行的约定",
+    "zh-TW": "親自履行的約定"
+  },
+  "memories": {
+    "ko": "기억에 남은 연락",
+    "en": "Calls and messages",
+    "ja": "心に残った連絡",
+    "zh-CN": "难忘的联系",
+    "zh-TW": "難忘的聯繫"
+  },
+  "direct": {
+    "ko": "직접 연락하거나 만난 횟수　%d회",
+    "en": "Calls, messages and visits you initiated　%d",
+    "ja": "自分から連絡したり会いに行った回数　%d回",
+    "zh-CN": "主动联系或见面%d次",
+    "zh-TW": "主動聯絡或見面%d次"
+  },
+  "weekEntry": {
+    "ko": "%d주 차　%s",
+    "en": "Week %d　%s",
+    "ja": "%d週目　%s",
+    "zh-CN": "第%d周　%s",
+    "zh-TW": "第%d週　%s"
+  },
+  "wroteJiyeon": {
+    "ko": "세 번 고쳐 쓴 끝에 지연에게 문자를 보냈다.",
+    "en": "I rewrote my text to Jiyeon three times before I sent it.",
+    "ja": "三度書き直して、ジヨンにメッセージを送った。",
+    "zh-CN": "改了三遍，才把消息发给智妍。",
+    "zh-TW": "改了三遍，才把訊息傳給智妍。"
+  },
+  "rangDad": {
+    "ko": "아버지에게 전화를 걸었다.",
+    "en": "I called Dad.",
+    "ja": "父に電話をかけた。",
+    "zh-CN": "我给爸爸打了电话。",
+    "zh-TW": "我打了電話給爸爸。"
+  },
+  "newYearCall": {
+    "ko": "아버지에게 새해 인사를 드리려고 전화를 걸었다.",
+    "en": "I called Dad to wish him a happy New Year.",
+    "ja": "新年の挨拶をしようと、父に電話をかけた。",
+    "zh-CN": "我打电话给爸爸拜年。",
+    "zh-TW": "我打電話給爸爸拜年。"
+  },
+  "trainText": {
+    "ko": "어머니에게 창원에 도착할 시각을 보냈다.",
+    "en": "I sent Mom my arrival time in Changwon.",
+    "ja": "昌原に着く時刻を母に送った。",
+    "zh-CN": "我把到昌原的时间发给了妈妈。",
+    "zh-TW": "我把到昌原的時間傳給了媽媽。"
+  },
+  "wardCall": {
+    "ko": "창원 병동에 전화를 걸었다.",
+    "en": "I called the hospital ward in Changwon.",
+    "ja": "昌原の病棟に電話をかけた。",
+    "zh-CN": "我给昌原的病房打了电话。",
+    "zh-TW": "我打電話到昌原的病房。"
+  },
+  "earlyRecord": {
+    "ko": "서울에 처음 왔을 때, 내 주머니엔 오십만 원이 있었다.",
+    "en": "I came to Seoul with 500,000 won in my pocket.",
+    "ja": "ソウルに来たとき、ポケットには50万ウォンが入っていた。",
+    "zh-CN": "刚来首尔时，我兜里有五十万韩元。",
+    "zh-TW": "剛到首爾時，我口袋裡有五十萬韓元。"
+  },
+  "firstNotebook": {
+    "ko": "첫해 수첩에 썼던 말",
+    "en": "From my first year in Seoul",
+    "ja": "一年目の手帳から",
+    "zh-CN": "第一年写在本子上的话",
+    "zh-TW": "第一年寫在本子上的話"
+  },
+  "giftPaid": {
+    "ko": "명함 뒤에는 양복 안주머니에서 꺼낸 예단 영수증을 접어 끼웠다.",
+    "en": "I kept the receipt for the wedding gifts folded in my suit pocket.",
+    "ja": "結納の品の領収書も折って、背広の内ポケットにしまった。",
+    "zh-CN": "那天的彩礼收据也被我折好，放进了西装内袋。",
+    "zh-TW": "那天的聘禮收據也被我摺好，放進了西裝內袋。"
+  },
+  "giftRefused": {
+    "ko": "예단 얘기 끝에 겨우 꺼낸 말이 떠올랐다. 내 형편대로 하고 싶다고.",
+    "en": "I remembered how hard it was to say I wanted a wedding I could afford.",
+    "ja": "結納の話でようやく言えた一言を思い出す。身の丈に合った式にしたい、と。",
+    "zh-CN": "想起谈彩礼时，我好不容易才说出口，想按自己的能力办婚礼。",
+    "zh-TW": "想起談聘禮時，我好不容易才說出口，想照自己的能力辦婚禮。"
+  },
+  "twoAccounts": {
+    "ko": "그 손이 결혼식 얘기를 하던 날엔 내 통장 옆에 자기 통장을 나란히 놓았다.",
+    "en": "When we planned the wedding, that same hand slid her bank statement next to mine.",
+    "ja": "式の相談で二人の口座の残高を並べて見た日も、こんなふうに肩を寄せた。",
+    "zh-CN": "商量婚礼时，我们也这样挨着坐，把两个人的账户余额摆在一起看。",
+    "zh-TW": "商量婚禮時，我們也這樣挨著坐，把兩個人的帳戶餘額擺在一起看。"
+  },
+  "lossMargin": {
+    "ko": "%s을 잃은 날의 기록은 아직도 천천히 읽게 된다.",
+    "en": "I still read slowly when I get to the entry where I lost %s.",
+    "ja": "%sを失った日の記録は、今でも読むのに時間がかかる。",
+    "zh-CN": "读到亏了%s的那一页，我还是会慢下来。",
+    "zh-TW": "讀到虧了%s的那一頁，我還是會慢下來。"
+  },
+  "gainMargin": {
+    "ko": "%s을 번 날, 나는 어떤 표정으로 이걸 썼을까.",
+    "en": "What did my face look like when I wrote that I’d made %s?",
+    "ja": "%sを稼いだ日、どんな顔でこれを書いたんだろう。",
+    "zh-CN": "赚了%s的那天，我写下这行字时是什么表情呢？",
+    "zh-TW": "賺了%s的那天，我寫下這行字時是什麼表情呢？"
+  },
+  "dadTrain": {
+    "ko": "아버지 소식을 듣고 열차에 올랐던 날, 손바닥을 몇 번이나 폈다 접었다.",
+    "en": "On the train after the news about Dad, I kept opening and closing my hand.",
+    "ja": "父の知らせを聞いて乗った列車で、何度も手を握っては開いた。",
+    "zh-CN": "听到爸爸的消息后，我上了火车，手掌攥紧又松开。",
+    "zh-TW": "聽到爸爸的消息後，我上了火車，手掌握緊又鬆開。"
+  },
+  "dadMeeting": {
+    "ko": "아버지 부고를 듣고 회의실로 가던 날에도, 이게 지갑에 있었을까.",
+    "en": "Even after the news about Dad, I headed for the meeting room.",
+    "ja": "父の知らせを聞いても、昌原ではなく会議室へ向かった。",
+    "zh-CN": "听到爸爸的消息后，我还是去了会议室，没去昌原。",
+    "zh-TW": "聽到爸爸的消息後，我還是去了會議室，沒去昌原。"
+  },
+  "morningText": {
+    "ko": "다은과 새벽 네 시까지 문자를 주고받았다.",
+    "en": "Daeun and I texted until four in the morning.",
+    "ja": "ダウンと明け方の四時までメッセージを交わした。",
+    "zh-CN": "和多恩发消息聊到了凌晨四点。",
+    "zh-TW": "和多恩傳訊息聊到了凌晨四點。"
+  },
+  "savedChair": {
+    "ko": "다은이 내 자리를 맡아 두겠다며 빈 의자 사진을 보냈다.",
+    "en": "Daeun sent a photo of an empty chair. She’d saved it for me.",
+    "ja": "ダウンが席を取っておくねと、空いた椅子の写真を送ってきた。",
+    "zh-CN": "多恩发来一张空椅子的照片，说给我留着位子。",
+    "zh-TW": "多恩傳來一張空椅子的照片，說要替我留位子。"
+  },
+  "friendCall": {
+    "ko": "전화로 현수에게 네 덕분에 버텼다고 말했다.",
+    "en": "I told Hyunsu on the phone that he’d helped me hold on.",
+    "ja": "電話でヒョンスに、お前のおかげで踏ん張れたと伝えた。",
+    "zh-CN": "我在电话里告诉贤秀，多亏有他我才撑了下来。",
+    "zh-TW": "我在電話裡告訴賢秀，多虧有他我才撐了下來。"
+  },
+  "winCall": {
+    "ko": "아버지에게 전화해 요즘 잘된다고만 했다. 액수는 말하지 않았다.",
+    "en": "I told Dad things were going well. I left out the amount.",
+    "ja": "父に電話で最近は順調だとだけ伝えた。金額は言わなかった。",
+    "zh-CN": "打电话告诉爸爸最近挺顺利，没说具体赚了多少。",
+    "zh-TW": "打電話告訴爸爸最近挺順利，沒說具體賺了多少。"
+  },
+  "gangnamCall": {
+    "ko": "아버지에게 전화를 걸어 날씨 얘기부터 꺼냈다.",
+    "en": "I called Dad and started with the weather.",
+    "ja": "父に電話して、まず天気の話をした。",
+    "zh-CN": "给爸爸打电话，先聊起了天气。",
+    "zh-TW": "打電話給爸爸，先聊起了天氣。"
+  },
+  "replyWard": {
+    "ko": "병동에 창원행 열차 번호와 도착 시간을 알렸다.",
+    "en": "I sent the ward my train number and arrival time.",
+    "ja": "病棟に昌原行きの列車番号と到着時刻を知らせた。",
+    "zh-CN": "我把去昌原的车次和到达时间发给了病房。",
+    "zh-TW": "我把去昌原的車次和抵達時間傳給了病房。"
+  },
+  "ledgerDate": {
+    "ko": "%s까지　·　총 %d주",
+    "en": "Through %s　·　%d weeks",
+    "ja": "%sまで　·　計%d週間",
+    "zh-CN": "截至%s　·　共%d周",
+    "zh-TW": "截至%s　·　共%d週"
+  },
+  "boxPocket": {
+    "ko": "청혼을 미룬 밤에도 저 손을 보고 있었다. 내 주머니엔 반지 상자가 들어 있었다.",
+    "en": "I watched those hands the night I put off asking her. The ring box stayed in my pocket.",
+    "ja": "プロポーズを先延ばしにした夜も、あの手を見ていた。指輪の箱はポケットの中だった。",
+    "zh-CN": "推迟求婚的那晚，我也望着那双手。戒指盒还在我口袋里。",
+    "zh-TW": "把求婚往後推的那晚，我也望著那雙手。戒指盒還在我口袋裡。"
+  },
+  "sleeveJoke": {
+    "ko": "결혼식 날 밤엔 내가 농담을 하자, 다은이 웃으며 바로 그 팔을 툭 쳤다.",
+    "en": "On our wedding night I made a joke. She laughed and gave that same arm a little tap.",
+    "ja": "式の夜、僕が冗談を言うと、ダウンは笑って同じ腕をぽんと叩いた。",
+    "zh-CN": "新婚那晚，我开了个玩笑，多恩笑着轻轻拍了拍我这只胳膊。",
+    "zh-TW": "新婚那晚，我開了個玩笑，多恩笑著輕輕拍了拍我這隻胳膊。"
+  },
+  "shyHands": {
+    "ko": "결혼식 날 밤, 그 손을 잡고 나도 떨린다고 털어놨다.",
+    "en": "On our wedding night I took her hand and admitted I was nervous too.",
+    "ja": "式の夜、その手を握って、僕も緊張してると打ち明けた。",
+    "zh-CN": "新婚那晚，我握着那只手，坦白说我也很紧张。",
+    "zh-TW": "新婚那晚，我握著那隻手，坦白說我也很緊張。"
   }
 }

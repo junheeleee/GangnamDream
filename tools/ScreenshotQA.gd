@@ -1136,24 +1136,37 @@ func _ready() -> void:
 	if scope == QA_SCOPE_ENDINGS_EN:
 		var lang := _qa_language("en")
 		await _shot_ending_suite(lang, "ending_en_" if lang == "en" else "ending_ko_")
+		await _finish_ending_capture()
+		if _qa_failed:
+			get_tree().quit(1)
+			return
 		print("SCREENSHOT_QA_DONE scope=endings-en lang=%s dir=%s" % [lang, OUT_DIR])
 		get_tree().quit(0)
 		return
 	if scope == QA_SCOPE_ENDING_P0:
 		var lang := _qa_language("en")
 		await _shot_ending_p0_surfaces(lang, "ending_p0_en_" if lang == "en" else "ending_p0_ko_")
+		await _finish_ending_capture()
+		if _qa_failed:
+			get_tree().quit(1)
+			return
 		print("SCREENSHOT_QA_DONE scope=ending-p0 lang=%s dir=%s" % [lang, OUT_DIR])
 		get_tree().quit(0)
 		return
 	if scope == QA_SCOPE_ENDING_P1:
 		var lang := _qa_language("en")
 		await _shot_ending_p1_surfaces(lang, "ending_p1_en_" if lang == "en" else "ending_p1_ko_")
+		await _finish_ending_capture()
+		if _qa_failed:
+			get_tree().quit(1)
+			return
 		print("SCREENSHOT_QA_DONE scope=ending-p1 lang=%s dir=%s" % [lang, OUT_DIR])
 		get_tree().quit(0)
 		return
 	if scope == QA_SCOPE_ENDING_ALL:
 		var lang := _qa_language("en")
 		await _shot_all_ending_surfaces(lang, "ending_all_en_" if lang == "en" else "ending_all_ko_")
+		await _finish_ending_capture()
 		if _qa_failed:
 			get_tree().quit(1)
 			return
@@ -7101,6 +7114,28 @@ func _shot_chapter5_general_w220(prefix: String) -> void:
 	await _chapter5_finale_complete_current_typing(story)
 	if not await _chapter5_finale_wait_for_stable_story_surface(story, event_id):
 		return
+	# The result starts at home. The silent cafe cut happens at the
+	# authored arrival paragraph, after Minjun folds the note.
+	var cut := int(story.get("_result_location_cut_page"))
+	if cut <= 0 or cut >= (story.get("_paragraphs") as Array).size():
+		_fail("W220 cafe arrival has no separate destination page.")
+		return
+	var home_text := PackedStringArray()
+	for source in cut:
+		var body := story.get("_body_lbl") as RichTextLabel
+		if not is_instance_valid(body) or not body.is_visible_in_tree():
+			_fail("W220 lost the note at home.")
+			return
+		home_text.append(body.get_parsed_text())
+		if int(story.get("_para_index")) != source or str(story.get("_event_background_id")) != ImageRegistry.resolve_contextual_background_id("current_housing") \
+				or BGMPlayer._current_ambience_key != "apartment":
+			_fail("W220 left home before the cafe arrival paragraph.")
+			return
+		story.call("_on_advance")
+		await _settle(0.35)
+		await _chapter5_finale_complete_current_typing(story)
+		if not await _chapter5_finale_wait_for_stable_story_surface(story, event_id): return
+	story.set_meta("qa_w220_home", " ".join(home_text))
 	_assert_chapter5_finale_story_surface(story, event_id)
 	if _qa_failed:
 		return
@@ -7521,13 +7556,15 @@ func _chapter5_general_advance_to_last_prose(
 			break
 		var paragraphs: Array = story.get("_paragraphs")
 		var paragraph_index := int(story.get("_para_index"))
+		await _chapter5_finale_complete_current_typing(story)
 		if not paragraphs.is_empty() and paragraph_index >= paragraphs.size() - 1:
-			await _chapter5_finale_complete_current_typing(story)
 			return true
-		if bool(story.get("_typing")) and story.has_method("_complete_typing"):
-			story.call("_complete_typing")
-		elif story.has_method("_on_advance"):
-			story.call("_on_advance")
+		# A memory can cross a page boundary in Korean. Keep the text actually
+		# shown on the previous page, never the unread paragraphs array.
+		var body := story.get("_body_lbl") as RichTextLabel
+		if is_instance_valid(body) and body.is_visible_in_tree():
+			story.set_meta("qa_previous_prose", body.get_parsed_text().strip_edges())
+		story.call("_on_advance")
 		await _settle(0.12)
 	_fail("General finale screenshot could not reach the last prose page for %s." % event_id)
 	return false
@@ -7597,16 +7634,26 @@ func _chapter5_finale_complete_current_typing(story: Node) -> void:
 		await _settle(0.12)
 
 func _chapter5_push_accept(viewport: Viewport, hold_seconds: float) -> void:
-	var key := InputEventKey.new()
-	key.keycode = KEY_ENTER
-	key.physical_keycode = KEY_ENTER
-	key.pressed = true
-	viewport.push_input(key, true)
+	# A keyboard press on a connected pad switches both HUD labels in the
+	# middle of the signature. Complete the beat with the active device.
+	var press: InputEvent
+	if ControllerHints.is_pad_active():
+		var south := InputEventJoypadButton.new()
+		south.button_index = JOY_BUTTON_A
+		south.pressed = true
+		press = south
+	else:
+		var key := InputEventKey.new()
+		key.keycode = KEY_ENTER
+		key.physical_keycode = KEY_ENTER
+		key.pressed = true
+		press = key
+	viewport.push_input(press, true)
 	await get_tree().process_frame
 	if hold_seconds > 0.0:
 		await get_tree().create_timer(hold_seconds).timeout
-	var release := key.duplicate() as InputEventKey
-	release.pressed = false
+	var release := press.duplicate() as InputEvent
+	release.set("pressed", false)
 	viewport.push_input(release, true)
 	await get_tree().process_frame
 
@@ -7795,6 +7842,10 @@ func _shot_chapter5_finale_ending_people(
 		"13_ending_people_sacrifice_then_minseo_request"
 		if general_profile else "10_ending_people_signature_then_apology")
 	await _save(prefix + shot_suffix)
+	await _finish_ending_capture()
+
+
+func _finish_ending_capture() -> void:
 	await _dispose_main_game()
 	# The last capture can end mid-crossfade with an ending stinger playing.
 	# Only release the test scene's audio once the final image is on disk.
@@ -7806,7 +7857,9 @@ func _shot_chapter5_finale_ending_people(
 			player.stream = null
 	var since_mix := maxf(0.0, AudioServer.get_time_since_last_mix())
 	var next_mix := maxf(0.0, AudioServer.get_time_to_next_mix())
-	await get_tree().create_timer(clampf(since_mix + 2.0 * next_mix + 0.025, 0.025, 0.25)).timeout
+	# Screenshot runs may advance simulated time faster than the audio thread.
+	OS.delay_msec(clampi(ceili((since_mix + next_mix) * 2000.0) + 30, 80, 300))
+	await get_tree().process_frame
 	await get_tree().process_frame
 
 func _assert_chapter5_finale_ending_people_surface(
@@ -7910,10 +7963,10 @@ func _assert_chapter5_finale_ending_people_surface(
 		return
 	var ending_viewport := _mg.get_viewport()
 	var focus_owner := ending_viewport.gui_get_focus_owner()
-	var nav := _find_visible_meta_button(page, "ending_nav")
-	var menu := _find_button_with_any_text(page, [_tr("메인 메뉴", "Main Menu")])
-	if not is_instance_valid(nav) or not is_instance_valid(menu) or focus_owner != menu:
-		_fail("Ending people page lost its next-page button or its default Main Menu focus.")
+	var nav := _find_visible_meta_button(_mg.get("modal_footer"), "ending_nav")
+	var menu := _find_button_with_any_text(_mg.get("modal_layer"), [_tr("메인 메뉴", "Main Menu")])
+	if not is_instance_valid(nav) or is_instance_valid(menu) or focus_owner != nav:
+		_fail("Ending people page must focus Details and reserve Main Menu for the last page.")
 		return
 	var viewport := ending_viewport.get_visible_rect().grow(1.0)
 	for card in [signature_cards[0], outbound_cards[0]]:
@@ -8003,11 +8056,12 @@ func _assert_chapter5_general_w220_source_surface(
 	if pending_choice < 0:
 		if not bool(story.get("_showing_choices")):
 			var body := story.get("_body_lbl") as RichTextLabel
-			var visible_memory := str(body.text) if is_instance_valid(body) else ""
+			var visible_memory := body.get_parsed_text().strip_edges() if is_instance_valid(body) and body.is_visible_in_tree() else ""
+			var displayed := str(story.get_meta("qa_previous_prose", "")) + "\n\n" + visible_memory
 			var formatted_memory := GameState.format_event_text(expected_memory)
 			var memory_probe := formatted_memory.right(
 				mini(48, formatted_memory.length()))
-			if memory_probe.is_empty() or memory_probe not in visible_memory:
+			if memory_probe.is_empty() or visible_memory.is_empty() or not displayed.ends_with(memory_probe):
 				_fail("General finale W220 last prose page did not visibly render the end of its W211 memory row.")
 				return
 		if not GameState.chapter5_general_finale_w220_available(220) \
@@ -8327,13 +8381,16 @@ func _assert_chapter5_finale_story_surface(
 					_fail("General outbound choice 3 lost concrete marker %s." % marker)
 					return
 			for marker in [
-				_tr("삼십 분", "thirty minutes"),
-				_tr("읽음도 답장도 약속된 만남도 생기지 않았다",
-					"No read receipt, reply, or confirmed meeting appeared"),
+				_tr("30분만 이야기할 수 있을까요?", "could we talk for just thirty minutes"),
+				_tr("전송을 누른 뒤", "After sending it"),
 			]:
 				if str(marker).to_lower() not in meeting_result_text.to_lower():
 					_fail("General outbound result 3 lost sent-only marker %s." % marker)
 					return
+			if not meeting_result_text.strip_edges().ends_with(_tr(
+					"화면은 한동안 밝았다가 꺼졌다.", "The screen stayed lit for a while, then went dark.")):
+				_fail("General outbound must end with the phone going dark before any reply.")
+				return
 		var surface_contracts := {
 			"arc_y5_general_name_boundary_exact": {
 				"background": "current_housing", "portrait": "player_tired",
@@ -8362,7 +8419,8 @@ func _assert_chapter5_finale_story_surface(
 				"ambience": "apartment",
 			},
 			"arc_y5_general_pre_ending_summit_exact": {
-				"background": "realestate_office", "portrait": "player_normal",
+				"background": "realestate_office_night", "scene_location": "realestate_office",
+				"portrait": "player_normal",
 				"ambience": "",
 			},
 			"arc_y5_general_final_record_seal": {
@@ -8393,6 +8451,12 @@ func _assert_chapter5_finale_story_surface(
 				"result_background", visible_background_id))
 			expected_ambience = str(selected_choice.get(
 				"result_ambience", expected_ambience))
+			if event_id == "arc_y5_general_debt_memory_reconnect" and pending_choice == 1:
+				expected_ambience = ""
+				if int(story.get("_para_index")) != int(story.get("_result_location_cut_page")) \
+						or BGMPlayer._ambience_player.playing or BGMPlayer._human_ambience_player.playing:
+					_fail("W220 arrived on the wrong page or kept the pub crowd.")
+					return
 			if event_id == "arc_y5_general_pre_ending_summit_exact" \
 					and bool(story.call("_is_w234_boulevard_result")):
 				visible_background_id = "gangnam_boulevard_winter_dusk"
@@ -8417,7 +8481,7 @@ func _assert_chapter5_finale_story_surface(
 				or str((raw_presentation as Dictionary).get("channel", "")) \
 					!= expected_channel \
 				or str((raw_presentation as Dictionary).get("scene_location", "")) \
-					!= authored_background \
+					!= str(surface_contract.get("scene_location", authored_background)) \
 				or (raw_presentation as Dictionary).get("participants", []) \
 					!= expected_participants \
 				or (expected_channel == "phone" \
@@ -8562,6 +8626,15 @@ func _assert_chapter5_finale_story_surface(
 		var visible_result := str(body.text) if is_instance_valid(body) else surface_text
 		var first_result_line := str(expected_result.split("\n\n", false)[0])
 		var result_probe := first_result_line.left(mini(48, first_result_line.length()))
+		if event_id == "arc_y5_general_debt_memory_reconnect" and pending_choice == 1:
+			if result_probe.is_empty() or result_probe not in str(story.get_meta("qa_w220_home", "")):
+				_fail("W220 did not show the selected reply before leaving home.")
+				return
+			var anchors: Dictionary = preload("res://assets/w220_debt_memory_cafe_cut.tres").get_meta("arrival_anchors")
+			result_probe = str(anchors.get(LocaleManager.language, ""))
+			if result_probe not in expected_result:
+				_fail("W220 arrival is not part of the selected reply.")
+				return
 		if result_probe.is_empty() or result_probe not in visible_result:
 			_fail(("%s result page does not show the authored selected result. " \
 				+ "probe=%s visible=%s") % [
@@ -25925,9 +25998,9 @@ func _assert_ending_page_contract(page_index: int, game: Node = null) -> void:
 			or int(modal.get_meta("ending_page_count", 0)) != 6:
 		_fail("Ending page metadata drifted at page %d." % page_index)
 		return
-	if not is_instance_valid(scroll) \
-			or scroll.vertical_scroll_mode != ScrollContainer.SCROLL_MODE_DISABLED:
-		_fail("Ending page %d restored a scrolling report." % page_index)
+	var expected_mode := ScrollContainer.SCROLL_MODE_AUTO if page_index >= 2 else ScrollContainer.SCROLL_MODE_DISABLED
+	if not is_instance_valid(scroll) or scroll.vertical_scroll_mode != expected_mode:
+		_fail("Ending page %d has the wrong reading mode." % page_index)
 		return
 	if is_instance_valid(header) and header.visible:
 		_fail("Ending page %d exposed the legacy modal header." % page_index)
@@ -26029,9 +26102,15 @@ func _assert_ending_page_contract(page_index: int, game: Node = null) -> void:
 				_fail("Ending record restored an exact hidden-stat value: %s." % [
 					str(forbidden_value)])
 				return
-	if surface.size.y > scroll.size.y + 2.0:
-		_fail("Ending page %d exceeds its no-scroll viewport: page=%.1f viewport=%.1f." % [
-				page_index, surface.size.y, scroll.size.y])
+	var bar := scroll.get_v_scroll_bar()
+	if surface.size.y > scroll.size.y + 2.0 and (
+			page_index < 2 or not bar.visible or bar.max_value + 2.0 < surface.size.y):
+		_fail("Ending page %d has unreachable text." % page_index)
+	if page_index >= 2:
+		var footer := root.get("modal_footer") as Control
+		if not footer.is_visible_in_tree() or not root.get_viewport().get_visible_rect().grow(1).encloses(footer.get_global_rect()) \
+				or footer.get_global_rect().position.y < scroll.get_global_rect().end.y - 1:
+			_fail("Ending page %d lost its fixed navigation row." % page_index)
 
 func _find_ending_art_preview(node: Node) -> TextureRect:
 	if node is TextureRect and node.has_meta("ending_art_preview"):
