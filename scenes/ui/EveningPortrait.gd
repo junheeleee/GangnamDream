@@ -73,6 +73,6 @@ func _draw() -> void:
 	var scale_factor := minf(size.y/768.0,size.x/512.0)
 	var pos := Vector2(size.x/2.0 - 256 * scale_factor,size.y - 768 * scale_factor)
 	draw_texture_rect(face,Rect2(pos,Vector2(512,768)*scale_factor),false)
-	if badge in F.JOBS:
+	if badge in F.JOBS or "pin_" + badge in F.SOUVENIRS:
 		var anchor: Vector2 = [Vector2(312,458),Vector2(324,449),Vector2(335,442),Vector2(325,416)][cut]
 		PIN.paint(self,badge,pos+anchor*scale_factor,scale_factor)

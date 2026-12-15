@@ -2,6 +2,10 @@ extends RefCounted
 ## Wardrobe catalogue. These IDs are persistent, independent of display order.
 const TEXT := preload("res://locale/seoul_fashion.json")
 const TABS := ["basics","eyes","shops","work","pins","finale"]
+# Optional souvenirs are not part of the job catalogue or completion totals.
+const SILVER := "pin_spadeSilver"
+const GOLD := "pin_spadeGold"
+const SOUVENIRS := [SILVER, GOLD]
 const SHOP := {
 	"linenBlue":[1,79000], "kiln":[1,129000],
 	"mint":[2,29000], "plum":[2,49000],
@@ -61,7 +65,7 @@ static func recipe(id: String) -> Array:
 
 
 static func name_of(id: String) -> String:
-	if id in STREET or id == "noPin": return line(id)
+	if id in STREET or id == "noPin" or id in SOUVENIRS: return line(id)
 	if ending(id) in ENDINGS: return str(DataRegistry.get_ending(ending(id)).get("title",""))
 	var job := id if id in JOBS else badge(id)
 	return str(DataRegistry.get_job(job).get("name",""))

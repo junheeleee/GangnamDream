@@ -139,13 +139,33 @@ static func is_coat(id: String) -> bool:
 	return id in COATS or not F.recipe(id).is_empty()
 
 
+const GOLD_TABLE_NET := 100_000_000
+
+
+static func keep_gold_pin(table: String, rounds: int, net: int) -> bool:
+	# Scheduled story tables can close outside the free-time record broker.
+	if table not in P.TABLES or rounds < 1 or net < GOLD_TABLE_NET or available(F.GOLD):
+		return false
+	var next := state().duplicate(true)
+	next[F.GOLD] = true
+	return _store(next)
+
+
+static func _owned_pin(id: String) -> bool:
+	return (id in F.SOUVENIRS or F.badge(id) in F.JOBS) and available(id)
+
+
 static func lapel() -> String:
 	var id: Variant = state().get("lapel","noPin")
-	return id if id is String and F.badge(id) in F.JOBS and available(id) else "noPin"
+	return id if id is String and _owned_pin(id) else "noPin"
 
 
 static func available(id: String) -> bool:
 	if id == "noPin": return true
+	if id == F.SILVER: return preload("res://systems/CasinoPractice.gd").owns_silver_pin()
+	if id == F.GOLD:
+		# lastChip reads the highest single-table profit already on the personal record.
+		return state().get(F.GOLD, false) == true or P.value("lastChip", state()) >= GOLD_TABLE_NET
 	if id in F.SHOP: return purchased(id)
 	if id in F.JOBS or F.badge(id) in F.JOBS:
 		var history: Variant = state().get("careers")
@@ -179,7 +199,7 @@ static func outfit() -> Array:
 
 static func dress(coat: String, rim: String, pin_id := "") -> bool:
 	if pin_id.is_empty(): pin_id = lapel()
-	if pin_id != "noPin" and (F.badge(pin_id) not in F.JOBS or not available(pin_id)): return false
+	if pin_id != "noPin" and not _owned_pin(pin_id): return false
 	if not is_coat(coat) or rim not in FRAMES or not available(coat) or not available(rim): return false
 	var next := state().duplicate(true)
 	next["coat"] = coat

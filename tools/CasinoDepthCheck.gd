@@ -601,7 +601,18 @@ func _check_limits() -> void:
 	var reopened := Wallet.new()
 	reopened.begin(true)
 	_expect(reopened.money == 10009500 and reopened.book.current.peak == 10009500, "trial fee or balance on reload")
-	for net in [89990500, -1000000]:
+	const Keepsakes := preload("res://systems/EveningKeepsakes.gd")
+	const Fashion := Keepsakes.F
+	var collection := Keepsakes.collection()
+	var was_gold := Keepsakes.available(Fashion.GOLD)
+	var prior_pin := Keepsakes.lapel()
+	# Exercise the exact boundary after fees, then drop below it again.
+	if not reopened.book.has_silver_pin():
+		reopened.book.record("roulette", 89990499)
+		_expect(not Keepsakes.available(Fashion.SILVER), "99,999,999 P gave a silver pin")
+		reopened.chips = reopened.book.current.balance
+		count += 1
+	for net in [100000000 - reopened.chips, -1000000]:
 		reopened.add_money(net)
 		reopened.settle("roulette", 1000000, net)
 	var goal := Wallet.Book.new()
@@ -611,5 +622,24 @@ func _check_limits() -> void:
 	_expect(not reset.reached_goal() and reset.current.balance == 10000000 and reset.current.rounds == 0 and reset.current.games.is_empty(), "trial reset")
 	_expect(reset.life.peak >= 100000000 and reset.life.rounds == count + 3, "lost lifetime record")
 	_expect(reset.life.attempts == attempts + 1, "reopening or restarting counted a second attempt")
+	_expect(Keepsakes.available(Fashion.SILVER) and Keepsakes.available(Fashion.GOLD) == was_gold, "silver reset or gold leaked")
+	_expect(Keepsakes.lapel() == prior_pin and Keepsakes.collection() == collection, "bonus pin auto-equipped or counted")
 	_expect(snapshot == GameState.serialize() and meta == MetaProgression.data, "trial touched story or meta")
+	var original := Keepsakes.state().duplicate(true)
+	var records := {"roulette": 99999999, "slot": 80000000, "race": 100000000, "trading": 100000000}
+	var sample := {Keepsakes.P.STORE: records}
+	_expect(Keepsakes._store(sample), "could not stage existing records")
+	_expect(not Keepsakes.available(Fashion.GOLD), "combined unrelated table or investment records")
+	_expect(not Keepsakes.dress("auto","none",Fashion.GOLD), "equipped an unearned pin")
+	records.roulette = 100000000
+	_expect(Keepsakes.available(Fashion.GOLD), "ignored an existing 100M net table record")
+	_expect(Keepsakes._store({}), "could not stage a new wardrobe")
+	var before_pins := Keepsakes.collection()
+	_expect(not Keepsakes.keep_gold_pin("slot", 0, 100000000) and not Keepsakes.keep_gold_pin("holdem",1,100000000), "unplayed or foreign table awarded gold")
+	_expect(not Keepsakes.keep_gold_pin("roulette", 1, 99999999), "gold awarded below threshold")
+	_expect(Keepsakes.keep_gold_pin("roulette", 1, 100000000) and not Keepsakes.keep_gold_pin("roulette", 2, 110000000), "gold missing or awarded twice")
+	for id in [Fashion.SILVER, Fashion.GOLD, "noPin"]:
+		_expect(Keepsakes.dress("auto","none",id) and Keepsakes.lapel()==id, "pin selection failed: "+id)
+	_expect(Keepsakes.collection() == before_pins and not Keepsakes.available("pin_job_01"), "pins entered job progression")
+	_expect(Keepsakes._store(original), "failed to restore wardrobe")
 	print("CASINO_LIMIT_CHECK_OK cash=1 recovery=3 consent=1 reset=1")

@@ -1,5 +1,6 @@
 extends ColorRect
 ## Modal above the current table. No hand is started while this is visible.
+const Pin := preload("res://scenes/ui/EveningInsignia.gd")
 const Words := preload("res://locale/casino_visit.json")
 const Readout := preload("res://scenes/ui/StatusReadout.gd")
 const GOLD := Readout.Brand.GOLD
@@ -175,6 +176,27 @@ func warning(host: Control, wallet, stake: int, after: int, over: bool, bills: b
 	actions("approve", yes, "keep")
 
 
+func souvenir(host: Control, id: String, done: Callable) -> void:
+	show_on(host, "souvenir", done)
+	var gold := id == Pin.F.GOLD
+	var ink := GOLD if gold else Readout.COOL
+	var display := PanelContainer.new()
+	UIStyle.beat_panel(display, Readout.Brand.INK, Vector4.ZERO)
+	display.custom_minimum_size.y = 176
+	body.add_child(display)
+	display.draw.connect(func():
+		var center := display.size * .5
+		for side in [-1,1]:
+			display.draw_line(center + Vector2(side*98,0), center + Vector2(side*210,0), Color(ink,.36), 1.0)
+		Pin.spade(display, center, 6.25, gold))
+	var lines := [Pin.F.name_of(id), line("gold_pin" if gold else "silver_pin"), line("pin_room")]
+	for i in lines.size():
+		var label := UIStyle.make_wrap_label(lines[i], 25 if i == 0 else 19, (ink if i == 0 else PAPER).to_html(), i == 0)
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		body.add_child(label)
+	actions("", done, "pin_ok")
+
+
 func records(host: Control, book, restart: Callable) -> void:
 	show_on(host, "trial_stats", func(): pass)
 	heading.text += "   ·   " + line("reached" if book.reached_goal() else "goal")
@@ -203,6 +225,13 @@ func records(host: Control, book, restart: Callable) -> void:
 		_stat_cell(grid, book.points(change, true), Readout.sign_color(change))
 		_stat_cell(grid, _wins(life), Readout.MUTED)
 		_stat_cell(grid, book.points(life.get("best", 0)), Readout.MUTED)
+	if book.has_silver_pin():
+		var row := Readout.row(body, 10)
+		var icon := Control.new()
+		icon.custom_minimum_size = Vector2(34, 34)
+		row.add_child(icon)
+		icon.draw.connect(func(): Pin.spade(icon, icon.size * .5, 1.24, false))
+		row.add_child(UIStyle.make_wrap_label(Pin.F.name_of(Pin.F.SILVER) + "   ·   " + line("pin_room"), 18, Readout.COOL.to_html()))
 	note("stats_hint")
 	if book.dirty:
 		note("failed", true)

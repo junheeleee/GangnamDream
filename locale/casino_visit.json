@@ -189,11 +189,11 @@
     "zh-TW": "賭場練習模式"
   },
   "trial": {
-    "ko": "첫 베팅은 한 판에 최대 50만 P예요. 본편 잔액과 업적, 수집품은 그대로예요.",
-    "en": "Opening limit 500K P. Story funds, achievements and items stay separate.",
-    "ja": "最初のベットは合計50万 P まで。本編のお金・実績・収集品には影響しません。",
-    "zh-CN": "每局初始投注上限50万 P，不影响正篇余额、成就和收藏。",
-    "zh-TW": "每局初始下注上限50萬 P，不影響本篇餘額、成就和收藏。"
+    "ko": "매 판 첫 베팅은 최대 50만 P예요. 본편 잔액과 업적, 옷장 수집률은 그대로예요.",
+    "en": "Opening bet up to 500K P. No effect on story funds, achievements or wardrobe completion.",
+    "ja": "各ゲームの初回ベットは計50万 P まで。本編の所持金・実績・衣装の収集率には影響しません。",
+    "zh-CN": "每局首次投注上限为50万 P，不影响正篇余额、成就和衣柜收集进度。",
+    "zh-TW": "每局首次下注上限為50萬 P，不影響本篇餘額、成就和衣櫃收集進度。"
   },
   "chip_name": {
     "ko": "포인트",
@@ -404,5 +404,40 @@
     "ja": "練習モード",
     "zh-CN": "练习模式",
     "zh-TW": "練習模式"
+  },
+  "souvenir": {
+    "ko": "정선 카지노 기념품",
+    "en": "Jeongseon Casino souvenir",
+    "ja": "旌善カジノの記念品",
+    "zh-CN": "旌善赌场纪念品",
+    "zh-TW": "旌善賭場紀念品"
+  },
+  "silver_pin": {
+    "ko": "카지노 연습에서 1억 P를 달성했어요.",
+    "en": "You reached 100M P in casino practice.",
+    "ja": "カジノの練習で1億 P に到達しました。",
+    "zh-CN": "赌场练习余额达到1亿 P。",
+    "zh-TW": "賭場練習餘額達到1億 P。"
+  },
+  "gold_pin": {
+    "ko": "한 테이블에서 순이익 1억 원을 달성했어요.",
+    "en": "You made at least ₩100M in net profit at one table.",
+    "ja": "ひとつのテーブルで純利益が1億ウォンに達しました。",
+    "zh-CN": "在同一张赌桌上净赚了至少1亿韩元。",
+    "zh-TW": "在同一張賭桌上淨賺了至少1億韓元。"
+  },
+  "pin_room": {
+    "ko": "옷장의 ‘배지’에서 민준의 옷깃에 달 수 있어요.",
+    "en": "Equip it in the Pins tab of Minjun’s wardrobe.",
+    "ja": "クローゼットの「バッジ」でミンジュンの胸元につけられます。",
+    "zh-CN": "可在敏俊衣柜的“徽章”栏佩戴。",
+    "zh-TW": "可在敏俊衣櫃的「徽章」欄佩戴。"
+  },
+  "pin_ok": {
+    "ko": "확인",
+    "en": "OK",
+    "ja": "確認",
+    "zh-CN": "确定",
+    "zh-TW": "確認"
   }
 }

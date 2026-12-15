@@ -22,6 +22,9 @@ const SYMBOLS := [
 
 
 static func paint(canvas: CanvasItem, job: String, center: Vector2, ratio: float) -> void:
+	if "pin_" + job in F.SOUVENIRS:
+		spade(canvas, center, ratio, "pin_" + job == F.GOLD)
+		return
 	var idx := int(job.right(2))-1
 	var pigment := Color(F.JOBS[job][1])
 	var metal := Color("eac787")
@@ -35,3 +38,44 @@ static func paint(canvas: CanvasItem, job: String, center: Vector2, ratio: float
 		for k in range(0,stroke.size(),2): points.append(Vector2(stroke[k],stroke[k+1]))
 		canvas.draw_polyline(points,Color("fff0c4"),1.55,true)
 	canvas.draw_set_transform(Vector2.ZERO)
+
+
+# Use portrait units for placement and pixel units for strokes. Scaling an
+# antialiased canvas transform also scales the soft edge in the close-up.
+static func spade(canvas: CanvasItem, center: Vector2, ratio: float, gold: bool) -> void:
+	var alloy := Color("e6af55") if gold else Color("b1c7d8")
+	var light := Color("fff2bf") if gold else Color("f4faff")
+	var edge := Color("774421") if gold else Color("546579")
+	var enamel := Color("291a1d") if gold else Color("111d2b")
+	var origin := Vector2.ZERO
+	canvas.draw_set_transform(center, -.09)
+	canvas.draw_circle(Vector2(.6,1.4)*ratio,11.35*ratio,Color(0,0,0,.42),true,-1,true)
+	canvas.draw_circle(origin,11*ratio,edge,true,-1,true)
+	canvas.draw_circle(Vector2(0,-.3)*ratio,10.6*ratio,alloy,true,-1,true)
+	canvas.draw_arc(origin,10.38*ratio,PI,PI*1.84,48,light,.48*ratio,true)
+	canvas.draw_circle(origin,9.65*ratio,enamel,true,-1,true)
+	var teeth := 24 if gold else 8
+	for i in teeth:
+		var angle := TAU * float(i)/teeth
+		var tint := alloy.lerp(light, .28 + .24*cos(angle*2.0+1.2))
+		canvas.draw_arc(origin,8.68*ratio,angle-.98/teeth,angle+.98/teeth,8,tint,1.85*ratio,true)
+	canvas.draw_arc(origin,7.58*ratio,0,TAU,80,alloy,.55*ratio,true)
+	canvas.draw_arc(origin,7.25*ratio,PI,PI*1.78,36,light,.22*ratio,true)
+	var shape := PackedVector2Array([Vector2(0,-5.95)*ratio])
+	var half := [Vector2(4.35,-1.55),Vector2(4.90,-.65),Vector2(5.0,.5),
+		Vector2(4.62,1.75),Vector2(3.8,2.55),Vector2(2.72,2.85),Vector2(1.62,2.61),
+		Vector2(.63,1.68),Vector2(1.04,3.24),Vector2(2.46,5.08)]
+	for side in [1.0,-1.0]:
+		if side < 0: half.reverse()
+		for v in half: shape.append(Vector2(v.x * side, v.y)*ratio)
+	var tones := PackedColorArray()
+	for point in shape:
+		tones.append(alloy.lerp(light,clampf(.28-(point.y+point.x)/ratio*.06,0,.88)))
+	canvas.draw_polygon(shape,tones)
+	shape.append(shape[0])
+	canvas.draw_polyline(shape,light,.29*ratio,true)
+	if gold:
+		var jewel := PackedVector2Array([Vector2(0,-2.8)*ratio,Vector2(1.65,-.55)*ratio,Vector2(0,1.7)*ratio,Vector2(-1.65,-.55)*ratio])
+		canvas.draw_polygon(jewel,PackedColorArray([Color("ffd8ad"),Color("761724"),Color("b02431"),Color("d53948")]))
+		canvas.draw_line(jewel[0],jewel[2],Color("771826"),.22*ratio,true)
+	canvas.draw_set_transform(origin)

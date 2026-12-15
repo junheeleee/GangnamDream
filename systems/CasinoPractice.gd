@@ -1,6 +1,6 @@
 extends RefCounted
-## Local practice ledger. Never read a story balance or publish a run,
-## unlock, achievement, collectible, gameplay flag or Steam statistic.
+## Only the silver pin entitlement is visible to the wardrobe. No practice
+## balance, score or event enters a story save, achievement or Steam statistic.
 const PATH := "user://casino_practice_v1.json"
 const START := 10_000_000
 const GOAL := 100_000_000
@@ -21,6 +21,15 @@ static func points(value: float, signed := false) -> String:
 
 static func unlocked() -> bool:
 	return FileAccess.file_exists(PATH)
+
+
+static func owns_silver_pin() -> bool:
+	# Read the existing ledger without creating a practice account from the wardrobe.
+	return unlocked() and new().has_silver_pin()
+
+
+func has_silver_pin() -> bool:
+	return life.peak >= GOAL
 
 
 static func unlock() -> void:

@@ -9,7 +9,7 @@
 [x] 정산·저장·판정. [실측과 현실 차이](../BALANCE.md#settlement840). G5 체감은 별도.
 
 [x] [정선 예산·회복·연습 분리](../BALANCE.md#casino-practice). G5 추격 체감.
-[~] 착수 — 만지는 파일: systems/{CasinoPractice,EveningFashion,EveningKeepsakes}.gd, scenes/{JeongseonCasino,ui/{CasinoSheet,EveningInsignia,EveningPortrait,EveningRoom}}.gd, locale/{casino_visit,seoul_fashion}.json, tools/CasinoDepthCheck.gd, docs/{BALANCE,WORK_LOG,CODEX_QUEUE}.md, 이 오더·CLAUDE.md. 연습 1억 P 기념 핀 하나.
+[x] [정선 스페이드 핀](../BALANCE.md#casino-practice). 실버·골드 경계, 5언어 착용·복원, 연차·옷 24조합 통과. G5 체감은 별도.
 
 ## 2026-11-27 실측
 

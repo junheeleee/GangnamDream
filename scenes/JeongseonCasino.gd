@@ -29,6 +29,8 @@ var _room_title: Label
 var _record_button: Button
 var _tip: Label
 var _closed := true
+var _silver_owned := false
+const Keepsakes := preload("res://systems/EveningKeepsakes.gd")
 var _font: Font
 var _font_bold: Font
 
@@ -135,6 +137,7 @@ func open(practice := false) -> void:
 	_closed = false
 	wallet = Wallet.new()
 	wallet.begin(practice)
+	_silver_owned = practice and wallet.book.has_silver_pin()
 	if not practice:
 		GameState.flags["jeongseon_first_visit"] = true
 	for table in [baccarat_table, blackjack_table, slot_machine_game, roulette_table, big_wheel_game, dai_sai_table]:
@@ -940,6 +943,7 @@ func _launch_daisai() -> void:
 		dai_sai_table.closed.connect(_on_sub_game_closed)
 
 func _on_sub_game_closed() -> void:
+	var souvenir := ""
 	var summary: Dictionary = {}
 	if is_instance_valid(_active_game) and _active_game.has_method("get_session_summary"):
 		summary = _active_game.call("get_session_summary")
@@ -950,6 +954,12 @@ func _on_sub_game_closed() -> void:
 			GameState.flags["jeongseon_session_win"] = false
 		_session_rounds += rounds
 		var net: int = roundi(summary.get("net",0))
+		if wallet.practice:
+			if not _silver_owned and wallet.book.has_silver_pin() and not wallet.book.dirty:
+				_silver_owned = true
+				souvenir = Keepsakes.F.SILVER
+		elif Keepsakes.keep_gold_pin(_active_game_id, rounds, net):
+			souvenir = Keepsakes.F.GOLD
 		if net > _table_peaks.get(_active_game_id,0):
 			_table_peaks[_active_game_id] = net
 		if not _active_game_id.is_empty() and not _session_games.has(_active_game_id):
@@ -962,7 +972,10 @@ func _on_sub_game_closed() -> void:
 	_refresh_balance()
 	if wallet.practice:
 		_refresh_pad_cursor()
-	if wallet.practice and wallet.money < 1000:
+	if not souvenir.is_empty():
+		var done := _show_records if wallet.practice and wallet.money < 1000 else func(): pass
+		Sheet.new().souvenir(self, souvenir, done)
+	elif wallet.practice and wallet.money < 1000:
 		_show_records()
 
 func get_session_summary() -> Dictionary:

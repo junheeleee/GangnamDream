@@ -2,11 +2,11 @@
 
 ## 2026-12-15
 
-- ORDER-840 T2 [연습](BALANCE.md#casino-practice). 첫 판 몰빵 방지.
+- ORDER-840 T2 [연습·기념 핀](BALANCE.md#casino-practice). 첫 판 몰빵 방지. 실버·골드 분리, 5언어·24조합.
 
-- ORDER-840 T2 [정산](BALANCE.md#settlement840). visual_review 지적 반영. 올인 취소 54건·저장 6경로 통과.
+- 840 T2 [정산](BALANCE.md#settlement840) visual_review 반영, 올인 취소54·저장6 통과.
 
-- ORDER-840 경마·정선·홀덤 5언어, 경마·홀덤 각 96회·패드 60건, visual_review. 실기 별도.
+- 840 경마·정선·홀덤 5언어, 경마·홀덤 각96·패드60, visual_review. 실기 별도.
 
 - ORDER-843 T2 [체험판 10경로](DEMO_FIXLOG.md#demo10) 월말·경마·회고·승계 W48→49.
 

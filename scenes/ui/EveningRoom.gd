@@ -490,6 +490,14 @@ func _dress() -> void:
 
 func _visible_rack() -> Array:
 	var ids := K.rack(rail)
+	# Bonus pins appear beside Remove only after they are earned. Keep the
+	# original collection and job-pin counters independent of both goals.
+	if rail == 4:
+		var index := 1
+		for id in F.SOUVENIRS:
+			if K.available(id):
+				ids.insert(index, id)
+				index += 1
 	return ids if show_all else ids.filter(K.available)
 
 
@@ -531,6 +539,10 @@ func _show_rack(focus_id: String) -> void:
 	var strip := _row(box)
 	var pool := K.rack(rail)
 	var tally := "%d / %d" % [pool.filter(K.available).size(),pool.size()]
+	if rail == 4:
+		# Count wearable pieces here, excluding the button that removes a pin.
+		var owned := F.JOBS.keys().filter(K.available).size() + F.SOUVENIRS.filter(K.available).size()
+		tally = F.line("pins") + "  " + str(owned)
 	var toggle := _button(strip,"filter",F.line("only" if show_all else "all")+"    "+tally,_filter)
 	toggle.add_theme_font_size_override("font_size",17)
 	toggle.custom_minimum_size = Vector2(206,43)
@@ -604,7 +616,7 @@ func _try_on(id: String, slot: int) -> void:
 		return
 	if slot==2: pin_choice = id
 	else: look[slot] = id
-	for item in K.rack(rail):
+	for item in _visible_rack():
 		if item in items: items[item].text = _item_name(item)
 	mirror.show_look(week,look[0],look[1],pin_choice)
 	_refresh_look()
