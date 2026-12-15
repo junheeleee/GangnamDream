@@ -32,9 +32,16 @@ var _challenge := OS.get_environment("MARKET_CHALLENGE") == "1"
 # Give every strategy the same fallback if the rescue job is actually offered.
 func _policy_index(current: Dictionary, visible_indices: Array[int]) -> int:
 	var pick := super(current, visible_indices)
-	if not _exchange_path.is_empty() and current.get("id") == "arc_paycheck_reality" and 1 in visible_indices:
-		_policy_pick_by_occurrence[_story_occurrence_id] = 1
-		return 1
+	if not _exchange_path.is_empty():
+		# The same account-opening and lesson choices for all ten styles.
+		# Without the lesson a self-directed account may never see the
+		# leverage and crypto events. Never label a fallback ETF as a coin.
+		var admission := {"arc_paycheck_reality":1, "arc_invest_guidance":0}
+		var choice := int(admission.get(current.get("id", ""), -1))
+		if choice in visible_indices:
+			print("DESK_ENTER ", GameState.turn, " ", current.id, " ", choice)
+			_policy_pick_by_occurrence[_story_occurrence_id] = choice
+			return choice
 	var invitations := ["arc_sangchul_casino_decision", "gamble_high_room_invite"]
 	if _venue_filter == "holdem":
 		invitations.append_array(["arc_sangchul_03_network", "holdem_first_visit"])
