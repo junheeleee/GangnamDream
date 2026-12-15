@@ -548,6 +548,8 @@ func _render_betting() -> void:
 
 	var title := Label.new()
 	title.text = _tr("VIP 바카라", "VIP Baccarat") if _vip else _tr("바카라", "Baccarat")
+	if not wallet.invitation.is_empty():
+		title.text += "  ·  " + wallet.Sheet.line("invite")
 	title.add_theme_font_size_override("font_size", 22)
 	title.add_theme_color_override("font_color", Color("#f0b429"))
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -706,7 +708,7 @@ func _render_result_screen() -> void:
 	var btn_row := HBoxContainer.new()
 	btn_row.add_theme_constant_override("separation", 10)
 	vb.add_child(btn_row)
-	var again_btn := _make_btn(_tr("다음 라운드", "Next Round"), _next_round, "#1a2a1a", "#3de87a")
+	var again_btn := _make_btn((wallet.Sheet.line("invite") if wallet.stamped else _tr("다음 라운드", "Next Round")), _next_round, "#1a2a1a", "#3de87a")
 	again_btn.custom_minimum_size = Vector2(0, 48)
 	again_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_f(again_btn, true); btn_row.add_child(again_btn)
@@ -914,6 +916,9 @@ func _animate_table_card(child: Control, final_pos: Vector2, delay: float, from_
 func _next_round() -> void:
 	if _phase != Phase.RESULT:
 		return
+	if wallet.stamped:
+		_on_exit()
+		return
 	_reset_bets()
 	_phase = Phase.BETTING
 	AudioManager.play("click")
@@ -1066,7 +1071,7 @@ func _add_pad_hint(parent: VBoxContainer) -> void:
 
 func _chip_legend() -> String:
 	if _phase == Phase.RESULT:
-		return "[%s] %s      [%s] %s" % [ControllerHints.south(), _tr("다음 라운드", "Next Round"), ControllerHints.east(), _tr("나가기", "Exit")]
+		return "[%s] %s      [%s] %s" % [ControllerHints.south(), (wallet.Sheet.line("invite") if wallet.stamped else _tr("다음 라운드", "Next Round")), ControllerHints.east(), _tr("나가기", "Exit")]
 	if _choosing_chip:
 		return _tr("칩 %s · ← → 금액 · [%s] 완료", "Chip %s · ← → amount · [%s] Done") % [wallet.label(_active_stake), ControllerHints.south()]
 	else:

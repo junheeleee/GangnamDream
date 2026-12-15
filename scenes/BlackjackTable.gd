@@ -257,6 +257,8 @@ func _pad_accept_action() -> bool:
 	return true
 
 func _pad_next_hand() -> bool:
+	if wallet.stamped:
+		return _pad_exit()
 	_phase = Phase.BETTING
 	_pad_action_idx = 0
 	_render()
@@ -584,7 +586,9 @@ func _render_betting() -> void:
 	rules.text = _tr("블랙잭 3:2  ·  딜러 소프트17 히트  ·  더블·스플릿 가능  ·  6덱  ·  기본전략 힌트 제공", "Blackjack pays 3:2  ·  Dealer hits soft 17  ·  Double/Split allowed  ·  6 decks  ·  Basic strategy hint")
 	if FULL_STORY_FLOW.is_full_run():
 		rules.text = _tr("블랙잭 3:2  ·  딜러 소프트17 히트  ·  더블·스플릿 가능  ·  6덱", "Blackjack pays 3:2  ·  Dealer hits soft 17  ·  Double/Split allowed  ·  6 decks")
-		if _vip:
+		if not wallet.invitation.is_empty():
+			rules.text += "  ·  " + wallet.Sheet.line("invite")
+		elif _vip:
 			rules.text += _tr("  ·  VIP 테이블", "  ·  VIP table")
 		if _lesson_after != "":
 			rules.text = "[color=#c9a227]%s[/color]\n%s" % [_lesson_after, rules.text]
@@ -750,8 +754,8 @@ func _render_result() -> void:
 	btn_row.add_theme_constant_override("separation", 10)
 	btn_row.alignment = BoxContainer.ALIGNMENT_CENTER
 	vb.add_child(btn_row)
-	var again_btn := _make_btn(_tr("다음 핸드", "Next Hand"), func():
-		_phase = Phase.BETTING; _render(), "#1a3a1a", "#3de87a")
+	var again := wallet.Sheet.line("invite") if wallet.stamped else _tr("다음 핸드", "Next Hand")
+	var again_btn := _make_btn(again, _pad_next_hand, "#1a3a1a", "#3de87a")
 	again_btn.custom_minimum_size = Vector2(0, 48)
 	again_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	if _should_show_pad_cursor():
@@ -1239,6 +1243,8 @@ func _hand_legend() -> String:
 	]
 
 func _result_legend() -> String:
+	if wallet.stamped:
+		return "[%s] %s" % [ControllerHints.south(), wallet.Sheet.line("invite")]
 	return _tr(
 		"[%s] 다음 핸드  [%s] 규칙  [%s] 나가기",
 		"[%s] Next Hand  [%s] Rules  [%s] Exit"

@@ -23,6 +23,7 @@ var big_wheel_game
 var dai_sai_table
 
 const Wallet := preload("res://systems/CasinoWallet.gd")
+const Invitation := Wallet.Invitation
 const Sheet := preload("res://scenes/ui/CasinoSheet.gd")
 var wallet := Wallet.new()
 var _room_title: Label
@@ -143,7 +144,7 @@ func open(practice := false) -> void:
 	for table in [baccarat_table, blackjack_table, slot_machine_game, roulette_table, big_wheel_game, dai_sai_table]:
 		if is_instance_valid(table):
 			table.wallet = wallet
-	_record_button.visible = practice
+	_record_button.visible = practice or _has_card()
 	_room_title.text = _tr("정선 카지노", "Jeongseon Casino")
 	visible = true
 	_floor_time = 0.0
@@ -179,7 +180,33 @@ func _set_limit(limit: int) -> void:
 	_refresh_balance()
 
 
+func _has_card() -> bool:
+	return not wallet.practice and FULL_STORY_FLOW.is_full_run() \
+		and is_instance_valid(blackjack_table) and is_instance_valid(baccarat_table) \
+		and (not Invitation.record().is_empty() or Invitation.qualified())
+
+
+func _open_invitation() -> void:
+	if _has_card() and visible and not has_node("CasinoSheet") and not is_instance_valid(_glossary_overlay):
+		Sheet.new().invitation(self, _play_invitation)
+
+
+func _play_invitation(id: String) -> void:
+	if not _has_card() or not visible or not Invitation.accepts(id):
+		return
+	wallet.invitation = id
+	wallet.stamped = false
+	# Entry is free. The player must still select and confirm the actual hand.
+	if id == "blackjack":
+		_launch_blackjack()
+	else:
+		_launch_baccarat()
+
+
 func _show_records() -> void:
+	if not wallet.practice:
+		_open_invitation()
+		return
 	if visible and wallet.practice and not is_instance_valid(_glossary_overlay):
 		Sheet.new().records(self, wallet.book, _confirm_reset)
 
@@ -234,7 +261,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			_glossary_overlay.queue_free()
 			_glossary_overlay = null
 			handled = true
-	elif wallet.practice and (ControllerHints.major_direction(event) > 0 or (event is InputEventKey and event.pressed and event.keycode == KEY_R)):
+	elif _record_button.visible and (ControllerHints.major_direction(event) > 0 or (event is InputEventKey and event.pressed and event.keycode == KEY_R)):
 		_show_records()
 		handled = true
 	elif event.is_action_pressed("ui_up"):
@@ -367,6 +394,10 @@ func _refresh_pad_cursor(update_selection := true) -> void:
 				ControllerHints.west(),
 				ControllerHints.east(),
 			]
+	if not wallet.practice:
+		_record_button.visible = _has_card()
+		if _record_button.visible:
+			_record_button.text = (ControllerHints.trigger_r() if show_cursor else "R") + "  " + Sheet.line("invite")
 	if wallet.practice:
 		_record_button.text = (ControllerHints.trigger_r() if show_cursor else "R") + "  " + Sheet.line("trial_stats")
 		_msg_lbl.text = Sheet.line("tries") % wallet.book.life.attempts + "      /      " + Sheet.line("peak") + "  " + wallet.amount(wallet.book.current.peak) + "      /      " + Sheet.line("all_best") + "  " + wallet.amount(wallet.book.life.peak)
@@ -966,15 +997,21 @@ func _on_sub_game_closed() -> void:
 			_session_games.append(_active_game_id)
 	_active_game_id = ""
 	_active_game = null
+	var invited := not wallet.invitation.is_empty()
+	wallet.invitation = ""
+	wallet.stamped = false
 	# 하위 게임이 닫히면 허브로 복귀
 	visible = true
 	BGMPlayer.enter_casino_music("floor")
 	_refresh_balance()
-	if wallet.practice:
-		_refresh_pad_cursor()
+	_refresh_pad_cursor()
 	if not souvenir.is_empty():
 		var done := _show_records if wallet.practice and wallet.money < 1000 else func(): pass
+		if invited:
+			done = _open_invitation.call_deferred
 		Sheet.new().souvenir(self, souvenir, done)
+	elif invited:
+		_open_invitation()
 	elif wallet.practice and wallet.money < 1000:
 		_show_records()
 

@@ -4,6 +4,9 @@ extends RefCounted
 const Risk := preload("res://systems/CasinoRisk.gd")
 const Sheet := preload("res://scenes/ui/CasinoSheet.gd")
 const Book := preload("res://systems/CasinoPractice.gd")
+const Invitation := preload("res://systems/CasinoInvitation.gd")
+var invitation := ""
+var stamped := false
 var book: Book
 var practice: bool:
 	get:
@@ -125,6 +128,9 @@ func settle(id: String, stake: int, net: float) -> void:
 				GameState.modify_hidden_stat("addiction_tendency", delta)
 			GameState.flags[Risk.KEY] = row.duplicate(true)
 			Risk.played(GameState.flags, GameState.turn)
+		if invitation == id and not stamped and id in Invitation.TABLES:
+			stamped = true
+			Invitation.stamp(id, roundi(net))
 		GameState.stats_changed.emit()
 	played = true
 	_in_play = 0

@@ -109,6 +109,10 @@ func actions(key: String, yes: Callable, no := "leave", safe := true) -> void:
 		button.pressed.connect(_close.bind(yes) if ok else _cancel)
 		row.add_child(button)
 		controls.append(button)
+	_focus_actions(safe)
+
+
+func _focus_actions(safe: bool) -> void:
 	for i in controls.size():
 		var item := controls[i]
 		var first := item.get_path_to(controls[0])
@@ -350,3 +354,71 @@ static func vip_mat(ctrl: Control, rect: Rect2) -> void:
 			var b := corner - Vector2(0, 12 * y)
 			ctrl.draw_line(a, b, GOLD, 1.4, true)
 			ctrl.draw_circle(corner, 2.8, PAPER, true, -1, true)
+
+
+const MatchCard := preload("res://systems/CasinoInvitation.gd")
+
+
+func invitation(host: Control, launch: Callable) -> void:
+	show_on(host, "vip_title", func(): pass)
+	var record := MatchCard.record()
+	var marks: Array = record.get("marks", [])
+	var active := MatchCard.open_card(record)
+	var offered := MatchCard.can_start(record)
+	var note_key := "vip_pick" if offered else "vip_wait"
+	# One score strip per invitation. No projection of a future deal.
+	if not marks.is_empty():
+		var score := MatchCard.result(record)
+		var verdict := "vip_draw" if score == 0 else ("vip_victory" if score > 0 else "vip_defeat")
+		if not active:
+			note_key = "vip_sweep" if score == 3 else verdict
+			var stamp := int(record.finished)
+			heading.text += "     %04d.%02d" % [stamp / 100, stamp % 100]
+		var band := PanelContainer.new()
+		UIStyle.beat_panel(band, cloth(true), Vector4(14, 12, 14, 12))
+		body.add_child(band)
+		var strip := HBoxContainer.new()
+		band.add_child(strip)
+		for i in 3:
+			if i > 0:
+				strip.add_child(VSeparator.new())
+			var cell := VBoxContainer.new()
+			cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			strip.add_child(cell)
+			var game := str(record.first) if i != 1 else MatchCard.other(record.first)
+			cell.add_child(UIStyle.make_label("%02d   %s" % [i + 1, line(game)], 17, PAPER.to_html(), true, HORIZONTAL_ALIGNMENT_CENTER))
+			var result := line("vip_turn") if i == marks.size() else "—"
+			var ink := Readout.MUTED
+			if i < marks.size():
+				var value := int(marks[i])
+				result = line("vip_push" if value == 0 else ("vip_win" if value > 0 else "vip_loss"))
+				ink = GOLD if value > 0 else (Readout.LOSS if value < 0 else PAPER)
+			cell.add_child(UIStyle.make_label(result, 22, ink.to_html(), true, HORIZONTAL_ALIGNMENT_CENTER))
+	note(note_key)
+	if active or offered:
+		note("vip_rules")
+	if not active:
+		note("vip_once")
+	var history := line("vip_record") % [record.get("played", 0), record.get("won", 0), record.get("best", 0)]
+	body.add_child(UIStyle.make_wrap_label(history, 18, GOLD.to_html(), true))
+	if offered:
+		_invite_buttons(["blackjack", "baccarat"], launch)
+	elif active:
+		_invite_buttons([MatchCard.next_table(record)], launch)
+	else:
+		actions("", func(): pass)
+
+
+func _invite_buttons(games: Array, launch: Callable) -> void:
+	var row := HBoxContainer.new()
+	body.add_child(row)
+	UIStyle.apply_notice_spacing(row, 12)
+	for id in ["leave"] + games:
+		var button := UIStyle.make_button(line(id), UIStyle.C_BG_PANEL_ALT if id == "leave" else UIStyle.C_BTN_ACTION, 19)
+		button.name = id
+		button.custom_minimum_size.y = 52
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		button.pressed.connect(_cancel if id == "leave" else _close.bind(launch.bind(id)))
+		row.add_child(button)
+		controls.append(button)
+	_focus_actions(games.size() != 1)

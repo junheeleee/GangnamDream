@@ -600,5 +600,110 @@
     "ja": "専用ラウンジで戦績を比較。選んだ馬の順位を専用画面で追えます。",
     "zh-CN": "在私人观赛厅对比战绩，实时追踪所选马匹的名次。",
     "zh-TW": "在私人觀賽廳比較戰績，即時追蹤所選馬匹的名次。"
+  },
+  "invite": {
+    "ko": "VIP 초대전",
+    "en": "VIP match",
+    "ja": "VIP招待戦",
+    "zh-CN": "VIP 邀请赛",
+    "zh-TW": "VIP 邀請賽"
+  },
+  "vip_title": {
+    "ko": "정선 VIP 초대전  ·  세 판의 승부",
+    "en": "Jeongseon VIP  ·  Three hands",
+    "ja": "旌善VIP招待戦  ·  3本勝負",
+    "zh-CN": "旌善 VIP 邀请赛  ·  三局对决",
+    "zh-TW": "旌善 VIP 邀請賽  ·  三局對決"
+  },
+  "vip_pick": {
+    "ko": "“첫 판과 마지막 판은 손님이 고르세요. 가운데 한 판은 옆 테이블에서 뵙죠.”",
+    "en": "“You pick the table for the first and last hands. I’ll meet you next door for the second.”",
+    "ja": "「最初と最後はお好きな卓で。2局目は隣の卓でお待ちしています」",
+    "zh-CN": "“首局和末局由您选桌。第二局，我在隔壁桌等您。”",
+    "zh-TW": "「首局和末局由您選桌。第二局，我在隔壁桌等您。」"
+  },
+  "vip_rules": {
+    "ko": "본편 돈으로 진행합니다. 판돈과 관계없이 한 판의 순손익으로 승·무·패를 가립니다. 초대전에서만 집계하며 따로 주는 상금은 없습니다.",
+    "en": "Play uses story funds. Each hand counts as a win, draw or loss by net result, regardless of stake. Only match hands count. No extra prize money.",
+    "ja": "本編の所持金を使います。賭け金にかかわらず各局の収支で勝ち・引き分け・負けを判定。招待戦のみが対象で、追加の賞金はありません。",
+    "zh-CN": "使用正篇资金。每局按净盈亏判定胜、平、负，与下注金额无关。仅计邀请赛，不另发奖金。",
+    "zh-TW": "使用本篇資金。每局按淨損益判定勝、和、負，與下注金額無關。僅計邀請賽，不另發獎金。"
+  },
+  "vip_wait": {
+    "ko": "“자리는 비워 둘게요. 다음 달에 오셔도 여기서 이어 가시면 돼요.”",
+    "en": "“I’ll save your seat. Even next month, we’ll pick up right here.”",
+    "ja": "「お席は取っておきます。来月でも、ここから再開できますよ」",
+    "zh-CN": "“我给您留着座。下个月再来，也能从这里继续。”",
+    "zh-TW": "「我幫您留位。下個月再來，也能接著玩。」"
+  },
+  "vip_turn": {
+    "ko": "다음 판",
+    "en": "Up next",
+    "ja": "次の卓",
+    "zh-CN": "下一局",
+    "zh-TW": "下一局"
+  },
+  "vip_win": {
+    "ko": "승",
+    "en": "Win",
+    "ja": "勝ち",
+    "zh-CN": "胜",
+    "zh-TW": "勝"
+  },
+  "vip_loss": {
+    "ko": "패",
+    "en": "Loss",
+    "ja": "負け",
+    "zh-CN": "负",
+    "zh-TW": "負"
+  },
+  "vip_push": {
+    "ko": "무",
+    "en": "Draw",
+    "ja": "引き分け",
+    "zh-CN": "平",
+    "zh-TW": "和"
+  },
+  "vip_sweep": {
+    "ko": "전승  ·  딜러가 금박 초대장에 직접 서명했다. “오늘은 제가 한 수 배웠네요.”",
+    "en": "Clean sweep  ·  The dealer signs the gold invitation. “You taught me a thing or two.”",
+    "ja": "全勝  ·  ディーラーが金箔の招待状に署名した。「今日は私が勉強させていただきました」",
+    "zh-CN": "全胜  ·  荷官在烫金邀请函上签了名。“今天我倒是跟您学了几招。”",
+    "zh-TW": "全勝  ·  荷官在燙金邀請函上簽了名。「今天我倒是跟您學了幾招。」"
+  },
+  "vip_victory": {
+    "ko": "승리  ·  “마지막 카드까지 보길 잘했네요.” 딜러가 초대장에 금색 도장을 찍었다.",
+    "en": "Victory  ·  “Worth staying for that last card.” The dealer stamps your invitation in gold.",
+    "ja": "勝利  ·  「最後の一枚まで見届けてよかったです」招待状に金色の印が押された。",
+    "zh-CN": "获胜  ·  “好在看了最后一张牌。”荷官在邀请函上盖了一枚金印。",
+    "zh-TW": "獲勝  ·  「好在看了最後一張牌。」荷官在邀請函上蓋了一枚金印。"
+  },
+  "vip_draw": {
+    "ko": "무승부  ·  “이렇게 끝나는 날도 있네요.” 딜러가 초대장을 반듯하게 펴서 돌려줬다.",
+    "en": "Draw  ·  “Some nights end like this.” The dealer smooths the invitation and hands it back.",
+    "ja": "引き分け  ·  「こういう夜もありますね」ディーラーが招待状のしわを伸ばして返してくれた。",
+    "zh-CN": "平局  ·  “也有这样的夜晚。”荷官把邀请函抚平，递了回来。",
+    "zh-TW": "和局  ·  「也有這樣的夜晚。」荷官把邀請函撫平，遞了回來。"
+  },
+  "vip_defeat": {
+    "ko": "패배  ·  “오늘 승부는 여기까지입니다.” 딜러가 카드를 거뒀다. 시계를 보니 막차까지는 여유가 있었다.",
+    "en": "Defeat  ·  “That’s our match.” The dealer gathers the cards. Plenty of time to catch the last bus.",
+    "ja": "敗北  ·  「今夜の勝負はここまでです」ディーラーがカードを集めた。終バスにはまだ間に合う。",
+    "zh-CN": "落败  ·  “今晚就到这里。”荷官收起了牌。看了眼表，还赶得上末班车。",
+    "zh-TW": "落敗  ·  「今晚就到這裡。」荷官收起了牌。看了眼錶，還趕得上末班車。"
+  },
+  "vip_record": {
+    "ko": "초대전 %d회   ·   승리 %d회   ·   한 경기 최다 %d승",
+    "en": "Matches %d   ·   Won %d   ·   Best %d/3",
+    "ja": "参加 %d回   ·   勝利 %d回   ·   最高 %d勝",
+    "zh-CN": "参赛 %d 次   ·   获胜 %d 次   ·   单场最高 %d 胜",
+    "zh-TW": "參賽 %d 次   ·   獲勝 %d 次   ·   單場最高 %d 勝"
+  },
+  "vip_once": {
+    "ko": "한 달에 한 번 열립니다. 도중에 쉬어도 기록은 남습니다.",
+    "en": "One match per month. Unfinished matches carry over.",
+    "ja": "月に1回開催。途中の記録は翌月に持ち越せます。",
+    "zh-CN": "每月一次。未完成的比赛可以跨月继续。",
+    "zh-TW": "每月一次。未完成的比賽可以跨月繼續。"
   }
 }

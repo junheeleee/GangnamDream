@@ -595,18 +595,18 @@
     "zh-TW": "那天走出銀行，我說到此為止了。手裡的錢換了，心裡算的還是那筆帳。"
   },
   "bus_back": {
-    "ko": "정류장까지 걸어간 밤 다음에도 돈을 걸었다. 버스에 오르던 그날 밤만큼은 빈손으로 집에 갔다.",
-    "en": "I bet again after that walk to the stop. That one night, at least, I caught the bus home without placing a bet.",
-    "ja": "バス停まで歩いたあの晩のあと、また賭けた。あの日だけは、そのままバスで帰った。",
-    "zh-CN": "走到车站的那晚之后，我又下注了。至少那一晚，我坐车回了家，没下注。",
-    "zh-TW": "走到公車站的那晚之後，我又下注了。至少那一晚，我搭車回了家，沒下注。"
+    "ko": "그날 정류장까지 걸어가던 길이 아직도 생생하다. 그 뒤에 다시 돈을 건 순간도.",
+    "en": "I still remember the walk to the bus stop. And the moment I placed another bet.",
+    "ja": "あの日、バス停まで歩いた道を今でも覚えている。そのあと、また賭けた瞬間も。",
+    "zh-CN": "那天走到车站的那段路，我还记得。后来再次下注的那一刻也是。",
+    "zh-TW": "那天走到公車站的那段路，我還記得。後來再次下注的那一刻也是。"
   },
   "saved_back": {
-    "ko": "은행에 맡긴 날과 다시 돈을 건 날. 통장에 두 날짜가 나란히 남았다.",
-    "en": "Two dates stayed with me. The day I made the deposit and the day I bet again.",
-    "ja": "預けた日と、また賭けた日。二つの日付が通帳に残った。",
-    "zh-CN": "存钱的日子和再次下注的日子，两个日期都留在了存折上。",
-    "zh-TW": "存錢的日子和再次下注的日子，兩個日期都留在了存摺上。"
+    "ko": "통장엔 봉투에 든 돈을 맡긴 기록도, 그 뒤에 다시 돈을 건 기록도 남았다.",
+    "en": "My bank statement still shows the deposit. And the bets I made afterwards.",
+    "ja": "通帳には封筒の金を預けた記録も、そのあとまた賭けた記録も残った。",
+    "zh-CN": "存折上既有那笔存款，也有后来再次下注的记录。",
+    "zh-TW": "存摺上既有那筆存款，也有後來再次下注的紀錄。"
   },
   "paper_back": {
     "ko": "버린 영수증에 적혀 있던 숫자가 떠올랐다. 종이만 버리면 잊을 줄 알았다.",
@@ -630,11 +630,11 @@
     "zh-TW": "說好只再賭到年底，把空信封收進抽屜。再拿出來時，摺痕都磨亮了。"
   },
   "bank_before_loss": {
-    "ko": "그날 맡긴 돈과 그 뒤에 다시 건 돈을 따로 적어 봤다. 마지막 줄에 가서야 둘을 더했다.",
-    "en": "I wrote down the deposit and the bets I made afterwards in separate columns. Only on the last line could I add them up.",
-    "ja": "預けた金と、その後また賭けた金を分けて書いた。最後の行でようやく足した。",
-    "zh-CN": "我把存下的钱和后来再下注的钱分开写，直到最后一行才合在一起算。",
-    "zh-TW": "我把存下的錢和後來再下注的錢分開寫，直到最後一行才合在一起算。"
+    "ko": "봉투를 맡기고 나오면서 이제 끝이라고 생각했다. 그런데 그 뒤로도 거래 내역은 한참 이어졌다.",
+    "en": "I thought I was done when I left the bank. The entries went on for another page.",
+    "ja": "銀行を出たときは、これで終わりだと思った。明細はその先も長く続いていた。",
+    "zh-CN": "走出银行时，我以为已经结束了。可后面还有长长一串交易记录。",
+    "zh-TW": "走出銀行時，我以為已經結束了。可後面還有一長串交易紀錄。"
   },
   "recover_run": {
     "ko": "요즘도 새벽에 한강까지 뛴다. 돌아오는 길엔 내가 처음 걷기 시작했던 가로등을 센다.",
