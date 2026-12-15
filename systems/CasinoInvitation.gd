@@ -54,8 +54,12 @@ static func stamp(id: String, net: int) -> void:
 			return
 		row.first = id
 		row.marks = []
+		row.net = 0
 	elif next_table(row) != id:
 		return
+	# A card started on an old save only has signs. Never invent its cash total.
+	if row.has("net"):
+		row.net = int(row.net) + net
 	row.marks.append(signi(net))
 	if row.marks.size() == 3:
 		row.finished = period()
@@ -64,6 +68,10 @@ static func stamp(id: String, net: int) -> void:
 		if score > 0:
 			row.won = int(row.get("won", 0)) + 1
 		row.best = maxi(int(row.get("best", 0)), wins(row))
+		if wins(row) >= 2 and int(row.get("net", 0)) > 0:
+			var seals: Dictionary = row.get("seals", {})
+			seals[row.first] = period()
+			row.seals = seals
 	GameState.flags[KEY] = row
 
 

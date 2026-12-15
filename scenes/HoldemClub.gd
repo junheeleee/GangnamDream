@@ -922,10 +922,14 @@ func _build_holdem_seat(parent: Control, seat_idx: int, title: String, cards: Ar
 			title_lbl.text += "   ·   " + (REGULARS.word("all") if stack == 0 else _action_label(move))
 
 
+func _reacts(rid: String, look: String) -> bool:
+	return not look.is_empty() and look == REGULARS.tell_seen(rid, 1 if rid in ["do_manager", "han_teacher"] else 0)
+
+
 func _add_face(row: HBoxContainer, seat: int, folded: bool) -> void:
 	var rid := str(_seated[seat])
 	var look := str(_opp[seat].get("tell", ""))
-	var reacts := look == REGULARS.tell_seen(rid, 1 if rid == "do_manager" else 0)
+	var reacts := _reacts(rid, look)
 	var col := REGULARS.ids().find(rid)
 	if col < 0:
 		return
@@ -1303,6 +1307,13 @@ func _commit_ai_action(opp_idx: int) -> void:
 	if str(o.get("regular_id", "")) != "":
 		tell = REGULARS.observed_tell(str(o["regular_id"]), decision, _tell_rng)
 	o.tell = tell
+	# Show the reaction during the actual pause, even on the last action
+	# of a street. The next street clears both the gesture and its text.
+	if not rid.is_empty():
+		var face := find_child("Face_" + rid, true, false) as TextureRect
+		if is_instance_valid(face):
+			var page := face.texture as AtlasTexture
+			page.region.position.y = 445.0 if _reacts(rid, tell) else 0.0
 	o.move = decision.action
 	if tell != "":
 		_set_msg("%s: %s\n[color=#9aa8b8]%s[/color]" % [_opp_name(opp_idx), _action_label(decision["action"]), tell])

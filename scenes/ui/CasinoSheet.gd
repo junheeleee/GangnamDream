@@ -412,6 +412,11 @@ func invitation(host: Control, launch: Callable) -> void:
 		note("vip_rules")
 	if not active:
 		note("vip_once")
+	var seals: Dictionary = record.get("seals", {})
+	var challenge := line("vip_pair") % seals.size()
+	if record.has("net") and not marks.is_empty():
+		challenge = Readout.won(record.net, true) + "    " + challenge
+	body.add_child(UIStyle.make_wrap_label(challenge, 17, PAPER.to_html(), false))
 	var history: String = line("vip_record") % [record.get("played", 0), record.get("won", 0), record.get("best", 0)]
 	body.add_child(UIStyle.make_wrap_label(history, 18, GOLD.to_html(), true))
 	if offered:
@@ -427,7 +432,8 @@ func _invite_buttons(games: Array, launch: Callable) -> void:
 	body.add_child(row)
 	UIStyle.apply_notice_spacing(row, 12)
 	for id in ["leave"] + games:
-		var button := UIStyle.make_button(line(id), UIStyle.C_BG_PANEL_ALT if id == "leave" else UIStyle.C_BTN_ACTION, 19)
+		var earned: bool = MatchCard.record().get("seals", {}).has(id) and games.size() == 2
+		var button := UIStyle.make_button(("✓  " if earned else "") + line(id), UIStyle.C_BG_PANEL_ALT if id == "leave" else UIStyle.C_BTN_ACTION, 19)
 		button.name = id
 		button.custom_minimum_size.y = 52
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL

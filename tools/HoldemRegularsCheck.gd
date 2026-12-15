@@ -23,6 +23,7 @@ func _ready() -> void:
 	_check_seating()
 	_check_ai_decide()
 	_check_tells()
+	_check_counterplay()
 	_check_notebook_and_stories()
 	await _check_club()
 	await _check_all_in_cancel()
@@ -112,6 +113,41 @@ func _check_ai_decide() -> void:
 			bluffs += 1
 		_expect(d.has("strength"), "ai_decide does not report strength")
 	_expect(bluffs > 150, "a certain bluff with a weak hand is not tagged (%d/200)" % bluffs)
+
+
+func _check_counterplay() -> void:
+	var flags := {}
+	var rng := RandomNumberGenerator.new()
+	var weak := [{"value":2,"suit":0}, {"value":7,"suit":1}]
+	var made := [{"value":9,"suit":0}, {"value":9,"suit":2}]
+	var flop := [{"value":9,"suit":1}, {"value":5,"suit":2}, {"value":12,"suit":3}]
+	for i in 12:
+		REG.record_hand(flags, ["do_manager"], -50, 50, "fold", false, false, "")
+		REG.record_hand(flags, ["park_driver","han_teacher"], 50, 50, "push", true, false, "")
+	var loaded: Dictionary = JSON.parse_string(JSON.stringify(flags))
+	_expect(REG.history(loaded, "do_manager").size() == 8 and REG.history(loaded, "yoon_boss").is_empty(), "memory leaked across seats")
+	_expect(not flags.has("club_three_losses"), "forced blind classified as a streak")
+	for id in ["do_manager", "park_driver", "han_teacher"]:
+		var r := REG.regular(id)
+		var counts := []
+		for old in [{}, loaded]:
+			var read := REG.profile(old, id, 1)
+			read.minimum = 50
+			read.can_push = true
+			var total := 0
+			rng.seed = 997
+			for n in 1000:
+				var d := TH.ai_decide(made if id == "han_teacher" else weak, flop, 200, 60 if id == "park_driver" else 0, 600, r.aggression, rng, r.bluff_rate, read)
+				if d.bluff:
+					_expect(d.action == "raise" and d.amount >= 50, "phantom bluff")
+				total += int(d.bluff if id == "do_manager" else d.action == ("check" if id == "han_teacher" else "call"))
+			counts.append(total)
+		print("CLUB_COUNTER ", id, " ", counts)
+		_expect(counts[1] > counts[0] + 50, id + " did not adapt")
+		var blocked := REG.profile(loaded, id, 100)
+		blocked.merge({"minimum":50, "can_push":false})
+		var capped := TH.ai_decide(weak, flop, 200, 30, 30, r.aggression, rng, 1.0, blocked)
+		_expect(not capped.bluff and capped.action in ["call","fold"], "raise after cap")
 
 
 func _check_tells() -> void:

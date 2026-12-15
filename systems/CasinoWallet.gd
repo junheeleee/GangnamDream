@@ -5,6 +5,8 @@ const Risk := preload("res://systems/CasinoRisk.gd")
 const Sheet := preload("res://scenes/ui/CasinoSheet.gd")
 const Book := preload("res://systems/CasinoPractice.gd")
 const Invitation := preload("res://systems/CasinoInvitation.gd")
+const FLOOR := "jeongseon_floor"
+const HOSTS := {"blackjack":"seo", "baccarat":"seo", "roulette":"jang", "daisai":"jang", "slot":"yun", "bigwheel":"yun"}
 var invitation := ""
 var stamped := false
 var book: Book
@@ -135,6 +137,7 @@ func settle(id: String, stake: int, net: float) -> void:
 				GameState.modify_hidden_stat("addiction_tendency", delta)
 			GameState.flags[Risk.KEY] = row.duplicate(true)
 			Risk.played(GameState.flags, GameState.turn)
+			_remember(id, stake, roundi(net))
 		if invitation == id and not stamped and id in Invitation.TABLES:
 			stamped = true
 			Invitation.stamp(id, roundi(net))
@@ -145,6 +148,35 @@ func settle(id: String, stake: int, net: float) -> void:
 	_over = false
 	_bills = false
 	_credit = false
+
+
+# One small receipt per game. A push breaks a streak and changing tables
+# cannot carry a string of wins into the next game.
+func _remember(id: String, stake: int, net: int) -> void:
+	if not HOSTS.has(id) or not Invitation.Flow.is_full_run():
+		return
+	var floor_book: Dictionary = GameState.flags.get(FLOOR, {})
+	var receipt: Dictionary = floor_book.get(id, {})
+	var same: bool = int(receipt.get("week", -1)) == GameState.turn
+	var previous := int(receipt.get("run", 0)) if same and floor_book.get("last") == id else 0
+	var run := previous + signi(net) if signi(previous) == signi(net) else signi(net)
+	receipt.run = run
+	receipt.net = net
+	receipt.week = GameState.turn
+	receipt.visits = int(receipt.get("visits", 0)) + int(not same)
+	receipt.big = stake > 0 and net >= 8 * stake
+	floor_book[id] = receipt
+	floor_book.last = id
+	if absi(net) > absi(int(floor_book.get("swing", 0))):
+		floor_book.swing = net
+	if net <= -1000000 and row.net < 0:
+		var partner := preload("res://systems/StoryVisits.gd").partner()
+		if not partner.is_empty() and int(floor_book.get("call_week", -1)) != GameState.turn:
+			floor_book.call_week = GameState.turn
+			var thought := Sheet.line("floor_da" if partner == "daeun" else "floor_ji")
+			add_log(thought, "money")
+			floor_book.thought = partner
+	GameState.flags[FLOOR] = floor_book
 
 
 func finish() -> void:

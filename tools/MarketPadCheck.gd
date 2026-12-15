@@ -467,6 +467,23 @@ func rooms() -> void:
 		await frames(12)
 		expect(surface._hands_played == 1 and GameState.flags.get("gamble_high_stakes_seen", false), "high seat was not recorded")
 		await capture("felt_" + str(level))
+		# Separate fixtures for all eight portraits, independent of the live draw.
+		var regulars := preload("res://systems/HoldemRegulars.gd")
+		surface._seated = ["park_driver", "yoon_boss"] if level == 10 else ["do_manager", "han_teacher"]
+		surface._apply_seated()
+		for reaction in [0, 1]:
+			for i in 2:
+				var rid := str(surface._seated[i])
+				surface._opp[i].tell = regulars.tell_seen(rid, reaction if level == 100 else 1 - reaction)
+			surface._render_table()
+			surface._show_player_actions()
+			await frames(6)
+			for i in 2:
+				var face := surface.find_child("Face_" + str(surface._seated[i]), true, false) as TextureRect
+				expect(is_instance_valid(face) and face.texture.region.position.y == 445 * reaction, "wrong reaction")
+				expect(surface._turn_read.contains(surface._opp[i].tell), "second cue missing")
+			expect(surface._action_panel.get_global_rect().end.y <= surface.get_global_rect().end.y, "cue displaced actions")
+			await capture("regulars_%d_%d" % [level, reaction])
 		await close_surface()
 	for id in ["BaccaratTable", "BlackjackTable"]:
 		await open_surface(id, 25000000)
@@ -777,6 +794,7 @@ func vip_match() -> void:
 	if hub.has_node("CasinoSheet"):
 		await press(OK_PAD)
 	expect(hub._record_button.visible and not hub.wallet.row.is_empty(), "VIP unavailable")
+	await capture("casino_floor")
 	var initial := int(GameState.money)
 	await axis(JOY_AXIS_TRIGGER_RIGHT, 0.95)
 	await axis(JOY_AXIS_TRIGGER_RIGHT, 0.0)

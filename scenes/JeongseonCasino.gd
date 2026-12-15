@@ -38,6 +38,9 @@ var _font_bold: Font
 var _balance_lbl: Label
 var _session_lbl: Label
 var _msg_lbl: Label
+var _floor_id := ""
+var _return_line := ""
+const VIP_CUES := ["chip_place", "card_deal"]
 var _entry_balance: float = 0.0
 var _table_peaks := {}
 var _session_rounds: int = 0
@@ -100,8 +103,10 @@ func _process(delta: float) -> void:
 	var cue := floori(_floor_time / 4.6)
 	if cue != _floor_cue:
 		_floor_cue = cue
-		floor_cue(self, 0.25)
-		AudioManager.play_varied(FLOOR_CUES[(cue - 1) % FLOOR_CUES.size()], -18.0, 0.91, 1.02)
+		var quiet := not wallet.practice and Invitation.qualified()
+		var sounds := VIP_CUES if quiet else FLOOR_CUES
+		floor_cue(self, 0.14 if quiet else 0.25)
+		AudioManager.play_varied(sounds[(cue - 1) % sounds.size()], -22.0 if quiet else -18.0, 0.91, 1.02)
 
 
 func _ready() -> void:
@@ -147,6 +152,8 @@ func open(practice := false) -> void:
 	_record_button.visible = practice or _has_card()
 	_room_title.text = _tr("정선 카지노", "Jeongseon Casino")
 	visible = true
+	_floor_id = ""
+	_return_line = ""
 	_floor_time = 0.0
 	_last_sign_time = -1.0
 	_floor_cue = 0
@@ -401,9 +408,40 @@ func _refresh_pad_cursor(update_selection := true) -> void:
 	if wallet.practice:
 		_record_button.text = (ControllerHints.trigger_r() if show_cursor else "R") + "  " + Sheet.line("trial_stats")
 		_msg_lbl.text = Sheet.line("tries") % wallet.book.life.attempts + "      /      " + Sheet.line("peak") + "  " + wallet.amount(wallet.book.current.peak) + "      /      " + Sheet.line("all_best") + "  " + wallet.amount(wallet.book.life.peak)
-	elif update_selection and show_cursor and is_instance_valid(_msg_lbl) and not _game_entries.is_empty():
-		var entry: Dictionary = _game_entries[_pad_game_idx]
-		_msg_lbl.text = _tr("선택: %s", "Selected: %s") % str(entry.get("name", ""))
+	elif update_selection and is_instance_valid(_msg_lbl) and not _game_entries.is_empty():
+		if show_cursor or _floor_id.is_empty():
+			_floor_message(_pad_game_idx)
+
+
+func _floor_message(index: int) -> void:
+	if wallet.practice or not visible or not _active_game_id.is_empty():
+		return
+	var entry: Dictionary = _game_entries[index]
+	var id := str(entry.tutorial_id)
+	var title := str(entry.name)
+	if not FULL_STORY_FLOW.is_full_run() or not Wallet.HOSTS.has(id):
+		_msg_lbl.text = _tr("선택: %s", "Selected: %s") % title
+		return
+	if _floor_id != id:
+		_return_line = ""
+	_floor_id = id
+	var book: Dictionary = GameState.flags.get(Wallet.FLOOR, {})
+	var row: Dictionary = book.get(id, {})
+	var host := str(Wallet.HOSTS[id])
+	var known := false
+	for game in Wallet.HOSTS:
+		if Wallet.HOSTS[game] == host and book.has(game) and (game != id or row.get("week") != GameState.turn):
+			known = true
+	var line := Sheet.line("floor_" + (host if known else id))
+	if not _return_line.is_empty():
+		line = _return_line
+	elif row.get("week") == GameState.turn:
+		var run := int(row.run)
+		var cash := Readout.won(row.net, true)
+		line = Sheet.line("floor_pay") % cash
+		if absi(run) >= 2:
+			line = Sheet.line("floor_positive" if run > 0 else "floor_negative") % [absi(run), cash]
+	_msg_lbl.text = title + "    /    " + line
 
 func _apply_game_card_style(panel: PanelContainer, bg_hex: String, accent_hex: String, selected: bool) -> void:
 	if not is_instance_valid(panel):
@@ -602,6 +640,7 @@ func _add_game_card(parent: Control, _icon_kind: String, name_kr: String,
 		"accent": accent_hex,
 	})
 
+	panel.mouse_entered.connect(_floor_message.bind(_game_entries.size() - 1))
 	var vbox := VBoxContainer.new()
 	vbox.add_theme_constant_override("separation", 3)
 	var mc := MarginContainer.new()
@@ -995,6 +1034,7 @@ func _on_sub_game_closed() -> void:
 			_table_peaks[_active_game_id] = net
 		if not _active_game_id.is_empty() and not _session_games.has(_active_game_id):
 			_session_games.append(_active_game_id)
+	var previous_game := _active_game_id
 	_active_game_id = ""
 	_active_game = null
 	var invited := not wallet.invitation.is_empty()
@@ -1005,6 +1045,19 @@ func _on_sub_game_closed() -> void:
 	BGMPlayer.enter_casino_music("floor")
 	_refresh_balance()
 	_refresh_pad_cursor()
+	if rounds > 0 and not wallet.practice:
+		var book: Dictionary = GameState.flags.get(Wallet.FLOOR, {})
+		var receipt: Dictionary = book.get(previous_game, {})
+		_return_line = ""
+		_floor_id = previous_game
+		if book.get("call_week", -1) == GameState.turn and receipt.get("net", 0) <= -1000000:
+			_return_line = Sheet.line("floor_da" if book.thought == "daeun" else "floor_ji")
+		for i in _game_entries.size():
+			if _game_entries[i].tutorial_id == previous_game:
+				_floor_message(i)
+		if receipt.get("big", false) or int(receipt.get("run", 0)) >= 3:
+			floor_cue(self, 0.52)
+			AudioManager.play_varied("casino_coin", -8.0, 0.98, 1.05)
 	if not souvenir.is_empty():
 		var done := _show_records if wallet.practice and wallet.money < 1000 else func(): pass
 		if invited:

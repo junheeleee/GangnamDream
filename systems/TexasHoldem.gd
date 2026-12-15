@@ -281,7 +281,7 @@ static func _regular_decision(hole: Array, board: Array, pot: int, due: int, sta
 		call_at += 0.07
 	var minimum := int(read.minimum)
 	var inc := maxi(minimum, roundi((pot + due) * size))
-	# Higher tables balance the size and frequency of bets on paired boards.
+	# Higher tables require more strength for a thin river raise.
 	if level > 0 and board.size() == 5 and strength < 0.72:
 		raise_at += 0.06 * level
 	if can_push and not trap and (bluff or value >= raise_at):

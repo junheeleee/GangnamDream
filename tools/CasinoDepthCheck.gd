@@ -23,6 +23,7 @@ var _failures: Array[String] = []
 func _ready() -> void:
 	await get_tree().process_frame
 	AudioManager.sfx_enabled = false
+	_check_floor_memory()
 	_check_table_navigation()
 	_check_distributions()
 	_check_opening_and_peak()
@@ -43,6 +44,37 @@ func _ready() -> void:
 		return
 	print("CASINO_DEPTH_CHECK_OK ledger=1 blackjack=1 baccarat=1 tipster=1 slot_motion=2 roulette=3 showdown=96")
 	get_tree().quit(0)
+
+
+func _check_floor_memory() -> void:
+	const Wallet := preload("res://systems/CasinoWallet.gd")
+	const Card := preload("res://systems/CasinoInvitation.gd")
+	_fresh(true, {}, 152, 40000000)
+	var wallet := Wallet.new()
+	wallet.set_limit(500000)
+	for id in ["baccarat", "baccarat", "baccarat"]:
+		wallet.settle(id, 10000, 9500)
+	var book: Dictionary = GameState.flags[Wallet.FLOOR]
+	_expect(book.baccarat.run == 3 and book.baccarat.visits == 1, "visit or streak counted wrong")
+	wallet.settle("roulette", 10000, 350000)
+	wallet.settle("baccarat", 10000, 0)
+	_expect(book.roulette.big and book.baccarat.run == 0 and book.swing == 350000, "push or big win")
+	wallet.settle("baccarat", 10000, -10000)
+	wallet.settle("slot", 10000, -10000)
+	wallet.settle("baccarat", 10000, -10000)
+	_expect(book.baccarat.run == -1 and book.slot.run == -1, "streak crossed tables")
+	for opening in ["blackjack", "baccarat", "blackjack"]:
+		GameState.month += 1
+		Card.stamp(opening, 10000)
+		Card.stamp(Card.other(opening), 10000)
+		Card.stamp(opening, -50000 if Card.record().get("played",0) == 0 else -10000)
+		var r := Card.record()
+		_expect(r.seals.size() == r.played - 1 if r.has("seals") else r.played == 1, "wrong net for VIP seal")
+		Card.stamp(opening, 1000000)
+		_expect(Card.record() == r and r.marks.size() == 3, "same month stamp")
+	GameState.flags[Card.KEY] = {"first":"baccarat","marks":[1,1]}
+	Card.stamp("baccarat", 800000)
+	_expect(not Card.record().has("seals"), "retroactive cash on old scorecard")
 
 
 func _check_table_navigation() -> void:

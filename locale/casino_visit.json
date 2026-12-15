@@ -2007,5 +2007,124 @@
     "ja": "大勝負",
     "zh-CN": "大底池",
     "zh-TW": "大底池"
+  },
+  "floor_blackjack": {
+    "ko": "서 딜러   “카드 더 받으실 땐 여기, 손끝으로 톡.”",
+    "en": "Dealer Seo   “Tap here for another card.”",
+    "ja": "ソ・ディーラー「もう一枚なら、ここを軽く叩いて」",
+    "zh-CN": "荷官徐　“要牌就用手指轻点这里。”",
+    "zh-TW": "荷官徐　「要牌就用手指輕點這裡。」"
+  },
+  "floor_baccarat": {
+    "ko": "서 딜러   “줄이 길어도 다음 패는 열어 봐야 알죠.”",
+    "en": "Dealer Seo   “Long run or not, we still have to turn the cards.”",
+    "ja": "ソ・ディーラー「いくら続いても、次はめくってみないとね」",
+    "zh-CN": "荷官徐　“连了这么多把，下一把也得翻开才知道。”",
+    "zh-TW": "荷官徐　「連了這麼多把，下一把也得翻開才知道。」"
+  },
+  "floor_daisai": {
+    "ko": "장 딜러   “세 개 다 보이시죠? 이제 뚜껑 닫습니다.”",
+    "en": "Dealer Jang   “See all three dice? Lid’s going on.”",
+    "ja": "チャン・ディーラー「三つとも見えますね？　蓋をします」",
+    "zh-CN": "荷官张　“三颗都看清了吧？盖上了。”",
+    "zh-TW": "荷官張　「三顆都看清了吧？蓋上了。」"
+  },
+  "floor_roulette": {
+    "ko": "장 딜러   “공 떨어지는 소린 저 끝에서도 들린대요.”",
+    "en": "Dealer Jang   “They can hear the ball drop across the room.”",
+    "ja": "チャン・ディーラー「玉の落ちる音、奥まで響くんですよ」",
+    "zh-CN": "荷官张　“听说球落下的声音，那头都听得见。”",
+    "zh-TW": "荷官張　「聽說球落下的聲音，那頭都聽得見。」"
+  },
+  "floor_slot": {
+    "ko": "옆자리 윤슬   “저 기계에서 나는 노래, 집에 가서도 흥얼거려요.”",
+    "en": "Yunseul   “I still hum that tune when I get home.”",
+    "ja": "隣のユンスル「家でもあの台の曲、口ずさんじゃうんです」",
+    "zh-CN": "邻座的允瑟　“回到家我还哼着那台机器的曲子。”",
+    "zh-TW": "鄰座的允瑟　「回到家我還哼著那台機器的曲子。」"
+  },
+  "floor_bigwheel": {
+    "ko": "옆자리 윤슬   “바퀴 다 멎어 갈 때 저 소리, 자꾸 박자를 세게 돼요.”",
+    "en": "Yunseul   “I count the clicks as it slows down. Can’t help it.”",
+    "ja": "隣のユンスル「止まりかけると、つい音を数えちゃうんです」",
+    "zh-CN": "邻座的允瑟　“轮子快停的时候，我总忍不住数那几声响。”",
+    "zh-TW": "鄰座的允瑟　「輪子快停的時候，我總忍不住數那幾聲響。」"
+  },
+  "floor_seo": {
+    "ko": "서 딜러   “또 뵙네요. 지난번 그 자리 비었습니다.”",
+    "en": "Dealer Seo   “Welcome back. Your old seat’s free.”",
+    "ja": "ソ・ディーラー「お久しぶりです。前のお席、空いてますよ」",
+    "zh-CN": "荷官徐　“又见面了。上次那个座位还空着。”",
+    "zh-TW": "荷官徐　「又見面了。上次那個座位還空著。」"
+  },
+  "floor_jang": {
+    "ko": "장 딜러   “오늘도 제 테이블이네요. 소매 조심하시고요.”",
+    "en": "Dealer Jang   “Back at my table. Mind your sleeves.”",
+    "ja": "チャン・ディーラー「今日も私の卓ですね。袖にお気をつけて」",
+    "zh-CN": "荷官张　“又到我这桌了。当心袖口。”",
+    "zh-TW": "荷官張　「又到我這桌了。當心袖口。」"
+  },
+  "floor_yun": {
+    "ko": "윤슬   “어, 또 만났네요. 저 막차 시간 바뀐 거 아세요?”",
+    "en": "Yunseul   “Oh, you again! Did you hear the last bus time changed?”",
+    "ja": "ユンスル「あ、また会いましたね。終バスの時間、変わったんですよ」",
+    "zh-CN": "允瑟　“又见面啦。你知道末班车改时间了吗？”",
+    "zh-TW": "允瑟　「又見面啦。你知道末班車改時間了嗎？」"
+  },
+  "floor_positive": {
+    "ko": "%d연승   ·   이번 판 %s",
+    "en": "%d wins in a row   ·   Last round %s",
+    "ja": "%d連勝　直近の収支 %s",
+    "zh-CN": "%d连胜　上局 %s",
+    "zh-TW": "%d連勝　上局 %s"
+  },
+  "floor_negative": {
+    "ko": "%d연패   ·   이번 판 %s",
+    "en": "%d losses in a row   ·   Last round %s",
+    "ja": "%d連敗　直近の収支 %s",
+    "zh-CN": "%d连败　上局 %s",
+    "zh-TW": "%d連敗　上局 %s"
+  },
+  "floor_pay": {
+    "ko": "이번 판 %s",
+    "en": "Last round %s",
+    "ja": "直近の収支 %s",
+    "zh-CN": "上局 %s",
+    "zh-TW": "上局 %s"
+  },
+  "floor_da": {
+    "ko": "다은한테 오늘 얘길 어디부터 꺼내지. 방금 그 돈이면 둘이 뭘 할 수 있었을까.",
+    "en": "How do I tell Daeun? What could we have done with that money?",
+    "ja": "ダウンに何から話そう。あのお金で二人で何ができただろう。",
+    "zh-CN": "该怎么跟多恩开口？那笔钱够我们俩做多少事呢。",
+    "zh-TW": "該怎麼跟多恩開口？那筆錢夠我們倆做多少事呢。"
+  },
+  "floor_ji": {
+    "ko": "지연한테 전화를 걸려다 말았다. 이번 달에 얼마 남았냐고 물으면 뭐라고 하지.",
+    "en": "I almost called Jiyeon. What if she asks how much I have left this month?",
+    "ja": "ジヨンに電話しかけてやめた。今月あといくらって聞かれたら、何て答えよう。",
+    "zh-CN": "我差点就拨给智妍了。她要是问这个月还剩多少，我怎么回答？",
+    "zh-TW": "我差點就撥給智妍了。她要是問這個月還剩多少，我怎麼回答？"
+  },
+  "floor_receipt": {
+    "ko": "정선에서 가장 크게 흔들린 한 판. 영수증엔 %s이라고 찍혀 있었다.",
+    "en": "The biggest swing I had in Jeongseon. The slip read %s.",
+    "ja": "旌善で一番大きく動いた一局。明細に残ったのは%s。",
+    "zh-CN": "旌善输赢最大的一局，单据上写着%s。",
+    "zh-TW": "旌善輸贏最大的一局，單據上寫著%s。"
+  },
+  "vip_pair": {
+    "ko": "양면 도장   ·   %d/2   ·   첫 종목별로 2승 이상, 세 판 합계 흑자",
+    "en": "Two seals   ·   %d/2   ·   Start with each game, win at least twice and finish ahead.",
+    "ja": "両面の印　%d/2　両方の種目から始め、それぞれ2勝以上かつ収支プラス",
+    "zh-CN": "双面印章　%d/2　分别以两种游戏开局，各赢至少两局且总收益为正",
+    "zh-TW": "雙面印章　%d/2　分別以兩種遊戲開局，各贏至少兩局且總收益為正"
+  },
+  "vip_complete": {
+    "ko": "초대장 앞뒤에 찍힌 도장을 번갈아 봤다. 블랙잭부터 했던 날도, 바카라부터 했던 날도 칩이 남았다.",
+    "en": "A seal on each side of my invitation. Two nights I finished ahead, once with each opening game.",
+    "ja": "招待状の表と裏に一つずつ印。どちらの種目から始めても、最後にプラスで帰れた。",
+    "zh-CN": "邀请函正反两面各一枚印章。两次从不同的游戏开始，最后都带着盈利离开。",
+    "zh-TW": "邀請函正反兩面各一枚印章。兩次從不同的遊戲開始，最後都帶著盈餘離開。"
   }
 }
