@@ -3,7 +3,9 @@
 #### [~] ORDER-840 · C6 · 도박 깊이 — G1~G4 완료, 다음 G5 측정(Claude, `claude/market-trading-depth`)
 
 2026-11-27 사용자 지시("도박 설계 진행해"). 완성 기준은 [SYSTEMS_DESIGN §2](../SYSTEMS_DESIGN.md)의 투자·도박 다섯 기준이 소유한다.
-설계: Claude(이 사양). 구현·연출·번역: Codex. **PR #44 병합 뒤 착수한다.** 수치는 모두 `[첫 실행 재조정]`이다. 834 B4(5년 차 결산)는 이 사양의 G4로 옮긴다.
+설계: Claude(이 사양). 구현·연출·번역: Codex.  수치는 모두 `[첫 실행 재조정]`이다. 834 B4(5년 차 결산)는 이 사양의 G4로 옮긴다.
+
+[~] 경마 표식 · scenes/RaceTrack.gd, tools/RaceTrackHiddenStatCheck.gd
 
 ## 지금의 도박 (실측 2026-11-27)
 
