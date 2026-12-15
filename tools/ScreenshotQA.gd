@@ -1115,6 +1115,14 @@ func _ready() -> void:
 		print("SCREENSHOT_QA_DONE scope=immersion-loop lang=%s dir=%s" % [lang, OUT_DIR])
 		get_tree().quit(0)
 		return
+	if scope == "survival-costs":
+		var lang := _qa_language("ko")
+		await _shot_survival_costs(lang)
+		await _finish_ending_capture()
+		if not _qa_failed:
+			print("SCREENSHOT_QA_DONE scope=survival-costs lang=%s synthetic=1" % lang)
+		get_tree().quit(int(_qa_failed))
+		return
 	if scope == QA_SCOPE_FULL_STORY_MONTH_CASH:
 		var lang := _qa_language("en")
 		await _shot_full_story_month_cash(lang)
@@ -1586,6 +1594,8 @@ func _qa_scope() -> String:
 				"qa=immersion-loop", "--qa=immersion-loop", "qa=immersion_loop", "--qa=immersion_loop",
 				"scope=immersion-loop", "--scope=immersion-loop"]:
 			return QA_SCOPE_IMMERSION_LOOP
+		if arg in ["--qa=survival-costs", "--scope=survival-costs"]:
+			return "survival-costs"
 		if arg in ["full-story-month-cash", "--full-story-month-cash",
 				"qa=full-story-month-cash", "--qa=full-story-month-cash",
 				"scope=full-story-month-cash", "--scope=full-story-month-cash"]:
@@ -23679,6 +23689,106 @@ func _month_cash_geometry_nodes(node: Node, rows: Array) -> void:
 		rows.append(row)
 	for child in node.get_children():
 		_month_cash_geometry_nodes(child, rows)
+
+
+# Synthetic snapshots, kept separate from the new-game policy replays.
+# Exercise the real receipt and StoryMode groups, including the input rail.
+func _shot_survival_costs(lang: String) -> void:
+	const Flow := preload("res://systems/FullStoryFlow.gd")
+	_set_qa_language(lang)
+	_prepare_main_game_state()
+	GameState.flags[Flow.STATE_KEY] = {"profile": Flow.PROFILE_FULL}
+	GameState.housing = "gosiwon"
+	GameState.turn = 5
+	GameState.money = 398800
+	var receipt := preload("res://scenes/ui/JanuaryReceipt.gd").new()
+	receipt.closing_turn = 4
+	receipt.net_worth_text = LocaleManager.format_whole_won(398800)
+	receipt.closing_title = _tr("월말 현금", "Month-end cash")
+	receipt.closing_cash = receipt.net_worth_text
+	receipt.cash_change = LocaleManager.format_whole_won(-101200)
+	receipt.change_title = _tr("이번 달 현금 변화", "This month's cash change")
+	receipt.change_sign = -1
+	receipt.cash_causes = {_tr("월세", "Rent"): LocaleManager.format_whole_won(-650000)}
+	receipt.reserve_rent = 650000
+	add_child(receipt)
+	receipt.continue_button.grab_focus()
+	await _save("rent")
+	await _send_route_raw_gamepad_button(JOY_BUTTON_DPAD_UP)
+	if not receipt.reserve_button.has_focus():
+		_fail("The rent comparison took focus from the monthly cash goal")
+		return
+	await _send_route_raw_gamepad_button(JOY_BUTTON_A)
+	await _settle(0.18)
+	if not receipt.reserve_button.button_pressed or GameState.money != 398800:
+		_fail("A cash goal must not pay or reserve cash")
+		return
+	await _save("rent_goal")
+	await _send_route_raw_gamepad_button(JOY_BUTTON_DPAD_DOWN)
+	for sample in [[398800, 251200], [395300, 254700], [650000, 0], [900000, 250000], [-100, 650100]]:
+		GameState.money = sample[0]
+		receipt._refresh_rent()
+		await _settle(0.12)
+		var value := receipt.find_child("RentDifference", true, false) as Label
+		if not receipt.continue_button.has_focus() or not is_instance_valid(receipt.rent_row) \
+				or (value == null) != (sample[1] == 0) or (value != null and value.text != LocaleManager.format_whole_won(sample[1])) \
+				or receipt.closing_cash != LocaleManager.format_whole_won(398800):
+			_fail("Rent comparison changed focus, the closed statement or the live difference")
+			return
+		_check_survival_labels(receipt.rent_row)
+	receipt.queue_free()
+	await get_tree().process_frame
+	for sample in [["drama_burnout_warning", 37, 8, 66, 1], ["arc_36_body_signal", 161, 10, 45, 2]]:
+		var id: String = sample[0]
+		GameState.turn = sample[1]
+		GameState.health = sample[2]
+		GameState.mental = sample[3]
+		GameState.money = 1058250
+		# Load an isolated scene like _shot_story_event. Only the choice
+		# renderer needs the full profile; no fabricated live root is opened.
+		GameState.flags.erase(Flow.STATE_KEY)
+		GameState.pending_story_queue = [id]
+		var story := preload("res://scenes/StoryMode.tscn").instantiate()
+		add_child(story)
+		await _settle(0.8)
+		if story._current.get("id") != id:
+			_fail("Body scene did not open: " + id)
+			return
+		GameState.flags[Flow.STATE_KEY] = {"profile": Flow.PROFILE_FULL}
+		for step in 36:
+			if story._showing_choices: break
+			story._on_advance()
+			await _settle(0.14)
+		await _settle(0.6)
+		var box: Control = story._choice_box
+		var buttons := box.find_children("*", "Button", true, false)
+		if not story._showing_choices or buttons.size() != 3 or box.find_children("BodyPreview", "PanelContainer", true, false).size() != 3:
+			_fail("Missing body choice group: " + id)
+			return
+		for i in 3:
+			if i > 0:
+				await _send_route_raw_gamepad_button(JOY_BUTTON_DPAD_DOWN)
+				await _settle(0.1)
+			var button := buttons[i] as Button
+			var warned := button.get_parent().find_child("BodyWarning", true, false) != null
+			if not button.has_focus() or warned != (i == sample[4]) or button.accessibility_description.is_empty():
+				_fail("Body choice focus, warning or description: %s/%d" % [id, i])
+				return
+			if i == sample[4]: await _save(id)
+		_check_survival_labels(box)
+		if GameState.health != sample[2] or GameState.mental != sample[3] or GameState.money != 1058250:
+			_fail("Reading the body choices applied effects")
+		story.queue_free()
+		await get_tree().process_frame
+
+
+func _check_survival_labels(root: Control) -> void:
+	var screen := get_viewport().get_visible_rect().grow(1)
+	for label: Label in root.find_children("*", "Label", true, false):
+		if not label.is_visible_in_tree(): continue
+		if label.focus_mode != Control.FOCUS_NONE or not screen.encloses(label.get_global_rect()) \
+				or label.get_minimum_size().x > label.size.x + 1 or label.get_line_count() > label.get_visible_line_count():
+			_fail("Unreachable survival text: %s %s" % [label.text, label.get_global_rect()])
 
 
 func _shot_full_story_month_cash(lang: String) -> void:

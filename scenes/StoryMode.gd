@@ -11083,6 +11083,9 @@ func _show_choices():
 	_choice_box.visible = true
 	_choice_box.modulate = Color(1, 1, 1, 0)
 	_choice_click_guard.open(get_viewport().get_mouse_position())
+	# Long amounts can wrap the comparison. Keep the last option above
+	# the bottom margin and let the rail grow into the empty space above.
+	_choice_box.grow_vertical = Control.GROW_DIRECTION_BEGIN if _is_body_decision(str(_current.get("id", ""))) else Control.GROW_DIRECTION_END
 	_set_portrait_choice_focus(true)
 	# 유물 제시(역전재판식): requires_item 게이팅 — 보유한 유물만 선택지로 노출.
 	# 표시 번호는 순차, 바인딩은 원래 인덱스 유지(_on_choice가 choices[idx]를 씀).

@@ -55,6 +55,20 @@
     "zh-CN": "关闭",
     "zh-TW": "關閉"
   },
+  "rent_closed": {
+    "ko": "이번 달 월세",
+    "en": "This month’s rent",
+    "ja": "今月の家賃",
+    "zh-CN": "本月房租",
+    "zh-TW": "本月房租"
+  },
+  "rent_target": {
+    "ko": "다음 달 말에 월세 한 달 치 남기기",
+    "en": "Keep one month’s rent at the end of next month",
+    "ja": "来月末にひと月分の家賃を残す",
+    "zh-CN": "下月底留够一个月的房租",
+    "zh-TW": "下月底留夠一個月的房租"
+  },
   "rent_due": {
     "ko": "다음 월세",
     "en": "Next rent",
@@ -91,7 +105,7 @@
     "zh-TW": "繳租後剩餘"
   },
   "rent_exact": {
-    "ko": "월세에 딱 맞아요",
+    "ko": "월세와 잔액이 같음",
     "en": "Exactly enough for rent",
     "ja": "家賃ぴったり",
     "zh-CN": "刚好够交租",

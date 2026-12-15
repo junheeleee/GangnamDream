@@ -169,10 +169,13 @@ func _ready() -> void:
 		UIStyle.apply_grid_spacing(sources, 28, 2)
 		sheet.add_child(sources)
 		for source in cash_causes:
-			var label := UIStyle.make_label(source, 19, UIStyle.C_TEXT_PRIMARY)
+			var heading := str(source)
+			if heading == LocaleManager.ui("월세", "Rent"):
+				heading = Readout.Budget.phrase("rent_closed")
+			var label := UIStyle.make_label(heading, 19, UIStyle.C_TEXT_PRIMARY)
 			label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 			label.clip_text = false
-			var width := label.get_theme_font("font").get_string_size(str(source), HORIZONTAL_ALIGNMENT_LEFT, -1, label.get_theme_font_size("font_size")).x
+			var width := label.get_theme_font("font").get_string_size(heading, HORIZONTAL_ALIGNMENT_LEFT, -1, label.get_theme_font_size("font_size")).x
 			label.custom_minimum_size.x = minf(ceilf(width) + 2, get_viewport_rect().size.x * 0.52)
 			label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			sources.add_child(label)
@@ -202,6 +205,11 @@ func _ready() -> void:
 		heading.name = "NextMonthTerms"
 		forecast.add_child(heading)
 		for term in upcoming:
+			# The original statement may quote a different lease. Keep it if
+			# it differs from the live rent, but don't print the same bill twice.
+			if is_instance_valid(rent_row) and term[0] == LocaleManager.ui("월세", "Rent") \
+					and term[1] == LocaleManager.format_whole_won(-roundi(GameState.get_housing_expense()), true):
+				continue
 			Readout.field(forecast, term[0], term[1], Readout.sign_color(term[2]), 18, true)
 	if not reserve_result.is_empty():
 		var result := UIStyle.make_wrap_label(reserve_result, 19, UIStyle.C_TEXT_PRIMARY)
@@ -211,6 +219,13 @@ func _ready() -> void:
 		reserve_button = CheckBox.new()
 		reserve_button.name = "RentReserve"
 		reserve_button.text = preload("res://systems/RentReserve.gd").line("choose") % LocaleManager.format_whole_won(reserve_rent)
+		if is_instance_valid(rent_row) and reserve_rent == roundi(GameState.get_housing_expense()):
+			reserve_button.accessibility_description = reserve_button.text
+			reserve_button.text = Readout.Budget.phrase("rent_target")
+		UIStyle.apply_font(reserve_button)
+		UIStyle.override_font_size(reserve_button, "font_size", 19)
+		UIStyle.override_color(reserve_button, "font_color", Readout.Brand.PAPER)
+		UIStyle.override_color(reserve_button, "font_pressed_color", Readout.Brand.GOLD)
 		reserve_button.button_pressed = reserve_selected
 		reserve_button.custom_minimum_size.y = 44
 		column.add_child(reserve_button)
@@ -403,9 +418,11 @@ func _open_room(column: Control) -> void:
 	room.week = closing_turn
 	room.stamp = "%d  ·  %s" % [calendar_year,_month_title(clampi(month_number,1,12))]
 	room.finished.connect(func():
-		if starting_cash != GameState.money:
+		if not live_cash.is_empty() or starting_cash != GameState.money:
 			now.text = preload("res://systems/YearOneFilm.gd").line("month_now")+"  "+LocaleManager.format_whole_won(roundi(GameState.money))
 			now.show()
+		else:
+			now.hide()
 		_refresh_rent()
 		_refresh_budget()
 		column.show()

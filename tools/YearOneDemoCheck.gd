@@ -785,6 +785,8 @@ func _check_receipt_details(main: Node, receipt: Node) -> bool:
 	if causes.get_child_count() != 2:
 		return false
 	var headline := str(causes.get_child(0).text)
+	if headline == preload("res://systems/LivingBudget.gd").phrase("rent_closed"):
+		headline = LocaleManager.ui("월세", "Rent")
 	if causes.get_child(1).text != details.get(headline):
 		return false
 	if snap.closing_turn == 8 and free_visits_checked:
