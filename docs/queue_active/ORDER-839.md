@@ -3,7 +3,9 @@
 [x] 첫해 경마 · macOS 2026.12.12.5. W33 관전 0원/마권 −1만원, W34 한 방문 3경주, W41 3번 말. W48 「3번 마권」·「전적 게시판」·「분식집 창가」. 홀덤·정선 기록 보존. 5언어 W48→본편 W49. ~/Downloads/GangnamDream-YearOne-Racing-2026-12-12/playthroughs-final/index.html.
 
 
-#### [~] ORDER-839 · C6 · 투자 매매 화면 — T0 완료, 착수 T1·T2(Claude, 브랜치 `claude/market-trading-depth`·PR #45) — 만지는 파일: `scenes/TradingFloor.gd`, `scenes/MainGame.gd`(매매 활동 열기·닫기·복귀), `systems/FullStoryFlow.gd`(활동 `trading_floor` 등록), `content/events/investment_events.json`+`events_en/ja/zh-CN/zh-TW`(계좌 습관 선택지), `content/meta/branch_habit_ledger.json`, `locale/ui_*.json`, `tools/FullStoryPolicyRun.gd`, 신규 `tools/TradingFloorFullStoryCheck.gd/.tscn`, `tools/audit_scope.json`, 문서
+#### [~] ORDER-839 · C6 · 투자 매매
+
+[~] 착수 — 종목 소식·경제·직업·5년 실측. 만지는 파일: systems/{InvestmentSystem,TradingSession,InvestBranchBeats}, scenes/TradingFloor, locale/trading_bank, tools/{TradingFloorFullStoryCheck,FullStoryPolicyRun,MonthlyMarketRun,MarketPadCheck,MarketCycleLogCheck,MarketModelCheck,audit_scope}, BALANCE·INPUT_MATRIX·WORK_LOG·큐·사양·CLAUDE.
 
 2026-11-27 사용자 지시("투자 매매 화면부터 설계해줘"). 11-24 결정 ③("투자는 매매 화면 없이")을 바꾼다. 근거와 결정은 [DECISIONS 2026-11-27](../DECISIONS.md)이 소유한다.
 설계·구현·연출·번역: Claude(DECISIONS 2026-11-27 역할 변경). PR #44 위의 새 브랜치에서 한다. 이 사양의 수치는 모두 `[첫 실행 재조정]`이다.
