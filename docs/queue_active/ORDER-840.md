@@ -3,9 +3,9 @@
 #### [~] ORDER-840 · C6 · 도박 깊이 — G1~G4 완료, 다음 G5 측정(Claude, `claude/market-trading-depth`)
 
 [완성 기준](../SYSTEMS_DESIGN.md) §2.
-설계 Claude, 구현·연출·번역 Codex. 수치는 `[첫 실행 재조정]`이다. 834 B4(5년 차 결산)는 이 사양의 G4로 옮긴다.
+수치는 `[첫 실행 재조정]`이다. 834 B4(5년 차 결산)는 이 사양의 G4로 옮긴다.
 
-[x] 경마·정선 6종·홀덤. 선택마·전원 순위·착순, 조명·음향·족보·패드. 현금·손익 원 단위 표시. 5언어, 경주·홀덤 각 96회·입력 60건. G5에서 Deck 실기 가독성과 진동 확인.
+[~] 착수 — 만지는 파일: systems/{BigWheel,SlotMachine,TexasHoldem,HorseRace,InvestmentSystem,TradingSession}.gd, scenes/{HoldemClub,RaceTrack,BigWheelGame,DaiSaiTable,RouletteTable,SlotMachineGame,TutorialOverlay,TradingFloor}.gd, tools/{CasinoDepthCheck,HoldemRegularsCheck,RaceTrackHiddenStatCheck,TradingFloorFullStoryCheck}.gd, docs/BALANCE.md
 
 ## 2026-11-27 실측
 
