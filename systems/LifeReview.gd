@@ -84,6 +84,108 @@ static func _home() -> String:
 	return " ".join(parts)
 
 
+# The calendar may already be on the first week of the next year.
+static func date_at(week: int) -> String:
+	var now := int(GameState.year) * 48 + (int(GameState.month) - 1) * 4 + int(GameState.week_of_month) - 1
+	var slot := now - maxi(0, int(GameState.turn) - week)
+	return LocaleManager.ui("%d년 %d월 %d주차", "%04d-%02d W%d") % [
+		floori(slot / 48.0), floori((slot % 48) / 4.0) + 1, slot % 4 + 1]
+
+
+# These are dated moments, not a complete count of conversations. The text
+# to Jiyeon precedes the player's choice. Other calls require a specific reply.
+const CONTACT_SCENES := {
+	"arc_y1_jiyeon_second_crossing": [[0, 1, 2], "wroteJiyeon"],
+	"arc_year1_close": [[1], "newYearCall"],
+	"arc_father_medication": [[0], "rangDad"],
+	"arc_father_call_on_ktx_number": [[0], "rangDad"],
+	"arc_why_gangnam_real": [[1], "gangnamCall"],
+	"arc_first_real_win": [[1], "winCall"],
+	"arc_money_loneliness": [[0], "rangDad"],
+	"arc_y2_hospital_door": [[0, 1], "trainText"],
+	"arc_y4_father_crisis_contact": [[1], "wardCall", [0], "replyWard"],
+	"arc_daeun_04_morning": [[0], "morningText"],
+	"arc_daeun_year4_quiet": [[0], "savedChair"],
+	"hyunsu_year5_call": [[0], "friendCall"],
+	"hyunsu_year5_call_father_passed": [[0], "friendCall"],
+}
+
+
+static func _remember_contact(found: Dictionary, row: Dictionary, through: int) -> void:
+	var id: String = row.get("event_id", "")
+	if not CONTACT_SCENES.has(id) or found.has(id): return
+	var week := int(row.get("turn", 0))
+	var answer := int(row.get("choice_index", -1))
+	if week <= 0 or week > through or answer < 0: return
+	# An explicit negative choice also shadows an older log or fallback.
+	var cases: Array = CONTACT_SCENES[id]
+	var key := ""
+	for i in range(0, cases.size(), 2):
+		if answer in cases[i]: key = cases[i + 1]
+	found[id] = {"week": week, "key": key}
+
+
+static func time_record(through: int) -> Dictionary:
+	var flow: Dictionary = GameState.flags.get(FILM.FLOW.STATE_KEY, {})
+	var jobs := {}
+	for row in flow.get("routine_receipts", {}).values():
+		var week := int(row.get("turn", 0))
+		if week > 0 and week <= through and row.get("status") == "applied" and not str(row.get("job_id", "")).is_empty():
+			jobs[week] = true
+	var shifts := 0
+	var missed := 0
+	var weeks: Dictionary = GameState.flags.get("living_weeks", {})
+	for key in weeks:
+		if int(key) <= 0 or int(key) > through: continue
+		var row: Dictionary = weeks[key]
+		shifts += maxi(0, int(row.get("worked", 0)))
+		missed += int(row.get("short", false))
+	var kept := 0
+	for row in LIFE.notes().values():
+		var week := int(row.get("week", 0))
+		if week > 0 and week <= through and LIFE.MEALS.get(week, "") == row.get("id") and row.get("pick") == 0:
+			kept += 1
+	var direct := 0
+	for count in GameState.contact_counts.values(): direct += maxi(0, int(count))
+	var found := {}
+	for rows in flow.get("read_receipts", {}).values():
+		for row in rows: _remember_contact(found, row, through)
+	for row in GameState.event_log: _remember_contact(found, row, through)
+	var scenes: Dictionary = GameState.story_facts.get("scenes", {})
+	for id in CONTACT_SCENES:
+		var scene: Dictionary = scenes.get(id, {})
+		if int(scene.get("count", 0)) == 1:
+			_remember_contact(found, {"event_id": id, "turn": scene.get("first_week", 0),
+				"choice_index": scene.get("choice", -1)}, through)
+	var moments := []
+	for row in found.values():
+		if row.key != "": moments.append(row)
+	moments.sort_custom(func(a, b): return a.week < b.week)
+	return {"jobs": jobs.size(), "shifts": shifts, "missed": missed, "kept": kept,
+		"direct": direct, "moments": moments, "has_jobs": not flow.get("routine_receipts", {}).is_empty(),
+		"has_shifts": not weeks.is_empty(), "has_plans": not LIFE.notes().is_empty()}
+
+
+# Pair the keepsake with one concrete decision from the same thread.
+static func _margin(road: String, ending_id: String, father: String) -> String:
+	if road == "jiyeon" and ending_id == "jiyeon_man":
+		match pick("arc_jiyeon_wedding_gap_decision"):
+			0: return LIFE.line("giftPaid")
+			1: return LIFE.line("giftRefused")
+	if road == "daeun" and ending_id == "with_daeun" and pick("arc_daeun_wedding_prep") == 2:
+		return LIFE.line("twoAccounts")
+	if road == "family":
+		if father == "train": return LIFE.line("dadTrain")
+		if father == "deal": return LIFE.line("dadMeeting")
+	if road in ["trade", "bet"]:
+		var biggest := 0
+		for row in LIFE.market().values():
+			if row.kind == road and absi(row.net) > absi(biggest): biggest = int(row.net)
+		if biggest != 0:
+			return LIFE.line("lossMargin" if biggest < 0 else "gainMargin") % LIFE.won(absi(biggest))
+	return ""
+
+
 static func edition(ending: Dictionary, work: Dictionary) -> Dictionary:
 	var shown := ending.duplicate(true)
 	var id: String = shown.get("id", "")
@@ -92,11 +194,9 @@ static func edition(ending: Dictionary, work: Dictionary) -> Dictionary:
 	var career := _work()
 	var money := _swing()
 	var focus := career
-	var shifts := 0
-	var missed := 0
-	for row in GameState.flags.get("living_weeks", {}).values():
-		shifts += int(row.get("worked", 0))
-		missed += int(row.get("short", false))
+	var record := time_record(mini(GameState.turn, GameState.RUN_TURN_LIMIT))
+	var shifts := int(record.shifts)
+	var missed := int(record.missed)
 	var gigs := GameState.current_job.is_empty() and shifts >= 240
 	if id == "with_daeun" and couple != "":
 		focus = couple
@@ -147,10 +247,6 @@ static func edition(ending: Dictionary, work: Dictionary) -> Dictionary:
 		after.append(LIFE.line("chair" + str(int(last.pick))) + " " + LIFE.line("tally") % [kept, LIFE.won(paid)])
 	if missed > 0 and last.get("pick") == 0:
 		after.append(LIFE.line("fedAgain"))
-	if missed > 0:
-		work["summary"] = LIFE.line("hungry") % missed
-	elif shifts >= 144:
-		work["summary"] = LIFE.line("clock") % shifts
 	const CREW := preload("res://systems/DispatchCrew.gd")
 	var dispatch := CREW.state()
 	if int(dispatch.get("links", 0)) > 0:
@@ -172,7 +268,11 @@ static func edition(ending: Dictionary, work: Dictionary) -> Dictionary:
 		shown.description_if_known["daeun_married"] = LIFE.line("waiting")
 	if id == "healthy_retirement" and contract() >= 0:
 		shown.description = LIFE.line("bank") + "\n\n" + LIFE.line("jog")
-	preload("res://systems/LifePaths.gd").present(shown,work)
+	const PATHS := preload("res://systems/LifePaths.gd")
+	var chosen := PATHS._chosen()
+	if chosen != "" and PATHS.book().get("pin", {}).get("road") == chosen:
+		work["margin"] = _margin(chosen, id, father)
+	PATHS.present(shown, work)
 	return shown
 
 

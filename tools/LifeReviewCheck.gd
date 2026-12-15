@@ -20,6 +20,7 @@ func _ready() -> void:
 		return
 	AudioManager.sfx_enabled = false
 	_check_receipts()
+	_check_time_record()
 	_check_shifts()
 	_check_couple()
 	_check_markets()
@@ -36,6 +37,42 @@ func _ready() -> void:
 	if _failures.is_empty():
 		print("LIFE_REVIEW_OK locales=5 dated_family=2 contract=3 idempotent mastery losses wedding founder")
 	get_tree().quit(0 if _failures.is_empty() else 1)
+
+
+func _check_time_record() -> void:
+	reset_life(241)
+	GameState.year = 2031
+	GameState.month = 1
+	GameState.week_of_month = 1
+	var text := {"event_id":"arc_y1_jiyeon_second_crossing","turn":66,"choice_index":2}
+	var no_call := {"event_id":"arc_father_call_on_ktx_number","turn":78,"choice_index":1}
+	var flow: Dictionary = GameState.flags[FULL.STATE_KEY]
+	flow.read_receipts = {"66":[text],"78":[no_call]}
+	flow.routine_receipts = {
+		"1":{"status":"applied","turn":1,"job_id":""},
+		"2":{"status":"applied","turn":2,"job_id":"job_03"},
+		"3":{"status":"pending","turn":3,"job_id":"job_03"},
+		"241":{"status":"applied","turn":241,"job_id":"job_03"}}
+	GameState.event_log = [text.duplicate(), {"event_id":"arc_father_call_on_ktx_number","turn":78,"choice_index":0}]
+	GameState.story_facts = {"scenes":{"arc_year1_close":{"count":1,"choice":1,"first_week":48}}}
+	GameState.flags.living_weeks = {"1":{"worked":3,"short":true},"2":{"worked":5},"241":{"worked":4}}
+	GameState.flags[LIFE.BOOK] = {"map":{"week":105,"pick":0,"id":"map"},"last":{"week":231,"pick":1,"id":"last"}}
+	GameState.contact_counts = {"hyunsu":3,"daeun":1}
+	var before: Dictionary = GameState.serialize().duplicate(true)
+	var data := REVIEW.time_record(240)
+	_expect(data.jobs == 1 and data.shifts == 8 and data.missed == 1 and data.kept == 1, "work or promises counted twice")
+	_expect(data.direct == 4 and data.moments == [{"week":48,"key":"newYearCall"},{"week":66,"key":"wroteJiyeon"}],
+		"dated calls conflated with menu contacts, duplicated or ignored a refusal")
+	_expect(REVIEW.time_record(65).moments.size() == 1, "ledger read a future scene")
+	_expect(before == GameState.serialize(), "reading the ledger changed the save")
+	for lang in ["ko","en","ja","zh-CN","zh-TW"]:
+		LocaleManager.set_language(lang)
+		_expect(REVIEW.date_at(240) == LocaleManager.ui("%d년 %d월 %d주차", "%04d-%02d W%d") % [2030,12,4], "calendar rollover "+lang)
+		_expect(REVIEW.date_at(241) == GameState.get_date_string(), "terminal date drift "+lang)
+		_expect(not (LIFE.line("ledgerDate") % [REVIEW.date_at(240),240]).is_empty(), "ledger footer "+lang)
+		_expect(not (LIFE.line("weekEntry") % [66,LIFE.line("wroteJiyeon")]).is_empty(), "dated contact "+lang)
+	LocaleManager.set_language("ko")
+	print("TIME_RECORD_OK locales=5 dated=2 separate=4 boundary=240")
 
 
 func _check_receipts() -> void:
@@ -280,8 +317,15 @@ func _check_paths() -> void:
 		var dated_work := GameState.CAREER_AFTERWORD.read()
 		GameState.flags.startup_launched=true
 		GameState.flags[PATHS.BOOK]={"found2":{"week":221,"pick":1}}
+		GameState.flags["living_weeks"] = {"2":{"worked":1,"short":true}}
+		GameState.flags["notebook_motive_family"] = true
+		GameState.flags["father_passed"] = true
 		REVIEW.edition({"id":"ordinary_life","title":"base","description":"base"},dated_work)
 		_expect(dated_work.get("summary","")==PATHS.line("datedEntry") % [221,PATHS.line("foundEnd1")], "founded business described as abandoned")
+		_expect(LIFE.line("firstNotebook") in "\n".join(dated_work.aftermath), "first-year wish became a present promise")
+		GameState.flags.erase("father_passed")
+		GameState.flags.erase("notebook_motive_family")
+		GameState.flags.erase("living_weeks")
 		GameState.flags[PATHS.BOOK]=archived
 		var paired := REVIEW.edition({"id":"jiyeon_man","title":"relationship","description":"original"},work)
 		_expect(work.get("keepsake","")==PATHS._page(PATHS._chosen()),"lost photo")

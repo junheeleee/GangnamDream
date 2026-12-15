@@ -319,6 +319,8 @@ static func _notebook(ending: Dictionary, work: Dictionary) -> void:
 	var lead := ""
 	if chosen != "":
 		lead = line(_page(chosen)+"After")
+		if not str(work.get("margin", "")).is_empty():
+			lead += " " + work.margin
 		# A named ending still owns its story and unlock. The player titles
 		# the notebook. A sale, a collapse or a rare finale keeps its headline.
 		if neutral or ending.id in ["with_daeun","jiyeon_man","late_call","sangchul_reckoning",
@@ -326,8 +328,7 @@ static func _notebook(ending: Dictionary, work: Dictionary) -> void:
 			if not neutral and ending.get("title","") != "" and ending.title != title(chosen):
 				work.aftermath.append(line("otherTitle") % ending.title)
 			ending.title = title(chosen)
-		# Keep a recorded meal shortfall or shift count. Otherwise recall
-		# the actual reply from the page the player chose, not a guessed fate.
+		# Leave living costs in the ledger so the selected answer closes the notebook.
 		if chosen in RETURN and ending.get("title","") == title(chosen) and str(work.get("summary","")).is_empty():
 			var when := int(book()[chosen+"2"].week)
 			work["summary"] = line("datedEntry") % [when,line(_page(chosen))]
@@ -355,7 +356,8 @@ static func _notebook(ending: Dictionary, work: Dictionary) -> void:
 		if book().has(card):
 			work.aftermath.append(line(book()[card].page + str(pick(card))))
 	if _promised() != "":
-		work.aftermath.append(GameState.notebook_motive_sentence()+"\n"+_promised())
+		var heading := preload("res://systems/LifeDecisions.gd").line("firstNotebook")
+		work.aftermath.append(heading + "  ·  " + GameState.notebook_motive_sentence() + "\n" + _promised())
 
 
 static func earnings() -> int:

@@ -165,6 +165,8 @@ var _ending_id: String = ""
 var _ending_data: Dictionary = {}
 var _ending_cg_path: String = ""
 var _ending_page_index: int = 0
+var _ending_scroll_hint: Label
+var _ending_stick_msec := 0
 var _ending_finale_beat_index: int = 0
 var _ending_finale_beats: Array[String] = []
 var _ending_work: Dictionary = {}
@@ -22227,7 +22229,7 @@ func _ending_add_navigation(
 		parent: VBoxContainer, next_text: String, next_action: Callable,
 		allow_back: bool = false, progress_text: String = "",
 		add_spacer: bool = true) -> void:
-	if add_spacer:
+	if add_spacer and not modal_footer.visible:
 		parent.add_child(_ending_page_spacer())
 	var row := HBoxContainer.new()
 	row.custom_minimum_size = Vector2(0, 48)
@@ -22237,7 +22239,8 @@ func _ending_add_navigation(
 	inset.add_theme_constant_override("margin_left", 6)
 	inset.add_theme_constant_override("margin_right", 6)
 	inset.add_theme_constant_override("margin_bottom", 2)
-	parent.add_child(inset)
+	var host := modal_footer if modal_footer.visible else parent
+	host.add_child(inset)
 	inset.add_child(row)
 	if allow_back:
 		var back_btn := _button(
@@ -22249,7 +22252,7 @@ func _ending_add_navigation(
 	var index_label := _label(
 			progress_text if not progress_text.is_empty() \
 			else "%d / %d" % [_ending_page_index + 1, ENDING_PAGE_COUNT],
-			11, "#697386")
+			14, "#b8c2cf")
 	index_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	index_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	index_label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -22261,14 +22264,57 @@ func _ending_add_navigation(
 	next_btn.set_meta("ending_next_hint", next_text)
 	next_btn.pressed.connect(next_action)
 	row.add_child(next_btn)
-	if _ending_page_index == 2:
-		var menu_btn := _button(_tr("메인 메뉴", "Main Menu"), "#17222b")
-		menu_btn.custom_minimum_size = Vector2(150, 46)
-		menu_btn.pressed.connect(func(): _after_ending_exit(_go_to_menu))
-		row.add_child(menu_btn)
-		menu_btn.call_deferred("grab_focus")
-	else:
-		next_btn.call_deferred("grab_focus")
+	if modal_footer.visible:
+		_ending_bind_reader(parent, row, index_label)
+	next_btn.call_deferred("grab_focus")
+
+
+# Only the ending footer owns these inputs. The wheel and touch still belong
+# to the ScrollContainer, and horizontal movement stays inside this row.
+func _ending_bind_reader(page: VBoxContainer, row: HBoxContainer, counter: Label) -> void:
+	# Reading pages can grow vertically. Keep the type legible at handheld size
+	# without scaling the fixed cinematic captions, credits or trial receipt.
+	for label: Label in page.find_children("*", "Label", true, false):
+		var size := label.get_theme_font_size("font_size")
+		var minimum := 16 if label.autowrap_mode != TextServer.AUTOWRAP_OFF else 14
+		if size < minimum:
+			label.add_theme_font_size_override("font_size", minimum)
+		var ink := label.get_theme_color("font_color")
+		if ink.get_luminance() < 0.66:
+			label.add_theme_color_override("font_color", ink.lerp(Color("#f4f0e8"), 0.54))
+	_ending_scroll_hint = counter
+	var bar := modal_scroll.get_v_scroll_bar()
+	if not bar.changed.is_connected(_ending_update_counter):
+		bar.changed.connect(_ending_update_counter)
+	_ending_update_counter()
+	var buttons: Array[Button] = []
+	for child in row.get_children():
+		if child is Button:
+			buttons.append(child)
+	for i in buttons.size():
+		var button := buttons[i]
+		button.focus_neighbor_left = button.get_path_to(buttons[maxi(0, i - 1)])
+		button.focus_neighbor_right = button.get_path_to(buttons[mini(i + 1, buttons.size() - 1)])
+		button.gui_input.connect(_ending_reader_input.bind(button))
+
+
+func _ending_update_counter() -> void:
+	if not is_instance_valid(_ending_scroll_hint): return
+	var bar := modal_scroll.get_v_scroll_bar()
+	var hint := "     ↑ ↓  " + LIFE_REVIEW.LIFE.line("scroll") if bar.max_value > bar.page + 1 else ""
+	_ending_scroll_hint.text = "%d / %d%s" % [_ending_page_index + 1, ENDING_PAGE_COUNT, hint]
+
+
+func _ending_reader_input(event: InputEvent, button: Button) -> void:
+	var direction := int(event.is_action_pressed("ui_down", true)) - int(event.is_action_pressed("ui_up", true))
+	if direction == 0: return
+	button.accept_event()
+	if event is InputEventJoypadMotion:
+		var now := Time.get_ticks_msec()
+		if now < _ending_stick_msec: return
+		_ending_stick_msec = now + 150
+	modal_scroll.scroll_vertical += direction * maxi(56, int(modal_scroll.size.y * 0.20))
+
 
 func _ending_build_finale_page() -> void:
 	var page := _ending_page_root("ending_finale")
@@ -22577,17 +22623,23 @@ func _ending_build_collection_page() -> void:
 	columns.add_child(right)
 	_ending_add_unlocks(left)
 	_ending_next_run_hints(right)
-	_ending_share_section(right, _ending_id)
 	var actions := HBoxContainer.new()
 	actions.custom_minimum_size = Vector2(0, 48)
 	actions.add_theme_constant_override("separation", 10)
-	page.add_child(actions)
+	modal_footer.add_child(actions)
 	var back_btn := _button(
 		"[%s] %s" % [ControllerHints.trigger_l(), _tr("이전", "Back")], "#11131a")
 	back_btn.custom_minimum_size = Vector2(150, 46)
 	back_btn.set_meta("ending_back_hint", true)
 	back_btn.pressed.connect(_ending_show_page.bind(4))
 	actions.add_child(back_btn)
+	var counter := _label("", 14, "#b8c2cf")
+	counter.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	counter.clip_text = false
+	counter.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	counter.custom_minimum_size.x = 86
+	actions.add_child(counter)
+	_ending_share_section(actions, _ending_id)
 	var restart_btn := _button(_tr("다시 시작", "Begin Again"), "#172a22")
 	restart_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	restart_btn.pressed.connect(func(): _after_ending_exit(_restart_run))
@@ -22596,7 +22648,8 @@ func _ending_build_collection_page() -> void:
 	menu_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	menu_btn.pressed.connect(func(): _after_ending_exit(_go_to_menu))
 	actions.add_child(menu_btn)
-	restart_btn.call_deferred("grab_focus")
+	_ending_bind_reader(page, actions, counter)
+	back_btn.call_deferred("grab_focus")
 
 func _ending_add_unlocks(parent: VBoxContainer) -> void:
 	parent.add_child(_label(_tr("새로 열린 기록", "NEWLY OPENED RECORDS"), 12, "#aab3bf"))
@@ -22793,6 +22846,9 @@ func _add_ending_cg_preview(parent: Control, cg_path: String) -> void:
 	_add_ending_art_preview(parent, cg_path, true)
 
 func _apply_ending_modal_layout() -> void:
+	_ending_scroll_hint = null
+	_clear_box(modal_footer)
+	modal_footer.visible = _ending_page_index >= 2
 	if modal_layer:
 		modal_layer.color = Color("#050608")
 	if is_instance_valid(modal_header):
@@ -22811,7 +22867,8 @@ func _apply_ending_modal_layout() -> void:
 		modal_panel.custom_minimum_size = Vector2.ZERO
 		modal_panel.add_theme_stylebox_override("panel", _modal_style("#08090b", "#343b43", 0, 22, 16))
 	if modal_scroll:
-		modal_scroll.vertical_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		modal_scroll.vertical_scroll_mode = (
+			ScrollContainer.SCROLL_MODE_AUTO if modal_footer.visible else ScrollContainer.SCROLL_MODE_DISABLED)
 		modal_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 		modal_scroll.custom_minimum_size = Vector2.ZERO
 		modal_scroll.scroll_vertical = 0
@@ -23178,6 +23235,8 @@ func _build_time_ledger_card(record_title: String, grade: String, is_demo: bool)
 	var people_color: Color = _moral_gray_accent(Color("#dce5ee"), palette, 0.04)
 	# 일반 결산은 달력이 넘어간 뒤 열리지만 보호 종막은 W240 안에서 닫힌다.
 	var record_turn := _ending_weeks_lived(is_demo)
+	var story := not is_demo and FULL_STORY_FLOW.is_full_run()
+	var ledger := LIFE_REVIEW.time_record(record_turn) if story else {}
 	var money_only_weeks: int = GameState.money_only_weeks_total
 	var human_only_weeks: int = GameState.human_only_weeks_total
 	var both_weeks: int = GameState.both_axes_weeks_total
@@ -23235,7 +23294,7 @@ func _build_time_ledger_card(record_title: String, grade: String, is_demo: bool)
 	var stamp_text: String
 	if is_demo:
 		stamp_text = _tr("6개월 기록", "6-MONTH RECORD")
-	elif grade.is_empty():
+	elif grade.is_empty() and (not story or record_turn >= GameState.RUN_TURN_LIMIT):
 		stamp_text = _tr("5년의 기록", "FIVE-YEAR RECORD")
 	else:
 		stamp_text = _tr("최종 기록", "FINAL RECORD")
@@ -23267,26 +23326,29 @@ func _build_time_ledger_card(record_title: String, grade: String, is_demo: bool)
 	time_col.size_flags_stretch_ratio = 1.25
 	time_col.add_theme_constant_override("separation", 4)
 	body.add_child(time_col)
-	time_col.add_child(_label(_tr("선택의 흔적", "CHOICE PATTERN"), 10, UIStyle.C_TEXT_SECONDARY))
-	var time_metrics := HBoxContainer.new()
-	time_metrics.add_theme_constant_override("separation", 10)
-	time_col.add_child(time_metrics)
-	time_metrics.add_child(_time_ledger_metric(
-		_tr("돈만", "Money only"), str(money_only_weeks), _tr("주", "weeks"), money_color))
-	time_metrics.add_child(_time_ledger_metric(
-		_tr("사람만", "People only"), str(human_only_weeks), _tr("주", "weeks"), people_color))
-	time_metrics.add_child(_time_ledger_metric(
-		_tr("둘 다", "Both"), str(both_weeks), _tr("주", "weeks"), accent))
-	time_metrics.add_child(_time_ledger_metric(
-		_tr("어느 쪽도 아님", "Neither"), str(neither_weeks), _tr("주", "weeks"), Color(UIStyle.C_TEXT_SECONDARY)))
-	if unclassified_weeks > 0:
-		time_col.add_child(_label(
-			_tr("이전 저장의 {n}주는 어느 칸이었는지 되살릴 수 없다.", "An older save left {n} weeks that cannot be classified.").format({"n": unclassified_weeks}),
-			9, UIStyle.C_TEXT_SECONDARY))
+	if story:
+		_story_work_record(time_col, ledger, accent)
 	else:
-		time_col.add_child(_label(
-			_tr("네 칸을 합치면 살아온 주 수가 된다.", "Together, the four columns equal the weeks lived."),
-			9, UIStyle.C_TEXT_SECONDARY))
+		time_col.add_child(_label(_tr("선택의 흔적", "CHOICE PATTERN"), 10, UIStyle.C_TEXT_SECONDARY))
+		var time_metrics := HBoxContainer.new()
+		time_metrics.add_theme_constant_override("separation", 10)
+		time_col.add_child(time_metrics)
+		time_metrics.add_child(_time_ledger_metric(
+			_tr("돈만", "Money only"), str(money_only_weeks), _tr("주", "weeks"), money_color))
+		time_metrics.add_child(_time_ledger_metric(
+			_tr("사람만", "People only"), str(human_only_weeks), _tr("주", "weeks"), people_color))
+		time_metrics.add_child(_time_ledger_metric(
+			_tr("둘 다", "Both"), str(both_weeks), _tr("주", "weeks"), accent))
+		time_metrics.add_child(_time_ledger_metric(
+			_tr("어느 쪽도 아님", "Neither"), str(neither_weeks), _tr("주", "weeks"), Color(UIStyle.C_TEXT_SECONDARY)))
+		if unclassified_weeks > 0:
+			time_col.add_child(_label(
+				_tr("이전 저장의 {n}주는 어느 칸이었는지 되살릴 수 없다.", "An older save left {n} weeks that cannot be classified.").format({"n": unclassified_weeks}),
+				9, UIStyle.C_TEXT_SECONDARY))
+		else:
+			time_col.add_child(_label(
+				_tr("네 칸을 합치면 살아온 주 수가 된다.", "Together, the four columns equal the weeks lived."),
+				9, UIStyle.C_TEXT_SECONDARY))
 
 	var divider := VSeparator.new()
 	divider.add_theme_color_override("color", Color(accent.r, accent.g, accent.b, 0.20))
@@ -23294,22 +23356,25 @@ func _build_time_ledger_card(record_title: String, grade: String, is_demo: bool)
 	body.add_child(divider)
 
 	var record_date: String = _demo_completion_date_string() if is_demo else GameState.get_date_string()
-	var contact: Dictionary = _time_ledger_contact_record(record_turn)
 	var contact_col := VBoxContainer.new()
 	contact_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	contact_col.add_theme_constant_override("separation", 5)
 	body.add_child(contact_col)
-	contact_col.add_child(_label(_tr("연락 원장", "CONTACT LEDGER"), 10, UIStyle.C_TEXT_SECONDARY))
-	var person_lbl: Label = _label(str(contact.get("name", _tr("기록 없음", "No record"))), 16, _moral_hex(_moral_text_accent(Color("#d9e0e8"), 0.03)))
-	if _font_bold:
-		person_lbl.add_theme_font_override("font", _font_bold)
-	contact_col.add_child(person_lbl)
-	contact_col.add_child(_wrap_label(
-		_tr("먼저 연락한 횟수  {n}회", "Times you reached out first  {n}").format({"n": int(contact.get("count", 0))}),
-		12, "#a3acb9"))
-	contact_col.add_child(_wrap_label(
-		_tr("마지막 연락  {when}", "Last contact  {when}").format({"when": str(contact.get("last", _tr("기록 없음", "No record")))}),
-		12, "#7f8997"))
+	if story:
+		_story_contact_record(contact_col, ledger)
+	else:
+		var contact := _time_ledger_contact_record(record_turn)
+		contact_col.add_child(_label(_tr("연락 원장", "CONTACT LEDGER"), 10, UIStyle.C_TEXT_SECONDARY))
+		var person_lbl: Label = _label(str(contact.get("name", _tr("기록 없음", "No record"))), 16, _moral_hex(_moral_text_accent(Color("#d9e0e8"), 0.03)))
+		if _font_bold:
+			person_lbl.add_theme_font_override("font", _font_bold)
+		contact_col.add_child(person_lbl)
+		contact_col.add_child(_wrap_label(
+			_tr("먼저 연락한 횟수  {n}회", "Times you reached out first  {n}").format({"n": int(contact.get("count", 0))}),
+			12, "#a3acb9"))
+		contact_col.add_child(_wrap_label(
+			_tr("마지막 연락  {when}", "Last contact  {when}").format({"when": str(contact.get("last", _tr("기록 없음", "No record")))}),
+			12, "#7f8997"))
 
 	# 간직한 것들 — 5년의 끝에 남은 유물 목록 (이야기 속에서 받은 물건들이 엔딩 스크린샷에 남는다)
 	var kept_names: PackedStringArray = _kept_artifact_names()
@@ -23329,12 +23394,46 @@ func _build_time_ledger_card(record_title: String, grade: String, is_demo: bool)
 	var date_label := _label(
 		_tr("{date} · {weeks}주차", "{date} · WEEK {weeks}").format({"date": record_date, "weeks": record_turn}),
 		10, UIStyle.C_TEXT_SECONDARY)
+	if story:
+		date_label.text = LIFE_REVIEW.LIFE.line("ledgerDate") % [LIFE_REVIEW.date_at(record_turn), record_turn]
+		date_label.clip_text = false
 	date_label.custom_minimum_size = Vector2(210, 0)
 	date_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	footer.add_child(date_label)
 
 	_apply_moral_tree_styles(card, palette)
 	return card
+
+func _story_work_record(parent: VBoxContainer, ledger: Dictionary, accent: Color) -> void:
+	const COPY := LIFE_REVIEW.LIFE
+	parent.add_child(_label(COPY.line("timeTitle"), 16, "#e2c78b"))
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 12)
+	parent.add_child(row)
+	for item in [["jobWeeks", "jobs", "has_jobs"], ["shiftsDone", "shifts", "has_shifts"], ["keptPlans", "kept", "has_plans"]]:
+		var cell := VBoxContainer.new()
+		cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(cell)
+		var value := str(ledger[item[1]]) if ledger[item[2]] else "—"
+		cell.add_child(_label(value, 26, _moral_hex(accent)))
+		cell.add_child(_wrap_label(COPY.line(item[0]), 14, "#b4bfce"))
+	if ledger.missed > 0:
+		parent.add_child(_wrap_label(COPY.line("hungry") % ledger.missed, 15, "#c1cbd6"))
+	elif ledger.shifts >= 144:
+		parent.add_child(_wrap_label(COPY.line("clock") % ledger.shifts, 15, "#c1cbd6"))
+
+
+func _story_contact_record(parent: VBoxContainer, ledger: Dictionary) -> void:
+	const COPY := LIFE_REVIEW.LIFE
+	parent.add_child(_label(COPY.line("memories"), 16, "#e2c78b"))
+	if ledger.direct > 0:
+		parent.add_child(_wrap_label(COPY.line("direct") % ledger.direct, 15, "#c1cbd6"))
+	for moment in ledger.moments:
+		parent.add_child(_wrap_label(
+			COPY.line("weekEntry") % [moment.week, COPY.line(moment.key)], 15, "#dce5ee"))
+	if ledger.direct == 0 and ledger.moments.is_empty():
+		parent.add_child(_wrap_label(_tr("기록 없음", "No record"), 15, "#b4bfce"))
+
 
 func _time_ledger_metric(title: String, value: String, unit: String, accent: Color) -> VBoxContainer:
 	var box := VBoxContainer.new()
@@ -23695,14 +23794,11 @@ func _run_card_text(ending_id: String) -> String:
 
 ## ── 공유 버튼 섹션 ─────────────────────────────────────────────
 func _ending_share_section(parent: Control, ending_id: String):
-	var sep = HSeparator.new()
-	sep.add_theme_color_override("color", Color("#252535"))
-	parent.add_child(sep)
 	var share_btn = _button(_tr("결과 복사하기", "Copy Result"), "#122230")
 	share_btn.pressed.connect(func():
 		DisplayServer.clipboard_set(_run_card_text(ending_id))
 		share_btn.text = _tr("복사됨", "Copied")
-		var tw = create_tween()
+		var tw = share_btn.create_tween()
 		tw.tween_interval(1.8)
 		tw.tween_callback(func(): share_btn.text = _tr("결과 복사하기", "Copy Result"))
 	)
@@ -23744,8 +23840,8 @@ func _ending_weeks_lived(is_demo := false) -> int:
 
 
 func _ending_record_observation() -> String:
-	if FULL_STORY_FLOW.is_full_run() and GameState.turn >= 240:
-		return LIVING.PATHS.line("fiveYears")
+	if FULL_STORY_FLOW.is_full_run():
+		return LIVING.PATHS.line("fiveYears") if GameState.turn >= 240 else LIFE_REVIEW.LIFE.line("earlyRecord")
 	return _tr(
 		"서울에 들고 온 50만원과 지난 5년의 선택이 이 마지막 장에 함께 남았다.",
 		"The 500,000 won he brought to Seoul and the choices he made over five years now share this final page.")
@@ -23789,10 +23885,11 @@ func _ending_stat_grid(parent: Control):
 		cell.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		cell.custom_minimum_size = Vector2(0, 24)
 		grid.add_child(cell)
-		var key_lbl = _label(str(s[0]), 11, "#5a6075")
-		key_lbl.custom_minimum_size = Vector2(84, 0)
+		var key_lbl = _label(str(s[0]), 14, "#9faebe")
+		key_lbl.clip_text = false
+		key_lbl.custom_minimum_size = Vector2(100, 0)
 		cell.add_child(key_lbl)
-		var value_lbl := _label(str(s[1]), 13, str(s[2]))
+		var value_lbl := _wrap_label(str(s[1]), 16, str(s[2]))
 		value_lbl.clip_text = false
 		value_lbl.custom_minimum_size = Vector2(96, 0)
 		value_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -23835,7 +23932,10 @@ func _ending_milestones(parent: Control):
 	var ms_sep = HSeparator.new()
 	ms_sep.add_theme_color_override("color", Color("#252535"))
 	parent.add_child(ms_sep)
-	parent.add_child(_label(_tr("5년의 발자취", "Footsteps Across Five Years"), 12, "#5a6075"))
+	var heading := _tr("5년의 발자취", "Footsteps Across Five Years")
+	if FULL_STORY_FLOW.is_full_run() and GameState.turn < GameState.RUN_TURN_LIMIT:
+		heading = _tr("시간의 기록", "The Time Ledger")
+	parent.add_child(_label(heading, 12, "#aab3bf"))
 	for m in milestones:
 		parent.add_child(_wrap_label("  · %s" % m, 12, "#7a8496"))
 

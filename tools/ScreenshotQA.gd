@@ -7910,10 +7910,10 @@ func _assert_chapter5_finale_ending_people_surface(
 		return
 	var ending_viewport := _mg.get_viewport()
 	var focus_owner := ending_viewport.gui_get_focus_owner()
-	var nav := _find_visible_meta_button(page, "ending_nav")
-	var menu := _find_button_with_any_text(page, [_tr("메인 메뉴", "Main Menu")])
-	if not is_instance_valid(nav) or not is_instance_valid(menu) or focus_owner != menu:
-		_fail("Ending people page lost its next-page button or its default Main Menu focus.")
+	var nav := _find_visible_meta_button(_mg.get("modal_footer"), "ending_nav")
+	var menu := _find_button_with_any_text(_mg.get("modal_layer"), [_tr("메인 메뉴", "Main Menu")])
+	if not is_instance_valid(nav) or is_instance_valid(menu) or focus_owner != nav:
+		_fail("Ending people page must focus Details and reserve Main Menu for the last page.")
 		return
 	var viewport := ending_viewport.get_visible_rect().grow(1.0)
 	for card in [signature_cards[0], outbound_cards[0]]:
@@ -25925,9 +25925,9 @@ func _assert_ending_page_contract(page_index: int, game: Node = null) -> void:
 			or int(modal.get_meta("ending_page_count", 0)) != 6:
 		_fail("Ending page metadata drifted at page %d." % page_index)
 		return
-	if not is_instance_valid(scroll) \
-			or scroll.vertical_scroll_mode != ScrollContainer.SCROLL_MODE_DISABLED:
-		_fail("Ending page %d restored a scrolling report." % page_index)
+	var expected_mode := ScrollContainer.SCROLL_MODE_AUTO if page_index >= 2 else ScrollContainer.SCROLL_MODE_DISABLED
+	if not is_instance_valid(scroll) or scroll.vertical_scroll_mode != expected_mode:
+		_fail("Ending page %d has the wrong reading mode." % page_index)
 		return
 	if is_instance_valid(header) and header.visible:
 		_fail("Ending page %d exposed the legacy modal header." % page_index)
@@ -26029,9 +26029,15 @@ func _assert_ending_page_contract(page_index: int, game: Node = null) -> void:
 				_fail("Ending record restored an exact hidden-stat value: %s." % [
 					str(forbidden_value)])
 				return
-	if surface.size.y > scroll.size.y + 2.0:
-		_fail("Ending page %d exceeds its no-scroll viewport: page=%.1f viewport=%.1f." % [
-				page_index, surface.size.y, scroll.size.y])
+	var bar := scroll.get_v_scroll_bar()
+	if surface.size.y > scroll.size.y + 2.0 and (
+			page_index < 2 or not bar.visible or bar.max_value + 2.0 < surface.size.y):
+		_fail("Ending page %d has unreachable text." % page_index)
+	if page_index >= 2:
+		var footer := root.get("modal_footer") as Control
+		if not footer.is_visible_in_tree() or not root.get_viewport().get_visible_rect().grow(1).encloses(footer.get_global_rect()) \
+				or footer.get_global_rect().position.y < scroll.get_global_rect().end.y - 1:
+			_fail("Ending page %d lost its fixed navigation row." % page_index)
 
 func _find_ending_art_preview(node: Node) -> TextureRect:
 	if node is TextureRect and node.has_meta("ending_art_preview"):

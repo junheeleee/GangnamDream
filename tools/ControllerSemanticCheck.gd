@@ -414,8 +414,47 @@ func _check_main_game_pages() -> void:
 				"MainGame signature coda lost its stable people kind")
 		_expect("final_signature" not in coda_text,
 			"MainGame signature coda leaked its internal flag name")
-	main.call("_ending_show_page", 5)
+		# Force the short fixture past the viewport, even on a desktop display.
+		var tail := Control.new()
+		tail.custom_minimum_size.y = get_viewport().get_visible_rect().size.y * 1.5
+		people_page.add_child(tail)
+		await get_tree().process_frame
+		await get_tree().process_frame
+		var scroll := main.get("modal_scroll") as ScrollContainer
+		var footer := main.get("modal_footer") as Control
+		var fixed_y := footer.global_position.y
+		await _press_joy(JOY_BUTTON_DPAD_DOWN)
+		_expect(scroll.scroll_vertical > 0, "Ending D-pad down failed to scroll")
+		await _press_key(KEY_UP)
+		_expect(scroll.scroll_vertical == 0, "Ending keyboard up failed to return to top")
+		for step in 24:
+			await _press_joy(JOY_BUTTON_DPAD_DOWN)
+			if tail.get_global_rect().end.y <= scroll.get_global_rect().end.y + 1: break
+		_expect(tail.get_global_rect().end.y <= scroll.get_global_rect().end.y + 1 \
+				and is_equal_approx(fixed_y, footer.global_position.y),
+			"Ending lost the last line or moved navigation with the story")
+	for index in range(2, 5):
+		await get_tree().process_frame
+		var next := get_viewport().gui_get_focus_owner()
+		_expect(int(main.get("_ending_page_index")) == index and is_instance_valid(next) \
+				and next.has_meta("ending_nav") and main.get("modal_footer").is_ancestor_of(next) \
+				and get_viewport().get_visible_rect().grow(4).encloses(next.get_global_rect()),
+			"Ending page %d did not default to a visible Next" % (index + 1))
+		if index > 2:
+			_expect(main.get("modal_scroll").scroll_vertical == 0, "Ending inherited a stale scroll position")
+		match index:
+			2: await _press_joy(JOY_BUTTON_A)
+			3: await _press_key(KEY_ENTER)
+			4: await _press_key(KEY_SPACE)
 	await get_tree().process_frame
+	var last := get_viewport().gui_get_focus_owner()
+	_expect(is_instance_valid(last) and last.has_meta("ending_back_hint"),
+		"Repeated confirm would exit the ending or restart the run")
+	await _press_joy(JOY_BUTTON_DPAD_RIGHT)
+	var copy := get_viewport().gui_get_focus_owner()
+	_expect(is_instance_valid(copy) and copy != last and main.get("modal_footer").is_ancestor_of(copy),
+		"Ending copy button unreachable")
+	await _press_joy(JOY_BUTTON_DPAD_LEFT)
 	await _axis_pulse(JOY_AXIS_TRIGGER_RIGHT)
 	_expect(int(main.get("_ending_page_index")) == 5 \
 			and main.get("modal_layer").visible,
@@ -510,7 +549,13 @@ func _restore_state() -> void:
 		player.stop()
 		player.stream = null
 	BGMPlayer.stop()
-	await get_tree().create_timer(0.20).timeout
+	await AudioManager.drain_pending_timers_for_exit()
+	# Fixed-FPS scene timers can finish before the audio thread has mixed
+	# even one buffer. Let stopped voices cross two real mix boundaries.
+	var period := AudioServer.get_time_since_last_mix() + AudioServer.get_time_to_next_mix()
+	OS.delay_msec(clampi(ceili(period * 2000.0) + 30, 80, 300))
+	await get_tree().process_frame
+	await get_tree().process_frame
 
 
 func _expect(condition: bool, message: String) -> void:
