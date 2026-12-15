@@ -222,6 +222,9 @@ static func edition(ending: Dictionary, work: Dictionary) -> Dictionary:
 		shown.title = LIFE.line(focus + "Title")
 	var title: String = shown.get("title", "")
 	var after := PackedStringArray()
+	var autumn := preload("res://systems/YearFiveFilm.gd").autumn_memory()
+	if not autumn.is_empty():
+		after.append(autumn)
 	work["father_reviewed"] = father != ""
 	var dinner := GameState.FOUNDER_CONTRACT.choice(240)
 	if career == "sold" and dinner in [0, 1, 2]: after.append(LIFE.line("dinner" + str(dinner)))

@@ -131,6 +131,86 @@ static func far_from_goal() -> bool:
 	return is_finite(assets) and assets < FAR_FROM_GOAL_WON
 
 
+# An autumn morning belongs to one invitation. Both halves are normal StoryMode
+# decisions. Only closed results in this run count, including after a reload.
+const VISITS := preload("res://systems/StoryVisits.gd")
+const SEPTEMBER := {
+	"": "arc_y5_saturday_solo", "daeun": "arc_y5_saturday_daeun", "jiyeon": "arc_y5_saturday_jiyeon",
+}
+const OCTOBER := {
+	"solo": "arc_y5_october_photo", "daeun": "arc_y5_october_sound", "jiyeon": "arc_y5_october_commute",
+	"changed": "arc_y5_october_free", "counter": "arc_y5_october_counter", "delivery": "arc_y5_october_delivery",
+	"team": "arc_y5_october_team", "office": "arc_y5_october_office", "client": "arc_y5_october_client",
+	"shift": "arc_y5_october_shift",
+}
+
+
+static func _speaker() -> String:
+	var job: String = GameState.current_job.get("id", "")
+	if GameState.flags.get("startup_exit", false) and job == "job_11":
+		return "shift"
+	if not GameState.flags.get("startup_exit", false) and (job == "job_11" or GameState.flags.get("startup_founded", false)):
+		return "team"
+	match job:
+		"job_01": return "counter"
+		"job_02": return "delivery"
+		"job_04", "job_05", "job_10", "job_14", "job_15": return "client"
+		"office", "job_03", "job_06", "job_07", "job_08", "job_09", "job_12", "job_13": return "office"
+	return "shift"
+
+
+static func _companion(week: int) -> String:
+	var pid := VISITS.local_partner(week)
+	return pid if pid != "" and GameState.cast.get(pid, {}).get("met", false) else ""
+
+
+static func _answered(reads: Dictionary, first: int, ids: Dictionary) -> Dictionary:
+	for week in range(first, first + 3):
+		for row in reads.get(str(week), []):
+			var key: Variant = ids.find_key(row.get("event_id", ""))
+			var pick: Variant = row.get("choice_index", -1)
+			if key != null and pick in [0, 1] and row.get("turn", week) == week:
+				return {"key": key, "pick": int(pick)}
+	return {}
+
+
+static func autumn(week: int) -> String:
+	if week not in [226, 227, 228, 230, 231, 232] or not FILM.FLOW.is_full_run():
+		return ""
+	var reads: Dictionary = FILM.FLOW.snapshot().get("read_receipts", {})
+	if not reads.get(str(week), []).is_empty():
+		return ""
+	var sent := _answered(reads, 226, SEPTEMBER)
+	if week <= 228:
+		return SEPTEMBER[_companion(week)] if sent.is_empty() else ""
+	if sent.is_empty() or not _answered(reads, 230, OCTOBER).is_empty():
+		return ""
+	if sent.pick == 0:
+		return OCTOBER[_speaker()]
+	if sent.key == "":
+		return OCTOBER.solo
+	return OCTOBER[sent.key] if _companion(week) == sent.key else OCTOBER.changed
+
+
+static func autumn_memory() -> String:
+	if not FILM.FLOW.is_full_run() or GameState.turn < 230:
+		return ""
+	var reads: Dictionary = FILM.FLOW.snapshot().get("read_receipts", {})
+	var sent := _answered(reads, 226, SEPTEMBER)
+	var done := _answered(reads, 230, OCTOBER)
+	if sent.is_empty() or done.is_empty():
+		return ""
+	# Never infer a remembered date or trade from the final job or current partner.
+	if done.key in ["solo", "daeun", "jiyeon", "changed"]:
+		var expected: String = "solo" if sent.key == "" else sent.key
+		var missed_date: bool = done.key == "changed" and sent.key != ""
+		if sent.pick != 1 or (done.key != expected and not missed_date):
+			return ""
+	elif sent.pick != 0:
+		return ""
+	return str(WORDS.data["autumn_" + done.key + str(done.pick)][LocaleManager.language])
+
+
 # 결말은 M55 병실 선택을 마지막 문단 바로 앞의 한 줄로 읽는다. 엔딩 라우팅(finish_run)은 바꾸지 않는다.
 const PETITION_FLAGS := ["y5_far_signed_petition", "y5_far_refused_petition", "y5_far_petition_unanswered"]
 

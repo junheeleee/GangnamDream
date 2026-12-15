@@ -677,5 +677,145 @@
     "ja": "旌善の招待状を開いた。三局でいくら賭けたかは曖昧なのに、最初に選んだ卓は覚えている。",
     "zh-CN": "我又展开了旌善的邀请函。三局押了多少钱已经记不清了，先坐的哪张桌子倒还记得。",
     "zh-TW": "我又攤開了旌善的邀請函。三局押了多少錢已經記不清了，先坐的哪張桌子倒還記得。"
+  },
+  "autumn_daeun0": {
+    "ko": "다은이랑 녹음한 ‘첫 소절’. 끝에서 내 목소리가 들린다. “다음 주엔요?”",
+    "en": "At the end of “First Bar,” the recording I made with Daeun, I can hear myself asking about next week.",
+    "ja": "ダウンと録った「一小節目」。最後に僕の「来週は？」が入っている。",
+    "zh-CN": "和 Daeun 一起录的《第一小节》里，最后是我的声音。“那下周呢？”",
+    "zh-TW": "和 Daeun 一起錄的《第一小節》，最後是我的聲音。「那下週呢？」"
+  },
+  "autumn_daeun1": {
+    "ko": "‘둘 다 연습 좀’을 틀면 내 휘파람보다 다은의 웃음소리가 더 길다.",
+    "en": "On “You Both Need Practice,” Daeun laughs for longer than I whistle.",
+    "ja": "「二人とも要練習」は、僕の口笛よりダウンの笑い声の方が長い。",
+    "zh-CN": "点开《你们两个都得练》，Daeun 的笑声比我的口哨还长。",
+    "zh-TW": "點開《你們兩個都要練》，Daeun 的笑聲比我的口哨還長。"
+  },
+  "autumn_jiyeon0": {
+    "ko": "지연과 쓴 냅킨에는 비 오는 날 아침까지 계산해 둔 출근길이 있다.",
+    "en": "On the napkin Jiyeon and I wrote on, we’d even allowed time for a rainy commute.",
+    "ja": "ジヨンと書き込んだ紙ナプキンには、雨の朝の通勤時間まで残っている。",
+    "zh-CN": "我和 Jiyeon 写过的餐巾纸上，连下雨天的通勤时间都算好了。",
+    "zh-TW": "我和 Jiyeon 寫過的餐巾紙上，連雨天的通勤時間都算好了。"
+  },
+  "autumn_jiyeon1": {
+    "ko": "지연과 나란히 걸은 길만 몇 분이 걸렸는지 아직도 모른다.",
+    "en": "The only walk I still can’t put a time to is the one I took beside Jiyeon.",
+    "ja": "ジヨンと並んで歩いたときだけ、何分かかったか今もわからない。",
+    "zh-CN": "只有和 Jiyeon 并肩走的那一趟，我到现在都不知道用了几分钟。",
+    "zh-TW": "只有和 Jiyeon 並肩走的那一趟，我到現在都不知道走了幾分鐘。"
+  },
+  "autumn_solo0": {
+    "ko": "신촌에서 찍은 두 장을 번갈아 넘기면 발끝에서 풀이 자란다.",
+    "en": "Flip between my two Sinchon photos and grass grows at my feet.",
+    "ja": "新村で撮った二枚を交互に見ると足元に草が生える。",
+    "zh-CN": "来回翻那两张新村的照片，脚边就会长出一棵草。",
+    "zh-TW": "來回翻那兩張新村的照片，腳邊就會長出一株草。"
+  },
+  "autumn_solo1": {
+    "ko": "신촌 옥상을 찍은 사진 구석에 누군가에게 인사하는 내 손이 남았다.",
+    "en": "In the corner of my Sinchon rooftop photo, my hand is still waving hello.",
+    "ja": "新村の屋上を撮った写真の隅に、誰かに手を振る僕の手が残った。",
+    "zh-CN": "新村那张屋顶照的角落里，我的手还在跟人打招呼。",
+    "zh-TW": "新村那張屋頂照的角落，我的手還在跟人打招呼。"
+  },
+  "autumn_changed0": {
+    "ko": "약속이 빈 토요일에 혼자 걸었다. 골목의 망치 소리가 한참 따라왔다.",
+    "en": "I spent that empty Saturday walking. The sound of the hammer followed me for blocks.",
+    "ja": "予定の消えた土曜、一人で歩いた。金づちの音がしばらくついてきた。",
+    "zh-CN": "约会取消的那个周六，我一个人走了很远，身后一直有敲鞋的声音。",
+    "zh-TW": "約會取消的那個週六，我自己走了好遠，身後一直有修鞋的敲打聲。"
+  },
+  "autumn_changed1": {
+    "ko": "두 번 울리고 멎은 알람. 그날 아침 햇빛이 내 손등을 천천히 지나갔다.",
+    "en": "Two chimes, then silence. Sunlight crossed my hand that morning.",
+    "ja": "二度鳴って止まったアラーム。あの朝の日差しがゆっくりと手の甲を横切った。",
+    "zh-CN": "闹钟响了两次就停了。那天早上，阳光慢慢移过我的手背。",
+    "zh-TW": "鬧鐘響了兩次就停了。那天早上，陽光慢慢移過我的手背。"
+  },
+  "autumn_office0": {
+    "ko": "내 이름이 붙은 녹음에서 제일 많이 돌려 들은 대목은 “열 부나” 다음의 웃음이었다.",
+    "en": "On the recording with my name on it I kept replaying the laugh after “ten copies.”",
+    "ja": "実名で残した録音で何度も聞いたのは「十部も」のあとの笑い声だ。",
+    "zh-CN": "那段署名录音里，我反复听的是“十份”后面的笑声。",
+    "zh-TW": "那段署名錄音裡，我最常重聽的是「十份」後面的笑聲。"
+  },
+  "autumn_office1": {
+    "ko": "도서관에 쓴 정정 메일 두 줄은 내 임시 보관함에도 남겨 뒀다.",
+    "en": "The two-line correction I left at the library is in my drafts too.",
+    "ja": "図書館に残した訂正メールの二行は自分の下書きにも入れた。",
+    "zh-CN": "给图书馆写的两句更正邮件，我也存进了自己的草稿箱。",
+    "zh-TW": "留在圖書館的兩句更正信，我也存進了自己的草稿匣。"
+  },
+  "autumn_delivery0": {
+    "ko": "도서관에 남긴 내 배달 이야기는 깜빡이 소리 두 번으로 끝난다.",
+    "en": "My delivery story at the library ends with two clicks of a turn signal.",
+    "ja": "図書館に残した配達の話は二回のウインカーの音で終わる。",
+    "zh-CN": "留在图书馆的送餐故事，最后是两声转向灯响。",
+    "zh-TW": "留在圖書館的外送故事，最後是兩聲方向燈響。"
+  },
+  "autumn_delivery1": {
+    "ko": "지금도 지도를 그리면 화살표보다 멈출 자리부터 표시한다.",
+    "en": "I still mark a stopping place before I draw the first arrow.",
+    "ja": "今も地図には矢印より先に停める場所を描く。",
+    "zh-CN": "现在画地图，我还是先标停车的位置，再画箭头。",
+    "zh-TW": "現在畫地圖，我還是先標出停車的位置，再畫箭頭。"
+  },
+  "autumn_counter0": {
+    "ko": "내 이름보다 먼저 녹음된 건 주머니 속 동전 소리였다.",
+    "en": "The mic caught the change in my pocket before it caught my name.",
+    "ja": "名前より先にポケットの小銭の音が録れた。",
+    "zh-CN": "麦克风先录下了口袋里的硬币声，才录到我的名字。",
+    "zh-TW": "麥克風先錄到口袋裡的零錢聲，才錄到我的名字。"
+  },
+  "autumn_counter1": {
+    "ko": "내가 그린 야간 정산표엔 서명 칸이 두 개다. 혼자 세지 말라고.",
+    "en": "My night sheet has two signature boxes so no one counts alone.",
+    "ja": "僕の夜勤の精算表には一人で数えずに済むよう署名欄が二つある。",
+    "zh-CN": "我画的夜班结算表上有两个签名栏，好让人不用独自数钱。",
+    "zh-TW": "我畫的夜班結帳表有兩個簽名欄，讓人不用獨自數錢。"
+  },
+  "autumn_team0": {
+    "ko": "내 몫부터 셌다는 말을 내 이름으로 남겼다. 그 뒤의 긴 침묵까지.",
+    "en": "My name is on that admission about counting my share first, long silence and all.",
+    "ja": "自分の取り分から数えた話を実名で残した。あとの長い沈黙ごと。",
+    "zh-CN": "我用真名留下了那句“先算自己的份”，连同后面长长的沉默。",
+    "zh-TW": "我用本名留下那句「先算自己的份」，還有後面那段長長的沉默。"
+  },
+  "autumn_team1": {
+    "ko": "그 뒤로 달력에 날짜를 표시할 땐 펜을 두 자루 꺼낸다.",
+    "en": "Since then I take out two pens to mark my calendar.",
+    "ja": "あれからカレンダーに印をつけるときはペンを二本出す。",
+    "zh-CN": "从那以后，我在日历上标日子会拿两支笔。",
+    "zh-TW": "從那以後，我在月曆上標日期會拿兩支筆。"
+  },
+  "autumn_client0": {
+    "ko": "처음 다섯 초는 고장이 아니다. 내 녹음에 그렇게 적어 뒀다.",
+    "en": "“The first five seconds are intentional.” I put that note on my recording.",
+    "ja": "「冒頭の五秒は故障ではありません」と録音に添えた。",
+    "zh-CN": "我给录音加了句话。“开头五秒没声音，设备没坏。”",
+    "zh-TW": "我在錄音旁加了一句。「開頭五秒沒聲音，機器沒壞。」"
+  },
+  "autumn_client1": {
+    "ko": "내가 남긴 답장 견본에서 가장 오래 고민한 부분은 빈칸이었다.",
+    "en": "The blank in my sample reply was the part I thought hardest about.",
+    "ja": "返事の見本で一番悩んだのはあの空欄だ。",
+    "zh-CN": "那份回复样本里，我琢磨最久的是那个空格。",
+    "zh-TW": "那張回覆範例裡，我想最久的是那個空格。"
+  },
+  "autumn_shift0": {
+    "ko": "삼십 초도 안 되는 내 첫 이력서에 목소리가 생겼다.",
+    "en": "My first résumé has a voice now. It lasts less than thirty seconds.",
+    "ja": "三十秒にも満たない最初の履歴書に声がついた。",
+    "zh-CN": "第一份简历有了我的声音，还不到三十秒。",
+    "zh-TW": "第一份履歷有了我的聲音，還不到三十秒。"
+  },
+  "autumn_shift1": {
+    "ko": "빈 경력란 밑에 적은 날짜들을 보고서야 내 시간이 얼마나 찼는지 알았다.",
+    "en": "The dates under that blank work history showed me how full my days were.",
+    "ja": "空の職歴欄の下に日付を書いて初めて自分の予定がこんなに埋まっていると知った。",
+    "zh-CN": "在空白的履历下写了日期，我才发现自己的日子排得这么满。",
+    "zh-TW": "在空白的經歷欄下寫了日期，我才發現自己的日子排得這麼滿。"
   }
 }

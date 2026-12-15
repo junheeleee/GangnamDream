@@ -5568,6 +5568,318 @@
     }
    ],
    "note": "12-11 Codex 요청(112주). 커피를 번호 없이 거절한 판 포함"
+  },
+  "arc_y5_saturday_daeun": {
+   "reviewed": "2026-12-16",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "동네 도서관에서 문자가 왔다. 첫 일",
+     "require": [
+      {
+       "path": "cast.daeun.met",
+       "op": "truthy"
+      }
+     ]
+    }
+   ],
+   "note": "W226–228 현지에서 만날 수 있는 현재 연인만 초대."
+  },
+  "arc_y5_saturday_jiyeon": {
+   "reviewed": "2026-12-16",
+   "checks": [
+    {
+     "kind": "met",
+     "quote": "동네 도서관에서 문자가 왔다. 첫 일",
+     "require": [
+      {
+       "path": "cast.jiyeon.met",
+       "op": "truthy"
+      }
+     ]
+    }
+   ],
+   "note": "W226–228 현지에서 만날 수 있는 현재 연인만 초대."
+  },
+  "arc_y5_saturday_solo": {
+   "reviewed": "2026-12-16",
+   "checks": [],
+   "note": "W226–228 현지에서 만날 수 있는 현재 연인만 초대."
+  },
+  "arc_y5_october_sound": {
+   "reviewed": "2026-12-16",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "열 시 정각, 벤치에서 다은의 알람이",
+     "require": [
+      {
+       "any": [
+        {
+         "path": "chose",
+         "op": "has",
+         "value": "arc_y5_saturday_daeun:1"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "W230–232 9월 약속과 현재의 일 또는 동석 가능 여부를 다시 확인."
+  },
+  "arc_y5_october_commute": {
+   "reviewed": "2026-12-16",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "지연이 카페 냅킨에 13분 42초라고",
+     "require": [
+      {
+       "any": [
+        {
+         "path": "chose",
+         "op": "has",
+         "value": "arc_y5_saturday_jiyeon:1"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "W230–232 9월 약속과 현재의 일 또는 동석 가능 여부를 다시 확인."
+  },
+  "arc_y5_october_photo": {
+   "reviewed": "2026-12-16",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "아침 여덟 시, 신촌. 보도블록에 비",
+     "require": [
+      {
+       "any": [
+        {
+         "path": "chose",
+         "op": "has",
+         "value": "arc_y5_saturday_solo:1"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "W230–232 9월 약속과 현재의 일 또는 동석 가능 여부를 다시 확인."
+  },
+  "arc_y5_october_free": {
+   "reviewed": "2026-12-16",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "약속해 둔 토요일 아침이었다. 오늘은",
+     "require": [
+      {
+       "any": [
+        {
+         "path": "chose",
+         "op": "has",
+         "value": "arc_y5_saturday_daeun:1"
+        },
+        {
+         "path": "chose",
+         "op": "has",
+         "value": "arc_y5_saturday_jiyeon:1"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "W230–232 9월 약속과 현재의 일 또는 동석 가능 여부를 다시 확인."
+  },
+  "arc_y5_october_office": {
+   "reviewed": "2026-12-16",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "도서관 녹음실. 지난달에 보낸 글 아",
+     "require": [
+      {
+       "any": [
+        {
+         "path": "chose",
+         "op": "has",
+         "value": "arc_y5_saturday_daeun:0"
+        },
+        {
+         "path": "chose",
+         "op": "has",
+         "value": "arc_y5_saturday_jiyeon:0"
+        },
+        {
+         "path": "chose",
+         "op": "has",
+         "value": "arc_y5_saturday_solo:0"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "W230–232 9월 약속과 현재의 일 또는 동석 가능 여부를 다시 확인."
+  },
+  "arc_y5_october_delivery": {
+   "reviewed": "2026-12-16",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "도서관 녹음실. 지난달에 보낸 글 아",
+     "require": [
+      {
+       "any": [
+        {
+         "path": "chose",
+         "op": "has",
+         "value": "arc_y5_saturday_daeun:0"
+        },
+        {
+         "path": "chose",
+         "op": "has",
+         "value": "arc_y5_saturday_jiyeon:0"
+        },
+        {
+         "path": "chose",
+         "op": "has",
+         "value": "arc_y5_saturday_solo:0"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "W230–232 9월 약속과 현재의 일 또는 동석 가능 여부를 다시 확인."
+  },
+  "arc_y5_october_counter": {
+   "reviewed": "2026-12-16",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "도서관 녹음실. 지난달에 보낸 글 아",
+     "require": [
+      {
+       "any": [
+        {
+         "path": "chose",
+         "op": "has",
+         "value": "arc_y5_saturday_daeun:0"
+        },
+        {
+         "path": "chose",
+         "op": "has",
+         "value": "arc_y5_saturday_jiyeon:0"
+        },
+        {
+         "path": "chose",
+         "op": "has",
+         "value": "arc_y5_saturday_solo:0"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "W230–232 9월 약속과 현재의 일 또는 동석 가능 여부를 다시 확인."
+  },
+  "arc_y5_october_team": {
+   "reviewed": "2026-12-16",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "도서관 녹음실. 지난달에 보낸 글 아",
+     "require": [
+      {
+       "any": [
+        {
+         "path": "chose",
+         "op": "has",
+         "value": "arc_y5_saturday_daeun:0"
+        },
+        {
+         "path": "chose",
+         "op": "has",
+         "value": "arc_y5_saturday_jiyeon:0"
+        },
+        {
+         "path": "chose",
+         "op": "has",
+         "value": "arc_y5_saturday_solo:0"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "W230–232 9월 약속과 현재의 일 또는 동석 가능 여부를 다시 확인."
+  },
+  "arc_y5_october_client": {
+   "reviewed": "2026-12-16",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "도서관 녹음실. 지난달에 보낸 글 아",
+     "require": [
+      {
+       "any": [
+        {
+         "path": "chose",
+         "op": "has",
+         "value": "arc_y5_saturday_daeun:0"
+        },
+        {
+         "path": "chose",
+         "op": "has",
+         "value": "arc_y5_saturday_jiyeon:0"
+        },
+        {
+         "path": "chose",
+         "op": "has",
+         "value": "arc_y5_saturday_solo:0"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "W230–232 9월 약속과 현재의 일 또는 동석 가능 여부를 다시 확인."
+  },
+  "arc_y5_october_shift": {
+   "reviewed": "2026-12-16",
+   "checks": [
+    {
+     "kind": "choice_ref",
+     "quote": "도서관 녹음실. 지난달에 보낸 글 아",
+     "require": [
+      {
+       "any": [
+        {
+         "path": "chose",
+         "op": "has",
+         "value": "arc_y5_saturday_daeun:0"
+        },
+        {
+         "path": "chose",
+         "op": "has",
+         "value": "arc_y5_saturday_jiyeon:0"
+        },
+        {
+         "path": "chose",
+         "op": "has",
+         "value": "arc_y5_saturday_solo:0"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "note": "W230–232 9월 약속과 현재의 일 또는 동석 가능 여부를 다시 확인."
   }
  }
 }

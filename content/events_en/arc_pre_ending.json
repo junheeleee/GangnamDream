@@ -1195,5 +1195,200 @@
         "result_text": "\"I'll think about it.\"\n\n{name} folded the form and put it in the inside pocket of his coat. Sangchul nodded. \"The sentencing's the third week of next month. Before then.\" His voice was strangely calm as he said the date.\n\nIt was one sheet of paper, but all the way home it was heavier than he expected. Even while he didn't answer, the date kept coming."
       }
     ]
+  },
+  {
+    "id": "arc_y5_saturday_daeun",
+    "title": "Ten on Saturday",
+    "description": "The local library was collecting stories for people looking for their first job. The text said there was one Saturday morning slot left next month.\n\nDaeun sent a photo of a park bench. “I feel so at ease here. I wish I knew why.”\n\nI zoomed in. A busy road right behind it.",
+    "choices": [
+      {
+        "text": "Send the library a story of my own",
+        "result_text": "“I started over at thirty-three.”\n\nOne line. A reply came right back. “What did you most want to ask back then?” I cleared the whole morning."
+      },
+      {
+        "text": "Ask Daeun to meet me at that bench",
+        "result_text": "“Let’s sit there together and listen.”\n\nDaeun sent me a screenshot of her ten o’clock alarm. She’d called it Bench Detectives."
+      }
+    ]
+  },
+  {
+    "id": "arc_y5_saturday_jiyeon",
+    "title": "Seven Minutes on Foot",
+    "description": "The local library was collecting stories for people looking for their first job. The text said there was one Saturday morning slot left next month.\n\nA listing Jiyeon sent claimed a seven-minute walk to the station. “Oppa, know how many lights there are on that street?”\n\nShe and my map were at odds again.",
+    "choices": [
+      {
+        "text": "Send the library a story of my own",
+        "result_text": "“I started over at thirty-three.”\n\nOne line. A reply came right back. “What did you most want to ask back then?” I cleared the whole morning."
+      },
+      {
+        "text": "Ask Jiyeon to time the walk with me",
+        "result_text": "“Coffee’s on me if I’m late.”\n\n“Oppa, we start at the apartment door. You’re not starting at the gate.”\n\nI could already taste defeat."
+      }
+    ]
+  },
+  {
+    "id": "arc_y5_saturday_solo",
+    "title": "One Morning Shot",
+    "description": "The local library was collecting stories for people looking for their first job. The text said there was one Saturday morning slot left next month.\n\nI dug up my first morning photo in Seoul and laughed. The tip of a sneaker and a whole lot of paving stones.\n\nWhat would I catch there now?",
+    "choices": [
+      {
+        "text": "Send the library a story of my own",
+        "result_text": "“I started over at thirty-three.”\n\nOne line. A reply came right back. “What did you most want to ask back then?” I cleared the whole morning."
+      },
+      {
+        "text": "Set a date to retake that first photo",
+        "result_text": "I tapped the location. Sinchon. I put eight in the morning on my calendar and attached the photo in case I tried to sleep through the alarm."
+      }
+    ]
+  },
+  {
+    "id": "arc_y5_october_sound",
+    "title": "Bench Detectives",
+    "description": "At ten sharp Daeun’s alarm went off on the bench. We both covered our ears.\n\nShe hit Record. A bus stopped, doors opened, a kid called for Mom. Somewhere a recorder stumbled through a tune.\n\n“That’s it. Every week that kid gets just a little better. Minjun, what should we call this?”",
+    "choices": [
+      {
+        "text": "Save “First Bar” and set another recording date",
+        "result_text": "“Let’s see how far they get next week.”\n\nDaeun opened her calendar. “That means you’re coming every week until the last note.”"
+      },
+      {
+        "text": "Whistle the rest of the tune",
+        "result_text": "I missed the first note. Daeun took the phone out of my hand and caught every laugh. She called it “You Both Need Practice.”"
+      }
+    ]
+  },
+  {
+    "id": "arc_y5_october_commute",
+    "title": "Three Red Lights",
+    "description": "Jiyeon wrote 13 min 42 sec on a café napkin. I’d clocked eight minutes. Neither of us had managed the advertised seven.\n\n“You ran, didn’t you?”\n\n“Only a little.”\n\n“Through three lights?”\n\nShe handed me the pen. “If we lived here, what would you put down?”",
+    "choices": [
+      {
+        "text": "Add two minutes to her time for the lift",
+        "result_text": "15 min 42 sec. In tiny letters beside it she added, “Another minute to find the umbrella on rainy days.”"
+      },
+      {
+        "text": "Cross both out and walk it together",
+        "result_text": "At the second light Jiyeon caught my sleeve. “No running. Look at these heels.”\n\nWhen we got back, the stopwatch was off. She laughed first."
+      }
+    ]
+  },
+  {
+    "id": "arc_y5_october_photo",
+    "title": "The Same Spot",
+    "description": "Eight in the morning, Sinchon. A diagonal crack in the pavement. The very same one in my first picture.\n\nI lined up my toes. My shadow stretched across the screen.",
+    "choices": [
+      {
+        "text": "Look down again and pair the photos",
+        "result_text": "I thought only the shoes had changed. A blade of grass had grown through the crack."
+      },
+      {
+        "text": "Lift the camera to see what I missed",
+        "result_text": "A rooftop garden. Someone hanging white towels waved at me. I waved back and caught my hand in the corner of the shot."
+      }
+    ]
+  },
+  {
+    "id": "arc_y5_october_free",
+    "title": "The Morning I Kept Free",
+    "description": "The calendar didn’t know we couldn’t go together today. It chimed ten minutes before our date and again on the hour.\n\nThe library had closed sign-ups last month. For once I had a whole morning to myself.",
+    "choices": [
+      {
+        "text": "Walk alone until lunch",
+        "result_text": "At the end of the alley a cobbler was at work. I changed step every third tap of the hammer."
+      },
+      {
+        "text": "Turn off every alarm and lie back down",
+        "result_text": "I couldn’t sleep. I held the back of my hand in the sun until it crossed the wall."
+      }
+    ]
+  },
+  {
+    "id": "arc_y5_october_office",
+    "title": "One Attachment",
+    "description": "At the library recording booth I found a question under the story I’d sent last month.\n\n“I sent an old file. Can I just swap it out if nobody’s opened it yet?”\n\nBeside the mic was a release for my name and voice. The fee was 60,000 won. I could also leave an unsigned answer on the board for free.",
+    "choices": [
+      {
+        "text": "Record an answer under my real name",
+        "result_text": "“Me? I kept quiet. I walked into the meeting and there it was. Ten copies.”\n\nI laughed first and asked them to leave that part in."
+      },
+      {
+        "text": "Post an unsigned reply",
+        "result_text": "“Please delete the previous file. I sent the wrong version.”\n\nI wrote them the two sentences I used to dread."
+      }
+    ]
+  },
+  {
+    "id": "arc_y5_october_delivery",
+    "title": "The Last Alley",
+    "description": "At the library recording booth I found a question under the story I’d sent last month.\n\n“First day delivering. The map ends at a wall. What do I do first if I’m running late?”\n\nBeside the mic was a release for my name and voice. The fee was 60,000 won. I could also leave an unsigned answer on the board for free.",
+    "choices": [
+      {
+        "text": "Record an answer under my real name",
+        "result_text": "“Pull over. I went around that wall twice before I called.”\n\nI even did the turn signal. Click, click."
+      },
+      {
+        "text": "Post an unsigned reply",
+        "result_text": "I sketched the turn for the back gate. Before drawing any arrows I circled a place to stop."
+      }
+    ]
+  },
+  {
+    "id": "arc_y5_october_counter",
+    "title": "A Handful of Change",
+    "description": "At the library recording booth I found a question under the story I’d sent last month.\n\n“If the till comes up short on nights, do I put my own money in?”\n\nBeside the mic was a release for my name and voice. The fee was 60,000 won. I could also leave an unsigned answer on the board for free.",
+    "choices": [
+      {
+        "text": "Record an answer under my real name",
+        "result_text": "“I reached for my wallet too. Come morning I found the coins behind the drawer.”\n\nI dropped my change on the desk. It sounded surprisingly loud."
+      },
+      {
+        "text": "Post an unsigned reply",
+        "result_text": "“Write down the difference and the time. Ask someone to count with you.”\n\nI drew two boxes for signatures."
+      }
+    ]
+  },
+  {
+    "id": "arc_y5_october_team",
+    "title": "The First Payment",
+    "description": "At the library recording booth I found a question under the story I’d sent last month.\n\n“When the first payment comes in at a startup, who gets paid first?”\n\nBeside the mic was a release for my name and voice. The fee was 60,000 won. I could also leave an unsigned answer on the board for free.",
+    "choices": [
+      {
+        "text": "Record an answer under my real name",
+        "result_text": "“I worked out my cut first. Only then did I count the days to payday.”\n\nThe red light went out. I let the take stand."
+      },
+      {
+        "text": "Post an unsigned reply",
+        "result_text": "I folded the paper into a calendar and shaded the dates money came in and wages were due in different colors. A long way apart."
+      }
+    ]
+  },
+  {
+    "id": "arc_y5_october_client",
+    "title": "One Moment",
+    "description": "At the library recording booth I found a question under the story I’d sent last month.\n\n“When a customer asks something I don’t know, how long can I go quiet?”\n\nBeside the mic was a release for my name and voice. The fee was 60,000 won. I could also leave an unsigned answer on the board for free.",
+    "choices": [
+      {
+        "text": "Record an answer under my real name",
+        "result_text": "I waited five seconds. “Long, isn’t it? I once bluffed to avoid those five seconds. Spent the afternoon apologizing.”"
+      },
+      {
+        "text": "Post an unsigned reply",
+        "result_text": "“I’ll check and get back to you by ___.”\n\nI left the time blank. Pick a time you can keep."
+      }
+    ]
+  },
+  {
+    "id": "arc_y5_october_shift",
+    "title": "A Résumé at Thirty-Three",
+    "description": "At the library recording booth I found a question under the story I’d sent last month.\n\n“Can I send it even if the work history section is blank?”\n\nI could have written that at thirty-three.\n\nBeside the mic was a release for my name and voice. The fee was 60,000 won. I could also leave an unsigned answer on the board for free.",
+    "choices": [
+      {
+        "text": "Record an answer under my real name",
+        "result_text": "“I just made the font bigger.”\n\nI recited my first résumé from memory. Under thirty seconds."
+      },
+      {
+        "text": "Post an unsigned reply",
+        "result_text": "“Start with the days you can work.”\n\nUnderneath I tried listing my own free days."
+      }
+    ]
   }
 ]

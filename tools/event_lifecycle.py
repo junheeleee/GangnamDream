@@ -734,7 +734,7 @@ def run_self_test(root: Path | str = ROOT) -> tuple[list[str], int]:
     require("current counts", (
         len(baseline.declared_ids), len(baseline.exempt_ids),
         len(baseline.packaged_event_ids), len(baseline.product_event_ids),
-    ) == (70, 70, 1841, 1771))
+    ) == (70, 70, 1854, 1784))
     require("current ingress", not baseline.ingress_conflict_ids)
 
     target = sorted(baseline.declared_ids)[0]

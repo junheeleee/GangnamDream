@@ -7631,6 +7631,11 @@ func _begin_month_story_and_render():
 		if not career_source.is_empty():
 			_go_story_mode([career_source])
 			return
+		# The verdict, petition, health scenes and contracts keep their reserved weeks.
+		var morning := YEAR_FIVE_FILM.autumn(GameState.turn)
+		if not morning.is_empty() and FULL_STORY_FLOW.ready_to_advance():
+			_go_story_mode([morning])
+			return
 		var month_index := ceili(float(GameState.turn) / 4.0)
 		if FULL_STORY_FLOW.is_full_run() and month_index in [53, 55, 58] and FULL_STORY_FLOW.ready_to_advance():
 			var walk := YEAR_FIVE_FILM.walk_beat(month_index)
