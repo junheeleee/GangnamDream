@@ -28,6 +28,7 @@ UI·규칙 문구는 표본과 패턴 검사로 봤다.
 | 호칭·말투 | seoul_date 민준→지연 2줄 | 민준은 지연에게 존댓말 기조다. “네가 눌러”→“지연 씨가 눌러요” |
 | 뜻 불명 | chapter_story 9a·21shopb·34b·56jiyeon | “내 계산에서만”, “당신 거 말고”, “이틀을 붙잡고 열흘” 등을 읽히게 고쳤다 |
 | 해설 문장 | chapter_story 36bb·56daeun, year_one_continuity 6곳, career_afterword 3곳 | “다른 손동작이었다”, “우리 얘기 같았다”, “보이기 시작했다” 같은 마무리 교훈을 지우거나 행동으로 바꿨다 |
+| 영어 | chapter_story 36tail·48ab | “changed the subject”(화제를 바꿨다로 읽힘)를 주어 바꾸기로, 반복된 “scared”를 정리했다. 일지·연차 메모·후속 외출 영어는 자연스러워 그대로 |
 | 일본어 1인칭 | career_afterword·years·timing·life | 민준 서술이 파일마다 僕/私로 갈렸다. 따옴표 밖 서술을 僕로 통일(일지·데이트 파일과 같게) |
 
 ## 남긴 것
