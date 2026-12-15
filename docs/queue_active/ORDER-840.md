@@ -32,6 +32,8 @@
 
 - 추가 범위 — 5언어 events*/callback_events_{4,21}.json의 홀덤 회상·tools/GambleStakeLadderCheck.gd.
 
+- 단골 표정 8칸 assets/ui/holdem_regulars.png·.import 및 tools/audit_scope.json.
+
 ## 2026-11-27 실측
 
 | 활동 | 있는 깊이 | 빠진 것 |
