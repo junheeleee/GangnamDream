@@ -12,6 +12,9 @@ const KEY := "seoul_trails"
 const ROUTES := [[2,0,3],[1,3,2],[4,5,2],[6,7,0],[8,9,7],[10,11,6]]
 const WAY := ["solo","daeun","jiyeon"]
 const LIMIT := 9999
+# The answer lives in the existing contact log. No second write to the album.
+const CONTACT_LOG := "month_visits"
+const PRINTS := ["print0","print1"]
 
 var pid: String
 var week: int
@@ -122,20 +125,75 @@ static func display(at: int) -> Array[Dictionary]:
 	return []
 
 
+static func prompt(person: String, i: int) -> String:
+	return "print/%s/%d" % [person,i]
+
+
+static func route_of(person: String, page: String) -> int:
+	if person in ["daeun","jiyeon"] and page.begins_with("print/"):
+		for i in ROUTES.size():
+			if page==prompt(person,i): return i
+	return -1
+
+
+static func note(person: String, i: int, at: int) -> Dictionary:
+	if person not in ["daeun","jiyeon"] or i<0 or i>=ROUTES.size(): return {}
+	var contacts: Variant=GameState.flags.get(CONTACT_LOG)
+	if not contacts is Dictionary: return {}
+	var pair:=pages(person,i,at)
+	if pair.size()!=2: return {}
+	# Only the first valid, strictly later reply counts. A historical note
+	# remains readable without enabling new contact after a separation.
+	for month in range(pair[1].week+4,mini(at+1,K.FLOW.last_turn()),4):
+		var entry: Variant=contacts.get(str(month))
+		if not entry is Dictionary: continue
+		var row: Variant=entry.get(person)
+		if not row is Dictionary or not row.get("page") is String or not row.get("action") is String: continue
+		if row.page!=prompt(person,i) or row.action not in PRINTS: continue
+		var arm:=PRINTS.find(row.action)
+		return {"week":month,"side":arm,"taken":read(person,i,arm,month).week}
+	return {}
+
+
+static func invitation(person: String, at: int) -> String:
+	if person=="" or CITY.companion(at)!=person or not GameState.flags.has(KEY): return ""
+	var latest:=0
+	var page:=""
+	for i in ROUTES.size():
+		var pair:=pages(person,i,at)
+		if pair.size()!=2 or pair[1].week>=at or not note(person,i,at).is_empty(): continue
+		if pair[1].week>latest:
+			latest=pair[1].week
+			page=prompt(person,i)
+	return page
+
+
+static func _afterword(person: String, row: Dictionary) -> String:
+	var reply:=note(person,row.route,GameState.turn)
+	if reply.is_empty(): return voice(person,row.route,"end"+str(row.side))
+	return voice(person,row.route,"later"+str(reply.side))
+
+
 static func epilogue(person: String) -> String:
 	if person=="" or K.VISITS.partner()!=person: return ""
-	# The print deliberately kept on the desk wins over a later outing.
+	# A deliberate display choice still beats a more recent conversation.
 	var shown:=display(GameState.turn)
 	if shown.size()==2 and shown[1].pid==person:
-		return voice(person,shown[1].route,"end"+str(shown[1].side))
-	var latest := {}
+		return _afterword(person,shown[1])
+	var latest:={}
+	var last_month:=0
+	var last_reply:=0
 	for i in ROUTES.size():
-		var photos := pages(person,i,GameState.turn)
+		var photos:=pages(person,i,GameState.turn)
 		if photos.size()!=2: continue
-		var row := photos.back() as Dictionary
-		if latest.is_empty() or row.week>latest.week: latest=row
+		var row:=photos.back() as Dictionary
+		var reply_month:=int(note(person,i,GameState.turn).get("week",0))
+		if reply_month>last_reply or (last_reply==0 and row.week>last_month):
+			latest=row
+			last_month=row.week
+			last_reply=reply_month
 	if latest.is_empty(): return ""
-	return voice(person,latest.route,"end"+str(latest.side))
+	return _afterword(person,latest)
 
 
 func _init(person: String, at: int, i: int, arm: int) -> void:

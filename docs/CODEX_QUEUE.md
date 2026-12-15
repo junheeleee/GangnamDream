@@ -65,7 +65,7 @@
 
 | 순서 | 상태 | 항목 | 실행 사양 | 현재 게이트 |
 |---:|:---:|---|---|---|
-| 1 | [~] | ORDER-844 · 본편 토대 | [844](queue_active/ORDER-844.md) | [~] 두 컷 답장 · [x] Mac 보관·서울 두 컷·[장면](ART_AI_AUDIT.md#컷-연결)·[장소](ART_AI_AUDIT.md#장소-배경)·이동·[가족CG23](ART_AI_AUDIT.md#가족-방문과-식탁) |
+| 1 | [~] | ORDER-844 · 본편 토대 | [844](queue_active/ORDER-844.md) | [x] 서울 두 컷·답장·외출복·Mac 보관·[장면](ART_AI_AUDIT.md#컷-연결)·[장소](ART_AI_AUDIT.md#장소-배경)·이동·[가족CG23](ART_AI_AUDIT.md#가족-방문과-식탁) |
 | 2 | [~] | ORDER-846 · 사실 장부 | [846](queue_active/ORDER-846.md) | W93 후속 대조 · F3 판정·F4 원고 |
 | 3 | [~] | ORDER-843 · 체험판 패키징 | [843](queue_active/ORDER-843.md) | Mac .4 근무 4종 · 12.11.7 세 플랫폼 · 외부 플레이 |
 | 4 | [~] | ORDER-845 · 해마다 영화 | [845](queue_active/ORDER-845.md) | 10월 8판 · 사람 감상 |

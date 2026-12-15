@@ -271,6 +271,21 @@ static func selected(pid: String) -> String:
 	return id if id is String and owned(pid,id) else styles(pid)[0]
 
 
+# Current outings use the partner's explicit choice. A dated conversation
+# keeps its own portrait even after changing clothes or ending the relationship.
+static func outing_look(pid: String, week: int, message: Dictionary = {}) -> String:
+	if pid not in STYLES: return ""
+	var options := styles(pid)
+	var suit: Variant = message.get("look")
+	if message.is_empty() and week == VISITS.evening() and partner(week) == pid:
+		suit = state().get(pid)
+		if suit is String and owned(pid,suit): return suit
+	elif suit is String and suit in options:
+		return suit
+	# Old records and malformed ids get the seasonal default for that month.
+	return pid+"_first_snow" if WALKS.season(week) == "steam" else options[0]
+
+
 static func choose(pid: String, id: String) -> bool:
 	if not owned(pid,id): return false
 	var next := state().duplicate(true)

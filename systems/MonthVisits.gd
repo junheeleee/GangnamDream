@@ -4,7 +4,8 @@ extends RefCounted
 const V := preload("res://systems/StoryVisits.gd")
 const K := preload("res://systems/EveningKeepsakes.gd")
 const WORDS := preload("res://locale/month_visits.json")
-const BOOK := "month_visits"
+const TRAILS := preload("res://systems/SeoulTrails.gd")
+const BOOK := TRAILS.CONTACT_LOG
 const COST := {"parcel":18000,"walk":120000,"desk":120000}
 const PEOPLE := ["jiyeon","daeun","father","mother","hyunsu","jaehyuk","sangchul","minseo",
 	"goshiwon_owner","boss","cafe_investor","cafe_broker_kim","housing_counselor","seongjun","jaewon","mentor"]
@@ -39,10 +40,15 @@ static func history(pid: String, week: int) -> Array[Dictionary]:
 		var entry: Variant = book().get(str(at))
 		if not entry is Dictionary: continue
 		var row: Variant = entry.get(pid)
-		if row is Dictionary and row.get("action") is String and row.get("page") is String \
-				and WORDS.data.has("did"+row.action) and row.action in replies(row.page) \
-				and _belongs_to(pid,row.page):
-			rows.append({"week":at,"action":row.action,"page":row.page})
+		if not row is Dictionary or not row.get("action") is String or not row.get("page") is String: continue
+		var route:=TRAILS.route_of(pid,row.page)
+		if route>=0:
+			if TRAILS.note(pid,route,at).get("week")!=at: continue
+		elif not (WORDS.data.has("did"+row.action) and row.action in replies(row.page) and _belongs_to(pid,row.page)):
+			continue
+		var entry_view := {"week":at,"action":row.action,"page":row.page}
+		if pid in K.STYLES: entry_view["look"] = K.outing_look(pid,at,row)
+		rows.append(entry_view)
 	return rows
 
 
@@ -79,7 +85,7 @@ static func _distance(week: int, rows: Array[Dictionary]) -> String:
 	return "date"
 
 
-static func offer(pid: String, week: int) -> String:
+static func offer(pid: String, week: int, include_prints:=true) -> String:
 	if week<4 or week%4!=0 or week>=K.FLOW.last_turn() or pid not in PEOPLE: return ""
 	var channel := V.channel(pid,week)
 	if channel=="": return ""
@@ -94,6 +100,11 @@ static func offer(pid: String, week: int) -> String:
 	if pid=="hyunsu" and week<=24: return ""
 	if pid=="jaehyuk" and week<=48: return ""
 	if pid=="sangchul" and (week<=48 or GameState.flags.get("arc_sangchul_year3_seen",false)): return ""
+	# The reunion and calls from elsewhere own their month. An unanswered
+	# print can wait, and a deferred local invitation remains available.
+	if include_prints and channel=="local" and pid in ["jiyeon","daeun"]:
+		var invitation:=TRAILS.invitation(pid,week)
+		if invitation!="": return invitation
 	var page := pid
 	if channel=="phone" and pid in ["daeun","hyunsu","jaehyuk","sangchul"]: page += "Phone"
 	if channel=="care": page="care"
@@ -111,10 +122,14 @@ static func roster(week: int) -> Array[String]:
 
 
 static func replies(page: String) -> Array:
+	if TRAILS.route_of("daeun",page)>=0 or TRAILS.route_of("jiyeon",page)>=0: return TRAILS.PRINTS
 	return REPLIES.get(page,[page])
 
 
 static func lead(page: String, week: int) -> String:
+	for person in ["daeun","jiyeon"]:
+		var route:=TRAILS.route_of(person,page)
+		if route>=0: return TRAILS.voice(person,route,"letter")
 	if page not in REPLIES: return line("ask"+page)
 	var rows := history("jiyeon",week-4)
 	var last: String = "" if rows.is_empty() else rows.back().action
@@ -135,7 +150,8 @@ static func memory(ending := false) -> String:
 
 
 static func commit(pid: String, page: String, action: String, week: int) -> bool:
-	if page=="" or not K.can_spend(week) or offer(pid,week)!=page or action not in replies(page):
+	var is_print:=TRAILS.route_of(pid,page)>=0
+	if page=="" or not K.can_spend(week) or offer(pid,week,is_print)!=page or action not in replies(page):
 		return false
 	var amount: int = COST.get(action,0)
 	if GameState.get_available_cash()<amount: return false
@@ -144,6 +160,7 @@ static func commit(pid: String, page: String, action: String, week: int) -> bool
 	if not next.has(key): next[key]={}
 	if not next[key] is Dictionary or next[key].has(pid): return false
 	next[key][pid] = {"page":page,"action":action}
+	if pid in K.STYLES: next[key][pid]["look"] = K.outing_look(pid,week)
 	var counts := GameState.contact_counts.duplicate()
 	var last := GameState.last_contact_turn.duplicate()
 	GameState.note_contact(pid)

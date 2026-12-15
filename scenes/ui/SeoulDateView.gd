@@ -149,8 +149,7 @@ func _start(focus: String="mine") -> void:
 		closed.emit()
 		return
 	_base("intro")
-	var look:=K.selected(pid)
-	if DAY.season(week)==3 and not K.state().has(pid): look=pid+"_first_snow"
+	var look:=K.outing_look(pid,week)
 	_portrait(look)
 	legend.text=CITY.M.line(pid)+"   ·   "+K.line(look)
 	_label(MODEL.t(pid),29,PAPER,true)

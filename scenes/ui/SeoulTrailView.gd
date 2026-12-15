@@ -237,8 +237,7 @@ func _speech(text: String, live: bool) -> void:
 	var parent:=column
 	if live and pid!="":
 		var row:=_row()
-		var look:=K.selected(pid)
-		if T.M.season(week)=="steam" and not K.state().has(pid): look=pid+"_first_snow"
+		var look:=K.outing_look(pid,week)
 		var face:=_art(row,ImageRegistry.load_texture(ImageRegistry.get_portrait_for_turn(look,week)))
 		face.custom_minimum_size=Vector2(122,175)
 		face.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_CENTERED
@@ -310,6 +309,7 @@ func _open_print(row: Dictionary,archive: bool,live:=false) -> void:
 	var i: int=row.route
 	var records:=T.pages(person,i,week)
 	var paired:=records.size()==2
+	var reply:=T.note(person,i,week)
 	_reset("print")
 	_sound(-1 if not live else T.ROUTES[i][side+1])
 	_text_at(T.t("made" if paired else "title")+"      /      "+A.who(person),9,25,GOLD,true)
@@ -317,7 +317,8 @@ func _open_print(row: Dictionary,archive: bool,live:=false) -> void:
 	for j in records.size():
 		var pic:=records[j]
 		var rect:=Rect2(333*j,406,315,261) if paired else Rect2(0,394,648,309)
-		_card(T.image(i,pic.side,pic.week),rect,A.date(pic.week)+"   ·   "+T.address(i,pic.side))
+		var mark: String="✓   " if reply.get("side")==pic.side else ""
+		_card(T.image(i,pic.side,pic.week),rect,mark+A.date(pic.week)+"   ·   "+T.address(i,pic.side))
 	_words(column,T.t(str(i)+"name"),28,PAPER,true)
 	_words(column,T.address(i,-1)+"    →    "+T.address(i,side),18,GOLD)
 	var phrase:=T.voice(person,i,str(side))
@@ -335,7 +336,12 @@ func _open_print(row: Dictionary,archive: bool,live:=false) -> void:
 	var rows:Array=[]
 	if paired:
 		var suffix: String="end" if person=="" else "end"+str(records.back().side)
-		_words(column,T.voice(person,i,suffix),18,DIM)
+		if reply.is_empty() or reply.side!=side:
+			_words(column,T.voice(person,i,suffix),18,DIM)
+		else:
+			var label:=A.date(reply.week)+"    /    "+T.t("letterTitle")
+			_words(column,label,17,GOLD,true)
+			_words(column,T.voice(person,i,"note"+str(reply.side)),18,PAPER)
 		var mounted:=T.display(week)==records
 		rows.append([_button("pin",A.line("remove" if mounted else "pin"),_pin,not mounted)])
 	elif not archive:

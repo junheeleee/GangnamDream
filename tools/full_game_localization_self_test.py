@@ -367,6 +367,9 @@ class ExchangeTests(unittest.TestCase):
         import holdem_tutorial_ui as holdem
         import story_demo_localization_audit as public
 
+        # These fixtures replace the entire UI map. Keep the unrelated
+        # required speaker labels so failures isolate the coda mutations.
+        actual = {**ja.DIALOGUE_NAMEPLATES[language], **actual}
         leaves = [tool.Leaf("ui", f"후일담 시험 {index}", "systems/EndingSystem.gd",
                             (f"후일담 시험 {index}",), f"후일담 시험 {index}", "ui_ending_coda")
                   for index in range(8)]
@@ -5013,7 +5016,7 @@ class ExchangeTests(unittest.TestCase):
                         patch.object(zh, "_story_demo_exclusive_ui_pairs", return_value=({}, [])), \
                         patch.object(zh, "validate_text", wraps=zh.validate_text) as validate:
                     result = zh.static_ui_coverage(locale, {"merged_pairs": {}}, True,
-                                                   actual_override={source: target})
+                                                   actual_override={**zh.DIALOGUE_NAMEPLATES[locale], source: target})
                 validate.assert_called_once_with(locale, leaf.id, source, target)
                 self.assertEqual(bool(result[-1]), target != normals[0])
                 self.assertTrue(all(error.startswith(f"{locale}:{alias}: ") for error in result[-1]))
@@ -5086,7 +5089,7 @@ class ExchangeTests(unittest.TestCase):
                     patch.object(zh, "validate_text", wraps=zh.validate_text) as validate:
                 result = zh.static_ui_coverage(
                     locale, {"merged_pairs": {}}, True,
-                    actual_override={context_id if context else source: target},
+                    actual_override={**zh.DIALOGUE_NAMEPLATES[locale], context_id if context else source: target},
                 )
             canonical = tool.Leaf("ui", source, "runtime:static_ui", (source,),
                                   source, "ui_static_context").id

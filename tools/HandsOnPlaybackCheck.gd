@@ -13,7 +13,59 @@ func _ready() -> void:
 		push_error("HANDS_ON_CHECK_FAIL isolated bootstrap required")
 		get_tree().quit(1)
 		return
+	var suite:=OS.get_environment("HANDS_ON_QA_ACTIVITY")
+	if suite!="":
+		call_deferred("_activity",suite)
+		return
 	call_deferred("_run")
+
+
+# Work shifts and the room do not live inside StoryMode. Observe a real pad
+# press while each control is visible, in addition to its own gameplay checks.
+var _surfaces: Array[WeakRef]=[]
+var _reported: Dictionary={}
+
+
+func _activity(suite: String) -> void:
+	if suite not in ["ChapterStoryCheck","DispatchCrewCheck","SeoulTrailsCheck",
+			"SeoulDateCheck","SeoulLocalsCheck","SeoulFairCheck"]:
+		get_tree().quit(1)
+		return
+	get_tree().node_added.connect(_watch_control)
+	get_window().window_input.connect(_pad_press)
+	var scene:=load("res://tools/"+suite+".tscn") as PackedScene
+	add_child(scene.instantiate())
+
+
+func _watch_control(node: Node) -> void:
+	if not node is Control or node.get_script()==null: return
+	var path:=str(node.get_script().resource_path)
+	if path.begins_with("res://scenes/ui/"):
+		_surfaces.append(weakref(node))
+
+
+func _pad_press(event: InputEvent) -> void:
+	if not event is InputEventJoypadButton or not event.pressed: return
+	for i in range(_surfaces.size()-1,-1,-1):
+		var widget:=_surfaces[i].get_ref() as Control
+		if widget==null:
+			_surfaces.remove_at(i)
+			continue
+		if not widget.is_visible_in_tree(): continue
+		var path:=str(widget.get_script().resource_path)
+		_report_surface(path)
+		# The dispatch board is painted by WorkShift. It has no node.
+		if path=="res://scenes/ui/WorkShift.gd":
+			var board: Variant=widget.get("board")
+			if board!=null: _report_surface(board.get_script().resource_path)
+		else:
+			_surfaces.remove_at(i)
+
+
+func _report_surface(path: String) -> void:
+	if _reported.has(path): return
+	_reported[path]=true
+	print("HANDS_ON_ACTIVITY ",path.trim_prefix("res://"))
 
 
 func _run() -> void:

@@ -22,6 +22,52 @@ HOVER_FOCUS_ONLY = re.compile(
     r"\1\t\t\2\.grab_focus\(\)\n\1\)$"
 )
 
+# Each suite operates the real view. Check the suite result and the paths
+# observed during controller input, never just subtract non-story filenames.
+ACTIVITIES = {
+    "ChapterStoryCheck": ("CHAPTER_STORY_TEST failures=0", ("WorkShift", "ServiceShift")),
+    "DispatchCrewCheck": ("DISPATCH_CREW_OK", ("DispatchBoard",)),
+    "SeoulTrailsCheck": ("TRAIL_CHECK_OK", ("EveningRoom", "SeoulGuide", "SeoulTrailView")),
+    "SeoulDateCheck": ("DATE_CHECK_OK", ("SeoulDateView",)),
+    "SeoulLocalsCheck": ("LOCALS_CHECK_OK", ("SeoulAlley",)),
+    "SeoulFairCheck": ("FAIR_CHECK_OK", ("SeoulFair",)),
+}
+
+
+def activity_widgets(godot, suite):
+    marker, names = ACTIVITIES[suite]
+    expected = {f"scenes/ui/{name}.gd" for name in names}
+    namespace = "GangnamDream_StoryNameplateQA_" + uuid.uuid4().hex
+    env = dict(os.environ, STORY_NAMEPLATE_QA_NAMESPACE=namespace,
+               HANDS_ON_QA_ACTIVITY=suite, VISIT_SHOTS="")
+    # The alley sweep swaps ambience on every visit. Its teardown waits
+    # for audio mix boundaries, which a simulated clock can outrun.
+    clock = [] if suite == "SeoulLocalsCheck" else ["--fixed-fps", "60"]
+    with tempfile.TemporaryDirectory() as directory:
+        log = Path(directory) / "engine.log"
+        result = subprocess.run(
+            [godot, "--headless", *clock, "--quit-after", "48000",
+             "--path", str(ROOT), "--log-file", str(log),
+             "--script", "res://tools/StoryNameplateBootstrap.gd", "--scene",
+             "res://tools/HandsOnPlaybackCheck.tscn"], env=env, text=True,
+            stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=360)
+        match = re.search(r"(?m)^STORY_NAMEPLATE_PRE_AUTOLOAD_USER_DIR=(.+)$", result.stdout)
+        if not match or Path(match[1]).name != namespace:
+            raise RuntimeError(f"{suite} isolation missing")
+        for text in (result.stdout, log.read_text()):
+            seen = set(re.findall(r"(?m)^HANDS_ON_ACTIVITY (\S+)$", text))
+            if (result.returncode or not re.search(r"(?m)^" + re.escape(marker) + r"(?:\s|$)", text)
+                    or re.search(r"(?m)^ERROR:|SCRIPT ERROR|Parse Error|Compile Error", text)
+                    or not expected <= seen):
+                print(text[-2200:], file=sys.stderr)
+                raise RuntimeError(f"{suite} failed or pad coverage missing {expected - seen}")
+        owned = Path(match[1])
+        if owned.is_absolute() and not owned.is_symlink() and owned.is_dir():
+            shutil.rmtree(owned)
+        print(f"HANDS_ON_ACTIVITY_OK {suite} widgets={len(expected)}", flush=True)
+        return expected
+
+
 def main():
     rows = json.loads((ROOT / "content/meta/hands_on_beats.json").read_text())
     expected = Counter()
@@ -48,7 +94,7 @@ def main():
     namespace = "GangnamDream_StoryNameplateQA_" + uuid.uuid4().hex
     env = dict(os.environ, STORY_NAMEPLATE_QA_NAMESPACE=namespace,
                HANDS_ON_QA_LANGUAGE="ko", HANDS_ON_QA_DEVICE="pad",
-               HANDS_ON_QA_CHAPTER="0", HANDS_ON_QA_ROW="")
+               HANDS_ON_QA_CHAPTER="0", HANDS_ON_QA_ROW="", HANDS_ON_QA_ACTIVITY="")
     with tempfile.TemporaryDirectory() as directory:
         log = Path(directory) / "engine.log"
         result = subprocess.run(
@@ -62,6 +108,9 @@ def main():
         actual = Counter(re.findall(r"(?m)^HANDS_ON_ROW ko pad (\S+) event=(\S+) choice=(\d+)$", output))
         seen = set(re.findall(r"(?m)^HANDS_ON_WIDGET (\S+)$", output))
         marker = f"HANDS_ON_CHECK_OK cases={sum(expected.values())} devices=pad locales=1 chapter=0"
+        if not result.returncode and not issues and marker in output and actual == expected:
+            for suite in ACTIVITIES:
+                seen.update(activity_widgets(godot, suite))
         if result.returncode or issues or marker not in output or actual != expected or seen != widgets:
             print(output[-3000:], file=sys.stderr)
             raise RuntimeError(f"Missing cases {expected-actual}, unexpected {actual-expected}, "

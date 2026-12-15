@@ -220,6 +220,177 @@ func _browse_trails(person: String) -> void:
 	await get_tree().process_frame
 
 
+func _letter_setup(person: String) -> void:
+	_fresh()
+	if person=="jiyeon":
+		_start()
+		_pick(193,SV.RETURN,0)
+	else:
+		GameState.flags.daeun_romance_started=true
+
+
+func _letter_checks() -> void:
+	_letter_setup("daeun")
+	_close(200)
+	_expect(WALLET.outing_look("daeun",200)=="daeun_first_snow","winter default")
+	_expect(not WALLET.owned("daeun","daeun_first_snow"),"loaned coat")
+	_expect(WALLET.choose("daeun","daeun_hometown_warm") and WALLET.outing_look("daeun",200)=="daeun_hometown_warm","explicit outfit in winter")
+	_expect(TRAIL.new("daeun",200,0,1).commit(true),"first negative")
+	_close(204)
+	_expect(TRAIL.invitation("daeun",204)=="","single print")
+	_expect(TRAIL.new("daeun",204,0,0).commit(true),"complete")
+	_expect(TRAIL.invitation("daeun",204)=="","same month")
+	_close(208)
+	var offer:=TRAIL.prompt("daeun",0)
+	_expect(MV.offer("daeun",208)==offer,"new contact")
+	_expect(MV.offer("daeun",208,false)=="daeun","local contact remains available")
+	GameState.flags.arc_daeun_hometown_1_seen=true
+	_expect(not MV.commit("daeun",offer,"print0",208),"away")
+	GameState.flags.erase("arc_daeun_hometown_1_seen")
+	_expect(not MV.commit("daeun",offer,"print7",208),"unknown action")
+	_expect(not MV.commit("jiyeon",offer,"print0",208),"cross partner")
+	MetaProgression.data[WALLET.KEY]["bought"]=["daeun_office"]
+	_expect(WALLET.choose("daeun","daeun_office") and WALLET.outing_look("daeun",208)=="daeun_office","picked blouse")
+	_expect(MV.commit("daeun",offer,"print1",208),"reply")
+	_expect(WALLET.choose("daeun","daeun_hometown_warm"),"change afterwards")
+	_expect(not MV.commit("daeun",offer,"print0",208),"replace")
+	_expect(SaveManager.load_game(0),"load reply")
+	_expect(TRAIL.note("daeun",0,204).is_empty(),"future")
+	_close(232)
+	_expect(SaveManager.autosave() and SaveManager.load_game(0),"later reload")
+	_expect(MV.history("daeun",232)[0].look=="daeun_office" and WALLET.outing_look("daeun",232)=="daeun_hometown_warm","dated outfit")
+	var result:=TRAIL.note("daeun",0,232)
+	_expect(result=={"side":1,"week":208,"taken":200},"restored after 24 weeks")
+	_expect(MV.offer("daeun",232)=="daeun","other conversation")
+	_expect(TRAIL.epilogue("daeun")==TRAIL.voice("daeun",0,"later1"),"remember choice")
+	var contact: Dictionary=GameState.flags[MV.BOOK]["208"].duplicate(true)
+	for bad in ["daeun_smile","jiyeon_warm","res://image.png",45,null]:
+		var old:=contact.duplicate(true)
+		if bad==null: old.daeun.erase("look")
+		else: old.daeun.look=bad
+		GameState.flags[MV.BOOK]={"208":old}
+		_expect(MV.history("daeun",232)[0].look=="daeun_hometown_warm","legacy or invalid outfit")
+	GameState.flags[MV.BOOK]={"204":contact,"212":{"daeun":{"page":offer,"action":"print9"}}}
+	_expect(MV.history("daeun",232).is_empty() and TRAIL.note("daeun",0,232).is_empty(),"invalid chronology")
+	GameState.flags[MV.BOOK]={"208":contact,"212":contact}
+	_expect(MV.history("daeun",232).size()==1,"duplicate reply")
+	GameState.flags[TRAIL.KEY][TRAIL.key("daeun",1,0)]=[224,0]
+	GameState.flags[TRAIL.KEY][TRAIL.key("daeun",1,1)]=[232,0]
+	_expect(TRAIL.epilogue("daeun")==TRAIL.voice("daeun",0,"later1"),"later unanswered trip")
+	_expect(TRAIL.pin("daeun",1,232) and TRAIL.epilogue("daeun")==TRAIL.voice("daeun",1,"end1"),"pinned priority")
+	GameState.flags.daeun_divorced=true
+	_expect(MV.history("daeun",232)[0].look=="daeun_office","past keeps original clothes")
+	_expect(MV.offer("daeun",232)=="" and TRAIL.epilogue("daeun")=="" and not TRAIL.note("daeun",0,232).is_empty(),"private record")
+	_letter_setup("daeun")
+	_close(208)
+	GameState.flags[TRAIL.KEY]={"daeun/0/0":[200,0],"daeun/0/1":[204,0]}
+	_expect(MV.commit("daeun","daeun","daeun",208),"regular instead")
+	_expect(not MV.commit("daeun",offer,"print0",208),"no second reply")
+	_close(212)
+	_expect(MV.offer("daeun",212)==offer,"deferred print")
+	_start()
+	_close(168)
+	_expect(MV.offer("jiyeon",168)=="sound","Busan invitation")
+	print("TRAIL_LETTERS_SAVE_OK 24w")
+
+
+func _letter_view(node: Node, tag: String, capture: bool, look: String = "") -> void:
+	if tag.ends_with("_choose") or tag.ends_with("_preview") or tag.ends_with("_note"):
+		var icon:=node.find_child("LetterPortrait",true,false) as TextureRect
+		var image:=ImageRegistry.load_texture(ImageRegistry.get_portrait_for_turn(look,208))
+		_expect(icon!=null and icon.texture is AtlasTexture and icon.texture.atlas==image and image!=null,"outing portrait "+tag)
+	if capture:
+		await _view(node,tag)
+		return
+	for tick in 3: await get_tree().process_frame
+	_bounds(node)
+	shots+=1
+
+
+func _letters(person: String) -> void:
+	_letter_setup(person)
+	var room:=_room(208)
+	for i in 6:
+		for arm in 2:
+			var entries: Dictionary={}
+			entries[TRAIL.key(person,i,1)]=[200,0]
+			entries[TRAIL.key(person,i,0)]=[204,0]
+			GameState.flags[TRAIL.KEY]=entries
+			GameState.flags.erase(MV.BOOK)
+			var page:=TRAIL.prompt(person,i)
+			_expect(MV.offer(person,208)==page,"letter "+page)
+			var selected: String=TRAIL.PRINTS[arm]
+			var cash:=float(GameState.money)
+			var calls:=int(GameState.contact_counts.get(person,0))
+			var pad:=i==0 and arm==0
+			var bespoke:=i==5 and arm==1
+			var look:="daeun_hometown_warm" if person=="daeun" else "jiyeon_warm"
+			if bespoke:
+				look="daeun_office" if person=="daeun" else "jiyeon_narrow_room"
+				MetaProgression.data[WALLET.KEY]={"bought":[look]}
+				_expect(WALLET.choose(person,look),"change for letter")
+			var take:=i==2 and arm==1 or i==3 and arm==0 or bespoke and LocaleManager.language=="ko"
+			var tag:=person+str(i)+str(arm)
+			if pad:
+				room._home()
+				room.items.contacts.pressed.emit()
+				room.items[person].pressed.emit()
+			else: room._thread(person)
+			await _letter_view(room,tag+"_choose",take,look)
+			_expect(room.items.has(selected) and room.items.print1.has_focus(),"first photo in time")
+			if not room.items.has(selected): continue
+			if pad:
+				room.items.otherPlans.pressed.emit()
+				_expect(room.items.has("goPrint"),"regular route")
+				room.items.goPrint.pressed.emit()
+				await _tap_pad(JOY_BUTTON_DPAD_DOWN)
+				_expect(room.items.print0.has_focus(),"navigate")
+				await _tap_pad(JOY_BUTTON_A)
+				_expect(room.page=="confirmPrint","preview")
+				room.print_ready_ms=Time.get_ticks_msec()+5000
+				await _tap_pad(JOY_BUTTON_A)
+				_expect(room.page=="confirmPrint" and MV.history(person,208).is_empty(),"fast confirm")
+				await _tap_pad(JOY_BUTTON_B)
+				_expect(room.page=="thread" and room.items.print0.has_focus() and MV.history(person,208).is_empty(),"cancel")
+			room.items[selected].pressed.emit()
+			await _letter_view(room,tag+"_preview",take,look)
+			if pad:
+				room.print_ready_ms=0
+				await _tap_pad(JOY_BUTTON_A)
+			else: room.items.sendPrint.pressed.emit()
+			if bespoke:
+				_expect(WALLET.choose(person,WALLET.styles(person)[0]),"switch after reply")
+				room._thread(person,0)
+			await _letter_view(room,tag+"_note",take,look)
+			var reply:=TRAIL.note(person,i,208)
+			_expect(reply.get("side")==arm and reply.get("taken")== (204 if arm==0 else 200),"selected photo")
+			_expect(MV.offer(person,208)=="" and GameState.money==cash and GameState.turn==209,"no expense")
+			_expect(int(GameState.contact_counts.get(person,0))==calls+1,"one message")
+			var parent:=VBoxContainer.new()
+			mg._ending_cast_epilogue(parent,"ordinary_life",true)
+			var found:=false
+			for label in parent.find_children("*","Label",true,false):
+				if label.text==TRAIL.voice(person,i,"later"+str(arm)): found=true
+			parent.free()
+			_expect(found,"chosen ending "+tag)
+			if pad:
+				_expect(TRAIL.pin(person,i,208),"keep")
+				room._home()
+				await _letter_view(room,person+"_desk",true)
+				_expect(TRAIL.pin(person,i,208),"remove")
+			room._past_trips()
+			var album:=room.get_child(-1) as SCREEN
+			if arm==1: album.items.next.pressed.emit()
+			await _letter_view(room,tag+"_album",take)
+			var line:=TRAIL.voice(person,i,"note"+str(arm))
+			_expect(album.current.side==arm and album.column.find_children("*","Label",true,false).any(func(l): return l.text==line),"chosen note")
+			album.items.next.pressed.emit()
+			_expect(not album.column.find_children("*","Label",true,false).any(func(l): return l.text==line),"note on other photo")
+			room._home()
+	room.queue_free()
+	await get_tree().process_frame
+
+
 func _ready() -> void:
 	var qa:=OS.get_environment("STORY_NAMEPLATE_QA_NAMESPACE")
 	if not qa.begins_with("GangnamDream_StoryNameplateQA_") or OS.get_user_data_dir().get_file()!=qa:
@@ -240,6 +411,12 @@ func _ready() -> void:
 		for person in BOOK.PEOPLE: await _browse_trails(person)
 		print("TRAIL_UI ",lang," ",shots)
 	_expect(shots==515,"coverage")
+	_letter_checks()
+	for lang in LANGS:
+		LocaleManager.set_language(lang)
+		for pid in ["daeun","jiyeon"]: await _letters(pid)
+		print("TRAIL_LETTERS_UI ",lang," ",shots)
+	_expect(shots==1005,"letters coverage")
 	_failures.append_array(fixture._failures)
 	fixture.free()
 	mg.free()

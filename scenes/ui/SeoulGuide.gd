@@ -813,11 +813,7 @@ func _out(id: String, pid := "") -> void:
 		var face := _art(row,"")
 		face.custom_minimum_size = Vector2(114,161)
 		face.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		# Use the story coat for a winter outing until the player picks a look.
-		# This never grants the matching item in the couple's wardrobe.
-		var look := K.selected(pid)
-		if M.season(week) == "steam" and not K.state().has(pid):
-			look = pid+"_first_snow"
+		var look := K.outing_look(pid,week)
 		face.texture = ImageRegistry.load_texture(ImageRegistry.get_portrait_for_turn(look,week))
 		var words := VBoxContainer.new()
 		words.size_flags_horizontal = SIZE_EXPAND_FILL

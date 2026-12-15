@@ -14,6 +14,7 @@
 
 ERROR가 하나라도 있으면 exit code 1.  WARNING은 통과(코드 0)하되 보고만 한다.
 """
+import ast
 import json, os, re, sys, glob
 from pathlib import Path
 
@@ -92,6 +93,24 @@ CAST_WRAP_RE  = re.compile(r'^\s*(str|int|float|bool|String|StringName)\s*\(')
 # 배열 리터럴을 바로 인덱싱 → Variant ( var x := [...][i] )
 INFER_LIT_IDX = re.compile(r':=\s*\[.*\]\s*\[')
 
+# Only a direct call with a declared, concrete return type is safe here.
+# In f(d.get(...)).get(...) the outer result is still a Variant.
+TYPED_RETURN = re.compile(
+    r"^(?:static[ \t]+)?func[ \t]+(\w+)\([^\n]*\)[ \t]*->[ \t]*(\w+)[ \t]*:", re.M
+)
+
+
+def typed_local_call(rhs, typed_returns):
+    # This conservative subset of GDScript also parses as a Python
+    # expression. When syntax differs, keep the original warning.
+    try:
+        expr = ast.parse(rhs.strip(), mode="eval").body
+    except (ValueError, SyntaxError, RecursionError):
+        return False
+    return (isinstance(expr, ast.Call) and isinstance(expr.func, ast.Name)
+            and expr.func.id in typed_returns)
+
+
 def check_gdscript():
     gd_files = []
     for d in GD_DIRS:
@@ -111,6 +130,8 @@ def check_gdscript():
             % (rel(f), ln_no, ref))
 
     for f, t in per_file_text.items():
+        typed_returns = {name for name, result in TYPED_RETURN.findall(t)
+                         if result not in {"Variant", "void"}}
         file_defs = set(re.findall(r'^func\s+(_?\w+)', t, re.M))
         for ln_no, line in enumerate(t.splitlines(), 1):
             for pat in DISPATCH_PATTERNS:
@@ -123,7 +144,8 @@ def check_gdscript():
             mi = INFER_RHS_RE.search(line)
             if mi:
                 rhs = mi.group(1)
-                bad = (".get(" in rhs and not CAST_WRAP_RE.match(rhs)) \
+                bad = (".get(" in rhs and not CAST_WRAP_RE.match(rhs)
+                       and not typed_local_call(rhs, typed_returns)) \
                       or INFER_LIT_IDX.search(line) is not None
                 if bad:
                     err('%s:%d  := 가 Variant(.get()/배열인덱싱)를 추론 → "경고=에러"로 컴파일 실패(게임 안 켜짐). 명시적 타입 지정(: String 등).  %s'
@@ -712,7 +734,7 @@ CAST_EFFECT_KEYS = {"affinity", "stage", "met", "flags"}
 # 이벤트 루트에서 허용되는 키 (스키마)
 EVENT_ROOT_KEYS = {"id", "title", "description", "category", "rarity", "weight",
                    "hidden", "conditions", "tags", "cooldown", "choices",
-                   "portrait", "portrait_if_known", "portrait_cut", "portrait_reveal_paragraph", "background", "paragraph_backgrounds", "cg", "cg_if_known", "cg_reveal_paragraph", "speaker", "one_time", "_file",
+                   "portrait", "portrait_if_known", "portrait_cut", "portrait_reveal_paragraph", "background", "bg_focus", "paragraph_backgrounds", "cg", "cg_if_known", "cg_reveal_paragraph", "speaker", "one_time", "_file",
                    "result_cg", "result_cg_reveal_paragraph", "result_background",
                    "timed", "timer_seconds",
                    "description_orthodox", "description_unorthodox",

@@ -123,7 +123,7 @@ func _position(control: Control, left: float, top: float, right: float, bottom: 
 	control.offset_bottom = 0
 
 
-func _card(title: String, wide := false) -> VBoxContainer:
+func _card(title: String, wide := false, date_line := "") -> VBoxContainer:
 	var center := CenterContainer.new()
 	add_child(center)
 	_position(center,.485 if wide else .545,0,.995,1)
@@ -134,7 +134,7 @@ func _card(title: String, wide := false) -> VBoxContainer:
 	stack.custom_minimum_size.x = 510 if wide else 452
 	stack.add_theme_constant_override("separation",12)
 	backdrop.add_child(stack)
-	_text(stack,stamp,18,GOLD)
+	_text(stack,stamp if date_line=="" else date_line,18,GOLD)
 	_text(stack,title,32,TEXT,true)
 	return stack
 
@@ -189,10 +189,12 @@ func _home() -> void:
 
 
 const CONTACTS := preload("res://systems/MonthVisits.gd")
-const CONTACT_FACES := {"jiyeon":"jiyeon_warm","daeun":"daeun_smile","jaehyuk":"jaehyuk_charisma",
+const CONTACT_FACES := {"jaehyuk":"jaehyuk_charisma",
 	"father":"father_normal","sangchul":"sangchul_serious","hyunsu":"hyunsu_normal","minseo":"minseo_normal"}
 var phone_start := 0
 var phone_person := ""
+var print_focus := ""
+var print_ready_ms:=0
 
 
 func _contact_name(pid: String) -> String:
@@ -214,8 +216,11 @@ func _contacts(start := 0) -> void:
 	var first := ids[phone_start]
 	for i in range(phone_start,mini(phone_start+5,ids.size())):
 		var pid: String = ids[i]
-		var active := CONTACTS.offer(pid,week)!=""
-		var caption := _contact_name(pid)+"    ·    "+CONTACTS.line(K.VISITS.channel(pid,week) if active else "past")
+		var offer:=CONTACTS.offer(pid,week)
+		var active:=offer!=""
+		var detail:=CONTACTS.line(K.VISITS.channel(pid,week) if active else "past")
+		if TRAILS.route_of(pid,offer)>=0: detail=TRAILS.t("letterTitle")
+		var caption:=_contact_name(pid)+"    ·    "+detail
 		_button(box,pid,caption,_thread.bind(pid),active)
 	if ids.size()>5:
 		var nav := _row(box)
@@ -227,7 +232,7 @@ func _contacts(start := 0) -> void:
 	_focus(phone_person if items.has(phone_person) else first)
 
 
-func _contact_face(pid: String, label: String, at: int, arrived := false) -> void:
+func _contact_face(look_id: String, label: String, at: int, arrived := false) -> void:
 	# A framed contact photo, never a full-body visitor in Minjun's room.
 	var frame := PanelContainer.new()
 	UIStyle.beat_panel(frame,Color(BRAND.INK,.96),Vector4(16,16,16,16))
@@ -236,22 +241,83 @@ func _contact_face(pid: String, label: String, at: int, arrived := false) -> voi
 	var stack := VBoxContainer.new()
 	frame.add_child(stack)
 	var image: Texture2D
-	if arrived or pid in ["mentor","jaewon"]:
+	if arrived or look_id in ["mentor","jaewon"]:
 		image = ImageRegistry.load_texture(ImageRegistry.get_background("ktx_window" if arrived else "current_housing"))
 	else:
-		var id: String = CONTACT_FACES.get(pid,pid)
-		if pid in ["daeun","jiyeon"] and K.partner(week)==pid and at==week: id=K.selected(pid)
-		image = ImageRegistry.load_texture(ImageRegistry.get_portrait_for_turn(id,at))
+		image = ImageRegistry.load_texture(ImageRegistry.get_portrait_for_turn(look_id,at))
 	var face := _picture(stack,image)
 	face.size_flags_vertical=SIZE_EXPAND_FILL
 	if arrived: face.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	_text(stack,label,19,GOLD,true).horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 
 
-func _thread(pid: String, index := -1, confirm := "") -> void:
+func _show_snapshot(photo: TextureRect, caption: Label, quote: Label, row: Dictionary) -> void:
+	photo.texture=TRAILS.image(row.route,row.side,row.week)
+	caption.text=TRAILS.address(row.route,row.side)+"     ·     "+ALBUM.date(row.week)
+	quote.text=TRAILS.voice(row.pid,row.route,str(row.side))
+
+
+func _letter_page(box: VBoxContainer, pid: String, look_id: String, route: int, at: int, saved: bool, act: String, index: int) -> String:
+	var sheet:=_photo_panel(self,BRAND.PAPER,16)
+	_position(sheet,.046,.133,.467,.867)
+	var print_stack:=VBoxContainer.new()
+	sheet.add_child(print_stack)
+	UIStyle.override_constant(print_stack,"separation",10)
+	var photo:=_picture(print_stack,null)
+	photo.name="SelectedPrint"
+	photo.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	photo.size_flags_vertical=SIZE_EXPAND_FILL
+	var caption:=_text(print_stack,"",19,BRAND.INK_HEX,true)
+	caption.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	var quote:=_text(print_stack,"",19,BRAND.INK_HEX)
+	quote.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
+	var heading:=_row(box)
+	# Framed contact icon, never a second person standing in the bedroom.
+	var portrait:=AtlasTexture.new()
+	portrait.atlas=ImageRegistry.load_texture(ImageRegistry.get_portrait_for_turn(look_id,at))
+	var size_px:=portrait.atlas.get_size()
+	portrait.region=Rect2(size_px.x*.16,0,size_px.x*.68,size_px.y*.58)
+	var face:=_picture(heading,portrait)
+	face.name="LetterPortrait"
+	face.custom_minimum_size=Vector2(114,142)
+	var words:=VBoxContainer.new()
+	words.size_flags_horizontal=SIZE_EXPAND_FILL
+	words.alignment=BoxContainer.ALIGNMENT_CENTER
+	heading.add_child(words)
+	var prompt:=TRAILS.prompt(pid,route)
+	_text(words,TRAILS.address(route,-1)+"    /    "+TRAILS.t(str(route)+"name"),17,GOLD,true)
+	_text(words,CONTACTS.lead(prompt,at),21,TEXT)
+	if act!="":
+		var arm:=TRAILS.PRINTS.find(act)
+		_show_snapshot(photo,caption,quote,TRAILS.read(pid,route,arm,at))
+		if saved:
+			var paper:=_photo_panel(box,BRAND.PAPER,18)
+			var stack:=VBoxContainer.new()
+			paper.add_child(stack)
+			_text(stack,TRAILS.voice(pid,route,"note"+str(arm)),22,BRAND.INK_HEX)
+			_text(stack,"—  "+ALBUM.who(pid),17,BRAND.INK_HEX,true).horizontal_alignment=HORIZONTAL_ALIGNMENT_RIGHT
+			return "back"
+		_text(box,TRAILS.t("onePrint"),19,MUTED)
+		_button(box,"sendPrint",TRAILS.t("choosePrint")+"    ·    "+TRAILS.address(route,arm),_send.bind(pid,prompt,act),true)
+		hint=_text(box,"",18,GOLD)
+		hint.hide()
+		return "sendPrint"
+	var pair:=TRAILS.pages(pid,route,at)
+	_show_snapshot(photo,caption,quote,pair[0])
+	for row in pair:
+		var action: String=TRAILS.PRINTS[row.side]
+		var title:=TRAILS.address(route,row.side)+"     ·     "+ALBUM.date(row.week)
+		var btn:=_button(box,action,title,_thread.bind(pid,index,action))
+		btn.focus_entered.connect(_show_snapshot.bind(photo,caption,quote,row))
+	if CONTACTS.offer(pid,week,false)!="":
+		_button(box,"otherPlans",TRAILS.t("otherPlans"),_thread.bind(pid,index,"",true))
+	return TRAILS.PRINTS[pair[0].side]
+
+
+func _thread(pid: String, index := -1, confirm := "", other:=false) -> void:
 	phone_person=pid
 	var rows := CONTACTS.history(pid,week)
-	var offer := CONTACTS.offer(pid,week)
+	var offer := CONTACTS.offer(pid,week,not other)
 	if index<0: index=rows.size() if offer!="" else rows.size()-1
 	if index<0 or index>rows.size() or (index==rows.size() and offer==""):
 		_contacts(phone_start)
@@ -264,11 +330,21 @@ func _thread(pid: String, index := -1, confirm := "") -> void:
 	_begin("payVisit" if confirm!="" else "thread")
 	var label := CONTACTS.line("past" if saved else K.VISITS.channel(pid,week))
 	if saved: label+="    ·    %d.%02d" % [2026+(at-1)/48,1+(at-1)%48/4]
-	_contact_face(pid,label,at,saved and act in ["walk","desk"])
-	var box := _card(_contact_name(pid),true)
+	var route:=TRAILS.route_of(pid,prompt)
+	var look_id: String=CONTACT_FACES.get(pid,pid)
+	if pid in K.STYLES: look_id=message.look if saved else K.outing_look(pid,at)
+	if route<0: _contact_face(look_id,label,at,saved and act in ["walk","desk"])
+	var date_line:="" if route<0 else ALBUM.date(at)+"    /    "+TRAILS.t("letterTitle")
+	var box := _card(_contact_name(pid),true,date_line)
 	box.add_theme_constant_override("separation",10)
 	var focus_key := "back"
-	if saved:
+	if route>=0:
+		if not saved and confirm!="":
+			page="confirmPrint"
+			print_focus=confirm
+			print_ready_ms=Time.get_ticks_msec()+350
+		focus_key=_letter_page(box,pid,look_id,route,at,saved,act,index)
+	elif saved:
 		if prompt in CONTACTS.REPLIES:
 			_text(box,CONTACTS.line(act),19,GOLD,true)
 		else:
@@ -296,6 +372,7 @@ func _thread(pid: String, index := -1, confirm := "") -> void:
 			if cost>cash: short=true
 			elif focus_key=="back": focus_key="reply_"+key
 		hint=_text(box,CONTACTS.line("short")+"    "+LocaleManager.format_whole_won(cash) if short else "",18,GOLD)
+		if other: _button(box,"goPrint",TRAILS.t("letterTitle"),_thread.bind(pid))
 	if confirm=="" and (index>0 or saved and (index+1<rows.size() or offer!="")):
 		var nav := _row(box)
 		if index>0: _button(nav,"prev","‹  "+CONTACTS.line("older"),_thread.bind(pid,index-1))
@@ -305,8 +382,9 @@ func _thread(pid: String, index := -1, confirm := "") -> void:
 
 
 func _send(pid: String, prompt: String, action: String) -> void:
-	if page not in ["thread","payVisit"] or phone_person!=pid: return
+	if page not in ["thread","payVisit","confirmPrint"] or phone_person!=pid: return
 	if not CONTACTS.commit(pid,prompt,action,week):
+		hint.show()
 		hint.text=K.line("error")
 		return
 	AudioManager.play("ink_move",-7)
@@ -973,12 +1051,16 @@ func _desk() -> void:
 	pictures.size_flags_vertical=SIZE_EXPAND_FILL
 	if not course.is_empty():
 		var first:=course[0]
-		for cell in [first.side,-1,course[1].side]:
+		var letter:=TRAILS.note(first.pid,first.route,week)
+		var cells: Array=[first.side,-1,course[1].side]
+		if not letter.is_empty(): cells=[letter.side]
+		for cell in cells:
 			var art:=_picture(pictures,TRAILS.image(first.route,cell,first.week if cell!=course[1].side else course[1].week))
 			art.size_flags_horizontal=SIZE_EXPAND_FILL
 			art.stretch_mode=TextureRect.STRETCH_KEEP_ASPECT_COVERED
 			_border(art,K.ornament("border"))
-		var caption:=TRAILS.t("title")+"   ·   "+ALBUM.who(first.pid)
+		var heading:=TRAILS.t("title") if letter.is_empty() else TRAILS.address(first.route,letter.side)
+		var caption:=heading+"   ·   "+ALBUM.who(first.pid)
 		_text(mount,caption,16,GOLD).horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 		return
 	var entries := [row] if other.is_empty() else [row,other]
@@ -1211,6 +1293,9 @@ func _back() -> void:
 			else: _home()
 		"thread": _contacts(phone_start)
 		"payVisit": _thread(phone_person)
+		"confirmPrint":
+			_thread(phone_person)
+			if items.has(print_focus): _focus(print_focus)
 		"contacts": _home()
 		"notebooks":
 			_records()
@@ -1241,6 +1326,11 @@ func _back() -> void:
 
 func _input(event: InputEvent) -> void:
 	if not is_visible_in_tree() or page in ["travel","past_trips"]: return
+	if page=="confirmPrint":
+		var click: bool=event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_LEFT and event.pressed
+		if (click and event.double_click) or ((click or event.is_action_pressed("ui_accept",true)) and Time.get_ticks_msec()<print_ready_ms):
+			get_viewport().set_input_as_handled()
+			return
 	if event.is_action_pressed("ui_cancel"):
 		get_viewport().set_input_as_handled()
 		_back()
