@@ -35,7 +35,7 @@ func _policy_index(current: Dictionary, visible_indices: Array[int]) -> int:
 	if _venue_filter == "holdem":
 		invitations.append_array(["arc_sangchul_03_network", "holdem_first_visit"])
 		if not _holdem_path.is_empty():
-			invitations.append("holdem_regular")
+			invitations.append_array(["arc_sangchul_02_coffee", "holdem_regular"])
 	if _stretch and current.get("id") in invitations and 0 in visible_indices:
 		_policy_pick_by_occurrence[_story_occurrence_id] = 0
 		print("INVITE_ACCEPT ", GameState.turn, " ", current.id)
