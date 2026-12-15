@@ -24,11 +24,9 @@
 
 [x] [빗길·접전·주행 비교](../BALANCE.md#wet840). 본편 9회, 14마리 색상·번호표, 프라이빗석 비교 실험. 다음은 스팀덱 실기 관찰과 쌍승 사건 대조.
 
-[x] [개장 후 배당·코너](../BALANCE.md#box840). 같은 40,320경주와 새 23,040경주 비교. [패드](../INPUT_MATRIX.md#private-race-analysis) 13개 버튼·기록 부족·스틱 유지·원위치 복귀. 5언어 패드 각 288건·두 해상도, 한영 16:9 두 해상도 추가. 별도 24경주 결제와 151마리 구간·착순 일치. 다음은 실기에서 R3 진입과 600m 해설 확인.
+[x] [개장 후 배당·코너 40,320+23,040경주](../BALANCE.md#box840) · [분석실 6전·패드 13개 버튼·5언어](../INPUT_MATRIX.md#private-race-analysis).
 
-[x] [프라이빗석 분석실](../INPUT_MATRIX.md#private-race-analysis). 최근 6전·기수·마방 제보. 저장 왕복 189건 7,749시점 일치. 5언어 키보드·가상 패드·두 해상도. 다음은 실제 스팀덱에서 과거 마번과 오늘 마번 구분 검수.
-
-- [직전 실험](../BALANCE.md#wet840)과 같은 145주 이후 40,320판. 출전표에 담지 못한 당일 컨디션을 제보하고 분석용 평가는 ±4% 또는 중립으로 가정했다. 기본 두 마리의 영상과 제보로 재비교하면 인기마 방식은 10,843→11,087회, 한 마리씩 관찰한 방식은 11,530→11,565회 적중했다. 전 출전마를 비교하면 11,608회다. 자금·초대 없이 궤적을 읽은 자동 대조다. 실제 경주에는 보정이 없다.
+[~] 착수 — 인기마와 관찰의 차이, 프라이빗석 진입, 쌍승·단골·연인 회수와 5년 대조. 만지는 파일: systems/{HorseWorld,HorseRace,RaceStudy,GambleSettlement,GambleStakeLadder}.gd, scenes/{RaceTrack,ui/RaceLounge}.gd, locale/casino_visit.json, tools/{RaceTrackHiddenStatCheck,MarketPadCheck,MonthlyMarketRun,GambleSettlementCheck,GambleStakeLadderCheck}.gd, BALANCE·INPUT_MATRIX·WORK_LOG·큐·CLAUDE.
 
 ## 2026-11-27 실측
 
