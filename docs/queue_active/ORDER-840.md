@@ -22,6 +22,8 @@
 
 [x] [경마 5년·주행 판독·수동 저장 CI](../BALANCE.md#riding840). 본편 8유형 전후 16회, 같은 경주 50,880건, 별도 38,160건. 다음은 스팀덱 실기에서 코너 관찰과 마권 선택, 쌍승 사건 대조.
 
+[~] 착수 — 사용자 요청. 젖은 주로와 맞바람·선행 경쟁, 출발·접전·막판 주행 관찰과 5년 대조. 만지는 파일: systems/Horse{Race,World}.gd, scenes/{RaceTrack,ui/RaceOval}.gd, locale/casino_visit.json, tools/{RaceTrackHiddenStatCheck,MonthlyMarketRun,MarketPadCheck,ManualSaveCheck}.gd, 관련 검사, docs/{BALANCE,WORK_LOG,CODEX_QUEUE}.md, CLAUDE.md.
+
 ## 2026-11-27 실측
 
 | 활동 | 있는 깊이 | 빠진 것 |
