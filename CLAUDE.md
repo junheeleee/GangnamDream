@@ -1,8 +1,8 @@
 # CLAUDE.md — 강남드림 (Gangnam Dream)
 
-> 현재 상태를 먼저 읽는다.
-> 작업별 정본 라우팅은 [`docs/CONTEXT_INDEX.md`](docs/CONTEXT_INDEX.md), 기계 판독 계약은
-> [`docs/context_manifest.json`](docs/context_manifest.json)이 소유한다.
+> 현재 상태부터 읽는다.
+> 작업별 정본은 [`docs/CONTEXT_INDEX.md`](docs/CONTEXT_INDEX.md), 기계 판독 계약은
+> [`docs/context_manifest.json`](docs/context_manifest.json)에 있다.
 
 ## 현재 상태
 
@@ -12,7 +12,7 @@
 | 상품 정의 | **"나는 민준이다. 눈앞의 사람·돈·몸 사이에서 실제로 무엇을 할지 고르고, 흐른 시간 속에서 그 대가를 산다."** 240주를 카드 목록이 아니라 한 편의 소설·영화처럼 인과·장면·연기·전환·여운으로 겪는다. 플레이어를 구경꾼으로 부르거나 숨은 도덕 점수를 설명하지 않는다. |
 | 현재 범위 | 1턴=1주, 240주·60개월(5년). 출시 데모는 M01~M12 본편을 공유하고 W48 끝 카드 뒤 종료하며 본편에서 같은 저장을 잇는다. 옛 RC는 보존한다. 본편은 M01~M60 전체의 장면·선택·회수·정점 상승을 한 작품으로 관리한다. 저장 호환 AP 데이터·엔진 삭제 GO는 아니다. |
 | 품질 게이트 | 기존 출시 조건에 [이야기·사람/도박/투자 세 갈래](docs/DECISIONS.md#2026-11-15-정식판-세-갈래-필수--사용자-결정)와 [시스템 기준](docs/SYSTEMS_DESIGN.md) 추가. 12월 목표 철회, 새 날짜는 사용자. |
-| 최근 검증 | [첫해](docs/queue_archive/ORDER-841-FIRST-YEAR-AGENCY.md) · [1~5년 차](docs/queue_archive/ORDER-841-YEARS-1-5-CONTINUITY.md). [본편 30회](docs/queue_archive/ORDER-731-FULL-30.md). |
+| 최근 검증 | [첫해](docs/queue_archive/ORDER-841-FIRST-YEAR-AGENCY.md)·[1~5년](docs/queue_archive/ORDER-841-YEARS-1-5-CONTINUITY.md)·[30회](docs/queue_archive/ORDER-731-FULL-30.md)·[결말](docs/INPUT_MATRIX.md#e731) |
 | 바로 다음 | [다섯 번째 칸](docs/queue_active/ORDER-844.md)와 [초면](docs/queue_active/ORDER-843.md). |
 | Mac | [음악 .13](docs/AUDIO_QA.md)·[수치 .12](docs/queue_archive/ORDER-844-STATUS.md). 별도 빌드 전달 직후 `python3 tools/build_retention.py --after-build`. |
 | 열려 있는 사람 게이트 | [`human_gates.json`](docs/human_gates.json)의 공개 GO1·역사 OPEN45와 [`agent_review_decisions.json`](docs/agent_review_decisions.json)의 내부 판정을 보존한다. OPEN45 전부 닫기는 현재 출시 조건이 아니다. 사람 1명 2~3시간 플레이·최종 출시 판정은 사용자이며 아직 발급하지 않았다. |

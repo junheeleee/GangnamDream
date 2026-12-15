@@ -22229,7 +22229,8 @@ func _ending_add_navigation(
 		parent: VBoxContainer, next_text: String, next_action: Callable,
 		allow_back: bool = false, progress_text: String = "",
 		add_spacer: bool = true) -> void:
-	if add_spacer and not modal_footer.visible:
+	var use_footer := _ending_page_index >= 2 and is_instance_valid(modal_footer)
+	if add_spacer and not use_footer:
 		parent.add_child(_ending_page_spacer())
 	var row := HBoxContainer.new()
 	row.custom_minimum_size = Vector2(0, 48)
@@ -22239,7 +22240,7 @@ func _ending_add_navigation(
 	inset.add_theme_constant_override("margin_left", 6)
 	inset.add_theme_constant_override("margin_right", 6)
 	inset.add_theme_constant_override("margin_bottom", 2)
-	var host := modal_footer if modal_footer.visible else parent
+	var host := modal_footer if use_footer else parent
 	host.add_child(inset)
 	inset.add_child(row)
 	if allow_back:
@@ -22264,7 +22265,7 @@ func _ending_add_navigation(
 	next_btn.set_meta("ending_next_hint", next_text)
 	next_btn.pressed.connect(next_action)
 	row.add_child(next_btn)
-	if modal_footer.visible:
+	if use_footer:
 		_ending_bind_reader(parent, row, index_label)
 	next_btn.call_deferred("grab_focus")
 
@@ -22278,10 +22279,10 @@ func _ending_bind_reader(page: VBoxContainer, row: HBoxContainer, counter: Label
 		var size := label.get_theme_font_size("font_size")
 		var minimum := 16 if label.autowrap_mode != TextServer.AUTOWRAP_OFF else 14
 		if size < minimum:
-			label.add_theme_font_size_override("font_size", minimum)
+			UIStyle.override_font_size(label, "font_size", minimum)
 		var ink := label.get_theme_color("font_color")
 		if ink.get_luminance() < 0.66:
-			label.add_theme_color_override("font_color", ink.lerp(Color("#f4f0e8"), 0.54))
+			UIStyle.override_color(label, "font_color", ink.lerp(Color("#f4f0e8"), 0.54))
 	_ending_scroll_hint = counter
 	var bar := modal_scroll.get_v_scroll_bar()
 	if not bar.changed.is_connected(_ending_update_counter):

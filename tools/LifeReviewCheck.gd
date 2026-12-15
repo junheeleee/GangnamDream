@@ -72,6 +72,15 @@ func _check_time_record() -> void:
 		_expect(not (LIFE.line("ledgerDate") % [REVIEW.date_at(240),240]).is_empty(), "ledger footer "+lang)
 		_expect(not (LIFE.line("weekEntry") % [66,LIFE.line("wroteJiyeon")]).is_empty(), "dated contact "+lang)
 	LocaleManager.set_language("ko")
+	GameState.flags[LIFE.MARKET] = {"87trade":{"kind":"trade","week":87,"net":-100000},
+		"89bet":{"kind":"bet","week":89,"net":1500000}}
+	var loss := REVIEW._margin("trade","tradeEnd0","ordinary_life","")
+	_expect("100,000원을" in loss and "원를" not in loss, "trading gain, loss or particle")
+	for answer in 2:
+		GameState.event_log = [{"event_id":"arc_daeun_wedding_night_choice","turn":216,"choice_index":answer}]
+		_expect(REVIEW._margin("daeun","daeunEnd0","with_daeun","") == LIFE.line(["shyHands","sleeveJoke"][answer]), "Daeun keepsake missed the chosen reply")
+		_expect(REVIEW._margin("daeun","daeunEnd1","with_daeun","") == "", "sugar on the wrong photograph")
+		_expect(REVIEW._margin("daeun","daeunEnd0","ordinary_life","") == "", "wedding crossed a route")
 	print("TIME_RECORD_OK locales=5 dated=2 separate=4 boundary=240")
 
 

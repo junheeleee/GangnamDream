@@ -95,7 +95,7 @@
 
 [활성 L3 검수 대기 행 이어보기](CODEX_QUEUE_L3_PENDING.md) <!-- queue-index-include -->
 
-| 32 | [~] | ORDER-731 · 연속 대표 플레이 | [731](queue_active/ORDER-731.md) | [~] 착수 — 엔딩 조작·기록·회고 · 범위 731 |
+| 32 | [~] | ORDER-731 · 연속 대표 플레이 | [731](queue_active/ORDER-731.md) | [x] [결말 30×5](INPUT_MATRIX.md#e731) · 다음 월세·피로 |
 
 ### legacy V2 보존선과 본편 M07~M60 관리선
 

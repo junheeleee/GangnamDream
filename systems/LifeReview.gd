@@ -167,16 +167,23 @@ static func time_record(through: int) -> Dictionary:
 
 
 # Pair the keepsake with one concrete decision from the same thread.
-static func _margin(road: String, ending_id: String, father: String) -> String:
+static func _margin(road: String, page: String, ending_id: String, father: String) -> String:
 	if road == "jiyeon" and ending_id == "jiyeon_man":
 		match pick("arc_jiyeon_wedding_gap_decision"):
 			0: return LIFE.line("giftPaid")
 			1: return LIFE.line("giftRefused")
-	if road == "daeun" and ending_id == "with_daeun" and pick("arc_daeun_wedding_prep") == 2:
-		return LIFE.line("twoAccounts")
+	if road == "daeun" and ending_id == "with_daeun" and not GameState.flags.get("daeun_divorced", false):
+		# Only the bread-bag photograph shows her brushing sugar off his arm.
+		if page == "daeunEnd0":
+			match pick("arc_daeun_wedding_night_choice"):
+				0: return LIFE.line("shyHands")
+				1: return LIFE.line("sleeveJoke")
+			if pick("arc_daeun_proposal_answer") == 1: return LIFE.line("boxPocket")
+		if pick("arc_daeun_wedding_prep") == 2: return LIFE.line("twoAccounts")
 	if road == "family":
 		if father == "train": return LIFE.line("dadTrain")
-		if father == "deal": return LIFE.line("dadMeeting")
+		if father == "deal" and page == "familyEnd0":
+			return LIFE.line("dadMeeting")
 	if road in ["trade", "bet"]:
 		var biggest := 0
 		for row in LIFE.market().values():
@@ -271,7 +278,7 @@ static func edition(ending: Dictionary, work: Dictionary) -> Dictionary:
 	const PATHS := preload("res://systems/LifePaths.gd")
 	var chosen := PATHS._chosen()
 	if chosen != "" and PATHS.book().get("pin", {}).get("road") == chosen:
-		work["margin"] = _margin(chosen, id, father)
+		work["margin"] = _margin(chosen, PATHS._page(chosen), id, father)
 	PATHS.present(shown, work)
 	return shown
 

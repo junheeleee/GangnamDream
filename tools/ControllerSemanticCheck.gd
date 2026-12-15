@@ -427,6 +427,8 @@ func _check_main_game_pages() -> void:
 		_expect(scroll.scroll_vertical > 0, "Ending D-pad down failed to scroll")
 		await _press_key(KEY_UP)
 		_expect(scroll.scroll_vertical == 0, "Ending keyboard up failed to return to top")
+		await _axis_pulse(JOY_AXIS_LEFT_Y)
+		_expect(scroll.scroll_vertical > 0, "Ending left stick failed to scroll")
 		for step in 24:
 			await _press_joy(JOY_BUTTON_DPAD_DOWN)
 			if tail.get_global_rect().end.y <= scroll.get_global_rect().end.y + 1: break

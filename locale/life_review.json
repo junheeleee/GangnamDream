@@ -847,7 +847,7 @@
     "zh-TW": "親自幫忙%d次，請人花了%s。"
   },
   "hungry": {
-    "ko": "식비가 모자란 주가 %d번이었다. 아직도 밥을 시킬 땐 통장부터 연다.",
+    "ko": "식비가 모자란 적이 %d번 있었다. 아직도 밥을 시킬 땐 통장부터 확인한다.",
     "en": "For %d weeks I fell short on food. I still check the bank before I order.",
     "ja": "食費が足りない週が%d回。今も注文の前に残高を見る。",
     "zh-CN": "有%d周饭钱不够。点餐前我还是先看余额。",
@@ -1176,7 +1176,7 @@
     "zh-TW": "第一年寫在本子上的話"
   },
   "giftPaid": {
-    "ko": "그날 양복 안주머니에 넣은 예단 영수증도 접어 두었다.",
+    "ko": "명함 뒤에는 양복 안주머니에서 꺼낸 예단 영수증을 접어 끼웠다.",
     "en": "I kept the receipt for the wedding gifts folded in my suit pocket.",
     "ja": "結納の品の領収書も折って、背広の内ポケットにしまった。",
     "zh-CN": "那天的彩礼收据也被我折好，放进了西装内袋。",
@@ -1190,21 +1190,21 @@
     "zh-TW": "想起談聘禮時，我好不容易才說出口，想照自己的能力辦婚禮。"
   },
   "twoAccounts": {
-    "ko": "결혼식 얘기를 하다 둘이 나란히 통장을 열어 본 날도 그랬다.",
-    "en": "We sat just as close when we opened our bank accounts side by side to plan the wedding.",
+    "ko": "그 손이 결혼식 얘기를 하던 날엔 내 통장 옆에 자기 통장을 나란히 놓았다.",
+    "en": "When we planned the wedding, that same hand slid her bank statement next to mine.",
     "ja": "式の相談で二人の口座の残高を並べて見た日も、こんなふうに肩を寄せた。",
     "zh-CN": "商量婚礼时，我们也这样挨着坐，把两个人的账户余额摆在一起看。",
     "zh-TW": "商量婚禮時，我們也這樣挨著坐，把兩個人的帳戶餘額擺在一起看。"
   },
   "lossMargin": {
-    "ko": "%s를 잃은 날의 기록은 아직도 천천히 읽게 된다.",
+    "ko": "%s을 잃은 날의 기록은 아직도 천천히 읽게 된다.",
     "en": "I still read slowly when I get to the entry where I lost %s.",
     "ja": "%sを失った日の記録は、今でも読むのに時間がかかる。",
     "zh-CN": "读到亏了%s的那一页，我还是会慢下来。",
     "zh-TW": "讀到虧了%s的那一頁，我還是會慢下來。"
   },
   "gainMargin": {
-    "ko": "%s를 번 날, 나는 어떤 표정으로 이걸 썼을까.",
+    "ko": "%s을 번 날, 나는 어떤 표정으로 이걸 썼을까.",
     "en": "What did my face look like when I wrote that I’d made %s?",
     "ja": "%sを稼いだ日、どんな顔でこれを書いたんだろう。",
     "zh-CN": "赚了%s的那天，我写下这行字时是什么表情呢？",
@@ -1218,7 +1218,7 @@
     "zh-TW": "聽到爸爸的消息後，我上了火車，手掌握緊又鬆開。"
   },
   "dadMeeting": {
-    "ko": "아버지 소식을 듣고도 나는 창원 대신 회의실로 향했다.",
+    "ko": "아버지 부고를 듣고 회의실로 가던 날에도, 이게 지갑에 있었을까.",
     "en": "Even after the news about Dad, I headed for the meeting room.",
     "ja": "父の知らせを聞いても、昌原ではなく会議室へ向かった。",
     "zh-CN": "听到爸爸的消息后，我还是去了会议室，没去昌原。",
@@ -1272,5 +1272,26 @@
     "ja": "%sまで　·　計%d週間",
     "zh-CN": "截至%s　·　共%d周",
     "zh-TW": "截至%s　·　共%d週"
+  },
+  "boxPocket": {
+    "ko": "청혼을 미룬 밤에도 저 손을 보고 있었다. 내 주머니엔 반지 상자가 들어 있었다.",
+    "en": "I watched those hands the night I put off asking her. The ring box stayed in my pocket.",
+    "ja": "プロポーズを先延ばしにした夜も、あの手を見ていた。指輪の箱はポケットの中だった。",
+    "zh-CN": "推迟求婚的那晚，我也望着那双手。戒指盒还在我口袋里。",
+    "zh-TW": "把求婚往後推的那晚，我也望著那雙手。戒指盒還在我口袋裡。"
+  },
+  "sleeveJoke": {
+    "ko": "결혼식 날 밤엔 내가 농담을 하자, 다은이 웃으며 바로 그 팔을 툭 쳤다.",
+    "en": "On our wedding night I made a joke. She laughed and gave that same arm a little tap.",
+    "ja": "式の夜、僕が冗談を言うと、ダウンは笑って同じ腕をぽんと叩いた。",
+    "zh-CN": "新婚那晚，我开了个玩笑，多恩笑着轻轻拍了拍我这只胳膊。",
+    "zh-TW": "新婚那晚，我開了個玩笑，多恩笑著輕輕拍了拍我這隻胳膊。"
+  },
+  "shyHands": {
+    "ko": "결혼식 날 밤, 그 손을 잡고 나도 떨린다고 털어놨다.",
+    "en": "On our wedding night I took her hand and admitted I was nervous too.",
+    "ja": "式の夜、その手を握って、僕も緊張してると打ち明けた。",
+    "zh-CN": "新婚那晚，我握着那只手，坦白说我也很紧张。",
+    "zh-TW": "新婚那晚，我握著那隻手，坦白說我也很緊張。"
   }
 }

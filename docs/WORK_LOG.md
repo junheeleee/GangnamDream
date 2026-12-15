@@ -2,7 +2,7 @@
 
 ## 2026-12-16
 
-- [본편 30+10회](queue_archive/ORDER-731-FULL-30.md).
+- [본편 30+10회](queue_archive/ORDER-731-FULL-30.md) · [결말 30×5언어·새 게임 10회](INPUT_MATRIX.md#e731).
 - [839·840 26경로·패드](BALANCE.md#tables840).
 
 ## 2026-12-15
@@ -14,10 +14,10 @@
 - ORDER-844 T2 [패드·저장](INPUT_MATRIX.md#story-interactions). StoryMode → ChoiceClickGuard. 본문 연타12 오선택0, ↓→A 1회, 지연 5언어·피드3 복원 A 0→1, 무릎 전환 중복0. 실기 별도. EventDirectorCheck의 기본급 455만 원·입사 386만 7,500원·6개월 심사, 3년 차 사별 전후 음악 검증. FullGameRuntimeTrace 잔여 선택 시 실패. 한빛 수락·거절 W33, 영향 검사 81건, 경제 모의 12,000회. CI 실패명 표시. 검사 예외 추가 0.
 
 - ORDER-844 T2. 실패 9건 수리. StoryMode 저장 복원만 전환 생략. 지연 ‘빌려온 목소리’ 단일 선택 저장 후 새 StoryMode에서 5언어 모두 첫 확인 0→1, `arc_jiyeon_verdict_decision` 진행. 대기 중 효과 없음. 무릎 사건 CG·W207 회의실→카페 강제 전환 없이 재현·수리. 최초 연출·전환 중 저장 차단 유지. 버전·경제·분기 불변.
-- `ImageRegistry.gd`의 상견례 CG에 부모님 컷과 귀갓길을 연결했다. 현수 4년 차 문자는 연출표의 이동 1건만 원격으로 변경했다. W207 사복과 발화자, 통화 종료 시 상대·위치 제거, 상철 15개 원문과 발화별 페이지, 바카라 1판 순이익·최고 기록 95,000원, W209 보증 대체 분기, W216 연락 가능한 지연, 도박 회상 45건, 튜토리얼 완료와 포커스 복귀, 거래소 첫 표시와 5언어 닫기 문구를 검증했다. 기준값 완화 없음.
-- 격리 Godot 4.6.2·정적·영향 95건·TutorialInput 통과. `SINGLE_CHOICE_CONTINUATION_OK cases=140 applied=135 chapter_cards=5`, `MANUAL_SAVE_CHECK_OK`. 독립 검수 visual_review가 복원 전환 2건을 추가로 지적해 수정 전후 검사와 코드를 재확인했다. 준비 저장·동일 프로세스로 재현. 실기·자연 진행·출시 판정은 별도다.
+- `ImageRegistry.gd`의 상견례 CG에 부모님 컷과 귀갓길을 연결했다. 현수 4년 차 문자 연출표 이동 1건만 원격으로 변경. W207 사복과 발화자, 통화 종료 시 상대·위치 제거, 상철 15개 원문과 발화별 페이지, 바카라 1판 순이익·최고 기록 95,000원, W209 보증 대체 분기, W216 연락 가능한 지연, 도박 회상 45건, 튜토리얼 완료와 포커스 복귀, 거래소 첫 표시와 5언어 닫기 문구를 검증했다. 기준값 완화 없음.
+- 격리 Godot 4.6.2·정적·영향 95건·TutorialInput 통과. `SINGLE_CHOICE_CONTINUATION_OK cases=140 applied=135 chapter_cards=5`, `MANUAL_SAVE_CHECK_OK`. 독립 검수 visual_review의 복원 전환 2건은 준비 저장·동일 프로세스로 재현해 수정 전후 검사·코드 재확인. 실기·자연 진행·출시 판정은 별도다.
 
-- 가족 CG 추가 검사에서 기존 10컷의 인물 식별 문제를 확인하고 수정했다. 대화 연출용 CG에서만 `player`와 `eun_mom`을 민준과 다은 어머니의 기존 원화 기준에 연결했다. 지연 어머니 `yeon_mom`은 별도의 장면 인물로 등록했다. 이름표, 동석 명단과 결혼식 배우 목록은 유지한다. 두 어머니가 배경 인물로 내려가거나 동일인이 중복 등록되면 검사가 실패한다.
+- 가족 CG 10컷 인물 식별 수정. 대화 연출용 CG에서만 `player`와 `eun_mom`을 민준과 다은 어머니의 기존 원화 기준에 연결했다. 지연 어머니 `yeon_mom`은 별도의 장면 인물로 등록했다. 이름표, 동석 명단과 결혼식 배우 목록은 유지한다. 두 어머니가 배경 인물로 내려가거나 동일인이 중복 등록되면 검사가 실패한다.
 
 - [상황별 복장](ART_AI_AUDIT.md#상황별-복장) T2. 민준·다은·지연·아버지·현수·성준의 대화, 회상, 외출, 월말 연락을 점검했다. 초상은 사건·연락 주제·기록 당시 주차로 고르고 화면의 이름과 발화자는 유지한다. 현수의 취업 사진, 군청 사진, 영상을 구별한다. 새 파일 자산, 선택 효과, 세이브 형식 변경은 없다. `story_rules.json` 변경 후 `full_game_volume_baseline.json`에서 해당 해시 한 줄만 갱신했다. 알려진 28건과 관측치는 동일하다.
 - 격리 QA에서 CastVisualTime·StoryPresence·StoryPlayback·StoryBackgroundContext·GalleryReplaySnapshot·StoryDialogueHistory·CGRuntime 통과. 월말 연락 45, 앨범 45, 서울 코스와 답장 1,005개 화면 검사 통과. 사건 1,841건의 초상 경로 12,756조합, 수정 후 5언어 94개 실화면을 별도로 확인했다.
