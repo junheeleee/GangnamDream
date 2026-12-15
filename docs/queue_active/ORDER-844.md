@@ -2,8 +2,10 @@
 
 #### [~] ORDER-844 · C6 · 본편 토대
 
+[~] 착수 — 만지는 파일: autoloads/ImageRegistry.gd, scenes/{MainGame,StoryMode,ui/EveningRoom,ui/FreeActivities}.gd, systems/MonthVisits.gd, tools/CastVisualTimeCheck.gd, assets/CHARACTER_VISUAL_BIBLE.md, docs/{ART_AI_AUDIT,WORK_LOG,CODEX_QUEUE,queue_active/ORDER-844}.md, CLAUDE.md. 인물 복장.
+
 [x] [가족](../ART_AI_AUDIT.md#가족-방문과-식탁)23·소매19·연기49·동석109·상견례2·이동57×5·장소39×5. [민준](../ART_AI_AUDIT.md#컷-연결)287·머리8·CG88·연차70·171×5. 서울480·핀16·116×2·동행960·330×2·240주×2. 데모·메뉴·연락처.
-[x] C1 [Mac 빌드 보관](../BUILD_PIPELINE.md#mac-전달본-자동-보관). 회귀 10건, 서명된 앱 사본 8개로 6개 유지·2개 이전·14파일 일치. 다음 검수 전달 후 자동 보관 내역 확인.
+[x] C1 [Mac 빌드 보관](../BUILD_PIPELINE.md#mac-전달본-자동-보관). 회귀10·사본8·보관6·이전2·일치14. 다음 검수 전달 후 자동 보관 내역 확인.
 
 [x] [서울 두 컷 답장·외출복](../ROMANCE_SYSTEM.md) T2. 12문답×2갈래, 퍼즐 1440, 5언어 1005화면×2, 과거 의상과 24주 뒤 회수. [근거](../WORK_LOG.md). 다음은 실물 패드로 두 정산의 방문과 다음 연락을 이어서 확인.
 
