@@ -113,6 +113,16 @@ func _check_issues() -> void:
 			beats += int(now.actual > now.consensus)
 			surprises += int(now.actual > 0 and now.actual < now.consensus)
 	_expect(quarters == 20 and misses > 0 and beats > 0, "one-way earnings")
+	var edition := {}
+	INV.publish_desk(edition, {}, [{"id":"news_010","direct_assets":["samsung"]},
+		{"id":"news_047","direct_assets":["nvidia"]}, {"id":"news_046","direct_assets":["hyundai"]},
+		{"id":"news_028"}])
+	var issuers: Dictionary = edition.desk_issue.companies
+	_expect(issuers.samsung.actual == -37 and not issuers.kakao.has("actual"), "filing assigned to the wrong company")
+	_expect(issuers.nvidia.actual > issuers.nvidia.consensus and edition.desk_issue.fx == 1, "filing contradicts the note")
+	_expect(edition.desk_effects.samsung == 0 and issuers.hyundai.until == 1, "lookahead on filing or wrong preview")
+	INV.publish_desk(edition, {})
+	_expect(edition.desk_issue.companies.hyundai.actual is int and edition.desk_issue.companies.hyundai.until == 3, "promised release missing")
 	print("ISSUE_TEST releases=", quarters, " misses=", misses, " beats=", beats, " positive_misses=", surprises)
 
 

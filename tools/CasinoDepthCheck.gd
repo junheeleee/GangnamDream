@@ -75,6 +75,16 @@ func _check_floor_memory() -> void:
 	GameState.flags[Card.KEY] = {"first":"baccarat","marks":[1,1]}
 	Card.stamp("baccarat", 800000)
 	_expect(not Card.record().has("seals"), "retroactive cash on old scorecard")
+	_fresh(true, {"daeun_romance_started":true}, 140, 8000000)
+	wallet = Wallet.new()
+	wallet.set_limit(2000000)
+	wallet.settle("roulette", 1000000, -1000000)
+	_expect(GameState.flags[Wallet.FLOOR].get("thought") == "daeun", "partner forgotten")
+	_fresh(true, {"daeun_romance_started":true, "daeun_ended":true}, 140, 8000000)
+	wallet = Wallet.new()
+	wallet.set_limit(2000000)
+	wallet.settle("roulette", 1000000, -1000000)
+	_expect(not GameState.flags[Wallet.FLOOR].has("thought"), "absent partner remembered as current")
 
 
 func _check_table_navigation() -> void:

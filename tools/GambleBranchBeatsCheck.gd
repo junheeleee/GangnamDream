@@ -106,6 +106,14 @@ func _check_casino_and_holdem() -> void:
 	var net := {"entered_network": true}
 	_expect(BEATS.take_scene(net, 60, true, _always) == "holdem_first_visit",
 		"Sangchul's network did not lead to the hold'em room")
+	for id in ["holdem_big_pot", "holdem_bad_beat", "holdem_losing_streak"]:
+		var proof: String = {"holdem_big_pot":"club_large_win", "holdem_bad_beat":"club_river_loss", "holdem_losing_streak":"club_three_losses"}[id]
+		var selected := func(event: String) -> bool: return event == id
+		var base := {"holdem_visited":true, "holdem_regular":true}
+		_expect(BEATS.take_scene(base, 117, true, selected) == "", "unearned recollection " + id)
+		base[proof] = true
+		_expect(BEATS.take_scene(base, 117, true, selected) == id, "earned recollection missing " + id)
+		_expect(BEATS.take_scene(base, 132, true, selected) == "", "duplicate recollection " + id)
 
 
 func _check_json_round_trip() -> void:

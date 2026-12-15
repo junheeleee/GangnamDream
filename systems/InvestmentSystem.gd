@@ -118,7 +118,7 @@ static func _exposure(id: String, macro: Dictionary) -> int:
 	return fx + spending - rates
 
 
-static func publish_desk(context: Dictionary, prices: Dictionary) -> void:
+static func publish_desk(context: Dictionary, prices: Dictionary, publications: Array = []) -> void:
 	var last: Dictionary = context.get("desk_issue", {})
 	var number := int(last.get("number", 0)) + 1
 	var rng := RandomNumberGenerator.new()
@@ -127,6 +127,20 @@ static func publish_desk(context: Dictionary, prices: Dictionary) -> void:
 		roundi(float(prices.get("samsung", 0)) * 100)])
 	var issue := {"number":number, "fx":rng.randi_range(-1, 1),
 		"rates":rng.randi_range(-1, 1), "spending":rng.randi_range(-1, 1), "companies":{}}
+	# Use the exact subject of this month's filing. Sector spillover never
+	# changes a different company's published figures. The article's own
+	# price effect is still queued once by _lead_items.
+	var filings := {}
+	var previews := {}
+	for item in publications:
+		var event := str(item.get("id", ""))
+		if event in ["news_028", "news_056"]:
+			issue.fx = 1
+		for subject in item.get("direct_assets", []):
+			if event in ["news_010","news_047"]:
+				filings[subject] = event
+			if event == "news_046":
+				previews[subject] = true
 	var effects := {}
 	for id in REPORT_ASSETS:
 		var shift := 0.0 if last.is_empty() else 0.003 * _exposure(id, last)
@@ -134,13 +148,22 @@ static func publish_desk(context: Dictionary, prices: Dictionary) -> void:
 			var prev: Dictionary = last.get("companies", {}).get(id, {})
 			var expected := int(prev.get("estimate", rng.randi_range(-6, 9)))
 			var until := 1 + posmod(-number - ISSUERS.find(id), 3)
+			if not prev.is_empty():
+				until = 3 if int(prev.until) == 1 else int(prev.until) - 1
+			if filings.has(id):
+				until = 3
+			if previews.has(id):
+				until = 1
 			var row := {"until":until}
-			if int(prev.get("until", 0)) == 1:
+			if filings.has(id) or int(prev.get("until", 0)) == 1:
 				# A profitable quarter can disappoint if traders expected even more.
 				row.consensus = expected
-				var gap := rng.randi_range(-10, 10) + 2 * int(prev.pulse)
-				row.actual = expected + gap
-				shift += 0.003 * gap
+				var gap := rng.randi_range(-10, 10) + 2 * int(prev.get("pulse", 0))
+				if filings.has(id):
+					row.actual = -37 if filings[id] == "news_010" else expected + 10
+				else:
+					row.actual = expected + gap
+					shift += 0.003 * gap
 				expected = roundi(0.35 * row.actual)
 			var pulse := rng.randi_range(-1, 1)
 			row.pulse = pulse
@@ -181,7 +204,7 @@ func process_month(news_items):
 	if FULL_STORY_FLOW.is_full_run():
 		price_news = _restore_published_lead(GameState.market_context.get("news_lead", []))
 		GameState.market_context["news_lead"] = _lead_items(news_items)
-		publish_desk(GameState.market_context, GameState.market_prices)
+		publish_desk(GameState.market_context, GameState.market_prices, news_items)
 	for asset in DataRegistry.assets:
 		_update_asset(asset, price_news)
 	_record_price_history()

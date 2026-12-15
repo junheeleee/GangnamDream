@@ -100,7 +100,7 @@ static func settle_price_review() -> void:
 	var review: Dictionary = decision.duplicate(true)
 	if decision.get("evidence", {}).get("kind") == "issue":
 		var release: Dictionary = context.get("desk_issue", {}).get("companies", {}).get(asset, {})
-		if release.has("actual") and int(decision.evidence.get("until", 0)) == 1:
+		if release.has("actual") and release.consensus == decision.evidence.get("estimate"):
 			review.results = {"consensus":release.consensus, "actual":release.actual}
 	review["updated"] = GameState.turn
 	review["cash_at_update"] = roundi(GameState.money)
