@@ -14,7 +14,7 @@
 [x] [경마 추격·정선 자동 입력](../BALANCE.md#race-chase). 1천 시드·5언어.
 [x] [월말 12회·기준선 12회·패드 11화면](../queue_archive/ORDER-840-MIXED-20261215.md).
 
-[~] 착수 — 만지는 파일: 좌석·회복·5년. RaceTrack, ui/{CasinoSheet,FreeActivities}, Gamble{StakeLadder,Settlement}, GameState, YearFiveChoices, locale/{casino_visit,year_five_choices}, tools/{MonthlyMarketRun,MarketPadCheck,Gamble*Check}, ImageRegistry, racetrack_private, art_resolution_baseline, 문서.
+[~] 착수 — 만지는 파일: 3종 좌석·회복·5년. RaceTrack, HoldemClub, BlackjackTable, BaccaratTable, ui/{CasinoSheet,FreeActivities}, Gamble*, GameState, YearFiveChoices, locale, tools/{MonthlyMarketRun,MarketPadCheck,Gamble*Check}, ImageRegistry, racetrack_private, 연출표·문서.
 
 ## 2026-11-27 실측
 

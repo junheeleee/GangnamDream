@@ -246,8 +246,12 @@ func seat_view(id: String) -> Texture2D:
 	return ImageRegistry.load_texture(ImageRegistry.get_background(bg))
 
 
+func _lounge_ink() -> Color:
+	return INK.lerp(Color(UIStyle.C_ACCENT_RED), 0.085)
+
+
 func _seat_color() -> Color:
-	return Color("#87d8d1") if _seat == "high_stakes" else Readout.Brand.GOLD
+	return Readout.GAIN.lerp(Readout.COOL, 0.35) if _seat == "high_stakes" else Readout.Brand.GOLD
 
 
 # The mirror uses only the form already printed in the public programme.
@@ -264,9 +268,9 @@ func _stand_report(parent: Container, horses: Array) -> void:
 	panel.custom_minimum_size.x = minf(410, get_viewport_rect().size.x * 0.32)
 	parent.add_child(panel)
 	var material := _result_style("#27181a" if private_box else "#0e2327", edge.to_html(false), 0.97, 1, 5)
-	panel.add_theme_stylebox_override("panel", material)
+	UIStyle.override_stylebox(panel, "panel", material)
 	var info := VBoxContainer.new()
-	info.add_theme_constant_override("separation", 6)
+	UIStyle.override_constant(info, "separation", 6)
 	panel.add_child(info)
 	var image := TextureRect.new()
 	image.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -645,7 +649,7 @@ func _render_betting() -> void:
 	else:
 		var top := HBoxContainer.new()
 		top.size_flags_vertical = Control.SIZE_EXPAND_FILL
-		top.add_theme_constant_override("separation", 12)
+		UIStyle.override_constant(top, "separation", 12)
 		board.add_child(top)
 		scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		top.add_child(scroll)
@@ -1016,7 +1020,7 @@ func _start_race() -> void:
 	if _seat == "private":
 		_bg_img.texture = seat_view(_seat)
 		_bg_img.modulate = Color.WHITE
-		_bg_scrim.color = Color("#180e12bc")
+		_bg_scrim.color = Color(_lounge_ink(), 0.74)
 	_clear()
 	_render_race()
 	if skip_countdown_for_smoke:
@@ -1328,7 +1332,7 @@ func _draw_live_board(hs: Array, f: Font, sz: Vector2, fin_x: float) -> void:
 	var width := sz.x - left - 24.0
 	var row_h := 46.0
 	var board := Rect2(left, 24.0, width, 56.0 + row_h * order.size())
-	_track.draw_rect(board, Color("#251722f5") if _seat == "private" else Color(INK, 0.94))
+	_track.draw_rect(board, Color(_lounge_ink(), 0.96) if _seat == "private" else Color(INK, 0.94))
 	_track.draw_rect(Rect2(left, board.position.y, width, 3), _seat_color())
 	_track.draw_string(f, Vector2(left + 16, 57), _board_caption,
 		HORIZONTAL_ALIGNMENT_LEFT, width - 32, 19, Readout.Brand.GOLD)
@@ -1348,7 +1352,7 @@ func _draw_live_board(hs: Array, f: Font, sz: Vector2, fin_x: float) -> void:
 		_draw_runner_name(_runner_names[idx], Vector2(left + 56, y + 6), width - 130, accent, selected)
 
 	var ticket := Rect2(left, board.end.y + 12, width, 122 if _seat == "private" else 96)
-	_track.draw_rect(ticket, Color("#341a21f9") if _seat == "private" else Color(INK, 0.94))
+	_track.draw_rect(ticket, Color(_lounge_ink().lerp(Readout.LOSS, 0.055), 0.98) if _seat == "private" else Color(INK, 0.94))
 	if _seat == "private":
 		_track.draw_rect(ticket, _seat_color(), false, 1.5)
 	_track.draw_string(f, ticket.position + Vector2(14, 30), Sheet.line("my_order") if _seat == "private" else _ticket_caption, HORIZONTAL_ALIGNMENT_LEFT,
@@ -1574,8 +1578,8 @@ func _render_result() -> void:
 		for index in _picks:
 			var rank := _finish.find(_race.horses[index]) + 1
 			positions.append("%s  %s" % [_bib(index), Sheet.line("track_rank") % rank])
-		var analysis := UIStyle.make_label("    ·    ".join(positions), 17, "#653e29", true)
-		analysis.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		var analysis := UIStyle.make_wrap_label("    ·    ".join(positions), 17, "#653e29", true)
+		analysis.name = "TicketFinishRanks"
 		ticket.add_child(analysis)
 
 	var stake_lbl := Label.new()

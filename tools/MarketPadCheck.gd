@@ -189,6 +189,9 @@ func stands() -> void:
 	expect(surface._phase == TRACK_PAD.Phase.RESULT and surface._completed_races == 1, "finish missing")
 	var expected := int(TRACK_PAD.HR.payout_trifecta(surface._race, 0, 1, 2, 10000000, finish))
 	expect(int(GameState.money) == cash - 10000000 + expected, "private payout changed")
+	var ranks := surface.find_child("TicketFinishRanks", true, false) as Label
+	expect(is_instance_valid(ranks) and ranks.is_visible_in_tree() and ranks.size.y >= ranks.get_line_height()
+		and ranks.text.count("·") == 2 and not ranks.text.contains("#0"), "private finish ranks missing or clipped")
 	await capture("private_result")
 	await press(OK_PAD)
 	await capture("lounge_return")

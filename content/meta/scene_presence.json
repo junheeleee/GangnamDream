@@ -176,6 +176,7 @@
   "apartment_balcony": {"space": "indoor", "window": [], "lights": [], "dust": null, "phone": null, "rain": []},
   "convenience_store": {"space": "indoor", "window": [], "lights": [], "dust": null, "phone": null, "rain": []},
   "racetrack_betting": {"space": "indoor", "window": [], "lights": [], "dust": null, "phone": null, "rain": []},
+  "racetrack_private": {"space": "indoor", "window": [], "lights": [], "dust": null, "phone": null, "rain": []},
   "racetrack_track": {"space": "outdoor", "window": [], "lights": [], "dust": null, "phone": null, "rain": []},
   "holdem_club": {"space": "indoor", "window": [], "lights": [], "dust": null, "phone": null, "rain": []},
   "casino": {"space": "indoor", "window": [], "lights": [], "dust": null, "phone": null, "rain": []},

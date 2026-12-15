@@ -146,8 +146,7 @@ func race_seats(host: Control, seats: Dictionary, current: String, choose: Calla
 	note("seat_arrival")
 	var grid := GridContainer.new()
 	grid.columns = 3
-	grid.add_theme_constant_override("h_separation", 16)
-	grid.add_theme_constant_override("v_separation", 8)
+	UIStyle.apply_grid_spacing(grid, 16, 8)
 	body.add_child(grid)
 	grid.add_child(Control.new())
 	for key in ["min_ticket", "left_ticket"]:
