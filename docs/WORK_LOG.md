@@ -2,6 +2,8 @@
 
 ## 2026-12-15
 
+- ORDER-844 [~] 패드·CI. 착수 — 만지는 파일: scenes/{StoryMode,ui/ChoiceClickGuard}.gd, tools/{StoryDialogueHistory,StoryPlayback,ManualSave,ControllerSemantic,SingleChoiceContinuation}Check.gd, tools/StoryDemoInputDriver.gd, CI 실패 원인 및 해당 검사, CLAUDE.md, docs/{CODEX_QUEUE,queue_active/ORDER-844,INPUT_MATRIX,WORK_LOG}.md.
+
 - ORDER-844 T2. 직전 검사 실패 9건 수리. `StoryMode.gd`에서 저장 화면을 복원할 때만 전환을 생략한다. 지연 ‘빌려온 목소리’에서 과거 단일 선택 화면을 디스크에 저장하고 새 StoryMode로 불러왔다. 5언어 모두 첫 확인 직후 선택 기록 증가량이 0에서 1로 바뀌고 `arc_jiyeon_verdict_decision`이 이어진다. 입력을 기다리는 동안에는 효과를 적용하지 않는다. 무릎 사건 결과 CG와 W207 회의실→카페도 검사에서 전환을 강제로 끝내던 동작을 빼고 실패를 재현한 뒤 수리했다. 최초 선택 시 연출과 전환 중 저장 차단은 유지한다. 저장 버전·경제·분기 조건은 그대로다.
 - `ImageRegistry.gd`의 상견례 CG에 부모님 컷과 귀갓길을 연결했다. 현수 4년 차 문자는 연출표의 이동 1건만 원격으로 변경했다. W207 사복과 발화자, 통화 종료 시 상대·위치 제거, 상철 15개 원문과 발화별 페이지, 바카라 1판 순이익·최고 기록 95,000원, W209 보증 대체 분기, W216 연락 가능한 지연, 도박 회상 45건, 튜토리얼 완료와 포커스 복귀, 거래소 첫 표시와 5언어 닫기 문구를 검증했다. 기준값 완화 없음.
 - 격리된 Godot 4.6.2 및 정적 검사. 영향 검사 95건과 별도 TutorialInput 통과. `SINGLE_CHOICE_CONTINUATION_OK cases=140 applied=135 chapter_cards=5`, `MANUAL_SAVE_CHECK_OK`. 독립 검수 visual_review가 복원 전환 2건을 추가로 지적해 수정 전후 검사와 코드를 재확인했다. 준비한 저장 파일로 같은 프로세스에서 재현했다. 실기·자연 진행·출시 판정은 별도다.
