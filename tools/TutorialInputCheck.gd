@@ -1,6 +1,7 @@
 extends Node
 
 var _underlying_pressed := false
+var _completions := 0
 var _parent: Control
 var _underlying: Button
 
@@ -26,6 +27,7 @@ func _ready() -> void:
 	if overlay == null:
 		_fail("tutorial overlay did not open")
 		return
+	overlay.completed.connect(func(): _completions += 1)
 	var focus_owner := get_viewport().gui_get_focus_owner()
 	if focus_owner == null or not overlay.is_ancestor_of(focus_owner):
 		_fail("tutorial did not trap focus")
@@ -76,29 +78,42 @@ func _ready() -> void:
 		_fail("releasing held pad South advanced the tutorial")
 		return
 
-	var next_button := overlay.get("_next_btn") as Button
-	next_button.emit_signal("pressed")
-	await get_tree().process_frame
-	await get_tree().process_frame
-	if int(overlay.get("_slide_idx")) != 3:
-		_fail("tutorial button click did not advance exactly one slide")
+	# The current guide has three slides. Check both dismissal paths in
+	# separate visits so no input is sent through an already closed overlay.
+	if (overlay.get("_slides") as Array).size() != 3:
+		_fail("main tutorial no longer covers the three opening slides")
 		return
-
-	_send_keyboard_accept()
-	await get_tree().process_frame
-	await get_tree().process_frame
-	if _underlying_pressed:
-		_fail("tutorial dismissal activated the underlying action")
+	(overlay.get("_next_btn") as Button).pressed.emit()
+	if not await _dismissed_once(1):
 		return
-	if _find_overlay() != null:
-		_fail("tutorial did not dismiss after the final slide")
-		return
-	await get_tree().process_frame
-	if get_viewport().gui_get_focus_owner() != _underlying:
-		_fail("tutorial did not restore the previous focus")
+	overlay = TutorialOverlay.force_show("main_game", _parent)
+	overlay.completed.connect(func(): _completions += 1)
+	for index in range(3):
+		await get_tree().process_frame
+		await get_tree().process_frame
+		if not is_instance_valid(overlay) or int(overlay.get("_slide_idx")) != index:
+			_fail("tutorial skipped a slide on second visit")
+			return
+		if index == 0:
+			(overlay.get("_next_btn") as Button).pressed.emit()
+		else:
+			_send_keyboard_accept()
+	if not await _dismissed_once(2):
 		return
 	print("TUTORIAL_INPUT_CHECK_OK")
 	get_tree().quit(0)
+
+func _dismissed_once(expected: int) -> bool:
+	await get_tree().process_frame
+	await get_tree().process_frame
+	await get_tree().process_frame
+	if _underlying_pressed or _find_overlay() != null or _completions != expected:
+		_fail("tutorial did not dismiss exactly once or activated the underlying action")
+		return false
+	if get_viewport().gui_get_focus_owner() != _underlying:
+		_fail("tutorial did not restore the previous focus")
+		return false
+	return true
 
 func _find_overlay() -> TutorialOverlay:
 	for child in _parent.get_children():

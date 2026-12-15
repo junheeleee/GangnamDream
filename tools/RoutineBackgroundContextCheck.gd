@@ -192,6 +192,8 @@ func _play_fixture(language: String, fixture: Dictionary) -> void:
 	var pressure: Dictionary = _game.call("_demo_week_pressure")
 	_expect(str(pressure.get("id", "")) == str(fixture["pressure"]),
 		"wrong pressure expected=%s actual=%s" % [fixture["pressure"], pressure.get("id", "")])
+	if fixture.pressure == "relationship":
+		_expect(pressure.get("person_id") == "jiyeon", "contact pressure lost Jiyeon's exchanged number")
 	var card := _find_action_card(str(fixture["action"]))
 	if not is_instance_valid(card):
 		_fail("real decision board did not expose target action")
@@ -258,6 +260,7 @@ func _seed_state(fixture: Dictionary) -> void:
 		GameState.flags["arc_daeun_wedding_day_seen"] = true
 	elif str(fixture["pressure"]) == "relationship":
 		GameState.apply_cast_effect("jiyeon", {"met": true, "affinity": 20})
+		GameState.flags["jiyeon_shared_phone"] = true
 		GameState.grind_streak_weeks = 2
 	elif str(fixture["pressure"]) == "capital":
 		GameState.flags["arc_invest_guidance_seen"] = true

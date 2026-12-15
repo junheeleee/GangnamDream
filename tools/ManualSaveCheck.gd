@@ -223,6 +223,7 @@ func _run() -> void:
 		return
 	await _check_prose_resume()
 	await _check_choice_and_result_resume()
+	await _check_legacy_single_choice_reveal()
 	await _check_w207_result_presentation_resume_and_locale()
 	await _check_hyunsu_call_end()
 	await _check_prologue_call_end()
@@ -2501,9 +2502,11 @@ func _check_full_story_meeting_date() -> void:
 				if not await _spawn_full_story_fixture():
 					break
 				var before: Dictionary = GameState.serialize().duplicate(true)
-				var pages: Dictionary = _story.call("_story_page_data", expected)
+				var pages := _meeting_pages(expected, variant)
 				_expect(str(_story.call("_resolved_story_description", _story.get("_current"))) == expected \
 						and (_story.get("_paragraphs") as Array) == pages.get("pages", []) \
+						and _story.get("_paragraph_source_indices") == pages.source_indices \
+						and _story.get("_exchanges") == pages.exchanges \
 						and str(_story.get("_type_full")) == str((pages.get("pages", []) as Array)[0]) \
 						and GameState.serialize() == before and FULL_STORY_FLOW.valid_session(),
 					"date resolver/pages changed more than exact prefix %s/%s" % [locale, variant])
@@ -2534,6 +2537,15 @@ func _check_full_story_meeting_date() -> void:
 			_full_story_date_exclusion = "demo" if GameState.is_demo_build() else ("v2" if CORE_LOOP.requested() else "preview")
 		else:
 			_full_story_date_checked = true
+
+
+# Keep the expected prose independent of the resolver. The speaker changes
+# inside a source paragraph are authored separately for all three readings.
+func _meeting_pages(expected: String, variant := "description") -> Dictionary:
+	var score: Dictionary = DataRegistry.story_rules.dialogue_staging.arc_sangchul_01_meet.body
+	if variant != "description":
+		score = score.readings[variant.trim_prefix("description_")]
+	return _story.call("_story_page_data", expected, score.acting)
 
 
 func _full_story_date_expected(raw: String, locale: String) -> String:
@@ -2716,7 +2728,7 @@ func _check_full_story_date_prose(event: Dictionary, locale: String) -> void:
 				and int(resumed.get("source_paragraph_index", -1)) == 1 and bool(_story.get("_typing")) \
 				and (_story.get("_dialogue_log_entries") as Array) == saved_entries \
 				and str(_story.call("_resolved_story_description", _story.get("_current"))) == expected \
-				and (_story.get("_paragraphs") as Array) == (_story.call("_story_page_data", expected) as Dictionary).get("pages", []),
+				and (_story.get("_paragraphs") as Array) == _meeting_pages(expected).pages,
 			"date new Story disk resume changed prose/history/owner/economy %s old=%s" % [locale, historical])
 	if locale == "ko":
 		var before: Dictionary = GameState.serialize().duplicate(true)
@@ -2731,7 +2743,7 @@ func _check_full_story_date_prose(event: Dictionary, locale: String) -> void:
 			_expect(LocaleManager.language == language and GameState.serialize() == before \
 					and (_story.get("_dialogue_log_entries") as Array) == old_history \
 					and str(_story.call("_resolved_story_description", localized)) == localized_expected \
-					and (_story.get("_paragraphs") as Array) == (_story.call("_story_page_data", localized_expected) as Dictionary).get("pages", []),
+					and (_story.get("_paragraphs") as Array) == _meeting_pages(localized_expected).pages,
 				"date actual KO/EN language consumer changed body/history/economy %s" % language)
 
 
@@ -4005,8 +4017,8 @@ func _drive_activity_casino(main_game: Control) -> bool:
 	table.call("_on_exit")
 	valid = hub.visible and not table.visible and GameState.money == cash_before + 95_000.0 \
 		and hub.call("get_session_summary") == {"game_id": "casino", "rounds": 1,
-			"net": 95_000.0, "games": ["baccarat"]}
-	_expect(valid, "casino actual subgame return lost round/cash/commission")
+			"net": 95_000.0, "games": ["baccarat"], "table_peaks": {"baccarat": 95_000}}
+	_expect(valid, "casino actual subgame return lost round/cash/commission/table peak")
 	return valid
 
 
@@ -5908,8 +5920,11 @@ func _check_choice_and_result_resume() -> void:
 	_expect(SaveManager.save_game(TEST_SLOT, result_context), "result save failed")
 	await _free_story()
 	_expect(SaveManager.load_game(TEST_SLOT), "result save could not be reloaded")
-	if not await _spawn_loaded_story():
+	if not await _spawn_loaded_story(true, false):
 		return
+	_expect(_is_knee_help_result() and not _story.get("_story_scene_transition_active")
+			and _story.call("can_manual_save_story"),
+		"cold load replayed the completed knee result cut or blocked saving")
 	_expect(bool(_story.get("_pending_after_result")), "result resume skipped the result prose")
 	_expect(int(_story.get("_pending_result_choice_index")) == 0,
 		"result resume lost the selected choice")
@@ -5943,6 +5958,46 @@ func _is_knee_help_result() -> bool:
 		and bool(_story.get("_pending_after_result")) \
 		and int(_story.get("_pending_result_choice_index")) == 0 \
 		and str(_story.get("_event_cg_id")) == "cg_story_knee_help"
+
+
+# A legacy single-choice save is already past the window CG. Test the
+# actual disk handoff without the fixture's usual transition fast-forward.
+func _check_legacy_single_choice_reveal() -> void:
+	const EVENT := "arc_jiyeon_verdict_voice"
+	var original := LocaleManager.language
+	for language in LocaleManager.SUPPORTED_LANGUAGES:
+		await _free_story()
+		LocaleManager.set_language(language)
+		GameState.start_new_game()
+		if not await _spawn_story(EVENT):
+			break
+		_story.set("_para_index", (_story.get("_paragraphs") as Array).size() - 1)
+		_story.call("_complete_typing")
+		_story.set("_showing_choices", true)
+		var context: Dictionary = _story.call("build_save_resume_context")
+		var before := GameState.events_seen
+		if context.get("phase") != "choices" or not SaveManager.save_game(TEST_SLOT, context):
+			_fail("could not save the legacy window choice " + language)
+			break
+		await _free_story()
+		if not SaveManager.load_game(TEST_SLOT) or not await _spawn_loaded_story(true, false):
+			_fail("could not open the legacy window choice " + language)
+			break
+		var image := (_story.get("_bg_img") as TextureRect).texture
+		_expect(GameState.events_seen == before and not _story.get("_story_scene_transition_active")
+				and not _story.get("_showing_choices") and _story.get("_current_uses_cg")
+				and image != null and image.resource_path == ImageRegistry.get_cg("cg_romance_married_window"),
+			"saved window choice did not immediately restore the CG " + language)
+		_story.call("_on_advance")
+		_expect(GameState.events_seen == before + 1 and not GameState.event_log.is_empty()
+				and GameState.event_log.back().event_id == EVENT
+				and _story.get("_pending_result_choice_index") == 0
+				and _story.get("_pending_follow_up") == "arc_jiyeon_verdict_decision",
+			"first confirm after disk reload did not commit the window choice once " + language)
+		print("MANUAL_SAVE_WINDOW_REVEAL locale=%s events=%d->%d follow_up=%s" % [
+			language, before, GameState.events_seen, _story.get("_pending_follow_up")])
+	await _free_story()
+	LocaleManager.set_language(original)
 
 
 func _check_w207_result_presentation_resume_and_locale() -> void:
@@ -5989,8 +6044,10 @@ func _check_w207_result_presentation_resume_and_locale() -> void:
 	await _free_story()
 	_expect(SaveManager.load_game(TEST_SLOT),
 		"W207 cafe result save could not be reloaded")
-	if not await _spawn_loaded_story():
+	if not await _spawn_loaded_story(true, false):
 		return
+	_expect(not _story.get("_story_scene_transition_active") and _story.call("can_manual_save_story"),
+		"W207 cold result replayed the move from the meeting room to the cafe")
 	_expect(str((_story.get("_current") as Dictionary).get("id", "")) \
 			== "arc_y5_final_offer",
 		"W207 result reload opened the wrong event")
@@ -6018,6 +6075,12 @@ func _check_w207_result_presentation_resume_and_locale() -> void:
 			"arc_y5_final_offer") == receipt_after_choice \
 			and _w207_exact_event_log_count(2) == event_log_count_after_choice,
 		"W207 Korean result switch replayed or rewrote its choice transaction")
+	_story.call("_restore_story_paragraph", {"source_paragraph_index": 1, "source_text_progress": 0.0}, true)
+	for locale in ["ko", "en"]:
+		_story.call("_set_story_language", locale)
+		_expect((_story.get("_name_panel") as Control).visible, "W207 cafe reply lost the speaker " + locale)
+		_assert_w207_result_presentation(2, locale, "Daeun's reply")
+	LocaleManager.set_language("ko")
 
 
 func _prepare_chapter5_causal_w207_route() -> bool:
@@ -6078,7 +6141,7 @@ func _assert_w207_result_presentation(
 		background.texture.resource_path
 		if is_instance_valid(background) and background.texture != null else "")
 	var expected_portrait_id := (
-		"daeun_normal" if choice_index == 2 else "sangchul_serious")
+		"daeun_regular_offduty" if choice_index == 2 else "sangchul_serious")
 	var expected_portrait_path := ImageRegistry.get_portrait_for_turn(
 		expected_portrait_id, GameState.turn)
 	var portrait := _story.get("_portrait") as TextureRect
@@ -6088,10 +6151,11 @@ func _assert_w207_result_presentation(
 		if is_instance_valid(portrait) and portrait.texture != null else "")
 	var name_panel := _story.get("_name_panel") as Control
 	var name_tag := _story.get("_name_tag") as Label
-	var expected_name := (
-		("Kim Daeun" if language == "en" else "김다은")
-		if choice_index == 2 else
-		("Im Sangchul" if language == "en" else "임상철"))
+	# All three results start in narration. Only the second cafe paragraph
+	# is Daeun's line, even though her off-duty portrait is already visible.
+	var source := int(_story.call("_story_source_paragraph_index", int(_story.get("_para_index"))))
+	var speaking := choice_index == 2 and source == 1
+	var expected_name := ("Kim Daeun" if language == "en" else "김다은") if speaking else ""
 	_expect(str(current.get("id", "")) == "arc_y5_final_offer" \
 			and str(current.get("background", "")) == "meeting_night" \
 			and str(current.get("portrait", "")) == "sangchul_serious" \
@@ -6105,7 +6169,7 @@ func _assert_w207_result_presentation(
 			and not expected_portrait_path.is_empty() \
 			and actual_portrait_path == expected_portrait_path \
 			and is_instance_valid(portrait_frame) and portrait_frame.visible \
-			and is_instance_valid(name_panel) and name_panel.visible \
+			and is_instance_valid(name_panel) and name_panel.visible == speaking \
 			and is_instance_valid(name_tag) and name_tag.text == expected_name \
 			and str(BGMPlayer.get("_current_ambience_key")) == ("cafe" if choice_index == 2 else "office"),
 		"W207 %s presentation drifted: %s" % [stage, str({
@@ -6257,6 +6321,8 @@ func _assert_hyunsu_call_surface(choice_index: int, source: int, stage: String) 
 	var expected: Dictionary = DataRegistry.get_story_presentation("arc_hyunsu_new_path").duplicate(true)
 	if ended:
 		expected.merge({"channel": "narration", "state": "", "portrait_role": "none", "nameplate_role": "hidden"}, true)
+		expected.erase("remote_actor")
+		expected.erase("remote_location")
 	var portrait: TextureRect = _story.get("_portrait") as TextureRect
 	var frame: Control = _story.get("_portrait_frame") as Control
 	var badge: Control = _story.get("_communication_badge") as Control
@@ -9378,7 +9444,7 @@ func _clear_gallery_pair_fixture(root_id: String) -> void:
 	snapshots.erase(root_id)
 	MetaProgression.data["scene_replay_snapshots"] = snapshots
 
-func _spawn_loaded_story(freeze_processing: bool = false) -> bool:
+func _spawn_loaded_story(freeze_processing: bool = false, finish_transition := true) -> bool:
 	_story = load("res://scenes/StoryMode.tscn").instantiate() as Control
 	add_child(_story)
 	if freeze_processing:
@@ -9389,7 +9455,8 @@ func _spawn_loaded_story(freeze_processing: bool = false) -> bool:
 		_fail("loaded StoryMode fixture could not be instantiated")
 		return false
 	_story.call("_set_auto_mode", false, false, false)
-	_story.call("_finish_story_scene_transition")
+	if finish_transition:
+		_story.call("_finish_story_scene_transition")
 	return true
 
 func _free_story() -> void:

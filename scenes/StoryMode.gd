@@ -164,7 +164,6 @@ const W227_FILING := "arc_y5_name_on_line_daeun_routed"
 const W227_BALLPOINT_WRITE := preload("res://assets/w227_ballpoint_write.tres")
 const W230_CAFE := "arc_y5_people_verdict_daeun_exact"
 const W230_CAFE_WRITE := preload("res://assets/w230_cafe_write.tres")
-const DAEUN_FAMILIES := "arc_daeun_families_meet"
 const W167_DAEUN_TABLE := "arc_y4_family_partner_collision"
 const W167_UNATTACHED_TABLE := "arc_y4_family_commitment_none"
 const W167_LATE_TABLE := "arc_y4_family_table_missed"
@@ -360,6 +359,7 @@ var _story_transition_portrait_base_scale := Vector2.ONE
 var _story_transition_snapshot_base_modulate := Color.WHITE
 var _story_transition_portrait_base_modulate := Color.WHITE
 var _story_scene_transition_active: bool = false
+var _restoring_story_frame := false
 var _story_scene_transition_duration: float = 0.0
 var _story_text_panel_tween: Tween = null
 var _wedding_lights_out: ColorRect
@@ -736,7 +736,7 @@ func _apply_story_surface_palette(has_cg: bool = false, immediate: bool = false)
 		# them twice crushes detail in the booth and the seats by the window.
 		var preset: Dictionary = STORY_PRESENCE.SCENES.data.get(_event_background_id, {})
 		var authored_exposure: bool = (_event_cg_id.begins_with("cg_romance_wedding_daeun_") or _event_cg_id == "cg_romance_hometown_night_bus_daeun" \
-			or _current.get("id") == DAEUN_FAMILIES) \
+			or ImageRegistry.FAMILY_TABLE_CUTS.has(_current.get("cg", ""))) \
 			if has_cg else bool(preset.get("authored_exposure", false))
 		_story_bg_material.set_shader_parameter("use_authored_exposure", authored_exposure)
 		var base_desaturation := 0.12 if has_cg else 0.68
@@ -3158,6 +3158,12 @@ func _apply_story_resume_context(context: Dictionary) -> void:
 	var phase := str(context.get("phase", "prose"))
 	if phase == "chapter" or _is_chapter_card:
 		return
+	# The saved page is already on the far side of any cut. Build its
+	# location, cast and sound synchronously without covering it with the
+	# opening frame or swallowing the first confirm. Live reveals still play.
+	if _story_scene_transition_active:
+		_finish_story_scene_transition()
+	_restoring_story_frame = true
 	match phase:
 		"choices":
 			_restore_story_paragraph(context, false)
@@ -3183,6 +3189,7 @@ func _apply_story_resume_context(context: Dictionary) -> void:
 			_restore_story_result(context)
 		_:
 			_restore_story_paragraph(context, false)
+	_restoring_story_frame = false
 
 func _restore_story_result(context: Dictionary) -> void:
 	var choices: Array = _current.get("choices", [])
@@ -3665,7 +3672,7 @@ func _capture_story_transition_snapshot() -> bool:
 	return true
 
 func _begin_story_scene_transition(mode: String) -> void:
-	if is_instance_valid(_time_card):
+	if _restoring_story_frame or is_instance_valid(_time_card):
 		return
 	var normalized := _normalized_story_scene_transition(mode)
 	if normalized in ["none", "same_location", "remote"]:
@@ -3909,7 +3916,7 @@ func _shared_table_layout() -> bool:
 	for section: Dictionary in score.values():
 		if section.has("shots"):
 			return true
-	return id == DAEUN_FAMILIES
+	return ImageRegistry.FAMILY_TABLE_CUTS.has(_current.get("cg", ""))
 
 
 func _layout_story_text_panel() -> void:
@@ -7524,15 +7531,15 @@ func _is_w192_door_result() -> bool:
 
 # The gallery owns the couple's reaction. The parents' reverse shots are
 # performance inserts and must never unlock another card, even on resume.
-func _frame_family_table(live: bool) -> void:
+func _frame_family_table(cuts: Dictionary, live: bool) -> void:
 	var source := _story_source_paragraph_index(_para_index)
 	var room := str(_current.background)
 	var insert := ""
-	if _pending_after_result:
-		if source >= 2:
-			room = "street_day"
-		else:
-			insert = "cg_family_parents_answer" if _pending_result_choice_index == 0 else "cg_family_parents_table"
+	var outside := _pending_after_result and source >= int(cuts.exit_source)
+	if outside:
+		room = cuts.exit_background
+	elif _pending_after_result:
+		insert = cuts.answer if _pending_result_choice_index == 0 else cuts.parents
 	elif _showing_choices or source >= _event_cg_reveal_paragraph:
 		# The regular reveal records this shot only once, after the confession.
 		if _event_cg_id != _current.cg:
@@ -7542,7 +7549,7 @@ func _frame_family_table(live: bool) -> void:
 		_maybe_reveal_event_cg(_event_cg_reveal_paragraph, live)
 		return
 	elif source > 0:
-		insert = "cg_family_parents_table"
+		insert = cuts.parents
 	var seated := not insert.is_empty()
 	var path := ImageRegistry.get_cg(insert) if seated else ImageRegistry.get_background(room)
 	if path.is_empty():
@@ -7564,7 +7571,7 @@ func _frame_family_table(live: bool) -> void:
 	_show_portrait("", true)
 	if _hud_panel != null:
 		_hud_panel.hide()
-	if room == "street_day":
+	if outside:
 		BGMPlayer.update_event_ambience({"background": room}, "", room)
 
 
@@ -7574,8 +7581,9 @@ func _apply_authored_result_location(play_cut_cue: bool = false) -> void:
 	_sync_story_cash_slip(_story_source_paragraph_index(_para_index))
 	var background_id := _w8_result_background_for_page(_para_index)
 	var event_id := str(_current.get("id", ""))
-	if event_id == DAEUN_FAMILIES:
-		_frame_family_table(play_cut_cue)
+	var family_cuts: Dictionary = ImageRegistry.FAMILY_TABLE_CUTS.get(_current.get("cg", ""), {})
+	if not family_cuts.is_empty():
+		_frame_family_table(family_cuts, play_cut_cue)
 		return
 	if not _read_only_replay and _pending_after_result:
 		if event_id == YEAR_TWO.JANUARY and _pending_result_choice_index == 2:

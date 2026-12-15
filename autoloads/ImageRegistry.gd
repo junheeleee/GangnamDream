@@ -23,6 +23,15 @@ const NARRATIVE_ONLY_CG_IDS := [
 	"cg_final_father_record_general_open", "cg_final_father_record_general_closed",
 ]
 
+# The couple is the event's collectible CG. These reverse shots and the
+# walk home are presentation cues, including when a saved result is reopened.
+const FAMILY_TABLE_CUTS := {
+	"cg_romance_family_table": {
+		"parents": "cg_family_parents_table", "answer": "cg_family_parents_answer",
+		"exit_source": 2, "exit_background": "street_day",
+	},
+}
+
 var _cast_visual_years: Dictionary = {}
 var _portrait_time_overrides: Dictionary = {}
 var _fixed_time_portraits: Dictionary = {}

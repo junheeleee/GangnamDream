@@ -29,8 +29,7 @@ func _ready() -> void:
 	AudioManager.sfx_enabled = false
 	_check_mirror_partner()
 	AudioManager.sfx_enabled = sfx_enabled
-	await AudioManager.drain_pending_timers_for_exit()
-	await get_tree().process_frame
+	await preload("res://tools/AudioMixClock.gd").stop_and_drain(get_tree())
 	if not _failures.is_empty():
 		for failure in _failures:
 			push_error("ADDICTION_ARC_CHECK_FAIL " + failure)
@@ -191,16 +190,22 @@ func _check_mirror_partner() -> void:
 		var event: Dictionary = DataRegistry.find_event("drama_addiction_mirror")
 		var memories: Dictionary = event.get("description_memory_if_known", {})
 		_expect(memories.size() == 2, "missing partner voices in " + locale)
-		for scenario in ["alone", "friends", "daeun", "jiyeon", "apart_d", "apart_j", "both"]:
+		for scenario in ["alone", "friends", "daeun", "jiyeon", "apart_d", "apart_j", "both", "busan", "no_contact"]:
 			GameState.start_new_game()
 			GameState.flags.clear()
 			GameState.cast.clear()
 			if scenario in ["daeun", "apart_d", "both", "friends"]:
 				var first: Dictionary = DataRegistry.find_event("arc_daeun_04b_future")
 				GameState.apply_choice(first, first.choices[0 if scenario == "friends" else 3])
-			if scenario in ["jiyeon", "apart_j", "both"]:
+			if scenario in ["jiyeon", "apart_j", "both", "busan", "no_contact"]:
+				GameState.apply_cast_effect("jiyeon", {"met": true})
+				var store: Dictionary = DataRegistry.find_event("arc_jiyeon_02_store")
+				GameState.apply_choice(store, store.choices[0 if scenario == "no_contact" else 1])
 				var truth: Dictionary = DataRegistry.find_event("arc_jiyeon_truth_moment")
 				GameState.apply_choice(truth, truth.choices[0])
+			if scenario == "busan":
+				GameState.flags["arc_y3_jiyeon_departure_seen"] = true
+				GameState.turn = 160
 			if scenario == "apart_d":
 				var goodbye: Dictionary = DataRegistry.find_event("arc_daeun_ghost")
 				GameState.apply_choice(goodbye, goodbye.choices[0])

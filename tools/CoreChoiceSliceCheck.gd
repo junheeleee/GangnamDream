@@ -1360,15 +1360,21 @@ func _check_chapter5_w209_mirror_fallback() -> void:
 			GameState.flags["%s_seen" % event_id] = true
 		for choice in event.get("choices", []):
 			for raw_flag in choice.get("flags", []):
-				GameState.flags[str(raw_flag)] = true
+				if str(raw_flag).ends_with("_seen"):
+					GameState.flags[str(raw_flag)] = true
 	for chapter_flag in [
-		"prologue_done", "chapter_33_seen", "chapter_34_seen",
+		"prologue_done", "chapter1_closed", "hyunsu_failed",
+		"chapter_33_seen", "chapter_34_seen",
 		"chapter_35_seen", "chapter_36_seen", "chapter_37_seen",
 	]:
 		GameState.flags[chapter_flag] = true
 	for flag in CHAPTER5_REQUIRED_ENTRY_FLAGS:
 		GameState.flags[flag] = true
 	for flag in CHAPTER5_EXCLUDED_ENTRY_FLAGS:
+		GameState.flags.erase(flag)
+	# The blanket completion above also stamped mutually exclusive breakups.
+	# Leave a live relationship for this money-only fallback case.
+	for flag in GameState.DAEUN_CHOICE_SEPARATION_FLAGS + GameState.VISITS.DA_END:
 		GameState.flags.erase(flag)
 	GameState.flags["route_invest"] = true
 	GameState.turn = 209

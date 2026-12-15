@@ -74,6 +74,9 @@ func _ready() -> void:
 					if bool(_story.get("_showing_choices")) or not (_story.get("_continue_hint") as Label).visible:
 						_fail("Legacy single-choice save reopened the rail for " + id)
 						return
+					if bool(_story.get("_story_scene_transition_active")):
+						_fail("Resume replayed a cut and blocked the first confirmation for " + id)
+						return
 					if start.get("events_seen") != GameState.events_seen:
 						_fail("Restore committed an unread choice for " + id)
 						return

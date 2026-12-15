@@ -143,14 +143,36 @@ func _check_embedded_activity_materials() -> void:
 	add_child(page)
 	var layer := CanvasLayer.new()
 	page.add_child(layer)
+	const Flow := preload("res://systems/FullStoryFlow.gd")
+	GameState.start_new_game()
+	GameState.flags[Flow.STATE_KEY] = {"profile": Flow.PROFILE_FULL}
+	GameState.flags["investment_lesson_1"] = true
+	var market := preload("res://systems/InvestmentSystem.gd").new()
+	page.add_child(market)
+	market.initialize()
 	var board := preload("res://scenes/TradingFloor.gd").new()
+	board.setup(market)
 	var table := preload("res://scenes/RouletteTable.gd").new()
 	layer.add_child(board)
 	layer.add_child(table)
+	# Labels are localized when the actual trading session starts.
+	board.open()
 	await get_tree().process_frame
 	await get_tree().process_frame
-	_expect(board._close_button.text == LocaleManager.ui("닫기", "Close"),
-		"the trade board should use the same localized close label as the story menus")
+	var opening_caption := LocaleManager.ui("닫기", "Close")
+	_expect(board.visible and board._close_button.text == opening_caption
+		and board._account_close.text == opening_caption, "trading session opened without close labels")
+	for locale in LocaleManager.SUPPORTED_LANGUAGES:
+		LocaleManager.set_language(locale)
+		board._refresh()
+		var caption := LocaleManager.ui("닫기", "Close")
+		_expect(board.visible and not caption.is_empty() and board._close_button.text == caption
+			and board._account_close.text == caption, "trade board and account close labels differ in " + locale)
+	LocaleManager.set_language("ko")
+	board._refresh()
+	# The refresh replaces asset and order buttons. UIStyle applies to them
+	# on the next frame, just like it does for the initial controls.
+	await get_tree().process_frame
 	for venue: Control in [board, table]:
 		var buttons := venue.find_children("*", "Button", true, false)
 		var matching := 0
@@ -163,6 +185,7 @@ func _check_embedded_activity_materials() -> void:
 			"%s embedded activity buttons did not receive their activity material" % venue_name)
 	_expect(page.material == UIStyle.ui_material_for("paper"),
 		"the paper surface outside the activity changed material")
+	board._on_close()
 	page.free()
 	await get_tree().process_frame
 
