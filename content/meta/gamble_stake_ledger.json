@@ -84,6 +84,11 @@
         "gamble_high_stakes_seen"
       ],
       "min_cash": 30000000,
+      "race_regular": {
+        "_doc": "Gwacheon only, after the invitation and a high seat. Settled months, never entries or tickets in one evening.",
+        "months": 12,
+        "min_cash": 20000000
+      },
       "race_stakes": [
         10000000,
         30000000,

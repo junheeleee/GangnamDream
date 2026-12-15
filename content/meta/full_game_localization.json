@@ -103956,8 +103956,8 @@
         "target_sha256": "0e2dfd3c3b86edc6d25481f87cb5d904bf1a11f02b207f43356fe3dc6740b20f"
       },
       "events:race_big_win:/description": {
-        "source_sha256": "6c09e11d38a300191798f2b266695630c837f50d392f47af25e58e781a26a81e",
-        "target_sha256": "9c5512093b96d940072722c24826b9f5225bfa12db20a91e48569c04f76fc9fc"
+        "source_sha256": "2c352f13dae90ff9b3a6e6aeda341e76be05e3cceec151b590afb0caa875a238",
+        "target_sha256": "7f8299b6959bde9981dd8c897589bccebb14d29abc65264b5d302f3107694e1a"
       },
       "events:race_big_win:/title": {
         "source_sha256": "c04f9985611ece43b451ccf8f7126b45ead3d790af8992fac78d6ffc5332de05",
@@ -106368,24 +106368,24 @@
         "target_sha256": "0902679731ad23fe90efa4a9bd390c7b7592d180e0f67b8285054e162b07162f"
       },
       "events:callback_gambling_memory:/choices/0/result_text": {
-        "source_sha256": "3c8299ef5978d4abc45fddf3a0f47481ffba6d463b02cfabb94e2b2219a40fa8",
-        "target_sha256": "55b0e9c40047d8f428eee8ef911868ae952c363caa52e984266633402ac82436"
+        "source_sha256": "42d61c7e6c1b6f02d17a2468e7b441d7910fa1a01f99acf6ddde6d46a5290a2c",
+        "target_sha256": "a11c3a693eb9f279b5e582bd60c26510690e60b8a9edbde8219f543bd34df2de"
       },
       "events:callback_gambling_memory:/choices/0/text": {
         "source_sha256": "4279289774552d16ee38c659fd72345b5c069c5d96f34d0c57ffcc7c8cc299f6",
         "target_sha256": "935c415f8d9a86c88f7aa3e472d14c20e5c26050f386d4fea17c1f5456a1c791"
       },
       "events:callback_gambling_memory:/choices/1/result_text": {
-        "source_sha256": "32a2942c15560c5bfd48d25388b6a006c796f45ab7e9f2ed8e1d38c4b8dd03da",
-        "target_sha256": "a541f672055829dfb37cdadaa1b82c0122c63266fa11d460015c5263e0c5ae7d"
+        "source_sha256": "210c702e49dff88d169eef78b7dc62da1ac4f46e6ac96aa3d23581b029662ab7",
+        "target_sha256": "a02be52f1494047ba0f6e9c48fe5eba00c5e763517cfdf49a3a09b4b026ede29"
       },
       "events:callback_gambling_memory:/choices/1/text": {
         "source_sha256": "de74eb56d1e8902aff9936912670d8e9732ec17729f37eebffc2b8ae3b46e718",
         "target_sha256": "1b99ced8d159ef283f379db5a1c64a4b1c15bb3368067b3e5d9af118f05568d0"
       },
       "events:callback_gambling_memory:/description": {
-        "source_sha256": "a55dd2fe422be32b7e407cd4ebb5de54547cb272a7c9d93376958ca32a1e5b62",
-        "target_sha256": "fd6db04c26c69533067883dc5e013aa96f5962e412abdab22691e3d3c950e75f"
+        "source_sha256": "abfa3d9b00287cfc4b5256a9a89ef3fc3f623c9c0b4883fca980c237a082592b",
+        "target_sha256": "ddfaba24cb4fce00e925919293a6c83b72f869d3c802719702b94f7d60989d6f"
       },
       "events:callback_gambling_memory:/title": {
         "source_sha256": "1a4a807a927d7f6dab6efda466f7d4b5cf6112f36574bfc4da1c06c72f7cf266",
@@ -159486,8 +159486,8 @@
         "target_sha256": "d599f37f3dd7bae1e70fe99e188b5b1cfbfb63f053c312286e495b670e96c595"
       },
       "events:race_big_win:/description": {
-        "source_sha256": "6c09e11d38a300191798f2b266695630c837f50d392f47af25e58e781a26a81e",
-        "target_sha256": "703ca5182b4d9c92d7f68cd68736a94b4b1a6851a8c4315405aca34336166527"
+        "source_sha256": "2c352f13dae90ff9b3a6e6aeda341e76be05e3cceec151b590afb0caa875a238",
+        "target_sha256": "b2f3976ff13b925613f4fb06bc8f20333abb100c4a284e2bb505984031042539"
       },
       "events:race_big_win:/title": {
         "source_sha256": "c04f9985611ece43b451ccf8f7126b45ead3d790af8992fac78d6ffc5332de05",
@@ -161898,24 +161898,24 @@
         "target_sha256": "c4c89d1a9fb429f3fe8fbd53d880cc5c95383d7fb40871d12fb54b0c2b5d7bb4"
       },
       "events:callback_gambling_memory:/choices/0/result_text": {
-        "source_sha256": "3c8299ef5978d4abc45fddf3a0f47481ffba6d463b02cfabb94e2b2219a40fa8",
-        "target_sha256": "93761a3819a5e172ce6edfda990f81cff09736d9a5b64df68cc2a17415b63455"
+        "source_sha256": "42d61c7e6c1b6f02d17a2468e7b441d7910fa1a01f99acf6ddde6d46a5290a2c",
+        "target_sha256": "a76391ab2fb05d9a62610a51a6fef3336e4de35abe050b26cf8c3be7e73840fd"
       },
       "events:callback_gambling_memory:/choices/0/text": {
         "source_sha256": "4279289774552d16ee38c659fd72345b5c069c5d96f34d0c57ffcc7c8cc299f6",
         "target_sha256": "c678ce0d806416888269e86d4787dfb32112947c97c66b010861d669305b5177"
       },
       "events:callback_gambling_memory:/choices/1/result_text": {
-        "source_sha256": "32a2942c15560c5bfd48d25388b6a006c796f45ab7e9f2ed8e1d38c4b8dd03da",
-        "target_sha256": "f816d763840c7fedbe6376ac805f8205e1a008d8d1d74123f8bd998d2131c6a7"
+        "source_sha256": "210c702e49dff88d169eef78b7dc62da1ac4f46e6ac96aa3d23581b029662ab7",
+        "target_sha256": "d8538e6be9f5749c199c6563c79c7fba58dd6b45ade6cbddf56f6879fc139d22"
       },
       "events:callback_gambling_memory:/choices/1/text": {
         "source_sha256": "de74eb56d1e8902aff9936912670d8e9732ec17729f37eebffc2b8ae3b46e718",
         "target_sha256": "90e6090cb6d0123470cbe0e806bb2c46d74fcd6904988395221c08198ddcac5e"
       },
       "events:callback_gambling_memory:/description": {
-        "source_sha256": "a55dd2fe422be32b7e407cd4ebb5de54547cb272a7c9d93376958ca32a1e5b62",
-        "target_sha256": "03a27bdc4c3c8b83586bdd895e6fea36c36db6fd8baa54adddf3223cc258d127"
+        "source_sha256": "abfa3d9b00287cfc4b5256a9a89ef3fc3f623c9c0b4883fca980c237a082592b",
+        "target_sha256": "e981451ae9764b867d043a1ccbc0b564ec4a59143bb90ae5695ea7011b3b9e02"
       },
       "events:callback_gambling_memory:/title": {
         "source_sha256": "1a4a807a927d7f6dab6efda466f7d4b5cf6112f36574bfc4da1c06c72f7cf266",
@@ -221476,8 +221476,8 @@
         "target_sha256": "5cf3965662c03535f2540639c03d8cbe60f160cb754476ed20cb153003d32c74"
       },
       "events:race_big_win:/description": {
-        "source_sha256": "6c09e11d38a300191798f2b266695630c837f50d392f47af25e58e781a26a81e",
-        "target_sha256": "890418c5d0afe79af06e7c3307339d7ab789e8c867144957e46b40c98e7afeb6"
+        "source_sha256": "2c352f13dae90ff9b3a6e6aeda341e76be05e3cceec151b590afb0caa875a238",
+        "target_sha256": "aa40f50de2ee8286de45a95d8317df672c7e909b92cdbf80e3c2bce1b91c9186"
       },
       "events:race_big_win:/title": {
         "source_sha256": "c04f9985611ece43b451ccf8f7126b45ead3d790af8992fac78d6ffc5332de05",
@@ -223888,24 +223888,24 @@
         "target_sha256": "0f5858099f6ad4168c931702fe87a6139e0de9c358859d477693cd4d0a5c4a09"
       },
       "events:callback_gambling_memory:/choices/0/result_text": {
-        "source_sha256": "3c8299ef5978d4abc45fddf3a0f47481ffba6d463b02cfabb94e2b2219a40fa8",
-        "target_sha256": "b3ce3d1ea559904e35603ab98d9d4ae667b854f77e80ba962ff0f57a9450a4ea"
+        "source_sha256": "42d61c7e6c1b6f02d17a2468e7b441d7910fa1a01f99acf6ddde6d46a5290a2c",
+        "target_sha256": "4299adfd7ae3f467cd92e7670f240d57eb217d55f26bdeceb7b4982f172ebbc1"
       },
       "events:callback_gambling_memory:/choices/0/text": {
         "source_sha256": "4279289774552d16ee38c659fd72345b5c069c5d96f34d0c57ffcc7c8cc299f6",
         "target_sha256": "dceb033a67b4fb7faef535b9f715a39a7e42e9a537e8617a6eb8d8fb30e3a072"
       },
       "events:callback_gambling_memory:/choices/1/result_text": {
-        "source_sha256": "32a2942c15560c5bfd48d25388b6a006c796f45ab7e9f2ed8e1d38c4b8dd03da",
-        "target_sha256": "a71c91643e9c04c91fd885e917db92884cff1873ec74cd445ac76144fa774edb"
+        "source_sha256": "210c702e49dff88d169eef78b7dc62da1ac4f46e6ac96aa3d23581b029662ab7",
+        "target_sha256": "0fb13bfa7f83a471d590367c1aaec693b4ebdffe19984363f5c9caf0d1ed5a2f"
       },
       "events:callback_gambling_memory:/choices/1/text": {
         "source_sha256": "de74eb56d1e8902aff9936912670d8e9732ec17729f37eebffc2b8ae3b46e718",
         "target_sha256": "34ac5db1ef03a9ca8c19503dcc91ef3c1f66947f4ae434a78cc4111613bd18a8"
       },
       "events:callback_gambling_memory:/description": {
-        "source_sha256": "a55dd2fe422be32b7e407cd4ebb5de54547cb272a7c9d93376958ca32a1e5b62",
-        "target_sha256": "5c8f9520e70fe998b0e088956865901a3cfd0f0c4face88e6291d9a6733fce11"
+        "source_sha256": "abfa3d9b00287cfc4b5256a9a89ef3fc3f623c9c0b4883fca980c237a082592b",
+        "target_sha256": "edbdeb7d184f3caa01a64cf86b62a0b8e4965488e4d8ccdcd1439e5c1250f2bd"
       },
       "events:callback_gambling_memory:/title": {
         "source_sha256": "1a4a807a927d7f6dab6efda466f7d4b5cf6112f36574bfc4da1c06c72f7cf266",
@@ -241845,7 +241845,7 @@
       }
     }
   },
-  "accepted_sha256": "51753cec8bc35d42b1cb34eb701db031e556c5c81a2000cabf829f0f45ca1f52",
+  "accepted_sha256": "3ffd2abf62e7e591b0a2463ac2c4d413c79219c5791a34f2645b48757812ffaf",
   "retained_internal_metadata": {
     "ja": {
       "endings:instant_legend:/condition": {

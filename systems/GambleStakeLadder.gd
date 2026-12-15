@@ -40,7 +40,15 @@ static func tier(activity_id: String, flags: Dictionary, turn: int, money: float
 		if not raw is Dictionary:
 			continue
 		var row: Dictionary = raw
-		if turn < int(row.get("min_turn", 0)) or money < float(row.get("min_cash", 0)):
+		var floor_cash := float(row.get("min_cash", 0))
+		if activity_id == "racetrack" and row.get("id") in HIGH_TIERS:
+			if not flags.get("gamble_high_room_accepted", false) or flags.get("gamble_high_room_declined", false):
+				continue
+			var regular: Dictionary = row.get("race_regular", {})
+			var book: Dictionary = flags.get("horse_world", {}).get("notebook", {})
+			if not regular.is_empty() and int(book.get("months", 0)) >= int(regular.months):
+				floor_cash = float(regular.min_cash)
+		if turn < int(row.get("min_turn", 0)) or money < floor_cash:
 			continue
 		if _visits(flags, activity_id) < int(row.get("min_visits", 0)):
 			continue
@@ -66,8 +74,6 @@ static func race_seats(flags: Dictionary, turn: int, money: float) -> Dictionary
 		if open.is_empty():
 			continue
 		var id := str(open.id)
-		if id == "private" and not flags.get("gamble_high_room_accepted", false):
-			continue
 		seats["entry" if id == "regular" else id] = _ints(open.race_stakes)
 	return seats
 

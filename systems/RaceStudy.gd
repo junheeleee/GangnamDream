@@ -30,15 +30,23 @@ static func challenger(horses: Array, first: int, fallback: int) -> int:
 	return next if next >= 0 else fallback
 
 
-# Wait until the projected run reaches the bend. The same archived line
-# can be helpful today and costly next time, or neutral on good going.
-static func bend_note(film: Dictionary, surface: int, remaining: float) -> String:
+# Positive favours the rail. On good going the inside saves ground
+# unless three or more leaders crowd the turn. All inputs are on the card.
+static func bend_bias(surface: int, front: int) -> int:
+	if surface == 1:
+		return -1 if front >= 3 else 1
+	return surface - 1
+
+
+static func bend_note(film: Dictionary, surface: int, remaining: float, front := -1) -> String:
 	if film.is_empty() or remaining > 600.0 or surface not in [0, 1, 2]:
 		return "scout"
 	var line := HR.bend_line(film, 600.0)
 	if is_zero_approx(line):
 		return "scout"
 	if surface == 1:
+		if front >= 0:
+			return ("crowd_" if front >= 3 else "room_") + ("rail" if line < 0 else "wide")
 		return "level_rail" if line < 0 else "level_wide"
 	if line < 0:
 		return "wet_rail" if surface == 2 else "dry_rail"
@@ -164,3 +172,45 @@ static func report(h: Dictionary, row: Dictionary, film: Dictionary, surface: in
 	if front >= 3:
 		return ["crowd" if h.style == 0 else "wait"]
 	return ["break" if h.style == 0 else "late"]
+
+
+# A notebook belongs to one career. A frequency table (at most the roster)
+# replaces an unbounded log. Only the live settlement calls this function.
+static func settle(world: Dictionary, week: int, horses: Array, picks: Array, winner: Dictionary,
+		net: int, win_ticket: bool, met_guide: bool) -> void:
+	var book: Dictionary = world.get("notebook", {})
+	var month := maxi(0, week - 1) / 4
+	if month > int(book.get("last_month", -1)):
+		book.last_month = month
+		book.months = int(book.get("months", 0)) + 1
+	book.net = int(book.get("net", 0)) + net
+	book.best = maxi(net, int(book.get("best", 0)))
+	book.worst = mini(net, int(book.get("worst", 0)))
+	var counts: Dictionary = book.get("counts", {})
+	for gate in picks:
+		var id := str(int(horses[gate].name_id))
+		counts[id] = int(counts.get(id, 0)) + 1
+		if int(counts[id]) > int(counts.get(str(book.get("favorite", "")), 0)):
+			book.favorite = id
+	book.counts = counts
+	# A place or an ordered combination can't be compared to a win ticket.
+	if win_ticket:
+		var popular := 0
+		for i in horses.size():
+			if horses[i].odds < horses[popular].odds:
+				popular = i
+		if horses[picks[0]].odds != horses[popular].odds:
+			_duel(book, "public", horses, picks[0], popular, winner)
+		if met_guide and horses.size() >= 3:
+			_duel(book, "guide", horses, picks[0], 2, winner)
+	world.notebook = book
+
+
+static func _duel(book: Dictionary, key: String, horses: Array, mine: int, rival: int, winner: Dictionary) -> void:
+	if mine == rival:
+		return
+	var record: Array = book.get(key, [0, 0, 0])
+	record[0] = int(record[0]) + int(horses[mine].rid == winner.rid)
+	record[1] = int(record[1]) + int(horses[rival].rid == winner.rid)
+	record[2] = int(record[2]) + 1
+	book[key] = record

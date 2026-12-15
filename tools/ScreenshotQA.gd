@@ -25659,10 +25659,25 @@ func _shot_racetrack(prefix: String = "") -> void:
 	await _settle(0.3)
 	await _save(_shot_name(prefix, "07c_racetrack_pick_badge"))
 	node._place_bet(10_000.0)
-	await _settle(1.2)
-	await _save(_shot_name(prefix, "07a_racetrack_race"))
-	await _settle(4.2)
-	await _save(_shot_name(prefix, "07b_racetrack_result"))
+	# The oval has different distances. Capture a real bend and a settled
+	# ticket instead of assigning a result filename to a running field.
+	var clock := get_tree().create_timer(35.0)
+	var runner: Dictionary = node._race.horses[0]
+	while node._phase == node.Phase.RACE and clock.time_left > 0:
+		if node._race.distance * (1.0 - node._display_progress(runner, 0)) <= 625.0:
+			break
+		await get_tree().process_frame
+	if node._phase != node.Phase.RACE or clock.time_left <= 0:
+		_fail("Racetrack failed to reach the bend")
+	else:
+		await _save(_shot_name(prefix, "07a_racetrack_race"))
+	while node._phase == node.Phase.RACE and clock.time_left > 0:
+		await get_tree().process_frame
+	if node._phase != node.Phase.RESULT or node._completed_races != 1:
+		_fail("Racetrack failed to settle exactly one ticket")
+	else:
+		await _settle(0.6)
+		await _save(_shot_name(prefix, "07b_racetrack_result"))
 	node.skip_countdown_for_smoke = false
 	if "visible" in node:
 		node.visible = false

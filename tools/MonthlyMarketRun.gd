@@ -123,15 +123,15 @@ func _visit_bill(main: Node, desk: Node, key: String, bill: int) -> void:
 			if not await _drive_casino(proxy):
 				await get_tree().process_frame
 		elif key == "race":
-			if (_challenge or _race_path == "stakes") and not seat_tried:
+			if (_challenge or _race_path in ["stakes", "private"]) and not seat_tried:
 				seat_tried = true
 				await _choose_stand(hub.session)
 			if hub.session._phase == TRACK.Phase.RACE and tickets.size() == hub.session._completed_races:
 				tickets.append(hub.session._bet_stake)
-			if not _race_path.is_empty():
-				await _study_ticket(hub.session)
-			elif _challenge and hub.session._seat == "private":
+			if _challenge and hub.session._seat == "private":
 				await _challenge_ticket(hub.session)
+			elif not _race_path.is_empty():
+				await _study_ticket(hub.session)
 			else:
 				await _drive_racetrack(hub.session)
 		else:
@@ -183,7 +183,7 @@ func _drive_racetrack(track: TRACK) -> void:
 		_horse_target = -1
 	await super(track)
 
-# The challenge still has to earn the invitation, 30M and a high seat.
+# The challenge must earn its invitation, qualifying balance and high seat.
 # One private ticket per visit, bibs 1/2/3. No outcome or hidden state lookup.
 func _choose_stand(track: TRACK) -> void:
 	print("STAND_AVAILABLE ", GameState.turn, " ", GameState.money, " ", track._seats.keys(), " pressure=", GameState.addiction_tendency)
@@ -383,19 +383,74 @@ func _study_ticket(track: TRACK) -> void:
 		await _activate_button(sheet.controls.back())
 		return
 	var slot := _study_budget(track)
-	if slot < 0:
+	if slot < 0 and not (_race_path == "private" and track._seat == "private"):
 		await _send_key(KEY_ESCAPE)
 	elif track._bet_type != TRACK.BetType.WIN:
 		await _send_key(KEY_RIGHT)
 	elif track._picks.is_empty():
 		if _horse_target < 0:
-			_horse_target = study_pick(track._race, _lines, _race_path,
+			_horse_target = study_pick(track._race, _lines, "price_one" if _race_path == "private" else _race_path,
 				hash([_profile.seed, bill, track._completed_races]))
+			if _race_path == "private" and track._seats.has("private"):
+				await _compare_archive(track)
 		await _send_key(KEY_DOWN if track._pad_horse_idx != _horse_target else KEY_ENTER)
 	elif track._pad_stake_idx != slot:
 		await _send_key(KEY_PAGEDOWN if track._pad_stake_idx < slot else KEY_PAGEUP)
 	else:
 		await _send_key(KEY_ENTER)
+
+
+# A cautious regular can compare the two actual archive columns, then
+# take a smaller seat. Do not use the form of an unplayed race.
+func _compare_archive(track: TRACK) -> void:
+	if track._seat != "private":
+		await _choose_stand(track)
+	if track._seat != "private":
+		_fail("Private seat missing")
+		return
+	for step in track._race.horses.size():
+		if track._pad_horse_idx == _horse_target:
+			break
+		await _send_key(KEY_DOWN)
+	await _send_key(KEY_N)
+	var room := track.get_node_or_null("RaceLounge")
+	if not is_instance_valid(room):
+		_fail("Archive did not open")
+		return
+	for frame in 180:
+		if room._cols.all(func(c): return c.film.is_empty() or c.bend_seen):
+			break
+		await get_tree().process_frame
+	var best := -1.0
+	var first := _horse_target
+	for col in room._cols:
+		var horse: Dictionary = track._race.horses[col.gate]
+		var line := float(_lines.get(horse.name, 0))
+		if not col.film.is_empty() and col.bend_seen:
+			line = signf(TRACK.HR.bend_line(col.film, 600.0))
+		var score := archive_score(track._race, col.gate, line, true)
+		if score > best:
+			best = score
+			_horse_target = col.gate
+	await _send_key(KEY_ESCAPE)
+	await _send_key(KEY_X)
+	await _send_key(KEY_ENTER)
+	var seats := track.get_node_or_null("CasinoSheet")
+	if not is_instance_valid(seats):
+		_fail("Return to small tickets unavailable")
+		return
+	await _activate_button(seats.controls.front())
+	print("STUDIED ", GameState.turn, " ", first, " ", _horse_target, " ", track._seat)
+
+
+static func archive_score(card: Dictionary, gate: int, line: float, band: bool) -> float:
+	var horse: Dictionary = card.horses[gate]
+	var factor := 1.0
+	if gate == card.scout_gate:
+		factor = {"loose": 1.04, "stiff": 0.96, "even": 1.0}[card.scout_note]
+	if band:
+		factor *= {"shortened": 1.12, "steady": 1.0, "drifted": 0.88}[horse.price_band]
+	return (1.0 - 0.21 * TRACK.HW.Study.bend_bias(card.track_i, card.front) * line) * factor / float(horse.odds)
 
 
 func _study_budget(track: TRACK) -> int:
@@ -421,7 +476,7 @@ static func study_pick(card: Dictionary, memory: Dictionary, path: String, draw:
 		if path == "price_one":
 			score = 1.0 / float(h.odds)
 		if path in ["watch", "value", "stakes", "price_one"]:
-			score *= 1.0 - 0.21 * (float(card.track_i) - 1.0) * float(memory.get(h.name, 0))
+			score *= 1.0 - 0.21 * TRACK.HW.Study.bend_bias(card.track_i, card.front) * float(memory.get(h.name, 0))
 		if path in ["value", "stakes"]:
 			score *= float(h.odds)
 		scores.append(score)

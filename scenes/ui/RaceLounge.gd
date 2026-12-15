@@ -288,7 +288,7 @@ func _process(delta: float) -> void:
 			if not col.bend_seen:
 				var remaining := float(col.row.dist) * (1.0 - HR.progress(col.film, _at + col.skip))
 				if remaining <= 600.0:
-					col.heading.text = word(Study.bend_note(col.film, _host._race.track_i, remaining))
+					col.heading.text = word(Study.bend_note(col.film, _host._race.track_i, remaining, _host._race.front))
 					col.bend_seen = true
 			col.screen.queue_redraw()
 	if _at >= _duration:

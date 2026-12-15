@@ -198,6 +198,27 @@ func _check_aftermath() -> void:
 	_expect(bool(flags.get(SET.YOON_LENT_FLAG, false)) and bool(flags.get(SET.HAN_QUIT_FLAG, false)),
 		"the regulars' leaving is not a plain flag")
 	_expect(SET.aftermath(flags).size() == 4, "the aftermath does not read the regulars")
+	const HW := preload("res://systems/HorseWorld.gd")
+	var world := {}
+	var runners := [{"rid": 0, "name_id": 0, "odds": 4.5}, {"rid": 1, "name_id": 5, "odds": 3.5},
+		{"rid": 2, "name_id": 2, "odds": 2.5}]
+	for week in [4, 4, 8, 12, 12]:
+		HW.Study.settle(world, week, runners, [1], runners[1], 10000, true, true)
+	var book: Dictionary = world.notebook
+	_expect(book.months == 3 and book.counts["5"] == 5 and book.guide == [5, 0, 5]
+		and book.public == [5, 0, 5], "settled months, horse identity or duel")
+	var loaded: Dictionary = JSON.parse_string(JSON.stringify({"horse_world": world}))
+	var replay: Dictionary = loaded.horse_world.notebook
+	var nameplate := HW.display_name(runners[1])
+	var ahead := SET.race_memory(loaded)
+	_expect(ahead.contains(nameplate) and SET.aftermath(loaded) == [ahead], "favorite missing after save")
+	replay.net = -1000000
+	replay.worst = -1000000
+	replay.last_text = "daeun"
+	var behind := SET.race_memory(loaded)
+	_expect(behind.contains(nameplate) and behind != ahead and behind.contains(SET._race_word("echo_daeun"))
+		and not behind.contains(SET._race_word("echo_jiyeon")), "win/loss or partner crossed")
+	_expect(SET.race_memory({"horse_world": {"last_finished_ticket": {}}}).is_empty(), "old save fabricated a notebook")
 	var refused := {}
 	REG.settle_debt(refused, 120, 0)
 	_expect(not refused.has(SET.YOON_LENT_FLAG), "refusing the loan reads as lending")

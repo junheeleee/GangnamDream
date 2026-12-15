@@ -3563,8 +3563,8 @@ func _check_production_activity(checkpoint: Dictionary) -> void:
 			race.call("_process", float(race.get("_race_dur")) + 1.0)
 			var payout: float = float(race.get("_payout_amt"))
 			var settled_payout: float = GameState.settle_cash(payout)
-			_expect((quote == "4.8" and payout == 48_000 and payout == settled_payout) if mode == "round-win" else payout == 0.0,
-				"actual seeded activity did not cover its quoted 4.8 WIN or zero LOSS: %s" % mode)
+			_expect((quote == "4.5" and payout == 45_000 and payout == settled_payout) if mode == "round-win" else payout == 0.0,
+				"actual seeded activity did not cover its quoted 4.5 WIN or zero LOSS: %s" % mode)
 			var payout_proof: String = JSON.stringify({"mode": mode,
 				"cash_before": money_before, "raw_payout": payout, "settled_payout": settled_payout,
 				"cash_after": GameState.money, "completed": int(race.get("_completed_races")),

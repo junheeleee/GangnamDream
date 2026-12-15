@@ -5,6 +5,7 @@ const Readout := preload("res://scenes/ui/StatusReadout.gd")
 ## MainGame이 인스턴스해 overlay로 붙이고 open()으로 표시. 닫으면 closed 시그널.
 
 const FULL_STORY_FLOW := preload("res://systems/FullStoryFlow.gd")
+const Visits := preload("res://systems/StoryVisits.gd")
 const Risk := preload("res://systems/CasinoRisk.gd")
 const WagerText := preload("res://locale/casino_visit.json")
 const STAKE_LADDER := preload("res://systems/GambleStakeLadder.gd")
@@ -14,10 +15,10 @@ var _leave_button: Button
 var _rules_button: Button
 
 enum Phase { BETTING, RACE, RESULT }
-enum BetType { PLACE, WIN, QUINELLA, TRIFECTA }
+enum BetType { PLACE, WIN, QUINELLA, TRIFECTA, EXACTA }
 
-const BET_PICKS := [1, 1, 2, 3]           # 필요한 말 수
-const BET_ORDERED := [false, false, false, true]   # 삼쌍승만 착순 순서 중요
+const BET_PICKS := [1, 1, 2, 3, 2]           # 필요한 말 수
+const BET_ORDERED := [false, false, false, true, true]   # 쌍승·삼쌍승은 착순 순서 중요
 # Every ticket slot owns a colour. The number always identifies the saddle,
 # even when the predicted finish order and the live standings disagree.
 static var _ticket_colors := [Readout.Brand.GOLD, Color("#69dfd0"), Color(UIStyle.C_ACCENT_PURPLE).lightened(0.34)]
@@ -70,6 +71,7 @@ var _completed_races: int = 0
 var _entry_balance: float = 0.0
 var _world: Dictionary = {}      # 영속 로스터(GameState.flags["horse_world"] 참조)
 var _tip: Dictionary = {}        # 이번 경주 정보상 팁
+var _reply := ""
 var _tip_seen: bool = false      # 이번 경주 팁을 샀는가
 var skip_countdown_for_smoke: bool = false
 var _pad_navigation_active: bool = false
@@ -139,6 +141,7 @@ func _bet_name(t: int) -> String:
 		BetType.WIN: return _tr("단승", "Win")
 		BetType.QUINELLA: return _tr("복승", "Quinella")
 		BetType.TRIFECTA: return _tr("삼쌍승", "Trifecta")
+		BetType.EXACTA: return Sheet.line("exacta")
 	return "?"
 
 func _bet_desc(t: int) -> String:
@@ -146,6 +149,7 @@ func _bet_desc(t: int) -> String:
 		BetType.PLACE: return _tr("고른 말이 1·2착 안에 들면 적중 — 안전, 낮은 배당", "Win if your horse finishes 1st or 2nd — safer, lower payout")
 		BetType.WIN: return _tr("고른 말이 1착이면 배당만큼 — 기본", "Win if your horse finishes 1st — standard bet")
 		BetType.QUINELLA: return _tr("고른 2마리가 1·2착 (순서 무관) — 중간 배당", "Two selected horses must finish 1st/2nd in any order — medium payout")
+		BetType.EXACTA: return Sheet.line("exacta_rule")
 		BetType.TRIFECTA: return _tr("1·2·3착을 순서까지 정확히 — 대박, 초고배당", "Pick the exact 1st/2nd/3rd order — jackpot payout")
 	return ""
 
@@ -587,10 +591,10 @@ func _unhandled_input(event: InputEvent) -> void:
 					or event.is_action_pressed("ui_right"):
 				handled = _pad_move_result(1)
 			elif event.is_action_pressed("ui_accept"):
-				if _pad_result_idx == 0:
-					_new_race()
-				else:
-					_on_exit()
+				match _pad_result_idx:
+					0: _new_race()
+					1: _on_exit()
+					2: _share_result()
 				handled = true
 			elif event.is_action_pressed("ui_cancel"):
 				_on_exit()
@@ -645,7 +649,7 @@ func _pad_cycle_stake(delta: int) -> bool:
 	return true
 
 func _pad_move_result(delta: int) -> bool:
-	_pad_result_idx = int(posmod(_pad_result_idx + delta, 2))
+	_pad_result_idx = int(posmod(_pad_result_idx + delta, 2 if _recipient().is_empty() else 3))
 	AudioManager.play("click")
 	_render()
 	return true
@@ -687,6 +691,7 @@ func _new_race() -> void:
 	_pad_result_idx = 0
 	_tip = {}
 	_tip_seen = false
+	_reply = ""
 	_phase = Phase.BETTING
 	_races_today += 1
 	_render()
@@ -789,7 +794,7 @@ func _value_pick() -> int:
 	var best: float = -1.0
 	var bi: int = -1
 	for i in range(hs.size()):
-		var ratio: float = (est[i] / s) / max(0.86 / float(hs[i]["odds"]), 0.001)
+		var ratio: float = (est[i] / s) / max((1.0 - HR.TAKE) / float(hs[i]["odds"]), 0.001)
 		if ratio > best:
 			best = ratio; bi = i
 	return bi if best > 1.15 else -1
@@ -824,6 +829,8 @@ func _render_betting() -> void:
 	head.text = "   [b]%s[/b]    /    %s" % [day_text("head"), outlook]
 	if _race.get("testing_bend", false):
 		head.text += "     [color=#%s]%s[/color]" % [Readout.Brand.GOLD.to_html(false), day_text("wet_warning")]
+	elif _race.track_i == 1:
+		head.text += "     [color=#%s]%s[/color]" % [Readout.Brand.GOLD.to_html(false), Sheet.line("bend_crowd" if _race.front >= 3 else "bend_room")]
 	_content.add_child(head)
 
 	var tip_target: int = int(_tip.get("target", -1)) if _tip_seen else -1
@@ -857,6 +864,9 @@ func _render_betting() -> void:
 		if GameState.flags.get(clue, false):
 			var note := day_text("mentor" if clue == "race_studied_form" else "study")
 			vb.add_child(UIStyle.make_wrap_label(note, 16, Readout.Brand.GOLD.to_html()))
+	if _seat == "high_stakes" and not _seats.has("private"):
+		var months := int(_world.get("notebook", {}).get("months", 0))
+		vb.add_child(UIStyle.make_wrap_label(Sheet.line("pass_progress") % mini(months, 12), 16, UIStyle.C_TEXT_SECONDARY))
 	var ticket: Dictionary = _world.get("last_finished_ticket", {})
 	if not ticket.is_empty():
 		var form := str(ticket["form"])
@@ -871,6 +881,7 @@ func _render_betting() -> void:
 	elif not _arrival_memory.is_empty() and _completed_races == 0:
 		vb.add_child(UIStyle.make_wrap_label(_arrival_memory, 16, UIStyle.C_TEXT_SECONDARY))
 
+	var purchases: Dictionary = _world.get("notebook", {}).get("counts", {})
 	for i in range(hs.size()):
 		var h: Dictionary = hs[i]
 		var pos: int = _picks.find(i)
@@ -883,7 +894,7 @@ func _render_betting() -> void:
 		var tag: String = ""
 		if i == tip_target: tag += _tr("  [color=#6cc5ff]정보상 지목[/color]", "  [color=#6cc5ff]Tipster pick[/color]")
 		if i == vpick: tag += _tr("  [color=#f0c45d]저평가[/color]", "  [color=#f0c45d]Value[/color]")
-		# 선택 배지: 삼쌍승은 착순, 그 외는 텍스트 태그
+		# 선택 배지: 쌍승·삼쌍승은 착순, 그 외는 텍스트 태그
 		var badge: String = "[color=#%s]%s[/color]  " % [_silk(i).to_html(false), _bib(i)]
 		if sel:
 			var marker := (_tr("%d순위 ", "%d. ") % (pos + 1)) if ordered else _tr("[color=#ffe14d]선택[/color] ", "[color=#ffe14d]PICK[/color] ")
@@ -896,6 +907,9 @@ func _render_betting() -> void:
 		var notes := "%s   ·   %s   ·   %s   ·   %s   ·   %dm / %s   ·   %s" % [
 			day_text("age") % int(h.age), day_text("family%d" % h.family), gait,
 			day_text("focus%d" % h.specialty), int(h.dist_pref), HW.track_name(int(h.cond_pref)), str(h.recent)]
+		var times := int(purchases.get(str(int(h.name_id)), 0))
+		if times >= 3:
+			notes += "   ·   " + Sheet.line("book_backed") % times
 		var narrow := _seat != "entry" or size.x < 1100
 		var stars := PackedStringArray()
 		for key in ["star_class", "star_dist", "star_cond", "star_jockey"]:
@@ -948,7 +962,7 @@ func _render_betting() -> void:
 	_build_dealer_row(bet_panel)
 	_add_pad_hint(bet_panel, _race_legend)
 
-	# 베팅종류 선택 (연승/단승/복승/삼쌍승)
+	# 베팅종류 선택 (연승/단승/복승/삼쌍승/쌍승)
 	var type_row := HBoxContainer.new()
 	type_row.add_theme_constant_override("separation", 6)
 	bet_panel.add_child(type_row)
@@ -1056,7 +1070,7 @@ func _preview_stake(bar: HBoxContainer, loss: int, stake: int) -> void:
 
 
 func _set_bet_type(t: int) -> void:
-	if t == _bet_type: return
+	if t < 0 or t >= BET_PICKS.size() or t == _bet_type: return
 	_bet_type = t
 	_picks = []
 	_render()
@@ -1108,6 +1122,10 @@ func _consult_dealer() -> void:
 	if GameState.money < 3000:
 		_flash(_tr("현금이 부족하다", "Not enough cash"), "#e85d5d"); return
 	GameState.add_money(-3000)
+	if FULL_STORY_FLOW.is_full_run():
+		var book: Dictionary = _world.get("notebook", {})
+		book.net = int(book.get("net", 0)) - 3000
+		_world.notebook = book
 	if not FULL_STORY_FLOW.is_full_run():
 		GameState.addiction_tendency = clampi(GameState.addiction_tendency + 1, 0, 100)
 	GameState.stats_changed.emit()
@@ -1148,6 +1166,7 @@ func _current_odds() -> float:
 		BetType.PLACE: return HR.place_odds(_race, _picks[0])
 		BetType.WIN: return float(_race["horses"][_picks[0]]["odds"])
 		BetType.QUINELLA: return HR.quinella_odds(_race, _picks[0], _picks[1])
+		BetType.EXACTA: return HR.exacta_odds(_race, _picks[0], _picks[1])
 		BetType.TRIFECTA: return HR.trifecta_odds(_race, _picks[0], _picks[1], _picks[2])
 	return 0.0
 
@@ -1523,12 +1542,15 @@ func _finish_race() -> void:
 		BetType.PLACE: payout = HR.payout_place(_race, _picks[0], _bet_stake, _finish)
 		BetType.WIN: payout = HR.payout_win(_race, _picks[0], _bet_stake, _finish)
 		BetType.QUINELLA: payout = HR.payout_quinella(_race, _picks[0], _picks[1], _bet_stake, _finish)
+		BetType.EXACTA: payout = HR.payout_exacta(_race, _picks[0], _picks[1], _bet_stake, _finish)
 		BetType.TRIFECTA: payout = HR.payout_trifecta(_race, _picks[0], _picks[1], _picks[2], _bet_stake, _finish)
 	if FULL_STORY_FLOW.is_full_run():
 		var row := Risk.evening(Risk.TRACK)
 		# Preserve the previous ticket on saves made before the weekly ledger.
 		row.last_loss = last_lost_stake()
 		Risk.settle_outside(row, roundi(_bet_stake), roundi(payout - _bet_stake), _completed_races == 1, roundi(GameState.money))
+		HW.Study.settle(_world, Visits.evening(), _race.horses, _picks, _finish[0],
+			roundi(payout - _bet_stake), _bet_type == BetType.WIN, GameState.flags.get("racetrack_guide_met", false))
 	# The first horse on the player's ticket is also defined for multi-horse bets.
 	# The stake is a whole-ticket result, independent of this horse’s placing.
 	var horse: Dictionary = _race.horses[_picks[0]]
@@ -1577,13 +1599,13 @@ func _render_result() -> void:
 
 	var margin := MarginContainer.new()
 	margin.add_theme_constant_override("margin_left", 22)
-	margin.add_theme_constant_override("margin_top", 18)
+	margin.add_theme_constant_override("margin_top", 12)
 	margin.add_theme_constant_override("margin_right", 22)
-	margin.add_theme_constant_override("margin_bottom", 18)
+	margin.add_theme_constant_override("margin_bottom", 12)
 	panel.add_child(margin)
 
 	var box := VBoxContainer.new()
-	box.add_theme_constant_override("separation", 12)
+	UIStyle.apply_notice_spacing(box, 7)
 	margin.add_child(box)
 
 	var header := HBoxContainer.new()
@@ -1705,9 +1727,11 @@ func _render_result() -> void:
 	_pulse_node(net_lbl, 1.10, 0.34)
 
 	var photo := Control.new()
-	photo.custom_minimum_size = Vector2(0, 178)
+	photo.custom_minimum_size = Vector2(0, 150 if _tip_seen and GameState.addiction_tendency >= 70 else 164)
 	photo.draw.connect(func(): _draw_finish_photo(photo))
 	box.add_child(photo)
+	if FULL_STORY_FLOW.is_full_run() and _world.get("notebook", {}).has("counts"):
+		_add_race_notes(photo)
 
 	# 정보상 팁을 샀다면 진위 공개 — 다음엔 안목을 믿을지 학습
 	if _tip_seen:
@@ -1757,6 +1781,63 @@ func _render_result() -> void:
 	if _should_show_pad_cursor() and _pad_result_idx == 1:
 		_mark_pad_button(leave)
 	row.add_child(leave)
+	var pid := _recipient()
+	if not pid.is_empty():
+		var share := Button.new()
+		share.name = "ShareRace"
+		share.text = Sheet.line("book_share_" + pid)
+		share.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_style(share, "#172133", "#829ab3")
+		share.pressed.connect(_share_result)
+		if _should_show_pad_cursor() and _pad_result_idx == 2:
+			_mark_pad_button(share)
+		row.add_child(share)
+
+
+func _subject() -> String:
+	var net := roundi(_payout_amt - _bet_stake)
+	if absi(net) >= 500000:
+		return "win" if net > 0 else "loss"
+	var id := str(int(_race.horses[_picks[0]].name_id))
+	return "horse" if int(_world.notebook.counts.get(id, 0)) >= 3 else ""
+
+
+func _recipient() -> String:
+	if _phase != Phase.RESULT or not FULL_STORY_FLOW.is_full_run() or not _reply.is_empty() or _picks.is_empty():
+		return ""
+	var book: Dictionary = _world.get("notebook", {})
+	if not book.has("counts") or int(book.get("sent_month", -1)) == Visits.month(Visits.evening()):
+		return ""
+	var pid := Visits.partner()
+	if pid.is_empty() or Visits.channel(pid, Visits.evening()).is_empty():
+		return ""
+	var subject := _subject()
+	if subject.is_empty() or book.get("shared", {}).has(pid + "_" + subject):
+		return ""
+	return pid
+
+
+func _share_result() -> void:
+	var pid := _recipient()
+	if pid.is_empty():
+		return
+	var subject := _subject()
+	var key := pid + "_" + subject
+	var book: Dictionary = _world.notebook
+	var shared: Dictionary = book.get("shared", {})
+	shared[key] = int(_race.horses[_picks[0]].name_id)
+	book.shared = shared
+	book.last_text = pid
+	book.sent_month = Visits.month(Visits.evening())
+	_reply = Sheet.line("book_" + key)
+	if subject == "horse":
+		if pid == "jiyeon" and Visits.channel(pid, Visits.evening()) == "busan":
+			_reply = Sheet.line("book_busan")
+		else:
+			_reply = _reply % _horse_name(_race.horses[_picks[0]])
+	_pad_result_idx = 1
+	_render()
+
 
 func _make_result_row(rank: int) -> Control:
 	var h: Dictionary = _finish[rank]
@@ -1835,6 +1916,43 @@ func _pick_summary_text() -> String:
 func _signed_money(amount: float) -> String:
 	return Readout.won(amount, true)
 
+func _add_race_notes(photo: Control) -> void:
+	var horse: Dictionary = _race.horses[_picks.front()]
+	var book: Dictionary = _world.notebook
+	var backed := int(book.counts.get(str(int(horse.name_id)), 0))
+	var mid := 1
+	for runner in _race.horses:
+		if runner.splits[2] < horse.splits[2]:
+			mid += 1
+	var notes := VBoxContainer.new()
+	notes.name = "RaceNotebook"
+	notes.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	photo.add_child(notes)
+	notes.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	notes.offset_left = 255
+	notes.offset_right = -322
+	notes.offset_top = 18
+	UIStyle.apply_notice_spacing(notes, 4)
+	var nameplate := Sheet.line("book_middle") % [_horse_name(horse), mid, _finish.find(horse) + 1]
+	notes.add_child(UIStyle.make_wrap_label(nameplate, 19, _silk(_picks[0]).to_html(), true))
+	var line := HR.bend_line(horse, 600.0)
+	var side := Sheet.line("book_inside" if line < 0 else "book_wide")
+	var fit := Sheet.line("book_fit" if line * HW.Study.bend_bias(_race.track_i, _race.front) < 0 else "book_fight")
+	notes.add_child(UIStyle.make_wrap_label(Sheet.line("book_line") % [side, fit, backed], 17, Readout.Brand.PAPER.to_html()))
+	var comment := _reply
+	if comment.is_empty() and _bet_type == BetType.WIN:
+		var guide: Array = book.get("guide", [0, 0, 0])
+		var duel: Array = book.get("public", [0, 0, 0])
+		if int(guide[2]) == 5 and _picks.front() != 2 and int(guide[0]) > int(guide[1]):
+			comment = Sheet.line("book_veteran")
+		elif int(guide[2]) > 0 and (int(guide[2]) % 3 == 0 or int(duel[2]) == 0):
+			comment = Sheet.line("book_guide") % [int(guide[0]), int(guide[1])]
+		elif int(duel[2]) > 0:
+			comment = Sheet.line("book_duel") % [int(duel[0]), int(duel[1])]
+	if not comment.is_empty():
+		notes.add_child(UIStyle.make_wrap_label(comment, 17, Readout.Brand.GOLD.to_html()))
+
+
 func _draw_finish_photo(ctrl: Control) -> void:
 	var sz := ctrl.size
 	if sz.x < 60.0 or sz.y < 60.0:
@@ -1847,7 +1965,11 @@ func _draw_finish_photo(ctrl: Control) -> void:
 	ctrl.draw_string(f, rect.position + Vector2(16.0, 24.0), _canvas_caption("PHOTO FINISH"),
 		HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Readout.Brand.GOLD)
 	var finish_x := rect.end.x - 110.0
-	ctrl.draw_rect(Rect2(finish_x - 200, rect.position.y + 30.0, 224, rect.size.y - 38), Readout.Brand.PAPER.darkened(0.25))
+	var camera := Oval.new()
+	camera.canvas = ctrl
+	camera.font = _font_bold
+	var sand := Oval.track_sand(int(_race.track_i)).lerp(Readout.Brand.PAPER, 0.15)
+	ctrl.draw_rect(Rect2(finish_x - 200, rect.position.y + 30.0, 224, rect.size.y - 38), sand)
 	ctrl.draw_line(Vector2(finish_x, rect.position.y + 28.0), Vector2(finish_x, rect.end.y - 12.0), Color("#ffffff"), 2.0)
 	for k in range(0, int(rect.size.y - 40.0), 10):
 		var tile := Color(1, 1, 1, 0.68) if (k / 10) % 2 == 0 else Color(0, 0, 0, 0.62)
@@ -1856,19 +1978,21 @@ func _draw_finish_photo(ctrl: Control) -> void:
 		var h: Dictionary = _finish[rank]
 		var hidx: int = _race["horses"].find(h)
 		var col := _silk(hidx)
-		var y := rect.position.y + 58.0 + float(rank) * 34.0
-		var x := finish_x - float(rank) * 52.0 - 32.0
+		var y := rect.position.y + 48.0 + float(rank) * 29.0
+		# Freeze the field at the instant the winner crosses. Keep each
+		# runner on a separate line so photo finishes remain legible.
+		var elapsed := float(_finish.front()._ftime)
+		var gap_m := (1.0 - HR.progress(h, elapsed)) * float(_race.distance) if h.has("splits") else 0.0
+		var x := finish_x - 22.0 - clampf(gap_m * 2.0, 0.0, 148.0)
 		ctrl.draw_line(Vector2(rect.position.x + 28.0, y + 14.0), Vector2(rect.end.x - 28.0, y + 14.0), Color(1, 1, 1, 0.08), 1.0)
-		var src := Rect2(rank * 128.0, 0, 128, 128)
-		var dst := Rect2(Vector2(x - 25.0, y - 15.0), Vector2(52.0, 52.0))
-		Oval.draw_horse(ctrl, HORSE_TEX, dst, src, Oval.coat(h, hidx))
-		var bib := Rect2(Vector2(x - 12.0, y - 1.0), Vector2(24.0, 20.0))
+		camera.draw_side(HORSE_TEX, h, hidx, col, Vector2(x, y), 49.0, float(_race.distance) - gap_m)
+		var bib := Rect2(Vector2(finish_x + 35, y - 10.0), Vector2(28.0, 20.0))
 		ctrl.draw_rect(bib.grow(1.5), INK)
 		ctrl.draw_rect(bib, col)
 		ctrl.draw_string(f, bib.position + Vector2(0, 16), str(hidx + 1),
 			HORIZONTAL_ALIGNMENT_CENTER, 24, 16, INK)
 		var runner := _bib(hidx) + "  " + _horse_name(h)
-		ctrl.draw_string(_font_bold if hidx in _picks else _font, Vector2(rect.position.x + 58.0, y + 17.0),
+		ctrl.draw_string(_font_bold if hidx in _picks else _font, Vector2(rect.position.x + 42.0, y + 6.0),
 			_tr("%d위  %s", "%d.  %s") % [rank + 1, runner], HORIZONTAL_ALIGNMENT_LEFT, -1, 15, _silk(hidx))
 
 func _result_style(bg: String, border: String, alpha: float, border_width: int, radius: int) -> StyleBoxFlat:
@@ -2024,6 +2148,9 @@ func _record_tip_outcome() -> void:
 	record["asked"] = int(record.get("asked", 0)) + 1
 	if _tip_finished_first():
 		record["right"] = int(record.get("right", 0)) + 1
+	var recent: Array = record.get("recent", [])
+	recent.push_front(int(_tip_finished_first()))
+	record.recent = recent.slice(0, 3)
 	GameState.flags[TIP_RECORD_FLAG] = record
 
 func _tip_record_line() -> String:
@@ -2032,5 +2159,10 @@ func _tip_record_line() -> String:
 	var asked := int(record.get("asked", 0))
 	if asked <= 0:
 		return _tr("아직 결승선에서 확인한 제보가 없다.", "No tips checked at the finish yet.")
+	if record.get("recent", []).size() == 3:
+		var marks := PackedStringArray()
+		for hit in record.recent:
+			marks.append("○" if hit else "×")
+		return Sheet.line("book_tip") % [asked, int(record.get("right", 0)), "  ".join(marks)]
 	return _tr("결승까지 본 제보 %d회 · 지목마 1착 %d회",
 		"Tips checked at the finish: %d · First-place picks: %d") % [asked, int(record.get("right", 0))]

@@ -388,12 +388,14 @@ static func _get_slides(game_id: String) -> Array:
 				)
 			)]
 		"racetrack":
+			var rules := LocaleManager.ui(
+				"[b]마권 고르기[/b]\n연승    한 마리가 1착 또는 2착\n단승    한 마리가 1착\n복승    두 마리가 순서와 관계없이 1착과 2착\n삼쌍승    세 마리가 고른 순서대로 1착, 2착, 3착\n\n말을 고른 뒤 금액을 확인하고 베팅하세요.\n별은 최근 성적입니다. 결과를 보장하지 않습니다.\n\n[color=#ff8981]경마는 중독될 수 있고 베팅한 돈을 모두 잃을 수 있습니다.[/color]",
+				"[b]Choose a ticket[/b]\nPlace    One horse finishes first or second.\nWin    One horse finishes first.\nQuinella    Pick the top two in either order.\nTrifecta    Pick the top three in exact order.\n\nPick your horses and check the stake before betting.\nStars show recent form. They do not guarantee a win.\n\n[color=#ff8981]Gambling can be addictive. You can lose your entire stake.[/color]")
+			var exacta := "\n" + preload("res://scenes/ui/CasinoSheet.gd").line("exacta") + "    " + preload("res://scenes/ui/CasinoSheet.gd").line("exacta_rule")
 			return [{
 				"icon": "racetrack",
 				"title": LocaleManager.ui("경마 기본 규칙", "Horse Racing Basics"),
-				"body": LocaleManager.ui(
-					"[b]마권 고르기[/b]\n연승    한 마리가 1착 또는 2착\n단승    한 마리가 1착\n복승    두 마리가 순서와 관계없이 1착과 2착\n삼쌍승    세 마리가 고른 순서대로 1착, 2착, 3착\n\n말을 고른 뒤 금액을 확인하고 베팅하세요.\n별은 최근 성적입니다. 결과를 보장하지 않습니다.\n\n[color=#ff8981]경마는 중독될 수 있고 베팅한 돈을 모두 잃을 수 있습니다.[/color]",
-					"[b]Choose a ticket[/b]\nPlace    One horse finishes first or second.\nWin    One horse finishes first.\nQuinella    Pick the top two in either order.\nTrifecta    Pick the top three in exact order.\n\nPick your horses and check the stake before betting.\nStars show recent form. They do not guarantee a win.\n\n[color=#ff8981]Gambling can be addictive. You can lose your entire stake.[/color]")
+				"body": rules.insert(rules.find("\n\n"), exacta)
 			}]
 		"story_guide":
 			return [

@@ -300,7 +300,45 @@ static func aftermath(flags: Dictionary) -> Array:
 	if bool(flags.get(HAN_QUIT_FLAG, false)):
 		lines.append(_tr("한 선생이 두고 간 종이에는 날짜만 있었다. 그 아래에 날짜를 몇 개 더 적었다.",
 			"The page Ms. Han left had only dates. I've added a few more under them."))
+	var track := race_memory(flags)
+	if not track.is_empty():
+		lines.append(track)
 	return lines
+
+
+# This is a recollection of settled tickets, not an additional receipt.
+# Old runs without a notebook must never be assigned a horse or a partner.
+static func race_memory(flags: Dictionary) -> String:
+	const HW := preload("res://systems/HorseWorld.gd")
+	const Cash := preload("res://systems/LivingBudget.gd")
+	var book: Dictionary = flags.get("horse_world", {}).get("notebook", {})
+	var id := str(book.get("favorite", ""))
+	var count := int(book.get("counts", {}).get(id, 0))
+	var best := int(book.get("best", 0))
+	var worst := int(book.get("worst", 0))
+	if count < 1 or not id.is_valid_int() or int(id) < 0 or int(id) >= HW.name_entry_pool().size():
+		return ""
+	if int(book.get("months", 0)) < 3 and maxi(best, -worst) < 1000000 and not book.has("shared"):
+		return ""
+	var net := int(book.get("net", 0))
+	var parts := PackedStringArray()
+	parts.append(_race_word("memory") % [HW.display_name({"name_id": int(id)}), count])
+	if best >= 1000000 and best >= -worst:
+		parts.append(_race_word("turn") % Cash.won(best))
+	elif worst <= -1000000:
+		parts.append(_race_word("bottom") % Cash.won(-worst))
+	parts.append(_race_word("even") if net == 0 else _race_word("ahead" if net > 0 else "behind") % Cash.won(absi(net)))
+	var last := str(book.get("last_text", ""))
+	if last in ["daeun", "jiyeon"]:
+		parts.append(_race_word("echo_" + last))
+	elif int(book.get("guide", [0, 0, 0])[2]) >= 5:
+		parts.append(_race_word("echo_guide"))
+	return " ".join(parts)
+
+
+static func _race_word(key: String) -> String:
+	var row: Dictionary = preload("res://locale/casino_visit.json").data["book_" + key]
+	return str(row.get(LocaleManager.language, row.en))
 
 
 ## The ruin ending (crypto_ghost) as a gambling run sees it. Same id, grade,

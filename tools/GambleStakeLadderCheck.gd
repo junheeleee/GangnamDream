@@ -72,6 +72,20 @@ func _check_tiers() -> void:
 		"year 4, a high-stakes visit and 1억 do not open the private game")
 	_expect((LADDER.race_stakes(seen, 150, 200_000_000.0) as Array).has(100000000),
 		"the private racetrack does not take a 1억 stake")
+	var regular := seen.duplicate(true)
+	regular.horse_world = {"notebook": {"months": 11}}
+	_expect(not LADDER.race_seats(regular, 145, 20000000).has("private"), "premature pass")
+	regular.horse_world.notebook.months = 12
+	_expect(LADDER.race_seats(regular, 145, 20000000).has("private")
+		and LADDER.race_stakes(regular, 145, 20000000).front() == 10000000
+		and not LADDER.race_seats(regular, 144, 20000000).has("private")
+		and not LADDER.race_seats(regular, 145, 19999999).has("private")
+		and LADDER.tier("holdem", regular, 145, 20000000).id == "high_stakes", "regular pass crossed a gate")
+	regular.erase(LADDER.HIGH_STAKES_SEEN_FLAG)
+	_expect(not LADDER.race_seats(regular, 145, 30000000).has("private"), "missing high visit")
+	regular[LADDER.HIGH_STAKES_SEEN_FLAG] = true
+	regular.gamble_high_room_declined = true
+	_expect(LADDER.race_seats(regular, 145, 30000000).keys() == ["entry"], "regular pass undid refusal")
 	var marks := invited.duplicate(true)
 	LADDER.note_open("holdem", marks, 100, 30_000_000.0)
 	_expect(bool(marks.get("gamble_high_stakes_seen", false)), "opening the high-stakes room is not recorded")

@@ -589,7 +589,7 @@
         "expected_event_count": 142,
         "expected_file_count": 42,
         "expected_ids_sha256": "dd10f46ada66c74e2427d95afdfb6ab0427635e43699e7e70b1edc02ffb49eaa",
-        "expected_content_sha256": "8d137be694452080005927cf7dc363ada3fef1f6d829c3b198fbd33fc3afd282"
+        "expected_content_sha256": "d87d03ee2c5058e96d27cac05a566063d81a5ad45d668263264008af84978143"
       },
       "facts": [
         {

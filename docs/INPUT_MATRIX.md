@@ -52,6 +52,10 @@ Focus starts on Next horse in the left panel. A gold outline marks one button at
 
 Use the D-pad, stick or arrow keys to move and South, Enter or Space to select. West or X on the keyboard pauses or resumes. North or Y on the keyboard starts both replays with 850 m left. The bottom row also offers playback from the start and half speed. Reduced motion opens the comparison paused. East or Escape returns to the same ticket. A shortcut preserves the previous cursor. Entering through the tool row returns to Race analysis. Reviewing a run has no charge and does not change the tip, price, selections, current race or payout.
 
+The ticket row cycles through Place, Win, Quinella, Trifecta and Exacta. For Exacta, pick first and second in order. East removes the last pick. After studying a replay, return to the general stand for a smaller ticket on the same race. The lineup and prices stay fixed.
+
+In the full game, a third action can appear after Exit on the results screen. Move left from Next race to reach it. South sends the result to the current partner and returns focus to Exit. Replaying the race does not settle the ticket again. The automated checks cover a partner in Busan, an absent partner, undoing a selection and a single charge. The capture test waits for the live turn and the result screen separately.
+
 ## Release Position
 
 Gangnam Dream is designed around one semantic command model rather than literal focus traversal. Keyboard, mouse, and gamepad may present different labels, but they must reach the same decisions and never change simulation results.

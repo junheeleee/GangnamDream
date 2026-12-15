@@ -163,15 +163,15 @@
   {
     "id": "callback_gambling_memory",
     "title": "That Day's 18x",
-    "description": "Payday. The number landed in the account.\n\nA month of grinding, converted to money.\n\nBut a different number surfaced in his head.\nThe day the perfecta hit at Gwacheon. Time for 50,000 won to become 900,000 won — two minutes.\n\nOne month vs. two minutes.\n\nThe moment this comparison begins is the most dangerous moment there is — he'd read that somewhere.",
+    "description": "Payday. A month’s wages landed in his account.\n\nWhen he opened his wallet, the receipt from Gwacheon slipped out. Two minutes for an exacta to turn 10,000 won into 180,000.\n\n{name} laid the receipt beside the figure on his screen.",
     "choices": [
       {
         "text": "Cut the comparison itself. That day was luck",
-        "result_text": "Wrote it out on paper.\n\nWon from racing: 900,000 won (once)\nSpent on racing: more than that, in total.\n\nThe brain remembers only the winning days. The ledger remembers everything.\n\n{name} put the paper in his wallet.\nTo take out on days Gwacheon calls.\n\nA salary has no two-minute drama. Instead, it comes every month.\nThat difference is what builds a life."
+        "result_text": "He drew a line down the middle of a sheet of paper.\n\nOn the left, the 180,000 won payout. On the right, the 10,000 won ticket.\n\nHis pen stopped when he tried to list the other days. He could remember the very hour of his win. How much had he spent the rest of the time?\n\n{name} folded the page and tucked it behind the receipt."
       },
       {
         "text": "This weekend. Just once more",
-        "result_text": "Saturday. Gwacheon. Line 4.\n\n'Just once' became five races. 150,000 won melted.\n\nThe memory of 900,000 won was the problem.\nAs long as that memory exists, 'just once' is a lie.\nA lie told to himself. To the easiest mark there is.\n\nOn the train home, {name} saw his face in the window.\nA familiar expression. Where had he seen it.\n\n— The men at the betting windows. That expression."
+        "result_text": "Saturday. Line 4 to Gwacheon.\n\nJust once turned into five races. He lost 150,000 won.\n\nOn the train back, {name} rubbed the old receipt in his wallet. The ink on the 180,000 won was fading. He hadn’t kept a single ticket from today."
       }
     ]
   }

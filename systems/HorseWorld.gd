@@ -193,6 +193,7 @@ static func _set_race_day(card: Dictionary, state: int) -> void:
 	# The public card describes a tendency, never the eventual placings.
 	# Long races, a headwind and early competition cost a leader energy.
 	var pressure := pace_pressure(int(card.distance), front, wind, wet)
+	var footing := Study.bend_bias(card.track_i, front)
 	for h in horses:
 		var sign := -1 if h.style == 0 else 1
 		var fit := 1.0 + sign * pressure
@@ -209,12 +210,9 @@ static func _set_race_day(card: Dictionary, state: int) -> void:
 		h.card_form *= fit
 		h.pace_pressure = pressure
 		# A short, balanced stride holds the turn on wet days. The longer
-		# stride can recover on a dry straight. Neutral going gives neither
-		# advantage. The saddle's line actually changes on the last bend.
-		var footing := 1.0 if wet else (-1.0 if card.track_i == 0 else 0.0)
-		h.turn_cost = (-0.006 if h.rail else 0.006) * footing
-		if card.testing_bend:
-			h.turn_cost *= 1.5
+		# stride can recover on a dry straight or pass a bunched field.
+		var cost := 0.009 if card.testing_bend else 0.0075
+		h.turn_cost = (-cost if h.rail else cost) * footing
 		h.arc_m = 350.0 if int(card.distance) in [1600, 1800] else 450.0
 		h.incident = ""
 	# Occasional small racing incidents. There is no knowledge of a pick
@@ -248,8 +246,8 @@ static func _close_board(card: Dictionary) -> void:
 	var combinations: Array[float] = []
 	var single_total := 0.0
 	var combo_total := 0.0
-	var going := float(card.track_i) - 1.0
-	var combo_bend := 0.20 if card.testing_bend else 0.12
+	var going := Study.bend_bias(card.track_i, card.front)
+	var combo_bend := 0.235 if card.testing_bend else 0.20
 	for i in card.horses.size():
 		var h: Dictionary = card.horses[i]
 		var paper := HR.opening_score(h)

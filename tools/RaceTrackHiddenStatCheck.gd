@@ -165,15 +165,19 @@ func _check_tickets() -> void:
 		var b: int = race.horses.find(result[1])
 		var c: int = race.horses.find(result[2])
 		var prices := [float(card.horses[a].odds), RACE.place_odds(card, b),
-			RACE.quinella_odds(card, b, a), RACE.trifecta_odds(card, a, b, c)]
+			RACE.quinella_odds(card, b, a), RACE.trifecta_odds(card, a, b, c), RACE.exacta_odds(card, a, b)]
 		var awards := [RACE.payout_win(race, a, 10000, result), RACE.payout_place(race, b, 10000, result),
-			RACE.payout_quinella(race, b, a, 10000, result), RACE.payout_trifecta(race, a, b, c, 10000, result)]
-		for i in 4:
+			RACE.payout_quinella(race, b, a, 10000, result), RACE.payout_trifecta(race, a, b, c, 10000, result),
+			RACE.payout_exacta(race, a, b, 10000, result)]
+		for i in prices.size():
 			_expect(awards[i] == roundi(float("%.1f" % prices[i]) * 10000), "ticket differs from displayed odds %d" % i)
 		_expect(RACE.payout_win(race, b, 10000, result) == 0 and RACE.payout_place(race, c, 10000, result) == 0
 			and RACE.payout_quinella(race, a, a, 10000, result) == 0
+			and RACE.payout_exacta(race, b, a, 10000, result) == 0
 			and RACE.payout_trifecta(race, b, a, c, 10000, result) == 0, "invalid or losing ticket paid")
-	print("RACE_TICKET_WITNESS races=192 quotes=768 misses=768")
+		_expect(RACE.exacta_odds(card, a, a) == 0 and RACE.exacta_odds(card, -1, b) == 0
+			and RACE.exacta_odds(card, a, card.horses.size()) == 0, "invalid exacta")
+	print("RACE_TICKET_WITNESS races=192 quotes=960 misses=960")
 
 # Save/load the actual measurements, including the start and the closing
 # effort. No rerunning the race to make a highlight reel.
@@ -259,7 +263,8 @@ func _check_conditions() -> void:
 		var finish := HR.simulate(card, rng)
 		for i in card.horses.size():
 			var h: Dictionary = card.horses[i]
-			var cost := (0.009 if hard else 0.006) * (float(card.track_i) - 1.0)
+			var inside: bool = wet or (card.track_i == 1 and not crowded)
+			var cost := (0.009 if hard else 0.0075) * (1 if inside else -1)
 			_expect(is_equal_approx(h.turn_cost, -cost if h.rail else cost), "wrong turn cost")
 			var last := 0.0
 			for n in range(1, 101):
@@ -328,7 +333,7 @@ func _check_pace() -> void:
 		var value := []
 		var watched := []
 		var single := []
-		var going := float(card.track_i) - 1.0
+		var going := TRACK.HW.Study.bend_bias(card.track_i, card.front)
 		for horse in horses:
 			var form := {}
 			for key in ["star_class", "star_dist", "star_cond", "star_jockey", "specialty", "condition", "age", "burst", "style"]:
@@ -424,7 +429,7 @@ func _check_bunched_markers() -> void:
 # 53 visits of three cards. A comparison of equal-stake opportunities,
 # independent of the full-game life simulations, not a source of player cash.
 func _equity_series() -> void:
-	var paths := ["random", "favorite", "form", "pace", "watch", "single", "odds_line", "price_one", "value", "trust", "skip", "place", "pair", "triple"]
+	var paths := ["random", "favorite", "form", "pace", "watch", "single", "odds_line", "price_one", "value", "trust", "skip", "place", "pair", "exacta", "triple"]
 	var disputes := {}
 	var difficult := [0, 0, 0, 0, 0, 0]
 	var count := int(OS.get_environment("EQUITY_SERIES"))
@@ -462,7 +467,7 @@ func _equity_series() -> void:
 			var by_price := []
 			var sum := 0.0
 			for h in horses:
-				var line := 1.0 - 0.21 * (float(card.track_i) - 1.0) * float(prior.get(h.name, 0))
+				var line := 1.0 - 0.21 * TRACK.HW.Study.bend_bias(card.track_i, card.front) * float(prior.get(h.name, 0))
 				var score := TRACK.HW.public_read(h, h.pace_pressure) * line
 				by_price.append(line / float(h.odds))
 				assessed.append(score)
@@ -516,6 +521,8 @@ func _equity_series() -> void:
 						paid = int(TRACK.HR.payout_place(card, a, 100000, finish))
 					"pair":
 						paid = int(TRACK.HR.payout_quinella(card, a, b, 100000, finish))
+					"exacta":
+						paid = int(TRACK.HR.payout_exacta(card, a, b, 100000, finish))
 					"triple":
 						paid = int(TRACK.HR.payout_trifecta(card, a, b, c, 100000, finish))
 					_:
@@ -560,6 +567,9 @@ func _check_lounge() -> void:
 	for inside in [true, false]:
 		var film := {"rail": inside, "arc_m": 350.0}
 		var line := "rail" if inside else "wide"
+		for front in [2, 3]:
+			_expect(Study.bend_note(film, 1, 600, front) == ("crowd_" if front == 3 else "room_") + line,
+				"good track advice ignored the front group")
 		for surface in 3:
 			_expect(Study.bend_note(film, surface, 601) == "scout", "bend line revealed before passage")
 			_expect(Study.bend_note(film, surface, 600) == ["dry_", "level_", "wet_"][surface] + line,
@@ -577,7 +587,13 @@ func _private_series(count: int) -> void:
 	var skill := int(OS.get_environment("STUDY_SKILL"))
 	var track := TRACK.new()
 	var results := {}
+	var spread := [0, 0, 0]
+	# One fixed ordered ticket, priced before the draw. Count gross
+	# payouts only. These isolated trials assume access, never grant it.
+	var tails := [0, 0, 0, 0]
+	var splits := [[0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0]]
 	for seed_id in count:
+		var added := 0
 		var world := {}
 		var memory := {}
 		var profit := {}
@@ -606,18 +622,34 @@ func _private_series(count: int) -> void:
 						var film := Study.film_for(horse.history[Study.comparable(horse.history, card.track_i)])
 						if not film.is_empty():
 							line = signf(TRACK.HR.bend_line(film, 600.0))
-					var factor := 1.0
-					if gate == card.scout_gate:
-						factor = {"loose": 1.04, "stiff": 0.96, "even": 1.0}[card.scout_note]
-					var score := (1.0 - 0.21 * (float(card.track_i) - 1.0) * line) * factor / float(horse.odds)
-					old.append(score)
-					revised.append(score * {"shortened": 1.12, "steady": 1.0, "drifted": 0.88}[horse.price_band])
+					old.append(Policy.archive_score(card, gate, line, false))
+					revised.append(Policy.archive_score(card, gate, line, true))
 				picks = {"favorite": favorite, "watch": watched, "band_only": supported,
 					"previous": course if old[course] > old[watched] else watched,
 					"pair": rival if revised[rival] > revised[watched] else watched,
 					"all": revised.find(revised.max())}
+			var quote := TRACK.HR.trifecta_odds(card, 0, 1, 2) if not picks.is_empty() else 0.0
 			var finish := TRACK.HR.simulate(card, rng)
 			var winner := horses.find(finish.front())
+			if not picks.is_empty():
+				if winner == 0 and finish[1] == horses[1] and finish[2] == horses[2]:
+					tails[0] += 1
+					var amounts := [10000000, 30000000, 100000000]
+					for slot in amounts.size():
+						var gross := TRACK.HR.payout_trifecta(card, 0, 1, 2, amounts[slot], finish)
+						_expect(gross == roundf(quote * amounts[slot]), "private payout clipped")
+						tails[slot + 1] += int(gross >= 3000000000)
+				var hit := int(picks.pair == winner)
+				var base := int(picks.favorite == winner)
+				added += hit - base
+				var bucket: Array = splits[card.track_i]
+				bucket[0] += 1
+				bucket[1] += base
+				bucket[2] += hit
+				if picks.favorite != picks.pair:
+					bucket[3] += 1
+					bucket[4] += base
+					bucket[5] += hit
 			for key in picks:
 				if not results.has(key):
 					results[key] = [0, 0, 0, 0, 0, 0, 0]
@@ -634,8 +666,11 @@ func _private_series(count: int) -> void:
 					row[5] += int(picked == winner)
 			memory[horses[watched].name] = signf(TRACK.HR.bend_line(horses[watched], 600.0))
 			TRACK.HW.record(world, card, finish, week)
+		spread[signi(added) + 1] += 1
 		for key in profit:
 			results[key][6] += int(profit[key] > 0)
 	track.free()
+	print("TARGET ", seed_start, " n=", count * 72, " hits/3B at 10M/30M/100M ", tails)
+	print("MATCH ", seed_start, " fewer/same/more ", spread, " dry/good/wet ", splits)
 	for key in results:
 		print("PRIVATE_SERIES ", seed_start, " ", key, " n/hit/net/diff/old/new/profitable ", results[key])

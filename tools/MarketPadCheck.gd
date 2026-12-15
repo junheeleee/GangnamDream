@@ -37,6 +37,11 @@ func _ready() -> void:
 	GameState.flags[FLOW_PAD.STATE_KEY] = {"profile": FLOW_PAD.PROFILE_FULL}
 	GameState.flags["investment_lesson_1"] = true
 	GameState.monthly_income = 3000000
+	if not shots.is_empty() and OS.has_environment("PAD_SIZE"):
+		var dims := OS.get_environment("PAD_SIZE").split("x")
+		get_window().size = Vector2i(int(dims[0]), int(dims[1]))
+		await frames(4)
+		expect(get_window().size == Vector2i(int(dims[0]), int(dims[1])), "capture size")
 	for id in ["scalping", "holdem", "slot", "racetrack", "bigwheel", "roulette", "baccarat", "blackjack", "daisai"]:
 		GUIDE._seen[id] = true
 	print("MARKET_PAD_BEGIN ", LocaleManager.language, " ", get_window().size, " ", Input.get_connected_joypads())
@@ -357,6 +362,41 @@ func stands() -> void:
 	expect(is_instance_valid(splits) and splits.is_visible_in_tree() and splits.size.x >= 104.0
 		and splits.text.count("→") == 2, "missing live-to-finish ranks")
 	await capture("private_result")
+	var book: Dictionary = surface._world.notebook
+	expect(book.months == 1 and book.counts.size() == 3 and book.net == expected - 10003000,
+		"three horses or the tip changed the number of paid months or cash")
+	const Words := preload("res://scenes/ui/CasinoSheet.gd")
+	var rules := str(GUIDE._get_slides("racetrack").front().body)
+	expect(rules.contains(Words.line("exacta_rule")) and rules.contains(Words.line("exacta")), "exacta missing from rules")
+	expect(surface._recipient().is_empty(), "stranger received a ticket")
+	GameState.flags["daeun_romance_started"] = true
+	surface._render()
+	await frames()
+	expect(surface._recipient() == "daeun", "missing optional partner message")
+	GameState.flags["daeun_ended"] = true
+	expect(surface._recipient().is_empty(), "ex received a ticket")
+	GameState.flags.erase("daeun_romance_started")
+	GameState.flags.erase("daeun_ended")
+	GameState.flags["jiyeon_romance_started"] = true
+	GameState.flags["arc_jiyeon_year4_call_seen"] = true
+	surface._render()
+	await frames()
+	expect(surface._recipient() == "jiyeon" and surface.Visits.channel("jiyeon", GameState.turn) == "busan", "long distance partner missing")
+	await press(LEFT)
+	expect(surface._pad_result_idx == 2 and not surface.has_node("RaceLounge"), "sharing control not reachable")
+	await press(OK_PAD)
+	expect(not surface._reply.is_empty() and book.last_text == "jiyeon" and surface._recipient().is_empty()
+		and int(GameState.money) == cash - 10000000 + expected, "sharing paid, repeated or lost the reply")
+	await capture("race_reply")
+	var notes := surface.find_child("RaceNotebook", true, false) as Control
+	expect(notes != null and notes.get_child_count() == 3, "missing horse/line/reply")
+	if is_instance_valid(notes):
+		var end := notes.get_global_rect().end.y
+		expect(end <= notes.get_parent().get_global_rect().end.y + 0.1, "notebook overflow")
+		expect(end < surface._content.get_child(-1).get_global_rect().position.y, "notes overlapped actions")
+	GameState.flags.erase("jiyeon_romance_started")
+	GameState.flags.erase("arc_jiyeon_year4_call_seen")
+	await press(LEFT)
 	var settled := [GameState.money, GameState.addiction_tendency, surface._rng.state, surface._world.duplicate(true)]
 	for cancel in [true, false]:
 		await press(JOY_BUTTON_X)
@@ -378,6 +418,29 @@ func stands() -> void:
 	await press(OK_PAD)
 	await capture("lounge_return")
 	expect(surface._seat == "private" and surface._picks.is_empty(), "next race lost seat")
+	var available := int(GameState.money)
+	var state: int = surface._rng.state
+	var card: Dictionary = surface._race.duplicate(true)
+	for button in [JOY_BUTTON_RIGHT_STICK, BACK, JOY_BUTTON_X, OK_PAD, OK_PAD]:
+		await press(button)
+	expect(surface._seat == "entry" and int(GameState.money) == available and surface._race == card
+		and surface._rng.state == state and surface._session_stakes.front() == 10000, "archive return rerolled or charged")
+	for button in [RIGHT, OK_PAD, DOWN, OK_PAD]:
+		await press(button)
+	expect(surface._bet_type == TRACK_PAD.BetType.EXACTA and surface._picks == [0, 1]
+		and surface._current_odds() == TRACK_PAD.HR.exacta_odds(card, 0, 1), "exacta order/price")
+	await capture("exacta")
+	await press(BACK)
+	expect(surface._picks == [0], "exacta undo removed both")
+	await press(OK_PAD)
+	await press(OK_PAD)
+	expect(surface._phase == TRACK_PAD.Phase.RACE and GameState.money == available - 10000, "exacta payment")
+	var timeout := get_tree().create_timer(10.0)
+	while surface._phase == TRACK_PAD.Phase.RACE and timeout.time_left > 0:
+		await frames(1)
+	var paid := TRACK_PAD.HR.payout_exacta(surface._race, 0, 1, 10000, surface._finish)
+	expect(surface._phase == TRACK_PAD.Phase.RESULT and GameState.money == available - 10000 + paid
+		and book.months == 1 and book.net == GameState.money - 31000000, "exacta settlement/month")
 	await close_surface()
 	GameState.turn = week
 	GameState.flags.erase("gamble_high_room_accepted")

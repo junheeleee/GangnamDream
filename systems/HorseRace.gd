@@ -9,7 +9,7 @@ class_name HorseRace
 ##  - 정보력이 높으면 단서 노이즈↓ → 더 정확한 핸디캐핑.
 ## => "저평가된 말 찾기"가 스킬. 밸류 베팅 +EV, 인기마 추종 -EV.
 
-const TAKE := 0.14   # 공제율 — 숙련+절제하면 이길 수 있되, 무지성·중독이면 나락
+const TAKE := 0.20   # 공제율 — 숙련+절제하면 이길 수 있되, 무지성·중독이면 나락
 static func _name_pool() -> Array:
 	return [
 		LocaleManager.ui("번개", "Lightning"),
@@ -259,6 +259,25 @@ static func quinella_odds(race: Dictionary, a: int, b: int) -> float:
 	var pa: float = float(p[a]); var pb: float = float(p[b])
 	var prob: float = pa * pb / max(1.0 - pa, 0.001) + pb * pa / max(1.0 - pb, 0.001)
 	return quoted_odds(max(1.5, (1.0 - TAKE) / max(prob, 0.0001)))
+
+## 쌍승은 두 마리의 순서까지 맞혀야 한다. 복승의 두 경우 중 하나만 계산한다.
+static func exacta_odds(race: Dictionary, a: int, b: int) -> float:
+	var n: int = race.horses.size()
+	if a == b or mini(a, b) < 0 or maxi(a, b) >= n:
+		return 0.0
+	var p := _pub_probs(race, true)
+	var prob := float(p[a]) * float(p[b]) / maxf(1.0 - float(p[a]), 0.001)
+	return quoted_odds(maxf(1.5, (1.0 - TAKE) / maxf(prob, 0.0001)))
+
+
+static func payout_exacta(race: Dictionary, a: int, b: int, stake: float, finish: Array) -> float:
+	if finish.size() < 2 or stake <= 0:
+		return 0.0
+	var price := exacta_odds(race, a, b)
+	if price > 0 and finish[0] == race.horses[a] and finish[1] == race.horses[b]:
+		return roundf(stake * price)
+	return 0.0
+
 
 ## 삼쌍승 배당 — 1·2·3착을 순서까지 정확히 (대박 배당)
 static func trifecta_odds(race: Dictionary, a: int, b: int, c: int) -> float:

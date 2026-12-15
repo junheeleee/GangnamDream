@@ -595,11 +595,11 @@
     "zh-TW": "在專席比較場地適性和近期成績。"
   },
   "private_detail": {
-    "ko": "분석실에서 두 말의 지난 경주와 기수 정보를 비교할 수 있어요.",
-    "en": "Compare two horses, their past runs and their riders in the analysis room.",
-    "ja": "分析室で2頭の過去の走りと騎手の情報を比較できます。",
-    "zh-CN": "在分析室对比两匹马的往期录像和骑师资料。",
-    "zh-TW": "在分析室比較兩匹馬的過往賽事影片和騎師資料。"
+    "ko": "분석 후 일반석으로 옮겨도 같은 경주에 소액으로 참여할 수 있어요.",
+    "en": "Compare past runs here. Switch back for a smaller ticket on this race.",
+    "ja": "過去の走りを比べた後、一般席に戻って同じレースを少額で買えます。",
+    "zh-CN": "看完回放可回普通席，小额投注同一场比赛。",
+    "zh-TW": "看完重播可回普通席，小額投注同一場比賽。"
   },
   "invite": {
     "ko": "VIP 초대전",
@@ -1524,5 +1524,271 @@
     "ja": "道中は先頭でしたが、ゴールでは%d着まで下がりました。",
     "zh-CN": "中段还在领跑，冲线时已经退到了第%d。",
     "zh-TW": "中段還在領跑，衝線時已經退到了第%d。"
+  },
+  "exacta": {
+    "ko": "쌍승",
+    "en": "Exacta",
+    "ja": "馬単",
+    "zh-CN": "二重彩",
+    "zh-TW": "二重彩"
+  },
+  "exacta_rule": {
+    "ko": "1착과 2착을 순서대로 맞히면 적중",
+    "en": "Pick first and second in that order.",
+    "ja": "1着と2着を順番どおりに当てる。",
+    "zh-CN": "按顺序猜中第一名和第二名。",
+    "zh-TW": "依序猜中第一名和第二名。"
+  },
+  "bend_room": {
+    "ko": "안쪽에 여유가 있어요",
+    "en": "Room along the rail",
+    "ja": "内に余裕あり",
+    "zh-CN": "内道有空位",
+    "zh-TW": "內道有空位"
+  },
+  "bend_crowd": {
+    "ko": "안쪽이 붐빌 수 있어요",
+    "en": "Traffic likely on the rail",
+    "ja": "内は混みそう",
+    "zh-CN": "内道可能拥挤",
+    "zh-TW": "內道可能擁擠"
+  },
+  "study_room_rail": {
+    "ko": "오늘은 안쪽을 타면 거리를 아낄 수 있어요.",
+    "en": "Room on the rail makes that tight turn shorter.",
+    "ja": "今日は内を回れば距離を稼げます。",
+    "zh-CN": "今天内道有空位，贴栏能少跑几步。",
+    "zh-TW": "今天內道有空位，貼欄能少跑幾步。"
+  },
+  "study_room_wide": {
+    "ko": "안쪽이 비면 크게 도는 말이 손해예요.",
+    "en": "An open rail makes a wide turn costly.",
+    "ja": "内が空けば外を回る分だけ不利です。",
+    "zh-CN": "内道畅通，走外道会多绕一段。",
+    "zh-TW": "內道暢通，走外道會多繞一段。"
+  },
+  "study_crowd_rail": {
+    "ko": "앞이 막히면 안쪽에서 빠져나오기 어려워요.",
+    "en": "A crowded rail could box this runner in.",
+    "ja": "内に入ると前が詰まりそうです。",
+    "zh-CN": "前面拥挤，贴栏容易被堵住。",
+    "zh-TW": "前方擁擠，貼欄容易被堵住。"
+  },
+  "study_crowd_wide": {
+    "ko": "오늘은 바깥으로 돌아야 앞이 트이겠어요.",
+    "en": "A wide turn could clear the crowd up front.",
+    "ja": "外を回れば前の集団をかわしやすそうです。",
+    "zh-CN": "走外道有机会绕开前面的马群。",
+    "zh-TW": "走外道有機會繞過前方的馬群。"
+  },
+  "pass_progress": {
+    "ko": "단골 기록  %d/12개월  ·  4년 차부터 상위석 이용 후 현금 2천만 원이면 프라이빗석에 갈 수 있어요.",
+    "en": "Regular  %d/12 months  ·  Year 4 onward, after a high seat, bring ₩20M for private seating.",
+    "ja": "常連記録  %d/12か月  ·  4年目以降、上級席利用後に現金2千万ウォンで個室へ。",
+    "zh-CN": "常客记录  %d/12个月  ·  第4年起，坐过高级席，持有2千万韩元即可进入包厢。",
+    "zh-TW": "常客紀錄  %d/12個月  ·  第4年起，坐過高級席，持有2千萬韓元即可進入包廂。"
+  },
+  "book_middle": {
+    "ko": "%s  ·  중반 %d위 → %d착",
+    "en": "%s  ·  Mid #%d → Finish #%d",
+    "ja": "%s  ·  中盤%d番手 → %d着",
+    "zh-CN": "%s  ·  中段第%d → 第%d名",
+    "zh-TW": "%s  ·  中段第%d → 第%d名"
+  },
+  "book_line": {
+    "ko": "%s  ·  %s  ·  마권 %d장",
+    "en": "%s  ·  %s  ·  Tickets %d",
+    "ja": "%s  ·  %s  ·  馬券%d枚",
+    "zh-CN": "%s  ·  %s  ·  已选%d次",
+    "zh-TW": "%s  ·  %s  ·  已選%d次"
+  },
+  "book_inside": {
+    "ko": "안쪽",
+    "en": "Inside",
+    "ja": "内回り",
+    "zh-CN": "走内道",
+    "zh-TW": "走內道"
+  },
+  "book_wide": {
+    "ko": "바깥쪽",
+    "en": "Wide",
+    "ja": "外回り",
+    "zh-CN": "走外道",
+    "zh-TW": "走外道"
+  },
+  "book_duel": {
+    "ko": "인기마와 선택이 갈린 경주  ·  나 %d승  인기마 %d승",
+    "en": "Different picks  ·  Me %d  Favorite %d",
+    "ja": "別の馬を選んだ時  ·  自分%d勝  人気馬%d勝",
+    "zh-CN": "没选热门马时  ·  我赢%d次  热门马赢%d次",
+    "zh-TW": "沒選熱門馬時  ·  我贏%d次  熱門馬贏%d次"
+  },
+  "book_guide": {
+    "ko": "아저씨의 3번과 대결  ·  나 %d승  3번 %d승",
+    "en": "Against his No. 3  ·  Me %d  No. 3 %d",
+    "ja": "おじさんの3番と勝負  ·  自分%d勝  3番%d勝",
+    "zh-CN": "和大叔的3号比  ·  我赢%d次  3号赢%d次",
+    "zh-TW": "和大叔的3號比  ·  我贏%d次  3號贏%d次"
+  },
+  "book_veteran": {
+    "ko": "아저씨가 그어 준 3번에 처음으로 내 말 이름을 덧썼다.",
+    "en": "For the first time, I wrote my pick over his No. 3.",
+    "ja": "初めて、おじさんの3番の上に自分の馬の名前を書いた。",
+    "zh-CN": "我第一次在大叔标的3号上写了自己选的马名。",
+    "zh-TW": "我第一次在大叔標的3號上寫了自己選的馬名。"
+  },
+  "book_tip": {
+    "ko": "제보 %d회 중 %d번 1착  ·  최근 3회 %s",
+    "en": "Tips  %d checked, %d wins  ·  Last three %s",
+    "ja": "情報%d回で1着%d回  ·  直近3回 %s",
+    "zh-CN": "消息%d次，夺冠%d次  ·  最近三次 %s",
+    "zh-TW": "消息%d次，奪冠%d次  ·  最近三次 %s"
+  },
+  "book_share_daeun": {
+    "ko": "다은에게 문자 보내기",
+    "en": "Text Daeun",
+    "ja": "ダウンに送る",
+    "zh-CN": "发短信给Daeun",
+    "zh-TW": "傳訊息給Daeun"
+  },
+  "book_share_jiyeon": {
+    "ko": "지연에게 문자 보내기",
+    "en": "Text Jiyeon",
+    "ja": "ジヨンに送る",
+    "zh-CN": "发短信给Jiyeon",
+    "zh-TW": "傳訊息給Jiyeon"
+  },
+  "book_daeun_win": {
+    "ko": "다은  “그럼 오늘은 민준 씨가 쏘는 거죠? 전 떡볶이요.”",
+    "en": "Daeun  “So you’re treating me? I’ll have tteokbokki.”",
+    "ja": "ダウン「じゃあ今日はおごり？ 私はトッポッキ！」",
+    "zh-CN": "Daeun “那今天你请客吧？我想吃炒年糕。”",
+    "zh-TW": "Daeun「那今天你請客吧？我想吃辣炒年糕。」"
+  },
+  "book_daeun_loss": {
+    "ko": "다은  “집에 가는 길에 전화해요. 그냥 목소리 듣게.”",
+    "en": "Daeun  “Call me on your way home. I just want to hear you.”",
+    "ja": "ダウン「帰りに電話して。声が聞きたいだけ」",
+    "zh-CN": "Daeun “回家路上给我打个电话吧。想听听你的声音。”",
+    "zh-TW": "Daeun「回家路上打給我吧。想聽聽你的聲音。」"
+  },
+  "book_daeun_horse": {
+    "ko": "다은  “그렇게 좋아요? %s. 나도 이제 기억할게요.”",
+    "en": "Daeun  “You like this one that much? %s. I’ll remember.”",
+    "ja": "ダウン「そんなに好きなの？ %s。私も覚えておくね。」",
+    "zh-CN": "Daeun “你这么喜欢它呀？%s。我也要记住。”",
+    "zh-TW": "Daeun「你這麼喜歡牠呀？%s。我也要記住。」"
+  },
+  "book_jiyeon_win": {
+    "ko": "지연  “축하해요. 근데 왜 전화로는 안 해요? 웃는 소리 듣고 싶은데.”",
+    "en": "Jiyeon  “Congrats. Why text? I want to hear you laugh.”",
+    "ja": "ジヨン「おめでとう。電話で言ってよ。笑い声が聞きたい」",
+    "zh-CN": "Jiyeon “恭喜。怎么不打电话？我想听你笑。”",
+    "zh-TW": "Jiyeon「恭喜。怎麼不打電話？我想聽你笑。」"
+  },
+  "book_jiyeon_loss": {
+    "ko": "지연  “돈 얘긴 이따 해요. 민준 씨는 괜찮아요?”",
+    "en": "Jiyeon  “I saw how much you lost. How are you doing?”",
+    "ja": "ジヨン「金額は読んだよ。ミンジュンさんは大丈夫？」",
+    "zh-CN": "Jiyeon “我看到了你输了多少。你还好吗？”",
+    "zh-TW": "Jiyeon「我看到你輸了多少。你還好嗎？」"
+  },
+  "book_jiyeon_horse": {
+    "ko": "지연  “%s. 이번엔 나도 출전표에서 찾아볼게요.”",
+    "en": "Jiyeon  “%s. I’ll look for that name on the card.”",
+    "ja": "ジヨン「%s。今度は私も出走表で探してみるね」",
+    "zh-CN": "Jiyeon “%s。下次我也在出赛表上找找。”",
+    "zh-TW": "Jiyeon「%s。下次我也在出賽表上找找。」"
+  },
+  "book_busan": {
+    "ko": "지연  “부산까지 들리겠어요. 그 말 이름 부르는 소리.”",
+    "en": "Jiyeon  “I can almost hear you cheering from Busan.”",
+    "ja": "ジヨン「応援の声、釜山まで届きそう」",
+    "zh-CN": "Jiyeon “你喊那匹马的声音，釜山这边都快听见了。”",
+    "zh-TW": "Jiyeon「你喊那匹馬的聲音，釜山這邊都快聽見了。」"
+  },
+  "book_memory": {
+    "ko": "모아 둔 마권을 펼쳤다. 제일 자주 쓴 이름은 %s. 세어 보니 %d번이었다.",
+    "en": "I spread out my tickets. One name kept turning up. %s, %d times.",
+    "ja": "馬券を広げた。一番多く書いた名前は%s。数えたら%d回だった。",
+    "zh-CN": "我摊开马票，写得最多的名字是%s。数一数，一共%d次。",
+    "zh-TW": "我攤開馬票，寫得最多的名字是%s。數了數，總共%d次。"
+  },
+  "book_ahead": {
+    "ko": "수첩 맨 아래, 마권값과 제보비를 빼고 남은 %s에 두 줄을 그었다.",
+    "en": "I underlined the %s left after tickets and tips in my notebook.",
+    "ja": "手帳の最後に、馬券代と情報料を引いた残りの%sに二重線を引いた。",
+    "zh-CN": "扣掉马票和消息费，还赚了%s。我在笔记本上画了两道线。",
+    "zh-TW": "扣掉馬票和消息費，還賺了%s。我在筆記本上畫了兩道線。"
+  },
+  "book_behind": {
+    "ko": "수첩에 적어 둔 마권값과 제보비를 빼니 %s 적자였다.",
+    "en": "Counting tickets and tips, my notebook showed a loss of %s.",
+    "ja": "手帳の馬券代と情報料を引くと、%sの赤字だった。",
+    "zh-CN": "扣掉笔记里的马票和消息费，一共亏了%s。",
+    "zh-TW": "扣掉筆記裡的馬票和消息費，一共虧了%s。"
+  },
+  "book_even": {
+    "ko": "다 더하니 딱 본전이었다.",
+    "en": "In the end I broke even.",
+    "ja": "足し引きすると、ちょうど元手に戻った。",
+    "zh-CN": "算下来正好回本。",
+    "zh-TW": "算下來剛好回本。"
+  },
+  "book_turn": {
+    "ko": "한 장으로 %s을 벌었던 날도 있었다.",
+    "en": "One ticket alone had made me %s.",
+    "ja": "一枚で%sも稼いだ日もあった。",
+    "zh-CN": "也有过靠一张马票赚了%s的日子。",
+    "zh-TW": "也有過靠一張馬票賺了%s的日子。"
+  },
+  "book_bottom": {
+    "ko": "한 장에 %s을 잃은 날은 날짜까지 기억난다.",
+    "en": "I still know the date I lost %s on one ticket.",
+    "ja": "一枚で%sを失った日は日付まで覚えている。",
+    "zh-CN": "一张票输了%s那天，我连日期都记得。",
+    "zh-TW": "一張票輸了%s那天，我連日期都記得。"
+  },
+  "book_echo_daeun": {
+    "ko": "다은에게도 그 얘기를 보냈다. 답장이 오기까지 화면을 끄지 못했다.",
+    "en": "I’d texted Daeun about the track. I kept the screen lit until she replied.",
+    "ja": "ダウンに競馬の話を送った。返事が来るまで画面を消せなかった。",
+    "zh-CN": "那次给Daeun发了赛马的消息。我一直等着她回信，没让屏幕暗下去。",
+    "zh-TW": "那次傳了賽馬的消息給Daeun。我一直等她回覆，沒讓螢幕暗下去。"
+  },
+  "book_echo_jiyeon": {
+    "ko": "과천에서 지연에게 문자를 보낸 날, 답장이 오고도 한참 휴대폰을 쥐고 있었다.",
+    "en": "The day I texted Jiyeon from Gwacheon, I held the phone long after she replied.",
+    "ja": "果川からジヨンに連絡した日、返事が来てもずっと携帯を握っていた。",
+    "zh-CN": "从果川给Jiyeon发消息那天，收到回复后，我还握着手机很久。",
+    "zh-TW": "從果川傳訊息給Jiyeon那天，收到回覆後，我還握著手機好久。"
+  },
+  "book_echo_guide": {
+    "ko": "숫자 3 밑에 그어 둔 형광펜 자국만 아직 선명하다.",
+    "en": "The highlighter under the number three is still bright.",
+    "ja": "3の下のマーカーだけは今も鮮やかだ。",
+    "zh-CN": "只有数字3下面的荧光笔迹还很鲜明。",
+    "zh-TW": "只有數字3下面的螢光筆跡依然鮮明。"
+  },
+  "book_backed": {
+    "ko": "내 마권 %d회",
+    "en": "Backed %d times",
+    "ja": "購入%d回",
+    "zh-CN": "选过%d次",
+    "zh-TW": "選過%d次"
+  },
+  "book_fit": {
+    "ko": "코너에서 유리",
+    "en": "Good line today",
+    "ja": "今日は有利",
+    "zh-CN": "弯道有利",
+    "zh-TW": "彎道有利"
+  },
+  "book_fight": {
+    "ko": "코너에서 불리",
+    "en": "Difficult line today",
+    "ja": "今日は不利",
+    "zh-CN": "弯道不利",
+    "zh-TW": "彎道不利"
   }
 }
