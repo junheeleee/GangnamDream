@@ -16,6 +16,8 @@
 
 [x] [정선 VIP 초대전·세 장소 좌석·회복·30억 대조](../queue_archive/ORDER-840-RETURNS.md). 48회 4,105판. 실기와 중독 조정 판단 대기.
 
+[~] 착수 — C3·C6 사용자 지시. VIP 감사, 절제와 추격, 8종 5년 전후 비교. 만지는 파일: scenes/ui/CasinoSheet.gd, scenes/{RaceTrack,HoldemClub,JeongseonCasino}.gd, systems/{CasinoRisk,CasinoWallet,GambleSettlement}.gd, tools/{MonthlyMarketRun,FullStoryPolicyRun,GambleStakeLadderCheck,GambleSettlementCheck,CasinoDepthCheck}.gd 및 8종 실행 도구, 관련 검사, BALANCE·검증 보고·큐·WORK_LOG·CLAUDE.
+
 ## 2026-11-27 실측
 
 | 활동 | 있는 깊이 | 빠진 것 |

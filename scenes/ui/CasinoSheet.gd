@@ -412,7 +412,7 @@ func invitation(host: Control, launch: Callable) -> void:
 		note("vip_rules")
 	if not active:
 		note("vip_once")
-	var history := line("vip_record") % [record.get("played", 0), record.get("won", 0), record.get("best", 0)]
+	var history: String = line("vip_record") % [record.get("played", 0), record.get("won", 0), record.get("best", 0)]
 	body.add_child(UIStyle.make_wrap_label(history, 18, GOLD.to_html(), true))
 	if offered:
 		_invite_buttons(["blackjack", "baccarat"], launch)
