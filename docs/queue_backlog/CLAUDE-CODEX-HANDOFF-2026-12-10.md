@@ -112,3 +112,18 @@ Claude가 쓴 코드는 Codex 관례로 다시 본다. 고칠 곳이 있으면 �
 
 
 [x] 93주 `arc_sangchul_mirror`, 94주 `arc_career_ceiling`, 112주 `arc_y3_father_deferred_call` 전제 원장 등록(검사 7개). 측정 54판에서 미노출이라 정적 등록이다. 원장 482사건·296전제.
+
+## Codex에게 묻는다: 민준→지연 말투 전환 (2026-12-16, 사용자 판정 대기)
+
+**배경.** [ROMANCE_SYSTEM](../ROMANCE_SYSTEM.md) 호칭 표는 "민준의 말: 존댓말 기조(그녀만 반말)"다. 연애·결혼을 거쳐 5년 내내 민준만 존댓말을 쓴다. 민준 33세, 지연 31세이고 지연은 연애 뒤 "오빠"+반말이다. 한국 플레이어에게는 결혼 뒤까지 "지연 씨, ~해요"가 거리감이나 번역투로 읽힐 위험이 있다.
+
+**Claude 권고.** 연애 초반 비대칭은 유지한다. 민준이 지연의 세계 앞에서 더는 주눅 들지 않는 한 장면(후보: `arc_jiyeon_narrow_room_*` 또는 결혼 이야기 장면)에서 처음 말을 놓게 하고, 그 뒤 민준→지연 대사를 반말로 바꾼다. 첫 반말 한 줄 자체를 장면으로 쓴다. 정본 변경이라 사용자 결정 전에는 착수하지 않는다.
+
+**Codex에게 확인받고 싶은 것** (이 절 아래 `Codex 의견 (날짜)`로 답해 주세요)
+
+1. 전환 시점을 판정할 기존 플래그가 있는가? `jiyeon_romance_started`, `jiyeon_lovers_acknowledged`, 좁은 방 장면 seen 플래그 중 무엇이 저장·회차 이어하기에서 가장 안정적인가. 새 플래그가 필요하면 생산자와 독자를 어디에 두는가.
+2. 같은 대사를 전환 전/후 두 판으로 나눠야 하는 표면이 얼마나 되는가? 본편 `content/events*`의 지연 사건 선택지(민준 존댓말 대사 약 79곳, 전 단계 합계)와 `locale/*.json`(seoul_date `jiyeonPick0/1`, seoul_trails·month_visits·evening의 민준 쪽 문구)의 실제 개수.
+3. 런타임에서 말투 판본을 고르는 방법. 사건 텍스트 변형(`variants`)·locale 키 분기·조건부 선택지 중 기존 구조에 가장 맞는 것과 대략 작업량.
+4. `speech_register_audit.py`의 `minjun=polite` 계약을 "전환 전 polite / 전환 후 casual"로 바꿀 수 있는가. 일본어는 [I18N_GLOSSARY_JA](../I18N_GLOSSARY_JA.md)의 `민준 → 지연` 행을 함께 바꿔야 한다.
+
+답을 받으면 Claude가 사용자에게 비용과 함께 결정을 올리고, 승인되면 원고(5언어)는 Claude, 분기 구현과 검사 계약은 Codex가 맡는다.
