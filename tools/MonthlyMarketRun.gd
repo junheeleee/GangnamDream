@@ -10,6 +10,7 @@ var _venue_filter := OS.get_environment("MARKET_VENUE")
 # restores a save, grants a job, unlocks a room or injects a balance.
 var _support := OS.get_environment("MARKET_SUPPORT")
 var _horse_target := -1
+var _exchange_path := OS.get_environment("EXCHANGE_PATH")
 var _holdem_path := OS.get_environment("HOLDEM_PATH")
 var _cash_out := ""
 var _prior_loss := false
@@ -31,6 +32,9 @@ var _challenge := OS.get_environment("MARKET_CHALLENGE") == "1"
 # Give every strategy the same fallback if the rescue job is actually offered.
 func _policy_index(current: Dictionary, visible_indices: Array[int]) -> int:
 	var pick := super(current, visible_indices)
+	if not _exchange_path.is_empty() and current.get("id") == "arc_paycheck_reality" and 1 in visible_indices:
+		_policy_pick_by_occurrence[_story_occurrence_id] = 1
+		return 1
 	var invitations := ["arc_sangchul_casino_decision", "gamble_high_room_invite"]
 	if _venue_filter == "holdem":
 		invitations.append_array(["arc_sangchul_03_network", "holdem_first_visit"])
@@ -63,7 +67,7 @@ func _policy_index(current: Dictionary, visible_indices: Array[int]) -> int:
 func _drive_main(main: Node) -> bool:
 	if SceneTransition.card_blocks_input():
 		return false
-	if not _profile_id.begins_with("gamble_"):
+	if not _profile_id.begins_with("gamble_") and _exchange_path.is_empty():
 		return await super(main)
 	var desk: Node = main.modal_layer.get_node_or_null("JanuaryReceipt")
 	if not is_instance_valid(desk) or not desk.is_visible_in_tree() or desk.continue_button.disabled:
@@ -76,6 +80,11 @@ func _drive_main(main: Node) -> bool:
 		return await super(main)
 	var occasional := int(_profile.get("gamble_visit_gap_weeks", 0)) > 0
 	if _race_path == "control" or not desk.offer_broker or GameState.money < 10000 or (occasional and bill % 8 != 0):
+		return await super(main)
+	if not _exchange_path.is_empty():
+		if VENUES.venue_available("trading"):
+			await _visit_bill(main, desk, "trading", bill)
+			return false
 		return await super(main)
 	for offset in ROTATION.size():
 		var index := (_next_place + offset) % ROTATION.size()
@@ -129,6 +138,8 @@ func _visit_bill(main: Node, desk: Node, key: String, bill: int) -> void:
 		if is_instance_valid(_active_main_tutorial_overlay(main)):
 			await _send_key(KEY_ENTER)
 			await get_tree().create_timer(0.15).timeout
+		elif key == "trading":
+			await _drive_trading(hub.session)
 		elif key == "casino":
 			if not await _drive_casino(proxy):
 				await get_tree().process_frame
@@ -320,6 +331,49 @@ func _choice_policy() -> Dictionary:
 
 func _larger_tables() -> bool:
 	return _stretch and GameState.turn >= 97
+
+
+# Same life profile. No private coefficients or next quote are passed to the policy.
+func _trading_plan(board: Node) -> Array:
+	if _exchange_path.is_empty():
+		return super(board)
+	if _exchange_path == "observe":
+		return []
+	if _exchange_path not in ["value","reports","momentum"]:
+		var old: String = _profile.trading_strategy
+		_profile.trading_strategy = _exchange_path
+		var plan := super(board)
+		_profile.trading_strategy = old
+		return plan
+	const Market := preload("res://systems/InvestmentSystem.gd")
+	var listed: Array = board._asset_ids()
+	var best := -INF
+	var pick := ""
+	var orders := []
+	for id in listed:
+		if id not in Market.ISSUERS:
+			continue
+		var row := Market.public_note(id, GameState.market_context)
+		var history: Array = GameState.price_history.get(id, [])
+		if row.is_empty() or history.size() < 2:
+			continue
+		var change := float(history.back()) / maxf(1.0, float(history[-2])) - 1.0
+		var score := change * 100.0
+		if _exchange_path == "value":
+			score = float(row.estimate) - 100.0 * change
+		elif _exchange_path == "reports":
+			score = float(row.pulse) * 3.0 + (float(row.actual) - row.consensus if row.has("actual") else 0.0)
+		if score > best:
+			best = score
+			pick = str(id)
+	if best <= 0:
+		pick = ""
+	for id in GameState.portfolio:
+		if id != pick and id in Market.ISSUERS and orders.size() < 2:
+			orders.append(["sell", str(id), 0.5 if _exchange_path == "value" else 1.0])
+	if not pick.is_empty() and GameState.money >= 400000:
+		orders.append(["buy", pick, 0.25])
+	return orders
 
 
 func _drive_holdem(club: Node) -> void:

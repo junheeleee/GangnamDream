@@ -46,6 +46,7 @@ func _ready() -> void:
 		GUIDE._seen[id] = true
 	print("MARKET_PAD_BEGIN ", LocaleManager.language, " ", get_window().size, " ", Input.get_connected_joypads())
 	await trading()
+	await public_report()
 	await scalping()
 	for id: String in TABLES:
 		await open_surface(id)
@@ -575,6 +576,46 @@ func trading() -> void:
 	expect(key() == "account" and not surface._account.visible, "account return")
 	surface._on_close()
 	await close_surface()
+
+
+func public_report() -> void:
+	const Market := preload("res://systems/InvestmentSystem.gd")
+	var saved: Dictionary = GameState.market_context.duplicate(true)
+	var previous: Dictionary = GameState.current_job.duplicate(true)
+	GameState.current_job = {"id":"job_07"}
+	GameState.market_context.erase("desk_issue")
+	for n in 4:
+		Market.publish_desk(GameState.market_context, GameState.market_prices)
+		if Market.public_note("samsung", GameState.market_context).has("actual"):
+			break
+	await open_surface("TradingFloor")
+	surface._select("samsung")
+	await frames()
+	if surface._tabs.visible:
+		await press(JOY_BUTTON_LEFT_SHOULDER)
+		if key() != "tab:news":
+			await press(JOY_BUTTON_LEFT_SHOULDER)
+		await press(DOWN)
+	else:
+		for i in 55:
+			if key() == "desk_note": break
+			await press(JOY_BUTTON_RIGHT_SHOULDER if surface._tabs.visible else RIGHT)
+	if key() != "desk_note":
+		var button := _find_visible_meta_value_button(surface, "trading_focus_key", "desk_note")
+		if button != null:
+			button.grab_focus()
+	await frames()
+	expect(key() == "desk_note", "note unavailable")
+	await press(OK_PAD)
+	expect(surface._reading_previous and surface._review.visible and surface._confirm.has_focus(), "note focus")
+	expect(surface._review_amounts.text.contains(surface._desk_word("finance")), "job reading missing")
+	await capture("earnings")
+	await press(BACK)
+	expect(key() == "desk_note" and not surface._review.visible and surface.filled_orders() == 0, "note return")
+	surface._on_close()
+	await close_surface()
+	GameState.current_job = previous
+	GameState.market_context = saved
 
 
 func scalping() -> void:

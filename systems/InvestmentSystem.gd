@@ -97,6 +97,72 @@ func _restore_cycle_timer() -> void:
 		cycle_timer = int(saved)
 	GameState.market_context["cycle_timer"] = cycle_timer
 
+# These are fictional indicators. Prices consume only the previous publication.
+# Drawing from a separate stream keeps the event, crypto and housing clocks intact.
+const ISSUERS := ["samsung", "kakao", "hyundai", "nvidia"]
+const REPORT_ASSETS := ["samsung", "kakao", "hyundai", "nvidia", "kospi_etf", "reits", "gangnam_share", "officetel",
+	"sp500", "nasdaq", "ai_chip", "kospi_3x", "nasdaq_3x"]
+
+
+static func _exposure(id: String, macro: Dictionary) -> int:
+	var fx := int(macro.fx)
+	var spending := int(macro.spending)
+	var rates := int(macro.rates)
+	match id:
+		"samsung": return 2 * fx + spending
+		"hyundai": return fx + spending - rates
+		"kakao": return 2 * spending - rates
+		"nvidia", "nasdaq", "nasdaq_3x", "ai_chip": return spending - 2 * rates
+		"gangnam_share", "reits", "officetel": return -2 * rates
+		"sp500": return spending - rates
+	return fx + spending - rates
+
+
+static func publish_desk(context: Dictionary, prices: Dictionary) -> void:
+	var last: Dictionary = context.get("desk_issue", {})
+	var number := int(last.get("number", 0)) + 1
+	var rng := RandomNumberGenerator.new()
+	# Use already closed quotes, never a future candle or the global RNG.
+	rng.seed = hash([number, roundi(float(prices.get("kospi_etf", 0)) * 100),
+		roundi(float(prices.get("samsung", 0)) * 100)])
+	var issue := {"number":number, "fx":rng.randi_range(-1, 1),
+		"rates":rng.randi_range(-1, 1), "spending":rng.randi_range(-1, 1), "companies":{}}
+	var effects := {}
+	for id in REPORT_ASSETS:
+		var shift := 0.0 if last.is_empty() else 0.003 * _exposure(id, last)
+		if id in ISSUERS:
+			var prev: Dictionary = last.get("companies", {}).get(id, {})
+			var expected := int(prev.get("estimate", rng.randi_range(-6, 9)))
+			var until := 1 + (number + ISSUERS.find(id)) % 3
+			var row := {"until":until}
+			if int(prev.get("until", 0)) == 1:
+				# A profitable quarter can disappoint if traders expected even more.
+				row.consensus = expected
+				var gap := rng.randi_range(-10, 10) + 2 * int(prev.pulse)
+				row.actual = expected + gap
+				shift += 0.003 * gap
+				expected = roundi(0.35 * row.actual)
+			var pulse := rng.randi_range(-1, 1)
+			row.pulse = pulse
+			row.estimate = clampi(expected + pulse * 3 + _exposure(id, issue), -25, 35)
+			issue.companies[id] = row
+			shift += 0.007 * int(prev.get("pulse", 0))
+		if id in ["kospi_3x", "nasdaq_3x"]:
+			shift *= 3.0
+		effects[id] = shift
+	context.desk_issue = issue
+	context.desk_effects = effects
+
+
+static func public_note(id: String, context: Dictionary) -> Dictionary:
+	var issue: Dictionary = context.get("desk_issue", {})
+	if issue.is_empty() or id not in REPORT_ASSETS:
+		return {}
+	var row: Dictionary = issue.companies.get(id, {}).duplicate()
+	row.merge({"kind":"issue", "asset":id, "rates":issue.rates, "fx":issue.fx, "spending":issue.spending})
+	return row
+
+
 func process_month(news_items):
 	if FULL_STORY_FLOW.is_full_run():
 		_steady_full_run_market(news_items)
@@ -115,6 +181,7 @@ func process_month(news_items):
 	if FULL_STORY_FLOW.is_full_run():
 		price_news = _restore_published_lead(GameState.market_context.get("news_lead", []))
 		GameState.market_context["news_lead"] = _lead_items(news_items)
+		publish_desk(GameState.market_context, GameState.market_prices)
 	for asset in DataRegistry.assets:
 		_update_asset(asset, price_news)
 	_record_price_history()
@@ -357,7 +424,10 @@ func _update_asset(asset, news_items):
 			drift += float(GANGNAM_BOOM_RISE[id])
 		elif int(boom.get("cool", 0)) > 0:
 			drift += float(GANGNAM_COOL_DRIFT[id])
-	var total_change = clamp(cycle_bias + greed_bias + random_move + news_bias + market_drift + bubble_bonus + crash + drift, -0.65, 0.95)
+	var listed_effect := 0.0
+	if FULL_STORY_FLOW.is_full_run():
+		listed_effect = float(GameState.market_context.get("desk_effects", {}).get(id, 0.0))
+	var total_change = clamp(cycle_bias + greed_bias + random_move + news_bias + market_drift + bubble_bonus + crash + drift + listed_effect, -0.65, 0.95)
 	if not burst_range.is_empty():
 		total_change = -randf_range(float(burst_range[0]), float(burst_range[1]))
 	var new_price = max(10.0, old_price * (1.0 + total_change))

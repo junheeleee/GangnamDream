@@ -320,5 +320,117 @@
     "ja": "まだ届いていない相場がある。保有一覧を開いたままにした。",
     "zh-CN": "行情还没报齐。我没关持仓列表。",
     "zh-TW": "行情還沒報齊。我沒關持倉清單。"
+  },
+  "desk.title": {
+    "ko": "이번 달 투자 노트",
+    "en": "Monthly research",
+    "ja": "今月の投資メモ",
+    "zh-CN": "本月投资笔记",
+    "zh-TW": "本月投資筆記"
+  },
+  "desk.indicators": {
+    "ko": "금리 %s     원·달러 환율 %s     소비 %s",
+    "en": "Rates %s     KRW per USD %s     Spending %s",
+    "ja": "金利 %s　ウォン／ドル %s　消費 %s",
+    "zh-CN": "利率 %s　每美元兑韩元 %s　消费 %s",
+    "zh-TW": "利率 %s　每美元兌韓元 %s　消費 %s"
+  },
+  "desk.estimate": {
+    "ko": "다음 실적 발표까지 %d개월   ·   영업이익 전망 %s",
+    "en": "Results in %d mo.   ·   Operating profit forecast %s",
+    "ja": "決算まで%dか月　営業利益予想 %s",
+    "zh-CN": "距财报%d个月　预计营业利润 %s",
+    "zh-TW": "距財報%d個月　預計營業利潤 %s"
+  },
+  "desk.actual": {
+    "ko": "이번 분기 영업이익   ·   예상 %s   →   실제 %s",
+    "en": "Quarterly operating profit   ·   Estimate %s   →   Actual %s",
+    "ja": "今期の営業利益　予想 %s　→　実績 %s",
+    "zh-CN": "本季度营业利润　预期 %s　→　实际 %s",
+    "zh-TW": "本季營業利潤　預期 %s　→　實際 %s"
+  },
+  "desk.caution": {
+    "ko": "이익은 전년 동기 대비예요. 발표 전 기대가 높으면 이익이 늘어도 주가가 떨어질 수 있어요.",
+    "en": "Profit changes are year on year. A strong quarter can still fall short of expectations.",
+    "ja": "利益は前年同期比。増益でも期待に届かなければ株価が下がることがあります。",
+    "zh-CN": "利润按同比计算。即使利润增长，低于预期也可能导致股价下跌。",
+    "zh-TW": "利潤為年增率。即使利潤成長，低於預期也可能導致股價下跌。"
+  },
+  "desk.samsung": {
+    "ko": "메모리 주문량 %s",
+    "en": "Memory orders %s",
+    "ja": "メモリー受注 %s",
+    "zh-CN": "存储器订单 %s",
+    "zh-TW": "記憶體訂單 %s"
+  },
+  "desk.kakao": {
+    "ko": "광고주 집행액 %s",
+    "en": "Ad spending %s",
+    "ja": "広告出稿額 %s",
+    "zh-CN": "广告投放额 %s",
+    "zh-TW": "廣告投放額 %s"
+  },
+  "desk.hyundai": {
+    "ko": "해외 신차 계약 %s",
+    "en": "Overseas orders %s",
+    "ja": "海外新車契約 %s",
+    "zh-CN": "海外新车订单 %s",
+    "zh-TW": "海外新車訂單 %s"
+  },
+  "desk.nvidia": {
+    "ko": "데이터센터 납품량 %s",
+    "en": "Data center shipments %s",
+    "ja": "データセンター向け出荷 %s",
+    "zh-CN": "数据中心出货量 %s",
+    "zh-TW": "資料中心出貨量 %s"
+  },
+  "desk.homes": {
+    "ko": "대출 금리가 오르면 집을 사려는 사람도, 새로 건물을 살 리츠도 자금 마련이 어려워져요.",
+    "en": "Higher borrowing costs squeeze both home buyers and property funds.",
+    "ja": "金利上昇は住宅購入者にも、物件を取得するREITにも負担です。",
+    "zh-CN": "借贷成本上升，买房人和购置物业的房产基金都会承压。",
+    "zh-TW": "借貸成本上升，購屋族和購置物業的房產基金都會承壓。"
+  },
+  "desk.korea": {
+    "ko": "환율이 오르면 수출 기업엔 유리해도 수입 비용과 대출 부담까지 줄진 않아요.",
+    "en": "A weaker won helps exporters, but imports and financing can eat into margins.",
+    "ja": "ウォン安は輸出に有利でも、輸入費や金利負担が利益を削ることもあります。",
+    "zh-CN": "韩元走弱有利于出口，但进口和融资成本会挤压利润。",
+    "zh-TW": "韓元走弱有利於出口，但進口和融資成本會擠壓利潤。"
+  },
+  "desk.us": {
+    "ko": "기술주 비중이 높을수록 금리에 민감해요. 소비가 늘어도 금리가 오르면 주가는 엇갈릴 수 있어요.",
+    "en": "Tech stocks are sensitive to rates. Stronger spending can be offset by rising rates.",
+    "ja": "ハイテク株は金利に敏感です。消費の伸びを金利上昇が打ち消すことがあります。",
+    "zh-CN": "科技股对利率敏感。利率上升可能抵消消费增长带来的利好。",
+    "zh-TW": "科技股對利率敏感。利率上升可能抵消消費成長帶來的利多。"
+  },
+  "desk.tech": {
+    "ko": "개발팀에서 배운 것   ·   서버를 주문해도 검수가 끝나야 매출로 잡힌다.",
+    "en": "From work   ·   A server order isn’t revenue until it passes inspection.",
+    "ja": "開発の現場で覚えた。サーバーは検収が済んで初めて売上になる。",
+    "zh-CN": "在开发团队学到的事。服务器通过验收，订单才变成收入。",
+    "zh-TW": "在開發團隊學到的事。伺服器通過驗收，訂單才變成收入。"
+  },
+  "desk.finance": {
+    "ko": "회사에서 먼저 보는 건 지난 분기 숫자보다 이번에 빗나간 예상치다.",
+    "en": "At work, we check the gap to expectations before last quarter’s numbers.",
+    "ja": "職場では前期の数字より、まず予想との差を見る。",
+    "zh-CN": "上班时，我们先看实际和预期的差距，再看上季数字。",
+    "zh-TW": "上班時，我們先看實際和預期的差距，再看上季數字。"
+  },
+  "desk.network": {
+    "ko": "상철 씨가 소개한 자리에서 들었다. “호가야 다들 올리죠. 계약서도 그만큼 쓰느냐는 거지.”",
+    "en": "At Sangchul’s dinner someone said, “Anyone can raise the asking price. Who’s signing?”",
+    "ja": "サンチョルさんの紹介で聞いた。「売値は上げられる。契約が決まるかは別だよ」",
+    "zh-CN": "在尚哲介绍的饭局上听到一句话。“谁都能抬高报价，真有那么多人签约吗？”",
+    "zh-TW": "在尚哲介紹的飯局上聽到一句話。「誰都能抬高開價，真有那麼多人簽約嗎？」"
+  },
+  "desk.agent": {
+    "ko": "중개사무소에선 금리가 바뀌면 손님이 매달 낼 이자부터 다시 계산한다.",
+    "en": "At the agency, a rate change means recalculating each buyer’s monthly interest.",
+    "ja": "仲介の現場では、金利が動くとまず月々の利息を計算し直す。",
+    "zh-CN": "在中介门店，利率一变就得重算买家每月的利息。",
+    "zh-TW": "在仲介門市，利率一變就得重算買家每月的利息。"
   }
 }

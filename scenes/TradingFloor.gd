@@ -1027,6 +1027,12 @@ func _refresh_headlines() -> void:
 	_macro.visible = not macro.is_empty()
 	var next_week: int = GameState.turn + 5 - GameState.week_of_month
 	_week_label.text = _word("week", {"n": GameState.turn}) + "    ·    " + (_word("week_next", {"n": next_week}) if next_week <= GameState.RUN_TURN_LIMIT else _word("closed"))
+	var brief := MARKET.public_note(_selected, GameState.market_context)
+	if not brief.is_empty() and FULL_STORY_FLOW.is_full_run():
+		var note := _button(_desk_summary(brief), "desk_note", _open_issue.bind(brief))
+		note.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		note.add_theme_color_override("font_color", Readout.Brand.GOLD)
+		_news_box.add_child(note)
 	for row: Dictionary in articles:
 		var related := NewsManager.is_related(row, _selected)
 		var context := _word("related" if related else "general")
@@ -1037,18 +1043,67 @@ func _refresh_headlines() -> void:
 	var talk := overheard_line()
 	if not talk.is_empty():
 		_news_box.add_child(_label(_word("talk") + "   ·   " + talk, 15))
-	if articles.is_empty() and talk.is_empty():
+	if articles.is_empty() and talk.is_empty() and brief.is_empty():
 		_news_box.add_child(_label(_word("no_news"), 15))
+
+static func _desk_word(key: String) -> String:
+	return BANK_COPY.data["desk." + key][LocaleManager.language]
+
+
+static func _trend(direction: int) -> String:
+	return ["↓", "→", "↑"][1 + signi(direction)]
+
+
+static func _desk_summary(row: Dictionary) -> String:
+	if row.has("pulse"):
+		return _desk_word(row.asset) % _trend(row.pulse) + "    ·    " + _desk_word("estimate") % [row.until, "%+d%%" % row.estimate]
+	return _desk_word("indicators") % [_trend(row.rates), _trend(row.fx), _trend(row.spending)]
+
+
+func _open_issue(row: Dictionary) -> void:
+	if _review.visible or row.asset != _selected:
+		return
+	var lines := [_desk_word("indicators") % [_trend(row.rates), _trend(row.fx), _trend(row.spending)]]
+	var job := str(GameState.current_job.get("id", ""))
+	var field := ""
+	var sector := "us"
+	if _selected in ["gangnam_share", "officetel", "reits"]:
+		sector = "homes"
+		if job == "job_10":
+			field = "agent"
+		elif GameState.flags.get("entered_network", false):
+			field = "network"
+	elif _selected in ["kospi_etf","kospi_3x","samsung","kakao","hyundai"]:
+		sector = "korea"
+	if row.has("pulse"):
+		if row.has("actual"):
+			lines.append(_desk_word("actual") % ["%+d%%" % row.consensus, "%+d%%" % row.actual])
+		lines.append(_desk_summary(row))
+		lines.append(_desk_word("caution"))
+		if job == "job_07":
+			field = "finance"
+		elif job in ["job_06","job_12"] and _selected in ["nvidia","samsung"]:
+			field = "tech"
+	lines.append(_desk_word(sector))
+	if not field.is_empty():
+		lines.append(_desk_word(field))
+	FULL_STORY_FLOW.TRADING_SESSION.note_article_read(_selected, row)
+	_show_reading(_name_of(_selected) + "    /    " + _desk_word("title"), "\n\n".join(lines))
+
 
 func _open_article(row: Dictionary) -> void:
 	if _review.visible:
 		return
 	FULL_STORY_FLOW.TRADING_SESSION.note_article_read(_selected, row)
-	_review_title.text = NewsManager.source_label(row)
+	_show_reading(NewsManager.source_label(row), NewsManager.headline(row) + "\n\n" + NewsManager.details(row))
+
+
+func _show_reading(title: String, copy: String) -> void:
+	_review_title.text = title
 	_review_amounts.clip_text = false
 	_review_amounts.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_review_amounts.custom_minimum_size.x = minf(520, size.x - 110)
-	_review_amounts.text = NewsManager.headline(row) + "\n\n" + NewsManager.details(row)
+	_review_amounts.text = copy
 	_reading_previous = true
 	_cancel.hide()
 	_confirm.text = _tr("닫기", "Close")
@@ -1111,6 +1166,7 @@ static func _review_evidence(fact: Dictionary) -> String:
 	if fact.has("source_id") or fact.has("topic_index"):
 		return NewsManager.source_label(fact) + " · " + NewsManager.headline(fact)
 	match fact.get("kind", ""):
+		"issue": return _desk_summary(fact)
 		"talk": return overheard_line(fact)
 		"gangnam": return MARKET.gangnam_bulletin(fact)
 		"crypto": return MARKET.crypto_bulletin(fact)
@@ -1140,6 +1196,8 @@ func _read_price_review() -> void:
 		if row.get("article_opened", false) and row.evidence.has("asset_effects") and not row.evidence.asset_effects.has(row.asset):
 			evidence_key = "trading.review.read_market"
 		lines.append(_bank_copy(evidence_key, "", {"text": evidence}))
+	if row.has("results"):
+		lines.append(_desk_word("actual") % ["%+d%%" % row.results.consensus, "%+d%%" % row.results.actual])
 	lines.append(_bank_copy("trading.review.quote", "", values))
 	if row.holding:
 		lines.append(_bank_copy("trading.review.position", "", values))

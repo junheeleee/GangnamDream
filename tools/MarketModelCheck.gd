@@ -52,6 +52,7 @@ func _ready() -> void:
 			push_error("MARKET_PAIRED_ORDERS_FAIL " + failure)
 		get_tree().quit(int(not _failures.is_empty()))
 		return
+	_check_issues()
 	var legacy := _legacy_fingerprint()
 	_expect(legacy == LEGACY_PIN, "demo market changed: %s" % legacy)
 	_check_cycle_price_effect()
@@ -81,6 +82,37 @@ func _ready() -> void:
 func _expect(condition: bool, message: String) -> void:
 	if not condition:
 		_failures.append(message)
+
+
+func _check_issues() -> void:
+	var context := {}
+	var quarters := 0
+	var misses := 0
+	var beats := 0
+	var surprises := 0
+	for n in 61:
+		var prices := {"kospi_etf":10000 + n, "samsung":100000 - n}
+		var saved: Dictionary = JSON.parse_string(JSON.stringify(context))
+		var last := INV.public_note("samsung", context)
+		INV.publish_desk(context, prices)
+		INV.publish_desk(saved, prices)
+		_expect(saved == context, "reloading changed a publication")
+		var now := INV.public_note("samsung", context)
+		_expect(not now.has("desk_effects") and not now.has("companies"), "future effects in trading notes")
+		_expect(not context.desk_effects.has("meme_coin"), "macro impact replaced crypto rules")
+		if n == 0:
+			_expect(context.desk_effects.samsung == 0, "news affected unpublished period")
+			continue
+		_expect(is_equal_approx(context.desk_effects.reits, -0.006 * last.rates), "wrong interest period")
+		_expect(now.has("actual") == (last.until == 1), "wrong quarter")
+		if now.has("actual"):
+			quarters += 1
+			_expect(now.consensus == last.estimate, "consensus changed after the fact")
+			misses += int(now.actual < now.consensus)
+			beats += int(now.actual > now.consensus)
+			surprises += int(now.actual > 0 and now.actual < now.consensus)
+	_expect(quarters == 20 and misses > 0 and beats > 0, "one-way earnings")
+	print("ISSUE_TEST releases=", quarters, " misses=", misses, " beats=", beats, " positive_misses=", surprises)
 
 
 func _check_published_articles() -> void:

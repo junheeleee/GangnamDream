@@ -98,6 +98,10 @@ static func settle_price_review() -> void:
 	var quantity := float(position.get("quantity", 0))
 	var cost := PORTFOLIO_MATH.position_cost(position)
 	var review: Dictionary = decision.duplicate(true)
+	if decision.get("evidence", {}).get("kind") == "issue":
+		var release: Dictionary = context.get("desk_issue", {}).get("companies", {}).get(asset, {})
+		if release.has("actual") and int(decision.evidence.get("until", 0)) == 1:
+			review.results = {"consensus":release.consensus, "actual":release.actual}
 	review["updated"] = GameState.turn
 	review["cash_at_update"] = roundi(GameState.money)
 	review["price"] = price

@@ -546,6 +546,11 @@ func _drive_trading(board: Node) -> void:
 		board.set_meta(plan_key, plan)
 		await _board_press(board, "tab:quotes")
 		await _board_press(board, "asset:" + str(order[1]))
+		if OS.get_environment("EXCHANGE_PATH") in ["reports","value"]:
+			await _board_press(board, "tab:news")
+			if await _board_press(board, "desk_note"):
+				print("DESK_READ ", GameState.turn, " ", order[1])
+				await _activate_button(board._confirm)
 		await _board_press(board, "tab:orders")
 		var before := _market_snapshot()
 		var fills_before := int(board.call("filled_orders"))
