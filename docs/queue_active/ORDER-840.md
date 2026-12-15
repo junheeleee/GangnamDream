@@ -24,6 +24,8 @@
 
 [x] [빗길·접전·주행 비교](../BALANCE.md#wet840). 본편 9회, 14마리 색상·번호표, 프라이빗석 비교 실험. 다음은 스팀덱 실기 관찰과 쌍승 사건 대조.
 
+[~] 착수 — 프라이빗석 비교 단서와 패드 단일 포커스·복귀. 판정과 마권은 보존. 만지는 파일: systems/{HorseWorld,RaceStudy}.gd, scenes/{RaceTrack,ui/RaceLounge}.gd, locale/casino_visit.json, tools/{RaceTrackHiddenStatCheck,MarketPadCheck}.gd, docs/{INPUT_MATRIX,WORK_LOG,CODEX_QUEUE,BALANCE}.md, CLAUDE.md.
+
 [x] [프라이빗석 분석실](../INPUT_MATRIX.md#private-race-analysis). 최근 6전·기수·마방 제보. 저장 왕복 189건 7,749시점 일치. 5언어 키보드·가상 패드·두 해상도. 다음은 실제 스팀덱에서 과거 마번과 오늘 마번 구분 검수.
 
 - [직전 실험](../BALANCE.md#wet840)과 같은 145주 이후 40,320판. 출전표에 담지 못한 당일 컨디션을 제보하고 분석용 평가는 ±4% 또는 중립으로 가정했다. 기본 두 마리의 영상과 제보로 재비교하면 인기마 방식은 10,843→11,087회, 한 마리씩 관찰한 방식은 11,530→11,565회 적중했다. 전 출전마를 비교하면 11,608회다. 자금·초대 없이 궤적을 읽은 자동 대조다. 실제 경주에는 보정이 없다.
